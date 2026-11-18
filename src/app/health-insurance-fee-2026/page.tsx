@@ -137,7 +137,7 @@ export default function HealthInsuranceFee2026Page() {
             <li><strong>비과세 식대 활용</strong>: 월 20만원 비과세는 보수월액에서 제외 → 건보료도 줄어듦 (연 약 9~10만원 절감)</li>
             <li><strong>피부양자 적극 등재</strong>: 무직·저소득 가족을 본인 피부양자로 등록</li>
             <li><strong>임의계속가입 검토</strong>: 퇴직 직전 재산이 많다면 거의 무조건 유리</li>
-            <li><strong>본인부담상한제 환급 확인</strong>: 의료비 부담 컸다면 다음해 8월 자동 환급</li>
+            <li><strong>본인부담상한제 환급 확인</strong>: 의료비 부담 컸다면 다음해 8월 신청 환급</li>
           </ul>
         </section>
 
