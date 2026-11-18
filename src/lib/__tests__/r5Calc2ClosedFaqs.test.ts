@@ -1,0 +1,32 @@
+// R5 CALC2 (2026-11-18) — 접힌 FAQ 답변(닫힌 details, 기본 화면 높이 불변)의 사실 정정 고정.
+// FAQ 답은 FAQPage JSON-LD 에도 같은 글로 나간다. 광고 위에 보이는 줄을 바꾼 커밋은 각자 따로 r5Calc2<주제>.test.ts 를 둔다
+// (스윕에서 되돌릴 때 그 커밋만 깨끗이 빠지게).
+import { describe, expect, it } from "vitest";
+import { getCalculatorBySlug } from "@/lib/simpleCalculators";
+import type { CalculatorDef } from "@/lib/simpleCalculators/types";
+
+const calc = (slug: string): CalculatorDef => {
+  const c = getCalculatorBySlug(slug);
+  if (!c) throw new Error(`missing calculator ${slug}`);
+  return c;
+};
+const faq = (slug: string, q: string) => {
+  const hit = calc(slug).faqs?.find((f) => f.q === q);
+  if (!hit) throw new Error(`no faq ${slug} ${q}`);
+  return hit.a;
+};
+
+describe("RL-26 T05c-4 — 배당 FAQ 2곳에 2026년 고배당기업 배당 분리과세(14~30%) (국세청 2026-03-09 보도자료)", () => {
+  it("배당소득세 계산기: 구간 세율과 적용 기간(2029년 지급분, 2030년 5월 신고분까지)", () => {
+    const a = faq("dividend-tax-quick", "배당금 2,000만원이 넘으면 어떻게 되나요?");
+    expect(a).toContain("2026년 1월 1일 이후 받은 고배당기업 배당은 다음 해 5월 종합소득세 신고 때 분리과세 신청서를 내면");
+    expect(a).toContain("2천만원 이하 14%, 3억원 이하 20%, 50억원 이하 25%, 초과 30%");
+    expect(a).toContain("2029년에 받는 배당을 신고하는 2030년 5월 신고분까지 한시 적용");
+    // 사업연도 기준으로 읽히던 옛 괄호('2029년 배당분까지')는 쓰지 않는다
+    expect(a).not.toContain("2029년 배당분까지");
+  });
+  it("배당 수익률 계산기: 신청하면 14~30% 분리과세", () => {
+    const a = faq("dividend-yield-quick", "배당을 많이 받으면 종합소득세 신고를 해야 하나요?");
+    expect(a).toContain("2026년 1월 1일 이후 받은 고배당기업 배당은 다음 해 5월 신고 때 분리과세 신청서를 내면 14~30% 세율로 따로 과세받을 수 있습니다(국세청 2026년 3월 9일 보도자료).");
+  });
+});
