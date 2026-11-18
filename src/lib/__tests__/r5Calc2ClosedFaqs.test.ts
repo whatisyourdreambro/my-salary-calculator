@@ -109,3 +109,22 @@ describe("N2-simple-calc-06 2단계(simple-calc-b06-F03) — 짐 보관 예산 F
     expect(c.publishedAt).toBe("2026-09-10");
   });
 });
+
+describe("N2-lib-07 2·4단계 — 접힌 FAQ: 비과세종합저축 가입 대상(기초연금 수급자), 배당 도구의 고배당 분리과세 특례", () => {
+  it("이자소득세 계산기 FAQ2: 2026년부터 비과세종합저축은 기초연금 수급자 등 (조특법 제88조의2, 법률 제21223호)", () => {
+    const a = faq("interest-tax-quick", "세금을 덜 내는 예금 상품이 있나요?");
+    expect(a).toContain("기초연금 수급자 등이 가입하는 비과세종합저축");
+    expect(a).not.toContain("만 65세 이상 등이");
+  });
+  it("배당소득세 도구 FAQ: 조특법 제104조의27 고배당기업 분리과세 14~30%, 계산기 미반영 — 구간 문턱·ETF 는 적지 않는다", async () => {
+    const { getToolContent } = await import("@/lib/toolContent");
+    const t = getToolContent("/tools/finance/dividend-tax");
+    const item = t?.faqs?.find((f) => f.question === "종합과세 대상이 되면 세금이 갑자기 크게 늘어나나요?");
+    const a = item?.answer ?? "";
+    expect(a).toContain("요건을 갖춘 고배당 상장기업(코넥스 제외)의 배당은 신청하면 다른 금융소득과 합산하지 않고 14~30% 세율로 따로 과세받을 수 있습니다(조세특례제한법 제104조의27, 2028년 12월 31일이 속하는 사업연도까지 발생한 배당).");
+    expect(a).toContain("이 계산기는 이 특례를 반영하지 않으므로");
+    expect(a).not.toContain("50억");
+    expect(a).not.toContain("ETF");
+    expect(t?.faqs?.length).toBe(5);
+  });
+});
