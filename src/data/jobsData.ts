@@ -703,7 +703,9 @@ export const jobsData: JobProfile[] = [
     nameEn: "Childcare Teacher",
     category: "교육",
     salary: {
-      entry: { min: 2200, max: 2900, avg: 2500 },
+      // 신입 하한 = 2026 최저임금 연 환산 25,882,560원(config/minimumWage.ts MINIMUM_WAGE_2026.yearly) 이상 — 2,600만원으로 표기 (2026-11-18 정정, N2-data-04).
+      // 2027-01-01 최저임금(연 26,835,600원)으로 올리는 일은 1/1 묶음 몫. 평균 2,800 은 고친 범위 안·사이트맵 격자 금액
+      entry: { min: 2600, max: 2900, avg: 2800 },
       junior: { min: 2600, max: 3300, avg: 2900 },
       senior: { min: 3000, max: 4000, avg: 3400 },
       overall: 2900,
@@ -713,7 +715,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["annual-leave-pay-quick"],
     faqs: [
-      { q: "보육교사 연봉은 얼마인가요?", a: "국공립 어린이집 보육교사 신입 연봉은 2,500~3,000만원이며, 민간 어린이집은 2,200~2,800만원 수준입니다. 처우 개선이 지속적으로 이루어지고 있습니다." },
+      { q: "보육교사 연봉은 얼마인가요?", a: "국공립 어린이집 보육교사 신입 연봉은 2,600~3,000만원이며 민간 어린이집은 2,600~2,800만원 수준입니다. 처우 개선이 지속적으로 이루어지고 있습니다." },
     ],
     keywords: ["보육교사 연봉", "보육교사 월급", "어린이집 교사 연봉", "보육교사 실수령액"],
   },
