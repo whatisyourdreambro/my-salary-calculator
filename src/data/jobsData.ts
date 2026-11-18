@@ -593,7 +593,9 @@ export const jobsData: JobProfile[] = [
     nameEn: "Elementary School Teacher",
     category: "교육",
     salary: {
-      entry: { min: 3000, max: 3600, avg: 3200 },
+      // 신입 = 교원 9·10·11호봉(1~3년 차) 연 보수 — 신규 교사 기산 9호봉(공무원보수규정 별표 25 정교사 2급 8 + 별표 23 사범계 가산 1),
+      // 봉급표 별표 11 + 교직수당·정근수당·가산금·정액급식비·명절휴가비. 담임수당·시간외 제외. avg = 세 해 평균 (승인 B1 — 2026-11-18 R5 재착지)
+      entry: { min: 3872, max: 3980, avg: 3918 },
       junior: { min: 3600, max: 4500, avg: 4000 },
       senior: { min: 4500, max: 6500, avg: 5400 },
       overall: 4200,
@@ -603,7 +605,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["severance-pay-quick", "annual-leave-pay-quick"],
     faqs: [
-      { q: "초등교사 연봉은 얼마인가요?", a: "신임 초등교사(1호봉) 기준 연봉은 수당 포함 약 3,000~3,600만원이며, 경력 10년 이상 수석교사급은 5,000~6,500만원입니다. 공무원 연금과 방학 등 안정성이 높습니다." },
+      { q: "초등교사 연봉은 얼마인가요?", a: "신임 초등교사(9호봉) 연봉은 수당 포함 약 3,872~3,980만원이며, 경력 10년 이상 수석교사급은 5,000~6,500만원입니다. 공무원 연금과 방학 등 안정성이 높습니다." },
       { q: "초등교사 방학 기간은 얼마나 되나요?", a: "여름방학 약 5주, 겨울방학 약 5주로 총 10주 수준입니다. 방학 중에도 연수·행정업무가 있어 실제 휴가는 3~4주 정도입니다." },
     ],
     keywords: ["초등교사 연봉", "초등교사 월급", "교사 연봉", "교사 평균 연봉", "임용 후 연봉", "교사 실수령액"],
@@ -624,7 +626,8 @@ export const jobsData: JobProfile[] = [
     nameEn: "Secondary School Teacher",
     category: "교육",
     salary: {
-      entry: { min: 3000, max: 3600, avg: 3200 },
+      // 신입 = 초등교사와 같은 교원 봉급표·산식(사범대 졸업 9호봉 시작, 9~11호봉 1~3년 차). 교직이수(비사범계)는 8호봉 시작. (승인 B1 — 2026-11-18 R5 재착지)
+      entry: { min: 3872, max: 3980, avg: 3918 },
       junior: { min: 3600, max: 4600, avg: 4100 },
       senior: { min: 4500, max: 6500, avg: 5500 },
       overall: 4300,
@@ -634,7 +637,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["severance-pay-quick", "annual-leave-pay-quick"],
     faqs: [
-      { q: "중고등교사 연봉은 얼마인가요?", a: "초등교사와 동일한 공무원 봉급표를 따릅니다. 신임 기준 3,000~3,600만원이며, 10년 이상 경력 부장교사는 5,000~6,500만원 수준입니다." },
+      { q: "중고등교사 연봉은 얼마인가요?", a: "초등교사와 동일한 공무원 봉급표를 따릅니다. 신임 기준 3,872~3,980만원이며, 10년 이상 경력 부장교사는 5,000~6,500만원 수준입니다." },
     ],
     keywords: ["중등교사 연봉", "고등교사 연봉", "교사 연봉", "교사 월급", "중고등 교사 연봉"],
     officialStats: {
