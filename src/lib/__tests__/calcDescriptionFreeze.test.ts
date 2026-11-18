@@ -29,7 +29,7 @@ const rl10CorrectiveSlugs = ["registration-tax-quick", "employee-cost-quick", "p
 // 다른 칸과 맞닿지 않아 충돌 없이 그 줄만 '빈칸'으로 돌아간다(fixture 의 해당 항목도 같은 커밋이 넣고 뺀다).
 const r5Calc2CorrectiveSlugs: string[] = [
   // ── 실손보험 청구 가능액 (RL-26)
-  // 빈칸
+  "medical-expense-coverage",
   // ── 결혼 평균 비용 (RL-26)
   // 빈칸
   // ── 일급 계산기 (RL-26)
