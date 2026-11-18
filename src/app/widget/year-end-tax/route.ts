@@ -121,6 +121,8 @@ function buildHtml(): string {
     background: var(--accent); color: #fff; font-weight: 800; font-size: 13px;
     border-radius: 10px; text-decoration: none;
   }
+  /* 다크 모드 강조색 #5b8bff 위 흰 13px 글자는 3.19:1 — 짙은 글자로 5.63:1 (WCAG AA 4.5:1, 2026-11-18 N2-app-data-pages-06) */
+  @media (prefers-color-scheme: dark) { .cta { color: #0f172a; } }
   .brand { margin-top: 8px; text-align: center; font-size: 11px; }
   .brand a { color: var(--sub); text-decoration: none; font-weight: 700; }
 </style>
