@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 import { getJobById } from "@/data/jobsData";
 import { CIVIL_DEFAULT_INPUT, computeCivilNetPay } from "@/lib/civilServantNetPay";
 import { TEACHER_START_HOBONG } from "@/lib/civilServantPay";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 const years = [0, 1, 2].map(
   (y) =>
@@ -35,6 +36,25 @@ describe("B1 교사 신입 밴드 = 공식 기준(신규 9호봉)", () => {
     const a = getJobById("secondary-teacher")!.faqs[0].a;
     expect(a).toContain("신임 기준 3,872~3,980만원이며,");
     expect(a).not.toContain("3,000~3,600");
+  });
+
+  it("주니어(3~5년) = 같은 산식 12·13·14호봉(4~6년 차) — 최저가 신입 최저(3,872)보다 낮지 않다", () => {
+    const jy = [3, 4, 5].map(
+      (y) =>
+        computeCivilNetPay({
+          ...CIVIL_DEFAULT_INPUT, kind: "teacher", rank: 0, hobong: 9 + y, yearsOfService: y, overtimeHours: 0, homeroom: false, headTeacher: false,
+        }).annual.annualGross / 10000,
+    );
+    const junior = { min: Math.round(jy[0]), max: Math.round(jy[2]), avg: Math.round((jy[0] + jy[1] + jy[2]) / 3) };
+    expect(junior).toEqual({ min: 4045, max: 4352, avg: 4180 });
+    for (const id of ["elementary-teacher", "secondary-teacher"]) {
+      const s = getJobById(id)!.salary;
+      expect(s.junior, id).toEqual(junior);
+      expect(s.junior.min, id).toBeGreaterThanOrEqual(s.entry.max);
+      expect(s.junior.max, id).toBeLessThan(s.senior.min);
+      // 메타 설명 3~5년 금액(템플릿 입력) — 신입 금액과 같은 게시일 T0, 35일 재변경 금지
+      expect(formatManwonKorean(s.junior.avg), id).toBe("4,180만원");
+    }
   });
 
   it("신입 평균은 주니어 평균보다 낮다", () => {
