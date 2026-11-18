@@ -33,7 +33,7 @@ const r5Calc2CorrectiveSlugs: string[] = [
   // ── 결혼 평균 비용 (RL-26)
   "wedding-cost-quick",
   // ── 일급 계산기 (RL-26)
-  // 빈칸
+  "daily-pay",
   // ── 실업급여 간편 계산기 (N2-simple-calc-02)
   // 빈칸
 ];
