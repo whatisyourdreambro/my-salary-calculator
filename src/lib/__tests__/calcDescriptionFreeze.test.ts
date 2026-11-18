@@ -35,7 +35,7 @@ const r5Calc2CorrectiveSlugs: string[] = [
   // ── 일급 계산기 (RL-26)
   "daily-pay",
   // ── 실업급여 간편 계산기 (N2-simple-calc-02)
-  // 빈칸
+  "unemployment-benefit",
 ];
 
 describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", () => {
