@@ -410,7 +410,9 @@ export const jobsData: JobProfile[] = [
     nameEn: "5th Grade Civil Servant",
     category: "공무원/공공",
     salary: {
-      entry: { min: 4000, max: 5000, avg: 4400 },
+      // 신입 = 5급 1~3호봉 연 보수(봉급표 별표 3 + 공통수당 + 시간외 정액 10시간, 9급 초임 발표치와 같은 산식)
+      // 4,602·4,759·4,984만원 — 2026-11-18 정정(N2-data-04). avg 4,800 은 세 해 평균 4,782 를 사이트맵 격자 금액으로
+      entry: { min: 4600, max: 5000, avg: 4800 },
       junior: { min: 5000, max: 6500, avg: 5700 },
       senior: { min: 6500, max: 9000, avg: 7500 },
       overall: 5700,
@@ -420,7 +422,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["income-tax-bracket-sim", "earned-income-tax-quick"],
     faqs: [
-      { q: "5급 공무원(사무관) 연봉은 얼마인가요?", a: "행정고시 합격 후 5급 사무관 초봉은 연 4,000~5,000만원이며, 10년 경력 과장급은 6,500~8,000만원 수준입니다. 외교부·기재부 등 부처에 따라 추가 수당 차이가 있습니다." },
+      { q: "5급 공무원(사무관) 연봉은 얼마인가요?", a: "행정고시 합격 후 5급 사무관 초봉은 연 4,600~5,000만원이며 10년 경력 과장급은 6,500~8,000만원 수준입니다. 외교부·기재부 등 부처에 따라 추가 수당 차이가 있습니다." },
     ],
     keywords: ["5급 공무원 연봉", "사무관 연봉", "행정고시 연봉", "행시 연봉"],
   },
