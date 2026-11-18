@@ -92,7 +92,7 @@ function WeeklyTable2026() {
  <>
  2026 주급 실수령액 <br className="sm:hidden" />
  <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
- 미리보기
+ 표
  </span>
  </>
  }

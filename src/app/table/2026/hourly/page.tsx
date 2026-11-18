@@ -93,14 +93,14 @@ function HourlyTable2026() {
  <>
  2026 시급 실수령액 <br className="sm:hidden" />
  <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
- 미리보기
+ 표
  </span>
  </>
  }
  description={
  <>
  2026년 최저시급은 <strong>10,320원</strong>으로 확정되었습니다. <br className="hidden sm:block" />
- 주휴수당 포함 월 209시간 기준, 내 시급의 월 환산 실수령액을 미리 확인해보세요.
+ 주휴수당 포함 월 209시간 기준, 내 시급의 월 환산 실수령액을 확인해보세요.
  </>
  }
  />
