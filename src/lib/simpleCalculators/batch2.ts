@@ -303,6 +303,8 @@ const INSURANCE: CalculatorDef[] = [
  category: "insurance",
  categoryLabel: "보험",
  keywords: ["실손보험 청구", "병원비 환급"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [
  { name: "expense", label: "본인부담 의료비", defaultValue: 1000000, suffix: "원" },
  { name: "deductible", label: "면책금", defaultValue: 30000, suffix: "원" },
@@ -576,6 +578,8 @@ const BUSINESS: CalculatorDef[] = [
  category: "business",
  categoryLabel: "사업자",
  keywords: ["부업 순수입", "N잡 세후"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [
  { name: "revenue", label: "연 부업 수입", defaultValue: 12000000, suffix: "원" },
  { name: "expense", label: "필요경비", defaultValue: 3000000, suffix: "원" },
@@ -656,6 +660,8 @@ const LIFE: CalculatorDef[] = [
  category: "life",
  categoryLabel: "생활",
  keywords: ["더치페이", "n분의 1"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [
  { name: "total", label: "총 금액", defaultValue: 120000, suffix: "원" },
  { name: "people", label: "인원", defaultValue: 4, suffix: "명", min: 1 },
@@ -734,6 +740,8 @@ const LIFE: CalculatorDef[] = [
  category: "life",
  categoryLabel: "생활",
  keywords: ["전기료", "전기세"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [{ name: "kwh", label: "월 사용량", defaultValue: 300, suffix: "kWh" }],
  compute: ({ kwh }) => {
  // 주택용 저압(기타계절) 누진 3구간 — 기본요금 910 / 1,600 / 7,300원, 전력량요금 120.0 / 214.6 / 307.3원/kWh
@@ -955,6 +963,8 @@ const HEALTH: CalculatorDef[] = [
  category: "health",
  categoryLabel: "건강",
  keywords: ["수면 주기", "잠자는 시간"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [{ name: "wakeHour", label: "기상 시간", defaultValue: 7, suffix: "시" }],
  compute: ({ wakeHour }) => {
  const cycles = [4, 5, 6];
@@ -978,6 +988,8 @@ const FAMILY: CalculatorDef[] = [
  category: "family",
  categoryLabel: "결혼육아",
  keywords: ["결혼 비용", "결혼식 비용"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [
  { name: "wedding", label: "예식 비용", defaultValue: 30000000, suffix: "원" },
  { name: "honeymoon", label: "신혼여행", defaultValue: 5000000, suffix: "원" },
@@ -1075,6 +1087,8 @@ const UNEMPLOYMENT: CalculatorDef[] = [
    category: "salary",
    categoryLabel: "세금/연봉",
    keywords: ["실업급여", "구직급여", "실업급여 계산기", "실업급여 얼마"],
+   // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+   publishedAt: "2026-11-18",
    fields: [
      {
        name: "avgMonthly",

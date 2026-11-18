@@ -255,6 +255,8 @@ const TAX: CalculatorDef[] = [
  category: "tax",
  categoryLabel: "세금",
  keywords: ["양도소득세", "부동산 양도세"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [
  { name: "buy", label: "매수가", defaultValue: 500000000, suffix: "원" },
  { name: "sell", label: "매도가", defaultValue: 800000000, suffix: "원" },
@@ -311,6 +313,8 @@ const TAX: CalculatorDef[] = [
  category: "tax",
  categoryLabel: "세금",
  keywords: ["배당소득세", "배당금 세금"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [{ name: "dividend", label: "연 배당금 합계", defaultValue: 5000000, suffix: "원" }],
  compute: ({ dividend }) => {
  const separate = dividend * 0.154;
@@ -330,6 +334,8 @@ const TAX: CalculatorDef[] = [
  category: "tax",
  categoryLabel: "세금",
  keywords: ["이자소득세", "예금 이자세"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [{ name: "interest", label: "이자 수령액", defaultValue: 1000000, suffix: "원" }],
  compute: ({ interest }) => {
  const tax = interest * 0.154;
@@ -486,6 +492,8 @@ const SALARY: CalculatorDef[] = [
  category: "salary",
  categoryLabel: "연봉",
  keywords: ["일급 계산", "하루 임금"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [
  { name: "yearly", label: "연봉", defaultValue: 50000000, suffix: "원" },
  { name: "workDays", label: "연 근무일수", defaultValue: 250, suffix: "일", min: 1 },
@@ -1042,6 +1050,8 @@ const INVESTMENT: CalculatorDef[] = [
  category: "investment",
  categoryLabel: "투자",
  keywords: ["배당 수익률", "배당주"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [
  { name: "price", label: "주가", defaultValue: 50000, suffix: "원" },
  { name: "dividend", label: "연 배당금", defaultValue: 2000, suffix: "원" },
