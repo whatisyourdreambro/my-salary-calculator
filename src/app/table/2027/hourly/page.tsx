@@ -67,6 +67,7 @@ const structuredData = [
     name: "2027년 시급 실수령액 표",
     description:
       "2027년 최저시급 10,700원 확정과 국민연금 5.0% 인상을 반영한 시급 구간별 월 환산 실수령액 데이터 표 (건강보험 3.595% 적용, 고용보험은 2026 준용).",
+    temporalCoverage: "2027",
     url: "/table/2027/hourly",
     dateModified: "2026-11-01",
     keywords: ["2027 시급", "최저시급", "실수령액", "시급 테이블", "2027년"],

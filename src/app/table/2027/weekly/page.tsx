@@ -66,6 +66,7 @@ const structuredData = [
     name: "2027년 주급 실수령액 표",
     description:
       "2027년 국민연금 5.0% 인상을 반영한 주급 구간별 월 환산 실수령액 데이터 표 (건강보험 3.595% 적용, 고용보험은 2026 준용).",
+    temporalCoverage: "2027",
     url: "/table/2027/weekly",
     dateModified: "2026-11-01",
     keywords: ["2027 주급", "실수령액", "주급 환산", "주급 테이블", "2027년"],

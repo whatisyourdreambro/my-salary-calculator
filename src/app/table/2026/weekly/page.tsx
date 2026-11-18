@@ -15,6 +15,7 @@ import JsonLd from "@/components/JsonLd";
 import { autoBreadcrumbLd, datasetLd, faqLd } from "@/lib/structuredData";
 import { CITATION_POLICY_URL } from "@/lib/citationPolicy";
 import SalaryTable from "@/components/SalaryTable";
+import { SALARY_MODEL_2026 } from "@/lib/salaryModelContent";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "2026 주급 실수령액 표 — 주휴수당 포함 월 환산 세후 수령액",
@@ -63,7 +64,8 @@ const FAQ_ITEMS = [
 const structuredData = [
  datasetLd({
  name: "2026년 주급 실수령액 표",
- description: "2026년 최신 세법 기준 주급 구간별 월 예상 실수령액, 4대보험, 소득세 등 상세 공제 내역 데이터 표입니다.",
+ description: `2026년 주급 구간별(주급×52÷12 월 환산) 예상 월 실수령액과 4대보험·소득세 공제 내역. ${SALARY_MODEL_2026.defaultConditions} 기준, 소득세는 근로소득 간이세액표(2026년 3월 1일 지급분부터).`,
+ temporalCoverage: "2026",
  url: "/table/2026/weekly",
  dateModified: "2026-09-25", // A17 간이세액표 엔진으로 표 전체 재산출 (sitemap ROUTE_OVERRIDES 와 같은 날)
  keywords: ["주급", "실수령액", "세후 월급", "주급 테이블", "2026년"],

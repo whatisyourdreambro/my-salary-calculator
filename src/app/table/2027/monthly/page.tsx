@@ -70,6 +70,7 @@ const monthlyJsonLd = [
     name: "2027년 월급별 실수령액 데이터",
     description:
       "2027년 국민연금 5.0%와 최저임금을 반영한 월급 구간별 실수령 추정·공제 데이터셋 (건강보험 3.595% 적용, 고용보험·간이세액표는 2026년 기준 준용)",
+    temporalCoverage: "2027",
     url: "/table/2027/monthly",
     dateModified: "2026-11-01",
     keywords: ["2027 월급", "실수령액", "세후 월급", "최저임금 2027", "2027년"],

@@ -74,6 +74,7 @@ const monthlyJsonLd = [
  name: "2026년 월급별 실수령액 데이터",
  description:
  `2026년 연봉 표를 12개월로 나눈 세전 월급과 예상 월 수령액·보험료·세금 공제 내역. ${SALARY_MODEL_2026.defaultConditions} 기준.`,
+ temporalCoverage: "2026",
  url: "/table/2026/monthly",
  dateModified: "2026-09-25", // A17 간이세액표 엔진으로 표 전체 재산출 (sitemap ROUTE_OVERRIDES 와 같은 날)
  keywords: ["월급", "실수령액", "세후 월급", "월급 테이블", "2026년"],
