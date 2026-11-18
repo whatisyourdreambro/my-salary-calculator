@@ -89,3 +89,12 @@ describe("N2-simple-calc-02 4단계(simple-calc-b03-F05) — 더치페이 FAQ2 �
     expect(calc("split-bill").compute({ total: 120000, people: 7 }).primary.value).toBe(17143);
   });
 });
+
+describe("RL-29 남은 조각 — 전기료 추정 FAQ3 여름 누진 구간은 요금표의 상시 하계 구간 (한전 사이버지점 주택용 저압 요금표)", () => {
+  it("7월 1일~8월 31일 300kWh 이하·301~450kWh·450kWh 초과, 계산기 미반영", () => {
+    const a = faq("electricity-bill", "여름철 전기요금 할인 제도가 있나요?");
+    expect(a).toContain("7월 1일부터 8월 31일까지 누진 구간을 300kWh 이하·301~450kWh·450kWh 초과로 넓혀");
+    expect(a).toContain("이 계산기는 여름 구간 확대를 반영하지 않습니다.");
+    expect(a).not.toContain("한시적으로");
+  });
+});
