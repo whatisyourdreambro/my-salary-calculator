@@ -23,6 +23,9 @@ const REAL_ESTATE: CalculatorDef[] = [
  { name: "years", label: "기간", defaultValue: 30, suffix: "년" },
  ],
  compute: ({ amount, rate, years }) => {
+ // 기간 0년은 계산 불가(NaN) — 종전에는 총 이자 -300,000,000원이 정상 결과로 보였다(2026-11-15 감사 simple-calc-b01-F02).
+ // batch1 의 대출 월 상환액·대출 총 이자와 같은 가드(46141dbea). 0.5년 같은 소수 기간은 그대로 계산한다.
+ if (years <= 0) return { primary: { label: "월 상환액", value: NaN, suffix: "원" } };
  const n = years * 12;
  const monthly = annuityPayment(amount, monthlyRate(rate), n);
  return {
