@@ -1836,7 +1836,8 @@ export const jobsData: JobProfile[] = [
     nameEn: "Social Worker",
     category: "경영/서비스",
     salary: {
-      entry: { min: 2400, max: 3200, avg: 2700 },
+      // 신입 하한 = 2026 최저임금 연 환산 25,882,560원 이상 — 2,600만원으로 표기 (2026-11-18 정정, N2-data-04). 2027 최저임금 반영은 1/1 묶음 몫
+      entry: { min: 2600, max: 3200, avg: 2700 },
       junior: { min: 2900, max: 3800, avg: 3300 },
       senior: { min: 3500, max: 5000, avg: 4100 },
       overall: 3300,
@@ -1846,7 +1847,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["annual-leave-pay-quick"],
     faqs: [
-      { q: "사회복지사 연봉은 얼마인가요?", a: "신입 사회복지사 연봉은 2,400~3,200만원 수준이며, 공공 사회복지직(공무원)은 3,000만원 이상입니다. 경력이 쌓이고 관리자급이 되면 4,000~5,000만원까지 가능합니다." },
+      { q: "사회복지사 연봉은 얼마인가요?", a: "신입 사회복지사 연봉은 2,600~3,200만원 수준이며, 공공 사회복지직(공무원)은 3,000만원 이상입니다. 경력이 쌓이고 관리자급이 되면 4,000~5,000만원까지 가능합니다." },
     ],
     keywords: ["사회복지사 연봉", "사회복지사 월급", "사회복지사 평균 연봉", "사회복지 연봉"],
     officialStats: {
