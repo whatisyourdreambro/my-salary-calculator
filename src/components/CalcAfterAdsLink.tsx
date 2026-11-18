@@ -80,7 +80,14 @@ export const CALC_AFTER_ADS_LINKS: ReadonlyMap<string, readonly CalcAfterAdsLink
         label: "삼성전자 OPI·TAI 2026 총정리",
         after: "에서 확인하세요.",
       },
-      // (RL-38) 자사주 15조 가이드 줄은 대상 본문의 증권거래세 정정(GUIDESB)과 같은 묶음에서 마지막 커밋으로 더한다.
+      // RL-38(10월 c40f74d43 삼성②, 7604b9581 이 보류) — 대상 가이드의 증권거래세 0.20% 정정(GUIDESB)과 같은 묶음에서만 싣는다.
+      // 파이낸셜뉴스 2026-10-07: 세금·건강보험료·기부금 등을 공제한 뒤 자사주로 지급, 지급된 주식은 일정 기간 매도 제한
+      {
+        before: "DS부문 특별경영성과급은 세금·보험료를 뗀 뒤 자사주로 받고 일정 기간 매도가 제한됩니다(파이낸셜뉴스 보도 기준). 주식 수 산정과 매도 제한 일정은 ",
+        href: "/guides/samsung-bonus-treasury-stock-15-trillion-2026",
+        label: "삼성전자 자사주 15조 매입과 성과급 주식 수",
+        after: "에 정리돼 있습니다.",
+      },
       {
         // 비즈한국 2026-01-16: OPI 는 개인 연봉의 최대 50%, SK하이닉스 PS 는 기본급 대비(상한 1,000% 폐지)
         before: "삼성전자 OPI는 연봉 대비, SK하이닉스 PS는 기본급 대비로 지급률 기준이 다릅니다(비즈한국 보도 기준). 두 회사를 포함한 대기업별 실제 지급률은 ",
@@ -119,7 +126,14 @@ export const CALC_AFTER_ADS_LINKS: ReadonlyMap<string, readonly CalcAfterAdsLink
         ...PAYOUT_REPORT,
         after: "에서 확인하세요.",
       },
-      // (RL-38) 삼성 vs SK 자사주 성과급 비교 가이드 줄은 대상 본문의 증권거래세 정정(GUIDESB)과 같은 묶음에서 마지막 커밋으로 더한다.
+      // RL-38(10월 c40f74d43 SK③, 7604b9581 이 보류) — 대상 가이드의 증권거래세 0.20% 정정(GUIDESB)과 같은 묶음에서만 싣는다.
+      // 파이낸셜뉴스 2026-10-07(삼성 세후 자사주)·SBS Biz 2026-09-16(SK PS 현금 50%·자사주 30%·이연 자사주)
+      {
+        before: "삼성전자는 특별경영성과급을 세금·보험료를 뗀 뒤 자사주로, SK하이닉스는 PS를 현금과 자사주로 나눠 줍니다(파이낸셜뉴스·SBS Biz 보도 기준). 두 회사의 주식 성과급 구조 차이는 ",
+        href: "/guides/samsung-vs-sk-hynix-stock-bonus-2026",
+        label: "삼성전자 vs SK하이닉스 자사주 성과급 비교",
+        after: "에서 볼 수 있습니다.",
+      },
     ],
   ],
   // SBS Biz 2026-09-01: 현대차 2026 임협 가결 — 성과금 400%+1,270만원, 주식 15주

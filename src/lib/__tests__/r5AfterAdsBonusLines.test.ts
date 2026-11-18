@@ -28,7 +28,7 @@ const BONUS_PAGES = [
 ];
 
 describe("성과급 계산기 → 전망·비교 가이드·리포트 링크 (RL-32)", () => {
-  it("경로별 대상·순서 스냅숏 (RL-38 두 줄 없이)", () => {
+  it("경로별 대상·순서 스냅숏 (RL-38 두 줄 포함 — 삼성 둘째 다음·SK 셋째 다음)", () => {
     const snap = Object.fromEntries(BONUS_PAGES.map((p) => [p, (CALC_AFTER_ADS_LINKS.get(p) ?? []).map((i) => i.href)]));
     expect(snap).toEqual({
       // 10월 S18 의 /calc/bonus-home-plan 줄은 뺐다 — 같은 목적지를 TopicNextSteps 가 다른 쪽에서 이미 링크한다
@@ -36,6 +36,7 @@ describe("성과급 계산기 → 전망·비교 가이드·리포트 링크 (RL
       "/calc/samsung-bonus": [
         "/guides/samsung-opi-forecast-2027",
         "/guides/samsung-opi-tai-complete-2026",
+        "/guides/samsung-bonus-treasury-stock-15-trillion-2026",
         "/insights/bonus-payout-history-2026",
         "/guides/it-rsu-vs-cash-bonus-2026",
       ],
@@ -43,6 +44,7 @@ describe("성과급 계산기 → 전망·비교 가이드·리포트 링크 (RL
         "/guides/sk-hynix-ps-forecast-2027",
         "/guides/sk-hynix-ps-history-2026-prospect",
         "/insights/bonus-payout-history-2026",
+        "/guides/samsung-vs-sk-hynix-stock-bonus-2026",
       ],
       "/calc/hyundai-bonus": ["/guides/lg-hyundai-posco-bonus-2026"],
       "/calc/kia-bonus": ["/guides/lg-hyundai-posco-bonus-2026", "/insights/bonus-payout-history-2026"],
@@ -96,10 +98,10 @@ describe("성과급 계산기 → 전망·비교 가이드·리포트 링크 (RL
     }
   });
 
-  it("삼성은 기준표 1 + 링크 4, 허브는 링크 1 을 서버 HTML 에 낸다(기준표가 링크 줄보다 먼저)", () => {
+  it("삼성은 기준표 1 + 링크 5(RL-38 포함), 허브는 링크 1 을 서버 HTML 에 낸다(기준표가 링크 줄보다 먼저)", () => {
     const html = render("/calc/samsung-bonus");
     expect(html.indexOf("calc-after-ads-facts")).toBeLessThan(html.indexOf('href="/guides/samsung-opi-forecast-2027"'));
-    expect(html.match(/data-msy-module="calc-after-ads"/g)).toHaveLength(4);
+    expect(html.match(/data-msy-module="calc-after-ads"/g)).toHaveLength(5);
     expect(render("/calc/bonus-calculators").match(/data-msy-module="calc-after-ads"/g)).toHaveLength(1);
   });
 });
