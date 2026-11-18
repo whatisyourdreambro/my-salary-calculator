@@ -163,8 +163,10 @@ ${WIDGET_NUMBER_INPUT_SCRIPT}
   function fmtMan(won) { return Math.round(won / 10000).toLocaleString("ko-KR"); }
   function render() {
     var manwon = parseFloat(salaryEl.value.replace(/,/g, ""));
-    if (!isFinite(manwon) || manwon <= 0) { out.textContent = "—"; return; }
+    // 계산하지 않는 상태(빈 칸·0 이하·2억 초과)에서는 직전 결과의 '예상 추가 납부'·빨간 값을 남기지 않는다
+    if (!isFinite(manwon) || manwon <= 0) { lab.textContent = "올해 결정세액(추정)"; out.className = "value"; out.textContent = "—"; return; }
     if (manwon * 10000 > MAX) {
+      lab.textContent = "올해 결정세액(추정)";
       out.className = "value";
       out.innerHTML = "<small>2억 초과는 아래 버튼으로</small>";
       return;
