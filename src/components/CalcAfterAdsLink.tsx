@@ -43,10 +43,156 @@ export interface CalcAfterAdsFacts {
 
 /** 현재 경로(끝 슬래시 없음) → 링크 줄(위에서 아래 순서) */
 export const CALC_AFTER_ADS_LINKS: ReadonlyMap<string, readonly CalcAfterAdsLinkItem[]> = new Map<string, readonly CalcAfterAdsLinkItem[]>([
+  // RL-30(10월 CS-26·dcc7fa586·df8b0b4f9, 2026-11-18 재확인) — 세금·급여 간이 계산기에서 같은 의도의 전용 페이지로 한 줄씩.
+  // 표결 전 정부안 줄(월세 세액공제 한도·종부세 기본공제·중소기업 취업자 감면 연장)은 표결 다음 날 묶음(RL-21) 몫이라 두지 않는다.
+  // 스트레스 DSR 줄(10월 d9312cae9)은 2026-11-18 금융위원회 원문으로 지방 주담대 유예 수치를 다시 확인하지 못해 뺐다.
+  [
+    "/calc/corporate-tax-quick",
+    [
+      {
+        // 국세청 법인세 세율(2026.1.1. 이후 개시 사업연도 10·20·22·25%) — 2023~2025년 개시분 9~24%
+        before:
+          "2023~2025년 개시 사업연도(12월 결산 법인의 2026년 3월 신고분까지)는 9~24%, 2026년 1월 1일 이후 개시 사업연도부터는 10~25%입니다. 사업자 세제 변경은 ",
+        href: "/tax-changes-2026",
+        label: "2026 세법 변경사항",
+        after: "에서 함께 확인하세요.",
+      },
+    ],
+  ],
+  [
+    "/calc/dividend-tax-quick",
+    [
+      {
+        // 국세청 2026-03-09 보도자료(nttSn=1349597): 2026.1.1. 이후 지급분, 이듬해 5월 신고 때 분리과세 신청, 14·20·25·30%
+        before:
+          "2026년 1월 1일 이후 받은 고배당기업 배당은 다음 해 5월 종합소득세 신고 때 분리과세(14~30%)를 신청할 수 있습니다(국세청 안내). 2026년부터 시행 중인 세제 변경은 ",
+        href: "/tax-reform-2026",
+        label: "2026 세법개정안 총정리",
+        after: "의 '이미 2026년에 시행 중인 것들'에서 확인하세요.",
+      },
+    ],
+  ],
+  [
+    "/calc/registration-tax-quick",
+    [
+      {
+        // 지방세법 제23조 제1호: 취득을 원인으로 하는 등기는 등록면허세의 '등록'에서 빠진다(취득세로 과세)
+        before: "매매·증여·상속으로 소유권을 넘기는 등기는 등록면허세가 아니라 취득세로 한 번에 냅니다. 주택 수·면적별 세율은 ",
+        href: "/tools/real-estate/acquisition-tax",
+        label: "취득세 계산기",
+        after: "에서 계산하세요.",
+      },
+    ],
+  ],
+  [
+    "/calc/employee-cost-quick",
+    [
+      {
+        before: "국민연금·건강보험·장기요양·고용보험·산재보험의 항목별 회사 부담 요율은 ",
+        href: "/social-insurance-rates-2026",
+        label: "2026 4대보험 요율표",
+        after: "에서 확인하세요.",
+      },
+    ],
+  ],
+  [
+    "/calc/hourly-to-yearly",
+    [
+      {
+        // 고용노동부 고시 제2026-60호(2026-08-05): 2027년 시간급 10,700원, 월 209시간 기준 2,236,300원 — src/config/minimumWage.ts 와 같다
+        before: "2027년 1월 1일부터 적용되는 최저임금은 시급 10,700원(월 2,236,300원, 고용노동부 고시)입니다. 월급·연봉 환산은 ",
+        href: "/minimum-wage-2027",
+        label: "2027 최저임금 환산표",
+        after: "에서 바로 볼 수 있습니다.",
+      },
+    ],
+  ],
+  [
+    "/calc/parental-leave-household-gap",
+    [
+      {
+        // 고용노동부: '6+6 부모육아휴직제'는 '부모함께 육아휴직제'로 이름이 바뀌었다(대상 페이지는 6+6 표기)
+        before: "휴직 수입 칸에 넣을 육아휴직 급여 자체는 ",
+        href: "/parental-leave",
+        label: "육아휴직 급여 계산기 2026",
+        after: "에서 부모함께 육아휴직(옛 6+6) 조건까지 넣어 계산할 수 있습니다.",
+      },
+    ],
+  ],
+  [
+    "/calc/medical-expense-coverage",
+    [
+      {
+        // 국세청: 실손의료보험금 수령액은 그 원인이 된 연도의 의료비에서 뺀다
+        before: "연말정산 의료비 세액공제에서는 실손보험금으로 돌려받은 금액을 빼고 계산합니다. 공제액은 ",
+        href: "/medical-tax-credit-2026",
+        label: "의료비 세액공제 계산기",
+        after: "에서 확인하세요.",
+      },
+    ],
+  ],
 ]);
 
 /** 현재 경로(끝 슬래시 없음) → 공식 기준표 */
 export const CALC_AFTER_ADS_FACTS: ReadonlyMap<string, CalcAfterAdsFacts> = new Map<string, CalcAfterAdsFacts>([
+  // RL-30 CS-27 ① — 계산기 compute(batch2.ts electricity-bill)와 같은 값. 한전 사이버지점 요금표·법제처 생활법령(2026-10-15 기준) 2026-11-18 대조
+  [
+    "/calc/electricity-bill",
+    {
+      title: "주택용 전력(저압) 누진 요금표",
+      columns: ["월 사용량", "기본요금(원/호)", "전력량요금(원/kWh)"],
+      rows: [
+        ["200kWh 이하", "910", "120.0"],
+        ["201~400kWh", "1,600", "214.6"],
+        ["400kWh 초과", "7,300", "307.3"],
+      ],
+      note: "부가가치세 10%와 전력산업기반기금(전기요금의 2.7%)이 더해집니다. 기후환경요금·연료비조정요금은 별도이고, 7~8월은 누진 구간을 300kWh·450kWh로 넓힌 하계 요금이 따로 적용됩니다.",
+      source: {
+        label: "법제처 찾기쉬운 생활법령정보 — 주택용 전기요금(2026년 10월 15일 기준)",
+        url: "https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1008&ccfNo=2&cciNo=1&cnpClsNo=1",
+      },
+    },
+  ],
+  // RL-30 CS-27 ③ — 법인세율 신구 비교(계산기 compute 는 2026년 이후 개시분). 국세청 법인세 세율 쪽 2026-11-18 대조
+  [
+    "/calc/corporate-tax-quick",
+    {
+      title: "법인세율(사업연도 개시일 기준)",
+      columns: ["과세표준", "2023~2025년 개시", "2026년 이후 개시"],
+      rows: [
+        ["2억원 이하", "9%", "10%"],
+        ["2억원 초과~200억원 이하", "19%", "20%"],
+        ["200억원 초과~3,000억원 이하", "21%", "22%"],
+        ["3,000억원 초과", "24%", "25%"],
+      ],
+      note: "2026년 이후 개시분 누진공제는 2,000만원·4억 2,000만원·94억 2,000만원이며, 법인지방소득세는 별도입니다.",
+      source: {
+        label: "국세청 — 법인세 세율(2026년 이후 개시 사업연도, 2026년 11월 확인)",
+        url: "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7746&mi=2372",
+      },
+    },
+  ],
+  // RL-30 CS-27 ② — 질병관리청 6단계(계산기 판정 batch2.ts bmi-quick 과 같은 경계)
+  [
+    "/calc/bmi-quick",
+    {
+      title: "성인 비만 판정 기준표(체질량지수)",
+      columns: ["분류", "BMI(kg/m²)"],
+      rows: [
+        ["저체중", "18.5 미만"],
+        ["정상", "18.5~22.9"],
+        ["비만 전단계(과체중)", "23.0~24.9"],
+        ["1단계 비만", "25.0~29.9"],
+        ["2단계 비만", "30.0~34.9"],
+        ["3단계 비만(고도 비만)", "35.0 이상"],
+      ],
+      note: "체질량지수는 체중(kg)을 키(m)의 제곱으로 나눈 값이며, 근육량이 많거나 고령이면 실제 체지방과 차이가 날 수 있습니다.",
+      source: {
+        label: "질병관리청 국가건강정보포털 — 비만(2026년 7월 29일 업데이트)",
+        url: "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6694",
+      },
+    },
+  ],
 ]);
 
 function keyOf(pathname: string | null | undefined): string | null {
