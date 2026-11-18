@@ -69,7 +69,8 @@ const MODULES: Record<string, string[]> = {
   "src/app/salary-db/SalaryDbClient.tsx": ["salary-db-hub"],
   "src/app/salary-db/ranking/page.tsx": ["ranking-list"],
   "src/app/job/page.tsx": ["job-hub"],
-  "src/app/industry/[slug]/page.tsx": ["industry-list"],
+  // 2026-11-18 R5 JOBS (RL-55, 10월 MI-13 재착지) — 공기업 업종 MultiplexAd 뒤 공기업·공공기관 연봉 계산기 링크
+  "src/app/industry/[slug]/page.tsx": ["industry-list", "industry-after-ads"],
 };
 
 /**
