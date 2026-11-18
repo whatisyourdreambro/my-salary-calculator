@@ -98,3 +98,14 @@ describe("RL-29 남은 조각 — 전기료 추정 FAQ3 여름 누진 구간은 
     expect(a).not.toContain("한시적으로");
   });
 });
+
+describe("N2-simple-calc-06 2단계(simple-calc-b06-F03) — 짐 보관 예산 FAQ 산식에 3개월 곱셈", () => {
+  it("360,000원 × 3개월 = 1,080,000원 + 운송비 300,000원 = 1,380,000원 (= 계산 결과), publishedAt 은 define() 고정값 그대로", () => {
+    const c = calc("storage-unit-cost");
+    const a = faq("storage-unit-cost", "짐 보관 예산은 얼마나 잡아야 하나요?");
+    expect(a).toContain("월 임대료 합계 360,000원에 3개월을 곱한 1,080,000원과 운송비 300,000원을 더해 총 보관 예산이 1,380,000원입니다.");
+    const d = Object.fromEntries(c.fields.map((f) => [f.name, f.defaultValue])) as Record<string, number>;
+    expect(c.compute(d).primary.value).toBe(1_380_000);
+    expect(c.publishedAt).toBe("2026-09-10");
+  });
+});
