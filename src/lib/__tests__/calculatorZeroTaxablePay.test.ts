@@ -13,7 +13,8 @@ describe('salary estimate with no taxable pay', () => {
 
   it('preserves the pension floor when positive taxable pay remains', () => {
     const result = calculateNetSalary2026(3_000_000, 2_400_000, 1, 0, settings);
-    expect(result.pension).toBe(19_475);
+    // 하한 41만 × 4.75% = 19,475 → 10원 미만 절사 19,470 (2026-11-18 N2-lib-08 A)
+    expect(result.pension).toBe(19_470);
     expect(result.monthlyNet).toBeGreaterThan(0);
   });
 });

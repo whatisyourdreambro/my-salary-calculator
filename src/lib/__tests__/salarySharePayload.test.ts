@@ -20,7 +20,10 @@ describe("bounded salary share payloads", () => {
       expect(encoded).not.toMatch(/[+/=]/);
       expect(decodeSharedSalary(encoded!)?.monthlyNet).toBe(calculateSalary2026(annualSalary, 200_000, 1, 0).netPay);
     }
-    expect(decodeSharedSalary(token(old))?.monthlyNet).not.toBe(decodeSharedSalary(token(regular))?.monthlyNet);
+    // 2026-11-18 N2-lib-08 A: 요율 코어(calculator.ts)도 보험료를 10원 미만 절사하므로 옛 링크의 다시 계산 값이
+    // 홈 모델과 같아졌다(종전에는 원 단위 반올림 차이로 달랐다). 두 경로의 모델 표기는 여전히 따로 밝힌다.
+    expect(decodeSharedSalary(token(old))?.monthlyNet).toBe(decodeSharedSalary(token(regular))?.monthlyNet);
+    expect(decodeSharedSalary(token(old))?.modelLabel).not.toBe(decodeSharedSalary(token(regular))?.modelLabel);
   });
   it.each(["freelancer", "part_time"] as const)("reproduces %s monthly income without silently applying the regular employee model", (incomeType) => {
     const payload = { v: 1, taxYear: 2026, incomeType, monthlyIncome: 3_000_000 };

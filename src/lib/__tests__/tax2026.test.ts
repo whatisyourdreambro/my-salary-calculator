@@ -33,7 +33,7 @@ import {
   INSURANCE_RATES_BY_YEAR,
 } from "@/config/currentRates";
 import { krSocialInsurance } from "@/lib/global/taxEngine";
-import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { calculateSalary2026, floorTo10 } from "@/lib/TaxLogic";
 import { generateAnnualSalaryTableData2026 } from "@/lib/generateData2026";
 import {
   generateWeeklyPayTableData2026,
@@ -171,27 +171,27 @@ describe("실수령액 엔진 (calculator.ts 단일 코어)", () => {
   it("국민연금 기준소득월액 상한이 적용된다", () => {
     const r = calculateNetSalary(200_000_000, 0, 1, 0, adv);
     expect(r.pension).toBe(
-      Math.round(
+      floorTo10(
         PENSION_BASE_2026.MAX_MONTHLY * CURRENT_INSURANCE_RATES.NATIONAL_PENSION
       )
-    ); // 2026 요율: 6,590,000 × 4.75% = 313,025
+    ); // 2026 요율: 6,590,000 × 4.75% = 313,025 → 10원 미만 절사 313,020 (2026-11-18 N2-lib-08 A)
   });
 
   it("국민연금 기준소득월액 하한(월 41만)이 적용된다", () => {
     // 연 300만 = 월 25만 < 하한 41만 → 하한 기준으로 부과 (2026-08 P2 경계 수정)
     const r = calculateNetSalary(3_000_000, 0, 1, 0, adv);
     expect(r.pension).toBe(
-      Math.round(
+      floorTo10(
         PENSION_BASE_2026.MIN_MONTHLY * CURRENT_INSURANCE_RATES.NATIONAL_PENSION
       )
-    ); // 2026 요율: 410,000 × 4.75% = 19,475
+    ); // 2026 요율: 410,000 × 4.75% = 19,475 → 10원 미만 절사 19,470
   });
 
   it("하한 경계(월 41만 정확히)에서는 실소득 기준과 하한 기준이 일치한다", () => {
     const annual = PENSION_BASE_2026.MIN_MONTHLY * 12; // 4,920,000
     const r = calculateNetSalary(annual, 0, 1, 0, adv);
     expect(r.pension).toBe(
-      Math.round(
+      floorTo10(
         PENSION_BASE_2026.MIN_MONTHLY * CURRENT_INSURANCE_RATES.NATIONAL_PENSION
       )
     );
@@ -202,8 +202,10 @@ describe("실수령액 엔진 (calculator.ts 단일 코어)", () => {
     const c2 = calculateNetSalary(60_000_000, 0, 1, 2, adv);
     // 소득세법 시행령 별표2 비고3: 8~20세 자녀 2명 45,830원 (연 55만원 자녀세액공제 ÷ 12 절사)
     expect(c0.incomeTax - c2.incomeTax).toBe(45_830);
-    // 지방소득세는 소득세의 10% — 월 4,583원
-    expect(c0.localTax - c2.localTax).toBe(4_583);
+    // 지방소득세는 소득세의 10%를 10원 미만 절사(2026-11-18 N2-lib-08 A) — 두 지방소득세의 차는 월 4,580원
+    expect(c0.localTax - c2.localTax).toBe(4_580);
+    expect(c0.localTax).toBe(floorTo10(c0.incomeTax * 0.1));
+    expect(c2.localTax).toBe(floorTo10(c2.incomeTax * 0.1));
   });
 
   it("0 이하 입력은 0 결과", () => {
