@@ -36,6 +36,8 @@ const MODULES: Record<string, string[]> = {
   "src/components/CalcAfterAdsLink.tsx": ["calc-after-ads", "calc-after-ads-facts"],
   // 2026-11-18 R5 AFTERADS(RL-52, 10월 MI-14) — /guides 인덱스 PageFooterAds·보강·공유 뒤 주제별 허브 7곳
   "src/components/GuideIndexHubLinks.tsx": ["guides-hub-links"],
+  // 2026-11-18 R5 AFTERADS(RL-52, 10월 MI-15) — 주제 허브 3곳 MultiplexAd·공유 뒤 새로 추가된 계산기·안내
+  "src/app/hub/[id]/page.tsx": ["hub-after-ads"],
   // 2026-11-01 G4 '만든 사람과 확인 방법' — 핵심 페이지·layout 맨 끝(모든 광고 아래), /about·/contact 링크 2개
   "src/components/EditorialTrustNote.tsx": ["editorial-trust-note"],
   // 2026-11-15 RL-12 T14f (10월 c5ef14c80 W3-I RPM-08) — 봉급표 2026 4쪽의 기존 교차 링크·전체표 각주 링크에 링크 단위로 단다.
