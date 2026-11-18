@@ -304,12 +304,12 @@ describe("대조 — 위젯·맞벌이 계산기와 같은 입력이면 같은 �
     expect(high.employmentInsurance).toBe(Math.round(200_000_000 * INSURANCE_RATES_2026.EMPLOYMENT_INSURANCE));
   });
 
-  it("/widget/year-end-tax 결정세액 그리드 = calculateYearEndTax (1,200만~2억, 100만원 간격 전 칸)", async () => {
+  it("/widget/year-end-tax 결정세액 그리드 = calculateYearEndTax (1,200만~2억, 10만원 간격 전 칸)", async () => {
     const html = await (await widgetGET()).text();
     const grid = JSON.parse(/var GRID = (\[[^\]]*\]);/.exec(html)![1]) as number[];
-    expect(grid.length).toBe(189);
+    expect(grid.length).toBe(1881);
     grid.forEach((tax, i) => {
-      const gross = 12_000_000 + i * 1_000_000;
+      const gross = 12_000_000 + i * 100_000;
       expect(tax).toBe(Math.round(calculateYearEndTax(plain(gross)).determinedTax));
     });
   });
