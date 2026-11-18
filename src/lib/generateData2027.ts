@@ -22,17 +22,21 @@
 //   요율 값은 src/lib/taxConstants2027.ts(INSURANCE_RATES_2027·_STATUS)가 정본이다(2026-09-25 N3) —
 //   ⑤ 는 그 파일만 고치면 4표·요율표·1/1 현행 포인터(src/config/currentRates.ts)에 일괄 반영된다.
 //
-// 표시 엔진: calculateNetSalaryWithRates(요율 파라미터 코어) — 2026 표(TaxLogic)와
-// 달리 2027 전용 요율을 주입해야 하므로 코어 직접 사용. 비과세 식대 월 20만원·본인
-// 1인 공제 기준은 2026 표와 동일. changeValue = 2027 vs 2026 (연금 +0.25%p·장기요양 13.14→13.90% 효과, 음수).
+// 표시 엔진: TaxLogic.calculateSalary2026(…, INSURANCE_RATES_2027) — /table/2026 표·상세 페이지(/salary/[amount])와
+// 같은 함수·같은 기준(비과세 식대 월 20만원·본인 1인, 보험료 10원 미만 절사). 2026-11-18 N2-lib-08 B 전에는
+// 요율 코어(calculator.ts)를 써서 '2026比' 열이 두 표의 실제 차이와 어긋났고, 1/1 포인터 전환 뒤 각 행이 링크하는
+// /salary/[amount](TaxLogic+2027) 값과도 달랐다. changeValue = 이 표의 행 − 같은 연봉의 /table/2026/annual 행
+// (연금 +0.25%p·장기요양 13.14→13.90% 효과, 음수). calculateNetSalary2027·NET_SALARY_RATES_2027 은
+// /minimum-wage-2027·시급·주급 표의 시뮬레이터 카드용으로 남긴다(요율 코어도 10원 절사 — N2-lib-08 A).
 
 import type { AdvancedSettings } from "@/app/types";
 import {
   calculateNetSalaryWithRates,
-  NET_SALARY_RATES_2026,
   toNetSalaryRates,
   type NetSalaryRates,
 } from "./calculator";
+import { calculateSalary2026 } from "./TaxLogic";
+import { INSURANCE_RATES_2026 } from "./taxConstants2026";
 import { INSURANCE_RATES_2027 } from "./taxConstants2027";
 import type { SalaryData as SalaryDataRow } from "./generateData";
 import type { SalaryData as SalaryDataAnnual } from "./generateData2026";
@@ -49,12 +53,6 @@ export const NET_SALARY_RATES_2027: NetSalaryRates = toNetSalaryRates(INSURANCE_
 
 // 표 4종 공통 기준 — 비과세 식대 월 20만원 (2026 표·상세 페이지와 동일)
 const NON_TAXABLE_MONTHLY = 200_000;
-
-const defaultAdvancedSettings: AdvancedSettings = {
-  isSmeYouth: false,
-  disabledDependents: 0,
-  seniorDependents: 0,
-};
 
 /** 2027 요율 단일 계산 — InteractiveTable calculationFn 등에서 사용 */
 export function calculateNetSalary2027(
@@ -83,19 +81,18 @@ function buildRow2027(annualSalary: number, preTax: number): SalaryDataRow {
     };
   }
   const nonTaxable = Math.min(NON_TAXABLE_MONTHLY, Math.floor(annualSalary / 12));
-  const r = calculateNetSalaryWithRates(
-    annualSalary, nonTaxable * 12, 1, 0, defaultAdvancedSettings, NET_SALARY_RATES_2027
-  );
+  // generateData.ts buildRow 와 같은 함수·같은 매핑 — 요율만 2027
+  const r = calculateSalary2026(annualSalary, nonTaxable, 1, 0, INSURANCE_RATES_2027);
   return {
     preTax,
-    monthlyNet: r.monthlyNet,
-    health: r.health,
-    employment: r.employment,
+    monthlyNet: r.netPay,
+    health: r.healthInsurance,
+    employment: r.employmentInsurance,
     longTermCare: r.longTermCare,
-    pension: r.pension,
+    pension: r.nationalPension,
     incomeTax: r.incomeTax,
-    localTax: r.localTax,
-    totalDeduction: r.totalDeduction,
+    localTax: r.localIncomeTax,
+    totalDeduction: r.totalDeductions,
   };
 }
 
@@ -103,23 +100,20 @@ function buildRow2027(annualSalary: number, preTax: number): SalaryDataRow {
 export function generateAnnualSalaryTableData2027(): SalaryDataAnnual[] {
   const data: SalaryDataAnnual[] = [];
   for (let salary = 24000000; salary <= 200000000; salary += 1000000) {
-    const r2027 = calculateNetSalaryWithRates(
-      salary, NON_TAXABLE_MONTHLY * 12, 1, 0, defaultAdvancedSettings, NET_SALARY_RATES_2027
-    );
-    const r2026 = calculateNetSalaryWithRates(
-      salary, NON_TAXABLE_MONTHLY * 12, 1, 0, defaultAdvancedSettings, NET_SALARY_RATES_2026
-    );
+    const t27 = calculateSalary2026(salary, NON_TAXABLE_MONTHLY, 1, 0, INSURANCE_RATES_2027);
+    // t26.netPay 는 /table/2026/annual 의 같은 연봉 행 그대로 — '2026比' 열 = 두 표에 보이는 금액의 차
+    const t26 = calculateSalary2026(salary, NON_TAXABLE_MONTHLY, 1, 0, INSURANCE_RATES_2026);
     data.push({
       preTax: salary,
-      monthlyNet: r2027.monthlyNet,
-      totalDeduction: r2027.totalDeduction,
-      pension: r2027.pension,
+      monthlyNet: t27.netPay,
+      totalDeduction: t27.totalDeductions,
+      pension: t27.nationalPension,
       // 표시 관행 유지 (2026 표와 동일): health = 건보+장기요양, incomeTax = 소득세+지방세
-      health: r2027.health + r2027.longTermCare,
-      employment: r2027.employment,
-      incomeTax: r2027.incomeTax + r2027.localTax,
+      health: t27.healthInsurance + t27.longTermCare,
+      employment: t27.employmentInsurance,
+      incomeTax: t27.incomeTax + t27.localIncomeTax,
       // 2027 vs 2026 — 연금 4.75→5.0%·장기요양 13.14→13.90% 인상 효과 (통상 음수)
-      changeValue: r2027.monthlyNet - r2026.monthlyNet,
+      changeValue: t27.netPay - t26.netPay,
     });
   }
   return data;
