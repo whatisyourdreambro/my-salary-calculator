@@ -41,6 +41,8 @@ const MODULES: Record<string, string[]> = {
     "job-companies",
     "job-pay-table",
     "job-siblings",
+    // 2026-11-18 R5 JOBS (RL-55, 10월 MI-12 재착지) — 공무원·교원·경찰·소방 9쪽 MultiplexAd 뒤 계산기 한 줄
+    "job-after-ads",
   ],
   // 2026-09-25 B19(e) — 리포트 P1 '삼성 계산기·성과급 모음·기업 연봉 후속 링크 계측 확인'에서
   // 추적이 없던 후속 링크 모듈(속성만 추가, 높이·마크업 무변경)

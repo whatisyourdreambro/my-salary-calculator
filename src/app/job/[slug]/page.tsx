@@ -32,6 +32,21 @@ const JOB_PAY_TABLE_LINKS: Record<string, { href: string; label: string }> = {
   "civil-servant-5": { href: "/civil-servant-pay-2026", label: "2026 공무원 봉급표 — 9급~고위직" },
 };
 
+// MI-12 (2026-09-29, 2026-11-18 R5 JOBS 재착지) — 직업 → 공무원 월급 실수령액 계산기 직종 프리셋 해시
+// (calc/civil-servant-net-pay/Client.tsx KIND_HASHES 에 실재). 군무원은 일반직과 같은 봉급표라 #general.
+// 직업군인(soldier, 계산기는 병 봉급만)·교수·의사는 대상 아님. 마지막 광고(MultiplexAd) 뒤에만 렌더.
+const CIVIL_NET_PAY_ANCHORS: Record<string, string> = {
+  "civil-servant-9": "#general",
+  "civil-servant-7": "#general",
+  "civil-servant-5": "#general",
+  "military-civilian": "#general",
+  "elementary-teacher": "#teacher",
+  "secondary-teacher": "#teacher",
+  "kindergarten-teacher": "#teacher",
+  "police-officer": "#police",
+  firefighter: "#fire",
+};
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
@@ -436,6 +451,21 @@ export default async function JobPage({ params: pendingParams }: Props) {
           <div className="mt-8">
             <MultiplexAd />
           </div>
+
+          {/* MI-12 (2026-11-18 R5 JOBS 재착지, 운영자 질문 2 예): 공무원 월급 실수령액 계산기 한 줄 — 마지막 광고(MultiplexAd) 아래 마지막 자식 */}
+          {CIVIL_NET_PAY_ANCHORS[job.id] && (
+            <p data-msy-module="job-after-ads" className="mt-8 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              {job.name}
+              {job.id === "kindergarten-teacher" ? "(국공립 기준)" : ""} 호봉별 세후 월급은{" "}
+              <Link
+                href={`/calc/civil-servant-net-pay${CIVIL_NET_PAY_ANCHORS[job.id]}`}
+                className="font-bold text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                공무원 월급 실수령액 계산기
+              </Link>
+              에서 공무원연금 기여금·건강보험료·소득세를 뺀 금액으로 확인할 수 있습니다.
+            </p>
+          )}
         </div>
       </div>
     </>
