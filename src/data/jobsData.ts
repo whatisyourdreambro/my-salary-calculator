@@ -456,7 +456,9 @@ export const jobsData: JobProfile[] = [
     nameEn: "Police Officer",
     category: "공무원/공공",
     salary: {
-      entry: { min: 2800, max: 3500, avg: 3100 },
+      // 신입 = 순경 1·2·3호봉(1~3년 차) 연 보수 — 봉급표 별표 10 + 공통수당 + 시간외 정액분 10시간(9급 초임 발표치와 같은 산식),
+      // 위험근무·야간·교대 수당 제외. avg = 세 해 평균 (승인 B1 — 2026-11-18 R5 재착지)
+      entry: { min: 3430, max: 3547, avg: 3479 },
       junior: { min: 3500, max: 4500, avg: 3900 },
       senior: { min: 4500, max: 6000, avg: 5200 },
       overall: 3900,
@@ -466,7 +468,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["overtime-pay-quick", "night-shift-pay-quick"],
     faqs: [
-      { q: "경찰관 연봉은 얼마인가요?", a: "순경 신임 연봉은 수당 포함 약 2,800~3,500만원이며, 야간·교대수당이 추가됩니다. 경감·경정급 중간간부는 4,500~6,000만원 수준입니다." },
+      { q: "경찰관 연봉은 얼마인가요?", a: "순경 신임 연봉은 수당 포함 약 3,430~3,547만원이며 야간·교대수당이 추가됩니다. 경감·경정급 중간간부는 4,500~6,000만원 수준입니다." },
     ],
     keywords: ["경찰관 연봉", "경찰 월급", "경찰 평균 연봉", "순경 연봉", "경찰공무원 연봉"],
     officialStats: {
