@@ -20,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
  path: "/tax-rates-2026",
  ogType: "article",
  publishedTime: "2026-01-01",
- modifiedTime: "2026-09-26",
+ modifiedTime: "2026-11-15",
  keywords: [
  "2026 세율",
  "소득세 세율",
@@ -113,7 +113,7 @@ export default function TaxRates2026Page() {
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  2026 세율표 <span className="text-electric">한눈에</span>
  </h1>
- <PublishedMeta publishedDate="2026-01-01" updatedDate="2026-09-26" className="mb-2" />
+ <PublishedMeta publishedDate="2026-01-01" updatedDate="2026-11-15" className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
  한국 모든 세금의 2026년 누진세율을 한 페이지로.
  소득세·증여세·상속세·양도세·법인세까지.
