@@ -682,7 +682,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["annual-leave-pay-quick", "severance-pay-quick"],
     faqs: [
-      { q: "유치원교사 연봉은 얼마인가요?", a: "국공립 유치원 교사는 공무원 봉급표를 따라 3,000~4,000만원 수준입니다. 사립 유치원은 기관에 따라 차이가 크며 2,400~3,500만원 수준입니다." },
+      { q: "유치원교사 연봉은 얼마인가요?", a: "국공립 유치원 교사는 교원 봉급표로 신규 3,700~3,900만원 수준입니다. 사립 유치원은 기관에 따라 차이가 크며 2,400~3,500만원 수준입니다." },
     ],
     keywords: ["유치원교사 연봉", "유치원 교사 월급", "유아교사 연봉", "유치원교사 실수령액"],
     officialStats: {
