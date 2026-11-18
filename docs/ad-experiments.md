@@ -489,3 +489,20 @@ L9(samsung-bonus 첫 광고 깊이 상향)는 그 병합이 선행돼야 효과�
 - 이력 재생: `--diff --base b757c57a`(9/8 이후) ERROR 1건 → 2건. 늘어난 1건은 `src/app/guides/[slug]/GuidePageClient.tsx` 의 모바일 목차 `<details>`(`4eda6889e`, 2026-09-10, 운영 중)로, 본문이 나뉘지 않는 짧은 가이드에서 GuideMidAd 바로 위에 있다. 이미 게시된 이력이라 이 기록에서는 고치지 않는다. `--diff --base bda78b0da`(다음 게시 가지 전체)와 `--diff --base ce2463cda` 는 옛·새 규칙 모두 ERROR 0, 같은 날 R4 다른 단위 가지 9개의 그 시점 머리도 옛·새 모두 ERROR 0 이었다.
 - 영향: 앞으로 광고 바로 위에 여러 줄 JSX 블록을 넣는 푸시는 승인 ID 가 든 allowlist 항목 없이는 CI 가 빨갛다(2026-08-16 규칙과 같은 뜻). 이 게이트 강화 커밋만 따로 되돌릴 수 있다.
 - 같은 날 리뷰 수정: 묶음 규칙이 줄 단위 규칙 (b) 와 같은 루프에서 먼저 돌아, 같은 추가 묶음 위쪽의 승인(allowlist) 줄 하나가 광고 바로 위 미승인 줄의 (b) ERROR 까지 면제할 수 있었다(옛 스크립트는 ERROR). 묶음 규칙을 (b) 가 모든 줄을 본 뒤의 별도 패스로 옮겨 (b) 의 결과는 옛 스크립트와 같고 묶음 규칙은 ERROR 를 더하기만 한다. 테스트 (i) 추가, 위 이력 재생·단위 가지 9개 결과는 같다.
+
+## 2026-11-18 R5 PAGES — 승인된 광고 아래 간격 3건(RL-37: C4·C1·C2) (append-only)
+
+운영자 승인: C1·C2·C4 2026-10-05, C1 추가 2쪽(/calc/2026-year 등) 2026-10-06(`moneysalary-ops/2026-10/approvals-pending-1005.md`), 이동 크기를 밝힌 재질문(계획 질문 3)에 '예, 실측 뒤' 2026-11-13(그날 16항목 목록 B7). 10월 커밋 `151b654fb`(C4)·`f1eff3070`(C1)·`ee397755a`(C2)를 다시 싣는다. 광고 컴포넌트·슬롯·로더·예약 높이·개수·순서는 바뀌지 않고, 쿠팡·LinkPrice 코드도 그대로다. 수익·애드센스 수치는 적지 않는다. 가지 `claude/r5-pages-1118` 의 마지막 세 커밋(C4, C1, C2 순서)이고 하나씩 따로 되돌릴 수 있다.
+
+| 부분 | 경로 | 바꾼 것 | 기대 이동(승인값) | 상한(스윕 허용 2px 포함) |
+|---|---|---|---|---|
+| C4 | /retirement-pension-2026, /social-insurance-rates-2026, /social-insurance-rates-2027, /tax-rates-2026 | GuideMidAd 바로 다음 CTA 카드 링크에 `mt-8`(광고 바깥 여백 24px 와 병합 32px) | GuideMidAd 와 그 위 0px, 그 아래 광고(쿠팡 배너 포함) 약 +8px | +10px |
+| C4 | /donation-tax-credit-2026 | HomeTopAd 바로 다음 계산기 카드(Client 루트 `section my-6`)에 32px — 10월의 `mt-8` 래퍼 대신 부모 블록의 `[&>.ad-slot-home-top+*]:!mt-8` 한 클래스(같은 CSS 결과, 아래 참고) | HomeTopAd 와 그 위 0px, CalcResultAd·GuideMidAd·InArticleAd·쿠팡 배너·MultiplexAd 약 +8px | +10px |
+| C1 | /, /calc/2026-year | 연봉 계산기 결과 묶음(`#calculation-result`)에 `[&>.ad-slot-result+*]:!mt-8` 한 클래스 — 결과 광고(ResultAd) 바로 다음 형제만 32px | 계산 전 첫 화면 0px. 결과 화면에서 ResultAd 와 그 위(결과 카드 안 InArticleAd 포함) 0px, 그 아래 광고 약 +8px | +10px |
+| C2 | /home-loan | 히어로의 목적별 바로가기 버튼 2개(nav)를 첫 광고 CalcResultAd 바로 아래로(`mt-8`, 광고 아래 32px) | CalcResultAd 가 nav 높이 + 20px 만큼 위로: 버튼이 한 줄인 폭(약 430px 이상) 약 −64px, 두 줄인 폭 약 −120px. GuideMidAd·MultiplexAd·PageFooterAds 약 +12px | 아래 광고 +14px, CalcResultAd 는 위로만 |
+
+- 쪽별 광고 순서(기대 이동): /retirement-pension-2026 InArticle·CalcResult·GuideMid 0 → 쿠팡·HomeTop·Multiplex +8. /social-insurance-rates-2026 InArticle·GuideMid 0 → 쿠팡·HomeTop +8. /social-insurance-rates-2027 InArticle·GuideMid 0 → CalcResult·쿠팡·HomeTop·Multiplex +8. /tax-rates-2026 InArticle·CalcResult·GuideMid 0 → 쿠팡·HomeTop·Multiplex +8. /donation-tax-credit-2026 HomeTop 0 → CalcResult·GuideMid·InArticle·쿠팡·Multiplex +8.
+- /donation-tax-credit-2026 방식: 10월 커밋은 계산기를 `<div className="mt-8">` 래퍼로 감쌌는데, 그 줄 묶음이 CalcResultAd 바로 위 두 줄 안에 와 2026-11-18 강화된 `ad-audit --diff` 묶음 규칙(위 절)에 걸린다. 그래서 래퍼 없이 HomeTopAd 의 부모 블록(`max-w-3xl … py-6`)에 C1 과 같은 형제 변형 클래스를 달았다. 결과 CSS 는 같다: 계산기 카드 위 여백 32px(광고 24px 와 병합), 아래 여백 24px 그대로라 계산기와 그 아래가 8px 내려간다. allowlist 는 늘리지 않았다.
+- 제외(이 절 범위 밖): /earned-income-credit(부모 `space-y-8` 로 이미 32px), /calc/hyundai-bonus InArticle 아래 쿠팡 배너(C6 아니오), 연금 계산기 위 상자(N2-app-pages-21, 1/1), 그 밖의 쪽.
+- 가드: `src/lib/__tests__/r5PagesAdBelowGapGuideMid.test.ts`(C4, 10월 `adBelowGapGuideMid.test.ts` 이식), `r5PagesAdBelowGapSalaryResult.test.ts`(C1, 10월 `adBelowGapSalaryResult.test.ts` 이식), `r5PagesHomeLoanJumpNav.test.ts`(C2, 10월 `homeLoanJumpNav.test.ts` 이식). `adUnitAdjacency.test.ts` 통과.
+- 측정(R5a 통합): 여덟 경로를 두 층으로 잰다. 마지막 세 커밋을 뺀 머리는 기준 대비 0px 이어야 하고(같은 가지의 2027 요율표 칸·네 쪽 날짜는 그 층에 든다), 전체 머리는 그 층과 위 표의 승인 이동만큼만 달라야 한다. 다른 광고가 아래로 움직이거나 이름 붙은 광고가 상한을 넘으면 그 부분 커밋을 되돌리고 이 절 아래에 한 줄로 남긴다. 결과는 R5a 게시 기록에 적는다.
