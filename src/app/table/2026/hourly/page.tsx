@@ -173,7 +173,7 @@ function HourlyTable2026() {
  2026년 최저시급은 <strong>10,320원</strong>으로 결정되었습니다. 2025년 10,030원 대비 290원(2.9%) 인상된 금액입니다.
  </p>
  <p className="text-muted-foreground mt-3">
- 한편 2027년 최저임금은 <strong>10,700원</strong>으로 의결되어, 내년에는 시급이 한 번 더 오릅니다.
+ 한편 2027년 최저임금은 <strong>10,700원</strong>으로 확정되어, 내년에는 시급이 한 번 더 오릅니다.
  </p>
  <Link
  href="/minimum-wage-2026"
