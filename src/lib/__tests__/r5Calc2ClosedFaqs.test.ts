@@ -81,3 +81,11 @@ describe("RL-26 T05b-8 — 일급 계산기 접힌 FAQ1 의 연 근무일수는 
     expect(a).not.toContain("240일대 후반");
   });
 });
+
+describe("N2-simple-calc-02 4단계(simple-calc-b03-F05) — 더치페이 FAQ2 예시 숫자 = 계산 결과", () => {
+  it("12만원 ÷ 7명 = 17,143원(반올림)", () => {
+    const a = faq("split-bill", "1인당 금액에 소수점이 생기면 어떻게 처리하나요?");
+    expect(a).toContain("12만원을 7명이 나누면 17,143원이지만");
+    expect(calc("split-bill").compute({ total: 120000, people: 7 }).primary.value).toBe(17143);
+  });
+});
