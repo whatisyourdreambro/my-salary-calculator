@@ -3,6 +3,7 @@
 
 import { Suspense } from "react";
 import { generateHourlyWageTableData2027, MIN_WAGE_2027, MIN_WAGE_2027_MONTHLY } from "@/lib/generateData2027";
+import { combineDisplayDeductions } from "@/lib/generateData";
 import { HelpCircle, TrendingUp } from "lucide-react";
 import Link from "@/components/AppLink";
 import HourlyTableInteractive from "./HourlyTableInteractive";
@@ -39,9 +40,9 @@ const tableHeaders = [
   { key: "monthlyNet", label: "월 예상 실수령액" },
   { key: "totalDeduction", label: "월 공제액 합계" },
   { key: "pension", label: "국민연금" },
-  { key: "health", label: "건강보험" },
+  { key: "health", label: "건강보험·장기요양" },
   { key: "employment", label: "고용보험" },
-  { key: "incomeTax", label: "소득세" },
+  { key: "incomeTax", label: "소득세·지방세" },
 ];
 
 const FAQ_ITEMS = [
@@ -79,7 +80,8 @@ const structuredData = [
 ];
 
 function HourlyTable2027() {
-  const allData = generateHourlyWageTableData2027();
+  // 보이는 공제 칸이 '월 공제액 합계'와 맞도록 장기요양·지방세를 합친 화면용 행 (fallback 표와 시뮬레이터 표 공통)
+  const allData = combineDisplayDeductions(generateHourlyWageTableData2027());
   const highlightRows = [MIN_WAGE_2027, 12000, 15000, 20000];
 
   return (
