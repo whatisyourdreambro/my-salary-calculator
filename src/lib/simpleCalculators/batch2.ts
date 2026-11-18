@@ -975,7 +975,7 @@ const FAMILY: CalculatorDef[] = [
  const total = wedding + honeymoon + home;
  return {
  primary: { label: "총 결혼 비용", value: total, suffix: "원" },
- note: "결혼정보회사 평균 약 2.5~3억. 신혼집 비중 가장 큼.",
+ note: "세 항목 단순 합산. 축의금 수입은 빼지 않음.",
  };
  },
  },

@@ -31,7 +31,7 @@ const r5Calc2CorrectiveSlugs: string[] = [
   // ── 실손보험 청구 가능액 (RL-26)
   "medical-expense-coverage",
   // ── 결혼 평균 비용 (RL-26)
-  // 빈칸
+  "wedding-cost-quick",
   // ── 일급 계산기 (RL-26)
   // 빈칸
   // ── 실업급여 간편 계산기 (N2-simple-calc-02)
