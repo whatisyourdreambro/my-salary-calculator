@@ -66,3 +66,18 @@ describe("RL-26 T05a/T05b-5 — 결혼 평균 비용 접힌 FAQ1 은 출처 없�
     expect(Math.round((d.home / 235_000_000) * 100)).toBe(85);
   });
 });
+
+describe("RL-26 T05b-8 — 일급 계산기 접힌 FAQ1 의 연 근무일수는 공휴일 표(koreanHolidays.ts)와 같은 값, 연도별", () => {
+  it("2026년 245일(평일 공휴일 16일)·2027년 246일(15일), 연차 15일을 다 쓰면 2026년 230일", async () => {
+    const { countWorkdays } = await import("@/lib/koreanHolidays");
+    const y = (year: number) => countWorkdays(new Date(Date.UTC(year, 0, 1)), new Date(Date.UTC(year, 11, 31)));
+    const r26 = y(2026);
+    const r27 = y(2027);
+    expect([r26.workdays, r26.holidaysExcluded, r27.workdays, r27.holidaysExcluded]).toEqual([245, 16, 246, 15]);
+    const a = faq("daily-pay", "연 근무일수는 보통 며칠로 잡나요?");
+    expect(a).toContain(`2026년 ${r26.workdays}일(${r26.holidaysExcluded}일 — 6월 3일 지방선거일과 노동절·제헌절 포함), 2027년 ${r27.workdays}일(${r27.holidaysExcluded}일)`);
+    expect(a).toContain(`연차 15일을 모두 쓰면 2026년 기준 ${r26.workdays - 15}일`);
+    expect(a).not.toContain("올해");
+    expect(a).not.toContain("240일대 후반");
+  });
+});
