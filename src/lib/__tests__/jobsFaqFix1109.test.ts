@@ -32,3 +32,16 @@ describe("군무원 FAQ 초임 = 일반직 같은 봉급표·같은 산식", () 
     expect(getJobById("civil-servant-7")!.salary.entry.min).toBe(3697);
   });
 });
+
+// 공무원연금법 제67조제2항: 기여금은 기준소득월액의 9퍼센트(입직 시기 구분 없음, 현행 2026-10-02 시행 법률 제21857호).
+// 2015 개정 뒤 8%(2016)에서 단계 인상돼 2020년부터 재직자 모두 9% — 2015년 이후 입직자만의 비율이 아니다.
+// 엔진 기여금 상수(CIVIL_PENSION_2026)도 같은 9% 하나다.
+describe("9급 공무원 연금 FAQ 기여율", () => {
+  it("기여율 9% 를 입직 시기와 묶지 않는다", async () => {
+    const { CIVIL_PENSION_2026 } = await import("@/lib/civilServantAllowances2026");
+    const a = getJobById("civil-servant-9")!.faqs.find((f) => f.q === "공무원 연금은 얼마나 받나요?")!.a;
+    expect(a).toContain("입직 시기 무관 기여율 9%, 퇴직 후 10년 이상 재직 시 수령 가능합니다.");
+    expect(a).not.toMatch(/2015년 이후 입직자/);
+    expect(CIVIL_PENSION_2026.rate).toBe(0.09);
+  });
+});
