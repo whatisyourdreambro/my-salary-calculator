@@ -54,3 +54,15 @@ describe("RL-26 T05a/T05b-4 — 실손보험 청구 가능액 접힌 FAQ 2곳 (�
     expect(a).not.toContain("매 5년 갱신");
   });
 });
+
+describe("RL-26 T05a/T05b-5 — 결혼 평균 비용 접힌 FAQ1 은 출처 없는 결혼정보회사 조사 대신 계산기 기본값 예시", () => {
+  it("기본값 2억 3,500만원 중 신혼집 약 85% (= 계산 결과)", () => {
+    const c = calc("wedding-cost-quick");
+    const a = faq("wedding-cost-quick", "결혼 비용에서 가장 큰 비중을 차지하는 것은 무엇인가요?");
+    expect(a).toContain("총 2억 3,500만원 가운데 신혼집이 약 85%를 차지합니다.");
+    expect(a).not.toContain("결혼정보회사");
+    const d = Object.fromEntries(c.fields.map((f) => [f.name, f.defaultValue])) as Record<string, number>;
+    expect(c.compute(d).primary.value).toBe(235_000_000);
+    expect(Math.round((d.home / 235_000_000) * 100)).toBe(85);
+  });
+});
