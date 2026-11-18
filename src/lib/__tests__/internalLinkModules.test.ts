@@ -122,7 +122,8 @@ const SELF_TRACKED = [
 // 여기에 Header.tsx 등재로 함께 스캔되는 기존 header-work-clock 1종을 더해 34. 근거는 15 → 30 때와 같다 —
 // GA4 이벤트 범위 맞춤 측정기준의 절삭은 일 고유값 500개에서 일어나므로 수십 종은 (other) 로 묶이지 않는다.
 // 목적지는 href 대신 17값 dest_tpl(analytics.ts destTemplate)로 본다.
-const MAX_MODULE_IDS = 40;
+// 2026-11-18 R5 JOBS: job-after-ads·industry-after-ads 로 41종 → 41. ★통합은 이 커밋을 버리고 AFTERADS 의 상한 50 커밋(두 단위 id 를 함께 센 주석)을 쓴다.
+const MAX_MODULE_IDS = 41;
 const ATTR_RE = /data-msy-module="([a-z0-9-]+)"/g;
 
 /** 광고·쿠팡 컴포넌트 — 모듈 속성을 단 요소 안에 있으면 안 된다(광고 클릭은 ad_unit_click 몫, 속성은 링크 목록만 감싼다) */
