@@ -29,7 +29,7 @@ const carDatabase: Car[] = [
 
  // 소형
  { name: "현대 베뉴", price: 21000000, category: "소형 SUV" },
- { name: "르노 XM3", price: 24000000, category: "소형 SUV" },
+ { name: "르노 아르카나", price: 24000000, category: "소형 SUV" }, // 2024-04 국내 차명 XM3 -> 아르카나(르노코리아)
  { name: "현대 코나", price: 25000000, category: "소형 SUV" },
  { name: "KG모빌리티 티볼리", price: 25500000, category: "소형 SUV" },
  { name: "기아 셀토스", price: 26000000, category: "소형 SUV" },
