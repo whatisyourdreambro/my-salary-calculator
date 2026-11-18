@@ -17,7 +17,7 @@ const source = {
   breakeven: { title: "미국 SBA — 고정비·변동비와 손익분기점", url: "https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point" },
   inventory: { title: "OpenStax — 재고회전과 평균재고", url: "https://openstax.org/books/principles-financial-accounting/pages/10-5-examine-the-efficiency-of-inventory-management-using-financial-ratios" },
   workingCapital: { title: "ACCA — 현금전환주기와 운전자본", url: "https://www.accaglobal.com/gb/en/student/exam-support-resources/fundamentals-exams-study-resources/f9/technical-articles/wcm.html" },
-  eoq: { title: "UMPSA 공개강의 — 재고관리와 경제적 발주량", url: "https://ocw.ump.edu.my/pluginfile.php/2468/mod_resource/content/1/Chap%207%20inventory%20management.pdf" },
+  eoq: { title: "Wikipedia(영문) — 경제적 발주량(EOQ) 모형", url: "https://en.wikipedia.org/wiki/Economic_order_quantity" },
   energy: { title: "Virginia Tech — 소비전력으로 전력 사용량 계산", url: "https://ext.vt.edu/content/pubs_ext_vt_edu/en/2901/2901-9014/2901-9014.html" },
   transfer: { title: "CFPB — 해외송금의 환율·수수료·수취액 확인", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-remittance-transfer-and-what-are-my-rights-en-1161/" },
 };
