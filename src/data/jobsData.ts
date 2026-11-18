@@ -352,7 +352,8 @@ export const jobsData: JobProfile[] = [
       // 신입 = 9급 1·2·3호봉(1~3년 차) 연 보수 — 봉급표(별표 3)+공통수당+시간외 정액분 10시간, 인사혁신처 9급 초임 3,428만원과 같은 산식.
       // min·max = 1년 차·3년 차, avg = 세 해 평균 (공무원 실수령 계산기 엔진 civilServantNetPay, 승인 B1 — 2026-11-18 R5 재착지)
       entry: { min: 3428, max: 3518, avg: 3464 },
-      junior: { min: 3200, max: 4000, avg: 3500 },
+      // 주니어(3~5년) = 같은 산식의 9급 4·5·6호봉(4~6년 차, 승진 없이 9급 유지). min·max = 4년 차·6년 차, avg = 세 해 평균 (2026-11-18 R5 재착지)
+      junior: { min: 3553, max: 3696, avg: 3615 },
       senior: { min: 4000, max: 5500, avg: 4600 },
       overall: 3600,
     },

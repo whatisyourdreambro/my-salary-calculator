@@ -33,6 +33,18 @@ describe("B1 일반직 신입 밴드 = 공식 산식(1~3호봉)", () => {
     expect(job.faqs[0].a).not.toContain("3,000~3,600");
   });
 
+  it("9급 주니어(3~5년) = 같은 산식 4·5·6호봉(4~6년 차) — 최저가 신입 최저보다 낮지 않다", () => {
+    const s = getJobById("civil-servant-9")!.salary;
+    const years = [3, 4, 5].map((y) => annualManwon({ kind: "general", rank: 0, hobong: 1 + y, yearsOfService: y, overtimeHours: 10 }));
+    const band = { min: Math.round(years[0]), max: Math.round(years[2]), avg: Math.round((years[0] + years[1] + years[2]) / 3) };
+    expect(band).toEqual({ min: 3553, max: 3696, avg: 3615 });
+    expect(s.junior).toEqual(band);
+    expect(s.junior.min).toBeGreaterThanOrEqual(s.entry.max);
+    expect(s.junior.max).toBeLessThan(s.senior.min);
+    // 메타 설명 3~5년 금액(템플릿 입력) — 신입 금액과 같은 게시일 T0, 35일 재변경 금지
+    expect(formatManwonKorean(s.junior.avg)).toBe("3,615만원");
+  });
+
   it("신입 평균은 주니어 평균보다 낮다(경력별 순서 유지)", () => {
     for (const id of ["civil-servant-9", "civil-servant-7"]) {
       const s = getJobById(id)!.salary;
