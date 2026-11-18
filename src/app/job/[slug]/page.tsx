@@ -14,6 +14,7 @@ import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { formatSalaryKorean } from "@/lib/companyContentBuilder";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { resolveJobMeta } from "@/lib/jobSeoOverrides";
+import { jobSalaryHref } from "@/lib/salaryStaticParams";
 
 export const dynamic = "force-static";
 
@@ -209,7 +210,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
                   {job.salary.overall.toLocaleString()}만원
                 </div>
                 <Link
-                  href={`/salary/${job.salary.overall * 10000}`}
+                  href={jobSalaryHref(job.salary.overall)}
                   className="mt-2 inline-block text-xs px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
                 >
                   실수령액 계산 →
@@ -225,9 +226,9 @@ export default async function JobPage({ params: pendingParams }: Props) {
             </h2>
             <div className="space-y-5">
               {[
-                { label: "신입 (0~2년)", data: job.salary.entry, href: `/salary/${job.salary.entry.avg * 10000}` },
-                { label: "주니어 (3~5년)", data: job.salary.junior, href: `/salary/${job.salary.junior.avg * 10000}` },
-                { label: "시니어 (10년+)", data: job.salary.senior, href: `/salary/${job.salary.senior.avg * 10000}` },
+                { label: "신입 (0~2년)", data: job.salary.entry, href: jobSalaryHref(job.salary.entry.avg) },
+                { label: "주니어 (3~5년)", data: job.salary.junior, href: jobSalaryHref(job.salary.junior.avg) },
+                { label: "시니어 (10년+)", data: job.salary.senior, href: jobSalaryHref(job.salary.senior.avg) },
               ].map(({ label, data, href }) => (
                 <div key={label}>
                   <div className="flex items-center justify-between mb-1">
@@ -273,7 +274,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
               {[job.salary.entry.avg, job.salary.junior.avg, job.salary.senior.avg].map((amt) => (
                 <Link
                   key={amt}
-                  href={`/salary/${amt * 10000}`}
+                  href={jobSalaryHref(amt)}
                   className="px-4 py-2 bg-white/10 hover:bg-white/15 rounded-lg text-sm font-medium transition-colors"
                 >
                   연봉 {amt.toLocaleString()}만원 →
