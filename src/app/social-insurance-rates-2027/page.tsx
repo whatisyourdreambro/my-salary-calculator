@@ -339,10 +339,10 @@ export default function SocialInsuranceRates2027Page() {
 
         <GuideMidAd />
 
-        {/* CTA — 광고 아래 */}
+        {/* CTA — 광고 아래. mt-8: 위 GuideMidAd 바깥 여백(24px)과 병합돼 광고 아래 32px(2026-10-05 운영자 승인 C4·2026-11-13 재확인 B7, 광고 아래만) */}
         <Link
           href="/calc/pension-hike-2027"
-          className="block mb-8 p-6 sm:p-8 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors group"
+          className="block mt-8 mb-8 p-6 sm:p-8 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors group"
         >
           <div className="flex items-center justify-between gap-4">
             <div>
