@@ -797,11 +797,7 @@ const LIFE: CalculatorDef[] = [
  { name: "korea", label: "한국 시간 (24시간)", defaultValue: 14, suffix: "시" },
  { name: "diff", label: "시차 (한국 기준 ±)", defaultValue: -14, suffix: "시간" },
  ],
- compute: ({ korea, diff }) => {
- let local = (korea + diff) % 24;
- if (local < 0) local += 24;
- return { primary: { label: "현지 시간", value: local, suffix: "시" } };
- },
+ compute: ({ korea, diff }) => ({ primary: { label: "현지 시간", ...clockValue(korea + diff) } }),
  },
  {
  slug: "percent-of",
