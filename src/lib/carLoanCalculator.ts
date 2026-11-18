@@ -20,8 +20,7 @@ export interface CarLoanResult {
 
 // [고도화] 차량 데이터베이스를 200종 이상으로 대폭 확장
 const carDatabase: Car[] = [
- // 경차
- { name: "쉐보레 더 넥스트 스파크", price: 12000000, category: "경차" },
+ // 경차 (쉐보레 더 넥스트 스파크는 2022년 단종으로 2026-11-18 삭제)
  { name: "기아 모닝", price: 13000000, category: "경차" },
  { name: "기아 레이", price: 13900000, category: "경차" },
  { name: "현대 캐스퍼", price: 14000000, category: "경차" },
@@ -40,8 +39,7 @@ const carDatabase: Car[] = [
  { name: "지프 레니게이드", price: 41900000, category: "수입 소형 SUV" },
 
  // 준중형
- { name: "현대 아반떼", price: 20000000, category: "준중형" },
- { name: "기아 K3", price: 21000000, category: "준중형" },
+ { name: "현대 아반떼", price: 20000000, category: "준중형" }, // 기아 K3 는 2024년 7월 국내 생산 종료로 2026-11-18 삭제
  { name: "현대 코나 하이브리드", price: 31000000, category: "준중형 SUV" },
  { name: "기아 니로 하이브리드", price: 32000000, category: "준중형 SUV" },
  { name: "KG모빌리티 코란도", price: 33000000, category: "준중형 SUV" },

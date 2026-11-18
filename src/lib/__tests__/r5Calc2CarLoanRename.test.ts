@@ -9,7 +9,7 @@ describe("자동차 할부 추천 목록 — 르노 아르카나", () => {
     const cars = recommendCarsBySalary(60_000_000);
     expect(cars.find((c) => c.name === "르노 아르카나")).toEqual({ name: "르노 아르카나", price: 24_000_000, category: "소형 SUV" });
     expect(cars.some((c) => c.name.includes("XM3"))).toBe(false);
-    expect(cars).toHaveLength(86);
+    expect(cars).toHaveLength(84); // 단종 2종 삭제 커밋(N2-lib-11 2/2)이 86 -> 84 로 바꿨다 — 그 커밋을 빼면 86 으로 돌아간다
     const order: string[] = [];
     for (const c of cars) if (!order.includes(c.category)) order.push(c.category);
     expect(order.slice(0, 5)).toEqual(["경차", "준중형", "소형 SUV", "전기차", "중형"]);
