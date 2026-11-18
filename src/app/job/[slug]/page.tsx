@@ -112,6 +112,8 @@ export default async function JobPage({ params: pendingParams }: Props) {
   if (!job) permanentRedirect("/job");
 
   const maxSalary = job.salary.senior.max;
+  // 경력별 연봉 표·실수령액 버튼 금액 표기 — compactManwon 직업만 쉼표 없이(값은 그대로, jobsData 주석 참조)
+  const manwon = (n: number) => (job.compactManwon ? String(n) : n.toLocaleString());
 
   const breadcrumb = autoBreadcrumbLd(`/job/${job.id}`, {
     overrides: { job: "직업별 연봉" },
@@ -234,12 +236,12 @@ export default async function JobPage({ params: pendingParams }: Props) {
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</span>
                     <div className="flex items-center gap-3 text-sm">
-                      <span className="text-muted-foreground">{data.min.toLocaleString()}~{data.max.toLocaleString()}만원</span>
+                      <span className="text-muted-foreground">{manwon(data.min)}~{manwon(data.max)}만원</span>
                       <Link
                         href={href}
                         className="font-bold text-blue-600 dark:text-blue-400 hover:underline"
                       >
-                        평균 {data.avg.toLocaleString()}만원
+                        평균 {manwon(data.avg)}만원
                       </Link>
                     </div>
                   </div>
@@ -277,7 +279,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
                   href={jobSalaryHref(amt)}
                   className="px-4 py-2 bg-white/10 hover:bg-white/15 rounded-lg text-sm font-medium transition-colors"
                 >
-                  연봉 {amt.toLocaleString()}만원 →
+                  연봉 {manwon(amt)}만원 →
                 </Link>
               ))}
             </div>

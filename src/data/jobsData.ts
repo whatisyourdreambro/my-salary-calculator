@@ -67,6 +67,11 @@ export interface JobProfile {
   keywords: string[];
   /** 정부 공식 임금통계 — 있는 직업만 페이지에 공식 통계 카드 노출 */
   officialStats?: JobOfficialStats;
+  /**
+   * /job/[slug] 경력별 연봉 표·실수령액 버튼의 만원 금액을 쉼표 없이 쓴다(3,479만원 -> 3479만원). 값은 그대로이고 표기만 바꾼다.
+   * 공식 산식 값으로 고친 뒤 숫자 폭이 넓어져 광고 위 줄이 한 줄 늘던 직업만 켠다(경찰관 — 10월 1,123폭 실측 하향 0, 2026-11-18 R5 재착지).
+   */
+  compactManwon?: boolean;
 }
 
 export const jobsData: JobProfile[] = [
@@ -465,6 +470,9 @@ export const jobsData: JobProfile[] = [
       senior: { min: 4500, max: 6000, avg: 5200 },
       overall: 3900,
     },
+    // 신입 값(3,430~3,547·평균 3,479)이 운영(2,800~3,500·3,100)보다 넓어 357-361·501-503px 에서 표 줄·버튼 줄이 한 줄 늘던 것을
+    // 표·버튼 금액 쉼표 생략으로 운영 폭 이하로(값 그대로). 표 세 줄·버튼 세 개 모두 같은 표기.
+    compactManwon: true,
     description: "치안 유지·범죄 수사·교통 단속을 담당하는 경찰공무원. 순경 공채 또는 경찰간부 시험으로 임용.",
     requirements: ["경찰공무원 공채시험 합격", "체력검정 통과", "경찰교육원 교육 수료"],
     relatedCompanyIds: [],
