@@ -222,7 +222,7 @@ function MonthlyTable() {
  </div>
 
  <div className="mt-4 text-center text-faint-blue text-sm pb-8">
- * {SALARY_MODEL_2026.defaultConditions} 기준으로, 각 행의 상세 페이지와 같은 계산 모델을 사용합니다.{" "}
+ * {SALARY_MODEL_2026.defaultConditions} 기준이며, 각 행의 상세 페이지는 현행 요율로 계산합니다.{" "}
  <Link href={SALARY_CALCULATION_METHOD_HREF} className="text-link underline underline-offset-4">계산 방식과 적용 조건</Link>을 확인하세요.
  </div>
  </div>
