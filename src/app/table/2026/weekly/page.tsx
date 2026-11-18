@@ -1,7 +1,7 @@
 // src/app/table/2026/weekly/page.tsx
 
 import { Suspense } from "react";
-import { combineDisplayDeductions, generateWeeklyPayTableData2026 } from "@/lib/generateData";
+import { generateWeeklyPayTableData2026 } from "@/lib/generateData";
 import { HelpCircle, TrendingUp } from "lucide-react";
 import Link from "@/components/AppLink";
 import WeeklyTableInteractive from "./WeeklyTableInteractive";
@@ -38,9 +38,9 @@ const tableHeaders = [
  { key: "monthlyNet", label: "월 예상 실수령액" },
  { key: "totalDeduction", label: "월 공제액 합계" },
  { key: "pension", label: "국민연금" },
- { key: "health", label: "건강보험·장기요양" },
+ { key: "health", label: "건강보험" },
  { key: "employment", label: "고용보험" },
- { key: "incomeTax", label: "소득세·지방세" },
+ { key: "incomeTax", label: "소득세" },
 ];
 
 const FAQ_ITEMS = [
@@ -78,8 +78,7 @@ const structuredData = [
 
 // 서버 컴포넌트는 데이터 로직에만 집중합니다.
 function WeeklyTable2026() {
- // 보이는 공제 칸이 '월 공제액 합계'와 맞도록 장기요양·지방세를 합친 화면용 행 (fallback 표와 시뮬레이터 표 공통)
- const allData = combineDisplayDeductions(generateWeeklyPayTableData2026());
+ const allData = generateWeeklyPayTableData2026();
  const highlightRows = [1000000, 1500000, 2000000];
 
  return (

@@ -136,14 +136,3 @@ export function generateHourlyWageTableData(): SalaryData[] {
 export function generateHourlyWageTableData2026(): SalaryData[] {
  return generateHourlyWageTableData();
 }
-
-/**
- * 시급·주급 표(2026·2027) 화면용 — 건강보험 칸에 장기요양을, 소득세 칸에 지방소득세를 합쳐
- * 보이는 네 칸(국민연금·건강보험·장기요양·고용보험·소득세·지방세)이 '월 공제액 합계'와 맞게 한다.
- * 연봉·월급 표(generateData2026·generateData2027 annual)와 같은 표시 관행·같은 열 이름
- * ('건강보험·장기요양', '소득세·지방세'). buildRow 와 생성 함수는 그대로 둔다(/api/salary-table 은 항목별 값을 쓴다).
- * 2026-11-18 N2-app-data-pages-10 (app-data-pages-b04-F02).
- */
-export function combineDisplayDeductions(rows: SalaryData[]): SalaryData[] {
- return rows.map((r) => ({ ...r, health: r.health + r.longTermCare, incomeTax: r.incomeTax + r.localTax }));
-}
