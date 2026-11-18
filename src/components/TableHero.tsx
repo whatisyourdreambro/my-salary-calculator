@@ -3,21 +3,33 @@ interface TableHeroProps {
  badgeText: string;
  title: React.ReactNode;
  description: React.ReactNode;
+ /**
+  * 바로 아래 표 래퍼가 -mt-20(80px)으로 히어로 아래쪽을 덮는 쪽(연봉 표 2026·2027 2쪽).
+  * 종전 py-10 sm:py-14 에서는 표 카드가 설명 마지막 줄을 모바일 39px·sm 이상 23px 덮었다(code19-01).
+  * 히어로 총높이는 그대로 두고(위·아래 여백 합 = 종전, 모바일은 배지·제목 아래 여백 8px씩을 위 여백에서 뺌)
+  * 글만 위로 올린다 — 표와 그 아래 광고 위치는 움직이지 않는다.
+  *   모바일: 16 + (본문 − 16) + 80 + 1 = 본문 + 81 = 종전 40 + 본문 + 40 + 1, 표 위끝은 설명 아래 1px
+  *   sm 이상: 32 + 본문 + 80 + 1 = 본문 + 113 = 종전 56 + 본문 + 56 + 1, 표 위끝은 설명 아래 1px
+  * 월급 표 2쪽은 2026-10-19 에 표 래퍼를 -mt-8 로 바꿔 겹침을 따로 풀었으므로 이 속성을 켜지 않는다.
+  */
+ tableOverlap?: boolean;
 }
 
 // 상단 여백은 table/2026 layout 의 탭 바가 헤더 높이를 확보하므로 작게 유지
-export default function TableHero({ badgeText, title, description }: TableHeroProps) {
+export default function TableHero({ badgeText, title, description, tableOverlap = false }: TableHeroProps) {
+ const sectionPad = tableOverlap ? "pt-4 pb-20 sm:pt-8 sm:pb-20" : "py-10 sm:py-14";
+ const blockGap = tableOverlap ? "mb-2 sm:mb-4" : "mb-4";
  return (
- <section className="border-b border-border bg-card py-10 sm:py-14">
+ <section className={`border-b border-border bg-card ${sectionPad}`}>
  <div className="ms-page max-w-5xl">
  {/* 배지 */}
- <div className="ms-eyebrow mb-4 inline-flex items-center gap-2">
+ <div className={`ms-eyebrow ${blockGap} inline-flex items-center gap-2`}>
  <TrendingUp className="h-4 w-4" aria-hidden="true" />
  <span>{badgeText}</span>
  </div>
 
  {/* 타이틀 */}
- <h1 className="ms-title mb-4 max-w-4xl">
+ <h1 className={`ms-title ${blockGap} max-w-4xl`}>
  {title}
  </h1>
 

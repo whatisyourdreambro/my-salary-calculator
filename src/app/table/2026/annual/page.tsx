@@ -95,6 +95,7 @@ function AnnualTable() {
     <main className="w-full bg-background min-h-screen pb-20">
       <JsonLd data={tableJsonLd} />
       <TableHero
+        tableOverlap
         badgeText="2026년 최신 데이터 반영"
         title={
           <>

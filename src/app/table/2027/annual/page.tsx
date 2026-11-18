@@ -87,6 +87,7 @@ function AnnualTable2027() {
     <main className="w-full bg-background min-h-screen pb-20">
       <JsonLd data={tableJsonLd} />
       <TableHero
+        tableOverlap
         badgeText="2027 국민연금 5.0% 인상 선반영"
         title={
           <>
