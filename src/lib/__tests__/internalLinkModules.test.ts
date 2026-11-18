@@ -83,11 +83,13 @@ const P1_FOLLOW_UP_FILES: Record<string, string[]> = {
     "src/app/calc/samsung-bonus/page.tsx",
     "src/app/calc/samsung-bonus/shared.tsx", // ResultNextLinks — onClick 직접 계측
     "src/components/CalcNewsNote.tsx", // 2026-10-09 calc/layout 맨 끝 보도 요약(data-msy-module)
+    "src/components/CalcAfterAdsLink.tsx", // 2026-11-18 R5 AFTERADS(RL-31·RL-32) calc/layout 보도 요약 뒤 영업이익표·링크 줄(data-msy-module)
     "src/components/RelatedCalculators.tsx",
     "src/components/EditorialTrustNote.tsx", // 2026-11-01 G4 calc/layout 맨 끝 확인 방법 상자(data-msy-module)
   ],
   "/calc/bonus-calculators": [
     "src/app/calc/bonus-calculators/page.tsx",
+    "src/components/CalcAfterAdsLink.tsx", // 2026-11-18 R5 AFTERADS(RL-32) 마지막 광고 아래 실지급률 리포트 줄(data-msy-module)
     "src/components/RelatedCalculators.tsx",
   ],
   "/salary-db/[id]": [

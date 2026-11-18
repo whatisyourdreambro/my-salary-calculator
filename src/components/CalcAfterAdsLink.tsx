@@ -41,8 +41,106 @@ export interface CalcAfterAdsFacts {
   source: { label: string; url: string };
 }
 
+const LG_HYUNDAI_POSCO_GUIDE = {
+  href: "/guides/lg-hyundai-posco-bonus-2026",
+  label: "LG·현대차·기아·포스코 성과급 비교 2026",
+  after: "을 참고하세요.",
+} as const;
+
+const PAYOUT_REPORT = { href: "/insights/bonus-payout-history-2026", label: "2026 대기업 성과급 실지급률 총정리" } as const;
+
 /** 현재 경로(끝 슬래시 없음) → 링크 줄(위에서 아래 순서) */
 export const CALC_AFTER_ADS_LINKS: ReadonlyMap<string, readonly CalcAfterAdsLinkItem[]> = new Map<string, readonly CalcAfterAdsLinkItem[]>([
+  // RL-32(10월 CB-16 de37928ad·605fdc4ae, SJ-02·SE-06 c40f74d43·7604b9581) — 성과급 계산기 8쪽에서 전망·비교 가이드와 실지급률 리포트로.
+  // 성과급 사실은 2026-11-18 다시 읽은 보도만, 문장 안에 '(매체 보도 기준)'. 문장(before)은 사이트 전체에서 모두 다르다(테스트).
+  // 10월 S18 의 허브 → /calc/bonus-home-plan 줄은 TopicNextSteps 가 이미 같은 목적지를 링크해 다시 싣지 않는다(triage S4 T06b-S18 obsolete).
+  [
+    "/calc/bonus-calculators",
+    [
+      {
+        before: "회사별 실제 지급률을 월 기본급·연봉·정액 기준으로 나눠 모은 표는 ",
+        ...PAYOUT_REPORT,
+        after: " 리포트에서 확인할 수 있습니다.",
+      },
+    ],
+  ],
+  [
+    "/calc/samsung-bonus",
+    [
+      {
+        // 아이뉴스24 2026-10-07: DS 특별경영성과급은 2027년 정기 주총 뒤 3월 말~4월 초 지급 예정
+        before: "2027년 초 OPI와 3월 말~4월 초 특별경영성과급(아이뉴스24 보도 기준)을 미리 가늠해 보려면 ",
+        href: "/guides/samsung-opi-forecast-2027",
+        label: "삼성전자 OPI 2027년 1월 지급분 전망",
+        after: "을 참고하세요(전망은 보도 기반이며 확정이 아닙니다).",
+      },
+      {
+        before: "사업부별 OPI·TAI 최근 지급률과 지급 시기는 ",
+        href: "/guides/samsung-opi-tai-complete-2026",
+        label: "삼성전자 OPI·TAI 2026 총정리",
+        after: "에서 확인하세요.",
+      },
+      // (RL-38) 자사주 15조 가이드 줄은 대상 본문의 증권거래세 정정(GUIDESB)과 같은 묶음에서 마지막 커밋으로 더한다.
+      {
+        // 비즈한국 2026-01-16: OPI 는 개인 연봉의 최대 50%, SK하이닉스 PS 는 기본급 대비(상한 1,000% 폐지)
+        before: "삼성전자 OPI는 연봉 대비, SK하이닉스 PS는 기본급 대비로 지급률 기준이 다릅니다(비즈한국 보도 기준). 두 회사를 포함한 대기업별 실제 지급률은 ",
+        ...PAYOUT_REPORT,
+        after: " 리포트에서 기준별로 비교할 수 있습니다.",
+      },
+      {
+        // 국세청 해석(원천세과-600): 주식을 지급받은 날의 시가를 근로소득으로 본다
+        before: "주식으로 받는 성과급도 받는 날의 시가가 근로소득으로 과세됩니다(국세청 해석). 현금 성과급과 세금을 비교하려면 ",
+        href: "/guides/it-rsu-vs-cash-bonus-2026",
+        label: "RSU·현금 성과급 세금 2026",
+        after: "을 참고하세요.",
+      },
+    ],
+  ],
+  [
+    "/calc/sk-hynix-bonus",
+    [
+      {
+        before: "2026년 실적분 PS를 영업이익으로 가늠해 보려면 ",
+        href: "/guides/sk-hynix-ps-forecast-2027",
+        label: "SK하이닉스 PS 전망 — 영업이익 10%의 수학",
+        after: "을 참고하세요(전망은 보도 기반이며 확정이 아닙니다).",
+      },
+      {
+        // SBS Biz 2026-02-04(기본급 2,964%, 5일 지급)·2026-09-16(당해 현금 50%·자사주 30%, 1·2년 뒤 자사주 10%씩), MTN 2026-09-16(내년 지급분부터)
+        // — 값은 psData(PS_HISTORY 2025·AGREEMENT_2026.newSplit)와 같다
+        before:
+          "2025년 실적분 PS는 기본급의 2,964%(2026년 2월 5일 지급)였고, 2026년 실적분부터는 현금 50%·자사주 30%에 1·2년 뒤 자사주 10%씩입니다(SBS Biz·MTN 보도 기준). 연도별 지급률은 ",
+        href: "/guides/sk-hynix-ps-history-2026-prospect",
+        label: "SK하이닉스 PS 연도별 지급률과 2026 지급 방식",
+        after: "에서 볼 수 있습니다.",
+      },
+      {
+        before: "SK하이닉스 PS처럼 기본급 대비 %로 주는 회사와 연봉 대비로 주는 회사를 같은 기준으로 맞춘 대기업별 실지급률은 ",
+        ...PAYOUT_REPORT,
+        after: "에서 확인하세요.",
+      },
+      // (RL-38) 삼성 vs SK 자사주 성과급 비교 가이드 줄은 대상 본문의 증권거래세 정정(GUIDESB)과 같은 묶음에서 마지막 커밋으로 더한다.
+    ],
+  ],
+  // SBS Biz 2026-09-01: 현대차 2026 임협 가결 — 성과금 400%+1,270만원, 주식 15주
+  ["/calc/hyundai-bonus", [{ before: "현대차 2026년 임금협상 성과금 400%+1,270만원(SBS Biz 보도 기준)을 기아·LG·포스코와 비교하려면 ", ...LG_HYUNDAI_POSCO_GUIDE }]],
+  [
+    "/calc/kia-bonus",
+    [
+      // MTN 2026-08-28: 기아 2026 임단협 가결 — 경영성과금 300%+400만원·품질향상 격려금 100%+470만원·기념 격려금 400만원, 자사주 47주
+      { before: "기아 2026년 임단협 성과금 400%+1,270만원·자사주 47주(MTN 보도 기준)를 현대차·LG·포스코와 비교하려면 ", ...LG_HYUNDAI_POSCO_GUIDE },
+      {
+        before: "기아처럼 월 기본급 %에 정액을 더해 주는 회사와 연봉 %로 주는 회사를 나눠 모은 실지급률 표는 ",
+        ...PAYOUT_REPORT,
+        after: " 리포트에 있습니다.",
+      },
+    ],
+  ],
+  // 뉴스웨이 2026-02-04: LG에너지솔루션 2025년 경영성과급 최대 75%, 2월 6일 지급
+  ["/calc/lg-energy-bonus", [{ before: "LG에너지솔루션 2025년 실적분 최대 75%(뉴스웨이 보도 기준)를 현대차·기아·포스코와 비교하려면 ", ...LG_HYUNDAI_POSCO_GUIDE }]],
+  // 이투데이 2026-02-02: LG디스플레이 전 사업부 고정급의 150% 수준 경영성과급
+  ["/calc/lg-display-bonus", [{ before: "LG디스플레이 2025년 실적분 150%(이투데이 보도 기준)를 현대차·기아·포스코와 비교하려면 ", ...LG_HYUNDAI_POSCO_GUIDE }]],
+  ["/calc/posco-bonus", [{ before: "포스코 성과급 구조를 현대차·기아·LG와 비교하려면 ", ...LG_HYUNDAI_POSCO_GUIDE }]],
   // RL-30(10월 CS-26·dcc7fa586·df8b0b4f9, 2026-11-18 재확인) — 세금·급여 간이 계산기에서 같은 의도의 전용 페이지로 한 줄씩.
   // 표결 전 정부안 줄(월세 세액공제 한도·종부세 기본공제·중소기업 취업자 감면 연장)은 표결 다음 날 묶음(RL-21) 몫이라 두지 않는다.
   // 스트레스 DSR 줄(10월 d9312cae9)은 2026-11-18 금융위원회 원문으로 지방 주담대 유예 수치를 다시 확인하지 못해 뺐다.
