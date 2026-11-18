@@ -674,7 +674,8 @@ export const jobsData: JobProfile[] = [
     nameEn: "Kindergarten Teacher",
     category: "교육",
     salary: {
-      entry: { min: 2400, max: 3200, avg: 2700 },
+      // 신입 하한 = 2026 최저임금 연 환산 25,882,560원 이상 — 2,600만원으로 표기 (2026-11-18 정정, N2-data-04). 2027 최저임금 반영은 1/1 묶음 몫
+      entry: { min: 2600, max: 3200, avg: 2700 },
       junior: { min: 2800, max: 3800, avg: 3200 },
       senior: { min: 3500, max: 4800, avg: 4000 },
       overall: 3100,
@@ -684,7 +685,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["annual-leave-pay-quick", "severance-pay-quick"],
     faqs: [
-      { q: "유치원교사 연봉은 얼마인가요?", a: "국공립 유치원 교사는 교원 봉급표로 신규 3,700~3,900만원 수준입니다. 사립 유치원은 기관에 따라 차이가 크며 2,400~3,500만원 수준입니다." },
+      { q: "유치원교사 연봉은 얼마인가요?", a: "국공립 유치원 교사는 교원 봉급표로 신규 3,700~3,900만원 수준입니다. 사립 유치원은 기관에 따라 차이가 크며 2,600~3,500만원 수준입니다." },
     ],
     keywords: ["유치원교사 연봉", "유치원 교사 월급", "유아교사 연봉", "유치원교사 실수령액"],
     officialStats: {
