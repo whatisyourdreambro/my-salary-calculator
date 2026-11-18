@@ -133,6 +133,19 @@ export const CATEGORY_RECOMMENDATIONS: Record<string, RelatedItem[]> = {
  { path: "/military-pay-2026", title: "군인 월급 2026", description: "병 봉급표·장병내일준비적금", icon: "PiggyBank" },
  { path: "/civil-servant-pay-2026", title: "공무원 봉급표 2026", description: "일반직 9~5급 호봉별 월급", icon: "Building2" },
  ],
+ // 2026-11-18 R5 CALC2 RL-27 (10월 769045393542 SE-05 재착지) — 시즌 성과급 세금 계산기 4쪽(명절·연말 보너스·성과급 세금·인센티브)의
+ // 관련 카드. 종전엔 PATH 키가 없어 salary 폴백(홈·삼성 성과급·주휴수당·통상임금)을 받았다. 카드 4장·높이 불변(광고 위 블록 —
+ // 각 쪽 InArticleAd 아래, calc/layout 의 InArticleAd·CoupangBanner·HomeTopAd 위): 문구 폭을 폴백 4장의 줄 수와 같게 맞췄다(10월
+ // related-sim·1,123폭 스윕 0, 2026-11-18 서브셋 글꼴 모형 재측정 — 카드 안쪽 폭 104px(320px 화면) 이상에서 행 높이 증가 0).
+ // 문구를 고치면 같은 줄 수가 유지되는지 다시 재야 한다(src/lib/__tests__/r5Calc2BonusTaxRelated.test.ts 가 문자열을 고정).
+ bonusTax: [
+ { path: "/calc/bonus-calculators", title: "대기업별 성과급 계산기", description: "OPI·TAI 등 회사별 실수령", icon: "Gift" },
+ { path: "/calc/year-end-bonus-tax", title: "연말보너스 세금 계산기", description: "12월·1월 수령 세후 비교", icon: "Receipt" },
+ { path: "/calc/year-end-bonus", title: "성과급 세금 계산기", description: "연봉·성과급 세후 비교", icon: "Calculator" },
+ { path: "/calc/incentive-tax", title: "인센티브 분리과세", description: "인센티브 — 벤처 스톡옵션 특례 비교", icon: "TrendingUp" },
+ { path: "/calc/holiday-bonus", title: "명절 상여금 계산기", description: "설과 추석 상여금 — 세금과 실수령액", icon: "Gift" },
+ { path: "/tools/finance/bonus", title: "성과급 세금 계산기", description: "회사 무관 일반 성과급 세후", icon: "Gift" },
+ ],
  family: [
  { path: "/hub/daily-life", title: "생활·건강·가족 허브", description: "결혼·육아 비용 계산 모음", icon: "Users" },
  { path: "/calc/baby-yearly-cost", title: "자녀 양육비 1년차", description: "출산·기저귀·분유 합산", icon: "Heart" },
@@ -263,6 +276,13 @@ const PATH_RECOMMENDATIONS: Record<string, string[]> = {
  "/calc/pension-hike-2027": ["tax", "investment"],
  // 2026-09-27 — 성과급 내 집 마련 계산기(신설): 성과급 클러스터 → 부동산(취득세·주담대·DSR) 순
  "/calc/bonus-home-plan": ["bonus", "realEstate"],
+ // 2026-11-18 R5 CALC2 RL-27 (10월 SE-05) — 시즌 성과급 세금 계산기 4쪽은 같은 주제(bonusTax) 순환 우선, 부족분 bonus(limit 4 라 도달 안 함).
+ // /calc/january-bonus·/year-end-tax-checklist·/year-end-tax-settlement-2026·/year-end-tax-mid-resign 을 yearEnd 로 돌리는 안은
+ // yearEnd 카드 문구가 폴백 4장과 줄 수가 달라 광고 위 높이가 바뀌어 싣지 않는다(10월 판정서: 움직이는 쪽은 매핑만 뺀다).
+ "/calc/holiday-bonus": ["bonusTax", "bonus"],
+ "/calc/year-end-bonus": ["bonusTax", "bonus"],
+ "/calc/year-end-bonus-tax": ["bonusTax", "bonus"],
+ "/calc/incentive-tax": ["bonusTax", "bonus"],
  // 2026-08-31 — R2 신규 8종 dead-end 차단
  "/calc/dual-income-year-end": ["yearEnd", "tax"],
  "/calc/voluntary-retirement": ["salary", "tax"],
