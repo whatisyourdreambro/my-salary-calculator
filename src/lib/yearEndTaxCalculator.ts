@@ -17,6 +17,7 @@ import {
   childTaxCredit2026,
   INSURANCE_RATES_2026,
   PENSION_BASE_2026,
+  PENSION_BASE_2026_JAN_JUN,
   PENSION_ACCOUNT_CREDIT_2026,
   MEDICAL_CREDIT_2026,
   EDUCATION_CREDIT_2026,
@@ -369,21 +370,30 @@ export function deriveAnnualHealthPremium(grossSalary: number): number {
 
 /**
  * 총급여에서 연간 4대보험 근로자 부담분(국민연금·건강+장기요양·고용)을 파생한다 — 소득공제 입력용.
- * 국민연금은 기준소득월액 상·하한(PENSION_BASE_2026)을 적용한다. YearEndTaxCalculator 의
- * derivedInputs 와 /widget/year-end-tax·/calc/dual-income-year-end 의 derivedInsurance 가 같은 산식이다
- * (yearEndTax2026Engine.test.ts 대조 테스트).
+ * 국민연금(요율 4.75%, 2026-01부터)은 기준소득월액 상·하한이 7월에 바뀐다: 1~6월분은 637만/40만
+ * (PENSION_BASE_2026_JAN_JUN), 7~12월분은 659만/41만(PENSION_BASE_2026). 종전에는 7월 값을 12개월에 써서
+ * 총급여 7,908만 이상에서 연금 공제가 62,700원 많았다(2026-11-18 N2-lib-08 C, lib-b11-F01).
+ * YearEndTaxCalculator 의 derivedInputs, /calc/dual-income-year-end·/calc/january-bonus 엔진과
+ * /widget/year-end-tax 의 그리드가 이 함수를 쓴다(yearEndTax2026Engine.test.ts 대조 테스트).
+ * 중소기업 취업자 소득세 계산기(/calc/smb-income-tax-break)와 성과급 엔진(bonusTaxCalc)은 이 함수를 쓰지 않고
+ * 7월 상한(659만)을 12개월에 쓴다(두 엔진이 같은 산식 — smeYouthParity 대조).
  */
 export function deriveAnnualSocialInsurance2026(grossSalary: number): {
   nationalPension: number;
   healthInsurance: number;
   employmentInsurance: number;
 } {
-  const pensionBase = Math.min(
-    Math.max(grossSalary / 12, PENSION_BASE_2026.MIN_MONTHLY),
+  const monthly = grossSalary / 12;
+  const janJun = Math.min(
+    Math.max(monthly, PENSION_BASE_2026_JAN_JUN.MIN_MONTHLY),
+    PENSION_BASE_2026_JAN_JUN.MAX_MONTHLY
+  );
+  const julDec = Math.min(
+    Math.max(monthly, PENSION_BASE_2026.MIN_MONTHLY),
     PENSION_BASE_2026.MAX_MONTHLY
   );
   return {
-    nationalPension: Math.round(pensionBase * INSURANCE_RATES_2026.NATIONAL_PENSION * 12),
+    nationalPension: Math.round((janJun + julDec) * 6 * INSURANCE_RATES_2026.NATIONAL_PENSION),
     healthInsurance: deriveAnnualHealthPremium(grossSalary),
     employmentInsurance: Math.round(grossSalary * INSURANCE_RATES_2026.EMPLOYMENT_INSURANCE),
   };

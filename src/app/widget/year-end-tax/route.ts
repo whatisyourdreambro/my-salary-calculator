@@ -17,9 +17,8 @@
 
 import {
   calculateYearEndTax,
-  deriveAnnualHealthPremium,
+  deriveAnnualSocialInsurance2026,
 } from "@/lib/yearEndTaxCalculator";
-import { INSURANCE_RATES_2026, PENSION_BASE_2026 } from "@/lib/taxConstants2026";
 import { WIDGET_CSP, WIDGET_REFERRER_SCRIPT, WIDGET_NUMBER_INPUT_SCRIPT } from "../shared";
 
 export const dynamic = "force-static";
@@ -30,24 +29,12 @@ const GRID_MIN = 12_000_000;
 const GRID_MAX = 200_000_000;
 const GRID_STEP = 1_000_000;
 
-/** 표준 가정 하 연간 4대보험 (근로자 부담분) — 결정세액 그리드 입력용 */
-function derivedInsurance(grossSalary: number) {
-  const monthly = grossSalary / 12;
-  const pensionBase = Math.min(
-    Math.max(monthly, PENSION_BASE_2026.MIN_MONTHLY),
-    PENSION_BASE_2026.MAX_MONTHLY
-  );
-  return {
-    nationalPension: Math.round(pensionBase * INSURANCE_RATES_2026.NATIONAL_PENSION * 12),
-    healthInsurance: deriveAnnualHealthPremium(grossSalary),
-    employmentInsurance: Math.round(grossSalary * INSURANCE_RATES_2026.EMPLOYMENT_INSURANCE),
-  };
-}
-
 function buildGrid(): number[] {
   const grid: number[] = [];
   for (let s = GRID_MIN; s <= GRID_MAX; s += GRID_STEP) {
-    const ins = derivedInsurance(s);
+    // 표준 가정 하 연간 4대보험(근로자 부담분) — 연말정산 엔진·계산기와 같은 헬퍼
+    // (국민연금 상·하한 1~6월 637만/40만, 7~12월 659만/41만 — 2026-11-18 N2-lib-08 C)
+    const ins = deriveAnnualSocialInsurance2026(s);
     const r = calculateYearEndTax({
       grossSalary: s,
       prepaidTax: 0,

@@ -215,6 +215,8 @@ describe("(d) 엔진 TaxResult.breakdown — 추가 필드, 기존 필드 값 �
   // breakdown 추가 전 엔진(3b49d42e5)에서 뽑은 기존 필드 값. 같은 엔진으로 입력 9,072개 격자의 기존 필드
   // 전부가 추가 전후 같음을 확인했다(B23 커밋 본문). 여기서는 표준·특별 방식, 카드·연금·의료비·고향사랑·
   // 기부금·월세·보험료·자녀가 섞인 9개를 고정한다.
+  // 2026-11-18 N2-lib-08 C: 연금 공제를 1~6월 637만·7~12월 659만 상한으로 나눠 총급여 7,644만 초과인 두 행(8천만·1억5천)을
+  // 같은 엔진으로 다시 뽑았다(연금 공제 62,700원 감소 → 과세표준 +62,700원, 나머지 7행은 그대로).
   const GOLDENS: [string, Partial<TaxInputs> & { grossSalary: number }, Omit<ReturnType<typeof calculateYearEndTax>, "breakdown">][] = [
     ["3천만 공제 없음 (표준)", { grossSalary: 30_000_000 },
       { finalRefund: -54_925, determinedTax: 482_125, taxBase: 17_325_000, grossSalary: 30_000_000, totalDeductions: 12_675_000, earnedIncomeDeduction: 9_750_000, incomeDeduction: 2_925_000, calculatedTax: 1_338_750, taxCredit: 856_625, standardTaxCreditApplied: true }],
@@ -229,9 +231,9 @@ describe("(d) 엔진 TaxResult.breakdown — 추가 필드, 기존 필드 값 �
     ["7천만 배우자·부양 1·자녀 1 카드 혼합", { grossSalary: 70_000_000, dependents: 3, children: 2, childTaxCreditEligibleChildren: 1, creditCard: 20_000_000, debitCardAndCash: 6_000_000, traditionalMarket: 1_000_000, publicTransport: 500_000, pensionSavings: 7_000_000, irp: 4_000_000, medicalExpenses: 4_000_000, hometownDonation: 250_000, donation: 500_000, lifeInsurance: 1_000_000 },
       { finalRefund: 2_873_124, determinedTax: 2_532_516, taxBase: 42_672_832, grossSalary: 70_000_000, totalDeductions: 27_327_168, earnedIncomeDeduction: 13_250_000, incomeDeduction: 14_077_168, calculatedTax: 5_140_925, taxCredit: 2_608_409, standardTaxCreditApplied: false }],
     ["8천만 의료비 500만·월세", { grossSalary: 80_000_000, creditCard: 30_000_000, irp: 9_000_000, medicalExpenses: 5_000_000, monthlyRent: 6_000_000 },
-      { finalRefund: 3_172_329, determinedTax: 4_694_751, taxBase: 55_519_794, grossSalary: 80_000_000, totalDeductions: 24_480_206, earnedIncomeDeduction: 13_750_000, incomeDeduction: 10_730_206, calculatedTax: 7_564_751, taxCredit: 2_870_000, standardTaxCreditApplied: false }],
+      { finalRefund: 3_157_281, determinedTax: 4_709_799, taxBase: 55_582_494, grossSalary: 80_000_000, totalDeductions: 24_417_506, earnedIncomeDeduction: 13_750_000, incomeDeduction: 10_667_506, calculatedTax: 7_579_799, taxCredit: 2_870_000, standardTaxCreditApplied: false }],
     ["1억5천 카드 한도", { grossSalary: 150_000_000, creditCard: 60_000_000, irp: 9_000_000, hometownDonation: 300_000 },
-      { finalRefund: 3_879_790, determinedTax: 24_799_010, taxBase: 119_042_625, grossSalary: 150_000_000, totalDeductions: 30_957_375, earnedIncomeDeduction: 15_750_000, incomeDeduction: 15_207_375, calculatedTax: 26_224_919, taxCredit: 1_425_909, standardTaxCreditApplied: false }],
+      { finalRefund: 3_857_845, determinedTax: 24_820_955, taxBase: 119_105_325, grossSalary: 150_000_000, totalDeductions: 30_894_675, earnedIncomeDeduction: 15_750_000, incomeDeduction: 15_144_675, calculatedTax: 26_246_864, taxCredit: 1_425_909, standardTaxCreditApplied: false }],
     ["1천만 고향사랑만 (산출세액 한도)", { grossSalary: 10_000_000, hometownDonation: 100_000 },
       { finalRefund: 0, determinedTax: 0, taxBase: 2_028_262, grossSalary: 10_000_000, totalDeductions: 7_971_738, earnedIncomeDeduction: 5_500_000, incomeDeduction: 2_471_738, calculatedTax: 121_696, taxCredit: 121_696, standardTaxCreditApplied: false }],
   ];

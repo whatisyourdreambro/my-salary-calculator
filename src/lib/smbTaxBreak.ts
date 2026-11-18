@@ -7,11 +7,14 @@
 //   taxConstants2026 의 earnedIncomeDeduction2026(근로소득공제) → 과세표준 →
 //   calcIncomeTax2026(산출세액) → earnedIncomeTaxCredit2026(근로소득세액공제)를
 //   호출한다. 4대보험료 소득공제(국민연금 §51의3 + 건강·장기요양·고용 §52①)도 동일 정본
-//   상수(INSURANCE_RATES_2026·PENSION_BASE_2026, 2026-07 상·하한)로, 연말정산 엔진
-//   yearEndTaxCalculator.deriveAnnualSocialInsurance2026 과 같은 산식(원 단위 반올림)으로 산출한다.
+//   상수(INSURANCE_RATES_2026·PENSION_BASE_2026)로 산출한다. 국민연금은 2026-07 상·하한(659만/41만)을
+//   12개월에 쓰는 성과급 엔진(bonusTaxCalc)과 같은 산식이고, 건강·장기요양·고용은 연말정산 엔진
+//   yearEndTaxCalculator.deriveAnnualSocialInsurance2026 과 같은 산식(원 단위 반올림)이다. 그 연말정산 헬퍼는
+//   2026-11-18(N2-lib-08 C)부터 연금 상·하한을 1~6월 637만/40만·7~12월 659만/41만으로 나누므로, 총급여
+//   7,644만 초과나 492만 미만에서는 연금 공제가 이 계산기와 다르다.
 //   그 함수를 직접 import 하지 않는 이유: 이 파일은 withholdingTaxTable2026 → calculator.ts 를
 //   통해 홈·계산기 번들에 실리고, yearEndTaxCalculator 는 withholdingTaxTable2026 을 import 해
-//   순환 참조가 된다. 두 산식의 일치는 smeYouthParity.test.ts 가 원 단위로 고정한다.
+//   순환 참조가 된다. 두 산식(연금은 7월 상한 12개월, 나머지는 헬퍼와 같음)은 smeYouthParity.test.ts 가 원 단위로 고정한다.
 //   ★ 2026 요율 고정 (2026-09-25 N3): 이 계산기와 본문 검산 예시는 '2026년 귀속' 기준이라
 //   1/1 현행 요율 포인터(src/config/currentRates.ts)를 따르지 않는다. 2027 귀속 전환은
 //   조특법 §30 일몰 연장 여부(12월 세법개정)와 함께 본문 예시·이 상수를 한 번에 바꾼다.
@@ -191,8 +194,9 @@ export function computeSmbTaxBreak(input: SmbTaxBreakInput): SmbTaxBreakResult {
     Math.max(monthly, PENSION_BASE_2026.MIN_MONTHLY),
     PENSION_BASE_2026.MAX_MONTHLY
   );
-  // 4대보험료 소득공제 — 연말정산 엔진 deriveAnnualSocialInsurance2026 과 같은 산식·반올림
-  //   연금보험료공제(§51의3): 기준소득월액(상·하한) × 4.75% × 12
+  // 4대보험료 소득공제 — 연금은 성과급 엔진과 같은 7월 상·하한 12개월 산식, 건강·장기요양·고용은
+  //   연말정산 엔진 deriveAnnualSocialInsurance2026 과 같은 산식·반올림
+  //   연금보험료공제(§51의3): 기준소득월액(2026-07 상·하한) × 4.75% × 12
   //   보험료공제(§52①): 건강보험료 + 장기요양보험료(건보료 × 13.14%) + 고용보험료 — 전액 공제
   const pensionDeduction =
     annual > 0 ? Math.round(pensionBase * INSURANCE_RATES_2026.NATIONAL_PENSION * 12) : 0;
