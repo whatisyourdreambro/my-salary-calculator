@@ -501,11 +501,14 @@ export default function SalaryCalculator() {
  </div>
  </div>
  ) : (
+ // [&>.ad-slot-result+*]:!mt-8 — 결과 광고(ResultAd) 바로 다음 형제만 광고 아래 32px(RL-37 C1: 2026-10-06 운영자 승인 C1 실측 추가,
+ // 2026-11-13 재확인 B7, 광고 아래만). space-y-4(특이도 0,3,0)가 형제의 mt-8 을 16px 로 덮어 광고 바깥 여백 24px 와 병합돼
+ // 다음 형제가 24px 에 붙었다(/calc/2026-year·홈). 다음 형제가 무엇이든(비교기 가져오기·월급 시계 카드) 같은 규칙이라 광고 위·광고 자체는 그대로.
  <motion.div
  id="calculation-result"
  ref={resultRegionRef}
  initial={false}
- className="space-y-4"
+ className="space-y-4 [&>.ad-slot-result+*]:!mt-8"
  >
  {/* 마스코트 + 결과 카드 */}
  <div ref={measurement.resultRef} className="relative pt-10">
