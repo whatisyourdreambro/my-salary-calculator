@@ -349,7 +349,9 @@ export const jobsData: JobProfile[] = [
     nameEn: "9th Grade Civil Servant",
     category: "공무원/공공",
     salary: {
-      entry: { min: 2700, max: 3200, avg: 2900 },
+      // 신입 = 9급 1·2·3호봉(1~3년 차) 연 보수 — 봉급표(별표 3)+공통수당+시간외 정액분 10시간, 인사혁신처 9급 초임 3,428만원과 같은 산식.
+      // min·max = 1년 차·3년 차, avg = 세 해 평균 (공무원 실수령 계산기 엔진 civilServantNetPay, 승인 B1 — 2026-11-18 R5 재착지)
+      entry: { min: 3428, max: 3518, avg: 3464 },
       junior: { min: 3200, max: 4000, avg: 3500 },
       senior: { min: 4000, max: 5500, avg: 4600 },
       overall: 3600,
@@ -380,7 +382,8 @@ export const jobsData: JobProfile[] = [
     nameEn: "7th Grade Civil Servant",
     category: "공무원/공공",
     salary: {
-      entry: { min: 3000, max: 3600, avg: 3200 },
+      // 신입 = 7급 1·2·3호봉(1~3년 차) 연 보수 — 9급 초임 발표치와 같은 산식(봉급+공통수당+시간외 정액분 10시간). avg = 세 해 평균 (승인 B1 — 2026-11-18 R5 재착지)
+      entry: { min: 3697, max: 3889, avg: 3784 },
       junior: { min: 3600, max: 4500, avg: 4000 },
       senior: { min: 4500, max: 6500, avg: 5400 },
       overall: 4100,
@@ -390,7 +393,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["severance-pay-quick", "annual-leave-pay-quick"],
     faqs: [
-      { q: "7급 공무원 연봉은 얼마인가요?", a: "2026년 기준 7급 공무원 1호봉 기본급은 월 2,317,100원(약 232만원)이며, 각종 수당 포함 연 3,000~3,600만원 수준입니다. 경력에 따라 4,500만원 이상도 가능합니다." },
+      { q: "7급 공무원 연봉은 얼마인가요?", a: "2026년 기준 7급 공무원 1호봉 기본급은 월 2,317,100원(약 232만원)이며, 각종 수당 포함 연 3,697~3,889만원 수준입니다. 경력에 따라 4,500만원 이상도 가능합니다." },
     ],
     keywords: ["7급 공무원 연봉", "공무원 7급 월급", "7급 공무원 신입 연봉"],
   },
