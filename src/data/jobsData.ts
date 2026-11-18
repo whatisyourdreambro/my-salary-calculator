@@ -1807,7 +1807,8 @@ export const jobsData: JobProfile[] = [
     nameEn: "Nutritionist / Dietitian",
     category: "바이오/연구",
     salary: {
-      entry: { min: 2500, max: 3300, avg: 2800 },
+      // 신입 하한 = 2026 최저임금 연 환산 25,882,560원 이상 — 2,600만원으로 표기 (2026-11-18 정정, N2-data-04). 2027 최저임금 반영은 1/1 묶음 몫
+      entry: { min: 2600, max: 3300, avg: 2800 },
       junior: { min: 3000, max: 3800, avg: 3400 },
       senior: { min: 3500, max: 5000, avg: 4200 },
       overall: 3400,
@@ -1817,7 +1818,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["annual-leave-pay-quick"],
     faqs: [
-      { q: "영양사 연봉은 얼마인가요?", a: "신입 영양사 연봉은 2,500~3,300만원 수준이며, 병원영양사·임상영양사는 더 높습니다. 상급종합병원 임상영양사 경력자는 4,000~5,000만원까지 가능합니다." },
+      { q: "영양사 연봉은 얼마인가요?", a: "신입 영양사 연봉은 2,600~3,300만원 수준이며, 병원영양사·임상영양사는 더 높습니다. 상급종합병원 임상영양사 경력자는 4,000~5,000만원까지 가능합니다." },
     ],
     keywords: ["영양사 연봉", "영양사 월급", "영양사 평균 연봉", "임상영양사 연봉"],
     officialStats: {
