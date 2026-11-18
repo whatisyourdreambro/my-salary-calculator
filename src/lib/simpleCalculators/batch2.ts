@@ -596,6 +596,20 @@ const BUSINESS: CalculatorDef[] = [
  },
 ];
 
+// 24시간제 시각 표기 — 시(정수)는 value, 분은 suffix 로 '23시 30분'. 종전에는 23.5 를 그대로 찍어 '23.5시'로 보였다
+// (2026-11-15 감사 simple-calc-b01-F04). 60분으로 반올림되면 다음 시로 넘기고, 음수·24 이상은 0~23 으로 감는다.
+// 정수 시각은 종전과 같은 'N시'.
+const clockValue = (t: number): { value: number; suffix: string } => {
+ const x = ((t % 24) + 24) % 24;
+ let h = Math.floor(x);
+ let m = Math.round((x - h) * 60);
+ if (m === 60) {
+ h = (h + 1) % 24;
+ m = 0;
+ }
+ return { value: h, suffix: m ? `시 ${m}분` : "시" };
+};
+
 const LIFE: CalculatorDef[] = [
  {
  slug: "tip-calculator",
@@ -949,11 +963,10 @@ const HEALTH: CalculatorDef[] = [
  compute: ({ wakeHour }) => {
  const cycles = [4, 5, 6];
  return {
- primary: { label: "5사이클 (7.5시간)", value: ((wakeHour - 7.5 + 24) % 24), suffix: "시" },
+ primary: { label: "5사이클 (7.5시간)", ...clockValue(wakeHour - 7.5) },
  secondary: cycles.map((c) => ({
  label: `${c}사이클 (${c * 1.5}시간)`,
- value: (wakeHour - c * 1.5 + 24) % 24,
- suffix: "시",
+ ...clockValue(wakeHour - c * 1.5),
  })),
  note: "1사이클 = 90분. 사이클 끝에 깨면 개운함.",
  };
