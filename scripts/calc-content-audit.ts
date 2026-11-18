@@ -291,20 +291,24 @@ function buildRows(): { rows: Row[]; groups: BoilerplateGroup[] } {
   for (const slug of slugs) {
     const calc = getCalculatorBySlug(slug);
     if (!calc) continue;
+    // 마지막 광고 아래 본문(afterAds, G7 — H1 14종, 2026-11-18 R5 AFTERADS 재착지)도 본문으로 센다: details·FAQ·유의사항·출처
+    const after = calc.afterAds;
+    const allFaqs = [...(calc.faqs ?? []), ...(after?.faqs ?? [])];
+    const allCaveats = [...(calc.caveats ?? []), ...(after?.caveats ?? [])];
     const explanationKey = registerText("explanation", calc.explanation, slug);
-    const faqKeys = (calc.faqs ?? [])
+    const faqKeys = allFaqs
       .map((f) => registerText("faq", f.a, slug))
       .filter((k): k is string => Boolean(k));
-    const caveatKeys = (calc.caveats ?? [])
+    const caveatKeys = allCaveats
       .map((c) => registerText("caveat", c, slug))
       .filter((k): k is string => Boolean(k));
     pending.set(slug, { explanation: explanationKey, faq: faqKeys, caveat: caveatKeys });
 
-    const sources = calc.sources ?? [];
+    const sources = [...(calc.sources ?? []), ...(after?.sources ?? [])];
     const hosts = sources.map((s) => hostOf(s.url));
     const explanationChars = charCount(calc.explanation);
-    const detailsChars = charCount(calc.details);
-    const faqAnswerLens = (calc.faqs ?? []).map((f) => charCount(f.a));
+    const detailsChars = charCount(calc.details ?? after?.details);
+    const faqAnswerLens = allFaqs.map((f) => charCount(f.a));
     const twin = PRECISION_TWINS[slug];
 
     partial.push({
@@ -322,7 +326,7 @@ function buildRows(): { rows: Row[]; groups: BoilerplateGroup[] } {
       explanationHasNumber: /\d/.test(calc.explanation ?? ""),
       hasFormula: Boolean(calc.formula),
       formulaChars: charCount(calc.formula),
-      faqCount: calc.faqs?.length ?? 0,
+      faqCount: allFaqs.length,
       faqAnswerChars: faqAnswerLens.reduce((a, b) => a + b, 0),
       faqAnswerMinChars: faqAnswerLens.length ? Math.min(...faqAnswerLens) : 0,
       sourcesCount: sources.length,
@@ -330,7 +334,7 @@ function buildRows(): { rows: Row[]; groups: BoilerplateGroup[] } {
       allowlistedSources: sources.filter((s) => isOfficialSourceUrl(s.url)).length,
       foreignPublicSources: hosts.filter((h) => !isOfficialKr(h) && isForeignPublic(h)).length,
       sourceHosts: hosts,
-      caveatsCount: calc.caveats?.length ?? 0,
+      caveatsCount: allCaveats.length,
       hasTwin: Boolean(twin),
       twinHref: twin?.href ?? null,
       indexEligible: Boolean(calc.explanation && calc.faqs && calc.faqs.length >= 3),

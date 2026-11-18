@@ -50,13 +50,16 @@ describe("simpleCalculators compute loader (client bundle split)", () => {
     await expect(loadCalculatorCompute("batch1", "__nope__")).resolves.toBeNull();
   });
 
-  it("toClientCalculator strips compute and keeps everything else", () => {
+  // afterAds(마지막 광고 아래 본문, G7 — 2026-11-18 R5 AFTERADS 재착지)도 떼어 낸다 — layout 끝 CalcAfterAdsBody 가 자기 청크로 그린다
+  it("toClientCalculator strips compute and afterAds and keeps everything else", () => {
     for (const calc of allCalculators) {
       const client = toClientCalculator(calc);
       expect("compute" in client).toBe(false);
-      const { compute: _c, relatedSlugs: _related, ...rest } = calc;
+      expect("afterAds" in client).toBe(false);
+      const { compute: _c, relatedSlugs: _related, afterAds: _a, ...rest } = calc;
       void _c;
       void _related;
+      void _a;
       expect(client).toMatchObject(rest);
       // Editorial recommendations are selected on the server; preserve the card
       // budget and keep serialized slugs/cards consistent with valid destinations.
