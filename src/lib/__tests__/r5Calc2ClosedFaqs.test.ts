@@ -38,3 +38,19 @@ describe("RL-26 T05c-2 — 부업 순수입 FAQ2 는 compute 와 같은 8단계 
     expect(a).not.toContain("단순 세율");
   });
 });
+
+describe("RL-26 T05a/T05b-4 — 실손보험 청구 가능액 접힌 FAQ 2곳 (금융위원회 2024-06-07·2026-05-06 보도자료)", () => {
+  it("세대 차이: 4세대 급여 20%·비급여 30%, 2026년 5월 6일 5세대 비중증 자기부담률 50%", () => {
+    const c = calc("medical-expense-coverage");
+    const a = c.faqs?.[0]?.a ?? "";
+    expect(a).toContain("4세대(2021년 7월~)는 급여 20%·비급여 30%를 본인이 내고");
+    expect(a).toContain("2026년 5월 6일 나온 5세대는 비급여를 중증·비중증으로 나누고 비중증 자기부담률을 50%로 높였습니다.");
+    expect(a).not.toContain("절대 해지하지 말고");
+  });
+  it("4세대 비급여 보험료 할인·할증: 0원 약 5% 할인, 100만원 미만 유지, +100/200/300%", () => {
+    const a = faq("medical-expense-coverage", "실손보험 청구를 안 하면 보험료가 안 오르나요?");
+    expect(a).toContain("0원이면 약 5% 할인(보험사별 상이), 100만원 미만은 유지, 100만~150만원 +100%, 150만~300만원 +200%, 300만원 이상 +300% 할증입니다(2024년 7월~).");
+    expect(a).not.toContain("50~100% 할증");
+    expect(a).not.toContain("매 5년 갱신");
+  });
+});
