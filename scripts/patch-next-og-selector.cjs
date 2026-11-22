@@ -55,7 +55,7 @@ function applyPatch({ root = path.resolve(__dirname, '..'), checkOnly = false } 
   if (checkOnly) {
     if (plans.some(plan => plan.state !== 'already-patched')) throw new Error('Vendored OG selector backport has not been applied. Run npm install with lifecycle scripts enabled.');
   } else {
-    const backupDir = path.join(root, '.artifacts/vendor-patches/next-15.5.28-og-selector');
+    const backupDir = path.join(root, '.artifacts/vendor-patches/next-15.5.29-og-selector');
     // Prepare all backups before the first mutation. These are outside Next's
     // package directory so output tracing cannot accidentally deploy originals.
     for (const plan of plans.filter(item => item.state === 'patched')) {

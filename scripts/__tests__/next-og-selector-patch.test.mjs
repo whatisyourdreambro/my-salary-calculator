@@ -37,7 +37,7 @@ test('OG backport verifies both runtime hashes, preserves originals/metadata and
   assert.ok(first.every(file => file.state === 'patched'));
   for (const file of spec.files) {
     assert.equal(sha256(fs.readFileSync(path.join(og, file.name))), file.patchedSha256);
-    assert.equal(sha256(fs.readFileSync(path.join(dir, '.artifacts/vendor-patches/next-15.5.28-og-selector', `${file.name}.original`))), file.originalSha256);
+    assert.equal(sha256(fs.readFileSync(path.join(dir, '.artifacts/vendor-patches/next-15.5.29-og-selector', `${file.name}.original`))), file.originalSha256);
   }
   assert.deepEqual(fs.readFileSync(path.join(og, 'package.json')), metadata);
   assert.ok(applyPatch({ root: dir }).every(file => file.state === 'already-patched'));

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "nextVersion": "15.5.28",
+  "nextVersion": "15.5.29",
   "ogVersion": "0.7.2",
   "advisory": "https://github.com/advisories/GHSA-rj75-hqrm-r3gf",
   "upstreamCommit": "https://github.com/postcss/postcss-selector-parser/commit/62b1917",

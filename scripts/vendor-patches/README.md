@@ -10,7 +10,7 @@ and the [non-node serialization compatibility fix](https://github.com/postcss/po
 The depth implementation follows the readable source in the upstream `6.1.4`
 tag; the flat-selector membership changes follow commit `62b1917`.
 
-Next 15.5.28 embeds an older parser inside `@vercel/og` 0.7.2. Installing a patched
+Next 15.5.29 embeds an older parser inside `@vercel/og` 0.7.2. Installing a patched
 top-level parser does not replace that embedded copy. Both Node and edge bundles
 must receive the backport. The changes use Set membership in index deduplication,
 Sass-interpolation filtering, and class/id selection. They preserve first-occurrence

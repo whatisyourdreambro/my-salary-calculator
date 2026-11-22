@@ -10,9 +10,12 @@
 //
 // Owner decision 2026-11-18 (KST): OWNER_APPROVED_ADVISORIES below is a second,
 // separate list for an advisory the dev-only list can never cover (high, or not
-// dev-only in the lockfile) and for which no patched release exists. The owner approved
-// its single entry exactly as proposed; it is in force until 2026-12-18 UTC (blocks
-// again from 2026-12-19 09:00 KST); look at the advisory again around 2026-12-15. An
+// dev-only in the lockfile) and for which no patched release exists. Its first entry
+// (picomatch GHSA-fc5q-39xc-vjpf, approved 2026-11-18) was removed on 2026-11-22: GitHub
+// withdrew that advisory on 2026-11-18 and the gate reported the entry as unused. The
+// list is empty since 2026-11-22. The three next advisories of 2026-11-19
+// (GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385) were resolved by
+// adopting next 15.5.29 on the owner's decision of 2026-11-22, not by an exception. An
 // entry whose `ownerDecision` is not a date (PENDING) is still refused.
 
 // Add an entry only after review, at most 183 days ahead (tests enforce this).
@@ -45,9 +48,10 @@ export const REVIEWED_DEV_ADVISORIES = Object.freeze([
 // patched release is adopted or the advisory is withdrawn (the gate prints it as unused).
 // Unlike the dev-only list, an owner entry also covers copies that package-lock.json does
 // not mark dev-only: the owner decides that on the evidence stated in `reason`. For the
-// picomatch entry these are the eight records under tailwindcss-animate (a dependency
-// that only tailwind.config.ts imports); the Worker bundle check in
-// scripts/lib/pages-export.mjs refuses the build if such a copy ever reaches the Worker.
+// former picomatch entry (removed 2026-11-22) these were the eight records under
+// tailwindcss-animate (a dependency that only tailwind.config.ts imports); the Worker
+// bundle check in scripts/lib/pages-export.mjs refuses the build if such a copy ever
+// reaches the Worker.
 // The gate itself (not only the test on the committed list) also refuses: every entry when
 // the list has more than OWNER_EXCEPTION_MAX_ENTRIES entries, every entry for an id and
 // package that appear more than once, an entry whose id is also in the dev-only list (an
@@ -55,10 +59,7 @@ export const REVIEWED_DEV_ADVISORIES = Object.freeze([
 // lockfile nodes (the dev-only rule blocks such a record too).
 export const OWNER_EXCEPTION_MAX_DAYS = 31;
 export const OWNER_EXCEPTION_MAX_ENTRIES = 3;
-export const OWNER_APPROVED_ADVISORIES = Object.freeze([
-  Object.freeze({ id: 'GHSA-fc5q-39xc-vjpf', package: 'picomatch', reviewed: '2026-11-18', expires: '2026-12-18', ownerDecision: '2026-11-18',
-    reason: 'No patched picomatch release exists on any line (range <=4.0.7, no first patched version; the maintainer declined the report on 2026-10-21). The flaw needs an attacker-chosen glob pattern; here every pattern comes from repository config (Tailwind content globs, ESLint, Vitest, TypeScript tooling) and the deployed Pages Worker bundles no npm package at all. Remove when a patched release is adopted or the advisory is withdrawn.' }),
-]);
+export const OWNER_APPROVED_ADVISORIES = Object.freeze([]);
 const TOLERABLE = new Set(['info', 'low', 'moderate']);
 const OWNER_TOLERABLE = new Set([...TOLERABLE, 'high']);
 const isDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
