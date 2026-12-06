@@ -69,7 +69,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@next/bundle-analyzer": "15.5.29",
-    "@opennextjs/cloudflare": "1.20.12",
+    "@opennextjs/cloudflare": "1.20.20",
     "@tailwindcss/typography": "^0.5.19",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^20",
@@ -79,13 +79,14 @@
     "braces": "file:vendor/braces-3.0.3-moneysalary.1.tgz",
     "eslint": "9.39.5",
     "eslint-config-next": "15.5.29",
+    "glob": "file:vendor/glob-14.0.7-moneysalary.1.tgz",
     "playwright-core": "^1.63.0",
     "postcss": "8.5.30",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.23.12",
     "typescript": "^5",
     "vitest": "^4.1.12",
-    "wrangler": "4.151.1",
+    "wrangler": "4.171.0",
     "yaml": "2.9.1"
   },
   "engines": {
@@ -97,13 +98,13 @@
     },
     "postcss-selector-parser": "7.1.6",
     "braces": "$braces",
-    "glob": "14.0.3",
+    "glob": "$glob",
     "vite": "8.2.4",
+    "@node-minify/terser": {
+      "terser": "5.51.4"
+    },
     "cloudflare": {
       "formdata-node": "6.0.3"
-    },
-    "miniflare@5.20261012.1-beta": {
-      "undici": "7.30.1"
     }
   }
 }
