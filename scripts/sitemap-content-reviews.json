@@ -745,23 +745,25 @@
       "sha256": "414b1dfad09c1b9074e0c902269bde96fa30d0117fb1e4b1649120571010427f"
     },
     "/firefighter-pay-2026": {
-      "contentDate": "2026-11-15",
-      "reviewedAtCommit": "e9d4065f9cf99e947aaa11640c602b4147582db7",
-      "reason": "352451886 (October 4) corrects the destination and label to the firefighter-specific civil-net-pay model. Rehashed 2026-11-01 for the integration release (origin/main 5ccd079e plus PKG-22 CTR-4): the head title and description include the query 소방관 월급; prefix, H1, lead and pay figures are unchanged. Head metadata only, so the 2026-10-04 date is retained. Rehashed 2026-11-01 for the stage-2 release (origin/main 9c82ac01 plus B06 STR-05, 10/5 approval #5 re-approved 2026-11-01): mt-8 on the CTA cards under InArticleAd so the first tap target sits 32px below the ad. B11 P3G-04 restores the PoliceFireRankTable row height in a shared component that this entry does not hash. Spacing only, so the 2026-10-04 date is retained. Rehashed 2026-11-02 for the stage 2 + Google integration release (origin/main 91802644 plus stage 2 e9ccc801 and the owner-approved G1-G5 round): G3 adds license: CITATION_POLICY_URL (/insights#citation-policy, the existing citation policy) to this pay-scale Dataset JSON-LD. JSON-LD only, no visible change, so the 2026-10-04 date is retained. Fact update 2026-11-15 for the 11/20 publish branch claude/next-1120 (PAY RL-12 T13b and T14b: the collapsed 소방사~소방정감 full-table box, the #fire-allowances table (출동가산금 note per 별표 11) and publicPay related cards below the last in-column ad, widened Dataset; page dates are 2026-11-15) Content date advanced from 2026-10-04 to 2026-11-15, the real KST edit day of the unit commits. Rehashed 2026-11-17 for the n2 repair (commit d5a39171b): PayStepTable scroll region position relative (opened full-table box no longer widens the document at 320-544px). Class only, no visible text change, default render identical; the 2026-11-15 date is retained.",
+      "contentDate": "2026-12-07",
+      "reviewedAtCommit": "7e0070ec9a38e011521f854801ffe6c4a6af7a2a",
+      "reason": "352451886 (October 4) corrects the destination and label to the firefighter-specific civil-net-pay model. Rehashed 2026-11-01 for the integration release (origin/main 5ccd079e plus PKG-22 CTR-4): the head title and description include the query 소방관 월급; prefix, H1, lead and pay figures are unchanged. Head metadata only, so the 2026-10-04 date is retained. Rehashed 2026-11-01 for the stage-2 release (origin/main 9c82ac01 plus B06 STR-05, 10/5 approval #5 re-approved 2026-11-01): mt-8 on the CTA cards under InArticleAd so the first tap target sits 32px below the ad. B11 P3G-04 restores the PoliceFireRankTable row height in a shared component that this entry does not hash. Spacing only, so the 2026-10-04 date is retained. Rehashed 2026-11-02 for the stage 2 + Google integration release (origin/main 91802644 plus stage 2 e9ccc801 and the owner-approved G1-G5 round): G3 adds license: CITATION_POLICY_URL (/insights#citation-policy, the existing citation policy) to this pay-scale Dataset JSON-LD. JSON-LD only, no visible change, so the 2026-10-04 date is retained. Fact update 2026-11-15 for the 11/20 publish branch claude/next-1120 (PAY RL-12 T13b and T14b: the collapsed 소방사~소방정감 full-table box, the #fire-allowances table (출동가산금 note per 별표 11) and publicPay related cards below the last in-column ad, widened Dataset; page dates are 2026-11-15) Content date advanced from 2026-10-04 to 2026-11-15, the real KST edit day of the unit commits. Rehashed 2026-11-17 for the n2 repair (commit d5a39171b): PayStepTable scroll region position relative (opened full-table box no longer widens the document at 320-544px). Class only, no visible text change, default render identical; the 2026-11-15 date is retained. Reviewed 2026-12-07: the description and summary now lead readers to the full firefighter pay scale. The promotion FAQ applies article 11 and annex 28 to the 2026 figures in annex 10. No pay rates changed.",
       "dependencies": [
         "src/lib/payTablesFull2026.ts",
         "src/components/PayStepTable.tsx",
         "src/lib/civilServantAllowances2026.ts",
-        "src/lib/relatedCalculators.ts"
+        "src/lib/relatedCalculators.ts",
+        "src/lib/civilServantPay.ts"
       ],
       "files": [
         "src/app/firefighter-pay-2026/page.tsx",
         "src/components/PayStepTable.tsx",
         "src/lib/civilServantAllowances2026.ts",
+        "src/lib/civilServantPay.ts",
         "src/lib/payTablesFull2026.ts",
         "src/lib/relatedCalculators.ts"
       ],
-      "sha256": "5e93660a02923eeff17d5899766a21100f449d719e2f121190908e1f2f1ab4ef"
+      "sha256": "fee1f98ddd9a42b2f5120de1887dcd595a813c5d547910a46d76f62f71ac2bc7"
     },
     "/embed": {
       "contentDate": "2026-11-02",

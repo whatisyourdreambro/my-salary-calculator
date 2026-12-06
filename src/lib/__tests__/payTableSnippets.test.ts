@@ -274,6 +274,23 @@ describe("봉급표 3종 — 검색어 정렬 메타·첫 답변 (B20)", () => {
   });
 });
 
+describe("소방 봉급표", () => {
+  it("검색 설명과 요약표에서 전체 계급의 호봉표를 찾을 수 있다", () => {
+    const { body } = render(FirePage);
+    expect(fireMeta.description).toContain("소방사부터 소방정감까지");
+    expect(body).toMatch(/href="#fire-pay-steps"[^>]*>소방사~소방정감 전 호봉표 보기<\/a>/);
+    expect(body).toMatch(/<details id="fire-full-table"[^>]*>[\s\S]*?<div id="fire-pay-steps"/);
+  });
+
+  it("소방사 5호봉 승진 예시는 소방교 4호봉의 기본급과 비교한다", () => {
+    const { body } = render(FirePage);
+    const answer = text(body);
+    expect(answer).toContain("소방교 4호봉(월 2,350,700원)");
+    expect(answer).toContain("월 기본급이 69,600원");
+    expect(answer).toContain("12개월 이상이면 먼저 승급");
+  });
+});
+
 describe("2027 공무원 봉급 — 3.9% 는 예산안 기준·확정 전으로만 표기", () => {
   it("description·리드·첫 FAQ 가 확정 전임을 밝히고, 9급 1호봉 예상치는 저연차 추가 인상 전 값", () => {
     const m = metaStrings(civilMeta);

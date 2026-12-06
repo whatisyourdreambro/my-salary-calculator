@@ -650,6 +650,46 @@ async function auditContactInput(page, theme) {
 
 // Runs only when the explicit source routes are selected. The enclosing context
 // is created by launchQaBrowser; all navigation remains on the guarded loopback.
+async function auditFirefighterStepLink(browser) {
+  const route = '/firefighter-pay-2026';
+  for (const width of [360, 390]) {
+    for (const javaScriptEnabled of [true, false]) {
+      const context = await browser.newContext({ viewport: { width, height: 844 }, javaScriptEnabled, reducedMotion: 'reduce', serviceWorkers: 'block' });
+      try {
+        const page = await context.newPage();
+        const response = await page.goto(base + route, { waitUntil: 'networkidle', timeout: 120000 });
+        assert.equal(response.status(), 200);
+        const details = page.locator('#fire-full-table');
+        assert.equal(await details.evaluate(node => node.open), false, 'Full pay table starts collapsed');
+        const jump = page.getByRole('link', { name: '소방사~소방정감 전 호봉표 보기', exact: true });
+        assert.equal(await jump.getAttribute('href'), '#fire-pay-steps');
+        await jump.click();
+        await page.locator('#fire-full-table[open]').waitFor();
+        assert.equal(new URL(page.url()).hash, '#fire-pay-steps');
+        const table = details.getByRole('table', { name: '소방사~소방경 (1~32호봉)', exact: true });
+        await table.waitFor();
+        await page.waitForFunction(() => {
+          const rect = document.querySelector('#fire-pay-steps table').getBoundingClientRect();
+          return rect.top >= 0 && rect.top < document.documentElement.clientHeight;
+        });
+        assert.equal(await table.getByRole('columnheader').nth(1).innerText(), '소방사');
+        const firstStep = table.getByRole('row').filter({ has: page.getByRole('rowheader', { name: '1호봉', exact: true }) });
+        assert.equal(await firstStep.getByRole('cell').first().innerText(), '2,133,000');
+        const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+        assert(documentWidth <= await page.evaluate(() => document.documentElement.clientWidth), `Open pay table overflows at ${width}px`);
+
+        const promotion = page.locator('details').filter({ has: page.locator('summary', { hasText: '소방사 5호봉이 소방교로 승진하면 월 기본급은 얼마인가요?' }) });
+        await promotion.locator('summary').click();
+        const answer = await promotion.locator('p').innerText();
+        for (const fact of ['2,281,100원', '소방교 4호봉', '2,350,700원', '69,600원', '12개월 이상']) assert(answer.includes(fact), fact);
+        interactionReport.push({ route, interaction: 'full-pay-table-link', width, javaScriptEnabled, documentWidth });
+      } finally {
+        await context.close();
+      }
+    }
+  }
+}
+
 async function auditCivilPayHandoff(page, sourceRoute, theme) {
   const occupation = sourceRoute === '/firefighter-pay-2026' ? 'fire' : 'police';
   const label = occupation === 'fire' ? '소방교' : '경장';
@@ -1213,6 +1253,7 @@ try {
         }
       }
       if (process.env.QA_ROUTES && ['/firefighter-pay-2026', '/police-pay-2026'].includes(route)) {
+        if (route === '/firefighter-pay-2026' && theme === 'light') await auditFirefighterStepLink(browser);
         await auditCivilPayHandoff(page, route, theme);
       }
       if (route === '/calc/pension-hike-2027') await auditPensionHike(page, theme);
