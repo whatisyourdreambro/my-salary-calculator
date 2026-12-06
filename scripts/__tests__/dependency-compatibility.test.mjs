@@ -51,8 +51,8 @@ test('glob uses the patched external matcher in its default and raw entry points
   for (const kind of ['commonjs', 'esm']) {
     assert.equal(fs.existsSync(path.join(root, 'dist', kind, 'index.min.js')), false);
   }
-  for (const module of [glob, esm]) {
-    const files = await module.glob('**/*.{ts,js}', { cwd: dir, nodir: true });
+  for (const entryPoint of [glob, esm]) {
+    const files = await entryPoint.glob('**/*.{ts,js}', { cwd: dir, nodir: true });
     assert.deepEqual(files.map(file => file.replaceAll('\\', '/')).sort(), ['nested/three.js', 'one.js', 'other.ts', 'two.js']);
   }
 });
