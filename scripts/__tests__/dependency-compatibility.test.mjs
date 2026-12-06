@@ -1,10 +1,13 @@
 // Exercise the actual overridden consumers without HTTP, credentials, or a browser.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import test from 'node:test';
+import { minify } from '@node-minify/core';
+import { terser } from '@node-minify/terser';
 
 const require = createRequire(import.meta.url);
 const cloudflareRequire = createRequire(require.resolve('cloudflare'));
@@ -26,21 +29,23 @@ function fixture(t) {
   return dir;
 }
 
-test('glob override supports the sync string/array consumers in node-minify', async t => {
+test('OpenNext minifier handles string and array inputs with the patched Terser', async t => {
   const dir = fixture(t).replaceAll('\\', '/');
-  const minify = require('@node-minify/core');
+  const output = `${dir}/output.txt`;
   for (const input of [`${dir}/**/*.js`, [`${dir}/*.js`, `${dir}/nested/*.js`]]) {
-    const result = await minify({ input, output: `${dir}/output.txt`, sync: true, compressor: ({ content }) => content });
-    assert.deepEqual(result.split('\n').sort(), ['one', 'three', 'two']);
+    const result = await minify({ input, output, compressor: terser, options: { compress: false, mangle: false } });
+    assert.equal(fs.readFileSync(output, 'utf8'), result);
+    assert.deepEqual(result.split(';').filter(Boolean).sort(), ['one', 'three', 'two']);
   }
 });
 
 test('glob override supports the async per-file consumer used by Sucrase', async t => {
   const dir = fixture(t);
   const glob = require('glob');
-  assert.equal(require('glob/package.json').version, '14.0.3');
-  // glob bundles minimatch; 14.0.3 is the first release whose bundle carries the GHSA-g3hv-75wg-m249 pattern limit.
-  assert.ok(fs.readFileSync(require.resolve('glob'), 'utf8').includes('>1e3'));
+  assert.equal(require('glob/package.json').version, '14.0.6');
+  // The default CommonJS entry contains its own matcher. Verify the reviewed bundle consumed by Sucrase.
+  const bundleHash = createHash('sha256').update(fs.readFileSync(require.resolve('glob'))).digest('hex');
+  assert.equal(bundleHash, 'af628972a0c7868f99d08fe9ca05ebe84680044b2d92baea7e9c6c174d7d2640');
   const files = await glob.glob('**/*.{ts,js}', { cwd: dir, nodir: true });
   assert.deepEqual(files.map(file => file.replaceAll('\\', '/')).sort(), ['nested/three.js', 'one.js', 'other.ts', 'two.js']);
 });
