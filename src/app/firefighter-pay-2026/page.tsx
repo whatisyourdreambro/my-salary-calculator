@@ -61,13 +61,15 @@ const LAW_ANNEX_10_URL = `https://www.law.go.kr/LSW/lsBylInfoPLinkR.do?lsNm=${en
 const FIRST_STEP = POLICE_RANK_ROWS_2026[0];
 const ENTRY_PAY = FIRST_STEP[1]; // 소방사 1호봉
 const CAPTAIN_PAY = FIRST_STEP[5]; // 소방경 1호봉
+const FIREFIGHTER_STEP_5_PAY = POLICE_RANK_ROWS_2026[4][1];
+const SENIOR_FIREFIGHTER_STEP_4_PAY = POLICE_RANK_ROWS_2026[3][2];
 
 // 이전(2026-08-30~09-24) title: "2026 소방공무원 봉급표 — 소방사~소방경 계급·호봉별 월급"
 // 이전(B20 정렬, 2026-09-25 감사 배치) title: "2026 소방공무원 봉급표 — 소방사 213만원부터 계급별 월급"
 // 2026-11 (CTR-4): title·description 에 검색어 '소방관 월급'을 넣음 — 접두 '2026 소방공무원 봉급표'·H1·리드는 그대로.
 const PAGE_TITLE = `2026 소방공무원 봉급표 — 소방관 월급, 소방사 ${Math.floor(ENTRY_PAY / 10000)}만원부터`;
-const PAGE_DESCRIPTION = `소방관 월급의 기본인 2026년 소방공무원 봉급표(경찰·소방 공통, 인사혁신처 공표)는 소방사 1호봉 월 ${fmt(ENTRY_PAY)}원부터입니다. 소방경까지 계급·호봉별 봉급과 위험근무수당 월 ${HAZARD_ALLOWANCE_2026 / 10000}만원 등 수당을 정리했습니다.`;
-const MODIFIED = "2026-11-15";
+const PAGE_DESCRIPTION = `2026년 소방관 월급을 소방사부터 소방정감까지 계급과 호봉별로 확인하세요. 소방사 1호봉 기본급은 월 ${fmt(ENTRY_PAY)}원이며, 위험근무수당과 출동가산금의 지급 기준도 볼 수 있습니다.`;
+const MODIFIED = "2026-12-07";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -112,9 +114,10 @@ const FAQ_ITEMS = [
       "2026년 위험근무수당은 월 80,000원으로 전년 7만원에서 인상됐고, 화재진화·구조구급 출동가산금의 일 상한도 3만원에서 4만원으로 올랐습니다(2026년 공무원수당규정 개정).",
   },
   {
-    question: "승진하면 월급이 얼마나 오르나요?",
+    question: "소방사 5호봉이 소방교로 승진하면 월 기본급은 얼마인가요?",
     answer:
-      "같은 5호봉 기준 소방사 2,281,100원 → 소방교 2,427,500원 → 소방장 2,710,600원 → 소방위 2,879,500원 → 소방경 3,178,700원입니다. 한 계급 승진마다 월 15만~30만원가량 오르며, 승진 시 호봉이 일부 이어져 실제 인상 폭은 더 큽니다.",
+      `승진일에 먼저 승급할 사유가 없다면 소방사 5호봉(월 ${fmt(FIREFIGHTER_STEP_5_PAY)}원)에서 소방교 4호봉(월 ${fmt(SENIOR_FIREFIGHTER_STEP_4_PAY)}원)이 되어 월 기본급이 ${fmt(SENIOR_FIREFIGHTER_STEP_4_PAY - FIREFIGHTER_STEP_5_PAY)}원 오릅니다. 공무원보수규정 제11조와 별표 28에 따라, 승진 전 호봉에 반영되지 않은 기간이 승진일 기준 12개월 이상이면 먼저 승급한 뒤 새 호봉을 정합니다.`,
+    source: { label: "공무원보수규정 제11조", href: "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1020964141" },
   },
 ];
 
@@ -227,11 +230,12 @@ export default function FirefighterPay2026Page() {
               </p>
               <PoliceFireRankTable variant="fire" />
               <p className="text-xs text-faint-blue mt-4">
-                ※ 경찰공무원과 동일한 봉급표입니다 —{" "}
+                <a href="#fire-pay-steps" className="text-electric font-bold underline">
+                  소방사~소방정감 전 호봉표 보기
+                </a>{" · "}
                 <Link href="/police-pay-2026" className="text-electric font-bold hover:underline">
-                  경찰 봉급표 페이지
+                  경찰 계급별 봉급표
                 </Link>
-                에서 경찰 계급 기준으로 볼 수 있습니다.
               </p>
             </section>
 
@@ -318,6 +322,11 @@ export default function FirefighterPay2026Page() {
                     <p className="faq-answer mt-3 text-sm text-muted-blue leading-relaxed">
                       {item.answer}
                     </p>
+                    {item.source && (
+                      <a href={item.source.href} className="mt-2 inline-block text-sm text-electric underline">
+                        {item.source.label}
+                      </a>
+                    )}
                   </details>
                 ))}
               </div>
@@ -336,7 +345,7 @@ export default function FirefighterPay2026Page() {
                 소방사~소방정감 전 호봉 보기
                 <ArrowRight className="w-4 h-4 shrink-0 text-electric transition-transform group-open:rotate-90" />
               </summary>
-              <div className="px-5 pb-6 sm:px-8 sm:pb-8">
+              <div id="fire-pay-steps" tabIndex={-1} className="scroll-mt-24 px-5 pb-6 sm:px-8 sm:pb-8">
                 <p className="text-xs text-faint-blue leading-6 mb-5">
                   2026 소방공무원 봉급표 전체 · 경찰공무원 공통 · 단위: 원(월 봉급액) · &lsquo;–&rsquo;는 해당 계급에 없는 호봉
                 </p>

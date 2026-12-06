@@ -145,7 +145,7 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  '/military-pay-2026': { lastModified: new Date('2026-11-15T00:00:00+09:00') },
  '/teacher-pay-2026': { lastModified: new Date('2026-11-15T00:00:00+09:00') }, // 2026-11-15 교직수당 목록·접힌 FAQ·수당 표(RL-09·RL-12). 11/1 1~40호봉 전체 표(접힌 상자, 마지막 본문 광고 아래 — B35)
  '/police-pay-2026': { lastModified: new Date('2026-11-15T00:00:00+09:00') },
- '/firefighter-pay-2026': { lastModified: new Date('2026-11-15T00:00:00+09:00') }, // B20 리드·메타 정렬(네이버 저CTR)
+ '/firefighter-pay-2026': { lastModified: new Date('2026-12-07T00:00:00+09:00') }, // 전 호봉표 안내·승진 호봉 예시
  // 2026-08-25 P2 백로그 (임베드 위젯 5종 확장·구조화데이터 보강·영문 메뉴)
  '/embed': { lastModified: new Date('2026-11-02T00:00:00+09:00') }, // 연말정산 위젯 안내 ·4대보험만 삭제(OF3 C4)
  '/en': { lastModified: new Date('2026-10-19T00:00:00+09:00') },
