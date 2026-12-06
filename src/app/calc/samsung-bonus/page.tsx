@@ -1144,7 +1144,7 @@ export default function SamsungBonusCalculatorPage() {
                 회사 무관 일반 성과급 실수령액
               </p>
               <span className="text-xs font-bold text-electric inline-flex items-center gap-1">
-                계산하기{" "}
+                부양가족 반영해 계산{" "}
                 <ArrowRight
                   className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
                   aria-hidden
