@@ -5,6 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import test from 'node:test';
+import { minify } from '@node-minify/core';
+import { terser } from '@node-minify/terser';
 
 const require = createRequire(import.meta.url);
 const cloudflareRequire = createRequire(require.resolve('cloudflare'));
@@ -26,23 +28,33 @@ function fixture(t) {
   return dir;
 }
 
-test('glob override supports the sync string/array consumers in node-minify', async t => {
+test('OpenNext minifier handles string and array inputs with the patched Terser', async t => {
   const dir = fixture(t).replaceAll('\\', '/');
-  const minify = require('@node-minify/core');
+  const output = `${dir}/output.txt`;
   for (const input of [`${dir}/**/*.js`, [`${dir}/*.js`, `${dir}/nested/*.js`]]) {
-    const result = await minify({ input, output: `${dir}/output.txt`, sync: true, compressor: ({ content }) => content });
-    assert.deepEqual(result.split('\n').sort(), ['one', 'three', 'two']);
+    const result = await minify({ input, output, compressor: terser, options: { compress: false, mangle: false } });
+    assert.equal(fs.readFileSync(output, 'utf8'), result);
+    assert.deepEqual(result.split(';').filter(Boolean).sort(), ['one', 'three', 'two']);
   }
 });
 
-test('glob override supports the async per-file consumer used by Sucrase', async t => {
+test('glob uses the patched external matcher in its default and raw entry points', async t => {
   const dir = fixture(t);
   const glob = require('glob');
-  assert.equal(require('glob/package.json').version, '14.0.3');
-  // glob bundles minimatch; 14.0.3 is the first release whose bundle carries the GHSA-g3hv-75wg-m249 pattern limit.
-  assert.ok(fs.readFileSync(require.resolve('glob'), 'utf8').includes('>1e3'));
-  const files = await glob.glob('**/*.{ts,js}', { cwd: dir, nodir: true });
-  assert.deepEqual(files.map(file => file.replaceAll('\\', '/')).sort(), ['nested/three.js', 'one.js', 'other.ts', 'two.js']);
+  const esm = await import('glob');
+  const fromGlob = createRequire(require.resolve('glob'));
+  assert.equal(fromGlob('minimatch/package.json').version, '11.0.10');
+  assert.equal(glob.escape, fromGlob('minimatch').escape);
+  assert.equal(glob, require('glob/raw'));
+  assert.equal(esm, await import('glob/raw'));
+  const root = path.dirname(require.resolve('glob/package.json'));
+  for (const kind of ['commonjs', 'esm']) {
+    assert.equal(fs.existsSync(path.join(root, 'dist', kind, 'index.min.js')), false);
+  }
+  for (const entryPoint of [glob, esm]) {
+    const files = await entryPoint.glob('**/*.{ts,js}', { cwd: dir, nodir: true });
+    assert.deepEqual(files.map(file => file.replaceAll('\\', '/')).sort(), ['nested/three.js', 'one.js', 'other.ts', 'two.js']);
+  }
 });
 
 async function encode(body, extra = {}) {
