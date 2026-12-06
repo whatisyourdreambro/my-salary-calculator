@@ -1,6 +1,5 @@
 // Exercise the actual overridden consumers without HTTP, credentials, or a browser.
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -39,15 +38,23 @@ test('OpenNext minifier handles string and array inputs with the patched Terser'
   }
 });
 
-test('glob override supports the async per-file consumer used by Sucrase', async t => {
+test('glob uses the patched external matcher in its default and raw entry points', async t => {
   const dir = fixture(t);
   const glob = require('glob');
-  assert.equal(require('glob/package.json').version, '14.0.6');
-  // The default CommonJS entry contains its own matcher. Verify the reviewed bundle consumed by Sucrase.
-  const bundleHash = createHash('sha256').update(fs.readFileSync(require.resolve('glob'))).digest('hex');
-  assert.equal(bundleHash, 'af628972a0c7868f99d08fe9ca05ebe84680044b2d92baea7e9c6c174d7d2640');
-  const files = await glob.glob('**/*.{ts,js}', { cwd: dir, nodir: true });
-  assert.deepEqual(files.map(file => file.replaceAll('\\', '/')).sort(), ['nested/three.js', 'one.js', 'other.ts', 'two.js']);
+  const esm = await import('glob');
+  const fromGlob = createRequire(require.resolve('glob'));
+  assert.equal(fromGlob('minimatch/package.json').version, '11.0.10');
+  assert.equal(glob.escape, fromGlob('minimatch').escape);
+  assert.equal(glob, require('glob/raw'));
+  assert.equal(esm, await import('glob/raw'));
+  const root = path.dirname(require.resolve('glob/package.json'));
+  for (const kind of ['commonjs', 'esm']) {
+    assert.equal(fs.existsSync(path.join(root, 'dist', kind, 'index.min.js')), false);
+  }
+  for (const module of [glob, esm]) {
+    const files = await module.glob('**/*.{ts,js}', { cwd: dir, nodir: true });
+    assert.deepEqual(files.map(file => file.replaceAll('\\', '/')).sort(), ['nested/three.js', 'one.js', 'other.ts', 'two.js']);
+  }
 });
 
 async function encode(body, extra = {}) {
