@@ -7,6 +7,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { faqLd, autoBreadcrumbLd, itemListLd, occupationLd } from "@/lib/structuredData";
 import JsonLd from "@/components/JsonLd";
 import JobOfficialStats from "@/components/JobOfficialStats";
+import JobPayGuide from "@/components/JobPayGuide";
 import { CalcResultAd, InArticleAd, HomeTopAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
@@ -451,6 +452,9 @@ export default async function JobPage({ params: pendingParams }: Props) {
           <div className="mt-8">
             <MultiplexAd />
           </div>
+
+          {/* 직업별 급여 안내 — 마지막 광고(MultiplexAd) 아래. 자료가 있는 직업만 (2026-12-25) */}
+          <JobPayGuide jobId={job.id} jobName={job.name} />
 
           {/* MI-12 (2026-11-18 R5 JOBS 재착지, 운영자 질문 2 예): 공무원 월급 실수령액 계산기 한 줄 — 마지막 광고(MultiplexAd) 아래 마지막 자식 */}
           {CIVIL_NET_PAY_ANCHORS[job.id] && (
