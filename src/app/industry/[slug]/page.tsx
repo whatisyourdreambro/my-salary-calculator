@@ -13,7 +13,9 @@ import JsonLd from "@/components/JsonLd";
 import { CalcResultAd, InArticleAd, HomeTopAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
-import { listedRankingLinksForIndustry } from "@/lib/industryCrossLinks";
+import { INDUSTRY_LISTED_PAIRS, listedRankingLinksForIndustry } from "@/lib/industryCrossLinks";
+import { DART_RANKING_YEAR, getIndustryRanking } from "@/lib/salary-data/dartRanking";
+import { getDisclosedCompanies } from "@/lib/salary-data/disclosedPay";
 
 export const dynamic = "force-static";
 
@@ -103,6 +105,11 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
   const trendStyle = TREND_INFO[industry.trend];
   // 같은 업종 상장사 공시 연봉 순위 링크 — 마지막 광고(MultiplexAd) 아래에만 (2026-11-15 SEASONC, app-data-pages ideas[3])
   const listedRankingLinks = listedRankingLinksForIndustry(industry.id);
+  // 업종 순위 쪽이 없는 공기업·대기업은 등록 회사 가운데 공시 평균이 확인된 곳을 보여 준다
+  const disclosedCompanies =
+    aggregate && (industry.id === "public-enterprise" || industry.id === "large-conglomerate")
+      ? getDisclosedCompanies(aggregate.rows.map((row) => row.company))
+      : null;
 
   return (
     <>
@@ -117,12 +124,12 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
 
         <div className="max-w-4xl mx-auto px-4 py-8">
           {/* 브레드크럼 */}
-          <nav className="text-sm text-gray-500 dark:text-gray-400 mb-4 flex items-center gap-1">
+          <nav aria-label="현재 위치" className="text-sm text-gray-500 dark:text-gray-400 mb-4 flex items-center gap-1">
             <Link href="/" className="hover:text-blue-600">홈</Link>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <Link href="/industry" className="hover:text-blue-600">산업별 연봉</Link>
-            <span>/</span>
-            <span className="text-gray-800 dark:text-gray-200">{industry.name}</span>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-gray-800 dark:text-gray-200">{industry.name}</span>
           </nav>
 
           {/* 헤더 */}
@@ -130,7 +137,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-3xl">{industry.emoji}</span>
+                  <span aria-hidden="true" className="text-3xl">{industry.emoji}</span>
                   <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full ${trendStyle.color}`}>
                     {trendStyle.label}
                   </span>
@@ -336,21 +343,58 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
               모듈 id 는 이 파일의 다른 업계 목록과 같은 industry-list(목적지 구분은 dest_tpl). 2026-11-15 SEASONC */}
           {listedRankingLinks.length > 0 && (
             <section data-msy-module="industry-list" className="mt-8 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
-              <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2">상장사 공시 연봉 순위로 보기</h2>
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2">{industry.name} 공시 평균 급여</h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 mb-3 leading-relaxed">
-                이 페이지의 업계 연봉은 추정치입니다. 같은 업종 상장사가 DART 사업보고서에 공시한 평균연봉(전 직급 평균) 순위는 아래에서 볼 수 있습니다.
+                위 추정치와 달리 회사가 {DART_RANKING_YEAR} 사업연도 사업보고서(DART)에 공시한 급여 총액을 직원 수로 나눈 전 직급 평균입니다. 회사
+                페이지의 1인 평균 급여와는 조금 다를 수 있습니다.
               </p>
-              <div className="flex flex-wrap gap-2">
-                {listedRankingLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="inline-flex min-h-11 items-center rounded-full border border-gray-200 dark:border-gray-600 px-4 text-sm font-medium text-blue-600 dark:text-blue-400 hover:border-blue-500"
-                  >
-                    {link.name} 공시기업 연봉 순위 →
-                  </Link>
+              <ul className="space-y-3">
+                {listedRankingLinks.map((link) => {
+                  const pair = INDUSTRY_LISTED_PAIRS.find((p) => link.href.endsWith(`/${p.listed}`));
+                  const ranking = pair ? getIndustryRanking(pair.listed) : null;
+                  return (
+                    <li key={link.href} className="rounded-xl border border-gray-200 dark:border-gray-600 p-4">
+                      {ranking && (
+                        <p className="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">
+                          <strong>{link.name}</strong> {ranking.companyCount}곳의 중앙값은 {formatManwonKorean(ranking.medianManwon)},
+                          상위 3곳은{" "}
+                          {ranking.topRows.slice(0, 3).map((row) => `${row.nameKo} ${formatManwonKorean(row.avgSalaryManwon)}`).join(", ")}입니다.
+                        </p>
+                      )}
+                      <Link
+                        href={link.href}
+                        className="mt-1 inline-flex min-h-11 items-center text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                      >
+                        {link.name} 공시기업 연봉 순위 →
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+
+          {/* 업종 순위 쪽이 없는 공기업·대기업 — 마지막 광고(MultiplexAd) 아래 */}
+          {disclosedCompanies && (
+            <section data-msy-module="industry-disclosed" className="mt-8 bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm">
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2">{industry.name} 공시 평균 급여</h2>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-3 leading-relaxed">
+                등록 회사 {aggregate?.count}곳 가운데 {disclosedCompanies.count}곳은 {DART_RANKING_YEAR} 사업연도 직원 평균 급여가 공시로 확인되며,
+                중앙값은 {formatManwonKorean(disclosedCompanies.medianManwon)}입니다. 높은 순으로 {disclosedCompanies.rows.length}곳입니다.
+              </p>
+              <ol className="divide-y divide-gray-100 dark:divide-gray-700 text-sm">
+                {disclosedCompanies.rows.map((row) => (
+                  <li key={row.id}>
+                    <Link href={`/salary-db/${row.id}`} className="flex min-h-11 items-center justify-between gap-4 hover:underline">
+                      <span className="font-medium text-gray-800 dark:text-gray-200">{row.name}</span>
+                      <span className="font-bold text-blue-600 dark:text-blue-400 tabular-nums">{formatManwonKorean(row.avgManwon)}</span>
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ol>
+              <p className="mt-3 text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                DART 사업보고서와 알리오 공시(일부는 공시를 인용한 보도) 기준이며, 회사별 출처는 각 회사 페이지에 있습니다.
+              </p>
             </section>
           )}
 

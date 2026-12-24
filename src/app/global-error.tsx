@@ -89,7 +89,7 @@ export default function GlobalError({
                   display: "block",
                   marginTop: "0.5rem",
                   fontSize: "0.75rem",
-                  color: "#7A9AB5",
+                  color: "#3D5E78",
                 }}
               >
                 오류 ID: {error.digest}

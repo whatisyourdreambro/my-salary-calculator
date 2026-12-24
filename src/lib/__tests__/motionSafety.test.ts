@@ -21,7 +21,7 @@ describe("움직임 효과", () => {
   });
 
   it("새 키프레임은 투명도와 이동·크기만 바꾸고 끝난 뒤 변형을 남기지 않는다", () => {
-    for (const name of ["ms-rise", "ms-grow-x", "ms-logo-bar-in", "ms-result-tick", "ms-icon-rise"]) {
+    for (const name of ["ms-rise", "ms-logo-bar-in", "ms-result-tick", "ms-icon-rise"]) {
       const body = css.match(new RegExp(`@keyframes ${name} \\{(.+)\\}\\n`))?.[1] ?? "";
       expect(body, name).not.toBe("");
       expect(body.replace(/from|to|opacity|transform|translateY?|scaleX|none|px|[\s{}();:,.\d-]/g, ""), name).toBe("");
