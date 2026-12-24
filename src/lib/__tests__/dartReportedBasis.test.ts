@@ -165,7 +165,8 @@ describe("reported 카드 — 배지·순위·이력 표가 헤드라인과 산�
         dartCompanyStatsById.has(c.id)
     );
 
-  it.each(["lotte-card", "yg-entertainment"])(
+  // YG엔터테인먼트는 현행 연도만 두 집계가 어긋나 배지를 뺐다 (2026-12-25, dartHistoryGuards)
+  it.each(["lotte-card", "bgf-retail"])(
     "%s — 전년 대비 배지가 산정치 전년값을 헤드라인에 잇지 않고, 같은 연도 산정치가 표에 보인다",
     (id) => {
       const c = companyRepository.getById(id)!;

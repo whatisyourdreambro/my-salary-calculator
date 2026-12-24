@@ -72,15 +72,16 @@ export function historyPassesDivergence(corpCode: string, fiscalYear: string): b
 }
 
 /**
- * 현행 값과 나란히 비교할 수 있는 이력 (최신 우선). 현행 연도는 맞는데 과년도만 어긋나면 그해부터 자른다 —
- * 가운데 해만 빼면 표의 '전년 대비'가 두 해 전과의 비교가 된다. 현행 연도도 같은 방식으로 어긋나는 회사
- * (롯데카드 등)는 두 해가 같은 기준이라 그대로 둔다.
+ * 현행 값과 나란히 비교할 수 있는 이력 (최신 우선). 괴리 10% 판정이 현행 연도와 달라지는 해부터 자른다 —
+ * 가운데 해만 빼면 표의 '전년 대비'가 두 해 전과의 비교가 된다. 두 해가 모두 어긋나는 회사(롯데카드 등)는
+ * 같은 방식으로 어긋난 값끼리라 그대로 둔다. 현행 연도만 어긋난 회사도 자른다: YG엔터테인먼트는 급여총액÷인원이
+ * 6,279 → 8,091만원(+28.9%)이지만 회사가 적은 1인평균은 6,313 → 6,096만원으로 오르지 않았다.
  */
 export function comparableHistory(
   d: Pick<DartDisclosedEntry, "corpCode" | "divergencePct" | "history">
 ): HistoryRow[] {
   const history = d.history ?? [];
-  if (!passesRankingDivergence(d)) return history;
-  const cut = history.findIndex((h) => !historyPassesDivergence(d.corpCode, h.fiscalYear));
+  const current = passesRankingDivergence(d);
+  const cut = history.findIndex((h) => historyPassesDivergence(d.corpCode, h.fiscalYear) !== current);
   return cut === -1 ? history : history.slice(0, cut);
 }

@@ -17,6 +17,7 @@ import { dartDisclosed, DART_DATA_DATE, type DartDisclosedEntry } from "@/data/d
 import { corpCodeMap } from "@/data/dart/corpCodeMap";
 import { mapKsicToIndustry } from "@/data/dart/ksicToIndustry";
 import { getIndustryMeta } from "./industryTaxonomy";
+import { companyRepository } from "./CompanyRepository";
 import { listedCohortStockCodes, resolveCompanyRouteId } from "./dartLite";
 import {
   DART_FISCAL_YEAR,
@@ -198,6 +199,14 @@ export const dartCompanyStatsById: Map<string, DartCompanyStats> = (() => {
         prevSalaryManwon = prev.avgSalaryManwonRaw;
       }
     }
+    // 1인평균 기준(reported) 카드는 표 첫 행에 현행 연도를 올리고 이력 수만큼만 그려 이력의 마지막 해가
+    // 보이지 않는다(disclosedHistoryRows). 그 마지막 해만 어긋난 회사는 이력을 그대로 넘긴다 — 자르면
+    // 어긋난 해가 아니라 전년 행이 표에서 사라진다 (하이브·에코프로 등).
+    const keepsLastRow =
+      history.length > 0 &&
+      history.length + 1 === d.history?.length &&
+      companyRepository.getById(companyId)?.disclosed?.basis === "reported";
+    const cardHistory = keepsLastRow ? d.history! : history;
     map.set(companyId, {
       dartSalaryManwon: d.avgSalaryManwonRaw,
       fiscalYear: d.fiscalYear,
@@ -206,7 +215,7 @@ export const dartCompanyStatsById: Map<string, DartCompanyStats> = (() => {
       prevSalaryManwon,
       listedRank: listedRankByCorp.get(d.corpCode) ?? null,
       listedTotal: listedEligible.length,
-      ...(history.length ? { history } : {}),
+      ...(cardHistory.length ? { history: cardHistory } : {}),
     });
   }
   return map;
