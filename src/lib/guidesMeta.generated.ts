@@ -755,7 +755,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 60000,
   "lang": "ko",
-  "contentChars": 5044
+  "contentChars": 5048
  },
  {
   "slug": "economic-freedom-fire",
