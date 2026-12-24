@@ -4,7 +4,7 @@
 // 배경: dartInjection.ts(21KB)에는 한글 회사명이 없어 /widget/company 가 회사명을
 // 표기할 수 없다. dartDisclosed.ts(1.3MB)·dartReport 는 위젯 라우트 import 절대
 // 금지(번들 폭탄) — 이 스크립트가 회사 데이터 파일에서 id→한글명만 추출해
-// src/data/dart/dartNameMap.ts (~8KB) 를 생성한다. 산출물은 커밋 대상.
+// src/data/dart/dartNameMap.ts (~9KB) 를 생성한다. 산출물은 커밋 대상.
 //
 // 규칙:
 // - dartInjection 보유 id 만 수록 (위젯이 렌더 가능한 회사만).
@@ -123,7 +123,7 @@ export const dartNameMap: Record<string, string> = ${body};
 `;
 
 if (Buffer.byteLength(ts, "utf8") > 15_000) {
-  fail(`산출물 ${Buffer.byteLength(ts, "utf8")}B — 10KB 목표 초과. 수록 기준 재검토 필요`);
+  fail(`산출물 ${Buffer.byteLength(ts, "utf8")}B — 상한 15,000B 초과. 수록 기준 재검토 필요`);
 }
 
 writeFileSync(OUT_FILE, ts);

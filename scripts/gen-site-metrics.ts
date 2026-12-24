@@ -83,7 +83,7 @@ function buildOutput(): string {
 }
 
 /**
- * 클라이언트 칩입 가드 — "use client" 내비/푸터 계열 컴포넌트가 회사 데이터 배열을
+ * 클라이언트 침입 가드 — "use client" 내비/푸터 계열 컴포넌트가 회사 데이터 배열을
  * 직접 import 하면 클라 번들이 비대해진다. site-metrics 우회를 강제.
  */
 function checkClientImports(): string[] {

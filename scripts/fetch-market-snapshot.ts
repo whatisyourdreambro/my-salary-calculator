@@ -14,7 +14,7 @@
 //   R-ONE 무인증(표본)은 처음 5행만 주지만 CLS_ID 로 거르면 정확히 1행이라 이 스크립트에는 충분하다.
 //   ECOS 공개 키 'sample' 은 10행까지 — 조회 구간을 10개월로 둔다.
 // 호출: 250ms 간격, 한 번 실행에 30회 이하(기준월 탐색 ≤3 + 지역 11 × 2 + 전국 1 + ECOS 1).
-// 종료 코드: 0 성공 · 1 검증 실패(쓰지 않음) · 2 네트워크 오류(쓰지 않음). 쓰기는 임시 파일 → rename(원자적).
+// 종료 코드: 0 성공 · 1 검증 실패·그 밖의 오류(쓰지 않음) · 2 네트워크 오류(쓰지 않음). 쓰기는 임시 파일 → rename(원자적).
 // 이용 조건: R-ONE 은 공공데이터포털 '이용허락범위 제한 없음'(15134761)·한국부동산원 저작권정책(공공저작물 자유이용),
 //   ECOS 는 출처 표시 조건 — 페이지에 '출처: 한국부동산원 전국주택가격동향조사, {기준월}'·'출처: 한국은행 경제통계시스템(ECOS)'.
 
@@ -81,11 +81,19 @@ function roneUrl(statblId: string, month: string, clsId: number): string {
   return `https://www.reb.or.kr/r-one/openapi/SttsApiTblData.do?${q.toString()}`;
 }
 
-/** 한 분류 한 달 값 — 없으면 null(INFO-200), 형식 이상이면 ValidationError */
+/** 200 응답에 담겨 오는 오류 코드(인증키 오류·호출 한도 등) — 없으면 "" */
+const resultCode = (j: { RESULT?: { CODE?: string } } | null) => String(j?.RESULT?.CODE ?? "").slice(0, 20);
+
+/** 한 분류 한 달 값 — 없으면 null(INFO-200), 오류 코드·형식 이상이면 ValidationError */
 async function roneValue(statblId: string, month: string, clsId: number): Promise<RoneRow | null> {
   const j = (await getJson(roneUrl(statblId, month, clsId))) as { SttsApiTblData?: [unknown, { row?: RoneRow[] }]; RESULT?: { CODE?: string } };
   const rows = j?.SttsApiTblData?.[1]?.row;
-  if (!rows || rows.length === 0) return null;
+  if (!rows || rows.length === 0) {
+    // '데이터 없음'(INFO-200)이 아닌 코드를 null 로 넘기면 '발표월이 없다'로 잘못 읽힌다
+    const code = resultCode(j);
+    if (code && code !== "INFO-200") throw new ValidationError(`R-ONE ${statblId} ${month}: 응답 코드 ${code}`);
+    return null;
+  }
   const row = rows.find((r) => r.CLS_ID === clsId && r.WRTTIME_IDTFR_ID === month);
   if (!row) throw new ValidationError(`R-ONE ${statblId} ${month} ${clsId}: 요청한 분류·월의 행이 없음`);
   if (row.UI_NM !== "천원") throw new ValidationError(`R-ONE ${statblId} ${clsId}: 단위 '${row.UI_NM}'(천원 아님)`);
@@ -128,10 +136,10 @@ async function main(): Promise<number> {
   // 3) ECOS 주담대 금리 — 최근 10개월 중 마지막 행
   const range = ecosRange(now);
   const ecosUrl = `https://ecos.bok.or.kr/api/StatisticSearch/${encodeURIComponent(ECOS_KEY)}/json/kr/1/10/${ECOS_MORTGAGE_RATE.statCode}/M/${range.from}/${range.to}/${ECOS_MORTGAGE_RATE.itemCode}`;
-  const ej = (await getJson(ecosUrl)) as { StatisticSearch?: { row?: { TIME: string; DATA_VALUE: string; ITEM_CODE1: string; UNIT_NAME: string }[] } };
+  const ej = (await getJson(ecosUrl)) as { StatisticSearch?: { row?: { TIME: string; DATA_VALUE: string; ITEM_CODE1: string; UNIT_NAME: string }[] }; RESULT?: { CODE?: string } };
   const erows = (ej?.StatisticSearch?.row ?? []).filter((r) => r.ITEM_CODE1 === ECOS_MORTGAGE_RATE.itemCode);
   const last = erows.sort((a, b) => a.TIME.localeCompare(b.TIME)).at(-1);
-  if (!last) throw new ValidationError("ECOS 주담대 금리 행이 없다");
+  if (!last) throw new ValidationError(`ECOS 주담대 금리 행이 없다${resultCode(ej) ? `(응답 코드 ${resultCode(ej)})` : ""}`);
   if (last.UNIT_NAME !== "연리%") throw new ValidationError(`ECOS 단위 '${last.UNIT_NAME}'(연리% 아님)`);
 
   const kstToday = new Date(now.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -182,7 +190,8 @@ main().then(
       console.error(`[snapshot] 검증 실패 — 파일을 쓰지 않았다:\n${e.message}`);
       process.exit(1);
     }
-    console.error(`[snapshot] 네트워크 오류 — 파일을 쓰지 않았다: ${e instanceof Error ? e.message : String(e)}`);
-    process.exit(2);
+    const network = e instanceof NetworkError;
+    console.error(`[snapshot] ${network ? "네트워크 오류" : "예상 밖 오류"} — 파일을 쓰지 않았다: ${e instanceof Error ? e.message : String(e)}`);
+    process.exit(network ? 2 : 1);
   },
 );
