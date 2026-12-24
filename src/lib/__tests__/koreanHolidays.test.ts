@@ -132,10 +132,11 @@ describe("toolContent /tools/date/work-days (above tools/layout ads: width-pinne
   // 그래서 바뀐 문구는 단어마다 옛 문구와 같은 폭(한글 음절 수·문장부호, 14px 의 (26–27)=한글 4자 폭)
   // 으로 맞췄고, 섹션 제목은 모든 폭에서 한 줄이다. 320~1440px 1px 간격과 1536·1920px 에서 광고 위치가
   // 같음을 확인했다(scratch sweepfit). 바꾸려면 같은 확인을 다시 하고 이 값을 갱신한다.
+  // 2026-12-25: 두 문구를 줄였다(시작·종료일 포함 안내, 다른 해 휴일). 남은 단어가 모두 옛 단어 자리에 들어가 줄이 늘지 않는다.
   // 접힌 FAQ 답(details)은 높이에 영향이 없어 고정하지 않는다.
   it("keeps the width-fitted copy above the ads", () => {
     expect(c.sections[1].paragraphs).toEqual([
-      "시작일과 종료일을 입력하면 그 사이의 주말과 공휴일 빼고 남은 영업일이 계산됩니다. 시작일과 종료일을 포함할지 여부에 따라 결과가 하루 정도 달라질 수 있으니 표시 기준을 확인하세요.",
+      "시작일과 종료일을 입력하면 그 사이의 주말과 공휴일 빼고 남은 영업일이 계산됩니다. 시작일과 종료일은 둘 다 포함됩니다.",
       "휴일 없이 월요일부터 같은 주 금요일까지는 5일, 그다음 주 금요일까지는 10일이 됩니다. 기간이 길어질수록 손으로 세기 번거로운 작업을 빠르게 처리할 수 있습니다.",
     ]);
     expect(c.sections[2].heading).toBe("2026~27년 공휴일 처리");
@@ -144,7 +145,7 @@ describe("toolContent /tools/date/work-days (above tools/layout ads: width-pinne
     ]);
     expect(c.sections[2].list!.items).toEqual([
       "급여·수당 계산 시 회사 규정상 휴일 기준을 먼저 확인합니다.",
-      "타연도의 휴일 등 반영이 안된 날짜는 수동 보정이 필요합니다.",
+      "다른 해의 휴일은 직접 빼세요.",
       "임시공휴일이 지정되는 해에는 해당 연도 달력을 함께 참고하세요.",
     ]);
     expect(c.disclaimer).toBe(
