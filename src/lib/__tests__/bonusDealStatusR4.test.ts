@@ -54,8 +54,9 @@ const WIDTH_PINNED: Record<keyof typeof PAGES, string[]> = {
     `차이 가능하며, 주식 평가액은 지급 시점 주가에 따라 달라집니다.`,
     `{CURRENT_RATES_YEAR} 세법 반영. 2026년분 임단협은 타결(2026-09 보도).`,
   ],
+  // 2026-12-25 CALC-25: 교섭안 부결 보도(경남도민일보 2026-12-03)로 교체 — 종전보다 좁은 글.
   doosan: [
-    `<h3 className="font-bold mb-2 text-lg">📢 2026 임단협, 9/26 교섭 중</h3>`,
+    `<h3 className="font-bold mb-2 text-lg">📢 2026 임단협, 교섭안 부결</h3>`,
     `차이가 크고, 2026년분은 임단협 타결까지 미확정입니다.`,
     `(2026 임단협 노조 요구안), DART 두산에너빌리티 사업보고서`,
   ],
@@ -93,9 +94,9 @@ describe("2026 임단협 상태 문구 (R4 bonus-deal-status)", () => {
     expect(undated.map((c) => `${c.match} … ${c.context}`)).toEqual([]);
   });
 
-  it("검사 대상이 비어 있지 않다 (두산 제목·FAQ 의 날짜 붙은 상태 문구)", () => {
+  it("검사 대상이 비어 있지 않다 (두산 FAQ·주석의 날짜 붙은 상태 문구)", () => {
     // 광고 위 상자·안내 문구는 폭을 맞추느라 '타결까지 미확정'처럼 상태어 없이 썼다(5).
-    // 날짜 붙은 상태어는 두산 제목(9/26 교섭 중)과 접힌 FAQ 답(2026-09-26 기준)에 남는다.
+    // 날짜 붙은 상태어는 두산 접힌 FAQ 답(12월 3일 재교섭 보도, 2026-12-03 기준)에 남는다.
     const n = [PAGES.doosan, PAGES.hanwha].reduce((acc, p) => acc + statusContexts(read(p)).length, 0);
     expect(n).toBeGreaterThanOrEqual(2);
   });

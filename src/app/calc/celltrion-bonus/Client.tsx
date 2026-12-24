@@ -6,7 +6,7 @@ import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok, fmtManwon } from "@/li
 import NumberInput from "@/components/NumberInput";
 
 // 셀트리온 경영성과급 시나리오.
-// 공식 명칭 없는 연 1회 경영성과급 — 기본급 연봉 대비 % 책정, 인사평가 등급별
+// 연 1회 경영성과급(보도에서는 초과이익 성과급 PS) — 기본급 연봉 대비 % 책정, 인사평가 등급별
 // 차등이며 보도 수치는 최고 등급 상한 기준. 지급 시기는 연초 1월.
 // 2025년 실적분부터 1월 약 43% 선지급 + 3월 평가 확정 후 잔여 지급 구조 보도.
 const SCENARIOS = [
@@ -85,6 +85,7 @@ export default function CelltrionBonusClient() {
                 setScenarioId(s.id);
                 setCustomMode(false);
               }}
+              aria-pressed={scenarioId === s.id && !customMode}
               className={`p-4 rounded-xl border-2 text-left transition ${
                 scenarioId === s.id && !customMode
                   ? "border-primary bg-primary/10"
@@ -99,6 +100,7 @@ export default function CelltrionBonusClient() {
         <button
           type="button"
           onClick={() => setCustomMode(!customMode)}
+          aria-pressed={customMode}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode ? "border-primary bg-primary/10" : "border-canvas-deep hover:border-primary/40"
           }`}
@@ -163,6 +165,7 @@ export default function CelltrionBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -247,7 +250,7 @@ export default function CelltrionBonusClient() {
           </p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
 
