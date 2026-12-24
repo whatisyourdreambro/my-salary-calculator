@@ -55,12 +55,12 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
   {
     id: "회사 상세 FAQ (공시 보유)",
     load: async () => JSON.stringify((await import("@/lib/companyFaqItems")).buildCompanyFaq(disclosedCompany)),
-    expected: (y) => [`실수령액은 ${y}년 세법·4대보험 요율(${y === 2026 ? "2026-07" : "2027-01"} 반영)로 자동 계산합니다. 직급별 기본급·인센티브는 공개 자료 기반 자체 추정치이며, 공시 평균연봉은 표시된 사업연도 기준입니다.`],
+    expected: (y) => [`연봉 실수령액 계산기와 같은 ${y}년 세법·4대보험 요율에 본인 1명·비과세 식대 월 20만원을 적용했습니다.`],
   },
   {
     id: "회사 상세 FAQ (공시 없음)",
     load: async () => JSON.stringify((await import("@/lib/companyFaqItems")).buildCompanyFaq(plainCompany)),
-    expected: (y) => [`실수령액은 ${y}년 세법·4대보험 요율(${y === 2026 ? "2026-07" : "2027-01"} 반영)로 자동 계산합니다.`],
+    expected: (y) => [`연봉 실수령액 계산기와 같은 ${y}년 세법·4대보험 요율에 본인 1명·비과세 식대 월 20만원을 적용했습니다.`],
   },
   {
     id: "회사 상세 실수령 표 제목",

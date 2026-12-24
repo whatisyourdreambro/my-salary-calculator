@@ -33,7 +33,7 @@ export const companies: CompanyProfile[] = [
  id: "samsung-electronics",
  name: "삼성전자",
  industry: "IT/제조",
- description: "대한민국 시가총액 1위, 글로벌 반도체 및 모바일 리더.",
+ description: "글로벌 반도체 및 모바일 리더.",
  logo: "bg-primary",
  employees: 120000,
  // 2025 사업보고서 기준(등기임원 제외) — seedCompanies.ts(samsung-electronics) 수기 disclosed 와 정합 (2026-09-05)
@@ -63,7 +63,7 @@ export const companies: CompanyProfile[] = [
  id: "sk-hynix",
  name: "SK하이닉스",
  industry: "반도체",
- description: "글로벌 메모리 반도체 강자, 성과급의 제왕.",
+ description: "글로벌 메모리 반도체 강자.",
  logo: "bg-canvas-deeper",
  // 2025 사업보고서 기준 — seedCompanies.ts 와 정합 (2026-08-23)
  employees: 34549,
@@ -156,7 +156,7 @@ export const companies: CompanyProfile[] = [
  id: "lg-energy",
  name: "LG에너지솔루션",
  industry: "배터리",
- description: "글로벌 배터리 시장 점유율 1위, 전기차 시대의 심장.",
+ description: "글로벌 배터리 기업.",
  logo: "bg-primary",
  employees: 10000,
  // 2025 사업보고서 기준 — seedCompanies.ts(id: lgensol) 수기 disclosed 와 정합 (2026-09-05)

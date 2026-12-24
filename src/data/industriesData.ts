@@ -61,7 +61,7 @@ export const industriesData: IndustryProfile[] = [
     ],
     keywords: ["IT 업계 연봉", "소프트웨어 회사 연봉", "IT 회사 연봉", "개발자 연봉 비교", "IT 업계 평균 연봉 2026"],
     trend: "rising",
-    trendNote: "AI 붐으로 AI/ML 엔지니어·데이터 직군 연봉이 2023~2025년 30%+ 상승. 2026년도 지속 상승세.",
+    trendNote: "AI 붐으로 AI/ML 엔지니어·데이터 직군 연봉이 2023~2025년 상승.",
   },
   {
     id: "semiconductor",
@@ -91,7 +91,7 @@ export const industriesData: IndustryProfile[] = [
     ],
     keywords: ["반도체 업계 연봉", "반도체 회사 연봉", "삼성전자 연봉", "SK하이닉스 연봉", "반도체 취업 연봉"],
     trend: "rising",
-    trendNote: "AI 칩·HBM 수요 폭증으로 2025~2026년 성과급 사상 최고 수준. 신입 영끌 연봉 9,000만원 돌파.",
+    trendNote: "AI 칩·HBM 수요 폭증으로 2025~2026년 성과급 사상 최고 수준.",
   },
   {
     id: "finance-banking",
@@ -465,7 +465,7 @@ export const industriesData: IndustryProfile[] = [
       overall: 7000,
     },
     description:
-      "포스코·현대제철·한국조선해양·현대중공업 등 철강·조선·중공업 대기업. 노조 협약 덕분에 상여금이 높은 편.",
+      "포스코·현대제철·한화오션 등 철강·조선·중공업 대기업. 노조 협약 덕분에 상여금이 높은 편.",
     topCompanyIds: ["posco"],
     topJobIds: ["mechanical-engineer", "chemical-engineer", "civil-engineer"],
     faqs: [
@@ -561,7 +561,7 @@ export const industriesData: IndustryProfile[] = [
     ],
     keywords: ["보험 업계 연봉", "보험회사 연봉", "보험사 연봉", "삼성생명 연봉", "보험설계사 수입"],
     trend: "stable",
-    trendNote: "저금리·저출산으로 생보업계 고전. 비대면·디지털 보험 성장으로 IT 인력 수요 증가.",
+    trendNote: "저출산으로 생보업계 고전. 비대면·디지털 보험 성장으로 IT 인력 수요 증가.",
   },
   {
     id: "food-beverage",
@@ -606,13 +606,13 @@ export const industriesData: IndustryProfile[] = [
       overall: 5800,
     },
     description:
-      "CJ대한통운·한진·롯데글로벌로지스·현대글로비스 등 물류 기업과 대한항공·아시아나 등 항공운송을 포함하는 업계. 이커머스 성장과 글로벌 SCM 수요가 견인합니다.",
+      "CJ대한통운·한진·롯데글로벌로지스·현대글로비스 등 물류 기업과 대한항공 등 항공운송을 포함하는 업계. 이커머스 성장과 글로벌 SCM 수요가 견인합니다.",
     topCompanyIds: ["cj-logistics", "hyundai-glovis", "hanjin"],
     topJobIds: ["logistics-manager"],
     faqs: [
       {
         q: "물류·운송 업계 평균 연봉은 얼마인가요?",
-        a: "2026년 기준 물류·운송 업계 평균 연봉은 약 5,800만원입니다. CJ대한통운·현대글로비스 등 대형 물류사 사무직 신입은 4,000~4,500만원이며, 대한항공·아시아나 등 항공운송은 상대적으로 높습니다.",
+        a: "2026년 기준 물류·운송 업계 평균 연봉은 약 5,800만원입니다. CJ대한통운·현대글로비스 등 대형 물류사 사무직 신입은 4,000~4,500만원이며, 대한항공 등 항공운송은 상대적으로 높습니다.",
       },
       {
         q: "물류 업계는 어떤 직무가 연봉이 높나요?",
