@@ -207,7 +207,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
     lastUpdated: "2026-05-18",
   },
   {
-    // 2026-12-25 확인 — 강릉 본사: https://m.dailypharm.com/user/news/338779 · 판교 사옥: https://bolta.io/biz/2208607450
+    // 2026-12-25 확인 — 판교 본사·R&D센터와 강릉공장(채용 안내): https://m.dailypharm.com/user/news/4858
     id: "pharmaresearch",
     name: { ko: "파마리서치", en: "Pharma Research" },
     industry: "Biotech / Medical Aesthetics",
@@ -221,7 +221,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 92000000, incentive: { target: 21, max: 62, avgAmount: 23000000 } },
       executive: { base: 148000000, incentive: { target: 32, max: 85, avgAmount: 52000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 16, usageRate: 76 }, remoteWork: { policy: "office", description: "강릉 본사·판교 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 16, usageRate: 76 }, remoteWork: { policy: "office", description: "판교·강릉 근무" } },
     benefits: [
       { category: "financial", title: "고수익성 성과급", description: "리쥬란 등 고마진 제품 기반 성과급", value: 8000000 },
       { category: "growth", title: "바이오 소재 직무", description: "조직재생 소재 R&D·마케팅 경험" },
