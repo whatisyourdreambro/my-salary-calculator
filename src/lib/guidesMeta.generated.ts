@@ -2254,7 +2254,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3563
+  "contentChars": 3559
  },
  {
   "slug": "earned-income-credit-2026",
@@ -4396,7 +4396,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5177
+  "contentChars": 5175
  },
  {
   "slug": "sexual-harassment-protection-2026",
