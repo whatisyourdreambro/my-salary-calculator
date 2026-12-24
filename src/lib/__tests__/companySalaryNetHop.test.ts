@@ -24,12 +24,12 @@ vi.mock("@/components/AppLink", () => ({
   default: ({ children, ...props }: { children: ReactNode }) => createElement("a", props, children),
 }));
 import CompanySalaryTable from "@/components/CompanySalaryTable";
+import { companySalaryTableRow, officialEntryPayById } from "@/data/publicEntryPay";
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 const RANKS: JobLevel[] = ["entry", "junior", "senior", "lead", "executive"];
-/** CompanySalaryTable 의 행 총액 식과 동일 (기본급 + 인센티브 평균, 주식·사인온 제외) */
-const rowTotal = (c: CompanyProfile, rank: JobLevel) =>
-  c.salary[rank].base + (c.salary[rank].incentive.avgAmount || 0);
+/** CompanySalaryTable 의 행 총액과 같은 단일 소스 (공공기관 7곳 신입 행은 알리오 공시 초임, 그 밖은 기본급 + 인센티브 평균) */
+const rowTotal = (c: CompanyProfile, rank: JobLevel) => companySalaryTableRow(c, rank).total;
 
 describe("CompanySalaryTable 연 실수령 hop — 회사 전수 × 5행", () => {
   const staticSet = new Set(getStaticSalaryAmounts());
@@ -73,8 +73,10 @@ describe("CompanySalaryTable 연 실수령 hop — 회사 전수 × 5행", () =>
       const count = RANKS.filter((rank) => salaryReportHref(rowTotal(c, rank)) !== null).length;
       expect(count, `${c.id}: ${count}건`).toBeLessThanOrEqual(5);
       expect(count, `${c.id}: 링크 0건`).toBeGreaterThanOrEqual(1);
-      const entry = rowTotal(c, "entry");
+      // 추정 신입(본문·요약 카드가 거는 링크)은 모두 집합 위 — 공시 초임 행은 집합 안 최근접으로 간다
+      const entry = c.salary.entry.base + (c.salary.entry.incentive.avgAmount || 0);
       expect(salaryReportHref(entry), `${c.id}: 신입 ${entry}`).toBe(`/salary/${entry}`);
+      if (officialEntryPayById.has(c.id)) expect(salaryReportHref(rowTotal(c, "entry")), c.id).not.toBeNull();
     }
   });
 

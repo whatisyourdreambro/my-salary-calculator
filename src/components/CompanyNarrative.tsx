@@ -14,6 +14,7 @@ import {
   industryLabelKo,
 } from "@/lib/companyContentBuilder";
 import { josa, josaParticle } from "@/lib/josa";
+import { displayTierNarrative } from "@/lib/companyDisplayTier";
 
 interface Props {
   company: CompanyProfile;
@@ -51,6 +52,10 @@ export default function CompanyNarrative({ company }: Props) {
   const monthlySenior = Math.round(seniorTotal / 12);
   const monthlyLead = Math.round(leadTotal / 12);
   const benchmark = getIndustryBenchmark(company);
+  // 업종 평균 대비 신입 차이(%) — 반올림해 0 이면 '0% 낮은' 대신 '같은'(더 긴 말은 특정 폭에서 한 줄 늘어난다)
+  const entryVsIndustryPercent = benchmark
+    ? Math.round(((entryTotal - benchmark.averageEntry) / benchmark.averageEntry) * 100)
+    : 0;
   const similar = getSimilarSalaryCompanies(company, 4);
   const remotePolicy = REMOTE_LABEL[company.workLife.remoteWork.policy];
   const vacation = company.workLife.vacation;
@@ -91,12 +96,12 @@ export default function CompanyNarrative({ company }: Props) {
       <div className="prose prose-slate dark:prose-invert max-w-none space-y-5 text-[15px] leading-7 text-muted-blue dark:text-canvas-300">
         <p>
           <strong className="text-navy dark:text-canvas-50">{koName}</strong>{josaParticle(koName, "은/는")}{" "}
-          <strong>{TIER_LABEL[company.tier]}</strong> 분류의{" "}
+          <strong>{displayTierNarrative(company) ?? TIER_LABEL[company.tier]}</strong> 분류의{" "}
           <strong>{industryLabelKo(company.industry)}</strong> 기업입니다. 신입 영끌 평균 연봉은{" "}
           <strong>{formatSalaryKorean(entryTotal)}</strong> 수준이며, 시니어급은{" "}
           <strong>{formatSalaryKorean(seniorTotal)}</strong>까지 올라갑니다. 본 페이지는
           기본급·인센티브·스톡옵션·복지·워라밸 등을 종합해 {josa(koName, "이/가")} 본인 커리어에 맞는
-          회사인지 판단할 수 있는 1차 자료를 제공합니다.
+          회사인지 판단할 수 있는 자료를 제공합니다.
         </p>
 
         {company.aliases && company.aliases.length > 0 && (
@@ -124,7 +129,7 @@ export default function CompanyNarrative({ company }: Props) {
               {Math.round((company.salary.entry.incentive.avgAmount || 0) / 10000).toLocaleString("ko-KR")}만원,
               시니어 평균{" "}
               {Math.round((company.salary.senior.incentive.avgAmount || 0) / 10000).toLocaleString("ko-KR")}만원
-              수준이 보고됩니다.
+              수준입니다(추정).
             </>
           )}
         </p>
@@ -139,9 +144,11 @@ export default function CompanyNarrative({ company }: Props) {
               {koName}의 신입 평균은 업종 평균(
               {formatSalaryKorean(benchmark.averageEntry)}) 대비{" "}
               <strong>
-                {entryTotal > benchmark.averageEntry
-                  ? `+${Math.round(((entryTotal - benchmark.averageEntry) / benchmark.averageEntry) * 100)}% 높은`
-                  : `${Math.round(((benchmark.averageEntry - entryTotal) / benchmark.averageEntry) * 100)}% 낮은`}
+                {entryVsIndustryPercent === 0
+                  ? "같은"
+                  : entryVsIndustryPercent > 0
+                    ? `+${entryVsIndustryPercent}% 높은`
+                    : `${-entryVsIndustryPercent}% 낮은`}
               </strong>{" "}
               수준이며, 업종 내 상위{" "}
               <strong>{benchmark.topPercent}%</strong> 구간에 위치합니다. 시니어
@@ -167,7 +174,7 @@ export default function CompanyNarrative({ company }: Props) {
           ) : (
             <>
               연차는 연 {vacation.days}일 부여되고 실사용률은 약{" "}
-              {vacation.usageRate}%로 보고됩니다.
+              {vacation.usageRate}%로 추정합니다.
             </>
           )}{" "}
           워라밸을 우선시한다면 이 수치를 동종사와 직접 비교해 본 뒤
