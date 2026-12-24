@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 
-/** 모듈 파일 → 기대 data-msy-module id (≤40종 — GA4 position 측정기준 카디널리티, 아래 MAX_MODULE_IDS 주석) */
+/** 모듈 파일 → 기대 data-msy-module id (≤50종 — GA4 position 측정기준 카디널리티, 아래 MAX_MODULE_IDS 주석) */
 const MODULES: Record<string, string[]> = {
   "src/app/guides/[slug]/GuidePageClient.tsx": ["guide-primary-calculator"],
   "src/components/CompanyIndustryRank.tsx": ["industry-rank"],
@@ -31,6 +31,13 @@ const MODULES: Record<string, string[]> = {
   "src/components/CompanySalaryTable.tsx": ["company-salary-net"],
   // 2026-10-09 삼성 DS 특별성과급 세부안 보도 요약 — calc/layout 맨 끝(모든 광고 아래), 새 글 링크 1개
   "src/components/CalcNewsNote.tsx": ["calc-news-note"],
+  // 2026-11-18 R5 AFTERADS(RL-29·RL-30, 10월 S18·CS-27 재착지) — calc/layout 의 CalcNewsNote 뒤·TopicNextSteps 앞(모든 광고 아래)
+  // 페이지별 링크 줄과 같은 자리의 공식 기준표
+  "src/components/CalcAfterAdsLink.tsx": ["calc-after-ads", "calc-after-ads-facts"],
+  // 2026-11-18 R5 AFTERADS(RL-52, 10월 MI-14) — /guides 인덱스 PageFooterAds·보강·공유 뒤 주제별 허브 7곳
+  "src/components/GuideIndexHubLinks.tsx": ["guides-hub-links"],
+  // 2026-11-18 R5 AFTERADS(RL-52, 10월 MI-15) — 주제 허브 3곳 MultiplexAd·공유 뒤 새로 추가된 계산기·안내
+  "src/app/hub/[id]/page.tsx": ["hub-after-ads"],
   // 2026-11-01 G4 '만든 사람과 확인 방법' — 핵심 페이지·layout 맨 끝(모든 광고 아래), /about·/contact 링크 2개
   "src/components/EditorialTrustNote.tsx": ["editorial-trust-note"],
   // 2026-11-15 RL-12 T14f (10월 c5ef14c80 W3-I RPM-08) — 봉급표 2026 4쪽의 기존 교차 링크·전체표 각주 링크에 링크 단위로 단다.
@@ -83,11 +90,13 @@ const P1_FOLLOW_UP_FILES: Record<string, string[]> = {
     "src/app/calc/samsung-bonus/page.tsx",
     "src/app/calc/samsung-bonus/shared.tsx", // ResultNextLinks — onClick 직접 계측
     "src/components/CalcNewsNote.tsx", // 2026-10-09 calc/layout 맨 끝 보도 요약(data-msy-module)
+    "src/components/CalcAfterAdsLink.tsx", // 2026-11-18 R5 AFTERADS(RL-31·RL-32) calc/layout 보도 요약 뒤 영업이익표·링크 줄(data-msy-module)
     "src/components/RelatedCalculators.tsx",
     "src/components/EditorialTrustNote.tsx", // 2026-11-01 G4 calc/layout 맨 끝 확인 방법 상자(data-msy-module)
   ],
   "/calc/bonus-calculators": [
     "src/app/calc/bonus-calculators/page.tsx",
+    "src/components/CalcAfterAdsLink.tsx", // 2026-11-18 R5 AFTERADS(RL-32) 마지막 광고 아래 실지급률 리포트 줄(data-msy-module)
     "src/components/RelatedCalculators.tsx",
   ],
   "/salary-db/[id]": [
@@ -122,8 +131,11 @@ const SELF_TRACKED = [
 // 여기에 Header.tsx 등재로 함께 스캔되는 기존 header-work-clock 1종을 더해 34. 근거는 15 → 30 때와 같다 —
 // GA4 이벤트 범위 맞춤 측정기준의 절삭은 일 고유값 500개에서 일어나므로 수십 종은 (other) 로 묶이지 않는다.
 // 목적지는 href 대신 17값 dest_tpl(analytics.ts destTemplate)로 본다.
-// 2026-11-18 R5 JOBS: job-after-ads·industry-after-ads 로 41종 → 41. ★통합은 이 커밋을 버리고 AFTERADS 의 상한 50 커밋(두 단위 id 를 함께 센 주석)을 쓴다.
-const MAX_MODULE_IDS = 41;
+// 2026-11-18 R5 AFTERADS: 40 → 50 (10월 0987bf4a4 와 같은 근거). 지금 39종(pay-full-next 포함)에 R5 의 마지막 광고 아래
+// 모듈 — AFTERADS 4종(calc-after-ads·calc-after-ads-facts·guides-hub-links·hub-after-ads)과 JOBS 2종(job-after-ads·
+// industry-after-ads) — 을 더하면 45종이다. GA4 이벤트 범위 맞춤 측정기준의 절삭은 일 고유값 500개에서 일어나므로
+// 수십 종은 (other) 로 묶이지 않는다. 운영 중인 id 를 합치면 클릭 집계가 끊기므로 상한만 올린다.
+const MAX_MODULE_IDS = 50;
 const ATTR_RE = /data-msy-module="([a-z0-9-]+)"/g;
 
 /** 광고·쿠팡 컴포넌트 — 모듈 속성을 단 요소 안에 있으면 안 된다(광고 클릭은 ad_unit_click 몫, 속성은 링크 목록만 감싼다) */
@@ -177,7 +189,7 @@ describe("내부 링크 모듈 계측", () => {
     }
   });
 
-  it("모듈 id 총 종류가 40개 이하이고 파일 간에 겹치지 않는다", () => {
+  it("모듈 id 총 종류가 50개 이하이고 파일 간에 겹치지 않는다", () => {
     const fileOf = new Map<string, string>();
     for (const file of Object.keys(MODULES)) {
       for (const m of read(file).matchAll(ATTR_RE)) {

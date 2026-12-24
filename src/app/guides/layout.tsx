@@ -4,6 +4,19 @@ import PageFooterAds from "@/components/PageFooterAds";
 import AutoShareSection from "@/components/AutoShareSection";
 import GuideSupplement from "@/components/GuideSupplement";
 import { guideSupplements } from "@/lib/guides/supplements";
+import GuideIndexHubLinks, { type GuideIndexHub } from "@/components/GuideIndexHubLinks";
+import { GUIDE_CATEGORY_HUBS } from "@/lib/guideCategories";
+import { koGuideCards } from "@/lib/guidesData";
+import { withoutHeldBackGuides } from "@/lib/guideReleaseHoldback";
+
+// /guides 인덱스 맨 아래 주제별 허브 링크(RL-52, 10월 MI-14) — 편수는 빌드 시 파생(하드코딩 금지). 공개 보류 가이드는 /guides·
+// 허브 목록과 똑같이 뺀다(withoutHeldBackGuides). 이 배열은 모든 /guides/* 쪽 RSC 에 실리므로 slug·title·count 만 둔다(약 0.4KB).
+const PUBLISHED_KO_GUIDES = withoutHeldBackGuides(koGuideCards);
+const GUIDE_INDEX_HUBS: GuideIndexHub[] = GUIDE_CATEGORY_HUBS.map((hub) => ({
+  slug: hub.slug,
+  title: hub.title,
+  count: PUBLISHED_KO_GUIDES.filter((g) => g.category === hub.categoryId).length,
+})).filter((hub) => hub.count > 0);
 
 // /guides 허브 페이지 전용 메타데이터.
 // /guides/[slug] 글 페이지는 자체 generateMetadata 가 우선 적용된다.
@@ -50,6 +63,9 @@ export default function GuidesLayout({
       <GuideSupplement map={guideSupplements} maxWidth="3xl" />
       {/* 공유 fallback은 광고 아래 — 광고 밀림 방지 (2026-08-16 수익 대응) */}
       <AutoShareSection contentType="guide" maxWidth="3xl" className="pb-16" />
+      {/* /guides 인덱스 전용 주제별 허브 7곳(2026-11-18 R5 AFTERADS RL-52, 운영자 결정 질문 2) — 모든 광고(PageFooterAds)·보강·공유 뒤
+          맨 끝. 기존 형제 순서 불변, /guides 밖에서는 null (GuideIndexHubLinks.tsx) */}
+      <GuideIndexHubLinks hubs={GUIDE_INDEX_HUBS} />
     </>
   );
 }

@@ -78,6 +78,23 @@ export interface CalculatorDef {
  publishedAt?: string;
  /** Public references explaining the model or calculation method. */
  sources?: CalculatorSource[];
+ /**
+  * 마지막 광고 아래(calc/layout 맨 끝)에만 싣는 장문 본문 묶음 — afterAdsBodies.ts 가 있는 슬러그만(운영자 결정 G7, 2026-11-18 R5 재착지).
+  * SimpleCalculatorView 는 읽지 않는다(toClientCalculator 가 떼어 냄). 광고 위 FAQ·유의사항·출처는 위 필드 그대로다.
+  */
+ afterAds?: CalcAfterAdsBody;
+}
+
+/** 마지막 광고 아래 본문 — 화면은 CalcAfterAdsBody(CalcAfterAdsLink 가 next/dynamic 으로 부름) */
+export interface CalcAfterAdsBody {
+ /** 장문 본문 — 문단은 줄바꿈 두 개로 나눈다(whitespace-pre-line). 600~1,200자, HTML 없음 */
+ details: string;
+ /** 광고 아래에만 싣는 FAQ(광고 위 FAQ 는 faqs 그대로) */
+ faqs: CalculatorFaq[];
+ /** 슬러그별 유의사항(광고 위 유의사항은 caveats 그대로) */
+ caveats: string[];
+ /** 공식 근거 2건 — OFFICIAL_SOURCE_HOSTS 만 */
+ sources: CalculatorSource[];
 }
 
 /**
@@ -85,7 +102,7 @@ export interface CalculatorDef {
  * /calc/[slug] 페이지가 텍스트·필드를 이 형태로 넘기고, 클라이언트는 compute 만
  * computeLoader 로 지연 로드한다 (2026-09-11 번들 분리).
  */
-export type ClientCalculatorDef = Omit<CalculatorDef, "compute"> & {
+export type ClientCalculatorDef = Omit<CalculatorDef, "compute" | "afterAds"> & {
  /** relatedSlugs 를 서버에서 카드 데이터로 풀어 둔 것 — 클라이언트가 레지스트리 없이 링크를 그린다. */
  relatedCards?: Array<{ slug: string; title: string; description: string }>;
  /** 같은 의도의 정밀 페이지 링크 (twins.ts) — 결과 직후 첫 번째 다음 단계로 노출 */

@@ -29,6 +29,12 @@ export interface Hub {
   intro: string[];
   keywords: string[];
   sections: HubSection[];
+  /**
+   * 마지막 광고(MultiplexAd)·공유 버튼 뒤 '새로 추가된 계산기·안내' 블록(2026-11-18 R5 AFTERADS, RL-52 — 10월 MI-15 03c4cf6e0).
+   * 섹션 배열은 광고 사이에 끼어 있어 늘리면 광고 위 높이가 커지므로 여기에만 둔다. 같은 허브의 TopicNextSteps 상자(topicNextSteps.ts)와
+   * 섹션 링크에 이미 있는 목적지는 넣지 않는다(r5AfterAdsHubBlock.test.ts).
+   */
+  afterAdsLinks?: HubLink[];
 }
 
 export const hubs: Hub[] = [
@@ -210,6 +216,16 @@ export const hubs: Hub[] = [
       "프리랜서·N잡러라면 종합소득세와 부가가치세 구조를 함께 이해해야 합니다. 아래 도구로 내 세금 구조를 점검하세요.",
     ],
     keywords: ["절세", "연말정산", "소득세", "세액공제", "직장인 세금", "종합소득세"],
+    // RL-52(10월 MI-15) — 허브에 빠져 있던 8/23 이후 페이지. 마지막 광고 뒤 블록으로만 렌더. desc 는 목적지 설명 범위 안, 새 수치 없음.
+    // /year-end-tax-2027 은 같은 쪽 TopicNextSteps 상자가 이미 링크해 뺐다.
+    afterAdsLinks: [
+      { label: "홈택스 연말정산 미리보기", href: "/year-end-tax-preview", desc: "미리보기 이용 절차·확인 포인트" },
+      { label: "맞벌이 몰아주기 계산기", href: "/calc/dual-income-year-end", desc: "자녀공제·의료비 배분 비교" },
+      { label: "부양가족 인적공제 판정기", href: "/calc/dependent-check", desc: "기본공제 대상 여부 판정" },
+      { label: "자녀공제 계산기", href: "/calc/child-deduction", desc: "인적공제와 자녀세액공제 합산" },
+      { label: "기부금 세액공제 계산기", href: "/donation-tax-credit-2026", desc: "기부 유형별 공제율·한도 판정" },
+      { label: "중소기업 취업자 소득세 감면 계산기", href: "/calc/smb-income-tax-break", desc: "감면 대상 여부와 절감액 계산" },
+    ],
     sections: [
       {
         heading: "연말정산 준비",
@@ -276,6 +292,14 @@ export const hubs: Hub[] = [
       "이직·연봉협상을 앞두고 있다면 동종업계·동급 회사의 연봉 데이터를 먼저 확인하는 것이 협상력의 출발점입니다.",
     ],
     keywords: ["연봉 실수령액", "연봉협상", "이직", "퇴직금", "근로수당", "커리어"],
+    // RL-52(10월 MI-15) — 허브에 빠져 있던 8/23 이후 페이지. 마지막 광고 뒤 블록으로만 렌더. desc 는 목적지 설명 범위 안, 새 수치 없음.
+    afterAdsLinks: [
+      { label: "공무원 월급 실수령액 계산기", href: "/calc/civil-servant-net-pay", desc: "기여금·건보·소득세 뺀 세후 월급" },
+      { label: "통상임금 계산기", href: "/calc/ordinary-wage", desc: "통상임금과 수당 파급액 계산" },
+      { label: "연차 개수 계산기", href: "/calc/annual-leave-days", desc: "입사일 기준 연도별 연차 발생" },
+      { label: "이직 오퍼 비교", href: "/calc/offer-compare", desc: "두 회사 총보상·실수령 비교" },
+      { label: "희망퇴직 위로금 실수령 계산기", href: "/calc/voluntary-retirement", desc: "위로금·퇴직금 합산 퇴직소득세" },
+    ],
     sections: [
       {
         heading: "내 연봉 실수령액",
@@ -334,6 +358,12 @@ export const hubs: Hub[] = [
       "아래 계산기로 보장액을 먼저 산출한 뒤 보험료 견적과 비교해 보세요. 직장인이라면 건강보험·4대보험 같은 공적 보장부터 확인하는 것이 순서입니다.",
     ],
     keywords: ["보험 점검", "생명보험 보장액", "암보험", "자동차보험", "어린이보험", "보험료 계산"],
+    // RL-52(10월 MI-15) — 허브에 빠져 있던 8/23 이후 페이지. 마지막 광고 뒤 블록으로만 렌더. desc 는 목적지 설명 범위 안, 새 수치 없음.
+    afterAdsLinks: [
+      { label: "2027 4대보험 요율표", href: "/social-insurance-rates-2027", desc: "2027년 요율과 월 공제 변화" },
+      { label: "국민연금 인상 계산기", href: "/calc/pension-hike-2027", desc: "2027 요율로 매달 더 내는 금액" },
+      { label: "건강보험 피부양자 자격 판정기", href: "/health-insurance-dependent", desc: "소득·재산 요건 확인" },
+    ],
     sections: [
       {
         heading: "보장성 보험 — 필요 보장액 계산",

@@ -197,11 +197,9 @@ describe("헤더에서 내려온 href 의 도달성 (푸터·navConfig·hubs·se
     );
     for (const [h, reach] of Object.entries(table)) expect(reach, h).not.toHaveLength(0);
     // 푸터 신설(19+)로만 도달하는 항목 — 이 푸터 링크를 빼면 고아가 된다
+    // (2026-11-18 R5 AFTERADS RL-52: 맞벌이·기부금·피부양자 3곳은 주제 허브 '새로 추가된 계산기·안내'(hubs.ts afterAdsLinks)로도 도달해 목록에서 빠짐)
     expect(demoted.filter((h) => table[h].length === 1 && table[h][0] === "footer").sort()).toEqual(
       [
-        "/calc/dual-income-year-end",
-        "/donation-tax-credit-2026",
-        "/health-insurance-dependent",
         "/minimum-wage-2026",
         "/retirement-pension-2026",
         "/social-insurance-rates-2026",

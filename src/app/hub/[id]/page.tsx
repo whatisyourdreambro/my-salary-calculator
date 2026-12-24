@@ -168,6 +168,35 @@ export default async function HubPage({ params: pendingParams }: { params: Promi
         </div>
         {/* 공유 버튼 — 마지막 광고 아래(하이드레이션 뒤에 나타나도 광고가 밀리지 않게, OF4 A1). 광고 위로 되돌리지 말 것. */}
         <ShareSection contentType="page" className="mt-10" />
+
+        {/* 새로 추가된 계산기·안내(2026-11-18 R5 AFTERADS RL-52, 10월 MI-15 — 운영자 결정 질문 2) — 마지막 광고(MultiplexAd)·공유 뒤,
+            TopicNextSteps 앞. 섹션 배열은 광고 사이라 건드리지 않는다. afterAdsLinks 가 없는 허브는 렌더하지 않음(hubs.ts) */}
+        {hub.afterAdsLinks && hub.afterAdsLinks.length > 0 && (
+          <section data-msy-module="hub-after-ads" aria-labelledby="hub-after-ads-title" className="mt-10">
+            <h2 id="hub-after-ads-title" className="text-xl font-black text-navy dark:text-canvas-50 mb-4">
+              새로 추가된 계산기·안내
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {hub.afterAdsLinks.map((link) => (
+                <Link
+                  key={`${link.href}-${link.label}`}
+                  href={link.href}
+                  className="group flex items-start gap-3 p-4 bg-white dark:bg-canvas-900 rounded-2xl border border-canvas-200 dark:border-canvas-800 hover:border-electric transition-colors"
+                >
+                  <div className="flex-1 min-w-0">
+                    <p className="font-bold text-navy dark:text-canvas-50 group-hover:text-electric transition-colors">
+                      {link.label}
+                    </p>
+                    <p className="text-xs text-muted-blue dark:text-canvas-400 mt-1 leading-relaxed">
+                      {link.desc}
+                    </p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-electric flex-shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
       <TopicNextSteps path={`/hub/${hub.id}`} />
     </main>

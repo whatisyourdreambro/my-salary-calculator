@@ -1,9 +1,10 @@
 // src/lib/simpleCalculators/index.ts
 // Calculator registry and explanations shared by routes, search and sitemap.
 
-import type { CalculatorDef, ClientCalculatorDef } from "./types";
+import type { CalcAfterAdsBody, CalculatorDef, ClientCalculatorDef } from "./types";
 import type { CalculatorBatch } from "./computeLoader";
 import { PRECISION_TWINS } from "./twins";
+import { CALC_AFTER_ADS_BODIES } from "./afterAdsBodies";
 import { batch1Calculators } from "./batch1";
 import { batch2Calculators } from "./batch2";
 import { enrichmentMap, type Enrichment } from "./enrichments";
@@ -50,7 +51,17 @@ export function mergeEnrichment(calc: CalculatorDef, enrichment: Enrichment | un
  };
 }
 
-export const allCalculators: CalculatorDef[] = rawCalculators.map((calc) => mergeEnrichment(calc, mergedEnrichments[calc.slug]));
+/**
+ * 마지막 광고 아래 본문(afterAdsBodies.ts, 운영자 결정 G7 — 2026-11-18 R5 재착지)을 afterAds 로 붙인다.
+ * 광고 위 필드(explanation·details·faqs·caveats·sources)는 건드리지 않는다 — 화면 위쪽은 지금과 같은 높이.
+ */
+const afterAdsBodies: Readonly<Record<string, CalcAfterAdsBody | undefined>> = CALC_AFTER_ADS_BODIES;
+function withAfterAds(calc: CalculatorDef): CalculatorDef {
+ const body = afterAdsBodies[calc.slug];
+ return body ? { ...calc, afterAds: body } : calc;
+}
+
+export const allCalculators: CalculatorDef[] = rawCalculators.map((calc) => withAfterAds(mergeEnrichment(calc, mergedEnrichments[calc.slug])));
 
 export function getCalculatorBySlug(slug: string): CalculatorDef | undefined {
  return allCalculators.find((c) => c.slug === slug);
@@ -79,8 +90,9 @@ export function getCalculatorBatch(slug: string): CalculatorBatch | undefined {
 
 /** compute 를 제외한 직렬화 가능 정의 (RSC props 용). */
 export function toClientCalculator(def: CalculatorDef): ClientCalculatorDef {
- // eslint-disable-next-line @typescript-eslint/no-unused-vars -- compute 만 떼어낸다
- const { compute, ...rest } = def;
+ // compute(함수)와 afterAds(마지막 광고 아래 본문 — layout 끝 CalcAfterAdsBody 가 자기 청크로 그린다)를 떼어낸다
+ // eslint-disable-next-line @typescript-eslint/no-unused-vars -- 위 두 필드만 버린다
+ const { compute, afterAds, ...rest } = def;
  const previous = (def.relatedSlugs ?? []).filter(s => s !== def.slug && getCalculatorBySlug(s));
  // Preserve the existing card count and positions above ads. Only the relevant
  // destinations change; unknown/test definitions retain their original links.
