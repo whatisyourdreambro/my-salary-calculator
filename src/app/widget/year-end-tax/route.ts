@@ -140,7 +140,7 @@ function buildHtml(): string {
     <span class="unit">만원</span>
   </div>
   <div class="result">
-    <span class="label" id="resLabel">올해 결정세액(추정)</span>
+    <span class="label" id="resLabel">결정세액(추정)</span>
     <span class="value" id="res">—</span>
   </div>
   <p class="note">2026년 귀속 · 본인 1인 공제 반영한 보수적 추정 — 공제 요건과 결정세액에 따라 실제 환급액은 달라질 수 있습니다. 지방소득세(소득세의 10%)는 별도.</p>
@@ -166,9 +166,9 @@ ${WIDGET_NUMBER_INPUT_SCRIPT}
   function render() {
     var manwon = parseFloat(salaryEl.value.replace(/,/g, ""));
     // 계산하지 않는 상태(빈 칸·0 이하·2억 초과)에서는 직전 결과의 '예상 추가 납부'·빨간 값을 남기지 않는다
-    if (!isFinite(manwon) || manwon <= 0) { lab.textContent = "올해 결정세액(추정)"; out.className = "value"; out.textContent = "—"; return; }
+    if (!isFinite(manwon) || manwon <= 0) { lab.textContent = "결정세액(추정)"; out.className = "value"; out.textContent = "—"; return; }
     if (manwon * 10000 > MAX) {
-      lab.textContent = "올해 결정세액(추정)";
+      lab.textContent = "결정세액(추정)";
       out.className = "value";
       out.innerHTML = "<small>2억 초과는 아래 버튼으로</small>";
       return;
@@ -182,7 +182,7 @@ ${WIDGET_NUMBER_INPUT_SCRIPT}
       return;
     }
     if (!isFinite(prepaidMan)) {
-      lab.textContent = "올해 결정세액(추정)";
+      lab.textContent = "결정세액(추정)";
       out.className = "value";
       out.innerHTML = "약 " + fmtMan(tax) + "<small>만원</small>";
       return;

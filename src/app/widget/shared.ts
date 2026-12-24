@@ -130,6 +130,7 @@ function bindGroupedNumberInput(input, render) {
   });
   if (input.min) input.setAttribute("aria-valuemin", input.min);
   if (input.max) input.setAttribute("aria-valuemax", input.max);
+  if (raw) input.setAttribute("aria-valuenow", raw);
   input.value = format(raw);
 }
 `;

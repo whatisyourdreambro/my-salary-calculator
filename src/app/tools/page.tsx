@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ToolHubPage from "@/components/tool/ToolHubPage";
+import ToolHubPage, { type HubCategory } from "@/components/tool/ToolHubPage";
 import {
  Gift, Briefcase, TrendingUp, Home, CreditCard, Laptop,
  Heart, PiggyBank, Calculator, Calendar, Scale, Flame,
@@ -14,20 +14,9 @@ export const metadata: Metadata = buildPageMetadata({
  path: "/tools",
 });
 
-type CalcItem = {
- title: string;
- desc: string;
- href: string;
- icon: React.ElementType;
- tag?: string;
- isNew?: boolean;
- isHot?: boolean;
-};
-
-const CATEGORIES: { title: string; color: string; items: CalcItem[] }[] = [
+const CATEGORIES: HubCategory[] = [
  {
  title: "소득세 계산기",
- color: "text-primary",
  items: [
  { title: "연봉 실수령액 계산기", desc: "4대보험·소득세와 예상 월급", href: "/", icon: DollarSign, isHot: true },
  { title: "공기업·공공기관 연봉 계산기", desc: "공시 기준 확인·내 연봉으로 계산", href: "/public-institutions", icon: Building2, isNew: true },
@@ -41,7 +30,6 @@ const CATEGORIES: { title: string; color: string; items: CalcItem[] }[] = [
  },
  {
  title: "재테크 · 투자 계산기",
- color: "text-primary",
  items: [
  { title: "복리 계산기", desc: "적립식 투자 미래 자산 시뮬레이션", href: "/tools/finance/compound", icon: Zap, isNew: true },
  { title: "예적금 만기 계산기", desc: "이자·원리금 계산", href: "/tools/deposit", icon: PiggyBank },
@@ -53,19 +41,17 @@ const CATEGORIES: { title: string; color: string; items: CalcItem[] }[] = [
  },
  {
  title: "대출 · 부동산 계산기",
- color: "text-primary",
  items: [
  { title: "대출 이자 계산기", desc: "원리금균등·원금균등상환", href: "/tools/loan", icon: Calculator },
  { title: "주택담보대출 계산기", desc: "모기지 상환 시뮬레이션", href: "/home-loan", icon: Home },
  { title: "자동차 할부 계산기", desc: "월 납부액·잔금 계산", href: "/car-loan", icon: Fuel },
  { title: "할부 이자 계산기", desc: "신용카드 할부·카드론", href: "/tools/finance/installment", icon: CreditCard, isNew: true },
- { title: "DSR 한도 계산기", desc: "총부채원리금상환비율", href: "/tools/real-estate/dsr", icon: Percent },
- { title: "LTV 담보인정비율", desc: "주택담보대출 가능액 계산", href: "/tools/real-estate/ltv", icon: Scale },
+ { title: "DSR 계산기", desc: "총부채원리금상환비율", href: "/tools/real-estate/dsr", icon: Percent },
+ { title: "LTV 담보인정비율", desc: "주택담보대출 비율 계산", href: "/tools/real-estate/ltv", icon: Scale },
  ],
  },
  {
  title: "부동산 세금 계산기",
- color: "text-primary",
  items: [
  { title: "취득세 계산기", desc: "주택·토지 취득세·교육세", href: "/tools/real-estate/acquisition-tax", icon: Home, isNew: true },
  { title: "증여세 계산기", desc: "가족 간 증여한도·세율", href: "/tools/real-estate/gift-tax", icon: Heart, isNew: true },
@@ -74,7 +60,6 @@ const CATEGORIES: { title: string; color: string; items: CalcItem[] }[] = [
  },
  {
  title: "생활 · 일반 계산기",
- color: "text-primary",
  items: [
  { title: "실시간 월급 시계", desc: "오늘 번 돈·휴식·월별 근무 기록", href: "/work-clock", icon: Timer, isNew: true },
  { title: "BMI 비만도 계산기", desc: "체질량지수·비만 등급", href: "/tools/health/bmi", icon: Activity },
