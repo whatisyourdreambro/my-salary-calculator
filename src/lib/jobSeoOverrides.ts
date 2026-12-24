@@ -14,9 +14,6 @@
 //   4) 수치: 금액은 jobsData 의 그 직업 값만(formatManwonKorean 표기). 새 통계·추정치 금지(YMYL).
 //   5) og:title·twitter:title 은 buildPageMetadata 가 title 에서 만든다 — 따로 두지 않는다.
 //   6) H1·본문은 절대 건드리지 않는다. 이 맵은 generateMetadata 에서만 읽는다.
-//
-// 예정: 11/2 교수 항목 1건 — 10/30 읽기에서 /job/professor CTR 이 6.0% 미만일 때만 추가.
-//   후보 title '교수 연봉 2026 — 대학교수 평균 8,500만원·직급별 비교' (35자, 현재 제목과 같은 길이).
 
 export interface JobSeoOverride {
   /** 사이트명 없는 제목 — buildPageMetadata 가 " | 머니샐러리" 를 붙인다 */
