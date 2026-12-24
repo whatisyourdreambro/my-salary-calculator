@@ -22,7 +22,7 @@
 //   - src/config/currentRates.ts 의 'export const CURRENT_RATES_YEAR: RateYear = YYYY;' 한 줄을 읽는다.
 //     형식이 바뀌어 못 찾으면 실패 (런북의 한 줄 전환이 그 형식을 전제).
 //   - 포인터가 2027 인데 오늘(KST)이 2027-01-01 전이면 실패 — 이른 전환 방지.
-//   - 포인터가 2027 인데 taxConstants2027.ts 의 INSURANCE_RATES_2027_STATUS 에 provisional 이 남아 있으면 실패.
+//   - 포인터가 2027 인데 taxConstants2027.ts 의 INSURANCE_RATES_2027_STATUS 에 confirmed 가 아닌 항목이 있거나 읽지 못하면 실패.
 //   - 포인터가 2027 인데 삼성 계산기 model.ts 가 INSURANCE_RATES_2026 요율을 직접 쓰면 실패 (런북 P-3 선행).
 //   - 오늘(KST)이 2027-01-01 이후인데 포인터가 아직 2026 이면 경고 (런북 실행 필요).
 //   날짜 모의: VERIFY_TAX_NOW=2027-01-01T00:10:00+09:00 npm run verify:tax
@@ -187,11 +187,14 @@ if (!Number.isFinite(now)) {
     const statusBlock = /export const INSURANCE_RATES_2027_STATUS\b[\s\S]*?=\s*\{([\s\S]*?)\};/.exec(
       readFileSync(RATES_2027_PATH, "utf8")
     );
-    const provisional = statusBlock
-      ? [...statusBlock[1].matchAll(/(\w+):\s*"provisional"/g)].map((m) => m[1])
-      : ["(INSURANCE_RATES_2027_STATUS 블록 없음)"];
-    if (provisional.length) {
-      console.error(`[FAIL] 포인터 2027 전환 전 확인 안 된 2027 요율: ${provisional.join(", ")} — taxConstants2027.ts 에서 확정값·confirmed 로 갱신`);
+    const statuses = statusBlock
+      ? [...statusBlock[1].replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "").matchAll(/(\w+):\s*([^,\s]+)/g)]
+      : [];
+    const unconfirmed = statuses.length
+      ? statuses.filter((m) => m[2] !== '"confirmed"').map((m) => m[1])
+      : ["(INSURANCE_RATES_2027_STATUS 항목을 읽지 못함)"];
+    if (unconfirmed.length) {
+      console.error(`[FAIL] 포인터 2027 전환 전 확인 안 된 2027 요율: ${unconfirmed.join(", ")} — taxConstants2027.ts 에서 확정값·confirmed 로 갱신`);
       fail++;
     }
   }

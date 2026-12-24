@@ -4,7 +4,7 @@
 //
 // 검사 항목:
 //  1. 전 회사 salary.entry.base > 0, KRW 범위(1천만~10억) 안
-//  2. careerLevels 만원 단위 범위(500~50,000만원) — 원/만원 단위 혼입 감지
+//  2. careerLevels 만원 단위 범위(500~200,000만원) — 원/만원 단위 혼입 감지
 //  3. dedupe 후 회사 수 == site-metrics.generated.ts 의 COMPANY_COUNT (TASK-1 코드젠 연동)
 //  4. isGlobal 태깅 == globalCompanies 유래 전수 (병합 지점 태깅 누락 감지)
 //  5. CL 신입(설명에 "신입") total 과 entry 영끌의 10% 초과 괴리 — warn 리포트
@@ -22,7 +22,7 @@ const warns: string[] = [];
 // 1. entry.base 범위
 for (const c of allCompanies) {
   const base = c.salary?.entry?.base;
-  if (typeof base !== "number" || base <= 0) {
+  if (typeof base !== "number" || !Number.isFinite(base) || base <= 0) {
     errors.push(`${c.id}: salary.entry.base 누락/0 (${base})`);
     continue;
   }
@@ -41,7 +41,8 @@ for (const c of allCompanies) {
         ["totalManwon", s.totalManwon],
       ] as const) {
         if (typeof v !== "number") continue;
-        if (v < 500 || v > 200_000) {
+        // NaN 은 어떤 비교에도 걸리지 않으므로 "범위 안"을 확인하는 쪽으로 쓴다
+        if (!(v >= 500 && v <= 200_000)) {
           errors.push(`${c.id} ${g.group}/${s.label}: ${field}=${v} 만원 범위(500~200000) 이탈`);
         }
       }

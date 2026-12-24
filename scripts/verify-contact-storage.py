@@ -9,6 +9,9 @@ import re
 import sqlite3
 import tempfile
 
+if not __debug__:  # python -O / PYTHONOPTIMIZE strips every assert, so nothing would be checked.
+    raise SystemExit("Run without -O and PYTHONOPTIMIZE: these checks are assert statements.")
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCHEMA = (ROOT / "migrations/0001_private_contact.sql").read_text(encoding="utf-8")
 SOURCE = (ROOT / "src/lib/server/contactSql.ts").read_text(encoding="utf-8")

@@ -36,24 +36,24 @@ function checkOverrideFreshness(entries: Awaited<ReturnType<typeof sitemap>>): n
   if (ledger.schemaVersion !== 1 || ledger.timeZone !== "Asia/Seoul" || !ledger.routes) {
     throw new Error("Invalid sitemap content-review ledger");
   }
-  let warned = 0;
+  let failed = 0; // 하나라도 있으면 종료 코드 1 (2026-12-25: 종전 [WARN] 표기 때문에 막지 않는 경고로 읽혔다)
   for (const [route, override] of Object.entries(ROUTE_OVERRIDES)) {
     if (!override.lastModified) continue;
     const matches = entries.filter((entry) => new URL(entry.url).pathname === route);
     const issues = assessContentReview({ root: process.cwd(), route, review: ledger.routes[route], actualLastModified: matches[0]?.lastModified });
     if (matches.length !== 1) issues.push("actual sitemap must contain exactly one route");
     if (issues.length) {
-      console.warn(`[WARN] 콘텐츠 수정일 검토 필요: ${route}: ${issues.join("; ")}`);
-      warned++;
+      console.error(`[FAIL] 콘텐츠 수정일 검토 필요: ${route}: ${issues.join("; ")}`);
+      failed++;
     }
   }
   for (const route of Object.keys(ledger.routes)) {
     if (!ROUTE_OVERRIDES[route]?.lastModified) {
-      console.warn(`[WARN] 대응 override 없는 콘텐츠 검토: ${route}`);
-      warned++;
+      console.error(`[FAIL] 대응 override 없는 콘텐츠 검토: ${route}`);
+      failed++;
     }
   }
-  return warned;
+  return failed;
 }
 
 function checkValidDates(entries: Awaited<ReturnType<typeof sitemap>>): number {
@@ -62,7 +62,9 @@ function checkValidDates(entries: Awaited<ReturnType<typeof sitemap>>): number {
   for (const entry of entries) {
     const time = new Date(entry.lastModified ?? NaN).getTime();
     if (!Number.isFinite(time) || isFutureSitemapDate(entry.lastModified, now)) {
-      console.error(`[FAIL] sitemap 날짜가 없거나 유효하지 않거나 미래임: ${new URL(entry.url).pathname}`);
+      // new Date('YYYY-MM-DD') 는 한국 시간 오전 9시라, 그날 새벽 빌드에서는 '미래'로 걸린다.
+      const shown = Number.isFinite(time) ? new Date(time).toISOString() : "없음";
+      console.error(`[FAIL] sitemap 날짜가 없거나 유효하지 않거나 미래임: ${new URL(entry.url).pathname} (${shown}) — 오늘 날짜라면 T00:00:00+09:00 형식으로 적으세요`);
       failed++;
     }
   }
@@ -91,7 +93,7 @@ function checkPageRevisionDates(entries: Awaited<ReturnType<typeof sitemap>>): n
     const entry = entries.find(item => new URL(item.url).pathname === route);
     const expected = expectedPageRevisionDay({ sitemapLastModified: entry?.lastModified, visibleDay, linkReviewDay });
     for (const issue of expected.issues) {
-      console.error(`[FAIL] 화면 수정일 예외 불일치: ${route} visible=${visibleDay} sitemap=${entry?.lastModified ?? '없음'} 링크 검토일=${linkReviewDay}: ${issue}`);
+      console.error(`[FAIL] 화면 수정일 예외 불일치: ${route} visible=${visibleDay} sitemap=${entry?.lastModified ? koreanDay(entry.lastModified) : '없음'} 링크 검토일=${linkReviewDay}: ${issue}`);
       failed++;
     }
     const fields = pageRevisionFields(readFileSync(file, 'utf8'), file);
@@ -101,7 +103,7 @@ function checkPageRevisionDates(entries: Awaited<ReturnType<typeof sitemap>>): n
     }
     for (const field of fields) {
       if (!field.value || !expected.day || koreanDay(field.value) !== expected.day) {
-        console.error(`[FAIL] 페이지 수정일 불일치: ${route} ${field.name}=${field.value ?? '정적 날짜 판정 불가'} 기대=${expected.day ?? '없음'} sitemap=${entry?.lastModified ?? '없음'}`);
+        console.error(`[FAIL] 페이지 수정일 불일치: ${route} ${field.name}=${field.value ?? '정적 날짜 판정 불가'} 기대=${expected.day ?? '없음'} sitemap=${entry?.lastModified ? koreanDay(entry.lastModified) : '없음'}`);
         failed++;
       }
     }
@@ -357,6 +359,10 @@ async function main() {
     }
   }
   for (const excluded of INTENTIONALLY_EXCLUDED) {
+    if (sitePaths.has(excluded)) {
+      console.error(`[FAIL] 제외하기로 한 라우트가 sitemap 에 있음: ${excluded}`);
+      fail++;
+    }
     if (!routes.includes(excluded)) {
       console.warn(`[WARN] 제외 목록의 라우트가 사라짐 (목록 정리 가능): ${excluded}`);
     }
@@ -398,11 +404,16 @@ async function main() {
   );
 
   console.log(
-    `[verify-sitemap] 정적 라우트 ${routes.length}곳 / sitemap URL ${sitePaths.size}건 / 미등재 ${fail}곳 / 가이드 날짜·등재 불일치 ${guideDateMismatch}건 / URL 원장 FAIL ${ledgerFail}건 / 유효하지 않은 날짜 ${invalidDates}건 / 페이지 수정일 불일치 ${pageDateMismatch}건(원장 정렬 대기 경고 ${pageDateAhead.warned}건) / override 신선도 경고 ${staleOverrides}건 / JSON-LD 앱 날짜 불일치 ${appLdDateMismatch}건`
+    `[verify-sitemap] 정적 라우트 ${routes.length}곳 / sitemap URL ${sitePaths.size}건 / 등재 오류 ${fail}곳 / 가이드 날짜·등재 불일치 ${guideDateMismatch}건 / URL 원장 FAIL ${ledgerFail}건 / 유효하지 않은 날짜 ${invalidDates}건 / 페이지 수정일 불일치 ${pageDateMismatch}건(원장 정렬 대기 경고 ${pageDateAhead.warned}건) / 콘텐츠 검토 원장 FAIL ${staleOverrides}건 / JSON-LD 앱 날짜 불일치 ${appLdDateMismatch}건(막지 않음)`
   );
   if (fail || guideDateMismatch) {
     console.error(
       "→ sitemap.ts 에 등재하거나, 의도적 제외라면 이 스크립트의 목록에 사유와 함께 추가하세요."
+    );
+  }
+  if (staleOverrides || pageDateMismatch) {
+    console.error(
+      "→ 바뀐 내용을 읽고 src/app/sitemap.ts 의 ROUTE_OVERRIDES 날짜와 scripts/sitemap-content-reviews.json 항목(contentDate·reason·files·sha256)을 손으로 맞추세요. npm run ledger:update 는 URL 목록만 갱신하므로 이 실패를 풀지 못합니다."
     );
   }
   if (fail || guideDateMismatch || ledgerFail || invalidDates || staleOverrides || pageDateMismatch) process.exit(1);
