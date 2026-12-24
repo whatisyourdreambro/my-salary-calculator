@@ -100,6 +100,7 @@ export const krCompanies_Batch29: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "📍",
     description: "반도체 검사용 테스트 핀·소켓 글로벌 강소기업. 높은 영업이익률로 유명.",
+    // 2026-12-25 검토: 초임·성과급 지급률 보도가 없어 연봉표는 그대로 둔다. 공시 평균은 관리직과 제조직을 나누지 않은 값이고 해마다 크게 다르다(2023년 8,000만 · 2024년 9,000만 · 2025년 1억1,700만원). https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000182
     salary: {
       entry: { base: 40000000, incentive: { target: 15, max: 45, avgAmount: 7000000 } },
       junior: { base: 49000000, incentive: { target: 15, max: 45, avgAmount: 9000000 } },
@@ -256,6 +257,8 @@ export const krCompanies_Batch29: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "♻️",
     description: "에코프로그룹 지주회사. 양극재·전구체·리사이클 등 배터리 소재 밸류체인 보유.",
+    // 2026-12-25 검토: 초임·성과급 지급률 보도가 없어 연봉표는 그대로 둔다. 공시 평균 1억1,700만원은 지주회사 본사 185명(미등기임원 10명 포함)의 값이고, 그룹이 2024·2025년 10월에 나눠 준 자사주(연봉의 약 20%로 보도)도 있었다.
+    //   2023년 평균은 8,500만원이었다. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001612 · https://www.heraldk.com/article/2025101817223528409
     salary: {
       entry: { base: 42000000, incentive: { target: 12, max: 42, avgAmount: 5500000 } },
       junior: { base: 51000000, incentive: { target: 12, max: 42, avgAmount: 7500000 } },

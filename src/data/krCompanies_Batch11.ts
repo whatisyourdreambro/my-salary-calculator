@@ -75,6 +75,8 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "⚙️",
     description: "초고압 변압기 글로벌 강자. 전력 인프라의 핵심.",
+    // 2026-12-25 검토: 초임 보도가 없고 성과급도 2026년 2월 지급분(전력 부문 월 급여의 약 300%)만 보도돼 연봉표는 그대로 둔다. 공시 평균 8,700만원(근속 13.1년)은 공장 생산직을 포함한 값이지만,
+    //   전력·기전·건설 남성 평균도 9,200만~9,700만원이라 이 표는 높은 추정이다. 새 보도가 나오면 먼저 볼 회사. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001004 · https://zdnet.co.kr/view/?no=20260919120318
     salary: {
       entry: { base: 53000000, incentive: { target: 20, max: 45, avgAmount: 12000000 } },
       junior: { base: 66000000, incentive: { target: 20, max: 45, avgAmount: 16000000 } },
@@ -282,8 +284,11 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🛒",
     description: "당신의 라이프스타일 마켓. 롯데의 대형마트.",
+    // 2026-12-25: 신입 base 를 회사가 공개한 2025년 마트 정규직 신입 기본급(최저임금의 185%)으로 맞췄다. 209만6,270원 × 1.85 × 12 = 4,654만원.
+    //   종전 4,300만원은 2023년 값(178%)이다. https://www.lotte.co.kr/upload/report/shopping/lotteshopping_SR_kor_2025.pdf
+    // 나머지 직급은 그대로 — 할인점 공시 평균(남 6,793만·여 3,751만원, https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001405)은 점포 직원이 대부분인 값이라 본사 사무직의 근거가 아니다.
     salary: {
-      entry: { base: 43000000, incentive: { target: 10, max: 20, avgAmount: 4000000 } },
+      entry: { base: 46500000, incentive: { target: 10, max: 20, avgAmount: 4000000 } },
       junior: { base: 52000000, incentive: { target: 10, max: 20, avgAmount: 6000000 } },
       senior: { base: 68000000, incentive: { target: 10, max: 20, avgAmount: 9000000 } },
       lead: { base: 88000000, incentive: { target: 10, max: 20, avgAmount: 14000000 } },
@@ -292,7 +297,7 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 16, usageRate: 70 }, remoteWork: { policy: "office", description: "점포·본사 근무" } },
     benefits: [{ category: "lifestyle", title: "임직원 할인", description: "롯데 계열 쇼핑 할인", value: 2000000 }, { category: "family", title: "경조 지원", description: "경조사 휴가·지원금", value: 1000000 }],
     culture: { score: 6.7, keywords: ["유통", "점포근무", "보수적"], pros: ["롯데그룹 계열 안정성", "임직원 쇼핑 할인 혜택", "전국 점포 네트워크"], cons: ["대형마트 업황 정체와 낮은 연봉", "주말 근무와 점포 교대 근무"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
 
   // --- CONSTRUCTION ---

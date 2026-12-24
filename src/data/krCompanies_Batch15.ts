@@ -198,11 +198,15 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🛢️",
     description: "국내 4위 정유사. 충남 대산 정유 복합 기지 운영.",
+    // 2026-12-25: 인센티브를 2024~2026년에 지급된 성과급 평균(연봉의 약 21%)으로 바로잡았다. 종전 33~44%는 2022년 호황기(기본급 1,000%) 수준이었다.
+    //   기본급의 664.37%(2024, 연봉의 약 30%) · 265%(2025, 연봉의 약 12%) — 디지털타임스 2025-02-17 https://www.dt.co.kr/article/11645951
+    //   472%(2026) — SBS Biz 2026-02-22 https://biz.sbs.co.kr/amp/article/20000292681. 같은 비율로 연봉의 약 21% → 평균 21%.
+    // base 는 보도된 초임이 없어 그대로. 근속 14.4년 추정이 1억9,200만 → 1억6,100만원으로 2025년 공시 평균 1억3,400만원(교대 생산직 포함, https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260330000992)에 가까워졌다.
     salary: {
-      entry: { base: 60000000, incentive: { target: 28, max: 55, avgAmount: 20000000 } },
-      junior: { base: 73000000, incentive: { target: 28, max: 55, avgAmount: 27000000 } },
-      senior: { base: 98000000, incentive: { target: 28, max: 55, avgAmount: 42000000 } },
-      lead: { base: 129000000, incentive: { target: 28, max: 55, avgAmount: 57000000 } },
+      entry: { base: 60000000, incentive: { target: 28, max: 55, avgAmount: 12500000 } },
+      junior: { base: 73000000, incentive: { target: 28, max: 55, avgAmount: 15500000 } },
+      senior: { base: 98000000, incentive: { target: 28, max: 55, avgAmount: 20500000 } },
+      lead: { base: 129000000, incentive: { target: 28, max: 55, avgAmount: 27000000 } },
       executive: { base: 232000000, incentive: { target: 42, max: 85, avgAmount: 105000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "서울 본사·대산 정유 사업장 교대 근무" } },
@@ -212,7 +216,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       { category: "lifestyle", title: "사내 기숙사", description: "대산 사업장 제공", value: 4000000 },
     ],
     culture: { score: 7.9, keywords: ["정유", "에너지", "HD현대"], pros: ["정유업계 상위권 연봉과 안정적인 성과급 체계", "에너지 사업 다각화(블루수소 등) 참여 기회", "HD현대그룹 계열의 든든한 안정성"], cons: ["대산 정유 사업장의 지역적 한계", "교대 근무와 정유 공정 특유의 업무 환경", "국제 유가·정제 마진 변동에 따른 실적 등락"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "hd-ksoe",

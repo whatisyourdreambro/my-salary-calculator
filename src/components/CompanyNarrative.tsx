@@ -78,6 +78,12 @@ export default function CompanyNarrative({ company }: Props) {
     (company.salary.executive.incentive.avgAmount || 0)
   );
 
+  // 성과급 제도는 있지만 확인된 지급이 없어 신입·시니어 평균을 0 으로 둔 회사(SK온·SK바이오사이언스) — '평균 0만원 추정'이라고 쓰지 않는다
+  const incentiveLeftOut =
+    company.salary.entry.incentive.target > 0 &&
+    company.salary.entry.incentive.avgAmount === 0 &&
+    company.salary.senior.incentive.avgAmount === 0;
+
   // 직급별 세후 월급(만원) — 위 연봉표의 월 실수령 열과 같은 행·같은 엔진·같은 기준(본인 1명, 비과세 식대 월 20만원)
   const monthlyNet = (rank: "entry" | "junior" | "senior" | "lead") =>
     Math.round(calculateSalary2026(companySalaryTableRow(company, rank).total, 200_000, 1, 0).netPay / 10000).toLocaleString("ko-KR");
@@ -121,6 +127,9 @@ export default function CompanyNarrative({ company }: Props) {
               보상 구조는 별도 인센티브 없이 전액 현금 연봉 중심으로 책정되는
               것으로 알려져 있어, 기본급 자체가 곧 영끌 연봉에 해당합니다.
             </>
+          ) : incentiveLeftOut ? (
+            // 종전 문장의 낱말 폭 안에 들어가는 말(line-proof SAFE) — 광고 위 줄 수가 늘지 않는다
+            <>인센티브는 확인된 지급이 없습니다.</>
           ) : (
             <>
               인센티브는 신입 평균{" "}

@@ -12,6 +12,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🧬",
     description: "정맥주사를 피하주사로 바꾸는 SC 제형 변환 플랫폼(ALT-B4) 보유 바이오 기업. 대형 기술수출로 주목.",
+    // 2026-12-25 검토: 연봉표는 그대로 둔다. 공시 평균 1억4,900만원은 급여총액 240억원 가운데 82억원이 미등기임원 14명의 몫이고 스톡옵션 행사이익이 섞인 값이다. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001596 · https://news.bizwatch.co.kr/article/mobile/2025/03/24/0001
     salary: {
       entry: { base: 44000000, incentive: { target: 12, max: 45, avgAmount: 6000000 } },
       junior: { base: 53000000, incentive: { target: 12, max: 45, avgAmount: 8000000 } },
@@ -146,6 +147,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🧬",
     description: "항체-약물 접합체(ADC) 원천기술을 보유한 신약 개발 바이오 기업.",
+    // 2026-12-25 검토: 연봉표는 그대로 둔다. 공시 평균 1억5,700만원에는 주식매수선택권 행사차익이 들어 있고 급여총액 282억원 가운데 108억원이 미등기임원 16명의 몫이다. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001538
     salary: {
       entry: { base: 43000000, incentive: { target: 11, max: 42, avgAmount: 5500000 } },
       junior: { base: 52000000, incentive: { target: 11, max: 42, avgAmount: 7500000 } },
@@ -169,6 +171,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🧪",
     description: "이중항체 플랫폼 기반 면역항암·뇌질환 치료제를 개발하는 바이오 기업.",
+    // 2026-12-25 검토: 초임·지급률 보도가 없어 연봉표는 그대로 둔다. 공시 평균 1억2,500만원(2025년)은 성과급이 들어간 108명의 값으로 2023·2024년에는 9,200만·9,400만원이었다. 근속 5.2년과 실제 경력 연차가 같다는 근거도 없다. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312000744
     salary: {
       entry: { base: 43000000, incentive: { target: 11, max: 42, avgAmount: 5500000 } },
       junior: { base: 52000000, incentive: { target: 11, max: 42, avgAmount: 7500000 } },
