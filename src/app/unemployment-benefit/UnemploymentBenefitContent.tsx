@@ -52,6 +52,9 @@ const LOWER_BOUND_ROWS = [8, 7, 6, 5, 4].map((hours) => ({
  y2027: unemploymentDailyLowerBound(hours, MINIMUM_WAGE_2027),
 }));
 
+/** 통상임금이 평균임금보다 큰 경우의 예 — 월급이 모두 통상임금일 때 하루 통상임금(209시간, 8시간) */
+const ORDINARY_WAGE_EXAMPLE = { monthly: 3_000_000, daily: (3_000_000 / 209) * 8 };
+
 // FAQ 는 faq.ts 단일 소스 — page.tsx 의 FAQPage JSON-LD 와 같은 배열 (B15 META-02)
 const FAQ = UNEMPLOYMENT_BENEFIT_FAQ;
 
@@ -510,6 +513,22 @@ export default function UnemploymentBenefitContent() {
      위 계산기는 2026년 이직자 기준입니다. 근거: 고용보험법 제45조·제46조, 같은 법 시행령 제68조. 상한액을
      올리는 시행령 개정은 2026년 12월 25일 확인 때 공포 전이었으므로, 2027년에 퇴사했다면 고용24에서 상한액을
      다시 확인하세요.
+    </p>
+    {/* 고용보험법 제45조 제2항 — 평균임금이 통상임금보다 적으면 통상임금이 기초일액. 위 계산기는 평균임금만 받는다(2026-12-25) */}
+    <h3 className="mt-6 mb-2 text-base font-bold">통상임금이 평균임금보다 많으면 통상임금으로 계산합니다</h3>
+    <p className="text-sm leading-7 text-muted-foreground">
+     월급 {formatNumber(ORDINARY_WAGE_EXAMPLE.monthly)}원이 모두 통상임금이면 하루 통상임금은 월급 ÷ 209시간 × 8시간 ={" "}
+     {formatNumber(ORDINARY_WAGE_EXAMPLE.daily)}원입니다. 그 60%는 {formatNumber(ORDINARY_WAGE_EXAMPLE.daily * 0.6)}원이라 2026년
+     퇴사자는 상한액인 하루 {formatNumber(DAILY_UPPER_LIMIT)}원을 받습니다. 위 계산기는 평균임금만 쓰므로 실제 금액이 이보다 많을 수
+     있습니다. 일용근로자는 평균임금을 씁니다. 근거:{" "}
+     <a
+      href="https://www.easylaw.go.kr/CSA/template/hwp/csm/722/2-3-2-27/parsed/content.view.html"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline underline-offset-4"
+     >
+      고용보험법 제45조 제2항(찾기쉬운 생활법령정보)
+     </a>
     </p>
     <p className="mt-3 text-sm leading-7 text-muted-foreground">
      다음으로{" "}
