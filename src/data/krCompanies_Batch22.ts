@@ -103,7 +103,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     industry: "Advertising / Marketing",
     tier: "conglomerate",
     logo: "🎨",
-    description: "삼성그룹 광고 대행사이자 글로벌 15위 광고·마케팅 기업. 월드컵·올림픽 대형 캠페인 전담.",
+    description: "삼성그룹 광고 대행사이자 글로벌 광고·마케팅 기업. 월드컵·올림픽 대형 캠페인 전담.",
     salary: {
       entry: { base: 55000000, incentive: { target: 15, max: 30, avgAmount: 11000000 } },
       junior: { base: 67000000, incentive: { target: 15, max: 30, avgAmount: 14000000 } },
@@ -114,7 +114,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 48 },
       vacation: { days: 20, usageRate: 77 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "서울 수송동 사옥 + 재택 혼합, PT 기간 중 전사 출근" },
+      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "서울 한남동 사옥 + 재택 혼합, PT 기간 중 전사 출근" },
     },
     benefits: [
       { category: "growth", title: "글로벌 연수", description: "해외 법인 파견·크리에이티브 연수 기회", value: 3000000 },
@@ -134,7 +134,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     industry: "Advertising / Marketing",
     tier: "conglomerate",
     logo: "🚗",
-    description: "현대기아차그룹 광고·마케팅 전담 대행사. 글로벌 자동차 브랜드 캠페인 전문.",
+    description: "현대차그룹 광고·마케팅 전담 대행사. 글로벌 자동차 브랜드 캠페인 전문.",
     salary: {
       entry: { base: 52000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
       junior: { base: 63000000, incentive: { target: 15, max: 30, avgAmount: 13000000 } },
@@ -145,7 +145,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
       vacation: { days: 20, usageRate: 76 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "광화문 사옥 중심, 글로벌 캠페인 기간 출근 집중" },
+      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "역삼동 사옥 중심, 글로벌 캠페인 기간 출근 집중" },
     },
     benefits: [
       { category: "lifestyle", title: "현대기아차 임직원 구매 혜택", description: "현대·기아·제네시스 차량 임직원가 구매", value: 2000000 },
@@ -187,7 +187,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     culture: {
       score: 7.2,
       keywords: ["교육", "인강", "수능"],
-      pros: ["수능 인강 1위로 안정적 시장 지위", "교육 콘텐츠 기획·개발 전문성 축적", "수능 제도 존재 한 인강 수요 지속"],
+      pros: ["수능 인강 1위로 안정적 시장 지위", "교육 콘텐츠 기획·개발 전문성 축적", "수능 제도 있는 한 인강 수요 지속"],
       cons: ["수능 개편 리스크에 사업 구조 취약", "학령 인구 감소로 장기 성장 한계", "스타강사 중심 구조로 조직 의존도 편중"],
     },
     lastUpdated: "2026-05-15",
@@ -209,7 +209,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 15, usageRate: 70 },
-      remoteWork: { policy: "office", description: "상암 사옥 중심 근무, 출판·콘텐츠 제작 현장 필요" },
+      remoteWork: { policy: "office", description: "과천 사옥 중심 근무, 출판·콘텐츠 제작 현장 필요" },
     },
     benefits: [
       { category: "growth", title: "자녀 교재 지원", description: "임직원 자녀 비상 교재·참고서 무료 제공", value: 500000 },
@@ -218,7 +218,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     culture: {
       score: 7.0,
       keywords: ["교육", "출판", "교과서"],
-      pros: ["국정 교과서 채택으로 안정적 매출 기반", "콘텐츠 기획·편집 전문가 양성 환경", "초중고 교육 전 영역 커버하는 포트폴리오"],
+      pros: ["교과서 채택으로 안정적 매출 기반", "콘텐츠 기획·편집 전문가 양성 환경", "초중고 교육 전 영역 커버하는 포트폴리오"],
       cons: ["출판 업계 특성상 디지털 전환 속도 더딤", "학령 인구 감소로 교과서 시장 축소 전망", "연봉 수준이 IT 대비 낮음"],
     },
     lastUpdated: "2026-05-15",
@@ -229,7 +229,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     industry: "Education / EduTech",
     tier: "startup",
     logo: "🎓",
-    description: "수능 온라인 강의 2위 플랫폼. 강남구청 인터넷강의 운영 위탁, 이투스247학원 운영.",
+    description: "수능 온라인 강의 플랫폼. 이투스247학원 운영.",
     salary: {
       entry: { base: 42000000, incentive: { target: 10, max: 18, avgAmount: 5500000 } },
       junior: { base: 51000000, incentive: { target: 10, max: 18, avgAmount: 7000000 } },
@@ -249,7 +249,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     culture: {
       score: 7.0,
       keywords: ["교육", "인강", "수능"],
-      pros: ["공공기관 강의 위탁 운영으로 안정적 수익", "수능 인강 시장 2위로 탄탄한 브랜드", "교육 콘텐츠 기획 경험 가능"],
+      pros: ["수능 인강 브랜드 인지도", "교육 콘텐츠 기획 경험 가능"],
       cons: ["메가스터디와의 경쟁으로 점유율 방어 압박", "수능 시즌 마감 집중으로 업무 몰림 현상", "학령 인구 감소 리스크 동일 노출"],
     },
     lastUpdated: "2026-05-15",
@@ -314,7 +314,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
       score: 9.0,
       keywords: ["AI", "로보틱스", "자율주행", "연구"],
       pros: ["국내 최고 수준 로보틱스·AR 연구 인프라", "자율성 높은 연구 문화", "네이버 클라우드·커머스 연계 실증 기회"],
-      cons: ["성남 판교 근무로 수도권 일부 지역 출퇴근 부담", "연구 성과의 상업화까지 긴 시간 소요", "하드웨어 연구 특성상 재택 한계 구간 존재"],
+      cons: ["성남 근무로 수도권 일부 지역 출퇴근 부담", "연구 성과의 상업화까지 긴 시간 소요", "하드웨어 연구 특성상 재택 한계 구간 존재"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -335,7 +335,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 82 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "서초 DX센터 + 재택, 보안 연구 시 현장 필수" },
+      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "서초 센터 + 재택, 보안 연구 시 현장 필수" },
     },
     benefits: [
       { category: "financial", title: "삼성전자 제품 할인", description: "갤럭시·가전·반도체 관련 임직원 구매가 적용", value: 2000000 },
@@ -355,7 +355,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     industry: "AI / Telecom Research",
     tier: "conglomerate",
     logo: "📶",
-    description: "KT그룹 AI 연구 조직. 통신망 AI 최적화·초거대 AI 믿음(Mideum) 개발·B2B AI 솔루션 선도.",
+    description: "KT그룹 AI 연구 조직. 통신망 AI 최적화·초거대 AI 믿음 개발·B2B AI 솔루션 선도.",
     salary: {
       entry: { base: 65000000, incentive: { target: 15, max: 30, avgAmount: 14000000 } },
       junior: { base: 80000000, incentive: { target: 15, max: 30, avgAmount: 18000000 } },
@@ -376,7 +376,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
       score: 8.5,
       keywords: ["AI", "통신", "KT", "B2B"],
       pros: ["통신 인프라 기반의 실사용 AI 연구 환경", "공공·금융·의료 B2B AI 프로젝트 다수", "KT그룹 계열사 협력으로 다양한 도메인 경험"],
-      cons: ["통신 공기업 특유의 관료적 의사결정 속도", "KT 경영 이슈 시 연구 예산 영향 받음", "순수 AI 연구보다 응용·사업화 중심 과제 많음"],
+      cons: ["통신 대기업 특유의 관료적 의사결정 속도", "KT 경영 이슈 시 연구 예산 영향 받음", "순수 AI 연구보다 응용·사업화 중심 과제 많음"],
     },
     lastUpdated: "2026-05-15",
   },

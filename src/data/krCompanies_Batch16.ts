@@ -317,7 +317,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     industry: "Mobility / Leasing",
     tier: "conglomerate",
     logo: "🚗",
-    description: "국내 1위 렌터카·카셰어링 기업. 롯데그룹 모빌리티 사업의 핵심으로 EV 전환 가속.",
+    description: "국내 1위 렌터카·카셰어링 기업. EV 전환 가속.",
     salary: {
       entry: { base: 48000000, incentive: { target: 12, max: 25, avgAmount: 7500000 } },
       junior: { base: 57000000, incentive: { target: 12, max: 25, avgAmount: 9000000 } },
@@ -337,7 +337,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     culture: {
       score: 7.3,
       keywords: ["렌터카", "모빌리티", "EV"],
-      pros: ["모빌리티·EV 전환 시장 선도 기회", "차량 이용 할인 등 실질적 복지", "롯데그룹 브랜드 신뢰도"],
+      pros: ["모빌리티·EV 전환 시장 선도 기회", "차량 이용 할인 등 실질적 복지", "브랜드 신뢰도"],
       cons: ["영업직 위주 조직 문화로 성과 압박", "차량 관리 현장 직군 업무 강도 높음", "렌터카 시장 경쟁 심화"],
     },
     lastUpdated: "2026-05-15",

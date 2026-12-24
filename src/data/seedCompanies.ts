@@ -722,7 +722,7 @@ export const seedCompanies: CompanyProfile[] = [
  { category: "health", title: "의료비 지원", description: "본인/가족 실비 지원, 종합검진 연 1회", value: 1000000 },
  { category: "financial", title: "성과급 PS", description: "전년 실적 연동, 호황기 기본급 870% 사례", value: 18000000 },
  { category: "family", title: "사택·기숙사", description: "오창·대전 근무자 사택 + 자녀 학자금", value: 12000000 },
- { category: "growth", title: "해외 법인 파견", description: "미국·헝가리·인도네시아 공장 파견 기회", value: 0 },
+ { category: "growth", title: "해외 법인 파견", description: "미국·폴란드·인도네시아 공장 파견 기회", value: 0 },
  ],
  culture: {
  score: 8.3,

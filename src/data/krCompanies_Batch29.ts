@@ -187,7 +187,7 @@ export const krCompanies_Batch29: CompanyProfile[] = [
     industry: "Semiconductor",
     tier: "conglomerate",
     logo: "🧩",
-    description: "반도체 패키징·테스트 및 첨단 패키지(FOPLP) 기술 보유 기업.",
+    description: "반도체 패키징·테스트 기술 보유 기업.",
     salary: {
       entry: { base: 39000000, incentive: { target: 11, max: 36, avgAmount: 4500000 } },
       junior: { base: 47000000, incentive: { target: 11, max: 36, avgAmount: 6000000 } },
@@ -198,7 +198,7 @@ export const krCompanies_Batch29: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 15, usageRate: 68 }, remoteWork: { policy: "office", description: "충북 음성 등 사업장 근무" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "패키징 수주 기반 성과급", value: 5000000 },
-      { category: "growth", title: "첨단 패키지 직무", description: "FOPLP 등 차세대 패키징 기술 경험" },
+      { category: "growth", title: "첨단 패키지 직무", description: "차세대 패키징 기술 경험" },
     ],
     culture: { score: 6.5, keywords: ["패키징", "기술", "제조"], pros: ["첨단 패키징 기술 투자", "후공정 성장 분야 경험"], cons: ["투자 부담에 따른 실적 변동", "지방 사업장 근무"] },
     lastUpdated: "2026-05-18",
@@ -334,7 +334,7 @@ export const krCompanies_Batch29: CompanyProfile[] = [
       { category: "financial", title: "SK그룹 성과급", description: "SK 계열 성과급 체계 적용", value: 12000000 },
       { category: "health", title: "복지포인트", description: "SK 계열 복지포인트·의료 지원", value: 3000000 },
     ],
-    culture: { score: 7.0, keywords: ["SK계열", "배터리", "분리막"], pros: ["SK그룹 계열 처우와 복지", "분리막 핵심 소재 기술"], cons: ["전기차 캐즘기 실적 부진", "증설 투자 부담"] },
+    culture: { score: 7.0, keywords: ["SK계열", "배터리", "분리막"], pros: ["SK그룹 계열 처우와 복지", "분리막 핵심 소재 기술"], cons: ["전기차 캐즘기 실적 부진", "흡수 합병 결의"] },
     lastUpdated: "2026-05-18",
   },
   {
