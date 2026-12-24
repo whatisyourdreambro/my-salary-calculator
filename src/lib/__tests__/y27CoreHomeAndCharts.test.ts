@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import SalaryTierCard from "@/components/SalaryTierCard";
 import HomeSeoSection from "@/components/home/HomeSeoSection";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 
@@ -30,6 +31,12 @@ describe("연봉 순위 카드", () => {
     expect(src).toContain('setSalary(val ? Number(val).toLocaleString("ko-KR") : "")');
     expect(src).toContain("disabled={isCalculating || !salaryVal}");
   });
+});
+
+it("티어 카드의 연봉은 소수점 없는 만원으로 적는다(시급·주급 표에서 온 /salary/26835600 같은 금액)", () => {
+  const card = (annualSalary: number) => renderToStaticMarkup(createElement(SalaryTierCard, { annualSalary }));
+  expect(card(26_835_600)).toContain(">2,684만원<");
+  expect(card(50_000_000)).toContain(">5,000만원<");
 });
 
 describe("차트 글자", () => {
