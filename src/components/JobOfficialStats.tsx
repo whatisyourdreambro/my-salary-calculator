@@ -1,5 +1,5 @@
 // src/components/JobOfficialStats.tsx
-// 직업 페이지 "정부 공식 통계" 섹션 — officialStats 있는 직업(52종)만 렌더.
+// 직업 페이지 "정부 공식 통계" 섹션 — officialStats 가 있는 직업만 렌더.
 // 워크넷(한국고용정보원) 재직자 조사 등 정부·공공기관 출처의 중위·사분위 연봉을
 // 본 DB 추정치와 병기해 권위 신호를 만든다. 데이터: jobsData.ts officialStats.
 import { ExternalLink, Landmark } from "lucide-react";
@@ -75,8 +75,8 @@ export default function JobOfficialStats({ jobName, dbOverallManwon, stats }: Pr
 
       <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
         {isStartingCompensation
-          ? `이 자료는 초임(1호봉) 연 보수이며 전체 경력자의 중위 연봉이 아닙니다. 본 페이지의 DB 평균(${fmt(dbOverallManwon)}만원)과는 대상과 수당 포함 범위가 다르므로 직접적인 높고 낮음 비교로 해석하지 마세요.`
-          : `정부 조사 기준 중위 연봉은 본 페이지의 DB 평균(${fmt(dbOverallManwon)}만원)${gapPct === 0 ? "과 같은 수준" : gapPct > 0 ? `보다 약 ${gapPct}% 높은 수준` : `보다 약 ${Math.abs(gapPct)}% 낮은 수준`}입니다. 조사 표본·시점·수당 포함 범위가 달라 차이가 날 수 있으니 두 수치를 함께 참고하세요.`}
+          ? `이 자료는 초임(1호봉) 연 보수이며 전체 경력자의 중위 연봉이 아닙니다. 본 페이지의 평균(${fmt(dbOverallManwon)}만원)과는 대상과 수당 포함 범위가 다르므로 직접적인 높고 낮음 비교로 해석하지 마세요.`
+          : `정부 조사 기준 중위 연봉은 본 페이지의 평균(${fmt(dbOverallManwon)}만원)${gapPct === 0 ? "과 같은 수준" : gapPct > 0 ? `보다 약 ${gapPct}% 높은 수준` : `보다 약 ${Math.abs(gapPct)}% 낮은 수준`}입니다. 조사 표본·시점·수당 포함 범위가 달라 차이가 날 수 있으니 두 수치를 함께 참고하세요.`}
         {stats.avgAnnualManwon ? ` 별도 조사의 평균 연봉은 ${fmt(stats.avgAnnualManwon)}만원입니다.` : ""}
       </p>
 

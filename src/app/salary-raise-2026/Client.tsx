@@ -18,8 +18,9 @@ export function calcAnnualNet(salary: number): number {
   return calculateSalary2026(salary, 200_000, 1, 0, INSURANCE_RATES_2026).netPay * 12;
 }
 
+// 11자리(999억)까지만 받는다 — 더 긴 숫자는 결과 상자를 넘치고 계산 정밀도도 잃는다
 function formatInput(raw: string): string {
-  const digits = raw.replace(/[^0-9]/g, "");
+  const digits = raw.replace(/[^0-9]/g, "").slice(0, 11);
   if (!digits) return "";
   return Number(digits).toLocaleString("ko-KR");
 }
@@ -46,12 +47,10 @@ export default function SalaryRaiseClient() {
 
     // 5년 누적 차이 (단순 동일 인상률 유지 가정)
     let cum5Net = 0;
-    let salG = current;
-    let salN = current;
+    let salary = current;
     for (let i = 0; i < 5; i++) {
-      salG = salG * (1 + raisePct / 100);
-      salN = salN * (1 + raisePct / 100);
-      cum5Net += calcAnnualNet(salG) - calcAnnualNet(current);
+      salary *= 1 + raisePct / 100;
+      cum5Net += calcAnnualNet(salary) - currentNet;
     }
 
     return {
@@ -95,7 +94,6 @@ export default function SalaryRaiseClient() {
                 border: "2px solid #0145F2",
               }}
               placeholder="50,000,000"
-              aria-label="현재 연봉"
             />
             <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-electric">
               원
@@ -159,9 +157,9 @@ export default function SalaryRaiseClient() {
               }%, #DDE4EC ${((raisePct - 1) / 49) * 100}%, #DDE4EC 100%)`,
               accentColor: "#0145F2",
             }}
-            aria-label="인상률"
+            aria-valuetext={`${raisePct}%`}
           />
-          <div className="flex flex-wrap gap-1.5 mt-2">
+          <div className="flex flex-wrap gap-1.5 mt-2" role="group" aria-label="인상률 빠른선택">
             {[3, 5, 10, 15, 20, 30].map((v) => {
               const active = raisePct === v;
               return (
@@ -209,6 +207,7 @@ export default function SalaryRaiseClient() {
           <TrendingUp size={12} aria-hidden /> 인상 후 세후 연봉
         </p>
         <p
+          aria-live="polite"
           className="text-5xl sm:text-6xl font-black mb-3 tracking-tight tabular-nums"
           style={{ letterSpacing: "-0.04em" }}
         >
@@ -278,8 +277,7 @@ export default function SalaryRaiseClient() {
         </p>
         <p className="text-xs text-muted-blue mt-1 leading-relaxed">
           이번 인상률 +{raisePct}%가 매년 동일하게 유지된다고 가정한 5년간
-          누적 세후 추가 수령액입니다. 이 차이는 자산 형성·주택 마련에 결정적인
-          영향을 줍니다.
+          누적 세후 추가 수령액입니다.
         </p>
       </div>
     </div>

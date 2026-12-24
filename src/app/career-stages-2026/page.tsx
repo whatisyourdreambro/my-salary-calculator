@@ -17,7 +17,7 @@ import PageFooterAds from "@/components/PageFooterAds";
 export const metadata: Metadata = buildPageMetadata({
  title: "직장인 커리어 단계별 평균 연봉·자산 (20대~50대)",
  description:
- "20대 신입부터 50대 임원까지 직장인 커리어 단계별 평균 연봉·평균 자산·필수 재테크 체크리스트를 한눈에. 본인 위치를 즉시 점검하고 다음 5년 로드맵을 세워보세요 (2026 최신 통계 기준).",
+ "20대 신입부터 50대 임원까지 직장인 커리어 단계별 평균 연봉·평균 자산·필수 재테크 체크리스트를 한눈에. 본인 위치를 즉시 점검하고 다음 5년 로드맵을 세워보세요 (평균 연봉은 2024년 통계 기준).",
  path: "/career-stages-2026",
  ogType: "article",
  publishedTime: "2026-02-15",
@@ -31,16 +31,20 @@ export const metadata: Metadata = buildPageMetadata({
  ],
 });
 
+// 2026-12-25 평균 연봉·순자산을 공식 통계로 교체. 종전 카드 값(40대 7,000만~1.2억 등)과 FAQ 값은 출처가 없고 통계보다 높았다.
+// - 연령대별 평균: 국가데이터처 '2024년 임금근로일자리 소득(보수) 결과'(2026-02-23 발표, 2024년 12월 세전 월평균)
+//   20대 271만·30대 397만·40대 469만·50대 445만·전체 375만원 → ×12. https://www.newsis.com/view/NISX20260223_0003523081
+// - 40·50대 가구 순자산: 2026년 가계금융복지조사(2026년 3월 말). https://www.segye.com/newsView/20261222501001
 const FAQ_ITEMS = [
  {
  question: "30대 평균 연봉은 얼마인가요?",
  answer:
- "2024년 국세청 기준 30대 직장인 평균 연봉은 약 4,500만~5,500만원. 직군에 따라 IT 6,500만+·일반 사무직 4,000만 등 편차 큼. 본인이 평균 이하면 협상 또는 이직 검토 시점.",
+ "국가데이터처 '2024년 임금근로일자리 소득' 결과에서 30대의 월평균 소득은 세전 397만원으로, 12개월로 환산하면 약 4,764만원입니다. 20대는 월 271만원(연 3,252만원), 40대는 469만원(연 5,628만원), 50대는 445만원(연 5,340만원)이고 전체 평균은 375만원입니다. 2024년 12월 기준이며, 이 페이지의 단계별 평균 연봉도 같은 자료의 연령대 전체 평균을 썼습니다. 회사 규모와 직군에 따라 차이가 큽니다.",
  },
  {
  question: "40대 평균 자산은 얼마인가요?",
  answer:
- "통계청 기준 40대 가구 평균 순자산은 약 4억~5억. 자가 1채 + 금융자산 + 퇴직연금 합계. 노후 자금 10억 목표 달성을 위해 40대는 자산 2배로 늘릴 골든타임.",
+ "2026년 가계금융복지조사(2026년 3월 말 기준)에서 가구주가 40대인 가구의 순자산은 평균 5억 2,020만원, 중앙값 2억 9,686만원입니다. 50대 가구는 평균 5억 8,848만원, 중앙값 3억 2,320만원입니다. 자산이 많은 일부 가구가 평균을 끌어올리므로 내 위치를 볼 때는 중앙값을 함께 보는 편이 정확합니다. 개인이 아니라 가구 기준이고, 부동산을 포함한 자산에서 빚을 뺀 금액입니다.",
  },
  {
  question: "단계별로 우선순위가 뭔가요?",
@@ -53,7 +57,7 @@ const STAGES = [
  {
  stage: "20대 사회초년생 (만 24~29세)",
  emoji: "🌱",
- avgSalary: "3,500~4,500만",
+ avgSalary: "3,252만",
  priorities: [
  "비상금 6개월치 (1,500만)",
  "청약통장 매월 10만",
@@ -66,12 +70,12 @@ const STAGES = [
  {
  stage: "30대 초 (만 30~34세)",
  emoji: "🚀",
- avgSalary: "4,500~6,000만",
+ avgSalary: "4,764만",
  priorities: [
  "종잣돈 1억 만들기",
  "ISA + 연금저축 풀 활용",
  "결혼·자녀 계획 시 자산 분산",
- "이직 골든타임 (30~35% 점프 가능)",
+ "이직 골든타임",
  "회사 RSU/스톡옵션 적극 협상",
  ],
  milestone: "5년차 시니어 점프 + 자산 1.5억",
@@ -79,7 +83,7 @@ const STAGES = [
  {
  stage: "30대 중후반 (만 35~39세)",
  emoji: "🏠",
- avgSalary: "5,500~8,000만",
+ avgSalary: "4,764만",
  priorities: [
  "자가 매수 검토 (대출 50% 이내)",
  "연봉 1억 도전",
@@ -92,7 +96,7 @@ const STAGES = [
  {
  stage: "40대 (만 40~49세)",
  emoji: "⚖️",
- avgSalary: "7,000만~1.2억",
+ avgSalary: "5,628만",
  priorities: [
  "자녀 교육 + 노후 자금 동시",
  "포트폴리오 분산 (주식 60 + 채권 30 + 현금 10)",
@@ -105,7 +109,7 @@ const STAGES = [
  {
  stage: "50대 (만 50~59세)",
  emoji: "🏔️",
- avgSalary: "8,000만~1.5억 (또는 정체)",
+ avgSalary: "5,340만",
  priorities: [
  "노후 자산 안정화 (주식 30 + 채권 50 + 현금 20)",
  "인출 전략 결정 (3% 룰)",
@@ -141,8 +145,7 @@ export default function CareerStages2026Page() {
  </h1>
  <PublishedMeta publishedDate="2026-02-15" updatedDate="2026-05-12" className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
- 20대 신입부터 50대 임원까지 — 본인 위치 점검과 다음 단계 준비.
- 평균 연봉·자산·필수 재테크 로드맵.
+ 20대부터 50대까지 2024년 통계로 본 평균 연봉과 재테크 로드맵.
  </p>
  </div>
 
@@ -154,7 +157,7 @@ export default function CareerStages2026Page() {
  className="p-6 bg-white rounded-2xl border border-canvas-200"
  >
  <div className="flex items-start gap-4 mb-4">
- <span className="text-3xl">{stage.emoji}</span>
+ <span className="text-3xl" aria-hidden>{stage.emoji}</span>
  <div className="flex-1">
  <h2 className="text-lg font-black text-navy mb-1">{stage.stage}</h2>
  <p className="text-sm text-faint-blue">

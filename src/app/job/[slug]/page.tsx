@@ -48,6 +48,13 @@ const CIVIL_NET_PAY_ANCHORS: Record<string, string> = {
   firefighter: "#fire",
 };
 
+// 2026-12-25 INDEXING-07 — 직업 → 같은 직업의 급여 가이드 한 줄. 마지막 광고(MultiplexAd) 뒤에만 렌더.
+const JOB_GUIDE_LINKS: Record<string, { href: string; label: string }> = {
+  nurse: { href: "/guides/nurse-salary", label: "간호사 신규·5년차·수간호사 월급 실수령액 표" },
+  cpa: { href: "/guides/cpa-salary-table-2026", label: "회계사 빅4·로컬·연차별 연봉 정리" },
+  banker: { href: "/guides/banker-starting-salary-2026", label: "5대 시중은행 신입 연봉 비교" },
+};
+
 interface Props {
   params: Promise<{ slug: string }>;
 }
@@ -114,7 +121,7 @@ function SalaryBar({ value, max }: { value: number; max: number }) {
   return (
     <div className="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2 mt-1">
       <div
-        className="ms-grow-x bg-blue-500 dark:bg-blue-400 h-2 rounded-full transition-all"
+        className="bg-blue-500 dark:bg-blue-400 h-2 rounded-full transition-all"
         style={{ width: `${pct}%` }}
       />
     </div>
@@ -146,6 +153,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
   // R2 W2 (2026-08-31) — 봉급표 버티컬 역링크 (봉급표→job 일방통행 해소).
   // 공무원보수규정 별표 원문 봉급표 페이지가 실재하는 직업만 매핑.
   const payTableLink = JOB_PAY_TABLE_LINKS[job.id];
+  const guideLink = JOB_GUIDE_LINKS[job.id];
 
   // ItemList 스키마 — 같은 카테고리 직무 목록으로 SERP 캐러셀 리치결과 노출 기회 확보.
   const rankSchema =
@@ -200,12 +208,12 @@ export default async function JobPage({ params: pendingParams }: Props) {
 
         <div className="max-w-4xl mx-auto px-4 py-8">
           {/* 브레드크럼 */}
-          <nav className="text-sm text-gray-500 dark:text-gray-400 mb-4 flex items-center gap-1">
+          <nav aria-label="현재 위치" className="text-sm text-gray-500 dark:text-gray-400 mb-4 flex items-center gap-1">
             <Link href="/" className="hover:text-blue-600">홈</Link>
-            <span>/</span>
+            <span aria-hidden>/</span>
             <Link href="/job" className="hover:text-blue-600">직업별 연봉</Link>
-            <span>/</span>
-            <span className="text-gray-800 dark:text-gray-200">{job.name}</span>
+            <span aria-hidden>/</span>
+            <span aria-current="page" className="text-gray-800 dark:text-gray-200">{job.name}</span>
           </nav>
 
           {/* 헤더 카드 */}
@@ -266,13 +274,13 @@ export default async function JobPage({ params: pendingParams }: Props) {
               ))}
             </div>
             <p className="mt-4 text-xs text-muted-foreground">
-              * 2026년 기준 국내 평균 데이터. 기업 규모·지역·성과급에 따라 차이가 있습니다.
+              * 2026년 기준 자체 참고값.
             </p>
           </section>
 
           <CalcResultAd />
 
-          {/* 정부 공식 통계 (officialStats 보유 52종만 렌더) */}
+          {/* 정부 공식 통계 (officialStats 가 있는 직업만 렌더) */}
           {job.officialStats && (
             <JobOfficialStats
               jobName={job.name}
@@ -286,7 +294,6 @@ export default async function JobPage({ params: pendingParams }: Props) {
             <h2 className="text-lg font-bold mb-2">세후 실수령액 바로 계산</h2>
             <p className="text-blue-100 text-sm mb-4">
               {job.name} 평균 연봉 {job.salary.overall.toLocaleString()}만원 기준 월 실수령액은 얼마일까요?
-              4대보험·소득세 공제 후 정확한 금액을 확인하세요.
             </p>
             <div className="flex flex-wrap gap-2">
               {[job.salary.entry.avg, job.salary.junior.avg, job.salary.senior.avg].map((amt) => (
@@ -310,7 +317,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
               <ul className="space-y-2">
                 {job.requirements.map((req, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-gray-700 dark:text-gray-300">
-                    <span className="mt-0.5 text-link flex-shrink-0">✓</span>
+                    <span className="mt-0.5 text-link flex-shrink-0" aria-hidden>✓</span>
                     <span>{req}</span>
                   </li>
                 ))}
@@ -377,7 +384,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
                     className="flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-700/50 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-xl transition-colors group"
                   >
                     <span className="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover:text-blue-700 dark:group-hover:text-blue-300 flex items-center gap-2">
-                      <span>{c.logo}</span>
+                      <span aria-hidden>{c.logo}</span>
                       <span>{c.name.ko}</span>
                     </span>
                     <span className="text-sm text-blue-600 dark:text-blue-400 font-semibold">
@@ -468,6 +475,16 @@ export default async function JobPage({ params: pendingParams }: Props) {
                 공무원 월급 실수령액 계산기
               </Link>
               에서 공무원연금 기여금·건강보험료·소득세를 뺀 금액으로 확인할 수 있습니다.
+            </p>
+          )}
+
+          {/* INDEXING-07: 같은 직업의 급여 가이드 한 줄 — 마지막 광고(MultiplexAd) 아래 */}
+          {guideLink && (
+            <p data-msy-module="job-guide" className="mt-8 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              함께 볼 가이드:{" "}
+              <Link href={guideLink.href} className="font-bold text-blue-600 dark:text-blue-400 hover:underline">
+                {guideLink.label}
+              </Link>
             </p>
           )}
         </div>
