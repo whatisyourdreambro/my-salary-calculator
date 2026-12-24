@@ -168,7 +168,7 @@ export default function MinimumWage2027Page() {
           <PublishedMeta publishedDate="2026-07-16" updatedDate="2026-11-01" className="mb-2" />
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             2027년 최저임금이 시급 10,700원으로 확정됐습니다. 2026년 10,320원 대비
-            380원(3.7%) 인상, 주휴수당 포함 월 세전 2,236,300원 세후 약 198만원입니다.
+            380원(3.7%) 인상, 주휴수당 포함 월 세전 2,236,300원, 세후 약 198만원입니다.
           </p>
           <p className="mt-6 inline-block text-xs text-canvas-700 px-4 py-2 bg-canvas-100 rounded-xl border border-canvas-200">
             📚 공식 출처:{" "}
@@ -214,7 +214,7 @@ export default function MinimumWage2027Page() {
             2.5% → 2025년 1.7% → 2026년 2.9% → 2027년 3.7%입니다.
           </p>
 
-          <h2 className="text-lg font-black text-navy mt-8 mb-3">확정 고시와 최저임금</h2>
+          <h2 className="text-lg font-black text-navy mt-8 mb-3">확정 고시와 적용 시점</h2>
           <p className="text-sm leading-7 text-muted-blue">
             의결안은 이의제기 절차(민주노총·소상공인연합회 이의 불수용)를 거쳐{" "}
             <strong>2026년 8월 5일 고용노동부가 확정 고시했으며</strong>, 2027년 1월 1일부터
@@ -333,7 +333,7 @@ export default function MinimumWage2027Page() {
           >
             <FileText className="w-8 h-8 text-electric mb-3" />
             <h3 className="text-lg font-black mb-2">최저임금 2026</h3>
-            <p className="text-sm text-muted-blue">12월 31일까지 적용</p>
+            <p className="text-sm text-muted-blue">2026년 말까지 적용</p>
           </Link>
           <Link
             href="/social-insurance-rates-2027"
