@@ -48,7 +48,7 @@ node --test scripts/__tests__/*.test.mjs; echo "exit=$?"
 npm run qa:build; echo "exit=$?"                        # 이어서 광고 위치 스윕(7단계)
 
 # 6단계 — 나머지 표면 찾기
-git grep -nE "예산안 3\.9%|봉급표 예상|2027 미리보기|봉급표 전망" -- src/config src/lib src/app/calc/civil-servant-net-pay src/app/table
+git grep -nE "예산안 3\.9%|봉급표 예상|2027 미리보기|봉급표 전망|봉급 전망" -- src/config src/lib src/app/calc/civil-servant-net-pay src/app/table
 ```
 
 ---
@@ -148,6 +148,7 @@ export const PAY_FULL_2027 = {
 - `/calc/civil-servant-net-pay`: 2027 미리보기(제목·설명·FAQ·안내 상자)와 `src/lib/civilServantNetPay.ts` `previewCivilNetPay2027`. 확정 봉급표와 공포된 수당규정으로 계산을 바꾼 뒤에만 '확정'이라고 씁니다. 광고 위 글이 바뀌므로 7단계 스윕에 넣습니다.
 - 시즌 메뉴 `src/config/seasonLinks.ts` 의 '2027 공무원 봉급표 — …' 문구와 `src/app/table/2026/SeasonalLinks.tsx`
 - `src/lib/trendBriefs/impacts.ts` 의 공무원 봉급 예상표
+- `src/lib/topicNextSteps.ts` 의 '2027 공무원 봉급 전망' 카드(`/hub/career`·`/public-institutions` 등 하단) 제목과 설명
 
 검색 색인과 관련 카드의 2027 봉급표 설명은 공포 전후 모두 맞는 말이라 고치지 않습니다. RSS 표 피드(`rssTablesFeed.ts`)는 만들어지지 않았으므로 맞출 것이 없습니다.
 

@@ -314,6 +314,20 @@ describe("일반직 2027 — 표·선택기·수당 예시도 확정 금액", ()
   });
 });
 
+describe("연봉제 대상 안내 — 확정 전후 모두", () => {
+  // 공무원보수규정 별표 31: 5급(상당) 이상, 경정·소방령 이상은 성과급적 연봉제 — 봉급표 금액이 실제 월급처럼 읽히지 않게 한다
+  it.each([
+    { name: "/police-pay-2027", key: "police27" as const, phrase: "경정 이상은 성과급적 연봉제 대상" },
+    { name: "/firefighter-pay-2027", key: "fire27" as const, phrase: "소방령 이상은 성과급적 연봉제 대상" },
+    { name: "/civil-servant-pay-2027", key: "civil27" as const, phrase: "5급 이상은 대부분 성과급적 연봉제 대상" },
+  ])("$name", ({ key, phrase }) => {
+    expect(text(render(FORECAST[key]).body)).toContain(phrase);
+    const { body } = render(CONFIRMED[key]);
+    // 확정 뒤에는 상위 계급까지 실은 맨 끝 전체표에도 같은 안내가 있다
+    expect(text(body.slice(body.lastIndexOf("data-test-ad=")))).toContain(phrase);
+  });
+});
+
 describe("2026 봉급표 4쪽 — 2027 링크 문구", () => {
   it.each([
     { name: "/teacher-pay-2026", key: "teacher26" as const, id: "teacher-full-table", label: "2027 교사 봉급표" },

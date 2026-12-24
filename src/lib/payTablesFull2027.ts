@@ -142,6 +142,7 @@ export function validatePayFull2027(data: PayFull2027): string[] {
   if (!(data.commonRate > 0 && data.commonRate < 0.2)) problems.push(`commonRate ${data.commonRate} 가 0~20% 밖`);
   if (data.basis.trim().length === 0 || [...data.basis].length > 40) problems.push("basis 는 1~40자");
   else if (!data.basis.includes("공포")) problems.push("basis 에 공포 근거가 없음 — 공포 전 숫자는 넣지 않는다");
+  else if (/예정|공포 전|미공포/.test(data.basis)) problems.push("basis 가 공포 예정·공포 전을 말함 — 공포된 뒤에만 넣는다");
   if (!/^https:\/\/www\.(mpm|law)\.go\.kr\//.test(data.sourceUrl)) problems.push("sourceUrl 은 인사혁신처·법제처 원문");
   const checkedAt = Date.parse(data.checked);
   if (
@@ -150,6 +151,9 @@ export function validatePayFull2027(data: PayFull2027): string[] {
     new Date(checkedAt).toISOString().slice(0, 10) !== data.checked
   ) {
     problems.push(`checked ${data.checked} 는 YYYY-MM-DD 날짜여야 함`);
+  } else if (data.checked < PAY_2027_PAGES_PUBLISHED) {
+    // 새 3쪽의 수정일이 발행일보다 앞서게 된다
+    problems.push(`checked ${data.checked} 가 첫 공개일 ${PAY_2027_PAGES_PUBLISHED} 보다 빠름`);
   }
   checkGrid("교원", teacherGrid(TEACHER_PAY_FULL_2026), teacherGrid(data.teacher), problems);
   checkGrid("경찰·소방", POLICE_FIRE_PAY_FULL_2026, data.policeFire, problems);

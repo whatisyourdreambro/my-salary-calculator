@@ -94,6 +94,16 @@ describe("validatePayFull2027 — 입력 실수 잡기", () => {
     expect(validatePayFull2027(d)).toEqual(["basis 에 공포 근거가 없음 — 공포 전 숫자는 넣지 않는다"]);
   });
 
+  it("공포 예정 문구나 첫 공개일보다 빠른 확인일도 실패", () => {
+    const d = clone(buildPayFull2027Fixture());
+    d.basis = "대통령령 제00000호, 2027년 1월 5일 공포 예정";
+    d.checked = "2026-12-31";
+    const problems = validatePayFull2027(d);
+    expect(problems).toHaveLength(2);
+    expect(problems.join("\n")).toContain("공포된 뒤에만 넣는다");
+    expect(problems.join("\n")).toContain("첫 공개일");
+  });
+
   it("예상치(2026년 × 1.039, 천원 반올림)를 확정표 자리에 넣으면 실패", () => {
     const d = clone(buildPayFull2027Fixture());
     const up = (rows: ReadonlyArray<ReadonlyArray<number | null>>) =>
