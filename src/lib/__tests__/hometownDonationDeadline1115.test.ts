@@ -1,6 +1,6 @@
 // /donation-tax-credit-2026 — 날짜 박힌 FAQ 에 고향사랑기부 12/31 문항 (2026-11-15 SEASONB, app-pages ideas[7]).
 // DONATION_DATED_FAQS 는 이 쪽 마지막 광고(MultiplexAd) 아래 맨 끝 블록이라 새 문항이 허용된다(yearEndDatedFaqs.test.ts 가 위치 고정).
-// 카드 쪽 2027 변경 문항은 세법 표결 뒤(RL-21) 몫이라 CARD_DATED_FAQS 는 그대로 2문항이다.
+// 카드 쪽은 2문항 그대로이고, 2027년 변경 내용은 첫 문항 답에 넣었다(2026-12-25, 법률 제22152호).
 // 근거(국가법령정보센터 현행 조문, 2026-11-15 확인): 조세특례제한법 제58조 제1항 '지출한 해당 과세연도의 종합소득산출세액에서 공제',
 // 고향사랑 기부금에 관한 법률 [시행 2025. 1. 1.] 제4조 제1항(해당 지자체 주민이 아닌 사람에게서만 모금·접수)·제8조 제3항(연간 2천만원).
 import { readFileSync } from "node:fs";
@@ -44,9 +44,9 @@ describe("고향사랑기부 12/31 문항 (SEASONB ideas[7])", () => {
     expect(a).not.toMatch(/NaN|undefined/);
   });
 
-  it("기부금 쪽 블록만 확인일 2026-11-15·근거 '현행 조문으로', 다른 세 쪽 기본값은 2026-11-01 그대로", () => {
-    expect(DONATION_DATED_FAQ_CHECKED_ON).toBe("2026-11-15");
-    expect(YEAR_END_DATED_FAQ_CHECKED_ON).toBe("2026-11-01");
+  it("기부금 쪽 블록은 근거 문구가 '현행 조문으로'이고, 확인일은 네 쪽 모두 2026-12-25", () => {
+    expect(DONATION_DATED_FAQ_CHECKED_ON).toBe("2026-12-25");
+    expect(YEAR_END_DATED_FAQ_CHECKED_ON).toBe("2026-12-25");
     const html = renderToStaticMarkup(
       createElement(YearEndDatedFaq, {
         items: DONATION_DATED_FAQS,
@@ -56,8 +56,8 @@ describe("고향사랑기부 12/31 문항 (SEASONB ideas[7])", () => {
         basis: DONATION_DATED_FAQ_BASIS,
       }),
     );
-    expect(html).toContain('dateTime="2026-11-15"');
-    expect(html).toContain("2026년 11월 15일</time> 국가법령정보센터 현행 조문으로 확인한 내용입니다.");
+    expect(html).toContain('dateTime="2026-12-25"');
+    expect(html).toContain("2026년 12월 25일</time> 국가법령정보센터 현행 조문으로 확인한 내용입니다.");
     for (const f of DONATION_DATED_FAQS) expect(html).toContain(f.question);
 
     const page = readFileSync(resolve(process.cwd(), "src/app/donation-tax-credit-2026/page.tsx"), "utf8");

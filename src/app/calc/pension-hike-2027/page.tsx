@@ -106,9 +106,9 @@ export default function PensionHike2027Page() {
               <li>기준소득월액 659만원(현재 상한): 월 +16,475원 — 2027년 7월 이후 기준 미반영</li>
             </ul>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              2026년 기준 공제를 반영한 세후 월급은{" "}
-              <Link href="/table/2026/annual" className="text-electric font-bold hover:underline">
-                2026 연봉 실수령액 표
+              2027년 기준 공제를 반영한 세후 월급은{" "}
+              <Link href="/table/2027/annual" className="text-electric font-bold hover:underline">
+                2027 연봉 실수령액 표
               </Link>
               에서, 은퇴 후 받을 금액은{" "}
               <Link href="/national-pension-estimate-2026" className="text-electric font-bold hover:underline">

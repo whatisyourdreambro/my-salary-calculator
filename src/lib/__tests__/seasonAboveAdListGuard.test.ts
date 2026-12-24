@@ -29,8 +29,8 @@ describe("연말정산 허브 맨 끝 질문형 FAQ (SE-04)", () => {
   const src = readFileSync(resolve(process.cwd(), "src/app/year-end-tax-2027/page.tsx"), "utf8");
   const AD_TAG = /<(HomeTopAd|InArticleAd|CalcResultAd|GuideMidAd|MultiplexAd|Display2Ad|CoupangBanner|OfferSlot)\b/g;
 
-  it("3문항(빈 배열 금지)이고 모든 광고 태그·시즌 도구 더 보기보다 아래다", () => {
-    expect(YEAR_END_HUB_DATED_FAQS.length).toBe(3);
+  it("6문항(빈 배열 금지)이고 모든 광고 태그·시즌 도구 더 보기보다 아래다", () => {
+    expect(YEAR_END_HUB_DATED_FAQS.length).toBe(6);
     const at = src.indexOf("<YearEndDatedFaq");
     expect(at).toBeGreaterThan(-1);
     const ads = [...src.matchAll(AD_TAG)].map((m) => m.index ?? Infinity);
@@ -56,15 +56,15 @@ describe("연말정산 허브 맨 끝 질문형 FAQ (SE-04)", () => {
         basis: YEAR_END_HUB_DATED_FAQ_BASIS,
       }),
     );
-    expect(html).toContain('dateTime="2026-11-01"');
-    expect(html).toContain("2026년 11월 1일</time> 국가법령정보센터 현행 조문과 국세청 발표로 확인한 내용입니다.");
+    expect(html).toContain('dateTime="2026-12-25"');
+    expect(html).toContain("2026년 12월 25일</time> 국가법령정보센터 조문과 국세청 발표로 확인한 내용입니다.");
     for (const f of YEAR_END_HUB_DATED_FAQS) {
       expect(html).toContain(f.question);
       expect(html).toContain(f.answer);
     }
   });
 
-  it("사실 — 제137조 제1항(2월분 급여)·제4항(10만원 초과, 2~4월분 분납)·최근 3년 간소화 개통일, 2027년 날짜 추정 없음", () => {
+  it("사실 — 제137조 제1항(2월분 급여)·제4항(10만원 초과, 2~4월분 분납)·간소화 개통일은 국세청 2026-12-16 발표(2027년 1월 15일)", () => {
     const [when, split, open] = YEAR_END_HUB_DATED_FAQS.map((f) => f.answer);
     expect(when).toContain("2027년 2월분 급여를 지급할 때");
     expect(when).toContain("소득세법 제137조 제1항");
@@ -72,6 +72,6 @@ describe("연말정산 허브 맨 끝 질문형 FAQ (SE-04)", () => {
     expect(split).toContain("10만원을 넘으면");
     expect(split).toContain("2월분부터 4월분 급여를 지급할 때까지 나누어 원천징수할 수 있습니다(소득세법 제137조 제4항)");
     expect(open).toContain("2024년 1월 15일, 2025년 1월 15일, 2026년 1월 15일");
-    expect(open).not.toMatch(/2027년 1월 \d+일/);
+    expect(open).toContain("2027년은 1월 15일(금)에 열립니다(국세청 2026년 12월 16일 안내)");
   });
 });

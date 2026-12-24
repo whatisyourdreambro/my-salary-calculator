@@ -10,7 +10,7 @@
 // 저소득 구간의 절세액은 표준세액공제 방식 기준 차이다 (청약 공제는 조특법 제87조라 두 방식 모두에 남는다).
 // 총급여 3,000만원은 89,100원 → 99,756원, 2,000만원 35,640원·3,500만~7,000만원 198,000원은 그대로.
 //
-// 공제 요건 (조세특례제한법 제87조 제2항, 시행 2026.9.18 판): 총급여 7천만원 이하, 해당 과세기간 중 주택을 소유하지
+// 공제 요건 (조세특례제한법 제87조 제2항 — 2026-12-22 개정 뒤에도 같은 값, 2026-12-25 확인): 총급여 7천만원 이하, 해당 과세기간 중 주택을 소유하지
 // 않은 세대의 세대주 또는 세대주의 배우자, 2028.12.31 까지 납입분, 연 300만원 한도 x 40%.
 
 import {
@@ -18,11 +18,7 @@ import {
   deriveAnnualSocialInsurance2026,
   type TaxInputs,
 } from "@/lib/yearEndTaxCalculator";
-import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
-
-export const HOUSING_SUBSCRIPTION_ANNUAL_CAP = 3_000_000;
-export const HOUSING_SUBSCRIPTION_RATE = 0.4;
-export const HOUSING_SUBSCRIPTION_SALARY_CAP = 70_000_000;
+import { HOUSING_SUBSCRIPTION_DEDUCTION_2026, INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 
 export interface HousingSubscriptionResult {
   /** 연 납입액 */
@@ -67,9 +63,9 @@ export function calcHousingSubscriptionSaving(monthly: number, salary: number): 
   const m = Number.isFinite(monthly) ? Math.max(0, monthly) : 0;
   const s = Number.isFinite(salary) ? Math.max(0, salary) : 0;
   const yearlyContribution = m * 12;
-  const annualPayment = Math.min(yearlyContribution, HOUSING_SUBSCRIPTION_ANNUAL_CAP);
-  const eligibleForDeduction = s <= HOUSING_SUBSCRIPTION_SALARY_CAP;
-  const deduction = eligibleForDeduction ? annualPayment * HOUSING_SUBSCRIPTION_RATE : 0;
+  const annualPayment = Math.min(yearlyContribution, HOUSING_SUBSCRIPTION_DEDUCTION_2026.LIMIT);
+  const eligibleForDeduction = s <= HOUSING_SUBSCRIPTION_DEDUCTION_2026.SALARY_CAP;
+  const deduction = eligibleForDeduction ? annualPayment * HOUSING_SUBSCRIPTION_DEDUCTION_2026.RATE : 0;
 
   let taxSaving = 0;
   if (eligibleForDeduction && s > 0 && annualPayment > 0) {
@@ -85,6 +81,6 @@ export function calcHousingSubscriptionSaving(monthly: number, salary: number): 
     deduction,
     taxSaving,
     eligibleForDeduction,
-    maxedOut: m >= 250_000,
+    maxedOut: yearlyContribution >= HOUSING_SUBSCRIPTION_DEDUCTION_2026.LIMIT,
   };
 }

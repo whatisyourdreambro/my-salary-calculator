@@ -103,17 +103,18 @@ export default function BasicPensionCalculator() {
       </h2>
       <p className="text-xs text-faint-blue mb-6">
         보건복지부 2026년 공표 수치(기준연금액 349,700원·선정기준액 단독 247만원/부부
-        395만 2천원) 기준 간이 계산입니다. 실제 수급 여부와 금액은 국민연금공단
+        395만 2천원) 기준 간이 계산입니다. 실제 수급 여부와 금액은 지자체
         심사로 확정됩니다.
       </p>
 
       <div className="space-y-5">
         {/* 가구 유형 */}
         <div>
-          <label className="block text-sm font-bold text-navy mb-2">가구 유형</label>
-          <div className="grid grid-cols-2 gap-3">
+          <span id="ms-basic-pension-2026-household" className="block text-sm font-bold text-navy mb-2">가구 유형</span>
+          <div className="grid grid-cols-2 gap-3" role="group" aria-labelledby="ms-basic-pension-2026-household">
             <button
               type="button"
+              aria-pressed={household === "single"}
               onClick={() => setHousehold("single")}
               className={`flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold border transition-all ${
                 household === "single"
@@ -126,6 +127,7 @@ export default function BasicPensionCalculator() {
             </button>
             <button
               type="button"
+              aria-pressed={household === "couple"}
               onClick={() => setHousehold("couple")}
               className={`flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold border transition-all ${
                 household === "couple"
@@ -148,6 +150,7 @@ export default function BasicPensionCalculator() {
             <NumberInput id="ms-basic-pension-2026-field-0"
               type="text"
               inputMode="numeric"
+              maxLength={12}
               value={parseNumber(incomeStr).toLocaleString("ko-KR")}
               onChange={(e) => setIncomeStr(String(parseNumber(e.target.value)))}
               className="w-full border border-canvas-200 rounded-xl px-4 py-3 pr-10 text-right text-lg font-black text-navy bg-canvas focus:outline-none focus:ring-2 focus:ring-electric/30"
@@ -185,6 +188,7 @@ export default function BasicPensionCalculator() {
             <NumberInput id="ms-basic-pension-2026-field-1"
               type="text"
               inputMode="numeric"
+              maxLength={12}
               value={parseNumber(npStr).toLocaleString("ko-KR")}
               onChange={(e) => setNpStr(String(parseNumber(e.target.value)))}
               className="w-full border border-canvas-200 rounded-xl px-4 py-3 pr-10 text-right text-lg font-black text-navy bg-canvas focus:outline-none focus:ring-2 focus:ring-electric/30"
@@ -218,7 +222,7 @@ export default function BasicPensionCalculator() {
       </div>
 
       {/* 결과 */}
-      <div className="mt-6">
+      <div className="mt-6" aria-live="polite">
         {!result.eligible ? (
           <div className="p-5 bg-canvas rounded-2xl border border-canvas-200">
             <p className="flex items-start gap-2 text-sm font-bold text-navy">
@@ -307,7 +311,7 @@ export default function BasicPensionCalculator() {
               <Info className="w-4 h-4 shrink-0" />
               본 결과는 공표 수치 기반 간이 계산입니다. 소득인정액 산정(근로소득
               공제·재산 환산)과 국민연금 연계 감액은 간소화돼 있으며, 실제 수급
-              여부와 금액은 국민연금공단 심사로 확정됩니다.
+              여부와 금액은 지자체 심사로 확정됩니다.
             </p>
           </div>
         )}

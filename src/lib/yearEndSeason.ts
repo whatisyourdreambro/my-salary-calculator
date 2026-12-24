@@ -28,9 +28,6 @@ export const YEAR_END_ATTRIBUTION_LABEL = `${YEAR_END_SEASON.attributionYear}년
 /** "2027년 1~2월 신고" */
 export const YEAR_END_FILING_LABEL = `${YEAR_END_SEASON.filingYear}년 1~2월 신고`;
 
-/** "2027 (2026년 귀속)" — 플랜 M07 의 YEAR_END_SEASON_LABEL */
-export const YEAR_END_SEASON_LABEL = `${YEAR_END_SEASON.filingYear} (${YEAR_END_ATTRIBUTION_LABEL})`;
-
 // ── 제목 라벨 (SEASON-06, 운영자 승인 2026-09-26 10번 — 약 12쪽 제목을 '2027 연말정산(2026년 귀속)' 형식으로 1회 교체)
 // 검색어는 신고연도로 부른다('2027 연말정산' = 2027년 1~2월에 하는 2026년 소득분 정산). 제목은 검색어를 앞에,
 // 가능하면 40자 이내로. 주소(경로)는 그대로. 허브 /year-end-tax-2027(이미 두 연도 병기)과 미리보기 <title> 은

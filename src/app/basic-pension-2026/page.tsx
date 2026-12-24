@@ -62,22 +62,22 @@ const FAQ_ITEMS = [
   {
     question: "2026년 기초연금은 한 달에 얼마인가요?",
     answer:
-      "2026년 기준연금액은 월 349,700원입니다(전년 대비 2.1% 인상, 보건복지부 공표). 단독 가구는 최대 349,700원, 부부가 모두 받으면 각자 20% 감액되어 1인당 279,760원, 부부 합산 최대 559,520원입니다. 소득 수준에 따라 소득역전방지 감액이 추가로 적용될 수 있습니다.",
+      "2026년 기준연금액은 월 349,700원입니다(전년 대비 2.1% 인상, 보건복지부 공표). 단독 가구는 최대 349,700원, 부부가 모두 받으면 각자 20% 감액되어 1인당 279,760원, 부부 합산 최대 559,520원입니다. 소득 수준에 따라 소득역전방지 감액이 추가로 적용될 수 있습니다. 이 금액은 2026년 1월분부터 12월분까지의 기준이며, 기준연금액은 해마다 보건복지부가 새로 고시합니다.",
   },
   {
     question: "기초연금 선정기준액은 얼마인가요?",
     answer:
-      "2026년 선정기준액은 소득인정액 기준 단독 가구 월 247만원, 부부 가구 월 395만 2천원입니다(보건복지부 공표). 소득인정액이 이 금액 이하인 만 65세 이상이면 수급 대상입니다. 소득인정액은 월 소득평가액과 재산의 월 소득환산액을 합산해 산정하며, 근로소득 공제 등이 적용되어 실제 월급·재산보다 낮게 계산되는 경우가 많습니다.",
+      "2026년 선정기준액은 소득인정액 기준 단독 가구 월 247만원, 부부 가구 월 395만 2천원입니다(보건복지부 공표). 소득인정액이 이 금액 이하인 만 65세 이상이면 수급 대상입니다. 소득인정액은 월 소득평가액과 재산의 월 소득환산액을 합산해 산정하며, 근로소득 공제 등이 적용되어 실제 월급·재산보다 낮게 계산되는 경우가 많습니다. 다만 공무원연금·사학연금·군인연금·별정우체국연금 수급권자와 그 배우자는 원칙적으로 대상에서 제외됩니다.",
   },
   {
     question: "국민연금을 받고 있으면 기초연금을 못 받나요?",
     answer:
-      "받을 수 있습니다. 국민연금 월 수령액이 524,550원(기준연금액의 150%) 이하면 국민연금 연계 감액 없이 전액 기준으로 산정됩니다. 524,550원을 초과하면 연계 산식에 따라 기초연금이 감액될 수 있는데, 감액 후 금액의 상한은 기준연금액(349,700원)입니다. 정확한 연계 감액액은 개인별 국민연금 가입 이력에 따라 달라 국민연금공단 산정으로 확정됩니다.",
+      "받을 수 있습니다. 국민연금 월 수령액이 524,550원(기준연금액의 150%) 이하면 국민연금 연계 감액 없이 전액 기준으로 산정됩니다. 524,550원을 초과하면 연계 산식에 따라 기초연금이 감액될 수 있는데, 감액 후 금액의 상한은 기준연금액(349,700원)입니다. 정확한 연계 감액액은 개인별 국민연금 가입 이력에 따라 다릅니다. 국민연금에서 유족연금이나 장애연금을 받는 분은 이 연계 감액을 적용받지 않습니다.",
   },
   {
     question: "부부가 둘 다 받으면 왜 깎이나요?",
     answer:
-      "부부가 모두 기초연금을 받는 경우 각자의 기초연금액에서 20%씩 감액하는 부부 감액 제도가 적용됩니다. 2026년 기준 1인당 349,700원에서 279,760원으로 줄어 부부 합산 최대 559,520원을 받습니다. 생활비가 1인 가구의 2배까지 들지 않는다는 가구 규모의 경제를 반영한 제도입니다.",
+      "부부가 모두 기초연금을 받는 경우 각자의 기초연금액에서 20%씩 감액하는 부부 감액 제도가 적용됩니다. 2026년 기준 1인당 349,700원에서 279,760원으로 줄어 부부 합산 최대 559,520원을 받습니다. 생활비가 1인 가구의 2배까지 들지 않는다는 점을 반영한 제도입니다. 부부 중 한 분만 기초연금을 받으면 부부 감액은 없습니다.",
   },
   {
     question: "소득역전방지 감액이 무엇인가요?",
@@ -92,12 +92,35 @@ const FAQ_ITEMS = [
   {
     question: "기초연금은 어디서 신청하나요?",
     answer:
-      "만 65세 이상 생일이 속한 달의 1개월 전부터 신청할 수 있습니다. 전국 국민연금공단 지사, 주소지 읍·면·동 주민센터에서 신청 가능하며, 거동이 불편하면 국민연금공단(1355)에 '찾아뵙는 서비스'를 요청할 수 있습니다. 신청 후 소득·재산 조사를 거쳐 수급 여부와 금액이 결정됩니다.",
+      "만 65세 생일이 속한 달의 한 달 전부터 신청할 수 있습니다. 전국 읍·면·동 주민센터와 국민연금공단 지사에서 신청하거나 복지로(bokjiro.go.kr)에서 온라인으로 신청할 수 있고, 거동이 불편하면 국민연금공단(1355)에 '찾아뵙는 서비스'를 요청할 수 있습니다. 시·군·구가 소득·재산을 조사해 수급 여부와 금액을 결정합니다.",
   },
   {
     question: "이 계산기의 결과만 믿고 신청해도 되나요?",
     answer:
-      "이 계산기는 보건복지부 공표 수치(기준연금액 349,700원, 선정기준액 단독 247만원·부부 395만 2천원, 감액 규칙)를 기반으로 한 간이 계산입니다. 소득인정액 산정의 각종 공제와 국민연금 연계 감액 산식은 간소화돼 있어 실제 금액과 다를 수 있습니다. 실제 수급 여부와 금액은 국민연금공단의 소득·재산 조사와 심사로 확정되므로, 결과와 무관하게 대상이 될 것 같다면 일단 신청해 보는 것이 좋습니다.",
+      "이 계산기는 보건복지부 공표 수치(기준연금액 349,700원, 선정기준액 단독 247만원·부부 395만 2천원, 감액 규칙)를 기반으로 한 간이 계산입니다. 소득인정액 산정의 각종 공제와 국민연금 연계 감액 산식은 간소화돼 있어 실제 금액과 다를 수 있습니다. 실제 수급 여부와 금액은 지자체의 소득·재산 조사와 심사로 확정되므로, 결과와 무관하게 대상이 될 것 같다면 일단 신청해 보는 것이 좋습니다.",
+  },
+];
+
+const APPLY_CHECKS = [
+  {
+    title: "언제부터 받나",
+    desc: "만 65세 생일이 속한 달의 한 달 전부터 신청할 수 있습니다. 이때 미리 신청하면 생일이 속한 달분부터, 그 뒤에 신청하면 신청한 달분부터 나옵니다. 지급일은 매월 25일이고, 토요일이나 공휴일이면 전날입니다.",
+  },
+  {
+    title: "부부 중 한 분만 신청할 때",
+    desc: "한 분만 신청해도 부부 가구 선정기준액으로 심사합니다. 이 페이지 계산기의 ‘부부 가구’는 두 분 모두 받는 경우이며, 한 분만 받으면 부부 감액 20%가 없습니다.",
+  },
+  {
+    title: "직역연금 수급자",
+    desc: "공무원연금·사학연금·군인연금·별정우체국연금 수급권자와 그 배우자는 원칙적으로 대상에서 제외됩니다.",
+  },
+  {
+    title: "소득·재산 때문에 탈락했을 때",
+    desc: "신청할 때 ‘수급희망 이력관리’도 함께 신청하면 5년 동안 해마다 소득·재산을 다시 확인해, 받을 수 있을 것으로 보이면 신청을 안내해 줍니다.",
+  },
+  {
+    title: "2027년 금액",
+    desc: "이 페이지의 기준연금액과 선정기준액은 2026년 기준입니다. 2027년분 금액은 보건복지부 고시로 확인하세요.",
   },
 ];
 
@@ -150,7 +173,7 @@ export default function BasicPension2026Page() {
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             가구 유형·소득인정액·국민연금 수령액을 입력하면 2026년 기준연금액
             349,700원을 기준으로 부부 감액·소득역전방지 감액을 반영한 예상
-            수령액을 간이 계산합니다. 실제 수급 여부는 국민연금공단 심사로
+            수령액을 간이 계산합니다. 실제 수급 여부는 지자체 심사로
             확정됩니다.
           </p>
           <p className="mt-6 inline-block text-xs text-canvas-700 px-4 py-2 bg-canvas-100 rounded-xl border border-canvas-200">
@@ -184,11 +207,11 @@ export default function BasicPension2026Page() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-canvas-200 text-left">
-                  <th className="py-3 pr-4 font-bold text-faint-blue">구분</th>
-                  <th className="py-3 pr-4 font-bold text-faint-blue text-right">
+                  <th scope="col" className="py-3 pr-4 font-bold text-faint-blue">구분</th>
+                  <th scope="col" className="py-3 pr-4 font-bold text-faint-blue text-right">
                     2026년 금액 (월)
                   </th>
-                  <th className="py-3 font-bold text-faint-blue">비고</th>
+                  <th scope="col" className="py-3 font-bold text-faint-blue">비고</th>
                 </tr>
               </thead>
               <tbody className="text-navy">
@@ -325,7 +348,7 @@ export default function BasicPension2026Page() {
           </a>
           <p className="text-xs text-faint-blue mt-3">
             ※ 본 페이지의 계산은 간이 계산이며, 실제 수급 여부와 금액은
-            국민연금공단의 소득·재산 조사와 심사로 확정됩니다.
+            지자체의 소득·재산 조사와 심사로 확정됩니다.
           </p>
         </section>
 
@@ -401,6 +424,49 @@ export default function BasicPension2026Page() {
         <div className="mt-10 max-w-3xl mx-auto">
           <MultiplexAd />
         </div>
+
+        {/* 신청 전 확인 — 마지막 광고 아래. 출처: 기초연금 공식 사이트 대상자 안내·신청방법·연금지급(2026-12-25 확인) */}
+        <section aria-labelledby="basic-pension-apply-title" className="mt-10 max-w-3xl mx-auto p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
+          <h2 id="basic-pension-apply-title" className="text-xl font-black text-navy mb-4">
+            기초연금 신청 전에 확인할 것
+          </h2>
+          <ul className="list-disc space-y-3 pl-5 text-sm leading-7 text-muted-blue">
+            {APPLY_CHECKS.map((item) => (
+              <li key={item.title}>
+                <strong className="text-navy">{item.title}</strong> — {item.desc}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-xs text-faint-blue">
+            출처: 보건복지부 기초연금 공식 사이트{" "}
+            <a
+              href="https://basicpension.mohw.go.kr/menu.es?mid=a10201000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-electric font-bold hover:underline"
+            >
+              신청방법
+            </a>
+            ·
+            <a
+              href="https://basicpension.mohw.go.kr/menu.es?mid=a10102010000"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-electric font-bold hover:underline"
+            >
+              대상자 안내
+            </a>
+            ·
+            <a
+              href="https://basicpension.mohw.go.kr/menu.es?mid=a10202020000"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-electric font-bold hover:underline"
+            >
+              연금지급
+            </a>
+          </p>
+        </section>
       </div>
       <TopicNextSteps path="/basic-pension-2026" />
     </main>

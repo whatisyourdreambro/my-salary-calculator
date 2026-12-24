@@ -97,10 +97,7 @@ function hasOneYearOfService(startDate: string, endDateInclusive: string): boole
 }
 
 /**
- * 근속연수를 계산합니다. (년, 월, 일)
- */
-/**
- * 달력 기준 근속연수 (소득세법 §48① — 1년 미만 端數는 1년으로 절상).
+ * 달력 기준 근속연수 (소득세법 §48① — 1년 미만은 1년으로 올림).
  *
  * 종전에는 재직일수 ÷ 365 를 올림했다. 재직일수는 마지막 근무일을 포함(+1)하므로
  * 정확히 N년 근속이라도 기간 안에 윤일(2/29)이 있으면 365N + 윤일수 가 되어
@@ -118,30 +115,41 @@ export function serviceYearsFromDates(
   if (isNaN(start.getTime()) || isNaN(lastDay.getTime()) || lastDay < start) return 0;
   // 마지막 근무일 다음 날을 기간의 끝으로 잡아야 "정확히 N년"이 N년으로 떨어진다.
   const end = new Date(lastDay.getTime());
-  end.setDate(end.getDate() + 1);
+  end.setUTCDate(end.getUTCDate() + 1);
 
-  let fullYears = end.getFullYear() - start.getFullYear();
+  let fullYears = end.getUTCFullYear() - start.getUTCFullYear();
   const anniversary = new Date(start.getTime());
-  anniversary.setFullYear(start.getFullYear() + fullYears);
+  anniversary.setUTCFullYear(start.getUTCFullYear() + fullYears);
   if (anniversary.getTime() > end.getTime()) {
     fullYears -= 1;
-    anniversary.setFullYear(start.getFullYear() + fullYears);
+    // 2/29 입사자는 앞의 setUTCFullYear 로 날짜가 3/1 이 되었을 수 있어 입사일에서 다시 만든다
+    anniversary.setTime(start.getTime());
+    anniversary.setUTCFullYear(start.getUTCFullYear() + fullYears);
   }
   const hasRemainder = end.getTime() > anniversary.getTime();
   return Math.max(1, hasRemainder ? fullYears + 1 : fullYears);
 }
 
-function getYearsOfService(totalDays: number): {
- years: number;
- months: number;
- days: number;
-} {
- if (totalDays <= 0) return { years: 0, months: 0, days: 0 };
- const years = Math.floor(totalDays / 365);
- const remainingDays = totalDays % 365;
- const months = Math.floor(remainingDays / 30);
- const days = remainingDays % 30;
- return { years, months, days };
+/**
+ * 화면에 보여 주는 재직기간 'N년 M개월' — 달력으로 센 만(滿) 개월 수.
+ *
+ * 종전에는 재직일수를 365일·30일로 나눠 '4년 12개월'(남은 날 360~364일)이 나오거나, 윤일이 낀
+ * 기간에서 하루 모자란 근속을 만 N년으로 보여 줬다(2026-12-25). 계산(퇴직금·세금)에는 쓰지 않는다.
+ * 끝은 마지막 근무일 다음 날이고, 그 달에 입사일과 같은 날짜가 없으면 그 달을 다 채워야 한 달이다.
+ */
+function getYearsOfService(
+ startDate: string,
+ endDateInclusive: string
+): { years: number; months: number } {
+ const start = parseYmd(startDate);
+ const lastDay = parseYmd(endDateInclusive);
+ if (!start || !lastDay) return { years: 0, months: 0 };
+ const end = new Date(retirementDayUtc(lastDay));
+ const monthsApart =
+ (end.getUTCFullYear() - start.y) * 12 + end.getUTCMonth() - (start.m - 1);
+ const fullMonths = end.getUTCDate() >= start.d ? monthsApart : monthsApart - 1;
+ if (fullMonths <= 0) return { years: 0, months: 0 };
+ return { years: Math.floor(fullMonths / 12), months: fullMonths % 12 };
 }
 
 /**
@@ -163,7 +171,7 @@ export function calculateSeveranceTax(
  const defaultReturn = {
  incomeTax: 0,
  localTax: 0,
- netSeverancePay: severancePay,
+ netSeverancePay: Math.round(severancePay),
  details: {
  serviceYearDeduction: 0,
  retirementIncome: 0,
@@ -207,8 +215,8 @@ export function calculateSeveranceTax(
  const convertedSalary = (retirementIncome / yearsOfService) * 12;
 
  // 3. 환산급여공제 (현행 구간표)
- // 800만 이하 전액 / ~7,000만 800만+초과분 60% / ~1억 4,520만+초과분 55%
- // / ~3억 6,170만+초과분 45% / 3억 초과 1억5,170만+초과분 35%
+ // 800만원까지 전액 · 7천만원까지 800만원 + 초과분 60% · 1억원까지 4,520만원 + 초과분 55%
+ // · 3억원까지 6,170만원 + 초과분 45% · 3억원 초과 1억 5,170만원 + 초과분 35% (소득세법 §48①2호)
  let convertedSalaryDeduction = 0;
  if (convertedSalary <= 8000000) {
  convertedSalaryDeduction = convertedSalary;
@@ -283,7 +291,7 @@ export function calculateSeverancePay(
  annualLeavePay: number = 0
 ) {
  const totalDaysOfEmployment = getTotalDays(startDate, endDate);
- const { years, months } = getYearsOfService(totalDaysOfEmployment);
+ const { years, months } = getYearsOfService(startDate, endDate);
 
  if (
  !hasOneYearOfService(startDate, endDate) ||

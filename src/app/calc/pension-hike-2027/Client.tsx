@@ -66,7 +66,7 @@ export default function PensionHikeClient() {
           <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: "rgba(255,255,255,0.65)" }}>
             2027년 1월부터 매달 더 내는 연금보험료
           </p>
-          <div className="text-5xl sm:text-6xl font-black tracking-tight text-white" style={{ letterSpacing: "-0.04em" }}>
+          <div aria-live="polite" className="text-5xl sm:text-6xl font-black tracking-tight text-white" style={{ letterSpacing: "-0.04em" }}>
             {r ? `+${fmt(r.diffMonthly)}원` : "입력 대기"}
           </div>
           <p className="text-sm font-bold mt-1" style={{ color: "rgba(255,255,255,0.7)" }}>
