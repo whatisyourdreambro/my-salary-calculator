@@ -47,8 +47,8 @@
       "id": "civil-servant-pay-final",
       "title": "공무원 봉급표 확정표 교체(예상→확정)",
       "window": { "from": "12-20", "to": "12-31" },
-      "files": ["src/lib/civilServantPay.ts"],
-      "pages": ["/civil-servant-pay-2027"],
+      "files": ["src/lib/payTablesFull2027.ts"],
+      "pages": ["/civil-servant-pay-2027", "/teacher-pay-2027", "/police-pay-2027", "/firefighter-pay-2027"],
       "docRefs": [
         { "ref": "docs/growth-masterplan-2026-09-20.md:228", "anchor": "공무원 2027 확정표 교체" },
         { "ref": "docs/next-upgrade-plan-2026-09-11.md:117", "anchor": "공무원 2027 확정 봉급표(12월 말)" }
