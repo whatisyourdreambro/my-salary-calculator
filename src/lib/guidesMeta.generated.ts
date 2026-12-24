@@ -2622,7 +2622,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "one-home-prop-tax-12eok-2026",
   "title": "1세대 1주택 종부세 12억 공제 — 인별 9억 공제·공동명의 비교",
-  "description": "2026년분 공제 9억원·1주택 12억원, 2027년분부터 거주 1주택 14억원. 공시가격별 과세표준 검산과 고령·장기보유 공제.",
+  "description": "2026년분 공제 9억원·1주택 12억원, 개정 뒤 거주 1주택은 14억원. 공시가격별 과세표준 검산과 고령·장기보유 공제.",
   "category": "부동산",
   "tags": [
    "종합부동산세",
@@ -5278,12 +5278,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4067
+  "contentChars": 4054
  },
  {
   "slug": "deloitte-anjin-salary-2026",
   "title": "딜로이트 안진 연봉 — 어소시에이트부터 파트너까지",
-  "description": "딜로이트안진 1인당 평균 보수 1억1,711만원(금감원 제출 사업보고서 기반 보도) — 빅4 중 어디쯤일까. 삼일·한영·삼정과의 비교, 수습 회계사 초봉 6~7천만원대, 연차별 통상 수준과 채용 확대 흐름까지 정리했다.",
+  "description": "딜로이트안진 1인당 평균 보수 1억1,510만원(금감원 제출 사업보고서 기준) — 빅4 중 어디쯤일까. 삼일·한영·삼정과의 비교, 수습 회계사 초봉 6~7천만원대, 연차별 통상 수준과 채용 확대 흐름까지 정리했다.",
   "category": "연봉",
   "tags": [
    "딜로이트안진",
@@ -5297,7 +5297,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4001
+  "contentChars": 3973
  },
  {
   "slug": "hl-mando-salary-2026",
@@ -5497,7 +5497,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "sk-hynix-bonus-renegotiation-sept-2026",
   "title": "SK하이닉스 PS 성과급 9/16 가결 — 현금 50%, 자사주 30%, 이연 20%",
-  "description": "SK하이닉스 2026년분 PS는 9월 16일 가결된 수정안대로 당해 현금 50%+자사주 30%, 1·2년 뒤 자사주 10%씩입니다. 8월 25일 25표 차 부결부터 가결까지의 경과와 2027년 지급 순서를 보도 기준으로 정리했습니다.",
+  "description": "SK하이닉스 2026년분 PS는 9월 16일 가결된 수정안대로 당해 현금 50%+자사주 30%, 1·2년 뒤 자사주 10%씩입니다. 8월 25일 25표 차 부결부터 가결까지의 경과와 지급 순서를 보도 기준으로 정리했습니다.",
   "category": "연봉",
   "tags": [
    "SK하이닉스",

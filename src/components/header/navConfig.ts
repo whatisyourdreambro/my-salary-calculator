@@ -189,7 +189,7 @@ export const navConfig: NavItem[] = [
    { name: "주택담보대출 계산", href: "/home-loan", description: "DSR·LTV·월 상환액", badge: "HOT" },
    { name: "자동차 구매·할부", href: "/car-loan", description: "내 연봉 드림카" },
    { name: "대출 이자 계산기", href: "/tools/loan", description: "원리금·원금균등상환" },
-   { name: "DSR 한도 계산기", href: "/tools/real-estate/dsr", description: "총부채원리금상환비율" },
+   { name: "DSR 계산기", href: "/tools/real-estate/dsr", description: "총부채원리금상환비율" },
    { name: "취득세 계산기", href: "/tools/real-estate/acquisition-tax", description: "주택·토지 취득세" },
    { name: "증여세 계산기", href: "/tools/real-estate/gift-tax", description: "가족 간 공제한도" },
    { name: "예적금 만기 계산기", href: "/tools/deposit", description: "이자·세후 수령액" },

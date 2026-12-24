@@ -85,7 +85,7 @@ const NEXT_LINKS = [
   {
     href: "/guides/job-change-salary-jump-2026",
     title: "이직으로 연봉 30% 점프하는 법",
-    desc: "이직 타이밍과 직군별 평균 인상률 가이드",
+    desc: "이직 타이밍과 직군별 인상률 가이드",
   },
   {
     href: "/guides/salary-negotiation-script-2026",

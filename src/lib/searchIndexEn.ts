@@ -5,7 +5,7 @@ import { EN_STATIC_PAGE_ENTRIES } from "./englishRoutes";
 /** English search only links to pages with English content. Loaded on demand. */
 export const englishSearchIndex: SearchEntry[] = [
   { title: "Korea salary calculator", href: "/en", category: "계산기", description: "Estimate monthly take-home pay from annual gross salary in KRW.", priority: 1 },
-  { title: "Foreign employee flat tax comparison", href: "/en/flat-tax", category: "계산기", description: "Compare limited progressive-tax assumptions with the 19% national flat tax plus local income tax.", priority: 1 },
+  { title: "Foreign employee flat tax comparison", href: "/en/flat-tax", category: "계산기", description: "Compare limited progressive-tax assumptions with the foreign-employee flat tax: 19% on 2026 pay, 21% from 2027.", priority: 1 },
   { title: "Gross salary currency converter", href: "/en/salary-converter", category: "계산기", description: "Convert annual and monthly gross salary using an exchange rate you choose.", priority: 1 },
   { title: "English salary and tax guides", href: "/en/guides", category: "가이드", description: "Guides for understanding work, salary and tax in Korea." },
   { title: "Help using Moneysalary", href: "/en/help", category: "도구", description: "Calculator assumptions, official sources, privacy and contact options." },

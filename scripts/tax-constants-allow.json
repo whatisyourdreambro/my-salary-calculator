@@ -9,6 +9,7 @@
     { "src/app/calc/page.tsx": ["최저시급 10,320"] },
     { "src/app/minimum-wage-2026/page.tsx": ["최저시급 10,320", "최저임금 월 2,156,880"] },
     { "src/app/minimum-wage-2027/page.tsx": ["최저시급 10,320", "최저임금 월 2,156,880"] },
+    { "src/app/social-insurance-rates-2027/page.tsx": ["최저시급 10,320", "최저임금 월 2,156,880"] },
     { "src/app/table/2026/hourly/page.tsx": ["최저시급 10,320", "최저임금 월 2,156,880"] },
     { "src/app/table/2026/monthly/page.tsx": ["최저시급 10,320", "최저임금 월 2,156,880"] },
     { "src/app/table/2026/weekly/page.tsx": ["최저시급 10,320", "최저임금 월 2,156,880"] },

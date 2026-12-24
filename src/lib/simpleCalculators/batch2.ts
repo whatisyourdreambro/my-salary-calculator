@@ -177,7 +177,7 @@ const REAL_ESTATE: CalculatorDef[] = [
  // 6억 이하 1% / 6~9억 (가액(억)×2/3 − 3)% 슬라이딩 / 9억 초과 3%
  let acqRate = 0.01;
  if (price > 900000000) acqRate = 0.03;
- else if (price > 600000000) acqRate = ((price / 100000000) * (2 / 3) - 3) / 100;
+ else if (price > 600000000) acqRate = Math.round(((price * 2) / 300000000 - 3) * 100) / 10000;
  const acquisitionTax = price * acqRate;
  const educationTax = acquisitionTax * 0.1; // 지방교육세 = 취득세율의 1/10
  // 중개보수 상한요율 구간식 (주택 매매, 절대 상한액 없음 — 구간별 한도만 존재)
