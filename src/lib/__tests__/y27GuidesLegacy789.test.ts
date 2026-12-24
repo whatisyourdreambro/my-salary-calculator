@@ -11,7 +11,7 @@ import { legacyRewrite9 } from "@/lib/guides/legacy-rewrite-9";
 const body = (slug: string) => koGuides.find((g) => g.slug === slug)?.content ?? "";
 
 const FACTS: Array<[slug: string, must: string[], mustNot: string[]]> = [
-  ["jeonse-scam-prevention", ["2026년 10월 30일부터 전세반환보증", "2025년 5월까지 처음 계약했다면", "브이월드"], ["국가공간정보포털", "지원 경로도 열립니다"]],
+  ["jeonse-scam-prevention", ["2026년 10월 30일부터 이름은 전세반환보증", "2025년 5월까지 처음 계약했다면", "브이월드"], ["국가공간정보포털", "지원 경로도 열립니다"]],
   ["subscription-account-tips", ["무주택 세대주와 배우자는", "연 300만원 한도"], ["240만→300만원"]],
   ["reconstruction-redevelopment", ["재건축은 구분소유자 70% 이상(+동별 과반수)"], ["재건축은 구분소유자 4분의 3"]],
   ["officetel-investment", ["7월 연 2.75% → 11월 3.25%", "종부세는 재산세가 주택분이면 합산", "준공돼 최초로 유상취득한 오피스텔"], ["8월 27일 3.00%", "양도세·종부세는 여전히 실질 용도"]],

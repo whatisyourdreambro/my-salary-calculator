@@ -514,7 +514,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 160000,
   "lang": "ko",
-  "contentChars": 5325
+  "contentChars": 5329
  },
  {
   "slug": "first-home-buyer-loan",
