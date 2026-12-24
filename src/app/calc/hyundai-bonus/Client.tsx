@@ -33,9 +33,9 @@ const SCENARIOS = [
 ] as const;
 
 const DEFAULT_SALARY_MANWON = 500; // 성과금 산정에 쓰는 월 기준금액 예시
-// 비교용 주가 예시, 실시간 시세가 아님 — 2026-12-22~24 종가 312,000·317,000·326,000원 근처의 어림값
-// (https://finance.naver.com/item/sise_day.naver?code=005380). 바꾸면 아래 안내 문장과 page.tsx FAQ 두 곳도 함께.
-const DEFAULT_HYUNDAI_STOCK = 320_000;
+// 비교용 주가 예시, 실시간 시세가 아님 — 2026년분 15주가 지급된 2026-11-20 종가 255,000원의 어림값
+// (DART 자기주식처분결과보고서 2026-11-24, rcpNo 20261124000343). 바꾸면 아래 안내 문장과 page.tsx FAQ 두 곳도 함께.
+const DEFAULT_HYUNDAI_STOCK = 250_000;
 
 export default function HyundaiBonusClient() {
   const [scenarioId, setScenarioId] = useState<(typeof SCENARIOS)[number]["id"]>("2026-agreed");
@@ -240,7 +240,7 @@ export default function HyundaiBonusClient() {
           ))}
         </div>
         <p className="mt-2 text-xs text-faint">
-          기본값 32만원은 계산용 예시입니다. 현재가·평균 주가가 아니며, 주식 평가액은 입력한 주가 × 주식 수로 계산합니다.
+          기본값 25만원은 계산용 예시입니다. 현재가·평균 주가가 아니며, 주식 평가액은 입력한 주가 × 주식 수로 계산합니다.
         </p>
       </section>
 
@@ -331,7 +331,7 @@ export default function HyundaiBonusClient() {
           </p>
           <p className="text-xs text-faint mt-1">
             합산 {fmtEok(calc.totalGross)} − 예상 공제{" "}
-            {fmtEok(calc.tax.totalDeductions)} (합산 가치 대비 공제 비율{" "}
+            {fmtEok(calc.tax.totalDeductions)} (합산 가치 대비 공제율{" "}
             <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
           <p className="mt-3 text-xs leading-relaxed text-faint">

@@ -166,7 +166,7 @@ export default function HdHyundaiBonusPage() {
                     <td className="py-2 px-3 text-faint">사업부별 영업이익 차등</td>
                   </tr>
                   <tr>
-                    <td className="py-2 px-3 font-bold">2026 타결</td>
+                    <td className="py-2 px-3 font-bold">2026 격려금</td>
                     <td className="py-2 px-3 text-right tabular-nums font-bold text-primary">200%</td>
                     <td className="py-2 px-3 text-faint">+ 1,150만원 (10월 27일 투표 가결)</td>
                   </tr>
