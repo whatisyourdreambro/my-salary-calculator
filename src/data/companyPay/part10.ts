@@ -46,7 +46,7 @@ export const companyPayPart10: CompanyPayPart = {
       },
       {
         title: "부산으로 이사하는 직원 지원",
-        text: "부산시는 2027년 이전 선사의 직원과 동반 가족에게 1인당 200만원(최대 1,000만원), 직원에게 2년간 월 20만원을 주기로 했습니다.",
+        text: "HMM처럼 본사를 옮긴 선사의 직원이 이사하면 부산시가 2027년부터 본인과 가족 1인당 200만원(최대 1,000만원), 직원에게 2년간 월 20만원을 지원하기로 했습니다.",
       },
     ],
     sources: [
@@ -61,7 +61,7 @@ export const companyPayPart10: CompanyPayPart = {
     points: [
       {
         title: "전력 부문 성과급 약 300%",
-        text: "변압기·차단기를 맡은 전력PU에 2026년 2월 월 급여의 약 300%를 지급했다고 지디넷코리아가 보도했습니다. 지급률은 사업부 평가와 목표 달성도로 갈립니다.",
+        text: "변압기·차단기를 맡은 전력PU에 2026년 2월 월 급여의 약 300%를 지급한 것으로 알려졌다고 지디넷코리아가 보도했습니다. 지급률은 사업부 평가와 목표 달성도로 갈립니다.",
       },
       {
         title: "첫 사무기술직 노조의 임단협",
@@ -69,7 +69,7 @@ export const companyPayPart10: CompanyPayPart = {
       },
       {
         title: "회사의 첫 제시안",
-        text: "전력 부문 사원~부장에게 특별성과급 1,000만원, 창원 4·5급에게 기본급 월 10만원과 일시금 1,500만원입니다. 노조는 2025년의 13만7,000원·1,600만원보다 낮다며 거부했습니다.",
+        text: "2026년 11월 전력 부문 사원~부장에게 특별성과급 1,000만원, 창원 4·5급에게 기본급 월 10만원 인상과 일시금 1,500만원을 제시했습니다. 노조는 2025년(13만7,000원·1,600만원)보다 후퇴했다며 반발했습니다.",
       },
       {
         title: "부문별 2025년 평균 급여",
@@ -79,7 +79,7 @@ export const companyPayPart10: CompanyPayPart = {
     sources: [
       { label: "지디넷코리아 2026-09-20", url: "https://zdnet.co.kr/view/?no=20260919120318" },
       { label: "핀포인트뉴스 2026-12-07", url: "https://www.pinpointnews.co.kr/news/articleView.html?idxno=511779" },
-      { label: "경남도민일보 2026-12-01", url: "https://www.idomin.com/news/articleView.html?idxno=2021083" },
+      { label: "서울경제 2026-11-20", url: "https://www.sedaily.com/article/20116982" },
       { label: "DART 2025 사업보고서(정정)", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001004" },
     ],
   },
@@ -142,8 +142,8 @@ export const companyPayPart10: CompanyPayPart = {
     checkedOn: "2026-12-25",
     points: [
       {
-        title: "2025년 실적분 성과급",
-        text: "SBS Biz는 2026년 2월, 사업 환경 악화로 LG화학이 성과급을 지급하지 않은 것으로 전해졌다고 보도했습니다.",
+        title: "2025년 실적분 성과급 0원",
+        text: "흑자를 낸 첨단소재·생명과학까지 성과급과 위로금을 모두 지급하지 않기로 했다고 디지털타임스가 2026년 2월 보도했습니다.",
       },
       {
         title: "2026년 임단협 잠정합의",
@@ -159,7 +159,7 @@ export const companyPayPart10: CompanyPayPart = {
       },
     ],
     sources: [
-      { label: "SBS Biz 2026-02-22", url: "https://biz.sbs.co.kr/amp/article/20000292681" },
+      { label: "디지털타임스 2026-02-02", url: "https://www.dt.co.kr/article/12044235" },
       { label: "데일리한국 2026-11-06", url: "https://daily.hankooki.com/news/articleView.html?idxno=1422441" },
       { label: "CEO스코어데일리 2026-03-06", url: "https://m.ceoscoredaily.com/page/view/2026030615244852414" },
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313001195" },
@@ -199,7 +199,7 @@ export const companyPayPart10: CompanyPayPart = {
     points: [
       {
         title: "2026년 임금 협상",
-        text: "노조는 기본급 6.5% 인상과 영업이익 15%의 성과급(1인당 약 3,000만원), 회사는 4% 인상과 850만원을 제시했습니다. 11월 2일 보도까지 합의하지 못했습니다.",
+        text: "노조는 기본급 6.5% 인상과 영업이익 15%의 성과급(1인당 약 3,000만원)을 요구했고, 회사는 4% 인상과 성과급 850만원을 제시했습니다. 11월 2일 보도까지 합의하지 못했습니다.",
       },
       {
         title: "노조 설립 37년 만의 첫 파업",
@@ -211,7 +211,7 @@ export const companyPayPart10: CompanyPayPart = {
       },
       {
         title: "재택 대신 시차출퇴근",
-        text: "원격근무 사용자는 2023~2025년 내내 0명으로 공시했습니다. 시차출퇴근 사용자는 2023년 158명에서 2025년 377명으로 늘었습니다.",
+        text: "사업보고서에 원격근무 사용자를 2023~2025년 모두 0명으로 적었습니다. 시차출퇴근 사용자는 2023년 158명에서 2025년 377명으로 늘었습니다.",
       },
     ],
     sources: [
@@ -259,22 +259,22 @@ export const companyPayPart10: CompanyPayPart = {
       },
       {
         title: "2025년 실적분 성과급 없음",
-        text: "연간 적자로 지급하지 않았다고 2026년 2월 보도됐습니다. 2024년 실적분도 초과이익분배금은 없었고, 단기성과급으로 연봉의 8%를 2025년 7월 줄 예정이라고 보도됐습니다.",
+        text: "연간 적자를 기록해 성과급을 지급하지 않았다고 2026년 2월 보도됐습니다.",
       },
       {
         title: "상장해야 주식이 되는 보상",
-        text: "2023년부터 직원에게 연봉의 평균 30%만큼 가상주식을 매년 부여했습니다. 2027년 12월까지 상장하지 못하면 모두 소멸하는 조건이라고 딜사이트가 2025년 2월 보도했습니다.",
+        text: "직원은 2023~2025년 해마다 연봉의 평균 30%만큼 가상주식을 받았습니다. 2027년 말까지 상장하지 못하면 모두 소멸하는데, SK이노베이션은 2025년 7월 당시 SK온 상장 계획이 없다고 밝혔습니다.",
       },
       {
         title: "희망퇴직과 직원 수",
-        text: "2026년 2월 월 급여 6~30개월분을 위로금으로 걸고 희망퇴직을 받았습니다. 직원은 2025년 말 3,822명에서 2026년 6월 말 3,329명으로 줄었습니다.",
+        text: "2026년 2월 근속과 나이에 따라 월 급여 6~30개월분을 위로금으로 주는 희망퇴직을 시작했습니다. 직원은 2025년 말 3,822명에서 2026년 6월 말 3,329명으로 줄었습니다.",
       },
     ],
     sources: [
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001423" },
       { label: "DART 2026 반기보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003034" },
       { label: "SBS Biz 2026-02-22", url: "https://biz.sbs.co.kr/amp/article/20000292681" },
-      { label: "딜사이트 2025-02-11", url: "https://dealsite.co.kr/articles/136358" },
+      { label: "딜사이트 2025-07-30", url: "https://dealsite.co.kr/articles/145610" },
       { label: "서울경제 2026-02-20", url: "https://m.sedaily.com/article/20010722" },
     ],
   },
