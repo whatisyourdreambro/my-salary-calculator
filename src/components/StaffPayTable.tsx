@@ -47,13 +47,13 @@ function Rows({ segments, caption }: { segments: readonly StaffSegment[]; captio
 interface Props {
   companyName: string;
   staff: StaffPay;
-  /** 펴 둘 부문 수 — 나머지는 접는다 */
+  /** 펴 둘 부문 수 — 나머지는 접는다. 0 이면 표 전체를 접는다 */
   openRows: number;
-  /** 출처 줄 앞에 덧붙일 한 문장 */
-  note?: string;
+  /** 같은 쪽 아래에 출처와 산정 기준이 이미 있으면, 출처 줄 대신 적을 한 문장 */
+  footnote?: string;
 }
 
-export default function StaffPayTable({ companyName, staff, openRows, note }: Props) {
+export default function StaffPayTable({ companyName, staff, openRows, footnote }: Props) {
   const open = staff.segments.slice(0, openRows);
   const rest = staff.segments.slice(openRows);
   return (
@@ -62,17 +62,23 @@ export default function StaffPayTable({ companyName, staff, openRows, note }: Pr
       {open.length > 0 && <Rows segments={open} caption={`${companyName} 부문·성별 1인 평균 급여`} />}
       {rest.length > 0 && (
         <details>
-          <summary className="min-h-11 cursor-pointer py-3 text-sm font-bold text-electric">나머지 부문 {rest.length}곳</summary>
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-bold text-electric">
+            {open.length > 0 ? `나머지 부문 ${rest.length}곳` : `부문별 급여 표 보기(${rest.length}곳)`}
+          </summary>
           <Rows segments={rest} caption={`${companyName} 나머지 부문의 1인 평균 급여`} />
         </details>
       )}
       <p className="text-xs leading-6 text-faint-blue">
-        {open.length > 0 ? "작은 글씨는 직원 수와 평균 근속입니다. " : ""}
-        {note ? `${note} ` : ""}등기임원 제외.
-        {staff.weighted ? ` 성별 합계는 부문별 값을 직원 수로 가중했습니다${staff.executivesApart ? "(임원 줄은 뺌)" : ""}.` : ""} 출처:{" "}
-        <a href={staff.dartUrl} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">
-          DART {staff.fiscalYear} 사업보고서
-        </a>
+        {staff.segments.length > 0 ? "표의 작은 글씨는 직원 수와 평균 근속입니다. " : ""}
+        {footnote ?? (
+          <>
+            등기임원 제외.
+            {staff.weighted ? ` 성별 합계는 부문별 값을 직원 수로 가중했습니다${staff.executivesApart ? "(임원 줄은 뺌)" : ""}.` : ""} 출처:{" "}
+            <a href={staff.dartUrl} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">
+              DART {staff.fiscalYear} 사업보고서
+            </a>
+          </>
+        )}
       </p>
     </>
   );

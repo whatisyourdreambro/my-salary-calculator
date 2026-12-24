@@ -377,8 +377,8 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
               <StaffPayTable
                 companyName={c.nameKo}
                 staff={staff}
-                openRows={3}
-                note="회사가 적은 1인 평균 급여라 위 산정치와 조금 다를 수 있습니다."
+                openRows={staff.segments.length <= 2 ? 2 : 0}
+                footnote="회사가 적은 값이라 위 산정치와 조금 다를 수 있습니다."
               />
             </div>
           </section>
