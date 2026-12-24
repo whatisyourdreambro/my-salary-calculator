@@ -15,7 +15,7 @@
 // 한계: AST 파서가 아닌 라인 스캔이다. bonusData.ts 의 각 프로필에서
 //       sourceFile 필드가 payouts 배열보다 먼저 와야 한다 (현재 파일 규약).
 //       읽지 못하는 표기(한 줄 객체·줄 끝 주석·계산식)의 숫자는 조용히 건너뛰지 않고 실패한다 —
-//       지급 기록(year)마다 읽은 숫자 필드가 정확히 1개여야 한다 (2026-12-25).
+//       지급 기록(year)마다 읽은 숫자 필드가 정확히 1개여야 하고, 파일에 적힌 숫자 필드 이름은 모두 읽혀야 한다 (2026-12-25).
 //
 // 2026-09-05 확장 (10배 계획 L13b ①): sourceFile 이 …/Client.tsx 이고 같은 폴더에
 //   data.ts(인라인 상수를 분리한 순수 데이터 모듈)가 있으면 두 파일 텍스트를 합쳐
@@ -110,6 +110,22 @@ if (unread.length > 0 || numbers.length !== payoutCount) {
       `(기록 ${payoutCount}건 / 숫자 ${numbers.length}개) — percentOfBase·percentOfSalary·fixedAmountManwon 중 하나를 한 줄에 숫자만 적을 것`
   );
   for (const p of unread) console.error(`  ✗ ${p.slug} [bonusData.ts:${p.line}] 숫자 필드 ${p.count}개`);
+  process.exit(1);
+}
+
+// 한 줄 객체({ year: 2026, percentOfBase: 150 })는 year 줄로도 숫자 줄로도 읽히지 않아 위 검사에 걸리지 않는다.
+// 주석 줄을 뺀 모든 줄에서 필드 이름(형식 선언의 '?:' 제외)을 세어, 읽은 숫자와 줄 단위로 맞춘다.
+const readLines = new Set(numbers.map((n) => n.line));
+const missedLines = [];
+lines.forEach((line, i) => {
+  if (/^\s*(?:\/\/|\*|\/\*)/.test(line)) return;
+  const written = (line.match(/\b(?:percentOfBase|percentOfSalary|fixedAmountManwon)["']?\s*:/g) ?? []).length;
+  if (written > (readLines.has(i + 1) ? 1 : 0)) missedLines.push(i + 1);
+});
+if (missedLines.length > 0) {
+  console.error(
+    `[verify-bonus-data] FAIL: 읽지 못한 숫자 필드 ${missedLines.length}줄 (bonusData.ts ${missedLines.join(", ")}행) — 필드 하나를 한 줄에 숫자만 적을 것`
+  );
   process.exit(1);
 }
 

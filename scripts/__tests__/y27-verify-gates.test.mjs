@@ -42,6 +42,12 @@ test('verify-bonus-data: every payout must yield exactly one number', (t) => {
   const skipped = run();
   assert.equal(skipped.status, 1, skipped.output);
   assert.match(skipped.output, /숫자 필드가 정확히 1개가 아닌 지급 기록 1건/);
+
+  // 한 줄 객체는 year 도 숫자도 줄 스캔에 걸리지 않는다 — 통째로 사라지지 않고 실패해야 한다
+  write('src/data/bonusData.ts', profile(payout('        percentOfBase: 150,\n') + '      { year: 2025, percentOfBase: 999 },\n'));
+  const oneLine = run();
+  assert.equal(oneLine.status, 1, oneLine.output);
+  assert.match(oneLine.output, /읽지 못한 숫자 필드 1줄/);
 });
 
 test('verify-bonus-data: a profile without its own sourceFile is not checked against the previous one', (t) => {
@@ -63,7 +69,8 @@ test('verify-tax-constants: the 2027 pointer needs every rate status to read "co
   write('src/app/calc/samsung-bonus/model.ts', 'export {};\n');
   write('src/lib/taxConstants2027.ts', status('  PENSION: "confirmed", // provisional 이었음\n  HEALTH: "confirmed",\n'));
   assert.equal(run(env).status, 0, run(env).output);
-  for (const body of ['  PENSION: "confirmed",\n  EMPLOYMENT: "provisional",\n', '  PENSION: "confirmed",\n  EMPLOYMENT: "announced",\n', '  PENSION: "confirmed",\n  EMPLOYMENT: EMPLOYMENT_STATUS,\n']) {
+  for (const body of ['  PENSION: "confirmed",\n  EMPLOYMENT: "provisional",\n', '  PENSION: "confirmed",\n  EMPLOYMENT: "announced",\n', '  PENSION: "confirmed",\n  EMPLOYMENT: EMPLOYMENT_STATUS,\n',
+    '  PENSION: "confirmed",\n  "EMPLOYMENT": "provisional",\n', '  PENSION: "confirmed",\n  EMPLOYMENT,\n']) {
     write('src/lib/taxConstants2027.ts', status(body));
     const r = run(env);
     assert.equal(r.status, 1, r.output);
