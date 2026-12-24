@@ -285,7 +285,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  lead: { base: 120000000, incentive: { target: 10, max: 50, avgAmount: 35000000 } },
  executive: { base: 220000000, incentive: { target: 30, max: 100, avgAmount: 80000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "본사 부산, 주 1~2일 재택" } },
+ workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "본사 부산" } },
  benefits: [
  { category: "financial", title: "복지포인트", description: "연 200만원 + 명절 상여", value: 2000000 },
  { category: "lifestyle", title: "건강검진", description: "본인·배우자 종합검진", value: 500000 },

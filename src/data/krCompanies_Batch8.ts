@@ -98,7 +98,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       { category: "family", title: "사택 및 기숙사", description: "전국 사업소 사택·기숙사 제공", value: 6000000 },
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 8000000 },
     ],
-    culture: { score: 7.8, keywords: ["공기업", "안정", "복지"], pros: ["최고 수준의 고용 안정성", "체계적인 복지와 연금", "공기업 특유의 워라밸"], cons: ["누적 적자로 인한 성과급 축소", "순환 보직과 지방 발령 가능성"] },
+    culture: { score: 7.8, keywords: ["공기업", "안정", "복지"], pros: ["최고 수준의 고용 안정성", "체계적인 복지와 연금", "공기업 특유의 워라밸"], cons: ["순환 보직과 지방 발령 가능성"] },
     lastUpdated: "2026-05-15",
   },
   {

@@ -88,7 +88,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       source:
         "토요경제 2026-06-02 — 은행연합회 경영현황공개보고서 기준 2025년 임직원 1인당 근로소득 9,426만원(전년 8,897만원). 근속 16.3년은 머니투데이 2026-05-05 보도 기준",
       sourceUrl: "http://sateconomy.co.kr/news/view/1065575366612263",
-      note: "금감원 DART 사업보고서 공시가 아닌 은행연합회 공시 기반 보도 수치(임원 포함 근로소득)로 참고용. 취업포털의 1억1,000만원대 수치(기준연도·산식 불명)와 상충하므로 참고만 권장.",
+      note: "은행연합회 경영현황 공개보고서의 임직원 1인당 근로소득(무기계약직·임원 포함). 알리오에 공시된 일반정규직만의 2025년 평균은 1억1,544만원.",
     },
     name: { ko: "IBK기업은행", en: "IBK (Industrial Bank of Korea)" },
     industry: "Banking",
@@ -144,7 +144,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       source:
         "DART 2025 사업보고서 — 직원 평균 급여 직접 집계 (TOP100 리포트와 동일 소스)",
       sourceUrl: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515000880",
-      note: "리더스인덱스 보도 집계(1억8,174만원, 매경이코노미 2026-03-25)와의 차이는 집계 범위 차이. 증권업 평균연봉 4위 수준.",
+      note: "급여 총액 ÷ 연말 인원(증권업 4위 수준). 사업보고서의 1인평균 급여액은 1억9,322만원.",
     },
     name: { ko: "한국투자증권", en: "Korea Investment & Securities" },
     industry: "Securities",
@@ -204,7 +204,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 130000000, incentive: { target: 25, max: 60, avgAmount: 45000000 } },
       executive: { base: 250000000, incentive: { target: 45, max: 100, avgAmount: 120000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "본사 거점오피스 및 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 80 }, remoteWork: { policy: "office", description: "선택근무제 운영" } },
     benefits: [
       { category: "financial", title: "삼성 성과급 (OPI/TAI)", description: "삼성 그룹 공통 성과인센티브", value: 20000000 },
       { category: "health", title: "임직원 보험 / 검진", description: "본인·가족 보험 및 종합건강검진 지원", value: 3000000 },

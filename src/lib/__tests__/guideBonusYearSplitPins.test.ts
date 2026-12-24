@@ -34,8 +34,8 @@ function splitStarts(html: string): number[] {
 const PINS: Record<string, { length: number; h2Count: number; split: number[]; sha16: string }> = {
   // src/lib/guides/hot-news-2026-may.ts — LGES_Y25·LGES_Y24 조회 연도만 한 해씩 옮김
   "lgensol-wage-negotiation-2026": { length: 5128, h2Count: 6, split: [2, 4], sha16: "57dcf723464b37b6" },
-  // src/lib/guides/hot-bonus-tax-complete.ts — 2026-12-25 포스코 임금협상 타결(11월 28일)과 기준일 반영. 분할 순번은 그대로
-  "lg-hyundai-posco-bonus-2026": { length: 5709, h2Count: 6, split: [1, 4], sha16: "65a54daee91bbf75" },
+  // src/lib/guides/hot-bonus-tax-complete.ts — 2026-12-25 포스코 임금협상 타결(11월 28일)과 기준일, 기아 2025년 정액 1,600 → 1,580만원(뉴스룸) 반영
+  "lg-hyundai-posco-bonus-2026": { length: 5709, h2Count: 6, split: [1, 4], sha16: "0dbd87914310b07f" },
 };
 
 describe("CB-05 bonusData 지급연도 정정 — 가이드 2편 본문·광고 분할 불변", () => {

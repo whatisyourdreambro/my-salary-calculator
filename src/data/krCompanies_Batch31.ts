@@ -335,7 +335,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       lead: { base: 110000000, incentive: { target: 23, max: 62, avgAmount: 30000000 } },
       executive: { base: 178000000, incentive: { target: 36, max: 88, avgAmount: 70000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 19, usageRate: 80 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "본사 일부 유연근무, 프로젝트 현장 근무 병행" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 19, usageRate: 80 }, remoteWork: { policy: "office", description: "원격근무제 2025년 11월 폐지, 선택근무 운영" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "현대차그룹 성과 보상 체계", value: 13000000 },
       { category: "family", title: "자녀 학자금·복지", description: "그룹 계열 가족 복지", value: 10000000 },

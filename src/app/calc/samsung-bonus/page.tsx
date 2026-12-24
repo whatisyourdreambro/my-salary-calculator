@@ -711,7 +711,7 @@ export default function SamsungBonusCalculatorPage() {
                 <Step
                   num="1"
                   title="그 해 1인당 성과급 (만원)"
-                  desc='위 시뮬레이터 결과를 가져오거나 직접 입력. "메모리 1인당으로 채우기" 버튼으로 일괄 적용.'
+                  desc='위 시뮬레이터 결과를 가져오거나 직접 입력. "1인당으로 채우기" 버튼으로 일괄 적용.'
                 />
                 <Step
                   num="2"

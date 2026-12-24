@@ -139,7 +139,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
       { category: "lifestyle", title: "복지포인트", description: "연 150만원 상당", value: 1500000 },
     ],
-    culture: { score: 7.6, keywords: ["더샵", "플랜트", "포스코"], pros: ["더샵 프리미엄 브랜드 인지도와 주택 사업 강점", "포스코그룹 계열 안정성과 재무 건전성", "플랜트·주택 균형 잡힌 사업 포트폴리오"], cons: ["건설업 특유의 야근과 현장 근무 부담", "해외 플랜트 현장 파견의 워라밸 영향", "부동산 경기 의존도"] },
+    culture: { score: 7.6, keywords: ["더샵", "플랜트", "포스코"], pros: ["더샵 프리미엄 브랜드 인지도와 주택 사업 강점", "포스코그룹 계열 안정성", "플랜트·주택 균형 잡힌 사업 포트폴리오"], cons: ["건설업 특유의 야근과 현장 근무 부담", "해외 플랜트 현장 파견의 워라밸 영향", "부동산 경기 의존도"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -156,7 +156,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 116000000, incentive: { target: 20, max: 40, avgAmount: 38000000 } },
       executive: { base: 208000000, incentive: { target: 35, max: 70, avgAmount: 75000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "hybrid", description: "판교 본사 + 포항·광양 현장" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "판교 본사 + 포항·광양 현장" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "DX 프로젝트 성과 연동 성과급", value: 14000000 },
       { category: "growth", title: "IT 교육 지원", description: "AI·클라우드·빅데이터 전문 교육 지원", value: 3000000 },

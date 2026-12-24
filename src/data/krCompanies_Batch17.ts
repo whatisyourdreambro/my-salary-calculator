@@ -18,7 +18,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 20, usageRate: 85 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "본사 직군 주 2일 재택 운영" },
+      remoteWork: { policy: "office", description: "시차출퇴근 중심, 재택은 승인제" },
     },
     benefits: [
       { category: "financial", title: "고배당·우리사주", description: "업계 최고 수준 배당 및 우리사주 지원", value: 3000000 },
@@ -235,7 +235,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 17, usageRate: 74 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "제조 특성상 현장 중심, 본사 일부 재택" },
+      remoteWork: { policy: "office", description: "제조 특성상 현장 중심" },
     },
     benefits: [
       { category: "growth", title: "해외 파견 기회", description: "글로벌 해저케이블 프로젝트 해외 파견 지원", value: 3000000 },

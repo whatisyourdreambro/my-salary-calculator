@@ -402,11 +402,11 @@ export const BONUS_PROFILES: CompanyBonusProfile[] = [
     sourceFile: "src/app/calc/lg-chem-bonus/Client.tsx",
     payouts: [
       {
-        year: 2024,
+        year: 2026,
         scheme: "PS",
         percentOfBase: 0,
-        note: "다운사이클 2024 — PS 미지급. PI(월 기본급 200% 가정)는 별도",
-        source: "공개 보도 (page.tsx 출처)",
+        note: "2025년 실적분 — 전사 미지급",
+        source: "디지털타임스 2026-02-02·SBS Biz 2026-02-22",
       },
       {
         year: 2022,
@@ -500,7 +500,7 @@ export const BONUS_PROFILES: CompanyBonusProfile[] = [
         year: 2023,
         scheme: "경영성과급",
         percentOfBase: 1500,
-        note: "2022년 실적분 — 2023년 초 지급. 시사오늘은 1,470%로 보도(매체 간 차이)",
+        note: "2022년 실적분 — 2023년 초 지급",
         source: "파이낸셜뉴스 2024-02-05",
       },
     ],
@@ -615,9 +615,9 @@ export const BONUS_PROFILES: CompanyBonusProfile[] = [
       {
         year: 2025,
         scheme: "임단협 격려금(정액)",
-        fixedAmountManwon: 1600,
+        fixedAmountManwon: 1580,
         note:
-          "2025 잠정합의 — 정액 700만+400만+World Car 500만 합산 1,600만원. " +
+          "2025 잠정합의 — 정액 700만+380만+World Car 500만 합산 1,580만원. " +
           "별도 무상주 53주·전통시장 상품권 20만원",
         source: "2025년 9월 기아 임단협 잠정합의안 (녹색경제·전자신문·지피코리아·삼프로TV)",
       },
@@ -710,7 +710,7 @@ export const BONUS_PROFILES: CompanyBonusProfile[] = [
         year: 2025,
         scheme: "연말 성과급",
         percentOfBase: 600,
-        note: "2025 연말 — 통합 HD현대중공업",
+        note: "2025 연말 — 통합 HD현대중공업. 2026년 2월 추가분을 더해 800% 전후로 발표",
         source: "2025년 12월 연말 성과급 보도 (아주경제·ZDNet — page.tsx 출처)",
       },
       {
@@ -822,8 +822,8 @@ export const BONUS_PROFILES: CompanyBonusProfile[] = [
         year: 2025,
         scheme: "성과급",
         percentOfBase: 800,
-        note: "2025-04 직고용 발표 사례 — 호황 구간 지급률",
-        source: "2025-04 포스코 직고용 발표 (국민일보·부산일보 — page.tsx 출처)",
+        note: "2026-04 직고용 보도 — 흑자 때 최소치",
+        source: "2026-04 포스코 직고용 보도 (국민일보·부산일보 — page.tsx 출처)",
       },
     ],
   },

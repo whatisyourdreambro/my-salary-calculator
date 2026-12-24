@@ -583,7 +583,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       score: 7.3,
       keywords: ["농업공기업", "안정고용", "지방근무"],
       pros: ["고용 안정성", "농업·환경 분야 전문성", "전국 지사 근무 다양성"],
-      cons: ["지방 근무 중심", "급여 공기업 하위권"],
+      cons: ["지방 근무 중심"],
     },
     lastUpdated: "2026-05-15",
   },

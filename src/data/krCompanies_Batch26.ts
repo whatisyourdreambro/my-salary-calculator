@@ -20,7 +20,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 48 },
       vacation: { days: 18, usageRate: 78 },
-      remoteWork: { policy: "hybrid", description: "콘텐츠 제작 특성상 부서별 상이, 주 1~2일 재택" },
+      remoteWork: { policy: "hybrid", description: "선택근무 중심, 부서별 상이" },
     },
     benefits: [
       { category: "lifestyle", title: "콘텐츠 무료 이용", description: "티빙·영화관 임직원 무료 혜택", value: 800000 },

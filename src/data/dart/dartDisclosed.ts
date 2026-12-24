@@ -1384,7 +1384,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15.4,
   "rceptNo": "20260701000624",
   "ksicCode": "4111",
-  "reportedAvgManwonRaw": 10594,
+  "reportedAvgManwonRaw": 10500,
   "divergencePct": 2.6,
   "history": [
    {
@@ -3782,7 +3782,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.3,
   "rceptNo": "20260318001444",
   "ksicCode": "50112",
-  "reportedAvgManwonRaw": 13114,
+  "reportedAvgManwonRaw": 13012,
   "divergencePct": 7.9,
   "history": [
    {

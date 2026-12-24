@@ -24,11 +24,11 @@ const SCENARIOS = [
     id: "2025-agreed",
     label: "2025 합의 (전년 실제 지급)",
     bonusPercent: 450,
-    fixedAmount: 16_000_000, // 1,600만원
+    fixedAmount: 15_800_000, // 700만 + 380만 + 500만 = 1,580만원(현대차그룹 뉴스룸). 1,600만원 보도는 상품권 20만원을 더한 값
     freeShares: 53,
     voucher: 200_000,
     voucherLabel: "전통시장 상품권 20만",
-    desc: "성과금 350% + 700만 / 격려금 100% + 400만 / World Car 500만 / 무상주 53주 / 상품권 20만",
+    desc: "성과금 350% + 700만 / 격려금 100% + 380만 / World Car 500만 / 무상주 53주 / 상품권 20만",
   },
 ] as const;
 

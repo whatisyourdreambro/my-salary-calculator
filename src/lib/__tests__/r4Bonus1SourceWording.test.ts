@@ -58,6 +58,8 @@ describe("성과급 화면 출처에 '노조 자료'·'연봉체계 자료'가 �
   it("리포트 행 출처(bonusData lg-chem) — 공개 보도", async () => {
     const { BONUS_PROFILES } = await import("@/data/bonusData");
     const chem = BONUS_PROFILES.find((p) => p.calcSlug === "lg-chem-bonus")!;
-    expect(chem.payouts.find((p) => p.year === 2024)?.source).toBe("공개 보도 (page.tsx 출처)");
+    // 2024년 'PS 0%' 줄은 보도와 달라 뺐고, 2025년 실적분 전사 미지급(2026년)을 매체 이름과 함께 적는다(2026-12-25)
+    expect(chem.payouts.some((p) => p.year === 2024 && p.percentOfBase === 0)).toBe(false);
+    expect(chem.payouts.find((p) => p.year === 2026)?.source).toBe("디지털타임스 2026-02-02·SBS Biz 2026-02-22");
   });
 });

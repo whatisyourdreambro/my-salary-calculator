@@ -88,7 +88,7 @@ export const BONUS_CALCS: BonusCalcEntry[] = [
     company: "LG화학",
     companyId: "lg-chem",
     sector: "배터리·화학·정유",
-    hook: "PS(0~850%) + PI(고정 200%) 사업부별",
+    hook: "PS(0~850%) + PI(가정 200%) 사업부별",
     seasonLabel: "연초 지급",
   },
   {

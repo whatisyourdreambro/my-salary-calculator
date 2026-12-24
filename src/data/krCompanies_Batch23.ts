@@ -261,7 +261,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 50 },
       vacation: { days: 20, usageRate: 70 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "영업직 자율 스케줄, 본사 부서 일부 재택" },
+      remoteWork: { policy: "office", description: "선택근무·시차출퇴근 운영" },
     },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "탑 영업직 연 수억원 인센티브 지급 구조", value: 30000000 },
