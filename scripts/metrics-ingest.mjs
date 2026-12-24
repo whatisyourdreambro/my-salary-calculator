@@ -146,7 +146,7 @@ function parseCsv(text) {
   return rows;
 }
 
-// 파일 → {header(정규화), rawHeader, rows(데이터 행)}. GA4 '# …' 주석 블록·빈 행 건너뜀, 첫 표만 사용.
+// 파일 → {header(정규화), rawHeader, rows(데이터 행), leftover(첫 표 뒤에 남은 행 수)}. GA4 '# …' 주석 블록·빈 행 건너뜀, 첫 표만 사용.
 function loadTable(file, what = "CSV") {
   if (!file) fail(`${what} 경로가 필요합니다`);
   if (!existsSync(file)) fail(`파일을 찾을 수 없습니다: ${file}`);
@@ -168,7 +168,15 @@ function loadTable(file, what = "CSV") {
     if (r[0].trim().startsWith("#")) break;
     rows.push(r);
   }
-  return { file, base: path.basename(file), header, rawHeader, rows };
+  const leftover = all.slice(hi + 1 + rows.length).filter((r) => r.some((c) => c.trim() !== "")).length;
+  return { file, base: path.basename(file), header, rawHeader, rows, leftover };
+}
+
+// 서치콘솔 CSV 는 파일마다 표가 하나다. 빈 줄 뒤에 행이 더 있으면 색인률이 조용히 틀어지므로 멈춘다(GA4 의 두 번째 표와 다름).
+function loadGscTable(file, what) {
+  const t = loadTable(file, what);
+  if (t.leftover) fail(`빈 줄(또는 # 줄) 뒤에 ${t.leftover}행이 더 있습니다: ${t.file} — 표가 하나가 되게 그 줄을 지우고 다시 실행하세요`);
+  return t;
 }
 
 const findCol = (header, names) => header.findIndex((h) => names.some((n) => h.includes(n)));
@@ -310,7 +318,7 @@ function cmdGscCoverage(pos, opts) {
   const inputs = [];
 
   for (const f of pos) {
-    const t = loadTable(f, "GSC CSV");
+    const t = loadGscTable(f, "GSC CSV");
     const kind = detectGscKind(t);
     if (kind === "reasons") {
       if (reasons) fail(`사유별 표 CSV 가 2개입니다: ${t.file}`);
@@ -326,13 +334,13 @@ function cmdGscCoverage(pos, opts) {
     inputs.push(`${t.base}(${kind})`);
   }
   for (const f of opts.notIndexed) {
-    const t = loadTable(f, "미색인 URL 목록");
+    const t = loadGscTable(f, "미색인 URL 목록");
     if (detectGscKind(t) !== "urls") fail(`--not-indexed 파일이 URL 목록이 아닙니다: ${t.file}\n  발견된 헤더: ${t.rawHeader.join(" | ")}`);
     notIndexedUrls.push(...readUrls(t));
     inputs.push(`${t.base}(urls:미색인)`);
   }
   for (const f of opts.indexed) {
-    const t = loadTable(f, "색인 URL 목록");
+    const t = loadGscTable(f, "색인 URL 목록");
     if (detectGscKind(t) !== "urls") fail(`--indexed 파일이 URL 목록이 아닙니다: ${t.file}\n  발견된 헤더: ${t.rawHeader.join(" | ")}`);
     indexedUrls.push(...readUrls(t));
     inputs.push(`${t.base}(urls:색인)`);
@@ -570,9 +578,16 @@ function buildCoverage(o) {
 
 // 저장소 안 로그(기본 docs/metrics-log.md 포함)에는 애드센스 실적 수치를 쓰지 않는다(약관 비밀유지 · 공개 저장소).
 // verify-no-adsense-figures 는 데이터 행의 ex-mux 칸·--adsense 칸 숫자를 잡지 못하므로 쓰기 전에 여기서 거부한다.
+// 이 스크립트가 든 폴더만 보면 작업 트리(git worktree)에서 원본 저장소의 로그를 지정할 때 통과하므로, 상위에 .git 이 있으면 모두 저장소로 본다.
+function insideGitCheckout(file) {
+  for (let dir = path.dirname(path.resolve(file)); ; dir = path.dirname(dir)) {
+    if (existsSync(path.join(dir, ".git"))) return true;
+    if (dir === path.dirname(dir)) return false;
+  }
+}
 function repoLogViolation(file, { coverage, adsense }) {
   const rel = path.relative(REPO_ROOT, path.resolve(file));
-  const insideRepo = rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel));
+  const insideRepo = rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel)) || insideGitCheckout(file);
   if (!insideRepo) return null;
   if (coverage != null) return "--coverage-exmux/--coverage-total 은 애드센스 실적 수치라 저장소 안 로그에 쓸 수 없습니다 — --file 로 저장소 밖 운영자 로그(예: C:\\Users\\ruby1\\.moneysalary-secrets\\metrics-log.md)를 지정하세요";
   if (adsense != null && /\d/.test(String(adsense))) return "--adsense 에는 방향어(상승·하락·변화 없음·비공개)만 씁니다 — 숫자가 든 값은 저장소 안 로그에 쓸 수 없습니다";

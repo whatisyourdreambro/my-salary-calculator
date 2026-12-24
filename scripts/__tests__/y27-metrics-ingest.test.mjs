@@ -1,7 +1,7 @@
 // 콘솔 CSV 집계 도구(metrics-ingest.mjs) 회귀 검사 — 합성 CSV 와 임시 폴더만 쓴다(네트워크·저장소 쓰기 없음).
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -54,6 +54,29 @@ test('깨진 퍼센트 인코딩 URL 이 있어도 섹션 집계가 멈추지 �
   const result = run('gsc-coverage', '--not-indexed', urls, '--section-total', '10', '--out', out);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(JSON.parse(readFileSync(out, 'utf8')).section.notIndexed, 1);
+});
+
+test('서치콘솔 CSV: 빈 줄 뒤에 행이 남으면 색인률을 내지 않고 멈춘다', t => {
+  const file = workspace(t), url = n => `https://www.moneysalary.com/salary-db/listed/00000${n},2026-12-01`;
+  const indexed = file('indexed.csv', `URL,최종 크롤링\n${url(1)}\n\n`);
+  assert.equal(run('gsc-coverage', '--indexed', indexed).status, 0, '끝의 빈 줄은 정상');
+  for (const text of [`URL,최종 크롤링\n\n${url(2)}\n`, `URL,최종 크롤링\n${url(2)}\n\n${url(3)}\n`]) {
+    const broken = file('broken.csv', text);
+    for (const args of [['--indexed', indexed, '--not-indexed', broken], ['--indexed', broken], [broken]]) {
+      const result = run('gsc-coverage', ...args);
+      assert.equal(result.status, 1); assert.match(result.stderr, /1행이 더 있습니다/); assert.equal(result.stdout, '');
+    }
+  }
+});
+
+test('다른 작업 트리에 있는 저장소 로그에도 애드센스 수치를 쓰지 않는다', t => {
+  const file = workspace(t), log = file('log.md', LOG), number = String(3);
+  const args = ['log', '--date', '2026-12-25', '--adsense', number, '--file', log];
+  assert.equal(run(...args).status, 0, '저장소 밖 로그는 허용');
+  writeFileSync(log, LOG, 'utf8');
+  mkdirSync(file('.git'));
+  assert.equal(run(...args).status, 1); assert.equal(readFileSync(log, 'utf8'), LOG);
+  assert.equal(run('log', '--date', '2026-12-25', '--adsense', '변화 없음', '--file', log).status, 0);
 });
 
 test('없는 날짜는 로그에 기록하지 않는다', t => {
