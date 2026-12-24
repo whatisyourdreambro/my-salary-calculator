@@ -95,7 +95,7 @@ describe("root metadata.icons — 네이버 파비콘 규칙", () => {
     const links = [...html.matchAll(/<link ([^>]*)\/?>/g)].map((m) => m[1]);
     expect(links[0]).toContain(`rel="shortcut icon" href="${ORIGIN}/favicon.ico"`);
     expect(html).toContain(`<link rel="shortcut icon" href="${ORIGIN}/favicon.ico"/>`);
-    expect(html).toContain(`<link rel="apple-touch-icon" href="${ORIGIN}/apple-touch-icon.png"`);
+    expect(html).toContain(`<link rel="apple-touch-icon" href="${ORIGIN}/apple-touch-icon.png?v=20261225"`);
     expect(html).not.toMatch(/href="\//);
     const rels = links.map((l) => l.match(/rel="([^"]+)"/)?.[1]);
     expect(rels.filter((r) => r === "shortcut icon")).toHaveLength(1);

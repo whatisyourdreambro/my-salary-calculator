@@ -1,11 +1,12 @@
 // src/app/api/og/route.tsx
 //
-// 동적 Open Graph 이미지 생성기.
+// 동적 Open Graph 이미지 생성기 — 로컬·일반 Next 실행용이다. 운영(Cloudflare)의 /api/og 는 빌드 때 미리 만든
+// PNG 만 낸다(cloudflare/pages-og.ts, scripts/generate-pages-og.ts). 카드 문구·모양을 바꾸면 두 곳을 함께 맞춘다.
 // type 파라미터로 페이지 종류별 unique 이미지 자동 생성:
 //   ?type=salary&amount=50000000   — 연봉 페이지
 //   ?type=tool&name=성과급+세금     — 계산기 도구 페이지
-//   ?type=guide&slug=...           — 가이드 글
-//   ?type=company&id=...           — 회사 페이지
+//   ?type=guide&title=...          — 가이드 글
+//   ?type=company&name=...         — 회사 페이지
 //   기본(type 없음)                 — title 파라미터로 일반 페이지
 //
 // 각 렌더 함수는 { node, text }를 반환 — text는 이미지에 실제로 그려지는
