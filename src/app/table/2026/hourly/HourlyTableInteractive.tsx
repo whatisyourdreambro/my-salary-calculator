@@ -16,7 +16,7 @@ export default function HourlyTableInteractive({
  highlightRows,
 }: HourlyTableInteractiveProps) {
  const pageConfig = {
- title: "시급별 실수령액 시뮬레이터 (2026년 예상)",
+ title: "시급별 실수령액 시뮬레이터 (2026년)",
  basePath: "/table/2026/hourly",
  searchPlaceholder: "시급으로 검색...",
  salaryLabel: "시급",

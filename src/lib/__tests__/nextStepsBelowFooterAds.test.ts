@@ -280,7 +280,8 @@ describe("소스: 페이지 본문에 상자를 다시 두지 않고, layout 에
     for (const sibling of before) expect(src.indexOf(sibling), `${file}: ${sibling}`).toBeGreaterThan(-1);
     for (const sibling of before) expect(src.indexOf(sibling), `${file}: ${sibling} 가 ${box} 뒤`).toBeLessThan(at);
     // G4: 이 상자 뒤에는 '만든 사람과 확인 방법' 상자(EditorialTrustNoteFromPath) 하나만 올 수 있다
-    const rest = src.slice(at + box.length).replace(/\s+/g, "").replace(/^<EditorialTrustNoteFromPath[^>]*\/>/, "");
+    // 2026-12-25: 표 layout 두 곳은 그 사이에 링크표(INDEXING-04)·연도 비교표(SEARCHINTENT-04) 하나씩만 더 허용 — y27PayTables.test.ts
+    const rest = src.slice(at + box.length).replace(/\s+/g, "").replace(/^<(?:AmountLinksFromPath|AnnualComparisonFromPathrows=\{COMPARISON_ROWS\})\/>/, "").replace(/^<EditorialTrustNoteFromPath[^>]*\/>/, "");
     expect(rest.startsWith(close)).toBe(true);
   });
 

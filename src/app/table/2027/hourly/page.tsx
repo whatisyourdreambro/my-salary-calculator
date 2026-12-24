@@ -22,7 +22,7 @@ const fmtWon = (n: number) => n.toLocaleString("ko-KR");
 export const metadata: Metadata = buildPageMetadata({
   title: "2027 시급 실수령액 표 — 최저시급 10,700원 확정, 월 환산 세후 금액",
   description:
-    "2027년 최저시급 10,700원(+3.7%) 확정. 시급 9,500~50,000원 구간별 주휴수당 포함 월 209시간 환산 실수령액을 국민연금 5.0% 인상까지 반영해 미리 확인하세요. 알바·파트타임 내년 월급 계산.",
+    "2027년 최저시급 10,700원(+3.7%) 확정. 시급 9,500~50,000원 구간별 주휴수당 포함 월 209시간 환산 실수령액을 국민연금 5.0% 인상까지 반영해 확인하세요. 알바·파트타임 2027년 월급 계산.",
   path: "/table/2027/hourly",
   keywords: [
     "2027 최저시급",
@@ -100,7 +100,7 @@ function HourlyTable2027() {
             <>
               2027년 최저시급은 <strong>{fmtWon(MIN_WAGE_2027)}원</strong>으로 확정됐습니다.{" "}
               <br className="hidden sm:block" />
-              주휴수당 포함 월 209시간 기준, 내년 내 시급의 월 환산 실수령액을 미리 확인하세요.
+              주휴수당 포함 월 209시간 기준, 내 시급의 월 환산 실수령액을 확인하세요.
             </>
           }
         />
@@ -176,7 +176,7 @@ function HourlyTable2027() {
                 <h3 className="font-bold text-xl mb-3">Q. 최저임금 인상으로 월급이 얼마나 오르나요?</h3>
                 <p className="text-muted-foreground">
                   주 40시간 기준 세전 월 환산액이 2,156,880원에서 {fmtWon(MIN_WAGE_2027_MONTHLY)}원으로
-                  약 79,420원 오릅니다. 다만 국민연금 요율 인상(4.75→5.0%)으로 공제도 함께 늘어나므로,
+                  79,420원 오릅니다. 다만 국민연금 요율 인상(4.75→5.0%)으로 공제도 함께 늘어나므로,
                   실수령 증가분은 이보다 조금 작습니다.
                 </p>
                 <Link href="/minimum-wage-2027" className="text-primary font-semibold mt-4 inline-block">

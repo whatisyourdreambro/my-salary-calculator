@@ -121,13 +121,14 @@ export const SEASONAL_LINKS_OCT: SeasonalLinkSet = {
 // ★PageFooterAds(table layout) 위 블록 — 새 제목·설명은 교체 전 문구보다 넓지 않게(한 줄 유지).
 // 2026-11-18 (R4 SEASONDEC, lens-season 검증 누락 1): 12/1 자동 전환 때 지금(OCT) 상자보다 줄이 늘지 않게 —
 // 제목(390px 폰에서 2줄)·허브 설명·신용카드 설명을 지금 문구 폭 이하로. 규칙은 r5SeasondecWidths.test.ts (사이트 글꼴 폭 모델).
+// 2026-12-25 (YEARSWITCH-03): JAN 은 손으로만 켜지므로 1월 1일을 넘겨도 맞는 말로 — '12월'·'12/31'·'내년' 을 뺐다.
 export const SEASONAL_LINKS_DEC: SeasonalLinkSet = {
-  heading: "연말정산 마감 전 — 12월 시즌 체크리스트",
+  heading: "연말정산 마감 전 — 시즌 체크리스트",
   links: [
     {
       href: "/year-end-tax-2027",
       title: "연말정산 2027 총정리 허브 (2026년 귀속)",
-      description: "단계별 로드맵 — 12/31 전 점검",
+      description: "단계별 로드맵 — 점검",
     },
     {
       href: "/calc/samsung-bonus",
@@ -147,27 +148,27 @@ export const SEASONAL_LINKS_DEC: SeasonalLinkSet = {
     {
       href: "/tools/finance/irp",
       title: "IRP·연금저축 계산기",
-      description: "12/31까지 납입분만 공제, 연 900만 한도",
+      description: "그해 납입분만 공제, 연 900만 한도",
     },
     {
       href: "/table/2027/annual",
       title: "2027 연봉 실수령액 표 미리보기",
-      description: "국민연금 10%(근로자 5%) 반영 — 내년 세후 월급 선확인",
+      description: "국민연금 10%(근로자 5%) 반영 — 세후 월급 확인",
     },
   ],
 };
 
 // 1월 연말정산 간소화·OPI 세트 — 1/2 교체용 사전 제작 (2026-09-05, L18' 시점 앞당김).
 // 라우트 6종 전부 src/app 에 실존 확인. ★OPI 는 발표 전 → 라벨만, 지급률 수치 금지.
-// ★간소화 오픈일은 국세청 공지 전 미확인 → 날짜 카피 금지.
+// 간소화 개통일 2027-01-15(금)은 국세청 2026-12-16 발표(nts.go.kr nttSn=1356780).
 // 2026-11-18 (R4 SEASONDEC): 1/2 수동 전환 때 줄인 12월 상자보다 줄이 늘지 않게 제목·허브 제목·설명 3개를 줄임(사실은 그대로).
 export const SEASONAL_LINKS_JAN: SeasonalLinkSet = {
-  heading: "연말정산 간소화 — 1월 시즌 체크리스트",
+  heading: "연말정산 간소화 — 1월 체크리스트",
   links: [
     {
       href: "/year-end-tax-2027",
       title: "연말정산 간소화 이용 순서 — 2027 허브",
-      description: "간소화 자료 조회부터 회사 제출까지",
+      description: "1월 15일 개통 — 조회부터 제출까지",
     },
     {
       href: "/calc/samsung-bonus",
@@ -187,7 +188,7 @@ export const SEASONAL_LINKS_JAN: SeasonalLinkSet = {
     {
       href: "/table/2027/annual",
       title: "2027 연봉 실수령액 표",
-      description: "국민연금 10%(근로자 5%) 적용 — 올해 세후 월급 확인",
+      description: "국민연금 10%(근로자 5%) 적용 — 세후 월급 확인",
     },
     {
       href: "/medical-tax-credit-2026",

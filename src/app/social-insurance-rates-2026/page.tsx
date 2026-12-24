@@ -17,7 +17,7 @@ import { calculateInsuranceRateExample } from "@/lib/insuranceRateExample";
 export const metadata: Metadata = buildPageMetadata({
  title: "2026 4대보험 요율표 — 국민연금·건강보험·고용보험·산재보험",
  description:
- "2026년 4대보험 요율 한 페이지. 국민연금 9.5%, 건강보험 7.19%, 장기요양보험, 고용보험, 산재보험 본인·회사 부담률과 월급별 보험료 시뮬.",
+ "2026년 4대보험 요율 한 페이지. 국민연금 9.5%, 건강보험 7.19%, 장기요양보험, 고용보험, 산재보험 본인·회사 부담률과 연봉별 월 보험료 예시.",
  path: "/social-insurance-rates-2026",
  ogType: "article",
  publishedTime: "2026-01-01",
@@ -41,12 +41,12 @@ const FAQ_ITEMS = [
  {
  question: "건강보험료는 왜 4월에 갑자기 늘어나나요?",
  answer:
- "건강보험료는 작년 보수 기준으로 미리 떼는 임시 금액입니다. 연초에 작년 실제 보수총액이 확정되면 차액이 4월분 보험료에 일시 정산·반영됩니다(직장가입자 연말정산). 작년 임금 인상·성과급이 컸다면 4월 정산금이 큽니다 — 정산액이 당월 보험료 이상이면 12회 이내 분할 납부를 신청할 수 있습니다. 참고로 7월에 월급 공제액이 달라졌다면 건보가 아니라 국민연금 기준소득월액 재산정(매년 7월) 때문입니다.",
+ "건강보험료는 작년 보수 기준으로 미리 떼는 임시 금액입니다. 연초에 작년 실제 보수총액이 확정되면 차액이 4월분 보험료에 일시 정산·반영됩니다(직장가입자 연말정산). 작년 임금 인상·성과급이 컸다면 4월 정산금이 큽니다 — 2026년 10월 1일부터는 추가로 낼 본인부담액이 1만 80원(2026년 기준) 이상이면 회사를 통해 최대 12회 분할 납부를 신청할 수 있습니다. 참고로 7월에 월급 공제액이 달라졌다면 건보가 아니라 국민연금 기준소득월액 재산정(매년 7월) 때문입니다.",
  },
  {
  question: "지역가입자 보험료는 어떻게 계산되나요?",
  answer:
- "지역가입자(직장인이 아닌 사람)는 소득에 정률, 재산에 점수제를 적용해 산정합니다(자동차 부과 점수는 2024년 2월 폐지). 자가 1채 + 예금 있으면 월 30~80만 부담. 직장가입자보다 부담 큰 경우가 많아 배우자 피부양자 등재가 유리합니다.",
+ "지역가입자(직장인이 아닌 사람)는 소득에 정률, 재산에 점수제를 적용해 산정합니다(자동차 부과 점수는 2024년 2월 폐지). 회사 부담분이 없어 같은 소득의 직장가입자보다 보험료가 클 수 있습니다. 가족이 직장가입자이고 본인이 소득(연 2,000만원 이하 등)·재산 요건을 갖추면 피부양자로 등록해 보험료를 내지 않습니다.",
  },
 ];
 
@@ -182,11 +182,11 @@ export default function SocialInsuranceRates2026Page() {
  <table className="w-full text-xs sm:text-sm">
  <thead>
  <tr className="border-b-2 border-canvas-200">
- <th className="py-3 px-2 text-left text-navy font-bold">연봉</th>
- <th className="py-3 px-2 text-right text-navy font-bold">국민연금</th>
- <th className="py-3 px-2 text-right text-navy font-bold">건강+장기</th>
- <th className="py-3 px-2 text-right text-navy font-bold">고용</th>
- <th className="py-3 px-2 text-right text-navy font-bold">합계</th>
+ <th scope="col" className="py-3 px-2 text-left text-navy font-bold">연봉</th>
+ <th scope="col" className="py-3 px-2 text-right text-navy font-bold">국민연금</th>
+ <th scope="col" className="py-3 px-2 text-right text-navy font-bold">건강+장기</th>
+ <th scope="col" className="py-3 px-2 text-right text-navy font-bold">고용</th>
+ <th scope="col" className="py-3 px-2 text-right text-navy font-bold">합계</th>
  </tr>
  </thead>
  <tbody>
@@ -195,7 +195,7 @@ export default function SocialInsuranceRates2026Page() {
  return (
  <tr key={salary} className="border-b border-canvas">
  <td className="py-3 px-2 font-bold text-navy">
- {(salary / 10000).toLocaleString("ko-KR")}만
+ {salary === 100000000 ? "1억" : `${(salary / 10000).toLocaleString("ko-KR")}만`}
  </td>
  <td className="py-3 px-2 text-right text-muted-blue tabular-nums">
  {ins.pension.toLocaleString("ko-KR")}
@@ -284,6 +284,13 @@ export default function SocialInsuranceRates2026Page() {
  <Link href="/calc/pension-hike-2027" className="font-bold text-electric hover:underline">국민연금 인상 계산기</Link>
  에서 확인할 수 있습니다.
  </p>
+ <p className="mt-6 text-sm font-bold text-navy">2027년 1월 1일부터 근로자 부담 요율</p>
+ <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-blue leading-relaxed">
+ <li>국민연금 4.75% → 5.0%</li>
+ <li>건강보험 3.595% 그대로(동결)</li>
+ <li>장기요양보험 건강보험료의 13.14% → 13.90%</li>
+ <li>고용보험 0.9% — 1.0% 인상안은 2026년 9월 22일 입법예고됐고, 2026년 12월 25일까지 공포되지 않았습니다.</li>
+ </ul>
  </div>
  </main>
  );

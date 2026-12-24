@@ -14,9 +14,10 @@
 //   장기요양위원회 2026-10-30 의결 (보건복지부 보도자료 2026-10-30. 정본: src/lib/taxConstants2027.ts)
 // 미확정 (2026 기준 준용, 페이지 내 고지 배너 필수 유지):
 // - 산재(12월 고용노동부 고시)
-// - 고용보험 실업급여: 현행 총 1.8%(근로자 0.9%, 2022-07-01 이후). 2027년 2.0%(근로자·회사 각
+// - 고용보험 실업급여: 총 1.8%(근로자 0.9%, 2022-07-01 이후). 2027년 2.0%(근로자·회사 각
 //   0.9%→1.0%) 인상안 — 고용노동부 보도자료 2026-09-01(고용보험위원회 「고용보험 제도개편 방안」 심의,
-//   moel.go.kr news_seq=19866). 연내 법률·하위법령 개정 목표 → 개정 전이라 계산은 현행 0.9% 유지.
+//   moel.go.kr news_seq=19866), 시행령 개정안 입법예고 2026-09-22(고용노동부공고 제2026-450호).
+//   2026-12-25 law.go.kr 연혁 확인: 최신본은 대통령령 제35935호(2025-12-23) → 공포 전이라 계산은 0.9% 유지.
 //
 // ★갱신 슬롯 (완료 2026-09-25): 건보 2027 동결 확정 반영 (카드·배너·FAQ·generateData2027.ts 주석 동기화)
 // ★갱신 슬롯 (완료 2026-11-01): 장기요양 2027 확정 반영 (카드·배너·FAQ·taxConstants2027.ts 동기화)
@@ -63,7 +64,7 @@ const FAQ_ITEMS = [
   {
     question: "2027년에 확정된 4대보험 변화는 무엇인가요?",
     answer:
-      "2026년 10월 30일 기준 확정된 것은 네 가지입니다. 첫째, 국민연금 보험료율이 2027년 1월 1일부터 총 10.0%(근로자 5.0%·회사 5.0%)로 오릅니다 — 2025년 통과된 국민연금법 개정(연금개혁)에 법정 스케줄로 명시된 인상입니다. 둘째, 2027년 최저임금이 시급 10,700원(주휴 포함 월 2,236,300원)으로 확정 고시됐습니다(고용노동부 고시 제2026-60호, 2026-08-05). 셋째, 건강보험료율은 2026년 9월 8일 건강보험정책심의위원회(건정심) 의결로 2027년에도 2026년과 같은 총 7.19%(근로자 3.595%)로 동결됐습니다. 넷째, 장기요양보험료율은 2026년 10월 30일 장기요양위원회 의결로 2027년 소득 대비 0.9994%(건강보험료의 13.90%, 2026년 0.9448%·13.14%)로 오릅니다. 고용보험 실업급여 요율은 2027년 2.0%(근로자 1.0%) 인상안이 2026년 9월 1일 고용보험위원회에서 심의돼 법령 개정을 앞두고 있고, 산재 요율은 아직 확정 전입니다.",
+      "2026년 10월 30일 기준 확정된 것은 네 가지입니다. 첫째, 국민연금 보험료율이 2027년 1월 1일부터 총 10.0%(근로자 5.0%·회사 5.0%)로 오릅니다 — 2025년 통과된 국민연금법 개정(연금개혁)에 법정 스케줄로 명시된 인상입니다. 둘째, 2027년 최저임금이 시급 10,700원(주휴 포함 월 2,236,300원)으로 확정 고시됐습니다(고용노동부 고시 제2026-60호, 2026-08-05). 셋째, 건강보험료율은 2026년 9월 8일 건강보험정책심의위원회(건정심) 의결로 2027년에도 2026년과 같은 총 7.19%(근로자 3.595%)로 동결됐습니다. 넷째, 장기요양보험료율은 2026년 10월 30일 장기요양위원회 의결로 2027년 소득 대비 0.9994%(건강보험료의 13.90%, 2026년 0.9448%·13.14%)로 오릅니다. 고용보험 실업급여 요율을 2027년 2.0%(근로자 1.0%)로 올리는 개정안은 2026년 9월 22일 입법예고됐고, 2026년 12월 25일까지 공포되지 않았습니다. 산재보험료율은 통상 12월에 고용노동부가 고시합니다.",
   },
   {
     question: "2027년 국민연금은 내 월급에서 얼마나 더 빠지나요?",
@@ -78,12 +79,12 @@ const FAQ_ITEMS = [
   {
     question: "고용보험료는 2027년에 오르나요?",
     answer:
-      "인상안이 나와 있지만 아직 확정 전입니다. 고용노동부는 2026년 9월 1일 고용보험위원회에서 「고용보험 제도개편 방안」을 심의하고, 2027년 실업급여 계정 보험료율을 현행 1.8%(2022년 7월부터 적용)에서 2.0%로(근로자·회사 각 0.9%→1.0%) 올리는 안을 발표했습니다. 요율은 법률·하위법령 개정을 거쳐야 확정되며(정부는 연내 개정 목표), 확정 전까지 이 페이지의 계산에는 현행 1.8%(근로자 0.9%)를 적용합니다. 인상안대로 확정되면 월급 300만원 근로자의 고용보험료는 매달 27,000원에서 30,000원으로 3,000원 늘어납니다. 회사는 이와 별도로 고용안정·직업능력개발사업 보험료 0.25~0.85%(기업 규모별)를 추가 부담하며, 이 부분은 근로자 월급에서 공제되지 않습니다.",
+      "인상안이 나와 있지만 아직 확정 전입니다. 고용노동부는 2026년 9월 1일 고용보험위원회에서 「고용보험 제도개편 방안」을 심의하고, 2027년 실업급여 계정 보험료율을 현행 1.8%(2022년 7월부터 적용)에서 2.0%로(근로자·회사 각 0.9%→1.0%) 올리는 안을 발표했습니다. 시행령 개정안은 9월 22일 입법예고됐고 2026년 12월 25일까지 공포되지 않았습니다. 요율은 개정 시행령이 공포돼야 확정되며, 확정 전까지 이 페이지의 계산에는 현행 1.8%(근로자 0.9%)를 적용합니다. 인상안대로 확정되면 월급 300만원 근로자의 고용보험료는 매달 27,000원에서 30,000원으로 3,000원 늘어납니다. 회사는 이와 별도로 고용안정·직업능력개발사업 보험료 0.25~0.85%(기업 규모별)를 추가 부담하며, 이 부분은 근로자 월급에서 공제되지 않습니다.",
   },
   {
     question: "2027년 4대보험 본인 부담은 월급의 몇 %인가요?",
     answer:
-      "확정된 국민연금 5.0%·건강보험 3.595%(2027 동결)·장기요양 0.4997%(건강보험료의 13.90%)에 고용보험 0.9%(현행)를 더하면 약 9.99% 수준입니다. 2026년(약 9.72%)보다 약 0.28%포인트 높아지며, 국민연금 인상분 0.25%포인트와 장기요양 인상분 약 0.03%포인트입니다. 고용보험 실업급여 요율 인상안(근로자 0.9%→1.0%, 2026년 9월 1일 고용보험위원회 심의·법령 개정 전)이 확정되면 이 비율은 더 올라갑니다. 산재보험은 회사가 100% 부담합니다.",
+      "확정된 국민연금 5.0%·건강보험 3.595%(2027 동결)·장기요양 0.4997%(건강보험료의 13.90%)에 고용보험 0.9%(현행)를 더하면 약 9.99% 수준입니다. 2026년(약 9.72%)보다 약 0.28%포인트 높아지며, 국민연금 인상분 0.25%포인트와 장기요양 인상분 약 0.03%포인트입니다. 고용보험 실업급여 요율 인상안(근로자 0.9%→1.0%, 2026년 9월 22일 입법예고)이 확정되면 이 비율은 더 올라갑니다. 산재보험은 회사가 100% 부담합니다.",
   },
 ];
 
@@ -131,7 +132,7 @@ const INSURANCE_RATES_2027_CARDS = [
     companyRate: "0.9% + 0.25~0.85% (고용안정·직능, 규모별)",
     base: "보수월액",
     purpose: "실업급여·고용안정",
-    status: "인상안 심의 — 2027 실업급여 2.0%(근로자 1.0%), 법령 개정 전",
+    status: "인상안 예고 — 2027 실업급여 2.0%(근로자 1.0%), 법령 개정 전",
   },
   {
     name: "산재보험",
@@ -168,15 +169,32 @@ const RELATED_2027_LINKS = [
     description: "시급 10,700원 확정 고시 — 월급·연봉 환산과 심의 경과",
   },
   {
-    href: "/social-insurance-rates-2026",
-    title: "2026 4대보험 요율표",
-    description: "올해 확정 요율 — 2027 미확정 항목의 준용 기준",
+    href: "/table/2027/monthly",
+    title: "2027 월급 실수령액 표",
+    description: "연금 5.0% 반영 — 월급별 세후 금액",
   },
   {
     href: "/health-insurance-fee-2026",
     title: "건강보험료 계산기",
     description: "직장가입자 본인 부담 건보료·장기요양 계산",
   },
+];
+
+// 마지막 광고 아래 표 (SEARCHINTENT-13·REV-A2, 2026-12-25). 확정된 줄 + '공포 전'으로 밝힌 줄만, 모두 날짜로 적어 새해 전후 모두 맞다.
+// 근거: 국민연금법(법률 제20903호)·건정심 2026-09-08·장기요양위원회 2026-10-30·최저임금 고시 2026-08-05,
+// 소득세법 제22151호 제129조·제50조(부칙 제16·20조), 조세특례제한법 제22152호 제95조의2(부칙 제55조)·제126조의2(부칙 제68조)·근로장려금 부칙 제61조(모두 2026-12-22 공포).
+const PAY_CHANGES_2027 = [
+  { item: "국민연금 (근로자)", before: "4.75%", after: "5.0%", from: "2027년 1월 1일", href: "/calc/pension-hike-2027" },
+  { item: "건강보험 (근로자)", before: "3.595%", after: "3.595% (동결)", from: "2027년 1월 1일", href: "/health-insurance-fee-2026" },
+  { item: "장기요양보험", before: "건강보험료의 13.14%", after: "건강보험료의 13.90%", from: "2027년 1월 1일", href: "/health-insurance-fee-2026" },
+  { item: "최저임금", before: "시급 10,320원 (월 2,156,880원)", after: "시급 10,700원 (월 2,236,300원)", from: "2027년 1월 1일", href: "/minimum-wage-2027" },
+  { item: "프리랜서 원천징수", before: "3.3%", after: "2.2% (보험모집·의료보건·방문판매·음료품 배달은 3.3%)", from: "2027년 1월 1일 지급분", href: "/tax-reform-2026" },
+  { item: "부양가족 소득요건", before: "100만원 (근로소득만 있으면 총급여 500만원)", after: "300만원 (총급여 750만원)", from: "2027년 귀속 (2028년 연말정산)", href: "/calc/dependent-check" },
+  { item: "월세 세액공제 한도", before: "연 1,000만원", after: "연 1,400만원", from: "2027년 1월 1일 이후 낸 월세", href: "/rent-tax-credit-2026" },
+  { item: "대중교통 카드공제 40%", before: "있음", after: "폐지 (결제수단별 기본공제율 적용)", from: "2027년 사용분", href: "/tax-reform-2026" },
+  { item: "근로장려금 최대 (단독/홑벌이/맞벌이)", before: "165/285/330만원", after: "180/310/360만원", from: "2027년 소득분 (첫 신청 2027년 9월)", href: "/earned-income-credit" },
+  { item: "고용보험 (근로자)", before: "0.9%", after: "미확정 — 1.0% 인상안은 2026년 12월 25일까지 공포되지 않음", from: "공포되면 확정", href: "/social-insurance-rates-2026" },
+  { item: "공무원 보수", before: "3.5% 인상", after: "총보수 3.9% 인상 예산 통과, 봉급표는 규정 공포로 확정", from: "2027년 1월", href: "/civil-servant-pay-2027" },
 ];
 
 export default function SocialInsuranceRates2027Page() {
@@ -263,7 +281,7 @@ export default function SocialInsuranceRates2027Page() {
             {MIN_WAGE_2027.toLocaleString("ko-KR")}원(고용노동부 고시 제2026-60호)·건강보험
             총 7.19%(근로자 3.595%, 2027 동결).{" "}
             <strong className="text-navy">미확정(2026 기준 준용):</strong> 산재·고용보험 —
-            확정 고시 즉시 갱신합니다. 올해 확정 요율은{" "}
+            확정 고시 즉시 갱신합니다. 종전 요율은{" "}
             <Link
               href="/social-insurance-rates-2026"
               className="font-bold text-electric hover:underline"
@@ -286,12 +304,12 @@ export default function SocialInsuranceRates2027Page() {
             <table className="w-full text-xs sm:text-sm">
               <thead>
                 <tr className="border-b-2 border-canvas-200">
-                  <th className="py-3 px-2 text-left text-navy font-bold">연봉</th>
-                  <th className="py-3 px-2 text-right text-navy font-bold">국민연금</th>
-                  <th className="py-3 px-2 text-right text-navy font-bold">건강+장기</th>
-                  <th className="py-3 px-2 text-right text-navy font-bold">고용</th>
-                  <th className="py-3 px-2 text-right text-navy font-bold">합계</th>
-                  <th className="py-3 px-2 text-right text-navy font-bold">2026 대비</th>
+                  <th scope="col" className="py-3 px-2 text-left text-navy font-bold">연봉</th>
+                  <th scope="col" className="py-3 px-2 text-right text-navy font-bold">국민연금</th>
+                  <th scope="col" className="py-3 px-2 text-right text-navy font-bold">건강+장기</th>
+                  <th scope="col" className="py-3 px-2 text-right text-navy font-bold">고용</th>
+                  <th scope="col" className="py-3 px-2 text-right text-navy font-bold">합계</th>
+                  <th scope="col" className="py-3 px-2 text-right text-navy font-bold">2026 대비</th>
                 </tr>
               </thead>
               <tbody>
@@ -303,7 +321,7 @@ export default function SocialInsuranceRates2027Page() {
                   return (
                     <tr key={salary} className="border-b border-canvas">
                       <td className="py-3 px-2 font-bold text-navy">
-                        {(salary / 10000).toLocaleString("ko-KR")}만
+                        {salary === 100000000 ? "1억" : `${(salary / 10000).toLocaleString("ko-KR")}만`}
                       </td>
                       <td className="py-3 px-2 text-right text-muted-blue tabular-nums">
                         {ins.pension.toLocaleString("ko-KR")}
@@ -418,6 +436,59 @@ export default function SocialInsuranceRates2027Page() {
         <div className="mt-10">
           <MultiplexAd />
         </div>
+
+        {/* 2027년 월급에 영향을 주는 변화 + 다음 단계 — 마지막 광고(MultiplexAd) 아래 */}
+        <section className="mt-12" aria-labelledby="pay-changes-2027">
+          <h2 id="pay-changes-2027" className="text-xl font-black text-navy mb-2">
+            2027년 월급에 영향을 주는 변화
+          </h2>
+          <p className="text-sm text-muted-blue leading-relaxed mb-4">
+            항목 이름을 누르면 자세한 설명과 계산기로 이동합니다. 2026년 12월 25일 확인 기준입니다.
+          </p>
+          <div
+            className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white"
+            role="region"
+            aria-labelledby="pay-changes-2027"
+            tabIndex={0}
+          >
+            <table className="w-full min-w-[640px] text-xs sm:text-sm">
+              <thead>
+                <tr className="border-b-2 border-canvas-200 text-left text-navy">
+                  <th scope="col" className="py-3 px-3 font-bold">항목</th>
+                  <th scope="col" className="py-3 px-3 font-bold">2026년</th>
+                  <th scope="col" className="py-3 px-3 font-bold">2027년</th>
+                  <th scope="col" className="py-3 px-3 font-bold">적용 시점</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PAY_CHANGES_2027.map((row) => (
+                  <tr key={row.item} className="border-b border-canvas-200 last:border-0 align-top text-muted-blue">
+                    <th scope="row" className="py-3 px-3 text-left font-bold">
+                      <Link href={row.href} className="text-electric hover:underline">{row.item}</Link>
+                    </th>
+                    <td className="py-3 px-3">{row.before}</td>
+                    <td className="py-3 px-3 font-bold text-navy">{row.after}</td>
+                    <td className="py-3 px-3">{row.from}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-sm text-muted-blue leading-relaxed">
+            내 월급에 적용한 금액은{" "}
+            <Link href="/table/2027/monthly" className="font-bold text-electric hover:underline">2027 월급 실수령액 표</Link>
+            에서, 2026년에 번 소득의 연말정산 일정은{" "}
+            <Link href="/year-end-tax-2027" className="font-bold text-electric hover:underline">연말정산 2027 총정리</Link>
+            에서 확인하세요.
+          </p>
+          <p className="mt-3 text-xs text-muted-blue leading-relaxed">
+            세금 항목의 근거는 2026년 12월 22일 공포된{" "}
+            <a href="https://www.law.go.kr/법령/소득세법/(22151,20261222)" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">소득세법</a>
+            ·{" "}
+            <a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">조세특례제한법</a>
+            입니다.
+          </p>
+        </section>
 
         {/* 만든 사람과 확인 방법(G4, 운영자 승인 2026-11-01 구글 개선 5번) — 마지막 광고(MultiplexAd) 아래 컨테이너 맨 끝 */}
         <EditorialTrustNote path="/social-insurance-rates-2027" className="mt-10" />
