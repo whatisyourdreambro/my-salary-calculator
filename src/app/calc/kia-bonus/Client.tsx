@@ -33,7 +33,9 @@ const SCENARIOS = [
 ] as const;
 
 const DEFAULT_SALARY_MANWON = 500;
-const DEFAULT_KIA_STOCK = 120_000; // 기아 보통주 12만원 (2026)
+// 예시 주가, 실시간 시세가 아님 — 2026년분 주식을 넘긴 2026-11-30 종가 99,000원의 어림값
+// (DART 자기주식처분결과보고서 2026-12-01, https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000299)
+const DEFAULT_KIA_STOCK = 100_000;
 
 export default function KiaBonusClient() {
   const [scenarioId, setScenarioId] = useState<(typeof SCENARIOS)[number]["id"]>("2026-agreed");
@@ -91,6 +93,7 @@ export default function KiaBonusClient() {
             <button
               key={s.id}
               type="button"
+              aria-pressed={scenarioId === s.id && !customMode}
               onClick={() => {
                 setScenarioId(s.id);
                 setCustomMode(false);
@@ -108,6 +111,7 @@ export default function KiaBonusClient() {
         </div>
         <button
           type="button"
+          aria-pressed={customMode}
           onClick={() => setCustomMode(!customMode)}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode ? "border-primary bg-primary/10" : "border-canvas-deep hover:border-primary/40"
@@ -202,7 +206,7 @@ export default function KiaBonusClient() {
           />
         </label>
         <div className="mt-3 grid grid-cols-4 gap-2">
-          {[100_000, 120_000, 140_000, 160_000].map((p) => (
+          {[90_000, 100_000, 110_000, 120_000].map((p) => (
             <button
               key={p}
               type="button"
@@ -213,13 +217,14 @@ export default function KiaBonusClient() {
             </button>
           ))}
         </div>
-        <p className="mt-2 text-xs text-faint">2026년 평균 10~14만원 범위.</p>
+        <p className="mt-2 text-xs text-faint">지급일(2026-11-30) 종가 9만 9,000원.</p>
       </section>
 
       <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -284,7 +289,7 @@ export default function KiaBonusClient() {
           </p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
 

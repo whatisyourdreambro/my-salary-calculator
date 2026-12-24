@@ -91,6 +91,7 @@ export default function KepcoBonusClient() {
             <button
               key={s.id}
               type="button"
+              aria-pressed={scenarioId === s.id && !customMode}
               onClick={() => {
                 setScenarioId(s.id);
                 setCustomMode(false);
@@ -108,6 +109,7 @@ export default function KepcoBonusClient() {
         </div>
         <button
           type="button"
+          aria-pressed={customMode}
           onClick={() => setCustomMode(!customMode)}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode
@@ -128,6 +130,7 @@ export default function KepcoBonusClient() {
                   <button
                     key={g.grade}
                     type="button"
+                    aria-pressed={pctOverride === g.percent}
                     onClick={() => setPctOverride(g.percent)}
                     className={`py-2 rounded-md border text-xs font-bold transition ${
                       pctOverride === g.percent
@@ -231,6 +234,7 @@ export default function KepcoBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -305,7 +309,7 @@ export default function KepcoBonusClient() {
           </p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.grossBonusWon)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
 
