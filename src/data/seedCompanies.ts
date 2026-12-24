@@ -709,12 +709,17 @@ export const seedCompanies: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🔋",
  description:
- "글로벌 배터리 시장을 선도하는 2차전지 분야의 세계적 기업. LG화학에서 분사한 후 코스피 시가총액 상위권. 전기차(EV) 배터리·ESS·소형 배터리 사업 + GM·혼다 등 글로벌 합작 공장 운영. 신입 영끌 6,800만원, 시니어 1억원 수준.",
+ "글로벌 배터리 시장을 선도하는 2차전지 분야의 세계적 기업. LG화학에서 분사한 후 코스피 시가총액 상위권. 전기차(EV) 배터리·ESS·소형 배터리 사업 + GM·혼다 등 글로벌 합작 공장 운영. 신입 영끌 5,750만원, 시니어 1억원 수준.",
+ // 2026-12-25: 인센티브를 2024~2026년에 지급된 성과급 평균(연봉의 약 8%)으로 바로잡았다. 종전 28~33%는 호황기 값이었다.
+ //   평균 362%(2024) · 50%(2025) · 75%(2026) → 162% ÷ 20(월 기본급 = 연봉의 1/20) = 8.1%.
+ //   https://m.seoul.co.kr/news/2024/02/08/20240208500180 · https://tv.edaily.co.kr/News/NewsRead?NewsId=03922886645347240&Kind=257
+ // 시니어·리드 총액은 그대로 두고 base 를 올렸다 — 성과급이 50%뿐이던 2025년에도 공시 평균이 1억1,200만원(근속 8.2년, 생산직 포함)이라
+ //   그 연차의 기본 연봉은 1억원 안팎이다(https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312000217). 신입 base 는 보도된 초임이 없어 그대로, 주니어는 둘 사이다.
  salary: {
- entry: { base: 53000000, incentive: { target: 20, max: 40, avgAmount: 15000000 }, signOn: 0 },
- junior: { base: 62000000, incentive: { target: 20, max: 40, avgAmount: 18000000 } },
- senior: { base: 82000000, incentive: { target: 20, max: 40, avgAmount: 25000000 } },
- lead: { base: 105000000, incentive: { target: 20, max: 40, avgAmount: 35000000 } },
+ entry: { base: 53000000, incentive: { target: 20, max: 40, avgAmount: 4500000 }, signOn: 0 },
+ junior: { base: 70500000, incentive: { target: 20, max: 40, avgAmount: 5500000 } },
+ senior: { base: 99000000, incentive: { target: 20, max: 40, avgAmount: 8000000 } },
+ lead: { base: 129500000, incentive: { target: 20, max: 40, avgAmount: 10500000 } },
  executive: { base: 190000000, incentive: { target: 40, max: 80, avgAmount: 80000000 } },
  },
  workLife: {
@@ -725,7 +730,7 @@ export const seedCompanies: CompanyProfile[] = [
  benefits: [
  { category: "financial", title: "복지 포인트", description: "연 200만원 지급", value: 2000000 },
  { category: "health", title: "의료비 지원", description: "본인/가족 실비 지원, 종합검진 연 1회", value: 1000000 },
- { category: "financial", title: "성과급 PS", description: "전년 실적 연동, 호황기 기본급 870% 사례", value: 18000000 },
+ { category: "financial", title: "성과급 PS", description: "전년 실적 연동, 호황기 기본급 870% 사례", value: 8000000 },
  { category: "family", title: "사택·기숙사", description: "오창·대전 근무자 사택 + 자녀 학자금", value: 12000000 },
  { category: "growth", title: "해외 법인 파견", description: "미국·폴란드·인도네시아 공장 파견 기회", value: 0 },
  ],
@@ -746,6 +751,6 @@ export const seedCompanies: CompanyProfile[] = [
  "공장 근무 시 교대 근무 비중",
  ],
  },
- lastUpdated: "2026-05-22",
+ lastUpdated: "2026-12-25",
  },
 ];

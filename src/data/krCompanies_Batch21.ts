@@ -8,6 +8,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "⚙️",
     description: "삼성전자 자회사. 반도체 세정·포토·식각 장비 삼성 반도체 라인에 공급. 국내 반도체 장비 1위.",
+    // 2026-12-25 검토: 최근 3년 가운데 보도된 OPI 는 2026년 지급분 20%뿐이고(https://www.gdtimes.kr/1281106) 초임 보도도 없어 연봉표는 그대로 둔다. 공시 평균 1억1,600만원(근속 11년)보다 높은 추정이다.
     salary: {
       entry: { base: 65000000, incentive: { target: 20, max: 50, avgAmount: 15000000 } },
       junior: { base: 80000000, incentive: { target: 20, max: 50, avgAmount: 20000000 } },
@@ -41,6 +42,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     tier: "startup",
     logo: "🔬",
     description: "CVD·ALD 반도체 증착 장비 전문기업. 삼성·SK하이닉스 등에 납품하는 독립계 반도체 장비 1위.",
+    // 2026-12-25 검토: 초임·성과급 지급률 보도가 없어 연봉표는 그대로 둔다. 공시 평균 8,600만원(근속 7.6년)은 설비 인력을 포함한 전 직원 값이고, 이 표는 그보다 높은 추정이다.
     salary: {
       entry: { base: 58000000, incentive: { target: 15, max: 40, avgAmount: 10000000 } },
       junior: { base: 72000000, incentive: { target: 18, max: 45, avgAmount: 15000000 } },

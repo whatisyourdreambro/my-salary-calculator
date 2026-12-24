@@ -204,17 +204,21 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🔌",
  description: "Digital Innovation Partner.",
+ // 2026-12-25: 인센티브를 2024~2026년에 지급된 성과급 평균(연봉의 약 11%)으로 바로잡았다. 종전 19~32%는 지급률 보도보다 훨씬 높았다.
+ //   월 기본급의 240%(2024) · 220%(2025) · 188%(2026) → 평균 216% ÷ 20(월 기본급 = 연봉의 1/20) = 10.8%.
+ //   https://biz.chosun.com/it-science/ict/2026/01/30/JM7HV2H4OVDB3FSAP3KETJ7BZ4/
+ // 신입 base 는 그대로 — 보도된 초봉 5,000만원은 2022년 값이다(https://www.etnews.com/20220415000161).
  salary: {
- entry: { base: 52000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
- junior: { base: 64000000, incentive: { target: 15, max: 30, avgAmount: 15000000 } },
- senior: { base: 86000000, incentive: { target: 15, max: 30, avgAmount: 25000000 } },
- lead: { base: 110000000, incentive: { target: 15, max: 30, avgAmount: 35000000 } },
+ entry: { base: 52000000, incentive: { target: 15, max: 30, avgAmount: 5500000 } },
+ junior: { base: 64000000, incentive: { target: 15, max: 30, avgAmount: 7000000 } },
+ senior: { base: 86000000, incentive: { target: 15, max: 30, avgAmount: 9000000 } },
+ lead: { base: 110000000, incentive: { target: 15, max: 30, avgAmount: 12000000 } },
  executive: { base: 200000000, incentive: { target: 30, max: 60, avgAmount: 70000000 } },
  },
  workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "거점 오피스" } },
  benefits: [{ category: "growth", title: "기술 수당", description: "기술 등급별 수당", value: 2000000 }, { category: "lifestyle", title: "LG 할인", description: "계열사 할인", value: 2000000 }],
  culture: { score: 8.3, keywords: ["기술", "SI", "성장"], pros: ["DX 기술 중심 성장", "LG 계열사 혜택", "비교적 젊은 문화"], cons: ["을의 설움 (SI)", "프로젝트 마감 압박"] },
- lastUpdated: "2025-11-23",
+ lastUpdated: "2026-12-25",
  },
  {
  id: "sk-cc",
