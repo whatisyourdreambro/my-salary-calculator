@@ -58,7 +58,7 @@ describe("/calc/smb-income-tax-break — 청년 연령 문구 (calc-04-F16)", ()
     typeAge(tree, "3"); tree = render(SmbTaxBreakClient);
     const line = ageLine(tree);
     expect(text(line)).toBe("만 15세 미만 — 청년 요건(만 15~34세) 미충족");
-    expect(String(line.props.className)).toContain("text-red-500");
+    expect(String(line.props.className)).toContain("text-red-600");
     for (const age of ["1", "14"]) {
       typeAge(tree, age); tree = render(SmbTaxBreakClient);
       expect(text(ageLine(tree)), age).toBe("만 15세 미만 — 청년 요건(만 15~34세) 미충족");

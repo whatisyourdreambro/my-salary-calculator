@@ -163,10 +163,10 @@ export default function VoluntaryRetirementClient() {
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold tracking-tight text-faint-blue">법정퇴직금</span>
             <div className="flex gap-1.5" role="group" aria-label="법정퇴직금 입력 방식">
-              <button type="button" onClick={() => setSevMode("auto")} className={toggleBtn(sevMode === "auto")}>
+              <button type="button" aria-pressed={sevMode === "auto"} onClick={() => setSevMode("auto")} className={toggleBtn(sevMode === "auto")}>
                 자동 추정
               </button>
-              <button type="button" onClick={() => setSevMode("manual")} className={toggleBtn(sevMode === "manual")}>
+              <button type="button" aria-pressed={sevMode === "manual"} onClick={() => setSevMode("manual")} className={toggleBtn(sevMode === "manual")}>
                 직접 입력
               </button>
             </div>
@@ -199,10 +199,10 @@ export default function VoluntaryRetirementClient() {
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-bold tracking-tight text-faint-blue">희망퇴직 위로금</span>
             <div className="flex gap-1.5" role="group" aria-label="위로금 입력 방식">
-              <button type="button" onClick={() => setCompMode("months")} className={toggleBtn(compMode === "months")}>
+              <button type="button" aria-pressed={compMode === "months"} onClick={() => setCompMode("months")} className={toggleBtn(compMode === "months")}>
                 월급 × N개월
               </button>
-              <button type="button" onClick={() => setCompMode("amount")} className={toggleBtn(compMode === "amount")}>
+              <button type="button" aria-pressed={compMode === "amount"} onClick={() => setCompMode("amount")} className={toggleBtn(compMode === "amount")}>
                 금액 직접 입력
               </button>
             </div>

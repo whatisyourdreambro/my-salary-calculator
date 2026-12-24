@@ -13,10 +13,10 @@ function toEok(n: number): string {
   if (n >= 100_000_000) {
     const eok = Math.floor(n / 100_000_000);
     const man = Math.floor((n % 100_000_000) / 10_000);
-    return man > 0 ? `${eok}억 ${man.toLocaleString()}만원` : `${eok}억원`;
+    return man > 0 ? `${eok}억 ${man.toLocaleString("ko-KR")}만원` : `${eok}억원`;
   }
-  if (n >= 10_000) return `${Math.floor(n / 10_000).toLocaleString()}만원`;
-  return `${n.toLocaleString()}원`;
+  if (n >= 10_000) return `${Math.floor(n / 10_000).toLocaleString("ko-KR")}만원`;
+  return `${fmt(n)}원`;
 }
 
 function formatInput(raw: string): string {

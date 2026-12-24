@@ -6,7 +6,7 @@
 //         전통시장 40% / 대중교통 40%
 // 한도: 2026년 귀속부터 자녀 수(최대 2명분)에 따라 기본공제 한도 상향 신규 적용
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import {
   TAX_BRACKETS_2026,
   earnedIncomeDeduction2026,
@@ -40,7 +40,6 @@ interface MoneyFieldProps {
   onChange: (v: number) => void;
   hint?: string;
   step?: number;
-  ariaLabel?: string;
 }
 
 function MoneyField({
@@ -49,23 +48,24 @@ function MoneyField({
   onChange,
   hint,
   step = 100_000,
-  ariaLabel,
 }: MoneyFieldProps) {
+  const id = useId();
   return (
     <div>
-      <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+      <label htmlFor={id} className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
         {label}
       </label>
       <NumberInput
+        id={id}
         type="number"
         value={value}
         onChange={(e) => onChange(Math.max(0, Number(e.target.value) || 0))}
         min={0}
         step={step}
         className="w-full px-4 py-3 rounded-xl border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-800 text-navy dark:text-canvas-50 font-bold text-lg focus:outline-none focus:border-electric"
-        aria-label={ariaLabel || label}
+        aria-describedby={hint ? `${id}-hint` : undefined}
       />
-      {hint && <p className="mt-1.5 text-xs text-faint-blue">{hint}</p>}
+      {hint && <p id={`${id}-hint`} className="mt-1.5 text-xs text-faint-blue">{hint}</p>}
     </div>
   );
 }
@@ -102,7 +102,8 @@ export default function CreditCardDeductionClient() {
       salary - earnedIncomeDeduction2026(salary) - 1_500_000
     );
     const rate = marginalRate(estTaxable);
-    const saving = r.finalDeduction * rate * 1.1;
+    // 공제는 과세표준을 0 아래로 내리지 못한다 — 과세표준이 없는 총급여에서 절세액이 나오던 것 정정 (2026-12-25)
+    const saving = Math.min(r.finalDeduction, estTaxable) * rate * 1.1;
 
     return {
       isLow: r.isLowSalary,
@@ -161,16 +162,15 @@ export default function CreditCardDeductionClient() {
                 ? "7,000만원 이하: 문화비 30% 공제 대상"
                 : "7,000만원 초과: 문화비 공제 제외, 기본한도 250만원부터"
             }`}
-            ariaLabel="연간 총급여"
           />
         </div>
 
         {/* 2단계 — 자녀 수 (2026 귀속 한도 상향) */}
         <div {...measurement.inputProps} className="mb-5">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <p id="card-children-label" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             2. 자녀 수 (손자녀 포함 — 2026년 귀속부터 한도 상향)
-          </label>
-          <div className="grid grid-cols-3 gap-2 p-1 bg-canvas-100 dark:bg-canvas-800 rounded-2xl">
+          </p>
+          <div role="group" aria-labelledby="card-children-label" className="grid grid-cols-3 gap-2 p-1 bg-canvas-100 dark:bg-canvas-800 rounded-2xl">
             {[
               { v: 0, label: "없음" },
               { v: 1, label: "1명" },
@@ -179,6 +179,7 @@ export default function CreditCardDeductionClient() {
               <button
                 key={opt.v}
                 type="button"
+                aria-pressed={children === opt.v}
                 onClick={() => setChildren(opt.v)}
                 className={`py-2 px-3 rounded-xl text-sm font-bold transition-all ${
                   children === opt.v
@@ -198,32 +199,28 @@ export default function CreditCardDeductionClient() {
 
         {/* 3단계 — 결제수단별 사용액 */}
         <p className="text-sm font-bold text-navy dark:text-canvas-100 mb-3">
-          3. 올해 사용액 (공제 대상 금액만, 원)
+          3. 2026년 사용액 (공제 대상만, 원)
         </p>
         <div {...measurement.inputProps} className="grid sm:grid-cols-2 gap-4 mb-2">
           <MoneyField
             label="신용카드 (15%)"
             value={credit}
             onChange={setCredit}
-            ariaLabel="신용카드 사용액"
           />
           <MoneyField
             label="체크카드·선불·현금영수증 (30%)"
             value={checkCash}
             onChange={setCheckCash}
-            ariaLabel="체크카드·현금영수증 사용액"
           />
           <MoneyField
             label="전통시장 (40%)"
             value={traditional}
             onChange={setTraditional}
-            ariaLabel="전통시장 사용액"
           />
           <MoneyField
             label="대중교통 (40%)"
             value={transit}
             onChange={setTransit}
-            ariaLabel="대중교통 이용액"
           />
           {result.isLow && (
             <MoneyField
@@ -231,7 +228,6 @@ export default function CreditCardDeductionClient() {
               value={culture}
               onChange={setCulture}
               hint="총급여 7,000만원 이하만. 헬스장·수영장 시설이용료 포함(PT 등 강습 결합 결제는 50%만 산입)"
-              ariaLabel="문화비 사용액"
             />
           )}
         </div>
@@ -408,7 +404,9 @@ export default function CreditCardDeductionClient() {
                 {(result.rate * 100).toFixed(0)}%) × 1.1(지방소득세 포함) ≈{" "}
                 {fmt(result.saving)}원. 한계세율은 총급여에서 근로소득공제와 본인
                 인적공제(150만원)만 뺀 간이 과세표준 기준 추정치로, 실제 개인별
-                공제 항목에 따라 달라질 수 있습니다.
+                공제 항목에 따라 달라질 수 있습니다. 공제액이 간이 과세표준보다
+                크면 과세표준까지만 계산하며, 근로소득세액공제로 이미 줄어든
+                세금은 반영하지 않아 총급여가 낮을수록 실제 절세액은 더 적습니다.
               </p>
             </div>
           </details>
@@ -418,7 +416,7 @@ export default function CreditCardDeductionClient() {
           ※ 조세특례제한법 제126조의2에 따른 2026년 귀속(2027년 초 연말정산)
           현행법 기준 간이 계산입니다. 세금·공과금, 통신요금, 신차 구입비, 해외
           사용분 등 공제 제외 항목은 빼고 입력해야 정확합니다. 실제 공제액은
-          국세청 홈택스 연말정산 미리보기에서 확인하세요.
+          국세청 홈택스에서 확인하세요.
         </p>
       </div>
     </section>

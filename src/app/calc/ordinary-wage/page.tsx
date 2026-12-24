@@ -32,7 +32,7 @@ const FAQ_ITEMS = [
   {
     question: "통상임금이 오르면 무엇이 달라지나요?",
     answer:
-      "연장근로(×1.5)·야간근로(+0.5 가산)·휴일근로(8시간 이내 ×1.5, 초과 ×2.0) 수당과 미사용 연차수당(1일 통상임금 × 일수), 해고예고수당이 전부 통상임금에 비례해 늘어납니다. 정기상여금이 통상임금에 포함되면 이 수당들이 함께 오르는 구조입니다.",
+      "연장근로(×1.5)·야간근로(+0.5 가산)·휴일근로(8시간 이내 ×1.5, 초과 ×2.0) 수당과 미사용 연차수당(1일 통상임금 × 일수), 해고예고수당이 전부 통상임금에 비례해 늘어납니다. 정기상여금이 통상임금에 포함되면 이 수당들이 함께 오르는 구조입니다. 다만 상시 4명 이하 사업장에는 가산수당(근로기준법 제56조)과 연차유급휴가(제60조) 규정이 적용되지 않습니다(같은 법 시행령 제7조·별표 1).",
   },
   {
     question: "어떤 수당이 통상임금에 포함되나요?",
@@ -69,13 +69,13 @@ export default function OrdinaryWagePage() {
         <div className="max-w-3xl mx-auto">
           <header className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-5 bg-electric-10 text-electric border border-electric-30">
-              <Scale size={12} /> 2024 전합 판결 반영
+              <Scale size={12} /> 2024 판결 반영
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50" style={{ letterSpacing: "-0.04em" }}>
               통상임금 계산기
             </h1>
             <p className="text-lg font-medium text-muted-blue dark:text-canvas-300">
-              시간급 통상임금과 <strong className="text-electric">연장·야간·휴일·연차수당</strong> 파급액 즉시 계산
+              시간급 통상임금과 <strong className="text-electric">연장·야간·휴일·연차수당</strong> 즉시 계산
             </p>
           </header>
 

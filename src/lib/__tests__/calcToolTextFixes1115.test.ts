@@ -106,11 +106,12 @@ describe("calc-02-F16 1/1 전환 리허설 — 포인터 2027 모킹", () => {
   });
 });
 
-describe("calc-04-F16 중소기업 감면 — 연장 횟수", () => {
-  it("본문은 '세 차례'가 아니라 '수차례'(적용기한이 네 번 이상 늦춰짐)", async () => {
+describe("calc-04-F16 중소기업 감면 — 적용기한", () => {
+  it("본문은 연장 횟수를 세지 않고 공포된 적용기한(2029년 말)을 적는다", async () => {
     const out = await html(() => import("@/app/calc/smb-income-tax-break/page"));
     expect(out).not.toContain("세 차례");
-    expect(out).toContain("이 제도는 지금까지 수차례 연장되어 왔지만");
+    // 2026-12-22 공포(법률 제22152호)로 2029-12-31까지 연장 — 종전 "수차례 연장되어 왔지만" 문단을 바꿨다.
+    expect(out).toContain("적용기한이 2029년 말까지 3년 늘었습니다");
     expect(read("src/app/calc/smb-income-tax-break/page.tsx")).not.toContain("3회 연장");
     expect(read("src/lib/smbTaxBreak.ts")).not.toContain("3회 연장");
   });
