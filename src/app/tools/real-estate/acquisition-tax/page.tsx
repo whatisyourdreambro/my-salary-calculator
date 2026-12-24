@@ -1,6 +1,5 @@
 "use client";
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { Home, Info } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import NumberInput from "@/components/NumberInput";
@@ -43,6 +42,8 @@ export default function AcquisitionTaxPage() {
  ))}
  </div>
  </div>
+ {/* 토지는 주택 중과 대상이 아니라 이 선택이 결과를 바꾸지 않는다 */}
+ {propType !== "land" && (
  <div>
  <label id="acq-holding-label" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">주택 보유 현황</label>
  <div className="grid grid-cols-2 gap-2" role="group" aria-labelledby="acq-holding-label">
@@ -54,12 +55,13 @@ export default function AcquisitionTaxPage() {
  ))}
  </div>
  </div>
+ )}
  </div>
  {propType !== "land" && (
  <div>
  <label id="acq-area-label" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">전용면적 (농어촌특별세 기준)</label>
  <div className="grid grid-cols-2 gap-2" role="group" aria-labelledby="acq-area-label">
- {[{v:false,l:"85㎡ 이하 (농특세 면제)"},{v:true,l:"85㎡ 초과 (농특세 0.2%)"}].map(t => (
+ {[{v:false,l:"85㎡ 이하 (농특세 면제)"},{v:true,l:`85㎡ 초과 (농특세 ${isFirst ? "0.2" : "0.6"}%)`}].map(t => (
  <button key={String(t.v)} type="button" aria-pressed={isOver85 === t.v} onClick={() => setIsOver85(t.v)}
  className={`py-2.5 rounded-xl text-xs font-bold border transition-all ${isOver85 === t.v ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>
  {t.l}
@@ -70,9 +72,8 @@ export default function AcquisitionTaxPage() {
  )}
  </div>
 
- <motion.div key={r.total} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
- className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
- <div className="bg-primary p-8 text-center">
+ <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
+ <div role="status" className="bg-primary p-8 text-center">
  <p className="text-navy/70 text-xs font-black uppercase tracking-widest mb-2">취득세 합계</p>
  <p className="text-5xl font-black text-navy tracking-tight">{fmt(r.total)}<span className="text-2xl ml-1">원</span></p>
  <p className="text-navy/70 text-sm mt-2">적용 세율: {r.taxRate.toFixed(2)}%</p>
@@ -104,7 +105,7 @@ export default function AcquisitionTaxPage() {
  </div>
  ))}
  </div>
- </motion.div>
+ </div>
 
  {/* 결과 직하 광고 */}
  <CalcResultAd />

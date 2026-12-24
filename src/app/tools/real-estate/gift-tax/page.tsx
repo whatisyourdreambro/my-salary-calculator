@@ -1,6 +1,5 @@
 "use client";
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { Heart, Info } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import NumberInput from "@/components/NumberInput";
@@ -28,11 +27,16 @@ function calcGiftTax(
  // 혼인·출산 증여공제: 직계존속 → 직계비속 증여 시 기본공제와 별도로 1억원 추가 (통합 한도)
  if (relation === "child" && isMarriageBirth) deduction += 100_000_000;
 
- const taxableAmount = Math.max(0, amount - deduction);
+ // 공제는 받은 금액까지만 (상속세 및 증여세법 제53조 — 과세가액을 넘는 공제는 없다)
+ deduction = Math.min(deduction, amount);
+
+ const taxableAmount = amount - deduction;
 
  let tax = 0;
  let marginalRate = 0;
- if (taxableAmount <= 100_000_000) { tax = taxableAmount * 0.10; marginalRate = 10; }
+ // 과세표준 50만원 미만은 증여세를 부과하지 않는다 (같은 법 제55조 제2항)
+ if (taxableAmount < 500_000) { tax = 0; marginalRate = 0; }
+ else if (taxableAmount <= 100_000_000) { tax = taxableAmount * 0.10; marginalRate = 10; }
  else if (taxableAmount <= 500_000_000) { tax = 10_000_000 + (taxableAmount - 100_000_000) * 0.20; marginalRate = 20; }
  else if (taxableAmount <= 1_000_000_000) { tax = 90_000_000 + (taxableAmount - 500_000_000) * 0.30; marginalRate = 30; }
  else if (taxableAmount <= 3_000_000_000) { tax = 240_000_000 + (taxableAmount - 1_000_000_000) * 0.40; marginalRate = 40; }
@@ -77,15 +81,15 @@ export default function GiftTaxPage() {
  <div className="bg-white border border-canvas rounded-2xl p-8 mb-6 shadow-sm space-y-6">
  <div>
  <label htmlFor="gift-tax-amount" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">증여 금액 (원)</label>
- <NumberInput id="gift-tax-amount" type="number" inputMode="numeric" value={amount} onChange={e => setAmount(Number(e.target.value))}
+ <NumberInput id="gift-tax-amount" allowNegative={false} type="number" inputMode="numeric" value={amount} onChange={e => setAmount(Number(e.target.value))}
  className="w-full border border-canvas rounded-xl px-4 py-3.5 text-xl font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
  <p className="text-xs text-faint-blue mt-1.5">{fmt(amount)}원 ({(amount / 100_000_000).toFixed(2)}억원)</p>
  </div>
  <div>
- <label className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">증여 관계</label>
- <div className="grid grid-cols-2 gap-2">
+ <label id="gift-relation-label" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">받는 사람</label>
+ <div className="grid grid-cols-2 gap-2" role="group" aria-labelledby="gift-relation-label">
  {relations.map(r => (
- <button key={r.v} onClick={() => setRelation(r.v as "spouse" | "child" | "parent" | "other")}
+ <button key={r.v} type="button" aria-pressed={relation === r.v} onClick={() => setRelation(r.v as "spouse" | "child" | "parent" | "other")}
  className={`p-4 rounded-xl border text-left transition-all ${relation === r.v ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary hover:bg-primary/5"}`}>
  <p className="font-bold text-sm">{r.l}</p>
  <p className={`text-xs mt-0.5 ${relation === r.v ? "text-white/70" : "text-faint-blue"}`}>공제한도: {r.deduct}</p>
@@ -96,10 +100,10 @@ export default function GiftTaxPage() {
  {relation === "child" && (
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
  <div>
- <label className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">수증자(받는 자녀) 연령</label>
- <div className="grid grid-cols-2 gap-2">
+ <label id="gift-age-label" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">수증자(받는 자녀) 연령</label>
+ <div className="grid grid-cols-2 gap-2" role="group" aria-labelledby="gift-age-label">
  {[{v:false,l:"성년 (5천만원)"},{v:true,l:"미성년 (2천만원)"}].map(t => (
- <button key={String(t.v)} onClick={() => setIsMinor(t.v)}
+ <button key={String(t.v)} type="button" aria-pressed={isMinor === t.v} onClick={() => setIsMinor(t.v)}
  className={`py-2.5 rounded-xl text-xs font-bold border transition-all ${isMinor === t.v ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>
  {t.l}
  </button>
@@ -107,10 +111,10 @@ export default function GiftTaxPage() {
  </div>
  </div>
  <div>
- <label className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">혼인·출산 공제 (+1억원)</label>
- <div className="grid grid-cols-2 gap-2">
+ <label id="gift-marriage-label" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">혼인·출산 공제 (+1억원)</label>
+ <div className="grid grid-cols-2 gap-2" role="group" aria-labelledby="gift-marriage-label">
  {[{v:false,l:"해당 없음"},{v:true,l:"적용 (+1억원)"}].map(t => (
- <button key={String(t.v)} onClick={() => setIsMarriageBirth(t.v)}
+ <button key={String(t.v)} type="button" aria-pressed={isMarriageBirth === t.v} onClick={() => setIsMarriageBirth(t.v)}
  className={`py-2.5 rounded-xl text-xs font-bold border transition-all ${isMarriageBirth === t.v ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>
  {t.l}
  </button>
@@ -121,9 +125,8 @@ export default function GiftTaxPage() {
  )}
  </div>
 
- <motion.div key={r.finalTax} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
- className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
- <div className="bg-primary p-8 text-center">
+ <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
+ <div role="status" className="bg-primary p-8 text-center">
  <p className="text-navy/70 text-xs font-black uppercase tracking-widest mb-2">납부 증여세 (신고세액공제 적용)</p>
  <p className="text-5xl font-black text-navy tracking-tight">{fmt(r.finalTax)}<span className="text-2xl ml-1">원</span></p>
  <p className="text-navy/70 text-sm mt-2">한계세율: {r.marginalRate}% · 실수령: {fmt(net)}원</p>
@@ -143,7 +146,7 @@ export default function GiftTaxPage() {
  </div>
  ))}
  </div>
- </motion.div>
+ </div>
 
  {/* 결과 직하 광고 */}
  <CalcResultAd />

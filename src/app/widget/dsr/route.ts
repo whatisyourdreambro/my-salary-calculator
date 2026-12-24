@@ -13,7 +13,7 @@ export const dynamic = "force-static";
 
 function buildHtml(): string {
   return widgetShell({
-    title: "2026 DSR 대출 한도 계산기 — 머니샐러리",
+    title: "DSR 대출 한도 계산기 — 머니샐러리",
     bodyHtml: `  <p class="title">🏠 DSR 40% <span>대출 한도</span> 계산기</p>
   <div class="row">
     <label for="yearly">연소득</label>
@@ -36,7 +36,7 @@ function buildHtml(): string {
     <span class="label">월 원리금 한도</span>
     <span class="value" id="monthly">—</span>
   </div>
-  <p class="note">DSR 40%·원리금균등 기준 추정치입니다. 기존 대출 원리금이 있으면 한도가 줄어들며, 은행·규제지역별 기준이 다를 수 있습니다.</p>`,
+  <p class="note">DSR 40%·원리금균등 기준 추정치입니다. 스트레스 금리와 기존 대출 원리금을 넣지 않아 실제 한도는 더 작을 수 있습니다.</p>`,
     script: `(function () {
   var RATIO = ${DSR_RATIO};
   var yearly = document.getElementById("yearly");

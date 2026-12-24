@@ -14,7 +14,7 @@ import ToolHubPage, { type HubCategory } from "@/components/tool/ToolHubPage";
 export const metadata: Metadata = buildPageMetadata({
   title: "부동산 계산기 모음 2026 | 취득세·증여세·DSR·LTV·전세 - 머니샐러리",
   description:
-    "취득세, 증여세, 양도소득세부터 DSR·LTV 대출 한도, 전세자금대출, 주택청약까지 부동산 계산기 13종을 2026년 기준으로 무료 제공합니다.",
+    "취득세, 증여세, 양도소득세부터 DSR·LTV 대출 비율, 전세자금대출, 주택청약까지 부동산 계산기 13종을 2026년 기준으로 무료 제공합니다.",
   path: "/tools/real-estate",
 });
 
@@ -29,10 +29,10 @@ const CATEGORIES: HubCategory[] = [
     ],
   },
   {
-    title: "대출 한도 계산기",
+    title: "대출 계산기",
     items: [
-      { title: "DSR 한도 계산기", desc: "총부채원리금상환비율", href: "/tools/real-estate/dsr", icon: Percent },
-      { title: "LTV 담보인정비율", desc: "주택담보대출 가능액 계산", href: "/tools/real-estate/ltv", icon: Scale },
+      { title: "DSR 계산기", desc: "총부채원리금상환비율", href: "/tools/real-estate/dsr", icon: Percent },
+      { title: "LTV 담보인정비율", desc: "주택담보대출 비율 계산", href: "/tools/real-estate/ltv", icon: Scale },
       { title: "주택담보대출 계산기", desc: "월 상환액·총이자 시뮬레이션", href: "/home-loan", icon: Building2, isHot: true },
       { title: "월 상환액 간편계산", desc: "금리·기간별 원리금", href: "/calc/mortgage-monthly-quick", icon: Calculator },
     ],
@@ -69,7 +69,7 @@ export default function RealEstateToolsHubPage() {
         { label: "전체 계산기 보기", href: "/tools" },
       ]}
       seoHeading="부동산 세금과 대출 한도, 어디까지 계산되나요"
-      seoBody="취득세는 주택 수와 조정대상지역 여부에 따라 세율이 달라지고, 증여세는 증여자와의 관계별 공제한도가 각각 다릅니다. DSR은 모든 금융권 대출의 연간 원리금 상환액을 연소득으로 나눈 값이며 LTV는 담보 가치 대비 대출 가능 금액의 비율입니다. 머니샐러리의 부동산 계산기는 이 기준을 2026년 현행 규정으로 반영합니다. 다만 실제 취득세율·대출 한도는 개별 물건과 금융기관 심사 기준에 따라 달라질 수 있으므로 계약 전에는 반드시 관할 지자체와 금융기관에 확인하시기 바랍니다."
+      seoBody="취득세는 주택 수와 조정대상지역 여부에 따라 세율이 달라지고, 증여세는 증여자와의 관계별 공제한도가 각각 다릅니다. DSR은 모든 금융권 대출의 연간 원리금 상환액을 연소득으로 나눈 값이며 LTV는 담보 가치 대비 대출 가능 금액의 비율입니다. 머니샐러리의 부동산 계산기는 이 기준을 2026년 규정으로 반영합니다. 다만 실제 취득세율·대출 한도는 개별 물건과 금융기관 심사 기준에 따라 달라질 수 있으므로 계약 전에는 반드시 관할 지자체와 금융기관에 확인하시기 바랍니다."
     />
   );
 }

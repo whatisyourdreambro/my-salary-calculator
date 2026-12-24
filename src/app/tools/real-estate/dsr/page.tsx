@@ -172,19 +172,19 @@ export default function DsrPage() {
           </h2>
           <ul className="space-y-1 text-muted-blue leading-relaxed">
             <li>
-              • <strong>연소득 3,000만원</strong> → 40%
+              <strong>연소득 3,000만원</strong> → 40%
             </li>
             <li>
-              • <strong>연소득 5,000만원</strong> → 24%
+              <strong>연소득 5,000만원</strong> → 24%
             </li>
             <li>
-              • <strong>연소득 8,000만원</strong> → 15%
+              <strong>연소득 8,000만원</strong> → 15%
             </li>
             <li>
-              • <strong>연소득 1억원</strong> → 12%
+              <strong>연소득 1억원</strong> → 12%
             </li>
             <li>
-              • <strong>연소득 1.5억원</strong> → 8%
+              <strong>연소득 1.5억원</strong> → 8%
             </li>
           </ul>
           <p className="text-muted-blue leading-relaxed">

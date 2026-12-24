@@ -32,7 +32,7 @@ describe("(2) 연말정산 위젯 — 빈 칸·2억 초과에서 '예상 추가 
     [{ salary: "25000", prepaid: "200" }, "2억 초과"],
   ])("%j", async (values, valueText) => {
     const el = await calculator(getYearEndTax, values);
-    expect(el("resLabel").textContent).toBe("올해 결정세액(추정)");
+    expect(el("resLabel").textContent).toBe("결정세액(추정)");
     expect(el("res").className).toBe("value");
     expect(el("res").textContent + el("res").innerHTML).toContain(valueText);
   });

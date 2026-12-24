@@ -20,7 +20,7 @@ import { WIDGET_HEADERS, widgetShell } from "../shared";
 export const dynamic = "force-static";
 
 
-// 확정 차기(기본 표시) / 현행(병기) — 갱신 슬롯: 연도 전환 시 이 두 줄만 교체
+// 기본 표시 연도 / 병기 연도 — 라벨은 연도와 적용 기간만 적어 해가 바뀌어도 맞다. 갱신 슬롯: 이듬해 고시 뒤 이 두 줄 교체
 const NEXT = MINIMUM_WAGE_2027;
 const CURRENT = MINIMUM_WAGE_2026;
 
@@ -29,9 +29,9 @@ const won = (n: number) => n.toLocaleString("ko-KR");
 function buildHtml(): string {
   return widgetShell({
     title: `${NEXT.year} 최저임금 시급 ${won(NEXT.hourly)}원 — 머니샐러리`,
-    bodyHtml: `  <p class="title">⏰ ${NEXT.year} 최저임금 <span>시급 ${won(NEXT.hourly)}원</span> 확정</p>
+    bodyHtml: `  <p class="title">⏰ ${NEXT.year} 최저임금 <span>시급 ${won(NEXT.hourly)}원</span></p>
   <div class="result">
-    <span class="label">${NEXT.year} 확정 (${NEXT.year}.1.1~)</span>
+    <span class="label">${NEXT.year} (${NEXT.year}.1.1~)</span>
     <span class="value">시급 ${won(NEXT.hourly)}<small>원</small></span>
   </div>
   <div class="result minor">
@@ -39,7 +39,7 @@ function buildHtml(): string {
     <span class="value">${won(NEXT.monthly)}<small>원</small></span>
   </div>
   <div class="result minor">
-    <span class="label">${CURRENT.year} 현행 (~${CURRENT.year}.12.31)</span>
+    <span class="label">${CURRENT.year} (~${CURRENT.year}.12.31)</span>
     <span class="value">시급 ${won(CURRENT.hourly)}<small>원</small> · 월 ${won(CURRENT.monthly)}<small>원</small></span>
   </div>
   <div class="row">
