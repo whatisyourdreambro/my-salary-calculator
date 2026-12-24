@@ -60,7 +60,7 @@ const KERN: Record<string, [number, number, number]> = {
 };
 const KERN_CHECKED = new Set([
   " (", " 1", " 2", " 3", " 5", " 9", " O", " T", " —", " →", "% ", "%(", "%)", "%·", "(2", ") ", ", ", ",0", "/3", "0%",
-  "00", "02", "1 ", "1,", "10", "11", "12", "17", "2/", "20", "25", "26", "27", "30", "31", "5%", "7 ", "70", "90", "? ",
+  "00", "02", "1 ", "1,", "10", "11", "12", "15", "17", "2/", "20", "25", "26", "27", "30", "31", "5%", "7 ", "70", "90", "? ",
   "AI", "I ", "IR", "OP", "PI", "P·", "RP", "TA", "— ", "→ ",
 ]);
 
@@ -262,15 +262,16 @@ describe("12월 세트(DEC) — 12/1 자동 전환 때 지금 세트(OCT)보다 
       "/tools/finance/irp": "/rent-tax-credit-2026",
     });
   });
-  it("줄인 문구는 고치기 전 문구보다 좁고, 사실(12/31 귀속연도 끝·총급여 25% 문턱)은 그대로다", () => {
+  it("줄인 문구는 고치기 전 문구보다 좁고, 1월 1일을 넘겨도 맞는 말이다(12월·12/31·내년 없음)", () => {
     const changed: [Kind, string, string][] = [
       ["heading", "연말정산 12/31 마감 전 체크 — 12월 시즌 체크리스트", SEASONAL_LINKS_DEC.heading],
       ["desc", "일정·계산기·단계별 로드맵 — 12/31 전 마지막 점검", SEASONAL_LINKS_DEC.links[0].description],
       ["desc", "총급여 25% 문턱 넘겼나? 연말 결제수단별 공제율·한도 확인", SEASONAL_LINKS_DEC.links[2].description],
     ];
     for (const [kind, before, after] of changed) expect(total(after, kind)).toBeLessThan(total(before, kind));
-    expect(SEASONAL_LINKS_DEC.heading).toBe("연말정산 마감 전 — 12월 시즌 체크리스트");
-    expect(SEASONAL_LINKS_DEC.links[0].description).toBe("단계별 로드맵 — 12/31 전 점검");
+    expect(SEASONAL_LINKS_DEC.heading).toBe("연말정산 준비 — 이번 시즌 체크리스트");
+    expect(SEASONAL_LINKS_DEC.links[0].description).toBe("단계별 로드맵 — 일정 점검");
+    for (const s of setTexts(SEASONAL_LINKS_DEC)) expect(s).not.toMatch(/12월|12\/31|내년|올해/);
     expect(SEASONAL_LINKS_DEC.links[2].description).toBe(SEASONAL_LINKS_OCT.links[2].description);
   });
 });
@@ -290,7 +291,7 @@ describe("1월 세트(JAN) — 수동 전환 때 줄인 12월 세트(DEC)보다 
   it("제목·카드·상자 높이 모두 12월 세트 이하 (짝: 환급금 계산기 ← IRP 계산기)", () => {
     expectNoTallerThan(SEASONAL_LINKS_DEC, SEASONAL_LINKS_JAN, { "/year-end-tax": "/tools/finance/irp" });
   });
-  it("줄인 문구는 고치기 전보다 좁고, 날짜는 넣지 않았다(간소화 개통일 미발표)", () => {
+  it("줄인 문구는 고치기 전보다 좁고, 날짜는 국세청이 발표한 간소화 개통일(2027-01-15)뿐이다", () => {
     const changed: [Kind, string, string][] = [
       ["heading", "연말정산 간소화 오픈 — 1월 시즌 체크리스트", SEASONAL_LINKS_JAN.heading],
       ["title", "연말정산 간소화 서비스 이용 순서 — 2027 허브", SEASONAL_LINKS_JAN.links[0].title],
@@ -301,7 +302,7 @@ describe("1월 세트(JAN) — 수동 전환 때 줄인 12월 세트(DEC)보다 
     for (const [kind, before, after] of changed) expect(total(after, kind)).toBeLessThan(total(before, kind));
     for (const s of setTexts(SEASONAL_LINKS_JAN)) {
       expect(s).not.toMatch(/\d+\/\d+/);
-      expect(s).not.toMatch(/\d+일/);
+      expect(s.replace("1월 15일 개통", "")).not.toMatch(/\d+일/);
     }
   });
 });

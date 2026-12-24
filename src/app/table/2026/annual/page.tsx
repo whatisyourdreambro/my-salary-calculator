@@ -107,7 +107,6 @@ function AnnualTable() {
         }
         description={
           <>
-            당신의 진짜 가치를 숫자로 확인하세요. <br className="hidden sm:block" />
             2026년 계산 모델로 연봉 구간별 예상 월 실수령액과 공제 내역을 비교합니다.
           </>
         }

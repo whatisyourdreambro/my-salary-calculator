@@ -16,15 +16,22 @@ import FavoritesButton from "@/components/FavoritesButton";
 
 const fmtWon = (n: number) => n.toLocaleString("ko-KR");
 
+const TABLE_ROWS = generateAnnualSalaryTableData2027().map((d) => ({
+  ...d,
+  monthlyPreTax: Math.floor(d.preTax / 12),
+}));
+// 검색 설명의 대표 금액 — 표와 같은 행에서 가져온다
+const NET_AT_3M = TABLE_ROWS.find((row) => row.monthlyPreTax === 3_000_000)!.monthlyNet;
+
 export const metadata: Metadata = buildPageMetadata({
   title: "2027 월급 실수령액 표 — 최저임금 223.6만원·연금 5% 인상 반영",
   description:
-    "2027년 최저임금 월 2,236,300원(시급 10,700원) 확정, 국민연금 요율 5.0% 인상. 내년 기준 월급 200만~1,600만원 전 구간 세후 수령액과 2026년 대비 변화를 미리 확인하세요.",
+    `세전 월급 300만원이면 월 ${fmtWon(NET_AT_3M)}원(본인 1명·월 비과세 20만원 기준). 월급 200만~1,600만원 구간의 2027년 세후 수령액과 2026년 대비 차이. 최저임금 월 2,236,300원, 국민연금 근로자 5.0% 반영.`,
   path: "/table/2027/monthly",
   keywords: [
     "2027 월급 실수령액",
     "2027 월급 실수령액 표",
-    "내년 월급 실수령액",
+    "월급 300 실수령액 2027",
     "2027 최저월급",
     "2027 세후 월급",
     "국민연금 인상 월급",
@@ -56,7 +63,7 @@ const FAQ_ITEMS = [
   {
     question: "이 표는 확정 수치인가요?",
     answer:
-      "국민연금 5.0%·건강보험 3.595%를 적용하고 고용보험·근로소득 간이세액표는 2026년 값을 준용한 예상표입니다. 실제 2027년 지급액은 당시 확정 요율·급여 조건·세액표·정산에 따라 달라질 수 있으므로 공식 기준을 확인하세요. 현재 2026년 적용 조건은 2026 월급 표에서 볼 수 있습니다.",
+      "국민연금 5.0%·건강보험 3.595%를 적용하고 고용보험·근로소득 간이세액표는 2026년 값을 준용한 예상표입니다. 실제 2027년 지급액은 당시 확정 요율·급여 조건·세액표·정산에 따라 달라질 수 있으므로 공식 기준을 확인하세요. 2026년 적용 조건은 2026 월급 표에서 볼 수 있습니다.",
   },
   {
     question: "연봉 기준으로 보려면 어디로 가나요?",
@@ -82,12 +89,6 @@ const monthlyJsonLd = [
 ];
 
 function MonthlyTable2027() {
-  const rawData = generateAnnualSalaryTableData2027();
-  const allData = rawData.map((d) => ({
-    ...d,
-    monthlyPreTax: Math.floor(d.preTax / 12),
-  }));
-
   return (
     <main className="w-full bg-background min-h-screen pb-20">
       <JsonLd data={monthlyJsonLd} />
@@ -106,7 +107,7 @@ function MonthlyTable2027() {
             2027년 최저월급은 <span className="text-primary font-bold">{fmtWon(MIN_WAGE_2027_MONTHLY)}원</span>
             (시급 {fmtWon(MIN_WAGE_2027)}원)입니다.
             <br />
-            연금 인상까지 반영한 내년 세후 월급을 미리 확인해보세요.
+            연금 인상까지 반영한 세후 월급을 확인해보세요.
           </>
         }
       />
@@ -114,7 +115,7 @@ function MonthlyTable2027() {
       <div className="page-width -mt-8 relative z-10">
         <SalaryTable
           headers={tableHeaders}
-          data={allData}
+          data={TABLE_ROWS}
           linkColumnBaseHref="/salary"
           linkValueKey="preTax"
         />
@@ -131,7 +132,7 @@ function MonthlyTable2027() {
             <p className="text-faint-blue leading-relaxed mb-4">
               <strong className="text-navy">최저시급 {fmtWon(MIN_WAGE_2027)}원(+3.7%)</strong> —
               주휴수당 포함 월 209시간 기준 세전 {fmtWon(MIN_WAGE_2027_MONTHLY)}원으로, 최저임금
-              근로자의 세전 월급이 올해보다 약 8만원 오릅니다. 반면{" "}
+              근로자의 세전 월급이 약 8만원 오릅니다. 반면{" "}
               <strong className="text-navy">국민연금 요율은 근로자 5.0%로 인상</strong>되어 같은
               월급이라면 공제가 늘어납니다.
             </p>

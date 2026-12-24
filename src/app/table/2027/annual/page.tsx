@@ -14,15 +14,19 @@ import { CITATION_POLICY_URL } from "@/lib/citationPolicy";
 import SeasonalLinks from "../../2026/SeasonalLinks";
 import FavoritesButton from "@/components/FavoritesButton";
 
+const TABLE_ROWS = generateAnnualSalaryTableData2027();
+// 검색 설명의 대표 금액 — 표와 같은 행에서 가져온다
+const NET_AT_50M = TABLE_ROWS.find((row) => row.preTax === 50_000_000)!.monthlyNet.toLocaleString("ko-KR");
+
 export const metadata: Metadata = buildPageMetadata({
   title: "2027 연봉 실수령액 표 — 국민연금 5% 인상 반영, 전 구간 세후 월급",
   description:
-    "2027년 1월부터 국민연금 요율이 근로자 5.0%로 오릅니다. 인상분을 반영한 연봉 2400만~2억 전 구간 세후 월급과 2026년 대비 감소액을 미리 확인하세요. 최저임금 10,700원 확정 반영.",
+    `연봉 5,000만원이면 월 ${NET_AT_50M}원(본인 1명·월 비과세 20만원 기준). 연봉 2,400만원부터 2억원까지 2027년 월 실수령액 표와 2026년 대비 차이. 국민연금 근로자 5.0% 반영.`,
   path: "/table/2027/annual",
   keywords: [
     "2027 연봉 실수령액",
     "2027 연봉 실수령액 표",
-    "내년 연봉 실수령액",
+    "연봉 5000 실수령액 2027",
     "2027 세후 월급",
     "국민연금 인상 실수령액",
     "2027 연봉 계산기",
@@ -80,7 +84,6 @@ const tableJsonLd = [
 ];
 
 function AnnualTable2027() {
-  const allData = generateAnnualSalaryTableData2027();
   const highlightRows = [26000000, 30000000, 50000000, 80000000, 100000000];
 
   return (
@@ -97,8 +100,8 @@ function AnnualTable2027() {
         }
         description={
           <>
-            내년 1월부터 국민연금 요율이 오릅니다. <br className="hidden sm:block" />
-            같은 연봉으로 2027년에 받게 될 세후 월급과 올해 대비 감소액을 미리 확인하세요.
+            2027년부터 국민연금 요율이 오릅니다. <br className="hidden sm:block" />
+            같은 연봉으로 2027년에 받게 될 세후 월급과 감소액을 확인하세요.
           </>
         }
       />
@@ -106,7 +109,7 @@ function AnnualTable2027() {
       <div className="page-width -mt-20 relative z-10">
         <SalaryTable
           headers={tableHeaders}
-          data={allData}
+          data={TABLE_ROWS}
           highlightRows={highlightRows}
           linkColumnBaseHref="/salary"
         />

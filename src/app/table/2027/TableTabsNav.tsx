@@ -16,7 +16,7 @@ const TABS = [
 export default function TableTabsNav() {
  const pathname = usePathname();
 
- // R2 W4 (2026-08-31) — 2026 현행 표로 연도 교차 링크
+ // R2 W4 (2026-08-31) — 2026 표로 연도 교차 링크
  const to2026 =
  pathname && pathname.startsWith("/table/2027/")
  ? pathname.replace("/table/2027/", "/table/2026/")
@@ -46,7 +46,7 @@ export default function TableTabsNav() {
  href={to2026}
  className="ms-button ms-button-ghost text-sm"
  >
- 2026 현행
+ 2026 표
  </Link>
  </div>
  </nav>

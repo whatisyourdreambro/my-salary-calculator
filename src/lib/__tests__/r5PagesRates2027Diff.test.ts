@@ -35,7 +35,7 @@ const EXPECTED = [
   { label: "3,000만", monthly: 2_500_000, cell: "+6,940원", pensionOnly: "+6,250원" },
   { label: "5,000만", monthly: 4_166_667, cell: "+11,560원", pensionOnly: "+10,420원" },
   { label: "7,000만", monthly: 5_833_333, cell: "+16,180원", pensionOnly: "+14,590원" },
-  { label: "10,000만", monthly: 8_333_333, cell: "+18,760원", pensionOnly: "+16,480원" },
+  { label: "1억", monthly: 8_333_333, cell: "+18,760원", pensionOnly: "+16,480원" },
 ];
 
 describe("/social-insurance-rates-2027 '2026 대비' 칸 = 월 부담 합계 차이", () => {
