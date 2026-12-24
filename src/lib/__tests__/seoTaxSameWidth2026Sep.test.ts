@@ -42,7 +42,7 @@ const SAME_WIDTH: [string, string, string][] = [
   // 같은 어절 구성이 아니라 더 짧은 문구로 정정했고, 광고 위치는 통합 단계 1px 스윕으로 확인한다. 아래 사실 정정 고정 참고.
   ["src/app/year-end-tax-checklist/page.tsx", "지정기부금 영수증 (15% 세액공제, 1천만 초과 30%)", "일반기부금 영수증 (15% 세액공제, 1천만 초과 30%)"],
   // /rent-tax-credit-2026 출처 행은 2026-12-25 공포된 법률 번호로 바뀌어 뺐다 — y27TaxReformPages.test.ts 가 확인한다.
-  ["src/app/credit-card-deduction-2026/page.tsx", "· 기획재정부 2026년", "· 재정경제부 2026년"],
+  // /credit-card-deduction-2026 출처 행도 같은 이유로 뺐다 — y27YearEnd02Calcs.test.ts 가 확인한다.
 ];
 
 describe("광고 위 제자리 교체는 어절 구성이 원문과 같다", () => {

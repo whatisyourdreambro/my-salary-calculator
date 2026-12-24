@@ -65,6 +65,8 @@ describe("별표 4 등급표", () => {
     expect(propertyScoreOfGrade(1)).toBe(22);
     expect(propertyScoreOfGrade(60)).toBe(2_341);
     expect(propertyScoreOfGrade(0)).toBe(0);
+    expect(propertyScoreOfGrade(NaN)).toBe(0);
+    expect(propertyScoreOfGrade(Infinity)).toBe(2_341);
     for (let i = 1; i < PROPERTY_SCORE_GRADES.length; i++) {
       expect(PROPERTY_SCORE_GRADES[i][0]).toBeGreaterThan(PROPERTY_SCORE_GRADES[i - 1][0]);
       expect(PROPERTY_SCORE_GRADES[i][1]).toBeGreaterThan(PROPERTY_SCORE_GRADES[i - 1][1]);

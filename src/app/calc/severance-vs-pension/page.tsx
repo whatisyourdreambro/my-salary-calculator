@@ -43,7 +43,7 @@ const FAQ_ITEMS = [
   {
     question: "퇴직금 중간정산이 가능한 경우는?",
     answer:
-      "법적으로 정해진 사유(주택구입, 6개월 이상 의료비, 본인·배우자 파산선고, 6개월 이상 요양 등)에만 중간정산이 허용됩니다. 사유 없이 중간정산하면 회사가 근로자퇴직급여보장법 위반으로 처벌받을 수 있습니다. 퇴직연금은 더 엄격해서 일부 사유에만 중도인출이 가능합니다.",
+      "근로자퇴직급여보장법 시행령 제3조에 정한 사유가 있어야 합니다. 무주택자가 본인 명의로 집을 사거나 전세금·보증금을 내는 경우(보증금은 한 직장에서 1회), 본인·배우자·부양가족의 6개월 이상 요양 의료비가 연간 임금총액의 12.5%를 넘는 경우, 신청일 전 5년 안에 본인이 파산선고나 개인회생절차개시 결정을 받은 경우, 임금피크제나 근로시간 단축, 재난 피해가 해당합니다. 사유 없이 미리 준 돈은 퇴직금 중간정산으로 인정되지 않을 수 있습니다. DC형과 IRP도 주택 구입·요양·파산 등 정해진 사유에만 중도인출할 수 있습니다.",
   },
 ];
 
@@ -98,7 +98,7 @@ export default function SeveranceVsPensionPage() {
               퇴직금 vs 퇴직연금
             </h1>
             <p className="text-lg font-medium text-muted-blue dark:text-canvas-300">
-              <strong className="text-electric">DB · DC · IRP</strong> 어느 쪽이 가장 많이 받나?
+              <strong className="text-electric">DB · DC · IRP</strong> 어느 쪽이 가장 많나?
             </p>
           </header>
 
@@ -138,8 +138,8 @@ export default function SeveranceVsPensionPage() {
                   </tr>
                   <tr>
                     <td className="px-4 py-3 font-bold">위험</td>
-                    <td className="px-4 py-3 text-rose-500">회사 도산 위험</td>
-                    <td className="px-4 py-3 text-emerald-500">안전</td>
+                    <td className="px-4 py-3 text-rose-600 dark:text-rose-400">회사 도산 위험</td>
+                    <td className="px-4 py-3 text-emerald-700 dark:text-emerald-400">안전</td>
                     <td className="px-4 py-3">운용 손익</td>
                     <td className="px-4 py-3">운용 손익</td>
                   </tr>
@@ -155,7 +155,7 @@ export default function SeveranceVsPensionPage() {
                     <td className="px-4 py-3">0~10%대 실효세율</td>
                     {/* 연금 수령 세금 = 퇴직소득세의 70%(1~10년차)·60%·50% → 30~50% 감소. 이 칸이 IRP 열의 최소 폭을 정하므로
                         종전 3.3~5.5% 처럼 줄바꿈 없는 숫자·기호만으로 같은 폭을 유지한다 ('30% 감면' 은 줄바꿈돼 표 머리줄이 +20px, 2026-10-06 실측) */}
-                    <td className="px-4 py-3 text-emerald-500">-30~50%</td>
+                    <td className="px-4 py-3 text-emerald-700 dark:text-emerald-400">-30~50%</td>
                   </tr>
                 </tbody>
               </table>
