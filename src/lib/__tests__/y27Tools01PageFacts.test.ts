@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { EMBED_WIDGETS } from "@/app/embed/widgets";
 import { metadata as embedMetadata } from "@/app/embed/page";
+import { moveEventsIntoPeriod, runCareerSimulation, type CareerEvent } from "@/lib/careerPlanner";
 import { metadata as workDaysMetadata } from "@/app/tools/date/work-days/page";
 
 const read = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8").replace(/\r\n/g, "\n");
@@ -73,7 +74,20 @@ describe("/tools/date/work-days 메타", () => {
 
 describe("/pro/career-planner 기간을 줄일 때", () => {
   it("범위를 벗어난 이벤트를 마지막 해로 옮긴다", () => {
-    const src = read("src/app/pro/career-planner/page.tsx");
-    expect(src).toContain("event.year >= value ? { ...event, year: value - 1 } : event");
+    const events: CareerEvent[] = [
+      { year: 2, type: "job_change", description: "이직", newSalary: 60_000_000 },
+      { year: 9, type: "job_change", description: "늦은 이직", newSalary: 70_000_000 },
+    ];
+    const moved = moveEventsIntoPeriod(events, 5);
+    expect(moved.map((event) => event.year)).toEqual([2, 4]);
+    expect(events[1].year).toBe(9);
+
+    // 옮긴 이벤트가 마지막 해 계산에 실제로 들어간다
+    const rows = runCareerSimulation({
+      currentAge: 30, simulationYears: 5, initialSalary: 50_000_000, initialAssets: 0,
+      baseSalaryIncreasePercent: 0, inflationPercent: 0, investmentReturnPercent: 0, events: moved,
+    });
+    expect(rows.at(-1)!.salary).toBe(70_000_000);
+    expect(rows.at(-1)!.eventDescription).toBe("늦은 이직");
   });
 });

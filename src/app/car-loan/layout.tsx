@@ -29,7 +29,7 @@ export default function CarLoanLayout({ children }: { children: React.ReactNode 
  <ul className="mt-3 space-y-3 text-sm leading-6 text-muted-foreground">
  <li>
  <Link href="/guides/auto-loan-vs-lease-2026" className="font-bold text-primary underline underline-offset-4">할부·리스·일시불 비용 비교</Link>
- <span className="block">같은 차를 세 방식으로 살 때의 누적 비용과 고르는 기준입니다.</span>
+ <span className="block">5천만원짜리 차를 세 방식으로 이용할 때의 3년 누적 비용과 고르는 기준입니다.</span>
  </li>
  <li>
  <Link href="/guides/car-tax-annual-payment" className="font-bold text-primary underline underline-offset-4">자동차세 1월 연납 신청</Link>

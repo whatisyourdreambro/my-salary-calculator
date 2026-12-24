@@ -75,7 +75,7 @@ const CurrencyInput = ({
  <button
  key={amount}
  type="button"
- aria-label={`${label} ${(amount / 10000).toLocaleString("ko-KR")}만원 추가`}
+ aria-label={`${label} ${amount / 10000}만원 추가`}
  onClick={() => {
  const current = Number(value.replace(/,/g, "")) || 0;
  onValueChange((current + amount).toLocaleString('ko-KR'));
@@ -229,11 +229,11 @@ export default function CarLoanPage() {
  </div>
  <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
  자동차 할부 계산기<span className="hidden sm:inline"> —</span><br className="sm:hidden" /> 내 연봉으로 살 수 있는 <br className="sm:hidden" />
- <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-500">
+ <span className="text-white">
  드림카는 무엇일까요?
  </span>
  </h1>
- <p className="text-lg text-faint-blue max-w-2xl mx-auto">
+ <p className="text-lg text-white/90 max-w-2xl mx-auto">
  할부금뿐만 아니라 유지비, 기회비용까지 고려한 <br className="hidden sm:block" />
  가장 현실적이고 현명한 차량 구매 가이드를 제공합니다.
  </p>
