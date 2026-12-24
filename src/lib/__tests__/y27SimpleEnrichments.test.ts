@@ -24,6 +24,8 @@ describe("월세 세액공제 — 낸 해에 따라 한도가 다르다", () => 
   it("본인 명의 계약·세대주만 된다고 하지 않는다", () => {
     expect(calc("monthly-rent-tax-credit-quick").explanation).not.toMatch(/본인 명의|세대주/);
     expect(faq("monthly-rent-tax-credit-quick", "주거형태별")).toContain("세대원도 가능");
+    // 한도 1,000만원은 2026년에 낸 월세의 것 — 설명은 메타에도 쓰이므로 연도를 함께 적는다
+    expect(calc("monthly-rent-tax-credit-quick").explanation).toContain("2026년에 낸 월세의 15~17%(연 1,000만원 한도");
   });
 });
 
@@ -37,14 +39,29 @@ describe("부동산 세금 — 2027년 개정법", () => {
   });
   it("종부세: 2026년분 기준을 밝히고 2027년분 공제는 접힌 답에서만 안내한다", () => {
     const c = calc("comprehensive-property-tax-quick");
-    expect(c.explanation).toContain("12억(2026년 기준)");
+    expect(c.explanation).toContain("2026년 기준 1주택자 기본공제 12억, 다주택자 9억");
     expect(c.explanation).not.toMatch(/부가세|현행/);
     expect(c.details).toContain("과세표준은 180,000,000원");
     const a = faq("comprehensive-property-tax-quick", "1주택자도 종부세");
     expect(a).toContain("11억원에서 12억원으로");
     expect(a).toContain("실거주 14억원, 비거주 12억원");
     expect(a).toContain("70~100% 범위에서 시행령으로");
+    // 납세의무 기준(제7조)은 비거주자도 14억원, 공제액(제8조)만 거주 여부로 갈린다
+    expect(a).toContain("공시가격이 14억원을 넘는 1세대 1주택자가 냅니다");
     expect(faq("comprehensive-property-tax-quick", "종부세 합산배제")).not.toContain("매년 별도 신청");
+  });
+});
+
+describe("부동산 세금 — 한시 규정과 새 공제 (검토 보강)", () => {
+  it("양도세: 10년 거주 1주택 기본공제 2,500만원은 2027년 양도분부터 (소득세법 제103조 제1항 단서)", () => {
+    const a = faq("real-estate-capital-gains-quick", "1세대 1주택 비과세");
+    expect(a).toContain("2027년 1월 1일 이후 파는 경우");
+    expect(a).toContain("연 2,500만원");
+  });
+  it("재산세: 특례세율도 2026년분까지의 한시 규정이라고 밝히고 연장을 확정으로 쓰지 않는다", () => {
+    const a = faq("property-tax-quick", "1주택자 재산세 감면");
+    expect(a).toContain("특례세율은 모두 2026년분 재산세까지로");
+    expect(a).not.toContain("확정");
   });
 });
 
