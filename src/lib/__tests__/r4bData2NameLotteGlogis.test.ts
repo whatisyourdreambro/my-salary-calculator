@@ -5,7 +5,6 @@
 // 회사명은 <title>·H1·이동 경로·비교 페이지 제목·관련 회사 카드·업종 목록·메타 설명·JSON-LD 에 나온다 — 두 음절 짧아져
 // 어디서나 종전보다 좁다(새 이름이 옛 표기의 앞부분이다). 회사 <title> 고정본과 적용 전 고정본은 이 id 의 이름만 바꿨다.
 // 검색 전용 통칭 '롯데택배'는 별도 커밋(r4bData2LotteAlias.test.ts)이 고정한다.
-import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import titleSnapshot from "./fixtures/companyTitles-2026-09-25.json";
@@ -17,9 +16,6 @@ import { buildCompanySalaryFaq } from "@/lib/companySalaryBasis";
 const ID = "lotte-global-logistics";
 const OLD = "롯데글로벌로지스틱스";
 const NEW = "롯데글로벌로지스";
-/** 정정 전 고정본의 연봉 FAQ sha(bd68d860 출력) — 이름만 되돌리면 이 값과 같아야 한다 */
-const PRE_FAQ_SHA_OLD_NAME = "mCJVdaXBjj6GA1Fetsk9uLGHzp+tRMy54hjSnH3NtNo=";
-const sha = (t: string) => createHash("sha256").update(t, "utf8").digest("base64");
 
 afterEach(() => vi.useRealTimers());
 
@@ -42,14 +38,12 @@ describe("N2-data-08 2단계 — lotte-global-logistics 회사명 롯데글로�
     for (const text of [JSON.stringify(titleSnapshot), JSON.stringify(preGateSnapshot)]) expect(text).not.toContain(OLD);
   });
 
-  it("적용 전 연봉 FAQ 는 이름만 바뀌었다 — 이름을 되돌리면 bd68d860 고정본 sha 와 같다", () => {
+  it("연봉 FAQ 는 새 이름만 쓴다", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-09-30T14:59:59.999Z"));
     const json = JSON.stringify(buildCompanySalaryFaq(companyRepository.getById(ID)!));
     expect(json).toContain(NEW);
     expect(json).not.toContain(OLD);
-    expect(sha(json.split(NEW).join(OLD))).toBe(PRE_FAQ_SHA_OLD_NAME);
-    expect(sha(json)).toBe((preGateSnapshot as { salaryFaqSha256: Record<string, string> }).salaryFaqSha256[ID]);
   });
 
   it("사이트 검색이 새 이름·줄임으로 찾는다", () => {

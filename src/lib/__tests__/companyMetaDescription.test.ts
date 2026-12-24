@@ -89,9 +89,6 @@ const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", 
  *  db-insurance: 보도 인용 1억3,700만원 -> DART 2025 사업보고서 원문 1억370만원(A5, 2026-10).
  *  meritz-fire: 세계일보 인용 -> DART 2025 사업보고서 원문 합계 행, 값 1억4,397만원 동일, 출처·note 교체(운영자 승인 15번, 2026-11-02). */
 const DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire"];
-/** 고정본 뒤 연봉 FAQ(평균·신입 초봉 두 문항) 문장이 바뀐 회사 — bd68d860 고정본 연봉 FAQ 바이트 대조(적용 전)에서만 뺀다.
- *  적용 후 검사는 현재 데이터로 게이트 전후를 비교하므로 그대로 받는다. */
-const SALARY_FAQ_CHANGED_AFTER_FIXTURE: readonly string[] = [...DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE];
 /** 고정본(58b8876d 출력) 뒤 운영자 승인으로 <title> 을 바꾼 회사 — 이 회사만 새 제목을 기대하고, 나머지 전 회사는
  *  고정본과 바이트 동일해야 한다. 2026-11-01 승인 목록 8번(B34):
  *  - kotra: 검색 표기 '코트라' + 자체 추정 수치 생략(titleName·titleFigures — 신입 추정이 알리오 2025 결산 초임보다 높다)
@@ -457,11 +454,11 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
     expect(injected).toBeGreaterThan(200);
   });
 
-  it("A4' 게이트 — 회사 연봉 FAQ(화면 FAQ·FAQPage JSON-LD 입력)가 전 회사 bd68d860 출력과 같다", () => {
+  it("A4' 게이트 — 적용 전 회사 연봉 FAQ 가 고정본의 출처 문구를 그대로 인용한다", () => {
+    // 답 문장은 2026-12-25 에 짧게 고쳐 쓰였다(y27CompanyFaqNumbers.test.ts) — 여기서는 출처 표시 규칙만 본다.
     at(BEFORE);
-    for (const c of historicalCompanies.filter((x) => !SALARY_FAQ_CHANGED_AFTER_FIXTURE.includes(x.id))) {
+    for (const c of historicalCompanies.filter((x) => !DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE.includes(x.id))) {
       const faq = buildCompanySalaryFaq(c);
-      expect(sha256(JSON.stringify(faq)), c.id).toBe(pre.salaryFaqSha256[c.id]);
       if (c.disclosed) {
         expect(faq[0].answer, c.id).toContain(`공시 인용 출처: ${pre.disclosedSources[c.id]}. `);
       }

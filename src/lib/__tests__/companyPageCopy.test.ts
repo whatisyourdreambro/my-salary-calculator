@@ -45,7 +45,7 @@ import CompanyDetailPage from "@/app/salary-db/[id]/page";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { getOverallRank } from "@/lib/companyContentBuilder";
 import { josaParticle } from "@/lib/josa";
-import { CURRENT_RATES_AS_OF, CURRENT_RATES_YEAR } from "@/config/currentRates";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 
 const companies = companyRepository.getAll();
 const render = async (id: string) =>
@@ -176,16 +176,14 @@ describe("LIG 상호 변경의 공식 근거와 기존 급여 자료 구분", ()
 });
 
 describe("추정치 정직성 문구 (COMP-05·06·07·09·10·12)", () => {
-  it("COMP-06: FAQ가 '네'로 최신이라 단정하지 않고, 세법 기준·추정치·공시 사업연도를 구분한다", () => {
+  it("COMP-06: FAQ가 최신이라 단정하지 않고, 실수령액에 쓴 요율 연도를 밝힌다", () => {
     for (const c of companies) {
       const text = toText(pages.get(c.id)!);
       expect(text, c.id).not.toContain("네. 본 페이지의");
-      // 세법 연도·반영 시점은 현행 요율 포인터 (오늘 = '2026년 …(2026-07 반영)', 2026-09-25 N3)
-      expect(text, c.id).toContain(`실수령액은 ${CURRENT_RATES_YEAR}년 세법·4대보험 요율(${CURRENT_RATES_AS_OF} 반영)로 자동 계산합니다.`);
+      // 세법 연도·반영 시점은 현행 요율 포인터 (2026-09-25 N3)
+      expect(text, c.id).toContain(`연봉 실수령액 계산기와 같은 ${CURRENT_RATES_YEAR}년 세법·4대보험 요율에`);
       expect(text, c.id).not.toContain("연봉 데이터 최종 업데이트");
     }
-    const withDisclosed = companies.find((c) => c.disclosed)!;
-    expect(toText(pages.get(withDisclosed.id)!)).toContain("공시 평균연봉은 표시된 사업연도 기준입니다.");
   });
 
   it("COMP-09: 주당 근무시간 FAQ는 DB 입력 참고값임을 밝힌다(52시간 초과 입력 회사 포함)", () => {
