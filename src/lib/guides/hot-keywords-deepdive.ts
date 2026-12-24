@@ -65,7 +65,7 @@ export const hotKeywordsGuides = [
 
 <h2>🔍 구직활동 인정 기준</h2>
 <ul>
-<li>4주 기간 중 2회 이상 구직활동 증명</li>
+<li>회차마다 정해진 횟수의 활동 증명</li>
 <li>인정되는 활동: 입사지원, 면접 참가, 직업훈련 수강, 직업안정기관 상담, 고용센터 취업특강</li>
 <li>고용24에 이력서 등록 / 입사지원은 구직활동으로 자동 연계</li>
 </ul>
@@ -73,23 +73,23 @@ export const hotKeywordsGuides = [
 <h2>🎁 조기재취업수당 — 빨리 취업하면 더 받는다</h2>
 <p>수급 기간 중 조기에 재취업하면 남은 급여의 50%를 일시금으로 받을 수 있습니다.</p>
 <ul>
-<li><strong>조건:</strong> 잔여 급여 일수 30일 이상, 취업 후 6개월 이상 근무 예정</li>
+<li><strong>조건:</strong> 급여일수 절반 이상 남기고 취업, 12개월 이상 근무</li>
 <li><strong>금액:</strong> 잔여 일수 × 일 구직급여액 × 50%</li>
 <li><strong>신청:</strong> 재취업일부터 12개월 지난 뒤 청구</li>
 </ul>
 
 <h2>⚠️ 주의사항 — 부정수급 절대 금지</h2>
 <ul>
-<li>알바·부업 시 반드시 신고 (주 15시간 이상 또는 월 60시간 이상)</li>
+<li>알바·부업은 하루만 일해도 금액과 관계없이 반드시 신고</li>
 <li>부정수급 적발 시: 전액 반환 + 추가 징수(최대 5배) + 최대 5년 징역형 처벌</li>
-<li>근로소득이 생기면 취업 신고를 해야 지급일수가 연장됩니다 (총 수령액은 동일)</li>
+<li>재취업하면 취업 사실을 신고해야 하며, 급여는 취업 전날까지만 나옵니다</li>
 </ul>
 
 <h2>📞 실업급여 관련 기관</h2>
 <ul>
 <li><strong>고용노동부 고객상담센터:</strong> 국번 없이 <strong>1350</strong></li>
 <li><strong>고용24(온라인 신청):</strong> www.work24.go.kr</li>
-<li><strong>워크넷(구직활동):</strong> www.work.go.kr</li>
+<li><strong>구직활동:</strong> 고용24에서 등록</li>
 </ul>
 `
  },
@@ -117,8 +117,8 @@ export const hotKeywordsGuides = [
 <div class="bg-secondary/30 p-6 rounded-xl mt-4 border border-primary/10">
 <h3 class="text-lg font-bold text-primary mb-3">일반 육아휴직 급여</h3>
 <ul>
-<li><strong>지급액:</strong> 통상임금의 80%</li>
-<li><strong>상한:</strong> 월 150만원</li>
+<li><strong>통상임금의 80~100%</strong></li>
+<li><strong>상한:</strong> 월 160~250만원</li>
 <li><strong>하한:</strong> 월 70만원</li>
 </ul>
 <h3 class="text-lg font-bold text-primary mb-3 mt-4">6+6 부모 육아휴직 (생후 18개월 이내)</h3>
@@ -139,7 +139,7 @@ export const hotKeywordsGuides = [
 <table class="w-full text-sm border-collapse mt-4">
 <tr class="bg-primary/10"><th class="p-2 text-left">구분</th><th class="p-2">출산전후휴가</th><th class="p-2">육아휴직</th></tr>
 <tr class="border-b"><td class="p-2 font-bold">기간</td><td class="p-2">90일 (다태아 120일)</td><td class="p-2">최대 18개월</td></tr>
-<tr class="border-b"><td class="p-2 font-bold">급여</td><td class="p-2">통상임금 100% (상한 월 220만원)</td><td class="p-2">통상임금 80% (상한 월 150만원)</td></tr>
+<tr class="border-b"><td class="p-2 font-bold">급여</td><td class="p-2">통상임금 100% (상한 월 220만원)</td><td class="p-2">첫 6개월 100%, 이후 80%</td></tr>
 <tr class="border-b"><td class="p-2 font-bold">재원</td><td class="p-2">고용보험 (대기업 초과분은 회사)</td><td class="p-2">고용보험 100%</td></tr>
 <tr><td class="p-2 font-bold">중복 가능</td><td class="p-2 text-center" colspan="2">불가. 순차 사용 (출산휴가 → 육아휴직)</td></tr>
 </table>
@@ -148,22 +148,22 @@ export const hotKeywordsGuides = [
 <ol>
 <li><strong>사전 신청:</strong> 시작 30일 전까지 회사에 서면으로 신청</li>
 <li><strong>고용센터 신청:</strong> 육아휴직 시작 1개월 후 매월 고용24(www.work24.go.kr)에서 급여 신청</li>
-<li><strong>급여 지급:</strong> 매월 25일 고용보험에서 지급. 단 매달 급여의 25%는 복직 후 일괄 지급</li>
-<li><strong>복직 신청:</strong> 복직 후 6개월 이상 근무 시 사후 지급분 청구</li>
+<li><strong>급여 지급:</strong> 심사 후 고용보험에서 전액 지급 (복직 후 지급분은 2025년 폐지)</li>
+<li><strong>신청 기한:</strong> 휴직이 끝난 뒤 12개월 안에 급여 신청</li>
 </ol>
 
 <h2>⏱️ 육아기 근로시간 단축제도</h2>
 <p>육아휴직 대신 근무 시간을 줄여 일하는 대안입니다.</p>
 <ul>
-<li><strong>대상:</strong> 만 8세 이하 자녀를 둔 근로자</li>
+<li><strong>대상:</strong> 만 12세(초6) 이하 자녀</li>
 <li><strong>단축 범위:</strong> 주 15~35시간으로 단축 (기존 40시간 대비 최대 25시간 단축)</li>
-<li><strong>급여 지원:</strong> 단축 시간 중 첫 주 5시간은 통상임금 100% 지원</li>
+<li><strong>급여 지원:</strong> 매주 첫 10시간은 통상임금 100% 기준 지원</li>
 <li><strong>사용 기간:</strong> 자녀 1명당 최대 3년</li>
 </ul>
 
 <h2>🚫 회사가 거부하면?</h2>
 <p>회사는 정당한 사유 없이 육아휴직을 거부할 수 없습니다. 거부 시 <strong>500만원 이하의 벌금</strong>이 부과됩니다. 불이익 처우(해고, 임금 삭감 등)는 <strong>3년 이하 징역 또는 3,000만원 이하 벌금</strong> 대상입니다.</p>
-<p>권리 침해 시 고용노동부(1350)에 신고하거나 근로복지공단에 구제 신청을 할 수 있습니다.</p>
+<p>권리 침해 시 고용노동부(1350)에 신고하거나 노동위원회에 구제 신청을 할 수 있습니다.</p>
 `
  },
  {
@@ -176,7 +176,7 @@ export const hotKeywordsGuides = [
   publishedDate: "2026-05-16",
   views: 0,
   content: `
-<p class="lead"><strong>근로장려금(EITC)</strong>은 저소득 근로자·사업자에게 정부가 지급하는 소득 지원금입니다. 2026년 기준 맞벌이 가구 최대 <strong>330만원</strong>, 자녀장려금까지 합산하면 더 많이 받을 수 있습니다. 신청만 하면 되는데 매년 수백만 명이 놓치고 있습니다.</p>
+<p class="lead"><strong>근로장려금(EITC)</strong>은 저소득 근로자·사업자에게 정부가 지급하는 소득 지원금입니다. 2026년 기준 맞벌이 가구 최대 <strong>330만원</strong>, 자녀장려금까지 합산하면 더 많이 받을 수 있습니다. 신청해야 받을 수 있습니다.</p>
 
 <h2>💰 2026년 근로장려금 지급 기준</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-4 border border-primary/10">
@@ -197,12 +197,12 @@ export const hotKeywordsGuides = [
 <li><strong>예시:</strong> 홑벌이 + 자녀 2명 → 최대 285만원 + 200만원 = <strong>485만원</strong></li>
 </ul>
 
-<h2>📅 2026년 신청 일정</h2>
+<h2>📅 2027년 신청 일정</h2>
 <table class="w-full text-sm border-collapse mt-4">
 <tr class="bg-primary/10"><th class="p-2 text-left">신청 유형</th><th class="p-2">신청 기간</th><th class="p-2">지급 시기</th></tr>
-<tr class="border-b"><td class="p-2 font-bold">반기 (하반기)</td><td class="p-2">2026년 3월 1일~15일</td><td class="p-2">2026년 6월</td></tr>
-<tr class="border-b"><td class="p-2 font-bold">정기 신청</td><td class="p-2">2026년 5월 1일~31일</td><td class="p-2">2026년 9월</td></tr>
-<tr><td class="p-2 font-bold">반기 (상반기)</td><td class="p-2">2026년 9월 1일~15일</td><td class="p-2">12월 30일</td></tr>
+<tr class="border-b"><td class="p-2 font-bold">반기 (하반기)</td><td class="p-2">2027년 3월 1일~15일</td><td class="p-2">2027년 6월</td></tr>
+<tr class="border-b"><td class="p-2 font-bold">정기 신청</td><td class="p-2">2027년 5월 1일~31일</td><td class="p-2">2027년 9월</td></tr>
+<tr><td class="p-2 font-bold">반기 (상반기)</td><td class="p-2">2027년 9월 1일~15일</td><td class="p-2">12월 30일</td></tr>
 </table>
 
 <h2>🖥️ 신청 방법 (3가지)</h2>
@@ -286,7 +286,7 @@ export const hotKeywordsGuides = [
 <h3 class="text-lg font-bold mt-4">1. 임의가입 (전업주부·학생·무직자)</h3>
 <p>소득이 없어도 자발적으로 국민연금에 가입하여 납부할 수 있습니다.</p>
 <ul>
-<li>최소 월 약 39,000원(최저 기준소득월액 41만원 × 9.5% 실제 부담 4.75% 아님 — 지역가입자이므로 9.5% 전액)부터 납부 가능</li>
+<li>최소 보험료는 2026년 월 96,230원(중위수 기준소득 1,013,000원 × 9.5%, 전액 본인 부담)</li>
 <li>10년 이상 납부해야 노령연금 수령 자격 발생</li>
 </ul>
 
@@ -317,7 +317,7 @@ export const hotKeywordsGuides = [
   publishedDate: "2026-05-16",
   views: 0,
   content: `
-<p class="lead">2026년 청년을 위한 정부 지원 정책이 대폭 강화되었습니다. <strong>적금·월세·취업·세금·대출</strong> 모든 분야에서 청년만 받을 수 있는 특별 혜택이 있습니다. 지금 받지 않으면 시효가 지나 영영 못 받을 수도 있습니다.</p>
+<p class="lead">2026년 청년을 위한 정부 지원 정책이 대폭 강화되었습니다. <strong>적금·월세·취업·세금·대출</strong> 모든 분야에서 청년만 받을 수 있는 특별 혜택이 있습니다. 신청 기간이 정해진 제도가 많으니 먼저 확인하세요.</p>
 
 <h2>💰 청년도약계좌 — 5년에 최대 5,000만원</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-4 border border-primary/10">
@@ -330,20 +330,20 @@ export const hotKeywordsGuides = [
 </ul>
 </div>
 
-<h2>🏠 청년 월세 특별지원 — 월 최대 20만원</h2>
+<h2>🏠 청년 월세 지원 — 월 최대 20만원</h2>
 <ul>
-<li><strong>대상:</strong> 만 19~34세 무주택 청년, 1인 가구, 부모로부터 독립 거주</li>
-<li><strong>소득 기준:</strong> 중위소득 60% 이하 (2인 가구 환산)</li>
+<li><strong>대상:</strong> 만 19~34세 무주택 청년, 부모로부터 독립해 거주</li>
+<li><strong>소득 기준:</strong> 본인 중위소득 60% 이하</li>
 <li><strong>재산 기준:</strong> 1억 2,200만원 이하</li>
-<li><strong>지원액:</strong> 실 월세 범위 내 최대 20만원/월, 최대 12개월</li>
-<li><strong>신청:</strong> 복지로(bokjiro.go.kr) 또는 주민센터</li>
+<li><strong>지원액:</strong> 실 월세 이내 최대 20만원/월, 최대 24개월</li>
+<li><strong>신청:</strong> <a href="https://www.bokjiro.go.kr">복지로</a> (2026년 접수는 5월에 마감)</li>
 </ul>
 
 <h2>💼 청년내일채움공제 — 2024년 신규 가입 중단 (종료)</h2>
 <ul>
 <li><strong>현황:</strong> 청년내일채움공제는 <strong>2024년부터 신규 가입이 중단</strong>되어 종료된 제도입니다 (기존 가입자는 만기까지 유지)</li>
 <li><strong>기존 구조 (참고):</strong> 청년 400만원 + 정부 400만원 + 기업 400만원 = 2년 1,200만원</li>
-<li><strong>대체 제도:</strong> 2026년 6월 22일 출시된 청년미래적금(2차 모집 2026년 12월 예정)과 아래의 중소기업 취업 청년 소득세 감면을 확인하세요. 청년도약계좌 신규 가입은 끝났고, 기존 가입자가 갈아타려면 청년미래적금 계좌를 먼저 개설한 뒤 도약계좌를 해지해야 합니다</li>
+<li><strong>대체 제도:</strong> 2026년 6월 22일 출시된 청년미래적금(2차 신청은 2026년 10월 마감)과 아래의 중소기업 취업 청년 소득세 감면을 확인하세요. 청년도약계좌 신규 가입은 끝났고, 기존 가입자가 갈아타려면 미래적금 계좌를 먼저 개설한 뒤 도약계좌를 해지해야 합니다</li>
 </ul>
 
 <h2>💸 중소기업 취업 청년 소득세 감면 — 5년간 최대 90%</h2>
@@ -358,9 +358,9 @@ export const hotKeywordsGuides = [
 <h2>🏦 청년 전용 대출 상품</h2>
 <table class="w-full text-sm border-collapse mt-4">
 <tr class="bg-primary/10"><th class="p-2 text-left">상품명</th><th class="p-2">대상</th><th class="p-2">금리</th><th class="p-2">한도</th></tr>
-<tr class="border-b"><td class="p-2 font-bold">청년 버팀목 전세 대출</td><td class="p-2">만 19~34세 무주택</td><td class="p-2 text-green-600">연 1.5~2.1%</td><td class="p-2">최대 2억원</td></tr>
-<tr class="border-b"><td class="p-2 font-bold">청년 햇살론</td><td class="p-2">저신용 청년</td><td class="p-2">연 10.5% 이하</td><td class="p-2">최대 1,200만원</td></tr>
-<tr><td class="p-2 font-bold">중소기업 청년 전세 대출</td><td class="p-2">중소기업 재직 청년</td><td class="p-2 text-green-600">연 1.2%</td><td class="p-2">최대 1억원</td></tr>
+<tr class="border-b"><td class="p-2 font-bold">청년 버팀목 전세 대출</td><td class="p-2">만 19~34세 무주택</td><td class="p-2 text-green-600">연 2~3%대</td><td class="p-2">최대 1.5억원</td></tr>
+<tr class="border-b"><td class="p-2 font-bold">햇살론 유스</td><td class="p-2">저소득 청년</td><td class="p-2">연 4.0% 수준</td><td class="p-2">최대 1,200만원</td></tr>
+<tr><td class="p-2 font-bold">중소기업 청년 전세 대출</td><td class="p-2">중소기업 재직 청년</td><td class="p-2 text-muted-foreground">-</td><td class="p-2 text-muted-foreground">신규 접수 종료</td></tr>
 </table>
 
 <h2>📱 지자체별 청년 추가 지원</h2>
@@ -419,7 +419,7 @@ export const hotKeywordsGuides = [
 
 <h2>📱 ETF 매수 방법 (단계별)</h2>
 <ol>
-<li><strong>증권 계좌 개설:</strong> 은행 앱(키움, 미래에셋, 삼성증권 등)에서 비대면 개설. 5분 완료</li>
+<li><strong>증권 계좌 개설:</strong> 증권사 앱(키움, 미래에셋, 삼성 등)에서 비대면 개설. 5분 완료</li>
 <li><strong>ISA 계좌도 함께 개설:</strong> 절세를 위해 ISA 계좌에서 먼저 투자</li>
 <li><strong>ETF 검색:</strong> 앱에서 'TIGER 미국S&P500' 검색 후 가격 확인</li>
 <li><strong>매수:</strong> 원하는 수량 입력 후 시장가 또는 지정가 주문</li>
@@ -431,7 +431,7 @@ export const hotKeywordsGuides = [
 <li><strong>70%:</strong> TIGER 미국S&P500 (안정적 성장)</li>
 <li><strong>30%:</strong> KODEX 200 (국내 분산)</li>
 </ul>
-<p>매달 일정액을 이 비율로 자동 매수하면 '달러 평균법(DCA)'으로 가격 변동 리스크를 줄이면서 장기 수익을 추구할 수 있습니다.</p>
+<p>매달 일정액을 이 비율로 자동 매수하면 '분할 매수'로 가격 변동 리스크를 줄이면서 장기 수익을 추구할 수 있습니다.</p>
 `
  },
  {
@@ -478,7 +478,7 @@ export const hotKeywordsGuides = [
 
 <h2>📤 퇴직 후 4대 보험 변화</h2>
 <ul>
-<li><strong>건강보험:</strong> 직장 → 지역가입자 전환. 소득·재산·자동차에 보험료 부과. 가족 피부양자로 등록하면 면제.</li>
+<li><strong>건강보험:</strong> 직장 → 지역가입자 전환. 소득·재산에 보험료 부과. 가족 피부양자로 등록하면 면제.</li>
 <li><strong>국민연금:</strong> 직장 → 지역가입자 전환. 소득 없으면 납부예외 신청 가능.</li>
 <li><strong>고용보험:</strong> 퇴직 시 실업급여 신청 가능 (비자발적 퇴사 시).</li>
 <li><strong>임의계속가입 (건강보험):</strong> 퇴직 후 최대 36개월간 직장가입자 수준 보험료로 유지 가능.</li>
@@ -518,7 +518,7 @@ export const hotKeywordsGuides = [
 <h2>🥇 TOP 5 — 세액공제 효과 최강</h2>
 <ol>
 <li><strong>IRP + 연금저축 (최대 세액공제액 확인):</strong> 연간 900만원 한도 납입 시 13.2~16.5% 세액공제. 총급여 5,500만원 이하라면 지방소득세 효과 포함 16.5%로 계산한 최대 세액공제액은 148.5만원이며, 실제 적용액과 환급액은 남은 세액·기납부세액에 따라 달라집니다.</li>
-<li><strong>월세 세액공제 (최대 170만원 공제):</strong> 총급여 8,000만원 이하(종합소득 7,000만원 이하) 무주택 세대주. 연 1,000만원 한도의 15%(총급여 5,500만원 초과)~17%(5,500만원 이하). 집주인 동의 불필요.</li>
+<li><strong>월세 세액공제 (최대 170만원 공제):</strong> 총급여 8,000만원 이하(종합소득 7,000만원 이하) 무주택 세대주·세대원. 연 1,000만원 한도의 15%(총급여 5,500만원 이하는 17%). 집주인 동의 불필요.</li>
 <li><strong>의료비 세액공제:</strong> 총급여의 3% 초과분의 15%. 본인·부양가족 합산. 본인·장애인·65세 이상 의료비는 한도 없음.</li>
 <li><strong>교육비 세액공제:</strong> 본인 교육비 15%(한도 없음), 자녀 교육비 15%(1인 한도 300만원), 대학생 자녀 15%(1인 한도 900만원).</li>
 <li><strong>기부금 세액공제:</strong> 특례·일반 기부금 15%(1,000만원 초과분 30%). 노동조합비 포함.</li>
@@ -552,7 +552,7 @@ export const hotKeywordsGuides = [
 <li><strong>인적공제:</strong> 연봉이 높은 배우자가 부양가족을 몰아 공제받으면 세율 구간 효과로 환급 극대화</li>
 <li><strong>신용카드:</strong> 총급여 낮은 배우자 카드로 몰아쓰기 (25% 문턱을 먼저 돌파)</li>
 <li><strong>의료비:</strong> 소득 낮은 배우자에게 몰아주면 3% 문턱을 더 쉽게 넘겨 공제 가능</li>
-<li><strong>교육비:</strong> 자녀 교육비는 실제 지출한 배우자에게 공제 (임의 이동 불가)</li>
+<li><strong>교육비:</strong> 자녀를 부양가족으로 올린 배우자만 공제 (나눠 받기 불가)</li>
 </ul>
 `
  },
@@ -589,7 +589,7 @@ export const hotKeywordsGuides = [
 <h3 class="font-bold mt-4 mb-2">재산 요건</h3>
 <ul>
 <li>재산세 과세표준 5억 4,000만원 이하</li>
-<li>단, 재산이 1억 8,000만원 초과 시 연소득 1,000만원 이하여야 함</li>
+<li>5억 4,000만원 초과~9억원은 연소득 1,000만원 이하만</li>
 </ul>
 </div>
 

@@ -962,9 +962,9 @@
     },
     "wage-delayed-claim-2026": {
       "h2": [
-        "<h2 id=\"chuseok-support-dates\">2026 추석 지원, 세 가지 기한을 구분하세요</h2>",
+        "<h2 id=\"chuseok-support-dates\">체불 지원, 세 가지 기한을 구분하세요</h2>",
         "<h2 id=\"choose-support\">진정·대지급금·융자 중 무엇이 필요한가요?</h2>",
-        "<h2 id=\"loan-eligibility\">연 1.0% 생계비 융자 대상은?</h2>",
+        "<h2 id=\"loan-eligibility\">생계비 융자 대상은?</h2>",
         "<h2 id=\"prepare-claim\">오늘 준비할 체불 내역과 서류</h2>",
         "<h2 id=\"interest-and-damages\">지연이자 20%와 최대 3배 손해배상은 다릅니다</h2>",
         "<h2 id=\"claim-deadline\">3년 시효만 보고 기다려도 되나요?</h2>"
@@ -1051,7 +1051,7 @@
     "digital-nomad-visa-korea-2026": {
       "h2": [
         "<h2 class=\"mt-12 text-2xl font-bold text-primary\">📋 비자 자격</h2>",
-        "<h2 class=\"mt-12 text-2xl font-bold text-primary\">🎯 한국 측 세제 — 비거주자</h2>"
+        "<h2 class=\"mt-12 text-2xl font-bold text-primary\">🎯 한국 세금 — 183일 기준</h2>"
       ],
       "split": [
         1
