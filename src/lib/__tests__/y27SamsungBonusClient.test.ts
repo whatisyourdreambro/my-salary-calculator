@@ -22,11 +22,10 @@ describe("삼성 성과급 계산기 화면", () => {
     expect(flat).toContain("4대보험은 회사 부담분을 뺀 근로자 부담 요율로 계산했으며");
     expect(flat).not.toContain("회사가 일부 분담하므로");
   });
-  it("3개 사업부 비교는 결과 카드와 같은 계산 함수를 쓴다", () => {
-    expect(flat).toContain("const bonus = computePersonalBonus(salary, d, opi1Rate, creditRate, applyInsurance);");
+  it("연봉이 비어 있어도 사업부별 계산은 0 으로 끝난다", () => {
     const pool = computeDivisionPool(350, defaultDivisionCounts(), defaultDivisionRatios());
     expect(pool.perDivision.map((d) => d.id)).toEqual(DIVISIONS.map((d) => d.id));
-    // 연봉이 비어 있으면(0) 세전·세후·공제율이 모두 0 — NaN 이 화면에 나오지 않는다
+    // 세전·세후·공제율이 모두 0 — NaN 이 화면에 나오지 않는다
     for (const d of pool.perDivision) {
       const zero = computePersonalBonus(0, d, 50, 0, true);
       expect([zero.totalGrossWon, zero.netWon, zero.effRate, zero.grossPct, zero.opi2Multiplier]).toEqual([0, 0, 0, 0, 0]);

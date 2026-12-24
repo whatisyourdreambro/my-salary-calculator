@@ -4,14 +4,14 @@ import { useMemo, useState } from "react";
 import { Settings, Lock } from "lucide-react";
 import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok, fmtManwon } from "@/lib/bonusTaxCalc";
 
-import { SCENARIOS, DEFAULT_BASIC_MANWON } from "./data";
+import { SCENARIOS, DEFAULT_BASIC_MANWON, DEFAULT_SCENARIO_ID } from "./data";
 import NumberInput from "@/components/NumberInput";
 
 export default function PoscoBonusClient() {
-  const [scenarioId, setScenarioId] = useState<(typeof SCENARIOS)[number]["id"]>("normal");
+  const [scenarioId, setScenarioId] = useState<(typeof SCENARIOS)[number]["id"]>(DEFAULT_SCENARIO_ID);
   const [monthlyBasicManwon, setMonthlyBasicManwon] = useState(DEFAULT_BASIC_MANWON);
   const [customMode, setCustomMode] = useState(false);
-  const [customPercent, setCustomPercent] = useState(400);
+  const [customPercent, setCustomPercent] = useState(800);
 
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [creditRate, setCreditRate] = useState(DEFAULT_BONUS_CREDIT_RATE);
@@ -160,8 +160,8 @@ export default function PoscoBonusClient() {
           <p className="text-xs font-bold text-faint mb-1">💰 세후 실수령</p>
           <p className="text-2xl sm:text-3xl font-black tabular-nums">{fmtEok(calc.tax.net)}</p>
           <p className="text-xs text-faint mt-1">
-            세전 {fmtEok(calc.bonusWon)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            {fmtEok(calc.bonusWon)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
+            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
         <div className="mt-5 rounded-xl bg-white border border-canvas-deep p-5">

@@ -261,7 +261,7 @@ export default function SamsungBiologicsBonusClient() {
           <p className="text-2xl sm:text-3xl font-black tabular-nums">{fmtEok(calc.tax.net)}</p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
         <details className="mt-4 text-xs">

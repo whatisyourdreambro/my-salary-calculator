@@ -4,18 +4,19 @@
 // 새 지급률 보도로 data.ts 를 갱신할 때는 이 파일의 동결값도 같은 커밋에서 갱신한다
 // (bonusData.ts 프로필·verify-bonus-data.mjs 와 3중 정합). jsdom 없음 — 순수 데이터만 검증.
 import { describe, expect, it } from "vitest";
-import { DEFAULT_BASIC_MANWON, SCENARIOS } from "./data";
+import { DEFAULT_BASIC_MANWON, DEFAULT_SCENARIO_ID, SCENARIOS } from "./data";
 
 describe("posco-bonus/data 동결값", () => {
-  it("SCENARIOS — 2026-09-05 Client.tsx 인라인 리터럴과 동일", () => {
+  it("SCENARIOS — 800% 는 흑자 때 최소치(보도), 100%·400% 는 가정값", () => {
     expect(SCENARIOS).toEqual([
-      { id: "deficit", label: "적자기 (100%)", percent: 100, hint: "다운사이클·중국 덤핑" },
-      { id: "normal", label: "평년 (400%)", percent: 400, hint: "철강 안정기" },
-      { id: "boom", label: "호황 (800%)", percent: 800, hint: "직고용 발표 사례 (2025-04)" },
-      { id: "super", label: "슈퍼사이클 (1,000%)", percent: 1000, hint: "2022 영업익 7조 수준" },
+      { id: "deficit", label: "적자기 (100%)", percent: 100, hint: "가정값" },
+      { id: "middle", label: "중간 (400%)", percent: 400, hint: "가정값" },
+      { id: "profit", label: "흑자 (800%)", percent: 800, hint: "흑자 때 최소치 보도" },
+      { id: "super", label: "슈퍼사이클 (1,000%)", percent: 1000, hint: "2021 영업익 9조 수준" },
     ]);
   });
   it("기본값", () => {
     expect(DEFAULT_BASIC_MANWON).toBe(450);
+    expect(DEFAULT_SCENARIO_ID).toBe("profit");
   });
 });

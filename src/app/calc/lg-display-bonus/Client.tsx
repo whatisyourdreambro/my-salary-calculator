@@ -25,12 +25,12 @@ const SCENARIOS = [
     id: "2015-ref",
     label: "과거 호황 이력 (2015년 1월, 참고용)",
     bonusPercent: 300,
-    desc: "월 기본급의 300% 지급 (MTN 2015-01-30 보도). 11년 전 이력으로 참고용입니다.",
+    desc: "월 기본급의 300% 지급 (MTN 2015-01-30 보도). 참고용입니다.",
   },
 ] as const;
 
 const DEFAULT_BASIC_MANWON = 400; // 월 기본급(만원) 기본값
-const DEFAULT_ANNUAL_MANWON = 8000; // 연봉(만원) 기본값 — FY2023 공시 평균연봉 8,000만원 (뉴시스 2024-03-14)
+const DEFAULT_ANNUAL_MANWON = 8600; // 연봉(만원) 기본값 — FY2025 사업보고서 평균 약 8,600만원 (DART rcpNo 20260311003822)
 
 export default function LgDisplayBonusClient() {
   const [scenarioId, setScenarioId] =
@@ -86,6 +86,7 @@ export default function LgDisplayBonusClient() {
             <button
               key={s.id}
               type="button"
+              aria-pressed={scenarioId === s.id && !customMode}
               onClick={() => {
                 setScenarioId(s.id);
                 setCustomMode(false);
@@ -108,6 +109,7 @@ export default function LgDisplayBonusClient() {
         </div>
         <button
           type="button"
+          aria-pressed={customMode}
           onClick={() => setCustomMode(!customMode)}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode
@@ -204,8 +206,7 @@ export default function LgDisplayBonusClient() {
         </div>
         <p className="mt-2 text-xs text-faint">
           성과급은 연봉에 합산돼 누진세율이 적용되므로 연봉이 높을수록
-          세금이 커집니다. 참고: FY2023 사업보고서 기준 평균연봉 8,000만원
-          (뉴시스 2024-03-14 보도).
+          세금이 커집니다. 참고: FY2025 사업보고서 기준 평균연봉 8,600만원.
         </p>
       </section>
 
@@ -213,6 +214,7 @@ export default function LgDisplayBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -274,7 +276,7 @@ export default function LgDisplayBonusClient() {
           </p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.grossBonusWon)} − 공제{" "}
-            {fmtEok(calc.tax.totalDeductions)} (실효세율{" "}
+            {fmtEok(calc.tax.totalDeductions)} (공제율{" "}
             <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
