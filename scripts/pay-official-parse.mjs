@@ -13,7 +13,7 @@
 //   경찰·소방 [별표 10] '경찰공무원ㆍ소방공무원 …'         → policeFire [호봉, 순경, 경장, …, 치안정감]
 //   교원     [별표 11] '유치원ㆍ초등학교ㆍ… 교원 …'        → teacher    [호봉, 금액] × 40
 //   열도 위치가 아니라 머리글(계급·급수 이름)로 찾는다. 해당 계급에 없는 호봉은 null.
-//   모양은 r2-l2 의 src/lib/payTablesFull2026.ts·payTablesFull2027.ts(PayFull2027)와 같다.
+//   모양은 src/lib/payTablesFull2026.ts 와 같다(2027 표를 넣을 payTablesFull2027.ts 도 같은 모양).
 //
 // 검증: 호봉이 1부터 빈틈없이 오름차순 · 금액은 100원 단위 양의 정수 · 호봉이 오르면 금액도 오름 · 빈 칸은 각 열의 끝에만 ·
 //   교원 40행 · (--prev 가 있으면) 행 수·빈 칸 위치가 이전 연도와 같고 모든 칸이 이전 연도 이상, 전부 같으면 실패(같은 표 재저장 의심).
@@ -26,8 +26,8 @@
 //     --emit-ts         PAY_FULL_2027 에 붙일 teacher·policeFire·general 리터럴 조각을 stdout 으로(보고서는 stderr).
 //                       파일은 쓰지 않는다 — src/ 에는 절대 쓰지 않는다.
 //     --json            파싱 결과 JSON 저장(저장소 안 경로는 거부).
-//     --against-module  src/lib/payTablesFull2026.ts(10/14 배포 뒤 존재)를 tsx 로 불러 2026 파싱과 칸마다 대조.
-//                       파일이 없으면 건너뛴다고 출력하고 성공. 2026 표가 아닌 페이지면 사용 오류.
+//     --against-module  src/lib/payTablesFull2026.ts(또는 지정 경로)를 tsx 로 불러 2026 파싱과 칸마다 대조.
+//                       파일이 없거나 2026 표가 아닌 페이지면 사용 오류(2) — 대조하지 않았는데 성공으로 끝나지 않게.
 //     --compare         이미지·HWP 뿐일 때: 따로 두 번 입력한 JSON({teacher, policeFire, general})을 칸마다 대조.
 //                       한 칸이라도 다르면 exit 1.
 // 종료 코드: 0 통과 · 1 검증 실패/차이 · 2 사용·입력 오류.
@@ -592,27 +592,27 @@ export async function main(argv, io = { out: (s) => process.stdout.write(s), err
   if (opts.againstModule) {
     const modPath = opts.againstModule;
     if (!existsSync(modPath)) {
-      say(`[against-module] 건너뜀: ${modPath} 없음 (10/14 봉급표 배포 전에는 정상)`);
-    } else {
-      if (data.year !== 2026) {
-        io.err(`[pay-official-parse] --against-module 은 2026 표와만 대조합니다(이 페이지 연도 ${data.year ?? "알 수 없음"})\n`);
-        return 2;
-      }
-      let mod;
-      try {
-        mod = loadModuleTables(modPath);
-      } catch (e) {
-        io.err(`[pay-official-parse] --against-module ${modPath}: ${e.message}\n`);
-        return 2;
-      }
-      const diffs = compareTables(data, mod, ["원문", "모듈"]);
-      if (diffs.length) {
-        say(`[against-module] ${modPath} 와 ${diffs.length}칸 다름:`);
-        for (const d of diffs.slice(0, 50)) say(`  - ${d}`);
-        return 1;
-      }
-      say(`[against-module] ${modPath} 와 모든 칸 일치 (교원 ${mod.teacher.length} · 경찰·소방 ${mod.policeFire.length} · 일반직 ${mod.general.length}행)`);
+      io.err(`[pay-official-parse] --against-module ${modPath}: 파일이 없어 대조하지 못했습니다\n`);
+      return 2;
     }
+    if (data.year !== 2026) {
+      io.err(`[pay-official-parse] --against-module 은 2026 표와만 대조합니다(이 페이지 연도 ${data.year ?? "알 수 없음"})\n`);
+      return 2;
+    }
+    let mod;
+    try {
+      mod = loadModuleTables(modPath);
+    } catch (e) {
+      io.err(`[pay-official-parse] --against-module ${modPath}: ${e.message}\n`);
+      return 2;
+    }
+    const diffs = compareTables(data, mod, ["원문", "모듈"]);
+    if (diffs.length) {
+      say(`[against-module] ${modPath} 와 ${diffs.length}칸 다름:`);
+      for (const d of diffs.slice(0, 50)) say(`  - ${d}`);
+      return 1;
+    }
+    say(`[against-module] ${modPath} 와 모든 칸 일치 (교원 ${mod.teacher.length} · 경찰·소방 ${mod.policeFire.length} · 일반직 ${mod.general.length}행)`);
   }
 
   if (opts.json) {

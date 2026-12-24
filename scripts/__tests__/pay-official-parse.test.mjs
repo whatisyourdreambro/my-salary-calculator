@@ -6,7 +6,6 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { after, test } from "node:test";
 import {
-  DEFAULT_MODULE_2026,
   REPO_ROOT,
   anchorValues,
   compareTables,
@@ -159,16 +158,16 @@ test("--compare: identical transcriptions exit 0, a single altered cell exits 1"
   assert.equal(full.stdout, emitTsFragment(y2026));
 });
 
-test("--against-module skips cleanly when the module is absent", () => {
+test("--against-module fails when the module is absent, and the checked-in 2026 tables match the official page", () => {
   const missing = join(tmp, "no-such-dir", "payTablesFull2026.ts");
   const r = run(fixturePath(2026), "--against-module", missing);
-  assert.equal(r.status, 0, r.stdout + r.stderr);
-  assert.match(r.stdout, /\[against-module\] 건너뜀: .* 없음/);
+  assert.equal(r.status, 2, r.stdout + r.stderr);
+  assert.match(r.stderr, /--against-module .*파일이 없어 대조하지 못했습니다/);
 
-  // 기본 경로(src/lib/payTablesFull2026.ts): 10/14 전에는 건너뜀, 뒤에는 원문과 모든 칸 일치 — 두 상태 모두 0
+  // 기본 경로(src/lib/payTablesFull2026.ts)는 원문과 모든 칸이 같아야 한다
   const d = run(fixturePath(2026), "--against-module");
   assert.equal(d.status, 0, d.stdout + d.stderr);
-  assert.match(d.stdout, existsSync(DEFAULT_MODULE_2026) ? /모든 칸 일치/ : /건너뜀/);
+  assert.match(d.stdout, /모든 칸 일치/);
 });
 
 test("--against-module imports a TS module via tsx and compares cell by cell", () => {
