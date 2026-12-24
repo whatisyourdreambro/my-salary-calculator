@@ -7,11 +7,12 @@
 import { useState, useMemo, type ReactNode } from "react";
 import Link from "@/components/AppLink";
 import { Search, Sparkles, RotateCw, ArrowRight } from "lucide-react";
+import { normalizeSearch } from "@/lib/normalizeSearch";
 
 export interface GlossaryIndexItem {
   title: string;
   category: string;
-  /** title + summary + content 소문자 결합 — 검색 매칭용 */
+  /** title + summary 를 normalizeSearch 로 맞춘 문자열 — 검색 매칭용 (본문은 제외, page.tsx 참고) */
   search: string;
 }
 
@@ -53,7 +54,7 @@ export default function GlossaryExplorer({
   const [pickIndex, setPickIndex] = useState(0);
 
   const visible = useMemo(() => {
-    const q = searchTerm.toLowerCase();
+    const q = normalizeSearch(searchTerm);
     return index.map(
       (item) =>
         (q === "" || item.search.includes(q)) &&
@@ -62,6 +63,7 @@ export default function GlossaryExplorer({
   }, [index, searchTerm, selectedCategory]);
 
   const visibleCount = visible.filter(Boolean).length;
+  const isFiltered = searchTerm.trim() !== "" || selectedCategory !== "전체";
   const pick = picks[pickIndex % picks.length];
 
   return (
@@ -78,6 +80,10 @@ export default function GlossaryExplorer({
           onChange={(e) => setSearchTerm(e.target.value)}
           className="toss-input pl-14"
         />
+        {/* 검색·분류 결과 수를 화면낭독기에 알린다(화면에는 보이지 않음) */}
+        <p role="status" className="sr-only">
+          {isFiltered ? `용어 ${visibleCount}개를 찾았습니다` : ""}
+        </p>
       </div>
 
       <div className="page-width relative z-20 pt-8">
@@ -96,6 +102,7 @@ export default function GlossaryExplorer({
                 <span>Today&apos;s Pick</span>
               </div>
               <button
+                type="button"
                 onClick={() => setPickIndex((i) => i + 1)}
                 className="p-2 hover:bg-white/10 rounded-full transition-colors text-faint-blue hover:text-navy"
                 title="다른 용어 보기"
@@ -133,6 +140,8 @@ export default function GlossaryExplorer({
           {categories.map((category) => (
             <button
               key={category}
+              type="button"
+              aria-pressed={selectedCategory === category}
               onClick={() => setSelectedCategory(category)}
               className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${
                 selectedCategory === category

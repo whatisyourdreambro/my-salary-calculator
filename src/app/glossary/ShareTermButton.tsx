@@ -3,7 +3,7 @@
 // 용어 카드의 공유 버튼 — 카드 본문은 서버 렌더링을 유지하고
 // navigator.share가 필요한 이 버튼만 클라이언트 아일랜드로 분리.
 // v2: alert() → 토스트, GA4 trackShare 계측 추가 (공유 코어와 UX 통일).
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Share2 } from "lucide-react";
 import { trackShare } from "@/lib/analytics";
 import { withUtm } from "@/lib/shareChannels";
@@ -11,9 +11,16 @@ import { withUtm } from "@/lib/shareChannels";
 export default function ShareTermButton({ title }: { title: string }) {
   const [toast, setToast] = useState<string | null>(null);
 
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clearToastTimer = () => {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+  };
+  useEffect(() => clearToastTimer, []);
+
   const showToast = (msg: string) => {
+    clearToastTimer(); // 연달아 눌러도 앞선 타이머가 새 안내를 일찍 지우지 않게
     setToast(msg);
-    setTimeout(() => setToast(null), 2800);
+    toastTimer.current = setTimeout(() => setToast(null), 2800);
   };
 
   const handleShare = async () => {
@@ -44,17 +51,20 @@ export default function ShareTermButton({ title }: { title: string }) {
   return (
     <>
       <button
+        type="button"
         onClick={handleShare}
         className="p-2 text-muted-foreground hover:text-primary transition-colors"
         aria-label={`${title} 공유하기`}
       >
         <Share2 size={16} />
       </button>
+      {/* 용어 카드의 backdrop-blur 가 fixed 의 기준 상자가 되어 안내가 카드 아래쪽(휴대폰에서는 화면 밖)에
+          떴다. 누른 버튼 바로 옆, 카드 위쪽에 띄운다 — 광고를 가리지 않는다. */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="share-toast fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 bg-navy text-white px-6 py-3 rounded-full text-sm font-bold shadow-xl z-[100] whitespace-nowrap"
+          className="share-toast absolute top-0 left-1/2 -translate-x-1/2 bg-navy text-white px-4 py-2 rounded-full text-sm font-bold shadow-xl z-20 whitespace-nowrap"
         >
           {toast}
         </div>

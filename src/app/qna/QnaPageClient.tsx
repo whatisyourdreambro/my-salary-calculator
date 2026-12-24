@@ -5,6 +5,7 @@
 // items를 props로 받는다 → 클라이언트 번들 경량화.
 import { useState, useMemo } from "react";
 import Link from "@/components/AppLink";
+import { normalizeSearch } from "@/lib/normalizeSearch";
 import {
   HelpCircle,
   Search,
@@ -58,17 +59,31 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
     return categories.filter((c) => c.id === "전체" || present.has(c.id));
   }, [items]);
 
+  // 검색 대상 = 질문 + 결론 + 상세 설명 + 팁(태그 제거, 띄어쓰기·대소문자 무시)
+  const searchTexts = useMemo(
+    () =>
+      new Map(
+        items.map((item) => [
+          item.slug,
+          normalizeSearch(
+            [item.question, item.answer.conclusion, ...item.answer.details, item.answer.tip ?? ""]
+              .join(" ")
+              .replace(/<[^>]+>/g, "")
+          ),
+        ])
+      ),
+    [items]
+  );
+
   const filteredData = useMemo(() => {
-    return items.filter((item) => {
-      const categoryMatch =
-        activeCategory === "전체" || item.category === activeCategory;
-      const searchMatch =
-        searchTerm === "" ||
-        item.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        item.answer.conclusion.toLowerCase().includes(searchTerm.toLowerCase());
-      return categoryMatch && searchMatch;
-    });
-  }, [items, searchTerm, activeCategory]);
+    const q = normalizeSearch(searchTerm);
+    return items.filter(
+      (item) =>
+        (activeCategory === "전체" || item.category === activeCategory) &&
+        (q === "" || (searchTexts.get(item.slug) ?? "").includes(q))
+    );
+  }, [items, searchTexts, searchTerm, activeCategory]);
+  const isFiltered = searchTerm.trim() !== "" || activeCategory !== "전체";
 
   const groupedByCategory = useMemo(() => {
     return filteredData.reduce((acc, item) => {
@@ -106,6 +121,8 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
               {visibleCategories.map(({ id, name, icon: Icon }) => (
                 <button
                   key={id}
+                  type="button"
+                  aria-pressed={activeCategory === id}
                   onClick={() => setActiveCategory(id)}
                   className={`px-4 py-3 text-sm font-bold rounded-xl transition-all duration-200 flex items-center gap-2 border ${
                     activeCategory === id
@@ -118,6 +135,10 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                 </button>
               ))}
             </div>
+            {/* 검색·분류 결과 수를 화면낭독기에 알린다(화면에는 보이지 않음) */}
+            <p role="status" className="sr-only">
+              {isFiltered ? `질문 ${filteredData.length}개를 찾았습니다` : ""}
+            </p>
           </div>
         </div>
       </section>
@@ -153,6 +174,7 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                       }`}
                     >
                       <button
+                        type="button"
                         onClick={() => toggleAccordion(item.slug)}
                         aria-expanded={isActive}
                         aria-controls={`qna-panel-${item.slug}`}
