@@ -86,7 +86,7 @@ export default function PoscoBonusClient() {
       <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <h2 className="text-xl font-black mb-4">2단계 · 본인 월 기본급</h2>
         <label className="block">
-          <span className="text-sm font-bold">월 기본급(통상임금) (만원)</span>
+          <span className="text-sm font-bold">월 기본급 (만원)</span>
           <NumberInput
             allowNegative={false}
             type="number"
