@@ -8,7 +8,7 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/contact",
   useSearchParams: () => new URLSearchParams(query.value),
 }));
-import ContactForm from "@/app/contact/ContactForm";
+import ContactForm, { withReport } from "@/app/contact/ContactForm";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 
@@ -37,6 +37,24 @@ describe("비공개 문의 양식의 관련 페이지 칸", () => {
     query.value = `source=${source}`;
     const html = renderToStaticMarkup(createElement(ContactForm));
     expect(html).toMatch(/<input id="inquiry-page"[^>]*value=""/);
+  });
+});
+
+describe("신고 형식으로 채우기가 쓴 글을 지우지 않는다", () => {
+  const report = "문제 유형: 욕설·모욕 표현\n위치: 두 번째 문단";
+
+  it("빈칸이면 신고 형식만, 쓴 글이 있으면 그 아래에 붙인다", () => {
+    expect(withReport("  ", report)).toBe(report);
+    expect(withReport("표의 숫자가 다릅니다. ", report)).toBe(`표의 숫자가 다릅니다.\n\n${report}`);
+  });
+  it("같은 신고 형식으로 두 번 눌러도 쓴 글이 남는다", () => {
+    const once = withReport("표의 숫자가 다릅니다.", report)!;
+    expect(withReport(once, report)).toBe(once);
+  });
+  it("500자까지는 붙이고, 넘으면 바꾸지 않도록 null 을 준다", () => {
+    const room = 500 - report.length - 2;
+    expect(withReport("가".repeat(room), report)).toHaveLength(500);
+    expect(withReport("가".repeat(room + 1), report)).toBeNull();
   });
 });
 
