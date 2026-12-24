@@ -61,3 +61,11 @@ describe("회사 소식과 작은 정정", () => {
     expect(gift.description).not.toContain("본인 성과급 절세");
   });
 });
+
+describe("4대보험 상한 글의 2027년 국민연금 요율", () => {
+  it("2026년 요율 옆에 2027년 10%를 함께 적는다", () => {
+    const g = guide("four-insurance-ceiling-summary-2026");
+    expect(g.content).toContain("2027년 10%, 2033년 13%로 해마다 0.5%p씩");
+    expect(g.metaDescription).toContain("2027년 국민연금 요율은 10%");
+  });
+});

@@ -4939,7 +4939,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5369
+  "contentChars": 5371
  },
  {
   "slug": "dependent-check-before-bonus-2026",

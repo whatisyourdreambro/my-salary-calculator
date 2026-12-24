@@ -850,7 +850,7 @@ const bonusInsuranceCeiling = `
 <tr><td>산재보험</td><td>없음</td><td>업종별 요율 전액</td><td>—</td></tr>
 </tbody>
 </table></div>
-<p>국민연금 합계 요율은 ${RATE_LABEL.pensionTotal}이고 2033년 13%까지 해마다 0.5%p씩 오릅니다(국민연금공단). 건강보험은 보수의 ${RATE_LABEL.healthTotal}를 절반씩 내고(국민건강보험법 시행령 제44조·법 제76조), 고용보험 실업급여 보험료율 1.8%도 절반씩 냅니다. 회사는 여기에 고용안정·직업능력개발 보험료를 상시근로자 150명 미만 0.25%, 1천명 이상 0.85% 등 규모별로 더 냅니다(고용산재보험료징수법 시행령 제12조).</p>
+<p>국민연금 합계 요율은 ${RATE_LABEL.pensionTotal}이고 2027년 10%, 2033년 13%로 해마다 0.5%p씩 오릅니다. 건강보험은 보수의 ${RATE_LABEL.healthTotal}를 절반씩 내고(국민건강보험법 시행령 제44조·법 제76조), 고용보험 실업급여 보험료율 1.8%도 절반씩 냅니다. 회사는 여기에 고용안정·직업능력개발 보험료를 상시근로자 150명 미만 0.25%, 1천명 이상 0.85% 등 규모별로 더 냅니다(고용산재보험료징수법 시행령 제12조).</p>
 
 <h2>국민연금 — 월 ${PENSION_LABEL.max}에서 보험료가 멈춘다</h2>
 <p>국민연금 보험료는 실제 월급이 아니라 '기준소득월액'에 요율을 곱합니다. 기준소득월액은 신고한 소득월액을 쓰되 하한보다 적으면 하한, 상한보다 많으면 상한으로 정합니다(국민연금법 시행령 제5조). 상·하한은 보건복지부 장관이 매년 3월 31일까지 고시하고 그해 7월부터 이듬해 6월까지 적용합니다. 2026년 7월~2027년 6월은 하한 ${PENSION_LABEL.min}, 상한 ${PENSION_LABEL.max}으로, 직전 1년(2025년 7월~2026년 6월, 하한 40만원·상한 637만원)보다 올랐습니다.</p>
@@ -1322,7 +1322,7 @@ export const hotBonusTaxComplete: Guide[] = [
     slug: "four-insurance-ceiling-summary-2026",
     title: `2026 4대보험 상한·하한 — 국민연금 월 ${PENSION_LABEL.max}`,
     description: `국민연금은 월 ${PENSION_LABEL.max} 상한, 건강보험은 월 보험료 상한 ${HEALTH_CAP_LABEL.total}원, 고용보험은 상한이 없습니다.`,
-    metaDescription: `2026년 4대보험 상한·하한을 정리했습니다. 국민연금 기준소득월액은 ${PENSION_LABEL.minShort}~${PENSION_LABEL.max}(2026.7~2027.6), 건강보험 월 보험료 상한은 ${HEALTH_CAP_LABEL.total}원이고 고용보험은 상한이 없습니다.`,
+    metaDescription: `2026년 4대보험 상한·하한 정리. 국민연금 기준소득월액 ${PENSION_LABEL.minShort}~${PENSION_LABEL.max}(2026.7~2027.6), 건강보험 월 보험료 상한 ${HEALTH_CAP_LABEL.total}원, 고용보험은 상한 없음. 2027년 국민연금 요율은 10%입니다.`,
     category: "기초",
     tags: ["4대보험", "상한", "국민연금", "건강보험", "2026"],
     level: "중급",
