@@ -33,6 +33,26 @@ const generateSingleSet = (
  throw new Error("반드시 포함할 숫자는 6개까지만 지정할 수 있습니다.");
  }
 
+ // 포함·제외 번호 때문에 균형(한쪽 2~4개)이 아예 불가능하면 알려 준다.
+ // 종전에는 100번 헛돈 뒤 무작위 조합을 '균형' 결과인 것처럼 돌려줬다.
+ if (strategy !== "random") {
+ const inGroup = (n: number) => (strategy === "balancedOddEven" ? n % 2 !== 0 : n > 22);
+ const included = Array.from(preInclude);
+ const available = Array.from({ length: 45 }, (_, i) => i + 1).filter(
+ (n) => !preExclude.has(n) && !preInclude.has(n)
+ );
+ const mostOf = (side: boolean) =>
+ Math.min(
+ 6 - included.filter((n) => inGroup(n) !== side).length,
+ [...included, ...available].filter((n) => inGroup(n) === side).length
+ );
+ if (mostOf(true) < 2 || mostOf(false) < 2) {
+ throw new Error(
+ `지금 포함·제외한 숫자로는 ${strategy === "balancedOddEven" ? "홀짝" : "고저"} 균형을 맞출 수 없습니다. 숫자를 바꾸거나 무작위로 만들어 주세요.`
+ );
+ }
+ }
+
  while (attempts < MAX_RETRY) {
  const includeSet = new Set(includeNumbers);
  const excludeSet = new Set(excludeNumbers);
@@ -84,9 +104,9 @@ const generateSingleSet = (
  // 종전에는 조건 없이 자기 자신을 재호출해, 제외 숫자가 40개 이상이면
  // ("random" 도 6개를 못 채우므로) 종료 조건 없이 무한 재귀 → 탭이 수 초
  // 멈춘 뒤 스택오버플로로 죽었다 (2026-09-06 전수검사).
- // 실현 불가능한 입력은 아래 선검사에서 이미 걸러지므로, 여기서는 전략만 낮춘다.
+ // 실현 불가능한 입력은 위 선검사에서 이미 걸러지므로, 여기서는 전략만 낮춘다.
  if (strategy === "random") {
- // 이미 최하위 전략인데도 실패 — 더 낮출 전략이 없으므로 마지막 조합을 그대로 돌려준다.
+ // 이미 최하위 전략인데도 실패 — 더 낮출 전략이 없으므로 쓸 수 있는 앞 번호 6개를 돌려준다.
  return Array.from({ length: 45 }, (_, i) => i + 1)
  .filter((n) => !new Set(excludeNumbers).has(n))
  .slice(0, 6)

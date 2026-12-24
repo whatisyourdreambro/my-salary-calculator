@@ -51,7 +51,9 @@ export default function WorkCalendar({ month, days, firstWeekday, today, selecte
             const offset = offsets[event.key];
             if (offset === undefined) return;
             event.preventDefault();
-            const next = days[day.day - 1 + offset];
+            // Home·End 는 그 주에서 이 달에 있는 첫날·끝날까지만 간다
+            const target = day.day - 1 + offset;
+            const next = days[event.key === "Home" || event.key === "End" ? Math.min(days.length - 1, Math.max(0, target)) : target];
             if (next) { onSelectDay(next.key); buttons.current.get(next.key)?.focus(); }
           }}>
           <span className={`${styles.calendarDate} ${index === 0 ? styles.sunday : index === 6 ? styles.saturday : ""}`}>{day.day}<span className={styles.calendarMarker} aria-hidden="true">{day.ongoing ? "●" : day.key === today ? "오늘" : ""}</span></span>

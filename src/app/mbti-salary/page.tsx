@@ -25,11 +25,28 @@ const MbtiSalaryChart = dynamic(() => import("@/components/charts/MbtiSalaryChar
  loading: () => <div className="h-full w-full animate-pulse rounded-xl bg-canvas-100" />,
 });
 
-// 타이핑 효과를 위한 커스텀 훅 (사용자 경험 극대화)
+// 배경의 점 50개. 난수를 쓰면 서버 HTML 과 어긋나고 질문 글자가 찍힐 때마다 점이 흩어지므로 자리를 고정한다.
+const BACKGROUND_DOTS = Array.from({ length: 50 }, (_, i) => {
+ const size = 1 + (i % 3);
+ return {
+ width: size,
+ height: size,
+ top: `${(i * 37 + i * i) % 100}%`,
+ left: `${(i * 61) % 100}%`,
+ animationDelay: `${i % 5}s`,
+ animationDuration: `${2 + (i % 4)}s`,
+ };
+});
+
+// 질문 글자를 한 자씩 보여 주는 훅. 움직임 줄이기 설정이면 처음부터 전체를 보여 준다.
 const useTypingEffect = (text: string, speed = 50) => {
  const [displayedText, setDisplayedText] = useState("");
 
  useEffect(() => {
+ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+ setDisplayedText(text);
+ return;
+ }
  setDisplayedText(""); // 텍스트가 바뀔 때마다 초기화
  if (text) {
  let i = 0;
@@ -56,6 +73,10 @@ export default function MbtiSalaryPage() {
  const [answers, setAnswers] = useState<string[]>([]);
  const [result, setResult] = useState<SalaryMBTIType | null>(null);
  const resultRef = useRef<HTMLDivElement>(null);
+ const resultTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+ // 결과를 준비하는 중에 다른 화면으로 가면 남은 타이머를 지운다
+ useEffect(() => () => clearTimeout(resultTimer.current), []);
 
  const displayedQuestion = useTypingEffect(
  step === "quiz" ? questions[currentQuestionIndex].question : ""
@@ -73,7 +94,7 @@ export default function MbtiSalaryPage() {
  setCurrentQuestionIndex(currentQuestionIndex + 1);
  } else {
  setStep("loading");
- setTimeout(() => {
+ resultTimer.current = setTimeout(() => {
  const resultType = getResultType(newAnswers);
  setResult(resultType);
  setStep("result");
@@ -88,30 +109,34 @@ export default function MbtiSalaryPage() {
  setStep("intro");
  };
 
- const captureResultImage = async (): Promise<Blob | null> => {
+ // 이미지 저장과 공유가 같은 그림을 쓴다
+ const renderResultCanvas = async (): Promise<HTMLCanvasElement | null> => {
  if (!resultRef.current) return null;
  const { default: html2canvas } = await import("@/lib/captureElement");
- const canvas = await html2canvas(resultRef.current, {
- backgroundColor: null,
- scale: 2,
+ return html2canvas(resultRef.current, {
+ backgroundColor: null, // 투명 배경 유지
+ scale: 2, // 고해상도 이미지 생성
  onclone: (_document, element) => normalizeShareImageText(element, "#0145F2"),
  });
+ };
+
+ const captureResultImage = async (): Promise<Blob | null> => {
+ const canvas = await renderResultCanvas();
+ if (!canvas) return null;
  return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
  };
 
  const handleDownload = async () => {
- if (resultRef.current) {
- const { default: html2canvas } = await import("@/lib/captureElement");
- html2canvas(resultRef.current, {
- backgroundColor: null, // 투명 배경 유지
- scale: 2, // 고해상도 이미지 생성
- onclone: (_document, element) => normalizeShareImageText(element, "#0145F2"),
- }).then((canvas) => {
+ try {
+ const canvas = await renderResultCanvas();
+ if (!canvas) return;
  const link = document.createElement("a");
  link.download = `내 인생 연봉 그래프_${result?.title}_Moneysalary.png`;
  link.href = canvas.toDataURL("image/png");
  link.click();
- });
+ } catch (error) {
+ console.error("mbti-salary image save failed", error);
+ window.alert("이미지를 만들지 못했습니다. 잠시 뒤 다시 누르거나 화면을 캡처해 주세요.");
  }
  };
 
@@ -125,19 +150,12 @@ export default function MbtiSalaryPage() {
  return (
  <main className="w-full min-h-screen bg-background text-foreground overflow-hidden relative">
  {/* [UX 강화] 몰입감을 높이는 동적 배경 애니메이션 */}
- <div className="absolute inset-0 z-0 opacity-10 40">
- {[...Array(50)].map((_, i) => (
+ <div className="absolute inset-0 z-0 opacity-10" aria-hidden="true">
+ {BACKGROUND_DOTS.map((dot, i) => (
  <div
  key={i}
  className="absolute bg-gray-500 rounded-full animate-pulse"
- style={{
- width: `${Math.random() * 2 + 1}px`,
- height: `${Math.random() * 2 + 1}px`,
- top: `${Math.random() * 100}%`,
- left: `${Math.random() * 100}%`,
- animationDelay: `${Math.random() * 5}s`,
- animationDuration: `${Math.random() * 3 + 2}s`,
- }}
+ style={dot}
  />
  ))}
  <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-background via-transparent to-transparent" />
@@ -167,10 +185,17 @@ export default function MbtiSalaryPage() {
  )}
 
  {step === "quiz" && (
- <div className="w-full max-w-2xl bg-white/80 backdrop-blur-md p-6 sm:p-10 rounded-2xl shadow-2xl border border-canvas animate-fade-in-up">
- <div className="w-full bg-canvas-deeper rounded-full h-2.5 mb-8">
+ <div className="w-full max-w-2xl bg-card/80 backdrop-blur-md p-6 sm:p-10 rounded-2xl shadow-2xl border border-canvas animate-fade-in-up">
  <div
- className="bg-gradient-to-r from-primary to-[#3D7FF5] 400 h-2.5 rounded-full transition-all duration-500"
+ role="progressbar"
+ aria-label="질문 진행"
+ aria-valuemin={0}
+ aria-valuemax={questions.length}
+ aria-valuenow={currentQuestionIndex + 1}
+ className="w-full bg-canvas-deeper rounded-full h-2.5 mb-8"
+ >
+ <div
+ className="bg-gradient-to-r from-primary to-[#3D7FF5] h-2.5 rounded-full transition-all duration-500"
  style={{
  width: `${((currentQuestionIndex + 1) / questions.length) * 100
  }%`,
@@ -182,14 +207,18 @@ export default function MbtiSalaryPage() {
  Q{currentQuestionIndex + 1}.
  </p>
  <h2 className="text-2xl sm:text-3xl font-bold my-4 min-h-[3rem] sm:min-h-[4.5rem]">
- {displayedQuestion}
+ <span className="sr-only">{questions[currentQuestionIndex].question}</span>
+ <span aria-hidden="true">{displayedQuestion}</span>
  </h2>
  </div>
  <div className="mt-8 space-y-4 max-w-md mx-auto">
  {questions[currentQuestionIndex].options.map((option, index) => (
  <button
  key={index}
- onClick={() => handleAnswer(option.type)}
+ // 빠르게 두 번 누른 두 번째 클릭이 아직 읽지 않은 다음 질문의 답이 되지 않게 한다
+ onClick={(event) => {
+ if (event.detail <= 1) handleAnswer(option.type);
+ }}
  className="w-full text-left p-5 border-2 border-canvas rounded-lg bg-canvas-dark/50 hover:border-primary hover:bg-primary/10 transition-all transform hover:scale-105"
  >
  <p className="text-lg font-semibold">{option.text}</p>
@@ -200,7 +229,7 @@ export default function MbtiSalaryPage() {
  )}
 
  {step === "loading" && (
- <div className="text-center animate-fade-in-up">
+ <div role="status" className="text-center animate-fade-in-up">
  <div className="w-16 h-16 border-4 border-dashed rounded-full animate-spin border-primary mx-auto"></div>
  <h2 className="mt-8 text-2xl font-bold">
  재미용 캐릭터 결과를 준비하는 중...
@@ -212,11 +241,12 @@ export default function MbtiSalaryPage() {
  )}
 
  {step === "result" && result && (
- <div className="w-full max-w-4xl animate-fade-in-up">
+ // 이 상자는 아래 GuideMidAd 를 감싼다 — 광고가 투명하거나 밀린 상자 안에서 열리지 않게 등장 효과를 두지 않는다
+ <div className="w-full max-w-4xl">
  {/* [바이럴 핵심] 공유/저장될 결과 리포트 영역 */}
  <div
  ref={resultRef}
- className="bg-gradient-to-br from-gray-100 to-gray-200 900 800 p-8 rounded-2xl shadow-2xl border border-canvas"
+ className="bg-gray-100 p-8 rounded-2xl shadow-2xl border border-canvas"
  >
  <p className="text-center font-semibold text-primary 300">
  캐릭터의 가상 연봉 그래프는...
@@ -238,7 +268,8 @@ export default function MbtiSalaryPage() {
  ))}
  </div>
 
- <div className="h-72 w-full my-6">
+ {/* 범례 글자색을 카드의 밝은·어두운 테마에 맞춘다 */}
+ <div className="h-72 w-full my-6 [&_.recharts-legend-item-text_span]:!text-muted-foreground">
  <MbtiSalaryChart data={result.data} />
  </div>
 
@@ -309,14 +340,14 @@ export default function MbtiSalaryPage() {
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
  <button
  onClick={handleDownload}
- className="w-full py-3 bg-canvas-deeper font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-gray-300 transition"
+ className="w-full py-3 bg-canvas-deeper font-semibold rounded-lg flex items-center justify-center gap-2 hover:opacity-80 transition"
  >
  <Download size={18} />
  이미지 저장
  </button>
  <button
  onClick={handleReset}
- className="w-full py-3 bg-canvas-deeper font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-gray-300 transition"
+ className="w-full py-3 bg-canvas-deeper font-semibold rounded-lg flex items-center justify-center gap-2 hover:opacity-80 transition"
  >
  <RefreshCw size={18} />
  다시하기

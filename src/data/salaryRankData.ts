@@ -10,10 +10,8 @@ export const SALARY_PERCENTILES: Record<string, number[]> = {
   "40s_early": [16000, 12000, 9500,  6800,  4800,  3400],
   "40s_late":  [20000, 14000, 11000, 7500,  5200,  3600],
   "50s":       [20000, 14000, 11000, 7500,  5200,  3500],
-  // 하위 호환용
-  "20s": [8000,  6000,  5000,  4000,  3200,  2600],
+  // 나이대를 모를 때(연봉 티어 카드, 알 수 없는 키) 쓰는 30대 전체
   "30s": [12000, 9000,  7500,  5500,  4200,  3200],
-  "40s": [18000, 13000, 10000, 7000,  5000,  3500],
 };
 
 export const AGE_GROUPS = [
@@ -27,13 +25,13 @@ export const AGE_GROUPS = [
 ];
 
 export const TIER_CONFIG = [
-  { percentile: 1,   name: "CHALLENGER",   color: "from-blue-400 to-cyan-300",    icon: "💎", message: "상위 1%의 신화적 존재입니다." },
-  { percentile: 5,   name: "GRANDMASTER",  color: "from-yellow-400 to-orange-400", icon: "👑", message: "어딜 가나 대우받는 최상위권!" },
-  { percentile: 10,  name: "MASTER",       color: "from-red-500 to-orange-400",   icon: "🦁", message: "성공한 커리어의 상징입니다." },
-  { percentile: 25,  name: "DIAMOND",      color: "from-sky-400 to-blue-500",     icon: "💠", message: "남부럽지 않은 고연봉자!" },
-  { percentile: 50,  name: "PLATINUM",     color: "from-teal-400 to-green-400",   icon: "☘️", message: "이 참고표의 중위값 이상입니다." },
-  { percentile: 75,  name: "GOLD",         color: "from-yellow-500 to-amber-400", icon: "🥇", message: "성실하게 미래를 쌓아가는 중!" },
-  { percentile: 100, name: "SILVER",       color: "from-slate-300 to-slate-400",  icon: "🥈", message: "무한한 잠재력을 가진 시작!" },
+  { percentile: 1,   name: "CHALLENGER",   color: "from-blue-400 to-cyan-300",    icon: "💎" },
+  { percentile: 5,   name: "GRANDMASTER",  color: "from-yellow-400 to-orange-400", icon: "👑" },
+  { percentile: 10,  name: "MASTER",       color: "from-red-500 to-orange-400",   icon: "🦁" },
+  { percentile: 25,  name: "DIAMOND",      color: "from-sky-400 to-blue-500",     icon: "💠" },
+  { percentile: 50,  name: "PLATINUM",     color: "from-teal-400 to-green-400",   icon: "☘️" },
+  { percentile: 75,  name: "GOLD",         color: "from-yellow-500 to-amber-400", icon: "🥇" },
+  { percentile: 100, name: "SILVER",       color: "from-slate-300 to-slate-400",  icon: "🥈" },
 ];
 
 export function calculateSalaryRank(ageGroup: string, salary: number) {

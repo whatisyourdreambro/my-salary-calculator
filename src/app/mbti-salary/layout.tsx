@@ -7,7 +7,7 @@ import { autoBreadcrumbLd } from "@/lib/structuredData";
 export const metadata: Metadata = buildPageMetadata({
   title: "연봉 MBTI 테스트 — 나의 머니 성향 유형 분석",
   description:
-    "간단한 질문으로 나의 소비·저축·투자 성향을 머니 유형으로 진단합니다. 유형별 강점과 추천 재테크 전략까지 한 번에 확인해 보세요.",
+    "5가지 질문으로 보는 재미용 돈 성향 테스트입니다. 유형별 강점·약점과 가상 연봉 그래프, 함께 읽을 재테크 가이드를 보여 줍니다. 공식 MBTI 검사나 연봉 예측이 아닙니다.",
   path: "/mbti-salary",
   keywords: [
     "연봉 MBTI",
