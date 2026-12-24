@@ -15,6 +15,7 @@ import {
 } from "@/lib/companyContentBuilder";
 import { josa, josaParticle } from "@/lib/josa";
 import { displayTierNarrative } from "@/lib/companyDisplayTier";
+import { getCompanyPayNotes } from "@/data/companyPay";
 import { companySalaryTableRow, getOfficialEntryPay } from "@/data/publicEntryPay";
 
 interface Props {
@@ -50,6 +51,7 @@ export default function CompanyNarrative({ company }: Props) {
     (company.salary.executive.incentive.avgAmount || 0);
   // 공공기관 7곳은 위 표의 신입 행이 공시 초임이라, 여기 신입 금액이 추정임을 밝힌다 (글자 수·텍스트 노드 구조는 다른 회사와 같다 — 광고 위)
   const hasOfficialEntry = getOfficialEntryPay(company) !== null;
+  const notes = getCompanyPayNotes(company.id);
   const benchmark = getIndustryBenchmark(company);
   // 업종 평균 대비 신입 차이(%) — 반올림해 0 이면 '0% 낮은' 대신 '같은'(더 긴 말은 특정 폭에서 한 줄 늘어난다)
   const entryVsIndustryPercent = benchmark
@@ -197,6 +199,30 @@ export default function CompanyNarrative({ company }: Props) {
           </Link>
           에서 확인할 수 있습니다.
         </p>
+
+        {notes && (
+          <>
+            <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
+              {++sec}. {koName} 급여 — 보도와 공시로 확인한 것
+            </h3>
+            {notes.points.map((point) => (
+              <p key={point.title} className="!mt-3">
+                <strong className="text-navy dark:text-canvas-50">{point.title}</strong> — {point.text}
+              </p>
+            ))}
+            <p className="!mt-3 text-xs leading-6 text-faint-blue">
+              확인 {notes.checkedOn} · 출처:{" "}
+              {notes.sources.map((source, i) => (
+                <span key={source.url}>
+                  {i > 0 && " · "}
+                  <a href={source.url} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">
+                    {source.label}
+                  </a>
+                </span>
+              ))}
+            </p>
+          </>
+        )}
 
         <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
           {++sec}. 다음에 확인할 것

@@ -1,0 +1,22 @@
+// 회사별 급여 사실 — 회사 상세 본문(CompanyNarrative)의 '보도와 공시로 확인한 것'.
+// 규칙: 회사마다 직접 열어 본 공시·보도·공식 자료만 적는다. 추정·후기·사내 자료는 쓰지 않는다.
+//       다른 회사에도 그대로 쓸 수 있는 문장은 쓰지 않는다(시험이 회사끼리 같은 문장을 막는다).
+//       새해 앞뒤 모두 맞게 '올해·내년' 대신 연도를 쓴다.
+// 길이: 글 전체 520자 이하 — 위아래가 광고라, 넣은 뒤에도 아래 광고가 2026-12-25 이전보다 위에 있어야 한다.
+
+export interface CompanyPayPoint {
+  /** 짧은 소제목 (20자 안팎) */
+  title: string;
+  /** 한두 문장. 숫자와 연도가 들어간다 */
+  text: string;
+}
+
+export interface CompanyPayNotes {
+  /** 자료를 마지막으로 연 날 YYYY-MM-DD */
+  checkedOn: string;
+  points: CompanyPayPoint[];
+  /** 직접 연 자료 두 곳 이상 — label 은 '매체·기관, 자료, 날짜' */
+  sources: { label: string; url: string }[];
+}
+
+export type CompanyPayPart = Readonly<Record<string, CompanyPayNotes>>;
