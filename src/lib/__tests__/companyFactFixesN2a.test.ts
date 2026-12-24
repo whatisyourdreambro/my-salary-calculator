@@ -182,9 +182,9 @@ describe("data-b04-M01 SK이노베이션 공시 카드 note — 바로 아래 DA
     expect(rawRecord("sk-innovation").lastUpdated).toBe("2025-11-23");
   });
 
-  it("companyMetaDescription A4' 고정본 대조에서 이 카드만 빠진다(고정본 재생성 없음)", () => {
+  it("companyMetaDescription A4' 고정본 대조에서 note 를 고친 네 카드만 빠진다(고정본 재생성 없음)", () => {
     const src = readFileSync("src/lib/__tests__/companyMetaDescription.test.ts", "utf8");
-    expect(src).toMatch(/CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string\[\] = \["korea-investment", "sk-innovation"\]/);
+    expect(src).toMatch(/CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string\[\] = \["korea-investment", "sk-innovation", "hyundai", "kepco"\]/);
   });
 });
 

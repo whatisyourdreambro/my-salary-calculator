@@ -68,6 +68,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  lastUpdated: "2025-11-23",
  },
  {
+ // 2026-12-25 확인 — 삼성 계열 성과급 이름은 PS 가 아니라 OPI: https://news.bizwatch.co.kr/article/finance/2024/01/30/0030
  id: "samsung-fire",
  disclosed: {
  avgSalaryManwon: 15869,
@@ -90,14 +91,14 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  executive: { base: 240000000, incentive: { target: 50, max: 100, avgAmount: 150000000 } },
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "보수적" } },
- benefits: [{ category: "financial", title: "PS/PI", description: "삼성전자급 성과급", value: 25000000 }, { category: "lifestyle", title: "SFC 카드", description: "삼성 임직원 카드", value: 1000000 }],
+ benefits: [{ category: "financial", title: "OPI", description: "삼성전자급 성과급", value: 25000000 }, { category: "lifestyle", title: "SFC 카드", description: "삼성 임직원 카드", value: 1000000 }],
  culture: { score: 9.0, keywords: ["삼성", "1등", "성과급"], pros: ["금융권 상위 연봉 + 삼성 성과급", "업계 1위 자부심", "안정성"], cons: ["보수적인 조직 문화", "인사 적체"] },
  lastUpdated: "2025-11-23",
  },
 
  // --- HEAVY INDUSTRY ---
  {
- // 2026-12-25 확인 — HD현대미포 합병·2025년분 성과급 638%: https://www.fnnews.com/news/202512301745275677 · 수주 잔량 약 3년치: https://newstomato.com/ReadNews.aspx?no=1310444
+ // 2026-12-25 확인 — HD현대미포 합병·2025년분 성과급 638%(합병 전 현대중공업 소속, 미포 소속은 559%): https://www.fnnews.com/news/202512301745275677 · 수주 잔량 약 3년치(HD한국조선해양 기준 약 3년 6개월): https://newstomato.com/ReadNews.aspx?no=1310444
  id: "hd-hyundai-heavy",
  disclosed: {
  avgSalaryManwon: 11422,
@@ -113,7 +114,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🚢",
  description:
- "바다에서 미래를 개척한다. 세계 1위 조선소(LNG선·VLCC·컨테이너선). HD한국조선해양에서 분할된 HD현대 핵심 자회사로, 2025년 12월 HD현대미포를 합병. 울산 동구 야드 중심. 조선 호황으로 성과급 상승.",
+ "바다에서 미래를 개척한다. 세계 1위 조선소(LNG·VLCC·컨테이너선). HD현대(지주) 산하 핵심 자회사. 2025년 12월 HD현대미포 합병. 울산 동구 메가 야드 중심. 조선 호황으로 성과급 상승.",
  salary: {
  entry: { base: 52000000, incentive: { target: 10, max: 20, avgAmount: 8000000 } },
  junior: { base: 64000000, incentive: { target: 10, max: 20, avgAmount: 12000000 } },
@@ -125,7 +126,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  benefits: [
  { category: "financial", title: "자녀 학자금", description: "유치원~대학원 전액 지원 (조선 빅3 최상위)", value: 15000000 },
  { category: "lifestyle", title: "사택 지원", description: "울산 사택 + 기숙사 + 통근버스", value: 5000000 },
- { category: "financial", title: "조선 호황 성과급", description: "2025년분 기본급의 638% (보도 기준)", value: 18000000 },
+ { category: "financial", title: "조선 호황 성과급", description: "2025년분 638%, 옛 미포 559% (보도)", value: 18000000 },
  { category: "health", title: "사내 병원·노조 진료비", description: "노조 협상 의료비 지원", value: 1500000 },
  { category: "growth", title: "기술 자격증 수당", description: "용접·기관·전기 자격증 인센티브" },
  ],

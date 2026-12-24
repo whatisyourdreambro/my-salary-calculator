@@ -136,7 +136,7 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 50 }, vacation: { days: 15, usageRate: 60 }, remoteWork: { policy: "office", description: "현장 근무 필수" } },
  benefits: [{ category: "financial", title: "해외수당", description: "해외 근무 시 1.5배", value: 20000000 }, { category: "health", title: "건강검진", description: "가족 포함", value: 1000000 }],
- culture: { score: 7.5, keywords: ["현장", "해외"], pros: ["시공능력평가 2위", "해외 근무 기회 (목돈 마련)", "높은 연봉"], cons: ["강한 군대 문화", "잦은 회식", "거친 현장 분위기"] },
+ culture: { score: 7.5, keywords: ["현장", "해외"], pros: ["시공능력 2위", "해외 근무 기회 (목돈 마련)", "높은 연봉"], cons: ["강한 군대 문화", "잦은 회식", "거친 현장 분위기"] },
  lastUpdated: "2025-11-23",
  },
  {

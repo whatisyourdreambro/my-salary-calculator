@@ -100,8 +100,8 @@ export const krCompanies_Batch33: CompanyProfile[] = [
     ],
     culture: {
       score: 7.5,
-      keywords: ["반도체웨이퍼", "300mm", "구미"],
-      pros: ["국내 유일 웨이퍼 제조 기술력", "반도체 호황기 성과급"],
+      keywords: ["반도체웨이퍼", "구미"],
+      pros: ["국내 유일 웨이퍼 제조 기술력", "호황기 성과급"],
       cons: ["지방 공장 근무", "반도체 시황 변동성", "교대 근무 비중"],
     },
     lastUpdated: "2026-05-22",

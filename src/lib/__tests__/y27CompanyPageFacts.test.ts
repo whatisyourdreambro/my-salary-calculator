@@ -81,6 +81,16 @@ describe("본문·핵심 요약", () => {
     }
   });
 
+  it("표 신입 행이 공시 초임인 7곳만 본문의 신입 금액을 추정이라고 적는다", () => {
+    for (const c of companies) {
+      const body = text(renderToStaticMarkup(createElement(CompanyNarrative, { company: c })));
+      const official = officialEntryPayById.has(c.id);
+      expect(body.includes("신입 영끌 추정 연봉은"), c.id).toBe(official);
+      expect(body.includes("신입(추정)은"), c.id).toBe(official);
+      expect(body.includes("신입 영끌 평균 연봉은"), c.id).toBe(!official);
+    }
+  });
+
   it("분류 말은 배지와 같은 보정을 쓴다", () => {
     const narrative = (id: string) => text(renderToStaticMarkup(createElement(CompanyNarrative, { company: company(id) })));
     const insights = (id: string) => text(renderToStaticMarkup(createElement(CompanyInsights, { company: company(id) })));
@@ -101,7 +111,7 @@ describe("성과급 계산기 카드 문구", () => {
   const desc = (companyId: string) => text(renderToStaticMarkup(createElement(CompanyBonusCalculatorLink, { companyId })));
   it.each([
     ["sk-hynix", "PS 현금 50%+자사주 50% · PI 최대 150%"],
-    ["hd-hyundai-heavy", "2025년 600% · 2026 타결 200%+1,150만"],
+    ["hd-hyundai-heavy", "2025년 638% · 2026 타결 200%+1,150만"],
     ["kakao", "격려금 300만"],
     ["hyundai-rotem", "2025 타결 450% + 1,620만원"],
     ["posco", "2026 타결 620만"],
