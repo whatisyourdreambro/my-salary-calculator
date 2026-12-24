@@ -15,6 +15,7 @@ import {
 } from "@/lib/companyContentBuilder";
 import { josa, josaParticle } from "@/lib/josa";
 import { displayTierNarrative } from "@/lib/companyDisplayTier";
+import { getOfficialEntryPay } from "@/data/publicEntryPay";
 
 interface Props {
   company: CompanyProfile;
@@ -51,6 +52,8 @@ export default function CompanyNarrative({ company }: Props) {
   const monthlyJunior = Math.round(juniorTotal / 12);
   const monthlySenior = Math.round(seniorTotal / 12);
   const monthlyLead = Math.round(leadTotal / 12);
+  // 공공기관 7곳은 위 표의 신입 행이 공시 초임이라, 여기 신입 금액이 추정임을 밝힌다 (글자 수·텍스트 노드 구조는 다른 회사와 같다 — 광고 위)
+  const hasOfficialEntry = getOfficialEntryPay(company) !== null;
   const benchmark = getIndustryBenchmark(company);
   // 업종 평균 대비 신입 차이(%) — 반올림해 0 이면 '0% 낮은' 대신 '같은'(더 긴 말은 특정 폭에서 한 줄 늘어난다)
   const entryVsIndustryPercent = benchmark
@@ -97,7 +100,7 @@ export default function CompanyNarrative({ company }: Props) {
         <p>
           <strong className="text-navy dark:text-canvas-50">{koName}</strong>{josaParticle(koName, "은/는")}{" "}
           <strong>{displayTierNarrative(company) ?? TIER_LABEL[company.tier]}</strong> 분류의{" "}
-          <strong>{industryLabelKo(company.industry)}</strong> 기업입니다. 신입 영끌 평균 연봉은{" "}
+          <strong>{industryLabelKo(company.industry)}</strong>{hasOfficialEntry ? " 기업입니다. 신입 영끌 추정 연봉은" : " 기업입니다. 신입 영끌 평균 연봉은"}{" "}
           <strong>{formatSalaryKorean(entryTotal)}</strong> 수준이며, 시니어급은{" "}
           <strong>{formatSalaryKorean(seniorTotal)}</strong>까지 올라갑니다. 본 페이지는
           기본급·인센티브·스톡옵션·복지·워라밸 등을 종합해 {josa(koName, "이/가")} 본인 커리어에 맞는
@@ -211,7 +214,9 @@ export default function CompanyNarrative({ company }: Props) {
           {++sec}. {koName} 직급별 연봉 — 사원·대리·과장·부장·임원
         </h3>
         <p>
-          {koName}의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(사원)은{" "}
+          {koName}{hasOfficialEntry
+            ? "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(추정)은"
+            : "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(사원)은"}{" "}
           <strong>{formatSalaryKorean(entryTotal)}</strong>, 주니어(사원·대리,
           3~5년차)는 <strong>{formatSalaryKorean(juniorTotal)}</strong>, 시니어(과장·
           차장, 6~10년차)는 <strong>{formatSalaryKorean(seniorTotal)}</strong>,
