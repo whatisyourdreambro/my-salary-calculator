@@ -65,7 +65,7 @@ import {
 } from "lucide-react";
 import SamsungBonusClient from "./Client";
 import TaiCalculator from "./TaiCalculator";
-import { TAI_LATEST, TAI_LATEST_TOP, TAI_PREVIOUS, taiRateSummary } from "./taiData";
+import { TAI_LATEST, TAI_LATEST_TOP, TAI_PREVIOUS, taiHeadline, taiRateSummary } from "./taiData";
 import { OPI1_MAX_RATE, OPI_LATEST, OPI_LATEST_BOTTOM, opiRateSummary } from "./opiData";
 import { ANNUAL_OP_2026_PRELIM } from "./annualOp";
 // 서버 컴포넌트 전용 import — DART 확정 실적(백만원, 접힌 FAQ 참고 문장). 클라이언트 번들에는 실리지 않는다.
@@ -407,8 +407,8 @@ export default function SamsungBonusCalculatorPage() {
               id="calc-hero-summary"
               className="text-sm text-faint-blue mt-3 max-w-md mx-auto leading-relaxed"
             >
-              OPI1과 OPI2는 합산 세후로, TAI는 월 기본급과 지급률로
-              계산합니다. 지난 지급 이력과 앞으로의 가정을 구분해 비교하세요.
+              {/* 지금 가장 많이 찾는 답 — 최신 TAI. 종전 문장보다 어느 폭에서도 줄이 늘지 않게 짧게 쓴다(2026-12-25) */}
+              {`${TAI_LATEST.shortLabel} TAI는 ${taiHeadline()} 지급됐습니다(보도 기준).`}{" "}
               세후 금액과 RSU 가치는 입력 조건에 따른 추정이며,
               회사의 개인별 지급 확정액은 아닙니다.
             </p>

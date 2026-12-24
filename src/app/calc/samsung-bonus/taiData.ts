@@ -123,6 +123,15 @@ export const TAI_LATEST_TOP: TaiRate = TAI_LATEST.rates.reduce((best, r) =>
   r.rate > best.rate ? r : best
 );
 
+/** 첫 화면 한 줄 "메모리 100%, 파운드리 75%, MX 25%로 12월 24일" — 광고 위라 세 사업부와 날짜만 */
+export function taiHeadline(period: TaiPeriod = TAI_LATEST): string {
+  const rates = (["memory", "foundry", "mx"] as const).map((id) => {
+    const row = period.rates.find((r) => r.id === id)!;
+    return `${row.division.replace(/\s*\(.*?\)/g, "")} ${row.rate}%`;
+  });
+  return `${rates.join(", ")}로 ${period.payDate.replace(/^\d{4}년 /, "")}`;
+}
+
 /** FAQ 요약용 "메모리·반도체연구소 100%, 시스템LSI 75%, …" (지급률 내림차순 그룹) */
 export function taiRateSummary(period: TaiPeriod = TAI_LATEST): string {
   const byRate = new Map<number, string[]>();
