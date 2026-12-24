@@ -40,7 +40,7 @@ const knowledgeData: KnowledgeItem[] = [
  summary:
  "6개 통화 대비 달러 가치를 1973년 3월=100으로 나타내는 지수입니다. 100 초과·미만은 그 기준 대비 상승·하락을 뜻합니다.",
  content:
- "달러 인덱스(US Dollar Index, DXY)는 유로, 일본 엔, 영국 파운드, 캐나다 달러, 스웨덴 크로나, 스위스 프랑 6개국 통화에 대한 달러의 가치를 가중기하평균하여 산출합니다. 특히 유로화의 비중이 약 57.6%로 가장 높아, 유로의 움직임에 큰 영향을 받습니다. DXY 상승은 곧 달러의 강세를 의미하며, 이는 글로벌 자금이 안전자산인 달러로 몰리고 있다는 신호로 해석될 수 있습니다.",
+ "달러 인덱스(US Dollar Index, DXY)는 유로, 일본 엔, 영국 파운드, 캐나다 달러, 스웨덴 크로나, 스위스 프랑 6개 통화에 대한 달러의 가치를 가중기하평균하여 산출합니다. 특히 유로화의 비중이 약 57.6%로 가장 높아, 유로의 움직임에 큰 영향을 받습니다. DXY 상승은 곧 달러의 강세를 의미하며, 이는 글로벌 자금이 안전자산인 달러로 몰리고 있다는 신호로 해석될 수 있습니다.",
  analogy:
  "DXY는 축구 경기의 '점유율'과 같습니다. 점유율이 높다고 항상 이기는 것은 아니지만, 현재 어느 팀이 경기를 주도하고 있는지 명확히 보여주는 것처럼, DXY는 현재 글로벌 금융 시장의 주도권이 어디에 있는지 보여줍니다.",
  implication:
@@ -106,7 +106,7 @@ export default function FinancialKnowledgeArchive() {
  return (
  <div className="mt-12">
  <h2 className="text-3xl font-bold text-center mb-8">
- 전문가를 위한 금융 지식 아카이브
+ 금융 지식 아카이브
  </h2>
  <div className="space-y-4">
  {knowledgeData.map((item, index) => (

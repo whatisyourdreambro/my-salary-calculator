@@ -1,14 +1,14 @@
 // src/components/CustomBarLabel.tsx
 import type { ReactNode } from "react";
 
-const formatNumber = (value: number | string): string => {
- const num = Number(value);
- if (isNaN(num)) return "";
- // 소수점 둘째 자리까지 표시
- return num.toLocaleString(undefined, {
- minimumFractionDigits: 0,
- maximumFractionDigits: 2,
- });
+// 막대 오른쪽 여백은 좁다 — 1만 이상은 만·억 단위(유효숫자 4자리)로 줄여 글자가 차트 밖에서 잘리지 않게 한다.
+// 정확한 값은 결과 카드와 툴팁에 있다.
+const compactNumber = new Intl.NumberFormat("ko-KR", { notation: "compact", maximumSignificantDigits: 4 });
+const formatNumber = (value: number): string => {
+ if (!Number.isFinite(value)) return "";
+ return Math.abs(value) >= 10000
+ ? compactNumber.format(value)
+ : value.toLocaleString("ko-KR", { maximumFractionDigits: 2 });
 };
 
 // recharts의 LabelList가 content 컴포넌트로 전달하는 props 타입입니다.
@@ -58,7 +58,7 @@ export default function CustomBarLabel(props: CustomBarLabelProps): ReactNode {
  fill="currentColor" // TailwindCSS의 현재 텍스트 색상을 사용합니다.
  dominantBaseline="middle"
  textAnchor="start"
- className="font-semibold text-sm sm:text-base text-light-text-secondary "
+ className="font-semibold text-sm sm:text-base"
  >
  {formatNumber(numValue)}
  </text>

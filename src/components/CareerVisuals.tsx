@@ -16,9 +16,10 @@ import {
 } from "recharts";
 
 const formatYAxis = (tick: number) => {
- if (tick >= 100000000) return `${(tick / 100000000).toFixed(1)}억`;
- if (tick >= 10000) return `${Math.round(tick / 10000)}만`;
- return tick as unknown as string;
+ // 학업 비용·지출이 더 크면 순자산이 음수가 될 수 있어 크기로 단위를 고른다
+ if (Math.abs(tick) >= 100000000) return `${(tick / 100000000).toFixed(1)}억`;
+ if (Math.abs(tick) >= 10000) return `${Math.round(tick / 10000)}만`;
+ return String(tick);
 };
 
 interface CareerVisualsProps {

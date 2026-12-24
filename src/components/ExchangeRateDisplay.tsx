@@ -40,6 +40,9 @@ const formatNumber = (num: number) => {
   if (isNaN(num)) return "0";
   return num.toLocaleString("ko-KR");
 };
+/** 1단위당 원화 — 엔(8원대)처럼 작은 값은 반올림하면 몇 % 가 틀어져 소수 둘째 자리까지 보인다 */
+const formatKrwPerUnit = (krw: number) =>
+  krw < 100 ? krw.toLocaleString("ko-KR", { maximumFractionDigits: 2 }) : formatNumber(Math.round(krw));
 const parseNumber = (str: string) => Number(String(str).replace(/,/g, ""));
 
 const toInputDateString = (date: Date): string => {
@@ -59,27 +62,36 @@ const CURRENCY_META = [
   { id: "GBP", name: "영국 파운드",  flag: "🇬🇧", symbol: "£"  },
 ];
 
-// Fallback rates (KRW base, for offline)
+// 조회 전·연결 불가 때 쓰는 예시 환율 (KRW 기준, 2026-12-24 open.er-api.com 고시값을 반올림)
 const FALLBACK_KRW_RATES: Record<string, number> = {
   KRW: 1,
-  USD: 1 / 1470,
-  JPY: 1 / 9.24,
-  EUR: 1 / 1730,
-  CNY: 1 / 215,
-  GBP: 1 / 1985,
+  USD: 1 / 1338,
+  JPY: 1 / 8.27,
+  EUR: 1 / 1429,
+  CNY: 1 / 199,
+  GBP: 1 / 1707,
 };
 
 type LiveRates = Record<string, number>; // key: currency id, value: rate vs KRW
 
-// Purchasing power data (per unit in local currency)
+// 구매력 환산용 현지 가격. 빅맥은 이코노미스트 2026년 7월 자료
+// (https://github.com/TheEconomist/big-mac-data output-data/big-mac-full-index.csv), 커피는 예시 가격.
 const purchasingPowerData: Record<string, { bigMac: number; coffee: number }> = {
-  KRW: { bigMac: 6900, coffee: 4500 },
-  USD: { bigMac: 5.69, coffee: 5.50 },
-  JPY: { bigMac: 450,  coffee: 400  },
-  EUR: { bigMac: 5.30, coffee: 4.50 },
-  CNY: { bigMac: 24.0, coffee: 30.0 },
-  GBP: { bigMac: 4.19, coffee: 3.50 },
+  KRW: { bigMac: 5700, coffee: 4500 },
+  USD: { bigMac: 6.22, coffee: 5.50 },
+  JPY: { bigMac: 500,  coffee: 400  },
+  EUR: { bigMac: 6.19, coffee: 4.50 },
+  CNY: { bigMac: 26.5, coffee: 30.0 },
+  GBP: { bigMac: 5.49, coffee: 3.50 },
 };
+
+const todayDate = toInputDateString(new Date());
+/** 과거 환율 제공처(Frankfurter, 유럽중앙은행 고시)의 첫 날짜 */
+const EARLIEST_RATE_DATE = "1999-01-04";
+
+/** 주소의 통화 코드가 목록에 없으면 기본값으로 */
+const currencyParam = (value: string | null, fallback: string) =>
+  CURRENCY_META.some((c) => c.id === value) ? (value as string) : fallback;
 
 const initialPastDate = (() => {
   const date = new Date();
@@ -97,7 +109,9 @@ function CurrencyTicker({ liveRates, isLive }: { liveRates: LiveRates; isLive: b
   });
 
   return (
+    // 같은 값이 아래 환율 목록에 글자로 있고 세 번 반복되므로 화면 낭독에서는 뺀다
     <div
+      aria-hidden="true"
       className="w-full overflow-hidden py-3 mb-0 relative"
       style={{ backgroundColor: "#0145F2", borderBottom: "1px solid rgba(255,255,255,0.15)" }}
     >
@@ -119,16 +133,16 @@ function CurrencyTicker({ liveRates, isLive }: { liveRates: LiveRates; isLive: b
             <span className="text-xl">{c.flag}</span>
             <span style={{ color: "rgba(255,255,255,0.85)" }}>{c.id}</span>
             <span style={{ color: "#FFFFFF", fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>
-              {formatNumber(Math.round(c.krwPerUnit))}
+              {formatKrwPerUnit(c.krwPerUnit)}
               <span style={{ fontSize: "0.7rem", fontWeight: 400, marginLeft: "2px", color: "rgba(255,255,255,0.85)" }}> KRW</span>
             </span>
             {isLive ? (
               <span className="flex items-center gap-1" style={{ color: "rgba(255,255,255,0.85)", fontSize: "0.65rem", fontWeight: 700 }}>
-                <Wifi size={10} /> UPDATED
+                <Wifi size={10} /> 최근 고시
               </span>
             ) : (
               <span className="flex items-center gap-1" style={{ color: "rgba(255,255,255,0.85)", fontSize: "0.65rem" }}>
-                <WifiOff size={10} /> EXAMPLE
+                <WifiOff size={10} /> 예시
               </span>
             )}
           </div>
@@ -153,10 +167,10 @@ export default function ExchangeRateImpactCalculator() {
     formatNumber(parseNumber(searchParams.get("assetAmount") || "100000000"))
   );
   const [assetCurrency, setAssetCurrency] = useState(
-    () => searchParams.get("assetCurrency") || "KRW"
+    () => currencyParam(searchParams.get("assetCurrency"), "KRW")
   );
   const [comparisonCurrency, setComparisonCurrency] = useState(
-    () => searchParams.get("comparisonCurrency") || "USD"
+    () => currencyParam(searchParams.get("comparisonCurrency"), "USD")
   );
   const [pastDate, setPastDate] = useState(
     () => searchParams.get("pastDate") || initialPastDate
@@ -185,12 +199,11 @@ export default function ExchangeRateImpactCalculator() {
   // ── Fetch ALL live rates once on mount (USD base → convert to KRW base) ──
   useEffect(() => {
     const controller = new AbortController();
+    let nextUpdateAt = 0; // 제공처는 하루 한 번 고시한다 — 다음 고시 전에는 다시 요청하지 않는다
     async function fetchLiveRates() {
+      if (Date.now() < nextUpdateAt) return;
       try {
-        const res = await fetch("https://open.er-api.com/v6/latest/USD", {
-          signal: controller.signal,
-          next: { revalidate: 300 }, // cache 5 min if in next.js server context
-        } as RequestInit);
+        const res = await fetch("https://open.er-api.com/v6/latest/USD", { signal: controller.signal });
         if (!res.ok) throw new Error("fetch failed");
         const data = await res.json();
         if (controller.signal.aborted) return;
@@ -207,6 +220,7 @@ export default function ExchangeRateImpactCalculator() {
         }
         setLiveRates(krwBase);
         setIsLive(true);
+        nextUpdateAt = (data.time_next_update_unix ?? 0) * 1000;
 
         // Format last updated time
         const updatedMs = (data.time_last_update_unix ?? Date.now() / 1000) * 1000;
@@ -218,12 +232,11 @@ export default function ExchangeRateImpactCalculator() {
         });
         setLastUpdated(dateStr);
       } catch {
-        // stay with fallback; an unmounted request must not update state.
-        if (!controller.signal.aborted) setIsLive(false);
+        // 이전에 받은 값(없으면 예시 환율)을 그대로 두고 다음 주기에 다시 시도한다.
       }
     }
     fetchLiveRates();
-    // refresh every 5 minutes
+    // 5분마다 확인 — 첫 조회가 실패했거나 새 고시가 나왔을 때만 실제로 요청한다
     const interval = setInterval(fetchLiveRates, 5 * 60 * 1000);
     return () => { controller.abort(); clearInterval(interval); };
   }, []);
@@ -247,6 +260,12 @@ export default function ExchangeRateImpactCalculator() {
     if (from === to) {
       setManualPastRateStr("1.0000");
       setManualCurrentRateStr("1.0000");
+      setIsLoading(false);
+      return;
+    }
+
+    if (!pastDate) {
+      setError("과거 기준일을 선택해 주세요.");
       setIsLoading(false);
       return;
     }
@@ -352,6 +371,8 @@ export default function ExchangeRateImpactCalculator() {
     { name: "현재", value: analysis.currentValue },
   ];
 
+  const comparisonName = CURRENCY_META.find((c) => c.id === comparisonCurrency)?.name ?? comparisonCurrency;
+
   const isGain = analysis.changeAmount >= 0;
   const gainColor = "#0145F2";
   const lossColor = "#7A9AB5";
@@ -368,17 +389,20 @@ export default function ExchangeRateImpactCalculator() {
   const handleShareImage = async () => {
     const element = reportRef.current;
     if (!element) return;
-    const { default: html2canvas } = await import("@/lib/captureElement");
-    html2canvas(element, {
-      scale: 2,
-      backgroundColor: "#EDF1F5",
-      useCORS: true,
-    }).then((canvas) => {
+    try {
+      const { default: html2canvas } = await import("@/lib/captureElement");
+      const canvas = await html2canvas(element, {
+        scale: 2,
+        backgroundColor: "#EDF1F5",
+        useCORS: true,
+      });
       const link = document.createElement("a");
-      link.download = `Moneysalary_Exchange_Report.png`;
+      link.download = "Moneysalary_Exchange_Report.png";
       link.href = canvas.toDataURL("image/png");
       link.click();
-    });
+    } catch {
+      alert("이미지를 저장하지 못했습니다.");
+    }
   };
 
   const handleReset = () => {
@@ -401,7 +425,7 @@ export default function ExchangeRateImpactCalculator() {
       {/* Live Ticker */}
       <CurrencyTicker liveRates={liveRates} isLive={isLive} />
 
-      <div className="page-width py-12 pb-20">
+      <div className="page-width pt-12 pb-8">
         {/* Header */}
         <div className="text-center mb-12">
           <div
@@ -418,9 +442,9 @@ export default function ExchangeRateImpactCalculator() {
               : "환율 조회 전·연결 불가 시 예시 환율 표시"}
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-black text-navy tracking-tight mb-4">
+          <h2 className="text-4xl md:text-5xl font-black text-navy tracking-tight mb-4">
             환율 <span className="text-electric">영향 계산기</span>
-          </h1>
+          </h2>
           <p className="text-faint-blue text-lg max-w-2xl mx-auto font-medium">
             일 단위 참고 환율로 자산 가치 변화와 구매력을 비교합니다
           </p>
@@ -435,20 +459,20 @@ export default function ExchangeRateImpactCalculator() {
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex flex-wrap justify-center gap-3 mt-6"
+              className="flex flex-wrap justify-center gap-2 mt-6"
             >
               {CURRENCY_META.filter((c) => c.id !== "KRW").map((c) => {
                 const krwPer = liveRates[c.id] > 0 ? 1 / liveRates[c.id] : 0;
                 return (
                   <div
                     key={c.id}
-                    className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold"
+                    className="flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-bold"
                     style={{ backgroundColor: "hsl(var(--card))", border: "1.5px solid hsl(var(--border))", color: "hsl(var(--foreground))" }}
                   >
                     <span>{c.flag}</span>
                     <span style={{ color: "hsl(var(--muted-foreground))" }}>{c.id}</span>
                     <span style={{ color: "hsl(var(--link))", fontVariantNumeric: "tabular-nums" }}>
-                      {formatNumber(Math.round(krwPer))}원
+                      {formatKrwPerUnit(krwPer)}원
                     </span>
                   </div>
                 );
@@ -488,10 +512,11 @@ export default function ExchangeRateImpactCalculator() {
               {/* Currency pair + date */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-bold text-primary uppercase tracking-wider mb-1 block">
+                  <label htmlFor="exchange-comparison-currency" className="text-xs font-bold text-primary uppercase tracking-wider mb-1 block">
                     비교 통화
                   </label>
                   <select
+                    id="exchange-comparison-currency"
                     value={comparisonCurrency}
                     onChange={(e) => setComparisonCurrency(e.target.value)}
                     className={inputStyle}
@@ -506,11 +531,14 @@ export default function ExchangeRateImpactCalculator() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-primary uppercase tracking-wider mb-1 block">
+                  <label htmlFor="exchange-past-date" className="text-xs font-bold text-primary uppercase tracking-wider mb-1 block">
                     과거 기준일
                   </label>
                   <input
+                    id="exchange-past-date"
                     type="date"
+                    min={EARLIEST_RATE_DATE}
+                    max={todayDate}
                     value={pastDate}
                     onChange={(e) => setPastDate(e.target.value)}
                     disabled={isManual}
@@ -529,6 +557,8 @@ export default function ExchangeRateImpactCalculator() {
                     환율 ({comparisonCurrency} → {assetCurrency})
                   </span>
                   <button
+                    type="button"
+                    aria-pressed={isManual}
                     onClick={() => setIsManual(!isManual)}
                     className="flex items-center gap-2 text-xs font-bold transition-colors"
                     style={{ color: isManual ? "hsl(var(--link))" : "hsl(var(--muted-foreground))" }}
@@ -548,6 +578,7 @@ export default function ExchangeRateImpactCalculator() {
                     <span className="text-xs text-faint-blue block mb-1 text-center font-bold">과거</span>
                     <NumberInput
                       type="text"
+                      aria-label={`과거 환율 (${comparisonCurrency} → ${assetCurrency})`}
                       value={manualPastRateStr}
                       onChange={(e) => setManualPastRateStr(e.target.value)}
                       disabled={!isManual}
@@ -561,6 +592,7 @@ export default function ExchangeRateImpactCalculator() {
                     </span>
                     <NumberInput
                       type="text"
+                      aria-label={`현재 환율 (${comparisonCurrency} → ${assetCurrency})`}
                       value={manualCurrentRateStr}
                       onChange={(e) => setManualCurrentRateStr(e.target.value)}
                       disabled={!isManual}
@@ -572,6 +604,7 @@ export default function ExchangeRateImpactCalculator() {
 
               {/* Refresh button */}
               <button
+                type="button"
                 onClick={fetchRates}
                 disabled={isLoading || isManual}
                 className="w-full py-3 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50"
@@ -594,6 +627,7 @@ export default function ExchangeRateImpactCalculator() {
                 {isLoading ? (
                   <motion.div
                     key="loading"
+                    role="status"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -605,6 +639,7 @@ export default function ExchangeRateImpactCalculator() {
                 ) : error ? (
                   <motion.div
                     key="error"
+                    role="alert"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -687,7 +722,7 @@ export default function ExchangeRateImpactCalculator() {
                           <Gem className="w-5 h-5" style={{ color: "hsl(var(--link))" }} />
                         </div>
                         <p className="text-[10px] font-bold uppercase tracking-widest text-faint-blue mb-1">
-                          빅맥 지수
+                          빅맥 환산
                         </p>
                         <p className="text-2xl font-black text-navy">
                           {purchasingPower.bigMacs.toLocaleString("ko-KR")}
@@ -705,13 +740,17 @@ export default function ExchangeRateImpactCalculator() {
                           <Coffee className="w-5 h-5" style={{ color: "hsl(var(--link))" }} />
                         </div>
                         <p className="text-[10px] font-bold uppercase tracking-widest text-faint-blue mb-1">
-                          커피 지수
+                          커피 환산
                         </p>
                         <p className="text-2xl font-black text-navy">
                           {purchasingPower.coffees.toLocaleString("ko-KR")}
                           <span className="text-sm font-normal text-faint-blue ml-1">잔</span>
                         </p>
                       </div>
+                      {/* 이 두 줄만큼(32px + gap 16px) 아래 page-width 의 pb 를 80→32px 로 줄였다 — 홈 Display2Ad 위 높이 불변 */}
+                      <p className="col-span-2 text-xs leading-4 text-faint-blue">
+                        빅맥은 2026년 7월 이코노미스트 가격, 커피는 예시 가격 기준
+                      </p>
                     </div>
 
                     {/* Chart */}
@@ -720,13 +759,13 @@ export default function ExchangeRateImpactCalculator() {
                       style={{ backgroundColor: "hsl(var(--card))", border: "1.5px solid hsl(var(--border))" }}
                     >
                       <p className="text-xs font-bold text-faint-blue uppercase tracking-wider mb-3">
-                        과거 vs 현재 자산 가치
+                        {comparisonName} 기준 자산 가치
                       </p>
                       <ResponsiveContainer width="100%" height="80%">
                         <BarChart
                           data={chartData}
                           layout="vertical"
-                          margin={{ left: 0, right: 48, top: 0, bottom: 0 }}
+                          margin={{ left: 0, right: 76, top: 0, bottom: 0 }}
                         >
                           <XAxis type="number" hide />
                           <YAxis
@@ -775,6 +814,7 @@ export default function ExchangeRateImpactCalculator() {
         {/* Action buttons */}
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
           <button
+            type="button"
             onClick={handleReset}
             className="w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all"
             style={{ backgroundColor: "hsl(var(--card))", color: "hsl(var(--foreground))", border: "1.5px solid hsl(var(--border))" }}
@@ -782,6 +822,7 @@ export default function ExchangeRateImpactCalculator() {
             <RotateCcw size={16} /> 초기화
           </button>
           <button
+            type="button"
             onClick={handleShareLink}
             className="w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all"
             style={{ backgroundColor: "hsl(var(--card))", color: "hsl(var(--foreground))", border: "1.5px solid hsl(var(--border))" }}
@@ -789,6 +830,7 @@ export default function ExchangeRateImpactCalculator() {
             <LinkIcon size={16} /> 링크 공유
           </button>
           <button
+            type="button"
             onClick={handleShareImage}
             className="w-full py-4 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 transition-all"
             style={{ backgroundColor: "#0145F2", color: "#FFFFFF" }}

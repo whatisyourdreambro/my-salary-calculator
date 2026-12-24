@@ -73,7 +73,7 @@ export default function DashboardFavoritesSection() {
               </div>
               <Link
                 href={fav.path}
-                aria-label="열기"
+                aria-label={`${fav.title || fav.path} 열기`}
                 className="p-1.5 rounded-full text-faint-blue hover:text-electric hover:bg-canvas transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -81,7 +81,7 @@ export default function DashboardFavoritesSection() {
               <button
                 type="button"
                 onClick={() => removeFavorite(fav.path)}
-                aria-label="즐겨찾기 해제"
+                aria-label={`${fav.title || fav.path} 즐겨찾기 해제`}
                 className="p-1.5 rounded-full text-faint-blue hover:text-red-500 hover:bg-red-50 transition-colors"
               >
                 <Trash2 className="w-3.5 h-3.5" />
