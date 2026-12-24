@@ -53,7 +53,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 15, usageRate: 70 }, remoteWork: { policy: "office", description: "현장 중심" } },
  benefits: [{ category: "financial", title: "스톡옵션", description: "성과 우수자 대상 부여", value: 10000000 }, { category: "lifestyle", title: "구내식당", description: "삼시세끼 무료", value: 3000000 }],
- culture: { score: 7.5, keywords: ["열정", "도전", "야근"], pros: ["바이오 업계 탑티어", "스톡옵션 기회", "고속 성장"], cons: ["높은 업무 강도", "회장님 카리스마 중심"] },
+ culture: { score: 7.5, keywords: ["열정", "도전", "야근"], pros: ["바이오 업계 탑티어", "스톡옵션 기회", "고속 성장"], cons: ["높은 업무 강도", "회장 카리스마 중심"] },
  lastUpdated: "2026-09-24",
  },
 
@@ -74,7 +74,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 25, usageRate: 90 }, remoteWork: { policy: "office", description: "보수적, PC OFF제" } },
  benefits: [{ category: "financial", title: "복지연금", description: "개인연금 지원", value: 3000000 }, { category: "lifestyle", title: "PC OFF", description: "정시 퇴근 유도", value: 0 }],
- culture: { score: 8.7, keywords: ["안정", "최고연봉", "보수적"], pros: ["금융권 최고 수준 연봉", "고용 안정성", "높은 사회적 지위"], cons: ["보수적인 꼰대 문화", "영업 압박"] },
+ culture: { score: 8.7, keywords: ["안정", "최고연봉", "보수적"], pros: ["금융권 최고 수준 연봉", "고용 안정성", "높은 사회적 지위"], cons: ["보수적인 문화", "영업 압박"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -93,7 +93,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "영업 중심" } },
  benefits: [{ category: "health", title: "의료비", description: "본인/가족 전액", value: 2000000 }, { category: "financial", title: "학자금", description: "자녀 학자금 지원", value: 10000000 }],
- culture: { score: 8.5, keywords: ["조직력", "영업", "군대"], pros: ["높은 연봉", "탄탄한 복지", "업계 1위 경쟁"], cons: ["군대식 문화", "강한 위계질서"] },
+ culture: { score: 8.5, keywords: ["조직력", "영업"], pros: ["높은 연봉", "탄탄한 복지", "업계 1위 경쟁"], cons: ["강한 위계질서"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -150,7 +150,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  industry: "Game",
  tier: "conglomerate",
  logo: "⚔️",
- description: "리니지의 명가. 기술력 중심의 게임사.",
+ description: "현 엔씨. '리니지' 중심의 게임사.",
  salary: {
  entry: { base: 55000000, incentive: { target: 10, max: 30, avgAmount: 10000000 } },
  junior: { base: 70000000, incentive: { target: 10, max: 30, avgAmount: 15000000 } },
@@ -189,7 +189,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  executive: { base: 250000000, incentive: { target: 50, max: 100, avgAmount: 120000000 } },
  },
  // 직급별 연봉 — 사업보고서 공시(글로벌이코노믹 2026-03·SR타임스)·헤럴드경제 2024-09(초봉)·
- // 아주경제 2022-03(임원) 기반. 추정 창작 금지.
+ // DART 2026-03(임원) 기반. 추정 창작 금지.
  careerLevels: [
  {
  group: "매니저 단일 호칭 (직급체계 폐지)",
@@ -211,8 +211,8 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  {
  label: "임원 (미등기)",
  description:
- "임원. 2021년 사업보고서 기준 미등기임원 1인 평균 5억3,000만원 — 이통3사 최고(아주경제 2022-03). 2024년 기준 약 5억1,800만원(91명) 보도",
- totalManwon: 53000,
+ "2025년 사업보고서 기준 미등기임원 1인 평균 6억2,900만원(DART 2026-03). 2024년 기준 약 5억1,800만원(91명) 보도",
+ totalManwon: 62900,
  },
  ],
  },
@@ -266,9 +266,9 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  lead: { base: 140000000, incentive: { target: 15, max: 30, avgAmount: 30000000 } },
  executive: { base: 250000000, incentive: { target: 30, max: 60, avgAmount: 80000000 } },
  },
- workLife: { weeklyHours: { contract: 32, real: 35 }, vacation: { days: 20, usageRate: 95 }, remoteWork: { policy: "remote", description: "전면 재택 (근무지 자율)" } },
+ workLife: { weeklyHours: { contract: 32, real: 35 }, vacation: { days: 20, usageRate: 95 }, remoteWork: { policy: "hybrid", description: "출근·재택 병행" } },
  benefits: [{ category: "lifestyle", title: "주 32시간", description: "월요일 오후 1시 출근", value: 5000000 }, { category: "lifestyle", title: "배민 포인트", description: "연 200만원", value: 2000000 }],
- culture: { score: 9.0, keywords: ["재택", "주32시간", "잡담"], pros: ["주 32시간 근무 (워라밸 최강)", "전면 재택 근무", "유머러스한 문화"], cons: ["독일 모기업(DH) 인수 후 변화", "성장 둔화"] },
+ culture: { score: 9.0, keywords: ["재택", "주32시간", "잡담"], pros: ["주 32시간 근무 (워라밸 최강)", "재택 병행 근무", "유머러스한 문화"], cons: ["독일 모기업(DH) 인수 후 변화", "성장 둔화"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -285,9 +285,9 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  lead: { base: 130000000, incentive: { target: 15, max: 30, avgAmount: 25000000 } },
  executive: { base: 220000000, incentive: { target: 30, max: 60, avgAmount: 60000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "remote", description: "상시 원격 근무" } },
+ workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "출근·재택 병행" } },
  benefits: [{ category: "lifestyle", title: "야놀자 포인트", description: "연 100만원", value: 1000000 }, { category: "growth", title: "교육비", description: "무제한", value: 2000000 }],
- culture: { score: 8.3, keywords: ["재택", "여행", "성장"], pros: ["완전 원격 근무", "여행 관련 복지", "나스닥 상장 기대감"], cons: ["잦은 조직 개편", "업무 강도 높음"] },
+ culture: { score: 8.3, keywords: ["재택", "여행", "성장"], pros: ["일부 원격 근무", "여행 관련 복지", "나스닥 상장 기대감"], cons: ["잦은 조직 개편", "업무 강도 높음"] },
  lastUpdated: "2025-11-23",
  },
 
@@ -405,7 +405,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 40 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "자율 근무" } },
  benefits: [{ category: "lifestyle", title: "화장품 할인", description: "자사 제품 50% 할인", value: 2000000 }, { category: "health", title: "AP-Severance", description: "사내 병원", value: 1000000 }],
- culture: { score: 8.6, keywords: ["여초", "뷰티", "용산"], pros: ["용산 신사옥의 쾌적함", "화장품 할인", "여성 친화적 복지"], cons: ["중국 시장 부진으로 인한 위기감", "보수적인 임원진"] },
+ culture: { score: 8.6, keywords: ["뷰티", "용산"], pros: ["용산 신사옥의 쾌적함", "화장품 할인", "여성 친화적 복지"], cons: ["중국 시장 부진으로 인한 위기감", "보수적인 임원진"] },
  lastUpdated: "2025-11-23",
  },
 ];

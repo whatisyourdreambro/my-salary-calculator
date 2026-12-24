@@ -7,7 +7,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     industry: "Defense / IT",
     tier: "conglomerate",
     logo: "🛡️",
-    description: "방산 IT·위성통신의 강자. 원우주 시대를 여는 한화그룹의 ICT 핵심.",
+    description: "방산 IT·위성통신의 강자. 우주 시대를 여는 한화그룹의 ICT 핵심.",
     salary: {
       entry: { base: 57000000, incentive: { target: 20, max: 40, avgAmount: 14000000 } },
       junior: { base: 69000000, incentive: { target: 20, max: 40, avgAmount: 17000000 } },
@@ -100,7 +100,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     industry: "Retail / Convenience",
     tier: "conglomerate",
     logo: "🏪",
-    description: "GS25·GS더프레시를 운영하는 편의점·슈퍼마켓 유통 대기업. 전국 1만7천여 점 네트워크 보유.",
+    description: "GS25·GS더프레시를 운영하는 편의점·슈퍼마켓 유통 대기업. 전국 1만8천여 점 보유.",
     salary: {
       entry: { base: 45000000, incentive: { target: 10, max: 20, avgAmount: 5500000 } },
       junior: { base: 54000000, incentive: { target: 10, max: 20, avgAmount: 7000000 } },
@@ -162,7 +162,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     industry: "Hospitality",
     tier: "conglomerate",
     logo: "🏨",
-    description: "롯데호텔·롯데월드·리조트를 운영하는 국내 최대 호텔·레저 기업. 해외 20개국 진출.",
+    description: "롯데호텔·롯데월드·리조트를 운영하는 국내 최대 호텔·레저 기업.",
     salary: {
       entry: { base: 42000000, incentive: { target: 8, max: 15, avgAmount: 4500000 } },
       junior: { base: 50000000, incentive: { target: 8, max: 15, avgAmount: 5500000 } },
@@ -224,7 +224,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     industry: "IT / Cloud",
     tier: "conglomerate",
     logo: "💻",
-    description: "롯데그룹 IT 인프라·클라우드·DX를 담당하는 그룹사 IT 전문 기업. 유통·금융 IT 노하우 보유.",
+    description: "현 롯데이노베이트. 롯데그룹 IT 인프라·클라우드·DX 담당 기업.",
     salary: {
       entry: { base: 52000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
       junior: { base: 63000000, incentive: { target: 15, max: 30, avgAmount: 13000000 } },
@@ -245,7 +245,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
       score: 7.8,
       keywords: ["IT", "클라우드", "DX"],
       pros: ["롯데그룹 전 계열사 IT 프로젝트 경험", "대규모 유통·금융 시스템 운영 노하우", "안정적 그룹사 물량 확보"],
-      cons: ["그룹사 IT 특성상 내부 고객 요구 대응 압박", "대형 IT기업 대비 처우 소폭 낮음", "롯데그룹 실적 영향 직접 수혜"],
+      cons: ["그룹사 IT 특성상 내부 고객 요구 대응 압박", "대형 IT기업 대비 처우 소폭 낮음", "롯데그룹 실적 영향 큼"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -255,7 +255,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     industry: "Finance / Card",
     tier: "conglomerate",
     logo: "💳",
-    description: "롯데 계열 카드사로 MBK파트너스 인수 후 독립 성장 중. 할부·BNPL 등 핀테크 전환 가속.",
+    description: "MBK파트너스 인수 후 롯데그룹에서 분리. 할부·BNPL 등 핀테크 전환 가속.",
     salary: {
       entry: { base: 55000000, incentive: { target: 15, max: 30, avgAmount: 11000000 } },
       junior: { base: 66000000, incentive: { target: 15, max: 30, avgAmount: 14000000 } },
