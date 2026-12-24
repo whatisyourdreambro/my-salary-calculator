@@ -48,6 +48,7 @@ export default function AssetAllocatorGame() {
  const basketPos = useRef({ x: 0, y: 0 }); // y is fixed at bottom
  const items = useRef<GameItem[]>([]);
  const lastSpawn = useRef(0);
+ const lastFrame = useRef(0);
  const scoreRef = useRef(0); // For sync inside loop
 
  // --- Controls ---
@@ -69,7 +70,7 @@ export default function AssetAllocatorGame() {
  };
 
  window.addEventListener("mousemove", handleMouseMove);
- window.addEventListener("touchmove", handleTouchMove, { passive: false });
+ window.addEventListener("touchmove", handleTouchMove, { passive: true });
  return () => {
  window.removeEventListener("mousemove", handleMouseMove);
  window.removeEventListener("touchmove", handleTouchMove);
@@ -86,6 +87,7 @@ export default function AssetAllocatorGame() {
  setTimeLeft(60);
  items.current = [];
  lastSpawn.current = performance.now();
+ lastFrame.current = lastSpawn.current;
 
  if (canvasRef.current) {
  basketPos.current = { x: canvasRef.current.width / 2 - BASKET_WIDTH / 2, y: canvasRef.current.height - BASKET_HEIGHT - 20 };
@@ -111,6 +113,7 @@ export default function AssetAllocatorGame() {
  // Luxury Confetti
  import("canvas-confetti").then(({ default: confetti }) => {
  confetti({
+ disableForReducedMotion: true,
  particleCount: 200,
  spread: 100,
  origin: { y: 0.6 },
@@ -153,6 +156,10 @@ export default function AssetAllocatorGame() {
  const ctx = canvas.getContext("2d");
  if (!ctx) return;
 
+ // 낙하 속도는 60Hz 한 프레임 기준 — 120Hz 화면에서 두 배로 빨라지지 않게 지난 시간만큼 곱한다
+ const frames = Math.min(Math.max(time - lastFrame.current, 0) / (1000 / 60), 3);
+ lastFrame.current = time;
+
  // 1. Clear & Background (Luxury Felt)
  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -180,8 +187,8 @@ export default function AssetAllocatorGame() {
  // 3. Update & Draw Items
  for (let i = items.current.length - 1; i >= 0; i--) {
  const item = items.current[i];
- item.y += item.speed;
- item.rotation += 0.05;
+ item.y += item.speed * frames;
+ item.rotation += 0.05 * frames;
 
  // Draw Item
  ctx.save();
@@ -190,13 +197,12 @@ export default function AssetAllocatorGame() {
  ctx.font = "40px serif";
  ctx.textAlign = "center";
  ctx.textBaseline = "middle";
- ctx.fillText(ASSET_TYPES[item.type].icon, 0, 0);
-
- // Glow effect for premium items
+ // Glow effect for premium items — 그리기 전에 정해야 보인다
  if (item.type === 'diamond' || item.type === 'goldbar') {
  ctx.shadowColor = ASSET_TYPES[item.type].color;
  ctx.shadowBlur = 20;
  }
+ ctx.fillText(ASSET_TYPES[item.type].icon, 0, 0);
 
  ctx.restore();
 
@@ -224,6 +230,7 @@ export default function AssetAllocatorGame() {
  }
 
  // 4. Draw Basket (Luxury Briefcase)
+ ctx.save();
  ctx.font = "80px serif";
  ctx.textAlign = "center";
  ctx.textBaseline = "top";
@@ -231,7 +238,7 @@ export default function AssetAllocatorGame() {
  ctx.shadowBlur = 15;
  ctx.shadowOffsetY = 10;
  ctx.fillText("💼", basketPos.current.x + BASKET_WIDTH / 2, basketPos.current.y);
- ctx.shadowBlur = 0; // Reset
+ ctx.restore(); // 가방 그림자가 다음 프레임의 아이템에 남지 않게
 
  if (gameStateRef.current === "playing") {
  requestRef.current = requestAnimationFrame(gameLoop);
@@ -240,8 +247,12 @@ export default function AssetAllocatorGame() {
 
  // Resize Handler
  useEffect(() => {
+ let lastWidth = -1;
  const handleResize = () => {
+ // 휴대폰에서 스크롤하면 주소창이 접히며 높이만 바뀐다 — 그때마다 판 높이를 바꾸면 게임이 지워지고 아래 내용이 밀린다
+ if (window.innerWidth === lastWidth) return;
  if (canvasRef.current) {
+ lastWidth = window.innerWidth;
  canvasRef.current.width = window.innerWidth > 600 ? 600 : window.innerWidth - 32;
  canvasRef.current.height = window.innerHeight * 0.7;
  basketPos.current.x = Math.max(0, Math.min(basketPos.current.x, canvasRef.current.width - BASKET_WIDTH));
@@ -279,12 +290,12 @@ export default function AssetAllocatorGame() {
  <div className="text-4xl font-black text-white drop-shadow-[0_0_10px_rgba(203,165,119,0.5)]">
  {timeLeft}
  </div>
- <span className="text-[10px] text-faint-blue uppercase font-bold">Seconds Left</span>
+ <span className="text-[10px] text-stone-300 uppercase font-bold">Seconds Left</span>
  </div>
 
  <div className="flex flex-col items-end">
  <span className="text-xs text-[#CBA577] font-bold tracking-widest uppercase">High Score</span>
- <span className="text-lg font-sans font-bold text-faint-blue tabular-nums">
+ <span className="text-lg font-sans font-bold text-stone-300 tabular-nums">
  ${highScore.toLocaleString('ko-KR')}
  </span>
  </div>
@@ -293,7 +304,7 @@ export default function AssetAllocatorGame() {
  {/* Game Canvas Container */}
  <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-[#292524] bg-[#0c0a09]">
  {/* Canvas Background (Felt Table) */}
- <div className="absolute inset-0 bg-primary/20 radial-gradient(circle at center, rgba(38, 89, 76, 0.4) 0%, rgba(12, 10, 9, 0.8) 100%)" />
+ <div className="absolute inset-0 bg-primary/20" />
 
  <canvas
  ref={canvasRef}
@@ -302,12 +313,13 @@ export default function AssetAllocatorGame() {
 
  {/* Start Overlay */}
  {gameState === "start" && (
- <div className="absolute inset-0 z-20 bg-electric/60 backdrop-blur-sm flex flex-col items-center justify-center p-8 text-center">
- <h1 className="text-6xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#FDE68A] to-[#CBA577] mb-2 drop-shadow-sm">
- ASSET RUN
+ <div className="absolute inset-0 z-20 bg-black/60 backdrop-blur-sm flex flex-col items-center overflow-y-auto p-8 text-center">
+ {/* mt-auto·mb-auto: 낮은 화면에서 넘치면 위쪽이 잘리지 않고 스크롤된다 */}
+ <h1 className="mt-auto text-4xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#FDE68A] to-[#CBA577] mb-3 drop-shadow-sm">
+ 자산 배분 마스터
  </h1>
- <p className="text-stone-300 mb-8 font-sans italic text-lg opacity-80">
- &quot;Catch the Gems, Avoid the Debt&quot;
+ <p className="text-stone-300 mb-8 font-sans text-base">
+ 떨어지는 금·다이아·동전은 받고 폭탄은 피하세요. 제한 시간은 60초입니다.
  </p>
 
  <div className="grid grid-cols-2 gap-4 mb-10 max-w-xs w-full">
@@ -321,13 +333,13 @@ export default function AssetAllocatorGame() {
  <span className="text-2xl">🪙</span> <span className="font-bold text-white">+10</span>
  </div>
  <div className="flex items-center gap-2 text-sm text-faint-blue">
- <span className="text-2xl">💣</span> <span className="font-bold text-primary">-20</span>
+ <span className="text-2xl">💣</span> <span className="font-bold text-red-400">-20</span>
  </div>
  </div>
 
  <button
  onClick={startGame}
- className="bg-[#CBA577] hover:bg-[#B59164] text-black font-bold text-xl px-12 py-8 rounded-full shadow-[0_0_30px_rgba(203,165,119,0.4)] transition-all hover:scale-105 flex items-center justify-center"
+ className="mb-auto bg-[#CBA577] hover:bg-[#B59164] text-black font-bold text-xl px-12 py-8 rounded-full shadow-[0_0_30px_rgba(203,165,119,0.4)] transition-all hover:scale-105 flex items-center justify-center"
  >
  <Play className="fill-black mr-2 w-6 h-6" /> PLAY NOW
  </button>
@@ -336,10 +348,10 @@ export default function AssetAllocatorGame() {
 
  {/* Game Over Overlay */}
  {gameState === "gameover" && (
- <div className="absolute inset-0 z-20 bg-electric/80 backdrop-blur-md flex flex-col items-center justify-center p-8 text-center">
- <Trophy className="w-20 h-20 text-[#CBA577] mb-6 drop-shadow-[0_0_20px_rgba(203,165,119,0.5)]" />
+ <div className="absolute inset-0 z-20 bg-black/80 backdrop-blur-md flex flex-col items-center overflow-y-auto p-8 text-center">
+ <Trophy className="mt-auto shrink-0 w-20 h-20 text-[#CBA577] mb-6 drop-shadow-[0_0_20px_rgba(203,165,119,0.5)]" />
  <h2 className="text-4xl font-sans font-bold text-white mb-2">SESSION CLOSED</h2>
- <p className="text-faint-blue mb-8 uppercase tracking-widest text-xs font-bold">Final Net Worth</p>
+ <p className="text-stone-300 mb-8 uppercase tracking-widest text-xs font-bold">Final Net Worth</p>
 
  <div className="text-7xl font-sans font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-stone-400 mb-12">
  ${score.toLocaleString('ko-KR')}
@@ -361,7 +373,7 @@ export default function AssetAllocatorGame() {
  </div>
 
  {/* 점수 자랑 공유 — 바이럴 루프 */}
- <div className="mt-8 flex flex-col items-center gap-3">
+ <div className="mt-8 mb-auto flex flex-col items-center gap-3">
  <p className="text-white/70 text-xs font-bold uppercase tracking-widest">
  내 자산 점수 자랑하기
  </p>
@@ -376,12 +388,12 @@ export default function AssetAllocatorGame() {
 
  {/* Controls Hint */}
  {gameState === "playing" && (
- <div className="flex items-center gap-6 text-faint-blue text-xs font-bold uppercase tracking-widest opacity-50">
- <div className="flex items-center gap-2">
+ <div className="flex items-center gap-6 text-faint-blue text-xs font-bold uppercase tracking-widest">
+ <div className="flex items-center gap-2 text-stone-300">
  <Monitor className="w-4 h-4" /> Move Mouse
  </div>
  <div className="w-px h-4 " />
- <div className="flex items-center gap-2">
+ <div className="flex items-center gap-2 text-stone-300">
  <Smartphone className="w-4 h-4" /> Drag Finger
  </div>
  </div>

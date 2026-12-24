@@ -21,6 +21,7 @@ export default function FlappyGamePage() {
  const birdRef = useRef({ x: 50, y: 300, velocity: 0, size: 30 });
  const obstaclesRef = useRef<{ x: number; topHeight: number; passed: boolean }[]>([]);
  const lastSpawnTime = useRef(0);
+ const lastFrameTime = useRef(0);
  const scoreRef = useRef(0); // Ref for score to avoid closure issues in loop if needed
  // 최고점도 ref로 비교 — 스페이스바 핸들러(deps [])는 첫 렌더의 startGame→update→gameOver
  // 클로저를 쥐고 있어 state(highScore=0)로 비교하면 낮은 점수가 저장된 최고점을 덮어쓴다.
@@ -53,12 +54,16 @@ export default function FlappyGamePage() {
  const ctx = canvas.getContext("2d");
  if (!ctx) return;
 
+ // 속도 상수는 60Hz 한 프레임 기준 — 120Hz 화면에서 두 배로 빨라지지 않게 지난 시간만큼 곱한다
+ const frames = Math.min(Math.max(time - lastFrameTime.current, 0) / (1000 / 60), 3);
+ lastFrameTime.current = time;
+
  // Clear canvas
  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
  // Update Bird
- birdRef.current.velocity += GRAVITY;
- birdRef.current.y += birdRef.current.velocity;
+ birdRef.current.velocity += GRAVITY * frames;
+ birdRef.current.y += birdRef.current.velocity * frames;
 
  // Spawn Obstacles
  if (time - lastSpawnTime.current > OBSTACLE_SPAWN_RATE) {
@@ -76,7 +81,7 @@ export default function FlappyGamePage() {
 
  // Update & Draw Obstacles
  obstaclesRef.current.forEach((obs) => {
- obs.x -= OBSTACLE_SPEED;
+ obs.x -= OBSTACLE_SPEED * frames;
 
  // Draw Top Obstacle (Tax Bill)
  ctx.fillStyle = "#ef4444"; // Red-500
@@ -106,7 +111,7 @@ export default function FlappyGamePage() {
  // Score Update
  // Score when bird passes the obstacle safely
  // Bird is at 50. Obstacle passes when obs.x + 50 < 50.
- if (!obs.passed && obs.x + 50 < 50) {
+ if (gameStateRef.current === "playing" && !obs.passed && obs.x + 50 < 50) {
  obs.passed = true;
  scoreRef.current += 1;
  setScore(scoreRef.current);
@@ -145,6 +150,7 @@ export default function FlappyGamePage() {
  birdRef.current = { x: 50, y: 300, velocity: 0, size: 30 };
  obstaclesRef.current = [];
  lastSpawnTime.current = performance.now();
+ lastFrameTime.current = lastSpawnTime.current;
  requestRef.current = requestAnimationFrame(update);
  };
 
@@ -173,7 +179,10 @@ export default function FlappyGamePage() {
  useEffect(() => {
  const handleKeyPress = (e: KeyboardEvent) => {
  if (e.code === "Space") {
+ // 검색창 입력이나 링크·버튼 누르기까지 가로채지 않는다
+ if (e.target instanceof HTMLElement && e.target.closest("a, button, input, textarea, select, summary, [contenteditable]")) return;
  e.preventDefault();
+ if (e.repeat) return; // 길게 누르면 계속 뛰거나 끝나자마자 다시 시작되던 문제
  if (gameStateRef.current === "playing") {
  jump();
  } else {
@@ -182,7 +191,11 @@ export default function FlappyGamePage() {
  }
  };
  window.addEventListener("keydown", handleKeyPress);
- return () => window.removeEventListener("keydown", handleKeyPress);
+ return () => {
+ window.removeEventListener("keydown", handleKeyPress);
+ gameStateRef.current = "gameover";
+ if (requestRef.current) cancelAnimationFrame(requestRef.current);
+ };
  // 리스너는 한 번만 등록한다. 첫 렌더 클로저여도 게임 상태·점수·최고점을 모두 ref로 읽어 안전.
  // eslint-disable-next-line react-hooks/exhaustive-deps
  }, []);
@@ -204,7 +217,7 @@ export default function FlappyGamePage() {
  ref={canvasRef}
  width={400}
  height={600}
- onClick={jump}
+ onPointerDown={jump}
  className="w-full h-auto cursor-pointer bg-electric touch-none"
  />
 

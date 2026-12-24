@@ -28,7 +28,11 @@ const FORTUNES = {
 const ZODIAC_NAMES = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"];
 const ELEMENTS = ["목(木)", "화(火)", "토(土)", "금(金)", "수(水)"];
 
+const MIN_BIRTH_YEAR = 1900;
+const MAX_BIRTH_YEAR = 2026;
+
 interface FortuneResult {
+ birthYear: number;
  zodiac: string;
  element: string;
  moneyFortune: string;
@@ -42,18 +46,21 @@ export default function FinancialFortunePage() {
  const [birthMonth, setBirthMonth] = useState(1);
  const [result, setResult] = useState<FortuneResult | null>(null);
 
+ const validYear = Number.isInteger(birthYear) && birthYear >= MIN_BIRTH_YEAR && birthYear <= MAX_BIRTH_YEAR;
+
  const calculate = () => {
- const zodiacIdx = (birthYear - 4) % 12;
- const zodiac = ZODIAC_NAMES[Math.abs(zodiacIdx) % 12];
- const elemIdx = Math.floor(((birthYear - 4) % 10) / 2);
- const element = ELEMENTS[Math.abs(elemIdx) % 5];
- 
- const moneyFortune = FORTUNES["재물운"][Math.abs((birthYear * 3 + birthMonth) % 3)];
- const careerFortune = FORTUNES["커리어운"][Math.abs((birthYear + birthMonth * 7) % 3)];
- const salaryFortune = FORTUNES["연봉운"][Math.abs((birthYear * 5 + birthMonth * 3) % 3)];
+ if (!validYear) return;
+ // 1월은 입춘(2월 4일 무렵) 전이라 앞 해의 띠·오행이다. 2월생은 날짜를 받지 않아 그해 띠로 둔다.
+ const zodiacYear = birthMonth === 1 ? birthYear - 1 : birthYear;
+ const zodiac = ZODIAC_NAMES[(zodiacYear - 4) % 12];
+ const element = ELEMENTS[Math.floor(((zodiacYear - 4) % 10) / 2)];
+
+ const moneyFortune = FORTUNES["재물운"][(birthYear * 3 + birthMonth) % 3];
+ const careerFortune = FORTUNES["커리어운"][(birthYear + birthMonth * 7) % 3];
+ const salaryFortune = FORTUNES["연봉운"][(birthYear * 5 + birthMonth * 3) % 3];
  const score = 65 + ((birthYear + birthMonth * 17) % 31);
  
- setResult({ zodiac, element, moneyFortune, careerFortune, salaryFortune, score });
+ setResult({ birthYear, zodiac, element, moneyFortune, careerFortune, salaryFortune, score });
  };
 
  return (
@@ -63,7 +70,7 @@ export default function FinancialFortunePage() {
  <div className="text-center mb-12 pb-10 border-b border-canvas">
  <Star className="w-12 h-12 text-primary mx-auto mb-4" />
  <h1 className="text-3xl font-black text-navy mb-3">2026 직장인 재물운·연봉운 사주</h1>
- <p className="text-faint-blue font-medium">태어난 년도와 월을 입력하면 2026년 재물운과 커리어운을 풀어드립니다.</p>
+ <p className="text-faint-blue font-medium">태어난 연도와 월을 입력하면 2026년 재물운과 커리어운을 풀어드립니다.</p>
  </div>
 
  {/* Input */}
@@ -73,16 +80,16 @@ export default function FinancialFortunePage() {
  <label htmlFor="ms-fortune-2026-field-0" className="block text-xs font-bold text-faint-blue mb-2 uppercase tracking-widest">출생 연도</label>
  <input data-number-format="calendar" id="ms-fortune-2026-field-0"
  type="number"
- min={1950}
- max={2006}
- value={birthYear}
+ min={MIN_BIRTH_YEAR}
+ max={MAX_BIRTH_YEAR}
+ value={birthYear || ""}
  onChange={e => setBirthYear(Number(e.target.value))}
  className="w-full border border-canvas rounded-xl px-4 py-3 text-navy font-bold text-xl text-center focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
  />
  </div>
  <div>
- <label className="block text-xs font-bold text-faint-blue mb-2 uppercase tracking-widest">출생 월</label>
- <select
+ <label htmlFor="ms-fortune-2026-field-1" className="block text-xs font-bold text-faint-blue mb-2 uppercase tracking-widest">출생 월</label>
+ <select id="ms-fortune-2026-field-1"
  value={birthMonth}
  onChange={e => setBirthMonth(Number(e.target.value))}
  className="w-full border border-canvas rounded-xl px-4 py-3 text-navy font-bold text-center focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
@@ -95,7 +102,8 @@ export default function FinancialFortunePage() {
  </div>
  <button
  onClick={calculate}
- className="w-full py-4 bg-primary hover:bg-primary/90 text-white font-black rounded-xl transition-colors shadow-md flex items-center justify-center gap-2"
+ disabled={!validYear}
+ className="w-full py-4 bg-primary hover:bg-primary/90 disabled:opacity-50 text-white font-black rounded-xl transition-colors shadow-md flex items-center justify-center gap-2"
  >
  <Star size={18} /> 2026년 운세 보기
  </button>
@@ -110,7 +118,7 @@ export default function FinancialFortunePage() {
  >
  {/* 기본 정보 */}
  <div className="bg-primary rounded-2xl p-6 text-white text-center">
- <p className="text-primary-foreground/70 text-xs font-bold uppercase tracking-widest mb-2">{birthYear}년생 · {result.element}</p>
+ <p className="text-primary-foreground/70 text-xs font-bold uppercase tracking-widest mb-2">{result.birthYear}년생 · {result.element}</p>
  <p className="text-4xl font-black mb-1">{result.zodiac}띠</p>
  <div className="flex items-center justify-center gap-3 mt-4">
  <span className="text-primary-foreground/70 text-sm">2026 재물 지수</span>
@@ -165,6 +173,9 @@ export default function FinancialFortunePage() {
  <PageFooterAds maxWidth="3xl" />
  {/* lens-meta-F10 (2026-11-13): 설명 글은 마지막 광고(PageFooterAds) 아래 */}
  <ToolExplainerSection path="/fortune-2026" />
+ <p className="mx-auto -mt-6 mb-10 max-w-3xl px-4 text-sm leading-7 text-muted-foreground sm:px-6">
+ 1월에 태어난 분은 입춘(2월 4일 무렵) 전이라 앞 해의 띠로 보여 드립니다. 예를 들어 1990년 1월생은 말띠가 아니라 뱀띠입니다. 2월생은 태어난 날에 따라 띠가 다를 수 있습니다.
+ </p>
  </main>
  );
 }

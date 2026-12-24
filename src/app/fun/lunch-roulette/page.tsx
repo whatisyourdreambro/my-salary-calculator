@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Utensils, RefreshCw } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
@@ -13,17 +13,20 @@ const MENUS = [
 export default function LunchRoulettePage() {
  const [result, setResult] = useState<string | null>(null);
  const [isSpinning, setIsSpinning] = useState(false);
+ const spinTimer = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
+
+ useEffect(() => () => clearInterval(spinTimer.current), []);
 
  const spin = () => {
  setIsSpinning(true);
  setResult(null);
 
  let count = 0;
- const interval = setInterval(() => {
+ spinTimer.current = setInterval(() => {
  setResult(MENUS[Math.floor(Math.random() * MENUS.length)]);
  count++;
  if (count > 20) {
- clearInterval(interval);
+ clearInterval(spinTimer.current);
  setResult(MENUS[Math.floor(Math.random() * MENUS.length)]);
  setIsSpinning(false);
  }

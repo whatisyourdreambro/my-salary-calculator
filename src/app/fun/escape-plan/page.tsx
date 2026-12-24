@@ -24,7 +24,10 @@ const calcYears = (
   targetAmount: number,
 ) => {
   if (currentAssets >= targetAmount) return 0;
-  if (returnRate === 0) return (targetAmount - currentAssets) / (monthlySaving * 12);
+  if (returnRate === 0) {
+    const flatYears = (targetAmount - currentAssets) / (monthlySaving * 12);
+    return flatYears >= 100 ? Infinity : flatYears; // 아래 복리 계산과 같은 100년 한도
+  }
   const r = returnRate / 100;
   const annual = monthlySaving * 12;
   let fv = currentAssets;
@@ -62,13 +65,17 @@ export default function EscapePlanPage() {
   }), [currentAssets, monthlySaving, monthlyCost]);
 
   const targetAmount = useMemo(() => calcTarget(vals.monthlyCost), [vals.monthlyCost]);
+  // 생활비를 비우면 목표액이 0원이라 '목표액 달성'으로 나왔다 — 계산하지 않은 상태로 둔다.
+  const hasTarget = targetAmount > 0;
   const yearsToTarget = useMemo(
-    () => calcYears(vals.currentAssets, vals.monthlySaving, returnRate, targetAmount),
+    () => targetAmount > 0
+      ? calcYears(vals.currentAssets, vals.monthlySaving, returnRate, targetAmount)
+      : Infinity,
     [vals, returnRate, targetAmount],
   );
   // 월 생활비를 비우면 targetAmount 가 0 이 되어 진행률이 Infinity/NaN 으로 렌더됐다.
   const progress =
-    targetAmount > 0 ? (vals.currentAssets / targetAmount) * 100 : 0;
+    hasTarget ? (vals.currentAssets / targetAmount) * 100 : 0;
   const escapeYear = new Date().getFullYear() + Math.floor(yearsToTarget);
 
   const funMetrics = [
@@ -85,7 +92,7 @@ export default function EscapePlanPage() {
 
   const shareTitle = () =>
     yearsToTarget === 0
-      ? "🔥 나의 회사 탈출 계획: 지금 당장 탈출 가능!"
+      ? "🔥 나의 회사 탈출 계획: 계산상 목표액 달성!"
       : isFinite(yearsToTarget)
         ? `🔥 나의 회사 탈출 계획: ${yearsToTarget.toFixed(1)}년 후 (${escapeYear}년) 탈출!`
         : "🔥 나의 회사 탈출 계획 세우기";
@@ -123,7 +130,7 @@ export default function EscapePlanPage() {
             <DoorOpen size={32} />
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-4 text-navy">
-            FREEDOM <span className="text-electric">DASHBOARD</span>
+            노비 탈출 <span className="text-electric">계산기</span>
           </h1>
           <p className="text-lg text-faint-blue max-w-2xl mx-auto font-medium">
             월 희망 생활비의 12배를 4%로 나눈 목표액과 연 단위 저축·수익률 가정으로 기간을 계산합니다. 세금·수수료·물가·수익률 변동은 반영하지 않으며, 은퇴나 퇴사 가능 여부를 보장하지 않습니다.
@@ -178,7 +185,7 @@ export default function EscapePlanPage() {
 
               {/* Main Result Card */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 data-share-color-scope className="text-white bg-gradient-to-br from-[#0145F2] to-[#0D5BFF] p-8 rounded-3xl shadow-2xl relative overflow-hidden"
               >
@@ -216,10 +223,11 @@ export default function EscapePlanPage() {
                       <div className="flex items-baseline gap-3">
                         <span className="text-4xl font-bold text-white">{yearsToTarget.toFixed(1)}</span>
                         <span className="text-xl text-white/70">년 후</span>
-                        <span className="text-sm text-white/60 ml-2">({escapeYear}년)</span>
+                        {/* 빌드한 해와 방문한 해가 다르면(해가 바뀐 직후) 서버 HTML 과 어긋난다 */}
+                        <span suppressHydrationWarning className="text-sm text-white/60 ml-2">({escapeYear}년)</span>
                       </div>
                     ) : (
-                      <span className="text-2xl font-bold text-white/80">계획 수정이 필요합니다... 🥲</span>
+                      <span className="text-2xl font-bold text-white/80">{hasTarget ? "계획 수정이 필요합니다... 🥲" : "생활비를 입력해 주세요"}</span>
                     )}
                   </div>
                 </div>
@@ -228,12 +236,11 @@ export default function EscapePlanPage() {
               {/* Fun Metrics */}
               {isFinite(yearsToTarget) && yearsToTarget > 0 && (
                 <div className="grid grid-cols-2 gap-4">
-                  {funMetrics.map((metric, i) => (
+                  {funMetrics.map((metric) => (
                     <motion.div
                       key={metric.name}
-                      initial={{ opacity: 0, scale: 0.9 }}
+                      initial={false}
                       animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: i * 0.08 }}
                       className="bg-white p-4 rounded-2xl border border-canvas shadow-sm flex flex-col items-center text-center"
                     >
                       <div className="w-10 h-10 rounded-full bg-canvas-dark flex items-center justify-center mb-3 text-muted-blue">
@@ -275,7 +282,7 @@ export default function EscapePlanPage() {
                 </button>
                 <ResultSharePanel resultKey={JSON.stringify([currentAssets, monthlySaving, monthlyCost, returnRate, yearsToTarget, escapeYear])}
                   title={shareTitle()}
-                  description="회사 탈출까지 남은 시간을 계산하는 FREEDOM DASHBOARD"
+                  description="회사 탈출까지 남은 시간을 계산하는 노비 탈출 계산기"
                   getShareImage={captureResultImage}
                   className="justify-center mt-4"
                 />

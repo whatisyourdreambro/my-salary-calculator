@@ -159,6 +159,7 @@ const calculateFireDate = (inputs: FireInputs, lifeEvents: LifeEvent[]) => {
  let futureValue = parseNumber(currentSavings);
  let currentMonthlySavings = parseNumber(monthlySavings);
  let totalContributions = parseNumber(currentSavings);
+ let totalExpenses = 0;
  let years = 0;
 
  let currentTargetAmount = targetAmount;
@@ -179,6 +180,7 @@ const calculateFireDate = (inputs: FireInputs, lifeEvents: LifeEvent[]) => {
  const eventAmount = parseNumber(eventForYear.amount);
  if (eventForYear.type === "oneTimeExpense") {
  futureValue -= eventAmount;
+ totalExpenses += eventAmount;
  } else {
  futureValue += eventAmount;
  totalContributions += eventAmount;
@@ -195,7 +197,8 @@ const calculateFireDate = (inputs: FireInputs, lifeEvents: LifeEvent[]) => {
  finalAge: finalYears === Infinity ? Infinity : age + finalYears,
  finalTargetAmount: Math.round(currentTargetAmount),
  totalContributions: Math.round(totalContributions),
- totalReturns: Math.round(futureValue - totalContributions),
+ // 이벤트로 쓴 돈은 투자 손실이 아니다 — 더해 두지 않으면 지출 이벤트만큼 '총 수익'이 작게(음수로도) 나온다
+ totalReturns: Math.round(futureValue + totalExpenses - totalContributions),
  coastFireTarget: Math.round(coastFireTarget),
  baristaTargetAmount: Math.round(baristaTargetAmount),
  };
@@ -301,6 +304,7 @@ export default function FireCalculatorPage() {
  if (step === 'result' && yearsToFire !== Infinity) {
  import("canvas-confetti").then(({ default: confetti }) => {
  confetti({
+ disableForReducedMotion: true,
  particleCount: 150,
  spread: 70,
  origin: { y: 0.6 },
@@ -403,7 +407,7 @@ export default function FireCalculatorPage() {
  softwareApplicationLd({
  name: "FIRE 조기은퇴 계산기",
  description:
- "현재 자산, 월 저축액, 목표 생활비를 입력하면 조기은퇴(FIRE) 가능 시점을 시뮬레이션합니다. 4% 룰 기반 은퇴 자산 목표, 연 수익률별 경로 비교 무료 제공.",
+ "현재 자산, 월 저축액, 목표 생활비를 입력하면 조기은퇴(FIRE) 가능 시점을 시뮬레이션합니다. 4% 룰 기반 은퇴 자산 목표와 Coast·Barista FIRE 목표액까지 무료로 보여 줍니다.",
  url: "/fire-calculator",
  }),
  autoBreadcrumbLd("/fire-calculator", { leafName: "FIRE 조기은퇴 계산기" }),
@@ -427,7 +431,8 @@ export default function FireCalculatorPage() {
  </div>
 
  <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
- <AnimatePresence mode="wait">
+ {/* initial={false}: 첫 화면은 서버 HTML 에서 바로 보이게 — 단계 전환 움직임은 유지 */}
+ <AnimatePresence mode="wait" initial={false}>
  {step === "intro" ? (
  <motion.div
  key="intro"
@@ -521,8 +526,16 @@ export default function FireCalculatorPage() {
  const isCurrent = currentIdx === index;
 
  return (
- <div key={name} className="flex flex-col items-center gap-4">
- <motion.div
+ <button
+ key={name}
+ type="button"
+ // 지난 단계만 누를 수 있다 — 결과를 본 뒤 입력을 고칠 길이 새로고침뿐이었다. 모양·크기는 그대로.
+ disabled={index >= currentIdx}
+ aria-current={isCurrent ? "step" : undefined}
+ onClick={() => setStep(stepOrder[index])}
+ className="flex flex-col items-center gap-4"
+ >
+ <motion.span
  animate={{
  scale: isCurrent ? 1.2 : 1,
  backgroundColor: isActive ? "hsl(var(--primary))" : "hsl(var(--card))",
@@ -533,7 +546,7 @@ export default function FireCalculatorPage() {
  <span className={`text-[10px] font-bold tracking-widest uppercase ${isActive ? "text-primary" : "text-faint-blue"}`}>
  {name}
  </span>
- </div>
+ </button>
  );
  }
  )}
@@ -618,6 +631,8 @@ export default function FireCalculatorPage() {
  ].map(({ id, Icon, label, return: returnValue, desc }) => (
  <button
  key={id}
+ type="button"
+ aria-pressed={inputs.investmentStrategy === id}
  onClick={() => handleInputChange("investmentStrategy", id as InvestmentStrategy)}
  className={`group relative p-8 rounded-[2rem] border transition-all text-center space-y-6 overflow-hidden ${inputs.investmentStrategy === id
  ? "border-primary bg-primary/5 ring-1 ring-primary/20"
@@ -723,7 +738,9 @@ export default function FireCalculatorPage() {
  <input data-number-format="calendar"
  type="number"
  aria-label="이벤트 시점 (몇 년 후)"
- value={event.year}
+ min={1}
+ max={100}
+ value={event.year || ""}
  onChange={(e) => updateLifeEvent(index, "year", Number(e.target.value))}
  className="w-12 text-center bg-transparent font-bold outline-none text-foreground border-none p-0"
  />
@@ -754,7 +771,7 @@ export default function FireCalculatorPage() {
  type="text"
  aria-label="이벤트 금액 (원)"
  value={formatNumber(parseNumber(event.amount))}
- onChange={(e) => updateLifeEvent(index, "amount", e.target.value.replace(/[^0-9]/g, ""))}
+ onChange={(e) => updateLifeEvent(index, "amount", e.target.value.replace(/[^0-9]/g, "") || "0")}
  className="w-32 text-right bg-transparent border-b border-canvas focus:border-primary outline-none font-bold text-xl font-sans text-foreground"
  />
  <span className="text-sm text-faint-blue">원</span>
@@ -788,13 +805,14 @@ export default function FireCalculatorPage() {
  {step === "result" && !result && (
  <div className="w-full space-y-6 text-center" role="alert">
  <p className="text-lg font-bold text-navy">입력값을 확인해 주세요.</p>
- <p className="text-muted-blue">나이는 0~120세 정수, 금액은 0원 이상, 인출률은 0% 초과 100% 이하로 입력해 주세요. 빈 항목이나 너무 큰 값은 계산할 수 없습니다.</p>
+ <p className="text-muted-blue">나이는 0~120세 정수, 금액은 0원 이상, 인출률은 0% 초과 100% 이하, 이벤트 시점은 1~100년 후로 입력해 주세요. 빈 항목이나 너무 큰 값은 계산할 수 없습니다.</p>
  <button type="button" onClick={() => setStep("essentials")} className="rounded-xl bg-primary px-6 py-3 font-bold text-white">입력 수정하기</button>
  </div>
  )}
  {step === "result" && result && (
+ // initial={false}: 이 상자 안에 광고(CalcResultAd)가 있어 투명·축소 상태로 시작하지 않는다 (BRAND-15)
  <motion.div
- initial={{ opacity: 0, scale: 0.95 }}
+ initial={false}
  animate={{ opacity: 1, scale: 1 }}
  className="space-y-16 w-full"
  >

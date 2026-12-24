@@ -14,8 +14,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
  "@context": "https://schema.org",
  "@type": "SoftwareApplication",
  "name": "금융 MBTI 테스트",
- "description": "개인의 투자 성향과 금융 습관을 분석하는 MBTI 기반 테스트",
- "applicationCategory": "FinanceApplication",
+ "description": "4가지 질문으로 알아보는 재미용 투자 취향 캐릭터 테스트",
+ "applicationCategory": "EntertainmentApplication",
  "operatingSystem": "Any",
  "offers": {
  "@type": "Offer",
