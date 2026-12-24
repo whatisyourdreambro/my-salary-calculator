@@ -41,6 +41,8 @@ const CONCURRENCY = 6;
 const RETRIES = 2;
 // 서버가 응답하지 않을 때 CI 전체 제한 시간까지 매달리지 않게 요청마다 끊는다(qa:dev 첫 컴파일은 느려서 넉넉히).
 const REQUEST_TIMEOUT_MS = 60_000;
+// 시간 초과가 이만큼 쌓이면 서버가 멈춘 것으로 보고 전체를 중단한다(쪽마다 3번씩 기다리면 결국 CI 제한까지 간다).
+const MAX_TIMEOUTS = 10;
 // 사이트맵이 비거나 잘리면 센티널만 돌고 통과해 버린다 — 현재 약 1,950개의 절반보다 적으면 실패.
 const MIN_SITEMAP_URLS = 1_000;
 const REPORT_PATH = join(__dirname, "..", "qa-report.md");
@@ -117,6 +119,7 @@ const EN_PAGES = EN_ALL_PAGE_PATHS;
 type Failure = { check: string; page: string; detail: string };
 const failures: Failure[] = [];
 let crawled = 0;
+let timeouts = 0;
 
 function fail(check: string, page: string, detail: string) {
   failures.push({ check, page, detail });
@@ -135,6 +138,9 @@ async function fetchPage(path: string): Promise<string | null> {
       fail("fetch", path, `HTTP ${res.status}`);
       return null;
     } catch (e) {
+      if ((e as Error).name === "TimeoutError" && ++timeouts >= MAX_TIMEOUTS) {
+        throw new Error(`응답 없는 요청 ${timeouts}건 — 서버가 멈춘 것으로 보고 점검을 중단합니다(마지막: ${path})`);
+      }
       if (attempt === RETRIES) {
         fail("fetch", path, `요청 실패: ${(e as Error).message}`);
         return null;
@@ -311,7 +317,12 @@ async function crawl(paths: string[]) {
     while (index < paths.length) {
       const path = paths[index++];
       const page = await fetchPage(path);
-      if (!page) continue;
+      if (page === null) continue;
+      if (!page.includes("</html>")) {
+        // 200 이어도 빈 본문이나 잘린 문서는 아래 검사에 걸릴 글자가 없어 그냥 통과한다.
+        fail("fetch", path, `HTML 문서가 끝까지 오지 않음(${page.length}자)`);
+        continue;
+      }
       // React 는 글자와 값 사이에 빈 주석을 넣는다("430<!-- -->곳", "NaN<!-- -->원") — 지워야 화면에 보이는 문장 그대로 검사한다.
       const html = page.replaceAll("<!-- -->", "");
       crawled += 1;
@@ -331,7 +342,10 @@ async function crawl(paths: string[]) {
 async function main() {
   // 서버 가용성
   try {
-    const probe = await fetchQaDocument(`${BASE_URL}/`, BASE_URL, { headers: { "User-Agent": UA } });
+    const probe = await fetchQaDocument(`${BASE_URL}/`, BASE_URL, {
+      headers: { "User-Agent": UA },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
     if (!probe.ok) throw new Error(`HTTP ${probe.status}`);
   } catch (e) {
     console.error(
