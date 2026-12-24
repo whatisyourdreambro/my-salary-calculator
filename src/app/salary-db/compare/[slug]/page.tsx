@@ -91,6 +91,17 @@ function compareText(aName: string, aVal: number, bName: string, bVal: number): 
   return `${josa(higher, "이/가")} 약 ${diff}% 높음`;
 }
 
+/**
+ * 복지 환산액 비교 문구. 환산할 수 있는 항목 수가 회사마다 달라 차이가 3배를 넘으면
+ * 실제 복지 격차가 아니라 자료 양의 차이라서 배율을 쓰지 않는다 (CompanyUniqueStats 의 300% 상한과 같은 기준).
+ */
+function benefitsCompareText(aName: string, aVal: number, bName: string, bVal: number): string {
+  if (pct(Math.max(aVal, bVal), Math.min(aVal, bVal)) > 300) {
+    return `${josa(aVal >= bVal ? aName : bName, "이/가")} 더 높음`;
+  }
+  return compareText(aName, aVal, bName, bVal);
+}
+
 /** 직급별 격차 평균 — 단순 표 외에 "전반적으로 어느 쪽이 우세인가" 한 줄 요약. */
 function overallGapText(a: CompanyProfile, b: CompanyProfile): string {
   const diffs = LEVELS.map(({ key }) => {
@@ -684,7 +695,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                       {formatSalaryKorean(bBenefitsValue.totalAnnualValue)}
                     </strong>
                     ({bBenefitsValue.countedItems}개 항목) —{" "}
-                    {compareText(
+                    {benefitsCompareText(
                       a.name.ko,
                       aBenefitsValue.totalAnnualValue,
                       b.name.ko,
