@@ -130,10 +130,10 @@ export default function AutoTaxClient() {
           {!yearlyPayment && (
             <div className="mt-4 pt-4 border-t border-electric-20">
               <p className="text-xs font-bold text-navy dark:text-canvas-100 mb-1">
-                {tax.singleBill ? "보통 6월에 한 번에 부과" : "분납 시 6월·12월 각각 납부"}
+                {tax.singleBill ? "보통 6월에 한 번 (공제 후)" : "분납 시 6월·12월 각각 납부"}
               </p>
               <p className="text-lg font-black text-navy dark:text-canvas-50">
-                {tax.singleBill ? `연 ${fmt(tax.annualTotal)}원` : `${fmt(tax.annualTotal / 2)}원 × 2회`}
+                {tax.singleBill ? `${fmt(tax.singleBillTotal)}원` : `${fmt(tax.annualTotal / 2)}원 × 2회`}
               </p>
             </div>
           )}

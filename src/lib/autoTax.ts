@@ -3,6 +3,8 @@
 // 근거: 지방세법 제127조(배기량별 세율·차령 경감, '그 밖의 승용자동차' = 전기차 정액 10만원),
 // 제128조 제3항·시행령 제125조 제6항(연납 공제 5%), 제128조 제4항(연세액 10만원 이하는 제1기분에 전액 부과 가능),
 // 제151조(지방교육세 30%).
+// 제128조 제4항으로 6월에 한 번에 부과하면 제2기분의 5%를 뺀 금액이 연세액이다
+// (서울시 안내: "6월 상반기 세액에 하반기 세액의 5%를 공제한 금액을 합산하여 1회만 부과").
 
 /** 세율 구간 — 배기량 cc 이하, cc당 원 */
 export const CC_RATES: ReadonlyArray<{ ceil: number; rate: number; label: string }> = [
@@ -18,6 +20,8 @@ export const SINGLE_BILL_LIMIT = 100_000;
 const EDUCATION_TAX_RATE = 0.3;
 /** 1월 연납: 2~12월분(11개월분)의 5% 공제 → 연세액 대비 약 4.6% */
 const ANNUAL_PAYMENT_DISCOUNT = (11 / 12) * 0.05;
+/** 6월 일괄 부과: 하반기분(연세액의 절반)의 5% 공제 */
+const SINGLE_BILL_DISCOUNT = (1 / 2) * 0.05;
 
 export function ccTier(cc: number) {
   return CC_RATES.find((t) => cc <= t.ceil) ?? CC_RATES[CC_RATES.length - 1];
@@ -41,6 +45,8 @@ export interface AutoTaxResult {
   annualPaymentDiscount: number;
   /** 6월에 1년 치가 한 번에 부과될 수 있는 금액인지 */
   singleBill: boolean;
+  /** 6월에 한 번에 부과될 때 내는 금액 — 하반기분의 5%를 뺀 값 */
+  singleBillTotal: number;
 }
 
 export function calcAutoTax({ cc, years, electric = false }: { cc: number; years: number; electric?: boolean }): AutoTaxResult {
@@ -57,5 +63,6 @@ export function calcAutoTax({ cc, years, electric = false }: { cc: number; years
     annualTotal,
     annualPaymentDiscount: annualTotal * ANNUAL_PAYMENT_DISCOUNT,
     singleBill: reducedTax > 0 && reducedTax <= SINGLE_BILL_LIMIT,
+    singleBillTotal: annualTotal * (1 - SINGLE_BILL_DISCOUNT),
   };
 }

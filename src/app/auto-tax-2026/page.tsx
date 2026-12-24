@@ -34,7 +34,7 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS = [
   {
     q: "자동차세는 언제 납부하나요?",
-    a: "자동차세는 1년에 두 번 분납합니다. 납부기간은 1기분(1~6월분) 6월 16~30일, 2기분(7~12월분) 12월 16~31일이며(고지서는 납기 개시 전 발송), 납부 기한은 1기분 6월 30일·2기분 12월 31일입니다. 1월에 연납하면 2~12월분의 5%(실질 약 4.6%)를 공제받을 수 있습니다. 본세가 연 10만원 이하인 경차·전기차 등은 6월에 1년 치가 한 번에 부과될 수 있습니다(지방세법 제128조 제4항).",
+    a: "자동차세는 1년에 두 번 분납합니다. 납부기간은 1기분(1~6월분) 6월 16~30일, 2기분(7~12월분) 12월 16~31일이며(고지서는 납기 개시 전 발송), 납부 기한은 1기분 6월 30일·2기분 12월 31일입니다. 1월에 연납하면 2~12월분의 5%(실질 약 4.6%)를 공제받을 수 있습니다. 본세가 연 10만원 이하인 경차·전기차 등은 6월에 1년 치가 한 번에 부과될 수 있고, 이때 하반기분의 5%를 뺍니다(지방세법 제128조 제4항). 전기차라면 13만원에서 3,250원을 뺀 12만 6,750원입니다.",
   },
   {
     q: "자동차세 연납 할인은 얼마나 되나요?",
@@ -89,7 +89,8 @@ const ANNUAL_PAYMENT_ROWS = [
   { label: "3,000cc", ...calcAutoTax({ cc: 3000, years: 1 }) },
   { label: "전기차", ...calcAutoTax({ cc: 0, years: 1, electric: true }) },
 ];
-const hundreds = (won: number) => (Math.round(won / 100) * 100).toLocaleString("ko-KR");
+const toHundreds = (won: number) => Math.round(won / 100) * 100;
+const hundreds = (won: number) => toHundreds(won).toLocaleString("ko-KR");
 
 export default function AutoTax2026Page() {
   return (
@@ -243,7 +244,7 @@ export default function AutoTax2026Page() {
                 <tr key={row.label} className="border-b border-canvas-100 dark:border-canvas-800 text-muted-blue dark:text-canvas-300">
                   <th scope="row" className="py-2 text-left font-bold text-navy dark:text-canvas-50">{row.label}</th>
                   <td className="py-2 text-right">{hundreds(row.annualTotal)}원</td>
-                  <td className="py-2 text-right font-bold text-electric">{hundreds(row.annualTotal - row.annualPaymentDiscount)}원</td>
+                  <td className="py-2 text-right font-bold text-electric">{hundreds(toHundreds(row.annualTotal) - toHundreds(row.annualPaymentDiscount))}원</td>
                   <td className="py-2 text-right">{hundreds(row.annualPaymentDiscount)}원</td>
                 </tr>
               ))}
