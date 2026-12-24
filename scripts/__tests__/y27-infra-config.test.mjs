@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { parse } from 'yaml';
 import { pagesRoutingConfig } from '../../next.config.mjs';
+import { PUBLIC_BUILD_KEYS } from '../lib/pages-export.mjs';
 
 const url = path => new URL(`../../${path}`, import.meta.url);
 const read = path => readFileSync(url(path), 'utf8');
@@ -34,12 +35,16 @@ test('the weekly run checks new package advisories without a second job called v
   assert.ok(jobs.verify.steps.some(step => step.run === 'npm run verify:framework-security'), 'the push gate keeps the same check');
 });
 
-test('both security.txt copies name the contact form first and stay valid', () => {
+test('both security.txt copies are equal, name the contact form first and carry one readable expiry date', () => {
   const fields = path => read(path).split(/\r?\n/).filter(line => line && !line.startsWith('#'));
   const main = fields('public/.well-known/security.txt');
   assert.deepEqual(fields('public/security.txt'), main);
   assert.equal(main.find(line => line.startsWith('Contact:')), 'Contact: https://www.moneysalary.com/contact');
-  assert.equal(main.filter(line => line.startsWith('Expires:')).length, 1);
+  const expires = main.filter(line => line.startsWith('Expires:'));
+  assert.equal(expires.length, 1);
+  // The format only: a comparison with today would stop an unrelated release on the day the date passes.
+  assert.match(expires[0], /^Expires: \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/);
+  assert.ok(Number.isFinite(Date.parse(expires[0].slice(9))));
   assert.ok(existsSync(url('SECURITY.md')), 'Policy points to the repository security policy');
 });
 
@@ -55,6 +60,12 @@ test('manifest icons share one version query and name files that exist', () => {
   }
   assert.equal(versions.size, 1);
   assert.match([...versions][0], /^v=\d+$/);
+});
+
+test('.env.local.example lists every public build name once and never a value', () => {
+  const lines = read('.env.local.example').split(/\r?\n/).filter(line => line && !line.startsWith('#'));
+  assert.ok(lines.every(line => /^[A-Z][A-Z0-9_]*=$/.test(line)), 'names only: this file is public');
+  assert.deepEqual(lines.map(line => line.slice(0, -1)).filter(name => name.startsWith('NEXT_PUBLIC_')).sort(), [...PUBLIC_BUILD_KEYS].sort());
 });
 
 test('season and policy pages all have the six-hour document cache rule', async () => {

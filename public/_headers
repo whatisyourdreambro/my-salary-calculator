@@ -1,6 +1,7 @@
 # _routes.json exclude 로 Pages Function 을 거치지 않고 나가는 정적 파일의 캐시 헤더.
 # (우회 경로에는 next.config.mjs headers() 가 적용되지 않으므로 여기서 지정)
-# 1년 불변은 이름에 해시가 든 /_next/static 과 바뀔 일이 없는 grid.svg 뿐이고, 이름을 유지한 채 내용이 바뀔 수 있는 파일은 1일이다.
+# 1년 불변은 이름에 해시가 든 /_next/static 과 바뀔 일이 없는 grid.svg 뿐이다. 이름을 유지한 채 내용이 바뀔 수 있는 파일은
+# 1일, 크롤러용 robots·sitemap·RSS 는 브라우저 1시간, sw.js 는 매번 재확인(no-cache)이다.
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
