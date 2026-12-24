@@ -2311,7 +2311,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3039
+  "contentChars": 3028
  },
  {
   "slug": "etf-beginner",
@@ -2330,7 +2330,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2888
+  "contentChars": 2884
  },
  {
   "slug": "four-major-insurance-complete",
@@ -3886,7 +3886,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 899
+  "contentChars": 903
  },
  {
   "slug": "overseas-resident-tax-2026",
@@ -4031,7 +4031,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 841
+  "contentChars": 843
  },
  {
   "slug": "tax-amnesty-self-report-2026",
@@ -4213,7 +4213,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 845
+  "contentChars": 838
  },
  {
   "slug": "reverse-mortgage-2026",
@@ -4267,7 +4267,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 776
+  "contentChars": 768
  },
  {
   "slug": "health-insurance-continue-after-retire-2026",
@@ -4304,7 +4304,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 860
+  "contentChars": 851
  },
  {
   "slug": "property-downsizing-1home-2026",
@@ -4396,7 +4396,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5175
+  "contentChars": 5172
  },
  {
   "slug": "sexual-harassment-protection-2026",
@@ -4469,7 +4469,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 908
+  "contentChars": 906
  },
  {
   "slug": "voluntary-vs-recommended-resignation-2026",
@@ -4546,7 +4546,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "digital-nomad-visa-korea-2026",
   "title": "한국 디지털 노마드 비자 — 소득 요건과 최대 3년 체류",
-  "description": "외국 회사 원격 근무 + 연소득 GNI 2배 + 의료보험. 최대 3년 체류, 183일 이상이면 과세 확인.",
+  "description": "외국 회사 원격 근무 + 연소득 GNI 1~2배 + 의료보험. 최대 3년 체류, 183일 이상이면 과세 확인.",
   "category": "커리어",
   "tags": [
    "디지털노마드",
@@ -4559,7 +4559,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 746
+  "contentChars": 735
  },
  {
   "slug": "childcare-support-comprehensive-2026",

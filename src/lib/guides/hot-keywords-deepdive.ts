@@ -317,7 +317,7 @@ export const hotKeywordsGuides = [
   publishedDate: "2026-05-16",
   views: 0,
   content: `
-<p class="lead">2026년 청년을 위한 정부 지원 정책이 대폭 강화되었습니다. <strong>적금·월세·취업·세금·대출</strong> 모든 분야에서 청년만 받을 수 있는 특별 혜택이 있습니다. 신청 기간이 정해진 제도가 많으니 먼저 확인하세요.</p>
+<p class="lead">2026년 청년을 위한 정부 지원 정책이 대폭 강화되었습니다. <strong>적금·월세·취업·세금·대출</strong> 모든 분야에서 청년만 받을 수 있는 특별 혜택이 있습니다. 신청 기간이 정해진 제도가 많습니다.</p>
 
 <h2>💰 청년도약계좌 — 5년에 최대 5,000만원</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-4 border border-primary/10">
@@ -343,7 +343,7 @@ export const hotKeywordsGuides = [
 <ul>
 <li><strong>현황:</strong> 청년내일채움공제는 <strong>2024년부터 신규 가입이 중단</strong>되어 종료된 제도입니다 (기존 가입자는 만기까지 유지)</li>
 <li><strong>기존 구조 (참고):</strong> 청년 400만원 + 정부 400만원 + 기업 400만원 = 2년 1,200만원</li>
-<li><strong>대체 제도:</strong> 2026년 6월 22일 출시된 청년미래적금(2차 신청은 2026년 10월 마감)과 아래의 중소기업 취업 청년 소득세 감면을 확인하세요. 청년도약계좌 신규 가입은 끝났고, 기존 가입자가 갈아타려면 미래적금 계좌를 먼저 개설한 뒤 도약계좌를 해지해야 합니다</li>
+<li><strong>대체 제도:</strong> 2026년 6월 22일 출시된 청년미래적금(2차 모집 2026년 10월 마감)과 아래의 중소기업 취업 청년 소득세 감면을 확인하세요. 청년도약계좌 신규 가입은 끝났고, 기존 가입자가 갈아타려면 미래적금 계좌를 먼저 개설한 뒤 도약계좌를 해지해야 합니다</li>
 </ul>
 
 <h2>💸 중소기업 취업 청년 소득세 감면 — 5년간 최대 90%</h2>
@@ -359,7 +359,7 @@ export const hotKeywordsGuides = [
 <table class="w-full text-sm border-collapse mt-4">
 <tr class="bg-primary/10"><th class="p-2 text-left">상품명</th><th class="p-2">대상</th><th class="p-2">금리</th><th class="p-2">한도</th></tr>
 <tr class="border-b"><td class="p-2 font-bold">청년 버팀목 전세 대출</td><td class="p-2">만 19~34세 무주택</td><td class="p-2 text-green-600">연 2~3%대</td><td class="p-2">최대 1.5억원</td></tr>
-<tr class="border-b"><td class="p-2 font-bold">햇살론 유스</td><td class="p-2">저소득 청년</td><td class="p-2">연 4.0% 수준</td><td class="p-2">최대 1,200만원</td></tr>
+<tr class="border-b"><td class="p-2 font-bold">햇살론 유스</td><td class="p-2">저소득 청년</td><td class="p-2">연 2~4%대</td><td class="p-2">최대 1,200만원</td></tr>
 <tr><td class="p-2 font-bold">중소기업 청년 전세 대출</td><td class="p-2">중소기업 재직 청년</td><td class="p-2 text-muted-foreground">-</td><td class="p-2 text-muted-foreground">신규 접수 종료</td></tr>
 </table>
 
@@ -419,7 +419,7 @@ export const hotKeywordsGuides = [
 
 <h2>📱 ETF 매수 방법 (단계별)</h2>
 <ol>
-<li><strong>증권 계좌 개설:</strong> 증권사 앱(키움, 미래에셋, 삼성 등)에서 비대면 개설. 5분 완료</li>
+<li><strong>증권 계좌 개설:</strong> 증권사 앱(키움, 미래에셋 등)에서 비대면 개설. 5분 완료</li>
 <li><strong>ISA 계좌도 함께 개설:</strong> 절세를 위해 ISA 계좌에서 먼저 투자</li>
 <li><strong>ETF 검색:</strong> 앱에서 'TIGER 미국S&P500' 검색 후 가격 확인</li>
 <li><strong>매수:</strong> 원하는 수량 입력 후 시장가 또는 지정가 주문</li>
