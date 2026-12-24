@@ -41,7 +41,7 @@ export const companyAliases: Record<string, string[]> = {
   "megazone-cloud": ["메가존", "메가존 클라우드"],
   "housing-finance": ["주금공", "한국주택금융공사"],
   "hyosung-tns": ["효성 TNS", "효성티앤에스"],
-  dunamu: ["업비트", "업비트 운영사"],
+  dunamu: ["업비트"],
   cjcheiljedang: ["씨제이제일제당", "제일제당"],
   "hyundai-dept": ["현대백화점그룹", "현백"],
   celltrion: ["쎌트리온"],
@@ -55,10 +55,10 @@ export const companyAliases: Record<string, string[]> = {
   "lg-chem": ["엘지화학", "LG Chem"],
 
   // ── Search Console 노출 키워드 기반 추가 (2026-05) ──
-  cosmax: ["Cosmax", "코스맥스 화장품", "코스맥스 코리아"],
+  cosmax: ["Cosmax"],
   "wonik-ips": ["원익 IPS", "원익아이피에스", "Wonik IPS", "원익 아이피에스"],
   "kb-securities": ["케이비증권", "KB Securities", "KB 증권"],
-  hanmi: ["Hanmi", "Hanmi Pharm", "한미약품그룹", "한미약품 R&D"],
+  hanmi: ["Hanmi", "Hanmi Pharm", "한미약품그룹"],
   "kumho-petro": ["금호석화", "금호석유", "Kumho Petrochemical"],
   ohou: ["오늘의 집", "버킷플레이스", "Ohou", "Ohouse", "Bucketplace"],
 
@@ -91,7 +91,7 @@ export const companyAliases: Record<string, string[]> = {
     "Tesla Korea",
     "테슬라 한국지사",
   ],
-  amazon: ["Amazon", "아마존코리아", "아마존웹서비스", "Amazon Korea"],
+  amazon: ["Amazon", "아마존코리아", "Amazon Korea"],
 
   // ── 한국 IT 대표 회사 영문 표기 ──
   // 토스뱅크·토스증권(별도 회사 페이지 toss-bank·toss-securities), 쿠팡풀필먼트서비스·쿠팡로지스틱스서비스는 별도 법인 (CM-18)
@@ -180,4 +180,12 @@ export const companySearchAliases: Record<string, string[]> = {
   // ── N2-data-08 2단계 (2026-11-18 준비, 운영자 승인 C-3): 회사명 정정 묶음의 검색 전용 통칭 ──
   // 롯데글로벌로지스의 택배 서비스 브랜드(바이라인네트워크 2024-12-09 '롯데택배 약속배송' 등 보도). 회사명은 정정 커밋이 따로 바꾼다.
   "lotte-global-logistics": ["롯데택배"],
+
+  // ── 2026-12-25 (COMPANY-26): 사이트 회사명은 그대로 두고 새 사명·실제 사명으로도 찾게 한다 ──
+  // DGB금융지주 → 2025-03-26 정기 주주총회에서 iM금융지주로 변경 (https://mobile.newsis.com/view/NISX20250326_0003114445)
+  "dgb-financial": ["iM금융지주", "아이엠금융지주"],
+  // HD현대인프라코어 → 2026-01-01 HD현대건설기계와 합쳐 HD건설기계 (https://biz.sbs.co.kr/amp/article/20000282241)
+  "hd-hyundai-infracore": ["HD건설기계"],
+  // 상장사 정식 이름은 HD현대에너지솔루션
+  "hyundai-lifeway": ["HD현대에너지솔루션"],
 };

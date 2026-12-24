@@ -149,6 +149,7 @@ export const krCompanies_Batch11: CompanyProfile[] = [
   // --- PHARMA / BIO ---
   {
     id: "chong-kun-dang",
+    // 1941년 창립(2026-05-07 창립 85주년) — https://dailypharm.com/user/news/338245
     disclosed: {
       avgSalaryManwon: 8000,
       fiscalYear: "2025",
@@ -160,7 +161,7 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     industry: "Pharma",
     tier: "conglomerate",
     logo: "💊",
-    description: "건강한 사회. 100년 전통의 종합 제약사.",
+    description: "건강한 사회. 1941년 세운 제약사.",
     salary: {
       entry: { base: 50000000, incentive: { target: 12, max: 25, avgAmount: 8000000 } },
       junior: { base: 61000000, incentive: { target: 12, max: 25, avgAmount: 11000000 } },
@@ -234,11 +235,13 @@ export const krCompanies_Batch11: CompanyProfile[] = [
   // --- AIRLINE ---
   {
     id: "asiana",
+    // 2026-12-17 통합 대한항공 출범(대한항공이 흡수합병). 합병기일은 보도마다 12/16·12/17 이라 12월까지만 쓴다.
+    // https://khan.co.kr/article/202612170600031 · https://biz.sbs.co.kr/amp/article/20000353321
     name: { ko: "아시아나항공", en: "Asiana Airlines" },
     industry: "Airline",
     tier: "conglomerate",
     logo: "✈️",
-    description: "아름다운 사람들. 한국의 대표 풀서비스 항공사.",
+    description: "2026년 12월 대한항공에 흡수합병.",
     salary: {
       entry: { base: 44000000, incentive: { target: 8, max: 20, avgAmount: 4000000 } },
       junior: { base: 54000000, incentive: { target: 8, max: 20, avgAmount: 6000000 } },
@@ -248,7 +251,7 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 18, usageRate: 72 }, remoteWork: { policy: "office", description: "공항·본사 교대 근무" } },
     benefits: [{ category: "lifestyle", title: "임직원 항공권", description: "본인·가족 할인 항공권", value: 3000000 }, { category: "health", title: "종합 건강검진", description: "본인 정기 검진 지원", value: 1000000 }],
-    culture: { score: 6.8, keywords: ["항공", "합병", "교대"], pros: ["임직원 항공권 등 항공사 복지", "글로벌 항공 서비스 경험", "대한항공 합병에 따른 변화 기대"], cons: ["합병 진행에 따른 고용 불확실성", "교대 근무와 낮은 기본급"] },
+    culture: { score: 6.8, keywords: ["항공", "합병", "교대"], pros: ["임직원 항공권 등 항공사 복지", "글로벌 항공 서비스 경험", "통합 대한항공으로 합류"], cons: ["합병 뒤 처우는 확인 필요", "교대 근무와 낮은 기본급"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -267,7 +270,7 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 16, usageRate: 70 }, remoteWork: { policy: "office", description: "공항·본사 교대 근무" } },
     benefits: [{ category: "lifestyle", title: "임직원 항공권", description: "본인·가족 할인 탑승", value: 2500000 }, { category: "lifestyle", title: "복지포인트", description: "연 100만원 상당", value: 1000000 }],
-    culture: { score: 6.6, keywords: ["LCC", "역동적", "교대"], pros: ["국내 1위 LCC의 시장 지위", "젊고 역동적인 조직 분위기", "임직원 항공권 혜택"], cons: ["LCC 특유의 낮은 기본급과 강한 강도", "교대 근무와 빠듯한 인력 운영"] },
+    culture: { score: 6.6, keywords: ["LCC", "역동적", "교대"], pros: ["국내 1위 LCC의 시장 지위", "젊고 역동적인 조직 분위기", "임직원 항공권 혜택"], cons: ["LCC 특유의 낮은 기본급과 높은 강도", "교대 근무와 빠듯한 인력 운영"] },
     lastUpdated: "2026-05-15",
   },
 
