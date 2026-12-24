@@ -24,6 +24,19 @@ const correctiveSlugs = [
 ];
 // RL-10 (2026-11-15) — 각 슬러그는 description 1필드만 바꾼다.
 const rl10CorrectiveSlugs = ["registration-tax-quick", "employee-cost-quick", "property-tax-quick", "yearly-to-hourly", "weekly-pay"];
+// R5 CALC2 (2026-11-18) — 사실 정정으로 explanation 앞부분(메타 재료)이 바뀌는 간이 계산기. 슬러그마다 description 1필드만 바꾸고,
+// 슬러그 한 줄은 그 정정 커밋 하나가 채운다. '──' 줄은 바뀌지 않는 칸막이다 — 스윕 수리로 정정 커밋 하나를 되돌려도
+// 다른 칸과 맞닿지 않아 충돌 없이 그 줄만 '빈칸'으로 돌아간다(fixture 의 해당 항목도 같은 커밋이 넣고 뺀다).
+const r5Calc2CorrectiveSlugs: string[] = [
+  // ── 실손보험 청구 가능액 (RL-26)
+  "medical-expense-coverage",
+  // ── 결혼 평균 비용 (RL-26)
+  "wedding-cost-quick",
+  // ── 일급 계산기 (RL-26)
+  "daily-pay",
+  // ── 실업급여 간편 계산기 (N2-simple-calc-02)
+  "unemployment-benefit",
+];
 
 describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", () => {
   it("스냅샷과 레지스트리가 같은 202개 슬러그", () => {
@@ -32,7 +45,7 @@ describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", ()
   });
 
   it("승인된 corrective fixture는 정확히 8개 슬러그·9개 필드 + RL-10 슬러그당 description 1필드만 바꾼다", () => {
-    expect(Object.keys(corrective).sort()).toEqual([...correctiveSlugs, ...rl10CorrectiveSlugs].sort());
+    expect(Object.keys(corrective).sort()).toEqual([...correctiveSlugs, ...rl10CorrectiveSlugs, ...r5Calc2CorrectiveSlugs].sort());
     let changedFields = 0;
     for (const [slug, correction] of Object.entries(corrective)) {
       expect(correction.reason.trim().length, slug).toBeGreaterThan(0);
@@ -45,7 +58,7 @@ describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", ()
         changedFields += 1;
       }
     }
-    expect(changedFields).toBe(9 + rl10CorrectiveSlugs.length);
+    expect(changedFields).toBe(9 + rl10CorrectiveSlugs.length + r5Calc2CorrectiveSlugs.length);
   });
 
   it("202쪽 전부 원래 baseline + 승인된 정정 메타(10/3 8개 + RL-10)와 byte 단위로 같다", () => {

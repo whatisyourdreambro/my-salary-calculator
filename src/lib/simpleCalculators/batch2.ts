@@ -23,6 +23,9 @@ const REAL_ESTATE: CalculatorDef[] = [
  { name: "years", label: "기간", defaultValue: 30, suffix: "년" },
  ],
  compute: ({ amount, rate, years }) => {
+ // 기간 0년은 계산 불가(NaN) — 종전에는 총 이자 -300,000,000원이 정상 결과로 보였다(2026-11-15 감사 simple-calc-b01-F02).
+ // batch1 의 대출 월 상환액·대출 총 이자와 같은 가드(46141dbea). 0.5년 같은 소수 기간은 그대로 계산한다.
+ if (years <= 0) return { primary: { label: "월 상환액", value: NaN, suffix: "원" } };
  const n = years * 12;
  const monthly = annuityPayment(amount, monthlyRate(rate), n);
  return {
@@ -300,6 +303,8 @@ const INSURANCE: CalculatorDef[] = [
  category: "insurance",
  categoryLabel: "보험",
  keywords: ["실손보험 청구", "병원비 환급"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [
  { name: "expense", label: "본인부담 의료비", defaultValue: 1000000, suffix: "원" },
  { name: "deductible", label: "면책금", defaultValue: 30000, suffix: "원" },
@@ -573,6 +578,8 @@ const BUSINESS: CalculatorDef[] = [
  category: "business",
  categoryLabel: "사업자",
  keywords: ["부업 순수입", "N잡 세후"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [
  { name: "revenue", label: "연 부업 수입", defaultValue: 12000000, suffix: "원" },
  { name: "expense", label: "필요경비", defaultValue: 3000000, suffix: "원" },
@@ -592,6 +599,20 @@ const BUSINESS: CalculatorDef[] = [
  },
  },
 ];
+
+// 24시간제 시각 표기 — 시(정수)는 value, 분은 suffix 로 '23시 30분'. 종전에는 23.5 를 그대로 찍어 '23.5시'로 보였다
+// (2026-11-15 감사 simple-calc-b01-F04). 60분으로 반올림되면 다음 시로 넘기고, 음수·24 이상은 0~23 으로 감는다.
+// 정수 시각은 종전과 같은 'N시'.
+const clockValue = (t: number): { value: number; suffix: string } => {
+ const x = ((t % 24) + 24) % 24;
+ let h = Math.floor(x);
+ let m = Math.round((x - h) * 60);
+ if (m === 60) {
+ h = (h + 1) % 24;
+ m = 0;
+ }
+ return { value: h, suffix: m ? `시 ${m}분` : "시" };
+};
 
 const LIFE: CalculatorDef[] = [
  {
@@ -639,6 +660,8 @@ const LIFE: CalculatorDef[] = [
  category: "life",
  categoryLabel: "생활",
  keywords: ["더치페이", "n분의 1"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [
  { name: "total", label: "총 금액", defaultValue: 120000, suffix: "원" },
  { name: "people", label: "인원", defaultValue: 4, suffix: "명", min: 1 },
@@ -717,6 +740,8 @@ const LIFE: CalculatorDef[] = [
  category: "life",
  categoryLabel: "생활",
  keywords: ["전기료", "전기세"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [{ name: "kwh", label: "월 사용량", defaultValue: 300, suffix: "kWh" }],
  compute: ({ kwh }) => {
  // 주택용 저압(기타계절) 누진 3구간 — 기본요금 910 / 1,600 / 7,300원, 전력량요금 120.0 / 214.6 / 307.3원/kWh
@@ -780,11 +805,7 @@ const LIFE: CalculatorDef[] = [
  { name: "korea", label: "한국 시간 (24시간)", defaultValue: 14, suffix: "시" },
  { name: "diff", label: "시차 (한국 기준 ±)", defaultValue: -14, suffix: "시간" },
  ],
- compute: ({ korea, diff }) => {
- let local = (korea + diff) % 24;
- if (local < 0) local += 24;
- return { primary: { label: "현지 시간", value: local, suffix: "시" } };
- },
+ compute: ({ korea, diff }) => ({ primary: { label: "현지 시간", ...clockValue(korea + diff) } }),
  },
  {
  slug: "percent-of",
@@ -942,15 +963,16 @@ const HEALTH: CalculatorDef[] = [
  category: "health",
  categoryLabel: "건강",
  keywords: ["수면 주기", "잠자는 시간"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [{ name: "wakeHour", label: "기상 시간", defaultValue: 7, suffix: "시" }],
  compute: ({ wakeHour }) => {
  const cycles = [4, 5, 6];
  return {
- primary: { label: "5사이클 (7.5시간)", value: ((wakeHour - 7.5 + 24) % 24), suffix: "시" },
+ primary: { label: "5사이클 (7.5시간)", ...clockValue(wakeHour - 7.5) },
  secondary: cycles.map((c) => ({
  label: `${c}사이클 (${c * 1.5}시간)`,
- value: (wakeHour - c * 1.5 + 24) % 24,
- suffix: "시",
+ ...clockValue(wakeHour - c * 1.5),
  })),
  note: "1사이클 = 90분. 사이클 끝에 깨면 개운함.",
  };
@@ -966,6 +988,8 @@ const FAMILY: CalculatorDef[] = [
  category: "family",
  categoryLabel: "결혼육아",
  keywords: ["결혼 비용", "결혼식 비용"],
+ // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+ publishedAt: "2026-11-18",
  fields: [
  { name: "wedding", label: "예식 비용", defaultValue: 30000000, suffix: "원" },
  { name: "honeymoon", label: "신혼여행", defaultValue: 5000000, suffix: "원" },
@@ -975,7 +999,7 @@ const FAMILY: CalculatorDef[] = [
  const total = wedding + honeymoon + home;
  return {
  primary: { label: "총 결혼 비용", value: total, suffix: "원" },
- note: "결혼정보회사 평균 약 2.5~3억. 신혼집 비중 가장 큼.",
+ note: "세 항목 단순 합산. 축의금 수입은 빼지 않음.",
  };
  },
  },
@@ -1063,6 +1087,8 @@ const UNEMPLOYMENT: CalculatorDef[] = [
    category: "salary",
    categoryLabel: "세금/연봉",
    keywords: ["실업급여", "구직급여", "실업급여 계산기", "실업급여 얼마"],
+   // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
+   publishedAt: "2026-11-18",
    fields: [
      {
        name: "avgMonthly",
@@ -1116,7 +1142,7 @@ const UNEMPLOYMENT: CalculatorDef[] = [
      };
    },
    explanation:
-     "실업급여(구직급여)는 고용보험 가입자가 비자발적으로 이직(권고사직·계약만료 등)했을 때 지급됩니다. 이직 전 18개월 중 고용보험 가입기간이 180일 이상이어야 합니다.",
+     "실업급여(구직급여)는 고용보험 가입자가 비자발적으로 이직(권고사직·계약만료 등)했을 때 지급됩니다. 이직 전 18개월 중 피보험 단위기간이 180일 이상이어야 합니다.",
    formula:
      "구직급여 일액 = 이직 전 3개월 평균 일급 × 60% (상한 68,100원/하한 최저시급×80%×8시간=66,048원)",
    faqs: [
@@ -1139,7 +1165,7 @@ const UNEMPLOYMENT: CalculatorDef[] = [
    ],
    caveats: [
      "2026년 이직자 기준 상한 68,100원·하한 66,048원을 적용하며, 이직일이 2025년 이전이면 그 해의 상·하한이 적용되어 결과가 달라집니다.",
-     "소정급여일수는 50세 미만 기준 120~240일만 반영하고, 50세 이상·장애인의 구간별 30일 가산(최대 270일)은 넣지 않았습니다.",
+     "소정급여일수는 50세 미만 기준 120~240일만 반영하고, 50세 이상·장애인의 30일 가산(최대 270일)은 넣지 않았습니다.",
      "이직 전 18개월 중 피보험 단위기간 180일 이상, 비자발적 이직 등 수급 요건 충족 여부는 판단하지 않으며 자발적 이직은 원칙적으로 대상이 아닙니다.",
      "평균임금은 세전 기본급과 고정수당 기준의 어림값이며, 상여·연차수당 포함 여부와 일할 계산은 고용센터 산정과 다를 수 있습니다.",
    ],
