@@ -369,15 +369,16 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
 
         {/* 남녀·부문별 1인 평균 급여 — 사업보고서 값 그대로 (2026-12-25) */}
         {staff && (
-          <section className="mb-8 rounded-2xl border border-canvas-200 bg-white p-5 sm:p-6" aria-labelledby="staff-heading">
-            <h2 id="staff-heading" className="text-lg sm:text-xl font-black text-navy mb-3">
+          <section className="mb-6 rounded-2xl border border-canvas-200 bg-white p-5 sm:p-6" aria-labelledby="staff-heading">
+            <h2 id="staff-heading" className="text-lg sm:text-xl font-black text-navy mb-2">
               {c.nameKo} 남녀·부문별 평균 급여
             </h2>
-            <div className="space-y-3 text-sm leading-7 text-muted-blue">
+            {/* 표는 접어 둔다 — 펴 두면 아래 광고가 내려간다(2026-12-25 실측) */}
+            <div className="space-y-2 text-sm leading-7 text-muted-blue">
               <StaffPayTable
                 companyName={c.nameKo}
                 staff={staff}
-                openRows={staff.segments.length <= 2 ? 2 : 0}
+                openRows={0}
                 footnote="회사가 적은 값이라 위 산정치와 조금 다를 수 있습니다."
               />
             </div>

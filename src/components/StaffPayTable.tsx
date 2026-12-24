@@ -44,6 +44,8 @@ function Rows({ segments, caption }: { segments: readonly StaffSegment[]; captio
   );
 }
 
+const LEGEND = "표의 작은 글씨는 직원 수와 평균 근속입니다.";
+
 interface Props {
   companyName: string;
   staff: StaffPay;
@@ -65,11 +67,12 @@ export default function StaffPayTable({ companyName, staff, openRows, footnote }
           <summary className="min-h-11 cursor-pointer py-3 text-sm font-bold text-electric">
             {open.length > 0 ? `나머지 부문 ${rest.length}곳` : `부문별 급여 표 보기(${rest.length}곳)`}
           </summary>
-          <Rows segments={rest} caption={`${companyName} 나머지 부문의 1인 평균 급여`} />
+          <Rows segments={rest} caption={`${companyName} ${open.length > 0 ? "나머지 부문의" : "부문·성별"} 1인 평균 급여`} />
+          {open.length === 0 && <p className="mt-2 text-xs leading-6 text-faint-blue">{LEGEND}</p>}
         </details>
       )}
       <p className="text-xs leading-6 text-faint-blue">
-        {staff.segments.length > 0 ? "표의 작은 글씨는 직원 수와 평균 근속입니다. " : ""}
+        {open.length > 0 ? `${LEGEND} ` : ""}
         {footnote ?? (
           <>
             등기임원 제외.

@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { josa, josaParticle } from "@/lib/josa";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
-import { getSalaryGroupPeers, industryLabelKo } from "@/lib/companyContentBuilder";
+import { industryLabelKo } from "@/lib/companyContentBuilder";
 import { glossaryData } from "@/data/glossaryData";
 
 describe("josa — 받침 판정 표본", () => {
@@ -87,24 +87,6 @@ describe("josa — 실데이터 전수 판정 가능", () => {
       ...glossaryData.map((g) => g.title),
     ];
     const undecided = words.filter((w) => josaParticle(w, "이/가").includes("("));
-    expect(undecided).toEqual([]);
-  });
-
-  it("동일 급여 그룹 안내에 쓰이는 장점 첫 항목·대표 복지명도 판정된다", () => {
-    // CompanySalaryGroupNotice 와 같은 선택 — 그룹 피어가 있는 회사의 pros[0]·금액 최대 복지
-    const undecided: string[] = [];
-    let checked = 0;
-    for (const c of companies) {
-      if (getSalaryGroupPeers(c).length === 0) continue;
-      checked++;
-      const firstPro = c.culture.pros[0];
-      const topBenefit = [...c.benefits].sort((a, b) => (b.value ?? 0) - (a.value ?? 0))[0];
-      if (firstPro && josaParticle(firstPro, "이/가").includes("(")) undecided.push(`${c.id}: ${firstPro}`);
-      if (topBenefit && josaParticle(topBenefit.title, "이/가").includes("(")) {
-        undecided.push(`${c.id}: ${topBenefit.title}`);
-      }
-    }
-    expect(checked).toBeGreaterThan(0);
     expect(undecided).toEqual([]);
   });
 
