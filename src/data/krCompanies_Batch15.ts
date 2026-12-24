@@ -103,6 +103,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "⚡",
     description: "양극재·음극재 세계 1위 도전. 포스코그룹의 2차전지 소재 핵심 계열사.",
+    // 2026-12-25 검토: 초임·성과금 지급률 보도가 없어 연봉표는 그대로 둔다. 공시 평균 8,700만원(근속 8.7년)은 공장 생산직을 포함한 전 직원 값이다.
     salary: {
       entry: { base: 62000000, incentive: { target: 30, max: 60, avgAmount: 23000000 } },
       junior: { base: 76000000, incentive: { target: 30, max: 60, avgAmount: 30000000 } },
@@ -149,11 +150,15 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "💻",
     description: "포스코그룹 디지털전환(DX) 전담 IT 계열사. 스마트팩토리·AI·빅데이터 솔루션 제공.",
+    // 2026-12-25: 11~15년차 1억5,400만원이 공시 평균 1억원(근속 15년)과 어긋나 총액을 다시 맞췄다. 직원이 IT·엔지니어링 부문에 모여 있다.
+    //   2025 사업보고서 1인 평균: IT 남 1억700만(17.3년)·여 8,700만(11.8년), Eng 남 1억100만(15.3년)·여 7,900만(9.3년), 기타 남 1억500만(15.3년)·여 8,500만(11.8년)
+    //   https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260417000431
+    // 신입은 보도된 초임이 없어 그대로 두고, 신입과 근속 15년 평균 1억원 사이를 연차로 고르게 이었다. 성과급 지급률 보도가 없어 비중은 신입과 같은 25%로 뒀다.
     salary: {
       entry: { base: 55000000, incentive: { target: 20, max: 40, avgAmount: 14000000 } },
-      junior: { base: 67000000, incentive: { target: 20, max: 40, avgAmount: 18000000 } },
-      senior: { base: 89000000, incentive: { target: 20, max: 40, avgAmount: 27000000 } },
-      lead: { base: 116000000, incentive: { target: 20, max: 40, avgAmount: 38000000 } },
+      junior: { base: 60000000, incentive: { target: 20, max: 40, avgAmount: 15000000 } },
+      senior: { base: 67000000, incentive: { target: 20, max: 40, avgAmount: 17000000 } },
+      lead: { base: 76500000, incentive: { target: 20, max: 40, avgAmount: 19000000 } },
       executive: { base: 208000000, incentive: { target: 35, max: 70, avgAmount: 75000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "판교 본사 + 포항·광양 현장" } },
@@ -163,7 +168,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
     ],
     culture: { score: 7.8, keywords: ["DX", "스마트팩토리", "포스코"], pros: ["포스코그룹 DX 독점 사업으로 안정적 매출 기반", "제조업+IT 융합 커리어의 독특한 경험", "스마트팩토리·AI 분야 선도적 실무 역량 축적"], cons: ["그룹사 SI 계열사 특유의 낮은 연봉 상한", "포스코그룹 의존도에 따른 사업 다각화 한계", "보수적인 제조업 계열 조직 문화"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   // 2026-08-30 중복 정본화: posco-holdings → krCompanies_Batch2의 posco로 병합·제거 (308 redirect)
 

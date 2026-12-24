@@ -161,20 +161,27 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🔌",
     description: "MLCC와 반도체 기판의 글로벌 강자.",
+    // 2026-12-25: 인센티브를 2024~2026년에 지급된 OPI·TAI 평균(연봉의 약 12~13%)으로 바로잡았다. 종전 26~35%는 지급률 보도와 맞지 않았다.
+    //   OPI 1%(2024) · 5%(2025) · 5~6%(2026) → 평균 약 4%. TAI 는 월 기본급(연봉의 1/20) 기준 100% · 50% · 75~100% · 75~100% · 100% · 100%
+    //   (2024년 상반기부터 여섯 번) → 반기 평균 약 88%, 한 해 175% = 연봉의 약 8.8%.
+    //   https://biz.sbs.co.kr/amp/article/20000214201 · https://ceoscoredaily.com/page/view/2026012813221623230 (OPI)
+    //   https://www.jeonmae.co.kr/news/articleView.html?idxno=1053092 · https://v.daum.net/v/20241220173748093 · https://ceoscoredaily.com/page/view/2025070415090256143
+    //   https://ceoscoredaily.com/page/view/2025122217312751907 · https://www.segye.com/newsView/20260706511349 · https://news.dealsitetv.com/articles/180394 (TAI)
+    // base 는 그대로 — 공시 평균 1억1,000만원(근속 15.7년)은 생산직을 포함한 전 직원 값이라 사무·연구직 기본급을 되짚는 근거로 쓰지 않았다.
     salary: {
-      entry: { base: 57000000, incentive: { target: 18, max: 40, avgAmount: 15000000 } },
-      junior: { base: 70000000, incentive: { target: 18, max: 40, avgAmount: 20000000 } },
-      senior: { base: 93000000, incentive: { target: 18, max: 40, avgAmount: 30000000 } },
-      lead: { base: 124000000, incentive: { target: 25, max: 50, avgAmount: 44000000 } },
+      entry: { base: 57000000, incentive: { target: 18, max: 40, avgAmount: 7000000 } },
+      junior: { base: 70000000, incentive: { target: 18, max: 40, avgAmount: 8500000 } },
+      senior: { base: 93000000, incentive: { target: 18, max: 40, avgAmount: 11500000 } },
+      lead: { base: 124000000, incentive: { target: 25, max: 50, avgAmount: 15500000 } },
       executive: { base: 225000000, incentive: { target: 40, max: 80, avgAmount: 95000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "office", description: "수원·세종 사업장 근무" } },
     benefits: [
-      { category: "financial", title: "OPI 성과급", description: "삼성 초과이익성과급 제도", value: 20000000 },
+      { category: "financial", title: "OPI 성과급", description: "삼성 초과이익성과급 제도", value: 3600000 },
       { category: "family", title: "자녀 학자금", description: "대학 등록금 전액 지원", value: 10000000 },
     ],
     culture: { score: 8.2, keywords: ["MLCC", "기판", "삼성"], pros: ["MLCC·패키지기판 분야 글로벌 경쟁력", "삼성 OPI 성과급 체계", "전장·서버용 부품 성장"], cons: ["전방 IT 수요 변동성", "삼성 특유의 높은 업무 강도"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "samsung-sdi",
@@ -192,20 +199,28 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🔋",
     description: "초격차 기술로 미래 에너지를 선도하는 배터리 기업.",
+    // 2026-12-25: 11~15년차 1억8,000만원이 같은 쪽의 공시 평균 9,500만원(근속 12.6년)·OPI 0%와 어긋나 다시 계산했다.
+    // 인센티브 = 2024~2026년에 지급된 배터리 부문 OPI·TAI 평균, 연봉의 약 15%.
+    //   OPI 32%(2024) · 0%(2025) · 0%(2026) → 10.7%. TAI(월 기본급 = 연봉의 1/20) 75% · 37.5% · 0% · 0% · 75% · 100%(2024년 상반기부터 여섯 번) → 한 해 96% = 연봉의 4.8%.
+    //   https://biz.sbs.co.kr/amp/article/20000214201 · https://ceoscoredaily.com/page/view/2026012813221623230 (OPI)
+    //   https://www.jeonmae.co.kr/news/articleView.html?idxno=1053092 · https://v.daum.net/v/20241220173748093 · https://ceoscoredaily.com/page/view/2025070415090256143
+    //   https://ceoscoredaily.com/page/view/2025122217312751907 · https://www.segye.com/newsView/20260706511349 · https://news.dealsitetv.com/articles/180394 (TAI)
+    // 리드 base = 2025 사업보고서의 에너지솔루션 부문 남성 평균 9,800만원(근속 13.0년) — 그해 배터리 부문은 OPI·TAI 가 모두 0%라 성과급이 섞이지 않은 값이다
+    //   (생산직 포함, https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002954). 신입 base 는 보도된 초임이 없어 그대로, 사이 두 구간은 연차로 고르게 이었다.
     salary: {
-      entry: { base: 59000000, incentive: { target: 20, max: 45, avgAmount: 18000000 } },
-      junior: { base: 73000000, incentive: { target: 20, max: 45, avgAmount: 24000000 } },
-      senior: { base: 97000000, incentive: { target: 20, max: 45, avgAmount: 35000000 } },
-      lead: { base: 130000000, incentive: { target: 28, max: 55, avgAmount: 50000000 } },
+      entry: { base: 59000000, incentive: { target: 20, max: 45, avgAmount: 9000000 } },
+      junior: { base: 67000000, incentive: { target: 20, max: 45, avgAmount: 10000000 } },
+      senior: { base: 81000000, incentive: { target: 20, max: 45, avgAmount: 12000000 } },
+      lead: { base: 98000000, incentive: { target: 28, max: 55, avgAmount: 15000000 } },
       executive: { base: 240000000, incentive: { target: 45, max: 90, avgAmount: 105000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "기흥·천안·울산 사업장 근무" } },
     benefits: [
-      { category: "financial", title: "OPI 성과급", description: "삼성 초과이익성과급 제도", value: 24000000 },
+      { category: "financial", title: "OPI 성과급", description: "삼성 초과이익성과급 제도", value: 8600000 },
       { category: "family", title: "자녀 학자금", description: "대학 등록금 전액 지원", value: 10000000 },
     ],
     culture: { score: 8.3, keywords: ["배터리", "초격차", "삼성"], pros: ["프리미엄 배터리 전략과 기술 경쟁력", "삼성 OPI 성과급 체계", "전기차·ESS 시장 성장성"], cons: ["전기차 캐즘에 따른 실적 변동성", "교대·현장 근무 강도"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     // 2026-12-25 확인 — 2025년 연간 흑자, 2026년 2분기 적자·3분기 흑자: https://ceoscoredaily.com/page/view/2026102217085841759
@@ -215,11 +230,16 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "📱",
     description: "OLED 기술로 디스플레이의 미래를 만드는 기업.",
+    // 2026-12-25: 인센티브를 2024~2026년에 지급된 경영성과급 평균(연봉의 약 2.5%)으로 바로잡았다. 종전 17~26%는 실제 지급과 맞지 않았다.
+    //   2024년과 2025년 지급 없음(3년 연속 적자), 2026년 2월 기본급의 150% → 평균 50% ÷ 20 = 2.5%. 월 기본급은 LG전자 보도처럼 연봉의 1/20 로 봤다.
+    //   https://www.hankyung.com/article/2026012906777 (150%, 2022~2024년 적자로 미지급)
+    // base 는 그대로 — 공시 평균 8,600만원(근속 14.9년)은 생산직이 많은 전 직원 2만4,430명의 값이라 사무·연구직 기본급의 근거가 아니다.
+    //   보도된 대졸 초임은 2022년 4,900만원(뉴시스 https://www.newsis.com/view/NISX20220418_0001836977)뿐이라 신입 5,400만원은 추정이다.
     salary: {
-      entry: { base: 54000000, incentive: { target: 12, max: 30, avgAmount: 9000000 } },
-      junior: { base: 66000000, incentive: { target: 12, max: 30, avgAmount: 13000000 } },
-      senior: { base: 87000000, incentive: { target: 12, max: 30, avgAmount: 20000000 } },
-      lead: { base: 114000000, incentive: { target: 18, max: 40, avgAmount: 30000000 } },
+      entry: { base: 54000000, incentive: { target: 12, max: 30, avgAmount: 1500000 } },
+      junior: { base: 66000000, incentive: { target: 12, max: 30, avgAmount: 1500000 } },
+      senior: { base: 87000000, incentive: { target: 12, max: 30, avgAmount: 2000000 } },
+      lead: { base: 114000000, incentive: { target: 18, max: 40, avgAmount: 3000000 } },
       executive: { base: 205000000, incentive: { target: 35, max: 70, avgAmount: 70000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 78 }, remoteWork: { policy: "office", description: "파주·구미 사업장 근무" } },
@@ -228,7 +248,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       { category: "health", title: "사내 의료 지원", description: "종합 건강검진 및 의료비 지원", value: 1500000 },
     ],
     culture: { score: 7.3, keywords: ["OLED", "디스플레이", "전환기"], pros: ["대형·중소형 OLED 기술 리더십", "LG그룹의 안정적 인프라", "글로벌 고객사 기반"], cons: ["분기마다 변동이 큰 실적", "업황 변동에 따른 고용 불안 우려"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "lg-innotek",
