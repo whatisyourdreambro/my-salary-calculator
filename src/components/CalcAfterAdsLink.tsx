@@ -131,8 +131,8 @@ export const CALC_AFTER_ADS_LINKS: ReadonlyMap<string, readonly CalcAfterAdsLink
       {
         before: "2026년 실적분 PS를 영업이익으로 가늠해 보려면 ",
         href: "/guides/sk-hynix-ps-forecast-2027",
-        label: "SK하이닉스 PS 전망 — 영업이익 10%의 수학",
-        after: "을 참고하세요(전망은 보도 기반이며 확정이 아닙니다).",
+        label: "SK하이닉스 PS 2027 전망 — 영업이익 10%",
+        after: "를 참고하세요(전망은 보도 기반이며 확정이 아닙니다).",
       },
       {
         // SBS Biz 2026-02-04(기본급 2,964%, 5일 지급)·2026-09-16(당해 현금 50%·자사주 30%, 1·2년 뒤 자사주 10%씩), MTN 2026-09-16(내년 지급분부터)
@@ -303,6 +303,25 @@ export const CALC_AFTER_ADS_FACTS: ReadonlyMap<string, CalcAfterAdsFacts> = new 
       source: {
         label: "국세청 — 법인세 세율(2026년 이후 개시 사업연도, 2026년 11월 확인)",
         url: "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7746&mi=2372",
+      },
+    },
+  ],
+  // 조세특례제한법 제30조 제1항(법률 제22152호, 2026-12-22 공포) — 2027년 이후 소득. 권역 범위는 시행령 몫
+  [
+    "/calc/smb-income-tax-break",
+    {
+      title: "2027년 소득부터 적용되는 권역별 감면",
+      columns: ["사업장 권역", "청년", "60세 이상·장애인·경력단절"],
+      rows: [
+        ["1권역", "90%, 5년", "70%, 3년"],
+        ["2권역", "90%, 6년", "75%, 3년"],
+        ["3권역", "90%, 7년", "80%, 3년"],
+        ["4권역", "90%, 10년", "90%, 3년"],
+      ],
+      note: "한도는 과세기간당 200만원이고 2029년 12월 31일까지 취업한 사람이 대상입니다. 권역에 들어가는 지역은 시행령에서 정합니다.",
+      source: {
+        label: "국가법령정보센터 — 조세특례제한법 제30조(2026년 12월 22일 공포)",
+        url: "https://www.law.go.kr/법령/조세특례제한법",
       },
     },
   ],
