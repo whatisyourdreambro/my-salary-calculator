@@ -17,6 +17,8 @@ import { josa, josaParticle } from "@/lib/josa";
 import { displayTierNarrative } from "@/lib/companyDisplayTier";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { companySalaryTableRow, getOfficialEntryPay } from "@/data/publicEntryPay";
+import StaffPayTable from "@/components/StaffPayTable";
+import { getStaffPayByCompany } from "@/lib/salary-data/staffPay";
 
 interface Props {
   company: CompanyProfile;
@@ -52,6 +54,8 @@ export default function CompanyNarrative({ company }: Props) {
   // 공공기관 7곳은 위 표의 신입 행이 공시 초임이라, 여기 신입 금액이 추정임을 밝힌다 (글자 수·텍스트 노드 구조는 다른 회사와 같다 — 광고 위)
   const hasOfficialEntry = getOfficialEntryPay(company) !== null;
   const notes = getCompanyPayNotes(company.id);
+  // 사업보고서의 남녀·부문별 값 — 아래 확인한 사실에 이미 적은 회사는 되풀이하지 않는다
+  const staff = notes?.points.some((point) => /남성|여성|부문별|본부별/.test(point.title + point.text)) ? null : getStaffPayByCompany(company.id);
   const benchmark = getIndustryBenchmark(company);
   // 업종 평균 대비 신입 차이(%) — 반올림해 0 이면 '0% 낮은' 대신 '같은'(더 긴 말은 특정 폭에서 한 줄 늘어난다)
   const entryVsIndustryPercent = benchmark
@@ -221,6 +225,17 @@ export default function CompanyNarrative({ company }: Props) {
                 </span>
               ))}
             </p>
+          </>
+        )}
+
+        {staff && (
+          <>
+            <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
+              {++sec}. {koName} 남녀·부문별 평균 급여
+            </h3>
+            <div className="not-prose space-y-3">
+              <StaffPayTable companyName={koName} staff={staff} openRows={6} />
+            </div>
           </>
         )}
 
