@@ -4,7 +4,7 @@
 // 스냅숏(src/data/marketSnapshot.json)·엔진(src/lib/bonusHome/*)에서 만든다. 런타임 외부 요청 없음.
 // 광고 순서는 /calc/pension-hike-2027 과 같다: Client(입력 → 결과 → CalcResultAd → 상세) → 본문 → InArticleAd → FAQ → GuideMidAd → 안내 → 관련 계산기.
 // ★ 갱신 체크포인트: 매월 16일 이후 시세 스냅숏(npx tsx scripts/fetch-market-snapshot.ts) · 2027년 1~3월 연간 실적(시나리오 기준 재검토) ·
-//   1~2월 삼성 OPI·SK PS 발표 · 2026-12-31 지방 스트레스 금리 유예 종료 · 규제지역 변경 · 4월 사업보고서.
+//   1~2월 삼성 OPI·SK PS 발표 · 2027-06-30 지방 스트레스 금리 유예 종료(금융위 2026-12-10 연장 발표, 보도 기준) · 규제지역 변경 · 4월 사업보고서.
 
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -25,7 +25,7 @@ import { staticRouteLastModified } from "@/app/sitemap";
 
 const PATH = "/calc/bonus-home-plan";
 const NAME = "성과급 내 집 마련 계산기";
-const asOfLabel = MARKET_SNAPSHOT.rone.monthLabel; // "2026년 8월" — 월 갱신 때 메타만 바뀐다
+const asOfLabel = MARKET_SNAPSHOT.rone.monthLabel; // 예: "2026년 9월" — 스냅숏을 갱신하면 화면·메타가 함께 바뀐다
 const roneMonthIso = `${MARKET_SNAPSHOT.rone.month.slice(0, 4)}-${MARKET_SNAPSHOT.rone.month.slice(4, 6)}`;
 
 // 빌드 시 예시 숫자 — 계산기 기본값(삼성전자 DS 메모리·연봉 8천만·화성시 동탄구·모은 돈 0·저축 30%·기본 시나리오)
@@ -47,7 +47,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "집값 기준은 무엇이고 언제 갱신되나요?",
-    answer: `한국부동산원 전국주택가격동향조사의 '(월) 중위매매가격_아파트' 시·군·구 값입니다(국가승인통계, 현재 ${asOfLabel} 기준). 특정 단지 시세가 아니라 그 시·구 아파트 거래가격의 중간값입니다. 통계는 다음 달 중순쯤 공표되고, 계산기는 매월 16일 이후 새 달 값으로 갱신합니다. 관심 단지가 있으면 '직접 입력 가격'에 넣어 계산할 수 있습니다.`,
+    answer: `한국부동산원 전국주택가격동향조사의 '(월) 중위매매가격_아파트' 시·군·구 값입니다(국가승인통계, 현재 ${asOfLabel} 기준). 특정 단지 시세나 실거래가가 아니라 그 시·구 아파트 가격을 줄 세운 가운데 값입니다. 통계는 다음 달 중순쯤 공표되므로 계산기 값은 최신 달보다 늦을 수 있고, 쓴 달은 결과 카드와 출처에 적습니다. 관심 단지가 있으면 '직접 입력 가격'에 넣어 계산할 수 있습니다.`,
   },
   {
     question: "대출 한도가 은행 상담 결과와 다를 수 있는 이유는?",
@@ -117,7 +117,7 @@ export default function BonusHomePlanPage() {
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
               실적 연도 2026~2030년 성과급을 받는 해(2027~2031년)에 맞춰 더하고, 받는 해 연봉에 합산해 세금(연간 결정세액 차이)과
               4대보험을 뺍니다. 삼성전자 DS는 OPI(연봉의 {DEFAULT_PLAN_STATE.opi1Pct}% — 2025년분 DS부문 공통 실지급률, 보도 기준)와
-              특별경영성과급(DS 영업이익 10.5%, 2026~28년 200조·29년부터 100조 미만이면 0), TAI(월 기본급 × 2026년 상반기 지급률,
+              특별경영성과급(DS 영업이익 10.5%, 2026~28년 200조·29년부터 100조 미만이면 0), TAI(월 기본급 × 2026년 지급률,
               연 2회)를 더합니다. SK하이닉스는 PS(영업이익 10% ÷ 직원 34,549명 × 연봉/1억)와 PI(반기마다 기본급 × PI%)입니다.
               연봉은 삼성 {SAMSUNG_WAGE_2026.totalPct}%(2026 임금협약 {SAMSUNG_WAGE_2026.basePct}% + 성과 평균 {SAMSUNG_WAGE_2026.meritAvgPct}%),
               SK 6.3%씩 오른다고 가정합니다.
@@ -181,7 +181,7 @@ export default function BonusHomePlanPage() {
                     const v = MARKET_SNAPSHOT.rone.regions[r.id];
                     return (
                       <tr key={r.id} className="border-b border-canvas-100 dark:border-canvas-800">
-                        <td className={`${TD} font-bold`}>{r.label}<span className="block text-[11px] font-normal text-faint-blue">CLS {r.rOneClsId}</span></td>
+                        <td className={`${TD} font-bold`}>{r.label}</td>
                         <td className={`${TD} tabular-nums`}>{fmtEokShort(v.median)}</td>
                         <td className={`${TD} tabular-nums`}>{fmtEokShort(v.mean)}</td>
                         <td className={TD}>{r.regulated ? "규제지역" : r.capitalArea ? "수도권 비규제" : "지방"}</td>
@@ -220,7 +220,7 @@ export default function BonusHomePlanPage() {
               <li>증권사 실적 예상이나 주가 시세를 쓰지 않습니다 — 주가는 잠금·이연 주식에 곱하는 가정(기본 0%)뿐입니다.</li>
               <li>단지별 실거래가·호가를 쓰지 않습니다 — 시·구 아파트 중위가격만 씁니다(관심 단지는 직접 입력).</li>
               <li>생애최초·디딤돌·보금자리 등 정책대출, 다주택·갈아타기, 전세 낀 매수, 중개보수·등기 비용은 넣지 않습니다.</li>
-              <li>2026년 남은 기간의 저축과 12월 TAI·PI는 판정에 넣지 않습니다(보수적) — 이미 모은 돈에 포함해 입력하세요.</li>
+              <li>2026년 저축과 2026년 12월 TAI는 판정에 넣지 않습니다(보수적) — 이미 모은 돈에 포함해 입력하세요.</li>
               <li>2027년 이후 세법·4대보험 요율·대출 규제 변화, 개인 인사평가에 따른 성과급 차이는 반영하지 않습니다.</li>
             </ul>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">

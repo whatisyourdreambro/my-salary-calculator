@@ -8,7 +8,8 @@ import NumberInput from "@/components/NumberInput";
 // 현대모비스 임단협 시나리오 (현대차그룹 연동형 — 정률 + 정액 + 주식 패키지)
 // 출처: 2026 타결 — 더팩트 2026-08-26 (잠정합의안: 기본급 10만원 인상·성과급 400%+1,320만원·주식 8주·복지포인트 50만원)·
 //   더팩트 2026-09-04 (올해 임단협 마무리), DART 2026-10-30 주요사항보고서(자기주식처분결정, rcpNo 20261030000571:
-//   2026년 단체교섭에 따른 회사주식 지급 96,136주, 처분 예정일 2026-11-30, 처분 상대방 회사 직원).
+//   2026년 단체교섭에 따른 회사주식 지급 96,136주, 처분 예정일 2026-11-30, 처분 상대방 회사 직원),
+//   DART 2026-11-30 자기주식처분결과보고서(rcpNo 20261130001733: 11/30 직원에게 94,224주 처분 완료, 처분일 종가 357,000원).
 //   2025 타결 — 전자신문·서울경제·아주경제 2025-10-17.
 // 2026-11-17 운영자 승인(N2-calc-19): 2026 타결을 기본값으로, 버튼 수는 그대로 — 두 번째 칩이던 2024 임협 합의
 //   (머니S 단독 2024-07-09: 성과금·격려금 총 500% + 1,520만 + 주식 36주)는 2026 타결 칩으로 바꿨다.
@@ -18,6 +19,8 @@ import NumberInput from "@/components/NumberInput";
 //   같은 세 숫자(세전 합계·공제·실효율)를 그대로 두고 '세전 '과 '세율' 네 글자만 줄였다
 //   (세전 합계는 바로 위 '총 성과급 (세전)' 상자에 있다). 사이트 글꼴 폭으로 어떤 입력에서도 2025 기본값의 옛 줄보다
 //   16px 이상 짧다(기본급 0~3,000만·주가 0~100만·세액공제·4대보험 전부, 직접 입력 포함). 되돌리면 광고가 다시 내려간다.
+// 2026-12-25: 기본 주가를 지급일(11/30) 종가 357,000원으로 바꾸면 실효세율이 34% → 34.1% 로 길어져 322~332px 에서 한 줄 늘어난다.
+//   그래서 괄호 안 '실효 ' 두 글자도 뺐다(공제 금액 바로 뒤라 공제 비율로 읽힌다). 새 줄은 종전 줄보다 13px 짧다.
 const SCENARIOS = [
   {
     id: "2026-settled",
@@ -42,7 +45,7 @@ const SCENARIOS = [
 ] as const;
 
 const DEFAULT_SALARY_MANWON = 500;
-const DEFAULT_MOBIS_STOCK = 280_000; // 현대모비스 보통주 — 지급 시점 주가로 직접 수정 권장
+const DEFAULT_MOBIS_STOCK = 357_000; // 현대모비스 보통주 — 2026년분 지급일(2026-11-30) 종가, DART 처분결과보고서
 
 export default function HyundaiMobisBonusClient() {
   const [scenarioId, setScenarioId] = useState<(typeof SCENARIOS)[number]["id"]>("2026-settled");
@@ -100,6 +103,7 @@ export default function HyundaiMobisBonusClient() {
                 setScenarioId(s.id);
                 setCustomMode(false);
               }}
+              aria-pressed={scenarioId === s.id && !customMode}
               className={`p-4 rounded-xl border-2 text-left transition ${
                 scenarioId === s.id && !customMode
                   ? "border-primary bg-primary/10"
@@ -114,6 +118,7 @@ export default function HyundaiMobisBonusClient() {
         <button
           type="button"
           onClick={() => setCustomMode(!customMode)}
+          aria-pressed={customMode}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode ? "border-primary bg-primary/10" : "border-canvas-deep hover:border-primary/40"
           }`}
@@ -219,7 +224,7 @@ export default function HyundaiMobisBonusClient() {
           ))}
         </div>
         <p className="mt-2 text-xs text-faint">
-          우리사주 평가액은 지급 시점 주가에 따라 달라집니다. 현재가를 확인해 직접 입력하세요.
+          기본값은 2026년분 지급일(11/30) 종가입니다. 2025년분은 그때 주가를 입력하세요.
         </p>
       </section>
 
@@ -227,6 +232,7 @@ export default function HyundaiMobisBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -291,7 +297,7 @@ export default function HyundaiMobisBonusClient() {
           </p>
           <p className="text-xs text-faint mt-1">
             {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효 <strong>{calc.tax.effectiveRate}%</strong>)
+            (<strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
 

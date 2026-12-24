@@ -22,11 +22,11 @@ describe("S-OIL 보도 요약 (SBS Biz 2026-11-02)", () => {
     expect(item.points[0]).toContain("영업이익은 1조 4,067억원(잠정)");
     expect(item.points[0]).toContain("513.7% 늘었습니다");
     expect(item.points[0]).toContain("11조 9,687억원(42.2% 증가)");
-    expect(item.title).toContain("2026년 11월 2일 언론 보도 기준");
+    expect(item.title).toContain("2026년 12월 2일까지 언론 보도 기준");
   });
 
   it("2026년 실적분 지급률은 날짜를 박아 '보도 없음'으로만 쓰고, 시나리오가 전망치가 아님을 밝힌다", () => {
-    expect(text(route)).toContain("2026년 11월 15일 기준 지급률 보도는 없습니다");
+    expect(text(route)).toContain("2026년 12월 25일까지 지급률 보도는 확인되지 않았습니다");
     expect(text(route)).toContain("2026년 실적분 전망치가 아닙니다");
     // 2026-11-15 리뷰: 2025 실적분 지급률이 보도 미확인이라 세 값을 '최근 3개 연도'라 하지 않고 실적 연도를 적는다
     expect(text(route)).toContain("2024·2023·2022년 실적분 지급률 보도값");
@@ -52,7 +52,7 @@ describe("삼성바이오로직스 보도 요약 (아시아경제·재경일보 
     }
     // 2026-11-18 facts2-01: 12월 4일까지 이어 가는 쪽은 재경일보 '일부 부서'(서울경제TV 11/13 '추가 참여 부서')다. QC·QA·물류·간접지원
     // 같은 지원 부서는 11월 27일까지인 첫 그룹이라 '지원 부서'라고 쓰지 않는다.
-    expect(item.points[1]).toContain("노조는 11월 6일부터 부분파업 중입니다(11월 27일까지, 일부 부서는 12월 4일까지 예정).");
+    expect(item.points[1]).toContain("노조는 11월 6일부터 부분파업에 들어갔고, 파업 기간은 11월 27일까지(일부 부서는 12월 4일까지)로 보도됐습니다.");
     expect(text(route)).not.toContain("지원 부서");
     // 노조의 수용 거부와 영업이익 15% 요구는 두 매체 가운데 재경일보만 보도했다 — 그 매체로 표시한다.
     expect(item.points[0]).toContain("재경일보에 따르면 노조는 받아들이지 않겠다는 입장입니다.");
@@ -99,7 +99,7 @@ describe("새 항목 공통", () => {
   it.each(added)("%s: 공개 출처 표현, 회사 공식 발표가 아님을 밝히고, 링크는 실제 회사 연봉 페이지", (route) => {
     const item = CALC_NEWS_NOTES[route];
     expect(text(route)).not.toMatch(INTERNAL);
-    expect(item.source).toMatch(/^출처: .+ 2026년 11월 \d{1,2}일 보도\. 회사 공식 발표 자료가 아닙니다\.$/);
+    expect(item.source).toMatch(/^출처: .+ 2026년 1[12]월 \d{1,2}일 보도\. 회사 공식 발표 자료가 아닙니다\.$/);
     expect(item.points.join(" ")).toContain("보도에 따르면");
     const id = /^\/salary-db\/([a-z0-9-]+)$/.exec(item.href)?.[1];
     expect(id, item.href).toBeTruthy();

@@ -42,15 +42,15 @@ const text = (html: string) => norm(html.replace(/<[^>]+>/g, " ").replace(/&amp;
 describe("계산기 기본값 = 2026 임단협 타결 (버튼 수 그대로)", () => {
   beforeEach(() => { observed.gross = []; });
 
-  it("첫 화면: 2026 타결 칩이 기본 선택이고 세전 합계는 3,594만원(기본급 500만·주가 28만)", () => {
+  it("첫 화면: 2026 타결 칩이 기본 선택이고 세전 합계는 3,656만원(기본급 500만·주가 35.7만 = 11/30 지급일 종가)", () => {
     const html = renderToStaticMarkup(createElement(MobisClient));
-    // 500만 × 400% + 1,320만 + 8주 × 28만 + 복지포인트 50만
-    expect(observed.gross).toEqual([20_000_000 + 13_200_000 + 8 * 280_000 + 500_000]);
-    expect(observed.gross[0]).toBe(35_940_000);
+    // 500만 × 400% + 1,320만 + 8주 × 35.7만 + 복지포인트 50만
+    expect(observed.gross).toEqual([20_000_000 + 13_200_000 + 8 * 357_000 + 500_000]);
+    expect(observed.gross[0]).toBe(36_556_000);
     const t = text(html);
-    expect(t).toContain("3,594만원");
+    expect(t).toContain("3,656만원");
     expect(t).toContain("= 월 기본급 500만 × 400%");
-    expect(t).toContain("8주 × 28만원");
+    expect(t).toContain("8주 × 35.7만원");
     expect(t).toContain("포인트·상품권");
     expect(t).toContain("포인트·상품권 50만원 복지포인트");
     // 시나리오 칩 2개(2026 → 2025) + 직접 입력 버튼 1개 — 칩이 늘면 광고 위 높이가 늘어난다
@@ -61,9 +61,9 @@ describe("계산기 기본값 = 2026 임단협 타결 (버튼 수 그대로)", (
     // 세후 아래 줄 — 같은 세 숫자, '세전 '·'세율' 없이 (2026-11-18 통합 검토 RV-01: 직접 입력한 기본급에서 이 줄이 한 줄 더
     // 접혀 CalcResultAd 가 내려가던 폭을 없앰. 세전 합계는 바로 위 '총 성과급 (세전)' 상자)
     const tight = norm(html.replace(/<[^>]+>/g, ""));
-    expect(tight).toContain("2,373만원3,594만원 − 공제 1,221만원 (실효 34%)");
-    expect(tight).not.toContain("세전 3,594만원 − 공제");
-    expect(tight).not.toContain("실효세율");
+    expect(tight).toContain("2,409만원3,656만원 − 공제 1,246만원 (34.1%)");
+    expect(tight).not.toContain("세전 3,656만원 − 공제");
+    expect(tight).not.toContain("실효");
   });
 
   it("2026 칩 설명·직접 입력 초기값은 보도·공시 값(400% · 1,320만 · 8주 · 복지포인트 50만)", () => {
@@ -106,7 +106,7 @@ describe("페이지 문구 — 협상 중·미확정 표현 제거, 출처는 �
       `"현대모비스 임단협 성과급·격려금 계산기. 본인 기본급(월)만 입력하면 2026 타결안 성과금 400% + 격려금 1,320만원 + 주식 8주 + 포인트 50만원 합산 세전·세후 실수령액이 즉시. 2026 타결 + 2025 타결 시나리오 비교, 주식 11/30 지급(DART 공시) 반영."`
     );
     expect(page).toContain(
-      "본 계산기는 2026년 임단협 타결 보도(더팩트 2026-08-26·2026-09-04)와 DART 자기주식 처분 공시(2026-10-30), 2025년 10월 임단협 타결 보도(전자신문·서울경제·아주경제·뉴스웍스) 기반 추정 모델입니다."
+      "본 계산기는 2026년 임단협 타결 보도(더팩트 2026-08-26·2026-09-04)와 DART 자기주식 처분 공시(2026-10-30·11-30), 2025년 10월 임단협 타결 보도(전자신문·서울경제·아주경제·뉴스웍스) 기반 추정 모델입니다."
     );
     expect(page).not.toContain("2024 합의 시나리오 비교");
   });
@@ -138,7 +138,7 @@ const ABOVE_AD_CLIENT = [
   `voucherLabel: "재래시장상품권",`,
   // 결과 카드 세후 아래 줄(CalcResultAd 바로 위): 2025 기본값의 옛 줄 '세전 … − 공제 … (실효세율 …%)'보다 어떤 입력에서도
   // 16px 이상 짧다(사이트 글꼴 폭, 기본급 0~3,000만·주가 0~100만·세액공제·4대보험·직접 입력). 통합 검토 RV-01(2026-11-18).
-  `{fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "} (실효 <strong>{calc.tax.effectiveRate}%</strong>)`,
+  `{fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "} (<strong>{calc.tax.effectiveRate}%</strong>)`,
 ];
 
 describe("광고 위 문구는 폭을 맞춘 값 그대로다", () => {

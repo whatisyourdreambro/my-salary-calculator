@@ -42,7 +42,7 @@ export default function DoosanEnerbilityBonusClient() {
     useState<(typeof SCENARIOS)[number]["id"]>("2025-actual");
   const [annualSalaryManwon, setAnnualSalaryManwon] = useState(DEFAULT_ANNUAL_MANWON);
   const [monthlyBasicManwon, setMonthlyBasicManwon] = useState(DEFAULT_BASIC_MANWON);
-  const [evalRate, setEvalRate] = useState(100); // 개인·조직 평가 차등 70~130%
+  const [evalRate, setEvalRate] = useState(100); // 개인·조직 평가 차등 — 70~130% 는 보도값이 아니라 계산기 가정
 
   const [customMode, setCustomMode] = useState(false);
   const [basicPctOverride, setBasicPctOverride] = useState(300);
@@ -99,6 +99,7 @@ export default function DoosanEnerbilityBonusClient() {
                 setScenarioId(s.id);
                 setCustomMode(false);
               }}
+              aria-pressed={scenarioId === s.id && !customMode}
               className={`p-4 rounded-xl border-2 text-left transition ${
                 scenarioId === s.id && !customMode
                   ? "border-primary bg-primary/10"
@@ -113,6 +114,7 @@ export default function DoosanEnerbilityBonusClient() {
         <button
           type="button"
           onClick={() => setCustomMode(!customMode)}
+          aria-pressed={customMode}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode ? "border-primary bg-primary/10" : "border-canvas-deep hover:border-primary/40"
           }`}
@@ -123,6 +125,8 @@ export default function DoosanEnerbilityBonusClient() {
           <div className="mt-3 space-y-3 p-4 rounded-xl bg-canvas/30">
             <Row label="성과급 % (월 기본급 대비)">
               <NumberInput
+                allowNegative={false}
+                aria-label="성과급 % (월 기본급 대비)"
                 type="number"
                 value={basicPctOverride}
                 onChange={(e) => setBasicPctOverride(Number(e.target.value) || 0)}
@@ -133,8 +137,8 @@ export default function DoosanEnerbilityBonusClient() {
               <span className="text-sm">%</span>
             </Row>
             <p className="text-xs text-faint">
-              현행 제도 범위는 100~530% (서울경제 2026-05-21). 노조가 상한 폐지를
-              요구 중이라 530% 초과 값도 입력 가능하게 열어 뒀습니다.
+              보도된 제도 범위는 100~530% (서울경제 2026-05-21)입니다. 상한 폐지
+              요구가 있어 530%를 넘는 값도 넣을 수 있습니다.
             </p>
           </div>
         )}
@@ -146,6 +150,7 @@ export default function DoosanEnerbilityBonusClient() {
           <label className="block">
             <span className="text-sm font-bold">연 기본 연봉 (만원)</span>
             <NumberInput
+              allowNegative={false}
               type="number"
               value={annualSalaryManwon}
               onChange={(e) => setAnnualSalaryManwon(Number(e.target.value) || 0)}
@@ -160,6 +165,7 @@ export default function DoosanEnerbilityBonusClient() {
           <label className="block">
             <span className="text-sm font-bold">월 기본급 (만원)</span>
             <NumberInput
+              allowNegative={false}
               type="number"
               value={monthlyBasicManwon}
               onChange={(e) => setMonthlyBasicManwon(Number(e.target.value) || 0)}
@@ -193,7 +199,7 @@ export default function DoosanEnerbilityBonusClient() {
         <h2 className="text-xl font-black mb-1">3단계 · 개인 평가 차등</h2>
         <p className="text-xs text-faint mb-4">
           회사 실적 + 개인·조직 평가에 따라 차등 지급되는 구조 (조선일보
-          2026-05-12). 본인 예상 평가를 반영해 보세요.
+          2026-05-12). 배율 범위는 계산기 가정입니다.
         </p>
         <label htmlFor="ms-doosan-enerbility-bonus-field-0" className="block text-sm font-bold mb-2">
           평가 차등 배율: <span className="text-primary">{evalRate}%</span>
@@ -218,6 +224,7 @@ export default function DoosanEnerbilityBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -278,7 +285,7 @@ export default function DoosanEnerbilityBonusClient() {
           <ResultCard
             label="기본급 환산율"
             value={`${calc.basicPctEquiv.toFixed(0)}%`}
-            sub="현행 제도 범위 100~530%"
+            sub="보도된 범위 100~530%"
           />
         </div>
 
@@ -299,7 +306,7 @@ export default function DoosanEnerbilityBonusClient() {
           </p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
 

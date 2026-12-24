@@ -111,7 +111,7 @@ export default function YearEndBonusTaxPage() {
             </h2>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
               한 회계연도 안에서 보너스를 일시 지급받든 분할 지급받든 <strong>최종 세액은 동일</strong>합니다.
-              연말정산에서 1년치 소득을 합산하여 누진세율로 재계산하기 때문입니다. 다만 다음 두
+              연말정산에서 1년치 소득을 합산하여 누진세율로 재계산하기 때문입니다. 다만 다음 세
               경우에는 분할 지급이 유리할 수 있습니다.
             </p>
             <ul className="space-y-2 text-muted-blue dark:text-canvas-300">
@@ -120,7 +120,7 @@ export default function YearEndBonusTaxPage() {
                 대폭 줄어들 때 다음해 귀속 소득이면 낮은 세율 구간 적용 가능
               </li>
               <li>
-                <strong>한계세율 구간 진입 회피</strong> — 보너스로 인해 35% 구간(8,800만원 초과)에
+                <strong>한계세율 구간 진입 회피</strong> — 보너스로 과표 35% 구간(8,800만원 초과)에
                 진입할 때, 일부가 다음해 귀속이면 24% 구간 유지 가능
               </li>
               <li>
@@ -137,7 +137,7 @@ export default function YearEndBonusTaxPage() {
             </h2>
             <ol className="space-y-2 text-muted-blue dark:text-canvas-300">
               <li>
-                <strong className="text-navy dark:text-canvas-50">12월 IRP 일시납</strong> — 보너스 일부를 IRP에 즉시 납입하면 세액공제 + 환급 극대화
+                <strong className="text-navy dark:text-canvas-50">12월 IRP 일시납</strong> — 보너스 일부를 12월 31일까지 납입하면 그해 세액공제 대상
               </li>
               <li>
                 <strong className="text-navy dark:text-canvas-50">연금계좌 세액공제 확인</strong> — IRP·연금저축은 요건을 충족한 납입액에 세액공제를 적용하며 과세표준 구간을 직접 낮추지 않습니다.
@@ -146,7 +146,7 @@ export default function YearEndBonusTaxPage() {
                 <strong className="text-navy dark:text-canvas-50">기부금 12월 결제</strong> — 보너스 받은 후 즉시 기부하면 해당 연도 공제 가능
               </li>
               <li>
-                <strong className="text-navy dark:text-canvas-50">의료비·신용카드 사용</strong> — 보너스 받은 12월에 큰 지출 몰아서 공제 한도 채우기
+                <strong className="text-navy dark:text-canvas-50">의료비·신용카드 사용</strong> — 각각 총급여의 3%·25%를 넘은 금액부터 공제
               </li>
               <li>
                 <strong className="text-navy dark:text-canvas-50">우리사주 조합 출연</strong> — 연 400만원 공제 한도액, 보너스 일부를 자사주로 적립
@@ -164,7 +164,7 @@ export default function YearEndBonusTaxPage() {
                 <details key={idx} className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5 group">
                   <summary className="cursor-pointer font-bold text-navy dark:text-canvas-50 flex items-center justify-between">
                     {item.question}
-                    <span className="text-electric group-open:rotate-180 transition-transform">▾</span>
+                    <span aria-hidden="true" className="text-electric group-open:rotate-180 transition-transform">▾</span>
                   </summary>
                   <p className="mt-3 text-muted-blue dark:text-canvas-300 leading-relaxed text-sm">
                     {item.answer}
@@ -178,8 +178,8 @@ export default function YearEndBonusTaxPage() {
             <Info size={18} className="text-electric flex-shrink-0 mt-1" />
             <p className="text-xs text-muted-blue dark:text-canvas-300 leading-relaxed">
               본 계산은 단일 연도 합산과세 기준이며, 연도 간 분할 지급의 절세 효과는 다음해
-              예상 소득에 따라 달라집니다. 회사와 분할 지급 협의는 근로계약 변경 사항이므로
-              인사 부서를 통해 공식 진행해야 합니다.
+              예상 소득에 따라 달라집니다. 지급 시기를 나누려면 회사 인사 부서와
+              협의해야 합니다.
             </p>
           </div>
 

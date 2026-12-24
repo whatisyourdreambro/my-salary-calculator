@@ -184,7 +184,7 @@ describe("N2-calc-11 LG에너지솔루션·LG화학·카카오 접힌 FAQ (calc-
   });
   it("카카오 FAQ: 출처에 '연봉체계 자료' 없음, PI 10~40% 는 계산기 가정값", () => {
     const faq = faqBlock("src/app/calc/kakao-bonus/page.tsx");
-    expect(faq).toContain("2026-05 임금협상 보도(뉴스웨이) 기반 추정이며, 정기 PI 10~40%는 계산기 가정값입니다.");
+    expect(faq).toContain("2026-08-07 임금협약 타결 보도(아이뉴스24·이코노미스트) 기반 추정이며, 정기 PI 10~40%는 계산기 가정값입니다.");
     expect(faq).not.toContain("연봉체계 자료");
   });
 });

@@ -19,4 +19,6 @@ export const PI_SCENARIOS = [
 export const DEFAULT_SALARY_MANWON = 9000;
 export const DEFAULT_KAKAO_STOCK = 50_000;
 export const DEFAULT_RSU_SHARES = 135; // 평균 1인당 670만원 / 5만 = 135주
-export const ENCOURAGEMENT_BONUS = 1_000_000; // 2026 격려금 100만원
+// 2026 임금협약(8/7 타결) 특별격려금 300만원 — https://www.inews24.com/view/1993056 ,
+// https://economist.co.kr/article/view/ecn202608070027 (5월 회사 제시안은 100만원이었다)
+export const ENCOURAGEMENT_BONUS = 3_000_000;
