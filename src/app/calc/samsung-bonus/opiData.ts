@@ -2,8 +2,11 @@
 // page.tsx(FAQ·실지급률 표·분배 모델 설명)와 Client.tsx(OPI1 슬라이더 기본값·안내문),
 // MultiYearBonusSimulator(기본값)가 이 파일만 읽는다. 순수 데이터 — React·Next 의존 없음.
 //
-// 갱신 절차(매년 1월 말 OPI 발표 D0): OPI_ACTUAL 에 새 연도 블록 추가 → OPI_LATEST 가
-// 자동 파생 → src/data/opiAnnouncement.ts(홈 배너 게이트) 4필드 동시 기입 → vitest.
+// 갱신 절차 — 세 날로 나뉜다. 지난해 보도 흐름: 예상 2025-12-30 → 확정 2026-01-16 → 지급 2026-01-30.
+//   ① 예상 지급률 보도(12월 말~1월 초): 이 파일은 고치지 않는다(확정값만 넣는 곳).
+//   ② 확정 지급률 보도(1월 중순): src/data/opiAnnouncement.ts 4필드 + src/data/bonusAnnouncements.ts "samsung-bonus" 항목.
+//   ③ 지급일(1월 말): 여기 OPI_ACTUAL 끝에 새 연도 블록 추가(높은 지급률부터) → OPI_LATEST 자동 파생 → data.test.ts·
+//      model.test.ts 기대값. 지급일 전에 넣으면 본문이 "…에 지급됐습니다"라는 틀린 문장이 된다.
 // 추정치 기입 금지 — 복수 언론 보도로 확인된 값만
 // (2026-10-23 공개 출처 규칙 — 운영자 2026-10-08: 언론 보도·회사 발표·DART 만, '노조 공지'·'사내 공지' 표현 금지).
 // 화면 출처 표기(sourceNote)는 '복수 언론 보도'다(page.tsx 광고 위 OPI 실지급률 문단·접힌 FAQ). 2026-11-02 재검색에서 언론 기사로
@@ -48,7 +51,8 @@ export const OPI_ACTUAL_2025: OpiActualYear = {
   sourceNote: "복수 언론 보도",
   rates: [
     { id: "mx", division: "MX (스마트폰)", rate: 50, top: true },
-    { id: "ds-common", division: "DS부문 공통", rate: 47, top: true },
+    // DS부문 전체의 지급률이다 — 계산기의 "공통" 조직만의 값으로 읽히지 않게 이름에 "공통"을 붙이지 않는다
+    { id: "ds-common", division: "DS부문", rate: 47, top: true },
     { id: "mfg-lab", division: "생산기술연구소", rate: 36, top: false },
     {
       id: "biz-support",
@@ -88,7 +92,7 @@ export const OPI_LATEST_BOTTOM: OpiActualRate = OPI_LATEST.rates.reduce((worst, 
  */
 export const OPI1_DEFAULT_RATE = Math.min(OPI1_MAX_RATE, OPI_LATEST_TOP.rate);
 
-/** 본문 요약용 "MX 50%·DS부문 공통 47%·…" 문자열 (상위 n개) */
+/** 본문 요약용 "MX 50%·DS부문 47%·…" 문자열 (앞에서 n개) */
 export function opiRateSummary(limit = OPI_LATEST.rates.length, year = OPI_LATEST) {
   return year.rates
     .slice(0, limit)

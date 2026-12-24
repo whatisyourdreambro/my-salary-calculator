@@ -4690,7 +4690,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 7019
+  "contentChars": 7024
  },
  {
   "slug": "sk-hynix-ps-history-2026-prospect",

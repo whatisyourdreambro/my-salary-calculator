@@ -3,7 +3,7 @@
 // 다년도 RSU 매도 시뮬레이터 — Client.tsx 에서 next/dynamic(ssr:false) 으로 지연 로드.
 // 3,900줄 Client 본체에서 분리해 메인 계산기 First Load 를 경량화한다.
 
-import { useState, useMemo } from "react";
+import { useId, useState, useMemo } from "react";
 import { Coins, Plus, Trash2, TrendingUp } from "lucide-react";
 import {
   fmtManwon,
@@ -177,12 +177,12 @@ export default function MultiYearRSUSimulator({
               disabled={d.total <= 0}
               title={
                 d.total <= 0
-                  ? "상단 시뮬 OPI2가 0원(임계값 미달 등)이라 채울 값이 없습니다"
+                  ? "위 계산의 OPI2가 0원(임계값 미달 등)이라 채울 값이 없습니다"
                   : `${d.label} 1인당 ${Math.round(d.total).toLocaleString("ko-KR")}만원으로 전체 연도 채우기`
               }
               className="text-[10px] font-black px-2 py-1.5 rounded-lg border transition-colors inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"
               style={{
-                color: d.color,
+                color: "hsl(var(--link))",
                 borderColor: `${d.color}55`,
                 backgroundColor: `${d.color}0D`,
               }}
@@ -203,9 +203,8 @@ export default function MultiYearRSUSimulator({
       </div>
       <p className="text-[11px] text-faint-blue mb-5 leading-relaxed">
         성과급 중 주식(RSU) 비중 + 매년 풀리는 매도 제한 + 연도별 주가 입력. 누적
-        매도 가능 주식이 자동 합산되고, 하단 기준 매도가로 통합 매도 시 가치까지
-        즉시 산출됩니다. &apos;채우기&apos; 버튼은 OPI2(영업이익 분배분) 기준이며, OPI1
-        포함 총액으로 보려면 직접 입력으로 조정하세요.
+        매도 가능 주식과 가치 합산, 처음 값은 모두 예시입니다. &apos;채우기&apos; 버튼은
+        OPI2 세전 기준이며, 전액 주식으로 보려면 비중도 조정하세요.
       </p>
 
       {/* 좌: 행 / 우: 누적 그래프 */}
@@ -666,11 +665,11 @@ function CumulativeChart({
             }}
             aria-hidden
           />
-          기준 매도가 ({(sellPrice / 10000).toFixed(0)}만원)
+          기준 매도가 ({(sellPrice / 10000).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}만원)
         </span>
       </div>
       <p className="text-[10px] text-faint-blue mt-2 leading-relaxed">
-        호버하면 연도별 누적 매도 가능 가치 비교. 두 막대 격차가 클수록 주가
+        누르면 연도별 누적 매도 가능 가치 비교. 두 막대 격차가 클수록 주가
         변동이 매도 가치에 미치는 영향이 큽니다.
       </p>
 
@@ -766,7 +765,7 @@ function YearRowCard({
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <div role="group" aria-label={`${row.year}년 조건`} className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <CompactCommaInput
           label="1인당 성과급"
           unit="만원"
@@ -853,13 +852,15 @@ function CompactCommaInput({
   value: string;
   onChange: (v: string) => void;
 }) {
+  const inputId = useId();
   return (
     <div>
-      <label className="text-[10px] font-bold uppercase tracking-widest block mb-1 text-faint-blue">
+      <label htmlFor={inputId} className="text-[10px] font-bold uppercase tracking-widest block mb-1 text-faint-blue">
         {label} <span className="opacity-70 font-medium">({unit})</span>
       </label>
       <div className="relative">
         <NumberInput
+          id={inputId}
           type="text"
           inputMode="numeric"
           value={value}
@@ -867,8 +868,7 @@ function CompactCommaInput({
           className="w-full rounded-md px-2 py-1.5 pr-9 text-base font-black tabular-nums focus:outline-none transition-all bg-white dark:bg-canvas-900 text-navy dark:text-canvas-50"
           style={{ border: "1.5px solid hsl(var(--input))" }}
           onFocus={(e) => (e.currentTarget.style.borderColor = "#0145F2")}
-          onBlur={(e) => (e.currentTarget.style.borderColor = "#0145F233")}
-          aria-label={`${label} (${unit})`}
+          onBlur={(e) => (e.currentTarget.style.borderColor = "hsl(var(--input))")}
         />
         <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-faint-blue pointer-events-none">
           {unit}
@@ -891,13 +891,15 @@ function CompactPercentInput({
   max?: number;
   accent?: string;
 }) {
+  const inputId = useId();
   return (
     <div>
-      <label className="text-[10px] font-bold uppercase tracking-widest block mb-1 text-faint-blue">
+      <label htmlFor={inputId} className="text-[10px] font-bold uppercase tracking-widest block mb-1 text-faint-blue">
         {label} <span className="opacity-70 font-medium">(%)</span>
       </label>
       <div className="relative">
         <NumberInput
+          id={inputId}
           type="number"
           value={value}
           onChange={(e) => {
@@ -910,8 +912,7 @@ function CompactPercentInput({
           className="w-full rounded-md px-2 py-1.5 pr-7 text-base font-black tabular-nums focus:outline-none transition-all bg-white dark:bg-canvas-900 text-navy dark:text-canvas-50"
           style={{ border: "1.5px solid hsl(var(--input))" }}
           onFocus={(e) => (e.currentTarget.style.borderColor = accent)}
-          onBlur={(e) => (e.currentTarget.style.borderColor = `${accent}33`)}
-          aria-label={`${label} (%)`}
+          onBlur={(e) => (e.currentTarget.style.borderColor = "hsl(var(--input))")}
         />
         <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-faint-blue pointer-events-none">
           %
