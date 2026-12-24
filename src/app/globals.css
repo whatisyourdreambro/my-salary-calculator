@@ -416,10 +416,10 @@
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) { .ms-hero-mark { pointer-events: auto; } }
 @media print { .ms-hero-mark { display: none; } }
 /* Link cards below the content rise a little while they scroll into view. Pure CSS scroll timeline: no script, no
-   layout change, and never hidden (they start at 55% opacity). Use only on lists that hold links, never on a list or
+   layout change, and the text keeps its full contrast (no fading). Use only on lists that hold links, never on a list or
    wrapper that contains an ad, a form or a position:fixed child. Only a and li children move, so an element that a
    third-party script inserts into the list is never faded or shifted. */
-@keyframes ms-rise { from { opacity: 0.55; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes ms-rise { from { transform: translateY(14px); } to { transform: none; } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (update: fast) {
     .ms-rise-list > :is(a, li) { animation: ms-rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 85%; }
