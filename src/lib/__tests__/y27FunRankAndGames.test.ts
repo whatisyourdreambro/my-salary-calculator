@@ -62,9 +62,15 @@ describe("국세청 통계로 본 연봉 위치", () => {
     expect(text).toContain("공식 순위가 아니라 머니샐러리의 자체 참고표");
   });
 
+  it("보도에 정의가 없는 백분위 금액을 '1% 묶음의 평균'이라고 단정하지 않는다", () => {
+    const text = layoutHtml("/fun/rank").replace(/<[^>]+>/g, "");
+    expect(text).not.toContain("1% 묶음");
+    expect(text).toContain(`1억원 넘는 사람만 ${OFFICIAL_WAGE_STATS.over100m.sharePercent}%`);
+  });
+
   it("자료 파일의 출처를 바꾸면 화면의 출처 링크도 같이 바꾼다", () => {
     const data = read("src/data/officialWageStats.ts");
-    for (const url of ["https://www.sedaily.com/article/20009950", "https://news.nate.com/view/20251223n01601"]) {
+    for (const url of ["https://www.sedaily.com/article/20009950", "https://news.nate.com/view/20251223n01601", "https://v.daum.net/v/20260219162104854"]) {
       expect(data).toContain(url);
       expect(layoutHtml("/fun/rank")).toContain(`href="${url}"`);
     }
