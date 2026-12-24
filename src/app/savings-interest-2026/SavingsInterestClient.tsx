@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import NumberInput from "@/components/NumberInput";
 
 type Product = "savings" | "deposit"; // 정기적금 / 정기예금
@@ -11,6 +11,7 @@ function fmt(n: number): string {
 }
 
 export default function SavingsInterestClient() {
+  const fieldId = useId();
   const [product, setProduct] = useState<Product>("savings");
   const [interestType, setInterestType] = useState<InterestType>("simple");
   const [amount, setAmount] = useState(500_000); // 정기적금: 월 적립액 / 정기예금: 예치금
@@ -67,6 +68,7 @@ export default function SavingsInterestClient() {
         <div className="mb-4 grid grid-cols-2 gap-2 p-1 bg-canvas-100 dark:bg-canvas-800 rounded-2xl">
           <button
             type="button"
+            aria-pressed={product === "savings"}
             onClick={() => setProduct("savings")}
             className={`py-2 px-3 rounded-xl text-sm font-bold transition-all ${
               product === "savings"
@@ -78,6 +80,7 @@ export default function SavingsInterestClient() {
           </button>
           <button
             type="button"
+            aria-pressed={product === "deposit"}
             onClick={() => setProduct("deposit")}
             className={`py-2 px-3 rounded-xl text-sm font-bold transition-all ${
               product === "deposit"
@@ -93,6 +96,7 @@ export default function SavingsInterestClient() {
         <div className="mb-5 grid grid-cols-2 gap-2 p-1 bg-canvas-100 dark:bg-canvas-800 rounded-2xl">
           <button
             type="button"
+            aria-pressed={interestType === "simple"}
             onClick={() => setInterestType("simple")}
             className={`py-2 px-3 rounded-xl text-sm font-bold transition-all ${
               interestType === "simple"
@@ -104,6 +108,7 @@ export default function SavingsInterestClient() {
           </button>
           <button
             type="button"
+            aria-pressed={interestType === "compound"}
             onClick={() => setInterestType("compound")}
             className={`py-2 px-3 rounded-xl text-sm font-bold transition-all ${
               interestType === "compound"
@@ -117,10 +122,11 @@ export default function SavingsInterestClient() {
 
         {/* 금액 */}
         <div className="mb-4">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor={`${fieldId}-amount`} className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             {product === "savings" ? "월 적립액 (원)" : "예치금 (원)"}
           </label>
           <NumberInput
+            id={`${fieldId}-amount`}
             type="number"
             value={amount}
             onChange={(e) => setAmount(Math.max(0, Number(e.target.value) || 0))}
@@ -133,10 +139,11 @@ export default function SavingsInterestClient() {
 
         {/* 기간 */}
         <div className="mb-4">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor={`${fieldId}-months`} className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             가입 기간: {months}개월 ({(months / 12).toFixed(1)}년)
           </label>
           <input
+            id={`${fieldId}-months`}
             type="range"
             value={months}
             onChange={(e) => setMonths(Number(e.target.value))}
@@ -145,15 +152,17 @@ export default function SavingsInterestClient() {
             step={1}
             className="w-full"
             aria-label="가입 기간"
+            aria-valuetext={`${months}개월`}
           />
         </div>
 
         {/* 금리 */}
         <div className="mb-4">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor={`${fieldId}-rate`} className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             연 이자율: {annualRate.toFixed(2)}%
           </label>
           <input
+            id={`${fieldId}-rate`}
             type="range"
             value={annualRate}
             onChange={(e) => setAnnualRate(Number(e.target.value))}
@@ -162,6 +171,7 @@ export default function SavingsInterestClient() {
             step={0.1}
             className="w-full"
             aria-label="연 이자율"
+            aria-valuetext={`${annualRate.toFixed(2)}%`}
           />
         </div>
 

@@ -17,7 +17,6 @@ import {
   Home,
   Calculator,
   AlertTriangle,
-  Info,
   ArrowRight,
   ShieldCheck,
   TrendingUp,
@@ -103,12 +102,12 @@ const FAQ_ITEMS = [
   {
     question: "스트레스 DSR이 뭔가요?",
     answer:
-      "미래 금리 상승에 따른 상환 부담을 대출 한도 심사에 반영하는 제도입니다. 심사용 스트레스 금리는 실제 납부하는 약정금리에 그대로 더하는 금리가 아닙니다. 적용 지역·대출 종류·금리 구조·실행 시점에 따라 기준이 다르므로, 이 페이지의 상환 계산과 구분해 확인하세요.",
+      "미래 금리 상승에 따른 상환 부담을 대출 한도 심사에 반영하는 제도입니다. 심사용 스트레스 금리는 실제 납부하는 약정금리에 그대로 더하는 금리가 아닙니다. 금융위원회 발표 기준으로 변동금리 주택담보대출의 스트레스 금리는 수도권·규제지역 3.0%p, 그 밖의 지방 0.75%p(2027년 6월 30일까지 유지)이고, 혼합형·주기형은 더 낮게 반영됩니다. 대출 종류·금리 구조·실행 시점에 따라 기준이 다르므로, 이 페이지의 상환 계산과 구분해 확인하세요.",
   },
   {
     question: "전세대출도 DSR에 포함되나요?",
     answer:
-      "모든 전세대출이 일괄 포함되는 것은 아닙니다. 금융위원회 2025년 10월 대책 문답은 1주택자의 수도권·규제지역 전세대출에 이자상환분을 반영하며 정책 목적 대출, 기존 계약 연장 등의 예외를 구분합니다. 아래 공식 문답과 실행일의 은행 기준으로 본인 조건을 확인하세요.",
+      "모든 전세대출이 일괄 포함되는 것은 아닙니다. 금융위원회 2025년 10월 대책 문답은 1주택자의 수도권·규제지역 전세대출에 이자상환분을 반영하며 정책 목적 대출, 기존 계약 연장 등의 예외를 구분합니다. 본문에 연결한 금융위원회 문답과 실행일의 은행 기준으로 본인 조건을 확인하세요.",
   },
   {
     question: "신혼부부·생애최초 우대 한도는?",
@@ -265,13 +264,13 @@ export default function HomeLoanPage() {
       <section className="mt-12 mb-12">
         <h2 className="text-2xl font-black text-navy mb-5 flex items-center gap-2">
           <TrendingUp className="w-6 h-6 text-electric" aria-hidden />
-          기준금리 3.00%와 내 대출금리는 어떻게 다를까요?
+          기준금리 3.25%와 내 대출금리는 어떻게 다를까요?
         </h2>
         <div className="rounded-2xl bg-white border border-canvas-200 p-6">
           <p className="text-sm text-muted-blue leading-relaxed mb-4">
-            한국은행은 2026년 8월 27일 기준금리를 연 2.75%에서{" "}
-            <strong className="text-navy">3.00%로 조정</strong>했습니다.{" "}
-            <a href="https://www.bok.or.kr/portal/bbs/P0000559/view.do?depth=201150&menuNo=200690&nttId=11064191" target="_blank" rel="noopener noreferrer" className="text-electric underline">한국은행 8월 통화정책방향</a>
+            한국은행은 2026년 11월 26일 기준금리를 연{" "}
+            <strong className="text-navy">3.25%로 조정</strong>했습니다.{" "}
+            <a href="https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&nttId=11067084" target="_blank" rel="noopener noreferrer" className="text-electric underline">한국은행 통화정책방향</a>
             에서 발표를 확인할 수 있습니다. 이 기준금리는 개별 은행이 제시하는 주택담보대출 금리와 다릅니다.
           </p>
           <p className="text-sm text-muted-blue leading-relaxed mb-2">
@@ -343,7 +342,7 @@ export default function HomeLoanPage() {
             대출별 원리금을 환산하지 않으므로, 규제상 DSR과 승인 한도는 금융기관에 확인하세요.
           </p>
           <p className="text-xs text-faint-blue mt-3 leading-relaxed">
-            본문은 9월 9일 확인한 공식 자료를 기준으로 수정했습니다. 이후 제도·상품 조건이 바뀌면 신청일의 공식 안내를 확인하세요.
+            본문은 공식 자료를 기준으로 수정했습니다. 이후 제도·상품 조건이 바뀌면 신청일의 공식 안내를 확인하세요.
           </p>
         </div>
       </section>
@@ -664,5 +663,3 @@ export default function HomeLoanPage() {
   );
 }
 
-// 미사용 경고 회피
-void Info;
