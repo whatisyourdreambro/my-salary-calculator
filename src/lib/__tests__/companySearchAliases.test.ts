@@ -172,7 +172,8 @@ describe("화면 비노출", () => {
     );
     // 회사 DB 목록(클라이언트)은 검색 필터에서만 읽는다 — 카드·JSX 렌더 없음
     const client = code(path.join(root, "app/salary-db/SalaryDbClient.tsx"));
-    expect(client.match(/\bsearchAliases\b/g)).toHaveLength(2);
+    // 타입 1 · 첫 필터 1 · 결과가 없을 때 낱말로 나눠 찾는 필터 1 (2026-12-25)
+    expect(client.match(/\bsearchAliases\b/g)).toHaveLength(3);
     expect(client).toContain("searchAliases?: string[];");
     expect(client).toContain("(c.searchAliases?.some((a) => a.toLowerCase().includes(lowerQuery)) ?? false)");
   });

@@ -300,7 +300,7 @@ export default function HeaderSearch() {
                               className="flex-shrink-0 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-medium rounded-md bg-background text-muted-foreground border border-border"
 
                             >
-                              {isEn ? ({ 계산기: "Calculator", 가이드: "Guide", 용어: "Glossary", "Q&A": "Q&A", 회사: "Company", 시즌: "Seasonal", 도구: "Tool" } as const)[entry.category] : entry.category}
+                              {isEn ? ({ 계산기: "Calculator", 가이드: "Guide", 용어: "Glossary", "Q&A": "Q&A", 회사: "Company", 시즌: "Seasonal", 도구: "Tool", 연봉: "Pay" } as const)[entry.category] : entry.category}
                             </span>
                             <div className="flex-1 min-w-0">
                               <p

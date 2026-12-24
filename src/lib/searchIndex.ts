@@ -13,6 +13,9 @@ import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { bonusCalcCountKo, companyCountKo } from "@/config/site";
 // 회사별 성과급 계산기 레지스트리(순수 데이터 10KB, import 0) — 허브 카드와 동일 소스로 검색 등재 (전면 최적화, 운영자 지시 2026-09-02)
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
+import { nearestStaticMonthlyAmount } from "@/lib/monthlyStaticParams";
+import { normalizeSearch, parseSearchAmount, scoreLoose, scoreSearch, searchTokens, type SearchDoc } from "@/lib/searchMatch";
+import { SEARCH_INDUSTRIES, SEARCH_JOBS, SEARCH_REGIONS, type SearchTopic } from "@/lib/searchTopics";
 
 export type SearchCategory =
  | "계산기"
@@ -21,7 +24,8 @@ export type SearchCategory =
  | "Q&A"
  | "회사"
  | "시즌"
- | "도구";
+ | "도구"
+ | "연봉";
 
 export interface SearchEntry {
  title: string;
@@ -30,8 +34,10 @@ export interface SearchEntry {
  description?: string;
  /** 검색 매칭 우선순위 (1이 가장 높음) */
  priority?: number;
- /** 숨은 검색어 — 화면(드롭다운)에는 그리지 않고 매칭에만 쓴다. 회사 별칭·통칭(삼전·하닉·현차 등, 2026-11-15 SEASONA lib ideas[6]) */
+ /** 숨은 검색어("|" 로 구분) — 화면(드롭다운)에는 그리지 않고 매칭에만 쓴다. 회사 별칭·통칭(삼전·하닉·현차 등)과 영문 이름 */
  keywords?: string;
+ /** 이름에 '연봉·초봉·월급'을 붙여 찾는 쪽(회사·직업·지역·업계)의 이름 — "간호사 월급" 이 간호사 쪽으로 가게 한다 */
+ name?: string;
 }
 
 const seasonPages: SearchEntry[] = [
@@ -130,7 +136,7 @@ const toolPages: SearchEntry[] = [
  { title: "주택담보대출 계산", href: "/home-loan", category: "도구", description: "대출금·금리·기간별 월 상환액과 총 이자" },
  { title: "자동차 구매·할부", href: "/car-loan", category: "도구" },
  { title: "FIRE 은퇴 계산기", href: "/fire-calculator", category: "도구" },
- { title: "연말정산 환급금 계산", href: "/year-end-tax", category: "도구" },
+ { title: "연말정산 환급금 계산", href: "/year-end-tax", category: "도구", priority: 1 },
  { title: "MBTI 연봉 분석", href: "/mbti-salary", category: "도구" },
  { title: "해외 연봉 비교", href: "/global", category: "도구" },
  { title: "커리어 플래너", href: "/pro/career-planner", category: "도구" },
@@ -203,6 +209,7 @@ const bonusCalcEntries: SearchEntry[] = BONUS_CALCS.filter((c) => !explicitBonus
 // /calc 디렉터리에 카드를 더하면 MultiplexAd·레이아웃 쿠팡 위 높이가 늘어난다(광고 위 UI 규칙) — 등재는 운영자 결정.
 // 2026-09-27 공무원 월급 실수령액 계산기 (운영자 승인 동결 예외) · 성과급 내 집 마련 계산기 (2026-09-27 신설)
 const searchOnlyCalcPages: SearchEntry[] = [
+ { title: "연봉 실수령액 계산기", href: "/", category: "계산기", description: "연봉·월급을 넣으면 4대보험과 세금을 뺀 세후 월급", priority: 1, keywords: "연봉 계산기|월급 계산기|급여 계산기|실수령액 계산기|세후 계산기|4대보험 계산기|월급 실수령액" },
  { title: "공무원 월급 실수령액 계산기", href: "/calc/civil-servant-net-pay", category: "계산기", description: "공무원 실수령액 — 9급·교사·경찰·소방 호봉별 세후 월급, 기여금 9% 반영", priority: 1 },
  { title: "성과급 내 집 마련 계산기", href: "/calc/bonus-home-plan", category: "계산기", description: "삼성·SK 성과급 5년 누적 + 동탄·평택·이천 집값·DSR", priority: 1 },
 ];
@@ -251,62 +258,105 @@ const qnaEntries: SearchEntry[] = qnaData.map((q) => ({
 // 회사 별칭(aliases)·검색 전용 별칭(searchAliases)을 숨은 검색어로 싣는다 (2026-11-15 SEASONA, 감사 lib ideas[6]) —
 // '삼전'·'하닉'·'현차'처럼 이름에 없는 통칭으로 찾으면 종전엔 0건이었다. 두 목록은 CompanyRepository 가 이미 회사 객체에
 // 주입해 이 청크에 실려 있던 데이터라 새 import 는 없다. 드롭다운에는 제목·설명만 그린다(HeaderSearch.tsx).
-const companyKeywords = (c: { aliases?: string[]; searchAliases?: string[] }): string | undefined => {
- const words = [...new Set([...(c.aliases ?? []), ...(c.searchAliases ?? [])])];
- return words.length ? words.join(" ") : undefined;
-};
-const companyEntries: SearchEntry[] = companyRepository.getAll().map((c) => {
- const keywords = companyKeywords(c);
- return {
+const companyKeywords = (c: { name: { en: string }; aliases?: string[]; searchAliases?: string[] }): string =>
+ [...new Set([...(c.aliases ?? []), ...(c.searchAliases ?? []), c.name.en])].filter(Boolean).join("|");
+const companyEntries: SearchEntry[] = companyRepository.getAll().map((c) => ({
  title: c.name.ko,
  href: `/salary-db/${c.id}`,
  category: "회사" as const,
  description: c.industry,
- ...(keywords ? { keywords } : {}),
- };
-});
+ keywords: companyKeywords(c),
+ name: c.name.ko,
+}));
+
+// 회사 별칭을 그 회사의 성과급 계산기에도 붙인다 — "삼전 성과급"·"하닉 성과급"이 계산기로 간다
+const companyKeywordsById = new Map(companyRepository.getAll().map((c) => [c.id, `${c.name.ko}|${companyKeywords(c)}`]));
+const bonusKeywordsByHref = new Map(BONUS_CALCS.map((c) => [`/calc/${c.slug}`, companyKeywordsById.get(c.companyId)]));
+const withBonusKeywords = (entry: SearchEntry): SearchEntry => {
+ const keywords = bonusKeywordsByHref.get(entry.href);
+ return keywords ? { ...entry, keywords } : entry;
+};
+
+// 직업·지역·업계 — 이름표만 따로 둔 가벼운 목록(searchTopics.ts)
+const topicEntries = (topics: readonly SearchTopic[], path: string, title: (name: string) => string, description: string): SearchEntry[] =>
+ topics.map(([id, name, ...aliases]) => ({
+ title: title(name),
+ href: `${path}/${id}`,
+ category: "연봉" as const,
+ description,
+ ...(aliases.length ? { keywords: aliases.join("|") } : {}),
+ name,
+ }));
+const payTopicEntries: SearchEntry[] = [
+ { title: "직업별 연봉", href: "/job", category: "연봉", description: "직업별 신입·경력 연봉 비교" },
+ { title: "업종별 연봉", href: "/industry", category: "연봉", description: "업종별 평균 연봉과 회사 순위" },
+ { title: "지역별 연봉", href: "/region", category: "연봉", description: "시·도별 평균 연봉" },
+ ...topicEntries(SEARCH_JOBS, "/job", (name) => `${name} 연봉`, "신입·경력 연봉과 세후 월급"),
+ ...topicEntries(SEARCH_INDUSTRIES, "/industry", (name) => (/(기업|스타트업|기관)$/.test(name) ? `${name} 연봉` : `${name} 업계 연봉`), "회사별 연봉 순위와 초봉"),
+ ...topicEntries(SEARCH_REGIONS, "/region", (name) => `${name} 평균 연봉`, "지역 평균 연봉과 주요 회사"),
+];
 
 export const searchIndex: SearchEntry[] = [
  ...toolPages,
- ...seasonPages,
+ ...seasonPages.map(withBonusKeywords),
  ...searchOnlyCalcPages,
  ...calculatorEntries,
  ...guideEntries,
  ...glossaryEntries,
  ...qnaEntries,
  ...companyEntries,
- ...bonusCalcEntries,
+ ...bonusCalcEntries.map(withBonusKeywords),
+ ...payTopicEntries,
 ];
 
+/** 친 금액에 가장 가까운 금액 쪽 — 연봉은 500만~2억원, 월급은 160만~2,000만원에만 쪽이 있다 */
+function amountEntries(query: string): SearchEntry[] {
+ const amount = parseSearchAmount(query);
+ if (!amount) return [];
+ if (amount.kind === "monthly") {
+ if (amount.manwon < 155 || amount.manwon > 2_025) return [];
+ const monthly = nearestStaticMonthlyAmount(amount.manwon * 10_000);
+ return [{ title: `월급 ${(monthly / 10_000).toLocaleString("ko-KR")}만원 실수령액`, href: `/monthly/${monthly}`, category: "연봉", description: "세전 월급에서 4대보험·세금을 뺀 금액" }];
+ }
+ if (amount.manwon < 475 || amount.manwon > 20_250) return [];
+ const step = amount.manwon <= 10_000 ? 50 : 500;
+ const annual = Math.min(20_000, Math.max(500, Math.round(amount.manwon / step) * step));
+ const eok = Math.floor(annual / 10_000);
+ const rest = annual % 10_000;
+ const label = `${eok ? `${eok}억${rest ? " " : ""}` : ""}${rest ? `${rest.toLocaleString("ko-KR")}만` : ""}원`;
+ return [{ title: `연봉 ${label} 실수령액`, href: `/salary/${annual * 10_000}`, category: "연봉", description: "세후 월급과 4대보험·소득세 내역" }];
+}
+
+let prepared: { entry: SearchEntry; doc: SearchDoc }[] | null = null;
+const preparedIndex = () =>
+ (prepared ??= searchIndex.map((entry) => ({
+ entry,
+ doc: {
+ title: normalizeSearch(entry.title),
+ description: normalizeSearch(entry.description ?? ""),
+ words: (entry.keywords ?? "").split("|").map(normalizeSearch).filter(Boolean),
+ ...(entry.name ? { name: normalizeSearch(entry.name) } : {}),
+ },
+ })));
+
 /**
- * 쿼리로 검색. 제목 prefix > 제목 includes > description·숨은 검색어(keywords) includes 순위.
- * 최대 limit 개 반환.
+ * 쿼리로 검색 — 금액이면 그 금액 쪽, 아니면 제목 앞부분 > 이름+연봉·초봉 > 제목 안 > 낱말마다 맞음 > 설명·숨은 검색어 순위.
+ * 띄어쓰기는 가리지 않는다. 다 맞는 것이 세 건이 안 되면 뜻이 있는 낱말 하나라도 맞는 항목으로 채운다. 최대 limit 개 반환.
  */
 export function searchEntries(query: string, limit = 8): SearchEntry[] {
- const q = query.trim().toLowerCase();
- if (!q) return [];
-
- const matched = searchIndex
- .map((entry) => {
- const title = entry.title.toLowerCase();
- const desc = entry.description?.toLowerCase() ?? "";
- const keywords = entry.keywords?.toLowerCase() ?? "";
- let score = 0;
- if (title.startsWith(q)) score = 100;
- else if (title.includes(q)) score = 60;
- else if (desc.includes(q) || keywords.includes(q)) score = 20;
- return { entry, score };
- })
+ const whole = normalizeSearch(query);
+ if (!whole) return [];
+ const tokens = searchTokens(query);
+ const rank = (score: (doc: SearchDoc) => number): SearchEntry[] =>
+ preparedIndex()
+ .map(({ entry, doc }) => ({ entry, score: score(doc) }))
  .filter((m) => m.score > 0)
- .sort((a, b) => {
- // 점수 내림차순 + priority 내림차순 + 제목 길이 (짧은 게 우선)
- if (b.score !== a.score) return b.score - a.score;
- const pa = a.entry.priority ?? 99;
- const pb = b.entry.priority ?? 99;
- if (pa !== pb) return pa - pb;
- return a.entry.title.length - b.entry.title.length;
- })
- .slice(0, limit);
+ // 점수가 같으면 priority(1 이 가장 먼저), 그다음 짧은 제목
+ .sort((a, b) => b.score - a.score || (a.entry.priority ?? 99) - (b.entry.priority ?? 99) || a.entry.title.length - b.entry.title.length)
+ .map((m) => m.entry);
 
- return matched.map((m) => m.entry);
+ const found = [...amountEntries(query), ...rank((doc) => scoreSearch(doc, whole, tokens))];
+ if (found.length < 3) found.push(...rank((doc) => scoreLoose(doc, tokens)));
+ const seen = new Set<string>();
+ return found.filter((entry) => !seen.has(entry.href) && seen.add(entry.href)).slice(0, limit);
 }

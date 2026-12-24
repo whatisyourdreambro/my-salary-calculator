@@ -10,6 +10,7 @@ import { Search, Building2, TrendingUp, Users, ArrowRight, Database, Briefcase, 
 import { HomeTopAd, InArticleAd, CalcResultAd, Display2Ad } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import RelatedCalculators from "@/components/RelatedCalculators";
+import { matchesSearch } from "@/lib/searchMatch";
 
 /** 목록 카드·검색에 필요한 필드만 담은 경량 인덱스 항목 (서버에서 생성). */
 export interface CompanyIndexItem {
@@ -91,6 +92,7 @@ export default function SalaryDbClient({
 
  // CompanyRepository.search 기준(한글명/영문명/업종/별칭·검색 전용 별칭 부분 일치)에
  // 한국어 업종 이름("은행"·"반도체")과 띄어쓰기를 무시한 회사명("sk 하이닉스")을 더한다.
+ // 한 곳도 없으면 낱말로 나눠 다시 찾는다 — 이름 뒤에 붙은 '연봉·초봉·성과급'은 따지지 않는다("삼성전자 연봉", searchMatch.ts).
  // + tier 필터 + 신입 연봉 정렬. 데이터는 이미 경량 인덱스로 내려와 있어 추가 페이로드 0.
  const filteredCompanies = useMemo(() => {
  const lowerQuery = searchTerm.toLowerCase().trim();
@@ -106,6 +108,11 @@ export default function SalaryDbClient({
  (c.aliases?.some((a) => a.toLowerCase().includes(lowerQuery)) ?? false) ||
  (c.searchAliases?.some((a) => a.toLowerCase().includes(lowerQuery)) ?? false)
  );
+ if (list.length === 0) {
+ list = companies.filter((c) =>
+ matchesSearch(searchTerm, [c.nameKo, c.nameEn, c.industry, industryKo[c.industry], ...(c.aliases ?? []), ...(c.searchAliases ?? [])], true)
+ );
+ }
  if (tierFilter !== "all") list = list.filter((c) => c.tier === tierFilter);
  // 정렬 기준: 신입 영끌(entryTotal) — 상세·랭킹 페이지의 기준과 통일.
  // 글로벌 본사 기업(isGlobal)은 국내 기업 뒤로 — 디렉터리 정렬이 사실상 랭킹으로

@@ -6,6 +6,7 @@
 // → 96KB glossaryData·framer-motion이 이 페이지의 클라이언트 번들에서 제거됨.
 import { useState, useMemo, type ReactNode } from "react";
 import Link from "@/components/AppLink";
+import { matchesSearch } from "@/lib/searchMatch";
 import { Search, Sparkles, RotateCw, ArrowRight } from "lucide-react";
 
 export interface GlossaryIndexItem {
@@ -54,11 +55,11 @@ export default function GlossaryExplorer({
 
   const visible = useMemo(() => {
     const q = searchTerm.toLowerCase();
-    return index.map(
-      (item) =>
-        (q === "" || item.search.includes(q)) &&
-        (selectedCategory === "전체" || item.category === selectedCategory)
-    );
+    const show = (matches: (item: GlossaryIndexItem) => boolean) =>
+      index.map((item) => matches(item) && (selectedCategory === "전체" || item.category === selectedCategory));
+    const found = show((item) => q === "" || item.search.includes(q));
+    // 한 개도 없으면 띄어쓰기를 가리지 않고 낱말로 나눠 다시 찾는다
+    return found.some(Boolean) ? found : show((item) => matchesSearch(searchTerm, [item.search]));
   }, [index, searchTerm, selectedCategory]);
 
   const visibleCount = visible.filter(Boolean).length;
