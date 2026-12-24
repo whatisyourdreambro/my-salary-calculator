@@ -187,11 +187,12 @@ if (!Number.isFinite(now)) {
     const statusBlock = /export const INSURANCE_RATES_2027_STATUS\b[\s\S]*?=\s*\{([\s\S]*?)\};/.exec(
       readFileSync(RATES_2027_PATH, "utf8")
     );
+    // 쉼표로 나눈 조각 전부를 본다 — 따옴표 붙은 이름·줄임 표기·...펼치기처럼 읽지 못한 항목도 '확인 안 됨'이다
     const statuses = statusBlock
-      ? [...statusBlock[1].replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "").matchAll(/(\w+):\s*([^,\s]+)/g)]
+      ? statusBlock[1].replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "").split(",").map((s) => s.trim()).filter(Boolean)
       : [];
     const unconfirmed = statuses.length
-      ? statuses.filter((m) => m[2] !== '"confirmed"').map((m) => m[1])
+      ? statuses.filter((s) => !/^["']?\w+["']?\s*:\s*"confirmed"$/.test(s)).map((s) => /\w+/.exec(s)?.[0] ?? s)
       : ["(INSURANCE_RATES_2027_STATUS 항목을 읽지 못함)"];
     if (unconfirmed.length) {
       console.error(`[FAIL] 포인터 2027 전환 전 확인 안 된 2027 요율: ${unconfirmed.join(", ")} — taxConstants2027.ts 에서 확정값·confirmed 로 갱신`);

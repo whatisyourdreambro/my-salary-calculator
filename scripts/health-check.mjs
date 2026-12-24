@@ -111,8 +111,8 @@ const CHECKS = [
     null,
     /^image\/png\b/,
   ],
-  // 기한이 지난 비공개 글을 지우는 정리 Worker 의 생존 — 마지막 정리가 26시간을 넘기면 이 API 가 503 을 준다.
-  ["/api/participation/summary?target=samsung_bonus", 200, '"ok":true', "참여 데이터 정리 상태"],
+  // 기한이 지난 비공개 글을 지우는 정리 Worker 의 생존 — 마지막 정리가 26시간을 넘기거나 요약 기능(PARTICIPATION_SUMMARY_ENABLED)을 끄면 503 을 준다.
+  ["/api/participation/summary?target=samsung_bonus", 200, '"ok":true', "참여 데이터 정리 상태 (503 = 정리 Worker 멈춤 또는 요약 기능 꺼짐)"],
   // SEO 인프라
   ["/sitemap.xml", 200, "<loc>", "사이트맵"],
   ["/rss.xml", 200, "<rss", "RSS"],

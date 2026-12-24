@@ -97,6 +97,11 @@ export async function main(argv = process.argv) {
   const trendHome = arg(argv, "--trend-home") ?? process.env.TREND_HOME ?? cfg.trendHome;
   const minFreeMB = Number(arg(argv, "--min-free-mb") ?? cfg.minFreeMB ?? 6144);
   const waitMin = Number(arg(argv, "--wait-min") ?? cfg.heavyWaitMin ?? 30);
+  // 숫자가 아니면 비교가 늘 거짓이라 메모리 검사가 조용히 꺼진다
+  if (!Number.isFinite(minFreeMB) || !Number.isFinite(waitMin)) {
+    console.error("[heavy] --min-free-mb·--wait-min(또는 config.json minFreeMB·heavyWaitMin)은 숫자여야 함");
+    return 2;
+  }
   const cwd = resolve(arg(argv, "--cwd") ?? process.cwd());
   const log = arg(argv, "--log") ?? join(trendHome, "logs", `heavy-${Date.now()}.log`);
   mkdirSync(join(trendHome, "locks"), { recursive: true });
