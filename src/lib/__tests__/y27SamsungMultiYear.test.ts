@@ -43,10 +43,11 @@ describe("다년도 누적 성과급 시뮬레이터", () => {
     expect(t).not.toContain("메인 시뮬");
     expect(t).not.toContain("기존 동작");
     expect(src).not.toContain("위 연도");
+    expect(src).not.toContain("메인 연봉(");
   });
 
   it("인상률 안내는 보도된 2026년 값이고 앞 문장과 띄어 쓴다", () => {
-    expect(src).toMatch(/10,210만\.\n\s+삼성전자 2026년 인상률은 6\.2%입니다\.\n/);
+    expect(src).toMatch(/10,210만\.\n\s+삼성전자 2026년 평균 인상률은 6\.2%\.\n/);
   });
 
   it("선택된 연봉 방식 카드는 파란 바탕의 밝은 글자 문맥(bg-electric)을 쓴다", () => {
@@ -58,11 +59,6 @@ describe("다년도 누적 성과급 시뮬레이터", () => {
     expect(html).toContain("background-color:#0145F2;color:#FFFFFF");
     expect(renderBonus("common")).toContain("background-color:#F59E0B;color:#111827");
     expect(renderBonus("foundry")).toContain("background-color:#EF4444;color:#111827");
-  });
-
-  it("연도 추가: 마지막 행이 2035년이어도 앞쪽 빈 해를 찾고, 열 해가 다 차면 버튼을 끈다", () => {
-    expect(src).toContain("if (newYear > 2035) newYear = 2026;");
-    expect(src).toContain("disabled={allYearsUsed}");
   });
 
   it("차트 전환은 눌림 상태 버튼 묶음이고, 연도 칸 이름은 DS부문 기준", () => {

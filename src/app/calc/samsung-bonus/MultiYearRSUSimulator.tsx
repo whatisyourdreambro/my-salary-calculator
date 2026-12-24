@@ -177,7 +177,7 @@ export default function MultiYearRSUSimulator({
               disabled={d.total <= 0}
               title={
                 d.total <= 0
-                  ? "상단 시뮬 OPI2가 0원(임계값 미달 등)이라 채울 값이 없습니다"
+                  ? "위 계산의 OPI2가 0원(임계값 미달 등)이라 채울 값이 없습니다"
                   : `${d.label} 1인당 ${Math.round(d.total).toLocaleString("ko-KR")}만원으로 전체 연도 채우기`
               }
               className="text-[10px] font-black px-2 py-1.5 rounded-lg border transition-colors inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed"

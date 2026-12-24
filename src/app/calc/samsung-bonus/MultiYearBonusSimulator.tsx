@@ -741,7 +741,7 @@ export default function MultiYearBonusSimulator({
             <p className="text-[10px] text-faint-blue mt-2 leading-relaxed">
               💡 가장 이른 연도({baseYearForGrowthDisplay(rows)}) 기준 매년
               복리로 인상. 예: 8,000만 + 5% → 1년 후 8,400만, 5년 후 ≈ 10,210만.
-              삼성전자 2026년 인상률은 6.2%입니다.
+              삼성전자 2026년 평균 인상률은 6.2%.
             </p>
           </div>
         )}
@@ -751,7 +751,7 @@ export default function MultiYearBonusSimulator({
           <div className="mt-3 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 p-3">
             <p className="text-[11px] text-amber-800 dark:text-amber-200 leading-relaxed">
               ✏️ 각 연도 카드의 <strong>연봉 입력 필드</strong>에 그 해 본인
-              연봉을 만원 단위로 입력하세요. 빈 칸은 메인 연봉(
+              연봉을 만원 단위로 입력하세요. 빈 칸은 위 연봉(
               {(salary / 10000).toLocaleString("ko-KR")}만원)이 사용됩니다.
             </p>
           </div>
