@@ -52,6 +52,7 @@ const y27CorrectiveSlugs = [
   "earned-income-tax-quick",
   "jeonse-loan-cost",
   "monthly-rent-tax-credit-quick",
+  "savings-rate-after-raise",
 ];
 
 describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", () => {
