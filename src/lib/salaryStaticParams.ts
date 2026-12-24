@@ -15,6 +15,8 @@
 //   3. 회사 신입 총보상     — CompanyNarrative·CompanyBonusCalculatorLink 가
 //                             entry.base + entry.incentive.avgAmount 로 링크
 //   4. 직군/지역/산업 평균  — job·region·industry 페이지의 avg/overall × 10000 링크
+//                             (직업은 2026-11-18 부터 격자 밖 고정 목록만 — JOB_LEGACY_OFF_GRID_AMOUNTS,
+//                              직업 쪽 링크는 jobSalaryHref 경유)
 //   5. 고정 링크            — 홈 인기 구간(POPULAR_SALARY_LINKS)·/region 하단·
 //                             glossary/qna/가이드 본문의 하드코딩 링크
 //
@@ -22,7 +24,6 @@
 //   해당 값을 이 파일에 추가할 것. (검증: 아래 각 수집 함수와 대조)
 
 import { allCompanies } from "@/data/companies";
-import { jobsData } from "@/data/jobsData";
 import { regionsData } from "@/data/regionsData";
 import { industriesData } from "@/data/industriesData";
 import { POPULAR_SALARY_LINKS } from "@/lib/homeContent";
@@ -89,17 +90,23 @@ function companyEntryAmounts(): number[] {
   );
 }
 
-/** 직군·지역·산업 페이지의 /salary/{만원 × 10000} 링크 값 전량 */
+/**
+ * 직업 페이지 레거시 금액 고정 목록 (2026-11-18 R5 JOBS, 10월 28fce9657 재착지 — 승인 B1 선행).
+ * jobsData 를 그대로 돌리면 직업 금액을 공식 산식 값으로 고칠 때마다 격자 밖 정적 페이지(새 URL)가 생긴다 —
+ * 동결기(2027-01-31 까지) 새 URL 0. 그래서 2026-11-18 jobsData 금액 중 격자 밖 값만 고정한다(2억 초과 시니어 5건 →
+ * 금액 3개). 나머지 직업 금액은 전부 격자 위라 sitemapGridAmounts() 가 이미 만든다 — 정적 생성 집합은 고정 전과 같다
+ * (salaryStaticAmounts.generated.ts 무변경, tsx scripts/gen-salary-amounts.ts --check).
+ * 직업 금액을 격자 밖 새 값으로 바꿔도 이 목록에 넣지 않는다 — 직업 쪽 링크는 아래 jobSalaryHref 가 격자로 보낸다.
+ */
+const JOB_LEGACY_OFF_GRID_AMOUNTS: readonly number[] = [
+  220_000_000, // doctor·management-consultant senior.avg 22,000만원
+  250_000_000, // fund-manager·lawyer senior.avg 25,000만원
+  300_000_000, // investment-banker senior.avg 30,000만원
+];
+
+/** 직군·지역·산업 페이지의 /salary/{만원 × 10000} 링크 값 (직업은 위 고정 목록 — 격자 위 값은 격자가 만든다) */
 function jobRegionIndustryAmounts(): number[] {
-  const out: number[] = [];
-  for (const j of jobsData) {
-    out.push(
-      j.salary.overall * 10000,
-      j.salary.entry.avg * 10000,
-      j.salary.junior.avg * 10000,
-      j.salary.senior.avg * 10000
-    );
-  }
+  const out: number[] = [...JOB_LEGACY_OFF_GRID_AMOUNTS];
   for (const r of regionsData) {
     out.push(
       r.salary.overall * 10000,
@@ -183,6 +190,22 @@ function snapToGrid(target: number, grid: number[]): number {
   }
   if (lo > 0 && target - grid[lo - 1] <= grid[lo] - target) return grid[lo - 1];
   return grid[lo];
+}
+
+/** 사이트맵 격자(sitemapGridAmounts, 정렬·중복 제거)에서 amount(원)에 가장 가까운 금액 — 동률이면 작은 쪽 */
+export function nearestSitemapGridAmount(amount: number): number {
+  return snapToGrid(amount, sortedGrid());
+}
+
+/**
+ * 직업 페이지(/job/[slug])의 /salary 링크 — 2026-11-18 R5 JOBS (12/1 구글 판정 전 직업 한정 대안, 계획 S6:T15a).
+ * 그 금액의 정적 /salary 페이지가 있으면 지금 href 그대로(바이트 동일), 없으면(공식 산식으로 고친 평균 등)
+ * 사이트맵 격자에서 가장 가까운 금액으로. 링크 문구·요소 수는 그대로이고 새 URL 0·없는 쪽 링크 0.
+ * 12/1 판정 뒤 GRID 묶음(RL-41)이 사이트 전체 격자 스냅으로 이 함수를 대체한다.
+ */
+export function jobSalaryHref(manwon: number): string {
+  const amount = Math.round(manwon * 10000);
+  return `/salary/${isStaticSalaryAmount(amount) ? amount : nearestSitemapGridAmount(amount)}`;
 }
 
 /**

@@ -14,6 +14,7 @@ import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { formatSalaryKorean } from "@/lib/companyContentBuilder";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { resolveJobMeta } from "@/lib/jobSeoOverrides";
+import { jobSalaryHref } from "@/lib/salaryStaticParams";
 
 export const dynamic = "force-static";
 
@@ -29,6 +30,21 @@ const JOB_PAY_TABLE_LINKS: Record<string, { href: string; label: string }> = {
   "civil-servant-9": { href: "/civil-servant-pay-2026", label: "2026 공무원 봉급표 — 9급~고위직" },
   "civil-servant-7": { href: "/civil-servant-pay-2026", label: "2026 공무원 봉급표 — 9급~고위직" },
   "civil-servant-5": { href: "/civil-servant-pay-2026", label: "2026 공무원 봉급표 — 9급~고위직" },
+};
+
+// MI-12 (2026-09-29, 2026-11-18 R5 JOBS 재착지) — 직업 → 공무원 월급 실수령액 계산기 직종 프리셋 해시
+// (calc/civil-servant-net-pay/Client.tsx KIND_HASHES 에 실재). 군무원은 일반직과 같은 봉급표라 #general.
+// 직업군인(soldier, 계산기는 병 봉급만)·교수·의사는 대상 아님. 마지막 광고(MultiplexAd) 뒤에만 렌더.
+const CIVIL_NET_PAY_ANCHORS: Record<string, string> = {
+  "civil-servant-9": "#general",
+  "civil-servant-7": "#general",
+  "civil-servant-5": "#general",
+  "military-civilian": "#general",
+  "elementary-teacher": "#teacher",
+  "secondary-teacher": "#teacher",
+  "kindergarten-teacher": "#teacher",
+  "police-officer": "#police",
+  firefighter: "#fire",
 };
 
 interface Props {
@@ -111,6 +127,8 @@ export default async function JobPage({ params: pendingParams }: Props) {
   if (!job) permanentRedirect("/job");
 
   const maxSalary = job.salary.senior.max;
+  // 경력별 연봉 표·실수령액 버튼 금액 표기 — compactManwon 직업만 쉼표 없이(값은 그대로, jobsData 주석 참조)
+  const manwon = (n: number) => (job.compactManwon ? String(n) : n.toLocaleString());
 
   const breadcrumb = autoBreadcrumbLd(`/job/${job.id}`, {
     overrides: { job: "직업별 연봉" },
@@ -209,7 +227,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
                   {job.salary.overall.toLocaleString()}만원
                 </div>
                 <Link
-                  href={`/salary/${job.salary.overall * 10000}`}
+                  href={jobSalaryHref(job.salary.overall)}
                   className="mt-2 inline-block text-xs px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
                 >
                   실수령액 계산 →
@@ -225,20 +243,20 @@ export default async function JobPage({ params: pendingParams }: Props) {
             </h2>
             <div className="space-y-5">
               {[
-                { label: "신입 (0~2년)", data: job.salary.entry, href: `/salary/${job.salary.entry.avg * 10000}` },
-                { label: "주니어 (3~5년)", data: job.salary.junior, href: `/salary/${job.salary.junior.avg * 10000}` },
-                { label: "시니어 (10년+)", data: job.salary.senior, href: `/salary/${job.salary.senior.avg * 10000}` },
+                { label: "신입 (0~2년)", data: job.salary.entry, href: jobSalaryHref(job.salary.entry.avg) },
+                { label: "주니어 (3~5년)", data: job.salary.junior, href: jobSalaryHref(job.salary.junior.avg) },
+                { label: "시니어 (10년+)", data: job.salary.senior, href: jobSalaryHref(job.salary.senior.avg) },
               ].map(({ label, data, href }) => (
                 <div key={label}>
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</span>
                     <div className="flex items-center gap-3 text-sm">
-                      <span className="text-muted-foreground">{data.min.toLocaleString()}~{data.max.toLocaleString()}만원</span>
+                      <span className="text-muted-foreground">{manwon(data.min)}~{manwon(data.max)}만원</span>
                       <Link
                         href={href}
                         className="font-bold text-blue-600 dark:text-blue-400 hover:underline"
                       >
-                        평균 {data.avg.toLocaleString()}만원
+                        평균 {manwon(data.avg)}만원
                       </Link>
                     </div>
                   </div>
@@ -273,10 +291,10 @@ export default async function JobPage({ params: pendingParams }: Props) {
               {[job.salary.entry.avg, job.salary.junior.avg, job.salary.senior.avg].map((amt) => (
                 <Link
                   key={amt}
-                  href={`/salary/${amt * 10000}`}
+                  href={jobSalaryHref(amt)}
                   className="px-4 py-2 bg-white/10 hover:bg-white/15 rounded-lg text-sm font-medium transition-colors"
                 >
-                  연봉 {amt.toLocaleString()}만원 →
+                  연봉 {manwon(amt)}만원 →
                 </Link>
               ))}
             </div>
@@ -433,6 +451,21 @@ export default async function JobPage({ params: pendingParams }: Props) {
           <div className="mt-8">
             <MultiplexAd />
           </div>
+
+          {/* MI-12 (2026-11-18 R5 JOBS 재착지, 운영자 질문 2 예): 공무원 월급 실수령액 계산기 한 줄 — 마지막 광고(MultiplexAd) 아래 마지막 자식 */}
+          {CIVIL_NET_PAY_ANCHORS[job.id] && (
+            <p data-msy-module="job-after-ads" className="mt-8 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              {job.name}
+              {job.id === "kindergarten-teacher" ? "(국공립 기준)" : ""} 호봉별 세후 월급은{" "}
+              <Link
+                href={`/calc/civil-servant-net-pay${CIVIL_NET_PAY_ANCHORS[job.id]}`}
+                className="font-bold text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                공무원 월급 실수령액 계산기
+              </Link>
+              에서 공무원연금 기여금·건강보험료·소득세를 뺀 금액으로 확인할 수 있습니다.
+            </p>
+          )}
         </div>
       </div>
     </>

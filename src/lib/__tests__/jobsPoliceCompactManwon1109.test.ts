@@ -1,0 +1,29 @@
+// 2026-11-18 R5 JOBS 재착지(10월 claude/fix-jobs-1109) — /job/police-officer 경력별 표·실수령액 버튼 금액 표기(쉼표 생략) 가드.
+//
+// 공식 산식 신입 값(3,430~3,547만원·평균 3,479만원)은 운영 값(2,800~3,500·3,100)보다 숫자 폭이 넓어
+// 357-361·501-503px 에서 표 줄과 버튼 줄이 한 줄 늘며 결과 광고 이하가 +20~64px 내려갔다(조기 실측 ⑤).
+// 값은 그대로 두고 경찰관 쪽 표·버튼만 쉼표 없이(3479만원) 써서 운영 폭 이하로 맞췄다 — 판정은 1,123폭 실측(하향 0).
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { getJobById, jobsData } from "@/data/jobsData";
+
+describe("경찰관 경력별 표·버튼 금액 표기", () => {
+  it("compactManwon 은 경찰관만 켜져 있다(다른 직업 쪽 화면은 그대로)", () => {
+    expect(getJobById("police-officer")!.compactManwon).toBe(true);
+    expect(jobsData.filter((j) => j.compactManwon).map((j) => j.id)).toEqual(["police-officer"]);
+  });
+
+  it("값은 공식 산식 그대로다(표기만 바뀜)", () => {
+    expect(getJobById("police-officer")!.salary.entry).toEqual({ min: 3430, max: 3547, avg: 3479 });
+  });
+
+  it("직업 쪽 표 범위·평균·실수령액 버튼이 같은 표기 함수를 쓴다", () => {
+    const src = readFileSync(join(process.cwd(), "src/app/job/[slug]/page.tsx"), "utf8");
+    expect(src).toContain("const manwon = (n: number) => (job.compactManwon ? String(n) : n.toLocaleString());");
+    expect(src).toContain("{manwon(data.min)}~{manwon(data.max)}만원");
+    expect(src).toContain("평균 {manwon(data.avg)}만원");
+    expect(src).toContain("연봉 {manwon(amt)}만원 →");
+    expect(src).not.toContain("{data.min.toLocaleString()}");
+  });
+});
