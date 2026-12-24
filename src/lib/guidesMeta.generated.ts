@@ -514,7 +514,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 160000,
   "lang": "ko",
-  "contentChars": 5353
+  "contentChars": 5325
  },
  {
   "slug": "first-home-buyer-loan",
@@ -547,7 +547,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 98000,
   "lang": "ko",
-  "contentChars": 5065
+  "contentChars": 5058
  },
  {
   "slug": "reconstruction-redevelopment",
@@ -563,7 +563,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 56000,
   "lang": "ko",
-  "contentChars": 5007
+  "contentChars": 5005
  },
  {
   "slug": "officetel-investment",
@@ -579,7 +579,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 42000,
   "lang": "ko",
-  "contentChars": 5046
+  "contentChars": 5020
  },
  {
   "slug": "happy-housing-qualifications",
@@ -595,7 +595,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 81000,
   "lang": "ko",
-  "contentChars": 5783
+  "contentChars": 5748
  },
  {
   "slug": "youth-housing-station",
@@ -611,7 +611,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 77000,
   "lang": "ko",
-  "contentChars": 5319
+  "contentChars": 5297
  },
  {
   "slug": "gap-investment-risk",
@@ -627,7 +627,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 65000,
   "lang": "ko",
-  "contentChars": 5417
+  "contentChars": 5407
  },
  {
   "slug": "resume-writing-tips",
@@ -643,7 +643,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 88000,
   "lang": "ko",
-  "contentChars": 5018
+  "contentChars": 5015
  },
  {
   "slug": "linkedin-networking",
@@ -659,7 +659,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 72000,
   "lang": "ko",
-  "contentChars": 5025
+  "contentChars": 5021
  },
  {
   "slug": "burnout-syndrome",
@@ -707,7 +707,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 35000,
   "lang": "ko",
-  "contentChars": 5045
+  "contentChars": 5043
  },
  {
   "slug": "interview-questions-100",
