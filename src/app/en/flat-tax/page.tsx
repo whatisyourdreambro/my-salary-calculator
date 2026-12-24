@@ -68,7 +68,7 @@ export default function FlatTaxPage() {
                 ))}
               </div>
               <p className="mt-4 font-semibold">{result.difference === 0 ? "The modeled tax amounts are equal." : `The ${result.difference > 0 ? "progressive" : "flat-tax"} amount is ${money(Math.abs(result.difference))} KRW lower in this model.`}</p>
-              <p className="mt-2 text-sm">On pay from 2027 (21%), flat tax is {money(result.flatFrom2027.total)} KRW. Estimate only, not advice.</p>
+              <p className="mt-2 text-sm">On 2027 pay (21%), flat tax is {money(result.flatFrom2027.total)} KRW. Estimate only, not advice.</p>
             </div>
             <details className="mt-4 rounded-xl border border-border p-4">
               <summary className="cursor-pointer py-2 font-semibold">How the progressive amount is calculated</summary>
@@ -79,7 +79,7 @@ export default function FlatTaxPage() {
                 <div><dt>Taxable income after these and entered contributions</dt><dd>{money(result.progressive.taxableIncome)} KRW</dd></div>
                 <div><dt>Earned-income tax credit applied</dt><dd>{money(result.progressive.earnedCredit)} KRW</dd></div>
               </dl>
-              <p className="mt-3 text-sm">National progressive brackets are 6–45%. Other deductions, standard and special credits, dependants, rent, treaty relief and non-resident rules are omitted. Local tax is modeled as 10% of national tax; displayed amounts are rounded to KRW and are not payroll withholding instructions.</p>
+              <p className="mt-3 text-sm">National progressive brackets are 6–45%. Other deductions, standard and special credits, dependants, rent, treaty relief and non-resident rules are omitted. Local tax is modeled as 10% of national tax; displayed amounts are rounded to KRW and are not payroll withholding instructions. This comparison is not take-home pay, a refund estimate or a recommendation to elect a method.</p>
               <p className="mt-3 text-sm">The national flat rate is 19% on pay earned in 2026 and 21% on pay earned from January 1, 2027 (Act No. 22152, December 22, 2026). The progressive rules used here are the same in both years. On pay from 2027, {flatGapFrom2027 === 0 ? "the two modeled amounts are equal." : `the ${flatGapFrom2027 > 0 ? "progressive" : "flat-tax"} amount is ${money(Math.abs(flatGapFrom2027))} KRW lower in this model.`}</p>
             </details>
           </div>
