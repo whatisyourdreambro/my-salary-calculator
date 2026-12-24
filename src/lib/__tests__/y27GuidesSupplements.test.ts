@@ -24,7 +24,7 @@ describe("광고 아래 보강 — 2027년 1월 1일부터 바뀌는 값", () =>
     expect(guideSupplements["national-pension-strategy-2026"]).toContain("2027년 1~3월은 101,300원");
   });
   it("삼성 하반기 TAI 는 삼성 글에만, 보도 기준으로 적는다", () => {
-    expect(guideSupplements["samsung-opi-forecast-2027"]).toContain("보도(지디넷·이투데이)에 따르면 하반기 TAI는 12월 24일 지급");
+    expect(guideSupplements["samsung-opi-forecast-2027"]).toContain("2026년 12월 22일 보도(지디넷·이투데이)에 따르면 12월 24일 지급분 하반기 TAI는");
     expect(guideSupplements["sk-hynix-ps-forecast-2027"]).not.toContain("하반기 TAI");
   });
 });
