@@ -51,7 +51,7 @@ describe("삼성SDI 빠른 연봉 버튼 표기 (calc-04-F19, naverBonusLabels �
   });
 });
 
-describe("삼성SDI TAI = 상반기 75%(보도) + 하반기 100%(가정) (N2-calc-23, 운영자 승인 2026-11-17)", () => {
+describe("삼성SDI TAI = 상반기 75% + 하반기 100%(소형전지만 75%), 모두 보도값 (2026-12-22 보도 반영)", () => {
   it("기본 결과(캐즘 0%·연봉 8,000만원): OPI 0 + TAI 700만원(종전 800만원)", async () => {
     const { DEFAULT_SALARY_MANWON, BASIC_RATIO, TAI_H1, TAI_H2, SCENARIOS } = await import("@/app/calc/samsung-sdi-bonus/data");
     const salaryWon = DEFAULT_SALARY_MANWON * 10_000;
@@ -69,9 +69,9 @@ describe("삼성SDI TAI = 상반기 75%(보도) + 하반기 100%(가정) (N2-cal
     expect(src).not.toContain("100% × 연 2회");
     expect(src).not.toContain("monthlyBasicWon * 2)");
   });
-  it("메타 설명·접힌 FAQ 예시도 75% + 100% 가정", () => {
-    expect(sdi.page).toContain("TAI(월 기본급 상반기 75% + 하반기 100% 가정) 합산.");
-    expect(sdi.page).toContain("TAI는 2026년 상반기 보도값 75%와 하반기 가정 100%를 더해 875만원입니다");
+  it("메타 설명·접힌 FAQ 예시도 75% + 100%, 소형전지 75% 안내", () => {
+    expect(sdi.page).toContain("2026년 TAI(월 기본급의 상반기 75%, 하반기 100%·소형전지 75% 보도)");
+    expect(sdi.page).toContain("2026년 TAI는 상반기 75%와 하반기 100%를 더해 875만원입니다");
     expect(sdi.page).not.toContain("TAI 100% × 2회 = 1,000만원");
   });
 });
