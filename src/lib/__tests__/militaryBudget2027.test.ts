@@ -116,14 +116,13 @@ describe("militaryBudget2027 rows", () => {
     expect(manwon(joined.replace(/만 원/g, "만원"))).toEqual(expect.arrayContaining([300, 1000, 1200, 30]));
   });
 
-  it("status and enlisted-pay lines keep the agreed wording (dated state as of the 2026-11-15 re-land)", () => {
+  it("status and enlisted-pay lines stay true before and after the 2027 pay decree (예산은 2026-12-02 국회 통과)", () => {
     expect(MILITARY_BUDGET_2027_STATUS_LINE).toBe(
-      "정부 예산안(2026-09-01 국무회의 의결) — 2026-11-15 현재 국회 심의 중(법정 처리기한 12월 2일), 국회 의결 전 · 확정은 국회 의결과 공무원보수규정 개정 뒤",
+      "2027년 국방예산은 2026-12-02 국회 통과 · 보도에 따르면 아래 네 항목은 정부 예산안대로 반영 · 호봉별 봉급은 공무원보수규정 공포로 확정",
     );
-    // 정부안·국회 의결 전임을 밝히고, 확정처럼 읽히는 낱말이 없다
-    expect(MILITARY_BUDGET_2027_STATUS_LINE).toContain("정부 예산안");
-    expect(MILITARY_BUDGET_2027_STATUS_LINE).toContain("국회 의결 전");
-    expect(ENLISTED_PAY_2027_LINE).toBe("병 봉급 2027 — 보수규정 개정 전(아직 확정 전)");
+    // 지난 국회 심의 상태와, 봉급표 공포 뒤 틀려지는 '개정 전' 표현이 없다
+    expect(MILITARY_BUDGET_2027_STATUS_LINE + ENLISTED_PAY_2027_LINE).not.toMatch(/심의 중|의결 전|개정 전|확정 전/);
+    expect(ENLISTED_PAY_2027_LINE).toBe("2027년 병 봉급은 공무원보수규정(별표 13) 개정 공포로 확정됩니다.");
   });
 
   it("2026 하사 1호봉 봉급 comes from civilServantPay (별표 13)", () => {

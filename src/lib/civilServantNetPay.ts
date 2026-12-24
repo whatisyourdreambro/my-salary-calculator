@@ -23,10 +23,9 @@
 //   병: 봉급 전액 비과세(소득세법 제12조제3호가목)·기여금 없음·건강보험 급여정지로 보험료 면제 → 실수령 = 봉급.
 //
 // ★ 갱신 체크포인트
-//   - 12월 말: 2027 봉급표 확정 → 2027 표를 추가하고 previewCivilNetPay2027 을 '정부안'에서 '확정'으로 전환.
-//   - 1월: 수당 규정 개정 확인(civilServantAllowances2026.ts).
+//   - 개정 공무원보수규정 공포(2026년분은 2026-01-02): 2027 표를 추가하고 previewCivilNetPay2027 을 예상에서 확정으로 전환.
+//   - 1월: 수당 규정 개정 확인(civilServantAllowances2026.ts). 2026-12-22 입법예고안은 시간외 비율을 모두 60%로(종전 55% 대상도).
 //   - 4월 30일: 기준소득월액 평균액 새 고시 → CIVIL_PENSION_2026 평균액·상한 갱신.
-//   - 10/14 r2-l2 병합: payTablesFull2026.ts blob 이 양쪽에서 같은지 확인(fbe678cc…).
 
 import {
   GENERAL_PAY_FULL_2026,
@@ -234,7 +233,7 @@ export function clampHobong(kind: CivilKind, rank: number, hobong: number): numb
   return h < options[0] ? options[0] : options[options.length - 1];
 }
 
-/** 2026 봉급 (원). year 2027 이면 정부안 3.9% 단순 적용 예상치(천원 반올림) */
+/** 2026 봉급 (원). year 2027 이면 예산 인상률 3.9% 단순 적용 예상치(천원 반올림) */
 export function civilPayOf(kind: CivilKind, rank: number, hobong: number, year: 2026 | 2027 = 2026): number {
   let pay: number;
   if (kind === "soldier") {
@@ -482,9 +481,9 @@ export function computeCivilNetPay(input: CivilNetPayInput, options: CivilEngine
 }
 
 /**
- * 2027 정부안 미리보기 — 봉급(과 시간외 기준호봉 봉급)에 예산안 3.9%를 단순 적용(천원 반올림, forecast2027),
+ * 2027 미리보기 — 봉급(과 시간외 기준호봉 봉급)에 예산 인상률 3.9%를 단순 적용(천원 반올림, forecast2027),
  * 요율은 INSURANCE_RATES_2027, 수당·간이세액표·기여금 상한은 2026 그대로. 기준소득월액은 2027 금액으로 다시 추정.
- * 정부안 · 7~9급 저연차 추가 인상 미반영 · 12월 말 국무회의 확정 전. 병은 대상 아님(null).
+ * 7~9급 저연차 추가 인상 미반영 · 호봉별 봉급표 공포 전의 예상치. 병은 대상 아님(null).
  */
 export function previewCivilNetPay2027(input: CivilNetPayInput): CivilNetPayResult | null {
   if (input.kind === "soldier") return null;

@@ -30,9 +30,14 @@ export const PROPERTY_SCORE_GRADES: ReadonlyArray<readonly [number, number]> = [
 
 export const MAX_PROPERTY_GRADE = PROPERTY_SCORE_GRADES.length; // 60
 
+/** 등급 입력 정리 — 0~60 정수. 숫자가 아니면 0(재산분 없음) */
+function clampGrade(grade: number): number {
+  return Number.isNaN(grade) ? 0 : Math.min(MAX_PROPERTY_GRADE, Math.max(0, Math.round(grade)));
+}
+
 /** 등급(0~60) → 점수. 0등급 = 공제 후 재산 0원(재산분 없음) */
 export function propertyScoreOfGrade(grade: number): number {
-  const g = Math.min(MAX_PROPERTY_GRADE, Math.max(0, Math.round(grade)));
+  const g = clampGrade(grade);
   return g === 0 ? 0 : PROPERTY_SCORE_GRADES[g - 1][1];
 }
 
@@ -53,7 +58,7 @@ function fmtManwon(manwon: number): string {
 
 /** 등급의 공제 후 재산금액 구간 문구 — 예: 23등급 '1억 6,400만~1억 8,300만원' */
 export function propertyGradeRangeText(grade: number): string {
-  const g = Math.min(MAX_PROPERTY_GRADE, Math.max(0, Math.round(grade)));
+  const g = clampGrade(grade);
   if (g === 0) return "0원(재산분 없음)";
   const upper = PROPERTY_SCORE_GRADES[g - 1][0];
   const lower = g === 1 ? 0 : PROPERTY_SCORE_GRADES[g - 2][0];

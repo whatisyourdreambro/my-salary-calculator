@@ -12,7 +12,7 @@
 // - 고용보험·간이세액표 — 미확정: 2026 값 준용 (페이지 고지 배너 필수)
 //   고용보험: 2027 실업급여 요율 2.0%(근로자·회사 각 0.9%→1.0%) 인상안 — 고용노동부 보도자료
 //   2026-09-01(고용보험위원회 「고용보험 제도개편 방안」 심의, moel.go.kr news_seq=19866).
-//   연내 법률·하위법령 개정 목표로 아직 확정 전 → employment 는 현행 0.9% 유지.
+//   2026-12-25 확인 시 시행령 개정이 공포되지 않아 employment 는 현행 0.9% 유지.
 //
 // ★ 갱신 슬롯: ① (완료 2026-09-25) 건보 2027 동결 확정 — 2026 정본 참조 유지 (건정심 2026-09-08)
 //   ② (완료 2026-11-01) 장기요양료율 13.90% 확정 반영 ③ 2027년 2월 — 간이세액표(소득세) 개정 여부
@@ -30,6 +30,7 @@
 // /minimum-wage-2027·시급·주급 표의 시뮬레이터 카드용으로 남긴다(요율 코어도 10원 절사 — N2-lib-08 A).
 
 import type { AdvancedSettings } from "@/app/types";
+import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import {
   calculateNetSalaryWithRates,
   toNetSalaryRates,
@@ -41,10 +42,10 @@ import { INSURANCE_RATES_2027 } from "./taxConstants2027";
 import type { SalaryData as SalaryDataRow } from "./generateData";
 import type { SalaryData as SalaryDataAnnual } from "./generateData2026";
 
-/** 2027 최저시급 — 고용노동부 고시 제2026-60호 (확정) */
-export const MIN_WAGE_2027 = 10_700;
-/** 2027 최저임금 월 환산액 (209h) — 고시 원문 */
-export const MIN_WAGE_2027_MONTHLY = 2_236_300;
+/** 2027 최저시급 10,700원 — 고용노동부 고시 제2026-60호 (값은 config/minimumWage.ts 정본) */
+export const MIN_WAGE_2027 = MINIMUM_WAGE_2027.hourly;
+/** 2027 최저임금 월 환산액 2,236,300원 (209h) — 고시 원문과 같은 값 */
+export const MIN_WAGE_2027_MONTHLY = MINIMUM_WAGE_2027.monthly;
 
 // 연금 5.0%(★확정, 총 10.0%의 근로자 절반)·건보 2027 동결(★확정, 2026 정본값 참조)·장기요양 13.90%(★확정)·고용 2026 준용 —
 // 값과 확정 상태는 taxConstants2027.ts 정본. 연금 상·하한은 2027-06-30까지 2026-07 고시값 유지

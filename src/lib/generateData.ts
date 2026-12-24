@@ -7,9 +7,9 @@
 // 같은 함수·같은 기준이라 사이트 어디서든 같은 연봉이면 같은 값이 나온다.
 // (종전 비과세 0원 기준은 상세 페이지와 전 구간 어긋났음.)
 //
-// ★ 동명 함수 주의: /table/2026/{annual,monthly} 표는 generateData2026.ts 의
+// ★ /table/2026/{annual,monthly} 표는 generateData2026.ts 의
 //   generateAnnualSalaryTableData2026(2,400만~2억 100만 단위 177행 + changeValue)을,
-//   이 파일의 함수들은 weekly·hourly 표와 /api/salary-table 이 사용한다.
+//   이 파일의 함수들은 weekly·hourly 표와 /api/salary-table·scripts/generate-pages-data.ts 가 사용한다.
 //
 // ★ 2026 요율 고정 (2026-09-25 N3): calculateSalary2026 의 기본 요율은 현행 포인터
 //   (src/config/currentRates.ts)라 1/1 전환 때 2027 로 바뀐다. 이 파일은 2026 표의 행이므로
@@ -76,11 +76,6 @@ export function generateAnnualSalaryTableData(): SalaryData[] {
  return data;
 }
 
-// 2026년 연봉 실수령액 데이터 생성 (0~5억 고밀도 격자)
-export function generateAnnualSalaryTableData2026(): SalaryData[] {
- return generateAnnualSalaryTableData();
-}
-
 // 월급 실수령액 데이터 생성
 export function generateMonthlySalaryTableData(): SalaryData[] {
  const data: SalaryData[] = [];
@@ -88,11 +83,6 @@ export function generateMonthlySalaryTableData(): SalaryData[] {
  data.push(buildRow(monthly * 12, monthly));
  }
  return data;
-}
-
-// 2026년 월급 실수령액 데이터 생성
-export function generateMonthlySalaryTableData2026(): SalaryData[] {
- return generateMonthlySalaryTableData();
 }
 
 // 주급 표 구간 — 현실적인 주급 범위(20만~300만원, 5만원 단위)만 생성
