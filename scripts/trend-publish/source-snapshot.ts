@@ -55,7 +55,7 @@ export const redactUrl = (u: string) => {
   }
 };
 
-/** 레이더의 robots·http 모듈을 동적으로 불러와 Net 으로 맞춘다 (함수 이름 차이를 흡수) */
+/** 레이더의 robots·http 모듈을 동적으로 불러와 Net 으로 맞춘다 */
 export async function loadNet(): Promise<Net> {
   const robotsPath = join(HERE, "..", "trend-radar", "lib", "robots.mjs");
   const httpPath = join(HERE, "..", "trend-radar", "lib", "http.mjs");
@@ -63,50 +63,25 @@ export async function loadNet(): Promise<Net> {
   const robots = (await import(pathToFileURL(robotsPath).href)) as Record<string, unknown>;
   const http = (await import(pathToFileURL(httpPath).href)) as Record<string, unknown>;
   // 레이더 공용 계약(scripts/trend-radar/README.md): createHttp(opts).get(url) → {status, text, finalUrl} · isAllowed(url, {http}) → {allowed}
-  if (typeof http.createHttp === "function" && typeof robots.isAllowed === "function") {
-    type Client = { get(url: string): Promise<{ status: number; text?: string; finalUrl?: string }> };
-    const client = (http.createHttp as (o: Record<string, unknown>) => Client)({ maxRequests: 12, log: (line: string) => console.error(line) });
-    const isAllowed = robots.isAllowed as (url: string, ctx: { http: Client }) => Promise<{ allowed: boolean }>;
-    return {
-      robotsAllowed: async (url) => (await isAllowed(url, { http: client })).allowed === true,
-      fetchText: async (url) => {
-        const r = await client.get(url);
-        return { status: r.status, finalUrl: r.finalUrl ?? url, body: r.text ?? "" };
-      },
-    };
-  }
-  const pick = (mod: Record<string, unknown>, names: string[]) => {
-    for (const n of names) if (typeof mod[n] === "function") return mod[n] as (...a: unknown[]) => Promise<unknown>;
-    const d = mod.default as Record<string, unknown> | undefined;
-    if (d) for (const n of names) if (typeof d[n] === "function") return d[n] as (...a: unknown[]) => Promise<unknown>;
-    return null;
-  };
-  const allowed = pick(robots, ["robotsAllowed", "isAllowed", "isAllowedByRobots", "checkRobots", "allowed"]);
-  const get = pick(http, ["fetchText", "getText", "httpGet", "get", "fetchUrl"]);
-  if (!allowed || !get) throw new Error("trend-radar robots/http 모듈의 함수 이름을 찾지 못함 (robotsAllowed·fetchText 계열)");
+  if (typeof http.createHttp !== "function" || typeof robots.isAllowed !== "function") throw new Error("trend-radar 공용 모듈에 createHttp·isAllowed 가 없음");
+  type Client = { get(url: string): Promise<{ status: number; text?: string; finalUrl?: string }> };
+  const client = (http.createHttp as (o: Record<string, unknown>) => Client)({ maxRequests: 12, log: (line: string) => console.error(line) });
+  const isAllowed = robots.isAllowed as (url: string, ctx: { http: Client }) => Promise<{ allowed: boolean }>;
   return {
-    robotsAllowed: async (url) => {
-      const v = await allowed(url);
-      return typeof v === "boolean" ? v : Boolean((v as { allowed?: boolean })?.allowed);
-    },
+    robotsAllowed: async (url) => (await isAllowed(url, { http: client })).allowed === true,
     fetchText: async (url) => {
-      const v = (await get(url)) as Record<string, unknown> | string;
-      if (typeof v === "string") return { status: 200, finalUrl: url, body: v };
-      return {
-        status: Number(v.status ?? v.statusCode ?? 0),
-        finalUrl: String(v.finalUrl ?? v.url ?? url),
-        body: String(v.body ?? v.text ?? ""),
-      };
+      const r = await client.get(url);
+      return { status: r.status, finalUrl: r.finalUrl ?? url, body: r.text ?? "" };
     },
   };
 }
 
-const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", middot: "·", hellip: "…", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’" };
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", middot: "·", hellip: "…", ndash: "–", mdash: "—", ldquo: "“", rdquo: "”", lsquo: "‘", rsquo: "’" };
 export function decodeEntities(s: string): string {
   return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
     if (e[0] === "#") {
       const code = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : m;
+      return Number.isFinite(code) && code <= 0x10ffff ? String.fromCodePoint(code) : m;
     }
     return ENTITIES[e.toLowerCase()] ?? m;
   });
@@ -189,6 +164,7 @@ export async function snapshotSource(
     const res = await net.fetchText(opts.url);
     if (res.status !== 200) throw new PolicyError(`HTTP ${res.status}: ${redactUrl(opts.url)}`);
     if (!isBriefCitationUrl(res.finalUrl)) throw new PolicyError(`리디렉트 도착지가 허용 호스트 밖: ${redactUrl(res.finalUrl)}`);
+    if (res.finalUrl !== opts.url && !(await net.robotsAllowed(res.finalUrl))) throw new PolicyError(`robots 가 리디렉트 도착지를 막음: ${redactUrl(res.finalUrl)}`);
     const text = htmlToText(res.body);
     record = {
       url: opts.url,

@@ -37,7 +37,7 @@ This file is embedded verbatim in writer-input.json. The scheduled Claude task f
 - `candidate.eventKind` 가 입법예고·행정예고이거나 1차 출처 제목에 입법예고·행정예고·정부안·예산안이 있으면
   `event.kind` 는 입법예고·행정예고·정부안·예산안 중 하나, `event.status` 는 `proposed` 여야 한다(보도자료·확정으로 적으면 SKIP).
 - 미래 시행일을 말하는 문장에는 `예정` 을 쓴다.
-- 표가 미확정 값을 쓰면(`provisional`) 그 값을 확정이라 부르지 않는다. `insurance-rate-change` 의 `base` 기본값은 `2026`(현행)이다 —
+- 표가 미확정 값을 쓰면(`provisional`) 그 값을 확정이라 부르지 않는다. `insurance-rate-change` 의 `base` 기본값은 `2026`(2026년 요율)이다 —
   `2027` 은 꼭 필요할 때만 고르고, 그러면 렌더가 표 설명 끝에 '아직 결정 전' 고지 문장을 자동으로 붙인다(직접 쓰지 않는다).
 
 ## 3. 구성과 분량 — Structure and size
