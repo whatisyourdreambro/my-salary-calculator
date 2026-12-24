@@ -1,9 +1,10 @@
-// Pages release notifications: capture the old sitemap before upload, submit
-// only after exact deployment, purge and non-rendering acceptance. No browser.
+// IndexNow step of the approved local recovery release (pages-release-local.mjs): capture the old sitemap before
+// upload, submit only after exact deployment, purge and non-rendering acceptance. No browser, no command line.
+// Normal publication notifies through pages-cloud-verify.mjs --capture / --submit-indexnow instead.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HOST, readSitemap, planSubmission } from './indexnow-diff.mjs';
@@ -124,7 +125,6 @@ async function runPagesIndexNow(mode, { commit, receiptDirectory: dir, api, env 
   const pins = readReceipt(path.join(dir, 'production-pins.json'));
   const verification = readReceipt(path.join(dir, 'verification.json'));
   assertPagesNotificationVerification(verification, pins, manifest);
-  if (!api) { const { createReleaseApi } = await import('./pages-release.mjs'); api = createReleaseApi(env); }
   const check = async () => {
     const project = assertPagesProject(await api.readProject(), marker);
     assert.equal(configurationHash(project), pins.configurationHash);
@@ -156,16 +156,4 @@ export async function runLocalPagesIndexNow(mode, { commit, receiptDirectory, ap
   assert.equal(localReleaseDirectory(ROOT, commit), receiptDirectory);
   if (mode === 'submit') assert.equal(typeof api?.readProject, 'function');
   return runPagesIndexNow(mode, { commit, receiptDirectory, api, env });
-}
-
-export async function main(args = process.argv.slice(2), env = process.env) {
-  assert.ok(args.length === 1 && ['--capture', '--submit'].includes(args[0]));
-  assert.equal(env.GITHUB_ACTIONS, 'true'); assert.equal(env.GITHUB_REF, 'refs/heads/main');
-  assert.match(env.GITHUB_SHA || '', COMMIT);
-  const dir = path.join(ROOT, '.artifacts/pages-release'); mkdirSync(dir, { recursive: true });
-  return runPagesIndexNow(args[0].slice(2), { commit: env.GITHUB_SHA, receiptDirectory: dir, env });
-}
-
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch(() => { console.error('Pages IndexNow gate failed; inspect retained evidence. No automatic retry.'); process.exitCode = 1; });
 }

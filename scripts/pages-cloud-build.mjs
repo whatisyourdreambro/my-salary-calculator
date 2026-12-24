@@ -219,7 +219,11 @@ export async function verifyCloudBuildApproval(commit, get, known) {
     assert.ok(Number.isSafeInteger(id) && id > 0, 'Known workflow ids must be positive safe integers');
   let requestCategory = 'main-ref';
   try {
-    assert.equal((await get(`${PREFIX}commits/main`, requestCategory)).sha, commit, 'Main moved; stop native publication');
+    // Read the ref, not commits/main: that answer carries the patches of up to 300 changed files, so one large commit
+    // or merge at the tip of main could pass the 2 MiB response bound and stop an approved build (run #29 stopped on such a bound).
+    const main = await get(`${PREFIX}git/ref/heads/main`, requestCategory);
+    assert.equal(main.ref, 'refs/heads/main'); assert.equal(main.object?.type, 'commit');
+    assert.equal(main.object.sha, commit, 'Main moved; stop native publication');
     requestCategory = 'production-ref';
     assert.equal((await get(`${PREFIX}git/ref/heads/${CLOUD_BUILD_BRANCH}`, requestCategory)).object?.sha, commit, 'Production ref does not match this build');
     const workflow = async (name, category) => {

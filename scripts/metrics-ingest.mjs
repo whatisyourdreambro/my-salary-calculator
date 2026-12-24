@@ -18,7 +18,7 @@
 //   node scripts/metrics-ingest.mjs --selftest
 //
 // 입력(UTF-8, BOM 허용, 영문/한글 UI 모두):
-//   gsc-coverage — 서치콘솔 '색인 생성 → 페이지' 내보내기 zip 의 표.csv(사유·페이지 수) / 차트.csv(날짜·색인 생성됨·색인 안 됨)
+//   gsc-coverage — 서치콘솔 '색인 생성 → 페이지' 내보내기 zip 의 표.csv(사유·페이지 수, 실제 파일 이름은 '심각한 문제.csv') / 차트.csv(날짜·색인 생성됨·색인 안 됨)
 //                  + 사유별 상세 내보내기(URL·최종 크롤링). 파일 종류는 헤더로 자동 판별.
 //                  URL 목록은 --not-indexed / --indexed 로 역할을 지정(위치 인자로 준 URL 목록은 미색인으로 간주).
 //                  섹션 색인률: 색인·미색인 URL 목록이 모두 있으면 색인/(색인+미색인), 아니면 --section-total 로 1−미색인/전체.
@@ -54,7 +54,7 @@
 //   시작일은 【추정】으로만 쓴다 — 2025-11-27 은 운영자가 고른 내보내기 경계일이고 실슬롯 최초 투입은 1720efc(2025-11-24)다.
 //   창 판정이 필요하면 CSV 를 다시 읽지 말고 **날짜 지정 units CSV** 또는 '날짜 및 광고 단위' 교차 보고서를 요청할 것.
 
-import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdtempSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
@@ -106,7 +106,8 @@ function usage() {
   );
 }
 
-// 따옴표 대응 CSV 파서 (셀 내 쉼표·줄바꿈·"" 이스케이프) — gsc-snipe.mjs 와 동일 구현
+// 따옴표 대응 CSV 파서 (셀 내 쉼표·줄바꿈·"" 이스케이프). 빈 줄은 [""] 로 남긴다 — loadTable 이 빈 줄을 표의 끝으로 읽는다
+// (빈 줄을 버리면 GA4 내보내기 뒤쪽의 두 번째 표가 첫 표에 합쳐진다).
 function parseCsv(text) {
   const rows = [];
   let row = [];
@@ -129,12 +130,11 @@ function parseCsv(text) {
       row.push(cell);
       cell = "";
     } else if (ch === "\n" || ch === "\r") {
-      if (cell !== "" || row.length) {
-        row.push(cell);
-        rows.push(row);
-        row = [];
-        cell = "";
-      }
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
     } else {
       cell += ch;
     }
@@ -191,7 +191,8 @@ function isoDate(raw) {
   const y = +m[1];
   const mo = +m[2];
   const d = +m[3];
-  if (y < 2000 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  // 그 달의 마지막 날까지만 — 2026-02-31 같은 없는 날짜는 거부
+  if (y < 2000 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > new Date(Date.UTC(y, mo, 0)).getUTCDate()) return null;
   return `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
 
@@ -275,7 +276,12 @@ function inSection(u, prefix) {
   } catch {
     /* 경로만 온 경우 */
   }
-  return p.startsWith(prefix) || decodeURIComponent(p).startsWith(prefix);
+  if (p.startsWith(prefix)) return true;
+  try {
+    return decodeURIComponent(p).startsWith(prefix);
+  } catch {
+    return false; // 깨진 퍼센트 인코딩 URL 한 줄 때문에 전체 집계가 멈추지 않게 한다
+  }
 }
 
 // 사유 이름 축약(로그 셀용) — 알 수 없는 사유는 앞 16자
@@ -284,12 +290,13 @@ function shortReason(reason) {
   if (r.startsWith("발견됨") || r.startsWith("discovered")) return "발견됨-미색인";
   if (r.startsWith("크롤링됨") || r.startsWith("crawled")) return "크롤링됨-미색인";
   if (r.includes("noindex")) return "noindex";
+  if (r.includes("소프트 404") || r.includes("soft 404")) return "soft404"; // '404' 보다 먼저 봐야 한다
   if (r.includes("404") || r.includes("찾을 수 없음") || r.includes("not found")) return "404";
   if (r.includes("리디렉션") || r.includes("redirect")) return "리디렉션";
   if (r.includes("대체 페이지") || r.includes("alternate page")) return "대체(canonical)";
   if (r.includes("중복") || r.includes("duplicate")) return "중복";
-  if (r.includes("차단") || r.includes("blocked")) return "robots차단";
-  if (r.includes("소프트 404") || r.includes("soft 404")) return "soft404";
+  if (r.includes("robots")) return "robots차단";
+  if (r.includes("차단") || r.includes("blocked")) return `차단(${(r.match(/401|403|4xx/) ?? ["기타"])[0]})`;
   return reason.length > 16 ? reason.slice(0, 16) + "…" : reason;
 }
 
@@ -390,6 +397,7 @@ function groupOf(sourceMedium) {
 }
 
 function cmdGa4Sources(pos, opts) {
+  if (pos.length > 1) fail(`ga4-sources 는 CSV 를 1개만 받습니다(${pos.length}개 받음) — 나머지가 조용히 빠지지 않게 멈춥니다`);
   const t = loadTable(pos[0], "GA4 소스/매체 CSV");
   const h = t.header;
   let iDim = findCol(h, ["세션 소스/매체", "세션 소스 / 매체", "session source / medium", "session source/medium", "소스/매체", "source / medium", "source/medium"]);
@@ -746,6 +754,7 @@ function selftest() {
   check("저장소 안 로그: 방향어 허용", repoLogViolation(DEFAULT_LOG, { adsense: "하락(비공개)" }) === null);
   check("저장소 안 로그: 숫자 든 --adsense 거부", repoLogViolation(DEFAULT_LOG, { adsense: "RPM " + String(3) }) !== null);
 
+  rmSync(tmp, { recursive: true, force: true });
   const ok = checks.every(Boolean);
   console.log(`\n[selftest] ${checks.filter(Boolean).length}/${checks.length} → ${ok ? "PASS" : "FAIL"}`);
   process.exit(ok ? 0 : 1);
