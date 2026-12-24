@@ -24,7 +24,7 @@ import NumberInput from "@/components/NumberInput";
 import DepositCalculator from "@/components/calculators/DepositCalculator";
 import LoanCalculator from "@/components/calculators/LoanCalculator";
 import MathCalculators from "@/components/calculators/MathCalculators";
-import { AgeCalculator, WorkDayCalculator } from "@/components/calculators/date/DateCalculators";
+import { AgeCalculator, DDayCalculator, WorkDayCalculator } from "@/components/calculators/date/DateCalculators";
 import { DutchPayCalculator, FuelCostCalculator, UnitConverter } from "@/components/calculators/life/LifeCalculators";
 import DsrCalculator from "@/components/calculators/real-estate/DsrCalculator";
 import LtvCalculator from "@/components/calculators/real-estate/LtvCalculator";
@@ -85,6 +85,18 @@ describe("0·빈칸으로 다시 계산하면 앞 결과를 남기지 않는다"
     expect(status(draw(component))).toBe("");
   });
 
+  it.each([
+    ["D-Day", DDayCalculator, ["2026-12-25"], "결과 D"],
+    ["만 나이", AgeCalculator, ["1990-01-01"], "만 나이 "],
+    ["영업일", WorkDayCalculator, ["2026-12-28", "2026-12-28"], "공휴일 0일"],
+  ] as [string, () => unknown, string[], string][])("%s: 날짜를 지우고 다시 누르면 앞 결과가 사라진다", (_name, component, dates, expected) => {
+    state.values = [...dates];
+    press(draw(component), "계산하기");
+    expect(status(draw(component))).toContain(expected);
+    state.values[0] = "";
+    press(draw(component), "계산하기");
+    expect(status(draw(component))).toBe("");
+  });
   it("만 나이: 앞날 생년월일은 음수 나이 대신 안내", () => {
     const alert = vi.fn();
     vi.stubGlobal("alert", alert);
@@ -138,9 +150,9 @@ describe("/salary·/monthly 의 표 링크는 요율 포인터 연도를 따른�
     expect(src).not.toMatch(/["`]\/table\/20\d\d\/(?:annual|monthly)/);
     for (const year of [2026, 2027]) expect(existsSync(`src/app/table/${year}/${unit}/page.tsx`)).toBe(true);
   });
-  it("월급 FAQ 는 위쪽 환산표를 '위쪽'이라고 부른다", () => {
+  it("월급 FAQ 가 가리키는 환산표는 FAQ 보다 위에 있다", () => {
     const src = readFileSync("src/app/monthly/[amount]/page.tsx", "utf8");
-    expect(src).toContain("위쪽의 상여금 포함 연봉 환산표에서");
+    expect(src).toContain("위의 상여금 포함 연봉 환산표에서 확인하세요.");
     expect(src.indexOf("상여금 포함 연봉 환산표 — 월급")).toBeLessThan(src.indexOf(">자주 묻는 질문</h2>"));
   });
 });
