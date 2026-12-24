@@ -96,6 +96,7 @@ describe("지역·업계 자료의 회사 이름", () => {
     expect(all).not.toMatch(/한진해운|한국감정원|기아자동차|대우조선해양|기획재정부|대구은행/);
     expect(chips("ulsan")).not.toContain("한국가스공사");
     expect(chips("gwangju")).not.toContain("한국전력공사");
+    expect(chips("busan")).toEqual(["부산은행(BNK)", "HMM", "롯데백화점 부산점", "부산도시공사"]);
     expect(chips("jeonbuk")).not.toContain("두산에너빌리티");
     expect(chips("chungbuk")).toEqual(["SK하이닉스(청주)", "LG화학(청주)", "에코프로비엠", "충북도청"]);
     expect(chips("yeouido")).toEqual(["키움증권", "한국투자증권", "KB증권", "한화생명", "NH투자증권"]);
