@@ -47,7 +47,6 @@ export default function PensionHikeClient() {
             aria-describedby="ph-input-help"
             className="w-full rounded-xl px-4 py-4 text-2xl font-black focus:outline-none transition pr-9"
             style={{ backgroundColor: "hsl(var(--accent))", border: "2px solid #0145F2", color: "hsl(var(--link))" }}
-            aria-label="월급"
           />
           <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-electric">원</span>
         </div>
@@ -66,7 +65,7 @@ export default function PensionHikeClient() {
           <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: "rgba(255,255,255,0.65)" }}>
             2027년 1월부터 매달 더 내는 연금보험료
           </p>
-          <div className="text-5xl sm:text-6xl font-black tracking-tight text-white" style={{ letterSpacing: "-0.04em" }}>
+          <div aria-live="polite" className="text-5xl sm:text-6xl font-black tracking-tight text-white" style={{ letterSpacing: "-0.04em" }}>
             {r ? `+${fmt(r.diffMonthly)}원` : "입력 대기"}
           </div>
           <p className="text-sm font-bold mt-1" style={{ color: "rgba(255,255,255,0.7)" }}>

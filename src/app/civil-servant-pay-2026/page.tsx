@@ -85,12 +85,12 @@ const FAQ_ITEMS = [
   {
     question: "2026년 공무원 봉급 인상률은 얼마인가요?",
     answer:
-      "전체 3.5% 인상으로 2017년 이후 최고 인상률이며, 2년 연속 3%대 인상입니다. 여기에 7~9급 저연차(낮은 호봉) 구간은 추가 3.1%를 더해 최대 6.6% 인상됐습니다. 2025년 12월 30일 국무회의에서 의결돼 2026년 1월 1일부터 시행 중입니다. (출처: 인사혁신처 보도자료)",
+      "전체 3.5% 인상으로 2017년 이후 최고 인상률이며, 2년 연속 3%대 인상입니다. 여기에 7~9급 저연차(낮은 호봉) 구간은 추가 3.1%를 더해 최대 6.6% 인상됐습니다. 2025년 12월 30일 국무회의에서 의결돼 2026년 1월 1일부터 시행됐습니다. (출처: 인사혁신처 보도자료)",
   },
   {
     question: "2026년 9급 공무원 초임(첫 월급)은 실제로 얼마인가요?",
     answer:
-      "봉급표상 9급 1호봉 월 봉급은 2,133,000원이지만, 정액급식비·직급보조비·명절휴가비 등 공통 수당을 합친 초임 보수는 연 3,428만원(월평균 약 286만원)입니다. 2025년 연 3,222만원 대비 약 205만원 올랐습니다. 여기서 4대보험(공무원연금)과 소득세를 공제한 금액이 통장에 들어오는 실수령액입니다. (출처: 인사혁신처 보도자료)",
+      "봉급표상 9급 1호봉 월 봉급은 2,133,000원이지만, 정액급식비·직급보조비·명절휴가비 등 공통 수당을 합친 초임 보수는 연 3,428만원(월평균 약 286만원)입니다. 2025년 연 3,222만원 대비 약 205만원 올랐습니다. 여기서 공무원연금 기여금·건강보험료·소득세를 공제한 금액이 통장에 들어오는 실수령액입니다. (출처: 인사혁신처 보도자료)",
   },
   {
     question: "봉급표 금액이 실수령액인가요?",
@@ -115,7 +115,7 @@ const FAQ_ITEMS = [
   {
     question: "다음 연도 공무원 봉급표는 언제 발표되나요?",
     answer:
-      "이듬해 봉급은 공무원 보수규정 개정과 별표를 확인해야 확정할 수 있습니다. 예산안·보도에 나온 인상률은 확정 봉급표와 구분합니다. 2027년 전망과 확정 일정, 가정에 따른 예상액은 2027 공무원 봉급표 페이지에서 확인할 수 있습니다.",
+      "이듬해 봉급표는 개정 공무원보수규정이 국무회의 의결을 거쳐 공포되면 확정됩니다. 2026년 봉급표는 2025년 12월 30일 의결돼 2026년 1월 2일 공포됐습니다. 2027년 예산(총보수 3.9% 인상)은 2026년 12월 2일 국회를 통과했으며, 예산의 인상률과 호봉별 확정 봉급은 구분해야 합니다. 2027년 호봉별 금액은 2027 공무원 봉급표 페이지에서 확인할 수 있습니다.",
   },
 ];
 
@@ -229,12 +229,12 @@ export default function CivilServantPay2026Page() {
             <table className="w-full text-sm min-w-[560px]">
               <thead>
                 <tr className="border-b-2 border-canvas-200 text-navy">
-                  <th className="py-3 px-2 text-left font-black">호봉</th>
-                  <th className="py-3 px-2 text-right font-black">9급</th>
-                  <th className="py-3 px-2 text-right font-black">8급</th>
-                  <th className="py-3 px-2 text-right font-black">7급</th>
-                  <th className="py-3 px-2 text-right font-black">6급</th>
-                  <th className="py-3 px-2 text-right font-black">5급</th>
+                  <th scope="col" className="py-3 px-2 text-left font-black">호봉</th>
+                  <th scope="col" className="py-3 px-2 text-right font-black">9급</th>
+                  <th scope="col" className="py-3 px-2 text-right font-black">8급</th>
+                  <th scope="col" className="py-3 px-2 text-right font-black">7급</th>
+                  <th scope="col" className="py-3 px-2 text-right font-black">6급</th>
+                  <th scope="col" className="py-3 px-2 text-right font-black">5급</th>
                 </tr>
               </thead>
               <tbody>
@@ -270,7 +270,7 @@ export default function CivilServantPay2026Page() {
             <strong>7~9급 저연차(낮은 호봉) 구간에는 추가 3.1%p를 얹어 최대 6.6%</strong>{" "}
             인상됐습니다. 이 저연차 추가 인상 덕분에 9급 1호봉 초임 보수(봉급+수당)는
             2025년 연 3,222만원에서 2026년 연 3,428만원으로 약 205만원 올랐습니다.
-            (출처: 인사혁신처 보도자료, 2025-12-30) 내년이 궁금하다면{" "}
+            (출처: 인사혁신처 보도자료, 2025-12-30){" "}
             <Link
               href="/civil-servant-pay-2027"
               data-msy-module="pay-full-next"
@@ -383,8 +383,8 @@ export default function CivilServantPay2026Page() {
             <table className="w-full text-sm min-w-[320px]">
               <thead>
                 <tr className="border-b-2 border-canvas-200 text-navy">
-                  <th className="py-3 px-2 text-left font-black">호봉</th>
-                  <th className="py-3 px-2 text-right font-black">순경 · 소방사</th>
+                  <th scope="col" className="py-3 px-2 text-left font-black">호봉</th>
+                  <th scope="col" className="py-3 px-2 text-right font-black">순경 · 소방사</th>
                 </tr>
               </thead>
               <tbody>
@@ -467,7 +467,11 @@ export default function CivilServantPay2026Page() {
           <Link href="/calc/civil-servant-net-pay#general" className="font-bold text-electric hover:underline">
             공무원 월급 실수령액 계산기
           </Link>
-          에서 호봉별로 바로 계산할 수 있습니다.
+          에서 호봉별로 바로 계산할 수 있습니다. 2027년 호봉별 봉급은{" "}
+          <Link href="/civil-servant-pay-2027" className="font-bold text-electric hover:underline">
+            2027 공무원 봉급표
+          </Link>
+          에서 확인하세요.
         </p>
 
         {/* 일반직 9급~1급 전 호봉 전체표 — 본문 칼럼 마지막 광고(위 MultiplexAd)·역링크 다음, 기본 접힘(open 금지)
@@ -524,7 +528,7 @@ export default function CivilServantPay2026Page() {
               <Link href="/firefighter-pay-2026#fire-full-table" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
                 소방
               </Link>{" "}
-              봉급표에서, 내년 인상률(정부 예산안 기준·확정 전)은{" "}
+              봉급표에서, 2027년 인상률과 예상 봉급은{" "}
               <Link href="/civil-servant-pay-2027" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
                 2027 공무원 봉급표 예상
               </Link>

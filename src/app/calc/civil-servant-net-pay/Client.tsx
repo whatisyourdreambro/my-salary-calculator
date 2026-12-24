@@ -183,6 +183,12 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
   );
   const r = useMemo(() => computeCivilNetPay(effective), [effective]);
   const p27 = useMemo(() => previewCivilNetPay2027(effective), [effective]);
+  // 2027 미리보기는 기준소득월액을 늘 추정한다 — 직접 입력했을 때도 2026 쪽을 같은 추정 기준으로 놓고 비교한다.
+  const r26Estimated = useMemo(
+    () => (effective.baseIncomeOverride ? computeCivilNetPay({ ...effective, baseIncomeOverride: null }) : r),
+    [effective, r]
+  );
+  const diff27 = p27 ? p27.net - r26Estimated.net : 0;
 
   const kind = input.kind;
   const soldier = kind === "soldier";
@@ -285,7 +291,7 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
         assumptions={[
           `재직 ${yearsLabel} · 위험근무수당 ${HAZARD_OPTIONS.find(option => option.value === input.hazard)?.label ?? "없음"} · 시간외근무 월 ${input.overtimeHours}시간`,
           `배우자 ${input.spouse ? "있음" : "없음"} · 자녀 ${input.children}명(8~20세 ${input.children8to20}명) · 기타 부양가족 ${input.otherDependents}명`,
-          `기준소득월액 ${effective.baseIncomeOverride ? `${won(effective.baseIncomeOverride)} 직접 입력` : "올해 보수로 추정"} · 원천징수 ${input.withholdingPct}%`,
+          `기준소득월액 ${effective.baseIncomeOverride ? `${won(effective.baseIncomeOverride)} 직접 입력` : "2026년 보수로 추정"} · 원천징수 ${input.withholdingPct}%`,
           `기타 과세 수당 월 ${won(effective.otherTaxableMonthly)} · 기타 비과세 월 ${won(effective.otherNonTaxableMonthly)} · 성과상여금 연 ${won(effective.annualPerformanceBonus ?? 0)}`,
         ]}
         onConfirm={event => {
@@ -446,10 +452,10 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
           <table className="w-full min-w-[480px] text-sm">
             <thead>
               <tr className="border-b border-canvas-200 dark:border-canvas-700 text-left text-xs text-faint-blue">
-                <th className="py-2 pr-2 font-bold">항목</th>
-                <th className="py-2 pr-2 text-right font-bold">금액</th>
-                <th className="py-2 pr-2 font-bold">과세 여부</th>
-                <th className="py-2 font-bold">근거 조문</th>
+                <th scope="col" className="py-2 pr-2 font-bold">항목</th>
+                <th scope="col" className="py-2 pr-2 text-right font-bold">금액</th>
+                <th scope="col" className="py-2 pr-2 font-bold">과세 여부</th>
+                <th scope="col" className="py-2 font-bold">근거 조문</th>
               </tr>
             </thead>
             <tbody>
@@ -562,9 +568,9 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
 
       {p27 && (
         <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6 dark:border-amber-900 dark:bg-amber-950/40">
-          <h2 className="text-lg font-black text-navy dark:text-canvas-50">2027 정부안 미리보기 (확정 아님)</h2>
+          <h2 className="text-lg font-black text-navy dark:text-canvas-50">2027 미리보기 (확정 아님)</h2>
           <p className="mt-1 text-xs font-bold text-amber-800 dark:text-amber-300">
-            정부안 {RAISE_LABEL} · 저연차 추가인상 미반영 · 12월 말 국무회의 확정 전
+            예산 {RAISE_LABEL} · 저연차 추가인상 미반영
           </p>
           <dl className="mt-3 space-y-1.5 text-sm">
             <div className="flex justify-between gap-3">
@@ -580,20 +586,20 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
               <dd className="font-black tabular-nums text-electric">{won(p27.net)}</dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-muted-blue dark:text-canvas-300">2026 대비</dt>
+              <dt className="text-muted-blue dark:text-canvas-300">{r.baseIncomeEstimated ? "2026 대비" : "2026 추정 대비"}</dt>
               <dd className="font-bold tabular-nums text-navy dark:text-canvas-50">
-                {p27.net - r.net >= 0 ? "+" : "−"}
-                {won(Math.abs(p27.net - r.net))}
+                {diff27 >= 0 ? "+" : "−"}
+                {won(Math.abs(diff27))}
               </dd>
             </div>
           </dl>
           <p className="mt-3 text-xs leading-relaxed text-muted-blue dark:text-canvas-300">
             봉급(과 시간외 기준호봉 봉급)에만 인상률을 적용한 시나리오입니다. 수당·간이세액표·기여금 상한은 2026년 값 그대로,
-            건강보험 요율은 2027년 동결 결정을 반영했습니다. 확정 봉급표는{" "}
+            건강보험 요율은 2027년 동결 결정을 반영했습니다. 확정 여부는{" "}
             <Link href="/civil-servant-pay-2027" className="font-bold text-electric hover:underline">
               2027 공무원 봉급표
             </Link>
-            에서 12월 말 갱신합니다.
+            에서 확인하세요.
           </p>
         </section>
       )}
@@ -611,7 +617,7 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
               inputMode="numeric"
               value={baseDraft}
               onChange={(e) => setBaseDraft(e.target.value)}
-              placeholder={fmt(computeCivilNetPay({ ...effective, baseIncomeOverride: null }).baseIncome)}
+              placeholder={fmt(r26Estimated.baseIncome)}
               className="mt-1 h-11 w-full rounded-xl border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-900 px-3 text-base font-bold text-navy dark:text-canvas-50"
             />
           </div>

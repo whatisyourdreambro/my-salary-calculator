@@ -2,7 +2,7 @@
 // 정적 라우트(○) 전용 폴더 — /calc/[slug] 보다 우선하며 simpleCalculators 레지스트리(202종)에는 넣지 않는다.
 // 광고 순서는 /calc/pension-hike-2027 과 같다: CALC_RESULT(Client 결과 직하) → IN_ARTICLE → GUIDE_MID → (layout) COUPANG → HOME_TOP.
 // 본문·FAQ 의 금액은 전부 빌드 시 엔진(civilServantNetPay.ts)·정본 상수에서 계산한다 — 수기 숫자 금지.
-// ★ 갱신 체크포인트: 12월 말 2027 봉급표 확정(미리보기 → 확정) · 1월 수당 규정 개정 · 4월 30일 기준소득월액 평균액 고시.
+// ★ 갱신 체크포인트: 개정 공무원보수규정·수당규정 공포(2027 미리보기 → 확정) · 4월 30일 기준소득월액 평균액 고시.
 
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -73,7 +73,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "공무원연금 기여금 9%와 상한은?",
-    answer: `기여금은 기준소득월액의 9%입니다(공무원연금법 제67조). 기준소득월액은 공무원 전체 평균액의 160%를 넘을 수 없어 2026년 5월~2027년 4월 상한은 ${won(CIVIL_PENSION_2026.cap)}(평균액 ${won(CIVIL_PENSION_2026.avgBaseIncome)} × 160%), 월 기여금 최대는 ${won(MAX_CONTRIBUTION)}입니다. 납부상한은 가입 이력에 따라 33~36년으로 달라집니다. 재직 연수로 자동 판정하지 않으며 공무원연금공단에서 납부완료를 확인한 경우에만 계산기의 납부완료를 선택하세요. 기준소득월액은 전년도 과세소득을 바탕으로 매년 5월 새로 정해지므로 이 계산기는 올해 보수로 추정합니다.`,
+    answer: `기여금은 기준소득월액의 9%입니다(공무원연금법 제67조). 기준소득월액은 공무원 전체 평균액의 160%를 넘을 수 없어 2026년 5월~2027년 4월 상한은 ${won(CIVIL_PENSION_2026.cap)}(평균액 ${won(CIVIL_PENSION_2026.avgBaseIncome)} × 160%), 월 기여금 최대는 ${won(MAX_CONTRIBUTION)}입니다. 납부상한은 가입 이력에 따라 33~36년으로 달라집니다. 재직 연수로 자동 판정하지 않으며 공무원연금공단에서 납부완료를 확인한 경우에만 계산기의 납부완료를 선택하세요. 기준소득월액은 전년도 과세소득을 바탕으로 매년 5월 새로 정해지므로 이 계산기는 2026년 보수로 추정합니다.`,
   },
   {
     question: "정액급식비에도 세금이 붙나요?",
@@ -84,8 +84,8 @@ const FAQ_ITEMS = [
     answer: `명절휴가비는 설과 추석에 각각 월봉급액의 ${pct(CIVIL_HOLIDAY_BONUS_RATE_2026)}(제18조의3), 정근수당은 1월과 7월에 근무연수에 따라 월봉급액의 10~50%(별표 2)가 나옵니다. 9급 1호봉·재직 2년 미만이면 명절휴가비 각 ${won(A.annual.holidayBonusEach)}, 정근수당 각 ${won(A.annual.jeonggeunEach)}(${A.jeonggeunPct}%)입니다. 그 달 소득세는 따로 원천징수되므로 계산기의 일반 달 실수령액과 다릅니다.`,
   },
   {
-    question: "2027년 공무원 월급은 얼마나 오르나요? (정부안)",
-    answer: `2027년 정부 예산안의 공무원 보수 인상률은 ${RAISE}입니다. 단순 적용하면 9급 1호봉 봉급은 ${won(A27?.pay ?? 0)}, 같은 조건 월 실수령액은 약 ${won(A27?.net ?? 0)}으로 추정됩니다. 7~9급 저연차 추가 인상은 수치가 공표되지 않아 반영하지 않았고, 최종 봉급표는 12월 말 국무회의 의결로 확정됩니다.`,
+    question: "2027년 공무원 월급은 얼마나 오르나요?",
+    answer: `2027년 예산(총보수 ${RAISE} 인상)은 2026년 12월 2일 국회를 통과했습니다. 2026년 봉급에 ${RAISE}를 단순 적용하면 9급 1호봉 봉급은 ${won(A27?.pay ?? 0)}, 같은 조건 월 실수령액은 약 ${won(A27?.net ?? 0)}으로 추정됩니다. 7~9급 저연차 추가 인상은 반영하지 않은 금액이며, 직급·호봉별 봉급표는 국무회의 의결과 공포로 확정됩니다.`,
   },
 ];
 
@@ -93,7 +93,7 @@ export const metadata: Metadata = buildToolMetadata({
   name: NAME,
   tagline: "9급·교사·경찰·소방 호봉별 세후 월급",
   description:
-    "공무원 월급 실수령액 계산기. 2026 봉급표(인사혁신처)에 정액급식비 16만원·직급보조비·가족수당을 더하고 공무원연금 기여금 9%·건강보험·소득세를 빼 세후 월급을 계산합니다. 9급 1호봉 예시와 2027 정부안(3.9%) 미리보기 포함.",
+    "공무원 월급 실수령액 계산기. 2026 봉급표(인사혁신처)에 정액급식비 16만원·직급보조비·가족수당을 더하고 공무원연금 기여금 9%·건강보험·소득세를 빼 세후 월급을 계산합니다. 9급 1호봉 예시와 2027 인상률(3.9%) 미리보기 포함.",
   path: PATH,
   keywords: [
     "공무원 실수령액",
@@ -120,7 +120,7 @@ export default function CivilServantNetPayPage() {
               "호봉별 봉급 + 정액급식비·직급보조비·가족수당·정근수당 가산금",
               "공무원연금 기여금 9%·건강보험·장기요양·소득세 공제",
               "교사 교직수당·담임, 경찰·소방 위험근무수당, 시간외근무수당",
-              "2027 정부안 인상률 미리보기",
+              "2027 인상률 미리보기",
             ],
             dateModified: staticRouteLastModified("/calc/civil-servant-net-pay"),
           }),
@@ -157,9 +157,9 @@ export default function CivilServantNetPayPage() {
               <table className="w-full min-w-[480px] text-sm">
                 <thead>
                   <tr className="border-b border-canvas-200 dark:border-canvas-700 text-left text-xs text-faint-blue">
-                    <th className="py-2 pr-3 font-bold">수당</th>
-                    <th className="py-2 pr-3 font-bold">월 금액</th>
-                    <th className="py-2 font-bold">조문 (공무원수당 등에 관한 규정)</th>
+                    <th scope="col" className="py-2 pr-3 font-bold">수당</th>
+                    <th scope="col" className="py-2 pr-3 font-bold">월 금액</th>
+                    <th scope="col" className="py-2 font-bold">조문 (공무원수당 등에 관한 규정)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -210,10 +210,10 @@ export default function CivilServantNetPayPage() {
               </li>
             </ul>
 
-            <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">2027 정부안 {RAISE}는 확정이 아닙니다</h2>
+            <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">2027 인상률 {RAISE} 적용 예상액</h2>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              2027년 정부 예산안의 보수 인상률 {RAISE}를 단순 적용하면 9급 1호봉 봉급은 {won(A27?.pay ?? 0)}, 같은 조건 실수령액은 약 {won(A27?.net ?? 0)}
-              입니다. 저연차 추가 인상 폭은 아직 공표되지 않았고, 확정 봉급표는 12월 말 국무회의 의결 뒤 나옵니다. 급수·호봉별 전망은{" "}
+              2027년 예산의 보수 인상률 {RAISE}를 단순 적용하면 9급 1호봉 봉급은 {won(A27?.pay ?? 0)}, 같은 조건 실수령액은 약 {won(A27?.net ?? 0)}
+              입니다. 저연차 추가 인상은 뺐고, 확정 봉급표는 국무회의 의결 뒤 나옵니다. 급수·호봉별 전망은{" "}
               <Link href="/civil-servant-pay-2027" className="text-electric font-bold hover:underline">
                 2027 공무원 봉급표
               </Link>
