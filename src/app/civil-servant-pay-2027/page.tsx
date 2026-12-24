@@ -196,8 +196,8 @@ export default function CivilServantPay2027Page() {
           {/* 첫 답변(광고 위) — 제자리 교체만, 글자 수는 이전 리드 이하 유지 (B20 2026-09-25) */}
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             <strong>2027년 공무원 보수 인상률은 국회 통과 예산 기준 {pct}%</strong>입니다.
-            봉급표는 공포로 확정됩니다. 2026년 봉급에 적용하면 9급 1호봉 기본 봉급은
-            약 {fmt(g9h1)}원이며, 수당·공제 전 예상치입니다.
+            봉급표는 공포로 확정됩니다. 2026년 봉급에 적용하면 9급 1호봉 봉급은
+            약 {fmt(g9h1)}원, 수당·공제 전 예상치입니다.
           </p>
           <p className="mt-3 text-xs text-muted-blue leading-6">
             자료 확인일: 2026-12-25 · 기준 봉급: <a href="https://www.mpm.go.kr/mpm/info/resultPay/bizSalary/2026/" className="text-electric underline" target="_blank" rel="noopener noreferrer">인사혁신처 2026년 봉급표</a>
