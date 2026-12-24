@@ -2465,7 +2465,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "en",
-  "contentChars": 4734
+  "contentChars": 4735
  },
  {
   "slug": "health-insurance-2026-guide",
