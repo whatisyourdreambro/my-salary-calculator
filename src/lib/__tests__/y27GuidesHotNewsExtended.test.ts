@@ -12,8 +12,6 @@ const text = (slug: string) => {
 describe("hot-news-2026-extended 사실관계", () => {
   it("외국인 단일세율은 2026년 19%, 2027년부터 21%(지방세 포함 20.9%·23.1%)", () => {
     const t = text("foreign-flat-tax-19-2026");
-    expect((19 * 1.1).toFixed(1)).toBe("20.9");
-    expect((21 * 1.1).toFixed(1)).toBe("23.1");
     for (const s of ["2027년부터 21%", "20.9%", "23.1%", "2029년 말까지 첫 근무 시작"]) expect(t).toContain(s);
     expect(t).not.toContain("약 2억+");
   });
@@ -27,6 +25,18 @@ describe("hot-news-2026-extended 사실관계", () => {
     expect(f).toContain("매매차익: 15.4%");
     expect(f).not.toContain("회피 가능");
     expect(text("fund-sell-timing-tax-2026")).not.toContain("회피 가능");
+  });
+
+  it("종부세 공동명의 공제는 2027년분부터 비거주면 1인당 6억원(종합부동산세법 제8조제1항제2호)", () => {
+    const t = text("newlywed-joint-ownership-2026");
+    expect(t).toContain("2027년분부터 단독 거주 14억, 공동 비거주 6억씩");
+    expect(t).not.toContain("(12억 공제·세액공제)");
+    expect(text("newlywed-asset-tax-saving-2026")).toContain("2026년분 종부세는 인별 9억원");
+  });
+
+  it("분배락 전 매도 비과세는 ETF로 한정하고, 농지 감면은 보유가 아니라 경작 기간이다", () => {
+    expect(text("fund-sell-timing-tax-2026")).not.toContain("국내 주식형은 분배락");
+    expect(text("farmland-forest-capital-gains-2026")).not.toContain("8년 이상 보유");
   });
 
   it("승계 입주권 차익 3억원(3년 보유)의 세금", () => {
