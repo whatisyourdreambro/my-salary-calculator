@@ -9,9 +9,9 @@ import ToolExplainerSection from "@/components/ToolExplainerSection";
 import { GuideMidAd } from "@/components/AdPlacement";
 const FORTUNES = {
  "재물운": [
- "재미로 보는 올해의 키워드는 신중함입니다. 실제 투자 시기와 자산 비중은 운세 결과로 정하지 말고, 자신의 목표와 감당할 수 있는 위험을 함께 살펴보세요.",
+ "재미로 보는 키워드는 신중함입니다. 실제 투자 시기와 자산 비중은 운세 결과로 정하지 말고, 자신의 목표와 감당할 수 있는 위험을 함께 살펴보세요.",
  "뜻밖의 수입이 3분기에 들어올 가능성이 높습니다. 단, 한 번에 몰아치는 투자보다 적립식이 긍정적인 결과를 가져옵니다.",
- "올해는 재물이 모이는 해입니다. 이미 보유한 자산을 다각화하고, 새로운 파생 수입원을 만드는 것이 중요합니다.",
+ "재물이 모이는 해입니다. 이미 보유한 자산을 다각화하고, 새로운 파생 수입원을 만드는 것이 중요합니다.",
  ],
  "커리어운": [
  "직장에서의 승진 또는 이직 기회가 찾아오는 시기입니다. 준비된 자에게 기회가 오듯, 포트폴리오 정비와 네트워킹이 핵심입니다.",
@@ -19,7 +19,7 @@ const FORTUNES = {
  "새로운 사람과의 만남이 커리어에 큰 전환점을 만들어 줍니다. 업계 모임이나 세미나 참여를 적극 고려해 보세요.",
  ],
  "연봉운": [
- "올해 연봉 협상은 6월 이전에 적극적으로 나서는 것이 길하다 봅니다. 시장 시세 데이터를 충분히 준비하고 협상 자리에 임하세요.",
+ "연봉 협상은 6월 이전에 적극적으로 나서는 것이 길하다 봅니다. 시장 시세 데이터를 충분히 준비하고 협상 자리에 임하세요.",
  "성과 기반의 보상 구조를 요구하는 것이 유리합니다. 기본급 인상보다 성과급, 주식보상 등의 협상이 더 큰 실익을 가져올 수 있습니다.",
  "이직을 통한 연봉 인상이 재직 인상보다 큰 결과를 만들어 내는 해입니다. 최소 2군데 이상 복수 지원하여 레버리지를 활용하세요.",
  ],
@@ -27,6 +27,12 @@ const FORTUNES = {
 
 const ZODIAC_NAMES = ["쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양", "원숭이", "닭", "개", "돼지"];
 const ELEMENTS = ["목(木)", "화(火)", "토(土)", "금(金)", "수(水)"];
+
+// 1월생은 입춘(2월 4일 무렵) 전이라 앞 해의 띠·오행으로 본다. 2월생은 날짜를 받지 않아 그해 띠로 둔다.
+const zodiacOf = (birthYear: number, birthMonth: number) => {
+ const index = (birthMonth === 1 ? birthYear - 1 : birthYear) - 4;
+ return { zodiac: ZODIAC_NAMES[index % 12], element: ELEMENTS[Math.floor((index % 10) / 2)] };
+};
 
 const MIN_BIRTH_YEAR = 1900;
 const MAX_BIRTH_YEAR = 2026;
@@ -50,10 +56,7 @@ export default function FinancialFortunePage() {
 
  const calculate = () => {
  if (!validYear) return;
- // 1월은 입춘(2월 4일 무렵) 전이라 앞 해의 띠·오행이다. 2월생은 날짜를 받지 않아 그해 띠로 둔다.
- const zodiacYear = birthMonth === 1 ? birthYear - 1 : birthYear;
- const zodiac = ZODIAC_NAMES[(zodiacYear - 4) % 12];
- const element = ELEMENTS[Math.floor(((zodiacYear - 4) % 10) / 2)];
+ const { zodiac, element } = zodiacOf(birthYear, birthMonth);
 
  const moneyFortune = FORTUNES["재물운"][(birthYear * 3 + birthMonth) % 3];
  const careerFortune = FORTUNES["커리어운"][(birthYear + birthMonth * 7) % 3];
@@ -174,7 +177,7 @@ export default function FinancialFortunePage() {
  {/* lens-meta-F10 (2026-11-13): 설명 글은 마지막 광고(PageFooterAds) 아래 */}
  <ToolExplainerSection path="/fortune-2026" />
  <p className="mx-auto -mt-6 mb-10 max-w-3xl px-4 text-sm leading-7 text-muted-foreground sm:px-6">
- 1월에 태어난 분은 입춘(2월 4일 무렵) 전이라 앞 해의 띠로 보여 드립니다. 예를 들어 1990년 1월생은 말띠가 아니라 뱀띠입니다. 2월생은 태어난 날에 따라 띠가 다를 수 있습니다.
+ 이 화면은 입춘(2월 4일 무렵)을 띠가 바뀌는 날로 봅니다. 그래서 1월에 태어난 분은 앞 해의 띠로 보여 드립니다(예: 1990년 1월생은 뱀띠). 음력 설을 기준으로 하면 1월 말이나 2월에 태어난 분은 띠가 다를 수 있습니다.
  </p>
  </main>
  );

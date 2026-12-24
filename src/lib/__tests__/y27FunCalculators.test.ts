@@ -22,18 +22,20 @@ import IQTestClient from "@/app/fun/iq-test/IQTestClient";
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 const fireSource = read("src/app/fire-calculator/page.tsx");
 
-/** 실제 라우트의 계산 함수를 꺼내 실행한다(fireLifeEvents.test.ts 와 같은 방식). */
-function loadFireCalculation() {
-  const ast = ts.createSourceFile("page.tsx", fireSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-  const wanted = new Set(["parseNumber", "strategyReturns", "calculateFireDate"]);
+/** 실제 라우트의 계산 함수를 꺼내 실행한다(fireLifeEvents.test.ts 와 같은 방식). 마지막 이름이 돌려줄 함수다. */
+function loadFromPage<T>(source: string, names: string[]): T {
+  const ast = ts.createSourceFile("page.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const wanted = new Set(names);
   const picked = ast.statements.filter((s) => ts.isVariableStatement(s)
     && s.declarationList.declarations.some((d) => ts.isIdentifier(d.name) && wanted.has(d.name.text)));
   expect(picked).toHaveLength(wanted.size);
   const code = ts.transpileModule(picked.map((s) => s.getText(ast)).join("\n"), {
     compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.None },
   }).outputText;
-  return new Function(`${code}\nreturn calculateFireDate;`)() as (inputs: Record<string, string>, events: unknown[]) => Record<string, number>;
+  return new Function(`${code}\nreturn ${names.at(-1)};`)() as T;
 }
+const loadFireCalculation = () => loadFromPage<(inputs: Record<string, string>, events: unknown[]) => Record<string, number> | null>(
+  fireSource, ["parseNumber", "strategyReturns", "calculateFireDate"]);
 
 describe("FIRE 총 수익", () => {
   it("지출 이벤트는 투자 수익에서 빼지 않는다", () => {
@@ -42,13 +44,23 @@ describe("FIRE 총 수익", () => {
       currentAge: "30", monthlySpending: "3,000,000", currentSavings: "890,000,000", monthlySavings: "1,000,000",
       salaryGrowthRate: "5", investmentStrategy: "balanced", customReturn: "", retirementIncome: "0", withdrawalRate: "4",
     };
-    const plain = calculate(inputs, []);
-    const spent = calculate(inputs, [{ year: 1, type: "oneTimeExpense", amount: "5,000,000", description: "" }]);
+    const plain = calculate(inputs, [])!;
+    const spent = calculate(inputs, [{ year: 1, type: "oneTimeExpense", amount: "5,000,000", description: "" }])!;
     expect(plain.yearsToFire).toBe(1);
     expect(spent.yearsToFire).toBe(1);
     expect(plain.totalReturns).toBe(62_300_000); // 8억 9,000만원 x 7%
     expect(spent.totalReturns).toBe(plain.totalReturns);
     expect(spent.totalContributions).toBe(plain.totalContributions);
+  });
+
+  it("목표 생활비를 비우면(0원) '은퇴 가능'이 아니라 입력 안내, 추가 소득이 생활비를 덮으면 0년", () => {
+    const calculate = loadFireCalculation();
+    const inputs = {
+      currentAge: "30", monthlySpending: "0", currentSavings: "50,000,000", monthlySavings: "1,500,000",
+      salaryGrowthRate: "5", investmentStrategy: "balanced", customReturn: "", retirementIncome: "0", withdrawalRate: "4",
+    };
+    expect(calculate(inputs, [])).toBeNull();
+    expect(calculate({ ...inputs, monthlySpending: "3,000,000", retirementIncome: "3,000,000" }, [])?.yearsToFire).toBe(0);
   });
 });
 
@@ -84,9 +96,21 @@ describe("첫 화면은 서버 HTML 에서 바로 보인다", () => {
 });
 
 describe("운세 입력", () => {
-  it("1월생은 앞 해의 띠, 결과의 출생 연도는 누른 때의 값, 범위 밖 연도는 누를 수 없다", () => {
+  it.each([
+    [1990, 1, "뱀", "토(土)"], // 기사년
+    [1990, 2, "말", "금(金)"], // 경오년
+    [1984, 6, "쥐", "목(木)"], // 갑자년
+    [1900, 1, "돼지", "토(土)"], // 기해년 — 입력 하한
+    [2026, 12, "말", "화(火)"], // 병오년 — 입력 상한
+  ])("%i년 %i월생은 %s띠", (year, month, zodiac, element) => {
+    const zodiacOf = loadFromPage<(y: number, m: number) => { zodiac: string; element: string }>(
+      read("src/app/fortune-2026/page.tsx"), ["ZODIAC_NAMES", "ELEMENTS", "zodiacOf"]);
+    expect(zodiacOf(year, month)).toEqual({ zodiac, element });
+  });
+
+  it("결과의 출생 연도는 누른 때의 값, 범위 밖 연도는 누를 수 없다, 해가 바뀌면 틀리는 '올해'가 없다", () => {
     const src = read("src/app/fortune-2026/page.tsx");
-    expect(src).toContain("birthMonth === 1 ? birthYear - 1 : birthYear");
+    expect(src).not.toContain("올해");
     expect(src).toContain("{result.birthYear}년생");
     expect(src).toContain("disabled={!validYear}");
     expect(renderToStaticMarkup(createElement(FinancialFortunePage))).toMatch(/<label for="ms-fortune-2026-field-1"/);
