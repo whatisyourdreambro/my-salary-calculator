@@ -191,7 +191,7 @@ export default function HyundaiMobisBonusPage() {
                   <li>• 현대차 8/31 <strong>가결</strong>(성과금 400%·1,270만, 주식 15주)</li>
                 </ul>
                 <p className="text-xs text-faint mt-2">
-                  더팩트 2026-08-26·09-04 보도, 주식 지급은 DART 10/30 공시.
+                  더팩트 2026-08-26·09-04 보도, 주식 지급은 DART 11/30 공시.
                 </p>
               </article>
             </div>
