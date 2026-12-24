@@ -42,8 +42,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "src");
 const APP = path.join(SRC, "app");
 const ALLOW_FILE = path.join(ROOT, "scripts", "ad-audit-allow.json");
@@ -51,9 +52,10 @@ const DIFF_MODE = process.argv.includes("--diff");
 // --base <ref>: diff 게이트의 기준 커밋(기본 HEAD = 작업 트리 미커밋분만). 이미 커밋된 배치를 사후 평가할 때
 // `--diff --base <배치 직전 커밋>` (2026-09-12 리뷰: HEAD 고정이라 커밋 후 실행한 --diff 는 아무 삽입도 보지 못했다).
 const BASE_IDX = process.argv.indexOf("--base");
-const DIFF_BASE = BASE_IDX > -1 && process.argv[BASE_IDX + 1] ? process.argv[BASE_IDX + 1] : "HEAD";
+// 값이 비면(빈 변수를 넘긴 경우 등) HEAD 로 바꾸지 않고 멈춘다 — HEAD 비교는 커밋된 삽입을 하나도 보지 못한 채 통과한다(2026-12-25).
+const DIFF_BASE = BASE_IDX > -1 ? process.argv[BASE_IDX + 1] || "" : "HEAD";
 if (DIFF_BASE.startsWith("-") || !/^[\w./~^-]+$/.test(DIFF_BASE)) {
-  console.error("--base 값이 올바르지 않습니다:", DIFF_BASE);
+  console.error("--base 값이 올바르지 않습니다:", DIFF_BASE || "(비어 있음)");
   process.exit(1);
 }
 // CI 판정 — GitHub Actions 는 CI=true 를 넣는다. "false"/"0" 은 로컬 취급.
@@ -110,8 +112,10 @@ function parseFile(absPath) {
   // import 해석: 상대경로 + "@/" 별칭. .tsx 만 재귀 대상 (광고 JSX 는 .tsx 에만 존재).
   // 정적 import 와 dynamic `import("...")`(next/dynamic 지연 로드 포함) 모두 매칭 —
   // 기존 `import\s` 는 dynamic 형태를 놓쳐 지연 로드된 서브트리의 광고를 미탐했다.
+  // `export { default } from "./X"` 처럼 이름만 넘기는 파일도 따라간다(2026-12-25).
   const imports = [];
-  const importRe = /import\s*(?:\(\s*)?[^"'()]*["'](\.{1,2}\/[^"']+|@\/[^"']+)["']/g;
+  const importRe =
+    /(?:import\s*(?:\(\s*)?[^"'()]*|export\s*(?:\*|\{[^}]*\})[^"'();]*from\s*)["'](\.{1,2}\/[^"']+|@\/[^"']+)["']/g;
   let im;
   while ((im = importRe.exec(text))) {
     const spec = im[1];
@@ -130,16 +134,25 @@ function parseFile(absPath) {
   return parsed;
 }
 
-// page 서브트리 수집 (재귀 깊이 3 — page → Client → 공유 컴포넌트 → 하위)
-function collectSubtree(entry, depth = 0, visited = new Set()) {
-  if (visited.has(entry) || depth > 3) return [];
-  visited.add(entry);
-  // 광고 정의 파일 자체는 제외. PageFooterAds 는 SLOT_OF 매핑이 사용처에서 이미
-  // 계상하므로 파일 내부로 재귀하면 이중 카운트가 된다 — 제외 필수.
-  if (/AdPlacement\.tsx$|CoupangBanner\.tsx$|CoupangBannerCore\.tsx$|AffiliateSlot\.tsx$|PageFooterAds\.tsx$/.test(entry)) return [];
-  const { imports } = parseFile(entry);
-  const files = [entry];
-  for (const imp of imports) files.push(...collectSubtree(imp, depth + 1, visited));
+// 광고 정의 파일 — 서브트리 수집에서 제외(PageFooterAds 는 SLOT_OF 매핑이 사용처에서 이미 계상하므로 파일
+// 내부로 들어가면 이중 카운트가 된다). 7) 넓은 창 후보에서도 제외한다(내부 재배열은 광고 코드 변경 승인 절차가 따로 잡는다).
+const AD_DEF_FILE_RE = /AdPlacement\.tsx$|CoupangBanner\.tsx$|CoupangBannerCore\.tsx$|AffiliateSlot\.tsx$|PageFooterAds\.tsx$/;
+
+// page 서브트리 수집 — import 를 끝까지 따라간다. 종전에는 3단계에서 끊었고, 긴 경로로 먼저 만난 파일은
+// 가까운 경로가 있어도 그 아래를 보지 않아 깊은 곳의 광고가 빠질 수 있었다(2026-12-25, 바꾼 날 결과는 전 라우트 동일).
+function collectSubtree(entry) {
+  const files = [];
+  const visited = new Set([entry]);
+  const queue = [entry];
+  for (const file of queue) {
+    if (AD_DEF_FILE_RE.test(file)) continue;
+    files.push(file);
+    for (const imp of parseFile(file).imports) {
+      if (visited.has(imp)) continue;
+      visited.add(imp);
+      queue.push(imp);
+    }
+  }
   return files;
 }
 
@@ -218,6 +231,8 @@ if (fs.existsSync(ALLOW_FILE)) {
 }
 const isAllowed = (route, slot) =>
   allow.some((a) => a.route === route && a.slot === slot);
+// 실제로 충돌을 덮은 슬롯 예외 — 하나도 덮지 않는 예외는 나중의 진짜 충돌을 숨기므로 WARN 으로 알린다.
+const usedAllow = new Set();
 // 승인된 통째 삭제 파일 (repo 상대 경로) — --diff 의 광고 유닛 삭제 경고 전용
 const retiredFiles = new Set(allow.filter((a) => a.deletedFile).map((a) => a.deletedFile));
 
@@ -247,7 +262,8 @@ for (const page of findPages(APP)) {
   for (const [slot, us] of bySlot) {
     // 같은 파일 같은 줄 중복 제거 후 실사용 2곳 이상이면 충돌
     const uniq = [...new Set(us.map((u) => `${rel(u.file)}:${u.line}`))];
-    if (uniq.length >= 2 && !isAllowed(route, slot)) {
+    if (uniq.length >= 2 && isAllowed(route, slot)) usedAllow.add(`${route} ${slot}`);
+    else if (uniq.length >= 2) {
       errors.push(`${route}  [${slot}] page 서브트리 내 2회 → 뒤쪽 소멸: ${uniq.join(" vs ")}`);
     }
   }
@@ -277,7 +293,8 @@ for (const page of findPages(APP)) {
 
   // 3) 쿠팡 3회+ (dedup 캡 2회 — 3번째부터 무음 차단되어 무의미한 코드)
   const coupangCount = pageUse.concat(layoutUse).filter((u) => u.slot === "COUPANG").length;
-  if (coupangCount >= 3 && !isAllowed(route, "COUPANG")) {
+  if (coupangCount >= 3 && isAllowed(route, "COUPANG")) usedAllow.add(`${route} COUPANG`);
+  else if (coupangCount >= 3) {
     warns.push(`${route}  [COUPANG] ${coupangCount}회 배치 — 캡 2회 초과분은 렌더 안 됨`);
   }
 
@@ -305,12 +322,18 @@ for (const page of findPages(APP)) {
   }
   for (const [sizeKey, us] of coupangBySize) {
     const uniq = [...new Set(us.map((u) => `${rel(u.file)}:${u.line}`))];
-    if (uniq.length >= 2 && !isAllowed(route, "COUPANG")) {
+    if (uniq.length >= 2 && isAllowed(route, "COUPANG")) usedAllow.add(`${route} COUPANG`);
+    else if (uniq.length >= 2) {
       infos.push(
         `${route}  [COUPANG:${sizeKey}] 동일 사이즈키 ${uniq.length}회 — 뒤쪽 무음 차단: ${uniq.join(" vs ")}`
       );
     }
   }
+}
+
+for (const a of allow) {
+  if (a.route && !usedAllow.has(`${a.route} ${a.slot}`))
+    warns.push(`allowlist ${a.route} [${a.slot}] 가 덮는 충돌이 없음 — scripts/ad-audit-allow.json 에서 지울 것`);
 }
 
 // ---------- 5)·6) 신설 INFO 전용 검출 (승격·자동수정 금지, exit 코드 불변) ----------
@@ -423,7 +446,10 @@ let diffFailed = false;
 const gitDiff = (context) => {
   try {
     // -c core.safecrlf=false: 작업 트리 LF/CRLF 경고(stderr 소음) 억제 — 결과 영향 없음
-    return execFileSync("git", ["-c", "core.safecrlf=false", "diff", `-U${context}`, DIFF_BASE, "--", "src/**/*.tsx"], {
+    // 나머지는 출력 형식 고정: 개인 git 설정(색·외부 diff·접두사 a/ b/ 제거)이나 한글 파일 이름의 따옴표 표기가
+    // 있으면 아래 파서가 파일 이름을 못 읽어 게이트가 아무것도 보지 않고 통과한다(2026-12-25).
+    return execFileSync("git", ["-c", "core.safecrlf=false", "-c", "core.quotepath=false", "diff", "--no-color", "--no-ext-diff",
+      "--src-prefix=a/", "--dst-prefix=b/", `-U${context}`, DIFF_BASE, "--", "src/**/*.tsx"], {
       cwd: ROOT,
       encoding: "utf8",
       maxBuffer: 32 * 1024 * 1024,
@@ -488,8 +514,6 @@ const isJsxLine = (s) => /(^|[\s{(&|?:>])<[A-Za-z]/.test(s);
 // 7) 넓은 창용 — 줄이 JSX 여는 태그로 시작할 때만(`<Tag`·`{cond && <Tag`·`{x ? <Tag`). 문단 안 <strong> 같은
 // 본문 문구 수정까지 세면 15줄 창이 잡음으로 덮인다(9/8~9/25 이력 재생에서 확인).
 const isJsxStartLine = (s) => /^\s*(?:\{[^}]*(?:&&|\?)\s*\(?\s*)?<[A-Za-z]/.test(s);
-// 광고 정의 파일 — 7) 넓은 창 후보에서 제외(내부 재배열은 광고 코드 변경 승인 절차가 따로 잡는다)
-const AD_DEF_FILE_RE = /AdPlacement\.tsx$|CoupangBanner\.tsx$|CoupangBannerCore\.tsx$|AffiliateSlot\.tsx$|PageFooterAds\.tsx$/;
 const UI_ABOVE_WINDOW = 15; // 7) 넓은 창 줄 수
 const uiAllowUsed = new Set(); // 실제로 면제에 쓰인 allowlist(광고 위 UI) 항목
 const uiAllowHits = []; // ERROR 대신 승인 면제된 건 {file, line, text, adComp, approvalId}

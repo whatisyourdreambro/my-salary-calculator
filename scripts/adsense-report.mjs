@@ -1,7 +1,7 @@
 // scripts/adsense-report.mjs
 // AdSense 콘솔 내보내기 CSV → 광고 실험 판정용 표(콘솔 고정폭 / --md 마크다운).
 // 의존성 0 (node 내장만). 수동 도구 — 빌드·postbuild 와 무관.
-// ★CSV 원본은 리포 밖(기본 C:\Users\ruby1\.moneysalary-secrets\adsense\)에 둔다. 리포에 넣지 말 것.
+// ★CSV 원본은 리포 밖(기본: 사용자 홈의 .moneysalary-secrets/adsense/)에 둔다. 리포에 넣지 말 것.
 //
 // 사용법:
 //   node scripts/adsense-report.mjs window <일별.csv> <from> <to> [--compare <from2> <to2>] [--md]
@@ -21,9 +21,10 @@
 // 오류(파일·열 누락·기간 밖)는 한국어 메시지와 함께 exit 1.
 
 import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { homedir } from "node:os";
 import path from "node:path";
 
-const DEFAULT_DIR = "C:\\Users\\ruby1\\.moneysalary-secrets\\adsense";
+const DEFAULT_DIR = path.join(homedir(), ".moneysalary-secrets", "adsense");
 
 // ── 광고 단위 매핑 (AdPlacement.tsx env 슬롯 기준) ─────────────────────────────
 const UNIT_NAMES = {
@@ -198,7 +199,9 @@ function isoDate(raw) {
 
 function argDate(raw, label) {
   const d = isoDate(raw);
-  if (!d) fail(`날짜 형식 오류(${label}): "${raw ?? ""}" — YYYY-MM-DD 로 입력하세요`);
+  // 9월 31일처럼 없는 날짜는 자바스크립트가 다음 달로 넘겨 달력 일수를 틀리게 센다 — 입력 단계에서 막는다.
+  const time = d ? Date.parse(d) : NaN;
+  if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== d) fail(`날짜 형식 오류(${label}): "${raw ?? ""}" — YYYY-MM-DD 로 입력하세요`);
   return d;
 }
 

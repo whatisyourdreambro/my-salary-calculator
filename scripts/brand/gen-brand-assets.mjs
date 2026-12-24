@@ -4,6 +4,10 @@
 // 도형: 원화 기호(₩)를 뒤집으면 머니의 M 이 된다 — 흰 M + 가로 두 줄, 파란 둥근 타일.
 // 같은 좌표를 src/components/Logo.tsx 가 인라인 SVG 로 쓴다. 한쪽을 바꾸면 다른 쪽도 바꾼다(brandMark.test.ts 가 확인).
 // 파일 이름과 주소는 바꾸지 않는다 — 네이버는 파비콘 주소를 자주 바꾸지 말라고 안내한다.
+// 그림이 달라진 채 다시 만들었다면 함께 할 일(이름이 같아 CDN 과 휴대폰에 옛 그림이 남는다):
+//   ① public/manifest.webmanifest · manifest.en.webmanifest 의 아이콘 주소 ?v= 숫자를 올린다.
+//   ② 게시한 뒤 public/ 의 아이콘·로고·og-default.png 주소만 골라 Cloudflare 캐시를 비운다(전체 비우기 아님).
+//   ③ 공유 카드에 박힌 로고도 다시 그린다: scripts/build-pages-og-atlas.py(brand_mark 좌표를 먼저 맞춤) → build-pages-og-strips.py, 둘 다 --templates-only.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -13,10 +17,11 @@ import sharp from "sharp";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
 const outFlag = process.argv.indexOf("--out");
+if (outFlag > 0 && !process.argv[outFlag + 1]) throw new Error("--out 뒤에 폴더를 적어야 합니다.");
 const OUT = outFlag > 0 ? path.resolve(process.argv[outFlag + 1]) : path.join(ROOT, "public");
 fs.mkdirSync(OUT, { recursive: true });
 
-export const MARK = {
+const MARK = {
   letter: "M7.5 20.7V7.5L14 19L20.5 7.5V20.7",
   letterWidth: 2.7,
   bars: "M4.4 12.1H23.6M4.4 15.6H23.6",
