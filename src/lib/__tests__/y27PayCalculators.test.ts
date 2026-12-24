@@ -11,6 +11,7 @@ vi.mock("@/components/AppLink", () => ({
 
 import SalaryTableNextSteps from "@/components/SalaryTableNextSteps";
 import PayStubGenerator from "@/components/PayStubGenerator";
+import UnemploymentBenefitContent from "@/app/unemployment-benefit/UnemploymentBenefitContent";
 import WeeklyHolidayAllowanceClient from "@/app/weekly-holiday-allowance-2026/WeeklyHolidayAllowanceClient";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
@@ -31,6 +32,18 @@ describe("/unemployment-benefit", () => {
     expect(Math.round(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))).toBe(68_480);
     expect(Math.round(unemploymentDailyLowerBound(4, MINIMUM_WAGE_2027))).toBe(34_240);
     expect(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027)).toBeGreaterThan(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER);
+  });
+  it("화면의 표에 연도별 하한액이 그려진다", () => {
+    const html = renderToStaticMarkup(createElement(UnemploymentBenefitContent));
+    const table = html.slice(html.indexOf('id="lower-bound-2027"'));
+    const rows = [...table.matchAll(/<th scope="row"[^>]*>(\d)시간<\/th><td[^>]*>([\d,]+)원<\/td><td[^>]*>([\d,]+)원<\/td>/g)].map((m) => m.slice(1, 4));
+    expect(rows).toEqual([
+      ["8", "66,048", "68,480"],
+      ["7", "57,792", "59,920"],
+      ["6", "49,536", "51,360"],
+      ["5", "41,280", "42,800"],
+      ["4", "33,024", "34,240"],
+    ]);
   });
   it("공포되지 않은 상한액(하한의 103%)을 적지 않는다", () => {
     expect(src).not.toMatch(/70,5\d\d|103%/);

@@ -482,7 +482,8 @@ export default function UnemploymentBenefitContent() {
      2027년 1월 1일 이후 퇴사: 하한액 하루 {formatNumber(LOWER_BOUND_ROWS[0].y2027)}원(8시간 기준)
     </h2>
     <p className="text-sm leading-7 text-muted-foreground mb-4">
-     하한액은 퇴사한 날(이직일)의 최저시급 × 80% × 1일 소정근로시간입니다. 2027년 최저시급은{" "}
+     하한액은 이직일(고용보험 상실일의 전날)의 최저시급 × 80% × 1일 소정근로시간입니다. 이직일이 2026년
+     12월 31일이면 2026년 금액이 적용됩니다. 2027년 최저시급은{" "}
      {formatNumber(MINIMUM_WAGE_2027.hourly)}원이라, 하루 8시간 일한 사람의 하한액이 2026년 이직자
      상한액 {formatNumber(DAILY_UPPER_LIMIT)}원보다 많습니다. 하한액이 더 많으면 하한액을 받습니다.
     </p>
@@ -490,17 +491,17 @@ export default function UnemploymentBenefitContent() {
      <caption className="mb-2 text-left text-xs">구직급여 1일 하한액</caption>
      <thead>
       <tr>
-       <th scope="col">1일 소정근로</th>
-       <th scope="col" className="text-right">2026년 퇴사</th>
-       <th scope="col" className="text-right">2027년 퇴사</th>
+       <th scope="col" className="px-2">1일 소정근로</th>
+       <th scope="col" className="px-2 text-right">2026년 퇴사</th>
+       <th scope="col" className="px-2 text-right">2027년 퇴사</th>
       </tr>
      </thead>
      <tbody>
       {LOWER_BOUND_ROWS.map((row) => (
        <tr key={row.hours}>
-        <th scope="row">{row.hours}시간</th>
-        <td className="text-right tabular-nums">{formatNumber(row.y2026)}원</td>
-        <td className="text-right font-bold tabular-nums">{formatNumber(row.y2027)}원</td>
+        <th scope="row" className="px-2">{row.hours}시간</th>
+        <td className="px-2 text-right tabular-nums">{formatNumber(row.y2026)}원</td>
+        <td className="px-2 text-right font-bold tabular-nums">{formatNumber(row.y2027)}원</td>
        </tr>
       ))}
      </tbody>
