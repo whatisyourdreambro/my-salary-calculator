@@ -4,7 +4,8 @@
 // 세법 로직은 전량 기존 정본 엔진 호출 조합: calculateYearEndTax(연말정산 엔진)
 // + calcCardDeduction2026(카드 문턱 표시용) + taxConstants2026(4대보험 자동 산출).
 // 신규 세법 산식 없음 — 시나리오별 입력 배분 후 엔진 재호출만 수행.
-// 갱신 슬롯: 2026-12 세법개정 확인 (자녀세액공제·의료비 특례·카드공제 연장 여부)
+// 2026-12-25 확인: 2026-12-22 공포된 개정법(소득세법 제22151호·조특법 제22152호)은 2027년 귀속분부터라 이 계산은 그대로.
+// 갱신 슬롯: 2027-03-11 이후 2027년 귀속 전환 (yearEndSeason.ts 와 같은 날)
 
 import { useMemo, useState } from "react";
 import { CalcResultAd } from "@/components/AdPlacement";
@@ -350,12 +351,12 @@ export default function DualIncomeYearEndClient() {
       {/* 신용카드 사전 전략 — 광고 아래 배치 (사후 배분 불가 항목) */}
       <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6">
         <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-2">
-          신용카드 공제는 몰아주기 불가 — 남은 기간 결제 전략만 가능
+          신용카드 공제는 몰아주기 불가
         </h2>
         <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed mb-4">
           신용카드 등 사용액 소득공제는 <strong>각자 명의 카드로 쓴 금액만 본인이
           공제</strong>받습니다. 이미 결제한 금액을 연말정산 때 배우자에게 옮기는 것은
-          불가능합니다. 지금부터 연말까지 <strong>어느 명의 카드로 결제할지</strong>를
+          불가능합니다. <strong>어느 명의 카드로 결제할지</strong>를
           정하는 것이 유일한 전략입니다. 공제는 총급여의 25%를 초과한 사용분부터
           시작되므로, 문턱을 넘길 수 있는 쪽에 지출을 집중하는 것이 기본입니다.
         </p>

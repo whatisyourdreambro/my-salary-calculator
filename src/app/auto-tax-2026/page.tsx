@@ -1,5 +1,5 @@
 // src/app/auto-tax-2026/page.tsx
-// 자동차세 계산기 — 6월 8~30일 / 12월 9~31일 시즌 트래픽 폭증 키워드 전용 페이지
+// 자동차세 계산기 — 1월 연납(16~31일)과 6월·12월 정기분에 찾는 페이지. 계산식은 src/lib/autoTax.ts.
 
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -12,11 +12,12 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import ShareButtons from "@/components/ShareButtons";
 import AutoTaxClient from "./AutoTaxClient";
+import { calcAutoTax } from "@/lib/autoTax";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "2026 자동차세 계산기 — 배기량·차령별 예상 산출 (6·12월 납부)",
+  title: "자동차세 연납 계산기 — 1월 신청 공제·배기량별 세액",
   description:
-    "2026 자동차세 자동 계산. 배기량(cc)·차령(년) 입력하면 1월 연납 공제(2~12월분 5%, 실질 약 4.6%) 포함 예상 자동차세를 즉시 산출. 6월/12월 분납 금액 비교까지.",
+    "2027년 연납 신청은 1월 16일~2월 1일, 2~12월분 세액의 5%를 공제합니다. 배기량(cc)과 차령을 넣으면 연납한 자동차세와 6월·12월에 나눠 내는 금액을 비교해 볼 수 있습니다.",
   path: "/auto-tax-2026",
   keywords: [
     "자동차세 계산기",
@@ -33,11 +34,11 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS = [
   {
     q: "자동차세는 언제 납부하나요?",
-    a: "자동차세는 1년에 두 번 분납합니다. 납부기간은 1기분(1~6월분) 6월 16~30일, 2기분(7~12월분) 12월 16~31일이며(고지서는 납기 개시 전 발송), 납부 기한은 1기분 6월 30일·2기분 12월 31일입니다. 1월에 연납하면 2~12월분의 5%(실질 약 4.6%)를 공제받을 수 있습니다.",
+    a: "자동차세는 1년에 두 번 분납합니다. 납부기간은 1기분(1~6월분) 6월 16~30일, 2기분(7~12월분) 12월 16~31일이며(고지서는 납기 개시 전 발송), 납부 기한은 1기분 6월 30일·2기분 12월 31일입니다. 1월에 연납하면 2~12월분의 5%(실질 약 4.6%)를 공제받을 수 있습니다. 본세가 연 10만원 이하인 경차·전기차 등은 6월에 1년 치가 한 번에 부과될 수 있습니다(지방세법 제128조 제4항).",
   },
   {
     q: "자동차세 연납 할인은 얼마나 되나요?",
-    a: "2026년 기준 1월 16~31일에 연납을 신청하면 2~12월분 세액의 5%(연세액 대비 실질 약 4.6%)를 공제받습니다. 예: 2,000cc 차량 연 자동차세가 약 52만원이면 연납 시 약 49만 6천원으로 약 2만 4천원 절약됩니다. 3월(16~31일)·6월(16~30일)·9월(16~30일)에도 연납 신청이 가능하지만 남은 기간분만 공제되어 공제액이 줄어듭니다. 2027년 1월 연납도 같은 방식입니다. 2026년 11월 15일 현재 지방세법 시행령 제125조 제6항은 공제 이자율을 연도 제한 없이 5%로 정하고 있어, 개정이 없으면 2027년 1월 16~31일(31일이 일요일이라 2월 1일까지, 지방세기본법 제24조)에 연납하면 납부기한 다음 날부터 12월 31일까지 기간분 세액의 5%가 공제됩니다(지방세법 제128조 제3항).",
+    a: "1월 16~31일에 연납을 신청하면 2~12월분 세액의 5%(연세액 대비 실질 약 4.6%)를 공제받습니다. 예: 2,000cc 차량 연 자동차세가 약 52만원이면 연납 시 약 49만 6천원으로 약 2만 4천원 절약됩니다. 3월(16~31일)·6월(16~30일)·9월(16~30일)에도 연납 신청이 가능하지만 남은 기간분만 공제되어 공제액이 줄어듭니다. 2027년 1월 연납도 같은 방식입니다. 2026년 12월 25일 현재 지방세법 시행령 제125조 제6항은 공제 이자율을 연도 제한 없이 5%로 정하고 있어, 개정이 없으면 2027년 1월 16~31일(31일이 일요일이라 2월 1일까지, 지방세기본법 제24조)에 연납하면 납부기한 다음 날부터 12월 31일까지 기간분 세액의 5%가 공제됩니다(지방세법 제128조 제3항).",
   },
   {
     q: "자동차세는 어떻게 계산되나요?",
@@ -45,19 +46,19 @@ const FAQS = [
   },
   {
     q: "전기차·하이브리드 자동차세는 어떻게 다른가요?",
-    a: "전기차는 배기량이 없으므로 비영업용 승용 기준 본세 연 10만원 + 지방교육세 3만원 = 총 13만원 정액으로 부과됩니다. 하이브리드는 배기량 기준으로 계산되며 전기차에 비해 세금이 높습니다. 친환경차 세제 혜택은 매년 변동될 수 있으니 행정안전부·지자체 공고를 확인하세요(자동차세는 지방세입니다).",
+    a: "전기차는 배기량이 없으므로 비영업용 승용 기준 본세 연 10만원 + 지방교육세 3만원 = 총 13만원 정액으로 부과됩니다. 하이브리드는 휘발유·경유차처럼 배기량 기준으로 계산됩니다. 친환경차 세제 혜택은 매년 변동될 수 있으니 행정안전부·지자체 공고를 확인하세요(자동차세는 지방세입니다).",
   },
   {
     q: "중고차 매매 시 자동차세는 누가 내나요?",
     a: "자동차세는 6월 1일·12월 1일 기준 등록 명의자에게 부과됩니다. 다만 매매로 소유권 이전등록을 하면 지방세법에 따라 지자체가 소유 기간별로 일할계산해 양도인·양수인에게 각각 부과합니다(당사자 간 관행이 아닌 법정 제도). 즉 매도자는 매도일까지, 매수자는 매수일부터의 세금을 부담합니다.",
   },
   {
-    q: "차령(보유 연수)에 따른 경감은 어떻게 되나요?",
-    a: "비영업용 승용차는 신차 등록 후 3년차부터 매년 5%씩 경감되어 최대 50%까지 줄어듭니다. 즉 12년 이상 보유한 차량은 자동차세의 50%만 납부합니다. 본 계산기는 차령을 입력하면 경감률을 자동 반영합니다.",
+    q: "차령에 따른 경감은 어떻게 되나요?",
+    a: "비영업용 승용차는 신차 등록 후 3년차부터 매년 5%씩 경감되어 최대 50%까지 줄어듭니다. 즉 차령이 12년 이상이면 본세의 50%만 냅니다. 차령은 내가 산 날이 아니라 차가 처음 등록된 때부터 세므로 중고차도 최초 등록일로 계산합니다. 1~6월에 등록한 차는 '과세연도 - 등록연도 + 1'이고, 7~12월에 등록한 차는 6월분에만 1년이 적습니다(지방세법 시행령 제122조). 본 계산기는 차령을 입력하면 경감률을 자동 반영합니다.",
   },
   {
     q: "자동차세 미납 시 어떻게 되나요?",
-    a: "납부 기한 경과 시 3%의 납부지연가산세가 부과되며, 고지서별 세액이 45만원 이상이면 1개월마다 0.66%가 추가됩니다(최대 60개월 — 일반 승용차 기분 세액은 대부분 45만원 미만이라 월 가산은 없는 경우가 많습니다). 체납이 누적되면 번호판 영치, 차량·예금 압류, 압류로 인한 이전등록 제한 등의 처분이 가능합니다. 위택스 또는 지방세 모바일 앱으로 즉시 납부할 수 있습니다.",
+    a: "납부 기한 경과 시 3%의 납부지연가산세가 부과되며, 고지서별 세액이 45만원 이상이면 1개월마다 0.66%가 추가됩니다(최대 60개월 — 일반 승용차 기분 세액은 대부분 45만원 미만이라 월 가산은 없는 경우가 많습니다). 체납이 누적되면 번호판 영치, 차량·예금 압류, 압류로 인한 이전등록 제한 등의 처분이 가능합니다. 위택스 누리집이나 모바일 앱으로 즉시 납부할 수 있습니다.",
   },
 ];
 
@@ -67,8 +68,8 @@ const HOWTO_STEPS = [
     text: "차량 등록증의 배기량(cc)을 입력합니다. 예: 1999cc, 2497cc",
   },
   {
-    name: "차령(보유 연수) 선택",
-    text: "신차 등록일부터 현재까지의 연수를 선택합니다. 3년차부터 매년 5%씩 경감됩니다.",
+    name: "차령 선택",
+    text: "차가 처음 등록된 해부터 센 연수를 선택합니다. 3년차부터 매년 5%씩 경감됩니다.",
   },
   {
     name: "연납 여부 선택",
@@ -79,6 +80,16 @@ const HOWTO_STEPS = [
     text: "본세·지방교육세·연납 할인 적용 후 최종 자동차세를 확인하고 분납 시 6월·12월 각각 납부할 금액을 비교합니다.",
   },
 ];
+
+// 배기량별 연납 비교표 — 마지막 광고(CoupangBanner) 아래. 금액은 계산기와 같은 함수에서 나온다.
+const ANNUAL_PAYMENT_ROWS = [
+  { label: "1,000cc", ...calcAutoTax({ cc: 1000, years: 1 }) },
+  { label: "1,600cc", ...calcAutoTax({ cc: 1600, years: 1 }) },
+  { label: "2,000cc", ...calcAutoTax({ cc: 2000, years: 1 }) },
+  { label: "3,000cc", ...calcAutoTax({ cc: 3000, years: 1 }) },
+  { label: "전기차", ...calcAutoTax({ cc: 0, years: 1, electric: true }) },
+];
+const hundreds = (won: number) => (Math.round(won / 100) * 100).toLocaleString("ko-KR");
 
 export default function AutoTax2026Page() {
   return (
@@ -213,6 +224,36 @@ export default function AutoTax2026Page() {
         <CoupangBanner
           responsive={{ mobile: "mobile-banner", desktop: "leaderboard" }}
         />
+
+        <section className="my-10">
+          <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-3">
+            배기량별 1월 연납 금액
+          </h2>
+          <table className="w-full text-xs sm:text-sm tabular-nums">
+            <thead>
+              <tr className="border-b border-canvas-200 dark:border-canvas-700 text-faint-blue">
+                <th scope="col" className="py-2 text-left font-bold">배기량</th>
+                <th scope="col" className="py-2 text-right font-bold">1년 세금</th>
+                <th scope="col" className="py-2 text-right font-bold">1월 연납</th>
+                <th scope="col" className="py-2 text-right font-bold">공제액</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ANNUAL_PAYMENT_ROWS.map((row) => (
+                <tr key={row.label} className="border-b border-canvas-100 dark:border-canvas-800 text-muted-blue dark:text-canvas-300">
+                  <th scope="row" className="py-2 text-left font-bold text-navy dark:text-canvas-50">{row.label}</th>
+                  <td className="py-2 text-right">{hundreds(row.annualTotal)}원</td>
+                  <td className="py-2 text-right font-bold text-electric">{hundreds(row.annualTotal - row.annualPaymentDiscount)}원</td>
+                  <td className="py-2 text-right">{hundreds(row.annualPaymentDiscount)}원</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 text-xs leading-relaxed text-muted-blue dark:text-canvas-300">
+            비영업용 승용차, 차령 2년 이하, 지방교육세 포함 금액입니다. 2~12월분의 5%를 공제해
+            백원 단위로 반올림했으므로 실제 고지액과 몇백 원 다를 수 있습니다.
+          </p>
+        </section>
 
         {/* 14차 — RelatedCalculators 자동 추천 추가 (dead-end 차단) */}
         <RelatedCalculators

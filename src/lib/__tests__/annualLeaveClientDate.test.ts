@@ -124,7 +124,7 @@ describe("SRR-07 첫 렌더는 서버가 넘긴 initialUntil 그대로", () => {
   it("page.tsx 는 KST 빌드일을 initialUntil 로 넘긴다", () => {
     const page = readFileSync(PAGE, "utf8");
     expect(page).toMatch(/<AnnualLeaveDaysClient\s+initialUntil=\{buildDayKst\(\)\}\s*\/>/);
-    expect(page).toContain("new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10)");
+    expect(page).toContain("toKstIsoDateTime(new Date()).slice(0, 10)");
   });
 });
 
