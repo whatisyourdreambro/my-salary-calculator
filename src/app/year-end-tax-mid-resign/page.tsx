@@ -33,7 +33,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/year-end-tax-mid-resign",
   ogType: "article",
   publishedTime: "2026-08-15",
-  modifiedTime: "2026-08-15",
+  modifiedTime: "2026-10-04",
   keywords: [
     "중도퇴사 연말정산",
     "퇴사 후 연말정산",
@@ -108,7 +108,7 @@ export default function YearEndTaxMidResignPage() {
             slug: "year-end-tax-mid-resign",
             url: "/year-end-tax-mid-resign",
             publishedDate: "2026-08-15",
-            modifiedDate: "2026-08-15",
+            modifiedDate: "2026-10-04",
           }),
           speakableLd({
             url: "/year-end-tax-mid-resign",
@@ -127,7 +127,7 @@ export default function YearEndTaxMidResignPage() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
             중도퇴사자 연말정산 <span className="text-electric">퇴사 후 환급 방법</span>
           </h1>
-          <PublishedMeta publishedDate="2026-08-15" updatedDate="2026-08-15" className="mb-2" />
+          <PublishedMeta publishedDate="2026-08-15" updatedDate="2026-10-04" className="mb-2" />
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             퇴사하면 회사가 <strong>확인 가능한 공제를 반영한 약식 연말정산</strong>을 하고 끝냅니다.
             신용카드·의료비·월세 공제가 통째로 빠진 상태 — 놓친 환급은{" "}

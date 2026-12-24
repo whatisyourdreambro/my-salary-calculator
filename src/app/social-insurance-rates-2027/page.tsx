@@ -280,8 +280,7 @@ export default function SocialInsuranceRates2027Page() {
             연봉별 월 4대보험료 시뮬 (2027)
           </h2>
           <p className="text-sm text-faint-blue mb-6">
-            본인 부담 기준. &ldquo;2026 대비&rdquo;는 연금 본인 요율 5.0% 적용으로 늘어나는 월
-            부담분.
+            본인 부담 기준. &ldquo;2026 대비&rdquo;는 2027 요율 적용으로 늘어나는 월 부담 합계.
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-xs sm:text-sm">
@@ -298,6 +297,9 @@ export default function SocialInsuranceRates2027Page() {
               <tbody>
                 {SAMPLE_SALARIES.map(({ salary, monthly }) => {
                   const ins = calculateInsuranceRateExample(monthly, 2027);
+                  // 2026 대비 = 합계 차이(연금 + 장기요양 인상분, N2-app-pages-17). diff2026 은 연금 차이만이라 쓰지 않는다.
+                  // 칸은 tabular-nums 라 자릿수가 같으면 폭이 같다(광고 GuideMidAd 위 표).
+                  const prev = calculateInsuranceRateExample(monthly, 2026);
                   return (
                     <tr key={salary} className="border-b border-canvas">
                       <td className="py-3 px-2 font-bold text-navy">
@@ -316,7 +318,7 @@ export default function SocialInsuranceRates2027Page() {
                         {ins.total.toLocaleString("ko-KR")}원
                       </td>
                       <td className="py-3 px-2 text-right font-bold text-navy tabular-nums">
-                        +{ins.diff2026.toLocaleString("ko-KR")}원
+                        +{(ins.total - prev.total).toLocaleString("ko-KR")}원
                       </td>
                     </tr>
                   );
@@ -337,10 +339,10 @@ export default function SocialInsuranceRates2027Page() {
 
         <GuideMidAd />
 
-        {/* CTA — 광고 아래 */}
+        {/* CTA — 광고 아래. mt-8: 위 GuideMidAd 바깥 여백(24px)과 병합돼 광고 아래 32px(2026-10-05 운영자 승인 C4·2026-11-13 재확인 B7, 광고 아래만) */}
         <Link
           href="/calc/pension-hike-2027"
-          className="block mb-8 p-6 sm:p-8 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors group"
+          className="block mt-8 mb-8 p-6 sm:p-8 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors group"
         >
           <div className="flex items-center justify-between gap-4">
             <div>

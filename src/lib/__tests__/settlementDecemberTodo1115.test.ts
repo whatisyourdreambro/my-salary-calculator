@@ -85,8 +85,11 @@ describe("/year-end-tax-settlement-2026 — 12월 할 일 날짜표 (SEASONB ide
     expect(new Date(Date.UTC(2026, 11, 31)).getUTCDay()).toBe(4);
   });
 
-  it("광고 위 쪽 날짜 필드(2026-10-19)는 그대로", () => {
-    expect(src).toContain('modifiedTime: "2026-10-19T00:00:00+09:00"');
-    expect(src).toContain('updatedDate="2026-10-19"');
+  // 2026-11-18 R5 PAGES(dates-01 b): 이 표를 넣은 11/15 SEASONB 뒤 쪽 날짜 세 필드를 마지막 내용 정정일 2026-11-15
+  // (617c404c6·875a585ae·54b8dc095·e2ee8787b)로 함께 옮겼다 — 이 표 커밋 자체는 날짜를 건드리지 않았다.
+  it("광고 위 쪽 날짜 필드는 마지막 내용 정정일 2026-11-15", () => {
+    expect(src).toContain('modifiedTime: "2026-11-15T00:00:00+09:00"');
+    expect(src).toContain('modifiedDate: "2026-11-15T00:00:00+09:00"');
+    expect(src).toContain('updatedDate="2026-11-15"');
   });
 });

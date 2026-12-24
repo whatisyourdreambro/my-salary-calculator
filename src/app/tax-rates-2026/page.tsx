@@ -20,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
  path: "/tax-rates-2026",
  ogType: "article",
  publishedTime: "2026-01-01",
- modifiedTime: "2026-09-26",
+ modifiedTime: "2026-11-15",
  keywords: [
  "2026 세율",
  "소득세 세율",
@@ -113,7 +113,7 @@ export default function TaxRates2026Page() {
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  2026 세율표 <span className="text-electric">한눈에</span>
  </h1>
- <PublishedMeta publishedDate="2026-01-01" updatedDate="2026-09-26" className="mb-2" />
+ <PublishedMeta publishedDate="2026-01-01" updatedDate="2026-11-15" className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
  한국 모든 세금의 2026년 누진세율을 한 페이지로.
  소득세·증여세·상속세·양도세·법인세까지.
@@ -260,10 +260,10 @@ export default function TaxRates2026Page() {
 
  <GuideMidAd />
 
- {/* CTA */}
+ {/* CTA — mt-8: 위 GuideMidAd 바깥 여백(24px)과 병합돼 광고 아래 32px(2026-10-05 운영자 승인 C4·2026-11-13 재확인 B7, 광고 아래만) */}
  <Link
  href="/"
- className="block mb-12 p-6 sm:p-8 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors group"
+ className="block mt-8 mb-12 p-6 sm:p-8 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors group"
  >
  <div className="flex items-center justify-between gap-4">
  <div>
