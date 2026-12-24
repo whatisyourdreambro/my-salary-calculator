@@ -41,6 +41,18 @@ describe("English tools: decimal inputs that binary fractions used to miss", () 
     expect(metric(result, "target")).toBe(120_000);
     expect(metric(result, "gap")).toBe(0);
     expect(metric(result, "years")).toBe(0);
+    const cents = calculateEnglishTool("fire", { spending: 1_151.41, withdrawal: 1.25, current: 92_112.8, contribution: 0, annualRate: 0 }, "USD");
+    expect(metric(cents, "gap")).toBe(0);
+    expect(metric(cents, "years")).toBe(0);
+  });
+  it("counts the exact number of years when contributions in cents add up to the target", () => {
+    for (const [contribution, years, spending] of [[1_000.3, 7, 700.21], [1_000.01, 20, 2_000.02], [1_252.26, 20, 2_504.52], [1_080.73, 30, 3_242.19]]) {
+      const result = calculateEnglishTool("fire", { spending, withdrawal: 10, current: 0, contribution, annualRate: 0 }, "USD");
+      expect(metric(result, "years"), String(contribution)).toBe(years);
+    }
+    const short = calculateEnglishTool("fire", { spending: 1_000, withdrawal: 5, current: 19_999.99, contribution: 0.01, annualRate: 0 }, "USD");
+    expect(metric(short, "years")).toBe(1);
+    expect(metric(short, "gap")).toBeCloseTo(0.01, 8);
   });
   it("names a minimum the visitor can really enter in a whole-unit currency", () => {
     const hourly = ENGLISH_TOOL_DETAILS["work-time-cost"].fields.find(field => field.key === "hourly")!;
