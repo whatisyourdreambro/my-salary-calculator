@@ -270,7 +270,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 45000,
   "lang": "ko",
-  "contentChars": 5409
+  "contentChars": 5395
  },
  {
   "slug": "car-tax-annual-payment",
@@ -286,7 +286,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 52000,
   "lang": "ko",
-  "contentChars": 5012
+  "contentChars": 5003
  },
  {
   "slug": "real-estate-tax-comprehensive",
@@ -302,7 +302,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 38000,
   "lang": "ko",
-  "contentChars": 5031
+  "contentChars": 4979
  },
  {
   "slug": "financial-income-tax",
@@ -334,7 +334,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 41000,
   "lang": "ko",
-  "contentChars": 5003
+  "contentChars": 5001
  },
  {
   "slug": "isa-account-guide",
@@ -351,7 +351,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 130000,
   "lang": "ko",
-  "contentChars": 6000
+  "contentChars": 5866
  },
  {
   "slug": "etf-investment-starter",
@@ -383,7 +383,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 110000,
   "lang": "ko",
-  "contentChars": 5210
+  "contentChars": 5156
  },
  {
   "slug": "us-treasury-bond",
@@ -400,7 +400,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 67000,
   "lang": "ko",
-  "contentChars": 5403
+  "contentChars": 5384
  },
  {
   "slug": "gold-investment-methods",
@@ -432,7 +432,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 49000,
   "lang": "ko",
-  "contentChars": 5421
+  "contentChars": 5410
  },
  {
   "slug": "reits-investment",
@@ -449,7 +449,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 62000,
   "lang": "ko",
-  "contentChars": 5304
+  "contentChars": 5280
  },
  {
   "slug": "ipo-strategy",
@@ -465,7 +465,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 88000,
   "lang": "ko",
-  "contentChars": 5007
+  "contentChars": 5003
  },
  {
   "slug": "robo-advisor",
@@ -498,7 +498,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 71000,
   "lang": "ko",
-  "contentChars": 5435
+  "contentChars": 5428
  },
  {
   "slug": "jeonse-scam-prevention",
