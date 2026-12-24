@@ -30,13 +30,15 @@ const DATA_SOURCES = [
  description: `국민연금 보험료율 (${CURRENT_RATE_LABELS.pension})`,
  },
  {
- name: "국민건강보험공단",
- url: "https://www.nhis.or.kr/nhis/together/wbhaea01400m01.do",
- description: `건강보험 요율 (${CURRENT_RATE_LABELS.health}) + 장기요양보험`,
+ // 공단의 종전 링크는 사진 뉴스 목록이었고, 공단 보험료 안내 페이지는 2024년 요율에 머물러 있어 요율이 적힌 조문으로 연결한다(2026-12-25 확인).
+ name: "국가법령정보센터",
+ url: "https://www.law.go.kr/법령/국민건강보험법시행령/제44조",
+ description: `건강보험 요율 (${CURRENT_RATE_LABELS.health}) 근거 조문`,
  },
  {
  name: "근로복지공단",
- url: "https://www.comwel.or.kr/comwel/info/info/insrcmprt.jsp",
+ // 종전 insrcmprt.jsp 는 공단 오류 화면으로 바뀌었다 → 고용·산재 보험료율 표(2026-12-25 확인).
+ url: "https://www.comwel.or.kr/comwel/paym/paym/tari.jsp",
  description: `고용보험 요율 (${CURRENT_RATE_LABELS.employment})`,
  },
 ];

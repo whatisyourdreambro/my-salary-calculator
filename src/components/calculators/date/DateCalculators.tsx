@@ -26,7 +26,8 @@ export function DDayCalculator() {
  target.setHours(0, 0, 0, 0);
 
  const diffTime = target.getTime() - today.getTime();
- const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+ // 서머타임을 쓰는 지역은 하루가 23·25시간인 날이 있어 올림 대신 반올림한다
+ const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
 
  if (diffDays === 0) setResult("D-Day");
  else if (diffDays > 0) setResult(`D-${diffDays}`);
@@ -63,6 +64,7 @@ export function DDayCalculator() {
  )}
  </div>
  <div className="mt-8">
+ <p role="status" className="sr-only">{result ? `결과 ${result}` : ""}</p>
  </div>
  </div>
  );
@@ -72,12 +74,18 @@ export function DDayCalculator() {
 export function AgeCalculator() {
  const inputId = useId();
  const [birthDate, setBirthDate] = useState("");
- const [result, setResult] = useState<{ intl: number; korean: number } | null>(null);
+ const [result, setResult] = useState<{ age: number; yearAge: number } | null>(null);
 
  const calculate = () => {
  if (!birthDate) return;
  const today = new Date();
  const birth = parseLocalDate(birthDate);
+
+ if (birth > today) {
+ setResult(null);
+ alert("생년월일은 오늘이거나 오늘보다 앞선 날짜여야 합니다.");
+ return;
+ }
 
  let age = today.getFullYear() - birth.getFullYear();
  const m = today.getMonth() - birth.getMonth();
@@ -85,11 +93,10 @@ export function AgeCalculator() {
  age--;
  }
 
- // Korean Age (Traditional: Year - Year + 1) - Note: Korea officially adopted international age, but people still check 'Man-nai'
- // Actually, let's show 'Man-nai' (International) and 'Yeon-nai' (Year Age)
+ // 연 나이 = 올해 연도 − 출생 연도 (생일이 지났는지는 따지지 않는다)
  const yearAge = today.getFullYear() - birth.getFullYear();
 
- setResult({ intl: age, korean: yearAge });
+ setResult({ age, yearAge });
  };
 
  return (
@@ -118,16 +125,17 @@ export function AgeCalculator() {
  <div className="mt-6 grid grid-cols-2 gap-4">
  <div className="p-6 bg-electric rounded-xl border border-canvas text-center">
  <p className="text-muted-blue mb-2">만 나이</p>
- <p className="text-4xl font-black text-electric">{result.intl}세</p>
+ <p className="text-4xl font-black text-electric">{result.age}세</p>
  </div>
  <div className="p-6 bg-electric rounded-xl border border-canvas text-center">
  <p className="text-muted-blue mb-2">연 나이</p>
- <p className="text-4xl font-black text-muted-blue">{result.korean}세</p>
+ <p className="text-4xl font-black text-muted-blue">{result.yearAge}세</p>
  </div>
  </div>
  )}
  </div>
  <div className="mt-8">
+ <p role="status" className="sr-only">{result ? `만 나이 ${result.age}세, 연 나이 ${result.yearAge}세` : ""}</p>
  </div>
  </div>
  );
@@ -150,7 +158,8 @@ export function WorkDayCalculator() {
 
  // Ensure start <= end
  if (start > end) {
- alert("종료일은 시작일보다 뒤여야 합니다.");
+ setResult(null);
+ alert("종료일은 시작일과 같거나 뒤여야 합니다.");
  return;
  }
 
@@ -202,6 +211,7 @@ export function WorkDayCalculator() {
  )}
  </div>
  <div className="mt-8">
+ <p role="status" className="sr-only">{result ? `${workdayResultLabel(result)} ${result.workdays}일` : ""}</p>
  </div>
  </div>
  );

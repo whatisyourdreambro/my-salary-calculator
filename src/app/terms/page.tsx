@@ -16,7 +16,7 @@ const SECTIONS = [
  {
  title: "제1조 (목적)",
  body: [
- "본 약관은 머니샐러리(moneysalary.com, 이하 &ldquo;사이트&rdquo;)가 제공하는 연봉 실수령액 계산 및 금융 정보 서비스(이하 &ldquo;서비스&rdquo;)의 이용 조건을 규정합니다.",
+ '본 약관은 머니샐러리(moneysalary.com, 이하 "사이트")가 제공하는 연봉 실수령액 계산 및 금융 정보 서비스(이하 "서비스")의 이용 조건을 규정합니다.',
  ],
  },
  {
@@ -116,7 +116,7 @@ export default function TermsPage() {
  <h2 className="text-base font-black text-navy mb-4">{section.title}</h2>
  <div className="space-y-2 text-sm text-muted-blue leading-relaxed">
  {section.body.map((para, i) => (
- <p key={i} dangerouslySetInnerHTML={{ __html: para.replace(/&ldquo;|&rdquo;/g, '"') }} />
+ <p key={i}>{para}</p>
  ))}
  </div>
  </section>

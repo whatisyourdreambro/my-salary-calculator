@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { PieChart, Calculator } from "lucide-react";
 import SegmentedControl from "@/components/ui/SegmentedControl";
@@ -30,30 +30,22 @@ interface LoanResults {
 }
 
 export default function LoanCalculator() {
- const [amount, setAmount] = useState(100000000); // 1億
+ const [amount, setAmount] = useState(100000000); // 1억원
  const [rate, setRate] = useState(3.5);
  const [term, setTerm] = useState(10); // Years
  const [method, setMethod] = useState<RepaymentMethod>("level-payment");
- const [results, setResults] = useState<LoanResults | null>(null);
- const [calculationFailed, setCalculationFailed] = useState(false);
  const validInputs = Number.isFinite(amount) && amount >= 0 && Number.isFinite(rate) && rate >= 0 && Number.isInteger(term) && term >= 1 && term <= 50;
 
- useEffect(() => {
- setCalculationFailed(false);
- if (!validInputs) { setResults(null); return; }
+ // 렌더 중에 계산한다 — 첫 HTML 부터 결과가 보이고, 계산 뒤 다시 그리지 않는다
+ const { results, calculationFailed } = useMemo<{ results: LoanResults | null; calculationFailed: boolean }>(() => {
+ // 빈칸·0·음수 기간은 validInputs(1~50년 정수)에서 걸러져 아래 totalMonths 는 항상 12 이상이다
+ if (!validInputs) return { results: null, calculationFailed: false };
  const monthlyRate = rate / 100 / 12;
  const totalMonths = term * 12;
 
- // 기간 0/음수/빈 입력(Number("")=0) 가드 — schedule[0]·schedule[totalMonths-1]
- // 접근 크래시와 0으로 나누기(₩NaN) 방지
- if (totalMonths < 1) {
- setResults(null);
- return;
- }
-
  let monthlyPayment = 0;
  let totalInterest = 0;
- const schedule = [];
+ const schedule: ScheduleRow[] = [];
 
  let balance = amount;
 
@@ -115,13 +107,13 @@ export default function LoanCalculator() {
  schedule[totalMonths - 1].balance = 0;
  }
 
- if (![monthlyPayment, totalInterest, amount + totalInterest].every(Number.isFinite)) { setResults(null); setCalculationFailed(true); return; }
- setResults({
+ if (![monthlyPayment, totalInterest, amount + totalInterest].every(Number.isFinite)) return { results: null, calculationFailed: true };
+ return { calculationFailed: false, results: {
  monthlyPayment: Math.round(monthlyPayment),
  totalInterest: Math.round(totalInterest),
  totalPayment: Math.round(amount + totalInterest),
  schedule,
- });
+ } };
  }, [amount, rate, term, method, validInputs]);
 
  const formatMoney = (val: number) => {
@@ -164,15 +156,19 @@ export default function LoanCalculator() {
  />
  </div>
  <div className="flex flex-wrap gap-2 mt-2">
- {[10000000, 50000000, 100000000].map((val) => (
+ {[
+ { val: 10000000, label: "1,000만" },
+ { val: 50000000, label: "5,000만" },
+ { val: 100000000, label: "1억" },
+ ].map(({ val, label }) => (
  <button
  key={val}
  type="button"
  onClick={() => setAmount(val)}
  className="ms-button ms-button-secondary text-sm"
- aria-label={`대출 금액 ${val / 10000}만원으로 설정`}
+ aria-label={`대출 금액 ${label}원으로 설정`}
  >
- {val / 10000}만
+ {label}
  </button>
  ))}
  </div>

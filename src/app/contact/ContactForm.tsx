@@ -43,7 +43,8 @@ export default function ContactForm({ locale = "ko" }: { locale?: "ko" | "en" })
   const [pagePath, setPagePath] = useState(() => {
     const source = params.get("source") ?? "";
     if (en && ["about", "privacy", "terms"].includes(source)) return `/en/${source}`;
-    return SOURCES[source] ?? "";
+    // Own keys only: ?source=constructor would otherwise put a function into the path field.
+    return Object.hasOwn(SOURCES, source) ? SOURCES[source] : "";
   });
   const [body, setBody] = useState("");
   const [composing, setComposing] = useState(false);
@@ -189,8 +190,14 @@ export default function ContactForm({ locale = "ko" }: { locale?: "ko" | "en" })
               if (contentIssue(reportLocation)) { setError(moderationMessage); return; }
               const selectedReason = REPORT_REASONS.find(([value]) => value === reportReason);
               const reason = selectedReason ? text(selectedReason[1], selectedReason[2]) : text("문제 표현", "Problematic wording");
-              setBody(en ? `Issue: ${reason}\nLocation: ${reportLocation.trim() || "Page content"}\nPlease review and correct or remove it.` : `문제 유형: ${reason}\n위치: ${reportLocation.trim() || "관련 페이지 본문"}\n해당 내용을 확인하고 수정 또는 삭제해 주세요.`);
+              const report = en ? `Issue: ${reason}\nLocation: ${reportLocation.trim() || "Page content"}\nPlease review and correct or remove it.` : `문제 유형: ${reason}\n위치: ${reportLocation.trim() || "관련 페이지 본문"}\n해당 내용을 확인하고 수정 또는 삭제해 주세요.`;
+              // Keep a clean draft above the report. A draft that quotes blocked wording, repeats the report or would
+              // exceed the 500-character limit is replaced, as this button is meant to do.
+              const draft = body.trim();
+              const combined = `${draft}\n\n${report}`;
+              setBody(draft && !draft.includes(report) && !contentIssue(draft) && combined.length <= 500 ? combined : report);
               setError("");
+              document.getElementById("inquiry-body")?.focus();
             }}>{text("신고 형식으로 문의 내용 채우기", "Use this report in the message field")}</button>
           </details>
         </div>
