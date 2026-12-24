@@ -361,7 +361,7 @@ const skHynixEmployeeBonus = `
    <tr class="border-t border-border bg-primary/5">
     <td class="p-3 font-bold">총 보상</td>
     <td class="p-3 font-bold">9,280만원</td>
-    <td class="p-3 font-bold">1억 3,600만원</td>
+    <td class="p-3 font-bold">1.36억원</td>
     <td class="p-3 font-bold">1.92억원</td>
    </tr>
   </tbody>

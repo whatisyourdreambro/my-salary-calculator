@@ -1763,7 +1763,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4328
+  "contentChars": 4324
  },
  {
   "slug": "semiconductor-cycle-2026",
@@ -2061,7 +2061,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6009
+  "contentChars": 6014
  },
  {
   "slug": "hbm-supercycle-worker-2026",

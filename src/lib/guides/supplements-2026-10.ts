@@ -17,12 +17,14 @@ const won = (n: number): string => n.toLocaleString("en-US");
 // ── unemployment-insurance-2026 (GB-06) ──
 const UB_UPPER = won(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER);
 const UB_LOWER = won(unemploymentDailyLowerBound());
+// 2027년 이직자 하한 = 2027년 최저시급 × 80% × 8시간. 상한은 고시가 아니라 고용보험법 시행령 제68조(기초일액 상한)에서 정한다
+const UB_LOWER_2027 = won(Math.round(MINIMUM_WAGE_2027.hourly * 8 * 0.8));
 const UB_UPPER_30 = Math.floor((UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER * 30) / 10000);
 const UB_LOWER_30 = Math.floor((unemploymentDailyLowerBound() * 30) / 10000);
 
 const unemploymentInsurance2026Supplement = `
 <h2>2026년 기준 확인 사항 — 구직급여 상·하한과 신청 창구</h2>
-<p>본문의 금액과 절차를 공식 자료로 다시 확인했습니다(2026년 9월 29일). 2026년 이직자의 하루 구직급여는 퇴직 전 평균임금의 60%이며 아래 상한과 하한 사이에서 정해집니다. 2027년 1월 1일 이후 퇴사자는 하한이 하루 68,480원(8시간 기준)이고, 상한은 고용노동부 고시로 확인하세요.</p>
+<p>본문의 금액과 절차를 공식 자료로 다시 확인했습니다(2026년 9월 29일). 2026년 이직자의 하루 구직급여는 퇴직 전 평균임금의 60%이며 아래 상한과 하한 사이에서 정해집니다. 2027년 1월 1일 이후 퇴사자는 하한이 하루 ${UB_LOWER_2027}원(8시간 기준)입니다. 2026년 상한 ${UB_UPPER}원보다 높은 금액이며, 상한이 바뀌는지는 고용노동부 발표(고용보험법 시행령 제68조)로 확인하세요.</p>
 <table class="w-full text-sm">
 <thead><tr><th>구분</th><th>2026년 이직자</th><th>30일 환산</th></tr></thead>
 <tbody>

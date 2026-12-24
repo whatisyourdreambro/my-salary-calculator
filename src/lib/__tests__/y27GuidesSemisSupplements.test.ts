@@ -47,7 +47,7 @@ describe("반도체 가이드 본문 — 확정된 사실", () => {
   it("SK하이닉스 PI 예시는 기본급 = 연봉/20 의 200%", () => {
     const c = body("sk-hynix-employee-bonus-stock");
     expect([5800, 8500, 12000].map((s) => (s / 20) * 2)).toEqual([580, 850, 1200]);
-    for (const v of ["약 580만원", "약 850만원", "약 1,200만원", "9,280만원", "1억 3,600만원", "1.92억원"]) expect(c).toContain(v);
+    for (const v of ["약 580만원", "약 850만원", "약 1,200만원", "9,280만원", "1.36억원", "1.92억원"]) expect(c).toContain(v);
   });
 
   it("근거 없는 확률·백테스트·지난 전망 문구가 없다", () => {
@@ -70,6 +70,9 @@ describe("광고 아래 보강 — 해가 바뀌어도 맞는 문장", () => {
   it("구직급여 2027년 하한은 최저시급 × 80% × 8시간", () => {
     const lower = Math.round(MINIMUM_WAGE_2027.hourly * 0.8 * 8);
     expect(guideSupplements["unemployment-insurance-2026"]).toContain(`${lower.toLocaleString("en-US")}원(8시간 기준)`);
+    // 상한은 고시가 아니라 시행령 제68조에서 정한다 — 옛 문구가 돌아오지 않게
+    expect(guideSupplements["unemployment-insurance-2026"]).toContain("고용노동부 발표(고용보험법 시행령 제68조)");
+    expect(guideSupplements["unemployment-insurance-2026"]).not.toContain("고시로 확인");
   });
 
   it("고쳐진 본문을 옛 기준이라고 가리키는 문장이 남아 있지 않다", () => {
