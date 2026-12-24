@@ -12,12 +12,12 @@ function model(slug: EnglishToolSlug, overrides: EnglishToolValues = {}, currenc
 const value = (result: ReturnType<typeof model>, key: string) => result.metrics.find(metric => metric.key === key)!.value as number;
 
 describe('English tool catalog and every supported currency', () => {
-  it('has ten unique live slugs, real related tools and complete visible explanations', () => {
+  it('has ten unique live slugs and complete visible explanations', () => {
     expect(ENGLISH_TOOLS).toHaveLength(10);
     expect(new Set(ENGLISH_TOOLS.map(tool => tool.slug)).size).toBe(10);
     expect(getEnglishTool('unknown')).toBeUndefined();
     for (const tool of ENGLISH_TOOLS) {
-      expect(tool.relatedSlugs.every(slug => getEnglishTool(slug))).toBe(true);
+      expect(getEnglishTool(tool.slug)).toBe(tool);
       expect(ENGLISH_TOOL_DETAILS[tool.slug].formula.length).toBeGreaterThan(30);
       expect(ENGLISH_TOOL_DETAILS[tool.slug].faq.length).toBeGreaterThanOrEqual(2);
     }

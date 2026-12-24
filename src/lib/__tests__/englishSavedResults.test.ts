@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { calculateEnglishTakeHome } from "../englishTakeHome";
 import { ENGLISH_RESULTS_KEY, deleteEnglishSalarySnapshot, loadEnglishSalarySnapshots, saveEnglishSalarySnapshot, validEnglishSalaryInput } from "../englishSavedResults";
 
@@ -20,7 +21,7 @@ describe("explicit English browser saves", () => {
     expect(storage.values.size).toBe(1);
     expect(saveEnglishSalarySnapshot(input(), storage)).toEqual({ ok: true });
     const saved = loadEnglishSalarySnapshots(storage).snapshots[0];
-    expect(saved).toMatchObject({ schemaVersion: 1, currency: "KRW", model: "kr-regular-employee-2026", label: "Korea take-home salary estimate" });
+    expect(saved).toMatchObject({ schemaVersion: 1, currency: "KRW", model: `kr-regular-employee-${CURRENT_RATES_YEAR}`, label: "Korea take-home salary estimate" });
     expect(deleteEnglishSalarySnapshot(saved.id, storage)).toBe(true);
     expect(storage.values.get("moneysalary-financial-data")).toBe("unchanged Korean data");
     expect(loadEnglishSalarySnapshots(storage).snapshots).toEqual([]);
@@ -38,7 +39,7 @@ describe("explicit English browser saves", () => {
     const storage = store();
     saveEnglishSalarySnapshot(input(), storage);
     const original = storage.values.get(ENGLISH_RESULTS_KEY)!;
-    for (const mutate of [() => "[broken", () => original.replace('"version":1', '"version":2'), () => original.replace('"KRW"', '"USD"'), () => original.replace('kr-regular-employee-2026', 'unverified-model')]) {
+    for (const mutate of [() => "[broken", () => original.replace('"version":1', '"version":2'), () => original.replace('"KRW"', '"USD"'), () => original.replace(`kr-regular-employee-${CURRENT_RATES_YEAR}`, 'unverified-model')]) {
       const corrupt = mutate();
       storage.values.set(ENGLISH_RESULTS_KEY, corrupt);
       expect(loadEnglishSalarySnapshots(storage)).toEqual({ ok: false, snapshots: [] });

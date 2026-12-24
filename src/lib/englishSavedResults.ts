@@ -1,8 +1,14 @@
+import { CURRENT_RATES_YEAR, type RateYear } from "@/config/currentRates";
+
 /** Browser-only, explicit English salary saves. Never send these values to analytics or a URL. */
 export const ENGLISH_RESULTS_KEY = "moneysalary-en-results-v1";
 export const ENGLISH_RESULTS_EVENT = "moneysalary:en-results";
 export const ENGLISH_RESULTS_LIMIT = 20;
-const MODEL = "kr-regular-employee-2026";
+type EnglishSalaryModel = `kr-regular-employee-${RateYear}`;
+/** Every model a saved record may carry. Older years stay readable after CURRENT_RATES_YEAR moves on. */
+const MODELS: readonly EnglishSalaryModel[] = ["kr-regular-employee-2026", "kr-regular-employee-2027"];
+/** New saves carry the year of the rates the calculator used. */
+const CURRENT_MODEL: EnglishSalaryModel = `kr-regular-employee-${CURRENT_RATES_YEAR}`;
 const LABEL = "Korea take-home salary estimate";
 
 export interface EnglishSalaryInput {
@@ -23,7 +29,7 @@ export interface EnglishSalaryInput {
 export interface EnglishSalarySnapshot extends EnglishSalaryInput {
   schemaVersion: 1;
   kind: "salary";
-  model: typeof MODEL;
+  model: EnglishSalaryModel;
   currency: "KRW";
   label: typeof LABEL;
   id: string;
@@ -54,10 +60,11 @@ function cleanInput(value: EnglishSalaryInput): EnglishSalaryInput {
 function parseSnapshot(value: unknown): EnglishSalarySnapshot | null {
   if (!validEnglishSalaryInput(value)) return null;
   const saved = value as unknown as Record<string, unknown>;
-  if (saved.schemaVersion !== 1 || saved.kind !== "salary" || saved.model !== MODEL || saved.currency !== "KRW" || saved.label !== LABEL || typeof saved.id !== "string" || !UUID.test(saved.id) || typeof saved.savedAt !== "string") return null;
+  const model = MODELS.find(value => value === saved.model);
+  if (saved.schemaVersion !== 1 || saved.kind !== "salary" || !model || saved.currency !== "KRW" || saved.label !== LABEL || typeof saved.id !== "string" || !UUID.test(saved.id) || typeof saved.savedAt !== "string") return null;
   const date = new Date(saved.savedAt);
   if (!Number.isFinite(date.getTime()) || date.toISOString() !== saved.savedAt || date.getTime() > Date.now() + 60_000) return null;
-  return { ...cleanInput(value), schemaVersion: 1, kind: "salary", model: MODEL, currency: "KRW", label: LABEL, id: saved.id, savedAt: saved.savedAt };
+  return { ...cleanInput(value), schemaVersion: 1, kind: "salary", model, currency: "KRW", label: LABEL, id: saved.id, savedAt: saved.savedAt };
 }
 
 function browserStorage(): StorageAccess | null {
@@ -92,7 +99,7 @@ export function saveEnglishSalarySnapshot(input: EnglishSalaryInput, storage: St
   if (!existing.ok) return { ok: false, reason: "unavailable" };
   if (existing.snapshots.length >= ENGLISH_RESULTS_LIMIT) return { ok: false, reason: "full" };
   try {
-    const snapshot: EnglishSalarySnapshot = { ...cleanInput(input), schemaVersion: 1, kind: "salary", model: MODEL, currency: "KRW", label: LABEL, id: crypto.randomUUID(), savedAt: new Date().toISOString() };
+    const snapshot: EnglishSalarySnapshot = { ...cleanInput(input), schemaVersion: 1, kind: "salary", model: CURRENT_MODEL, currency: "KRW", label: LABEL, id: crypto.randomUUID(), savedAt: new Date().toISOString() };
     return write([snapshot, ...existing.snapshots], storage) ? { ok: true } : { ok: false, reason: "unavailable" };
   } catch { return { ok: false, reason: "unavailable" }; }
 }

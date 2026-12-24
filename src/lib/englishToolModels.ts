@@ -44,7 +44,7 @@ export const ENGLISH_TOOL_DETAILS: Record<EnglishToolSlug, EnglishToolDetails> =
     formula: 'New salary = current salary × (1 + raise ÷ 100). Inflation-adjusted change = ((1 + raise ÷ 100) ÷ (1 + inflation ÷ 100) − 1) × 100%.',
     assumptions: ['A single full-year pay change with no change in hours, bonus or employment period.', 'Gross pay only. Personal spending patterns may differ from the inflation assumption.'],
     example: 'Example: a 5% raise on 60,000 adds 3,000 a year or 250 per month. With 2% inflation, the relative purchasing-power change is about 2.94%.',
-    faq: [{ question: 'Is my take-home increase the same as the gross increase?', answer: 'Usually it need not be. This tool does not calculate tax, insurance or benefit deductions. Use a jurisdiction-specific model or your payslip for take-home pay.' }, genericFaq],
+    faq: [{ question: 'Is my take-home increase the same as the gross increase?', answer: 'Usually not. This tool does not calculate tax, insurance or benefit deductions. Use a jurisdiction-specific model or your payslip for take-home pay.' }, genericFaq],
   },
   bonus: {
     fields: [money('annual', 'Annual base salary', 60000, 'The percentage below applies to this annual base, not monthly basic pay.'), percent('bonusPercent', 'Bonus as a percentage of annual base (%)', 10, 0, 500, 'Enter the percentage specified by your own plan.'), money('fixed', 'Additional fixed bonus', 0, 'An amount in addition to the percentage bonus.')],
@@ -97,7 +97,9 @@ export function englishToolFieldError(field: EnglishToolField, text: string, cur
   if (!text) return 'Enter a value. An empty field is not treated as zero.';
   if (text.length > 24 || !/^-?\d+(?:\.\d+)?$/.test(text)) return 'Use digits and a decimal point only; no commas, symbols or scientific notation.';
   if ((text.split('.')[1]?.length ?? 0) > precision) return precision === 0 ? 'Enter a whole number for this field and currency.' : `Use at most ${precision} decimal places.`;
-  if (!validFieldNumber(field, Number(text), currency)) return `Enter a value from ${field.min.toLocaleString('en-US')} to ${field.max.toLocaleString('en-US')}.`;
+  // Whole-unit currencies cannot use a fractional minimum: KRW and JPY start at 1 where USD starts at 0.01.
+  const min = precision === 0 ? Math.ceil(field.min) : field.min;
+  if (!validFieldNumber(field, Number(text), currency)) return `Enter a value from ${min.toLocaleString('en-US')} to ${field.max.toLocaleString('en-US')}.`;
   return null;
 }
 
@@ -109,9 +111,7 @@ export function parseEnglishToolInputs(slug: EnglishToolSlug, raw: Record<string
   for (const field of fields) {
     const text = raw[field.key];
     if (typeof text !== 'string' || englishToolFieldError(field, text, currency)) return null;
-    const value = Number(text);
-    if (!Number.isFinite(value) || value < field.min || value > field.max) return null;
-    values[field.key] = value;
+    values[field.key] = Number(text);
   }
   return values;
 }
@@ -186,7 +186,8 @@ export function calculateEnglishTool(slug: EnglishToolSlug, values: EnglishToolV
     }
     case 'split-bill': {
       const scale = 10 ** englishCurrencyDigits(currency);
-      const totalUnits = Math.round(v.bill * (1 + v.tip / 100 + v.charge / 100) * scale);
+      // Integer currency units and hundredths of a percent keep exact halves: 4.70 plus 15% is 5.405, which must round to 5.41, not 5.40.
+      const totalUnits = Math.round(Math.round(v.bill * scale) * (10000 + Math.round(v.tip * 100) + Math.round(v.charge * 100)) / 10000);
       if (!Number.isSafeInteger(totalUnits)) return null;
       const lowerUnits = Math.floor(totalUnits / v.people); const remainder = totalUnits % v.people;
       metrics = [metric('total', 'Rounded bill including extras', totalUnits / scale), metric('lower', 'Standard payment per person', lowerUnits / scale), metric('upper', 'Payment for a remainder recipient', (lowerUnits + (remainder > 0 ? 1 : 0)) / scale), metric('remainder', 'People assigned one rounding unit', remainder, 'number')];
@@ -194,7 +195,7 @@ export function calculateEnglishTool(slug: EnglishToolSlug, values: EnglishToolV
       break;
     }
     case 'fire': {
-      const target = v.spending / (v.withdrawal / 100); let assets = v.current; let years = 0;
+      const target = v.spending * 100 / v.withdrawal; let assets = v.current; let years = 0;
       while (assets < target && years < 80) { assets = assets * (1 + v.annualRate / 100) + v.contribution; years += 1; }
       metrics = [metric('target', 'Investment target under your ratio', target), metric('gap', 'Current gap to target', Math.max(0, target - v.current)), metric('progress', 'Current assets as a share of target', v.current / target * 100, 'percent'), metric('years', 'Whole years under these assumptions', assets >= target ? years : 'Not reached within 80 years', 'number')];
       explanations.push(years === 0 ? 'Current assets already meet the selected target; this does not establish that retiring is safe.' : 'The years estimate assumes constant returns and end-of-year contributions. It does not model uncertain market paths or withdrawals.');
