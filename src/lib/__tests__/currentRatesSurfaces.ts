@@ -40,7 +40,7 @@ const BONUS_FOOTERS: Array<[string, () => Promise<{ default: unknown }>, (y: num
   ["posco", () => import("@/app/calc/posco-bonus/page"), (y) => `포스코 사업보고서. ${y} 세법 반영.`],
   ["s-oil", () => import("@/app/calc/s-oil-bonus/page"), (y) => `5,404만원). ${y}년 세법(소득세율·4대보험 요율) 반영.`],
   ["samsung-biologics", () => import("@/app/calc/samsung-biologics-bonus/page"), (y) => `DART 인용). ${y} 세법 반영.`],
-  ["samsung-display", () => import("@/app/calc/samsung-display-bonus/page"), (y) => `2025-07-01 보도. ${y} 세법 반영.`],
+  ["samsung-display", () => import("@/app/calc/samsung-display-bonus/page"), (y) => `2026-12-22 보도. ${y} 세법 반영.`],
   ["samsung-sdi", () => import("@/app/calc/samsung-sdi-bonus/page"), (y) => `분기 실적. ${y} 세법 반영.`],
   ["sk-hynix", () => import("@/app/calc/sk-hynix-bonus/page"), (y) => `근거로 합니다. ${y}년 세법(소득세율· 4대보험 요율)을 반영했습니다.`],
   ["sk-innovation", () => import("@/app/calc/sk-innovation-bonus/page"), (y) => `2026-03-16 제출). ${y}년 세법(소득세율·4대보험 요율) 반영.`],

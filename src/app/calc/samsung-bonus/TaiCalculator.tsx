@@ -1,7 +1,7 @@
 "use client";
 
 // TAI(목표달성장려금) 미니 계산기 — 월 기본급 × 지급률(%).
-// 지급률 프리셋은 최신 반기 실제 발표값(taiData.ts TAI_LATEST — H2 발표 시 자동 전환). 세금은 OPI와 동일하게
+// 지급률 프리셋은 최신 반기 실제 발표값(taiData.ts TAI_LATEST). 세금은 OPI와 동일하게
 // 근로소득 합산 과세되므로, 세후까지 보려면 위 '내 연봉으로 계산' 가정을 참고하도록 안내.
 
 import { useMemo, useState } from "react";
@@ -13,7 +13,7 @@ import {
   useCountUp,
   ResultNextLinks,
 } from "./shared";
-import { TAI_LATEST, TAI_LATEST_TOP } from "./taiData";
+import { normalizeTaiRate, TAI_LATEST, TAI_LATEST_TOP, TAI_MAX_INPUT_RATE } from "./taiData";
 import NumberInput from "@/components/NumberInput";
 
 export default function TaiCalculator() {
@@ -86,15 +86,15 @@ export default function TaiCalculator() {
             <span className="inline-flex items-baseline gap-0.5">
               <NumberInput
                 type="text"
-                inputMode="numeric"
+                inputMode="decimal"
+                allowNegative={false}
                 value={String(rate)}
                 onChange={(e) => {
-                  const n = Number(e.target.value.replace(/[^0-9]/g, ""));
-                  setRate(Math.min(150, Math.max(0, n)));
+                  setRate(normalizeTaiRate(e.target.value));
                   setSelectedId("");
                 }}
                 className="w-16 text-right text-2xl font-black tabular-nums text-electric bg-transparent border-b-2 border-electric-30 focus:border-electric focus:outline-none"
-                aria-label="TAI 지급률 직접 입력 (월 기본급 대비 %, 0~150)"
+                aria-label={`TAI 지급률 직접 입력 (월 기본급 대비 %, 0~${TAI_MAX_INPUT_RATE})`}
               />
               <span className="text-2xl font-black text-electric">%</span>
             </span>
@@ -136,7 +136,7 @@ export default function TaiCalculator() {
         >
           {/* 카운트업 애니메이션 스팸 방지 — 스크린리더에는 최종값만 전달 */}
           <p className="sr-only" aria-live="polite">
-            이번 TAI 세전 {fmtManwon(result.onceManwon)}, 연간 2회 기준{" "}
+            이번 TAI 세전 {fmtManwon(result.onceManwon)}, 같은 비율로 두 번 받으면{" "}
             {fmtManwon(result.yearlyManwon)}
           </p>
           <div>
@@ -152,7 +152,7 @@ export default function TaiCalculator() {
           </div>
           <div className="text-right">
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint-blue mb-1">
-              연간 2회 기준 (참고)
+              같은 비율 2회 (참고)
             </p>
             <p className="text-base font-black tabular-nums text-navy dark:text-canvas-50">
               {fmtManwon(result.yearlyManwon)}

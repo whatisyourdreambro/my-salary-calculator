@@ -68,7 +68,7 @@ describe("taiData — H1 동결값 · H2 null 슬롯 · 라벨 파생", () => {
     expect(TAI_LATEST_TOP.division).toBe("메모리");
     expect(TAI_LATEST_TOP.rate).toBe(100);
     expect(taiRateSummary()).toMatch(/^메모리·[^,]+ 100%, /);
-    expect(taiRateSummary()).toMatch(/생활가전 \(DA\) 25%$/);
+    expect(taiRateSummary()).toMatch(/생활가전 \(DA\) 12\.5%$/);
   });
 });
 
