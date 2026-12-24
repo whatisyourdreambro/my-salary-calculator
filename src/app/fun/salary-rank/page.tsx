@@ -2,10 +2,11 @@ import SalaryRankCalculator from "@/components/calculators/SalaryRankCalculator"
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { buildPageMetadata } from "@/lib/seo";
+import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
 
 export const metadata: Metadata = buildPageMetadata({
  title: "내 연봉 순위 계산기 - 나는 상위 몇%일까?",
- description: "연봉과 나이대를 입력하면 자체 참고표 기준 또래 중 상위 몇 %인지 계산하고 연봉 등급 카드를 발급하는 무료 연봉 순위 계산기. 공식 전국 순위가 아니며 공식 통계의 기준연도·원자료는 확인되지 않았습니다. 카드 이미지 저장·공유 가능.",
+ description: `연봉과 나이대를 입력하면 자체 참고표 기준 또래 중 상위 몇 %인지 계산하는 무료 연봉 순위 계산기. 공식 전국 순위가 아니며, 비교할 수 있게 국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속 통계의 상위 10~40%·중위·평균 총급여를 함께 실었습니다. 결과 카드 저장·공유 가능.`,
  path: "/fun/salary-rank",
  keywords: ["연봉 순위 계산기", "연봉 상위 퍼센트", "연봉 백분위", "연봉 분포"],
 });

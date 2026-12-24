@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Link from "@/components/AppLink";
 import { motion, AnimatePresence } from "framer-motion";
 import { Receipt, Printer, RefreshCw, Calculator } from "lucide-react";
@@ -18,10 +18,9 @@ export default function SalarySlipPage() {
  const [date, setDate] = useState("");
  const [isPrinting, setIsPrinting] = useState(false);
  const [showOfficial, setShowOfficial] = useState(false);
- const receiptRef = useRef<HTMLDivElement>(null);
 
  useEffect(() => {
- setDate(new Date().toLocaleDateString());
+ setDate(new Date().toLocaleDateString('ko-KR'));
  }, []);
 
  const salary = Number(salaryInput.replace(/[^0-9]/g, ""));
@@ -69,9 +68,8 @@ export default function SalarySlipPage() {
  </div>
 
  <div className="max-w-2xl mx-auto space-y-6">
- {/* Ad Top */}
  {/* Input Card */}
- <AnimatePresence mode="wait">
+ <AnimatePresence mode="wait" initial={false}>
  {!showOfficial ? (
  <motion.div
  key="input"
@@ -92,8 +90,9 @@ export default function SalarySlipPage() {
  value={salaryInput}
  onChange={(e) => {
  const num = e.target.value.replace(/[^0-9]/g, "");
- setSalaryInput(Number(num).toLocaleString('ko-KR'));
+ setSalaryInput(num ? Number(num).toLocaleString('ko-KR') : "");
  }}
+ maxLength={12}
  className="toss-input"
  placeholder="60,000,000"
  />
@@ -139,9 +138,8 @@ export default function SalarySlipPage() {
  ) : (
  <motion.div
  key="result"
- initial={{ opacity: 0, scale: 0.95 }}
+ initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
  animate={{ opacity: 1, scale: 1 }}
- ref={receiptRef}
  >
  {/* Official Receipt */}
  <div className="bg-white border-2 border-canvas rounded-2xl overflow-hidden shadow-xl">
@@ -207,8 +205,6 @@ export default function SalarySlipPage() {
  </motion.div>
  )}
  </AnimatePresence>
-
- {/* Ad Bottom */}
  </div>
  </main>
  );

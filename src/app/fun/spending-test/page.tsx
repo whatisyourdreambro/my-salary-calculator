@@ -4,7 +4,7 @@
 import { useState, useRef } from "react";
 import Link from "@/components/AppLink";
 import { motion, AnimatePresence } from "framer-motion";
-import { Turtle, Squirrel, Zap, Rabbit, Download, TrendingUp } from "lucide-react";
+import { Download, TrendingUp } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
 
@@ -49,9 +49,8 @@ const questions = [
 
 const resultTypes = {
   yolo: {
-    title: "욜로족 라이언",
-    emoji: "⚡",
-    icon: Zap,
+    title: "욜로족 사자",
+    emoji: "🦁",
     description:
       "'인생은 한 번뿐!' 현재의 행복을 가장 중시하는 당신. 화끈한 소비로 스트레스를 풀지만, 가끔은 텅장이 될 수 있어요. 멋진 인생을 살지만, 작은 계획이라도 세워보면 어떨까요?",
     gradient: "from-orange-500 to-pink-500",
@@ -63,7 +62,6 @@ const resultTypes = {
   plan: {
     title: "계획적인 거북이",
     emoji: "🐢",
-    icon: Turtle,
     description:
       "한 걸음 한 걸음, 목표를 향해 나아가는 당신. 모든 소비는 계획 안에서 이루어져야 직성이 풀립니다. 안정적인 미래를 준비하는 데 도움이 될 수 있지만, 가끔은 즉흥적인 소비로 작은 행복을 느껴보는 것도 좋아요!",
     gradient: "from-emerald-500 to-teal-500",
@@ -75,7 +73,6 @@ const resultTypes = {
   save: {
     title: "알뜰살뜰 다람쥐",
     emoji: "🐿️",
-    icon: Squirrel,
     description:
       "도토리를 모으듯 차곡차곡 쌓이는 통장 잔고를 보며 행복을 느끼는 당신. 절약과 저축의 신이지만, 가끔은 모은 돈으로 자신에게 큰 선물을 해주는 건 어떨까요?",
     gradient: "from-sky-500 to-indigo-500",
@@ -87,7 +84,6 @@ const resultTypes = {
   social: {
     title: "인싸 토끼",
     emoji: "🐰",
-    icon: Rabbit,
     description:
       "혼자보다는 함께일 때 더 큰 행복을 느끼는 당신. 주변 사람들을 챙기느라 지출이 많지만, 그만큼 행복한 추억도 많아요. 하지만 나의 재무 상태도 잊지 말고 챙겨주세요!",
     gradient: "from-violet-500 to-pink-500",
@@ -140,13 +136,17 @@ export default function SpendingTestPage() {
   const handleSaveImage = async () => {
     if (!resultRef.current) return;
     showToast("📸 이미지 저장 중...");
-    const { default: html2canvas } = await import("@/lib/captureElement");
-    const canvas = await html2canvas(resultRef.current, { backgroundColor: "#0D1117", scale: 2 });
-    const link = document.createElement("a");
-    link.download = `소비성향_${result?.title ?? "결과"}.png`;
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-    showToast("✅ 이미지가 저장됐어요!");
+    try {
+      const { default: html2canvas } = await import("@/lib/captureElement");
+      const canvas = await html2canvas(resultRef.current, { backgroundColor: "#0D1117", scale: 2 });
+      const link = document.createElement("a");
+      link.download = `소비성향_${result?.title ?? "결과"}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("✅ 이미지가 저장됐어요!");
+    } catch {
+      showToast("이미지 저장에 실패했습니다.");
+    }
   };
 
   const progress = (step / questions.length) * 100;
@@ -162,7 +162,7 @@ export default function SpendingTestPage() {
       <section className="relative pt-24 pb-10 px-4 text-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-violet-900/20 to-transparent pointer-events-none" />
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-400 text-xs font-bold mb-4"
         >
@@ -194,7 +194,7 @@ export default function SpendingTestPage() {
       )}
 
       <div className="max-w-2xl mx-auto px-4 relative min-h-[400px]">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {step < questions.length ? (
             <motion.div
               key={step}
@@ -238,9 +238,8 @@ export default function SpendingTestPage() {
             result && (
               <motion.div
                 key="result"
-                initial={{ opacity: 0, scale: 0.92 }}
+                initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5 }}
               >
                 {/* Capture target */}
                 <div ref={resultRef} data-share-color-scope className="text-white bg-[#0D1117] rounded-3xl border border-white/10 p-8 mb-4">

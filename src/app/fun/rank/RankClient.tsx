@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import CountUp from "react-countup";
-import { Trophy, Users, Crown, RefreshCw, TrendingUp } from "lucide-react";
+import { Trophy, Crown, RefreshCw, TrendingUp } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import Link from "@/components/AppLink";
 import { InArticleAd } from "@/components/AdPlacement";
@@ -16,7 +16,7 @@ const RankChart = dynamic(() => import("@/components/charts/RankChart"), {
  loading: () => <div className="h-full w-full animate-pulse rounded-xl bg-canvas-100" />,
 });
 
-// Mock Distribution Data
+// 가상 분포 곡선(공식 통계 아님)
 const generateDistributionData = () => {
  const data = [];
  for (let i = 20; i <= 200; i += 2) {
@@ -94,14 +94,12 @@ export default function RankClient() {
 
  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
 
- {/* Ad Unit: Top - REMOVED */}
-
  <div className="duotone-card overflow-hidden relative">
 
  <div className="p-8 sm:p-12 relative z-10">
  {!showResult ? (
  <motion.div
- initial={{ opacity: 0 }}
+ initial={false}
  animate={{ opacity: 1 }}
  className="space-y-12"
  >
@@ -117,8 +115,10 @@ export default function RankClient() {
  value={salaryInput}
  onChange={(e) => {
  const val = e.target.value.replace(/[^0-9]/g, "");
- setSalaryInput(Number(val).toLocaleString('ko-KR'));
+ setSalaryInput(val ? Number(val).toLocaleString('ko-KR') : "");
  }}
+ onKeyDown={(e) => { if (e.key === "Enter") handleCalculate(); }}
+ maxLength={12}
  className="relative w-full p-6 text-4xl sm:text-5xl font-black text-center bg-white border border-canvas-300 rounded-2xl focus:border-primary outline-none transition-all text-navy placeholder:text-muted-foreground"
  placeholder="0"
  autoFocus
@@ -131,7 +131,7 @@ export default function RankClient() {
 
  <button
  onClick={handleCalculate}
- disabled={!salaryInput}
+ disabled={salary <= 0}
  className="w-full py-6 bg-gradient-to-r from-primary to-primary/80 hover:from-primary hover:to-primary/80 text-white text-2xl font-black rounded-2xl shadow-[0_0_40px_rgba(168,85,247,0.3)] hover:shadow-[0_0_60px_rgba(168,85,247,0.5)] hover:-translate-y-1 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
  >
  내 순위 확인하기
@@ -139,7 +139,7 @@ export default function RankClient() {
  </motion.div>
  ) : (
  <motion.div
- initial={{ opacity: 0, y: 20 }}
+ initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
  animate={{ opacity: 1, y: 0 }}
  className="space-y-12"
  >
@@ -159,27 +159,19 @@ export default function RankClient() {
  <div className="h-80 w-full relative bg-electric/20 rounded-3xl p-4 border border-white/5">
  <RankChart data={distributionData} salary={salary} />
  <div className="absolute bottom-4 left-0 right-0 text-center text-xs text-muted-blue font-sans">
- * 가상 분포 곡선과 자체 참고 구간입니다. 공식 통계의 원자료·기준연도는 확인되지 않았습니다.
+ * 가상 분포 곡선과 자체 참고 구간이며 공식 통계가 아닙니다.
  </div>
  </div>
 
  {/* 결과 인접 광고 */}
  <InArticleAd />
 
- {/* Stats Grid */}
- <div className="grid grid-cols-2 gap-6">
- <div className="bg-white/5 p-6 rounded-3xl text-center border border-white/5 hover:border-primary/30 transition-colors">
- <Users className="w-8 h-8 mx-auto mb-3 text-electric" />
- <p className="text-sm text-faint-blue mb-1">비슷한 연봉</p>
- <p className="font-bold text-2xl text-navy">인원 통계 미제공</p>
- </div>
  <div className="bg-white/5 p-6 rounded-3xl text-center border border-white/5 hover:border-primary/30 transition-colors">
  <Trophy className="w-8 h-8 mx-auto mb-3 text-primary" />
  <p className="text-sm text-faint-blue mb-1">예상 등급</p>
  <p className="font-bold text-2xl text-navy">
  {percentile <= 10 ? "다이아몬드" : percentile <= 30 ? "플래티넘" : "골드"}
  </p>
- </div>
  </div>
 
  <div className="flex flex-col sm:flex-row gap-4">

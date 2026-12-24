@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import CurrencyInput from "@/components/CurrencyInput";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Globe2, Crown, Briefcase, Zap, Skull, RefreshCw, Download, Dna } from "lucide-react";
@@ -24,7 +24,7 @@ const COUNTRIES: LifeAttribute[] = [
   { name: "브라질", rarity: "C", description: "열정적인 삼바와 축구의 나라." },
   { name: "인도", rarity: "C", description: "IT 강국, 하지만 경쟁은 상상을 초월합니다." },
   { name: "북한", rarity: "F", description: "아... 탈출 계획부터 세우셔야겠습니다." },
-  { name: "소말리아", rarity: "F", description: "해적왕이 될 자질이 있으신가요?" },
+  { name: "무인도", rarity: "F", description: "구조 신호부터 보내야 합니다." },
 ];
 
 const SPOONS: LifeAttribute[] = [
@@ -50,7 +50,7 @@ const OCCUPATIONS: LifeAttribute[] = [
   { name: "월드스타", rarity: "A", description: "전 세계가 당신의 이름을 외칩니다." },
   { name: "건물주", rarity: "B", description: "조물주 위에 건물주." },
   { name: "공무원", rarity: "C", description: "안정적인 삶의 대명사." },
-  { name: "편의점 알바", rarity: "F", description: "폐기 도시락으로 끼니를 때웁니다." },
+  { name: "무명 발명가", rarity: "F", description: "아직 팔린 발명품이 없습니다." },
 ];
 
 const RARITY_STYLE: Record<Rarity, { color: string; bg: string; border: string; label: string }> = {
@@ -93,6 +93,11 @@ export default function ReincarnationPage() {
   } | null>(null);
 
   const resultRef = useRef<HTMLDivElement>(null);
+  // 사라지는 중인 버튼을 한 번 더 눌러도 결과가 두 번 나오지 않게 한다
+  const spinTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (spinTimer.current !== null) clearTimeout(spinTimer.current);
+  }, []);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -100,14 +105,15 @@ export default function ReincarnationPage() {
   };
 
   const handleSpin = () => {
-    if (isSpinning) return;
+    if (spinTimer.current !== null) return;
     setIsSpinning(true);
     setResult(null);
 
     const annualSalary = Number(salary.replace(/,/g, ""));
     const karma = Math.max(0.5, Math.min(3.0, 0.5 + annualSalary / 100000000));
 
-    setTimeout(() => {
+    spinTimer.current = setTimeout(() => {
+      spinTimer.current = null;
       setResult({
         country: pickRandom(COUNTRIES, karma),
         spoon: pickRandom(SPOONS, karma),
@@ -140,13 +146,17 @@ export default function ReincarnationPage() {
   const handleDownload = async () => {
     if (!resultRef.current) return;
     showToast("📸 이미지 저장 중...");
-    const { default: html2canvas } = await import("@/lib/captureElement");
-    const canvas = await html2canvas(resultRef.current, { backgroundColor: "#0D1117", scale: 2, onclone: prepareImageClone });
-    const link = document.createElement("a");
-    link.download = "인생2회차_결과.png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-    showToast("✅ 이미지가 저장됐어요!");
+    try {
+      const { default: html2canvas } = await import("@/lib/captureElement");
+      const canvas = await html2canvas(resultRef.current, { backgroundColor: "#0D1117", scale: 2, onclone: prepareImageClone });
+      const link = document.createElement("a");
+      link.download = "인생2회차_결과.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("✅ 이미지가 저장됐어요!");
+    } catch {
+      showToast("이미지 저장에 실패했습니다.");
+    }
   };
 
   const attrRows = result
@@ -170,7 +180,7 @@ export default function ReincarnationPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-violet-900/30 to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
             className="inline-block mb-5 p-4 rounded-[20px] bg-violet-500/20 border border-violet-500/40"
           >
@@ -191,7 +201,7 @@ export default function ReincarnationPage() {
 
       <div className="relative z-10 w-full max-w-2xl mx-auto px-4 flex flex-col items-center">
         {/* Input Section */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {!isSpinning && !result && (
             <motion.div
               key="input"
@@ -268,7 +278,7 @@ export default function ReincarnationPage() {
         <AnimatePresence>
           {result && (
             <motion.div
-              initial={{ opacity: 0, y: 50 }}
+              initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
               animate={{ opacity: 1, y: 0 }}
               className="w-full"
             >
