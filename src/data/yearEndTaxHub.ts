@@ -33,7 +33,7 @@ export const YEAR_END_STEPS: YearEndStep[] = [
     id: "preview",
     period: "10~12월",
     title: "미리보기로 환급 전망 파악",
-    desc: "홈택스 미리보기(2026년 귀속)는 12월 18일에 끝났습니다. 아래 계산기로 예상 환급액을 확인할 수 있습니다.",
+    desc: "홈택스 미리보기는 12월 18일에 끝났습니다. 아래 계산기로 예상 환급액을 확인하세요.",
     entries: [
       { href: "/year-end-tax", title: "연말정산 계산기", desc: "예상 환급·추가납부 즉시 계산 + 절세 시뮬레이터", kind: "calculator" },
       { href: "/year-end-tax-preview", title: "홈택스 미리보기 이용법", desc: "운영 기간·이용 절차·확인 포인트", kind: "guide" },
