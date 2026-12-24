@@ -233,7 +233,7 @@ export default function HomeLoanPage() {
           DSR·LTV에 따른 승인 한도는 별도로 확인해야 합니다.
         </p>
         <p className="mt-3 text-xs text-faint-blue">내용·계산 기준 확인: <time dateTime="2026-09-09">2026년 9월 9일</time></p>
-        {/* 9/19 에 넣은 목적별 바로가기 버튼 줄은 첫 광고(CalcResultAd) 위라 광고 아래로 옮겼다(2026-10-05 운영자 승인 C2·2026-11-13 재확인 B7, #6 과 같은 방식). 여기에 다시 넣지 말 것. */}
+        {/* 9/19 에 넣은 목적별 바로가기 버튼 줄은 첫 광고(CalcResultAd) 위라 광고 아래로 옮겼다(2026-10-06 운영자 승인 C2·2026-11-13 재확인 B7, #6 과 같은 방식). 여기에 다시 넣지 말 것. */}
       </header>
 
       <div id="home-loan-repayment" className="scroll-mt-24">
@@ -243,7 +243,7 @@ export default function HomeLoanPage() {
       {/* 계산 결과 직하 광고 — 하단 PageFooterAds 와는 본문 섹션들로 간격 확보 */}
       <CalcResultAd />
 
-      {/* 목적별 바로가기 — 9/19 히어로(첫 광고 위)에 있던 버튼 줄을 광고 아래로 옮겼다(2026-10-05 운영자 승인 C2·2026-11-13 재확인 B7, #6).
+      {/* 목적별 바로가기 — 9/19 히어로(첫 광고 위)에 있던 버튼 줄을 광고 아래로 옮겼다(2026-10-06 운영자 승인 C2·2026-11-13 재확인 B7, #6).
           mt-8: 광고 바깥 여백(24px)과 병합돼 첫 버튼이 광고 아래 32px(#5 기준). 두 대상(#home-loan-repayment 계산기,
           #home-loan-policy-check 정책 대출 확인 순서) 모두 이 자리 바로 아래가 아니라 그대로 둔다. 광고 위로 되돌리지 말 것. */}
       <nav aria-label="주택담보대출 목적별 바로가기" className="mt-8 flex flex-wrap justify-center gap-3">

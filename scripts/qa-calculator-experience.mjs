@@ -535,15 +535,15 @@ async function auditParticipation(page, route, theme, networkRequests) {
 async function auditCarLoan(page, theme) {
   const names = page.locator('main h4');
   const initialNames = await names.allTextContents();
-  assert.equal(initialNames.length, 86, 'default recommendation inventory');
-  const card = page.getByRole('heading', { level: 4, name: '쉐보레 더 넥스트 스파크', exact: true })
+  assert.equal(initialNames.length, 84, 'default recommendation inventory');
+  const card = page.getByRole('heading', { level: 4, name: '기아 모닝', exact: true })
     .locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " group ")][1]');
   const rowText = async label => card.getByText(label, { exact: true }).locator('..').locator(':scope > span').last().innerText();
   const payment = async expected => assert.equal(await rowText('월 할부금'), expected, 'card shows the settled amount immediately');
-  await payment('229,214원');
+  await payment('248,315원');
   assert.equal(await rowText('유지비 합계'), '+283,333원');
-  assert.equal(await rowText('월 총 지출'), '512,547원');
-  assert.equal(await rowText('월 실수령액 대비 지출'), '12.1%');
+  assert.equal(await rowText('월 총 지출'), '531,648원');
+  assert.equal(await rowText('월 실수령액 대비 지출'), '12.5%');
   assert.equal(await card.getByText('주의', { exact: true }).count(), 0);
   assert(await card.getByText('기회비용 (연 8% 수익 가정)', { exact: true }).isVisible());
 
@@ -552,18 +552,18 @@ async function auditCarLoan(page, theme) {
   await rate.focus();
   await rate.press('Home');
   assert.equal(await rate.inputValue(), '0');
-  await payment('200,000원');
+  await payment('216,667원');
   await term.focus();
   await term.press('Home');
   assert.equal(await term.inputValue(), '12');
-  await payment('1,000,000원');
-  assert.equal(await rowText('월 총 지출'), '1,283,333원');
-  assert.equal(await rowText('월 실수령액 대비 지출'), '30.2%');
+  await payment('1,083,333원');
+  assert.equal(await rowText('월 총 지출'), '1,366,666원');
+  assert.equal(await rowText('월 실수령액 대비 지출'), '32.2%');
   assert(await card.getByText('주의', { exact: true }).isVisible());
   await term.press('End');
   assert.equal(await term.inputValue(), '120');
-  await payment('100,000원');
-  assert.equal(await rowText('월 실수령액 대비 지출'), '9.0%');
+  await payment('108,333원');
+  assert.equal(await rowText('월 실수령액 대비 지출'), '9.2%');
   assert.equal(await card.getByText('주의', { exact: true }).count(), 0);
 
   const fuel = page.getByLabel('예상 월 주유/충전비', { exact: true });
@@ -572,15 +572,15 @@ async function auditCarLoan(page, theme) {
   await insurance.fill('1200000');
   assert.equal(await fuel.inputValue(), '300,000');
   assert.equal(await insurance.inputValue(), '1,200,000');
-  await payment('100,000원');
+  await payment('108,333원');
   assert.equal(await rowText('유지비 합계'), '+400,000원');
-  assert.equal(await rowText('월 총 지출'), '500,000원');
-  assert.equal(await rowText('월 실수령액 대비 지출'), '11.8%');
+  assert.equal(await rowText('월 총 지출'), '508,333원');
+  assert.equal(await rowText('월 실수령액 대비 지출'), '12.0%');
 
   const salary = page.getByLabel('세전 연봉', { exact: true });
   await salary.fill('6000000');
-  assert.equal(await names.count(), 4, 'lower salary narrows eligible cars');
-  await payment('100,000원');
+  assert.equal(await names.count(), 3, 'lower salary narrows eligible cars');
+  await payment('108,333원');
   assert(await card.getByText('주의', { exact: true }).isVisible());
   await salary.fill('0');
   assert.equal(await names.count(), 0);
@@ -589,7 +589,7 @@ async function auditCarLoan(page, theme) {
   assert.equal(await names.count(), 0, 'empty salary retains the existing empty recommendations');
   await salary.fill('60000000');
   assert.deepEqual(await names.allTextContents(), initialNames, 'restoring salary restores the same inventory and ordering');
-  await payment('100,000원');
+  await payment('108,333원');
   // Category entrance animations restart after the empty state. Wait for
   // their paint before collecting the settled card screenshot.
   await page.waitForFunction(() => {

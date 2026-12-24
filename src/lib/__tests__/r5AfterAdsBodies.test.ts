@@ -158,6 +158,9 @@ describe("본문 데이터", () => {
     expect(text).toContain("3월 마지막 일요일부터 10월 마지막 일요일까지");
     expect(text).toContain("3월 둘째 일요일부터 11월 첫째 일요일까지");
     expect(text).not.toMatch(/20\d\d년 (3|10|11)월 \d+일/);
+    // 결과 칸 표기(10.5시 → 10시 30분, CALC2 99efdfebd)와 무관하게 맞는 문장 — 결과 칸 모양을 본문에 적지 않는다
+    expect(text).toContain("기본 14시 기준 현지 시각은 10시 30분입니다");
+    expect(text).not.toContain("10.5시");
   });
 
   it("electricity-bill 본문은 계산기 compute(1.127·53,037원)와 같다", () => {
@@ -177,7 +180,7 @@ describe("화면", () => {
     for (const f of body.faqs) expect(html).toContain(f.q);
     expect(html).toContain("<details");
     expect(html).not.toContain("<details open");
-    for (const s of body.sources) expect(html).toContain(`target="_blank" rel="noopener noreferrer"`);
+    for (const s of body.sources) expect(html).toContain(`href="${s.url}" target="_blank" rel="noopener noreferrer"`);
     expect(html).not.toMatch(/ad-container|adsbygoogle|application\/ld\+json|data-msy-module/);
   });
 

@@ -136,7 +136,7 @@ export default function DonationTaxCredit2026Page() {
       </div>
 
       {/* [&>.ad-slot-home-top+*]:!mt-8 — HomeTopAd 바로 다음 형제(계산기 카드, Client 루트 section my-6)만 위 여백 32px
-          (광고 바깥 여백 24px 와 병합, 2026-10-05 운영자 승인 C4·2026-11-13 재확인 B7, 광고 아래만). 10월 151b654fb 의 mt-8 래퍼와
+          (광고 바깥 여백 24px 와 병합, 2026-10-06 운영자 승인 C4·2026-11-13 재확인 B7, 광고 아래만). 10월 151b654fb 의 mt-8 래퍼와
           같은 CSS 결과(아래쪽 여백 24px 그대로)지만 CalcResultAd 바로 위에 줄을 더하지 않는다. Client.tsx 는 무접촉. */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6 [&>.ad-slot-home-top+*]:!mt-8">
         <header className="mb-8">

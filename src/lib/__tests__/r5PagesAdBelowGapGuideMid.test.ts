@@ -1,5 +1,5 @@
 // R5 PAGES RL-37 C4 — 가이드 중간·상단 광고 아래 탭 대상 32px 가드
-// (2026-10-05 운영자 승인 C4, 2026-11-13 재확인 B7 — #5 와 같은 방식, 광고 아래만 여백. 10월 adBelowGapGuideMid.test.ts 이식)
+// (2026-10-06 운영자 승인 C4, 2026-11-13 재확인 B7 — #5 와 같은 방식, 광고 아래만 여백. 10월 adBelowGapGuideMid.test.ts 이식)
 //
 // GuideMidAd 바로 다음 전폭 CTA 카드 링크가 광고 컨테이너 바깥 여백 1.5rem(24px)에 붙어 있던 4쪽은 그 링크에 mt-8(병합 32px).
 // /donation-tax-credit-2026 HomeTopAd 바로 다음 계산기 카드(Client 루트 section my-6 = 24px)는 10월의 mt-8 래퍼 대신
