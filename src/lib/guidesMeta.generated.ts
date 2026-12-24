@@ -2140,7 +2140,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2174
+  "contentChars": 2169
  },
  {
   "slug": "irp-pension-isa-comparison-2026",
@@ -2160,12 +2160,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3859
+  "contentChars": 3794
  },
  {
   "slug": "salary-negotiation-real-scripts-2026",
-  "title": "2026 직장인 연봉 협상 실전 시나리오 7가지 — 평균 +18% 인상",
-  "description": "2026년 연봉 협상 실전 시나리오 7가지와 인상률 +18% 달성 스크립트. 첫 협상·이직 협상·인상 거부 대응·역제안 받기까지 실제 사례 기반 대화 흐름 완벽 정리.",
+  "title": "2026 직장인 연봉 협상 실전 시나리오 7가지",
+  "description": "2026년 연봉 협상 실전 시나리오 7가지와 스크립트. 첫 협상·이직 협상·인상 거부 대응·역제안 받기까지 대화 흐름 정리.",
   "category": "커리어",
   "tags": [
    "연봉협상",
@@ -2178,7 +2178,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4223
+  "contentChars": 4152
  },
  {
   "slug": "newlywed-tax-benefits-2026",
@@ -2197,12 +2197,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3480
+  "contentChars": 3320
  },
  {
   "slug": "side-hustle-tax-2026",
   "title": "2026 직장인 부업 7가지 + 종합소득세 신고 완벽 가이드",
-  "description": "2026년 직장인이 회사 몰래 시작할 수 있는 부업 7가지와 부업 소득 종합소득세 신고법·절세 전략까지. 월 100만원 추가 수입을 만드는 현실적 시나리오.",
+  "description": "2026년 직장인이 시작할 수 있는 부업 7가지와 부업 소득 종합소득세 신고법·절세 전략까지. 월 수입 범위와 신고 예시 포함.",
   "category": "커리어",
   "tags": [
    "부업",
@@ -2216,7 +2216,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4579
+  "contentChars": 4504
  },
  {
   "slug": "unemployment-benefits-complete",
@@ -5145,7 +5145,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5420
+  "contentChars": 5401
  },
  {
   "slug": "chuseok-bonus-tax-2026",
@@ -5164,12 +5164,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5935
+  "contentChars": 5910
  },
  {
   "slug": "hometax-year-end-preview-2026",
-  "title": "홈택스 연말정산 미리보기 100% 활용법",
-  "description": "홈택스 연말정산 미리보기 운영 기간(10월 28일~12월 18일)부터 1~9월 카드 사용액 기반 예상세액 계산, 10~12월 시뮬레이션, 부족분을 채우는 연말 액션까지 단계별 활용법 정리.",
+  "title": "홈택스 연말정산 간소화 1월 15일 개통",
+  "description": "홈택스 연말정산 간소화 서비스는 1월 15일에 열립니다(국세청 안내). 회사 제출 일정과 빠진 자료 챙기는 법, 미리보기 예상세액이 실제와 다른 이유까지 단계별 정리.",
   "category": "세금",
   "tags": [
    "연말정산",
@@ -5183,12 +5183,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5911
+  "contentChars": 5501
  },
  {
   "slug": "samsung-opi-forecast-2027",
   "title": "삼성전자 OPI 2027년 1월 지급분 전망 — 실적으로 미리 계산",
-  "description": "삼성전자 OPI(초과이익성과급) 제도 구조와 2026년 1월 실제 지급률, 2026년 상반기 역대 최대 실적, 증권가 전망까지 — 2027년 1월 지급분을 미리 가늠하는 분석 가이드. 전망은 보도 기반이며 확정이 아님.",
+  "description": "삼성전자 OPI(초과이익성과급) 제도 구조와 2026년 1월 실제 지급률, 2026년 3분기 실적, 증권가 전망까지 — 2027년 1월 지급분을 미리 가늠하는 분석 가이드. 전망은 보도 기반이며 확정이 아님.",
   "category": "연봉",
   "tags": [
    "삼성전자",
@@ -5202,12 +5202,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6543
+  "contentChars": 6357
  },
  {
   "slug": "sk-hynix-ps-forecast-2027",
-  "title": "SK하이닉스 PS 전망 — 영업이익 10%의 수학",
-  "description": "SK하이닉스 PS는 '영업이익의 10%를 상한 없이 나누는' 공개 공식으로 움직인다. 2,964% 지급의 구조, 2026년 상반기 실적이 만드는 재원의 수학, 자사주 지급 가결 결과까지 — 전망은 보도 기반이며 확정이 아님.",
+  "title": "SK하이닉스 PS 2027 전망 — 영업이익 10%",
+  "description": "SK하이닉스 PS는 '영업이익의 10%를 상한 없이 나누는' 공개 공식으로 움직인다. 2,964% 지급의 구조, 2026년 3분기 실적이 만드는 재원의 수학, 자사주 지급 가결 결과까지 — 전망은 보도 기반이며 확정이 아님.",
   "category": "연봉",
   "tags": [
    "SK하이닉스",
@@ -5221,7 +5221,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6785
+  "contentChars": 6543
  },
  {
   "slug": "sk-ax-salary-2026",

@@ -52,7 +52,7 @@ export default function GuideSupplement({ map, maxWidth = "3xl" }: GuideSuppleme
   return (
     <section
       data-msy-module="guide-supplement"
-      aria-label="가이드 보강 섹션"
+      aria-label="추가로 확인할 내용"
       className={`${MAX_WIDTH_CLASS[maxWidth]} mx-auto px-4 sm:px-6 lg:px-8 mt-4 mb-12`}
     >
       <div className={PROSE_CLASS} dangerouslySetInnerHTML={{ __html: html }} />
