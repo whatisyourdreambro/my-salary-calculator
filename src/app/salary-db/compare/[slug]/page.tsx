@@ -22,6 +22,7 @@ import type {
 } from "@/lib/companyContentBuilder";
 import { buildPageMetadata } from "@/lib/seo";
 import { josa, josaParticle } from "@/lib/josa";
+import { displayTierBadge } from "@/lib/companyDisplayTier";
 import { breadcrumbLd, faqLd } from "@/lib/structuredData";
 import JsonLd from "@/components/JsonLd";
 import CompareViewTracker from "@/components/CompareViewTracker";
@@ -58,6 +59,11 @@ const TIER_LABEL: Record<CompanyProfile["tier"], string> = {
   foreign: "외국계",
   public: "공기업",
 };
+
+/** 도입문 분류 라벨 — 보정 라벨(금융기관·상장사 등)은 원래 라벨보다 넓지 않다(HomeTopAd 위) */
+function tierLabel(c: CompanyProfile): string {
+  return displayTierBadge(c) ?? TIER_LABEL[c.tier];
+}
 
 const REMOTE_LABEL: Record<
   CompanyProfile["workLife"]["remoteWork"]["policy"],
@@ -96,6 +102,7 @@ function overallGapText(a: CompanyProfile, b: CompanyProfile): string {
   if (diffs.length === 0) return "직급별 격차가 제한적입니다";
   const avg = diffs.reduce((x, y) => x + y, 0) / diffs.length;
   const abs = Math.abs(Math.round(avg));
+  if (abs === 0) return `${josa(a.name.ko, "과/와")} ${josa(b.name.ko, "은/는")} 직급 전체 평균 연봉이 거의 같은 수준`;
   if (abs < 3) return `${josa(a.name.ko, "과/와")} ${josa(b.name.ko, "은/는")} 직급별 평균 격차가 ${abs}% 이내로 거의 동등한 수준`;
   if (avg > 0) return `직급 전반에 걸쳐 ${josa(a.name.ko, "이/가")} 평균 약 ${abs}% 높은 보상 수준`;
   return `직급 전반에 걸쳐 ${josa(a.name.ko, "은/는")} ${b.name.ko} 대비 평균 약 ${abs}% 낮은 보상 수준`;
@@ -243,7 +250,7 @@ function deepVerdictText(
       Math.min(s.aHourly.hourly, s.bHourly.hourly)
     );
     if (hourlyDiffPct < 3) {
-      return `${josa(a.name.ko, "과/와")} ${josa(b.name.ko, "은/는")} 신입 영끌 연봉과 실질 시급 격차가 모두 3% 미만으로 사실상 동급입니다. 이 조합에서는 연봉표보다 복지 금전가치·재택 정책·기업 문화 점수 같은 비금전 지표가 실질적인 결정 변수가 됩니다.`;
+      return `${josa(a.name.ko, "과/와")} ${josa(b.name.ko, "은/는")} 신입 영끌 연봉과 실질 시급 격차가 모두 3% 미만으로 사실상 동급입니다. 이 조합에서는 연봉표보다 복지 금전가치·재택 정책 같은 근무 조건이 실질적인 결정 변수가 됩니다.`;
     }
   }
 
@@ -269,7 +276,8 @@ function deepVerdictText(
     const diff = Math.abs(s.aCum15 - s.bCum15);
     const cumWinner = s.aCum15 >= s.bCum15 ? a : b;
     if (cumWinner.id === salaryWinner.id && diff >= 100000000) {
-      return `신입·시니어·15년 누적 전 구간에서 ${josa(cumWinner.name.ko, "이/가")} 앞서는 조합으로, 15년 재직 가정 시 세전 누적 격차가 약 ${formatSalaryKorean(diff)}까지 벌어집니다. 장기 재직을 전제한다면 격차가 구조적입니다.`;
+      const ahead = s.aSenior === s.bSenior ? "신입 연봉과 15년 누적에서" : "신입·시니어·15년 누적 전 구간에서";
+      return `${ahead} ${josa(cumWinner.name.ko, "이/가")} 앞서는 조합으로, 15년 재직 가정 시 세전 누적 격차가 약 ${formatSalaryKorean(diff)}까지 벌어집니다. 장기 재직을 전제한다면 격차가 구조적입니다.`;
     }
     if (diff < 10000000) {
       return `15년 누적 세전 소득 격차가 1,000만원 미만으로, 장기 보상 총량은 사실상 동일한 조합입니다. 연봉 이외의 근무 조건이 결정 변수가 됩니다.`;
@@ -425,7 +433,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
     },
     {
       question: `${a.name.ko} vs ${b.name.ko} 기업 문화는 어떻게 다른가요?`,
-      answer: `DB의 문화 참고 지표는 ${a.name.ko} ${a.culture.score}점, ${b.name.ko} ${b.culture.score}점(10점 만점)입니다. 조사 출처·기간·표본이 연결되어 있지 않아 직원 설문 점수로 해석하지 않습니다. ${a.name.ko}의 참고 키워드는 '${a.culture.keywords.slice(0, 2).join(", ")}', ${josa(b.name.ko, "은/는")} '${b.culture.keywords.slice(0, 2).join(", ")}'입니다.`,
+      answer: `DB의 문화 참고 지표는 ${a.name.ko} ${a.culture.score}점, ${b.name.ko} ${b.culture.score}점(10점 만점)입니다. 조사 출처·기간·표본이 확인되지 않아 직원 설문 점수로 보기 어렵습니다. ${a.name.ko}의 참고 키워드는 '${a.culture.keywords.slice(0, 2).join(", ")}', ${josa(b.name.ko, "은/는")} '${b.culture.keywords.slice(0, 2).join(", ")}'입니다.`,
     },
   ];
 
@@ -443,9 +451,17 @@ export default async function ComparePage({ params: pendingParams }: Props) {
     });
   }
 
+  // 추정치가 같은 쪽(초봉 72쌍·시니어만 18쌍)까지 한 회사가 유리하다고 단정하지 않는다 — 도입문과 같은 규칙.
+  const joinAdvice =
+    aEntry === bEntry && aSenior === bSenior
+      ? "초봉과 시니어 연봉 추정은 두 회사가 같습니다."
+      : aSenior === bSenior
+        ? `초봉을 우선시한다면 ${josa(entryWinner.name.ko, "이/가")} 유리하고, 시니어 연봉은 두 회사가 같습니다.`
+        : `${aEntry === bEntry ? "초봉은 두 회사가 같고" : `초봉을 우선시한다면 ${entryWinner.name.ko}`}, 장기 커리어와 시니어 연봉 상승을 본다면 ${josa(seniorWinner.name.ko, "이/가")} 유리할 수 있습니다.`;
+
   faqItems.push({
     question: `${a.name.ko} vs ${b.name.ko} 어디로 입사하는 게 좋을까요?`,
-    answer: `초봉을 우선시한다면 ${entryWinner.name.ko}, 장기 커리어와 시니어 연봉 상승을 본다면 ${josa(seniorWinner.name.ko, "이/가")} 유리할 수 있습니다. 워라밸은 주당 실근무시간이 짧은 회사를, 안정성은 ${a.tier === "conglomerate" || a.tier === "public" ? josa(a.name.ko, "을/를") : b.tier === "conglomerate" || b.tier === "public" ? josa(b.name.ko, "을/를") : "두 회사 모두 동일 tier를"} 고려하세요. 최종 결정은 본인 커리어 목표·연봉 외 보상·복지 가치와 함께 종합 판단해야 합니다.${verdict ? ` ${verdict}` : ""}`,
+    answer: `${joinAdvice} 워라밸은 주당 실근무시간이 짧은 회사를, 안정성은 ${a.tier === "conglomerate" || a.tier === "public" ? josa(a.name.ko, "을/를") : b.tier === "conglomerate" || b.tier === "public" ? josa(b.name.ko, "을/를") : "두 회사 재무 상태를"} 고려하세요. 최종 결정은 본인 커리어 목표·연봉 외 보상·복지 가치와 함께 종합 판단해야 합니다.${verdict ? ` ${verdict}` : ""}`,
   });
 
   // autoBreadcrumbLd는 중간 세그먼트 /salary-db/compare(인덱스 없음 → 308)를
@@ -474,8 +490,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
         </h1>
         <p className="text-[15px] leading-7 text-muted-blue dark:text-canvas-300 mb-6">
           {sameIndustry ? `${aIndustry} 업종 내` : `${josa(aIndustry, "과/와")} ${bIndustry} 업종에 속한`}{" "}
-          <strong>{a.name.ko}</strong>({TIER_LABEL[a.tier]}){josaParticle(a.name.ko, "과/와")} <strong>{b.name.ko}</strong>
-          ({TIER_LABEL[b.tier]})의 직급별 평균 연봉·인센티브 구조·워라밸·복지를 2026년 최신 기준으로
+          <strong>{a.name.ko}</strong>({tierLabel(a)}){josaParticle(a.name.ko, "과/와")} <strong>{b.name.ko}</strong>
+          ({tierLabel(b)})의 직급별 평균 연봉·인센티브 구조·워라밸·복지를
           나란히 비교합니다.{" "}
           {/* 종전에는 동률일 때도 한쪽을 "더 높으며"로 단정해, 표에 같은 숫자가
               찍힌 비교 페이지 72곳이 본문과 모순됐다 (2026-09-06 전수검사). */}
@@ -505,11 +521,11 @@ export default async function ComparePage({ params: pendingParams }: Props) {
           <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-3">
             직급별 영끌 연봉 비교
           </h2>
-          <div className="overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
-            <div className="grid grid-cols-3 bg-canvas-50 dark:bg-canvas-800 text-xs font-bold text-muted-blue dark:text-canvas-300">
-              <div className="px-3 py-3">직급</div>
-              <div className="px-3 py-3 text-center">{a.name.ko}</div>
-              <div className="px-3 py-3 text-center">{b.name.ko}</div>
+          <div role="table" aria-label="직급별 영끌 연봉 비교표" className="overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
+            <div role="row" className="grid grid-cols-3 bg-canvas-50 dark:bg-canvas-800 text-xs font-bold text-muted-blue dark:text-canvas-300">
+              <div role="columnheader" className="px-3 py-3">직급</div>
+              <div role="columnheader" className="px-3 py-3 text-center">{a.name.ko}</div>
+              <div role="columnheader" className="px-3 py-3 text-center">{b.name.ko}</div>
             </div>
             {LEVELS.map(({ key, label }) => {
               const av = levelTotal(a, key);
@@ -517,12 +533,14 @@ export default async function ComparePage({ params: pendingParams }: Props) {
               return (
                 <div
                   key={key}
+                  role="row"
                   className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm"
                 >
-                  <div className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
+                  <div role="rowheader" className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
                     {label}
                   </div>
                   <div
+                    role="cell"
                     className={`px-3 py-3 text-center font-bold ${
                       av >= bv ? "text-electric" : "text-muted-blue dark:text-canvas-300"
                     }`}
@@ -530,6 +548,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                     {formatSalaryKorean(av)}
                   </div>
                   <div
+                    role="cell"
                     className={`px-3 py-3 text-center font-bold ${
                       bv >= av ? "text-electric" : "text-muted-blue dark:text-canvas-300"
                     }`}
@@ -590,7 +609,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             {a.culture.score}점, {b.name.ko} {b.culture.score}점(10점 만점)입니다. {a.name.ko}의
             핵심 키워드는 &apos;{a.culture.keywords.join(", ")}&apos;이며, {josa(b.name.ko, "은/는")} &apos;
             {b.culture.keywords.join(", ")}&apos;{josaParticle(b.culture.keywords.join(", "), "을/를")} 강조합니다. 본인 성향과 일치하는 문화 키워드를
-            살펴보되 조사 출처·기간·표본이 연결되지 않은 참고값으로 보세요. 직원 설문 결과나 입사 후 경험을 보장하는 점수는 아닙니다.
+            살펴보되 조사 출처·기간·표본이 확인되지 않은 참고값으로 보세요. 직원 설문 결과나 입사 후 경험을 보장하는 점수는 아닙니다.
           </p>
         </section>
 
@@ -724,61 +743,61 @@ export default async function ComparePage({ params: pendingParams }: Props) {
           <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-3">
             인센티브·주식·사인온 구조 비교
           </h2>
-          <div className="overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
-            <div className="grid grid-cols-3 bg-canvas-50 dark:bg-canvas-800 text-xs font-bold text-muted-blue dark:text-canvas-300">
-              <div className="px-3 py-3">항목</div>
-              <div className="px-3 py-3 text-center">{a.name.ko}</div>
-              <div className="px-3 py-3 text-center">{b.name.ko}</div>
+          <div role="table" aria-label="인센티브·주식·사인온 비교표" className="overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
+            <div role="row" className="grid grid-cols-3 bg-canvas-50 dark:bg-canvas-800 text-xs font-bold text-muted-blue dark:text-canvas-300">
+              <div role="columnheader" className="px-3 py-3">항목</div>
+              <div role="columnheader" className="px-3 py-3 text-center">{a.name.ko}</div>
+              <div role="columnheader" className="px-3 py-3 text-center">{b.name.ko}</div>
             </div>
-            <div className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">
-              <div className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
+            <div role="row" className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">
+              <div role="rowheader" className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
                 인센티브 타깃·최대
               </div>
-              <div className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
+              <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
                 {a.salary.entry.incentive.target}% / {a.salary.entry.incentive.max}%
               </div>
-              <div className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
+              <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
                 {b.salary.entry.incentive.target}% / {b.salary.entry.incentive.max}%
               </div>
             </div>
-            <div className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">
-              <div className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
+            <div role="row" className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">
+              <div role="rowheader" className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
                 평균 인센티브 (신입)
               </div>
-              <div className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
+              <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
                 {a.salary.entry.incentive.avgAmount
                   ? formatSalaryKorean(a.salary.entry.incentive.avgAmount)
                   : "—"}
               </div>
-              <div className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
+              <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
                 {b.salary.entry.incentive.avgAmount
                   ? formatSalaryKorean(b.salary.entry.incentive.avgAmount)
                   : "—"}
               </div>
             </div>
-            <div className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">
-              <div className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
+            <div role="row" className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">
+              <div role="rowheader" className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
                 주식 보상
               </div>
-              <div className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
+              <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
                 {a.salary.entry.stock && a.salary.entry.stock.amount > 0
                   ? `${a.salary.entry.stock.type} ${formatSalaryKorean(a.salary.entry.stock.amount)} (${a.salary.entry.stock.vesting})`
                   : "—"}
               </div>
-              <div className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
+              <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
                 {b.salary.entry.stock && b.salary.entry.stock.amount > 0
                   ? `${b.salary.entry.stock.type} ${formatSalaryKorean(b.salary.entry.stock.amount)} (${b.salary.entry.stock.vesting})`
                   : "—"}
               </div>
             </div>
-            <div className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">
-              <div className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
+            <div role="row" className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">
+              <div role="rowheader" className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
                 사인온 보너스
               </div>
-              <div className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
+              <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
                 {a.salary.entry.signOn ? formatSalaryKorean(a.salary.entry.signOn) : "—"}
               </div>
-              <div className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
+              <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
                 {b.salary.entry.signOn ? formatSalaryKorean(b.salary.entry.signOn) : "—"}
               </div>
             </div>

@@ -21,7 +21,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = buildPageMetadata({
   // 검색어 '상장사'는 head 메타 전용 — 본문은 공시기업+상장 여부 단서 유지 (591d437de/SEO-04)
   title: `상장사 공시 평균연봉 ${listedCohort.length}곳 — DART 사업보고서 전수`,
-  description: `금융감독원 전자공시(DART) 사업보고서 기준 상장사 ${listedCohort.length}곳의 공시 평균연봉을 업종별로 정리했습니다. 급여총액÷직원 수 산정치 — 추정 0, 월 실수령 환산 제공.`,
+  description: `금융감독원 전자공시(DART) 사업보고서 기준 상장사 ${listedCohort.length}곳의 공시 평균연봉을 업종별로 정리했습니다. 급여총액÷직원 수 산정치이며 월 실수령액 환산도 제공합니다.`,
   path: "/salary-db/listed",
   keywords: ["상장사 평균연봉", "공시 연봉", "사업보고서 연봉", "DART 연봉"],
 });
@@ -65,7 +65,7 @@ export default function ListedIndexPage() {
         <section className="mb-8">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1 text-xs font-bold text-electric mb-3">
             <ShieldCheck size={13} aria-hidden="true" />
-            DART 사업보고서 공시 — 추정 0
+            DART 사업보고서 공시 기준
           </p>
           <h1 className="text-2xl sm:text-4xl font-black text-navy leading-tight mb-3">
             공시기업 공시 평균연봉 <span className="text-primary">{listedCohort.length}곳</span>

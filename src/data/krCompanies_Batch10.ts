@@ -17,17 +17,19 @@ export const krCompanies_Batch10: CompanyProfile[] = [
       executive: { base: 220000000, incentive: { target: 30, max: 70, avgAmount: 90000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 88 }, remoteWork: { policy: "hybrid", daysPerWeek: 3, description: "하이브리드 근무" } },
-    benefits: [{ category: "growth", title: "도서/교육비", description: "자기계발 무제한 지원", value: 2000000 }, { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 }],
+    benefits: [{ category: "growth", title: "도서/교육비", description: "자기계발비 지원", value: 2000000 }, { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 }],
     culture: { score: 8.4, keywords: ["글로벌", "수평", "개발자친화"], pros: ["글로벌 서비스 경험", "개발자 중심의 수평적 문화", "우수한 복지와 워라밸"], cons: ["일본 본사와의 협업 부담", "조직 개편이 잦음"] },
     lastUpdated: "2026-05-15",
   },
   {
     id: "kakao-games",
+    // 2026-06-19 최대주주가 LAAA인베스트먼트(라인야후 계열, 33.43%)로 바뀌고 카카오(14.68%)는 2대 주주다.
+    // https://www.heraldk.com/article/2026061901371777708 · https://www.hankyung.com/amp/2026062296296
     name: { ko: "카카오게임즈", en: "Kakao Games" },
     industry: "Game",
     tier: "conglomerate",
     logo: "🎮",
-    description: "오딘, 우마무스메. 카카오의 게임 퍼블리셔.",
+    description: "오딘, 우마무스메의 게임 퍼블리셔.",
     salary: {
       entry: { base: 55000000, incentive: { target: 10, max: 40, avgAmount: 8000000 } },
       junior: { base: 67000000, incentive: { target: 10, max: 40, avgAmount: 12000000 } },
@@ -37,7 +39,7 @@ export const krCompanies_Batch10: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "판교 근무 기반 유연근무" } },
     benefits: [{ category: "financial", title: "스톡옵션", description: "핵심 인력 대상 부여", value: 12000000 }, { category: "lifestyle", title: "게임 인센티브", description: "흥행작 출시 특별 보상", value: 5000000 }],
-    culture: { score: 7.6, keywords: ["퍼블리싱", "흥행민감", "판교"], pros: ["흥행작 출시 시 높은 성과급", "카카오 계열의 안정감", "다양한 장르 경험"], cons: ["신작 흥행 여부에 따른 변동성", "퍼블리싱 위주의 한계"] },
+    culture: { score: 7.6, keywords: ["퍼블리싱", "흥행민감", "판교"], pros: ["흥행작 출시 시 높은 성과급", "오딘 등 흥행작 보유", "다양한 장르 경험"], cons: ["신작 흥행 여부에 따른 변동성", "퍼블리싱 위주의 한계"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -120,6 +122,7 @@ export const krCompanies_Batch10: CompanyProfile[] = [
   },
   {
     id: "kurly",
+    // 2025년 첫 연간 영업흑자(131억원, 영업이익률 0.5%) — https://www.hankyung.com/article/202603048507g
     name: { ko: "컬리", en: "Kurly" },
     industry: "Platform",
     tier: "unicorn",
@@ -134,7 +137,7 @@ export const krCompanies_Batch10: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 15, usageRate: 72 }, remoteWork: { policy: "office", description: "본사 출근 중심" } },
     benefits: [{ category: "lifestyle", title: "컬리 적립금", description: "임직원 쇼핑 적립금 지원", value: 1200000 }, { category: "health", title: "건강검진", description: "종합 건강검진 지원", value: 500000 }],
-    culture: { score: 6.8, keywords: ["성장", "강도높음", "물류"], pros: ["새벽배송 시장의 선도 기업", "빠른 성장 속 다양한 경험", "프리미엄 식품 큐레이션 노하우"], cons: ["높은 업무 강도와 빠른 호흡", "흑자 전환 압박과 비용 통제"] },
+    culture: { score: 6.8, keywords: ["성장", "강도높음", "물류"], pros: ["새벽배송 시장의 선도 기업", "빠른 성장 속 다양한 경험", "프리미엄 식품 큐레이션 노하우"], cons: ["높은 업무 강도와 빠른 호흡", "낮은 이익률과 비용 통제"] },
     lastUpdated: "2026-05-15",
   },
   // 2026-08-30 중복 정본화: krCompanies_Batch28의 bucketplace(동일 회사)를 이 항목으로
@@ -145,7 +148,7 @@ export const krCompanies_Batch10: CompanyProfile[] = [
     industry: "Platform",
     tier: "unicorn",
     logo: "🛋️",
-    description: "인테리어·홈리빙 라이프스타일 슈퍼앱(운영사 버킷플레이스). 콘텐츠+커머스+시공 연결, 월 1,000만 사용자.",
+    description: "인테리어·홈리빙 라이프스타일 슈퍼앱(운영사 버킷플레이스). 콘텐츠+커머스+시공 연결.",
     salary: {
       entry: { base: 53000000, incentive: { target: 8, max: 20, avgAmount: 4000000 } },
       junior: { base: 66000000, incentive: { target: 8, max: 20, avgAmount: 6000000 } },

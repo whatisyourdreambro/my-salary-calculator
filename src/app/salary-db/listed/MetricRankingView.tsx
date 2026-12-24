@@ -139,7 +139,7 @@ export default function MetricRankingView({ cfg }: { cfg: MetricConfig }) {
         <section className="mb-8">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1 text-xs font-bold text-electric mb-3">
             <ShieldCheck size={13} aria-hidden="true" />
-            DART 사업보고서 공시 — 추정 0
+            DART 사업보고서 공시 기준
           </p>
           <h1 className="text-2xl sm:text-4xl font-black text-navy leading-tight mb-3">{cfg.h1}</h1>
           <p className="speakable-summary text-sm sm:text-[15px] leading-7 text-muted-blue max-w-3xl">

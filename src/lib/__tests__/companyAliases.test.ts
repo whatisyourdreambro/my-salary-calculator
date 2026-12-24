@@ -158,7 +158,19 @@ const B3_VARIANTS: Record<string, string[]> = {
 const N2_DATA_08: Record<string, string[]> = {
   "lotte-global-logistics": ["롯데택배"],
 };
-const RELANDED: Record<string, string[]> = { ...W3F, ...R609_RENAMED, ...B3_VARIANTS, ...N2_DATA_08 };
+/** COMPANY-26 (2026-12-25) — 새 사명·실제 사명 3곳 */
+const COMPANY_26: Record<string, string[]> = {
+  "dgb-financial": ["iM금융지주", "아이엠금융지주"],
+  "hd-hyundai-infracore": ["HD건설기계"],
+  "hyundai-lifeway": ["HD현대에너지솔루션"],
+};
+const RELANDED: Record<string, string[]> = {
+  ...W3F,
+  ...R609_RENAMED,
+  ...B3_VARIANTS,
+  ...N2_DATA_08,
+  ...COMPANY_26,
+};
 /** 사이트 회사명(name.ko = H1) — 새 사명은 검색 쪽에만 싣고 회사명은 바꾸지 않는다 */
 const NAME_KO: Record<string, string> = {
   kotra: "KOTRA",
@@ -174,13 +186,16 @@ const NAME_KO: Record<string, string> = {
   "lotte-chilsung": "롯데칠성음료",
   // N2-data-08: 검색 쪽 통칭(롯데택배)과 별개로 회사명 자체를 실제 사명으로 고치는 것은 회사명 정정 커밋 몫
   "lotte-global-logistics": "롯데글로벌로지스",
+  "dgb-financial": "DGB금융지주",
+  "hd-hyundai-infracore": "HD현대인프라코어",
+  "hyundai-lifeway": "현대에너지솔루션스",
 };
 const narrativeOf = (c: CompanyProfile) => renderToStaticMarkup(createElement(CompanyNarrative, { company: c }));
 
 describe("RL-03 재착지 목록 — W3-F 2곳 + R6-09 사명 변경 5곳 + B3 4곳 (화면 비노출)", () => {
-  it("목록이 정확히 이 12곳(RL-03 11곳 + N2-data-08 1곳)·이 값이다 (별칭 공변량 id 집합 — docs/analytics-measurement.md L10' 절 ②)", () => {
+  it("목록이 정확히 이 15곳(RL-03 11곳 + N2-data-08 1곳 + COMPANY-26 3곳)·이 값이다 (별칭 공변량 id 집합 — docs/analytics-measurement.md L10' 절 ②)", () => {
     expect(companySearchAliases).toEqual(RELANDED);
-    expect(Object.keys(companySearchAliases)).toHaveLength(12);
+    expect(Object.keys(companySearchAliases)).toHaveLength(15);
   });
 
   it("회사명(name.ko·H1)은 그대로다", () => {

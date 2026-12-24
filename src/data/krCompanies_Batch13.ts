@@ -66,11 +66,12 @@ export const krCompanies_Batch13: CompanyProfile[] = [
   },
   {
     id: "nps",
+    // 기금 적립금 2026-09-30 기준 1,663.7조원 — https://www.npsonair.kr/fund_management/detail.html?strIdx=4037
     name: { ko: "국민연금공단", en: "National Pension Service" },
     industry: "Public Finance",
     tier: "public",
     logo: "🧓",
-    description: "전 국민 노후 소득 보장을 위한 국민연금 제도를 운영하는 공공기관. 국내 최대 기관투자자로 약 1,000조원의 기금 운용.",
+    description: "전 국민 노후 소득 보장을 위한 국민연금 제도를 운영하는 공공기관. 국내 최대 기관투자자로 1,600조원대의 기금 운용.",
     // 알리오 2025년 결산 공시 + 공단 보수규정 원문(2026-03-06 개정, 별표1·6·7·8 전문 대조)
     // 확정치 — careerLevels 공기업 확대 (2026-08-31, 적대적 재검증 통과)
     disclosed: {
@@ -202,7 +203,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 21, usageRate: 89 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "본사(부산) 및 전국 영업점 근무" },
+      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "본사(부산) 및 전국 지사 근무" },
     },
     benefits: [
       { category: "financial", title: "직원 주택금융 우대", description: "보금자리론 등 자사 주택금융 상품 금리 우대 혜택", value: 3000000 },
@@ -410,7 +411,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     industry: "R&D / Aerospace",
     tier: "public",
     logo: "🚀",
-    description: "누리호·아리랑위성 등 한국 우주발사체·위성 개발을 이끄는 국책 연구기관. 항공우주 분야 국내 유일의 종합 연구기관.",
+    description: "누리호·아리랑위성 등 한국 우주발사체·위성 개발을 이끄는 국책 연구기관. 항공우주 분야 국내 대표 종합 연구기관.",
     salary: {
       entry: { base: 52000000, incentive: { target: 10, max: 22, avgAmount: 7500000 } },
       junior: { base: 63000000, incentive: { target: 10, max: 22, avgAmount: 9000000 } },
@@ -430,13 +431,14 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     culture: {
       score: 9.0,
       keywords: ["우주개발", "연구자유", "박사우대", "미래기술"],
-      pros: ["누리호·달탐사 등 국가 우주 프로젝트 직접 참여", "항공우주 분야 국내 유일 기관으로 커리어 희소성", "우주개발 붐으로 높아진 기관 위상과 연구비"],
+      pros: ["누리호·달탐사 등 국가 우주 프로젝트 직접 참여", "항공우주 분야 국내 대표 기관으로 커리어 희소성", "우주개발 붐으로 높아진 기관 위상과 연구비"],
       cons: ["고흥 등 외딴 발사 현장 출장 빈번", "발사체 개발 일정 압박으로 업무 강도 높음", "박사급 인력 위주 채용으로 진입 장벽 높음"],
     },
     lastUpdated: "2026-05-15",
   },
   {
     id: "keti",
+    // 본원은 성남시 분당구, 지역본부는 광주·전북·동남권 — KETI 2026 안내책자(keti.re.kr), https://www.segye.com/newsView/20260707518330
     name: { ko: "한국전자기술연구원", en: "Korea Electronics Technology Institute" },
     industry: "R&D / Electronics",
     tier: "public",
@@ -452,7 +454,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 21, usageRate: 88 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "자율출퇴근제 및 분원(판교·구미 등) 근무" },
+      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "자율출퇴근제, 성남 본원·지역본부 근무" },
     },
     benefits: [
       { category: "growth", title: "학회 참가 및 논문게재비 지원", description: "국내외 전자·IT 학술대회 참가비 및 논문게재료 지원", value: 1500000 },
@@ -461,7 +463,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     culture: {
       score: 8.0,
       keywords: ["연구자유", "IT기술", "워라밸", "자율출퇴근"],
-      pros: ["IT·전자 분야 산학연 협력 및 기업 지원 경험", "자율출퇴근 등 연구자 친화적 근무 환경", "판교 등 수도권 분원 근무 가능"],
+      pros: ["IT·전자 분야 산학연 협력 및 기업 지원 경험", "자율출퇴근 등 연구자 친화적 근무 환경", "성남 등 수도권 본원 근무 가능"],
       cons: ["ETRI 등 상위 연구기관 대비 낮은 인지도", "연구비 수주 실적 압박이 연구 방향에 영향", "민간 IT기업 대비 낮은 연봉 경쟁력"],
     },
     lastUpdated: "2026-05-15",

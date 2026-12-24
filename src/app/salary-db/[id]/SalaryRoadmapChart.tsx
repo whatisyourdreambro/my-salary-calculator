@@ -41,6 +41,11 @@ export default function SalaryRoadmapChart({
  data: SalaryRoadmapDatum[];
 }) {
  return (
+ <div
+ role="img"
+ aria-label="신입부터 임원까지 직급별 기본급과 총보상 추정 그래프입니다. 금액은 직급별 연봉표에서 확인할 수 있습니다."
+ className="h-full w-full"
+ >
  <ResponsiveContainer width="100%" height="100%">
  <AreaChart data={data}>
  <defs>
@@ -80,5 +85,6 @@ export default function SalaryRoadmapChart({
  />
  </AreaChart>
  </ResponsiveContainer>
+ </div>
  );
 }
