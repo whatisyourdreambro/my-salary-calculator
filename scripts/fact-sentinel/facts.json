@@ -8,15 +8,16 @@
       "label": "한국은행 기준금리",
       "unit": "%",
       "decimals": 2,
-      "current": "3.00",
-      "since": "2026-08-27",
+      "current": "3.25",
+      "since": "2026-11-26",
       "history": [
+        { "value": "3.00", "from": "2026-08-27", "to": "2026-11-25" },
         { "value": "2.75", "from": "2026-07-16", "to": "2026-08-26" },
         { "value": "2.50", "from": "2025-05-29", "to": "2026-07-15" }
       ],
       "source": "https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643",
-      "verifiedAt": "2026-09-26",
-      "verification": "한국은행 기준금리 추이 표(변경일자·기준금리): 2026년 08월 27일 3.00 / 2026년 07월 16일 2.75 / 2025년 05월 29일 2.50",
+      "verifiedAt": "2026-12-25",
+      "verification": "한국은행 기준금리 추이 표(변경일자·기준금리): 2026년 11월 26일 3.25 / 2026년 08월 27일 3.00 / 2026년 07월 16일 2.75 / 2025년 05월 29일 2.50",
       "ecos": { "stat": "722Y001", "cycle": "D", "item": "0101000" },
       "mentionPatterns": [
         {
@@ -168,7 +169,8 @@
       "label": "구직급여 1일 상한액",
       "unit": "원",
       "canonicalRef": "unemployment.2026.dailyUpper",
-      "oldValues": [{ "value": 66000 }],
+      "since": "2026-01-01",
+      "oldValues": [{ "value": 66000, "to": "2025-12-31" }],
       "source": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18736",
       "verifiedAt": "2026-09-26",
       "verification": "고용노동부 2025-12-16 보도자료(고용보험법 시행령 개정 국무회의 의결): '구직급여 상한액은 66,000원에서 68,100원으로 인상'(기초일액 상한 11만원→11만3500원)",

@@ -5,7 +5,7 @@
 // (docs/calc-content-writing-guide-2026-09-12.md §2). 값은 반올림하지 않은 원값이다.
 //
 // 실행: npx tsx scripts/calc-default-result.ts <slug> [<slug> ...]
-//       npx tsx scripts/calc-default-result.ts --all          → 202종 전부, 한 줄에 하나(JSON Lines)
+//       npx tsx scripts/calc-default-result.ts --all          → 등록된 계산기 전부, 한 줄에 하나(JSON Lines)
 // 읽기 전용 — 저장소의 어떤 파일도 수정하지 않는다. 서버 전용 레지스트리(index.ts)만 import 한다.
 
 import { allCalculators, defaultInputsOf, getCalculatorBySlug } from "../src/lib/simpleCalculators/index";
