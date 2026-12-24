@@ -75,7 +75,7 @@ describe("첫 화면 로고 장식", () => {
     expect(hero).toContain("prefers-reduced-motion: reduce");
     expect(hero).toContain("saveData");
     expect(hero).toContain('aria-hidden="true"');
-    expect(hero).toMatch(/PLAY_MS = 5020/);
+    expect(hero).toMatch(/PLAY_MS = 5000/);
     expect(hero).not.toMatch(/googlesyndication|adsbygoogle|data-ad-/);
   });
 

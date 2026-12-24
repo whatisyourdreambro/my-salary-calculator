@@ -47,6 +47,7 @@ export const HOME_SEASON_EXTRA_CHIPS: Readonly<Partial<Record<SeasonKey, readonl
   ],
   JAN: [
     { label: "13월의 월급 시뮬레이터", href: "/calc/january-bonus" },
+    { label: "자동차세 연납 계산기", href: "/auto-tax-2026" }, // 1월 연납 신고·납부 기간(1/16~31)
     { label: "회사별 성과급 계산기", href: "/calc/bonus-calculators" },
     { label: "2027 공무원 봉급표", href: "/civil-servant-pay-2027" },
   ],
@@ -141,7 +142,9 @@ export default function HomeSeoSection() {
               ...homeSeasonHubChips(),
               // 12~1월 피크 시즌 칩 (SEASONA) — DEC·JAN 빌드에서만, 아래 href 중복 제거 그대로
               ...homeSeasonExtraChips(),
-              { label: "연봉 실수령액표 2026", href: "/table/2026/annual" },
+              // 현행 요율 연도의 표가 먼저, 2027 표는 연도 전환 전에만 따로 보인다(전환 뒤에는 아래 href 중복 제거로 하나)
+              { label: `연봉 실수령액표 ${CURRENT_RATES_YEAR}`, href: `/table/${CURRENT_RATES_YEAR}/annual` },
+              { label: "연봉 실수령액표 2027", href: "/table/2027/annual" },
               { label: "퇴직금 간편 계산", href: "/calc/severance-pay-quick" },
               { label: "실업급여 계산기", href: "/calc/unemployment-benefit" },
               { label: "시간외 수당", href: "/calc/overtime-pay-quick" },
@@ -182,7 +185,7 @@ export default function HomeSeoSection() {
             연봉 데이터 탐색
           </h2>
           <p className="text-muted-foreground text-[15px] font-medium mb-6">
-            {companyCountKo} 회사·{JOB_COUNT}개 직업·업종·지역별 연봉 데이터를 차원별로 살펴보세요.
+            {companyCountKo} 회사·{JOB_COUNT}개 직업·업종·지역별 연봉 데이터를 살펴보세요.
           </p>
           <div className="flex flex-wrap gap-2.5 mb-5">
             {[

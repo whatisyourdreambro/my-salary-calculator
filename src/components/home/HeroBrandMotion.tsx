@@ -3,14 +3,14 @@
 // 홈 히어로 오른쪽 위 장식 — 새 로고 타일이 한 번 떠오르고 동전이 한 바퀴 도는 5초 그림(Higgsfield 로 제작, 2026-12-25).
 //  - 자리를 차지하지 않는다(position: absolute). 제목·버튼·아래 HomeTopAd 의 위치와 높이는 이 장식이 있든 없든 같다.
 //  - 처음에는 7KB 정지 그림만 둔다. 움직이는 그림(95KB)은 페이지가 다 열리고 한가해진 뒤에 한 번만 받는다.
-//  - 한 번 돌고 멈춘다(WCAG 2.2.2 — 5초 넘게 저절로 움직이는 것 금지). 마우스를 올리면 다시 돈다.
+//  - 한 번 돌고 멈춘다(WCAG 2.2.2 — 5초 넘게 저절로 움직이는 것 금지). 넓은 화면에서 마우스를 올리면 다시 돈다.
 //  - 움직임 줄이기·데이터 절약 설정이면 정지 그림만 보인다. 내용이 없는 장식이라 화면 읽기 도구에는 숨긴다.
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const STILL_SRC = new URL("../../assets/brand/mark-still.webp", import.meta.url).toString();
 const MOTION_SRC = new URL("../../assets/brand/mark-motion.avif", import.meta.url).toString();
-/** 81장 × 62ms — 마지막 장이 정지 그림과 같은 자세라 이때 바꿔도 티가 나지 않는다 */
-const PLAY_MS = 5020;
+/** 81장 × 62ms 의 마지막 장(정지 그림과 같은 자세)이 보일 때 바꾼다. 저절로 움직이는 시간은 5초를 넘기지 않는다 */
+const PLAY_MS = 5000;
 
 function motionAllowed(): boolean {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
@@ -45,6 +45,7 @@ export default function HeroBrandMotion() {
       // 재생할 때마다 새 blob 주소를 준다 — 같은 주소는 브라우저가 멈췄던 장면부터 이어서 튼다.
       const blob = blobRef.current ?? (await loadMotion());
       blobRef.current = blob;
+      if (!boxRef.current) return; // 받는 사이 화면을 떠났다 — 치울 사람이 없는 주소를 만들지 않는다
       const url = URL.createObjectURL(blob);
       urlRef.current = url;
       const probe = new Image();
