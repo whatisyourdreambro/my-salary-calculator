@@ -31,7 +31,7 @@ export const dynamic = "force-static";
 const PATH = "/salary-db/listed/top-raise";
 const top1 = topRaiseRows[0];
 /** 정정 메모 날짜 — 순위 기준 변경일 (조용한 변경 금지 — 인용 자산) */
-const CORRECTION_DATE = "2026-09-25";
+const CORRECTION_DATE = "2026-12-26";
 
 const pct = (v?: number) => (v != null && v >= 0 ? `+${v}` : `${v}`);
 const minWageLabel = (year: string) =>
@@ -128,7 +128,7 @@ export default function TopRaisePage() {
               RAISE_PREV_YEAR
             )}·${DART_RANKING_YEAR}년 ${minWageLabel(
               DART_RANKING_YEAR
-            )}, 시급×209시간×12)보다 낮은 회사(부분연도·단시간 인력 혼입 신호), 급여총액÷인원 값과 회사 공시 1인평균급여액의 차이가 ${RANKING_DIVERGENCE_MAX_PCT}%를 넘는 회사(두 집계 방식이 어긋나 평균을 대표하지 못함 — 공시기업 ${LISTED_DIVERGENCE_EXCLUDED.toLocaleString("ko-KR")}곳)는 제외합니다. 인상률 +${RAISE_OUTLIER_MAX_PCT}% 초과 또는 직원 ${RAISE_MIN_EMPLOYEES}명 미만은 이상치로 보고 순위에서 빼 이 답변 아래 목록에 따로 표시합니다(${CORRECTION_DATE} 기준 변경).`,
+            )}, 시급×209시간×12)보다 낮은 회사(부분연도·단시간 인력 혼입 신호), 두 해 중 한 해라도 급여총액÷인원 값과 회사 공시 1인평균급여액의 차이가 ${RANKING_DIVERGENCE_MAX_PCT}%를 넘는 회사(두 집계 방식이 어긋나 평균을 대표하지 못함 — ${DART_RANKING_YEAR}년 값만 보면 공시기업 ${LISTED_DIVERGENCE_EXCLUDED.toLocaleString("ko-KR")}곳)는 제외합니다. 인상률 +${RAISE_OUTLIER_MAX_PCT}% 초과 또는 직원 ${RAISE_MIN_EMPLOYEES}명 미만은 이상치로 보고 순위에서 빼 이 답변 아래 목록에 따로 표시합니다(${CORRECTION_DATE} 기준 변경).`,
             extra: <OutlierList />,
           },
           {
