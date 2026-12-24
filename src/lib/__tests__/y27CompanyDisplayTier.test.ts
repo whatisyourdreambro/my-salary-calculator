@@ -3,10 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   companyDisplayTier,
   displayTierBadge,
-  displayTierInsightsParts,
   displayTierNarrative,
 } from "@/lib/companyDisplayTier";
-import { insightsTierPhrase } from "@/lib/companyTierPhrase";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 
 const companies = companyRepository.getAll();
@@ -24,15 +22,12 @@ const shape = (text: string) => text.replace(/[가-힣]/g, "가");
 describe("companyDisplayTier", () => {
   const corrected = companies.filter((company) => companyDisplayTier(company));
 
-  it("배지·본문 문구는 원래 문구와 폭이 같고, 요약 문구는 더 길지 않다", () => {
+  it("배지·본문 문구는 원래 문구와 폭이 같다", () => {
     expect(corrected.length).toBeGreaterThan(60);
     for (const company of corrected) {
       const original = ORIGINAL[company.tier];
       expect(shape(displayTierBadge(company)!), company.id).toBe(shape(original.badge));
       expect(shape(displayTierNarrative(company)!), company.id).toBe(shape(original.narrative));
-      expect(displayTierInsightsParts(company)!.join("").length, company.id).toBeLessThanOrEqual(
-        insightsTierPhrase(company.tier).length,
-      );
     }
   });
 

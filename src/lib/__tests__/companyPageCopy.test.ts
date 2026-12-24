@@ -110,7 +110,6 @@ describe("회사 페이지 전수 — 조사 (PROD-03)", () => {
     expect(text).not.toContain("삼성전자은");
     expect(text).not.toContain("삼성전자이(가)");
     expect(text).toContain("삼성전자는 국내 반도체·디스플레이 업종");
-    expect(text).toContain("삼성전자가 본인 커리어에 맞는");
   });
 });
 

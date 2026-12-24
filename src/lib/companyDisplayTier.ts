@@ -100,18 +100,6 @@ const NARRATIVE: Record<CompanyDisplayTier, string> = {
   broadcaster: "방송사/언론기관",
 };
 
-/** 핵심 요약 '{업종} 업종의 {낱말}{조사},' — companyTierPhrase 의 원래 문구(스타트업,·유니콘,·대형사로,·공기업/공공기관,)보다 넓지 않게 */
-const INSIGHTS_PARTS: Record<CompanyDisplayTier, readonly [string, string]> = {
-  finance: ["금융기관", ""],
-  hospital: ["의료기관", ""],
-  listed: ["상장기업", ""],
-  midsize: ["중견기업", ""],
-  listedTech: ["상장사", ""],
-  independent: ["독립계", "로"],
-  publicCorp: ["공공기관", ""],
-  broadcaster: ["방송사", "로"],
-};
-
 /** 원래 tier 가 맞는 보정 라벨만 돌려준다 (없으면 null → 종전 라벨) */
 export function companyDisplayTier(company: TierCompany): CompanyDisplayTier | null {
   const display = DISPLAY_TIER_BY_ID.get(company.id);
@@ -126,10 +114,4 @@ export function displayTierBadge(company: TierCompany): string | null {
 export function displayTierNarrative(company: TierCompany): string | null {
   const display = companyDisplayTier(company);
   return display && NARRATIVE[display];
-}
-
-/** companyTierPhrase.insightsTierParts 와 같은 [낱말, 조사] 꼴 */
-export function displayTierInsightsParts(company: TierCompany): readonly [string, string] | null {
-  const display = companyDisplayTier(company);
-  return display && INSIGHTS_PARTS[display];
 }

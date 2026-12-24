@@ -1,8 +1,7 @@
 // src/components/CompanyInsights.tsx
 //
-// 회사 페이지에 자동 생성되는 SEO 콘텐츠 섹션.
-// CompanyDetailClient의 그래프/카드와 별도로, 검색 친화적인 텍스트 콘텐츠 제공.
-// 페이지마다 unique 콘텐츠가 자동으로 생성되어 thin content 페널티 회피.
+// 업종 평균 대비 위치, 비슷한 연봉대 회사, 다음 계산.
+// 2026-12-25: 위 본문(CompanyNarrative)과 같은 말을 되풀이하던 '핵심 요약' 카드를 뺐다.
 
 import Link from "@/components/AppLink";
 import { TrendingUp, Award, ArrowRight, Building2 } from "lucide-react";
@@ -11,13 +10,9 @@ import {
  getIndustryBenchmark,
  getSimilarSalaryCompanies,
  formatSalaryKorean,
- describeSalaryGrowth,
- describeWorkLife,
  industryLabelKo,
 } from "@/lib/companyContentBuilder";
 import { josa } from "@/lib/josa";
-import { insightsTierParts, insightsTopicParticle } from "@/lib/companyTierPhrase";
-import { displayTierInsightsParts } from "@/lib/companyDisplayTier";
 
 interface CompanyInsightsProps {
  company: CompanyProfile;
@@ -27,43 +22,11 @@ export default function CompanyInsights({ company }: CompanyInsightsProps) {
  const benchmark = getIndustryBenchmark(company);
  const similarCompanies = getSimilarSalaryCompanies(company, 5);
  const koName = company.name.ko;
- const enName = company.name.en;
- const [tierWord, tierParticle] = displayTierInsightsParts(company) ?? insightsTierParts(company.tier);
  const entryTotal =
  company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0);
 
  return (
  <section data-msy-module="company-insights" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
- {/* 자동 요약 카드 */}
- <div className="p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
- <h2 className="text-xl sm:text-2xl font-black text-navy mb-4">
- {koName} 연봉·워라밸 핵심 요약
- </h2>
- <div className="space-y-3 text-sm sm:text-base text-muted-blue leading-relaxed">
- <p>
- {/* 조사 자동(은/는은 괄호 앞 한글 이름 기준) + 분류 문구는 단어마다 종전 폭 이하 — src/lib/companyTierPhrase.ts.
- 텍스트 노드는 종전과 같은 구조(')는 ' 한 노드, 분류 낱말 + '로,' 두 노드) — 노드가 잘게 나뉘면 글자 사이 간격 반올림으로
- 폭이 0.03px 늘어 꼭 맞던 문장이 한 줄 늘어난다(insightsTierParts 주석) */}
- <strong className="text-navy">{koName}</strong>({enName}{`)${insightsTopicParticle(koName)} `}{industryLabelKo(company.industry)} 업종의 {tierWord}{`${tierParticle},`}{" "}
- 신입 영끌 연봉 <strong className="text-electric">{formatSalaryKorean(entryTotal)}</strong> 수준을 형성합니다.
- </p>
- <p>
- <strong className="text-navy">연봉 성장:</strong> {describeSalaryGrowth(company)}
- </p>
- <p>
- <strong className="text-navy">워라밸:</strong> {describeWorkLife(company)}
- </p>
- {company.workLife.remoteWork.policy !== "office" && (
- <p>
- <strong className="text-navy">원격근무:</strong>{" "}
- {company.workLife.remoteWork.policy === "remote"
- ? "전면 원격"
- : "하이브리드"}
- </p>
- )}
- </div>
- </div>
-
  {/* 업종 평균 대비 */}
  {benchmark && (
  <div className="p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">

@@ -72,7 +72,7 @@ describe("공공기관 7곳 신입 행 — 알리오 2025년 결산 초임", () 
   });
 });
 
-describe("본문·핵심 요약", () => {
+describe("회사 본문", () => {
   it("입력값을 외부 보고처럼 쓰지 않고, 0% 차이를 높다·낮다로 쓰지 않는다 (전 회사)", () => {
     for (const c of companies) {
       const body = text(renderToStaticMarkup(createElement(CompanyNarrative, { company: c })));
@@ -93,10 +93,8 @@ describe("본문·핵심 요약", () => {
 
   it("분류 말은 배지와 같은 보정을 쓴다", () => {
     const narrative = (id: string) => text(renderToStaticMarkup(createElement(CompanyNarrative, { company: company(id) })));
-    const insights = (id: string) => text(renderToStaticMarkup(createElement(CompanyInsights, { company: company(id) })));
     expect(narrative("severance-hospital")).toContain("대학 부속 의료기관 분류의");
     expect(narrative("kepco")).toContain("공기업 계열 분류의");
-    expect(insights("sbs")).toContain("업종의 상장기업,");
     expect(narrative("samsung-electronics")).toContain("대기업 계열 분류의");
   });
 
