@@ -2598,7 +2598,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1455
+  "contentChars": 1452
  },
  {
   "slug": "isa-maturity-tax-saving-2026",
@@ -2637,7 +2637,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1435
+  "contentChars": 1441
  },
  {
   "slug": "didimdol-newborn-special-loan-2026",
@@ -2693,7 +2693,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1812
+  "contentChars": 1808
  },
  {
   "slug": "us-stock-tax-saving-5strategies-2026",
@@ -2731,7 +2731,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1763
+  "contentChars": 1749
  },
  {
   "slug": "credit-score-850-strategy-2026",
@@ -2750,7 +2750,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1951
+  "contentChars": 1943
  },
  {
   "slug": "parent-support-deduction-integration-2026",
@@ -2845,7 +2845,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4767
+  "contentChars": 4760
  },
  {
   "slug": "implant-dental-medical-deduction-2026",
@@ -2865,7 +2865,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5460
+  "contentChars": 5455
  },
  {
   "slug": "youth-housing-dream-1eok-2026",
@@ -2922,7 +2922,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2322
+  "contentChars": 2318
  },
  {
   "slug": "youth-investment-savings-tax-free-2026",
@@ -2999,7 +2999,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2180
+  "contentChars": 2175
  },
  {
   "slug": "coupang-fulfillment-night-pay-2026",
