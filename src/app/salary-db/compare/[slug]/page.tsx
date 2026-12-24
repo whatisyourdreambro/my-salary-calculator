@@ -433,7 +433,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
     },
     {
       question: `${a.name.ko} vs ${b.name.ko} 기업 문화는 어떻게 다른가요?`,
-      answer: `DB의 문화 참고 지표는 ${a.name.ko} ${a.culture.score}점, ${b.name.ko} ${b.culture.score}점(10점 만점)입니다. 조사 출처·기간·표본이 확인되지 않아 직원 설문 점수로 보기 어렵습니다. ${a.name.ko}의 참고 키워드는 '${a.culture.keywords.slice(0, 2).join(", ")}', ${josa(b.name.ko, "은/는")} '${b.culture.keywords.slice(0, 2).join(", ")}'입니다.`,
+      answer: `DB의 문화 참고 지표는 ${a.name.ko} ${a.culture.score}점, ${b.name.ko} ${b.culture.score}점(10점 만점)입니다. 조사 출처·기간·표본이 없어 직원 설문 점수로 해석하지 않습니다. ${a.name.ko}의 참고 키워드는 '${a.culture.keywords.slice(0, 2).join(", ")}', ${josa(b.name.ko, "은/는")} '${b.culture.keywords.slice(0, 2).join(", ")}'입니다.`,
     },
   ];
 

@@ -136,7 +136,7 @@ export default function CompanyDetailClient({ company, summary }: {
  icon={DollarSign}
  label="신입 총보상 추정"
  value={formatMoney(company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0))}
- sub="기본급 + 평균 인센티브 (자체 추정)"
+ sub="기본급 + 평균 인센티브 추정"
  color="text-primary"
  />
  <StatCard
@@ -150,7 +150,7 @@ export default function CompanyDetailClient({ company, summary }: {
  icon={Trophy}
  label="문화 참고 지표"
  value={`${company.culture.score}/10`}
- sub="조사 출처가 없는 참고값"
+ sub="조사 출처 없음"
  color="text-primary"
  />
  <StatCard
@@ -182,7 +182,7 @@ export default function CompanyDetailClient({ company, summary }: {
  </h2>
  <DeferredRoadmapChart data={salaryData} />
  <p className="text-sm text-muted-foreground mt-4 text-center">
- * 기본급 + 평균 성과급 추정치입니다.
+ * 기본급 + 성과급 평균 추정치입니다.
  </p>
  </section>
 
