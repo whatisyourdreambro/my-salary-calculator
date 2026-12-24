@@ -4,8 +4,10 @@
 // 현재 상태(2026-12-25): 2027년 예산(총보수 3.9% 인상)은 2026-12-02 국회 통과. 공무원보수규정·수당규정 개정안은
 //   2026-12-22 예고(인사혁신처 공고 제2026-670호·제2026-671호, 의견 12-23 까지) — 봉급표 별표는 공고에 붙지 않았다.
 //   표는 RAISE_2027_BUDGET 3.9% 단순 적용 예상치다.
-// ★ 남은 갱신: 개정 공무원보수규정이 공포되면(law.go.kr 별표 3) 이 페이지를 확정표 체제로 바꾸고
-//   datasetLd 추가 + 2026 페이지와 상호 링크 갱신. 화면 문구는 공포 전후 어느 날에도 맞도록 날짜 없이 적었다.
+// ★ 확정 전환(2027-01): src/lib/payTablesFull2027.ts 의 PAY_FULL_2027 에 공포된 별표 3 숫자를 넣으면 title·description·배지·
+//   첫 문장·출처·선택기·일정·봉급표·해설·FAQ·공유 문구·수당 예시표가 확정 금액으로 바뀌고, 마지막 광고 아래에 9급~1급 전 호봉
+//   표(#general-full-table)와 Dataset 이 나온다. 손으로 고치는 것은 MODIFIED 한 줄뿐이다(런북 5단계, 테스트가 확인).
+//   예상 문구는 공포 전후 어느 날에도 맞도록 날짜 없이 적었다. 확정 문구는 광고 위에서 예상 문구보다 길지 않다.
 // 사실관계 출처: 머니투데이·아시아경제·서울경제 2026-09-01~02 (권고안 경위는 뉴시스·이투데이 2026-07),
 //   예산 통과 https://mt.co.kr/politics/2026/12/03/2026120223414199851
 //
@@ -34,7 +36,8 @@ import {
 import { buildPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import PublishedMeta from "@/components/PublishedMeta";
-import { breadcrumbLd, faqLd, articleLd, speakableLd } from "@/lib/structuredData";
+import { breadcrumbLd, faqLd, articleLd, datasetLd, speakableLd } from "@/lib/structuredData";
+import { CITATION_POLICY_URL } from "@/lib/citationPolicy";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import {
   InArticleAd,
@@ -47,6 +50,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import ShareButtons from "@/components/ShareButtons";
 import CivilPayForecastSelector from "./CivilPayForecastSelector";
 import PrivateFeedback from "@/components/PrivateFeedback";
+import PayStepTable from "@/components/PayStepTable";
 import {
   GENERAL_PAY_ROWS_2026,
   RAISE_2027_RECOMMENDED,
@@ -55,15 +59,30 @@ import {
 } from "@/lib/civilServantPay";
 import { CIVIL_HOLIDAY_BONUS_RATE_2026 } from "@/lib/civilServantAllowances2026";
 import { jeonggeunPct } from "@/lib/civilServantNetPay";
-import { GENERAL_GRADES_FULL, GENERAL_PAY_FULL_2026 } from "@/lib/payTablesFull2026";
+import { GENERAL_GRADES_FULL, GENERAL_PAY_FULL_2026, payAt, pickPayColumns } from "@/lib/payTablesFull2026";
+import { PAY_FULL_2027, generalRaiseRange, pay2027SourceLabel, raisePct, ratePct } from "@/lib/payTablesFull2027";
 
 const fmt = (n: number) => n.toLocaleString("ko-KR");
 const pctMin = (RAISE_2027_RECOMMENDED.min * 100).toFixed(1);
 const pctMax = (RAISE_2027_RECOMMENDED.max * 100).toFixed(1);
 const pct = (RAISE_2027_BUDGET * 100).toFixed(1);
 
-// 9급 1호봉 예상치 (메타·FAQ·리드문 공용) — 3.9% 단순 적용, 저연차 추가 인상 미반영
-const g9h1 = forecast2027(GENERAL_PAY_ROWS_2026[0][1]);
+// 확정표가 들어오기 전까지 null
+const CONFIRMED = PAY_FULL_2027;
+const finalPct = CONFIRMED ? ratePct(CONFIRMED.commonRate) : "";
+const SOURCE_LABEL = CONFIRMED ? pay2027SourceLabel(CONFIRMED.sourceUrl) : "";
+const RANGE = CONFIRMED ? generalRaiseRange(CONFIRMED) : null;
+const FULL_2027_LOWER = CONFIRMED ? pickPayColumns(CONFIRMED.general, 0, 5) : [];
+const FULL_2027_UPPER = CONFIRMED ? pickPayColumns(CONFIRMED.general, 5, 9) : [];
+/** 화면 요약표(9급~5급 1~10호봉)의 2027 금액 — 확정 전에는 3.9% 단순 적용 예상치, 확정 뒤에는 공포된 금액 */
+const PAY_ROWS_2027 = GENERAL_PAY_ROWS_2026.map(([hobong, ...pays]) => [
+  hobong,
+  ...pays.map((pay, i) => (CONFIRMED ? payAt(CONFIRMED.general, hobong, i + 1) : forecast2027(pay))),
+]);
+
+// 9급 1호봉 (메타·FAQ·리드문 공용) — 확정 전에는 3.9% 단순 적용, 저연차 추가 인상 미반영
+const g9h1Base = GENERAL_PAY_ROWS_2026[0][1];
+const g9h1 = PAY_ROWS_2027[0][1];
 
 // 인사혁신처 2026-12-22 공고 — 공무원보수규정 개정안(제2026-670호)·공무원수당 등에 관한 규정 개정안(제2026-671호)
 const MPM_NOTICE_BASE =
@@ -81,7 +100,7 @@ const EXTRA_PAY_CASES: ReadonlyArray<readonly [string, number, number]> = [
   ["6급", 15, 18],
 ];
 const EXTRA_PAY_ROWS = EXTRA_PAY_CASES.flatMap(([grade, hobong, years]) => {
-  const pay = GENERAL_PAY_FULL_2026.find(([step]) => step === hobong)?.[GENERAL_GRADES_FULL.indexOf(grade) + 1];
+  const pay = (CONFIRMED?.general ?? GENERAL_PAY_FULL_2026).find(([step]) => step === hobong)?.[GENERAL_GRADES_FULL.indexOf(grade) + 1];
   if (typeof pay !== "number") return [];
   const pct = jeonggeunPct(years);
   return [{
@@ -95,10 +114,15 @@ const EXTRA_PAY_ROWS = EXTRA_PAY_CASES.flatMap(([grade, hobong, years]) => {
 });
 
 // 이전(2026-09-09~09-24) title: "2027 공무원 봉급표 예상 — 예산안 3.9%·9급 1호봉·확정 일정"
-const PAGE_TITLE = `2027년 공무원 봉급표 예상 — 예산 인상률 ${pct}%·호봉별 월급`;
-const PAGE_DESCRIPTION = `2027년 공무원 보수 인상률은 국회 통과 예산 기준 ${pct}%, 봉급표는 보수규정 공포로 확정됩니다. 9급~5급 호봉별 예상 월급, 9급 1호봉 약 ${fmt(g9h1)}원(저연차 추가 인상 전)을 확인하세요.`;
+const PAGE_TITLE = CONFIRMED
+  ? `2027년 공무원 봉급표 확정 — 인상률 ${finalPct}%·호봉별 월급`
+  : `2027년 공무원 봉급표 예상 — 예산 인상률 ${pct}%·호봉별 월급`;
+const PAGE_DESCRIPTION = CONFIRMED
+  ? `2027년 공무원 봉급표가 확정됐습니다(보수 인상률 ${finalPct}%). 9급 1호봉 월 ${fmt(g9h1)}원부터 9급~1급 전 호봉 월급과 2026년 대비 인상률, 정근수당·명절휴가비 금액을 정리했습니다.`
+  : `2027년 공무원 보수 인상률은 국회 통과 예산 기준 ${pct}%, 봉급표는 보수규정 공포로 확정됩니다. 9급~5급 호봉별 예상 월급, 9급 1호봉 약 ${fmt(g9h1)}원(저연차 추가 인상 전)을 확인하세요.`;
 // 마지막 실질 수정 9/25(B20 리드·FAQ·자료 확인일). 9/27 계산기 역링크·10/19 링크 상자는 날짜를 올리지 않는다
 // (B36, 운영자 승인 8 — sitemap 은 10/19 링크 검토일 유지, PAGE_VISIBLE_REVISION_DATES).
+// 확정표를 넣는 커밋에서 이 줄을 원문 대조일(PAY_FULL_2027.checked)로 올리고 사이트맵 행·검토 원장을 함께 고친다(런북 5단계).
 const MODIFIED = "2026-09-25";
 const MODIFIED_AT = `${MODIFIED}T00:00:00+09:00`;
 
@@ -123,7 +147,7 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const FAQ_ITEMS = [
+const FAQ_FORECAST = [
   {
     question: "2027년 공무원 인상률은 몇 %이고, 확정됐나요?",
     answer:
@@ -156,6 +180,42 @@ const FAQ_ITEMS = [
   },
 ];
 
+// 확정 FAQ — 봉급은 모두 PAY_FULL_2027(원문)과 2026 원문에서 계산한다. 권고안·2026년 인상률 문항은 그대로 쓴다
+const FAQ_CONFIRMED =
+  CONFIRMED && RANGE
+    ? [
+        {
+          question: "2027년 공무원 인상률은 몇 %이고, 확정됐나요?",
+          answer: `확정됐습니다. 개정 공무원보수규정이 공포돼(${CONFIRMED.basis}) 2027년 봉급표가 정해졌습니다. 총보수 인상률은 ${finalPct}%이고, 2026년 표와 비교한 급수·호봉별 봉급 인상률은 ${RANGE.text}입니다. 이 페이지의 봉급은 공포된 봉급표 금액입니다.`,
+        },
+        {
+          question: "9급 1호봉 월급은 얼마인가요?",
+          answer: `2027년 9급 1호봉 봉급은 ${fmt(g9h1)}원으로 2026년 ${fmt(g9h1Base)}원보다 ${fmt(g9h1 - g9h1Base)}원(${raisePct(g9h1Base, g9h1)}%) 올랐습니다. 세전 보수에는 정액급식비·직급보조비·명절휴가비 등 수당이 더해지고, 실제 통장 입금액은 세금·공무원연금 등의 공제를 반영해야 합니다.`,
+        },
+        FAQ_FORECAST[2],
+        {
+          question: "2026년 인상률은 얼마였나요? (참고 기준)",
+          answer:
+            "2026년은 전체 3.5% 인상이었고, 7~9급 저연차 구간은 처우개선 가산을 더해 최대 6.6% 인상됐습니다. 9급 1호봉 월 봉급은 2,133,000원, 수당 포함 초임 보수는 연 3,428만원이었습니다.",
+        },
+        {
+          question: "확정 봉급표 원문은 어디서 볼 수 있나요?",
+          answer:
+            "국가법령정보센터(law.go.kr)의 공무원보수규정 별표 3과 인사혁신처(mpm.go.kr) 봉급표에서 볼 수 있습니다. 9급~1급 전 호봉은 이 페이지 맨 아래 표에, 2026년 표는 2026 공무원 봉급표 페이지에 있습니다.",
+        },
+        {
+          question: "봉급표 금액이 실수령액인가요?",
+          answer:
+            "아닙니다. 봉급표는 수당을 뺀 기본급입니다. 정액급식비·직급보조비·정근수당·명절휴가비를 더하고 공무원연금 기여금·건강보험료·소득세를 빼야 실수령액이 됩니다.",
+        },
+      ]
+    : null;
+
+const FAQ_ITEMS = FAQ_CONFIRMED ?? FAQ_FORECAST;
+
+/** 선택기에 넘기는 확정 금액 — 확정 전에는 null 이라 선택기가 예상 계산을 그대로 쓴다 */
+const SELECTOR_CONFIRMED = CONFIRMED ? PAY_ROWS_2027 : null;
+
 export default function CivilServantPay2027Page() {
   return (
     <main className="min-h-screen bg-canvas pb-20 pt-28">
@@ -174,7 +234,23 @@ export default function CivilServantPay2027Page() {
             publishedDate: "2026-08-16",
             modifiedDate: MODIFIED_AT,
           }),
-          // datasetLd는 확정표 발표 후에만 추가 (전망 시뮬레이션은 데이터셋 부적합)
+          // datasetLd 는 확정표 입력 뒤에만 (예상치는 데이터셋이 아니다)
+          ...(CONFIRMED
+            ? [
+                datasetLd({
+                  name: "2027년 공무원 봉급표 데이터 (일반직 9급~1급 전 호봉)",
+                  description:
+                    "공무원보수규정 별표 3 기준 2027년 일반직 공무원 9급~1급 전 호봉 월 봉급액 데이터셋(공포된 봉급표 원문).",
+                  url: "/civil-servant-pay-2027",
+                  datePublished: CONFIRMED.checked,
+                  dateModified: CONFIRMED.checked,
+                  keywords: ["2027 공무원 봉급표", "2027년 공무원 봉급표", "공무원 봉급표 2027", "2027 9급 월급"],
+                  citation: { name: SOURCE_LABEL, url: CONFIRMED.sourceUrl },
+                  temporalCoverage: "2027",
+                  license: CITATION_POLICY_URL,
+                }),
+              ]
+            : []),
           speakableLd({
             url: "/civil-servant-pay-2027",
             cssSelectors: [".faq-answer"],
@@ -187,22 +263,45 @@ export default function CivilServantPay2027Page() {
         <div className="text-center mb-10">
           <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
             <Calendar className="w-4 h-4" />
-            {pct}% 인상 · 예산 통과 · 예상표
+            {CONFIRMED ? `${finalPct}% 인상 · 공포 완료 · 확정표` : `${pct}% 인상 · 예산 통과 · 예상표`}
           </p>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
-            2027년 공무원 봉급표 <span className="text-electric">인상률 {pct}%</span>
+            2027년 공무원 봉급표 <span className="text-electric">인상률 {CONFIRMED ? finalPct : pct}%</span>
           </h1>
           <PublishedMeta publishedDate="2026-08-16" updatedDate={MODIFIED} className="mb-2" />
           {/* 첫 답변(광고 위) — 제자리 교체만, 글자 수는 이전 리드 이하 유지 (B20 2026-09-25) */}
+          {CONFIRMED ? (
+          <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
+            <strong>2027년 공무원 봉급표가 확정됐습니다(보수 인상률 {finalPct}%).</strong>{" "}
+            9급 1호봉 봉급은 월 {fmt(g9h1)}원, 2026년보다 {fmt(g9h1 - g9h1Base)}원
+            올랐습니다. 수당·공제 전입니다.
+          </p>
+          ) : (
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             <strong>2027년 공무원 보수 인상률은 국회 통과 예산 기준 {pct}%</strong>입니다.
             봉급표는 공포로 확정됩니다. 2026년 봉급에 적용하면 9급 1호봉 봉급은
             약 {fmt(g9h1)}원, 수당·공제 전 예상치입니다.
           </p>
+          )}
+          {CONFIRMED ? (
+          <p className="mt-3 text-xs text-muted-blue leading-6">
+            자료 확인일: {CONFIRMED.checked} · 출처: <a href={CONFIRMED.sourceUrl} className="text-electric underline" target="_blank" rel="noopener noreferrer">{SOURCE_LABEL}</a>
+          </p>
+          ) : (
           <p className="mt-3 text-xs text-muted-blue leading-6">
             자료 확인일: 2026-12-25 · 기준 봉급: <a href="https://www.mpm.go.kr/mpm/info/resultPay/bizSalary/2026/" className="text-electric underline" target="_blank" rel="noopener noreferrer">인사혁신처 2026년 봉급표</a>
             {" · "}인상률 근거: <a href={PAY_DRAFT_NOTICE_URL} className="text-electric underline" target="_blank" rel="noopener noreferrer">인사혁신처 공고</a>
           </p>
+          )}
+          {CONFIRMED ? (
+          <p className="mt-6 inline-flex items-start gap-2 text-xs text-muted-blue px-4 py-2 bg-white rounded-xl border border-canvas-200 max-w-xl text-left">
+            <FileText className="w-4 h-4 flex-shrink-0 mt-0.5" />
+            <span>
+              아래 표는 <strong>공포된 2027년 봉급표(별표 3)</strong> 금액입니다({CONFIRMED.basis}).
+              수당·공제 전 기본급입니다.
+            </span>
+          </p>
+          ) : (
           <p className="mt-6 inline-flex items-start gap-2 text-xs text-amber-800 px-4 py-2 bg-amber-50 rounded-xl border border-amber-200 max-w-xl text-left">
             <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
             <span>
@@ -211,6 +310,7 @@ export default function CivilServantPay2027Page() {
               최종 금액은 공포된 공무원보수규정 봉급표로 확인하세요.
             </span>
           </p>
+          )}
         </div>
 
         <HomeTopAd />
@@ -218,12 +318,12 @@ export default function CivilServantPay2027Page() {
         {/* 급수·호봉 선택기 — 9/9 에 첫 광고(HomeTopAd) 위로 들어갔던 위젯을 광고 바로 아래로 내렸다
             (2026-10-05 운영자 승인 #6, A06·ADS-06). 광고 위로 되돌리지 말 것. 섹션 테두리·안쪽 여백·제목 아래에 select 가 있어
             광고 아래 첫 탭 대상은 32px 보다 멀다. */}
-        <CivilPayForecastSelector />
+        <CivilPayForecastSelector confirmedRows={SELECTOR_CONFIRMED} />
 
         {/* 확정 일정 타임라인 */}
         <section className="mt-10 mb-12 max-w-3xl mx-auto">
           <h2 className="text-lg font-black text-navy mb-4">
-            2027 봉급 확정까지 — 4단계 일정
+            {CONFIRMED ? "2027 봉급 확정 — 4단계 경과" : "2027 봉급 확정까지 — 4단계 일정"}
           </h2>
           <ol className="space-y-3">
             {[
@@ -245,12 +345,19 @@ export default function CivilServantPay2027Page() {
                 desc: `총보수 ${pct}% 인상이 담긴 2027년 예산이 국회를 통과했습니다. 호봉별 금액은 공무원보수규정의 봉급표로 정해집니다.`,
                 done: true,
               },
-              {
-                step: "4",
-                title: "국무회의 의결·봉급표 공포 — 연말~1월 초",
-                desc: "개정 공무원보수규정이 공포되면 2027 봉급표가 확정됩니다. 이 페이지의 금액은 2026 확정표에 따른 예상 계산입니다.",
-                done: false,
-              },
+              CONFIRMED
+                ? {
+                    step: "4",
+                    title: "국무회의 의결·봉급표 공포 — 완료",
+                    desc: `2027 봉급표가 확정됐습니다(${CONFIRMED.basis}).`,
+                    done: true,
+                  }
+                : {
+                    step: "4",
+                    title: "국무회의 의결·봉급표 공포 — 연말~1월 초",
+                    desc: "개정 공무원보수규정이 공포되면 2027 봉급표가 확정됩니다. 이 페이지의 금액은 2026 확정표에 따른 예상 계산입니다.",
+                    done: false,
+                  },
             ].map((item) => (
               <li
                 key={item.step}
@@ -276,28 +383,31 @@ export default function CivilServantPay2027Page() {
         <section id="civil-forecast-table" aria-labelledby="civil-forecast-table-title" className="scroll-mt-24 mb-12 p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
           <h2 id="civil-forecast-table-title" className="text-xl font-black text-navy mb-2 flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-electric" />
-            2027 예상 봉급표 (9급~5급, 1~10호봉) — 예산 인상률 {pct}% 적용
+            {CONFIRMED ? "2027 확정 봉급표 (9급~5급, 1~10호봉)" : `2027 예상 봉급표 (9급~5급, 1~10호봉) — 예산 인상률 ${pct}% 적용`}
           </h2>
+          {CONFIRMED ? (
+          <p className="text-xs text-faint-blue mb-5">
+            공포된 봉급표 금액(공무원보수규정 별표 3) · 수당 미포함
+          </p>
+          ) : (
           <p className="text-xs text-amber-700 mb-5">
             ⚠ 예상치(2026 확정 봉급 × (1 + {pct}%), 천원 단위 반올림) — 확정 봉급표 아님 ·
             저연차 추가 인상·수당 미반영
           </p>
-          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="급수별 예상 기본급 전체표 (가로 스크롤)">
+          )}
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={CONFIRMED ? "급수별 확정 기본급 전체표 (가로 스크롤)" : "급수별 예상 기본급 전체표 (가로 스크롤)"}>
             <table className="w-full text-sm min-w-[640px]">
-              <caption className="mb-3 text-left text-xs text-muted-blue">월 기본급, 단위: 원. 2026년 확정 봉급을 바탕으로 계산한 2027년 예상액입니다.</caption>
+              <caption className="mb-3 text-left text-xs text-muted-blue">{CONFIRMED ? "월 기본급, 단위: 원. 공포된 2027년 봉급표 금액입니다." : "월 기본급, 단위: 원. 2026년 확정 봉급을 바탕으로 계산한 2027년 예상액입니다."}</caption>
               <thead>
                 <tr className="border-b-2 border-canvas-200 text-navy">
                   <th scope="col" className="py-3 px-2 text-left font-black">호봉</th>
-                  <th scope="col" className="py-3 px-2 text-right font-black">9급 (예상)</th>
-                  <th scope="col" className="py-3 px-2 text-right font-black">8급 (예상)</th>
-                  <th scope="col" className="py-3 px-2 text-right font-black">7급 (예상)</th>
-                  <th scope="col" className="py-3 px-2 text-right font-black">6급 (예상)</th>
-                  <th scope="col" className="py-3 px-2 text-right font-black">5급 (예상)</th>
+                  {[9, 8, 7, 6, 5].map((grade) => (
+                    <th key={grade} scope="col" className="py-3 px-2 text-right font-black">{`${grade}급 (${CONFIRMED ? "확정" : "예상"})`}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
-                {GENERAL_PAY_ROWS_2026.map(([hobong, g9, g8, g7, g6, g5]) => {
-                  const cells = [g9, g8, g7, g6, g5].map((v) => forecast2027(v));
+                {PAY_ROWS_2027.map(([hobong, ...cells]) => {
                   return (
                     <tr key={hobong} className="border-b border-canvas-100">
                       <th scope="row" className="py-2.5 px-2 text-left font-bold text-navy">{hobong}호봉</th>
@@ -364,8 +474,9 @@ export default function CivilServantPay2027Page() {
             2026년 보수는 전체 3.5% 인상으로 2017년 이후 최고였고, 7~9급 저연차 구간은
             추가 가산으로 최대 6.6% 인상됐습니다. 9급 1호봉 월 봉급은 2,133,000원, 수당 포함
             초임 보수는 연 3,428만원입니다. 2027년 예산의 {pct}%는 16년 만의 최대
-            인상률입니다. 저연차 추가 인상이 반영되면 최종 봉급은 위 단순 예상표와 달라질 수
-            있습니다.
+            인상률입니다. {CONFIRMED && RANGE
+              ? `2026년 표와 비교한 2027년 급수·호봉별 인상률은 ${RANGE.text}입니다.`
+              : "저연차 추가 인상이 반영되면 최종 봉급은 위 단순 예상표와 달라질 수 있습니다."}
           </p>
         </section>
 
@@ -451,8 +562,16 @@ export default function CivilServantPay2027Page() {
 
         <div className="mt-8 max-w-3xl mx-auto">
           <ShareButtons
-            title={`2027 공무원 봉급표 예상 — ${pct}% 인상·9급~5급 비교`}
-            description={`2026 확정 봉급에 ${pct}%를 적용한 기본 봉급 예상액입니다. 수당·공제·저연차 추가 인상은 미반영이며, 최종 금액은 공포된 봉급표로 확인하세요.`}
+            title={
+              CONFIRMED
+                ? `2027 공무원 봉급표 확정 — ${finalPct}% 인상·9급~1급 전 호봉`
+                : `2027 공무원 봉급표 예상 — ${pct}% 인상·9급~5급 비교`
+            }
+            description={
+              CONFIRMED
+                ? `9급 1호봉 월 ${fmt(g9h1)}원(2026년 대비 +${fmt(g9h1 - g9h1Base)}원). 공포된 2027년 봉급표 금액이며 수당·공제 전입니다.`
+                : `2026 확정 봉급에 ${pct}%를 적용한 기본 봉급 예상액입니다. 수당·공제·저연차 추가 인상은 미반영이며, 최종 금액은 공포된 봉급표로 확인하세요.`
+            }
           />
         </div>
 
@@ -460,15 +579,79 @@ export default function CivilServantPay2027Page() {
         <div className="mt-10 max-w-3xl mx-auto">
           <MultiplexAd />
         </div>
-        {/* 정근수당·명절휴가비 예시 — 마지막 광고(MultiplexAd) 아래. 2026 봉급표와 수당규정 정본에서 렌더 때 계산한다.
-            2027 봉급표가 공포되면 EXTRA_PAY_ROWS 의 봉급을 2027 표로 바꾼다. */}
+        {/* 교사·경찰·소방 2027 봉급표 — 마지막 광고(MultiplexAd) 아래에만. 위쪽 '직렬별 2026 봉급표 바로가기'는 광고 위라 늘리지 않는다 */}
+        <section
+          className="mt-8 max-w-3xl mx-auto"
+          aria-label={CONFIRMED ? "직렬별 2027 봉급표" : "직렬별 2027 봉급표 예상"}
+        >
+          <h2 className="text-sm font-black text-navy mb-3">
+            {CONFIRMED ? "직렬별 2027 봉급표 바로가기" : "직렬별 2027 봉급표 예상 바로가기"}
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/teacher-pay-2027" data-msy-module="pay-2027-next" className="rounded-full border border-canvas-200 bg-white px-4 py-2 text-sm font-bold text-navy hover:border-electric hover:text-electric transition">
+              교사 봉급표 2027
+            </Link>
+            <Link href="/police-pay-2027" data-msy-module="pay-2027-next" className="rounded-full border border-canvas-200 bg-white px-4 py-2 text-sm font-bold text-navy hover:border-electric hover:text-electric transition">
+              경찰 봉급표 2027
+            </Link>
+            <Link href="/firefighter-pay-2027" data-msy-module="pay-2027-next" className="rounded-full border border-canvas-200 bg-white px-4 py-2 text-sm font-bold text-navy hover:border-electric hover:text-electric transition">
+              소방공무원 봉급표 2027
+            </Link>
+          </div>
+        </section>
+
+        {/* 2027 일반직 확정 전체표 — PAY_FULL_2027 입력 뒤에만, 마지막 광고 아래 */}
+        {CONFIRMED && (
+          <section
+            id="general-full-table"
+            aria-labelledby="general-full-table-title"
+            className="scroll-mt-24 mt-10 max-w-3xl mx-auto p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200"
+          >
+            <h2 id="general-full-table-title" className="text-xl font-black text-navy mb-2">
+              2027 일반직 공무원 봉급표 전체 (9급~1급, 전 호봉)
+            </h2>
+            <p className="text-xs text-faint-blue leading-6 mb-5">
+              단위: 원(월 봉급액) · 출처:{" "}
+              <a href={CONFIRMED.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-electric font-bold hover:underline">
+                {SOURCE_LABEL}
+              </a>{" "}
+              별표 3 · {CONFIRMED.basis} · 확인일 {CONFIRMED.checked} · &lsquo;–&rsquo;는 해당 급수에 없는 호봉
+            </p>
+            <div className="space-y-8">
+              <PayStepTable
+                caption="9급~5급 (1~32호봉)"
+                columns={GENERAL_GRADES_FULL.slice(0, 5)}
+                rows={FULL_2027_LOWER}
+                regionLabel="2027 일반직 봉급표 9급~5급 전체 (가로 스크롤)"
+                minWidthClass="min-w-[520px]"
+              />
+              <PayStepTable
+                caption="4급~1급 (1~28호봉)"
+                columns={GENERAL_GRADES_FULL.slice(5, 9)}
+                rows={FULL_2027_UPPER}
+                regionLabel="2027 일반직 봉급표 4급~1급 전체 (가로 스크롤)"
+                minWidthClass="min-w-[440px]"
+              />
+            </div>
+            <p className="text-xs text-faint-blue leading-6 mt-4">
+              ※ 봉급표 금액은 수당을 뺀 기본급이며 일반군무원도 같은 별표 3을 적용받습니다. 2026년 금액은{" "}
+              <Link href="/civil-servant-pay-2026#general-full-table" data-msy-module="pay-2027-next" className="text-electric font-bold hover:underline">
+                2026 일반직 공무원 봉급표 전체
+              </Link>
+              에서 비교할 수 있습니다.
+            </p>
+          </section>
+        )}
+
+        {/* 정근수당·명절휴가비 예시 — 마지막 광고(MultiplexAd) 아래. 봉급표(확정 전 2026, 확정 뒤 2027)와 수당규정 정본에서
+            렌더 때 계산한다. */}
         <section aria-labelledby="civil-extra-pay-title" className="mt-10 max-w-3xl mx-auto p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
           <h2 id="civil-extra-pay-title" className="text-xl font-black text-navy mb-2">
-            정근수당·명절휴가비 예시 — 2026년 봉급 기준
+            정근수당·명절휴가비 예시 — {CONFIRMED ? "2027년" : "2026년"} 봉급 기준
           </h2>
           <p className="text-sm leading-7 text-muted-blue mb-5">
             정근수당은 1월과 7월 보수지급일에, 명절휴가비는 설날과 추석에 월급과 따로 나옵니다.
-            2027년 설날은 2월 7일입니다. 아래는 2026년 봉급표로 계산한 세전 1회분입니다.
+            2027년 설날은 2월 7일입니다. 아래는 {CONFIRMED ? "공포된 2027년" : "2026년"} 봉급표로 계산한 세전 1회분입니다.
           </p>
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="급수별 정근수당과 명절휴가비 예시표 (가로 스크롤)">
             <table className="w-full text-sm tabular-nums min-w-[560px]">
@@ -498,9 +681,11 @@ export default function CivilServantPay2027Page() {
             </table>
           </div>
           <p className="mt-4 text-xs leading-6 text-faint-blue">
-            정근수당은 근무연수에 따라 월 봉급의 10~50%이고, 정근수당 가산금은 넣지 않았습니다. 2027년 1월 정근수당과
-            설 명절휴가비는 2027년 봉급으로 계산하므로 실제 금액은 이 표와 다릅니다. 출처: 공무원수당 등에 관한 규정
-            별표 2·제18조의3, 인사혁신처 2026년 봉급표.
+            정근수당은 근무연수에 따라 월 봉급의 10~50%이고, 정근수당 가산금은 넣지 않았습니다.{" "}
+            {CONFIRMED
+              ? ""
+              : "2027년 1월 정근수당과 설 명절휴가비는 2027년 봉급으로 계산하므로 실제 금액은 이 표와 다릅니다. "}
+            출처: 공무원수당 등에 관한 규정 별표 2·제18조의3, {CONFIRMED ? `${SOURCE_LABEL} 별표 3` : "인사혁신처 2026년 봉급표"}.
           </p>
           <p className="mt-4 text-sm leading-7 text-muted-blue">
             인사혁신처가 2026년 12월 22일 예고한{" "}
