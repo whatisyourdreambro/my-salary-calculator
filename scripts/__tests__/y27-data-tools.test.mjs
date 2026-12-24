@@ -95,7 +95,7 @@ test("dart-etl fetch --force: 지난해 응답을 이력으로 남기고, 실패
 
   // B2 는 시스템 점검(800) — 데이터 없음으로 저장하지 않고 옛 파일을 지킨다
   const first = box.run(["fetch", "--year", "2026", "--force"], { "A1:2026": "000", "B2:2026": "800" });
-  assert.equal(first.status, 0, first.stdout + first.stderr);
+  assert.equal(first.status, 3, "받지 못한 곳이 있으면 성공(0)으로 끝나지 않는다: " + first.stdout + first.stderr);
   assert.equal(json(join(box.cache, "emp", "A1.json")).year, 2026);
   assert.equal(readFileSync(join(box.cache, "emp-hist", "2025", "A1.json"), "utf8"), old);
   assert.equal(readFileSync(join(box.cache, "emp", "B2.json"), "utf8"), old);
@@ -108,6 +108,35 @@ test("dart-etl fetch --force: 지난해 응답을 이력으로 남기고, 실패
   assert.deepEqual(second.calls, ["empSttus.json B2 2026"]);
   assert.equal(json(join(box.cache, "emp", "B2.json")).year, 2026);
   assert.equal(existsSync(join(box.cache, "force-run-emp-2026.json")), false);
+});
+
+test("dart-etl fetch --force: 쓰다가 끊겨 깨진 캐시 파일이 있어도 그 회사를 다시 받는다", (t) => {
+  const box = dartSandbox(t);
+  box.corps(["D4"]);
+  writeFileSync(join(box.cache, "emp", "D4.json"), '{"year":2025,"li');
+  writeFileSync(join(box.cache, "force-run-emp-2026.json"), "");
+  const r = box.run(["fetch", "--year", "2026", "--force"], { "D4:2026": "000" });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.equal(json(join(box.cache, "emp", "D4.json")).year, 2026);
+  assert.equal(existsSync(join(box.cache, "emp-hist")), false);
+});
+
+test("dart-etl emit: 이력 폴더가 늘어도 과년도는 최신 2개년만 싣는다(광고 위 추이 표의 행 수 유지)", (t) => {
+  const box = dartSandbox(t);
+  box.corps(["E5"]);
+  const year = new Date().getFullYear() - 1;
+  const body = (y) => JSON.stringify({ year: y, list: [{ rcept_no: `R${y}`, sm: "100", fyer_salary_totamt: "8,000,000,000", jan_salary_am: "80,000,000" }] });
+  writeFileSync(join(box.cache, "emp", "E5.json"), body(year));
+  for (const y of [year - 1, year - 2, year - 3]) {
+    mkdirSync(join(box.cache, "emp-hist", String(y)), { recursive: true });
+    writeFileSync(join(box.cache, "emp-hist", String(y), "E5.json"), body(y));
+  }
+  const r = box.run(["emit"], {});
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const out = readFileSync(join(box.cache, "..", "..", "src", "data", "dart", "dartDisclosed.ts"), "utf8");
+  const [row] = JSON.parse(out.slice(out.indexOf("= [") + 2, out.lastIndexOf("];") + 1));
+  assert.equal(row.fiscalYear, String(year));
+  assert.deepEqual(row.history.map((h) => h.fiscalYear), [String(year - 1), String(year - 2)]);
 });
 
 test("dart-etl: 조회된 데이터 없음(013)만 빈 응답으로 저장하고, 키·IP 오류와 잘못된 연도는 멈춘다", (t) => {

@@ -82,14 +82,13 @@ async function main() {
     await page.evaluate(() => { window.__qaEvents = []; window.gtag = (...args) => window.__qaEvents.push(args); });
     await page.getByRole('button', { name: '월급 실수령액과 성과급' }).click();
     await page.locator('#check-salary-take-home').check();
-    assert.equal(await page.evaluate(() => window.__qaEvents.length), 0, 'Checklist state should not be tracked');
     await page.locator('[data-msy-module="money-check-calculator"] a').first().evaluate(anchor => {
       anchor.addEventListener('click', event => event.preventDefault(), { once: true });
       anchor.click();
     });
-    const events = await page.evaluate(() => window.__qaEvents.filter(item => item[1] === 'guide_cta_click'));
-    assert.equal(events.length, 1, 'Internal link should be tracked exactly once');
-    assert.equal(events[0][2].position, 'money-check-calculator');
+    // trackEvent stops at canRequestLiveAds() on every host but the live site, so in QA neither a check nor a link
+    // click may reach gtag. The click event itself is covered by the InternalLinkTracker unit tests.
+    assert.deepEqual(await page.evaluate(() => window.__qaEvents), [], 'QA must not send any analytics event');
     await page.evaluate(() => scrollTo(0, 0));
     await page.getByRole('button', { name: '메뉴 열기', exact: true }).click();
     const menu = page.getByRole('dialog', { name: '모바일 메뉴' });
@@ -124,7 +123,7 @@ async function main() {
     await nojs.close();
     assert.deepEqual(errors, []);
     await fs.writeFile(path.join(output, 'results.json'), JSON.stringify({ passed: true, results, errors }, null, 2));
-    console.log('PASS: responsive layout, metadata/SSR, filters, progress, save/reload/reset, cross-tab sync, blocked storage, menu/search, private state and link telemetry.');
+    console.log('PASS: responsive layout, metadata/SSR, filters, progress, save/reload/reset, cross-tab sync, blocked storage, menu/search, private state and no analytics events in QA.');
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

@@ -1,6 +1,6 @@
 /**
  * Offline URL quality ledger. No network, credentials, analytics, or private reports.
- * Run after a local build: node scripts/qa-page-quality.mjs [--next-dir .open-next-qa/.next]
+ * Run after a local build: node scripts/qa-page-quality.mjs [--next-dir .pages-qa/.next] [--update-weak-baseline]
  * Tests: node --test scripts/__tests__/qa-page-quality.test.mjs
  * This checks generated structure, never content accuracy or actual search indexing.
  *
@@ -197,7 +197,7 @@ export const isNoindexLinkAllowed = (target) => NOINDEX_LINK_ALLOW.includes(targ
 export const WEAK_MAX_INCOMING = 2;
 export const SEASONAL_MODULE = "seasonal-links";
 
-/** R4 release-holdback guide slugs (src/lib/guideReleaseHoldback.ts, lands 10/19) are expected to have no list links until released. */
+/** R4 release-holdback guide slugs (src/lib/guideReleaseHoldback.ts) are expected to have no list links until released. */
 export function readHeldBackGuidePaths(root) {
   let source;
   try { source = fs.readFileSync(path.join(root, "src/lib/guideReleaseHoldback.ts"), "utf8"); } catch { return []; }
@@ -415,6 +415,21 @@ export function linkGateLines(ledger, limit = 20) {
   return lines;
 }
 
+/** Causes of a failed run that the link gate lines do not name. Without them CI printed only counts and exited 1. */
+export function qualityFailureLines(ledger, limit = 20) {
+  const { counts } = ledger;
+  const lines = [];
+  const list = (items, format) => {
+    for (const item of items.slice(0, limit)) lines.push(format(item));
+    if (items.length > limit) lines.push(`  … ${items.length - limit} more (see .artifacts/page-quality/ledger.json)`);
+  };
+  list(ledger.records.filter(record => record.issues.length), record => `  issue: ${record.path} (${record.issues.join(", ")})`);
+  list(ledger.unresolvedLinks, link => `  ${link.kind}: ${link.source} -> ${link.target ?? "(invalid URL)"} (x${link.occurrences})`);
+  if (counts.sitemapDuplicatePaths) lines.push(`  sitemap: ${counts.sitemapDuplicatePaths} duplicate paths`);
+  if (counts.sitemapQueryEntries) lines.push(`  sitemap: ${counts.sitemapQueryEntries} URLs with a query string`);
+  return lines;
+}
+
 /** qa:quality exit status: structural issues, unresolved links, sitemap hygiene and the LT-07 link gate. Weak pages never fail. */
 export function qualityFailed(ledger) {
   const c = ledger.counts;
@@ -438,7 +453,7 @@ export function runQuality({ root = path.resolve(path.dirname(fileURLToPath(impo
 }
 
 export function parseQualityArgs(argv, { root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..") } = {}) {
-  const usage = "Usage: node scripts/qa-page-quality.mjs [--next-dir <workspace-relative directory>] (offline only)";
+  const usage = "Usage: node scripts/qa-page-quality.mjs [--next-dir <workspace-relative directory>] [--update-weak-baseline] (offline only)";
   if (argv.length !== 0 && (argv.length !== 2 || argv[0] !== "--next-dir")) throw new Error(usage);
   const value = argv[1] ?? ".next";
   if (!value.trim() || value.startsWith("-") || value.includes("\0") || /^[a-z][a-z\d+.-]*:/i.test(value)
@@ -463,7 +478,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (args.filter(arg => arg === "--update-weak-baseline").length > 1) throw new Error("Duplicate baseline option");
     const ledger = runQuality(parseQualityArgs(args.filter(arg => arg !== "--update-weak-baseline")));
     console.log(`[qa:quality] ${ledger.counts.generatedHtml} HTML checked; ${ledger.counts.declaredRuntimeEntries} runtime URLs inventoried only; ${ledger.counts.issuePages} structural issue pages; ${ledger.counts.unresolvedLinkOccurrences} unresolved link occurrences. Output: .artifacts/page-quality`);
-    for (const line of linkGateLines(ledger)) console.log(line);
+    for (const line of [...qualityFailureLines(ledger), ...linkGateLines(ledger)]) console.log(line);
     if (ledger.weakDiff) for (const line of weakDiffLines(ledger.weakDiff)) console.log(line);
     else console.log(`[qa:quality] weak pages (<=${WEAK_MAX_INCOMING} content links, report only): ${ledger.weak.total} — no committed baseline (${WEAK_BASELINE_FILE}).`);
     if (updateBaseline) {

@@ -23,6 +23,8 @@ test("파일럿 판정은 마지막 기록만 효력이 있다", () => {
   assert.equal(daily.pilotVerdictOf([v("continue"), { slug: "a", decision: "keep" }]), true);
   assert.equal(daily.pilotVerdictOf([v("continue"), v("halt")]), false);
   assert.equal(daily.pilotVerdictOf([v("halt"), v("continue")]), true);
+  // gate.ts 가 따로 글자를 찾지 않고 같은 함수를 쓴다 — 칸 순서가 다른 줄도 같은 판정
+  assert.match(readFileSync(join(TP, "gate.ts"), "utf8"), /pilotVerdictOf\(readJsonl\(/);
 });
 
 test("없는 달·날짜는 오류로 멈추지 않고 틀린 날짜로 본다", () => {
@@ -94,7 +96,9 @@ test("heavy: 숫자가 아닌 메모리·대기 값은 검사를 끄지 않고 �
   const home = tmp("y27-home-");
   try {
     for (const flag of ["--min-free-mb", "--wait-min"]) {
-      assert.equal(await heavyMain(["node", "heavy.mjs", "echo no", "--trend-home", home, flag, "abc"]), 2, flag);
+      for (const bad of ["abc", "", "-1"]) {
+        assert.equal(await heavyMain(["node", "heavy.mjs", "echo no", "--trend-home", home, flag, bad]), 2, `${flag} "${bad}"`);
+      }
     }
     assert.ok(!existsSync(join(home, "logs")), "명령을 시작하지 않는다");
   } finally {
