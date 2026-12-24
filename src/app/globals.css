@@ -437,7 +437,8 @@ footer .ms-logo-bar { animation: none; }
 .ms-result-tick { animation: ms-result-tick 240ms ease-out backwards; }
 /* Share of the total deduction, drawn over the row divider. It takes no height. */
 .ms-share-row { position: relative; }
-.ms-share-row::after {
+/* On the icon box, not on the row: the CI contrast check cannot judge text whose ancestor paints a pseudo-element. */
+.ms-share-row > dt > div::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
   background: hsl(var(--link) / 0.45); transform: scaleX(var(--share, 0)); transform-origin: 0 50%;
   transition: transform 320ms var(--motion-ease);

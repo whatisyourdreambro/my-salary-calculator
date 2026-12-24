@@ -30,7 +30,8 @@ describe("움직임 효과", () => {
   });
 
   it("공제 비율 줄은 절대 위치라 결과 카드 높이가 그대로고, 몫의 합은 1 이다", () => {
-    expect(css).toMatch(/\.ms-share-row::after \{\n {2}content: ""; position: absolute;/);
+    expect(css).toMatch(/\.ms-share-row > dt > div::after \{\n {2}content: ""; position: absolute;/);
+    expect(css).not.toContain(".ms-share-row::after"); // 글자의 조상에 두면 CI 대비 검사가 판정하지 못한다
     const props = { monthlyNet: 2_900_000, totalDeduction: 400_000, breakdown: { pension: 150_000, health: 110_000, longTermCare: 15_000, employment: 27_000, incomeTax: 89_000, localTax: 9_000 } };
     const html = renderToStaticMarkup(createElement(SalaryResultCard, props));
     const shares = [...html.matchAll(/--share:([\d.]+)/g)].map((m) => Number(m[1]));
