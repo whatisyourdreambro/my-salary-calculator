@@ -90,7 +90,7 @@ const HOW_TO_STEPS = [
   },
   {
     name: "운용 수익 과세이연 효과",
-    text: "계좌 내 수익은 인출 시까지 과세 X. 일반 펀드 대비 복리 효과.",
+    text: "계좌 내 수익은 인출 때 과세.",
   },
   {
     name: "55세 이후 연금 수령 계획",
@@ -309,8 +309,8 @@ export default function IRPPage() {
             <p className="text-xs text-muted-blue leading-relaxed">
               본 계산기는 2026 세액공제율(16.5%/13.2%) 기준 추정치. 본인 다른
               공제 항목 합산 결과는 연말정산 계산기에서 확인.
-              {" "}근거: <a className="underline" href="https://g.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=6596">국세청 연금계좌 세액공제</a>,
-              {" "}<a className="underline" href="https://kids.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7888&mi=6452">국세청 연금소득 과세</a>
+              {" "}근거: <a className="underline" href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=6596">국세청 연금계좌 세액공제</a>,
+              {" "}<a className="underline" href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7888&mi=6452">국세청 연금소득 과세</a>
               {" "}(2026-10-23 확인).
             </p>
           </div>

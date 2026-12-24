@@ -9,8 +9,8 @@ const PRESETS: Subscription[] = [
  { name: "넷플릭스 (스탠다드)", amount: 13500, period: "monthly" },
  { name: "유튜브 프리미엄", amount: 14900, period: "monthly" },
  { name: "멜론", amount: 10900, period: "monthly" },
- { name: "쿠팡로켓와우", amount: 7890, period: "monthly" },
- { name: "ChatGPT Plus", amount: 27000, period: "monthly" },
+ { name: "쿠팡 와우", amount: 7890, period: "monthly" },
+ { name: "ChatGPT Plus", amount: 29000, period: "monthly" },
  { name: "네이버 플러스", amount: 4900, period: "monthly" },
  { name: "Spotify", amount: 10900, period: "monthly" },
 ];
@@ -29,8 +29,9 @@ export default function SubscriptionCalcClient() {
  };
 
  const addCustom = () => {
- if (newName && Number(newAmount) > 0) {
- setSubs([...subs, { name: newName, amount: Number(newAmount), period: newPeriod }]);
+ const name = newName.trim();
+ if (name && Number(newAmount) > 0) {
+ setSubs([...subs, { name, amount: Number(newAmount), period: newPeriod }]);
  setNewName("");
  setNewAmount("");
  }
@@ -53,8 +54,8 @@ export default function SubscriptionCalcClient() {
  <div className="border border-canvas rounded-2xl p-6">
  <h2 className="font-black text-navy mb-4 flex items-center gap-2"><PlusCircle size={18} className="text-primary" /> 빠른 추가</h2>
  <div className="grid grid-cols-2 gap-2">
- {PRESETS.map((p, i) => (
- <button key={i} onClick={() => addPreset(p)}
+ {PRESETS.map((p) => (
+ <button key={p.name} type="button" onClick={() => addPreset(p)}
  className={`text-left p-3 rounded-xl text-xs font-bold border transition-all ${subs.find(s => s.name === p.name) ? "bg-primary/10 border-primary text-primary" : "border-canvas text-muted-blue hover:border-primary hover:bg-canvas"}`}
  >
  {p.name}<br /><span className="font-normal text-faint-blue">{p.amount.toLocaleString('ko-KR')}원/월</span>
@@ -71,7 +72,7 @@ export default function SubscriptionCalcClient() {
  <button type="button" aria-pressed={newPeriod === "monthly"} onClick={() => setNewPeriod("monthly")} className={`py-2 rounded-xl text-xs font-bold border transition-all ${newPeriod === "monthly" ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue"}`}>월간</button>
  <button type="button" aria-pressed={newPeriod === "yearly"} onClick={() => setNewPeriod("yearly")} className={`py-2 rounded-xl text-xs font-bold border transition-all ${newPeriod === "yearly" ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue"}`}>연간</button>
  </div>
- <button onClick={addCustom} className="w-full py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 transition-colors">추가하기</button>
+ <button type="button" onClick={addCustom} className="w-full py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 transition-colors">추가하기</button>
  </div>
  </div>
  </div>
@@ -100,7 +101,7 @@ export default function SubscriptionCalcClient() {
  </div>
  <div className="flex items-center gap-3">
  <span className="font-black text-primary text-sm">{s.amount.toLocaleString('ko-KR')}원</span>
- <button aria-label={`${s.name} 삭제`} onClick={() => remove(i)} className="text-faint-blue hover:text-electric transition-colors"><Trash2 size={14} /></button>
+ <button type="button" aria-label={`${s.name} 삭제`} onClick={() => remove(i)} className="text-faint-blue hover:text-electric transition-colors"><Trash2 size={14} /></button>
  </div>
  </div>
  ))

@@ -76,7 +76,7 @@ export default function StockTaxPage() {
  <label id="stock-tax-hold-label" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">보유 기간</label>
  <div className="grid grid-cols-2 gap-3" role="group" aria-labelledby="stock-tax-hold-label">
  <button type="button" aria-pressed={holdPeriod === "short"} onClick={() => setHoldPeriod("short")} className={`py-3 rounded-xl text-sm font-bold border transition-all ${holdPeriod === "short" ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue"}`}>1년 미만 (30%)</button>
- <button type="button" aria-pressed={holdPeriod === "long"} onClick={() => setHoldPeriod("long")} className={`py-3 rounded-xl text-sm font-bold border transition-all ${holdPeriod === "long" ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue"}`}>1년 이상 (20%)</button>
+ <button type="button" aria-pressed={holdPeriod === "long"} onClick={() => setHoldPeriod("long")} className={`py-3 rounded-xl text-sm font-bold border transition-all ${holdPeriod === "long" ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue"}`}>1년 이상 (20~25%)</button>
  </div>
  </div>
  )}
@@ -88,7 +88,7 @@ export default function StockTaxPage() {
  <p className="text-navy/70 text-xs font-black uppercase tracking-widest mb-2">납부 세금 합계</p>
  <p className="text-5xl font-black text-navy tracking-tight">{fmt(r.total)}<span className="text-2xl ml-1">원</span></p>
  <p className="text-navy/70 text-sm mt-2">실효세율: {r.effectiveRate.toFixed(1)}%</p>
- <p className="text-navy font-bold mt-1">순수익: {fmt(netProfit - r.total)}원</p>
+ <p className="text-navy font-bold mt-1">순수익: {fmt(profit - loss - r.total)}원</p>
  </div>
  <div className="bg-white p-6 space-y-3">
  {[
@@ -113,8 +113,8 @@ export default function StockTaxPage() {
  <div className="p-5 bg-canvas border border-canvas rounded-xl flex gap-3 mb-8">
  <Info size={16} className="text-primary flex-shrink-0 mt-0.5" />
  <p className="text-xs text-muted-blue leading-relaxed">
- <strong>해외주식</strong>: 연간 이익 250만원 초과분에 22%(소득세 20%+지방소득세 2%) 적용. 매년 5월 양도소득세 신고 필요.
- <strong>국내주식</strong>: 소액주주 비과세, 대주주(종목당 50억원 이상 보유, 2024년 상향)만 과세 대상.
+ <strong>해외주식</strong>: 연간 이익 250만원 초과분에 22%(소득세 20%+지방소득세 2%) 적용. 매년 5월 양도소득세 신고 필요.{" "}
+ <strong>국내주식</strong>: 소액주주 장내 매도는 비과세, 대주주(종목당 50억원 이상 등)는 과세.
  </p>
  </div>
  </div>
