@@ -24,6 +24,7 @@
 //   --force 가 도중에 멈추면 같은 명령을 다시 실행한다 — 이번에 받은 곳은 건너뛰고 나머지만 받는다.
 //   새 연도로 덮어쓰기 전에 지난해 응답을 emp-hist/{연도}/ 로 옮겨 추이에서 한 해가 빠지지 않게 한다.
 //   emit·diff 는 캐시만 읽는다(네트워크·키 불필요).
+// 종료 코드: 0 = 정상 · 1 = 설정·키·한도 오류 · 3 = 받지 못한 곳이 남음(같은 명령을 다시 실행).
 
 import { copyFileSync, readFileSync, rmSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -351,10 +352,19 @@ const CONCURRENCY = 4;
 // opendart 는 한 번에 약 1,000건 뒤 연결을 끊는다. 시작 시각을 남기지 않으면 다시 실행할 때마다 처음부터 받아
 // 약 4,000곳을 끝까지 받을 수 없다. 오류 없이 끝나면 기록을 지우고, 2주가 지난 기록은 새 수집으로 본다.
 const FORCE_RUN_TTL_MS = 14 * 86_400_000;
+/** 캐시 파일 읽기 — 없거나 쓰다가 끊겨 깨진 파일은 null (깨진 파일 하나가 그 회사의 재수집을 막지 않게) */
+function readCache(file) {
+  if (!existsSync(file)) return null;
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return null;
+  }
+}
 function forceRun(key) {
   const file = join(CACHE, `force-run-${key}.json`);
   if (!FORCE) return { isFresh: (f) => existsSync(f), finish: () => {} };
-  let startedAt = existsSync(file) ? Number(JSON.parse(readFileSync(file, "utf8")).startedAt) : NaN;
+  let startedAt = Number(readCache(file)?.startedAt ?? NaN);
   if (Date.now() - startedAt < FORCE_RUN_TTL_MS) {
     log(`--force 이어받기: ${new Date(startedAt).toISOString()} 에 시작한 수집에서 이미 받은 곳은 건너뜀`);
   } else {
@@ -372,12 +382,11 @@ function forceRun(key) {
 
 /** 다른 연도로 덮어쓰기 전에 기존 응답을 과년도 이력으로 남긴다(이미 받은 이력은 그대로 둔다). */
 function keepAsHistory(empOut, corpCode, nextYear) {
-  if (!existsSync(empOut)) return;
-  const old = JSON.parse(readFileSync(empOut, "utf8"));
-  if (!old.year || old.year === nextYear) return;
+  const old = readCache(empOut);
+  if (!old?.year || old.year === nextYear) return;
   const dir = join(EMP_HIST_CACHE, String(old.year));
   const target = join(dir, `${corpCode}.json`);
-  if (existsSync(target) && JSON.parse(readFileSync(target, "utf8")).list?.length) return;
+  if (readCache(target)?.list?.length) return;
   mkdirSync(dir, { recursive: true });
   copyFileSync(empOut, target);
 }
@@ -440,6 +449,7 @@ async function fetchData() {
   if (!FORCE && skipped) log("건너뛴 곳은 예전에 받은 파일 그대로입니다 — 새 사업연도를 받으려면 --force 를 붙이세요");
   refetch.finish(!aborted && errs === 0);
   if (aborted) process.exit(3);
+  if (errs) process.exitCode = 3;
 }
 
 // ═══════════ ③-b fetch-hist (과년도 이력 — 3개년 추이용, 2026-08-23) ═══════════
@@ -493,6 +503,7 @@ async function fetchHist() {
   log(`fetch-hist ${year} ${aborted ? "중단" : "완료"}: ${done}곳 (skip ${skipped}, no-data ${noData}, err ${errs})`);
   refetch.finish(!aborted && errs === 0);
   if (aborted) process.exit(3);
+  if (errs) process.exitCode = 3;
 }
 
 // ── 1인평균급여액(jan_salary_am) 단위 정규화 (A19, 2026-09-25) ──
@@ -644,11 +655,14 @@ function emit() {
   const histYears = existsSync(EMP_HIST_CACHE)
     ? readdirSync(EMP_HIST_CACHE).filter((d) => /^\d{4}$/.test(d)).sort().reverse()
     : [];
+  // 최신 2개년만 싣는다 — 회사 쪽 추이 표가 광고 위에 있어, 해마다 이력 폴더가 늘 때 행이 늘면 광고가 내려간다.
+  const HISTORY_YEARS = 2;
   if (histYears.length) {
     let histAttached = 0;
     for (const r of results) {
       const history = [];
       for (const y of histYears) {
+        if (history.length === HISTORY_YEARS) break;
         if (y === r.fiscalYear) continue; // primary 연도 중복 방지
         const f = join(EMP_HIST_CACHE, y, `${r.corpCode}.json`);
         if (!existsSync(f)) continue;
