@@ -248,11 +248,11 @@ describe("bounded query text and font memory", () => {
     expect(params.has("unknown")).toBe(false);
   });
 
-  it("caps Unicode text without splitting emoji and rejects expensive/nonfinite numeric payloads", () => {
-    const input = new URLSearchParams({ title: "😀".repeat(2000), name: "a\n\0b", amount: "9".repeat(5000), net: "Infinity", netPay: "-10", lang: "zz", type: "unknown" });
+  it("caps Unicode text without splitting a surrogate pair and rejects expensive/nonfinite numeric payloads", () => {
+    const input = new URLSearchParams({ title: "𠮷".repeat(2000), name: "a\n\0b", amount: "9".repeat(5000), net: "Infinity", netPay: "-10", lang: "zz", type: "unknown" });
     const params = normalizeOgParams(input);
     expect(Array.from(params.get("title")!)).toHaveLength(121);
-    expect(params.get("title")).toBe("😀".repeat(120) + "…");
+    expect(params.get("title")).toBe("𠮷".repeat(120) + "…");
     expect(params.get("name")).toBe("a  b");
     for (const key of ["amount", "net", "netPay", "lang", "type"]) expect(params.has(key)).toBe(false);
   });
