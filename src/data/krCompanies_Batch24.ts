@@ -60,7 +60,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
     ],
     culture: {
       score: 8.0,
-      keywords: ["최대규모병원", "현대재단", "진료중심"],
+      keywords: ["최대규모병원", "아산재단", "진료중심"],
       pros: ["국내 최고 수준 의료 환경과 급여", "다양한 전문 분야 경험", "임직원 의료비 지원 우수"],
       cons: ["업무 강도 강함", "3교대 간호·의료기사 직군 피로도", "주차·출퇴근 불편"],
     },
@@ -135,7 +135,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
     industry: "Healthcare / University Hospital",
     tier: "startup",
     logo: "⛪",
-    description: "가톨릭대학교 운영 8개 병원 네트워크(서울성모병원·여의도성모병원 등). 수도권 최대 의료법인.",
+    description: "가톨릭대학교 운영 8개 병원 네트워크(서울성모병원·여의도성모병원 등).",
     salary: {
       entry: { base: 41000000, incentive: { target: 10, max: 18, avgAmount: 4500000 } },
       junior: { base: 51000000, incentive: { target: 10, max: 18, avgAmount: 6500000 } },
@@ -381,7 +381,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
     industry: "Pharmaceutical",
     tier: "conglomerate",
     logo: "💊",
-    description: "박카스·오라메디 등 국민 브랜드 보유 대형 제약사. 의약품·건강기능식품·음료 사업.",
+    description: "박카스·판피린 등 국민 브랜드 보유 대형 제약사. 의약품·건강기능식품·음료 사업.",
     salary: {
       entry: { base: 45000000, incentive: { target: 14, max: 25, avgAmount: 7500000 } },
       junior: { base: 56000000, incentive: { target: 14, max: 25, avgAmount: 10000000 } },
@@ -513,7 +513,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 16, usageRate: 78 },
-      remoteWork: { policy: "office", description: "충북 청주 공장·서울 사무소" },
+      remoteWork: { policy: "office", description: "세종 공장·서울 사무소" },
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
@@ -522,7 +522,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
       score: 7.4,
       keywords: ["개량신약", "제네릭", "중견제약"],
       pros: ["안정적 제네릭 사업", "개량신약 개발 역량"],
-      cons: ["청주 공장 근무자 서울 접근성 불편", "처우 상위 제약사 대비 낮음"],
+      cons: ["세종 공장 근무자 서울 접근성 불편", "처우 상위 제약사 대비 낮음"],
     },
     lastUpdated: "2026-05-15",
   },

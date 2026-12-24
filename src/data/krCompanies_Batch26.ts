@@ -40,7 +40,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     industry: "Media / Broadcasting",
     tier: "conglomerate",
     logo: "📺",
-    description: "중앙그룹 종합편성채널. 뉴스·드라마·예능 고품질 콘텐츠. 넷플릭스·시즌 등 OTT 협업.",
+    description: "중앙그룹 종합편성채널. 뉴스·드라마·예능 고품질 콘텐츠. 넷플릭스 등 OTT 협업.",
     salary: {
       entry: { base: 46000000, incentive: { target: 12, max: 25, avgAmount: 7000000 } },
       junior: { base: 58000000, incentive: { target: 12, max: 25, avgAmount: 9000000 } },
@@ -60,7 +60,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
       score: 7.8,
       keywords: ["종편채널", "고품질드라마", "뉴스"],
       pros: ["고품질 드라마·뉴스 제작 환경", "OTT 플랫폼 협업 기회", "언론·PD 지망생 선호"],
-      cons: ["방송 특성상 불규칙한 근무 시간", "종편 광고 수익 압박"],
+      cons: ["방송 특성상 불규칙한 근무 시간", "회생 절차 개시"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -192,7 +192,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     industry: "Entertainment / K-pop",
     tier: "unicorn",
     logo: "🎵",
-    description: "BIGBANG·BLACKPINK·WINNER 소속 엔터사. 강렬한 음악 색깔, 글로벌 팬덤 보유.",
+    description: "TREASURE·BABYMONSTER 소속 엔터사. 강렬한 음악 색깔, 글로벌 팬덤 보유.",
     salary: {
       entry: { base: 46000000, incentive: { target: 16, max: 32, avgAmount: 8500000 } },
       junior: { base: 58000000, incentive: { target: 16, max: 32, avgAmount: 12000000 } },
@@ -210,7 +210,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     ],
     culture: {
       score: 7.6,
-      keywords: ["BLACKPINK소속사", "인디어팀문화", "글로벌팬덤"],
+      keywords: ["TREASURE소속사", "창작문화", "글로벌팬덤"],
       pros: ["글로벌 아티스트 IP 경험", "자유로운 창작 문화", "강력한 팬덤 기반"],
       cons: ["아티스트 공백 기간 수익 변동성", "구설수 이슈 리스크"],
     },
@@ -233,7 +233,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
       vacation: { days: 18, usageRate: 75 },
-      remoteWork: { policy: "hybrid", description: "마포 사옥 기반" },
+      remoteWork: { policy: "hybrid", description: "강동 사옥 기반" },
     },
     benefits: [
       { category: "lifestyle", title: "음원·공연 혜택", description: "임직원 음원·콘서트 혜택", value: 350000 },
@@ -511,7 +511,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 18, usageRate: 80 },
-      remoteWork: { policy: "hybrid", description: "성수 사옥 기반, 주 2일 재택" },
+      remoteWork: { policy: "hybrid", description: "서울 사옥 기반, 주 2일 재택" },
     },
     benefits: [
       { category: "lifestyle", title: "SSG페이·신세계포인트", description: "신세계·이마트 임직원 쇼핑 할인", value: 1500000 },
@@ -531,7 +531,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     industry: "E-commerce",
     tier: "conglomerate",
     logo: "🏪",
-    description: "SK그룹 계열 오픈마켓 플랫폼. 아마존과 협업, T커머스·라이브커머스 운영.",
+    description: "SK그룹 계열 오픈마켓 플랫폼. 라이브커머스 운영.",
     salary: {
       entry: { base: 48000000, incentive: { target: 15, max: 28, avgAmount: 8500000 } },
       junior: { base: 60000000, incentive: { target: 15, max: 28, avgAmount: 11000000 } },
@@ -542,7 +542,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 45 },
       vacation: { days: 18, usageRate: 82 },
-      remoteWork: { policy: "hybrid", description: "을지로 사옥, 주 2일 재택" },
+      remoteWork: { policy: "hybrid", description: "광명 사옥, 주 2일 재택" },
     },
     benefits: [
       { category: "lifestyle", title: "SK멤버십·T포인트", description: "SK그룹 임직원 혜택 및 포인트", value: 800000 },
@@ -550,8 +550,8 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     ],
     culture: {
       score: 7.7,
-      keywords: ["SK이커머스", "아마존협업", "오픈마켓"],
-      pros: ["SK그룹 수준 복지", "아마존 협업 글로벌 역량", "이커머스 다양한 직무"],
+      keywords: ["SK이커머스", "오픈마켓"],
+      pros: ["SK그룹 수준 복지", "이커머스 다양한 직무"],
       cons: ["쿠팡·네이버 대비 성장세 둔화", "조직 변동 가능성"],
     },
     lastUpdated: "2026-05-15",
@@ -603,7 +603,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
       vacation: { days: 16, usageRate: 72 },
-      remoteWork: { policy: "hybrid", description: "잠실 본사 일부 재택, 현장 출근" },
+      remoteWork: { policy: "hybrid", description: "잠원 본사 일부 재택, 현장 출근" },
     },
     benefits: [
       { category: "lifestyle", title: "롯데그룹 할인", description: "롯데백화점·마트·시네마 임직원 할인", value: 1200000 },
@@ -613,7 +613,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
       score: 7.5,
       keywords: ["롯데캐슬", "대형복합개발", "롯데그룹"],
       pros: ["롯데그룹 계열 다양한 할인 혜택", "복합개발·호텔 건설 전문성", "안정적 대기업"],
-      cons: ["오너리스크 (롯데 신동빈 이슈)", "건설 현장 근무 강도"],
+      cons: ["오너리스크", "건설 현장 근무 강도"],
     },
     lastUpdated: "2026-05-15",
   },

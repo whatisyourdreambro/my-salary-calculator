@@ -183,7 +183,7 @@ export const krCompanies_Batch28: CompanyProfile[] = [
     culture: {
       score: 8.2,
       keywords: ["부동산플랫폼", "풀리모트", "메타버스오피스"],
-      pros: ["국내 최초 전면 풀 리모트", "부동산 프롭테크 선도", "자율·수평 문화"],
+      pros: ["전면 풀 리모트", "부동산 프롭테크 선도", "자율·수평 문화"],
       cons: ["팀 협업 원격 한계", "부동산 경기 민감"],
     },
     lastUpdated: "2026-05-15",
@@ -472,7 +472,7 @@ export const krCompanies_Batch28: CompanyProfile[] = [
     industry: "Food & Beverage",
     tier: "foreign",
     logo: "☕",
-    description: "이마트(신세계) 지분 보유 스타벅스 한국법인. 전국 1,900개 매장, 국내 커피 1위 브랜드.",
+    description: "이마트(신세계) 지분 보유 스타벅스 한국법인. 전국 2천 매장, 국내 커피 1위 브랜드.",
     salary: {
       entry: { base: 38000000, incentive: { target: 10, max: 20, avgAmount: 4500000 } },
       junior: { base: 48000000, incentive: { target: 10, max: 20, avgAmount: 6000000 } },

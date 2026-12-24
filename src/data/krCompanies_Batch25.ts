@@ -148,12 +148,11 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
-      { category: "financial", title: "공공분양 우선 청약", description: "임직원 공공주택 우선 공급 혜택", value: 5000000 },
     ],
     culture: {
       score: 7.2,
       keywords: ["공공주택", "개발공기업", "진주본사"],
-      pros: ["주택 우선 청약 혜택 (핵심 복지)", "공기업 안정성", "부동산 전문성"],
+      pros: ["공기업 안정성", "부동산 전문성"],
       cons: ["진주 본사 이전 불편", "각종 비리·감사 리스크", "업무 강도 높은 직군"],
     },
     lastUpdated: "2026-05-15",
@@ -227,7 +226,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     industry: "Finance / Public",
     tier: "public",
     logo: "🏦",
-    description: "전 국민 노후 소득 보장 준정부기관. 운용 기금 1,000조원 이상, 세계 3대 연기금.",
+    description: "전 국민 노후 소득 보장 준정부기관. 운용 기금 1,600조원 이상, 세계 3대 연기금.",
     salary: {
       entry: { base: 42000000, incentive: { target: 8, max: 15, avgAmount: 4500000 } },
       junior: { base: 52000000, incentive: { target: 8, max: 15, avgAmount: 6000000 } },
@@ -515,7 +514,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 20, usageRate: 88 },
-      remoteWork: { policy: "office", description: "분당·성남 본사 및 현장 근무" },
+      remoteWork: { policy: "office", description: "분당 본사 및 현장 근무" },
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
@@ -554,7 +553,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       score: 7.5,
       keywords: ["화폐제조공기업", "대전본사", "안정"],
       pros: ["독특한 화폐·보안 분야 전문성", "안정적 공기업", "블록체인 디지털 전환 기회"],
-      cons: ["대전 근무지 이전 불편", "제조 현장 직군 교대 근무"],
+      cons: ["대전 근무지 불편", "제조 현장 직군 교대 근무"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -594,7 +593,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     industry: "Finance / Public",
     tier: "public",
     logo: "🛡️",
-    description: "금융기관 부보·구조조정 준정부기관. 예금자 보호(5,000만원 한도), 부실금융 정리.",
+    description: "금융기관 부보·구조조정 준정부기관. 예금자 보호(1억원 한도), 부실금융 정리.",
     salary: {
       entry: { base: 52000000, incentive: { target: 12, max: 22, avgAmount: 8000000 } },
       junior: { base: 65000000, incentive: { target: 12, max: 22, avgAmount: 10500000 } },
@@ -605,15 +604,15 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 85 },
-      remoteWork: { policy: "hybrid", description: "여의도 본원 일부 재택" },
+      remoteWork: { policy: "hybrid", description: "서울 본사 일부 재택" },
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "연 150만원", value: 1500000 },
     ],
     culture: {
       score: 7.9,
-      keywords: ["예금보험준정부", "금융규제", "여의도"],
-      pros: ["금융권 규제 기관 전문성", "높은 급여 수준", "여의도 근무지"],
+      keywords: ["예금보험준정부", "금융규제", "서울"],
+      pros: ["금융권 규제 기관 전문성", "높은 급여 수준", "서울 근무지"],
       cons: ["경제 위기 시 업무 강도 급증", "규제·감독 특성상 보수적 문화"],
     },
     lastUpdated: "2026-05-15",
