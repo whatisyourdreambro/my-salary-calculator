@@ -620,7 +620,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             {a.culture.score}점, {b.name.ko} {b.culture.score}점(10점 만점)입니다. {a.name.ko}의
             핵심 키워드는 &apos;{a.culture.keywords.join(", ")}&apos;이며, {josa(b.name.ko, "은/는")} &apos;
             {b.culture.keywords.join(", ")}&apos;{josaParticle(b.culture.keywords.join(", "), "을/를")} 강조합니다. 본인 성향과 일치하는 문화 키워드를
-            살펴보되 조사 출처·기간·표본이 확인되지 않은 참고값으로 보세요. 직원 설문 결과나 입사 후 경험을 보장하는 점수는 아닙니다.
+            살펴보되 조사 출처·기간·표본이 확인되지 않은 참고값으로 보세요.
           </p>
         </section>
 
