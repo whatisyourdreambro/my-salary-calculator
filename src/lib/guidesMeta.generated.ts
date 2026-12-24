@@ -2545,7 +2545,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "toss-rsu-ipo-tax-2026",
   "title": "토스 비상장 RSU + IPO 양도세 절세 — 임직원 필수 가이드",
-  "description": "토스 IPO 가시화. 비상장 RSU 베스팅 시 근로소득 인식 + 매도 불가 기간 + IPO 후 6개월 lockup. IRP 추가 납입·증여세 활용 등 4가지 절세 전략.",
+  "description": "비상장 RSU 베스팅 시 근로소득 인식 + 매도 불가 기간 + IPO 후 6개월 lockup. IRP 추가 납입·증여세 활용 등 4가지 절세 전략.",
   "category": "주식",
   "tags": [
    "토스",
@@ -2559,7 +2559,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1314
+  "contentChars": 1299
  },
  {
   "slug": "naver-rsu-tax-strategy-2026",
@@ -2578,7 +2578,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1720
+  "contentChars": 1717
  },
  {
   "slug": "youth-leap-account-2026",
@@ -2598,7 +2598,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1479
+  "contentChars": 1455
  },
  {
   "slug": "isa-maturity-tax-saving-2026",
@@ -2617,12 +2617,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1391
+  "contentChars": 1389
  },
  {
   "slug": "one-home-prop-tax-12eok-2026",
   "title": "1세대 1주택 종부세 12억 공제 — 인별 9억 공제·공동명의 비교",
-  "description": "개인 주택분 기본공제 9억원과 1세대 1주택자 12억원을 구분합니다. 공시가격별 과세표준 검산, 공동명의 특례와 고령·장기보유 공제 확인.",
+  "description": "2026년분 공제 9억원·1주택 12억원, 2027년분부터 거주 1주택 14억원. 공시가격별 과세표준 검산과 고령·장기보유 공제.",
   "category": "부동산",
   "tags": [
    "종합부동산세",
@@ -2637,12 +2637,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1457
+  "contentChars": 1435
  },
  {
   "slug": "didimdol-newborn-special-loan-2026",
   "title": "디딤돌 신생아 특례대출 최저 1.8% — 한도 4억·맞벌이 소득 2억",
-  "description": "2023년 이후 출생 자녀 + 부부 1.3억(맞벌이 2억) 이하 + 주택 9억 이하. 최저 1.8%, 한도 4억. 4억 30년이면 시중 4.5% 대비 특례 5년간 이자 약 3,140만원 절감.",
+  "description": "2년 내 출생 자녀 + 부부 1.3억(맞벌이 2억) 이하 + 주택 9억 이하. 최저 1.8%, 한도 4억. 4억 30년이면 시중 4.5% 대비 특례 5년간 이자 약 3,140만원 절감.",
   "category": "부동산",
   "tags": [
    "디딤돌대출",
@@ -2655,7 +2655,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2074
+  "contentChars": 2068
  },
  {
   "slug": "housing-subscription-25man-deduction-2026",
@@ -2679,7 +2679,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "internet-bank-savings-5percent-2026",
   "title": "2026 카카오뱅크·토스뱅크·케이뱅크 5% 적금 비교 — 우대조건 함정",
-  "description": "카카오뱅크 26주적금 최대 7%, 토스뱅크 자유적금 5.5%, 케이뱅크 5.0%. 우대조건(카드 사용 30만·급여이체·자동이체 등) 충족 필수. 시중은행 3.2% 대비 1년 12~25만원 추가 이자.",
+  "description": "카카오뱅크 26주적금 최대 7%, 토스뱅크 자유적금 5.5%, 케이뱅크 5.0%. 우대조건(카드 사용 30만·급여이체·자동이체 등) 충족 필수. 2026년 5월 기준, 1%p당 이자 6만 5천원.",
   "category": "투자",
   "tags": [
    "적금",
@@ -2693,7 +2693,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1818
+  "contentChars": 1812
  },
  {
   "slug": "us-stock-tax-saving-5strategies-2026",
@@ -2712,12 +2712,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1533
+  "contentChars": 1525
  },
  {
   "slug": "crypto-tax-deferred-2027-2026",
-  "title": "가상자산 양도세 2027년 유예 — 2026년 코인 투자자 점검 3가지",
-  "description": "2025→2027년 1월 추가 유예. 2026년 동안 취득가 기록 정리·보유분 시가 확인·세액 시뮬 필수. 시행 시 22%·연 250만원 공제, 결손 이월 없음.",
+  "title": "가상자산 양도세 2029년 유예 — 코인 투자자 점검 3가지",
+  "description": "2027→2029년 1월로 추가 유예(국회 통과). 취득가 기록 정리·보유분 시가 확인·세액 계산. 시행 시 22%·연 250만원 공제, 결손 3년 이월.",
   "category": "투자",
   "tags": [
    "가상자산",
@@ -2731,11 +2731,11 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1808
+  "contentChars": 1763
  },
  {
   "slug": "credit-score-850-strategy-2026",
-  "title": "신용점수 6개월 850 만드는 5가지 — 대출 금리 2~4%p 절감",
+  "title": "신용점수 850점 만들기 — 6개월 동안 챙길 5가지",
   "description": "신용점수 관리 방법과 대출 심사 조건을 확인하세요. 금리·절감액은 금융기관·상품·개인 조건에 따라 달라집니다.",
   "category": "기초",
   "tags": [
@@ -2750,7 +2750,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1996
+  "contentChars": 1951
  },
  {
   "slug": "parent-support-deduction-integration-2026",
@@ -2770,7 +2770,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6028
+  "contentChars": 6025
  },
  {
   "slug": "irp-pension-payout-tax-2026",
@@ -2789,7 +2789,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1747
+  "contentChars": 1746
  },
  {
   "slug": "rental-income-2000man-tax-2026",
@@ -2812,7 +2812,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "newborn-special-loan-application-2026",
   "title": "신생아 특례대출 최저 1.8%·한도 4억 — 자격·신청·금리 우대",
-  "description": "2023년 이후 출생 자녀 + 부부 1.3억(맞벌이 2억) 이하 + 주택 9억 이하. 금리 1.8~4.5%, 한도 4억. 추가 출산 시 0.2%p 우대·특례기간 5년 연장.",
+  "description": "2년 내 출생 자녀 + 부부 1.3억(맞벌이 2억) 이하 + 주택 9억 이하. 금리 1.8~4.5%, 한도 4억. 추가 출산 시 0.2%p 우대·특례기간 5년 연장.",
   "category": "부동산",
   "tags": [
    "신생아특례대출",
@@ -2826,7 +2826,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2033
+  "contentChars": 2024
  },
  {
   "slug": "postpartum-medical-deduction-200man-2026",
@@ -2845,7 +2845,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4768
+  "contentChars": 4767
  },
  {
   "slug": "implant-dental-medical-deduction-2026",
@@ -2865,12 +2865,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5464
+  "contentChars": 5460
  },
  {
   "slug": "youth-housing-dream-1eok-2026",
-  "title": "청년주택드림 청약통장 — 만 19~34세, 5년 누적 494만원 혜택 + 3억 대출",
-  "description": "만 19~34세, 연소득 5천만원 이하. 4.5% 우대 적금 + 연 120만원 소득공제 + 청년주택드림 대출(최대 3억) 자격. 월 50만원 5년 시 총 혜택 약 494만원.",
+  "title": "청년주택드림 청약통장 — 만 19~34세, 5년 누적 440만원 혜택 + 3억 대출",
+  "description": "만 19~34세, 연소득 5천만원 이하. 4.5% 우대 적금 + 연 120만원 소득공제 + 청년주택드림 대출(최대 3억) 자격. 월 50만원 5년 시 총 혜택 약 440만원.",
   "category": "부동산",
   "tags": [
    "청년주택드림",
@@ -2884,7 +2884,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1758
+  "contentChars": 1697
  },
  {
   "slug": "one-home-capital-gains-12eok-2026",
@@ -2904,12 +2904,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1941
+  "contentChars": 1939
  },
  {
   "slug": "multi-home-heavy-tax-2026",
-  "title": "다주택자 양도세 중과 재개 — 2026년 5월 10일 분기점, 1억 손해 가능",
-  "description": "조정 2주택 +20%p, 3주택+ +30%p 중과. 한시 배제 종료로 2026-05-10부터 재개(2027~28 완화안은 국회 통과 전). 차익 5억 시 배제 기간 1.4억 vs 재개 후 2.5억 = 1.1억 차이.",
+  "title": "다주택자 양도세 중과 재개 — 2026년 5월 10일 분기점, 2027년 완화",
+  "description": "조정 2주택 +20%p, 3주택+ +30%p 중과. 한시 배제 종료로 2026-05-10부터 재개(2027~28 완화 국회 통과). 차익 5억 시 배제 기간 1.5억 vs 재개 후 2.7억 = 1.2억 차이.",
   "category": "부동산",
   "tags": [
    "다주택자",
@@ -2922,7 +2922,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2366
+  "contentChars": 2322
  },
  {
   "slug": "youth-investment-savings-tax-free-2026",
@@ -2941,7 +2941,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1789
+  "contentChars": 1785
  },
  {
   "slug": "credit-card-deduction-30-40-strategy-2026",
@@ -2961,12 +2961,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6493
+  "contentChars": 6472
  },
  {
   "slug": "rental-business-prop-tax-exclusion-2026",
   "title": "부동산 임대업 등록 종부세 합산 배제 — 다주택자 연 수백만 원 절세",
-  "description": "임대 8년·10년 장기 등록 + 임대료 5% 상한 + 전용 85㎡ 이하 + 공시가 6억 이하. 3주택자 종부세 318만원 → 본채만 0원으로 절감. 양도세·재산세 우대도 동시.",
+  "description": "임대 10년 장기(6년 단기) 등록 + 임대료 5% 상한 + 공시가 6억 이하. 3주택자 종부세 318만원 → 본채만 0원으로 절감. 조정지역 신규 취득은 제외.",
   "category": "부동산",
   "tags": [
    "임대사업자",
@@ -2980,12 +2980,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1783
+  "contentChars": 1768
  },
  {
   "slug": "parental-leave-6plus6-2026",
-  "title": "출산휴가 + 6+6 부모 육아휴직 — 부모 합산 정부 지원 3,200만원",
-  "description": "산모 출산휴가 90일 + 아빠/엄마 각 6개월 100%(월 상한 450만원) + 7~12개월 80%. 1자녀 가정 부모 합산 약 24개월 휴직 + 정부 지원 2,400~3,200만원.",
+  "title": "출산휴가 + 6+6 부모 육아휴직 — 부모 합산 최대 4,000만원",
+  "description": "산모 출산휴가 90일 + 아빠/엄마 각 6개월 100%(월 상한 450만원) + 7~12개월 80%. 첫 6개월 급여는 1인 최대 2,000만원, 부모 합산 최대 4,000만원.",
   "category": "커리어",
   "tags": [
    "출산휴가",
@@ -2999,7 +2999,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2196
+  "contentChars": 2180
  },
  {
   "slug": "coupang-fulfillment-night-pay-2026",
@@ -3019,7 +3019,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1797
+  "contentChars": 1773
  },
  {
   "slug": "newlywed-asset-tax-saving-2026",

@@ -121,8 +121,8 @@
     "crypto-tax-deferred-2027-2026": {
       "h2": [
         "<h2 class=\"mt-12 text-2xl font-bold text-primary\">📋 가상자산 과세 (시행 시점 기준)</h2>",
-        "<h2 class=\"mt-12 text-2xl font-bold text-primary\">🎯 2026년 동안 점검할 3가지</h2>",
-        "<h2 class=\"mt-12 text-2xl font-bold text-primary\">⚠️ 변수 — 추가 유예 가능성</h2>",
+        "<h2 class=\"mt-12 text-2xl font-bold text-primary\">🎯 시행 전에 점검할 3가지</h2>",
+        "<h2 class=\"mt-12 text-2xl font-bold text-primary\">⚠️ 2029년으로 2년 유예</h2>",
         "<h2 class=\"mt-12 text-2xl font-bold text-primary\">📊 양도세 절세 전략</h2>"
       ],
       "split": [
@@ -229,7 +229,7 @@
     },
     "multi-home-heavy-tax-2026": {
       "h2": [
-        "<h2 class=\"mt-12 text-2xl font-bold text-primary\">📋 중과세율 — 재개 후 부담 (현재 적용)</h2>",
+        "<h2 class=\"mt-12 text-2xl font-bold text-primary\">📋 중과세율 — 재개 후 부담 (원칙)</h2>",
         "<h2 class=\"mt-12 text-2xl font-bold text-primary\">⏰ 시점 결정 핵심</h2>",
         "<h2 class=\"mt-12 text-2xl font-bold text-primary\">💰 시뮬 — 2주택자 양도세</h2>",
         "<h2 class=\"mt-12 text-2xl font-bold text-primary\">🎯 다주택자 5가지 대응</h2>"
@@ -277,7 +277,7 @@
         "<h2 class=\"mt-12 text-2xl font-bold text-primary\">📋 6+6 부모 육아휴직 핵심</h2>",
         "<h2 class=\"mt-12 text-2xl font-bold text-primary\">💰 1자녀 가정 정부 지원 총액</h2>",
         "<h2 class=\"mt-12 text-2xl font-bold text-primary\">🎯 사용 전략</h2>",
-        "<h2 class=\"mt-12 text-2xl font-bold text-primary\">⚠️ 함정 — 회사 권유 거부 가능</h2>"
+        "<h2 class=\"mt-12 text-2xl font-bold text-primary\">⚠️ 회사가 거부할 수 있나요</h2>"
       ],
       "split": [
         2
