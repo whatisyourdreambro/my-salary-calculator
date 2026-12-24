@@ -24,6 +24,14 @@ export function shiftWorkCalendarMonth(month: string, direction: -1 | 1): string
   return isWorkCalendarMonth(shifted) ? shifted : month;
 }
 
+/** 달력 키보드 이동: 옮겨 갈 날의 순번(0부터). Home·End 는 그 주에서 이 달에 있는 첫날·끝날까지만 간다. */
+export function workCalendarKeyTarget(key: string, dayIndex: number, weekday: number, dayCount: number): number | null {
+  if (key === "Home") return Math.max(0, dayIndex - weekday);
+  if (key === "End") return Math.min(dayCount - 1, dayIndex + 6 - weekday);
+  const steps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+  return Object.hasOwn(steps, key) ? dayIndex + steps[key] : null;
+}
+
 export function buildWorkCalendarMonth(month: string, sessions: WorkSession[], now: number) {
   if (!isWorkCalendarMonth(month)) throw new Error("조회 월을 확인해 주세요.");
   const [year, monthNumber] = month.split("-").map(Number);
