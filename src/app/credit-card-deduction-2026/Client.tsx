@@ -9,6 +9,7 @@
 import { useId, useMemo, useState } from "react";
 import {
   TAX_BRACKETS_2026,
+  calcIncomeTax2026,
   earnedIncomeDeduction2026,
 } from "@/lib/taxConstants2026";
 import { calcCardDeduction2026 } from "@/lib/cardDeduction2026";
@@ -32,6 +33,15 @@ function marginalRate(taxable: number): number {
     if (taxable <= b.limit) return b.rate;
   }
   return 0.45;
+}
+
+/**
+ * 예상 절세액 — 간이 과세표준(총급여 − 근로소득공제 − 본인 인적공제 150만)의 공제 전후 산출세액 차이 × 1.1(지방소득세).
+ * 공제액 전체에 공제 전 한계세율을 곱하면 과세표준이 아래 구간으로 내려갈 때 절세액이 커졌고(총급여 6,600만·공제 300만:
+ * 79만원 → 64만원), 과세표준이 없을 때도 절세액이 나왔다 (2026-12-25 정정).
+ */
+export function estimateCardTaxSaving(taxable: number, deduction: number): number {
+  return (calcIncomeTax2026(taxable) - calcIncomeTax2026(Math.max(0, taxable - deduction))) * 1.1;
 }
 
 interface MoneyFieldProps {
@@ -95,15 +105,13 @@ export default function CreditCardDeductionClient() {
     const progressPct =
       r.minUsage > 0 ? Math.min(100, (r.totalUse / r.minUsage) * 100) : 0;
 
-    // 예상 절세액 — 간이 과세표준(총급여 − 근로소득공제 − 본인 인적공제 150만) 기준
-    // 한계세율 × 1.1 (지방소득세 10% 포함). 실제 과세표준은 개인별 공제에 따라 달라짐.
+    // 간이 과세표준 — 실제 과세표준은 개인별 공제에 따라 달라짐
     const estTaxable = Math.max(
       0,
       salary - earnedIncomeDeduction2026(salary) - 1_500_000
     );
     const rate = marginalRate(estTaxable);
-    // 공제는 과세표준을 0 아래로 내리지 못한다 — 과세표준이 없는 총급여에서 절세액이 나오던 것 정정 (2026-12-25)
-    const saving = Math.min(r.finalDeduction, estTaxable) * rate * 1.1;
+    const saving = estimateCardTaxSaving(estTaxable, r.finalDeduction);
 
     return {
       isLow: r.isLowSalary,
@@ -400,13 +408,14 @@ export default function CreditCardDeductionClient() {
               </p>
 
               <p className="pt-2">
-                ④ 예상 절세액 = 공제액 × 한계세율(
-                {(result.rate * 100).toFixed(0)}%) × 1.1(지방소득세 포함) ≈{" "}
-                {fmt(result.saving)}원. 한계세율은 총급여에서 근로소득공제와 본인
-                인적공제(150만원)만 뺀 간이 과세표준 기준 추정치로, 실제 개인별
-                공제 항목에 따라 달라질 수 있습니다. 공제액이 간이 과세표준보다
-                크면 과세표준까지만 계산하며, 근로소득세액공제로 이미 줄어든
-                세금은 반영하지 않아 총급여가 낮을수록 실제 절세액은 더 적습니다.
+                ④ 예상 절세액 = 카드공제 전후 산출세액의 차이 × 1.1(지방소득세
+                포함) ≈ {fmt(result.saving)}원. 산출세액은 총급여에서 근로소득공제와
+                본인 인적공제(150만원)만 뺀 간이 과세표준에 소득세율을 적용한
+                추정치이며, 공제 전 한계세율은 {(result.rate * 100).toFixed(0)}%입니다.
+                공제로 과세표준이 아래 구간까지 내려가면 그 부분은 낮은 세율로
+                계산합니다. 실제 개인별 공제 항목에 따라 달라질 수 있고,
+                근로소득세액공제로 이미 줄어든 세금은 반영하지 않아 총급여가
+                낮을수록 실제 절세액은 더 적습니다.
               </p>
             </div>
           </details>
@@ -414,7 +423,7 @@ export default function CreditCardDeductionClient() {
 
         <p className="mt-4 text-xs text-faint-blue leading-relaxed">
           ※ 조세특례제한법 제126조의2에 따른 2026년 귀속(2027년 초 연말정산)
-          현행법 기준 간이 계산입니다. 세금·공과금, 통신요금, 신차 구입비, 해외
+          기준 간이 계산입니다. 세금·공과금, 통신요금, 신차 구입비, 해외
           사용분 등 공제 제외 항목은 빼고 입력해야 정확합니다. 실제 공제액은
           국세청 홈택스에서 확인하세요.
         </p>

@@ -44,6 +44,16 @@ describe("/credit-card-deduction-2026 — 2026년 사용분 기준 + 공포된 2
     expect(t).not.toMatch(/국회 통과|적용 예정|바뀔 수 있는|세제개편안|연말정산 미리보기에서|올해 사용액/);
   });
 
+  it("예상 절세액은 공제 전후 세액 차이다 — 과세표준 0원, 구간 안, 구간을 넘는 경우", async () => {
+    const { estimateCardTaxSaving } = await import("@/app/credit-card-deduction-2026/Client");
+    expect(estimateCardTaxSaving(0, 1_000_000)).toBe(0);
+    expect(estimateCardTaxSaving(1_000_000, 3_000_000)).toBeCloseTo(66_000, 6); // 100만 × 6% × 1.1
+    expect(estimateCardTaxSaving(27_250_000, 1_740_000)).toBeCloseTo(287_100, 6); // 174만 × 15% × 1.1
+    // 과세표준 5,145만 → 4,845만: 145만 × 24% + 155만 × 15% (전체에 24%를 곱한 79만 2,000원이 아니다)
+    expect(estimateCardTaxSaving(51_450_000, 3_000_000)).toBeCloseTo((348_000 + 232_500) * 1.1, 6);
+    expect(estimateCardTaxSaving(51_450_000, 0)).toBe(0);
+  });
+
   it("입력칸은 화면 라벨과 연결되고 자녀 수 버튼은 선택 상태를 알린다", async () => {
     const out = html((await import("@/app/credit-card-deduction-2026/Client")) as PageModule);
     const labels = [...out.matchAll(/<label for="([^"]+)"/g)].map((m) => m[1]);
