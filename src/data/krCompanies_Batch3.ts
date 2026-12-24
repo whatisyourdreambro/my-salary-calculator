@@ -18,7 +18,7 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "⛽",
  description:
- "SK그룹 정유·화학·배터리 사업의 지주회사. 통칭 '기름집'으로 전통적인 고연봉 + 높은 성과급 구조. 정유 업황에 따라 PS(성과급)가 크게 변동. 신입 영끌 약 8,300만원 수준 (성과급 포함).",
+ "SK그룹 정유·화학·배터리·LNG 사업의 중간 지주회사. 기본급과 성과급이 모두 높은 편이고 성과급은 정유 업황에 따라 크게 변동. 신입은 성과급 포함 약 8,300만원(추정).",
  salary: {
  entry: { base: 58000000, incentive: { target: 30, max: 50, avgAmount: 25000000 } },
  junior: { base: 72000000, incentive: { target: 30, max: 50, avgAmount: 35000000 } },
@@ -28,7 +28,7 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "유연 근무" } },
  benefits: [{ category: "financial", title: "학자금", description: "자녀 학자금 전액", value: 10000000 }, { category: "lifestyle", title: "SK 패밀리 카드", description: "주유 할인 등", value: 2000000 }],
- culture: { score: 8.8, keywords: ["성과급", "기름집", "워라밸"], pros: ["전통의 고연봉 (기름집)", "높은 성과급 기대", "SK 특유의 유연함"], cons: ["정유 업황에 따른 성과급 변동", "배터리 사업 분사 이슈"] },
+ culture: { score: 8.8, keywords: ["성과급", "기름집", "워라밸"], pros: ["전통의 고연봉 (기름집)", "높은 성과급 기대", "SK 특유의 유연함"], cons: ["정유 업황에 따른 성과급 변동", "배터리 사업 재편 부담"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -55,7 +55,7 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 40 }, vacation: { days: 25, usageRate: 95 }, remoteWork: { policy: "hybrid", description: "PC OFF 철저" } },
  benefits: [{ category: "lifestyle", title: "여름 휴가비", description: "휴가비 별도 지급", value: 2000000 }, { category: "health", title: "의료비", description: "본인/가족 실비", value: 3000000 }],
- culture: { score: 9.3, keywords: ["신의직장", "워라밸", "고연봉"], pros: ["대한민국 3대 신의 직장", "높은 기본급 + 성과급", "칼퇴 문화"], cons: ["수직적인 문화 존재", "울산 근무 가능성"] },
+ culture: { score: 9.3, keywords: ["장기근속", "워라밸", "고연봉"], pros: ["억대 공시 평균 연봉", "높은 기본급 + 성과급", "칼퇴 문화"], cons: ["수직적인 문화 존재", "울산 근무 가능성"] },
  lastUpdated: "2026-09-24",
  },
  {
@@ -114,12 +114,13 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 75 }, remoteWork: { policy: "office", description: "현장 근무" } },
  benefits: [{ category: "lifestyle", title: "롯데 할인", description: "계열사 할인", value: 2000000 }, { category: "family", title: "육아휴직", description: "남성 육아휴직 의무화", value: 5000000 }],
- culture: { score: 7.8, keywords: ["보수적", "일본", "안정"], pros: ["남성 육아휴직 선도", "다양한 계열사 할인", "안정성"], cons: ["매우 보수적인 문화", "짠 연봉", "수직적 위계"] },
+ culture: { score: 7.8, keywords: ["보수적", "유통", "안정"], pros: ["남성 육아휴직 선도", "다양한 계열사 할인", "안정성"], cons: ["매우 보수적인 문화", "짠 연봉", "수직적 위계"] },
  lastUpdated: "2025-11-23",
  },
 
  // --- CONSTRUCTION / HEAVY ---
  {
+ // 2026-12-25 확인 — 2026년 시공능력평가 2위: https://mobile.newsis.com/view/NISX20260730_0003729283
  id: "hyundai-enc",
  name: { ko: "현대건설", en: "Hyundai E&C" },
  industry: "Construction",
@@ -135,7 +136,7 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 50 }, vacation: { days: 15, usageRate: 60 }, remoteWork: { policy: "office", description: "현장 근무 필수" } },
  benefits: [{ category: "financial", title: "해외수당", description: "해외 근무 시 1.5배", value: 20000000 }, { category: "health", title: "건강검진", description: "가족 포함", value: 1000000 }],
- culture: { score: 7.5, keywords: ["군대", "현장", "술"], pros: ["업계 1위 자부심", "해외 근무 기회 (목돈 마련)", "높은 연봉"], cons: ["강한 군대 문화", "잦은 회식", "거친 현장 분위기"] },
+ culture: { score: 7.5, keywords: ["현장", "해외"], pros: ["시공능력평가 2위", "해외 근무 기회 (목돈 마련)", "높은 연봉"], cons: ["강한 군대 문화", "잦은 회식", "거친 현장 분위기"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -192,7 +193,7 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  executive: { base: 210000000, incentive: { target: 30, max: 60, avgAmount: 80000000 } },
  },
  workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "재택 활성화" } },
- benefits: [{ category: "growth", title: "ProTest", description: "자격증 취득 시 수당", value: 3000000 }, { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 }],
+ benefits: [{ category: "growth", title: "자격수당", description: "자격증 취득 시 수당", value: 3000000 }, { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 }],
  culture: { score: 8.4, keywords: ["개발자", "삼성", "SI"], pros: ["삼성의 안정성 + IT 문화", "재택 근무 활성화", "교육 기회 많음"], cons: ["SI 프로젝트 파견 스트레스", "전자 대비 낮은 성과급"] },
  lastUpdated: "2025-11-23",
  },
@@ -232,9 +233,9 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "유연 근무, 주 2일 재택 가능" } },
  benefits: [
- { category: "lifestyle", title: "통신비", description: "SKT·SK텔레콤 임직원 통신 지원", value: 1000000 },
+ { category: "lifestyle", title: "통신비", description: "SK텔레콤 통신비 지원", value: 1000000 },
  { category: "financial", title: "복지포인트", description: "연 200만원 + 명절 상여", value: 2000000 },
- { category: "financial", title: "성과급 PS·PI", description: "전사 성과 PS + 본부별 PI, 호황기 800%대", value: 12000000 },
+ { category: "financial", title: "성과급 PS·PI", description: "전사 성과 PS + 본부별 PI", value: 12000000 },
  { category: "growth", title: "AI·클라우드 자격증 지원", description: "AWS·Azure·MS 자격증 시험비·교육비", value: 1500000 },
  { category: "health", title: "사내 검진·심리 상담", description: "본인·배우자 종합검진 + 사내 EAP" },
  ],
@@ -246,7 +247,6 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  "판교·분당 근무 중심 (출퇴근 편리)",
  "상대적으로 좋은 워라밸 (주 42시간 평균)",
  "AI·클라우드 전환 흐름에서 신사업 기회",
- "사명 변경(SK C&C → SK AX) 후 채용 확대",
  ],
  cons: [
  "지주사(SK)와의 사업 의존도 높음",

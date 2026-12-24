@@ -28,6 +28,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
     lastUpdated: "2026-05-18",
   },
   {
+    // 2026-12-25 확인 — 하나금융 계열사 인천 청라 이전: https://news.tf.co.kr/read/economy/2371393.htm
     id: "hana-securities",
     name: { ko: "하나증권", en: "Hana Securities" },
     industry: "Securities",
@@ -41,7 +42,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       lead: { base: 122000000, incentive: { target: 35, max: 115, avgAmount: 48000000 } },
       executive: { base: 215000000, incentive: { target: 48, max: 145, avgAmount: 105000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 74 }, remoteWork: { policy: "office", description: "여의도 본사·전국 지점 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 74 }, remoteWork: { policy: "office", description: "본사·전국 지점 근무" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "하나금융그룹 성과 보상 체계", value: 16000000 },
       { category: "family", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 12000000 },
@@ -296,12 +297,13 @@ export const krCompanies_Batch31: CompanyProfile[] = [
     lastUpdated: "2026-05-18",
   },
   {
+    // 2026-12-25 확인 — 2026-11-01 사명 변경: https://ceoscoredaily.com/page/view/2026100110242291788
     id: "sbi-savings-bank",
     name: { ko: "SBI저축은행", en: "SBI Savings Bank" },
     industry: "Banking",
     tier: "conglomerate",
     logo: "🏦",
-    description: "국내 최대 규모의 저축은행. 중금리 대출·예금 등 서민금융 서비스를 운영.",
+    description: "국내 최대급 저축은행. 2026년 11월 '교보SBI저축은행'으로 사명 변경.",
     salary: {
       entry: { base: 42000000, incentive: { target: 15, max: 45, avgAmount: 7500000 } },
       junior: { base: 52000000, incentive: { target: 15, max: 45, avgAmount: 10000000 } },
@@ -314,7 +316,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       { category: "financial", title: "성과급", description: "여수신 실적 기반 성과급", value: 8000000 },
       { category: "family", title: "복지 지원", description: "경조·의료비 등 복지" },
     ],
-    culture: { score: 6.9, keywords: ["저축은행", "서민금융", "안정"], pros: ["국내 최대 저축은행의 사업 안정성", "시중은행 대비 낮은 입사 문턱"], cons: ["저축은행업 건전성 규제 부담", "시중은행 대비 보상 격차"] },
+    culture: { score: 6.9, keywords: ["저축은행", "서민금융", "안정"], pros: ["대형 저축은행의 사업 안정성", "시중은행 대비 낮은 입사 문턱"], cons: ["저축은행업 건전성 규제 부담", "시중은행 대비 보상 격차"] },
     lastUpdated: "2026-05-18",
   },
 

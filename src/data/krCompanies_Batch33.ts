@@ -2,7 +2,7 @@ import { CompanyProfile } from "@/types/company";
 
 // Batch33: GSC 노출 키워드 기반 누락 회사 보충 (2026-05).
 // 정유·담배인삼·H&B 유통·반도체 소재·조선 지주 등 검색 트래픽
-// 잠재력이 있으나 Batch29~32에 누락된 회사 5개 추가.
+// 잠재력이 있으나 Batch29~32에 누락된 회사 보충 (중복 정본화 뒤 3개).
 export const krCompanies_Batch33: CompanyProfile[] = [
   {
     id: "sk-energy",
@@ -73,13 +73,14 @@ export const krCompanies_Batch33: CompanyProfile[] = [
   },
   // 2026-08-30 중복 정본화: olive-young → krCompanies_Batch19의 cj-oliveyoung으로 병합·제거 (308 redirect)
   {
+    // 2026-12-25 확인 — 두산과 2026-07-31 매각 계약, 거래 종결 전이라 소속 그룹은 적지 않는다: https://mobile.newsis.com/view/NISX20260731_0003732225
     id: "sk-siltron",
     name: { ko: "SK실트론", en: "SK Siltron" },
     industry: "Semiconductor Materials",
     tier: "conglomerate",
     logo: "💿",
     description:
-      "국내 유일 반도체 웨이퍼 제조사. SK 계열, 세계 5위 실리콘 웨이퍼 공급사. 300mm 웨이퍼 + SiC(차세대) 동시 운영.",
+      "국내 유일 반도체 웨이퍼 제조사. 세계 5위 실리콘 웨이퍼 공급사. 300mm 웨이퍼 중심.",
     salary: {
       entry: { base: 54000000, incentive: { target: 20, max: 40, avgAmount: 13000000 } },
       junior: { base: 68000000, incentive: { target: 20, max: 40, avgAmount: 16000000 } },
@@ -99,8 +100,8 @@ export const krCompanies_Batch33: CompanyProfile[] = [
     ],
     culture: {
       score: 7.5,
-      keywords: ["반도체웨이퍼", "SK계열", "차세대SiC"],
-      pros: ["국내 유일 웨이퍼 제조 기술력", "SK 그룹 안정성", "반도체 호황기 성과급"],
+      keywords: ["반도체웨이퍼", "300mm", "구미"],
+      pros: ["국내 유일 웨이퍼 제조 기술력", "반도체 호황기 성과급"],
       cons: ["지방 공장 근무", "반도체 시황 변동성", "교대 근무 비중"],
     },
     lastUpdated: "2026-05-22",

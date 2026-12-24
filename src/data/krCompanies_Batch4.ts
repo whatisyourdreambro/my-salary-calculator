@@ -8,7 +8,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  industry: "Finance",
  tier: "conglomerate",
  logo: "🏦",
- description: "우리나라 1등 금융그룹.",
+ description: "우리은행의 지주회사.",
  salary: {
  entry: { base: 55000000, incentive: { target: 20, max: 40, avgAmount: 15000000 } },
  junior: { base: 70000000, incentive: { target: 20, max: 40, avgAmount: 20000000 } },
@@ -18,7 +18,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "보수적" } },
  benefits: [{ category: "financial", title: "복지포인트", description: "연 200만원", value: 2000000 }, { category: "health", title: "건강검진", description: "가족 포함", value: 1000000 }],
- culture: { score: 8.0, keywords: ["전통", "영업", "안정"], pros: ["높은 연봉", "금융권 안정성", "서울 근무"], cons: ["보수적인 꼰대 문화", "관치 금융 이슈"] },
+ culture: { score: 8.0, keywords: ["전통", "영업", "안정"], pros: ["높은 연봉", "금융권 안정성", "서울 근무"], cons: ["보수적인 조직 문화", "관치 금융 이슈"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -36,7 +36,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  executive: { base: 230000000, incentive: { target: 45, max: 90, avgAmount: 120000000 } },
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "영업 중심" } },
- benefits: [{ category: "lifestyle", title: "하나멤버스", description: "포인트 혜택", value: 1000000 }, { category: "financial", title: "학자금", description: "전액 지원", value: 10000000 }],
+ benefits: [{ category: "lifestyle", title: "하나머니", description: "포인트 혜택", value: 1000000 }, { category: "financial", title: "학자금", description: "전액 지원", value: 10000000 }],
  culture: { score: 8.2, keywords: ["글로벌", "영업", "성과"], pros: ["금융권 탑티어 연봉", "글로벌 진출 활발", "성과주의"], cons: ["실적 압박", "수직적 문화"] },
  lastUpdated: "2025-11-23",
  },
@@ -91,12 +91,13 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "보수적" } },
  benefits: [{ category: "financial", title: "PS/PI", description: "삼성전자급 성과급", value: 25000000 }, { category: "lifestyle", title: "SFC 카드", description: "삼성 임직원 카드", value: 1000000 }],
- culture: { score: 9.0, keywords: ["삼성", "1등", "성과급"], pros: ["금융권 최고 연봉 + 삼성 성과급", "업계 1위 자부심", "안정성"], cons: ["보수적인 조직 문화", "인사 적체"] },
+ culture: { score: 9.0, keywords: ["삼성", "1등", "성과급"], pros: ["금융권 상위 연봉 + 삼성 성과급", "업계 1위 자부심", "안정성"], cons: ["보수적인 조직 문화", "인사 적체"] },
  lastUpdated: "2025-11-23",
  },
 
  // --- HEAVY INDUSTRY ---
  {
+ // 2026-12-25 확인 — HD현대미포 합병·2025년분 성과급 638%: https://www.fnnews.com/news/202512301745275677 · 수주 잔량 약 3년치: https://newstomato.com/ReadNews.aspx?no=1310444
  id: "hd-hyundai-heavy",
  disclosed: {
  avgSalaryManwon: 11422,
@@ -112,7 +113,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🚢",
  description:
- "바다에서 미래를 개척한다. 세계 1위 조선소(연간 LNG·VLCC·컨테이너선 수주). HD현대(지주) 산하 핵심 자회사로 HD한국조선해양에서 분할. 울산 동구 메가 야드 + 군산·전남 분공장. 조선 수주 호황으로 성과급 폭발.",
+ "바다에서 미래를 개척한다. 세계 1위 조선소(LNG선·VLCC·컨테이너선). HD한국조선해양에서 분할된 HD현대 핵심 자회사로, 2025년 12월 HD현대미포를 합병. 울산 동구 야드 중심. 조선 호황으로 성과급 상승.",
  salary: {
  entry: { base: 52000000, incentive: { target: 10, max: 20, avgAmount: 8000000 } },
  junior: { base: 64000000, incentive: { target: 10, max: 20, avgAmount: 12000000 } },
@@ -124,7 +125,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  benefits: [
  { category: "financial", title: "자녀 학자금", description: "유치원~대학원 전액 지원 (조선 빅3 최상위)", value: 15000000 },
  { category: "lifestyle", title: "사택 지원", description: "울산 사택 + 기숙사 + 통근버스", value: 5000000 },
- { category: "financial", title: "조선 호황 성과급", description: "수주 잔량 연동 PS, 호황기 기본급 600~900%", value: 18000000 },
+ { category: "financial", title: "조선 호황 성과급", description: "2025년분 기본급의 638% (보도 기준)", value: 18000000 },
  { category: "health", title: "사내 병원·노조 진료비", description: "노조 협상 의료비 지원", value: 1500000 },
  { category: "growth", title: "기술 자격증 수당", description: "용접·기관·전기 자격증 인센티브" },
  ],
@@ -132,8 +133,8 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  score: 8.0,
  keywords: ["울산", "HD현대", "남초", "조선1위", "수주호황", "강성노조"],
  pros: [
- "조선업 부활로 인한 성과급 기대 (수주 잔량 7년치 확보)",
- "울산의 왕국 (주거 안정·물가 낮음)",
+ "조선업 부활로 인한 성과급 기대 (수주 잔량 약 3년치)",
+ "울산 정주 여건 (사택·통근버스)",
  "강력한 노조 → 임단협 임금 인상 안정적",
  "기술 엔지니어 전문성 + 자격증 인센티브",
  ],
@@ -183,7 +184,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 50 }, vacation: { days: 20, usageRate: 70 }, remoteWork: { policy: "office", description: "용산 사옥" } },
  benefits: [{ category: "lifestyle", title: "용산 사옥", description: "최고급 사옥 시설", value: 3000000 }, { category: "lifestyle", title: "구내식당", description: "2천원 고퀄리티", value: 2000000 }],
- culture: { score: 8.2, keywords: ["엔터", "열정", "용산"], pros: ["글로벌 1위 엔터사 자부심", "최고급 사옥과 구내식당", "젊은 분위기"], cons: ["매우 높은 업무 강도 (엔터 특성)", "잦은 야근", "박한 연봉"] },
+ culture: { score: 8.2, keywords: ["엔터", "열정", "용산"], pros: ["국내 1위 엔터사 자부심", "최고급 사옥과 구내식당", "젊은 분위기"], cons: ["매우 높은 업무 강도 (엔터 특성)", "잦은 야근", "박한 연봉"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -248,12 +249,13 @@ export const krCompanies_Batch4: CompanyProfile[] = [
 
  // --- OTHERS ---
  {
+ // 2026-12-25 확인 — 2026년 12월 통합 대한항공 출범: https://biz.sbs.co.kr/amp/article/20000353321
  id: "korean-air",
  name: { ko: "대한항공", en: "Korean Air" },
  industry: "Transport",
  tier: "conglomerate",
  logo: "✈️",
- description: "Excellence in Flight.",
+ description: "2026년 아시아나 통합.",
  salary: {
  entry: { base: 50000000, incentive: { target: 10, max: 50, avgAmount: 15000000 } }, // 성과급 부활
  junior: { base: 62000000, incentive: { target: 10, max: 50, avgAmount: 20000000 } },
@@ -267,13 +269,14 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  lastUpdated: "2025-11-23",
  },
  {
+ // 2026-12-25 확인 — 부산 본사: https://ceoscoredaily.com/page/view/2026101407581106555 (일부는 서울 근무) · 2021년 650% 합의: https://www.khan.co.kr/article/202109022141005
  id: "hmm",
  name: { ko: "HMM", en: "HMM" },
  industry: "Transport",
  tier: "conglomerate",
  logo: "🚢",
  description:
- "대한민국 해운 재건의 주역. 구 현대상선으로 시작해 산업은행 관리 시절을 거쳐 글로벌 컨테이너 선사 8위로 복귀. 코로나19 해운 호황기에는 기본급 1,800% 성과급으로 화제. 여의도 본사 + 부산·세계 70여 항만 네트워크.",
+ "대한민국 해운 재건의 주역. 구 현대상선으로 시작해 산업은행 관리 시절을 거쳐 글로벌 컨테이너 선사 8위로 복귀. 해운 호황기인 2021년에는 기본급 650% 격려금에 합의. 부산 본사 + 세계 70여 항만 네트워크.",
  salary: {
  entry: { base: 60000000, incentive: { target: 10, max: 50, avgAmount: 10000000 } },
  junior: { base: 75000000, incentive: { target: 10, max: 50, avgAmount: 15000000 } },
@@ -281,22 +284,21 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  lead: { base: 120000000, incentive: { target: 10, max: 50, avgAmount: 35000000 } },
  executive: { base: 220000000, incentive: { target: 30, max: 100, avgAmount: 80000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "여의도 근무, 주 1~2일 재택" } },
+ workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "본사 부산, 주 1~2일 재택" } },
  benefits: [
  { category: "financial", title: "복지포인트", description: "연 200만원 + 명절 상여", value: 2000000 },
  { category: "lifestyle", title: "건강검진", description: "본인·배우자 종합검진", value: 500000 },
- { category: "financial", title: "성과급 PS", description: "해운 호황기 기본급 1,800% 사례 (2022)", value: 25000000 },
+ { category: "financial", title: "성과급 PS", description: "2021년 기본급 650% 합의 (보도 기준)", value: 25000000 },
  { category: "growth", title: "해외 지사 파견", description: "북미·유럽·중동 70개 항만 지사 파견 기회" },
  { category: "family", title: "자녀 학자금", description: "초~대학교 학자금 지원", value: 8000000 },
  ],
  culture: {
  score: 8.1,
- keywords: ["해운", "성과급", "여의도", "컨테이너선", "글로벌선사", "매각이슈"],
+ keywords: ["해운", "성과급", "부산", "컨테이너선", "글로벌선사", "매각이슈"],
  pros: [
- "해운 호황 시 성과급 대박 (역대 최대 기본급 1,800%)",
- "여의도 근무 + 글로벌 항만 네트워크",
+ "해운 호황기의 큰 격려금 (2021년 기본급 650%)",
+ "부산 본사 + 글로벌 항만 네트워크",
  "높은 기본급 (신입 6,000만원~)",
- "산업은행→민영화 절차로 주주 변화 모니터링 가능",
  ],
  cons: [
  "산업 사이클에 매우 민감 (운임 폭락 시 성과급 0)",

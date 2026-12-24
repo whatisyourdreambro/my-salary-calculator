@@ -51,9 +51,9 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 88 }, remoteWork: { policy: "hybrid", description: "주 1~2회 재택 가능" } },
     benefits: [
       { category: "lifestyle", title: "차량 구입 할인", description: "임직원 신차 할인 구매", value: 5000000 },
-      { category: "financial", title: "성과급", description: "역대 최대 실적 기반 특별 성과급", value: 30000000 },
+      { category: "financial", title: "성과급", description: "노사 합의로 정하는 성과급", value: 30000000 },
     ],
-    culture: { score: 8.6, keywords: ["고연봉", "성과급", "안정"], pros: ["역대급 실적에 따른 압도적 성과급", "현대차그룹의 강력한 고용 안정성", "디자인 중심의 브랜드 성장세"], cons: ["거대 조직 특유의 보수성", "노사 관계 이슈"] },
+    culture: { score: 8.6, keywords: ["고연봉", "성과급", "안정"], pros: ["노사 합의에 따른 높은 성과급", "현대차그룹의 강력한 고용 안정성", "디자인 중심의 브랜드 성장세"], cons: ["거대 조직 특유의 보수성", "노사 관계 이슈"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -130,6 +130,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     lastUpdated: "2026-09-24",
   },
   {
+    // 2026-12-25 확인 — 한국타이어 편입: https://magazine.hankyung.com/business/article/202501067445b · 본사는 대전: https://www.mt.co.kr/en/industry/2026/11/27/2026112714060260248
     id: "hanon-system",
     name: { ko: "한온시스템", en: "Hanon Systems" },
     industry: "Auto Parts",
@@ -148,7 +149,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       { category: "financial", title: "자녀 학자금", description: "대학 학자금 지원", value: 8000000 },
       { category: "health", title: "종합 건강검진", description: "본인·배우자 검진 지원", value: 1000000 },
     ],
-    culture: { score: 7.4, keywords: ["공조", "열관리", "글로벌"], pros: ["전기차 열관리 시장 성장 수혜", "글로벌 공조 부품 2위권 경쟁력", "다양한 해외 법인 경험"], cons: ["대주주 변경 등 지배구조 불확실성", "수익성 개선 압박"] },
+    culture: { score: 7.4, keywords: ["공조", "열관리", "글로벌"], pros: ["전기차 열관리 시장 성장 수혜", "글로벌 공조 부품 2위권 경쟁력", "다양한 해외 법인 경험"], cons: ["한국타이어 편입 뒤 조직 재편", "수익성 개선 압박"] },
     lastUpdated: "2026-05-15",
   },
 
@@ -207,6 +208,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     lastUpdated: "2026-05-15",
   },
   {
+    // 2026-12-25 확인 — 2025년 연간 흑자, 2026년 2분기 적자·3분기 흑자: https://ceoscoredaily.com/page/view/2026102217085841759
     id: "lg-display",
     name: { ko: "LG디스플레이", en: "LG Display" },
     industry: "Display",
@@ -225,7 +227,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       { category: "family", title: "자녀 학자금", description: "대학까지 학자금 지원", value: 10000000 },
       { category: "health", title: "사내 의료 지원", description: "종합 건강검진 및 의료비 지원", value: 1500000 },
     ],
-    culture: { score: 7.3, keywords: ["OLED", "디스플레이", "전환기"], pros: ["대형·중소형 OLED 기술 리더십", "LG그룹의 안정적 인프라", "글로벌 고객사 기반"], cons: ["LCD 사업 구조조정과 실적 부진", "업황 변동에 따른 고용 불안 우려"] },
+    culture: { score: 7.3, keywords: ["OLED", "디스플레이", "전환기"], pros: ["대형·중소형 OLED 기술 리더십", "LG그룹의 안정적 인프라", "글로벌 고객사 기반"], cons: ["분기마다 변동이 큰 실적", "업황 변동에 따른 고용 불안 우려"] },
     lastUpdated: "2026-05-15",
   },
   {
