@@ -113,7 +113,8 @@ describe("지역·업계 자료의 회사 이름", () => {
     expect(Math.round((4800 / mean - 1) * 10)).toBe(3);
     expect(getRegionById("seoul")!.salary.overall).toBe(4800);
     const { entry } = companyRepository.getById("sk-hynix")!.salary;
-    expect(label(entry.base + entry.incentive.avgAmount!)).toBe("8,100만원");
-    expect(label(entry.base)).toBe("5,300만원");
+    expect(label(entry.base + entry.incentive.avgAmount!)).toBe("1억원");
+    expect(label(entry.base)).toBe("5,400만원");
+    expect(JSON.stringify(getRegionById("chungbuk"))).toContain("약 1억원(기본급 약 5,400만원)");
   });
 });

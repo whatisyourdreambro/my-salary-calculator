@@ -46,6 +46,13 @@ export function buildCompanyNextStepsGroups(jobs: CompanyJobsMap): string[] {
     if (a && b && disclosureOf(a) && disclosureOf(b)) inTable.add(a.id).add(b.id);
   }
 
+  // 고정된 비교 목록에 나오는 순서 — 업종마다 앞 세 곳은 서로 모두, 그 뒤로는 이웃끼리 비교 쪽이 있다(comparePairSlugs.ts)
+  const pairOrder = new Map<string, number>();
+  for (const { aId, bId } of getComparePairs()) {
+    for (const id of [aId, bId]) if (!pairOrder.has(id)) pairOrder.set(id, pairOrder.size);
+  }
+  const orderOf = (c: CompanyProfile) => pairOrder.get(c.id) ?? pairOrder.size;
+
   const byIndustry = new Map<string, CompanyProfile[]>();
   for (const company of companyRepository.getAll()) {
     if (!company.industryId || !indexOf.has(company.id)) continue;
@@ -57,7 +64,7 @@ export function buildCompanyNextStepsGroups(jobs: CompanyJobsMap): string[] {
   return [...byIndustry].map(([industryId, companies]) => {
     const ranking = getIndustryRanking(industryId);
     const cells: string[] = [];
-    const sorted = [...companies].sort((x, y) => entryTotalOf(y) - entryTotalOf(x));
+    const sorted = [...companies].sort((x, y) => orderOf(x) - orderOf(y) || entryTotalOf(y) - entryTotalOf(x));
     sorted.forEach((company, position) => {
       const previous = sorted[position - 1];
       if (previous && !pairSlugs.has(`${previous.id}-vs-${company.id}`)) cells.push("");

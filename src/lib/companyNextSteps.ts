@@ -10,7 +10,7 @@
 //  - 업종마다 문자열 하나: '{공시 업종 순위 id}|{그 업종 이름}|{회사}|{회사}|…' (순위 쪽이 없는 업종은 앞 두 칸이 빈칸)
 //  - 회사 = 번호 2자리 + ('-' 또는 공시 6자리) + 이름. 공시 6자리 = 평균연봉 만원 3 + 근속 0.1년 2('__' = 없음) + 출처 1.
 //    숫자는 모두 36진수.
-//  - 회사는 신입 연봉이 높은 순서이고, 이웃한 두 회사는 비교 페이지가 실제로 있다. 빈 칸은 비교 페이지가 끊기는 자리.
+//  - 회사는 고정된 비교 목록에 나오는 순서이고, 이웃한 두 회사는 비교 페이지가 실제로 있다. 빈 칸은 비교 페이지가 끊기는 자리.
 import type { CompanyJobsMap } from "@/lib/companyJobsResolve";
 
 /** 공시 표에 쓰는 사업연도 — 이 연도 값만 싣는다. 새 사업보고서를 반영할 때 회사 자료와 함께 올린다 */
@@ -131,7 +131,7 @@ function bonusLink(company: NextStepsCompany): NextStepsLink {
   return { href: "/calc/bonus-calculators", label: "회사별 성과급 계산기 모음" };
 }
 
-/** 업종 안에서 비교 페이지가 있는 두 회사 [높은 쪽, 낮은 쪽] — 이웃한 회사와 상위 3곳의 1·3위 (companyComparePairs 와 같은 규칙) */
+/** 업종 안에서 비교 페이지가 있는 두 회사 [주소 앞쪽, 뒤쪽] — 이웃한 회사와, 앞 세 곳의 첫째·셋째 (comparePairSlugs.ts 의 모양) */
 function comparePairs(cells: readonly (NextStepsCompany | null)[]): [NextStepsCompany, NextStepsCompany][] {
   const pairs: [NextStepsCompany, NextStepsCompany][] = [];
   for (let i = 0; i < cells.length - 1; i++) {

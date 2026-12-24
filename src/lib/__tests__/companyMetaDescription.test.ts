@@ -81,8 +81,9 @@ const pre = preGateSnapshot as {
  *  korea-investment: '증권업 평균연봉 전체 1위 수준' -> '4위 수준'(DART 2025 증권업 24곳 중 4위, 2026-10).
  *  sk-innovation: 바로 아래 DART 배지(+20.3%)와 반대로 읽히던 근거 없는 '2024년(1억6,800만원) 대비 하락' 문장 삭제
  *  (더 짧은 note, N2-data-03 data-b04-M01, 2026-11-18 — companyFactFixesN2a.test.ts 가 새 note 를 고정).
- *  hyundai: 남 평균 1억3,100만 -> DART 값 1억3,200만, kepco: 내부 작업 말 삭제(2026-12-25 — y27Codata05CompanyFacts.test.ts 가 고정). */
-const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", "sk-innovation", "hyundai", "kepco"];
+ *  hyundai: 남 평균 1억3,100만 -> DART 값 1억3,200만, kepco: 내부 작업 말 삭제(2026-12-25 — y27Codata05CompanyFacts.test.ts 가 고정).
+ *  lgensol: '낮아졌다가 회복 중' -> '낮아졌다'(사업보고서 2023년 1억2,300만 · 2024년 1억1,800만 · 2025년 1억1,200만, 2026-12-25). */
+const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", "sk-innovation", "hyundai", "kepco", "lgensol"];
 /** 고정본 뒤 수기 공시 카드의 헤드라인·출처·note 를 원문 값으로 바로잡은 회사 — 적용 전 카드 바이트 대조에서만 뺀다
  *  (적용 후 '출처 줄 글자 수 ≤ 종전' 검사는 그대로 받는다). 고친 값은 companyFixes1030.test.ts(db-insurance)·
  *  companyFixes1102.test.ts(meritz-fire)가 고정한다. 고정본 bd68d860 은 재생성하지 않는다.
@@ -97,7 +98,12 @@ const APPROVED_TITLE_CHANGES: Readonly<Record<string, string>> = {
   kotra: "코트라 연봉 2026 (KOTRA) — 신입 초봉·직급별 연봉표 | 머니샐러리",
   "lig-nex1": "LIG디펜스앤에어로스페이스(구 LIG넥스원) 연봉 2026 — 신입 초봉·직급별 연봉표 | 머니샐러리",
 };
-const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? snapshot[id];
+/** 직급별 연봉표를 공시·보도에 맞춰 바로잡아 제목 속 금액만 달라진 회사 — 제목 틀은 그대로다(2026-12-25, y27FlagshipPayTables.test.ts) */
+const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
+  "samsung-electronics": "삼성전자 연봉 2026 — 신입 7,200만원~시니어 1억 700만원 직급별 연봉표 | 머니샐러리",
+  "sk-hynix": "SK하이닉스 연봉 2026 — 신입 1억원~시니어 1억 4,800만원 직급별 연봉표 | 머니샐러리",
+};
+const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? snapshot[id];
 /** 상호 변경 회사의 적용 후 description 머리 문장 — seo.ts buildCompanyMetadata 와 같은 규칙(B34). 그 밖의 회사는 빈 문자열 */
 const nameChangeLead = (c: CompanyProfile) =>
   c.nameChange ? `${c.nameChange.changedAt} ${c.name.ko}에서 상호 변경. ` : "";
@@ -175,8 +181,8 @@ describe("회사 <title> 불변 — 전 회사 고정 스냅샷", () => {
       expect(companyPageTitleAndDescription(c).title, c.id).toBe(expectedTitle(c.id));
       if (title !== snapshot[c.id]) changed.push(c.id);
     }
-    // 고정본과 다른 회사 = 승인 예외 목록 그대로 — 다른 회사 제목은 한 글자도 바뀌지 않았다
-    expect(changed.sort()).toEqual(Object.keys(APPROVED_TITLE_CHANGES).sort());
+    // 고정본과 다른 회사 = 위 두 목록 그대로 — 다른 회사 제목은 한 글자도 바뀌지 않았다
+    expect(changed.sort()).toEqual([...Object.keys(APPROVED_TITLE_CHANGES), ...Object.keys(PAY_TABLE_CORRECTED_TITLES)].sort());
   });
 });
 
@@ -407,7 +413,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
 
   it("description·og·twitter·RSS description 이 전 회사 bd68d860 출력과 같다", () => {
     at(BEFORE);
-    for (const c of historicalCompanies) {
+    for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES))) {
       const { metadata, description } = metaOf(c);
       expect(description, c.id).toBe(pre.descriptions[c.id]);
       expect(metadata.openGraph?.description, c.id).toBe(pre.descriptions[c.id]);

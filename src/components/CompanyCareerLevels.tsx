@@ -25,7 +25,7 @@ export default function CompanyCareerLevels({ company }: Props) {
 
   // 산정 기준 괴리 감지 — 상단 요약(신입 영끌: 기본급+평균 인센티브 추정)과
   // 이 표의 신입 단계(보도·공시 초봉 기준)가 10% 넘게 다르면 기준 차이를 명시.
-  // 예: 삼성전자 요약 5,600만(추정) vs CL2 대졸 신입 7,200만(보도 초봉).
+  // 삼성전자·SK하이닉스는 2026-12-25 에 두 값을 맞춰 이 안내가 나오지 않는다.
   // 수치는 그대로 두고 라벨만 붙인다 — 랭킹·비교에는 요약 기준값 하나만 쓰인다.
   const entryTotalWon =
     company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0);
@@ -71,8 +71,7 @@ export default function CompanyCareerLevels({ company }: Props) {
             <strong>CL5(부장)</strong> 4단계로 나뉘며, 사내 호칭은 직급과 무관하게{" "}
             <strong>TL(Technical Leader)</strong>로 통일되어 있습니다.
             영끌(평균)은 base(계약 연봉)에 <strong>PS(초과이익분배금)</strong> 등
-            성과급을 더한 보도값 기반 추정치로, 반도체 사이클에 따라 연도별 변동이
-            큽니다.
+            성과급의 최근 3년 지급 평균을 더한 추정치로, 해마다 변동이 큽니다.
           </p>
         ) : (
           <p className="text-base text-faint leading-relaxed">

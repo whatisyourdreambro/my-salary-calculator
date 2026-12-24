@@ -19,29 +19,29 @@ export const seedCompanies: CompanyProfile[] = [
  description:
  "글로벌 반도체·모바일·가전 리더. DS(반도체) / DX(가전·모바일) / 하만 3대 사업부 운영, 임직원 약 13만명. 2026년 임금협약 타결(2026-05-27 조합원 투표 가결, 찬성 73.7% — Base-up 4.1% + 성과인상률 평균 2.1%)로 셀러리캡 전면 상향 — CL2 0.76→0.80억, CL3 1.03→1.10억, CL4 (개발 1.22억/비개발 1.20억) → 개발·비개발 통합 1.30억. 2025년 공시 평균 연봉은 약 1억 5,800만원.",
  salary: {
- // CL1 (신입~사원): base 4,800만 + OPI/TAI 평균 800만 = 영끌 5,600만원.
- // 평균 OPI 회사 인상률에 OPI 변동 ±30% 반영.
+ // 2026-12-25: 네 구간을 아래 careerLevels(직급·연차별 표)의 같은 연차 평균으로 맞췄다. 종전 값(신입 5,600만 등)은 같은 쪽의
+ // 직급표(CL2 1~2년차 7,200만)와 어긋났고 공시 평균(2025년 1억5,800만, 근속 13.7년)보다 크게 낮았다.
+ // 신입 base = 대졸 초임 5,300만(DS, 이데일리 2022-11-18 https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02932326632527032).
+ // 인센티브 = 2024~2026년에 지급된 OPI·TAI 의 평균(연봉의 약 1/3, 사업부 인원 가중) — 2025년분 OPI 는 MX 50%·DS 47%로 이보다 높다.
+ // 신입(1~2년차) = CL2 1~2년차
  entry: {
- base: 48000000,
- incentive: { target: 25, max: 50, avgAmount: 8000000 },
+ base: 53000000,
+ incentive: { target: 25, max: 50, avgAmount: 19000000 },
  },
- // CL2 (대리, 3~7년차): base 6,000만 + 평균 OPI 1,200만 = 영끌 7,200만원.
- // 동기 진급 격차 첫 발생 구간. (셀러리캡 수치는 아래 careerLevels — 아주경제 2026-05-21 보도값만)
+ // 3~5년차 = CL2 3~4년차와 5년차
  junior: {
- base: 60000000,
- incentive: { target: 30, max: 50, avgAmount: 12000000 },
+ base: 63000000,
+ incentive: { target: 30, max: 50, avgAmount: 21000000 },
  },
- // CL3 (과장, 7~12년차): base 7,500만 + 평균 OPI 1,700만 = 영끌 9,200만원.
- // 진급 누락 시 cap에 가까워져 인상폭 정체.
+ // 6~10년차 = CL2 6~8년차와 CL3 1~2년차
  senior: {
- base: 75000000,
- incentive: { target: 35, max: 50, avgAmount: 17000000 },
+ base: 80000000,
+ incentive: { target: 35, max: 50, avgAmount: 27000000 },
  },
- // CL4 (차장/부장, 12~18년차): base 9,000만 + 평균 OPI 2,200만 = 영끌 1억 1,200만원.
- // 임원 진급 전 마지막 cap, 정체 시 가장 강함.
+ // 11~15년차 = CL3 3~7년차
  lead: {
- base: 90000000,
- incentive: { target: 40, max: 60, avgAmount: 22000000 },
+ base: 100000000,
+ incentive: { target: 40, max: 60, avgAmount: 40000000 },
  },
  // 임원 (상무·부사장·사장): base 1.5억 + 평균 성과급·RSU 5,000만 = 영끌 2억+.
  // 임원 cap 은 직무·사업부 적자/흑자별 차등 폭이 매우 큼.
@@ -227,7 +227,7 @@ export const seedCompanies: CompanyProfile[] = [
  { category: "growth", title: "글로벌 MBA·박사 파견", description: "선발 시 학비 전액 + 급여 지급 (해외 명문대 위주)", value: 50000000 },
  { category: "growth", title: "사내 교육·자격증 지원", description: "직무 교육 + 어학·자격증 비용 환급", value: 1500000 },
  ],
- lastUpdated: "2026-05-24",
+ lastUpdated: "2026-12-25",
  },
  {
  id: "sk-hynix",
@@ -254,23 +254,28 @@ export const seedCompanies: CompanyProfile[] = [
  // 한국경제 2025-09-04 https://www.hankyung.com/article/202509041955g — 대의원 투표 찬성 95.4% 가결).
  // 2025년분 PS 는 2,964%로 책정돼 연봉 1억원 직원이 1억4,820만원(연봉의 약 148%)을 받았다(뉴시스 2026-02-04
  // https://www.newsis.com/view/NISX20260204_0003502924). 그래서 신입~리드 max 150 (운영자 결정 2026-11-22 '예, 허용',
- // 질문 1 한 줄 규칙). target 50·avgAmount·임원 행은 그대로. 출처 2026-11-22 다시 읽음.
+ // 질문 1 한 줄 규칙). target 50·임원 행은 그대로. 출처 2026-11-22 다시 읽음.
+ // 2026-12-25: 인센티브를 2024~2026년에 지급된 PS·PI 평균(연봉의 약 88%)으로 다시 잡았다. 월 기본급 = 연봉의 1/20.
+ //   PS 2023년분 없음(머니투데이 2024-01-25 https://www.mt.co.kr/industry/2024/01/25/2024012315000918628) · 2024년분 1,500%(헤럴드경제
+ //   https://biz.heraldcorp.com/article/10405080) · 2025년분 2,964% → 평균 1,488%. PI 여섯 번(50%·150%·150%·150%·150%·150%) → 해마다 267%.
+ //   (1,488 + 267) ÷ 20 = 87.7%. base 는 학사 2025년 입사자 5,406만(스트레이트뉴스 2026-10-23)과, 성과급이 거의 없던 2024년 공시 평균
+ //   1억1,700만에서 되짚은 13년차 약 1억에 맞췄다. 종전 base(리드 1억3,500만)는 그보다 높고 신입 인센티브(2,800만)는 낮았다.
  salary: {
  entry: {
- base: 53000000,
- incentive: { target: 50, max: 150, avgAmount: 28000000 }, // Recent boom
+ base: 54000000,
+ incentive: { target: 50, max: 150, avgAmount: 46000000 },
  },
  junior: {
- base: 72000000,
- incentive: { target: 50, max: 150, avgAmount: 38000000 },
+ base: 61000000,
+ incentive: { target: 50, max: 150, avgAmount: 53000000 },
  },
  senior: {
- base: 98000000,
- incentive: { target: 50, max: 150, avgAmount: 50000000 },
+ base: 79000000,
+ incentive: { target: 50, max: 150, avgAmount: 69000000 },
  },
  lead: {
- base: 135000000,
- incentive: { target: 50, max: 150, avgAmount: 70000000 },
+ base: 100000000,
+ incentive: { target: 50, max: 150, avgAmount: 87000000 },
  },
  executive: {
  base: 260000000,
@@ -278,9 +283,9 @@ export const seedCompanies: CompanyProfile[] = [
  },
  },
  // ─────────────────────────────────────────────────────────────
- // SK하이닉스 CL 직급 체계 — 보도값 기반(캐치·인크루트·언론 2026), 공개 자료 추정.
+ // SK하이닉스 CL 직급 체계 — 공개 자료 추정. 2026-12-25 에 총액을 base × 1.877(위 salary 의 3년 평균 성과급)로 다시 계산했다.
  // 직급 호칭은 TL(테크니컬 리더)로 통일. 기술사무직: CL2(사원)/CL3(대리)/CL4(과장·차장)/CL5(부장).
- // total(영끌)은 보도 직급별 연봉, base 는 회사 salary 블록과 정합. PS(영업이익 10% 재원)로 연도 변동 큼.
+ // 종전 총액(대리 8,500만·부장 1억3,000만)은 PS 상한이 있던 때의 보도값이라 2025년 공시 평균(1억8,500만)보다 크게 낮았다.
  // ─────────────────────────────────────────────────────────────
  careerLevels: [
  {
@@ -289,57 +294,57 @@ export const seedCompanies: CompanyProfile[] = [
  steps: [
  {
  label: "CL2 (1~2년차)",
- description: "대졸 기술사무직 신입. 보도 초봉 6,500~7,000만원(영끌)",
- baseManwon: 5300,
- totalManwon: 6800,
+ description: "대졸 신입. 2025년 학사 초임 연 5,406만원(보도)",
+ baseManwon: 5400,
+ totalManwon: 10000,
  },
  {
  label: "CL2 (3~5년차)",
  description: "사원 중반. 호봉 상승 + PS 비중 증가",
- baseManwon: 6000,
- totalManwon: 7800,
+ baseManwon: 6100,
+ totalManwon: 11400,
  },
  ],
  },
  {
  group: "CL3 (대리)",
- promotionNote: "보도 대리급 연봉 약 8,500만원(영끌). HBM 호황기 PS로 영끌 상향.",
+ promotionNote: "영끌은 2024~2026년 지급 PS·PI 평균(연봉의 88%)을 더한 추정.",
  steps: [
  {
  label: "CL3 (대리)",
- description: "대리 진급. 보도 영끌 약 8,500만원",
- baseManwon: 6500,
- totalManwon: 8500,
+ description: "대리 진급 직후",
+ baseManwon: 6700,
+ totalManwon: 12600,
  },
  ],
  },
  {
  group: "CL4 (과장·차장)",
- promotionNote: "보도 과장·차장급 연봉 약 1억원(영끌). 핵심 실무·리더 구간.",
+ promotionNote: "핵심 실무·리더 구간. 2026년만 보면 PS 2,964%로 더 많다.",
  steps: [
  {
  label: "CL4 (과장)",
- description: "과장 진급. 보도 영끌 약 1억원",
- baseManwon: 7800,
- totalManwon: 10000,
+ description: "과장 진급 직후",
+ baseManwon: 7900,
+ totalManwon: 14800,
  },
  {
  label: "CL4 (차장)",
  description: "차장. 사업부 핵심 인력",
- baseManwon: 8800,
- totalManwon: 11500,
+ baseManwon: 9000,
+ totalManwon: 16900,
  },
  ],
  },
  {
  group: "CL5 (부장·수석)",
- promotionNote: "보도 부장급 연봉 약 1억 3,000만원(영끌). 임원 진급 대기 구간.",
+ promotionNote: "임원 진급 대기 구간. 적자였던 2023년분 PS는 없었다.",
  steps: [
  {
  label: "CL5 (부장)",
- description: "부장 진급. 보도 영끌 약 1억 3,000만원",
- baseManwon: 9800,
- totalManwon: 13000,
+ description: "부장 진급 직후",
+ baseManwon: 10500,
+ totalManwon: 19700,
  },
  ],
  },
@@ -360,7 +365,7 @@ export const seedCompanies: CompanyProfile[] = [
  { category: "financial", title: "PS (초과이익분배금)", description: "영업이익의 10% 재원 활용", value: 30000000 },
  { category: "family", title: "난임 시술 지원", description: "횟수 제한 없이 지원", value: 0 },
  ],
- lastUpdated: "2026-06-06",
+ lastUpdated: "2026-12-25",
  },
  {
  id: "naver",

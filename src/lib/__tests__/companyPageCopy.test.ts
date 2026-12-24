@@ -136,10 +136,10 @@ describe("전국 순위 표기 — 상위 50% 밖은 구간 라벨 (A22)", () =>
     expect(ranked).toBeGreaterThan(100);
   });
 
-  it("삼성전자(국내 252위 → 상위 60%)는 '중위권'", () => {
+  it("삼성전자는 상위권 숫자 순위를 보인다 — 옛 추정치로는 422곳 중 252위(중위권)로 나왔다", () => {
     const rank = getOverallRank(companyRepository.getById("samsung-electronics")!)!;
-    expect(rank.topPercent).toBeGreaterThan(50);
-    expect(toText(pages.get("samsung-electronics")!)).toContain(`국내 ${rank.total}개사 중 중위권`);
+    expect(rank.topPercent).toBeLessThanOrEqual(20);
+    expect(toText(pages.get("samsung-electronics")!)).toContain(`국내 ${rank.total}개사 중 ${rank.rank}위`);
   });
 });
 
