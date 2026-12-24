@@ -12,6 +12,7 @@ import { industriesData } from "@/data/industriesData";
 import { regionsData } from "@/data/regionsData";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { getDisclosedCompanies, getRegionDisclosedPay } from "@/lib/salary-data/disclosedPay";
+import { RANKING_DIVERGENCE_MAX_PCT } from "@/lib/salary-data/dartRankingGuards";
 import { getIndustryAggregate } from "@/lib/salary-data/industryAggregates";
 
 const read = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
@@ -56,6 +57,13 @@ describe("지역·업계 공시 평균 급여", () => {
         if (company?.disclosed) expect(row.avgManwon, row.name).toBe(company.disclosed.avgSalaryManwon);
       }
     }
+  });
+
+  it("모수에서 뺀 회사가 있는 지역이 있으므로 화면이 그 기준을 밝힌다", () => {
+    const listed = regionHeadquarters.seoul.split(" ").length;
+    expect(getRegionDisclosedPay("seoul")!.companyCount).toBeLessThan(listed);
+    const src = read("src/app/region/[slug]/page.tsx");
+    expect(src).toContain(`1인 평균과 ${RANKING_DIVERGENCE_MAX_PCT}% 넘게 다른 곳 등은 뺐습니다`);
   });
 
   it("공기업·대기업은 공시 평균이 확인된 등록 회사를 보여 준다", () => {

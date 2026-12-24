@@ -124,8 +124,9 @@ function RegionDisclosedPaySection({ regionId, nameShort }: { regionId: string; 
         {nameShort}에 본사를 둔 회사의 공시 평균 급여
       </h2>
       <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300">
-        본사가 {nameShort}에 있고 {DART_RANKING_YEAR} 사업연도 사업보고서를 낸 {pay.companyCount.toLocaleString("ko-KR")}곳의
-        직원 평균 급여 중앙값은 <strong className="text-electric">{formatManwonKorean(pay.medianManwon)}</strong>입니다. 직원이 많은{" "}
+        본사가 {nameShort}에 있고 {DART_RANKING_YEAR} 사업연도 사업보고서를 낸 회사 가운데 평균 급여를 비교할 수 있는{" "}
+        {pay.companyCount.toLocaleString("ko-KR")}곳의 중앙값은{" "}
+        <strong className="text-electric">{formatManwonKorean(pay.medianManwon)}</strong>입니다. 이 가운데 직원이 많은{" "}
         {pay.largestEmployers.length}곳은 아래와 같습니다.
       </p>
       <table className="mt-4 w-full text-sm">
@@ -157,7 +158,7 @@ function RegionDisclosedPaySection({ regionId, nameShort }: { regionId: string; 
       </table>
       <p className="mt-3 text-xs leading-6 text-muted-blue dark:text-canvas-400">
         다른 지역 사업장까지 합친 회사 전체 평균이라 {nameShort} 근무자만의 급여가 아닙니다. 중앙값은 공시된 급여 총액을 직원 수로 나눈
-        회사별 평균으로 구했습니다. 출처: 금융감독원 전자공시(DART)
+        회사별 평균으로 구했고, 이 값이 회사가 공시한 1인 평균과 10% 넘게 다른 곳 등은 뺐습니다. 출처: 금융감독원 전자공시(DART)
         사업보고서·기업개황, 일부 공공기관은 알리오. 본사 주소는 {year}년 {month}월 {day}일 기준입니다.
         {regionId === "pangyo" && " 판교는 판교테크노밸리와 그 주변 도로명 주소로 골랐습니다."}
       </p>
