@@ -5492,12 +5492,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-10-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 7694
+  "contentChars": 7559
  },
  {
   "slug": "sk-hynix-bonus-renegotiation-sept-2026",
-  "title": "SK하이닉스 성과급 재협상 9월 현황 — 25표 부결 이후 쟁점 총정리 → 9/16 가결",
-  "description": "8월 25일 총투표에서 25표 차(반대 50.08%)로 부결된 SK하이닉스 잠정합의안(PS 현금 40%+자사주 60%). 9월 2일 첫 소통행사 발언, 통합노조 3,445명 변수, 재협상 시나리오 3가지와 직원·투자자 캘린더를 정리. 시나리오는 보도 기반, 확정 아님. → 9/16 가결.",
+  "title": "SK하이닉스 PS 성과급 9/16 가결 — 현금 50%, 자사주 30%, 이연 20%",
+  "description": "SK하이닉스 2026년분 PS는 9월 16일 가결된 수정안대로 당해 현금 50%+자사주 30%, 1·2년 뒤 자사주 10%씩입니다. 8월 25일 25표 차 부결부터 가결까지의 경과와 2027년 지급 순서를 보도 기준으로 정리했습니다.",
   "category": "연봉",
   "tags": [
    "SK하이닉스",
@@ -5512,12 +5512,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 13322
+  "contentChars": 11395
  },
  {
   "slug": "sk-hynix-ps-cash-vs-stock-scenarios-2026",
-  "title": "SK하이닉스 PS 7억 — 현금 전액 vs 자사주 60% 수령 가치 비교",
-  "description": "부결된 잠정합의안(현금 40%+자사주 60%)과 구 체계(현금 80%+이연 20%)에서 세전 7억원이 통장·증권계좌에 어떻게 들어오는지 기준가·지급 첫날 종가 시나리오로 비교. 7억은 보도 가정, 표는 예시 산수이며 확정 아님. → 9/16 가결.",
+  "title": "SK하이닉스 PS 7억 — 현금 전액 vs 자사주 50% 수령 가치 비교",
+  "description": "9/16 가결안(현금 50%+자사주 50%)과 구 체계(현금 80%+이연 20%)에서 세전 7억원이 통장·증권계좌에 어떻게 들어오는지 기준가·지급 첫날 종가 시나리오로 비교. 7억은 보도 가정, 표는 예시 산수이며 확정 아님.",
   "category": "연봉",
   "tags": [
    "SK하이닉스",
@@ -5532,12 +5532,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 12416
+  "contentChars": 11449
  },
  {
   "slug": "samsung-bonus-treasury-stock-15-trillion-2026",
   "title": "삼성전자 자사주 15조 매입 의결 — 내 특별경영성과급 주식 수 정하는 법",
-  "description": "삼성전자 8월 21일 이사회가 임직원 보상용 자사주 약 15조원 매입(취득 기한 11월 21일)을 의결했습니다. 세후 전액 자사주로 받는 특별경영성과급의 주식 수 산정 방식, 8월 24일 급락의 의미, 3분의 1 매도 제한 타임라인을 정리합니다. 산정 기준은 보도 기반, 확정 아님.",
+  "description": "삼성전자 8월 21일 이사회가 임직원 보상용 자사주 약 15조원 매입을 의결해 10월 6일 마쳤습니다. 세후 전액 자사주로 받는 특별경영성과급의 주식 수 산정 방식, 8월 24일 급락의 의미, 3분의 1 매도 제한 타임라인을 정리합니다. 산정 기준은 보도 기반, 확정 아님.",
   "category": "연봉",
   "tags": [
    "삼성전자",
@@ -5552,12 +5552,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 12089
+  "contentChars": 11653
  },
  {
   "slug": "samsung-vs-sk-hynix-stock-bonus-2026",
-  "title": "삼성전자 자사주 성과급 vs SK하이닉스 부결 → 9/16 가결 — 두 제도 비교",
-  "description": "삼성전자는 세후 전액 자사주 성과급을 확정하고 자사주 15조원 매입을 의결한 반면, SK하이닉스 현금 40%+자사주 60% 안은 8월 25일 25표 차로 부결됐습니다. 재원·지급 형태·이연·기준가·하방보전을 한 표로 비교합니다. 금액 예시는 보도 기반이며 확정이 아닙니다. → 9/16 가결.",
+  "title": "삼성전자 vs SK하이닉스 자사주 성과급 비교 — 전액 주식과 절반 주식",
+  "description": "삼성전자 DS부문 특별경영성과급은 세후 전액 자사주, SK하이닉스 PS는 9/16 가결안에 따라 현금 50%+자사주 50%입니다. 재원·지급 형태·이연·기준가·하방보전을 한 표로 비교합니다. 금액 예시는 보도 기반이며 확정이 아닙니다.",
   "category": "연봉",
   "tags": [
    "삼성전자",
@@ -5572,12 +5572,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 14099
+  "contentChars": 13222
  },
  {
   "slug": "samsung-special-bonus-q3-preview-2027",
   "title": "삼성전자 특별경영성과급 2027 프리뷰 — 영업이익 375조면 사업부별 1인당 얼마",
-  "description": "삼성전자 3분기 영업이익 첫 100조 돌파 컨센서스(109.2조)와 연간 357.6~383조 전망을 특별경영성과급 규칙(영업이익 10.5%·세후 전액 자사주)에 넣어 사업부별 1인당·세후 주식 수까지 시나리오로 계산. 전망은 보도 기반, 확정 아님.",
+  "description": "삼성전자 3분기 영업이익 첫 100조 돌파(107.4조)와 연간 357.6~383조 전망을 특별경영성과급 규칙(영업이익 10.5%·세후 전액 자사주)에 넣어 사업부별 1인당·세후 주식 수까지 시나리오로 계산. 전망은 보도 기반, 확정 아님.",
   "category": "연봉",
   "tags": [
    "삼성전자",
@@ -5593,6 +5593,6 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 12944
+  "contentChars": 12050
  }
 ];

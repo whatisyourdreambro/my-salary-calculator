@@ -59,9 +59,9 @@ const SPLIT_PINS: Record<string, SplitPin> = {
   "retirement-planning-30s": { segs: 2, splitH2: [3], side: "under", readingMinutes: 3 },
   "stock-investment-beginner-2026": { segs: 2, splitH2: [2], side: "under", readingMinutes: 3 },
   "tax-refund-mistakes-2026": { segs: 2, splitH2: [6], side: "under", readingMinutes: 3 },
-  "sk-hynix-ps-cash-vs-stock-scenarios-2026": { segs: 3, splitH2: [3, 5], side: "over", readingMinutes: 13 },
-  "samsung-bonus-treasury-stock-15-trillion-2026": { segs: 3, splitH2: [3, 6], side: "over", readingMinutes: 13 },
-  "samsung-vs-sk-hynix-stock-bonus-2026": { segs: 3, splitH2: [3, 6], side: "over", readingMinutes: 15 },
+  "sk-hynix-ps-cash-vs-stock-scenarios-2026": { segs: 3, splitH2: [3, 5], side: "over", readingMinutes: 12 }, // 2026-12-25 본문이 짧아짐(아래 두 편도)
+  "samsung-bonus-treasury-stock-15-trillion-2026": { segs: 3, splitH2: [3, 6], side: "over", readingMinutes: 12 },
+  "samsung-vs-sk-hynix-stock-bonus-2026": { segs: 3, splitH2: [3, 6], side: "over", readingMinutes: 14 },
   "samsung-special-bonus-q3-preview-2027": { segs: 3, splitH2: [2, 5], side: "over", readingMinutes: 13 },
   "sk-hynix-wage-2026": { segs: 3, splitH2: [1, 3], side: "over", readingMinutes: 6 },
   "semiconductor-performance-bonus-tax": { segs: 3, splitH2: [1, 3], side: "over", readingMinutes: 7 },
@@ -239,9 +239,10 @@ const REVERTED_BODY_PINS: Array<[string, string[]]> = [
   ["isa-account-guide", ["납입 한도를 연 4,000만원·총 2억원으로"]],
   ["n-job-tax-2026", ["연 500만원까지 소득공제"]],
   ["p2p-investment-risk", ["실 세율 27.5%."]],
-  ["samsung-bonus-treasury-stock-15-trillion-2026", ["농특세 포함 0.15%", "증권거래세 0.15%가 붙습니다"]],
-  ["samsung-vs-sk-hynix-stock-bonus-2026", ["농특세 포함 0.15%"]],
-  ["sk-hynix-ps-cash-vs-stock-scenarios-2026", ["농특세 포함 0.15%", "거래세 0.15% 외에", "증권거래세 0.15%, 배당은"]],
+  // 2026-12-25 반도체 성과급 3편은 본문을 2026년 세율 0.2%로 고쳤다(보강 문장 정리는 guides-14)
+  ["samsung-bonus-treasury-stock-15-trillion-2026", ["농특세 포함 0.2%", "증권거래세 0.2%가 붙습니다"]],
+  ["samsung-vs-sk-hynix-stock-bonus-2026", ["농특세 포함 0.2%"]],
+  ["sk-hynix-ps-cash-vs-stock-scenarios-2026", ["농특세 포함 0.2%", "거래세 0.2% 외에", "증권거래세 0.2%, 배당은"]],
   ["sk-hynix-stock-2026", ["2026년 하반기 양산을 목표로"]],
   ["unemployment-insurance-2026", ["일급 한도 6만", "최저 약 90만", "매 4주 4회 이상", "월 50만 초과 부정 수급", "수강료 100% 지원"]],
 ];

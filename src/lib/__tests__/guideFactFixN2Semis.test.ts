@@ -38,8 +38,8 @@ function splitH2Ordinals(html: string): number[] {
 // [H2 개수, 분할 H2 순번, 히어로 읽기 시간(분)] — ce2463cda 실측
 const SPLIT_PINS: Record<string, [number, number[], number]> = {
   "samsung-ds-special-bonus-details-oct-2026": [9, [3, 8], 8],
-  "sk-hynix-bonus-renegotiation-sept-2026": [9, [2, 6], 14],
-  "sk-hynix-ps-cash-vs-stock-scenarios-2026": [9, [3, 5], 13],
+  "sk-hynix-bonus-renegotiation-sept-2026": [9, [2, 6], 12], // 2026-12-25 재협상 전망 삭제로 짧아짐(14→12분), 분할 위치는 그대로
+  "sk-hynix-ps-cash-vs-stock-scenarios-2026": [9, [3, 5], 12], // 2026-12-25 가결안 기준으로 정리(13→12분)
   "samsung-opi-forecast-2027": [9, [3, 6], 7],
   "samsung-electronics-stock-2026": [3, [2], 4],
   "semiconductor-performance-bonus-tax": [4, [1, 3], 7],
@@ -69,8 +69,9 @@ describe("b12-F01 (628da0d00, R4 수리 2026-11-20) 삼성 DS 특별성과급 �
   });
   // 같은 글자 수 교체(7,804자)는 실측에서 두 문단이 한 줄씩 더 감겼다(InArticleAd +32~64px). 수리본은 두 문단 모두 N 보다 짧다.
   // R4 수리 2회차(2026-11-20): 출처 목록의 EBN 10/8 링크 글에서 '·실적 발표 일정' 9자를 지웠다(본문이 일정을 더는 말하지 않음, 순수 삭제).
-  it("N(7,804자)보다 짧은 본문 7,694자 — 읽기 시간 8분과 광고 분할 H2(3·8번째)는 위 핀이 지킨다", () => {
-    expect(c.length).toBe(7694);
+  // 2026-12-25: 자사주 매입 완료 보도로 바꾸고 내부 메모 문구를 지워 7,559자(더 짧아지기만 함).
+  it("N(7,804자)보다 짧은 본문 7,559자 — 읽기 시간 8분과 광고 분할 H2(3·8번째)는 위 핀이 지킨다", () => {
+    expect(c.length).toBe(7559);
     expect(c).toContain('target="_blank">1~3분기 누적 실적</a></li>');
     expect(c).not.toContain("실적 발표 일정");
   });
