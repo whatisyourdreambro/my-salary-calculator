@@ -47,6 +47,7 @@ export default function PensionHikeClient() {
             aria-describedby="ph-input-help"
             className="w-full rounded-xl px-4 py-4 text-2xl font-black focus:outline-none transition pr-9"
             style={{ backgroundColor: "hsl(var(--accent))", border: "2px solid #0145F2", color: "hsl(var(--link))" }}
+            aria-label="월급"
           />
           <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-electric">원</span>
         </div>
