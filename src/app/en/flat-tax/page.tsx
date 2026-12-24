@@ -68,7 +68,7 @@ export default function FlatTaxPage() {
                 ))}
               </div>
               <p className="mt-4 font-semibold">{result.difference === 0 ? "The modeled tax amounts are equal." : `The ${result.difference > 0 ? "progressive" : "flat-tax"} amount is ${money(Math.abs(result.difference))} KRW lower in this model.`}</p>
-              <p className="mt-2 text-sm">On pay from 2027 (21%), flat tax is {money(result.flatFrom2027.total)} KRW. Not a refund estimate or advice.</p>
+              <p className="mt-2 text-sm">On pay from 2027 (21%), flat tax is {money(result.flatFrom2027.total)} KRW. Estimate only, not advice.</p>
             </div>
             <details className="mt-4 rounded-xl border border-border p-4">
               <summary className="cursor-pointer py-2 font-semibold">How the progressive amount is calculated</summary>
