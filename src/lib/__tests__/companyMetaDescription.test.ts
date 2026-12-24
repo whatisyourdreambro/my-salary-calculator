@@ -106,6 +106,15 @@ const APPROVED_TITLE_CHANGES: Readonly<Record<string, string>> = {
 const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   "samsung-electronics": "삼성전자 연봉 2026 — 신입 7,200만원~시니어 1억 700만원 직급별 연봉표 | 머니샐러리",
   "sk-hynix": "SK하이닉스 연봉 2026 — 신입 1억원~시니어 1억 4,800만원 직급별 연봉표 | 머니샐러리",
+  // 2026-12-25 첫 묶음 — 실제로 지급된 성과급과 공시 평균에 맞춤(y27PayTablesA.test.ts)
+  lgensol: "LG에너지솔루션 연봉 2026 — 신입 5,750만원~시니어 8,850만원 직급별 연봉표 | 머니샐러리",
+  ncsoft: "엔씨소프트 연봉 2026 — 신입 6,500만원~시니어 1억 800만원 직급별 연봉표 | 머니샐러리",
+  lgelectronics: "LG전자 연봉 2026 — 신입 6,200만원~시니어 1억 300만원 직급별 연봉표 | 머니샐러리",
+  "lg-cns": "LG CNS 연봉 2026 — 신입 5,750만원~시니어 9,500만원 직급별 연봉표 | 머니샐러리",
+  "samsung-electro-mechanics": "삼성전기 연봉 2026 — 신입 6,400만원~시니어 1억 450만원 직급별 연봉표 | 머니샐러리",
+  "samsung-sdi": "삼성SDI 연봉 2026 — 신입 6,800만원~시니어 9,300만원 직급별 연봉표 | 머니샐러리",
+  "lg-display": "LG디스플레이 연봉 2026 — 신입 5,550만원~시니어 8,900만원 직급별 연봉표 | 머니샐러리",
+  "posco-dx": "포스코DX 연봉 2026 — 신입 6,900만원~시니어 8,400만원 직급별 연봉표 | 머니샐러리",
 };
 const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? snapshot[id];
 /** 상호 변경 회사의 적용 후 description 머리 문장 — seo.ts buildCompanyMetadata 와 같은 규칙(B34). 그 밖의 회사는 빈 문자열 */

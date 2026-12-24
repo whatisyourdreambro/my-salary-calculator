@@ -206,7 +206,7 @@ export const navConfig: NavItem[] = [
    { name: "Fun 전체 보기", href: "/fun", description: "20+ 게임·테스트 모음" },
    { name: "금융 MBTI 테스트", href: "/fun/financial-mbti", description: "16가지 투자 성향", badge: "HOT" },
    { name: "부자 DNA 테스트", href: "/fun/rich-dna-test", description: "재미용 투자 취향" },
-   { name: "IQ 테스트", href: "/fun/iq-test", description: "재미용 논리 퀴즈" },
+   { name: "IQ 테스트", href: "/fun/iq-test", description: "재미로 푸는 문제" },
    { name: "연봉 배틀", href: "/fun/salary-battle", description: "친구와 연봉 대결" },
    { name: "연봉 랭킹", href: "/fun/salary-rank", description: "자체 참고표 연봉 티어" },
    { name: "MBTI 연봉 분석", href: "/mbti-salary", description: "성격 유형별 연봉" },
