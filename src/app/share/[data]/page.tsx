@@ -10,11 +10,9 @@ import NextActions from "@/components/NextActions";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import { nextActionHrefs } from "@/lib/nextActionLinks";
 import ResultSharePanel from "@/components/ResultSharePanel";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 
 const SITE_URL = "https://www.moneysalary.com";
-
-// [수정] Cloudflare Pages 배포를 위해 Edge 런타임 설정을 추가합니다.
-
 
 type Props = {
  params: Promise<{ data: string }>;
@@ -102,7 +100,7 @@ export default async function SharePage({ params: pendingParams }: Props) {
  <ResultSharePanel
  resultKey={params.data}
  pageUrl="https://www.moneysalary.com/"
- pageTitle="2026 연봉 실수령액 계산기 | 머니샐러리"
+ pageTitle={`${CURRENT_RATES_YEAR} 연봉 실수령액 계산기 | 머니샐러리`}
  pageDescription="소득 조건을 입력해 월 수령액을 계산해 보세요."
  previewDescription="아래 문구에 표시된 원래 공유자의 소득과 수령 추정액을 공개해도 되는지 확인해 주세요. 새 링크와 링크 미리보기 이미지에는 원래 입력을 넣지 않으며, 받은 사람이 입력 조건을 복원할 수 없습니다."
  url={`${SITE_URL}/`}

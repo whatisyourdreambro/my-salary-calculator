@@ -95,10 +95,10 @@ export const EMBED_WIDGETS: EmbedWidgetDef[] = [
     height: 460,
     snippet: `<iframe src="https://www.moneysalary.com/widget/dsr" width="100%" height="460"
   style="border:1px solid #e2e8f0;border-radius:12px;max-width:480px;"
-  title="2026 DSR 대출 한도 계산기" loading="lazy"></iframe>
+  title="DSR 대출 한도 계산기" loading="lazy"></iframe>
 <p style="margin:8px 0 0;font-size:13px;">
   <a href="https://www.moneysalary.com/home-loan?utm_source=embed&utm_medium=widget"
-     target="_blank" rel="noopener noreferrer">2026 DSR 대출 한도 계산기 by 머니샐러리</a>
+     target="_blank" rel="noopener noreferrer">DSR 대출 한도 계산기 by 머니샐러리</a>
 </p>`,
     basis:
       "DSR 40%·원리금균등 상환 기준 최대 대출 원금 추정치입니다. 기존 대출 보유 시 한도가 줄어들며, 은행·규제지역별 적용 기준이 다를 수 있습니다.",
@@ -117,7 +117,7 @@ export const EMBED_WIDGETS: EmbedWidgetDef[] = [
      target="_blank" rel="noopener noreferrer">2027 최저임금 총정리 by 머니샐러리</a>
 </p>`,
     basis:
-      "고용노동부 확정 고시 수치를 그대로 보여줍니다 — 차기 연도 확정 시급·월급(주휴 포함 209시간)과 현행 시급 병기. 시급을 입력하면 월급·연봉으로 환산됩니다. 연도 없는 에버그린 주소라 한 번 붙이면 매년 최신 확정값으로 자동 갱신됩니다.",
+      "고용노동부 확정 고시 수치를 그대로 보여줍니다 — 확정 시급·월급(주휴 포함 209시간) 병기. 시급을 입력하면 월급·연봉으로 환산됩니다. 연도 없는 주소라 한 번 붙이면 매년 최신 확정값으로 자동 갱신됩니다.",
   },
   {
     id: "military-pay",

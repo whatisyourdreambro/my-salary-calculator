@@ -60,6 +60,7 @@ const CurrencyInput = ({
  <NumberInput
  id={fieldId}
  type="text"
+ inputMode="numeric"
  value={value}
  onChange={handleChange}
  className="w-full p-4 text-lg font-bold bg-background border border-border rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
@@ -73,6 +74,8 @@ const CurrencyInput = ({
  {quickAmounts.map((amount) => (
  <button
  key={amount}
+ type="button"
+ aria-label={`${label} ${(amount / 10000).toLocaleString("ko-KR")}만원 추가`}
  onClick={() => {
  const current = Number(value.replace(/,/g, "")) || 0;
  onValueChange((current + amount).toLocaleString('ko-KR'));
@@ -93,22 +96,22 @@ const FAQ_ITEMS = [
  {
  question: "자동차 할부 월 납부액은 어떻게 계산하나요?",
  answer:
- "원리금균등 상환 공식으로 계산합니다. 차량 가격에서 선수금을 뺀 대출 원금에 월 이자율과 할부 개월 수를 적용해 매월 동일한 금액을 납부합니다. 예를 들어 3,000만원을 연 5.5%, 60개월 할부로 구매하면 월 납부액은 약 57만원, 총 이자는 약 440만원입니다. 본 계산기에서 이자율·기간을 조절하며 직접 비교해보세요.",
+ "원리금균등 상환 공식으로 계산합니다. 이 계산기는 선수금 없이 차량 가격 전액을 할부로 산다고 보고, 월 이자율과 할부 개월 수를 적용해 매월 같은 금액을 내는 조건입니다. 예를 들어 3,000만원을 연 5.5%, 60개월 할부로 사면 월 납부액은 약 57만원, 총 이자는 약 438만원입니다. 목록의 차량 가격은 비교용 참고값이라 트림·옵션에 따라 실제 견적과 다를 수 있습니다.",
  },
  {
  question: "연봉 대비 적정 차량 가격은 얼마인가요?",
  answer:
- "일반적으로 세전 연봉의 40~70% 구간이 경제적으로 부담 없는 적정선으로 알려져 있습니다. 연봉 5,000만원이면 2,000만~3,500만원 수준입니다. 할부금 외에 보험료·유류비·자동차세·정비비 등 유지비가 월 30만~50만원 추가되므로, 월 총 지출이 월 실수령액의 20%를 넘지 않는지 함께 확인하는 것이 안전합니다.",
+ "정해진 공식 기준은 없습니다. 이 계산기는 세전 연봉의 40~70%를 예산 참고 범위로 보여 주며, 연봉 5,000만원이면 2,000만~3,500만원입니다. 할부금에 입력한 주유(충전)비와 보험료를 더한 금액이 월 실수령액(세전의 85%로 가정)의 20%를 넘는 차량에는 '주의'를 표시합니다. 취득세·자동차세·정비비는 이 합계에 들어 있지 않으니 따로 더해 보세요.",
  },
  {
  question: "캐피탈 할부와 카드 할부, 어느 쪽이 유리한가요?",
  answer:
- "통상 신용도가 좋다면 은행 오토론·제조사 전속 금융(현대캐피탈 등)이 캐피탈·카드 할부보다 금리가 낮은 편입니다. 카드 할부는 한도·기간 제약이 있는 대신 캐시백 프로모션이 있을 수 있습니다. 같은 기간이라도 금리 1%p 차이로 총 이자가 수십만 원 달라지므로, 견적 단계에서 2~3곳 이상 금리를 비교하세요.",
+ "차종·기간·신용도와 할인 행사에 따라 달라서 어느 한쪽이 항상 유리하지는 않습니다. 금리만 보지 말고 할인·캐시백과 수수료까지 넣은 총 납부액으로 비교하세요. 3,000만원을 60개월로 갚는 경우 연 5.5%와 6.5%의 총 이자 차이는 약 84만원입니다. 여신금융회사별 자동차 할부 조건은 여신금융협회 공시정보포털에서 검색해 비교할 수 있습니다.",
  },
  {
  question: "선수금(선납금)을 늘리면 얼마나 이득인가요?",
  answer:
- "선수금을 늘리면 대출 원금이 줄어 월 납부액과 총 이자가 함께 감소합니다. 3,000만원 차량을 연 5.5% 60개월 할부로 살 때 선수금을 0원에서 1,000만원으로 늘리면 총 이자가 약 150만원 줄어듭니다. 다만 비상금까지 선수금에 넣는 것은 위험하므로, 생활비 3~6개월치는 남겨두는 것을 권장합니다.",
+ "선수금을 늘리면 대출 원금이 줄어 월 납부액과 총 이자가 함께 감소합니다. 3,000만원 차량을 연 5.5% 60개월 할부로 살 때 선수금을 0원에서 1,000만원으로 늘리면 총 이자가 약 146만원 줄어듭니다. 이 계산기에는 선수금 입력란이 없어 목록의 월 할부금은 전액 할부 기준입니다. 다만 비상금까지 선수금에 넣는 것은 위험하므로, 생활비 3~6개월치는 남겨두는 것을 권장합니다.",
  },
  {
  question: "60개월 이상 장기 할부의 단점은 무엇인가요?",
@@ -271,6 +274,7 @@ export default function CarLoanPage() {
  max="120"
  step="12"
  value={loanTerm}
+ aria-valuetext={`${loanTerm}개월`}
  onChange={(e) => setLoanTerm(Number(e.target.value))}
  className="w-full accent-primary h-2 bg-secondary rounded-lg appearance-none cursor-pointer"
  />
@@ -291,6 +295,7 @@ export default function CarLoanPage() {
  max="20"
  step="0.1"
  value={interestRate}
+ aria-valuetext={`연 ${interestRate}%`}
  onChange={(e) => setInterestRate(Number(e.target.value))}
  className="w-full accent-primary h-2 bg-secondary rounded-lg appearance-none cursor-pointer"
  />
@@ -362,7 +367,7 @@ export default function CarLoanPage() {
  <span className="text-xl">원</span>
  </div>
  <p className="mt-4 text-sm opacity-80 bg-white/10 inline-block px-3 py-1 rounded-full">
- 💡 연봉의 40~70% 구간이 가장 경제적으로 부담 없는 적정선입니다.
+ 💡 연봉의 40~70% 구간입니다.
  </p>
  </div>
  </motion.div>
@@ -478,7 +483,7 @@ export default function CarLoanPage() {
  <Gauge className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
  <p className="text-lg text-muted-foreground">
  추천할 수 있는 차량이 없습니다. <br />
- 연봉을 조금 더 올려보시거나, 할부 기간을 늘려보세요!
+ 연봉을 조금 더 올려보세요!
  </p>
  </div>
  )}
