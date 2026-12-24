@@ -90,12 +90,21 @@ test("build-generated crawler files bypass the Worker only while they stay stati
   }
 });
 
-test("apple-touch-icon defaults are real 180x180 PNGs with long immutable cache", () => {
+test("apple-touch-icon defaults are real 180x180 PNGs", () => {
   for (const path of ["/apple-touch-icon.png", "/apple-touch-icon-precomposed.png"]) {
     const png = readFileSync(publicFile(path));
     assert.equal(png.subarray(1, 4).toString("latin1"), "PNG", `${path} must be a PNG`);
     assert.equal(png.readUInt32BE(16), 180, `${path} width`);
     assert.equal(png.readUInt32BE(20), 180, `${path} height`);
-    assert.deepEqual(headerRules.get(path), ["Cache-Control: public, max-age=31536000, immutable"]);
+    assert.deepEqual(headerRules.get(path), ["Cache-Control: public, max-age=86400"]);
+  }
+});
+
+// The brand files keep their names when the picture changes (search engines ask for a stable favicon URL),
+// so a one-year immutable copy would keep showing the previous logo.
+test("brand files that keep their name are cached for one day, not forever", () => {
+  for (const path of ["/favicon.svg", "/logo.svg", "/logo-full.png", "/icon-192.png", "/icon-512.png", "/icon-maskable-192.png",
+    "/icon-maskable-512.png", "/og-default.png", "/manifest.webmanifest"]) {
+    assert.deepEqual(headerRules.get(path), ["Cache-Control: public, max-age=86400"], path);
   }
 });

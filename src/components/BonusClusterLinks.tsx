@@ -66,7 +66,7 @@ export default function BonusClusterLinks({ currentSlug }: Props) {
         <Gift className="w-5 h-5 text-primary" aria-hidden />
         다른 회사 성과급도 계산해 보세요
       </h2>
-      <div className="grid sm:grid-cols-2 gap-3">
+      <div className="ms-rise-list grid sm:grid-cols-2 gap-3">
         {cards.slice(0, 4).map((card) => (
           <Link
             key={card.href}

@@ -60,7 +60,7 @@ export default function CompanyRelatedJobs({
         <Briefcase size={18} className="text-electric flex-shrink-0" />
         {hub.name} 업계 주요 직업 연봉
       </h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <div className="ms-rise-list grid grid-cols-1 sm:grid-cols-2 gap-2">
         {hub.jobs.map((job) => (
           <Link
             key={job.slug}

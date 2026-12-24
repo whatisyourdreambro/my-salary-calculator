@@ -2,19 +2,21 @@
 
 "use client";
 
-import React from "react";
+import type { CSSProperties } from "react";
 import Link from "@/components/AppLink";
 import { ChevronRight, ReceiptText } from "lucide-react";
 import { InArticleAd } from "./AdPlacement";
 interface DeductionItemProps {
  label: string;
  value: number;
+ /** 이 항목이 공제 합계에서 차지하는 몫(0~1). 줄 아래 2px 선으로만 보이고 높이는 차지하지 않는다. */
+ share: number;
  iconBg: string;
  iconColor: string;
 }
 
-const DeductionItem = ({ label, value, iconBg, iconColor }: DeductionItemProps) => (
- <div className="flex flex-wrap items-center justify-between gap-3 py-4">
+const DeductionItem = ({ label, value, share, iconBg, iconColor }: DeductionItemProps) => (
+ <div className="ms-share-row flex flex-wrap items-center justify-between gap-3 py-4" style={{ "--share": share } as CSSProperties}>
  <dt className="flex items-center gap-3">
  <div className={`w-10 h-10 rounded-[14px] flex items-center justify-center transition-colors ${iconBg}`}>
  <ReceiptText size={20} className={iconColor} aria-hidden="true" />
@@ -54,6 +56,8 @@ export default function SalaryResultCard({
  breakdown,
  stale,
 }: SalaryResultCardProps) {
+ const shareOf = (value: number) => (totalDeduction > 0 ? Math.round((value / totalDeduction) * 1000) / 1000 : 0);
+ const taxes = breakdown.incomeTax + breakdown.localTax;
  return (
  <div className="w-full max-w-lg mx-auto space-y-4">
  <div className="ms-panel">
@@ -70,7 +74,8 @@ export default function SalaryResultCard({
  <div className="flex flex-wrap items-baseline gap-1 mb-6">
  <h2 data-salary-result-summary tabIndex={-1} aria-label={`예상 월 실수령액 ${monthlyNet.toLocaleString("ko-KR")}원`}
  className="scroll-mt-24 text-[clamp(1.75rem,6vw,2.75rem)] leading-tight font-bold text-foreground font-mono-tabular tracking-tight break-all">
- <span>{monthlyNet.toLocaleString("ko-KR")}</span>
+ {/* 다시 계산하면 금액이 잠깐 흐렸다가 또렷해진다(투명도만, 자리 이동 0). 서버 렌더 화면은 종전 HTML 그대로다. */}
+ <span key={monthlyNet} className={stale === undefined ? undefined : "ms-result-tick"}>{monthlyNet.toLocaleString("ko-KR")}</span>
  </h2>
  <span className="text-xl font-semibold text-foreground">원</span>
  </div>
@@ -93,12 +98,12 @@ export default function SalaryResultCard({
  </div>
 
  <dl className="divide-y divide-border">
- <DeductionItem label="국민연금" value={breakdown.pension} iconBg="bg-secondary" iconColor="text-link" />
- <DeductionItem label="건강보험" value={breakdown.health} iconBg="bg-secondary" iconColor="text-link" />
+ <DeductionItem label="국민연금" value={breakdown.pension} share={shareOf(breakdown.pension)} iconBg="bg-secondary" iconColor="text-link" />
+ <DeductionItem label="건강보험" value={breakdown.health} share={shareOf(breakdown.health)} iconBg="bg-secondary" iconColor="text-link" />
  {/* 장기요양보험 행 — 누락 시 항목 합 ≠ 총 공제액 (2026-08-30 감사 수정) */}
- <DeductionItem label="장기요양보험" value={breakdown.longTermCare} iconBg="bg-secondary" iconColor="text-link" />
- <DeductionItem label="고용보험" value={breakdown.employment} iconBg="bg-secondary" iconColor="text-link" />
- <DeductionItem label="소득세·지방소득세" value={breakdown.incomeTax + breakdown.localTax} iconBg="bg-secondary" iconColor="text-link" />
+ <DeductionItem label="장기요양보험" value={breakdown.longTermCare} share={shareOf(breakdown.longTermCare)} iconBg="bg-secondary" iconColor="text-link" />
+ <DeductionItem label="고용보험" value={breakdown.employment} share={shareOf(breakdown.employment)} iconBg="bg-secondary" iconColor="text-link" />
+ <DeductionItem label="소득세·지방소득세" value={taxes} share={shareOf(taxes)} iconBg="bg-secondary" iconColor="text-link" />
  </dl>
 
  {/* 국민연금 공제액 → 예상수령액 페이지 동선 (2026-07-16 — 7월 상한 재산정 시즌 갭 해소) */}

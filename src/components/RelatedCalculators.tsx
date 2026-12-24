@@ -87,7 +87,7 @@ export default function RelatedCalculators({
  <h2 className="text-lg font-black text-navy mb-4 px-1">
  {title}
  </h2>
- <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+ <div className="ms-rise-list grid grid-cols-2 md:grid-cols-4 gap-3">
  {items.map((item) => {
  const Icon = item.icon ? ICON_MAP[item.icon] || Calculator : Calculator;
  return (

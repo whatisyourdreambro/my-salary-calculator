@@ -20,41 +20,44 @@
 /manifest.webmanifest
   Cache-Control: public, max-age=86400
 
+# 로고·아이콘은 파일 이름을 바꾸지 않고 그림만 바꾼다(네이버·구글: 파비콘 주소를 자주 바꾸지 말 것). 그래서 '1년 불변'이면
+# 새 로고를 게시해도 옛 그림이 1년까지 남는다(2026-12-25 실측 68일). 하루로 두고, 그림을 바꾼 게시 직후에는 이 파일들의
+# 주소만 골라 Cloudflare 캐시를 비운다.
 /favicon.svg
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 /grid.svg
   Cache-Control: public, max-age=31536000, immutable
 
 /logo.svg
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 /logo-full.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
-# 기본 OG 카드(구 /opengraph-image 엣지 렌더 대체, 2026-09-23). 디자인 변경 시 파일명 교체 전제로 1일 캐시.
+# 기본 OG 카드(구 /opengraph-image 엣지 렌더 대체, 2026-09-23). 이름은 그대로 두고 1일 캐시 — 그림을 바꾸면 위 아이콘처럼 주소로 비운다.
 /og-default.png
   Cache-Control: public, max-age=86400
 
 /icon-192.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 /icon-512.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 /icon-maskable-192.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 /icon-maskable-512.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 # iOS·메신저 스크래퍼가 선언과 무관하게 루트 기본 경로를 조회한다(2026-09-25 STAB-11).
 # 파일이 없던 때는 Worker 를 거쳐 431KB 전역 404 HTML 을 받았다. icon-512.png 를 180x180 으로 축소한 정적 파일.
 /apple-touch-icon.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 /apple-touch-icon-precomposed.png
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=86400
 
 /b112e39a5933ca97201c83a7c5d7d91e.txt
   Cache-Control: public, max-age=86400

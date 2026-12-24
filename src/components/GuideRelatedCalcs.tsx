@@ -43,7 +43,7 @@ export default function GuideRelatedCalcs({
       <h2 className="text-lg font-black text-navy mb-4 px-1">
         이 가이드와 함께 쓰면 좋은 계산기
       </h2>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="ms-rise-list grid grid-cols-2 md:grid-cols-4 gap-3">
         {calcs.map((calc) => (
           <Link
             key={calc.slug}

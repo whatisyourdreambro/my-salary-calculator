@@ -367,6 +367,8 @@
 }
 .ms-button:not(:disabled, [aria-disabled="true"]):active,
 .btn-primary:not(:disabled):active, .btn-secondary:not(:disabled):active, .btn-ghost:not(:disabled):active { transform: translateY(1px); }
+/* Touch screens have no hover, so a tapped card answers with a slight press. */
+@media (hover: none) { .ms-interactive:active, .hover-lift:active { transform: scale(0.985); } }
 
 @supports (height: 100dvh) { .min-h-screen { min-height: 100dvh; } }
 @media (min-width: 768px) { .hero-section { min-height: 80vh; } }
@@ -401,7 +403,50 @@
 .search-panel-in { animation: search-fade-in 180ms ease-out backwards; }
 .ms-logo-icon { transform-box: fill-box; transform-origin: center; transition: transform var(--motion-normal) var(--motion-ease); }
 .ms-logo-word { transition: transform var(--motion-normal) var(--motion-ease); }
+/* Home hero mark: out of flow, so the hero, the title and the ad below keep their exact size and place.
+   Below 352px there is no free room beside the title, so it is not shown. */
+.ms-hero-mark { position: absolute; z-index: -1; display: none; pointer-events: none; }
+.ms-hero-mark img { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (min-width: 352px) {
+  .ms-hero-mark { display: block; right: -0.5rem; top: 0.25rem; width: clamp(4.75rem, calc(100vw - 17.25rem), 9rem); aspect-ratio: 1; }
+}
+@media (min-width: 640px) { .ms-hero-mark { right: 0; top: -0.5rem; width: 10rem; } }
+@media (min-width: 768px) { .ms-hero-mark { width: 11rem; } }
+@media (min-width: 1024px) { .ms-hero-mark { top: -1rem; right: 2.5rem; width: 12.5rem; } }
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { .ms-hero-mark { pointer-events: auto; } }
+@media print { .ms-hero-mark { display: none; } }
+/* Link cards below the content rise a little while they scroll into view. Pure CSS scroll timeline: no script, no
+   layout change, and never hidden (they start at 55% opacity). Use only on lists that hold links, never on a list or
+   wrapper that contains an ad, a form or a position:fixed child. Only a and li children move, so an element that a
+   third-party script inserts into the list is never faded or shifted. */
+@keyframes ms-rise { from { opacity: 0.55; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes ms-grow-x { from { transform: scaleX(0.04); } to { transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (update: fast) {
+    .ms-rise-list > :is(a, li) { animation: ms-rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    .ms-grow-x { transform-origin: left center; animation: ms-grow-x linear backwards; animation-timeline: view(); animation-range: entry 10% cover 28%; }
+  }
+}
+/* The two won bars of the header logo grow in once per page load. Only a transform inside the picture changes. */
+@keyframes ms-logo-bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ms-logo-bar { transform-box: fill-box; transform-origin: 0 50%; animation: ms-logo-bar-in 420ms ease-out 120ms backwards; }
+.ms-logo-bar-2 { animation-delay: 220ms; }
+footer .ms-logo-bar { animation: none; }
 .dark .ms-logo-word-money { fill: hsl(var(--foreground)); }
+.dark .ms-logo-word-salary { fill: hsl(var(--link)); }
+/* A recalculated amount fades in for a moment. Opacity only: the digits keep their place, so nothing below moves. */
+@keyframes ms-result-tick { from { opacity: 0.25; } to { opacity: 1; } }
+.ms-result-tick { animation: ms-result-tick 240ms ease-out backwards; }
+/* Share of the total deduction, drawn over the row divider. It takes no height. */
+.ms-share-row { position: relative; }
+.ms-share-row::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: hsl(var(--link) / 0.45); transform: scaleX(var(--share, 0)); transform-origin: 0 50%;
+  transition: transform 320ms var(--motion-ease);
+}
+/* The small arrow above the salary tables rises once. Never animate the table header itself: the table overlaps it. */
+@keyframes ms-icon-rise { from { opacity: 0; transform: translate(-4px, 4px); } to { opacity: 1; transform: none; } }
+.ms-icon-rise { animation: ms-icon-rise 360ms ease-out 80ms backwards; }
 @media (hover: hover) and (pointer: fine) {
   .ms-logo:hover .ms-logo-icon { transform: scale(1.04); }
   .ms-logo:hover .ms-logo-word-money { transform: translateY(-1px); }
@@ -435,6 +480,7 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;

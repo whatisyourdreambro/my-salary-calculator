@@ -1,7 +1,8 @@
 // src/components/Logo.tsx
 //
-// 머니샐러리 로고 — 그라데이션 + 부드러운 마운트 모션 + 호버 인터랙션.
-// SSR 친화 (정적 SVG 첫 렌더 → CSS 애니메이션). letter-by-letter 대신 안정적인 워드 단위 모션.
+// 머니샐러리 로고 — 원화 기호(₩)를 뒤집은 M. 파란 둥근 타일 위에 흰 M 과 가로 두 줄(2026-12-25 새 로고).
+// 같은 좌표를 scripts/brand/gen-brand-assets.mjs 가 파비콘·앱 아이콘·공유 그림에 쓴다. 한쪽만 바꾸지 말 것(brandMark.test.ts).
+// SSR 친화 (정적 SVG 첫 렌더 → CSS 애니메이션). viewBox·타일 칸(28×28)·글자 자리는 종전과 같아 머리글 크기가 변하지 않는다.
 // 2026-08-26 Phase 4: framer-motion → CSS 키프레임(globals.css .ms-logo-*) 전환 —
 // Logo 는 Header 를 통해 전 페이지 셸에 실리므로 framer import 금지.
 
@@ -40,7 +41,7 @@ export default function Logo({
         {/* M 아이콘 그라데이션 — 일렉트릭 블루 → 라이트 인디고 */}
         <linearGradient id={iconGradId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#0145F2" />
-          <stop offset="100%" stopColor="#5B7FFF" />
+          <stop offset="100%" stopColor="#2F62FF" />
         </linearGradient>
         {/* Salary 텍스트 그라데이션 — 일렉트릭 → 인디고 */}
         <linearGradient id={salaryGradId} x1="0%" y1="0%" x2="100%" y2="0%">
@@ -49,28 +50,28 @@ export default function Logo({
         </linearGradient>
       </defs>
 
-      {/* 파란 사각형 + M 모양 아이콘 — 호버 시 미세 확대 */}
+      {/* 파란 타일 + 흰 M + 원화 두 줄 — 줄은 처음 열릴 때 왼쪽에서 그려진다(globals.css .ms-logo-bar) */}
       <g className="ms-logo-icon">
         <rect
           x="0"
           y="2"
           width="28"
           height="28"
-          rx="7"
+          rx="8"
           fill={`url(#${iconGradId})`}
           className="ms-logo-rect"
         />
-        {/* 상단 subtle gloss */}
-        <rect x="0" y="2" width="28" height="14" rx="7" fill="white" opacity="0.08" />
-        <path
-          d="M7 22L14 12L21 22"
+        <g
+          transform="translate(0 2)"
+          fill="none"
           stroke="#ffffff"
-          strokeWidth="2.8"
           strokeLinecap="round"
           strokeLinejoin="round"
-          fill="none"
-          className="ms-logo-path"
-        />
+        >
+          <path d="M7.5 20.7V7.5L14 19L20.5 7.5V20.7" strokeWidth="2.7" className="ms-logo-path" />
+          <path d="M4.4 12.1H23.6" strokeWidth="1.35" className="ms-logo-bar" />
+          <path d="M4.4 15.6H23.6" strokeWidth="1.35" className="ms-logo-bar ms-logo-bar-2" />
+        </g>
       </g>
 
       {showText && (

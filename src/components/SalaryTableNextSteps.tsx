@@ -12,7 +12,7 @@ export default function SalaryTableNextSteps({ year, unit }: { year: 2026 | 2027
   return <section data-msy-module="salary-table-comparison" className="mx-auto my-10 max-w-5xl rounded-2xl border border-border bg-background p-6 text-foreground">
     <h2 className="text-xl font-bold">급여 단위와 적용 연도를 함께 비교하세요</h2>
     <p className="mt-3 text-sm leading-6 text-muted-foreground">급여 단위가 달라지면 근무시간과 환산 조건도 달라집니다. 다음 표에서 각 계산의 전제를 확인하세요. 2027년 표는 확정 전 항목을 가정한 참고용 전망입니다.</p>
-    <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+    <ul className="ms-rise-list mt-5 grid gap-5 sm:grid-cols-2">
       {Object.entries(units).filter(([key]) => key !== unit).map(([key, item]) => <li key={key}>
         <Link href={`/table/${year}/${key}`} className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4">{year} {item.title} 실수령액 표 →</Link>
         <p className="text-sm leading-6 text-muted-foreground">{item.reason}</p>

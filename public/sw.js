@@ -8,16 +8,18 @@
 // - 광고·GA·카카오 등 cross-origin 요청은 일절 가로채지 않는다 (respondWith 미호출
 //   → 브라우저 기본 네트워크 동작). ★광고 코드 불가침 원칙.
 
-const CACHE_NAME = "msy-static-v3"; // ★sw 수정 시 버전 올릴 것 (activate가 구 캐시 삭제)
+const CACHE_NAME = "msy-static-v4"; // ★sw 수정 시 버전 올릴 것 (activate가 구 캐시 삭제)
 // v2 (2026-09-05): manifest 수정(start_url utm·연말정산 바로가기 /year-end-tax) 반영 —
 // /manifest.webmanifest 는 cache-first 라 버전을 올려야 설치된 클라이언트가 새 manifest 를 받는다.
 // v3 (2026-09-25): manifest 문구 정리(개수 주장 삭제) 반영 + 탐색 요청 SW 우회(Static Routing)
 // + 캐시 상한(MAX_ENTRIES). 구 v2 캐시(배포마다 쌓인 해시 청크)는 activate 에서 한 번 비운다.
+// v4 (2026-12-25): 새 로고·연도 없는 앱 이름 반영. /favicon.ico 는 캐시 목록에서 뺐다 — 해시 이름이 아니라
+// 한 번 저장하면 로고를 바꿔도 옛 그림이 계속 나왔다(서버가 must-revalidate 로 직접 답한다).
 
 // /fonts/ 프리픽스는 제거(2026-08-30) — 폰트는 /_next/static/media 로 서빙되어
 // /fonts/ 는 실존하지 않는 죽은 경로였다 (next/font 로컬 폰트 파이프라인).
 const STATIC_PATH_PREFIXES = ["/_next/static/"];
-const STATIC_EXACT = ["/manifest.webmanifest", "/favicon.ico"];
+const STATIC_EXACT = ["/manifest.webmanifest"];
 
 // 캐시 상한 — 배포마다 청크 해시가 바뀌어 cache-first 캐시가 끝없이 커지던 문제 대응.
 // cache.keys() 는 삽입 순서라 앞쪽(오래 전에 넣은 것)부터 지운다. 지워진 청크가 다시

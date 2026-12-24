@@ -24,7 +24,7 @@ export default function TableHero({ badgeText, title, description, tableOverlap 
  <div className="ms-page max-w-5xl">
  {/* 배지 */}
  <div className={`ms-eyebrow ${blockGap} inline-flex items-center gap-2`}>
- <TrendingUp className="h-4 w-4" aria-hidden="true" />
+ <TrendingUp className="ms-icon-rise h-4 w-4" aria-hidden="true" />
  <span>{badgeText}</span>
  </div>
 

@@ -25,7 +25,8 @@ import { organizationLd, webSiteLd } from "@/lib/structuredData";
 import { RSS_FEED_ALTERNATES } from "@/lib/seo";
 
 // 기본 OG 카드 — 종전 /opengraph-image 엣지 렌더 결과를 1회 저장한 정적 파일(1200×630).
-// 디자인을 바꾸면 파일명을 함께 바꿀 것(SNS 스크래퍼·CDN 이 URL 단위로 캐시).
+// 2026-12-25 새 로고 그림으로 교체(연도 문구 없음). 파일 이름은 그대로 두었다 — SNS 스크래퍼는 URL 단위로 캐시하므로
+// 그림을 바꾼 게시 뒤에는 카카오 공유 미리보기 캐시만 홈 주소로 비운다.
 const OG_DEFAULT_IMAGE = "https://www.moneysalary.com/og-default.png";
 
 export const viewport: Viewport = {
@@ -79,7 +80,8 @@ export const metadata: Metadata = {
       { url: process.env.MSY_QA_MODE === "1" ? "/favicon.ico" : "https://www.moneysalary.com/favicon.ico", sizes: "any" },
       { url: process.env.MSY_QA_MODE === "1" ? "/favicon.svg" : "https://www.moneysalary.com/favicon.svg", type: "image/svg+xml" },
     ],
-    apple: [{ url: process.env.MSY_QA_MODE === "1" ? "/icon-192.png" : "https://www.moneysalary.com/icon-192.png", sizes: "192x192", type: "image/png" }],
+    // 아이폰 홈 화면은 투명 모서리를 검게 칠한다 → 모서리까지 파란 180×180 파일을 가리킨다(2026-12-25).
+    apple: [{ url: process.env.MSY_QA_MODE === "1" ? "/apple-touch-icon.png" : "https://www.moneysalary.com/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   // src/app/manifest.json(매 요청 Worker 경유) → public/manifest.webmanifest 정적
   // 서빙 전환(2026-08-10, 요청 한도 대응). _routes.json 에서 Worker 우회 처리.
@@ -111,7 +113,7 @@ export const metadata: Metadata = {
         url: OG_DEFAULT_IMAGE,
         width: 1200,
         height: 630,
-        alt: "머니샐러리 - 2026년 연봉 실수령액 계산기",
+        alt: "머니샐러리 - 연봉 실수령액 계산기",
       },
     ],
   },

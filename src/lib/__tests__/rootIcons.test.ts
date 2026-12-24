@@ -57,12 +57,12 @@ describe("root metadata.icons — 네이버 파비콘 규칙", () => {
     }
   });
 
-  it("파일 경로는 그대로다 (favicon.ico·favicon.svg·icon-192.png) — 파일도 public/ 에 있다", () => {
+  it("파일 경로는 favicon.ico·favicon.svg·apple-touch-icon.png(모서리가 투명하지 않은 180px) — 파일도 public/ 에 있다", () => {
     expect(icons.icon?.map((e) => pathOf(e.url))).toEqual(["/favicon.ico", "/favicon.svg"]);
-    expect(icons.apple?.map((e) => pathOf(e.url))).toEqual(["/icon-192.png"]);
+    expect(icons.apple?.map((e) => pathOf(e.url))).toEqual(["/apple-touch-icon.png"]);
     expect(icons.icon?.[0]).toMatchObject({ sizes: "any" });
     expect(icons.icon?.[1]).toMatchObject({ type: "image/svg+xml" });
-    expect(icons.apple?.[0]).toMatchObject({ sizes: "192x192", type: "image/png" });
+    expect(icons.apple?.[0]).toMatchObject({ sizes: "180x180", type: "image/png" });
     for (const p of new Set(all().map((e) => pathOf(e.url)))) {
       expect(existsSync(join(process.cwd(), "public", p)), `public${p}`).toBe(true);
     }
@@ -95,7 +95,7 @@ describe("root metadata.icons — 네이버 파비콘 규칙", () => {
     const links = [...html.matchAll(/<link ([^>]*)\/?>/g)].map((m) => m[1]);
     expect(links[0]).toContain(`rel="shortcut icon" href="${ORIGIN}/favicon.ico"`);
     expect(html).toContain(`<link rel="shortcut icon" href="${ORIGIN}/favicon.ico"/>`);
-    expect(html).toContain(`<link rel="apple-touch-icon" href="${ORIGIN}/icon-192.png"`);
+    expect(html).toContain(`<link rel="apple-touch-icon" href="${ORIGIN}/apple-touch-icon.png"`);
     expect(html).not.toMatch(/href="\//);
     const rels = links.map((l) => l.match(/rel="([^"]+)"/)?.[1]);
     expect(rels.filter((r) => r === "shortcut icon")).toHaveLength(1);
@@ -108,7 +108,7 @@ describe("root metadata.icons — 네이버 파비콘 규칙", () => {
     const { IconsMetadata } = require("next/dist/lib/metadata/generate/icons") as { IconsMetadata: (props: { icons: unknown }) => ReactNode };
     const html = renderToStaticMarkup(createElement(Fragment, null, Children.toArray(IconsMetadata({ icons: resolveIcons(qaIcons) }))));
     expect([...html.matchAll(/href="([^"]+)"/g)].map(match => match[1]))
-      .toEqual(["/favicon.ico", "/favicon.ico", "/favicon.svg", "/icon-192.png"]);
+      .toEqual(["/favicon.ico", "/favicon.ico", "/favicon.svg", "/apple-touch-icon.png"]);
     expect(html).not.toContain(ORIGIN);
     for (const nonQa of [undefined, "0", "true", "on"]) expect(readRootIcons(nonQa)).toEqual(readRootIcons());
   });

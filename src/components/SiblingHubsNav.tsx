@@ -48,7 +48,7 @@ export default function SiblingHubsNav({
         </h2>
         <p className="text-xs text-faint-blue dark:text-canvas-400">{subtitle}</p>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="ms-rise-list grid grid-cols-2 md:grid-cols-4 gap-3">
         {siblings.map((h) => {
           const Icon = h.icon;
           return (

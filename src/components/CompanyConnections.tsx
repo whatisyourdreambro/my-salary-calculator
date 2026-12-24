@@ -51,7 +51,7 @@ export default function CompanyConnections({ company }: { company: CompanyProfil
             <GitCompare size={16} className="text-electric" />
             경쟁사와 연봉 1:1 비교
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="ms-rise-list grid grid-cols-1 sm:grid-cols-2 gap-2">
             {comparePairs.map((p) => {
               const otherId = p.aId === company.id ? p.bId : p.aId;
               const other = companyRepository.getById(otherId);

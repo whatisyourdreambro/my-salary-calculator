@@ -172,10 +172,17 @@ describe("service worker fetch — static-only cache-first", () => {
   it("falls back to the network when the cache store cannot be opened", async () => {
     const { listeners, caches, fetch } = loadWorker();
     caches.failOpen = true;
-    const { event, responded } = fetchEvent(get("/favicon.ico"));
+    const { event, responded } = fetchEvent(get("/_next/static/chunks/app.js"));
     listeners.fetch(event);
     expect((await responded[0]).status).toBe(200);
     expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves /favicon.ico to the network so a new logo is not hidden by an old copy", () => {
+    const { listeners } = loadWorker();
+    const { event, responded } = fetchEvent(get("/favicon.ico"));
+    listeners.fetch(event);
+    expect(responded).toHaveLength(0);
   });
 
   it("trims the static cache to the newest 300 entries after a put", async () => {
@@ -195,9 +202,9 @@ describe("service worker fetch — static-only cache-first", () => {
 
 describe("service worker activate", () => {
   it("bumps the cache version, drops old caches, trims the current one and claims clients", async () => {
-    expect(CACHE_NAME).toBe("msy-static-v3");
+    expect(CACHE_NAME).toBe("msy-static-v4");
     const { listeners, caches, self } = loadWorker();
-    const old = await caches.open("msy-static-v2");
+    const old = await caches.open("msy-static-v3");
     await old.put(get("/_next/static/chunks/stale.js"), new Response("x"));
     const current = await caches.open(CACHE_NAME);
     for (let i = 0; i < 320; i += 1) await current.put(get(`/_next/static/chunks/c-${i}.js`), new Response("x"));
@@ -224,6 +231,8 @@ describe("PWA manifests", () => {
   it("makes no tool-count or 'latest law' claims that drift from the live catalogue", () => {
     const text = JSON.stringify([ko.name, ko.description, ko.shortcuts, en.name, en.description, en.shortcuts]);
     expect(text).not.toMatch(/최신 세법|\d+\s*(?:가지|개|종)|\d+\+?\s*(?:tools|calculators)/i);
+    // 정적 파일이라 빌드 날짜로 바뀌지 않는다 — 연도를 적으면 새해부터 옛 연도로 설치된다(2026-12-25)
+    expect(text).not.toMatch(/20\d\d/);
     const calc = ko.shortcuts.find((s: { url: string }) => s.url === "/calc");
     expect(calc).toMatchObject({ name: "계산기 모음", description: "대출·보험·세금·투자 계산기" });
   });

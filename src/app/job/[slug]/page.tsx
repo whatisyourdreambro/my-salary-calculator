@@ -113,7 +113,7 @@ function SalaryBar({ value, max }: { value: number; max: number }) {
   return (
     <div className="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2 mt-1">
       <div
-        className="bg-blue-500 dark:bg-blue-400 h-2 rounded-full transition-all"
+        className="ms-grow-x bg-blue-500 dark:bg-blue-400 h-2 rounded-full transition-all"
         style={{ width: `${pct}%` }}
       />
     </div>

@@ -230,7 +230,7 @@ export default function NextActions({
  return (
  <section className={`mt-8 ${className}`}>
  <h3 className="text-sm font-black text-navy mb-3 px-1">다음 단계로</h3>
- <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+ <div className="ms-rise-list grid grid-cols-1 sm:grid-cols-3 gap-3">
  {actions.map((action) => {
  const Icon = action.icon;
  return (

@@ -63,7 +63,7 @@ export default function RelatedCompanies({
         <Building2 size={20} className="text-electric" />
         <h2 className="text-lg font-black text-navy dark:text-canvas-50">{title}</h2>
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div className="ms-rise-list grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {candidates.map((c) => {
           const entry = totalEntry(c);
           return (

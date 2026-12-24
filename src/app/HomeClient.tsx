@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, Calculator, BookOpen } from "lucide-react";
 import Link from "@/components/AppLink";
 import HeroBadge from "@/components/HeroBadge";
+import HeroBrandMotion from "@/components/home/HeroBrandMotion";
 import DeferredHomeCalculator from "@/components/home/DeferredHomeCalculator";
 import HomeWorkClockSection from "@/components/home/HomeWorkClockSection";
 import IslandBoundary, { IslandFallback } from "@/components/IslandBoundary";
@@ -52,7 +53,7 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
     {/* Title, explanation and anchor are present before client hydration. */}
     <section className="border-b border-border bg-background pb-10 pt-28 sm:pb-14 sm:pt-36" aria-labelledby="home-title">
       <div className="page-width">
-        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
+        <div className="relative isolate grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
           <div className="min-w-0 max-w-3xl">
             <p className="ms-eyebrow mb-5"><HeroBadge /></p>
             <h1 id="home-title" className="text-[clamp(2.125rem,5.4vw,4rem)] font-bold leading-[1.15] tracking-[-0.045em]">
@@ -70,6 +71,8 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
               <span className="mt-0.5 text-xs font-semibold tabular-nums text-muted-foreground" aria-hidden="true">{number}</span><div><p className="text-sm font-semibold">{title}</p><p className="mt-1 text-xs leading-5 text-muted-foreground">{text}</p></div>
             </li>)}
           </ol>
+          {/* 새 로고 장식 — 절대 위치라 이 칸·아래 첫 광고의 높이와 자리를 바꾸지 않는다 */}
+          <HeroBrandMotion />
         </div>
       </div>
     </section>

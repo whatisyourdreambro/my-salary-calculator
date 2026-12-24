@@ -30,7 +30,7 @@ export default function RelatedGuides({
         <BookOpen size={20} className="text-electric" />
         <h2 className="text-lg font-black text-navy dark:text-canvas-50">{title}</h2>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div className="ms-rise-list grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {items.map((g) => (
           <Link
             key={g.slug}

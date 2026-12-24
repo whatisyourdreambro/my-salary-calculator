@@ -1,7 +1,7 @@
 {
-  "name": "머니샐러리 — 2026 연봉 실수령액 계산기",
+  "name": "머니샐러리 — 연봉 실수령액 계산기",
   "short_name": "머니샐러리",
-  "description": "2026년 세법 기준 연봉 실수령액·4대보험·연말정산 계산기와 금융 계산기 모음(무료).",
+  "description": "연봉 실수령액·4대보험·연말정산 계산기와 금융 계산기 모음(무료).",
   "id": "/",
   "start_url": "/?utm_source=pwa&utm_medium=homescreen",
   "display": "standalone",
