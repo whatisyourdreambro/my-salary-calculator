@@ -38,6 +38,8 @@ const MODULES: Record<string, string[]> = {
   "src/components/GuideIndexHubLinks.tsx": ["guides-hub-links"],
   // 2026-11-18 R5 AFTERADS(RL-52, 10월 MI-15) — 주제 허브 3곳 MultiplexAd·공유 뒤 새로 추가된 계산기·안내
   "src/app/hub/[id]/page.tsx": ["hub-after-ads"],
+  // 2026-12-25 회사·비교 페이지 비교·성과급·순위 링크와 공시 평균연봉 표 — salary-db/layout 의 PageFooterAds 아래
+  "src/components/CompanyNextSteps.tsx": ["company-after-ads"],
   // 2026-11-01 G4 '만든 사람과 확인 방법' — 핵심 페이지·layout 맨 끝(모든 광고 아래), /about·/contact 링크 2개
   "src/components/EditorialTrustNote.tsx": ["editorial-trust-note"],
   // 2026-11-15 RL-12 T14f (10월 c5ef14c80 W3-I RPM-08) — 봉급표 2026 4쪽의 기존 교차 링크·전체표 각주 링크에 링크 단위로 단다.
@@ -113,6 +115,7 @@ const P1_FOLLOW_UP_FILES: Record<string, string[]> = {
     "src/components/CompanyFaq.tsx",
     "src/components/RelatedCompanies.tsx",
     "src/components/RelatedCalculators.tsx",
+    "src/components/CompanyNextSteps.tsx", // 2026-12-25 salary-db/layout PageFooterAds 아래(data-msy-module)
     "src/components/EditorialTrustNote.tsx", // 2026-11-01 G4 salary-db/layout 맨 끝 확인 방법 상자(data-msy-module)
   ],
 };
