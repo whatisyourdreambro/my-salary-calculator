@@ -67,6 +67,7 @@ export default function StaffPayTable({ companyName, staff, openRows, note }: Pr
         </details>
       )}
       <p className="text-xs leading-6 text-faint-blue">
+        {open.length > 0 ? "작은 글씨는 직원 수와 평균 근속입니다. " : ""}
         {note ? `${note} ` : ""}등기임원 제외.
         {staff.weighted ? ` 성별 합계는 부문별 값을 직원 수로 가중했습니다${staff.executivesApart ? "(임원 줄은 뺌)" : ""}.` : ""} 출처:{" "}
         <a href={staff.dartUrl} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">

@@ -18,7 +18,7 @@ import { displayTierNarrative } from "@/lib/companyDisplayTier";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { companySalaryTableRow, getOfficialEntryPay } from "@/data/publicEntryPay";
 import StaffPayTable from "@/components/StaffPayTable";
-import { getStaffPayByCompany } from "@/lib/salary-data/staffPay";
+import { getStaffPayByCompany, staffPaySentences } from "@/lib/salary-data/staffPay";
 
 interface Props {
   company: CompanyProfile;
@@ -56,6 +56,10 @@ export default function CompanyNarrative({ company }: Props) {
   const notes = getCompanyPayNotes(company.id);
   // 사업보고서의 남녀·부문별 값 — 아래 확인한 사실에 이미 적은 회사는 되풀이하지 않는다
   const staff = notes?.points.some((point) => /남성|여성|부문별|본부별/.test(point.title + point.text)) ? null : getStaffPayByCompany(company.id);
+  const noteSources = [...(notes?.sources ?? [])];
+  if (staff && !noteSources.some((source) => source.url === staff.dartUrl)) {
+    noteSources.push({ label: `DART ${staff.fiscalYear} 사업보고서`, url: staff.dartUrl });
+  }
   const benchmark = getIndustryBenchmark(company);
   // 업종 평균 대비 신입 차이(%) — 반올림해 0 이면 '0% 낮은' 대신 '같은'(더 긴 말은 특정 폭에서 한 줄 늘어난다)
   const entryVsIndustryPercent = benchmark
@@ -214,9 +218,14 @@ export default function CompanyNarrative({ company }: Props) {
                 <strong className="text-navy dark:text-canvas-50">{point.title}</strong> — {point.text}
               </p>
             ))}
+            {staff && (
+              <p className="!mt-3">
+                <strong className="text-navy dark:text-canvas-50">남녀·부문별 평균 급여</strong> — {staffPaySentences(koName, staff).join(" ")}
+              </p>
+            )}
             <p className="!mt-3 text-xs leading-6 text-faint-blue">
               확인 {notes.checkedOn} · 출처:{" "}
-              {notes.sources.map((source, i) => (
+              {noteSources.map((source, i) => (
                 <span key={source.url}>
                   {i > 0 && " · "}
                   <a href={source.url} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">
@@ -228,7 +237,8 @@ export default function CompanyNarrative({ company }: Props) {
           </>
         )}
 
-        {staff && (
+        {/* 확인한 사실이 있는 회사는 위에서 한 문단으로 끝낸다 — 표까지 넣으면 아래 광고가 내려간다 */}
+        {staff && !notes && (
           <>
             <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
               {++sec}. {koName} 남녀·부문별 평균 급여

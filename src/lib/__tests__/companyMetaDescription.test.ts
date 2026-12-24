@@ -124,6 +124,13 @@ const escapeHtml = (text: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#x27;");
 
+/** 2026-12-25 카드 첫 문단을 짧게 고쳤다(모든 회사에 같은 안내문) — 고정본과 견줄 때만 종전 문장으로 되돌린다. 숫자·괄호 병기는 그대로 옮긴다 */
+const withFixtureIntro = (html: string) => {
+  const now = /만원(\(DART 급여총액÷인원 산정치 [\d,]+만원\))?입니다\. 모든 직급과 연차를 합친 평균이라 위 직급별 연봉표\(머니샐러리 추정치\)와 차이가 날 수 있습니다\. 임원·성과급을 포함하는 범위는 출처마다 다릅니다\./;
+  expect(html).toMatch(now);
+  return html.replace(now, (_, gap = "") =>
+    `만원입니다. 금융감독원 전자공시(DART) 사업보고서·공공기관 알리오 등 공식 공시(또는 이를 인용한 언론 보도)에 기반한 값으로, 임원 제외 여부·성과급 포함 범위 등 산정 기준은 출처에 따라 다를 수 있습니다${gap}. 위 직급별 연봉표는 신입~임원 직급 구조로 나눈 머니샐러리 DB 추정치라, 전 직급·전 연차를 한 번에 평균 낸 공시 수치와는 차이가 날 수 있습니다 — 두 수치를 함께 보면 실제 수준을 더 정확히 가늠할 수 있습니다.`);
+};
 const renderCard = (c: CompanyProfile) =>
   renderToStaticMarkup(createElement(CompanyDisclosedSalary, { company: c }));
 
@@ -442,7 +449,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
       // CM-04(2026-09-29)·A8(hd-ksoe): 지주회사 본사 공시 4곳은 note 한 줄만 같은 폭 지주회사 문구로 바뀌었다 — 종전 note 로
       // 되돌린 HTML 이 고정본과 같아야 한다(카드의 나머지는 바이트 동일). 고정본은 재생성하지 않는다.
       const holdingNote = CM04_HOLDING_NOTE_CHANGE[c.id];
-      const comparable = holdingNote ? html.replace(holdingNote.now, holdingNote.before) : html;
+      const comparable = withFixtureIntro(holdingNote ? html.replace(holdingNote.now, holdingNote.before) : html);
       if (holdingNote) expect(html, c.id).toContain(holdingNote.now);
       expect(sha256(comparable), c.id).toBe(pre.cardSha256[c.id]);
       const oldSource = escapeHtml(pre.disclosedSources[c.id]);
