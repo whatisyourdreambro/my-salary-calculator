@@ -150,7 +150,7 @@ export default function CompanyDetailClient({ company, summary }: {
  icon={Trophy}
  label="문화 참고 지표"
  value={`${company.culture.score}/10`}
- sub="조사 출처 없음"
+ sub="참고용 추정값"
  color="text-primary"
  />
  <StatCard
