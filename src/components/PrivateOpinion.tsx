@@ -83,7 +83,8 @@ export default function PrivateOpinion({ target }: { target: ParticipationTarget
       <p>의견이 비공개로 접수되었습니다. 공개 댓글이나 답변 알림은 제공하지 않습니다.</p>
       <details><summary className="inline-flex min-h-11 cursor-pointer items-center">정정·삭제 요청용 접수 번호</summary><p className="break-all select-all font-mono text-xs">{receipt}</p></details>
     </div> : <form onSubmit={submit} className="mt-3 space-y-3">
-      <fieldset disabled={locked || pending} className="space-y-3 disabled:opacity-75">
+      {/* 새로고침이 필요한 상태에서는 작성 내용을 복사해 둘 수 있게 입력칸을 다시 연다(전송은 restartRequired 가 막는다). */}
+      <fieldset disabled={pending || (locked && !restartRequired)} className="space-y-3 disabled:opacity-75">
         <label htmlFor={fieldId} className="block text-sm font-bold">개선 의견 · 최대 200자</label>
         <textarea id={fieldId} value={body} maxLength={200} rows={4} required
           onChange={event => setBody(event.target.value)}

@@ -25,7 +25,9 @@
 //  - SK하이닉스 PS: 2024년 실적분 1,500%(= PS 1,000% + 특별성과급 500%, 뉴스핌 2025-02-07
 //    https://www.newspim.com/news/view/20250207000985 — 2026-10-23 FAQ 를 구성 그대로 정정), 2025년 실적분 2,964%(2026-02-05 지급,
 //    뉴시스 https://www.newsis.com/view/NISX20260204_0003502924) — 정본 psData PS_HISTORY 와 테스트로 대조.
-//  - 인상폭 표 아래 주석(광고 위)의 1월 1일자 소급은 폭 맞춤 실패로 11/2(결정 12)로 넘기고, 요약의 시나리오 li 에서 3월 소급을 밝힌다.
+//  - 인상폭 표 아래 주석(광고 위)의 1월 1일자 소급은 2026-12-25 에 더 짧은 문장(실제 6.2%·3월 급여부터 소급)으로 고쳤다.
+//    같은 날 히어로 첫 줄의 협상 전 추정(매출 300조·영업이익 50조원대)을 타결 인상률로, 회사 카드 평균 연봉을 2025년 사업보고서 값
+//    (삼성전자 1억 5,800만원·SK하이닉스 1억 8,500만원, seedCompanies disclosed — 뉴시스 2026-03-18)으로 바꿨다. 모두 옛 줄보다 좁다.
 
 import type { Metadata } from "next";
 import ShareSection from "@/components/ShareSection";
@@ -159,7 +161,7 @@ const FAQ_ITEMS = [
  {
  question: "OPI와 TAI는 무엇이 다른가요?",
  answer:
- "OPI는 연 1회, 연봉 대비 %(상한 50%)로 지급되고, TAI는 월 기본급 대비 %로 반기마다 지급됩니다. 노조는 두 제도를 통합·단순화하자는 요구를 지속하고 있습니다.",
+ "OPI는 연 1회, 연봉 대비 %(상한 50%)로 지급되고, TAI는 월 기본급 대비 %로 반기마다 지급됩니다. 2026년 협상 과정에서는 두 제도를 통합·단순화하자는 노조 요구가 쟁점이었습니다.",
  },
  {
  question: "소급분은 언제, 얼마나 들어오나요?",
@@ -169,7 +171,7 @@ const FAQ_ITEMS = [
  {
  question: "SK하이닉스 PS와 비교하면 어떤가요?",
  answer:
- "SK하이닉스 PS는 영업이익 기반으로 연 1회 지급되며 2024년 실적분은 PS 1,000%와 특별성과급 500%(합계 기본급의 1,500%), 2025년 실적분은 PS 2,964%(2026년 2월 5일 지급)였습니다(보도 기준). 삼성전자 OPI는 연봉의 50% 수준이었으며, 회사별 산정 방식 차이로 단순 비교는 어렵습니다. 자세한 비교는 '삼성 vs SK하이닉스 종합 보상 비교' 가이드를 참고하세요.",
+ "SK하이닉스 PS는 영업이익 기반으로 연 1회 지급되며 2024년 실적분은 PS 1,000%와 특별성과급 500%(합계 기본급의 1,500%), 2025년 실적분은 PS 2,964%(2026년 2월 5일 지급)였습니다(보도 기준). 삼성전자 OPI는 2025년 실적분 기준 연봉의 47%(DS), 50%(MX), 12%(VD·생활가전)였습니다(보도 기준). SK하이닉스는 기본급, 삼성전자는 연봉이 기준이라 단순 비교는 어렵습니다. 자세한 비교는 '삼성 vs SK하이닉스 종합 보상 비교' 가이드를 참고하세요.",
  },
 ];
 
@@ -210,8 +212,8 @@ export default function SamsungNegotiation2026Page() {
  </h1>
  <PublishedMeta publishedDate="2026-05-12" updatedDate="2026-09-27" className="mb-2" />
  <p className="guide-tldr text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
- 매출 300조·영업이익 50조원대 회복 시점의 임단협. <br />
- 5가지 핵심 쟁점, 직급별 예상 인상폭, SK하이닉스 비교까지 한눈에.
+ 평균 6.2% 인상(기본 4.1%+성과 2.1%)으로 타결. <br />
+ 5가지 핵심 쟁점, 직급별 인상폭 표, SK하이닉스 비교까지 한눈에.
  </p>
  </div>
 
@@ -246,7 +248,7 @@ export default function SamsungNegotiation2026Page() {
 
  {/* Salary Increase Table */}
  <section className="mb-12">
- <h2 className="text-xl font-black text-navy mb-6">직급별 예상 인상폭</h2>
+ <h2 className="text-xl font-black text-navy mb-6">직급별 인상 가정표</h2>
  <div className="overflow-x-auto rounded-2xl border border-canvas-200">
  <table className="w-full text-sm bg-white">
  <thead className="bg-canvas">
@@ -270,7 +272,7 @@ export default function SamsungNegotiation2026Page() {
  </table>
  </div>
  <p className="text-xs text-muted-blue mt-3">
- ※ 기본 연봉만 반영. OPI/TAI 성과급은 별도. 합의 후 1월 1일자 소급 적용 시 일시 입금.
+ ※ 협상 전 가정표(성과급 제외). 실제는 평균 6.2% 인상, 3월 급여부터 소급.
  </p>
  </section>
 
@@ -289,7 +291,7 @@ export default function SamsungNegotiation2026Page() {
  href={`/guides/${g.slug}`}
  className="group flex flex-col p-5 bg-white rounded-2xl border border-canvas-200 hover:border-electric hover:shadow-md transition-all"
  >
- <span className="text-2xl mb-3">{g.emoji}</span>
+ <span aria-hidden="true" className="text-2xl mb-3">{g.emoji}</span>
  <h3 className="font-bold text-navy text-sm mb-2 leading-tight group-hover:text-electric transition-colors">
  {g.title}
  </h3>
@@ -314,7 +316,7 @@ export default function SamsungNegotiation2026Page() {
  <Building2 className="w-8 h-8 opacity-70 mb-3" />
  <h3 className="text-lg font-black mb-2">삼성전자 회사 프로필</h3>
  <p className="text-sm opacity-90">
- 평균 연봉 1.35억, 직급별 성장표, OPI·TAI 복지 정보
+ 평균 연봉 1.58억(2025년), 직급별 성장표, OPI·TAI
  </p>
  </Link>
  <Link
@@ -324,7 +326,7 @@ export default function SamsungNegotiation2026Page() {
  <Building2 className="w-8 h-8 opacity-70 mb-3" />
  <h3 className="text-lg font-black mb-2">SK하이닉스 회사 프로필</h3>
  <p className="text-sm opacity-90">
- 평균 연봉 1.4억, PS 1,500% 사례, 해피프라이데이 복지
+ 평균 연봉 1.85억, PS 2,964% 지급(2025년분)
  </p>
  </Link>
  </section>
@@ -415,8 +417,7 @@ export default function SamsungNegotiation2026Page() {
  </li>
  <li>
  위 쟁점 카드와 직급별 인상폭 표(5·6·7%)는 협상 전 시나리오입니다. 개인별 인상률은 성과인상률
- 평가에 따라 평균 6.2%와 다를 수 있습니다. 표 아래 주석의 1월 1일자 소급도 협상 전 가정이며, 실제 소급은
- 3월 급여부터입니다.
+ 평가에 따라 평균 6.2%와 다를 수 있습니다.
  </li>
  </ul>
  <p className="mt-4 text-xs text-muted-blue leading-relaxed">

@@ -80,7 +80,7 @@ export const BONUS_CALCS: BonusCalcEntry[] = [
     company: "삼성SDI",
     companyId: "samsung-sdi",
     sector: "배터리·화학·정유",
-    hook: "OPI(0~48%) + TAI 사업부별 (배터리 캐즘 반영)",
+    hook: "OPI(0~48%) + 2026 하반기 TAI 75~100%",
     seasonLabel: "1월 OPI · 7/12월 TAI",
   },
   {
@@ -104,7 +104,7 @@ export const BONUS_CALCS: BonusCalcEntry[] = [
     company: "S-Oil",
     companyId: "s-oil",
     sector: "배터리·화학·정유",
-    hook: "경영성과급 기본급 250% (최대 1,500% 이력)",
+    hook: "2024년분 기본급 250% (최대 1,500% 이력)",
     seasonLabel: "연초 지급",
   },
   {
@@ -145,7 +145,7 @@ export const BONUS_CALCS: BonusCalcEntry[] = [
     company: "현대로템",
     companyId: "hyundai-rotem",
     sector: "자동차·중공업·철강",
-    hook: "임단협 타결안 기본급 450% + 1,620만원",
+    hook: "2025 타결 450% + 1,620만원",
     seasonLabel: "하반기 임단협 시즌",
   },
   {
@@ -153,7 +153,7 @@ export const BONUS_CALCS: BonusCalcEntry[] = [
     company: "HD현대중공업",
     companyId: "hd-hyundai-heavy",
     sector: "자동차·중공업·철강",
-    hook: "조선 슈퍼사이클 600% + 노조 영업이익 30%",
+    hook: "2025년 600% · 2026 타결 200%+1,150만",
     seasonLabel: "연초 지급",
   },
   {
@@ -177,7 +177,7 @@ export const BONUS_CALCS: BonusCalcEntry[] = [
     company: "포스코",
     companyId: "posco",
     sector: "자동차·중공업·철강",
-    hook: "철강 사이클 PI + PS 100~1,000% 시나리오",
+    hook: "PI + PS 100~1,000% · 2026 타결 620만",
     seasonLabel: "연초 지급",
   },
   // ── IT·바이오·공기업 ──
@@ -194,7 +194,7 @@ export const BONUS_CALCS: BonusCalcEntry[] = [
     company: "카카오",
     companyId: "kakao",
     sector: "IT·바이오·공기업",
-    hook: "PI + RSU 47만주 + 격려금 100만",
+    hook: "PI · RSU 47만주 · 격려금 300만",
     seasonLabel: "연초 지급",
   },
   {
@@ -210,7 +210,7 @@ export const BONUS_CALCS: BonusCalcEntry[] = [
     company: "삼성바이오로직스",
     companyId: "samsung-biologics",
     sector: "IT·바이오·공기업",
-    hook: "OPI 연봉 50% 상한 연속 도달 + TAI 100%",
+    hook: "OPI 연봉 50% 3년 연속 + TAI 최대 100%",
     seasonLabel: "1월 OPI · 7/12월 TAI",
   },
   {
@@ -278,12 +278,31 @@ export const BONUS_CALENDAR_2026: Array<{
  *  2026-10-09: 10/7 삼성 DS 특별성과급 세부안 보도(한국경제·EBN 2026-10-07) 추가, 2026-02-05 SK하이닉스 PS 항목 제외.
  *  2026-11-01(B27 DATA-03): 10/28 SK하이닉스 3분기 실적(뉴스룸 https://news.skhynix.co.kr/q3-2026-business-results/ —
  *  3분기 영업이익 83조3,338억, 1~3분기 누적 181.5조) 추가, 2026-05-27 삼성전자 임금협상 가결 항목 제외. 새 문구는 뺀 항목보다
- *  짧다(사이트 글꼴 추정 430→378px, 320~1440px 어느 폭에서도 줄 수 증가 없음) — 실측은 단계 스윕. */
+ *  짧다(사이트 글꼴 추정 430→378px, 320~1440px 어느 폭에서도 줄 수 증가 없음) — 실측은 단계 스윕.
+ *  2026-12-25(CALC-14): SK하이닉스 9/2 소통행사·8/25 부결·8/20 1차 잠정합의(9/16 가결로 끝난 과정)를 빼고 세 항목을 넣었다(항목 수 9 그대로, 셋 다 더 짧음).
+ *   - 삼성전자 하반기 TAI: https://zdnet.co.kr/view?no=20261222150706
+ *   - SK이노베이션 임금 타결(중노위 조정안 수락, 투표 없음): https://zdnet.co.kr/view/?no=20261211152502
+ *   - 포스코 가결(찬성 65.01%): https://www.fnnews.com/news/202611282044100922 */
 export const BONUS_NEWS_2026: Array<{
   date: string;
   text: string;
   href: string;
 }> = [
+  {
+    date: "2026-12-22",
+    text: "삼성전자 하반기 TAI — 메모리 100%, 파운드리 75%, MX 25%, 생활가전 12.5%",
+    href: "/calc/samsung-bonus",
+  },
+  {
+    date: "2026-12",
+    text: "SK이노베이션 임금 2.1% 인상 타결 — 격려금 200%는 성과급과 별도",
+    href: "/calc/sk-innovation-bonus",
+  },
+  {
+    date: "2026-11-28",
+    text: "포스코 임금협상 가결 — 일시금 620만원+특별조정분 60만원",
+    href: "/calc/posco-bonus",
+  },
   {
     date: "2026-10-28",
     text: "SK하이닉스 3분기 영업이익 83.3조원 — 1~3분기 누적 181.5조원",
@@ -300,24 +319,9 @@ export const BONUS_NEWS_2026: Array<{
     href: "/calc/sk-hynix-bonus",
   },
   {
-    date: "2026-09-02",
-    text: "SK하이닉스 부결 후 첫 소통행사 — 곽노정 사장 \"세세한 부분 구성원과 함께 고민\", 재교섭 일정은 미발표",
-    href: "/guides/sk-hynix-bonus-renegotiation-sept-2026",
-  },
-  {
-    date: "2026-08-25",
-    text: "SK하이닉스 잠정합의안 총투표 부결 — 전임직 반대 50.08%(25표 차), 노사 재협상 돌입",
-    href: "/calc/sk-hynix-bonus",
-  },
-  {
     date: "2026-08-21",
     text: "삼성전자 이사회, 임직원 보상용 자사주 약 15조 매입 의결 — OPI·특별경영성과급 주식보상 재원(취득기한 11/21)",
     href: "/guides/samsung-bonus-treasury-stock-15-trillion-2026",
-  },
-  {
-    date: "2026-08-20",
-    text: "SK하이닉스 임단협 잠정합의 — PS 현금 40%+자사주 60% 개편, 임금 6.3% 인상",
-    href: "/calc/sk-hynix-bonus",
   },
   {
     date: "2026-07-30", // 2026-11-18 N2-calc-10: 07-28 은 2025년 상반기 날짜 — 2026년은 7월 30일(파이낸셜뉴스 2026-07-26). 순서 그대로

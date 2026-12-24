@@ -19,6 +19,7 @@ import FavoritesButton from "@/components/FavoritesButton";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import { GuideMidAd, InArticleAd } from "@/components/AdPlacement";
 import { Calculator, ArrowRight, Sparkles, Info } from "lucide-react";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import YearEndBonusClient from "./Client";
 
 const FAQ_ITEMS = [
@@ -85,7 +86,7 @@ export default function YearEndBonusPage() {
           softwareApplicationLd({
             name: "성과급 세금 계산기",
             description:
-              "가상 연봉·성과급 조합을 2026년 기본세율과 간이 공제 가정으로 비교하는 세후 금액 추정 계산기입니다.",
+              `가상 연봉·성과급 조합을 ${CURRENT_RATES_YEAR}년 기본세율과 간이 공제 가정으로 비교하는 세후 금액 추정 계산기입니다.`,
             url: "/calc/year-end-bonus",
             dateModified: staticRouteLastModified("/calc/year-end-bonus"),
           }),
@@ -101,7 +102,7 @@ export default function YearEndBonusPage() {
           {/* Hero */}
           <header className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-5 bg-electric-10 text-electric border border-electric-30">
-              <Sparkles size={12} /> 2026 기본세율 · 간이 추정
+              <Sparkles size={12} /> {CURRENT_RATES_YEAR} 기본세율 · 간이 추정
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50" style={{ letterSpacing: "-0.04em" }}>
               성과급 세금 계산기
@@ -189,7 +190,7 @@ export default function YearEndBonusPage() {
                 <details key={idx} className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5 group">
                   <summary className="cursor-pointer font-bold text-navy dark:text-canvas-50 flex items-center justify-between">
                     {item.question}
-                    <span className="text-electric group-open:rotate-180 transition-transform">▾</span>
+                    <span aria-hidden="true" className="text-electric group-open:rotate-180 transition-transform">▾</span>
                   </summary>
                   <p className="mt-3 text-muted-blue dark:text-canvas-300 leading-relaxed text-sm">
                     {item.answer}
