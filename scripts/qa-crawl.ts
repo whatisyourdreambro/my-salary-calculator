@@ -16,7 +16,7 @@
 //  (e) EN 페이지 title·meta·hreflang 한글 코드포인트 0건
 //
 // 사용: npm run qa:crawl (기본 http://127.0.0.1:3100)
-// 주의: src/middleware.ts 가 빈/의심 UA 를 403 처리 — 브라우저 UA 필수.
+// 주의: 빈/의심 UA 는 403 이다(Pages 는 cloudflare/pages-router.mjs, Next 서버는 src/middleware.ts) — 브라우저 UA 필수.
 import { execSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -39,6 +39,10 @@ const UA =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 moneysalary-qa-crawl " + QA_USER_AGENT;
 const CONCURRENCY = 6;
 const RETRIES = 2;
+// 서버가 응답하지 않을 때 CI 전체 제한 시간까지 매달리지 않게 요청마다 끊는다(qa:dev 첫 컴파일은 느려서 넉넉히).
+const REQUEST_TIMEOUT_MS = 60_000;
+// 사이트맵이 비거나 잘리면 센티널만 돌고 통과해 버린다 — 현재 약 1,950개의 절반보다 적으면 실패.
+const MIN_SITEMAP_URLS = 1_000;
 const REPORT_PATH = join(__dirname, "..", "qa-report.md");
 
 const DOMESTIC_COUNT = allCompanies.filter((c) => !c.isGlobal).length;
@@ -124,6 +128,7 @@ async function fetchPage(path: string): Promise<string | null> {
       const res = await fetchQaDocument(`${BASE_URL}${path}`, BASE_URL, {
         headers: { "User-Agent": UA },
         redirect: "manual",
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
       if (res.ok) return await res.text();
       if (res.status >= 500 && attempt < RETRIES) continue;
@@ -145,7 +150,7 @@ function checkCounts(path: string, html: string) {
   for (const s of STALE_COUNT_STRINGS) {
     if (html.includes(s)) fail("(a) 카운트", path, `스테일 리터럴 "${s}" 노출`);
   }
-  // "N곳" — 회사 수 문맥: 허용값(전체 430 / 국내 422) 외의 3자리 곳 표기 검출
+  // "N곳" — 회사 수 문맥: 허용값(전체 / 국내) 외의 3자리 곳 표기 검출
   // (수치는 site-metrics 파생이 정본 — COMPANY_COUNT/DOMESTIC_COUNT 상수가 따라감)
   for (const m of html.matchAll(/회사 (\d{3})곳|전체 회사 (\d{3})곳|(\d{3})곳을 다루는/g)) {
     const n = Number(m[1] ?? m[2] ?? m[3]);
@@ -266,13 +271,19 @@ function checkEnMeta(path: string, html: string) {
 // ── 크롤 대상 수집 ───────────────────────────────────────────
 
 async function collectPaths(): Promise<string[]> {
-  const res = await fetchQaDocument(`${BASE_URL}/sitemap.xml`, BASE_URL, { headers: { "User-Agent": UA } });
+  const res = await fetchQaDocument(`${BASE_URL}/sitemap.xml`, BASE_URL, {
+    headers: { "User-Agent": UA },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
   if (!res.ok) throw new Error(`sitemap.xml HTTP ${res.status}`);
   const xml = await res.text();
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) =>
     m[1].replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "") || "/",
   );
   const unique = [...new Set(locs)];
+  if (unique.length < MIN_SITEMAP_URLS) {
+    throw new Error(`사이트맵 URL ${unique.length}개 — 최소 ${MIN_SITEMAP_URLS}개보다 적어 점검을 멈춥니다`);
+  }
 
   const light: string[] = [];
   const heavyBuckets = new Map<string, string[]>();
@@ -299,8 +310,10 @@ async function crawl(paths: string[]) {
   async function worker() {
     while (index < paths.length) {
       const path = paths[index++];
-      const html = await fetchPage(path);
-      if (!html) continue;
+      const page = await fetchPage(path);
+      if (!page) continue;
+      // React 는 글자와 값 사이에 빈 주석을 넣는다("430<!-- -->곳", "NaN<!-- -->원") — 지워야 화면에 보이는 문장 그대로 검사한다.
+      const html = page.replaceAll("<!-- -->", "");
       crawled += 1;
       checkCounts(path, html);
       checkEmptyNumbers(path, html);
