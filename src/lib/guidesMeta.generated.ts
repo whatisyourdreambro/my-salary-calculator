@@ -21,7 +21,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-25",
   "views": 150234,
   "lang": "ko",
-  "contentChars": 5568
+  "contentChars": 5564
  },
  {
   "slug": "salary-negotiation-secret",
@@ -1674,7 +1674,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2023
+  "contentChars": 2022
  },
  {
   "slug": "freelancer-tax-essentials",
@@ -1691,7 +1691,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-22",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2397
+  "contentChars": 2398
  },
  {
   "slug": "samsung-electronics-stock-2026",
@@ -5335,7 +5335,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5092
+  "contentChars": 5087
  },
  {
   "slug": "banker-starting-salary-2026",
