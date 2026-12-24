@@ -15,7 +15,7 @@
 //  - HD현대미포(010620)는 20250827000428(합병기일 2025-12-01, HD현대중공업 흡수합병)으로 확인됐지만
 //    'HD현대중공업'(7자)이 들어갈 만큼 넓은 단어 자리는 'PC선·MR탱커의'(9자) 하나뿐이고, 남는 2자가
 //    정확히 1,550 폰트 유닛(upem 2048)이어야 하는데 자연스러운 글자 조합이 없어 이번에 바꾸지 않았다.
-//    바꾸려면 별도 승인된 방식이 필요하다.
+//    → 2026-12-25 codata-02: 합병 사실을 더 짧은 문구로 넣었다(폭 200~1100px 계산에서 줄 수가 늘지 않음).
 //
 // 제목·meta description·aliases·dartInjection·lastUpdated 는 건드리지 않았다.
 import { describe, expect, it } from "vitest";
@@ -24,7 +24,7 @@ import { allCompanies } from "@/data/companies";
 
 const INFRACORE_OLD = "두산인프라코어에서 HD현대로 품을 옮긴 굴착기 전문. 건설기계 글로벌 탑10.";
 const INFRACORE_NEW = "두산인프라코어에서 HD현대로 옮겨 계열 법인에 합병. 건설기계 글로벌 탑10.";
-const MIPO_CURRENT = "중소형 선박 세계 1위. PC선·MR탱커의 글로벌 강자, HD현대 조선 3사 중 막내.";
+const MIPO_CURRENT = "중소형 선박 세계 1위. 2025년 12월 HD현대중공업에 흡수합병.";
 
 const HANGUL = /[가-힣]/;
 // 단어별 폭 서명: 한글 음절은 모두 같은 폭이라 'H' 로 접고, 나머지 글자는 그대로 둔다.
@@ -61,7 +61,7 @@ describe("R6-08 합병 소멸 회사 히어로 소개문", () => {
     expect(inBatch.lastUpdated).toBe("2026-05-15");
   });
 
-  it("HD현대미포: 폭 맞춤 문구가 없어 이번 변경에서 제외 — 소개문은 종전 그대로다", () => {
+  it("HD현대미포: 2025년 12월 HD현대중공업에 흡수합병된 사실을 소개문에 담는다", () => {
     const { inBatch, merged } = byId("hd-hyundai-mipo");
     expect(inBatch.description).toBe(MIPO_CURRENT);
     expect(merged.description).toBe(MIPO_CURRENT);

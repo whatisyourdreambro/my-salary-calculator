@@ -25,6 +25,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSy
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
+import { num, withoutDoubleCount } from "./lib/dart-rows.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -107,13 +108,6 @@ function unzipSingle(buf) {
 }
 
 // ── 숫자 파싱: "37,787" → 37787, "-"/""/"0" → null ──────────
-function num(s) {
-  if (s == null) return null;
-  const t = String(s).replace(/,/g, "").trim();
-  if (t === "" || t === "-") return null;
-  const n = Number(t);
-  return Number.isFinite(n) ? n : null;
-}
 
 // ═══════════ ① corp-codes ═══════════
 async function corpCodes() {
@@ -460,8 +454,8 @@ function janScale(values) {
 }
 
 // ── 집계 (성별합계 행 기반 가중평균) ─────────────────────────
-function aggregate(list) {
-  const rows = list.map((r) => ({
+function aggregate(sourceRows) {
+  const rows = withoutDoubleCount(sourceRows).map((r) => ({
     headcount: num(r.sm),
     payroll: num(r.fyer_salary_totamt),
     avgPer: num(r.jan_salary_am),

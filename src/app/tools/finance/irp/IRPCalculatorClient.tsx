@@ -19,7 +19,7 @@ export default function IRPCalculatorClient() {
  const deductibleBase = Math.min(totalContrib, 9000000);
  const rate = salary <= 55000000 ? 0.165 : 0.132;
  const taxCredit = Math.round(deductibleBase * rate);
- return { totalContrib, deductibleBase, taxCredit, rate };
+ return { deductibleBase, taxCredit, rate };
  }, [salary, irpAmount, pensionAmount]);
 
  return (

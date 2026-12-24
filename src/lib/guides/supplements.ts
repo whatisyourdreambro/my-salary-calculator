@@ -19,7 +19,7 @@
 //   직업 DB 구간(3,200만~4,200만 등)은 src/data/jobsData.ts 의 nurse 항목과 본문 실수령 표에 맞춘 값이다 —
 //   jobsData 를 고치면 본문(legacy-rewrite-2.ts)과 이 파일을 함께 갱신할 것.
 
-import { MINIMUM_WAGE_2026 } from "@/config/minimumWage";
+import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { guideSupplementsSamsungDs202610 } from "./supplements-samsung-ds-2026-10";
 import {
   GENERAL_PAY_ROWS_2026,
@@ -31,6 +31,7 @@ import { FIXED_BU_RATIO, FIXED_RERATE, FIXED_SA_RATIO, getThreshold } from "@/ap
 import { SAMSUNG_OPI2_TRANCHES, SAMSUNG_WAGE_2026 } from "@/lib/bonusHome/compEngines";
 import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { PENSION_BASE_2026 } from "@/lib/taxConstants2026";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 import { dartInjection, type DartInjectionEntry } from "@/data/dart/dartInjection";
 
 /** 원 단위 천 단위 구분 — en-US 그룹핑은 ko-KR 과 동일하고 ICU 유무에 좌우되지 않는다 */
@@ -239,18 +240,21 @@ function dart(id: string): DartInjectionEntry {
 
 const UB_UPPER = won(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER);
 const UB_LOWER = won(unemploymentDailyLowerBound());
+const UB_LOWER_2027 = won(unemploymentDailyLowerBound(UNEMPLOYMENT_BENEFIT_2026.MAX_DAILY_HOURS, MINIMUM_WAGE_2027));
+const PENSION_RATE_2027 = `${(INSURANCE_RATES_2027.NATIONAL_PENSION * 100).toFixed(1)}%`;
+const CARE_RATIO_2027 = `${(INSURANCE_RATES_2027.LONG_TERM_CARE_RATIO * 100).toFixed(2)}%`;
 const NPS_MIN = won(PENSION_BASE_2026.MIN_MONTHLY);
 const NPS_MAX = won(PENSION_BASE_2026.MAX_MONTHLY);
 
 const coupangNightPaySupplement = `
 <h2>야간 알바 세금 — 일용근로소득 기준</h2>
-<p>같은 센터에서 3개월 미만 일하는 일용근로자는 (일당 − 15만원) × 6%에서 55%를 뺀 금액만 원천징수되고, 원천징수로 납세가 끝나 5월 종합소득세 신고 대상이 아닙니다. 하루치씩 받을 때는 세액이 1천원 미만(일당 18만7천원 이하)이면 0원이지만, 주급·월급으로 몰아 받으면 여러 날 세액을 합쳐 1천원 이상이면 원천징수됩니다. 3.3%는 배송 위탁 같은 사업소득에 붙는 세율이며, 같은 곳에서 3개월 이상 계속 일하면 일반 근로소득으로 연말정산합니다.</p>
+<p>같은 센터에서 3개월 미만 일하는 일용근로자는 (일당 − 15만원) × 6%에서 55%를 뺀 금액만 원천징수되고, 원천징수로 납세가 끝나 5월 종합소득세 신고 대상이 아닙니다. 하루치씩 받을 때는 세액이 1천원 미만(일당 18만7천원 이하)이면 0원이지만, 주급·월급으로 몰아 받으면 여러 날 세액을 합쳐 1천원 이상이면 원천징수됩니다. 3.3%(2027년 1월 1일 지급분부터 2.2%)는 배송 위탁 같은 사업소득에 붙는 세율이며, 같은 곳에서 3개월 이상 계속 일하면 일반 근로소득으로 연말정산합니다.</p>
 <p><em>출처: 국세청 일용근로소득 원천징수 안내, 국세청 해석 법인46013-343</em></p>
 `;
 
 const earnedIncomeCreditSupplement = `
 <h2>근로장려금 반기 지급 일정과 계산</h2>
-<p>9월 1~15일에 반기(상반기분)를 신청했다면 연간 산정액의 35%가 12월 30일까지 먼저 지급되고, 나머지는 다음 해 6월 30일까지 정산됩니다(3월 하반기분은 따로 신청하지 않아도 신청한 것으로 봅니다). 반기 신청은 본인·배우자 소득이 근로소득뿐인 가구만 할 수 있고, 상용근로자로 월평균 근로소득이 500만원 이상이면(배우자 포함) 근로장려금 대상이 아닙니다. 가구 유형과 총소득으로 예상액을 보려면 <a href="/earned-income-credit">근로장려금 계산기</a>를 이용하세요.</p>
+<p>9월 1~15일에 반기(상반기분)를 신청했다면 연간 산정액의 35%가 12월 30일까지 먼저 지급되고, 나머지는 다음 해 6월 30일까지 정산됩니다(3월 하반기분은 따로 신청하지 않아도 신청한 것으로 봅니다). 반기 신청은 본인·배우자 소득이 근로소득뿐인 가구만 할 수 있고, 상용근로자로 월평균 근로소득이 500만원 이상이면(배우자 포함) 근로장려금 대상이 아닙니다. 2027년 소득분부터 최대 지급액은 단독 180만·홑벌이 310만·맞벌이 360만원이고, 2027년 9월 반기 신청과 2028년 5월 정기 신청부터 적용됩니다. 가구 유형과 총소득으로 예상액을 보려면 <a href="/earned-income-credit">근로장려금 계산기</a>를 이용하세요.</p>
 <p><em>출처: 국세청 근로·자녀장려금 신청자격·심사 및 지급 안내(2025년 귀속), 국세청 반기 신청 안내(2026년 귀속)</em></p>
 `;
 
@@ -274,7 +278,7 @@ const firstHomeSupplement = `
 
 const fourMajorInsuranceSupplement = `
 <h2>4대보험 상한·하한과 계산 도구</h2>
-<p>국민연금 기준소득월액은 ${NPS_MIN}~${NPS_MAX}원(2026년 7월~2027년 6월)입니다. 항목별 요율은 <a href="/social-insurance-rates-2026">4대보험 요율표</a>, 성과급을 포함한 상한·하한은 <a href="/guides/four-insurance-ceiling-summary-2026">4대보험 상한·하한 정리</a>, 노후 수령액은 <a href="/national-pension-estimate-2026">국민연금 예상액</a>에서 확인하세요.</p>
+<p>국민연금 기준소득월액은 ${NPS_MIN}~${NPS_MAX}원(2026년 7월~2027년 6월)입니다. 2027년 1월부터 국민연금 근로자 요율은 ${PENSION_RATE_2027}, 장기요양보험료는 건보료의 ${CARE_RATIO_2027}이고 건강보험료율은 2026년과 같습니다. 항목별 요율은 <a href="/social-insurance-rates-2026">4대보험 요율표</a>, 성과급을 포함한 상한·하한은 <a href="/guides/four-insurance-ceiling-summary-2026">4대보험 상한·하한 정리</a>, 노후 수령액은 <a href="/national-pension-estimate-2026">국민연금 예상액</a>에서 확인하세요.</p>
 `;
 
 const healthInsuranceGuideSupplement = `
@@ -309,7 +313,7 @@ ${defenseRows.map((r) => `<tr><td><a href="/salary-db/${r.id}">${r.name}</a></td
 
 const nationalPensionSupplement = `
 <h2>임의가입 최저 보험료 (2026년 4월~)</h2>
-<p>임의가입자 보험료는 기준소득월액 하한(${NPS_MIN}원)이 아니라 중위수 기준소득월액 이상으로 정해집니다. 2026년 4월부터 2027년 3월까지 중위수는 1,013,000원이라 최저 보험료는 월 96,230원(전액 본인 부담)이고, 위 본문의 '약 39,000원'은 임의가입자에게 적용되지 않습니다. 가입기간별 예상 수령액은 <a href="/national-pension-estimate-2026">국민연금 예상액</a>에서 볼 수 있습니다.</p>
+<p>임의가입자 보험료는 기준소득월액 하한(${NPS_MIN}원)이 아니라 중위수 기준소득월액 이상으로 정해집니다. 2026년 4월부터 2027년 3월까지 중위수는 1,013,000원이라 최저 보험료는 월 96,230원(요율이 10%가 되는 2027년 1~3월은 101,300원, 전액 본인 부담)입니다. 가입기간별 예상 수령액은 <a href="/national-pension-estimate-2026">국민연금 예상액</a>에서 볼 수 있습니다.</p>
 <p><em>출처: 국민연금공단 임의가입 안내(2026년 4월 기준 중위수 소득·연금보험료)</em></p>
 `;
 
@@ -323,18 +327,17 @@ const newlywedTaxSupplement = `
 
 const parentalLeave66Supplement = `
 <h2>대상 자녀와 분할 사용 기준</h2>
-<p>6+6 특례는 생후 18개월 이내 자녀를 둔 부모가 대상이고, 육아휴직 자체는 만 8세 이하 또는 초등학교 2학년 이하 자녀까지 쓸 수 있습니다(위 본문의 '만 18세'는 잘못된 표기). 육아휴직은 3회에 한해 나눠 쓸 수 있고, 2025년 2월 23일부터 부모가 각각 3개월 이상 쓰면 1년 6개월까지 늘어납니다.</p>
+<p>6+6 특례는 생후 18개월 이내 자녀를 둔 부모가 대상이고, 육아휴직 자체는 만 8세 이하 또는 초등학교 2학년 이하 자녀까지 쓸 수 있습니다. 육아휴직은 3회에 한해 나눠 쓸 수 있고, 2025년 2월 23일부터 부모가 각각 3개월 이상 쓰면 1년 6개월까지 늘어납니다.</p>
 <p><em>출처: 남녀고용평등법 제19조·제19조의4, 고용노동부 2025년 육아지원제도 개편 안내</em></p>
 `;
 
 const parentalLeaveGuideSupplement = `
 <h2>육아휴직 급여 계산과 부모 동시 사용</h2>
 <p>2025년 개편 기준(1~3개월 월 250만원·4~6개월 200만원·7개월 이후 160만원 상한, 사후지급금 폐지)으로 내 통상임금에 맞춘 월별 급여는 <a href="/parental-leave">육아휴직 급여 계산기</a>에서, 생후 18개월 이내 자녀를 둔 부모가 함께 쓰는 경우는 <a href="/guides/parental-leave-6plus6-2026">6+6 부모 육아휴직 가이드</a>에서 확인하세요.</p>
-<p>위 본문의 일반 급여(통상임금 80%·상한 150만원), 복직 후 25% 사후 지급, 근로시간 단축(만 8세 이하·첫 5시간) 설명은 2025년 개편 전 옛 제도입니다(단축 첫 5시간 100%는 2024년 6월까지). 지금은 1~6개월 통상임금 100%·7개월부터 80%를 휴직 중 매월 모두 받고, 근로시간 단축은 만 12세(초6) 이하 자녀까지, 매주 최초 10시간 단축분은 통상임금 100%(상한 250만원, 나머지 단축분 80%는 상한 160만원)입니다. 육아휴직 18개월은 부모가 각각 3개월 이상 쓰는 경우 등에 한해 1년에 6개월이 더해지는 기간입니다(남녀고용평등법 제19조 제2항, 2025년 2월 23일 시행).</p>
+<p>1~6개월 통상임금 100%·7개월부터 80%를 휴직 중 매월 모두 받고, 근로시간 단축은 만 12세(초6) 이하 자녀까지, 매주 최초 10시간 단축분은 통상임금 100%(상한 250만원, 나머지 단축분 80%는 상한 160만원)입니다. 육아휴직 18개월은 부모가 각각 3개월 이상 쓰는 경우 등에 한해 1년에 6개월이 더해지는 기간입니다(남녀고용평등법 제19조 제2항, 2025년 2월 23일 시행).</p>
 <p><em>출처: 고용노동부 2025년 육아지원제도 개편 안내, 고용노동부 2025년 12월 16일 고용보험법 시행령 개정(2026년 1월 1일 시행), 남녀고용평등법 제19조·제19조의2</em></p>
 `;
 
-if (!SAMSUNG_WAGE_2026.ratifiedDate) throw new Error("[guideSupplements] SAMSUNG_WAGE_2026.ratifiedDate 가 없습니다");
 const performancePaySupplement = `
 <h2>2026년 9월 기준 확인 사항</h2>
 <ul>
@@ -370,6 +373,13 @@ const specialBonusPoolSupplement = `
 <p>2026년 5월 삼성전자 임금협약 보도(지디넷·아시아경제·연합인포맥스)와 10월 7일 세부안 보도(한국경제·이투데이)는 DS부문 특별경영성과급 재원을 위 본문의 '영업이익의 12% 수준'이 아니라 DS부문 영업이익의 10.5%로, 지급 조건을 2026~2028년 매년 DS 영업이익 200조원 이상으로 전합니다(보도 기준).</p>
 `;
 
+/** 삼성 OPI 2027 전망 글 — 본문 참고 상자는 상반기 TAI 까지라 하반기 지급률을 광고 아래에 더한다.
+ *  출처: 지디넷코리아 2026-12-22 https://zdnet.co.kr/view?no=20261222150706 · 이투데이 https://www.etoday.co.kr/news/view/2664124 */
+const samsungOpiForecastSupplement = specialBonusPoolSupplement + `
+<h2>2026년 하반기 TAI 지급률</h2>
+<p>2026년 12월 22일 보도(지디넷·이투데이)에 따르면 12월 24일 지급분 하반기 TAI는 월 기본급 기준 메모리 100%, 시스템LSI·파운드리 75%, MX·VD 25%, 생활가전 12.5%입니다.</p>
+`;
+
 /** SK하이닉스 PS 2027 전망 글 — 위 재원 기준 보강 + 3분기 실적(2026-11-18, N2-guides-content-02 b01-F03). 본문은 상반기 98.2조원까지라
  *  쌍둥이 글(samsung-opi-forecast-2027)이 10/29 실적을 받은 것처럼 10/28 발표를 광고 아래에만 더한다. 누적 영업이익은 psData 정본 상수
  *  (Q1 37조6,103억 + Q2 60조5,426억 + Q3 83조3,338억 = 181조4,867억 → 181.5). 재원 약 18.1조원 = 181조4,867억 × 10% = 18조1,487억(반올림).
@@ -389,10 +399,10 @@ const sideHustleSupplement = `
 const unemploymentBenefitsSupplement = `
 <h2>실업급여 자주 묻는 질문</h2>
 <ul>
-<li><strong>Q. 2026년 실업급여 하루 최대·최소 금액은?</strong> — 2026년 이직자 기준 1일 상한은 ${UB_UPPER}원, 하한은 최저시급 ${MW_HOURLY}원의 80% × 8시간 = ${UB_LOWER}원입니다. 퇴직 전 3개월 평균임금의 60%가 그 사이면 그 금액을 받습니다(고용보험법 제45·46조).</li>
+<li><strong>Q. 2026년 실업급여 하루 최대·최소 금액은?</strong> — 2026년 이직자 기준 1일 상한은 ${UB_UPPER}원, 하한은 최저시급 ${MW_HOURLY}원의 80% × 8시간 = ${UB_LOWER}원입니다. 퇴직 전 3개월 평균임금의 60%가 그 사이면 그 금액을 받습니다(고용보험법 제45·46조). 2027년 1월 1일 이후 퇴사자는 하한이 하루 ${UB_LOWER_2027}원(8시간 기준)이고, 상한은 고용노동부 고시로 확인하세요.</li>
 <li><strong>Q. 50세 이상이면 며칠 받나요?</strong> — 50세 이상·장애인은 가입기간 1년 미만 120일, 1~3년 180일, 3~5년 210일, 5~10년 240일, 10년 이상 270일입니다(고용보험법 별표 1). 1년 이상 구간마다 50세 미만보다 30일 깁니다.</li>
 </ul>
-<p>조기재취업수당은 소정급여일수를 절반 이상 남기고 재취업해 12개월 이상 계속 고용(65세 이상은 6개월)돼야 받을 수 있고, 워크넷은 고용24로 통합됐습니다. 내 평균임금·나이·가입기간으로 계산하려면 <a href="/unemployment-benefit">실업급여 계산기</a>, 권고사직과 자진퇴사 비교는 <a href="/guides/voluntary-vs-recommended-resignation-2026">권고사직 vs 자진퇴사</a>를 이용하세요.</p>
+<p>조기재취업수당은 소정급여일수를 절반 이상 남기고 재취업해 12개월 이상 계속 고용(65세 이상은 6개월)돼야 받을 수 있습니다. 내 평균임금·나이·가입기간으로 계산하려면 <a href="/unemployment-benefit">실업급여 계산기</a>, 권고사직과 자진퇴사 비교는 <a href="/guides/voluntary-vs-recommended-resignation-2026">권고사직 vs 자진퇴사</a>를 이용하세요.</p>
 <p>수급 요건의 180일은 가입 일수가 아니라 보수 지급의 기초가 된 날(유급휴일 포함)이라 주 5일 근무자는 약 7개월 이상 일해야 채워집니다(고용보험법 제40조·제41조).</p>
 <p><em>출처: 고용보험법 제45·46·50조 별표 1, 고용노동부 구직급여 상한액 고시, 생활법령 조기재취업수당</em></p>
 `;
@@ -426,7 +436,7 @@ export const guideSupplements: Record<string, string> = {
   "rent-deposit-protection": rentDepositSupplement,
   "retirement-planning": retirementPlanningSupplement,
   "samsung-medison-salary-2026": samsungMedisonSupplement,
-  "samsung-opi-forecast-2027": specialBonusPoolSupplement,
+  "samsung-opi-forecast-2027": samsungOpiForecastSupplement,
   "side-hustle-tax-2026": sideHustleSupplement,
   "sk-hynix-ps-forecast-2027": skHynixPsForecastSupplement,
   "sk-hynix-wage-2026": skHynixWage2026Supplement,

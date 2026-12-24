@@ -168,7 +168,7 @@ export const krCompanies_Batch19: CompanyProfile[] = [
     industry: "Software",
     tier: "startup",
     logo: "📝",
-    description: "HWP(한글) 독점 소프트웨어로 공공·교육 시장 지배. 한컴오피스·한컴AI 등 디지털 전환 사업 확장.",
+    description: "2026년 '한컴'으로 사명 변경. HWP(한글)로 공공·교육 시장 지배, 한컴오피스·AI 사업 확장.",
     salary: {
       entry: { base: 48000000, incentive: { target: 12, max: 25, avgAmount: 7500000 } },
       junior: { base: 58000000, incentive: { target: 12, max: 25, avgAmount: 9000000 } },
@@ -208,7 +208,7 @@ export const krCompanies_Batch19: CompanyProfile[] = [
     industry: "Fashion / Commerce",
     tier: "unicorn",
     logo: "👗",
-    description: "지그재그(패션 커머스 1위)·포스티(패션 앱) 운영. 여성 패션 커머스 누적 거래액 1조원 돌파.",
+    description: "지그재그(패션 커머스 1위)·포스티(패션 앱) 운영. 지그재그 2025년 거래액 약 2조원.",
     salary: {
       entry: { base: 58000000, incentive: { target: 15, max: 30, avgAmount: 11000000 } },
       junior: { base: 71000000, incentive: { target: 15, max: 30, avgAmount: 13500000 } },
@@ -288,7 +288,7 @@ export const krCompanies_Batch19: CompanyProfile[] = [
     industry: "Cloud / AI",
     tier: "unicorn",
     logo: "🤖",
-    description: "카카오워크(협업툴)·카카오i 클라우드 운영. 카카오 AI(KoGPT) 기반 기업향 SaaS 및 클라우드 서비스 제공.",
+    description: "카카오클라우드 운영. 기업용 AI 및 클라우드 서비스 제공.",
     salary: {
       entry: { base: 62000000, incentive: { target: 15, max: 30, avgAmount: 11500000 } },
       junior: { base: 76000000, incentive: { target: 15, max: 30, avgAmount: 14500000 } },
@@ -310,12 +310,12 @@ export const krCompanies_Batch19: CompanyProfile[] = [
       score: 8.1,
       keywords: ["AI", "클라우드", "스타트업", "카카오"],
       pros: [
-        "카카오 AI(KoGPT) 기반 최첨단 AI 제품 개발 경험",
-        "B2B SaaS·클라우드 시장 성장세 탑승",
+        "카카오 AI 기반 제품 개발 경험",
+        "B2B 클라우드 시장 성장세 탑승",
         "스타트업 문화와 카카오 그룹 리소스의 결합",
       ],
       cons: [
-        "카카오워크가 MS팀즈·슬랙 대비 점유율 열위",
+        "글로벌 업체 대비 점유율 열위",
         "카카오 그룹 리스크(감사·규제) 전이 가능",
         "클라우드 사업 흑자 전환 과제 남음",
       ],
@@ -391,7 +391,7 @@ export const krCompanies_Batch19: CompanyProfile[] = [
       keywords: ["쿠팡", "핀테크", "성장", "RSU"],
       pros: [
         "뉴욕증시 상장(쿠팡) RSU로 실질 자산 형성",
-        "쿠팡 1억 회원 결제 데이터 기반 핀테크 경험",
+        "쿠팡 회원 결제 데이터 기반 핀테크 경험",
         "실리콘밸리 스타일 성과 중심 문화",
       ],
       cons: [

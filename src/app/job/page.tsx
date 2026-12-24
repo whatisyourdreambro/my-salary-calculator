@@ -90,7 +90,7 @@ export default function JobIndexPage() {
                   href={`#${cat}`}
                   className="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 hover:bg-blue-200 transition-colors"
                 >
-                  {CATEGORY_EMOJI[cat]} {cat}
+                  <span aria-hidden>{CATEGORY_EMOJI[cat]}</span> {cat}
                 </a>
               ))}
             </div>
@@ -104,7 +104,7 @@ export default function JobIndexPage() {
             <Fragment key={category}>
             <section id={category} className="mb-10 scroll-mt-20">
               <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
-                <span>{CATEGORY_EMOJI[category]}</span>
+                <span aria-hidden>{CATEGORY_EMOJI[category]}</span>
                 <span>{category}</span>
                 <span className="text-sm font-normal text-gray-500">
                   ({jobsByCategory[category].length}개 직업)
@@ -131,7 +131,7 @@ export default function JobIndexPage() {
                         <div className="text-sm font-bold text-blue-600 dark:text-blue-400">
                           평균 {job.salary.overall.toLocaleString()}만원
                         </div>
-                        <div className="text-xs text-gray-400 mt-0.5">
+                        <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                           신입 {job.salary.entry.avg.toLocaleString()}만원~
                         </div>
                       </div>

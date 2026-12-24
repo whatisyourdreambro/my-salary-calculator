@@ -2,7 +2,7 @@
 
 "use client";
 
-import React, { useRef, useId } from "react";
+import React, { useId } from "react";
 import { cn } from "@/lib/utils";
 import NumberInput from "@/components/NumberInput";
 
@@ -26,7 +26,6 @@ export default function MoneyInput({
  "aria-invalid": ariaInvalid,
  "aria-describedby": ariaDescribedBy,
 }: MoneyInputProps) {
- const inputRef = useRef<HTMLInputElement>(null);
  const inputId = useId();
 
  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -47,7 +46,6 @@ export default function MoneyInput({
  <div className="w-full">
  <NumberInput
  id={inputId}
- ref={inputRef}
  type="text"
  value={value}
  onChange={handleChange}

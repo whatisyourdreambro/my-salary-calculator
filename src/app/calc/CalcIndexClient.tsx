@@ -4,6 +4,7 @@ import { Fragment, useMemo, useState, type ReactElement } from "react";
 import Link from "@/components/AppLink";
 import { Search, ArrowRight, X, Sparkles } from "lucide-react";
 import { CalcResultAd, Display2Ad, GuideMidAd, HomeTopAd, InArticleAd } from "@/components/AdPlacement";
+import { matchesSearch } from "@/lib/searchMatch";
 
 // 그룹 사이 광고 — 종전에는 3번째 그룹 뒤 GuideMidAd 하나뿐이라 모바일 첫 광고가 12,541px(14.9화면) 아래였고
 // 문서 66,000px 에 광고 1개였다. 서로 다른 슬롯 5개를 그룹 경계에 분산한다(2026-09-11 운영자 승인).
@@ -42,10 +43,13 @@ export default function CalcIndexClient({ grouped, featured }: { grouped: Groupe
   const allItems = groups.flatMap(group => group.items);
   const expandedCount = allItems.filter(item => item.publishedAt === "2026-09-10").length;
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const visible = groups.filter(group => category === "all" || group.id === category).map(group => ({
+  const pick = (matches: (item: DirectoryItem) => boolean) => groups.filter(group => category === "all" || group.id === category).map(group => ({
     ...group,
-    items: group.items.filter(item => (!expandedOnly || item.publishedAt === "2026-09-10") && words.every(word => `${item.title} ${item.description} ${item.detail}`.toLowerCase().includes(word))),
+    items: group.items.filter(item => (!expandedOnly || item.publishedAt === "2026-09-10") && matches(item)),
   })).filter(group => group.items.length);
+  const found = pick(item => words.every(word => `${item.title} ${item.description} ${item.detail}`.toLowerCase().includes(word)));
+  // 한 개도 없으면 띄어쓰기를 가리지 않고 다시 찾는다("퇴직금계산기")
+  const visible = found.length > 0 ? found : pick(item => matchesSearch(query, [item.title, item.description, item.detail]));
   const count = visible.reduce((total, group) => total + group.items.length, 0);
   // 그룹 광고는 필터 없는 기본 목록(검색 랜딩 상태)에서만 — 검색어 입력·분야 전환마다 그룹 순서가 바뀌면
   // 광고 유닛이 재마운트돼 요청이 반복된다(리뷰 지적 2026-09-11). 필터 상태에서는 하단 Multiplex 만 남는다.

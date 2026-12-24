@@ -23,6 +23,7 @@
 // (dedup 로 유닛이 죽는 사고는 ad-audit.mjs 가 ERROR 로 계속 막는다)
 //
 // 주의: playwright-core 와 크로미움이 있어야 한다. 없으면 안내 후 종료(1).
+//       Windows 는 설치된 Chrome 을 쓴다(다른 qa-* 도구와 같음). CHROMIUM_PATH 로 바꿀 수 있다.
 
 import { execSync } from "node:child_process";
 import qaSafety from "./lib/qa-safety.cjs";
@@ -31,6 +32,11 @@ const { assertLocalQaTarget, assertQaEnvironment, launchQaBrowser } = qaSafety;
 const BASE_URL = assertLocalQaTarget(process.env.BASE_URL ?? "http://127.0.0.1:3100");
 assertQaEnvironment();
 const THRESHOLD_SCREENS = Number(process.env.THRESHOLD_SCREENS ?? 2.5);
+if (!(THRESHOLD_SCREENS > 0)) {
+  // 숫자가 아니면 모든 비교가 거짓이 되어 경고가 하나도 나오지 않는다.
+  console.error("[ad-depth] THRESHOLD_SCREENS 는 0보다 큰 숫자여야 함");
+  process.exit(1);
+}
 const UA =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 msy-ad-depth";
 
@@ -74,10 +80,11 @@ try {
   process.exit(1);
 }
 
-/** 이 환경에 설치된 크로미움 실행 파일 찾기 */
+/** 이 환경에 설치된 크로미움 — launchQaBrowser 에 넘길 옵션(없으면 null) */
 function findChromium() {
   const fromEnv = process.env.CHROMIUM_PATH;
-  if (fromEnv) return fromEnv;
+  if (fromEnv) return { executablePath: fromEnv };
+  if (process.platform === "win32") return { channel: "chrome" };
   const candidates = [
     "/opt/pw-browsers/chromium-*/chrome-linux/chrome",
     "/usr/bin/chromium",
@@ -87,7 +94,7 @@ function findChromium() {
   for (const c of candidates) {
     try {
       const hit = execSync(`ls -d ${c} 2>/dev/null | head -1`, { encoding: "utf8" }).trim();
-      if (hit) return hit;
+      if (hit) return { executablePath: hit };
     } catch {
       /* 다음 후보 */
     }
@@ -95,14 +102,14 @@ function findChromium() {
   return null;
 }
 
-const executablePath = findChromium();
-if (!executablePath) {
+const chromiumTarget = findChromium();
+if (!chromiumTarget) {
   console.error("[ad-depth] 크로미움 실행 파일을 찾지 못함 — QA 실패 (CHROMIUM_PATH 로 지정 가능)");
   process.exit(1);
 }
 
 const browser = await launchQaBrowser(chromium, BASE_URL, {
-  executablePath,
+  ...chromiumTarget,
   args: ["--no-sandbox", "--disable-dev-shm-usage"],
 });
 
@@ -122,7 +129,9 @@ async function measure(route, viewport, isMobile) {
   );
   const page = await ctx.newPage();
   try {
-    await page.goto(BASE_URL + route, { waitUntil: "domcontentloaded", timeout: 30000 });
+    const response = await page.goto(BASE_URL + route, { waitUntil: "domcontentloaded", timeout: 30000 });
+    // 404·500 화면에도 공통 광고가 있어 정상 측정처럼 보인다 — 로드 실패로 센다.
+    if (response?.status() !== 200) throw new Error(`HTTP ${response?.status()}`);
   } catch {
     await ctx.close();
     return null;

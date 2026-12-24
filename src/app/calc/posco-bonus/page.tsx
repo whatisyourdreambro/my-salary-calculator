@@ -1,7 +1,15 @@
 // src/app/calc/posco-bonus/page.tsx
 //
-// 포스코 성과급 계산기 — 철강 사이클 PI + PS 구조.
-// 직고용 대상 상여 400% + 성과급 최소 800% 사례 반영.
+// 포스코 성과급 계산기 — 상여금(업적급) + 경영성과급 + PI 구조.
+// 2026-12-25 사실 확인(종전 '2025-04 직고용 발표'·'2022 영업이익 7조'는 틀린 값이었다):
+//   직고용 로드맵(2026-04): 업적급 400% + 흑자 때 경영성과급 최소 800%, '포스코 정규직 수준의 성과 보상 체계' — 부산일보 2026-04-21
+//     https://www.busan.com/view/busan/view.php?code=2026042111264238743 , 국민일보 2026-04-22 https://v.daum.net/v/20260422020932445
+//   정규직 상여금 400% + 성과급 800%, 2021-12 추가 160%·2022-01 추가 약 10% — 아시아경제 2022-01-04 https://view.asiae.co.kr/article/2022010409382441674
+//   2024년 노사 협상 때 회사가 흑자 때 800% → 600% 를 제안 — 뉴스저널리즘 2024-09-02 https://www.ngetnews.com/news/articleView.html?idxno=511382
+//   2025 임단협 PI 신설 — 이투데이 2025-09-17 https://www.etoday.co.kr/news/view/2507631 , 업적급 전 직원 400% — https://www.meconomynews.com/news/articleView.html?idxno=119604
+//   연결 영업이익 2021년 9.2조 https://www.newsis.com/view/NISX20220112_0001722346 , 2022년 4.9조 https://www.dailian.co.kr/news/view/1196357/ ,
+//     2024년 2.17조·2025년 1.83조 https://news.tf.co.kr/read/economy/2287470.htm , 2025년 별도 약 1.78조 https://newsway.co.kr/news/view?ud=2026100815522948001
+//   2026 임금협상 가결(11/28) — https://www.fnnews.com/news/202611282044100922
 
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
@@ -30,43 +38,43 @@ const PAGE_PATH = "/calc/posco-bonus";
 const PAGE_TITLE = "포스코 성과급 계산기 2026";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
-  "포스코 POSCO 성과급 계산기. 철강 사이클별 시나리오(적자 100% ~ 슈퍼사이클 1,000%)와 본인 기본급만 입력하면 세전·세후 실수령액이 즉시. 직고용 대상 상여 400%+성과급 800% 사례 포함.";
+  "포스코 성과급 계산기. 영업이익 흑자 때 경영성과급 최소 800%라는 보도값과 본인 기본급으로 세전·세후 금액을 바로 계산합니다. 2026년 임금협상은 11월 28일 가결돼 일시금 620만원(특별조정분 60만원 별도)이 정해졌습니다.";
 
 const FAQ_ITEMS = [
   {
     question: "포스코 성과급은 어떻게 구성되나요?",
     answer:
-      "포스코 성과급은 (1) 상여금(연 정기 지급, 보통 400% 수준), (2) 경영성과급(PS, 연 1회 영업이익 연동), (3) 생산성격려금(PI, 반기별 사업장 KPI 연동) 3가지로 구성됩니다. 철강 업황(중국 수요·원료가·환율)에 따라 변동이 큰 편이며, 평균 연봉 약 1.14억원(2024 사업보고서) 기준 신입 5,783만원·시니어 1.5억+ 분포입니다.",
+      "보도에 따르면 (1) 기본급 400%의 상여금(업적급)과 (2) 영업이익에 따라 정하는 경영성과급이 기본이고, (3) 2025년 임단협에서 회사 성과와 보상을 잇는 PI 제도가 새로 생겼습니다(이투데이 2025-09-17). 경영성과급은 영업이익이 나면 800%를 1년에 나눠 지급해 온 것으로 알려졌고(아시아경제 2022-01-04), 이 계산기는 그 경영성과급을 계산합니다. PI의 산식과 지급률은 공개된 보도를 찾지 못했습니다.",
   },
   {
     question: "왜 철강 성과급은 사이클이 큰가요?",
     answer:
-      "철강업은 (1) 중국 부동산·인프라 수요, (2) 원료(철광석·코크스) 가격, (3) 환율, (4) 미국·유럽 관세 정책에 매우 민감합니다. 2022~2023 호황기에는 영업이익 7조원 돌파, 2024~2025 다운사이클에서는 영업이익 절반 수준으로 감소했습니다. 본 계산기는 사이클별 4단계 시나리오(적자/평년/호황/슈퍼사이클)로 시뮬레이션 가능합니다.",
+      "철강업은 중국 부동산·인프라 수요, 원료(철광석·코크스) 가격, 환율, 미국·유럽 관세에 따라 이익이 크게 바뀝니다. 연결 영업이익은 2021년 9조 2,000억원으로 가장 많았고 2022년 4조 9,000억원, 2024년 2조 1,740억원, 2025년 1조 8,270억원으로 줄었습니다(2022년부터는 포스코홀딩스 기준). 이익이 가장 많았던 2021년에는 12월 말에 160%, 이듬해 1월에 약 10%가 경영성과급으로 지급됐다고 보도됐습니다(아시아경제 2022-01-04). 이를 1년에 나눠 주는 800%와 따로 받은 돈으로 보면 모두 970% 정도입니다. 계산기의 1,000%는 여기에 맞춘 어림값이고, 100%와 400%는 보도가 없는 가정값입니다.",
   },
   {
-    question: "2025년 4월 직고용 대상 성과급 사례는?",
+    question: "2026년 4월 직고용 대상 성과급 사례는?",
     answer:
-      "2025년 4월 포스코는 협력사 직고용 로드맵에서 직고용 대상자에게 상여금 400% + 경영성과급 최소 800%를 지급한다고 발표했습니다. 본 계산기 '호황' 시나리오가 이 수준에 해당합니다. 정규직은 직고용 대상보다 더 높을 수 있으며 정확한 본인 케이스는 사내 시스템 확인.",
+      "2026년 4월 21일 보도된 협력사 직고용 로드맵에는 새로 만드는 S직군에 업적급(상여금) 400%를 매달 나눠 지급하고, 영업이익이 흑자면 경영성과급을 최소 800% 보장한다는 내용이 담겼습니다(부산일보·국민일보). 부산일보는 이를 포스코 정규직 수준의 성과 보상 체계라고 전했습니다. 다만 전체 연봉은 협력사에서 받던 수준을 유지하는 것이 원칙으로 보도됐습니다. 이 계산기의 '흑자 (800%)'가 이 값입니다.",
   },
   {
     question: "기본급은 어떻게 정의되나요?",
     answer:
-      "포스코의 '기본급'은 월 통상임금(매월 정기 지급 본봉)입니다. 성과급은 기본급의 일정 % 형태로 지급되며, 본인 기본급은 급여명세서 '기본급/통상임금' 항목 확인. 본 계산기에서는 본인 기본급 입력으로 추정 연봉(기본급 × 17~18)도 자동 산출됩니다.",
+      "성과급 %는 월 기본급에 곱합니다. 기본급은 급여명세서의 '기본급' 항목에서 확인할 수 있고, 수당이 포함된 통상임금이나 월급 총액과는 다를 수 있습니다. 계산기는 세금을 구하기 위해 연봉을 기본급 × 18로 어림잡습니다. 실제 연봉과 차이가 크면 세후 금액도 달라집니다.",
   },
   {
     question: "성과급 세금은 어떻게 떼나요?",
     answer:
-      `성과급은 근로소득에 합산되어 누진세율(6~45%) + 지방세(소득세의 10%) + 4대보험(국민연금 ${CURRENT_RATE_LABELS.pension}, 건강 ${CURRENT_RATE_LABELS.health}, 장기요양·고용) 부과. 국민연금은 보수월액 상한(2026.7~2027.6 연 7,908만원) 적용. 본 계산기는 marginal 방식(연봉만 vs 연봉+성과급 합산 세금 차이)으로 정확하게 계산.`,
+      `성과급은 근로소득에 합산되어 누진세율(6~45%) + 지방세(소득세의 10%) + 4대보험(국민연금 ${CURRENT_RATE_LABELS.pension}, 건강 ${CURRENT_RATE_LABELS.health}, 장기요양·고용) 부과. 국민연금은 보수월액 상한(2026.7~2027.6 연 7,908만원) 적용. 이 계산기는 추정 연봉과 성과급을 합친 세금에서 연봉만 있을 때의 세금을 뺀 차이로 계산합니다.`,
   },
   {
     question: "포스코홀딩스와 포스코의 차이는?",
     answer:
-      "포스코홀딩스는 지주회사(이차전지·수소 등 신사업 + 자회사 관리), 포스코는 철강 사업회사입니다. 본 계산기는 철강 사업회사인 '포스코' 기준이며, 포스코홀딩스 임직원은 별도 보상체계입니다. 자회사(포스코퓨처엠·포스코인터내셔널·포스코E&C 등)는 별도 임단협.",
+      "포스코홀딩스는 지주회사(이차전지·수소 등 신사업 + 자회사 관리), 포스코는 철강 사업회사입니다. 본 계산기는 철강 사업회사인 '포스코' 기준이며, 포스코홀딩스 임직원은 별도 보상체계입니다. 상장사인 포스코홀딩스의 2025년 사업보고서 평균 급여 1억 4,700만원은 지주사 직원 524명 기준이라 제철소 직원의 급여와 다릅니다. 포스코퓨처엠·포스코인터내셔널·포스코이앤씨 등 자회사도 임금 교섭을 따로 합니다.",
   },
   {
     question: "이 계산기 결과를 어디까지 신뢰할 수 있나요?",
     answer:
-      "본 계산기는 보도(국민일보·부산일보 2025-04 직고용 발표) + 잡플래닛/인크루트 연봉 데이터 + 일반적인 철강 사업 PS·PI 모델 기반 추정입니다. 실제 지급은 사업장(포항·광양)·직군·근속·평가에 따라 ±15% 차이 가능. 정확한 본인 케이스는 사내 시스템 확인.",
+      "국민일보·부산일보의 2026년 4월 직고용 보도와 아시아경제 2022년 1월 보도에 나온 지급률을 바탕으로 한 추정이며 회사 공식 자료가 아닙니다. 2026년 임금협상에서 정해진 일시금 620만원(목표달성 격려금 350만원, 타결 축하·노사화합 장려금 220만원, 지역사랑상품권 50만원)과 특별조정분 60만원은 계산에 들어 있지 않습니다(파이낸셜뉴스 2026-11-28). 실제 금액은 급여명세서로 확인하세요.",
   },
 ];
 
@@ -115,7 +123,7 @@ export default function PoscoBonusPage() {
           <header className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Factory className="w-3.5 h-3.5" />
-              직고용 대상 상여 400% + 성과급 최소 800% 사례 (2025-04)
+              흑자 때 최소 800% 보도 · 2026-11 임금협상 가결
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
               포스코 성과급 계산기 <span className="text-primary">2026</span>
@@ -157,15 +165,15 @@ export default function PoscoBonusPage() {
               <article className="rounded-xl border border-canvas-deep p-5 bg-canvas/30">
                 <h3 className="font-bold mb-2 text-lg">경영성과급 (PS)</h3>
                 <ul className="space-y-1 text-sm leading-relaxed">
-                  <li>• 연 1회, <strong>영업이익 연동</strong></li>
+                  <li>• <strong>영업이익 연동</strong></li>
                   <li>• 철강 사이클에 따라 변동 큼</li>
                 </ul>
               </article>
               <article className="rounded-xl border border-canvas-deep p-5 bg-canvas/30">
-                <h3 className="font-bold mb-2 text-lg">생산성격려금 (PI)</h3>
+                <h3 className="font-bold mb-2 text-lg">PI</h3>
                 <ul className="space-y-1 text-sm leading-relaxed">
-                  <li>• 반기별, <strong>사업장 KPI</strong> 연동</li>
-                  <li>• 포항·광양 사업장별 차등 가능</li>
+                  <li>• <strong>2025년</strong> 임단협 신설</li>
+                  <li>• 산식·지급률 보도 없음</li>
                 </ul>
               </article>
             </div>
@@ -174,37 +182,37 @@ export default function PoscoBonusPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b-2 border-canvas-deep text-left">
-                    <th className="py-2 pr-4 font-bold">사이클</th>
-                    <th className="py-2 pr-4 font-bold">성과급 (월 기본급 기준)</th>
-                    <th className="py-2 font-bold">참고</th>
+                    <th scope="col" className="py-2 pr-4 font-bold">사이클</th>
+                    <th scope="col" className="py-2 pr-4 font-bold">성과급 (월 기본급 기준)</th>
+                    <th scope="col" className="py-2 font-bold">참고</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b border-canvas-deep">
                     <td className="py-2 pr-4">적자</td>
                     <td className="py-2 pr-4">100%</td>
-                    <td className="py-2">다운사이클 — 영업이익 절반 수준 (2024~2025)</td>
+                    <td className="py-2">가정값 (보도된 지급률 없음)</td>
                   </tr>
                   <tr className="border-b border-canvas-deep">
-                    <td className="py-2 pr-4">평년</td>
+                    <td className="py-2 pr-4">중간</td>
                     <td className="py-2 pr-4">400%</td>
-                    <td className="py-2">정기 상여 수준</td>
+                    <td className="py-2">가정값</td>
                   </tr>
                   <tr className="border-b border-canvas-deep">
-                    <td className="py-2 pr-4">호황</td>
+                    <td className="py-2 pr-4">흑자</td>
                     <td className="py-2 pr-4">800%</td>
-                    <td className="py-2">2025-04 직고용 대상 &apos;경영성과급 최소 800%&apos; 사례</td>
+                    <td className="py-2">2026-04 보도 &apos;흑자 시 최소 800%&apos;</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-4">슈퍼사이클</td>
                     <td className="py-2 pr-4">1,000%</td>
-                    <td className="py-2">2022~2023 영업이익 7조 돌파기 수준</td>
+                    <td className="py-2">2021 영업이익 9.2조 때 수준</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p className="text-xs text-faint mt-3">
-              ※ 국민일보·부산일보 2025-04 직고용 발표 보도 기반. 실제 지급률은
+              ※ 국민일보·부산일보 2026-04 보도 기반. 실제 지급률은
               사업장·직군·평가에 따라 달라질 수 있습니다.
             </p>
           </section>
@@ -237,8 +245,8 @@ export default function PoscoBonusPage() {
               <span>
                 <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
-                  보도(국민일보·부산일보 2025-04) + 잡플래닛·인크루트 데이터 기반 추정.
-                  실제 지급은 사업장(포항·광양)·직군·근속·평가에 따라 ±15% 차이 가능.
+                  보도(국민일보·부산일보 2026-04) 기반 추정.
+                  실제 지급은 사업장(포항·광양)·직군·근속·평가에 따라 차이 가능.
                 </span>
               </span>
             </p>
@@ -275,8 +283,8 @@ export default function PoscoBonusPage() {
             <p className="flex items-start gap-1.5">
               <Info className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
               <span>
-                <strong>데이터 출처</strong>: 2025-04 포스코 직고용 발표(국민일보·부산일보),
-                잡플래닛·인크루트 연봉 데이터, 포스코 사업보고서. {CURRENT_RATES_YEAR} 세법 반영.
+                <strong>데이터 출처</strong>: 2026-04 포스코 직고용 보도(국민일보·부산일보),
+                아시아경제 2022-01-04, 포스코 사업보고서. {CURRENT_RATES_YEAR} 세법 반영.
               </span>
             </p>
           </footer>

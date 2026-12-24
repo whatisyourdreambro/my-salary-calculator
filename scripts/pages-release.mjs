@@ -1,18 +1,18 @@
-// Maintained GitHub-main Pages publisher. No import-time credentials or network.
+// Approved local recovery publisher and the shared release API clients. No import-time credentials or network.
+// Normal publication is the owner's 'Pages' workflow (pages-cloud-publish.mjs); nothing here publishes on a push.
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { existsSync, lstatSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
 import { verifyArtifact } from './lib/pages-export.mjs';
 import { verifyPagesAdvertising } from './verify-pages-advertising.mjs';
-import { main as purgePages } from './cf-purge-after-deploy.mjs';
-import { assertReleaseContext, pagesUploadArgs, publicationEnvironment, publishPages, PAGES_PROJECT, RELEASE_REPOSITORY,
-  classifyUploadOutput, controlPlaneFailure, pagesPurgeEnvironment, PAGES_ACCOUNT,
+import { pagesUploadArgs, publicationEnvironment, publishPages, PAGES_PROJECT, RELEASE_REPOSITORY,
+  classifyUploadOutput, controlPlaneFailure, PAGES_ACCOUNT,
   assertLocalReleaseContext, localReleaseDirectory } from './lib/pages-release.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -260,47 +260,6 @@ function spawnPagesUpload(cli, dist, commit, cwd, childEnv) {
       resolve({ code: termination === 'none' ? code : -1, diagnostics });
     });
   });
-}
-
-export async function runPagesRelease(env = process.env) {
-  const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
-  const local = () => ({ commit: git(['rev-parse', 'HEAD']).trim(), status: git(['status', '--porcelain=v1', '-z', '--untracked-files=all']) });
-  const commit = assertReleaseContext(env, local());
-  const purgeEnv = pagesPurgeEnvironment(env, commit);
-  assert.equal(git(['ls-files', '--error-unmatch', '.env.production']).trim(), '.env.production');
-  const { stage, marker } = verifyArtifact(root, 'production', env); verifyPagesAdvertising(stage);
-  const dist = path.join(stage, 'dist');
-  assert.equal(path.basename(stage), '.pages-build'); assert.equal(realpathSync(dist), path.resolve(dist));
-  assert.equal(lstatSync(dist).isSymbolicLink(), false);
-  const api = createReleaseApi(env);
-  const receipt = path.join(root, '.artifacts/pages-release'); mkdirSync(receipt, { recursive: true });
-  const stateFile = path.join(receipt, 'release-state.json');
-  assert.equal(existsSync(stateFile), false, 'An attempt receipt already exists; reconcile instead of retrying');
-  assert.equal(existsSync(path.join(receipt, 'production-pins.json')), false);
-  // Exclusive claim precedes remote mutation; raw CLI output is never persisted.
-  writeFileSync(stateFile, JSON.stringify({ phase: 'claimed', commit }) + '\n', { flag: 'wx' });
-  const save = name => value => writeFileSync(path.join(receipt, name), JSON.stringify(value, null, 2) + '\n');
-  const require = createRequire(path.join(root, 'package.json'));
-  const cli = path.join(path.dirname(require.resolve('wrangler/package.json')), 'bin/wrangler.js');
-  const cwd = mkdtempSync(path.join(os.tmpdir(), 'msy-pages-auto-release-'));
-  try {
-    assertConfiglessDirectory(cwd);
-    const childEnv = publicationEnvironment(env, cwd);
-    const upload = () => spawnPagesUpload(cli, dist, commit, cwd, childEnv);
-    return await publishPages({ commit, marker }, { ...api, upload,
-      verifyLocal: async () => {
-        assertReleaseContext(env, local());
-        const current = verifyArtifact(root, 'production', env); assert.equal(current.marker.outputHash, marker.outputHash);
-        verifyPagesAdvertising(current.stage);
-      },
-      purge: hooks => purgePages(purgeEnv, hooks),
-      saveState: save('release-state.json'), savePins: save('production-pins.json'),
-    });
-  } finally {
-    // Delete only this verified task-owned temporary directory, never build assets.
-    if (path.dirname(cwd) === realpathSync(os.tmpdir()) && path.basename(cwd).startsWith('msy-pages-auto-release-')
-      && realpathSync(cwd) === cwd) rmSync(cwd, { recursive: true, force: true });
-  }
 }
 
 /**

@@ -85,7 +85,7 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     industry: "Banking",
     tier: "conglomerate",
     logo: "🏦",
-    description: "국민의 평생 금융 파트너. 리브 넥스트.",
+    description: "국민의 평생 금융 파트너.",
     salary: {
       entry: { base: 54000000, incentive: { target: 15, max: 30, avgAmount: 10500000 } },
       junior: { base: 69000000, incentive: { target: 15, max: 30, avgAmount: 14500000 } },
@@ -242,7 +242,7 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     industry: "Fintech",
     tier: "conglomerate",
     logo: "💳",
-    description: "업계 1위 카드사. 신한플레이로 잇는 일상.",
+    description: "업계 1위 카드사.",
     salary: {
       entry: { base: 53000000, incentive: { target: 15, max: 30, avgAmount: 11000000 } },
       junior: { base: 67000000, incentive: { target: 15, max: 30, avgAmount: 15000000 } },
@@ -301,7 +301,7 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     industry: "Securities",
     tier: "conglomerate",
     logo: "📊",
-    description: "대한민국 자산관리 1위. 삼성의 금융 전문성.",
+    description: "자산관리에 강한 증권사.",
     salary: {
       entry: { base: 58000000, incentive: { target: 20, max: 60, avgAmount: 22000000 } },
       junior: { base: 74000000, incentive: { target: 20, max: 60, avgAmount: 30000000 } },
@@ -311,7 +311,7 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 75 }, remoteWork: { policy: "office", description: "본사·지점 근무" } },
     benefits: [{ category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 }, { category: "health", title: "종합건강검진", description: "삼성서울병원 검진 지원", value: 2000000 }],
-    culture: { score: 8.3, keywords: ["삼성", "자산관리", "성과주의"], pros: ["삼성 브랜드의 자산관리 1위 위상", "업계 최상위 수준의 보상", "체계적인 교육과 시스템"], cons: ["강한 성과주의와 실적 압박", "삼성 특유의 엄격한 조직 문화"] },
+    culture: { score: 8.3, keywords: ["삼성", "자산관리", "성과주의"], pros: ["삼성 브랜드의 자산관리 위상", "업계 최상위 수준의 보상", "체계적인 교육과 시스템"], cons: ["강한 성과주의와 실적 압박", "삼성 특유의 엄격한 조직 문화"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -431,7 +431,7 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     industry: "Insurance",
     tier: "conglomerate",
     logo: "📖",
-    description: "고객 보장 중심의 생명보험. 사람이 미래다.",
+    description: "고객 보장 중심의 생명보험.",
     salary: {
       entry: { base: 51000000, incentive: { target: 15, max: 30, avgAmount: 9000000 } },
       junior: { base: 64000000, incentive: { target: 15, max: 30, avgAmount: 12500000 } },

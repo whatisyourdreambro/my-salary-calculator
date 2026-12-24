@@ -29,6 +29,8 @@ import {
 } from "@/lib/salary-data/dartLite";
 import { ShieldCheck, ExternalLink, TrendingUp, Building2, Users } from "lucide-react";
 import { CalcResultAd, GuideMidAd } from "@/components/AdPlacement";
+import StaffPayTable from "@/components/StaffPayTable";
+import { getStaffPayByCorp } from "@/lib/salary-data/staffPay";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -132,6 +134,8 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
   ];
 
   const dartUrl = `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${c.rceptNo}`;
+  // 남녀·부문별 값이 있으면 그 표를 싣고, 위 숫자를 되풀이하던 FAQ 는 뺀다(그 자리의 높이로 아래 광고 위치를 지킨다)
+  const staff = getStaffPayByCorp(c.corpCode);
 
   const deductionRows: { label: string; value: number }[] = [
     { label: "국민연금", value: tax.nationalPension },
@@ -146,7 +150,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
       <JsonLd
         data={[
           breadcrumbLd(crumbs),
-          faqLd(faqItems),
+          ...(staff ? [] : [faqLd(faqItems)]),
           datasetLd({
             name: `${c.nameKo} 공시 평균연봉 (${c.fiscalYear} 사업보고서)`,
             // META-11: 회사 고유 수치로 80자+ (Google Dataset 설명 50자 최소 충족)
@@ -363,23 +367,37 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
         {/* 순위·이력 섹션과 이웃 회사 섹션 경계 — 전면 최적화 (운영자 지시 2026-09-02) */}
         <GuideMidAd />
 
+        {/* 남녀·부문별 1인 평균 급여 — 사업보고서 값 그대로 (2026-12-25) */}
+        {staff && (
+          <section className="mb-8 rounded-2xl border border-canvas-200 bg-white p-5 sm:p-6" aria-labelledby="staff-heading">
+            <h2 id="staff-heading" className="text-lg sm:text-xl font-black text-navy mb-3">
+              {c.nameKo} 남녀·부문별 평균 급여
+            </h2>
+            <div className="space-y-3 text-sm leading-7 text-muted-blue">
+              <StaffPayTable
+                companyName={c.nameKo}
+                staff={staff}
+                openRows={staff.segments.length <= 2 ? 2 : 0}
+                footnote="회사가 적은 값이라 위 산정치와 조금 다를 수 있습니다."
+              />
+            </div>
+          </section>
+        )}
+
         {/* 유사 연봉 상장사 — lite 상호 메쉬 */}
         {neighbors.length > 0 && (
           <section className="mb-8" aria-labelledby="neighbors-heading">
             <h2 id="neighbors-heading" className="text-lg font-black text-navy mb-4">
               평균연봉이 비슷한 공시기업
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="flex flex-wrap gap-2">
               {neighbors.map((n) => (
                 <Link
                   key={n.stockCode}
                   href={`/salary-db/listed/${n.stockCode}`}
-                  className="rounded-xl border border-canvas-200 bg-white p-4 hover:border-primary transition"
+                  className="rounded-full border border-canvas-200 bg-white px-4 py-2 text-sm font-bold text-navy hover:border-primary transition"
                 >
-                  <p className="font-bold text-navy text-sm mb-1">{n.nameKo}</p>
-                  <p className="text-xs text-muted-blue">
-                    {fmtManwon(n.avgSalaryManwon)} · {n.industryKo}
-                  </p>
+                  {n.nameKo} <span className="font-normal text-muted-blue">{fmtManwon(n.avgSalaryManwon)}</span>
                 </Link>
               ))}
             </div>
@@ -406,27 +424,28 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
           </section>
         )}
 
-        {/* FAQ */}
-        <section className="mb-8" aria-labelledby="faq-heading">
-          <h2 id="faq-heading" className="text-lg font-black text-navy mb-4">자주 묻는 질문</h2>
-          <div className="space-y-3">
-            {faqItems.map((item) => (
-              <details key={item.question} className="group rounded-xl border border-canvas-200 bg-white p-5">
-                <summary className="cursor-pointer text-sm font-bold text-navy">{item.question}</summary>
-                <p className="faq-answer mt-3 text-sm leading-7 text-muted-blue">{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        {/* FAQ — 남녀·부문별 표가 없는 회사만 */}
+        {!staff && (
+          <section className="mb-8" aria-labelledby="faq-heading">
+            <h2 id="faq-heading" className="text-lg font-black text-navy mb-4">자주 묻는 질문</h2>
+            <div className="space-y-3">
+              {faqItems.map((item) => (
+                <details key={item.question} className="group rounded-xl border border-canvas-200 bg-white p-5">
+                  <summary className="cursor-pointer text-sm font-bold text-navy">{item.question}</summary>
+                  <p className="faq-answer mt-3 text-sm leading-7 text-muted-blue">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* 방법론·출처 */}
         <section className="mb-4 rounded-2xl border border-canvas-200 bg-canvas-50 p-5" aria-labelledby="method-heading">
           <h2 id="method-heading" className="text-sm font-black text-navy mb-2">데이터 출처·산정 기준</h2>
           <p className="text-xs leading-6 text-muted-blue">
-            금융감독원 전자공시시스템(DART) {c.fiscalYear} 사업연도 사업보고서의 「직원 등의
-            현황」 기준 — 연간 급여총액 ÷ 직원 수(등기임원 제외). 기간제·단시간 근로자 포함
-            범위는 회사 공시에 따르며, <strong className="text-navy">신입 초봉이 아닙니다</strong>.
-            성과급 지급 시점에 따라 연도별 변동이 있을 수 있습니다. 종목코드가 기록된 상장사 기준이며, 현재 상장 여부를 보증하지 않습니다. 데이터 기준일: {DART_LITE_DATE}.{" "}
+            DART {c.fiscalYear} 사업보고서의 「직원 등의 현황」에서 연간 급여총액을 직원 수로 나눴습니다(등기임원 제외,
+            기간제 포함 범위는 회사 공시 기준). <strong className="text-navy">신입 초봉이 아니며</strong> 현재 상장
+            여부는 보증하지 않습니다. 데이터 기준일: {DART_LITE_DATE}.{" "}
             <a
               href={dartUrl}
               target="_blank"

@@ -13,6 +13,9 @@ import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { bonusCalcCountKo, companyCountKo } from "@/config/site";
 // 회사별 성과급 계산기 레지스트리(순수 데이터 10KB, import 0) — 허브 카드와 동일 소스로 검색 등재 (전면 최적화, 운영자 지시 2026-09-02)
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
+import { nearestStaticMonthlyAmount } from "@/lib/monthlyStaticParams";
+import { normalizeSearch, parseSearchAmount, scoreLoose, scoreSearch, searchTokens, type SearchDoc } from "@/lib/searchMatch";
+import { SEARCH_INDUSTRIES, SEARCH_JOBS, SEARCH_REGIONS, type SearchTopic } from "@/lib/searchTopics";
 
 export type SearchCategory =
  | "계산기"
@@ -21,7 +24,8 @@ export type SearchCategory =
  | "Q&A"
  | "회사"
  | "시즌"
- | "도구";
+ | "도구"
+ | "연봉";
 
 export interface SearchEntry {
  title: string;
@@ -30,15 +34,17 @@ export interface SearchEntry {
  description?: string;
  /** 검색 매칭 우선순위 (1이 가장 높음) */
  priority?: number;
- /** 숨은 검색어 — 화면(드롭다운)에는 그리지 않고 매칭에만 쓴다. 회사 별칭·통칭(삼전·하닉·현차 등, 2026-11-15 SEASONA lib ideas[6]) */
+ /** 숨은 검색어("|" 로 구분) — 화면(드롭다운)에는 그리지 않고 매칭에만 쓴다. 회사 별칭·통칭(삼전·하닉·현차 등)과 영문 이름 */
  keywords?: string;
+ /** 이름에 '연봉·초봉·월급'을 붙여 찾는 쪽(회사·직업·지역·업계)의 이름 — "간호사 월급" 이 간호사 쪽으로 가게 한다 */
+ name?: string;
 }
 
 const seasonPages: SearchEntry[] = [
  // 2026-07-16 — 7월 시즌: 2027 최저임금 의결·세법개정안 선점 + 기존 미등록 갭(최저임금 2026) 해소
  { title: "2027 최저임금 10,700원 확정", href: "/minimum-wage-2027", category: "시즌", description: "+3.7% 인상, 월 2,236,300원 환산", priority: 1 },
  { title: "2026 최저임금 (현행)", href: "/minimum-wage-2026", category: "시즌", description: "시급 10,320원·월 2,156,880원", priority: 2 },
- { title: "2026 세법개정안 확정 발표", href: "/tax-reform-2026", category: "시즌", description: "8월 3일 발표·과표 유지, 공제 확대", priority: 2 },
+ { title: "2026 세법개정안 국회 통과", href: "/tax-reform-2026", category: "시즌", description: "2027년 적용·과표 유지, 공제 변경", priority: 2 },
  { title: "2026 종합소득세 신고 가이드", href: "/year-end-tax-2026", category: "시즌", description: "5월 프리랜서·N잡러" },
  { title: "2026 건강보험료 정산", href: "/health-insurance-2026", category: "시즌", description: "4월 정산·분납·환급" },
  { title: "2026 연말정산 + 성과급", href: "/year-end-tax-settlement-2026", category: "시즌", description: "12월 근로자 절세" },
@@ -86,7 +92,11 @@ const seasonPages: SearchEntry[] = [
  { title: "2026 경찰 봉급표", href: "/police-pay-2026", category: "시즌", description: "순경 1호봉 213만원부터 계급별 호봉표", priority: 2 },
  { title: "2026 소방관 봉급표", href: "/firefighter-pay-2026", category: "시즌", description: "소방사 1호봉 213만원부터 계급별 호봉표", priority: 2 },
  { title: "2026 공무원 봉급표", href: "/civil-servant-pay-2026", category: "시즌", description: "9급 1호봉 213만원·직급별 봉급표", priority: 1 },
- { title: "2027 공무원 봉급표 — 인상 전망과 확정 일정", href: "/civil-servant-pay-2027", category: "시즌", description: "예산안과 확정 봉급표의 차이·9급~5급 예상 월급", priority: 1 },
+ { title: "2027 공무원 봉급표 — 인상률과 호봉별 월급", href: "/civil-servant-pay-2027", category: "시즌", description: "총보수 3.9% 인상·9급~5급 호봉별 월급·확정 일정", priority: 1 },
+ // 2027 직렬별 봉급표 3종 (2026-12-26 공개) — 설명은 봉급표 공포 전후 모두 맞는 말만 쓴다
+ { title: "2027 교사 봉급표", href: "/teacher-pay-2027", category: "시즌", description: "9호봉~40호봉 2027년 월급·2026년 대비 차이·교원 수당", priority: 1 },
+ { title: "2027 경찰 봉급표", href: "/police-pay-2027", category: "시즌", description: "순경~경정 2027년 월급·위험근무수당 개정안", priority: 2 },
+ { title: "2027 소방공무원 봉급표", href: "/firefighter-pay-2027", category: "시즌", description: "소방사~소방령 2027년 월급·화재진화수당 개정안", priority: 2 },
  // 2026-08-31 — R2 신규 8건 (연말정산 시즌 패키지·뉴스 트리거·이직)
  { title: "맞벌이 연말정산 몰아주기 계산기", href: "/calc/dual-income-year-end", category: "계산기", description: "자녀공제·의료비 귀속 시나리오별 부부 합산 세액 비교", priority: 1 },
  { title: "기부금 세액공제 계산기", href: "/donation-tax-credit-2026", category: "계산기", description: "정치자금·고향사랑 전액공제·종교 10% 한도·10년 이월", priority: 1 },
@@ -97,8 +107,8 @@ const seasonPages: SearchEntry[] = [
  { title: "이직 오퍼 실수령 비교", href: "/calc/offer-compare", category: "계산기", description: "오퍼 최대 10개 세후 월 실수령 순위 비교", priority: 2 },
  { title: "2027 4대보험 요율표", href: "/social-insurance-rates-2027", category: "시즌", description: "국민연금 10% 확정 — 내 월급 공제 변화", priority: 2 },
  // 2026-09-02 전면 최적화 (운영자 지시) — 헤더 검색 미등재 갭: 9월 시즌·연말정산 허브·전용 계산기 페이지 (제목·설명은 각 페이지 메타 기준)
- { title: "추석 상여금 2026 — 평균 지급액·세금 총정리", href: "/chuseok-bonus-2026", category: "시즌", description: "기업 규모별 평균·지급 의무·떡값 과세·연휴 근무수당", priority: 1 },
- { title: "명절 상여금 세금 계산기", href: "/calc/holiday-bonus", category: "계산기", description: "추석·설 상여금 세후 실수령 즉시 계산", priority: 1 },
+ { title: "추석 상여금 2026 — 평균 지급액·세금 총정리", href: "/chuseok-bonus-2026", category: "시즌", description: "기업 규모별 평균·지급 의무·떡값 과세·연휴 근무수당", priority: 2 },
+ { title: "명절 상여금 세금 계산기", href: "/calc/holiday-bonus", category: "계산기", description: "설 상여금·추석 세후 실수령 즉시 계산", priority: 1 },
  { title: "연말정산 2027 총정리 허브", href: "/year-end-tax-2027", category: "시즌", description: "2026년 귀속 — 일정·계산기·단계별 로드맵", priority: 1 },
  { title: "홈택스 연말정산 미리보기 이용법", href: "/year-end-tax-preview", category: "시즌", description: "오픈 시점·절차·확인 포인트", priority: 2 },
  { title: "중도퇴사자 연말정산", href: "/year-end-tax-mid-resign", category: "시즌", description: "퇴사 후 환급 방법·이직 합산·경정청구", priority: 2 },
@@ -126,7 +136,7 @@ const toolPages: SearchEntry[] = [
  { title: "주택담보대출 계산", href: "/home-loan", category: "도구", description: "대출금·금리·기간별 월 상환액과 총 이자" },
  { title: "자동차 구매·할부", href: "/car-loan", category: "도구" },
  { title: "FIRE 은퇴 계산기", href: "/fire-calculator", category: "도구" },
- { title: "연말정산 환급금 계산", href: "/year-end-tax", category: "도구" },
+ { title: "연말정산 환급금 계산", href: "/year-end-tax", category: "도구", priority: 1 },
  { title: "MBTI 연봉 분석", href: "/mbti-salary", category: "도구" },
  { title: "해외 연봉 비교", href: "/global", category: "도구" },
  { title: "커리어 플래너", href: "/pro/career-planner", category: "도구" },
@@ -166,7 +176,7 @@ const toolPages: SearchEntry[] = [
  { title: "할부 이자 계산기", href: "/tools/finance/installment", category: "계산기", description: "신용카드·캐피탈·카드론" },
  { title: "부가세(VAT) 계산기", href: "/tools/finance/vat", category: "계산기" },
  { title: "CAGR(연평균 성장률) 계산기", href: "/tools/finance/cagr", category: "계산기" },
- { title: "퍼센트 계산기 & 단위 변환기", href: "/tools/math", category: "도구", description: "할인율·증감율·기본 환산" },
+ { title: "퍼센트 계산기 & 단위 변환기", href: "/tools/math", category: "도구", description: "할인율·증감률·기본 환산" },
  { title: "N빵 계산기 (Dutch Pay)", href: "/tools/life/dutch-pay", category: "도구" },
  { title: "유류비 계산기", href: "/tools/life/fuel-cost", category: "도구" },
  { title: "구독 서비스 비용 계산기", href: "/tools/life/subscription", category: "도구", description: "월 구독료 총합 분석" },
@@ -199,6 +209,7 @@ const bonusCalcEntries: SearchEntry[] = BONUS_CALCS.filter((c) => !explicitBonus
 // /calc 디렉터리에 카드를 더하면 MultiplexAd·레이아웃 쿠팡 위 높이가 늘어난다(광고 위 UI 규칙) — 등재는 운영자 결정.
 // 2026-09-27 공무원 월급 실수령액 계산기 (운영자 승인 동결 예외) · 성과급 내 집 마련 계산기 (2026-09-27 신설)
 const searchOnlyCalcPages: SearchEntry[] = [
+ { title: "연봉 실수령액 계산기", href: "/", category: "계산기", description: "연봉·월급을 넣으면 4대보험과 세금을 뺀 세후 월급", priority: 1, keywords: "연봉 계산기|월급 계산기|급여 계산기|실수령액 계산기|세후 계산기|4대보험 계산기|월급 실수령액" },
  { title: "공무원 월급 실수령액 계산기", href: "/calc/civil-servant-net-pay", category: "계산기", description: "공무원 실수령액 — 9급·교사·경찰·소방 호봉별 세후 월급, 기여금 9% 반영", priority: 1 },
  { title: "성과급 내 집 마련 계산기", href: "/calc/bonus-home-plan", category: "계산기", description: "삼성·SK 성과급 5년 누적 + 동탄·평택·이천 집값·DSR", priority: 1 },
 ];
@@ -247,62 +258,105 @@ const qnaEntries: SearchEntry[] = qnaData.map((q) => ({
 // 회사 별칭(aliases)·검색 전용 별칭(searchAliases)을 숨은 검색어로 싣는다 (2026-11-15 SEASONA, 감사 lib ideas[6]) —
 // '삼전'·'하닉'·'현차'처럼 이름에 없는 통칭으로 찾으면 종전엔 0건이었다. 두 목록은 CompanyRepository 가 이미 회사 객체에
 // 주입해 이 청크에 실려 있던 데이터라 새 import 는 없다. 드롭다운에는 제목·설명만 그린다(HeaderSearch.tsx).
-const companyKeywords = (c: { aliases?: string[]; searchAliases?: string[] }): string | undefined => {
- const words = [...new Set([...(c.aliases ?? []), ...(c.searchAliases ?? [])])];
- return words.length ? words.join(" ") : undefined;
-};
-const companyEntries: SearchEntry[] = companyRepository.getAll().map((c) => {
- const keywords = companyKeywords(c);
- return {
+const companyKeywords = (c: { name: { en: string }; aliases?: string[]; searchAliases?: string[] }): string =>
+ [...new Set([...(c.aliases ?? []), ...(c.searchAliases ?? []), c.name.en])].filter(Boolean).join("|");
+const companyEntries: SearchEntry[] = companyRepository.getAll().map((c) => ({
  title: c.name.ko,
  href: `/salary-db/${c.id}`,
  category: "회사" as const,
  description: c.industry,
- ...(keywords ? { keywords } : {}),
- };
-});
+ keywords: companyKeywords(c),
+ name: c.name.ko,
+}));
+
+// 회사 별칭을 그 회사의 성과급 계산기에도 붙인다 — "삼전 성과급"·"하닉 성과급"이 계산기로 간다
+const companyKeywordsById = new Map(companyRepository.getAll().map((c) => [c.id, `${c.name.ko}|${companyKeywords(c)}`]));
+const bonusKeywordsByHref = new Map(BONUS_CALCS.map((c) => [`/calc/${c.slug}`, companyKeywordsById.get(c.companyId)]));
+const withBonusKeywords = (entry: SearchEntry): SearchEntry => {
+ const keywords = bonusKeywordsByHref.get(entry.href);
+ return keywords ? { ...entry, keywords } : entry;
+};
+
+// 직업·지역·업계 — 이름표만 따로 둔 가벼운 목록(searchTopics.ts)
+const topicEntries = (topics: readonly SearchTopic[], path: string, title: (name: string) => string, description: string): SearchEntry[] =>
+ topics.map(([id, name, ...aliases]) => ({
+ title: title(name),
+ href: `${path}/${id}`,
+ category: "연봉" as const,
+ description,
+ ...(aliases.length ? { keywords: aliases.join("|") } : {}),
+ name,
+ }));
+const payTopicEntries: SearchEntry[] = [
+ { title: "직업별 연봉", href: "/job", category: "연봉", description: "직업별 신입·경력 연봉 비교" },
+ { title: "업종별 연봉", href: "/industry", category: "연봉", description: "업종별 평균 연봉과 회사 순위" },
+ { title: "지역별 연봉", href: "/region", category: "연봉", description: "시·도별 평균 연봉" },
+ ...topicEntries(SEARCH_JOBS, "/job", (name) => `${name} 연봉`, "신입·경력 연봉과 세후 월급"),
+ ...topicEntries(SEARCH_INDUSTRIES, "/industry", (name) => (/(기업|스타트업|기관)$/.test(name) ? `${name} 연봉` : `${name} 업계 연봉`), "회사별 연봉 순위와 초봉"),
+ ...topicEntries(SEARCH_REGIONS, "/region", (name) => `${name} 평균 연봉`, "지역 평균 연봉과 주요 회사"),
+];
 
 export const searchIndex: SearchEntry[] = [
  ...toolPages,
- ...seasonPages,
+ ...seasonPages.map(withBonusKeywords),
  ...searchOnlyCalcPages,
  ...calculatorEntries,
  ...guideEntries,
  ...glossaryEntries,
  ...qnaEntries,
  ...companyEntries,
- ...bonusCalcEntries,
+ ...bonusCalcEntries.map(withBonusKeywords),
+ ...payTopicEntries,
 ];
 
+/** 친 금액에 가장 가까운 금액 쪽 — 연봉은 500만~2억원, 월급은 160만~2,000만원에만 쪽이 있다 */
+function amountEntries(query: string): SearchEntry[] {
+ const amount = parseSearchAmount(query);
+ if (!amount) return [];
+ if (amount.kind === "monthly") {
+ if (amount.manwon < 155 || amount.manwon > 2_025) return [];
+ const monthly = nearestStaticMonthlyAmount(amount.manwon * 10_000);
+ return [{ title: `월급 ${(monthly / 10_000).toLocaleString("ko-KR")}만원 실수령액`, href: `/monthly/${monthly}`, category: "연봉", description: "세전 월급에서 4대보험·세금을 뺀 금액" }];
+ }
+ if (amount.manwon < 475 || amount.manwon > 20_250) return [];
+ const step = amount.manwon <= 10_000 ? 50 : 500;
+ const annual = Math.min(20_000, Math.max(500, Math.round(amount.manwon / step) * step));
+ const eok = Math.floor(annual / 10_000);
+ const rest = annual % 10_000;
+ const label = `${eok ? `${eok}억${rest ? " " : ""}` : ""}${rest ? `${rest.toLocaleString("ko-KR")}만` : ""}원`;
+ return [{ title: `연봉 ${label} 실수령액`, href: `/salary/${annual * 10_000}`, category: "연봉", description: "세후 월급과 4대보험·소득세 내역" }];
+}
+
+let prepared: { entry: SearchEntry; doc: SearchDoc }[] | null = null;
+const preparedIndex = () =>
+ (prepared ??= searchIndex.map((entry) => ({
+ entry,
+ doc: {
+ title: normalizeSearch(entry.title),
+ description: normalizeSearch(entry.description ?? ""),
+ words: (entry.keywords ?? "").split("|").map(normalizeSearch).filter(Boolean),
+ ...(entry.name ? { name: normalizeSearch(entry.name) } : {}),
+ },
+ })));
+
 /**
- * 쿼리로 검색. 제목 prefix > 제목 includes > description·숨은 검색어(keywords) includes 순위.
- * 최대 limit 개 반환.
+ * 쿼리로 검색 — 금액이면 그 금액 쪽, 아니면 제목 앞부분 > 이름+연봉·초봉 > 제목 안 > 낱말마다 맞음 > 설명·숨은 검색어 순위.
+ * 띄어쓰기는 가리지 않는다. 다 맞는 것이 세 건이 안 되면 뜻이 있는 낱말 하나라도 맞는 항목으로 채운다. 최대 limit 개 반환.
  */
 export function searchEntries(query: string, limit = 8): SearchEntry[] {
- const q = query.trim().toLowerCase();
- if (!q) return [];
-
- const matched = searchIndex
- .map((entry) => {
- const title = entry.title.toLowerCase();
- const desc = entry.description?.toLowerCase() ?? "";
- const keywords = entry.keywords?.toLowerCase() ?? "";
- let score = 0;
- if (title.startsWith(q)) score = 100;
- else if (title.includes(q)) score = 60;
- else if (desc.includes(q) || keywords.includes(q)) score = 20;
- return { entry, score };
- })
+ const whole = normalizeSearch(query);
+ if (!whole) return [];
+ const tokens = searchTokens(query);
+ const rank = (score: (doc: SearchDoc) => number): SearchEntry[] =>
+ preparedIndex()
+ .map(({ entry, doc }) => ({ entry, score: score(doc) }))
  .filter((m) => m.score > 0)
- .sort((a, b) => {
- // 점수 내림차순 + priority 내림차순 + 제목 길이 (짧은 게 우선)
- if (b.score !== a.score) return b.score - a.score;
- const pa = a.entry.priority ?? 99;
- const pb = b.entry.priority ?? 99;
- if (pa !== pb) return pa - pb;
- return a.entry.title.length - b.entry.title.length;
- })
- .slice(0, limit);
+ // 점수가 같으면 priority(1 이 가장 먼저), 그다음 짧은 제목
+ .sort((a, b) => b.score - a.score || (a.entry.priority ?? 99) - (b.entry.priority ?? 99) || a.entry.title.length - b.entry.title.length)
+ .map((m) => m.entry);
 
- return matched.map((m) => m.entry);
+ const found = [...amountEntries(query), ...rank((doc) => scoreSearch(doc, whole, tokens))];
+ if (found.length < 3) found.push(...rank((doc) => scoreLoose(doc, tokens)));
+ const seen = new Set<string>();
+ return found.filter((entry) => !seen.has(entry.href) && seen.add(entry.href)).slice(0, limit);
 }

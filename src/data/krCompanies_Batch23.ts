@@ -39,7 +39,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     industry: "Banking / Financial Holding",
     tier: "startup",
     logo: "🏛️",
-    description: "대구·경북 대표 금융그룹. 대구은행·iM증권·하이투자증권 등 은행·증권 복합 그룹.",
+    description: "대구·경북 대표 금융그룹. iM금융지주로 사명 변경.",
     salary: {
       entry: { base: 48000000, incentive: { target: 12, max: 20, avgAmount: 7500000 } },
       junior: { base: 58000000, incentive: { target: 12, max: 20, avgAmount: 9500000 } },
@@ -99,11 +99,11 @@ export const krCompanies_Batch23: CompanyProfile[] = [
   // ── Securities Firms ──────────────────────────────────────────────────────
   {
     id: "daishin-securities",
-    name: { ko: "대신증권", en: "Daeshin Securities" },
+    name: { ko: "대신증권", en: "Daishin Securities" },
     industry: "Securities / Investment Banking",
     tier: "startup",
     logo: "📈",
-    description: "국내 대표 중형 독립계 증권사. 리테일·IB·채권 균형 포트폴리오, 1962년 창립 장수 증권사.",
+    description: "국내 대표 독립계 증권사. 리테일·IB·채권 균형 포트폴리오, 1962년 창립 장수 증권사.",
     salary: {
       entry: { base: 52000000, incentive: { target: 30, max: 100, avgAmount: 15000000 } },
       junior: { base: 65000000, incentive: { target: 35, max: 120, avgAmount: 25000000 } },
@@ -114,7 +114,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 52 },
       vacation: { days: 20, usageRate: 65 },
-      remoteWork: { policy: "office", description: "여의도 본사 중심, IB딜·시장 상황 연동 장시간 근무" },
+      remoteWork: { policy: "office", description: "명동 본사 중심, IB딜·시장 상황 연동 장시간 근무" },
     },
     benefits: [
       { category: "financial", title: "증권 거래 수수료 면제", description: "임직원 주식·채권 거래 수수료 무료", value: 500000 },
@@ -134,7 +134,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     industry: "Securities / Investment Banking",
     tier: "startup",
     logo: "💹",
-    description: "구 하이투자증권. DGB금융그룹 계열 중형 증권사로 IB·채권·리테일 영업 균형 운영.",
+    description: "구 하이투자증권. iM금융그룹 계열 중형 증권사로 IB·채권·리테일 영업 균형 운영.",
     salary: {
       entry: { base: 50000000, incentive: { target: 30, max: 100, avgAmount: 13000000 } },
       junior: { base: 62000000, incentive: { target: 35, max: 120, avgAmount: 22000000 } },
@@ -145,16 +145,16 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 52 },
       vacation: { days: 20, usageRate: 65 },
-      remoteWork: { policy: "office", description: "여의도·대구 본점 중심, 딜 진행 시 장시간 근무 불가피" },
+      remoteWork: { policy: "office", description: "여의도 중심, 딜 진행 시 장시간 근무 불가피" },
     },
     benefits: [
-      { category: "financial", title: "DGB금융 계열사 우대", description: "대구은행 예금·대출 우대 금리 연계", value: 800000 },
+      { category: "financial", title: "iM금융 계열사 우대", description: "은행 예금·대출 우대 금리 연계", value: 800000 },
       { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
     ],
     culture: {
       score: 7.2,
-      keywords: ["성과주의", "딜", "IB", "DGB"],
-      pros: ["DGB금융 계열 안정성과 증권사 성과주의 결합", "중형사 특유의 개인 역량 발휘 기회", "IB·채권 전 영역 경험 가능한 규모"],
+      keywords: ["성과주의", "딜", "IB", "iM"],
+      pros: ["iM금융 계열 안정성과 증권사 성과주의 결합", "중형사 특유의 개인 역량 발휘 기회", "IB·채권 전 영역 경험 가능한 규모"],
       cons: ["대형 증권사 대비 딜 규모와 수수료 수입 제한", "지방 금융그룹 계열 이미지로 서울 인재 유치 어려움", "브랜드 인지도 낮아 클라이언트 영업 불리"],
     },
     lastUpdated: "2026-05-15",
@@ -165,7 +165,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     industry: "Securities / Investment Banking",
     tier: "conglomerate",
     logo: "🔴",
-    description: "SK그룹 유일 증권사. SK 계열사 자금 조달 및 IB 딜 전담, 에너지·인프라 분야 특화.",
+    description: "독립 증권사. SK 계열 분리 후 IB 딜, 에너지·인프라 분야 특화.",
     salary: {
       entry: { base: 52000000, incentive: { target: 30, max: 100, avgAmount: 14000000 } },
       junior: { base: 65000000, incentive: { target: 35, max: 120, avgAmount: 24000000 } },
@@ -176,17 +176,16 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 53 },
       vacation: { days: 20, usageRate: 65 },
-      remoteWork: { policy: "office", description: "여의도 본사 중심, SK그룹 관련 딜 기간 집중 근무" },
+      remoteWork: { policy: "office", description: "여의도 본사 중심, 딜 기간 집중 근무" },
     },
     benefits: [
-      { category: "lifestyle", title: "SK 계열사 제휴 할인", description: "SK텔레콤·SK하이닉스·SKT 멤버십 혜택", value: 1000000 },
       { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
     ],
     culture: {
       score: 7.5,
-      keywords: ["성과주의", "딜", "IB", "SK그룹"],
-      pros: ["SK그룹 대형 딜 수행으로 IB 경력 차별화", "에너지·인프라 분야 특화 전문성 구축", "SK그룹 네트워크 활용한 업무 기회"],
-      cons: ["SK그룹 경영 이슈 영향권에 있는 구조", "IB 부서 야근 강도 높고 딜 마감 압박", "대형 독립계 증권사 대비 리테일 인프라 약함"],
+      keywords: ["성과주의", "딜", "IB"],
+      pros: ["대형 딜 수행으로 IB 경력 차별화", "에너지·인프라 분야 특화 전문성 구축"],
+      cons: ["IB 부서 야근 강도 높고 딜 마감 압박", "대형 독립계 증권사 대비 리테일 인프라 약함"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -196,7 +195,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     industry: "Securities / Investment Banking",
     tier: "startup",
     logo: "📊",
-    description: "중소형 독립 증권사. 리테일 고객 중심, 채권·파생 분야 특화, 유진그룹 계열.",
+    description: "중소형 증권사. 리테일 고객 중심, 채권·파생 분야 특화, 유진그룹 계열.",
     salary: {
       entry: { base: 48000000, incentive: { target: 30, max: 100, avgAmount: 12000000 } },
       junior: { base: 59000000, incentive: { target: 35, max: 120, avgAmount: 20000000 } },
@@ -313,7 +312,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     industry: "Insurance (Non-Life)",
     tier: "conglomerate",
     logo: "🎡",
-    description: "롯데그룹 손해보험 계열사. 자동차·장기보험 중심 운영, 롯데그룹 유통 계열 연계 마케팅.",
+    description: "손해보험 회사. 자동차·장기보험 중심 운영, 롯데그룹 계열 분리됨.",
     salary: {
       entry: { base: 48000000, incentive: { target: 18, max: 45, avgAmount: 10000000 } },
       junior: { base: 58000000, incentive: { target: 18, max: 45, avgAmount: 13000000 } },
@@ -324,17 +323,16 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 76 },
-      remoteWork: { policy: "office", description: "잠실 본사 중심 근무, 영업점 현장 근무 병행" },
+      remoteWork: { policy: "office", description: "서울 본사 중심 근무, 영업점 현장 근무 병행" },
     },
     benefits: [
-      { category: "lifestyle", title: "롯데그룹 임직원 혜택", description: "롯데백화점·롯데마트·롯데리조트 할인", value: 2000000 },
       { category: "health", title: "단체보험 제공", description: "임직원·가족 손해보험 무료 가입", value: 1200000 },
     ],
     culture: {
       score: 7.2,
-      keywords: ["손보", "롯데그룹", "보험"],
-      pros: ["롯데그룹 유통·숙박 계열 연계 복지 풍부", "대기업 안정성 기반 커리어 개발 가능", "롯데카드·캐피탈 등 금융 계열사와 시너지"],
-      cons: ["롯데그룹 구조조정 이슈 영향 가능성", "손보 시장 성숙기로 성장 모멘텀 제한", "계열 의존도 높아 독자 영업 기반 약함"],
+      keywords: ["손보", "보험"],
+      pros: ["손보사 전문성 기반 커리어 개발 가능"],
+      cons: ["손보 시장 성숙기로 성장 모멘텀 제한"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -388,7 +386,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 77 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "종로·여의도 사무소 중심, 영업직 자율 스케줄" },
+      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "여의도 사무소 중심, 영업직 자율 스케줄" },
     },
     benefits: [
       { category: "lifestyle", title: "현대차그룹 임직원 혜택", description: "현대·기아 차량 임직원가 구매, 현대카드 제휴 할인", value: 1500000 },

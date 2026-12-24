@@ -91,6 +91,7 @@ export default function GlobalTaxPage() {
                     step="1000000"
                     value={salaryKRW}
                     onChange={(e) => setSalaryKRW(Number(e.target.value))}
+                    aria-valuetext={`${fmt(salaryKRW)}만원`}
                     className="w-full accent-[#0145F2] mb-4"
                   />
                   <div className="text-right font-bold text-electric text-2xl">
@@ -138,7 +139,7 @@ export default function GlobalTaxPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {data.map((item) => (
                 <div key={item.name} className="bg-card/40 backdrop-blur-md border border-white/10 rounded-2xl p-4 text-center">
-                  <div className="text-base font-bold mb-1" style={{ color: item.color }}>{item.name}</div>
+                  <div className="text-base font-bold mb-1">{item.name}</div>
                   <div className="text-xs text-muted-foreground mb-1">실수령액</div>
                   <div className="font-bold text-foreground text-lg">{fmt(item.net)}만원</div>
                   <div className="text-xs text-muted-foreground mt-1">

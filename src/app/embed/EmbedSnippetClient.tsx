@@ -19,10 +19,12 @@ export default function EmbedSnippetClient({
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
+      if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
     };
   }, []);
 
@@ -36,7 +38,8 @@ export default function EmbedSnippetClient({
     try {
       await navigator.clipboard.writeText(snippet);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+      copiedTimerRef.current = setTimeout(() => setCopied(false), 2200);
       showToast("임베드 코드가 복사됐어요. 블로그 HTML 모드에 붙여넣으세요");
       trackEvent("embed_code_copy", { page_path: "/embed", widget_id: widgetId });
     } catch {
@@ -63,7 +66,8 @@ export default function EmbedSnippetClient({
           {copied ? "복사 완료" : "코드 복사"}
         </button>
       </div>
-      <pre className="p-5 overflow-x-auto text-[12px] leading-[1.7] text-emerald-200">
+      {/* 가로로 긴 코드를 키보드로도 넘겨 볼 수 있게 초점을 받는다 */}
+      <pre tabIndex={0} role="region" aria-label="임베드 코드" className="p-5 overflow-x-auto text-[12px] leading-[1.7] text-emerald-200">
         <code>{snippet}</code>
       </pre>
       {toast && (

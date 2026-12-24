@@ -11,11 +11,10 @@ export function DutchPayCalculator() {
  const [result, setResult] = useState<number | null>(null);
 
  const calculate = () => {
- const total = Number(amount.replace(/[^0-9]/g, ""));
+ const total = Number(amount);
  const count = Number(people);
- if (total > 0 && count > 0) {
- setResult(Math.ceil(total / count / 10) * 10); // Round up to nearest 10 won
- }
+ // 금액·인원이 비었거나 0이면 앞서 계산한 결과를 남기지 않는다
+ setResult(total > 0 && count > 0 ? Math.ceil(total / count / 10) * 10 : null); // 10원 단위 올림
  };
 
  return (
@@ -29,8 +28,9 @@ export function DutchPayCalculator() {
  <NumberInput
  id={`${inputId}-amount`}
  type="text"
+ inputMode="numeric"
  value={amount}
- onChange={(e) => setAmount(Number(e.target.value.replace(/[^0-9]/g, "")).toLocaleString('ko-KR'))}
+ onChange={(e) => setAmount(e.target.value)}
  className="w-full p-4 bg-electric border border-canvas rounded-xl text-white focus:border-primary outline-none"
  placeholder="0"
  />
@@ -40,6 +40,8 @@ export function DutchPayCalculator() {
  <NumberInput
  id={`${inputId}-people`}
  type="number"
+ allowDecimal={false}
+ allowNegative={false}
  value={people}
  onChange={(e) => setPeople(e.target.value)}
  className="w-full p-4 bg-electric border border-canvas rounded-xl text-white focus:border-primary outline-none"
@@ -60,6 +62,7 @@ export function DutchPayCalculator() {
  )}
  </div>
  <div className="mt-8">
+ <p role="status" className="sr-only">{result !== null ? `1인당 부담금 ${result.toLocaleString("ko-KR")}원` : ""}</p>
  </div>
  </div>
  );
@@ -77,9 +80,7 @@ export function FuelCostCalculator() {
  const d = Number(distance);
  const e = Number(efficiency);
  const p = Number(price);
- if (d > 0 && e > 0 && p > 0) {
- setResult(Math.round((d / e) * p));
- }
+ setResult(d > 0 && e > 0 && p > 0 ? Math.round((d / e) * p) : null);
  };
 
  return (
@@ -132,6 +133,7 @@ export function FuelCostCalculator() {
  )}
  </div>
  <div className="mt-8">
+ <p role="status" className="sr-only">{result !== null ? `예상 유류비 ${result.toLocaleString("ko-KR")}원` : ""}</p>
  </div>
  </div>
  );
@@ -146,7 +148,10 @@ export function UnitConverter() {
 
  const calculate = () => {
  const val = Number(value);
- if (!val) return;
+ if (value.trim() === "" || !Number.isFinite(val)) {
+ setResult(null);
+ return;
+ }
 
  if (type === "length") {
  // cm -> inch, feet
@@ -168,12 +173,16 @@ export function UnitConverter() {
  <div className="space-y-6">
  <div className="flex gap-4 p-1 bg-electric rounded-xl border border-canvas">
  <button
+ type="button"
+ aria-pressed={type === "length"}
  onClick={() => { setType("length"); setResult(null); }}
  className={`flex-1 py-2 rounded-lg font-bold transition-colors ${type === "length" ? "bg-primary text-white" : "text-faint-blue hover:text-white"}`}
  >
  길이 (cm)
  </button>
  <button
+ type="button"
+ aria-pressed={type === "weight"}
  onClick={() => { setType("weight"); setResult(null); }}
  className={`flex-1 py-2 rounded-lg font-bold transition-colors ${type === "weight" ? "bg-primary text-white" : "text-faint-blue hover:text-white"}`}
  >
@@ -206,6 +215,7 @@ export function UnitConverter() {
  )}
  </div>
  <div className="mt-8">
+ <p role="status" className="sr-only">{result ? `변환 결과 ${result}` : ""}</p>
  </div>
  </div>
  );

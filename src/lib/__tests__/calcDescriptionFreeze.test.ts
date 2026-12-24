@@ -37,6 +37,18 @@ const r5Calc2CorrectiveSlugs: string[] = [
   // ── 실업급여 간편 계산기 (N2-simple-calc-02)
   "unemployment-benefit",
 ];
+// 2026-12-25 — 설명이 없는 입력·기능을 약속하던 계산기. 슬러그마다 description 1필드만 바꾼다(근거는 fixture 의 reason).
+const y27CorrectiveSlugs = [
+  "real-estate-capital-gains-quick",
+  "dividend-tax-quick",
+  "vat-quick",
+  "moving-cost-quick",
+  "auto-insurance-quick",
+  "life-insurance-needs",
+  "travel-insurance-quick",
+  "business-cashflow-runway",
+  "childcare-fee",
+];
 
 describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", () => {
   it("스냅샷과 레지스트리가 같은 202개 슬러그", () => {
@@ -45,7 +57,7 @@ describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", ()
   });
 
   it("승인된 corrective fixture는 정확히 8개 슬러그·9개 필드 + RL-10 슬러그당 description 1필드만 바꾼다", () => {
-    expect(Object.keys(corrective).sort()).toEqual([...correctiveSlugs, ...rl10CorrectiveSlugs, ...r5Calc2CorrectiveSlugs].sort());
+    expect(Object.keys(corrective).sort()).toEqual([...correctiveSlugs, ...rl10CorrectiveSlugs, ...r5Calc2CorrectiveSlugs, ...y27CorrectiveSlugs].sort());
     let changedFields = 0;
     for (const [slug, correction] of Object.entries(corrective)) {
       expect(correction.reason.trim().length, slug).toBeGreaterThan(0);
@@ -58,7 +70,7 @@ describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", ()
         changedFields += 1;
       }
     }
-    expect(changedFields).toBe(9 + rl10CorrectiveSlugs.length + r5Calc2CorrectiveSlugs.length);
+    expect(changedFields).toBe(9 + rl10CorrectiveSlugs.length + r5Calc2CorrectiveSlugs.length + y27CorrectiveSlugs.length);
   });
 
   it("202쪽 전부 원래 baseline + 승인된 정정 메타(10/3 8개 + RL-10)와 byte 단위로 같다", () => {

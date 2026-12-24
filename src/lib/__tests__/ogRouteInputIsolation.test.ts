@@ -108,7 +108,7 @@ describe("OG route input isolation before image rendering", () => {
   it.each([
     ["title", "guide"], ["name", "tool"],
   ])("caps adversarial %s before the renderer, including Unicode code points", async (field, type) => {
-    for (const tail of [":is(.x:not(.y))".repeat(1_000), "😀".repeat(1_000)]) {
+    for (const tail of [":is(.x:not(.y))".repeat(1_000), "𠮷".repeat(1_000)]) {
       const input = `${MARKER} ${tail}`;
       const text = await renderQuery({ type, [field]: input });
       const values = text.filter(value => value.includes(MARKER));

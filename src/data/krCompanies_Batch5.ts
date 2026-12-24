@@ -51,13 +51,14 @@ export const krCompanies_Batch5: CompanyProfile[] = [
 
  // --- CONSTRUCTION ---
  {
+ // 2026-12-25 확인 — 마곡 사옥: https://news.tf.co.kr/read/economy/2258758.htm · 2026년 시공능력평가 6위: https://mobile.newsis.com/view/NISX20260730_0003729283
  id: "dl-enc",
  name: { ko: "DL이앤씨", en: "DL E&C" },
  industry: "Construction",
  tier: "conglomerate",
  logo: "🏗️",
  description:
- "e편한세상. 건설의 명가 대림(구 대림산업)에서 분할된 건설 사업 부문. 주택(e편한세상·아크로)·플랜트·토목 사업. 시공능력평가 국내 5위권, 해외 화공·정유 플랜트 강자. 종로 본사 + 전국 현장 + 해외(사우디·인도네시아) 프로젝트.",
+ "e편한세상. 건설의 명가 대림(구 대림산업)에서 분할된 건설 사업 부문. 주택(e편한세상·아크로)·플랜트·토목 사업. 시공능력평가 국내 6위, 해외 화공·정유 플랜트 강자. 마곡 본사 + 전국 현장 + 해외(사우디·인도네시아) 프로젝트.",
  salary: {
  entry: { base: 54000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
  junior: { base: 66000000, incentive: { target: 15, max: 30, avgAmount: 15000000 } },
@@ -77,7 +78,7 @@ export const krCompanies_Batch5: CompanyProfile[] = [
  score: 7.8,
  keywords: ["보수적", "안정", "전통", "e편한세상", "아크로", "해외플랜트"],
  pros: [
- "건설업계 탑티어 연봉 (시공능력평가 5위권)",
+ "건설업계 탑티어 연봉 (시공능력평가 6위)",
  "탄탄한 재무 구조 (오너 일가 우호 지분)",
  "브랜드 파워 (e편한세상·아크로 주택)",
  "해외 플랜트 사업으로 해외 경력 기회",
@@ -114,12 +115,13 @@ export const krCompanies_Batch5: CompanyProfile[] = [
 
  // --- TECH / GAME ---
  {
+ // 2026-12-25 확인 — 붉은사막 출시·판매: https://www.ddaily.co.kr/page/view/2026061114023600880
  id: "pearlabyss",
  name: { ko: "펄어비스", en: "Pearl Abyss" },
  industry: "Game",
  tier: "unicorn",
  logo: "⚫",
- description: "검은사막. 최고의 기술력.",
+ description: "검은사막·붉은사막 개발.",
  salary: {
  entry: { base: 58000000, incentive: { target: 10, max: 30, avgAmount: 8000000 } },
  junior: { base: 70000000, incentive: { target: 10, max: 30, avgAmount: 12000000 } },
@@ -152,12 +154,13 @@ export const krCompanies_Batch5: CompanyProfile[] = [
  lastUpdated: "2025-11-23",
  },
  {
+ // 2026-12-25 확인 — 사명 변경: https://www.ddaily.co.kr/page/view/2024032910052821673
  id: "afreecatv",
  name: { ko: "아프리카TV (SOOP)", en: "AfreecaTV" },
  industry: "Platform",
  tier: "unicorn",
  logo: "📺",
- description: "Global Live Streaming Platform.",
+ description: "2024년 SOOP으로 사명 변경.",
  salary: {
  entry: { base: 48000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
  junior: { base: 60000000, incentive: { target: 15, max: 30, avgAmount: 15000000 } },

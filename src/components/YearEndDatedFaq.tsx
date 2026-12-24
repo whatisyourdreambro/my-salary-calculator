@@ -14,7 +14,7 @@ import {
 } from "@/lib/yearEndDatedFaqs";
 
 /** 종전 안내 문장의 근거 부분 — 정밀 계산기 4쪽 기본값 */
-const DEFAULT_BASIS = "국가법령정보센터 현행 조문과 재정경제부 발표로";
+const DEFAULT_BASIS = "국가법령정보센터 조문으로";
 
 export default function YearEndDatedFaq({
   items,

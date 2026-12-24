@@ -9,7 +9,7 @@ function fixture({ enabled = 'true', main = commit, ambiguous = false, reserved 
       calls.push({ resource, method, body });
       if (method === 'POST') { if (ambiguous) throw Error('timeout'); return null; }
       if (resource.endsWith('/variables/PAGES_CLOUD_PUBLISH_ENABLED')) return { name: 'PAGES_CLOUD_PUBLISH_ENABLED', value: enabled };
-      if (resource.endsWith('/commits/main')) return { sha: main };
+      if (resource.endsWith('/git/ref/heads/main')) return { ref: 'refs/heads/main', object: { type: 'commit', sha: main } };
       return { path: '.github/workflows/pages-publish.yml', state: 'active' };
     },
     reserve: value => { assert.equal(reservation, false, 'Already attempted'); reservation = true; receipts.push(structuredClone(value)); },
@@ -28,7 +28,7 @@ test('disabled, stale, duplicate or invalid article never dispatches', async () 
     const f = fixture(options); await assert.rejects(dispatchApprovedCloudRelease({ commit }, f.deps));
     assert.equal(f.calls.some(x => x.method === 'POST'), false);
   }
-  for (const input of [{ articleSlug: '../bad' }, { articleSlug: 'missing-marker' }, { articleMarker: 'no slug' }, { articleSlug: 'ok', retirementTo: 'https://outside.invalid/' }]) {
+  for (const input of [{ articleSlug: '../bad' }, { articleSlug: 'missing-marker' }, { articleMarker: 'no slug' }, { articleSlug: 'ok', articleMarker: 'trailing space ' }, { articleSlug: 'ok', retirementTo: 'https://outside.invalid/' }]) {
     const f = fixture(); await assert.rejects(dispatchApprovedCloudRelease({ commit, ...input }, f.deps)); assert.equal(f.calls.length, 0);
   }
 });

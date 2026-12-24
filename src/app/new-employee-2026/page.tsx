@@ -34,7 +34,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 const INDUSTRY_RANGES = [
  { name: "IT 대기업 (네카라쿠배)", range: "5,500~7,500만원", note: "사이닝 보너스 별도" },
- { name: "5대 그룹 (삼성·SK·현대 등)", range: "4,800~5,500만원", note: "성과급 200~500%" },
+ { name: "5대 그룹 (삼성·SK·현대 등)", range: "4,800~5,500만원", note: "성과급 별도" },
  { name: "은행·증권", range: "5,000~6,500만원", note: "성과급 변동 큼" },
  { name: "공기업·공공기관", range: "3,800~4,500만원", note: "안정성 + 복지" },
  { name: "스타트업 (시리즈 B+)", range: "4,500~6,000만원", note: "스톡옵션 별도" },
@@ -74,7 +74,7 @@ const FAQ_ITEMS = [
  {
  question: "연봉이 계약서와 다른 경우는?",
  answer:
- "근로계약서에 명시된 금액이 법적 효력입니다. 구두 약속과 다르면 즉시 인사팀에 정정 요청. 계약서 서명 전 모든 항목(연봉·성과급·복지) 재확인 필수.",
+ "회사는 임금의 구성항목·계산방법·지급방법을 서면으로 적어 줘야 하고(근로기준법 제17조), 다툼이 생기면 근로계약서에 적힌 금액이 가장 중요한 근거가 됩니다. 구두로 들은 금액과 다르면 서명하기 전에 인사팀에 고쳐 달라고 요청하고, 연봉·성과급·복지 항목을 모두 다시 확인하세요.",
  },
 ];
 
@@ -207,7 +207,7 @@ export default function NewEmployee2026Page() {
  {item.question}
  <ArrowRight className="w-4 h-4 text-electric transition-transform group-open:rotate-90" />
  </summary>
- <p className="mt-3 text-sm text-muted-blue leading-relaxed">
+ <p className="faq-answer mt-3 text-sm text-muted-blue leading-relaxed">
  {item.answer}
  </p>
  </details>

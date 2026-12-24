@@ -39,11 +39,11 @@ describe("회사 평균과 신입 연봉의 자료 기준", () => {
     }
   });
 
-  it("삼성의 공시 평균 1억 5,800만원과 신입 총연봉 추정 5,600만원을 구분한다", () => {
+  it("삼성의 공시 평균 1억 5,800만원과 신입 총연봉 추정 7,200만원을 구분한다", () => {
     const basis = getCompanySalaryBasis(samsung, { dartSalaryManwon: 20000 });
-    expect(basis.entryBaseWon).toBe(48000000);
-    expect(basis.entryIncentiveWon).toBe(8000000);
-    expect(basis.entryTotalWon).toBe(56000000);
+    expect(basis.entryBaseWon).toBe(53000000);
+    expect(basis.entryIncentiveWon).toBe(19000000);
+    expect(basis.entryTotalWon).toBe(72000000);
     expect(basis.disclosed?.avgSalaryManwon).toBe(15800);
     expect(basis.disclosed?.fiscalYear).toBe("2025");
     expect(basis.dartSalaryManwon).toBe(20000);
@@ -51,10 +51,10 @@ describe("회사 평균과 신입 연봉의 자료 기준", () => {
     const [average, entry] = buildCompanySalaryFaq(samsung);
     expect(average.answer).toContain("2025 사업연도 1억 5,800만원");
     expect(average.answer).not.toContain("15,800만원");
-    expect(average.answer).not.toContain("5,600만원");
+    expect(average.answer).not.toContain("7,200만원");
     expect(average.answer).toContain(samsung.disclosed!.source);
-    expect(entry.answer).toContain("기본급 추정은 약 4,800만원");
-    expect(entry.answer).toContain("세전 총연봉 추정은 약 5,600만원");
+    expect(entry.answer).toContain("기본급 추정은 약 5,300만원");
+    expect(entry.answer).toContain("세전 총연봉 추정은 약 7,200만원");
     expect(entry.answer).toContain("실제 첫해 금액은 달라집니다");
   });
 
@@ -65,10 +65,10 @@ describe("회사 평균과 신입 연봉의 자료 기준", () => {
     expect(basis.hasDartGap).toBe(false);
     const [average, entry] = buildCompanySalaryFaq(company);
     expect(average.answer).toContain("평균연봉 공시 자료는 없습니다");
-    expect(average.answer).not.toContain("5,600만원");
+    expect(average.answer).not.toContain("7,200만원");
     expect(average.answer).not.toContain("20,000만원");
     expect(average.answer).not.toContain("2억원");
-    expect(entry.answer).toContain("5,600만원");
+    expect(entry.answer).toContain("7,200만원");
   });
 
   it("평균 인센티브가 없으면 원래 기본급만 사용하고 다른 보상 항목을 추가하지 않는다", () => {
@@ -85,8 +85,8 @@ describe("회사 평균과 신입 연봉의 자료 기준", () => {
       },
     };
     const before = JSON.stringify(company);
-    expect(getCompanySalaryBasis(company).entryTotalWon).toBe(48000000);
-    expect(buildCompanySalaryFaq(company)[1].answer).toContain("세전 총연봉 추정은 약 4,800만원");
+    expect(getCompanySalaryBasis(company).entryTotalWon).toBe(53000000);
+    expect(buildCompanySalaryFaq(company)[1].answer).toContain("세전 총연봉 추정은 약 5,300만원");
     expect(JSON.stringify(company)).toBe(before);
   });
 

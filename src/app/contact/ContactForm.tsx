@@ -32,7 +32,18 @@ const SOURCES: Record<string, string> = {
   terms: "/terms",
   qna: "/qna",
 };
+const MAX_BODY = 500;
 const fieldClass = "mt-2 w-full rounded-xl border border-canvas-200 bg-white px-3 py-3 text-sm text-navy focus:outline-none focus:ring-2 focus:ring-electric";
+
+/** Message with the report added below the draft, or null when both do not fit in the field. */
+export function withReport(body: string, report: string): string | null {
+  const draft = body.trim();
+  // A draft that quotes blocked wording is what this button is meant to replace.
+  if (!draft || contentIssue(draft)) return report;
+  if (draft.includes(report)) return body;
+  const combined = `${draft}\n\n${report}`;
+  return combined.length <= MAX_BODY ? combined : null;
+}
 
 export default function ContactForm({ locale = "ko" }: { locale?: "ko" | "en" }) {
   const en = locale === "en";
@@ -43,7 +54,8 @@ export default function ContactForm({ locale = "ko" }: { locale?: "ko" | "en" })
   const [pagePath, setPagePath] = useState(() => {
     const source = params.get("source") ?? "";
     if (en && ["about", "privacy", "terms"].includes(source)) return `/en/${source}`;
-    return SOURCES[source] ?? "";
+    // Own keys only: ?source=constructor would otherwise put a function into the path field.
+    return Object.hasOwn(SOURCES, source) ? SOURCES[source] : "";
   });
   const [body, setBody] = useState("");
   const [composing, setComposing] = useState(false);
@@ -168,13 +180,13 @@ export default function ContactForm({ locale = "ko" }: { locale?: "ko" | "en" })
           <textarea id="inquiry-body" value={body} onChange={e => { setBody(e.target.value); if (errorField === "body") { setErrorField(null); setError(""); } }}
             onCompositionStart={() => { composingRef.current = true; setComposing(true); }}
             onCompositionEnd={e => { composingRef.current = false; setBody(e.currentTarget.value); setComposing(false); }}
-            required maxLength={500} rows={6} className={fieldClass} aria-invalid={errorField === "body" || Boolean(moderationIssue)}
+            required maxLength={MAX_BODY} rows={6} className={fieldClass} aria-invalid={errorField === "body" || Boolean(moderationIssue)}
             aria-describedby={`inquiry-body-help inquiry-length${moderationIssue ? " inquiry-moderation" : ""}${errorField === "body" ? " inquiry-submit-error" : ""}`}
             placeholder={text("어떤 페이지의 어느 설명이나 계산에서 문제가 있었는지 알려주세요.", "Tell us which page, explanation or calculation needs attention.")} />
           <p id="inquiry-moderation" aria-live="polite" className="mt-2 text-xs leading-5 text-red-700">{moderationIssue ? moderationMessage : ""}</p>
           <div className="mt-2 flex justify-between gap-4 text-xs leading-5 text-muted-blue">
             <p id="inquiry-body-help">{text("실명·사번·정확한 개인 연봉·급여 명세서·계좌번호는 보내지 마세요. 첨부 파일과 HTML은 받지 않습니다. 정정 근거는 자료 이름·기준일 또는 공개 자료 링크로 적어주세요.", "Do not include your full name, employee ID, exact personal salary, payslip or bank account number. Attachments and HTML are not accepted. For corrections, cite a source title, date or public source link.")}</p>
-            <span id="inquiry-length" className="shrink-0 tabular-nums">{body.length}/500</span>
+            <span id="inquiry-length" className="shrink-0 tabular-nums">{body.length}/{MAX_BODY}</span>
           </div>
           <details className="mt-3 text-xs leading-6 text-muted-blue">
             <summary className="cursor-pointer font-bold text-electric">{text("문제 표현을 인용하지 않고 신고하기", "Report problematic wording without quoting it")}</summary>
@@ -189,8 +201,16 @@ export default function ContactForm({ locale = "ko" }: { locale?: "ko" | "en" })
               if (contentIssue(reportLocation)) { setError(moderationMessage); return; }
               const selectedReason = REPORT_REASONS.find(([value]) => value === reportReason);
               const reason = selectedReason ? text(selectedReason[1], selectedReason[2]) : text("문제 표현", "Problematic wording");
-              setBody(en ? `Issue: ${reason}\nLocation: ${reportLocation.trim() || "Page content"}\nPlease review and correct or remove it.` : `문제 유형: ${reason}\n위치: ${reportLocation.trim() || "관련 페이지 본문"}\n해당 내용을 확인하고 수정 또는 삭제해 주세요.`);
-              setError("");
+              const report = en ? `Issue: ${reason}\nLocation: ${reportLocation.trim() || "Page content"}\nPlease review and correct or remove it.` : `문제 유형: ${reason}\n위치: ${reportLocation.trim() || "관련 페이지 본문"}\n해당 내용을 확인하고 수정 또는 삭제해 주세요.`;
+              const next = withReport(body, report);
+              if (next === null) {
+                setErrorField("body");
+                setError(text("500자를 넘어 신고 형식을 붙이지 못했습니다. 쓴 글을 줄인 뒤 다시 눌러 주세요.", "The report does not fit within 500 characters. Shorten your message and try again."));
+              } else {
+                setBody(next);
+                setError("");
+              }
+              document.getElementById("inquiry-body")?.focus();
             }}>{text("신고 형식으로 문의 내용 채우기", "Use this report in the message field")}</button>
           </details>
         </div>

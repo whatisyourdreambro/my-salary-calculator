@@ -41,7 +41,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 86000000, incentive: { target: 18, max: 52, avgAmount: 17000000 } },
       executive: { base: 138000000, incentive: { target: 28, max: 75, avgAmount: 44000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 16, usageRate: 74 }, remoteWork: { policy: "office", description: "청주 공장·서울 사무소 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 16, usageRate: 74 }, remoteWork: { policy: "office", description: "청주 공장·사무소 근무" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "셀트리온그룹 성과 보상 체계", value: 6000000 },
       { category: "health", title: "의료비·건강검진", description: "본인·가족 의료비 지원" },
@@ -72,6 +72,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
     lastUpdated: "2026-05-18",
   },
   {
+    // 2026-12-25 확인 — 2024년 10월 과천 이전: https://www.medigatenews.com/news/3553627619
     id: "kwangdong-pharm",
     name: { ko: "광동제약", en: "Kwangdong Pharmaceutical" },
     industry: "Pharmaceutical",
@@ -85,7 +86,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 79000000, incentive: { target: 15, max: 46, avgAmount: 13000000 } },
       executive: { base: 122000000, incentive: { target: 24, max: 64, avgAmount: 34000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 15, usageRate: 74 }, remoteWork: { policy: "office", description: "서초 본사 중심 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 15, usageRate: 74 }, remoteWork: { policy: "office", description: "과천 본사 중심 근무" } },
     benefits: [
       { category: "financial", title: "성과급", description: "음료·제약 사업 실적 기반 성과급", value: 4000000 },
       { category: "lifestyle", title: "자사 제품 지원", description: "자사 음료·건강기능식품 제공" },
@@ -94,6 +95,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
     lastUpdated: "2026-05-18",
   },
   {
+    // 2026-12-25 확인 — 2022년 3월 강남구 청담동 이전: https://medicaltimes.com/Mobile/News/InformView.html?ID=9860
     id: "dongkook-pharm",
     name: { ko: "동국제약", en: "Dong Kook Pharmaceutical" },
     industry: "Pharmaceutical",
@@ -107,7 +109,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 83000000, incentive: { target: 16, max: 48, avgAmount: 15000000 } },
       executive: { base: 130000000, incentive: { target: 26, max: 68, avgAmount: 38000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 15, usageRate: 73 }, remoteWork: { policy: "office", description: "서초 본사·진천 공장 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 15, usageRate: 73 }, remoteWork: { policy: "office", description: "강남 본사·진천 공장 근무" } },
     benefits: [
       { category: "financial", title: "성과급", description: "헬스케어·의약품 실적 기반 성과급", value: 5000000 },
       { category: "growth", title: "마케팅·브랜드 직무", description: "OTC·코스메슈티컬 브랜드 경험" },
@@ -160,6 +162,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
     lastUpdated: "2026-05-18",
   },
   {
+    // 2026-12-25 확인 — 삼성동 사옥: https://www.hankyung.com/amp/202603191296i
     id: "abl-bio",
     name: { ko: "에이비엘바이오", en: "ABL Bio" },
     industry: "Biotech",
@@ -173,12 +176,12 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 94000000, incentive: { target: 21, max: 62, avgAmount: 23000000 } },
       executive: { base: 155000000, incentive: { target: 33, max: 88, avgAmount: 58000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 16, usageRate: 74 }, remoteWork: { policy: "office", description: "판교 연구소 중심 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 16, usageRate: 74 }, remoteWork: { policy: "office", description: "강남 삼성동 본사 근무" } },
     benefits: [
       { category: "financial", title: "기술수출 성과·스톡옵션", description: "이중항체 라이선스 계약 시 보상", value: 9000000 },
       { category: "growth", title: "면역항암 R&D", description: "이중항체 신약 R&D 경험" },
     ],
-    culture: { score: 7.1, keywords: ["바이오", "이중항체", "R&D"], pros: ["이중항체 플랫폼 기술수출 성과", "판교 소재 R&D 직무"], cons: ["신약 임상 결과에 따른 변동성", "바이오 업황 민감"] },
+    culture: { score: 7.1, keywords: ["바이오", "이중항체", "R&D"], pros: ["이중항체 플랫폼 기술수출 성과", "강남 소재 R&D 직무"], cons: ["신약 임상 결과에 따른 변동성", "바이오 업황 민감"] },
     lastUpdated: "2026-05-18",
   },
   {
@@ -204,6 +207,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
     lastUpdated: "2026-05-18",
   },
   {
+    // 2026-12-25 확인 — 판교 본사·R&D센터와 강릉공장(채용 안내): https://m.dailypharm.com/user/news/4858
     id: "pharmaresearch",
     name: { ko: "파마리서치", en: "Pharma Research" },
     industry: "Biotech / Medical Aesthetics",
@@ -217,7 +221,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 92000000, incentive: { target: 21, max: 62, avgAmount: 23000000 } },
       executive: { base: 148000000, incentive: { target: 32, max: 85, avgAmount: 52000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 16, usageRate: 76 }, remoteWork: { policy: "office", description: "강남 본사 중심 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 16, usageRate: 76 }, remoteWork: { policy: "office", description: "판교·강릉 근무" } },
     benefits: [
       { category: "financial", title: "고수익성 성과급", description: "리쥬란 등 고마진 제품 기반 성과급", value: 8000000 },
       { category: "growth", title: "바이오 소재 직무", description: "조직재생 소재 R&D·마케팅 경험" },
@@ -250,6 +254,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
 
   // --- GAME ---
   {
+    // 2026-12-25 확인 — 서초동 사옥: https://m.jobkorea.co.kr/company/44878716
     id: "shift-up",
     name: { ko: "시프트업", en: "Shift Up" },
     industry: "Game",
@@ -263,7 +268,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 115000000, incentive: { target: 28, max: 85, avgAmount: 40000000 } },
       executive: { base: 185000000, incentive: { target: 40, max: 110, avgAmount: 85000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 78 }, remoteWork: { policy: "office", description: "판교 사옥 근무, 프로젝트 단위 유연근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 78 }, remoteWork: { policy: "office", description: "서초 사옥 근무, 프로젝트 단위 유연근무" } },
     benefits: [
       { category: "financial", title: "흥행 성과급·스톡옵션", description: "주요 IP 흥행 기반 고액 성과 보상", value: 18000000 },
       { category: "lifestyle", title: "복지·간식·게임 환경", description: "사내 복지·개발 환경 지원", value: 3000000 },
@@ -272,12 +277,13 @@ export const krCompanies_Batch30: CompanyProfile[] = [
     lastUpdated: "2026-05-18",
   },
   {
+    // 2026-12-25 확인 — 강남구 도곡동: https://m.jobkorea.co.kr/company/42943938
     id: "nexon-games",
     name: { ko: "넥슨게임즈", en: "Nexon Games" },
     industry: "Game",
     tier: "conglomerate",
     logo: "🎯",
-    description: "'블루 아카이브', 'FC 모바일' 등을 개발한 넥슨 계열 게임 개발사.",
+    description: "'블루 아카이브', '서든어택' 등을 개발한 넥슨 계열 게임 개발사.",
     salary: {
       entry: { base: 50000000, incentive: { target: 15, max: 50, avgAmount: 9000000 } },
       junior: { base: 61000000, incentive: { target: 15, max: 50, avgAmount: 12000000 } },
@@ -285,7 +291,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 110000000, incentive: { target: 26, max: 78, avgAmount: 34000000 } },
       executive: { base: 175000000, incentive: { target: 38, max: 100, avgAmount: 72000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "판교 근무, 일부 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "강남 근무, 일부 유연근무 운영" } },
     benefits: [
       { category: "financial", title: "넥슨 계열 성과급", description: "넥슨 그룹 성과 보상 체계 적용", value: 12000000 },
       { category: "lifestyle", title: "복지포인트·개발 환경", description: "복지포인트·장비 지원", value: 3000000 },
@@ -360,6 +366,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
     lastUpdated: "2026-05-18",
   },
   {
+    // 2026-12-25 확인 — 2024년 12월 분당 조이시티타워 이전: https://www.kukinews.com/article/view/kuk202412190096
     id: "joycity",
     name: { ko: "조이시티", en: "Joycity" },
     industry: "Game",
@@ -373,7 +380,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 90000000, incentive: { target: 20, max: 58, avgAmount: 20000000 } },
       executive: { base: 140000000, incentive: { target: 30, max: 78, avgAmount: 44000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 16, usageRate: 75 }, remoteWork: { policy: "office", description: "서울 본사 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 16, usageRate: 75 }, remoteWork: { policy: "office", description: "분당 본사 근무" } },
     benefits: [
       { category: "financial", title: "성과급", description: "게임 흥행 기반 성과급", value: 5500000 },
       { category: "lifestyle", title: "복지 지원", description: "복지포인트·간식 지원" },
@@ -450,12 +457,13 @@ export const krCompanies_Batch30: CompanyProfile[] = [
     lastUpdated: "2026-05-18",
   },
   {
+    // 2026-12-25 확인 — 2026-03-26 주총에서 사명 변경: https://www.hankyung.com/article/202603268448g
     id: "spc-samlip",
     name: { ko: "SPC삼립", en: "SPC Samlip" },
     industry: "Food",
     tier: "conglomerate",
     logo: "🥐",
-    description: "'삼립호빵'·'포켓몬빵' 등 양산빵과 식품 소재를 운영하는 SPC그룹 계열사.",
+    description: "'삼립호빵'·'포켓몬빵' 등을 만드는 식품사. 2026년 3월 '삼립'으로 개명.",
     salary: {
       entry: { base: 38000000, incentive: { target: 9, max: 33, avgAmount: 3800000 } },
       junior: { base: 46000000, incentive: { target: 9, max: 33, avgAmount: 5200000 } },
@@ -468,7 +476,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       { category: "financial", title: "성과급", description: "베이커리·식품 실적 기반 성과급", value: 4000000 },
       { category: "lifestyle", title: "자사 제품 지원", description: "자사 베이커리·식품 제공" },
     ],
-    culture: { score: 6.3, keywords: ["식품", "베이커리", "그룹계열"], pros: ["양산빵 시장 1위 브랜드", "SPC그룹 계열 안정성"], cons: ["식품 제조 현장 근무 강도", "보수적 조직 문화"] },
+    culture: { score: 6.3, keywords: ["식품", "베이커리", "그룹계열"], pros: ["양산빵 시장 1위 브랜드", "그룹 계열 안정성"], cons: ["식품 제조 현장 근무 강도", "보수적 조직 문화"] },
     lastUpdated: "2026-05-18",
   },
   {

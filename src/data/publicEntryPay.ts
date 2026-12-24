@@ -1,0 +1,84 @@
+// src/data/publicEntryPay.ts
+//
+// 공공기관 공식 신입 초임 — 알리오(공공기관 경영정보 공개시스템) '직원 평균보수' 공시(reportFormRootNo=2060)의
+// '2. 신입사원 초임' 표 원문 값(천원 단위 그대로 원으로). 추정 금지 — 공시 원문 값만 적는다.
+//
+// 쓰는 곳(COMPANY-05): 직급별 연봉표(CompanySalaryTable) 신입 행과 회사 연봉 FAQ 의 신입 금액.
+// 회사 <title>·meta·요약 카드(신입 총보상 추정)·순위·비교는 salary.entry 자체 추정 그대로 둔다
+// (회사 제목 불변 원칙 — 제목은 2027년 2월 결정 묶음에서 정한다).
+// 대상: 같은 레코드의 추정 신입(기본급+평균 인센티브)이 이 초임보다 33~53% 높던 7곳.
+//
+// 원문 확인: 2026-10-06 각 기관 itemReportTerm.do?apbaId=…&reportFormRootNo=2060 의 2026년 1분기 공시
+// (기준일 2025-12-31) doc.html 표를 직접 읽었다. 회사 레코드 disclosed.note·careerLevels 의 초임 값과 같다.
+// 갱신: 매년 4월 알리오 결산 공시 뒤 — 표의 '2025년 결산'·'2026년 예산' 열이 한 해씩 밀린다.
+// ⚠️ 회사 데이터·DART 배열을 여기서 import 하지 않는다(타입만) — sitemap·RSS·메타 경로에도 실릴 수 있다.
+
+import type { CompanyProfile, JobLevel } from "@/types/company";
+
+export interface OfficialEntryPay {
+  /** 알리오 기관 코드(apbaId) — 출처 인용 */
+  apbaId: string;
+  /** 공시 제출일 */
+  submittedOn: string;
+  /** 결산 사업연도 */
+  fiscalYear: string;
+  /** 초임 합계(원) — 표의 '합계' 행, 결산 */
+  totalWon: number;
+  /** 기본급(원) — 표의 '기본급' 행, 결산 */
+  baseWon: number;
+  /** 성과상여금 + 경영평가 성과급(원), 결산 — 없으면 0 */
+  bonusWon: number;
+  /** 다음 연도 예산 기준 초임 합계(원)와 그 연도 */
+  budgetYear: string;
+  budgetWon: number;
+}
+
+const entry = (
+  apbaId: string,
+  submittedOn: string,
+  totalWon: number,
+  baseWon: number,
+  bonusWon: number,
+  budgetWon: number
+): OfficialEntryPay => ({ apbaId, submittedOn, fiscalYear: "2025", totalWon, baseWon, bonusWon, budgetYear: "2026", budgetWon });
+
+/** 회사 id → 알리오 2025년 결산 신입사원 초임 */
+export const officialEntryPayById: ReadonlyMap<string, OfficialEntryPay> = new Map([
+  // 한국철도공사: 기본급 27,748 + 고정수당 7,199 + 실적수당 3,424 + 급여성 복리후생비 800 = 39,171천원, 성과급 없음
+  ["korail", entry("C0268", "2026-04-13", 39_171_000, 27_748_000, 0, 40_512_000)],
+  // 인천국제공항공사: 기본급 43,595 + 고정수당 5,285 = 48,880천원, 성과급 없음
+  ["incheon-airport", entry("C0105", "2026-04-13", 48_880_000, 43_595_000, 0, 50_406_000)],
+  // 한국토지주택공사: 기본급 40,035 + 실적수당 1,149 = 41,184천원, 성과급 없음
+  ["lh", entry("C0396", "2026-04-15", 41_184_000, 40_035_000, 0, 42_184_000)],
+  // 한국수자원공사: 기본급 37,313 + 고정수당 246 + 실적수당 334 + 성과상여금 3,816 + 기타 5 = 41,714천원, 경영평가 성과급 없음
+  ["k-water", entry("C0221", "2026-04-10", 41_714_000, 37_313_000, 3_816_000, 41_948_000)],
+  // 한국수력원자력: 기본급 32,868 + 고정수당 10,776 + 실적수당 766 = 44,410천원, 성과급 없음
+  ["khnp", entry("C0220", "2026-04-08", 44_410_000, 32_868_000, 0, 45_964_000)],
+  // 국민연금공단(대졸 6급갑 1호봉): 기본급 25,152 + 고정수당 12,081 + 실적수당 3,113 + 급여성 복리후생비 700 = 41,046천원, 성과급 없음
+  ["nps", entry("C0028", "2026-04-08", 41_046_000, 25_152_000, 0, 42_169_000)],
+  // 한국도로공사: 기본급 35,868 + 고정수당 358 + 실적수당 145 + 급여성 복리후생비 16 + 성과상여금 5,982 = 42,369천원, 경영평가 성과급 없음
+  ["korea-highway", entry("C0183", "2026-04-08", 42_369_000, 35_868_000, 5_982_000, 43_850_000)],
+]);
+
+/** 공식 공시 신입 초임 — 있는 공공기관만, 없으면 null */
+export function getOfficialEntryPay(company: { id?: string }): OfficialEntryPay | null {
+  return (company.id ? officialEntryPayById.get(company.id) : undefined) ?? null;
+}
+
+/**
+ * 직급별 연봉표(CompanySalaryTable) 한 행의 금액(원) — 표·링크 검사·테스트의 단일 소스.
+ * 신입 행은 공식 초임이 있으면 그 값(합계에는 수당이 들어 있어 기본급+성과급보다 크다),
+ * 그 밖은 자체 추정(기본급 + 평균 인센티브).
+ */
+export function companySalaryTableRow(
+  company: Pick<CompanyProfile, "id" | "salary">,
+  rank: JobLevel
+): { base: number; incentive: number; total: number; official: OfficialEntryPay | null } {
+  const official = rank === "entry" ? getOfficialEntryPay(company) : null;
+  if (official) {
+    return { base: official.baseWon, incentive: official.bonusWon, total: official.totalWon, official };
+  }
+  const comp = company.salary[rank];
+  const incentive = comp.incentive.avgAmount || 0;
+  return { base: comp.base, incentive, total: comp.base + incentive, official: null };
+}

@@ -2,7 +2,7 @@
 //
 // 13차 점검 — 성과급 + 세금 + 건강보험 전문 SEO 가이드 50편.
 // 운영자 명시 요청: 성과급에 따른 모든 세법·건강보험·구간별 계산법 깊이.
-// 5개 영역 각 10편 = 50편. 누적 181편.
+// 처음 50편 가운데 308 통합 뒤 남은 글만 둔다.
 //
 // 2026-09-26 키퍼 재작성(W3-A 2차 G2A) — 본문 숫자는 bonusNetFigures2026.ts(2026 요율로 고정한 성과급 엔진 출력)에서
 // 끼워 넣는다(리터럴 금지): bonus-1eok-net-payment-2026 · bonus-5000-net-payment-2026 · income-tax-8-step-bracket-2026 ·
@@ -50,9 +50,6 @@ import {
   PS_HISTORY_GUIDE,
   SK_2026_H1_MARGIN_PCT,
   SK_2026_Q,
-  TAI_2026_H1_DESC,
-  TAI_ANNOUNCED_DATE,
-  TAI_PAY_DATE,
   basePct,
   bonusNet2026,
   fixedManwon,
@@ -64,6 +61,7 @@ import {
   psRateCell,
   psYear,
 } from "@/lib/guides/bonusKeeperFigures";
+import { TAI_LATEST } from "@/app/calc/samsung-bonus/taiData";
 import { calculateSeverancePay } from "@/lib/severanceCalculator";
 import { calcBonusNet } from "@/lib/bonusTaxCalc";
 import { formatManwonKorean } from "@/lib/manwonFormat";
@@ -78,7 +76,7 @@ const g2cWon = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
 const g2cMan = (n: number) => formatManwonKorean(Math.round(n / 10_000));
 
 // ═══════════════════════════════════════════════════════════════
-// 영역 A — 성과급 종류·구조 (10편)
+// 영역 A — 성과급 종류·구조
 // ═══════════════════════════════════════════════════════════════
 
 // 2차 키퍼(2026-09-26 G2B) — 통상임금·평균임금은 대법원 판결문과 법령, 세후 예시는 성과급 엔진(2026 요율).
@@ -141,8 +139,15 @@ const SS_MX = opi2025("mx");
 const SS_DS = opi2025("ds-common");
 const SS_VD = opi2025("vd-da-nw-med");
 const SS_LOW = OPI_2025_DESC[OPI_2025_DESC.length - 1];
-const SS_TAI_TOP = TAI_2026_H1_DESC[0];
-const SS_TAI_LOW = TAI_2026_H1_DESC[TAI_2026_H1_DESC.length - 1];
+// TAI 는 계산기와 같은 최신 반기(TAI_LATEST)를 쓴다. 2026년 하반기: 2026-12-22 보도, 12월 24일 지급
+// https://zdnet.co.kr/view?no=20261222150706 · https://www.etoday.co.kr/news/view/2664124 · https://www.segye.com/newsView/20261222518647
+const SS_TAI_DESC = [...TAI_LATEST.rates].sort((a, b) => b.rate - a.rate);
+const SS_TAI_TOP = SS_TAI_DESC[0];
+const SS_TAI_LOW = SS_TAI_DESC[SS_TAI_DESC.length - 1];
+/** "생활가전 (DA)" → "생활가전" */
+const ssPlainName = (name: string) => name.replace(/ \(.*\)$/, "");
+/** "2026년 12월 24일" → "12월 24일" — 바로 앞에 반기 이름(연도)이 있는 자리에만 쓴다 */
+const ssMonthDay = (date: string) => date.replace(/^\d{4}년 /, "");
 const ssOpiWon = (salary: number, rate: number) => (salary * rate) / 100;
 const SS_1EOK_DS = bonusNet2026(100_000_000, ssOpiWon(100_000_000, SS_DS.rate));
 const SS_TAI_EXAMPLE = bonusNet2026(80_000_000, 4_000_000);
@@ -153,7 +158,7 @@ const ssOpiNetRow = (salary: number) => {
 };
 
 const samsungOpiTai = `
-<p class="lead">삼성전자 성과급은 연 1회 받는 <strong>OPI(초과이익성과급)</strong>와 상·하반기에 한 번씩 받는 <strong>TAI(목표달성장려금)</strong> 두 가지입니다. OPI는 연봉 대비 %(상한 ${OPI1_MAX_RATE}%), TAI는 월 기본급 대비 %로 계산합니다. 2025년 실적분 OPI는 ${OPI_ACTUAL_2025.payDateLabel}에 MX ${SS_MX.rate}%·DS부문 공통 ${SS_DS.rate}%·VD·생활가전 등 ${SS_VD.rate}%로 지급됐고, 2026년 상반기 TAI는 ${TAI_PAY_DATE}에 ${SS_TAI_TOP.division} ${SS_TAI_TOP.rate}%부터 ${SS_TAI_LOW.division} ${SS_TAI_LOW.rate}%까지 지급됐습니다. 복수 언론 보도(1·7월) 기준이며, 기준일은 2026년 9월 26일입니다.</p>
+<p class="lead">삼성전자 성과급은 연 1회 받는 <strong>OPI(초과이익성과급)</strong>와 상·하반기에 한 번씩 받는 <strong>TAI(목표달성장려금)</strong> 두 가지입니다. OPI는 연봉 대비 %(상한 ${OPI1_MAX_RATE}%), TAI는 월 기본급 대비 %로 계산합니다. 2025년 실적분 OPI는 ${OPI_ACTUAL_2025.payDateLabel}에 MX ${SS_MX.rate}%·DS부문 공통 ${SS_DS.rate}%·VD·생활가전 등 ${SS_VD.rate}%로 지급됐고, ${TAI_LATEST.periodLabel} TAI는 ${ssMonthDay(TAI_LATEST.payDate)}에 ${ssPlainName(SS_TAI_TOP.division)} ${SS_TAI_TOP.rate}%부터 ${ssPlainName(SS_TAI_LOW.division)} ${SS_TAI_LOW.rate}%까지 지급됐습니다. 언론 보도 기준이며, 기준일은 2026년 12월 25일입니다.</p>
 
 <h2>OPI와 TAI는 무엇이 다른가요</h2>
 <p>둘 다 성과급이지만 계산 기준과 결정 방식이 다릅니다. 지급 시기와 최근 지급률은 사이트 계산기와 같은 데이터(복수 언론 보도 등)이고, 결정 방식과 퇴직금 반영 여부는 2026년 1월 29일 대법원 판결문(2021다248299)에 적힌 내용입니다. 판결문의 결정 방식은 원고들이 퇴직한 2016~2018년 무렵의 제도를 설명한 것이라, 이후 세부 기준이 바뀌었을 수 있습니다.</p>
@@ -163,7 +168,7 @@ const samsungOpiTai = `
 <tr><td>지급 횟수·시기</td><td>연 1회, 통상 1월 말~2월 초</td><td>연 2회, 통상 7월 초·12월 말</td></tr>
 <tr><td>계산 기준</td><td>연봉 대비 %, 상한 ${OPI1_MAX_RATE}%</td><td>월 기본급(상여기초금액) 대비 %</td></tr>
 <tr><td>결정 방식(판결문)</td><td>사업부 경제적 부가가치(EVA)의 20%를 재원으로 배분</td><td>반기마다 사업부문·사업부 성과를 A~D 네 등급으로 평가해 0~100%</td></tr>
-<tr><td>최근 지급률</td><td>2025년 실적분 ${SS_LOW.rate}~${SS_MX.rate}%</td><td>2026년 상반기 ${SS_TAI_LOW.rate}~${SS_TAI_TOP.rate}%</td></tr>
+<tr><td>최근 지급률</td><td>2025년 실적분 ${SS_LOW.rate}~${SS_MX.rate}%</td><td>${TAI_LATEST.shortLabel} ${SS_TAI_LOW.rate}~${SS_TAI_TOP.rate}%</td></tr>
 <tr><td>퇴직금(평균임금)</td><td>들어가지 않음</td><td>들어감</td></tr>
 </tbody>
 </table></div>
@@ -177,17 +182,17 @@ const samsungOpiTai = `
 ${OPI_2025_DESC.map((r) => `<tr><td>${r.division}</td><td>${r.rate}%</td><td>${manKo(ssOpiWon(80_000_000, r.rate))}</td></tr>`).join("\n")}
 </tbody>
 </table></div>
-<p>같은 회사 안에서도 최고(MX ${SS_MX.rate}%)와 최저(${SS_LOW.division} ${SS_LOW.rate}%)의 차이가 연봉의 ${SS_MX.rate - SS_LOW.rate}%p입니다. 2026년 실적분 OPI는 2027년 1월 말 전후에 발표되며, 이 글은 발표 전 수치를 추정하지 않습니다. 삼성전자 직원 평균 급여(2025년 사업보고서 1억 5,800만원)와 직급별 연봉은 <a href="/salary-db/samsung-electronics">삼성전자 연봉 정보</a>에서 볼 수 있습니다.</p>
+<p>같은 회사 안에서도 최고(MX ${SS_MX.rate}%)와 최저(${SS_LOW.division} ${SS_LOW.rate}%)의 차이가 연봉의 ${SS_MX.rate - SS_LOW.rate}%p입니다. 2026년 실적분 OPI는 2027년 1월에 확정되며, 이 글은 발표 전 수치를 추정하지 않습니다. 삼성전자 직원 평균 급여(2025년 사업보고서 1억 5,800만원)와 직급별 연봉은 <a href="/salary-db/samsung-electronics">삼성전자 연봉 정보</a>에서 볼 수 있습니다.</p>
 
-<h2>2026년 상반기 TAI 사업부별 지급률</h2>
-<p>${TAI_ANNOUNCED_DATE} 언론 보도, ${TAI_PAY_DATE} 지급분입니다. TAI는 월 기본급 대비라서 월 기본급 400만원이면 100%는 400만원, 50%는 200만원입니다.</p>
+<h2>${TAI_LATEST.periodLabel} TAI 사업부별 지급률</h2>
+<p>${TAI_LATEST.announcedDate} 언론 보도, ${ssMonthDay(TAI_LATEST.payDate)} 지급분입니다. TAI는 월 기본급 대비라서 월 기본급 400만원이면 100%는 400만원, 50%는 200만원입니다.</p>
 <div class="overflow-x-auto"><table class="w-full text-sm">
 <thead><tr><th>사업부</th><th>부문</th><th>월 기본급 대비</th></tr></thead>
 <tbody>
-${TAI_2026_H1_DESC.map((r) => `<tr><td>${r.division}</td><td>${r.group}</td><td>${r.rate}%</td></tr>`).join("\n")}
+${SS_TAI_DESC.map((r) => `<tr><td>${r.division}</td><td>${r.group}</td><td>${r.rate}%</td></tr>`).join("\n")}
 </tbody>
 </table></div>
-<p>하반기 TAI는 통상 12월 말에 발표·지급됩니다. 2026년 9월 26일 현재 하반기 지급률은 발표되지 않았습니다.</p>
+<p>2026년 7월에 받은 상반기 TAI는 MX·VD·네트워크 50%, 생활가전 25%였습니다.</p>
 
 <h2>연봉별 OPI 세후 금액</h2>
 <p>성과급은 따로 과세되지 않고 그해 연봉과 합쳐 근로소득으로 연말정산됩니다(소득세법 제20조). 아래 표는 사이트 성과급 엔진으로 "연봉만 받을 때"와 "연봉과 OPI를 함께 받을 때"의 연간 결정세액 차이를 구하고, 지방소득세와 4대보험(2026년 요율, 국민연금 기준소득월액 상한 반영)을 더해 뺀 세후 금액입니다. 본인 기본공제 외의 부양가족·카드·연금저축 공제는 넣지 않았습니다.</p>
@@ -203,7 +208,7 @@ ${[60_000_000, 80_000_000, 100_000_000].map(ssOpiNetRow).join("\n")}
 <p>같은 해 안에서는 줄지 않습니다. 소득세는 1~12월 총급여 전체로 연말정산하므로, OPI처럼 1월에 한 번에 받든 TAI처럼 7월과 12월로 나눠 받든 그해 총급여가 같으면 연간 결정세액도 같습니다. 달라지는 것은 다음 세 가지입니다.</p>
 <ul>
 <li><strong>지급 달 원천징수</strong> — 성과급을 받은 달에는 원천징수가 크게 잡힐 수 있지만, 연말정산에서 연간 세액으로 다시 맞춰져 환급이나 추가 납부로 정리됩니다.</li>
-<li><strong>건강보험료 정산</strong> — 회사가 성과급을 포함한 전년도 보수총액을 3월 10일까지 신고하면 공단이 보험료를 다시 계산해 4월분에서 차액을 걷거나 돌려줍니다. 추가로 낼 금액이 그달 보험료 이상이면 회사 신청으로 12회 이내 나눠 낼 수 있습니다.</li>
+<li><strong>건강보험료 정산</strong> — 회사가 성과급을 포함한 전년도 보수총액을 3월 10일까지 신고하면 공단이 보험료를 다시 계산해 4월분에서 차액을 걷거나 돌려줍니다. 추가로 낼 금액이 최저 보험료 이상이면 회사 신청으로 12회 이내 나눠 낼 수 있습니다.</li>
 <li><strong>해가 바뀌는 경우</strong> — 12월과 이듬해 1월처럼 연도가 달라지면 어느 해 소득으로 잡히느냐에 따라 연간 세액이 달라질 수 있습니다. 같은 해 안의 분할과는 다른 문제입니다.</li>
 </ul>
 
@@ -219,20 +224,21 @@ ${[60_000_000, 80_000_000, 100_000_000].map(ssOpiNetRow).join("\n")}
 <h2>자주 묻는 질문</h2>
 <ul>
 <li><strong>Q. OPI는 연봉의 몇 %까지 받을 수 있나요?</strong> — 제도상 상한은 연봉의 ${OPI1_MAX_RATE}%입니다. 2025년 실적분은 MX가 상한인 ${SS_MX.rate}%, DS부문 공통이 ${SS_DS.rate}%였고 가장 낮은 ${SS_LOW.division}은 ${SS_LOW.rate}%였습니다(복수 언론 보도 기준).</li>
-<li><strong>Q. 2026년 하반기 TAI는 언제 발표되나요?</strong> — 통상 12월 말에 발표·지급됩니다. 2026년 9월 26일 현재 하반기 지급률은 나오지 않았으므로, 발표 전 숫자는 전망으로만 보세요.</li>
+<li><strong>Q. 2026년 하반기 TAI는 언제 지급됐나요?</strong> — 12월 24일입니다. 메모리 100%, 시스템LSI·파운드리 75%, MX·VD 25%, 생활가전 12.5%입니다.</li>
 <li><strong>Q. OPI와 TAI를 같은 해에 나눠 받으면 세금이 줄어드나요?</strong> — 아닙니다. 그해 총급여가 같으면 연간 결정세액도 같습니다. 달라지는 것은 지급 달 원천징수액과 연말정산 환급·추가 납부의 크기입니다.</li>
 <li><strong>Q. 성과급도 퇴직금 계산에 들어가나요?</strong> — 2026년 1월 대법원 판결 기준으로 TAI는 평균임금에 들어가고 OPI는 들어가지 않습니다. 평균임금에 넣는 상여금은 퇴직 전 12개월 동안 받은 금액의 3/12입니다(고용노동부 퇴직금 계산 예시).</li>
 <li><strong>Q. DS부문 특별경영성과급은 언제 처음 받나요?</strong> — 2026년 실적이 첫 대상입니다. 2026년 DS부문 영업이익이 200조원 이상이어야 지급되고, 조건을 채우면 2027년 3월 말~4월 초 처음 받습니다(10/7 보도). 미달하면 지급되지 않으며, 세후 금액을 전부 자사주로 받는 구조라 현금으로 받는 OPI와 받는 방식도 다릅니다.</li>
 </ul>
 
-<p class="text-sm">기준일: 2026-09-26. OPI·TAI 지급률과 임금협상 내용은 복수 언론 보도 기준으로, <a href="/calc/samsung-bonus">삼성전자 성과급 계산기</a>와 같은 데이터입니다. 특별경영성과급의 지급 조건은 보도(지디넷코리아·아시아경제 2026-05-21) 기준입니다. 자사주 지급은 회사 공시, 판결은 <a href="https://www.law.go.kr/판례/(2021다248299)">대법원 2021다248299 판결(국가법령정보센터)</a>, 과세 구조는 <a href="https://www.law.go.kr/법령/소득세법/제20조">소득세법 제20조</a>와 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&cntntsId=7667">국세청 종합소득세 세율</a>, 건강보험료 정산은 <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제39조">국민건강보험법 시행령 제39조</a>, 상여금의 평균임금 산입은 <a href="https://www.moel.go.kr/retirementpayCal.do">고용노동부 퇴직금 계산</a>을 따랐습니다. 다른 회사 성과급은 <a href="/calc/bonus-calculators">회사별 성과급 계산기 모음</a>에서 볼 수 있습니다.</p>
+<p class="text-sm">기준일: 2026-12-25. OPI·TAI 지급률과 임금협상 내용은 복수 언론 보도 기준으로, <a href="/calc/samsung-bonus">삼성전자 성과급 계산기</a>와 같은 데이터입니다. 특별경영성과급의 지급 조건은 보도(지디넷코리아·아시아경제 2026-05-21) 기준입니다. 자사주 지급은 회사 공시, 판결은 <a href="https://www.law.go.kr/판례/(2021다248299)">대법원 2021다248299 판결(국가법령정보센터)</a>, 과세 구조는 <a href="https://www.law.go.kr/법령/소득세법/제20조">소득세법 제20조</a>와 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&cntntsId=7667">국세청 종합소득세 세율</a>, 건강보험료 정산은 <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제39조">국민건강보험법 시행령 제39조</a>, 상여금의 평균임금 산입은 <a href="https://www.moel.go.kr/retirementpayCal.do">고용노동부 퇴직금 계산</a>을 따랐습니다. 다른 회사 성과급은 <a href="/calc/bonus-calculators">회사별 성과급 계산기 모음</a>에서 볼 수 있습니다.</p>
 `;
 
 // 2차 키퍼(2026-09-26 G2B) — PS·PI 이력은 계산기 데이터(psData) 값 그대로(영업이익은 DART 사업보고서와 대조, 2022년 PS 820%는
 // 회사 인용 보도 기준으로 메모 칸에 싣는다 — PS_HISTORY_GUIDE·PS_REPORT_ONLY_CELL, 2026-09-27. 표 아래 문단과 기준일 문단의 2022년 문장은
 // 광고 위라 옛 문장과 같은 음절 수·띄어쓰기 위치로 맞췄다(320~1440px 전 폭 광고 위치 불변 측정).),
 // 가결 조건은 psData, 세후는 성과급 엔진(2026 요율). sk-hynix-ps-bonus-2026(5월 전망 글)의 검색 의도를 흡수한다.
-// 2026년 실적분 지급률은 확정 전이라 추정하지 않는다. 2025년 실적분 이연 20%는 9/16 가결안에서 2026년 선지급(복수 보도).
+// 2026년 실적분 지급률은 확정 전이라 추정하지 않는다. 2025년 실적분 이연 20%는 9/16 가결안에서 2026년 선지급(복수 보도),
+// 9월 22일 지급을 마쳤다(아이뉴스24 2026-09-29 https://inews24.com/view/2010139).
 const SK_2025 = psYear(2025);
 const SK_PS_2025 = SK_2025.psRatePct as number;
 const SK_2021 = psYear(2021);
@@ -252,7 +258,7 @@ const skNetRow = (salary: number) => {
 };
 
 const skHynixPs = `
-<p class="lead">SK하이닉스 PS(초과이익분배금)는 연간 영업이익의 ${SK_POOL_PCT}%를 재원으로 이듬해 초에 기준급 대비 %로 지급하는 성과급입니다. 2025년 실적분 PS는 <strong>${pct(SK_PS_2025)}%</strong>로, 기준급 1,000% 상한이 없어진 뒤 처음 적용된 해였습니다. 이 가운데 ${SK_OLD.cashNowPct}%는 2026년 2월 5일 지급됐고, 2027·2028년에 받기로 했던 나머지 ${SK_OLD_DEFERRED}%도 9월 16일 총투표에서 가결된 합의에 따라 2026년 안에 앞당겨 지급됩니다. 2026년 실적분부터는 이듬해 초 현금 ${SK_NEW.cashNowPct}%·자사주 ${SK_NEW.stockNowPct}%, 1년 뒤와 2년 뒤 자사주 ${SK_NEW.stockYear1Pct}%씩으로 나눠 받습니다. 회사 실적 발표·복수 보도와 사업보고서 기준이며, 기준일은 2026년 9월 26일입니다.</p>
+<p class="lead">SK하이닉스 PS(초과이익분배금)는 연간 영업이익의 ${SK_POOL_PCT}%를 재원으로 이듬해 초에 기준급 대비 %로 지급하는 성과급입니다. 2025년 실적분 PS는 <strong>${pct(SK_PS_2025)}%</strong>로, 기준급 1,000% 상한이 없어진 뒤 처음 적용된 해였습니다. 이 가운데 ${SK_OLD.cashNowPct}%는 2026년 2월 5일 지급됐고, 2027·2028년에 받기로 했던 나머지 ${SK_OLD_DEFERRED}%도 9월 16일 총투표에서 가결된 합의에 따라 2026년 안에 앞당겨 받았습니다. 2026년 실적분부터는 이듬해 초 현금 ${SK_NEW.cashNowPct}%·자사주 ${SK_NEW.stockNowPct}%, 1년 뒤와 2년 뒤 자사주 ${SK_NEW.stockYear1Pct}%씩으로 나눠 받습니다. 회사 실적 발표·복수 보도와 사업보고서 기준이며, 기준일은 2026년 9월 26일입니다.</p>
 
 <h2>연도별 PS·PI 지급률</h2>
 <p>PS는 연 1회, PI(생산성 격려금)는 반기마다 받습니다. 아래 표는 실적 연도 기준이고 PS는 이듬해 초에 지급됩니다. 지급률은 기준급 대비 %이며, 사이트 계산기는 기준급을 연봉의 ${BASIC_RATIO}분의 1로 봅니다. 영업이익은 DART 사업보고서의 연결 영업이익(감사 후 확정치)입니다.</p>
@@ -279,7 +285,7 @@ ${PS_HISTORY_GUIDE.map((r) => `<tr><td>${r.year}</td><td>${psRateCell(r)}</td><t
 <p>임금은 ${AGREEMENT_2026.wageIncreasePct}% 인상이 유지됐고, 회사가 적자를 내면 임금 일부(보도상 최대 ${AGREEMENT_2026.deficitWageDeferralMaxPct}%)를 뒤로 미뤄 지급할 수 있다는 조항이 들어갔습니다. PS 재원(영업이익의 ${SK_POOL_PCT}%)과 상한 폐지는 그대로입니다. 현금·주식 비중에 따라 결과가 어떻게 갈리는지는 <a href="/guides/sk-hynix-ps-cash-vs-stock-scenarios-2026">SK하이닉스 PS 현금·주식 시나리오</a>에서 따로 비교합니다.</p>
 
 <h2>PS ${pct(SK_PS_2025)}%는 세후 얼마인가요</h2>
-<p>2025년 실적분은 옛 방식이라 PS의 ${SK_OLD.cashNowPct}%가 2026년 2월에 현금으로 들어왔고, 2027·2028년에 받기로 했던 나머지 ${SK_OLD_DEFERRED}%도 2026년 안에 앞당겨 받습니다. PS 전액을 2026년에 받으므로 모두 2026년 총급여에 더해 연말정산됩니다. 아래 표는 PS 전액을 연봉에 더해 사이트 성과급 엔진(2026년 요율, 국민연금 기준소득월액 상한 반영)으로 계산한 세후입니다. 조기 지급분에 이자를 더하는지 같은 세부 조건은 보도마다 달라 원금만 넣었고, PI 등 다른 성과급과 본인 기본공제 외의 공제도 넣지 않았습니다.</p>
+<p>2025년 실적분은 옛 방식이라 PS의 ${SK_OLD.cashNowPct}%가 2026년 2월에 현금으로 들어왔고, 2027·2028년에 받기로 했던 나머지 ${SK_OLD_DEFERRED}%도 2026년 안에 앞당겨 받아 PS 전액이 2026년 총급여에 더해 연말정산됩니다. 아래 표는 PS 전액을 연봉에 더해 사이트 성과급 엔진(2026년 요율, 국민연금 기준소득월액 상한 반영)으로 계산한 세후입니다. 조기 지급분에 이자를 더하는지 같은 세부 조건은 보도마다 달라 원금만 넣었고, PI 등 다른 성과급과 본인 기본공제 외의 공제도 넣지 않았습니다.</p>
 <div class="overflow-x-auto"><table class="w-full text-sm">
 <thead><tr><th>연봉</th><th>PS 총액(2026년 지급)</th><th>세금·보험료</th><th>세후</th><th>부담률</th></tr></thead>
 <tbody>
@@ -299,7 +305,7 @@ ${[60_000_000, 80_000_000, 100_000_000, 120_000_000].map(skNetRow).join("\n")}
 
 <h2>자주 묻는 질문</h2>
 <ul>
-<li><strong>Q. PS ${pct(SK_PS_2025)}%는 연봉의 몇 %인가요?</strong> — 기준급을 연봉의 ${BASIC_RATIO}분의 1로 보는 계산기 가정이면 연봉의 ${SK_PS_2025 / BASIC_RATIO}%입니다. 연봉 1억원이면 세전 ${manKo(skPsWon(100_000_000))}입니다. 그중 ${SK_OLD.cashNowPct}%는 2026년 2월에 지급됐고, 나머지 ${SK_OLD_DEFERRED}%도 9월 16일 가결된 합의로 2026년 안에 앞당겨 지급됩니다(보도 기준).</li>
+<li><strong>Q. PS ${pct(SK_PS_2025)}%는 연봉의 몇 %인가요?</strong> — 기준급을 연봉의 ${BASIC_RATIO}분의 1로 보는 계산기 가정이면 연봉의 ${SK_PS_2025 / BASIC_RATIO}%입니다. 연봉 1억원이면 세전 ${manKo(skPsWon(100_000_000))}입니다. 그중 ${SK_OLD.cashNowPct}%는 2026년 2월에 지급됐고, 나머지 ${SK_OLD_DEFERRED}%도 9월 16일 가결된 합의로 2026년 안에 앞당겨 받았습니다(보도 기준).</li>
 <li><strong>Q. 2026년 실적분 PS는 몇 %인가요?</strong> — 아직 정해지지 않았습니다. 2026년 연간 영업이익의 ${SK_POOL_PCT}%가 재원이고 상한이 없으며, 연간 실적이 나오는 2027년 초에 확정됩니다.</li>
 <li><strong>Q. 현금 대신 주식을 더 받을 수 있나요?</strong> — 2026년 실적분부터는 현금 몫 ${SK_NEW.cashNowPct}%를 10% 단위로 주식으로 바꿀 수 있고, 전액을 주식으로 받는 것도 가능합니다.</li>
 <li><strong>Q. PI는 PS와 무엇이 다른가요?</strong> — PI는 반기마다 반기 영업이익률 구간에 따라 기준급의 0~${SK_PI_MAX}%를 받는 성과급이고, PS는 연간 영업이익의 ${SK_POOL_PCT}%를 재원으로 연 1회 받는 성과급입니다. 2026년 상반기는 영업이익률이 30%를 넘어 보도된 구간 기준상 ${SK_PI_H1}%입니다.</li>
@@ -318,6 +324,8 @@ const KIA26_FIX = fixedManwon("kia", 2026);
 const LGES_25 = basePct("lgensol", 2026); // 2025년 실적분(2026-02 지급) — bonusData year 는 지급 연도(2026-11-18 R4 RL-16 CB-05)
 const LGD_25 = basePct("lg-display", 2026); // bonusData 는 지급 연도(2026) — 2025년 실적분
 const POSCO_S_MIN = basePct("posco", 2025); // 직고용(S직군) 흑자 시 최소 경영성과급 — 2026-04 보도
+// 포스코 2026 임금협상(11월 28일 가결, 찬성 65.01%): 목표달성 격려금 350만 + 장려금 220만 + 지역상품권 50만 = 일시금 620만원, 특별조정분 60만원
+// https://www.fnnews.com/news/202611282044100922 · https://m.ddaily.co.kr/page/view/2026112817342101993
 const HY_CASH = 5_000_000 * (HY26_PCT / 100) + HY26_FIX * 10_000;
 const HY_NET = bonusNet2026(5_000_000 * 18, HY_CASH);
 const GEN_5000 = bonusNet2026(80_000_000, 50_000_000);
@@ -327,7 +335,7 @@ const genNetRow = (bonus: number) => {
 };
 
 const lgPoscoBonus = `
-<p class="lead">2026년 9월 현재 확정된 성과급을 보면 현대차(8월 31일 가결)와 기아(8월 28일 가결)는 모두 <strong>월 기본급 ${HY26_PCT}% + 정액 ${pct(HY26_FIX)}만원 + 주식</strong>이고, LG에너지솔루션은 2025년 실적분으로 기본급의 최대 ${LGES_25}%, LG디스플레이는 ${LGD_25}%를 지급했습니다. LG전자는 사업본부별로 따로 정해 전사 공통 지급률이 알려져 있지 않고, 포스코는 사업회사 포스코와 지주사 POSCO홀딩스를 나눠 봐야 합니다. 보도·공시 기준이며 기준일은 2026년 9월 26일입니다.</p>
+<p class="lead">2026년 확정 성과급을 보면 현대차(8월 31일 가결)와 기아(8월 28일 가결)는 모두 <strong>월 기본급 ${HY26_PCT}% + 정액 ${pct(HY26_FIX)}만원 + 주식</strong>이고, LG에너지솔루션은 2025년 실적분으로 기본급의 최대 ${LGES_25}%, LG디스플레이는 ${LGD_25}%를 지급했습니다. LG전자는 사업본부별로 따로 정해 전사 공통 지급률이 알려져 있지 않고, 포스코는 사업회사 포스코와 지주사 POSCO홀딩스를 나눠 봐야 합니다. 보도·공시 기준이며 기준일은 2026년 12월 25일입니다.</p>
 
 <h2>회사별 최근 확정 성과급 한눈에</h2>
 <p>성과급 정률(%)은 회사마다 기준이 다를 수 있지만, 아래 표의 정률은 모두 월 기본급 대비입니다. 그래서 같은 ${HY26_PCT}%라도 기본급이 높은 사람이 더 받습니다. 평균 급여는 각 회사 2025년 사업보고서 기준으로 사이트 회사 페이지에 표시된 값입니다.</p>
@@ -339,7 +347,7 @@ const lgPoscoBonus = `
 <tr><td>LG에너지솔루션</td><td>2025년 실적분 최대 ${LGES_25}% (2026년 2월 6일 지급)</td><td>1억 1,200만원</td><td><a href="/calc/lg-energy-bonus">계산기</a> · <a href="/salary-db/lgensol">연봉</a></td></tr>
 <tr><td>LG디스플레이</td><td>2025년 실적분 ${LGD_25}% (2026년 2월 지급)</td><td>8,600만원</td><td><a href="/calc/lg-display-bonus">계산기</a></td></tr>
 <tr><td>LG전자</td><td>사업본부·고과별 상이 (전사 공통값 미공개)</td><td>1억 1,700만원</td><td><a href="/salary-db/lgelectronics">연봉</a></td></tr>
-<tr><td>포스코</td><td>직고용(S직군) 기준: 흑자 시 경영성과급 최소 ${POSCO_S_MIN}% (2026년 4월 보도)</td><td>POSCO홀딩스 1억 4,700만원</td><td><a href="/calc/posco-bonus">계산기</a> · <a href="/salary-db/posco">연봉</a></td></tr>
+<tr><td>포스코</td><td>2026 임금협상: 일시금 620만원 + 특별조정분 60만원</td><td>POSCO홀딩스 1억 4,700만원</td><td><a href="/calc/posco-bonus">계산기</a> · <a href="/salary-db/posco">연봉</a></td></tr>
 </tbody>
 </table></div>
 
@@ -368,7 +376,7 @@ const lgPoscoBonus = `
 
 <h2>포스코는 사업회사와 지주사를 나눠 봐야 합니다</h2>
 <p>사이트의 포스코 연봉 페이지는 상장사인 POSCO홀딩스(지주사, 직원 524명)의 공시를 씁니다. 2025년 사업보고서 평균 급여는 1억 4,700만원입니다. 포항·광양제철소를 운영하는 철강 사업회사 포스코는 별도 법인이므로, 두 회사의 급여와 성과급을 같은 것으로 보면 안 됩니다.</p>
-<p>포스코 성과급으로 가장 최근에 구체적인 숫자가 나온 것은 2026년 4월 협력사 직원 직고용 로드맵입니다. 보도(국민일보·부산일보 2026-04-21)에 따르면 직고용 대상(S직군)에게 업적급(상여금) 400%를 매달 나눠 지급하고, 포스코가 영업이익 흑자를 내면 경영성과급을 최소 ${POSCO_S_MIN}% 지급하는 기준이 제시됐습니다. 기존 정규직의 연간 지급률로 공식 발표된 값은 아닙니다. 업황별로 가늠하려면 <a href="/calc/posco-bonus">포스코 성과급 계산기</a>를 쓰면 됩니다.</p>
+<p>포스코의 2026년 임금협상은 11월 28일 타결됐습니다. 경영성과급 숫자는 2026년 4월 협력사 직고용 로드맵 보도에 나옵니다. 직고용 대상(S직군)에게 업적급(상여금) 400%를 매달 나눠 지급하고, 포스코가 영업이익 흑자를 내면 경영성과급을 최소 ${POSCO_S_MIN}% 지급하는 기준이 제시됐습니다. 기존 정규직의 연간 지급률로 공식 발표된 값은 아닙니다. 업황별로 가늠하려면 <a href="/calc/posco-bonus">포스코 성과급 계산기</a>를 쓰면 됩니다.</p>
 
 <h2>성과급 세후 환산 — 연봉 8,000만원 기준</h2>
 <p>회사가 달라도 세금 계산은 같습니다. 성과급은 연봉과 합쳐 근로소득으로 과세되고(소득세법 제20조), 지방소득세와 4대보험이 붙습니다. 아래는 연봉 8,000만원인 직원이 성과급을 받을 때 사이트 성과급 엔진(2026년 요율, 국민연금 기준소득월액 상한 반영)으로 계산한 값입니다. 본인 기본공제 외의 공제는 넣지 않았습니다.</p>
@@ -388,7 +396,7 @@ ${[10_000_000, 20_000_000, 30_000_000, 50_000_000].map(genNetRow).join("\n")}
 <li><strong>Q. 성과급이 많으면 세율이 35%로 뛰나요?</strong> — 누진세율은 과세표준 가운데 해당 구간에 들어간 부분에만 적용됩니다. 연봉 8,000만원에 성과급 5,000만원이면 과세표준 일부가 35% 구간에 걸리지만, 성과급 전체에 대한 세금·보험료 부담률은 약 ${GEN_5000.effectiveRate}%입니다.</li>
 </ul>
 
-<p class="text-sm">기준일: 2026-09-26. 회사별 성과급은 보도(현대차: 머니투데이·한국경제 2026-09-01, 기아: 헤럴드경제 2026-08-25·ZDNet 2026-08-28, LG에너지솔루션: 뉴스웨이 2026-02-04, LG디스플레이: 한국경제 2026-01-29, 포스코: 국민일보·부산일보 2026-04-21)로, 각 회사 계산기와 같은 데이터입니다. 평균 급여는 금융감독원 전자공시 사업보고서 기준입니다. 과세 구조는 <a href="https://www.law.go.kr/법령/소득세법/제20조">소득세법 제20조</a>, 세율은 <a href="https://www.law.go.kr/법령/소득세법/제55조">소득세법 제55조</a>와 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&cntntsId=7667">국세청 종합소득세 세율</a>을 따랐습니다. 다른 회사는 <a href="/calc/bonus-calculators">회사별 성과급 계산기 모음</a>과 <a href="/insights/bonus-payout-history-2026">대기업 성과급 실지급률 리포트</a>에서 볼 수 있습니다.</p>
+<p class="text-sm">기준일: 2026-12-25. 회사별 성과급은 보도(현대차: 머니투데이 2026-09-01, 기아: 헤럴드경제 2026-08-25·ZDNet 2026-08-28, LG에너지솔루션: 뉴스웨이 2026-02-04, LG디스플레이: 한국경제 2026-01-29, 포스코: 부산일보 2026-04-21·파이낸셜뉴스 2026-11-28) 기준입니다. 평균 급여는 금융감독원 전자공시 사업보고서 기준입니다. 과세 구조는 <a href="https://www.law.go.kr/법령/소득세법/제20조">소득세법 제20조</a>, 세율은 <a href="https://www.law.go.kr/법령/소득세법/제55조">소득세법 제55조</a>와 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&cntntsId=7667">국세청 종합소득세 세율</a>을 따랐습니다. 다른 회사는 <a href="/calc/bonus-calculators">회사별 성과급 계산기 모음</a>과 <a href="/insights/bonus-payout-history-2026">대기업 성과급 실지급률 리포트</a>에서 볼 수 있습니다.</p>
 `;
 
 // ── it-rsu-vs-cash-bonus-2026 (2026-09-26 키퍼 재작성, GUIDES-05·GUIDES-10 엔티티 형식) ──
@@ -522,7 +530,7 @@ const signOnBonus = `
 `;
 
 const retentionBonus = `
-<p class="lead">리텐션 보너스(장기 근속·잔존 보너스)는 특정 기간 근속 시 지급되는 보너스. 통상 M&A·구조조정 후 핵심 인재 유지 목적. 3~5년 후 일시 지급되며 한 번에 큰 금액으로 세금 부담 큼.</p>
+<p class="lead">리텐션 보너스(장기 근속·잔존 보너스)는 특정 기간 근속 시 지급되는 보너스. 통상 M&A·구조조정 후 핵심 인재 유지 목적. 일시 지급되며 한 번에 큰 금액으로 세금 부담 큼.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 리텐션 보너스 유형</h2>
 <ul class="space-y-3 mt-4">
@@ -566,11 +574,11 @@ const executiveBonusLimit = `
 `;
 
 // ═══════════════════════════════════════════════════════════════
-// 영역 B — 성과급 소득세 (10편)
+// 영역 B — 성과급 소득세
 // ═══════════════════════════════════════════════════════════════
 
 const bonus1euk = `
-<p class="lead">2026년 기준으로 연봉 7,000만원인 직장인이 성과급 1억원을 받으면, 성과급 때문에 늘어나는 소득세·지방소득세·4대보험 <strong>약 ${manwon(EOK_MAIN.totalDeductions)}</strong>을 빼고 <strong>세후 약 ${manwon(EOK_MAIN.net)}(${ratio(EOK_MAIN.net, EOK_MAIN.gross)})</strong>이 남습니다. 빠지는 돈의 대부분은 세금(약 ${manwon(EOK_MAIN.incomeTaxDelta + EOK_MAIN.localTaxDelta)})이고, 원래 연봉이 높을수록 같은 1억에서 남는 몫이 줄어듭니다. 숫자는 머니샐러리 성과급 엔진에 2026년 세율·보험료율을 넣어 계산했으며 본인 1명 기본공제와 4대보험료 공제만 반영했습니다. 기준일 2026-09-26.</p>
+<p class="lead">2026년 기준으로 연봉 7,000만원인 직장인이 성과급 1억원을 받으면, 성과급 때문에 늘어나는 소득세·지방소득세·4대보험 <strong>약 ${manwon(EOK_MAIN.totalDeductions)}</strong>을 빼고 <strong>세후 약 ${manwon(EOK_MAIN.net)}(${ratio(EOK_MAIN.net, EOK_MAIN.gross)})</strong>이 남습니다. 빠지는 돈의 대부분은 세금(약 ${manwon(EOK_MAIN.incomeTaxDelta + EOK_MAIN.localTaxDelta)})이고, 원래 연봉이 높을수록 같은 1억에서 남는 몫이 줄어듭니다. 숫자는 머니샐러리 성과급 엔진에 2026년 세율·보험료율을 넣어 계산했으며 본인 1명 기본공제와 4대보험료 공제만 반영했습니다. 기준일 2026-12-25.</p>
 
 <h2>연봉별로 보면 성과급 1억에서 얼마가 남나요</h2>
 <p>성과급은 따로 떼어 과세하지 않습니다. 상여는 근로소득이라 그해 연봉에 더해진 뒤 6~45% 기본세율로 1년치 세금을 다시 계산합니다(소득세법 제20조·제55조). 그래서 같은 1억원이라도 원래 연봉이 높은 사람일수록 더 높은 세율 구간에서 과세되고, 손에 남는 금액이 줄어듭니다.</p>
@@ -604,7 +612,7 @@ ${EOK_BY_SALARY.map(({ salary, r }) => `<tr><td>${manwon(salary)}</td><td>${won(
 <ul>
 <li><strong>지급하는 달 — 소득세 원천징수</strong>: 회사는 성과급을 지급대상기간(정해져 있지 않으면 그해 1월부터 지급한 달까지)의 월수로 나눠 월 급여에 더한 뒤 간이세액표로 세액을 구해 떼어 갑니다(소득세법 제136조). 미리 걷는 금액이라 최종 세액과 다를 수 있습니다.</li>
 <li><strong>이듬해 2월 — 근로소득 연말정산</strong>: 1년치 총급여로 결정세액을 다시 계산해 이미 뗀 세금과의 차액을 돌려주거나 더 걷습니다(소득세법 제137조). 위 표의 소득세는 이 결정세액 기준입니다.</li>
-<li><strong>이듬해 4월 — 건강보험료 정산</strong>: 매달 건강보험료는 전년도 보수총액으로 정한 보수월액(4월부터 이듬해 3월까지 적용)에 매기고, 그해 보수총액이 확정되면 다시 계산해 정산합니다(국민건강보험법 시행령 제34조·제39조). 회사가 3월 10일까지 보수총액을 통보하면 성과급분 보험료가 4월분 보험료에 반영되는 것이 일반적입니다. 추가로 낼 근로자 몫이 그달 보험료 이상이면 회사 신청으로 12회 이내로 나눠 낼 수 있습니다.</li>
+<li><strong>이듬해 4월 — 건강보험료 정산</strong>: 매달 건강보험료는 전년도 보수총액으로 정한 보수월액(4월부터 이듬해 3월까지 적용)에 매기고, 그해 보수총액이 확정되면 다시 계산해 정산합니다(국민건강보험법 시행령 제34조·제39조). 회사가 3월 10일까지 보수총액을 통보하면 성과급분 보험료가 4월분 보험료에 반영되는 것이 일반적입니다. 추가로 낼 근로자 몫이 최저 보험료 이상이면 회사 신청으로 12회 이내로 나눠 낼 수 있습니다.</li>
 <li><strong>이듬해 7월 — 국민연금 기준소득월액 재결정</strong>: 국민연금은 전년도 소득으로 그해 7월부터 이듬해 6월까지 쓸 기준소득월액을 다시 정합니다(국민연금공단 안내). 성과급으로 늘어난 소득은 이때 반영되지만 월 ${PENSION_LABEL.max} 상한을 넘지 못합니다. 위 표는 이 금액을 성과급을 받은 해의 부담으로 묶어 보여 줍니다.</li>
 </ul>
 
@@ -624,12 +632,12 @@ ${EOK_BY_SALARY.map(({ salary, r }) => `<tr><td>${manwon(salary)}</td><td>${won(
 <li><strong>Q. 성과급은 따로 떼어 분리과세하나요?</strong> — 아닙니다. 성과급·상여는 근로소득이라(소득세법 제20조) 그해 연봉과 합산해 6~45% 기본세율로 계산합니다. 인센티브·격려금처럼 이름이 달라도 근로의 대가로 받은 돈이면 같습니다.</li>
 <li><strong>Q. 성과급 받은 달에 세금이 너무 많이 떼였는데 돌려받나요?</strong> — 지급 달 원천징수는 간이세액표로 미리 걷는 금액입니다(소득세법 제136조). 이듬해 2월 연말정산에서 1년치 결정세액과 비교해 더 뗀 만큼 환급되고, 덜 뗐다면 추가로 냅니다.</li>
 <li><strong>Q. 1억을 두 번에 나눠 받으면 세금이 줄어드나요?</strong> — 같은 해에 나눠 받으면 줄지 않습니다. 해를 넘겨 다음 해 소득으로 잡히면 두 해의 총급여가 각각 달라져 세액이 달라질 수 있습니다. 어느 해 소득이 되는지는 지급·확정 시점에 따라 정해지므로 회사 급여 담당에게 확인하는 것이 정확합니다.</li>
-<li><strong>Q. 건강보험료는 성과급 받을 때 바로 떼나요?</strong> — 보통은 아닙니다. 성과급분은 이듬해 4월 건강보험료 정산에 반영되는 경우가 많고, 성과급 1억이면 근로자 몫 건강보험·장기요양보험료는 약 ${manwon(EOK_MAIN.healthDelta)}입니다. 그달 보험료 이상이면 12회 이내 분할 납부를 신청할 수 있습니다.</li>
+<li><strong>Q. 건강보험료는 성과급 받을 때 바로 떼나요?</strong> — 보통은 아닙니다. 성과급분은 이듬해 4월 건강보험료 정산에 반영되는 경우가 많고, 성과급 1억이면 근로자 몫 건강보험·장기요양보험료는 약 ${manwon(EOK_MAIN.healthDelta)}입니다. 최저 보험료 이상이면 12회 이내 분할 납부를 신청할 수 있습니다.</li>
 </ul>
 
 <p>내 연봉으로 바로 계산하려면 <a href="/tools/finance/bonus">성과급 세금 계산기</a>에 연봉과 성과급을 넣어 보세요. 회사별 지급률로 성과급부터 구하려면 <a href="/calc/bonus-calculators">회사별 성과급 계산기 모음</a>, 5,000만원 사례는 <a href="/guides/bonus-5000-net-payment-2026">성과급 5,000만원 실수령</a>, 세율 구간은 <a href="/guides/income-tax-8-step-bracket-2026">소득세 세율 8단계</a>, 건강보험료 정산은 <a href="/guides/bonus-health-4-percent-2026">성과급 건강보험료</a>에서 이어서 볼 수 있습니다. 연말정산 전체 환급액은 <a href="/year-end-tax">연말정산 계산기</a>로 확인하세요.</p>
 <p>계산 가정: 2026년 세율·보험료율, 본인 1명 기본공제와 연금·건강·장기요양·고용보험료 공제만 반영했습니다. 부양가족·신용카드·의료비 등 공제가 있으면 과세표준이 낮아져 성과급 몫 세금이 이보다 줄 수 있고, 비과세 수당은 총급여에서 빠집니다.</p>
-<p>근거: <a href="https://www.law.go.kr/법령/소득세법/제55조">소득세법 제55조(세율)</a> · <a href="https://www.law.go.kr/법령/소득세법/제136조">소득세법 제136조(상여 원천징수)</a> · <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제39조">국민건강보험법 시행령 제39조(정산·분할납부)</a> · <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do">국민연금공단 기준소득월액 상·하한</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&amp;cntntsId=7667">국세청 종합소득세 세율</a>. 기준일 2026-09-26(법령·고시 확인), 2026년 귀속 세율과 2026년 보험료율 기준입니다.</p>
+<p>근거: <a href="https://www.law.go.kr/법령/소득세법/제55조">소득세법 제55조(세율)</a> · <a href="https://www.law.go.kr/법령/소득세법/제136조">소득세법 제136조(상여 원천징수)</a> · <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제39조">국민건강보험법 시행령 제39조(정산·분할납부)</a> · <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do">국민연금공단 기준소득월액 상·하한</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&amp;cntntsId=7667">국세청 종합소득세 세율</a>. 기준일 2026-12-25(법령·고시 확인), 2026년 귀속 세율과 2026년 보험료율 기준입니다.</p>
 `;
 
 const bonus5000 = `
@@ -776,11 +784,13 @@ const splitPayoutLower = `
 `;
 
 // ═══════════════════════════════════════════════════════════════
-// 영역 C — 성과급 4대보험·건강보험 (10편)
+// 영역 C — 성과급 4대보험·건강보험
 // ═══════════════════════════════════════════════════════════════
+// 정산보험료 분할 납부 기준: 2026-10-01 부터 '그달 보험료 이상'이 '최저 보험료(2026년 근로자 몫 10,080원) 이상'으로 완화됐다.
+// 국민건강보험공단 2026년 10월분 안내 · https://akomnews.com/68537 · https://dailypharm.com/user/news/342257
 
 const bonusHealth3545 = `
-<p class="lead">성과급에도 건강보험료가 붙습니다. 2026년 직장가입자 건강보험료율은 보수의 ${RATE_LABEL.healthTotal}로 근로자와 회사가 ${RATE_LABEL.health}씩 내고, 장기요양보험료는 건강보험료의 ${RATE_LABEL.ltcRatio}입니다. 근로자 몫을 합치면 성과급의 <strong>약 ${RATE_LABEL.healthPlusLtc}</strong>로, 성과급 1억원이면 <strong>본인 약 ${manwon(HEALTH_BY_BONUS[3].total)}</strong>이고 회사도 같은 금액을 냅니다. 성과급분 보험료는 보통 이듬해 4월 건강보험료 정산에서 한꺼번에 고지되고, 그달 보험료 이상이면 12회 이내로 나눠 낼 수 있습니다. 기준일 2026-09-26.</p>
+<p class="lead">성과급에도 건강보험료가 붙습니다. 2026년 직장가입자 건강보험료율은 보수의 ${RATE_LABEL.healthTotal}로 근로자와 회사가 ${RATE_LABEL.health}씩 내고, 장기요양보험료는 건강보험료의 ${RATE_LABEL.ltcRatio}입니다. 근로자 몫을 합치면 성과급의 <strong>약 ${RATE_LABEL.healthPlusLtc}</strong>로, 성과급 1억원이면 <strong>본인 약 ${manwon(HEALTH_BY_BONUS[3].total)}</strong>이고 회사도 같은 금액을 냅니다. 성과급분 보험료는 보통 이듬해 4월 건강보험료 정산에서 한꺼번에 고지되고, 최저 보험료 이상이면 12회 이내로 나눠 낼 수 있습니다. 기준일 2026-12-25.</p>
 
 <h2>성과급 금액별 건강보험료(근로자 몫)</h2>
 <p>아래 금액은 성과급 전액이 보수에 더해진다고 보고 2026년 요율로 계산한 근로자 부담분입니다. 회사도 같은 금액을 따로 냅니다.</p>
@@ -809,7 +819,7 @@ ${HEALTH_BY_BONUS.map((h) => `<tr><td>${manwon(h.bonus)}</td><td>${won(h.health)
 <ol>
 <li><strong>3월 10일까지</strong>: 회사가 전년도 보수총액을 공단에 통보합니다. 전년도 보수에 대한 간이지급명세서를 세무서에 냈다면 통보한 것으로 봅니다(시행령 제35조).</li>
 <li><strong>4월</strong>: 공단이 보험료를 다시 계산해 덜 걷은 금액은 추가로 징수하고, 더 걷은 금액은 돌려줍니다(시행령 제39조 제1항). 전년도 보수 변동분이 4월분 보험료와 함께 고지되는 것이 일반적입니다.</li>
-<li><strong>분할 납부</strong>: 추가로 걷을 금액 중 근로자 몫이 그달 보험료 이상이면 회사 신청으로 12회 이내로 나눠 낼 수 있습니다(같은 조 제4항). 성과급 1억원이면 근로자 몫 약 ${manwon(HEALTH_BY_BONUS[3].total)}을 12회로 나눠 월 약 ${manwon(HEALTH_BY_BONUS[3].total / 12)}씩 내는 식입니다.</li>
+<li><strong>분할 납부</strong>: 추가로 걷을 근로자 몫이 1만 80원(2026년) 이상이면 회사 신청으로 12회까지 나눠 냅니다(같은 조 제4항). 성과급 1억원이면 근로자 몫 약 ${manwon(HEALTH_BY_BONUS[3].total)}을 12회로 나눠 월 약 ${manwon(HEALTH_BY_BONUS[3].total / 12)}씩 내는 식입니다.</li>
 <li><strong>퇴사하면</strong>: 회사가 퇴직 때 그동안 낸 보험료를 다시 계산해 근로자와 정산합니다(같은 조 제2항).</li>
 </ol>
 <p>이렇게 정산으로 낸 보험료는 낸 해의 연말정산에서 보험료 공제를 받습니다. 근로자가 부담한 건강·장기요양·고용보험료는 그 과세기간에 낸 금액만큼 근로소득금액에서 빼 주기 때문입니다(소득세법 제52조 제1항). 2026년 성과급분을 2027년 4월에 정산했다면 2027년 귀속 연말정산에 들어갑니다.</p>
@@ -818,12 +828,12 @@ ${HEALTH_BY_BONUS.map((h) => `<tr><td>${manwon(h.bonus)}</td><td>${won(h.health)
 <ul>
 <li><strong>Q. 성과급에도 건강보험료가 붙나요?</strong> — 붙습니다. 상여는 건강보험의 보수에 포함되므로(국민건강보험법 시행령 제33조) 근로자 몫 약 ${RATE_LABEL.healthPlusLtc2}(장기요양 포함)가 더해집니다. 퇴직금과 비과세 근로소득에는 붙지 않습니다.</li>
 <li><strong>Q. 건강보험 연말정산은 몇 월에 반영되나요?</strong> — 회사가 3월 10일까지 전년도 보수총액을 통보하면 4월분 보험료에 정산액이 반영되는 것이 일반적입니다. 7월은 국민연금 기준소득월액이 바뀌는 달로, 건강보험료 정산과는 별개입니다.</li>
-<li><strong>Q. 정산 금액이 너무 크면 어떻게 하나요?</strong> — 추가 징수액 중 근로자 몫이 그달 보험료 이상이면 회사가 공단에 신청해 12회 이내로 나눠 낼 수 있습니다. 회사 급여 담당에게 분할 신청 여부를 확인하세요.</li>
+<li><strong>Q. 정산 금액이 너무 크면 어떻게 하나요?</strong> — 추가로 낼 근로자 몫이 최저 보험료 이상이면 회사가 공단에 신청해 12회 이내로 나눠 낼 수 있습니다. 회사 급여 담당에게 분할 신청 여부를 확인하세요.</li>
 <li><strong>Q. 회사도 성과급분 건강보험료를 내나요?</strong> — 냅니다. 직장가입자의 보수월액보험료는 근로자와 사업주가 절반씩 부담하므로 성과급 1억원이면 회사도 약 ${manwon(HEALTH_BY_BONUS[3].total)}을 냅니다(국민건강보험법 제76조).</li>
 </ul>
 
-<p>월급 기준 보험료는 <a href="/health-insurance-fee-2026">건강보험료 계산기</a>, 4월 정산 절차와 분할 납부는 <a href="/health-insurance-2026">건강보험료 연말정산 가이드</a>, 올해 요율 전체는 <a href="/social-insurance-rates-2026">2026 4대보험 요율표</a>에서 확인할 수 있습니다. 성과급 세후 금액은 <a href="/guides/bonus-1eok-net-payment-2026">성과급 1억 실수령</a>과 <a href="/tools/finance/bonus">성과급 세금 계산기</a>를 참고하세요.</p>
-<p>근거: <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제44조">국민건강보험법 시행령 제44조(보험료율)</a> · <a href="https://www.law.go.kr/법령/노인장기요양보험법시행령/제4조">노인장기요양보험법 시행령 제4조(장기요양보험료율)</a> · <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제34조">시행령 제34조(보수월액보험료 부과와 정산)</a> · <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제39조">시행령 제39조(정산·분할납부)</a> · <a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=39&amp;SEQ_HISTORY=595294">보건복지부고시 제2025-222호(보험료 상·하한)</a>. 기준일 2026-09-26(법령·고시 확인), 2026년 보험료율 기준입니다.</p>
+<p>월급 기준 보험료는 <a href="/health-insurance-fee-2026">건강보험료 계산기</a>, 4월 정산 절차와 분할 납부는 <a href="/health-insurance-2026">건강보험료 연말정산 가이드</a>, 요율 전체는 <a href="/social-insurance-rates-2026">2026 4대보험 요율표</a>에서 확인할 수 있습니다. 성과급 세후 금액은 <a href="/guides/bonus-1eok-net-payment-2026">성과급 1억 실수령</a>과 <a href="/tools/finance/bonus">성과급 세금 계산기</a>를 참고하세요.</p>
+<p>근거: <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제44조">국민건강보험법 시행령 제44조(보험료율)</a> · <a href="https://www.law.go.kr/법령/노인장기요양보험법시행령/제4조">노인장기요양보험법 시행령 제4조(장기요양보험료율)</a> · <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제34조">시행령 제34조(보수월액보험료 부과와 정산)</a> · <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제39조">시행령 제39조(정산·분할납부)</a> · <a href="https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=39&amp;SEQ_HISTORY=595294">보건복지부고시 제2025-222호(보험료 상·하한)</a>. 기준일 2026-12-25(법령·고시 확인), 2026년 보험료율 기준입니다.</p>
 `;
 
 const bonusInsuranceCeiling = `
@@ -840,7 +850,7 @@ const bonusInsuranceCeiling = `
 <tr><td>산재보험</td><td>없음</td><td>업종별 요율 전액</td><td>—</td></tr>
 </tbody>
 </table></div>
-<p>국민연금 합계 요율은 ${RATE_LABEL.pensionTotal}이고 2033년 13%까지 해마다 0.5%p씩 오릅니다(국민연금공단). 건강보험은 보수의 ${RATE_LABEL.healthTotal}를 절반씩 내고(국민건강보험법 시행령 제44조·법 제76조), 고용보험 실업급여 보험료율 1.8%도 절반씩 냅니다. 회사는 여기에 고용안정·직업능력개발 보험료를 상시근로자 150명 미만 0.25%, 1천명 이상 0.85% 등 규모별로 더 냅니다(고용산재보험료징수법 시행령 제12조).</p>
+<p>국민연금 합계 요율은 ${RATE_LABEL.pensionTotal}이고 2027년 10%, 2033년 13%로 매년 0.5%p씩 오릅니다. 건강보험은 보수의 ${RATE_LABEL.healthTotal}를 절반씩 내고(국민건강보험법 시행령 제44조·법 제76조), 고용보험 실업급여 보험료율 1.8%도 절반씩 냅니다. 회사는 여기에 고용안정·직업능력개발 보험료를 상시근로자 150명 미만 0.25%, 1천명 이상 0.85% 등 규모별로 더 냅니다(고용산재보험료징수법 시행령 제12조).</p>
 
 <h2>국민연금 — 월 ${PENSION_LABEL.max}에서 보험료가 멈춘다</h2>
 <p>국민연금 보험료는 실제 월급이 아니라 '기준소득월액'에 요율을 곱합니다. 기준소득월액은 신고한 소득월액을 쓰되 하한보다 적으면 하한, 상한보다 많으면 상한으로 정합니다(국민연금법 시행령 제5조). 상·하한은 보건복지부 장관이 매년 3월 31일까지 고시하고 그해 7월부터 이듬해 6월까지 적용합니다. 2026년 7월~2027년 6월은 하한 ${PENSION_LABEL.min}, 상한 ${PENSION_LABEL.max}으로, 직전 1년(2025년 7월~2026년 6월, 하한 40만원·상한 637만원)보다 올랐습니다.</p>
@@ -947,11 +957,11 @@ const optionalContinueAfterBonus = `
 `;
 
 // ═══════════════════════════════════════════════════════════════
-// 영역 D — 성과급 절세 심화 (10편)
+// 영역 D — 성과급 절세 심화
 // ═══════════════════════════════════════════════════════════════
 
 const giftWithBonus = `
-<p class="lead">성과급 받은 해 자녀에게 5,000만원 (성인) 비과세 증여 동시 진행. 본인 절세 + 자녀 자산 형성 + 세대 간 자산 이전 효과. 10년 후 다시 5,000만 증여 가능 → 평생 1.4억+ 비과세.</p>
+<p class="lead">성과급 받은 해 자녀에게 5,000만원 (성인) 비과세 증여 동시 진행. 자녀 자산 형성 + 세대 간 자산 이전 효과. 10년 후 다시 5,000만 증여 가능 → 평생 1.4억+ 비과세.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 자녀 증여 비과세</h2>
 <ul class="space-y-2 mt-4">
@@ -1023,7 +1033,7 @@ const coupleSplitBonus = `
 
 <h2>12월 31일 전에 할 일</h2>
 <ul>
-<li><strong>총급여 추정</strong>: 성과급 지급 시기와 금액을 반영해 부부 각자의 올해 총급여를 계산합니다. 의료비 3%, 신용카드 25% 문턱이 여기서 정해집니다.</li>
+<li><strong>총급여 추정</strong>: 성과급 지급 시기와 금액을 반영해 부부 각자의 총급여를 계산합니다. 의료비 3%, 신용카드 25% 문턱이 여기서 정해집니다.</li>
 <li><strong>남은 결제의 명의 정하기</strong>: 큰 의료비나 생활비 결제를 누구 카드·계좌로 할지 연말 전에 정합니다. 카드는 문턱을 이미 넘은 쪽에서 체크카드·현금영수증 비중을 높이는 것이 효과적입니다.</li>
 <li><strong>부양가족 귀속 정하기</strong>: 기본공제 대상 여부는 12월 31일 현재 상황으로 판정하므로, 자녀·부모를 누구 쪽에 올릴지 미리 합의합니다. 요건은 <a href="/calc/dependent-check">부양가족 공제 판정기</a>에서 확인할 수 있습니다.</li>
 <li><strong>성과급 세금 확인</strong>: 성과급 자체의 원천징수와 실수령은 <a href="/calc/bonus-calculators">성과급 계산기 모음</a>에서, 연말정산 전체 일정은 <a href="/year-end-tax-2027">연말정산 2027 총정리</a>에서 이어서 확인하세요.</li>
@@ -1041,11 +1051,11 @@ const coupleSplitBonus = `
 `;
 
 // ═══════════════════════════════════════════════════════════════
-// 영역 E — 성과급 시점·실전 (10편)
+// 영역 E — 성과급 시점·실전
 // ═══════════════════════════════════════════════════════════════
 
 const december1January = `
-<p class="lead">12월 인센티브 vs 1월 인센티브 — 같은 금액이라도 세금 차이 거의 없음 (연간 합산이므로). 단 건보료 연말정산(다음해 4월) 시점, IRP·연금저축 한도 도달, 신용카드 25% 기준선 달성에는 큰 영향. 12월 지급은 그 해 정산 직결, 1월 지급은 다음해.</p>
+<p class="lead">12월 인센티브 vs 1월 인센티브 — 같은 금액이라도 세금 차이 거의 없음 (연봉이 같다면). 단 건보료 연말정산(다음해 4월) 시점, IRP·연금저축 한도 도달, 신용카드 25% 기준선 달성에는 큰 영향. 12월 지급은 그 해 정산 직결, 1월 지급은 다음해.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 12월 vs 1월 영향</h2>
 <ul class="space-y-3 mt-4">
@@ -1233,13 +1243,13 @@ const bonusPropertySell = `
 `;
 
 // ═══════════════════════════════════════════════════════════════
-// Export — 50개 가이드 통합
+// Export — 이 파일의 가이드 목록
 // ═══════════════════════════════════════════════════════════════
 
 export const hotBonusTaxComplete: Guide[] = [
-  // 영역 A — 성과급 종류·구조 10편
+  // 영역 A — 성과급 종류·구조
   { slug: "bonus-vs-incentive-vs-allowance-2026", title: "성과급·인센티브·격려금 차이 — 통상임금·퇴직금", description: "세금은 모두 근로소득으로 같고, 통상임금·퇴직금 반영 여부는 지급 방식이 가릅니다. 2024년 전원합의체·2026년 대법원 판결 기준.", metaDescription: "성과급·인센티브·격려금은 모두 근로소득으로 과세됩니다. 통상임금과 퇴직금(평균임금)에 들어가는지는 지급 방식에 따라 갈리며, 2024년 전원합의체와 2026년 삼성전자·SK하이닉스 판결 기준으로 정리했습니다.", category: "연봉", tags: ["성과급", "인센티브", "격려금", "통상임금", "퇴직금", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: bonusVsIncentive, lang: "ko" },
-  { slug: "samsung-opi-tai-complete-2026", title: "삼성전자 OPI·TAI 2026 — 사업부별 지급률·세후", description: "OPI는 연봉의 최대 50%, TAI는 월 기본급 대비 반기 지급. 2025년 실적분 OPI·2026년 상반기 TAI 지급률과 세후.", metaDescription: "삼성전자 OPI(연봉의 최대 50%, 연 1회)와 TAI(월 기본급 대비, 연 2회)의 차이, 2025년 실적분 OPI·2026년 상반기 TAI 사업부별 지급률, 연봉별 세후와 임금협상 변경점을 정리했습니다.", category: "연봉", tags: ["삼성전자", "OPI", "TAI", "성과급", "임금협상", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: samsungOpiTai, lang: "ko" },
+  { slug: "samsung-opi-tai-complete-2026", title: "삼성전자 OPI·TAI 2026 — 사업부별 지급률·세후", description: "OPI는 연봉의 최대 50%, TAI는 월 기본급 대비 반기 지급. 2025년 실적분 OPI·2026년 하반기 TAI 지급률과 세후.", metaDescription: "삼성전자 OPI(연봉의 최대 50%, 연 1회)와 TAI(월 기본급 대비, 연 2회)의 차이, 2025년 실적분 OPI·2026년 하반기 TAI 사업부별 지급률, 연봉별 세후와 임금협상 변경점을 정리했습니다.", category: "연봉", tags: ["삼성전자", "OPI", "TAI", "성과급", "임금협상", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: samsungOpiTai, lang: "ko" },
   { slug: "sk-hynix-ps-history-2026-prospect", title: "SK하이닉스 PS 연도별 지급률과 2026 지급 방식", description: "PS 2023년 0% → 2025년 2,964%. 2026년 실적분부터 현금 50%·자사주 30%·이연 20%.", metaDescription: "SK하이닉스 PS 연도별 지급률과 2025년 실적분 2,964%의 연봉별 세후, 9월 16일 가결된 2026년 실적분 지급 방식(현금 50%·자사주 30%·이연 20%), 퇴직금 반영 여부를 정리했습니다.", category: "연봉", tags: ["SK하이닉스", "PS", "PI", "성과급", "임단협", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: skHynixPs, lang: "ko" },
   { slug: "lg-hyundai-posco-bonus-2026", title: "LG·현대차·기아·포스코 성과급 비교 2026", description: "현대차·기아 400%+1,270만원, LG엔솔 최대 75%·LG디스플레이 150%(2025년 실적분), 포스코 구분법과 세후 환산.", metaDescription: "현대차·기아 2026 임단협 성과급(400%+정액 1,270만원+주식), LG에너지솔루션 최대 75%·LG디스플레이 150%, LG전자와 포스코의 지급 구조를 비교하고 연봉 8,000만원 기준 세후를 계산했습니다.", category: "연봉", tags: ["현대차", "기아", "LG에너지솔루션", "포스코", "성과급", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: lgPoscoBonus, lang: "ko" },
   { slug: "it-rsu-vs-cash-bonus-2026", title: "RSU·현금 성과급 세금 2026 — 네이버·카카오·쿠팡", description: "RSU도 받는 날 시가로 근로소득 과세돼 세금은 현금 성과급과 같습니다. 차이는 이후 주가와, 국내·해외 상장에 따라 갈리는 매도 세금입니다.", metaDescription: "RSU는 주식을 받는 날의 시가로 근로소득세가 정해져 같은 금액 현금 성과급과 세금이 같습니다. 네이버·카카오(국내 상장)와 쿠팡(미국 상장) RSU의 매도 세금과 주가 하락 때 손익을 비교했습니다.", category: "주식", tags: ["RSU", "네이버", "카카오", "쿠팡", "성과급", "2026"], level: "고급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: itRsuVsCash, lang: "ko" },
@@ -1249,7 +1259,7 @@ export const hotBonusTaxComplete: Guide[] = [
   { slug: "retention-bonus-3year-split-2026", title: "리텐션 보너스 1억 — 3년 분할 vs 일시 총세금", description: "M&A·구조조정 후 잔존 보너스. 1억 일시 vs 3년 분할 세금은 귀속연도별 상이. 분할 지급 협상 시 조건 확인.", category: "연봉", tags: ["리텐션", "잔존보너스", "M&A", "구조조정", "2026"], level: "고급", publishedDate: "2026-05-23",
     modifiedDate: "2026-10-03", views: 0, content: retentionBonus, lang: "ko" },
   { slug: "executive-bonus-corporate-limit-2026", title: "비상장 임원 성과급 한도 — 초과 시 회사·임원 모두 손해", description: "정관·주총 한도 명시. 한도 5억 + 실지급 8억 시 초과 3억 법인세 6,000만 추가 + 임원 근로소득세 그대로. 한도 내 운용 필수.", category: "연봉", tags: ["임원", "비상장", "성과급한도", "법인세", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: executiveBonusLimit, lang: "ko" },
-  // 영역 B — 성과급 소득세 10편
+  // 영역 B — 성과급 소득세
   {
     slug: "bonus-1eok-net-payment-2026",
     title: `성과급 1억 실수령액 — 연봉 7천이면 약 ${manwon(EOK_MAIN.net)}`,
@@ -1293,7 +1303,7 @@ export const hotBonusTaxComplete: Guide[] = [
     lang: "ko",
   },
   { slug: "bonus-split-payout-1000-saving-2026", title: "성과급 1억 분할 지급 — 1년 vs 2년 세금 비교", description: "일시 지급 한계세율 vs 2년 분할 세금 비교. 절감액은 귀속연도별 상이. 인사·임원과 분할 협상 시 잔류 조건 확인.", category: "세금", tags: ["성과급", "분할지급", "귀속연도", "지급조건", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-10-03", views: 0, content: splitPayoutLower, lang: "ko" },
-  // 영역 C — 성과급 4대보험·건강보험 10편
+  // 영역 C — 성과급 4대보험·건강보험
   {
     slug: "bonus-health-4-percent-2026",
     title: `성과급 건강보험료 ${RATE_LABEL.healthPlusLtc2} — 1억이면 본인 약 ${manOnly(HEALTH_BY_BONUS[3].total)}`,
@@ -1312,7 +1322,7 @@ export const hotBonusTaxComplete: Guide[] = [
     slug: "four-insurance-ceiling-summary-2026",
     title: `2026 4대보험 상한·하한 — 국민연금 월 ${PENSION_LABEL.max}`,
     description: `국민연금은 월 ${PENSION_LABEL.max} 상한, 건강보험은 월 보험료 상한 ${HEALTH_CAP_LABEL.total}원, 고용보험은 상한이 없습니다.`,
-    metaDescription: `2026년 4대보험 상한·하한을 정리했습니다. 국민연금 기준소득월액은 ${PENSION_LABEL.minShort}~${PENSION_LABEL.max}(2026.7~2027.6), 건강보험 월 보험료 상한은 ${HEALTH_CAP_LABEL.total}원이고 고용보험은 상한이 없습니다.`,
+    metaDescription: `2026년 4대보험 상한·하한 정리. 국민연금 기준소득월액 ${PENSION_LABEL.minShort}~${PENSION_LABEL.max}(2026.7~2027.6), 건강보험 월 보험료 상한 ${HEALTH_CAP_LABEL.total}원, 고용보험은 상한 없음. 2027년 국민연금 요율은 10%입니다.`,
     category: "기초",
     tags: ["4대보험", "상한", "국민연금", "건강보험", "2026"],
     level: "중급",
@@ -1325,10 +1335,10 @@ export const hotBonusTaxComplete: Guide[] = [
   { slug: "dependent-check-before-bonus-2026", title: "성과급 받기 전 가족 피부양자 점검 — 소득 2,000만 + 박탈", description: "본인 성과급으로 피부양자 자격 직접 영향 없음. 단 가족 1인 연금·이자 합산 2,000만+ 시 박탈 → 지역가입자 부담.", category: "기초", tags: ["피부양자", "건강보험", "성과급", "지역가입자", "2026"], level: "고급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: dependentBeforeBonus, lang: "ko" },
   { slug: "total-income-adjustment-bonus-2026", title: "성과급 + 임대 + 금융 + 사업 종합 정산 — 영끌 2억 시 총 5,300만", description: "급여 1.2억 + 임대 3,000만 + 배당 2,000만 + 사업 3,000만 = 영끌 2억. 종소세 4,100만 + 지방세 + 정산 800만 = 약 5,300만 부담.", category: "기초", tags: ["종합과세", "성과급", "임대소득", "정산", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: incomeAdjustmentTotal, lang: "ko" },
   { slug: "optional-continue-after-bonus-2026", title: "성과급 큰 임원 퇴직 후 임의계속가입 — 신청 기한·36개월", description: "성과급 큰 임원이 퇴직하면 지역보험료가 커질 수 있다. 임의계속가입은 퇴직 전 12개월 평균 보수월액 기준으로 최대 36개월.", category: "기초", tags: ["임의계속가입", "퇴직", "건강보험", "임원", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: optionalContinueAfterBonus, lang: "ko" },
-  // 영역 D — 성과급 절세 심화 10편
-  { slug: "gift-children-with-bonus-2026", title: "성과급 받는 해 자녀 5,000만 증여 — 평생 1.4억+ 비과세", description: "성인 자녀 10년 5,000만 비과세. 본인 성과급 절세 + 자녀 자산 형성 + 세대 간 이전 효과. 10년 반복 시 평생 1.4억+ 비과세.", category: "세금", tags: ["증여", "자녀", "비과세", "5000만", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: giftWithBonus, lang: "ko" },
+  // 영역 D — 성과급 절세 심화
+  { slug: "gift-children-with-bonus-2026", title: "성과급 받는 해 자녀 5,000만 증여 — 평생 1.4억+ 비과세", description: "성인 자녀 10년 5,000만 비과세. 증여 절세 + 자녀 자산 형성 + 세대 간 이전 효과. 10년 반복 시 평생 1.4억+ 비과세.", category: "세금", tags: ["증여", "자녀", "비과세", "5000만", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: giftWithBonus, lang: "ko" },
   { slug: "couple-split-bonus-year-2026", title: "맞벌이 연말정산 몰아주기 — 성과급 받은 해 기준", description: "인적공제는 세율 높은 쪽, 의료비는 3% 문턱 낮은 쪽, 카드는 25% 문턱을 넘는 쪽. 세액공제는 세율과 무관합니다.", metaDescription: "맞벌이 연말정산 몰아주기는 인적공제는 세율이 높은 쪽, 의료비는 총급여 3% 문턱이 낮은 쪽, 카드는 25% 문턱을 넘는 쪽이 기본입니다. 성과급 받은 해 계산 예시와 불가 항목을 정리했습니다.", category: "세금", tags: ["부부분산", "의료비", "한계세율", "연말정산", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: coupleSplitBonus, lang: "ko" },
-  // 영역 E — 성과급 시점·실전 10편
+  // 영역 E — 성과급 시점·실전
   { slug: "december-vs-january-bonus-2026", title: "12월 인센티브 vs 1월 인센티브 — 정산 시점·IRP 한도", description: "같은 금액 세금 차이 거의 없음. 단 12월 지급은 당해 정산, IRP 한도 즉시 도달. 1월 지급은 다음해 정산. 정산·납입 일정 차이.", category: "세금", tags: ["12월", "1월", "인센티브", "정산", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: december1January, lang: "ko" },
   { slug: "moving-company-bonus-2026", title: "이직 중 성과급 — 전·신 회사 합산 1,000만+ 추가 세금", description: "전 회사 + 신 회사 성과급 모두 근로소득 합산. 5월 종소세 신고 시 누락 합산. 한계세율 점프 시 추가 1,000만+ 세금.", category: "커리어", tags: ["이직", "성과급", "전회사", "종합소득세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: moveCompanyBonus, lang: "ko" },
   { slug: "bonus-retire-impact-severance-2026", title: "성과급 퇴직금 포함 기준 2026 — 평균임금·대법원 판례", description: "퇴직금은 평균임금으로 계산합니다. 정기상여·목표 인센티브는 들어가고, 해마다 노사합의로 정한 경영성과급은 빠질 수 있습니다.", metaDescription: "성과급이 퇴직금에 들어가는지는 평균임금 포함 여부로 갈립니다. 2026년 대법원 판결(삼성전자 목표 인센티브 포함·경영성과급 제외)과 월 500만원·10년 근속 예시로 퇴직금 차이와 퇴직소득세를 계산했습니다.", category: "커리어", tags: ["퇴직금", "평균임금", "성과급", "퇴직소득세", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: bonusRetireImpact, lang: "ko" },

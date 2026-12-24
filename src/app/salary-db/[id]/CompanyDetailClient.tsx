@@ -22,6 +22,7 @@ import ShareButtons from "@/components/ShareButtons";
 import FavoritesButton from "@/components/FavoritesButton";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { displayTierBadge } from "@/lib/companyDisplayTier";
 
 const formatMoney = (val: number) => `${(val / 10000).toLocaleString('ko-KR')}만원`;
 
@@ -33,6 +34,13 @@ const TIER_LABEL_KO: Record<string, string> = {
  startup: "스타트업",
  foreign: "외국계",
  public: "공기업",
+};
+
+// 근무 형태 — 영문 enum(OFFICE 등) raw 노출 방지. 세 라벨 모두 종전 영문 대문자보다 좁다(광고 위).
+const REMOTE_LABEL_KO: Record<CompanyProfile["workLife"]["remoteWork"]["policy"], string> = {
+ office: "출근",
+ hybrid: "혼합형",
+ remote: "재택",
 };
 
 // 무거운 recharts 차트는 클라이언트에서만 + 지연 로드 → 432개 회사 페이지의
@@ -100,7 +108,8 @@ export default function CompanyDetailClient({ company, summary }: {
  <div className="mb-4 flex flex-wrap items-center gap-3">
  <h1 className="ms-title">{company.name.ko} 연봉 2026</h1>
  <span className="rounded-lg border border-border bg-secondary px-2.5 py-1 text-sm font-medium text-foreground">
- {TIER_LABEL_KO[company.tier] ?? company.tier}
+ {/* 분류 보정(금융기관·상장사 등)은 원래 라벨과 같은 음절 수 — src/lib/companyDisplayTier.ts */}
+ {displayTierBadge(company) ?? TIER_LABEL_KO[company.tier] ?? company.tier}
  </span>
  </div>
  <p className="ms-description max-w-3xl">{company.description}</p>
@@ -127,21 +136,21 @@ export default function CompanyDetailClient({ company, summary }: {
  icon={DollarSign}
  label="신입 총보상 추정"
  value={formatMoney(company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0))}
- sub="기본급 + 평균 인센티브 (본 DB 추정 기준)"
+ sub="기본급 + 평균 인센티브 추정"
  color="text-primary"
  />
  <StatCard
  icon={Clock}
  label="참고 근무 시간"
  value={`${company.workLife.weeklyHours.real}시간`}
- sub={`DB 입력값 · 계약 ${company.workLife.weeklyHours.contract}시간 대비`}
+ sub={`참고값 · 계약 ${company.workLife.weeklyHours.contract}시간 대비`}
  color="text-electric"
  />
  <StatCard
  icon={Trophy}
  label="문화 참고 지표"
  value={`${company.culture.score}/10`}
- sub="조사 출처·기간·표본 미연결"
+ sub="참고용 추정값"
  color="text-primary"
  />
  <StatCard
@@ -173,7 +182,7 @@ export default function CompanyDetailClient({ company, summary }: {
  </h2>
  <DeferredRoadmapChart data={salaryData} />
  <p className="text-sm text-muted-foreground mt-4 text-center">
- * 성과급 및 스톡옵션 포함 추정치입니다.
+ * 기본급 + 성과급 평균 추정치입니다.
  </p>
  </section>
 
@@ -185,7 +194,7 @@ export default function CompanyDetailClient({ company, summary }: {
  </h2>
  <div className="relative z-10">
  <p className="mb-6 text-base leading-7 text-muted-foreground">
- DB의 신입 영끌 연봉으로 계산한 월 실수령 추정액의 50%를 저축한다면,<br />
+ 신입 영끌 연봉으로 계산한 월 실수령 추정액의 50%를 저축한다면,<br />
  <span className="font-semibold text-foreground">목표 6,000만원</span>까지 얼마나 걸릴까요?
  </p>
  <div className="flex items-baseline gap-2">
@@ -225,11 +234,11 @@ export default function CompanyDetailClient({ company, summary }: {
  <div>
  <p className="text-sm text-muted-foreground mb-1">근무 형태</p>
  <div className="flex items-center gap-2">
- <span className={`px-2 py-1 rounded text-xs font-bold ${company.workLife.remoteWork.policy === 'remote' ? 'bg-primary/5 text-primary' :
+ <span className={`shrink-0 whitespace-nowrap px-2 py-1 rounded text-xs font-bold ${company.workLife.remoteWork.policy === 'remote' ? 'bg-primary/5 text-primary' :
  company.workLife.remoteWork.policy === 'hybrid' ? 'bg-canvas-dark text-electric' :
  'bg-canvas-dark text-muted-blue'
  }`}>
- {company.workLife.remoteWork.policy.toUpperCase()}
+ {REMOTE_LABEL_KO[company.workLife.remoteWork.policy]}
  </span>
  <span className="text-sm">{company.workLife.remoteWork.description}</span>
  </div>
@@ -269,7 +278,7 @@ export default function CompanyDetailClient({ company, summary }: {
  <section className="bg-card border border-border rounded-2xl p-6 shadow-lg">
  <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
  <Briefcase className="w-5 h-5 text-primary" />
- 주요 복지 (Benefits)
+ 주요 복지
  </h2>
  <div className="space-y-3">
  {company.benefits.map((benefit, idx) => (

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Divide, ArrowRightLeft, Percent } from "lucide-react";
 import { UnitConverter } from "@/components/calculators/life/LifeCalculators";
 import NumberInput from "@/components/NumberInput";
@@ -18,6 +17,8 @@ export default function MathCalculators() {
  <div className="flex justify-center mb-8">
  <div className="bg-white p-1 rounded-xl border border-canvas flex gap-1">
  <button
+ type="button"
+ aria-pressed={activeTab === "percent"}
  onClick={() => setActiveTab("percent")}
  className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === "percent"
  ? "bg-primary text-white shadow-lg"
@@ -27,6 +28,8 @@ export default function MathCalculators() {
  퍼센트 계산기
  </button>
  <button
+ type="button"
+ aria-pressed={activeTab === "unit"}
  onClick={() => setActiveTab("unit")}
  className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === "unit"
  ? "bg-primary text-white shadow-lg"
@@ -38,14 +41,10 @@ export default function MathCalculators() {
  </div>
  </div>
 
- <motion.div
- key={activeTab}
- initial={{ opacity: 0, y: 10 }}
- animate={{ opacity: 1, y: 0 }}
- transition={{ duration: 0.3 }}
- >
+ {/* 떠오르는 효과는 CSS 로만 준다. 종전 framer-motion 은 첫 화면 HTML 을 투명하게 내보내 스크립트가 돌 때까지 카드가 안 보였다. */}
+ <div key={activeTab} className="animate-fade-in-up">
  {activeTab === "percent" ? <PercentCalculator /> : <UnitConverter />}
- </motion.div>
+ </div>
  </div>
  );
 }
@@ -96,7 +95,7 @@ function PercentCalculator() {
  />
  <span className="text-muted-blue">% 는?</span>
  </div>
- <div className="mt-4 p-3 bg-primary/10 border border-electric/30 rounded-xl text-center">
+ <div role="status" className="mt-4 p-3 bg-primary/10 border border-electric/30 rounded-xl text-center">
  <span className="text-2xl font-black text-link">{res1.toLocaleString('ko-KR')}</span>
  </div>
  </div>
@@ -130,7 +129,7 @@ function PercentCalculator() {
  />
  <span className="text-muted-blue">의 몇 %?</span>
  </div>
- <div className="mt-4 p-3 bg-primary/10 border border-electric/30 rounded-xl text-center">
+ <div role="status" className="mt-4 p-3 bg-primary/10 border border-electric/30 rounded-xl text-center">
  <span className="text-2xl font-black text-link">{res2.toFixed(2)}%</span>
  </div>
  </div>
@@ -139,14 +138,14 @@ function PercentCalculator() {
  {/* Case 3 */}
  <div className="bg-white border border-canvas p-6 rounded-2xl">
  <h3 className="text-lg font-bold text-navy mb-4 flex items-center gap-2">
- <ArrowRightLeft className="w-4 h-4 text-indigo-400" /> 증감율 계산
+ <ArrowRightLeft className="w-4 h-4 text-indigo-400" /> 증감률 계산
  </h3>
  <div className="space-y-3">
  <div className="flex items-center gap-2">
  <NumberInput
  type="number"
  placeholder="기존값"
- aria-label="증감율 계산 기존값"
+ aria-label="증감률 계산 기존값"
  className="w-full bg-canvas border border-canvas rounded-lg px-3 py-2 text-navy"
  value={changeFrom}
  onChange={(e) => setChangeFrom(toNum(e.target.value))}
@@ -157,14 +156,14 @@ function PercentCalculator() {
  <NumberInput
  type="number"
  placeholder="변경값"
- aria-label="증감율 계산 변경값"
+ aria-label="증감률 계산 변경값"
  className="w-full bg-canvas border border-canvas rounded-lg px-3 py-2 text-navy"
  value={changeTo}
  onChange={(e) => setChangeTo(toNum(e.target.value))}
  />
  <span className="text-muted-blue">으로 변하면?</span>
  </div>
- <div className="mt-4 p-3 bg-primary/10 border border-electric/30 rounded-xl text-center">
+ <div role="status" className="mt-4 p-3 bg-primary/10 border border-electric/30 rounded-xl text-center">
  <span className={`text-2xl font-black ${changeColorClass(res3)}`}>
  {res3 > 0 ? "+" : ""}{res3.toFixed(2)}%
  </span>

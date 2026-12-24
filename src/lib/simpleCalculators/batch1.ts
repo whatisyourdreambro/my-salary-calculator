@@ -148,8 +148,8 @@ const TAX: CalculatorDef[] = [
  else tax = base * 0.027 - 101800000;
  return {
  primary: { label: "종부세 (연)", value: Math.round(tax), suffix: "원" },
- secondary: [{ label: "공정시장가액", value: Math.round(base), suffix: "원" }],
- note: "1주택자 12억 비과세 한도. 다주택자는 공제 적고 세율 높음.",
+ secondary: [{ label: "과세표준", value: Math.round(base), suffix: "원" }],
+ note: "2026년 1주택자 12억 공제 기준. 2주택 이상은 공제 9억.",
  };
  },
  },
@@ -251,7 +251,7 @@ const TAX: CalculatorDef[] = [
  {
  slug: "real-estate-capital-gains-quick",
  title: "부동산 양도세 간편 계산",
- description: "1세대 1주택 비과세 vs 일반 양도 비교",
+ description: "매수·매도가와 보유기간 → 양도세",
  category: "tax",
  categoryLabel: "세금",
  keywords: ["양도소득세", "부동산 양도세"],
@@ -309,7 +309,7 @@ const TAX: CalculatorDef[] = [
  {
  slug: "dividend-tax-quick",
  title: "배당소득세 계산",
- description: "배당금 → 15.4% 분리과세 또는 종합과세 비교",
+ description: "배당금 → 15.4% 원천징수 세금·실수령액",
  category: "tax",
  categoryLabel: "세금",
  keywords: ["배당소득세", "배당금 세금"],
@@ -348,7 +348,7 @@ const TAX: CalculatorDef[] = [
  {
  slug: "vat-quick",
  title: "부가가치세(VAT) 계산",
- description: "공급가액 → VAT 10% / VAT 포함가 → 공급가 역산",
+ description: "공급가액 → VAT 10%·총 청구액",
  category: "tax",
  categoryLabel: "세금",
  keywords: ["부가세", "VAT"],
@@ -488,7 +488,7 @@ const SALARY: CalculatorDef[] = [
  {
  slug: "daily-pay",
  title: "일급 계산",
- description: "월급/연봉 → 일급 환산",
+ description: "연봉 → 일급 환산",
  category: "salary",
  categoryLabel: "연봉",
  keywords: ["일급 계산", "하루 임금"],
@@ -600,7 +600,7 @@ const SALARY: CalculatorDef[] = [
  { name: "days", label: "남은 연차일수", defaultValue: 5, suffix: "일" },
  ],
  compute: ({ monthly, days }) => {
- const daily = monthly / 209 * 8;
+ const daily = monthly / MONTHLY_HOURS * 8;
  const total = daily * days;
  return {
  primary: { label: "연차수당", value: Math.round(total), suffix: "원" },
@@ -844,7 +844,7 @@ const LOAN: CalculatorDef[] = [
  return {
  primary: { label: "총 이자 절감", value: Math.round(saving), suffix: "원" },
  secondary: [{ label: "월 절감", value: Math.round(saving / (years * 12)), suffix: "원" }],
- note: "중도상환 수수료 차감 후 순절감액으로 판단. 0.5%p+ 차이일 때 갈아타기 유리.",
+ note: "중도상환 수수료·대환 비용을 뺀 순절감액으로 판단하세요.",
  };
  },
  },
@@ -992,7 +992,7 @@ const INVESTMENT: CalculatorDef[] = [
  compute: ({ goal, monthly, rate }) => {
  const months = monthsToGoal(goal, monthly, monthlyRate(rate));
  return {
- primary: { label: "연속 기간 추정", value: months / 12, suffix: "년" },
+ primary: { label: "예상 달성 기간", value: months / 12, suffix: "년" },
  secondary: [{ label: "달성 납입 개월수 (올림)", value: Math.ceil(months), suffix: "개월" }],
  };
  },
@@ -1106,7 +1106,7 @@ const INVESTMENT: CalculatorDef[] = [
  suffix: "원",
  },
  secondary: [{ label: "구매력 감소", value: ((value - future) / value) * 100, suffix: "%" }],
- note: "예금만 가지고 있으면 인플레이션에 자산 가치 잠식. ETF 등 운용 필수.",
+ note: "이자·수익 없이 그대로 둔 돈의 구매력만 계산합니다.",
  };
  },
  },
@@ -1158,7 +1158,7 @@ const INVESTMENT: CalculatorDef[] = [
  { label: "저수수료 자산", value: Math.round(high), suffix: "원" },
  { label: "고수수료 자산", value: Math.round(low), suffix: "원" },
  ],
- note: "수수료 1.2%p 차이가 30년 누적 시 매우 큰 자산 차이. ETF가 펀드보다 유리.",
+ note: "입력한 수수료 차이만 반영. 기간이 길수록 차이가 커집니다.",
  };
  },
  },

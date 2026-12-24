@@ -27,7 +27,7 @@ describe("samsung-sdi-bonus/data 동결값", () => {
   it("기본값·TAI 상수", () => {
     expect(DEFAULT_SALARY_MANWON).toBe(8000);
     expect(BASIC_RATIO).toBe(20);
-    // 2026-11-18 N2-calc-23(운영자 승인 2026-11-17): 상반기 75%(보도) + 하반기 100%(12월 발표 전 가정)
+    // 2026-11-18 N2-calc-23(운영자 승인 2026-11-17): 상반기 75% + 하반기 100%(소형전지만 75%, 딜사이트경제TV 2026-12-22 보도)
     expect(TAI_H1).toBe(0.75);
     expect(TAI_H2).toBe(1.0);
   });

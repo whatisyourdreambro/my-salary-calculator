@@ -1,6 +1,7 @@
 // YMYL 사실 정정 회귀 가드 (2026-09-27 B2 facts)
 //
-// 1) /savings-interest-2026 기준금리: 한국은행 경제통계시스템 ECOS 722Y001(한국은행 기준금리) 일별 값으로 확인 —
+// 1) (2026-12-25: 11/26 인상으로 3.25% 문구로 교체 — 아래 폭 맞춤 기록은 9월 문구의 것이다)
+//    /savings-interest-2026 기준금리: 한국은행 경제통계시스템 ECOS 722Y001(한국은행 기준금리) 일별 값으로 확인 —
 //    2026-07-15 2.50 → 07-16 2.75, 2026-08-26 2.75 → 08-27 3.00, 이후 9월 말까지 3.00.
 //    광고(HomeTopAd) 위 안내 박스라 줄 수 불변이 조건이다.
 //    - 제목: 옛 제목(259.44px, 14px 900)과 같은 1px 구간의 폭(259.67px) — 한 줄/두 줄 전환 폭이 같다.
@@ -29,26 +30,21 @@ const savingsSrc = flat(readSrc("src/app/savings-interest-2026/page.tsx"));
 /** 한글 음절 수 목록(띄어쓰기 단위) — 단어별 폭 고정 확인용 */
 const syllables = (s: string) => s.split(" ").map((w) => [...w].length);
 
-describe("/savings-interest-2026 기준금리 3.00%(2026-08-27)", () => {
-  it("광고 위 박스 제목·본문이 3.00% 반영 문구이고 옛 2.75% 제목이 없다", () => {
-    expect(savingsSrc).toContain("8월 기준금리 3%로 재인상, 예·적금 금리 상승기");
+describe("/savings-interest-2026 기준금리 3.25%(2026-11-26)", () => {
+  it("광고 위 박스 제목·본문이 3.25% 반영 문구이고 옛 3%·2.75% 제목이 없다", () => {
+    expect(savingsSrc).toContain("11월 기준금리 3.25%, 예·적금 금리 상승기");
+    expect(savingsSrc).not.toContain("8월 기준금리 3%로 재인상");
     expect(savingsSrc).not.toContain("기준금리 2.75% 인상 — 예·적금 금리 상승 국면");
     expect(savingsSrc).toContain(
-      "한국은행이 2026년 7월 16일 기준금리를 연 2.50%에서 2.75%로 0.25%p 인상했습니다. 2023년 1월 이후 3년 6개월 만의 인상에 이어 한은은 바로 다음 금통위에서 올렸고, 기준금리 인상이 시차를 두고 시중은행",
+      "한국은행이 2026년 11월 26일 기준금리를 연 3.00%에서 3.25%로 0.25%p 인상했습니다. 7월과 8월에 이은 세 번째 인상이고, 기준금리 인상이 시차를 두고 시중은행",
     );
     expect(savingsSrc).not.toContain("가능성까지 시사해");
   });
 
-  it("본문 교체 구간은 옛 문구와 단어별 음절 수가 같다(띄어쓰기 위치 고정)", () => {
-    expect(syllables("인상에 이어 한은은 바로 다음 금통위에서 올렸고,")).toEqual(
-      syllables("인상인 데다 한은이 추가 인상 가능성까지 시사해,"),
-    );
-  });
-
-  it("접힌 FAQ 에 날짜·수치 원문(7/16 2.75%, 8/27 3.00%)이 있고 메타 키워드도 3.00%", () => {
-    expect(savingsSrc).toContain("2026년 7월 16일(2.50%→2.75%)과 8월 27일(2.75%→3.00%) 두 차례 연속 인상돼 현재 연 3.00%");
-    expect(savingsSrc).toContain('"기준금리 3.00%"');
-    expect(savingsSrc).not.toContain('"기준금리 2.75%"');
+  it("접힌 FAQ 에 날짜·수치 원문(7/16·8/27·11/26)이 있고 메타 키워드도 3.25%", () => {
+    expect(savingsSrc).toContain("2026년 7월 16일(2.50%→2.75%), 8월 27일(2.75%→3.00%), 11월 26일(3.00%→3.25%) 세 차례 인상됐습니다");
+    expect(savingsSrc).toContain('"기준금리 3.25%"');
+    expect(savingsSrc).not.toContain('"기준금리 3.00%"');
   });
 
   // 3) 같은 페이지 접힌 FAQ(InArticleAd 아래 닫힌 details — 높이 0, FAQPage JSON-LD 로도 나간다) 2026-09-27 정정:

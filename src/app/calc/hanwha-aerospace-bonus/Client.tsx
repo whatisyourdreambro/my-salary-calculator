@@ -81,9 +81,9 @@ export default function HanwhaAerospaceBonusClient() {
 
   const effectivePercent = customMode
     ? bonusPctOverride
-    : scenarioId === "fy2025"
+    : scenario.id === "fy2025"
       ? division.percent
-      : 710;
+      : scenario.percent;
   const effectiveFixed = customMode ? fixedOverride : scenario.fixedAmount;
 
   const calc = useMemo(() => {
@@ -133,6 +133,7 @@ export default function HanwhaAerospaceBonusClient() {
             <button
               key={s.id}
               type="button"
+              aria-pressed={scenarioId === s.id && !customMode}
               onClick={() => {
                 setScenarioId(s.id);
                 setCustomMode(false);
@@ -150,6 +151,7 @@ export default function HanwhaAerospaceBonusClient() {
         </div>
         <button
           type="button"
+          aria-pressed={customMode}
           onClick={() => setCustomMode(!customMode)}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode
@@ -163,6 +165,8 @@ export default function HanwhaAerospaceBonusClient() {
           <div className="mt-3 space-y-3 p-4 rounded-xl bg-canvas/30">
             <Row label="성과급 % (월 기본급 대비)">
               <NumberInput
+                allowNegative={false}
+                aria-label="성과급 % (월 기본급 대비)"
                 type="number"
                 value={bonusPctOverride}
                 onChange={(e) => setBonusPctOverride(Number(e.target.value) || 0)}
@@ -173,6 +177,8 @@ export default function HanwhaAerospaceBonusClient() {
             </Row>
             <Row label="정액 인센티브 (원)">
               <NumberInput
+                allowNegative={false}
+                aria-label="정액 인센티브 (원)"
                 type="number"
                 value={fixedOverride}
                 onChange={(e) => setFixedOverride(Number(e.target.value) || 0)}
@@ -196,6 +202,7 @@ export default function HanwhaAerospaceBonusClient() {
               <button
                 key={d.id}
                 type="button"
+                aria-pressed={divisionId === d.id}
                 onClick={() => setDivisionId(d.id)}
                 className={`p-4 rounded-xl border-2 text-left transition ${
                   divisionId === d.id
@@ -223,6 +230,7 @@ export default function HanwhaAerospaceBonusClient() {
         <label className="block">
           <span className="text-sm font-bold">월 기본급 (만원)</span>
           <NumberInput
+            allowNegative={false}
             type="number"
             value={monthlyBasicManwon}
             onChange={(e) => setMonthlyBasicManwon(Number(e.target.value) || 0)}
@@ -257,6 +265,7 @@ export default function HanwhaAerospaceBonusClient() {
         <label className="block">
           <span className="text-sm font-bold">연봉 (만원)</span>
           <NumberInput
+            allowNegative={false}
             type="number"
             value={annualSalaryManwon}
             onChange={(e) => setAnnualSalaryManwon(Number(e.target.value) || 0)}
@@ -280,7 +289,7 @@ export default function HanwhaAerospaceBonusClient() {
           ))}
         </div>
         <p className="mt-2 text-xs text-faint">
-          누진세율 계산 기준. 디폴트 1억 2,400만원은 FY2025 사업보고서(DART) 평균연봉
+          누진세율 계산 기준. 기본값 1억 2,400만원은 FY2025 사업보고서(DART) 평균연봉
           공시값입니다.
         </p>
       </section>
@@ -289,6 +298,7 @@ export default function HanwhaAerospaceBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -297,10 +307,11 @@ export default function HanwhaAerospaceBonusClient() {
         {showAdvanced && (
           <div {...measurement.inputProps} className="mt-4 space-y-4">
             <div>
-              <label className="block text-sm font-bold mb-2">
+              <label htmlFor="ms-hanwha-aerospace-bonus-credit" className="block text-sm font-bold mb-2">
                 추가 세액공제: <span className="text-primary">{creditRate}%</span>
               </label>
               <input
+                id="ms-hanwha-aerospace-bonus-credit"
                 type="range"
                 min={0}
                 max={50}
@@ -366,7 +377,7 @@ export default function HanwhaAerospaceBonusClient() {
           </p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
 

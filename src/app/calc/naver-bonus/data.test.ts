@@ -6,23 +6,25 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_NAVER_STOCK,
+  DEFAULT_PI_PERCENT,
   DEFAULT_RSU_SHARES,
   DEFAULT_SALARY_MANWON,
   PI_SCENARIOS,
 } from "./data";
 
 describe("naver-bonus/data 동결값", () => {
-  it("PI_SCENARIOS — 2026-09-05 Client.tsx 인라인 리터럴과 동일", () => {
+  it("PI_SCENARIOS — 2025년분 보도 등급(뉴스1 2026-03-10)을 정수로 반올림한 값", () => {
     expect(PI_SCENARIOS).toEqual([
-      { value: 10, label: "10% (낮은 평가)" },
-      { value: 20, label: "20% (보통)" },
-      { value: 30, label: "30% (높음)" },
-      { value: 40, label: "40% (최상위)" },
+      { value: 10, label: "10% (B)" },
+      { value: 16, label: "16% (A)" },
+      { value: 26, label: "26% (Ss)" },
+      { value: 40, label: "40% (Sss)" },
     ]);
+    expect(PI_SCENARIOS.map((s) => s.value)).toContain(DEFAULT_PI_PERCENT);
   });
   it("기본값", () => {
     expect(DEFAULT_SALARY_MANWON).toBe(8000);
-    expect(DEFAULT_NAVER_STOCK).toBe(230_000);
+    expect(DEFAULT_NAVER_STOCK).toBe(160_000);
     expect(DEFAULT_RSU_SHARES).toBe(50);
   });
 });

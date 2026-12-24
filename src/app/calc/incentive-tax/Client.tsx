@@ -130,7 +130,7 @@ export default function IncentiveClient() {
             {fmt(result.combinedNet)}원
           </p>
           <p className="text-xs text-rose-500 mb-4 font-bold">
-            세금 -{fmt(result.combinedTotal)}원 ({result.combinedRate.toFixed(1)}%)
+            공제 -{fmt(result.combinedTotal)}원 ({result.combinedRate.toFixed(1)}%)
           </p>
           <ul className="space-y-1 text-xs text-muted-blue dark:text-canvas-400">
             <li>• 누진세율 6~45% 적용</li>
@@ -152,7 +152,7 @@ export default function IncentiveClient() {
           </p>
           <p className="text-3xl font-black mb-2">{fmt(result.separateNet)}원</p>
           <p className="text-xs mb-4 font-bold" style={{ color: "rgba(255,255,255,0.85)" }}>
-            세금 -{fmt(result.separateTotal)}원 ({result.separateRate.toFixed(1)}%)
+            공제 -{fmt(result.separateTotal)}원 ({result.separateRate.toFixed(1)}%)
           </p>
           <ul className="space-y-1 text-xs" style={{ color: "rgba(255,255,255,0.85)" }}>
             <li>• 연 2억원 비과세 (누적 5억원 한도)</li>

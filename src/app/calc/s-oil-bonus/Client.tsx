@@ -23,7 +23,8 @@ const SCENARIOS = [
     id: "2022-perf",
     label: "2022년 실적분 · 1,500% (2023년 초 지급)",
     bonusPercent: 1500,
-    desc: "파이낸셜뉴스 2024-02-05 기사 내 인용. 시사오늘은 1,470%로 보도 — 매체 간 수치 차이 존재.",
+    // 시사오늘의 1,470% 는 2021년 실적분(2022-03-02 보도)이다 — 같은 해의 매체 간 차이가 아니다(2026-12-25 정정)
+    desc: "파이낸셜뉴스 2024-02-05 기사 내 인용.",
   },
 ] as const;
 
@@ -90,6 +91,7 @@ export default function SOilBonusClient() {
                 setScenarioId(s.id);
                 setCustomMode(false);
               }}
+              aria-pressed={scenarioId === s.id && !customMode}
               className={`p-4 rounded-xl border-2 text-left transition ${
                 scenarioId === s.id && !customMode
                   ? "border-primary bg-primary/10"
@@ -106,6 +108,7 @@ export default function SOilBonusClient() {
         <button
           type="button"
           onClick={() => setCustomMode(!customMode)}
+          aria-pressed={customMode}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode
               ? "border-primary bg-primary/10"
@@ -122,6 +125,8 @@ export default function SOilBonusClient() {
               </span>
               <NumberInput
                 type="number"
+                aria-label="성과급 지급률 (월 기본급 대비 %)"
+                allowNegative={false}
                 value={bonusPctOverride}
                 onChange={(e) =>
                   setBonusPctOverride(Number(e.target.value) || 0)
@@ -133,9 +138,9 @@ export default function SOilBonusClient() {
               <span className="text-sm">%</span>
             </div>
             <p className="mt-2 text-xs text-faint">
-              예: 2022년 실적분을 시사오늘 보도값(1,470%)으로 계산하려면 1470
-              입력. 2025년 실적분(2026년 지급)은 미확정이라 기본 시나리오에
-              없습니다.
+              예: 2021년 실적분 1,470%(시사오늘 2022-03-02)는 1470 입력.
+              2025년 실적분(2026년 지급)은 지급률 보도가 없어 기본
+              시나리오에 없습니다.
             </p>
           </div>
         )}
@@ -147,6 +152,7 @@ export default function SOilBonusClient() {
           <span className="text-sm font-bold">월 기본급 (만원)</span>
           <NumberInput
             type="number"
+            allowNegative={false}
             value={monthlyBasicManwon}
             onChange={(e) =>
               setMonthlyBasicManwon(Number(e.target.value) || 0)
@@ -179,6 +185,7 @@ export default function SOilBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -192,6 +199,7 @@ export default function SOilBonusClient() {
               </label>
               <input
                 type="range"
+                aria-label="추가 세액공제 가정 (%)"
                 min={0}
                 max={50}
                 step={5}
@@ -255,7 +263,7 @@ export default function SOilBonusClient() {
           </p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.totalGross)} − 공제{" "}
-            {fmtEok(calc.tax.totalDeductions)} (실효세율{" "}
+            {fmtEok(calc.tax.totalDeductions)} (공제율{" "}
             <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>

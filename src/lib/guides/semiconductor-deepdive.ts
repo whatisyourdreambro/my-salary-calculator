@@ -1,6 +1,6 @@
 // src/lib/guides/semiconductor-deepdive.ts
 //
-// 반도체 산업 시즌 가이드 (2026년 5월 12일 삼성전자 임금협상 본격 시작 기준).
+// 반도체 산업 시즌 가이드 (2026년 5월 작성, 2026-12-25 에 임금협상 타결·지급률·출하 사실을 확정 내용으로 고침).
 // 삼성전자/SK하이닉스/반도체 직장인 키워드를 광범위하게 흡수하는 7개 가이드.
 // 면책: 모든 수치는 공개된 보도·전자공시(DART) 기반 추정치이며 회사 공식 입장이 아님.
 // (2026-10-08 공개 출처 점검: 커뮤니티 게시판은 출처로 쓰지 않는다 — 면책문 목록에서 블라인드 후기를 뺐다.
@@ -22,20 +22,20 @@ const DISCLAIMER_HTML = `
 
 const samsungWageNegotiation2026 = `
 <p class="lead">
- <time datetime="2026-05-12">2026년 5월 12일</time>, 삼성전자 노사가 2026년도 임금·복지 협상의 본격 교섭에 돌입했습니다.
- 매출 300조원·영업이익 50조원대 회복이 가시화된 상황에서 이번 협상의 인상률과 성과급 체계 개편은 반도체 업계 전반에 파급될 핵심 이슈입니다.
- 본 가이드는 협상 핵심 쟁점 5가지, 직급별 예상 인상폭, 그리고 직원이 미리 준비할 가계 시나리오까지 정리합니다.
+ <time datetime="2026-05-27">2026년 5월 27일</time>, 삼성전자 2026년 임금협약이 조합원 투표 가결로 타결됐습니다.
+ 인상률은 평균 6.2%(기본 4.1%+성과 평균 2.1%)입니다.
+ 본 가이드는 교섭 당시의 핵심 쟁점 5가지, 직급별 인상폭 계산표, 그리고 인상분을 받을 때 챙길 점을 정리합니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📅 협상 일정과 핵심 쟁점</h2>
 
 <div class="bg-card p-6 rounded-xl border border-border my-6">
- <p class="font-bold mb-3">📍 2026년 5월 12일 본격 교섭 시작</p>
+ <p class="font-bold mb-3">📍 2026년 5월 27일 타결</p>
  <ul class="space-y-2 text-sm">
-  <li>· 노조 측 요구안 제시 → 사측 제시안 교환</li>
-  <li>· 일반적으로 6~8주에 걸쳐 5~10차 본교섭 진행</li>
-  <li>· 잠정 합의 → 조합원 찬반투표 → 최종 타결의 단계</li>
-  <li>· 과거 패턴: 합의 시점은 6~8월, 소급 적용은 1월 1일자</li>
+  <li>· 2025년 12월 11일 상견례</li>
+  <li>· 2026년 2월 교섭 결렬, 3월 조정 중지</li>
+  <li>· 5월 20일 잠정합의 → 27일 투표 가결</li>
+  <li>· 인상분은 2026년 3월 급여부터 소급 적용</li>
  </ul>
 </div>
 
@@ -44,14 +44,14 @@ const samsungWageNegotiation2026 = `
 <h3 class="text-xl font-bold mt-8 mb-3">쟁점 1. 기본급 인상률</h3>
 <p>
  노조 측은 통상 7~9%대를 요구하고 사측은 3~5%대를 제시하는 흐름이 일반적입니다.
- 2025년 협상에서는 결과적으로 5%대에서 타결됐는데, 2026년은 메모리 호황 지속과 HBM3E 매출 본격 반영으로 노조 요구안이 상향될 가능성이 큽니다.
+ 2025년 협상에서는 결과적으로 5%대에서 타결됐는데, 2026년은 메모리 호황으로 노조 요구안이 상향될 수 있다고 봤습니다.
  <strong>당시의 추정: 5.0~6.5%</strong>
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">쟁점 2. OPI(초과이익성과급) 산정 방식</h3>
 <p>
- OPI는 사업부 영업이익의 일정 비율을 기본급 대비 배수로 환산해 지급하는 삼성전자 고유 제도입니다.
- DS(반도체) 부문은 메모리 흑자 폭에 따라 OPI 한도가 결정되며, 2025년 기준 일부 사업부는 연봉의 50%(기본급 기준 1000%)에 근접했습니다.
+ OPI는 사업부 초과이익의 20% 안에서 연봉의 최대 50%까지 지급하는 삼성전자 고유 제도입니다.
+ 2025년 실적분은 DS(반도체) 부문이 연봉의 47%, MX사업부가 50%를 받았습니다.
  2026년 쟁점은 산정 베이스를 '기본급' 기준에서 '통상임금' 기준으로 확대 적용할지 여부입니다.
 </p>
 
@@ -70,7 +70,6 @@ const samsungWageNegotiation2026 = `
 
 <h3 class="text-xl font-bold mt-8 mb-3">쟁점 5. 노조 가입률과 단체협약 적용 범위</h3>
 <p>
- 삼성전자 노조 가입률은 2025년 말 기준 약 25%로 추정됩니다.
  단체협약 조항이 비조합원에게 어디까지 자동 적용되는지가 인사팀과 노조의 신경전 영역입니다.
 </p>
 
@@ -116,14 +115,14 @@ const samsungWageNegotiation2026 = `
 </div>
 
 <p class="text-xs text-muted-foreground mt-2">
- ※ 위 표는 기본 연봉만 반영. OPI/TAI 성과급은 별도. 1월 1일자 소급 적용 시 7월 급여에 5~7개월치 차액이 일시 지급되는 패턴.
+ ※ 위 표는 기본 연봉만 반영. OPI/TAI 성과급은 별도. 실제 타결 인상률은 평균 6.2%입니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">💡 협상 결과를 기다리는 동안 챙길 4가지</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">💡 인상분을 받을 때 챙길 4가지</h2>
 
 <ul class="space-y-3 mt-4">
- <li><strong>① 소급분 일시 입금 대비:</strong> 잠정합의가 6~8월에 이뤄지면 1~합의시점까지 5~8개월치가 한 번에 입금됩니다. 비상금 통장 대신 단기 적금이나 CMA로 분산하면 이자 손실을 줄일 수 있습니다.</li>
- <li><strong>② 종합소득세 신고분 변동 가능:</strong> 인상분이 연소득 1.5억·3억·5억 구간을 넘기는 직원은 누진세율 구간 변동을 사전에 시뮬레이션해야 합니다.</li>
+ <li><strong>① 소급분 일시 입금:</strong> 인상분은 2026년 3월 급여부터 소급됩니다. 한 번에 들어온 소급분은 단기 적금이나 CMA로 분산하면 이자 손실을 줄일 수 있습니다.</li>
+ <li><strong>② 세율 구간 변동 가능:</strong> 인상분이 과세표준 1.5억·3억·5억 구간을 넘기는 직원은 구간 변동을 미리 계산해야 합니다.</li>
  <li><strong>③ 우리사주 청약 한도 재계산:</strong> 연봉의 일정 비율로 한도가 설정되는 경우, 인상분만큼 청약 가능액이 늘어납니다.</li>
  <li><strong>④ 주택대출 한도 재산정 가능:</strong> 연봉 증가는 DSR·DTI 한도 확대로 이어집니다. 대출 갈아타기·증액 계획이 있다면 협상 타결 직후가 적기.</li>
 </ul>
@@ -167,7 +166,7 @@ const PS_ROW_2025 = psGuideRow(2025);
 const skHynixWage2026 = `
 <p class="lead">
  SK하이닉스는 2024~2025년 HBM3E 슈퍼사이클로 분기 영업이익 7조원대를 기록하며 사상 최대 PS(이익분배금)를 직원에게 지급했습니다.
- 2026년 임금협상의 핵심 질문은 명확합니다: <strong>이 PS 수준을 2026년에도 유지할 수 있는가, 그리고 기본급 인상은 어떻게 될 것인가?</strong>
+ 2026년 임금협상은 9월에 타결됐습니다: <strong>기본급 6.3% 인상, 새 PS는 현금 50%, 자사주 30%, 이연 20%</strong>
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 SK하이닉스 보상 구조 한눈에</h2>
@@ -244,8 +243,8 @@ const skHynixWage2026 = `
 
 <h3 class="text-xl font-bold mt-8 mb-3">변수 1. 기본급 인상률</h3>
 <p>
- 2025년 임단협에서는 약 5.5% 수준에서 타결됐습니다.
- 2026년은 사상 최대 이익 행진 중인 만큼 노조 요구안이 7~9%대로 상향될 가능성이 큽니다.
+ 2025년 임단협에서는 6.0% 인상됐습니다.
+ 2026년은 사상 최대 이익으로 노조 요구안이 7~9%대로 상향될 수 있다고 봤습니다.
  <strong>당시의 추정: 5.5~7.0%</strong>
 </p>
 
@@ -286,7 +285,7 @@ ${DISCLAIMER_HTML}
 
 const samsungHynix2026Deepdive = `
 <p class="lead">
- 2026년 5월, 삼성전자 임금협상 본격 개시를 기점으로 반도체 양대 기업의 보상 격차가 다시 주목받고 있습니다.
+ 반도체 양대 기업의 보상 격차가 주목받고 있습니다.
  단순 연봉 비교를 넘어 OPI vs PS, TAI vs PI, 자사주 제도, 사이클 노출도, 그리고 직원이 실제 느끼는 '체감 보상'까지 종합 비교합니다.
 </p>
 
@@ -319,12 +318,12 @@ const samsungHynix2026Deepdive = `
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">2024 호황기 성과급</td>
-    <td class="p-3">연봉의 30~45%</td>
-    <td class="p-3 font-bold">연봉의 50~65%</td>
+    <td class="p-3">연봉의 14%</td>
+    <td class="p-3 font-bold">연봉의 75%</td>
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">2023 다운사이클 성과급</td>
-    <td class="p-3 font-bold text-amber-600">연봉의 5~15%</td>
+    <td class="p-3 font-bold text-amber-600">OPI 0%</td>
     <td class="p-3 text-red-600">PS 0%</td>
    </tr>
    <tr class="border-t border-border">
@@ -361,7 +360,7 @@ const samsungHynix2026Deepdive = `
 <h3 class="text-xl font-bold mt-8 mb-3">1. 보상 변동성 선호</h3>
 <p>
  SK하이닉스는 호황기에 압도적이지만 2023년처럼 PS 0% 사례도 있습니다.
- 삼성은 비메모리(파운드리·MX) 비중이 커서 사이클 충격이 분산되어 다운사이클에도 OPI가 일정 수준 유지되는 패턴.
+ 삼성 DS도 2023년 실적분 OPI는 0%였습니다. 다만 MX 등 다른 사업부는 OPI를 받았습니다.
  <strong>변동성 선호: SK하이닉스 / 안정 선호: 삼성전자</strong>
 </p>
 
@@ -549,7 +548,7 @@ const semiconductorPerformanceBonusTax = `
 <h3 class="text-xl font-bold mt-8 mb-3">전략 1. 연금저축펀드·IRP 한도 최대 활용</h3>
 <p>
  연금저축 연 600만원 + IRP 추가 300만원 = <strong>총 900만원까지 세액공제</strong> 가능.
- 연소득 5,500만원 초과 시 13.2% 공제율 적용 → 연간 약 119만원 환급.
+ 총급여 5,500만원 초과 시 13.2% 공제율 적용 → 연간 약 119만원 환급.
  IRP 납입액의 공제 가능 한도와 생활자금 여력을 먼저 확인하세요. 세액공제는 연말정산 등에서 반영되며, 납입액 전체가 즉시 환급되는 것은 아닙니다.
 </p>
 
@@ -561,14 +560,14 @@ const semiconductorPerformanceBonusTax = `
 
 <h3 class="text-xl font-bold mt-8 mb-3">전략 3. 주택청약저축·청년형 우대상품</h3>
 <p>
- 주택청약저축 연 300만원까지 소득공제(40%, 2024년 귀속분부터 한도 상향).
+ 총급여 7,000만원 이하 무주택 세대주 등은 연 300만원까지 40% 공제.
  청년형 절세 상품(연 600만원 한도, 만기 시 비과세)도 30대 초반까지 가능.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">전략 4. 기부금·의료비·교육비 세액공제 누락 점검</h3>
 <p>
- PS 받은 해는 종합소득이 상위 구간으로 점프하기 쉬워 의료비·교육비 한도 활용도가 높아집니다.
- 1년 의료비 중 총급여의 3% 초과분, 자녀 교육비 1인당 300만원까지 공제 가능.
+ PS로 총급여가 늘면 의료비 공제 문턱(총급여의 3%)도 높아집니다.
+ 의료비는 3% 초과분, 초·중·고 자녀 교육비는 1인당 300만원까지 공제 가능.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🧮 IRP 공제와 ISA 투자소득 절세를 분리해 비교</h2>
@@ -622,7 +621,7 @@ const hbmSupercycleWorker2026 = `
   <p class="text-sm">12단 제품 엔비디아 퀄 통과. 점유율 재편 시작.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-primary">
-  <h4 class="font-bold mb-2">2026 — HBM4 양산 진입 (상반기 샘플, 하반기 양산)</h4>
+  <h4 class="font-bold mb-2">2026 — HBM4 양산 진입</h4>
   <p class="text-sm">베이스 다이를 로직 파운드리(TSMC·삼성 파운드리)에서 제작 → 새 공급망 등장.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-amber-500">
@@ -633,19 +632,19 @@ const hbmSupercycleWorker2026 = `
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 직장인을 위한 3가지 자산 시나리오</h2>
 
-<h3 class="text-xl font-bold mt-8 mb-3">시나리오 A. 강세 지속 (확률 40%)</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">시나리오 A. 강세 지속</h3>
 <p>
  AI 가속기 수요가 2027년까지 두 자릿수 성장 → HBM 점유율 격차 유지 → 메모리 영업이익률 30%+ 유지.
  직장인 대응: 자사주 보유분 그대로 유지, 적립식 매수 지속, ISA 한도 비과세 매매 확대.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">시나리오 B. 정점 후 완만한 조정 (확률 45%)</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">시나리오 B. 정점 후 완만한 조정</h3>
 <p>
  2026년 정점 → 2027년 캐파 증설 본격 반영 → 가격 10~20% 조정.
  직장인 대응: 자사주 비중을 금융자산의 25% 이하로 점진 조정, PS 받은 자금의 30% 채권형 ETF 분산.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">시나리오 C. 급격한 다운사이클 (확률 15%)</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">시나리오 C. 급격한 다운사이클</h3>
 <p>
  빅테크 AI 자본지출 둔화 + 캐파 과잉 → 2027~2028 메모리 가격 30~50% 조정.
  직장인 대응: 고정비를 기본급 100% 기준으로 재설계, 비상금 6개월치 확보, 단기 대출 우선 상환.
@@ -731,7 +730,7 @@ const semiconductorEntrySalary2026 = `
 <p class="lead">
  반도체 채용 시장에서 학사·석사·박사의 초봉 격차는 단순한 학력 차이가 아닙니다.
  직무 배치, 사이닝 보너스, 커리어 트랙, 그리고 5년 후 누적 보상까지 모두 다릅니다.
- 2026년 채용 기준 가장 최신 자료를 종합해 학력별·직무별 초봉 가이드를 정리합니다.
+ 2026년 채용 기준 학력별·직무별 초봉을 추정치로 정리합니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📊 학력별 신입 초봉 비교 (2026년 추정)</h2>
@@ -934,7 +933,7 @@ const chipRsuStockTax2026 = `
    <tr class="border-t border-border bg-amber-50 dark:bg-amber-950/20">
     <td class="p-3">대주주 요건 충족 시</td>
     <td class="p-3 text-amber-700">양도세 22% (지방세 포함)</td>
-    <td class="p-3 font-bold text-amber-700">6,560만원</td>
+    <td class="p-3 font-bold text-amber-700">6,615만원</td>
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">임원 RSU 매도</td>
@@ -992,15 +991,15 @@ const chipRsuStockTax2026 = `
   <tbody>
    <tr class="border-t border-border">
     <td class="p-3">절세 미적용 + 일반계좌 매도</td>
-    <td class="p-3">4,500만원</td>
+    <td class="p-3">3,520만원</td>
     <td class="p-3">2,000만원 (소액주주 비과세)</td>
-    <td class="p-3">6,500만원</td>
+    <td class="p-3">5,520만원</td>
    </tr>
    <tr class="border-t border-border bg-primary/5">
     <td class="p-3 font-bold">IRP 900만 + ISA 2,000만 분산 + 보호예수 해제 후 매도</td>
-    <td class="p-3 font-bold">4,700만원</td>
+    <td class="p-3 font-bold">3,640만원</td>
     <td class="p-3 font-bold">2,000만원</td>
-    <td class="p-3 font-bold text-primary">6,700만원</td>
+    <td class="p-3 font-bold text-primary">5,640만원</td>
    </tr>
   </tbody>
  </table>
@@ -1022,8 +1021,8 @@ ${DISCLAIMER_HTML}
 export const semiconductorDeepdiveGuides = [
  {
   slug: "samsung-wage-negotiation-2026",
-  title: "삼성전자 2026 임금협상 - 5월 12일 본격 시작, 인상률·OPI·복지 핵심 쟁점 📊",
-  description: "2026년 5월 12일 본격 교섭에 들어간 삼성전자 임금협상. 5가지 핵심 쟁점, 직급별 예상 인상폭, 소급분 가계 준비까지.",
+  title: "삼성전자 2026 임금협상 타결 — 평균 6.2% 인상, OPI·복지 핵심 쟁점",
+  description: "2026년 5월 27일 투표로 타결된 삼성전자 임금협상. 5가지 핵심 쟁점, 직급별 예상 인상폭, 소급분 가계 준비까지.",
   category: "주식",
   tags: ["삼성전자", "임금협상", "OPI", "TAI", "2026", "노사협상"],
   level: "중급" as const,

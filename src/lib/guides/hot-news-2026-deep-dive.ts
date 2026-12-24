@@ -13,37 +13,37 @@ import type { Guide } from "@/lib/guidesData";
 // ═══════════════════════════════════════════════════════════════
 
 const employeeStockOwnership = `
-<p class="lead">우리사주조합은 회사가 직원에게 자사주를 우대 가격에 부여하는 제도. 시가의 70% 가격으로 매수 + 1년 의무 보유 + 매도 시 일반 양도세 적용. 직원에게 큰 절세·자산 형성 기회.</p>
+<p class="lead">우리사주조합은 회사가 직원에게 자사주를 우대 가격에 부여하는 제도. 시가보다 싸게 매수 + 1년 의무 보유 + 매도 시 일반 양도세 적용. 연 400만원까지 출자금 소득공제.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 우리사주 세금 구조</h2>
 <ul class="space-y-2 mt-4">
 <li>· 시가 대비 30% 할인 매수 가능 (예: 시가 10만원 → 7만원)</li>
-<li>· 할인분(3만원/주)는 근로소득세 부과</li>
+<li>· 할인분: 출자 연 400만원까지 비과세</li>
 <li>· 1년 의무 보유 (보호예수)</li>
-<li>· 매도 시 양도세: 일반 상장주식이면 비과세, 비상장이면 22%</li>
+<li>· 매도 시 양도세: 일반 상장주식이면 비과세, 비상장이면 과세</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 시뮬 — 1년 후 매도</h2>
-<p>100주 매수 (시가 700만원에 매수), 1년 후 시가 1,200만원 매도:</p>
+<p>시가 500만원어치를 350만원에 매수, 1년 후 600만원 매도:</p>
 <ul class="space-y-2 mt-4">
-<li>· 할인 차익 300만원: 근로소득세 (한계세율 24%) 약 79만원</li>
-<li>· 매도 차익 500만원: 상장 주식 → 비과세</li>
-<li>· <strong>실수령 1,200만원 - 79만원 = 1,121만원</strong></li>
+<li>· 할인 차익 150만원: 출자 400만원 이하 → 비과세</li>
+<li>· 매도 차익 100만원: 상장 주식 → 비과세</li>
+<li>· <strong>소득공제를 받았다면 인출 때 과세</strong></li>
 </ul>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/tools/finance/stock-tax" class="text-primary underline">주식 양도세 계산</a></li></ul></div>
 `;
 
 const overseasResidentTax = `
-<p class="lead">해외 주재원·해외 근무자는 한국 거주자 여부에 따라 세금 부담 완전 다름. 1년 이상 해외 거주 + 가족 동반 시 비거주자로 분류 → 한국 소득세 부담 X, 해외 현지 세금만.</p>
+<p class="lead">해외 주재원·해외 근무자는 한국 거주자 여부에 따라 세금이 다릅니다. 국내 회사의 해외 지점·100% 자회사 파견자는 기간과 관계없이 거주자로 봅니다.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 거주자 vs 비거주자</h2>
 <ul class="space-y-3 mt-4">
-<li><strong>거주자(한국 세금 부과)</strong>: 가족 한국 거주, 한국 자산 보유, 사업장 한국 등</li>
-<li><strong>비거주자(한국 비과세)</strong>: 1년 이상 해외 거주, 가족 동반, 해외 사업장</li>
+<li><strong>거주자(전 세계 소득 과세)</strong>: 국내 주소나 183일 이상 거소</li>
+<li><strong>비거주자(국내 소득만 과세)</strong>: 생활 근거가 해외인 경우</li>
 <li>· 한미 조세조약 등 이중과세 방지</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 주재원 절세 전략</h2>
 <ul class="space-y-2 mt-4">
-<li>· 가족 동반 + 거주지 등록 변경 → 비거주자 인정</li>
-<li>· 해외 주재 수당·해외 학교비 비과세 활용</li>
-<li>· 한국 부동산 임대소득은 별도 종합과세</li>
+<li>· 해외에서 낸 세금은 외국납부세액공제</li>
+<li>· 국외근로소득 월 100만원까지 비과세</li>
+<li>· 한국 부동산 임대소득은 한국에서 과세</li>
 </ul>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/global" class="text-primary underline">국가별 연봉 비교</a></li></ul></div>
 `;
@@ -101,36 +101,36 @@ const personalVsCorporation = `
 `;
 
 const vatRefund = `
-<p class="lead">사업자 부가가치세 환급 — 매입세액이 매출세액보다 큰 분기는 차액 환급. 초기 투자 큰 사업자(스타트업·신규 설비투자 등)에게 자금 흐름 핵심.</p>
+<p class="lead">사업자 부가가치세 환급 — 매입세액이 매출세액보다 크면 차액 환급. 초기 투자 큰 사업자(스타트업·신규 설비투자 등)에게 자금 흐름 핵심.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 부가세 환급 요건</h2>
 <ul class="space-y-2 mt-4">
 <li>· 매입세액 > 매출세액 (보통 초기 사업·설비 투자)</li>
 <li>· 세금계산서 100% 발급·수취</li>
 <li>· 신용카드 매입은 매입세액 공제 가능</li>
-<li>· 분기별 신고 (1·7월) 또는 월별 조기 환급</li>
+<li>· 확정신고(1·7월) 또는 조기환급 신고</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 시뮬</h2>
-<p>스타트업 1분기 매출 1억 (VAT 1천), 매입 1.5억 (VAT 1,500만):</p>
+<p>스타트업 상반기 매출 1억 (VAT 1천), 매입 1.5억 (1,500만):</p>
 <ul class="space-y-2 mt-4">
 <li>· 차액 500만원 환급</li>
-<li>· 4월 25일 신고 → 6월 환급</li>
+<li>· 7월 신고 → 30일 내 환급</li>
 </ul>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/tools/finance/vat" class="text-primary underline">부가가치세 계산기</a></li></ul></div>
 `;
 
 const consumptionTaxReturn = `
-<p class="lead">간이과세자는 매출 1.04억 이하 사업자. 부가세 1.5~4% 적용으로 일반과세 10%보다 큰 절세. 다만 매입세액 공제 5~30%로 제한.</p>
+<p class="lead">간이과세자는 매출 1.04억 미만 사업자. 부가세 1.5~4% 적용으로 일반과세 10%보다 큰 절세. 다만 매입액은 0.5%만 공제.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 간이 vs 일반 비교</h2>
 <ul class="space-y-2 mt-4">
-<li>· <strong>간이과세</strong>: 매출 1.04억 이하, 부가세 1.5~4%</li>
+<li>· <strong>간이과세</strong>: 매출 1.04억 미만, 부가세 1.5~4%</li>
 <li>· <strong>일반과세</strong>: 매출 무관, 부가세 10%</li>
-<li>· 간이는 매입세액 공제 제한 (5~30%)</li>
-<li>· 간이 적용 안 되는 업종: 부동산임대·도매·세무사 등</li>
+<li>· 간이는 매입액의 0.5%만 공제</li>
+<li>· 간이 적용 안 되는 업종: 도매·제조·세무사 등</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 시뮬 — 매출 8천만 음식점</h2>
 <ul class="space-y-2 mt-4">
 <li>· 일반: 부가세 800만원 (매입공제 후 약 200만원 납부)</li>
-<li>· 간이(4%): 320만원 + 매입공제 제한</li>
+<li>· 간이(1.5%): 120만원 − 매입 0.5%</li>
 <li>· 간이가 약 100만원 유리 (업종·매입 비중에 따라 다름)</li>
 </ul>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/tools/finance/vat" class="text-primary underline">부가가치세 계산</a></li></ul></div>
@@ -142,7 +142,7 @@ const carryoverLoss = `
 <ul class="space-y-3 mt-4">
 <li><strong>① 사업소득 결손</strong>: 다른 종합소득(근로·이자·배당)과 통산 후 잔여분 이월</li>
 <li><strong>② 양도소득 결손</strong>: 같은 양도소득 내 통산 (주식·부동산은 분리)</li>
-<li><strong>③ 가상자산 결손</strong>: 이월공제 규정 없음 — 2027년 과세 시행 뒤에도 그해 가상자산 손익끼리만 통산</li>
+<li><strong>③ 가상자산 결손</strong>: 2029년 과세 시행, 2029년 이후 생긴 손실은 3년 이월</li>
 <li><strong>④ 신고 의무</strong>: 손실난 해도 종소세 신고해야 이월 인정</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 시뮬</h2>
@@ -155,17 +155,17 @@ const carryoverLoss = `
 `;
 
 const taxReductionDisabled = `
-<p class="lead">장애인은 인적공제 200만원 + 의료비 한도 없음 + 보험료 100만원 추가 한도 + 교육비 무제한 등 다양한 세제 혜택. 본인·부양가족 장애 등록 시 매년 100~300만원 추가 환급.</p>
+<p class="lead">장애인은 인적공제 200만원 + 의료비 한도 없음 + 보험료 100만원 추가 한도 + 특수교육비 무제한 등 다양한 세제 혜택. 본인·부양가족이 장애인이면 적용됩니다.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 장애인 세제 혜택</h2>
 <ul class="space-y-2 mt-4">
 <li>· <strong>인적공제 200만원</strong>: 일반 150 + 추가 200 = 350만원</li>
-<li>· <strong>의료비 100% 공제</strong>: 한도 700만원 적용 없음</li>
+<li>· <strong>의료비 15% 공제</strong>: 700만원 한도 없음</li>
 <li>· <strong>보험료 100만원</strong>: 보장성 + 장애인 보험 별도</li>
-<li>· <strong>교육비 무제한</strong>: 일반 한도 적용 안 됨</li>
-<li>· <strong>증여세 5천만원</strong>: 일반 5천 외 추가 5천</li>
+<li>· <strong>특수교육비</strong>: 한도 없이 15% 공제</li>
+<li>· <strong>증여세</strong>: 장애인 신탁 5억원까지 면제</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 부양가족 등록 효과</h2>
-<p>장애 부모 등록 시 추가 환급 약 100~150만원 (한계세율 24~35% 적용).</p>
+<p>장애 부모 등록 시 세금 약 92~135만원 감소 (한계세율 24~35%).</p>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/year-end-tax" class="text-primary underline">연말정산 계산기</a></li></ul></div>
 `;
 
@@ -235,7 +235,7 @@ const industrialAccidentBenefit = `
 `;
 
 const cancerCheckup5 = `
-<p class="lead">5대 암검진(위·대장·간·유방·자궁경부) — 본인부담 10%만 부담하고 무료 검진. 위암 만 40세+ 2년 1회, 대장암 만 50세+ 1년 1회 등 연령별 권장.</p>
+<p class="lead">5대 암검진(위·대장·간·유방·자궁경부) — 무료이거나 비용의 10%만 부담. 위암 만 40세+ 2년 1회, 대장암 만 50세+ 1년 1회 등 연령별 권장.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 5대 암검진 대상</h2>
 <ul class="space-y-2 mt-4">
 <li>· <strong>위암</strong>: 만 40세+ 2년 1회 (위내시경·위장조영)</li>
@@ -245,7 +245,7 @@ const cancerCheckup5 = `
 <li>· <strong>자궁경부암</strong>: 만 20세+ 여성 2년 1회</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 비용</h2>
-<p>본인부담 10%만. 위내시경 약 5천원, 대장 분변 무료, 유방촬영 약 7천원. 추가 검진(폐암·췌장암 등)은 본인 부담.</p>
+<p>대장·자궁경부는 무료, 위·간·유방은 비용의 10%만. 폐암은 54~74세 고위험군만 2년 1회. 그 밖은 본인 부담.</p>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/health-checkup-2026" class="text-primary underline">건강검진 2026 가이드</a></li></ul></div>
 `;
 
@@ -265,7 +265,7 @@ const realLifeInsurance = `
 `;
 
 const dementiaInsurance = `
-<p class="lead">치매보험은 진단 시 일시금 + 매월 연금형 보장. 단 65세 이전 가입 권장 (그 이후는 보험료 폭증). 부모 부양 가구는 부모 명의 치매보험 + 본인 부담으로 보험료 12% 공제.</p>
+<p class="lead">치매보험은 진단 시 일시금 + 매월 연금형 보장. 단 65세 이전 가입 권장 (그 이후는 보험료 폭증). 부모 부양 가구는 부모 명의 치매보험 + 본인 부담으로 보험료 세액공제.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 치매보험 주요 보장</h2>
 <ul class="space-y-2 mt-4">
 <li>· <strong>경증 치매 진단</strong>: 일시금 500~1,000만원</li>
@@ -274,7 +274,7 @@ const dementiaInsurance = `
 <li>· <strong>가입 시기</strong>: 50~60대 가입 권장 (보험료 합리적)</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 절세 — 본인 결제 부모 보험</h2>
-<p>부모 명의 치매보험에 본인이 보험료 납입 시 보장성 보험료 100만원 한도 공제. 한계세율 24% 시 12만원 환급.</p>
+<p>부모 명의 치매보험에 본인이 보험료 납입 시 보장성 보험료 100만원 한도 12% 세액공제. 최대 12만원 환급.</p>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/year-end-tax" class="text-primary underline">연말정산 계산기</a></li></ul></div>
 `;
 
@@ -339,7 +339,7 @@ const familyTrust = `
 `;
 
 const annuityRetirement = `
-<p class="lead">노후 자산 인출 순서가 절세 핵심. ISA → 연금저축·IRP → 국민연금 → 기타 자산 순서로 인출하면 세금 최소화. 80세 후 자산은 만 80세 이후 인출 시 더 큰 절세.</p>
+<p class="lead">노후 자산 인출 순서가 절세 핵심. ISA → 예적금 → 연금저축·IRP → 국민연금 순서로 인출하면 세금 최소화. 연금소득세는 만 80세부터 3.3%.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 노후 인출 순서</h2>
 <ol class="space-y-2 mt-4">
 <li><strong>1순위: 비과세 자산(ISA·청년도약 만기)</strong> — 즉시 세금 0</li>
@@ -382,14 +382,14 @@ const retirementHomePurchase = `
 `;
 
 const lifeExpectancyPlanning = `
-<p class="lead">2026년 한국 평균수명 남자 84세·여자 88세. 60세 은퇴 시 24~28년 자산 필요. 월 생활비 250만원 가정 시 약 7.5~9억 필요. 은퇴 자산 적정 규모 계산.</p>
+<p class="lead">60세 기대수명은 남자 84세·여자 88세. 60세 은퇴 시 24~28년 자산 필요. 월 생활비 250만원이면 약 7~8.5억. 은퇴 자산 적정 규모 계산.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📊 은퇴 자산 시뮬</h2>
 <p>월 생활비 250만원, 은퇴 60세, 사망 90세 (30년):</p>
 <ul class="space-y-2 mt-4">
 <li>· 단순 합계: 250 × 12 × 30 = 9억</li>
 <li>· 인플레이션 3% 적용 시: 약 14억</li>
-<li>· 국민연금 월 130만원 차감: 약 8억 5천</li>
-<li>· 주택연금 월 50만원 추가 시: 약 6억</li>
+<li>· 국민연금 월 130만원 차감: 약 6.9억</li>
+<li>· 주택연금 월 50만원 추가 시: 약 5억</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 안전인출률 4%</h2>
 <p>은퇴 자산 × 4% = 연 인출액 (30년 안전). 6억이면 연 2,400만원 (월 200만원) 인출 가능.</p>
@@ -403,7 +403,7 @@ const healthInsuranceContinue = `
 <ul class="space-y-2 mt-4">
 <li>· 직장가입자 본인 부담: 약 24만원/월</li>
 <li>· 임의계속가입: 최근 12개월 평균 보수월액과 고시상 경감 규칙으로 계산한 실제 예상액을 공단에 확인</li>
-<li>· 지역가입자 전환 시: 약 100~150만원/월 (재산 점수 큼)</li>
+<li>· 지역가입자 전환 시: 소득·재산으로 새로 계산</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 임의계속가입 신청</h2>
 <p>최초 지역보험료 납부기한에서 2개월이 지나기 전에 국민건강보험공단(1577-1000)에 신청합니다. 36개월 후 자동 종료 → 지역가입자 또는 피부양자.</p>
@@ -411,12 +411,12 @@ const healthInsuranceContinue = `
 `;
 
 const childLifecycleSavings = `
-<p class="lead">자녀 출생부터 성인까지 저축 로드맵: 0세 비과세 증여 2천 → 5세 청년대 펀드 → 14세 청약통장 → 18세 청년주택드림. 25년 누적 약 1.5억+ 자녀 자산 형성.</p>
+<p class="lead">자녀 출생부터 성인까지 저축 로드맵: 0세 비과세 증여 2천 → 5세 자녀 펀드 → 14세 청약통장 → 19세 청년주택드림. 30년 누적 약 1.5억+.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📅 시점별 자녀 저축</h2>
 <ol class="space-y-2 mt-4">
 <li><strong>0~10세</strong>: 비과세 증여 2,000만원 + 자녀 명의 펀드 운용 (10년 7% = 약 3,900만원)</li>
 <li><strong>10~19세</strong>: 추가 증여 2,000만원 + 청약통장 시작</li>
-<li><strong>20~30세</strong>: 청년도약·청년주택드림·청년형 장기투자</li>
+<li><strong>20~30세</strong>: 청년미래적금·청년주택드림</li>
 <li><strong>30대</strong>: 신혼·디딤돌 대출 + 부담부증여로 자산 본격 이전</li>
 </ol>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 누적 효과</h2>
@@ -447,43 +447,43 @@ const propertyDownsizing = `
 // ═══════════════════════════════════════════════════════════════
 
 const rentalDispute = `
-<p class="lead">임대차 분쟁의 핵심: 보증금 반환 거부, 묵시적 갱신, 차임 인상, 수리 의무. 임차인 권리 명확히 알고 증거 보관하면 90%+ 승소 가능.</p>
+<p class="lead">임대차 분쟁의 핵심: 보증금 반환 거부, 묵시적 갱신, 차임 인상, 수리 의무. 임차인 권리를 알고 증거를 보관해 두세요.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 5대 분쟁 사례</h2>
 <ol class="space-y-2 mt-4">
-<li><strong>① 보증금 반환 거부</strong>: 임차인 퇴거 후 30일 이내 반환 의무. 미반환 시 법정 이자 5%</li>
-<li><strong>② 묵시적 갱신</strong>: 만기 6개월~1개월 전 통지 없으면 동일 조건 자동 갱신</li>
+<li><strong>① 보증금 반환 거부</strong>: 계약이 끝나면 집을 비우는 동시에 반환. 늦으면 이자 5%</li>
+<li><strong>② 묵시적 갱신</strong>: 만기 6~2개월 전 통지 없으면 같은 조건 자동 갱신</li>
 <li><strong>③ 차임 인상</strong>: 5% 상한 (계약 기간 중)</li>
 <li><strong>④ 수리 의무</strong>: 보일러·누수 등 중요 수리 임대인 의무</li>
 <li><strong>⑤ 부동산 매매</strong>: 새 임대인에 임대차 승계</li>
 </ol>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 임차인 권리 보호</h2>
 <ul class="space-y-2 mt-4">
-<li>· 대항력 — 전입신고 + 확정일자</li>
-<li>· 우선변제권 — 확정일자 받기</li>
+<li>· 대항력 — 전입신고 + 실거주</li>
+<li>· 우선변제권 — 확정일자 추가</li>
 <li>· 임대차 분쟁조정위원회 — 무료 조정</li>
 </ul>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/calc/jeonse-loan" class="text-primary underline">전세대출 계산</a></li></ul></div>
 `;
 
 const workContractCheck = `
-<p class="lead">근로계약서 체결 시 반드시 확인할 7가지: 임금 구성·근무시간·휴일·연차·복지·해고 사유·근속 보상. 누락 시 사업주 500만원 이하 과태료.</p>
+<p class="lead">근로계약서 체결 시 반드시 확인할 7가지: 임금 구성·근무시간·휴일·연차·복지·해고 사유·근속 보상. 누락 시 사업주 500만원 이하 벌금.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 근로계약서 필수 7항목</h2>
 <ol class="space-y-2 mt-4">
 <li><strong>① 임금 구성</strong>: 기본급·수당·상여 명시. 포괄임금제 시 고정 OT 시간 명시.</li>
 <li><strong>② 근무시간</strong>: 주 40시간·1일 8시간 기준. 야간·휴일·연장 가능 여부.</li>
 <li><strong>③ 휴일·휴가</strong>: 주 1회 유급 휴일, 연차 15일+.</li>
 <li><strong>④ 4대 보험</strong>: 가입 여부 명시.</li>
-<li><strong>⑤ 시용기간</strong>: 명시 + 시용 기간 임금 (보통 80%).</li>
+<li><strong>⑤ 시용기간</strong>: 명시 + 시용 기간 임금.</li>
 <li><strong>⑥ 해고 절차</strong>: 30일 전 통지·예고수당.</li>
 <li><strong>⑦ 비밀유지·경업금지</strong>: 별도 합의서.</li>
 </ol>
 <h2 class="mt-12 text-2xl font-bold text-primary">⚠️ 미체결 시</h2>
-<p>근로계약서 미작성·미교부 시 사업주 500만원 이하 과태료. 임금 분쟁에 대비해 계약 내용과 실제 근무·급여 자료를 보관하세요.</p>
+<p>근로계약서 미작성·미교부 시 사업주 500만원 이하 벌금. 임금 분쟁에 대비해 계약 내용과 실제 근무·급여 자료를 보관하세요.</p>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/" class="text-primary underline">연봉 실수령액 계산기</a></li></ul></div>
 `;
 
 const dismissalProcedure = `
-<p class="lead">해고는 정당한 사유 + 30일 전 통지 또는 30일분 예고수당 필수. 부당해고 시 노동위원회 진정 + 복직 명령 + 임금 보상. 5인+ 사업장만 적용.</p>
+<p class="lead">해고는 정당한 사유 + 30일 전 통지 또는 30일분 예고수당 필수. 부당해고 시 노동위원회 구제신청 + 복직 + 임금 보상(5인 이상).</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 정당한 해고 사유</h2>
 <ul class="space-y-2 mt-4">
 <li>· 근무태도 불량 (반복 경고 후)</li>
@@ -493,30 +493,30 @@ const dismissalProcedure = `
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">⚠️ 부당해고 대응</h2>
 <ol class="space-y-2 mt-4">
-<li>1. 해고일로부터 3개월 이내 노동위원회 진정</li>
+<li>1. 해고일부터 3개월 이내 노동위 구제신청</li>
 <li>2. 부당해고 인정 시 복직 + 그동안 임금 100% 보상</li>
-<li>3. 거부 시 노동부 → 사법 절차</li>
+<li>3. 불이행 시 이행강제금 부과</li>
 </ol>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 예고수당</h2>
-<p>해고 30일 전 통지 안 한 경우 30일분 통상임금 지급 의무. 통상임금 200만원 직원이면 200만원.</p>
+<p>30일 전 예고 없으면 30일분 통상임금 지급(5인 미만도). 통상임금 200만원 직원이면 200만원.</p>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/unemployment-benefit" class="text-primary underline">실업급여 계산기</a></li></ul></div>
 `;
 
 const wageDelayed = `
 <p class="lead">월급이나 지급하기로 한 상여금을 받지 못했다면 <strong>미지급액 정리 → 노동포털 진정 → 대지급금·생계비 융자 대상 확인</strong> 순서로 준비하세요. 임금 회수, 생활비 대출, 법원의 손해배상은 서로 다른 절차입니다. 진정만으로 체불액의 두 배나 세 배가 자동 지급되지는 않습니다.</p>
-<p>확인 기준: <strong>2026년 9월 9일</strong>. 아래 추석 지원은 한시 안내이며, 일반 임금체불 진정과 권리구제는 집중지도 기간이 끝난 뒤에도 이용할 수 있습니다.</p>
+<p>확인 기준: <strong>2026년 12월 25일</strong>. 2026년 추석 한시 지원은 10월에 끝났고, 아래 진정·대지급금·생계비 융자는 계속 이용할 수 있습니다.</p>
 
-<h2 id="chuseok-support-dates">2026 추석 지원, 세 가지 기한을 구분하세요</h2>
-<div class="overflow-x-auto" role="region" aria-label="2026 추석 임금체불 지원 일정" tabindex="0">
+<h2 id="chuseok-support-dates">체불 지원, 세 가지 기한을 구분하세요</h2>
+<div class="overflow-x-auto" role="region" aria-label="임금체불 지원별 기한" tabindex="0">
 <table class="w-full text-sm">
-<caption>공식 발표별 적용 기간과 신청 전 확인할 사항</caption>
+<caption>지원별 기한과 신청 전 확인할 사항</caption>
 <thead><tr><th scope="col">지원</th><th scope="col">기간·기한</th><th scope="col">확인할 내용</th></tr></thead>
 <tbody>
-<tr><th scope="row">고용노동부 집중지도</th><td>2026년 9월 1일~9월 23일</td><td>체불 예방·청산 지도 기간. 근로자의 진정 접수 마감일이 아님</td></tr>
-<tr><th scope="row">체불근로자 생계비 융자</th><td>2026년 10월 31일까지 한시 인하 금리 적용</td><td>연 1.0%, 신용보증료 1.0% 별도. 이후 안내 금리는 연 1.5%</td></tr>
-<tr><th scope="row">사업주 체불청산 융자</th><td>2026년 10월 23일까지 IBK기업은행 신청·실행 완료</td><td>근로자의 생계비 대출과 다른 제도. 공단 신청만 끝내면 되는 기한이 아님</td></tr>
+<tr><th scope="row"><a href="https://labor.moel.go.kr">고용노동부 진정</a></th><td>임금 시효 3년 안에</td><td>진정을 냈다는 이유만으로 민사 시효가 멈추지는 않음</td></tr>
+<tr><th scope="row"><a href="https://welfare.comwel.or.kr">체불근로자 생계비 융자</a></th><td>접수 여부는 공단에 확인</td><td>연 1.5%, 신용보증료 1.0% 별도. 추석 인하 금리는 종료</td></tr>
+<tr><th scope="row">간이대지급금</th><td>확인서 발급 후 6개월, 판결 확정 후 1년 안에</td><td>생계비 대출과 다른 제도. 진정과 별도로 공단에 청구해야 함</td></tr>
 </tbody></table></div>
-<p>출처: <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19851">고용노동부 2026년 8월 31일 집중지도 발표</a>, <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19862">2026년 9월 1일 근로복지공단 지원 발표</a>. 날짜가 다른 두 발표를 하나의 신청 마감으로 합치지 않았습니다.</p>
+<p>출처: <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19851">고용노동부 2026년 8월 31일 집중지도 발표</a>, <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19862">2026년 9월 1일 근로복지공단 지원 발표</a>. 추석 한시 지원은 끝났고 상시 절차만 남았습니다.</p>
 
 <h2 id="choose-support">진정·대지급금·융자 중 무엇이 필요한가요?</h2>
 <div class="overflow-x-auto" role="region" aria-label="임금체불 해결 방법 비교" tabindex="0">
@@ -530,13 +530,13 @@ const wageDelayed = `
 </tbody></table></div>
 <p><a href="https://labor.moel.go.kr/minwonSysInfo/wagesolway.do">노동포털의 체불임금 해결 방법</a>에서 내 경로를 확인하세요. 특히 간이대지급금은 임금채권의 일반 소멸시효와 별개의 진정·소송·청구 기한을 확인해야 합니다.</p>
 
-<h2 id="loan-eligibility">연 1.0% 생계비 융자 대상은?</h2>
+<h2 id="loan-eligibility">생계비 융자 대상은?</h2>
 <ul>
 <li><strong>재직자:</strong> 신청일 전 1년 동안 1개월분 이상의 임금이 체불된 경우가 발표상 대상입니다.</li>
 <li><strong>퇴직자:</strong> 신청일 전 6개월 이내 퇴직한 경우로, 최종 3개월분의 임금 등과 최종 3년분의 퇴직금 중 체불액을 기준으로 안내합니다.</li>
 <li><strong>신청:</strong> <a href="https://welfare.comwel.or.kr">근로복지넷</a> 또는 근로복지공단 지사. 한도·보증 심사·필요 서류·실행 가능일은 공단에서 확인하세요.</li>
 </ul>
-<p>공단은 추석 전 대지급금 신속 지원도 발표했습니다. 모든 신청자가 정해진 날에 승인·입금된다는 보장은 아니므로 서류 보완 여부와 처리 상태를 따로 확인해야 합니다. 근거는 위 9월 1일 발표이며, 대출이자와 별도 보증료를 합쳐 단순히 “총비용 1%”라고 표시하면 안 됩니다.</p>
+<p>금리는 연 1.5%이고 신용보증료가 별도로 붙습니다. 모든 신청자가 정해진 날에 승인·입금된다는 보장은 아니므로 서류 보완 여부와 처리 상태를 따로 확인해야 합니다. 근거는 위 9월 1일 발표입니다.</p>
 
 <h2 id="prepare-claim">오늘 준비할 체불 내역과 서류</h2>
 <ol>
@@ -558,7 +558,7 @@ const wageDelayed = `
 `;
 
 const sexualHarassmentLaw = `
-<p class="lead">직장 내 성희롱 시 사업주 조사 의무 + 가해자 징계 + 피해자 보호. 미이행 시 1천만원 이하 과태료 + 손해배상. 노동부 신고는 익명 가능.</p>
+<p class="lead">직장 내 성희롱 시 사업주 조사 의무 + 가해자 징계 + 피해자 보호. 미이행 시 500만 이하 과태료 + 손해배상. 노동부 신고는 익명 가능.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 성희롱 대응 절차</h2>
 <ol class="space-y-2 mt-4">
 <li>1. 증거 확보 (메시지·이메일·녹음)</li>
@@ -597,13 +597,13 @@ const annualLeaveRefund = `
 `;
 
 const blacklistEmployer = `
-<p class="lead">취업 전 회사 평판 조회 5가지 채널: 잡플래닛·블라인드·크레딧잡·국세청 폐업 검색·노동부 임금체불 명단. 임금체불·갑질 회사 사전 회피로 손해 예방.</p>
+<p class="lead">취업 전 회사 평판 조회 5가지 채널: 잡플래닛·블라인드·DART·국세청 폐업 검색·노동부 임금체불 명단. 임금체불·갑질 회사 사전 회피로 손해 예방.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 회사 평판 조회 5가지</h2>
 <ul class="space-y-2 mt-4">
 <li>· <strong>잡플래닛</strong>: 전·현직 직원 리뷰</li>
-<li>· <strong>블라인드</strong>: 실명 인증 직장인 커뮤니티</li>
-<li>· <strong>크레딧잡</strong>: 회사 신용·재무 정보</li>
-<li>· <strong>국세청 사업자등록 폐업 조회</strong>: 폐업·휴업 이력</li>
+<li>· <strong>블라인드</strong>: 회사 메일 인증 커뮤니티</li>
+<li>· <strong>DART</strong>: 재무·직원 수 공시</li>
+<li>· <strong>국세청 사업자등록 폐업 조회</strong>: 폐업·휴업 여부</li>
 <li>· <strong>고용노동부 체불사업주 명단</strong>: 공식 임금체불 회사 리스트</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 핵심 점검 포인트</h2>
@@ -623,7 +623,7 @@ const employmentEstoppel = `
 <li><strong>2. 사직서 표현</strong>: "권고사직 수용"·"경영상 이유"</li>
 <li><strong>3. 절대 금지 표현</strong>: "일신상 사유"·"개인 사정"</li>
 <li><strong>4. 위로금 별도 협상</strong>: 통상 1~3개월 임금</li>
-<li><strong>5. 노동부 신고</strong>: 사직서 + 회사 확인서 제출</li>
+<li><strong>5. 이직확인서</strong>: 이직 사유가 맞는지 확인</li>
 </ol>
 <h2 class="mt-12 text-2xl font-bold text-primary">⚠️ 함정 — 일신상 사유</h2>
 <p>회사가 "일신상 사유"로 적으라고 강요 시 거부. 실업급여 약 1,000만원 + 위로금 모두 손해.</p>
@@ -635,7 +635,7 @@ const employmentEstoppel = `
 // ═══════════════════════════════════════════════════════════════
 
 const youthMonthlyRentSupport = `
-<p class="lead">2026 청년 월세 한시 특별지원 — 만 19~34세 무주택 청년에게 월 최대 20만원, 12개월간 지원. 신청 자격 + 신청 절차 + 누적 240만원 확보.</p>
+<p class="lead">청년 월세 지원 — 만 19~34세 무주택 청년에게 월 최대 20만원, 최대 24개월간 지원. 신청 자격 + 신청 절차 + 누적 480만원.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 자격</h2>
 <ul class="space-y-2 mt-4">
 <li>· 만 19~34세 무주택 청년</li>
@@ -644,7 +644,7 @@ const youthMonthlyRentSupport = `
 <li>· 보증금 5천만 + 월세 70만원 이하 주택</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 지원금</h2>
-<p>월 20만원 × 12개월 = 최대 240만원. 신청 일부터 12개월 한정. 신청은 복지로(bokjiro.go.kr) 또는 주소지 주민센터.</p>
+<p>월 20만원 × 24개월 = 최대 480만원. 2026년 접수는 끝났고, 다음 접수는 복지로(bokjiro.go.kr) 공고로 확인.</p>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/calc/monthly-rent-tax-credit-quick" class="text-primary underline">월세 세액공제 계산</a></li></ul></div>
 `;
 
@@ -677,17 +677,17 @@ const basicPension2026 = `
 `;
 
 const digitalNomadVisa = `
-<p class="lead">한국 디지털 노마드 비자 (2024 시행) — 외국인 원격 근무자가 1년+1년 한국 체류 가능. 연소득 미화 8만 달러 이상 + 건강보험 가입. 한국 거주 외국인 IT 인재 유치.</p>
+<p class="lead">한국 디지털 노마드 비자 (2024 시행) — 외국인 원격 근무자가 최대 3년 체류 가능(2026-06-30 정식 운영). 연소득 GNI 1~2배 이상 + 의료보험.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 비자 자격</h2>
 <ul class="space-y-2 mt-4">
 <li>· 외국 회사 원격 근무자 또는 외국 클라이언트 프리랜서</li>
-<li>· 연소득 미화 8만 달러+ (약 1.08억원)</li>
+<li>· 연소득 GNI 1~2배 (나이·지역별)</li>
 <li>· 한국에서 한국 회사 일하지 않음</li>
-<li>· 건강보험 + 여행자보험 가입</li>
-<li>· 1년 + 1년 연장 가능 (총 2년)</li>
+<li>· 의료보험 가입</li>
+<li>· 1년씩 연장, 최대 3년</li>
 </ul>
-<h2 class="mt-12 text-2xl font-bold text-primary">🎯 한국 측 세제 — 비거주자</h2>
-<p>디지털 노마드는 한국 비거주자로 분류. 한국 소득세 없음. 단 한국 내 발생 소득(임대료·예금이자)은 과세.</p>
+<h2 class="mt-12 text-2xl font-bold text-primary">🎯 한국 세금 — 183일 기준</h2>
+<p>한국에 183일 이상 머물면 거주자로 볼 수 있습니다. 비거주자도 한국 내 소득(임대료·예금이자)은 과세.</p>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/global" class="text-primary underline">국가별 연봉 비교</a></li></ul></div>
 `;
 
@@ -702,7 +702,7 @@ const childcareSupport = `
 <li>· <strong>대학</strong>: 청년주택드림 + 학자금 대출</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 누적</h2>
-<p>누적액은 사는 지역, 어린이집 이용 여부, 가구 소득에 따라 크게 달라 한 숫자로 정리하기 어렵습니다. 부모 자녀세액공제는 자녀 1명 연 25만원(2026년 귀속 9세 이상, 2017년생 제외)이고, 출산·입양한 해에는 출산·입양 세액공제(첫째 30만·둘째 50만·셋째 이상 70만원)가 한 번 따로 붙습니다.</p>
+<p>누적액은 사는 지역, 어린이집 이용 여부, 가구 소득에 따라 크게 달라 한 숫자로 정리하기 어렵습니다. 부모 자녀세액공제는 자녀 1명 연 25만원(2026년 귀속 9세 이상, 2017년생 제외)이고, 2026년까지 출산·입양한 해에는 세액공제(첫째 30만·둘째 50만·셋째 이상 70만원)가 더 붙습니다.</p>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/parental-leave" class="text-primary underline">육아휴직 급여 계산기</a></li></ul></div>
 `;
 
@@ -722,23 +722,23 @@ const elderCare = `
 `;
 
 const veteranBenefit = `
-<p class="lead">국가유공자·보훈대상자 본인·가족 세제 혜택 다양. 양도세·취득세 감면, 의료비 100% 지원, 자녀 학자금·대학 학비 등. 본인 신청해야 적용.</p>
+<p class="lead">국가유공자·보훈대상자 본인·가족 지원 다양. 보상금, 보훈병원 진료, 자녀 대학 수업료 면제, 대부 지원 등. 본인이 신청해야 적용.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 주요 혜택</h2>
 <ul class="space-y-2 mt-4">
-<li>· 양도세 100% 감면 (5억 한도)</li>
-<li>· 취득세 50% 감면</li>
-<li>· 의료비 100% 본인부담 면제</li>
-<li>· 자녀 대학 등록금 전액 지원</li>
-<li>· 보훈 수당 월 10~150만원</li>
+<li>· 상이군경: 보훈병원 국비 진료</li>
+<li>· 대부: 주택·사업 자금</li>
+<li>· 배우자: 보훈병원 60% 감면</li>
+<li>· 자녀 대학 수업료(조건부)</li>
+<li>· 보상금: 상이등급별 지급</li>
 </ul>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/year-end-tax" class="text-primary underline">연말정산 계산기</a></li></ul></div>
 `;
 
 const lowIncomeSupport = `
-<p class="lead">기초생활보장제도 — 소득 중위 50% 이하 저소득층에게 생계·의료·주거·교육 4종 급여. 2026년 4인 가구 기준 생계급여 약 195만원/월, 의료급여 본인부담 0~5%.</p>
+<p class="lead">기초생활보장제도 — 소득 중위 50% 이하 저소득층에게 생계·의료·주거·교육 4종 급여. 2026년 4인 가구 기준 생계급여 월 약 207만원, 의료급여 본인부담 0~5%.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 4종 급여</h2>
 <ul class="space-y-2 mt-4">
-<li>· <strong>생계급여</strong>: 4인 가구 약 195만원/월</li>
+<li>· <strong>생계급여</strong>: 4인 월 약 207만원</li>
 <li>· <strong>의료급여</strong>: 본인부담 0~5%</li>
 <li>· <strong>주거급여</strong>: 임대료 일부 지원</li>
 <li>· <strong>교육급여</strong>: 입학금·학용품·교과서</li>
@@ -768,21 +768,21 @@ const energyVoucher = `
 
 export const hotNewsDeepDive: Guide[] = [
   // 세금 절세 심화 10편
-  { slug: "employee-stock-ownership-2026", title: "우리사주조합 활용 — 시가 30% 할인 매수 + 1년 후 매도 절세", description: "회사 자사주를 시가 70%에 매수 + 1년 보호예수 + 상장 매도 차익 비과세. 100주 매수 시 1년 후 약 1,121만원 실수령.", category: "주식", tags: ["우리사주", "자사주", "근로소득세", "양도세", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: employeeStockOwnership, lang: "ko" },
-  { slug: "overseas-resident-tax-2026", title: "해외 주재원·해외 근무자 세금 — 거주자 vs 비거주자 분기점", description: "1년+ 해외 거주 + 가족 동반 시 비거주자. 한국 소득세 부담 없음. 한국 부동산 임대만 종합과세.", category: "세금", tags: ["해외주재원", "비거주자", "조세조약", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: overseasResidentTax, lang: "ko" },
-  { slug: "comprehensive-financial-income-2000-2026", title: "금융소득 2,000만원 초과 종합과세 — 부부 분산 + ISA 활용", description: "이자·배당 연 2천 초과 시 종합과세 전환. 직장인 한계세율 35%+ 점프. 부부 분산 + ISA + IRP로 절세.", category: "세금", tags: ["금융소득", "종합과세", "분리과세", "ISA", "2026"], level: "고급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: comprehensiveFinancialIncome, lang: "ko" },
+  { slug: "employee-stock-ownership-2026", title: "우리사주조합 활용 — 시가 30% 할인 매수 + 1년 후 매도 절세", description: "회사 자사주를 시가보다 싸게 매수 + 1년 보호예수. 출자액은 연 400만원까지 소득공제되고 인출 때 과세.", category: "주식", tags: ["우리사주", "자사주", "근로소득세", "양도세", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: employeeStockOwnership, lang: "ko" },
+  { slug: "overseas-resident-tax-2026", title: "해외 주재원·해외 근무자 세금 — 거주자 vs 비거주자 분기점", description: "국내 회사가 파견한 주재원은 대개 거주자. 비거주자는 국내 소득만 과세되는 차이를 정리.", category: "세금", tags: ["해외주재원", "비거주자", "조세조약", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: overseasResidentTax, lang: "ko" },
+  { slug: "comprehensive-financial-income-2000-2026", title: "금융소득 2,000만원 초과 종합과세 — 부부 분산 + ISA 활용", description: "이자·배당 연 2천 초과 시 종합과세 전환. 초과분은 다른 소득과 합산. 부부 분산 + ISA + IRP로 절세.", category: "세금", tags: ["금융소득", "종합과세", "분리과세", "ISA", "2026"], level: "고급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: comprehensiveFinancialIncome, lang: "ko" },
   { slug: "other-income-tax-strategy-2026", title: "기타소득 8.8% 원천 — 분리과세 vs 종합과세 선택", description: "강연료·원고료·인세 8.8% 원천. 기타소득금액 300만원 이하면 분리과세 선택 가능. 연봉 5천 + 500 기타 시 종합과세 약 11만원 유리.", category: "세금", tags: ["기타소득", "강연료", "원고료", "분리과세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: otherIncomeTaxStrategy, lang: "ko" },
   { slug: "personal-vs-corporation-tax-2026", title: "개인사업자 vs 법인 — 순이익별 전환 유불리", description: "개인 6~45% vs 법인 10~25% + 배당 과세. 매출·순이익 외 대표 보수까지 법인 전환 검토.", category: "세금", tags: ["개인사업자", "법인", "법인세", "전환", "2026"], level: "고급", publishedDate: "2026-05-23", modifiedDate: "2026-10-03", views: 0, content: personalVsCorporation, lang: "ko" },
-  { slug: "vat-refund-2026", title: "부가가치세 환급 — 초기 투자 큰 사업자 자금 흐름", description: "매입세액 > 매출세액 시 환급. 스타트업 1분기 매출 1억 vs 매입 1.5억 = 500만원 환급. 분기 신고 또는 월별 조기 환급.", category: "세금", tags: ["부가가치세", "VAT", "환급", "스타트업", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: vatRefund, lang: "ko" },
+  { slug: "vat-refund-2026", title: "부가가치세 환급 — 초기 투자 큰 사업자 자금 흐름", description: "매입세액 > 매출세액 시 환급. 스타트업 상반기 매출 1억 vs 매입 1.5억 = 500만원 환급. 설비 투자는 조기환급.", category: "세금", tags: ["부가가치세", "VAT", "환급", "스타트업", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: vatRefund, lang: "ko" },
   { slug: "consumption-tax-simple-vs-general-2026", title: "간이과세자 vs 일반과세자 — 매출 1.04억 분기점 100만원 절세", description: "간이 부가세 1.5~4% vs 일반 10%. 매출 8천 음식점 시 간이가 약 100만원 유리. 단 매입세액 공제 제한.", category: "세금", tags: ["간이과세", "일반과세", "부가세", "자영업", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: consumptionTaxReturn, lang: "ko" },
-  { slug: "carryover-loss-15year-2026", title: "이월결손금 15년 — 손실난 해 신고로 미래 3,000만원 절세", description: "사업 손실 15년 이월(양도차손·가상자산 제외). 2025년 손실 1억 → 2026 이익 1.5억 시 절세 약 3,000만원.", category: "세금", tags: ["이월결손금", "사업손실", "양도손실", "절세", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: carryoverLoss, lang: "ko" },
-  { slug: "tax-reduction-disabled-2026", title: "장애인 인적공제 200만원 + 의료비 무한도 — 매년 100~300만원 환급", description: "본인·부양가족 장애 등록 시 인적공제 200 + 의료비 한도 없음 + 보험료 100 + 교육비 무한도. 매년 100~300만원 추가 환급.", category: "세금", tags: ["장애인", "인적공제", "의료비", "보험료", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: taxReductionDisabled, lang: "ko" },
+  { slug: "carryover-loss-15year-2026", title: "이월결손금 15년 — 손실난 해 신고로 미래 3,000만원 절세", description: "사업 손실 15년 이월(양도차손은 제외). 2025년 손실 1억 → 2026 이익 1.5억 시 절세 약 3,000만원.", category: "세금", tags: ["이월결손금", "사업손실", "양도손실", "절세", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: carryoverLoss, lang: "ko" },
+  { slug: "tax-reduction-disabled-2026", title: "장애인 인적공제 200만원 + 의료비 한도 없음 — 가족도 적용", description: "본인·부양가족 장애 등록 시 인적공제 200 + 의료비 한도 없음 + 보험료 100 + 특수교육비 한도 없음. 환급액은 세율별 상이.", category: "세금", tags: ["장애인", "인적공제", "의료비", "보험료", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: taxReductionDisabled, lang: "ko" },
   { slug: "tax-amnesty-self-report-2026", title: "자진 수정신고 — 1개월 이내 가산세 90% 감면", description: "1개월 90% / 3개월 75% / 6개월 50% / 1년 30% / 1.5년 20% / 2년 10% 감면. 무신고 20~60% 가산세.", category: "세금", tags: ["수정신고", "가산세", "감면", "세무조사", "2026"], level: "중급", publishedDate: "2026-05-23",
     modifiedDate: "2026-10-03", views: 0, content: taxAmnestyReform, lang: "ko" },
   // 건강·의료 10편
   { slug: "out-of-pocket-limit-2026", title: "본인부담상한제 — 5분위 시 327만원 환급", description: "1년 의료비 90~843만원 초과분은 다음해 8월 말 안내 후 신청 시 환급. 5분위 직장인 500만원 부담 시 327만원 환급.", category: "기초", tags: ["본인부담상한제", "의료비", "환급", "건강보험", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: outOfPocketLimit, lang: "ko" },
   { slug: "industrial-accident-benefit-2026", title: "산업재해보상 — 의료비 100% + 휴업급여 70% + 장해연금", description: "업무 중 부상 시 의료비 무제한 + 휴업급여 평균임금 70% + 후유장해 연금. 임시·알바 모두 의무 가입.", category: "기초", tags: ["산재", "산업재해", "휴업급여", "장해연금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: industrialAccidentBenefit, lang: "ko" },
-  { slug: "cancer-checkup-5-2026", title: "5대 암검진 — 본인부담 10% + 무료 검진", description: "위암(40+ 2년), 대장(50+ 1년), 간(40+ 6개월), 유방(40+ 2년), 자궁경부(20+ 2년). 본인부담 5천원~7천원.", category: "기초", tags: ["암검진", "건강검진", "위암", "대장암", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: cancerCheckup5, lang: "ko" },
+  { slug: "cancer-checkup-5-2026", title: "5대 암검진 — 무료 또는 본인부담 10%", description: "위암(40+ 2년), 대장(50+ 1년), 간(40+ 6개월), 유방(40+ 2년), 자궁경부(20+ 2년). 무료 또는 10% 부담.", category: "기초", tags: ["암검진", "건강검진", "위암", "대장암", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: cancerCheckup5, lang: "ko" },
   { slug: "real-life-insurance-combo-2026", title: "실비보험 + 의료비 공제 + 본인부담상한 — 5중 보상 전략", description: "실비 80~90% + 의료비 공제 15% + 본인부담상한제 환급 + 사내복지기금 + 실비 미보상분만 공제. 영수증 보관 필수.", category: "기초", tags: ["실비보험", "의료비공제", "본인부담상한", "이중보상", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: realLifeInsurance, lang: "ko" },
   { slug: "dementia-insurance-2026", title: "치매보험 — 50~60대 가입 권장 + 부모 명의 12만원 환급", description: "경증 진단 500~1,000만원 + 중증 연금 200~300만원/월. 부모 명의 보험 본인 납입 시 12만원 환급.", category: "기초", tags: ["치매보험", "노후", "부모부양", "보험료공제", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: dementiaInsurance, lang: "ko" },
   // 자산관리·노후 10편
@@ -792,29 +792,29 @@ export const hotNewsDeepDive: Guide[] = [
   { slug: "annuity-retirement-order-2026", title: "노후 자산 인출 순서 — ISA → IRP → 국민연금 → 주택연금", description: "1) ISA·청년도약 만기 비과세 → 2) 일반 펀드 → 3) IRP·연금저축 → 4) 국민연금 → 5) 주택연금. 세금 최소화.", category: "투자", tags: ["노후", "인출순서", "은퇴", "절세", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: annuityRetirement, lang: "ko" },
   { slug: "reverse-mortgage-2026", title: "주택연금 — 만 70세 6억 주택 시 평생 월 185만원", description: "만 55세+ 1주택자 공시가 12억 이하. 부부 가입 시 평생 연금 + 사망 시 주택 처분으로 정산. 만 70세 6억 시 약 185만원/월.", category: "부동산", tags: ["주택연금", "역모기지", "노후", "1주택자", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: reverseMortgage, lang: "ko" },
   { slug: "retirement-home-strategy-2026", title: "은퇴 후 주거 4가지 전략 — 다운사이징 vs 지방 vs 시니어 vs 주택연금", description: "다운사이징 차액 4~6억, 지방 이전 8~10억, 시니어 타운 월 100~300만원, 주택연금 평생 연금.", category: "부동산", tags: ["은퇴주거", "다운사이징", "시니어타운", "노후", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: retirementHomePurchase, lang: "ko" },
-  { slug: "life-expectancy-asset-2026", title: "60세 은퇴 30년 자산 — 월 250만원 시 6~9억 필요", description: "남자 84·여자 88세. 60세 은퇴 시 24~28년. 월 250만원 + 인플레 3% + 국민연금 차감 시 약 6~9억 필요.", category: "투자", tags: ["은퇴자산", "안전인출률", "노후준비", "FIRE", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: lifeExpectancyPlanning, lang: "ko" },
+  { slug: "life-expectancy-asset-2026", title: "60세 은퇴 30년 자산 — 월 250만원 시 5~9억 필요", description: "남자 84·여자 88세. 60세 은퇴 시 24~28년. 월 250만원 + 인플레 3% + 국민연금 차감 시 약 7억 필요.", category: "투자", tags: ["은퇴자산", "안전인출률", "노후준비", "FIRE", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: lifeExpectancyPlanning, lang: "ko" },
   { slug: "health-insurance-continue-after-retire-2026", title: "퇴직 후 임의계속가입 — 직장 보험료로 36개월 유지", description: "최초 지역보험료 납부기한에서 2개월이 지나기 전 신청. 보험료와 가입 조건을 비교합니다.", category: "기초", tags: ["임의계속가입", "퇴직", "건강보험", "지역가입자", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-10-03", views: 0, content: healthInsuranceContinue, lang: "ko" },
-  { slug: "child-lifecycle-savings-2026", title: "자녀 0~30세 저축 로드맵 — 누적 1.5~2억 자녀 자산", description: "0세 2천 증여 + 5세 펀드 + 14세 청약 + 18세 청년주택드림. 30년 누적 1.5~2억 자녀 자산 + 부모 자산 효율적 이전.", category: "투자", tags: ["자녀저축", "증여", "청약", "청년주택드림", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childLifecycleSavings, lang: "ko" },
+  { slug: "child-lifecycle-savings-2026", title: "자녀 0~30세 저축 로드맵 — 누적 1.5~2억 자녀 자산", description: "0세 2천 증여, 5세 펀드, 14세 청약, 19세 청년주택드림. 30년 누적 1.5~2억 자녀 자산 + 부모 자산 효율적 이전.", category: "투자", tags: ["자녀저축", "증여", "청약", "청년주택드림", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childLifecycleSavings, lang: "ko" },
   { slug: "property-downsizing-1home-2026", title: "다운사이징 1주택 비과세 — 15억 → 7억 차액 8억 노후자금", description: "강남 1주택 15억 매도(비과세 12억 + 80% 공제) → 강북 7억 매수. 차액 8억 노후 자금 + 양도세 200만원.", category: "부동산", tags: ["다운사이징", "1주택비과세", "양도세", "노후", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: propertyDownsizing, lang: "ko" },
   // 법률·실용 10편
-  { slug: "rental-dispute-protection-2026", title: "임대차 분쟁 5가지 — 보증금 반환·묵시적 갱신·차임 인상", description: "보증금 30일 이내 반환 의무 + 5% 인상 상한 + 묵시적 갱신. 대항력·우선변제권 확보 + 분쟁조정위원회 무료.", category: "기초", tags: ["임대차", "보증금", "임차인권리", "분쟁조정", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: rentalDispute, lang: "ko" },
-  { slug: "work-contract-check-7-2026", title: "근로계약서 필수 7항목 — 미체결 시 사업주 500만원 과태료", description: "임금구성·근무시간·휴일·4대보험·시용기간·해고절차·비밀유지. 미체결 시 사업주 500만 과태료 + 분쟁 시 직원 유리.", category: "커리어", tags: ["근로계약서", "근로기준법", "임금", "해고", "2026"], level: "중급", publishedDate: "2026-05-23",
+  { slug: "rental-dispute-protection-2026", title: "임대차 분쟁 5가지 — 보증금 반환·묵시적 갱신·차임 인상", description: "보증금은 퇴거와 동시 반환 + 5% 인상 상한 + 묵시적 갱신. 대항력·우선변제권 확보 + 분쟁조정위원회 무료.", category: "기초", tags: ["임대차", "보증금", "임차인권리", "분쟁조정", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: rentalDispute, lang: "ko" },
+  { slug: "work-contract-check-7-2026", title: "근로계약서 필수 7항목 — 미체결 시 사업주 500만원 벌금", description: "임금구성·근무시간·휴일·4대보험·시용기간·해고절차·비밀유지. 미체결 시 사업주 500만원 이하 벌금.", category: "커리어", tags: ["근로계약서", "근로기준법", "임금", "해고", "2026"], level: "중급", publishedDate: "2026-05-23",
     modifiedDate: "2026-10-03", views: 0, content: workContractCheck, lang: "ko" },
-  { slug: "dismissal-procedure-2026", title: "부당해고 — 3개월 이내 노동위원회 진정 + 복직 + 100% 보상", description: "정당 사유 + 30일 전 통지 필수. 부당해고 시 노동위원회 진정 → 복직 명령 + 그동안 임금 100% 보상.", category: "커리어", tags: ["해고", "부당해고", "노동위원회", "예고수당", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: dismissalProcedure, lang: "ko" },
-  { slug: "wage-delayed-claim-2026", title: "임금체불 신고·대지급금·생계비 융자 — 2026 추석 지원 기한", description: "노동포털 진정 준비, 대지급금과 대출의 차이, 2026 추석 생계비 융자 금리·기한을 확인하세요. 지연이자와 조건부 손해배상, 시효도 구분합니다.", category: "커리어", tags: ["임금체불", "노동포털", "대지급금", "생계비 융자", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-09", views: 0, content: wageDelayed, lang: "ko" },
-  { slug: "sexual-harassment-protection-2026", title: "직장 내 성희롱 대응 — 사업주 1천만 과태료 + 손해배상", description: "증거 확보 → 회사 신고 → 노동부 → 형사 고소. 사업주 미이행 시 1천만 과태료 + 보복 금지 의무.", category: "커리어", tags: ["성희롱", "직장내괴롭힘", "노동부", "사업주의무", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: sexualHarassmentLaw, lang: "ko" },
+  { slug: "dismissal-procedure-2026", title: "부당해고 — 3개월 이내 노동위원회 구제신청 + 복직 + 임금", description: "정당 사유 + 30일 전 통지 필수. 부당해고 시 노동위원회 구제신청 → 복직 + 그동안 임금 보상.", category: "커리어", tags: ["해고", "부당해고", "노동위원회", "예고수당", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: dismissalProcedure, lang: "ko" },
+  { slug: "wage-delayed-claim-2026", title: "임금체불 신고·대지급금·생계비 융자 — 신청 방법과 기한", description: "노동포털 진정 준비, 대지급금과 대출의 차이, 생계비 융자 금리·기한을 확인하세요. 지연이자와 조건부 손해배상, 시효도 구분합니다.", category: "커리어", tags: ["임금체불", "노동포털", "대지급금", "생계비 융자", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-09", views: 0, content: wageDelayed, lang: "ko" },
+  { slug: "sexual-harassment-protection-2026", title: "직장 내 성희롱 대응 — 사업주 과태료 500만·손해배상", description: "증거 확보 → 회사 신고 → 노동부 → 형사 고소. 미이행 시 500만 과태료 + 보복 금지 의무.", category: "커리어", tags: ["성희롱", "직장내괴롭힘", "노동부", "사업주의무", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: sexualHarassmentLaw, lang: "ko" },
   { slug: "overtime-proof-claim-2026", title: "야근수당 미지급 — 근로시간 증거와 청구액 확인 방법", description: "출퇴근·업무 지시·급여명세서를 연결하는 방법. 연장근로수당 검산, 3년 시효와 조건부 손해배상을 자동 가산금과 구분합니다.", category: "커리어", tags: ["야근수당", "시간외수당", "노동부진정", "3년시효", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-09", views: 0, content: overtimeProof, lang: "ko" },
   { slug: "annual-leave-refund-2026", title: "연차수당과 사용 촉진 — 미사용 일수·서면 통보·기한 확인", description: "연차수당 계산 전 확인할 발생·소멸 시점과 사용 촉진 절차. 7월·10월 고정 일정 대신 사용기간과 1년 미만 근로자의 별도 요건을 구분합니다.", category: "커리어", tags: ["연차수당", "통상임금", "휴가사용촉진", "2026"], level: "초급", publishedDate: "2026-05-23", modifiedDate: "2026-09-09", views: 0, content: annualLeaveRefund, lang: "ko" },
-  { slug: "employer-blacklist-check-2026", title: "취업 전 회사 평판 조회 5채널 — 임금체불 명단까지", description: "잡플래닛·블라인드·크레딧잡·국세청 폐업·노동부 체불 명단. 별점 2.5 이하 회피, 체불 명단 절대 입사 X.", category: "커리어", tags: ["회사평판", "잡플래닛", "블라인드", "체불사업주", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: blacklistEmployer, lang: "ko" },
+  { slug: "employer-blacklist-check-2026", title: "취업 전 회사 평판 조회 5채널 — 임금체불 명단까지", description: "잡플래닛·블라인드·DART·국세청 폐업·노동부 체불 명단. 별점 2.5 이하 회피, 체불 명단 절대 입사 X.", category: "커리어", tags: ["회사평판", "잡플래닛", "블라인드", "체불사업주", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: blacklistEmployer, lang: "ko" },
   { slug: "voluntary-vs-recommended-resignation-2026", title: "권고사직 안전 절차 5단계 — \"일신상 사유\" 절대 금지", description: "권고사직 → 실업급여 가능. 단 \"일신상 사유\" 표현 거부 + \"경영상 이유\" 명시. 잘못 처리 시 약 1,000만원 손해.", category: "커리어", tags: ["권고사직", "자진퇴사", "실업급여", "사직서", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: employmentEstoppel, lang: "ko" },
   // 2026 정책 신설 10편
-  { slug: "youth-monthly-rent-support-2026", title: "2026 청년 월세 한시 특별지원 — 월 20만원 × 12개월 = 240만원", description: "만 19~34세 무주택 + 본인 소득 중위 60% 이하 + 보증금 5천·월세 70만 이하. 복지로·주민센터 신청.", category: "부동산", tags: ["청년월세", "정부지원", "무주택", "특별지원", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: youthMonthlyRentSupport, lang: "ko" },
+  { slug: "youth-monthly-rent-support-2026", title: "2026 청년 월세 지원 — 월 20만원 × 24개월 = 480만원", description: "만 19~34세 무주택 + 본인 소득 중위 60% 이하 + 보증금 5천·월세 70만 이하. 최대 24개월 지원.", category: "부동산", tags: ["청년월세", "정부지원", "무주택", "특별지원", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: youthMonthlyRentSupport, lang: "ko" },
   { slug: "child-support-100-2026", title: "아동수당 — 만 0~8세 월 10만원 + 부모급여 100만원 중복", description: "소득 무관 보편 지급. 만 0세 부모급여 100만/월 + 아동수당 10만 중복. 비수도권 가산.", category: "기초", tags: ["아동수당", "부모급여", "출산", "보편지급", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: childSupport100, lang: "ko" },
   { slug: "basic-pension-65-2026", title: "기초연금 2026 — 단독 349,700원·부부 559,520원", description: "소득 하위 70%. 단독 최대 349,700원, 부부 동시 수령 시 각 20% 감액(합산 559,520원). 국민연금 수령자도 일부 가능.", category: "기초", tags: ["기초연금", "노후", "65세", "정부지원", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: basicPension2026, lang: "ko" },
-  { slug: "digital-nomad-visa-korea-2026", title: "한국 디지털 노마드 비자 — 연소득 8만 달러+ 외국인 IT 인재 유치", description: "외국 회사 원격 근무 + 연소득 8만 달러+ + 건강보험. 1+1년 체류. 한국 비거주자 분류로 한국 소득세 없음.", category: "커리어", tags: ["디지털노마드", "비자", "외국인", "원격근무", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: digitalNomadVisa, lang: "ko" },
+  { slug: "digital-nomad-visa-korea-2026", title: "한국 디지털 노마드 비자 — 소득 요건과 최대 3년 체류", description: "외국 회사 원격 근무 + 연소득 GNI 1~2배 + 의료보험. 최대 3년 체류, 183일 이상이면 과세 확인.", category: "커리어", tags: ["디지털노마드", "비자", "외국인", "원격근무", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: digitalNomadVisa, lang: "ko" },
   { slug: "childcare-support-comprehensive-2026", title: "자녀 1명 0~18세 정부 지원 — 아동수당·부모급여 나이별 정리", description: "0~1세 부모급여부터 2026년 만 9세 미만 아동수당 월 10만원, 어린이집 보육료, 초등 돌봄, 자녀세액공제까지.", category: "기초", tags: ["육아지원", "아동수당", "보육료", "학자금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childcareSupport, lang: "ko" },
   { slug: "elder-care-insurance-2026", title: "장기요양보험 — 부모 등급 받으면 월 50~200만원 서비스", description: "만 65+ 또는 노인성 질환. 등급별 시설·재가 서비스 본인부담 15~20%. 의료비 공제까지.", category: "기초", tags: ["장기요양보험", "요양시설", "재가서비스", "노인", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: elderCare, lang: "ko" },
-  { slug: "veteran-benefit-2026", title: "국가유공자·보훈대상자 — 양도세 100% 감면 + 자녀 대학 무료", description: "양도세 100% 감면(5억 한도) + 취득세 50% + 의료비 본인부담 0 + 자녀 대학 등록금 + 보훈수당.", category: "기초", tags: ["국가유공자", "보훈", "양도세감면", "대학학자금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: veteranBenefit, lang: "ko" },
-  { slug: "low-income-support-4benefits-2026", title: "기초생활보장 4종 — 4인 가구 생계 195만원/월 + 의료 무료", description: "생계·의료·주거·교육 4종 급여. 4인 가구 생계 195만원, 의료 본인부담 0~5%. 주민센터 또는 복지로 신청.", category: "기초", tags: ["기초생활보장", "저소득층", "생계급여", "의료급여", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: lowIncomeSupport, lang: "ko" },
+  { slug: "veteran-benefit-2026", title: "국가유공자·보훈대상자 — 보훈병원 진료 + 자녀 대학 지원", description: "상이등급별 보상금 + 보훈병원 국비 진료·60% 감면 + 자녀 대학 수업료 면제 + 대부 지원.", category: "기초", tags: ["국가유공자", "보훈", "의료지원", "대학학자금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: veteranBenefit, lang: "ko" },
+  { slug: "low-income-support-4benefits-2026", title: "기초생활보장 4종 — 4인 가구 생계 207만원/월 + 의료급여", description: "생계·의료·주거·교육 4종 급여. 4인 가구 생계 207만원, 의료 부담 0~5%. 주민센터 또는 복지로 신청.", category: "기초", tags: ["기초생활보장", "저소득층", "생계급여", "의료급여", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: lowIncomeSupport, lang: "ko" },
   { slug: "energy-voucher-2026", title: "에너지바우처 — 4인 가구 70만원 + 여름/겨울 냉난방", description: "기초수급 7~9월·10~5월 사용. 1인 30만·2인 41만·3인 53만·4인+ 70만. 전기·가스·등유·연탄 결제.", category: "기초", tags: ["에너지바우처", "냉난방비", "저소득층", "복지", "2026"], level: "초급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: energyVoucher, lang: "ko" },
 ];

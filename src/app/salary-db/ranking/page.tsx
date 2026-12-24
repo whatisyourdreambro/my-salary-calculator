@@ -10,6 +10,8 @@ import { ArrowRight, Trophy } from "lucide-react";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
+import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
+import { displayTierBadge } from "@/lib/companyDisplayTier";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, itemListLd } from "@/lib/structuredData";
 import { HomeTopAd, InArticleAd, GuideMidAd, CalcResultAd } from "@/components/AdPlacement";
@@ -65,6 +67,23 @@ const tierLabel: Record<string, string> = {
   startup: "스타트업",
   foreign: "외국계",
   public: "공기업",
+};
+
+// 회사 이름 아래 업종 — 데이터의 영문 원문 대신 한국어로 보인다. 표가 광고 위라 원문보다 좁은 말만 쓴다.
+const RANK_INDUSTRY_KO: Record<string, string> = {
+  "Management Consulting": "컨설팅",
+  "Asset Management": "자산운용",
+  Securities: "증권",
+  "Insurance (Non-Life)": "손해보험",
+  "AI / Robotics / AR": "AI·로봇",
+  "AI Research / Consumer Electronics": "AI 연구",
+  "AI Research / LLM": "AI 연구",
+  "IT Consulting": "IT 컨설팅",
+  Semiconductor: "반도체",
+  "Battery Materials": "배터리 소재",
+  AdTech: "광고기술",
+  Energy: "에너지",
+  "Energy / Chemical": "에너지·화학",
 };
 
 export default function CompanyRankingPage() {
@@ -170,7 +189,7 @@ export default function CompanyRankingPage() {
                       <span>
                         {c.nameKo}
                         <span className="block text-[11px] font-medium text-faint-blue">
-                          {c.industry} · {tierLabel[c.tier] ?? c.tier}
+                          {RANK_INDUSTRY_KO[c.industry] ?? industryLabelKo(c.industry)} · {displayTierBadge(c) ?? tierLabel[c.tier] ?? c.tier}
                         </span>
                       </span>
                       <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -218,7 +237,7 @@ export default function CompanyRankingPage() {
               <span className="font-bold text-navy">
                 SK하이닉스 성과급 계산기
                 <span className="block text-xs font-medium text-faint-blue">
-                  상반기 PI 발표 반영 — 내 세후 실수령 확인
+                  2026 합의 현금 50%·자사주 50% 비교
                 </span>
               </span>
               <ArrowRight className="w-5 h-5 text-electric" />

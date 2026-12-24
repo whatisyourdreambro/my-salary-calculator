@@ -50,6 +50,8 @@ export default function VatCalculator() {
  {/* Type Selector */}
  <div className="flex bg-canvas rounded-lg p-1 border border-canvas">
  <button
+ type="button"
+ aria-pressed={type === "total"}
  onClick={() => setType("total")}
  className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${type === "total"
  ? "bg-primary text-white shadow-sm"
@@ -59,6 +61,8 @@ export default function VatCalculator() {
  합계금액 기준 (부가세 포함)
  </button>
  <button
+ type="button"
+ aria-pressed={type === "supply"}
  onClick={() => setType("supply")}
  className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${type === "supply"
  ? "bg-primary text-white shadow-sm"
@@ -85,7 +89,7 @@ export default function VatCalculator() {
  </div>
 
  {/* Result */}
- <div className="bg-canvas rounded-xl border border-canvas p-6 space-y-4">
+ <div role="status" className="bg-canvas rounded-xl border border-canvas p-6 space-y-4">
  <div className="flex justify-between items-center">
  <span className="text-muted-blue">공급가액</span>
  <span className="text-xl font-bold text-navy">{formatMoney(supplyValue)}</span>

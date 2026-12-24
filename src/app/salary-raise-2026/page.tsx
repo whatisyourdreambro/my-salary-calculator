@@ -17,15 +17,14 @@ import JsonLd from "@/components/JsonLd";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import { InArticleAd, HomeTopAd, CalcResultAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
-import {
-  Sparkles,
-  TrendingUp,
-  AlertTriangle,
-  ArrowRight,
-  Info,
-} from "lucide-react";
+import { Sparkles, AlertTriangle, ArrowRight } from "lucide-react";
 import SalaryRaiseClient from "./Client";
 import ShareButtons from "@/components/ShareButtons";
+import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
+import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
+import { pctLabel } from "@/config/currentRates";
 
 const SITE_URL = "https://www.moneysalary.com";
 const PAGE_PATH = "/salary-raise-2026";
@@ -41,8 +40,9 @@ const FAQ_ITEMS = [
     // SK하이닉스 6.3%, 9/9 수정안이 기존 6.3% 유지·9/16 가결 — 디일렉 2026-09-16 thelec.kr/news/articleView.html?idxno=62350.
     // 같은 값: src/app/samsung-negotiation-2026/page.tsx, src/lib/guides/semiconductor-bonus-news-2026-09.ts.
     // 접힌 details(GuideMidAd 아래) 안이라 닫힌 높이 불변.
+    // 2026년 상반기 3.1%: 경총 '2026년 상반기 규모 및 업종별 임금인상 현황 분석' www.fnnews.com/news/202609201817329547 (2026-12-25 확인).
     answer:
-      "업계 평균 연 임금협상은 3~6% 수준입니다. 우수 평가·승진 시 7~12%, 이직 시 보통 10~20%, 시니어 핵심인재 또는 역할 변경 시 30%+가 일반적입니다. 2026년 임금협상은 삼성전자 평균 6.2%(기본 4.1%+성과 2.1%), SK하이닉스 6.3%로 타결됐습니다(보도 기준).",
+      "경총이 고용노동부 자료를 분석한 결과, 2026년 상반기 상용근로자의 월평균 임금총액은 1년 전보다 3.1% 올랐습니다(성과급을 뺀 정액급여는 2.2%). 상황별 공식 통계는 없지만 연 임금협상은 3~6%, 우수 평가·승진은 7~12%, 이직은 10~20%, 핵심인재 영입이나 역할 변경은 그 이상을 흔히 기준으로 삼습니다. 2026년 임금협상은 삼성전자 평균 6.2%(기본 4.1%+성과 2.1%), SK하이닉스 6.3%로 타결됐습니다(보도 기준).",
   },
   {
     question: "10% 인상하면 실제로 월급은 얼마나 늘어나나요?",
@@ -52,7 +52,7 @@ const FAQ_ITEMS = [
   {
     question: "이직과 내부 승진 중 어떤 게 유리한가요?",
     answer:
-      "단순 인상률만 보면 이직이 평균 10~20%로 내부 승진(7~12%)보다 높습니다. 다만 이직은 (1) 적응 비용, (2) 스톡옵션·RSU 베스팅 손실, (3) 사내 신뢰자산 리셋 등 비용이 있습니다. 5년 누적 차이로 보면 단기 +15% 이직 vs 매년 +8% 내부 승진이 비슷한 경우도 많아, 본 계산기로 시나리오 비교 후 의사결정 권장합니다.",
+      "단순 인상률만 보면 이직이 평균 10~20%로 내부 승진(7~12%)보다 높습니다. 다만 이직은 (1) 적응 비용, (2) 스톡옵션·RSU 베스팅 손실, (3) 사내 신뢰자산 리셋 등 비용이 있습니다. 예를 들어 연봉 5,000만원에서 첫해 15% 오르고 이듬해부터 3%씩 오르는 이직과, 매년 8%씩 오르는 내부 승진을 비교하면 5년 동안 받는 세전 연봉 합계는 내부 승진이 약 1,150만원 더 많습니다. 본 계산기의 5년 누적은 같은 인상률이 매년 이어진다는 가정이라, 첫해만 크게 오르는 이직은 실제보다 크게 나옵니다.",
   },
   {
     question: "5년 누적 차이는 어떻게 계산되나요?",
@@ -67,7 +67,7 @@ const FAQ_ITEMS = [
   {
     question: "협상 시 인상률 vs 인상액 어느 쪽으로 요청해야 하나요?",
     answer:
-      "회사가 인상 예산을 '%로 책정'하는 경우가 많아 인상률(%) 기반 요청이 일반적입니다. 다만 본인 목표가 명확하면 인상액(원)으로 요청하는 게 회사 입장에서 거절하기 어렵습니다. 예) '12% 인상' 대신 '연 600만원 인상 = 월 50만원' 식으로 구체화하면 협상 효과 증가.",
+      "회사가 인상 예산을 '%로 책정'하는 경우가 많아 인상률(%) 기반 요청이 일반적입니다. 다만 본인 목표가 명확하면 인상액(원)으로 요청하는 게 회사 입장에서 거절하기 어렵습니다. 예) 연봉 5,000만원이면 '12% 인상' 대신 '연 600만원 인상 = 월 50만원' 식으로 구체화하면 협상 효과 증가.",
   },
   {
     question: "연봉 인상 후 세금이 얼마나 더 빠지나요?",
@@ -77,7 +77,7 @@ const FAQ_ITEMS = [
   {
     question: "신입 1년차에 이직해도 되나요?",
     answer:
-      "단순 연봉만 보면 1년차 이직 인상률이 가장 높을 수 있지만(15~25%), 신입 1년차는 (1) 경력 축적, (2) 사내 네트워크, (3) 첫 직장 평판 측면에서 손실이 큽니다. 일반적으로 2~3년 경력 후 이직이 시장가 인정 + 협상력 균형점입니다. 본인 케이스에 따라 본 계산기로 5년 누적 효과를 따져보세요.",
+      "단순 연봉만 보면 1년차 이직 인상률이 높을 수 있지만, 신입 1년차는 (1) 경력 축적, (2) 사내 네트워크, (3) 첫 직장 평판 측면에서 손실이 큽니다. 일반적으로 2~3년 경력 후 이직이 시장가 인정 + 협상력 균형점입니다. 제안받은 연봉의 인상률을 본 계산기에 넣어 세후 월급이 얼마나 달라지는지 먼저 확인해 보세요.",
   },
 ];
 
@@ -99,6 +99,29 @@ const HOW_TO_STEPS = [
     text: "이번 인상률이 5년간 유지된다고 가정한 누적 세후 추가 수령액 확인. 의사결정 기준으로 활용.",
   },
 ];
+
+// SEARCHINTENT-18 (2026-12-25): 2027년 협상 때 견줄 인상률. 마지막 광고(MultiplexAd) 아래에만 렌더한다.
+// 최저임금: 고용노동부 고시 2026-08-05 (2026년 대비 3.7%).
+// 공무원: 2027년 예산 2026-12-02 국회 통과(총보수 3.9%) — 봉급표는 공포로 확정.
+// 외국기업: 주한외국기업연합회 96개사 조사 https://koreatimes.co.kr/economy/policy/20261215/foreign-firms-in-korea-expect-36-wage-increase-next-year
+// 금융권: 2026년도 임금협약 2026-10-06 체결 https://www.fnnews.com/news/202610061817210466
+const RAISE_BENCHMARKS = [
+  { name: "최저임금", pct: 3.7, note: `2027년 시급 ${MINIMUM_WAGE_2027.hourly.toLocaleString("ko-KR")}원, 2026년 8월 5일 확정 고시` },
+  { name: "공무원 총보수", pct: 3.9, note: "2026년 12월 2일 국회를 통과한 2027년 예산 기준. 직급·호봉별 봉급표는 공포로 확정" },
+  { name: "주한 외국기업", pct: 3.6, note: "주한외국기업연합회 96개사 조사의 2027년 예상 평균(2026년 12월 보도)" },
+  { name: "은행 등 금융권", pct: 3.0, note: "2026년도 산별 임금협약의 총액임금 기준(2026년 10월 6일 체결 보도)" },
+];
+const BENCHMARK_SALARY = 50_000_000;
+
+// 세후 월급 — 위 계산기와 같은 조건(2026년 요율, 본인 1인, 비과세 식대 월 20만원)
+const monthlyNet = (salary: number) =>
+  calculateSalary2026(salary, 200_000, 1, 0, INSURANCE_RATES_2026).netPay;
+
+/** 5,000만원에 인상률을 적용했을 때 늘어나는 세후 월급(1,000원 단위 반올림) */
+function benchmarkMonthlyGain(pct: number): string {
+  const gain = monthlyNet(BENCHMARK_SALARY * (1 + pct / 100)) - monthlyNet(BENCHMARK_SALARY);
+  return (Math.round(gain / 1_000) * 1_000).toLocaleString("ko-KR");
+}
 
 export const metadata: Metadata = {
   // canonical/OG/twitter/robots/hreflang은 buildPageMetadata(src/lib/seo.ts) 정본으로 생성 —
@@ -303,9 +326,7 @@ export default function SalaryRaisePage() {
               이직은 평균 +10~20% 인상으로 단기 임팩트가 크지만, (1) 적응 비용
               (3~6개월 생산성 저하), (2) RSU·스톡옵션 베스팅 손실, (3) 사내
               신뢰자산 리셋 등 비용이 있습니다. 내부 승진은 매년 +7~12%지만
-              누적될 경우 5년 후 격차가 줄어드는 경우가 많습니다. 이직 결정 전
-              본 계산기로 이직 시 +15% vs 내부 +8% 매년 시나리오를 5년 누적으로
-              비교해 의사결정 근거를 확보하세요.
+              누적될 경우 5년 후 격차가 줄어드는 경우가 많습니다.
             </p>
 
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-10 mb-4">
@@ -459,7 +480,7 @@ export default function SalaryRaisePage() {
                 >
                   <summary className="cursor-pointer font-bold text-navy dark:text-canvas-50 flex items-center justify-between gap-3">
                     <span>{item.question}</span>
-                    <span className="text-electric group-open:rotate-180 transition-transform flex-shrink-0">
+                    <span className="text-electric group-open:rotate-180 transition-transform flex-shrink-0" aria-hidden>
                       ▾
                     </span>
                   </summary>
@@ -470,19 +491,6 @@ export default function SalaryRaisePage() {
               ))}
             </div>
           </section>
-
-          <div className="rounded-2xl p-5 mb-8 flex gap-3 bg-electric-5 border border-electric-20">
-            <Info
-              size={18}
-              className="text-electric flex-shrink-0 mt-1"
-              aria-hidden
-            />
-            <p className="text-xs text-muted-blue dark:text-canvas-300 leading-relaxed">
-              본 시뮬레이터는 누진세율·4대보험 기반 추정치이며 참고용입니다.
-              비과세 식대 월 20만·1인 기준, 5년 누적은 매년 동일 인상률 유지 가정.
-              실제 인상은 회사·산업·평가에 따라 달라집니다.
-            </p>
-          </div>
 
           <div className="mt-8 mb-8">
             <ShareButtons
@@ -497,13 +505,58 @@ export default function SalaryRaisePage() {
           <div className="mt-10">
             <MultiplexAd />
           </div>
+
+          {/* 2027년 협상 비교 기준 — 마지막 광고 아래. 광고 위로 옮기지 말 것 */}
+          <section aria-labelledby="raise-benchmarks" className="mt-10">
+            <h2 id="raise-benchmarks" className="text-2xl font-black text-navy dark:text-canvas-50 mb-3">
+              2027년 연봉 협상 때 비교할 인상률
+            </h2>
+            <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed mb-4">
+              회사가 제시한 인상률을 아래 숫자와 견줘 보세요. 오른쪽 칸은 연봉 5,000만원에 같은
+              인상률을 적용했을 때 늘어나는 세후 월급입니다.
+            </p>
+            <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 px-4 py-2">
+              <table className="w-full text-sm">
+                <caption className="sr-only">2027년 연봉 협상 비교 기준과 세후 월급 증가액</caption>
+                <thead>
+                  <tr className="text-left text-xs text-muted-blue dark:text-canvas-300">
+                    <th scope="col" className="py-3 pr-3 font-bold">기준</th>
+                    <th scope="col" className="py-3 pr-3 font-bold text-right whitespace-nowrap">인상률</th>
+                    <th scope="col" className="py-3 font-bold text-right whitespace-nowrap">세후 월급</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {RAISE_BENCHMARKS.map((b) => (
+                    <tr key={b.name} className="border-t border-canvas-200 dark:border-canvas-800 align-top">
+                      <th scope="row" className="py-3 pr-3 text-left font-bold text-navy dark:text-canvas-50">
+                        {b.name}
+                        <span className="block mt-1 text-xs font-medium text-muted-blue dark:text-canvas-300 leading-relaxed">
+                          {b.note}
+                        </span>
+                      </th>
+                      <td className="py-3 pr-3 text-right font-black text-electric tabular-nums whitespace-nowrap">
+                        {b.pct.toFixed(1)}%
+                      </td>
+                      <td className="py-3 text-right font-bold text-navy dark:text-canvas-50 tabular-nums whitespace-nowrap">
+                        +{benchmarkMonthlyGain(b.pct)}원
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-xs text-muted-blue dark:text-canvas-300 leading-relaxed">
+              세후 월급은 2026년 요율, 본인 1인, 비과세 식대 월 20만원으로 계산했습니다. 2027년에는
+              국민연금 근로자 요율이 {pctLabel(INSURANCE_RATES_2026.NATIONAL_PENSION)}에서{" "}
+              {pctLabel(INSURANCE_RATES_2027.NATIONAL_PENSION)}로 올라 실제로 늘어나는 금액은 이보다 적습니다.{" "}
+              <Link href="/table/2027/annual" className="font-bold text-electric hover:underline">
+                2027년 연봉 실수령액 표
+              </Link>
+              에서 연봉별 금액을 확인할 수 있습니다.
+            </p>
+          </section>
         </div>
       </main>
-
-      {/* 사용 안 함 회피 */}
-      <span className="hidden" aria-hidden>
-        <TrendingUp />
-      </span>
     </>
   );
 }

@@ -29,12 +29,12 @@ export function PercentCalculator() {
  setResult(
  `${v2.toLocaleString("ko-KR")}의 ${v1}%는 ${res.toLocaleString("ko-KR", {
  maximumFractionDigits: 2,
- })} 입니다.`
+ })}입니다.`
  );
  } else {
  // X is what % of Y = (X/Y) * 100
  const res = (v1 / v2) * 100;
- setResult(`${v1}은(는) ${v2}의 ${res.toFixed(2)}% 입니다.`);
+ setResult(`${v1}은(는) ${v2}의 ${res.toFixed(2)}%입니다.`);
  }
  };
 
@@ -46,16 +46,20 @@ export function PercentCalculator() {
  <div className="space-y-6">
  <div className="flex gap-4 p-1 bg-electric rounded-xl border border-canvas">
  <button
+ type="button"
+ aria-pressed={mode === "of"}
  onClick={() => { setMode("of"); setResult(null); }}
  className={`flex-1 py-2 rounded-lg font-bold transition-colors ${mode === "of" ? "bg-primary text-white" : "text-faint-blue hover:text-white"}`}
  >
- 비율 계산 (X% of Y)
+ 비율 계산 (Y의 X%)
  </button>
  <button
+ type="button"
+ aria-pressed={mode === "is"}
  onClick={() => { setMode("is"); setResult(null); }}
  className={`flex-1 py-2 rounded-lg font-bold transition-colors ${mode === "is" ? "bg-primary text-white" : "text-faint-blue hover:text-white"}`}
  >
- 비중 계산 (X is ?% of Y)
+ 비중 계산 (X는 Y의 ?%)
  </button>
  </div>
 
@@ -98,6 +102,7 @@ export function PercentCalculator() {
  )}
  </div>
  <div className="mt-8">
+ <p role="status" className="sr-only">{result ?? ""}</p>
  </div>
  </div>
  );
@@ -165,6 +170,7 @@ export function NumberGenerator() {
  )}
  </div>
  <div className="mt-8">
+ <p role="status" className="sr-only">{result.length > 0 ? `뽑은 숫자 ${result.join(", ")}` : ""}</p>
  </div>
  </div>
  );

@@ -61,7 +61,7 @@ export default function CagrCalculator() {
  />
  </div>
 
- <div className="mt-6 p-6 bg-canvas rounded-xl border border-canvas text-center">
+ <div role="status" className="mt-6 p-6 bg-canvas rounded-xl border border-canvas text-center">
  <div className="text-muted-blue mb-2">연평균 성장률 (CAGR)</div>
  <div className="text-4xl font-black text-primary">
  {cagr === null ? "—" : `${cagr.toFixed(2)}%`}

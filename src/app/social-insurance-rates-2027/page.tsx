@@ -40,6 +40,7 @@ import {
   MIN_WAGE_2027,
   MIN_WAGE_2027_MONTHLY,
 } from "@/lib/generateData2027";
+import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027, type MinimumWageYear } from "@/config/minimumWage";
 import { calculateInsuranceRateExample } from "@/lib/insuranceRateExample";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -180,6 +181,9 @@ const RELATED_2027_LINKS = [
   },
 ];
 
+const wageLabel = (wage: MinimumWageYear) =>
+  `시급 ${wage.hourly.toLocaleString("ko-KR")}원 (월 ${wage.monthly.toLocaleString("ko-KR")}원)`;
+
 // 마지막 광고 아래 표 (SEARCHINTENT-13·REV-A2, 2026-12-25). 확정된 줄 + '공포 전'으로 밝힌 줄만, 모두 날짜로 적어 새해 전후 모두 맞다.
 // 근거: 국민연금법(법률 제20903호)·건정심 2026-09-08·장기요양위원회 2026-10-30·최저임금 고시 2026-08-05,
 // 소득세법 제22151호 제129조·제50조(부칙 제16·20조), 조세특례제한법 제22152호 제95조의2(부칙 제55조)·제126조의2(부칙 제68조)·근로장려금 부칙 제61조(모두 2026-12-22 공포).
@@ -187,7 +191,7 @@ const PAY_CHANGES_2027 = [
   { item: "국민연금 (근로자)", before: "4.75%", after: "5.0%", from: "2027년 1월 1일", href: "/calc/pension-hike-2027" },
   { item: "건강보험 (근로자)", before: "3.595%", after: "3.595% (동결)", from: "2027년 1월 1일", href: "/health-insurance-fee-2026" },
   { item: "장기요양보험", before: "건강보험료의 13.14%", after: "건강보험료의 13.90%", from: "2027년 1월 1일", href: "/health-insurance-fee-2026" },
-  { item: "최저임금", before: "시급 10,320원 (월 2,156,880원)", after: "시급 10,700원 (월 2,236,300원)", from: "2027년 1월 1일", href: "/minimum-wage-2027" },
+  { item: "최저임금", before: wageLabel(MINIMUM_WAGE_2026), after: wageLabel(MINIMUM_WAGE_2027), from: "2027년 1월 1일", href: "/minimum-wage-2027" },
   { item: "프리랜서 원천징수", before: "3.3%", after: "2.2% (보험모집·의료보건·방문판매·음료품 배달은 3.3%)", from: "2027년 1월 1일 지급분", href: "/tax-reform-2026" },
   { item: "부양가족 소득요건", before: "100만원 (근로소득만 있으면 총급여 500만원)", after: "300만원 (총급여 750만원)", from: "2027년 귀속 (2028년 연말정산)", href: "/calc/dependent-check" },
   { item: "월세 세액공제 한도", before: "연 1,000만원", after: "연 1,400만원", from: "2027년 1월 1일 이후 낸 월세", href: "/rent-tax-credit-2026" },

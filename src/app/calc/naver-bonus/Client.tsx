@@ -4,12 +4,18 @@ import { useMemo, useState } from "react";
 import { Settings, Lock, Coins, Search } from "lucide-react";
 import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok, fmtManwon } from "@/lib/bonusTaxCalc";
 
-import { PI_SCENARIOS, DEFAULT_SALARY_MANWON, DEFAULT_NAVER_STOCK, DEFAULT_RSU_SHARES } from "./data";
+import { PI_SCENARIOS, DEFAULT_PI_PERCENT, DEFAULT_SALARY_MANWON, DEFAULT_NAVER_STOCK, DEFAULT_RSU_SHARES } from "./data";
 import NumberInput from "@/components/NumberInput";
+
+/** 주가를 만원 단위로 — 정수로 반올림하면 '50주 × 16만원 = 793만원' 처럼 곱셈이 안 맞는다 */
+function fmtStockPrice(won: number): string {
+  const man = (won / 10_000).toFixed(1);
+  return man.endsWith(".0") ? `${man.slice(0, -2)}만원` : `${man}만`;
+}
 
 export default function NaverBonusClient() {
   const [salaryManwon, setSalaryManwon] = useState(DEFAULT_SALARY_MANWON);
-  const [piPercent, setPiPercent] = useState<number>(20);
+  const [piPercent, setPiPercent] = useState<number>(DEFAULT_PI_PERCENT);
   const [rsuShares, setRsuShares] = useState(DEFAULT_RSU_SHARES);
   const [stockPrice, setStockPrice] = useState(DEFAULT_NAVER_STOCK);
 
@@ -20,16 +26,16 @@ export default function NaverBonusClient() {
   const calc = useMemo(() => {
     const salaryWon = salaryManwon * 10_000;
 
-    // PI는 연봉 대비 %로 보는 게 일반적 — 연봉 × % 로 단순화
-    const piWonSimple = salaryWon * (piPercent / 100);
+    // PI = 연봉 × 평가 등급별 지급률
+    const piWon = salaryWon * (piPercent / 100);
 
     const rsuValueWon = rsuShares * stockPrice;
-    const totalGross = piWonSimple + rsuValueWon;
+    const totalGross = piWon + rsuValueWon;
 
     const tax = calcBonusNet(salaryWon, totalGross, creditRate, applyInsurance);
 
     return {
-      piWon: piWonSimple,
+      piWon,
       rsuValueWon,
       totalGross,
       tax,
@@ -45,6 +51,7 @@ export default function NaverBonusClient() {
           <span className="text-sm font-bold">연 기본 연봉 (만원)</span>
           <NumberInput
             type="number"
+            allowNegative={false}
             value={salaryManwon}
             onChange={(e) => setSalaryManwon(Number(e.target.value) || 0)}
             step="100"
@@ -65,7 +72,7 @@ export default function NaverBonusClient() {
           ))}
         </div>
         <p className="mt-2 text-xs text-faint">
-          네이버 신입 5,500만원~ / 평균 8,000만원~1.2억 / 시니어 1.5억+
+          2025년 사업보고서 1인 평균 급여 1억 4,600만원
         </p>
       </section>
 
@@ -74,13 +81,14 @@ export default function NaverBonusClient() {
           <Coins className="w-5 h-5 text-primary" />
           2단계 · PI (정기 인센티브) 평가
         </h2>
-        <p className="text-sm text-faint mb-3">연봉의 % 형태로 연 1회 지급.</p>
+        <p className="text-sm text-faint mb-3">2025년분 등급별 최소 비율</p>
         <div className="grid grid-cols-4 gap-2">
           {PI_SCENARIOS.map((s) => (
             <button
               key={s.value}
               type="button"
               onClick={() => setPiPercent(s.value)}
+              aria-pressed={piPercent === s.value}
               className={`p-3 rounded-xl border-2 text-left transition ${
                 piPercent === s.value
                   ? "border-primary bg-primary/10"
@@ -108,6 +116,7 @@ export default function NaverBonusClient() {
             <span className="text-sm font-bold">RSU 부여 주식 수 (주)</span>
             <NumberInput
               type="number"
+              allowNegative={false}
               value={rsuShares}
               onChange={(e) => setRsuShares(Number(e.target.value) || 0)}
               step="1"
@@ -131,6 +140,7 @@ export default function NaverBonusClient() {
             <span className="text-sm font-bold">네이버 주가 (원)</span>
             <NumberInput
               type="number"
+              allowNegative={false}
               value={stockPrice}
               onChange={(e) => setStockPrice(Number(e.target.value) || 0)}
               step="1000"
@@ -138,7 +148,7 @@ export default function NaverBonusClient() {
               className="w-full mt-2 p-3 rounded-lg border border-canvas-deep text-lg font-bold tabular-nums focus:outline-none focus:border-primary"
             />
             <div className="mt-2 grid grid-cols-4 gap-1">
-              {[200_000, 230_000, 260_000, 300_000].map((p) => (
+              {[140_000, 160_000, 180_000, 200_000].map((p) => (
                 <button
                   key={p}
                   type="button"
@@ -152,7 +162,7 @@ export default function NaverBonusClient() {
           </label>
         </div>
         <p className="mt-3 text-xs text-faint">
-          RSU 가치 = {rsuShares}주 × {(stockPrice / 10000).toFixed(0)}만원 ={" "}
+          RSU 가치 = {rsuShares}주 × {fmtStockPrice(stockPrice)} ={" "}
           <strong className="text-primary">{fmtManwon(calc.rsuValueWon)}</strong>
           {" "}(2025년 평균 RSU 1인당 약 2,765만원, 임원·핵심 인재 위주)
         </p>
@@ -162,6 +172,7 @@ export default function NaverBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -175,6 +186,7 @@ export default function NaverBonusClient() {
               </label>
               <input
                 type="range"
+                aria-label="추가 세액공제 가정 (%)"
                 min={0}
                 max={50}
                 step={5}
@@ -204,7 +216,7 @@ export default function NaverBonusClient() {
 
         <div className="grid sm:grid-cols-2 gap-3 mb-5">
           <ResultCard label="정기 PI" value={fmtManwon(calc.piWon)} sub={`= 연봉 × ${piPercent}%`} />
-          <ResultCard label="RSU 가치" value={fmtManwon(calc.rsuValueWon)} sub={`${rsuShares}주 × ${(stockPrice / 10000).toFixed(0)}만원`} />
+          <ResultCard label="RSU 가치" value={fmtManwon(calc.rsuValueWon)} sub={`${rsuShares}주 × ${fmtStockPrice(stockPrice)}`} />
         </div>
 
         <div className="rounded-xl bg-white border border-primary/30 p-5">
@@ -222,7 +234,7 @@ export default function NaverBonusClient() {
           <p className="text-2xl sm:text-3xl font-black tabular-nums">{fmtEok(calc.tax.net)}</p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
 
@@ -236,7 +248,7 @@ export default function NaverBonusClient() {
             <DeductItem label="고용보험" value={fmtManwon(calc.tax.empInsDelta)} />
           </div>
           <p className="mt-3 text-faint">
-            * RSU는 가득 시점 시가가 근로소득으로 과세. 코스피 상장주 매도 시 일반 직원은 양도세 비과세.
+            * RSU는 주식을 받는 날의 시가가 근로소득으로 과세됩니다. 대주주가 아니면 증권시장에서 팔 때 양도소득세는 없고 증권거래세와 농어촌특별세만 냅니다. 국민연금은 연봉이 상한(2026.7~2027.6 연 7,908만원)을 넘으면 0원입니다.
           </p>
         </details>
       </section>

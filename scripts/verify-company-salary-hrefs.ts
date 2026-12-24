@@ -12,7 +12,9 @@
 //  2. 쪽당 링크 ≤ 5 (행 5개 × 이 열 1개) 그리고 ≥ 1 (신입 총보상은 companyEntryAmounts 로 집합 등재)
 //  3. 클램프 누출 0 — 집합 최대를 넘는 총액에는 href 가 붙지 않는다 (특히 /salary/{최대})
 //  4. 스냅 오차 ≤ SALARY_HREF_MAX_GAP
+//  5. 직급 5개의 총액이 모두 0보다 큰 숫자 — NaN·0 은 href 가 null 이라 "평문 유지"로 세어져 통과했다
 import { allCompanies } from "../src/data/companies/index";
+import { companySalaryTableRow } from "../src/data/publicEntryPay";
 import { getStaticSalaryAmounts } from "../src/lib/salaryStaticParams";
 import { SALARY_HREF_MAX_GAP, salaryReportHref } from "../src/lib/salaryRedirect";
 import type { JobLevel } from "../src/types/company";
@@ -34,9 +36,12 @@ let textGap = 0;
 for (const c of allCompanies) {
   let perPage = 0;
   for (const rank of RANKS) {
-    const comp = c.salary[rank];
-    // CompanySalaryTable 의 행 총액 식과 동일 (기본급 + 인센티브 평균; 주식·사인온 제외)
-    const total = comp.base + (comp.incentive.avgAmount || 0);
+    // CompanySalaryTable 의 행 총액과 같은 함수 (공공기관 7곳의 신입 행은 공시 초임)
+    const total = companySalaryTableRow(c, rank).total;
+    if (!Number.isFinite(total) || total <= 0) {
+      errors.push(`${c.id}/${rank}: 총액이 올바른 금액이 아님 (${total})`);
+      continue;
+    }
     const href = salaryReportHref(total);
     if (href === null) {
       if (total > gridMax) textOverRange++;

@@ -110,15 +110,15 @@ describe("사실 정정 — 옛 오류 문구 재발 금지", () => {
     expect(oop).not.toContain("자동 환급");
   });
 
-  it("SK하이닉스 FAQ 답변에 9/16 가결 결과가 붙는다", () => {
+  it("SK하이닉스 FAQ 답변이 9/16 가결 결과로 답한다", () => {
     const faqs = extractGuideFaqs(bySlug("sk-hynix-bonus-renegotiation-sept-2026").content);
     const stale = faqs.find((f) => f.question.includes("예전처럼 전액 현금"));
-    expect(stale?.answer).toContain("9/16 업데이트");
+    expect(stale?.answer).toContain("9월 16일 가결된 수정안");
     expect(text("sk-hynix-ps-cash-vs-stock-scenarios-2026")).toContain("9/16");
   });
 
-  it("기준금리 현재값 3.00%(2026-08-27)", () => {
-    expect(text("mortgage-refinance-guide-2026")).toContain("3.00%");
+  it("기준금리 현재값 3.25%(2026-11-26)", () => {
+    expect(text("mortgage-refinance-guide-2026")).toContain("3.25%");
   });
 
   it("QnA — 연봉 1억 실수령·본인부담상한·청년도약계좌", () => {

@@ -72,16 +72,18 @@ export const metadata: Metadata = {
   // 2026-09-26 NAVER-01: 네이버 모바일·통합검색 파비콘이 파란 사각형+흰 네모(구 /icon 의 ₩ 글리프 누락)로
   // 굳어 있었다. 네이버 파비콘 가이드(searchadvisor.naver.com/guide/markup-favicon)는 href 절대 경로 필수,
   // 우선순위 shortcut icon > icon > /favicon.ico > apple-touch-icon — 그래서 shortcut icon 을 절대 URL 로 한 개
-  // 두고 icon·apple 도 절대 URL 로 바꾼다. 파일 URL 은 그대로(네이버: 파비콘 URL 을 자주 바꾸지 말 것).
+  // 두고 icon·apple 도 절대 URL 로 바꾼다. favicon.ico 주소는 바꾸지 않는다(네이버: 파비콘 URL 을 자주 바꾸지 말 것).
+  // favicon.svg·apple-touch-icon.png 의 ?v= 는 새 로고(2026-12-25)용 — 종전 응답이 1년 불변이라 이미 저장한 브라우저는
+  // 같은 주소로는 옛 그림을 계속 쓴다. 그림을 다시 바꿀 때만 날짜를 올린다.
   icons: {
     // Local QA must not fetch canonical icons; ordinary visitor URLs stay absolute.
     shortcut: [{ url: process.env.MSY_QA_MODE === "1" ? "/favicon.ico" : "https://www.moneysalary.com/favicon.ico" }],
     icon: [
       { url: process.env.MSY_QA_MODE === "1" ? "/favicon.ico" : "https://www.moneysalary.com/favicon.ico", sizes: "any" },
-      { url: process.env.MSY_QA_MODE === "1" ? "/favicon.svg" : "https://www.moneysalary.com/favicon.svg", type: "image/svg+xml" },
+      { url: process.env.MSY_QA_MODE === "1" ? "/favicon.svg" : "https://www.moneysalary.com/favicon.svg?v=20261225", type: "image/svg+xml" },
     ],
     // 아이폰 홈 화면은 투명 모서리를 검게 칠한다 → 모서리까지 파란 180×180 파일을 가리킨다(2026-12-25).
-    apple: [{ url: process.env.MSY_QA_MODE === "1" ? "/apple-touch-icon.png" : "https://www.moneysalary.com/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: process.env.MSY_QA_MODE === "1" ? "/apple-touch-icon.png" : "https://www.moneysalary.com/apple-touch-icon.png?v=20261225", sizes: "180x180", type: "image/png" }],
   },
   // src/app/manifest.json(매 요청 Worker 경유) → public/manifest.webmanifest 정적
   // 서빙 전환(2026-08-10, 요청 한도 대응). _routes.json 에서 Worker 우회 처리.

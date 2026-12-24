@@ -72,7 +72,7 @@ const REAL_ESTATE: CalculatorDef[] = [
  return {
  primary: { label: "예상 환급액", value: Math.round(credit), suffix: "원" },
  secondary: [{ label: "공제 한도 적용", value: cap, suffix: "원" }],
- note: "무주택 세대주, 한도 연 1,000만원. 총급여 5,500만 이하 17%, 5,500만 초과~8,000만 이하는 15% 적용(8,000만 초과는 대상 아님).",
+ note: "무주택 세대, 2026년 낸 월세 한도 1,000만원. 총급여 5,500만 이하 17%, 8,000만 이하 15%(초과는 대상 아님).",
  };
  },
  },
@@ -141,7 +141,7 @@ const REAL_ESTATE: CalculatorDef[] = [
  {
  slug: "moving-cost-quick",
  title: "이사 비용 추정",
- description: "거주 평수·이사 종류 → 평균 이사비",
+ description: "거주 평수·평당 단가 → 이사비 추정",
  category: "real-estate",
  categoryLabel: "부동산",
  keywords: ["이사 비용", "이사 견적"],
@@ -227,7 +227,7 @@ const REAL_ESTATE: CalculatorDef[] = [
  { label: "월세", value: monthly, suffix: "원" },
  { label: "전세가 유리한 차이", value: monthly - totalJeonse, suffix: "원" },
  ],
- note: "기회비용 5% 가정. 자기자본을 ETF 투자 시 수익률 적용.",
+ note: "자기자본의 기회비용은 연 5%로 가정.",
  };
  },
  },
@@ -258,7 +258,7 @@ const INSURANCE: CalculatorDef[] = [
  {
  slug: "auto-insurance-quick",
  title: "자동차보험 견적 추정",
- description: "차종·연령·운전경력 → 평균 보험료 추정",
+ description: "차량가·운전자 나이 → 보험료 추정",
  category: "insurance",
  categoryLabel: "보험",
  keywords: ["자동차보험", "자동차 보험료"],
@@ -273,14 +273,14 @@ const INSURANCE: CalculatorDef[] = [
  return {
  primary: { label: "예상 연 보험료", value: Math.round(yearly), suffix: "원" },
  secondary: [{ label: "월 환산", value: Math.round(yearly / 12), suffix: "원" }],
- note: "다이렉트 가입 시 -20~30% 절약 가능.",
+ note: "가정값 추정. 실제는 견적 확인.",
  };
  },
  },
  {
  slug: "life-insurance-needs",
  title: "생명보험 필요 보장액",
- description: "부양가족 비용 합계 → 종신보험 적정 보장액",
+ description: "연 소득 70% × 부양 기간 = 보장액",
  category: "insurance",
  categoryLabel: "보험",
  keywords: ["생명보험", "사망보험금"],
@@ -353,7 +353,7 @@ const INSURANCE: CalculatorDef[] = [
  {
  slug: "travel-insurance-quick",
  title: "여행자 보험 권장",
- description: "여행 일수·국가 → 보험료 추정",
+ description: "여행 일수 × 1일 보험료 추정",
  category: "insurance",
  categoryLabel: "보험",
  keywords: ["여행자보험", "여행 보험"],
@@ -401,7 +401,7 @@ const INSURANCE: CalculatorDef[] = [
  const monthly = age < 5 ? 70000 : age < 10 ? 80000 : 100000;
  return {
  primary: { label: "월 보험료 추정", value: monthly, suffix: "원" },
- note: "보장형 + 저축형 결합 상품 평균. 30세 만기 권장.",
+ note: "나이 구간별 가정값. 보장 범위에 따라 차이 큼.",
  };
  },
  },
@@ -483,7 +483,7 @@ const BUSINESS: CalculatorDef[] = [
  {
  slug: "business-cashflow-runway",
  title: "사업 자금 runway",
- description: "보유 자금 ÷ 월 burn rate = 유지 개월수",
+ description: "보유 자금 ÷ 월 지출 = 유지 개월수",
  category: "business",
  categoryLabel: "사업자",
  keywords: ["스타트업 runway", "자금 유지"],
@@ -509,7 +509,7 @@ const BUSINESS: CalculatorDef[] = [
  fields: [
  { name: "good", label: "성수기 월 수입", defaultValue: 8000000, suffix: "원" },
  { name: "low", label: "비수기 월 수입", defaultValue: 3000000, suffix: "원" },
- { name: "goodMonths", label: "성수기 개월", defaultValue: 6, suffix: "개월" },
+ { name: "goodMonths", label: "성수기 개월", defaultValue: 6, suffix: "개월", max: 12 },
  ],
  compute: ({ good, low, goodMonths }) => {
  const yearly = good * goodMonths + low * (12 - goodMonths);
@@ -676,7 +676,7 @@ const LIFE: CalculatorDef[] = [
  {
  slug: "currency-converter",
  title: "환율 환산",
- description: "원화 → USD (입력한 1USD당원화환율 적용)",
+ description: "원화 → USD (입력한 1USD당 환율 적용)",
  category: "currency",
  categoryLabel: "환율",
  keywords: ["환율 계산", "달러 환산"],
@@ -1015,7 +1015,7 @@ const FAMILY: CalculatorDef[] = [
  const yearly = monthly * 12 + 3000000;
  return {
  primary: { label: "1년차 양육비", value: yearly, suffix: "원" },
- note: "출산비·기저귀·분유·예방접종 등 평균 1,200만원/년 (영아).",
+ note: "월 비용 12개월분에 출산비 300만원을 더한 값.",
  };
  },
  },
@@ -1040,7 +1040,7 @@ const FAMILY: CalculatorDef[] = [
  {
  slug: "childcare-fee",
  title: "어린이집 보육료",
- description: "유형·시간 → 월 보육료",
+ description: "보육료 - 정부 지원금",
  category: "family",
  categoryLabel: "결혼육아",
  keywords: ["어린이집 비용", "보육료"],
@@ -1059,7 +1059,7 @@ const FAMILY: CalculatorDef[] = [
  {
  slug: "alimony-quick",
  title: "양육비 산정",
- description: "월 소득 ×나이별 가정 비율의 예시 (법원 기준표 미적용)",
+ description: "월 소득 × 나이별 가정 비율 예시 (법원 기준표 미적용)",
  category: "family",
  categoryLabel: "결혼육아",
  keywords: ["양육비", "이혼 양육비"],
@@ -1085,7 +1085,7 @@ const UNEMPLOYMENT: CalculatorDef[] = [
    title: "실업급여 간편 계산기",
    description: "이직 전 평균임금·근무기간으로 구직급여 즉시 계산",
    category: "salary",
-   categoryLabel: "세금/연봉",
+   categoryLabel: "연봉",
    keywords: ["실업급여", "구직급여", "실업급여 계산기", "실업급여 얼마"],
    // 사이트맵 lastmod(간이 계산기 유일한 날짜) — R5 CALC2 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
    publishedAt: "2026-11-18",
@@ -1117,7 +1117,9 @@ const UNEMPLOYMENT: CalculatorDef[] = [
      // 상·하한 정본: src/config/unemploymentBenefit.ts (상한 고시값 · 하한 최저시급 × 80% × 8시간)
      const UPPER_LIMIT = UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER;
      const LOWER_LIMIT = Math.round(unemploymentDailyLowerBound());
-     const dailyBenefit = Math.min(UPPER_LIMIT, Math.max(LOWER_LIMIT, Math.round(dailyAvg * 0.6)));
+     // 하한을 마지막에 적용한다 — 고용보험법 제46조 제2항은 60% 금액이 최저구직급여일액보다 낮으면 최저액을 준다.
+     // 2026년 값은 순서와 무관하지만, 2027년 이직자는 하한(68,480원)이 현행 상한(68,100원)보다 높다.
+     const dailyBenefit = Math.max(LOWER_LIMIT, Math.min(UPPER_LIMIT, Math.round(dailyAvg * 0.6)));
 
      // 소정급여일수 — 현행 고용보험법 별표1 (50세 미만 기준)
      // 가입기간 1년 미만 120 / 1~3년 150 / 3~5년 180 / 5~10년 210 / 10년 이상 240
@@ -1144,7 +1146,7 @@ const UNEMPLOYMENT: CalculatorDef[] = [
    explanation:
      "실업급여(구직급여)는 고용보험 가입자가 비자발적으로 이직(권고사직·계약만료 등)했을 때 지급됩니다. 이직 전 18개월 중 피보험 단위기간이 180일 이상이어야 합니다.",
    formula:
-     "구직급여 일액 = 이직 전 3개월 평균 일급 × 60% (상한 68,100원/하한 최저시급×80%×8시간=66,048원)",
+     "구직급여 일액 = 이직 전 3개월 평균 일급 × 60% (2026년 이직: 상한 68,100원, 하한 66,048원)",
    faqs: [
      {
        q: "실업급여 신청 방법은 어떻게 되나요?",
@@ -1160,11 +1162,11 @@ const UNEMPLOYMENT: CalculatorDef[] = [
      },
      {
        q: "실업급여는 한 달에 얼마나 받나요?",
-       a: "구직급여는 1일 단위로 계산해 실업인정일마다 지급하므로 월 금액은 일액에 그 기간의 일수를 곱한 값입니다. 2026년 이직자는 일액이 하한 66,048원에서 상한 68,100원 사이로 정해져 평균 월급이 높아도 상한을 넘지 못하고, 이 계산기의 기본값(평균 월급 300만원)에서는 하한이 적용되어 30일 기준 월 환산 수급액이 1,981,440원입니다.",
+       a: "구직급여는 1일 단위로 계산해 실업인정일마다 지급하므로 월 금액은 일액에 그 기간의 일수를 곱한 값입니다. 2026년 이직자는 일액이 하한 66,048원에서 상한 68,100원 사이로 정해져 평균 월급이 높아도 상한을 넘지 못하고, 이 계산기의 기본값(평균 월급 300만원)에서는 하한이 적용되어 30일 기준 월 환산 수급액이 1,981,440원입니다. 2027년 1월 1일 이후 이직자는 하한이 1일 68,480원(8시간 근무 기준)이며, 상한 조정은 고용보험법 시행령 공포를 확인한 뒤 반영합니다.",
      },
    ],
    caveats: [
-     "2026년 이직자 기준 상한 68,100원·하한 66,048원을 적용하며, 이직일이 2025년 이전이면 그 해의 상·하한이 적용되어 결과가 달라집니다.",
+     "2026년 이직자 기준 상한 68,100원·하한 66,048원을 적용하며, 이직일이 다른 해면 그 해의 상·하한이 적용되어 결과가 달라집니다.",
      "소정급여일수는 50세 미만 기준 120~240일만 반영하고, 50세 이상·장애인의 30일 가산(최대 270일)은 넣지 않았습니다.",
      "이직 전 18개월 중 피보험 단위기간 180일 이상, 비자발적 이직 등 수급 요건 충족 여부는 판단하지 않으며 자발적 이직은 원칙적으로 대상이 아닙니다.",
      "평균임금은 세전 기본급과 고정수당 기준의 어림값이며, 상여·연차수당 포함 여부와 일할 계산은 고용센터 산정과 다를 수 있습니다.",

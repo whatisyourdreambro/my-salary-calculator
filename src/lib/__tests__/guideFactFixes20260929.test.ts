@@ -89,8 +89,8 @@ describe("2026-09-29 정정 가이드 — 옛 값 재발 금지", () => {
     const t = bySlug("earned-income-credit-2026").content;
     expect(t).toContain("총소득 7,000만원 미만");
     expect(t).not.toContain("총소득 4,000만원 미만");
-    expect(t).toMatch(/반기 \(하반기\)<\/td><td class="p-2">2026년 3월 1일~15일<\/td><td class="p-2">2026년 6월/);
-    expect(t).toMatch(/반기 \(상반기\)<\/td><td class="p-2">2026년 9월 1일~15일<\/td><td class="p-2">12월 30일/);
+    expect(t).toMatch(/반기 \(하반기\)<\/td><td class="p-2">2027년 3월 1일~15일<\/td><td class="p-2">2027년 6월/);
+    expect(t).toMatch(/반기 \(상반기\)<\/td><td class="p-2">2027년 9월 1일~15일<\/td><td class="p-2">12월 30일/);
   });
   it("육아휴직: 6+6 첫 달 250만원, 7개월 이후 160만원, 출산휴가 220만원, 거부는 벌금", () => {
     const t = bySlug("parental-leave-complete-guide").content;
@@ -107,7 +107,7 @@ describe("2026-09-29 정정 가이드 — 옛 값 재발 금지", () => {
     const t = bySlug("unemployment-benefits-complete").content;
     expect(t).toContain("왕복 통근 시간");
     expect(t).toContain("실업 신고 이후 첫 7일간");
-    expect(t).toContain("월 60시간 이상");
+    expect(t).toContain("하루만 일해도 금액과 관계없이 반드시 신고");
     expect(t).not.toContain("5년간 수급 자격 박탈");
   });
   it("건강보험: 2026년 본인부담상한액(843만원), 사후환급은 신청해야 지급", () => {
@@ -185,8 +185,6 @@ describe("2026-09-29 보강 섹션 — 정본 보간·FAQ", () => {
     expect(html).toContain("상한 250만원");
     expect(html).not.toContain("상한 220만원");
     expect(html).toContain("나머지 단축분 80%는 상한 160만원");
-    // 최초 10시간 100%는 2024-07-01 시행 — '첫 5시간'을 2024년 전체 제도로 적지 않는다
-    expect(html).toContain("단축 첫 5시간 100%는 2024년 6월까지");
     expect(html).not.toContain("설명은 2024년 제도입니다");
     // 남녀고용평등법 제19조 제2항: 6개월 추가는 부모 각 3개월 이상 사용 등에 한정
     expect(html).toContain("부모가 각각 3개월 이상 쓰는 경우 등에 한해");

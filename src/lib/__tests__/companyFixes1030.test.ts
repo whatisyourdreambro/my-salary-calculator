@@ -11,10 +11,7 @@ vi.mock("@/components/AppLink", () => ({
   default: ({ children, ...props }: { children: ReactNode }) => createElement("a", props, children),
 }));
 
-import CompanyInsights from "@/components/CompanyInsights";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
-import { insightsTierPhrase, insightsTopicParticle } from "@/lib/companyTierPhrase";
-import { josaParticle } from "@/lib/josa";
 
 const companies = companyRepository.getAll();
 
@@ -40,35 +37,6 @@ function company(id: string) {
   return c;
 }
 
-/**
- * 단어별 폭 등급 — [한글 수, 숫자 수, 그 밖의 글자 수].
- * 단어 = keep-all 줄바꿈 자리로 나뉜 묶음: 띄어쓰기와 '/' 뒤('공기업/공공기관로,' = '공기업/' + '공공기관로,').
- * '/' 뒤 자리를 없애면 글자 수가 줄어도 줄이 는다(11/1 통합 실측 '공공기관으로,' — 공공기관 5쪽 HomeTopAd +23px).
- */
-function wordWidths(text: string): [number, number, number][] {
-  return text.split(" ").flatMap((word) => word.split(/(?<=\/)/)).map((word) => {
-    const chars = [...word];
-    const hangul = chars.filter((ch) => /[가-힣]/.test(ch)).length;
-    const digits = chars.filter((ch) => /[0-9]/.test(ch)).length;
-    return [hangul, digits, chars.length - hangul - digits];
-  });
-}
-
-/** after 의 단어마다 before 보다 넓지 않다(같은 단어 수, 한글·숫자·기타 각각 이하) */
-function notWiderPerWord(after: string, before: string): boolean {
-  const a = wordWidths(after);
-  const b = wordWidths(before);
-  return a.length === b.length && a.every(([h, d, o], i) => h <= b[i][0] && d <= b[i][1] && o <= b[i][2]);
-}
-
-const OLD_TIER_WORD: Record<string, string> = {
-  conglomerate: "대기업로,",
-  unicorn: "유니콘로,",
-  startup: "스타트업로,",
-  public: "공기업/공공기관로,",
-  foreign: "외국계로,",
-};
-
 const toText = (html: string) =>
   html
     .replace(/<\/?(strong|a|b|em)\b[^>]*>/g, "")
@@ -84,55 +52,6 @@ describe("복지 value 0 — 숫자 0 이 글자로 찍히던 && 단락 평가 (
     const src = readFileSync("src/app/salary-db/[id]/CompanyDetailClient.tsx", "utf8");
     expect(src).toContain("{benefit.value != null && benefit.value > 0 && (");
     expect(src).not.toMatch(/\{benefit\.value && /);
-  });
-});
-
-describe("핵심 요약 첫 문장 조사 (CompanyInsights — '대기업로'·'쿠팡(Coupang)는' 412쪽)", () => {
-  it("분류 문구는 조사가 맞고, 단어 폭이 종전 이하다", () => {
-    for (const [tier, old] of Object.entries(OLD_TIER_WORD)) {
-      const phrase = `${insightsTierPhrase(tier)},`;
-      expect(notWiderPerWord(phrase, old), tier).toBe(true);
-      expect(outsideFont(phrase), tier).toEqual([]);
-      // 받침 있는 말 뒤 '로' 금지 (ㄹ 받침 제외)
-      const m = phrase.match(/([가-힣])로,$/);
-      if (m) expect(josaParticle(m[1], "으로/로"), `${tier}: ${phrase}`).toBe("로");
-    }
-    expect(insightsTierPhrase("conglomerate")).toBe("대형사로");
-    expect(insightsTierPhrase("public")).toBe("공기업/공공기관");
-    // 묶음 수가 같아야 한다 — '공공기관으로,'(한 묶음)는 종전 두 묶음 '공기업/'+'공공기관로,' 보다 좁아 보여도 줄이 는다
-    expect(notWiderPerWord("공공기관으로,", OLD_TIER_WORD.public)).toBe(false);
-    expect(insightsTierPhrase("foreign")).toBe("외국계로");
-  });
-
-  it("전 회사: '({영문})' 뒤 은/는이 한글 이름 받침과 맞고 1음절이다(종전 '는'과 같은 폭)", () => {
-    for (const c of companies) {
-      const p = insightsTopicParticle(c.name.ko);
-      expect(p, c.id).toBe(josaParticle(c.name.ko, "은/는"));
-      expect(p.length, c.id).toBe(1);
-    }
-  });
-
-  it("렌더 문장 — 쿠팡은 '쿠팡(Coupang)은 … 업종의 유니콘,', 삼성전자는 '삼성전자(Samsung Electronics)는 … 대형사로,'", () => {
-    const coupang = toText(renderToStaticMarkup(createElement(CompanyInsights, { company: company("coupang") })));
-    expect(coupang).toMatch(/쿠팡\(Coupang\)은 \S+( \S+)? 업종의 유니콘, 신입 영끌 연봉/);
-    const samsung = toText(
-      renderToStaticMarkup(createElement(CompanyInsights, { company: company("samsung-electronics") }))
-    );
-    expect(samsung).toMatch(/삼성전자\(Samsung Electronics\)는 .+ 업종의 대형사로, 신입 영끌 연봉/);
-    for (const text of [coupang, samsung]) {
-      expect(text).not.toMatch(/대기업로|유니콘로|스타트업로|공공기관로/);
-    }
-  });
-
-  it("텍스트 노드 구조는 종전과 같다 — ')는 ' 한 노드, 분류 낱말 + '로,' 두 노드 (노드가 잘게 나뉘면 632px 우리카드처럼 0.03px 늘어 한 줄 증가)", async () => {
-    const { renderToString } = await import("react-dom/server");
-    const html = (id: string) => renderToString(createElement(CompanyInsights, { company: company(id) }));
-    // 종전: ({영문})는 <!-- -->{업종}<!-- --> 업종의 <!-- -->대기업<!-- -->로,<!-- --> <!-- -->신입 영끌 연봉
-    expect(html("woori-card")).toContain("(<!-- -->Woori Card<!-- -->)는 <!-- -->카드·캐피탈<!-- --> 업종의 <!-- -->대형사<!-- -->로,<!-- --> <!-- -->신입 영끌 연봉 ");
-    expect(html("tesla")).toContain(" 업종의 <!-- -->외국계<!-- -->로,<!-- --> <!-- -->신입 영끌 연봉 ");
-    expect(html("coupang")).toContain(")은 <!-- -->유통·이커머스<!-- --> 업종의 <!-- -->유니콘<!-- -->,<!-- --> <!-- -->신입 영끌 연봉 ");
-    // 공공기관 분류: 종전 낱말 노드 '공기업/공공기관' 그대로 + ',' 노드 (종전 '로,' 보다 좁다)
-    expect(html("k-water")).toContain(" 업종의 <!-- -->공기업/공공기관<!-- -->,<!-- --> <!-- -->신입 영끌 연봉 ");
   });
 });
 

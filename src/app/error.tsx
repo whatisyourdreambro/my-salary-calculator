@@ -19,10 +19,8 @@ export default function GlobalError({
   const router = useRouter();
 
   useEffect(() => {
-    // 콘솔 로그만 (외부 트래킹 서비스 없음 — Phase E에서 무료 endpoint 추가 예정)
-    if (typeof window !== "undefined") {
-      console.error("[GlobalError]", error.name, error.message, error.digest);
-    }
+    // 콘솔 로그만 남긴다(외부 오류 수집 서비스 없음)
+    console.error("[GlobalError]", error.name, error.message, error.digest);
     // 2026-09-25 CLIENT-01: 배포로 옛 청크가 404 → 새 HTML 로 1회 새로고침(60초에 1회, lib/chunkReload).
     // 이 화면에는 본문 광고가 없어 새로고침이 광고를 잃지 않는다.
     reloadOnceForChunkError(error);
@@ -56,7 +54,7 @@ export default function GlobalError({
           페이지를 불러올 수 없습니다
         </h1>
         <p className="text-muted-blue dark:text-canvas-300 mb-8 leading-relaxed">
-          일시적인 오류가 발생했습니다. 잠시 후 다시 시도해주세요.
+          일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.
           {error.digest && (
             <span className="block mt-2 text-xs text-faint-blue">
               오류 ID: {error.digest}

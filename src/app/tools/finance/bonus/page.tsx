@@ -478,7 +478,7 @@ export default function BonusCalculatorPage() {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold mb-5"
                 style={{ backgroundColor: "rgba(255,255,255,0.15)", color: "#FFFFFF" }}
               >
-                <span>💰</span>
+                <span aria-hidden="true">💰</span>
                 <span>{deductionSummary}</span>
               </div>
 
@@ -598,6 +598,8 @@ export default function BonusCalculatorPage() {
 
         {/* ── 세금 계산 상세 ── */}
         <button
+          type="button"
+          aria-expanded={showDetail}
           onClick={() => setShowDetail(!showDetail)}
           className="w-full flex items-center justify-between px-5 py-4 rounded-2xl mb-4 transition-all"
           style={{
@@ -631,7 +633,7 @@ export default function BonusCalculatorPage() {
                 <div className="px-6 py-4 flex items-center gap-2" style={{ backgroundColor: "#0145F2" }}>
                   <Zap size={14} style={{ color: "rgba(255,255,255,0.8)" }} />
                   <h3 className="font-black text-sm" style={{ color: "#FFFFFF" }}>
-                    2026 연간 소득세 차이 계산 (간이 모델)
+                    {CURRENT_RATES_YEAR} 연간 소득세 차이 계산 (간이 모델)
                   </h3>
                 </div>
 
@@ -645,7 +647,7 @@ export default function BonusCalculatorPage() {
                     { step: "⑥", label: "근로소득세액공제",        value: "-" + fmt(r.creditNew) + "원",    sub: "총급여 구간별 한도 적용" },
                     { step: "⑦", label: "결정세액 (합산 후)",      value: fmt(r.taxAfterBonus) + "원",      sub: "실납부 소득세" },
                     { step: "⑧", label: "성과급 귀속 소득세",      value: fmt(r.bonusIncomeTax) + "원",     sub: "합산전후 세액 차이" },
-                    { step: "⑨", label: "지방소득세 (×10%)",       value: fmt(r.localTax) + "원",           sub: "주민세" },
+                    { step: "⑨", label: "지방소득세 (×10%)",       value: fmt(r.localTax) + "원",           sub: "소득세의 10%" },
                     { step: "⑩", label: "한계세율 구간",            value: r.marginalRate + "%",             sub: "성과급 가산 구간 최고 세율" },
                   ].map((row, i) => (
                     <div
@@ -803,7 +805,7 @@ function BonusComparison({
         </div>
         <div>
           <h2 className="font-black text-lg" style={{ color: "#0A1829", letterSpacing: "-0.03em" }}>성과급 비교하기</h2>
-          <p className="text-xs" style={{ color: "#526176" }}>본인 공제만 적용한 연간 간이 모델 비교</p>
+          <p className="text-xs" style={{ color: "#526176" }}>본인 공제만 적용한 예시 금액 비교</p>
         </div>
       </div>
 
@@ -840,14 +842,14 @@ function BonusComparison({
           <motion.div key={activeGroup} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
             {rows.map((row, i) => {
               const barPct = (row.res.netBonus / maxNet) * 100;
-              const isTop = row.res.netBonus === Math.max(...rows.map((r) => r.res.netBonus));
+              const isTop = row.res.netBonus === maxNet;
               return (
                 <div key={row.label} style={{ borderBottom: i < rows.length - 1 ? "1px solid #EDF1F5" : "none", backgroundColor: row.isBase ? "#0145F208" : "transparent" }}>
                   <div className="grid grid-cols-12 gap-1 px-4 py-3.5 items-center">
                     <div className="col-span-2 flex items-center gap-1">
                       <span className="text-xs font-black" style={{ color: "#0A1829" }}>{row.label}</span>
                       {row.isBase && <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full" style={{ backgroundColor: "#0145F2", color: "#FFF" }}>나</span>}
-                      {isTop && !row.isBase && <span className="text-[11px]">🏆</span>}
+                      {isTop && !row.isBase && <span className="text-[11px]" aria-hidden="true">🏆</span>}
                     </div>
                     <div className="col-span-3 text-right">
                       <span className="text-xs font-bold tabular-nums" style={{ color: "#526176" }}>{toEok(row.bonus)}</span>
@@ -912,7 +914,7 @@ function BonusComparison({
 const GLOSSARY_TERMS = [
   { term: "성과급 (Performance Bonus)",   emoji: "🎯", def: "개인·팀·회사의 목표 달성도에 따라 기본급 외 추가 지급되는 변동 급여. 취업규칙·근로계약서에 명시된 경우 지급 의무가 생깁니다.", tip: "근로계약서에 지급 기준이 명시되면 회사가 임의 삭감 불가. 계약 시 반드시 확인하세요." },
   { term: "인센티브 (Incentive)",          emoji: "💡", def: "목표 달성을 독려하기 위한 변동 보상. 영업직 실적 비례 보상을 자주 가리키며, 근로소득으로 분류되어 누진세 적용을 받습니다.", tip: "성과급을 포함한 연간 소득과 공제 조건을 함께 확인하세요." },
-  { term: "PS (이익배분제)",               emoji: "📊", def: "회사 영업이익 일부를 직원과 나누는 제도. 회사 전체 실적이 좋아야 지급됩니다. IT 대기업·외국계에서 많이 운영합니다.", tip: "PS는 매년 지급 여부가 달라지므로 생활비 계획에 고정 수입으로 반영하면 위험합니다." },
+  { term: "PS (이익배분제)",               emoji: "📊", def: "회사 영업이익 일부를 직원과 나누는 제도. 회사 전체 실적이 좋아야 지급됩니다.", tip: "PS는 매년 지급 여부가 달라지므로 생활비 계획에 고정 수입으로 반영하면 위험합니다." },
   { term: "누진세 (Progressive Tax)",      emoji: "📈", def: "소득이 많을수록 더 높은 세율이 적용되는 구조. 성과급이 클수록 합산 과세표준이 높아져 한계세율 구간이 올라갑니다. 한국은 6%~45% 8단계.", tip: "성과급에 따른 세금 차이는 기존 과세급여와 공제 조건에 따라 달라집니다." },
   { term: "한계세율 (Marginal Rate)",       emoji: "⚠️", def: "추가 소득 1원에 적용되는 가장 높은 세율. 성과급을 합산한 과세표준의 최고 구간 세율이며, 성과급 전체에 일률적으로 적용하는 비율은 아닙니다.", tip: "한계세율은 성과급 전체의 세금 비율이나 보험료를 포함한 총 공제율과 다릅니다." },
   { term: "총 공제율",                       emoji: "🔢", def: "성과급 대비 추정 소득세·지방소득세와 근로자 보험료 합계의 비율입니다. 보험료가 포함되므로 소득세율과 다릅니다.", tip: "총 공제율 20%라면 성과급 1,000만원에서 세금·보험료 합계 200만원을 뺀 예상액은 800만원입니다." },
@@ -940,9 +942,9 @@ function BonusGlossary() {
           const isOpen = openIdx === i;
           return (
             <motion.div key={g.term} layout className="rounded-2xl overflow-hidden" style={{ border: `1.5px solid ${isOpen ? "#0145F2" : "#DDE4EC"}`, backgroundColor: "#FFFFFF" }}>
-              <button onClick={() => setOpenIdx(isOpen ? null : i)} className="w-full flex items-center justify-between px-5 py-4 text-left">
+              <button type="button" aria-expanded={isOpen} onClick={() => setOpenIdx(isOpen ? null : i)} className="w-full flex items-center justify-between px-5 py-4 text-left">
                 <div className="flex items-center gap-3">
-                  <span className="text-xl">{g.emoji}</span>
+                  <span className="text-xl" aria-hidden="true">{g.emoji}</span>
                   <span className="text-sm font-black" style={{ color: isOpen ? "#0145F2" : "#0A1829" }}>{g.term}</span>
                 </div>
                 <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 transition-all" style={{ backgroundColor: isOpen ? "#0145F2" : "#EDF1F5", transform: isOpen ? "rotate(180deg)" : "none" }}>

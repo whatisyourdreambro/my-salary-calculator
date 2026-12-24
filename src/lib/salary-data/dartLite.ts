@@ -7,9 +7,9 @@
 // 게이팅 원칙 (compare 413 색인 거부 교훈 — thin·중복 페이지 방지):
 // - fiscalYear 2025 + 플래그 없음 + 상장(stockCode 보유)만.
 // - 기존 /salary-db/[id] 보유 회사(corpCodeMap 등재 corp)는 제외 — 같은 회사
-//   두 URL 카니발 방지. corp 중복(구법인) 대비 회사명 정규화 2차 가드 병행.
-// - 직원 500명 이상 중 직원 수 상위 150 ∪ 평균연봉 상위 150 ≈ 200곳 (Phase 1).
-//   색인률(28일, 60% 게이트) 통과 시 Phase 2에서 코호트 상수만 확대.
+//   두 URL 카니발 방지. corp 중복(구법인) 대비 회사명 정규화 2차 가드 병행(시험이 고정한다).
+// - 어느 회사에 쪽이 있는지는 listedStockCodes.ts 목록이 정한다(2026-12-25 고정) —
+//   숫자를 바로잡아도 공개된 주소가 사라지거나 새로 생기지 않는다.
 // - generateStaticParams·sitemap 이 이 파일 하나를 공유 — 코호트 밖 URL 은 404.
 
 import {
@@ -17,7 +17,7 @@ import {
   DART_DATA_DATE,
   type DartDisclosedEntry,
 } from "@/data/dart/dartDisclosed";
-import { corpCodeMap } from "@/data/dart/corpCodeMap";
+import { LISTED_STOCK_CODES } from "@/data/dart/listedStockCodes";
 import { mapKsicToIndustry } from "@/data/dart/ksicToIndustry";
 import { getIndustryMeta } from "./industryTaxonomy";
 import { companyRepository } from "./CompanyRepository";
@@ -35,10 +35,6 @@ export const DART_LITE_DATE = DART_DATA_DATE;
 export const DART_LITE_PAGE_MODIFIED =
   DART_LITE_DATE >= TAX_TABLE_EFFECTIVE_DATE ? DART_LITE_DATE : TAX_TABLE_EFFECTIVE_DATE;
 
-/** Phase 1 코호트 게이트 — Phase 2 확대 시 이 상수만 조정 */
-const EMPLOYEE_MIN = 500;
-const TOP_BY_EMPLOYEE = 150;
-const TOP_BY_SALARY = 150;
 /** 현행(primary) 사업연도 — 매년 4월 DART 갱신 시 이 상수만 올린다 */
 const PRIMARY_FISCAL_YEAR = "2025";
 
@@ -122,12 +118,6 @@ for (const [id, list] of industryGroups) {
   }
 }
 
-// ── 카니발 가드 ──
-const mappedCorps = new Set(Object.values(corpCodeMap).map((e) => e.corpCode));
-const existingNames = new Set(
-  companyRepository.getAll().map((c) => normName(c.name.ko))
-);
-
 // ── 회사 상세 링크 해석 (dedupe 생존 id 승계) ──
 // src/data/companies/index.ts 의 dedupeCompanies 는 "한글명 중복"을 이유로
 // 회사 50곳을 제거한다(첫 등장만 유지). corpCodeMap 은 제거된 쪽 id 를 그대로
@@ -184,31 +174,12 @@ function toLite(d: DartDisclosedEntry): DartLiteCompany {
   };
 }
 
-/** Phase 1 코호트 — 평균연봉 내림차순 정렬 */
-export const listedCohort: DartLiteCompany[] = (() => {
-  const pool = listedEligible.filter(
-    (d) =>
-      !mappedCorps.has(d.corpCode) &&
-      !existingNames.has(normName(d.corpNameKo)) &&
-      d.employeeCount >= EMPLOYEE_MIN
-  );
-  const byEmp = [...pool]
-    .sort((a, b) => b.employeeCount - a.employeeCount)
-    .slice(0, TOP_BY_EMPLOYEE);
-  const bySal = [...pool]
-    .sort((a, b) => b.avgSalaryManwonRaw - a.avgSalaryManwonRaw)
-    .slice(0, TOP_BY_SALARY);
-  const seen = new Set<string>();
-  const merged: DartDisclosedEntry[] = [];
-  for (const d of [...bySal, ...byEmp]) {
-    if (seen.has(d.stockCode)) continue;
-    seen.add(d.stockCode);
-    merged.push(d);
-  }
-  return merged
-    .map(toLite)
-    .sort((a, b) => b.avgSalaryManwon - a.avgSalaryManwon);
-})();
+/** 쪽이 있는 상장사 — 평균연봉 내림차순. 목록에 있어도 올해 공시가 없거나 걸러진 회사는 빠진다(시험이 219곳을 확인) */
+const listedPages = new Set(LISTED_STOCK_CODES);
+export const listedCohort: DartLiteCompany[] = listedEligible
+  .filter((d) => listedPages.has(d.stockCode))
+  .map(toLite)
+  .sort((a, b) => b.avgSalaryManwon - a.avgSalaryManwon);
 
 const cohortByStock = new Map(listedCohort.map((c) => [c.stockCode, c]));
 

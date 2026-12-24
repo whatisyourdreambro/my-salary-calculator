@@ -184,13 +184,9 @@ export default function CompanyDisclosedSalary({
 
         <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300 mb-3">
           {koName}의 공시 기준 평균연봉(사업연도 {d.fiscalYear})은{" "}
-          {d.avgSalaryManwon.toLocaleString("ko-KR")}만원입니다. 금융감독원
-          전자공시(DART) 사업보고서·공공기관 알리오 등 공식 공시(또는 이를
-          인용한 언론 보도)에 기반한 값으로, 임원 제외 여부·성과급 포함 범위
-          등 산정 기준은 출처에 따라 다를 수 있습니다{dartGapClause}. 위 직급별 연봉표는
-          신입~임원 직급 구조로 나눈 머니샐러리 DB 추정치라, 전 직급·전
-          연차를 한 번에 평균 낸 공시 수치와는 차이가 날 수 있습니다 — 두
-          수치를 함께 보면 실제 수준을 더 정확히 가늠할 수 있습니다.
+          {d.avgSalaryManwon.toLocaleString("ko-KR")}만원{dartGapClause}입니다. 모든 직급과 연차를
+          합친 평균이라 위 직급별 연봉표(머니샐러리 추정치)와 차이가 날 수 있습니다. 임원·성과급을
+          포함하는 범위는 출처마다 다릅니다.
         </p>
 
         {d.note && (

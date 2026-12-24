@@ -1,8 +1,4 @@
-import {
- PENSION_BASE_2026,
- earnedIncomeDeduction2026,
- calcIncomeTax2026,
-} from "@/lib/taxConstants2026";
+import { PENSION_BASE_2026 } from "@/lib/taxConstants2026";
 // 4대보험 요율은 현행 포인터 — 1/1 연도 전환 시 src/config/currentRates.ts 한 줄로 반영 (2026-09-25 N3)
 import { CURRENT_INSURANCE_RATES } from "@/config/currentRates";
 import { estimateAnnualIncomeTax2026 } from "@/lib/bonusTaxCalc";
@@ -27,49 +23,13 @@ export const EXCHANGE_RATES: Record<CountryCode, number> = {
  UK: 0.0006, // 1 KRW = 0.0006 GBP
 };
 
-// Purchasing Power Parity (Cost of Living Index, roughly)
-// Higher means more expensive. Baseline US=1.0
-export const PPP_INDEX: Record<CountryCode, number> = {
- KR: 0.75, // Korea is cheaper than US
- US: 1.0,
- JP: 0.85,
- SG: 1.1, // Singapore is expensive
- UK: 0.9,
-};
-
-export const COUNTRY_NAMES: Record<CountryCode, { name: string; flag: string }> = {
- KR: { name: "South Korea", flag: "🇰🇷" },
- US: { name: "United States (CA)", flag: "🇺🇸" },
- JP: { name: "Japan", flag: "🇯🇵" },
- SG: { name: "Singapore", flag: "🇸🇬" },
- UK: { name: "United Kingdom", flag: "🇬🇧" },
-};
-
-// ─────────────────────────────────────────────────────────────
-// KR helpers (2026) — flat-tax / salary-converter 페이지에서 재사용
-// ─────────────────────────────────────────────────────────────
-
-// 근로소득공제 (2026 표준 구간, 한도 2,000만원) — taxConstants2026 정본 위임
-export function earnedIncomeDeduction(grossAnnual: number): number {
- if (grossAnnual <= 0) return 0;
- return earnedIncomeDeduction2026(grossAnnual);
-}
-
-// 한국 소득세 누진세율 (2026, 8구간 6~45%) — taxConstants2026 정본 위임
-export function calcKrProgressiveTax(taxable: number): number {
- return calcIncomeTax2026(taxable);
-}
-
-// 국민연금 기준소득월액 상한 (2026.7~2027.6): 월 659만원 — 정본 재수출
-export const KR_PENSION_MONTHLY_CAP = PENSION_BASE_2026.MAX_MONTHLY;
-
 // 4대보험 본인부담 합계 — 요율은 현행 포인터(CURRENT_INSURANCE_RATES, 지금은 2026 정본)
 export function krSocialInsurance(grossAnnual: number): number {
  if (grossAnnual <= 0) return 0;
- // 기준소득월액 상·하한 클램프 (하한 41만 — 2026.7 갱신, taxConstants2026 정본)
+ // 기준소득월액 상·하한 클램프 (2026.7~2027.6: 41만~659만원, taxConstants2026 정본)
  const pensionBase = Math.min(
  Math.max(grossAnnual / 12, PENSION_BASE_2026.MIN_MONTHLY),
- KR_PENSION_MONTHLY_CAP
+ PENSION_BASE_2026.MAX_MONTHLY
  );
  const pension = pensionBase * 12 * CURRENT_INSURANCE_RATES.NATIONAL_PENSION;
  const health = grossAnnual * CURRENT_INSURANCE_RATES.HEALTH_INSURANCE;

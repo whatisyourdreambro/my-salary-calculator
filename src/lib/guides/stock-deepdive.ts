@@ -26,8 +26,8 @@ const samsungStock2026 = `
 <h3 class="text-xl font-bold mt-8 mb-3">1. HBM3E 12단 양산과 엔비디아 공급망 진입</h3>
 <p>
  메모리 부문에서 삼성의 최대 약점은 HBM 시장 후발주자라는 점이었습니다.
- 그러나 2025년 4분기 HBM3E 12단 제품의 엔비디아 퀄(품질) 통과 이후, 2026년 1분기부터 본격 출하가 시작될 것으로 시장은 기대하고 있습니다.
- SK하이닉스가 점유한 HBM 매출의 약 30% 수준을 삼성이 가져온다면 메모리 영업이익은 분기당 5조원 이상의 추가 기여가 가능합니다.
+ 그러나 2025년 4분기 HBM3E 12단 제품의 엔비디아 퀄(품질) 통과에 이어, 2026년 2월 12일 HBM4 양산 출하를 발표했습니다.
+ HBM 시장 점유율을 얼마나 되찾는지가 메모리 영업이익을 가르는 변수입니다.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">2. 파운드리 2nm GAA 공정의 수율 정상화</h3>
@@ -40,7 +40,7 @@ const samsungStock2026 = `
 <h3 class="text-xl font-bold mt-8 mb-3">3. 자사주 매입·소각 정책의 지속 여부</h3>
 <p>
  2024~2025년에 진행된 자사주 매입·소각은 EPS 개선에 직접 기여했습니다.
- 2026년에도 같은 규모의 환원 정책이 이어질지가 외국인 수급에 큰 영향을 줄 것입니다.
+ 2026년 8월에는 90조~110조원 환원을 발표했습니다.
  분기별 실적 발표 때마다 환원 정책 발표 여부를 체크하는 습관이 필요합니다.
 </p>
 
@@ -80,7 +80,7 @@ const samsungStock2026 = `
 <ul class="space-y-3 mt-4">
  <li><strong>① 적립식 매수가 답:</strong> 단기 등락이 큰 종목이므로 매월 일정 금액으로 분할 매수하면 평단을 안정적으로 유지할 수 있습니다.</li>
  <li><strong>② ISA·연금저축 활용:</strong> ISA 비과세 한도(수익 200만원·서민형 400만원, 납입한도 연 2,000만원·총 1억원) 안에서 배당 등 과세 수익을 비과세로 받을 수 있습니다.</li>
- <li><strong>③ 자사주 직원 가산 혜택:</strong> 삼성전자 직원이라면 우리사주 매입가가 시장가 대비 할인되므로 별도 분석이 필요합니다 (관련 가이드 참고).</li>
+ <li><strong>③ 자사주 직원 가산 혜택:</strong> 삼성전자 직원이라면 성과급을 자사주로도 받으므로 별도 분석이 필요합니다 (관련 가이드 참고).</li>
 </ul>
 
 ${DISCLAIMER_HTML}
@@ -220,14 +220,14 @@ const skHynixStock2026 = `
 
 <h3 class="text-xl font-bold mt-8 mb-3">1. HBM3E·HBM4 로드맵의 1년 선행</h3>
 <p>
- HBM3E 8단·12단을 가장 먼저 양산했고, HBM4도 2026년 하반기 양산을 목표로 하고 있습니다.
+ HBM3E 8단·12단을 가장 먼저 양산했고, HBM4도 2025년 9월 양산 체제를 갖췄습니다.
  엔비디아·AMD 등 주요 AI 가속기 고객사와의 공동 개발 관계가 견고하다는 점이 점유율 방어의 1선입니다.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">2. 마진율의 압도적 우위</h3>
 <p>
  일반 DRAM 대비 HBM은 평균 5~7배의 단위 가격을 받습니다.
- SK하이닉스의 HBM 매출 비중이 메모리 매출의 30%를 넘어서면서 영업이익률이 30~40% 수준까지 회복됐습니다.
+ SK하이닉스의 HBM 매출 비중이 메모리 매출의 30%를 넘었고 2025년 영업이익률은 49%였습니다.
  이는 메모리 업계 역사상 매우 이례적인 수치입니다.
 </p>
 
@@ -310,7 +310,7 @@ const skHynixEmployeeBonus = `
   <h4 class="font-bold mb-2">PS (Profit Sharing)</h4>
   <p class="text-sm text-muted-foreground mb-2">회사 영업이익 기반. 연 1회(보통 1~2월) 지급.</p>
   <ul class="text-xs space-y-1">
-   <li>· 호황기: 연봉의 30~50%</li>
+   <li>· 호황기: 연봉의 50%+</li>
    <li>· 평균: 연봉의 10~20%</li>
    <li>· 불황기: 0~5% 또는 미지급</li>
   </ul>
@@ -354,15 +354,15 @@ const skHynixEmployeeBonus = `
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">PI (월 기본급 200%)</td>
-    <td class="p-3">약 970만원</td>
-    <td class="p-3">약 1,420만원</td>
-    <td class="p-3">약 2,000만원</td>
+    <td class="p-3">약 580만원</td>
+    <td class="p-3">약 850만원</td>
+    <td class="p-3">약 1,200만원</td>
    </tr>
    <tr class="border-t border-border bg-primary/5">
     <td class="p-3 font-bold">총 보상</td>
-    <td class="p-3 font-bold">9,670만원</td>
-    <td class="p-3 font-bold">1억 4,170만원</td>
-    <td class="p-3 font-bold">2억원</td>
+    <td class="p-3 font-bold">9,280만원</td>
+    <td class="p-3 font-bold">1.36억원</td>
+    <td class="p-3 font-bold">1.92억원</td>
    </tr>
   </tbody>
  </table>
@@ -442,7 +442,7 @@ const semiconductorCycle2026 = `
 
 <h2 class="mt-12 text-2xl font-bold text-primary">💡 단계별 직장인 자산 전략</h2>
 
-<h3 class="text-xl font-bold mt-8 mb-3">정점 구간(현재 추정)에서의 행동 원칙</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">정점 구간에서의 행동 원칙</h3>
 <ul class="space-y-3">
  <li><strong>① 자사주 비중 점검:</strong> 평가액 기준 금융자산의 30% 초과 시 일부 매도 검토.</li>
  <li><strong>② PS 일부를 안전 자산으로:</strong> 호황기 PS의 30% 이상은 채권형 ETF·예금에 분산.</li>
@@ -450,14 +450,14 @@ const semiconductorCycle2026 = `
  <li><strong>④ 비현금성 자산 평가:</strong> 우리사주 보호예수가 풀리는 시기를 캘린더에 등록.</li>
 </ul>
 
-<h3 class="text-xl font-bold mt-8 mb-3">조정 구간(향후 1~2년 가능성)에서의 행동 원칙</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">조정 구간에서의 행동 원칙</h3>
 <ul class="space-y-3">
  <li><strong>① 적립식 매수 지속:</strong> 주가가 빠질수록 평단을 낮출 기회. 단, 회사 펀더멘털이 깨지지 않았을 때만.</li>
  <li><strong>② PS 0 가정한 가계 운영:</strong> 기본급으로만 고정비를 충당할 수 있는 구조 유지.</li>
  <li><strong>③ 글로벌 분산:</strong> 한국 메모리 외 미국 빅테크·소비재 ETF로 분산하면 사이클 충격 완화.</li>
 </ul>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📊 사이클별 주가/PS 패턴 (역사적 평균)</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📊 사이클별 주가/PS 패턴 (예시)</h2>
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
   <thead class="bg-secondary">
@@ -625,7 +625,7 @@ ${DISCLAIMER_HTML}
 const chipStockTax = `
 <p class="lead">
  직장인이 삼성전자나 SK하이닉스 주식을 일반 증권 계좌로 직접 매수해 보유하다 매도하면 대주주만이 과세 대상이 될 수 있습니다.
- (현재 한국 주식 양도소득세는 대주주 기준이며, 2026년 정책 변동 가능성이 있어 본 가이드는 일반 원칙 위주로 정리합니다.)
+ (한국 주식 양도소득세는 대주주 기준이며, 본 가이드는 일반 원칙 위주로 정리합니다.)
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📚 한국 주식 양도소득세의 기본 구조</h2>
@@ -649,7 +649,7 @@ const chipStockTax = `
 <p>
  ISA(개인종합자산관리계좌)는 연 2,000만원, 누적 1억까지 납입액 한도가 있습니다.
  일반 직장인이 삼성전자/SK하이닉스를 ISA 밖에서 매매해도 매매차익은 비과세입니다.
- 단, 만기 3년 이상 유지 조건과 출금 제한이 있습니다.
+ 단, 3년 이상 유지해야 세제 혜택을 받습니다.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">전략 2. 연금저축펀드/IRP의 ETF 매매</h3>
@@ -699,9 +699,9 @@ const kospiLeaderStrategy = `
  본 가이드는 적립식과 일시매수 전략을 비교하고, 직장인 자산 비중 가이드라인을 제시합니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">⚖️ 적립식 vs 일시매수: 백테스트 결과</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">⚖️ 적립식 vs 일시매수: 특징 비교</h2>
 
-<p>과거 10년 데이터(2015~2025) 기반 단순 시뮬레이션:</p>
+<p>실제 수익률 측정이 아닌 일반적인 특징입니다:</p>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">

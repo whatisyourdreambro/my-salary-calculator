@@ -7,9 +7,17 @@
 // layout이 아니라 각 페이지가 주입 — 2026-08-07)
 
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, itemListLd } from "@/lib/structuredData";
 import SalaryDbClient, { type CompanyIndexItem } from "./SalaryDbClient";
+
+// 표준 업종으로 묶으면 뜻이 달라지는 원문만 따로 적는다 (HD현대·SK스퀘어 지주회사, KIST 같은 연구기관)
+const HUB_INDUSTRY_KO: Record<string, string> = {
+ Holding: "지주회사",
+ "Investment Holding": "투자 지주회사",
+ "R&D": "연구개발",
+};
 
 export default function SalaryDBPage() {
  const companies: CompanyIndexItem[] = companyRepository.getAll().map((c) => ({
@@ -31,6 +39,11 @@ export default function SalaryDBPage() {
  incentiveTarget: c.salary.entry.incentive.target,
  weeklyHoursReal: c.workLife.weeklyHours.real,
  }));
+
+ // 업종 원문(영문) → 한국어 라벨. 회사마다 넣지 않고 서로 다른 원문만 한 번씩 넘긴다(HTML 크기).
+ const industryKo = Object.fromEntries(
+ [...new Set(companies.map((c) => c.industry))].map((raw) => [raw, HUB_INDUSTRY_KO[raw] ?? industryLabelKo(raw)])
+ );
 
  // 목록 페이지 ItemList 구조화데이터 — 신입 영끌 상위 30개사만 (국내 기준,
  // 글로벌 기업 제외 — "회사명 연봉" SERP 리치결과·사이트링크 기회)
@@ -60,7 +73,7 @@ export default function SalaryDBPage() {
  itemListLd({ name: "회사별 연봉 데이터베이스", items: top30 }),
  ]}
  />
- <SalaryDbClient companies={companies} />
+ <SalaryDbClient companies={companies} industryKo={industryKo} />
  </>
  );
 }

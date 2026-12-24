@@ -106,7 +106,7 @@ export default function YearEndBonusTaxClient() {
           </p>
           <p className="text-3xl font-black text-navy mb-2">{fmt(result.netA)}원</p>
           <p className="text-xs text-destructive mb-2 font-bold">
-            세금 -{fmt(result.totalA)}원 ({result.rateA.toFixed(1)}%)
+            공제 -{fmt(result.totalA)}원 ({result.rateA.toFixed(1)}%)
           </p>
           <p className="text-xs text-muted-blue">올해 연봉에 합산 과세</p>
         </div>
@@ -129,7 +129,7 @@ export default function YearEndBonusTaxClient() {
           </p>
           <p className="text-3xl font-black text-navy mb-2">{fmt(result.netB)}원</p>
           <p className="text-xs text-destructive mb-2 font-bold">
-            세금 -{fmt(result.totalB)}원 ({result.rateB.toFixed(1)}%)
+            공제 -{fmt(result.totalB)}원 ({result.rateB.toFixed(1)}%)
           </p>
           <p className="text-xs text-muted-blue">다음해 연봉에 합산 과세</p>
         </div>

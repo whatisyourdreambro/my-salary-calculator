@@ -46,6 +46,12 @@ vi.mock("@/components/AdPlacement", () => {
     SidebarAd: ad("sidebar"),
   };
 });
+// 이 파일은 확정 전(예상) 문구를 고정한다 — 확정표를 넣은 뒤에도 null 로 강제해 계속 돈다. 확정 문구는 pay2027ConfirmedSlot.test.ts 가 본다.
+vi.mock("@/lib/payTablesFull2027", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/payTablesFull2027")>()),
+  PAY_FULL_2027: null,
+  PAY_2027_CONFIRMED: false,
+}));
 vi.mock("@/components/CoupangBanner", () => ({ default: () => createElement("div", { "data-test-ad": "coupang" }) }));
 vi.mock("@/components/ShareButtons", () => ({ default: () => null }));
 vi.mock("@/components/RelatedCalculators", () => ({ default: () => null }));

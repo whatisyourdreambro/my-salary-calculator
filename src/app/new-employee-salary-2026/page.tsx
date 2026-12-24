@@ -15,6 +15,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import { allCompanies } from "@/data/companies";
 import { companyCountKo } from "@/config/site";
 import { formatSalaryKorean } from "@/lib/companyContentBuilder";
+import { companyDisplayTier, displayTierBadge } from "@/lib/companyDisplayTier";
 import type { CompanyProfile } from "@/types/company";
 
 export const dynamic = "force-static";
@@ -59,6 +60,14 @@ const TIER_LABEL_KO: Record<CompanyProfile["tier"], string> = {
  public: "공기업",
 };
 
+const byTotalEntryDesc = (a: CompanyProfile, b: CompanyProfile) => totalEntry(b) - totalEntry(a);
+
+// 신입 영끌 TOP 50 자동 집계 — 국내 기업 기준 (글로벌 기업은 순위 왜곡 방지 위해 제외)
+const top50 = allCompanies
+ .filter((c) => !c.isGlobal)
+ .sort(byTotalEntryDesc)
+ .slice(0, 50);
+
 const FAQ_ITEMS = [
  {
  question: "신입 초봉에서 '영끌'은 어떤 의미인가요?",
@@ -68,7 +77,10 @@ const FAQ_ITEMS = [
  {
  question: "초봉이 가장 높은 신입 회사는 어디인가요?",
  answer:
- "이 페이지의 신입 초봉 순위는 회사 데이터의 기본급과 평균 성과급 합계로 정렬합니다. 실제 순위·금액은 아래 표를 확인하고, 스톡옵션·일회성 보너스·개인별 오퍼 조건은 별도로 비교하세요.",
+ `신입 기본급과 평균 성과급을 더한 머니샐러리 자체 참고값으로는 ${top50
+ .slice(0, 3)
+ .map((c) => `${c.name.ko} ${formatSalaryKorean(totalEntry(c))}`)
+ .join(", ")} 순으로 높습니다. 회사가 발표한 공식 초봉이 아니며, 스톡옵션·일회성 보너스·개인별 오퍼 조건은 따로 비교하세요.`,
  },
  {
  question: "대기업·중견·스타트업 신입 초봉 격차는?",
@@ -88,26 +100,21 @@ const FAQ_ITEMS = [
 ];
 
 export default function NewEmployeeSalary2026Page() {
- // 신입 영끌 TOP 50 자동 집계 — 국내 기업 기준 (글로벌 기업은 순위 왜곡 방지 위해 제외)
- const top50 = allCompanies
- .filter((c) => !c.isGlobal)
- .sort((a, b) => totalEntry(b) - totalEntry(a))
- .slice(0, 50);
-
  // 대기업·유니콘·외국계 카테고리별 TOP 10
  const conglomerateTop = top50.filter((c) => c.tier === "conglomerate").slice(0, 10);
- const unicornTop = [...allCompanies]
+ const unicornTop = allCompanies
  .filter((c) => c.tier === "unicorn")
- .sort((a, b) => totalEntry(b) - totalEntry(a))
+ .sort(byTotalEntryDesc)
  .slice(0, 10);
  // 외국계 표: 국내 채용 외국계(tier foreign) — 글로벌 본사 기업은 제외
- const foreignTop = [...allCompanies]
+ const foreignTop = allCompanies
  .filter((c) => c.tier === "foreign" && !c.isGlobal)
- .sort((a, b) => totalEntry(b) - totalEntry(a))
+ .sort(byTotalEntryDesc)
  .slice(0, 10);
- const publicTop = [...allCompanies]
- .filter((c) => c.tier === "public")
- .sort((a, b) => totalEntry(b) - totalEntry(a))
+ // 공기업 표: tier public 가운데 공기업이 아닌 방송사(MBC·YTN)는 뺀다 — companyDisplayTier 와 같은 기준
+ const publicTop = allCompanies
+ .filter((c) => c.tier === "public" && companyDisplayTier(c) !== "broadcaster")
+ .sort(byTotalEntryDesc)
  .slice(0, 10);
 
  return (
@@ -165,9 +172,7 @@ export default function NewEmployeeSalary2026Page() {
  </p>
  <p className="text-sm leading-7 text-muted-blue mt-4">
  또한 사이닝 보너스(입사 보너스), 학자금 상환 지원, 사택·기숙사, 자녀 학자금 등
- 비현금성 복지의 가치도 무시할 수 없습니다. 예를 들어 삼성·SK 등 대기업의 자녀
- 학자금 지원은 연 1,500~2,000만원 가치, 외국계 사이닝 보너스는 1,000~3,000만원
- 수준입니다. 본 페이지의 TOP 50과 함께 각 회사 페이지에서 복지 상세를 함께 확인해
+ 비현금성 복지의 가치도 무시할 수 없습니다. 본 페이지의 TOP 50과 함께 각 회사 페이지에서 복지 상세를 함께 확인해
  종합 패키지로 비교하세요.
  </p>
  </section>
@@ -190,11 +195,11 @@ export default function NewEmployeeSalary2026Page() {
  <div className="w-8 text-center font-black text-electric text-sm">
  {idx + 1}
  </div>
- <div className="text-xl">{c.logo}</div>
+ <div className="text-xl" aria-hidden>{c.logo}</div>
  <div className="flex-1 min-w-0">
  <p className="font-bold text-navy text-sm truncate">{c.name.ko}</p>
  <p className="text-[11px] text-faint-blue truncate">
- {TIER_LABEL_KO[c.tier]} · {c.industry}
+ {displayTierBadge(c) ?? TIER_LABEL_KO[c.tier]} · {c.industry}
  </p>
  </div>
  <p className="text-sm font-black text-electric flex-shrink-0">
@@ -254,7 +259,7 @@ export default function NewEmployeeSalary2026Page() {
  <div className="w-8 text-center font-black text-electric text-sm">
  {idx + 1}
  </div>
- <div className="text-xl">{c.logo}</div>
+ <div className="text-xl" aria-hidden>{c.logo}</div>
  <div className="flex-1 min-w-0">
  <p className="font-bold text-navy text-sm truncate">{c.name.ko}</p>
  <p className="text-[11px] text-faint-blue truncate">{c.industry}</p>

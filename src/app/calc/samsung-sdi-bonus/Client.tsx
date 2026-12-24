@@ -27,7 +27,7 @@ export default function SamsungSdiBonusClient() {
 
     // OPI: 연봉 × 사업부 %
     const opiWon = salaryWon * (opiPct / 100);
-    // TAI: 월 기본급 × (상반기 75% 보도값 + 하반기 100% 가정) — 2026 상반기는 전 사업부 공통 75%
+    // TAI: 월 기본급 × (2026 상반기 75% + 하반기 100%) — 소형전지만 하반기 75%(page.tsx FAQ 안내)
     const taiWon = includeTai ? monthlyBasicWon * (TAI_H1 + TAI_H2) : 0;
     const totalGross = opiWon + taiWon;
 
@@ -52,6 +52,7 @@ export default function SamsungSdiBonusClient() {
             <button
               key={s.id}
               type="button"
+              aria-pressed={scenarioId === s.id && !customMode}
               onClick={() => { setScenarioId(s.id); setCustomMode(false); }}
               className={`p-3 rounded-xl border-2 text-left transition ${
                 scenarioId === s.id && !customMode
@@ -66,6 +67,7 @@ export default function SamsungSdiBonusClient() {
         </div>
         <button
           type="button"
+          aria-pressed={customMode}
           onClick={() => setCustomMode(!customMode)}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode ? "border-primary bg-primary/10" : "border-canvas-deep hover:border-primary/40"
@@ -77,6 +79,7 @@ export default function SamsungSdiBonusClient() {
           <div className="mt-3 p-4 rounded-xl bg-canvas/30 flex items-center gap-2">
             <span className="text-sm font-bold w-32">OPI (연봉 대비)</span>
             <NumberInput
+              allowNegative={false}
               aria-label="OPI 직접 입력 (연봉 대비 %)"
               type="number"
               value={customOpiPercent}
@@ -94,6 +97,7 @@ export default function SamsungSdiBonusClient() {
         <label className="block">
           <span className="text-sm font-bold">연 기본 연봉 (만원)</span>
           <NumberInput
+            allowNegative={false}
             type="number"
             value={salaryManwon}
             onChange={(e) => setSalaryManwon(Number(e.target.value) || 0)}
@@ -140,6 +144,7 @@ export default function SamsungSdiBonusClient() {
       <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <button
           type="button"
+          aria-expanded={showAdvanced}
           onClick={() => setShowAdvanced(!showAdvanced)}
           className="flex items-center gap-2 font-bold text-base"
         >
@@ -187,7 +192,7 @@ export default function SamsungSdiBonusClient() {
           <p className="text-2xl sm:text-3xl font-black tabular-nums">{fmtEok(calc.tax.net)}</p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
         <details className="mt-4 text-xs">

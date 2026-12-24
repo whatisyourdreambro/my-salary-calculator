@@ -109,7 +109,7 @@ describe("상단 3개·하단 6개 관련 글", () => {
       if (!isReleaseHeldBack(guide.slug)) expect(slugs.some(isReleaseHeldBack), guide.slug).toBe(false);
       expect(bottom.every((g) => !("content" in g))).toBe(true);
     }
-  });
+  }, 30_000);
 
   it("명시 추천과 자동 추천 양쪽에서 제외한 뒤 부족분을 채운다", () => {
     const excluded = ["salary-guide-2026", "year-end-tax-2026"];

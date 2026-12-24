@@ -399,7 +399,7 @@ curl -sA "$UA" https://www.moneysalary.com/table/2027/annual | grep -c "건정�
 
 - 위 (1)에서 0건이 아닌데 내용이 옛 문구면 **CF 캐시**: Cloudflare 대시보드 → Caching → Custom Purge 로 아래 6 URL 개별 퍼지(있으면) 후 재확인. 사이트가 CF Pages 정적 산출물이므로 보통은 배포 완료 직후 자동 갱신된다.
   - `/social-insurance-rates-2027`, `/table/2027/annual`, `/table/2027/monthly`, `/table/2027/weekly`, `/table/2027/hourly`, `/sitemap.xml`
-- IndexNow: `postbuild`가 사이트맵 전 URL을 자동 제출한다(scripts/indexnow-ping.mjs, main 빌드만). CF 빌드 로그에서 `[indexnow]` 라인 존재 확인.
+- IndexNow: 'Pages · 승인 후 게시' 워크플로가 게시 확인 뒤 바뀐 URL 만 한 번 보낸다(`scripts/pages-cloud-verify.mjs --submit-indexnow`). 실행 화면의 'IndexNow 알림' 요약에서 상태를 확인한다.
 - GSC: URL 검사 → 색인 요청 2건(`/social-insurance-rates-2027`, `/table/2027/annual`). 사이트맵 재제출은 lastModified 변경만으로 충분하나, 재제출해도 무해.
 - 관찰(12월): GSC 검색어 `2027 건강보험료율`·`건강보험료율 2027`·`2027 건보료` 노출·순위. 기준선은 배포 전 28일 창(현재 이 페이지는 2026-08-31 발행이라 기준선이 거의 0). 12월 장기요양·산재 고시 반영 슬롯과 함께 재측정.
 - 카카오 공유 미리보기: 타이틀이 바뀌므로 카카오 개발자 콘솔 "캐시 초기화"로 `/social-insurance-rates-2027` OG 재스크랩(2026-06-11 배포 후 확인 6항목 중 하나).

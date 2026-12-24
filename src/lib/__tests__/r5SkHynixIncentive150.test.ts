@@ -164,7 +164,7 @@ describe("SK하이닉스 incentive — 최대 150 (연봉 대비), 운영자 202
     expect(raw).toEqual(["sk-hynix"]);
   });
 
-  it("데이터 옆 주석에 보도 출처 네 곳과 2,964%가 있고, lastUpdated 는 종전 2026-06-06 그대로", () => {
+  it("데이터 옆 주석에 보도 출처 네 곳과 2,964%가 있고, lastUpdated 는 연봉표를 다시 맞춘 2026-12-25", () => {
     const src = readFileSync("src/data/seedCompanies.ts", "utf8");
     const at = src.indexOf('id: "sk-hynix"');
     const block = src.slice(at, src.indexOf("careerLevels:", at));
@@ -180,7 +180,7 @@ describe("SK하이닉스 incentive — 최대 150 (연봉 대비), 운영자 202
     expect(block.match(/max: 150,/g)).toHaveLength(4);
     const raw = allCompanies.filter((c) => c.id === "sk-hynix");
     expect(raw).toHaveLength(1);
-    expect(raw[0].lastUpdated).toBe("2026-06-06");
+    expect(raw[0].lastUpdated).toBe("2026-12-25");
   });
 
   it("회사 카드는 코드 그대로 '최대 {max}%'·'연봉 대비 비율' — SK하이닉스는 '최대 150%'", () => {

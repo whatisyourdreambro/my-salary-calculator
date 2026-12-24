@@ -16,7 +16,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 117000000, incentive: { target: 20, max: 40, avgAmount: 38000000 } },
       executive: { base: 213000000, incentive: { target: 35, max: 70, avgAmount: 77000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "hybrid", description: "서울 여의도 본사 + 부분 재택" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "hybrid", description: "서울 본사 + 부분 재택" } },
     benefits: [
       { category: "lifestyle", title: "임직원 제품 할인", description: "화장품·생활용품 50% 할인", value: 2000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
@@ -39,13 +39,13 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 126000000, incentive: { target: 30, max: 60, avgAmount: 55000000 } },
       executive: { base: 228000000, incentive: { target: 45, max: 90, avgAmount: 110000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "판교 본사 + 부분 재택" } },
+    workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "대전 본사 + 부분 재택" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "DDI 실적 연동 고성과급", value: 21000000 },
       { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
       { category: "growth", title: "반도체 설계 교육", description: "IP·EDA 전문 역량 개발 지원", value: 3000000 },
     ],
-    culture: { score: 8.2, keywords: ["반도체설계", "DDI", "팹리스"], pros: ["DDI 설계 분야 국내 독보적 1위 기술력", "팹리스 특유의 수평적이고 기술 중심 문화", "판교 본사의 쾌적한 근무 환경과 유연 근무"], cons: ["디스플레이 수요 사이클에 민감한 실적", "중화권 경쟁사 추격에 따른 시장 경쟁 심화", "LX그룹 독립 초기의 브랜드 인지도 한계"] },
+    culture: { score: 8.2, keywords: ["반도체설계", "DDI", "팹리스"], pros: ["DDI 설계 분야 국내 독보적 1위 기술력", "팹리스 특유의 수평적이고 기술 중심 문화", "대전 본사의 쾌적한 근무 환경과 유연 근무"], cons: ["디스플레이 수요 사이클에 민감한 실적", "중화권 경쟁사 추격에 따른 시장 경쟁 심화", "LX그룹 독립 초기의 브랜드 인지도 한계"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -62,7 +62,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 93000000, incentive: { target: 12, max: 25, avgAmount: 22000000 } },
       executive: { base: 170000000, incentive: { target: 25, max: 50, avgAmount: 48000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "서울 상암 본사 + 전국 지역 센터" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "고양 삼송 본사 + 전국 지역 센터" } },
     benefits: [
       { category: "lifestyle", title: "케이블TV·인터넷 무료", description: "임직원 서비스 무상 제공", value: 1200000 },
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 지원", value: 8000000 },
@@ -110,13 +110,13 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 135000000, incentive: { target: 30, max: 60, avgAmount: 60000000 } },
       executive: { base: 245000000, incentive: { target: 45, max: 90, avgAmount: 118000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 18, usageRate: 78 }, remoteWork: { policy: "office", description: "포항·광양·구미 공장 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 18, usageRate: 78 }, remoteWork: { policy: "office", description: "포항·광양 공장 근무" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "배터리 소재 성장 연동 성과급", value: 23000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
       { category: "lifestyle", title: "사내 기숙사", description: "포항·광양 사업장 제공", value: 4000000 },
     ],
-    culture: { score: 8.1, keywords: ["양극재", "배터리소재", "고성장"], pros: ["배터리 소재 분야 급성장에 따른 높은 성과급", "포스코그룹 안정성 + 첨단 소재 기술 경험", "글로벌 배터리 셀 메이커 대상 공급망 핵심 포지션"], cons: ["포항·광양·구미 지방 공장 근무 부담", "배터리 업황에 민감한 수주 구조", "빠른 증설 속도에 따른 높은 업무 강도"] },
+    culture: { score: 8.1, keywords: ["양극재", "배터리소재", "고성장"], pros: ["배터리 소재 분야 급성장에 따른 높은 성과급", "포스코그룹 안정성 + 첨단 소재 기술 경험", "글로벌 배터리 셀 메이커 대상 공급망 핵심 포지션"], cons: ["포항·광양 지방 공장 근무 부담", "배터리 업황에 민감한 수주 구조", "빠른 증설 속도에 따른 높은 업무 강도"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -182,13 +182,13 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 126000000, incentive: { target: 25, max: 50, avgAmount: 52000000 } },
       executive: { base: 228000000, incentive: { target: 40, max: 80, avgAmount: 100000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "서울 종로 본사 + 부분 재택" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "판교 본사 + 부분 재택" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "조선 슈퍼사이클 연동 고성과급", value: 18000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
       { category: "growth", title: "그룹사 순환 근무", description: "조선·에너지·기계 계열사 경험 기회", value: 3000000 },
     ],
-    culture: { score: 8.0, keywords: ["조선", "에너지", "지주사"], pros: ["조선업 슈퍼사이클 최대 수혜 그룹의 탄탄한 성과급", "지주사 특유의 전략·투자 실무 경험", "종로 도심 본사의 접근성과 유연 근무"], cons: ["지주사 소수 정예 조직으로 업무 범위 광범위", "조선 사이클에 의존한 실적 변동성", "전통 중공업 그룹의 보수적 문화 잔재"] },
+    culture: { score: 8.0, keywords: ["조선", "에너지", "지주사"], pros: ["조선업 슈퍼사이클 최대 수혜 그룹의 탄탄한 성과급", "지주사 특유의 전략·투자 실무 경험", "판교 신사옥과 유연 근무"], cons: ["지주사 소수 정예 조직으로 업무 범위 광범위", "조선 사이클에 의존한 실적 변동성", "전통 중공업 그룹의 보수적 문화 잔재"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -197,7 +197,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     industry: "Energy/Refinery",
     tier: "conglomerate",
     logo: "🛢️",
-    description: "국내 4위 정유사이자 독립계 정유사 1위. 충남 대산 정유 복합 기지 운영.",
+    description: "국내 4위 정유사. 충남 대산 정유 복합 기지 운영.",
     salary: {
       entry: { base: 60000000, incentive: { target: 28, max: 55, avgAmount: 20000000 } },
       junior: { base: 73000000, incentive: { target: 28, max: 55, avgAmount: 27000000 } },
@@ -220,7 +220,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     industry: "Shipbuilding",
     tier: "conglomerate",
     logo: "🚢",
-    description: "현대중공업·현대삼호조선을 거느린 세계 최대 조선 중간 지주사.",
+    description: "HD현대중공업·HD현대삼호를 거느린 세계 최대 조선 지주사.",
     salary: {
       entry: { base: 58000000, incentive: { target: 25, max: 55, avgAmount: 18000000 } },
       junior: { base: 71000000, incentive: { target: 25, max: 55, avgAmount: 25000000 } },
@@ -228,7 +228,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 127000000, incentive: { target: 25, max: 55, avgAmount: 54000000 } },
       executive: { base: 230000000, incentive: { target: 42, max: 85, avgAmount: 107000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 18, usageRate: 77 }, remoteWork: { policy: "office", description: "서울 본사·울산 조선소 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 18, usageRate: 77 }, remoteWork: { policy: "office", description: "판교 본사·울산 조선소 근무" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "조선 수주 실적 연동 성과급", value: 18000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
@@ -243,7 +243,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     industry: "Shipbuilding",
     tier: "conglomerate",
     logo: "⛴️",
-    description: "중소형 선박 세계 1위. PC선·MR탱커의 글로벌 강자, HD현대 조선 3사 중 막내.",
+    description: "중소형 선박 세계 1위. 2025년 12월 HD현대중공업에 흡수합병.",
     salary: {
       entry: { base: 55000000, incentive: { target: 22, max: 50, avgAmount: 15000000 } },
       junior: { base: 67000000, incentive: { target: 22, max: 50, avgAmount: 22000000 } },

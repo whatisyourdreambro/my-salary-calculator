@@ -155,7 +155,7 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
     },
     {
       question: "월급 실수령액과 '연봉 ÷ 12'가 왜 다른가요?",
-      answer: `상여금·성과급이 별도인 회사는 연봉이 월급×12보다 큽니다. 예를 들어 월 기본급 ${m}만원에 상여 400%면 연봉은 약 ${fmtAnnualKo(annual + monthly * 4)}이 됩니다. 아래 상여금 시나리오 표에서 본인 연봉 구조로 확인하세요.`,
+      answer: `상여금·성과급이 별도인 회사는 연봉이 월급×12보다 큽니다. 예를 들어 월 기본급 ${m}만원에 상여 400%면 연봉은 약 ${fmtAnnualKo(annual + monthly * 4)}이 됩니다. 위의 상여금 포함 연봉 환산표에서 확인하세요.`,
     },
     {
       question: `월급 ${m}만원은 시급으로 얼마인가요?`,
@@ -171,7 +171,8 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
 
   const breadcrumbItems = [
     { name: "홈", path: "/" },
-    { name: "월급 실수령액", path: "/table/2026/monthly" },
+    // 표 연도는 현행 요율 포인터를 따른다 — 이 쪽의 계산값과 표의 값이 늘 같은 연도가 되게(YEARSWITCH-15)
+    { name: "월급 실수령액", path: `/table/${CURRENT_RATES_YEAR}/monthly` },
     { name: `월급 ${m}만원`, path: `/monthly/${monthly}` },
   ];
 

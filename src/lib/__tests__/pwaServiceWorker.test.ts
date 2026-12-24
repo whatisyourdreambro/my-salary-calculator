@@ -178,9 +178,9 @@ describe("service worker fetch — static-only cache-first", () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
-  it("leaves /favicon.ico to the network so a new logo is not hidden by an old copy", () => {
+  it.each(["/favicon.ico", "/manifest.webmanifest"])("leaves %s to the network so new content is not hidden by an old copy", (path) => {
     const { listeners } = loadWorker();
-    const { event, responded } = fetchEvent(get("/favicon.ico"));
+    const { event, responded } = fetchEvent(get(path));
     listeners.fetch(event);
     expect(responded).toHaveLength(0);
   });

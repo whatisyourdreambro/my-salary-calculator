@@ -51,7 +51,7 @@ const PAGE_PATH = "/year-end-tax-2027";
 export const metadata: Metadata = buildPageMetadata({
   title: `연말정산 ${YEAR_END_SEASON.filingYear} 총정리 — ${YEAR_END_SEASON.attributionYear}년 귀속, 일정·계산기·단계별 로드맵`,
   description:
-    `${YEAR_END_SEASON.attributionYear}년 귀속 연말정산(${YEAR_END_SEASON.filingYear}년 1~2월 신고) 일정: 간소화 1월 15일 개통, 일괄제공 동의 1월 19일까지, 2월 급여에서 환급(법정 기한 4월 9일). 단계별 로드맵과 계산기·체크리스트를 한 곳에 모았습니다.`,
+    `${YEAR_END_SEASON.attributionYear}년 귀속 연말정산(${YEAR_END_SEASON.filingYear}년 1~2월 신고) 일정: 간소화 1월 15일 개통, 일괄제공 동의 1월 19일까지, 보통 2~3월 급여에서 환급. 단계별 로드맵과 계산기·체크리스트를 한 곳에 모았습니다.`,
   path: PAGE_PATH,
   keywords: [
     "연말정산 2027",

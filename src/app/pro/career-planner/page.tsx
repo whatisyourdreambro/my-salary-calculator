@@ -51,12 +51,12 @@ const PLANNER_FAQ = [
  {
  question: "커리어 패스 시뮬레이터는 어떤 원리로 계산하나요?",
  answer:
- "초기 연봉에 매년 기본 인상률을 복리로 적용하고, 승진·이직·학위(휴직)·사이드 프로젝트 이벤트를 해당 연차에 반영합니다. 소득에서 물가 상승률이 적용된 지출을 뺀 저축액을 투자 수익률로 굴려 연도별 자산 흐름을 예측합니다. 결과는 참고용 추정치입니다.",
+ "초기 연봉에 매년 기본 인상률을 복리로 적용하고, 승진·이직·학위(휴직)·사이드 프로젝트 이벤트를 해당 연차에 반영합니다. 소득에서 물가 상승률이 적용된 지출을 뺀 저축액을 투자 수익률로 굴려 연도별 자산 흐름을 계산합니다. 지출은 첫해 연봉으로 받는 세후 소득의 50%에서 시작해 물가 상승률만큼 늘어난다고 가정합니다. 결과는 참고용 추정치입니다.",
  },
  {
  question: "연봉 인상률과 투자 수익률은 얼마로 설정하는 것이 현실적인가요?",
  answer:
- "국내 기업의 평균 연봉 인상률은 통상 연 3~5% 수준이며, 이직 시에는 10~20% 상승이 일반적입니다. 투자 수익률은 장기 주가지수 평균인 연 7~8%를 기본으로 하되, 보수적으로 보려면 4~5%로 낮춰 시뮬레이션해 보세요.",
+ "정해진 정답은 없습니다. 처음 들어 있는 인상률 5%·투자 수익률 8%는 비교를 위한 가정이며 보장되는 값이 아닙니다. 인상률은 본인이 최근 몇 년간 실제로 받은 인상률을 넣고, 투자 수익률은 4~5%처럼 낮춘 값으로도 한 번 더 돌려 두 결과의 차이를 함께 보세요.",
  },
  {
  question: "승진 이벤트와 이직 이벤트는 무엇이 다른가요?",
@@ -168,7 +168,14 @@ export default function CareerPlannerPage() {
  const [results, setResults] = useState<SimulationYearOutput[]>([]);
 
  const handleInputChange = (field: Exclude<keyof CareerSimulationInput, "events">, value: number) => {
- setInputs((prev) => ({ ...prev, [field]: value }));
+ setInputs((prev) => {
+ const next = { ...prev, [field]: value };
+ // 기간을 줄이면 범위를 벗어난 이벤트가 화면에는 1년차로 보이면서 계산에서는 빠졌다 — 마지막 해로 옮긴다
+ if (field === "simulationYears") {
+ next.events = prev.events.map((event) => (event.year >= value ? { ...event, year: value - 1 } : event));
+ }
+ return next;
+ });
  };
 
  const addEvent = () => {
@@ -245,7 +252,7 @@ export default function CareerPlannerPage() {
  </div>
 
  <div className="bg-card p-6 rounded-xl border border-border">
- <h2 className="text-xl font-bold mb-4">전역 설정 (%)</h2>
+ <h2 className="text-xl font-bold mb-4">공통 가정 (%)</h2>
  <div className="space-y-4">
  <NumberStepper label="기본 연봉 인상률" value={inputs.baseSalaryIncreasePercent} onValueChange={(v) => handleInputChange('baseSalaryIncreasePercent', v)} unit="%" />
  <NumberStepper label="연평균 물가 상승률" value={inputs.inflationPercent} onValueChange={(v) => handleInputChange('inflationPercent', v)} unit="%" />
@@ -261,7 +268,7 @@ export default function CareerPlannerPage() {
  <EventCard key={index} event={event} index={index} updateEvent={updateEvent} removeEvent={removeEvent} simulationYears={inputs.simulationYears} />
  ))}
  </div>
- <button onClick={addEvent} className="w-full mt-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary/20 transition flex items-center justify-center gap-2">
+ <button type="button" onClick={addEvent} className="w-full mt-4 py-2 bg-primary/10 text-primary font-semibold rounded-lg hover:bg-primary/20 transition flex items-center justify-center gap-2">
  <Plus size={16} /> 이벤트 추가
  </button>
  </div>
@@ -272,7 +279,7 @@ export default function CareerPlannerPage() {
  <div className="bg-card p-6 rounded-xl border border-border min-h-[600px]">
  <div className="flex justify-between items-center mb-4">
  <h2 className="text-2xl font-bold">시뮬레이션 결과</h2>
- <button onClick={handleRunSimulation} className="px-6 py-2 bg-primary text-primary-foreground font-bold rounded-lg hover:brightness-95 transition-all">
+ <button type="button" onClick={handleRunSimulation} className="px-6 py-2 bg-primary text-primary-foreground font-bold rounded-lg hover:brightness-95 transition-all">
  결과 보기
  </button>
  </div>

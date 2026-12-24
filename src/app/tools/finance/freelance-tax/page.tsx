@@ -61,7 +61,7 @@ export default function FreelanceTaxPage() {
  <label htmlFor="freelance-expenses" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">필요경비 (장비, 통신비 등 업무 관련 비용)</label>
  <NumberInput id="freelance-expenses" allowNegative={false} type="number" inputMode="numeric" value={expenses} onChange={e => setExpenses(Number(e.target.value))}
  className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
- <p className="text-xs text-faint-blue mt-1">영수증·증빙 있는 실제 경비만 인정됩니다</p>
+ <p className="text-xs text-faint-blue mt-1">증빙 있는 경비 또는 경비율 금액</p>
  </div>
  <div>
  <label htmlFor="freelance-deductions" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">추가 소득공제액 (세액공제 제외)</label>

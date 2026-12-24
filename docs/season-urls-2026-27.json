@@ -48,9 +48,9 @@
   },
   "rows": [
     { "url": "/civil-servant-pay-2027", "cluster": "pay", "events": ["E3", "E7"], "peak": "2026-12~2027-01", "lastmodHandle": { "kind": "route-override", "ref": "/civil-servant-pay-2027" }, "feeds": ["rss-tables"], "status": "live" },
-    { "url": "/teacher-pay-2027", "cluster": "pay", "events": ["E3", "E7"], "peak": "2026-12~2027-01", "lastmodHandle": { "kind": "data-checked", "ref": "PAY_2027_PAGES_MODIFIED" }, "feeds": ["rss-tables"], "status": "pending-1014" },
-    { "url": "/police-pay-2027", "cluster": "pay", "events": ["E3", "E7"], "peak": "2026-12~2027-01", "lastmodHandle": { "kind": "data-checked", "ref": "PAY_2027_PAGES_MODIFIED" }, "feeds": ["rss-tables"], "status": "pending-1014" },
-    { "url": "/firefighter-pay-2027", "cluster": "pay", "events": ["E3", "E7"], "peak": "2026-12~2027-01", "lastmodHandle": { "kind": "data-checked", "ref": "PAY_2027_PAGES_MODIFIED" }, "feeds": ["rss-tables"], "status": "pending-1014" },
+    { "url": "/teacher-pay-2027", "cluster": "pay", "events": ["E3", "E7"], "peak": "2026-12~2027-01", "lastmodHandle": { "kind": "data-checked", "ref": "PAY_2027_PAGES_MODIFIED" }, "feeds": ["rss-tables"], "status": "live" },
+    { "url": "/police-pay-2027", "cluster": "pay", "events": ["E3", "E7"], "peak": "2026-12~2027-01", "lastmodHandle": { "kind": "data-checked", "ref": "PAY_2027_PAGES_MODIFIED" }, "feeds": ["rss-tables"], "status": "live" },
+    { "url": "/firefighter-pay-2027", "cluster": "pay", "events": ["E3", "E7"], "peak": "2026-12~2027-01", "lastmodHandle": { "kind": "data-checked", "ref": "PAY_2027_PAGES_MODIFIED" }, "feeds": ["rss-tables"], "status": "live" },
     { "url": "/military-pay-2026", "cluster": "pay", "events": ["E3", "E7"], "peak": "2027-01", "lastmodHandle": { "kind": "route-override", "ref": "/military-pay-2026" }, "feeds": ["rss-tables"], "status": "live" },
     { "url": "/civil-servant-pay-2026", "cluster": "pay", "events": ["E7"], "peak": "2027-01", "lastmodHandle": { "kind": "route-override", "ref": "/civil-servant-pay-2026" }, "feeds": ["rss-tables"], "status": "live" },
     { "url": "/teacher-pay-2026", "cluster": "pay", "events": ["E7"], "peak": "2027-01", "lastmodHandle": { "kind": "route-override", "ref": "/teacher-pay-2026" }, "feeds": ["rss-tables"], "status": "live" },

@@ -16,7 +16,7 @@ export function parsePort(args = []) {
   if (args.length === 0) return 3319;
   if (args.length !== 2 || args[0] !== '--port' || !/^\d+$/.test(args[1])) throw new Error('Only --port <1024..65535> is supported; remote targets are forbidden.');
   const port = Number(args[1]);
-  if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('QA port must be1024..65535.');
+  if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('QA port must be 1024..65535.');
   return port;
 }
 
@@ -108,7 +108,7 @@ export async function runBodySmoke({ port = 3319, verifyStage = verifyIsolatedSt
   for (const scenario of smokeCases()) {
     const result = await sendPost(port, scenario);
     const statuses = Array.isArray(scenario.status) ? scenario.status : [scenario.status];
-    assert.ok(statuses.includes(result.status), `${scenario.name}: unexpected status${result.status}`);
+    assert.ok(statuses.includes(result.status), `${scenario.name}: unexpected status ${result.status}`);
     assert.match(result.headers['cache-control'] || '', /private.*no-store/);
     assert.equal(result.headers['x-content-type-options'], 'nosniff');
     const body = JSON.parse(result.body);

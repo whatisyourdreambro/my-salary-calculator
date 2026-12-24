@@ -54,7 +54,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     industry: "Medical Device",
     tier: "conglomerate",
     logo: "🏥",
-    description: "초음파 진단기기 글로벌 1위. 삼성전자가 이끄는 의료기기 리더.",
+    description: "초음파 진단기기 세계 4위. 삼성전자가 이끄는 의료기기 리더.",
     salary: {
       entry: { base: 55000000, incentive: { target: 35, max: 50, avgAmount: 21000000 } },
       junior: { base: 66000000, incentive: { target: 35, max: 50, avgAmount: 26000000 } },
@@ -62,13 +62,13 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 116000000, incentive: { target: 35, max: 50, avgAmount: 50000000 } },
       executive: { base: 210000000, incentive: { target: 45, max: 90, avgAmount: 100000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "기흥 본사 + 유연 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "강동 본사 + 유연 근무" } },
     benefits: [
       { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 30% 할인", value: 2000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
       { category: "growth", title: "글로벌 직무", description: "미국·유럽·아시아 법인 근무 기회", value: 4000000 },
     ],
-    culture: { score: 8.0, keywords: ["의료기기", "삼성", "글로벌"], pros: ["초음파 진단기기 세계 1위의 기술 우위", "삼성그룹 처우 수준의 높은 복지", "글로벌 의료기기 시장 경험"], cons: ["의료기기 규제 환경의 복잡성", "삼성전자 편입 이후 수직적 문화 강화", "R&D 사이클이 긴 의료기기 특성"] },
+    culture: { score: 8.0, keywords: ["의료기기", "삼성", "글로벌"], pros: ["초음파 진단기기의 기술 우위", "삼성그룹 처우 수준의 높은 복지", "글로벌 의료기기 시장 경험"], cons: ["의료기기 규제 환경의 복잡성", "삼성전자 편입 이후 수직적 문화 강화", "R&D 사이클이 긴 의료기기 특성"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -110,13 +110,13 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 130000000, incentive: { target: 30, max: 60, avgAmount: 54000000 } },
       executive: { base: 235000000, incentive: { target: 45, max: 90, avgAmount: 107000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 18, usageRate: 75 }, remoteWork: { policy: "office", description: "서울 본사·대전·충주 공장 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 18, usageRate: 75 }, remoteWork: { policy: "office", description: "서울 본사·대전·서산 공장 근무" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "배터리 사업 성장 연동 성과급", value: 22000000 },
       { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
       { category: "growth", title: "글로벌 직무", description: "미국·헝가리·중국 법인 파견 기회", value: 5000000 },
     ],
-    culture: { score: 7.8, keywords: ["배터리", "고성장", "고강도"], pros: ["전기차 배터리 글로벌 탑5 수준의 기술력", "포드·현대차 등 탄탄한 고객사 기반", "고성장 산업에서의 커리어 성장 기회"], cons: ["배터리 업황 악화 시 불안정한 사업 구조", "분사 초기의 높은 부채와 재무 리스크", "야근 잦은 고강도 업무 문화"] },
+    culture: { score: 7.8, keywords: ["배터리", "고성장", "고강도"], pros: ["전기차 배터리 글로벌 탑5 수준의 기술력", "포드·현대차 등 탄탄한 고객사 기반", "고성장 산업에서의 커리어 성장 기회"], cons: ["배터리 업황 악화 시 불안정한 사업 구조", "높은 부채와 재무 리스크", "야근 잦은 고강도 업무 문화"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -125,7 +125,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     industry: "Trading/Services",
     tier: "conglomerate",
     logo: "🏢",
-    description: "SK매직·워커힐·렌터카 등 다양한 서비스를 운영하는 SK그룹 종합 서비스 계열사.",
+    description: "SK인텔릭스·워커힐 등 다양한 서비스를 운영하는 SK그룹 종합 서비스 계열사.",
     salary: {
       entry: { base: 52000000, incentive: { target: 20, max: 40, avgAmount: 13000000 } },
       junior: { base: 63000000, incentive: { target: 20, max: 40, avgAmount: 17000000 } },
@@ -136,10 +136,10 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "서울 본사 + 부분 재택" } },
     benefits: [
       { category: "lifestyle", title: "워커힐 호텔 할인", description: "임직원 호텔·레저 할인", value: 1500000 },
-      { category: "lifestyle", title: "SK매직 제품 할인", description: "정수기·공기청정기 임직원가", value: 1000000 },
+      { category: "lifestyle", title: "자사 제품 할인", description: "정수기·공기청정기 임직원가", value: 1000000 },
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 지원", value: 9000000 },
     ],
-    culture: { score: 7.6, keywords: ["서비스", "다각화", "SK"], pros: ["SK그룹 계열 안정성과 다양한 사업 포트폴리오", "워커힐·SK매직 등 생활 밀착형 복지", "부분 재택 허용으로 비교적 유연한 근무"], cons: ["다양한 사업 간 시너지 창출이 과제", "전통 서비스 산업의 성장 한계", "사업 구조 변화에 따른 직무 이동"] },
+    culture: { score: 7.6, keywords: ["서비스", "다각화", "SK"], pros: ["SK그룹 계열 안정성과 다양한 사업 포트폴리오", "워커힐 등 생활 밀착형 복지", "부분 재택 허용으로 비교적 유연한 근무"], cons: ["다양한 사업 간 시너지 창출이 과제", "전통 서비스 산업의 성장 한계", "사업 구조 변화에 따른 직무 이동"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -171,7 +171,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     industry: "Construction/Environment",
     tier: "conglomerate",
     logo: "🌱",
-    description: "친환경 에너지로 대전환. SK건설에서 친환경·환경사업으로 피벗한 미래형 기업.",
+    description: "옛 SK건설. 반도체·AI 기반시설로 전환한 SK그룹 건설·인프라 기업.",
     salary: {
       entry: { base: 55000000, incentive: { target: 22, max: 45, avgAmount: 15000000 } },
       junior: { base: 67000000, incentive: { target: 22, max: 45, avgAmount: 19000000 } },
@@ -183,9 +183,9 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     benefits: [
       { category: "financial", title: "해외 근무 수당", description: "해외 현장 근무 시 가산", value: 15000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
-      { category: "growth", title: "친환경 전문 교육", description: "신재생에너지·환경 분야 교육 지원", value: 3000000 },
+      { category: "growth", title: "직무 전문 교육", description: "건설·인프라 분야 교육 지원", value: 3000000 },
     ],
-    culture: { score: 7.7, keywords: ["친환경", "전환", "SK"], pros: ["친환경·탈탄소 분야 선도적 포지셔닝", "SK그룹의 ESG 핵심 계열사로 사업 확장", "해외 플랜트 경험과 글로벌 기회"], cons: ["사업 전환기 특유의 조직 혼란", "건설업 특유의 야근과 현장 근무 부담", "수주 산업의 불규칙한 실적"] },
+    culture: { score: 7.7, keywords: ["반도체", "전환", "SK"], pros: ["반도체 공장·소재 사업 확대", "SK그룹의 AI 기반시설 사업 확장", "해외 플랜트 경험과 글로벌 기회"], cons: ["사업 전환기 특유의 조직 혼란", "건설업 특유의 야근과 현장 근무 부담", "수주 산업의 불규칙한 실적"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -202,7 +202,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 127000000, incentive: { target: 30, max: 60, avgAmount: 55000000 } },
       executive: { base: 228000000, incentive: { target: 45, max: 90, avgAmount: 110000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "안동 바이오캠퍼스·판교 본사 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "안동 바이오캠퍼스·송도 본사 근무" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "백신 사업 성과 연동 성과급", value: 22000000 },
       { category: "health", title: "종합 건강검진", description: "본인·배우자 정기 검진", value: 2000000 },
@@ -254,7 +254,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 지원", value: 9000000 },
       { category: "lifestyle", title: "복지포인트", description: "연 150만원 상당", value: 1500000 },
     ],
-    culture: { score: 7.5, keywords: ["모빌리티", "렌터카", "SK"], pros: ["국내 1위 렌터카 시장 지위와 브랜드 파워", "SK그룹 안정성 + 모빌리티 전환 성장 기회", "임직원 차량 이용 할인 등 생활 밀착 복지"], cons: ["서비스업 특유의 고객 응대 부담", "전국 영업소 근무 배치 가능성", "렌터카 업황에 민감한 실적 구조"] },
+    culture: { score: 7.5, keywords: ["모빌리티", "렌터카"], pros: ["국내 2위 렌터카 브랜드 파워", "모빌리티 전환 성장 기회", "임직원 차량 이용 할인 등 생활 밀착 복지"], cons: ["서비스업 특유의 고객 응대 부담", "전국 영업소 근무 배치 가능성", "렌터카 업황에 민감한 실적 구조"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -263,7 +263,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     industry: "Platform/Commerce",
     tier: "conglomerate",
     logo: "🛍️",
-    description: "T멤버십과 11번가를 운영하는 SK그룹의 플랫폼·커머스 계열사.",
+    description: "OK캐쉬백·11번가를 운영하는 SK그룹 플랫폼·커머스 계열사.",
     salary: {
       entry: { base: 55000000, incentive: { target: 20, max: 40, avgAmount: 14000000 } },
       junior: { base: 67000000, incentive: { target: 20, max: 40, avgAmount: 18000000 } },
@@ -271,13 +271,13 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 116000000, incentive: { target: 20, max: 40, avgAmount: 38000000 } },
       executive: { base: 208000000, incentive: { target: 35, max: 70, avgAmount: 75000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "hybrid", description: "서울 을지로·판교 근무, 부분 재택" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "hybrid", description: "광명·분당 근무, 부분 재택" } },
     benefits: [
-      { category: "lifestyle", title: "T멤버십 포인트", description: "임직원 추가 멤버십 혜택", value: 1000000 },
+      { category: "lifestyle", title: "멤버십 포인트", description: "임직원 추가 멤버십 혜택", value: 1000000 },
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 지원", value: 9000000 },
       { category: "growth", title: "직무 교육", description: "플랫폼·커머스 전문 역량 개발 지원", value: 2000000 },
     ],
-    culture: { score: 7.6, keywords: ["플랫폼", "커머스", "SK"], pros: ["T멤버십 기반의 안정적 유저 볼륨", "SK그룹 계열 안정성과 스타트업형 도전 문화 공존", "커머스·플랫폼 분야 폭넓은 업무 경험"], cons: ["이커머스 경쟁 심화(쿠팡 등)에 따른 11번가 수익성 압박", "플랫폼 사업 재편 과정에서 조직 불확실성", "전통 대기업 문화와 플랫폼 기업 문화의 혼재"] },
+    culture: { score: 7.6, keywords: ["플랫폼", "커머스", "SK"], pros: ["멤버십 기반의 안정적 유저 볼륨", "SK그룹 계열 안정성과 스타트업형 도전 문화 공존", "커머스·플랫폼 분야 폭넓은 업무 경험"], cons: ["이커머스 경쟁 심화(쿠팡 등)에 따른 11번가 수익성 압박", "플랫폼 사업 재편 과정에서 조직 불확실성", "전통 대기업 문화와 플랫폼 기업 문화의 혼재"] },
     lastUpdated: "2026-05-15",
   },
 ];

@@ -92,7 +92,7 @@ const SEASON_TODO: { when: string; what: string; href?: string; link?: string }[
  },
  {
  when: "2027년 4월 9일(금)",
- what: "회사가 연말정산 환급금을 지급해야 하는 법정 기한. 이날까지 못 받았다면 회사 급여 담당자에게 먼저 확인",
+ what: "국세청이 회사에 환급금을 지급하는 법정 기한. 이날까지 못 받았다면 회사 급여 담당자에게 먼저 확인",
  },
 ];
 

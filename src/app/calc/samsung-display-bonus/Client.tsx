@@ -15,13 +15,14 @@ const OPI_SCENARIOS = [
   { id: "max", label: "상한 50%", percent: 50, hint: "제도상 최대치 시나리오" },
 ] as const;
 
+const OPI_MAX_PERCENT = 50; // 제도상 상한 (연봉의 최대 50%)
 const DEFAULT_SALARY_MANWON = 8000;
 const BASIC_RATIO = 20; // 기본급 = 연봉 / 20 (삼성 표준)
 
 // TAI 프리셋 근거:
-// 하반기 50% — 2025년 하반기 대형·중소형 모두 월 기본급의 50% (더팩트 2025-12-22)
-// 상반기 기본값 50% 는 그대로(바꾸면 광고 위 기본 결과가 바뀌어 별도 결정). 상반기 입력 칸 안내는 2026 상반기 확정치 —
-// 대형 75%·중소형 100% (뉴스핌·헤럴드경제 2026-07-06; 2026-11-18 N2-calc-12 calc-04-F08 — 기사의 '8일 지급'은 삼성전자 문단)
+// 기본값 50% 는 상·하반기 모두 사이트 가정값이다(바꾸면 광고 위 기본 결과가 바뀌어 별도 결정).
+// 입력 칸 안내는 2026년 보도값 — 상반기 대형 75%·중소형 100% (뉴스핌·헤럴드경제 2026-07-06),
+// 하반기 대형 75%·중소형 100% (연합뉴스·딜사이트경제TV 2026-12-22, 출처 URL 은 page.tsx 머리 주석)
 const TAI_PRESETS = [0, 25, 50, 75, 100];
 
 export default function SamsungDisplayBonusClient() {
@@ -73,6 +74,7 @@ export default function SamsungDisplayBonusClient() {
               key={s.id}
               type="button"
               onClick={() => { setScenarioId(s.id); setCustomMode(false); }}
+              aria-pressed={scenarioId === s.id && !customMode}
               className={`p-3 rounded-xl border-2 text-left transition ${
                 scenarioId === s.id && !customMode
                   ? "border-primary bg-primary/10"
@@ -87,6 +89,7 @@ export default function SamsungDisplayBonusClient() {
         <button
           type="button"
           onClick={() => setCustomMode(!customMode)}
+          aria-pressed={customMode}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode ? "border-primary bg-primary/10" : "border-canvas-deep hover:border-primary/40"
           }`}
@@ -100,8 +103,9 @@ export default function SamsungDisplayBonusClient() {
               aria-label="OPI 직접 입력 (연봉 대비 %)"
               type="number"
               value={customOpiPercent}
-              onChange={(e) => setCustomOpiPercent(Number(e.target.value) || 0)}
-              step="1" min="0" max="50"
+              allowNegative={false}
+              onChange={(e) => setCustomOpiPercent(Math.min(OPI_MAX_PERCENT, Number(e.target.value) || 0))}
+              step="1" min="0" max={OPI_MAX_PERCENT}
               className="min-w-0 flex-1 p-2 rounded border border-canvas-deep tabular-nums text-lg font-bold"
             />
             <span className="text-sm font-bold">%</span>
@@ -120,6 +124,7 @@ export default function SamsungDisplayBonusClient() {
           <NumberInput
             type="number"
             value={salaryManwon}
+            allowNegative={false}
             onChange={(e) => setSalaryManwon(Number(e.target.value) || 0)}
             step="100" min="0"
             className="w-full mt-2 p-3 rounded-lg border border-canvas-deep text-lg font-bold tabular-nums focus:outline-none focus:border-primary"
@@ -158,7 +163,7 @@ export default function SamsungDisplayBonusClient() {
             label="하반기 TAI (12월 지급)"
             value={taiH2Percent}
             onChange={setTaiH2Percent}
-            note="2025 하반기: 대형·중소형 모두 50% 확정, 2025-12-24 지급 (뉴시스 2025-12-22)"
+            note="2026 하반기: 대형 75%·중소형 100% 확정 (연합뉴스 2026-12-22)"
           />
         </div>
         <p className="mt-3 text-xs text-faint">
@@ -170,6 +175,7 @@ export default function SamsungDisplayBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -254,7 +260,8 @@ function TaiInput({
           <NumberInput
             type="number"
             value={value}
-            onChange={(e) => onChange(Number(e.target.value) || 0)}
+            allowNegative={false}
+            onChange={(e) => onChange(Math.min(100, Number(e.target.value) || 0))}
             step="5" min="0" max="100"
             className="min-w-0 flex-1 p-2 rounded border border-canvas-deep tabular-nums text-lg font-bold focus:outline-none focus:border-primary"
           />
@@ -267,6 +274,7 @@ function TaiInput({
             key={p}
             type="button"
             onClick={() => onChange(p)}
+            aria-pressed={value === p}
             className={`py-1 rounded border text-[11px] font-bold transition ${
               value === p
                 ? "border-primary bg-primary/10 text-primary"

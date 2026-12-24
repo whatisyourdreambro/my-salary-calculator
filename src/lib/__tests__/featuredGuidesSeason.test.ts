@@ -64,14 +64,14 @@ describe("시즌 카드 높이 보호 — 성과급 두 편의 화면 설명은 
   const guide = (slug: string) => koGuides.find((g) => g.slug === slug)!;
 
   it("화면 설명(카드·TL;DR)은 낱말만 지운 짧은 문구", () => {
-    expect(card(BONUS[0]).description).toBe("OPI는 연봉의 최대 50%, TAI는 월 기본급 대비 반기 지급. 2025년 실적분 OPI·2026년 상반기 TAI 지급률과 세후.");
+    expect(card(BONUS[0]).description).toBe("OPI는 연봉의 최대 50%, TAI는 월 기본급 대비 반기 지급. 2025년 실적분 OPI·2026년 하반기 TAI 지급률과 세후.");
     expect(card(BONUS[1]).description).toBe("PS 2023년 0% → 2025년 2,964%. 2026년 실적분부터 현금 50%·자사주 30%·이연 20%.");
     for (const slug of BONUS) expect(guide(slug).description, slug).toBe(card(slug).description);
   });
 
   it("검색 설명(meta·OG·RSS)은 키퍼 인라인 metaDescription 그대로라 바뀌지 않는다", () => {
     expect(guide(BONUS[0]).metaDescription).toBe(
-      "삼성전자 OPI(연봉의 최대 50%, 연 1회)와 TAI(월 기본급 대비, 연 2회)의 차이, 2025년 실적분 OPI·2026년 상반기 TAI 사업부별 지급률, 연봉별 세후와 임금협상 변경점을 정리했습니다.",
+      "삼성전자 OPI(연봉의 최대 50%, 연 1회)와 TAI(월 기본급 대비, 연 2회)의 차이, 2025년 실적분 OPI·2026년 하반기 TAI 사업부별 지급률, 연봉별 세후와 임금협상 변경점을 정리했습니다.",
     );
     expect(guide(BONUS[1]).metaDescription).toBe(
       "SK하이닉스 PS 연도별 지급률과 2025년 실적분 2,964%의 연봉별 세후, 9월 16일 가결된 2026년 실적분 지급 방식(현금 50%·자사주 30%·이연 20%), 퇴직금 반영 여부를 정리했습니다.",
@@ -81,7 +81,8 @@ describe("시즌 카드 높이 보호 — 성과급 두 편의 화면 설명은 
   it("새 카드 제목은 바뀌는 카드 제목보다 짧고, 설명 글자 수도 크게 늘지 않는다(폭은 글꼴 advance 로 측정 — 커밋 메시지)", () => {
     for (const [i, slug] of BONUS.entries()) {
       expect([...card(slug).title].length, slug).toBeLessThan([...card(NEGOTIATION[i]).title].length);
-      expect([...card(slug).description].length, slug).toBeLessThanOrEqual([...card(NEGOTIATION[i]).description].length + 4);
+      // 2026-12-25: 삼성 협상 카드 설명이 타결 문구로 3자 짧아져 여유를 4 → 7 로(성과급 카드 자체는 그대로)
+      expect([...card(slug).description].length, slug).toBeLessThanOrEqual([...card(NEGOTIATION[i]).description].length + 7);
     }
   });
 });

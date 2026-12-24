@@ -80,17 +80,18 @@ const pre = preGateSnapshot as {
 /** 고정본 뒤 공시 카드 note 를 고친 회사(같은 폭 숫자 교체) — 적용 전 카드 바이트 대조에서만 뺀다.
  *  korea-investment: '증권업 평균연봉 전체 1위 수준' -> '4위 수준'(DART 2025 증권업 24곳 중 4위, 2026-10).
  *  sk-innovation: 바로 아래 DART 배지(+20.3%)와 반대로 읽히던 근거 없는 '2024년(1억6,800만원) 대비 하락' 문장 삭제
- *  (더 짧은 note, N2-data-03 data-b04-M01, 2026-11-18 — companyFactFixesN2a.test.ts 가 새 note 를 고정). */
-const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", "sk-innovation"];
+ *  (더 짧은 note, N2-data-03 data-b04-M01, 2026-11-18 — companyFactFixesN2a.test.ts 가 새 note 를 고정).
+ *  hyundai: 남 평균 1억3,100만 -> DART 값 1억3,200만, kepco: 내부 작업 말 삭제(2026-12-25 — y27Codata05CompanyFacts.test.ts 가 고정).
+ *  lgensol: '낮아졌다가 회복 중' -> '낮아졌다'(사업보고서 2023년 1억2,300만 · 2024년 1억1,800만 · 2025년 1억1,200만, 2026-12-25). */
+const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", "sk-innovation", "hyundai", "kepco", "lgensol"];
 /** 고정본 뒤 수기 공시 카드의 헤드라인·출처·note 를 원문 값으로 바로잡은 회사 — 적용 전 카드 바이트 대조에서만 뺀다
  *  (적용 후 '출처 줄 글자 수 ≤ 종전' 검사는 그대로 받는다). 고친 값은 companyFixes1030.test.ts(db-insurance)·
  *  companyFixes1102.test.ts(meritz-fire)가 고정한다. 고정본 bd68d860 은 재생성하지 않는다.
  *  db-insurance: 보도 인용 1억3,700만원 -> DART 2025 사업보고서 원문 1억370만원(A5, 2026-10).
- *  meritz-fire: 세계일보 인용 -> DART 2025 사업보고서 원문 합계 행, 값 1억4,397만원 동일, 출처·note 교체(운영자 승인 15번, 2026-11-02). */
-const DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire"];
-/** 고정본 뒤 연봉 FAQ(평균·신입 초봉 두 문항) 문장이 바뀐 회사 — bd68d860 고정본 연봉 FAQ 바이트 대조(적용 전)에서만 뺀다.
- *  적용 후 검사는 현재 데이터로 게이트 전후를 비교하므로 그대로 받는다. */
-const SALARY_FAQ_CHANGED_AFTER_FIXTURE: readonly string[] = [...DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE];
+ *  meritz-fire: 세계일보 인용 -> DART 2025 사업보고서 원문 합계 행, 값 1억4,397만원 동일, 출처·note 교체(운영자 승인 15번, 2026-11-02).
+ *  hyosung-heavy·hyosung-tnc·st-pharm: 부문 줄과 합계 줄을 모두 더해 두 배로 나오던 직원 수를 바로잡음
+ *  (7,134 -> 3,567명 · 2,532 -> 1,266명 · 1,560 -> 780명, 2026-12-25 — scripts/__tests__/dart-rows.test.mjs). */
+const DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "hyosung-heavy", "hyosung-tnc", "st-pharm"];
 /** 고정본(58b8876d 출력) 뒤 운영자 승인으로 <title> 을 바꾼 회사 — 이 회사만 새 제목을 기대하고, 나머지 전 회사는
  *  고정본과 바이트 동일해야 한다. 2026-11-01 승인 목록 8번(B34):
  *  - kotra: 검색 표기 '코트라' + 자체 추정 수치 생략(titleName·titleFigures — 신입 추정이 알리오 2025 결산 초임보다 높다)
@@ -99,7 +100,12 @@ const APPROVED_TITLE_CHANGES: Readonly<Record<string, string>> = {
   kotra: "코트라 연봉 2026 (KOTRA) — 신입 초봉·직급별 연봉표 | 머니샐러리",
   "lig-nex1": "LIG디펜스앤에어로스페이스(구 LIG넥스원) 연봉 2026 — 신입 초봉·직급별 연봉표 | 머니샐러리",
 };
-const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? snapshot[id];
+/** 직급별 연봉표를 공시·보도에 맞춰 바로잡아 제목 속 금액만 달라진 회사 — 제목 틀은 그대로다(2026-12-25, y27FlagshipPayTables.test.ts) */
+const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
+  "samsung-electronics": "삼성전자 연봉 2026 — 신입 7,200만원~시니어 1억 700만원 직급별 연봉표 | 머니샐러리",
+  "sk-hynix": "SK하이닉스 연봉 2026 — 신입 1억원~시니어 1억 4,800만원 직급별 연봉표 | 머니샐러리",
+};
+const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? snapshot[id];
 /** 상호 변경 회사의 적용 후 description 머리 문장 — seo.ts buildCompanyMetadata 와 같은 규칙(B34). 그 밖의 회사는 빈 문자열 */
 const nameChangeLead = (c: CompanyProfile) =>
   c.nameChange ? `${c.nameChange.changedAt} ${c.name.ko}에서 상호 변경. ` : "";
@@ -118,6 +124,13 @@ const escapeHtml = (text: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#x27;");
 
+/** 2026-12-25 카드 첫 문단을 짧게 고쳤다(모든 회사에 같은 안내문) — 고정본과 견줄 때만 종전 문장으로 되돌린다. 숫자·괄호 병기는 그대로 옮긴다 */
+const withFixtureIntro = (html: string) => {
+  const now = /만원(\(DART 급여총액÷인원 산정치 [\d,]+만원\))?입니다\. 모든 직급과 연차를 합친 평균이라 위 직급별 연봉표\(머니샐러리 추정치\)와 차이가 날 수 있습니다\. 임원·성과급을 포함하는 범위는 출처마다 다릅니다\./;
+  expect(html).toMatch(now);
+  return html.replace(now, (_, gap = "") =>
+    `만원입니다. 금융감독원 전자공시(DART) 사업보고서·공공기관 알리오 등 공식 공시(또는 이를 인용한 언론 보도)에 기반한 값으로, 임원 제외 여부·성과급 포함 범위 등 산정 기준은 출처에 따라 다를 수 있습니다${gap}. 위 직급별 연봉표는 신입~임원 직급 구조로 나눈 머니샐러리 DB 추정치라, 전 직급·전 연차를 한 번에 평균 낸 공시 수치와는 차이가 날 수 있습니다 — 두 수치를 함께 보면 실제 수준을 더 정확히 가늠할 수 있습니다.`);
+};
 const renderCard = (c: CompanyProfile) =>
   renderToStaticMarkup(createElement(CompanyDisclosedSalary, { company: c }));
 
@@ -177,8 +190,8 @@ describe("회사 <title> 불변 — 전 회사 고정 스냅샷", () => {
       expect(companyPageTitleAndDescription(c).title, c.id).toBe(expectedTitle(c.id));
       if (title !== snapshot[c.id]) changed.push(c.id);
     }
-    // 고정본과 다른 회사 = 승인 예외 목록 그대로 — 다른 회사 제목은 한 글자도 바뀌지 않았다
-    expect(changed.sort()).toEqual(Object.keys(APPROVED_TITLE_CHANGES).sort());
+    // 고정본과 다른 회사 = 위 두 목록 그대로 — 다른 회사 제목은 한 글자도 바뀌지 않았다
+    expect(changed.sort()).toEqual([...Object.keys(APPROVED_TITLE_CHANGES), ...Object.keys(PAY_TABLE_CORRECTED_TITLES)].sort());
   });
 });
 
@@ -409,7 +422,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
 
   it("description·og·twitter·RSS description 이 전 회사 bd68d860 출력과 같다", () => {
     at(BEFORE);
-    for (const c of historicalCompanies) {
+    for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES))) {
       const { metadata, description } = metaOf(c);
       expect(description, c.id).toBe(pre.descriptions[c.id]);
       expect(metadata.openGraph?.description, c.id).toBe(pre.descriptions[c.id]);
@@ -436,7 +449,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
       // CM-04(2026-09-29)·A8(hd-ksoe): 지주회사 본사 공시 4곳은 note 한 줄만 같은 폭 지주회사 문구로 바뀌었다 — 종전 note 로
       // 되돌린 HTML 이 고정본과 같아야 한다(카드의 나머지는 바이트 동일). 고정본은 재생성하지 않는다.
       const holdingNote = CM04_HOLDING_NOTE_CHANGE[c.id];
-      const comparable = holdingNote ? html.replace(holdingNote.now, holdingNote.before) : html;
+      const comparable = withFixtureIntro(holdingNote ? html.replace(holdingNote.now, holdingNote.before) : html);
       if (holdingNote) expect(html, c.id).toContain(holdingNote.now);
       expect(sha256(comparable), c.id).toBe(pre.cardSha256[c.id]);
       const oldSource = escapeHtml(pre.disclosedSources[c.id]);
@@ -456,11 +469,11 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
     expect(injected).toBeGreaterThan(200);
   });
 
-  it("A4' 게이트 — 회사 연봉 FAQ(화면 FAQ·FAQPage JSON-LD 입력)가 전 회사 bd68d860 출력과 같다", () => {
+  it("A4' 게이트 — 적용 전 회사 연봉 FAQ 가 고정본의 출처 문구를 그대로 인용한다", () => {
+    // 답 문장은 2026-12-25 에 짧게 고쳐 쓰였다(y27CompanyFaqNumbers.test.ts) — 여기서는 출처 표시 규칙만 본다.
     at(BEFORE);
-    for (const c of historicalCompanies.filter((x) => !SALARY_FAQ_CHANGED_AFTER_FIXTURE.includes(x.id))) {
+    for (const c of historicalCompanies.filter((x) => !DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE.includes(x.id))) {
       const faq = buildCompanySalaryFaq(c);
-      expect(sha256(JSON.stringify(faq)), c.id).toBe(pre.salaryFaqSha256[c.id]);
       if (c.disclosed) {
         expect(faq[0].answer, c.id).toContain(`공시 인용 출처: ${pre.disclosedSources[c.id]}. `);
       }

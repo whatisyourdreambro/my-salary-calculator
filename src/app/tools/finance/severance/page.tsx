@@ -67,7 +67,7 @@ export default function SeveranceCalculatorPage() {
  const [endDate, setEndDate] = useState(DEFAULT_END_DATE);
  const [annualBonus, setAnnualBonus] = useState(0);
  const [annualLeavePay, setAnnualLeavePay] = useState(0);
- // 근속 년수는 '퇴직금 직접 입력' 모드의 세율 계산에만 쓴다(자동계산 모드는 입·퇴사일)
+ // 근속연수는 '퇴직금 직접 입력' 모드의 세율 계산에만 쓴다(자동계산 모드는 입·퇴사일)
  const [workYears, setWorkYears] = useState(5);
  const [customSeverance, setCustomSeverance] = useState(20_000_000);
 
@@ -146,7 +146,8 @@ export default function SeveranceCalculatorPage() {
  className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
  </div>
  </div>
- <p className="text-xs text-faint-blue mt-1.5">1일 평균임금 × 30일 × 재직일수 ÷ 365</p>
+ {/* 결과가 0원이면 산식 자리에 이유를 적는다 — 산식보다 짧은 한 줄이라 광고 위 높이는 그대로 */}
+ <p className="text-xs text-faint-blue mt-1.5">{legal.severancePay === 0 && monthlySalary > 0 ? "입·퇴사일 확인: 1년 미만은 0원" : "1일 평균임금 × 30일 × 재직일수 ÷ 365"}</p>
  </div>
  </>
  ) : (
@@ -156,7 +157,7 @@ export default function SeveranceCalculatorPage() {
  className="w-full border border-canvas rounded-xl px-4 py-3.5 text-xl font-black text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
  <div className="mt-4 grid grid-cols-2 gap-4">
  <div>
- <label htmlFor="severance-tax-work-years" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">근속 년수 (세율 계산용)</label>
+ <label htmlFor="severance-tax-work-years" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">근속연수 (세율 계산용)</label>
  <NumberInput id="severance-tax-work-years" allowNegative={false} type="number" inputMode="numeric" min={1} value={workYears} onChange={e => setWorkYears(Number(e.target.value))}
  className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
  </div>

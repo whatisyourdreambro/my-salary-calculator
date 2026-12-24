@@ -1,6 +1,7 @@
 // 가이드 탐색 기준: 목록은 실제 수정일(없으면 발행일), 관련 글은 주제·태그 다음 날짜.
 // 출처와 집계 기간이 없는 legacy views 값은 표시·추천에 사용하지 않는다.
 import { getGuideModifiedDate } from "./guideDates";
+import { matchesSearch } from "./searchMatch";
 
 export type GuideSortOrder = "latest" | "oldest";
 
@@ -25,10 +26,13 @@ export function filterAndSortGuides<T extends SearchableGuide>(
   } = {},
 ): T[] {
   const normalized = query.trim().toLocaleLowerCase();
-  return guides.filter((guide) =>
-    (category === "all" || guide.category === category) &&
-    (!normalized || [guide.title, guide.description, ...guide.tags]
-      .some((value) => value.toLocaleLowerCase().includes(normalized))),
+  const inCategory = guides.filter((guide) => category === "all" || guide.category === category);
+  const found = inCategory.filter((guide) =>
+    !normalized || [guide.title, guide.description, ...guide.tags]
+      .some((value) => value.toLocaleLowerCase().includes(normalized)));
+  // 태그 링크(/guides?q=…)의 결과 수는 광고 자리와 묶여 있어 그대로 두고(r4GuideListParity.test.ts), 한 편도 없을 때만 낱말로 나눠 찾는다.
+  return (found.length > 0 ? found : inCategory.filter((guide) =>
+    matchesSearch(query, [guide.title, guide.description, ...guide.tags]))
   ).sort((a, b) => order === "oldest"
     ? getGuideModifiedDate(a).localeCompare(getGuideModifiedDate(b)) || a.slug.localeCompare(b.slug)
     : compareGuideDates(a, b));

@@ -14,9 +14,11 @@
 //   main 기준이면 10/13 SEO 푸시(가이드 HTML br +40%)가 즉시 실패한다. 정당한 증가는 BUDGETS 를 커밋 본문에 사유와 함께 올린다.
 // 규칙 ② 같은 클라이언트 참조(모듈 id + export)의 props(children 제외, 참조 행 풀어서) 직렬화가 2KB 이상이고 params 가 다른
 //   표본 2쪽 이상에서 바이트 동일하면 경고 — layout 맵 직렬화(쪽마다 같은 맵 전체)를 정확히 잡는다. 크기만 보는 규칙(3KB)은
-//   정상 쪽별 데이터(회사 요약 등)까지 잡아서 쓰지 않는다.
+//   정상 쪽별 데이터(회사 요약 등)까지 잡아서 쓰지 않는다. Next 의 layout-router(공통 오류 화면)만 세지 않는다 —
+//   어느 쪽에나 있고 우리가 줄일 수 없다. next/script 같은 다른 외부 컴포넌트의 props 는 우리가 넣은 값이라 그대로 센다.
 //
-// 도입 모드: 처음은 보고 모드(ENFORCE 비어 있음 → 경고만, exit 0).
+// 도입 모드: 보고 모드(ENFORCE 비어 있음 → 경고만, exit 0). 2026-12-25 에 잰 빌드에서도 GuideSupplement·CompanyRelatedJobs 의
+//   맵 전체가 쪽마다 실려 있다 — 아래 두 배포가 아직이라 강제로 바꾸지 않았다.
 //   - WP-08(가이드 슬롯 PC-02) 배포일: ENFORCE.families 에 "guides" 를 넣고 guides BUDGETS 를 새 값 +10% 로 다시 잡는다.
 //   - WP-09(회사 PC-01) 배포일: ENFORCE.families 에 "salary-db", ENFORCE.duplicateProps = true.
 //   --enforce 는 그 전환을 미리 돌려 보는 용도(커밋 없이). 종료 코드는 파이프 없이 직접 읽는다.
@@ -63,6 +65,7 @@ export const BUDGETS = {
 export const ENFORCE = { families: [], duplicateProps: false };
 
 export const DUP_MIN_BYTES = 2048;
+const LAYOUT_ROUTER_RE = /^node_modules\/next\/dist\/(?:esm\/)?client\/components\/layout-router\.js$/;
 export const BROTLI_QUALITY = 11;
 
 export const USAGE = [
@@ -217,13 +220,14 @@ export function measureBuild(nextDir, samples = SAMPLES) {
   return { nextDir, buildId, rows, names };
 }
 
-/** 규칙 ② — 같은 참조·같은 바이트의 2KB 이상 props 가 서로 다른 표본 2쪽 이상에 있으면 한 건. */
-export function duplicateProps(rows, minBytes = DUP_MIN_BYTES) {
+/** 규칙 ② — 같은 참조·같은 바이트의 2KB 이상 props 가 서로 다른 표본 2쪽 이상에 있으면 한 건. names(모듈 id → 소스)가 있으면 Next layout-router 는 뺀다. */
+export function duplicateProps(rows, minBytes = DUP_MIN_BYTES, names = null) {
   const groups = new Map();
   for (const r of rows) {
     if (!r.blobs) continue;
     for (const b of r.blobs) {
       if (b.bytes < minBytes) continue;
+      if (LAYOUT_ROUTER_RE.test(names?.get(b.ref.split("#")[0]) ?? "")) continue;
       const key = `${b.ref}\u0000${b.hash}`;
       const g = groups.get(key) ?? { ref: b.ref, keys: b.keys, bytes: b.bytes, pages: new Set() };
       g.pages.add(r.page);
@@ -279,7 +283,7 @@ export function report(build, { budgets = BUDGETS, enforce = ENFORCE } = {}) {
       `| ${r.page} | ${r.template} | ${fmt(r.html)} | ${fmt(r.htmlBr)} | ${fmt(b.htmlBr)} | ${fmt(r.rsc)} | ${fmt(r.rscBr)} | ${fmt(b.rscBr)} | ${verdict} |`
     );
   });
-  const dups = duplicateProps(build.rows);
+  const dups = duplicateProps(build.rows, DUP_MIN_BYTES, build.names);
   lines.push("");
   lines.push(`규칙 ② 쪽 간 중복 props(${fmt(DUP_MIN_BYTES)}B 이상, 서로 다른 표본 2쪽 이상에서 바이트 동일) — ${dups.length}건${enforce.duplicateProps ? "(강제)" : "(보고)"}`);
   if (dups.length) {

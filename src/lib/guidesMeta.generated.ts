@@ -102,7 +102,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 64000,
   "lang": "ko",
-  "contentChars": 5215
+  "contentChars": 5186
  },
  {
   "slug": "annual-leave-allowance",
@@ -118,7 +118,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 55000,
   "lang": "ko",
-  "contentChars": 5112
+  "contentChars": 5103
  },
  {
   "slug": "bonus-tax-rate",
@@ -172,7 +172,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-25",
   "views": 32000,
   "lang": "ko",
-  "contentChars": 5151
+  "contentChars": 5144
  },
  {
   "slug": "year-end-tax-2026",
@@ -189,7 +189,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 200000,
   "lang": "ko",
-  "contentChars": 5436
+  "contentChars": 5431
  },
  {
   "slug": "comprehensive-income-tax",
@@ -205,7 +205,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 110000,
   "lang": "ko",
-  "contentChars": 5526
+  "contentChars": 5525
  },
  {
   "slug": "gift-tax-exemption",
@@ -254,7 +254,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 60000,
   "lang": "ko",
-  "contentChars": 5053
+  "contentChars": 5026
  },
  {
   "slug": "cash-receipt-guide",
@@ -270,11 +270,11 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 45000,
   "lang": "ko",
-  "contentChars": 5409
+  "contentChars": 5385
  },
  {
   "slug": "car-tax-annual-payment",
-  "title": "자동차세 연납 신청: 1월에 5% 공제 🚗",
+  "title": "자동차세 연납 신청: 1월에 5% 공제",
   "description": "1월에 미리 내면 세금이 줄어든다? 위택스 신청 방법과 카드 무이자 할부 팁.",
   "category": "세금",
   "tags": [
@@ -286,7 +286,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 52000,
   "lang": "ko",
-  "contentChars": 5012
+  "contentChars": 5001
  },
  {
   "slug": "real-estate-tax-comprehensive",
@@ -302,7 +302,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 38000,
   "lang": "ko",
-  "contentChars": 5031
+  "contentChars": 4979
  },
  {
   "slug": "financial-income-tax",
@@ -334,7 +334,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 41000,
   "lang": "ko",
-  "contentChars": 5003
+  "contentChars": 5001
  },
  {
   "slug": "isa-account-guide",
@@ -351,7 +351,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 130000,
   "lang": "ko",
-  "contentChars": 6000
+  "contentChars": 5866
  },
  {
   "slug": "etf-investment-starter",
@@ -383,7 +383,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 110000,
   "lang": "ko",
-  "contentChars": 5210
+  "contentChars": 5156
  },
  {
   "slug": "us-treasury-bond",
@@ -400,7 +400,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 67000,
   "lang": "ko",
-  "contentChars": 5403
+  "contentChars": 5384
  },
  {
   "slug": "gold-investment-methods",
@@ -432,7 +432,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 49000,
   "lang": "ko",
-  "contentChars": 5421
+  "contentChars": 5410
  },
  {
   "slug": "reits-investment",
@@ -449,7 +449,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 62000,
   "lang": "ko",
-  "contentChars": 5304
+  "contentChars": 5280
  },
  {
   "slug": "ipo-strategy",
@@ -465,7 +465,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 88000,
   "lang": "ko",
-  "contentChars": 5007
+  "contentChars": 5003
  },
  {
   "slug": "robo-advisor",
@@ -498,7 +498,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 71000,
   "lang": "ko",
-  "contentChars": 5435
+  "contentChars": 5428
  },
  {
   "slug": "jeonse-scam-prevention",
@@ -755,7 +755,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 60000,
   "lang": "ko",
-  "contentChars": 5055
+  "contentChars": 5048
  },
  {
   "slug": "economic-freedom-fire",
@@ -787,7 +787,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 41000,
   "lang": "ko",
-  "contentChars": 5098
+  "contentChars": 5076
  },
  {
   "slug": "split-accounts",
@@ -1085,7 +1085,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2604
+  "contentChars": 2595
  },
  {
   "slug": "youth-jump-account-2026",
@@ -1102,12 +1102,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-18",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2847
+  "contentChars": 2846
  },
  {
   "slug": "credit-score-up-2026",
   "title": "신용점수 950점 만들기: 6개월 만에 70점 올리는 8가지 실전법",
-  "description": "신용평점 KCB·NICE 차이, 연체 1회의 영향, 카드 이용률, 통신비 자동이체 - 신용점수 끌어올리는 8가지 검증된 방법.",
+  "description": "신용평점 KCB·NICE 차이, 연체 1회의 영향, 카드 이용률, 통신비 납부내역 - 신용점수 끌어올리는 8가지 검증된 방법.",
   "category": "기초",
   "tags": [
    "신용점수",
@@ -1119,7 +1119,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-15",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2364
+  "contentChars": 2322
  },
  {
   "slug": "fire-movement-realistic-2026",
@@ -1136,7 +1136,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2761
+  "contentChars": 2758
  },
  {
   "slug": "etf-portfolio-2026",
@@ -1172,7 +1172,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-04",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2911
+  "contentChars": 2893
  },
  {
   "slug": "side-income-tax-pipeline",
@@ -1189,7 +1189,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-30",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3340
+  "contentChars": 3322
  },
  {
   "slug": "big-corp-vs-mid-2026",
@@ -1241,7 +1241,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2145
+  "contentChars": 2134
  },
  {
   "slug": "industry-best-jobs-2026",
@@ -1258,7 +1258,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-08",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3156
+  "contentChars": 3152
  },
  {
   "slug": "first-home-2026-strategy",
@@ -1277,7 +1277,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2714
+  "contentChars": 2690
  },
  {
   "slug": "loan-types-comparison-2026",
@@ -1294,7 +1294,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-20",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2727
+  "contentChars": 2705
  },
  {
   "slug": "jeonse-vs-monthly-rent-2026",
@@ -1311,7 +1311,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-15",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2467
+  "contentChars": 2459
  },
  {
   "slug": "auto-loan-vs-lease-2026",
@@ -1329,7 +1329,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-10",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2642
+  "contentChars": 2634
  },
  {
   "slug": "rent-deposit-protection",
@@ -1346,7 +1346,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-05",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2819
+  "contentChars": 2816
  },
  {
   "slug": "first-job-financial-setup",
@@ -1709,7 +1709,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3395
+  "contentChars": 3330
  },
  {
   "slug": "samsung-employee-rsu-stock",
@@ -1745,7 +1745,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3359
+  "contentChars": 3348
  },
  {
   "slug": "sk-hynix-employee-bonus-stock",
@@ -1763,7 +1763,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4329
+  "contentChars": 4324
  },
  {
   "slug": "semiconductor-cycle-2026",
@@ -1781,7 +1781,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3940
+  "contentChars": 3916
  },
  {
   "slug": "samsung-vs-hynix-employee-comparison",
@@ -1817,7 +1817,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2903
+  "contentChars": 2875
  },
  {
   "slug": "kospi-leader-stock-strategy",
@@ -1835,7 +1835,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3612
+  "contentChars": 3601
  },
  {
   "slug": "samsung-electronics-stock-2026",
@@ -1987,8 +1987,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "samsung-wage-negotiation-2026",
-  "title": "삼성전자 2026 임금협상 - 5월 12일 본격 시작, 인상률·OPI·복지 핵심 쟁점 📊",
-  "description": "2026년 5월 12일 본격 교섭에 들어간 삼성전자 임금협상. 5가지 핵심 쟁점, 직급별 예상 인상폭, 소급분 가계 준비까지.",
+  "title": "삼성전자 2026 임금협상 타결 — 평균 6.2% 인상, OPI·복지 핵심 쟁점",
+  "description": "2026년 5월 27일 투표로 타결된 삼성전자 임금협상. 5가지 핵심 쟁점, 직급별 예상 인상폭, 소급분 가계 준비까지.",
   "category": "주식",
   "tags": [
    "삼성전자",
@@ -2002,7 +2002,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5029
+  "contentChars": 4799
  },
  {
   "slug": "sk-hynix-wage-2026",
@@ -2021,7 +2021,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5057
+  "contentChars": 5035
  },
  {
   "slug": "samsung-hynix-2026-deepdive",
@@ -2040,7 +2040,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5346
+  "contentChars": 5294
  },
  {
   "slug": "semiconductor-performance-bonus-tax",
@@ -2061,7 +2061,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6034
+  "contentChars": 6014
  },
  {
   "slug": "hbm-supercycle-worker-2026",
@@ -2080,7 +2080,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-14",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5066
+  "contentChars": 5022
  },
  {
   "slug": "semiconductor-entry-salary-2026",
@@ -2100,7 +2100,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4977
+  "contentChars": 4964
  },
  {
   "slug": "chip-rsu-stock-tax-2026",
@@ -2140,7 +2140,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2174
+  "contentChars": 2169
  },
  {
   "slug": "irp-pension-isa-comparison-2026",
@@ -2160,12 +2160,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3859
+  "contentChars": 3794
  },
  {
   "slug": "salary-negotiation-real-scripts-2026",
-  "title": "2026 직장인 연봉 협상 실전 시나리오 7가지 — 평균 +18% 인상",
-  "description": "2026년 연봉 협상 실전 시나리오 7가지와 인상률 +18% 달성 스크립트. 첫 협상·이직 협상·인상 거부 대응·역제안 받기까지 실제 사례 기반 대화 흐름 완벽 정리.",
+  "title": "2026 직장인 연봉 협상 실전 시나리오 7가지",
+  "description": "2026년 연봉 협상 실전 시나리오 7가지와 스크립트. 첫 협상·이직 협상·인상 거부 대응·역제안 받기까지 대화 흐름 정리.",
   "category": "커리어",
   "tags": [
    "연봉협상",
@@ -2178,7 +2178,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4223
+  "contentChars": 4152
  },
  {
   "slug": "newlywed-tax-benefits-2026",
@@ -2197,12 +2197,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3480
+  "contentChars": 3320
  },
  {
   "slug": "side-hustle-tax-2026",
   "title": "2026 직장인 부업 7가지 + 종합소득세 신고 완벽 가이드",
-  "description": "2026년 직장인이 회사 몰래 시작할 수 있는 부업 7가지와 부업 소득 종합소득세 신고법·절세 전략까지. 월 100만원 추가 수입을 만드는 현실적 시나리오.",
+  "description": "2026년 직장인이 시작할 수 있는 부업 7가지와 부업 소득 종합소득세 신고법·절세 전략까지. 월 수입 범위와 신고 예시 포함.",
   "category": "커리어",
   "tags": [
    "부업",
@@ -2216,7 +2216,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4579
+  "contentChars": 4504
  },
  {
   "slug": "unemployment-benefits-complete",
@@ -2235,7 +2235,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3534
+  "contentChars": 3503
  },
  {
   "slug": "parental-leave-complete-guide",
@@ -2254,7 +2254,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3573
+  "contentChars": 3559
  },
  {
   "slug": "earned-income-credit-2026",
@@ -2273,7 +2273,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3289
+  "contentChars": 3274
  },
  {
   "slug": "national-pension-strategy-2026",
@@ -2292,7 +2292,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3312
+  "contentChars": 3294
  },
  {
   "slug": "youth-benefits-2026",
@@ -2311,7 +2311,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3003
+  "contentChars": 3028
  },
  {
   "slug": "etf-beginner",
@@ -2330,7 +2330,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2896
+  "contentChars": 2884
  },
  {
   "slug": "four-major-insurance-complete",
@@ -2349,7 +2349,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3460
+  "contentChars": 3456
  },
  {
   "slug": "year-end-tax-deductions-guide",
@@ -2370,7 +2370,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2573
+  "contentChars": 2564
  },
  {
   "slug": "health-insurance-2026-guide",
@@ -2390,7 +2390,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3007
+  "contentChars": 3000
  },
  {
   "slug": "retirement-planning",
@@ -2429,7 +2429,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "en",
-  "contentChars": 3458
+  "contentChars": 3437
  },
  {
   "slug": "four-major-insurance-complete",
@@ -2465,7 +2465,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "en",
-  "contentChars": 4750
+  "contentChars": 4735
  },
  {
   "slug": "health-insurance-2026-guide",
@@ -2545,7 +2545,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "toss-rsu-ipo-tax-2026",
   "title": "토스 비상장 RSU + IPO 양도세 절세 — 임직원 필수 가이드",
-  "description": "토스 IPO 가시화. 비상장 RSU 베스팅 시 근로소득 인식 + 매도 불가 기간 + IPO 후 6개월 lockup. IRP 추가 납입·증여세 활용 등 4가지 절세 전략.",
+  "description": "비상장 RSU 베스팅 시 근로소득 인식 + 매도 불가 기간 + IPO 후 6개월 lockup. IRP 추가 납입·증여세 활용 등 4가지 절세 전략.",
   "category": "주식",
   "tags": [
    "토스",
@@ -2559,7 +2559,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1314
+  "contentChars": 1299
  },
  {
   "slug": "naver-rsu-tax-strategy-2026",
@@ -2578,7 +2578,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1720
+  "contentChars": 1717
  },
  {
   "slug": "youth-leap-account-2026",
@@ -2598,7 +2598,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1479
+  "contentChars": 1452
  },
  {
   "slug": "isa-maturity-tax-saving-2026",
@@ -2617,12 +2617,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1391
+  "contentChars": 1389
  },
  {
   "slug": "one-home-prop-tax-12eok-2026",
   "title": "1세대 1주택 종부세 12억 공제 — 인별 9억 공제·공동명의 비교",
-  "description": "개인 주택분 기본공제 9억원과 1세대 1주택자 12억원을 구분합니다. 공시가격별 과세표준 검산, 공동명의 특례와 고령·장기보유 공제 확인.",
+  "description": "2026년분 공제 9억원·1주택 12억원, 2027년분부터 거주 1주택 14억원. 공시가격별 과세표준 검산과 고령·장기보유 공제.",
   "category": "부동산",
   "tags": [
    "종합부동산세",
@@ -2637,12 +2637,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1457
+  "contentChars": 1441
  },
  {
   "slug": "didimdol-newborn-special-loan-2026",
   "title": "디딤돌 신생아 특례대출 최저 1.8% — 한도 4억·맞벌이 소득 2억",
-  "description": "2023년 이후 출생 자녀 + 부부 1.3억(맞벌이 2억) 이하 + 주택 9억 이하. 최저 1.8%, 한도 4억. 4억 30년이면 시중 4.5% 대비 특례 5년간 이자 약 3,140만원 절감.",
+  "description": "2년 내 출생 자녀 + 부부 1.3억(맞벌이 2억) 이하 + 주택 9억 이하. 최저 1.8%, 한도 4억. 4억 30년이면 시중 4.5% 대비 특례 5년간 이자 약 3,140만원 절감.",
   "category": "부동산",
   "tags": [
    "디딤돌대출",
@@ -2655,7 +2655,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2074
+  "contentChars": 2068
  },
  {
   "slug": "housing-subscription-25man-deduction-2026",
@@ -2679,7 +2679,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "internet-bank-savings-5percent-2026",
   "title": "2026 카카오뱅크·토스뱅크·케이뱅크 5% 적금 비교 — 우대조건 함정",
-  "description": "카카오뱅크 26주적금 최대 7%, 토스뱅크 자유적금 5.5%, 케이뱅크 5.0%. 우대조건(카드 사용 30만·급여이체·자동이체 등) 충족 필수. 시중은행 3.2% 대비 1년 12~25만원 추가 이자.",
+  "description": "카카오뱅크 26주적금 최대 7%, 토스뱅크 자유적금 5.5%, 케이뱅크 5.0%. 우대조건(카드 사용 30만·급여이체·자동이체 등) 충족 필수. 2026년 5월 기준, 1%p당 이자 6만 5천원.",
   "category": "투자",
   "tags": [
    "적금",
@@ -2693,7 +2693,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1818
+  "contentChars": 1808
  },
  {
   "slug": "us-stock-tax-saving-5strategies-2026",
@@ -2712,12 +2712,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1533
+  "contentChars": 1525
  },
  {
   "slug": "crypto-tax-deferred-2027-2026",
-  "title": "가상자산 양도세 2027년 유예 — 2026년 코인 투자자 점검 3가지",
-  "description": "2025→2027년 1월 추가 유예. 2026년 동안 취득가 기록 정리·보유분 시가 확인·세액 시뮬 필수. 시행 시 22%·연 250만원 공제, 결손 이월 없음.",
+  "title": "가상자산 양도세 2029년 유예 — 코인 투자자 점검 3가지",
+  "description": "2027→2029년 1월로 추가 유예(국회 통과). 취득가 기록 정리·보유분 시가 확인·세액 계산. 시행 시 22%·연 250만원 공제, 결손 3년 이월.",
   "category": "투자",
   "tags": [
    "가상자산",
@@ -2731,11 +2731,11 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1808
+  "contentChars": 1749
  },
  {
   "slug": "credit-score-850-strategy-2026",
-  "title": "신용점수 6개월 850 만드는 5가지 — 대출 금리 2~4%p 절감",
+  "title": "신용점수 850점 만들기 — 6개월 동안 챙길 5가지",
   "description": "신용점수 관리 방법과 대출 심사 조건을 확인하세요. 금리·절감액은 금융기관·상품·개인 조건에 따라 달라집니다.",
   "category": "기초",
   "tags": [
@@ -2750,7 +2750,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1996
+  "contentChars": 1943
  },
  {
   "slug": "parent-support-deduction-integration-2026",
@@ -2770,7 +2770,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6028
+  "contentChars": 6025
  },
  {
   "slug": "irp-pension-payout-tax-2026",
@@ -2789,7 +2789,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1747
+  "contentChars": 1746
  },
  {
   "slug": "rental-income-2000man-tax-2026",
@@ -2812,7 +2812,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "newborn-special-loan-application-2026",
   "title": "신생아 특례대출 최저 1.8%·한도 4억 — 자격·신청·금리 우대",
-  "description": "2023년 이후 출생 자녀 + 부부 1.3억(맞벌이 2억) 이하 + 주택 9억 이하. 금리 1.8~4.5%, 한도 4억. 추가 출산 시 0.2%p 우대·특례기간 5년 연장.",
+  "description": "2년 내 출생 자녀 + 부부 1.3억(맞벌이 2억) 이하 + 주택 9억 이하. 금리 1.8~4.5%, 한도 4억. 추가 출산 시 0.2%p 우대·특례기간 5년 연장.",
   "category": "부동산",
   "tags": [
    "신생아특례대출",
@@ -2826,7 +2826,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2033
+  "contentChars": 2024
  },
  {
   "slug": "postpartum-medical-deduction-200man-2026",
@@ -2845,7 +2845,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4768
+  "contentChars": 4760
  },
  {
   "slug": "implant-dental-medical-deduction-2026",
@@ -2865,12 +2865,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5464
+  "contentChars": 5455
  },
  {
   "slug": "youth-housing-dream-1eok-2026",
-  "title": "청년주택드림 청약통장 — 만 19~34세, 5년 누적 494만원 혜택 + 3억 대출",
-  "description": "만 19~34세, 연소득 5천만원 이하. 4.5% 우대 적금 + 연 120만원 소득공제 + 청년주택드림 대출(최대 3억) 자격. 월 50만원 5년 시 총 혜택 약 494만원.",
+  "title": "청년주택드림 청약통장 — 만 19~34세, 5년 누적 440만원 혜택 + 3억 대출",
+  "description": "만 19~34세, 연소득 5천만원 이하. 4.5% 우대 적금 + 연 120만원 소득공제 + 청년주택드림 대출(최대 3억) 자격. 월 50만원 5년 시 총 혜택 약 440만원.",
   "category": "부동산",
   "tags": [
    "청년주택드림",
@@ -2884,7 +2884,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1758
+  "contentChars": 1697
  },
  {
   "slug": "one-home-capital-gains-12eok-2026",
@@ -2904,12 +2904,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1941
+  "contentChars": 1939
  },
  {
   "slug": "multi-home-heavy-tax-2026",
-  "title": "다주택자 양도세 중과 재개 — 2026년 5월 10일 분기점, 1억 손해 가능",
-  "description": "조정 2주택 +20%p, 3주택+ +30%p 중과. 한시 배제 종료로 2026-05-10부터 재개(2027~28 완화안은 국회 통과 전). 차익 5억 시 배제 기간 1.4억 vs 재개 후 2.5억 = 1.1억 차이.",
+  "title": "다주택자 양도세 중과 재개 — 2026년 5월 10일 분기점, 2027년 완화",
+  "description": "조정 2주택 +20%p, 3주택+ +30%p 중과. 한시 배제 종료로 2026-05-10부터 재개(2027~28 완화 국회 통과). 차익 5억 시 배제 기간 1.5억 vs 재개 후 2.7억 = 1.2억 차이.",
   "category": "부동산",
   "tags": [
    "다주택자",
@@ -2922,7 +2922,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2366
+  "contentChars": 2318
  },
  {
   "slug": "youth-investment-savings-tax-free-2026",
@@ -2941,7 +2941,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1789
+  "contentChars": 1785
  },
  {
   "slug": "credit-card-deduction-30-40-strategy-2026",
@@ -2961,12 +2961,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6493
+  "contentChars": 6472
  },
  {
   "slug": "rental-business-prop-tax-exclusion-2026",
   "title": "부동산 임대업 등록 종부세 합산 배제 — 다주택자 연 수백만 원 절세",
-  "description": "임대 8년·10년 장기 등록 + 임대료 5% 상한 + 전용 85㎡ 이하 + 공시가 6억 이하. 3주택자 종부세 318만원 → 본채만 0원으로 절감. 양도세·재산세 우대도 동시.",
+  "description": "임대 10년 장기(6년 단기) 등록 + 임대료 5% 상한 + 공시가 6억 이하. 3주택자 종부세 318만원 → 본채만 0원으로 절감. 조정지역 신규 취득은 제외.",
   "category": "부동산",
   "tags": [
    "임대사업자",
@@ -2980,12 +2980,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1783
+  "contentChars": 1768
  },
  {
   "slug": "parental-leave-6plus6-2026",
-  "title": "출산휴가 + 6+6 부모 육아휴직 — 부모 합산 정부 지원 3,200만원",
-  "description": "산모 출산휴가 90일 + 아빠/엄마 각 6개월 100%(월 상한 450만원) + 7~12개월 80%. 1자녀 가정 부모 합산 약 24개월 휴직 + 정부 지원 2,400~3,200만원.",
+  "title": "출산휴가 + 6+6 부모 육아휴직 — 부모 합산 최대 4,000만원",
+  "description": "산모 출산휴가 90일 + 아빠/엄마 각 6개월 100%(월 상한 450만원) + 7~12개월 80%. 첫 6개월 급여는 1인 최대 2,000만원, 부모 합산 최대 4,000만원.",
   "category": "커리어",
   "tags": [
    "출산휴가",
@@ -2999,7 +2999,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2196
+  "contentChars": 2175
  },
  {
   "slug": "coupang-fulfillment-night-pay-2026",
@@ -3019,7 +3019,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1797
+  "contentChars": 1773
  },
  {
   "slug": "newlywed-asset-tax-saving-2026",
@@ -3873,7 +3873,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "employee-stock-ownership-2026",
   "title": "우리사주조합 활용 — 시가 30% 할인 매수 + 1년 후 매도 절세",
-  "description": "회사 자사주를 시가 70%에 매수 + 1년 보호예수 + 상장 매도 차익 비과세. 100주 매수 시 1년 후 약 1,121만원 실수령.",
+  "description": "회사 자사주를 시가보다 싸게 매수 + 1년 보호예수. 출자액은 연 400만원까지 소득공제되고 인출 때 과세.",
   "category": "주식",
   "tags": [
    "우리사주",
@@ -3886,12 +3886,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 930
+  "contentChars": 903
  },
  {
   "slug": "overseas-resident-tax-2026",
   "title": "해외 주재원·해외 근무자 세금 — 거주자 vs 비거주자 분기점",
-  "description": "1년+ 해외 거주 + 가족 동반 시 비거주자. 한국 소득세 부담 없음. 한국 부동산 임대만 종합과세.",
+  "description": "국내 회사가 파견한 주재원은 대개 거주자. 비거주자는 국내 소득만 과세되는 차이를 정리.",
   "category": "세금",
   "tags": [
    "해외주재원",
@@ -3903,12 +3903,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 832
+  "contentChars": 789
  },
  {
   "slug": "comprehensive-financial-income-2000-2026",
   "title": "금융소득 2,000만원 초과 종합과세 — 부부 분산 + ISA 활용",
-  "description": "이자·배당 연 2천 초과 시 종합과세 전환. 직장인 한계세율 35%+ 점프. 부부 분산 + ISA + IRP로 절세.",
+  "description": "이자·배당 연 2천 초과 시 종합과세 전환. 초과분은 다른 소득과 합산. 부부 분산 + ISA + IRP로 절세.",
   "category": "세금",
   "tags": [
    "금융소득",
@@ -3964,7 +3964,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "vat-refund-2026",
   "title": "부가가치세 환급 — 초기 투자 큰 사업자 자금 흐름",
-  "description": "매입세액 > 매출세액 시 환급. 스타트업 1분기 매출 1억 vs 매입 1.5억 = 500만원 환급. 분기 신고 또는 월별 조기 환급.",
+  "description": "매입세액 > 매출세액 시 환급. 스타트업 상반기 매출 1억 vs 매입 1.5억 = 500만원 환급. 설비 투자는 조기환급.",
   "category": "세금",
   "tags": [
    "부가가치세",
@@ -3977,7 +3977,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 787
+  "contentChars": 775
  },
  {
   "slug": "consumption-tax-simple-vs-general-2026",
@@ -3995,12 +3995,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 863
+  "contentChars": 853
  },
  {
   "slug": "carryover-loss-15year-2026",
   "title": "이월결손금 15년 — 손실난 해 신고로 미래 3,000만원 절세",
-  "description": "사업 손실 15년 이월(양도차손·가상자산 제외). 2025년 손실 1억 → 2026 이익 1.5억 시 절세 약 3,000만원.",
+  "description": "사업 손실 15년 이월(양도차손은 제외). 2025년 손실 1억 → 2026 이익 1.5억 시 절세 약 3,000만원.",
   "category": "세금",
   "tags": [
    "이월결손금",
@@ -4013,12 +4013,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 999
+  "contentChars": 988
  },
  {
   "slug": "tax-reduction-disabled-2026",
-  "title": "장애인 인적공제 200만원 + 의료비 무한도 — 매년 100~300만원 환급",
-  "description": "본인·부양가족 장애 등록 시 인적공제 200 + 의료비 한도 없음 + 보험료 100 + 교육비 무한도. 매년 100~300만원 추가 환급.",
+  "title": "장애인 인적공제 200만원 + 의료비 한도 없음 — 가족도 적용",
+  "description": "본인·부양가족 장애 등록 시 인적공제 200 + 의료비 한도 없음 + 보험료 100 + 특수교육비 한도 없음. 환급액은 세율별 상이.",
   "category": "세금",
   "tags": [
    "장애인",
@@ -4031,7 +4031,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 868
+  "contentChars": 843
  },
  {
   "slug": "tax-amnesty-self-report-2026",
@@ -4090,8 +4090,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "cancer-checkup-5-2026",
-  "title": "5대 암검진 — 본인부담 10% + 무료 검진",
-  "description": "위암(40+ 2년), 대장(50+ 1년), 간(40+ 6개월), 유방(40+ 2년), 자궁경부(20+ 2년). 본인부담 5천원~7천원.",
+  "title": "5대 암검진 — 무료 또는 본인부담 10%",
+  "description": "위암(40+ 2년), 대장(50+ 1년), 간(40+ 6개월), 유방(40+ 2년), 자궁경부(20+ 2년). 무료 또는 10% 부담.",
   "category": "기초",
   "tags": [
    "암검진",
@@ -4104,7 +4104,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 873
+  "contentChars": 868
  },
  {
   "slug": "real-life-insurance-combo-2026",
@@ -4140,7 +4140,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 834
+  "contentChars": 830
  },
  {
   "slug": "inheritance-tax-2026",
@@ -4213,7 +4213,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 851
+  "contentChars": 838
  },
  {
   "slug": "reverse-mortgage-2026",
@@ -4253,8 +4253,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "life-expectancy-asset-2026",
-  "title": "60세 은퇴 30년 자산 — 월 250만원 시 6~9억 필요",
-  "description": "남자 84·여자 88세. 60세 은퇴 시 24~28년. 월 250만원 + 인플레 3% + 국민연금 차감 시 약 6~9억 필요.",
+  "title": "60세 은퇴 30년 자산 — 월 250만원 시 5~9억 필요",
+  "description": "남자 84·여자 88세. 60세 은퇴 시 24~28년. 월 250만원 + 인플레 3% + 국민연금 차감 시 약 7억 필요.",
   "category": "투자",
   "tags": [
    "은퇴자산",
@@ -4267,7 +4267,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 779
+  "contentChars": 768
  },
  {
   "slug": "health-insurance-continue-after-retire-2026",
@@ -4286,12 +4286,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 854
+  "contentChars": 844
  },
  {
   "slug": "child-lifecycle-savings-2026",
   "title": "자녀 0~30세 저축 로드맵 — 누적 1.5~2억 자녀 자산",
-  "description": "0세 2천 증여 + 5세 펀드 + 14세 청약 + 18세 청년주택드림. 30년 누적 1.5~2억 자녀 자산 + 부모 자산 효율적 이전.",
+  "description": "0세 2천 증여, 5세 펀드, 14세 청약, 19세 청년주택드림. 30년 누적 1.5~2억 자녀 자산 + 부모 자산 효율적 이전.",
   "category": "투자",
   "tags": [
    "자녀저축",
@@ -4304,7 +4304,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 868
+  "contentChars": 851
  },
  {
   "slug": "property-downsizing-1home-2026",
@@ -4327,7 +4327,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "rental-dispute-protection-2026",
   "title": "임대차 분쟁 5가지 — 보증금 반환·묵시적 갱신·차임 인상",
-  "description": "보증금 30일 이내 반환 의무 + 5% 인상 상한 + 묵시적 갱신. 대항력·우선변제권 확보 + 분쟁조정위원회 무료.",
+  "description": "보증금은 퇴거와 동시 반환 + 5% 인상 상한 + 묵시적 갱신. 대항력·우선변제권 확보 + 분쟁조정위원회 무료.",
   "category": "기초",
   "tags": [
    "임대차",
@@ -4340,12 +4340,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 936
+  "contentChars": 918
  },
  {
   "slug": "work-contract-check-7-2026",
-  "title": "근로계약서 필수 7항목 — 미체결 시 사업주 500만원 과태료",
-  "description": "임금구성·근무시간·휴일·4대보험·시용기간·해고절차·비밀유지. 미체결 시 사업주 500만 과태료 + 분쟁 시 직원 유리.",
+  "title": "근로계약서 필수 7항목 — 미체결 시 사업주 500만원 벌금",
+  "description": "임금구성·근무시간·휴일·4대보험·시용기간·해고절차·비밀유지. 미체결 시 사업주 500만원 이하 벌금.",
   "category": "커리어",
   "tags": [
    "근로계약서",
@@ -4359,12 +4359,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 974
+  "contentChars": 963
  },
  {
   "slug": "dismissal-procedure-2026",
-  "title": "부당해고 — 3개월 이내 노동위원회 진정 + 복직 + 100% 보상",
-  "description": "정당 사유 + 30일 전 통지 필수. 부당해고 시 노동위원회 진정 → 복직 명령 + 그동안 임금 100% 보상.",
+  "title": "부당해고 — 3개월 이내 노동위원회 구제신청 + 복직 + 임금",
+  "description": "정당 사유 + 30일 전 통지 필수. 부당해고 시 노동위원회 구제신청 → 복직 + 그동안 임금 보상.",
   "category": "커리어",
   "tags": [
    "해고",
@@ -4377,12 +4377,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 904
+  "contentChars": 893
  },
  {
   "slug": "wage-delayed-claim-2026",
-  "title": "임금체불 신고·대지급금·생계비 융자 — 2026 추석 지원 기한",
-  "description": "노동포털 진정 준비, 대지급금과 대출의 차이, 2026 추석 생계비 융자 금리·기한을 확인하세요. 지연이자와 조건부 손해배상, 시효도 구분합니다.",
+  "title": "임금체불 신고·대지급금·생계비 융자 — 신청 방법과 기한",
+  "description": "노동포털 진정 준비, 대지급금과 대출의 차이, 생계비 융자 금리·기한을 확인하세요. 지연이자와 조건부 손해배상, 시효도 구분합니다.",
   "category": "커리어",
   "tags": [
    "임금체불",
@@ -4396,12 +4396,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5218
+  "contentChars": 5172
  },
  {
   "slug": "sexual-harassment-protection-2026",
-  "title": "직장 내 성희롱 대응 — 사업주 1천만 과태료 + 손해배상",
-  "description": "증거 확보 → 회사 신고 → 노동부 → 형사 고소. 사업주 미이행 시 1천만 과태료 + 보복 금지 의무.",
+  "title": "직장 내 성희롱 대응 — 사업주 과태료 500만·손해배상",
+  "description": "증거 확보 → 회사 신고 → 노동부 → 형사 고소. 미이행 시 500만 과태료 + 보복 금지 의무.",
   "category": "커리어",
   "tags": [
    "성희롱",
@@ -4456,7 +4456,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "employer-blacklist-check-2026",
   "title": "취업 전 회사 평판 조회 5채널 — 임금체불 명단까지",
-  "description": "잡플래닛·블라인드·크레딧잡·국세청 폐업·노동부 체불 명단. 별점 2.5 이하 회피, 체불 명단 절대 입사 X.",
+  "description": "잡플래닛·블라인드·DART·국세청 폐업·노동부 체불 명단. 별점 2.5 이하 회피, 체불 명단 절대 입사 X.",
   "category": "커리어",
   "tags": [
    "회사평판",
@@ -4469,7 +4469,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 908
+  "contentChars": 906
  },
  {
   "slug": "voluntary-vs-recommended-resignation-2026",
@@ -4487,12 +4487,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 874
+  "contentChars": 871
  },
  {
   "slug": "youth-monthly-rent-support-2026",
-  "title": "2026 청년 월세 한시 특별지원 — 월 20만원 × 12개월 = 240만원",
-  "description": "만 19~34세 무주택 + 본인 소득 중위 60% 이하 + 보증금 5천·월세 70만 이하. 복지로·주민센터 신청.",
+  "title": "2026 청년 월세 지원 — 월 20만원 × 24개월 = 480만원",
+  "description": "만 19~34세 무주택 + 본인 소득 중위 60% 이하 + 보증금 5천·월세 70만 이하. 최대 24개월 지원.",
   "category": "부동산",
   "tags": [
    "청년월세",
@@ -4505,7 +4505,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 736
+  "contentChars": 723
  },
  {
   "slug": "child-support-100-2026",
@@ -4545,8 +4545,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "digital-nomad-visa-korea-2026",
-  "title": "한국 디지털 노마드 비자 — 연소득 8만 달러+ 외국인 IT 인재 유치",
-  "description": "외국 회사 원격 근무 + 연소득 8만 달러+ + 건강보험. 1+1년 체류. 한국 비거주자 분류로 한국 소득세 없음.",
+  "title": "한국 디지털 노마드 비자 — 소득 요건과 최대 3년 체류",
+  "description": "외국 회사 원격 근무 + 연소득 GNI 1~2배 + 의료보험. 최대 3년 체류, 183일 이상이면 과세 확인.",
   "category": "커리어",
   "tags": [
    "디지털노마드",
@@ -4559,7 +4559,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 761
+  "contentChars": 735
  },
  {
   "slug": "childcare-support-comprehensive-2026",
@@ -4577,7 +4577,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1050
+  "contentChars": 1047
  },
  {
   "slug": "elder-care-insurance-2026",
@@ -4599,13 +4599,13 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "veteran-benefit-2026",
-  "title": "국가유공자·보훈대상자 — 양도세 100% 감면 + 자녀 대학 무료",
-  "description": "양도세 100% 감면(5억 한도) + 취득세 50% + 의료비 본인부담 0 + 자녀 대학 등록금 + 보훈수당.",
+  "title": "국가유공자·보훈대상자 — 보훈병원 진료 + 자녀 대학 지원",
+  "description": "상이등급별 보상금 + 보훈병원 국비 진료·60% 감면 + 자녀 대학 수업료 면제 + 대부 지원.",
   "category": "기초",
   "tags": [
    "국가유공자",
    "보훈",
-   "양도세감면",
+   "의료지원",
    "대학학자금",
    "2026"
   ],
@@ -4613,12 +4613,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 576
+  "contentChars": 565
  },
  {
   "slug": "low-income-support-4benefits-2026",
-  "title": "기초생활보장 4종 — 4인 가구 생계 195만원/월 + 의료 무료",
-  "description": "생계·의료·주거·교육 4종 급여. 4인 가구 생계 195만원, 의료 본인부담 0~5%. 주민센터 또는 복지로 신청.",
+  "title": "기초생활보장 4종 — 4인 가구 생계 207만원/월 + 의료급여",
+  "description": "생계·의료·주거·교육 4종 급여. 4인 가구 생계 207만원, 의료 부담 0~5%. 주민센터 또는 복지로 신청.",
   "category": "기초",
   "tags": [
    "기초생활보장",
@@ -4631,7 +4631,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 767
+  "contentChars": 764
  },
  {
   "slug": "energy-voucher-2026",
@@ -4675,7 +4675,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "samsung-opi-tai-complete-2026",
   "title": "삼성전자 OPI·TAI 2026 — 사업부별 지급률·세후",
-  "description": "OPI는 연봉의 최대 50%, TAI는 월 기본급 대비 반기 지급. 2025년 실적분 OPI·2026년 상반기 TAI 지급률과 세후.",
+  "description": "OPI는 연봉의 최대 50%, TAI는 월 기본급 대비 반기 지급. 2025년 실적분 OPI·2026년 하반기 TAI 지급률과 세후.",
   "category": "연봉",
   "tags": [
    "삼성전자",
@@ -4690,7 +4690,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 7075
+  "contentChars": 7024
  },
  {
   "slug": "sk-hynix-ps-history-2026-prospect",
@@ -4710,7 +4710,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6729
+  "contentChars": 6711
  },
  {
   "slug": "lg-hyundai-posco-bonus-2026",
@@ -4730,7 +4730,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5751
+  "contentChars": 5709
  },
  {
   "slug": "it-rsu-vs-cash-bonus-2026",
@@ -4807,7 +4807,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1201
+  "contentChars": 1194
  },
  {
   "slug": "executive-bonus-corporate-limit-2026",
@@ -4920,7 +4920,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4760
+  "contentChars": 4749
  },
  {
   "slug": "four-insurance-ceiling-summary-2026",
@@ -4939,7 +4939,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5369
+  "contentChars": 5370
  },
  {
   "slug": "dependent-check-before-bonus-2026",
@@ -4999,7 +4999,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "gift-children-with-bonus-2026",
   "title": "성과급 받는 해 자녀 5,000만 증여 — 평생 1.4억+ 비과세",
-  "description": "성인 자녀 10년 5,000만 비과세. 본인 성과급 절세 + 자녀 자산 형성 + 세대 간 이전 효과. 10년 반복 시 평생 1.4억+ 비과세.",
+  "description": "성인 자녀 10년 5,000만 비과세. 증여 절세 + 자녀 자산 형성 + 세대 간 이전 효과. 10년 반복 시 평생 1.4억+ 비과세.",
   "category": "세금",
   "tags": [
    "증여",
@@ -5012,7 +5012,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 865
+  "contentChars": 857
  },
  {
   "slug": "couple-split-bonus-year-2026",
@@ -5031,7 +5031,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5992
+  "contentChars": 5989
  },
  {
   "slug": "december-vs-january-bonus-2026",
@@ -5049,7 +5049,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 815
+  "contentChars": 814
  },
  {
   "slug": "moving-company-bonus-2026",
@@ -5145,7 +5145,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5420
+  "contentChars": 5401
  },
  {
   "slug": "chuseok-bonus-tax-2026",
@@ -5164,12 +5164,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5935
+  "contentChars": 5910
  },
  {
   "slug": "hometax-year-end-preview-2026",
-  "title": "홈택스 연말정산 미리보기 100% 활용법",
-  "description": "홈택스 연말정산 미리보기 운영 기간(10월 28일~12월 18일)부터 1~9월 카드 사용액 기반 예상세액 계산, 10~12월 시뮬레이션, 부족분을 채우는 연말 액션까지 단계별 활용법 정리.",
+  "title": "홈택스 연말정산 간소화 1월 15일 개통",
+  "description": "홈택스 연말정산 간소화 서비스는 1월 15일에 열립니다(국세청 안내). 회사 제출 일정과 빠진 자료 챙기는 법, 미리보기 예상세액이 실제와 다른 이유까지 단계별 정리.",
   "category": "세금",
   "tags": [
    "연말정산",
@@ -5183,12 +5183,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5911
+  "contentChars": 5501
  },
  {
   "slug": "samsung-opi-forecast-2027",
   "title": "삼성전자 OPI 2027년 1월 지급분 전망 — 실적으로 미리 계산",
-  "description": "삼성전자 OPI(초과이익성과급) 제도 구조와 2026년 1월 실제 지급률, 2026년 상반기 역대 최대 실적, 증권가 전망까지 — 2027년 1월 지급분을 미리 가늠하는 분석 가이드. 전망은 보도 기반이며 확정이 아님.",
+  "description": "삼성전자 OPI(초과이익성과급) 제도 구조와 2026년 1월 실제 지급률, 2026년 3분기 실적, 증권가 전망까지 — 2027년 1월 지급분을 미리 가늠하는 분석 가이드. 전망은 보도 기반이며 확정이 아님.",
   "category": "연봉",
   "tags": [
    "삼성전자",
@@ -5202,12 +5202,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6543
+  "contentChars": 6357
  },
  {
   "slug": "sk-hynix-ps-forecast-2027",
-  "title": "SK하이닉스 PS 전망 — 영업이익 10%의 수학",
-  "description": "SK하이닉스 PS는 '영업이익의 10%를 상한 없이 나누는' 공개 공식으로 움직인다. 2,964% 지급의 구조, 2026년 상반기 실적이 만드는 재원의 수학, 자사주 지급 가결 결과까지 — 전망은 보도 기반이며 확정이 아님.",
+  "title": "SK하이닉스 PS 2027 전망 — 영업이익 10%",
+  "description": "SK하이닉스 PS는 '영업이익의 10%를 상한 없이 나누는' 공개 공식으로 움직인다. 2,964% 지급의 구조, 2026년 3분기 실적이 만드는 재원의 수학, 자사주 지급 가결 결과까지 — 전망은 보도 기반이며 확정이 아님.",
   "category": "연봉",
   "tags": [
    "SK하이닉스",
@@ -5221,7 +5221,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6785
+  "contentChars": 6543
  },
  {
   "slug": "sk-ax-salary-2026",
@@ -5258,7 +5258,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3952
+  "contentChars": 3900
  },
  {
   "slug": "power-company-salary-2026",
@@ -5301,8 +5301,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "hl-mando-salary-2026",
-  "title": "HL만도 연봉 총정리 — 자동차 부품 1위의 보상",
-  "description": "HL만도 평균연봉 1억700만원(FY2024 사업보고서) — 자동차 부품사가 완성차급 보상을 주는 이유. 근속 18.1년이라는 안정성, 매출 8조8천억·영업이익 +29% 실적, 남녀 연봉 격차의 해석까지 공시 기준으로 정리했다.",
+  "title": "HL만도 연봉 총정리 — 자동차 부품사의 보상",
+  "description": "HL만도 평균연봉 1억800만원(FY2025 공시) — 자동차 부품사가 완성차급 보상을 주는 이유. 근속 18.4년이라는 안정성, FY2024 영업이익 +29% 실적, 남녀 연봉 격차의 해석까지 공시로 정리했다.",
   "category": "연봉",
   "tags": [
    "HL만도",
@@ -5316,7 +5316,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3579
+  "contentChars": 3383
  },
  {
   "slug": "cpa-salary-table-2026",
@@ -5418,7 +5418,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "mortgage-refinance-guide-2026",
   "title": "주택담보대출 갈아타기 2026 — 온라인 대환으로 이자 아끼는 법",
-  "description": "2026년 기준금리 3.00%(7·8월 연속 인상), 주담대 갈아타기가 진짜 이득인지 계산하는 법. 온라인 대환대출 이용 조건·중도상환수수료 개편·손익분기 계산 공식·스트레스 DSR 함정까지 실측 수치로 정리.",
+  "description": "2026년 기준금리 3.25%(11월 또 인상), 주담대 갈아타기가 진짜 이득인지 계산하는 법. 온라인 대환대출 이용 조건·중도상환수수료 개편·손익분기 계산 공식·스트레스 DSR 함정까지 실측 수치로 정리.",
   "category": "부동산",
   "tags": [
    "주택담보대출",
@@ -5433,7 +5433,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5627
+  "contentChars": 5575
  },
  {
   "slug": "irp-pension-year-end-2026",
@@ -5453,7 +5453,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5935
+  "contentChars": 5858
  },
  {
   "slug": "minus-loan-vs-credit-loan-2026",
@@ -5472,7 +5472,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5576
+  "contentChars": 5543
  },
  {
   "slug": "samsung-ds-special-bonus-details-oct-2026",
@@ -5492,12 +5492,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-10-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 7694
+  "contentChars": 7559
  },
  {
   "slug": "sk-hynix-bonus-renegotiation-sept-2026",
-  "title": "SK하이닉스 성과급 재협상 9월 현황 — 25표 부결 이후 쟁점 총정리 → 9/16 가결",
-  "description": "8월 25일 총투표에서 25표 차(반대 50.08%)로 부결된 SK하이닉스 잠정합의안(PS 현금 40%+자사주 60%). 9월 2일 첫 소통행사 발언, 통합노조 3,445명 변수, 재협상 시나리오 3가지와 직원·투자자 캘린더를 정리. 시나리오는 보도 기반, 확정 아님. → 9/16 가결.",
+  "title": "SK하이닉스 PS 성과급 9/16 가결 — 현금 50%, 자사주 30%, 이연 20%",
+  "description": "SK하이닉스 2026년분 PS는 9월 16일 가결된 수정안대로 당해 현금 50%+자사주 30%, 1·2년 뒤 자사주 10%씩입니다. 8월 25일 25표 차 부결부터 가결까지의 경과와 2027년 지급 순서를 보도 기준으로 정리했습니다.",
   "category": "연봉",
   "tags": [
    "SK하이닉스",
@@ -5512,12 +5512,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 13322
+  "contentChars": 11395
  },
  {
   "slug": "sk-hynix-ps-cash-vs-stock-scenarios-2026",
-  "title": "SK하이닉스 PS 7억 — 현금 전액 vs 자사주 60% 수령 가치 비교",
-  "description": "부결된 잠정합의안(현금 40%+자사주 60%)과 구 체계(현금 80%+이연 20%)에서 세전 7억원이 통장·증권계좌에 어떻게 들어오는지 기준가·지급 첫날 종가 시나리오로 비교. 7억은 보도 가정, 표는 예시 산수이며 확정 아님. → 9/16 가결.",
+  "title": "SK하이닉스 PS 7억 — 현금 전액 vs 자사주 50% 수령 가치 비교",
+  "description": "9/16 가결안(현금 50%+자사주 50%)과 구 체계(현금 80%+이연 20%)에서 세전 7억원이 통장·증권계좌에 어떻게 들어오는지 기준가·지급 첫날 종가 시나리오로 비교. 7억은 보도 가정, 표는 예시 산수이며 확정 아님.",
   "category": "연봉",
   "tags": [
    "SK하이닉스",
@@ -5532,12 +5532,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 12416
+  "contentChars": 11449
  },
  {
   "slug": "samsung-bonus-treasury-stock-15-trillion-2026",
   "title": "삼성전자 자사주 15조 매입 의결 — 내 특별경영성과급 주식 수 정하는 법",
-  "description": "삼성전자 8월 21일 이사회가 임직원 보상용 자사주 약 15조원 매입(취득 기한 11월 21일)을 의결했습니다. 세후 전액 자사주로 받는 특별경영성과급의 주식 수 산정 방식, 8월 24일 급락의 의미, 3분의 1 매도 제한 타임라인을 정리합니다. 산정 기준은 보도 기반, 확정 아님.",
+  "description": "삼성전자 8월 21일 이사회가 임직원 보상용 자사주 약 15조원 매입을 의결해 10월 6일 마쳤습니다. 세후 전액 자사주로 받는 특별경영성과급의 주식 수 산정 방식, 8월 24일 급락의 의미, 3분의 1 매도 제한 타임라인을 정리합니다. 산정 기준은 보도 기반, 확정 아님.",
   "category": "연봉",
   "tags": [
    "삼성전자",
@@ -5552,12 +5552,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 12089
+  "contentChars": 11665
  },
  {
   "slug": "samsung-vs-sk-hynix-stock-bonus-2026",
-  "title": "삼성전자 자사주 성과급 vs SK하이닉스 부결 → 9/16 가결 — 두 제도 비교",
-  "description": "삼성전자는 세후 전액 자사주 성과급을 확정하고 자사주 15조원 매입을 의결한 반면, SK하이닉스 현금 40%+자사주 60% 안은 8월 25일 25표 차로 부결됐습니다. 재원·지급 형태·이연·기준가·하방보전을 한 표로 비교합니다. 금액 예시는 보도 기반이며 확정이 아닙니다. → 9/16 가결.",
+  "title": "삼성전자 vs SK하이닉스 자사주 성과급 비교 — 전액 주식과 절반 주식",
+  "description": "삼성전자 DS부문 특별경영성과급은 세후 전액 자사주, SK하이닉스 PS는 9/16 가결안에 따라 현금 50%+자사주 50%입니다. 재원·지급 형태·이연·기준가·하방보전을 한 표로 비교합니다. 금액 예시는 보도 기반이며 확정이 아닙니다.",
   "category": "연봉",
   "tags": [
    "삼성전자",
@@ -5572,12 +5572,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 14099
+  "contentChars": 13222
  },
  {
   "slug": "samsung-special-bonus-q3-preview-2027",
   "title": "삼성전자 특별경영성과급 2027 프리뷰 — 영업이익 375조면 사업부별 1인당 얼마",
-  "description": "삼성전자 3분기 영업이익 첫 100조 돌파 컨센서스(109.2조)와 연간 357.6~383조 전망을 특별경영성과급 규칙(영업이익 10.5%·세후 전액 자사주)에 넣어 사업부별 1인당·세후 주식 수까지 시나리오로 계산. 전망은 보도 기반, 확정 아님.",
+  "description": "삼성전자 3분기 영업이익 첫 100조 돌파(107.4조)와 연간 357.6~383조 전망을 특별경영성과급 규칙(영업이익 10.5%·세후 전액 자사주)에 넣어 사업부별 1인당·세후 주식 수까지 시나리오로 계산. 전망은 보도 기반, 확정 아님.",
   "category": "연봉",
   "tags": [
    "삼성전자",
@@ -5593,6 +5593,6 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 12944
+  "contentChars": 12050
  }
 ];

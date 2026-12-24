@@ -21,7 +21,7 @@
 //    35.42%, 한국해양진흥공사 35.08%). 그러나 광고 위 폭을 맞출 3글자 자리(HMM, 4,938 유닛)에 들어갈
 //    수 있는 문자열이 H·M·M 순열뿐이라 바꾸지 않았다. 렌더되는 항목은 Batch17 이다(아래 테스트).
 //  - 예금보험공사(depic): 보호한도 1억원(예금자보호법 시행령 제18조제7항, 2025-09-01 시행)이 맞지만 같은
-//    폭(10글자·13,083 유닛)의 자연스러운 문구가 없어 바꾸지 않았다.
+//    폭(10글자·13,083 유닛)의 자연스러운 문구가 없어 바꾸지 않았다. -> 2026-12-25 "1억원 한도"(더 좁은 문구)로 정정했다.
 //
 // 제목·meta description·aliases·dartInjection·lastUpdated 는 건드리지 않았다.
 //
@@ -47,7 +47,8 @@ const SK_RENT_R8 = "업계 1위 법인 렌터카. 어피니티 인수 이후로 
 // 각각 폭이 같거나 좁다(wordcheck dom 통과, 1,123폭 스윕 광고 하향 0). 글자 수도 3자 줄어 글자 간격 합도 줄어든다.
 const SK_RENT_NEW = "업계 2위 렌터카. 어피니티 인수 이후로 SK 계열에서 분리됨.";
 const LOTTE_RENT_OLD = "국내 2위 렌터카·카셰어링 기업. 롯데그룹 모빌리티 사업의 핵심으로 EV 전환 가속.";
-const LOTTE_RENT_NEW = "국내 1위 렌터카·카셰어링 기업. 롯데그룹 모빌리티 사업의 핵심으로 EV 전환 가속.";
+// 2026-12-25: 2026-10-30 TPG 가 지분 61.2% 인수를 마쳐(https://biz.sbs.co.kr/amp/article/20000343360) '롯데그룹 … 핵심으로' 를 뺐다. 단어를 빼기만 했다.
+const LOTTE_RENT_NEW = "국내 1위 렌터카·카셰어링 기업. EV 전환 가속.";
 
 const HANGUL = /[가-힣]/;
 // 단어별 폭 서명: 한글 음절은 모두 같은 폭(1,770 유닛)이라 'H' 로 접고, 나머지 글자는 그대로 둔다.
@@ -80,11 +81,13 @@ describe("R8 fix C 회사 히어로 소개문 — SK렌터카 매각 반영", ()
     expect([...SK_RENT_NEW].length).toBe([...SK_RENT_R8].length - 3);
   });
 
-  it("롯데렌탈: 순위를 1위로 정정 — '2'→'1' 한 글자만 바뀌어 같은 글자 수·같은 모양이고 '1' 이 더 좁다", () => {
+  it("롯데렌탈: 순위는 1위이고, 옛 문구에서 단어를 빼기만 해 소개문이 길어지지 않는다", () => {
     const lotte = allCompanies.find((c) => c.id === "lotte-rental");
     expect(lotte?.description).toBe(LOTTE_RENT_NEW);
-    expect(LOTTE_RENT_NEW.replace("국내 1위", "국내 2위")).toBe(LOTTE_RENT_OLD);
-    expect([...LOTTE_RENT_NEW].length).toBe([...LOTTE_RENT_OLD].length);
+    const before = LOTTE_RENT_OLD.replace("국내 2위", "국내 1위").split(" ");
+    const now = lotte!.description.split(" ");
+    expect(now).toEqual([...before.slice(0, 4), ...before.slice(-3)]);
+    expect(lotte!.description).not.toContain("롯데그룹");
   });
 
   it("SK렌터카: 이름·aliases·lastUpdated 는 그대로다", () => {

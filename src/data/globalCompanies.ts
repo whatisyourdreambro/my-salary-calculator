@@ -19,7 +19,7 @@ export const globalCompanies: CompanyProfile[] = [
  workLife: {
  weeklyHours: { contract: 40, real: 40 },
  vacation: { days: 25, usageRate: 100 },
- remoteWork: { policy: "hybrid", description: "주 3일 출근 권장" },
+ remoteWork: { policy: "hybrid", description: "주 3일 출근" },
  },
  benefits: [
  { category: "lifestyle", title: "Gourmet Food", description: "세계 최고 수준의 사내 식당 무료", value: 10000000 },
@@ -30,7 +30,7 @@ export const globalCompanies: CompanyProfile[] = [
  score: 9.2,
  keywords: ["혁신", "데이터", "심리적안전감"],
  pros: ["업계 최고의 대우와 복지", "똑똑한 동료들", "심리적 안전감이 보장되는 문화"],
- cons: ["대기업병 (느린 의사결정)", "승진 경쟁 치열", "잦은 리오가니제이션"],
+ cons: ["대기업병 (느린 의사결정)", "승진 경쟁 치열", "잦은 조직 개편"],
  },
  lastUpdated: "2026-05-23",
  },
@@ -52,7 +52,7 @@ export const globalCompanies: CompanyProfile[] = [
  workLife: {
  weeklyHours: { contract: 40, real: 45 },
  vacation: { days: 20, usageRate: 90 },
- remoteWork: { policy: "office", description: "오피스 중심 문화 (엄격함)" },
+ remoteWork: { policy: "office", description: "주 3일 이상 사무실 출근" },
  },
  benefits: [
  { category: "lifestyle", title: "제품 할인", description: "Apple 제품 25% 할인", value: 3000000 },
@@ -84,7 +84,7 @@ export const globalCompanies: CompanyProfile[] = [
  workLife: {
  weeklyHours: { contract: 40, real: 42 },
  vacation: { days: 25, usageRate: 95 },
- remoteWork: { policy: "hybrid", description: "유연한 근무 환경" },
+ remoteWork: { policy: "hybrid", description: "주 3일 출근" },
  },
  benefits: [
  { category: "lifestyle", title: "All Meals Free", description: "아침, 점심, 저녁 무료 제공", value: 10000000 },
@@ -185,7 +185,7 @@ export const globalCompanies: CompanyProfile[] = [
  },
  benefits: [
  { category: "lifestyle", title: "웰빙 지원금", description: "연 150만원 상당", value: 1500000 },
- { category: "growth", title: "교육비 지원", description: "무제한 도서/교육비", value: 3000000 },
+ { category: "growth", title: "교육비 지원", description: "도서/교육비 지원", value: 3000000 },
  ],
  culture: {
  score: 9.0,
@@ -222,7 +222,7 @@ export const globalCompanies: CompanyProfile[] = [
  culture: {
  score: 7.5,
  keywords: ["하드코어", "미션", "일론머스크"],
- pros: ["인류를 구한다는 미션", "천재들과 일하는 경험", "스톡옵션 대박 기회"],
+ pros: ["인류를 구한다는 미션", "천재들과 일하는 경험", "주식 보상(RSU)"],
  cons: ["높은 업무 강도", "CEO 중심 의사결정", "워라밸 없음"],
  },
  lastUpdated: "2026-05-23",

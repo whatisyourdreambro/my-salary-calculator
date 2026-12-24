@@ -21,7 +21,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 23, usageRate: 88 }, remoteWork: { policy: "office", description: "울산 본사·발전소 근무, 발전소는 교대근무" } },
     benefits: [
-      { category: "financial", title: "공공기관 안정성", description: "정년 보장·공무원연금 수준 안정성", value: 0 },
+      { category: "financial", title: "공공기관 안정성", description: "정년 보장 수준의 고용 안정성", value: 0 },
       { category: "family", title: "사택·학자금", description: "사택 제공과 자녀 학자금 지원", value: 12000000 },
     ],
     culture: { score: 7.8, keywords: ["공기업", "발전", "안정"], pros: ["압도적인 고용 안정성과 워라밸", "사택·학자금 등 탄탄한 복지"], cons: ["발전소 교대근무 직군의 강도", "공공기관 특유의 경직된 문화"] },
@@ -262,18 +262,19 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 23, usageRate: 86 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "대전 본원 중심, 연구직 일부 유연근무" } },
     benefits: [
       { category: "growth", title: "국가 R&D 경력", description: "ICT·AI 국가 연구과제 수행 경력", value: 0 },
-      { category: "family", title: "정출연 복지", description: "학자금·사학연금 등 정출연 복지", value: 10000000 },
+      { category: "family", title: "정출연 복지", description: "학자금 등 정출연 복지", value: 10000000 },
     ],
     culture: { score: 7.6, keywords: ["출연연", "R&D", "ICT"], pros: ["국가 ICT R&D 핵심 기관 경력", "연구 자율성과 안정성"], cons: ["정부 R&D 예산에 따른 변동", "대전 소재"] },
     lastUpdated: "2026-05-18",
   },
   {
+    // 2026-12-25 확인 — 명칭 변경: https://kbmaeil.com/article/202407310401341
     id: "koroad",
     name: { ko: "도로교통공단", en: "Korea Road Traffic Authority" },
     industry: "Infrastructure / Public",
     tier: "public",
     logo: "🚦",
-    description: "운전면허·교통안전 교육·교통사고 분석을 수행하는 공공기관.",
+    description: "운전면허·교통안전 기관. 한국도로교통공단으로 개명.",
     salary: {
       entry: { base: 38000000, incentive: { target: 9, max: 20, avgAmount: 3800000 } },
       junior: { base: 47000000, incentive: { target: 9, max: 20, avgAmount: 5000000 } },
@@ -319,7 +320,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     industry: "Broadcasting / Media",
     tier: "public",
     logo: "📺",
-    description: "대한민국 공영방송. TV·라디오·디지털 콘텐츠를 제작·송출하는 공공기관(KBS).",
+    description: "대한민국 공영방송. TV·라디오·디지털 콘텐츠를 제작·송출하는 방송사(KBS).",
     salary: {
       entry: { base: 46000000, incentive: { target: 10, max: 22, avgAmount: 4500000 } },
       junior: { base: 57000000, incentive: { target: 10, max: 22, avgAmount: 6000000 } },
@@ -382,6 +383,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
 
   // --- 주요 미등록 대기업 ---
   {
+    // 2026-12-25 확인 — 분당 이노베이션 센터: https://ceoscoredaily.com/page/view/2025091509432667248
     id: "doosan-robotics",
     name: { ko: "두산로보틱스", en: "Doosan Robotics" },
     industry: "Automation / Equipment",
@@ -395,7 +397,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       lead: { base: 100000000, incentive: { target: 21, max: 60, avgAmount: 25000000 } },
       executive: { base: 162000000, incentive: { target: 33, max: 85, avgAmount: 60000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 76 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "수원 본사 중심, 일부 유연근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 76 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "수원·분당 근무, 유연근무" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "두산그룹 성과 보상 체계", value: 10000000 },
       { category: "growth", title: "로봇 직무", description: "협동로봇 R&D·사업 직무 경험", value: 3000000 },

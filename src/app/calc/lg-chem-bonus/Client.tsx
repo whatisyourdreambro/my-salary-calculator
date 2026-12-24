@@ -50,6 +50,7 @@ export default function LgChemBonusClient() {
             <button
               key={s.id}
               type="button"
+              aria-pressed={scenarioId === s.id && !customMode}
               onClick={() => { setScenarioId(s.id); setCustomMode(false); }}
               className={`p-3 rounded-xl border-2 text-left transition ${
                 scenarioId === s.id && !customMode
@@ -64,6 +65,7 @@ export default function LgChemBonusClient() {
         </div>
         <button
           type="button"
+          aria-pressed={customMode}
           onClick={() => setCustomMode(!customMode)}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode ? "border-primary bg-primary/10" : "border-canvas-deep hover:border-primary/40"
@@ -129,7 +131,7 @@ export default function LgChemBonusClient() {
             className="w-5 h-5 accent-primary"
           />
           <div>
-            <p className="font-bold">PI 포함 (연간 고정 200%)</p>
+            <p className="font-bold">PI 포함 (200% 가정)</p>
             <p className="text-xs text-faint mt-0.5">
               적자 연도엔 지급 보장 없음 (노사 합의로 결정).
               포함 시 {fmtManwon(monthlyBasicManwon * 10000 * 2)} 추가.
@@ -142,6 +144,7 @@ export default function LgChemBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -174,7 +177,7 @@ export default function LgChemBonusClient() {
         </h2>
         <div className="grid sm:grid-cols-2 gap-3 mb-5">
           <ResultCard label="PS (사업부)" value={fmtManwon(calc.psWon)} sub={`기본급 × ${customMode ? customPsPercent : scenario.percent}%`} />
-          <ResultCard label="PI (고정)" value={fmtManwon(calc.piWon)} sub={includePi ? "연간 고정 200%" : "포함 안 함"} />
+          <ResultCard label="PI (가정)" value={fmtManwon(calc.piWon)} sub={includePi ? "기본급 200%" : "포함 안 함"} />
         </div>
         <div className="rounded-xl bg-white border border-primary/30 p-5">
           <p className="text-xs font-bold text-faint mb-1">📊 PS + PI (세전)</p>
@@ -188,7 +191,7 @@ export default function LgChemBonusClient() {
           <p className="text-2xl sm:text-3xl font-black tabular-nums">{fmtEok(calc.tax.net)}</p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
         <details className="mt-4 text-xs">

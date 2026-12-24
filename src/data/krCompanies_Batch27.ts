@@ -23,7 +23,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
-      { category: "lifestyle", title: "글로벌 네트워크", description: "PwC 전 세계 157개국 오피스 네트워크", value: 0 },
+      { category: "lifestyle", title: "글로벌 네트워크", description: "PwC 전 세계 오피스 네트워크", value: 0 },
     ],
     culture: {
       score: 8.0,
@@ -227,7 +227,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     industry: "Legal Services",
     tier: "conglomerate",
     logo: "⚖️",
-    description: "국내 최대 규모 로펌. M&A·금융·지재권·공정거래 등 전 분야 커버. 변호사 800명+ 규모.",
+    description: "국내 대형 로펌. M&A·금융·지재권·공정거래 등 전 분야 커버.",
     salary: {
       entry: { base: 70000000, incentive: { target: 18, max: 35, avgAmount: 14000000 } },
       junior: { base: 88000000, incentive: { target: 20, max: 38, avgAmount: 20000000 } },
@@ -245,8 +245,8 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     ],
     culture: {
       score: 7.8,
-      keywords: ["국내최대로펌", "M&A법률", "변호사엘리트"],
-      pros: ["국내 최대 로펌 브랜드", "대형 딜·소송 경험", "법조계 최상위 네트워크"],
+      keywords: ["대형로펌", "M&A법률", "변호사엘리트"],
+      pros: ["국내 대형 로펌 브랜드", "대형 딜·소송 경험", "법조계 최상위 네트워크"],
       cons: ["극도의 야근", "상명하복 문화"],
     },
     lastUpdated: "2026-05-15",
@@ -257,7 +257,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     industry: "Legal Services",
     tier: "conglomerate",
     logo: "⚖️",
-    description: "국내 주요 대형 로펌. 금융·자본시장·공정거래·노동법 분야 강점. 변호사 700명+ 규모.",
+    description: "국내 주요 대형 로펌. 금융·자본시장·공정거래·노동법 분야 강점.",
     salary: {
       entry: { base: 68000000, incentive: { target: 18, max: 34, avgAmount: 13500000 } },
       junior: { base: 85000000, incentive: { target: 20, max: 38, avgAmount: 19000000 } },
@@ -409,7 +409,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     industry: "Education / Public",
     tier: "public",
     logo: "🎓",
-    description: "교육부 산하 교육방송 공기업. 수능 EBS 연계, EBSi·온라인클래스 운영. 직원 2천명 규모.",
+    description: "공영 교육방송 공사. 수능 EBS 연계, EBSi·온라인클래스 운영.",
     salary: {
       entry: { base: 42000000, incentive: { target: 8, max: 15, avgAmount: 4500000 } },
       junior: { base: 53000000, incentive: { target: 8, max: 15, avgAmount: 6000000 } },
@@ -518,7 +518,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     ],
     culture: {
       score: 8.0,
-      keywords: ["AI에듀테크유니콘", "산타토익", "글로벌"],
+      keywords: ["새이름소크라AI", "산타토익", "글로벌"],
       pros: ["AI 교육 글로벌 선도", "유니콘 스톡옵션 기회"],
       cons: ["글로벌 확장 수익성 불확실", "AI 교육 시장 경쟁 심화"],
     },

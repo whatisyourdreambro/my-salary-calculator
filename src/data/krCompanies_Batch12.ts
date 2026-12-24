@@ -3,11 +3,14 @@ import { CompanyProfile } from "@/types/company";
 export const krCompanies_Batch12: CompanyProfile[] = [
   {
     id: "korail",
+    // SR 통합: 2026-08-31 기관 통합, 09-01 통합 운영 — https://eiec.kdi.re.kr/policy/materialView.do?num=286017
+    // 열차 이용 혜택(직원 출퇴근 무임, 가족 50% 할인) — https://m.go.seoul.co.kr/news/2018/10/24/20181024500127 ·
+    //   https://www.insight.co.kr/news/186027 (2018-10 보도라 연도를 함께 적는다)
     name: { ko: "한국철도공사", en: "KORAIL" },
     industry: "Transportation",
     tier: "public",
     logo: "🚆",
-    description: "대한민국 철도망을 운영하는 공기업. KTX·ITX·무궁화호 등 연간 10억 명 수송.",
+    description: "대한민국 철도망을 운영하는 공기업. KTX·SRT 등 운영, 2026년 SR 통합.",
     // 알리오 2025년 결산 공시 확정치 (2026-08-31 원문 재검증). 직급별(1~6급) 확정치는
     // 공시·국감 어디에도 없어 careerLevels 미수록 (추정 금지 — 플랫폼 추정치 배제).
     disclosed: {
@@ -32,13 +35,13 @@ export const krCompanies_Batch12: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "역사·본사 현장 근무 중심" },
     },
     benefits: [
-      { category: "lifestyle", title: "철도 무임 탑승", description: "본인 및 가족 KTX 등 전 노선 무료 이용", value: 3000000 },
+      { category: "lifestyle", title: "철도 이용 지원", description: "출퇴근 무임·가족 반값(2018 보도)", value: 3000000 },
       { category: "financial", title: "복지포인트", description: "연 120만원 복지카드 지급", value: 1200000 },
     ],
     culture: {
       score: 8.0,
       keywords: ["안정", "정년보장", "공기업", "현장직"],
-      pros: ["철밥통 수준의 고용 안정성", "합리적인 워라밸과 휴가 사용률", "KTX 등 무임 승차 독특한 복지"],
+      pros: ["공기업 수준의 고용 안정성", "합리적인 워라밸과 휴가 사용률", "직원·가족 열차 이용 혜택"],
       cons: ["낮은 성과급 상한선", "보수적 조직 문화", "순환근무로 인한 지방 발령 가능성"],
     },
     lastUpdated: "2026-05-15",
@@ -165,6 +168,8 @@ export const krCompanies_Batch12: CompanyProfile[] = [
   },
   {
     id: "lh",
+    // 공공분양 우선 혜택은 사실이 아니라 뺐다 — LH 는 2022년 3월부터 임직원·배우자 등이 LH 가 분양·공급하는 토지와
+    // 건물을 취득하지 못하게 한다(신규 취득 제한 지침). https://bizhankook.com/articles/31279.html (2026-01-22)
     name: { ko: "한국토지주택공사", en: "Korea Land and Housing Corporation" },
     industry: "Real Estate / Housing",
     tier: "public",
@@ -241,14 +246,13 @@ export const krCompanies_Batch12: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "본사(진주) 및 지역본부 근무" },
     },
     benefits: [
-      { category: "lifestyle", title: "공공분양 특별공급", description: "LH 공공주택 입주·분양 우선 혜택", value: 5000000 },
       { category: "financial", title: "복지포인트", description: "연 130만원 복지카드 지급", value: 1300000 },
     ],
     culture: {
       score: 7.8,
       keywords: ["안정", "정년보장", "부동산", "공공주거"],
-      pros: ["공공분양 우선 혜택 등 독특한 복지", "안정적인 공기업 고용 보장", "대규모 국가 프로젝트 참여 기회"],
-      cons: ["본사 진주 이전으로 지방 근무 부담", "보수적인 조직 문화", "잦은 감사와 규정 준수 부담"],
+      pros: ["국내 최대 부동산 공기업", "안정적인 공기업 고용 보장", "대규모 국가 프로젝트 참여 기회"],
+      cons: ["본사 진주 이전으로 지방 근무 부담", "보수적인 조직 문화", "LH 주택·토지 취득 제한"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -333,11 +337,13 @@ export const krCompanies_Batch12: CompanyProfile[] = [
   },
   {
     id: "korea-highway",
+    // 공사 자료 기준 2026년 고속도로 연장 4,483km — https://www.specialtimes.co.kr/news/articleView.html?idxno=469434
+    // (5,000km 는 민자 구간을 더한 전국 연장, https://www.segye.com/newsView/20240609507387)
     name: { ko: "한국도로공사", en: "Korea Expressway Corporation" },
     industry: "Transportation / Infrastructure",
     tier: "public",
     logo: "🛣️",
-    description: "전국 고속도로 건설·운영·관리를 담당하는 공기업. 총 연장 5,000km 이상의 고속도로 네트워크를 관리.",
+    description: "전국 고속도로 건설·운영·관리를 담당하는 공기업. 총 4,400km 이상의 고속도로 네트워크를 관리.",
     // 중복 제거로 탈락하던 korea-expressway의 기존 공시를 정본으로 이전.
     // 알리오 2025년 결산 공시 확정치 (2026-08-31 원문 재검증). 직급별(1~5급) 확정치는
     // 공시·국감 어디에도 없어 careerLevels 미수록 (추정 금지 — 플랫폼 추정치 배제).
@@ -411,7 +417,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     industry: "Postal / Logistics",
     tier: "public",
     logo: "📮",
-    description: "전국 우편·소포 배달 및 우체국 금융 서비스를 운영하는 정부 기관. 전국 3,500개 이상의 우체국 네트워크 보유.",
+    description: "전국 우편·소포 배달 및 우체국 금융 서비스를 운영하는 정부 기관. 전국 3,000개 이상의 우체국 네트워크 보유.",
     salary: {
       entry: { base: 45000000, incentive: { target: 8, max: 18, avgAmount: 5000000 } },
       junior: { base: 54000000, incentive: { target: 8, max: 18, avgAmount: 6000000 } },
@@ -431,7 +437,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     culture: {
       score: 7.5,
       keywords: ["안정", "정년보장", "전국네트워크", "공무직"],
-      pros: ["준공무원 수준의 강력한 고용 안정성", "전국 어디서나 근무 가능한 광범위한 지사", "정년까지 안정적인 경력 관리"],
+      pros: ["공무원 중심의 강력한 고용 안정성", "전국 어디서나 근무 가능한 광범위한 지사", "정년까지 안정적인 경력 관리"],
       cons: ["공기업 중 상대적으로 낮은 연봉 수준", "집배원 등 현장직의 높은 육체적 업무 강도", "디지털 전환 시대 성장성 제한"],
     },
     lastUpdated: "2026-05-15",
@@ -483,7 +489,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     industry: "Environment",
     tier: "public",
     logo: "🌿",
-    description: "환경오염 방지·자원순환·기후변화 대응을 총괄하는 환경부 산하 공기업. 전국 환경 인프라 관리 담당.",
+    description: "환경오염 방지·자원순환·기후변화 대응을 총괄하는 정부 산하 공기업. 전국 환경 인프라 관리 담당.",
     salary: {
       entry: { base: 46000000, incentive: { target: 10, max: 20, avgAmount: 6000000 } },
       junior: { base: 56000000, incentive: { target: 10, max: 20, avgAmount: 7000000 } },
@@ -577,7 +583,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     culture: {
       score: 8.5,
       keywords: ["글로벌", "무역", "해외파견", "전문직"],
-      pros: ["130개국 해외 무역관 파견 등 글로벌 커리어 기회", "풍부한 해외 파견 지원(주거·교육비 등)", "무역·투자 분야 최고 수준의 전문성 축적"],
+      pros: ["130개 해외 무역관 파견 등 글로벌 커리어 기회", "풍부한 해외 파견 지원(주거·교육비 등)", "무역·투자 분야 최고 수준의 전문성 축적"],
       cons: ["해외 파견 시 가족 동반 이슈 발생 가능", "귀국 후 서울 집중 근무로 주거 부담", "연봉 성장 속도가 민간 대비 느린 편"],
     },
     lastUpdated: "2026-05-15",

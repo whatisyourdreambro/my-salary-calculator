@@ -7,7 +7,9 @@
   "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": false },
-  "vars": { "PARTICIPATION_MAINTENANCE_ENABLED": "0" },
+  // Must stay "1", the value read from the live Worker on 2026-12-25. With any other value
+  // a redeploy silently stops the scheduled deletion of expired private messages.
+  "vars": { "PARTICIPATION_MAINTENANCE_ENABLED": "1" },
   "triggers": { "crons": ["15 0,12 * * *"] },
   "d1_databases": [
     {
@@ -18,6 +20,7 @@
     }
   ]
   // No secrets or public routes. Approved identifiers only; this file does not
-  // prove deployment. Apply/review migrations and verify local D1 tests before
-  // separately enabling maintenance. Pages participation switches stay separate.
+  // prove deployment. Maintenance is enabled in production (read on 2026-12-25):
+  // review migrations and local D1 tests before any redeploy.
+  // Pages participation switches stay separate.
 }

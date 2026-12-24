@@ -94,7 +94,8 @@ export default function HeaderSearch() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchEntry[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
-  const inputRef = useRef<HTMLInputElement | null>(null);
+  // 결과가 오기 전에 누른 Enter — 결과가 오면 첫 항목으로 이동한다(글을 더 치면 취소).
+  const pendingEnterRef = useRef(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -102,10 +103,15 @@ export default function HeaderSearch() {
   const router = useRouter();
   const pathname = usePathname();
   const isEn = pathname === "/en" || pathname?.startsWith("/en/");
-  const S =
-    pathname === "/en" || pathname?.startsWith("/en/")
-      ? SEARCH_STRINGS.en
-      : SEARCH_STRINGS.ko;
+  const S = isEn ? SEARCH_STRINGS.en : SEARCH_STRINGS.ko;
+
+  const handleSelect = useCallback(
+    (href: string) => {
+      setIsOpen(false);
+      router.push(href);
+    },
+    [router]
+  );
 
   // 검색 디바운스 (input 변화에 따라 결과 업데이트)
   // isOpen 가드: 닫힌 상태(마운트 직후)에 인덱스를 로드하면 지연 로드가 무의미해짐
@@ -118,8 +124,13 @@ export default function HeaderSearch() {
       try {
         const { searchEntries } = await loadSearchIndex(isEn);
         if (cancelled) return;
-        setResults(searchEntries(query, 10));
+        const found = searchEntries(query, 10);
+        setResults(found);
         setActiveIndex(0);
+        if (pendingEnterRef.current) {
+          pendingEnterRef.current = false;
+          if (found[0]) handleSelect(found[0].href);
+        }
       } catch {
         searchIndexPromise = null;
         englishIndexPromise = null;
@@ -132,7 +143,7 @@ export default function HeaderSearch() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [query, isOpen, isEn]);
+  }, [query, isOpen, isEn, handleSelect]);
 
   useEffect(() => { setIsOpen(false); }, [pathname]);
 
@@ -154,28 +165,25 @@ export default function HeaderSearch() {
     if (!isOpen) {
       setQuery("");
       setResults([]);
+      pendingEnterRef.current = false;
     }
   }, [isOpen]);
 
-  const handleSelect = useCallback(
-    (href: string) => {
-      setIsOpen(false);
-      router.push(href);
-    },
-    [router]
-  );
-
   // 화살표 ↑↓ + Enter 키 네비게이션
   const handleInputKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    // 한글 조합을 끝내는 Enter 는 이동이 아니다 — 조합이 끝난 뒤의 Enter 만 받는다.
+    if (e.nativeEvent.isComposing) return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setActiveIndex((prev) => Math.max(0, Math.min(prev + 1, results.length - 1)));
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setActiveIndex((prev) => Math.max(prev - 1, 0));
-    } else if (e.key === "Enter" && results[activeIndex]) {
+    } else if (e.key === "Enter" && query.trim()) {
       e.preventDefault();
-      handleSelect(results[activeIndex].href);
+      // 찾는 중이면 화면의 결과는 앞 글자 것이다 — 새 결과를 기다린다.
+      if (loading) pendingEnterRef.current = true;
+      else if (results[activeIndex]) handleSelect(results[activeIndex].href);
     }
   };
 
@@ -228,13 +236,15 @@ export default function HeaderSearch() {
               <div className="flex items-center gap-2 px-4 sm:px-5 py-3 sm:py-4 border-b border-border min-w-0">
                 <Search size={18} className="text-link flex-shrink-0" />
                 <input
-                  ref={inputRef}
                   autoFocus
                   aria-label={S.placeholder}
                   aria-controls="site-search-results"
                   type="text"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    pendingEnterRef.current = false;
+                    setQuery(e.target.value);
+                  }}
                   onKeyDown={handleInputKey}
                   placeholder={S.placeholder}
                   className="ms-field flex-1 min-h-11 min-w-0 text-base font-medium placeholder:text-muted-foreground"
@@ -290,7 +300,7 @@ export default function HeaderSearch() {
                               className="flex-shrink-0 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-medium rounded-md bg-background text-muted-foreground border border-border"
 
                             >
-                              {isEn ? ({ 계산기: "Calculator", 가이드: "Guide", 용어: "Glossary", "Q&A": "Q&A", 회사: "Company", 시즌: "Seasonal", 도구: "Tool" } as const)[entry.category] : entry.category}
+                              {isEn ? ({ 계산기: "Calculator", 가이드: "Guide", 용어: "Glossary", "Q&A": "Q&A", 회사: "Company", 시즌: "Seasonal", 도구: "Tool", 연봉: "Pay" } as const)[entry.category] : entry.category}
                             </span>
                             <div className="flex-1 min-w-0">
                               <p

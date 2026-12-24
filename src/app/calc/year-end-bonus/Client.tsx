@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { calcBonusNet } from "@/lib/bonusTaxCalc";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 
 // 성과급 계산기 23종 공통 엔진 — 소득세 = 연간 결정세액(연봉 + 성과급) − 연간 결정세액(연봉),
 // 4대보험은 성과급분(국민연금 상한 적용). 2026-09-25 A18: 종전 인라인 '산출세액 × 0.7(세액공제
@@ -27,10 +28,10 @@ function toEok(n: number): string {
   if (n >= 100_000_000) {
     const eok = Math.floor(n / 100_000_000);
     const man = Math.floor((n % 100_000_000) / 10_000);
-    return man > 0 ? `${eok}억 ${man.toLocaleString()}만원` : `${eok}억원`;
+    return man > 0 ? `${eok}억 ${man.toLocaleString("ko-KR")}만원` : `${eok}억원`;
   }
-  if (n >= 10_000) return `${Math.floor(n / 10_000).toLocaleString()}만원`;
-  return `${n.toLocaleString()}원`;
+  if (n >= 10_000) return `${Math.floor(n / 10_000).toLocaleString("ko-KR")}만원`;
+  return `${n.toLocaleString("ko-KR")}원`;
 }
 
 export default function YearEndBonusClient({ scenarios }: { scenarios: Scenario[] }) {
@@ -104,12 +105,12 @@ export default function YearEndBonusClient({ scenarios }: { scenarios: Scenario[
             {fmt(result.netBonus)}원
           </div>
           <p className="text-sm font-bold mt-1 mb-5" style={{ color: "rgba(255,255,255,0.6)" }}>
-            성과급 {toEok(selected.bonus)} → 세금 {fmt(result.totalDeduction)}원 차감
+            성과급 {toEok(selected.bonus)}에서 {fmt(result.totalDeduction)}원 공제
           </p>
           <div className="grid grid-cols-3 gap-1 pt-5 border-t border-white/20">
             <div>
               <div className="text-xs" style={{ color: "rgba(255,255,255,0.55)" }}>
-                실효세율
+                공제율
               </div>
               <div className="text-sm font-black text-white">
                 {result.effectiveRate.toFixed(1)}%
@@ -117,7 +118,7 @@ export default function YearEndBonusClient({ scenarios }: { scenarios: Scenario[
             </div>
             <div>
               <div className="text-xs" style={{ color: "rgba(255,255,255,0.55)" }}>
-                세금
+                공제액
               </div>
               <div className="text-sm font-black text-white">
                 {toEok(result.totalDeduction)}
@@ -140,7 +141,7 @@ export default function YearEndBonusClient({ scenarios }: { scenarios: Scenario[
       <div className="rounded-2xl overflow-hidden bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800">
         <div className="px-5 py-4 bg-electric-5">
           <h3 className="font-black text-sm text-navy dark:text-canvas-50">
-            전체 직급 성과급 비교 (2026년 7월~ 기준)
+            전체 직급 성과급 비교 ({CURRENT_RATES_YEAR}년 요율 기준)
           </h3>
         </div>
         <div className="overflow-x-auto">
@@ -153,11 +154,11 @@ export default function YearEndBonusClient({ scenarios }: { scenarios: Scenario[
                 <div className="col-span-3 text-right text-faint-blue tabular-nums">
                   연 {toEok(r.salary)}
                 </div>
-                <div className="col-span-3 text-right text-rose-500 tabular-nums">
-                  -{toEok(r.totalDeduction)}
+                <div className="relative col-span-3 text-right text-rose-500 tabular-nums">
+                  <span className="sr-only">성과급 {toEok(r.bonus)}에서 공제 </span>-{toEok(r.totalDeduction)}
                 </div>
-                <div className="col-span-3 text-right font-black text-electric tabular-nums">
-                  {toEok(r.netBonus)}
+                <div className="relative col-span-3 text-right font-black text-electric tabular-nums">
+                  <span className="sr-only">실수령 </span>{toEok(r.netBonus)}
                 </div>
               </div>
             ))}

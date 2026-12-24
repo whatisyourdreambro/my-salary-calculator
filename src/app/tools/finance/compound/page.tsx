@@ -83,8 +83,7 @@ export default function CompoundCalculatorPage() {
  </div>
  <div className="bg-white p-6">
  <div className="h-2 bg-canvas-dark rounded-full overflow-hidden mb-2">
- <div className="h-full bg-primary/30 rounded-full" style={{ width: `${ratios.principalPercent.toFixed(1)}%` }} />
- <div className="h-full bg-primary rounded-full -mt-2" style={{ width: `${ratios.principalPercent.toFixed(1)}%`, maxWidth: '100%' }} />
+ <div className="h-full bg-primary rounded-full" style={{ width: `${ratios.principalPercent.toFixed(1)}%` }} />
  </div>
  <div className="flex justify-between text-xs text-faint-blue">
  <span>원금 비율: {ratios.principalPercent.toFixed(1)}%</span>

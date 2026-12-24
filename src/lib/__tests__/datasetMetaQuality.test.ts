@@ -75,6 +75,8 @@ describe("Dataset license (A23)", () => {
     ),
     // G3 (2026-11-01) — 봉급표 5쪽
     ...["civil-servant", "police", "firefighter", "military", "teacher"].map((p) => `${p}-pay-2026/page.tsx`),
+    // 2027 봉급표 4쪽 — 확정표를 넣은 뒤에만 나오는 Dataset
+    ...["civil-servant", "police", "firefighter", "teacher"].map((p) => `${p}-pay-2027/page.tsx`),
   ];
   it.each(licensed)("%s Dataset 에 license: CITATION_POLICY_URL", (file) => {
     const src = read(file);

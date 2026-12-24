@@ -18,7 +18,7 @@
 //   node scripts/metrics-ingest.mjs --selftest
 //
 // 입력(UTF-8, BOM 허용, 영문/한글 UI 모두):
-//   gsc-coverage — 서치콘솔 '색인 생성 → 페이지' 내보내기 zip 의 표.csv(사유·페이지 수) / 차트.csv(날짜·색인 생성됨·색인 안 됨)
+//   gsc-coverage — 서치콘솔 '색인 생성 → 페이지' 내보내기 zip 의 표.csv(사유·페이지 수, 실제 파일 이름은 '심각한 문제.csv') / 차트.csv(날짜·색인 생성됨·색인 안 됨)
 //                  + 사유별 상세 내보내기(URL·최종 크롤링). 파일 종류는 헤더로 자동 판별.
 //                  URL 목록은 --not-indexed / --indexed 로 역할을 지정(위치 인자로 준 URL 목록은 미색인으로 간주).
 //                  섹션 색인률: 색인·미색인 URL 목록이 모두 있으면 색인/(색인+미색인), 아니면 --section-total 로 1−미색인/전체.
@@ -54,7 +54,7 @@
 //   시작일은 【추정】으로만 쓴다 — 2025-11-27 은 운영자가 고른 내보내기 경계일이고 실슬롯 최초 투입은 1720efc(2025-11-24)다.
 //   창 판정이 필요하면 CSV 를 다시 읽지 말고 **날짜 지정 units CSV** 또는 '날짜 및 광고 단위' 교차 보고서를 요청할 것.
 
-import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdtempSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
@@ -106,7 +106,8 @@ function usage() {
   );
 }
 
-// 따옴표 대응 CSV 파서 (셀 내 쉼표·줄바꿈·"" 이스케이프) — gsc-snipe.mjs 와 동일 구현
+// 따옴표 대응 CSV 파서 (셀 내 쉼표·줄바꿈·"" 이스케이프). 빈 줄은 [""] 로 남긴다 — loadTable 이 빈 줄을 표의 끝으로 읽는다
+// (빈 줄을 버리면 GA4 내보내기 뒤쪽의 두 번째 표가 첫 표에 합쳐진다).
 function parseCsv(text) {
   const rows = [];
   let row = [];
@@ -129,12 +130,11 @@ function parseCsv(text) {
       row.push(cell);
       cell = "";
     } else if (ch === "\n" || ch === "\r") {
-      if (cell !== "" || row.length) {
-        row.push(cell);
-        rows.push(row);
-        row = [];
-        cell = "";
-      }
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
     } else {
       cell += ch;
     }
@@ -146,7 +146,7 @@ function parseCsv(text) {
   return rows;
 }
 
-// 파일 → {header(정규화), rawHeader, rows(데이터 행)}. GA4 '# …' 주석 블록·빈 행 건너뜀, 첫 표만 사용.
+// 파일 → {header(정규화), rawHeader, rows(데이터 행), leftover(첫 표 뒤에 남은 행 수)}. GA4 '# …' 주석 블록·빈 행 건너뜀, 첫 표만 사용.
 function loadTable(file, what = "CSV") {
   if (!file) fail(`${what} 경로가 필요합니다`);
   if (!existsSync(file)) fail(`파일을 찾을 수 없습니다: ${file}`);
@@ -168,7 +168,15 @@ function loadTable(file, what = "CSV") {
     if (r[0].trim().startsWith("#")) break;
     rows.push(r);
   }
-  return { file, base: path.basename(file), header, rawHeader, rows };
+  const leftover = all.slice(hi + 1 + rows.length).filter((r) => r.some((c) => c.trim() !== "")).length;
+  return { file, base: path.basename(file), header, rawHeader, rows, leftover };
+}
+
+// 서치콘솔 CSV 는 파일마다 표가 하나다. 빈 줄 뒤에 행이 더 있으면 색인률이 조용히 틀어지므로 멈춘다(GA4 의 두 번째 표와 다름).
+function loadGscTable(file, what) {
+  const t = loadTable(file, what);
+  if (t.leftover) fail(`빈 줄(또는 # 줄) 뒤에 ${t.leftover}행이 더 있습니다: ${t.file} — 표가 하나가 되게 그 줄을 지우고 다시 실행하세요`);
+  return t;
 }
 
 const findCol = (header, names) => header.findIndex((h) => names.some((n) => h.includes(n)));
@@ -191,7 +199,8 @@ function isoDate(raw) {
   const y = +m[1];
   const mo = +m[2];
   const d = +m[3];
-  if (y < 2000 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  // 그 달의 마지막 날까지만 — 2026-02-31 같은 없는 날짜는 거부
+  if (y < 2000 || y > 2100 || mo < 1 || mo > 12 || d < 1 || d > new Date(Date.UTC(y, mo, 0)).getUTCDate()) return null;
   return `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
 
@@ -275,7 +284,12 @@ function inSection(u, prefix) {
   } catch {
     /* 경로만 온 경우 */
   }
-  return p.startsWith(prefix) || decodeURIComponent(p).startsWith(prefix);
+  if (p.startsWith(prefix)) return true;
+  try {
+    return decodeURIComponent(p).startsWith(prefix);
+  } catch {
+    return false; // 깨진 퍼센트 인코딩 URL 한 줄 때문에 전체 집계가 멈추지 않게 한다
+  }
 }
 
 // 사유 이름 축약(로그 셀용) — 알 수 없는 사유는 앞 16자
@@ -284,12 +298,13 @@ function shortReason(reason) {
   if (r.startsWith("발견됨") || r.startsWith("discovered")) return "발견됨-미색인";
   if (r.startsWith("크롤링됨") || r.startsWith("crawled")) return "크롤링됨-미색인";
   if (r.includes("noindex")) return "noindex";
+  if (r.includes("소프트 404") || r.includes("soft 404")) return "soft404"; // '404' 보다 먼저 봐야 한다
   if (r.includes("404") || r.includes("찾을 수 없음") || r.includes("not found")) return "404";
   if (r.includes("리디렉션") || r.includes("redirect")) return "리디렉션";
   if (r.includes("대체 페이지") || r.includes("alternate page")) return "대체(canonical)";
   if (r.includes("중복") || r.includes("duplicate")) return "중복";
-  if (r.includes("차단") || r.includes("blocked")) return "robots차단";
-  if (r.includes("소프트 404") || r.includes("soft 404")) return "soft404";
+  if (r.includes("robots")) return "robots차단";
+  if (r.includes("차단") || r.includes("blocked")) return `차단(${(r.match(/401|403|4xx/) ?? ["기타"])[0]})`;
   return reason.length > 16 ? reason.slice(0, 16) + "…" : reason;
 }
 
@@ -303,7 +318,7 @@ function cmdGscCoverage(pos, opts) {
   const inputs = [];
 
   for (const f of pos) {
-    const t = loadTable(f, "GSC CSV");
+    const t = loadGscTable(f, "GSC CSV");
     const kind = detectGscKind(t);
     if (kind === "reasons") {
       if (reasons) fail(`사유별 표 CSV 가 2개입니다: ${t.file}`);
@@ -319,13 +334,13 @@ function cmdGscCoverage(pos, opts) {
     inputs.push(`${t.base}(${kind})`);
   }
   for (const f of opts.notIndexed) {
-    const t = loadTable(f, "미색인 URL 목록");
+    const t = loadGscTable(f, "미색인 URL 목록");
     if (detectGscKind(t) !== "urls") fail(`--not-indexed 파일이 URL 목록이 아닙니다: ${t.file}\n  발견된 헤더: ${t.rawHeader.join(" | ")}`);
     notIndexedUrls.push(...readUrls(t));
     inputs.push(`${t.base}(urls:미색인)`);
   }
   for (const f of opts.indexed) {
-    const t = loadTable(f, "색인 URL 목록");
+    const t = loadGscTable(f, "색인 URL 목록");
     if (detectGscKind(t) !== "urls") fail(`--indexed 파일이 URL 목록이 아닙니다: ${t.file}\n  발견된 헤더: ${t.rawHeader.join(" | ")}`);
     indexedUrls.push(...readUrls(t));
     inputs.push(`${t.base}(urls:색인)`);
@@ -390,6 +405,7 @@ function groupOf(sourceMedium) {
 }
 
 function cmdGa4Sources(pos, opts) {
+  if (pos.length > 1) fail(`ga4-sources 는 CSV 를 1개만 받습니다(${pos.length}개 받음) — 나머지가 조용히 빠지지 않게 멈춥니다`);
   const t = loadTable(pos[0], "GA4 소스/매체 CSV");
   const h = t.header;
   let iDim = findCol(h, ["세션 소스/매체", "세션 소스 / 매체", "session source / medium", "session source/medium", "소스/매체", "source / medium", "source/medium"]);
@@ -562,9 +578,16 @@ function buildCoverage(o) {
 
 // 저장소 안 로그(기본 docs/metrics-log.md 포함)에는 애드센스 실적 수치를 쓰지 않는다(약관 비밀유지 · 공개 저장소).
 // verify-no-adsense-figures 는 데이터 행의 ex-mux 칸·--adsense 칸 숫자를 잡지 못하므로 쓰기 전에 여기서 거부한다.
+// 이 스크립트가 든 폴더만 보면 작업 트리(git worktree)에서 원본 저장소의 로그를 지정할 때 통과하므로, 상위에 .git 이 있으면 모두 저장소로 본다.
+function insideGitCheckout(file) {
+  for (let dir = path.dirname(path.resolve(file)); ; dir = path.dirname(dir)) {
+    if (existsSync(path.join(dir, ".git"))) return true;
+    if (dir === path.dirname(dir)) return false;
+  }
+}
 function repoLogViolation(file, { coverage, adsense }) {
   const rel = path.relative(REPO_ROOT, path.resolve(file));
-  const insideRepo = rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel));
+  const insideRepo = rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel)) || insideGitCheckout(file);
   if (!insideRepo) return null;
   if (coverage != null) return "--coverage-exmux/--coverage-total 은 애드센스 실적 수치라 저장소 안 로그에 쓸 수 없습니다 — --file 로 저장소 밖 운영자 로그(예: C:\\Users\\ruby1\\.moneysalary-secrets\\metrics-log.md)를 지정하세요";
   if (adsense != null && /\d/.test(String(adsense))) return "--adsense 에는 방향어(상승·하락·변화 없음·비공개)만 씁니다 — 숫자가 든 값은 저장소 안 로그에 쓸 수 없습니다";
@@ -746,6 +769,7 @@ function selftest() {
   check("저장소 안 로그: 방향어 허용", repoLogViolation(DEFAULT_LOG, { adsense: "하락(비공개)" }) === null);
   check("저장소 안 로그: 숫자 든 --adsense 거부", repoLogViolation(DEFAULT_LOG, { adsense: "RPM " + String(3) }) !== null);
 
+  rmSync(tmp, { recursive: true, force: true });
   const ok = checks.every(Boolean);
   console.log(`\n[selftest] ${checks.filter(Boolean).length}/${checks.length} → ${ok ? "PASS" : "FAIL"}`);
   process.exit(ok ? 0 : 1);

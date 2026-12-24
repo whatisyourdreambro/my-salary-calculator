@@ -59,9 +59,9 @@ const SPLIT_PINS: Record<string, SplitPin> = {
   "retirement-planning-30s": { segs: 2, splitH2: [3], side: "under", readingMinutes: 3 },
   "stock-investment-beginner-2026": { segs: 2, splitH2: [2], side: "under", readingMinutes: 3 },
   "tax-refund-mistakes-2026": { segs: 2, splitH2: [6], side: "under", readingMinutes: 3 },
-  "sk-hynix-ps-cash-vs-stock-scenarios-2026": { segs: 3, splitH2: [3, 5], side: "over", readingMinutes: 13 },
-  "samsung-bonus-treasury-stock-15-trillion-2026": { segs: 3, splitH2: [3, 6], side: "over", readingMinutes: 13 },
-  "samsung-vs-sk-hynix-stock-bonus-2026": { segs: 3, splitH2: [3, 6], side: "over", readingMinutes: 15 },
+  "sk-hynix-ps-cash-vs-stock-scenarios-2026": { segs: 3, splitH2: [3, 5], side: "over", readingMinutes: 12 }, // 2026-12-25 본문이 짧아짐(아래 두 편도)
+  "samsung-bonus-treasury-stock-15-trillion-2026": { segs: 3, splitH2: [3, 6], side: "over", readingMinutes: 12 },
+  "samsung-vs-sk-hynix-stock-bonus-2026": { segs: 3, splitH2: [3, 6], side: "over", readingMinutes: 14 },
   "samsung-special-bonus-q3-preview-2027": { segs: 3, splitH2: [2, 5], side: "over", readingMinutes: 13 },
   "sk-hynix-wage-2026": { segs: 3, splitH2: [1, 3], side: "over", readingMinutes: 6 },
   "semiconductor-performance-bonus-tax": { segs: 3, splitH2: [1, 3], side: "over", readingMinutes: 7 },
@@ -149,8 +149,8 @@ const FACT_PINS: Array<[string, string[], string[]]> = [
   ["stock-options-rsu-valuation", ["행사 시 근로소득 과세", "1년 보유 후 매도가 절세 효과 없음(대주주 예외)"], ["행사 시 차익에 양도세", "절세 효과 있음(국가별 다름)"]],
   // GB-35 출처 없는 인상률을 통계처럼 쓰지 않는다(추정 금지 원칙)
   ["job-change-salary-jump-2026", ["직군별 이직 통념 인상률 (2026 기준)", "<th>이직 인상률 통념</th>"], ["이직 평균 인상률"]],
-  // GB-13: 공식 FOMC 성명(2026-09-16)의 결정일·인상폭·목표범위를 고정하고, 이후 전망과 구분.
-  ["us-treasury-bond", ["2026년 9월 16일 FOMC 성명", "0.25%p 인상해 3.75~4.00%", "이후 인상·동결·인하 전망은 별개", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm"], ["8월 현재까지", "인하 재개와 인상 리스크가 공존"]],
+  // GB-13: 공식 FOMC 성명(2026-12-09)의 결정일·인상폭·목표범위를 고정하고, 이후 전망과 구분.
+  ["us-treasury-bond", ["2026년 12월 9일 FOMC 성명", "0.25%p 인상해 4.00~4.25%", "이후 인상·동결·인하 전망은 별개", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"], ["8월 현재까지", "인하 재개와 인상 리스크가 공존", "3.75~4.00%"]],
   // GB-22: 이자만 비교한 예시와 현행 채무자회생법 §579·§611, 금융위 대환대출 신용점수 안내를 구분한다.
   ["personal-loan-vs-debt-consolidation", ["연225만원 차이", "원금 상환액·수수료·잔액 변화는 별도", "무담보채무 10억원·담보채무 15억원 이하", "원칙 3년 이내", "특별한 사정이 있으면 5년 이내", "대환 여부만으로 일률 판단 불가"], ["채무 5억 이하", "신청 시점 -5~10점", "신용점수 800점+", "즉시 월 20~30만원 절약"]],
   // GB-14 2026-01-01 시행 조특법 §104의27 고배당기업 배당소득 분리과세 특례 — 특례 설명은 보강(GB-15)
@@ -184,7 +184,8 @@ const SUPPLEMENT_PINS: Array<[string, string[], number]> = [
       'href="/unemployment-benefit"',
       "구직급여 수급자가(재산·소득 요건 충족 시) 신청하면",
       // 스윕 수정(moved-below, GB-05·MISSED-gb-1) — 본문 리드·금액 문단·함정 2줄·자기계발 li 는 프로덕션 문구
-      "일급 한도 6만·최저 약 90만은 옛 기준",
+      "2026년 이직자의 하루 구직급여는 퇴직 전 평균임금의 60%",
+      "2027년 1월 1일 이후 퇴사자는 하한이 하루 68,480원",
       "금액과 관계없이 실업인정 때 신고해야 합니다",
       "과정과 대상에 따라 달라 자부담이 생길 수 있습니다",
     ],
@@ -212,11 +213,10 @@ const SUPPLEMENT_PINS: Array<[string, string[], number]> = [
   ["career-break-financial-plan", ["납입고지 유예를 신청할 수 있습니다", "2024년 2월분부터 폐지", "예금 원금은 재산에 들어가지 않습니다"], 0],
   // GB-03 분납 기한 7월 31일(성실신고확인 대상 8월 31일)·납부지연가산세 하루 0.022%
   ["comprehensive-income-tax-2026", ["5월 31일 기한이면 7월 31일까지", "하루 0.022%(연 약 8.0%)"], 0],
-  // GB-04 2027-01-01 이후 양도·대여분·2026-12-31 시가와 취득가액 중 큰 금액
-  //   2026-11-02 재확인: 유예·폐지 개정안 발의(SBS Biz 2026-10-15) — '추가 유예 없음' 단정 대신 국회 심사 중(아래 (3-2) 가드)
-  ["crypto-tax-2026", ["2027년 1월 1일 이후 양도·대여하는 가상자산부터", "2026년 12월 31일 시가와 실제 취득가액 중 큰 금액", "연말 국회 세법 심사 결과에 따라 시작일이 바뀔 수 있습니다"], 0],
-  // GB-12 4,000만·500만은 2024년 개정안, 2026 개편안은 생산적금융 ISA·일반 ISA 한도 유지
-  ["isa-account-guide", ["2024년 세법개정안의 수치", "일반 ISA 납입 한도(연 2,000만원·총 1억원)를 그대로", "생산적금융 ISA"], 0],
+  // GB-04 2026-12-22 공포된 소득세법(법률 제22151호) — 2029-01-01 이후 양도·대여분, 2028-12-31 시가와 취득가액 중 큰 금액
+  ["crypto-tax-2026", ["2029년 1월 1일 이후 양도·대여하는 가상자산부터", "2028년 12월 31일 시가와 실제 취득가액 중 큰 금액"], 0],
+  // GB-12 2027년 신설 생산적금융 ISA(조특법 제91조의29)·일반 ISA 한도 유지
+  ["isa-account-guide", ["생산적금융 ISA", "일반 ISA 납입 한도(연 2,000만원·총 1억원)는 그대로", "총 2억원"], 0],
   // GB-03·MISSED-gb-4·6a 노란우산 600만원(2025 납입분)·간이과세 1억 400만원·개인 예정고지
   ["n-job-tax-2026", ["연 600만원까지 소득공제됩니다", "1억 400만원 미만", "4월·10월에는 세무서가 고지한 예정고지 세액"], 0],
   // GB-21 온투업 이자 14% + 지방세 1.4% = 15.4%, 실 수익률 재계산
@@ -224,9 +224,9 @@ const SUPPLEMENT_PINS: Array<[string, string[], number]> = [
   // GB-24 월 50만 → 약 6.1억, 10억은 월 약 82만원 · 국민연금 평균액은 공식 통계 아님
   ["retirement-planning-30s", ["월 50만원은 약 6.1억원", "월 약 82만원이 필요합니다"], 0],
   // GB-09 코스피 증권거래세 0.05% + 농특세 0.15% = 0.20% (2026-01-02 시행) — 본문 FAQ 6개는 그대로
-  ["samsung-bonus-treasury-stock-15-trillion-2026", ["더해 0.20%가 붙습니다", "본문 매도 시 세금 항목과 세금 FAQ의 0.15%"], 6],
-  ["samsung-vs-sk-hynix-stock-bonus-2026", ["더해 0.20%가 붙습니다", "본문 매도 이후 항목의 0.15%"], 6],
-  ["sk-hynix-ps-cash-vs-stock-scenarios-2026", ["더해 0.20%가 붙습니다", "정리 문단·세금 FAQ의 0.15%"], 6],
+  ["samsung-bonus-treasury-stock-15-trillion-2026", ["더해 0.20%가 붙습니다", "2025년에 판 주식은 0.15%였습니다"], 6],
+  ["samsung-vs-sk-hynix-stock-bonus-2026", ["더해 0.20%가 붙습니다", "2025년에 판 주식은 0.15%였습니다"], 6],
+  ["sk-hynix-ps-cash-vs-stock-scenarios-2026", ["더해 0.20%가 붙습니다", "2025년에 판 주식은 0.15%였습니다"], 6],
   // MISSED-gb-7 HBM4 개발 완료·양산 체제 구축(2025-09)
   ["sk-hynix-stock-2026", ["2025년 9월 세계 최초로 HBM4 개발을 마치고 양산 체제를 구축"], 0],
   // GB-26 환급은 결정세액을 넘지 않는다 · 50만·100만원은 예시
@@ -236,13 +236,13 @@ const SUPPLEMENT_PINS: Array<[string, string[], number]> = [
 /** 스윕 수정 가드 — 광고 위 본문에 되돌린 프로덕션 문구가 그대로 있어야 보강 문장(본문의 …은 옛 기준)이 맞는다 */
 const REVERTED_BODY_PINS: Array<[string, string[]]> = [
   ["comprehensive-income-tax-2026", ["2회 분할, 8월 31일까지", "연 9.125% (일할 계산)"]],
-  ["isa-account-guide", ["납입 한도를 연 4,000만원·총 2억원으로"]],
+  // 2026-12-25 isa-account-guide 는 본문 주의사항을 공포된 법(조특법 제91조의29) 기준으로 고쳐 옛 문구 가드에서 뺐다(보강 문장도 정리함)
   ["n-job-tax-2026", ["연 500만원까지 소득공제"]],
   ["p2p-investment-risk", ["실 세율 27.5%."]],
-  ["samsung-bonus-treasury-stock-15-trillion-2026", ["농특세 포함 0.15%", "증권거래세 0.15%가 붙습니다"]],
-  ["samsung-vs-sk-hynix-stock-bonus-2026", ["농특세 포함 0.15%"]],
-  ["sk-hynix-ps-cash-vs-stock-scenarios-2026", ["농특세 포함 0.15%", "거래세 0.15% 외에", "증권거래세 0.15%, 배당은"]],
-  ["sk-hynix-stock-2026", ["2026년 하반기 양산을 목표로"]],
+  // 2026-12-25 반도체 성과급 3편은 본문을 2026년 세율 0.2%로 고쳤다(보강 문장도 정리함)
+  ["samsung-bonus-treasury-stock-15-trillion-2026", ["농특세 포함 0.2%", "증권거래세 0.2%가 붙습니다"]],
+  ["samsung-vs-sk-hynix-stock-bonus-2026", ["농특세 포함 0.2%"]],
+  ["sk-hynix-ps-cash-vs-stock-scenarios-2026", ["농특세 포함 0.2%", "거래세 0.2% 외에", "증권거래세 0.2%, 배당은"]],
   ["unemployment-insurance-2026", ["일급 한도 6만", "최저 약 90만", "매 4주 4회 이상", "월 50만 초과 부정 수급", "수강료 100% 지원"]],
 ];
 
@@ -266,10 +266,10 @@ describe("(3-2) 재착지 조정 — 본문이 이미 고쳐진 글·게시 전 
     expect(html).not.toContain("본문의 월급 210만원");
     expect(html).not.toContain("본문 4대보험 목록의 고용보험 회사 부담");
   });
-  it("crypto-tax-2026: 국회 심사 중인 유예 개정안이 있어 '추가 유예는 없습니다'를 단정하지 않는다(세법 의결일에 결과로 다시 쓴다)", () => {
+  it("crypto-tax-2026: 공포된 법(2029년 시행) 기준이고 2027년 시행·국회 심사 중이라는 옛 문장이 없다", () => {
     const html = guideSupplements["crypto-tax-2026"];
-    expect(html).not.toContain("추가 유예는 없습니다");
-    expect(html).toContain("현행 소득세법상 2027년 1월 1일");
+    expect(html).toContain("2026년 12월 22일 공포된 소득세법에 따라 2029년 1월 1일");
+    expect(html).not.toMatch(/2027년 1월 1일 이후|국회 세법 심사|발의돼/);
   });
 });
 

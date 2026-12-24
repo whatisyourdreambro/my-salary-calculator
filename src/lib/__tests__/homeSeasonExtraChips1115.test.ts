@@ -14,7 +14,7 @@ describe("홈 시즌 피크 칩 (SEASONA components ideas[4])", () => {
     expect(homeSeasonExtraChips("SEP")).toEqual([]);
     expect(homeSeasonExtraChips("OCT")).toEqual([]);
     expect(homeSeasonExtraChips("DEC").map((c) => c.href)).toEqual(["/calc/year-end-bonus-tax", "/calc/bonus-calculators", "/civil-servant-pay-2027"]);
-    expect(homeSeasonExtraChips("JAN").map((c) => c.href)).toEqual(["/calc/january-bonus", "/calc/bonus-calculators", "/civil-servant-pay-2027"]);
+    expect(homeSeasonExtraChips("JAN").map((c) => c.href)).toEqual(["/calc/january-bonus", "/auto-tax-2026", "/calc/bonus-calculators", "/civil-servant-pay-2027"]);
     if (SEASON_KEY === "OCT" || SEASON_KEY === "SEP") expect(homeSeasonExtraChips()).toEqual([]);
   });
 

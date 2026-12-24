@@ -1185,33 +1185,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
-  "corpCode": "01316245",
-  "stockCode": "298040",
-  "corpNameKo": "효성중공업",
-  "corpNameEn": "Hyosung Heavy Industries Corporation",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 8700,
-  "avgSalaryManwonRaw": 8689,
-  "employeeCount": 7134,
-  "avgTenureYears": 13.1,
-  "rceptNo": "20260323001004",
-  "ksicCode": "281",
-  "reportedAvgManwonRaw": 8693,
-  "divergencePct": 0,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 8447,
-    "employeeCount": 6790
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 7889,
-    "employeeCount": 6532
-   }
-  ]
- },
- {
   "corpCode": "00877059",
   "stockCode": "207940",
   "corpNameKo": "삼성바이오로직스",
@@ -2540,12 +2513,12 @@ export const dartDisclosed: DartDisclosedEntry[] = [
    {
     "fiscalYear": "2024",
     "avgSalaryManwonRaw": 10797,
-    "employeeCount": 7664
+    "employeeCount": 3832
    },
    {
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 10722,
-    "employeeCount": 10046
+    "employeeCount": 5023
    }
   ]
  },
@@ -2978,6 +2951,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
+  "corpCode": "01316245",
+  "stockCode": "298040",
+  "corpNameKo": "효성중공업",
+  "corpNameEn": "Hyosung Heavy Industries Corporation",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 8700,
+  "avgSalaryManwonRaw": 8689,
+  "employeeCount": 3567,
+  "avgTenureYears": 13.1,
+  "rceptNo": "20260323001004",
+  "ksicCode": "281",
+  "reportedAvgManwonRaw": 8672,
+  "divergencePct": 0.2,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 8447,
+    "employeeCount": 3395
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 7889,
+    "employeeCount": 3266
+   }
+  ]
+ },
+ {
   "corpCode": "00207737",
   "stockCode": "",
   "corpNameKo": "세메스",
@@ -3271,33 +3271,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 8283,
     "employeeCount": 3110
-   }
-  ]
- },
- {
-  "corpCode": "01267170",
-  "stockCode": "285130",
-  "corpNameKo": "SK케미칼",
-  "corpNameEn": "SK Chemicals Co., Ltd.",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 9000,
-  "avgSalaryManwonRaw": 8993,
-  "employeeCount": 3094,
-  "avgTenureYears": 10.6,
-  "rceptNo": "20260319000495",
-  "ksicCode": "20202",
-  "reportedAvgManwonRaw": 9084,
-  "divergencePct": 1,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 8520,
-    "employeeCount": 2932
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 8768,
-    "employeeCount": 2836
    }
   ]
  },
@@ -4335,33 +4308,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
-  "corpCode": "01316227",
-  "stockCode": "298020",
-  "corpNameKo": "효성티앤씨",
-  "corpNameEn": "Hyosung TNC Corporation",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 7700,
-  "avgSalaryManwonRaw": 7741,
-  "employeeCount": 2532,
-  "avgTenureYears": 14.4,
-  "rceptNo": "20260311004548",
-  "ksicCode": "2050",
-  "reportedAvgManwonRaw": 7756,
-  "divergencePct": 0.2,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 7399,
-    "employeeCount": 2634
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 7064,
-    "employeeCount": 2778
-   }
-  ]
- },
- {
   "corpCode": "01028164",
   "stockCode": "192530",
   "corpNameKo": "광주은행",
@@ -4972,33 +4918,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
-  "corpCode": "01316236",
-  "stockCode": "298000",
-  "corpNameKo": "효성화학",
-  "corpNameEn": "Hyosung Chemical Corporation",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 9300,
-  "avgSalaryManwonRaw": 9278,
-  "employeeCount": 1768,
-  "avgTenureYears": 14.2,
-  "rceptNo": "20260311004423",
-  "ksicCode": "201",
-  "reportedAvgManwonRaw": 9263,
-  "divergencePct": 0.2,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 7586,
-    "employeeCount": 2538
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 7172,
-    "employeeCount": 2546
-   }
-  ]
- },
- {
   "corpCode": "01234507",
   "stockCode": "267980",
   "corpNameKo": "매일유업",
@@ -5103,33 +5022,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 8025,
     "employeeCount": 1907
-   }
-  ]
- },
- {
-  "corpCode": "00216762",
-  "stockCode": "045100",
-  "corpNameKo": "한양이엔지",
-  "corpNameEn": "HANYANG ENG CO.,LTD",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 6300,
-  "avgSalaryManwonRaw": 6316,
-  "employeeCount": 2512,
-  "avgTenureYears": 7,
-  "rceptNo": "20260313000818",
-  "ksicCode": "721",
-  "reportedAvgManwonRaw": 6347,
-  "divergencePct": 0.5,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 6677,
-    "employeeCount": 2404
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 6346,
-    "employeeCount": 2192
    }
   ]
  },
@@ -5525,6 +5417,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 7340,
     "employeeCount": 1732
+   }
+  ]
+ },
+ {
+  "corpCode": "01267170",
+  "stockCode": "285130",
+  "corpNameKo": "SK케미칼",
+  "corpNameEn": "SK Chemicals Co., Ltd.",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 9000,
+  "avgSalaryManwonRaw": 8993,
+  "employeeCount": 1547,
+  "avgTenureYears": 10.6,
+  "rceptNo": "20260319000495",
+  "ksicCode": "20202",
+  "reportedAvgManwonRaw": 9186,
+  "divergencePct": 2.1,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 8520,
+    "employeeCount": 1466
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 8768,
+    "employeeCount": 1418
    }
   ]
  },
@@ -6430,33 +6349,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
-  "corpCode": "00117188",
-  "stockCode": "004800",
-  "corpNameKo": "효성",
-  "corpNameEn": "HYOSUNG CORPORATION",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 10700,
-  "avgSalaryManwonRaw": 10664,
-  "employeeCount": 1030,
-  "avgTenureYears": 9.5,
-  "rceptNo": "20260312000976",
-  "ksicCode": "649",
-  "reportedAvgManwonRaw": 10182,
-  "divergencePct": 4.5,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 10660,
-    "employeeCount": 1160
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 9665,
-    "employeeCount": 1312
-   }
-  ]
- },
- {
   "corpCode": "00172291",
   "stockCode": "012510",
   "corpNameKo": "더존비즈온",
@@ -6563,33 +6455,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
-  "corpCode": "00141875",
-  "stockCode": "006090",
-  "corpNameKo": "사조오양",
-  "corpNameEn": "OYANG CORPORATION",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 6400,
-  "avgSalaryManwonRaw": 6449,
-  "employeeCount": 1668,
-  "avgTenureYears": 5.8,
-  "rceptNo": "20260318001080",
-  "ksicCode": "102",
-  "reportedAvgManwonRaw": 4738,
-  "divergencePct": 26.5,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 5831,
-    "employeeCount": 1740
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 4306,
-    "employeeCount": 820
-   }
-  ]
- },
- {
   "corpCode": "00896285",
   "stockCode": "145990",
   "corpNameKo": "삼양사",
@@ -6666,33 +6531,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 12528,
     "employeeCount": 887
-   }
-  ]
- },
- {
-  "corpCode": "00871833",
-  "stockCode": "237690",
-  "corpNameKo": "에스티팜",
-  "corpNameEn": "ST PHARM CO., LTD.",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 6800,
-  "avgSalaryManwonRaw": 6791,
-  "employeeCount": 1560,
-  "avgTenureYears": 6.8,
-  "rceptNo": "20260602000343",
-  "ksicCode": "212",
-  "reportedAvgManwonRaw": 6798,
-  "divergencePct": 0.1,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 5507,
-    "employeeCount": 1328
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 7083,
-    "employeeCount": 1338
    }
   ]
  },
@@ -7043,6 +6881,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 6294,
     "employeeCount": 1110
+   }
+  ]
+ },
+ {
+  "corpCode": "01316227",
+  "stockCode": "298020",
+  "corpNameKo": "효성티앤씨",
+  "corpNameEn": "Hyosung TNC Corporation",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 7700,
+  "avgSalaryManwonRaw": 7741,
+  "employeeCount": 1266,
+  "avgTenureYears": 14.4,
+  "rceptNo": "20260311004548",
+  "ksicCode": "2050",
+  "reportedAvgManwonRaw": 7761,
+  "divergencePct": 0.3,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 7399,
+    "employeeCount": 1317
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 7064,
+    "employeeCount": 1389
    }
   ]
  },
@@ -8116,6 +7981,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
+  "corpCode": "01316236",
+  "stockCode": "298000",
+  "corpNameKo": "효성화학",
+  "corpNameEn": "Hyosung Chemical Corporation",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 9300,
+  "avgSalaryManwonRaw": 9278,
+  "employeeCount": 884,
+  "avgTenureYears": 14.2,
+  "rceptNo": "20260311004423",
+  "ksicCode": "201",
+  "reportedAvgManwonRaw": 9252,
+  "divergencePct": 0.3,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 7586,
+    "employeeCount": 1269
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 7172,
+    "employeeCount": 1273
+   }
+  ]
+ },
+ {
   "corpCode": "00367844",
   "stockCode": "317400",
   "corpNameKo": "자이에스앤디",
@@ -8462,6 +8354,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 7994,
     "employeeCount": 884
+   }
+  ]
+ },
+ {
+  "corpCode": "00216762",
+  "stockCode": "045100",
+  "corpNameKo": "한양이엔지",
+  "corpNameEn": "HANYANG ENG CO.,LTD",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 6300,
+  "avgSalaryManwonRaw": 6316,
+  "employeeCount": 1256,
+  "avgTenureYears": 6.9,
+  "rceptNo": "20260313000818",
+  "ksicCode": "721",
+  "reportedAvgManwonRaw": 6361,
+  "divergencePct": 0.7,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 6677,
+    "employeeCount": 1202
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 6346,
+    "employeeCount": 1096
    }
   ]
  },
@@ -10670,33 +10589,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
-  "corpCode": "00140052",
-  "stockCode": "003800",
-  "corpNameKo": "에이스침대",
-  "corpNameEn": "AceBed",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 5000,
-  "avgSalaryManwonRaw": 5019,
-  "employeeCount": 1118,
-  "avgTenureYears": 9.7,
-  "rceptNo": "20260309001785",
-  "ksicCode": "32029",
-  "reportedAvgManwonRaw": 5019,
-  "divergencePct": 0,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 5018,
-    "employeeCount": 1116
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 4708,
-    "employeeCount": 1160
-   }
-  ]
- },
- {
   "corpCode": "00364847",
   "stockCode": "067920",
   "corpNameKo": "이글루",
@@ -10857,6 +10749,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
+  "corpCode": "00117188",
+  "stockCode": "004800",
+  "corpNameKo": "효성",
+  "corpNameEn": "HYOSUNG CORPORATION",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 10700,
+  "avgSalaryManwonRaw": 10664,
+  "employeeCount": 515,
+  "avgTenureYears": 9.5,
+  "rceptNo": "20260312000976",
+  "ksicCode": "649",
+  "reportedAvgManwonRaw": 10291,
+  "divergencePct": 3.5,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 10660,
+    "employeeCount": 580
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 9665,
+    "employeeCount": 656
+   }
+  ]
+ },
+ {
   "corpCode": "00155151",
   "stockCode": "043370",
   "corpNameKo": "피에이치에이",
@@ -10880,33 +10799,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 6745,
     "employeeCount": 616
-   }
-  ]
- },
- {
-  "corpCode": "00159786",
-  "stockCode": "014830",
-  "corpNameKo": "유니드",
-  "corpNameEn": "UNID CO.,LTD",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 11600,
-  "avgSalaryManwonRaw": 11573,
-  "employeeCount": 472,
-  "avgTenureYears": 14.4,
-  "rceptNo": "20260310002923",
-  "ksicCode": "20129",
-  "reportedAvgManwonRaw": 11573,
-  "divergencePct": 0,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 10992,
-    "employeeCount": 468
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 9355,
-    "employeeCount": 476
    }
   ]
  },
@@ -11017,6 +10909,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
+  "corpCode": "00141875",
+  "stockCode": "006090",
+  "corpNameKo": "사조오양",
+  "corpNameEn": "OYANG CORPORATION",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 6400,
+  "avgSalaryManwonRaw": 6449,
+  "employeeCount": 834,
+  "avgTenureYears": 5.8,
+  "rceptNo": "20260318001080",
+  "ksicCode": "102",
+  "reportedAvgManwonRaw": 4745,
+  "divergencePct": 26.4,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 5831,
+    "employeeCount": 870
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 4306,
+    "employeeCount": 820
+   }
+  ]
+ },
+ {
   "corpCode": "01547845",
   "stockCode": "",
   "corpNameKo": "당근마켓",
@@ -11112,6 +11031,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 6219,
     "employeeCount": 454
+   }
+  ]
+ },
+ {
+  "corpCode": "00871833",
+  "stockCode": "237690",
+  "corpNameKo": "에스티팜",
+  "corpNameEn": "ST PHARM CO., LTD.",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 6800,
+  "avgSalaryManwonRaw": 6791,
+  "employeeCount": 780,
+  "avgTenureYears": 6.3,
+  "rceptNo": "20260602000343",
+  "ksicCode": "212",
+  "reportedAvgManwonRaw": 6792,
+  "divergencePct": 0,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 5507,
+    "employeeCount": 664
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 7083,
+    "employeeCount": 669
    }
   ]
  },
@@ -11981,7 +11927,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
    {
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 13167,
-    "employeeCount": 766
+    "employeeCount": 383
    }
   ]
  },
@@ -13964,7 +13910,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
    {
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 7272,
-    "employeeCount": 1066
+    "employeeCount": 533
    }
   ]
  },
@@ -17487,33 +17433,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
-  "corpCode": "00540605",
-  "stockCode": "084680",
-  "corpNameKo": "이월드",
-  "corpNameEn": "E-WORLD CO.,LTD.",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 4700,
-  "avgSalaryManwonRaw": 4652,
-  "employeeCount": 620,
-  "avgTenureYears": 12,
-  "rceptNo": "20260319000675",
-  "ksicCode": "331",
-  "reportedAvgManwonRaw": 4652,
-  "divergencePct": 0,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 4269,
-    "employeeCount": 714
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 4192,
-    "employeeCount": 726
-   }
-  ]
- },
- {
   "corpCode": "00761059",
   "stockCode": "251970",
   "corpNameKo": "펌텍코리아",
@@ -17966,6 +17885,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
+  "corpCode": "00140052",
+  "stockCode": "003800",
+  "corpNameKo": "에이스침대",
+  "corpNameEn": "AceBed",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 5000,
+  "avgSalaryManwonRaw": 5019,
+  "employeeCount": 559,
+  "avgTenureYears": 9.7,
+  "rceptNo": "20260309001785",
+  "ksicCode": "32029",
+  "reportedAvgManwonRaw": 5019,
+  "divergencePct": 0,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 5018,
+    "employeeCount": 558
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 4708,
+    "employeeCount": 580
+   }
+  ]
+ },
+ {
   "corpCode": "00186799",
   "stockCode": "044490",
   "corpNameKo": "태웅",
@@ -18201,6 +18147,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 7799,
     "employeeCount": 369
+   }
+  ]
+ },
+ {
+  "corpCode": "00159786",
+  "stockCode": "014830",
+  "corpNameKo": "유니드",
+  "corpNameEn": "UNID CO.,LTD",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 11600,
+  "avgSalaryManwonRaw": 11573,
+  "employeeCount": 236,
+  "avgTenureYears": 14.4,
+  "rceptNo": "20260310002923",
+  "ksicCode": "20129",
+  "reportedAvgManwonRaw": 11573,
+  "divergencePct": 0,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 10992,
+    "employeeCount": 234
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 9355,
+    "employeeCount": 238
    }
   ]
  },
@@ -18610,12 +18583,12 @@ export const dartDisclosed: DartDisclosedEntry[] = [
    {
     "fiscalYear": "2024",
     "avgSalaryManwonRaw": 4893,
-    "employeeCount": 546
+    "employeeCount": 273
    },
    {
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 4814,
-    "employeeCount": 542
+    "employeeCount": 271
    }
   ]
  },
@@ -20848,33 +20821,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 5982,
     "employeeCount": 351
-   }
-  ]
- },
- {
-  "corpCode": "01099861",
-  "stockCode": "224110",
-  "corpNameKo": "에이텍모빌리티",
-  "corpNameEn": "ATEC MOBILITY Co., Ltd",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 4700,
-  "avgSalaryManwonRaw": 4671,
-  "employeeCount": 486,
-  "avgTenureYears": 3.5,
-  "rceptNo": "20260319001396",
-  "ksicCode": "26429",
-  "reportedAvgManwonRaw": 4686,
-  "divergencePct": 0.3,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 4370,
-    "employeeCount": 368
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 4873,
-    "employeeCount": 635
    }
   ]
  },
@@ -29321,6 +29267,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
+  "corpCode": "00540605",
+  "stockCode": "084680",
+  "corpNameKo": "이월드",
+  "corpNameEn": "E-WORLD CO.,LTD.",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 4700,
+  "avgSalaryManwonRaw": 4652,
+  "employeeCount": 310,
+  "avgTenureYears": 12,
+  "rceptNo": "20260319000675",
+  "ksicCode": "331",
+  "reportedAvgManwonRaw": 4653,
+  "divergencePct": 0,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 4269,
+    "employeeCount": 357
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 4192,
+    "employeeCount": 363
+   }
+  ]
+ },
+ {
   "corpCode": "01700587",
   "stockCode": "462350",
   "corpNameKo": "이노스페이스",
@@ -32395,32 +32368,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
-  "corpCode": "00537832",
-  "stockCode": "094940",
-  "corpNameKo": "푸른로보틱스",
-  "corpNameEn": "PULOON Robotics Inc.",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 4800,
-  "avgSalaryManwonRaw": 4778,
-  "employeeCount": 260,
-  "avgTenureYears": 8.9,
-  "rceptNo": "20260318001682",
-  "ksicCode": "263",
-  "divergencePct": 0,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 4802,
-    "employeeCount": 272
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 4576,
-    "employeeCount": 284
-   }
-  ]
- },
- {
   "corpCode": "00619640",
   "stockCode": "101360",
   "corpNameKo": "에코앤드림",
@@ -32444,28 +32391,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 4833,
     "employeeCount": 100
-   }
-  ]
- },
- {
-  "corpCode": "01506617",
-  "stockCode": "394800",
-  "corpNameKo": "쓰리빌리언",
-  "corpNameEn": "3billion Inc.",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 6300,
-  "avgSalaryManwonRaw": 6331,
-  "employeeCount": 196,
-  "avgTenureYears": 2.6,
-  "rceptNo": "20260323000161",
-  "ksicCode": "701",
-  "reportedAvgManwonRaw": 6716,
-  "divergencePct": 6.1,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 5919,
-    "employeeCount": 85
    }
   ]
  },
@@ -34799,6 +34724,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
+  "corpCode": "01099861",
+  "stockCode": "224110",
+  "corpNameKo": "에이텍모빌리티",
+  "corpNameEn": "ATEC MOBILITY Co., Ltd",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 4700,
+  "avgSalaryManwonRaw": 4670,
+  "employeeCount": 243,
+  "avgTenureYears": 3.5,
+  "rceptNo": "20260319001396",
+  "ksicCode": "26429",
+  "reportedAvgManwonRaw": 4700,
+  "divergencePct": 0.6,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 4370,
+    "employeeCount": 184
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 4873,
+    "employeeCount": 635
+   }
+  ]
+ },
+ {
   "corpCode": "00307189",
   "stockCode": "057500",
   "corpNameKo": "에스케이엔펄스",
@@ -36781,32 +36733,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 4940,
     "employeeCount": 192
-   }
-  ]
- },
- {
-  "corpCode": "00892526",
-  "stockCode": "263020",
-  "corpNameKo": "디케이앤디",
-  "corpNameEn": "DK&amp;D CO.,LTD",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 5500,
-  "avgSalaryManwonRaw": 5534,
-  "employeeCount": 184,
-  "rceptNo": "20260318000580",
-  "ksicCode": "22214",
-  "reportedAvgManwonRaw": 5540,
-  "divergencePct": 0.1,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 5028,
-    "employeeCount": 97
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 4858,
-    "employeeCount": 154
    }
   ]
  },
@@ -39031,7 +38957,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
    {
     "fiscalYear": "2024",
     "avgSalaryManwonRaw": 5213,
-    "employeeCount": 356
+    "employeeCount": 178
    },
    {
     "fiscalYear": "2023",
@@ -40123,7 +40049,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
    {
     "fiscalYear": "2024",
     "avgSalaryManwonRaw": 6484,
-    "employeeCount": 240
+    "employeeCount": 120
    },
    {
     "fiscalYear": "2023",
@@ -47341,6 +47267,55 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
+  "corpCode": "00537832",
+  "stockCode": "094940",
+  "corpNameKo": "푸른로보틱스",
+  "corpNameEn": "PULOON Robotics Inc.",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 4800,
+  "avgSalaryManwonRaw": 4778,
+  "employeeCount": 130,
+  "avgTenureYears": 8.8,
+  "rceptNo": "20260318001682",
+  "ksicCode": "263",
+  "reportedAvgManwonRaw": 4778,
+  "divergencePct": 0,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 4802,
+    "employeeCount": 136
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 4576,
+    "employeeCount": 142
+   }
+  ]
+ },
+ {
+  "corpCode": "01506617",
+  "stockCode": "394800",
+  "corpNameKo": "쓰리빌리언",
+  "corpNameEn": "3billion Inc.",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 6300,
+  "avgSalaryManwonRaw": 6331,
+  "employeeCount": 98,
+  "avgTenureYears": 2.6,
+  "rceptNo": "20260323000161",
+  "ksicCode": "701",
+  "reportedAvgManwonRaw": 6711,
+  "divergencePct": 6,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 5919,
+    "employeeCount": 85
+   }
+  ]
+ },
+ {
   "corpCode": "01208849",
   "stockCode": "267320",
   "corpNameKo": "나인테크",
@@ -51624,6 +51599,32 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
+  "corpCode": "00892526",
+  "stockCode": "263020",
+  "corpNameKo": "디케이앤디",
+  "corpNameEn": "DK&amp;D CO.,LTD",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 5600,
+  "avgSalaryManwonRaw": 5578,
+  "employeeCount": 92,
+  "rceptNo": "20260318000580",
+  "ksicCode": "22214",
+  "reportedAvgManwonRaw": 5513,
+  "divergencePct": 1.2,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 5028,
+    "employeeCount": 97
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 4858,
+    "employeeCount": 77
+   }
+  ]
+ },
+ {
   "corpCode": "01110182",
   "stockCode": "246960",
   "corpNameKo": "SCL사이언스",
@@ -53368,33 +53369,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
-  "corpCode": "00788737",
-  "stockCode": "134060",
-  "corpNameKo": "이퓨쳐",
-  "corpNameEn": "e-future.Co.,Ltd.",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 5100,
-  "avgSalaryManwonRaw": 5123,
-  "employeeCount": 90,
-  "avgTenureYears": 9.9,
-  "rceptNo": "20260318000488",
-  "ksicCode": "58111",
-  "reportedAvgManwonRaw": 5123,
-  "divergencePct": 0,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 4967,
-    "employeeCount": 88
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 4766,
-    "employeeCount": 88
-   }
-  ]
- },
- {
   "corpCode": "01524118",
   "stockCode": "417010",
   "corpNameKo": "나노팀",
@@ -55023,33 +54997,6 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 7213,
     "employeeCount": 47
-   }
-  ]
- },
- {
-  "corpCode": "00816696",
-  "stockCode": "136660",
-  "corpNameKo": "큐엠씨",
-  "corpNameEn": "QMC Co., Ltd.",
-  "fiscalYear": "2025",
-  "avgSalaryManwon": 5200,
-  "avgSalaryManwonRaw": 5221,
-  "employeeCount": 82,
-  "avgTenureYears": 7.3,
-  "rceptNo": "20260323000622",
-  "ksicCode": "2927",
-  "reportedAvgManwonRaw": 5230,
-  "divergencePct": 0.2,
-  "history": [
-   {
-    "fiscalYear": "2024",
-    "avgSalaryManwonRaw": 5006,
-    "employeeCount": 104
-   },
-   {
-    "fiscalYear": "2023",
-    "avgSalaryManwonRaw": 5268,
-    "employeeCount": 124
    }
   ]
  },
@@ -64313,6 +64260,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   ]
  },
  {
+  "corpCode": "00788737",
+  "stockCode": "134060",
+  "corpNameKo": "이퓨쳐",
+  "corpNameEn": "e-future.Co.,Ltd.",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 5100,
+  "avgSalaryManwonRaw": 5123,
+  "employeeCount": 45,
+  "avgTenureYears": 9.9,
+  "rceptNo": "20260318000488",
+  "ksicCode": "58111",
+  "reportedAvgManwonRaw": 5123,
+  "divergencePct": 0,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 4967,
+    "employeeCount": 44
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 4766,
+    "employeeCount": 44
+   }
+  ]
+ },
+ {
   "corpCode": "00155692",
   "stockCode": "037400",
   "corpNameKo": "우리엔터프라이즈",
@@ -65215,6 +65189,33 @@ export const dartDisclosed: DartDisclosedEntry[] = [
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 3450,
     "employeeCount": 66
+   }
+  ]
+ },
+ {
+  "corpCode": "00816696",
+  "stockCode": "136660",
+  "corpNameKo": "큐엠씨",
+  "corpNameEn": "QMC Co., Ltd.",
+  "fiscalYear": "2025",
+  "avgSalaryManwon": 5200,
+  "avgSalaryManwonRaw": 5220,
+  "employeeCount": 41,
+  "avgTenureYears": 7.9,
+  "rceptNo": "20260323000622",
+  "ksicCode": "2927",
+  "reportedAvgManwonRaw": 5244,
+  "divergencePct": 0.5,
+  "history": [
+   {
+    "fiscalYear": "2024",
+    "avgSalaryManwonRaw": 5006,
+    "employeeCount": 52
+   },
+   {
+    "fiscalYear": "2023",
+    "avgSalaryManwonRaw": 5268,
+    "employeeCount": 62
    }
   ]
  },
@@ -66306,12 +66307,12 @@ export const dartDisclosed: DartDisclosedEntry[] = [
    {
     "fiscalYear": "2024",
     "avgSalaryManwonRaw": 6370,
-    "employeeCount": 88
+    "employeeCount": 44
    },
    {
     "fiscalYear": "2023",
     "avgSalaryManwonRaw": 6341,
-    "employeeCount": 72
+    "employeeCount": 36
    }
   ]
  },

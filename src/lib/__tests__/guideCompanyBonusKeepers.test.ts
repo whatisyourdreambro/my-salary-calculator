@@ -17,7 +17,6 @@ import {
   PS_RATE_REPORT_ONLY_YEARS,
   PS_REPORT_ONLY_CELL,
   SK_2026_H1_MARGIN_PCT,
-  TAI_RATES_2026_H1,
   basePct,
   bonusNet2026,
   fixedManwon,
@@ -27,6 +26,7 @@ import {
   pct,
   piRateForMargin,
 } from "@/lib/guides/bonusKeeperFigures";
+import { TAI_LATEST } from "@/app/calc/samsung-bonus/taiData";
 
 const content = (slug: string) => {
   const g = koGuides.find((x) => x.slug === slug);
@@ -51,7 +51,7 @@ describe("삼성전자 OPI·TAI 키퍼", () => {
     const c = content(slug);
     expect(c).toContain(OPI_ACTUAL_2025.payDateLabel);
     for (const r of OPI_ACTUAL_2025.rates) expect(c, r.id).toContain(`<td>${r.division}</td><td>${r.rate}%</td>`);
-    for (const r of TAI_RATES_2026_H1) expect(c, r.id).toContain(`<td>${r.division}</td><td>${r.group}</td><td>${r.rate}%</td>`);
+    for (const r of TAI_LATEST.rates) expect(c, r.id).toContain(`<td>${r.division}</td><td>${r.group}</td><td>${r.rate}%</td>`);
   });
 
   it("세후 표는 성과급 엔진(2026 요율) 출력과 같다", () => {

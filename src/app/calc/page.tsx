@@ -43,13 +43,13 @@ const FEATURED_CALCS: Array<{ href: string; title: string; description: string; 
    href: "/calc/bonus-calculators",
    title: `성과급 계산기 ${bonusCalcCountKo} 모음`,
    description: "삼성전자·SK하이닉스·현대차 등 회사별 지급률 기준 반영 — 시즌 캘린더·FAQ까지",
-   season: "연중 · 1~2월 피크",
+   season: "연중 · 1~2월 지급",
  },
  // 사이트 #1 유입·수익 페이지 — 계산기 인덱스에서 그동안 0회 노출이던 것을 최상단 배치
  {
    href: "/calc/samsung-bonus",
    title: "삼성전자 성과급 계산기 (OPI·TAI)",
-   description: "사업부별 1인당·세후 실수령·RSU 매도까지 — 2026 상반기 TAI 반영",
+   description: "사업부별 1인당·세후 실수령·RSU 매도까지 — 2026 하반기 TAI 반영",
    season: "1~2월 OPI·7/12월 TAI",
  },
  {
@@ -75,7 +75,7 @@ const FEATURED_CALCS: Array<{ href: string; title: string; description: string; 
    href: "/calc/ordinary-wage",
    title: "통상임금 계산기",
    description: "2024 대법원 전원합의체 판결 반영 — 시간급 통상임금·연장/야간/휴일수당 파급액 즉시 계산",
-   season: "연중 · 임금협상 이슈",
+   season: "연중 · 임금협상",
  },
  {
    href: "/calc/annual-leave-days",
@@ -87,7 +87,7 @@ const FEATURED_CALCS: Array<{ href: string; title: string; description: string; 
    href: "/calc/pension-hike-2027",
    title: "국민연금 인상 계산기 (2027)",
    description: "요율 9.5→10% 인상 — 내 월급에서 매달 얼마나 더 빠지는지 즉시 계산",
-   season: "12~1월 시행 뉴스 피크",
+   season: "2027년 1월 시행",
  },
  // 2026-08-31 R2 신규 7종 — 연말정산 시즌 패키지 + 뉴스 트리거 + 이직
  {
@@ -106,13 +106,13 @@ const FEATURED_CALCS: Array<{ href: string; title: string; description: string; 
    href: "/calc/dependent-check",
    title: "부양가족 인적공제 판정기",
    description: "관계·나이·소득 몇 문항으로 기본공제 150만원 가능/불가 + 추가공제 간이 판정",
-   season: "1~2월 연말정산 피크",
+   season: "1~2월 연말정산",
  },
  {
    href: "/health-insurance-dependent",
    title: "건강보험 피부양자 자격 판정기",
    description: "소득·재산 문항으로 피부양자 유지/탈락 간이 판정 — 11월 재산정 대비",
-   season: "11월 연례 재산정",
+   season: "11월 재산정",
  },
  {
    href: "/calc/voluntary-retirement",
@@ -123,15 +123,15 @@ const FEATURED_CALCS: Array<{ href: string; title: string; description: string; 
  {
    href: "/calc/smb-income-tax-break",
    title: "중소기업 취업자 소득세 감면 계산기",
-   description: "청년 90%·5년, 한도 200만원 — 세액공제 연동 축소까지 반영한 절감액",
-   season: "2026-12 일몰 막차",
+   description: "청년 90%, 연 한도 200만원 — 세액공제 연동 축소까지 반영한 절감액",
+   season: "2029년 말까지",
  },
  {
    href: "/calc/offer-compare",
    title: "이직 오퍼 실수령 비교",
    // 2026-11-18 N2-calc-17 calc-03-F14: 비교 기준은 BEST 가 아니라 첫 번째로 입력한 오퍼(SalaryComparator) — 더 좁은 문구
    description: "오퍼 최대 10개 총보상을 동일 조건 세후 환산 — 월 실수령 순위·첫 오퍼와 차액",
-   season: "1~3월 이직 피크",
+   season: "1~3월 이직 시즌",
  },
  {
    href: "/credit-card-deduction-2026",
@@ -142,7 +142,7 @@ const FEATURED_CALCS: Array<{ href: string; title: string; description: string; 
  {
    href: "/rent-tax-credit-2026",
    title: "월세 세액공제 계산기",
-   description: "총급여별 15~17% 자동 판정, 연 1,000만원 한도 — 최대 170만원 공제",
+   description: "2026년 낸 월세 1,000만원 한도, 15~17% — 최대 170만원 공제",
    season: "12~2월 연말정산",
  },
  {
@@ -173,7 +173,7 @@ const FEATURED_CALCS: Array<{ href: string; title: string; description: string; 
    href: "/health-insurance-fee-2026",
    title: "2026 건강보험료 계산기",
    description: "직장/지역 가입자별 본인 부담 + 장기요양보험료까지",
-   season: "연중 핵심",
+   season: "연중",
  },
  {
    href: "/national-pension-estimate-2026",

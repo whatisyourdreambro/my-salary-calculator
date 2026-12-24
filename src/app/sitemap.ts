@@ -12,6 +12,7 @@ import { industriesData } from '@/data/industriesData';
 import { regionsData } from '@/data/regionsData';
 import { reportsRegistry } from '@/data/reportsRegistry';
 import { STATIC_LAST_MODIFIED, latestContentDate } from '@/config/siteDates';
+import { PAY_2027_PAGES_MODIFIED } from '@/lib/payTablesFull2027';
 import { companyPageModified } from '@/lib/pageModified';
 import { getGuideModifiedDate } from '@/lib/guideDates';
 import { getGuideSitemapDate } from '@/lib/guideSitemapDates';
@@ -458,6 +459,10 @@ const STATIC_ROUTES: readonly string[] = [
  '/teacher-pay-2026',
  '/police-pay-2026',
  '/firefighter-pay-2026',
+ // 2027 직렬별 봉급표 3종 (2026-12-26 공개) — 교사·경찰·소방
+ '/teacher-pay-2027',
+ '/police-pay-2027',
+ '/firefighter-pay-2027',
 ];
 // /en 정적 경로(EN_INDEXABLE_STATIC_PATHS)의 하한 — 종전 sitemap() /en 루프 안 인라인 값 그대로.
 const EN_STATIC_REVIEW_DATE = new Date('2026-09-09');
@@ -472,6 +477,11 @@ const STATIC_ROUTE_FIRST_PUBLISHED: Readonly<Record<string, Date>> = {
  '/tools/real-estate': new Date('2026-09-01T00:00:00+09:00'), // ca56b7f9c
  '/tools/life': new Date('2026-09-01T00:00:00+09:00'), // ca56b7f9c
  '/tools/finance/dividend-tax': new Date('2026-09-01T00:00:00+09:00'), // cc96feb90
+ // 2027 직렬별 봉급표 3종 — 첫 공개일(siteDates.ts PAY_2027_PAGES_PUBLISHED), 확정표를 넣은 뒤에는 원문 대조일(PAY_FULL_2027.checked).
+ // 세 쪽의 발행일·수정일과 같은 상수라 따로 고칠 것이 없다.
+ '/teacher-pay-2027': new Date(`${PAY_2027_PAGES_MODIFIED}T00:00:00+09:00`),
+ '/police-pay-2027': new Date(`${PAY_2027_PAGES_MODIFIED}T00:00:00+09:00`),
+ '/firefighter-pay-2027': new Date(`${PAY_2027_PAGES_MODIFIED}T00:00:00+09:00`),
 };
 // 가이드 카테고리 허브 7종(/guides/category/[slug]) 첫 공개일 — 2a3be4df7 (G9).
 const GUIDE_CATEGORY_HUB_FIRST_PUBLISHED = new Date('2026-08-23T00:00:00+09:00');

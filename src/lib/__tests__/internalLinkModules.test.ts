@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 
-/** 모듈 파일 → 기대 data-msy-module id (≤50종 — GA4 position 측정기준 카디널리티, 아래 MAX_MODULE_IDS 주석) */
+/** 모듈 파일 → 기대 data-msy-module id (≤60종 — GA4 position 측정기준 카디널리티, 아래 MAX_MODULE_IDS 주석) */
 const MODULES: Record<string, string[]> = {
   "src/app/guides/[slug]/GuidePageClient.tsx": ["guide-primary-calculator"],
   "src/components/CompanyIndustryRank.tsx": ["industry-rank"],
@@ -38,13 +38,16 @@ const MODULES: Record<string, string[]> = {
   "src/components/GuideIndexHubLinks.tsx": ["guides-hub-links"],
   // 2026-11-18 R5 AFTERADS(RL-52, 10월 MI-15) — 주제 허브 3곳 MultiplexAd·공유 뒤 새로 추가된 계산기·안내
   "src/app/hub/[id]/page.tsx": ["hub-after-ads"],
+  // 2026-12-25 회사·비교 페이지 비교·성과급·순위 링크와 공시 평균연봉 표 — salary-db/layout 의 PageFooterAds 아래
+  "src/components/CompanyNextSteps.tsx": ["company-after-ads"],
   // 2026-11-01 G4 '만든 사람과 확인 방법' — 핵심 페이지·layout 맨 끝(모든 광고 아래), /about·/contact 링크 2개
   "src/components/EditorialTrustNote.tsx": ["editorial-trust-note"],
   // 2026-11-15 RL-12 T14f (10월 c5ef14c80 W3-I RPM-08) — 봉급표 2026 4쪽의 기존 교차 링크·전체표 각주 링크에 링크 단위로 단다.
   // 한 모듈이 4개 페이지 파일에 걸쳐 여기에는 대표 1파일만 등재(id 1종으로 셈) — 나머지 3파일은 아래 PAY_FULL_NEXT_FILES 블록이 확인.
   "src/app/civil-servant-pay-2026/page.tsx": ["pay-full-next"],
   // 2026-12-25 y27 REV-11 — 2027 봉급표 예상 쪽 마지막 광고 아래 실수령 계산기 문단
-  "src/app/civil-servant-pay-2027/page.tsx": ["pay-net-calc"],
+  // 2027-01 — 마지막 광고 아래 직렬별 2027 봉급표 링크. 같은 모듈이 2027 4쪽에 걸쳐 있어 나머지 3파일은 아래 PAY_2027_NEXT_FILES 가 확인.
+  "src/app/civil-servant-pay-2027/page.tsx": ["pay-2027-next", "pay-net-calc"],
   "src/app/job/[slug]/page.tsx": [
     "job-related-calc",
     "job-companies",
@@ -52,6 +55,8 @@ const MODULES: Record<string, string[]> = {
     "job-siblings",
     // 2026-11-18 R5 JOBS (RL-55, 10월 MI-12 재착지) — 공무원·교원·경찰·소방 9쪽 MultiplexAd 뒤 계산기 한 줄
     "job-after-ads",
+    // 2026-12-25 INDEXING-07 — 간호사·회계사·은행원 쪽 마지막 광고 아래 급여 가이드 한 줄
+    "job-guide",
   ],
   // 2026-09-25 B19(e) — 리포트 P1 '삼성 계산기·성과급 모음·기업 연봉 후속 링크 계측 확인'에서
   // 추적이 없던 후속 링크 모듈(속성만 추가, 높이·마크업 무변경)
@@ -79,7 +84,9 @@ const MODULES: Record<string, string[]> = {
   "src/app/salary-db/ranking/page.tsx": ["ranking-list"],
   "src/app/job/page.tsx": ["job-hub"],
   // 2026-11-18 R5 JOBS (RL-55, 10월 MI-13 재착지) — 공기업 업종 MultiplexAd 뒤 공기업·공공기관 연봉 계산기 링크
-  "src/app/industry/[slug]/page.tsx": ["industry-list", "industry-after-ads"],
+  "src/app/industry/[slug]/page.tsx": ["industry-list", "industry-after-ads", "industry-disclosed"],
+  // 2026-12-25 — 지역 쪽 마지막 광고 아래 공시 평균 급여 표
+  "src/app/region/[slug]/page.tsx": ["region-disclosed"],
 };
 
 /**
@@ -115,6 +122,7 @@ const P1_FOLLOW_UP_FILES: Record<string, string[]> = {
     "src/components/CompanyFaq.tsx",
     "src/components/RelatedCompanies.tsx",
     "src/components/RelatedCalculators.tsx",
+    "src/components/CompanyNextSteps.tsx", // 2026-12-25 salary-db/layout PageFooterAds 아래(data-msy-module)
     "src/components/EditorialTrustNote.tsx", // 2026-11-01 G4 salary-db/layout 맨 끝 확인 방법 상자(data-msy-module)
   ],
 };
@@ -137,7 +145,8 @@ const SELF_TRACKED = [
 // 모듈 — AFTERADS 4종(calc-after-ads·calc-after-ads-facts·guides-hub-links·hub-after-ads)과 JOBS 2종(job-after-ads·
 // industry-after-ads) — 을 더하면 45종이다. GA4 이벤트 범위 맞춤 측정기준의 절삭은 일 고유값 500개에서 일어나므로
 // 수십 종은 (other) 로 묶이지 않는다. 운영 중인 id 를 합치면 클릭 집계가 끊기므로 상한만 올린다.
-const MAX_MODULE_IDS = 50;
+// 2026-12-25: 50 → 60. 마지막 광고 아래 새 표·링크(회사·지역·업종·직업 가이드·2027 봉급표)로 51종 — 근거는 위와 같다.
+const MAX_MODULE_IDS = 60;
 const ATTR_RE = /data-msy-module="([a-z0-9-]+)"/g;
 
 /** 광고·쿠팡 컴포넌트 — 모듈 속성을 단 요소 안에 있으면 안 된다(광고 클릭은 ad_unit_click 몫, 속성은 링크 목록만 감싼다) */
@@ -191,7 +200,7 @@ describe("내부 링크 모듈 계측", () => {
     }
   });
 
-  it("모듈 id 총 종류가 50개 이하이고 파일 간에 겹치지 않는다", () => {
+  it("모듈 id 총 종류가 60개 이하이고 파일 간에 겹치지 않는다", () => {
     const fileOf = new Map<string, string>();
     for (const file of Object.keys(MODULES)) {
       for (const m of read(file).matchAll(ATTR_RE)) {
@@ -275,12 +284,19 @@ describe("내부 링크 모듈 계측", () => {
 });
 
 // 2026-11-15 RL-12 T14f — 여러 파일에 걸친 모듈 pay-full-next (봉급표 2026 4쪽). 위 MODULES 에는 대표 1파일만 두고
-// 여기서 4파일 전부를 확인한다: 이 id 는 이 4파일에만, 각 파일은 이 id 만, 속성은 내부 링크(<Link>)에만, 없는 2027 직렬 라우트 링크 0.
+// 여기서 4파일 전부를 확인한다: 이 id 는 이 4파일에만, 각 파일은 이 id 만, 속성은 있는 내부 라우트로 가는 링크(<Link>)에만.
 const PAY_FULL_NEXT_FILES: Record<string, number> = {
-  "src/app/civil-servant-pay-2026/page.tsx": 5,
+  "src/app/civil-servant-pay-2026/page.tsx": 8,
   "src/app/police-pay-2026/page.tsx": 5,
   "src/app/firefighter-pay-2026/page.tsx": 5,
-  "src/app/teacher-pay-2026/page.tsx": 4,
+  "src/app/teacher-pay-2026/page.tsx": 5,
+};
+// 2027-01 — 2027 봉급표 4쪽의 봉급표끼리 링크(pay-2027-next). 값은 그 파일의 링크 수(확정 전용 링크 포함).
+const PAY_2027_NEXT_FILES: Record<string, number> = {
+  "src/app/civil-servant-pay-2027/page.tsx": 4,
+  "src/app/teacher-pay-2027/page.tsx": 12,
+  "src/app/police-pay-2027/page.tsx": 7,
+  "src/app/firefighter-pay-2027/page.tsx": 7,
 };
 const pageExists = (route: string) => {
   try {
@@ -303,14 +319,22 @@ describe("봉급표 공유 모듈 pay-full-next (RL-12 T14f)", () => {
     }
   });
 
+  it("2027 봉급표 4쪽의 pay-2027-next 링크 수가 선언값과 같고 다른 파일에는 없다", () => {
+    for (const [file, count] of Object.entries(PAY_2027_NEXT_FILES)) {
+      const ids = [...read(file).matchAll(ATTR_RE)].map((m) => m[1]);
+      expect(ids.filter((id) => id === "pay-2027-next"), file).toHaveLength(count);
+      expect(ids, file).not.toContain("pay-full-next");
+    }
+    for (const file of Object.keys(PAY_FULL_NEXT_FILES)) expect(read(file), file).not.toContain("pay-2027-next");
+  });
+
   it("속성은 있는 내부 라우트로 가는 <Link> 에만 붙고, 그 안에 광고·쿠팡 컴포넌트가 없다", () => {
-    for (const file of Object.keys(PAY_FULL_NEXT_FILES)) {
+    for (const file of [...Object.keys(PAY_FULL_NEXT_FILES), ...Object.keys(PAY_2027_NEXT_FILES).slice(1)]) {
       for (const element of taggedElementSources(read(file))) {
         expect(element.startsWith("<Link"), `${file}: ${element.slice(0, 60)}`).toBe(true);
         expect(element, file).not.toMatch(AD_COMPONENT_RE);
-        const href = /href="(\/[^"#]*)/.exec(element)?.[1];
+        const href = /href=(?:"|\{[^"}]*")(\/[^"#]*)/.exec(element)?.[1];
         expect(href, `${file}: 내부 href`).toBeTruthy();
-        expect(href, file).not.toMatch(/^\/(?:teacher|police|firefighter)-pay-2027/);
         expect(pageExists(href!) || pageExists(href!.replace(/\/[^/]+$/, "/[slug]")), href).toBe(true);
       }
     }

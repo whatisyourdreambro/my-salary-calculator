@@ -1246,16 +1246,8 @@ const nextConfig = {
   },
   async headers() {
     return [
-      {
-        // 정적 자산(폰트, 이미지 등)을 클라우드플레어 엣지 서버에 영구 캐싱하여 서버 비용 절감
-        source: "/((?!api(?:/|$)).*).(woff2?|png|jpg|jpeg|svg|gif|ico|avif|webp)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
+      // 정적 파일(아이콘·글꼴·이미지)의 캐시는 여기서 정하지 않는다: _routes.json exclude 로 함수를 우회하므로
+      // public/_headers 가 정본이다. 종전의 확장자별 '1년 불변' 규칙은 아래 전역 규칙이 같은 키를 덮어써 효과가 없어 지웠다(2026-12-25).
       {
         // Security headers apply to every route. API handlers own their cache
         // policy, including short OG fallbacks and private contact errors.
@@ -1265,9 +1257,10 @@ const nextConfig = {
       {
         // [2026-08-10] s-maxage=1 → 3600: 사실상 무캐시였던 전역 정책이 매 요청을
         // Worker로 보내 무료 플랜 일 10만 요청 한도 초과의 주범이었음. 콘텐츠는
-        // 배포 시에만 바뀌고(개인화는 전부 클라이언트 localStorage) Pages가 배포
-        // 시 캐시를 퍼지하므로 1시간 엣지 캐시는 안전. max-age=0으로 브라우저는
-        // 항상 재검증(엣지에서 즉시 응답).
+        // 배포 시에만 바뀐다(개인화는 전부 클라이언트 localStorage). max-age=0으로
+        // 브라우저는 항상 재검증한다.
+        // ★ 게시는 CDN(zone) 캐시를 비우지 않는다(2026-12-25 실측: 게시 두 번을 지난 옛 아이콘이 HIT). 그래서 HTML
+        //   캐시 규칙은 꺼 두고 있고(모든 HTML 이 DYNAMIC), 켜려면 비우는 방법부터 정해야 한다(docs/operator-console-pack.md 11/1 정정).
         // ★ 네이티브 Pages(2026-10-17~): scripts/pages-build.mjs 가 이 headers()·redirects() 를 매니페스트로 옮기고 cloudflare/pages-router.mjs 가 함수를 거치는 모든 응답(문서·308·API)에 적용한다 — 값 변경은 곧 운영 응답 헤더 변경이다. CDN 이 s-maxage 로 캐시하는지는 CF Cache Rule 설정에 달렸다.
         source: "/((?!api(?:/|$)).*)",
         headers: [
@@ -1295,7 +1288,7 @@ const nextConfig = {
       // GSC 5xx 대응 (2026-08): 세법 고정 콘텐츠 3종은 엣지 6시간 캐시로
       // 구글봇 크롤을 Worker 실행 없이 CDN에서 흡수 (edge SSR CPU 한도 초과 방지).
       // headers()는 매칭되는 모든 규칙을 적용하되 같은 키는 나중 규칙이 이기므로,
-      // 아래 규칙들은 반드시 전역 규칙(/:path*) 뒤에 있어야 s-maxage=1을 오버라이드한다.
+      // 아래 규칙들은 반드시 위 전역 규칙 뒤에 있어야 전역 s-maxage 를 덮어쓴다.
       // (보안 헤더는 전역 규칙에서 그대로 상속됨 — Cache-Control 키만 교체)
       // ★ 위 전역 규칙 주석과 같음 — 네이티브 Pages 라우터가 문서 응답에도 적용한다.
       {
@@ -1347,7 +1340,7 @@ const nextConfig = {
         "/fun/:path*",
         "/insights/:path*",
         "/en/:path*",
-        // 시즌·정책 단독 페이지 36종 (src/app의 *-2026|*-2027|year-end-tax* 디렉터리와 동기)
+        // 시즌·정책 단독 페이지 (src/app의 *-2026|*-2027|year-end-tax* 디렉터리와 동기 — y27-infra-config.test.mjs 가 확인)
         "/auto-tax-2026",
         "/basic-pension-2026",
         "/career-stages-2026",
@@ -1355,17 +1348,23 @@ const nextConfig = {
         "/civil-servant-pay-2026",
         "/civil-servant-pay-2027",
         "/credit-card-deduction-2026",
+        "/donation-tax-credit-2026",
+        "/firefighter-pay-2026",
+        "/firefighter-pay-2027",
         "/fortune-2026",
         "/health-checkup-2026",
         "/health-insurance-2026",
         "/health-insurance-fee-2026",
         "/income-tax-2026",
         "/medical-tax-credit-2026",
+        "/military-pay-2026",
         "/minimum-wage-2026",
         "/minimum-wage-2027",
         "/national-pension-estimate-2026",
         "/new-employee-2026",
         "/new-employee-salary-2026",
+        "/police-pay-2026",
+        "/police-pay-2027",
         "/property-holding-tax-2026",
         "/rent-tax-credit-2026",
         "/retirement-pension-2026",
@@ -1373,9 +1372,12 @@ const nextConfig = {
         "/samsung-negotiation-2026",
         "/savings-interest-2026",
         "/social-insurance-rates-2026",
+        "/social-insurance-rates-2027",
         "/tax-changes-2026",
         "/tax-rates-2026",
         "/tax-reform-2026",
+        "/teacher-pay-2026",
+        "/teacher-pay-2027",
         "/weekly-holiday-allowance-2026",
         "/year-end-tax",
         "/year-end-tax-2026",

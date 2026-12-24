@@ -50,7 +50,7 @@ export default function SavedScenarios({ inputs, valid, onRestore }: {
       const next = [...latest, { savedAt: Date.now(), inputs: current }];
       localStorage.setItem(SCENARIO_STORAGE_KEY, serializeScenarios(next));
       setCases(next);
-      setMessage(`조건 ${next.length}을 이 브라우저에 저장했습니다.`);
+      setMessage(`${next.length}번 조건을 이 브라우저에 저장했습니다.`);
     } catch { setMessage("저장하지 못했습니다. 브라우저 저장 공간 설정을 확인해 주세요. 현재 계산값은 유지됩니다."); }
   }
 
@@ -96,7 +96,7 @@ export default function SavedScenarios({ inputs, valid, onRestore }: {
                 <p className="mt-3 text-xs leading-relaxed text-muted-blue dark:text-canvas-300">{difference === null ? "현재 입력을 확인하면 차이를 비교할 수 있습니다." : Math.abs(difference) < 0.5 ? "현재 조건과 세후 추정액이 같습니다." : `현재 조건의 세후는 이 조건보다 ${won(Math.abs(difference))} ${difference > 0 ? "많습니다." : "적습니다."}`}</p>
                 <details className="mt-3 text-xs text-muted-blue dark:text-canvas-300"><summary className="cursor-pointer">저장한 인원·가중치</summary><ul className="mt-2 space-y-1">{Object.keys(item.inputs.counts).map(id => <li key={id}>{id === "memory" ? "메모리" : id === "common" ? "공통" : "파운드리·시스템LSI"}: {item.inputs.counts[id].toLocaleString("ko-KR")}명 / {item.inputs.ratios[id]}</li>)}</ul></details>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" className={button} aria-label={`조건 ${index + 1} 불러오기`} onClick={() => { onRestore(item.inputs); setMessage(`조건 ${index + 1}을 불러왔습니다. 위의 계산 결과에 반영했습니다.`); }}>불러오기</button>
+                  <button type="button" className={button} aria-label={`조건 ${index + 1} 불러오기`} onClick={() => { onRestore(item.inputs); setMessage(`${index + 1}번 조건을 불러왔습니다. 위의 계산 결과에 반영했습니다.`); }}>불러오기</button>
                   <button type="button" className={button} aria-label={`조건 ${index + 1} 삭제`} onClick={() => remove(item)}>삭제</button>
                 </div>
               </article>;

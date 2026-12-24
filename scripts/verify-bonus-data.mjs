@@ -14,6 +14,8 @@
 //
 // 한계: AST 파서가 아닌 라인 스캔이다. bonusData.ts 의 각 프로필에서
 //       sourceFile 필드가 payouts 배열보다 먼저 와야 한다 (현재 파일 규약).
+//       읽지 못하는 표기(한 줄 객체·줄 끝 주석·계산식)의 숫자는 조용히 건너뛰지 않고 실패한다 —
+//       지급 기록(year)마다 읽은 숫자 필드가 정확히 1개여야 한다 (2026-12-25).
 //
 // 2026-09-05 확장 (10배 계획 L13b ①): sourceFile 이 …/Client.tsx 이고 같은 폴더에
 //   data.ts(인라인 상수를 분리한 순수 데이터 모듈)가 있으면 두 파일 텍스트를 합쳐
@@ -23,13 +25,9 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(
-  path.dirname(
-    new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")
-  ),
-  ".."
-);
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_FILE = path.join(ROOT, "src", "data", "bonusData.ts");
 
 // ── bonusData.ts 파싱 (라인 스캔) ─────────────────────────────
@@ -42,12 +40,17 @@ let curSlug = null;
 let curName = null;
 let curSource = null;
 let profileCount = 0;
+/** 지급 기록 1건 = year 필드 1개 — 읽어 낸 숫자 필드 수를 센다 */
+/** @type {{slug:string|null, line:number, count:number}[]} */
+const payouts = [];
 
 for (let i = 0; i < lines.length; i++) {
   const line = lines[i];
   const slugM = line.match(/^\s*calcSlug:\s*"([^"]+)"/);
   if (slugM) {
     curSlug = slugM[1];
+    curName = null;
+    curSource = null; // 앞 회사의 파일로 잘못 대조하지 않게 비운다
     profileCount++;
     continue;
   }
@@ -59,6 +62,10 @@ for (let i = 0; i < lines.length; i++) {
   const srcM = line.match(/^\s*sourceFile:\s*"([^"]+)"/);
   if (srcM) {
     curSource = srcM[1];
+    continue;
+  }
+  if (/^\s*year:\s*\d+/.test(line)) {
+    payouts.push({ slug: curSlug, line: i + 1, count: 0 });
     continue;
   }
   const numM = line.match(
@@ -73,11 +80,10 @@ for (let i = 0; i < lines.length; i++) {
       value: Number(numM[2].replace(/_/g, "")),
       line: i + 1,
     });
+    if (payouts.length > 0) payouts[payouts.length - 1].count++;
   }
 }
-
-// payout 행 수 = year: 필드 수
-const payoutCount = lines.filter((l) => /^\s*year:\s*\d+/.test(l)).length;
+const payoutCount = payouts.length;
 
 if (profileCount === 0 || numbers.length === 0) {
   console.error(
@@ -93,6 +99,17 @@ if (orphan.length > 0) {
     `[verify-bonus-data] FAIL: sourceFile 이전에 등장한 숫자 필드 ${orphan.length}건 ` +
       `(첫 건: ${orphan[0].field} @ line ${orphan[0].line}) — 필드 순서 규약 위반`
   );
+  process.exit(1);
+}
+
+// 숫자가 없거나 둘 이상 읽힌 지급 기록 = 이 스캔이 값을 놓쳤거나 기준이 섞인 기록
+const unread = payouts.filter((p) => p.count !== 1);
+if (unread.length > 0 || numbers.length !== payoutCount) {
+  console.error(
+    `[verify-bonus-data] FAIL: 숫자 필드가 정확히 1개가 아닌 지급 기록 ${unread.length}건 ` +
+      `(기록 ${payoutCount}건 / 숫자 ${numbers.length}개) — percentOfBase·percentOfSalary·fixedAmountManwon 중 하나를 한 줄에 숫자만 적을 것`
+  );
+  for (const p of unread) console.error(`  ✗ ${p.slug} [bonusData.ts:${p.line}] 숫자 필드 ${p.count}개`);
   process.exit(1);
 }
 
@@ -195,7 +212,7 @@ console.log(
 for (const [slug, cnt] of perCompany) {
   console.log(`  - ${slug}: ${cnt} numeric value(s)`);
 }
-console.log(`  (data.ts 합산 스캔: ${dataModuleCount}개 폴더)`);
+console.log(`  (데이터 모듈 합산 스캔: ${dataModuleCount}개 폴더)`);
 
 if (mismatches.length > 0) {
   console.error(`\n[verify-bonus-data] 불일치 ${mismatches.length}건:`);

@@ -7,7 +7,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     industry: "Semiconductor Equipment",
     tier: "conglomerate",
     logo: "⚙️",
-    description: "삼성전자 100% 자회사. 반도체 세정·포토·식각 장비 삼성 반도체 라인 독점 공급. 국내 반도체 장비 1위.",
+    description: "삼성전자 자회사. 반도체 세정·포토·식각 장비 삼성 반도체 라인에 공급. 국내 반도체 장비 1위.",
     salary: {
       entry: { base: 65000000, incentive: { target: 20, max: 50, avgAmount: 15000000 } },
       junior: { base: 80000000, incentive: { target: 20, max: 50, avgAmount: 20000000 } },
@@ -30,7 +30,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
       score: 8.2,
       keywords: ["반도체", "장비", "삼성"],
       pros: ["삼성전자 수준의 복지", "반도체 핵심 장비 전문성", "안정적 매출 구조"],
-      cons: ["삼성 단일 고객 의존도 100%", "장비 개발 특성상 높은 업무 강도", "보수적 조직 문화"],
+      cons: ["삼성 단일 고객 의존도 높음", "장비 개발 특성상 높은 업무 강도", "보수적 조직 문화"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -72,7 +72,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     industry: "Semiconductor Equipment",
     tier: "startup",
     logo: "🧪",
-    description: "ALD(원자층증착) 장비 글로벌 강자. 삼성·TSMC·인텔 등에 납품, 반도체·디스플레이 장비 수출.",
+    description: "ALD(원자층증착) 장비 글로벌 강자. SK하이닉스 등에 납품, 반도체·디스플레이 장비 수출.",
     salary: {
       entry: { base: 52000000, incentive: { target: 12, max: 35, avgAmount: 8000000 } },
       junior: { base: 65000000, incentive: { target: 15, max: 40, avgAmount: 12000000 } },
@@ -93,7 +93,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     culture: {
       score: 7.6,
       keywords: ["ALD", "반도체장비", "글로벌"],
-      pros: ["ALD 글로벌 기술 경쟁력", "삼성·TSMC·인텔 글로벌 고객", "기술 전문성 심화"],
+      pros: ["ALD 글로벌 기술 경쟁력", "SK하이닉스 등 반도체 고객", "기술 전문성 심화"],
       cons: ["반도체 업황 변동성", "글로벌 경쟁 심화", "장비 납기 압박"],
     },
     lastUpdated: "2026-05-15",
@@ -104,7 +104,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     industry: "Steel",
     tier: "startup",
     logo: "🔩",
-    description: "강관(철강 파이프) 세계 2위 기업. API 라인파이프·구조관 등 글로벌 에너지·건설 시장 공급.",
+    description: "강관(철강 파이프) 전문 기업. API 라인파이프·구조관 등 글로벌 에너지·건설 시장 공급.",
     salary: {
       entry: { base: 53000000, incentive: { target: 10, max: 25, avgAmount: 7000000 } },
       junior: { base: 65000000, incentive: { target: 12, max: 28, avgAmount: 10000000 } },
@@ -126,7 +126,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     culture: {
       score: 7.7,
       keywords: ["철강", "강관", "글로벌"],
-      pros: ["강관 글로벌 2위 기술력", "에너지·인프라 안정 수요", "수출 중심 글로벌 경험"],
+      pros: ["강관 기술력", "에너지·인프라 안정 수요", "수출 중심 글로벌 경험"],
       cons: ["철강 업황 경기 민감", "제조 공장 근무 환경", "보수적 조직 문화"],
     },
     lastUpdated: "2026-05-15",
@@ -301,7 +301,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     industry: "Solar Energy",
     tier: "conglomerate",
     logo: "☀️",
-    description: "태양광 셀·모듈 글로벌 톱3 기업. 한화그룹 계열, 진천·음성 공장 + 미국 조지아 공장 운영.",
+    description: "태양광 셀·모듈 기업. 한화그룹 계열, 진천 공장 + 미국 조지아 공장 운영.",
     salary: {
       entry: { base: 55000000, incentive: { target: 12, max: 30, avgAmount: 8000000 } },
       junior: { base: 68000000, incentive: { target: 15, max: 35, avgAmount: 12000000 } },
@@ -323,7 +323,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     culture: {
       score: 8.0,
       keywords: ["태양광", "재생에너지", "글로벌"],
-      pros: ["태양광 글로벌 톱3 기술력", "미국 IRA 수혜 성장", "한화그룹 안정성"],
+      pros: ["태양광 기술력", "미국 IRA 수혜 성장", "한화그룹 안정성"],
       cons: ["태양광 가격 경쟁 심화(중국)", "공장 근무 직군 높은 비중", "미국 공장 장거리 출장"],
     },
     lastUpdated: "2026-05-15",
@@ -334,7 +334,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     industry: "Solar / EV Charging",
     tier: "conglomerate",
     logo: "🔋",
-    description: "현대중공업그룹 계열 태양광 모듈·전기차 충전 인프라 기업. 친환경 에너지 솔루션 통합 공급.",
+    description: "HD현대 계열 태양광 모듈·전기차 충전 인프라 기업. 친환경 에너지 솔루션 통합 공급.",
     salary: {
       entry: { base: 48000000, incentive: { target: 10, max: 25, avgAmount: 6500000 } },
       junior: { base: 60000000, incentive: { target: 12, max: 28, avgAmount: 9000000 } },
@@ -355,7 +355,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     culture: {
       score: 7.7,
       keywords: ["태양광", "전기차충전", "친환경"],
-      pros: ["EV 충전 인프라 성장 수혜", "현대중공업그룹 안정성", "친환경 에너지 이중 포트폴리오"],
+      pros: ["EV 충전 인프라 성장 수혜", "HD현대 계열 안정성", "친환경 에너지 이중 포트폴리오"],
       cons: ["태양광 모듈 가격 경쟁", "충전 인프라 시장 초기 단계", "중국 태양광 경쟁 압박"],
     },
     lastUpdated: "2026-05-15",

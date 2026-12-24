@@ -114,9 +114,10 @@ describe("② /calc/sk-hynix-bonus 화면", () => {
 });
 
 describe("③ 허브 /calc/bonus-calculators 최근 성과급 소식 (CalcResultAd 위)", () => {
-  it("항목 수는 그대로 9개 — 10/28 항목을 맨 위에 넣고 가장 오래된 2026-05-27 항목을 뺐다", () => {
+  it("항목 수는 그대로 9개 — 2026-12-25 에 SK하이닉스 8/20~9/2 세 항목을 11~12월 소식 세 개로 바꿨고 10/28 항목은 남아 있다", () => {
     expect(BONUS_NEWS_2026).toHaveLength(9);
-    expect(BONUS_NEWS_2026[0]).toEqual({
+    expect(BONUS_NEWS_2026.slice(0, 3).map((n) => n.date)).toEqual(["2026-12-22", "2026-12", "2026-11-28"]);
+    expect(BONUS_NEWS_2026[3]).toEqual({
       date: "2026-10-28",
       text: "SK하이닉스 3분기 영업이익 83.3조원 — 1~3분기 누적 181.5조원",
       href: "/calc/sk-hynix-bonus",
@@ -125,7 +126,7 @@ describe("③ 허브 /calc/bonus-calculators 최근 성과급 소식 (CalcResult
     expect(BONUS_NEWS_2026.map((n) => n.date)).toEqual([...BONUS_NEWS_2026.map((n) => n.date)].sort().reverse());
   });
 
-  it("허브 화면에 새 항목이 맨 위로 그려진다", async () => {
+  it("허브 화면에 10/28 항목이 10/7 항목보다 위에 그려진다", async () => {
     const page = await html(() => import("@/app/calc/bonus-calculators/page"));
     const news = page.slice(page.indexOf('data-msy-module="bonus-hub-news"'));
     const first = news.indexOf("2026-10-28");

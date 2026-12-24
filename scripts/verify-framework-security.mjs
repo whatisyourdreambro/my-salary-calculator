@@ -16,7 +16,8 @@ for (const args of [['scripts/verify-vendored-dependencies.mjs'], ['scripts/patc
   const verified = spawnSync(process.execPath, args, { stdio: 'inherit', windowsHide: true, timeout: 30000 });
   if (verified.error || verified.status !== 0) throw new Error('A reviewed vendor/backport integrity check failed.');
 }
-const result = spawnSync(process.execPath, [npm, 'audit', '--json'], { encoding: 'utf8', windowsHide: true, timeout: 120000, maxBuffer: 8 * 1024 * 1024 });
+// NODE_ENV=production or a personal npm "omit" setting would leave dev packages out of the audit; --include overrides both.
+const result = spawnSync(process.execPath, [npm, 'audit', '--json', '--include=dev', '--include=optional', '--include=peer'], { encoding: 'utf8', windowsHide: true, timeout: 120000, maxBuffer: 8 * 1024 * 1024 });
 if (result.error || ![0, 1].includes(result.status)) throw new Error('npm audit did not complete');
 const audit = JSON.parse(result.stdout);
 if (audit.error || !audit.vulnerabilities) throw new Error('npm audit returned no usable advisory result');

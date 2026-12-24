@@ -1,19 +1,24 @@
-// 회사 페이지 본문 자동 생성.
-// companyContentBuilder의 기존 헬퍼들을 조합해 7~9 문단의 SEO용 텍스트 본문을 만들어
-// "회사명 + 연봉" long-tail 검색에 thin content가 아닌 deep content로 응답.
+// 회사 페이지 본문 — 이 회사의 숫자로 답할 수 있는 것만 짧게 적는다.
+// 2026-12-25: 모든 회사에 똑같이 들어가던 문단(대출 한도·협상 요령·비슷한 회사 목록·검색어 나열)을 뺐다.
+// 같은 내용은 아래 인사이트·FAQ·DSR 계산기에 있다. 새 문단은 회사마다 답이 달라질 때만 더한다.
+// 위아래가 광고(Display2Ad·InArticleAd)라 두 광고가 붙지 않게 여섯 문단 안팎은 남긴다.
 
 import Link from "@/components/AppLink";
 import type { CompanyProfile } from "@/types/company";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import {
   getIndustryBenchmark,
-  getSimilarSalaryCompanies,
   formatSalaryKorean,
   describeSalaryGrowth,
   describeWorkLife,
   industryLabelKo,
 } from "@/lib/companyContentBuilder";
 import { josa, josaParticle } from "@/lib/josa";
+import { displayTierNarrative } from "@/lib/companyDisplayTier";
+import { getCompanyPayNotes } from "@/data/companyPay";
+import { companySalaryTableRow, getOfficialEntryPay } from "@/data/publicEntryPay";
+import StaffPayTable from "@/components/StaffPayTable";
+import { getStaffPayByCompany, staffPaySentences } from "@/lib/salary-data/staffPay";
 
 interface Props {
   company: CompanyProfile;
@@ -46,12 +51,20 @@ export default function CompanyNarrative({ company }: Props) {
   const executiveTotal =
     company.salary.executive.base +
     (company.salary.executive.incentive.avgAmount || 0);
-  const monthlyEntry = Math.round(entryTotal / 12);
-  const monthlyJunior = Math.round(juniorTotal / 12);
-  const monthlySenior = Math.round(seniorTotal / 12);
-  const monthlyLead = Math.round(leadTotal / 12);
+  // 공공기관 7곳은 위 표의 신입 행이 공시 초임이라, 여기 신입 금액이 추정임을 밝힌다 (글자 수·텍스트 노드 구조는 다른 회사와 같다 — 광고 위)
+  const hasOfficialEntry = getOfficialEntryPay(company) !== null;
+  const notes = getCompanyPayNotes(company.id);
+  // 사업보고서의 남녀·부문별 값 — 아래 확인한 사실에 이미 적은 회사는 되풀이하지 않는다
+  const staff = notes?.points.some((point) => /남성|여성|부문별|본부별/.test(point.title + point.text)) ? null : getStaffPayByCompany(company.id);
+  const noteSources = [...(notes?.sources ?? [])];
+  if (staff && !noteSources.some((source) => source.url === staff.dartUrl)) {
+    noteSources.push({ label: `DART ${staff.fiscalYear} 사업보고서`, url: staff.dartUrl });
+  }
   const benchmark = getIndustryBenchmark(company);
-  const similar = getSimilarSalaryCompanies(company, 4);
+  // 업종 평균 대비 신입 차이(%) — 반올림해 0 이면 '0% 낮은' 대신 '같은'(더 긴 말은 특정 폭에서 한 줄 늘어난다)
+  const entryVsIndustryPercent = benchmark
+    ? Math.round(((entryTotal - benchmark.averageEntry) / benchmark.averageEntry) * 100)
+    : 0;
   const remotePolicy = REMOTE_LABEL[company.workLife.remoteWork.policy];
   const vacation = company.workLife.vacation;
   // 넷플릭스류 무제한 연차 센티널(999) — 숫자 그대로 노출 금지
@@ -64,18 +77,12 @@ export default function CompanyNarrative({ company }: Props) {
     (company.salary.lead.incentive.avgAmount || 0) +
     (company.salary.executive.incentive.avgAmount || 0)
   );
-  const dsrCapacity = Math.round((entryTotal * 0.4) / 10000);
 
-  // 실수령률 — 고정 문구(82~87%) 대신 회사별 실제 계산값 (상세 표와 동일 엔진·기준).
-  // 고연봉 회사는 실효 70%대까지 내려가므로 고정 범위는 자체 표와 모순을 만들었다.
-  const netRatio = (annual: number) =>
-    annual > 0
-      ? Math.round(((calculateSalary2026(annual, 200_000, 1, 0).netPay * 12) / annual) * 100)
-      : 0;
-  const entryNetRatio = netRatio(entryTotal);
-  const leadNetRatio = netRatio(leadTotal);
+  // 직급별 세후 월급(만원) — 위 연봉표의 월 실수령 열과 같은 행·같은 엔진·같은 기준(본인 1명, 비과세 식대 월 20만원)
+  const monthlyNet = (rank: "entry" | "junior" | "senior" | "lead") =>
+    Math.round(calculateSalary2026(companySalaryTableRow(company, rank).total, 200_000, 1, 0).netPay / 10000).toLocaleString("ko-KR");
 
-  // 섹션 번호 — 조건부 섹션(업종 평균·비슷한 회사)이 빠져도 결번 없이 이어지도록 카운터
+  // 섹션 번호 — 조건부 섹션(업종 평균)이 빠져도 결번 없이 이어지도록 카운터
   let sec = 0;
 
   return (
@@ -91,19 +98,16 @@ export default function CompanyNarrative({ company }: Props) {
       <div className="prose prose-slate dark:prose-invert max-w-none space-y-5 text-[15px] leading-7 text-muted-blue dark:text-canvas-300">
         <p>
           <strong className="text-navy dark:text-canvas-50">{koName}</strong>{josaParticle(koName, "은/는")}{" "}
-          <strong>{TIER_LABEL[company.tier]}</strong> 분류의{" "}
-          <strong>{industryLabelKo(company.industry)}</strong> 기업입니다. 신입 영끌 평균 연봉은{" "}
+          <strong>{displayTierNarrative(company) ?? TIER_LABEL[company.tier]}</strong> 분류의{" "}
+          <strong>{industryLabelKo(company.industry)}</strong>{hasOfficialEntry ? " 기업입니다. 신입 영끌 추정 연봉은" : " 기업입니다. 신입 영끌 평균 연봉은"}{" "}
           <strong>{formatSalaryKorean(entryTotal)}</strong> 수준이며, 시니어급은{" "}
-          <strong>{formatSalaryKorean(seniorTotal)}</strong>까지 올라갑니다. 본 페이지는
-          기본급·인센티브·스톡옵션·복지·워라밸 등을 종합해 {josa(koName, "이/가")} 본인 커리어에 맞는
-          회사인지 판단할 수 있는 1차 자료를 제공합니다.
+          <strong>{formatSalaryKorean(seniorTotal)}</strong>까지 올라갑니다.
         </p>
 
         {company.aliases && company.aliases.length > 0 && (
           <p className="text-sm text-faint-blue">
             참고로, {josa(koName, "은/는")} <strong>{company.aliases.join(", ")}</strong> 등의
-            이름·표기로도 검색됩니다. 모두 같은 회사이며, 이 페이지에서 통합 연봉
-            정보를 제공합니다.
+            이름·표기로도 검색됩니다.
           </p>
         )}
 
@@ -111,8 +115,7 @@ export default function CompanyNarrative({ company }: Props) {
           {++sec}. {koName} 신입 vs 시니어 연봉 격차
         </h3>
         <p>
-          {describeSalaryGrowth(company)}. 이는 이 페이지의 직급별 추정 보상을 비교한
-          값입니다.{" "}
+          {describeSalaryGrowth(company)}.{" "}
           {noIncentive ? (
             <>
               보상 구조는 별도 인센티브 없이 전액 현금 연봉 중심으로 책정되는
@@ -124,7 +127,7 @@ export default function CompanyNarrative({ company }: Props) {
               {Math.round((company.salary.entry.incentive.avgAmount || 0) / 10000).toLocaleString("ko-KR")}만원,
               시니어 평균{" "}
               {Math.round((company.salary.senior.incentive.avgAmount || 0) / 10000).toLocaleString("ko-KR")}만원
-              수준이 보고됩니다.
+              수준이 추정됩니다.
             </>
           )}
         </p>
@@ -139,15 +142,14 @@ export default function CompanyNarrative({ company }: Props) {
               {koName}의 신입 평균은 업종 평균(
               {formatSalaryKorean(benchmark.averageEntry)}) 대비{" "}
               <strong>
-                {entryTotal > benchmark.averageEntry
-                  ? `+${Math.round(((entryTotal - benchmark.averageEntry) / benchmark.averageEntry) * 100)}% 높은`
-                  : `${Math.round(((benchmark.averageEntry - entryTotal) / benchmark.averageEntry) * 100)}% 낮은`}
+                {entryVsIndustryPercent === 0
+                  ? "같은"
+                  : entryVsIndustryPercent > 0
+                    ? `+${entryVsIndustryPercent}% 높은`
+                    : `${-entryVsIndustryPercent}% 낮은`}
               </strong>{" "}
               수준이며, 업종 내 상위{" "}
-              <strong>{benchmark.topPercent}%</strong> 구간에 위치합니다. 시니어
-              기준으로도 업종 평균(
-              {formatSalaryKorean(benchmark.averageSenior)})과 비교해 본인 커리어 후반의
-              기대치를 가늠할 수 있습니다.
+              <strong>{benchmark.topPercent}%</strong> 구간에 위치합니다.
             </p>
           </>
         )}
@@ -167,68 +169,35 @@ export default function CompanyNarrative({ company }: Props) {
           ) : (
             <>
               연차는 연 {vacation.days}일 부여되고 실사용률은 약{" "}
-              {vacation.usageRate}%로 보고됩니다.
+              {vacation.usageRate}%로 추정합니다.
             </>
-          )}{" "}
-          워라밸을 우선시한다면 이 수치를 동종사와 직접 비교해 본 뒤
-          판단하는 것을 권장합니다.
-        </p>
-
-        <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
-          {++sec}. 신입 첫 달 실수령액 & 대출 한도 시뮬레이션
-        </h3>
-        <p>
-          {koName} 신입 영끌 {formatSalaryKorean(entryTotal)} 기준 세전 월 평균은 약{" "}
-          <strong>{Math.round(monthlyEntry / 10000).toLocaleString("ko-KR")}만원</strong>
-          입니다. 4대보험·소득세 공제 후 실수령액은 머니샐러리{" "}
-          <Link
-            href={`/salary/${entryTotal}`}
-            className="text-electric font-bold underline-offset-2 hover:underline"
-          >
-            연봉 {Math.round(entryTotal / 10000).toLocaleString("ko-KR")}만원 실수령액
-            페이지
-          </Link>
-          에서 입력 조건에 따른 예상액을 계산할 수 있습니다. 같은 연봉 기준 DSR 40% 적용 시 연 약{" "}
-          <strong>{dsrCapacity.toLocaleString("ko-KR")}만원</strong>의 원리금 상환 여력이
-          있어, 주택담보대출 한도는{" "}
-          <Link
-            href="/tools/real-estate/dsr"
-            className="text-electric font-bold underline-offset-2 hover:underline"
-          >
-            DSR 계산기
-          </Link>
-          로 본인 상황 시뮬이 가능합니다.
+          )}
         </p>
 
         <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
           {++sec}. {koName} 직급별 연봉 — 사원·대리·과장·부장·임원
         </h3>
         <p>
-          {koName}의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(사원)은{" "}
+          {koName}{hasOfficialEntry
+            ? "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(추정)은"
+            : "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(사원)은"}{" "}
           <strong>{formatSalaryKorean(entryTotal)}</strong>, 주니어(사원·대리,
           3~5년차)는 <strong>{formatSalaryKorean(juniorTotal)}</strong>, 시니어(과장·
           차장, 6~10년차)는 <strong>{formatSalaryKorean(seniorTotal)}</strong>,
           리드(차장·부장, 11~15년차)는 <strong>{formatSalaryKorean(leadTotal)}</strong>,
           임원급은 <strong>{formatSalaryKorean(executiveTotal)}</strong> 수준에
-          도달합니다. {koName} 대리 연봉, {koName} 과장 연봉, {koName} 부장 연봉을
-          검색하는 분이라면 위 표를 본인 연차에 대입해 시장가를 가늠할 수 있습니다.
-          단, 인센티브·성과급 비중이 큰 회사일수록 기본급과 영끌 합산의 격차가 크니
-          연봉 협상 시에는 두 수치를 모두 확인하세요.
+          도달합니다.
         </p>
 
         <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
-          {++sec}. {koName} 월급 실수령액 — 직급별 세전 환산
+          {++sec}. {koName} 월급 실수령액 — 직급별
         </h3>
         <p>
-          {koName} 월급은 직급별로 다음과 같이 환산됩니다(세전, 영끌 ÷ 12). 신입{" "}
-          <strong>약 {Math.round(monthlyEntry / 10000).toLocaleString("ko-KR")}만원</strong>,
-          주니어 <strong>약 {Math.round(monthlyJunior / 10000).toLocaleString("ko-KR")}만원</strong>,
-          시니어 <strong>약 {Math.round(monthlySenior / 10000).toLocaleString("ko-KR")}만원</strong>,
-          리드 <strong>약 {Math.round(monthlyLead / 10000).toLocaleString("ko-KR")}만원</strong>{" "}
-          수준입니다. 세후 실수령액은 4대보험(국민연금·건강보험·고용보험) + 소득세·
-          지방세 공제 후 신입 기준 약 {entryNetRatio}%, 리드급 기준 약 {leadNetRatio}%
-          수준이며, 부양가족 수와 비과세 항목에 따라 변동 폭이 있습니다. {koName} 월급
-          실수령액의 예상 금액은{" "}
+          {koName} 월급은 직급별로 다음과 같이 환산됩니다(세후, 연봉 ÷ 12). 신입{" "}
+          <strong>약 {monthlyNet("entry")}만원</strong>, 주니어{" "}
+          <strong>약 {monthlyNet("junior")}만원</strong>, 시니어{" "}
+          <strong>약 {monthlyNet("senior")}만원</strong>, 리드{" "}
+          <strong>약 {monthlyNet("lead")}만원</strong> 수준입니다. 본인 조건의 금액은{" "}
           <Link
             href={`/salary/${entryTotal}`}
             className="text-electric font-bold underline-offset-2 hover:underline"
@@ -236,52 +205,49 @@ export default function CompanyNarrative({ company }: Props) {
             연봉 {Math.round(entryTotal / 10000).toLocaleString("ko-KR")}만원
             실수령액 페이지
           </Link>
-          에서 확인하거나, 본인 연차 평균 연봉을 위 표에서 골라 머니샐러리 연봉
-          계산기로 시뮬레이션할 수 있습니다.
+          에서 확인할 수 있습니다.
         </p>
 
-        {similar.length > 0 && (
+        {notes && (
           <>
             <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
-              {++sec}. 비슷한 연봉대의 다른 회사
+              {++sec}. {koName} 급여 — 보도와 공시로 확인한 것
             </h3>
-            <p>
-              {josa(koName, "과/와")} ±15% 이내의 신입 영끌 연봉을 제공하는 회사로는{" "}
-              {similar.map((c, i) => (
-                <span key={c.id}>
-                  <Link
-                    href={`/salary-db/${c.id}`}
-                    className="text-electric font-bold underline-offset-2 hover:underline"
-                  >
-                    {c.name.ko}
-                  </Link>
-                  {i < similar.length - 1 ? ", " : ""}
+            {notes.points.map((point) => (
+              <p key={point.title} className="!mt-3">
+                <strong className="text-navy dark:text-canvas-50">{point.title}</strong> — {point.text}
+              </p>
+            ))}
+            {staff && (
+              <p className="!mt-3">
+                <strong className="text-navy dark:text-canvas-50">남녀·부문별 평균 급여</strong> — {staffPaySentences(koName, staff).join(" ")}
+              </p>
+            )}
+            <p className="!mt-3 text-xs leading-6 text-faint-blue">
+              확인 {notes.checkedOn} · 출처:{" "}
+              {noteSources.map((source, i) => (
+                <span key={source.url}>
+                  {i > 0 && " · "}
+                  <a href={source.url} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">
+                    {source.label}
+                  </a>
                 </span>
-              ))}{" "}
-              등이 있습니다. 동종사 비교는 연봉 협상이나 이직 의사결정에 유용한
-              레퍼런스입니다.
+              ))}
             </p>
           </>
         )}
 
-        <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
-          {++sec}. {koName} 연봉 협상 시 활용 팁
-        </h3>
-        <p>
-          연봉 협상에서는 다음 3가지 자료를 준비하는 것이 일반적입니다. ① 본 페이지의{" "}
-          {koName} 시니어 평균(
-          <strong>{formatSalaryKorean(seniorTotal)}</strong>) 등 동급 직무 시장가 자료, ②
-          본인 직무의 핵심 성과 수치(매출 기여·프로젝트 성과·기술 수준), ③ 인근 동종사{" "}
-          {similar[0]?.name.ko && `(예: ${similar[0].name.ko})`} 의 보상 수준. 자세한
-          전략은 머니샐러리{" "}
-          <Link
-            href="/guides/salary-negotiation-secret"
-            className="text-electric font-bold underline-offset-2 hover:underline"
-          >
-            연봉 협상의 비밀
-          </Link>{" "}
-          가이드에서 확인할 수 있습니다.
-        </p>
+        {/* 확인한 사실이 있는 회사는 위에서 한 문단으로 끝낸다 — 표까지 넣으면 아래 광고가 내려간다 */}
+        {staff && !notes && (
+          <>
+            <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
+              {++sec}. {koName} 남녀·부문별 평균 급여
+            </h3>
+            <div className="not-prose space-y-3">
+              <StaffPayTable companyName={koName} staff={staff} openRows={6} />
+            </div>
+          </>
+        )}
 
         <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
           {++sec}. 다음에 확인할 것
@@ -293,8 +259,8 @@ export default function CompanyNarrative({ company }: Props) {
             </Link>
           </li>
           <li>
-            <Link href={`/salary/${entryTotal}`} className="text-electric hover:underline">
-              {Math.round(entryTotal / 10000).toLocaleString("ko-KR")}만원 실수령액 시뮬레이션
+            <Link href="/guides/salary-negotiation-secret" className="text-electric hover:underline">
+              연봉 협상 전에 준비할 것
             </Link>
           </li>
           <li>

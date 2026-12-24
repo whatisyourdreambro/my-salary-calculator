@@ -30,10 +30,11 @@ describe("연말정산 쪽 — 새해 앞뒤 모두 맞는 문구", () => {
     }
   });
 
-  it("허브 캘린더 7행 고정, 간소화 1월 15일(금)·환급 법정 기한 4월 9일", () => {
+  it("허브 캘린더 7행 고정, 간소화 1월 15일(금)·환급일은 회사 공지", () => {
     expect(YEAR_END_CALENDAR).toHaveLength(7);
     expect(YEAR_END_CALENDAR[2]).toMatchObject({ period: "1월 15일(금)", event: "간소화 서비스 개통" });
-    expect(YEAR_END_CALENDAR[4].note).toContain("4월 9일");
+    // 4월 9일은 국세청이 회사에 환급금을 주는 기한이라 근로자가 받는 날처럼 적지 않는다
+    expect(YEAR_END_CALENDAR[4].note).toContain("환급일은 회사 공지");
     expect(YEAR_END_STEPS.find((s) => s.id === "preview")?.desc).toContain("12월 18일에 끝났습니다");
   });
 

@@ -10,6 +10,7 @@ import { Search, Building2, TrendingUp, Users, ArrowRight, Database, Briefcase, 
 import { HomeTopAd, InArticleAd, CalcResultAd, Display2Ad } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import RelatedCalculators from "@/components/RelatedCalculators";
+import { matchesSearch } from "@/lib/searchMatch";
 
 /** 목록 카드·검색에 필요한 필드만 담은 경량 인덱스 항목 (서버에서 생성). */
 export interface CompanyIndexItem {
@@ -77,25 +78,41 @@ const POPULAR_COMPANIES: Array<{ id: string; name: string }> = [
  { id: "hyundai", name: "현대자동차" },
 ];
 
-export default function SalaryDbClient({ companies }: { companies: CompanyIndexItem[] }) {
+export default function SalaryDbClient({
+ companies,
+ industryKo,
+}: {
+ companies: CompanyIndexItem[];
+ /** 업종 원문 → 한국어 라벨 (카드 표시·검색용, 서버에서 생성) */
+ industryKo: Record<string, string>;
+}) {
  const [searchTerm, setSearchTerm] = useState("");
  const [tierFilter, setTierFilter] = useState<CompanyIndexItem["tier"] | "all">("all");
  const [sortByEntry, setSortByEntry] = useState(false);
 
- // CompanyRepository.search 와 동일 기준(한글명/영문명/업종/별칭·검색 전용 별칭 부분 일치)
+ // CompanyRepository.search 기준(한글명/영문명/업종/별칭·검색 전용 별칭 부분 일치)에
+ // 한국어 업종 이름("은행"·"반도체")과 띄어쓰기를 무시한 회사명("sk 하이닉스")을 더한다.
+ // 한 곳도 없으면 낱말로 나눠 다시 찾는다 — 이름 뒤에 붙은 '연봉·초봉·성과급'은 따지지 않는다("삼성전자 연봉", searchMatch.ts).
  // + tier 필터 + 신입 연봉 정렬. 데이터는 이미 경량 인덱스로 내려와 있어 추가 페이로드 0.
  const filteredCompanies = useMemo(() => {
  const lowerQuery = searchTerm.toLowerCase().trim();
+ const compactQuery = lowerQuery.replace(/\s+/g, "");
  let list = !lowerQuery
  ? companies
  : companies.filter(
  (c) =>
- c.nameKo.toLowerCase().includes(lowerQuery) ||
+ c.nameKo.toLowerCase().replace(/\s+/g, "").includes(compactQuery) ||
  c.nameEn.toLowerCase().includes(lowerQuery) ||
  c.industry.toLowerCase().includes(lowerQuery) ||
+ (industryKo[c.industry]?.toLowerCase().includes(lowerQuery) ?? false) ||
  (c.aliases?.some((a) => a.toLowerCase().includes(lowerQuery)) ?? false) ||
  (c.searchAliases?.some((a) => a.toLowerCase().includes(lowerQuery)) ?? false)
  );
+ if (list.length === 0) {
+ list = companies.filter((c) =>
+ matchesSearch(searchTerm, [c.nameKo, c.nameEn, c.industry, industryKo[c.industry], ...(c.aliases ?? []), ...(c.searchAliases ?? [])], true)
+ );
+ }
  if (tierFilter !== "all") list = list.filter((c) => c.tier === tierFilter);
  // 정렬 기준: 신입 영끌(entryTotal) — 상세·랭킹 페이지의 기준과 통일.
  // 글로벌 본사 기업(isGlobal)은 국내 기업 뒤로 — 디렉터리 정렬이 사실상 랭킹으로
@@ -105,7 +122,7 @@ export default function SalaryDbClient({ companies }: { companies: CompanyIndexI
  (a, b) => Number(a.isGlobal) - Number(b.isGlobal) || b.entryTotal - a.entryTotal
  );
  return list;
- }, [companies, searchTerm, tierFilter, sortByEntry]);
+ }, [companies, industryKo, searchTerm, tierFilter, sortByEntry]);
 
  return (
  <main className="w-full min-h-screen bg-canvas pb-20">
@@ -126,8 +143,8 @@ export default function SalaryDbClient({ companies }: { companies: CompanyIndexI
  회사별 연봉 <span className="text-electric">데이터베이스</span>
  </h1>
  <p className="text-lg sm:text-xl text-faint-blue mb-10 max-w-2xl mx-auto font-medium">
- 대한민국 연봉의 모든 것 — 카더라 통신은 그만. <br className="sm:hidden" />
- 실제 데이터 기반 기업별 연봉·복지·워라밸을 확인하세요.
+ 회사별 신입·시니어 연봉과 복지·근무시간. <br className="sm:hidden" />
+ 공시와 공개 자료로 정리한 추정치입니다.
  </p>
 
  {/* Search Bar */}
@@ -143,6 +160,10 @@ export default function SalaryDbClient({ companies }: { companies: CompanyIndexI
  aria-label="기업명·산업군 검색"
  className="toss-input pl-14"
  />
+ {/* 검색 결과 수 낭독 — 화면에는 보이지 않고 자리도 차지하지 않는다 */}
+ <p className="sr-only" role="status">
+ {searchTerm.trim() ? `검색 결과 ${filteredCompanies.length.toLocaleString("ko-KR")}곳` : ""}
+ </p>
  </div>
 
 
@@ -275,7 +296,7 @@ export default function SalaryDbClient({ companies }: { companies: CompanyIndexI
  {company.nameKo}
  </h3>
  <p className="text-sm text-muted-foreground mb-4 line-clamp-1">
- {company.industry}
+ {industryKo[company.industry] ?? company.industry}
  </p>
 
  <div className="space-y-2.5">

@@ -33,7 +33,7 @@ export const YEAR_END_STEPS: YearEndStep[] = [
     id: "preview",
     period: "10~12월",
     title: "미리보기로 환급 전망 파악",
-    desc: "홈택스 미리보기(2026년 귀속)는 12월 18일에 끝났습니다. 아래 계산기로 예상 환급액을 확인할 수 있습니다.",
+    desc: "홈택스 미리보기는 12월 18일에 끝났습니다. 아래 계산기로 예상 환급액을 확인하세요.",
     entries: [
       { href: "/year-end-tax", title: "연말정산 계산기", desc: "예상 환급·추가납부 즉시 계산 + 절세 시뮬레이터", kind: "calculator" },
       { href: "/year-end-tax-preview", title: "홈택스 미리보기 이용법", desc: "운영 기간·이용 절차·확인 포인트", kind: "guide" },
@@ -101,7 +101,7 @@ export const YEAR_END_CALENDAR: YearEndCalendarRow[] = [
   { period: "12월 31일", event: "공제 대상 지출 마감", note: "연금저축·IRP·기부금·카드 사용액 등 2026년 귀속 기준일" },
   { period: "1월 15일(금)", event: "간소화 서비스 개통", note: "국세청이 수집한 공제 자료 일괄 확인" },
   { period: "1월 말~2월 초", event: "회사 서류 제출", note: "회사별 마감일 상이 — 누락 영수증(월세·안경 등)은 직접 제출" },
-  { period: "2월 급여일", event: "환급·추가납부 반영", note: "환급은 4월 9일까지, 추가납부는 분납 가능" },
+  { period: "2월 급여일", event: "환급·추가납부 반영", note: "환급일은 회사 공지, 추가납부는 분납 가능" },
   { period: "3월 10일", event: "회사 원천세 신고 마감", note: "지급명세서 제출 기한 — 직원 할 일 없음" },
   { period: "5월", event: "종합소득세 신고·경정청구", note: "누락 공제 구제, 중도퇴사자·프리랜서 신고 기간" },
 ];

@@ -42,6 +42,7 @@ import {
   PAY_FULL_2026_CHECKED,
   pickPayColumns,
 } from "@/lib/payTablesFull2026";
+import { PAY_2027_CONFIRMED } from "@/lib/payTablesFull2027";
 
 // 맨 아래 접힌 상자 전용 — 9급~5급·4급~1급 두 표로 나눠 모바일 가로 스크롤을 줄인다
 const FULL_LOWER_GRADES = pickPayColumns(GENERAL_PAY_FULL_2026, 0, 5);
@@ -528,9 +529,21 @@ export default function CivilServantPay2026Page() {
               <Link href="/firefighter-pay-2026#fire-full-table" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
                 소방
               </Link>{" "}
-              봉급표에서, 2027년 인상률과 예상 봉급은{" "}
+              봉급표에서, 2027년 금액은{" "}
               <Link href="/civil-servant-pay-2027" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
-                2027 공무원 봉급표 예상
+                {PAY_2027_CONFIRMED ? "2027 공무원 봉급표" : "2027 공무원 봉급표 예상"}
+              </Link>
+              ·
+              <Link href="/teacher-pay-2027" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
+                교사
+              </Link>
+              ·
+              <Link href="/police-pay-2027" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
+                경찰
+              </Link>
+              ·
+              <Link href="/firefighter-pay-2027" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
+                소방
               </Link>
               에서 확인하세요.
             </p>

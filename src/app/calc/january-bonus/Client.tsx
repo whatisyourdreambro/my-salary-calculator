@@ -103,10 +103,10 @@ export default function JanuaryBonusClient() {
           />
 
           <div>
-            <label className="text-xs font-bold uppercase tracking-widest block mb-2 text-faint-blue">
+            <span id="family-label" className="text-xs font-bold uppercase tracking-widest block mb-2 text-faint-blue">
               부양가족·배우자
-            </label>
-            <div className="flex gap-2">
+            </span>
+            <div role="group" aria-labelledby="family-label" className="flex gap-2">
               <select
                 value={dependents}
                 onChange={(e) => setDependents(Number(e.target.value))}
@@ -120,6 +120,7 @@ export default function JanuaryBonusClient() {
                 ))}
               </select>
               <button
+                type="button"
                 onClick={() => setHasSpouse(!hasSpouse)}
                 className="px-4 rounded-xl text-xs font-bold transition-all"
                 style={{

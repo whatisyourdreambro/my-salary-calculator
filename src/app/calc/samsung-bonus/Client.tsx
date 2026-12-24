@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useDeferredValue } from "react";
+import { useState, useMemo, useEffect, useDeferredValue, useId } from "react";
 import dynamic from "next/dynamic";
 import Link from "@/components/AppLink";
 import ResultSharePanel from "@/components/ResultSharePanel";
@@ -20,18 +20,16 @@ import {
   Share2,
 } from "lucide-react";
 import { DEFAULT_BONUS_CREDIT_RATE } from "@/lib/bonusTaxCalc";
-import { CURRENT_RATE_LABELS } from "@/config/currentRates";
+import { CURRENT_RATE_LABELS, CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 import { isValidCalculationNumber } from "@/lib/calculationMeasurement";
 import {
   FIXED_OPI1_RATE,
-  REFERENCE_SALARY,
   computeDivisionPool,
   defaultDivisionCounts,
   defaultDivisionRatios,
   getThreshold,
   getThresholdPeriod,
-  calcSamsungBonusNet,
   DIVISIONS,
   fmtManwon,
   fmtManwonInt,
@@ -40,6 +38,7 @@ import {
   fmtEokInt,
   formatNumberInput,
   parseNumberInput,
+  sanitizeDecimalInput,
   useCountUp,
   ResultNextLinks,
 } from "./shared";
@@ -71,7 +70,7 @@ const MultiYearBonusSimulator = dynamic(
 const SHARE_URL = "https://www.moneysalary.com/calc/samsung-bonus";
 
 // 기존 공유 해시를 읽을 때도 사용하는 계산 기본값. 새 개인 해시는 생성하지 않는다.
-// p 는 잠정실적(1/8) 발표 후 자동 치환(annualOp.ts), o1 은 opiData 단일 소스에서 파생.
+// p 는 DS부문 확정치(1월 말, annualOp.ts dsProfitTrillion)를 채우면 바뀐다(전사 잠정실적으로는 안 바뀜). o1 은 opiData 단일 소스에서 파생.
 const SHARE_DEFAULTS: SamsungShareState = {
   d: "memory",
   s: 80_000_000,
@@ -84,6 +83,11 @@ const SHARE_DEFAULTS: SamsungShareState = {
   ratios: Object.fromEntries(DIVISIONS.map((d) => [d.id, d.defaultRatio])),
 };
 const DIVISION_IDS = DIVISIONS.map((d) => d.id);
+
+/** 사업부 색 위에 얹는 글자색 — 주황·빨강 바탕에서는 흰 글자가 잘 안 읽혀 짙은 색을 쓴다 */
+function textColorOn(divisionColor: string): string {
+  return divisionColor === "#0145F2" ? "#FFFFFF" : "#111827";
+}
 
 function SimulatorLoading({ label }: { label: string }) {
   return (
@@ -204,7 +208,7 @@ export default function SamsungBonusClient() {
   return (
     <div className="space-y-4 mb-10">
       <section aria-label="계산 자료와 가정 구분" className="rounded-2xl border border-electric/20 bg-electric-5 p-4 text-sm leading-relaxed text-muted-blue dark:text-canvas-300">
-        <p><strong className="text-navy dark:text-canvas-50">지급 이력:</strong> 지난 OPI·TAI 지급률은 하단의 보도 기준 자료입니다. 미래 지급률이나 개인 지급액을 확정하지 않습니다.</p>
+        <p><strong className="text-navy dark:text-canvas-50">지급 이력:</strong> {`${OPI_LATEST.fiscalYear}년분 OPI는 ${opiRateSummary(2)}였습니다(보도 기준).`} 개인 지급액을 확정하지 않습니다.</p>
         <p className="mt-2"><strong className="text-navy dark:text-canvas-50">모델 가정:</strong> 최초 영업이익 {SHARE_DEFAULTS.p}조원·기준 연봉 8,000만원과 사업부 인원·가중치는 계산용 가정입니다. 실제 확정 실적이나 회사의 개인별 산정 기준이 아닙니다.</p>
         <p className="mt-2"><strong className="text-navy dark:text-canvas-50">직접 입력:</strong> 영업이익·연봉·사업부·세금 가정을 조정하면 현재 입력을 바탕으로 추정합니다. 초기 예시값을 본인 조건에 맞게 바꿔 주세요.</p>
       </section>
@@ -267,12 +271,9 @@ export default function SamsungBonusClient() {
                   aria-pressed={active}
                   className={`text-[10px] font-bold px-2.5 py-1.5 rounded-full transition-colors ${
                     active
-                      ? "text-white"
-                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-[#7C83FF] hover:text-white"
+                      ? "bg-electric text-white"
+                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
                   }`}
-                  style={{
-                    backgroundColor: active ? "hsl(var(--primary))" : "hsl(var(--card))",
-                  }}
                 >
                   {y}
                 </button>
@@ -309,12 +310,7 @@ export default function SamsungBonusClient() {
               type="text"
               inputMode="decimal"
               value={profitFmt}
-              onChange={(e) => {
-                // 소수점은 첫 번째 하나만 허용 — "1.2.3" 같은 입력이 무경고 0 처리되는 것 방지
-                const raw = e.target.value.replace(/[^0-9.]/g, "");
-                const [head, ...rest] = raw.split(".");
-                setProfitFmt(rest.length > 0 ? `${head}.${rest.join("")}` : head);
-              }}
+              onChange={(e) => setProfitFmt(sanitizeDecimalInput(e.target.value))}
               className="w-full rounded-xl px-4 py-3 text-2xl font-black tabular-nums focus:outline-none transition-all pr-14 text-electric"
               style={{
                 backgroundColor: "hsl(var(--accent))",
@@ -489,9 +485,10 @@ export default function SamsungBonusClient() {
             <button
               type="button"
               onClick={resetDivisions}
+              aria-label="사업부 인원·가중치 초기화"
               className="text-[10px] font-black px-2.5 py-1.5 rounded-lg bg-canvas-50 dark:bg-canvas-800 text-muted-blue border border-canvas-200 dark:border-canvas-700 hover:border-electric hover:text-electric transition-colors inline-flex items-center gap-1"
             >
-              <RotateCcw size={10} aria-hidden /> 디폴트로 초기화
+              <RotateCcw size={10} aria-hidden /> 초기화
             </button>
           </div>
         </div>
@@ -503,8 +500,8 @@ export default function SamsungBonusClient() {
                 style={{ color: "hsl(var(--link))" }}
               >
                 <span
-                  className="w-3 h-3 rounded-full inline-flex items-center justify-center text-[8px] font-black text-white"
-                  style={{ backgroundColor: d.color , color: d.color === "#0145F2" ? "#FFFFFF" : "#111827" }}
+                  className="w-3 h-3 rounded-full inline-flex items-center justify-center text-[8px] font-black"
+                  style={{ backgroundColor: d.color, color: textColorOn(d.color) }}
                   aria-hidden
                 >
                   {d.shortLabel}
@@ -513,6 +510,7 @@ export default function SamsungBonusClient() {
               </p>
               <div className="space-y-3">
                 <LabeledCommaInput
+                  division={d.label}
                   label="인원"
                   unit="명"
                   value={counts[d.id]}
@@ -522,6 +520,7 @@ export default function SamsungBonusClient() {
                   color={d.color}
                 />
                 <LabeledDecimalInput
+                  division={d.label}
                   label="사업부 가중치"
                   unit="× 표준"
                   value={ratios[d.id]}
@@ -548,7 +547,7 @@ export default function SamsungBonusClient() {
             }}
           >
             <p className="font-black text-amber-700 dark:text-amber-400 mb-1">
-              디폴트 가중치 — 사이트 추정 보정
+              기본 가중치 — 사이트 추정 보정
             </p>
             <ul className="text-muted-blue dark:text-canvas-400 space-y-0.5 list-disc pl-4">
               <li>
@@ -669,7 +668,7 @@ export default function SamsungBonusClient() {
           />
           <div className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
             <p className="font-black text-emerald-700 dark:text-emerald-400 mb-1">
-              SK하이닉스 성과급 확정치 (2025 실적 기준, 2026-02 지급)
+              SK하이닉스 성과급 확정치 (2025 실적 기준)
             </p>
             <p>
               영업이익{" "}
@@ -686,7 +685,7 @@ export default function SamsungBonusClient() {
                 className="text-lg font-black"
                 style={{ color: "hsl(var(--success))" }}
               >
-                ≈ 약 1억 4,820만원
+                약 1억 4,820만원
               </strong>
               <span className="text-xs text-faint-blue ml-2">
                 (80% 즉시·20% 조기지급)
@@ -814,23 +813,19 @@ function MySalaryCalculator({
     [salary, selected, creditRate, applyInsurance, opi1Rate],
   );
 
-  // 사업부 3개 동시 비교 — calcSamsungBonusNet 순수 함수 3회 호출
+  // 사업부 3개 동시 비교 — 아래 결과 카드와 같은 계산(computePersonalBonus)을 사업부마다 한 번씩
   const compareRows = useMemo(() => {
     if (!compareAll) return [];
-    const ratio = salary / REFERENCE_SALARY;
-    const opi1Won = salary * (opi1Rate / 100);
     return perDivision.map((d) => {
-      const opi2Won = (d.buPart + d.saPart) * ratio * 10000;
-      const grossWon = opi1Won + opi2Won;
-      const tax = calcSamsungBonusNet(salary, grossWon, creditRate, applyInsurance);
+      const bonus = computePersonalBonus(salary, d, opi1Rate, creditRate, applyInsurance);
       return {
         id: d.id,
         label: d.label,
         color: d.color,
         shortLabel: d.shortLabel,
-        grossManwon: grossWon / 10000,
-        netManwon: tax.net / 10000,
-        effRate: tax.effRate,
+        grossManwon: bonus.totalGrossManwon,
+        netManwon: bonus.netManwon,
+        effRate: bonus.effRate,
       };
     });
   }, [compareAll, perDivision, salary, opi1Rate, creditRate, applyInsurance]);
@@ -839,11 +834,13 @@ function MySalaryCalculator({
   const animOpi2 = useCountUp(personal.opi2Manwon);
   const animGross = useCountUp(personal.totalGrossManwon);
   const animNet = useCountUp(personal.netManwon);
+  // 측정·공유·저장이 같은 조건을 쓴다
+  const personalInputsValid = poolInputsValid && isValidCalculationNumber(salaryFmt, Number.MIN_VALUE) &&
+    isValidCalculationNumber(creditRate, 0, 50) && isValidCalculationNumber(opi1Rate, 0, OPI1_MAX_RATE) &&
+    [personal.totalGrossWon, personal.netWon, personal.deductWon].every(Number.isFinite);
   const personalMeasurement = useCalculatorMeasurement({
     calcType: "samsung-bonus-personal",
-    valid: poolInputsValid && isValidCalculationNumber(salaryFmt, Number.MIN_VALUE) &&
-      isValidCalculationNumber(creditRate, 0, 50) && isValidCalculationNumber(opi1Rate, 0, OPI1_MAX_RATE) &&
-      [personal.totalGrossWon, personal.netWon, personal.deductWon].every(Number.isFinite),
+    valid: personalInputsValid,
     resultKey: personal,
   });
 
@@ -988,6 +985,7 @@ function MySalaryCalculator({
         {compareAll && compareRows.length > 0 && (
           <div
             className="grid grid-cols-1 sm:grid-cols-3 gap-2"
+            role="group"
             aria-label="사업부 3개 성과급 비교"
           >
             {compareRows.map((r) => (
@@ -1001,8 +999,8 @@ function MySalaryCalculator({
                   style={{ color: "hsl(var(--link))" }}
                 >
                   <span
-                    className="w-3 h-3 rounded-full inline-flex items-center justify-center text-[8px] font-black text-white"
-                    style={{ backgroundColor: r.color , color: r.color === "#0145F2" ? "#FFFFFF" : "#111827" }}
+                    className="w-3 h-3 rounded-full inline-flex items-center justify-center text-[8px] font-black"
+                    style={{ backgroundColor: r.color, color: textColorOn(r.color) }}
                     aria-hidden
                   >
                     {r.shortLabel}
@@ -1037,7 +1035,7 @@ function MySalaryCalculator({
           <summary className="cursor-pointer text-xs font-black uppercase tracking-widest text-faint-blue inline-flex items-center gap-1.5 list-none">
             <Settings size={12} className="text-electric" aria-hidden /> 계산
             가정 조정 — OPI1·세금
-            <span className="ml-auto text-electric group-open:rotate-180 transition-transform">
+            <span className="ml-auto text-electric group-open:rotate-180 transition-transform" aria-hidden>
               ▾
             </span>
           </summary>
@@ -1107,7 +1105,7 @@ function MySalaryCalculator({
               />
               <p className="text-[10px] text-faint-blue mt-1 leading-relaxed">
                 근로소득세액공제·보험료 공제는 이미 반영(기본 {DEFAULT_BONUS_CREDIT_RATE}%).
-                추가 공제로 성과급 몫 소득세가 더 준다고 볼 때만 올리세요.{" "}
+                추가 공제로 성과급에 붙는 소득세가 더 줄어든다고 볼 때만 올리세요.{" "}
                 <Link
                   href="/tools/finance/irp"
                   className="font-bold text-electric underline underline-offset-2"
@@ -1158,21 +1156,21 @@ function MySalaryCalculator({
           {/* 헤더 — 사업부 라벨 (단색 액센트 바) */}
           <div
             className="px-5 py-3 flex items-center justify-between"
-            style={{ backgroundColor: selected.color }}
+            style={{ backgroundColor: selected.color, color: textColorOn(selected.color) }}
           >
             <div className="flex items-center gap-2">
               <span
-                className="w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] font-black text-white"
+                className="w-5 h-5 rounded-full inline-flex items-center justify-center text-[10px] font-black"
                 style={{ backgroundColor: "rgba(0,0,0,0.2)" }}
                 aria-hidden
               >
                 {selected.shortLabel}
               </span>
-              <p className="text-sm font-black text-white">
+              <p className="text-sm font-black">
                 {selected.label} 사업부
               </p>
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/85">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em]">
               현재 입력 기준 추정
             </span>
           </div>
@@ -1354,7 +1352,7 @@ function MySalaryCalculator({
           <details className="rounded-xl bg-canvas-50 dark:bg-canvas-800 p-4 group">
             <summary className="cursor-pointer text-xs font-black uppercase tracking-widest text-faint-blue flex items-center justify-between">
               공제 항목 상세
-              <span className="text-electric group-open:rotate-180 transition-transform">
+              <span className="text-electric group-open:rotate-180 transition-transform" aria-hidden>
                 ▾
               </span>
             </summary>
@@ -1399,14 +1397,14 @@ function MySalaryCalculator({
                 ※ 추정치이며 실제 회사 원천징수와 다릅니다. 소득세는 연봉+성과급
                 합산 세액의 증가분(추가 공제 {creditRate}%).{" "}
                 {applyInsurance
-                  ? "4대보험은 보수 정산 방식에 따라 회사가 일부 분담하므로 실제 본인 부담은 더 작을 수 있습니다."
-                  : "4대보험 추가 부과를 적용하지 않은 상태입니다. 위의 토글을 켜면 부과 결과를 확인할 수 있습니다."}{" "}
+                  ? "4대보험은 회사 부담분을 뺀 근로자 부담 요율로 계산했으며, 실제 반영 시점과 금액은 정산 결과에 따라 다릅니다."
+                  : "4대보험은 넣지 않은 상태입니다. 위 '계산 가정 조정'에서 '4대보험 추가 부과 적용'을 켜면 함께 계산합니다."}{" "}
                 요율 상세는{" "}
                 <Link
-                  href="/social-insurance-rates-2026"
+                  href={`/social-insurance-rates-${CURRENT_RATES_YEAR}`}
                   className="font-bold text-electric underline underline-offset-2"
                 >
-                  2026 4대보험 요율표
+                  {CURRENT_RATES_YEAR} 4대보험 요율표
                 </Link>
                 , 환급 가능액은{" "}
                 <Link
@@ -1434,11 +1432,11 @@ function MySalaryCalculator({
               공유할 수 있습니다. 승인한 문구에는 사업부와 추정 금액이 포함되며,
               링크에는 개인 입력을 넣지 않습니다.
             </p>
-            <ResultSharePanel resultIsCurrent={poolInputsValid && isValidCalculationNumber(salaryFmt, Number.MIN_VALUE) && isValidCalculationNumber(creditRate, 0, 50) && isValidCalculationNumber(opi1Rate, 0, OPI1_MAX_RATE) && [personal.totalGrossWon, personal.netWon, personal.deductWon].every(Number.isFinite)} resultKey={JSON.stringify([poolInputsValid, perDivision, salaryFmt, selectedDivId, creditRate, applyInsurance, opi1Rate, personal])}
+            <ResultSharePanel resultIsCurrent={personalInputsValid} resultKey={JSON.stringify([poolInputsValid, perDivision, salaryFmt, selectedDivId, creditRate, applyInsurance, opi1Rate, personal])}
               url={SHARE_URL}
               title={`삼성전자 ${selected.label} 성과급 — 세전 ${fmtManwonInt(
                 personal.totalGrossManwon
-              )}만원·세후 ${fmtManwonInt(personal.netManwon)}만원 (2026 추정)`}
+              )}만원·세후 ${fmtManwonInt(personal.netManwon)}만원 (${scenarioInputs.y}년 추정)`}
               description={`내 연봉 기준 삼성전자 성과급 추정 결과 — OPI1+OPI2 합산 세전 ${fmtManwonInt(
                 personal.totalGrossManwon
               )}만원, 세금 공제 후 실수령 약 ${fmtManwonInt(
@@ -1450,9 +1448,7 @@ function MySalaryCalculator({
         )}
         <SavedScenarios
           inputs={scenarioInputs}
-          valid={poolInputsValid && isValidCalculationNumber(salaryFmt, Number.MIN_VALUE) &&
-            isValidCalculationNumber(creditRate, 0, 50) && isValidCalculationNumber(opi1Rate, 0, OPI1_MAX_RATE) &&
-            [personal.totalGrossWon, personal.netWon, personal.deductWon].every(Number.isFinite)}
+          valid={personalInputsValid}
           onRestore={onRestoreScenario}
         />
       </div>
@@ -1469,6 +1465,7 @@ function DeductRow({
   value: number;
   bold?: boolean;
 }) {
+  const amount = Math.round(value);
   return (
     <div className="flex items-center justify-between">
       <span
@@ -1485,7 +1482,7 @@ function DeductRow({
             : "font-bold text-navy dark:text-canvas-50"
         }`}
       >
-        -{Math.round(value).toLocaleString("ko-KR")}원
+        {amount > 0 ? `-${amount.toLocaleString("ko-KR")}` : "0"}원
       </span>
     </div>
   );
@@ -1496,25 +1493,30 @@ function DeductRow({
 // ────────────────────────────────────────────────────────────
 
 function LabeledCommaInput({
+  division,
   label,
   unit,
   value,
   onChange,
   color,
 }: {
+  /** 화면낭독기용 — 사업부 3개에 같은 이름의 칸이 있어 이름 앞에 붙인다 */
+  division: string;
   label: string;
   unit: string;
   value: string;
   onChange: (v: string) => void;
   color: string;
 }) {
+  const inputId = useId();
   return (
     <div>
-      <label className="text-[10px] font-bold uppercase tracking-widest block mb-1.5 text-faint-blue">
+      <label htmlFor={inputId} className="text-[10px] font-bold uppercase tracking-widest block mb-1.5 text-faint-blue">
         {label} <span className="opacity-70 font-medium">({unit})</span>
       </label>
       <div className="relative">
         <NumberInput
+          id={inputId}
           type="text"
           inputMode="numeric"
           value={value}
@@ -1522,8 +1524,8 @@ function LabeledCommaInput({
           className="w-full rounded-lg px-3 py-2 pr-9 text-base font-black tabular-nums focus:outline-none transition-all bg-card text-foreground"
           style={{ border: "1.5px solid hsl(var(--input))" }}
           onFocus={(e) => (e.currentTarget.style.borderColor = color)}
-          onBlur={(e) => (e.currentTarget.style.borderColor = `${color}33`)}
-          aria-label={`${label} (${unit})`}
+          onBlur={(e) => (e.currentTarget.style.borderColor = "hsl(var(--input))")}
+          aria-label={`${division} ${label} (${unit})`}
         />
         <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-faint-blue pointer-events-none">
           {unit}
@@ -1534,38 +1536,39 @@ function LabeledCommaInput({
 }
 
 function LabeledDecimalInput({
+  division,
   label,
   unit,
   value,
   onChange,
   color,
 }: {
+  /** 화면낭독기용 — 사업부 3개에 같은 이름의 칸이 있어 이름 앞에 붙인다 */
+  division: string;
   label: string;
   unit: string;
   value: string;
   onChange: (v: string) => void;
   color: string;
 }) {
+  const inputId = useId();
   return (
     <div>
-      <label className="text-[10px] font-bold uppercase tracking-widest block mb-1.5 text-faint-blue">
+      <label htmlFor={inputId} className="text-[10px] font-bold uppercase tracking-widest block mb-1.5 text-faint-blue">
         {label} <span className="opacity-70 font-medium">({unit})</span>
       </label>
       <div className="relative">
         <NumberInput
+          id={inputId}
           type="text"
           inputMode="decimal"
           value={value}
-          onChange={(e) => {
-            const raw = e.target.value.replace(/[^0-9.]/g, "");
-            const [head, ...rest] = raw.split(".");
-            onChange(rest.length > 0 ? `${head}.${rest.join("")}` : head);
-          }}
+          onChange={(e) => onChange(sanitizeDecimalInput(e.target.value))}
           className="w-full rounded-lg px-3 py-2 pr-10 text-base font-black tabular-nums focus:outline-none transition-all bg-card text-foreground"
           style={{ border: "1.5px solid hsl(var(--input))" }}
           onFocus={(e) => (e.currentTarget.style.borderColor = color)}
-          onBlur={(e) => (e.currentTarget.style.borderColor = `${color}33`)}
-          aria-label={`${label} (${unit})`}
+          onBlur={(e) => (e.currentTarget.style.borderColor = "hsl(var(--input))")}
+          aria-label={`${division} ${label} (${unit})`}
         />
         <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-faint-blue pointer-events-none">
           {unit}
@@ -1641,8 +1644,8 @@ function ResultCard({
         style={{ color: "hsl(var(--link))" }}
       >
         <span
-          className="w-3 h-3 rounded-full inline-flex items-center justify-center text-[8px] font-black text-white"
-          style={{ backgroundColor: color , color: color === "#0145F2" ? "#FFFFFF" : "#111827" }}
+          className="w-3 h-3 rounded-full inline-flex items-center justify-center text-[8px] font-black"
+          style={{ backgroundColor: color, color: textColorOn(color) }}
           aria-hidden
         >
           {shortLabel}

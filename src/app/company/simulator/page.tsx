@@ -1,18 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from "next/dynamic";
 import { ArrowLeft, Calculator, Info } from "lucide-react";
 import Link from "@/components/AppLink";
-import { motion } from "framer-motion";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { CalcResultAd } from "@/components/AdPlacement";
-
-// 실수령액 비교 차트(recharts)는 지연 로드 — recharts가 무거워 First Load 에서 제외.
-const SimulatorChart = dynamic(() => import("@/components/charts/SimulatorChart"), {
- ssr: false,
- loading: () => <div className="h-full w-full animate-pulse rounded-xl bg-canvas-100" />,
-});
 
 export default function SimulatorPage() {
  const [smeSalary, setSmeSalary] = useState(35000000);
@@ -39,11 +31,6 @@ export default function SimulatorPage() {
 
  const smeNet = calculateNetPay(smeSalary, isYouth);
  const largeNet = calculateNetPay(largeSalary, false);
-
- const data = [
- { name: "중소기업 (David)", net: smeNet, gross: smeSalary, color: "#10B981" },
- { name: "대기업 (Goliath)", net: largeNet, gross: largeSalary, color: "#3B82F6" },
- ];
 
  const formatCurrency = (val: number) => Math.round(val / 10000).toLocaleString('ko-KR');
 
@@ -90,6 +77,7 @@ export default function SimulatorPage() {
  step="1000000"
  value={smeSalary}
  onChange={(e) => setSmeSalary(Number(e.target.value))}
+ aria-valuetext={`${formatCurrency(smeSalary)}만원`}
  className="w-full accent-emerald-500"
  />
  </div>
@@ -110,6 +98,7 @@ export default function SimulatorPage() {
  step="1000000"
  value={largeSalary}
  onChange={(e) => setLargeSalary(Number(e.target.value))}
+ aria-valuetext={`${formatCurrency(largeSalary)}만원`}
  className="w-full accent-blue-500"
  />
  </div>
@@ -147,9 +136,9 @@ export default function SimulatorPage() {
  <div className="bg-white border border-canvas-200 rounded-3xl p-8 min-h-[500px] flex flex-col">
  <h3 className="text-xl font-bold mb-8 text-center">월 실수령액 비교</h3>
 
- <div className="flex-1 w-full">
- <SimulatorChart data={data} />
- </div>
+ {/* 빈 칸만 둔다: 막대 차트(recharts)는 아래 광고 자리 때문에 높이가 늘 0 이라 보인 적 없이 내려받기만 했다
+ (2026-12-25 확인). 여기에 높이를 주면 바로 아래 CalcResultAd 가 밀리므로 차트를 되살리지 않는다. */}
+ <div className="flex-1 w-full" aria-hidden="true" />
 
  <div className="mt-8 grid grid-cols-2 gap-4">
  <div className="p-4 bg-primary/10 border border-primary/20 rounded-2xl text-center">
@@ -177,13 +166,9 @@ export default function SimulatorPage() {
  실수령액 차이: <span className="font-bold text-electric">{Math.abs(largeNet - smeNet).toLocaleString('ko-KR')}원</span>
  </p>
  {Math.abs(largeNet - smeNet) < 300000 && (
- <motion.div
- initial={{ opacity: 0, y: 10 }}
- animate={{ opacity: 1, y: 0 }}
- className="mt-2 text-sm text-muted-foreground bg-secondary/50 inline-block px-4 py-2 rounded-full"
- >
+ <div className="mt-2 text-sm text-muted-foreground bg-secondary/50 inline-block px-4 py-2 rounded-full">
  💡 차이가 크지 않네요! 워라밸이나 성장성을 고려해보세요.
- </motion.div>
+ </div>
  )}
  </div>
  </div>

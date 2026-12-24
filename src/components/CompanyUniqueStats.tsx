@@ -109,11 +109,7 @@ export default function CompanyUniqueStats({
               </p>
             )}
             <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
-              머니샐러리 연봉 DB 국내 {fmt(overallRank.total)}개 회사의 신입
-              영끌 연봉(기본급+평균 인센티브) 기준으로 {josa(koName, "은/는")}{" "}
-              {overallRank.topPercent <= 50
-                ? `상위 ${overallRank.topPercent}% 구간에 위치합니다.`
-                : `${overallRankLabel(overallRank)}에 위치합니다.`}
+              신입 영끌 연봉(기본급+평균 인센티브) 기준입니다.
             </p>
           </div>
         ) : null}
@@ -142,7 +138,7 @@ export default function CompanyUniqueStats({
               52주로 나눈 실질 시급으로
               {hourlyWage.industryAvgHourly !== null &&
               hourlyWage.diffPercent !== null
-                ? `, ${industryKo} 업종 평균 시급 약 ${fmt(hourlyWage.industryAvgHourly)}원 대비 ${signedPercent(hourlyWage.diffPercent)} 수준입니다.`
+                ? `, 업종 평균 시급 약 ${fmt(hourlyWage.industryAvgHourly)}원 대비 ${signedPercent(hourlyWage.diffPercent)} 수준입니다.`
                 : ", 야근이 많을수록 명목 연봉 대비 낮아지는 체감 지표입니다."}
             </p>
           </div>
@@ -170,13 +166,13 @@ export default function CompanyUniqueStats({
               </p>
             )}
             <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
-              {koName} 복지 {benefitsValue.totalItems}개 항목 중, 위 연봉표에
-              이미 포함된 성과급·주식보상을 빼고 금액 환산이 가능한{" "}
+              복지 {benefitsValue.totalItems}개 항목 중, 성과급·주식보상을 빼고
+              금액 환산이 가능한{" "}
               {benefitsValue.countedItems}개를 합산한 연 환산액으로
               {showBenefitsComparison &&
               benefitsValue.industryAvg !== null &&
               benefitsValue.diffPercent !== null
-                ? `, ${industryKo} 업종 평균(연 ${formatSalaryKorean(benefitsValue.industryAvg)}) 대비 ${signedPercent(benefitsValue.diffPercent)} 수준입니다.`
+                ? `, 업종 평균(연 ${formatSalaryKorean(benefitsValue.industryAvg)}) 대비 ${signedPercent(benefitsValue.diffPercent)} 수준입니다.`
                 : ", 연봉 협상 시 총보상 비교에 활용할 수 있습니다."}{" "}
               학자금처럼 지원 대상 조건이 있는 항목도 포함된 값입니다.
             </p>
@@ -199,9 +195,8 @@ export default function CompanyUniqueStats({
                 .join(" → ")}
             </p>
             <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
-              신입→주니어→시니어→리드 직급별 평균 영끌 연봉을 연차
-              구간(1~2·3~5·6~10·11~15년차)에 대입해 단순 합산한 세전 누적
-              소득으로, 진급 속도·성과에 따라 실제와 차이가 있을 수 있습니다.
+              직급별 평균 영끌 연봉을 연차 구간(1~2·3~5·6~10·11~15년차)에
+              대입해 단순 합산한 세전 누적 소득으로, 실제와 차이가 있을 수 있습니다.
             </p>
           </div>
         )}

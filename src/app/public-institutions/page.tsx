@@ -8,6 +8,9 @@ import AutoShareSection from "@/components/AutoShareSection";
 import { buildPageMetadata } from "@/lib/seo";
 import { autoBreadcrumbLd, faqLd } from "@/lib/structuredData";
 import { PUBLIC_INSTITUTION_FAQ, PUBLIC_INSTITUTION_SALARY_PATH as PATH, PUBLIC_INSTITUTION_SALARY_TITLE as TITLE } from "@/lib/publicInstitutionSalary";
+import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { officialEntryPayById } from "@/data/publicEntryPay";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 import PublicInstitutionSalaryClient from "./PublicInstitutionSalaryClient";
 
 const DESCRIPTION = "공기업·준정부기관·기타공공기관과 지방공기업의 연봉 공시를 확인하고, 내 연보수와 성과급으로 월평균 실수령액을 계산하세요. 두 기관의 급여 조건 비교와 ALIO·클린아이 공식 조회 경로를 제공합니다.";
@@ -16,6 +19,16 @@ export const metadata: Metadata = buildPageMetadata({
   title: TITLE, description: DESCRIPTION, path: PATH,
   keywords: ["공기업 연봉 계산기", "공공기관 연봉", "알리오 평균보수", "공기업 신입 초임", "지방공기업 연봉", "공기업 실수령액"],
 });
+
+// 알리오 2025년 결산 — 신입 초임(publicEntryPay)과 직원 평균보수(회사 자료 disclosed)가 모두 확인된 기관만
+const OFFICIAL_PAY_ROWS = [...officialEntryPayById].flatMap(([id, entry]) => {
+  const company = companyRepository.getAll().find((c) => c.id === id);
+  if (!company?.disclosed || company.disclosed.fiscalYear !== entry.fiscalYear) return [];
+  return [{
+    id, name: company.name.ko, entryManwon: Math.round(entry.totalWon / 10_000), avgManwon: company.disclosed.avgSalaryManwon,
+    sourceUrl: `https://www.alio.go.kr/item/itemReportTerm.do?apbaId=${entry.apbaId}&reportFormRootNo=2060`,
+  }];
+}).sort((a, b) => b.entryManwon - a.entryManwon);
 
 export default function PublicInstitutionsPage() {
   return (
@@ -54,6 +67,24 @@ export default function PublicInstitutionsPage() {
         </section>
 
         <PublicInstitutionSalaryClient />
+
+        <section aria-labelledby="official-pay-heading" className="mt-14 rounded-2xl border border-border bg-card p-5 sm:p-8">
+          <h2 id="official-pay-heading" className="text-2xl font-bold">주요 공공기관 {OFFICIAL_PAY_ROWS.length}곳의 공시 연봉</h2>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">ALIO에 공시된 2025년 결산 금액입니다. 기관 이름을 누르면 회사 연봉 안내로, 원문을 누르면 ALIO 공시로 이동합니다.</p>
+          <table className="mt-5 w-full text-sm">
+            <caption className="sr-only">주요 공공기관의 2025년 결산 신입사원 초임과 정규직 평균보수</caption>
+            <thead><tr>
+              <th scope="col">기관</th><th scope="col" className="text-right">신입 초임</th><th scope="col" className="text-right">평균보수</th><th scope="col" className="text-right">공시</th>
+            </tr></thead>
+            <tbody>{OFFICIAL_PAY_ROWS.map((row) => <tr key={row.id}>
+              <th scope="row" className="bg-transparent font-semibold"><Link href={`/salary-db/${row.id}`} className="text-link underline underline-offset-4">{row.name}</Link></th>
+              <td className="text-right tabular-nums">{formatManwonKorean(row.entryManwon)}</td>
+              <td className="text-right tabular-nums">{formatManwonKorean(row.avgManwon)}</td>
+              <td className="text-right"><a href={row.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${row.name} ALIO 공시 원문`} className="text-link underline underline-offset-4">원문</a></td>
+            </tr>)}</tbody>
+          </table>
+          <p className="mt-4 text-sm leading-7 text-muted-foreground">평균보수는 정규직 1인당 금액으로 성과급이 들어 있습니다. 신입 초임은 한국수자원공사와 한국도로공사만 성과상여금을 포함하고 나머지는 성과급이 없습니다. 1만원 미만은 반올림했습니다.</p>
+        </section>
 
         <section aria-labelledby="reading-disclosure-heading" className="mt-14 rounded-2xl border border-border bg-card p-5 sm:p-8">
           <h2 id="reading-disclosure-heading" className="text-2xl font-bold">기관별 공시를 비교할 때 확인할 네 가지</h2>

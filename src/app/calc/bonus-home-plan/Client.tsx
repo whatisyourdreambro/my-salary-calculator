@@ -230,7 +230,7 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
               <>
                 <label htmlFor="bhp-custom-bonus" className={LABEL}>연 성과급 (연봉 대비 %)</label>
                 <div className="relative">
-                  <NumberInput id="bhp-custom-bonus" inputMode="decimal" maxLength={6} value={raw.customBonusPct} onValueChange={(v) => set("customBonusPct", v)} className={INPUT} />
+                  <NumberInput id="bhp-custom-bonus" inputMode="decimal" allowNegative={false} maxLength={6} value={raw.customBonusPct} onValueChange={(v) => set("customBonusPct", v)} className={INPUT} />
                   <span className="pointer-events-none absolute right-1.5 top-1/2 translate-y-[-40%] sm:right-3 text-xs font-bold text-electric">%</span>
                 </div>
               </>
@@ -261,7 +261,7 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
           <div className="min-w-0">
             <label htmlFor="bhp-savings" className={LABEL}>월 저축률 (실수령 대비)</label>
             <div className="relative">
-              <NumberInput id="bhp-savings" inputMode="decimal" maxLength={5} value={raw.savingsRate} onValueChange={(v) => set("savingsRate", v)} className={INPUT} />
+              <NumberInput id="bhp-savings" inputMode="decimal" allowNegative={false} maxLength={5} value={raw.savingsRate} onValueChange={(v) => set("savingsRate", v)} className={INPUT} />
               <span className="pointer-events-none absolute right-1.5 top-1/2 translate-y-[-40%] sm:right-3 text-xs font-bold text-electric">%</span>
             </div>
           </div>
@@ -546,7 +546,7 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
           <li>출처: 한국부동산원 전국주택가격동향조사, {MARKET_SNAPSHOT.rone.monthLabel} — (월) 중위매매가격_아파트, 시·군·구 (<a className="underline" href={MARKET_SNAPSHOT.rone.sourceUrl} target="_blank" rel="noopener noreferrer">R-ONE</a>, {MARKET_SNAPSHOT.fetchedAt} 수집)</li>
           <li>출처: 한국은행 경제통계시스템(ECOS) — 예금은행 주택담보대출 금리(신규취급액), {MARKET_SNAPSHOT.ecos.monthLabel}</li>
           <li>영업이익: DART 삼성전자·SK하이닉스 분기보고서 연결·부문 영업이익(2026-11-16 등)</li>
-          <li>성과급 제도: 삼성전자 2026 임금협약(2026-05-27 가결)·2025년분 OPI·2026 상반기 TAI, SK하이닉스 2026 임단협(2026-09-16 가결) — 모두 보도 기준</li>
+          <li>성과급 제도: 삼성전자 2026 임금협약(2026-05-27 가결)·2025년분 OPI·2026 TAI, SK하이닉스 2026 임단협(2026-09-16 가결) — 모두 보도 기준</li>
           {LOAN_RULE_SOURCES.map((src) => (
             <li key={src.url}>
               대출 규제: <a className="underline" href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a> ({src.date})
@@ -579,7 +579,8 @@ function Kpi({ label, value, sub }: { label: string; value: string; sub: string 
   );
 }
 
-function AdvancedNumber({ id, label, value, onChange, note, placeholder, allowNegative }: {
+// NumberInput 은 inputMode="decimal" 이면 음수를 받는 것이 기본값이라, 인상률·변동률처럼 음수가 뜻이 있는 칸만 allowNegative 를 켠다.
+function AdvancedNumber({ id, label, value, onChange, note, placeholder, allowNegative = false }: {
   id: string;
   label: string;
   value: string;

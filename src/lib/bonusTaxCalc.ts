@@ -136,7 +136,7 @@ export interface BonusNetResult {
   totalDeductions: number;
   /** 세후 실수령 성과급 */
   net: number;
-  /** 실효세율 (%) */
+  /** 실효 공제율 (%) — 세금 + 4대보험 */
   effectiveRate: number;
 }
 
@@ -147,20 +147,21 @@ export interface BonusNetResult {
  * 방식(marginal, estimateAnnualIncomeTax2026). 4대보험은 보수에 합산되어 추가 부과되는데
  * 국민연금은 보수월액 상한(2026.7~2027.6 기준 연 7,908만원, 월 659만원) 적용.
  *
- * @param salary 본인 연 기본 연봉 (원)
+ * @param salaryInput 본인 연 기본 연봉 (원) — 음수·NaN 은 0 으로 본다
  * @param bonusWon 세전 성과급 (원)
  * @param creditRate 추가 세액공제 가정 0~50% (디폴트 0) — 엔진 증가분에서 이 비율만큼 더 뺀다
  * @param applyInsurance 4대보험 추가 부과 적용 여부 (디폴트 true)
  * @param rates 4대보험·지방세 요율 (디폴트 현행 포인터 CURRENT_INSURANCE_RATES, 지금은 2026)
  */
 export function calcBonusNet(
-  salary: number,
+  salaryInput: number,
   bonusWon: number,
   creditRate = DEFAULT_BONUS_CREDIT_RATE,
   applyInsurance = true,
   rates: InsuranceRates = CURRENT_INSURANCE_RATES,
 ): BonusNetResult {
-  if (bonusWon <= 0) {
+  // 빈칸·잘못된 입력(NaN)도 0원으로 — 결과 카드에 NaN 이 나오지 않게 한다
+  if (!(bonusWon > 0)) {
     return {
       gross: 0,
       incomeTaxDelta: 0,
@@ -173,6 +174,8 @@ export function calcBonusNet(
       effectiveRate: 0,
     };
   }
+
+  const salary = salaryInput > 0 ? salaryInput : 0;
 
   // 1) 소득세 증가분 — 연말정산 구조 결정세액의 차이 (성과급에 4대보험을 매기지 않는
   //    가정이면 보험료 공제도 연봉분만)
@@ -213,7 +216,7 @@ export function calcBonusNet(
   const totalDeductions =
     incomeTaxDelta + localTaxDelta + pensionDelta + healthDelta + empInsDelta;
   const net = Math.max(0, bonusWon - totalDeductions);
-  const effectiveRate = bonusWon > 0 ? (totalDeductions / bonusWon) * 100 : 0;
+  const effectiveRate = (totalDeductions / bonusWon) * 100;
 
   return {
     gross: bonusWon,

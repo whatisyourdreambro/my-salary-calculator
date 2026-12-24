@@ -24,7 +24,7 @@ describe("opiData — 2025년 실적분 동결값·파생", () => {
     expect(OPI_ACTUAL_2025.payDate).toBe("2026-01-30");
     expect(OPI_ACTUAL_2025.rates.map((r) => [r.division, r.rate])).toEqual([
       ["MX (스마트폰)", 50],
-      ["DS부문 공통", 47],
+      ["DS부문", 47],
       ["생산기술연구소", 36],
       ["경영지원·하만·상생협력·글로벌CS", 39],
       ["VD·생활가전·네트워크·의료기기", 12],
@@ -36,7 +36,7 @@ describe("opiData — 2025년 실적분 동결값·파생", () => {
     expect(OPI_LATEST).toBe(OPI_ACTUAL[OPI_ACTUAL.length - 1]);
     expect(OPI_LATEST_TOP.rate).toBe(Math.max(...OPI_LATEST.rates.map((r) => r.rate)));
     expect(OPI1_DEFAULT_RATE).toBe(Math.min(OPI1_MAX_RATE, OPI_LATEST_TOP.rate));
-    expect(opiRateSummary(2)).toBe("MX 50%·DS부문 공통 47%");
+    expect(opiRateSummary(2)).toBe("MX 50%·DS부문 47%");
   });
 });
 
@@ -68,7 +68,7 @@ describe("taiData — H1 동결값 · H2 null 슬롯 · 라벨 파생", () => {
     expect(TAI_LATEST_TOP.division).toBe("메모리");
     expect(TAI_LATEST_TOP.rate).toBe(100);
     expect(taiRateSummary()).toMatch(/^메모리·[^,]+ 100%, /);
-    expect(taiRateSummary()).toMatch(/생활가전 \(DA\) 25%$/);
+    expect(taiRateSummary()).toMatch(/생활가전 \(DA\) 12\.5%$/);
   });
 });
 

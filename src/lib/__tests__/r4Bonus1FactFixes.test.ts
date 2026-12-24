@@ -184,7 +184,7 @@ describe("N2-calc-11 LG에너지솔루션·LG화학·카카오 접힌 FAQ (calc-
   });
   it("카카오 FAQ: 출처에 '연봉체계 자료' 없음, PI 10~40% 는 계산기 가정값", () => {
     const faq = faqBlock("src/app/calc/kakao-bonus/page.tsx");
-    expect(faq).toContain("2026-05 임금협상 보도(뉴스웨이) 기반 추정이며, 정기 PI 10~40%는 계산기 가정값입니다.");
+    expect(faq).toContain("2026-08-07 임금협약 타결 보도(아이뉴스24·이코노미스트) 기반 추정이며, 정기 PI 10~40%는 계산기 가정값입니다.");
     expect(faq).not.toContain("연봉체계 자료");
   });
 });
@@ -225,11 +225,14 @@ describe("N2-calc-11 LG화학 사업부별 PS 표 (광고 위, 행 삭제)", () 
     expect(page).toContain(">첨단소재 · 생명과학<");
   });
   // R4 수리(2026-11-20): 행을 지우자 사업부 칸의 가장 긴 끊김 없는 덩어리('(분'·'전)', 괄호+한 글자)가 사라져 표가 336px 이 아니라
-  // 342px 부터 좁은 배치로 바뀌었다(GuideMidAd +63px, 336~341px). 같은 폭의 덩어리를 참인 글로 남긴다: '석유화학 (일부)'.
-  it("사업부 칸의 최소 폭 덩어리 — 석유화학 (일부)", () => {
+  // 342px 부터 좁은 배치로 바뀌었다(GuideMidAd +63px, 336~341px). 그때는 같은 폭의 덩어리 '석유화학 (일부)' 를 남겼다.
+  // 2026-12-25: 2025년 실적분은 전사 미지급(디지털타임스 2026-02-02·SBS Biz 2026-02-22)이라 '석유화학 (일부) 0%대' 행이 틀려
+  // '2025 실적분 | 전사 | 0% (미지급)' 로 바꿨다. 같은 글꼴로 280~1300px 을 1px 씩 재어 표가 높아지는 폭 0.
+  it("마지막 행은 2025 실적분 전사 미지급 — FAQ 와 같은 말", () => {
     const page = read("src/app/calc/lg-chem-bonus/page.tsx");
-    expect(page).toContain('<td className="py-2 pr-4">석유화학 (일부)</td>');
-    expect(page).not.toContain(">석유화학 일부<");
+    expect(page).toMatch(/>2025 실적분<\/td>\s*<td className="py-2 pr-4">전사<\/td>\s*<td className="py-2">0% \(미지급\)<\/td>/);
+    expect(page).not.toContain("석유화학 (일부)");
+    expect(page).not.toContain("0%대</td>");
   });
 });
 

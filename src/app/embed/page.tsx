@@ -13,17 +13,14 @@ import ShareSection from "@/components/ShareSection";
 import { HomeTopAd, GuideMidAd } from "@/components/AdPlacement";
 import EmbedSnippetClient from "./EmbedSnippetClient";
 import EmbedCompanyPicker from "./EmbedCompanyPicker";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { EMBED_WIDGETS } from "./widgets";
-
-// 화이트라벨 문의 연락처 — 운영자가 공개용 이메일을 정하면 여기에 기입 (예: "biz@…").
-// 비어 있으면 /qna 안내로 폴백. (레포에 공개 이메일 부재 — 공개 여부는 운영자 결정)
-const EMBED_CONTACT = "";
 
 export const dynamic = "force-static";
 
 export const metadata: Metadata = buildPageMetadata({
   title: `내 블로그에 계산기 위젯 달기 — 무료 임베드 ${EMBED_WIDGETS.length}종`,
-  description: `티스토리·워드프레스 블로그에 코드 한 번 붙여넣기로 2026 연봉 실수령액·연말정산 환급·성과급·퇴직금·DSR 계산기와 최저임금·군인 월급·회사 공시연봉 카드까지 위젯 ${EMBED_WIDGETS.length}종을 무료로 달 수 있습니다. 광고 없는 경량 위젯, 크레딧 표기만 유지하면 끝.`,
+  description: `티스토리·워드프레스 블로그에 코드 한 번 붙여넣기로 ${CURRENT_RATES_YEAR} 연봉 실수령액·연말정산 환급·성과급·퇴직금·DSR 계산기와 최저임금·군인 월급·회사 공시연봉 카드까지 위젯 ${EMBED_WIDGETS.length}종을 무료로 달 수 있습니다. 광고 없는 경량 위젯, 크레딧 표기만 유지하면 끝.`,
   path: "/embed",
   keywords: [
     "연봉 계산기 위젯",
@@ -59,7 +56,7 @@ const faqs = [
   {
     question: "계산 결과는 어떤 기준인가요?",
     answer:
-      "위젯마다 각 섹션에 기준을 명시해 두었습니다. 공통적으로 2026년 세법 기준 추정치이며, 추가 조건을 넣은 예상 계산은 각 위젯의 버튼으로 연결되는 본 사이트에서 할 수 있습니다.",
+      `위젯마다 각 섹션에 기준을 적어 두었습니다. 연봉·성과급 위젯은 ${CURRENT_RATES_YEAR}년 요율, 연말정산 위젯은 2026년 귀속 기준 추정치입니다. 최저임금·군인 월급·회사 카드는 고시·법령·공시에 나온 값을 보여 줍니다. 부양가족이나 추가 공제를 넣은 계산은 각 위젯의 버튼으로 연결되는 머니샐러리에서 할 수 있습니다.`,
   },
   {
     question: "위젯 종류가 여러 개인가요?",
@@ -198,9 +195,7 @@ export default function EmbedGuidePage() {
           </div>
         </section>
 
-        {/* 기업·미디어용 화이트라벨 문의 — 폼 백엔드 없음(살라리DB 제보 폼 제거 선례:
-            AdSense "공사중+광고" 정책 리스크). 연락 채널은 운영자가 EMBED_CONTACT 를
-            채우면 노출되고, 비어 있으면 Q&A 안내로 폴백한다. */}
+        {/* 기업·미디어용 화이트라벨 문의 — 여기에는 폼을 두지 않고 비공개 문의(/contact)로 보낸다. */}
         <section id="whitelabel" className="mb-10 scroll-mt-24">
           <div className="rounded-2xl border-2 border-electric/30 bg-electric-5 p-6">
             <p className="text-xs font-black uppercase tracking-widest text-electric mb-2">
@@ -215,21 +210,12 @@ export default function EmbedGuidePage() {
               계산 기준 협의를 지원하는 화이트라벨 플랜을 준비하고 있습니다.
             </p>
             <p className="text-[13px] text-faint-blue font-medium">
-              {EMBED_CONTACT ? (
-                <>
-                  문의: <strong className="text-navy">{EMBED_CONTACT}</strong> 로
-                  사용처·트래픽 규모와 함께 연락 주세요.
-                </>
-              ) : (
-                <>
-                  문의는{" "}
-                  <Link href="/contact?source=embed&type=business" className="text-electric font-bold underline underline-offset-2">
-                    비공개 서비스 문의
-                  </Link>
-                  로 보내주세요. 사용처와 필요한 기능을 적고, 개별 회신을 원하면
-                  선택 항목인 이메일을 입력해 주세요.
-                </>
-              )}
+              문의는{" "}
+              <Link href="/contact?source=embed&type=business" className="text-electric font-bold underline underline-offset-2">
+                비공개 서비스 문의
+              </Link>
+              로 보내주세요. 사용처와 필요한 기능을 적고, 개별 회신을 원하면
+              선택 항목인 이메일을 입력해 주세요.
             </p>
           </div>
         </section>

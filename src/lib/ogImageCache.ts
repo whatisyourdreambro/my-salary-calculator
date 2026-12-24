@@ -46,11 +46,17 @@ export function ogPathKind(path: string): OgPathKind | null {
 /** Inputs that make a card more than its path kind's default card. */
 const PATH_KIND_OVERRIDES = ["title", "name", "type", "amount", "net", "netPay"] as const;
 
+/**
+ * The card font has no emoji, so a title such as "… 실수령액 표 💉" ended in an empty box (62 guide cards, 2026-12-25).
+ * Both renderers and the Worker key use this text; the page title itself keeps its emoji.
+ */
+const EMOJI = / ?(?:\p{Extended_Pictographic}\u{FE0F}|\p{Emoji_Presentation}|[\u{1F000}-\u{1FAFF}\u{FE0F}\u{200D}\u{20E3}])/gu;
+
 /** Only inputs that affect the rendered image participate in the cache key. */
 export function normalizeOgParams(input: URLSearchParams): URLSearchParams {
   const output = new URLSearchParams();
   for (const key of ["title", "name", "path"] as const) {
-    const raw = input.get(key)?.slice(0, 512).replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+    const raw = input.get(key)?.slice(0, 512).replace(EMOJI, "").replace(/[\u0000-\u001f\u007f]/g, " ").trim();
     if (!raw) continue;
     const chars = Array.from(raw);
     output.set(key, chars.length > MAX_TEXT_CHARACTERS ? `${chars.slice(0, MAX_TEXT_CHARACTERS).join("")}…` : raw);

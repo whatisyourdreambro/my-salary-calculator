@@ -91,6 +91,7 @@ export default function GsCaltexBonusClient() {
             <button
               key={s.id}
               type="button"
+              aria-pressed={scenarioId === s.id && !customMode}
               onClick={() => {
                 setScenarioId(s.id);
                 setCustomMode(false);
@@ -111,6 +112,7 @@ export default function GsCaltexBonusClient() {
         </div>
         <button
           type="button"
+          aria-pressed={customMode}
           onClick={() => setCustomMode(!customMode)}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode ? "border-primary bg-primary/10" : "border-canvas-deep hover:border-primary/40"
@@ -123,6 +125,8 @@ export default function GsCaltexBonusClient() {
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-faint w-32">기본연봉 대비 %</span>
               <NumberInput
+                allowNegative={false}
+                aria-label="기본연봉 대비 %"
                 type="number"
                 value={pctOverride}
                 onChange={(e) => setPctOverride(Number(e.target.value) || 0)}
@@ -146,6 +150,7 @@ export default function GsCaltexBonusClient() {
         <label className="block">
           <span className="text-sm font-bold">연 기본연봉 (만원)</span>
           <NumberInput
+            allowNegative={false}
             type="number"
             value={salaryManwon}
             onChange={(e) => setSalaryManwon(Number(e.target.value) || 0)}
@@ -179,6 +184,7 @@ export default function GsCaltexBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -187,13 +193,14 @@ export default function GsCaltexBonusClient() {
         {showAdvanced && (
           <div className="mt-4 space-y-4">
             <div>
-              <label className="block text-sm font-bold mb-2">
+              <label htmlFor="ms-gs-caltex-bonus-credit" className="block text-sm font-bold mb-2">
                 추가 세액공제: <span className="text-primary">{creditRate}%</span>
                 <span className="text-xs text-faint ml-2 font-normal">
                   (IRP·연금저축·기부 등 추가분)
                 </span>
               </label>
               <input
+                id="ms-gs-caltex-bonus-credit"
                 type="range"
                 min={0}
                 max={50}
@@ -260,7 +267,7 @@ export default function GsCaltexBonusClient() {
           </p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
 

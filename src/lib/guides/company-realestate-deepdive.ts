@@ -23,7 +23,7 @@ export const companyRealEstateGuides = [
 <thead><tr><th>구분</th><th>대기업</th><th>중견기업</th><th>스타트업 B+</th></tr></thead>
 <tbody>
 <tr><td>신입 영끌</td><td>5,000~7,000만</td><td>3,500~5,000만</td><td>4,500~6,500만</td></tr>
-<tr><td>5년차 평균</td><td>7,500~1억</td><td>5,500~7,500만</td><td>6,500~1억 + 옵션</td></tr>
+<tr><td>5년차 추정</td><td>7,500~1억</td><td>5,500~7,500만</td><td>6,500~1억 + 옵션</td></tr>
 <tr><td>승진 속도</td><td>느림 (체계)</td><td>빠름</td><td>매우 빠름</td></tr>
 <tr><td>안정성</td><td>매우 높음</td><td>중간</td><td>낮음 (회사 폐업 리스크)</td></tr>
 <tr><td>학습 속도</td><td>느림 (분업)</td><td>중간</td><td>매우 빠름 (멀티)</td></tr>
@@ -118,7 +118,7 @@ export const companyRealEstateGuides = [
  content: `
 <p class="lead">"외국계는 연봉이 1.5배 더 높다"는 말, 진짜일까? <strong>외국계 한국 지사의 진짜 가치</strong>는 단순 연봉이 아니라 영어·글로벌 경력·차별화된 복지에 있습니다. 본사로 갈 수 있는지가 핵심.</p>
 
-<h2>📊 외국계 한국 vs 한국 대기업 평균 (5년차 시니어 기준)</h2>
+<h2>📊 외국계 한국 vs 한국 대기업 추정 (5년차 시니어 기준)</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
 <table class="w-full text-sm">
 <thead><tr><th>회사</th><th>기본급</th><th>RSU/보너스</th><th>총 영끌</th></tr></thead>
@@ -201,10 +201,10 @@ export const companyRealEstateGuides = [
  content: `
 <p class="lead">"공기업 가면 평생 안정"은 진짜? 30대 초반엔 사기업이 연봉 더 높아 보이지만 <strong>10~20년 후 격차가 좁혀지거나 역전</strong>됩니다. 공기업 호봉제와 사기업 성과주의의 진짜 차이.</p>
 
-<h2>📊 30대 후반 평균 연봉 (10년차 기준)</h2>
+<h2>📊 30대 후반 추정 연봉 (10년차 기준)</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
 <table class="w-full text-sm">
-<thead><tr><th>구분</th><th>10년차 평균</th><th>20년차 평균</th></tr></thead>
+<thead><tr><th>구분</th><th>10년차 추정</th><th>20년차 추정</th></tr></thead>
 <tbody>
 <tr><td>한전·KBS·코레일</td><td>7,500~8,500만</td><td>1.0~1.2억</td></tr>
 <tr><td>금감원·한국은행</td><td>1.0~1.2억</td><td>1.5억+</td></tr>
@@ -216,13 +216,13 @@ export const companyRealEstateGuides = [
 
 <h2>🏢 공기업·공공기관의 진짜 장점</h2>
 <h3>1. 안정성 — 평생 직장</h3>
-<p>구조조정·해고 사실상 없음. IMF·코로나19에도 동일 임금. <strong>"평생 직장" 개념이 살아있는 거의 마지막 곳</strong>.</p>
+<p>구조조정·해고 사실상 없음. 코로나19에도 동일 임금. <strong>"평생 직장" 개념이 살아있는 거의 마지막 곳</strong>.</p>
 
 <h3>2. 호봉제 — 매년 자동 인상</h3>
-<p>호봉 1년에 1단계, 매년 약 4~6% 자동 상승. 60세 정년까지 누적 인상.</p>
+<p>호봉 1년에 1단계, 매년 자동 상승. 60세 정년까지 누적 인상.</p>
 
 <h3>3. 정년 60세 + 임금피크제</h3>
-<p>일반 사기업 정년 평균 약 53세. 공기업은 60세까지 가능. 임금피크 적용해도 큰 차이.</p>
+<p>주된 일자리 퇴직 평균 약 53세. 공기업은 60세까지 가능. 임금피크 적용해도 큰 차이.</p>
 
 <h3>4. 복지 — 조직 규모 대비 매우 좋음</h3>
 <ul>
@@ -289,15 +289,15 @@ export const companyRealEstateGuides = [
 <h2>📊 2026 직군별 연봉 TOP 10 (5년차 시니어 기준)</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
 <table class="w-full text-sm">
-<thead><tr><th>순위</th><th>직군</th><th>5년차 평균</th></tr></thead>
+<thead><tr><th>순위</th><th>직군</th><th>5년차 추정</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>AI/머신러닝 엔지니어 (외국계)</td><td>1.5~2억</td></tr>
-<tr><td>2</td><td>반도체 설계 엔지니어 (삼성·하이닉스)</td><td>1.3~1.7억</td></tr>
-<tr><td>3</td><td>증권사 IB·리서치</td><td>1.2~1.8억</td></tr>
-<tr><td>4</td><td>외국계 IT 시니어 개발자</td><td>1.3~1.7억</td></tr>
-<tr><td>5</td><td>바이오·제약 R&D 박사급</td><td>1.0~1.5억</td></tr>
-<tr><td>6</td><td>네카라쿠배 시니어 백엔드/프론트</td><td>1.0~1.5억</td></tr>
-<tr><td>7</td><td>의료직 (대학병원 전문의)</td><td>1.5~3억</td></tr>
+<tr><td>1</td><td>의료직 (대학병원 전문의)</td><td>1.5~3억</td></tr>
+<tr><td>2</td><td>AI/머신러닝 엔지니어 (외국계)</td><td>1.5~2억</td></tr>
+<tr><td>3</td><td>반도체 설계 엔지니어 (삼성·하이닉스)</td><td>1.3~1.7억</td></tr>
+<tr><td>4</td><td>증권사 IB·리서치</td><td>1.2~1.8억</td></tr>
+<tr><td>5</td><td>외국계 IT 시니어 개발자</td><td>1.3~1.7억</td></tr>
+<tr><td>6</td><td>바이오·제약 R&D 박사급</td><td>1.0~1.5억</td></tr>
+<tr><td>7</td><td>네카라쿠배 시니어 백엔드/프론트</td><td>1.0~1.5억</td></tr>
 <tr><td>8</td><td>법률·세무 (변호사·회계사 5년차)</td><td>1.0~1.5억</td></tr>
 <tr><td>9</td><td>퍼포먼스 마케팅 시니어</td><td>8,000만~1.2억</td></tr>
 <tr><td>10</td><td>UX·프로덕트 디자이너 (시니어)</td><td>8,000만~1.2억</td></tr>
@@ -371,7 +371,7 @@ export const companyRealEstateGuides = [
 <h2>⚠️ 직군 전환 흔한 함정</h2>
 <ul>
 <li><strong>"부트캠프 6개월이면 개발자"</strong>: 실제로 시니어 도달까지 5~7년</li>
-<li><strong>나이 변경 어려움</strong>: 35세 이후 직군 전환은 매우 어려움</li>
+<li><strong>나이 제약</strong>: 35세 이후 직군 전환은 매우 어려움</li>
 <li><strong>이직 시 연봉 일시 하락</strong>: 새 직군은 신입 대우. 1~2년 정체 후 점프</li>
 <li><strong>학습 시간 과소평가</strong>: 직장 다니면서 새 기술 익히는 건 1년+</li>
 </ul>
@@ -412,17 +412,17 @@ export const companyRealEstateGuides = [
 <table class="w-full text-sm">
 <thead><tr><th>구분</th><th>한도</th><th>금리</th><th>조건</th></tr></thead>
 <tbody>
-<tr><td>디딤돌 대출</td><td>2.5~4억</td><td>2.0~3.0%</td><td>총급여 7천 이하, 전용 85㎡ 이하 5억 이하</td></tr>
-<tr><td>보금자리론</td><td>3.6~5억</td><td>3.5~4.5%</td><td>총급여 7천 이하, 9억 이하</td></tr>
-<tr><td>시중 주담대</td><td>LTV 60%</td><td>4.0~5.5%</td><td>소득 무관</td></tr>
+<tr><td>디딤돌 대출</td><td>2~3.2억</td><td>2.9~4.2%</td><td>부부 6천 이하, 전용 85㎡ 이하 5억 이하</td></tr>
+<tr><td>보금자리론</td><td>~4.2억</td><td>고정금리</td><td>부부 7천 이하, 6억 이하</td></tr>
+<tr><td>시중 주담대</td><td>~70%</td><td>4.3~6.6%</td><td>소득 무관</td></tr>
 </tbody>
 </table>
-<p>디딤돌·보금자리는 시중보다 1~2%p 낮은 금리. <strong>총급여 7천 이하면 무조건 검토</strong>.</p>
+<p>디딤돌은 시중보다 1~2%p 낮은 금리. <strong>부부 7천 이하면 우선 검토</strong>.</p>
 
 <h2>📊 DSR 40% — 한도의 진짜 제약</h2>
 <p>주택담보대출 한도는 LTV(담보가치)와 DSR(소득) 두 가지로 결정. <strong>둘 중 작은 금액이 한도</strong>.</p>
 <ul>
-<li>LTV: 주택가격 × 60~70% (지역·규제별)</li>
+<li>LTV: 주택가격 × 40~70% (지역·규제별)</li>
 <li>DSR = 연 원리금 ÷ 연소득 × 100%. 원리금 한도를 계산한 뒤 금리·만기로 대출원금을 역산</li>
 </ul>
 <p>예: 연봉 5,000만 → DSR 40% × 5,000만 = 연 2,000만 원리금 → 30년 4% 금리 시 약 3.5억 한도.</p>
@@ -432,7 +432,7 @@ export const companyRealEstateGuides = [
 <h3>Step 1. 종잣돈 만들기 (3~5년)</h3>
 <p>월 100만 적립 × 5년 + 연 5% = 약 6,800만. 추가로 ETF 적립 시 1억 가능.</p>
 <ul>
-<li>주택청약종합저축 매월 10만 (당첨 시 가점)</li>
+<li>주택청약종합저축 매월 25만까지 인정</li>
 <li>ISA로 비과세 자산 형성</li>
 <li>적금 + ETF 병행</li>
 </ul>
@@ -478,7 +478,7 @@ export const companyRealEstateGuides = [
 <ul>
 <li><strong>대출 한도 풀로 받기</strong>: DSR 40% 풀 대출하면 매월 부담 50%+. 30~35% 권장</li>
 <li><strong>역세권 무리</strong>: 같은 가격이면 외곽 신축이 입지 더 좋을 수도</li>
-<li><strong>1주택 양도세 비과세 미고려</strong>: 12억 한도 내 비과세, 매도 시 거주 2년 요건</li>
+<li><strong>1주택 양도세 비과세 미고려</strong>: 12억 한도 내 비과세, 규제지역은 거주 2년</li>
 <li><strong>전세 끼고 갭투자</strong>: 깡통전세 위험. 본인 자가 우선</li>
 <li><strong>관리비·세금 무시</strong>: 매월 관리비 + 연 재산세 + 종부세 누적 부담</li>
 </ul>
@@ -506,10 +506,10 @@ export const companyRealEstateGuides = [
 <table class="w-full text-sm">
 <thead><tr><th>대출</th><th>금리</th><th>한도</th><th>기간</th><th>용도</th></tr></thead>
 <tbody>
-<tr><td>주담대</td><td>3.5~5%</td><td>주택가 50~70%</td><td>30년</td><td>주택 매수</td></tr>
+<tr><td>주담대</td><td>4~6.6%</td><td>주택가 40~70%</td><td>30년</td><td>주택 매수</td></tr>
 <tr><td>전세대출</td><td>3.5~5%</td><td>전세금 80%</td><td>전세 기간</td><td>전세 보증금</td></tr>
-<tr><td>신용대출</td><td>4.5~7%</td><td>연봉의 1~2배</td><td>1~10년</td><td>자유</td></tr>
-<tr><td>마이너스통장</td><td>5~8%</td><td>월급의 5~10배</td><td>1년 자동연장</td><td>일시 자금</td></tr>
+<tr><td>신용대출</td><td>4.5~7%</td><td>연소득 이내</td><td>1~10년</td><td>자유</td></tr>
+<tr><td>마이너스통장</td><td>5~8%</td><td>연소득 이내</td><td>1년 자동연장</td><td>일시 자금</td></tr>
 <tr><td>카드론</td><td>10~20%</td><td>카드 한도</td><td>1~5년</td><td>긴급</td></tr>
 </tbody>
 </table>
@@ -535,7 +535,7 @@ export const companyRealEstateGuides = [
 </ul>
 
 <h3>상황 2: 전세 시작</h3>
-<p><strong>전세자금대출 적극</strong>. 보통 80% 한도, 금리 주담대와 비슷. 청년 전세대출(중기청·버팀목) 우대.</p>
+<p><strong>전세자금대출 적극</strong>. 보통 80% 한도, 금리 주담대와 비슷. 청년 전세대출(버팀목) 우대.</p>
 
 <h3>상황 3: 결혼·이사 일시 자금</h3>
 <p><strong>마이너스통장 또는 신용대출</strong>. 1~2년 단기면 마이너스통장 (사용한 만큼만 이자), 3년+ 장기면 신용대출 (분할 상환).</p>
@@ -549,7 +549,7 @@ export const companyRealEstateGuides = [
 <h2>🚀 대출 받기 전 체크</h2>
 <ol>
 <li><strong>본인 신용점수 확인</strong>: 토스·뱅크샐러드. 850점+ 이면 우대 금리</li>
-<li><strong>DSR 한도 계산</strong>: 연소득 × 40% ÷ 연 원리금 = 가능 한도</li>
+<li><strong>DSR 한도 계산</strong>: 연소득 × 40% = 연 원리금 한도</li>
 <li><strong>5개 이상 은행 비교</strong>: 토스·핀다·카카오뱅크 비교 서비스 1회 조회로 끝</li>
 <li><strong>중도상환수수료 확인</strong>: 일찍 갚으면 페널티. 보통 0.5~1%</li>
 <li><strong>금리 변동 vs 고정</strong>: 금리 상승기엔 고정, 하락기엔 변동</li>
@@ -557,11 +557,11 @@ export const companyRealEstateGuides = [
 
 <h2>⚠️ 대출의 함정</h2>
 <ul>
-<li><strong>여러 곳 동시 신청 = 신용점수 하락</strong>: 비교 서비스로 1회 조회</li>
+<li><strong>여러 곳 동시 대출 = 신용점수 하락</strong>: 단순 조회는 무관</li>
 <li><strong>대환대출 환상</strong>: 갈아타도 수수료·중도상환 부담 있음. 0.5%p+ 차이날 때만</li>
 <li><strong>마이너스통장 무한 사용</strong>: 1년 한도 자동연장이지만 신용 영향 큼</li>
 <li><strong>저축은행·캐피탈</strong>: 시중은행 거절 시 가는 곳. 금리 8~15% 매우 높음</li>
-<li><strong>대부업체</strong>: 절대 금지. 법정 최고금리 20%지만 추가 비용·연체로 더 비쌈</li>
+<li><strong>대부업체</strong>: 절대 금지. 법정 최고금리 20%로 연체·신용 하락 위험</li>
 </ul>
 
 <h2>📝 결론</h2>
@@ -613,7 +613,7 @@ export const companyRealEstateGuides = [
 <p>이직·결혼·해외 등 변화 가능성 크면 월세 유연성이 가치 있음.</p>
 
 <h3>5. 월세 세액공제 활용</h3>
-<p>총급여 8천 이하 무주택자, 월세 15~17% 세액공제 (한도 1,000만). 연 최대 170만원 환급 가능.</p>
+<p>총급여 8천 이하 무주택자, 월세 15~17% 세액공제 (한도 1,000만, 2027년 1,400만).</p>
 
 <h2>🏠 전세가 유리한 경우</h2>
 <h3>1. 2년+ 거주 가능</h3>
@@ -652,9 +652,9 @@ export const companyRealEstateGuides = [
 
 <h2>💎 절세 활용</h2>
 <ul>
-<li><strong>월세 세액공제</strong>: 총급여 8,000만원 이하 무주택자, 월세 15~17% 세액공제 (한도 1,000만)</li>
+<li><strong>월세 세액공제</strong>: 총급여 8,000만원 이하 무주택자, 월세 15~17% (2027년 한도 1,400만)</li>
 <li><strong>전세대출 원리금 상환액 공제</strong>: 무주택 세대주, 전세대출 원리금 상환액의 40% 공제 (한도 400만)</li>
-<li><strong>주택임대료 신용카드 결제</strong>: 신용카드 공제 한도에 포함</li>
+<li><strong>월세 카드 결제</strong>: 월세 세액공제와 중복 불가</li>
 </ul>
 
 <h2>📝 결론</h2>
@@ -748,7 +748,7 @@ export const companyRealEstateGuides = [
 <p><strong>리스</strong>. 매번 매도·구매 번거로움 없이 새 차.</p>
 
 <h3>차량 1대 오래 쓸 경우</h3>
-<p><strong>일시불 또는 할부 후 만기 인수</strong>. 5년+ 사용 시 가장 경제적.</p>
+<p><strong>일시불 또는 할부</strong>. 5년+ 사용 시 가장 경제적.</p>
 
 <h2>⚠️ 흔한 함정</h2>
 <ul>
@@ -789,7 +789,7 @@ export const companyRealEstateGuides = [
 <h2>✅ 7가지 체크리스트</h2>
 
 <h3>1. 등기부등본 확인 (가장 중요)</h3>
-<p>국토교통부 인터넷등기소(<a href="https://www.iros.go.kr">iros.go.kr</a>)에서 700원에 발급. 다음을 확인:</p>
+<p>대법원 인터넷등기소(<a href="https://www.iros.go.kr">iros.go.kr</a>)에서 700원에 열람. 다음을 확인:</p>
 <ul>
 <li><strong>소유자</strong>: 임대인 본인 소유인지 (신탁등기·법인 등기 주의)</li>
 <li><strong>근저당권</strong>: 합계 + 전세금 ≤ 매매가의 80% 안전</li>
@@ -813,7 +813,7 @@ export const companyRealEstateGuides = [
 </ul>
 
 <h3>4. 임대차 신고제 활용</h3>
-<p>2024년부터 의무. 계약 후 30일 이내 임대차 신고. 신고하면 확정일자 자동 부여 → 보증금 우선변제권 확보.</p>
+<p>2021년부터 의무. 계약 후 30일 이내 임대차 신고. 신고하면 확정일자 자동 부여 → 보증금 우선변제권 기초.</p>
 
 <h3>5. 임대인 신원 확인</h3>
 <ul>
@@ -828,7 +828,7 @@ export const companyRealEstateGuides = [
 <ul>
 <li>전입신고: 정부24 또는 동주민센터</li>
 <li>확정일자: 임대차 신고 시 자동 부여 (또는 동주민센터)</li>
-<li>이 두 가지가 있어야 보증금 1억까지 최우선변제 가능</li>
+<li>소액 보증금은 서울 최대 5,500만까지 최우선변제</li>
 </ul>
 
 <h3>7. 계약서 보관 + 사진 증거</h3>
@@ -857,7 +857,7 @@ export const companyRealEstateGuides = [
 <ol>
 <li><strong>즉시 등기부등본 확인</strong>: 변동 있는지</li>
 <li><strong>HUG 또는 SGI 보증보험 청구</strong>: 가입돼 있으면 회수 가능</li>
-<li><strong>임차권 등기 명령</strong>: 법원 신청, 보증금 우선변제권 확보</li>
+<li><strong>임차권 등기 명령</strong>: 법원 신청, 보증금 우선변제권 유지</li>
 <li><strong>경매 신청</strong>: 집주인 부도 시 본인이 경매 신청 가능</li>
 <li><strong>전세사기 피해자 지원</strong>: 정부 특별법 활용 (긴급 자금 대출, 우선매수권)</li>
 </ol>

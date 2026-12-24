@@ -1247,7 +1247,7 @@ try {
         };
         for (const [income, links] of Object.entries(expectedIncomeLinks)) {
           await page.getByRole('button', { name: income, exact: true }).click();
-          await page.getByLabel('지급 총액', { exact: true }).fill('3000000');
+          await page.getByLabel('월 지급 총액', { exact: true }).fill('3000000');
           await calculate.click();
           const next = page.getByRole('heading', { name: '다음 단계로', exact: true }).locator('..');
           assert.deepEqual(await next.locator('div.grid').first().locator(':scope > a').evaluateAll(nodes => nodes.map(el => el.getAttribute('href'))), links);

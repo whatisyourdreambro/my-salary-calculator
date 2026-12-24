@@ -23,7 +23,9 @@
 //    머니투데이 https://www.mt.co.kr/industry/2026/01/16/2026011615081356804 · CSS사업팀 11%: 뉴스핌·지디넷코리아·뉴시스 2026-01-28(opiData.ts 주석)
 //  - 2026 상반기 TAI(메모리 100%·시스템LSI·파운드리 75%·MX 50%·DA 25% 등, 7/6 발표·7/8 지급): 뉴스핌
 //    https://www.newspim.com/news/view/20260706000905 · 지디넷코리아 https://zdnet.co.kr/view/?no=20260706154914 ·
-//    하반기 TAI 최대 수준 가능성 전망: 파이낸셜뉴스 https://www.fnnews.com/news/202607061454005430
+//    2026 하반기 TAI(12/22 보도·12/24 지급, 의료기기 격려금 200만원 별도): 출처는 taiData.ts 머리 주석
+//  - OPI 예상 지급률 보도(2025-12-30, DS 43~48%·MX 45~50%): 뉴시스 https://mobile.newsis.com/view/NISX20251230_0003459960 ·
+//    확정 보도(2026-01-16, DS 47%·MX 50%): CEO스코어데일리 https://ceoscoredaily.com/page/view/2026011616174554519
 //  - DS부문 OPI 2024년 실적분 14%(2023년 실적분 0%): 뉴시스 2025-01-17 https://www.newsis.com/view/NISX20250117_0003036286
 //  - OPI 재원 = 초과이익의 20% 한도·연봉 50% 상한: 서울신문 2026-01-16(위 URL), 대법원 2021다248299
 // 2026-11-01 이식(PKG-24): 이 머리 주석과 접힌 FAQ(가고과·나고과 답)를 먼저 반영했다.
@@ -63,7 +65,7 @@ import {
 } from "lucide-react";
 import SamsungBonusClient from "./Client";
 import TaiCalculator from "./TaiCalculator";
-import { TAI_LATEST, TAI_LATEST_TOP, taiRateSummary } from "./taiData";
+import { TAI_LATEST, TAI_LATEST_TOP, TAI_PREVIOUS, taiHeadline, taiRateSummary } from "./taiData";
 import { OPI1_MAX_RATE, OPI_LATEST, OPI_LATEST_BOTTOM, opiRateSummary } from "./opiData";
 import { ANNUAL_OP_2026_PRELIM } from "./annualOp";
 // 서버 컴포넌트 전용 import — DART 확정 실적(백만원, 접힌 FAQ 참고 문장). 클라이언트 번들에는 실리지 않는다.
@@ -76,7 +78,7 @@ const SITE_URL = "https://www.moneysalary.com";
 const PAGE_PATH = "/calc/samsung-bonus";
 const PAGE_TITLE = "삼성전자 성과급 계산기 2026 — OPI·OPI2 세후, TAI";
 // SERP 표시 한도(한글 80~90자) 안에 핵심 키워드 전진 배치
-// 반기 라벨·최고 지급률은 taiData TAI_LATEST 파생 — 오늘 출력은 종전 문자열과 동일
+// 반기 라벨·최고 지급률은 taiData TAI_LATEST 파생
 // 1~2월 지급률 확정 공지 꼬리 구절(승인 6) — src/data/bonusAnnouncements.ts 가 휴면이면 종전 문자열 그대로
 // 2026-11-01 운영자 승인 8번(B37 P2UX-04): 10/19(579d60bb)에 빠졌던 앞머리 'OPI(초과이익성과급)·TAI(목표달성장려금) 계산기'를
 // 되살리고, 10/19 의 OPI1·OPI2 합산 세후 추정 범위와 '개인 지급 확정액은 아닙니다'는 그대로 둔다. meta·OG·JSON-LD 에만 쓰이고
@@ -100,7 +102,7 @@ const FAQ_ITEMS = [
   {
     question: "삼성전자 TAI(목표달성장려금)는 얼마인가요?",
     answer:
-      `TAI는 월 기본급 대비 %로 상·하반기 연 2회 지급됩니다. ${TAI_LATEST.periodLabel} TAI(${TAI_LATEST.announcedDate} 언론 보도${TAI_LATEST.announcedDate === "2026년 7월 6일" ? "(뉴스핌·아주경제·지디넷코리아)" : ""} 기준, ${TAI_LATEST.payDate} 지급)는 ${taiRateSummary()}입니다. 본 페이지의 TAI 미니 계산기에 월 기본급을 입력하면 사업부별 지급률이 바로 적용됩니다. ${TAI_LATEST.half === "H1" ? "하반기 지급률은 통상 12월 말 별도 발표되며, 메모리는 하반기에도 견조한 실적으로 최대 수준 지급 가능성이 크다는 전망 보도가 있습니다." : "상반기(7월) 지급률과는 사업부 실적에 따라 다를 수 있습니다."}`,
+      `TAI는 월 기본급 대비 %로 상·하반기 연 2회 지급됩니다. ${TAI_LATEST.periodLabel} TAI(${TAI_LATEST.announcedDate} 언론 보도(${TAI_LATEST.sources}) 기준, ${TAI_LATEST.payDate} 지급)는 ${taiRateSummary()}입니다. ${TAI_LATEST.footnote}${TAI_PREVIOUS ? ` 바로 앞 ${TAI_PREVIOUS.periodLabel}(${TAI_PREVIOUS.payDate} 지급)에는 ${taiRateSummary(TAI_PREVIOUS)}였습니다.` : ""} 본 페이지의 TAI 미니 계산기에서 사업부를 누르고 월 기본급을 입력하면 금액이 바로 계산됩니다.`,
   },
   {
     question: "DX부문 자사주 성과급은 무엇인가요?",
@@ -110,7 +112,7 @@ const FAQ_ITEMS = [
   {
     question: "삼성전자 성과급 지급일은 언제인가요?",
     answer:
-      `보도 기준으로 OPI(초과이익성과급)는 연 1회 1월 말~2월 초(설 연휴 전)에 지급되며, ${OPI_LATEST.fiscalYear}년 실적분은 ${OPI_LATEST.payDateLabel}에 지급됐습니다. TAI(목표달성장려금)는 반기별 연 2회로 통상 7월 초와 12월 말에 지급되며, ${TAI_LATEST.periodLabel}분은 ${TAI_LATEST.payDate} 지급으로 공지됐습니다. 2026년 신설된 DS부문 특별경영성과급은 3월 정기 주총에서 지급 안건이 승인되면 2027년 3월 말~4월 초 첫 지급 예정이며, 지급할 때 지방소득세 포함 49.5%를 원천징수한 뒤 남은 금액을 지급일 주가로 자사주로 줍니다(2026년 10월 7일 언론 보도 기준). 기존 OPI는 예년대로 1월 말 따로 지급됩니다.`,
+      `보도 기준으로 OPI(초과이익성과급)는 연 1회 1월 말~2월 초(설 연휴 전)에 지급되며, ${OPI_LATEST.fiscalYear}년 실적분은 ${OPI_LATEST.payDateLabel}에 지급됐습니다.${OPI_LATEST.fiscalYear === 2025 ? " 이때 예상 지급률은 2025년 12월 30일(DS 43~48%, MX 45~50%), 확정 지급률은 2026년 1월 16일에 먼저 보도됐습니다." : ""} TAI(목표달성장려금)는 반기별 연 2회로 통상 7월 초와 12월 말에 지급되며, ${TAI_LATEST.periodLabel}분은 ${TAI_LATEST.payDate}에 지급됐습니다. 2026년 신설된 DS부문 특별경영성과급은 3월 정기 주총에서 지급 안건이 승인되면 2027년 3월 말~4월 초 첫 지급 예정이며, 지급할 때 지방소득세 포함 49.5%를 원천징수한 뒤 남은 금액을 지급일 주가로 자사주로 줍니다(2026년 10월 7일 언론 보도 기준). 기존 OPI는 예년대로 1월 말 따로 지급됩니다.`,
   },
   {
     question: "2026년 1월 OPI는 실제로 얼마나 지급됐나요?",
@@ -405,8 +407,8 @@ export default function SamsungBonusCalculatorPage() {
               id="calc-hero-summary"
               className="text-sm text-faint-blue mt-3 max-w-md mx-auto leading-relaxed"
             >
-              OPI1과 OPI2는 합산 세후로, TAI는 월 기본급과 지급률로
-              계산합니다. 지난 지급 이력과 앞으로의 가정을 구분해 비교하세요.
+              {/* 지금 가장 많이 찾는 답 — 최신 TAI. 종전 문장보다 어느 폭에서도 줄이 늘지 않게 짧게 쓴다(2026-12-25) */}
+              {`${TAI_LATEST.shortLabel} TAI는 ${taiHeadline()} 지급됐습니다(보도 기준).`}{" "}
               세후 금액과 RSU 가치는 입력 조건에 따른 추정이며,
               회사의 개인별 지급 확정액은 아닙니다.
             </p>
@@ -434,7 +436,7 @@ export default function SamsungBonusCalculatorPage() {
             <p className="text-sm text-muted-blue dark:text-canvas-300 mb-5 leading-relaxed">
               TAI는 OPI와 별도로 <strong>월 기본급 대비 %</strong>로 상·하반기
               연 2회 지급되는 성과급입니다. {TAI_LATEST.periodLabel} 지급률은{" "}
-              {TAI_LATEST.announcedDate} 언론에 보도됐고(복수 보도 기준),{" "}
+              {TAI_LATEST.announcedDate} 복수 언론에 보도됐고,{" "}
               {TAI_LATEST.payDate}에 지급됐습니다.
             </p>
 
@@ -488,9 +490,7 @@ export default function SamsungBonusCalculatorPage() {
             <TaiCalculator />
 
             <p className="text-xs text-faint-blue mt-3 leading-relaxed">
-              {TAI_LATEST.half === "H1"
-                ? "※ 하반기 TAI는 통상 12월 말 발표되며 사업부 실적에 따라 상반기와 다를 수 있습니다."
-                : "※ 하반기 지급률 기준입니다. 상반기(7월) 지급률과는 사업부 실적에 따라 다를 수 있습니다."}{" "}
+              ※ {TAI_LATEST.footnote}{" "}
               위 지급률은 {TAI_LATEST.announcedDate} 복수 언론 보도 기준이며
               회사 공식 발표 자료가 아닙니다.
             </p>
@@ -540,7 +540,7 @@ export default function SamsungBonusCalculatorPage() {
               ※ 연봉 대비 기준. 본 계산기의 OPI1 지급률 슬라이더를 본인 사업부
               값으로 조정하면 실제에 가까운 시뮬레이션이 됩니다. 신설
               특별경영성과급(DS부문 영업이익의 10.5% 재원)은 2027년 3월 말~4월
-              초(3월 주총 뒤) 따로 지급됩니다.
+              초(3월 주총 뒤) 지급 예정입니다.
             </p>
           </section>
 
@@ -586,15 +586,15 @@ export default function SamsungBonusCalculatorPage() {
                     <strong>1.0 / 0.55 / 0.05</strong>는 사이트가 정한
                     추정값입니다. 보도된
                     합의(공통 = 메모리 지급률의 70%, 2026년 적자 사업부는 사업부
-                    몫(60%) 없음)대로 보려면 1.0 / 0.7 / 0으로 넣으세요. 참고로
-                    한국경제(2026-05-21)는 연봉 1억원·영업이익 300조원 안팎
+                    풀(60%) 없음)대로 보려면 1.0 / 0.7 / 0으로 넣으세요. 참고로
+                    한국경제(2026-05-21)는 연봉 1억원·영업이익 300조원 정도
                     가정에서 메모리 최대 약 6억원(기존 OPI 포함), 적자 사업부도
                     부문 공통분(40%)으로 최소 약 1억 6,000만원(공통 지급률 60%
                     보장은 2027년분부터)으로 추산했습니다.
                   </li>
                   <li>
                     <strong>2026년 한정</strong> — 보도상 적자
-                    사업부(파운드리·LSI)는 2026년분 사업부 몫이 없고, 2027년분부터
+                    사업부(파운드리·LSI)는 2026년분 사업부 풀이 없고, 2027년분부터
                     공통 지급률의 60%가 보장됩니다. UI에서 직접 입력하세요.
                   </li>
                   <li>
@@ -629,7 +629,7 @@ export default function SamsungBonusCalculatorPage() {
               사업부별 1인당 성과급 시나리오
             </h2>
             <p className="text-sm text-muted-blue dark:text-canvas-300 mb-5 leading-relaxed">
-              사업부에 따라 1인당 성과급이 크게 다릅니다. 아래는 10월 7일 보도된
+              사업부마다 1인당 성과급이 다릅니다. 아래는 2026년 10월 보도된
               노조의 가정 추정(연봉 8천만원대, 기존 OPI 포함 세전)이며, 370조원은
               매체에 따라 회사 전체 또는 DS부문 영업이익 전망치입니다.
             </p>
@@ -829,7 +829,7 @@ export default function SamsungBonusCalculatorPage() {
             <p className="text-sm text-muted-blue dark:text-canvas-300 mb-4 leading-relaxed">
               삼성전자 CL 직급 체계에서 성과급 차등은 주로{" "}
               <strong>CL4의 평가 등급</strong>에서 발생합니다 — 가고과 1.4배 ·
-              나고과 1.2배 · 일반 1.0배, 하위 0.9배 · 0.8배(10월 7일 보도).
+              나고과 1.2배 · 일반 1.0배, 하위 0.9·0.8배(2026-10 보도).
               CL1~CL3은 평가 배수 없이 1.0배가 적용되지만, 같은 사업부 풀 안에서
               가/나고과 인력이 더 가져가는 만큼 영향을 받습니다. 위 다년도
               시뮬레이터는 가·나·일반 3단계만 반영합니다.
@@ -907,7 +907,7 @@ export default function SamsungBonusCalculatorPage() {
               부문 4 : 사업부 6 — 분배 균형
             </h2>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              부문 분배는 회사 전체 인원에 균등 지급하는 방식으로, 어느 사업부
+              부문 분배는 DS부문 전체에 균등 지급하는 방식으로, 어느 사업부
               소속이든 동일 금액을 받습니다. 사업부 분배는 사업부별 가중치(영업이익
               기여도 반영)에 따라 차등 지급됩니다. 4:6 비율은 부문 안전망(균등)을
               유지하면서 사업부 성과 차이를 보상에 반영하는 균형점입니다.
@@ -931,15 +931,14 @@ export default function SamsungBonusCalculatorPage() {
                 연 환산 7,908만원) 적용
               </li>
               <li>
-                • <strong>한계세율 구간</strong> — 연봉 1억 이상은 35~38% 구간
-                진입으로 세금 부담 증가
+                • <strong>한계세율 구간</strong> — 과세표준 8,800만원
+                초과분부터 35% 이상 적용
               </li>
             </ul>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
               가정에 따라 실효세율 20~50% 범위로 달라지므로, 본 계산기의 가정
               조정 패널로 본인 상황에 맞게 시뮬레이션하세요. 세액공제 여력을
-              늘리는 대표 수단은 IRP·연금저축(합산 연 900만원 한도 세액공제)
-              입니다 —{" "}
+              늘리는 대표 수단은 IRP·연금저축(합산 연 900만원 한도 세액공제)입니다 —{" "}
               <Link
                 href="/tools/finance/irp"
                 className="font-bold text-electric underline underline-offset-2"
@@ -957,8 +956,8 @@ export default function SamsungBonusCalculatorPage() {
               풀리는 비율이 점진적으로 늘어나는 베스팅 구조가 일반적입니다.
               다년간 누적된 RSU를 한 번에 매도하면 매도 시점 주가에 매우
               민감해지므로, 본 계산기의 다년도 RSU 시뮬과 누적 그래프는 매도 시점
-              결정에 참고가 됩니다. 단, 양도소득세·세금 신고 의무는 별도 검토
-              필요합니다.
+              결정에 참고가 됩니다. 단, 양도소득세·세금 신고 의무는 따로
+              확인하세요.
             </p>
           </article>
 
@@ -1173,7 +1172,7 @@ export default function SamsungBonusCalculatorPage() {
                 >
                   <summary className="cursor-pointer font-bold text-navy dark:text-canvas-50 flex items-center justify-between gap-3">
                     <span>{item.question}</span>
-                    <span className="text-electric group-open:rotate-180 transition-transform flex-shrink-0">
+                    <span className="text-electric group-open:rotate-180 transition-transform flex-shrink-0" aria-hidden>
                       ▾
                     </span>
                   </summary>

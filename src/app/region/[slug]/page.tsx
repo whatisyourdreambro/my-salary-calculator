@@ -16,6 +16,9 @@ import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
 import JsonLd from "@/components/JsonLd";
 import { comparisonNeighbors } from "@/lib/salaryComparisonNeighbors";
+import { getRegionDisclosedPay } from "@/lib/salary-data/disclosedPay";
+import { DART_RANKING_YEAR } from "@/lib/salary-data/dartRanking";
+import { REGION_HQ_DATE } from "@/data/dart/regionHeadquarters";
 
 // 지역의 topIndustries(한국어 표시명) → /industry/[id] 매칭.
 // 정확 일치 우선, 그 다음 부분 포함(예: "IT·소프트웨어" → "IT").
@@ -106,6 +109,63 @@ function OtherRegions({ currentId }: { currentId: string }) {
   );
 }
 
+/** 본사가 이 지역에 있는 회사의 공시 평균 급여 — 지역마다 값이 다른 유일한 공식 자료. 마지막 광고 아래에서만 렌더한다. */
+function RegionDisclosedPaySection({ regionId, nameShort }: { regionId: string; nameShort: string }) {
+  const pay = getRegionDisclosedPay(regionId);
+  if (!pay) return null;
+  const [year, month, day] = REGION_HQ_DATE.split("-").map(Number);
+  return (
+    <section
+      aria-labelledby="region-disclosed-heading"
+      data-msy-module="region-disclosed"
+      className="mt-10 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 rounded-2xl p-6"
+    >
+      <h2 id="region-disclosed-heading" className="text-xl font-black text-navy dark:text-canvas-50 mb-3">
+        {nameShort}에 본사를 둔 회사의 공시 평균 급여
+      </h2>
+      <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300">
+        본사가 {nameShort}에 있고 {DART_RANKING_YEAR} 사업연도 사업보고서를 낸 회사 가운데 평균 급여를 비교할 수 있는{" "}
+        {pay.companyCount.toLocaleString("ko-KR")}곳의 중앙값은{" "}
+        <strong className="text-electric">{formatManwonKorean(pay.medianManwon)}</strong>입니다. 이 가운데 직원이 많은{" "}
+        {pay.largestEmployers.length}곳은 아래와 같습니다.
+      </p>
+      <table className="mt-4 w-full text-sm">
+        <caption className="sr-only">{nameShort} 본사 회사의 공시 평균 급여와 직원 수</caption>
+        <thead>
+          <tr>
+            <th scope="col">회사</th>
+            <th scope="col" className="text-right">평균 급여</th>
+            <th scope="col" className="text-right">직원 수</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pay.largestEmployers.map((row) => (
+            <tr key={row.key}>
+              <th scope="row" className="bg-transparent font-bold text-navy dark:text-canvas-100">
+                {row.href ? (
+                  <Link href={row.href} className="text-electric underline underline-offset-4">
+                    {row.name}
+                  </Link>
+                ) : (
+                  row.name
+                )}
+              </th>
+              <td className="text-right tabular-nums">{formatManwonKorean(row.avgManwon)}</td>
+              <td className="text-right tabular-nums">{row.employeeCount.toLocaleString("ko-KR")}명</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-3 text-xs leading-6 text-muted-blue dark:text-canvas-400">
+        다른 지역 사업장까지 합친 회사 전체 평균이라 {nameShort} 근무자만의 급여가 아닙니다. 중앙값은 공시된 급여 총액을 직원 수로 나눈
+        회사별 평균으로 구했고, 이 값이 회사가 공시한 1인 평균과 10% 넘게 다른 곳 등은 뺐습니다. 출처: 금융감독원 전자공시(DART)
+        사업보고서·기업개황, 일부 공공기관은 알리오. 본사 주소는 {year}년 {month}월 {day}일 기준입니다.
+        {regionId === "pangyo" && " 판교는 판교테크노밸리와 그 주변 도로명 주소로 골랐습니다."}
+      </p>
+    </section>
+  );
+}
+
 export default async function RegionDetailPage({
   params: pendingParams,
 }: {
@@ -143,22 +203,22 @@ export default async function RegionDetailPage({
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-28">
         {/* 브레드크럼 */}
-        <nav className="flex items-center gap-2 text-sm text-muted-blue dark:text-canvas-400 mb-8 flex-wrap">
+        <nav aria-label="현재 위치" className="flex items-center gap-2 text-sm text-muted-blue dark:text-canvas-400 mb-8 flex-wrap">
           <Link href="/" className="hover:text-electric transition-colors">
             홈
           </Link>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <Link href="/region" className="hover:text-electric transition-colors">
             지역별 연봉
           </Link>
-          <span>/</span>
-          <span className="text-navy dark:text-canvas-50 font-bold">{region.nameShort}</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-navy dark:text-canvas-50 font-bold">{region.nameShort}</span>
         </nav>
 
         {/* 헤더 */}
         <header className="mb-10">
           <div className="flex items-center gap-4 mb-4">
-            <span className="text-5xl">{region.emoji}</span>
+            <span aria-hidden="true" className="text-5xl">{region.emoji}</span>
             <div>
               <p className="text-sm font-bold text-muted-blue dark:text-canvas-400 uppercase tracking-wider mb-1">
                 {region.name}
@@ -376,7 +436,6 @@ export default async function RegionDetailPage({
             })}
           </div>
           <p className="mt-3 text-xs text-muted-blue dark:text-canvas-400">
-            기업명을 누르면 해당 회사의 직급별 연봉·실수령액 상세 페이지로 이동합니다.{" "}
             <Link href="/salary-db" className="text-electric font-bold hover:underline">
               전체 회사 DB 검색하기 →
             </Link>
@@ -391,11 +450,8 @@ export default async function RegionDetailPage({
         {/* 직업 허브 분기 — region이 dead-end 되지 않도록 직업/회사 차원으로 분기 */}
         <section className="mt-8 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 rounded-2xl p-6">
           <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-3">
-            {region.nameShort}에서 일자리 찾기
+            {region.nameShort} 연봉 비교
           </h2>
-          <p className="text-sm text-muted-blue dark:text-canvas-300 mb-4 leading-6">
-            {region.nameShort} 지역의 평균 연봉을 직업별·산업별로 더 자세히 비교해 보세요.
-          </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <Link
               href="/job"
@@ -508,6 +564,9 @@ export default async function RegionDetailPage({
         <div className="mt-10">
           <MultiplexAd />
         </div>
+
+        {/* 지역별 공시 자료 — 마지막 광고(MultiplexAd) 아래, 뒤에 광고 없음 */}
+        <RegionDisclosedPaySection regionId={region.id} nameShort={region.nameShort} />
 
         {/* 공유 버튼 — 마지막 광고 아래(하이드레이션 뒤에 나타나도 광고가 밀리지 않게, OF4 A1). 광고 위로 되돌리지 말 것. */}
         <ShareSection

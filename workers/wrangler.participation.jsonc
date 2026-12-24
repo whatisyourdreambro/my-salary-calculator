@@ -8,5 +8,6 @@
   "vars": { "PARTICIPATION_MAINTENANCE_ENABLED": "0" },
   "triggers": { "crons": ["15 0,12 * * *"] }
   // Local validation only. No account, routes, DB IDs, secrets or production identity.
-  // Configure the verified FEEDBACK_DB binding separately before any activation.
+  // Never deploy this file: it keeps deletion off and has no FEEDBACK_DB binding.
+  // The live Worker is described by wrangler.participation.production.jsonc.
 }

@@ -130,7 +130,7 @@ export const EDITORIAL_TRUST_COMPANY: EditorialTrustNoteContent = {
 export const EDITORIAL_TRUST_PRESS_ONLY_COMPANY_IDS: ReadonlySet<string> = new Set(["deloitte-anjin"]);
 
 /** 위 회사의 상자 — 공시 평균급여가 공시를 인용한 언론 보도 값이라 성과급 계산기와 같이 official=false('공개 자료와 대조').
- *  카드 문구('공식 공시(또는 이를 인용한 언론 보도)에 기반한 값')와 같은 구분이다. */
+ *  공시 카드의 출처 줄 라벨('보도:')과 같은 구분이다. */
 export const EDITORIAL_TRUST_COMPANY_PRESS: EditorialTrustNoteContent = {
   sources: "공시를 인용한 언론 보도(공시 평균급여), 실수령액은 국세청 근로소득 간이세액표",
   official: false,

@@ -1,7 +1,8 @@
 // src/components/BonusClusterLinks.tsx
 //
-// 성과급 계산기 클러스터 상호링크 — 각 회사 계산기 페이지 최하단(모든 광고
-// 아래, RelatedCalculators 직전)에 4카드: 허브 + 삼성 + SK하이닉스 + 동일
+// 성과급 계산기 클러스터 상호링크 — 각 회사 계산기 page.tsx 최하단(RelatedCalculators 직전)에 4카드.
+// ⚠ 이 자리는 마지막 광고 아래가 아니다 — calc/layout 의 하단 광고가 page 뒤에 온다. 카드 글(hook 포함)이 길어지면 광고가 내려간다.
+// 구성: 허브 + 삼성 + SK하이닉스 + 동일
 // 섹터 형제 1종. 서버 컴포넌트 — 데이터는 src/data/bonusCalcHub.ts 단일 소스.
 // 삼성 페이지는 자체 수제 그리드가 있어 이 컴포넌트를 쓰지 않는다.
 
@@ -22,7 +23,7 @@ export default function BonusClusterLinks({ currentSlug }: Props) {
     {
       href: "/calc/bonus-calculators",
       title: `성과급 계산기 ${bonusCalcCountKo} 전체 보기`,
-      desc: "회사별 지급률·2026 시즌 캘린더 허브",
+      desc: "회사별 지급률·지급 시기·최근 소식",
       hot: true,
     },
   ];
