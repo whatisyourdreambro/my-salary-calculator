@@ -19,7 +19,8 @@ export const PATTERNS = [
   { id: "hex32", re: /\b[0-9a-f]{32}\b/g, keyed: false },
   // 앞 글자가 영숫자·'.'·'$' 이면 제외 — 압축된 번들의 속성 대입(w.auth=[u.username…])은 키가 아니다(.next 실측 오탐)
   { id: "keyed-param", re: /(?<![\w.$])(?:crtfc_key|auth)=[^&\s"'<>]{8,}/gi, keyed: true },
-  { id: "law-oc", re: /[?&]OC=[^&\s"'<>#]{2,}/g, keyed: true },
+  // &amp; · \u0026 은 HTML·JSON 안에서 바뀐 '&' 다
+  { id: "law-oc", re: /(?:[?&]|&amp;|\\u0026)OC=[^&\s"'<>#]{2,}/g, keyed: true },
   { id: "service-key", re: /(?<![\w.$])serviceKey=[^&\s"'<>]{8,}/gi, keyed: true },
   { id: "naver-header", re: /X-Naver-Client-(?:Id|Secret)\s*[:=]\s*['"][^'"]+/gi, keyed: true },
 ];
@@ -33,7 +34,7 @@ export const INDEXNOW_KEY_FILE = /^public\/[0-9a-f]{32}\.txt$/;
  */
 export const TEST_FIXTURE_PATH = /^(?:scripts\/__tests__\/|src\/lib\/__tests__\/|scripts\/[\w-]+\/fixtures\/)/;
 export const PLACEHOLDER_VALUE = /^(?:test|dummy|example|planted[_a-z0-9]*|raw_secret|[A-Z]{1,3}_SECRET)$/;
-const keyedValue = (match) => match.replace(/^[?&]?[\w-]+\s*=\s*/, "");
+const keyedValue = (match) => match.replace(/^(?:&amp;|\\u0026|[?&])?[\w-]+\s*=\s*/, "");
 // CLIENT_ID(2026-09-27): 데이터랩 키 파일의 클라이언트 ID 도 비밀값처럼 찾는다(짝인 …SECRET 은 원래 규칙에 걸린다)
 export const SECRET_ENV_NAME = /(?:^|_)(?:KEY|SECRET|TOKEN|PASSWORD|OC|CLIENT_ID)$/i;
 const TEXT_EXT = /\.(?:html?|js|mjs|cjs|json|rsc|body|meta|txt|xml|css|map|md|log|jsonl|ts|tsx)$/i;
@@ -87,16 +88,16 @@ function git(repo, args) {
   return execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", maxBuffer: 256 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
 }
 
-/** git diff 의 추가 줄 → 파일별 텍스트 */
+/** git diff 의 추가 줄 → 파일별 텍스트. '+++' 는 머리글에서만 파일 이름이다('++' 로 시작하는 줄을 추가해도 '+++' 가 된다). */
 export function addedLinesByFile(diffText) {
   const out = new Map();
   let file = "";
+  let inHunk = false;
   for (const line of diffText.split("\n")) {
-    if (line.startsWith("+++ ")) {
-      file = line.slice(4).replace(/^b\//, "").trim();
-      continue;
-    }
-    if (line.startsWith("+") && !line.startsWith("+++")) out.set(file, `${out.get(file) ?? ""}${line.slice(1)}\n`);
+    if (line.startsWith("diff --")) inHunk = false;
+    else if (line.startsWith("@@")) inHunk = true;
+    else if (!inHunk && line.startsWith("+++ ")) file = line.slice(4).replace(/^b\//, "").trim();
+    else if (inHunk && line.startsWith("+")) out.set(file, `${out.get(file) ?? ""}${line.slice(1)}\n`);
   }
   return out;
 }
@@ -121,9 +122,10 @@ function* walkFiles(dir, skip = () => false) {
 export function runScan({ repo, base, trendHome, includeNext = true, nextDir = ".next-qa", env = process.env }) {
   const envSecrets = collectEnvSecrets(env);
   const hits = [];
-  const diff = git(repo, ["diff", "--unified=0", "--no-color", "--no-ext-diff", base]);
+  // quotepath=false · -z — 한글 파일 이름이 "\355…" 꼴로 바뀌면 새 파일을 열지 못하고 조용히 건너뛴다
+  const diff = git(repo, ["-c", "core.quotepath=false", "diff", "--unified=0", "--no-color", "--no-ext-diff", base]);
   for (const [file, text] of addedLinesByFile(diff)) hits.splice(hits.length, 0, ...scanText(text, { file, envSecrets }));
-  const untracked = git(repo, ["ls-files", "--others", "--exclude-standard"]).split("\n").map((s) => s.trim()).filter(Boolean);
+  const untracked = git(repo, ["ls-files", "-z", "--others", "--exclude-standard"]).split("\0").filter(Boolean);
   for (const file of untracked) {
     const abs = join(repo, file);
     try {

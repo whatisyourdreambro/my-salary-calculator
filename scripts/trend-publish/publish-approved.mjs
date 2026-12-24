@@ -37,6 +37,7 @@ import {
   kstToday,
   loadConfig,
   pendingDecisions,
+  pilotVerdictOf,
   readFlags,
   readJsonl,
   readTypesConstants,
@@ -288,7 +289,7 @@ export async function main(argv = process.argv, deps = defaultDeps()) {
     cloudPagesReady: true, // pagesPublicationReadiness above verified the remote cloud switch and workflow
     today,
     flags,
-    calendarBlocks: ((b) => (kind === "update" ? updateCalendarBlocks(b) : b))(calendarBlocks(today, readJson(join(wt, "scripts/trend-publish/calendar.json"), {}), readJson(join(home, "calendar.local.json"), {}), decisions.some((d) => d.decision === "pilot-verdict" && d.value === "continue"), consts.firstPublishNotBefore)),
+    calendarBlocks: ((b) => (kind === "update" ? updateCalendarBlocks(b) : b))(calendarBlocks(today, readJson(join(wt, "scripts/trend-publish/calendar.json"), {}), readJson(join(home, "calendar.local.json"), {}), pilotVerdictOf(decisions), consts.firstPublishNotBefore)),
     capReasons: draft ? capViolations(today, ledger, wtConfig.caps, { cluster: draft.cluster, primaryUrl: primary.url, primarySha: primary.sha256, slug }, consts.hardCaps) : [],
     pending: pendingDecisions(today, ledger, decisions),
     manualPurgeAck: argv.includes("--manual-purge-ack"),

@@ -1,5 +1,5 @@
 {
-  "_note": "공식 근거를 2026-09-26 에 직접 확인한 일정만 둔다. 후보 발표일이 같은 클러스터 일정 창(start~end) ±7일 안이면 +10점, 오늘부터 14일 안에 걸치면 보고서 '다가오는 공식 일정'에 표시. recurrence: yearly(MM-DD) · once(YYYY-MM-DD) · dates(날짜 목록). 확인 못 한 일정은 dropped 에 사유와 함께 두고 점수에 쓰지 않는다.",
+  "_note": "공식 근거를 직접 확인한 일정만 둔다(확인일은 항목마다 verifiedAt). 후보 발표일이 같은 클러스터 일정 창(start~end) ±7일 안이면 +10점, 오늘부터 14일 안에 걸치면 보고서 '다가오는 공식 일정'에 표시. recurrence: yearly(MM-DD) · once(YYYY-MM-DD) · dates(날짜 목록). 확인 못 한 일정은 dropped 에 사유와 함께 두고 점수에 쓰지 않는다.",
   "events": [
     {
       "id": "minimum-wage-decision",
@@ -109,16 +109,37 @@
       "basis": "한국은행 '통화정책방향 결정회의 일정 및 자료'(2026년 목록) — /portal/ 경로는 robots 허용",
       "sourceUrl": "https://www.bok.or.kr/portal/singl/crncyPolicyDrcMtg/listYear.do?mtgSe=A&menuNo=200755",
       "verifiedAt": "2026-09-26"
+    },
+    {
+      "id": "bok-policy-rate-2027",
+      "cluster": "bok-base-rate",
+      "name": "한국은행 통화정책방향 결정회의(2027년)",
+      "recurrence": "dates",
+      "dates": ["2027-01-14", "2027-02-25", "2027-04-09", "2027-05-27", "2027-07-15", "2027-08-26", "2027-10-15", "2027-11-25"],
+      "basis": "한국은행 2026-10-29 보도자료 '2027년 금융통화위원회 정기회의 개최 및 의사록 공개 예정일정'(날짜는 첨부 문서 — 투데이코리아 https://www.todaykorea.co.kr/news/articleView.html?idxno=407831 · 서울경제 https://www.sedaily.com/article/20107758 보도와 대조)",
+      "sourceUrl": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?nttId=11066075&menuNo=201265",
+      "verifiedAt": "2026-12-25"
+    },
+    {
+      "id": "year-end-tax-simplified-2027",
+      "cluster": "year-end-tax",
+      "name": "2026년 귀속 연말정산 간소화 서비스 개통(2027년 1월 15일)",
+      "recurrence": "once",
+      "start": "2027-01-15",
+      "end": "2027-01-15",
+      "basis": "국세청 2026-12-16 보도자료(간소화 서비스 2027.1.15.(금) 개통)",
+      "sourceUrl": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780",
+      "verifiedAt": "2026-12-25"
     }
   ],
   "dropped": [
     {
-      "name": "연말정산 간소화 서비스 개통(1월 15일)",
-      "reason": "법령에 날짜 규정이 없고, 국세청 보도자료 목록은 검색·페이지 이동이 POST 양식이라(자동 양식 제출 금지) 2026-09-26 검증에서 공식 페이지를 확인하지 못함. 운영자가 매년 1월 국세청 보도자료 링크로 확인한 뒤 events 에 추가할 것."
+      "name": "연말정산 간소화 서비스 개통(2028년 이후)",
+      "reason": "법령에 날짜 규정이 없어 해마다 국세청 보도자료(보통 12월 중순)로 확인해야 한다. 2027년 1월분은 events 에 있음 — 다음 해분은 발표 뒤 추가할 것."
     },
     {
-      "name": "한국은행 2027년 통화정책방향 결정회의 일정",
-      "reason": "2026-09-26 기준 2026년 목록만 확인. 2027년 일정이 공개되면 같은 페이지(연도 선택)에서 확인 후 dates 에 추가할 것."
+      "name": "한국은행 2028년 통화정책방향 결정회의 일정",
+      "reason": "한국은행이 해마다 10월 말쯤 보도자료로 공개한다(2027년분은 2026-10-29). 공개되면 확인 후 새 항목으로 추가할 것."
     }
   ]
 }

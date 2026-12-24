@@ -30,6 +30,10 @@ export const TARGET_STATUTES = [
   "국민연금법",
   "국민건강보험법",
   "공무원보수규정",
+  "공무원수당 등에 관한 규정",
+  "고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률",
+  "노인장기요양보험법",
+  "종합부동산세법",
   "남녀고용평등과 일·가정 양립 지원에 관한 법률",
   "근로자퇴직급여 보장법",
 ];
@@ -60,12 +64,15 @@ export function minusDays(ymd, n) {
   return d.toISOString().slice(0, 10);
 }
 
+/** 한 번에 받는 건수(DRF 상한 100) */
+const PAGE_SIZE = 100;
+
 export function buildLawDrfUrl(oc, todayYmd) {
   const q = new URLSearchParams({
     OC: oc,
     target: "law",
     type: "XML",
-    display: "100",
+    display: String(PAGE_SIZE),
     sort: "ddes",
     ancYd: `${compact(minusDays(todayYmd, 7))}~${compact(todayYmd)}`,
   });
@@ -119,5 +126,8 @@ export async function runLawDrf({ http, env, today, siteIndex }) {
         : `${r.name} 공포(${r.promulgatedAt}) — 언급 페이지 없음, 관찰`,
     });
   }
-  return { status: "ok", note: `목록 ${rows.length}건 중 대상 ${items.length}건`, items, ms: res.ms, rows: rows.length };
+  // 연말처럼 일주일 공포가 100건을 넘으면 나머지는 받지 못한다(요청 상한 때문에 1회만 조회) — 조용히 빠뜨리지 않고 알린다
+  const total = Number(/<totalCnt>\s*(\d+)\s*<\/totalCnt>/i.exec(res.text)?.[1] ?? rows.length);
+  const missed = total > PAGE_SIZE ? ` · 전체 ${total}건 중 최근 ${PAGE_SIZE}건만 확인 — 나머지는 law.go.kr 최신공포법령에서 직접 볼 것` : "";
+  return { status: "ok", note: `목록 ${rows.length}건 중 대상 ${items.length}건${missed}`, items, ms: res.ms, rows: rows.length };
 }

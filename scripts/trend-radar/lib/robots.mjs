@@ -1,5 +1,5 @@
 // scripts/trend-radar/lib/robots.mjs
-// 공용 robots.txt 판정 — 레이어·발행기·감시기가 같이 쓴다.
+// 공용 robots.txt 판정 — 레이더·발행기·감시기가 같이 쓴다.
 // 최소 파서(RFC 9309 핵심만):
 //   · User-agent 그룹. 우리 토큰(moneysalary-radar)과 정확히 같은 그룹이 있으면 그것, 없으면 '*'.
 //     같은 에이전트 그룹이 여러 개면 합친다. 'User-agent : *'(콜론 앞 공백)·행 끝 '# 주석'도 허용.
@@ -51,7 +51,7 @@ export function parseRobots(text) {
 
 function encodePattern(p) {
   // 비ASCII 문자만 퍼센트 인코딩(URL.pathname 과 같은 표기로 맞춤). *, $ 는 그대로 둔다.
-  return p.replace(/[^\x21-\x7e]/g, (ch) => encodeURIComponent(ch));
+  return p.replace(/[^\x21-\x7e]/gu, (ch) => encodeURIComponent(ch));
 }
 
 /** robots 패턴 → 정규식(앞에서부터 일치). */

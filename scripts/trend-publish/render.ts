@@ -10,7 +10,7 @@
 //   - 생성 소스에 verify:tax 감시 리터럴이 남으면 거부(exit 1)
 //   --today: 발행일·수정일을 오늘(KST, 또는 준 날짜)로. --update: 발행일은 원장 값 유지, 수정일만 오늘.
 //   --retire: 월별 파일에서 항목 제거 + next.config.mjs 에 /guides/<slug> → 허브 308 한 건 + 원장 status retired.
-// 종료 코드: 0 성공 · 1 초안·정책 오류 · 2 인프라 오류.
+// 종료 코드: 0 성공 · 1 오류(초안·정책·파일 — 아무것도 반영하지 않는다).
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
