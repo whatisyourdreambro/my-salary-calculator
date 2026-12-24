@@ -93,6 +93,7 @@ export default function SalarySlipPage() {
  setSalaryInput(num ? Number(num).toLocaleString('ko-KR') : "");
  }}
  maxLength={12}
+ readOnly={isPrinting} // 만드는 2초 사이에 지우면 0원 명세서가 나온다
  className="toss-input"
  placeholder="60,000,000"
  />
