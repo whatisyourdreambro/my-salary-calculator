@@ -154,10 +154,10 @@ export default function YearEndBonusClient({ scenarios }: { scenarios: Scenario[
                 <div className="col-span-3 text-right text-faint-blue tabular-nums">
                   연 {toEok(r.salary)}
                 </div>
-                <div className="col-span-3 text-right text-rose-500 tabular-nums">
+                <div className="relative col-span-3 text-right text-rose-500 tabular-nums">
                   <span className="sr-only">성과급 {toEok(r.bonus)}에서 공제 </span>-{toEok(r.totalDeduction)}
                 </div>
-                <div className="col-span-3 text-right font-black text-electric tabular-nums">
+                <div className="relative col-span-3 text-right font-black text-electric tabular-nums">
                   <span className="sr-only">실수령 </span>{toEok(r.netBonus)}
                 </div>
               </div>

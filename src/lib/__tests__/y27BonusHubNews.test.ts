@@ -67,3 +67,12 @@ describe("연말 성과급·추석 상여 문구", () => {
     expect(page).not.toContain(" · 2026 조사 발표 시 갱신");
   });
 });
+
+describe("삼성 임금협상 쟁점 카드 (검토 2026-12-25)", () => {
+  const page = read("src/app/samsung-negotiation-2026/page.tsx");
+  it("근거 없는 가입률 추정과 OPI 재원 오기가 돌아오지 않는다", () => {
+    expect(page).not.toMatch(/가입률 약 25%|DS부문 영업이익 기반|노조 7~9% 요구/);
+    expect(page).toContain("초과이익 20%가 재원");
+    expect(page).toContain("노조 7% 요구 vs 사측 6.2% 제시");
+  });
+});

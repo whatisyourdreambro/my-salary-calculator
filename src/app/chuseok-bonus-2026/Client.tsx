@@ -3,7 +3,7 @@
 // 추석 상여금 실수령 미니 계산기 — 연봉·상여금 2입력.
 // 세금 로직은 공용 모듈 bonusTaxCalc(calcBonusNet) 재사용:
 // 한계세율 방식 소득세 + 4대보험(연금 상한 자동 처리).
-// 연봉·상여금을 직접 넣는 계산은 /calc/holiday-bonus 로 링크 유도.
+// 설·추석 공용 계산기 /calc/holiday-bonus 로 링크.
 
 import { useMemo, useState } from "react";
 import Link from "@/components/AppLink";
@@ -109,7 +109,7 @@ export default function ChuseokBonusClient() {
         href="/calc/holiday-bonus"
         className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-electric hover:underline"
       >
-        연봉·상여금 금액을 직접 넣는 계산기
+        설·추석 명절 상여금 계산기
         <ArrowRight className="w-4 h-4" />
       </Link>
     </section>
