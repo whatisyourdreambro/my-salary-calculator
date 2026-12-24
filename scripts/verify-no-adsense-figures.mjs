@@ -4,8 +4,9 @@
 // The AdSense Terms of Service confidentiality clause (약관 비밀유지(Confidentiality) 조항) treats them
 // as Google Confidential Information; only gross payments may be disclosed. Keep raw numbers in the
 // operator's private notes outside the repository.
-// Scope: docs/**, scripts/**, .github/** and root *.md are scanned in full. src/** is scanned in its
-// comments only (JS/TS/JSX/TSX line and block comments, JSX {/* */} comments, CSS comments) — string
+// Scope: every tracked text file outside src/** is scanned in full (binary formats, vendor/** and
+// package-lock.json excepted), and so are notes and tools kept inside src/** (.md, .txt, .py). The
+// rest of src/** is scanned in its comments only (JS/TS/JSX/TSX line and block comments, JSX {/* */} comments, CSS comments) — string
 // literals, templates and JSX text there are page content. A cheap superset pass (every '//' to the end
 // of its line and every block comment) runs first; only a src file with a hit in that pass is parsed
 // with the TypeScript parser, so '//' inside a string, URL, regex literal or JSX text is never taken
@@ -24,10 +25,12 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SELF_TEST = 'scripts/__tests__/adsense-figure-guard.test.mjs';
 export const MARKER = 'adsense-figure-ok';
-const SCOPE = /^(docs\/|scripts\/|\.github\/|[^/]+\.md$)/;
+const SRC = /^src\//;
+const SRC_NOTES = /^src\/.+\.(?:mdx?|txt|py)$/i;
 const SRC_COMMENTS = /^src\/.+\.(?:[cm]?[jt]sx?|css)$/i;
 const EXCLUDE = /(^|\/)(package-lock\.json|node_modules\/)|^vendor\//;
-const TEXT = /\.(md|mdx|txt|csv|tsv|json|jsonc|ya?ml|mjs|cjs|js|ts|tsx|html)$/i;
+// Listing the binary formats, not the text ones, keeps a new kind of text file inside the guard.
+const BINARY = /\.(?:png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|gz|tgz|zip|pdf|mp4|bin)$/i;
 export const AFFILIATE_ROW = /\bCPA\b|LinkPrice|링크프라이스|쿠팡|Coupang/i;
 const N = String.raw`\d[\d,]*(?:\.\d+)?`;
 const DEC = String.raw`\d+\.\d+`;
@@ -153,12 +156,17 @@ export function scanRepo(root = ROOT) {
   const files = execFileSync('git', ['-C', root, 'ls-files', '-z'], { maxBuffer: 1 << 28 })
     .toString('utf8').split('\0').filter(f => f && !EXCLUDE.test(f) && f !== SELF_TEST);
   const out = [];
+  let scanned = 0;
   for (const f of files) {
-    const full = SCOPE.test(f) && TEXT.test(f);
+    const full = SRC.test(f) ? SRC_NOTES.test(f) : !BINARY.test(f);
     if (!full && !SRC_COMMENTS.test(f)) continue;
-    let text; try { text = readFileSync(path.join(root, f), 'utf8'); } catch { continue; }
+    let text;
+    try { text = readFileSync(path.join(root, f), 'utf8'); }
+    catch (error) { if (error.code === 'ENOENT') continue; throw error; } // deleted but still tracked
+    scanned++;
     for (const h of full ? scanText(text) : scanComments(text, f)) out.push({ file: f, ...h });
   }
+  if (!scanned) throw new Error(`[adsense-figures] 검사할 추적 파일이 없습니다: ${root}`);
   return out;
 }
 

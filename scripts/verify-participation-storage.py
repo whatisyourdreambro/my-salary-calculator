@@ -8,6 +8,9 @@ import re
 import sqlite3
 import tempfile
 
+if not __debug__:  # python -O / PYTHONOPTIMIZE strips every assert, so nothing would be checked.
+    raise SystemExit("Run without -O and PYTHONOPTIMIZE: these checks are assert statements.")
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SCHEMA = "\n".join((ROOT / name).read_text(encoding="utf-8") for name in (
     "migrations/0001_private_contact.sql", "migrations/0002_fixed_feedback.sql",
@@ -116,6 +119,10 @@ print("PASS: private opinions, replay, conflict, IP/global limits, health gate, 
 
 REACTIONS = statements("reactionSql")
 MAINTENANCE = statements("participationMaintenanceSql")
+# A renamed or added statement must be exercised below, not silently ignored.
+assert set(REACTIONS) == {"reserveRate", "insertReaction", "countAccepted", "receipt"}
+assert set(MAINTENANCE) == {"deleteContact", "deletePrivateFeedback", "deleteOpinions", "deleteReactions",
+                            "deleteRate", "deleteDailyUsage", "snapshot", "health"}
 
 
 def react(db, receipt, bucket="reaction-hmac", limit=1000):

@@ -8,10 +8,12 @@ const excludedDirs = new Set(['node_modules', '.git', '.next', '.next-qa', '.ope
   '.claude', '.codex', 'apps', 'coverage', '.lighthouseci', 'lhci-report', '__pycache__']);
 const managed = new Set(['scripts/ad-depth-audit.mjs', 'scripts/qa-calculator-experience.mjs', 'scripts/qa-focus-input.mjs', 'scripts/qa-interaction-states.mjs', 'scripts/qa-screen-reader.mjs', 'scripts/qa-money-check.mjs', 'scripts/qa-pages-navigation.mjs', 'scripts/__tests__/qa-saved-recalculation.mjs']);
 const infrastructure = new Set(['scripts/lib/qa-safety.cjs', 'scripts/verify-qa-safety.mjs', 'scripts/__tests__/qa-safety.test.mjs']);
-const executable = /\.(?:[cm]?js|[cm]?ts|tsx|py|ps1|sh)$/i;
-const driverImport = /(?:from\s*|require\s*\(|import\s*\()\s*['"][^'"\r\n]*(?:playwright|puppeteer|selenium|chrome-launcher|lighthouse)[^'"\r\n]*['"]|\bfrom\s+(?:playwright|selenium)\b/;
+const executable = /\.(?:[cm]?js|jsx|[cm]?ts|tsx|py|ps1|sh)$/i;
+const driverImport = /(?:from\s*|require\s*\(|import\s*\()\s*['"][^'"\r\n]*(?:playwright|puppeteer|selenium|chrome-launcher|lighthouse)[^'"\r\n]*['"]|\b(?:from|import)\s+(?:playwright|selenium)\b/;
 const driverSpecifier = /['"](?:[^'"\r\n]*[/\\])?(?:playwright(?:-core)?|puppeteer(?:-core)?|chrome-launcher|selenium-webdriver|lighthouse)['"]/;
 const directLaunch = /\b(?:chromium|firefox|webkit|puppeteer)\s*\.\s*(?:launch|connect|connectOverCDP|launchPersistentContext)\s*\(|\bconnect_over_cdp\s*\(|\bwebdriver\.(?:Chrome|Firefox|Edge)\s*\(/;
+// A hand-started Chrome (spawn + CDP socket) needs no driver package, so look for its switches too.
+const rawChromeSwitch = /--(?:headless|remote-debugging-(?:port|pipe))\b/;
 const retired = /(?:^|\n)throw new Error\("Archived browser audit disabled\./;
 const violations = [];
 const counts = { scannedExecutableFiles: 0, retiredBrowserScripts: 0, guardedBrowserScripts: 0, guardedProductionHttpScripts: 0 };
@@ -33,9 +35,9 @@ function walk(directory) {
       if (prefix) violations.push(`${relative}: retired stop is not the first statement`);
       counts.retiredBrowserScripts++; continue;
     }
-    if (!driverImport.test(code) && !driverSpecifier.test(code) && !directLaunch.test(code) && !managed.has(relative)) continue;
+    if (!driverImport.test(code) && !driverSpecifier.test(code) && !directLaunch.test(code) && !rawChromeSwitch.test(code) && !managed.has(relative)) continue;
     if (managed.has(relative) && code.includes('launchQaBrowser(') && code.includes('assertLocalQaTarget(')
-        && !directLaunch.test(code)) { counts.guardedBrowserScripts++; continue; }
+        && !directLaunch.test(code) && !rawChromeSwitch.test(code)) { counts.guardedBrowserScripts++; continue; }
     violations.push(`${relative}: unmanaged browser launcher/import; use qa-safety.cjs and review the maintained allowlist`);
   }
 }
