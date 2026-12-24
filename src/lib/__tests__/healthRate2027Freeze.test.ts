@@ -118,7 +118,7 @@ describe("2027 건강보험료율 동결 확정 (건정심 2026-09-08)", () => {
     expect(rates).toContain('status: "확정 — 2026-10-30 장기요양위원회 의결"');
     expect(rates).toContain("미확정(2026 기준 준용):</strong> 산재·고용보험");
     expect(rates).toContain('status: "미확정 — 2027 요율은 통상 12월 고용노동부 고시, 확정 시 갱신"');
-    expect(flat(TABLE_LAYOUT)).toContain("미확정(2026 기준 준용):</strong>{\" \"} 고용보험(인상안 심의 중)");
+    expect(flat(TABLE_LAYOUT)).toContain("미확정(2026 기준 준용):</strong>{\" \"} 고용보험(인상안 공포 전)");
     // 확정 전(2026-08-30~10-31)에 쓰던 '장기요양 = 미확정·2026 준용' 문구가 2027 페이지 7곳에 남지 않는다
     const staleLtc = [
       "13.14% (2026 준용)",
@@ -157,10 +157,10 @@ describe("2027 건강보험료율 동결 확정 (건정심 2026-09-08)", () => {
     expect(hits).toEqual([]);
 
     const rates = flat(RATES_PAGE);
-    expect(rates).toContain('status: "인상안 심의 — 2027 실업급여 2.0%(근로자 1.0%), 법령 개정 전"');
+    expect(rates).toContain('status: "인상안 예고 — 2027 실업급여 2.0%(근로자 1.0%), 법령 개정 전"');
     expect(rates).toContain("미확정(2026 기준 준용):</strong> 산재·고용보험");
     expect(rates).toContain("고용보험위원회");
-    expect(flat(TABLE_LAYOUT)).toContain("고용보험(인상안 심의 중)");
+    expect(flat(TABLE_LAYOUT)).toContain("고용보험(인상안 공포 전)");
     // 인상안은 아직 법령 개정 전 — 계산 정본은 현행 0.9% 유지 (위 '2026 준용 유지' 단언과 짝)
     expect(NET_SALARY_RATES_2027.employment).toBe(0.009);
   });

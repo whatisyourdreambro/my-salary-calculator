@@ -123,12 +123,12 @@ export const SEASONAL_LINKS_OCT: SeasonalLinkSet = {
 // 제목(390px 폰에서 2줄)·허브 설명·신용카드 설명을 지금 문구 폭 이하로. 규칙은 r5SeasondecWidths.test.ts (사이트 글꼴 폭 모델).
 // 2026-12-25 (YEARSWITCH-03): JAN 은 손으로만 켜지므로 1월 1일을 넘겨도 맞는 말로 — '12월'·'12/31'·'내년' 을 뺐다.
 export const SEASONAL_LINKS_DEC: SeasonalLinkSet = {
-  heading: "연말정산 준비 — 이번 시즌 체크리스트",
+  heading: "연말정산 마감 전 — 시즌 체크리스트",
   links: [
     {
       href: "/year-end-tax-2027",
       title: "연말정산 2027 총정리 허브 (2026년 귀속)",
-      description: "단계별 로드맵 — 일정 점검",
+      description: "단계별 로드맵 — 점검",
     },
     {
       href: "/calc/samsung-bonus",

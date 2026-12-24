@@ -269,8 +269,8 @@ describe("12월 세트(DEC) — 12/1 자동 전환 때 지금 세트(OCT)보다 
       ["desc", "총급여 25% 문턱 넘겼나? 연말 결제수단별 공제율·한도 확인", SEASONAL_LINKS_DEC.links[2].description],
     ];
     for (const [kind, before, after] of changed) expect(total(after, kind)).toBeLessThan(total(before, kind));
-    expect(SEASONAL_LINKS_DEC.heading).toBe("연말정산 준비 — 이번 시즌 체크리스트");
-    expect(SEASONAL_LINKS_DEC.links[0].description).toBe("단계별 로드맵 — 일정 점검");
+    expect(SEASONAL_LINKS_DEC.heading).toBe("연말정산 마감 전 — 시즌 체크리스트");
+    expect(SEASONAL_LINKS_DEC.links[0].description).toBe("단계별 로드맵 — 점검");
     for (const s of setTexts(SEASONAL_LINKS_DEC)) expect(s).not.toMatch(/12월|12\/31|내년|올해/);
     expect(SEASONAL_LINKS_DEC.links[2].description).toBe(SEASONAL_LINKS_OCT.links[2].description);
   });
