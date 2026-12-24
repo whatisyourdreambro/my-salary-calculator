@@ -270,7 +270,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 45000,
   "lang": "ko",
-  "contentChars": 5395
+  "contentChars": 5385
  },
  {
   "slug": "car-tax-annual-payment",
@@ -286,7 +286,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 52000,
   "lang": "ko",
-  "contentChars": 5003
+  "contentChars": 5001
  },
  {
   "slug": "real-estate-tax-comprehensive",
