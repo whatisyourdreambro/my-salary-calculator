@@ -1,12 +1,12 @@
 // 2026-12-25 연말정산 쪽 새해 준비 — 국세청 2026-12-16 일정(간소화 1/15 등)과 공포된 세법(2026-12-22) 문구 가드.
 // 1) 여섯 쪽·허브 자료에 해가 바뀌면 틀리는 말(올해·작년·예년 기준)과 통과 전 표현이 남지 않는다.
 // 2) 새 날짜 FAQ·공제 종료 안내는 마지막 광고 태그보다 아래에만 있다.
-// 3) 광고 위 문구는 종전보다 길지 않다(글자 폭 실측은 커밋 때 확인).
+// 광고 위 문구의 폭·줄 수는 여기서 검사하지 않는다(커밋 때 글꼴 폭 계산으로 확인).
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { YEAR_END_CALENDAR, YEAR_END_STEPS } from "@/data/yearEndTaxHub";
+import { YEAR_END_CALENDAR, YEAR_END_REFORM_2027, YEAR_END_STEPS } from "@/data/yearEndTaxHub";
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8").replace(/\r\n/g, "\n");
 /** 주석을 뺀 소스 */
@@ -25,7 +25,7 @@ const AD_TAG = /<(HomeTopAd|InArticleAd|CalcResultAd|GuideMidAd|MultiplexAd|Coup
 describe("연말정산 쪽 — 새해 앞뒤 모두 맞는 문구", () => {
   it.each(PAGES)("%s: 상대 연도·통과 전 표현 없음", (file) => {
     const src = code(file);
-    for (const stale of ["올해", "작년", "내년", "예년 기준", "정부안", "국회 통과 시", "국회 통과 필요", "세제개편안", "1,200만원"]) {
+    for (const stale of ["올해", "작년", "내년", "예년 기준", "이번 정산", "정부안", "국회 통과 시", "국회 통과 필요", "세제개편안", "1,200만원"]) {
       expect(src, stale).not.toContain(stale);
     }
   });
@@ -35,6 +35,12 @@ describe("연말정산 쪽 — 새해 앞뒤 모두 맞는 문구", () => {
     expect(YEAR_END_CALENDAR[2]).toMatchObject({ period: "1월 15일(금)", event: "간소화 서비스 개통" });
     expect(YEAR_END_CALENDAR[4].note).toContain("4월 9일");
     expect(YEAR_END_STEPS.find((s) => s.id === "preview")?.desc).toContain("12월 18일에 끝났습니다");
+  });
+
+  it("개정 표: 청년 월세 17%의 총급여 조건과 주담대 실거주 예외를 빼지 않는다", () => {
+    const after = (item: string) => YEAR_END_REFORM_2027.rows.find((r) => r.item === item)?.after ?? "";
+    expect(after("월세 세액공제")).toContain("총급여 8,000만원 이하 청년은 2029년 지급분까지 17%");
+    expect(after("주택담보대출 이자 소득공제")).toContain("취학·질병 요양·근무 사정은 예외");
   });
 });
 

@@ -199,7 +199,7 @@ export default function YearEndTaxChecklistPage() {
  <h3 className="font-black text-navy text-base mb-2">12월 31일이 마감</h3>
  <p className="text-sm text-muted-blue leading-relaxed">
  2027년에 낸 돈은 2026년 귀속에 들어가지 않습니다.{" "}
- <strong>연금저축·IRP</strong>는 금융회사 마감 시각 전에 입금하세요.
+ <strong>연금저축·IRP</strong> 입금 마감은 금융회사마다 다릅니다.
  </p>
  </div>
  </div>
