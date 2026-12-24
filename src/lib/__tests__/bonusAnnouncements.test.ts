@@ -53,7 +53,7 @@ vi.mock("next/navigation", () => ({
  */
 const BASE_DESC: Record<BonusAnnouncementKey, string> = {
   "samsung-bonus":
-    "삼성전자 OPI(초과이익성과급)·TAI(목표달성장려금) 계산기. 기존 OPI1·DS 특별경영성과급(OPI2) 합산 세후 실수령액과 2026 상반기 TAI 메모리 100%, RSU 매도까지 추정합니다. 개인 지급 확정액은 아닙니다.",
+    "삼성전자 OPI(초과이익성과급)·TAI(목표달성장려금) 계산기. 기존 OPI1·DS 특별경영성과급(OPI2) 합산 세후 실수령액과 2026 하반기 TAI 메모리 100%, RSU 매도까지 추정합니다. 개인 지급 확정액은 아닙니다.",
   "sk-hynix-bonus":
     "SK하이닉스 성과급(PS)은 영업이익 10%가 재원이고 2026년분부터 현금 50%·자사주 50%로 지급됩니다(9/16 가결). 영업이익·연봉을 넣으면 PS·PI 세후 예상액을 계산합니다. 2026 상반기 PI 150% 확정.",
   "hyundai-bonus":

@@ -2,12 +2,12 @@
 //
 // 삼성디스플레이 성과급 계산기 — 삼성 계열 공통 OPI + TAI 이원 구조.
 // OPI: 2025년 실적분 연봉의 36% (전 사업부 공통, 2026-01-30 지급) / 2024년 실적분 40%
-// TAI: 2025년 하반기 대형·중소형 모두 월 기본급의 50% (2025-12-24 지급)
-// TAI: 2026년 상반기 대형 75%·중소형 100% (뉴스핌·헤럴드경제 2026-07-06 — 2026-11-18 R4 RL-16 CB-04, 접힌 FAQ 만;
-//   두 기사의 '8일 지급'은 삼성전자 문단이라 삼성디스플레이 지급일로 쓰지 않음)
-// 참고(2026-11-18 확인, 광고 위라 아직 고치지 않음): 2025년 상반기 TAI 는 중소형·본사 100%·대형 75% 로 보도됐다(뉴시스 2025-07-04).
-//   표 마지막 행·표 각주·출처 줄의 '2025 상반기 확정치 보도 미확보·SBS Biz 전망' 문구는 다음 측정 슬롯에서 정정 후보.
-// 출처: 연합뉴스·디지털타임스 2026-01-28, 뉴시스 2025-12-22, SBS Biz 2025-07-01
+// TAI: 2026년 하반기 대형 75%·중소형 100% (연합뉴스 2026-12-22 https://www.koreancenter.or.kr/news/articleView.html?idxno=1457898 ·
+//   딜사이트경제TV 2026-12-22 https://news.dealsitetv.com/articles/180394)
+// TAI: 2026년 상반기 대형 75%·중소형 100% (뉴스핌·헤럴드경제 2026-07-06)
+//   기사의 '8일 지급'·'24일 지급'은 삼성전자 문단이라 삼성디스플레이 지급일로 쓰지 않는다(지급 월만 적는다).
+// TAI: 2025년 하반기 대형·중소형 모두 50% (뉴시스·더팩트 2025-12-22) — 접힌 FAQ 의 지난 기록
+// OPI: 연합뉴스·디지털타임스 2026-01-28
 
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
@@ -36,7 +36,7 @@ const PAGE_PATH = "/calc/samsung-display-bonus";
 const PAGE_TITLE = "삼성디스플레이 성과급 계산기 2026";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
-  "삼성디스플레이 성과급 계산기. OPI(2025년 실적분 연봉의 36%, 전 사업부 공통) + TAI(월 기본급 %, 반기별) 합산. 본인 연봉만 입력하면 세전·세후 실수령액이 즉시. 연합뉴스·뉴시스 보도 기준 2026 최신.";
+  "삼성디스플레이 성과급 계산기. OPI(2025년 실적분 연봉의 36%, 전 사업부 공통) + TAI(월 기본급 %, 반기별) 합산. 본인 연봉을 넣으면 세전·세후 실수령액을 바로 계산합니다. 2026년 하반기 TAI는 대형 75%·중소형 100%(연합뉴스 보도).";
 
 const FAQ_ITEMS = [
   {
@@ -52,7 +52,7 @@ const FAQ_ITEMS = [
   {
     question: "TAI는 최근 얼마나 나왔나요?",
     answer:
-      "2026년 상반기 TAI는 대형사업부 월 기본급의 75%, 중·소형사업부 100%로 책정됐다고 보도됐습니다(뉴스핌·헤럴드경제 2026-07-06). 직전 2025년 하반기 TAI는 대형·중소형 모두 50%였습니다(더팩트 2025-12-22). 본 계산기는 상·하반기 %를 각각 조정할 수 있습니다.",
+      "2026년 하반기 TAI는 대형사업부 월 기본급의 75%, 중·소형사업부 100%로 보도됐습니다(연합뉴스·딜사이트경제TV 2026-12-22). 2026년 상반기 TAI는 대형사업부 월 기본급의 75%, 중·소형사업부 100%로 책정됐다고 보도됐습니다(뉴스핌·헤럴드경제 2026-07-06). 직전 2025년 하반기 TAI는 대형·중소형 모두 50%였습니다(더팩트 2025-12-22). 본 계산기는 상·하반기 %를 각각 조정할 수 있습니다.",
   },
   {
     question: "삼성전자 성과급과 무엇이 다른가요?",
@@ -77,7 +77,7 @@ const FAQ_ITEMS = [
   {
     question: "이 계산기 결과를 어디까지 신뢰할 수 있나요?",
     answer:
-      "연합뉴스·디지털타임스(2026-01-28)·뉴시스(2025-12-22)·SBS Biz(2025-07-01) 공개 보도 기반 추정 모델입니다. 실제 지급은 본인 사업부·평가·근속·기본급 산정 방식에 따라 차이가 날 수 있으며, 2026년 실적분(2027년 1월 지급 예정) OPI는 미확정입니다. 정확한 본인 케이스는 사내 시스템에서 확인하세요.",
+      "연합뉴스(2026-01-28·2026-12-22)·디지털타임스(2026-01-28)·뉴스핌(2026-07-06) 공개 보도 기반 추정 모델입니다. 실제 지급은 본인 사업부·평가·근속·기본급 산정 방식에 따라 차이가 날 수 있으며, 2026년 실적분(2027년 1월 지급 예정) OPI는 미확정입니다. 정확한 본인 케이스는 사내 시스템에서 확인하세요.",
   },
 ];
 
@@ -121,7 +121,7 @@ export default function SamsungDisplayBonusPage() {
           <header className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Monitor className="w-3.5 h-3.5" />
-              2026-01 OPI 36% 확정 · 2025 하반기 TAI 50%
+              2026-01 OPI 36% · 2026 하반기 TAI 75·100%
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
               삼성디스플레이 성과급 계산기 <span className="text-primary">2026</span>
@@ -191,14 +191,14 @@ export default function SamsungDisplayBonusPage() {
                     <td className="py-2">연합뉴스 2026-01-28 (전년 수치 인용)</td>
                   </tr>
                   <tr className="border-b border-canvas-deep">
-                    <td className="py-2 pr-4">TAI 2025년 하반기 (2025-12-24 지급)</td>
-                    <td className="py-2 pr-4">대형·중소형 모두 <strong>월 기본급의 50%</strong></td>
-                    <td className="py-2">뉴시스 2025-12-22</td>
+                    <td className="py-2 pr-4">TAI 2026년 하반기 (12월 지급)</td>
+                    <td className="py-2 pr-4"><strong>대형 75%·중소형 100%</strong></td>
+                    <td className="py-2">연합뉴스 2026-12-22</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-4">TAI 2025년 상반기 (7월 지급)</td>
-                    <td className="py-2 pr-4">확정치 보도 미확보 — 중소형 75%·대형 50% 이상 전망</td>
-                    <td className="py-2">SBS Biz 2025-07-01 (이청 대표 발언)</td>
+                    <td className="py-2 pr-4">TAI 2026년 상반기 (7월 지급)</td>
+                    <td className="py-2 pr-4">대형 75%·중소형 100%</td>
+                    <td className="py-2">뉴스핌·헤럴드경제 2026-07-06</td>
                   </tr>
                 </tbody>
               </table>
@@ -259,8 +259,8 @@ export default function SamsungDisplayBonusPage() {
               </table>
             </div>
             <p className="text-xs text-faint mt-3">
-              ※ 기본급 = 연봉 ÷ 20 가정. TAI 상반기는 확정치 보도가 없어 하반기와 동일한
-              50%로 가정한 예시 표입니다.
+              ※ 기본급 = 연봉 ÷ 20 가정. TAI 50%는 예시이며, 2026년 보도값은
+              대형 75%·중소형 100%입니다.
             </p>
           </section>
 
@@ -292,9 +292,9 @@ export default function SamsungDisplayBonusPage() {
               <span>
                 <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
-                  연합뉴스·디지털타임스(2026-01-28)·뉴시스(2025-12-22)·SBS Biz(2025-07-01)
+                  연합뉴스(2026-01-28·12-22)·뉴스핌(2026-07-06) 등
                   공개 보도 기반 추정. 실제 지급은 사업부·평가·근속·기본급 산정 방식에 따라
-                  차이 가능하며, 2026년 실적분 OPI와 2026년 TAI는 미확정입니다.
+                  차이 가능하며, 2026년 실적분 OPI는 미확정입니다.
                 </span>
               </span>
             </p>
@@ -332,8 +332,8 @@ export default function SamsungDisplayBonusPage() {
               <Info className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
               <span>
                 <strong>데이터 출처</strong>: OPI 2025년 실적분 36%·2024년 실적분 40% —
-                연합뉴스·디지털타임스 2026-01-28 보도 / TAI 2025년 하반기 50% — 뉴시스
-                2025-12-22 보도 / TAI 2025년 상반기 전망 — SBS Biz 2025-07-01 보도.{" "}
+                연합뉴스·디지털타임스 2026-01-28 보도 / TAI 2026년 상·하반기
+                대형 75%·중소형 100% — 뉴스핌 2026-07-06·연합뉴스 2026-12-22 보도.{" "}
                 {CURRENT_RATES_YEAR} 세법 반영.
               </span>
             </p>

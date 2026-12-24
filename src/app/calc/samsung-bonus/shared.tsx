@@ -147,7 +147,8 @@ export function useCountUp(target: number, duration = 450): number {
   const prevValue = useRef(target);
 
   useEffect(() => {
-    if (Math.abs(prevTarget.current - target) < 1) {
+    // 움직임 줄이기 설정이면 숫자를 굴리지 않고 바로 보여 준다
+    if (Math.abs(prevTarget.current - target) < 1 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setValue(target);
       prevTarget.current = target;
       prevValue.current = target;
