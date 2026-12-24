@@ -114,14 +114,14 @@ export default function FunLabPage() {
  </h2>
  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 auto-rows-fr">
  <FunCard icon={Dna} title="부자 DNA 테스트" description="4가지 질문으로 투자 취향 캐릭터를 골라보세요. 재미로 보는 참고용 테스트입니다." href="/fun/rich-dna-test" color="text-primary" featured={true} badge="POPULAR" />
- <FunCard icon={Brain} title="IQ 테스트" description="재미로 푸는 논리 퀴즈 15문항. 공식 IQ 검사가 아닌 참고용 점수입니다." href="/fun/iq-test" color="text-primary" badge="NEW" />
+ <FunCard icon={Brain} title="IQ 테스트" description="재미로 푸는 논리 퀴즈 15문항. 공식 IQ 검사가 아닌 참고용 점수입니다." href="/fun/iq-test" color="text-primary" />
  <FunCard icon={Target} title="소비 성향 테스트" description="4가지 질문으로 재미있게 살펴보는 나의 소비 취향." href="/fun/spending-test" color="text-primary" />
  <FunCard icon={Wallet} title="금융 MBTI (F-MBTI)" description="나의 금융 성격 유형은? 16가지 유형으로 분석." href="/fun/financial-mbti" color="text-primary" />
  <FunCard icon={TrendingUp} title="MBTI 연봉 분석" description="5가지 질문으로 고르는 16가지 가상 연봉 그래프. 실제 연봉 예측은 아닙니다." href="/mbti-salary" color="text-primary" />
  <FunCard icon={Ghost} title="환생 테스트" description="연봉에 따라 추첨 가중치가 달라지는 재미용 환생 캐릭터 게임." href="/fun/reincarnation" color="text-primary" />
  <FunCard icon={BarChart3} title="연봉 분포 시뮬레이터" description="내 연봉은 분포 곡선 어디쯤? 간단 버전 백분위 시뮬레이션." href="/fun/rank" color="text-primary" />
  <FunCard icon={Trophy} title="내 연봉 순위 계산기" description="연봉과 나이대를 자체 참고표와 비교하고 참고 티어 카드를 만들어보세요." href="/fun/salary-rank" color="text-primary" />
- <FunCard icon={Receipt} title="가상 급여명세서" description="꿈의 연봉을 입력하면 실제 양식의 급여명세서로 만들어드립니다." href="/fun/salary-slip" color="text-primary" />
+ <FunCard icon={Receipt} title="가상 급여명세서" description="꿈의 연봉을 입력하면 급여명세서로 만들어드립니다." href="/fun/salary-slip" color="text-primary" />
  <FunCard icon={DoorOpen} title="노비 탈출 계산기" description="경제적 자유(FIRE)까지 남은 시간은? 회사 탈출 계획 세우기." href="/fun/escape-plan" color="text-primary" />
  <FunCard icon={ShoppingBag} title="플렉스 계산기" description="이 예산으로 뭘 살 수 있을까? 치킨부터 빌딩까지." href="/fun/what-to-buy" color="text-primary" />
  </div>
@@ -145,7 +145,7 @@ export default function FunLabPage() {
  <FunCard icon={Building2} title="기업 이상형 월드컵" description="16강 토너먼트로 찾는 나의 꿈의 직장은 어디?" href="/fun/worldcup" color="text-primary" />
  <FunCard icon={Dices} title="랜덤 추첨 마블 레이스" description="공정하고 스릴 넘치는 3D 구슬 레이스 추첨 게임." href="/fun/random-draw" color="text-primary" />
  <FunCard icon={Gift} title="주말 당직 룰렛" description="공정한 당직 정하기. 쫄깃한 복불복 게임." href="/fun/weekend-duty" color="text-primary" />
- <FunCard icon={Utensils} title="점심 메뉴 룰렛" description="결정 장애 해결! 오늘 점심 뭐 먹지 고민 끝." href="/fun/lunch-roulette" color="text-primary" />
+ <FunCard icon={Utensils} title="점심 메뉴 룰렛" description="오늘 점심 뭐 먹지 고민 끝." href="/fun/lunch-roulette" color="text-primary" />
  <FunCard icon={Sparkles} title="로또 번호 생성기" description="무작위 번호와 조건별 조합을 만들어보세요. 당첨 확률을 높이지 않습니다." href="/lotto" color="text-primary" badge="HOT" />
  </div>
  </div>

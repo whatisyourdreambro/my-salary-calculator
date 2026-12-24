@@ -7,6 +7,14 @@ import { Slider } from "@/components/ui/slider";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
 
+// 막대는 비율로 움직인다. 커피값부터 빌딩값까지 한 막대에 담으면 균등 간격은 한 칸이 수십만원이라 적은 예산을 고를 수 없다.
+const MIN_BUDGET = 1_000;
+const MAX_BUDGET = 5_000_000_000;
+const SLIDER_STEPS = 150;
+/** 막대 위치(0~150) → 예산(앞 두 자리만 남긴 금액) */
+const positionToBudget = (position: number) => Number((MIN_BUDGET * (MAX_BUDGET / MIN_BUDGET) ** (position / SLIDER_STEPS)).toPrecision(2));
+const budgetToPosition = (budget: number) => Math.round((SLIDER_STEPS * Math.log(budget / MIN_BUDGET)) / Math.log(MAX_BUDGET / MIN_BUDGET));
+
 export default function WhatToBuyPage() {
  const [budget, setBudget] = useState(100000);
  const [result, setResult] = useState<{
@@ -29,6 +37,8 @@ export default function WhatToBuyPage() {
  { name: "포르쉐 911", price: 200000000, desc: "드림카의 대명사" },
  { name: "강남 꼬마빌딩", price: 5000000000, desc: "이제 당신도 건물주!" },
  ];
+
+ const addBudget = (amount: number) => setBudget(b => Math.min(MAX_BUDGET, b + amount));
 
  const search = () => {
  setIsSearching(true);
@@ -64,7 +74,7 @@ export default function WhatToBuyPage() {
  <div className="mb-8">
  <div className="flex justify-between items-baseline mb-4">
  <label id="budget-label" htmlFor="budget" onClick={() => document.getElementById("budget")?.focus()} className="text-sm font-bold text-faint-blue uppercase tracking-widest">
- 예산 (BUDGET)
+ 예산
  </label>
  <span className="text-3xl font-black text-navy tabular-nums">
  {budget.toLocaleString('ko-KR')}<span className="text-lg text-faint-blue ml-1">원</span>
@@ -74,20 +84,20 @@ export default function WhatToBuyPage() {
  id="budget"
  aria-labelledby="budget-label"
  aria-valuetext={`${budget.toLocaleString("ko-KR")}원`}
- min={1000}
- max={100000000}
- step={1000}
- value={[budget]}
- onValueChange={(v) => setBudget(v[0])}
+ min={0}
+ max={SLIDER_STEPS}
+ step={1}
+ value={[budgetToPosition(budget)]}
+ onValueChange={(v) => setBudget(positionToBudget(v[0]))}
  className="py-4"
  />
  </div>
 
  <div className="flex gap-4 mb-4">
- <button onClick={() => setBudget(b => b + 10000)} className="flex-1 py-3 bg-canvas-dark text-muted-blue rounded-sm font-bold text-sm hover:bg-canvas-deeper transition-colors">+1만</button>
- <button onClick={() => setBudget(b => b + 100000)} className="flex-1 py-3 bg-canvas-dark text-muted-blue rounded-sm font-bold text-sm hover:bg-canvas-deeper transition-colors">+10만</button>
- <button onClick={() => setBudget(b => b + 1000000)} className="flex-1 py-3 bg-canvas-dark text-muted-blue rounded-sm font-bold text-sm hover:bg-canvas-deeper transition-colors">+100만</button>
- <button onClick={() => setBudget(b => b + 10000000)} className="flex-1 py-3 bg-canvas-dark text-muted-blue rounded-sm font-bold text-sm hover:bg-canvas-deeper transition-colors">+1000만</button>
+ <button onClick={() => addBudget(10000)} className="flex-1 py-3 bg-canvas-dark text-muted-blue rounded-sm font-bold text-sm hover:bg-canvas-deeper transition-colors">+1만</button>
+ <button onClick={() => addBudget(100000)} className="flex-1 py-3 bg-canvas-dark text-muted-blue rounded-sm font-bold text-sm hover:bg-canvas-deeper transition-colors">+10만</button>
+ <button onClick={() => addBudget(1000000)} className="flex-1 py-3 bg-canvas-dark text-muted-blue rounded-sm font-bold text-sm hover:bg-canvas-deeper transition-colors">+100만</button>
+ <button onClick={() => addBudget(10000000)} className="flex-1 py-3 bg-canvas-dark text-muted-blue rounded-sm font-bold text-sm hover:bg-canvas-deeper transition-colors">+1000만</button>
  </div>
 
  <button
@@ -113,7 +123,7 @@ export default function WhatToBuyPage() {
  {result.name}
  </h2>
  {result.quantity > 1 && (
- <p className="text-2xl font-bold text-navy 200 mb-4 tabular-nums">
+ <p className="text-2xl font-bold text-navy mb-4 tabular-nums">
  무려 {result.quantity}개!
  </p>
  )}
@@ -123,7 +133,9 @@ export default function WhatToBuyPage() {
  <div className="flex flex-col items-center gap-2 mt-8">
  <p className="text-sm font-bold text-faint-blue">결과 공유하기</p>
  <ResultSharePanel resultKey={JSON.stringify([budget, result])} resultIsCurrent={result.budget === budget && !isSearching}
- title={`예산 ${budget.toLocaleString('ko-KR')}원으로 '${result.name}' ${result.quantity > 1 ? `${result.quantity}개 ` : ''}플렉스 가능!`}
+ title={result.quantity === 0
+ ? `예산 ${result.budget.toLocaleString('ko-KR')}원으로는 아직 살 수 있는 것이 없어요`
+ : `예산 ${result.budget.toLocaleString('ko-KR')}원으로 '${result.name}' ${result.quantity > 1 ? `${result.quantity.toLocaleString('ko-KR')}개 ` : ''}플렉스 가능!`}
  description="플렉스(FLEX) 계산기 - 이 예산으로 뭘 살 수 있을까?"
  />
  </div>

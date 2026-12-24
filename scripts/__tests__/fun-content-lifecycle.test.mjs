@@ -97,7 +97,7 @@ function runtime(relativePath) {
 }
 
 for (const [name, path, nextQuestion, result, reset] of [
-  ["spending", "src/app/fun/spending-test/page.tsx", /질문 2\b/, /욜로족 라이언/, "다시하기"],
+  ["spending", "src/app/fun/spending-test/page.tsx", /질문 2\b/, /욜로족 사자/, "다시하기"],
   ["financial MBTI", "src/app/fun/financial-mbti/page.tsx", /STEP 2\b/, /안정 추구 투자자/, "Re-test"],
   ["rich DNA", "src/app/fun/rich-dna-test/RichDNAClient.tsx", /QUESTION 2\b/, /워렌 버핏/, "다시 테스트하기"],
 ]) {

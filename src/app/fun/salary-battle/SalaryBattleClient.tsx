@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
@@ -30,7 +30,12 @@ export interface BattleCompanyOption {
 // 광고 push·첫 페인트가 698KB JS 파싱보다 먼저 일어나게 하는 것이 목적.
 let repoPromise: Promise<typeof import("@/lib/salary-data/CompanyRepository")> | null = null;
 function loadRepo() {
- if (!repoPromise) repoPromise = import("@/lib/salary-data/CompanyRepository");
+ if (!repoPromise) {
+ repoPromise = import("@/lib/salary-data/CompanyRepository").catch((error) => {
+ repoPromise = null; // 다음에 누를 때 다시 받는다
+ throw error;
+ });
+ }
  return repoPromise;
 }
 
@@ -46,19 +51,23 @@ const CompanySelector = ({
  selectedId,
  onSelect,
  companies,
+ opponentId,
 }: {
  label: string;
  selectedId: string;
  onSelect: (id: string) => void;
  companies: BattleCompanyOption[];
+ opponentId: string;
 }) => {
+ const id = useId();
  return (
  <div className="w-full">
- <label className="block text-sm font-bold text-muted-foreground mb-2 uppercase tracking-wider">
+ <label htmlFor={id} className="block text-sm font-bold text-muted-foreground mb-2 uppercase tracking-wider">
  {label}
  </label>
  <div className="relative">
  <select
+ id={id}
  value={selectedId}
  onChange={(e) => onSelect(e.target.value)}
  className="w-full p-4 bg-card border-2 border-border rounded-xl text-lg font-bold appearance-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all cursor-pointer"
@@ -67,7 +76,7 @@ const CompanySelector = ({
  회사를 선택하세요...
  </option>
  {companies.map((c) => (
- <option key={c.id} value={c.id}>
+ <option key={c.id} value={c.id} disabled={c.id === opponentId}>
  {c.logo} {c.nameKo}
  </option>
  ))}
@@ -93,6 +102,7 @@ const StatBar = ({
  unit?: string;
  winner: "a" | "b" | "draw";
 }) => {
+ const total = valueA + valueB || 1; // 둘 다 0이면 0%
  return (
  <div className="space-y-2">
  <div className="flex justify-between text-sm font-medium">
@@ -118,7 +128,7 @@ const StatBar = ({
  >
  <motion.div
  initial={{ width: 0 }}
- animate={{ width: `${(valueA / (valueA + valueB)) * 100}%` }}
+ animate={{ width: `${(valueA / total) * 100}%` }}
  className={`h-full ${winner === "a" ? "bg-primary" : "bg-blue-300/50"}`}
  />
  </motion.div>
@@ -131,7 +141,7 @@ const StatBar = ({
  >
  <motion.div
  initial={{ width: 0 }}
- animate={{ width: `${(valueB / (valueA + valueB)) * 100}%` }}
+ animate={{ width: `${(valueB / total) * 100}%` }}
  className={`h-full ${winner === "b" ? "bg-primary" : "bg-primary/10"}`}
  />
  </motion.div>
@@ -162,6 +172,8 @@ export default function SalaryBattleClient({ options }: { options: BattleCompany
  const result = CompanyComparator.compare(companyA, companyB, jobLevel);
  setBattle({ companyA, companyB, result, inputKey: JSON.stringify([companyAId, companyBId, jobLevel]) });
  setIsPlaying(true);
+ } catch {
+ alert("회사 자료를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
  } finally {
  setIsLoading(false);
  }
@@ -197,7 +209,7 @@ export default function SalaryBattleClient({ options }: { options: BattleCompany
 
  <div className="relative z-10">
  <motion.div
- initial={{ scale: 0.8, opacity: 0 }}
+ initial={false}
  animate={{ scale: 1, opacity: 1 }}
  className="inline-block mb-4"
  >
@@ -206,7 +218,7 @@ export default function SalaryBattleClient({ options }: { options: BattleCompany
  </span>
  </motion.div>
  <h1 className="text-5xl sm:text-7xl font-black italic tracking-tighter mb-2">
- SALARY <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-primary/50 to-red-500">FIGHT</span>
+ 연봉 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-primary/50 to-red-500">배틀</span>
  </h1>
  <p className="text-faint-blue text-lg">
  실전 배틀! 연봉/복지/워라밸 비교
@@ -223,6 +235,7 @@ export default function SalaryBattleClient({ options }: { options: BattleCompany
  selectedId={companyAId}
  onSelect={setCompanyAId}
  companies={options}
+ opponentId={companyBId}
  />
 
  <div className="flex flex-col items-center gap-4 min-w-[120px]">
@@ -230,6 +243,7 @@ export default function SalaryBattleClient({ options }: { options: BattleCompany
  <Swords className="w-6 h-6 text-faint-blue" />
  </div>
  <select
+ aria-label="직급"
  value={jobLevel}
  onChange={(e) => setJobLevel(e.target.value as JobLevel)}
  className="bg-canvas-dark border border-canvas rounded-lg px-3 py-1 text-sm font-medium text-center w-full"
@@ -256,6 +270,7 @@ export default function SalaryBattleClient({ options }: { options: BattleCompany
  selectedId={companyBId}
  onSelect={setCompanyBId}
  companies={options}
+ opponentId={companyAId}
  />
  </div>
  </div>
@@ -277,13 +292,13 @@ export default function SalaryBattleClient({ options }: { options: BattleCompany
 
  <div className="space-y-4">
  <div className="bg-canvas/50 p-3 rounded-xl">
- <p className="text-xs text-faint-blue uppercase">Total Comp</p>
+ <p className="text-xs text-faint-blue uppercase">총보상</p>
  <p className="text-xl font-bold text-navy">
  {(result.metrics.totalComp.a / 10000).toLocaleString('ko-KR')}만원
  </p>
  </div>
  <div className="bg-canvas/50 p-3 rounded-xl">
- <p className="text-xs text-faint-blue uppercase">Real Hourly</p>
+ <p className="text-xs text-faint-blue uppercase">실질 시급</p>
  <p className="text-xl font-bold text-navy">
  {Math.round(result.metrics.realHourlyWage.a).toLocaleString('ko-KR')}원
  </p>
@@ -360,13 +375,13 @@ export default function SalaryBattleClient({ options }: { options: BattleCompany
 
  <div className="space-y-4">
  <div className="bg-canvas/50 p-3 rounded-xl">
- <p className="text-xs text-faint-blue uppercase">Total Comp</p>
+ <p className="text-xs text-faint-blue uppercase">총보상</p>
  <p className="text-xl font-bold text-navy">
  {(result.metrics.totalComp.b / 10000).toLocaleString('ko-KR')}만원
  </p>
  </div>
  <div className="bg-canvas/50 p-3 rounded-xl">
- <p className="text-xs text-faint-blue uppercase">Real Hourly</p>
+ <p className="text-xs text-faint-blue uppercase">실질 시급</p>
  <p className="text-xl font-bold text-navy">
  {Math.round(result.metrics.realHourlyWage.b).toLocaleString('ko-KR')}원
  </p>

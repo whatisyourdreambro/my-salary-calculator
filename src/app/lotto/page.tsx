@@ -10,6 +10,17 @@ import PageFooterAds from "@/components/PageFooterAds";
 import ToolExplainerSection from "@/components/ToolExplainerSection";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { Settings, Sparkles, Loader, Clover, RefreshCw } from "lucide-react";
+
+// 배경 장식. 렌더할 때 난수를 쓰면 서버 HTML 과 어긋나고 글자를 칠 때마다 다시 흩어진다.
+const BACKGROUND_BLOBS = [
+ { width: 180, height: 220, top: "6%", left: "4%" },
+ { width: 140, height: 140, top: "18%", left: "78%" },
+ { width: 230, height: 170, top: "41%", left: "52%" },
+ { width: 120, height: 200, top: "58%", left: "12%" },
+ { width: 200, height: 130, top: "76%", left: "70%" },
+ { width: 160, height: 190, top: "88%", left: "30%" },
+];
+
 // 숫자 범위에 따라 색상 클래스를 반환하는 헬퍼 함수
 const getNumberColorClass = (number: number): string => {
  if (number >= 1 && number <= 10)
@@ -152,20 +163,9 @@ export default function LottoPage() {
  return (
  <main className="relative w-full min-h-screen bg-background text-foreground overflow-hidden pb-20">
  {/* Background Effects */}
- <div className="absolute inset-0 z-0 opacity-10 30 pointer-events-none">
- {[...Array(20)].map((_, i) => (
- <div
- key={i}
- className="absolute bg-primary/50 rounded-full blur-3xl animate-pulse"
- style={{
- width: `${Math.random() * 200 + 50}px`,
- height: `${Math.random() * 200 + 50}px`,
- top: `${Math.random() * 100}%`,
- left: `${Math.random() * 100}%`,
- animationDelay: `${Math.random() * 5}s`,
- animationDuration: `${Math.random() * 10 + 10}s`,
- }}
- />
+ <div className="absolute inset-0 z-0 opacity-10 pointer-events-none">
+ {BACKGROUND_BLOBS.map((style) => (
+ <div key={style.top} className="absolute bg-primary/50 rounded-full blur-3xl" style={style} />
  ))}
  </div>
 
@@ -220,15 +220,14 @@ export default function LottoPage() {
  onChange={(e) => setStrategy(e.target.value as GenerationStrategy)}
  className="w-full p-4 rounded-xl bg-background border-2 border-border focus:border-primary transition-colors font-medium"
  >
- <option value="random">🎲 랜덤 균형 (추천)</option>
+ <option value="random">🎲 완전 랜덤</option>
  <option value="balancedOddEven">⚖️ 홀짝 균형</option>
  <option value="balancedHighLow">📈 고저 균형</option>
- <option value="dream">🌙 꿈 해몽 (랜덤)</option>
- <option value="zodiac">🐉 띠별 운세 (랜덤)</option>
  </select>
  </div>
 
  <button
+ aria-expanded={showAdvanced}
  onClick={() => setShowAdvanced(!showAdvanced)}
  className="w-full py-3 px-4 rounded-xl border-2 border-dashed border-border hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2 text-sm font-bold text-muted-foreground"
  >
@@ -285,7 +284,7 @@ export default function LottoPage() {
 
  {/* 추천 조합 예시 (고정 샘플 — 실제 당첨 번호 아님) */}
  <div className="bg-card/50 backdrop-blur-xl p-6 rounded-3xl border border-border shadow-lg">
- <h3 className="text-sm font-bold text-muted-foreground mb-4 uppercase tracking-wider">이번 주 추천 조합 예시</h3>
+ <h3 className="text-sm font-bold text-muted-foreground mb-4 uppercase tracking-wider">조합 예시</h3>
  <div className="flex flex-wrap gap-2 justify-center">
  {[3, 11, 16, 24, 32, 45].map((num) => (
  <div key={num} className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${getNumberColorClass(num)}`}>
@@ -324,7 +323,7 @@ export default function LottoPage() {
  생성 결과
  </h2>
  <span className="text-sm font-medium text-muted-foreground bg-secondary px-3 py-1 rounded-full">
- {new Date().toLocaleDateString()}
+ {new Date().toLocaleDateString('ko-KR')}
  </span>
  </div>
 
@@ -357,17 +356,17 @@ export default function LottoPage() {
 
  <div className="flex gap-2 text-[10px] sm:text-xs font-bold uppercase text-muted-foreground bg-secondary/50 p-2 rounded-lg">
  <div className="flex flex-col items-center">
- <span>SUM</span>
+ <span>합계</span>
  <span className="text-foreground">{set.analysis.sum}</span>
  </div>
  <div className="w-px h-full bg-border" />
  <div className="flex flex-col items-center">
- <span>ODD</span>
+ <span>홀수</span>
  <span className="text-electric">{set.analysis.oddCount}</span>
  </div>
  <div className="w-px h-full bg-border" />
  <div className="flex flex-col items-center">
- <span>HIGH</span>
+ <span>큰 수</span>
  <span className="text-electric">{set.analysis.highCount}</span>
  </div>
  </div>

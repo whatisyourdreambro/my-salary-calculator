@@ -121,8 +121,6 @@ export default function RichDNAClient() {
  };
 
  const resultKey = getResultType();
- // eslint-disable-next-line @typescript-eslint/ban-ts-comment
- // @ts-ignore
  const result = resultTypes[resultKey];
  const ResultIcon = result.icon;
 
@@ -148,11 +146,9 @@ export default function RichDNAClient() {
  </div>
  </section>
 
- {/* Ad Unit: Top - REMOVED */}
-
  <div className="max-w-4xl mx-auto px-4 pb-20 relative z-10">
  <div className="max-w-3xl mx-auto relative min-h-[500px]">
- <AnimatePresence mode="wait">
+ <AnimatePresence mode="wait" initial={false}>
  {!showResult ? (
  <motion.div
  key="question"
@@ -208,7 +204,7 @@ export default function RichDNAClient() {
  ) : (
  <motion.div
  key="result"
- initial={{ opacity: 0, scale: 0.95 }}
+ initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
  animate={{ opacity: 1, scale: 1 }}
  className="space-y-8"
  >

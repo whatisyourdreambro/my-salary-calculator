@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "@/components/AppLink";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
@@ -81,6 +81,11 @@ export default function MemeCoinPage() {
   } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const shareRef = useRef<HTMLDivElement>(null);
+  // 사라지는 중인 매수 버튼을 한 번 더 눌러도 결과가 두 번 나오지 않게 한다
+  const simulationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (simulationTimer.current !== null) clearTimeout(simulationTimer.current);
+  }, []);
 
   const totalInvested = (Object.values(investments) as number[]).reduce((a, b) => a + b, 0);
   const remaining = INITIAL_CAPITAL - totalInvested;
@@ -98,9 +103,10 @@ export default function MemeCoinPage() {
   };
 
   const runSimulation = () => {
-    if (totalInvested === 0) return;
+    if (totalInvested === 0 || simulationTimer.current !== null) return;
     setStep("analyzing");
-    setTimeout(() => {
+    simulationTimer.current = setTimeout(() => {
+      simulationTimer.current = null;
       const event = EVENTS[Math.floor(Math.random() * EVENTS.length)];
       const portfolio = {} as Record<CoinId, number>;
       coins.forEach(c => {
@@ -175,13 +181,13 @@ export default function MemeCoinPage() {
             가상 시장 시나리오: 극도의 탐욕 🔥
           </div>
           <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-3">
-            <span className="text-white">CRYPTO</span>{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-300">PANIC</span>
+            <span className="text-white">밈코인</span>{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-300">모의투자</span>
           </h1>
           <p className="text-gray-400 text-lg">100만원으로 인생역전? 가즈아! 🚀</p>
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
 
           {/* ─── STEP: INVEST ─── */}
           {step === "invest" && (
@@ -291,6 +297,7 @@ export default function MemeCoinPage() {
                       {/* Buttons */}
                       <div className="grid grid-cols-2 gap-2 mb-2">
                         <button
+                          aria-label={`${coin.fullName} -10만원`}
                           onClick={() => changeAmount(coin.id, -100000)}
                           disabled={invested < 100000}
                           className="py-2 text-sm font-bold rounded-lg bg-[#21262D] text-gray-300 hover:bg-red-500/20 hover:text-red-400 transition-all disabled:opacity-30"
@@ -298,6 +305,7 @@ export default function MemeCoinPage() {
                           -10만
                         </button>
                         <button
+                          aria-label={`${coin.fullName} +10만원`}
                           onClick={() => changeAmount(coin.id, 100000)}
                           disabled={remaining < 100000}
                           className="py-2 text-sm font-bold rounded-lg bg-[#21262D] text-gray-300 hover:bg-green-500/20 hover:text-green-400 transition-all disabled:opacity-30"
@@ -307,6 +315,7 @@ export default function MemeCoinPage() {
                       </div>
                       <div className="grid grid-cols-2 gap-2">
                         <button
+                          aria-label={`${coin.fullName} -50만원`}
                           onClick={() => changeAmount(coin.id, -500000)}
                           disabled={invested < 500000}
                           className="py-2 text-xs font-bold rounded-lg bg-[#21262D] text-gray-400 hover:bg-red-500/20 hover:text-red-400 transition-all disabled:opacity-30"
@@ -314,6 +323,7 @@ export default function MemeCoinPage() {
                           -50만
                         </button>
                         <button
+                          aria-label={`${coin.fullName} ALL-IN, 남은 돈 모두 넣기`}
                           onClick={() => setMax(coin.id)}
                           disabled={remaining === 0}
                           className="py-2 text-xs font-bold rounded-lg border transition-all disabled:opacity-30"
@@ -386,7 +396,7 @@ export default function MemeCoinPage() {
           {step === "result" && result && (
             <motion.div
               key="result"
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
               animate={{ opacity: 1, scale: 1 }}
               className="space-y-5"
             >

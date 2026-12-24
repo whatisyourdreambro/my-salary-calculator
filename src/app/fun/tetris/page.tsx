@@ -262,7 +262,7 @@ export default function TetrisPage() {
  <div className="w-full lg:w-64 flex flex-col gap-4 order-4 lg:order-1">
  <div className="bg-slate-900/80 backdrop-blur-md border border-canvas p-6 rounded-2xl shadow-xl">
  <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/80 mb-6 tracking-tighter">
- SALARYMAN<br />BLOCKS
+ 직장인<br />테트리스
  </h1>
 
  <div className="space-y-4">
@@ -322,10 +322,11 @@ export default function TetrisPage() {
  initial={{ opacity: 0 }}
  animate={{ opacity: 1 }}
  exit={{ opacity: 0 }}
- className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center z-20 p-6 text-center"
+ className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center overflow-y-auto z-20 p-6 text-center"
  >
+ {/* my-auto: 공유 미리보기를 열어 판보다 길어지면 위가 잘리지 않고 스크롤된다 */}
  {gameOver ? (
- <>
+ <div className="my-auto flex w-full flex-col items-center">
  <h2 className="text-4xl font-black text-primary mb-2">GAME OVER</h2>
  <p className="text-faint-blue mb-6">야근 확정! 다시 도전하세요.</p>
  <p className="text-2xl font-bold text-white mb-8">Score: {score}</p>
@@ -347,9 +348,9 @@ export default function TetrisPage() {
  <p className="text-sm font-bold text-faint-blue">점수 공유하기</p>
  <ResultSharePanel resultKey={JSON.stringify([score, level, totalLines, gameOver])} title={`직장인 테트리스! 내 야근 점수는 ${score}점!`} />
  </div>
- </>
+ </div>
  ) : (
- <>
+ <div className="my-auto flex flex-col items-center">
  <h2 className="text-3xl font-black text-white mb-8">READY?</h2>
  <button
  onClick={startGame}
@@ -360,7 +361,7 @@ export default function TetrisPage() {
  </span>
  <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
  </button>
- </>
+ </div>
  )}
  </motion.div>
  )}

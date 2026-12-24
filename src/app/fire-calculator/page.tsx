@@ -123,6 +123,7 @@ const calculateFireDate = (inputs: FireInputs, lifeEvents: LifeEvent[]) => {
    || !Number.isFinite(annualSalaryGrowth) || annualSalaryGrowth < -1
    || !Number.isFinite(safeWithdrawalRate) || safeWithdrawalRate <= 0 || safeWithdrawalRate > 1
    || moneyInputs.some(value => !value.trim() || !Number.isFinite(parseNumber(value)) || parseNumber(value) < 0)
+   || parseNumber(monthlySpending) === 0 // 생활비를 비우면 목표액 0원 = '0년, 은퇴 가능'으로 나왔다
    || lifeEvents.some(event => !Number.isInteger(event.year) || event.year < 1 || event.year > 100
      || !event.amount.trim() || !Number.isFinite(parseNumber(event.amount)) || parseNumber(event.amount) < 0)) return null;
 
@@ -805,7 +806,7 @@ export default function FireCalculatorPage() {
  {step === "result" && !result && (
  <div className="w-full space-y-6 text-center" role="alert">
  <p className="text-lg font-bold text-navy">입력값을 확인해 주세요.</p>
- <p className="text-muted-blue">나이는 0~120세 정수, 금액은 0원 이상, 인출률은 0% 초과 100% 이하, 이벤트 시점은 1~100년 후로 입력해 주세요. 빈 항목이나 너무 큰 값은 계산할 수 없습니다.</p>
+ <p className="text-muted-blue">나이는 0~120세 정수, 금액은 0원 이상(목표 생활비는 0원 초과), 인출률은 0% 초과 100% 이하, 이벤트 시점은 1~100년 후로 입력해 주세요. 빈 항목이나 너무 큰 값은 계산할 수 없습니다.</p>
  <button type="button" onClick={() => setStep("essentials")} className="rounded-xl bg-primary px-6 py-3 font-bold text-white">입력 수정하기</button>
  </div>
  )}
