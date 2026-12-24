@@ -78,6 +78,7 @@ export default function HealthInsuranceFeeClient() {
         <div className="mb-5 grid grid-cols-2 gap-2 p-1 bg-canvas-100 dark:bg-canvas-800 rounded-2xl">
           <button
             type="button"
+            aria-pressed={type === "workplace"}
             onClick={() => setType("workplace")}
             className={`py-2 px-3 rounded-xl text-sm font-bold transition-all ${
               type === "workplace"
@@ -89,6 +90,7 @@ export default function HealthInsuranceFeeClient() {
           </button>
           <button
             type="button"
+            aria-pressed={type === "regional"}
             onClick={() => setType("regional")}
             className={`py-2 px-3 rounded-xl text-sm font-bold transition-all ${
               type === "regional"
@@ -102,10 +104,11 @@ export default function HealthInsuranceFeeClient() {
 
         {type === "workplace" ? (
           <div className="mb-4">
-            <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+            <label htmlFor="health-fee-wage" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
               월 보수액 (비과세 제외, 원)
             </label>
             <NumberInput
+              id="health-fee-wage"
               type="number"
               value={monthlyWage}
               onChange={(e) => setMonthlyWage(Math.max(0, Number(e.target.value) || 0))}
@@ -120,10 +123,11 @@ export default function HealthInsuranceFeeClient() {
           </div>
         ) : (
           <div className="mb-4">
-            <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+            <label htmlFor="health-fee-grade" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
               부과 점수: {fmt(regionalScore)}점{regionalGrade > 0 ? ` (${regionalGrade}등급)` : ""}
             </label>
             <input
+              id="health-fee-grade"
               type="range"
               value={regionalGrade}
               onChange={(e) => setRegionalGrade(Number(e.target.value))}
@@ -142,7 +146,7 @@ export default function HealthInsuranceFeeClient() {
           </div>
         )}
 
-        <div className="mt-6 p-5 rounded-2xl bg-electric-5 border border-electric-20">
+        <div aria-live="polite" className="mt-6 p-5 rounded-2xl bg-electric-5 border border-electric-20">
           <p className="text-xs font-bold text-electric uppercase tracking-wider mb-2">
             {type === "workplace" ? "월 본인 부담 (건보료 + 장기요양)" : "재산분 월 부담 (소득분 제외)"}
           </p>

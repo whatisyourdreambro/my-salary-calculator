@@ -43,7 +43,7 @@ export default function CivilPayForecastSelector() {
     <section aria-labelledby="civil-forecast-title" className="mx-auto mb-10 max-w-3xl rounded-3xl border border-electric/20 bg-white p-5 sm:p-7">
       <h2 id="civil-forecast-title" className="text-xl font-black text-navy">급수·호봉별 예상 기본급 확인</h2>
       <p id="civil-forecast-help" className="mt-2 text-sm leading-6 text-muted-blue">
-        일반직 9급~5급, 1~10호봉을 비교합니다. 2026년 확정 봉급에 예산안 인상률 {percent}%를 단순 적용합니다.
+        일반직 9급~5급, 1~10호봉을 비교합니다. 2026년 확정 봉급에 예산 인상률 {percent}%를 단순 적용합니다.
       </p>
       <div className="mt-5 grid grid-cols-2 gap-3" aria-describedby="civil-forecast-help">
         <div>

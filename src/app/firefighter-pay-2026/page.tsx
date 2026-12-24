@@ -379,7 +379,7 @@ export default function FirefighterPay2026Page() {
                   <Link href="/police-pay-2026#police-full-table" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
                     경찰 봉급표 전체
                   </Link>
-                  , 내년 인상률(정부 예산안 기준·확정 전)은{" "}
+                  , 2027년 인상률과 예상 봉급은{" "}
                   <Link href="/civil-servant-pay-2027" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
                     2027 공무원 봉급표 예상
                   </Link>
@@ -426,9 +426,9 @@ export default function FirefighterPay2026Page() {
                 <table className="w-full text-sm min-w-[320px]">
                   <thead>
                     <tr className="border-b-2 border-canvas-200 text-navy">
-                      <th className="py-3 px-2 text-left font-black">수당</th>
-                      <th className="py-3 px-2 text-right font-black">금액</th>
-                      <th className="py-3 px-2 text-left font-black pl-6">대상·비고</th>
+                      <th scope="col" className="py-3 px-2 text-left font-black">수당</th>
+                      <th scope="col" className="py-3 px-2 text-right font-black">금액</th>
+                      <th scope="col" className="py-3 px-2 text-left font-black pl-6">대상·비고</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -447,8 +447,8 @@ export default function FirefighterPay2026Page() {
                 <table className="w-full text-sm min-w-[320px]">
                   <thead>
                     <tr className="border-b-2 border-canvas-200 text-navy">
-                      <th className="py-3 px-2 text-left font-black">계급</th>
-                      <th className="py-3 px-2 text-right font-black">직급보조비</th>
+                      <th scope="col" className="py-3 px-2 text-left font-black">계급</th>
+                      <th scope="col" className="py-3 px-2 text-right font-black">직급보조비</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -461,6 +461,20 @@ export default function FirefighterPay2026Page() {
                   </tbody>
                 </table>
               </div>
+              {/* 인사혁신처 공고 제2026-671호 첨부 개정안: 별표 9 비고 가산금 20,000→30,000원, 별표 11 제3호 바목 11) 80,000→120,000원 */}
+              <p className="text-sm leading-7 text-muted-blue mt-6">
+                인사혁신처가 2026년 12월 22일 예고한{" "}
+                <a
+                  href="https://www.mpm.go.kr/mpm/lawStat/infoLaw/lawMaking/?boardId=bbs_0000000000000040&mode=view&cntId=1318"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-electric hover:underline"
+                >
+                  수당규정 개정안
+                </a>
+                에는 2027년 1월 1일 이후 지급분부터 인명구조·화재진화수당을 월 8만원에서 12만원으로, 위험근무수당 가산금을
+                월 2만원에서 3만원으로 올리는 내용이 담겼습니다. 최종 금액은 공포된 규정으로 확인하세요. 위 표는 2026년 금액입니다.
+              </p>
               <p className="text-xs text-faint-blue mt-4">
                 출처: {PAY_PAGE_ALLOWANCE_SOURCE_2026.regulation}({PAY_PAGE_ALLOWANCE_SOURCE_2026.decree},{" "}
                 {PAY_PAGE_ALLOWANCE_SOURCE_2026.effectiveOn} 시행) 별표 8·9·11·15 · 인사혁신처 2025-12-30 수당 개정 발표 · 확인일{" "}

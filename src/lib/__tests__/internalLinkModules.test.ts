@@ -43,6 +43,8 @@ const MODULES: Record<string, string[]> = {
   // 2026-11-15 RL-12 T14f (10월 c5ef14c80 W3-I RPM-08) — 봉급표 2026 4쪽의 기존 교차 링크·전체표 각주 링크에 링크 단위로 단다.
   // 한 모듈이 4개 페이지 파일에 걸쳐 여기에는 대표 1파일만 등재(id 1종으로 셈) — 나머지 3파일은 아래 PAY_FULL_NEXT_FILES 블록이 확인.
   "src/app/civil-servant-pay-2026/page.tsx": ["pay-full-next"],
+  // 2026-12-25 y27 REV-11 — 2027 봉급표 예상 쪽 마지막 광고 아래 실수령 계산기 문단
+  "src/app/civil-servant-pay-2027/page.tsx": ["pay-net-calc"],
   "src/app/job/[slug]/page.tsx": [
     "job-related-calc",
     "job-companies",

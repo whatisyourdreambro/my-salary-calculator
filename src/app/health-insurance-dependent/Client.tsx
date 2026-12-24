@@ -212,10 +212,11 @@ export default function HealthInsuranceDependentClient() {
 
         {/* ② 연간 합산소득 */}
         <div className="mb-4">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor="dependent-income" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             ② 연간 합산소득 (만원)
           </label>
           <NumberInput
+            id="dependent-income"
             type="number"
             value={incomeManwon}
             onChange={(e) => setIncomeManwon(Math.max(0, Number(e.target.value) || 0))}
@@ -278,10 +279,11 @@ export default function HealthInsuranceDependentClient() {
 
         {/* ④ 사업소득 */}
         <div className="mb-4">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor="dependent-biz-income" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             ④ 사업소득 (연간 · 만원)
           </label>
           <NumberInput
+            id="dependent-biz-income"
             type="number"
             value={bizIncomeManwon}
             onChange={(e) => setBizIncomeManwon(Math.max(0, Number(e.target.value) || 0))}
@@ -291,17 +293,18 @@ export default function HealthInsuranceDependentClient() {
             aria-label="연간 사업소득 (만원)"
           />
           <p className="mt-2 text-xs text-faint-blue leading-5">
-            수입금액이 아니라 필요경비를 뺀 사업소득금액 기준입니다. 프리랜서(3.3% 원천징수)
+            수입금액이 아니라 필요경비를 뺀 사업소득금액 기준입니다. 프리랜서(원천징수)
             소득도 사업소득입니다. 주택임대소득 등 예외는 이 계산기로 판정하지 않습니다.
           </p>
         </div>
 
         {/* ⑤ 재산세 과세표준 */}
         <div className="mb-6">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor="dependent-property" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             ⑤ 재산세 과세표준 (만원)
           </label>
           <NumberInput
+            id="dependent-property"
             type="number"
             value={propertyManwon}
             onChange={(e) => setPropertyManwon(Math.max(0, Number(e.target.value) || 0))}
@@ -317,7 +320,8 @@ export default function HealthInsuranceDependentClient() {
           </p>
         </div>
 
-        {/* 결과 카드 */}
+        {/* 결과 카드 — 답을 바꾸면 판정이 바뀌었음을 화면낭독기에 알린다 */}
+        <div aria-live="polite">
         {result.eligible ? (
           <div className="mt-6 p-5 rounded-2xl bg-electric-5 border border-electric-20">
             <p className="text-xs font-bold text-electric uppercase tracking-wider mb-2">
@@ -380,6 +384,7 @@ export default function HealthInsuranceDependentClient() {
             </div>
           </div>
         )}
+        </div>
 
         <p className="mt-4 text-xs text-faint-blue leading-relaxed">
           ※ 입력한 관계·소득·재산의 일부 조건만 확인합니다. 동거·부양, 배우자 소득, 주택임대소득과
