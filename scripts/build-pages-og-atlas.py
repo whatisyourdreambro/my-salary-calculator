@@ -2,12 +2,17 @@
 
 The normal stage generator consumes the reviewed gzip files and needs no Python.
 No network, application server, HTML execution or browser is used here.
+
+--templates-only redraws the card backgrounds (labels and the brand mark) and keeps
+the reviewed glyph banks and their hashes. Run build-pages-og-strips.py with the same
+flag afterwards.
 """
 from pathlib import Path
 import gzip
 import hashlib
 import json
 import struct
+import sys
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.ttLib import TTFont
 
@@ -22,7 +27,12 @@ CMAP = TTFont(FONT).getBestCmap()
 assert all(c in CMAP for c in range(0xAC00, 0xD7A4))
 PAGES = sorted({c >> 12 for c in CMAP})
 assert len(PAGES) <= 32
+TEMPLATES_ONLY = "--templates-only" in sys.argv[1:]
 files = {}
+if TEMPLATES_ONLY:
+    reviewed = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
+    assert reviewed["fontSha256"] == PROVENANCE["fontSha256"] and reviewed["pages"] == PAGES
+    files.update({name: info for name, info in reviewed["files"].items() if name.startswith("atlas-")})
 
 def save(name, data):
     compressed = gzip.compress(data, compresslevel=9, mtime=0)
@@ -60,7 +70,7 @@ def encode_glyph(f, char):
         i = j
     return result
 
-for size in (36, 64):
+for size in () if TEMPLATES_ONLY else (36, 64):
     f = font(size)
     for page in PAGES:
         # O(1) direct codepoint lookup, no giant JSON parse at runtime.
@@ -108,9 +118,35 @@ def static_text(image, text, size, x, y, ramp, center=True):
                 if a:
                     dest[xx,yy] = ramps[ramp]+a
 
+def brand_mark(image, left, top, ramp):
+    """The logo mark (won sign turned upside down = M): a white 46px tile with the mark in the card colour.
+    Same 28-unit coordinates as scripts/brand/gen-brand-assets.mjs and src/components/Logo.tsx."""
+    size, scale = 46, 16
+    unit = size * scale / 28
+    tile = Image.new("L", (size * scale, size * scale))
+    ImageDraw.Draw(tile).rounded_rectangle((0, 0, size * scale - 1, size * scale - 1), radius=round(8 * unit), fill=255)
+    mark = Image.new("L", tile.size)
+    draw = ImageDraw.Draw(mark)
+    for width, points in [(2.7, [(7.5, 20.7), (7.5, 7.5), (14, 19), (20.5, 7.5), (20.5, 20.7)]),
+                          (1.35, [(4.4, 12.1), (23.6, 12.1)]), (1.35, [(4.4, 15.6), (23.6, 15.6)])]:
+        path = [(x * unit, y * unit) for x, y in points]
+        half = width * unit / 2
+        draw.line(path, fill=255, width=round(width * unit))
+        for x, y in path:  # round caps and joins
+            draw.ellipse((x - half, y - half, x + half, y + half), fill=255)
+    tile, mark = (layer.resize((size, size), Image.Resampling.BOX).load() for layer in (tile, mark))
+    dest = image.load()
+    for yy in range(size):
+        for xx in range(size):
+            corner = (tile[xx, yy] * 15 + 127) // 255
+            ink = (mark[xx, yy] * 15 + 127) // 255
+            if corner:
+                dest[left + xx, top + yy] = ramps[ramp] + (15 - ink if corner == 15 else corner)
+
 labels = {
     "default": ("머니샐러리", "내 조건으로 비교하는 급여·금융 도구"),
-    "tool": ("머니샐러리 · 금융 계산기", "2026년 최신 세법 기준 · 무료"),
+    # No year here: the bitmap does not follow the build date (2026-12-25).
+    "tool": ("머니샐러리 · 금융 계산기", "가입 없이 바로 쓰는 무료 계산기"),
     "guide": ("머니샐러리 · 금융 가이드", "직장인이 꼭 알아야 할 세금·재테크"),
     "fun": ("머니샐러리 · FUN", "지금 바로 무료로 즐기는 머니 게임"),
     "company": ("머니샐러리 · 회사별 연봉", "평균 연봉 · 직급별 실수령액"),
@@ -133,8 +169,7 @@ for kind in [*labels, "salary", "salary-net"]:
         label, subtitle = labels[kind]
         static_text(image, label, 28, 600, 116, "accent" if fun else "card")
         static_text(image, subtitle, 26, 600, 461, "fun" if fun else "card")
-    draw.rounded_rectangle((444,548,490,594), radius=12, fill=6)
-    draw.line((455,581,467,561,479,581), fill=0, width=4)
+    brand_mark(image, 444, 548, "purple" if fun else "blue")
     static_text(image, "moneysalary.com", 24, 504, 559, "purple" if fun else "blue", False)
     raw = image.tobytes()
     scanlines = b"".join(b"\0" + raw[y*1200:(y+1)*1200] for y in range(630))
@@ -143,5 +178,5 @@ for kind in [*labels, "salary", "salary-net"]:
 manifest = {"version":1, "fontSha256":PROVENANCE["fontSha256"], "glyphCount":len(CMAP),
             "hangulSyllables":11172, "pages":PAGES, "sizes":[36,64], "ramps":ramps, "files":files}
 (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2)+"\n", encoding="utf-8")
-print(json.dumps({"files":len(files), "rawBytes":sum(x["bytes"] for x in files.values()),
+print(json.dumps({"templatesOnly":TEMPLATES_ONLY, "files":len(files), "rawBytes":sum(x["bytes"] for x in files.values()),
                   "gzipBytes":sum(x["gzipBytes"] for x in files.values())}), flush=True)

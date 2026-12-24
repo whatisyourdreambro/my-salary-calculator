@@ -9,7 +9,8 @@ export interface PagesOgEnv {
 export const OG_ROOT = '/_msy/og/v1';
 // 20261101-2: the Worker no longer renders (G2/PD-02). The new key also retires colo copies of earlier
 // runtime renders (kept 30 days by the Cache API), so a key the build does not prebuild reaches the fallback.
-export const OG_VERSION = 'pages-prebuilt-20261101-2';
+// 20261225-1: new brand mark and a tool subtitle without a year.
+export const OG_VERSION = 'pages-prebuilt-20261225-1';
 /** Generic card for every key the build does not prebuild, and for a missing or corrupt asset. */
 export const OG_FALLBACK_CACHE_CONTROL = 'public, max-age=300, s-maxage=300';
 /** X-OG-Fallback values: an unknown parameter set is expected; an asset failure also sets X-OG-Error. */

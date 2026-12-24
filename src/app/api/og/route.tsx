@@ -121,9 +121,11 @@ type OgRender = { node: ReactElement; text: string };
 // left 미지정 = 종전 위치(부모 alignItems 기준 — 가운데 정렬 카드는 하단 중앙). 좌측 정렬 카드는 명시 inset 을 준다.
 function BrandSignature({ left }: { left?: number } = {}) {
   return <div style={{ ...watermarkStyle, ...(left === undefined ? {} : { left }), display: "flex", alignItems: "center", gap: 14, opacity: 0.9 }}>
-    <svg width="46" height="46" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="1" y="1" width="30" height="30" rx="8" fill="white" />
-      <path d="M8 23L16 11L24 23" stroke={BRAND_BLUE} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    {/* 새 로고(₩ 를 뒤집은 M, 2026-12-25). 좌표는 src/components/Logo.tsx·scripts/build-pages-og-atlas.py 와 같다. */}
+    <svg width="46" height="46" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="28" height="28" rx="8" fill="white" />
+      <path d="M7.5 20.7V7.5L14 19L20.5 7.5V20.7" stroke={BRAND_BLUE} strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M4.4 12.1H23.6M4.4 15.6H23.6" stroke={BRAND_BLUE} strokeWidth="1.35" strokeLinecap="round" />
     </svg>
     <span>moneysalary.com</span>
   </div>;
@@ -194,7 +196,7 @@ function renderToolOg(name: string): OgRender {
           {name}
         </div>
         <div style={{ color: "white", fontSize: 28, fontWeight: 500, opacity: 0.85, marginTop: 16 }}>
-          2026년 최신 세법 기준 · 무료
+          가입 없이 바로 쓰는 무료 계산기
         </div>
       </div>
       <BrandSignature />
@@ -203,7 +205,7 @@ function renderToolOg(name: string): OgRender {
   const text = [
     "머니샐러리 · 금융 계산기",
     name,
-    "2026년 최신 세법 기준 · 무료",
+    "가입 없이 바로 쓰는 무료 계산기",
     "moneysalary.com",
   ].join(" ");
   return { node, text };

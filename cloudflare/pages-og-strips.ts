@@ -10,7 +10,7 @@ export interface StripConfig {
   fill: Record<string, number[]>; pill: Record<string, { width: number; rows: number[] }>;
 }
 export interface OgStripData { pool: ArrayBuffer; glyphs36: ArrayBuffer; glyphs64: ArrayBuffer; config: StripConfig }
-type Cell = { width: number; rows: (row: number) => number };
+type Cell = { width: number; space: boolean; rows: (row: number) => number };
 type Line = { y: number; x: number; width: number; height: number; cells: Cell[]; pill: boolean };
 const CRC = new Uint32Array(256);
 for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; CRC[n] = c; }
@@ -24,6 +24,26 @@ function pngChunk(type: string, body: Uint8Array) {
   for (let i = 4; i < data.length - 4; i++) value = CRC[(value ^ data[i]) & 255] ^ (value >>> 8);
   view.setUint32(data.length - 4, (value ^ 0xffffffff) >>> 0);
   return data;
+}
+
+/** Splits one title into rows no wider than maxWidth. The space at a break is dropped, so no row starts or ends with one. */
+export function wrapCells<T extends { width: number; space: boolean }>(cells: T[], maxWidth: number, byWord: boolean): T[][] {
+  const rows: T[][] = [];
+  const push = (list: T[]) => { let end = list.length; while (end && list[end - 1].space) end--; if (end) rows.push(list.slice(0, end)); };
+  let row: T[] = [], width = 0;
+  for (const cell of cells) {
+    // Twice at most: a word that is itself wider than the row is then broken between characters.
+    while (row.length && width + cell.width > maxWidth) {
+      const cut = byWord && !cell.space ? row.findLastIndex(item => item.space) : -1;
+      push(cut < 0 ? row : row.slice(0, cut));
+      row = cut < 0 ? [] : row.slice(cut + 1);
+      width = row.reduce((sum, item) => sum + item.width, 0);
+    }
+    if (cell.space && !row.length) continue;
+    row.push(cell); width += cell.width;
+  }
+  push(row);
+  return rows;
 }
 
 export function renderStripPng(content: OgContent, data: OgStripData): Uint8Array<ArrayBuffer> {
@@ -43,22 +63,18 @@ export function renderStripPng(content: OgContent, data: OgStripData): Uint8Arra
       if (box.pill) {
         const glyph = config.pill[char];
         if (!glyph) throw new Error('Unexpected salary pill character');
-        return { width: glyph.width, rows: (row: number) => glyph.rows[row] };
+        return { width: glyph.width, space: false, rows: (row: number) => glyph.rows[row] };
       }
       const point = char.codePointAt(0)!;
       const pointer = (point <= config.maxCodepoint ? glyphs.getUint32(point * 4, true) : 0) || glyphs.getUint32(0, true);
       if (pointer < (config.maxCodepoint + 1) * 4 || pointer + 4 + lineHeight * 4 > glyphs.byteLength) throw new Error('Invalid OG strip glyph pointer');
       const width = glyphs.getUint16(pointer, true);
       if (width > size || glyphs.getUint16(pointer + 2, true) !== lineHeight) throw new Error('Invalid OG strip glyph size');
-      return { width, rows: (row: number) => glyphs.getUint32(pointer + 4 + row * 4, true) };
+      return { width, space: char === ' ', rows: (row: number) => glyphs.getUint32(pointer + 4 + row * 4, true) };
     });
-    const rows: Cell[][] = [];
-    let row: Cell[] = [], width = 0;
-    for (const cell of cells) {
-      if (row.length && width + cell.width > box.width) { rows.push(row); row = []; width = 0; }
-      row.push(cell); width += cell.width;
-    }
-    if (row.length) rows.push(row);
+    // Break between words; when that needs more lines than the card has room for, break between characters.
+    const byWord = wrapCells(cells, box.width, true);
+    const rows = byWord.length * lineHeight <= box.height ? byWord : wrapCells(cells, box.width, false);
     if (rows.length * lineHeight > box.height) throw new Error('OG strip text exceeds layout');
     let y = box.y + Math.floor((box.height - rows.length * lineHeight) / 2);
     for (const cells of rows) {

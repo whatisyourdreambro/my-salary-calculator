@@ -1,6 +1,10 @@
-"""Offline PNG row-strip experiment. Consume only hash-verified local raster atlas."""
+"""Offline PNG row strips for the share cards. Consume only hash-verified local raster atlas.
+
+--templates-only keeps every reviewed glyph and pool block, appends the rows that changed in the card
+backgrounds and rewrites only the template offsets (used when the brand mark or a fixed label changes).
+"""
 from pathlib import Path
-import gzip, hashlib, json, math, struct, zlib
+import gzip, hashlib, json, math, struct, sys, zlib
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "vendor/og-atlas"
 OUT = ROOT / "vendor/og-strips"
@@ -29,7 +33,23 @@ def save(name, data):
     (OUT / (name+'.gz')).write_bytes(compressed)
     files[name] = {'bytes':len(data), 'sha256':hashlib.sha256(data).hexdigest(), 'gzipBytes':len(compressed), 'gzipSha256':hashlib.sha256(compressed).hexdigest()}
 maxcp = 200414
-for size in (36,64):
+TEMPLATES_ONLY = '--templates-only' in sys.argv[1:]
+if TEMPLATES_ONLY:
+    reviewed = json.loads((OUT/'manifest.json').read_text())['files']
+    def strip(name):
+        data = gzip.decompress((OUT/(name+'.gz')).read_bytes())
+        assert hashlib.sha256(data).hexdigest() == reviewed[name]['sha256']
+        return data
+    pool.extend(strip('pool.bin'))
+    prior_config = json.loads(strip('config.json'))
+    pill, fill = prior_config['pill'], prior_config['fill']
+    files.update({name: reviewed[name] for name in ('glyphs-36.bin','glyphs-64.bin')})
+    for offset in {o for refs in prior_config['templates'].values() for offsets in refs.values() for o in offsets}:
+        rawlen,packedlen,adler=struct.unpack_from('<HHI',pool,offset)
+        data=zlib.decompressobj(-15).decompress(bytes(pool[offset+8:offset+8+packedlen]))
+        assert len(data)==rawlen and zlib.adler32(data)==adler
+        records.setdefault(data,offset)
+for size in () if TEMPLATES_ONLY else (36,64):
     height = math.ceil(size*1.25)
     glyphs = bytearray(bytes((maxcp+1)*4))
     glyph_dedup = {}
@@ -94,7 +114,7 @@ for name in manifest['files']:
     if kind=='fun':
         pal[0:3]=palette[6:9];pal[3:6]=palette[9:12];pal[24:72]=palette[72:120]
     palettes[kind]=list(pal)
-fill={str(value):[block(bytes([value])*length) for length in range(1201)] for value in [1,4]}
+if not TEMPLATES_ONLY: fill={str(value):[block(bytes([value])*length) for length in range(1201)] for value in [1,4]}
 save('pool.bin',pool)
 config={'version':1,'maxCodepoint':maxcp,'templates':templates,'palettes':palettes,'fill':fill,'pill':pill}
 save('config.json',json.dumps(config,separators=(',',':')).encode())

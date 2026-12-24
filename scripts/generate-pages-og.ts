@@ -15,7 +15,7 @@ import { readStaticExportHead, readStaticExportJsonLd } from './lib/static-expor
 type FileInfo = { bytes: number; sha256: string; gzipBytes: number; gzipSha256: string };
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** Reviewed expanded sizes; vendor/og-strips/manifest.json pins the same files with hashes. */
-export const OG_STRIP_BYTES = Object.freeze({ 'pool.bin': 38907807, 'glyphs-36.bin': 4923628, 'glyphs-64.bin': 8059908 });
+export const OG_STRIP_BYTES = Object.freeze({ 'pool.bin': 38916203, 'glyphs-36.bin': 4923628, 'glyphs-64.bin': 8059908 });
 const hash = (data: Uint8Array) => createHash('sha256').update(data).digest('hex');
 function decodeHtml(value: string) {
   return value.replace(/&(?:amp|quot|apos|lt|gt);|&#(?:x[0-9a-f]+|\d+);/gi, entity => {

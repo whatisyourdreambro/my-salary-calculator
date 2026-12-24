@@ -1,7 +1,8 @@
 /** Keep this version in the key: an image design change must not reuse old renders. */
 // 20260925: guide card signature no longer overlaps the subtitle (OG-08). Also the purge
 // switch for the 30-day stored copies below; bump it (or purge) when an image changes.
-const IMAGE_VERSION = "20260925";
+// 20261225: new brand mark, tool subtitle without a year.
+const IMAGE_VERSION = "20261225";
 const MAX_TEXT_CHARACTERS = 120;
 const MAX_FONT_BYTES = 262_144;
 const FONT_CACHE_BYTES = 2_097_152;

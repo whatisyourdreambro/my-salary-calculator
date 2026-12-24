@@ -14,16 +14,16 @@
       "gzipSha256": "2afea1b2ada8bfb4f900c19698135773c6c64fd3850eaa0337669541bce92a39"
     },
     "pool.bin": {
-      "bytes": 38907807,
-      "sha256": "4b9c547d7374d6fb0756773532cc9edef49d5c96c8c077f05612e4bdff596fdc",
-      "gzipBytes": 20828693,
-      "gzipSha256": "7ceb56f5da6f1a3e78175fd08844bf761c7eef7ebcf0fca1bad42c0940e6ebdc"
+      "bytes": 38916203,
+      "sha256": "302b1a359a1e39fc5edae5ee8fc7ae0d0d430289ade5fa6ec37b08153e60b66a",
+      "gzipBytes": 20835022,
+      "gzipSha256": "4fb36fb9ce1379c18b75c870feb7cfbf3cabc4d89fb6b78d3e0d89ae1c3d8b3f"
     },
     "config.json": {
       "bytes": 307584,
-      "sha256": "d884a41d377c842d7ca6723b5c96e02f0c7b9c60257342a38ac0a03725979d22",
-      "gzipBytes": 13900,
-      "gzipSha256": "7f84618bd6d1670aa490fce42e2064ca69abd4d08906a4c4cf8111345d6830f0"
+      "sha256": "ca8deb66876b16987be602c6f7d4e5c3cb9453c86d244d5afb3fdde3986536ff",
+      "gzipBytes": 14028,
+      "gzipSha256": "4425407e3318c43e1ce0ef3f2f8410336e9812434c540d5416d91b12ed2a0d1c"
     }
   }
 }

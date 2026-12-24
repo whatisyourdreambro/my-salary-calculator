@@ -8,7 +8,7 @@ import { build } from 'esbuild';
 import { generatePagesOg, collectExportedOgParams, loadOgStrips, main, OG_STRIP_BYTES, prebuiltOgParams } from '../../../scripts/generate-pages-og';
 import { handlePagesOg, OG_FALLBACK_CACHE_CONTROL, OG_ROOT, ogImageKey, isValidPagesPng, type PagesOgEnv } from '../../../cloudflare/pages-og';
 import { renderPagesOg, resolveOgContent } from '../../../cloudflare/pages-og-render';
-import type { OgStripData } from '../../../cloudflare/pages-og-strips';
+import { wrapCells, type OgStripData } from '../../../cloudflare/pages-og-strips';
 import { CURRENT_RATES_YEAR } from '@/config/currentRates';
 import { normalizeOgParams, OG_CLIENT_CACHE_CONTROL, ogShareCardParams } from '@/lib/ogImageCache';
 import { publicShareImageUrl, SHARE_ORIGIN } from '@/lib/sharePolicy';
@@ -158,6 +158,21 @@ describe('build-time strip renderer: real bitmap output and boundaries', () => {
     'title=' + '힣'.repeat(121), 'title=' + encodeURIComponent('한글 é 한자 漢字 😀 <style>')])('creates a valid indexed PNG for %s', query => {
     const raw = decodePng(renderPagesOg(params(query), strips));
     expect(raw.some(value => value >= 8)).toBe(true);
+  });
+  it('breaks a long title between words, drops the space at the break and never exceeds the row', () => {
+    const cells = (text: string) => Array.from(text, char => ({ char, width: char === ' ' ? 20 : 64, space: char === ' ' }));
+    const text = (rows: { char: string }[][]) => rows.map(row => row.map(cell => cell.char).join(''));
+    expect(text(wrapCells(cells('2026 연말정산 간소화 서비스 언제 열리나'), 920, true))).toEqual(['2026 연말정산 간소화', '서비스 언제 열리나']);
+    expect(text(wrapCells(cells('연말정산 간소화 서비스 언제'), 920, false))).toEqual(['연말정산 간소화 서비스 언제']);
+    expect(text(wrapCells(cells('가 ' + '나'.repeat(14) + ' 다'), 920, true))).toEqual(['가', '나'.repeat(14), '다']);
+    for (const byWord of [true, false]) for (const title of ['힣'.repeat(39), '가나다 '.repeat(12), ' 앞뒤 빈칸 ', 'a '.repeat(30)]) {
+      const rows = wrapCells(cells(title), 920, byWord);
+      for (const row of rows) {
+        expect(row.reduce((sum, cell) => sum + cell.width, 0)).toBeLessThanOrEqual(920);
+        expect(row[0].space || row.at(-1)!.space).toBe(false);
+      }
+      expect(rows.flat().filter(cell => !cell.space)).toHaveLength([...title].filter(char => char !== ' ').length);
+    }
   });
   it('changes real amount and Samsung number pixels while preserving all pixels outside the title/pill regions', () => {
     for (const [before, after] of [

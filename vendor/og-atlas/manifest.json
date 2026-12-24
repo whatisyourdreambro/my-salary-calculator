@@ -442,57 +442,57 @@
     },
     "template-default.bin": {
       "bytes": 756630,
-      "sha256": "5747874f7dedb812f92d5d8de1f1f957b085e92429d64f1f95af4e2d5319d396",
-      "gzipBytes": 5248,
-      "gzipSha256": "fded624bc8a1c8114cf3dc6e4a9a93317549359e2ac496210909a4cb97eb0f30"
+      "sha256": "24ee73263c9287de221f006fbdd4f2e6559c7e097dc69b010d0d6ee20384b992",
+      "gzipBytes": 5513,
+      "gzipSha256": "0345d8606e5114b94f12e1c6f8c2881fb5d5ed2a2c66f639a3629692382d8f6e"
     },
     "template-tool.bin": {
       "bytes": 756630,
-      "sha256": "9eda633d7258dca156529507f59eedb53ab5821fd5494ea5225286499c0c3b08",
-      "gzipBytes": 5944,
-      "gzipSha256": "22a05ef6b28259d1c29421921f1ce1dae6baaea30e10f1932c274156e8c32d3d"
+      "sha256": "a641e41c64bbc2071f0f6a5002fefa752ffaa2334c210de555261fdfd06cc14a",
+      "gzipBytes": 6233,
+      "gzipSha256": "990eb19f98fc6789366482e245fff6c27589c30bd5c28af04509661d7e0985a2"
     },
     "template-guide.bin": {
       "bytes": 756630,
-      "sha256": "22a151569b2fd0ebc34ede36e2ddbf340aa1b2f046181b943ad5638ff3ae1423",
-      "gzipBytes": 6182,
-      "gzipSha256": "79e2a5ef85ec2dc036e166d188ee1f06fcfe20ca7f49df61cada60a3d0aa1cd1"
+      "sha256": "9c7d2cc2628f8034ebcf62ba12f9c5b83883486cfa9bcb952593fb2a5239dff2",
+      "gzipBytes": 6455,
+      "gzipSha256": "cb62714d12d97f0580d4c5e82c4c09f12a6527441615ed231c9dd953bf908146"
     },
     "template-fun.bin": {
       "bytes": 756630,
-      "sha256": "e7ed73ccd29a6ac1792997d88edaf329630599e4fa49ee3e8244e3b4f59a17c0",
-      "gzipBytes": 5674,
-      "gzipSha256": "fa3fbdb3127161062aaa04d7e97790ef22ad398613711f69fd7e9da933d7ff2e"
+      "sha256": "73b799817ca5e08f219ebac168b409a9248bb9c0f70790ec22e72b2312cdbf2e",
+      "gzipBytes": 5934,
+      "gzipSha256": "23c20a3108eb0f843b62cab238d36c9030e5c702bb951bfcbc994096c8937ad2"
     },
     "template-company.bin": {
       "bytes": 756630,
-      "sha256": "b7eec69cdebe95c707784ae47e6721f4740edf865a93562486cf8105f8830ef0",
-      "gzipBytes": 6035,
-      "gzipSha256": "f631c8d5611398586551258228f1aa8b71843a55f905d7ecfbb1aa9bb67d33d1"
+      "sha256": "c7968227721a282f620ec850216b3b690709d503bfbf23fd74108e41b03752ca",
+      "gzipBytes": 6304,
+      "gzipSha256": "9eeff55f78f1f2ac7dc8ff0eebe75d3f6a362215abef0ebc601a003e60cd83bb"
     },
     "template-report.bin": {
       "bytes": 756630,
-      "sha256": "01093d408fbdd731d733fde6a9c30cff27eb399509d441e5c5dd5ad0e3487b85",
-      "gzipBytes": 6303,
-      "gzipSha256": "95dec846acc7a013c0b8ea7d669dc05007463ece93ea559e67dcc7c8ce3180e7"
+      "sha256": "b739f13e7bdf7ba91cc422933162e996c5592d339c46d132d59b50c7a9e00ef5",
+      "gzipBytes": 6572,
+      "gzipSha256": "d16c5d756cc0e7b879d305a012aefe3b5b1ef6819252e9e4f74ba88feb043ba6"
     },
     "template-en.bin": {
       "bytes": 756630,
-      "sha256": "421303dc6f05ed55dcf9258e556dadb52b2ec5dca82960f71dd96ee7ecfbdc11",
-      "gzipBytes": 6002,
-      "gzipSha256": "f5fe2f71651847f46968f56f9e6789249d3e71b424fbb4885635d4ede22ed2d1"
+      "sha256": "4112fbe459c0c027149f3e80b46a564c438427ce2c268feda6fe5f16c3ab8427",
+      "gzipBytes": 6277,
+      "gzipSha256": "b4cbd0adcfbc2ea1c1c217094257aff7887e24d80ddcd8f93654790b64fa66db"
     },
     "template-salary.bin": {
       "bytes": 756630,
-      "sha256": "211c66b94e719be45bf80cea9892d381107263f929a05ddc50d1d0d2e55b80dd",
-      "gzipBytes": 4217,
-      "gzipSha256": "50506494afa1162d71aae77263db60ee2e8b459b395c721f9f41de186efa7ae8"
+      "sha256": "b9030044d479c70a60d2bc2bea06acd96def627d8d8107eeef50cfc6068c8b9b",
+      "gzipBytes": 4476,
+      "gzipSha256": "5714c7db673b8c95c6879eaf4be7aed886cfcde63d3e6cfe090d26d7cdcc4de1"
     },
     "template-salary-net.bin": {
       "bytes": 756630,
-      "sha256": "54f053414b4161c19be31229cfa0c032ca39350acc6b8b15d6e294cff9a76f42",
-      "gzipBytes": 4466,
-      "gzipSha256": "0e572f23f3eec338ae0a951042e2672253389aac9fefb787985977eb9b764c9c"
+      "sha256": "68f030ad4ddb4b9fd4d3495758d3ee7153d6310f949eef12392314317a136791",
+      "gzipBytes": 4729,
+      "gzipSha256": "a11866b8e6f446d2d77b80b438190fb48cf4aae60c8d10269259fccd97320011"
     }
   }
 }
