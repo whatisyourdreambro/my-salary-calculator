@@ -980,12 +980,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-20",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2513
+  "contentChars": 2474
  },
  {
   "slug": "job-change-salary-jump-2026",
-  "title": "이직으로 연봉 30% 점프하는 법: 이직 타이밍과 직군별 평균 인상률",
-  "description": "이직 시 연봉 평균 인상률 15~30%, 직군별 인상폭, 3년차·5년차 골든타임. 카운터오퍼 vs 새 회사 결정법.",
+  "title": "이직으로 연봉 30% 점프하는 법: 이직 타이밍과 직군별 인상률",
+  "description": "이직 시 연봉 통념 인상률 15~30%, 직군별 인상폭, 3년차·5년차 골든타임. 카운터오퍼 vs 새 회사 결정법.",
   "category": "커리어",
   "tags": [
    "이직",
@@ -997,7 +997,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-15",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2665
+  "contentChars": 2639
  },
  {
   "slug": "stock-options-rsu-valuation",
@@ -1014,7 +1014,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-10",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2716
+  "contentChars": 2703
  },
  {
   "slug": "signing-bonus-strategy",
@@ -1031,7 +1031,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-05",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2685
+  "contentChars": 2676
  },
  {
   "slug": "first-job-salary-negotiation",
@@ -1050,7 +1050,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-01",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2829
+  "contentChars": 2801
  },
  {
   "slug": "career-change-mid-level",
@@ -1363,7 +1363,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1889
+  "contentChars": 1880
  },
  {
   "slug": "retirement-planning-30s",
@@ -1386,7 +1386,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "unemployment-insurance-2026",
   "title": "실업급여 2026 완벽 가이드: 신청 자격·금액·기간",
-  "description": "실업급여 신청 자격 (자발적 퇴직 vs 비자발), 일급 6만 한도, 최대 270일 수급 기간, 신청 절차와 함정.",
+  "description": "실업급여 신청 자격 (자발적 퇴직 vs 비자발), 하루 6.8만, 최대 270일 수급, 신청 절차와 함정.",
   "category": "기초",
   "tags": [
    "실업급여",
@@ -1398,7 +1398,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-18",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2361
+  "contentChars": 2314
  },
  {
   "slug": "marriage-tax-benefits-2026",
@@ -1416,7 +1416,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3678
+  "contentChars": 3668
  },
  {
   "slug": "stock-investment-beginner-2026",
@@ -1434,7 +1434,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2219
+  "contentChars": 2202
  },
  {
   "slug": "minimum-wage-impact-2026",
@@ -1452,7 +1452,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1510
+  "contentChars": 1528
  },
  {
   "slug": "p2p-investment-risk",
@@ -1469,7 +1469,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-05",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1917
+  "contentChars": 1874
  },
  {
   "slug": "personal-loan-vs-debt-consolidation",
@@ -1505,12 +1505,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-28",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2546
+  "contentChars": 2524
  },
  {
   "slug": "tax-refund-mistakes-2026",
   "title": "연말정산 환급금 더 받는 7가지 숨은 공제 항목 (2026)",
-  "description": "월세·산후조리·안경·교복·청약·기부금 등 자주 놓치는 7가지 연말정산 공제 항목. 환급금 평균 50만 더 받기.",
+  "description": "월세·산후조리·안경·교복·청약·기부금 등 자주 놓치는 7가지 연말정산 공제 항목. 환급금 더 받기.",
   "category": "세금",
   "tags": [
    "연말정산",
@@ -1522,7 +1522,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2908
+  "contentChars": 2867
  },
  {
   "slug": "health-insurance-vs-life-insurance",
