@@ -28,6 +28,13 @@ describe("expandedFinance 2026-12-25 사실 정정", () => {
     expect((c.caveats ?? []).join(" ")).not.toContain("3.3%");
   });
 
+  it("자동차세 연납 공제는 납부기한 뒤 남은 기간의 5%, 1월이면 연세액의 약 4.6%", () => {
+    const a = answers("sinking-fund-monthly");
+    expect(a).toContain("납부기한이 지난 뒤 연말까지에 해당하는 세액의 5%");
+    expect(a).toContain("약 4.6%");
+    expect(a).not.toContain("100분의 10 범위");
+  });
+
   it("월복리 교육비 저축은 공식 출처 링크를 그대로 보여 준다", () => {
     expect(calc("education-savings-gap").sources).toEqual([
       { title: "SEC Investor.gov: 목표 저축의 월 적립액", url: "https://www.investor.gov/financial-tools-calculators/calculators/savings-goal-calculator" },
