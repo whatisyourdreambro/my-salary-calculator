@@ -28,7 +28,7 @@ describe("/civil-servant-pay-2027 — 선택기·의견 폼은 광고 아래", (
   it("선택기는 HomeTopAd 바로 다음, 의견 폼은 CalcResultAd 바로 다음", () => {
     expect(order.slice(0, 4)).toEqual(["HomeTopAd", "CivilPayForecastSelector", "CalcResultAd", "PrivateFeedback"]);
     // 줄 단위로도 바로 다음(주석·빈 줄만 사이에)
-    expect(body).toMatch(/<HomeTopAd \/>\s*<CivilPayForecastSelector \/>/);
+    expect(body).toMatch(/<HomeTopAd \/>\s*<CivilPayForecastSelector\b[^>]*\/>/);
     expect(body).toMatch(/<CalcResultAd \/>\s*<PrivateFeedback target="civil_pay_2027" \/>/);
   });
 

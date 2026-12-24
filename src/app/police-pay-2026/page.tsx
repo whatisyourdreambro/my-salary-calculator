@@ -42,6 +42,7 @@ import {
   PAY_FULL_2026_CHECKED,
   pickPayColumns,
 } from "@/lib/payTablesFull2026";
+import { PAY_2027_CONFIRMED } from "@/lib/payTablesFull2027";
 
 const fmt = (n: number) => n.toLocaleString("ko-KR");
 
@@ -352,9 +353,9 @@ export default function PolicePay2026Page() {
                   <Link href="/firefighter-pay-2026#fire-full-table" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
                     소방 봉급표 전체
                   </Link>
-                  , 2027년 인상률과 예상 봉급은{" "}
-                  <Link href="/civil-servant-pay-2027" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
-                    2027 공무원 봉급표 예상
+                  , 2027년 금액은{" "}
+                  <Link href="/police-pay-2027" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
+                    {PAY_2027_CONFIRMED ? "2027 경찰 봉급표" : "2027 경찰 봉급표 예상"}
                   </Link>
                   에서 확인하세요.
                 </p>

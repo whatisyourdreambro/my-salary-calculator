@@ -46,7 +46,8 @@ const MODULES: Record<string, string[]> = {
   // 한 모듈이 4개 페이지 파일에 걸쳐 여기에는 대표 1파일만 등재(id 1종으로 셈) — 나머지 3파일은 아래 PAY_FULL_NEXT_FILES 블록이 확인.
   "src/app/civil-servant-pay-2026/page.tsx": ["pay-full-next"],
   // 2026-12-25 y27 REV-11 — 2027 봉급표 예상 쪽 마지막 광고 아래 실수령 계산기 문단
-  "src/app/civil-servant-pay-2027/page.tsx": ["pay-net-calc"],
+  // 2027-01 — 마지막 광고 아래 직렬별 2027 봉급표 링크. 같은 모듈이 2027 4쪽에 걸쳐 있어 나머지 3파일은 아래 PAY_2027_NEXT_FILES 가 확인.
+  "src/app/civil-servant-pay-2027/page.tsx": ["pay-2027-next", "pay-net-calc"],
   "src/app/job/[slug]/page.tsx": [
     "job-related-calc",
     "job-companies",
@@ -278,12 +279,19 @@ describe("내부 링크 모듈 계측", () => {
 });
 
 // 2026-11-15 RL-12 T14f — 여러 파일에 걸친 모듈 pay-full-next (봉급표 2026 4쪽). 위 MODULES 에는 대표 1파일만 두고
-// 여기서 4파일 전부를 확인한다: 이 id 는 이 4파일에만, 각 파일은 이 id 만, 속성은 내부 링크(<Link>)에만, 없는 2027 직렬 라우트 링크 0.
+// 여기서 4파일 전부를 확인한다: 이 id 는 이 4파일에만, 각 파일은 이 id 만, 속성은 있는 내부 라우트로 가는 링크(<Link>)에만.
 const PAY_FULL_NEXT_FILES: Record<string, number> = {
-  "src/app/civil-servant-pay-2026/page.tsx": 5,
+  "src/app/civil-servant-pay-2026/page.tsx": 8,
   "src/app/police-pay-2026/page.tsx": 5,
   "src/app/firefighter-pay-2026/page.tsx": 5,
-  "src/app/teacher-pay-2026/page.tsx": 4,
+  "src/app/teacher-pay-2026/page.tsx": 5,
+};
+// 2027-01 — 2027 봉급표 4쪽의 봉급표끼리 링크(pay-2027-next). 값은 그 파일의 링크 수(확정 전용 링크 포함).
+const PAY_2027_NEXT_FILES: Record<string, number> = {
+  "src/app/civil-servant-pay-2027/page.tsx": 4,
+  "src/app/teacher-pay-2027/page.tsx": 12,
+  "src/app/police-pay-2027/page.tsx": 7,
+  "src/app/firefighter-pay-2027/page.tsx": 7,
 };
 const pageExists = (route: string) => {
   try {
@@ -306,14 +314,22 @@ describe("봉급표 공유 모듈 pay-full-next (RL-12 T14f)", () => {
     }
   });
 
+  it("2027 봉급표 4쪽의 pay-2027-next 링크 수가 선언값과 같고 다른 파일에는 없다", () => {
+    for (const [file, count] of Object.entries(PAY_2027_NEXT_FILES)) {
+      const ids = [...read(file).matchAll(ATTR_RE)].map((m) => m[1]);
+      expect(ids.filter((id) => id === "pay-2027-next"), file).toHaveLength(count);
+      expect(ids, file).not.toContain("pay-full-next");
+    }
+    for (const file of Object.keys(PAY_FULL_NEXT_FILES)) expect(read(file), file).not.toContain("pay-2027-next");
+  });
+
   it("속성은 있는 내부 라우트로 가는 <Link> 에만 붙고, 그 안에 광고·쿠팡 컴포넌트가 없다", () => {
-    for (const file of Object.keys(PAY_FULL_NEXT_FILES)) {
+    for (const file of [...Object.keys(PAY_FULL_NEXT_FILES), ...Object.keys(PAY_2027_NEXT_FILES).slice(1)]) {
       for (const element of taggedElementSources(read(file))) {
         expect(element.startsWith("<Link"), `${file}: ${element.slice(0, 60)}`).toBe(true);
         expect(element, file).not.toMatch(AD_COMPONENT_RE);
-        const href = /href="(\/[^"#]*)/.exec(element)?.[1];
+        const href = /href=(?:"|\{[^"}]*")(\/[^"#]*)/.exec(element)?.[1];
         expect(href, `${file}: 내부 href`).toBeTruthy();
-        expect(href, file).not.toMatch(/^\/(?:teacher|police|firefighter)-pay-2027/);
         expect(pageExists(href!) || pageExists(href!.replace(/\/[^/]+$/, "/[slug]")), href).toBe(true);
       }
     }
