@@ -59,7 +59,7 @@ export default function HolidayBonusClient() {
             {fmt(result.net)}원
           </div>
           <p className="text-sm font-bold mt-1 mb-4" style={{ color: "rgba(255,255,255,0.6)" }}>
-            세전 {fmt(bonus)}원 → 세금 -{fmt(result.totalDeduction)}원 ({result.rate.toFixed(1)}%)
+            세전 {fmt(bonus)}원 → 공제 -{fmt(result.totalDeduction)}원 ({result.rate.toFixed(1)}%)
           </p>
         </div>
         <div className="bg-white dark:bg-canvas-900 px-6 py-4 space-y-0">
