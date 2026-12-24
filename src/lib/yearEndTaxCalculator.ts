@@ -29,7 +29,7 @@ import {
   HOUSING_SUBSCRIPTION_DEDUCTION_2026,
 } from "@/lib/taxConstants2026";
 import { calcCardDeduction2026 } from "@/lib/cardDeduction2026";
-import { calcDonationCredit2026 } from "@/lib/donationCredit";
+import { calcDonationCredit2026, DONATION_CREDIT_2026 } from "@/lib/donationCredit";
 import { withholdingIncomeTax2026 } from "@/lib/withholdingTaxTable2026";
 
 // 연말정산 항목별 입력을 위한 인터페이스 정의
@@ -121,7 +121,7 @@ export interface TaxResult {
  determinedTax: number; // 결정세액
  taxBase: number; // 과세표준
  grossSalary: number; // 총급여
- totalDeductions: number; // 총 공제액 (소득공제 + 세액공제)
+ totalDeductions: number; // 근로소득공제 + 반영된 소득공제 (= 총급여 − 과세표준, 세액공제는 taxCredit)
 
  // 상세 분석 리포트용 단계별 값 (2026-09-25). 종전 리포트는 최종 결과에서 역산해
  // 근로소득공제·산출세액을 틀리게 보여줬고 세액공제 합계는 늘 0원이었다.
@@ -170,9 +170,9 @@ export function calculateYearEndTax(inputs: TaxInputs): TaxResult {
  inputs.seniorDependents * 1000000 +
  inputs.disabledDependents * 2000000;
 
- // 소득세법 §52①1 — 건강보험료와 '노인장기요양보험료'가 모두 전액 소득공제
+ // 소득세법 §52① — 건강보험료와 '노인장기요양보험료'가 모두 전액 소득공제
  // 대상이다. inputs.healthInsurance 에는 장기요양보험료를 포함해 넘겨야 한다
- // (호출부는 deriveAnnualHealthPremium 을 쓸 것).
+ // (호출부는 deriveAnnualSocialInsurance2026 을 쓸 것).
  const insuranceDeduction =
  inputs.nationalPension +
  inputs.healthInsurance +
@@ -281,8 +281,8 @@ export function calculateYearEndTax(inputs: TaxInputs): TaxResult {
  // 유형별 한도(소득 30%·10% 등)·이월공제는 단순화 미반영 — 구분 없는 합계 입력의 한계
  // (정밀 계산은 /donation-tax-credit-2026 의 calcDonationCredit2026)
  const donationCredit =
- Math.min(inputs.donation, 10_000_000) * 0.15 +
- Math.max(0, inputs.donation - 10_000_000) * 0.3;
+ Math.min(inputs.donation, DONATION_CREDIT_2026.GENERAL_HIGH_THRESHOLD) * DONATION_CREDIT_2026.GENERAL_RATE_LOW +
+ Math.max(0, inputs.donation - DONATION_CREDIT_2026.GENERAL_HIGH_THRESHOLD) * DONATION_CREDIT_2026.GENERAL_RATE_HIGH;
  // 고향사랑기부금 (조특법 §58) — 정본 calcDonationCredit2026 으로만 계산 (상수 복제 금지)
  const hometownCredit =
  (inputs.hometownDonation ?? 0) > 0
@@ -326,16 +326,16 @@ export function calculateYearEndTax(inputs: TaxInputs): TaxResult {
  const taxBase = standardTaxCreditApplied ? standardTaxBase : itemizedTaxBase;
  const calculatedTax = standardTaxCreditApplied ? standardCalculatedTax : itemizedCalculatedTax;
  const determinedTax = standardTaxCreditApplied ? standardDeterminedTax : itemizedDeterminedTax;
- const finalRefund = inputs.prepaidTax - determinedTax;
 
  // 리포트 산식이 원 단위로 맞아떨어지도록 반올림된 값끼리 차감한다
- // (총급여 − 근로소득공제 − 소득공제 = 과세표준, 산출세액 − 세액공제 = 결정세액)
+ // (총급여 − 근로소득공제 − 소득공제 = 과세표준, 산출세액 − 세액공제 = 결정세액, 기납부세액 − 결정세액 = 환급).
+ // 환급도 반올림한 결정세액에서 빼야 리포트의 (F−E) 와 1원까지 같다.
  const roundedEarnedIncomeDeduction = Math.round(earnedIncomeDeduction);
  const roundedTaxBase = Math.round(taxBase);
  const roundedDeterminedTax = Math.round(determinedTax);
 
  return {
- finalRefund: Math.round(finalRefund),
+ finalRefund: Math.round(inputs.prepaidTax - roundedDeterminedTax),
  determinedTax: roundedDeterminedTax,
  taxBase: roundedTaxBase,
  grossSalary,
@@ -357,10 +357,10 @@ export function calculateYearEndTax(inputs: TaxInputs): TaxResult {
 /**
  * 총급여에서 연간 건강보험료 + 노인장기요양보험료(건보료 × 13.14%)를 파생한다.
  *
- * 2026-09-06 전수검사: /widget/year-end-tax · /calc/dual-income-year-end ·
- * YearEndTaxCalculator 세 곳이 건보료만 넘기고 장기요양보험료를 빠뜨려
+ * 2026-09-06 전수검사: 화면·위젯이 건보료만 넘기고 장기요양보험료를 빠뜨려
  * 보험료 소득공제가 그만큼 적게 잡혔다(결정세액 최대 19.8만원 과대 = 환급 과소).
- * 세 호출부가 같은 함수를 쓰도록 정본화한다.
+ * 화면·위젯은 이 함수를 직접 부르지 않고 아래 deriveAnnualSocialInsurance2026 으로 세 보험료를 함께 받는다.
+ * 건강보험료 월 상한(근로자 약 459만원, 연봉 약 15억원 초과)은 반영하지 않는다.
  */
 export function deriveAnnualHealthPremium(grossSalary: number): number {
   const health = grossSalary * INSURANCE_RATES_2026.HEALTH_INSURANCE;
@@ -373,8 +373,8 @@ export function deriveAnnualHealthPremium(grossSalary: number): number {
  * 국민연금(요율 4.75%, 2026-01부터)은 기준소득월액 상·하한이 7월에 바뀐다: 1~6월분은 637만/40만
  * (PENSION_BASE_2026_JAN_JUN), 7~12월분은 659만/41만(PENSION_BASE_2026). 종전에는 7월 값을 12개월에 써서
  * 총급여 7,908만 이상에서 연금 공제가 62,700원 많았다(2026-11-18 N2-lib-08 C, lib-b11-F01).
- * YearEndTaxCalculator 의 derivedInputs, /calc/dual-income-year-end·/calc/january-bonus 엔진과
- * /widget/year-end-tax 의 그리드가 이 함수를 쓴다(yearEndTax2026Engine.test.ts 대조 테스트).
+ * YearEndTaxCalculator 의 derivedInputs, /calc/dual-income-year-end·/calc/january-bonus·주택청약 절세액 엔진,
+ * trendBriefs 의 추정표와 /widget/year-end-tax 의 그리드가 이 함수를 쓴다(yearEndTax2026Engine.test.ts 대조 테스트).
  * 중소기업 취업자 소득세 계산기(/calc/smb-income-tax-break)와 성과급 엔진(bonusTaxCalc)은 이 함수를 쓰지 않고
  * 7월 상한(659만)을 12개월에 쓴다(두 엔진이 같은 산식 — smeYouthParity 대조).
  */
