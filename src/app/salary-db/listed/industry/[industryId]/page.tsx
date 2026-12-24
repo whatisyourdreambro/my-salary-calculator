@@ -19,6 +19,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbLd, faqLd, itemListLd, datasetLd } from "@/lib/structuredData";
 import { josa } from "@/lib/josa";
 import {
+  industryButtons,
   industryRankings,
   getIndustryRanking,
   DART_RANKING_YEAR,
@@ -155,7 +156,7 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
     },
   ];
 
-  const otherIndustries = industryRankings.filter((o) => o.industryId !== r.industryId);
+  const otherIndustries = industryButtons.filter((o) => o.industryId !== r.industryId);
 
   return (
     <main className="min-h-screen bg-transparent pb-10">
@@ -202,7 +203,7 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
             <strong className="text-navy">{fmtManwon(r.medianManwon)}</strong>이며, 1위는{" "}
             <strong className="text-navy">{top1.nameKo}</strong>(
             {fmtManwon(top1.avgSalaryManwon)})입니다. 급여총액 ÷ 직원 수 산정치로, 신입
-            초봉이 아닌 전 직급 평균입니다.
+            초봉이 아닙니다.
           </p>
         </section>
 

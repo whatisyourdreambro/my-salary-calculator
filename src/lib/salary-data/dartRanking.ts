@@ -208,6 +208,24 @@ export const industryRankings: IndustryRanking[] = (() => {
 
 const industryRankingById = new Map(industryRankings.map((r) => [r.industryId, r]));
 
+/**
+ * 업종 버튼 줄의 순서(고정). 가중 평균 순으로 두면 공시 숫자 하나를 바로잡을 때마다 버튼 순서와 줄바꿈이 바뀌어
+ * 아래 광고가 움직인다(2026-12-25 직원 수 정정 때 9개 업종 쪽에서 46px). 순위표는 그대로 값 순서다. 새 업종은 맨 뒤에 붙는다.
+ */
+const INDUSTRY_BUTTON_ORDER: readonly string[] = [
+  "securities", "electronics", "insurance", "telecom", "automotive", "bank", "defense-aerospace", "finance",
+  "semiconductor", "energy", "heavy-industry", "logistics", "battery", "consumer-goods", "steel", "it-software",
+  "chemical", "game", "construction", "manufacturing", "consulting", "media-entertainment", "pharma-bio",
+  "food-beverage", "travel-leisure", "retail-commerce", "fashion-beauty", "education",
+];
+const buttonPlace = (id: string) => {
+  const at = INDUSTRY_BUTTON_ORDER.indexOf(id);
+  return at < 0 ? INDUSTRY_BUTTON_ORDER.length : at;
+};
+export const industryButtons: readonly IndustryRanking[] = [...industryRankings].sort(
+  (a, b) => buttonPlace(a.industryId) - buttonPlace(b.industryId),
+);
+
 export function getIndustryRanking(industryId: string): IndustryRanking | null {
   return industryRankingById.get(industryId) ?? null;
 }

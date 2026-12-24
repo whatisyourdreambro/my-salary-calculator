@@ -19,7 +19,7 @@ import {
   DART_RANKING_DATE,
   DART_RANKING_PAGE_MODIFIED,
   LISTED_ALL_TOTAL,
-  industryRankings,
+  industryButtons,
   rankingItemListItems,
   type RankingRow,
 } from "@/lib/salary-data/dartRanking";
@@ -185,7 +185,7 @@ export default function MetricRankingView({ cfg }: { cfg: MetricConfig }) {
         <section className="mb-8" aria-labelledby="industry-heading">
           <h2 id="industry-heading" className="text-lg font-black text-navy mb-4">업종별 연봉 순위</h2>
           <div className="flex flex-wrap gap-2">
-            {industryRankings.map((o) => (
+            {industryButtons.map((o) => (
               <Link
                 key={o.industryId}
                 href={`/salary-db/listed/industry/${o.industryId}`}
