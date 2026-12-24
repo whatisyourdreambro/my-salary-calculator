@@ -12,6 +12,8 @@ describe("expandedPractical 2026-12-25 정정", () => {
     const c = calc("relocation-payback");
     const answer = c.faqs!.find((f) => f.q.includes("월세 세액공제"))!.a;
     expect(answer).toContain("2026년에 낸 월세가 연 1천만원, 2027년 1월 1일 이후 낸 월세가 연 1천400만원");
+    // 조특법 제95조의2 제1항 제2호: 청년은 2027~2029년 지급분에 17% (총급여 5,500만원 초과~8,000만원 이하 포함)
+    expect(answer).toContain("2027년부터 2029년까지 낸 월세는 총급여 8천만원 이하 청년도 17%");
     expect(c.caveats!.join(" ")).not.toContain("1천만원");
   });
 
