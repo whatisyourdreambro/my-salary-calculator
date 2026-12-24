@@ -91,6 +91,14 @@ export function startModalFocusTrace({ dialog, opener }) {
   } };
 }
 
+/** Names the first texts that did not pass, so the CI log shows the cause without the uploaded report. */
+export function failingTextSummary(evidence, limit = 3) {
+  const failing = evidence.records.filter(record => record.assessment.pass !== true);
+  const shown = failing.slice(0, limit).map(({ text, assessment }) =>
+    `"${String(text).slice(0, 40)}" (${assessment.reason || assessment.status})`);
+  return shown.join(', ') + (failing.length > limit ? ` and ${failing.length - limit} more` : '');
+}
+
 export async function main() {
   const base = assertLocalQaTarget(process.env.BASE_URL || 'http://127.0.0.1:3320');
   assertQaEnvironment();
@@ -126,8 +134,8 @@ export async function main() {
     item.text.push({ state, ...evidence });
     assert.deepEqual(evidence.issues, [], `${state}: complete collection required`);
     assert(evidence.counts.total > 0, `${state}: visible text required`);
-    assert.equal(evidence.counts.failed, 0, `${state}: text contrast failed`);
-    assert.equal(evidence.counts.unassessed, 0, `${state}: unsupported paint requires review`);
+    assert.equal(evidence.counts.failed, 0, `${state}: text contrast failed: ${failingTextSummary(evidence)}`);
+    assert.equal(evidence.counts.unassessed, 0, `${state}: unsupported paint requires review: ${failingTextSummary(evidence)}`);
   }
   async function linkedError(input) {
     assert.equal(await input.getAttribute('aria-invalid'), 'true');
