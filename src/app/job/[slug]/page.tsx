@@ -175,7 +175,8 @@ export default async function JobPage({ params: pendingParams }: Props) {
 
   // Occupation 스키마 (구글 연봉 리치결과) — 정부 공식 통계(officialStats)가 있는
   // 직업만 주입. 임의 수치 금지 원칙: 공식 조사값(중위·사분위, 만원→원 환산)만 사용.
-  const occupationSchema = job.officialStats && job.officialStats.statisticKind !== "starting-compensation"
+  // 초임 보수·전체 평균은 중위값이 아니므로 넣지 않는다.
+  const occupationSchema = job.officialStats && (job.officialStats.statisticKind ?? "median") === "median"
     ? occupationLd({
         name: job.name,
         description: job.description,
@@ -280,8 +281,8 @@ export default async function JobPage({ params: pendingParams }: Props) {
 
           <CalcResultAd />
 
-          {/* 정부 공식 통계 (officialStats 가 있는 직업만 렌더) */}
-          {job.officialStats && (
+          {/* 정부 공식 통계 (officialStats 가 있는 직업만 렌더 — officialStatsAfterAds 직업은 마지막 광고 아래에서) */}
+          {job.officialStats && !job.officialStatsAfterAds && (
             <JobOfficialStats
               jobName={job.name}
               dbOverallManwon={job.salary.overall}
@@ -459,6 +460,17 @@ export default async function JobPage({ params: pendingParams }: Props) {
           <div className="mt-8">
             <MultiplexAd />
           </div>
+
+          {/* 2026-12-25 에 공식 통계가 새로 생긴 직업 — 광고 위에 새 상자를 두지 않고 마지막 광고(MultiplexAd) 아래에만 그린다 */}
+          {job.officialStats && job.officialStatsAfterAds && (
+            <div className="mt-8">
+              <JobOfficialStats
+                jobName={job.name}
+                dbOverallManwon={job.salary.overall}
+                stats={job.officialStats}
+              />
+            </div>
+          )}
 
           {/* 직업별 급여 안내 — 마지막 광고(MultiplexAd) 아래. 자료가 있는 직업만 (2026-12-25) */}
           <JobPayGuide jobId={job.id} jobName={job.name} />

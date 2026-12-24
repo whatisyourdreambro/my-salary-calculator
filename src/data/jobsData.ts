@@ -26,9 +26,11 @@ export interface JobSalaryRange {
  * 검증된 정부·공공 통계만 기입 — 임의 추정치 금지.
  */
 export interface JobOfficialStats {
-  /** 미지정이면 중위 통계. 초임 보수는 조사 중위값과 구분한다. */
-  statisticKind?: "median" | "starting-compensation";
-  /** 연 보수, 만원 단위. 기존 키를 유지하며 statisticKind로 중위/초임을 구분한다. */
+  /** 미지정이면 중위 통계. 초임 보수·전체 평균은 조사 중위값과 구분한다. */
+  statisticKind?: "median" | "starting-compensation" | "average";
+  /** 발표된 금액이 아니라 공식 봉급표와 수당 규정으로 계산한 초임이면 true — 상자 제목이 달라진다 */
+  computed?: boolean;
+  /** 연 보수, 만원 단위. 기존 키를 유지하며 statisticKind로 중위/초임/평균을 구분한다. */
   medianAnnualManwon: number;
   /** 하위 25% 연봉, 만원 단위 */
   lowerQuartileManwon?: number;
@@ -68,6 +70,11 @@ export interface JobProfile {
   /** 정부 공식 임금통계 — 있는 직업만 페이지에 공식 통계 카드 노출 */
   officialStats?: JobOfficialStats;
   /**
+   * 공식 통계 상자를 마지막 광고(MultiplexAd) 아래에 그린다. 2026-12-25 에 상자가 새로 생긴 직업은 모두 켠다 —
+   * 광고 위에 새 상자를 두면 광고가 아래로 밀린다.
+   */
+  officialStatsAfterAds?: boolean;
+  /**
    * /job/[slug] 경력별 연봉 표·실수령액 버튼의 만원 금액을 쉼표 없이 쓴다(3,479만원 -> 3479만원). 값은 그대로이고 표기만 바꾼다.
    * 공식 산식 값으로 고친 뒤 숫자 폭이 넓어져 광고 위 줄이 한 줄 늘던 직업만 켠다(경찰관 — 10월 1,123폭 실측 하향 0, 2026-11-18 R5 재착지).
    */
@@ -99,14 +106,13 @@ export const jobsData: JobProfile[] = [
     ],
     keywords: ["간호사 연봉", "간호사 월급", "간호사 신입 연봉", "간호사 평균 연봉", "간호사 실수령액", "간호사 연봉 2026"],
     officialStats: {
-      medianAnnualManwon: 4500,
-      lowerQuartileManwon: 3600,
-      upperQuartileManwon: 5375,
-      avgAnnualManwon: 4745,
-      year: "2023",
-      source: "한국고용정보원 워크넷(고용24) 한국직업정보 재직자 조사 — 대입정보포털(adiga) 수록 원문 확인",
-      sourceUrl: "https://www.adiga.kr/jbp/jnf/jobInfoDetail.do?menuId=PCJBPJNF2000&searchCrSeClsfCd=D999&searchCrCd=K000007494",
-      note: "하위/중위/상위는 2023년 워크넷 재직자 조사(연봉). 별도 조사 평균 연봉 4,745만원은 보건복지부 보건의료인력 실태조사(2020년 기준, 2022.7 발표) 요양기관 근무 간호사 평균.",
+      medianAnnualManwon: 4550,
+      lowerQuartileManwon: 4000,
+      upperQuartileManwon: 5500,
+      year: "2025",
+      source: "한국고용정보원 한국직업정보 재직자 조사 — 워크피디아",
+      sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007494",
+      note: "별도 조사 평균 연봉 5,195만원은 보건복지부 보건의료인력 실태조사(2023년 기준) 요양기관 근무 간호사 평균.",
     },
   },
   {
@@ -120,16 +126,27 @@ export const jobsData: JobProfile[] = [
       senior: { min: 15000, max: 40000, avg: 22000 }, // 개원·교수급
       overall: 18000,
     },
-    description: "진단·치료·수술 등 의료행위를 담당하는 최상위 의료 전문직. 의대 6년+인턴1년+레지던트4년의 긴 수련 과정이 필요.",
+    description: "진단·치료·수술 등 의료행위를 담당하는 의료 전문직. 의대 6년+인턴1년+레지던트4년의 긴 수련 과정이 필요.",
     requirements: ["의과대학 졸업(6년)", "의사 국가시험 합격", "전문의 수련(인턴 1년 + 레지던트 4년)"],
     relatedCompanyIds: ["seoul-national-university-hospital", "asan-medical-center", "samsung-seoul-hospital", "severance-hospital"],
     relatedCalcSlugs: ["earned-income-tax-quick", "income-tax-bracket-sim", "corporate-tax-quick"],
     faqs: [
       { q: "의사 연봉은 얼마인가요?", a: "의사는 직책에 따라 편차가 큽니다. 인턴·레지던트 수련의는 연 4,000~6,000만원, 전문의(봉직의)는 1억~2억원, 개원의는 전문과목과 위치에 따라 1억~4억원 이상입니다." },
-      { q: "전문과목별 의사 연봉 차이는 얼마나 되나요?", a: "성형외과·피부과·안과 등 비급여 비중이 높은 개원의는 연 3억원 이상도 가능합니다. 반면 소아과·내과 봉직의는 1억~1.5억원 수준입니다. 최근 필수의료(응급·소아) 수가 인상으로 격차가 줄고 있습니다." },
-      { q: "의대를 나오면 수련까지 몇 년이 걸리나요?", a: "의대 6년→인턴 1년→레지던트 4년 = 최소 11년이 필요합니다. 전문의 취득 후 펠로우(1~2년)까지 하면 전문의 수입은 30대 초중반부터 시작됩니다." },
+      { q: "전문과목별 의사 연봉 차이는 얼마나 되나요?", a: "성형외과·피부과·안과 등 비급여 비중이 높은 개원의는 연 3억원 이상도 가능합니다. 반면 소아과·내과 봉직의는 1억~1.5억원 수준입니다." },
+      { q: "의대를 나오면 수련까지 몇 년이 걸리나요?", a: "의대 6년→인턴 1년→레지던트 4년 = 보통 11년이 필요합니다. 전문의 취득 후 펠로우(1~2년)까지 하면 전문의 수입은 30대 초중반부터 시작됩니다." },
     ],
     keywords: ["의사 연봉", "의사 월급", "의사 평균 연봉", "전문의 연봉", "봉직의 연봉", "개원의 연봉", "의사 실수령액"],
+    officialStatsAfterAds: true,
+    officialStats: {
+      statisticKind: "average",
+      medianAnnualManwon: 28518,
+      year: "2023",
+      source: "보건복지부 제2차 보건의료인력 실태조사(2026년 9월 30일 발표)",
+      // 원문: 보도자료·별첨 PDF(요양기관 근무 의사 평균 임금 285,182,871원) — 2026-12-25 직접 확인
+      sourceUrl: "https://eiec.kdi.re.kr/policy/materialView.do?num=287505",
+      classification: "요양기관 근무 의사",
+      note: "건강보험 보수월액으로 계산한 상근(주 40시간 이상) 의사의 평균이며 인턴·레지던트는 빠져 있습니다. 근무 기관별 평균은 상급종합병원 1억 9,976만원, 종합병원 2억 5,145만원, 병원 3억 5,427만원, 의원 3억 2,599만원입니다. 한국고용정보원 2025년 재직자 조사의 중위 연봉은 전문의사 1억 9,000만원, 일반의사 1억원입니다.",
+    },
   },
   {
     id: "dentist",
@@ -152,14 +169,13 @@ export const jobsData: JobProfile[] = [
     ],
     keywords: ["치과의사 연봉", "치과의사 월급", "치과의사 평균 연봉", "치과의사 실수령액", "페이닥터 연봉", "치과 개원의 연봉"],
     officialStats: {
-      medianAnnualManwon: 9700,
-      lowerQuartileManwon: 8000,
-      upperQuartileManwon: 12000,
-      avgAnnualManwon: 19490,
-      year: "2023",
-      source: "한국고용정보원 워크넷(고용24) 한국직업정보 재직자 조사 — 대입정보포털(adiga) 수록 원문 확인",
-      sourceUrl: "https://www.adiga.kr/jbp/jnf/jobInfoDetail.do?menuId=PCJBPJNF2000&searchCrSeClsfCd=D999&searchCrCd=K000007472",
-      note: "워크넷 조사는 봉직의 중심 표본(직업당 약 30명 자기보고)이라 개원의 소득 반영 한계. 별도 조사 평균 연봉 1억9,490만원은 복지부 보건의료인력 실태조사(2020년 기준) 평균 — 개원의 포함이라 워크넷 중위보다 크게 높음.",
+      medianAnnualManwon: 12000,
+      lowerQuartileManwon: 8375,
+      upperQuartileManwon: 18000,
+      year: "2025",
+      source: "한국고용정보원 한국직업정보 재직자 조사 — 워크피디아",
+      sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007472",
+      note: "조사는 직업당 약 30명 자기보고. 별도 조사 평균 연봉 2억 277만원은 복지부 보건의료인력 실태조사(2023년 기준) 평균.",
     },
   },
   {
@@ -173,24 +189,23 @@ export const jobsData: JobProfile[] = [
       senior: { min: 5500, max: 9000, avg: 6500 },
       overall: 5200,
     },
-    description: "처방전 검토·조제·복약 지도를 담당하는 약학 전문직. 약학대학 4년(또는 6년제) 졸업 후 국가시험 합격 필수.",
+    description: "처방전 검토·조제·복약 지도를 담당하는 약학 전문직. 약학대학 졸업 후 국가시험 합격 필수.",
     requirements: ["약학대학 졸업", "약사 국가시험 합격", "약사 면허증"],
     relatedCompanyIds: ["yuhan", "hanmi", "chong-kun-dang"],
     relatedCalcSlugs: ["earned-income-tax-quick", "overtime-pay-quick"],
     faqs: [
-      { q: "약사 연봉은 얼마인가요?", a: "2026년 기준 약사 평균 연봉은 4,000~6,000만원 수준입니다. 대형 병원 약사는 3,500~5,000만원, 개인 약국 근무 약사는 4,000~6,500만원, 개국 약사는 위치에 따라 5,000만원~1억원 이상도 가능합니다." },
-      { q: "약사 근무 조건은 어떤가요?", a: "병원 약사는 3교대 근무가 있을 수 있으며 야간수당이 추가됩니다. 약국 근무 약사는 보통 주 5~6일이며 평균 주 48~52시간 근무합니다. 프리랜서 파트타임 약사도 가능합니다." },
+      { q: "약사 연봉은 얼마인가요?", a: "대형 병원 약사는 3,500~5,000만원, 개인 약국 근무 약사는 4,000~6,500만원, 개국 약사는 위치에 따라 5,000만원~1억원 이상도 가능합니다." },
+      { q: "약사 근무 조건은 어떤가요?", a: "병원 약사는 3교대 근무가 있을 수 있으며 야간수당이 추가됩니다. 약국 근무 약사는 보통 주 5~6일 근무합니다. 프리랜서 파트타임 약사도 가능합니다." },
     ],
     keywords: ["약사 연봉", "약사 월급", "약사 평균 연봉", "약사 실수령액", "약사 신입 연봉", "약사 연봉 2026"],
     officialStats: {
-      medianAnnualManwon: 6500,
-      lowerQuartileManwon: 4662,
-      upperQuartileManwon: 7459,
-      avgAnnualManwon: 8416,
-      year: "2021",
-      source: "한국고용정보원 워크넷(고용24) 한국직업정보 재직자 조사 — 대입정보포털(adiga) 수록 원문 확인",
-      sourceUrl: "https://www.adiga.kr/jbp/jnf/jobInfoDetail.do?menuId=PCJBPJNF2000&searchCrSeClsfCd=301&searchCrCd=303001",
-      note: "하위/중위/상위는 2021년 워크넷 조사. 별도 조사 평균 연봉 8,416만원은 복지부 보건의료인력 실태조사(2020년 기준) 평균(개국 약사 포함).",
+      medianAnnualManwon: 7650,
+      lowerQuartileManwon: 6925,
+      upperQuartileManwon: 10250,
+      year: "2025",
+      source: "한국고용정보원 한국직업정보 재직자 조사 — 워크피디아",
+      sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000000993",
+      note: "별도 조사 평균 연봉 8,426만원은 복지부 보건의료인력 실태조사(2023년 기준) 평균.",
     },
   },
   {
@@ -213,14 +228,13 @@ export const jobsData: JobProfile[] = [
     ],
     keywords: ["한의사 연봉", "한의사 월급", "한의사 평균 연봉", "한의사 실수령액"],
     officialStats: {
-      medianAnnualManwon: 10000,
+      medianAnnualManwon: 8500,
       lowerQuartileManwon: 8000,
-      upperQuartileManwon: 13000,
-      avgAnnualManwon: 10860,
-      year: "2023",
-      source: "한국고용정보원 워크넷(고용24) 한국직업정보 재직자 조사 — 대입정보포털(adiga) 수록 원문 확인",
-      sourceUrl: "https://www.adiga.kr/jbp/jnf/jobInfoDetail.do?menuId=PCJBPJNF2000&searchCrSeClsfCd=D999&searchCrCd=K000007542",
-      note: "별도 조사 평균 연봉 1억860만원은 복지부 보건의료인력 실태조사(2020년 기준) 평균. 두 정부 통계가 유사 수준으로 상호 부합.",
+      upperQuartileManwon: 10250,
+      year: "2025",
+      source: "한국고용정보원 한국직업정보 재직자 조사 — 워크피디아",
+      sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007542",
+      note: "별도 조사 평균 연봉 1억 368만원은 복지부 보건의료인력 실태조사(2023년 기준) 평균.",
     },
   },
   {
@@ -250,7 +264,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007501",
       classification: "물리 및 작업 치료사",
-      note: "2023 조사(adiga 미러)에서는 3,300/3,800/4,500이었음. 교차 참고: 고용보험 행정데이터 기준 물리치료사 월평균 292만원(2025) — 재직자 설문값과 유사 수준.",
+      note: "2023 조사에서는 3,300/3,800/4,500이었음. 교차 참고: 고용보험 행정데이터 기준 물리치료사 월평균 292만원(2025) — 재직자 설문값과 유사 수준.",
     },
   },
   {
@@ -280,7 +294,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000001017",
       classification: "방사선사",
-      note: "2023 조사(adiga 미러)에서는 3,800/5,000/6,450이었음.",
+      note: "2023 조사에서는 3,800/5,000/6,450이었음.",
     },
   },
   {
@@ -303,13 +317,12 @@ export const jobsData: JobProfile[] = [
     ],
     keywords: ["수의사 연봉", "수의사 월급", "수의사 평균 연봉", "수의사 실수령액"],
     officialStats: {
-      medianAnnualManwon: 6216,
-      lowerQuartileManwon: 5749,
-      upperQuartileManwon: 6786,
-      year: "2021",
-      source: "한국고용정보원 워크넷(고용24) 한국직업정보 재직자 조사 — 대입정보포털(adiga) 수록 원문 확인",
-      sourceUrl: "https://www.adiga.kr/jbp/jnf/jobInfoDetail.do?menuId=PCJBPJNF2000&searchCrSeClsfCd=301&searchCrCd=302001",
-      note: "인접 코드 K000007497은 '수의사보조원'(중위 3,200만원)으로 별개 직종 — 혼동 주의.",
+      medianAnnualManwon: 7000,
+      lowerQuartileManwon: 6225,
+      upperQuartileManwon: 9000,
+      year: "2025",
+      source: "한국고용정보원 한국직업정보 재직자 조사 — 워크피디아",
+      sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000001011",
     },
   },
   {
@@ -330,7 +343,7 @@ export const jobsData: JobProfile[] = [
     relatedCalcSlugs: ["night-shift-pay-quick", "severance-pay-quick", "annual-leave-pay-quick"],
     faqs: [
       { q: "요양보호사 연봉은 얼마인가요?", a: "정부 통계(한국고용정보원 워크피디아 2025 재직자조사) 기준 요양보호사 중위 연봉은 2,750만원(월 약 229만원)이며, 하위 25%는 2,400만원, 상위 25%는 3,300만원입니다. 요양원·요양병원 등 시설 근무는 월급제, 방문요양은 시급제 비중이 높아 근무 형태에 따라 실제 수입 차이가 큽니다." },
-      { q: "요양보호사 월급 실수령액은 얼마인가요?", a: "시설 근무 요양보호사 월급은 세전 200~250만원 수준이 많으며, 야간·연장근무 수당이 붙으면 더 올라갑니다. 연봉 2,750만원 기준 세후 월 실수령액은 약 206만원 안팎입니다. 정확한 금액은 머니샐러리 연봉 계산기에 직접 입력해 확인하세요." },
+      { q: "요양보호사 월급 실수령액은 얼마인가요?", a: "시설 근무 요양보호사 월급은 야간·연장근무 수당이 붙으면 더 올라갑니다. 연봉 2,750만원 기준 세후 월 실수령액은 약 206만원 안팎입니다. 정확한 금액은 머니샐러리 연봉 계산기에 직접 입력해 확인하세요." },
       { q: "요양보호사 자격증은 어떻게 따나요?", a: "요양보호사 교육기관에서 교육과정(신규자 기준 320시간)을 이수한 뒤 국가자격시험에 합격하면 됩니다. 학력 제한이 없어 중장년층 취득이 많으며, 간호사·사회복지사 등 관련 자격 보유자는 교육시간이 감면됩니다." },
       { q: "요양보호사 전망은 어떤가요?", a: "초고령사회 진입으로 장기요양 수요가 계속 늘어 취업은 어렵지 않은 편입니다. 국민건강보험공단이 장기근속장려금(동일 기관 3년 이상 근속 시 월 단위 지급)을 운영하는 등 처우 개선 정책도 이어지고 있습니다." },
     ],
@@ -363,7 +376,7 @@ export const jobsData: JobProfile[] = [
       overall: 3600,
     },
     description: "행정·세무·교정·우정 등 국가 및 지방자치단체 일반직 최하위 직급. 9급 공개채용시험 합격 필요.",
-    requirements: ["9급 공무원 시험 합격", "학력 제한 없음 (고졸 이상)"],
+    requirements: ["9급 공무원 시험 합격", "학력 제한 없음"],
     relatedCompanyIds: [],
     relatedCalcSlugs: ["severance-pay-quick", "annual-leave-pay-quick"],
     faqs: [
@@ -395,14 +408,26 @@ export const jobsData: JobProfile[] = [
       senior: { min: 4500, max: 6500, avg: 5400 },
       overall: 4100,
     },
-    description: "국가·지방직 7급 공채 또는 9급 승진을 통해 진입하는 중간 관리직급. 7급 공채시험은 9급보다 경쟁률이 높음.",
-    requirements: ["7급 공무원 시험 합격", "학사 이상 우대"],
+    description: "국가·지방직 7급 공채 또는 승진을 통해 진입하는 중간 관리직급. 7급 공채시험은 9급보다 경쟁률이 높음.",
+    requirements: ["7급 공무원 시험 합격", "학력 제한 없음"],
     relatedCompanyIds: [],
     relatedCalcSlugs: ["severance-pay-quick", "annual-leave-pay-quick"],
     faqs: [
       { q: "7급 공무원 연봉은 얼마인가요?", a: "2026년 기준 7급 공무원 1호봉 기본급은 월 2,317,100원(약 232만원)이며, 각종 수당 포함 연 3,697~3,889만원 수준입니다. 경력에 따라 4,500만원 이상도 가능합니다." },
     ],
     keywords: ["7급 공무원 연봉", "공무원 7급 월급", "7급 공무원 신입 연봉"],
+    officialStatsAfterAds: true,
+    officialStats: {
+      // 공무원 실수령 계산기 엔진(civilServantNetPay)의 7급 1호봉 1년 차 연 보수 — 봉급표는 2026-12-25 직접 확인
+      statisticKind: "starting-compensation",
+      computed: true,
+      medianAnnualManwon: 3697,
+      year: "2026",
+      source: "인사혁신처 2026년 공무원 봉급표(공무원보수규정 별표 3)와 공무원수당 등에 관한 규정",
+      sourceUrl: "https://www.mpm.go.kr/mpm/info/resultPay/bizSalary/2026/",
+      classification: "일반직공무원 7급 1호봉",
+      note: "1호봉 봉급 월 2,317,100원에 정액급식비, 직급보조비, 정근수당과 가산금, 명절휴가비, 시간외근무수당 정액분(월 10시간)을 더한 1년 차 세전 금액입니다. 인사혁신처가 발표한 9급 초임 3,428만원과 같은 방법으로 계산했고 가족수당과 성과상여금은 넣지 않았습니다.",
+    },
   },
   {
     id: "civil-servant-5",
@@ -417,14 +442,26 @@ export const jobsData: JobProfile[] = [
       senior: { min: 6500, max: 9000, avg: 7500 },
       overall: 5700,
     },
-    description: "행정고시(5급 공채) 또는 7급 승진으로 진입하는 고위 실무직. 주요 정책 결정에 참여하는 핵심 직급.",
-    requirements: ["5급 공채(행정고시) 합격 또는 7급에서 승진"],
+    description: "행정고시(5급 공채) 또는 승진으로 진입하는 고위 실무직. 주요 정책 결정에 참여하는 핵심 직급.",
+    requirements: ["5급 공채(행정고시) 합격 또는 승진"],
     relatedCompanyIds: [],
     relatedCalcSlugs: ["income-tax-bracket-sim", "earned-income-tax-quick"],
     faqs: [
-      { q: "5급 공무원(사무관) 연봉은 얼마인가요?", a: "행정고시 합격 후 5급 사무관 초봉은 연 4,600~5,000만원이며 10년 경력 과장급은 6,500~8,000만원 수준입니다. 외교부·기재부 등 부처에 따라 추가 수당 차이가 있습니다." },
+      { q: "5급 공무원(사무관) 연봉은 얼마인가요?", a: "행정고시 합격 후 5급 사무관 초봉은 연 4,600~5,000만원이며 10년 경력 과장급은 6,500~8,000만원 수준입니다. 부처에 따라 추가 수당 차이가 있습니다." },
     ],
     keywords: ["5급 공무원 연봉", "사무관 연봉", "행정고시 연봉", "행시 연봉"],
+    officialStatsAfterAds: true,
+    officialStats: {
+      // 공무원 실수령 계산기 엔진(civilServantNetPay)의 5급 1호봉 1년 차 연 보수 — 봉급표는 2026-12-25 직접 확인
+      statisticKind: "starting-compensation",
+      computed: true,
+      medianAnnualManwon: 4602,
+      year: "2026",
+      source: "인사혁신처 2026년 공무원 봉급표(공무원보수규정 별표 3)와 공무원수당 등에 관한 규정",
+      sourceUrl: "https://www.mpm.go.kr/mpm/info/resultPay/bizSalary/2026/",
+      classification: "일반직공무원 5급 1호봉",
+      note: "1호봉 봉급 월 2,896,400원에 정액급식비, 직급보조비, 정근수당과 가산금, 명절휴가비, 시간외근무수당 정액분(월 10시간)을 더한 1년 차 세전 금액입니다. 인사혁신처가 발표한 9급 초임 3,428만원과 같은 방법으로 계산했고 가족수당과 성과상여금은 넣지 않았습니다.",
+    },
   },
   {
     id: "firefighter",
@@ -456,7 +493,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007495",
       classification: "소방공무원(소방관)",
-      note: "재직자 조사 기반(수당 포함 실수령 성격). 교차 참고: 고용보험 행정데이터 소방관 월 395만원(2025). 별도로 인사혁신처 2026 봉급표에 '경찰·소방공무원' 전용 봉급표 존재.",
+      note: "재직자 조사 기반. 교차 참고: 고용보험 행정데이터 소방관 월 395만원(2025). 별도로 인사혁신처 2026 봉급표에 '경찰·소방공무원' 전용 봉급표 존재.",
     },
   },
   {
@@ -476,7 +513,7 @@ export const jobsData: JobProfile[] = [
     // 표·버튼 금액 쉼표 생략으로 운영 폭 이하로(값 그대로). 표 세 줄·버튼 세 개 모두 같은 표기.
     compactManwon: true,
     description: "치안 유지·범죄 수사·교통 단속을 담당하는 경찰공무원. 순경 공채 또는 경찰간부 시험으로 임용.",
-    requirements: ["경찰공무원 공채시험 합격", "체력검정 통과", "경찰교육원 교육 수료"],
+    requirements: ["경찰공무원 공채시험 합격", "체력검정 통과", "경찰학교 교육 수료"],
     relatedCompanyIds: [],
     relatedCalcSlugs: ["overtime-pay-quick", "night-shift-pay-quick"],
     faqs: [
@@ -491,7 +528,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007521",
       classification: "경찰관",
-      note: "직전 조사(2021년 중위 3,900만원) 대비 크게 오른 수치 — 직업당 약 30명 재직자 자기보고 설문 특성상 경력자·수당 포함 응답이 반영된 값입니다. 실제 초임(순경 1호봉 월 2,133,000원)은 인사혁신처 경찰공무원 봉급표 참고(/civil-servant-pay-2026).",
+      note: "직전 조사(2021년 중위 3,900만원) 대비 크게 오른 수치 — 직업당 약 30명 재직자 자기보고 설문 특성상 경력자·수당 포함 응답이 반영된 값입니다. 실제 초임(순경 1호봉 월 2,133,000원)은 인사혁신처 경찰공무원 봉급표 참고.",
     },
   },
   {
@@ -515,6 +552,18 @@ export const jobsData: JobProfile[] = [
       { q: "직업군인(부사관/장교) 연봉은 얼마인가요?", a: "하사 신임 부사관 연봉은 수당 포함 약 3,050~3,500만원이며, 원사급 고참 부사관은 5,000~7,000만원입니다. 소위 초급장교는 약 3,500~4,200만원이며, 대령급 고위장교는 7,000~9,000만원 수준입니다." },
     ],
     keywords: ["직업군인 연봉", "부사관 연봉", "장교 연봉", "군인 월급", "군인 연봉 2026"],
+    officialStatsAfterAds: true,
+    officialStats: {
+      // 재직자 조사 값(부사관 K000007508, 위관급 장교 K000001175)과 군인 봉급표(별표 13)는 2026-12-25 직접 확인
+      medianAnnualManwon: 3550,
+      lowerQuartileManwon: 2966,
+      upperQuartileManwon: 4125,
+      year: "2025",
+      source: "한국고용정보원 한국직업정보 재직자 조사 — 워크피디아",
+      sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007508",
+      classification: "부사관",
+      note: "같은 조사에서 위관급 장교는 하위 25% 3,600만원, 중위 4,350만원, 상위 25% 6,900만원입니다. 2026년 군인 봉급표(공무원보수규정 별표 13)의 1호봉 봉급은 하사 월 2,133,000원, 소위 월 2,150,400원이고 수당은 따로 더해집니다.",
+    },
   },
   {
     id: "military-civilian",
@@ -535,12 +584,24 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["severance-pay-quick", "annual-leave-pay-quick", "earned-income-tax-quick"],
     faqs: [
-      { q: "군무원 연봉은 얼마인가요?", a: "군무원은 일반직 공무원과 동일한 봉급표를 적용받습니다(공무원보수규정). 2026년 기준 9급 군무원 1호봉 기본급은 월 2,133,000원(연 약 2,560만원)이며, 정액급식비·직급보조비·명절휴가비·정근수당 등 수당을 포함하면 초임 연봉은 약 3,428만원 수준입니다. 직급·호봉별 상세 금액은 머니샐러리 2026 공무원 봉급표 페이지(/civil-servant-pay-2026)에서 확인할 수 있습니다." },
+      { q: "군무원 연봉은 얼마인가요?", a: "군무원은 일반직 공무원과 동일한 봉급표를 적용받습니다(공무원보수규정). 2026년 기준 9급 군무원 1호봉 기본급은 월 2,133,000원(연 약 2,560만원)이며, 정액급식비·직급보조비·명절휴가비·정근수당 등 수당을 포함하면 초임 연봉은 약 3,428만원 수준입니다. 직급·호봉별 상세 금액은 머니샐러리 2026 공무원 봉급표 페이지에서 확인할 수 있습니다." },
       { q: "군무원 7급 초임 연봉은 얼마인가요?", a: "2026년 7급 1호봉 기본급은 월 2,317,100원(연 약 2,781만원)입니다. 수당을 포함하면 연 3,697만원 수준이며, 2026년에는 7~9급 저연차 봉급이 추가 인상(합산 6.6%)되어 초임 상승 폭이 컸습니다." },
       { q: "군무원과 일반 공무원 월급 차이가 있나요?", a: "기본급은 차이가 없습니다. 군무원 봉급은 일반직 공무원과 동일한 봉급표(공무원보수규정)를 적용하며, 공무원연금·정근수당·명절휴가비 등 주요 처우도 같은 체계입니다. 다만 군부대 근무 특성에 따른 일부 수당 구성에는 차이가 있을 수 있습니다." },
       { q: "군무원은 군인인가요?", a: "아닙니다. 군무원은 군에서 근무하는 '특정직 공무원'으로 민간인 신분입니다. 군복무·당직 등 부대 일과에 일부 참여하지만 계급·진급 체계는 군인과 별개이며, 정년(60세)까지 신분이 보장됩니다." },
     ],
     keywords: ["군무원 연봉", "군무원 월급", "군무원 9급 연봉", "군무원 7급 연봉", "군무원 초봉", "군무원 봉급표 2026"],
+    officialStatsAfterAds: true,
+    officialStats: {
+      // 일반군무원은 일반직 봉급표(별표 3)를 쓴다 — 9급 1호봉 1년 차 연 보수(엔진 값 = 인사혁신처 9급 초임 발표치)
+      statisticKind: "starting-compensation",
+      computed: true,
+      medianAnnualManwon: 3428,
+      year: "2026",
+      source: "인사혁신처 2026년 공무원 봉급표(공무원보수규정 별표 3)와 공무원수당 등에 관한 규정",
+      sourceUrl: "https://www.mpm.go.kr/mpm/info/resultPay/bizSalary/2026/",
+      classification: "일반군무원 9급 1호봉",
+      note: "1호봉 봉급 월 2,133,000원에 정액급식비, 직급보조비, 정근수당과 가산금, 명절휴가비, 시간외근무수당 정액분(월 10시간)을 더한 1년 차 세전 금액입니다. 7급 1호봉(봉급 월 2,317,100원)은 같은 방법으로 연 3,697만원입니다. 가족수당과 성과상여금은 넣지 않았습니다.",
+    },
   },
   {
     id: "prosecutor",
@@ -553,22 +614,22 @@ export const jobsData: JobProfile[] = [
       senior: { min: 9000, max: 15000, avg: 11000 },
       overall: 8800,
     },
-    description: "국가를 대표해 형사사건을 수사하고 공소를 제기하는 법무직 공무원. 사법시험 또는 로스쿨 졸업 후 검사 임용시험 통과 필요.",
-    requirements: ["사법시험 합격 또는 법학전문대학원(로스쿨) 졸업 + 변호사시험 합격", "검사 임용 시험"],
+    description: "국가를 대표해 공소를 제기하는 법무직 공무원. 로스쿨 졸업 후 검사 임용시험 통과 필요.",
+    requirements: ["법학전문대학원(로스쿨) 졸업 + 변호사시험 합격", "검사 임용 시험"],
     relatedCompanyIds: [],
     relatedCalcSlugs: ["income-tax-bracket-sim", "earned-income-tax-quick"],
     faqs: [
-      { q: "검사 연봉은 얼마인가요?", a: "신임 검사(3호봉) 기준 연봉은 수당 포함 약 6,000~8,000만원입니다. 부장검사·고검장급은 1억원 이상이며, 퇴직 후 변호사 개업 시 수입이 크게 증가합니다." },
+      { q: "검사 연봉은 얼마인가요?", a: "신임 검사 연봉은 수당 포함 약 6,000~8,000만원입니다. 부장검사는 1억원 이상이며, 퇴직 후 변호사 개업 시 수입이 크게 증가합니다." },
     ],
     keywords: ["검사 연봉", "검사 월급", "검사 평균 연봉", "검사 실수령액"],
     officialStats: {
-      medianAnnualManwon: 7479.6,
-      lowerQuartileManwon: 7000,
-      upperQuartileManwon: 8000,
-      year: "2021",
-      source: "한국고용정보원 워크넷(고용24) 한국직업정보 재직자 조사 — 대입정보포털(adiga) 수록 원문 확인",
-      sourceUrl: "https://www.adiga.kr/jbp/jnf/jobInfoDetail.do?menuId=PCJBPJNF2000&searchCrSeClsfCd=221&searchCrCd=221102",
-      note: "실제 보수는 「검사의 보수에 관한 법률」 별도 봉급표(호봉제) 적용 — 워크넷 조사값은 재직자 자기보고 기반.",
+      medianAnnualManwon: 7500,
+      lowerQuartileManwon: 6875,
+      upperQuartileManwon: 8275,
+      year: "2025",
+      source: "한국고용정보원 한국직업정보 재직자 조사 — 워크피디아",
+      sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007573",
+      note: "실제 보수는 「검사의 보수에 관한 법률」 별도 봉급표(호봉제) 적용 — 조사값은 재직자 자기보고 기반.",
     },
   },
   {
@@ -583,7 +644,7 @@ export const jobsData: JobProfile[] = [
       overall: 10500,
     },
     description: "법원에서 민사·형사·행정사건을 심리하고 판결을 내리는 법관. 로스쿨 졸업 후 변호사 경력을 거쳐 임용.",
-    requirements: ["로스쿨 졸업 + 변호사 시험 합격", "법원 판사 임용 (3~5년 변호사 경력 필요)"],
+    requirements: ["로스쿨 졸업 + 변호사 시험 합격", "법원 판사 임용 (5년 법조 경력 필요)"],
     relatedCompanyIds: [],
     relatedCalcSlugs: ["income-tax-bracket-sim"],
     faqs: [
@@ -591,13 +652,13 @@ export const jobsData: JobProfile[] = [
     ],
     keywords: ["판사 연봉", "판사 월급", "판사 평균 연봉", "법관 연봉"],
     officialStats: {
-      medianAnnualManwon: 7770,
-      lowerQuartileManwon: 6216,
-      upperQuartileManwon: 8500,
-      year: "2021",
-      source: "한국고용정보원 워크넷(고용24) 한국직업정보 재직자 조사 — 대입정보포털(adiga) 수록 원문 확인",
-      sourceUrl: "https://www.adiga.kr/jbp/jnf/jobInfoDetail.do?menuId=PCJBPJNF2000&searchCrSeClsfCd=221&searchCrCd=221101",
-      note: "실제 보수는 「법관의 보수에 관한 법률」 별도 봉급표 적용 — 워크넷 조사값은 재직자 자기보고 기반.",
+      medianAnnualManwon: 8000,
+      lowerQuartileManwon: 6875,
+      upperQuartileManwon: 10000,
+      year: "2025",
+      source: "한국고용정보원 한국직업정보 재직자 조사 — 워크피디아",
+      sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007527",
+      note: "실제 보수는 「법관의 보수에 관한 법률」 별도 봉급표 적용 — 조사값은 재직자 자기보고 기반.",
     },
   },
 
@@ -626,14 +687,14 @@ export const jobsData: JobProfile[] = [
     ],
     keywords: ["초등교사 연봉", "초등교사 월급", "교사 연봉", "교사 평균 연봉", "임용 후 연봉", "교사 실수령액"],
     officialStats: {
-      medianAnnualManwon: 4072,
-      lowerQuartileManwon: 3471,
-      upperQuartileManwon: 5180,
-      year: "2021",
-      source: "한국고용정보원 워크넷(고용24) 한국직업정보 재직자 조사 — 대입정보포털(adiga) 수록 원문 확인",
-      sourceUrl: "https://www.adiga.kr/jbp/jnf/jobInfoDetail.do?menuId=PCJBPJNF2000&searchCrSeClsfCd=211&searchCrCd=212201",
+      medianAnnualManwon: 4300,
+      lowerQuartileManwon: 4000,
+      upperQuartileManwon: 5300,
+      year: "2025",
+      source: "한국고용정보원 한국직업정보 재직자 조사 — 워크피디아",
+      sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007558",
       classification: "초등학교교사",
-      note: "실제 보수는 교육공무원(유·초·중·고 교원) 봉급표 + 각종 수당 체계. 워크넷 조사값은 재직자 자기보고 기반.",
+      note: "실제 보수는 교육공무원(유·초·중·고 교원) 봉급표 + 각종 수당 체계. 조사값은 재직자 자기보고 기반.",
     },
   },
   {
@@ -658,14 +719,13 @@ export const jobsData: JobProfile[] = [
     ],
     keywords: ["중등교사 연봉", "고등교사 연봉", "교사 연봉", "교사 월급", "중고등 교사 연봉"],
     officialStats: {
-      medianAnnualManwon: 4540,
-      lowerQuartileManwon: 3885,
-      upperQuartileManwon: 5950,
-      year: "2021",
-      source: "한국고용정보원 워크넷(고용24) 한국직업정보 재직자 조사 — 대입정보포털(adiga) 수록 원문 확인",
-      sourceUrl: "https://www.adiga.kr/jbp/jnf/jobInfoDetail.do?menuId=PCJBPJNF2000&searchCrSeClsfCd=211&searchCrCd=212101",
-      classification: "중·고등학교교사",
-      note: "교육공무원 봉급표는 초등교사와 동일하나 재직자 조사에서는 중·고등이 다소 높게 응답됨.",
+      medianAnnualManwon: 4950,
+      lowerQuartileManwon: 4000,
+      upperQuartileManwon: 7250,
+      year: "2025",
+      source: "한국고용정보원 한국직업정보 재직자 조사 — 워크피디아",
+      sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000001065",
+      classification: "중·고등학교 교사",
     },
   },
   {
@@ -674,8 +734,8 @@ export const jobsData: JobProfile[] = [
     nameEn: "Kindergarten Teacher",
     category: "교육",
     salary: {
-      // 신입 하한 = 2026 최저임금 연 환산 25,882,560원 이상 — 2,600만원으로 표기 (2026-11-18 정정, N2-data-04). 2027 최저임금 반영은 1/1 묶음 몫
-      entry: { min: 2600, max: 3200, avg: 2700 },
+      // 신입 하한 = 최저임금 연 환산(2026년 25,882,560원, 2027년 26,835,600원) 이상 — 두 해 모두 맞게 2,700만원으로 표기 (2026-12-25, COMPANY-08)
+      entry: { min: 2700, max: 3200, avg: 2700 },
       junior: { min: 2800, max: 3800, avg: 3200 },
       senior: { min: 3500, max: 4800, avg: 4000 },
       overall: 3100,
@@ -685,17 +745,16 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["annual-leave-pay-quick", "severance-pay-quick"],
     faqs: [
-      { q: "유치원교사 연봉은 얼마인가요?", a: "국공립 유치원 교사는 교원 봉급표로 신규 3,700~3,900만원 수준입니다. 사립 유치원은 기관에 따라 차이가 크며 2,600~3,500만원 수준입니다." },
+      { q: "유치원교사 연봉은 얼마인가요?", a: "국공립 유치원 교사는 교원 봉급표로 신규 3,700~3,900만원 수준입니다. 사립 유치원은 기관에 따라 차이가 크며 2,700~3,500만원 수준입니다." },
     ],
     keywords: ["유치원교사 연봉", "유치원 교사 월급", "유아교사 연봉", "유치원교사 실수령액"],
     officialStats: {
-      medianAnnualManwon: 3000,
-      lowerQuartileManwon: 2797,
-      upperQuartileManwon: 3315,
-      year: "2021",
-      source: "한국고용정보원 워크넷(고용24) 한국직업정보 재직자 조사 — 대입정보포털(adiga) 수록 원문 확인",
-      sourceUrl: "https://www.adiga.kr/jbp/jnf/jobInfoDetail.do?menuId=PCJBPJNF2000&searchCrSeClsfCd=211&searchCrCd=213001",
-      note: "사립 유치원 교사 다수 포함된 조사값. 국공립 유치원 교사는 교육공무원 봉급표 적용으로 이보다 높은 편.",
+      medianAnnualManwon: 3400,
+      lowerQuartileManwon: 2800,
+      upperQuartileManwon: 4000,
+      year: "2025",
+      source: "한국고용정보원 한국직업정보 재직자 조사 — 워크피디아",
+      sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007530",
     },
   },
   {
@@ -704,10 +763,9 @@ export const jobsData: JobProfile[] = [
     nameEn: "Childcare Teacher",
     category: "교육",
     salary: {
-      // 신입 하한 = 2026 최저임금 연 환산 25,882,560원(config/minimumWage.ts MINIMUM_WAGE_2026.yearly) 이상 — 2,600만원으로 표기 (2026-11-18 정정, N2-data-04).
-      // 2027-01-01 최저임금(연 26,835,600원)으로 올리는 일은 1/1 묶음 몫. 평균 2,800 은 고친 범위 안·사이트맵 격자 금액
-      entry: { min: 2600, max: 2900, avg: 2800 },
-      junior: { min: 2600, max: 3300, avg: 2900 },
+      // 신입 하한 = 최저임금 연 환산(2026년 25,882,560원, 2027년 26,835,600원) 이상 — 두 해 모두 맞게 2,700만원으로 표기 (2026-12-25, COMPANY-08)
+      entry: { min: 2700, max: 2900, avg: 2800 },
+      junior: { min: 2700, max: 3300, avg: 2900 },
       senior: { min: 3000, max: 4000, avg: 3400 },
       overall: 2900,
     },
@@ -716,9 +774,21 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["annual-leave-pay-quick"],
     faqs: [
-      { q: "보육교사 연봉은 얼마인가요?", a: "국공립 어린이집 보육교사 신입 연봉은 2,600~3,000만원이며 민간 어린이집은 2,600~2,800만원 수준입니다. 처우 개선이 지속적으로 이루어지고 있습니다." },
+      { q: "보육교사 연봉은 얼마인가요?", a: "국공립 어린이집 보육교사 신입 연봉은 2,700~3,000만원이며 민간 어린이집은 2,700~2,800만원 수준입니다. 처우 개선이 지속적으로 이루어지고 있습니다." },
     ],
     keywords: ["보육교사 연봉", "보육교사 월급", "어린이집 교사 연봉", "보육교사 실수령액"],
+    officialStatsAfterAds: true,
+    officialStats: {
+      // 재직자 조사 값과 인건비 지급기준(교육부 2026년도 보육사업안내 329쪽, https://img.childcare.go.kr/doc/ccis/download/pay.pdf)은 2026-12-25 직접 확인
+      medianAnnualManwon: 3247,
+      lowerQuartileManwon: 3000,
+      upperQuartileManwon: 3650,
+      year: "2025",
+      source: "한국고용정보원 한국직업정보 재직자 조사 — 워크피디아",
+      sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007502",
+      classification: "보육교사",
+      note: "국공립처럼 인건비를 지원받는 어린이집은 교육부 2026년도 보육사업안내의 지급기준을 씁니다. 보육교사 1호봉은 월 2,316,100원(연 27,793,200원), 10호봉은 월 2,602,600원이며 처우개선비 같은 수당은 따로입니다.",
+    },
   },
   {
     id: "professor",
@@ -748,7 +818,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 임금직업포털 워크피디아 — 한국직업정보 재직자조사 2025",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000000906",
       classification: "대학 교수",
-      note: "직업당 평균 30명 재직자 설문 기반 자기보고 통계. 워크넷 구 페이지(2021 조사)보다 최신인 2025 조사값.",
+      note: "직업당 평균 30명 재직자 설문 기반 자기보고 통계.",
     },
   },
 
@@ -901,7 +971,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 임금직업포털 워크피디아 — 한국직업정보 재직자조사 2025",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000001176",
       classification: "응용소프트웨어개발자(인공지능 SW 개발자 포함)",
-      note: "정부·공공 통계에 AI 엔지니어 단독 직종 없음(KNOW 538개 전수 확인). KOSA SW기술자 임금실태조사(국가승인통계 제375001호)와 커리어넷 직업백과 모두 인공지능 개발자를 '응용소프트웨어개발자' 범주로 분류 — 동일 관행 적용.",
+      note: "정부·공공 통계에 AI 엔지니어 단독 직종 없음(KNOW 538개 전수 확인). KOSA SW기술자 임금실태조사(국가승인통계 제375001호)와 커리어넷 직업백과 모두 인공지능 개발자를 '응용소프트웨어개발자' 범주로 분류.",
     },
   },
   {
@@ -1036,7 +1106,7 @@ export const jobsData: JobProfile[] = [
       overall: 14000,
     },
     description: "투자자의 자금을 위탁받아 주식·채권·대안투자 등에 운용하는 자산운용 전문가.",
-    requirements: ["경영·금융·경제학 학위", "CFA·증권투자권유자문인력 자격증", "리서치 경험"],
+    requirements: ["경영·금융·경제학 학위", "CFA·투자자산운용사 자격증", "리서치 경험"],
     relatedCompanyIds: ["mirae-asset", "kb-securities"],
     relatedCalcSlugs: ["dividend-yield-quick", "dividend-tax-quick", "stock-capital-gains-quick"],
     faqs: [
@@ -1095,7 +1165,7 @@ export const jobsData: JobProfile[] = [
       overall: 7500,
     },
     description: "세금 신고·납부·조세 불복 등 납세자의 세무 업무를 대리하는 전문 자격사.",
-    requirements: ["세무사 시험 합격", "실무 수습 (1년)"],
+    requirements: ["세무사 시험 합격", "실무 교육 (6개월)"],
     relatedCompanyIds: [],
     relatedCalcSlugs: ["corporate-tax-quick", "income-tax-bracket-sim", "vat-quick", "earned-income-tax-quick"],
     faqs: [
@@ -1155,7 +1225,7 @@ export const jobsData: JobProfile[] = [
       overall: 9000,
     },
     description: "통계·확률 모델로 보험료·준비금·리스크를 계산하는 고급 금융 전문직. 보험계리사 자격증 필수.",
-    requirements: ["수학·통계학·보험수리학 관련 학위", "보험계리사 시험 합격 (FSA·FCIA 등)"],
+    requirements: ["수학·통계학·보험수리학 관련 학위", "보험계리사 시험 합격"],
     relatedCompanyIds: ["samsung-life"],
     relatedCalcSlugs: ["income-tax-bracket-sim"],
     faqs: [
@@ -1187,7 +1257,7 @@ export const jobsData: JobProfile[] = [
       overall: 14000,
     },
     description: "법률 사건을 대리하고 법률 자문을 제공하는 법조 전문직. 로스쿨 3년 졸업 후 변호사 시험 합격 필수.",
-    requirements: ["법학전문대학원(로스쿨) 졸업", "변호사 시험 합격", "사법연수원(구 제도) 또는 법원·검찰 실무연수"],
+    requirements: ["법학전문대학원(로스쿨) 졸업", "변호사 시험 합격", "법률사무 종사 또는 실무연수"],
     relatedCompanyIds: [],
     relatedCalcSlugs: ["income-tax-bracket-sim", "earned-income-tax-quick", "corporate-tax-quick"],
     faqs: [
@@ -1218,7 +1288,7 @@ export const jobsData: JobProfile[] = [
       overall: 9500,
     },
     description: "특허·상표·디자인 등 지식재산권 출원·심판·소송을 대리하는 전문 자격사. 변리사 시험 합격 필수.",
-    requirements: ["변리사 시험 합격 (1차·2차)", "이공계 학위 우대 (특허청 심사 분야에 따라)"],
+    requirements: ["변리사 시험 합격 (1차·2차)", "이공계 학위 우대"],
     relatedCompanyIds: ["samsung-electronics", "lgelectronics", "sk-hynix"],
     relatedCalcSlugs: ["income-tax-bracket-sim"],
     faqs: [
@@ -1252,7 +1322,6 @@ export const jobsData: JobProfile[] = [
     relatedCalcSlugs: ["registration-tax-quick", "real-estate-capital-gains-quick", "real-estate-flip-cost"],
     faqs: [
       { q: "공인중개사 연봉은 얼마인가요?", a: "개업 공인중개사의 수입은 위치와 거래 건수에 따라 편차가 큽니다. 강남·서초 등 고가 부동산 지역은 연 1억원 이상도 가능하며, 평균적으로 4,000~9,000만원 수준입니다. 직원 중개보조원은 2,500~4,000만원 수준입니다." },
-      { q: "공인중개사 시험 합격률은 얼마인가요?", a: "1차 합격률은 약 30~40%, 2차는 약 25~35%입니다. 인기 자격증이라 경쟁이 치열하며, 대부분 6개월~1년 준비합니다." },
     ],
     keywords: ["공인중개사 연봉", "공인중개사 월급", "공인중개사 수입", "부동산 중개사 연봉"],
     officialStats: {
@@ -1284,7 +1353,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: ["samsung-electronics", "sk-hynix"],
     relatedCalcSlugs: ["earned-income-tax-quick", "income-tax-bracket-sim", "stock-capital-gains-quick"],
     faqs: [
-      { q: "반도체 엔지니어 연봉은 얼마인가요?", a: "삼성전자·SK하이닉스 신입 반도체 엔지니어의 기본 연봉은 약 5,000~7,000만원이며, OPI·TAI 등 성과급 포함 시 호황기에는 7,000~9,000만원까지 올라갑니다. AI·HBM 호황으로 2024~2025년 성과급이 크게 올랐으며, 경력 10년 시니어는 성과급 포함 1억~1억8,000만원 수준입니다." },
+      { q: "반도체 엔지니어 연봉은 얼마인가요?", a: "삼성전자·SK하이닉스 신입 반도체 엔지니어의 기본 연봉은 약 5,000~7,000만원이며, OPI·TAI 등 성과급은 따로입니다. AI·HBM 호황으로 2024~2025년 성과급이 크게 올랐습니다." },
     ],
     keywords: ["반도체 엔지니어 연봉", "삼성전자 엔지니어 연봉", "SK하이닉스 연봉", "반도체 개발자 연봉"],
     officialStats: {
@@ -1339,7 +1408,7 @@ export const jobsData: JobProfile[] = [
       senior: { min: 6500, max: 10000, avg: 8000 },
       overall: 6000,
     },
-    description: "전기·전자 시스템 설계·시공·유지보수를 담당. 한전·SK E&S·건설사·제조사 등 수요 많음.",
+    description: "전기·전자 시스템 설계·시공·유지보수를 담당. 한전·건설사·제조사 등 수요 많음.",
     requirements: ["전기공학 학위", "전기기사 또는 전기산업기사 자격증 우대"],
     relatedCompanyIds: ["kepco", "samsung-electronics", "lgelectronics"],
     relatedCalcSlugs: ["overtime-pay-quick"],
@@ -1355,7 +1424,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 고용노동부 임금직업포털 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000000826",
       classification: "전기기기·제품개발기술자 및 연구원",
-      note: "KNOW 표기 '평균(50%)'은 중위값. 직업당 평균 30명 재직자 자기보고 표본 기반. 인접 직종: 송·배전설비기술자(2023 조사 6,000/7,000/9,500)",
+      note: "KNOW 표기 '평균(50%)'은 중위값. 직업당 평균 30명 재직자 자기보고 표본 기반. 인접 직종: 송·배전설비기술자(2025 조사 4,550/6,100/9,000)",
     },
   },
   {
@@ -1385,7 +1454,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000001073",
       classification: "토목시공기술자 및 견적원",
-      note: "설계 쪽인 토목구조설계기술자는 4,475/5,750/7,500(2025)으로 더 낮음. 시공·견적이 종사자 다수라 대표값으로 채택",
+      note: "설계 쪽인 토목구조설계기술자는 4,475/5,750/7,500(2025)으로 더 낮음.",
     },
   },
   {
@@ -1458,14 +1527,14 @@ export const jobsData: JobProfile[] = [
       senior: { min: 6000, max: 12000, avg: 8000 },
       overall: 5500,
     },
-    description: "건물 설계·감리·인허가를 담당하는 건축 전문직. 건축사 면허 취득 후 독립 개업 가능.",
-    requirements: ["건축학과 5년제 졸업", "건축사 면허 취득 (건축사 시험 합격)"],
+    description: "건물 설계·감리·인허가를 담당하는 건축 전문직. 건축사 자격 취득 후 독립 개업 가능.",
+    requirements: ["건축학과 5년제 졸업", "건축사 자격 취득 (건축사 시험 합격)"],
     relatedCompanyIds: [],
     // acquisition-tax-quick은 simpleCalculators에 없는 슬러그(→ /calc 308)라
     // 실존하는 부대비용 계산기로 교체 (2026-07-06 감사)
     relatedCalcSlugs: ["registration-tax-quick", "real-estate-flip-cost"],
     faqs: [
-      { q: "건축사 연봉은 얼마인가요?", a: "설계사무소 신입 건축사 연봉은 3,200~4,500만원이며, 대형 설계사무소·건설사는 더 높습니다. 개업 건축사는 프로젝트에 따라 수입이 크게 달라집니다." },
+      { q: "건축사 연봉은 얼마인가요?", a: "설계사무소 신입 연봉은 3,200~4,500만원이며, 대형 설계사무소·건설사는 더 높습니다. 개업 건축사는 프로젝트에 따라 수입이 크게 달라집니다." },
     ],
     keywords: ["건축사 연봉", "건축사 월급", "건축 설계사 연봉", "건축사 실수령액"],
     officialStats: {
@@ -1476,7 +1545,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000001014",
       classification: "건축가(건축설계사)",
-      note: "2023 조사(adiga 미러)에서는 4,575/5,700/7,725였음. KNOW '건축가'는 면허 건축사와 설계 실무자를 포괄하므로 개업 건축사 소득과는 차이 가능",
+      note: "2023 조사에서는 4,575/5,700/7,725였음. KNOW '건축가'는 면허 건축사와 설계 실무자를 포괄하므로 개업 건축사 소득과는 차이 가능",
     },
   },
   {
@@ -1573,7 +1642,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000000944",
       classification: "경영 및 진단 전문가",
-      note: "2023 조사(adiga)에서는 5,100/7,000/8,800. 외국계 전략펌(빅3)과는 별개의 국내 전반 통계",
+      note: "2023 조사에서는 5,100/7,000/8,800. 외국계 전략펌(빅3)과는 별개의 국내 전반 통계",
     },
   },
   {
@@ -1587,13 +1656,13 @@ export const jobsData: JobProfile[] = [
       senior: { min: 5000, max: 7000, avg: 6000 },
       overall: 4600,
     },
-    description: "항공기 내 승객 서비스·안전을 담당하는 캐빈 크루. 대한항공·아시아나항공·저가항공사 등 취업.",
+    description: "항공기 내 승객 서비스·안전을 담당하는 캐빈 크루. 대한항공·저가항공사 등 취업.",
     requirements: ["영어 기본 이상 (국제선은 영어 필수)", "항공사 공채 합격", "신체검사 통과"],
     relatedCompanyIds: ["korean-air", "asiana"],
     relatedCalcSlugs: ["overtime-pay-quick", "night-shift-pay-quick"],
     faqs: [
-      { q: "항공승무원 연봉은 얼마인가요?", a: "대한항공·아시아나항공 신입 승무원 연봉은 국제선 탑승수당·숙박비 포함 시 3,000~4,500만원 수준입니다. 경력 7~10년 사무장급은 5,500~7,000만원까지 오릅니다." },
-      { q: "항공승무원 경쟁률은 어떤가요?", a: "대형 항공사 신입 공채 경쟁률은 100:1 이상으로 매우 높습니다. 외모·영어 능력·서비스 마인드·체력이 주요 선발 기준입니다." },
+      { q: "항공승무원 연봉은 얼마인가요?", a: "대한항공 신입 승무원 연봉은 국제선 탑승수당·숙박비 포함 시 3,000~4,500만원 수준입니다. 경력 7~10년 사무장급은 5,500~7,000만원까지 오릅니다." },
+      { q: "항공승무원 경쟁률은 어떤가요?", a: "대형 항공사 신입 공채 경쟁률은 100:1 이상으로 매우 높습니다. 영어 능력·서비스 마인드·체력이 주요 선발 기준입니다." },
     ],
     keywords: ["항공승무원 연봉", "스튜어디스 연봉", "캐빈크루 연봉", "대한항공 승무원 연봉"],
     officialStats: {
@@ -1604,7 +1673,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007506",
       classification: "항공기객실승무원",
-      note: "2021 조사(adiga 커리어넷 코드 페이지)에서는 3,937/4,450/5,300이었음",
+      note: "2021 조사에서는 3,937/4,450/5,300이었음",
     },
   },
   {
@@ -1619,11 +1688,11 @@ export const jobsData: JobProfile[] = [
       overall: 12000,
     },
     description: "여객기·화물기를 조종하는 항공 전문직. 자가용·사업용·운송용 조종사 자격증 단계별 취득 필요.",
-    requirements: ["항공학과 또는 비행학교 교육", "조종사 면허 취득 (ATPL)", "비행시간 누적"],
+    requirements: ["항공학과 또는 비행학교 교육", "조종사 면허 취득", "비행시간 누적"],
     relatedCompanyIds: ["korean-air", "asiana"],
     relatedCalcSlugs: ["income-tax-bracket-sim"],
     faqs: [
-      { q: "파일럿 연봉은 얼마인가요?", a: "대한항공·아시아나 부기장 초임은 연 6,000~9,000만원이며, 기장(Captain)이 되면 1억3,000만~2억원 수준입니다. 해외 항공사로 이직 시 연 2억원 이상도 가능합니다." },
+      { q: "파일럿 연봉은 얼마인가요?", a: "대한항공 부기장 초임은 연 6,000~9,000만원이며, 기장(Captain)이 되면 1억3,000만~2억원 수준입니다. 해외 항공사로 이직 시 연 2억원 이상도 가능합니다." },
     ],
     keywords: ["파일럿 연봉", "기장 연봉", "부기장 연봉", "조종사 연봉", "파일럿 월급"],
     officialStats: {
@@ -1664,7 +1733,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000001196",
       classification: "인사·교육·훈련사무원",
-      note: "전문가급인 인적자원전문가(헤드헌팅·HR컨설팅 포함)는 5,000/6,250/7,375(2025). 사이트 정의가 기업 인사 실무 담당자라 사무원 직종 채택",
+      note: "전문가급인 인적자원전문가(헤드헌팅·HR컨설팅 포함)는 5,000/6,250/7,375(2025).",
     },
   },
 
@@ -1696,7 +1765,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000000937",
       classification: "신문기자",
-      note: "KNOW는 기자를 매체별로 세분: 방송기자 3,700/5,000/7,125, 잡지기자 별도(모두 2025). 통합 '기자' 직종 없음 — 페이지에서 신문/방송 병기 권장",
+      note: "KNOW는 기자를 매체별로 세분: 방송기자 3,700/5,000/7,125, 잡지기자 별도(모두 2025). 통합 '기자' 직종 없음",
     },
   },
   {
@@ -1807,8 +1876,8 @@ export const jobsData: JobProfile[] = [
     nameEn: "Nutritionist / Dietitian",
     category: "바이오/연구",
     salary: {
-      // 신입 하한 = 2026 최저임금 연 환산 25,882,560원 이상 — 2,600만원으로 표기 (2026-11-18 정정, N2-data-04). 2027 최저임금 반영은 1/1 묶음 몫
-      entry: { min: 2600, max: 3300, avg: 2800 },
+      // 신입 하한 = 최저임금 연 환산(2026년 25,882,560원, 2027년 26,835,600원) 이상 — 두 해 모두 맞게 2,700만원으로 표기 (2026-12-25, COMPANY-08)
+      entry: { min: 2700, max: 3300, avg: 2800 },
       junior: { min: 3000, max: 3800, avg: 3400 },
       senior: { min: 3500, max: 5000, avg: 4200 },
       overall: 3400,
@@ -1818,7 +1887,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["annual-leave-pay-quick"],
     faqs: [
-      { q: "영양사 연봉은 얼마인가요?", a: "신입 영양사 연봉은 2,600~3,300만원 수준이며, 병원영양사·임상영양사는 더 높습니다. 상급종합병원 임상영양사 경력자는 4,000~5,000만원까지 가능합니다." },
+      { q: "영양사 연봉은 얼마인가요?", a: "신입 영양사 연봉은 2,700~3,300만원 수준이며, 병원영양사·임상영양사는 더 높습니다. 상급종합병원 임상영양사 경력자는 4,000~5,000만원까지 가능합니다." },
     ],
     keywords: ["영양사 연봉", "영양사 월급", "영양사 평균 연봉", "임상영양사 연봉"],
     officialStats: {
@@ -1837,18 +1906,18 @@ export const jobsData: JobProfile[] = [
     nameEn: "Social Worker",
     category: "경영/서비스",
     salary: {
-      // 신입 하한 = 2026 최저임금 연 환산 25,882,560원 이상 — 2,600만원으로 표기 (2026-11-18 정정, N2-data-04). 2027 최저임금 반영은 1/1 묶음 몫
-      entry: { min: 2600, max: 3200, avg: 2700 },
+      // 신입 하한 = 최저임금 연 환산(2026년 25,882,560원, 2027년 26,835,600원) 이상 — 두 해 모두 맞게 2,700만원으로 표기 (2026-12-25, COMPANY-08)
+      entry: { min: 2700, max: 3200, avg: 2700 },
       junior: { min: 2900, max: 3800, avg: 3300 },
       senior: { min: 3500, max: 5000, avg: 4100 },
       overall: 3300,
     },
     description: "취약계층·노인·장애인·아동 대상 복지 서비스를 제공하는 전문 사회복지 인력.",
-    requirements: ["사회복지학과 졸업 또는 학점은행제", "사회복지사 1급 자격증"],
+    requirements: ["사회복지학과 졸업 또는 학점은행제", "사회복지사 자격증"],
     relatedCompanyIds: [],
     relatedCalcSlugs: ["annual-leave-pay-quick"],
     faqs: [
-      { q: "사회복지사 연봉은 얼마인가요?", a: "신입 사회복지사 연봉은 2,600~3,200만원 수준이며, 공공 사회복지직(공무원)은 3,000만원 이상입니다. 경력이 쌓이고 관리자급이 되면 4,000~5,000만원까지 가능합니다." },
+      { q: "사회복지사 연봉은 얼마인가요?", a: "신입 사회복지사 연봉은 2,700~3,200만원 수준이며, 공공 사회복지직(공무원)은 3,000만원 이상입니다. 경력이 쌓이고 관리자급이 되면 4,000~5,000만원까지 가능합니다." },
     ],
     keywords: ["사회복지사 연봉", "사회복지사 월급", "사회복지사 평균 연봉", "사회복지 연봉"],
     officialStats: {
@@ -1859,7 +1928,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000000857",
       classification: "사회복지사",
-      note: "보건복지부 '사회복지시설 종사자 인건비 가이드라인'(연도별 호봉표)이 별도 존재 — 시설 종사자 기본급 기준으로 페이지 보강 시 활용 가능",
+      note: "보건복지부 '사회복지시설 종사자 인건비 가이드라인'(연도별 호봉표)이 별도 존재",
     },
   },
   {
@@ -1889,7 +1958,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000001049",
       classification: "심리상담전문가",
-      note: "임상심리사(심리치료사)는 별도 직종(K000008503)으로 존재",
+      note: "임상심리사(심리치료사)는 별도 직종으로 존재",
     },
   },
   {
@@ -1919,7 +1988,7 @@ export const jobsData: JobProfile[] = [
       source: "한국고용정보원 한국직업정보(KNOW) 재직자조사 — 워크피디아 직업내비게이션(기준연도 2025)",
       sourceUrl: "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000000843",
       classification: "자재관리 사무원(물류사무원)",
-      note: "구 항목 '물류사무원'(K000000855)은 2023 기준 4,800/6,500/8,000으로 조회됨. KNOW에 '물류관리전문가' 단일 직종 없음",
+      note: "'물류사무원'은 2023 기준 4,800/6,500/8,000. KNOW에 '물류관리전문가' 단일 직종 없음",
     },
   },
 ];
