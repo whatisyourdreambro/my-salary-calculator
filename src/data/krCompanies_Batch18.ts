@@ -115,7 +115,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
       cons: [
         "제조 현장 직군 교대 근무 가능성",
         "ODM 특성상 브랜드 노출 없이 B2B 업무 집중",
-        "연구소 성남·제조 시화 등 분산 근무지",
+        "연구소 성남·제조 화성 등 분산 근무지",
       ],
     },
     lastUpdated: "2026-05-15",
@@ -126,7 +126,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     industry: "Cosmetics ODM / Pharmaceutical",
     tier: "startup",
     logo: "🧴",
-    description: "화장품 ODM 국내 2위(세계 3위). 제약 사업(콜마파마) 병행 운영, 선크림·기초 화장품 독보적 기술력.",
+    description: "화장품 ODM 국내 2위(세계 3위). 제약 자회사 HK이노엔 보유, 선크림·기초 화장품 독보적 기술력.",
     salary: {
       entry: { base: 45000000, incentive: { target: 12, max: 25, avgAmount: 6500000 } },
       junior: { base: 55000000, incentive: { target: 12, max: 25, avgAmount: 8500000 } },
@@ -206,7 +206,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     industry: "Pharmaceutical",
     tier: "startup",
     logo: "🔬",
-    description: "케이캡(위식도역류질환 신약) 대박으로 급성장한 CJ헬스케어 후신. 국내 P-CAB 계열 신약 최초 허가.",
+    description: "케이캡(위식도역류질환 신약) 대박으로 급성장한 CJ헬스케어 후신. 케이캡은 국산 30호 신약.",
     salary: {
       entry: { base: 48000000, incentive: { target: 15, max: 30, avgAmount: 8500000 } },
       junior: { base: 58000000, incentive: { target: 15, max: 30, avgAmount: 11000000 } },
@@ -229,7 +229,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
       keywords: ["케이캡", "신약", "R&D", "스타트업마인드"],
       pros: [
         "케이캡 글로벌 기술수출로 R&D 성공 경험 보유",
-        "CJ 계열 분리 후 독립 경영으로 스타트업 문화",
+        "콜마 계열 제약사로 신약 사업 성장",
         "위식도역류 분야 국내 1위 포지션",
       ],
       cons: [
@@ -246,7 +246,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     industry: "Biotech",
     tier: "startup",
     logo: "🧬",
-    description: "보툴리눔 톡신 국내 1위 선발 주자. 이코어(대웅제약) 균주 분쟁 진행 중이나 글로벌 기술수출 지속.",
+    description: "보툴리눔 톡신 국내 1호 선발 주자. 대웅제약과 균주 분쟁 진행 중이나 글로벌 기술수출 지속.",
     salary: {
       entry: { base: 47000000, incentive: { target: 15, max: 30, avgAmount: 8500000 } },
       junior: { base: 57000000, incentive: { target: 15, max: 30, avgAmount: 10500000 } },
@@ -326,7 +326,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     industry: "Pharmaceutical",
     tier: "startup",
     logo: "💊",
-    description: "수액 전문 강자로 국내 수액 시장 1위. RA(류마티스) 신약 등 파이프라인 강화 중인 중견 제약사.",
+    description: "수액 전문 강자로 국내 수액 시장 1위. 통풍 신약 등 파이프라인 강화 중인 중견 제약사.",
     salary: {
       entry: { base: 45000000, incentive: { target: 12, max: 25, avgAmount: 6500000 } },
       junior: { base: 55000000, incentive: { target: 12, max: 25, avgAmount: 8000000 } },
@@ -342,14 +342,14 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     benefits: [
       { category: "health", title: "의료비 지원", description: "본인·가족 의료비 연간 한도 지원", value: 1000000 },
       { category: "health", title: "제약 샘플 지원", description: "자사 의약품 임직원 제공", value: 500000 },
-      { category: "growth", title: "학술지원비", description: "류마티스·수액 관련 학술대회 교육비 지원", value: 700000 },
+      { category: "growth", title: "학술지원비", description: "통풍·수액 관련 학술대회 교육비 지원", value: 700000 },
     ],
     culture: {
       score: 7.7,
       keywords: ["수액", "R&D", "신약파이프라인", "중견제약"],
       pros: [
         "수액 시장 1위의 안정적 매출 기반",
-        "류마티스 신약 등 R&D 파이프라인 다각화",
+        "통풍 신약 등 R&D 파이프라인 다각화",
         "JW그룹 계열의 안정적 재무 구조",
       ],
       cons: [
@@ -366,7 +366,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     industry: "Pharmaceutical",
     tier: "startup",
     logo: "💊",
-    description: "비오비타·원비디 등 고전 OTC 브랜드 보유. 최근 신약 R&D 전환 및 바이오 투자 확대 중.",
+    description: "아로나민 등 고전 OTC 브랜드 보유. 최근 신약 R&D 전환 및 바이오 투자 확대 중.",
     salary: {
       entry: { base: 45000000, incentive: { target: 12, max: 25, avgAmount: 6500000 } },
       junior: { base: 54000000, incentive: { target: 12, max: 25, avgAmount: 7800000 } },
@@ -381,7 +381,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     },
     benefits: [
       { category: "health", title: "의료비 지원", description: "본인·가족 의료비 연간 한도 지원", value: 1000000 },
-      { category: "health", title: "OTC 제품 지원", description: "비오비타·원비디 등 자사 OTC 제품 임직원 제공", value: 400000 },
+      { category: "health", title: "OTC 제품 지원", description: "아로나민 등 자사 OTC 제품 임직원 제공", value: 400000 },
       { category: "growth", title: "학술지원비", description: "직무 관련 교육·학술대회 참가비 지원", value: 700000 },
     ],
     culture: {

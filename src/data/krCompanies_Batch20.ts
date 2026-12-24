@@ -7,7 +7,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     industry: "Fashion / Retail",
     tier: "startup",
     logo: "👗",
-    description: "헤지스·라푸마·TNGT 등 25개 패션 브랜드. 국내 최대 패션 기업 중 하나.",
+    description: "헤지스·닥스 등 패션 브랜드 운영. 국내 최대 패션 기업 중 하나.",
     salary: {
       entry: { base: 42000000, incentive: { target: 10, max: 20, avgAmount: 5000000 } },
       junior: { base: 52000000, incentive: { target: 10, max: 20, avgAmount: 7000000 } },
@@ -103,7 +103,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     industry: "Convenience / Retail",
     tier: "startup",
     logo: "🏪",
-    description: "CU 편의점 브랜드 운영사. 전국 1만 7천여 점포를 보유한 편의점 업계 1~2위 사업자.",
+    description: "CU 편의점 브랜드 운영사. 전국 1만 8천여 점포의 편의점 업계 1~2위 사업자.",
     salary: {
       entry: { base: 42000000, incentive: { target: 10, max: 20, avgAmount: 5000000 } },
       junior: { base: 52000000, incentive: { target: 10, max: 20, avgAmount: 7000000 } },
@@ -199,7 +199,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     industry: "Luxury Retail",
     tier: "conglomerate",
     logo: "💎",
-    description: "신세계그룹 계열 명품·패션 유통사. 자주(JAJU)·스튜디오 톰보이·명품 브랜드 국내 독점 유통.",
+    description: "신세계그룹 계열 명품·패션 유통사. 스튜디오 톰보이·명품 브랜드 국내 독점 유통.",
     salary: {
       entry: { base: 48000000, incentive: { target: 12, max: 22, avgAmount: 6500000 } },
       junior: { base: 60000000, incentive: { target: 12, max: 22, avgAmount: 8500000 } },
@@ -213,7 +213,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "직무별 선택적 재택" },
     },
     benefits: [
-      { category: "lifestyle", title: "자사 브랜드 할인", description: "자주·스튜디오 톰보이 등 최대 50% 할인", value: 2000000 },
+      { category: "lifestyle", title: "자사 브랜드 할인", description: "스튜디오 톰보이 등 최대 50% 할인", value: 2000000 },
       { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
       { category: "lifestyle", title: "명품 임직원 구매", description: "유통 명품 브랜드 임직원가 구매 기회" },
     ],
@@ -343,7 +343,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "일부 직군 재택 가능" },
     },
     benefits: [
-      { category: "lifestyle", title: "자사 제품 할인", description: "락앤락 제품 임직원 할인 및 증정", value: 400000 },
+      { category: "lifestyle", title: "자사 제품 할인", description: "락앤락 제품 임직원 할인 및 제공", value: 400000 },
       { category: "financial", title: "복지포인트", description: "연 80만원", value: 800000 },
       { category: "health", title: "건강검진", description: "연 1회 건강검진 지원" },
     ],
