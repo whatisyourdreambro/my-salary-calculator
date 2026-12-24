@@ -84,7 +84,7 @@ export default function ParentalLeaveContent() {
    <div className="text-center mb-8">
     <div className="inline-flex items-center gap-2 bg-pink-500/10 text-pink-600 dark:text-pink-400 px-4 py-2 rounded-full text-sm font-medium mb-4">
      <Baby className="w-4 h-4" />
-     2026년 최신 기준
+     2026년 기준
     </div>
     <h1 className="text-3xl font-bold text-foreground mb-3">
      육아휴직 급여 계산기
@@ -173,7 +173,7 @@ export default function ParentalLeaveContent() {
    {result && (
     <>
      {/* 요약 */}
-     <section className="bg-gradient-to-br from-pink-500/10 to-primary/5 rounded-2xl border border-pink-200 dark:border-pink-900/30 p-6 mb-6">
+     <section aria-live="polite" className="bg-gradient-to-br from-pink-500/10 to-primary/5 rounded-2xl border border-pink-200 dark:border-pink-900/30 p-6 mb-6">
       <h2 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
        <CheckCircle2 className="w-5 h-5 text-pink-500" />
        예상 육아휴직 급여 (12개월 합산)
@@ -257,9 +257,9 @@ export default function ParentalLeaveContent() {
      <table className="w-full text-sm border-collapse min-w-[400px]">
       <thead>
        <tr className="bg-secondary/50">
-        <th className="p-3 text-left font-medium">구분</th>
-        <th className="p-3 text-center font-medium">기간</th>
-        <th className="p-3 text-right font-medium">급여</th>
+        <th scope="col" className="p-3 text-left font-medium">구분</th>
+        <th scope="col" className="p-3 text-center font-medium">기간</th>
+        <th scope="col" className="p-3 text-right font-medium">급여</th>
        </tr>
       </thead>
       <tbody>
@@ -276,7 +276,6 @@ export default function ParentalLeaveContent() {
        <tr className="border-t border-border bg-pink-50 dark:bg-pink-950/10">
         <td className="p-3 font-medium">
          육아휴직 (6+6)
-         <span className="ml-1 text-xs text-pink-500 font-bold">NEW</span>
         </td>
         <td className="p-3 text-center">첫 6개월</td>
         <td className="p-3 text-right">통상임금 100%<br /><span className="text-xs text-pink-500">상한 최대 월 450만원</span></td>
@@ -412,6 +411,20 @@ export default function ParentalLeaveContent() {
 
    {/* 마지막 광고 아래 관련 계산기 — 본문 내 내부 링크 0건인 dead-end 해소 (2026-09-11) */}
    <RelatedCalculators currentPath="/parental-leave" />
+
+   {/* 한부모 특례 — 마지막 광고 아래. 계산기 '일반'은 상한 250만원이라 한부모 첫 3개월이 적게 나온다.
+     근거: 고용보험법 시행령 제95조의3 제3항 (대통령령 제36588호, 2026-12-25 확인)
+     https://www.law.go.kr/법령/고용보험법시행령/제95조의3 */}
+   <section className="mt-8 bg-card rounded-2xl border border-border p-6">
+    <h2 className="text-lg font-bold mb-3">한부모 근로자는 첫 3개월 상한이 월 300만원</h2>
+    <p className="text-sm leading-7 text-muted-foreground">
+     한부모가족지원법상 모 또는 부에 해당하면 육아휴직 1~3개월 급여 상한이 월 250만원이 아니라
+     300만원입니다. 4~6개월은 월 200만원, 7개월부터는 월 160만원으로 일반 육아휴직과 같습니다. 위
+     계산기의 &lsquo;일반&rsquo;은 250만원 상한으로 계산하므로, 월 통상임금이 300만원 이상인 한부모
+     근로자는 첫 3개월에 매달 50만원씩 모두 150만원을 더 받습니다. 근거: 고용보험법 시행령 제95조의3
+     제3항.
+    </p>
+   </section>
   </div>
  );
 }

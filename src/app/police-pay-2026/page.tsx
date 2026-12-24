@@ -352,7 +352,7 @@ export default function PolicePay2026Page() {
                   <Link href="/firefighter-pay-2026#fire-full-table" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
                     소방 봉급표 전체
                   </Link>
-                  , 내년 인상률(정부 예산안 기준·확정 전)은{" "}
+                  , 2027년 인상률과 예상 봉급은{" "}
                   <Link href="/civil-servant-pay-2027" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
                     2027 공무원 봉급표 예상
                   </Link>
@@ -385,7 +385,12 @@ export default function PolicePay2026Page() {
               <Link href="/calc/civil-servant-net-pay#police" className="font-bold text-electric hover:underline">
                 경찰 실수령액 계산기
               </Link>
-              에서 호봉별로 바로 계산할 수 있습니다.
+              에서 호봉별로 바로 계산할 수 있습니다. 2027년 예산은 공무원 총보수 3.9% 인상으로 2026년 12월 2일
+              국회를 통과했으며, 2027년 순경 봉급은 개정된 공무원보수규정이 공포되면 확정됩니다. 일반직 기준 금액은{" "}
+              <Link href="/civil-servant-pay-2027" className="font-bold text-electric hover:underline">
+                2027 공무원 봉급표
+              </Link>
+              에서 볼 수 있습니다.
             </p>
 
             {/* 2026 경찰 수당 한눈에 (RL-12 T14b, 운영자 승인 2026-11-13 질문 2) — 본문 칼럼 맨 끝, 마지막 광고 아래·사이드바 앞 */}
@@ -399,8 +404,8 @@ export default function PolicePay2026Page() {
                 <table className="w-full text-sm min-w-[320px]">
                   <thead>
                     <tr className="border-b-2 border-canvas-200 text-navy">
-                      <th className="py-3 px-2 text-left font-black">계급</th>
-                      <th className="py-3 px-2 text-right font-black">직급보조비</th>
+                      <th scope="col" className="py-3 px-2 text-left font-black">계급</th>
+                      <th scope="col" className="py-3 px-2 text-right font-black">직급보조비</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -418,9 +423,9 @@ export default function PolicePay2026Page() {
                 <table className="w-full text-sm min-w-[320px]">
                   <thead>
                     <tr className="border-b-2 border-canvas-200 text-navy">
-                      <th className="py-3 px-2 text-left font-black">수당</th>
-                      <th className="py-3 px-2 text-right font-black">금액</th>
-                      <th className="py-3 px-2 text-left font-black pl-6">대상·비고</th>
+                      <th scope="col" className="py-3 px-2 text-left font-black">수당</th>
+                      <th scope="col" className="py-3 px-2 text-right font-black">금액</th>
+                      <th scope="col" className="py-3 px-2 text-left font-black pl-6">대상·비고</th>
                     </tr>
                   </thead>
                   <tbody>

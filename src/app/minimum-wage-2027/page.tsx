@@ -15,6 +15,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import ShareButtons from "@/components/ShareButtons";
 import EditorialTrustNote from "@/components/EditorialTrustNote";
 import { calculateNetSalary2027 } from "@/lib/generateData2027";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 import type { AdvancedSettings } from "@/app/types";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 
@@ -28,10 +29,37 @@ const DEFAULT_SETTINGS: AdvancedSettings = {
   seniorDependents: 0,
 };
 
+// 세후 실수령액 — /table/2027 과 같은 2027 요율 엔진(generateData2027)으로 빌드 때 계산한다(본문 표·FAQ·FAQPage 공용).
+// 국민연금 2027 법정 요율 5.0%, 건강보험 3.595%는 2027 동결 확정(2026-09-08 건정심)이라 2026 값 = 2027 값,
+// 장기요양은 2027 확정 비율 13.90%(2026-10-30 장기요양위원회), 고용보험·간이세액표는 2026 준용.
+// 광고 위 ※ 각주는 지우기만 했다(2026-11-01: '국민연금만 '·'건강보험·장기요양·' 삭제) — 상세는 FAQ.
+// 식대 비과세 0원 가정(/table/2027은 20만원 가정) — 최저임금 근로자는 식대 비과세가
+// 없는 경우가 많아 0원을 유지한다. 부양가족 본인 1인 기준 (2026-09-25 감사 CALC-08).
+// ★ 제목 설명·리드의 '약 198만원'은 글자로 적혀 있다 — y27MinimumWage.test.ts 가 이 값과 맞는지 본다.
+const net = calculateNetSalary2027(YEARLY_2027, 0, 1, 0, DEFAULT_SETTINGS);
+const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
+
+const DEDUCTION_ROWS = [
+  { label: "국민연금 (2027년 5.0%)", value: net.pension },
+  { label: "건강보험 (3.595%)", value: net.health },
+  { label: "장기요양보험", value: net.longTermCare },
+  // 요율 글자도 정본 상수에서 — 고용보험 요율이 바뀌면 금액과 함께 바뀐다
+  { label: `고용보험 (${(INSURANCE_RATES_2027.EMPLOYMENT_INSURANCE * 100).toFixed(1)}%)`, value: net.employment },
+  { label: "소득세", value: net.incomeTax },
+  { label: "지방소득세", value: net.localTax },
+];
+
+// 주당 시간별 주휴수당 — 주휴수당 계산기와 같은 식(주 소정근로시간 ÷ 40 × 8시간 × 시급)
+const WEEKLY_HOLIDAY_ROWS = [15, 20, 25, 30, 35, 40].map((hours) => ({
+  hours,
+  pay2026: (hours / 40) * 8 * MINIMUM_WAGE_2026.hourly,
+  pay2027: (hours / 40) * 8 * MINIMUM_WAGE_2027.hourly,
+}));
+
 export const metadata: Metadata = buildPageMetadata({
   title: "2027 최저임금 시급 10,700원 확정 — 월 2,236,300원 환산표",
   description:
-    "2027년 최저임금 시급 10,700원 확정(2026년 8월 5일 고용노동부 고시, 2026년 10,320원 대비 +380원, 3.7% 인상). 주휴수당 포함 월 2,236,300원, 연 26,835,600원. 표결 결과와 시급·월급·연봉 환산표, 세후 실수령액 참고치까지 한 번에.",
+    "2027년 최저임금 시급 10,700원 확정(2026년 8월 5일 고시, 2026년 대비 +380원·3.7%). 주휴수당 포함 월급 2,236,300원, 세후 월급 약 198만원(본인 1명 기준), 연 26,835,600원. 시급·월급·연봉 환산표와 표결 결과.",
   path: "/minimum-wage-2027",
   ogType: "article",
   publishedTime: "2026-07-16",
@@ -43,7 +71,6 @@ export const metadata: Metadata = buildPageMetadata({
     "최저시급 10700원",
     "2027 최저임금 월급",
     "2027 최저임금 연봉",
-    "내년 최저임금",
     "최저임금 인상률",
     "최저임금위원회 표결",
     "2027 최저임금 실수령액",
@@ -54,12 +81,12 @@ const FAQ_ITEMS = [
   {
     question: "2027년 최저임금은 얼마인가요?",
     answer:
-      "시급 10,700원입니다. 2026년 7월 14일 최저임금위원회 제14차 전원회의에서 의결됐습니다(고용노동부 보도자료). 주휴수당 포함 월급으로 환산하면 2,236,300원(주 40시간, 월 209시간 기준), 연봉으로는 26,835,600원입니다.",
+      "시급 10,700원입니다. 2026년 7월 14일 최저임금위원회 제14차 전원회의에서 의결됐고 2026년 8월 5일 고용노동부가 확정 고시했습니다. 주휴수당 포함 월급으로 환산하면 2,236,300원(주 40시간, 월 209시간 기준), 연봉으로는 26,835,600원입니다.",
   },
   {
     question: "2027년 최저임금은 언제부터 적용되나요?",
     answer:
-      "고용노동부가 이의제기 절차를 거쳐 2026년 8월 5일 시급 10,700원으로 확정 고시했으며(민주노총·소상공인연합회의 이의제기는 불수용), 2027년 1월 1일부터 적용됩니다. 그 전까지, 즉 2026년 12월 31일까지는 현행 2026년 최저임금 시급 10,320원(주휴 포함 월 2,156,880원)이 적용됩니다.",
+      "고용노동부가 이의제기 절차를 거쳐 2026년 8월 5일 시급 10,700원으로 확정 고시했으며(민주노총·소상공인연합회의 이의제기는 불수용), 2027년 1월 1일부터 적용됩니다. 2026년 12월 31일까지 일한 시간에는 2026년 최저임금 시급 10,320원(주휴 포함 월 2,156,880원)이 적용됩니다.",
   },
   {
     question: "2026년보다 얼마나 오르나요?",
@@ -84,7 +111,7 @@ const FAQ_ITEMS = [
   {
     question: "월 2,236,300원의 세후 실수령액은 얼마인가요?",
     answer:
-      "이 페이지 본문의 실수령액 표에서 참고치를 확인할 수 있습니다. 국민연금 보험료율은 법정 인상 일정 확정에 따라 2026년 9.5%에서 2027년 10.0%(직장인 본인부담 5.0%)로 오르며, 표에는 이 5.0%를 반영했습니다. 건강보험은 2026년 9월 8일 건강보험정책심의위원회에서 2027년 요율이 동결(총 7.19%, 본인 3.595%)돼 표의 값이 그대로 2027년 값입니다. 장기요양은 2026년 10월 30일 의결된 2027년 요율(건강보험료의 13.90%)을 반영했고, 고용보험·간이세액표(소득세)는 2026년 기준을 준용했으므로 실제 공제액과 다를 수 있습니다(고용보험 실업급여 요율은 2027년 2.0%, 근로자 1.0% 인상안이 2026년 9월 1일 고용보험위원회에서 심의돼 법령 개정 전입니다). 또 식대 비과세 0원을 가정했기 때문에, 식대 비과세 월 20만원을 가정한 2027 시급·월급 환산표보다 실수령액이 조금 적게 나옵니다.",
+      `약 198만원(${fmt(net.monthlyNet)}원)입니다. 비과세 0원, 부양가족 본인 1명 기준이며 공제 합계는 ${fmt(net.totalDeduction)}원입니다. 국민연금 보험료율은 법정 인상 일정 확정에 따라 2026년 9.5%에서 2027년 10.0%(직장인 본인부담 5.0%)로 오르며, 표에는 이 5.0%를 반영했습니다. 건강보험은 2026년 9월 8일 건강보험정책심의위원회에서 2027년 요율이 동결(총 7.19%, 본인 3.595%)돼 표의 값이 그대로 2027년 값입니다. 장기요양은 2026년 10월 30일 의결된 2027년 요율(건강보험료의 13.90%)을 반영했고, 고용보험(0.9%)·간이세액표(소득세)는 2026년 값을 준용한 참고치입니다(근로자 고용보험료를 1.0%로 올리는 시행령 개정안은 2026년 9월 입법예고됐고, 2026년 12월 25일 확인 때는 공포 전이었습니다). 식대 비과세 월 20만원을 가정한 2027 시급·월급 환산표보다는 실수령액이 조금 적게 나옵니다.`,
   },
   {
     question: "최저임금 시급에 주휴수당이 포함되나요?",
@@ -104,24 +131,6 @@ const FAQ_ITEMS = [
 ];
 
 export default function MinimumWage2027Page() {
-  // 세후 실수령액 — /table/2027 과 같은 2027 요율 엔진(generateData2027)으로 렌더 시 계산.
-  // 국민연금 2027 법정 요율 5.0%, 건강보험 3.595%는 2027 동결 확정(2026-09-08 건정심)이라 2026 값 = 2027 값,
-  // 장기요양은 2027 확정 비율 13.90%(2026-10-30 장기요양위원회), 고용보험·간이세액표는 2026 준용.
-  // 광고 위 ※ 각주는 지우기만 했다(2026-11-01: '국민연금만 '·'건강보험·장기요양·' 삭제) — 상세는 FAQ.
-  // 식대 비과세 0원 가정(/table/2027은 20만원 가정) — 최저임금 근로자는 식대 비과세가
-  // 없는 경우가 많아 0원을 유지한다. 부양가족 본인 1인 기준 (2026-09-25 감사 CALC-08).
-  const net = calculateNetSalary2027(YEARLY_2027, 0, 1, 0, DEFAULT_SETTINGS);
-  const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
-
-  const deductionRows = [
-    { label: "국민연금 (2027년 5.0%)", value: net.pension },
-    { label: "건강보험 (3.595%)", value: net.health },
-    { label: "장기요양보험", value: net.longTermCare },
-    { label: "고용보험 (0.9%)", value: net.employment },
-    { label: "소득세", value: net.incomeTax },
-    { label: "지방소득세", value: net.localTax },
-  ];
-
   return (
     <main className="min-h-screen bg-canvas pb-20 pt-28">
       <JsonLd
@@ -158,9 +167,8 @@ export default function MinimumWage2027Page() {
           </h1>
           <PublishedMeta publishedDate="2026-07-16" updatedDate="2026-11-01" className="mb-2" />
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
-            2026년 7월 14일 최저임금위원회 제14차 전원회의에서 2027년 적용 최저임금이
-            시급 10,700원으로 의결됐습니다. 2026년 10,320원 대비 380원(3.7%) 인상,
-            주휴수당 포함 월 환산액은 2,236,300원(주 40시간, 월 209시간)입니다.
+            2027년 최저임금이 시급 10,700원으로 확정됐습니다. 2026년 10,320원 대비
+            380원(3.7%) 인상, 주휴수당 포함 월 세전 2,236,300원 세후 약 198만원입니다.
           </p>
           <p className="mt-6 inline-block text-xs text-canvas-700 px-4 py-2 bg-canvas-100 rounded-xl border border-canvas-200">
             📚 공식 출처:{" "}
@@ -178,7 +186,7 @@ export default function MinimumWage2027Page() {
         {/* 핵심 본문 */}
         <section className="mb-12 max-w-3xl mx-auto prose prose-slate">
           <p className="text-sm leading-7 text-muted-blue">
-            2027년에 적용될 최저임금이 <strong>시급 10,700원</strong>으로 결정됐습니다.
+            2027년 최저임금이 <strong>시급 10,700원</strong>으로 결정됐습니다.
             고용노동부 보도자료에 따르면 최저임금위원회는 2026년 7월 14일 제14차
             전원회의에서 표결로 이같이 의결했습니다. 2026년 10,320원보다 380원 올라
             인상률은 3.7%이며, 주휴수당 포함 월 환산액은 2,236,300원(주 40시간, 월
@@ -206,13 +214,13 @@ export default function MinimumWage2027Page() {
             2.5% → 2025년 1.7% → 2026년 2.9% → 2027년 3.7%입니다.
           </p>
 
-          <h2 className="text-lg font-black text-navy mt-8 mb-3">확정 고시와 현행 최저임금</h2>
+          <h2 className="text-lg font-black text-navy mt-8 mb-3">확정 고시와 최저임금</h2>
           <p className="text-sm leading-7 text-muted-blue">
             의결안은 이의제기 절차(민주노총·소상공인연합회 이의 불수용)를 거쳐{" "}
             <strong>2026년 8월 5일 고용노동부가 확정 고시했으며</strong>, 2027년 1월 1일부터
-            적용됩니다. 그 전까지(2026년 12월 31일까지) 급여·알바비 계산은 현재 적용
-            중인 <strong>2026년 시급 10,320원(주휴 포함 월 2,156,880원)</strong>을
-            기준으로 해야 합니다. 현행 기준 상세는{" "}
+            적용됩니다. 2026년 12월 31일까지 급여·알바비 계산은{" "}
+            <strong>2026년 시급 10,320원(주휴 포함 월 2,156,880원)</strong>을
+            기준으로 해야 합니다. 상세는{" "}
             <Link href="/minimum-wage-2026" className="text-electric font-bold hover:underline">
               최저임금 2026 페이지
             </Link>
@@ -231,7 +239,7 @@ export default function MinimumWage2027Page() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[
               { hourly: 10030, label: "2025 시급" },
-              { hourly: MINIMUM_WAGE_2026.hourly, label: "2026 시급 (현재 적용 중)" },
+              { hourly: MINIMUM_WAGE_2026.hourly, label: "2026 시급 (12/31까지)" },
               { hourly: MINIMUM_WAGE_2027.hourly, label: "2027 시급 (확정 고시)" },
               { hourly: 11000, label: "시급 11,000원 (참고)" },
               { hourly: 12000, label: "시급 12,000원 (참고)" },
@@ -278,7 +286,7 @@ export default function MinimumWage2027Page() {
                     {MONTHLY_2027.toLocaleString("ko-KR")}원
                   </td>
                 </tr>
-                {deductionRows.map((row) => (
+                {DEDUCTION_ROWS.map((row) => (
                   <tr key={row.label} className="border-b border-canvas-100">
                     <td className="py-2.5 text-muted-blue">{row.label}</td>
                     <td className="py-2.5 text-right text-muted-blue">-{fmt(row.value)}원</td>
@@ -324,8 +332,8 @@ export default function MinimumWage2027Page() {
             className="block p-6 bg-white border border-canvas-200 rounded-3xl text-navy hover:border-electric transition-colors"
           >
             <FileText className="w-8 h-8 text-electric mb-3" />
-            <h3 className="text-lg font-black mb-2">최저임금 2026 (현행)</h3>
-            <p className="text-sm text-muted-blue">올해 12월 31일까지 적용 기준</p>
+            <h3 className="text-lg font-black mb-2">최저임금 2026</h3>
+            <p className="text-sm text-muted-blue">12월 31일까지 적용</p>
           </Link>
           <Link
             href="/social-insurance-rates-2027"
@@ -375,6 +383,52 @@ export default function MinimumWage2027Page() {
 
         <div className="mt-8">
           <HomeTopAd />
+        </div>
+
+        {/* 주당 시간별 주휴수당 표와 2027년 다음 계산 링크 — 마지막 광고(HomeTopAd) 아래.
+            section 이 아니라 div: 자동광고가 저장한 형제 section 순번을 바꾸지 않는다(EditorialTrustNote 머리말 참고) */}
+        <div className="mt-10 max-w-3xl mx-auto p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
+          <h2 id="weekly-holiday-2027" className="scroll-mt-24 text-xl font-black text-navy mb-2">
+            주당 시간별 주휴수당 — 2026년 10,320원·2027년 10,700원
+          </h2>
+          <p className="text-sm leading-7 text-muted-blue mb-4">
+            한 주에 받는 주휴수당입니다. 최저시급을 받는 경우이며, 시급이 더 높으면 그만큼 늘어납니다.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b-2 border-canvas-200 text-navy">
+                  <th scope="col" className="py-3 pr-2 text-left font-black">주 근로시간</th>
+                  <th scope="col" className="py-3 px-2 text-right font-black">2026년</th>
+                  <th scope="col" className="py-3 pl-2 text-right font-black">2027년</th>
+                </tr>
+              </thead>
+              <tbody>
+                {WEEKLY_HOLIDAY_ROWS.map((row) => (
+                  <tr key={row.hours} className="border-b border-canvas-100">
+                    <th scope="row" className="py-2.5 pr-2 text-left font-bold text-navy">{row.hours}시간</th>
+                    <td className="py-2.5 px-2 text-right text-muted-blue tabular-nums">{fmt(row.pay2026)}원</td>
+                    <td className="py-2.5 pl-2 text-right font-bold text-navy tabular-nums">{fmt(row.pay2027)}원</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-faint-blue mt-4 leading-6">
+            ※ 1주 소정근로시간 15시간 이상, 소정근로일 개근, 주 40시간 사업장 기준입니다. 2027년 금액은
+            2027년 1월 1일 근로분부터 적용됩니다. 계산식: 주 소정근로시간 ÷ 40 × 8시간 × 시급.
+          </p>
+          <p className="mt-4 text-sm leading-7 text-muted-blue">
+            근무시간을 넣어 계산하려면{" "}
+            <Link href="/weekly-holiday-allowance-2026" className="text-electric font-bold hover:underline">
+              주휴수당 계산기
+            </Link>
+            , 최저임금보다 많이 받는다면{" "}
+            <Link href="/table/2027/monthly" className="text-electric font-bold hover:underline">
+              2027 월급 실수령액 표
+            </Link>
+            에서 세후 금액을 확인하세요.
+          </p>
         </div>
 
         {/* 만든 사람과 확인 방법(G4, 운영자 승인 2026-11-01 구글 개선 5번) — 마지막 광고(HomeTopAd) 아래 컨테이너 맨 끝 */}
