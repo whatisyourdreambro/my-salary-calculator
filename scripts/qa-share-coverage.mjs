@@ -11,7 +11,6 @@ const EXCLUDED = new Map([
   ['/en/dashboard', 'English local personal dashboard'],
   ['/dashboard', 'Local personal dashboard'],
   ['/report', 'Local personal report'],
-  ['/favorites', 'Local saved items'],
   ['/privacy', 'Policy document; no promotional share panel'],
   ['/terms', 'Policy document; no promotional share panel'],
 ]);

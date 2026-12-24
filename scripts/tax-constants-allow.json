@@ -32,12 +32,11 @@
     "fixed": {
       "src/app/health-insurance-dependent/page.tsx": "링크 라벨 '2026 4대보험 요율표' — 연도 페이지 /social-insurance-rates-2026 로 가는 링크",
       "src/components/CalcAfterAdsLink.tsx": "광고 아래 링크 라벨 '2026 4대보험 요율표'·'2026 세법개정안 총정리'·'2027 최저임금 환산표' 등 — 연도 페이지(/social-insurance-rates-2026·/tax-reform-2026·/minimum-wage-2027)로 가는 링크(2026-11-18 R5 AFTERADS, 10월 c16d13f9c·df8b0b4f9 재착지). ★파일째 fixed 라 이 스캔이 이 파일의 연도 문장을 잡지 않는다 — /calc/hourly-to-yearly(2027 최저임금, 다음 해 고시 때)·/calc/dividend-tax-quick(고배당 분리과세 2026~2029년 지급분 한시)·법인세 신구 표(12월 세법 표결 결과 확인)는 성장 플레이북 체크포인트에서 관리한다",
-      "src/app/calc/samsung-bonus/Client.tsx": "공제 안내의 링크 라벨 '2026 4대보험 요율표' — 연도 페이지 /social-insurance-rates-2026 로 가는 링크. 공제 행 요율 라벨은 2026-11-01 B17(런북 P-3)에서 CURRENT_RATE_LABELS 파생으로 바꿔 manual 에서 옮겼다",
       "src/config/seasonLinks.ts": "푸터 링크 라벨 '2026 4대보험 요율' — 연도 페이지 링크",
       "src/lib/searchIndex.ts": "검색 항목 '2026 4대보험 요율' — 연도 페이지 링크",
       "src/app/calc/vacation-pay/page.tsx": "메타 설명 '2026년 세법 적용' — 세법은 calcBonusNet 의 2026 연말정산 엔진(estimateAnnualIncomeTax2026)이라 연도 고정, 4대보험만 현행 포인터를 따른다(2026-10-05 code7-01 에서 고정 8.5% 근사를 calcBonusNet 으로 수렴. 설명 연도는 세법 연도 롤오버에서)",
       "src/app/tools/finance/dividend-tax/": "'2026 세법 기준' 배지 — 배당소득세, 4대보험 포인터 무관(세법 연도 롤오버에서 별도)",
-      "src/app/tools/finance/freelance-tax/": "'2026 세법 기준' 배지 — 종합소득세(3.3%), 4대보험 포인터 무관",
+      "src/app/tools/finance/freelance-tax/": "'2026 세법 기준' 배지 — 종합소득세(원천징수율 미사용), 4대보험 포인터 무관",
       "src/app/tools/finance/severance/": "'2026 세법' 배지·퇴직소득세 설명 — 4대보험 포인터 무관",
       "src/app/tools/finance/stock-tax/": "'2026 세법 기준' 배지 — 양도소득세, 4대보험 포인터 무관",
       "src/app/tools/real-estate/acquisition-tax/": "'2026 세법 기준' 배지 — 취득세, 4대보험 포인터 무관",
@@ -49,7 +48,6 @@
       "src/app/calc/year-end-bonus-tax/page.tsx": "닫힌 FAQ 1 의 '두 경우 모두 2026년 4대보험 요율로 계산했으며' 문장 — CURRENT_RATES_YEAR === 2026 일 때만 붙어(N2-calc-01) 1/1 전환하면 문장째 빠진다. 조건 없이 붙게 바뀌면 manual 로 옮길 것"
     },
     "manual": {
-      "src/app/embed/page.tsx": "FAQ '공통적으로 2026년 세법 기준' — 연말정산 위젯은 2026 귀속 고정이라 파생 불가, 전환 당일 문장 교체",
       "src/app/qna/layout.tsx": "메타 설명 '2026년 세법 기준' — qnaData 의 요율·금액(P-4)과 함께 교체",
       "src/app/tools/finance/page.tsx": "금융 계산기 허브 설명·배지·seoHeading '2026년 세법' — 13종 중 성과급만 포인터, 연도 롤오버 때 함께",
       "src/data/glossaryData.ts": "용어집 국민연금 stat2026·example300 계산 예시·요율 문장 — P-4",

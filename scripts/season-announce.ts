@@ -205,7 +205,7 @@ async function cmdEvent(registry: SeasonRegistry, raw: string | undefined, root:
         ? "  제목·설명을 바꿨다면 같은 커밋에서 src/lib/rssTablesFeed.ts TABLES_FEED_META 를 맞추고 npx vitest run src/lib/__tests__/rssTablesFeed.test.ts"
         : "  (rssTablesFeed.ts 가 이 트리에 없음 — R4-RSS 배포 뒤부터 TABLES_FEED_META 동기화가 필요합니다)",
     );
-    lines.push("  /rss-tables.xml pubDate 는 사이트맵 lastmod 를 그대로 씁니다.");
+    if (rssTables) lines.push("  /rss-tables.xml pubDate 는 사이트맵 lastmod 를 그대로 씁니다.");
   } else {
     lines.push("- rss-tables 멤버 없음");
   }
@@ -222,12 +222,12 @@ async function cmdEvent(registry: SeasonRegistry, raw: string | undefined, root:
 }
 
 function cmdDiff(registry: SeasonRegistry, args: string[], root: string): number {
-  const [prevArg, nextArg] = args;
+  const evIdx = args.indexOf("--event");
+  const [prevArg, nextArg] = evIdx >= 0 ? args.filter((_, i) => i !== evIdx && i !== evIdx + 1) : args;
   if (!prevArg || !nextArg) {
     console.error(`${TAG} diff 에는 파일 두 개가 필요합니다\n${USAGE}`);
     return 2;
   }
-  const evIdx = args.indexOf("--event");
   const eventId = evIdx >= 0 ? toEventId(args[evIdx + 1]) : null;
   if (evIdx >= 0 && !eventId) {
     console.error(`${TAG} --event 값이 ${EVENT_IDS_LABEL} 가 아님: ${args[evIdx + 1] ?? "(없음)"}`);
@@ -293,7 +293,11 @@ function cmdDiff(registry: SeasonRegistry, args: string[], root: string): number
 async function main(): Promise<number> {
   const argv = process.argv.slice(2);
   const regIdx = argv.indexOf("--registry");
-  const registryPath = resolve(regIdx >= 0 && argv[regIdx + 1] ? argv[regIdx + 1] : DEFAULT_REGISTRY);
+  if (regIdx >= 0 && !argv[regIdx + 1]) {
+    console.error(`${TAG} --registry 에 경로가 필요합니다\n${USAGE}`);
+    return 2;
+  }
+  const registryPath = resolve(regIdx >= 0 ? argv[regIdx + 1] : DEFAULT_REGISTRY);
   const rest = regIdx >= 0 ? argv.filter((_, i) => i !== regIdx && i !== regIdx + 1) : argv;
   const [cmd, ...args] = rest;
   if (!cmd || cmd === "--help" || cmd === "-h") {

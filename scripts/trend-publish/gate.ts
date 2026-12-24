@@ -219,7 +219,8 @@ export async function main(): Promise<number> {
   const localCalendar = trendHome ? readJson<LocalCalendar>(join(trendHome, "calendar.local.json"), {}) : {};
   const ledger = readJson<LedgerEntry[]>(join(repo, "scripts/trend-publish/ledger.json"), []);
   const decisions = trendHome && existsSync(join(trendHome, "decisions.jsonl")) ? readFileSync(join(trendHome, "decisions.jsonl"), "utf8") : "";
-  const pilotVerdict = /"decision":\s*"pilot-verdict"[^\n]*"value":\s*"continue"/.test(decisions);
+  // 마지막 파일럿 판정만 본다 (daily.mjs pilotVerdictOf 와 같은 규칙)
+  const pilotVerdict = [...decisions.matchAll(/"decision":\s*"pilot-verdict"[^\n]*"value":\s*"(\w+)"/g)].pop()?.[1] === "continue";
 
   const v = validateDraft(JSON.parse(readFileSync(draftPath, "utf8")));
   if (!v.ok) {

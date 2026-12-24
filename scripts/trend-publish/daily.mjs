@@ -51,7 +51,7 @@ const toMs = (d) => Date.parse(`${d}T00:00:00Z`);
 export const addDays = (d, n) => new Date(toMs(d) + n * DAY).toISOString().slice(0, 10);
 export const daysBetween = (a, b) => Math.round((toMs(b) - toMs(a)) / DAY);
 export const kstToday = (now = new Date()) => new Date(now.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
-export const isIsoDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
+export const isIsoDate = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(toMs(v)) && addDays(v, 0) === v;
 export function isoWeekKey(d) {
   const date = new Date(toMs(d));
   const dow = (date.getUTCDay() + 6) % 7;
@@ -143,6 +143,9 @@ export function calendarBlocks(today, cal, local, pilotVerdict, firstPublishNotB
 /** 기존 글 수정(--update)에 적용하는 달력 차단 — 판정일·배포 배치·로컬 차단만 (rules.ts 와 같은 규칙) */
 export const updateCalendarBlocks = (reasons) => reasons.filter((r) => /^(?:판정일|배포 배치|calendar\.local)/.test(r));
 
+/** 파일럿 판정 — decisions.jsonl 의 마지막 pilot-verdict 가 continue 일 때만 true (뒤에 halt 를 적었으면 앞의 continue 는 효력 없음) */
+export const pilotVerdictOf = (decisions) => decisions.filter((d) => d.decision === "pilot-verdict").at(-1)?.value === "continue";
+
 export const isFrozen = (today, cal) => (cal.freezes ?? []).some((f) => today >= f.from && today <= f.to);
 
 /** 결정 대기 — 게시 중 글의 D+28 판정·reviewBy 판정이 없으면 */
@@ -199,7 +202,6 @@ export const sha256Text = (s) => createHash("sha256").update(s, "utf8").digest("
 // ─────────────────────────────────────────────────────────────
 // TREND_HOME · 플래그 · 안전한 쓰기
 // ─────────────────────────────────────────────────────────────
-export const FLAG_FILES = ["HALT", "PUBLISH_ENABLED", "REVIEWED_UNTIL", "CF_PURGE_OK", "DEPLOY_HOLD"];
 /** 운영자만 쓰는 파일 — daily.mjs 는 절대 쓰지 않는다 */
 export const OPERATOR_FLAGS = ["PUBLISH_ENABLED", "REVIEWED_UNTIL", "CF_PURGE_OK", "DEPLOY_HOLD", "calendar.local.json"];
 export const OPERATOR_REPO_FILES = [
@@ -429,6 +431,9 @@ export function realRun(cmd, args, { cwd, env } = {}) {
     const child = spawn(cmd, args, { cwd, env: env ?? process.env, shell: false, windowsHide: true });
     let stdout = "";
     let stderr = "";
+    // 한글이 데이터 조각 경계에서 깨지지 않게 글자 단위로 받는다
+    child.stdout?.setEncoding("utf8");
+    child.stderr?.setEncoding("utf8");
     child.stdout?.on("data", (d) => (stdout += d));
     child.stderr?.on("data", (d) => (stderr += d));
     child.on("close", (code) => resolveRun({ code: code ?? 1, stdout, stderr }));
@@ -582,7 +587,7 @@ export async function prepare(opts, deps = defaultDeps()) {
     const calendar = readJson(join(wt, "scripts/trend-publish/calendar.json"), {});
     const localCalendar = readJson(join(home, "calendar.local.json"), {});
     const decisions = readJsonl(join(home, "decisions.jsonl"));
-    const pilotVerdict = decisions.some((d) => d.decision === "pilot-verdict" && d.value === "continue");
+    const pilotVerdict = pilotVerdictOf(decisions);
     const wtConfig = loadConfig(wt);
     const m = demoteForDateOverride(computeMode({ today, flags, calendar, localCalendar, pilotVerdict, ledger, decisions, consts, config: wtConfig }), today, realToday);
     const lines = [`## prepare ${today} — 모드 ${m.mode}`, ...m.reasons.map((r) => `- ${r}`), `- 기준 커밋 ${originSha.slice(0, 8)}`];
@@ -745,7 +750,7 @@ export async function finish(opts, deps = defaultDeps()) {
       flags,
       calendar: readJson(join(wt, "scripts/trend-publish/calendar.json"), {}),
       localCalendar: readJson(join(home, "calendar.local.json"), {}),
-      pilotVerdict: decisions.some((d) => d.decision === "pilot-verdict" && d.value === "continue"),
+      pilotVerdict: pilotVerdictOf(decisions),
       ledger,
       decisions,
       consts,
@@ -807,7 +812,6 @@ export async function finish(opts, deps = defaultDeps()) {
 
     // PROPOSE — 로컬 브랜치에 커밋, 초안 보관, 승인 카드
     const branch = `trend/${today}-${slug}`;
-    await git(deps, wt, ["checkout", "-b", branch]);
     const allow = (loadConfig(wt).pathAllowlist?.publish ?? []).map((s) => new RegExp(s));
     const changed = (await git(deps, wt, ["status", "--porcelain", "--untracked-files=all"])).stdout
       .split(/\r?\n/)
@@ -816,10 +820,16 @@ export async function finish(opts, deps = defaultDeps()) {
     const outside = changed.filter((f) => !allow.some((re) => re.test(f)));
     if (outside.length) {
       writeHalt(home, `PROPOSE 직전 허용 밖 변경: ${outside.join(", ")}`);
-      await git(deps, wt, ["checkout", "--detach", state.originSha]);
       await resetWt();
       report(home, today, [...lines, `- 허용 밖 변경 → HALT: ${outside.join(", ")}`]);
       return res({ status: "halt", reason: "허용 밖 변경" });
+    }
+    // 같은 날 같은 slug 로 다시 돌리면 브랜치가 이미 있다 — 그대로 커밋하면 승인 카드가 옛 초안이 든 브랜치를 가리킨다
+    const made = await git(deps, wt, ["checkout", "-b", branch]);
+    if (made.code !== 0) {
+      await resetWt();
+      report(home, today, [...lines, `- 브랜치 ${branch} 를 만들지 못함 (exit ${made.code}) — 카드·보관본을 쓰지 않음`]);
+      return res({ status: "error", reason: `브랜치 ${branch} 를 만들지 못함(이미 있으면 이름을 바꾸거나 지운 뒤 다시)`, gateSummary });
     }
     await git(deps, wt, ["add", "--", ...changed]);
     const title = String(draft.title ?? slug).replace(/"/g, "");
@@ -916,7 +926,7 @@ export function status(opts) {
     flags,
     calendar: readJson(join(root, "scripts/trend-publish/calendar.json"), {}),
     localCalendar: readJson(join(home, "calendar.local.json"), {}),
-    pilotVerdict: decisions.some((d) => d.decision === "pilot-verdict" && d.value === "continue"),
+    pilotVerdict: pilotVerdictOf(decisions),
     ledger,
     decisions,
     consts: readTypesConstants(root),

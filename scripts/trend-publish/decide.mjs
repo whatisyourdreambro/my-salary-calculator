@@ -10,7 +10,7 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { daysBetween, kstToday, loadConfig, readJsonl, resolvePaths, REPO_OF_SCRIPT } from "./daily.mjs";
+import { daysBetween, isIsoDate, kstToday, loadConfig, readJsonl, resolvePaths, REPO_OF_SCRIPT } from "./daily.mjs";
 
 const readJson = (p, fallback) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : fallback);
 
@@ -40,6 +40,10 @@ export function main(argv = process.argv, now = new Date()) {
   const { home, wt } = resolvePaths({ trendHome: get("--trend-home"), worktree: get("--worktree") }, loadConfig(REPO_OF_SCRIPT));
   mkdirSync(home, { recursive: true });
   const today = get("--today") ?? kstToday(now);
+  if (!isIsoDate(today)) {
+    console.error(`[decide] --today 는 YYYY-MM-DD: ${today}`);
+    return 2;
+  }
   const path = join(home, "decisions.jsonl");
   const halt = (reason) => writeFileSync(join(home, "HALT"), `${now.toISOString()} ${reason}\n`, "utf8");
 
@@ -68,6 +72,13 @@ export function main(argv = process.argv, now = new Date()) {
   if (!entry) {
     console.error(`[decide] 원장에 ${slug} 없음`);
     return 1;
+  }
+  // 빈 값은 0 으로, 글자는 NaN 으로 읽혀 좀비 판정이 틀어진다 — 0 이상의 정수만 받는다
+  for (const n of ["--gsc-impr", "--naver-clicks"]) {
+    if (argv.includes(n) && !/^\d+$/.test(get(n) ?? "")) {
+      console.error(`[decide] ${n} 은 0 이상의 정수여야 함: ${get(n) ?? "(없음)"}`);
+      return 2;
+    }
   }
   const gscImpr = get("--gsc-impr") === undefined ? null : Number(get("--gsc-impr"));
   const naverClicks = get("--naver-clicks") === undefined ? null : Number(get("--naver-clicks"));

@@ -9,7 +9,7 @@
 //       npx tsx scripts/stale-status-scan.ts --press            → 'YYYY-MM-DD 보도' 스탬프도 날짜로 인정
 //       npx tsx scripts/stale-status-scan.ts --fail-on 1        → 1건 이상이면 exit 1 (게이트로 쓸 때)
 //       npx tsx scripts/stale-status-scan.ts --root <저장소 경로> → 다른 worktree 스캔
-// 종료 코드: 0 = 정상(발견이 있어도 0) · 1 = --fail-on 기준 도달 · 2 = 인자 오류
+// 종료 코드: 0 = 정상(발견이 있어도 0) · 1 = --fail-on 기준 도달 · 2 = 인자 오류 또는 읽은 파일 0개
 // package.json 스크립트로 등록하지 않았다(런타임·빌드 영향 없음 — 필요할 때 사람이 돌리는 점검 도구).
 import { readdirSync, readFileSync, type Dirent } from "node:fs";
 import { join, relative, resolve } from "node:path";
@@ -71,6 +71,11 @@ function main(): number {
       filesScanned++;
       findings.push(...scanText(readFileSync(abs, "utf8"), rel, { today: args.today, days: args.days, press: args.press }));
     }
+  }
+  if (filesScanned === 0) {
+    // 경로가 틀리면 '발견 없음'으로 보인다 — 아무것도 읽지 않은 점검을 통과로 세지 않는다
+    console.error(`${TAG} 읽은 파일이 0개 — 저장소 루트가 맞는지 확인: ${root}`);
+    return 2;
   }
   const elapsedMs = Date.now() - started;
   process.stdout.write(
