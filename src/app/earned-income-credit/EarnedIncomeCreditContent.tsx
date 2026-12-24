@@ -45,7 +45,7 @@ const HOUSEHOLD_CONFIGS: Record<HouseholdType, HouseholdConfig> = {
  },
  "one-earner": {
   label: "홑벌이가구",
-  description: "배우자 또는 부양자녀 있고 배우자 소득 300만원 미만",
+  description: "배우자(소득 300만 미만)·부양자녀·70세↑ 부모 있음",
   maxIncome: 3200,
   peakStart: 700,
   peakEnd: 1400,
@@ -61,6 +61,13 @@ const HOUSEHOLD_CONFIGS: Record<HouseholdType, HouseholdConfig> = {
   maxBenefit: 330,
   icon: <Heart size={18} />,
  },
+};
+
+/** 2027년 소득분부터의 소득 상한·최대 지급액(만원) — 비교 표에만 쓴다. 계산기는 2026년 소득분까지의 기준(위) */
+const CRITERIA_2027: Record<HouseholdType, { maxIncome: number; maxBenefit: number }> = {
+ "single": { maxIncome: 2600, maxBenefit: 180 },
+ "one-earner": { maxIncome: 3700, maxBenefit: 310 },
+ "dual-earner": { maxIncome: 5200, maxBenefit: 360 },
 };
 
 const PROPERTY_THRESHOLD = 17000; // 재산 1억7천만원 이상 → 50% 감액
@@ -81,6 +88,17 @@ function calcBenefit(income: number, cfg: HouseholdConfig): number {
   // 점감구간
   return maxBenefit * (maxIncome - income) / (maxIncome - peakEnd);
  }
+}
+
+/**
+ * 최소 지급액(만원) — 조세특례제한법 제100조의7 제3항. 재산 감액까지 마친 산정액이 1만 5천원 미만이면 지급하지 않고,
+ * 점증구간은 10만원 미만이면 10만원, 점감구간은 3만원 미만이면 3만원으로 결정한다.
+ */
+export function applyMinimumBenefit(amount: number, income: number, cfg: Pick<HouseholdConfig, "peakStart" | "peakEnd">): number {
+ if (amount < 1.5) return 0;
+ if (income < cfg.peakStart) return Math.max(10, amount);
+ if (income > cfg.peakEnd) return Math.max(3, amount);
+ return amount;
 }
 
 const APPLY_STEPS = [
@@ -139,7 +157,7 @@ export default function EarnedIncomeCreditContent() {
 
   const base = calcBenefit(income, cfg);
   const reduced = property >= PROPERTY_THRESHOLD ? base * 0.5 : base;
-  return { income, property, baseBenefit: base, finalBenefit: reduced, status: "eligible" as const };
+  return { income, property, baseBenefit: base, finalBenefit: applyMinimumBenefit(reduced, income, cfg), status: "eligible" as const };
  }, [incomeInput, propertyInput, cfg]);
 
  const isPropertyReduced = property >= PROPERTY_THRESHOLD && property < PROPERTY_MAX;
@@ -176,13 +194,15 @@ export default function EarnedIncomeCreditContent() {
    <div className="bg-white rounded-2xl border border-canvas-200 shadow-sm p-6 space-y-5">
     {/* Household Type */}
     <div className="space-y-2">
-     <label className="text-sm font-semibold text-navy">가구 유형</label>
-     <div className="grid grid-cols-3 gap-2">
+     <span id="eic-household-label" className="text-sm font-semibold text-navy">가구 유형</span>
+     <div role="group" aria-labelledby="eic-household-label" className="grid grid-cols-3 gap-2">
       {(Object.keys(HOUSEHOLD_CONFIGS) as HouseholdType[]).map((type) => {
        const c = HOUSEHOLD_CONFIGS[type];
        return (
         <button
          key={type}
+         type="button"
+         aria-pressed={household === type}
          onClick={() => setHousehold(type)}
          className={`flex flex-col items-center gap-1 py-3 px-2 rounded-xl border-2 text-xs font-semibold transition-all ${
           household === type
@@ -270,7 +290,7 @@ export default function EarnedIncomeCreditContent() {
      {status === "eligible" && finalBenefit <= 0 && income > 0 && (
       <div className="flex items-center gap-2 text-red-600 font-semibold">
        <AlertCircle size={18} />
-       소득 구간 초과 — 지급액 없음
+       산정액 1만 5천원 미만 — 지급액 없음
       </div>
      )}
      {status === "eligible" && finalBenefit > 0 && (
@@ -398,7 +418,7 @@ export default function EarnedIncomeCreditContent() {
      ))}
     </div>
     <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800 space-y-1">
-     <p className="font-semibold">기한 후 신청 (6월 2일 ~ 12월 1일)</p>
+     <p className="font-semibold">기한 후 신청 (정기 마감 뒤 6개월)</p>
      <p>지급액의 5% 감액 적용. 최대한 5월 정기 신청을 활용하세요.</p>
     </div>
    </div>
@@ -411,6 +431,7 @@ export default function EarnedIncomeCreditContent() {
     {FAQ_LIST.map((item, i) => (
      <div key={i} className="border border-canvas-200 rounded-xl overflow-hidden">
       <button
+       type="button"
        onClick={() => setExpandedFaq(expandedFaq === i ? null : i)}
        aria-expanded={expandedFaq === i}
        aria-controls={`eic-faq-answer-${i}`}
@@ -434,6 +455,49 @@ export default function EarnedIncomeCreditContent() {
      </div>
     ))}
    </div>
+
+   {/* 2027년 소득분부터 오르는 기준 — 마지막 광고(GuideMidAd) 아래. 계산기 값은 2025·2026년 소득분에 적용되는 기준이라 그대로 둔다.
+     근거: 조세특례제한법 법률 제22152호(2026-12-22 공포) 제100조의3·제100조의5·부칙 제61조, 국회예산정책처 2026-12-08 표 9 */}
+   <section aria-labelledby="eic-2027" className="bg-white rounded-2xl border border-canvas-200 shadow-sm p-6 space-y-4">
+    <h2 id="eic-2027" className="text-lg font-bold text-navy">2027년 소득분부터 오르는 기준</h2>
+    <p className="text-sm text-muted-blue leading-relaxed">
+     2027년 3월 반기 신청과 5월 정기 신청은 2026년 소득으로 계산하므로 위 계산기의 기준이 그대로 적용됩니다.
+     오른 기준은 2027년 9월 반기 신청과 2028년 5월 정기 신청부터 적용됩니다.
+    </p>
+    <div className="overflow-x-auto">
+     <table className="w-full text-sm border-collapse">
+      <thead>
+       <tr className="bg-canvas text-navy">
+        <th scope="col" className="text-left px-2 py-2.5 font-semibold">가구 유형</th>
+        <th scope="col" className="text-right px-2 py-2.5 font-semibold">2026년 소득분</th>
+        <th scope="col" className="text-right px-2 py-2.5 font-semibold">2027년 소득분</th>
+       </tr>
+      </thead>
+      <tbody>
+       {(Object.keys(HOUSEHOLD_CONFIGS) as HouseholdType[]).map((type) => {
+        const now = HOUSEHOLD_CONFIGS[type];
+        const next = CRITERIA_2027[type];
+        return (
+         <tr key={type} className="border-t border-canvas-100 align-top">
+          <th scope="row" className="px-2 py-3 text-left font-semibold text-navy">{now.label}</th>
+          <td className="px-2 py-3 text-right text-muted-blue">
+           최대 {formatWon(now.maxBenefit)}만원<br />소득 {formatWon(now.maxIncome)}만원 미만
+          </td>
+          <td className="px-2 py-3 text-right text-navy">
+           <strong>최대 {formatWon(next.maxBenefit)}만원</strong><br />소득 {formatWon(next.maxIncome)}만원 미만
+          </td>
+         </tr>
+        );
+       })}
+      </tbody>
+     </table>
+    </div>
+    <p className="text-xs text-muted-blue leading-relaxed">
+     홑벌이가구에는 배우자 없이 18세 미만 부양자녀가 있거나, 함께 사는 70세 이상 부모(연 소득금액 100만원 이하)를
+     부양하는 가구도 들어갑니다. 재산 기준(2억 4천만원 미만, 1억 7천만원 이상은 50% 감액)은 두 해가 같습니다.
+     근거: 조세특례제한법 제100조의3·제100조의5(2026년 12월 22일 공포).
+    </p>
+   </section>
 
    {/* Related Links */}
    <div className="bg-canvas rounded-2xl p-5 space-y-3">

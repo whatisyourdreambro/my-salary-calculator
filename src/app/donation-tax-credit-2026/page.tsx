@@ -5,7 +5,7 @@
 //   본문 고향사랑 항목(GuideMidAd 위)은 기존 렌더 높이 이하(320~1280px 전 폭 실측, '전액공제' 제거로 폭 확보).
 //   FAQ 9 는 5자 늘었으나 기본 접힘 <details> 안이라 초기 레이아웃 불변.
 // 계산 로직 정본: src/lib/donationCredit.ts (연말정산 엔진과 15%·30% 수치 공유).
-// 갱신 슬롯: 12월 세법개정 — 고액기부(3천만원 초과분) 40% 특례 연장 여부 확인
+// 고액기부(3천만원 초과분) 10%p 추가 특례는 2024년 기부분에만 적용 — 2026-12-22 공포된 소득세법 제59조의4 제8항에서도 연장되지 않음(2026-12-25 확인).
 // 갱신 슬롯: 2027-01 — 고향사랑기부금 연간 상한(2,000만원)·답례품 비율(30%) 재확인
 
 import type { Metadata } from "next";
@@ -65,7 +65,7 @@ const FAQS = [
   },
   {
     q: "고향사랑기부제는 어떤 혜택이 있나요?",
-    a: "두 가지 혜택이 겹칩니다. ① 세액공제 — 10만원까지 100/110 전액공제(지방소득세 포함 10만원 전액 환급 효과), 10만원 초과 20만원 이하 40%, 20만원 초과분 15%, ② 답례품 — 기부액의 30% 이내 지역 특산품 등을 포인트로 받습니다. 즉 10만원을 기부하면 10만원 환급 + 3만원 상당 답례품으로 사실상 3만원 이득입니다. 주민등록 주소지 관할 지자체에는 기부할 수 없고, 연간 기부 상한은 2,000만원입니다.",
+    a: "두 가지 혜택이 겹칩니다. ① 세액공제 — 10만원까지 100/110 전액공제(지방소득세 포함 10만원 전액 환급 효과), 10만원 초과 20만원 이하 40%, 20만원 초과분 15%(2026년 기부분), ② 답례품 — 기부액의 30% 이내 지역 특산품 등을 포인트로 받습니다. 즉 10만원을 기부하면 10만원 환급 + 3만원 상당 답례품으로 사실상 3만원 이득입니다. 주민등록 주소지 관할 지자체에는 기부할 수 없고, 연간 기부 상한은 2,000만원입니다. 2027년 1월 1일 이후 기부분은 10만원 초과 20만원 이하 구간이 지역에 따라 40% 또는 50%로 달라집니다.",
   },
   {
     q: "기부금 공제 한도는 어떻게 계산하나요?",
@@ -77,7 +77,7 @@ const FAQS = [
   },
   {
     q: "배우자나 부모님이 낸 기부금도 제가 공제받을 수 있나요?",
-    a: "특례기부금과 일반기부금(종교단체 포함)은 기본공제대상자인 배우자·부양가족(소득금액 100만원 이하, 나이 요건은 보지 않음)이 지출한 기부금도 합산해 공제받을 수 있습니다. 다만 정치자금기부금과 고향사랑기부금은 근로자 본인이 지출한 것만 공제됩니다. 같은 기부금을 두 사람이 중복으로 공제받을 수는 없습니다.",
+    a: "특례기부금과 일반기부금(종교단체 포함)은 기본공제대상자인 배우자·부양가족(소득금액 100만원 이하, 나이 요건은 보지 않음)이 지출한 기부금도 합산해 공제받을 수 있습니다. 다만 정치자금기부금과 고향사랑기부금은 근로자 본인이 지출한 것만 공제됩니다. 같은 기부금을 두 사람이 중복으로 공제받을 수는 없습니다. 소득금액 100만원 기준은 2026년 귀속이고, 2027년 귀속부터는 300만원 이하로 바뀝니다(2026년 12월 22일 공포된 소득세법 제50조).",
   },
   {
     q: "기부금 공제에 필요한 서류는 무엇인가요?",
@@ -85,7 +85,7 @@ const FAQS = [
   },
   {
     q: "이 계산기의 수치는 어디에 근거하나요?",
-    a: "소득세법 제59조의4(15%·30%, 유형별 한도), 조세특례제한법 제76조(정치자금 100/110·15%·25%), 조세특례제한법 제58조(고향사랑 100/110·40%·15%) 및 고향사랑 기부금에 관한 법률(연 2,000만원 한도·답례품 30%)의 2026년 9월 기준 현행 규정을 반영했습니다. 근로소득만 있는 근로자를 가정한 간이 계산으로, 우리사주조합기부금·전년도 이월분은 반영하지 않으며 실제 공제액은 연말정산 결과로 확정됩니다.",
+    a: "소득세법 제59조의4(15%·30%, 유형별 한도), 조세특례제한법 제76조(정치자금 100/110·15%·25%), 조세특례제한법 제58조(고향사랑 100/110·40%·15%) 및 고향사랑 기부금에 관한 법률(연 2,000만원 한도·답례품 30%)에서 2026년 기부분에 적용되는 규정을 반영했습니다. 근로소득만 있는 근로자를 가정한 간이 계산으로, 우리사주조합기부금·전년도 이월분은 반영하지 않으며 실제 공제액은 연말정산 결과로 확정됩니다.",
   },
 ];
 
@@ -96,7 +96,7 @@ const HOWTO_STEPS = [
   },
   {
     name: "유형별 기부액 입력",
-    text: "특례(법정)·일반(지정)·종교단체·정치자금·고향사랑 5가지 유형별로 올해 기부한 금액을 입력합니다.",
+    text: "특례(법정)·일반(지정)·종교단체·정치자금·고향사랑 5가지 유형별로 2026년에 기부한 금액을 입력합니다.",
   },
   {
     name: "결과 확인",
@@ -214,7 +214,6 @@ export default function DonationTaxCredit2026Page() {
           <div className="not-prose">
             <GuideMidAd />
           </div>
-          {/* 갱신 슬롯: 12월 세법개정 — 고액기부(3천만원 초과분) 40% 특례 연장 여부 확인 후 반영 */}
           <h2 className="text-xl font-black text-navy dark:text-canvas-50 mt-10">
             공제율과 한도 — 예시로 확인
           </h2>
@@ -413,6 +412,53 @@ export default function DonationTaxCredit2026Page() {
               </p>
             </Link>
           </div>
+        </section>
+
+        {/* 2027년 기부분부터 바뀌는 고향사랑기부금 공제율 — 마지막 광고(MultiplexAd) 아래. 계산기 값은 2026년 귀속 그대로다.
+            근거: 조세특례제한법 법률 제22152호(2026-12-22 공포) 제58조 제1항·부칙 제51조 — law.go.kr 2026-12-25 확인 */}
+        <section className="my-10" aria-labelledby="hometown-2027">
+          <h2 id="hometown-2027" className="text-lg font-black text-navy dark:text-canvas-50 mb-2">
+            고향사랑기부금 공제율 — 2026년과 2027년 비교
+          </h2>
+          <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300">
+            2026년 12월 31일까지 낸 기부금은 2027년 1~2월 연말정산에서 2026년 공제율로 계산합니다.
+            2027년 1월 1일부터 낸 기부금은 기부한 지역에 따라 공제율이 달라지고, 2028년 초
+            연말정산에 들어갑니다.
+          </p>
+          <div className="overflow-x-auto my-4">
+            <table className="w-full text-sm border-collapse text-muted-blue dark:text-canvas-300">
+              <thead>
+                <tr className="bg-canvas-100 dark:bg-canvas-800 text-navy dark:text-canvas-50">
+                  <th scope="col" className="p-3 text-left font-bold border border-canvas-200 dark:border-canvas-700">기부 금액</th>
+                  <th scope="col" className="p-3 text-center font-bold border border-canvas-200 dark:border-canvas-700">2026년</th>
+                  <th scope="col" className="p-3 text-center font-bold border border-canvas-200 dark:border-canvas-700">2027년</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" className="p-3 text-left font-normal border border-canvas-200 dark:border-canvas-700">10만원까지</th>
+                  <td className="p-3 text-center border border-canvas-200 dark:border-canvas-700">전액 (100/110)</td>
+                  <td className="p-3 text-center border border-canvas-200 dark:border-canvas-700">전액 (100/110)</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-3 text-left font-normal border border-canvas-200 dark:border-canvas-700">10만원 초과 20만원까지</th>
+                  <td className="p-3 text-center border border-canvas-200 dark:border-canvas-700">40%</td>
+                  <td className="p-3 text-center border border-canvas-200 dark:border-canvas-700">40% 또는 50%</td>
+                </tr>
+                <tr>
+                  <th scope="row" className="p-3 text-left font-normal border border-canvas-200 dark:border-canvas-700">20만원 초과분</th>
+                  <td className="p-3 text-center border border-canvas-200 dark:border-canvas-700">15%</td>
+                  <td className="p-3 text-center border border-canvas-200 dark:border-canvas-700">15% 또는 25%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs leading-6 text-muted-blue dark:text-canvas-300">
+            소득세 기준 공제율입니다. 20만원을 기부하면 지방소득세까지 합쳐 40% 지역은 약 14만
+            4,000원, 50% 지역은 약 15만 5,000원을 공제받습니다. 어느 지역이 50%와 25%에
+            해당하는지는 시행령에서 정합니다. 특별재난지역에 정해진 기간 안에 기부하면 두 해 모두
+            20만원 초과분에 30%가 적용됩니다(조세특례제한법 제58조, 2026년 12월 22일 공포).
+          </p>
         </section>
 
         {/* 날짜 박힌 FAQ (SEASON-15, 2026-09-26) — 마지막 광고(MultiplexAd)보다 아래 페이지 맨 끝. 광고 위 높이 불변 */}

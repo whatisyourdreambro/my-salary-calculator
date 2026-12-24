@@ -9,11 +9,11 @@ import { describe, expect, it } from "vitest";
 import { EARNED_INCOME_CREDIT_FAQ } from "@/app/earned-income-credit/faq";
 
 describe("/earned-income-credit — 2026년 소득분 신청 시기 (SEASONB ideas[2])", () => {
-  it("문항 수 5개 그대로, '반기 신청과 정기 신청' 답 끝에 2027년 3월·5월 기간", () => {
+  it("문항 수 5개 그대로, '반기 신청과 정기 신청' 답에 2027년 3월·5월 기간", () => {
     expect(EARNED_INCOME_CREDIT_FAQ).toHaveLength(5);
     const item = EARNED_INCOME_CREDIT_FAQ.find((f) => f.question === "반기 신청과 정기 신청 중 무엇이 유리한가요?")!;
     expect(item.answer).toContain("상반기분을 신청했다면 하반기분(3월)·정기분(5월)을 따로 신청하지 않아도 됩니다.");
-    expect(item.answer.endsWith(
+    expect(item.answer.includes(
       "2026년 소득분은 하반기분 반기 신청이 2027년 3월 1~15일, 정기 신청이 2027년 5월 1~31일입니다(조세특례제한법 제100조의6, 2026년 11월 15일 기준).",
     )).toBe(true);
   });

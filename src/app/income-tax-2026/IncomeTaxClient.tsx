@@ -50,17 +50,17 @@ export default function IncomeTaxClient() {
         </h2>
 
         <div className="mb-4">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor="income-tax-gross" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             연 총소득 (원)
           </label>
           <NumberInput
+            id="income-tax-gross"
             type="number"
             value={grossIncome}
             onChange={(e) => setGrossIncome(Math.max(0, Number(e.target.value) || 0))}
             min={0}
             step={1_000_000}
             className="w-full px-4 py-3 rounded-xl border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-800 text-navy dark:text-canvas-50 font-bold text-lg focus:outline-none focus:border-electric"
-            aria-label="연 총소득 (원)"
           />
           <p className="mt-2 text-xs text-faint-blue">
             {fmt(grossIncome / 10000)}만원
@@ -68,19 +68,20 @@ export default function IncomeTaxClient() {
         </div>
 
         <div className="mb-4">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor="income-tax-deductions" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             총 공제액 (원)
           </label>
           <NumberInput
+            id="income-tax-deductions"
             type="number"
             value={deductions}
             onChange={(e) => setDeductions(Math.max(0, Number(e.target.value) || 0))}
             min={0}
             step={500_000}
             className="w-full px-4 py-3 rounded-xl border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-800 text-navy dark:text-canvas-50 font-bold text-lg focus:outline-none focus:border-electric"
-            aria-label="총 공제액 (원)"
+            aria-describedby="income-tax-deductions-help"
           />
-          <p className="mt-2 text-xs text-faint-blue">
+          <p id="income-tax-deductions-help" className="mt-2 text-xs text-faint-blue">
             근로소득공제 + 인적공제(1인 150만원) + 연금·보험료 + 신용카드 등
           </p>
         </div>
