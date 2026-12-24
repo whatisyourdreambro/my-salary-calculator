@@ -13,18 +13,19 @@ function fmt(n: number): string {
 /**
  * 단순화된 국민연금 예상수령액 계산:
  *  - 40년 가입 시 소득대체율 43% (2026년 적용, 연금개혁 반영)
- *  - 가입기간에 비례 감소 (40년 기준 100%)
- *  - 10년 미만은 반환일시금 처리 (월 연금 0)
+ *  - 가입기간에 비례 (40년 = 100%, 40년을 넘으면 1년마다 40년분의 2.5% 더 — 국민연금법 제51조 제1항 단서:
+ *    20년 초과 1년마다 5% 가산, 상한 없음. 종전에는 40년에서 멈춰 41~45년 결과가 같았다)
+ *  - 10년 미만은 반환일시금 처리 (월 연금 0), 소득이 비어 있으면 0원 (하한 41만원으로 올려 계산하지 않는다)
  *  - 기준소득월액 상·하한 클램프 — 상한(월 659만원) 초과 소득은 연금 산정에
  *    반영되지 않으므로 고소득 입력 시 불가능한 연금액이 나오지 않게 방어
  */
 function calcMonthlyPension(years: number, avgMonthlyIncome: number): number {
-  if (years < 10) return 0;
+  if (years < 10 || !(avgMonthlyIncome > 0)) return 0;
   const clampedIncome = Math.min(
     Math.max(avgMonthlyIncome, PENSION_BASE_2026.MIN_MONTHLY),
     PENSION_BASE_2026.MAX_MONTHLY
   );
-  const yearRatio = Math.min(1, years / 40);
+  const yearRatio = years / 40;
   const replacementRate = 0.43; // 40년 기준 43% (2026년 적용)
   return clampedIncome * replacementRate * yearRatio;
 }
@@ -49,10 +50,11 @@ export default function NationalPensionClient() {
         </h2>
 
         <div className="mb-4">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor="np-years" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             가입기간: {years}년{years < 10 ? " (10년 미만 = 반환일시금)" : ""}
           </label>
           <input
+            id="np-years"
             type="range"
             value={years}
             onChange={(e) => setYears(Number(e.target.value))}
@@ -61,6 +63,7 @@ export default function NationalPensionClient() {
             step={1}
             className="w-full"
             aria-label="가입기간"
+            aria-valuetext={`${years}년`}
           />
           <div className="flex justify-between text-xs text-faint-blue mt-1">
             <span>1년</span>
@@ -68,15 +71,16 @@ export default function NationalPensionClient() {
               10년 (최소)
             </span>
             <span>30년</span>
-            <span>40년 (만점)</span>
+            <span>45년</span>
           </div>
         </div>
 
         <div className="mb-4">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor="np-income" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             가입 중 평균 월소득 (현재 가치, 원)
           </label>
           <NumberInput
+            id="np-income"
             type="number"
             value={avgIncome}
             onChange={(e) => setAvgIncome(Math.max(0, Number(e.target.value) || 0))}
@@ -91,7 +95,7 @@ export default function NationalPensionClient() {
           </p>
         </div>
 
-        <div className="mt-6 p-5 rounded-2xl bg-electric-5 border border-electric-20">
+        <div aria-live="polite" className="mt-6 p-5 rounded-2xl bg-electric-5 border border-electric-20">
           {result.eligible ? (
             <>
               <p className="text-xs font-bold text-electric uppercase tracking-wider mb-2">

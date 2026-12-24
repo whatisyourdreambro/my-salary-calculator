@@ -1,7 +1,9 @@
 // src/app/military-pay-2026/Budget2027Section.tsx
-// 2027 군 초급간부 처우 — 정부 예산안 섹션 (서버 컴포넌트, 2026-09-26 준비 · RL-13 2026-11-15 재착지, 운영자 2026-11-13 질문 2 승인).
+// 2027 군 초급간부 처우 — 예산 섹션 (서버 컴포넌트, 2026-09-26 준비 · RL-13 2026-11-15 재착지, 운영자 2026-11-13 질문 2 승인).
 // 위치: 본문 컬럼 마지막 광고(CoupangBanner) 아래, 세후 계산기 역링크 문단 뒤(본문 컬럼 맨 끝) — 어떤 광고 위에도 두지 않는다.
-// 정부안(국회 의결 전)임을 상태 줄·행 배지·안내 문장 세 곳에서 밝힌다.
+// 2027년 예산은 2026-12-02 국회 통과(국방예산 72조 6,559억원, 초급간부 최대 5.9% —
+//   https://www.sidae.com/article/2026120222091230857). 행별 금액은 의결 결과 원문을 확인하지 못해 '정부안' 배지를 두고,
+//   안내 문장에서 예산안 원문 기준임을 밝힌다. 호봉별 봉급은 보수규정 개정 공포로 확정된다.
 // 규칙: FAQ 항목·JSON-LD·title 변경 없음(FAQ 는 Coupang 위라 추가 금지), 2027 호봉표·예상표 없음(2026-09-25 결정),
 //   수치는 src/lib/militaryBudget2027.ts(기획예산처·국방부 원문)와 civilServantPay.ts(별표 13)에서만 가져온다.
 // id="budget-2027" 은 향후 앵커 링크용(외부·내부 링크가 걸릴 수 있으니 바꾸지 말 것).
@@ -34,15 +36,15 @@ export default function Budget2027Section() {
         className="text-xl font-black text-navy mb-3 flex items-center gap-2"
       >
         <Landmark className="w-5 h-5 text-electric flex-shrink-0" aria-hidden="true" />
-        2027 군 초급간부 처우 — 정부 예산안
+        군 초급간부 처우 — 2027년 예산
       </h2>
       <p className="inline-flex items-start gap-2 text-xs text-amber-800 px-4 py-2 bg-amber-50 rounded-xl border border-amber-200 mb-5">
         <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
         <span>{MILITARY_BUDGET_2027_STATUS_LINE}</span>
       </p>
       <p className="text-sm text-muted-blue leading-relaxed mb-5">
-        정부가 2027년도 예산안에 부사관·장교 초급간부 처우개선을 담았습니다. 아래는 예산안 원문에
-        적힌 항목만 옮긴 것으로, 국회 심의에서 금액이 달라질 수 있습니다.
+        2027년 예산에는 부사관·장교 초급간부 처우개선이 담겼습니다. 아래 금액은 2026년 9월 정부
+        예산안 원문 기준이며, 호봉별 봉급은 공무원보수규정 개정으로 정해집니다.
       </p>
 
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">

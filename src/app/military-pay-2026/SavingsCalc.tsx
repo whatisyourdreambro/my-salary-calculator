@@ -3,11 +3,16 @@
 // 장병내일준비적금 간이 계산 — /military-pay-2026 내장 (라우트 아님).
 // 매칭 구조: 납입 원금의 100% 정부 매칭(2024년 이후 납입분, 전역 시 일괄).
 // 은행 이자는 은행·시점별 상이라 계산에서 제외하고 문구로만 안내 (추정 금지).
+// 비과세 2029-12-31 가입분까지 — 조세특례제한법 제91조의19 (법률 제22152호, 2026-12-22 공포).
+//   https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)
 
 import { useState, useMemo } from "react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { MILITARY_SAVINGS_2026 } from "@/lib/civilServantPay";
 import NumberInput from "@/components/NumberInput";
+
+/** 계산에 쓰는 최대 납입 개월 — 넘게 적으면 입력 칸도 이 값으로 맞춘다(칸은 30, 결과는 24개월로 갈리던 문제) */
+const MAX_MONTHS = 24;
 
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
@@ -15,7 +20,7 @@ export default function SavingsCalc() {
   const [months, setMonths] = useState("18");
   const [monthly, setMonthly] = useState("550,000");
 
-  const m = Math.min(24, Math.max(0, Number(months.replace(/[^0-9]/g, "")) || 0));
+  const m = Math.min(MAX_MONTHS, Number(months) || 0);
   const payRaw = Number(monthly.replace(/[^0-9]/g, "")) || 0;
   const pay = Math.min(MILITARY_SAVINGS_2026.monthlyCap, payRaw);
 
@@ -38,7 +43,10 @@ export default function SavingsCalc() {
               type="text"
               inputMode="numeric"
               value={months}
-              onChange={(e) => setMonths(e.target.value.replace(/[^0-9]/g, ""))}
+              onChange={(e) => {
+                const d = e.target.value.replace(/[^0-9]/g, "");
+                setMonths(Number(d) > MAX_MONTHS ? String(MAX_MONTHS) : d);
+              }}
               className="w-full rounded-xl px-4 py-4 text-xl font-black bg-canvas-50 border border-canvas-200 text-navy focus:outline-none focus:ring-2 focus:ring-electric/50 pr-12"
               aria-label="납입 개월 수"
             />
@@ -72,7 +80,7 @@ export default function SavingsCalc() {
       </div>
 
       <div className="rounded-2xl overflow-hidden" style={{ boxShadow: "0 8px 40px #0145F225" }}>
-        <div className="px-8 py-7 text-center" style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)" }}>
+        <div aria-live="polite" className="px-8 py-7 text-center" style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)" }}>
           <p className="text-xs font-black uppercase tracking-widest mb-2" style={{ color: "rgba(255,255,255,0.65)" }}>
             전역 시 예상 수령액 (원금 + 정부 매칭, 이자 별도)
           </p>
@@ -87,7 +95,7 @@ export default function SavingsCalc() {
           <p className="text-[11px] leading-5 text-muted-blue">
             은행 이자(기본+우대 금리)는 은행·가입 시점에 따라 달라 별도로 더해집니다. 매칭
             지원금은 월급이 아니라 <strong className="text-navy">전역 시 일괄 수령</strong>하며,
-            비과세 혜택은 2026-12-31 가입분까지입니다. 기준일 2026-08-30.
+            비과세 혜택은 2029-12-31 가입분까지입니다.
           </p>
         </div>
       </div>
