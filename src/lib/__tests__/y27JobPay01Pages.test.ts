@@ -20,6 +20,7 @@ vi.mock("@/components/ShareSection", () => ({ default: () => null }));
 vi.mock("@/components/ShareButtons", () => ({ default: () => null }));
 vi.mock("@/components/RelatedCalculators", () => ({ default: () => null }));
 
+import CareerStagesPage from "@/app/career-stages-2026/page";
 import JobPage from "@/app/job/[slug]/page";
 import NewEmployeeSalaryPage from "@/app/new-employee-salary-2026/page";
 import SalaryRaisePage from "@/app/salary-raise-2026/page";
@@ -58,6 +59,11 @@ describe("/career-stages-2026", () => {
     const src = read("src/app/career-stages-2026/page.tsx");
     const shown = [...src.matchAll(/avgSalary: "([\d,]+)만"/g)].map((m) => Number(m[1].replace(",", "")));
     expect(shown).toEqual([271, 397, 397, 469, 445].map((monthly) => monthly * 12));
+    // 30대 초·중후반 카드가 같은 값이라, 10년 단위 연령대 값임을 카드에 적는다
+    const text = renderToStaticMarkup(createElement(CareerStagesPage)).replace(/<[^>]+>/g, "");
+    expect(text.match(/\d0대 연봉: [\d,]+만/g)).toEqual([
+      "20대 연봉: 3,252만", "30대 연봉: 4,764만", "30대 연봉: 4,764만", "40대 연봉: 5,628만", "50대 연봉: 5,340만",
+    ]);
   });
 });
 

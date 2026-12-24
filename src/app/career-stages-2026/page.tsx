@@ -53,10 +53,12 @@ const FAQ_ITEMS = [
  },
 ];
 
+// avgSalary 는 10년 단위 연령대 전체 평균이다(5세 단위 값은 보도에 없음). 그래서 카드에 어느 연령대 값인지 적는다.
 const STAGES = [
  {
  stage: "20대 사회초년생 (만 24~29세)",
  emoji: "🌱",
+ ageBand: "20대",
  avgSalary: "3,252만",
  priorities: [
  "비상금 6개월치 (1,500만)",
@@ -70,6 +72,7 @@ const STAGES = [
  {
  stage: "30대 초 (만 30~34세)",
  emoji: "🚀",
+ ageBand: "30대",
  avgSalary: "4,764만",
  priorities: [
  "종잣돈 1억 만들기",
@@ -83,6 +86,7 @@ const STAGES = [
  {
  stage: "30대 중후반 (만 35~39세)",
  emoji: "🏠",
+ ageBand: "30대",
  avgSalary: "4,764만",
  priorities: [
  "자가 매수 검토 (대출 50% 이내)",
@@ -96,6 +100,7 @@ const STAGES = [
  {
  stage: "40대 (만 40~49세)",
  emoji: "⚖️",
+ ageBand: "40대",
  avgSalary: "5,628만",
  priorities: [
  "자녀 교육 + 노후 자금 동시",
@@ -109,6 +114,7 @@ const STAGES = [
  {
  stage: "50대 (만 50~59세)",
  emoji: "🏔️",
+ ageBand: "50대",
  avgSalary: "5,340만",
  priorities: [
  "노후 자산 안정화 (주식 30 + 채권 50 + 현금 20)",
@@ -161,7 +167,7 @@ export default function CareerStages2026Page() {
  <div className="flex-1">
  <h2 className="text-lg font-black text-navy mb-1">{stage.stage}</h2>
  <p className="text-sm text-faint-blue">
- 평균 연봉: <strong className="text-electric">{stage.avgSalary}</strong>
+ {stage.ageBand} 연봉: <strong className="text-electric">{stage.avgSalary}</strong>
  </p>
  </div>
  <div className="px-3 py-1 rounded-full bg-electric-10 text-electric text-xs font-black">
