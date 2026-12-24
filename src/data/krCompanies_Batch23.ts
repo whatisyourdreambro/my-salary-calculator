@@ -145,7 +145,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 52 },
       vacation: { days: 20, usageRate: 65 },
-      remoteWork: { policy: "office", description: "여의도 본점 중심, 딜 진행 시 장시간 근무 불가피" },
+      remoteWork: { policy: "office", description: "여의도 중심, 딜 진행 시 장시간 근무 불가피" },
     },
     benefits: [
       { category: "financial", title: "iM금융 계열사 우대", description: "은행 예금·대출 우대 금리 연계", value: 800000 },
