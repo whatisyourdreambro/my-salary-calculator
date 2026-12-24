@@ -432,7 +432,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 49000,
   "lang": "ko",
-  "contentChars": 5410
+  "contentChars": 5421
  },
  {
   "slug": "reits-investment",
@@ -465,7 +465,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 88000,
   "lang": "ko",
-  "contentChars": 5003
+  "contentChars": 5001
  },
  {
   "slug": "robo-advisor",
@@ -1277,7 +1277,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2690
+  "contentChars": 2687
  },
  {
   "slug": "loan-types-comparison-2026",
@@ -2712,7 +2712,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1525
+  "contentChars": 1521
  },
  {
   "slug": "crypto-tax-deferred-2027-2026",
@@ -2770,7 +2770,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6025
+  "contentChars": 6023
  },
  {
   "slug": "irp-pension-payout-tax-2026",
@@ -2961,7 +2961,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6472
+  "contentChars": 6471
  },
  {
   "slug": "rental-business-prop-tax-exclusion-2026",
@@ -2980,7 +2980,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1768
+  "contentChars": 1765
  },
  {
   "slug": "parental-leave-6plus6-2026",
@@ -2999,7 +2999,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2175
+  "contentChars": 2160
  },
  {
   "slug": "coupang-fulfillment-night-pay-2026",
@@ -3886,7 +3886,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 903
+  "contentChars": 899
  },
  {
   "slug": "overseas-resident-tax-2026",
@@ -4559,7 +4559,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 735
+  "contentChars": 731
  },
  {
   "slug": "childcare-support-comprehensive-2026",
@@ -4618,7 +4618,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "low-income-support-4benefits-2026",
   "title": "기초생활보장 4종 — 4인 가구 생계 207만원/월 + 의료급여",
-  "description": "생계·의료·주거·교육 4종 급여. 4인 가구 생계 207만원, 의료 부담 0~5%. 주민센터 또는 복지로 신청.",
+  "description": "생계·의료·주거·교육 4종 급여. 4인 가구 생계 207만원, 의료 0~5%. 주민센터 또는 복지로 신청.",
   "category": "기초",
   "tags": [
    "기초생활보장",
@@ -4631,7 +4631,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 764
+  "contentChars": 762
  },
  {
   "slug": "energy-voucher-2026",
@@ -4690,7 +4690,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 7024
+  "contentChars": 7022
  },
  {
   "slug": "sk-hynix-ps-history-2026-prospect",
@@ -4730,7 +4730,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5709
+  "contentChars": 5716
  },
  {
   "slug": "it-rsu-vs-cash-bonus-2026",
@@ -5202,7 +5202,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6351
+  "contentChars": 6348
  },
  {
   "slug": "sk-hynix-ps-forecast-2027",

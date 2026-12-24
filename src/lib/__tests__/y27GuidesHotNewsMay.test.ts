@@ -50,7 +50,8 @@ describe("2026년 5월 가이드 묶음 — 12월 세법·사실 정정", () => 
   it("6+6 육아휴직은 상한 합계(1인 2,000만원)와 맞고 나이 요건을 18세로 적지 않는다", () => {
     const g = bySlugPart("6plus6");
     expect([250, 250, 300, 350, 400, 450].reduce((a, b) => a + b, 0)).toBe(2000);
-    expect(g.content).toContain("1인 최대 2,000만원, 부모 합산 최대 4,000만원");
+    expect(g.content).toContain("부모 합산 최대 4,000만원");
+    expect(g.description).toContain("1인 최대 2,000만원, 부모 합산 최대 4,000만원");
     expect(g.content).not.toContain("만 18세");
     expect(g.content).toContain("생후 18개월");
   });

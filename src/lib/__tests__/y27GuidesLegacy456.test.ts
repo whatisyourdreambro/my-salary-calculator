@@ -34,7 +34,7 @@ describe("생활 세금·투자 가이드 — 2027년 법 기준", () => {
   it("IPO 비례배정 예시: 증거금 1억원·경쟁률 1,000:1·공모가 2만원 = 10주", () => {
     // 숫자는 본문 문장에서 읽는다(본문이 틀리면 실패).
     const m = body("ipo-strategy").match(
-      /경쟁률 ([\d,]+):1이면 (\d+)억원 증거금으로 (\d+)억원어치를 청약해 (\d+)만원어치\(공모가 (\d+)만원이면 (\d+)주\)/,
+      /경쟁률 ([\d,]+):1이면 (\d+)억원 증거금으로 (\d+)억원을 청약해 (\d+)만원어치\(공모가 (\d+)만원이면 (\d+)주\)/,
     );
     expect(m).not.toBeNull();
     const [rate, deposit, applied, allotted, price, shares] = m!.slice(1).map((s) => Number(s.replace(/,/g, "")));
