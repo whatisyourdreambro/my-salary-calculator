@@ -65,9 +65,15 @@ describe("기부금 — 2027년 기부분 고향사랑 공제율 표", () => {
     expect(block).toContain("40% 또는 50%");
     expect(block).toContain("15% 또는 25%");
     expect(block).toContain("시행령에서 정합니다");
-    // 20만원: 10만원 전액 + 10만원 × 40%·50% × 1.1(지방소득세)
-    expect(100_000 + 100_000 * 0.4 * 1.1).toBeCloseTo(144_000, 6);
-    expect(100_000 + 100_000 * 0.5 * 1.1).toBeCloseTo(155_000, 6);
+    // 20만원 기부 예시 — 10만원 전액 + 10만원 × 40%·50% × 1.1(지방소득세)
+    for (const rate of [40, 50]) {
+      const won = 100_000 + 1_100 * rate;
+      expect(block).toContain(`${Math.floor(won / 10_000)}만 ${((won % 10_000)).toLocaleString("ko-KR")}원`);
+    }
+  });
+  it("자주 묻는 질문도 두 구간이 모두 달라진다고 말한다", () => {
+    const answer = src.slice(src.indexOf('q: "고향사랑기부제는'), src.indexOf('q: "기부금 공제 한도는'));
+    expect(answer).toContain("10만원 초과 20만원 이하 구간이 40% 또는 50%, 20만원 초과분이 15% 또는 25%");
   });
 });
 

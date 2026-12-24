@@ -3,8 +3,12 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
+
 import AutoTaxClient from "@/app/auto-tax-2026/AutoTaxClient";
+import AutoTax2026Page from "@/app/auto-tax-2026/page";
 import { calcAutoTax, ccTier } from "@/lib/autoTax";
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8").replace(/\r\n/g, "\n");
@@ -35,6 +39,13 @@ describe("calcAutoTax — 지방세법 제127조·제128조", () => {
     expect(calcAutoTax({ cc: 2000, years: 3 }).singleBill).toBe(false);
     expect(calcAutoTax({ cc: 0, years: 1 }).singleBill).toBe(false);
   });
+
+  it("6월에 한 번에 부과되면 하반기분의 5%를 뺀다 — 전기차 13만원 → 12만 6,750원", () => {
+    // 상반기 65,000 + 하반기 65,000 × 95%
+    expect(calcAutoTax({ cc: 0, years: 1, electric: true }).singleBillTotal).toBeCloseTo(65_000 + 61_750, 6);
+    // 998cc: 본세 79,840 + 교육세 23,952 = 103,792원
+    expect(Math.round(calcAutoTax({ cc: 998, years: 1 }).singleBillTotal)).toBe(101_197);
+  });
 });
 
 describe("/auto-tax-2026", () => {
@@ -55,6 +66,22 @@ describe("/auto-tax-2026", () => {
 
   it("배기량별 연납 표는 마지막 광고 아래", () => {
     expect(page.indexOf("배기량별 1월 연납 금액")).toBeGreaterThan(page.indexOf("<CoupangBanner\n"));
+  });
+
+  it("연납 표는 줄마다 1년 세금 − 공제액 = 1월 연납 금액이 맞는다", () => {
+    const html = renderToStaticMarkup(createElement(AutoTax2026Page)).replace(/<!-- -->/g, "");
+    const table = html.slice(html.indexOf("배기량별 1월 연납 금액"));
+    const rows = [...table.slice(0, table.indexOf("</table>")).matchAll(/<th scope="row"[^>]*>([^<]+)<\/th>((?:<td[^>]*>[^<]+<\/td>){3})/g)];
+    expect(rows.map((r) => r[1])).toEqual(["1,000cc", "1,600cc", "2,000cc", "3,000cc", "전기차"]);
+    for (const [, label, cells] of rows) {
+      const [year, paid, off] = [...cells.matchAll(/>([\d,]+)원</g)].map((m) => Number(m[1].replace(/,/g, "")));
+      expect(year - off, label).toBe(paid);
+    }
+  });
+
+  it("FAQ 의 전기차 6월 일괄 금액이 계산기와 같다", () => {
+    expect(Math.round(calcAutoTax({ cc: 0, years: 1, electric: true }).singleBillTotal)).toBe(126_750);
+    expect(page).toContain("3,250원을 뺀 12만 6,750원입니다.");
   });
 });
 
