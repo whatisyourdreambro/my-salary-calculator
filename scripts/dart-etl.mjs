@@ -6,6 +6,7 @@
 //   node scripts/dart-etl.mjs corp-codes            # ① 전체 corp_code 다운로드·상장사 필터
 //   node scripts/dart-etl.mjs match                 # ② 기존 회사 ↔ corp_code 매칭 제안
 //   node scripts/dart-etl.mjs fetch [--year 2025]   # ③ 직원현황·기업개황 수집 (캐시)
+//   node scripts/dart-etl.mjs fetch-hist --year YYYY  # ③-b 과년도 직원현황 수집 (추이용)
 //   node scripts/dart-etl.mjs emit                  # ④ 집계·검증 → src/data/dart/dartDisclosed.ts
 //   node scripts/dart-etl.mjs diff                  # ⑤ 수기 disclosed vs DART 검증 리포트
 //   node scripts/dart-etl.mjs all
@@ -19,9 +20,12 @@
 // ★날짜: DART_DATA_DATE = 캐시 수집일, DART_INJECTION_DATE = 카드 내용 변경일. payload 가
 //   기존과 같으면 기존 날짜 유지(COMP-13) — emit 재실행만으로 237쪽 날짜가 움직이지 않는다.
 // ★캐시: scripts/.dart-cache/ (gitignore) — 재실행 시 API 호출 생략, --force 로 무시.
+//   새 사업연도(매년 4월)는 반드시 --force: 없으면 지난해 파일이 있어 한 곳도 새로 받지 않는다.
+//   --force 가 도중에 멈추면 같은 명령을 다시 실행한다 — 이번에 받은 곳은 건너뛰고 나머지만 받는다.
+//   새 연도로 덮어쓰기 전에 지난해 응답을 emp-hist/{연도}/ 로 옮겨 추이에서 한 해가 빠지지 않게 한다.
 //   emit·diff 는 캐시만 읽는다(네트워크·키 불필요).
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from "node:fs";
+import { copyFileSync, readFileSync, rmSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
@@ -58,6 +62,8 @@ function fail(msg) {
 if (!cmd || !["corp-codes", "match", "fetch", "fetch-hist", "emit", "diff", "all"].includes(cmd)) {
   fail("서브커맨드 필요: corp-codes | match | fetch | fetch-hist | emit | diff | all");
 }
+// 값이 없거나 숫자가 아니면 조용히 기본 연도로 받거나 "NaN" 연도를 물어 빈 응답을 저장하게 된다
+if (args.includes("--year") && !/^20\d{2}$/.test(String(yearArg))) fail(`--year 는 YYYY 네 자리여야 합니다: ${yearArg}`);
 if (!KEY && cmd !== "match" && cmd !== "emit" && cmd !== "diff") {
   fail("DART_API_KEY 환경변수가 없습니다. 키 파일에서 주입 후 재실행하세요.");
 }
@@ -65,6 +71,11 @@ if (!KEY && cmd !== "match" && cmd !== "emit" && cmd !== "diff") {
 for (const d of [CACHE, EMP_CACHE, COMPANY_CACHE]) mkdirSync(d, { recursive: true });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// OpenDART 상태 코드 — 다시 물어도 풀리지 않는 것(키·IP·개인정보 보유기간)은 멈춘다.
+// 013(조회된 데이터 없음)만 "공시 없음"이다. 800(시스템 점검)·900(정의되지 않은 오류) 등을 데이터 없음으로
+// 저장하면 그 회사는 --force 로 전체를 다시 받을 때까지 사이트에서 빠지므로 오류로 던져 다시 시도한다.
+const FATAL_STATUS = new Set(["010", "011", "012", "901"]);
 
 async function apiJson(path, params, retries = 3) {
   const url = `${API}/${path}?crtfc_key=${KEY}&${new URLSearchParams(params)}`;
@@ -75,8 +86,9 @@ async function apiJson(path, params, retries = 3) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const j = await res.json();
       if (j.status === "020") fail("일일 호출 한도 초과(020) — 내일 재실행 (캐시 유지됨)");
-      if (j.status === "010" || j.status === "011") fail(`키 오류(${j.status}): ${j.message}`);
-      return j; // "000" 정상 | "013" 데이터 없음 등은 호출자가 처리
+      if (FATAL_STATUS.has(j.status)) fail(`키·접근 오류(${j.status}): ${j.message}`);
+      if (j.status !== "000" && j.status !== "013") throw new Error(`API 상태 ${j.status}: ${j.message}`);
+      return j; // "000" 정상 | "013" 데이터 없음 — 호출자가 구분한다
     } catch (e) {
       if (i === retries - 1) throw e;
       await sleep(1000 * 2 ** i);
@@ -107,8 +119,6 @@ function unzipSingle(buf) {
   throw new Error(`지원하지 않는 압축 방식: ${method}`);
 }
 
-// ── 숫자 파싱: "37,787" → 37787, "-"/""/"0" → null ──────────
-
 // ═══════════ ① corp-codes ═══════════
 async function corpCodes() {
   const out = join(CACHE, "corpCode.json");
@@ -117,7 +127,7 @@ async function corpCodes() {
     return;
   }
   log("corpCode.xml 다운로드 중…");
-  const res = await fetch(`${API}/corpCode.xml?crtfc_key=${KEY}`);
+  const res = await fetch(`${API}/corpCode.xml?crtfc_key=${KEY}`, { signal: AbortSignal.timeout(120_000) });
   if (!res.ok) fail(`corpCode 다운로드 실패: HTTP ${res.status}`);
   const zip = Buffer.from(await res.arrayBuffer());
   // 오류 응답이 JSON/XML 텍스트로 올 수 있음
@@ -194,7 +204,7 @@ function extractExistingCompanies() {
   // aliases
   const aliasSrc = readFileSync(join(dataDir, "companyAliases.ts"), "utf8");
   const aliasMap = {};
-  const aRe = /"([a-z0-9-]+)":\s*\[([^\]]*)\]/g;
+  const aRe = /"?\b([a-z0-9-]+)"?:\s*\[([^\]]*)\]/g;
   let am;
   while ((am = aRe.exec(aliasSrc))) {
     // 같은 id 가 companyAliases·companySearchAliases(검색 전용) 두 목록에 다 있을 수 있다 — 덮어쓰지 않고 합친다
@@ -260,7 +270,7 @@ function match() {
       proposals.push({ id: c.id, ourKo: c.ko, tier: "T3-alias", candidates: aliasHits.map((h) => ({ corpCode: h.corpCode, name: h.corpName, stock: h.stockCode })) });
       continue;
     }
-    // 부분 포함 후보 (양방향, 4자 이상)
+    // 부분 포함 후보 (우리 이름 3자 이상 — 반대 방향은 우리 이름 4자·공시 이름 3자 이상)
     const nk = normKo(c.ko);
     const partial = nk.length >= 3
       ? entries.filter((e) => {
@@ -337,34 +347,76 @@ function getTargets() {
 // ═══════════ ③ fetch ═══════════
 const CONCURRENCY = 4;
 
+// ── 전체 재수집(--force) 이어받기 ──
+// opendart 는 한 번에 약 1,000건 뒤 연결을 끊는다. 시작 시각을 남기지 않으면 다시 실행할 때마다 처음부터 받아
+// 약 4,000곳을 끝까지 받을 수 없다. 오류 없이 끝나면 기록을 지우고, 2주가 지난 기록은 새 수집으로 본다.
+const FORCE_RUN_TTL_MS = 14 * 86_400_000;
+function forceRun(key) {
+  const file = join(CACHE, `force-run-${key}.json`);
+  if (!FORCE) return { isFresh: (f) => existsSync(f), finish: () => {} };
+  let startedAt = existsSync(file) ? Number(JSON.parse(readFileSync(file, "utf8")).startedAt) : NaN;
+  if (Date.now() - startedAt < FORCE_RUN_TTL_MS) {
+    log(`--force 이어받기: ${new Date(startedAt).toISOString()} 에 시작한 수집에서 이미 받은 곳은 건너뜀`);
+  } else {
+    startedAt = Date.now();
+    writeFileSync(file, JSON.stringify({ startedAt }));
+  }
+  return {
+    isFresh: (f) => existsSync(f) && statSync(f).mtimeMs >= startedAt,
+    finish: (complete) => {
+      if (complete) rmSync(file, { force: true });
+      else log("받지 못한 곳이 있습니다 — 같은 명령(--force 포함)을 다시 실행하면 그곳만 받습니다");
+    },
+  };
+}
+
+/** 다른 연도로 덮어쓰기 전에 기존 응답을 과년도 이력으로 남긴다(이미 받은 이력은 그대로 둔다). */
+function keepAsHistory(empOut, corpCode, nextYear) {
+  if (!existsSync(empOut)) return;
+  const old = JSON.parse(readFileSync(empOut, "utf8"));
+  if (!old.year || old.year === nextYear) return;
+  const dir = join(EMP_HIST_CACHE, String(old.year));
+  const target = join(dir, `${corpCode}.json`);
+  if (existsSync(target) && JSON.parse(readFileSync(target, "utf8")).list?.length) return;
+  mkdirSync(dir, { recursive: true });
+  copyFileSync(empOut, target);
+}
+
 async function fetchData() {
   const entries = getTargets();
   const baseYear = Number(yearArg || new Date().getFullYear() - 1);
   // 서킷브레이커 — fetch-hist 와 동일(2026-08-30 이식): 연속 에러 30회면 opendart
   // 차단 재진입으로 판단하고 조기 종료(exit 3). 캐시 재개형이라 다음 실행이 이어감.
   const MAX_CONSECUTIVE_ERRS = 30;
+  const refetch = forceRun(`emp-${baseYear}`);
   let done = 0, skipped = 0, noData = 0, errs = 0, consecutiveErrs = 0, aborted = false;
 
   async function processOne(e) {
     const empOut = join(EMP_CACHE, `${e.corpCode}.json`);
-    if (existsSync(empOut) && !FORCE) { skipped++; return; }
+    if (refetch.isFresh(empOut)) { skipped++; return; }
     try {
-      let saved = false;
-      for (const year of [baseYear, baseYear - 1]) {
-        const j = await apiJson("empSttus.json", { corp_code: e.corpCode, bsns_year: String(year), reprt_code: "11011" });
-        await sleep(100);
-        if (j.status === "000" && Array.isArray(j.list) && j.list.length) {
-          writeFileSync(empOut, JSON.stringify({ year, list: j.list }, null, 0));
-          saved = true;
-          break;
-        }
-      }
-      if (!saved) { noData++; writeFileSync(empOut, JSON.stringify({ year: null, list: [] })); }
+      // 직원현황 파일이 "받음" 표시이므로 기업개황을 먼저 받는다 — 나중에 받다가 끊기면 다시 실행해도 건너뛴다
       const coOut = join(COMPANY_CACHE, `${e.corpCode}.json`);
       if (!existsSync(coOut)) {
         const c = await apiJson("company.json", { corp_code: e.corpCode });
         await sleep(100);
         writeFileSync(coOut, JSON.stringify(c, null, 0));
+      }
+      let saved = false;
+      for (const year of [baseYear, baseYear - 1]) {
+        const j = await apiJson("empSttus.json", { corp_code: e.corpCode, bsns_year: String(year), reprt_code: "11011" });
+        await sleep(100);
+        if (j.status === "000" && Array.isArray(j.list) && j.list.length) {
+          keepAsHistory(empOut, e.corpCode, year);
+          writeFileSync(empOut, JSON.stringify({ year, list: j.list }, null, 0));
+          saved = true;
+          break;
+        }
+      }
+      if (!saved) {
+        noData++;
+        keepAsHistory(empOut, e.corpCode, null);
+        writeFileSync(empOut, JSON.stringify({ year: null, list: [] }));
       }
       consecutiveErrs = 0;
     } catch (err) {
@@ -385,6 +437,8 @@ async function fetchData() {
     if (done % 200 < CONCURRENCY) log(`fetch ${done}/${entries.length} (cache-skip ${skipped}, no-data ${noData}, err ${errs})`);
   }
   log(`fetch ${aborted ? "중단" : "완료"}: ${done}곳 (skip ${skipped}, no-data ${noData}, err ${errs})`);
+  if (!FORCE && skipped) log("건너뛴 곳은 예전에 받은 파일 그대로입니다 — 새 사업연도를 받으려면 --force 를 붙이세요");
+  refetch.finish(!aborted && errs === 0);
   if (aborted) process.exit(3);
 }
 
@@ -392,7 +446,7 @@ async function fetchData() {
 // emp/ (현행 연도)와 분리된 emp-hist/{year}/ 캐시에 저장. 폴백 연도 조회 없음
 // (요청 연도 사업보고서만). 기존 fetch·emit의 현행 데이터는 일절 건드리지 않는다.
 async function fetchHist() {
-  if (!yearArg || !/^\d{4}$/.test(String(yearArg))) fail("fetch-hist 는 --year YYYY 필수");
+  if (!yearArg) fail("fetch-hist 는 --year YYYY 필수");
   const year = String(yearArg);
   const dir = join(EMP_HIST_CACHE, year);
   mkdirSync(dir, { recursive: true });
@@ -403,11 +457,12 @@ async function fetchHist() {
   const HIST_CONCURRENCY = 2;
   const HIST_SLEEP_MS = 250;
   const MAX_CONSECUTIVE_ERRS = 30;
+  const refetch = forceRun(`hist-${year}`);
   let done = 0, skipped = 0, noData = 0, errs = 0, consecutiveErrs = 0, aborted = false;
 
   async function processOne(e) {
     const out = join(dir, `${e.corpCode}.json`);
-    if (existsSync(out) && !FORCE) { skipped++; return; }
+    if (refetch.isFresh(out)) { skipped++; return; }
     try {
       const j = await apiJson("empSttus.json", { corp_code: e.corpCode, bsns_year: year, reprt_code: "11011" });
       await sleep(HIST_SLEEP_MS);
@@ -436,6 +491,7 @@ async function fetchHist() {
     if (done % 200 < HIST_CONCURRENCY) log(`fetch-hist ${year} ${done}/${entries.length} (skip ${skipped}, no-data ${noData}, err ${errs})`);
   }
   log(`fetch-hist ${year} ${aborted ? "중단" : "완료"}: ${done}곳 (skip ${skipped}, no-data ${noData}, err ${errs})`);
+  refetch.finish(!aborted && errs === 0);
   if (aborted) process.exit(3);
 }
 
@@ -749,7 +805,7 @@ export const dartInjection: Record<string, DartInjectionEntry> = ${JSON.stringif
   const report = [
     `# dart-etl run report (${runDate}, 데이터 기준일 ${dataDate})`,
     ``,
-    `- 상장사 총: ${entries.length}`,
+    `- 수집 대상(상장사 + 매칭된 비상장 공시법인): ${entries.length}`,
     `- 산출(검증 통과): ${results.length}`,
     `- 제외: ${JSON.stringify(excluded)}`,
     ``,
@@ -758,6 +814,9 @@ export const dartInjection: Record<string, DartInjectionEntry> = ${JSON.stringif
   ].join("\n");
   writeFileSync(join(CACHE, "run-report.md"), report);
   log(`emit 완료: ${results.length}건 → src/data/dart/dartDisclosed.ts`);
+  const byYear = {};
+  for (const r of results) byYear[r.fiscalYear] = (byYear[r.fiscalYear] ?? 0) + 1;
+  log(`사업연도 분포: ${Object.entries(byYear).sort().reverse().map(([y, n]) => `${y}년 ${n}곳`).join(" · ")}`);
   log(`제외 분포: ${JSON.stringify(excluded)} — run-report.md 참조`);
 }
 

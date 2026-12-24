@@ -1,11 +1,11 @@
 // scripts/cf-purge-after-deploy.mjs
 // Cloudflare cache purge after a separately controlled deployment. This script never deploys.
 // .github/workflows/cf-purge.yml is workflow_dispatch-only (no main-push trigger).
-// The WORKFLOW defaults to Workers and requires an exact release_tag plus full
-// expected_version_id UUID; it supplies CF_DEPLOY_TARGET=workers explicitly.
+// Pages is the current publication target: both the workflow and this helper default to it.
+// Workers is a dormant legacy path. The workflow accepts it only with an exact release_tag
+// plus the full expected_version_id UUID and then supplies CF_DEPLOY_TARGET=workers.
 // Workers mode checks one tagged version at 100%, then rechecks activation after
 // settling and before each purge retry. Credentials require Workers read + zone purge.
-// This HELPER retains its legacy pages default for explicit rollback callers.
 // In Pages mode it waits for CF_PAGES_COMMIT_SHA (or GITHUB_SHA) production success;
 // CF_PAGES_PROJECT defaults to my-salary-calculator. Missing Pages credentials skip
 // with a notice, while missing Workers credentials fail closed.
@@ -120,7 +120,9 @@ async function cfFetch(url, token, init = {}) {
   }
 }
 
+// 빈 값은 기본값으로 — GitHub Actions 는 정하지 않은 변수를 빈 문자열로 넘기는데, 0 으로 읽으면 기다리지 않고 끝나거나 쉬지 않고 묻는다.
 const num = (v, dflt) => {
+  if (String(v ?? "").trim() === "") return dflt;
   const n = Number(v);
   return Number.isFinite(n) && n >= 0 ? n : dflt;
 };

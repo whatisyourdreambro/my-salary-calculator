@@ -11,10 +11,10 @@ import { gzipSync } from "node:zlib";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIR = resolve(process.argv[2] ?? join(ROOT, ".open-next-qa", ".wrangler-dry-run"));
 const EXCLUDE = new Set(["nop-build-log.json", "README.md"]);
-// 10진 MB(1MB = 1,000,000B) — MiB 보다 작게 잡아 보수적으로 경고한다.
-const MB = 1_000_000;
-const WARN_BYTES = 48 * 1024 * 1024;
-const LIMIT_BYTES = 64 * 1024 * 1024;
+// 한도와 경고선이 MiB(1MiB = 1,048,576B)이므로 표시도 MiB 로 한다.
+const MIB = 1024 * 1024;
+const WARN_BYTES = 48 * MIB;
+const LIMIT_BYTES = 64 * MIB;
 const TOP_N = 5;
 
 if (!existsSync(DIR) || !statSync(DIR).isDirectory()) {
@@ -34,12 +34,18 @@ function walk(dir) {
   return out;
 }
 
-const fmt = (n) => `${(n / MB).toFixed(2)}MB (${n.toLocaleString("en-US")}B)`;
+const fmt = (n) => `${(n / MIB).toFixed(2)}MiB (${n.toLocaleString("en-US")}B)`;
 
 const rows = walk(DIR).map((p) => {
   const buf = readFileSync(p);
   return { path: relative(DIR, p).split(sep).join("/"), raw: buf.length, gz: gzipSync(buf, { level: 9 }).length };
 });
+// 빈 폴더를 0바이트 "OK" 로 통과시키지 않는다 — 아직 만들지 않았거나 다른 폴더를 가리킨 것이다.
+if (!rows.length) {
+  console.error(`[worker-size] 잴 파일이 없습니다: ${DIR}`);
+  console.error("  npm run qa:cf:check (로컬 dry run) 뒤에 실행하세요.");
+  process.exit(1);
+}
 const totalRaw = rows.reduce((s, r) => s + r.raw, 0);
 const totalGz = rows.reduce((s, r) => s + r.gz, 0);
 
