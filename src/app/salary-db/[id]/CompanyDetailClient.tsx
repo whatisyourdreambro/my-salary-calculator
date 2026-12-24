@@ -234,7 +234,7 @@ export default function CompanyDetailClient({ company, summary }: {
  <div>
  <p className="text-sm text-muted-foreground mb-1">근무 형태</p>
  <div className="flex items-center gap-2">
- <span className={`px-2 py-1 rounded text-xs font-bold ${company.workLife.remoteWork.policy === 'remote' ? 'bg-primary/5 text-primary' :
+ <span className={`shrink-0 whitespace-nowrap px-2 py-1 rounded text-xs font-bold ${company.workLife.remoteWork.policy === 'remote' ? 'bg-primary/5 text-primary' :
  company.workLife.remoteWork.policy === 'hybrid' ? 'bg-canvas-dark text-electric' :
  'bg-canvas-dark text-muted-blue'
  }`}>
