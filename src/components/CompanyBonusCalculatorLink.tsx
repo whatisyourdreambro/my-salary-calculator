@@ -8,7 +8,12 @@ import Link from "@/components/AppLink";
 import { Calculator, ArrowRight } from "lucide-react";
 import { bonusCalcCountKo } from "@/config/site";
 
-// 회사 ID → 계산기 경로 + 라벨 매핑
+// 회사 ID → 계산기 경로 + 라벨 매핑.
+// desc 는 GuideMidAd 와 Display2Ad 사이라 광고 위다 — 바꿀 때 종전보다 넓어지지 않게, 허브(bonusCalcHub.ts)의 hook 과 같은 말로.
+// 2026-12-25 근거: SK하이닉스 9/16 가결 임금안(PS 현금 50%·자사주 30%·이연 주식 20%, PI 최대 150%),
+//   HD현대중공업 10/27 가결 https://www.news2day.co.kr/article/20261027500331 ,
+//   카카오 8/7 타결 https://www.inews24.com/view/1993056 , 포스코 11/28 타결 https://www.fnnews.com/news/202611282044100922 ,
+//   삼성SDI 2026 하반기 TAI https://news.dealsitetv.com/articles/180394 . 현대로템 2026년 결과는 확인되지 않아 2025년 타결임을 밝힌다.
 const COMPANY_BONUS_MAP: Record<
   string,
   { calc: string; label: string; desc: string; inputHint?: string }
@@ -21,7 +26,7 @@ const COMPANY_BONUS_MAP: Record<
   "sk-hynix": {
     calc: "/calc/sk-hynix-bonus",
     label: "SK하이닉스 PS·PI 계산기",
-    desc: "영업이익 10% PS + 반기 기본급 150% PI 합산",
+    desc: "PS 현금 50%+자사주 50% · PI 최대 150%",
   },
   hyundai: {
     calc: "/calc/hyundai-bonus",
@@ -43,7 +48,7 @@ const COMPANY_BONUS_MAP: Record<
   "hd-hyundai-heavy": {
     calc: "/calc/hd-hyundai-bonus",
     label: "HD현대중공업 성과급 계산기",
-    desc: "조선 슈퍼사이클 600% + 노조 영업이익 30%",
+    desc: "2025년 600% · 2026 타결 200%+1,150만",
   },
   naver: {
     calc: "/calc/naver-bonus",
@@ -53,17 +58,17 @@ const COMPANY_BONUS_MAP: Record<
   kakao: {
     calc: "/calc/kakao-bonus",
     label: "카카오 성과급·RSU 계산기",
-    desc: "PI + RSU 47만주 + 격려금 100만",
+    desc: "PI · RSU 47만주 · 격려금 300만",
   },
   posco: {
     calc: "/calc/posco-bonus",
     label: "포스코 성과급 계산기",
-    desc: "철강 사이클 PI + PS 100~1,000% 시나리오",
+    desc: "PI + PS 100~1,000% · 2026 타결 620만",
   },
   "samsung-sdi": {
     calc: "/calc/samsung-sdi-bonus",
     label: "삼성SDI 성과급 계산기",
-    desc: "OPI(0~48%) + TAI 사업부별 (배터리 캐즘 반영)",
+    desc: "OPI(0~48%) + 2026 하반기 TAI 75~100%",
   },
   "lg-chem": {
     calc: "/calc/lg-chem-bonus",
@@ -78,7 +83,7 @@ const COMPANY_BONUS_MAP: Record<
   "hyundai-rotem": {
     calc: "/calc/hyundai-rotem-bonus",
     label: "현대로템 성과급 계산기",
-    desc: "임단협 타결안 기본급 450% + 1,620만원",
+    desc: "2025 타결 450% + 1,620만원",
   },
   // ── 확장 10종 (2026-08-15 Phase 3, 보도값 확보 회사만 신설) ──
   "samsung-display": {
@@ -89,7 +94,7 @@ const COMPANY_BONUS_MAP: Record<
   "samsung-biologics": {
     calc: "/calc/samsung-biologics-bonus",
     label: "삼성바이오로직스 성과급 계산기",
-    desc: "OPI 연봉 50% 상한 연속 도달 + TAI 100%",
+    desc: "OPI 연봉 50% 3년 연속 + TAI 최대 100%",
   },
   "lg-display": {
     calc: "/calc/lg-display-bonus",
@@ -104,7 +109,7 @@ const COMPANY_BONUS_MAP: Record<
   "s-oil": {
     calc: "/calc/s-oil-bonus",
     label: "S-Oil 성과급 계산기",
-    desc: "경영성과급 기본급 250% (최대 1,500% 이력)",
+    desc: "2024년분 기본급 250% (최대 1,500% 이력)",
   },
   "gs-caltex": {
     calc: "/calc/gs-caltex-bonus",
@@ -145,7 +150,7 @@ export default function CompanyBonusCalculatorLink({
 }: Props) {
   const target = COMPANY_BONUS_MAP[companyId];
 
-  // 미매핑 회사(~470여 곳): 연봉표 직후 최고 의도 지점이 비지 않도록
+  // 미매핑 회사(400여 곳): 연봉표 직후 최고 의도 지점이 비지 않도록
   // 축소형 fallback CTA — 신입 연봉 실수령액 상세 + 일반 성과급 계산기
   if (!target) {
     const amount =

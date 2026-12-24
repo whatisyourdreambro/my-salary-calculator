@@ -17,6 +17,7 @@ import {
 } from "@/lib/companyContentBuilder";
 import { josa } from "@/lib/josa";
 import { insightsTierParts, insightsTopicParticle } from "@/lib/companyTierPhrase";
+import { displayTierInsightsParts } from "@/lib/companyDisplayTier";
 
 interface CompanyInsightsProps {
  company: CompanyProfile;
@@ -27,7 +28,7 @@ export default function CompanyInsights({ company }: CompanyInsightsProps) {
  const similarCompanies = getSimilarSalaryCompanies(company, 5);
  const koName = company.name.ko;
  const enName = company.name.en;
- const [tierWord, tierParticle] = insightsTierParts(company.tier);
+ const [tierWord, tierParticle] = displayTierInsightsParts(company) ?? insightsTierParts(company.tier);
  const entryTotal =
  company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0);
 
@@ -101,7 +102,8 @@ export default function CompanyInsights({ company }: CompanyInsightsProps) {
  {formatSalaryKorean(benchmark.averageSenior)}
  </p>
  <p className="text-xs text-faint-blue">
- 업종 평균 대비 백분위: 상위 {benchmark.topPercent}%
+ {/* topPercent 는 신입 영끌 기준 순위 — 시니어 순위처럼 읽히지 않게 기준을 밝힌다 */}
+ 신입 기준 업종 내 상위 {benchmark.topPercent}%
  </p>
  </div>
  </div>

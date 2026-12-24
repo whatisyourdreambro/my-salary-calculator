@@ -16,6 +16,8 @@ import { calculateSalary2026 } from "@/lib/TaxLogic";
 // 표 제목의 세법 연도 = 현행 요율 포인터 (실수령 열이 같은 포인터로 계산됨 — 2026-09-25 N3)
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { salaryReportHref } from "@/lib/salaryRedirect";
+// 행 금액 단일 소스 — 신입 행은 알리오 공시 초임이 있는 공공기관 7곳이면 그 값 (COMPANY-05)
+import { companySalaryTableRow } from "@/data/publicEntryPay";
 
 /** 사이트 공통 기준 — /salary/[amount]·/table 과 같은 비과세 식대 월 20만원 */
 const NON_TAXABLE_MONTHLY = 200_000;
@@ -55,9 +57,13 @@ function fmt(n: number) {
 
 export default function CompanySalaryTable({ company }: { company: CompanyProfile }) {
   const ranks: JobLevel[] = ["entry", "junior", "senior", "lead", "executive"];
+  // 공시 초임 행이 있는 회사만 표 안내 문장과 아래 두 카드의 말을 바꾼다. 다른 회사는 문구·텍스트 노드 구조 그대로
+  // (노드가 잘게 나뉘면 글자 사이 간격 반올림으로 폭이 바뀌어 GuideMidAd 가 내려갈 수 있다).
+  const officialEntry = companySalaryTableRow(company, "entry").official;
   const rows = ranks.map((rank) => {
     const comp = company.salary[rank];
-    const total = comp.base + (comp.incentive.avgAmount || 0);
+    // 공시 초임 행: 기본급·성과급 칸은 공시 표의 값, 총 연봉은 공시 합계(수당 포함이라 두 칸의 합보다 크다)
+    const { base, incentive, total } = companySalaryTableRow(company, rank);
     const stockValue = comp.stock?.amount || 0;
     const totalWithStock = total + stockValue;
     const net = estimateNetSalary(total);
@@ -75,8 +81,8 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
       rank,
       label: RANK_LABELS[rank].ko,
       range: RANK_LABELS[rank].range,
-      base: comp.base,
-      incentive: comp.incentive.avgAmount || 0,
+      base,
+      incentive,
       stock: stockValue,
       stockType: comp.stock?.type,
       signOn: comp.signOn || 0,
@@ -101,7 +107,9 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
           {company.name.ko} 직급별 연봉 · 실수령액 ({CURRENT_RATES_YEAR} 세법 기준)
         </h2>
         <p className="text-sm text-muted-blue dark:text-canvas-300">
-          신입부터 임원까지 직급별 평균 연봉, 세금 공제 후 실수령액, 월 실수령까지 한눈에 비교하세요.
+          {officialEntry
+            ? `신입은 알리오 공시 초임(${officialEntry.fiscalYear}년 결산, 경영평가 성과급 제외), 나머지는 추정치입니다.`
+            : "신입부터 임원까지 직급별 평균 연봉, 세금 공제 후 실수령액, 월 실수령까지 한눈에 비교하세요."}
         </p>
       </div>
 
@@ -202,10 +210,12 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
             연봉 성장 곡선
           </p>
           <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
-            {company.name.ko} 신입 평균 <strong className="text-navy dark:text-canvas-50">{fmt(rows[0].total)}원</strong>에서
+            {officialEntry ? <>{company.name.ko} 신입 초임 </> : <>{company.name.ko} 신입 평균 </>}<strong className="text-navy dark:text-canvas-50">{fmt(rows[0].total)}원</strong>에서
             임원 평균 <strong className="text-navy dark:text-canvas-50">{fmt(rows[4].total)}원</strong>까지
-            약 <strong className="text-electric">{(rows[4].total / rows[0].total).toFixed(1)}배</strong> 상승.
-            동일 업종 평균과 비교는 아래 인사이트 섹션에서 확인하세요.
+            약 <strong className="text-electric">{(rows[4].total / rows[0].total).toFixed(1)}배</strong>
+            {officialEntry
+              ? " 상승. 업종 비교는 아래에서 확인하세요."
+              : " 상승. 동일 업종 평균과 비교는 아래 인사이트 섹션에서 확인하세요."}
           </p>
         </div>
         <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 p-5">
@@ -213,7 +223,7 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
             실수령액 비율
           </p>
           <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
-            세전 대비 실수령 비율은 신입 약{" "}
+            {officialEntry ? "실수령 비율은 신입 약" : "세전 대비 실수령 비율은 신입 약"}{" "}
             <strong className="text-emerald-700 dark:text-emerald-400">
               {((rows[0].netAnnual / rows[0].total) * 100).toFixed(0)}%
             </strong>

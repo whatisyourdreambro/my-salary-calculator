@@ -104,10 +104,10 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "office", description: "영업점 중심 근무, 정시 퇴근 문화 정착" } },
     benefits: [
-      { category: "financial", title: "공공기관 안정성", description: "준공무원 수준의 고용 안정과 연금", value: 0 },
+      { category: "financial", title: "공공기관 안정성", description: "준공무원 수준의 고용 안정", value: 0 },
       { category: "family", title: "자녀 학자금", description: "대학 학자금까지 지원", value: 10000000 },
     ],
-    culture: { score: 8.1, keywords: ["국책은행", "안정", "워라밸"], pros: ["국책은행 특유의 압도적 안정성", "시중은행 대비 양호한 워라밸", "정년 보장과 연금"], cons: ["시중은행 대비 다소 낮은 성과급", "공공기관 특유의 경직된 문화"] },
+    culture: { score: 8.1, keywords: ["국책은행", "안정", "워라밸"], pros: ["국책은행 특유의 압도적 안정성", "시중은행 대비 양호한 워라밸", "정년 보장"], cons: ["시중은행 대비 다소 낮은 성과급", "공공기관 특유의 경직된 문화"] },
     lastUpdated: "2026-05-15",
   },
   {
