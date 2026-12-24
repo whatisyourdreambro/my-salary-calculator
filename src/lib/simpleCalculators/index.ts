@@ -22,7 +22,7 @@ const rawCalculators: CalculatorDef[] = [
  ...expandedPracticalCalculators,
 ];
 
-// 우선순위 30개(enrichments) + 확장 70개(ext-a/b/c) = 100개 전체 enrichment 병합
+// batch1·batch2 계산기의 설명·FAQ·출처 묶음 — enrichments 30종 + ext-a/b/c 70종
 const mergedEnrichments = {
  ...enrichmentMap,
  ...enrichmentsExtA,
@@ -33,8 +33,8 @@ const mergedEnrichments = {
 /**
  * enrichment(explanation·formula·faqs·caveats·relatedSlugs·sources)를 batch 정의 위에 얹는다.
  * 모든 필드가 `calc.x ?? enrichment.x` — batch 에 값이 있으면 enrichment 는 무시된다.
- * sources 도 같은 우선순위(2026-09-12, S3-1 기반): expandedFinance/Practical 의 batch sources 32종은 그대로,
- * 출처가 없던 170종은 enrichment 파일의 sources 가 '공식 계산방법 참고' 블록에 나간다.
+ * sources 도 같은 우선순위(2026-09-12, S3-1 기반): expandedFinance/Practical 정의에 적힌 sources 는 그대로 쓰고,
+ * batch1·batch2 계산기는 enrichment 파일의 sources 가 '공식 계산방법 참고' 블록에 나간다.
  * 게이트: src/lib/__tests__/calcSources.test.ts (우선순위·https·중복·sourcePolicy 허용 호스트).
  */
 export function mergeEnrichment(calc: CalculatorDef, enrichment: Enrichment | undefined): CalculatorDef {
@@ -111,5 +111,3 @@ export function defaultInputsOf(def: Pick<CalculatorDef, "fields">): Record<stri
  for (const f of def.fields) init[f.name] = f.defaultValue;
  return init;
 }
-
-export type { CalculatorDef, ClientCalculatorDef, CalculatorBatch };

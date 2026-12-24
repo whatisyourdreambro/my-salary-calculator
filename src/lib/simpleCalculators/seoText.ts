@@ -26,7 +26,7 @@ export function calculatorSeoTitle(def: Pick<CalculatorDef, "title" | "category"
 function clampText(s: string, max: number): string {
   if (s.length <= max) return s;
   const cut = s.slice(0, max - 1);
-  const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf(" "));
+  const stop = cut.lastIndexOf(" ");
   return (stop > max * 0.6 ? cut.slice(0, stop) : cut).trimEnd() + "…";
 }
 
