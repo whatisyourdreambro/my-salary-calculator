@@ -1,5 +1,6 @@
 // src/app/year-end-tax-settlement-2026/page.tsx
-// 12월 연말정산 + 성과급 시즌 페이지
+// 근로자 연말정산 + 성과급 시즌 페이지
+// 2026-12-25: 공포된 세법(2026-12-22)·간소화 1월 15일(국세청 2026-12-16)으로 문구 교체 — 광고 위 문장은 모두 종전보다 좁거나 같다.
 
 import TopicNextSteps from '@/components/TopicNextSteps';
 import type { Metadata } from "next";
@@ -45,49 +46,53 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const TIPS = [
- { icon: "💳", title: "신용카드 사용액 점검", body: "총급여의 25% 초과분부터 공제. 12월 추가 사용으로 한도 채우기." },
- { icon: "💰", title: "연금저축 추가 납입", body: "12/31까지 입금하면 당해년도 공제 가능. 최대 600만원." },
- { icon: "🏥", title: "의료비 영수증 정리", body: "총급여 3% 초과분만 공제. 안경·렌즈·한약도 포함." },
+ { icon: "💳", title: "신용카드 사용액 점검", body: "총급여의 25% 초과분부터 공제. 신용카드 15%, 체크카드 30%." },
+ { icon: "💰", title: "연금저축 추가 납입", body: "12/31까지 입금하면 그해 공제 가능. 최대 600만원." },
+ { icon: "🏥", title: "의료비 영수증 정리", body: "총급여 3% 초과분만. 안경·렌즈·치료용 한약 포함." },
  { icon: "🎁", title: "기부금 영수증 확보", body: "일반기부금 15% 세액공제. 종교단체도 가능." },
  { icon: "🏠", title: "월세 공제 신청", body: "총급여 8천만 이하 무주택자, 한도 1,000만원의 15~17%." },
  { icon: "📚", title: "교육비 점검", body: "유아·초1~2 예체능, 교복비도 공제 가능." },
 ];
 
 /**
- * 12월 할 일 날짜표 (2026-11-15 SEASONB, app-pages ideas[4]) — 마지막 광고(MultiplexAd) 아래, TopicNextSteps 앞에만 렌더.
- * 날짜는 발표·조문으로 확인한 것만: 미리보기 10/28~12/18(국세청 2026-10-23 안내, korea.kr newsId=148974171),
- * 간소화 '2027년 1월 개통 예정'(같은 안내 — 개통일은 아직 발표 전이라 적지 않음), 연금계좌 600·900만원(소득세법 제59조의3),
- * 회사 제출·정산(소득세법 제140조 제1항 2월분 근로소득 받기 전 제출, 제137조 제1항 2월분 지급 때 정산).
- * 2026-12-18 금요일, 2026-12-31 목요일. 1월 1일 이후에는 지난 항목이 되므로 RL-44(1/1) 또는 3월 귀속 전환 때 함께 걷는다.
+ * 할 일 날짜표 (2026-11-15 SEASONB, app-pages ideas[4]) — 마지막 광고(MultiplexAd) 아래, TopicNextSteps 앞에만 렌더.
+ * 2026-12-25: 끝난 미리보기 줄을 빼고 2027년 1~4월 일정을 넣었다. 날짜는 국세청 보도자료 2026-12-16(nttSn=1356780)
+ * '연말정산 주요 일정'(명단 1.14·개통 1.15·의료비 신고센터 1.15~17·동의 1.19·회사 제공 1.20·지급명세서 3.10·환급금 지급 법정 기한 4.9)과
+ * 소득세법 제59조의3(연금계좌 600·900만원)·제140조 제1항(2월분 급여 받기 전 제출)·제137조 제1항(2월분 지급 때 정산).
+ * 2026-12-31 목요일, 2027-01-15 금요일, 2027-01-19 화요일, 2027-04-09 금요일.
  */
-const DECEMBER_TODO: { when: string; what: string; href?: string; link?: string }[] = [
+const SEASON_TODO: { when: string; what: string; href?: string; link?: string }[] = [
  {
- when: "12월 18일(금)까지",
- what: "홈택스 연말정산 미리보기로 예상 세액 확인 — 운영 기간 10월 28일~12월 18일(국세청 2026년 10월 23일 안내)",
- href: "/year-end-tax-preview",
- link: "미리보기 이용법",
- },
- {
- when: "12월 31일(목)까지",
- what: "연금저축·IRP 납입분까지 올해 세액공제 대상 — 연금저축 600만원, IRP 합산 900만원 한도(소득세법 제59조의3). 금융회사마다 연말 입금 마감 시각이 다르니 미리 확인",
+ when: "2026년 12월 31일(목)까지",
+ what: "연금저축·IRP 납입분까지 2026년 귀속 세액공제 대상 — 연금저축 600만원, IRP 합산 900만원 한도(소득세법 제59조의3). 금융회사마다 연말 입금 마감 시각이 다르니 미리 확인",
  href: "/tools/finance/irp",
  link: "IRP·연금저축 세액공제 계산",
  },
  {
- when: "12월 31일(목)까지",
+ when: "2026년 12월 31일(목)까지",
  what: "신용카드 사용액·의료비·기부금도 이날까지 쓰고 낸 금액이 2026년 귀속분",
  },
  {
- when: "2027년 1월",
- what: "연말정산 간소화 서비스 개통 예정(국세청 2026년 10월 23일 안내) — 개통일은 국세청 공지로 확인",
+ when: "2027년 1월 15일(금)",
+ what: "연말정산 간소화 서비스 개통. 조회되지 않는 의료비는 1월 15~17일 신고센터에 신고",
  href: "/year-end-tax-checklist",
  link: "제출 서류 체크리스트",
+ },
+ {
+ when: "2027년 1월 19일(화)까지",
+ what: "회사가 일괄제공 서비스를 쓰면 홈택스에서 자료 제공에 동의 — 동의한 자료는 1월 20일에 회사로 제공",
+ href: "/year-end-tax-2027",
+ link: "연말정산 전체 일정",
  },
  {
  when: "2027년 2월분 급여 전",
  what: "회사에 공제신고서와 증빙 제출, 환급·추가 납부는 2월분 급여에서 정산(소득세법 제137조·제140조) — 회사 마감일은 회사 공지",
  href: "/year-end-tax",
  link: "환급액 계산기",
+ },
+ {
+ when: "2027년 4월 9일(금)",
+ what: "회사가 연말정산 환급금을 지급해야 하는 법정 기한. 이날까지 못 받았다면 회사 급여 담당자에게 먼저 확인",
  },
 ];
 
@@ -110,7 +115,7 @@ const FAQ_ITEMS = [
  {
  question: "2026년 귀속 연말정산에서 달라지는 점은 무엇인가요?",
  answer:
- "올해 소득분에는 신용카드 소득공제 자녀 추가 한도(1명 +50만원, 2명 이상 +100만원), 보육수당 비과세 자녀 1인당 월 20만원, 교육비 세액공제 확대(자녀 소득요건 폐지, 9세 미만 또는 초등 2학년 이하 예체능 학원비 포함), 월세 세액공제 주말부부 각자 신청 등이 적용됩니다. 8월 3일 발표된 2026 세제개편안(인적공제 소득요건 300만원 완화 등)은 국회 통과 시 2027년 소득분부터 적용되므로 올해 연말정산과는 무관합니다. 자녀세액공제는 2026년 4월 법 개정(법률 제21548호)으로 2026년 귀속 9세 이상(2017년생 제외), 즉 2016년 이전 출생 자녀만 대상이고, 혼인세액공제(1명 50만원)는 2026년 12월 31일 혼인신고분까지 적용됩니다. 고향사랑기부금 10만원 초과 20만원 이하 구간 공제율은 2026년부터 40%입니다.",
+ "2026년 소득분에는 신용카드 소득공제 자녀 추가 한도(1명 +50만원, 2명 이상 +100만원), 보육수당 비과세 자녀 1인당 월 20만원, 교육비 세액공제 확대(자녀 소득요건 폐지, 9세 미만 또는 초등 2학년 이하 예체능 학원비 포함), 월세 세액공제 주말부부 각자 신청 등이 적용됩니다. 인적공제 소득요건 300만원, 월세 한도 1,400만원 등은 2026년 12월 22일 공포된 개정법에 따라 2027년 귀속분부터 적용되고, 2026년 귀속 연말정산(2027년 1~2월)은 종전 기준입니다. 자녀세액공제는 2026년 4월 법 개정(법률 제21548호)으로 2026년 귀속 9세 이상(2017년생 제외), 즉 2016년 이전 출생 자녀만 대상이고, 혼인세액공제(1명 50만원)는 2026년 12월 31일 혼인신고분까지 적용됩니다. 고향사랑기부금 10만원 초과 20만원 이하 구간 공제율은 2026년부터 40%입니다.",
  },
 ];
 
@@ -143,7 +148,7 @@ export default function YearEndTaxSettlement2026Page() {
  <div className="text-center mb-12">
  <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
  <Gift className="w-4 h-4" />
- 12월 골든타임
+ 2026년 귀속
  </p>
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  13월의 월급, <span className="text-electric">제대로 받기</span>
@@ -151,8 +156,8 @@ export default function YearEndTaxSettlement2026Page() {
  <PublishedMeta publishedDate="2026-01-15" updatedDate="2026-11-15" className="mb-2" />
  <YearEndTaxCluster />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
- 12월 연말정산은 1년 절세의 골든타임입니다.
- 성과급 절세 + 6대 공제 점검으로 환급금을 극대화하세요.
+ 성과급 세금과 6대 공제를 점검하고, 1월 15일(금) 열리는
+ 간소화 자료로 환급금을 확인하세요.
  </p>
  </div>
 
@@ -160,7 +165,7 @@ export default function YearEndTaxSettlement2026Page() {
  <section className="mb-12">
  <h2 className="text-xl font-black text-navy mb-6 flex items-center gap-2">
  <Calendar className="w-5 h-5 text-electric" />
- 12월 연말정산 6대 점검
+ 연말정산 6대 점검
  </h2>
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
  {TIPS.map((tip) => (
@@ -181,12 +186,11 @@ export default function YearEndTaxSettlement2026Page() {
  {/* 2026년 귀속 확정 변경사항 — 시즌 검색 의도("2026 연말정산 달라지는 점") 대응 */}
  <section className="mb-12">
  <h2 className="text-xl font-black text-navy mb-2">
- 2026 연말정산 달라지는 점 — 올해 확정 적용 항목
+ 2026 연말정산 달라지는 점 — 확정 적용 항목
  </h2>
  <p className="text-sm text-muted-blue leading-relaxed mb-4">
- 올해(2026년) 소득분 연말정산에는 작년 개정으로 확정된 아래 항목이
- 적용됩니다. 미리보기 단계에서 빠뜨리기 쉬운 신설·확대 공제부터
- 챙기세요.
+ 2026년 소득분 연말정산에는 2025년 개정으로 확정된 아래 항목이
+ 적용됩니다. 빠뜨리기 쉬운 신설·확대 공제부터 챙기세요.
  </p>
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
  {[
@@ -218,17 +222,16 @@ export default function YearEndTaxSettlement2026Page() {
  </div>
  <div className="mt-4 p-5 bg-canvas-100 rounded-2xl border border-canvas-200">
  <p className="text-sm text-muted-blue leading-relaxed">
- ⚠️ <strong>8월 3일 발표된 2026 세제개편안</strong>(부양가족 인적공제
- 소득요건 300만원 완화, 월세 세액공제 한도 1,200만원 등)은 국회 통과
- 시 <strong>2027년 소득분부터</strong> 적용됩니다. 올해 연말정산과는
- 무관하니 혼동하지 마세요. 발표 내용은{" "}
+ ⚠️ 2026년 12월 22일 공포된 개정 세법(부양가족 소득요건 300만원,
+ 월세 세액공제 한도 1,400만원 등)은 <strong>2027년 귀속분부터</strong>{" "}
+ 적용됩니다. 2026년 귀속 연말정산은 종전 기준입니다. 개정 내용은{" "}
  <Link
  href="/tax-reform-2026"
  className="text-electric font-bold hover:underline"
  >
- 2026 세법개정안 총정리
+ 2026 세법개정 총정리
  </Link>
- 에서, 올해 시행분 전체 목록은{" "}
+ 에서, 2026년 시행분 전체 목록은{" "}
  <Link
  href="/tax-changes-2026"
  className="text-electric font-bold hover:underline"
@@ -238,9 +241,8 @@ export default function YearEndTaxSettlement2026Page() {
  에서 확인하세요.
  </p>
  <p className="text-xs text-faint-blue leading-relaxed mt-3">
- 💡 국세청 홈택스 &lsquo;연말정산 미리보기&rsquo; 운영 기간은 10월
- 28일~12월 18일입니다. 아래 계산기로도 예상 환급금을
- 확인해보세요.
+ 💡 홈택스 &lsquo;연말정산 미리보기&rsquo;는 12월 18일에 끝났습니다.
+ 아래 계산기로 예상 환급금을 확인해 보세요.
  </p>
  </div>
  </section>
@@ -286,7 +288,7 @@ export default function YearEndTaxSettlement2026Page() {
  <div className="text-2xl mb-3">💳</div>
  <h3 className="text-base font-black mb-2">신용카드 소득공제 계산기</h3>
  <p className="text-sm text-muted-blue">
- 25% 문턱·자녀 수별 한도 반영 — 12월 한도 채우기 전 확인
+ 25% 문턱·자녀 수별 한도 반영 공제액 계산
  </p>
  </Link>
  <Link
@@ -351,17 +353,25 @@ export default function YearEndTaxSettlement2026Page() {
  <MultiplexAd />
  </div>
 
- {/* 12월 할 일 날짜표 — 마지막 광고(MultiplexAd) 아래 새 블록(운영자 결정 2번, 2026-11-15 SEASONB ideas[4]) */}
- <section className="mt-10" aria-labelledby="december-todo">
- <h2 id="december-todo" className="text-xl font-black text-navy mb-2">
- 12월에 할 일 — 날짜순
+ {/* 날짜순 할 일 표 — 마지막 광고(MultiplexAd) 아래(운영자 결정 2번, 2026-11-15 SEASONB ideas[4]) */}
+ <section className="mt-10" aria-labelledby="season-todo">
+ <h2 id="season-todo" className="text-xl font-black text-navy mb-2">
+ 연말정산 할 일 — 날짜순
  </h2>
  <p className="text-xs text-faint-blue leading-relaxed mb-4">
- <time dateTime="2026-11-15">2026년 11월 15일</time> 기준. 날짜는 국세청 안내와
- 소득세법 조문으로 확인했고, 아직 발표되지 않은 날짜는 적지 않았습니다.
+ <time dateTime="2026-12-25">2026년 12월 25일</time> 기준. 날짜는{" "}
+ <a
+ href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780"
+ target="_blank"
+ rel="noopener noreferrer"
+ className="text-electric hover:underline"
+ >
+ 국세청 2026년 12월 16일 안내
+ </a>
+ 와 소득세법 조문으로 확인했습니다.
  </p>
  <ol className="space-y-3">
- {DECEMBER_TODO.map((item) => (
+ {SEASON_TODO.map((item) => (
  <li
  key={item.what}
  className="p-4 bg-white rounded-2xl border border-canvas-200"

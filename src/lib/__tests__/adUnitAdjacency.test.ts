@@ -74,7 +74,6 @@ const BASELINE = [
   "src/app/salary/[amount]/page.tsx: SidebarAd > CoupangBanner",
   "src/app/teacher-pay-2026/page.tsx: SidebarAd > CoupangBanner",
   "src/app/tools/layout.tsx: CoupangBanner > HomeTopAd",
-  "src/app/year-end-tax-checklist/page.tsx: MultiplexAd > SidebarAd",
   "src/app/year-end-tax-checklist/page.tsx: SidebarAd > CoupangBanner",
   "src/components/PageFooterAds.tsx: HomeTopAd > InArticleAd",
   "src/components/PageFooterAds.tsx: InArticleAd > CoupangBanner",

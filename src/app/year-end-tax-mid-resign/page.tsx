@@ -19,6 +19,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import PublishedMeta from "@/components/PublishedMeta";
 import YearEndTaxCluster from "@/components/YearEndTaxCluster";
+import YearEndDatedFaq from "@/components/YearEndDatedFaq";
 import { breadcrumbLd, faqLd, articleLd, speakableLd } from "@/lib/structuredData";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import { InArticleAd, HomeTopAd, CalcResultAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
@@ -27,7 +28,7 @@ import ShareButtons from "@/components/ShareButtons";
 
 export const metadata: Metadata = buildPageMetadata({
   // 의도: 퇴사·이직자의 연말정산 처리 절차 (evergreen — 매년 반복 수요, 11월~5월 피크)
-  title: "중도퇴사자 연말정산 — 퇴사 후 환급 방법·이직 합산·경정청구 총정리",
+  title: "이직·중도퇴사 연말정산 — 전 직장 합산·환급·경정청구 총정리",
   description:
     "퇴사하면 회사가 확인 가능한 공제항목으로 약식 연말정산을 합니다. 놓친 신용카드·의료비·월세 공제는 다음해 5월 종합소득세 확정신고 또는 경정청구(5년 이내)로 환급. 이직자는 전 직장 원천징수영수증 제출로 합산, 무직 기간 건강보험 임의계속가입(신청기한 2개월)까지 한 번에.",
   path: "/year-end-tax-mid-resign",
@@ -91,6 +92,19 @@ const FAQ_ITEMS = [
   },
 ];
 
+/**
+ * 날짜 박힌 FAQ — 마지막 광고(MultiplexAd)·공유 버튼 아래에만 렌더 (2026-12-25).
+ * 지급명세서 제출 기한 2027-03-10·홈택스 제출시스템 2027-02-01 개통: 국세청 보도자료 2026-12-16(nttSn=1356780).
+ * 5월 1~31일 확정신고: 소득세법 제70조.
+ */
+const SEASON_FAQS = [
+  {
+    question: "전 직장 원천징수영수증이 1월에 홈택스에서 안 보여요. 어떻게 하나요?",
+    answer:
+      "회사가 2026년 근로소득 지급명세서를 국세청에 내는 기한이 2027년 3월 10일이라, 1~2월에는 홈택스에 없을 수 있습니다. 전 직장 급여 담당자에게 원천징수영수증을 직접 요청해 새 직장에 내세요. 끝내 못 받으면 새 직장 소득만 정산하고, 2027년 5월 1일부터 31일까지 종합소득세 신고에서 두 직장 소득을 합산하면 됩니다.",
+  },
+];
+
 export default function YearEndTaxMidResignPage() {
   return (
     <main className="min-h-screen bg-canvas pb-20 pt-28">
@@ -100,7 +114,7 @@ export default function YearEndTaxMidResignPage() {
             { name: "홈", path: "/" },
             { name: "중도퇴사자 연말정산", path: "/year-end-tax-mid-resign" },
           ]),
-          faqLd(FAQ_ITEMS),
+          faqLd([...FAQ_ITEMS, ...SEASON_FAQS]),
           articleLd({
             title: "중도퇴사자 연말정산 — 퇴사 후 환급·이직 합산·경정청구 총정리",
             description:
@@ -507,6 +521,14 @@ export default function YearEndTaxMidResignPage() {
           <ShareButtons
             title="중도퇴사자 연말정산 — 퇴사 후 환급 방법 총정리"
             description="약식 정산에서 빠진 공제, 5월 확정신고·경정청구로 되찾는 법 + 이직 합산·건강보험 임의계속가입까지"
+          />
+          {/* 마지막 광고(MultiplexAd) 아래 — 문구는 상단 faqLd 와 같은 배열 (2026-12-25) */}
+          <YearEndDatedFaq
+            items={SEASON_FAQS}
+            headingId="mid-resign-season-faq"
+            checkedOn="2026-12-25"
+            checkedLabel="2026년 12월 25일"
+            basis="국세청 2026년 12월 16일 안내로"
           />
         </div>
       </div>

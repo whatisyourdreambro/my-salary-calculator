@@ -18,8 +18,9 @@ describe("연말정산 미리보기 2026년 귀속 운영 기간 10/28~12/18 (F0
   it("미리보기 페이지 히어로·CTA·절차 2단계에 옛 예년 오픈 문구가 없다", () => {
     const src = read("src/app/year-end-tax-preview/page.tsx");
     expect(src).toContain('<strong className="text-navy">10월 28일~12월 18일</strong>');
-    expect(src).toMatch(/2026년 귀속분 운영 기간은\{" "\}/);
-    expect(src).toMatch(/국세청\s+10월 23일 안내 기준\./);
+    // 2026-12-25: 12월 18일에 끝나 과거형으로
+    expect(src).toMatch(/2026년 귀속분은\{" "\}/);
+    expect(src).toMatch(/에 운영됐고, 확정\s+자료는 1월 15일\(금\) 열리는 간소화 서비스에서 확인합니다/);
     expect(src).toContain("'장려금·연말정산·기부금 → 편리한 연말정산 → 연말정산 미리보기' 경로로 들어갑니다(2026년 국세청 안내 기준).");
     for (const stale of ["오픈을 기다릴 필요 없습니다", "전자기부금", "확정 일정을 반영합니다", "확정 일자를 반영합니다"]) {
       expect(src, stale).not.toContain(stale);
@@ -28,13 +29,13 @@ describe("연말정산 미리보기 2026년 귀속 운영 기간 10/28~12/18 (F0
 
   it("연말정산 허브 — 1단계 기간·캘린더 첫 행", () => {
     const preview = YEAR_END_STEPS.find((s) => s.id === "preview")!;
-    expect(preview.period).toBe("지금 ~ 12월");
+    expect(preview.period).toBe("10~12월");
     expect(YEAR_END_CALENDAR[0]).toMatchObject({ period: "10월 28일~12월 18일", event: "홈택스 '연말정산 미리보기' 운영" });
   });
 
   it("12월 점검 페이지 팁 — 운영 기간", () => {
     const src = read("src/app/year-end-tax-settlement-2026/page.tsx");
-    expect(src).toMatch(/운영 기간은 10월\s+28일~12월 18일입니다/);
+    expect(src).toMatch(/미리보기&rsquo;는 12월 18일에 끝났습니다/);
     expect(src).not.toContain("예년 기준 10월");
   });
 

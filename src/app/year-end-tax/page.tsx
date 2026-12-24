@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import YearEndTaxCalculator from "@/components/YearEndTaxCalculator";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import YearEndTaxCluster from "@/components/YearEndTaxCluster";
+import YearEndDatedFaq from "@/components/YearEndDatedFaq";
 import JsonLd from "@/components/JsonLd";
 import ShareSection from "@/components/ShareSection";
 import { buildPageMetadata } from "@/lib/seo";
@@ -27,7 +28,7 @@ export const metadata: Metadata = buildPageMetadata({
  // SEASON-06 (2026-09-26): 종전 '연말정산 환급금 계산기 — 즉시 계산 도구 (2026)'
  title: yearEndLeadTitle("환급금 계산기", "즉시 계산"),
  description:
- `총급여·신용카드·체크카드·연금저축·IRP·기부금 입력 → ${YEAR_END_SEASON.attributionYear}년 귀속 연말정산 예상 환급금을 즉시 계산하는 무료 도구. 연말정산 시즌 가이드·체크리스트는 별도 페이지에서 확인하세요.`,
+ `총급여·신용카드·체크카드·연금저축·IRP·기부금 입력 → ${YEAR_END_SEASON.attributionYear}년 귀속 연말정산 예상 환급금을 즉시 계산하는 무료 도구. 환급은 보통 2월 급여와 함께 받고 법정 기한은 4월 9일입니다.`,
  path: "/year-end-tax",
  keywords: [
  "연말정산 환급금 계산기",
@@ -61,7 +62,24 @@ const FAQ_ITEMS = [
  {
  question: "2026년 귀속 연말정산에서 달라지는 점은 무엇인가요?",
  answer:
- "올해 소득분에는 신용카드 소득공제 자녀 추가 한도(1명 +50만원, 2명 이상 +100만원), 보육수당 비과세 자녀 1인당 월 20만원, 교육비 세액공제 확대, 월세 세액공제 주말부부 각자 신청 등이 적용됩니다. 2026년 발표된 세제개편안(인적공제 소득요건 완화 등)은 국회 통과 시 2027년 소득분부터 적용되므로 올해(2026년 귀속, 2027년 1~2월 정산)에는 반영되지 않습니다. 자녀세액공제는 2026년 4월 법 개정(법률 제21548호)으로 2026년 귀속 9세 이상(2017년생 제외), 즉 2016년 이전 출생 자녀만 대상이고, 혼인세액공제(1명 50만원)는 2026년 12월 31일 혼인신고분까지 적용됩니다. 고향사랑기부금 10만원 초과 20만원 이하 구간 공제율은 2026년부터 40%입니다. 2026년에는 국민참여형 국민성장펀드 소득공제(전용계좌로 3년 이상 투자, 투자금액 3,000만원까지 40%, 공제액 최대 1,800만원)도 새로 생겼습니다.",
+ "2026년 소득분에는 신용카드 소득공제 자녀 추가 한도(1명 +50만원, 2명 이상 +100만원), 보육수당 비과세 자녀 1인당 월 20만원, 교육비 세액공제 확대, 월세 세액공제 주말부부 각자 신청 등이 적용됩니다. 인적공제 소득요건 300만원, 월세 한도 1,400만원 등은 2026년 12월 22일 공포된 개정법에 따라 2027년 귀속분부터 적용되고, 2026년 귀속 연말정산(2027년 1~2월)은 종전 기준입니다. 자녀세액공제는 2026년 4월 법 개정(법률 제21548호)으로 2026년 귀속 9세 이상(2017년생 제외), 즉 2016년 이전 출생 자녀만 대상이고, 혼인세액공제(1명 50만원)는 2026년 12월 31일 혼인신고분까지 적용됩니다. 고향사랑기부금 10만원 초과 20만원 이하 구간 공제율은 2026년부터 40%입니다. 2026년에는 국민참여형 국민성장펀드 소득공제(전용계좌로 3년 이상 투자, 투자금액 3,000만원까지 40%, 공제액 최대 1,800만원)도 새로 생겼습니다.",
+ },
+];
+
+/**
+ * 날짜 박힌 FAQ — 마지막 광고(쿠팡 배너)·한도표 아래에만 렌더 (2026-12-25).
+ * 날짜: 국세청 보도자료 2026-12-16(nttSn=1356780) '연말정산 주요 일정'. 차감징수세액 부호: 근로소득 원천징수영수증 서식.
+ */
+const SEASON_FAQS = [
+ {
+ question: "환급금은 언제 받고, 얼마인지 어디서 보나요?",
+ answer:
+ "보통 2027년 2월분 급여와 함께 받습니다. 회사가 환급금을 지급해야 하는 법정 기한은 2027년 4월 9일입니다. 금액은 회사가 주는 근로소득 원천징수영수증의 '차감징수세액'에서 확인하세요. 마이너스면 환급, 플러스면 추가 납부입니다. 홈택스에서는 회사가 지급명세서를 제출한 뒤에 볼 수 있고, 제출 기한은 2027년 3월 10일입니다.",
+ },
+ {
+ question: "간소화 자료 일괄제공 동의는 언제까지 하나요?",
+ answer:
+ "회사가 일괄제공 서비스를 쓰는 경우에만 필요합니다. 회사가 2027년 1월 14일까지 홈택스에 근로자 명단을 등록하고, 근로자는 1월 19일까지 자료 제공에 동의합니다. 자료는 1월 20일에 회사로 제공됩니다. 동의하지 않았다면 1월 15일부터 열리는 간소화 서비스에서 직접 내려받아 회사에 내면 됩니다.",
  },
 ];
 
@@ -80,8 +98,8 @@ export default function YearEndTaxPage() {
  "13월의 월급을 미리 계산하는 2026 귀속 연말정산 시뮬레이터.",
  url: "/year-end-tax",
  }),
- // FAQPage 는 한 페이지에 하나 — 기존 FAQ + 페이지 끝 공제 한도 FAQ(둘 다 화면에 노출)
- faqLd([...FAQ_ITEMS, ...YEAR_END_LIMIT_FAQS]),
+ // FAQPage 는 한 페이지에 하나 — 기존 FAQ + 페이지 끝 공제 한도 FAQ + 날짜 FAQ(모두 화면에 노출)
+ faqLd([...FAQ_ITEMS, ...YEAR_END_LIMIT_FAQS, ...SEASON_FAQS]),
  speakableLd({
  url: "/year-end-tax",
  cssSelectors: [".faq-answer"],
@@ -131,7 +149,7 @@ export default function YearEndTaxPage() {
  {/* 2026년 귀속 확정 변경사항 — "연말정산 미리보기" 검색 의도 대응 */}
  <section className="mt-10 p-6 bg-white rounded-2xl border border-canvas-200">
  <h2 className="text-lg font-black text-navy mb-3">
- 2026년 귀속 연말정산, 미리보기 전 달라진 점 확인
+ 2026년 귀속 연말정산, 달라진 점 확인
  </h2>
  <ul className="space-y-2 text-sm text-muted-blue leading-relaxed list-disc pl-5">
  <li>
@@ -151,13 +169,13 @@ export default function YearEndTaxPage() {
  </li>
  </ul>
  <p className="text-xs text-faint-blue leading-relaxed mt-4">
- ※ 2026년 발표된 세제개편안(인적공제 소득요건 300만원 완화 등)은
- 국회 통과 시 2027년 소득분부터 적용 — 올해(2026년 귀속, 2027년 1~2월
- 정산)와는 무관합니다. 상세 내용은{" "}
+ ※ 2026년 12월 22일 공포된 개정 세법(인적공제 소득요건 300만원 등)은
+ 2027년 귀속분부터 적용 — 2026년 귀속(2027년 1~2월 정산)은 종전
+ 기준입니다. 상세 내용은{" "}
  <Link href="/tax-reform-2026" className="text-electric font-bold hover:underline">
- 2026 세법개정안 총정리
+ 2026 세법개정 총정리
  </Link>
- , 올해 시행분 전체 목록은{" "}
+ , 2026년 시행분 전체 목록은{" "}
  <Link href="/tax-changes-2026" className="text-electric font-bold hover:underline">
  2026 세법 변경사항
  </Link>
@@ -320,6 +338,20 @@ export default function YearEndTaxPage() {
  ))}
  </div>
  </section>
+
+ {/* 환급 시기·일괄제공 동의 (2026-12-25) — 마지막 광고(쿠팡 배너) 아래. 문구는 상단 faqLd 와 같은 배열 */}
+ <YearEndDatedFaq
+ items={SEASON_FAQS}
+ headingId="year-end-season-faq"
+ checkedOn="2026-12-25"
+ checkedLabel="2026년 12월 25일"
+ basis="국세청 2026년 12월 16일 안내로"
+ />
+ <p className="text-sm">
+ <Link href="/year-end-tax-2027" className="font-bold text-electric hover:underline">
+ 연말정산 전체 일정과 2027년부터 바뀌는 공제 보기 →
+ </Link>
+ </p>
 
  {/* 만든 사람과 확인 방법(G4, 운영자 승인 2026-11-01 구글 개선 5번) — 마지막 광고(쿠팡 배너)·공유·한도표 아래 컨테이너 맨 끝 */}
  <EditorialTrustNote path="/year-end-tax" className="mt-14" />
