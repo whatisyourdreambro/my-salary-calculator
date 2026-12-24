@@ -129,7 +129,7 @@ export default function CompanyNarrative({ company }: Props) {
               {Math.round((company.salary.entry.incentive.avgAmount || 0) / 10000).toLocaleString("ko-KR")}만원,
               시니어 평균{" "}
               {Math.round((company.salary.senior.incentive.avgAmount || 0) / 10000).toLocaleString("ko-KR")}만원
-              수준입니다(추정).
+              수준이 추정됩니다.
             </>
           )}
         </p>
