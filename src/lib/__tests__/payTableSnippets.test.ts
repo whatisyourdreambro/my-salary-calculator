@@ -15,7 +15,7 @@
 //      뷰포트 300~1400px 를 1px 단위로 재서 이전 H1 보다 높아지는 폭이 0 인 것만 채택했다.
 //      H1 문구를 바꾸면 이 테스트가 깨진다 → 같은 방식으로 다시 재고 CASES 의 h1Text 를 갱신할 것.
 //  (4) 광고 컴포넌트 순서 불변
-//  (5) 2027 페이지는 3.9% 를 '예산안 기준·확정 전'으로만 말한다 (확정 봉급표처럼 쓰지 않음)
+//  (5) 2027 페이지는 3.9% 를 '국회 통과 예산 기준'으로 말하고 호봉별 금액은 예상으로만 쓴다 (확정 봉급표처럼 쓰지 않음)
 import { createElement, type AnchorHTMLAttributes } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -167,7 +167,7 @@ const CASES: Case[] = [
     oldLeadLength: 123,
     blocks: ["p", "h1", "p", "p", "p", "p"],
     ads: ["home-top", "calc-result", "in-article", "guide-mid", "coupang", "multiplex"],
-    leadFacts: [`2027년 공무원 보수 인상률은 정부 예산안 기준 ${pct}`, "확정 전", won(forecast2027(GENERAL_PAY_ROWS_2026[0][1]))],
+    leadFacts: [`2027년 공무원 보수 인상률은 국회 통과 예산 기준 ${pct}`, "봉급표는 공포로 확정", "예상치", won(forecast2027(GENERAL_PAY_ROWS_2026[0][1]))],
   },
   {
     name: "/teacher-pay-2026",
@@ -291,23 +291,23 @@ describe("소방 봉급표", () => {
   });
 });
 
-describe("2027 공무원 봉급 — 3.9% 는 예산안 기준·확정 전으로만 표기", () => {
-  it("description·리드·첫 FAQ 가 확정 전임을 밝히고, 9급 1호봉 예상치는 저연차 추가 인상 전 값", () => {
+describe("2027 공무원 봉급 — 3.9% 는 국회 통과 예산 기준, 호봉별 금액은 예상으로만 표기", () => {
+  it("description·리드·첫 FAQ 가 봉급표는 공포로 확정됨을 밝히고, 9급 1호봉 예상치는 저연차 추가 인상 전 값", () => {
     const m = metaStrings(civilMeta);
     const g9h1 = won(forecast2027(GENERAL_PAY_ROWS_2026[0][1]));
-    expect(m.description).toContain(`정부 예산안 ${pct}`);
-    expect(m.description).toContain("확정 전");
+    expect(m.description).toContain(`국회 통과 예산 기준 ${pct}`);
+    expect(m.description).toContain("봉급표는 보수규정 공포로 확정");
     expect(m.description).toContain(`9급 1호봉 약 ${g9h1}(저연차 추가 인상 전)`);
     expect(m.title).toContain("예상");
-    // title 에도 근거(예산안)를 남긴다 — 3.9% 가 확정 인상률처럼 읽히지 않게
-    expect(m.title).toContain(`예산안 인상률 ${pct}`);
+    // title 에도 근거(예산)를 남긴다 — 호봉별 확정표처럼 읽히지 않게
+    expect(m.title).toContain(`예산 인상률 ${pct}`);
 
     const { body, jsonLd } = render(CivilPage);
     const faq = jsonLd.find((item) => item["@type"] === "FAQPage");
     const first = (faq?.mainEntity as { name: string; acceptedAnswer: { text: string } }[])[0];
     expect(first.name).toBe("2027년 공무원 인상률은 몇 %이고, 확정됐나요?");
-    expect(first.acceptedAnswer.text).toContain("보도됐습니다");
-    expect(first.acceptedAnswer.text).toContain("최종 봉급표는 아직 확정되지 않았습니다");
+    expect(first.acceptedAnswer.text).toContain("2026년 12월 2일 국회를 통과했습니다");
+    expect(first.acceptedAnswer.text).toContain("봉급표는 국무회의 의결과 공포로 확정됩니다");
     expect(text(body)).toContain(first.acceptedAnswer.text);
     // 확정 봉급표처럼 읽히는 표현 금지
     expect(JSON.stringify(civilMeta) + text(body)).not.toMatch(/2027년? 공무원 봉급표 확정|3\.9% 확정/);

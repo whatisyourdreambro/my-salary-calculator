@@ -60,4 +60,22 @@ describe("2026년 세법개정 — 공포본 문구", () => {
     expect(new Date(Date.UTC(2026, 4, 31)).getUTCDay()).toBe(0);
     expect(src("year-end-tax-2026")).toContain('{ date: "6월 1일", event: "신고·납부 마감일"');
   });
+
+  it("/year-end-tax-2026: 분납 기한은 6월 1일에서 2개월 뒤 8월 1일(토) 다음 월요일(소득세법 제77조·국세기본법 제5조)", () => {
+    expect(new Date(Date.UTC(2026, 7, 1)).getUTCDay()).toBe(6);
+    expect(src("year-end-tax-2026")).toContain('{ date: "8월 3일", event: "분납 2차분 납부 기한"');
+  });
+
+  it("종부세 2027년분: 2주택 이하 12억원 초과 구간과 9억원 공제 변경도 두 쪽이 같이 말한다", () => {
+    for (const route of ["tax-reform-2026", "property-holding-tax-2026"]) {
+      expect(flat(route), route).toContain("12억원 초과 구간");
+      expect(flat(route), route).toContain("1.5~3.5%로 오릅니다");
+      expect(flat(route), route).toMatch(/4억원에 거주주택 비중만큼\(최대 5억원\)/);
+    }
+    expect(flat("property-holding-tax-2026")).toContain("2.0~3.5% (2028년분부터 3.0~5.0%)");
+  });
+
+  it("/tax-changes-2026: 중과 완화를 모든 주택에 적용되는 것처럼 쓰지 않는다", () => {
+    expect(flat("tax-changes-2026")).toContain("2027~2028년에는 일부 중과가 완화됩니다.");
+  });
 });

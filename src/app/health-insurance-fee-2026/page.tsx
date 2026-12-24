@@ -34,11 +34,11 @@ export const metadata: Metadata = buildPageMetadata({
 const FAQS = [
   {
     q: "2026년 건강보험료율은 얼마인가요?",
-    a: "직장가입자는 보수월액의 7.19%(본인 3.595% + 회사 3.595%) + 장기요양보험료 13.14%(건보료의)를 추가 부담합니다. 본인 총 부담은 약 4.067%(3.595% + 0.472%) 수준입니다. 즉 월 400만원이면 본인 약 16만원, 회사도 16만원을 분담합니다.",
+    a: "2026년 직장가입자 건강보험료는 보수월액의 7.19%(본인 3.595% + 회사 3.595%)이고, 장기요양보험료(건강보험료의 13.14%)가 더해집니다. 본인이 내는 금액은 보수월액의 약 4.067%(3.595% + 0.472%)로, 월 400만원이면 본인과 회사가 각각 약 16만원입니다. 2027년에는 건강보험료율이 7.19%로 같고, 장기요양보험료는 건강보험료의 13.90%입니다.",
   },
   {
     q: "지역가입자 건강보험료는 어떻게 계산되나요?",
-    a: "지역가입자는 소득에는 직장과 동일한 정률(7.19%)을, 재산(기본공제 1억원)에는 점수제(점수당 211.5원, 2026년 기준)를 적용해 산정합니다. 자동차 부과 점수는 2024년 2월부터 전면 폐지됐습니다. 자영업·프리랜서·은퇴자에 해당하며, 통상 월 20~40만원 수준이지만 재산이 많으면 100만원 이상도 가능합니다.",
+    a: "지역가입자는 소득에는 직장과 동일한 정률(7.19%)을, 재산(기본공제 1억원)에는 점수제(점수당 211.5원, 2026년 기준)를 적용해 산정합니다. 자동차 부과 점수는 2024년 2월부터 전면 폐지됐습니다. 재산분은 재산 등급이 가장 높아도 월 약 56만원(장기요양보험료 포함)이고, 소득분은 여기에 따로 더해집니다.",
   },
   {
     q: "퇴직 후 건강보험료는 어떻게 되나요?",
@@ -50,7 +50,7 @@ const FAQS = [
   },
   {
     q: "임의계속가입은 무엇이고 왜 좋나요?",
-    a: "지역가입자가 된 뒤 처음 고지된 지역보험료의 납부기한부터 2개월 이내 신청하면 최대 36개월간 최근 12개월 평균 보수월액으로 계산한 보험료(본인 + 회사분 전액)를 내되 50%를 경감받아, 사실상 재직 때 본인부담분 수준으로 납부할 수 있습니다. 지역가입자 전환 시 보험료가 2~3배 뛰는 경우가 많아, 재산은 있는데 소득은 줄어든 은퇴자에게 절대적으로 유리합니다.",
+    a: "지역가입자가 된 뒤 처음 고지된 지역보험료의 납부기한부터 2개월 이내 신청하면 최대 36개월간 최근 12개월 평균 보수월액으로 계산한 보험료(본인 + 회사분 전액)를 내되 50%를 경감받아, 사실상 재직 때 본인부담분 수준으로 납부할 수 있습니다. 소득은 줄었지만 재산이 많은 은퇴자에게 유리한 경우가 많습니다. 신청 기한 안에 처음 받은 지역보험료 고지액과 비교해 보세요.",
   },
   {
     q: "본인부담상한제는 무엇인가요?",
@@ -117,8 +117,8 @@ export default function HealthInsuranceFee2026Page() {
           <p>
             <strong>직장가입자</strong>는 보수월액의 7.19%를 회사와 절반씩 분담하며, 부양가족은
             피부양자로 무료 등재됩니다. <strong>지역가입자</strong>는 자영업·프리랜서·은퇴자가
-            해당하며, 소득 정률(7.19%) + 재산 점수제로 산정해 단독 부담합니다(자동차 부과는 2024년 폐지). 동일 소득이라도
-            지역가입자 보험료가 1.5~2배 높은 경우가 일반적입니다.
+            해당하며, 소득 정률(7.19%) + 재산 점수제로 산정해 단독 부담합니다(자동차 부과는 2024년 폐지). 회사 분담이
+            없어 같은 소득이라도 부담이 더 큰 경우가 많습니다.
           </p>
 
           <h2 className="text-xl font-black text-navy dark:text-canvas-50 mt-10">
@@ -127,7 +127,7 @@ export default function HealthInsuranceFee2026Page() {
           <ol>
             <li><strong>피부양자 등재 (무료)</strong>: 가족 직장가입자에 등록. 단 연소득 2천만원 이하 + 재산세 과세표준 5.4억 이하 원칙.</li>
             <li><strong>임의계속가입 (직장 시절 수준)</strong>: 지역보험료 최초 고지 납부기한부터 2개월 이내 신청, 최대 36개월간 본인+회사분 절반 본인 부담. 재산은 있는데 소득 줄어든 은퇴자에게 유리.</li>
-            <li><strong>지역가입자 (점수 기반)</strong>: 위 둘 다 안 되면 자동 전환. 재산 많으면 매월 100만원+도 가능.</li>
+            <li><strong>지역가입자 (점수 기반)</strong>: 위 둘 다 안 되면 자동 전환. 재산분은 월 최대 약 56만원.</li>
           </ol>
 
           <h2 className="text-xl font-black text-navy dark:text-canvas-50 mt-10">
@@ -136,7 +136,7 @@ export default function HealthInsuranceFee2026Page() {
           <ul>
             <li><strong>비과세 식대 활용</strong>: 월 20만원 비과세는 보수월액에서 제외 → 건보료도 줄어듦 (연 약 9~10만원 절감)</li>
             <li><strong>피부양자 적극 등재</strong>: 무직·저소득 가족을 본인 피부양자로 등록</li>
-            <li><strong>임의계속가입 검토</strong>: 퇴직 직전 재산이 많다면 거의 무조건 유리</li>
+            <li><strong>임의계속가입 검토</strong>: 재산이 많다면 지역보험료와 비교</li>
             <li><strong>본인부담상한제 환급 확인</strong>: 의료비 부담 컸다면 다음해 8월 신청 환급</li>
           </ul>
         </section>
@@ -178,7 +178,7 @@ export default function HealthInsuranceFee2026Page() {
             </Link>
             <Link href="/health-insurance-2026" className="block p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors">
               <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">4월 건보료 정산 가이드</p>
-              <p className="text-xs text-muted-blue dark:text-canvas-300">작년 소득 기준 정산금</p>
+              <p className="text-xs text-muted-blue dark:text-canvas-300">전년도 보수 기준 정산금</p>
             </Link>
             <Link href="/national-pension-estimate-2026" className="block p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors">
               <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">국민연금 예상수령액</p>

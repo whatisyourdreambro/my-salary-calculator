@@ -156,7 +156,7 @@ describe("/year-end-tax-2027 — 개정 세법 블록·시즌 도구·질문형 
     expect(rows["신용카드 대중교통 사용분"].after).toContain("신용 15%·체크 30%");
     expect(rows["신용카드 추가공제 한도"].now).toBe("총급여 7천만원 이하 300만원·초과 200만원");
     expect(rows["신용카드 추가공제 한도"].after).toContain("200만원·100만원");
-    expect(rows["출산·입양 세액공제"].after).toContain("2026년 출산·입양은 이번 정산에서 그대로 공제");
+    expect(rows["출산·입양 세액공제"].after).toContain("2026년 출산·입양은 2026년 귀속 정산에서 그대로 공제");
     // 청년 나이는 시행령 몫 — 숫자로 단정하지 않는다
     expect(JSON.stringify(YEAR_END_REFORM_2027.rows)).not.toMatch(/34세|1,200만원/);
     const block = html.slice(html.indexOf('id="reform-2027-heading"'), html.indexOf('data-test="related"'));
