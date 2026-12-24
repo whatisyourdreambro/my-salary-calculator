@@ -30,6 +30,10 @@ python scripts/build-pages-og-atlas.py
 python scripts/build-pages-og-strips.py
 ```
 
+When only a card background changes (the brand mark or a fixed label), add
+`--templates-only` to both commands: the reviewed glyph data stays as it is and only
+the changed rows are appended to `pool.bin`.
+
 The first command rasterizes the pinned font at weight 700 and 36/64px, including
 all 11,172 modern Hangul syllables. The second derives independent byte-aligned
 `Z_FULL_FLUSH` DEFLATE segments. The build-time renderer
@@ -41,7 +45,7 @@ changing a pixel.
 
 The local unit tests independently inflate PNGs and verify dimensions, CRCs,
 numeric changes, input limits, prebuilt/fallback serving and the Worker import
-graph. The expanded arrays total 51,891,343 bytes and now exist only in the build
+graph. The expanded arrays total 52,207,323 bytes (2026-12-25) and now exist only in the build
 process. Until G2 they shipped as 40 binary Data modules (23,842,071 bytes) and
 were restored at every isolate start. The existing Pages API rejected an earlier
 raw package with a 25 MiB limit (code 8000101 on 2026-10-17), so package

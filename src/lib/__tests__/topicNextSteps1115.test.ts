@@ -61,7 +61,7 @@ describe("시즌·퇴직 계산기 6곳 (SEASONA calc ideas[6])", () => {
     const html = renderToStaticMarkup(createElement(TopicNextSteps, { path: "/calc/vacation-pay" }));
     expect(html).toContain('data-msy-module="topic-next-steps"');
     for (const href of CALC_ROWS["/calc/vacation-pay"]) expect(html).toContain(`href="${href}"`);
-    expect(renderToStaticMarkup(createElement(TopicNextSteps, { path: "/calc/kia-bonus" }))).toBe("");
+    expect(renderToStaticMarkup(createElement(TopicNextSteps, { path: "/calc/bmi-quick" }))).toBe("");
   });
 });
 

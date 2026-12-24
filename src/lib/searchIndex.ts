@@ -38,7 +38,7 @@ const seasonPages: SearchEntry[] = [
  // 2026-07-16 — 7월 시즌: 2027 최저임금 의결·세법개정안 선점 + 기존 미등록 갭(최저임금 2026) 해소
  { title: "2027 최저임금 10,700원 확정", href: "/minimum-wage-2027", category: "시즌", description: "+3.7% 인상, 월 2,236,300원 환산", priority: 1 },
  { title: "2026 최저임금 (현행)", href: "/minimum-wage-2026", category: "시즌", description: "시급 10,320원·월 2,156,880원", priority: 2 },
- { title: "2026 세법개정안 확정 발표", href: "/tax-reform-2026", category: "시즌", description: "8월 3일 발표·과표 유지, 공제 확대", priority: 2 },
+ { title: "2026 세법개정안 국회 통과", href: "/tax-reform-2026", category: "시즌", description: "2027년 적용·과표 유지, 공제 변경", priority: 2 },
  { title: "2026 종합소득세 신고 가이드", href: "/year-end-tax-2026", category: "시즌", description: "5월 프리랜서·N잡러" },
  { title: "2026 건강보험료 정산", href: "/health-insurance-2026", category: "시즌", description: "4월 정산·분납·환급" },
  { title: "2026 연말정산 + 성과급", href: "/year-end-tax-settlement-2026", category: "시즌", description: "12월 근로자 절세" },
@@ -86,7 +86,7 @@ const seasonPages: SearchEntry[] = [
  { title: "2026 경찰 봉급표", href: "/police-pay-2026", category: "시즌", description: "순경 1호봉 213만원부터 계급별 호봉표", priority: 2 },
  { title: "2026 소방관 봉급표", href: "/firefighter-pay-2026", category: "시즌", description: "소방사 1호봉 213만원부터 계급별 호봉표", priority: 2 },
  { title: "2026 공무원 봉급표", href: "/civil-servant-pay-2026", category: "시즌", description: "9급 1호봉 213만원·직급별 봉급표", priority: 1 },
- { title: "2027 공무원 봉급표 — 인상 전망과 확정 일정", href: "/civil-servant-pay-2027", category: "시즌", description: "예산안과 확정 봉급표의 차이·9급~5급 예상 월급", priority: 1 },
+ { title: "2027 공무원 봉급표 — 인상 전망과 확정 일정", href: "/civil-servant-pay-2027", category: "시즌", description: "통과된 예산 3.9% 적용·9급~5급 예상 월급", priority: 1 },
  // 2026-08-31 — R2 신규 8건 (연말정산 시즌 패키지·뉴스 트리거·이직)
  { title: "맞벌이 연말정산 몰아주기 계산기", href: "/calc/dual-income-year-end", category: "계산기", description: "자녀공제·의료비 귀속 시나리오별 부부 합산 세액 비교", priority: 1 },
  { title: "기부금 세액공제 계산기", href: "/donation-tax-credit-2026", category: "계산기", description: "정치자금·고향사랑 전액공제·종교 10% 한도·10년 이월", priority: 1 },
@@ -97,8 +97,8 @@ const seasonPages: SearchEntry[] = [
  { title: "이직 오퍼 실수령 비교", href: "/calc/offer-compare", category: "계산기", description: "오퍼 최대 10개 세후 월 실수령 순위 비교", priority: 2 },
  { title: "2027 4대보험 요율표", href: "/social-insurance-rates-2027", category: "시즌", description: "국민연금 10% 확정 — 내 월급 공제 변화", priority: 2 },
  // 2026-09-02 전면 최적화 (운영자 지시) — 헤더 검색 미등재 갭: 9월 시즌·연말정산 허브·전용 계산기 페이지 (제목·설명은 각 페이지 메타 기준)
- { title: "추석 상여금 2026 — 평균 지급액·세금 총정리", href: "/chuseok-bonus-2026", category: "시즌", description: "기업 규모별 평균·지급 의무·떡값 과세·연휴 근무수당", priority: 1 },
- { title: "명절 상여금 세금 계산기", href: "/calc/holiday-bonus", category: "계산기", description: "추석·설 상여금 세후 실수령 즉시 계산", priority: 1 },
+ { title: "추석 상여금 2026 — 평균 지급액·세금 총정리", href: "/chuseok-bonus-2026", category: "시즌", description: "기업 규모별 평균·지급 의무·떡값 과세·연휴 근무수당", priority: 2 },
+ { title: "명절 상여금 세금 계산기", href: "/calc/holiday-bonus", category: "계산기", description: "설 상여금·추석 세후 실수령 즉시 계산", priority: 1 },
  { title: "연말정산 2027 총정리 허브", href: "/year-end-tax-2027", category: "시즌", description: "2026년 귀속 — 일정·계산기·단계별 로드맵", priority: 1 },
  { title: "홈택스 연말정산 미리보기 이용법", href: "/year-end-tax-preview", category: "시즌", description: "오픈 시점·절차·확인 포인트", priority: 2 },
  { title: "중도퇴사자 연말정산", href: "/year-end-tax-mid-resign", category: "시즌", description: "퇴사 후 환급 방법·이직 합산·경정청구", priority: 2 },
@@ -166,7 +166,7 @@ const toolPages: SearchEntry[] = [
  { title: "할부 이자 계산기", href: "/tools/finance/installment", category: "계산기", description: "신용카드·캐피탈·카드론" },
  { title: "부가세(VAT) 계산기", href: "/tools/finance/vat", category: "계산기" },
  { title: "CAGR(연평균 성장률) 계산기", href: "/tools/finance/cagr", category: "계산기" },
- { title: "퍼센트 계산기 & 단위 변환기", href: "/tools/math", category: "도구", description: "할인율·증감율·기본 환산" },
+ { title: "퍼센트 계산기 & 단위 변환기", href: "/tools/math", category: "도구", description: "할인율·증감률·기본 환산" },
  { title: "N빵 계산기 (Dutch Pay)", href: "/tools/life/dutch-pay", category: "도구" },
  { title: "유류비 계산기", href: "/tools/life/fuel-cost", category: "도구" },
  { title: "구독 서비스 비용 계산기", href: "/tools/life/subscription", category: "도구", description: "월 구독료 총합 분석" },

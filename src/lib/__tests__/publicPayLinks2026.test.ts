@@ -20,7 +20,7 @@ describe("공무원 봉급 묶음 추천 (PT-09)", () => {
 
   it("2027 카드는 예산안 기준 예상으로만 쓰고, 아이콘은 RelatedCalculators ICON_MAP 안, 목적지는 실재 라우트", () => {
     const items = CATEGORY_RECOMMENDATIONS.publicPay;
-    expect(items.find((i) => i.path === "/civil-servant-pay-2027")?.description).toBe("예산안 기준 예상 월급·확정 일정");
+    expect(items.find((i) => i.path === "/civil-servant-pay-2027")?.description).toBe("3.9% 기준 예상 월급·확정 일정");
     const src = readFileSync("src/components/RelatedCalculators.tsx", "utf8");
     const iconMap = /const ICON_MAP[^{]*\{([\s\S]*?)\};/.exec(src)![1];
     for (const i of items) {

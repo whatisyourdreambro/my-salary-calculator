@@ -170,7 +170,7 @@ export const hubs: Hub[] = [
         links: [
           { label: "취득세 계산기", href: "/tools/real-estate/acquisition-tax", desc: "주택 취득세 계산" },
           { label: "부동산 보유세 (재산세+종부세)", href: "/property-holding-tax-2026", desc: "7·9·12월 보유세 통합 산출", },
-          { label: "부동산 양도세", href: "/calc/real-estate-capital-gains-quick", desc: "1주택 비과세 vs 일반 양도" },
+          { label: "부동산 양도세", href: "/calc/real-estate-capital-gains-quick", desc: "보유기간별 일반 양도세" },
           { label: "종합부동산세", href: "/calc/comprehensive-property-tax-quick", desc: "공시가 합계로 종부세 산출" },
           { label: "재산세 계산", href: "/calc/property-tax-quick", desc: "공시가격 기준 주택 재산세" },
         ],
@@ -199,7 +199,7 @@ export const hubs: Hub[] = [
       {
         heading: "이사·매매 부대비용",
         links: [
-          { label: "이사 비용 추정", href: "/calc/moving-cost-quick", desc: "평수·이사 종류별 평균 비용" },
+          { label: "이사 비용 추정", href: "/calc/moving-cost-quick", desc: "평수·평당 단가로 추정" },
           { label: "단기 매매 부대비용", href: "/calc/real-estate-flip-cost", desc: "매매 시 모든 부대비용 합산" },
           { label: "평·제곱미터 변환", href: "/calc/area-conversion", desc: "1평 ≈ 3.3058㎡ 환산" },
         ],
@@ -231,7 +231,7 @@ export const hubs: Hub[] = [
         heading: "연말정산 준비",
         links: [
           { label: "연말정산 계산기", href: "/year-end-tax", desc: "환급·추가납부 종합 계산" },
-          { label: "연말정산 체크리스트", href: "/year-end-tax-checklist", desc: "12/31 마감 전 40+ 항목 점검" },
+          { label: "연말정산 체크리스트", href: "/year-end-tax-checklist", desc: "회사 제출 전 40+ 항목 점검" },
           { label: "12월 연말정산 가이드", href: "/year-end-tax-settlement-2026", desc: "성과급 절세·시즌 전략" },
           { label: "중도퇴사 연말정산", href: "/year-end-tax-mid-resign", desc: "퇴사·이직자 정산 방법" },
           { label: "신용카드 공제 계산기", href: "/credit-card-deduction-2026", desc: "결제수단별 정밀 계산" },
@@ -368,7 +368,7 @@ export const hubs: Hub[] = [
       {
         heading: "보장성 보험 — 필요 보장액 계산",
         links: [
-          { label: "생명보험 필요 보장액", href: "/calc/life-insurance-needs", desc: "부양가족 비용 합계로 적정 보장액" },
+          { label: "생명보험 필요 보장액", href: "/calc/life-insurance-needs", desc: "연 소득·부양 기간으로 추정" },
           { label: "암보험 권장 보장액", href: "/calc/cancer-insurance-needs", desc: "진단·수술·항암 치료비 추정" },
           { label: "어린이보험 권장", href: "/calc/child-insurance-needs", desc: "0~30세 보장 어린이종합보험" },
         ],
@@ -376,9 +376,9 @@ export const hubs: Hub[] = [
       {
         heading: "재산·일상 보험",
         links: [
-          { label: "자동차보험 견적 추정", href: "/calc/auto-insurance-quick", desc: "차종·연령·경력별 평균 보험료" },
+          { label: "자동차보험 견적 추정", href: "/calc/auto-insurance-quick", desc: "차량가·운전자 나이로 추정" },
           { label: "화재보험 보장 한도", href: "/calc/fire-insurance-quick", desc: "주택 가격 기준 보장 한도" },
-          { label: "여행자 보험 권장", href: "/calc/travel-insurance-quick", desc: "여행 일수·국가별 보험료" },
+          { label: "여행자 보험 권장", href: "/calc/travel-insurance-quick", desc: "여행 일수 × 1일 보험료" },
           { label: "반려동물 보험료", href: "/calc/pet-insurance-quick", desc: "강아지·고양이 월 보험료 추정" },
         ],
       },
@@ -501,7 +501,7 @@ export const hubs: Hub[] = [
           { label: "결혼 평균 비용", href: "/calc/wedding-cost-quick", desc: "예식·예단·신혼집 합산" },
           { label: "자녀 양육비 1년차", href: "/calc/baby-yearly-cost", desc: "출산·기저귀·분유 합산" },
           { label: "교육비 19년 누적", href: "/calc/education-cost-cumulative", desc: "유치원~대학 누적 교육비" },
-          { label: "어린이집 보육료", href: "/calc/childcare-fee", desc: "유형·시간별 월 보육료" },
+          { label: "어린이집 보육료", href: "/calc/childcare-fee", desc: "보육료 - 정부 지원금" },
           { label: "양육비 산정", href: "/calc/alimony-quick", desc: "자체 비율에 따른 참고 금액" },
           { label: "육아휴직 급여 계산기", href: "/parental-leave", desc: "월 급여별 육아휴직 수령액" },
         ],

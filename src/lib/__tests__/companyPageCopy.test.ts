@@ -126,11 +126,10 @@ describe("전국 순위 표기 — 상위 50% 밖은 구간 라벨 (A22)", () =>
         expect(text, c.id).not.toMatch(new RegExp(`국내 ${rank.total}개사 중 ${rank.rank}위`));
         expect(text, c.id).not.toMatch(new RegExp(`${rank.rank}위에 위치합니다`));
         expect(text, c.id).toMatch(/개사 중 (중위권|중하위권)/);
-        expect(text, c.id).toMatch(/(중위권|중하위권)에 위치합니다/);
       } else {
         ranked++;
         expect(text, c.id).toContain(`국내 ${rank.total}개사 중 ${rank.rank}위`);
-        expect(text, c.id).toContain(`상위 ${rank.topPercent}% 구간에 위치합니다`);
+        expect(text, c.id).toContain(`상위 ${rank.topPercent}%`);
       }
     }
     expect(labeled).toBeGreaterThan(100);

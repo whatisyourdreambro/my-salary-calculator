@@ -153,7 +153,7 @@ export const BONUS_CALCS: BonusCalcEntry[] = [
     company: "HD현대중공업",
     companyId: "hd-hyundai-heavy",
     sector: "자동차·중공업·철강",
-    hook: "2025년 600% · 2026 타결 200%+1,150만",
+    hook: "2025년 638% · 2026 타결 200%+1,150만",
     seasonLabel: "연초 지급",
   },
   {

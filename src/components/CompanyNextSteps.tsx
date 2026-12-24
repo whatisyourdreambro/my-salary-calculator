@@ -28,6 +28,13 @@ const SOURCE_LABEL: Record<DisclosureSource, string> = {
 
 const HEADING_CLASS = "text-lg font-black text-navy dark:text-canvas-50 mb-3";
 
+/** 합병·통합 전 회사 단위로 낸 공시라는 안내 (COMPANY-01·14) */
+const DISCLOSURE_SCOPE_NOTES: Record<string, string> = {
+  asiana: "아시아나항공은 2026년 12월 대한항공에 흡수합병됐습니다. 이 페이지의 공시 평균은 2025 사업연도, 합병 전 값입니다.",
+  "korean-air": "대한항공은 2026년 12월 아시아나항공을 흡수합병했습니다. 이 페이지의 공시 평균은 2025 사업연도, 합병 전 값입니다.",
+  korail: "한국철도공사는 2026년 9월부터 SR과 통합 운영합니다. 이 페이지의 공시 초임과 평균은 통합 전 값입니다.",
+};
+
 export default function CompanyNextSteps({ jobs, groups }: { jobs: CompanyJobsMap; groups: string[] }) {
   const pathname = usePathname();
   const content = useMemo(() => resolveCompanyNextSteps(pathname, jobs, groups), [pathname, jobs, groups]);
@@ -46,6 +53,9 @@ export default function CompanyNextSteps({ jobs, groups }: { jobs: CompanyJobsMa
       aria-label={content.kind === "company" ? "비교·성과급·순위 바로가기" : "공시 평균연봉과 다른 비교"}
       className="mx-auto my-10 max-w-5xl space-y-8 px-4 sm:px-6 lg:px-8"
     >
+      {content.kind === "company" && DISCLOSURE_SCOPE_NOTES[content.company.id] && (
+        <p className="text-sm leading-6 text-muted-blue dark:text-canvas-300">{DISCLOSURE_SCOPE_NOTES[content.company.id]}</p>
+      )}
       {content.kind === "compare" && content.table && <DisclosedTable companies={content.table} />}
       {content.links.length > 0 && (
         <div>

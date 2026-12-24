@@ -71,7 +71,7 @@ export const navConfig: NavItem[] = [
    { name: "삼성SDI 성과급", href: "/calc/samsung-sdi-bonus", description: "OPI 0~48% + TAI (배터리 캐즘 반영)" },
    { name: "LG화학 성과급", href: "/calc/lg-chem-bonus", description: "PS(0~850%) + PI(고정 200%)" },
    { name: "네이버 성과급·RSU", href: "/calc/naver-bonus", description: "PI 10~40% + 자사주 RSU" },
-   { name: "카카오 성과급·RSU", href: "/calc/kakao-bonus", description: "PI + RSU 47만주 + 격려금 100만" },
+   { name: "카카오 성과급·RSU", href: "/calc/kakao-bonus", description: "PI · RSU 47만주 · 격려금 300만" },
    { name: "셀트리온 성과급", href: "/calc/celltrion-bonus", description: "연봉의 최대 50~53% 시나리오" },
    { name: "현대로템 성과급", href: "/calc/hyundai-rotem-bonus", description: "450% + 1,620만 타결안 계산" },
    { name: "일반 성과급 세금 계산기", href: "/tools/finance/bonus", description: "회사 무관 보너스 세후 실수령", badge: "MUST" },

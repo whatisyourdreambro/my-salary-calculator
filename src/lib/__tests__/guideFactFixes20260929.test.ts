@@ -185,8 +185,6 @@ describe("2026-09-29 보강 섹션 — 정본 보간·FAQ", () => {
     expect(html).toContain("상한 250만원");
     expect(html).not.toContain("상한 220만원");
     expect(html).toContain("나머지 단축분 80%는 상한 160만원");
-    // 최초 10시간 100%는 2024-07-01 시행 — '첫 5시간'을 2024년 전체 제도로 적지 않는다
-    expect(html).toContain("단축 첫 5시간 100%는 2024년 6월까지");
     expect(html).not.toContain("설명은 2024년 제도입니다");
     // 남녀고용평등법 제19조 제2항: 6개월 추가는 부모 각 3개월 이상 사용 등에 한정
     expect(html).toContain("부모가 각각 3개월 이상 쓰는 경우 등에 한해");

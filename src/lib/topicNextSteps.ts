@@ -16,7 +16,11 @@ const destinations: Record<string, Omit<TopicLink, 'href'>> = {
   '/year-end-tax-settlement-2026': { title: '2026 연말정산 준비', description: '급여·상여금과 공제 항목을 정리해 연말정산 준비에 연결하세요.' },
   '/chuseok-bonus-2026': { title: '명절 상여금의 세금과 지급 기준', description: '명절 상여금을 받았을 때 급여·세금 처리와 사용 계획을 함께 확인하세요.' },
   '/public-institutions': { title: '공공기관 연봉 비교', description: '공무원 보수와 구분해 공공기관의 공시 연봉·채용 조건을 비교하세요.' },
-  '/civil-servant-pay-2027': { title: '2027 공무원 봉급 전망', description: '확정 봉급표와 전망치를 구분하고 공직 소득 계획의 가정을 확인하세요.' },
+  '/civil-servant-pay-2027': { title: '2027 공무원 봉급 전망', description: '통과된 예산 3.9%를 적용한 9급~5급 예상 월급을 확인하세요.' },
+  '/civil-servant-pay-2026': { title: '2026 공무원 봉급표', description: '일반직 9급~5급의 2026년 확정 봉급을 호봉별로 확인하세요.' },
+  '/teacher-pay-2026': { title: '2026 교사 호봉표', description: '유치원·초등·중등 교원의 2026년 호봉별 월급을 확인하세요.' },
+  '/police-pay-2026': { title: '2026 경찰 봉급표', description: '순경부터 계급·호봉별 2026년 월급을 확인하세요.' },
+  '/firefighter-pay-2026': { title: '2026 소방 봉급표', description: '소방사부터 계급별 2026년 월급과 수당을 확인하세요.' },
   '/insights': { title: '연봉 데이터 인사이트', description: '개인 계산 결과를 직무·기업·지역별 연봉 자료와 비교해보세요.' },
   '/terms': { title: '계산 결과의 이용 기준', description: '참고용 계산의 범위와 이용 조건을 확인한 뒤 실제 급여·금융 계약과 대조하세요.' },
   '/tools/finance': { title: '금융·세금 도구 모음', description: '복리·상여금·퇴직금 등 다음 계산에 필요한 금융 도구를 고르세요.' },
@@ -27,6 +31,8 @@ const destinations: Record<string, Omit<TopicLink, 'href'>> = {
   '/calc/january-bonus': { title: '13월의 월급 시뮬레이터', description: '신용카드·IRP·의료비 공제를 넣어 연말정산 환급·추가 납부 예상액을 확인하세요.' },
   '/year-end-tax-2027': { title: '연말정산 2027 총정리', description: '2026년 귀속 연말정산 일정과 계산기·체크리스트를 단계별 순서로 확인하세요.' },
   '/calc/bonus-calculators': { title: '회사별 성과급 계산기 모음', description: '삼성전자·SK하이닉스·현대차 등 회사별 지급 방식에 맞춘 성과급 계산기를 고르세요.' },
+  '/calc/holiday-bonus': { title: '설·추석 상여금 계산기', description: '명절 상여금에서 빠지는 세금과 4대보험, 실제로 받는 금액을 계산해 보세요.' },
+  '/calc/year-end-bonus-tax': { title: '연말 보너스 세금 계산기', description: '보너스가 어느 해의 소득이 되는지에 따라 세금과 실수령액이 얼마나 달라지는지 비교하세요.' },
   '/unemployment-benefit': { title: '실업급여 계산기', description: '퇴사 뒤 받을 구직급여의 예상 금액과 지급 일수, 신청 조건을 확인하세요.' },
   '/tools/finance/irp': { title: 'IRP·연금저축 세액공제 계산기', description: '연금계좌 납입액에 따른 세액공제 예상액을 연 900만원 한도 기준으로 계산하세요.' },
   '/tools/finance/severance': { title: '퇴직금 세금 계산기', description: '근속연수공제와 환산급여공제를 반영해 퇴직소득세를 계산하고 IRP 이연 효과도 확인하세요.' },
@@ -45,6 +51,9 @@ const destinations: Record<string, Omit<TopicLink, 'href'>> = {
   '/calc/sk-hynix-bonus': { title: 'SK하이닉스 성과급 계산기', description: '영업이익과 연봉을 넣어 PS·PI 성과급의 세전·세후 예상액을 계산하세요.' },
 };
 
+// 회사 성과급 계산기 공통 다음 단계 (2026-12-25 REV-10) — 회사 연봉·같은 업종 성과급은 BonusNextLinks 가 이미 링크하므로 겹치지 않는 곳만.
+const COMPANY_BONUS_NEXT = ['/calc/bonus-calculators', '/calc/year-end-bonus-tax', '/year-end-tax-2027'] as const;
+
 export const TOPIC_NEXT_STEPS: Record<string, readonly string[]> = {
   '/money-check': ['/calc/2026-year', '/tips', '/hub', '/terms'],
   '/tips': ['/money-check', '/calc/2026-year', '/hub', '/hub/fire'],
@@ -61,10 +70,31 @@ export const TOPIC_NEXT_STEPS: Record<string, readonly string[]> = {
   // 2026-11-15 SEASONA(감사 lib ideas[3]): 11~2월에 첫 카드가 끝난 추석 시즌으로 가던 것을 이번 연말정산 쪽으로 — 상자는 이 쪽의
   // 마지막 광고(MultiplexAd) 뒤라 광고 위 변화 없음. 화면 수정일(PublishedMeta 2026-10-19, 광고 위)은 그대로 둔다.
   '/year-end-tax-settlement-2026': ['/year-end-tax-2027', '/year-end-tax-checklist', '/money-check'],
-  '/chuseok-bonus-2026': ['/calc/bonus-home-plan', '/year-end-tax-settlement-2026', '/tips'],
+  '/chuseok-bonus-2026': ['/calc/holiday-bonus', '/calc/bonus-home-plan', '/year-end-tax-2027'],
   '/calc/samsung-bonus': ['/calc/bonus-home-plan', '/year-end-tax-settlement-2026'],
   // 2026-11-15 SEASONA(감사 components ideas[6]): SK하이닉스 성과급 계산기 — calc/layout 의 모든 광고 뒤. 목적지 제목·설명은 위 SEASONA 묶음 것을 쓴다.
   '/calc/sk-hynix-bonus': ['/calc/bonus-home-plan', '/calc/bonus-calculators', '/year-end-tax-2027'],
+  '/calc/celltrion-bonus': COMPANY_BONUS_NEXT,
+  '/calc/doosan-enerbility-bonus': COMPANY_BONUS_NEXT,
+  '/calc/gs-caltex-bonus': COMPANY_BONUS_NEXT,
+  '/calc/hanwha-aerospace-bonus': COMPANY_BONUS_NEXT,
+  '/calc/hd-hyundai-bonus': COMPANY_BONUS_NEXT,
+  '/calc/hyundai-bonus': COMPANY_BONUS_NEXT,
+  '/calc/hyundai-mobis-bonus': COMPANY_BONUS_NEXT,
+  '/calc/hyundai-rotem-bonus': COMPANY_BONUS_NEXT,
+  '/calc/kakao-bonus': COMPANY_BONUS_NEXT,
+  '/calc/kepco-bonus': COMPANY_BONUS_NEXT,
+  '/calc/kia-bonus': COMPANY_BONUS_NEXT,
+  '/calc/lg-chem-bonus': COMPANY_BONUS_NEXT,
+  '/calc/lg-display-bonus': COMPANY_BONUS_NEXT,
+  '/calc/lg-energy-bonus': COMPANY_BONUS_NEXT,
+  '/calc/naver-bonus': COMPANY_BONUS_NEXT,
+  '/calc/posco-bonus': COMPANY_BONUS_NEXT,
+  '/calc/s-oil-bonus': COMPANY_BONUS_NEXT,
+  '/calc/samsung-biologics-bonus': COMPANY_BONUS_NEXT,
+  '/calc/samsung-display-bonus': COMPANY_BONUS_NEXT,
+  '/calc/samsung-sdi-bonus': COMPANY_BONUS_NEXT,
+  '/calc/sk-innovation-bonus': COMPANY_BONUS_NEXT,
   // 2026-11-15 SEASONA(감사 calc ideas[6]): calc/layout 이 모든 광고(InArticleAd·쿠팡·HomeTopAd) 뒤에 그리는 상자 — 광고 위 변화 없음.
   // 키를 더하면 PAGE_LINK_REVIEW_PATHS 에도 들어가 사이트맵 날짜 하한이 2026-10-19 가 된다 — 통합 원장 단계가 실제 수정일(2026-11-15)로 올린다.
   '/calc/year-end-bonus-tax': ['/calc/january-bonus', '/year-end-tax-2027', '/calc/bonus-calculators'],
@@ -73,7 +103,7 @@ export const TOPIC_NEXT_STEPS: Record<string, readonly string[]> = {
   '/calc/vacation-pay': ['/calc/annual-leave-days', '/calc/ordinary-wage', '/tools/finance/severance'],
   '/calc/severance-vs-pension': ['/tools/finance/severance', '/tools/finance/irp', '/calc/voluntary-retirement'],
   '/calc/smb-income-tax-break': ['/year-end-tax-2027', '/year-end-tax', '/calc/dependent-check'],
-  '/civil-servant-pay-2027': ['/public-institutions', '/hub/career'],
+  '/civil-servant-pay-2027': ['/civil-servant-pay-2026', '/teacher-pay-2026', '/police-pay-2026', '/firefighter-pay-2026'],
   // 2026-11-15 SEASONA(감사 lib ideas[3]): 절세 허브 — hub/[id] 쪽의 마지막 광고(MultiplexAd) 뒤 상자. 허브 본문 목록에 없는 시즌 쪽만.
   '/hub/tax-saving': ['/year-end-tax-2027', '/social-insurance-rates-2027', '/table/2027/monthly'],
   '/public-institutions': ['/civil-servant-pay-2027', '/insights', '/hub/career'],

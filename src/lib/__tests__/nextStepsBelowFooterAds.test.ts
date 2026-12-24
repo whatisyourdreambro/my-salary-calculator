@@ -175,8 +175,8 @@ describe("계산기 10종: 이어서 확인할 내용 상자는 calc/layout 광�
     expect(hrefs(sliceBox(html, TOPIC_BOX, TRUST_NOTE))).toEqual(expected);
   });
 
-  // 2026-11-15 SEASONA: /calc/sk-hynix-bonus 는 행이 생겨 위 목록으로 옮겼고, 맵에 없는 회사 계산기 예로 /calc/kia-bonus 를 둔다
-  it.each(["/calc", "/calc/kia-bonus", "/calc/bmi-quick", "/calc/samsung-bonus/extra"])("%s: 맵에 없는 경로는 상자 없음", (path) => {
+  // 2026-11-15 SEASONA: /calc/sk-hynix-bonus 는 행이 생겨 위 목록으로 옮겼고, 2026-12-25: 회사 계산기 21곳에도 행이 생겨 맵에 없는 예는 간단 계산기로 둔다
+  it.each(["/calc", "/calc/percent-quick", "/calc/bmi-quick", "/calc/samsung-bonus/extra"])("%s: 맵에 없는 경로는 상자 없음", (path) => {
     expect(renderAt(path, CalcLayout)).not.toContain(TOPIC_BOX);
   });
 });

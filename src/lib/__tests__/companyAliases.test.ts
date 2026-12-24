@@ -158,11 +158,13 @@ const B3_VARIANTS: Record<string, string[]> = {
 const N2_DATA_08: Record<string, string[]> = {
   "lotte-global-logistics": ["롯데택배"],
 };
-/** COMPANY-26 (2026-12-25) — 새 사명·실제 사명 3곳 */
+/** COMPANY-26 (2026-12-25) — 새 사명·실제 사명 5곳 */
 const COMPANY_26: Record<string, string[]> = {
   "dgb-financial": ["iM금융지주", "아이엠금융지주"],
   "hd-hyundai-infracore": ["HD건설기계"],
   "hyundai-lifeway": ["HD현대에너지솔루션"],
+  "sbi-savings-bank": ["교보SBI저축은행"],
+  koroad: ["한국도로교통공단"],
 };
 const RELANDED: Record<string, string[]> = {
   ...W3F,
@@ -189,13 +191,15 @@ const NAME_KO: Record<string, string> = {
   "dgb-financial": "DGB금융지주",
   "hd-hyundai-infracore": "HD현대인프라코어",
   "hyundai-lifeway": "현대에너지솔루션스",
+  "sbi-savings-bank": "SBI저축은행",
+  koroad: "도로교통공단",
 };
 const narrativeOf = (c: CompanyProfile) => renderToStaticMarkup(createElement(CompanyNarrative, { company: c }));
 
 describe("RL-03 재착지 목록 — W3-F 2곳 + R6-09 사명 변경 5곳 + B3 4곳 (화면 비노출)", () => {
-  it("목록이 정확히 이 15곳(RL-03 11곳 + N2-data-08 1곳 + COMPANY-26 3곳)·이 값이다 (별칭 공변량 id 집합 — docs/analytics-measurement.md L10' 절 ②)", () => {
+  it("목록이 정확히 이 17곳(RL-03 11곳 + N2-data-08 1곳 + COMPANY-26 5곳)·이 값이다 (별칭 공변량 id 집합 — docs/analytics-measurement.md L10' 절 ②)", () => {
     expect(companySearchAliases).toEqual(RELANDED);
-    expect(Object.keys(companySearchAliases)).toHaveLength(15);
+    expect(Object.keys(companySearchAliases)).toHaveLength(17);
   });
 
   it("회사명(name.ko·H1)은 그대로다", () => {

@@ -103,8 +103,8 @@ export const CATEGORY_RECOMMENDATIONS: Record<string, RelatedItem[]> = {
  ],
  insurance: [
  { path: "/hub/insurance", title: "보험 점검 허브", description: "보장액·보험료 계산기 모음", icon: "Heart" },
- { path: "/calc/life-insurance-needs", title: "생명보험 필요 보장액", description: "부양가족 기준 적정 보장액", icon: "Heart" },
- { path: "/calc/auto-insurance-quick", title: "자동차보험 견적", description: "차종·연령별 평균 보험료", icon: "Calculator" },
+ { path: "/calc/life-insurance-needs", title: "생명보험 필요 보장액", description: "연 소득 × 부양 기간", icon: "Heart" },
+ { path: "/calc/auto-insurance-quick", title: "자동차보험 견적", description: "차량가·나이로 추정", icon: "Calculator" },
  { path: "/health-insurance-fee-2026", title: "건강보험료 계산기", description: "직장/지역 가입자 본인 부담", icon: "Heart" },
  { path: "/health-insurance-2026", title: "건강보험료 정산 안내", description: "4월 추가납부·환급 이해", icon: "Heart" },
  ],
@@ -125,7 +125,7 @@ export const CATEGORY_RECOMMENDATIONS: Record<string, RelatedItem[]> = {
  // 새 내부 링크가 생기게 한다. 2027 은 국회 의결·보수규정 개정 전이라 '예산안 기준 예상'으로만 쓴다
  // (1월 확정 봉급표가 나오면 설명을 확정 문구로 바꿀 것).
  publicPay: [
- { path: "/civil-servant-pay-2027", title: "2027 공무원 봉급표", description: "예산안 기준 예상 월급·확정 일정", icon: "TrendingUp" },
+ { path: "/civil-servant-pay-2027", title: "2027 공무원 봉급표", description: "3.9% 기준 예상 월급·확정 일정", icon: "TrendingUp" },
  { path: "/calc/civil-servant-net-pay", title: "공무원 월급 실수령액 계산기", description: "기여금·건보·소득세 뺀 세후 월급", icon: "Calculator" },
  { path: "/teacher-pay-2026", title: "교사 호봉표 2026", description: "유·초·중등 교원 호봉별 월급", icon: "Users" },
  { path: "/police-pay-2026", title: "경찰 봉급표 2026", description: "순경~경감 계급·호봉별 월급", icon: "Briefcase" },
