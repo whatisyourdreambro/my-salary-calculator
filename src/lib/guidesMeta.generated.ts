@@ -102,7 +102,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 64000,
   "lang": "ko",
-  "contentChars": 5215
+  "contentChars": 5186
  },
  {
   "slug": "annual-leave-allowance",
@@ -118,7 +118,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 55000,
   "lang": "ko",
-  "contentChars": 5112
+  "contentChars": 5103
  },
  {
   "slug": "bonus-tax-rate",
@@ -172,7 +172,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-25",
   "views": 32000,
   "lang": "ko",
-  "contentChars": 5151
+  "contentChars": 5144
  },
  {
   "slug": "year-end-tax-2026",
@@ -189,7 +189,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 200000,
   "lang": "ko",
-  "contentChars": 5436
+  "contentChars": 5431
  },
  {
   "slug": "comprehensive-income-tax",
@@ -205,7 +205,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 110000,
   "lang": "ko",
-  "contentChars": 5526
+  "contentChars": 5525
  },
  {
   "slug": "gift-tax-exemption",
@@ -254,7 +254,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 60000,
   "lang": "ko",
-  "contentChars": 5053
+  "contentChars": 5026
  },
  {
   "slug": "cash-receipt-guide",
@@ -755,7 +755,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 60000,
   "lang": "ko",
-  "contentChars": 5055
+  "contentChars": 5044
  },
  {
   "slug": "economic-freedom-fire",
@@ -787,7 +787,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 41000,
   "lang": "ko",
-  "contentChars": 5098
+  "contentChars": 5076
  },
  {
   "slug": "split-accounts",
