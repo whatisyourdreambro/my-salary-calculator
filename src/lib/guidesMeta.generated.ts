@@ -21,7 +21,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-25",
   "views": 150234,
   "lang": "ko",
-  "contentChars": 5582
+  "contentChars": 5564
  },
  {
   "slug": "salary-negotiation-secret",
@@ -70,7 +70,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 85000,
   "lang": "ko",
-  "contentChars": 5044
+  "contentChars": 5027
  },
  {
   "slug": "severance-pay-guide",
@@ -86,7 +86,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 76000,
   "lang": "ko",
-  "contentChars": 5017
+  "contentChars": 4996
  },
  {
   "slug": "overtime-pay-calculation",
@@ -985,7 +985,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "job-change-salary-jump-2026",
   "title": "이직으로 연봉 30% 점프하는 법: 이직 타이밍과 직군별 인상률",
-  "description": "이직 시 연봉 통념 인상률 15~30%, 직군별 인상폭, 3년차·5년차 골든타임. 카운터오퍼 vs 새 회사 결정법.",
+  "description": "이직 시 연봉 인상률 15~30%, 직군별 인상폭, 3년차·5년차 골든타임. 카운터오퍼 vs 새 회사 결정법.",
   "category": "커리어",
   "tags": [
    "이직",
@@ -1539,7 +1539,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2175
+  "contentChars": 2167
  },
  {
   "slug": "child-education-tax-strategy",
@@ -1556,12 +1556,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-22",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2697
+  "contentChars": 2677
  },
  {
   "slug": "vat-filing-2026",
   "title": "부가가치세(VAT) 신고 완벽 가이드: 일반과세자·간이과세자 차이",
-  "description": "1·4·7·10월 분기 부가세 신고, 일반과세자 vs 간이과세자 선택 기준, 간이→일반 자동 전환 시점.",
+  "description": "1·7월 부가세 신고, 일반과세자 vs 간이과세자 선택 기준, 간이→일반 자동 전환 시점.",
   "category": "세금",
   "tags": [
    "부가세",
@@ -1573,7 +1573,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-18",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2414
+  "contentChars": 2356
  },
  {
   "slug": "fund-vs-etf-2026",
@@ -1590,11 +1590,11 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-15",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2457
+  "contentChars": 2448
  },
  {
   "slug": "currency-exchange-2026",
-  "title": "직장인 환테크 2026: 달러·엔화 환차익으로 월 30만 만들기",
+  "title": "직장인 환테크 2026: 달러·엔화 환차익",
   "description": "달러·엔화·위안 환율 변동성 활용한 환테크 기초. 외환 계좌 개설, 환율 우대, 세금 처리.",
   "category": "투자",
   "tags": [
@@ -1607,7 +1607,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2357
+  "contentChars": 2290
  },
  {
   "slug": "auto-insurance-comparison",
@@ -1623,7 +1623,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-08",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2475
+  "contentChars": 2453
  },
  {
   "slug": "korean-bond-investment",
@@ -1657,12 +1657,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-30",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2552
+  "contentChars": 2459
  },
  {
   "slug": "remote-work-tax-2026",
   "title": "재택근무·해외 거주 직장인 세금 처리: 거주자 vs 비거주자",
-  "description": "해외 1년 이상 거주 시 비거주자, 한국 소득 vs 해외 소득 과세 구분, 이중과세 방지 협약 활용.",
+  "description": "거주자 판정 기준, 한국 소득 vs 해외 소득 과세 구분, 이중과세 방지 협약 활용.",
   "category": "세금",
   "tags": [
    "재택근무",
@@ -1674,7 +1674,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2152
+  "contentChars": 2022
  },
  {
   "slug": "freelancer-tax-essentials",
@@ -1691,7 +1691,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-22",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2506
+  "contentChars": 2398
  },
  {
   "slug": "samsung-electronics-stock-2026",
@@ -5321,7 +5321,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "cpa-salary-table-2026",
   "title": "회계사 연봉 테이블 2026 — 빅4·로컬·연차별 총정리",
-  "description": "공인회계사 연차별 연봉 테이블 2026 총정리. 수습 1년차부터 파트너까지 단계별 연봉, 금감원 공시 기반 빅4(삼일·한영·삼정·안진) 평균 보수 비교, 신입 초임 인하 논의와 채용 축소까지 회계사 연봉의 모든 것.",
+  "description": "공인회계사 연차별 연봉 테이블 2026 총정리. 수습 1년차부터 파트너까지 단계별 연봉, 금감원 공시 기반 빅4(삼일·한영·삼정·안진) 평균 보수 비교, 신입 초임 인하 논의와 구직난까지 회계사 연봉의 모든 것.",
   "category": "연봉",
   "tags": [
    "회계사 연봉",
@@ -5335,7 +5335,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5215
+  "contentChars": 5087
  },
  {
   "slug": "banker-starting-salary-2026",
@@ -5354,7 +5354,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4956
+  "contentChars": 4920
  },
  {
   "slug": "kai-salary-2026",
@@ -5374,7 +5374,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4670
+  "contentChars": 4651
  },
  {
   "slug": "public-company-salary-ranking-2026",
@@ -5394,7 +5394,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5216
+  "contentChars": 5201
  },
  {
   "slug": "it-service-big3-salary-2026",
@@ -5413,7 +5413,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4747
+  "contentChars": 4724
  },
  {
   "slug": "mortgage-refinance-guide-2026",

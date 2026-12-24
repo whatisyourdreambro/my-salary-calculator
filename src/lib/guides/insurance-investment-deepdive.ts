@@ -16,7 +16,7 @@ export const insuranceInvestmentGuides = [
 
 <h2>📋 30대 직장인 보험 우선순위</h2>
 <ol>
-<li><strong>실손보험 (필수)</strong>: 의료비 90% 환급. 월 1~3만원</li>
+<li><strong>실손보험 (필수)</strong>: 의료비 일부 환급. 월 1~3만원</li>
 <li><strong>정기보험 (필요시)</strong>: 자녀·배우자 부양 가족 있을 때. 월 2~5만원</li>
 <li><strong>암보험 (선택)</strong>: 가족력 있으면 검토. 월 3~7만원</li>
 <li><strong>운전자보험 (운전자 한정)</strong>: 사고 형사 보호. 월 1~2만원</li>
@@ -25,10 +25,10 @@ export const insuranceInvestmentGuides = [
 
 <h2>💎 실손보험 — 무조건 가입</h2>
 <ul>
-<li>병원·약국 본인부담금 90% 환급 (외래·입원·약제)</li>
+<li>급여 입원 80%, 비급여 50~70% 환급 (5세대)</li>
 <li>월 보험료: 30대 1~2만원 (4세대 기준)</li>
 <li>가입 시점: 건강할 때 일찍 가입 (병력 발생 후 가입 어려움)</li>
-<li>4세대 vs 3세대: 4세대가 보험료 저렴. 일부 보장 차이</li>
+<li>5세대(2026년 5월 출시): 4세대보다 약 30% 저렴</li>
 </ul>
 
 <h2>⚠️ 종신보험 — 신중히 검토</h2>
@@ -72,7 +72,7 @@ export const insuranceInvestmentGuides = [
 <ul>
 <li><strong>설계사 추천 종신보험 무조건 가입</strong>: 설계사 수수료가 가장 큰 보험. 본인 이득 X</li>
 <li><strong>변액보험·연금보험 적립식</strong>: 운용 수수료 1.5% 누적. ETF 직접 투자가 유리</li>
-<li><strong>보장 중복</strong>: 실손 + 의료실비 중복 가입 → 한쪽만 환급</li>
+<li><strong>보장 중복</strong>: 실손 2개 가입 → 나눠서 보상</li>
 <li><strong>해지환급금 의존</strong>: 보험은 보장 목적. 저축은 ETF·예금</li>
 <li><strong>청구 시점 놓치기</strong>: 보험금 청구 기한 3년. 미청구 시 자동 소멸</li>
 </ul>
@@ -111,7 +111,7 @@ export const insuranceInvestmentGuides = [
 <h2>🎯 5단계 전략</h2>
 
 <h3>Step 1: 자녀 출생 즉시 — 비과세 증여 시작</h3>
-<p>출생 후 즉시 2,000만 증여 → 자녀 명의 ETF 적립. 12년 후 약 5,000만 (연 7%).</p>
+<p>출생 후 즉시 2,000만 증여 → 자녀 명의 ETF 적립. 12년 후 4,500만 (연 7%).</p>
 <ul>
 <li>10년 주기 비과세 한도 활용</li>
 <li>증여세 신고 (한도 내라도 신고로 입증)</li>
@@ -121,7 +121,7 @@ export const insuranceInvestmentGuides = [
 <h3>Step 2: 어린이집·유치원 — 교육비 공제</h3>
 <ul>
 <li>어린이집·유치원 보육료: 1인당 300만 한도 15% 세액공제</li>
-<li>취학 전 아동은 학원·체육시설 수강료도 공제 대상 (같은 300만 한도)</li>
+<li>취학 전 학원·체육시설비도 공제 (2027년 지출부터 예체능만)</li>
 <li>체험학습비: 30만 한도</li>
 <li>교복비: 50만 한도 (중·고등)</li>
 </ul>
@@ -135,10 +135,10 @@ export const insuranceInvestmentGuides = [
 </ul>
 
 <h3>Step 4: 12년차 — 두 번째 비과세 증여</h3>
-<p>자녀 만 12세 시 2,000만 추가 증여 (10년 주기). 누적 4,000만 = 약 1.5억 (10년 운용).</p>
+<p>자녀 만 12세 시 2,000만 추가 증여 (10년 주기). 누적 4,000만 = 1.3억 (10년 운용).</p>
 
-<h3>Step 5: 22년차 — 대학 입학 시 5,000만 증여</h3>
-<p>자녀 성년 후 5,000만 비과세 증여. 누적 9,000만 = 약 2억 (8년 운용).</p>
+<h3>Step 5: 22년차 — 5,000만 증여</h3>
+<p>자녀 성년 후 5,000만 비과세 증여. 누적 9,000만 = 3억 (8년 운용).</p>
 
 <h2>💰 자녀 명의 ETF 운용</h2>
 <ul>
@@ -151,9 +151,9 @@ export const insuranceInvestmentGuides = [
 <h2>🎓 대학 학자금 — 추가 활용</h2>
 <h3>1. 한국장학재단 학자금 대출</h3>
 <ul>
-<li>일반 학자금 대출 2.7% (2026)</li>
+<li>일반 학자금 대출 1.7% (2026)</li>
 <li>취업 후 상환 (졸업 후 일정 소득 발생 시)</li>
-<li>한도: 학기당 등록금 + 생활비 350만</li>
+<li>한도: 등록금 + 생활비 학기 200만</li>
 </ul>
 
 <h3>2. 국가장학금</h3>
@@ -164,7 +164,7 @@ export const insuranceInvestmentGuides = [
 
 <h2>⚠️ 흔한 실수</h2>
 <ul>
-<li><strong>증여 신고 누락</strong>: 비과세 한도 내라도 신고 필수. 자금 출처 입증 어려움</li>
+<li><strong>증여 신고 누락</strong>: 비과세 한도 내라도 신고 권장. 자금 출처 입증 어려움</li>
 <li><strong>자녀 통장 부모가 사용</strong>: 증여 후 부모가 사용하면 증여 무효</li>
 <li><strong>교육비 공제와 카드 공제 혼동</strong>: 교육비 세액공제는 결제수단과 무관(교육비 납입증명서 기준). 신용카드 결제는 별개의 신용카드 소득공제 요건일 뿐</li>
 <li><strong>교복비 영수증 분실</strong>: 12월 영수증 정리 필수</li>
@@ -180,14 +180,14 @@ export const insuranceInvestmentGuides = [
  {
  slug: "vat-filing-2026",
  title: "부가가치세(VAT) 신고 완벽 가이드: 일반과세자·간이과세자 차이",
- description: "1·4·7·10월 분기 부가세 신고, 일반과세자 vs 간이과세자 선택 기준, 간이→일반 자동 전환 시점.",
+ description: "1·7월 부가세 신고, 일반과세자 vs 간이과세자 선택 기준, 간이→일반 자동 전환 시점.",
  category: "세금",
  tags: ["부가세", "VAT", "간이과세자", "일반과세자"],
  level: "고급" as const,
  publishedDate: "2026-04-18",
  views: 0,
  content: `
-<p class="lead">사업자라면 부가세 신고는 분기마다 의무. <strong>일반과세자 vs 간이과세자 선택 + 분기별 신고 + 매입세액 공제</strong>가 핵심. 신고 안 하면 가산세 20%+.</p>
+<p class="lead">사업자라면 부가세 신고는 의무. <strong>일반과세자 vs 간이과세자 선택 + 매입세액 공제</strong>가 핵심. 신고 안 하면 가산세 20%+.</p>
 
 <h2>📋 부가세 기본 — 누가 내야 하나?</h2>
 <ul>
@@ -205,7 +205,7 @@ export const insuranceInvestmentGuides = [
 <tr><td>세율</td><td>10%</td><td>업종별 1.5~4%</td></tr>
 <tr><td>세금계산서 발행</td><td>의무</td><td>제한적</td></tr>
 <tr><td>매입세액 공제</td><td>전액 공제</td><td>제한적</td></tr>
-<tr><td>신고 주기</td><td>분기 (1·4·7·10월)</td><td>1년 1회 (1월)</td></tr>
+<tr><td>신고 주기</td><td>연 2회 (1·7월)</td><td>1년 1회 (1월)</td></tr>
 </tbody>
 </table>
 </div>
@@ -250,10 +250,10 @@ export const insuranceInvestmentGuides = [
 <p>매입 시 무조건 세금계산서 요구. 누락 시 매입세액 공제 X.</p>
 
 <h3>2. 신용카드·현금영수증 활용</h3>
-<p>세금계산서 없는 매입도 신용카드·현금영수증으로 일부 공제 (4천만까지).</p>
+<p>세금계산서 없는 매입도 신용카드·현금영수증으로 공제.</p>
 
 <h3>3. 차량 비용 처리</h3>
-<p>업무용 차량은 부가세 매입세액 공제 가능 (단, 1톤 이하 승용차는 일부 제한).</p>
+<p>경차·화물차·9인승 이상만 매입세액 공제 가능 (일반 승용차 제외).</p>
 
 <h3>4. 임대료·통신비·전기료</h3>
 <p>업무 사무실 임대료, 통신비, 전기료 모두 매입세액 공제 대상.</p>
@@ -263,15 +263,15 @@ export const insuranceInvestmentGuides = [
 
 <h2>⚠️ 흔한 실수</h2>
 <ul>
-<li><strong>매출 누락</strong>: 카드·현금영수증 매출 누락 시 추징세 + 가산세 20%</li>
+<li><strong>매출 누락</strong>: 카드·현금영수증 매출 누락 시 추징세 + 가산세</li>
 <li><strong>매입세액 공제 누락</strong>: 영수증 분실 시 공제 못 받음</li>
-<li><strong>분기별 신고 깜빡</strong>: 무신고 가산세 20%</li>
-<li><strong>간이→일반 전환 시점 놓침</strong>: 매출 1억 400만원 초과 시 자동 전환. 별도 신청 X but 적용 변경</li>
+<li><strong>신고 깜빡</strong>: 무신고 가산세 20%</li>
+<li><strong>간이→일반 전환 시점 놓침</strong>: 매출 1억 400만원 초과 시 자동 전환. 별도 신청 X</li>
 <li><strong>면세사업자 등록 잘못</strong>: 면세 가능 업종 미신고로 부가세 부담</li>
 </ul>
 
 <h2>📝 결론</h2>
-<p>부가세는 <strong>분기마다 챙겨야 하는 의무</strong>. 법인사업자라면 1·4·7·10월 25일까지 원칙상 신고. 매입세액 공제 누락이 가장 흔한 손해. 영수증·세금계산서 5년 보관은 기본입니다.</p>
+<p>부가세는 <strong>챙겨야 하는 의무</strong>. 법인사업자라면 1·4·7·10월 25일까지 원칙상 신고. 매입세액 공제 누락이 가장 흔한 손해. 영수증·세금계산서 5년 보관은 기본입니다.</p>
 <p>부가세 시뮬은 <a href="/tools/finance/vat">부가세 계산기</a>에서 즉시 가능합니다.</p>
 `.trim(),
  },
@@ -306,9 +306,9 @@ export const insuranceInvestmentGuides = [
 <p>매월 50만 적립 30년 (연 7% 수익률):</p>
 <div class="bg-card p-6 rounded-xl border border-border shadow-sm">
 <ul>
-<li><strong>ETF (수수료 0.3%)</strong>: 연 6.7% 실수익 → 30년 약 5.9억</li>
-<li><strong>펀드 (수수료 1.5%)</strong>: 연 5.5% 실수익 → 30년 약 4.5억</li>
-<li><strong>차이: 약 1.4억</strong> (수수료만)</li>
+<li><strong>ETF (수수료 0.3%)</strong>: 연 6.7% 실수익 → 30년 5.8억</li>
+<li><strong>펀드 (수수료 1.5%)</strong>: 연 5.5% 실수익 → 30년 4.6억</li>
+<li><strong>차이: 약 1.2억</strong> (수수료만)</li>
 </ul>
 </div>
 
@@ -358,10 +358,10 @@ export const insuranceInvestmentGuides = [
 
 <h2>⚠️ 흔한 실수</h2>
 <ul>
-<li><strong>펀드 수수료 무시</strong>: "1.5%? 별로 안 비싸네" → 30년 1.4억 차이</li>
+<li><strong>펀드 수수료 무시</strong>: "1.5%? 별로 안 비싸네" → 30년 1.2억 차이</li>
 <li><strong>판매보수 별도 청구</strong>: 펀드는 운용보수 + 판매보수 + 수탁보수 합계 2~3%</li>
 <li><strong>ETF 거래 수수료 누적</strong>: 매월 잦은 매매 시 수수료 부담. 자동매수 활용</li>
-<li><strong>레버리지 ETF 장기 보유</strong>: 변동성 끌어오는 효과로 장기 손실</li>
+<li><strong>레버리지 ETF 장기 보유</strong>: 변동성 때문에 장기 손실</li>
 <li><strong>인기 펀드 추격 매수</strong>: 인기 절정에 가입 → 그 후 수익률 평균 회귀</li>
 </ul>
 
@@ -373,7 +373,7 @@ export const insuranceInvestmentGuides = [
 
  {
  slug: "currency-exchange-2026",
- title: "직장인 환테크 2026: 달러·엔화 환차익으로 월 30만 만들기",
+ title: "직장인 환테크 2026: 달러·엔화 환차익",
  description: "달러·엔화·위안 환율 변동성 활용한 환테크 기초. 외환 계좌 개설, 환율 우대, 세금 처리.",
  category: "투자",
  tags: ["환테크", "달러 투자", "엔화 투자", "외환"],
@@ -381,12 +381,12 @@ export const insuranceInvestmentGuides = [
  publishedDate: "2026-04-12",
  views: 0,
  content: `
-<p class="lead">달러 환율이 1,300원 → 1,400원으로 오르면 보유 달러 가치 7.7% 상승. <strong>환테크는 매년 50~100만 추가 수익 가능</strong>. 직장인이 시작 가능한 환테크 5단계.</p>
+<p class="lead">달러 환율이 1,300원 → 1,400원으로 오르면 보유 달러 가치 7.7% 상승. <strong>환율이 내리면 반대로 손실</strong>. 직장인이 시작 가능한 환테크 5단계.</p>
 
 <h2>💰 환테크 시작 — 어떤 통화?</h2>
 <ul>
 <li><strong>USD (미국 달러)</strong>: 가장 안전. 변동성 낮음. 추천 1순위</li>
-<li><strong>JPY (일본 엔)</strong>: 2024~25년 엔저 → 2026년 회복 기대</li>
+<li><strong>JPY (일본 엔)</strong>: 2024~25년 엔저</li>
 <li><strong>EUR (유로)</strong>: 안전자산. 변동성 중간</li>
 <li><strong>CNY (중국 위안)</strong>: 변동성 높음. 신중히</li>
 </ul>
@@ -412,7 +412,7 @@ export const insuranceInvestmentGuides = [
 <p>일시 매수 X. 매월 일정 금액 분할 매수. 평균 환율로 진입.</p>
 
 <h3>Step 4: 외화 RP·MMF 활용</h3>
-<p>달러 보유 시 외화 RP(연 4~5%) 또는 MMF로 운용. 단순 보유보다 추가 수익.</p>
+<p>달러 보유 시 외화 RP 또는 MMF로 운용. 단순 보유보다 추가 수익.</p>
 
 <h3>Step 5: 매도 시점 결정</h3>
 <p>환율 +5~10% 상승 시 일부 매도. 일시 전액 매도 X.</p>
@@ -422,7 +422,7 @@ export const insuranceInvestmentGuides = [
 <p><strong>달러 1,000만 매수 (환율 1,350원, 약 7,400달러)</strong></p>
 <ul>
 <li>1년 후 환율 1,420원 → 가치 1,051만 (+5.1%)</li>
-<li>+ 외화 RP 운용 4% → 추가 약 30만</li>
+<li>+ 외화 RP 운용 3% → 추가 약 30만</li>
 <li><strong>총 수익: 약 81만 (8.1%)</strong></li>
 </ul>
 <p class="mt-3">단, 환율 하락 시 손실 가능: 1,300원 하락 시 -3.7% 손실</p>
@@ -455,12 +455,12 @@ export const insuranceInvestmentGuides = [
 <h3>균형 (월 50~100만)</h3>
 <ul>
 <li>USD 50%</li>
-<li>JPY 30% (엔저 회복 기대)</li>
+<li>JPY 30%</li>
 <li>EUR 20%</li>
 </ul>
 
 <h2>📝 결론</h2>
-<p>환테크는 <strong>월 50만으로 연 50~100만 추가 수익 가능</strong>한 직장인 부수입. 단, 환율 상승만 기대하지 말고 분할 매수 + 외화 RP 운용 + 환율 우대까지 챙겨야 합니다.</p>
+<p>환테크는 <strong>수익이 보장되지 않는 투자</strong>. 환율 상승만 기대하지 말고 분할 매수 + 외화 RP 운용 + 환율 우대까지 챙겨야 합니다.</p>
 <p>본인 연봉 대비 환율 영향은 <a href="/global">글로벌 구매력 비교</a>에서 확인하세요.</p>
 `.trim(),
  },
@@ -475,7 +475,7 @@ export const insuranceInvestmentGuides = [
  publishedDate: "2026-04-08",
  views: 0,
  content: `
-<p class="lead">자동차보험은 매년 갱신. <strong>다이렉트로 가입하면 같은 보장이 설계사 대비 20~30% 저렴</strong>. 매년 30~50만 절약 가능.</p>
+<p class="lead">자동차보험은 매년 갱신. <strong>다이렉트로 가입하면 같은 보장이 설계사 대비 20~30% 저렴</strong>. 매년 20~30만 절약 가능.</p>
 
 <h2>📊 다이렉트 vs 설계사 차이</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
@@ -519,16 +519,16 @@ export const insuranceInvestmentGuides = [
 <li><strong>가족운전 한정 특약</strong>: 본인·배우자만 운전 시 -20%</li>
 <li><strong>마일리지 특약</strong>: 연 1만km 이하 -10~15%</li>
 <li><strong>자녀할인 특약</strong>: 어린 자녀 있으면 -3~5%</li>
-<li><strong>긴급출동 특약</strong>: 월 1~2만 추가</li>
+<li><strong>긴급출동 특약</strong>: 견인·충전 등</li>
 </ul>
 
 <h3>Step 4: 견적 비교 + 가입</h3>
 <p>보장 동일 시 가장 저렴한 곳. 기존 보험사 갱신은 새 견적과 비교 후 결정.</p>
 
 <h3>Step 5: 사고 시 즉시 신고</h3>
-<p>사고 발생 시 24시간 내 신고. 늦으면 보험금 지급 거부 가능.</p>
+<p>사고 시 바로 신고. 늦어서 커진 손해는 보상 제외 가능.</p>
 
-<h2>💎 자동차보험 절세 5가지</h2>
+<h2>💎 자동차보험 절약 5가지</h2>
 <h3>1. 비교 견적 매년 (자동 갱신 X)</h3>
 <p>같은 보험사 자동 갱신은 보험료 -10~15% 손해. 매년 5개사 비교.</p>
 
@@ -539,10 +539,10 @@ export const insuranceInvestmentGuides = [
 <p>연 5천km 이하 -15~20%. 출퇴근 외 운전 적은 사람 유리.</p>
 
 <h3>4. 운전자보험 별도 가입</h3>
-<p>자동차보험과 별도로 운전자보험 (월 1~2만). 사고 형사 처벌 보호.</p>
+<p>자동차보험과 별도로 운전자보험 (월 1~2만). 벌금·합의금 보장.</p>
 
 <h3>5. 자녀가 운전자 추가 시</h3>
-<p>21세 미만 자녀 운전자 추가는 보험료 +30~50%. 차라리 다른 차량 별도.</p>
+<p>21세 미만 자녀 운전자 추가는 보험료 +30~50%.</p>
 
 <h2>⚠️ 흔한 실수</h2>
 <ul>
@@ -591,7 +591,7 @@ export const insuranceInvestmentGuides = [
 <h3>2. 채권 ETF (편한 방법)</h3>
 <ul>
 <li>KODEX 미국채10년선물</li>
-<li>KOSEF 국고채10년</li>
+<li>KIWOOM 국고채10년</li>
 <li>TIGER 단기채권액티브</li>
 <li>매매 자유, 분산 자동</li>
 </ul>
@@ -637,7 +637,7 @@ export const insuranceInvestmentGuides = [
 <thead><tr><th>항목</th><th>채권</th><th>예금</th></tr></thead>
 <tbody>
 <tr><td>수익률</td><td>3.5~7%</td><td>2.5~3.5%</td></tr>
-<tr><td>안전성</td><td>국채 매우 안전, 회사채 등급별</td><td>5천만 보호</td></tr>
+<tr><td>안전성</td><td>국채 매우 안전, 회사채 등급별</td><td>1억 보호</td></tr>
 <tr><td>유동성</td><td>중간 (매매 가능)</td><td>중도해지 페널티</td></tr>
 <tr><td>세금</td><td>이자 15.4%</td><td>이자 15.4%</td></tr>
 <tr><td>중도 매도</td><td>시세 변동</td><td>이자 손실</td></tr>
@@ -669,12 +669,12 @@ export const insuranceInvestmentGuides = [
  publishedDate: "2026-03-30",
  views: 0,
  content: `
-<p class="lead">집 2채 보유 시 한 채 임대 → 월세 70만 = 연 840만. <strong>분리과세 vs 종합과세 선택</strong>이 절세의 핵심. 잘못 선택하면 수백만 차이.</p>
+<p class="lead">집 2채 보유 시 한 채 임대 → 월세 70만 = 연 840만. <strong>분리과세 vs 종합과세 선택</strong>이 절세의 핵심. 잘못 선택하면 손해.</p>
 
 <h2>📊 주택 임대소득 과세 기준</h2>
 <ul>
 <li><strong>1주택자</strong>: 기준시가 12억원 이하 주택 임대소득 비과세 (2023년 귀속분부터 9억→12억 상향)</li>
-<li><strong>2주택자 이상</strong>: 모든 임대소득 과세</li>
+<li><strong>2주택자 이상</strong>: 월세 모두 과세</li>
 <li>임대소득 2,000만 이하: 분리과세 vs 종합과세 선택</li>
 <li>임대소득 2,000만 초과: 종합과세 의무</li>
 </ul>
@@ -700,14 +700,14 @@ export const insuranceInvestmentGuides = [
 <h3>장점</h3>
 <ul>
 <li><strong>분리과세 필요경비 60%·기본공제 400만</strong>: 미등록(50%·200만)보다 유리</li>
-<li><strong>장기보유특별공제 80%</strong>: 10년 보유 시 양도세 80% 감면</li>
+<li><strong>장기보유특별공제 70%</strong>: 건설임대만 (매입임대 X)</li>
 <li><strong>건강보험료 부담 완화</strong>: 임대소득 일부만 반영</li>
-<li><strong>재산세 감면</strong>: 일부 지역 50% 감면</li>
+<li><strong>재산세 감면</strong>: 2세대 이상 면적별</li>
 </ul>
 
 <h3>단점</h3>
 <ul>
-<li><strong>의무 임대 기간</strong>: 4년 또는 8년 (위반 시 환수)</li>
+<li><strong>의무 임대 기간</strong>: 6년·10년 (위반 시 환수)</li>
 <li><strong>임대료 인상 제한</strong>: 5% 이내 (의무)</li>
 <li><strong>등록 절차 복잡</strong>: 시청·구청 신고 필요</li>
 <li><strong>계약 갱신 의무</strong>: 임차인 변경 시 자유롭지 않음</li>
@@ -715,7 +715,7 @@ export const insuranceInvestmentGuides = [
 
 <h2>🚀 임대소득 절세 5단계</h2>
 <h3>Step 1: 본인 임대소득 정확히 계산</h3>
-<p>월세 + 간주임대료. 간주임대료는 <strong>3주택 이상 보유 시</strong> (보증금 합계 − 3억) × 60% × 정기예금이자율(2025년 귀속 3.1% — 매년 초 시행규칙으로 갱신)로 계산. 2주택 이하는 보증금에 과세하지 않음(월세만).</p>
+<p>월세 + 간주임대료. <strong>3주택 이상</strong>은 (보증금 합계 − 3억) × 60% × 정기예금이자율(2025년 3.1%). 2026년 귀속부터 2주택도 둘 다 기준시가 12억 초과, 보증금 합계 12억 초과면 과세.</p>
 
 <h3>Step 2: 분리과세 vs 종합과세 시뮬</h3>
 <p>홈택스 모의계산 또는 세무사 상담. 임대 2,000만 미만이면 보통 분리과세 유리.</p>
@@ -739,7 +739,6 @@ export const insuranceInvestmentGuides = [
 <li><strong>2주택자 신고 누락</strong>: 가산세 20% + 본세</li>
 <li><strong>간주임대료 누락</strong>: 3주택 이상이면 보증금 합계 5억 시 (5억 − 3억) × 60% × 3.1% ≈ 연 372만이 임대소득에 가산</li>
 <li><strong>임대사업자 5% 위반</strong>: 등록 자격 박탈 + 혜택 환수</li>
-<li><strong>임차인 신용카드 결제</strong>: 임차인이 월세 신용카드로 결제 시 임대소득으로 인식</li>
 <li><strong>건강보험료 폭증</strong>: 지역가입자는 임대소득 기준 건보료 큼</li>
 </ul>
 
@@ -752,14 +751,14 @@ export const insuranceInvestmentGuides = [
  {
  slug: "remote-work-tax-2026",
  title: "재택근무·해외 거주 직장인 세금 처리: 거주자 vs 비거주자",
- description: "해외 1년 이상 거주 시 비거주자, 한국 소득 vs 해외 소득 과세 구분, 이중과세 방지 협약 활용.",
+ description: "거주자 판정 기준, 한국 소득 vs 해외 소득 과세 구분, 이중과세 방지 협약 활용.",
  category: "세금",
  tags: ["재택근무", "해외 거주", "거주자", "이중과세"],
  level: "고급" as const,
  publishedDate: "2026-03-26",
  views: 0,
  content: `
-<p class="lead">코로나 이후 해외 재택근무 직장인 급증. <strong>1년 이상 해외 거주 시 비거주자</strong> → 세금 처리가 완전히 달라집니다. 잘못 신고하면 한국·해외 양쪽 과세.</p>
+<p class="lead">코로나 이후 해외 재택근무 직장인 급증. <strong>비거주자가 되면</strong> 세금 처리가 완전히 달라집니다. 잘못 신고하면 한국·해외 양쪽 과세.</p>
 
 <h2>📋 거주자 vs 비거주자 기준</h2>
 <ul>
@@ -774,8 +773,6 @@ export const insuranceInvestmentGuides = [
 <tbody>
 <tr><td>한국 소득</td><td>과세</td><td>과세 (한국 원천)</td></tr>
 <tr><td>해외 소득</td><td>과세 (전 세계)</td><td>비과세</td></tr>
-<tr><td>4대보험</td><td>의무</td><td>해당 X</td></tr>
-<tr><td>건강보험</td><td>지역가입</td><td>해당 X</td></tr>
 </tbody>
 </table>
 </div>
@@ -791,8 +788,8 @@ export const insuranceInvestmentGuides = [
 <h3>케이스 B: 해외 거주 + 한국 회사 재택근무</h3>
 <ul>
 <li>비거주자 (183일 미만 시) + 한국 회사 소득</li>
-<li>한국 원천징수 (소득세)</li>
-<li>거주국에서도 신고 (이중과세 협약 활용)</li>
+<li>해외 근로분은 한국 과세 X</li>
+<li>거주국에서 신고</li>
 </ul>
 
 <h3>케이스 C: 디지털 노마드 (수개월씩 여러 나라)</h3>
@@ -804,12 +801,12 @@ export const insuranceInvestmentGuides = [
 
 <h2>🚀 비거주자 전환 시 처리</h2>
 <h3>1. 한국 출국 신고</h3>
-<p>출국 1개월 전 거주지 관할 세무서에 비거주자 신고. 출국세 검토.</p>
+<p>종소세 신고 대상이면 출국 전날까지. 대주주는 출국세 검토.</p>
 
 <h3>2. 4대보험 처리</h3>
 <ul>
 <li>국민연금: 임의가입 또는 일시 정지</li>
-<li>건강보험: 자격 상실 (해외 거주 1년+)</li>
+<li>건강보험: 급여정지 신고 (3개월+)</li>
 <li>고용·산재보험: 회사 재택 유지 시 가입 유지 가능</li>
 </ul>
 
@@ -832,8 +829,8 @@ export const insuranceInvestmentGuides = [
 <li><strong>거주자/비거주자 잘못 판단</strong>: 183일 룰 + 가족·주소 종합 판단</li>
 <li><strong>해외 소득 신고 누락</strong>: 거주자는 전 세계 소득 신고. 누락 시 가산세 큼</li>
 <li><strong>외국납부세액공제 안 받음</strong>: 해외에서 이미 낸 세금 공제 신청 필요</li>
-<li><strong>건강보험 자격 유지</strong>: 해외 1년+ 거주 시 자격 상실</li>
-<li><strong>한국 부동산 매도 시 비거주자 양도세</strong>: 거주자보다 세율 높음</li>
+<li><strong>건강보험 신고 누락</strong>: 3개월+ 체류 시 면제·감면</li>
+<li><strong>한국 부동산 매도 시 비거주자 양도세</strong>: 1주택 비과세 제외</li>
 </ul>
 
 <h2>📝 결론</h2>
@@ -856,7 +853,7 @@ export const insuranceInvestmentGuides = [
 <h2>📋 프리랜서 1년차 12가지 체크리스트</h2>
 
 <h3>1. 사업자 등록 검토</h3>
-<p>매출 4,800만+ 예상 시 사업자 등록 필수. 그 이하는 단순 프리랜서로 운영 가능.</p>
+<p>사무실이나 직원이 있으면 사업자 등록 필수. 혼자면 프리랜서로 운영 가능.</p>
 
 <h3>2. 홈택스 가입 + 손택스 앱 설치</h3>
 <p>국세청 홈택스(<a href="https://www.hometax.go.kr">hometax.go.kr</a>) + 손택스 앱. 모든 신고·환급 여기서.</p>
@@ -875,7 +872,7 @@ export const insuranceInvestmentGuides = [
 <h3>5. 매월 거래 정리 (가계부)</h3>
 <p>뱅크샐러드·토스 자동 분류 또는 엑셀. 5월 신고 시 정리 안 하면 누락 큼.</p>
 
-<h3>6. 3.3% 원천징수 영수증 모으기</h3>
+<h3>6. 원천징수 영수증 모으기</h3>
 <p>거래처에서 원천징수한 영수증 모두 보관. 5월 신고 시 환급 자료.</p>
 
 <h3>7. 필요경비 인정 항목 학습</h3>
@@ -888,10 +885,10 @@ export const insuranceInvestmentGuides = [
 </ul>
 
 <h3>8. 노란우산공제 가입</h3>
-<p>사업소득자 전용 소득공제 상품. 연 500만 한도 소득공제 + 폐업 시 일시금. <strong>매년 50~100만 절세</strong>.</p>
+<p>사업소득자 전용 소득공제 상품. 최대 600만 소득공제 + 폐업 시 일시금. <strong>매년 50~100만 절세</strong>.</p>
 
 <h3>9. 연금저축·IRP 활용</h3>
-<p>직장인 한도(900만)와 동일. 16.5% 세액공제로 연 약 148만 환급.</p>
+<p>직장인 한도(900만)와 동일. 16.5% 세액공제로 연 최대 148만.</p>
 
 <h3>10. 건강보험 지역가입자</h3>
 <p>직장 떠나면 자동 지역가입. 매월 자산·소득 기준 보험료. 정확히 신고하면 부담 적음.</p>
@@ -905,10 +902,10 @@ export const insuranceInvestmentGuides = [
 <h2>💰 첫 종소세 시뮬 (수입 5,000만 가정)</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
 <ul>
-<li>수입 5,000만 - 단순경비율 추정 1,500만 = 사업소득 3,500만</li>
-<li>인적공제 300만 - 연금저축 600만 = 과세표준 약 2,600만</li>
-<li>산출세액 약 290만</li>
-<li>이미 떼인 3.3% = 165만</li>
+<li>수입 5,000만 - 경비 1,500만 = 사업소득 3,500만</li>
+<li>인적공제 300만 = 과세표준 약 3,200만</li>
+<li>연금저축 공제 뒤 약 290만</li>
+<li>2026년 3.3% = 165만</li>
 <li><strong>추가 납부 약 125만 또는 환급 가능</strong> (경비 인정 따라)</li>
 </ul>
 </div>
@@ -922,12 +919,11 @@ export const insuranceInvestmentGuides = [
 <li><strong>5월 마감 임박 신고</strong>: 모든 사람이 같은 시기 → 시스템 폭주. 5월 첫 주 권장</li>
 </ul>
 
-<h2>🚀 프리랜서 절세 4가지 추가 도구</h2>
+<h2>🚀 프리랜서 절세 3가지 추가 도구</h2>
 <ol>
-<li><strong>중소기업 청년 취업자 감면</strong>: 만 34세 이하 5년간 90% 세액 감면</li>
-<li><strong>경력단절 여성 세제 혜택</strong>: 일정 요건 시 세액 감면</li>
-<li><strong>사업장 제공 의료비 공제</strong>: 본인 사업 관련 의료비 일부 공제</li>
-<li><strong>무인등록 면제 사업자</strong>: 매출 4,800만 미만은 사업자 등록 면제 가능</li>
+<li><strong>기장세액공제</strong>: 간편장부 대상자가 복식부기로 신고하면 20%</li>
+<li><strong>결손금 이월공제</strong>: 장부로 신고한 적자는 15년간</li>
+<li><strong>중간예납 추계신고</strong>: 수입이 크게 줄면 11월에 신고</li>
 </ol>
 
 <h2>📝 결론</h2>
