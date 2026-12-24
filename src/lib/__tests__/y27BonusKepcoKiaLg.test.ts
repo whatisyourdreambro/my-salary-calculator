@@ -23,10 +23,18 @@ describe("기아 주식 가치 — 지급일 종가(2026-11-30 99,000원, DART)�
   });
 });
 
+describe("LG화학 PI 200% 는 보도가 없는 가정값으로만 적는다", () => {
+  it("'연간 고정'·'적자 사업부는 0%대' 없음(2024년 초 석유화학은 적자에도 46%)", () => {
+    const text = read("lg-chem-bonus", "page.tsx") + read("lg-chem-bonus", "Client.tsx");
+    expect(text).not.toMatch(/연간 고정|PI \(고정\)|적자 사업부는 0%대/);
+    expect(text).toContain("PI(200% 가정)");
+  });
+});
+
 describe("해가 바뀌면 틀리는 말·근거 없는 오차 범위가 없다", () => {
   it.each(SLUGS)("%s", (slug) => {
     const text = read(slug, "page.tsx") + read(slug, "Client.tsx");
-    expect(text).not.toMatch(/\d+년 전 (보도|이력|수치)/);
+    expect(text).not.toMatch(/\d+년 전(인| 보도| 이력| 수치)|즉시 반영/);
     expect(text).not.toMatch(/±\d+%/);
     expect(text).not.toContain("marginal");
     expect(text).not.toContain("실효세율");

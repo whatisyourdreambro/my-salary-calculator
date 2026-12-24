@@ -21,6 +21,9 @@ describe("네이버·포스코·S-OIL·삼성바이오로직스 성과급 — 20
     expect(text).not.toContain("7조");
     expect(text).toContain("2026년 4월 21일 보도된 협력사 직고용 로드맵");
     expect(SCENARIOS.find((s) => s.id === DEFAULT_SCENARIO_ID)?.percent).toBe(800);
+    // 두 기사(부산일보·국민일보)에 없는 회사 발언을 넣지 않고, 연봉 총액이 유지된다는 조건을 함께 적는다
+    expect(text).not.toContain("확정되지 않았다고 밝혔");
+    expect(text).toContain("전체 연봉은 협력사에서 받던 수준을 유지");
   });
 
   it("네이버: 평균 등급 A(16%)가 기본 선택이고 버튼은 네 개다", () => {

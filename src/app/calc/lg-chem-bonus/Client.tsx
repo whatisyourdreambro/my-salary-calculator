@@ -131,7 +131,7 @@ export default function LgChemBonusClient() {
             className="w-5 h-5 accent-primary"
           />
           <div>
-            <p className="font-bold">PI 포함 (연간 고정 200%)</p>
+            <p className="font-bold">PI 포함 (200% 가정)</p>
             <p className="text-xs text-faint mt-0.5">
               적자 연도엔 지급 보장 없음 (노사 합의로 결정).
               포함 시 {fmtManwon(monthlyBasicManwon * 10000 * 2)} 추가.
@@ -177,7 +177,7 @@ export default function LgChemBonusClient() {
         </h2>
         <div className="grid sm:grid-cols-2 gap-3 mb-5">
           <ResultCard label="PS (사업부)" value={fmtManwon(calc.psWon)} sub={`기본급 × ${customMode ? customPsPercent : scenario.percent}%`} />
-          <ResultCard label="PI (고정)" value={fmtManwon(calc.piWon)} sub={includePi ? "연간 고정 200%" : "포함 안 함"} />
+          <ResultCard label="PI (가정)" value={fmtManwon(calc.piWon)} sub={includePi ? "기본급 200%" : "포함 안 함"} />
         </div>
         <div className="rounded-xl bg-white border border-primary/30 p-5">
           <p className="text-xs font-bold text-faint mb-1">📊 PS + PI (세전)</p>

@@ -217,7 +217,7 @@ export default function KiaBonusClient() {
             </button>
           ))}
         </div>
-        <p className="mt-2 text-xs text-faint">지급일(2026-11-30) 종가 9만 9,000원.</p>
+        <p className="mt-2 text-xs text-faint">2026-11-30 종가 99,000원.</p>
       </section>
 
       <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">

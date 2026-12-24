@@ -2,7 +2,7 @@
 //
 // LG화학 PS + PI 성과급 계산기.
 // 사업부별 차등: 석유화학(850%) / 첨단소재·생명과학(600%) — 2022 호황 사례.
-// PS 720~730% + PI 200% (연간 고정) 구조.
+// PS 720~730% + PI 200% (계산기 가정값 — 공개 보도 없음) 구조.
 // 2022년 초 850%·600%: 아시아경제 2022-01-31 https://www.asiae.co.kr/en/article/2022013112332659103
 // 2024·2025년 초 지급: 더팩트 2025-02-18 https://news.tf.co.kr/read/economy/2179673.htm
 // 2025년 실적분 전사 미지급: 디지털타임스 2026-02-02, SBS Biz 2026-02-22 https://biz.sbs.co.kr/amp/article/20000292681
@@ -41,7 +41,7 @@ const FAQ_ITEMS = [
   {
     question: "LG화학 성과급은 어떻게 구성되나요?",
     answer:
-      "LG화학은 (1) PS(Profit Sharing, 연 1회 영업이익 연동) + (2) PI(생산성격려금, 연간 고정 200%) 두 가지 구조입니다. PS는 사업부 영업이익에 따라 변동이 크고(0~850%), PI는 본 계산기에서 기본급의 200%로 가정(적자 연도 지급은 보장되지 않음). 본 계산기는 사업부 시나리오를 선택하면 PS + PI 합산 자동 산출됩니다.",
+      "LG화학은 (1) PS(Profit Sharing, 연 1회 영업이익 연동) + (2) PI(생산성격려금) 두 가지로 계산합니다. PS는 사업부 영업이익에 따라 변동이 크고(0~850%), PI는 본 계산기에서 기본급의 200%로 가정(적자 연도 지급은 보장되지 않음). 본 계산기는 사업부 시나리오를 선택하면 PS + PI 합산 자동 산출됩니다.",
   },
   {
     question: "사업부별 PS 차이가 큰가요?",
@@ -126,7 +126,7 @@ export default function LgChemBonusPage() {
               LG화학 성과급 계산기 <span className="text-primary">2026</span>
             </h1>
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              <strong>PS(연 1회) + PI(연간 고정 200%)</strong> 구조. 사업부 시나리오와
+              <strong>PS(연 1회) + PI(200% 가정)</strong> 구조. 사업부 시나리오와
               본인 기본급만 입력하면 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
             <div className="mt-5">
@@ -156,13 +156,13 @@ export default function LgChemBonusPage() {
                 <ul className="space-y-1 text-sm leading-relaxed">
                   <li>• 사업부 <strong>영업이익 연동</strong>, 변동 큼 (0~850%)</li>
                   <li>• 연 1회 지급, 월 기본급 기준 %</li>
-                  <li>• 사업부별 차등 — 적자 사업부는 0%대</li>
+                  <li>• 사업부별 차등</li>
                 </ul>
               </article>
               <article className="rounded-xl border border-canvas-deep p-5 bg-canvas/30">
                 <h3 className="font-bold mb-2 text-lg">PI (생산성격려금)</h3>
                 <ul className="space-y-1 text-sm leading-relaxed">
-                  <li>• 연간 고정 <strong>기본급의 200%</strong></li>
+                  <li>• 가정값 <strong>기본급의 200%</strong></li>
                   <li>• 적자 연도에도 지급된다는 보장은 없음</li>
                   <li>• 노사 합의로 변경 가능성은 있음</li>
                 </ul>

@@ -20,5 +20,5 @@ export const PS_SCENARIOS = [
   { id: "petro", label: "석유화학 (850%)", percent: 850, hint: "2022 슈퍼사이클 최대" },
 ] as const;
 
-export const PI_FIXED_PERCENT = 200; // PI 연간 고정 200%
+export const PI_FIXED_PERCENT = 200; // PI 200% — 가정값(지급률 보도 없음)
 export const DEFAULT_BASIC_MANWON = 450;
