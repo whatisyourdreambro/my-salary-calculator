@@ -3024,7 +3024,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "newlywed-asset-tax-saving-2026",
   "title": "신혼부부 자산·공제 확인표 — 공동명의와 맞벌이 비교",
-  "description": "부부 공제가 자동으로 두 배가 되지 않는 이유. 종부세 인별 9억원·1주택 12억원, 자산 명의와 지출자, 중복 공제 조건을 구분합니다.",
+  "description": "부부 공제가 자동으로 두 배가 되지 않는 이유. 종부세 인별 9억원·1주택 공제, 자산 명의와 지출자, 중복 공제 조건을 구분합니다.",
   "category": "세금",
   "tags": [
    "신혼부부",
@@ -3038,7 +3038,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1324
+  "contentChars": 1316
  },
  {
   "slug": "newlywed-didimdol-bomgijari-2026",
@@ -3112,12 +3112,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6397
+  "contentChars": 6392
  },
  {
   "slug": "newlywed-child-birth-benefit-2026",
   "title": "자녀 1명 출산 시 정부 지원 총정리 — 6+6 + 자녀세액공제 + 산후조리원",
-  "description": "출산휴가 90일 + 6+6 부모육아휴직 + 출산·입양 세액공제 30~70만원 + 산후조리원 200만원 + 자녀장려금 100만원.",
+  "description": "출산휴가 90일 + 6+6 부모육아휴직 + 산후조리원 200만원 + 자녀장려금 100만원 + 출산·입양 공제(2026년까지).",
   "category": "세금",
   "tags": [
    "출산",
@@ -3130,12 +3130,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1150
+  "contentChars": 1140
  },
  {
   "slug": "youth-3account-combination-2026",
   "title": "청년 3종 조합 — 도약계좌·장기투자 2025년 말 신규 종료",
-  "description": "청년도약·청년형 장기투자는 2025-12-31 신규 가입 종료(청년미래적금 참고). 기존 가입자 기준 도약 243만 + 주택드림 약 394만원.",
+  "description": "청년도약·청년형 장기투자는 2025-12-31 신규 가입 종료(청년미래적금 참고). 기존 가입자 기준 도약 243만 + 주택드림 약 340만원.",
   "category": "투자",
   "tags": [
    "청년",
@@ -3149,7 +3149,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1299
+  "contentChars": 1298
  },
  {
   "slug": "youth-k-pass-mass-transit-2026",
@@ -3167,7 +3167,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1089
+  "contentChars": 1085
  },
  {
   "slug": "newlywed-loan-limit-2x-2026",
@@ -3187,7 +3187,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 931
+  "contentChars": 906
  },
  {
   "slug": "newlywed-joint-ownership-2026",
@@ -3205,7 +3205,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1594
+  "contentChars": 1583
  },
  {
   "slug": "gangnam-vs-gangbuk-prop-tax-2026",
@@ -3223,7 +3223,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1252
+  "contentChars": 1250
  },
  {
   "slug": "parcel-vs-occupancy-right-tax-2026",
@@ -3242,7 +3242,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1105
+  "contentChars": 1070
  },
  {
   "slug": "temp-two-home-3year-rule-2026",
@@ -3265,7 +3265,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "redevelopment-tax-3-step-2026",
   "title": "재건축·재개발 양도세 3단계 — 사업시행·관리처분·준공 시점별",
-  "description": "사업시행 전 일반 양도세, 관리처분~준공 입주권 보유기간 합산, 준공 후 새 주택 양도세 + 청산금 차익 별도.",
+  "description": "관리처분 전 일반 양도세, 관리처분~준공 입주권 보유기간 합산, 준공 후 새 주택 양도세 + 청산금 차익 별도.",
   "category": "부동산",
   "tags": [
    "재건축",
@@ -3296,12 +3296,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 807
+  "contentChars": 796
  },
  {
   "slug": "farmland-forest-capital-gains-2026",
   "title": "농지·임야 양도세 — 자경 8년 100% 감면 vs 비사업용 10%p 가산",
-  "description": "자경 농지 8년+ 거주 + 직접 경작 시 양도세 100% 감면(연 1억 한도). 비사업용 토지는 10%p 가산세 추가.",
+  "description": "자경 농지 8년+ 거주 + 직접 경작 시 양도세 100% 감면(연 1억 한도). 비사업용 토지는 10%p 가산.",
   "category": "부동산",
   "tags": [
    "농지",
@@ -3315,12 +3315,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 821
+  "contentChars": 798
  },
  {
   "slug": "commercial-office-capital-gains-2026",
   "title": "상가·오피스텔 양도세 — 7억→12억 매도 1.46억 부담",
-  "description": "상가·오피스텔은 비과세 12억 한도 없음. 차익 5억, 장기보유공제 20% 시 약 1.46억 세금. 임대사업자 등록으로 우대 가능.",
+  "description": "상가·오피스텔은 비과세 12억 한도 없음. 차익 5억, 장기보유공제 20% 시 약 1.46억 세금. 상가는 임대 등록 우대 없음.",
   "category": "부동산",
   "tags": [
    "상가",
@@ -3333,12 +3333,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 787
+  "contentChars": 779
  },
  {
   "slug": "burdened-gift-strategy-2026",
   "title": "부담부증여 — 시가 10억 + 대출 6억 증여 시 증여세 절반 이하",
-  "description": "자녀에게 부동산 + 대출 동시 이전. 증여 부분 4억만 증여세, 채무 인수 6억은 부모 양도세. 단순 증여 2.4억 → 6,000만원으로 절감.",
+  "description": "자녀에게 부동산 + 대출 동시 이전. 4억만 증여세, 채무 인수 6억은 부모 양도세. 단순 증여 2.25억 → 증여세 6,000만원.",
   "category": "부동산",
   "tags": [
    "부담부증여",
@@ -3351,7 +3351,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 823
+  "contentChars": 822
  },
  {
   "slug": "child-gift-10year-rule-2026",
@@ -3373,7 +3373,7 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "rental-report-obligation-2026",
-  "title": "주택임대 신고 의무 — 미신고 시 5년 추징 + 가산세 2~3배",
+  "title": "주택임대 신고 의무 — 미신고 시 7년 추징 + 가산세 20%",
   "description": "1주택 기준시가 12억 초과 또는 2주택+ 임대료 발생 시 신고 의무. 무신고 20% + 납부지연 일 0.022%. 5월 종소세 신고 시 임대 포함.",
   "category": "부동산",
   "tags": [
@@ -3387,7 +3387,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1057
+  "contentChars": 1045
  },
  {
   "slug": "earned-income-deduction-2026",
@@ -3425,7 +3425,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5546
+  "contentChars": 5538
  },
  {
   "slug": "medical-edu-donation-limits-2026",
@@ -3463,7 +3463,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5983
+  "contentChars": 5971
  },
  {
   "slug": "insurance-100man-limit-2026",
@@ -3486,8 +3486,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "foreign-flat-tax-19-2026",
-  "title": "외국인 근로자 단일세율 19% — 연봉 2억+ 외국인에게 유리",
-  "description": "국내 최초 근로 제공일부터 20년간 외국인 근로자 단일세율 19% + 지방세 = 20.9%. 연봉 2억+ 외국인에게 일반 누진세율 대비 유리.",
+  "title": "외국인 근로자 단일세율 19% — 2027년부터 21%",
+  "description": "외국인 근로자 단일세율은 지방세 포함 2026년 20.9%, 2027년 23.1%. 연봉 약 1.6억~1.9억부터 일반 누진세율 대비 유리.",
   "category": "세금",
   "tags": [
    "외국인",
@@ -3501,7 +3501,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 999
+  "contentChars": 973
  },
  {
   "slug": "domestic-vs-overseas-etf-tax-2026",
@@ -3538,12 +3538,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 874
+  "contentChars": 871
  },
  {
   "slug": "reits-tax-vs-direct-real-estate-2026",
   "title": "리츠 vs 직접 부동산 — 5천 투자 연 6% 배당 시 46만원 세금만",
-  "description": "리츠 매매차익 비과세 + 배당 15.4% 분리 + 보유세 0원 + 취득세 0원. 직접 부동산 임대소득 종합과세 대비 50~70% 세금 절감.",
+  "description": "리츠 매매차익 비과세 + 배당 15.4% 분리 + 보유세 0원 + 취득세 0원. 직접 부동산 임대소득 종합과세 대비 40~60% 절세.",
   "category": "투자",
   "tags": [
    "REITs",
@@ -3556,12 +3556,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1355
+  "contentChars": 1339
  },
  {
   "slug": "fund-sell-timing-tax-2026",
   "title": "펀드 매도 시점 — 분배락 전후 세금 차이",
-  "description": "국내 주식형 비과세, 해외 주식형 15.4%, 채권형 분배금 15.4%. 분배락 직전 매도 시 분배금 미포함으로 세금 회피 가능.",
+  "description": "국내 주식형 비과세, 해외 주식형 15.4%, 채권형 15.4%. 국내 주식형은 분배락 직전 매도 시 분배금 세금 없음.",
   "category": "투자",
   "tags": [
    "펀드",
@@ -3574,7 +3574,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 897
+  "contentChars": 894
  },
  {
   "slug": "child-fund-gift-strategy-2026",
@@ -3598,7 +3598,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "dividend-vs-growth-tax-2026",
   "title": "배당주 vs 성장주 세금 — 10년 누적 600만원 차이",
-  "description": "1억 + 7% 운용 10년 시 배당주 누적 세금 600만원 vs 성장주 0원(국내). 배당주는 ISA·연금계좌로 운용 시 비과세.",
+  "description": "1억 + 7% 운용 10년 시 배당주 누적 세금 600만원 vs 성장주 0원(국내). 배당주는 ISA·연금계좌로 운용 시 절세.",
   "category": "투자",
   "tags": [
    "배당주",
@@ -3611,7 +3611,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 845
+  "contentChars": 786
  },
  {
   "slug": "us-dividend-withholding-15-2026",
@@ -3633,8 +3633,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "fx-gain-tax-2026",
-  "title": "환차익 세금 — 외화 현금·예금 비과세, 외화채권·해외주식은 일부 과세",
-  "description": "외화 현금·외화예금 환차익 비과세. 외화채권·해외주식·해외부동산 매도 시 환차익 양도세에 포함. 환율 활용 절세 가능.",
+  "title": "환차익 세금 — 외화 현금·예금·채권 비과세, 해외주식은 과세",
+  "description": "외화 현금·예금·채권 환차익 비과세. 해외주식·해외부동산 매도 시 환차익 양도세에 포함. 환율 활용 절세 가능.",
   "category": "투자",
   "tags": [
    "환차익",
@@ -3648,7 +3648,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 792
+  "contentChars": 790
  },
  {
   "slug": "p2p-investment-tax-2026",
@@ -3671,7 +3671,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "bond-fund-distribution-tax-2026",
   "title": "채권형 펀드 분배금 — 15.4% 분리, ISA 활용 시 비과세",
-  "description": "채권형 펀드 분배금 15.4% 분리과세 + 매매차익 일부 과세. ISA·연금계좌 활용 시 비과세 한도 활용 가능.",
+  "description": "채권형 펀드 분배금 15.4% 분리과세 + 매매차익 과세. ISA·연금계좌 활용 시 비과세 한도 활용 가능.",
   "category": "투자",
   "tags": [
    "채권형펀드",
@@ -3684,7 +3684,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 804
+  "contentChars": 788
  },
  {
   "slug": "severance-lump-vs-irp-2026",
@@ -3702,12 +3702,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1259
+  "contentChars": 1255
  },
  {
   "slug": "career-gap-rehire-benefit-2026",
   "title": "경력단절 후 재취업 — 정부지원 4가지 + 중소기업 감면 70%",
-  "description": "고용촉진지원금 월 30~80만원 × 6~12개월 + 출산 후 재취업 우대 + 중소기업 취업 소득세 70% 감면 + 직업훈련 500만원.",
+  "description": "중소기업 취업 소득세 70% 감면 + 직업훈련 500만원 + 새일센터 취업 연계. 고용촉진장려금은 회사가 받음.",
   "category": "커리어",
   "tags": [
    "경력단절",
@@ -3720,7 +3720,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 701
+  "contentChars": 677
  },
  {
   "slug": "tax-free-meal-commute-2026",
@@ -3738,7 +3738,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 820
+  "contentChars": 807
  },
  {
   "slug": "business-trip-expense-tax-2026",
@@ -3762,7 +3762,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "child-tuition-tax-free-2026",
   "title": "자녀 학자금 비과세 — 사내복지기금 vs 회사 직접 지급",
-  "description": "사내복지기금 학자금 지원 비과세 + 본인 대학원 업무 관련 비과세 + 해외 주재원 자녀 학비 비과세. 연 500만원 = 175만원 절감.",
+  "description": "사내복지기금 학자금 지원 비과세 + 본인 대학원 업무 관련 비과세. 회사가 직접 주면 과세. 연 500만원 = 175만원 절감.",
   "category": "연봉",
   "tags": [
    "자녀학자금",
@@ -3775,7 +3775,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 842
+  "contentChars": 814
  },
  {
   "slug": "bonus-payout-timing-2026",
@@ -3817,8 +3817,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "stock-option-exercise-timing-2026",
-  "title": "스톡옵션 행사 시점 — 일반 vs 적격 시 1,860만원 차이",
-  "description": "일반 스톡옵션: 행사 시 근로소득세 + 매도 양도세 22%. 적격 스톡옵션: 매도 시 양도세만. 1억 차익 시 1,860만원 절감.",
+  "title": "스톡옵션 행사 시점 — 일반 vs 적격 2,035만원 차이",
+  "description": "일반 스톡옵션: 행사 시 근로소득세 + 매도 양도세 22%. 적격: 매도 시 양도세만. 1억 차익 시 2,035만원 절감.",
   "category": "주식",
   "tags": [
    "스톡옵션",
@@ -3831,7 +3831,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 902
+  "contentChars": 896
  },
  {
   "slug": "incentive-split-payout-2026",
