@@ -261,7 +261,7 @@ function TaiInput({
             type="number"
             value={value}
             allowNegative={false}
-            onChange={(e) => onChange(Number(e.target.value) || 0)}
+            onChange={(e) => onChange(Math.min(100, Number(e.target.value) || 0))}
             step="5" min="0" max="100"
             className="min-w-0 flex-1 p-2 rounded border border-canvas-deep tabular-nums text-lg font-bold focus:outline-none focus:border-primary"
           />
