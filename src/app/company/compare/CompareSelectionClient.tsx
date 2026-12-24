@@ -25,10 +25,10 @@ export default function CompareSelectionPage() {
  <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
  <div className="text-center mb-12">
  <h1 className="text-4xl md:text-5xl font-black mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-red-600">
- VERSUS ENGINE
+ 회사 연봉 비교
  </h1>
  <p className="text-xl text-muted-foreground">
- 두 기업의 연봉, 복지, 성장성을 적나라하게 비교해보세요.
+ 두 기업의 연봉, 성장성을 비교해보세요.
  </p>
  </div>
 
@@ -37,7 +37,7 @@ export default function CompareSelectionPage() {
  {/* Company A Selection */}
  <div className="w-full md:w-5/12">
  <label htmlFor="ms-company-compare-a" className="block text-sm font-bold text-muted-foreground mb-2 text-center">
- CHALLENGER 1
+ 첫 번째 회사
  </label>
  <div className="relative">
  <select id="ms-company-compare-a"
@@ -77,7 +77,7 @@ export default function CompareSelectionPage() {
  {/* Company B Selection */}
  <div className="w-full md:w-5/12">
  <label htmlFor="ms-company-compare-b" className="block text-sm font-bold text-muted-foreground mb-2 text-center">
- CHALLENGER 2
+ 두 번째 회사
  </label>
  <div className="relative">
  <select id="ms-company-compare-b"
@@ -114,7 +114,7 @@ export default function CompareSelectionPage() {
  disabled={!selectedA || !selectedB}
  className="w-full py-4 bg-gradient-to-r from-primary to-red-600 text-white text-xl font-black rounded-2xl shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
  >
- <span>FIGHT!</span>
+ <span>비교</span>
  <ArrowRight className="w-6 h-6" />
  </button>
  </div>

@@ -82,7 +82,9 @@ const MODULES: Record<string, string[]> = {
   "src/app/salary-db/ranking/page.tsx": ["ranking-list"],
   "src/app/job/page.tsx": ["job-hub"],
   // 2026-11-18 R5 JOBS (RL-55, 10월 MI-13 재착지) — 공기업 업종 MultiplexAd 뒤 공기업·공공기관 연봉 계산기 링크
-  "src/app/industry/[slug]/page.tsx": ["industry-list", "industry-after-ads"],
+  "src/app/industry/[slug]/page.tsx": ["industry-list", "industry-after-ads", "industry-disclosed"],
+  // 2026-12-25 — 지역 쪽 마지막 광고 아래 공시 평균 급여 표
+  "src/app/region/[slug]/page.tsx": ["region-disclosed"],
 };
 
 /**

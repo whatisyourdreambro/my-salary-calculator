@@ -19,7 +19,7 @@ import { GuideMidAd } from "@/components/AdPlacement";
 export const metadata: Metadata = buildPageMetadata({
   title: "회사 연봉 비교 — 두 회사 선택",
   description:
-    "비교할 두 회사를 선택하면 신입 초봉·평균 연봉·복지 혜택을 나란히 비교해 드립니다.",
+    "비교할 두 회사를 선택하면 신입 초봉·평균 연봉·성장성을 나란히 비교해 드립니다.",
   path: "/company/compare",
   noIndex: true,
 });

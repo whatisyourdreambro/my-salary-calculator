@@ -254,7 +254,7 @@
   .dark .ms-status-success { color: #8ae5bb; }
   .dark .ms-status-warning { color: #f5cf85; }
   .dark .ms-status-error { color: #ffb4ac; }
-  .ms-interactive, .hover-lift { transition: transform var(--motion-normal) var(--motion-ease), border-color var(--motion-fast), box-shadow var(--motion-normal); }
+  .ms-interactive { transition: transform var(--motion-normal) var(--motion-ease), border-color var(--motion-fast), box-shadow var(--motion-normal); }
 
   /* Former class names remain compatible; no global descendant color resets. */
   .toss-card, .glass, .glass-card { @apply duotone-card; }
@@ -359,7 +359,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .ms-interactive:hover, .hover-lift:hover { transform: translateY(-2px); border-color: hsl(var(--link) / 0.4); box-shadow: var(--shadow-raised); }
+  .ms-interactive:hover { transform: translateY(-2px); border-color: hsl(var(--link) / 0.4); box-shadow: var(--shadow-raised); }
   .ms-button-primary:not(:disabled, [aria-disabled="true"]):hover, .btn-primary:not(:disabled):hover { background-color: hsl(var(--primary-hover)); }
   .ms-button-secondary:not(:disabled, [aria-disabled="true"]):hover, .btn-secondary:not(:disabled):hover,
   .ms-button-ghost:not(:disabled, [aria-disabled="true"]):hover, .btn-ghost:not(:disabled):hover { background-color: hsl(var(--accent)); }
@@ -368,7 +368,7 @@
 .ms-button:not(:disabled, [aria-disabled="true"]):active,
 .btn-primary:not(:disabled):active, .btn-secondary:not(:disabled):active, .btn-ghost:not(:disabled):active { transform: translateY(1px); }
 /* Touch screens have no hover, so a tapped card answers with a slight press. */
-@media (hover: none) { .ms-interactive:active, .hover-lift:active { transform: scale(0.985); } }
+@media (hover: none) { .ms-interactive:active { transform: scale(0.985); } }
 
 @supports (height: 100dvh) { .min-h-screen { min-height: 100dvh; } }
 @media (min-width: 768px) { .hero-section { min-height: 80vh; } }
@@ -420,11 +420,9 @@
    wrapper that contains an ad, a form or a position:fixed child. Only a and li children move, so an element that a
    third-party script inserts into the list is never faded or shifted. */
 @keyframes ms-rise { from { opacity: 0.55; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes ms-grow-x { from { transform: scaleX(0.04); } to { transform: none; } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (update: fast) {
     .ms-rise-list > :is(a, li) { animation: ms-rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 85%; }
-    .ms-grow-x { transform-origin: left center; animation: ms-grow-x linear backwards; animation-timeline: view(); animation-range: entry 10% cover 28%; }
   }
 }
 /* The two won bars of the header logo grow in once per page load. Only a transform inside the picture changes. */
@@ -486,7 +484,7 @@ footer .ms-logo-bar { animation: none; }
     scroll-behavior: auto !important;
   }
   .skeleton-shimmer { animation: none; }
-  .ms-interactive:hover, .hover-lift:hover, .ms-logo:hover .ms-logo-icon,
+  .ms-interactive:hover, .ms-interactive:active, .ms-logo:hover .ms-logo-icon,
   .ms-logo:hover .ms-logo-word-money { transform: none; }
 }
 @media print {

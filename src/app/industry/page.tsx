@@ -75,7 +75,7 @@ export default function IndustryIndexPage() {
               >
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-2xl">{industry.emoji}</span>
+                    <span aria-hidden="true" className="text-2xl">{industry.emoji}</span>
                     <h2 className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       {industry.name}
                     </h2>
@@ -86,7 +86,7 @@ export default function IndustryIndexPage() {
                 </div>
                 <div className="space-y-1.5 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-gray-500 dark:text-gray-400">전체 평균</span>
+                    <span className="text-gray-500 dark:text-gray-400">추정 평균</span>
                     <span className="font-bold text-blue-600 dark:text-blue-400">
                       {industry.salary.overall.toLocaleString()}만원
                     </span>

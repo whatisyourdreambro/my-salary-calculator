@@ -51,6 +51,11 @@ export default function RegionIndexPage() {
 
   // 연봉 순서로 정렬
   const sorted = [...regionsData].sort((a, b) => b.salary.overall - a.salary.overall);
+  // 요약·본문·링크의 금액은 지역 자료에서 가져온다 — 자료를 고치면 문장도 함께 바뀐다
+  const highest = sorted[0];
+  const lowest = sorted[sorted.length - 1];
+  const manwon = (id: string) =>
+    (regionsData.find((region) => region.id === id)?.salary.overall ?? 0).toLocaleString("ko-KR");
 
   return (
     <main className="w-full min-h-screen bg-canvas pb-20">
@@ -81,11 +86,11 @@ export default function RegionIndexPage() {
               <span className="ml-1">개 지역</span>
             </div>
             <div>
-              <span className="text-electric text-2xl font-black">7,500</span>
-              <span className="ml-1">만원 최고 (여의도)</span>
+              <span className="text-electric text-2xl font-black">{highest.salary.overall.toLocaleString("ko-KR")}</span>
+              <span className="ml-1">만원 최고 ({highest.nameShort})</span>
             </div>
             <div>
-              <span className="text-electric text-2xl font-black">3,400</span>
+              <span className="text-electric text-2xl font-black">{lowest.salary.overall.toLocaleString("ko-KR")}</span>
               <span className="ml-1">만원 비교 기준 가정</span>
             </div>
           </div>
@@ -117,7 +122,7 @@ export default function RegionIndexPage() {
                   {/* 헤더 */}
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      <span className="text-3xl">{region.emoji}</span>
+                      <span aria-hidden="true" className="text-3xl">{region.emoji}</span>
                       <div>
                         <p className="font-black text-navy dark:text-canvas-50 text-lg leading-tight group-hover:text-electric transition-colors">
                           {region.nameShort}
@@ -137,7 +142,7 @@ export default function RegionIndexPage() {
                   {/* 평균 연봉 */}
                   <div className="bg-canvas-50 dark:bg-canvas-800 rounded-xl p-4 mb-4">
                     <p className="text-xs text-muted-blue dark:text-canvas-400 mb-1">
-                      전체 평균 연봉
+                      추정 평균 연봉
                     </p>
                     <p className="text-3xl font-black text-electric">
                       {region.salary.overall.toLocaleString("ko-KR")}
@@ -182,9 +187,9 @@ export default function RegionIndexPage() {
                   </div>
 
                   {/* 더보기 화살표 */}
-                  <div className="mt-4 pt-4 border-t border-canvas-100 dark:border-canvas-700 flex justify-between items-center text-xs font-bold text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="mt-4 pt-4 border-t border-canvas-100 dark:border-canvas-700 flex justify-between items-center text-xs font-bold text-primary">
                     <span>상세 분석 보기</span>
-                    <span>→</span>
+                    <span aria-hidden="true">→</span>
                   </div>
                 </div>
               </Link>
@@ -213,28 +218,28 @@ export default function RegionIndexPage() {
           </h2>
           <div className="prose prose-slate dark:prose-invert max-w-none text-sm leading-7 text-muted-blue dark:text-canvas-300">
             <p>
-              이 페이지의 자체 참고 자료에서 여의도(7,500만원)는 비교 기준 가정(3,400만원)의 두 배를 넘습니다.
-              판교(6,200만원)와 인천(3,900만원)도 자료 내 차이가 있지만,
+              이 페이지의 자체 참고 자료에서 여의도({manwon("yeouido")}만원)는 비교 기준 가정({lowest.salary.overall.toLocaleString("ko-KR")}만원)의 두 배를 넘습니다.
+              판교({manwon("pangyo")}만원)와 인천({manwon("incheon")}만원)도 자료 내 차이가 있지만,
               지역만으로 개인 연봉이 정해지는 것은 아닙니다.
             </p>
             <p>
-              울산(4,100만원)과 세종(4,300만원) 역시 자체 자료의 참고값입니다.
+              울산({manwon("ulsan")}만원)과 세종({manwon("sejong")}만원) 역시 자체 자료의 참고값입니다.
               산업 구성·직종·경력·수당과 생활비를 함께 확인하고,
               지역 이사 전에 실제 제안 연봉과 개인 조건으로 실수령액을 비교해보세요.
             </p>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/salary/48000000"
+              href={`/salary/${(regionsData.find((r) => r.id === "seoul")?.salary.overall ?? 4800) * 10000}`}
               className="inline-flex items-center gap-1 text-sm font-bold text-electric hover:underline"
             >
-              서울 평균(4,800만원) 실수령액 계산 →
+              서울 평균({manwon("seoul")}만원) 실수령액 계산 →
             </Link>
             <Link
-              href="/salary/62000000"
+              href={`/salary/${(regionsData.find((r) => r.id === "pangyo")?.salary.overall ?? 6200) * 10000}`}
               className="inline-flex items-center gap-1 text-sm font-bold text-electric hover:underline"
             >
-              판교 평균(6,200만원) 실수령액 계산 →
+              판교 평균({manwon("pangyo")}만원) 실수령액 계산 →
             </Link>
           </div>
         </section>

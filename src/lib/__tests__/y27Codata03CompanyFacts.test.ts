@@ -13,6 +13,8 @@ const textOf = (id: string) => {
 const FACTS: [string, string, string][] = [
   ["dgb-financial", "iM금융지주로 사명 변경", "대구은행"],
   ["im-securities", "iM금융그룹 계열", "DGB"],
+  // 등록 본점은 부산, 영업 중심은 여의도 — https://www.ceoscoredaily.com/page/view/2025062711154958724
+  ["im-securities", "여의도 중심", "본점"],
   ["sk-securities", "SK 계열 분리", "SK그룹"],
   ["lotte-insurance", "롯데그룹 계열 분리됨", "롯데카드"],
   ["lotte-insurance", "서울 본사", "잠실"],
@@ -41,7 +43,7 @@ const FACTS: [string, string, string][] = [
   ["lee-international", "국내 주요 대형 로펌", "700명"],
   ["ebs-korea", "공영 교육방송 공사", "교육부"],
   ["riiid", "새이름소크라AI", "에듀테크유니콘"],
-  ["starbucks-korea", "전국 2천 매장", "1,900개"],
+  ["starbucks-korea", "전국 2천여 매장", "1,900개"],
   ["zigbang", "전면 풀 리모트", "국내 최초"],
   ["skiet", "흡수 합병 결의", "증설 투자"],
   ["nepes", "패키징·테스트 기술", "FOPLP"],
