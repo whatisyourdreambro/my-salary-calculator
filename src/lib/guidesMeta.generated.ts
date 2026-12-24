@@ -5202,7 +5202,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6357
+  "contentChars": 6351
  },
  {
   "slug": "sk-hynix-ps-forecast-2027",
@@ -5221,7 +5221,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6543
+  "contentChars": 6541
  },
  {
   "slug": "sk-ax-salary-2026",
