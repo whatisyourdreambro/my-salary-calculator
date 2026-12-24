@@ -4675,7 +4675,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "samsung-opi-tai-complete-2026",
   "title": "삼성전자 OPI·TAI 2026 — 사업부별 지급률·세후",
-  "description": "OPI는 연봉의 최대 50%, TAI는 월 기본급 대비 반기 지급. 2025년 실적분 OPI·2026년 상반기 TAI 지급률과 세후.",
+  "description": "OPI는 연봉의 최대 50%, TAI는 월 기본급 대비 반기 지급. 2025년 실적분 OPI·2026년 하반기 TAI 지급률과 세후.",
   "category": "연봉",
   "tags": [
    "삼성전자",
@@ -4690,7 +4690,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 7075
+  "contentChars": 7019
  },
  {
   "slug": "sk-hynix-ps-history-2026-prospect",
@@ -4710,7 +4710,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6729
+  "contentChars": 6714
  },
  {
   "slug": "lg-hyundai-posco-bonus-2026",
@@ -4730,7 +4730,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5751
+  "contentChars": 5709
  },
  {
   "slug": "it-rsu-vs-cash-bonus-2026",
@@ -4807,7 +4807,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1201
+  "contentChars": 1194
  },
  {
   "slug": "executive-bonus-corporate-limit-2026",
@@ -4920,7 +4920,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4760
+  "contentChars": 4756
  },
  {
   "slug": "four-insurance-ceiling-summary-2026",
@@ -4999,7 +4999,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "gift-children-with-bonus-2026",
   "title": "성과급 받는 해 자녀 5,000만 증여 — 평생 1.4억+ 비과세",
-  "description": "성인 자녀 10년 5,000만 비과세. 본인 성과급 절세 + 자녀 자산 형성 + 세대 간 이전 효과. 10년 반복 시 평생 1.4억+ 비과세.",
+  "description": "성인 자녀 10년 5,000만 비과세. 증여 절세 + 자녀 자산 형성 + 세대 간 이전 효과. 10년 반복 시 평생 1.4억+ 비과세.",
   "category": "세금",
   "tags": [
    "증여",
@@ -5012,7 +5012,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 865
+  "contentChars": 857
  },
  {
   "slug": "couple-split-bonus-year-2026",
@@ -5031,7 +5031,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5992
+  "contentChars": 5989
  },
  {
   "slug": "december-vs-january-bonus-2026",
@@ -5049,7 +5049,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 815
+  "contentChars": 814
  },
  {
   "slug": "moving-company-bonus-2026",
