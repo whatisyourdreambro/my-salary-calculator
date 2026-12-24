@@ -189,7 +189,7 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
         <section className="mb-8">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1 text-xs font-bold text-electric mb-3">
             <ShieldCheck size={13} aria-hidden="true" />
-            DART 사업보고서 공시 — 추정 0
+            DART 사업보고서 공시 기준
           </p>
           <h1 className="text-2xl sm:text-4xl font-black text-navy leading-tight mb-3">
             {r.industryKo} 공시기업 연봉 순위{" "}
