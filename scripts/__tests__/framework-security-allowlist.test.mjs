@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { classifyAdvisories, REVIEWED_DEV_ADVISORIES } from '../lib/framework-security-policy.mjs';
 
+// The committed list is empty since 2026-12-25, so the rules are exercised with this synthetic entry.
+const REVIEWED = [{ id: 'GHSA-g3hv-75wg-m249', package: 'minimatch', reviewed: '2026-11-01', expires: '2027-03-31', reason: 'x'.repeat(40) }];
+const classify = (a, l, today, list = REVIEWED) => classifyAdvisories(a, l, today, list);
 const advisory = (severity = 'moderate', id = 'GHSA-g3hv-75wg-m249') =>
   ({ source: 1, name: 'minimatch', severity, url: `https://github.com/advisories/${id}`, range: '<11.0.1' });
 const audit = (severity, id) => ({ vulnerabilities: {
@@ -13,38 +16,47 @@ const audit = (severity, id) => ({ vulnerabilities: {
 const lock = (dev = true) => ({ packages: { 'node_modules/minimatch': { dev }, 'node_modules/eslint': { dev: true } } });
 
 test('reviewed dev-only moderate advisory is accepted until it expires', () => {
-  const result = classifyAdvisories(audit(), lock(), '2026-11-01');
+  const result = classify(audit(), lock(), '2026-11-01');
   assert.deepEqual(result.blocked, []);
   assert.deepEqual(result.accepted.map(a => a.name).sort(), ['eslint', 'minimatch']);
-  assert.ok(result.accepted.every(a => a.expires === REVIEWED_DEV_ADVISORIES[0].expires));
-  assert.deepEqual(classifyAdvisories(audit(), lock(), '2027-03-31').blocked, []);
-  const later = classifyAdvisories(audit(), lock(), '2027-04-01');
+  assert.ok(result.accepted.every(a => a.expires === REVIEWED[0].expires));
+  assert.deepEqual(classify(audit(), lock(), '2027-03-31').blocked, []);
+  const later = classify(audit(), lock(), '2027-04-01');
   assert.equal(later.blocked.length, 2);
   assert.equal(later.expired.length, 1);
 });
 
 test('runtime, devOptional, severe, unreviewed and unknown-node advisories still block', () => {
-  assert.deepEqual(classifyAdvisories(audit(), lock(false), '2026-11-01').blocked.map(a => a.name), ['minimatch']);
+  assert.deepEqual(classify(audit(), lock(false), '2026-11-01').blocked.map(a => a.name), ['minimatch']);
   const devOptional = { packages: { 'node_modules/minimatch': { devOptional: true }, 'node_modules/eslint': { dev: true } } };
-  assert.deepEqual(classifyAdvisories(audit(), devOptional, '2026-11-01').blocked.map(a => a.name), ['minimatch']);
-  assert.equal(classifyAdvisories(audit('high'), lock(), '2026-11-01').blocked.length, 2);
-  assert.equal(classifyAdvisories(audit('moderate', 'GHSA-xxxx-xxxx-xxxx'), lock(), '2026-11-01').blocked.length, 2);
+  assert.deepEqual(classify(audit(), devOptional, '2026-11-01').blocked.map(a => a.name), ['minimatch']);
+  assert.equal(classify(audit('high'), lock(), '2026-11-01').blocked.length, 2);
+  assert.equal(classify(audit('moderate', 'GHSA-xxxx-xxxx-xxxx'), lock(), '2026-11-01').blocked.length, 2);
   const unknownNode = audit(); unknownNode.vulnerabilities.minimatch.nodes.push('node_modules/not-in-lockfile');
-  assert.deepEqual(classifyAdvisories(unknownNode, lock(), '2026-11-01').blocked.map(a => a.name), ['minimatch']);
-  assert.deepEqual(classifyAdvisories({ vulnerabilities: {} }, lock(), '2026-11-01').blocked, []);
+  assert.deepEqual(classify(unknownNode, lock(), '2026-11-01').blocked.map(a => a.name), ['minimatch']);
+  assert.deepEqual(classify({ vulnerabilities: {} }, lock(), '2026-11-01').blocked, []);
 });
 
 test('unreviewed dev-only advisories block at every tolerable severity (owner decision 2026-11-01, no auto-warn)', () => {
   for (const severity of ['info', 'low', 'moderate']) {
-    const result = classifyAdvisories(audit(severity, 'GHSA-zzzz-zzzz-zzzz'), lock(), '2026-11-01');
+    const result = classify(audit(severity, 'GHSA-zzzz-zzzz-zzzz'), lock(), '2026-11-01');
     assert.deepEqual(result.blocked.map(a => a.name).sort(), ['eslint', 'minimatch'], severity);
     assert.deepEqual(result.accepted, [], severity);
   }
-  const noEntries = classifyAdvisories(audit(), lock(), '2026-11-01', []);
+  const noEntries = classify(audit(), lock(), '2026-11-01', []);
   assert.equal(noEntries.blocked.length, 2);
   assert.deepEqual(noEntries.accepted, []);
   const otherPackage = audit(); otherPackage.vulnerabilities.minimatch.via[0].name = 'brace-expansion';
-  assert.equal(classifyAdvisories(otherPackage, lock(), '2026-11-01').blocked.length, 2);
+  assert.equal(classify(otherPackage, lock(), '2026-11-01').blocked.length, 2);
+});
+
+test('the minimatch review of 2026-11-01 is gone, so the gate blocks that advisory again if it applies', () => {
+  assert.ok(Object.isFrozen(REVIEWED_DEV_ADVISORIES));
+  const again = REVIEWED_DEV_ADVISORIES.find(e => e.id === REVIEWED[0].id);
+  if (again) { assert.ok(again.reviewed > '2026-12-25', 'only a new review may bring the entry back'); return; }
+  const result = classifyAdvisories(audit(), lock(), '2026-12-25');
+  assert.deepEqual(result.blocked.map(a => a.name).sort(), ['eslint', 'minimatch']);
+  assert.deepEqual(result.accepted, []);
 });
 
 test('every reviewed entry is specific, justified and expires within 183 days of review', () => {

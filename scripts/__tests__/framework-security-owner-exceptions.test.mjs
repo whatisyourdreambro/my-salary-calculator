@@ -9,6 +9,8 @@ import { classifyAdvisories, OWNER_APPROVED_ADVISORIES, OWNER_EXCEPTION_MAX_DAYS
 
 const PICO = 'GHSA-fc5q-39xc-vjpf', MINI = 'GHSA-g3hv-75wg-m249';
 const via = (name, id, severity) => ({ source: 1, name, severity, url: `https://github.com/advisories/${id}`, range: '*' });
+// Synthetic dev-only entry: the committed dev-only list is empty since 2026-12-25.
+const REVIEWED = [{ id: MINI, package: 'minimatch', reviewed: '2026-11-01', expires: '2027-03-31', reason: 'x'.repeat(40) }];
 const pending = { id: PICO, package: 'picomatch', reviewed: '2026-11-18', expires: '2026-12-18', ownerDecision: 'PENDING', reason: 'x'.repeat(40) };
 const approved = { ...pending, ownerDecision: '2026-11-19' };
 // picomatch itself is not dev-only in the lockfile; tinyglobby is; typescript-estree carries both advisories.
@@ -19,7 +21,7 @@ const audit = (severity = 'high', id = PICO, pkg = 'picomatch') => ({ vulnerabil
 } });
 const lock = { packages: { 'node_modules/picomatch': {}, 'node_modules/vite/node_modules/picomatch': { dev: true }, 'node_modules/micromatch': {},
   'node_modules/tinyglobby': { dev: true }, 'node_modules/minimatch': { dev: true }, 'node_modules/estree': { dev: true } } };
-const run = (a, owner, today = '2026-11-19', l = lock) => classifyAdvisories(a, l, today, REVIEWED_DEV_ADVISORIES, owner);
+const run = (a, owner, today = '2026-11-19', l = lock) => classifyAdvisories(a, l, today, REVIEWED, owner);
 const names = list => list.map(x => x.name).sort();
 const ALL = ['micromatch', 'picomatch', 'tinyglobby'];
 
@@ -202,7 +204,7 @@ test('a package record without lockfile nodes is blocked on the owner path too, 
 test('real audit of 2026-11-18: blocked while PENDING, clear only with a dated decision', () => {
   const data = JSON.parse(readFileSync(new URL('./fixtures/npm-audit-picomatch-2026-11-18.json', import.meta.url), 'utf8'));
   assert.equal(Object.keys(data.audit.vulnerabilities).length, 22);
-  const before = classifyAdvisories(data.audit, data.lock, '2026-11-18', REVIEWED_DEV_ADVISORIES, [pending]);
+  const before = classifyAdvisories(data.audit, data.lock, '2026-11-18', REVIEWED, [pending]);
   assert.equal(before.blocked.length, 21);
   assert.deepEqual(names(before.accepted), ['minimatch']);
   assert.deepEqual(before.ownerAccepted, []);
@@ -215,12 +217,12 @@ test('real audit of 2026-11-18: blocked while PENDING, clear only with a dated d
     assert.deepEqual(classifyAdvisories(data.audit, data.lock, '2026-11-18').blocked, [], 'the dated committed entry opens the gate inside its window');
     assert.equal(classifyAdvisories(data.audit, data.lock, '2026-12-19').blocked.length, 21, 'the committed entry ends after its expiry (UTC)');
   }
-  const after = classifyAdvisories(data.audit, data.lock, '2026-11-19', REVIEWED_DEV_ADVISORIES, [approved]);
+  const after = classifyAdvisories(data.audit, data.lock, '2026-11-19', REVIEWED, [approved]);
   assert.deepEqual(after.blocked, []);
   assert.deepEqual(names(after.accepted), ['minimatch']);
   assert.equal(after.ownerAccepted.length, 21);
   assert.equal(after.ownerApproved[0].covers.length, 21);
-  assert.equal(classifyAdvisories(data.audit, data.lock, '2026-12-19', REVIEWED_DEV_ADVISORIES, [approved]).blocked.length, 21);
+  assert.equal(classifyAdvisories(data.audit, data.lock, '2026-12-19', REVIEWED, [approved]).blocked.length, 21);
 });
 
 test('the committed owner list is frozen, specific, justified and short-lived', () => {
