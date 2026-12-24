@@ -16,7 +16,6 @@ import { calculateHomeLoanRepayment } from "@/lib/homeLoanRepayment";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import type { CompResult } from "./compEngines";
 import { effectiveTermYears, loanLimit, type LoanLimitResult, type RegionClass } from "./loanRules";
-import { PAYOUT_YEARS } from "./scenarios";
 
 export type AffordInputs = {
   comp: CompResult;
@@ -146,6 +145,3 @@ export function solveAffordability(p: AffordInputs): AffordResult {
     },
   };
 }
-
-/** 판정 연도 축(표시용) */
-export const AFFORD_YEARS = PAYOUT_YEARS;

@@ -2,7 +2,7 @@
 //
 // 성과급 내 집 마련 계산기 — 연도별 보상 엔진(순수 함수). 회사 제도 숫자는 새로 적지 않고 기존 계산기 모듈을 그대로 쓴다:
 //   삼성전자  samsung-bonus/model.ts(DS부문 영업이익 10.5%·부문:사업부 4:6·임계값 200조/100조·사업부 인원·가중치·세후 엔진)
-//             opiData.ts(2025년분 OPI 실지급률, 복수 언론 보도) · taiData.ts(2026 상반기 TAI, 2026-07-06 발표 보도)
+//             opiData.ts(2025년분 OPI 실지급률, 복수 언론 보도) · taiData.ts(2026 상반기 TAI, 2026-07-06 보도 — 하반기 12-22 보도도 같은 지급률)
 //   SK하이닉스 sk-hynix-bonus/psData.ts(AGREEMENT_2026: PS 재원 10%·지급 50/30/10/10·임금 6.3% — 2026-09-16 가결 보도,
 //             EMPLOYEES 34,549명(2025 사업보고서)·REFERENCE_SALARY 1억·BASIC_RATIO 20·PS_HISTORY 2025 2,964%)
 //   세후      bonusTaxCalc.calcBonusNet(2026 요율 명시) · samsung model.calcSamsungBonusNet(성과급 계산기 공통 엔진, 2026 요율 명시)
@@ -36,7 +36,7 @@ import {
 } from "@/app/calc/sk-hynix-bonus/psData";
 import { calcBonusNet } from "@/lib/bonusTaxCalc";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
-import { FISCAL_YEARS, PAYOUT_YEARS, type RuleScenarioId, type ScenarioId } from "./scenarios";
+import { FISCAL_YEARS, PAYOUT_YEARS, type ScenarioId } from "./scenarios";
 
 export type CompanyId = "samsung" | "sk" | "custom";
 export type { DivisionId };
@@ -73,7 +73,7 @@ export const SAMSUNG_OPI1_DEFAULT_PCT: number = (() => {
 })();
 export const SAMSUNG_OPI1_MAX_PCT = OPI1_MAX_RATE;
 
-/** 계산기 사업부(model DIVISIONS) → 2026 상반기 TAI 행(taiData) */
+/** 계산기 사업부(model DIVISIONS) → 2026 TAI 행(taiData). 세 행은 상·하반기 지급률이 같다(y27BonusDataTaiKakaoLoanRules.test 가 확인) */
 const TAI_ROW_OF: Record<DivisionId, string> = {
   memory: "memory", // 메모리 100%
   common: "lab", // 반도체연구소·SAIT·DS공통 100%
@@ -258,7 +258,7 @@ function computeSamsung(inputs: CompInputs): CompResult {
     .filter(([y]) => y > last)
     .sort((a, b) => a[0] - b[0])
     .map(([y, value]) => ({ year: y, label: "특별경영성과급 자사주 잠금 해제", value }));
-  // 2026년에 받은 성과급(DSR 소득용) — 2025년분 OPI(2026-01 지급, DS부문 공통 실지급률) + 2026 TAI(상반기 실지급률, 하반기 같다고 가정)
+  // 2026년에 받은 성과급(DSR 소득용) — 2025년분 OPI(2026-01 지급, DS부문 공통 실지급률) + 2026 TAI(상·하반기 같은 지급률, 보도 기준)
   const salary2025 = salaryOf(inputs, 2025);
   const bonus2026 = salary2025 * (SAMSUNG_OPI1_DEFAULT_PCT / 100) + taiBase(2026) * taiRate * 2;
   return finish(inputs, years, afterHorizon, bonus2026);
@@ -360,6 +360,3 @@ export function computeComp(inputs: CompInputs): CompResult {
   if (inputs.company === "sk") return computeSk(inputs);
   return computeCustom(inputs);
 }
-
-/** 규칙 시나리오의 SK PI 기본값 */
-export const skPiDefaultFor = (scenario: ScenarioId | RuleScenarioId): number => SK_PI_DEFAULT_PCT[scenario];
