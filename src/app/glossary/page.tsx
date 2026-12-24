@@ -8,6 +8,7 @@ import { HomeTopAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import GlossaryCard from "./GlossaryCard";
 import JsonLd from "@/components/JsonLd";
+import { normalizeSearch } from "@/lib/searchMatch";
 import { autoBreadcrumbLd } from "@/lib/structuredData";
 import GlossaryExplorer, {
   type GlossaryIndexItem,
@@ -38,7 +39,7 @@ export default function GlossaryPage() {
   const index: GlossaryIndexItem[] = glossaryData.map((item) => ({
     title: item.title,
     category: item.category,
-    search: `${item.title} ${item.summary}`.toLowerCase(),
+    search: normalizeSearch(`${item.title} ${item.summary}`),
   }));
 
   // Today's Pick 후보 — 카테고리 고르게 8개 샘플링 (빌드 시 고정)

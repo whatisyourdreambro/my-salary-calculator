@@ -22,7 +22,7 @@ import type { ElementType } from "react";
 import type { QnaItem } from "@/data/qnaData";
 import { HomeTopAd, InArticleAd, GuideMidAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
-import { matchesSearch } from "@/lib/searchMatch";
+import { matchesSearch, normalizeSearch } from "@/lib/searchMatch";
 
 export type QnaListItem = QnaItem & { slug: string };
 
@@ -59,20 +59,31 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
     return categories.filter((c) => c.id === "전체" || present.has(c.id));
   }, [items]);
 
+  // 검색 대상 = 질문 + 결론 + 상세 설명 + 팁(태그 제거, 띄어쓰기·대소문자 무시)
+  const searchTexts = useMemo(
+    () =>
+      new Map(
+        items.map((item) => [
+          item.slug,
+          normalizeSearch(
+            [item.question, item.answer.conclusion, ...item.answer.details, item.answer.tip ?? ""]
+              .join(" ")
+              .replace(/<[^>]+>/g, "")
+          ),
+        ])
+      ),
+    [items]
+  );
+
   const filteredData = useMemo(() => {
+    const q = normalizeSearch(searchTerm);
     const inCategory = items.filter((item) => activeCategory === "전체" || item.category === activeCategory);
-    const term = searchTerm.toLowerCase();
-    const found = inCategory.filter(
-      (item) =>
-        term === "" ||
-        item.question.toLowerCase().includes(term) ||
-        item.answer.conclusion.toLowerCase().includes(term),
-    );
-    // 한 개도 없으면 띄어쓰기를 가리지 않고 낱말로 나눠 다시 찾는다
-    return found.length > 0
-      ? found
-      : inCategory.filter((item) => matchesSearch(searchTerm, [item.question, item.answer.conclusion]));
-  }, [items, searchTerm, activeCategory]);
+    const textOf = (item: (typeof items)[number]) => searchTexts.get(item.slug) ?? "";
+    const found = inCategory.filter((item) => q === "" || textOf(item).includes(q));
+    // 한 개도 없으면 낱말로 나눠 다시 찾는다
+    return found.length > 0 ? found : inCategory.filter((item) => matchesSearch(searchTerm, [textOf(item)]));
+  }, [items, searchTexts, searchTerm, activeCategory]);
+  const isFiltered = searchTerm.trim() !== "" || activeCategory !== "전체";
 
   const groupedByCategory = useMemo(() => {
     return filteredData.reduce((acc, item) => {
@@ -110,6 +121,8 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
               {visibleCategories.map(({ id, name, icon: Icon }) => (
                 <button
                   key={id}
+                  type="button"
+                  aria-pressed={activeCategory === id}
                   onClick={() => setActiveCategory(id)}
                   className={`px-4 py-3 text-sm font-bold rounded-xl transition-all duration-200 flex items-center gap-2 border ${
                     activeCategory === id
@@ -122,6 +135,10 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                 </button>
               ))}
             </div>
+            {/* 검색·분류 결과 수를 화면낭독기에 알린다(화면에는 보이지 않음) */}
+            <p role="status" className="sr-only">
+              {isFiltered ? `질문 ${filteredData.length}개를 찾았습니다` : ""}
+            </p>
           </div>
         </div>
       </section>
@@ -157,6 +174,7 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                       }`}
                     >
                       <button
+                        type="button"
                         onClick={() => toggleAccordion(item.slug)}
                         aria-expanded={isActive}
                         aria-controls={`qna-panel-${item.slug}`}

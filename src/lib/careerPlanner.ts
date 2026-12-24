@@ -78,6 +78,11 @@ function calculateNet(gross: number): number {
  return calculateSalary2026(gross, 200_000, 1, 0).netPay * 12;
 }
 
+/** 기간을 줄였을 때 범위를 벗어난 이벤트를 마지막 해로 옮긴다(연차는 0부터). */
+export function moveEventsIntoPeriod(events: CareerEvent[], simulationYears: number): CareerEvent[] {
+  return events.map((event) => (event.year >= simulationYears ? { ...event, year: simulationYears - 1 } : event));
+}
+
 export function runCareerSimulation(
  inputs: CareerSimulationInput
 ): SimulationYearOutput[] {

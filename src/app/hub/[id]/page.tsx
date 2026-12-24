@@ -1,5 +1,5 @@
 // src/app/hub/[id]/page.tsx
-// 주제별 허브(필러) 페이지 — 5개 허브를 단일 동적 라우트로 정적 생성.
+// 주제별 허브(필러) 페이지 — hubs.ts 의 모든 허브를 단일 동적 라우트로 정적 생성.
 
 import TopicNextSteps from '@/components/TopicNextSteps';
 import { Metadata } from "next";
@@ -142,7 +142,7 @@ export default async function HubPage({ params: pendingParams }: { params: Promi
           />
         </div>
 
-        <nav className="mt-12 pt-8 border-t border-canvas-200 dark:border-canvas-800">
+        <nav aria-label="다른 주제 종합 가이드" className="mt-12 pt-8 border-t border-canvas-200 dark:border-canvas-800">
           <h2 className="text-sm font-black text-faint-blue uppercase tracking-widest mb-4">
             다른 주제 종합 가이드
           </h2>

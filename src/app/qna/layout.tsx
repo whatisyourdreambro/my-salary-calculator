@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import PageFooterAds from "@/components/PageFooterAds";
 import AutoShareSection from "@/components/AutoShareSection";
+import KeyFigures2027 from "@/components/KeyFigures2027";
 
 export const metadata: Metadata = buildPageMetadata({
  title: "연봉·세금 자주 묻는 질문 - 4대보험·연말정산 Q&A",
@@ -17,8 +18,10 @@ export default function QnaLayout({ children }: { children: React.ReactNode }) {
  return (
  <>
  {children}
- {/* 56개 Q&A 동적 + 메인 = long-tail 검색 트래픽 수익 회복 */}
+ {/* 목록과 질문별 페이지 공통 하단 광고 */}
  <PageFooterAds maxWidth="3xl" />
+ {/* 마지막 광고 아래 — 답변의 2026년 숫자가 2027년에 어떻게 바뀌는지 */}
+ <KeyFigures2027 />
  {/* 공유 fallback은 광고 아래 — 광고 밀림 방지 (2026-08-16 수익 대응) */}
  <AutoShareSection contentType="page" maxWidth="3xl" className="pb-16" />
  </>

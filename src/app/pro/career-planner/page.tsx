@@ -9,6 +9,7 @@ import { CalcResultAd, GuideMidAd } from "@/components/AdPlacement";
 import {
  CareerEvent,
  CareerSimulationInput,
+ moveEventsIntoPeriod,
  runCareerSimulation,
  SimulationYearOutput,
  CareerEventType,
@@ -172,7 +173,7 @@ export default function CareerPlannerPage() {
  const next = { ...prev, [field]: value };
  // 기간을 줄이면 범위를 벗어난 이벤트가 화면에는 1년차로 보이면서 계산에서는 빠졌다 — 마지막 해로 옮긴다
  if (field === "simulationYears") {
- next.events = prev.events.map((event) => (event.year >= value ? { ...event, year: value - 1 } : event));
+ next.events = moveEventsIntoPeriod(prev.events, value);
  }
  return next;
  });
