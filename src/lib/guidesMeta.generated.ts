@@ -274,7 +274,7 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "car-tax-annual-payment",
-  "title": "자동차세 연납 신청: 1월에 5% 공제 🚗",
+  "title": "자동차세 연납 신청: 1월에 5% 공제",
   "description": "1월에 미리 내면 세금이 줄어든다? 위택스 신청 방법과 카드 무이자 할부 팁.",
   "category": "세금",
   "tags": [
