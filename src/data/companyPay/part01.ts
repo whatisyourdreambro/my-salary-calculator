@@ -15,7 +15,7 @@ export const companyPayPart01: CompanyPayPart = {
       },
       {
         title: "신입 채용 공백",
-        text: "서울경제는 2026년 4월, 이 회사가 2023년 이후 신입 채용 공고를 내지 않았다고 보도했습니다.",
+        text: "파이낸셜뉴스는 2026년 9월, 이 회사가 2023년 이후 신입 공채를 하지 않았고 채용 여부를 검토 중이라고 보도했습니다.",
       },
       {
         title: "단체협약은 맺지 못했다",
@@ -26,7 +26,7 @@ export const companyPayPart01: CompanyPayPart = {
       { label: "DART 2025 사업보고서(정정)", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003447" },
       { label: "DART 2026 반기보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003712" },
       { label: "CEO스코어데일리 2026-04-16", url: "https://m.ceoscoredaily.com/page/view/2026041614431692886" },
-      { label: "서울경제 2026-04-14", url: "https://m.sedaily.com/amparticle/20032055" },
+      { label: "파이낸셜뉴스 2026-09-14", url: "https://www.fnnews.com/news/202609140943447037" },
       { label: "일요신문 2026-12-03", url: "https://www.ilyo.co.kr/?ac=article_view&entry_id=513903" },
     ],
   },
@@ -39,7 +39,7 @@ export const companyPayPart01: CompanyPayPart = {
       },
       {
         title: "연말 '한계돌파 격려금'",
-        text: "삼성이 2026년 12월 24일 지급하기로 한 대상 6곳에 들었습니다. 이 회사 지급률은 월 기본급의 200%라는 보도와 100~200%라는 보도가 있고, TAI와 별도입니다.",
+        text: "삼성이 2026년 12월 24일 지급하기로 한 대상 6곳에 들었습니다. 이 회사 지급률은 '상여 기초'의 200%라는 보도와 월 기본급의 100~200%라는 보도가 있고, TAI와 별도입니다.",
       },
       {
         title: "OPI 절반까지 자사주 선택",
@@ -67,7 +67,7 @@ export const companyPayPart01: CompanyPayPart = {
       },
       {
         title: "보도된 성과급 지급률",
-        text: "건설부문 OPI는 2024년 1월 연봉의 25~30%로 보도됐습니다. 2024년 상반기 TAI는 월 기본급 기준 건설 평균 93%, 상사·패션·리조트 50~100%였습니다.",
+        text: "2026년 상반기 목표달성장려금(TAI)은 상한인 월 기본급의 100%로 7월에 보도됐습니다. 건설부문이 2024년 1월 받은 성과급은 연봉의 25~30%로 보도됐습니다.",
       },
       {
         title: "OPI를 주식으로 받을 때",
@@ -81,7 +81,7 @@ export const companyPayPart01: CompanyPayPart = {
     sources: [
       { label: "오피니언뉴스 2026-05-22", url: "https://www.opinionnews.co.kr/news/articleView.html?idxno=138883" },
       { label: "청년일보 2024-03-06", url: "https://www.youthdaily.co.kr/news/article.html?no=146907" },
-      { label: "뉴스저널리즘 2024-07-31", url: "https://www.ngetnews.com/news/articleView.html?idxno=509915" },
+      { label: "SBS Biz 2026-07-08", url: "https://biz.sbs.co.kr/amp/article/20000321264" },
       { label: "SBS Biz 2026-11-23", url: "https://biz.sbs.co.kr/amp/article/20000348174" },
       { label: "DART 2026 반기보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814002969" },
     ],
@@ -95,7 +95,7 @@ export const companyPayPart01: CompanyPayPart = {
       },
       {
         title: "2026년에 정한 성과급·격려금",
-        text: "BB 등급 기준 성과급은 평균 기본급의 7.8%입니다. 건축 10.1%, 지원 7.8%, 토목 7.4%, 플랜트 5.7%로 다르고, 격려금은 똑같이 150만원입니다.",
+        text: "BB 등급 기준 성과급은 기본급의 7.8%(전 직군 평균)입니다. 건축 10.1%, 지원 7.8%, 토목 7.4%, 플랜트 5.7%로 다르고, 격려금은 똑같이 150만원입니다.",
       },
       {
         title: "사업부문별 2025년 평균 급여",
@@ -103,7 +103,7 @@ export const companyPayPart01: CompanyPayPart = {
       },
       {
         title: "정년 60세와 임금피크제",
-        text: "2014년 노사 합의로 2015년부터 정년을 만 58세에서 60세로 늘리면서 임금피크제를 함께 도입했습니다.",
+        text: "2014년 노사는 2015년부터 정년을 만 58세에서 60세로 늘리고 임금피크제를 함께 시행하기로 합의했습니다.",
       },
     ],
     sources: [
@@ -129,7 +129,7 @@ export const companyPayPart01: CompanyPayPart = {
       },
       {
         title: "2024년 명예퇴직 조건",
-        text: "50세 이상 직원이 대상이었고, 위로금은 최대 연봉 24개월분으로 보도됐습니다.",
+        text: "50대 이상 직원이 대상이었고, 위로금은 최대 연봉 24개월분으로 보도됐습니다.",
       },
     ],
     sources: [
@@ -230,8 +230,8 @@ export const companyPayPart01: CompanyPayPart = {
         text: "남성 기준 플랜트 1억2,000만원, 건축 1억900만원, 자산 7,500만원입니다. 전체 평균 근속은 10.8년이고, 2026년 상반기 6개월분 평균은 6,100만원입니다.",
       },
       {
-        title: "2025년 임금 2.7% 인상",
-        text: "인사고과 B등급 이상이 대상이고 1월 1일부터 소급했습니다. 성과급은 5월 합의에서 빠져 2025년 하반기에 다시 교섭하기로 했습니다.",
+        title: "2026년 2월 성과급 재개",
+        text: "전 직원 150만원에 기본연봉의 5.5~9.7%를 더해 2월 12일 지급했다고 보도됐습니다. 인사고과 4등급 기준으로 건축 9.7%, 자산관리 8.5%, 플랜트 5.5%입니다. B등급 이상 직원의 2025년 임금은 2.7% 올랐습니다.",
       },
       {
         title: "창사 첫 희망퇴직",
@@ -245,6 +245,7 @@ export const companyPayPart01: CompanyPayPart = {
     sources: [
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331003081" },
       { label: "DART 2026 반기보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260813001771" },
+      { label: "SBS Biz 2026-02-13", url: "https://biz.sbs.co.kr/amp/article/20000291744" },
       { label: "이투데이 2025-06-11", url: "https://www.etoday.co.kr/news/view/2477731" },
       { label: "오피니언뉴스 2025-12-22", url: "https://www.opinionnews.co.kr/news/articleView.html?idxno=129973" },
     ],
@@ -266,7 +267,7 @@ export const companyPayPart01: CompanyPayPart = {
       },
       {
         title: "연차를 쓰면 하루 더",
-        text: "같은 합의에서 연차를 10일 이상 쓴 직원에게 '패밀리데이' 하루를 더 주기로 했습니다.",
+        text: "2026년 7월 합의에서 연차를 10일 이상 쓴 직원에게 '패밀리데이' 하루를 더 주기로 했습니다.",
       },
     ],
     sources: [
