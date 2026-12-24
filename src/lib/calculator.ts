@@ -19,6 +19,7 @@ import {
 } from "./taxConstants2026";
 import { CURRENT_INSURANCE_RATES } from "@/config/currentRates";
 import { withholdingIncomeTax2026 } from "./withholdingTaxTable2026";
+import { floorTo10 } from "./TaxLogic";
 
 /** 4대보험 요율 파라미터 — 연도별 계산(표의 "전년 대비" 기준선 등)에 사용 */
 export interface NetSalaryRates {
@@ -95,10 +96,13 @@ export function calculateNetSalaryWithRates(
  const pensionBase = taxableMonthlyIncome > 0
  ? Math.min(Math.max(taxableMonthlyIncome, rates.pensionMonthlyFloorBase), rates.pensionMonthlyCapBase)
  : 0;
- const pension = pensionBase * rates.pension;
- const health = taxableMonthlyIncome * rates.health;
- const longTermCare = health * rates.ltcRatio;
- const employment = taxableMonthlyIncome * rates.employment;
+ // 보험료는 항목마다 10원 미만 절사(보험료 고지 관례) — TaxLogic.calculateSalary2026 과 같은 헬퍼.
+ // 2026-11-18 N2-lib-08 전에는 절사 없이 원 단위 반올림만 해 같은 연봉이 표·명세서와 상세 페이지에서 최대 41원 달랐다.
+ // 장기요양은 절사한 건강보험료에 비율을 곱한다(TaxLogic 과 같음).
+ const pension = floorTo10(pensionBase * rates.pension);
+ const health = floorTo10(taxableMonthlyIncome * rates.health);
+ const longTermCare = floorTo10(health * rates.ltcRatio);
+ const employment = floorTo10(taxableMonthlyIncome * rates.employment);
 
  // 월 소득세 — 근로소득 간이세액표(소득세법 시행령 별표2, 2026-03-01 지급분~) 월 원천징수액.
  // 월급여액 = 월 과세 보수, 공제대상가족 수 = dependents(본인 포함), 8~20세 자녀 공제 = children.
@@ -114,21 +118,22 @@ export function calculateNetSalaryWithRates(
  extraAnnualDeduction,
  smeYouth: advancedSettings.isSmeYouth,
  });
- const localTax = incomeTax * LOCAL_INCOME_TAX_RATE;
+ const localTax = floorTo10(incomeTax * LOCAL_INCOME_TAX_RATE);
 
  const totalDeduction =
  pension + health + longTermCare + employment + incomeTax + localTax;
  const finalMonthlyNet = monthlySalary - totalDeduction;
 
+ // 실수령은 원 미만 버림(TaxLogic netPay 와 같음), 공제 항목은 이미 원 단위 정수다.
  return {
- monthlyNet: Math.round(finalMonthlyNet),
- totalDeduction: Math.round(totalDeduction),
- pension: Math.round(pension),
- health: Math.round(health),
- longTermCare: Math.round(longTermCare),
- employment: Math.round(employment),
- incomeTax: Math.round(incomeTax),
- localTax: Math.round(localTax),
+ monthlyNet: Math.floor(finalMonthlyNet),
+ totalDeduction,
+ pension,
+ health,
+ longTermCare,
+ employment,
+ incomeTax,
+ localTax,
  };
 }
 

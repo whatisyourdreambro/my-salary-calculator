@@ -10,6 +10,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { calculateNetSalary2026 } from "@/lib/calculator";
+import { floorTo10 } from "@/lib/TaxLogic";
 import { calculateNetSalary2027 } from "@/lib/generateData2027";
 import { PENSION_ACCOUNT_CREDIT_2026 } from "@/lib/taxConstants2026";
 
@@ -60,7 +61,8 @@ describe("CALC-08 /minimum-wage-2027 — 2027 요율 엔진", () => {
     const y = MINIMUM_WAGE_2027.yearly;
     const r27 = calculateNetSalary2027(y, 0, 1, 0, SETTINGS);
     const r26 = calculateNetSalary2026(y, 0, 1, 0, SETTINGS);
-    expect(r27.pension).toBe(Math.round(MINIMUM_WAGE_2027.monthly * 0.05));
+    // 2026-11-18 N2-lib-08 A: 요율 코어도 보험료 10원 미만 절사 (2,236,300 × 5.0% = 111,815 → 111,810)
+    expect(r27.pension).toBe(floorTo10(MINIMUM_WAGE_2027.monthly * 0.05));
     expect(r27.pension).toBeGreaterThan(r26.pension);
     expect(r27.health).toBe(r26.health); // 건강보험은 2026 준용
     expect(page).toContain('label: "국민연금 (2027년 5.0%)"');

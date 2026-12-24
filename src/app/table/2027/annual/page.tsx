@@ -67,7 +67,8 @@ const tableJsonLd = [
   datasetLd({
     name: "2027년 연봉별 실수령액 데이터",
     description:
-      "2027년 국민연금 5.0%를 적용한 연봉 2400만원~2억원 구간의 월 실수령 추정·공제 데이터셋 (건강보험 3.595% 적용, 고용보험·간이세액표는 2026년 기준 준용)",
+      "2027년 국민연금 5.0%를 적용한 연봉 2400만원~2억원 구간의 월 실수령 추정·공제 데이터셋 (건강보험 3.595%·장기요양 13.90% 적용, 고용보험·간이세액표는 2026년 기준 준용)",
+    temporalCoverage: "2027",
     url: "/table/2027/annual",
     dateModified: "2026-11-01",
     keywords: ["2027 연봉", "실수령액", "세후 월급", "국민연금 인상", "2027년"],
@@ -86,6 +87,7 @@ function AnnualTable2027() {
     <main className="w-full bg-background min-h-screen pb-20">
       <JsonLd data={tableJsonLd} />
       <TableHero
+        tableOverlap
         badgeText="2027 국민연금 5.0% 인상 선반영"
         title={
           <>
@@ -132,7 +134,6 @@ function AnnualTable2027() {
               <strong className="text-navy">최저임금은 시급 10,700원(+3.7%)으로 확정</strong>돼
               월 209시간 기준 2,236,300원입니다. 이 표는 건강보험 근로자 3.595%를 적용하고, 고용보험과 간이세액표는 2026년 기준을 준용합니다.
               <strong className="text-navy">요율 비교(2026比)</strong>는 같은 계산 모형에서 요율만 바꾼 값입니다.
-              2026년 표시 표와는 원 단위 처리 방식이 달라 두 표의 월 실수령액을 직접 뺀 결과와 소액 차이가 날 수 있습니다.
             </p>
           </div>
         </section>

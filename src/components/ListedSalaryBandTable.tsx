@@ -7,7 +7,7 @@
 // 배치 규칙: 반드시 페이지의 모든 광고 아래 (2026-08-16 광고 위 UI 금지).
 
 import Link from "@/components/AppLink";
-import { getListedBySalaryBand } from "@/lib/salary-data/dartReport";
+import { dartReportStats, getListedBySalaryBand } from "@/lib/salary-data/dartReport";
 import { ShieldCheck } from "lucide-react";
 
 function fmtManwon(manwon: number): string {
@@ -39,15 +39,15 @@ export default function ListedSalaryBandTable({
         {title ?? `연봉 ${fmtManwon(Math.round(annualWon / 10000))} 수준의 공시기업`}
       </h2>
       <p className="text-xs text-muted-blue mb-4">
-        DART 사업보고서 공시 평균연봉이 이 연봉대(±5~8%)인 공시기업 — 추정이 아닌 공식
-        수치입니다.
+        {dartReportStats.rankYear} 사업연도 DART 사업보고서 직원 현황의 연간 급여총액을 인원으로 나눈 값이
+        이 연봉대(±5~8%)인 공시기업입니다. 회사가 공시한 1인 평균 급여액이나 회사 페이지 금액과 다를 수 있습니다.
       </p>
       <div className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
         <table className="w-full text-sm min-w-[440px]">
           <thead>
             <tr className="border-b border-canvas-200 text-left text-xs text-faint-blue">
               <th className="py-2.5 px-3 font-bold">회사</th>
-              <th className="py-2.5 px-3 font-bold">공시 평균연봉</th>
+              <th className="py-2.5 px-3 font-bold">급여총액÷인원</th>
               <th className="py-2.5 px-3 font-bold">직원 수</th>
               <th className="py-2.5 px-3 font-bold">업종</th>
             </tr>

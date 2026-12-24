@@ -16,6 +16,7 @@ import JsonLd from "@/components/JsonLd";
 import { autoBreadcrumbLd, datasetLd, faqLd } from "@/lib/structuredData";
 import { CITATION_POLICY_URL } from "@/lib/citationPolicy";
 import SalaryTable from "@/components/SalaryTable";
+import { SALARY_MODEL_2026 } from "@/lib/salaryModelContent";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "2026 시급 실수령액 표 — 10,320원 기준 시급별 월 환산 실수령액",
@@ -64,7 +65,8 @@ const FAQ_ITEMS = [
 const structuredData = [
  datasetLd({
  name: "2026년 시급 실수령액 표",
- description: "2026년 최신 세법 기준, 주휴수당 포함 월 209시간 근무 환산 시급 구간별 월 예상 실수령액, 4대보험, 소득세 등 상세 공제 내역 데이터 표입니다.",
+ description: `2026년 시급 구간별(주휴수당 포함 월 209시간 환산) 예상 월 실수령액과 4대보험·소득세 공제 내역. ${SALARY_MODEL_2026.defaultConditions} 기준, 소득세는 근로소득 간이세액표(2026년 3월 1일 지급분부터).`,
+ temporalCoverage: "2026",
  url: "/table/2026/hourly",
  dateModified: "2026-09-25", // A17 간이세액표 엔진으로 표 전체 재산출 (sitemap ROUTE_OVERRIDES 와 같은 날)
  keywords: ["시급", "실수령액", "세후 월급", "시급 테이블", "2026년"],
@@ -90,14 +92,14 @@ function HourlyTable2026() {
  <>
  2026 시급 실수령액 <br className="sm:hidden" />
  <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
- 미리보기
+ 표
  </span>
  </>
  }
  description={
  <>
  2026년 최저시급은 <strong>10,320원</strong>으로 확정되었습니다. <br className="hidden sm:block" />
- 주휴수당 포함 월 209시간 기준, 내 시급의 월 환산 실수령액을 미리 확인해보세요.
+ 주휴수당 포함 월 209시간 기준, 내 시급의 월 환산 실수령액을 확인해보세요.
  </>
  }
  />
@@ -171,7 +173,7 @@ function HourlyTable2026() {
  2026년 최저시급은 <strong>10,320원</strong>으로 결정되었습니다. 2025년 10,030원 대비 290원(2.9%) 인상된 금액입니다.
  </p>
  <p className="text-muted-foreground mt-3">
- 한편 2027년 최저임금은 <strong>10,700원</strong>으로 의결되어, 내년에는 시급이 한 번 더 오릅니다.
+ 한편 2027년 최저임금은 <strong>10,700원</strong>으로 확정되어, 내년에는 시급이 한 번 더 오릅니다.
  </p>
  <Link
  href="/minimum-wage-2026"

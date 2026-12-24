@@ -20,9 +20,11 @@ import { describe, expect, it } from "vitest";
 
 import { estimateAnnualIncomeTax2026 } from "@/lib/bonusTaxCalc";
 import { calculateNetSalary } from "@/lib/calculator";
+import { floorTo10 } from "@/lib/TaxLogic";
 import { applySmeYouthReduction, computeSmbTaxBreak } from "@/lib/smbTaxBreak";
 import { withholdingIncomeTax2026 } from "@/lib/withholdingTaxTable2026";
 import { deriveAnnualSocialInsurance2026 } from "@/lib/yearEndTaxCalculator";
+import { INSURANCE_RATES_2026, PENSION_BASE_2026 } from "@/lib/taxConstants2026";
 
 const OFF = { isSmeYouth: false, disabledDependents: 0, seniorDependents: 0 };
 const ON = { ...OFF, isSmeYouth: true };
@@ -31,7 +33,8 @@ describe("중소기업 청년 감면 — calculator.ts (간이세액표 기준)"
   it.each([30_000_000, 50_000_000, 80_000_000])("연봉 %i원: 스위치 ON 월 소득세 = 간이세액표 감면 산식", (salary) => {
     const on = calculateNetSalary(salary, 0, 1, 0, ON);
     expect(on.incomeTax).toBe(withholdingIncomeTax2026(salary / 12, 1, 0, { smeYouth: true }));
-    expect(on.localTax).toBe(Math.round(on.incomeTax * 0.1));
+    // 2026-11-18 N2-lib-08 A: 지방소득세도 10원 미만 절사 (TaxLogic 과 같은 floorTo10)
+    expect(on.localTax).toBe(floorTo10(on.incomeTax * 0.1));
   });
 
   it("한도 미달(3,000만): 감면 후 소득세 = 간이세액표 금액의 10%", () => {
@@ -80,10 +83,19 @@ describe("중소기업 감면 전용 계산기 — 4대보험료 소득공제 (c
     79_080_000, 80_000_000, 120_000_000,
   ];
 
-  it.each(SALARIES)("연봉 %i원: 연금·건강·장기요양·고용 공제 = 연말정산 엔진 deriveAnnualSocialInsurance2026", (salary) => {
+  // 2026-11-18 N2-lib-08 C: 연말정산 엔진은 연금 상·하한을 1~6월(637만/40만)·7~12월(659만/41만)로 나눈다.
+  // 이 계산기는 성과급 엔진(estimateAnnualIncomeTax2026, 아래 ±1원 대조)과 같이 7월 상한을 12개월에 쓰므로
+  // 연금은 그 산식으로, 건강·장기요양·고용은 종전대로 연말정산 헬퍼와 대조한다.
+  it.each(SALARIES)("연봉 %i원: 연금 = 7월 상·하한 12개월 산식, 건강·장기요양·고용 공제 = 연말정산 엔진 deriveAnnualSocialInsurance2026", (salary) => {
     const smb = computeSmbTaxBreak({ annualSalary: salary, dependents: 1, breakType: "youth" });
     const ins = deriveAnnualSocialInsurance2026(salary);
-    expect(smb.pensionDeduction).toBe(ins.nationalPension);
+    expect(smb.pensionDeduction).toBe(
+      Math.round(
+        Math.min(Math.max(salary / 12, PENSION_BASE_2026.MIN_MONTHLY), PENSION_BASE_2026.MAX_MONTHLY) *
+          INSURANCE_RATES_2026.NATIONAL_PENSION *
+          12
+      )
+    );
     expect(smb.insurancePremiumDeduction).toBe(ins.healthInsurance + ins.employmentInsurance);
   });
 

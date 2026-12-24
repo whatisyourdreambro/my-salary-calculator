@@ -6,7 +6,7 @@
 //
 // 도어웨이 방지 — /salary 와 본문 완전 차별화:
 //   · 상여금 시나리오별 연봉 환산표 (월급×12 ≠ 연봉인 회사 대응)
-//   · 시급·주급·일급 환산 + 최저임금 대비 배수
+//   · 시급·주급·일급 환산 (최저임금 미만이면 접힌 FAQ에서 안내)
 //   · 국민연금 기준소득월액 상한(월 659만, 2026-07~) 도달 여부 안내
 // 정적 생성: 월 160만~1,000만 10만 단위 + 1,050만~2,000만 50만 단위 (dynamicParams=false)
 
@@ -38,6 +38,7 @@ import { getStaticMonthlyAmounts, MIN_MONTHLY, MAX_MONTHLY } from "@/lib/monthly
 import { PENSION_BASE_2026 } from "@/lib/taxConstants2026";
 // 요율 문구·연도 표기(제목·설명·요약·FAQ)는 현행 포인터 — 1/1 전환 시 계산(calculateSalary2026 기본 요율)과 함께 바뀐다 (2026-09-25 N3)
 import { CURRENT_RATES_YEAR, CURRENT_RATE_LABELS } from "@/config/currentRates";
+import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { SALARY_MODEL_2026 } from "@/lib/salaryModelContent";
 
 /** 이 페이지 전 계산의 비과세 식대 기준 (calculateSalary2026 호출과 공유) */
@@ -124,6 +125,10 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
   const weekly = Math.round((monthly / 209) * 40);
   // 주휴수당 포함 주급 — /table/2026/weekly 의 '주 40시간(주휴 포함 48시간분)' 정의와 같다 (SG-09)
   const weeklyWithHoliday = Math.round((monthly / 209) * 48);
+  // 최저임금은 현행 요율 포인터를 따른다(1/1 에 RL-44 와 함께 2027 로 전환) — 월 209시간 환산액과 비교.
+  // 미만이면 접힌 FAQ(시급 환산) 답변에만 조건부로 알린다(보이는 시급 상자는 그대로) — N2-app-data-pages-05.
+  const minWage = CURRENT_RATES_YEAR === 2027 ? MINIMUM_WAGE_2027 : MINIMUM_WAGE_2026;
+  const belowMinWage = monthly < minWage.monthly;
 
   // 국민연금 상한(기준소득월액 659만, 2026-07-01~) 도달 여부.
   // 페이지 전체가 비과세 식대 월 20만원을 전제로 계산하므로(아래 calculateSalary2026
@@ -154,7 +159,7 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
     },
     {
       question: `월급 ${m}만원은 시급으로 얼마인가요?`,
-      answer: `월 209시간(주 소정근로 40시간+유급 주휴, 최저임금 월 환산과 같은 기준)으로 나누면 시급 약 ${hourly.toLocaleString("ko-KR")}원입니다. 주 40시간 근무분은 약 ${fmtManwon(weekly)}만원이고, 주휴수당(8시간분)을 더한 주급은 약 ${fmtManwon(weeklyWithHoliday)}만원입니다(주급 실수령액 표와 같은 48시간분 기준). 일급(8시간)은 약 ${Math.round(daily / 10000)}만원 수준입니다.`,
+      answer: `월 209시간(주 소정근로 40시간+유급 주휴, 최저임금 월 환산과 같은 기준)으로 나누면 시급 약 ${hourly.toLocaleString("ko-KR")}원입니다. 주 40시간 근무분은 약 ${fmtManwon(weekly)}만원이고, 주휴수당(8시간분)을 더한 주급은 약 ${fmtManwon(weeklyWithHoliday)}만원입니다(주급 실수령액 표와 같은 48시간분 기준). 일급(8시간)은 약 ${Math.round(daily / 10000)}만원 수준입니다.${belowMinWage ? ` 이 금액은 ${minWage.year}년 최저임금(시급 ${minWage.hourly.toLocaleString("ko-KR")}원, 월 209시간 환산 ${minWage.monthly.toLocaleString("ko-KR")}원)보다 적습니다. 주 40시간 전일제라면 매월 받는 수당까지 합친 금액이 이보다 적을 때 최저임금 미달이니 근로시간과 임금 구성을 확인하세요.` : ""}`,
     },
     {
       question: "4대보험은 월급 기준으로 어떻게 계산되나요?",

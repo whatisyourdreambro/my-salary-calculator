@@ -46,6 +46,7 @@ import {
   MARRIAGE_CREDIT_2026,
   MEDICAL_CREDIT_2026,
   PENSION_BASE_2026,
+  PENSION_BASE_2026_JAN_JUN,
   RENT_CREDIT_2026,
 } from "@/lib/taxConstants2026";
 import { CARD_EXTRA_LIMIT_2026 } from "@/lib/cardDeduction2026";
@@ -116,13 +117,15 @@ describe("기납부세액 추정 — 간이세액표(100%) × 12", () => {
   });
 
   // 총급여 → [기납부세액 추정, 결정세액, 환급액]. 신용 1,500만 + 체크 500만, 1인.
+  // 2026-11-18 N2-lib-08 C: 연금 공제를 1~6월 637만·7~12월 659만 상한으로 나눠 8천만·1억 행 다시 고정
+  // (종전 7월 상한 12개월 → 연금 공제 62,700원 과다, 결정세액 15,048원 과소: 8천만 7,424,751 → 7,439,799, 1억 11,746,316 → 11,761,364).
   const GOLDENS: [number, number, number, number][] = [
     [30_000_000, 427_200, 295_250, 131_950], // 표준세액공제 방식이 61,414원 유리 (CALC-02)
     [40_000_000, 1_262_520, 1_222_957, 39_563],
     [50_000_000, 2_607_840, 2_507_446, 100_394],
     [60_000_000, 4_025_640, 3_842_936, 182_704],
-    [80_000_000, 7_867_080, 7_424_751, 442_329],
-    [100_000_000, 12_384_960, 11_746_316, 638_644],
+    [80_000_000, 7_867_080, 7_439_799, 427_281],
+    [100_000_000, 12_384_960, 11_761_364, 623_596],
   ];
 
   for (const [gross, prepaid, determined, refund] of GOLDENS) {
@@ -138,8 +141,8 @@ describe("기납부세액 추정 — 간이세액표(100%) × 12", () => {
   it("종전 250만원 고정값은 6,000만원부터 환급을 추가 납부로 뒤집었다 (회귀 기록)", () => {
     const fixed = (g: number) => calculateYearEndTax(withCards(g, 2_500_000)).finalRefund;
     expect(fixed(60_000_000)).toBe(-1_342_936);
-    expect(fixed(80_000_000)).toBe(-4_924_751);
-    expect(fixed(100_000_000)).toBe(-9_246_316);
+    expect(fixed(80_000_000)).toBe(-4_939_799);
+    expect(fixed(100_000_000)).toBe(-9_261_364);
   });
 });
 
@@ -286,21 +289,27 @@ describe("연금계좌 공제 — 연금저축 개별 한도와 퇴직연금 합
 });
 
 describe("대조 — 위젯·맞벌이 계산기와 같은 입력이면 같은 결과", () => {
-  it("4대보험 파생 산식이 연금 기준소득월액 상·하한을 적용한다", () => {
+  it("4대보험 파생 산식이 연금 기준소득월액 상·하한을 1~6월(637만/40만)·7~12월(659만/41만)로 나눠 적용한다", () => {
     const low = deriveAnnualSocialInsurance2026(3_000_000);
-    expect(low.nationalPension).toBe(Math.round(PENSION_BASE_2026.MIN_MONTHLY * INSURANCE_RATES_2026.NATIONAL_PENSION * 12));
+    expect(low.nationalPension).toBe(
+      Math.round((PENSION_BASE_2026_JAN_JUN.MIN_MONTHLY + PENSION_BASE_2026.MIN_MONTHLY) * 6 * INSURANCE_RATES_2026.NATIONAL_PENSION)
+    );
+    expect(low.nationalPension).toBe(230_850);
     const high = deriveAnnualSocialInsurance2026(200_000_000);
-    expect(high.nationalPension).toBe(Math.round(PENSION_BASE_2026.MAX_MONTHLY * INSURANCE_RATES_2026.NATIONAL_PENSION * 12));
+    expect(high.nationalPension).toBe(
+      Math.round((PENSION_BASE_2026_JAN_JUN.MAX_MONTHLY + PENSION_BASE_2026.MAX_MONTHLY) * 6 * INSURANCE_RATES_2026.NATIONAL_PENSION)
+    );
+    expect(high.nationalPension).toBe(3_693_600);
     expect(high.healthInsurance).toBe(deriveAnnualHealthPremium(200_000_000));
     expect(high.employmentInsurance).toBe(Math.round(200_000_000 * INSURANCE_RATES_2026.EMPLOYMENT_INSURANCE));
   });
 
-  it("/widget/year-end-tax 결정세액 그리드 = calculateYearEndTax (1,200만~2억, 100만원 간격 전 칸)", async () => {
+  it("/widget/year-end-tax 결정세액 그리드 = calculateYearEndTax (1,200만~2억, 10만원 간격 전 칸)", async () => {
     const html = await (await widgetGET()).text();
     const grid = JSON.parse(/var GRID = (\[[^\]]*\]);/.exec(html)![1]) as number[];
-    expect(grid.length).toBe(189);
+    expect(grid.length).toBe(1881);
     grid.forEach((tax, i) => {
-      const gross = 12_000_000 + i * 1_000_000;
+      const gross = 12_000_000 + i * 100_000;
       expect(tax).toBe(Math.round(calculateYearEndTax(plain(gross)).determinedTax));
     });
   });

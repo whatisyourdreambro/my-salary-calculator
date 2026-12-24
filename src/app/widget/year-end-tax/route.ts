@@ -9,7 +9,7 @@
 // 클라이언트에서 뺄셈. 그리드 값은 엔진(calculateYearEndTax)이 두 방식 중 낮은 쪽으로 고른
 // 결정세액이다 — 건강·장기요양·고용보험료 특별소득공제(소득세법 §52) 방식과, 그 공제 없이
 // 표준세액공제 연 13만원(§59의4⑨1)을 받는 방식(국민연금 공제는 두 방식 모두). 2026 상수로는
-// 총급여 3,000만원 이하 그리드 점이 표준세액공제 쪽, 3,100만원부터 보험료 공제 쪽이다.
+// 총급여 3,040만원 이하 그리드 점이 표준세액공제 쪽, 3,050만원부터 보험료 공제 쪽이다.
 // 그래서 note·/embed 설명은 '4대보험만 반영'이라 쓰지 않는다(2026-11-02 OF3 C4).
 // 결과는 "기본 공제만 반영한 보수적 추정"으로 프레이밍
 // (카드·연금저축 등 입력 시 실제 환급은 이보다 늘어남 → 본편 CTA).
@@ -17,37 +17,27 @@
 
 import {
   calculateYearEndTax,
-  deriveAnnualHealthPremium,
+  deriveAnnualSocialInsurance2026,
 } from "@/lib/yearEndTaxCalculator";
-import { INSURANCE_RATES_2026, PENSION_BASE_2026 } from "@/lib/taxConstants2026";
 import { WIDGET_CSP, WIDGET_REFERRER_SCRIPT, WIDGET_NUMBER_INPUT_SCRIPT } from "../shared";
 
 export const dynamic = "force-static";
 
 
-// 총급여 그리드: 1,200만 ~ 2억, 100만원 스텝 (결정세액은 구간 선형보간)
+// 총급여 그리드: 1,200만 ~ 2억, 10만원 스텝 (결정세액은 구간 선형보간).
+// 2026-11-18 N2-app-data-pages-06(app-data-pages-b05-M02): 종전 100만원 스텝은 근로소득세액공제 한도가 가파르게 꺾이는
+// 7,000만~7,100만·1억 2,000만~1억 2,100만 구간을 뭉개 결정세액을 최대 10~12만원 적게(환급은 많게) 보였다.
+// 10만원 스텝이면 1만원 단위 입력 전 구간의 보간 오차가 최대 8,000원(7,032만 꺾임점)이고, 인라인 JSON 은 약 15.7KB 다.
 const GRID_MIN = 12_000_000;
 const GRID_MAX = 200_000_000;
-const GRID_STEP = 1_000_000;
-
-/** 표준 가정 하 연간 4대보험 (근로자 부담분) — 결정세액 그리드 입력용 */
-function derivedInsurance(grossSalary: number) {
-  const monthly = grossSalary / 12;
-  const pensionBase = Math.min(
-    Math.max(monthly, PENSION_BASE_2026.MIN_MONTHLY),
-    PENSION_BASE_2026.MAX_MONTHLY
-  );
-  return {
-    nationalPension: Math.round(pensionBase * INSURANCE_RATES_2026.NATIONAL_PENSION * 12),
-    healthInsurance: deriveAnnualHealthPremium(grossSalary),
-    employmentInsurance: Math.round(grossSalary * INSURANCE_RATES_2026.EMPLOYMENT_INSURANCE),
-  };
-}
+const GRID_STEP = 100_000;
 
 function buildGrid(): number[] {
   const grid: number[] = [];
   for (let s = GRID_MIN; s <= GRID_MAX; s += GRID_STEP) {
-    const ins = derivedInsurance(s);
+    // 표준 가정 하 연간 4대보험(근로자 부담분) — 연말정산 엔진·계산기와 같은 헬퍼
+    // (국민연금 상·하한 1~6월 637만/40만, 7~12월 659만/41만 — 2026-11-18 N2-lib-08 C)
+    const ins = deriveAnnualSocialInsurance2026(s);
     const r = calculateYearEndTax({
       grossSalary: s,
       prepaidTax: 0,
@@ -131,6 +121,8 @@ function buildHtml(): string {
     background: var(--accent); color: #fff; font-weight: 800; font-size: 13px;
     border-radius: 10px; text-decoration: none;
   }
+  /* 다크 모드 강조색 #5b8bff 위 흰 13px 글자는 3.19:1 — 짙은 글자로 5.63:1 (WCAG AA 4.5:1, 2026-11-18 N2-app-data-pages-06) */
+  @media (prefers-color-scheme: dark) { .cta { color: #0f172a; } }
   .brand { margin-top: 8px; text-align: center; font-size: 11px; }
   .brand a { color: var(--sub); text-decoration: none; font-weight: 700; }
 </style>
@@ -173,8 +165,10 @@ ${WIDGET_NUMBER_INPUT_SCRIPT}
   function fmtMan(won) { return Math.round(won / 10000).toLocaleString("ko-KR"); }
   function render() {
     var manwon = parseFloat(salaryEl.value.replace(/,/g, ""));
-    if (!isFinite(manwon) || manwon <= 0) { out.textContent = "—"; return; }
+    // 계산하지 않는 상태(빈 칸·0 이하·2억 초과)에서는 직전 결과의 '예상 추가 납부'·빨간 값을 남기지 않는다
+    if (!isFinite(manwon) || manwon <= 0) { lab.textContent = "올해 결정세액(추정)"; out.className = "value"; out.textContent = "—"; return; }
     if (manwon * 10000 > MAX) {
+      lab.textContent = "올해 결정세액(추정)";
       out.className = "value";
       out.innerHTML = "<small>2억 초과는 아래 버튼으로</small>";
       return;
@@ -214,7 +208,7 @@ ${WIDGET_NUMBER_INPUT_SCRIPT}
 </html>`;
 }
 
-// 요청마다 189개 결정세액 계산 + 템플릿 조립을 반복하지 않도록 isolate 당 1회만 생성
+// 요청마다 1,881개 결정세액 계산 + 템플릿 조립을 반복하지 않도록 isolate 당 1회만 생성
 // (2026-09-23 Worker CPU 10ms 한도 대응). 배포 시에만 바뀌는 내용이라 안전.
 const WIDGET_HTML = buildHtml();
 

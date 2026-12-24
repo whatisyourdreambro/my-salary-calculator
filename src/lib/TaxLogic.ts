@@ -37,7 +37,8 @@ const CAPS_2026 = {
 
 // 10원 미만 절사(보험료 고지 관례) — 부동소수점 오차로 정확한 경계값(예: 12,600원)이
 // 12,599.99…로 계산되어 한 단계 낮게 절사되는 것을 원 단위 반올림 선행으로 방지
-const floorTo10 = (v: number) => Math.floor(Math.round(v) / 10) * 10;
+// calculator.ts(요율 파라미터 코어)도 같은 헬퍼를 쓴다 — 표·명세서·상세 페이지가 같은 10원 절사 (2026-11-18 N2-lib-08).
+export const floorTo10 = (v: number) => Math.floor(Math.round(v) / 10) * 10;
 
 const ZERO_RESULT: TaxResult = {
  nationalPension: 0,

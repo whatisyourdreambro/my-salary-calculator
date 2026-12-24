@@ -1031,7 +1031,7 @@ async function auditContrastCases(browser) {
         await page.evaluate(() => document.fonts.ready);
         assert.equal(await page.evaluate(() => document.documentElement.classList.contains('dark')), theme === 'dark');
         const heroLayout = route.startsWith('/table/')
-          ? await page.getByRole('heading', { level: 1, name: /^202[67] 월급 실수령액/ }).evaluate(heading => {
+          ? await page.getByRole('heading', { level: 1, name: /^202[67] (월급|연봉) 실수령액/ }).evaluate(heading => {
             const hero = heading.closest('section');
             const description = hero?.querySelector('.ms-description');
             const tableWrapper = hero?.nextElementSibling;
@@ -1041,14 +1041,15 @@ async function auditContrastCases(browser) {
             return { descriptionBottom, tableTop, gap: tableTop - descriptionBottom };
           }) : undefined;
         if (route.startsWith('/table/')) {
-          assert(heroLayout, 'Monthly hero and salary table geometry must be inspectable');
+          // 연봉·월급 표(annual·monthly)의 히어로 설명과 표 위끝 간격 — 연봉 표는 TableHero tableOverlap(code19-01, R5 TABLES)
+          assert(heroLayout, 'Salary table hero and table geometry must be inspectable (annual and monthly tables)');
           assert(heroLayout.gap >= 0, `${route}: salary table overlaps the hero description by ${-heroLayout.gap}px`);
         }
         const audit = resolveGradientEvidence(await page.evaluate(auditPage, { strict: true }));
         const screenshots = [];
         report.push({ route, theme, width, ...audit, ...(heroLayout ? { heroLayout } : {}), screenshots });
         const sections = route.startsWith('/table/')
-          ? [{ label: 'hero', heading: /^202[67] 월급 실수령액/, level: 1 }, { label: 'intro', heading: /^202[67]년 월급/ }, { label: 'faq', heading: /^자주 묻는 질문$/ }]
+          ? [{ label: 'hero', heading: /^202[67] (월급|연봉) 실수령액/, level: 1 }, { label: 'intro', heading: /^202[67]년 월급/ }, { label: 'faq', heading: /^자주 묻는 질문$/ }]
           : route.startsWith('/job/')
             ? [{ label: 'career', heading: /^경력별 평균 연봉$/ }, { label: 'official', heading: /^정부 (공식 통계|발표)로 보는/ }, { label: 'calculator', heading: /^세후 실수령액 바로 계산$/ }]
             : [];

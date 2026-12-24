@@ -74,6 +74,7 @@ const monthlyJsonLd = [
  name: "2026년 월급별 실수령액 데이터",
  description:
  `2026년 연봉 표를 12개월로 나눈 세전 월급과 예상 월 수령액·보험료·세금 공제 내역. ${SALARY_MODEL_2026.defaultConditions} 기준.`,
+ temporalCoverage: "2026",
  url: "/table/2026/monthly",
  dateModified: "2026-09-25", // A17 간이세액표 엔진으로 표 전체 재산출 (sitemap ROUTE_OVERRIDES 와 같은 날)
  keywords: ["월급", "실수령액", "세후 월급", "월급 테이블", "2026년"],
@@ -101,14 +102,14 @@ function MonthlyTable() {
  <>
  2026 월급 실수령액 <br className="sm:hidden" />
  <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/80 dark:from-link dark:to-link/80 whitespace-nowrap">
- 미리보기
+ 표
  </span>
  </>
  }
  description={
  <>
  2026년 최저월급은 약 216만원입니다. (<span className="text-primary font-bold">10,320원</span> 기준)<br />
- 내 월급의 세후 수령액 변화를 미리 확인해보세요.
+ 내 월급의 세후 수령액을 확인해보세요.
  </>
  }
  />
@@ -221,7 +222,7 @@ function MonthlyTable() {
  </div>
 
  <div className="mt-4 text-center text-faint-blue text-sm pb-8">
- * {SALARY_MODEL_2026.defaultConditions} 기준으로, 각 행의 상세 페이지와 같은 계산 모델을 사용합니다.{" "}
+ * {SALARY_MODEL_2026.defaultConditions} 기준이며, 각 행의 상세 페이지는 현행 요율로 계산합니다.{" "}
  <Link href={SALARY_CALCULATION_METHOD_HREF} className="text-link underline underline-offset-4">계산 방식과 적용 조건</Link>을 확인하세요.
  </div>
  </div>

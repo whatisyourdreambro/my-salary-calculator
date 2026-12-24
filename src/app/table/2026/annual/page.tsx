@@ -76,6 +76,7 @@ const tableJsonLd = [
     name: "2026년 연봉별 실수령액 데이터",
     description:
       `2026년 계산 모델의 연봉 2400만원부터 2억원까지 예상 월 실수령액과 보험료·세금 공제 내역. ${SALARY_MODEL_2026.defaultConditions} 기준.`,
+    temporalCoverage: "2026",
     url: "/table/2026/annual",
     dateModified: "2026-09-25", // A17 간이세액표 엔진으로 표 전체 재산출 (sitemap ROUTE_OVERRIDES 와 같은 날)
     keywords: ["연봉", "실수령액", "세후 월급", "연봉 테이블", "2026년"],
@@ -94,6 +95,7 @@ function AnnualTable() {
     <main className="w-full bg-background min-h-screen pb-20">
       <JsonLd data={tableJsonLd} />
       <TableHero
+        tableOverlap
         badgeText="2026년 최신 데이터 반영"
         title={
           <>
@@ -201,7 +203,7 @@ function AnnualTable() {
         </div>
 
         <div className="mt-4 text-center text-faint-blue text-sm pb-8">
-          * {SALARY_MODEL_2026.defaultConditions} 기준으로, 각 행의 상세 페이지와 같은 계산 모델을 사용합니다.{" "}
+          * {SALARY_MODEL_2026.defaultConditions} 기준이며, 각 행의 상세 페이지는 현행 요율로 계산합니다.{" "}
           <Link href={SALARY_CALCULATION_METHOD_HREF} className="text-link underline underline-offset-4">계산 방식과 적용 조건</Link>을 확인하세요.
         </div>
       </div>
