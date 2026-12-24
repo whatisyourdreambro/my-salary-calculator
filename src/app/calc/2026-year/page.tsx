@@ -92,7 +92,7 @@ export default function Calc2026Page() {
  </div>
  <h3 className="font-bold text-navy">자산 성장 경로</h3>
  <p className="text-xs text-faint-blue leading-relaxed">
- 복리 수익률을 적용한 미래 자산 시뮬레이션을 통해 100억 자산가(Mung)가 되는 시점을 예측해 드립니다.
+ 복리 수익률을 가정했을 때 자산이 해마다 어떻게 불어나는지 그래프로 살펴볼 수 있습니다.
  </p>
  </div>
  </div>

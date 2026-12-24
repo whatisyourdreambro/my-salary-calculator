@@ -19,7 +19,7 @@ export function DDayCalculator() {
  const [result, setResult] = useState<string | null>(null);
 
  const calculate = () => {
- if (!targetDate) return;
+ if (!targetDate) { setResult(null); return; }
  const today = new Date();
  today.setHours(0, 0, 0, 0);
  const target = parseLocalDate(targetDate);
@@ -77,7 +77,7 @@ export function AgeCalculator() {
  const [result, setResult] = useState<{ age: number; yearAge: number } | null>(null);
 
  const calculate = () => {
- if (!birthDate) return;
+ if (!birthDate) { setResult(null); return; }
  const today = new Date();
  const birth = parseLocalDate(birthDate);
 
@@ -149,7 +149,7 @@ export function WorkDayCalculator() {
  const [result, setResult] = useState<WorkdayCount | null>(null);
 
  const calculate = () => {
- if (!startDate || !endDate) return;
+ if (!startDate || !endDate) { setResult(null); return; }
  // parseLocalDate: new Date("2026-09-07") 은 UTC 자정으로 파싱돼
  // UTC- 시간대(미주 등) 방문자에게 요일이 하루 밀린다(같은 파일의 D-day·만나이는
  // 이미 parseLocalDate 를 쓴다 — 이 함수만 누락돼 있었다, 2026-09-06 전수검사).
