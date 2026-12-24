@@ -253,9 +253,12 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     description: "성과주의 최강 보험사. 업계 최고 인센티브 구조로 탑 설계사·영업직 집결, 급성장 손보사.",
     // 2026-12-25: 인센티브를 실제 지급률에 맞췄다 — 정규직 성과급은 2024년과 2025년 모두 연봉의 60%. 종전에는 신입 55%, 리드 80%로 직급마다 달랐다.
     //   https://news.mtn.co.kr/news-detail/2025020514101298038 · https://www.mt.co.kr/finance/2026/02/13/2026021316131692634
-    //   2026년 지급률은 보도를 찾지 못했다. base 는 초임 보도가 없어 그대로다.
+    //   2026년 지급률은 보도를 찾지 못했다.
+    // 신입 base 는 보도된 2025년 공채 초봉 6,100만원(머니투데이 2026-03-24 https://www.mt.co.kr/finance/2026/03/24/2026032316465380462 · 2023년은 약 5,700만원에
+    //   인센티브 별도, 더팩트 https://news.tf.co.kr/read/economy/1993954.htm). 2023년 기사처럼 성과급을 뺀 연봉으로 보았다.
+    //   입사 첫해 성과급은 다닌 달만큼 나와 이보다 적을 수 있다. 3년차부터의 base 는 근거가 없어 그대로다.
     salary: {
-      entry: { base: 55000000, incentive: { target: 50, max: 300, avgAmount: 33000000 } },
+      entry: { base: 61000000, incentive: { target: 50, max: 300, avgAmount: 36500000 } },
       junior: { base: 68000000, incentive: { target: 50, max: 300, avgAmount: 41000000 } },
       senior: { base: 92000000, incentive: { target: 50, max: 300, avgAmount: 55000000 } },
       lead: { base: 125000000, incentive: { target: 50, max: 300, avgAmount: 75000000 } },

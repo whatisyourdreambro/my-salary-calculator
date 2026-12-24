@@ -21,13 +21,15 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     // 2026-12-25: 11~15년차 1억6,000만원이 같은 쪽에 있는 책임자 평균 1억3,500만원(2025년, 성과급 포함)보다 높아 그 평균으로 맞췄다.
     //   은행연합회 지배구조공시 2026-04-15 https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6156 — 관리자 1억8,000만 · 책임자 1억3,500만 · 행원 등 6,800만원.
     //   행원 등 평균에는 다른 직군이 섞여 있어 신입~10년차 총액의 근거로 쓰지 않고 총액을 그대로 둔다.
-    // 인센티브 = 1인당 평균 경영성과급 1,133만(2024) · 1,006만원(2025)과 기타 성과보수 720만원(2025) — 직원 평균 1억2,300만원의 약 15%.
-    //   신입과 3~5년차는 이미 이 비율과 맞아 그대로다. 은행연합회 2025년 경영현황 보고서 https://www.kfb.or.kr/publicdata/business_open_report.php
+    // 인센티브 = 같은 지배구조공시의 직급별 성과보수 비중: 책임자 11.4%(2024) · 11.1%(2025), 행원 등 11.3% · 12.6%.
+    //   전 직원 평균(경영성과급 1,006만+기타 성과보수 720만원, 보수의 15%)은 관리자 몫(20%)이 커서 쓰지 않았다. 3~5년차는 신입보다 작지 않게 두었다.
+    //   경영성과급은 2024년 281%(https://www.nocutnews.co.kr/news/6078686) · 2025년 280%였고, 2026년 지급분은 350%라 2026년 금액은 이보다 많을 수 있다
+    //   (https://www.yna.co.kr/view/AKR20260131046200002).
     salary: {
       entry: { base: 54000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
-      junior: { base: 68000000, incentive: { target: 15, max: 30, avgAmount: 14000000 } },
-      senior: { base: 96000000, incentive: { target: 15, max: 35, avgAmount: 18000000 } },
-      lead: { base: 114000000, incentive: { target: 20, max: 40, avgAmount: 21000000 } },
+      junior: { base: 72000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
+      senior: { base: 99500000, incentive: { target: 15, max: 35, avgAmount: 14500000 } },
+      lead: { base: 120000000, incentive: { target: 20, max: 40, avgAmount: 15000000 } },
       executive: { base: 230000000, incentive: { target: 35, max: 70, avgAmount: 90000000 } },
     },
     // 직급별 연봉 — 보수체계 연차보고서 공시(뉴스1 2026-03)·금감원 국감자료(이데일리 2023-10)·
@@ -96,6 +98,7 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     // 6~10년차 1억1,600만원은 행원과 책임자 평균의 가운데(1억1,800만원)와 가까워 신입~10년차 총액은 그대로 둔다.
     // 인센티브 = 2024년 230%, 2025년 300%(현금 250%+우리사주 50%)+200만원, 2026년 300%+700만원의 평균. 250%가 1인당 836만원이었으므로
     //   100%는 직원 평균 1억2,300만원의 약 2.7%이고, 평균 277%는 7.5%다. 여기에 현금 평균 300만원을 더했다. 3~5년차는 신입보다 작지 않게 두었다.
+    //   지배구조공시의 책임자 성과보수 비중 18.7%에는 부점성과에 따른 변동성과급도 들어 있다. 이 표에서는 그 몫을 기본급에 넣었다.
     //   https://www.nocutnews.co.kr/news/6078686 · https://www.smarttoday.co.kr/ko-kr/articles/70511 · https://www.ajunews.com/view/20260220062007969
     salary: {
       entry: { base: 54000000, incentive: { target: 15, max: 30, avgAmount: 10500000 } },
@@ -170,7 +173,8 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     //   관리자급 이상 1억8,600만 · 책임자급 1억3,500만 · 행원급 이하 8,400만원 — 이데일리 2026-03-07 https://marketin.edaily.co.kr/News/ReadE?newsId=05910566645380696
     // 6~10년차 1억900만원은 행원급과 책임자급 평균의 가운데(1억950만원)라 신입~10년차 총액은 그대로 둔다.
     // 인센티브 = 1인당 평균 경영성과급 738만(2024) · 976만원(2025, 월 기본급의 233.5%) — 직원 평균의 약 7% — 과 현금성 포인트 200만 · 300만원.
-    //   종전 3,200만원은 1인당 평균의 세 배가 넘었다. 3~5년차는 신입보다 작지 않게 두었다.
+    //   3~5년차는 신입보다 작지 않게 두었다. 지배구조공시(2026-02-27 https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6002)의
+    //   책임자급 성과보상 비중 22%에는 경영성과급이 아닌 상여도 들어 있다. 이 표에서는 그 몫을 기본급에 넣었다.
     //   https://www.kfb.or.kr/publicdata/business_open_report.php · https://www.hankyung.com/article/2025011332541
     salary: {
       entry: { base: 52000000, incentive: { target: 15, max: 30, avgAmount: 9000000 } },
@@ -413,7 +417,8 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     description: "사람을 생각하는 손해보험. 하이카로 잇는 안심.",
     // 2026-12-25: 인센티브를 실제 지급률의 평균으로 바로잡았다 — 2024년 연봉의 17%, 2025년 2월 7일 17%, 2026년 없음 → 11.3%. 종전 값은 19~27%였다.
     //   https://www.sidae.com/article/2025021209135329625 · https://www.mt.co.kr/finance/2026/02/13/2026021316131692634
-    // base 는 그대로 — 공시 평균(남 1억3,100만원·17.3년, 여 7,600만원·13.4년)은 직군이 나뉘어 있지 않고, 보도된 초임도 없다.
+    // base 는 그대로 — 공시 평균(남 1억3,100만원·17.3년, 여 7,600만원·13.4년)은 직군이 나뉘어 있지 않다.
+    //   신입 5,200만원은 보도된 대형 보험사 초봉 '4,000만원 후반에서 5,000만원 초반'과 맞는다(머니투데이 2026-03-24 https://www.mt.co.kr/finance/2026/03/24/2026032316465380462).
     salary: {
       entry: { base: 52000000, incentive: { target: 15, max: 35, avgAmount: 6000000 } },
       junior: { base: 66000000, incentive: { target: 15, max: 35, avgAmount: 7500000 } },

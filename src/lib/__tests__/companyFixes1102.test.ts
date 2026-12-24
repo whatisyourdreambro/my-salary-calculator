@@ -163,7 +163,7 @@ describe("메리츠화재 공시 카드 — 세계일보 인용 -> DART 2025 사
       fiscalYear: "2025",
     });
     const { title, description } = companyPageTitleAndDescription(c);
-    expect(title).toBe("메리츠화재 연봉 2026 — 신입 8,800만원~시니어 1억 4,700만원 직급별 연봉표 | 머니샐러리");
+    expect(title).toBe("메리츠화재 연봉 2026 — 신입 9,750만원~시니어 1억 4,700만원 직급별 연봉표 | 머니샐러리");
     expect(description).not.toContain("공시 평균연봉");
     const before = companyPageModified(c, new Date("2026-09-30T14:59:59.999Z")).getTime();
     expect(companyPageModified(c, new Date("2026-11-02T03:00:00Z")).getTime()).toBe(before);

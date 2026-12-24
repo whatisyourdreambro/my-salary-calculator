@@ -1,5 +1,5 @@
 // 은행·보험 직급별 연봉표 — 같은 쪽에 적힌 직급별 평균(은행연합회 공시)·성과급 지급률(보도)·알리오 공시와 어긋나지 않게 고정한다(2026-12-25).
-// 종전에는 은행의 11~15년차가 공시된 책임자 평균보다 1,700만~2,500만원 높았고, 성과급 추정이 실제 지급액의 두세 배였다.
+// 종전에는 은행의 11~15년차가 공시된 책임자 평균보다 1,700만~3,000만원 높았다.
 import { describe, expect, it } from "vitest";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { officialEntryPayById } from "@/data/publicEntryPay";
@@ -20,10 +20,11 @@ const TOTALS: Readonly<Record<string, readonly number[]>> = {
   "shinhan-bank": [6400, 8200, 11400, 13500, 32000],
   "kb-bank": [6450, 8350, 11600, 14200, 32700],
   "woori-bank": [6100, 7900, 10900, 13500, 30500],
-  ibk: [6200, 6800, 8350, 10300, 27000],
+  ibk: [6200, 6800, 8350, 11700, 27000],
+  "nh-bank": [6500, 8200, 11200, 15300, 29000],
   "hyundai-marine": [5800, 7350, 9900, 13350, 29500],
   "kb-insurance": [5800, 7200, 9850, 13450, 28800],
-  "meritz-fire": [8800, 10900, 14700, 20000, 42000],
+  "meritz-fire": [9750, 10900, 14700, 20000, 42000],
 };
 
 describe("은행·보험 직급별 연봉표", () => {
@@ -50,34 +51,47 @@ describe("은행·보험 직급별 연봉표", () => {
     expect(total(id, "lead")).toBe(manager);
   });
 
-  it("하나·국민·우리은행의 6~10년차는 행원 평균과 책임자 평균의 가운데에서 3% 안이다", () => {
-    for (const [id, staff, manager] of [["hana-bank", 8900, 14500], ["kb-bank", 9400, 14200], ["woori-bank", 8400, 13500]] as const) {
+  // 은행연합회 지배구조공시(2025년) 직급별 평균(만원): 행원, 책임자 — hana 6151 · kb 6155 · woori 6002 · nh 6034 · ibk 6008
+  it("하나·국민·우리·농협은행의 6~10년차는 행원 평균과 책임자 평균의 가운데에서 3% 안이다", () => {
+    for (const [id, staff, manager] of [["hana-bank", 8900, 14500], ["kb-bank", 9400, 14200], ["woori-bank", 8400, 13500], ["nh-bank", 7700, 15200]] as const) {
       expect(Math.abs(total(id, "senior") / ((staff + manager) / 2) - 1), id).toBeLessThan(0.03);
     }
   });
 
-  it("은행 성과급은 보도·공시된 지급액 크기다 (책임자급 총액의 8~16%)", () => {
-    // 우리은행: 1인당 평균 738만(2024)·976만원(2025) + 현금성 포인트 200만·300만원, 신한은행: 경영성과급 1,133만·1,006만원 + 기타 720만원
-    expect(facts("woori-bank")).toContain("976만원");
-    expect(facts("shinhan-bank")).toContain("1,006만원");
-    const average = { "woori-bank": (738 + 976) / 2 + (200 + 300) / 2, "shinhan-bank": (1133 + 1006) / 2 + 720 };
-    for (const [id, won] of Object.entries(average)) {
-      expect(Math.abs(incentive(id, "lead") / won - 1), id).toBeLessThan(0.2);
-    }
-    for (const id of ["hana-bank", "shinhan-bank", "kb-bank", "woori-bank"]) {
-      const share = incentive(id, "lead") / total(id, "lead");
-      expect(share, id).toBeGreaterThan(0.08);
-      expect(share, id).toBeLessThan(0.16);
+  it("농협·기업은행의 11~15년차도 공시된 책임자 평균(1억5,200만원, 1억1,700만원)에서 1% 안이다", () => {
+    expect(Math.abs(total("nh-bank", "lead") / 15200 - 1)).toBeLessThan(0.01);
+    expect(total("ibk", "lead")).toBe(11700);
+  });
+
+  it("은행 책임자급 인센티브는 공시된 지급액의 비중과 1.5%포인트 안에서 맞는다", () => {
+    // 하나: 경영성과급+특별보로금 (1,019+100, 1,055+383만원) ÷ 1인당 보수 (11,654, 11,984만원)
+    // 신한·농협·기업: 책임자 성과보수액 ÷ 책임자 보수총액 (억원, 2024 · 2025년)
+    // 국민: 평균 277% × 100%당 334만원 + 현금 300만원, 우리: 경영성과급 738 · 976만원 + 포인트 200 · 300만원 (직원 1인당 보수 대비)
+    const mean = (...rates: number[]) => rates.reduce((sum, rate) => sum + rate, 0) / rates.length;
+    const disclosed: Readonly<Record<string, number>> = {
+      "hana-bank": mean((1019 + 100) / 11654, (1055 + 383) / 11984),
+      "shinhan-bank": mean(594 / 5201, 575 / 5169),
+      "nh-bank": mean(560 / 6203, 574 / 6243),
+      ibk: mean(981 / 6321, 961 / 6884),
+      "kb-bank": (((230 + 300 + 300) / 3) * (836 / 250) + 300) / 11821,
+      "woori-bank": mean((738 + 200) / 11129, (976 + 300) / 11823),
+    };
+    for (const [id, rate] of Object.entries(disclosed)) {
+      expect(Math.abs(incentive(id, "lead") / total(id, "lead") - rate), id).toBeLessThan(0.015);
     }
   });
 
-  it("기업은행: 공시 초임 5,820만원과 일반정규직 평균 1억1,544만원(근속 195개월)을 이은 선 위에 있다", () => {
+  it("기업은행 3~10년차: 공시 초임 5,820만원과 일반정규직 평균 1억1,544만원(근속 195개월)을 이은 선 위에 있다", () => {
     expect(facts("ibk")).toContain("5,820만원");
     expect(facts("ibk")).toContain("1억1,544만원");
     const at = (year: number) => 5820.2 + ((11543.9 - 5820.2) / (195 / 12 - 1.5)) * (year - 1.5);
-    for (const [rank, year] of [["junior", 4], ["senior", 8], ["lead", 13]] as const) {
+    for (const [rank, year] of [["junior", 4], ["senior", 8]] as const) {
       expect(Math.abs(total("ibk", rank) / at(year) - 1), rank).toBeLessThan(0.01);
     }
+  });
+
+  it("메리츠화재 신입 기본급은 보도된 2025년 공채 초봉 6,100만원이다", () => {
+    expect(base("meritz-fire", "entry")).toBe(6100);
   });
 
   it("보험사 인센티브는 보도된 지급률이다 — 현대해상 11.3%(17·17·0%), KB손해보험 20%, 메리츠화재 60%", () => {
