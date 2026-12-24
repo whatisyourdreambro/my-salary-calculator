@@ -270,7 +270,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 45000,
   "lang": "ko",
-  "contentChars": 5395
+  "contentChars": 5385
  },
  {
   "slug": "car-tax-annual-payment",
@@ -286,7 +286,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 52000,
   "lang": "ko",
-  "contentChars": 5003
+  "contentChars": 5001
  },
  {
   "slug": "real-estate-tax-comprehensive",
@@ -755,7 +755,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 60000,
   "lang": "ko",
-  "contentChars": 5044
+  "contentChars": 5048
  },
  {
   "slug": "economic-freedom-fire",
@@ -1709,7 +1709,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3395
+  "contentChars": 3330
  },
  {
   "slug": "samsung-employee-rsu-stock",
@@ -1745,7 +1745,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3359
+  "contentChars": 3348
  },
  {
   "slug": "sk-hynix-employee-bonus-stock",
@@ -1763,7 +1763,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4329
+  "contentChars": 4328
  },
  {
   "slug": "semiconductor-cycle-2026",
@@ -1781,7 +1781,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3940
+  "contentChars": 3916
  },
  {
   "slug": "samsung-vs-hynix-employee-comparison",
@@ -1817,7 +1817,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2903
+  "contentChars": 2875
  },
  {
   "slug": "kospi-leader-stock-strategy",
@@ -1835,7 +1835,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3612
+  "contentChars": 3601
  },
  {
   "slug": "samsung-electronics-stock-2026",
@@ -1987,8 +1987,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "samsung-wage-negotiation-2026",
-  "title": "삼성전자 2026 임금협상 - 5월 12일 본격 시작, 인상률·OPI·복지 핵심 쟁점 📊",
-  "description": "2026년 5월 12일 본격 교섭에 들어간 삼성전자 임금협상. 5가지 핵심 쟁점, 직급별 예상 인상폭, 소급분 가계 준비까지.",
+  "title": "삼성전자 2026 임금협상 타결 — 평균 6.2% 인상, OPI·복지 핵심 쟁점",
+  "description": "2026년 5월 27일 투표로 타결된 삼성전자 임금협상. 5가지 핵심 쟁점, 직급별 예상 인상폭, 소급분 가계 준비까지.",
   "category": "주식",
   "tags": [
    "삼성전자",
@@ -2002,7 +2002,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5029
+  "contentChars": 4799
  },
  {
   "slug": "sk-hynix-wage-2026",
@@ -2021,7 +2021,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5057
+  "contentChars": 5035
  },
  {
   "slug": "samsung-hynix-2026-deepdive",
@@ -2040,7 +2040,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5346
+  "contentChars": 5294
  },
  {
   "slug": "semiconductor-performance-bonus-tax",
@@ -2061,7 +2061,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6034
+  "contentChars": 6009
  },
  {
   "slug": "hbm-supercycle-worker-2026",
@@ -2080,7 +2080,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-14",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5066
+  "contentChars": 5022
  },
  {
   "slug": "semiconductor-entry-salary-2026",
@@ -2100,7 +2100,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4977
+  "contentChars": 4964
  },
  {
   "slug": "chip-rsu-stock-tax-2026",
@@ -4675,7 +4675,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "samsung-opi-tai-complete-2026",
   "title": "삼성전자 OPI·TAI 2026 — 사업부별 지급률·세후",
-  "description": "OPI는 연봉의 최대 50%, TAI는 월 기본급 대비 반기 지급. 2025년 실적분 OPI·2026년 상반기 TAI 지급률과 세후.",
+  "description": "OPI는 연봉의 최대 50%, TAI는 월 기본급 대비 반기 지급. 2025년 실적분 OPI·2026년 하반기 TAI 지급률과 세후.",
   "category": "연봉",
   "tags": [
    "삼성전자",
@@ -4690,7 +4690,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 7075
+  "contentChars": 7019
  },
  {
   "slug": "sk-hynix-ps-history-2026-prospect",
@@ -4710,7 +4710,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6729
+  "contentChars": 6714
  },
  {
   "slug": "lg-hyundai-posco-bonus-2026",
@@ -4730,7 +4730,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5751
+  "contentChars": 5709
  },
  {
   "slug": "it-rsu-vs-cash-bonus-2026",
@@ -4807,7 +4807,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1201
+  "contentChars": 1194
  },
  {
   "slug": "executive-bonus-corporate-limit-2026",
@@ -4920,7 +4920,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4760
+  "contentChars": 4756
  },
  {
   "slug": "four-insurance-ceiling-summary-2026",
@@ -4939,7 +4939,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5369
+  "contentChars": 5371
  },
  {
   "slug": "dependent-check-before-bonus-2026",
@@ -4999,7 +4999,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "gift-children-with-bonus-2026",
   "title": "성과급 받는 해 자녀 5,000만 증여 — 평생 1.4억+ 비과세",
-  "description": "성인 자녀 10년 5,000만 비과세. 본인 성과급 절세 + 자녀 자산 형성 + 세대 간 이전 효과. 10년 반복 시 평생 1.4억+ 비과세.",
+  "description": "성인 자녀 10년 5,000만 비과세. 증여 절세 + 자녀 자산 형성 + 세대 간 이전 효과. 10년 반복 시 평생 1.4억+ 비과세.",
   "category": "세금",
   "tags": [
    "증여",
@@ -5012,7 +5012,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 865
+  "contentChars": 857
  },
  {
   "slug": "couple-split-bonus-year-2026",
@@ -5031,7 +5031,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5992
+  "contentChars": 5989
  },
  {
   "slug": "december-vs-january-bonus-2026",
@@ -5049,7 +5049,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 815
+  "contentChars": 814
  },
  {
   "slug": "moving-company-bonus-2026",

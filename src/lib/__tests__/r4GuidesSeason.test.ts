@@ -61,7 +61,7 @@ describe("b12-F02 (2d8db4469) 삼성 성과급 가이드 3편 광고 아래 보�
       expect(html, slug).toContain("10월 29일 3분기 현금배당 약 30조원을 결정");
       expect(html, slug).toContain("55조~75조원");
       expect(html, slug).toContain("2027년 1월 말 이사회에서 정합니다(한국경제 10월 29일)");
-      expect(html, slug).toContain("9월 3일 기준");
+      expect(html, slug).not.toContain("9월 3일 기준"); // 2026-12-25 본문이 고쳐져 옛 기준 안내를 뺐다
       // 보도는 '결정·공시'로 썼다 — 이사회 의결이라고 적지 않는다
       expect(html, slug).not.toContain("의결");
       expect(guideSupplements[slug], slug).toContain(html);
