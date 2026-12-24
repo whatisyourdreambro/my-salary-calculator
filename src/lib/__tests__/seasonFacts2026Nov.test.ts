@@ -43,8 +43,7 @@ describe("연말정산 미리보기 2026년 귀속 운영 기간 10/28~12/18 (F0
     const src = read("src/lib/guides/autumn-2026-season.ts");
     const start = src.indexOf('slug: "hometax-year-end-preview-2026"');
     const body = src.slice(start, src.indexOf("slug:", start + 10));
-    expect(body).toContain("<strong>2026년 10월 28일~12월 18일</strong>입니다(국세청 안내, 정책브리핑 2026-10-23)");
-    expect(body).toContain("운영 기간(10월 28일~12월 18일)");
+    expect(body).toContain("<strong>2026년 10월 28일~12월 18일</strong>에 운영하고 끝났습니다(국세청 안내, 정책브리핑 2026-10-23)");
     expect(body).toContain("Q. 접속 전에 미리 할 수 있는 준비는요?");
     for (const stale of ["아직 공지되지 않았습니다", "개통 전인 지금", "10월 말~11월 중순(예상)", "개통 공지가 뜨면"]) {
       expect(body, stale).not.toContain(stale);
