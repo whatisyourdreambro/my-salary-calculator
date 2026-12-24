@@ -48,6 +48,10 @@ const y27CorrectiveSlugs = [
   "travel-insurance-quick",
   "business-cashflow-runway",
   "childcare-fee",
+  "comprehensive-property-tax-quick",
+  "earned-income-tax-quick",
+  "jeonse-loan-cost",
+  "monthly-rent-tax-credit-quick",
 ];
 
 describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", () => {

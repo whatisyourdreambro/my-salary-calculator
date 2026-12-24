@@ -1,0 +1,64 @@
+// 2026-12-25 — 간이 계산기 설명(enrichments.ts)의 2027년 개정법 안내와 사실 정정 회귀 가드.
+// 근거: 소득세법 제104조 제8항·부칙 제14조(법률 제22151호), 조세특례제한법 제95조의2·부칙 제55조(제22152호),
+// 종합부동산세법 제8조(제22153호) — 모두 2026-12-22 공포, 2027-01-01 시행.
+import { describe, expect, it } from "vitest";
+import { getCalculatorBySlug } from "@/lib/simpleCalculators";
+
+const calc = (slug: string) => getCalculatorBySlug(slug)!;
+const faq = (slug: string, start: string) => {
+  const hit = calc(slug).faqs?.find((f) => f.q.startsWith(start));
+  if (!hit) throw new Error(`no faq ${slug} ${start}`);
+  return hit.a;
+};
+
+describe("월세 세액공제 — 낸 해에 따라 한도가 다르다", () => {
+  it("2026년에 낸 월세 1,000만원, 2027년부터 1,400만원, 청년 17%", () => {
+    const a = faq("monthly-rent-tax-credit-quick", "월세 100만원이면");
+    expect(a).toContain("2026년에 낸 월세(2027년 초 연말정산) 기준");
+    expect(a).toContain("2027년 1월 1일 이후 낸 월세부터는 한도가 1,400만원");
+    expect(a).toContain(`${(Math.min(12_000_000, 14_000_000) * 0.17).toLocaleString("ko-KR")}원`);
+    expect(a).toContain("2027~2029년에 낸 월세");
+    // 계산은 2026년에 낸 월세 기준 그대로
+    expect(calc("monthly-rent-tax-credit-quick").compute({ monthly: 1_000_000 }).primary.value).toBe(1_700_000);
+  });
+  it("본인 명의 계약·세대주만 된다고 하지 않는다", () => {
+    expect(calc("monthly-rent-tax-credit-quick").explanation).not.toMatch(/본인 명의|세대주/);
+    expect(faq("monthly-rent-tax-credit-quick", "주거형태별")).toContain("세대원도 가능");
+  });
+});
+
+describe("부동산 세금 — 2027년 개정법", () => {
+  it("양도세: 기본 중과율과 2027·2028년 완화율, 2027년에 신고하는 2026년 양도분", () => {
+    const a = faq("real-estate-capital-gains-quick", "2주택자도 비과세");
+    expect(a).toContain("2주택 20%p, 3주택 이상 30%p");
+    expect(a).toContain("2027년 양도분에 5%p·10%p, 2028년 양도분에 10%p·15%p");
+    expect(a).toContain("2027년 1월 1일 이후 양도세를 신고하면 5%p·10%p");
+    expect(a).toContain("대상 주택은 시행령에서 정합니다.");
+  });
+  it("종부세: 2026년분 기준을 밝히고 2027년분 공제는 접힌 답에서만 안내한다", () => {
+    const c = calc("comprehensive-property-tax-quick");
+    expect(c.explanation).toContain("12억(2026년 기준)");
+    expect(c.explanation).not.toMatch(/부가세|현행/);
+    expect(c.details).toContain("과세표준은 180,000,000원");
+    const a = faq("comprehensive-property-tax-quick", "1주택자도 종부세");
+    expect(a).toContain("11억원에서 12억원으로");
+    expect(a).toContain("실거주 14억원, 비거주 12억원");
+    expect(a).toContain("70~100% 범위에서 시행령으로");
+    expect(faq("comprehensive-property-tax-quick", "종부세 합산배제")).not.toContain("매년 별도 신청");
+  });
+});
+
+describe("설명과 실제 계산이 같다", () => {
+  it("대출 갈아타기 공식은 이자 차이만 적는다 (수수료는 빼지 않는다)", () => {
+    const c = calc("loan-refinance-savings");
+    expect(c.formula).toBe("절감액 = 기존 잔여 이자 - 신규 잔여 이자\n월 절감 = 절감액 ÷ 잔여 개월 수");
+    expect(c.explanation).not.toContain("0.5%p");
+    expect(faq("loan-refinance-savings", "대환할 때 만기를")).not.toContain("30년 → 30년");
+  });
+  it("자동차보험 공식은 차량가 × 2.5% × 연령요율(1.0~1.6)", () => {
+    const c = calc("auto-insurance-quick");
+    expect(c.formula).toBe("연 보험료 = 차량가 × 2.5% × 연령요율(1.0~1.6)");
+    const at = (age: number) => c.compute({ carPrice: 10_000_000, age }).primary.value;
+    expect([at(25), at(29), at(35), at(50)]).toEqual([400_000, 325_000, 250_000, 275_000]);
+  });
+});
