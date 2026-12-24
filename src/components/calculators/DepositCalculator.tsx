@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { PiggyBank, TrendingUp } from "lucide-react";
 import SegmentedControl from "@/components/ui/SegmentedControl";
 import NumberInput from "@/components/NumberInput";
 
 type SavingsType = "deposit" | "savings"; // 예금(Lump sum) vs 적금(Monthly)
 type TaxType = "normal" | "preferential" | "none"; // 일반(15.4), 우대(9.5), 비과세(0)
+const TAX_PERCENT: Record<TaxType, number> = { normal: 15.4, preferential: 9.5, none: 0 };
 
 interface DepositResults {
  principal: number;
@@ -22,13 +23,11 @@ export default function DepositCalculator() {
  const [rate, setRate] = useState(3.5);
  const [term, setTerm] = useState(12); // Months
  const [taxType, setTaxType] = useState<TaxType>("normal");
- const [results, setResults] = useState<DepositResults | null>(null);
- const [calculationFailed, setCalculationFailed] = useState(false);
  const validInputs = Number.isFinite(amount) && amount >= 0 && Number.isFinite(rate) && rate >= 0 && Number.isInteger(term) && term >= 1 && term <= 600;
 
- useEffect(() => {
- setCalculationFailed(false);
- if (!validInputs) { setResults(null); return; }
+ // 렌더 중에 계산한다 — 첫 HTML 부터 결과가 보이고, 계산 뒤 다시 그리지 않는다
+ const { results, calculationFailed } = useMemo<{ results: DepositResults | null; calculationFailed: boolean }>(() => {
+ if (!validInputs) return { results: null, calculationFailed: false };
  let principal = 0;
  let interest = 0;
 
@@ -43,22 +42,18 @@ export default function DepositCalculator() {
  interest = amount * (rate / 100) * (term + 1) * term / 24;
  }
 
- let taxRate = 0.154;
- if (taxType === "preferential") taxRate = 0.095;
- if (taxType === "none") taxRate = 0;
-
- const taxAmount = interest * taxRate;
+ const taxAmount = interest * TAX_PERCENT[taxType] / 100;
  const afterTaxInterest = interest - taxAmount;
  const total = principal + afterTaxInterest;
 
- if (![principal, interest, taxAmount, afterTaxInterest, total].every(Number.isFinite)) { setResults(null); setCalculationFailed(true); return; }
- setResults({
+ if (![principal, interest, taxAmount, afterTaxInterest, total].every(Number.isFinite)) return { results: null, calculationFailed: true };
+ return { calculationFailed: false, results: {
  principal: Math.round(principal),
  interest: Math.round(interest),
  taxAmount: Math.round(taxAmount),
  afterTaxInterest: Math.round(afterTaxInterest),
  total: Math.round(total),
- });
+ } };
  }, [type, amount, rate, term, taxType, validInputs]);
 
  const formatMoney = (val: number) => {
@@ -182,7 +177,7 @@ export default function DepositCalculator() {
  <span className="font-bold text-foreground tabular-nums break-words">{results ? `+${formatMoney(results.interest)}` : "-"}</span>
  </div>
  <div className="flex justify-between items-center gap-2 p-3 bg-secondary/50 rounded-xl border border-border min-w-0">
- <span className="text-muted-foreground">이자 과세 ({taxType === "normal" ? "15.4%" : taxType === "preferential" ? "9.5%" : "0%"})</span>
+ <span className="text-muted-foreground">이자 과세 ({TAX_PERCENT[taxType]}%)</span>
  <span className="font-bold text-link tabular-nums break-words">{results ? `-${formatMoney(results.taxAmount)}` : "-"}</span>
  </div>
  </div>

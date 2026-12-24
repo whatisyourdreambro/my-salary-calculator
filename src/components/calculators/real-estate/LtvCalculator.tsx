@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { motion } from "framer-motion";
 import { Home, Calculator, Info } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
 export default function LtvCalculator() {
@@ -11,13 +10,9 @@ export default function LtvCalculator() {
  const [ltv, setLtv] = useState<number | null>(null);
 
  const calculateLTV = () => {
- const housePrice = Number(price.replace(/[^0-9]/g, ""));
- const loanAmount = Number(loan.replace(/[^0-9]/g, ""));
-
- if (housePrice > 0) {
- const ltvValue = (loanAmount / housePrice) * 100;
- setLtv(ltvValue);
- }
+ const housePrice = Number(price);
+ // 주택 가격이 비었거나 0이면 앞서 계산한 비율을 남기지 않는다
+ setLtv(housePrice > 0 ? (Number(loan) / housePrice) * 100 : null);
  };
 
  return (
@@ -38,8 +33,9 @@ export default function LtvCalculator() {
  <NumberInput
  id={`${fieldId}-price`}
  type="text"
+ inputMode="numeric"
  value={price}
- onChange={(e) => setPrice(Number(e.target.value.replace(/[^0-9]/g, "")).toLocaleString('ko-KR'))}
+ onChange={(e) => setPrice(e.target.value)}
  className="w-full p-3 rounded-xl border border-canvas bg-transparent text-lg font-bold"
  placeholder="500,000,000"
  />
@@ -50,8 +46,9 @@ export default function LtvCalculator() {
  <NumberInput
  id={`${fieldId}-loan`}
  type="text"
+ inputMode="numeric"
  value={loan}
- onChange={(e) => setLoan(Number(e.target.value.replace(/[^0-9]/g, "")).toLocaleString('ko-KR'))}
+ onChange={(e) => setLoan(e.target.value)}
  className="w-full p-3 rounded-xl border border-canvas bg-transparent text-lg font-bold"
  placeholder="300,000,000"
  />
@@ -65,11 +62,7 @@ export default function LtvCalculator() {
  </button>
 
  {ltv !== null && (
- <motion.div
- initial={{ opacity: 0, y: 10 }}
- animate={{ opacity: 1, y: 0 }}
- className="bg-primary/5 rounded-xl p-6 text-center border border-primary "
- >
+ <div className="animate-fade-in-up bg-primary/5 rounded-xl p-6 text-center border border-primary">
  <p className="text-sm text-faint-blue mb-1">당신의 LTV는</p>
  <p className="text-4xl font-black text-primary ">
  {ltv.toFixed(2)}%
@@ -78,11 +71,12 @@ export default function LtvCalculator() {
  <p className="font-bold mb-1 flex items-center gap-1"><Info className="w-3 h-3" /> 참고</p>
  <p>입력 금액의 비율이며 지역 규정·자격·대출 상한·DSR을 자동 판정하지 않습니다. 실제 승인 조건은 금융기관에 확인하세요.</p>
  </div>
- </motion.div>
+ </div>
  )}
  </div>
 
  <div className="p-4 bg-canvas border-t border-canvas ">
+ <p role="status" className="sr-only">{ltv !== null ? `LTV ${ltv.toFixed(2)}%` : ""}</p>
  </div>
  </div>
  );

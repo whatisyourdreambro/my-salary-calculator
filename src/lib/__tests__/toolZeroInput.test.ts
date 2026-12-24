@@ -58,17 +58,17 @@ describe("CAGR 실제 컴포넌트의 0값·빈 입력", () => {
 
 describe("퍼센트 실제 버튼의 유효한 0값", () => {
   it("0% 및 전체0의 비율 계산은 결과0으로 이전 결과를 대체한다", () => {
-    expect(percent("0", "100", "of")).toBe("100의 0%는 0 입니다.");
-    expect(percent("10", "0", "of")).toBe("0의 10%는 0 입니다.");
+    expect(percent("0", "100", "of")).toBe("100의 0%는 0입니다.");
+    expect(percent("10", "0", "of")).toBe("0의 10%는 0입니다.");
   });
   it("0분자는 0%를 표시하고 0분모는 이전 결과를 지운다", () => {
-    expect(percent("0", "100", "is")).toBe("0은(는) 100의 0.00% 입니다.");
+    expect(percent("0", "100", "is")).toBe("0은(는) 100의 0.00%입니다.");
     expect(percent("100", "0", "is")).toBeNull();
   });
   it("빈 입력은 이전 결과를 지우고 정상 음수는 그대로 계산한다", () => {
     expect(percent("", "100", "of")).toBeNull();
     expect(percent("10", "", "is")).toBeNull();
-    expect(percent("-10", "100", "of")).toBe("100의 -10%는 -10 입니다.");
-    expect(percent("-30", "100", "is")).toBe("-30은(는) 100의 -30.00% 입니다.");
+    expect(percent("-10", "100", "of")).toBe("100의 -10%는 -10입니다.");
+    expect(percent("-30", "100", "is")).toBe("-30은(는) 100의 -30.00%입니다.");
   });
 });

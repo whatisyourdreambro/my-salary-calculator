@@ -13,7 +13,7 @@ export default function BmiCalculator() {
  let status = "";
  let color = "text-muted-blue";
 
- if (height && weight) {
+ if (Number(height) > 0 && Number(weight) > 0) {
  const hM = Number(height) / 100;
  bmi = Number(weight) / (hM * hM);
 
@@ -69,7 +69,7 @@ export default function BmiCalculator() {
  </div>
  </div>
 
- <div className="mt-6 p-6 bg-canvas rounded-xl border border-canvas text-center">
+ <div role="status" className="mt-6 p-6 bg-canvas rounded-xl border border-canvas text-center">
  <div className="text-muted-blue mb-2">나의 BMI 지수</div>
  <div className="text-4xl font-black text-navy mb-2">
  {bmi ? bmi.toFixed(1) : "0.0"}

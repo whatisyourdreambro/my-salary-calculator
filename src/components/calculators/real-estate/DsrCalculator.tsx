@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { motion } from "framer-motion";
 import { Building2, Calculator, Info } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
 export default function DsrCalculator() {
@@ -12,15 +11,10 @@ export default function DsrCalculator() {
  const [dsr, setDsr] = useState<number | null>(null);
 
  const calculateDSR = () => {
- const annualIncome = Number(income.replace(/[^0-9]/g, ""));
- const annualPrincipal = Number(principal.replace(/[^0-9]/g, ""));
- const annualInterest = Number(interest.replace(/[^0-9]/g, ""));
-
- if (annualIncome > 0) {
- const totalRepayment = annualPrincipal + annualInterest;
- const dsrValue = (totalRepayment / annualIncome) * 100;
- setDsr(dsrValue);
- }
+ const annualIncome = Number(income);
+ const totalRepayment = Number(principal) + Number(interest);
+ // 연소득이 비었거나 0이면 앞서 계산한 비율을 남기지 않는다
+ setDsr(annualIncome > 0 ? (totalRepayment / annualIncome) * 100 : null);
  };
 
  return (
@@ -41,8 +35,9 @@ export default function DsrCalculator() {
  <NumberInput
  id={`${fieldId}-income`}
  type="text"
+ inputMode="numeric"
  value={income}
- onChange={(e) => setIncome(Number(e.target.value.replace(/[^0-9]/g, "")).toLocaleString('ko-KR'))}
+ onChange={(e) => setIncome(e.target.value)}
  className="w-full p-3 rounded-xl border border-canvas bg-transparent text-foreground text-lg font-bold"
  placeholder="50,000,000"
  />
@@ -54,8 +49,9 @@ export default function DsrCalculator() {
  <NumberInput
  id={`${fieldId}-principal`}
  type="text"
+ inputMode="numeric"
  value={principal}
- onChange={(e) => setPrincipal(Number(e.target.value.replace(/[^0-9]/g, "")).toLocaleString('ko-KR'))}
+ onChange={(e) => setPrincipal(e.target.value)}
  className="w-full p-3 rounded-xl border border-canvas bg-transparent text-foreground"
  placeholder="10,000,000"
  />
@@ -65,8 +61,9 @@ export default function DsrCalculator() {
  <NumberInput
  id={`${fieldId}-interest`}
  type="text"
+ inputMode="numeric"
  value={interest}
- onChange={(e) => setInterest(Number(e.target.value.replace(/[^0-9]/g, "")).toLocaleString('ko-KR'))}
+ onChange={(e) => setInterest(e.target.value)}
  className="w-full p-3 rounded-xl border border-canvas bg-transparent text-foreground"
  placeholder="2,000,000"
  />
@@ -81,11 +78,7 @@ export default function DsrCalculator() {
  </button>
 
  {dsr !== null && (
- <motion.div
- initial={{ opacity: 0, y: 10 }}
- animate={{ opacity: 1, y: 0 }}
- className="bg-canvas 900/20 rounded-xl p-6 text-center border border-electric "
- >
+ <div className="animate-fade-in-up bg-canvas rounded-xl p-6 text-center border border-electric">
  <p className="text-sm text-faint-blue mb-1">당신의 DSR은</p>
  <p className="text-4xl font-black text-electric">
  {dsr.toFixed(2)}%
@@ -94,11 +87,12 @@ export default function DsrCalculator() {
  <p className="font-bold mb-1 flex items-center gap-1"><Info className="w-3 h-3" /> 참고</p>
  <p>입력한 연간 원금·이자의 합계를 연소득으로 나눈 비율입니다. 대출별 산입 기준·규제 상한·승인 한도는 자동 판정하지 않습니다.</p>
  </div>
- </motion.div>
+ </div>
  )}
  </div>
 
  <div className="p-4 bg-canvas border-t border-canvas ">
+ <p role="status" className="sr-only">{dsr !== null ? `DSR ${dsr.toFixed(2)}%` : ""}</p>
  </div>
  </div>
  );

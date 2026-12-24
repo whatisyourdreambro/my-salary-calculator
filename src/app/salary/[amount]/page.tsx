@@ -26,7 +26,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import FavoritesButton from "@/components/FavoritesButton";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { Sparkles, ChevronRight, ArrowRight } from "lucide-react";
-import { buildSalaryAmountMetadata , formatSalaryKorean } from "@/lib/seo";
+import { buildSalaryAmountMetadata, formatSalaryKorean } from "@/lib/seo";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import {
  breadcrumbLd,
@@ -57,29 +57,11 @@ export function generateStaticParams(): { amount: string }[] {
  return getStaticSalaryAmounts().map((amount) => ({ amount: String(amount) }));
 }
 
+// 옛 주소(5000-manwon·1-eok)는 미들웨어(src/lib/salaryRedirect.ts)가 가까운 금액으로 보내므로 여기서는 숫자만 읽는다.
 function parseSalaryParam(param: string): number | null {
- let amount: number | null = null;
- const manwonMatch = param.match(/^(\d+)-manwon$/);
- const eokMatch = param.match(/^(\d+)-eok$/);
- const eokHalfMatch = param.match(/^(\d+)-5-eok$/);
- if (manwonMatch) {
-  amount = parseInt(manwonMatch[1], 10) * 10000;
- } else if (eokMatch) {
-  amount = parseInt(eokMatch[1], 10) * 100000000;
- } else if (eokHalfMatch) {
-  amount = parseInt(eokHalfMatch[1], 10) * 100000000 + 50000000;
- } else if (/^\d+$/.test(param)) {
-  amount = parseInt(param, 10);
- }
- if (
-  amount === null ||
-  !Number.isFinite(amount) ||
-  amount < MIN_SALARY ||
-  amount > MAX_SALARY
- ) {
-  return null;
- }
- return amount;
+ if (!/^\d+$/.test(param)) return null;
+ const amount = parseInt(param, 10);
+ return amount >= MIN_SALARY && amount <= MAX_SALARY ? amount : null;
 }
 
 type Props = {
@@ -180,7 +162,8 @@ export default async function SalaryAmountPage({ params: pendingParams }: Props)
  const breadcrumbItems = [
  { name: "홈", path: "/" },
  // lens-links-F09: 가운데 단계는 이름 그대로 연봉 실수령액 표로(홈 URL 중복 제거, /monthly 와 같은 방식). 보이는 글자는 같다.
- { name: "연봉별 실수령액", path: "/table/2026/annual" },
+ // 표 연도는 현행 요율 포인터를 따른다 — 이 쪽의 계산값과 표의 값이 늘 같은 연도가 되게(YEARSWITCH-15)
+ { name: "연봉별 실수령액", path: `/table/${CURRENT_RATES_YEAR}/annual` },
  { name: `연봉 ${formattedAmount}`, path: `/salary/${params.amount}` },
  ];
 
