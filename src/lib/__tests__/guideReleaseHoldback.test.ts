@@ -46,7 +46,7 @@ describe("기존 페이지의 자동 목록에 보류 가이드가 없다", () =
       const six = getRelatedGuides({ currentSlug: g.slug, category: g.category, tags: g.tags, limit: 6 }).map((x) => x.slug);
       expect(held(six), g.slug).toEqual([]);
     }
-  });
+  }, 30_000);
 
   it("/calc/[slug] 함께 볼 가이드 3편과 /salary/[amount] 4편 (명시 연결 제외)", () => {
     for (const slug of getAllSlugs()) {

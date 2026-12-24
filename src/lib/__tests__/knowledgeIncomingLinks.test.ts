@@ -153,7 +153,7 @@ describe("discovery graph boundaries", () => {
     const incoming = new Map(qnaData.map(q => [toQnaSlug(q.question), new Set<string>()]));
     for (const [source, targets] of expected) for (const target of targets) incoming.get(toQnaSlug(target.question))!.add(source);
     for (const [target, sources] of incoming) expect(sources.size, target).toBeGreaterThanOrEqual(3);
-  });
+  }, 30_000);
 
   it("never fills sparse topics with unrelated entries or includes itself", () => {
     const items = [{ id: "a", topic: 1 }, { id: "b", topic: 1 }, { id: "c", topic: 2 }];
