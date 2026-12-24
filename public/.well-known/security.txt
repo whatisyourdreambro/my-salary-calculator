@@ -1,9 +1,10 @@
 # 머니샐러리 보안 정책 (RFC 9116)
-# 보안 취약점 발견 시 아래 채널로 비공개 보고해주세요.
-# Please report security vulnerabilities through the channel below.
+# 보안 취약점 발견 시 아래 채널 중 한 곳으로 비공개 보고해 주세요.
+# Please report security vulnerabilities through one of the channels below.
 
+Contact: https://www.moneysalary.com/contact
 Contact: https://github.com/whatisyourdreambro/my-salary-calculator/security/advisories/new
 Expires: 2027-05-08T00:00:00.000Z
 Preferred-Languages: ko, en
 Canonical: https://www.moneysalary.com/.well-known/security.txt
-Policy: https://www.moneysalary.com/privacy
+Policy: https://github.com/whatisyourdreambro/my-salary-calculator/security/policy
