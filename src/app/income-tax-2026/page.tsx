@@ -42,7 +42,7 @@ const FAQS = [
   },
   {
     q: "지방소득세는 어떻게 계산되나요?",
-    a: "산출 소득세의 10%가 지방소득세로 추가됩니다. 예를 들어 산출세액이 500만원이면 지방소득세 50만원이 추가되어 총 550만원을 납부합니다. 지방소득세는 거주지 지방자치단체로 들어가며 별도 신고 없이 함께 부과됩니다.",
+    a: "산출 소득세의 10%가 지방소득세로 추가됩니다. 예를 들어 산출세액이 500만원이면 지방소득세 50만원이 추가되어 총 550만원을 납부합니다. 지방소득세는 거주지 지방자치단체에 내는 세금이라 5월에 종합소득세와 따로 신고합니다. 홈택스에서 종합소득세 신고를 마친 뒤 이어지는 화면으로 위택스에서 신고하면 되고, 모두채움 안내문을 받았고 고칠 내용이 없으면 안내문의 가상계좌로 납부만 해도 신고한 것으로 봅니다.",
   },
   {
     q: "과세표준과 총소득(연봉)은 어떻게 다른가요?",
@@ -54,7 +54,7 @@ const FAQS = [
   },
   {
     q: "분납 신청은 어떻게 하나요?",
-    a: "납부할 세액이 1,000만원을 초과하면 분납이 가능합니다. 5월 신고 시 신고서에 분납 표시를 하면 1차분은 5월 31일까지, 2차분(잔액)은 7월 31일(2개월 후)까지 납부 가능합니다. 2,000만원 초과 시 절반씩 분납, 그 이하는 1,000만원 초과분만 분납됩니다.",
+    a: "납부할 세액이 1,000만원을 초과하면 분납이 가능합니다. 5월 신고 때 신고서에 나눠 낼 금액을 적으면 1차분은 납부기한까지, 나머지는 납부기한이 지난 뒤 2개월 안에 낼 수 있습니다(소득세법 제77조). 낼 세액이 2,000만원 이하면 1,000만원을 넘는 금액을, 2,000만원을 넘으면 절반까지 나눠 낼 수 있습니다.",
   },
   {
     q: "신용카드 사용액이 종합소득세를 줄여주나요?",
@@ -109,13 +109,13 @@ export default function IncomeTax2026Page() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <header className="mb-8">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-10 text-electric font-bold text-xs uppercase tracking-wider mb-3">
-            5월 종소세 신고 시즌
+            5월 종소세 신고
           </span>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-navy dark:text-canvas-50 leading-tight mb-3">
             2026 종합소득세 계산기
           </h1>
           <p className="text-[15px] leading-7 text-muted-blue dark:text-canvas-300">
-            과세표준을 입력하면 8단계 누진세율(6~45%)과 누진공제가 자동 적용된 산출세액 + 지방소득세
+            8단계 누진세율(6~45%)과 누진공제가 자동 적용된 산출세액 + 지방소득세
             10%까지 계산합니다. 프리랜서·N잡러·임대소득자의 5월 종합소득세 신고 전 산출세액
             비교용이며 환급·추가 납부액은 계산하지 않습니다.
           </p>
@@ -219,6 +219,25 @@ export default function IncomeTax2026Page() {
           <ShareButtons title="2026 종합소득세 계산기" description="8단계 누진세율 + 지방소득세 즉시 산출" />
         </div>
 
+        {/* 프리랜서 원천징수율 변경 — 마지막 광고(GuideMidAd) 아래.
+            근거: 소득세법 법률 제22151호(2026-12-22 공포) 제129조 제1항 제3호·부칙 제16조 — law.go.kr 2026-12-25 확인 */}
+        <section className="my-10" aria-labelledby="freelancer-withholding-2027">
+          <h2 id="freelancer-withholding-2027" className="text-lg font-black text-navy dark:text-canvas-50 mb-2">
+            프리랜서 원천징수 — 2027년 지급분부터 2.2%
+          </h2>
+          <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300">
+            프리랜서 대가는 2026년 지급분까지 3.3%(소득세 3%, 지방소득세 0.3%), 2027년 1월 1일 지급분부터
+            2.2%(소득세 2%, 지방소득세 0.2%)를 미리 뗍니다. 300만원을 받으면 미리 떼는 세금이 9만 9,000원에서
+            6만 6,000원으로 줄어듭니다. 의료보건 용역, 보험모집, 방문판매, 음료품 배달은 3.3% 그대로입니다(소득세법
+            제129조, 2026년 12월 22일 공포).
+          </p>
+          <p className="mt-3 text-sm leading-7 text-muted-blue dark:text-canvas-300">
+            미리 뗀 세금은 다음 해 5월에 신고할 때 산출세액에서 뺍니다. 2026년 소득은 2027년 5월에 신고하고, 3.3%로 뗀
+            금액을 뺍니다. 미리 떼는 비율만 달라질 뿐 한 해 소득에 매기는 세율(6~45%)은 그대로라서, 2.2%로 떼면 5월에
+            돌려받는 돈은 그만큼 줄거나 더 낼 세금이 늘 수 있습니다.
+          </p>
+        </section>
+
         <section className="my-10">
           <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-4">함께 보면 좋은 계산기</h2>
           <div className="grid grid-cols-2 gap-3">
@@ -228,7 +247,7 @@ export default function IncomeTax2026Page() {
             </Link>
             <Link href="/tools/finance/freelance-tax" className="block p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors">
               <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">프리랜서 종소세 계산기</p>
-              <p className="text-xs text-muted-blue dark:text-canvas-300">사업소득 3.3% 분리</p>
+              <p className="text-xs text-muted-blue dark:text-canvas-300">수입·경비로 종소세 계산</p>
             </Link>
             <Link href="/tools/finance/irp" className="block p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors">
               <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">IRP·연금저축 세액공제</p>

@@ -6,7 +6,8 @@ import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
+import MinimumWage2027Page from "@/app/minimum-wage-2027/page";
+import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { calculateNetSalary2027 } from "@/lib/generateData2027";
 import NationalPensionClient from "@/app/national-pension-estimate-2026/NationalPensionClient";
 
@@ -41,9 +42,18 @@ describe("/minimum-wage-2027", () => {
     expect(at).toBeGreaterThan(wage27.lastIndexOf("<HomeTopAd"));
     expect(at).toBeGreaterThan(wage27.lastIndexOf("<CoupangBanner"));
     expect(at).toBeLessThan(wage27.indexOf("<EditorialTrustNote "));
-    const pay = (h: number, w: number) => (h / 40) * 8 * w;
-    expect([15, 20, 25, 30, 35, 40].map((h) => pay(h, MINIMUM_WAGE_2027.hourly))).toEqual([32100, 42800, 53500, 64200, 74900, 85600]);
-    expect(pay(40, MINIMUM_WAGE_2026.hourly)).toBe(82560);
+    // 화면에 실제로 그려진 표의 금액(손으로 계산한 값과 대조)
+    const html = renderToStaticMarkup(createElement(MinimumWage2027Page));
+    const table = html.slice(html.indexOf('id="weekly-holiday-2027"'));
+    const rows = [...table.matchAll(/<th scope="row"[^>]*>(\d+)시간<\/th><td[^>]*>([\d,]+)원<\/td><td[^>]*>([\d,]+)원<\/td>/g)].map((m) => m.slice(1, 4));
+    expect(rows).toEqual([
+      ["15", "30,960", "32,100"],
+      ["20", "41,280", "42,800"],
+      ["25", "51,600", "53,500"],
+      ["30", "61,920", "64,200"],
+      ["35", "72,240", "74,900"],
+      ["40", "82,560", "85,600"],
+    ]);
   });
 });
 

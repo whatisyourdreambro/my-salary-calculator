@@ -45,7 +45,6 @@ export default function MedicalTaxCreditClient() {
     const net2 = Math.max(0, prematureMed - ins);
     ins = Math.max(0, ins - prematureMed);
     const net1 = Math.max(0, fertilityMed - ins);
-    ins = Math.max(0, ins - fertilityMed);
 
     const totalNet = net4 + net3 + net2 + net1;
 
@@ -62,7 +61,6 @@ export default function MedicalTaxCreditClient() {
     remain -= used2;
     const used1 = Math.min(net1, remain);
     const base1 = net1 - used1;
-    remain -= used1;
 
     // 3) ④ 한도 700만 적용 후 그룹별 공제율
     const base4 = Math.min(base4raw, GENERAL_LIMIT);
@@ -143,7 +141,7 @@ export default function MedicalTaxCreditClient() {
         {/* 2단계 — 의료비 */}
         <div {...measurement.inputProps} className="mb-5 pt-4 border-t border-canvas-200 dark:border-canvas-700">
           <p className="text-xs font-bold text-electric uppercase tracking-wider mb-2">
-            2단계 — 올해 지출한 의료비 (지급일 기준)
+            2단계 — 2026년 의료비 (지급일 기준)
           </p>
 
           <div className="mb-4">
@@ -226,7 +224,7 @@ export default function MedicalTaxCreditClient() {
             3단계 — 실손의료보험금
           </p>
           <label className={labelCls} htmlFor="mtc-insurance">
-            올해 지출한 의료비에 대해 받은(받을) 실손보험금 (원)
+            2026년 의료비에 대해 받은(받을) 실손보험금 (원)
           </label>
           <NumberInput
             id="mtc-insurance"
@@ -305,8 +303,7 @@ export default function MedicalTaxCreditClient() {
                   <strong className="text-navy dark:text-canvas-100">
                     {fmt(result.shortfall)}원 미달
                   </strong>
-                  합니다. 올해 의료비를 {fmt(result.shortfall)}원 더 지출한 시점부터 초과분에
-                  대해 공제가 시작됩니다.
+                  합니다. 기준액을 넘은 금액부터 공제됩니다.
                 </p>
               )}
             </div>
@@ -379,7 +376,7 @@ export default function MedicalTaxCreditClient() {
         <p className="mt-4 text-xs text-faint-blue leading-relaxed">
           ※ 세액공제는 산출세액(결정 전 소득세) 범위 내에서만 차감되며, 남는 공제액은 환급·이월되지
           않습니다. 무한도 그룹 내 기준액 차감 순서는 연말정산 서식 구조상 통용되는 납세자 유리
-          방식(15% → 20% → 30%)을 따랐습니다. 정확한 금액은 홈택스 연말정산 미리보기 또는 회사
+          방식(15% → 20% → 30%)을 따랐습니다. 정확한 금액은 회사
           연말정산 결과로 확인하세요.
         </p>
       </div>

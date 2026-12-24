@@ -61,7 +61,7 @@ export default function DonationTaxCreditClient() {
     [grossSalary, amounts]
   );
 
-  // 산출세액 상한(근사)을 넘는 세액공제 — 올해 공제되지 않는 금액 (code9-01). 특례·일반기부금분은 그 기부금을 10년간
+  // 산출세액 상한(근사)을 넘는 세액공제 — 그해 공제되지 않는 금액 (code9-01). 특례·일반기부금분은 그 기부금을 10년간
   // 이월공제하고(소득세법 제61조제2항 단서) 정치자금·고향사랑분은 이월이 없어 문구를 '미공제분(특례·일반은 이월)' 으로 한다
   // (2026-11-01 B26). 넘을 때만 접힌 '계산 근거 자세히 보기' 안 합계 줄 바로 아래에 한 줄 — 결과 카드의 '한도 초과분 안내'
   // 칸에 두면 큰 기부 입력에서 그 칸이 새로 열려 CalcResultAd 이하 광고가 45~65px 내려갔다(11/1 통합 스윕 실측).
@@ -93,19 +93,20 @@ export default function DonationTaxCreditClient() {
 
         {/* 1단계 — 총급여 */}
         <div {...measurement.inputProps} className="mb-5">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor="dtc-salary" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             ① 총급여 (연봉, 비과세 제외 · 원)
           </label>
           <NumberInput
+            id="dtc-salary"
             type="number"
             value={grossSalary}
             onChange={(e) => setGrossSalary(Math.max(0, Number(e.target.value) || 0))}
             min={0}
             step={1_000_000}
             className="w-full px-4 py-3 rounded-xl border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-800 text-navy dark:text-canvas-50 font-bold text-lg focus:outline-none focus:border-electric"
-            aria-label="총급여"
+            aria-describedby="dtc-salary-help"
           />
-          <p className="mt-2 text-xs text-faint-blue">
+          <p id="dtc-salary-help" className="mt-2 text-xs text-faint-blue">
             근로소득금액(총급여 − 근로소득공제) = {fmt(result.earnedIncomeAmount)}원 —
             기부금 공제 한도의 기준이 됩니다.
           </p>
@@ -114,23 +115,24 @@ export default function DonationTaxCreditClient() {
         {/* 2단계 — 기부 유형별 금액 */}
         <fieldset {...measurement.inputProps} className="mb-6 space-y-4">
           <legend className="block text-sm font-bold text-navy dark:text-canvas-100 mb-1">
-            올해 기부한 금액을 유형별로 입력하세요 (원)
+            2026년 기부액을 유형별로 입력하세요 (원)
           </legend>
           {FIELDS.map((f) => (
             <div key={f.key}>
-              <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-1.5">
+              <label htmlFor={`dtc-${f.key}`} className="block text-sm font-bold text-navy dark:text-canvas-100 mb-1.5">
                 {f.label}
               </label>
               <NumberInput
+                id={`dtc-${f.key}`}
                 type="number"
                 value={amounts[f.key]}
                 onChange={(e) => setAmount(f.key, Number(e.target.value))}
                 min={0}
                 step={100_000}
                 className="w-full px-4 py-2.5 rounded-xl border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-800 text-navy dark:text-canvas-50 font-bold focus:outline-none focus:border-electric"
-                aria-label={f.label}
+                aria-describedby={`dtc-${f.key}-help`}
               />
-              <p className="mt-1 text-xs text-faint-blue">{f.hint}</p>
+              <p id={`dtc-${f.key}-help`} className="mt-1 text-xs text-faint-blue">{f.hint}</p>
             </div>
           ))}
         </fieldset>

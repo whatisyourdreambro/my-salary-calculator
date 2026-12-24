@@ -83,8 +83,9 @@ export default function TableInteraction({
  </button>
  </form>
 
- <div className="flex justify-center items-center gap-2">
+ <div className="flex justify-center items-center gap-2" role="group" aria-label="표 페이지 이동">
  <button
+ type="button"
  onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
  disabled={currentPage === 1}
  className="px-4 py-2 text-sm font-medium rounded-lg disabled:opacity-50 bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors"
@@ -95,6 +96,7 @@ export default function TableInteraction({
  {currentPage} / {pageCount}
  </span>
  <button
+ type="button"
  onClick={() => handlePageChange(Math.min(pageCount, currentPage + 1))}
  disabled={currentPage >= pageCount}
  className="px-4 py-2 text-sm font-medium rounded-lg disabled:opacity-50 bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors"

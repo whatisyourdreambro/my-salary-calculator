@@ -414,8 +414,9 @@ export default function ParentalLeaveContent() {
 
    {/* 한부모 특례 — 마지막 광고 아래. 계산기 '일반'은 상한 250만원이라 한부모 첫 3개월이 적게 나온다.
      근거: 고용보험법 시행령 제95조의3 제3항 (대통령령 제36588호, 2026-12-25 확인)
-     https://www.law.go.kr/법령/고용보험법시행령/제95조의3 */}
-   <section className="mt-8 bg-card rounded-2xl border border-border p-6">
+     https://www.law.go.kr/법령/고용보험법시행령/제95조의3
+     section 이 아니라 div: 자동광고가 저장한 형제 section 순번을 바꾸지 않는다 */}
+   <div className="mt-8 bg-card rounded-2xl border border-border p-6">
     <h2 className="text-lg font-bold mb-3">한부모 근로자는 첫 3개월 상한이 월 300만원</h2>
     <p className="text-sm leading-7 text-muted-foreground">
      한부모가족지원법상 모 또는 부에 해당하면 육아휴직 1~3개월 급여 상한이 월 250만원이 아니라
@@ -424,7 +425,7 @@ export default function ParentalLeaveContent() {
      근로자는 첫 3개월에 매달 50만원씩 모두 150만원을 더 받습니다. 근거: 고용보험법 시행령 제95조의3
      제3항.
     </p>
-   </section>
+   </div>
   </div>
  );
 }

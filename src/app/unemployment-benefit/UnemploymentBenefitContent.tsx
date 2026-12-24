@@ -17,6 +17,8 @@ import {
  HelpCircle,
 } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
+import Link from "@/components/AppLink";
+import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { UNEMPLOYMENT_BENEFIT_FAQ } from "./faq";
 
@@ -40,8 +42,15 @@ const INSURANCE_PERIODS = [
  { label: "10년 이상", days: { under50: 240, over50: 270 } },
 ] as const;
 
-// 상·하한 정본: src/config/unemploymentBenefit.ts (상한 고시값 · 하한 최저시급 × 80% × 1일 소정근로시간)
+// 상·하한 정본: src/config/unemploymentBenefit.ts (상한 = 시행령 임금일액 상한 × 60% · 하한 = 최저시급 × 80% × 1일 소정근로시간)
 const DAILY_UPPER_LIMIT = UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER;
+
+// 맨 아래 표 — 퇴사 연도별 1일 하한액. 하한은 이직일 당시 최저임금으로 정한다(고용보험법 제45조·제46조).
+const LOWER_BOUND_ROWS = [8, 7, 6, 5, 4].map((hours) => ({
+ hours,
+ y2026: unemploymentDailyLowerBound(hours, MINIMUM_WAGE_2026),
+ y2027: unemploymentDailyLowerBound(hours, MINIMUM_WAGE_2027),
+}));
 
 // FAQ 는 faq.ts 단일 소스 — page.tsx 의 FAQPage JSON-LD 와 같은 배열 (B15 META-02)
 const FAQ = UNEMPLOYMENT_BENEFIT_FAQ;
@@ -63,8 +72,7 @@ export default function UnemploymentBenefitContent() {
 
   const lowerLimit = unemploymentDailyLowerBound(hoursPerDay);
   // 2026년: 상한 68,100원 > 하한(8시간 기준 66,048원) — 상·하한 사이 구간이 존재.
-  // isFlatRate는 하한≥상한으로 역전되는 해에만 true (과거 2025년까지의 상태).
-  const isFlatRate = lowerLimit >= DAILY_UPPER_LIMIT;
+  // 하한이 상한보다 크면(2027년 이직자, 8시간) 하한액을 지급한다(고용보험법 제46조 제2항) — max 를 바깥에 둘 것.
   const clampedDailyBenefit = Math.max(
    Math.min(dailyBenefit, DAILY_UPPER_LIMIT),
    lowerLimit
@@ -79,9 +87,8 @@ export default function UnemploymentBenefitContent() {
    paymentDays,
    totalBenefit,
    monthlyBenefit,
-   isFlatRate,
-   isUpperLimit: !isFlatRate && clampedDailyBenefit >= DAILY_UPPER_LIMIT,
-   isLowerLimit: !isFlatRate && dailyBenefit < lowerLimit,
+   isUpperLimit: lowerLimit < DAILY_UPPER_LIMIT && dailyBenefit >= DAILY_UPPER_LIMIT,
+   isLowerLimit: lowerLimit >= DAILY_UPPER_LIMIT || dailyBenefit < lowerLimit,
   };
  }, [monthlyWage, workHoursPerDay, ageGroup, periodIdx]);
 
@@ -91,7 +98,7 @@ export default function UnemploymentBenefitContent() {
    <div className="text-center mb-8">
     <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-4">
      <Banknote className="w-4 h-4" />
-     2026년 최신 기준
+     2026년 기준
     </div>
     <h1 className="text-3xl font-bold text-foreground mb-3">
      실업급여 계산기
@@ -137,13 +144,15 @@ export default function UnemploymentBenefitContent() {
 
      {/* 1일 소정근로시간 */}
      <div>
-      <label className="block text-sm font-medium text-foreground mb-2">
+      <p id="ub-hours-label" className="block text-sm font-medium text-foreground mb-2">
        1일 소정근로시간
-      </label>
-      <div className="flex gap-2">
+      </p>
+      <div className="flex gap-2" role="group" aria-labelledby="ub-hours-label">
        {[4, 5, 6, 7, 8].map((h) => (
         <button
          key={h}
+         type="button"
+         aria-pressed={workHoursPerDay === String(h)}
          onClick={() => setWorkHoursPerDay(String(h))}
          className={`flex-1 py-2.5 rounded-xl text-sm font-medium border transition-all ${
           workHoursPerDay === String(h)
@@ -159,13 +168,15 @@ export default function UnemploymentBenefitContent() {
 
      {/* 나이 구분 */}
      <div>
-      <label className="block text-sm font-medium text-foreground mb-2">
+      <p id="ub-age-label" className="block text-sm font-medium text-foreground mb-2">
        나이 구분
-      </label>
-      <div className="grid grid-cols-2 gap-3">
+      </p>
+      <div className="grid grid-cols-2 gap-3" role="group" aria-labelledby="ub-age-label">
        {AGE_GROUPS.map((ag) => (
         <button
          key={ag.value}
+         type="button"
+         aria-pressed={ageGroup === ag.value}
          onClick={() => setAgeGroup(ag.value)}
          className={`py-3 rounded-xl text-sm font-medium border transition-all ${
           ageGroup === ag.value
@@ -181,13 +192,15 @@ export default function UnemploymentBenefitContent() {
 
      {/* 고용보험 가입 기간 */}
      <div>
-      <label className="block text-sm font-medium text-foreground mb-2">
+      <p id="ub-period-label" className="block text-sm font-medium text-foreground mb-2">
        고용보험 가입 기간
-      </label>
-      <div className="space-y-2">
+      </p>
+      <div className="space-y-2" role="group" aria-labelledby="ub-period-label">
        {INSURANCE_PERIODS.map((p, i) => (
         <button
          key={i}
+         type="button"
+         aria-pressed={periodIdx === i}
          onClick={() => setPeriodIdx(i)}
          className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm border transition-all ${
           periodIdx === i
@@ -214,17 +227,12 @@ export default function UnemploymentBenefitContent() {
       예상 실업급여 수령액
      </h2>
 
-     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4" aria-live="polite">
       <div className="bg-background rounded-xl p-4 text-center border border-border">
        <p className="text-xs text-muted-foreground mb-1">1일 구직급여액</p>
        <p className="text-2xl font-bold text-primary">
         {formatNumber(result.dailyBenefit)}원
        </p>
-       {result.isFlatRate && (
-        <p className="text-xs text-blue-500 mt-1">
-         하한액이 상한액보다 높아 하한액이 정액 적용됩니다
-        </p>
-       )}
        {result.isUpperLimit && (
         <p className="text-xs text-orange-500 mt-1">상한액 적용</p>
        )}
@@ -389,6 +397,7 @@ export default function UnemploymentBenefitContent() {
      {FAQ.map((item, i) => (
       <div key={i} className="border border-border rounded-xl overflow-hidden">
        <button
+        type="button"
         onClick={() => setOpenFaq(openFaq === i ? null : i)}
         aria-expanded={openFaq === i}
         aria-controls={`ub-faq-answer-${i}`}
@@ -466,6 +475,54 @@ export default function UnemploymentBenefitContent() {
 
    {/* 마지막 광고 아래 관련 계산기 — 본문 내 내부 링크 0건인 dead-end 해소 (2026-09-11) */}
    <RelatedCalculators currentPath="/unemployment-benefit" />
+
+   {/* 퇴사 연도별 하한액 — 모든 광고 아래. section 이 아니라 div: 자동광고가 저장한 형제 section 순번을 바꾸지 않는다 */}
+   <div id="lower-bound-2027" className="scroll-mt-24 mt-10 bg-card rounded-2xl border border-border p-6">
+    <h2 className="text-lg font-bold mb-3">
+     2027년 1월 1일 이후 퇴사: 하한액 하루 {formatNumber(LOWER_BOUND_ROWS[0].y2027)}원(8시간 기준)
+    </h2>
+    <p className="text-sm leading-7 text-muted-foreground mb-4">
+     하한액은 이직일(고용보험 상실일의 전날)의 최저시급 × 80% × 1일 소정근로시간입니다. 이직일이 2026년
+     12월 31일이면 2026년 금액이 적용됩니다. 2027년 최저시급은{" "}
+     {formatNumber(MINIMUM_WAGE_2027.hourly)}원이라, 하루 8시간 일한 사람의 하한액이 2026년 이직자
+     상한액 {formatNumber(DAILY_UPPER_LIMIT)}원보다 많습니다. 하한액이 더 많으면 하한액을 받습니다.
+    </p>
+    <table className="w-full text-sm">
+     <caption className="mb-2 text-left text-xs">구직급여 1일 하한액</caption>
+     <thead>
+      <tr>
+       <th scope="col" className="px-2">1일 소정근로</th>
+       <th scope="col" className="px-2 text-right">2026년 퇴사</th>
+       <th scope="col" className="px-2 text-right">2027년 퇴사</th>
+      </tr>
+     </thead>
+     <tbody>
+      {LOWER_BOUND_ROWS.map((row) => (
+       <tr key={row.hours}>
+        <th scope="row" className="px-2">{row.hours}시간</th>
+        <td className="px-2 text-right tabular-nums">{formatNumber(row.y2026)}원</td>
+        <td className="px-2 text-right font-bold tabular-nums">{formatNumber(row.y2027)}원</td>
+       </tr>
+      ))}
+     </tbody>
+    </table>
+    <p className="mt-4 text-xs leading-6 text-muted-foreground">
+     위 계산기는 2026년 이직자 기준입니다. 근거: 고용보험법 제45조·제46조, 같은 법 시행령 제68조. 상한액을
+     올리는 시행령 개정은 2026년 12월 25일 확인 때 공포 전이었으므로, 2027년에 퇴사했다면 고용24에서 상한액을
+     다시 확인하세요.
+    </p>
+    <p className="mt-3 text-sm leading-7 text-muted-foreground">
+     다음으로{" "}
+     <Link href="/tools/finance/severance" className="font-bold text-primary underline underline-offset-4">
+      퇴직금 계산기
+     </Link>
+     에서 받을 퇴직금을,{" "}
+     <Link href="/minimum-wage-2027" className="font-bold text-primary underline underline-offset-4">
+      2027 최저임금
+     </Link>
+     에서 새 시급의 월급 환산액을 확인할 수 있습니다.
+    </p>
+   </div>
   </div>
  );
 }

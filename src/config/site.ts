@@ -34,8 +34,6 @@ const plus = (n: number) => `${Math.floor(n / 10) * 10}+`;
 // ── 회사 DB ──────────────────────────────────────────────
 /** "434곳" — 정확 표기 (푸터·본문 등) */
 export const companyCountKo = `${COMPANY_COUNT}곳`;
-/** "434개" */
-export const companyCountGae = `${COMPANY_COUNT}개`;
 /** "430+" — 마케팅 표기 (메타·메뉴 설명) */
 export const companyCountPlus = plus(COMPANY_COUNT);
 
@@ -56,5 +54,3 @@ export const guideCountPlus = plus(GUIDE_COUNT);
 // ── 계산기 수 ────────────────────────────────────────────
 /** /calc registry count rounded down to a conservative public label. */
 export const simpleCalcCountPlus = plus(SIMPLE_CALC_COUNT);
-/** Verified lower bound; overlapping dedicated calculators are not double counted. */
-export const TOTAL_CALC_LABEL = simpleCalcCountPlus;

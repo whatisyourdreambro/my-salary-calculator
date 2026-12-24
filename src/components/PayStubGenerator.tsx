@@ -1,16 +1,38 @@
 "use client";
 
-import { useState, useRef, useMemo } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import CurrencyInput from "./CurrencyInput";
 import { calculateNetSalary } from "@/lib/calculator";
 import type { CalculationResult } from "@/lib/calculator";
-import { CURRENT_RATE_LABELS } from "@/config/currentRates";
+import { CURRENT_RATE_LABELS, CURRENT_RATES_YEAR, type RateYear } from "@/config/currentRates";
 import { Download, HelpCircle, Info } from "lucide-react";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 const parseNumber = (str: string) => Number(str.replace(/,/g, ""));
 
+// 예시 명세서의 귀속월·지급일 — 계산에 쓰는 요율 연도와 같은 해로 둔다(저장되는 이미지에도 그대로 들어간다).
+const SAMPLE_PAY_MONTH: Record<RateYear, { month: string; payDate: string }> = {
+ 2026: { month: "2026년 11월분", payDate: "2026.11.25" },
+ 2027: { month: "2027년 1월분", payDate: "2027.01.25" },
+};
+
+const DeductionItem = ({ label, amount, tooltip }: { label: string; amount: number; tooltip: string }) => (
+ <div className="flex justify-between items-center py-2 border-b border-dashed border-canvas last:border-0 group relative">
+ <div className="flex items-center gap-1">
+ <span className="text-muted-blue">{label}</span>
+ <div className="relative">
+ <HelpCircle className="w-3 h-3 text-faint-blue cursor-help opacity-0 group-hover:opacity-100 transition-opacity" />
+ <div className="absolute left-full top-1/2 -translate-y-1/2 ml-2 w-48 p-2 bg-electric text-white text-xs rounded shadow-lg opacity-0 group-hover:opacity-100 pointer-events-none z-50 transition-opacity">
+ {tooltip}
+ </div>
+ </div>
+ </div>
+ <span className="font-medium">{formatNumber(amount)}</span>
+ </div>
+);
+
 export default function PayStubGenerator() {
+ const dependentsId = useId();
  const [salaryInput, setSalaryInput] = useState("50,000,000");
  const [nonTaxableInput, setNonTaxableInput] = useState("200,000");
  const [dependents, setDependents] = useState(1);
@@ -20,18 +42,6 @@ export default function PayStubGenerator() {
  const annualSalary = parseNumber(salaryInput);
  const nonTaxable = parseNumber(nonTaxableInput) * 12; // Monthly input to annual
 
- if (annualSalary <= 0) {
- return {
- monthlyNet: 0,
- totalDeduction: 0,
- pension: 0,
- health: 0,
- longTermCare: 0,
- employment: 0,
- incomeTax: 0,
- localTax: 0,
- };
- }
  return calculateNetSalary(annualSalary, nonTaxable, dependents, 0, {
  isSmeYouth: false,
  disabledDependents: 0,
@@ -39,9 +49,9 @@ export default function PayStubGenerator() {
  });
  }, [salaryInput, nonTaxableInput, dependents]);
 
- const annualSalary = useMemo(() => parseNumber(salaryInput), [salaryInput]);
- const monthlyGross = useMemo(() => Math.round(annualSalary / 12), [annualSalary]);
- const monthlyNonTaxable = useMemo(() => parseNumber(nonTaxableInput), [nonTaxableInput]);
+ const monthlyGross = Math.round(parseNumber(salaryInput) / 12);
+ // 비과세액이 월급보다 크면 월급까지만 — 기본급이 음수로 찍히지 않게 한다(계산 엔진과 같은 기준).
+ const monthlyNonTaxable = Math.min(monthlyGross, parseNumber(nonTaxableInput));
  const monthlyTaxable = monthlyGross - monthlyNonTaxable;
 
  const handleDownload = async () => {
@@ -61,21 +71,6 @@ export default function PayStubGenerator() {
  link.click();
  });
  };
-
- const DeductionItem = ({ label, amount, tooltip }: { label: string; amount: number; tooltip: string }) => (
- <div className="flex justify-between items-center py-2 border-b border-dashed border-canvas last:border-0 group relative">
- <div className="flex items-center gap-1">
- <span className="text-muted-blue">{label}</span>
- <div className="relative">
- <HelpCircle className="w-3 h-3 text-faint-blue cursor-help opacity-0 group-hover:opacity-100 transition-opacity" />
- <div className="absolute left-full top-1/2 -translate-y-1/2 ml-2 w-48 p-2 bg-electric text-white text-xs rounded shadow-lg opacity-0 group-hover:opacity-100 pointer-events-none z-50 transition-opacity">
- {tooltip}
- </div>
- </div>
- </div>
- <span className="font-medium">{formatNumber(amount)}</span>
- </div>
- );
 
  return (
  <div className="w-full max-w-6xl mx-auto space-y-8">
@@ -101,9 +96,10 @@ export default function PayStubGenerator() {
  quickAmounts={[100000, 200000]}
  />
  <div className="space-y-2">
- <label className="text-sm font-medium text-muted-foreground">부양가족 수 (본인 포함)</label>
+ <label htmlFor={dependentsId} className="text-sm font-medium text-muted-foreground">부양가족 수 (본인 포함)</label>
  <div className="flex items-center gap-4">
  <input
+ id={dependentsId}
  type="range"
  min="1"
  max="11"
@@ -116,6 +112,7 @@ export default function PayStubGenerator() {
  </div>
 
  <button
+ type="button"
  onClick={handleDownload}
  className="w-full py-4 bg-primary text-primary-foreground font-bold rounded-xl hover:bg-primary/90 transition-all shadow-lg shadow-primary/25 flex items-center justify-center gap-2"
  >
@@ -125,7 +122,7 @@ export default function PayStubGenerator() {
  </div>
  </div>
 
- <div className="bg-canvas 900/20 p-4 rounded-xl text-sm text-electric 300 leading-relaxed">
+ <div className="bg-canvas p-4 rounded-xl text-sm text-electric leading-relaxed">
  💡 <strong>Tip:</strong> 비과세액이 높을수록 세금이 줄어들어 실수령액이 늘어납니다. 식대(월 20만원), 자가운전보조금(월 20만원) 등이 대표적입니다.
  </div>
  </div>
@@ -145,14 +142,14 @@ export default function PayStubGenerator() {
  {/* Header */}
  <div className="border-b-2 border-canvas pb-4 mb-6 flex justify-between items-end">
  <div>
- <h1 className="text-3xl font-black tracking-widest text-navy">급여명세서</h1>
- <p className="text-xs text-faint-blue mt-1">PAYMENT SPECIFICATION</p>
+ <h2 className="text-3xl font-black tracking-widest text-navy">급여명세서</h2>
+ <p className="text-xs text-faint-blue mt-1">예시 양식 (PAY STUB SAMPLE)</p>
  </div>
  <div className="text-right">
  {/* 귀속월과 지급일의 연도가 어긋나 있었다(2026년 11월분 vs 2025.11.25).
-     이 DOM 이 html2canvas 로 캡처돼 다운로드 이미지에도 그대로 들어간다. */}
- <p className="font-bold text-lg">2026년 11월분</p>
- <p className="text-sm text-muted-blue">지급일: 2026.11.25</p>
+     지금은 SAMPLE_PAY_MONTH 한 곳에서 둘 다 정한다. 이 DOM 이 html2canvas 로 캡처돼 다운로드 이미지에도 그대로 들어간다. */}
+ <p className="font-bold text-lg">{SAMPLE_PAY_MONTH[CURRENT_RATES_YEAR].month}</p>
+ <p className="text-sm text-muted-blue">지급일: {SAMPLE_PAY_MONTH[CURRENT_RATES_YEAR].payDate}</p>
  </div>
  </div>
 
@@ -245,13 +242,13 @@ export default function PayStubGenerator() {
  {/* Footer & Stamp */}
  <div className="mt-8 flex justify-between items-end relative">
  <div className="text-xs text-faint-blue">
- <p>Moneysalary.com Official Document</p>
+ <p>moneysalary.com에서 만든 예시</p>
  <p>본 명세서는 참고용이며 법적 효력이 없습니다.</p>
  </div>
  <div className="flex flex-col items-center relative">
- <span className="font-sans font-bold text-lg text-navy mb-2 z-10">(주) 머니샐러리 대표</span>
+ <span className="font-sans font-bold text-lg text-navy mb-2 z-10">머니샐러리 (예시)</span>
  <div className="relative">
- <div className="w-16 h-16 border-4 border-canvas rounded-full flex items-center justify-center opacity-80 rotate-[-15deg] mask-image:url('/grunge.png')">
+ <div className="w-16 h-16 border-4 border-canvas rounded-full flex items-center justify-center opacity-80 rotate-[-15deg]">
  <span className="text-electric font-sans font-black text-sm">머니<br />샐러리<br />인</span>
  </div>
  </div>
