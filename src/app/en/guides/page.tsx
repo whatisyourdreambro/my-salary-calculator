@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   description:
    "English explanations of pay, tax, insurance and employee compensation, with sources and clear assumptions.",
   type: "website",
+  siteName: "Moneysalary",
   locale: "en_US",
   url: "https://www.moneysalary.com/en/guides",
   images: [{ url: "https://www.moneysalary.com/api/og?lang=en&title=English+Pay+Tax+and+Money+Guides", width: 1200, height: 630 }],
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export default function EnglishGuidesIndex() {
- // useSearchParams(q 검색 초기값)를 쓰는 클라이언트 컴포넌트라 Suspense 경계 필요
+ // q 검색어는 클라이언트가 마운트 뒤 주소에서 읽는다. 이 Suspense 경계는 내보내기 HTML 모양을 그대로 두려고 남긴다.
  return (
   <Suspense>
    {/* 실제 영문 가이드가 존재하는 카테고리만 칩으로 넘긴다.
