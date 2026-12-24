@@ -2,7 +2,7 @@
 
 // SK하이닉스 자사주 성과급 — 주가 시나리오 시뮬레이터 (독립 입력 위젯).
 // 위 메인 계산기와 상태를 공유하지 않는다 (삼성 TaiCalculator 패턴).
-// 신 체계(현금 40% + 자사주 60%: 당해 40%p + 1·2년 이연 10%p씩) 기준.
+// 신 체계(현금 50% + 자사주 50%: 당해 30%p + 1·2년 이연 10%p씩, 2026-09-16 가결) 기준.
 // 하방 보전은 "각 트랜치의 지급 첫날 종가 기준 1회" 가정 (보도 공백 — 가정 명시).
 
 import { useMemo, useState } from "react";
@@ -65,6 +65,7 @@ export default function StockScenarioSimulator() {
         <label className="block">
           <span className="text-xs font-bold text-faint">내 PS 산정액 (억원)</span>
           <NumberInput
+            allowNegative={false}
             type="number"
             value={psEok}
             onChange={(e) => setPsEok(Number(e.target.value) || 0)}
@@ -83,6 +84,7 @@ export default function StockScenarioSimulator() {
             기준가 (원) — 3개 시점 종가 중 최저가
           </span>
           <NumberInput
+            allowNegative={false}
             type="number"
             value={basePrice}
             onChange={(e) => setBasePrice(Number(e.target.value) || 0)}
@@ -128,6 +130,8 @@ export default function StockScenarioSimulator() {
                   <button
                     key={p}
                     type="button"
+                    aria-label={`${t.label} 변동률 ${p > 0 ? "+" : ""}${p}%`}
+                    aria-pressed={chg[t.key] === p}
                     onClick={() => setChg((prev) => ({ ...prev, [t.key]: p }))}
                     className={`px-1.5 py-0.5 rounded text-[10px] font-bold border transition ${
                       chg[t.key] === p

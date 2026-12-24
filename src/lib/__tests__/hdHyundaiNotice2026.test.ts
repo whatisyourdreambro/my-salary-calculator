@@ -9,8 +9,8 @@ import { describe, expect, it } from "vitest";
 const page = readFileSync(resolve(process.cwd(), "src/app/calc/hd-hyundai-bonus/page.tsx"), "utf8");
 
 describe("HD현대중공업 면책 안내 (calc-02-F01)", () => {
-  it("2026년분 지급률 미확정, 최종 합의 미확정 문장 없음", () => {
-    expect(page).toContain("2026년분 지급률 미확정.");
+  it("2026년분 지급률 미반영, 최종 합의 미확정 문장 없음", () => {
+    expect(page).toContain("2026년분 지급률 미반영.");
     expect(page).not.toContain("2026년 최종 합의 미확정");
   });
 });

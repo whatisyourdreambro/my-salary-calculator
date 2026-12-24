@@ -1,0 +1,76 @@
+// bonus-02 (2026-12-25) — GS칼텍스·한화에어로·HD현대중공업·현대차·명절 상여 계산기 문구와 입력 가드.
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { metadata as holidayMeta } from "@/app/calc/holiday-bonus/page";
+import { calcBonusNet } from "@/lib/bonusTaxCalc";
+
+const read = (slug: string, file: string) =>
+  readFileSync(`src/app/calc/${slug}/${file}`, "utf-8").replace(/\r\n/g, "\n");
+const SLUGS = ["gs-caltex-bonus", "hanwha-aerospace-bonus", "hd-hyundai-bonus", "hyundai-bonus"] as const;
+
+describe("해가 바뀌어도 맞는 말", () => {
+  it("올해·내년·작년을 쓰지 않는다", () => {
+    for (const slug of [...SLUGS, "holiday-bonus"]) {
+      expect(read(slug, "page.tsx") + read(slug, "Client.tsx"), slug).not.toMatch(/올해|내년|작년/);
+    }
+  });
+});
+
+describe("HD현대중공업", () => {
+  const page = read("hd-hyundai-bonus", "page.tsx");
+  it("머리 문장·설명·표는 요구안이 아니라 10/27 타결을 적는다", () => {
+    const visible = page.slice(page.indexOf("<header"), page.indexOf("<GuideMidAd"));
+    expect(visible).not.toMatch(/노조|~1,400%/);
+    expect(visible).toContain("+ 1,150만원 (10월 27일 투표 가결)");
+    expect(page.slice(page.indexOf("const PAGE_DESC"), page.indexOf("const FAQ_ITEMS"))).not.toContain("요구안");
+  });
+  it("2조원은 2025년 영업이익이고 근거 없는 ±10% 오차는 없다", () => {
+    expect(page).toContain("2025년 영업이익은 2조 375억원");
+    expect(page).not.toMatch(/2024년 2조원|±10%/);
+  });
+});
+
+describe("현대차 주가 예시", () => {
+  it("기본 주가와 안내 문장·FAQ 계산이 서로 맞다", () => {
+    const client = read("hyundai-bonus", "Client.tsx");
+    const page = read("hyundai-bonus", "page.tsx");
+    const price = Number(/DEFAULT_HYUNDAI_STOCK = ([\d_]+)/.exec(client)![1].replace(/_/g, ""));
+    const man = price / 10_000;
+    expect(client).toContain(`기본값 ${man}만원은 계산용 예시입니다.`);
+    expect(client.match(/\[([\d_, ]+)\]\.map\(\(p\)/)![1].replace(/_/g, "").split(", ").map(Number)).toContain(price);
+    const shares = 15 * man;
+    expect(page).toContain(`15주는 ${shares}만원입니다.`);
+    expect(page).toContain(`합산 가치는 ${(2_000 + 1_270 + shares + 50).toLocaleString("en-US")}만원입니다.`);
+  });
+});
+
+describe("입력과 화면 읽기", () => {
+  it("음수를 막고 선택 상태를 알리며, 4대보험이 든 비율을 세율이라 부르지 않는다", () => {
+    for (const slug of SLUGS) {
+      const src = read(slug, "Client.tsx");
+      const inputs = src.match(/<NumberInput\b/g)!.length;
+      expect(src.match(/allowNegative=\{false\}/g), slug).toHaveLength(inputs);
+      expect(src, slug).toContain("aria-pressed={scenarioId === s.id && !customMode}");
+      expect(src, slug).toContain("aria-pressed={customMode}");
+      expect(src, slug).toContain("aria-expanded={showAdvanced}");
+      expect(src, slug).toMatch(/htmlFor="ms-[a-z-]+-credit"/);
+      expect(src, slug).not.toContain("실효세율");
+    }
+    expect(read("holiday-bonus", "Client.tsx")).not.toContain("세금 -{fmt(");
+  });
+});
+
+describe("명절 상여금", () => {
+  it("제목은 '설 상여금'으로 시작하고 연도가 없으며, 설명은 2027년 설 날짜로 시작한다", () => {
+    const title = JSON.stringify(holidayMeta.title);
+    expect(title).toContain("설 상여금·명절 보너스 세금 계산기");
+    expect(title).toContain("휴가비");
+    expect(title).not.toMatch(/20\d\d/);
+    expect(String(holidayMeta.description)).toMatch(/^2027년 설은 2월 7일\(일\)입니다\./);
+    expect(new Date(Date.UTC(2027, 1, 7)).getUTCDay()).toBe(0);
+  });
+  it("빈 값·0 은 0원이다", () => {
+    expect(calcBonusNet(0, 0).net).toBe(0);
+    expect(calcBonusNet(48_000_000, 0).totalDeductions).toBe(0);
+  });
+});

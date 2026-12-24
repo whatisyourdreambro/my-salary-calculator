@@ -17,9 +17,8 @@ import {
 import NumberInput from "@/components/NumberInput";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 
-// 지급 방식 — 신 체계(2026 잠정합의)·구 체계(2025년분까지)·주식 100% 선택권.
-// 세 방식 모두 항상 계산하고 토글은 "어느 쪽을 크게 보여줄지"만 결정한다
-// (잠정합의 미확정 상태에서 한쪽만 보여주면 오정보 리스크).
+// 지급 방식 — 신 체계(2026-09-16 가결)·구 체계(2025년분까지)·주식 100% 선택권.
+// 세 방식 모두 항상 계산하고 토글은 "어느 쪽을 크게 보여줄지"만 결정한다.
 type PayoutMode = "new" | "old" | "stock100";
 
 const PAYOUT_MODES: { id: PayoutMode; label: string; sub: string }[] = [
@@ -155,6 +154,7 @@ export default function SkHynixBonusClient() {
             <button
               key={s.id}
               type="button"
+              aria-pressed={opiTrillion === s.trillion}
               onClick={() => setOpiTrillion(s.trillion)}
               className={`p-3 rounded-xl border-2 text-left transition ${
                 opiTrillion === s.trillion
@@ -202,6 +202,7 @@ export default function SkHynixBonusClient() {
         <label className="block">
           <span className="text-sm font-bold">연 기본 연봉 (만원)</span>
           <NumberInput
+            allowNegative={false}
             type="number"
             value={salaryManwon}
             onChange={(e) => setSalaryManwon(Number(e.target.value) || 0)}
@@ -253,6 +254,8 @@ export default function SkHynixBonusClient() {
                 <button
                   key={s.value}
                   type="button"
+                  aria-label={`상반기 PI ${s.value}%`}
+                  aria-pressed={piHalf1 === s.value}
                   onClick={() => setPiHalf1(s.value)}
                   className={`p-2 rounded text-xs font-bold border transition ${
                     piHalf1 === s.value
@@ -277,6 +280,8 @@ export default function SkHynixBonusClient() {
                 <button
                   key={s.value}
                   type="button"
+                  aria-label={`하반기 PI ${s.value}%`}
+                  aria-pressed={piHalf2 === s.value}
                   onClick={() => setPiHalf2(s.value)}
                   className={`p-2 rounded text-xs font-bold border transition ${
                     piHalf2 === s.value
@@ -295,7 +300,7 @@ export default function SkHynixBonusClient() {
         </div>
       </section>
 
-      {/* 4. 지급 방식 — 2026 잠정합의 신구 비교 */}
+      {/* 4. 지급 방식 — 2026 임단협 신구 비교 */}
       <section {...measurement.inputProps} className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <h2 className="text-xl font-black mb-2 flex items-center gap-2">
           <Layers className="w-5 h-5 text-primary" />
@@ -321,6 +326,7 @@ export default function SkHynixBonusClient() {
             <button
               key={m.id}
               type="button"
+              aria-pressed={payoutMode === m.id}
               onClick={() => setPayoutMode(m.id)}
               className={`p-3 rounded-xl border-2 text-left transition ${
                 payoutMode === m.id
@@ -346,6 +352,7 @@ export default function SkHynixBonusClient() {
       <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <button
           type="button"
+          aria-expanded={showAdvanced}
           onClick={() => setShowAdvanced(!showAdvanced)}
           className="flex items-center gap-2 font-bold text-base"
         >
@@ -472,7 +479,7 @@ export default function SkHynixBonusClient() {
               363px 에서 두 줄이 돼 CalcResultAd 가 16px 내려갔다(11/1 통합 스윕 실측). '-' 가 약 3px 좁아 종전 이하. */}
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.currentYearGross)} - 공제{" "}
-            {fmtEok(calc.taxCurrent.totalDeductions)} (실효세율{" "}
+            {fmtEok(calc.taxCurrent.totalDeductions)} (공제율{" "}
             <strong>{calc.taxCurrent.effectiveRate}%</strong>)
           </p>
           <p className="text-[10px] text-faint mt-2 leading-relaxed">
@@ -494,7 +501,7 @@ export default function SkHynixBonusClient() {
           </div>
           <p className="mt-3 text-faint">
             * 산정 총액 {fmtEok(calc.totalGross)} 기준 세후 실수령 ={" "}
-            <strong>{fmtEok(calc.tax.net)}</strong> (실효세율{" "}
+            <strong>{fmtEok(calc.tax.net)}</strong> (공제율{" "}
             {calc.tax.effectiveRate}%)
           </p>
           <p className="mt-1 text-faint">

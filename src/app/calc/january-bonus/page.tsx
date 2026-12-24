@@ -199,8 +199,8 @@ export default function JanuaryBonusPage() {
           <div className="rounded-2xl p-5 mb-8 flex gap-3 bg-electric-5 border border-electric-20">
             <Info size={18} className="text-electric flex-shrink-0 mt-1" />
             <p className="text-xs text-muted-blue dark:text-canvas-300 leading-relaxed">
-              이 결과는 주요 공제 항목만 반영한 추정치입니다. 정확한 환급액은 국세청
-              연말정산 간소화 서비스(<Link href="/year-end-tax-2027" className="text-electric font-bold underline">2027 가이드</Link>) 자료를 회사에 낸 뒤 회사가 산정합니다.
+              본 시뮬레이션은 주요 공제 항목만 반영한 추정치입니다. 정확한 환급액은 국세청
+              연말정산 간소화 서비스(<Link href="/year-end-tax-2027" className="text-electric font-bold underline">2027 가이드</Link>)에서 자료를 제출한 후 회사가 산정합니다.
             </p>
           </div>
 

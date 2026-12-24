@@ -130,6 +130,7 @@ export default function SkInnovationBonusClient() {
             <button
               key={s.id}
               type="button"
+              aria-pressed={scenarioId === s.id && !customMode}
               onClick={() => {
                 setScenarioId(s.id);
                 setCustomMode(false);
@@ -147,6 +148,7 @@ export default function SkInnovationBonusClient() {
           ))}
           <button
             type="button"
+            aria-pressed={customMode}
             onClick={() => setCustomMode(true)}
             className={`p-4 rounded-xl border-2 text-left transition ${
               customMode
@@ -178,6 +180,7 @@ export default function SkInnovationBonusClient() {
             />
             <div className="mt-2 flex items-center gap-2">
               <NumberInput
+                allowNegative={false}
                 aria-label="지급률 직접 입력 (%)"
                 type="number"
                 value={customPct}
@@ -204,6 +207,7 @@ export default function SkInnovationBonusClient() {
         <label className="block">
           <span className="text-sm font-bold">월 기본급 (만원)</span>
           <NumberInput
+            allowNegative={false}
             type="number"
             value={monthlyBasicManwon}
             onChange={(e) => setMonthlyBasicManwon(Number(e.target.value) || 0)}
@@ -236,6 +240,7 @@ export default function SkInnovationBonusClient() {
         <label className="block">
           <span className="text-sm font-bold">연 기본 연봉 (만원)</span>
           <NumberInput
+            allowNegative={false}
             type="number"
             value={annualSalaryManwon}
             onChange={(e) => setAnnualSalaryManwon(Number(e.target.value) || 0)}
@@ -267,6 +272,7 @@ export default function SkInnovationBonusClient() {
       <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <button
           type="button"
+          aria-expanded={showAdvanced}
           onClick={() => setShowAdvanced(!showAdvanced)}
           className="flex items-center gap-2 font-bold text-base"
         >
@@ -355,7 +361,7 @@ export default function SkInnovationBonusClient() {
           </p>
           <p className="text-xs text-faint mt-1">
             세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            (공제율 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
 

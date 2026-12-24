@@ -33,7 +33,9 @@ const SCENARIOS = [
 ] as const;
 
 const DEFAULT_SALARY_MANWON = 500; // 성과금 산정에 쓰는 월 기준금액 예시
-const DEFAULT_HYUNDAI_STOCK = 230_000; // 비교용 주가 예시, 실시간 시세가 아님
+// 비교용 주가 예시, 실시간 시세가 아님 — 2026-12-22~24 종가 312,000·317,000·326,000원 근처의 어림값
+// (https://finance.naver.com/item/sise_day.naver?code=005380). 바꾸면 아래 안내 문장과 page.tsx FAQ 두 곳도 함께.
+const DEFAULT_HYUNDAI_STOCK = 320_000;
 
 export default function HyundaiBonusClient() {
   const [scenarioId, setScenarioId] = useState<(typeof SCENARIOS)[number]["id"]>("2026-agreed");
@@ -123,6 +125,7 @@ export default function HyundaiBonusClient() {
         </div>
         <button
           type="button"
+          aria-pressed={customMode}
           onClick={() => setCustomMode(!customMode)}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode ? "border-primary bg-primary/10" : "border-canvas-deep hover:border-primary/40"
@@ -225,7 +228,7 @@ export default function HyundaiBonusClient() {
           />
         </label>
         <div className="mt-3 grid grid-cols-4 gap-2">
-          {[200_000, 230_000, 260_000, 300_000].map((p) => (
+          {[250_000, 280_000, 320_000, 360_000].map((p) => (
             <button
               key={p}
               type="button"
@@ -237,7 +240,7 @@ export default function HyundaiBonusClient() {
           ))}
         </div>
         <p className="mt-2 text-xs text-faint">
-          기본값 23만원은 계산용 예시입니다. 현재가·평균 주가가 아니며, 주식 평가액은 입력한 주가 × 주식 수로 계산합니다.
+          기본값 32만원은 계산용 예시입니다. 현재가·평균 주가가 아니며, 주식 평가액은 입력한 주가 × 주식 수로 계산합니다.
         </p>
       </section>
 
