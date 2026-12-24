@@ -255,22 +255,32 @@ export const seedCompanies: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "💾",
  description: "글로벌 메모리 반도체 2위, AI 반도체(HBM) 선두주자.",
+ // 비교 페이지 '인센티브 구조' 문단이 이 회사 타깃·최대 % 앞에 '연봉'을 쓴다(CompanyProfile.incentiveBasis, 운영자 2026-11-22).
+ incentiveBasis: "연봉",
+ // incentive.target·max 는 연봉 대비 %다 — 여기 base(5,300만 등)는 PS·PI 를 뺀 연 고정급(연봉)이고 회사 카드도
+ // '연봉 대비 비율'로 적는다. 종전 max 50 은 PS 옛 상한(월 기본급의 1,000% = 연봉의 최대 50% 가량, 이투데이 2023-02-01
+ // https://www.etoday.co.kr/news/view/2217429)이었다. 노사가 2025년 9월 이 상한을 폐지했다(파이낸셜뉴스 2025-09-01
+ // https://www.fnnews.com/news/202509011824310367 — 기본급의 최대 1000%·연봉의 최대 50% 상한 폐지, 영업이익 10% 재원;
+ // 한국경제 2025-09-04 https://www.hankyung.com/article/202509041955g — 대의원 투표 찬성 95.4% 가결).
+ // 2025년분 PS 는 2,964%로 책정돼 연봉 1억원 직원이 1억4,820만원(연봉의 약 148%)을 받았다(뉴시스 2026-02-04
+ // https://www.newsis.com/view/NISX20260204_0003502924). 그래서 신입~리드 max 150 (운영자 결정 2026-11-22 '예, 허용',
+ // 질문 1 한 줄 규칙). target 50·avgAmount·임원 행은 그대로. 출처 2026-11-22 다시 읽음.
  salary: {
  entry: {
  base: 53000000,
- incentive: { target: 50, max: 50, avgAmount: 28000000 }, // Recent boom
+ incentive: { target: 50, max: 150, avgAmount: 28000000 }, // Recent boom
  },
  junior: {
  base: 72000000,
- incentive: { target: 50, max: 50, avgAmount: 38000000 },
+ incentive: { target: 50, max: 150, avgAmount: 38000000 },
  },
  senior: {
  base: 98000000,
- incentive: { target: 50, max: 50, avgAmount: 50000000 },
+ incentive: { target: 50, max: 150, avgAmount: 50000000 },
  },
  lead: {
  base: 135000000,
- incentive: { target: 50, max: 50, avgAmount: 70000000 },
+ incentive: { target: 50, max: 150, avgAmount: 70000000 },
  },
  executive: {
  base: 260000000,

@@ -566,11 +566,17 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             상승률은 {a.name.ko} 약 {pct(aSenior, aEntry)}%, {b.name.ko} 약 {pct(bSenior, bEntry)}%
             수준으로, 장기 커리어 관점에서의 보상 잠재력을 보여줍니다.
           </p>
+          {/* incentiveBasis(현재 SK하이닉스만, 운영자 2026-11-22)가 없으면 세 식은 종전 글자('의 인센티브 타깃은 기본급의 '·' 타깃 '·
+              '% 수준으로 책정되어 있습니다.')를 그대로 돌려준다 — 글자 조각 경계도 같아 다른 쌍의 HTML 은 바뀌지 않는다.
+              있으면 그 회사 숫자 앞에 '연봉'을 쓰고, 뒤 회사 꼬리는 '%로'로 줄여 광고 위 폭이 종전보다 좁다. */}
           <p>
-            <strong>인센티브 구조</strong> — {incentiveCompareText(a, b)} {a.name.ko}의 인센티브
-            타깃은 기본급의 {a.salary.entry.incentive.target}%·최대{" "}
-            {a.salary.entry.incentive.max}%이며, {josa(b.name.ko, "은/는")} 타깃 {b.salary.entry.incentive.target}
-            %·최대 {b.salary.entry.incentive.max}% 수준으로 책정되어 있습니다.
+            <strong>인센티브 구조</strong> — {incentiveCompareText(a, b)} {a.name.ko}
+            {a.incentiveBasis ? `의 인센티브 타깃은 ${a.incentiveBasis} ` : "의 인센티브 타깃은 기본급의 "}
+            {a.salary.entry.incentive.target}%·최대{" "}
+            {a.salary.entry.incentive.max}%이며, {josa(b.name.ko, "은/는")}
+            {b.incentiveBasis ? ` ${b.incentiveBasis} ` : " 타깃 "}
+            {b.salary.entry.incentive.target}%·최대 {b.salary.entry.incentive.max}
+            {b.incentiveBasis ? "%로 책정되어 있습니다." : "% 수준으로 책정되어 있습니다."}
           </p>
           <p>
             <strong>워라밸·근무 환경</strong> — {workLifeText(a, b)} 연차는 각각{" "}
