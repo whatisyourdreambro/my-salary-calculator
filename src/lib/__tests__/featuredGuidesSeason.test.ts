@@ -81,7 +81,8 @@ describe("시즌 카드 높이 보호 — 성과급 두 편의 화면 설명은 
   it("새 카드 제목은 바뀌는 카드 제목보다 짧고, 설명 글자 수도 크게 늘지 않는다(폭은 글꼴 advance 로 측정 — 커밋 메시지)", () => {
     for (const [i, slug] of BONUS.entries()) {
       expect([...card(slug).title].length, slug).toBeLessThan([...card(NEGOTIATION[i]).title].length);
-      expect([...card(slug).description].length, slug).toBeLessThanOrEqual([...card(NEGOTIATION[i]).description].length + 4);
+      // 2026-12-25: 삼성 협상 카드 설명이 타결 문구로 3자 짧아져 여유를 4 → 7 로(성과급 카드 자체는 그대로)
+      expect([...card(slug).description].length, slug).toBeLessThanOrEqual([...card(NEGOTIATION[i]).description].length + 7);
     }
   });
 });

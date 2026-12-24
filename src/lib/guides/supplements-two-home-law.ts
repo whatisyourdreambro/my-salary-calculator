@@ -46,6 +46,9 @@ const twoHomeLawNote = (bodyRef: string): string => `
 export const guideSupplementsTwoHomeLaw: Record<string, string> = {
   "one-home-capital-gains-12eok-2026": twoHomeLawNote("본문 '함정 — 일시적 2주택'의 처분 기한은 경우에 따라 2년입니다."),
   "property-downsizing-1home-2026": twoHomeLawNote("본문의 '큰 집 원칙 3년 내 매도'는 2년 대상이 아닐 때의 기한입니다."),
-  "real-estate-capital-gains-2026": twoHomeLawNote("본문 Step 3의 '원칙 3년 내'는 2년 대상이 아닐 때의 기한입니다."),
+  // 2026-12-25: 다주택 중과 완화(소득세법 법률 제22151호, 2026-12-22 공포) — 제104조 제8항, 부칙 제14조
+  "real-estate-capital-gains-2026": twoHomeLawNote("본문 Step 3의 '원칙 3년 내'는 2년 대상이 아닐 때의 기한입니다.") + `
+<p>다주택 중과는 2027년 양도분 +5·10%p, 2028년 +10·15%p로 완화됩니다(대상 주택은 시행령에서 정함). 2026년 5월 10일~12월 31일 양도분도 2027년 이후 신고하면 완화 세율 대상이 될 수 있습니다(소득세법 제104조 제8항, 부칙 제14조). 신고 전 세무서나 세무사에게 확인하세요.</p>
+`,
   "temp-two-home-3year-rule-2026": tempTwoHomeRuleSupplement,
 };

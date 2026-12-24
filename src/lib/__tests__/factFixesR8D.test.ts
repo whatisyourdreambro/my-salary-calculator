@@ -10,7 +10,7 @@
 //    새 음절은 모두 사이트 글꼴 서브셋의 균일 한글 폭(굵은 글씨 포함).
 // 2) /guides/samsung-wage-negotiation-2026 은 타결 전(5월 12일) 글이다. 확정 결과(2026-05-27 조합원 찬반투표 가결, 임금 기본 4.1% +
 //    성과 평균 2.1% = 6.2%, DS부문 특별경영성과급 신설)는 레이아웃 푸터 광고 아래 보강 섹션(supplements.ts)에만 두고
-//    본문·제목·설명은 건드리지 않는다. 수치는 계산기 정본(SAMSUNG_WAGE_2026·samsung-bonus model)에서 끼워 넣는다 — 보도 기준.
+//    본문·제목·설명은 건드리지 않았다(2026-12-25 y27 에서 제목·설명·본문도 타결 기준으로 고침 — 옛 문구보다 좁게). 수치는 계산기 정본(SAMSUNG_WAGE_2026·samsung-bonus model)에서 끼워 넣는다 — 보도 기준.
 //    본문 첫머리의 '5월 12일 본격 교섭 돌입'은 작성 당시에도 사실이 아니었으므로(상견례 2025-12-11) 보강 머리말이 그렇게 밝히고,
 //    협상 경과는 실제 일지(파이낸셜뉴스 2026-05-27 일지·서울신문 2026-05-13·헤럴드경제 2026-05-27 보도 기준)로 적는다.
 // 이 문자열들을 다시 바꿀 때는 같은 방식으로 폭을 맞추고 전 폭 광고 위치를 다시 잴 것.
@@ -103,7 +103,7 @@ describe("LG CNS 상장 완료(KRX KIND 상장일 2025-02-05) — 광고 위 제
   });
 });
 
-describe("samsung-wage-negotiation-2026 — 타결 결과는 광고 아래 보강 섹션에만", () => {
+describe("samsung-wage-negotiation-2026 — 타결 결과 보강 섹션과 본문", () => {
   const slug = "samsung-wage-negotiation-2026";
   const s = flat(guideSupplements[slug] ?? "");
 
@@ -174,10 +174,10 @@ describe("samsung-wage-negotiation-2026 — 타결 결과는 광고 아래 보�
       "합계 6.2%는 본문의 당시 추정(5.0~6.5%) 범위 안이지만 기본인상률만 보면 4.1%로 추정보다 낮고, 직급별 시뮬레이션 표에서는 6% 열이 가장 가깝습니다",
     );
     expect(s).not.toContain("본문의 당시 추정(5.0~6.5%) 범위 안이며");
-    // 본문이 실제로 1월 1일자 소급 가정을 담고 있어야 위 설명이 맞다
+    // 2026-12-25: 본문도 3월 급여부터 소급으로 고쳤다(옛 1월 1일자 가정은 없음)
     const body = flat(guide(slug).content);
-    expect(body).toContain("소급 적용은 1월 1일자");
-    expect(body).toContain("1월 1일자 소급 적용 시 7월 급여에 5~7개월치 차액이 일시 지급되는 패턴");
+    expect(body).toContain("인상분은 2026년 3월 급여부터 소급 적용");
+    expect(body).not.toContain("1월 1일자");
   });
 
   // 2026-11-01 표현 통일(STR-04 광고 아래 보강분): 10월 7일 세부안 보도(한국경제 https://www.hankyung.com/article/2026100792131
@@ -217,11 +217,14 @@ describe("samsung-wage-negotiation-2026 — 타결 결과는 광고 아래 보�
     expect(faqs[0].answer).toContain("평균 6.2%");
   });
 
-  it("본문·카드 메타는 그대로다 — 새 문장은 본문에 들어가지 않았다", () => {
+  it("본문·카드 제목은 타결 기준이고, 특별경영성과급 설명은 보강 섹션에만 있다", () => {
     const g = guide(slug);
     const c = flat(g.content);
     expect(c).not.toContain("2026년 9월 27일 기준 확인 사항");
-    expect(c).not.toContain("5월 27일");
+    expect(c).toContain("2026년 5월 27일</time>, 삼성전자 2026년 임금협약이 조합원 투표 가결로 타결됐습니다");
+    expect(c).toContain(`평균 ${SAMSUNG_WAGE_2026.totalPct}%(기본 ${SAMSUNG_WAGE_2026.basePct}%+성과 평균 ${SAMSUNG_WAGE_2026.meritAvgPct}%)`);
+    expect(c).not.toMatch(/5월 12일|결과를 기다리는/);
+    expect(card(slug).title).toContain(`타결 — 평균 ${SAMSUNG_WAGE_2026.totalPct}% 인상`);
     expect(c).not.toContain("특별경영성과급");
     expect(g.content.length).toBe(card(slug).contentChars);
     expect(card(slug).publishedDate).toBe("2026-05-12");
