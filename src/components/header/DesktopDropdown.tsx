@@ -17,8 +17,9 @@
 
 import { memo, useState, useRef, useId, useEffect, useLayoutEffect } from "react";
 import Link from "@/components/AppLink";
-import { ChevronDown, ChevronRight, Sparkles, Flame, Calendar, Star } from "lucide-react";
-import type { DropdownItem, Badge } from "./navConfig";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import BadgePill from "./BadgePill";
+import type { DropdownItem } from "./navConfig";
 
 interface DesktopDropdownProps {
   item: DropdownItem;
@@ -26,26 +27,6 @@ interface DesktopDropdownProps {
   locale?: "ko" | "en";
   /** true 면 패널 내용을 렌더하지 않음(edge SSR 경로의 하이드레이션 전 단계 전용) */
   deferPanel?: boolean;
-}
-
-const BADGE_STYLES: Record<Badge, { bg: string; text: string; label: string; Icon: typeof Sparkles }> = {
-  HOT:    { bg: "#FFE4E6", text: "#E11D48", label: "HOT",  Icon: Flame },
-  NEW:    { bg: "#DBEAFE", text: "#1D4ED8", label: "NEW",  Icon: Sparkles },
-  SEASON: { bg: "#FEF3C7", text: "#B45309", label: "시즌", Icon: Calendar },
-  MUST:   { bg: "#DCFCE7", text: "#15803D", label: "추천", Icon: Star },
-};
-
-function BadgePill({ badge, locale }: { badge: Badge; locale: "ko" | "en" }) {
-  const style = BADGE_STYLES[badge];
-  const Icon = style.Icon;
-  return (
-    <span
-      className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground text-[10px] font-medium flex-shrink-0"
-    >
-      <Icon size={9} strokeWidth={2.5} aria-hidden="true" />
-      {locale === "en" ? badge === "MUST" ? "PICK" : badge : style.label}
-    </span>
-  );
 }
 
 // 드롭다운 위에 표시되는 작은 삼각 화살표
