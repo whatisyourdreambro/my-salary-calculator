@@ -985,7 +985,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "job-change-salary-jump-2026",
   "title": "이직으로 연봉 30% 점프하는 법: 이직 타이밍과 직군별 인상률",
-  "description": "이직 시 연봉 통념 인상률 15~30%, 직군별 인상폭, 3년차·5년차 골든타임. 카운터오퍼 vs 새 회사 결정법.",
+  "description": "이직 시 연봉 인상률 15~30%, 직군별 인상폭, 3년차·5년차 골든타임. 카운터오퍼 vs 새 회사 결정법.",
   "category": "커리어",
   "tags": [
    "이직",
