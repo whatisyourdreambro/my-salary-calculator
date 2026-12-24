@@ -40,6 +40,7 @@ describe("연도가 바뀌어도 맞는 접힌 답", () => {
   });
   it("임대 수익률: 2026년 귀속부터 고가 2주택 보증금도 과세 (소득세법 제25조)", () => {
     expect(answers("rental-yield")).toContain("2026년 귀속부터는 기준시가 12억원 초과 주택 2채");
+    expect(answers("rental-yield")).toContain("전용 40㎡ 이하이면서 기준시가 2억원 이하인 주택은 빼고");
   });
 });
 
