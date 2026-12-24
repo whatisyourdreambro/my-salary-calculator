@@ -139,7 +139,7 @@ describe("STR-02-f dsr-quick 해설 — 낡은 스트레스 금리 범위(1~1.5%
 describe("NEW-v07-content-facts-1 baby-yearly-cost FAQ — 아동수당 2026년 만 9세 미만", () => {
   it("아동수당 지급 연령이 만 8세 미만이 아니라 만 9세 미만", () => {
     const answers = (calc("baby-yearly-cost").faqs ?? []).map((f) => f.a).join(" ");
-    expect(answers).toContain("아동수당(만 9세 미만 매월)");
+    expect(answers).toContain("아동수당(2026년 만 9세 미만, 2027년 만 10세 미만 매월)");
     expect(answers).not.toContain("만 8세 미만");
   });
 });
