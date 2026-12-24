@@ -25,6 +25,7 @@ describe("kakao-bonus/data 동결값", () => {
     expect(DEFAULT_SALARY_MANWON).toBe(9000);
     expect(DEFAULT_KAKAO_STOCK).toBe(50_000);
     expect(DEFAULT_RSU_SHARES).toBe(135);
-    expect(ENCOURAGEMENT_BONUS).toBe(1_000_000);
+    // 2026-08-07 타결 보도: 특별격려금 300만원 (5월 회사 제시안 100만원에서 바뀜)
+    expect(ENCOURAGEMENT_BONUS).toBe(3_000_000);
   });
 });

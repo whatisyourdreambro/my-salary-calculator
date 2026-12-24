@@ -66,7 +66,7 @@ export default function KakaoBonusClient() {
           ))}
         </div>
         <p className="mt-2 text-xs text-faint">
-          카카오 신입 5,000만원~ / 평균 8,500만~9,500만원 / 리더 1억~1.3억
+          2025년 사업보고서 1인 평균 급여 1억 900만원
         </p>
       </section>
 
@@ -81,6 +81,7 @@ export default function KakaoBonusClient() {
               key={s.value}
               type="button"
               onClick={() => setPiPercent(s.value)}
+              aria-pressed={piPercent === s.value}
               className={`p-3 rounded-xl border-2 text-left transition ${
                 piPercent === s.value
                   ? "border-primary bg-primary/10"
@@ -173,9 +174,9 @@ export default function KakaoBonusClient() {
             className="w-5 h-5 accent-primary"
           />
           <div>
-            <p className="font-bold">2026년 노사 합의 격려금 100만원 포함</p>
+            <p className="font-bold">2026 노사 합의 격려금 300만원 포함</p>
             <p className="text-xs text-faint mt-0.5">
-              사측 제안. 연봉 인상률 6.8%와 별도. 최종 합의 시 지급.
+              8월 7일 타결. 연봉 재원 6.3% 인상과 별도.
             </p>
           </div>
         </label>
@@ -185,6 +186,7 @@ export default function KakaoBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />
@@ -245,8 +247,10 @@ export default function KakaoBonusClient() {
           <p className="text-xs font-bold text-faint mb-1">💰 세후 실수령</p>
           <p className="text-2xl sm:text-3xl font-black tabular-nums">{fmtEok(calc.tax.net)}</p>
           <p className="text-xs text-faint mt-1">
-            세전 {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
-            (실효세율 <strong>{calc.tax.effectiveRate}%</strong>)
+            {/* '세전 '·'세율' 을 뺀 줄 — 격려금이 300만원이 되며 실효세율이 30.8% 로 길어져 358~367px 에서 한 줄 늘어난다.
+                세전 합계는 바로 위 상자에 있다. 되돌리면 아래 광고가 16px 내려간다(모비스 RV-01 과 같은 방법). */}
+            {fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "}
+            (실효 <strong>{calc.tax.effectiveRate}%</strong>)
           </p>
         </div>
 

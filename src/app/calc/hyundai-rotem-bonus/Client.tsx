@@ -19,7 +19,7 @@ const SCENARIOS = [
   },
   {
     id: "2024-agreed",
-    label: "2024년 임단협 (전년)",
+    label: "2024년 임단협",
     bonusPercent: 500,
     fixedAmount: 18_000_000, // 1,800만원
     voucher: 0,
@@ -93,6 +93,7 @@ export default function HyundaiRotemBonusClient() {
                 setScenarioId(s.id);
                 setCustomMode(false);
               }}
+              aria-pressed={scenarioId === s.id && !customMode}
               className={`p-4 rounded-xl border-2 text-left transition ${
                 scenarioId === s.id && !customMode
                   ? "border-primary bg-primary/10"
@@ -107,6 +108,7 @@ export default function HyundaiRotemBonusClient() {
         <button
           type="button"
           onClick={() => setCustomMode(!customMode)}
+          aria-pressed={customMode}
           className={`mt-3 w-full p-3 rounded-xl border-2 text-sm font-bold transition ${
             customMode ? "border-primary bg-primary/10" : "border-canvas-deep hover:border-primary/40"
           }`}
@@ -180,6 +182,7 @@ export default function HyundaiRotemBonusClient() {
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
+          aria-expanded={showAdvanced}
           className="flex items-center gap-2 font-bold text-base"
         >
           <Settings className="w-4 h-4" />

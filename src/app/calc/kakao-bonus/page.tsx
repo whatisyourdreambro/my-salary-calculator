@@ -2,7 +2,11 @@
 //
 // 카카오 RSU·인센티브 계산기.
 // 2026-04 카카오 자사주 47만 7,900주(237억) 처분 → 3,540명 RSU 지급.
-// 1인당 평균 약 670만원. 정기 PI 10~40% + 격려금 100만(2026).
+// 1인당 평균 약 670만원. 정기 PI 10~40%(계산기 가정) + 2026 임금협약 특별격려금 300만원.
+// 2026-12-25(CALC-06): 5월 회사 제시안(6.8%·100만원) → 8/7 타결(연봉총액 재원 6.3%·300만원).
+//   https://www.inews24.com/view/1993056 , https://economist.co.kr/article/view/ecn202608070027 ,
+//   서울경제 https://news.nate.com/view/20260807n20928 — 지급일은 보도에 없다.
+// 평균 급여 1억 900만원·3,922명(2025년 사업보고서): https://www.newsis.com/view/NISX20260318_0003554180
 
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
@@ -31,13 +35,13 @@ const PAGE_PATH = "/calc/kakao-bonus";
 const PAGE_TITLE = "카카오 성과급·RSU 계산기 2026";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
-  "카카오 KAKAO 성과급·RSU 계산기. 정기 PI(10~40%) + 자사주 RSU + 2026 격려금 100만원 합산 세전·세후 실수령액이 즉시. 2026-04 자사주 47만 7,900주(237억) / 3,540명 = 1인당 평균 670만원 사례 반영.";
+  "카카오 KAKAO 성과급·RSU 계산기. 정기 PI(10~40%) + 자사주 RSU + 2026 격려금 300만원을 더한 세전·세후 실수령액을 바로 계산합니다. 2026-04 자사주 47만 7,900주(237억) / 3,540명 = 1인당 평균 670만원 사례 반영.";
 
 const FAQ_ITEMS = [
   {
     question: "카카오 성과급은 어떻게 구성되나요?",
     answer:
-      "카카오는 (1) 정기 PI(Performance Incentive) — 기본급의 10~40% 연 1회, (2) 장기 RSU(Restricted Stock Unit) — 자사주를 1년 근속 가득 조건으로 지급, (3) 2026년 신규: 노사 합의 격려금 100만원. 세 가지가 합쳐져 영끌 보상이 결정됩니다.",
+      "카카오는 (1) 정기 PI(Performance Incentive) — 연봉의 10~40%(계산기 가정값) 연 1회, (2) 장기 RSU(Restricted Stock Unit) — 자사주를 1년 근속 가득 조건으로 지급, (3) 2026년 임금협약(8월 7일 타결)의 특별격려금 300만원입니다. 세 가지를 더한 금액이 그해 총보상이 됩니다.",
   },
   {
     question: "2026년 카카오 RSU는 얼마나 지급됐나요?",
@@ -50,14 +54,14 @@ const FAQ_ITEMS = [
       "카카오 RSU는 2025년 RSU 계약 체결 → 2026년 4월 17일 재직자에게 자사주 교부 형태로 진행됐습니다. 즉 부여 시점에서 약 1년 근속해야 가득되고, 가득 시점 시가 기준 근로소득으로 과세됩니다. 매도는 가득 후 본인 결정.",
   },
   {
-    question: "2026년 카카오 임금협상은 어떻게 되나요?",
+    question: "2026년 카카오 임금협상은 어떻게 됐나요?",
     answer:
-      "2026년 5월 기준 카카오 노사는 연봉 인상률 6%대 후반에서 공감대를 형성했습니다. 사측은 연봉 총액 6.8% 인상 + 별도 격려금 100만원 지급안을 제시, 노조는 6.9% 요구로 격차가 작아 합의 가능성 높음. 다만 성과급 산정 방식에서는 평행선.",
+      "보도에 따르면 카카오 노사는 조합원 찬반투표를 거쳐 2026년 8월 7일 임금협약을 타결했습니다(아이뉴스24·이코노미스트 2026-08-07). 연봉총액 인상률은 재원 기준 6.3%이고, 특별격려금 300만원이 따로 있습니다. 재원 기준이라 개인별 인상률은 다를 수 있고, 격려금 지급일은 보도에 나오지 않았습니다. 5월에 보도된 회사 제시안(6.8% 인상 + 격려금 100만원)과는 다른 최종 내용입니다.",
   },
   {
     question: "정확한 카카오 평균 연봉은?",
     answer:
-      "카카오 전체 평균 연봉은 약 8,500만~9,500만원이며 성과급 + RSU 포함 시 1억 이상 실수령자도 다수. 신입 대졸 초봉 5,000만~5,500만원, 경력직 7,000만~9,000만원, 리더/팀장급 1억~1억 3,000만원+. 본 계산기는 본인 연봉 입력으로 정확 계산.",
+      "2025년 사업보고서 기준 카카오 직원 1인 평균 급여는 1억 900만원입니다(직원 3,922명, 뉴시스 2026-03-18 보도). 일부 직원의 성과급과 스톡옵션 행사 이익이 들어 있는 평균이라 기본 연봉은 이보다 낮을 수 있고, 직급·평가에 따라 차이가 큽니다. 이 계산기에는 평균 대신 본인 연봉을 넣어 주세요.",
   },
   {
     question: "RSU 세금은 어떻게 계산되나요?",
@@ -67,12 +71,12 @@ const FAQ_ITEMS = [
   {
     question: "네이버 RSU와 비교하면?",
     answer:
-      "두 회사 모두 RSU + 정기 PI 구조. 차이는 (1) 네이버는 임원·핵심 집중(1,683명 / 1인 약 2,765만원), 카카오는 더 광범위(3,540명 / 1인 약 670만원), (2) 카카오는 2026 격려금 100만원 추가. 본 계산기는 카카오 기준이며 네이버는 '네이버 성과급·RSU 계산기' 페이지 참고.",
+      "두 회사 모두 RSU + 정기 PI 구조. 차이는 (1) 네이버는 임원·핵심 집중(1,683명 / 1인 약 2,765만원), 카카오는 더 광범위(3,540명 / 1인 약 670만원), (2) 카카오는 2026년 임금협약 특별격려금 300만원 추가. 본 계산기는 카카오 기준이며 네이버는 '네이버 성과급·RSU 계산기' 페이지 참고.",
   },
   {
     question: "이 계산기 결과를 어디까지 신뢰할 수 있나요?",
     answer:
-      "2026 카카오 자사주 처분 공시(데이터투자·DealSite경제TV·인베스팅닷컴)와 2026-05 임금협상 보도(뉴스웨이) 기반 추정이며, 정기 PI 10~40%는 계산기 가정값입니다. 실제 RSU·PI는 본인 직급·평가에 따라 편차 큼. 정확한 본인 케이스는 사내 시스템 확인.",
+      "2026 카카오 자사주 처분 공시(데이터투자·DealSite경제TV·인베스팅닷컴)와 2026-08-07 임금협약 타결 보도(아이뉴스24·이코노미스트) 기반 추정이며, 정기 PI 10~40%는 계산기 가정값입니다. 실제 RSU·PI는 본인 직급·평가에 따라 편차 큼. 정확한 본인 케이스는 사내 시스템 확인.",
   },
 ];
 
@@ -127,7 +131,7 @@ export default function KakaoBonusPage() {
               카카오 성과급·RSU 계산기 <span className="text-primary">2026</span>
             </h1>
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              카카오는 정기 PI(10~40%) + 자사주 RSU + 2026 격려금 100만원 구조.
+              카카오는 정기 PI(10~40%) + 자사주 RSU + 2026 격려금 300만 구조.
               본인 연봉·평가·RSU 주식 수만 입력하면 가득 시점{" "}
               <strong>세전·세후 실수령액</strong>이 즉시 계산됩니다.
             </p>
@@ -150,13 +154,13 @@ export default function KakaoBonusPage() {
               <article className="rounded-xl border border-canvas-deep p-5 bg-canvas/30">
                 <h3 className="font-bold mb-2 text-sm">📊 PI (정기 인센티브)</h3>
                 <ul className="space-y-1 text-xs leading-relaxed">
-                  <li>• 기본급의 10~40%</li>
+                  <li>• 연봉의 10~40%</li>
                   <li>• 연 1회 지급</li>
                   <li>• 평가 + 사업부 성과</li>
                 </ul>
               </article>
               <article className="rounded-xl border-2 border-primary/30 bg-primary/5 p-5">
-                <h3 className="font-bold mb-2 text-sm">🎁 RSU (2026 신규)</h3>
+                <h3 className="font-bold mb-2 text-sm">🎁 RSU (2026 지급)</h3>
                 <ul className="space-y-1 text-xs leading-relaxed">
                   <li>• 자사주 47만 7,900주</li>
                   <li>• 3,540명 / 1인당 ~670만</li>
@@ -166,9 +170,9 @@ export default function KakaoBonusPage() {
               <article className="rounded-xl border border-canvas-deep p-5 bg-canvas/30">
                 <h3 className="font-bold mb-2 text-sm">💸 격려금 (2026)</h3>
                 <ul className="space-y-1 text-xs leading-relaxed">
-                  <li>• 연봉 6.8% 인상안</li>
-                  <li>• 격려금 100만원 별도</li>
-                  <li>• 노사 합의 진행 중</li>
+                  <li>• 연봉 6.3% 인상</li>
+                  <li>• 특별격려금 300만원</li>
+                  <li>• 8/7 노사 타결</li>
                 </ul>
               </article>
             </div>
@@ -241,7 +245,7 @@ export default function KakaoBonusPage() {
               <Info className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
               <span>
                 <strong>데이터 출처</strong>: 2026 카카오 자사주 처분 공시 (데이터투자·DealSite경제TV·인베스팅닷컴),
-                2026-05 임협 보도(뉴스웨이). {CURRENT_RATES_YEAR} 세법 반영.
+                2026-08 보도(서울경제). {CURRENT_RATES_YEAR} 세법 반영.
               </span>
             </p>
           </footer>
