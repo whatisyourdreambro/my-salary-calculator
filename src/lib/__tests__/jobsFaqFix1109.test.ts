@@ -40,7 +40,7 @@ describe("9급 공무원 연금 FAQ 기여율", () => {
   it("기여율 9% 를 입직 시기와 묶지 않는다", async () => {
     const { CIVIL_PENSION_2026 } = await import("@/lib/civilServantAllowances2026");
     const a = getJobById("civil-servant-9")!.faqs.find((f) => f.q === "공무원 연금은 얼마나 받나요?")!.a;
-    expect(a).toContain("입직 시기 무관 기여율 9%, 퇴직 후 10년 이상 재직 시 수령 가능합니다.");
+    expect(a).toContain("입직 시기 무관 기여율 9%, 10년 이상 재직 시 수령 가능합니다.");
     expect(a).not.toMatch(/2015년 이후 입직자/);
     expect(CIVIL_PENSION_2026.rate).toBe(0.09);
   });

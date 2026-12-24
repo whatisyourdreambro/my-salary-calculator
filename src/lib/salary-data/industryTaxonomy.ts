@@ -18,7 +18,7 @@ export interface IndustryMeta {
 }
 
 /** 표준 업종 분류. 신규 회사가 새 원문 문자열을 들고 오면 해당 업종 aliases에 추가한다. */
-export const CANONICAL_INDUSTRIES: IndustryMeta[] = [
+const CANONICAL_INDUSTRIES: IndustryMeta[] = [
   {
     id: "it-software",
     ko: "IT·인터넷",
@@ -315,9 +315,4 @@ export function getIndustryMeta(id: string): IndustryMeta {
 /** industry 원문 문자열 → 한글 라벨. */
 export function industryLabelKo(raw: string | undefined | null): string {
   return getIndustryMeta(normalizeIndustry(raw)).ko;
-}
-
-/** 색인 가능한(=etc 제외) 표준 업종 메타 목록. */
-export function getIndexableIndustries(): IndustryMeta[] {
-  return CANONICAL_INDUSTRIES.filter((m) => m.id !== "etc");
 }

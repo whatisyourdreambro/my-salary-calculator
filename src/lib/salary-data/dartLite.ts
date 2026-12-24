@@ -22,6 +22,8 @@ import { mapKsicToIndustry } from "@/data/dart/ksicToIndustry";
 import { getIndustryMeta } from "./industryTaxonomy";
 import { companyRepository } from "./CompanyRepository";
 import { TAX_TABLE_EFFECTIVE_DATE } from "@/config/siteDates";
+import { DART_FISCAL_YEAR, decodeDartName } from "./dartRankingGuards";
+import { comparableHistory } from "./dartHistoryGuards";
 
 /** DART 공시 수집 기준일 — 페이지에 보이는 '데이터 기준일' */
 export const DART_LITE_DATE = DART_DATA_DATE;
@@ -35,21 +37,9 @@ export const DART_LITE_DATE = DART_DATA_DATE;
 export const DART_LITE_PAGE_MODIFIED =
   DART_LITE_DATE >= TAX_TABLE_EFFECTIVE_DATE ? DART_LITE_DATE : TAX_TABLE_EFFECTIVE_DATE;
 
-/** 현행(primary) 사업연도 — 매년 4월 DART 갱신 시 이 상수만 올린다 */
-const PRIMARY_FISCAL_YEAR = "2025";
-
-function decodeName(s: string): string {
-  return s
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'");
-}
-
 /** 회사명 정규화 — corp 중복(지주 전환 구법인 등) 카니발 2차 가드용 */
 function normName(s: string): string {
-  return decodeName(s)
+  return decodeDartName(s)
     .replace(/㈜|주식회사|\(주\)/g, "")
     .replace(/[\s·.,'"&()-]/g, "")
     .toLowerCase();
@@ -77,14 +67,14 @@ export interface DartLiteCompany {
   industryTotal: number;
   /** 업종 직원 수 가중 평균 (만원, 업종 5곳 미만이면 null) */
   industryWeightedAvgManwon: number | null;
-  /** 과년도 공시 이력 (최신 우선 — fetch-hist 수집분, 없으면 undefined) */
+  /** 과년도 공시 이력 (최신 우선 — 현행 값과 비교할 수 있는 연도만, 없으면 undefined) */
   history?: { fiscalYear: string; avgSalaryManwonRaw: number; employeeCount: number }[];
 }
 
 // ── 모수: FY2025 + 무플래그 + 상장 전수 (순위 컨텍스트용 — 삼성전자 등 포함) ──
 const listedEligible: DartDisclosedEntry[] = dartDisclosed.filter(
   (d) =>
-    d.fiscalYear === PRIMARY_FISCAL_YEAR &&
+    d.fiscalYear === DART_FISCAL_YEAR &&
     !(d.flags && d.flags.length) &&
     d.stockCode !== ""
 );
@@ -152,10 +142,11 @@ function toLite(d: DartDisclosedEntry): DartLiteCompany {
   const industryId = mapKsicToIndustry(d.ksicCode);
   const ir = industryRankByCorp.get(d.corpCode);
   const industryTotal = ir?.total ?? 0;
+  const history = comparableHistory(d);
   return {
     stockCode: d.stockCode,
     corpCode: d.corpCode,
-    nameKo: decodeName(d.corpNameKo),
+    nameKo: decodeDartName(d.corpNameKo),
     avgSalaryManwon: d.avgSalaryManwonRaw,
     employeeCount: d.employeeCount,
     avgTenureYears: d.avgTenureYears,
@@ -170,7 +161,7 @@ function toLite(d: DartDisclosedEntry): DartLiteCompany {
     industryTotal,
     industryWeightedAvgManwon:
       industryTotal >= 5 ? industryWeighted.get(industryId) ?? null : null,
-    ...(d.history && d.history.length ? { history: d.history } : {}),
+    ...(history.length ? { history } : {}),
   };
 }
 

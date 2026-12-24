@@ -17,22 +17,17 @@ import { dartDisclosed, DART_DATA_DATE, type DartDisclosedEntry } from "@/data/d
 import { corpCodeMap } from "@/data/dart/corpCodeMap";
 import { mapKsicToIndustry } from "@/data/dart/ksicToIndustry";
 import { getIndustryMeta } from "./industryTaxonomy";
+import { companyRepository } from "./CompanyRepository";
 import { listedCohortStockCodes, resolveCompanyRouteId } from "./dartLite";
 import {
+  DART_FISCAL_YEAR,
+  DART_PREV_FISCAL_YEAR,
+  decodeDartName,
   passesRankingDivergence,
   RANKING_DIVERGENCE_MAX_PCT,
   RANKING_METHOD_REVISED_DATE,
 } from "./dartRankingGuards";
-
-/** HTML 엔티티 디코드 — DART corp_name 에 &amp; 등이 섞여 있음 (삼성E&A 등) */
-function decodeName(s: string): string {
-  return s
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'");
-}
+import { comparableHistory } from "./dartHistoryGuards";
 
 /** corpCode → 사이트 회사 id 역매핑 (TOP 100 표의 내부 링크용) */
 const companyIdByCorp = new Map<string, string>();
@@ -57,12 +52,10 @@ export interface DartRankRow {
   listed: boolean;
 }
 
-const RANK_YEAR = "2025";
-
 // 기본 모수: 2025 사업연도 + 플래그 없음 — 회사 카드 통계(dartCompanyStatsById)·밴드 표 전용.
 // (카드의 순위 배지·이력 표는 광고 위 높이와 묶여 있어 종전 모수 유지 — dartRankingGuards 참조)
 const eligible = dartDisclosed.filter(
-  (d) => d.fiscalYear === RANK_YEAR && !(d.flags && d.flags.length)
+  (d) => d.fiscalYear === DART_FISCAL_YEAR && !(d.flags && d.flags.length)
 );
 
 // 순위 모수: + 두 집계 방식 괴리 10% 이하 (A19, 2026-09-25 — 종전 30% 플래그만)
@@ -74,7 +67,7 @@ function toRow(d: DartDisclosedEntry, rank: number): DartRankRow {
   return {
     rank,
     corpCode: d.corpCode,
-    nameKo: decodeName(d.corpNameKo),
+    nameKo: decodeDartName(d.corpNameKo),
     // 실재 라우트로 해석 — 이 값이 /insights TOP100 표·CSV·JSON 의 링크가 된다.
     companyId: resolveCompanyRouteId(companyIdByCorp.get(d.corpCode), d.corpNameKo) ?? undefined,
     stockCode: d.stockCode,
@@ -143,7 +136,7 @@ export const dartIndustryRows: DartIndustryRow[] = (() => {
       totalEmployees,
       weightedAvgManwon: Math.round(weighted),
       topCompany: {
-        nameKo: decodeName(top.corpNameKo),
+        nameKo: decodeDartName(top.corpNameKo),
         avgSalaryManwon: top.avgSalaryManwonRaw,
         companyId:
           resolveCompanyRouteId(companyIdByCorp.get(top.corpCode), top.corpNameKo) ??
@@ -174,13 +167,13 @@ export interface DartCompanyStats {
    *  이력 표 첫 행으로 올려 전년 대비 배지의 두 값을 모두 보여 준다 (A19 리뷰 정정, 2026-09-25) */
   fiscalYear: string;
   employeeCount: number;
-  /** 전년(FY2024) 대비 인상률 % (소수 1자리) — 비교 불가 시 null */
+  /** 전년(FY2024) 대비 인상률 % (소수 1자리) — 직원 수 급변·전년 집계 괴리로 비교할 수 없으면 null */
   yoyPct: number | null;
   prevSalaryManwon: number | null;
   /** 상장 전수 중 평균연봉 순위 — 비상장이면 null */
   listedRank: number | null;
   listedTotal: number;
-  /** 과년도 공시 이력 (최신 우선) */
+  /** 과년도 공시 이력 (최신 우선 — 현행 값과 비교할 수 있는 연도만) */
   history?: { fiscalYear: string; avgSalaryManwonRaw: number; employeeCount: number }[];
 }
 
@@ -192,7 +185,8 @@ export const dartCompanyStatsById: Map<string, DartCompanyStats> = (() => {
     // 통째로 잃는다(중복 한글명으로 dedupe 된 15곳).
     const companyId = resolveCompanyRouteId(companyIdByCorp.get(d.corpCode), d.corpNameKo);
     if (!companyId || map.has(companyId)) continue;
-    const prev = d.history?.find((h) => h.fiscalYear === "2024");
+    const history = comparableHistory(d);
+    const prev = history.find((h) => h.fiscalYear === DART_PREV_FISCAL_YEAR);
     let yoyPct: number | null = null;
     let prevSalaryManwon: number | null = null;
     if (prev && prev.avgSalaryManwonRaw > 0 && prev.employeeCount > 0) {
@@ -205,6 +199,14 @@ export const dartCompanyStatsById: Map<string, DartCompanyStats> = (() => {
         prevSalaryManwon = prev.avgSalaryManwonRaw;
       }
     }
+    // 1인평균 기준(reported) 카드는 표 첫 행에 현행 연도를 올리고 이력 수만큼만 그려 이력의 마지막 해가
+    // 보이지 않는다(disclosedHistoryRows). 그 마지막 해만 어긋난 회사는 이력을 그대로 넘긴다 — 자르면
+    // 어긋난 해가 아니라 전년 행이 표에서 사라진다 (하이브·에코프로 등).
+    const keepsLastRow =
+      history.length > 0 &&
+      history.length + 1 === d.history?.length &&
+      companyRepository.getById(companyId)?.disclosed?.basis === "reported";
+    const cardHistory = keepsLastRow ? d.history! : history;
     map.set(companyId, {
       dartSalaryManwon: d.avgSalaryManwonRaw,
       fiscalYear: d.fiscalYear,
@@ -213,7 +215,7 @@ export const dartCompanyStatsById: Map<string, DartCompanyStats> = (() => {
       prevSalaryManwon,
       listedRank: listedRankByCorp.get(d.corpCode) ?? null,
       listedTotal: listedEligible.length,
-      ...(d.history && d.history.length ? { history: d.history } : {}),
+      ...(cardHistory.length ? { history: cardHistory } : {}),
     });
   }
   return map;
@@ -258,7 +260,7 @@ export function getListedBySalaryBand(annualWon: number, limit = 10): ListedBand
       );
       const industryId = mapKsicToIndustry(d.ksicCode);
       return {
-        nameKo: decodeName(d.corpNameKo),
+        nameKo: decodeDartName(d.corpNameKo),
         stockCode: d.stockCode,
         href: companyId
           ? `/salary-db/${companyId}`
@@ -293,7 +295,7 @@ export const dartReportStats = (() => {
     totalEmployees,
     weightedAvgManwon: Math.round(weightedAvg),
     medianManwon: median,
-    rankYear: RANK_YEAR,
+    rankYear: DART_FISCAL_YEAR,
     dataDate: DART_DATA_DATE,
     /** 검증 통과 전체(연도 무관) — 방법론 표기용 */
     allValidCount: dartDisclosed.length,

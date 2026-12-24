@@ -15,6 +15,8 @@
 //   + 두 해 중 한 해라도 평균연봉이 그해 연간 최저임금 환산액 미만이면 제외(부분연도·단시간
 //   혼입 신호), 인상률 +100% 초과·직원 50명 미만은 이상치로 순위에서 빼 별도 목록
 //   (DATA-07, 2026-09-25 — 인용문·FAQ 는 순위 행만 사용).
+//   + 괴리 10% 기준은 전년 값에도 똑같이 건다 (2026-12-25, dartHistoryGuards) — 종전에는 현행 연도만
+//   검사해 전년 급여총액이 덜 적힌 공시가 +59~69% 인상으로 순위 위쪽에 올랐다.
 // - 행 링크: corpCodeMap 매칭 시 /salary-db/{id}, 아니면 listedCohortStockCodes
 //   등재 시에만 /salary-db/listed/{stockCode} — 코호트 밖 lite URL은 404.
 
@@ -29,9 +31,16 @@ import {
 } from "@/config/minimumWage";
 import { getIndustryMeta } from "./industryTaxonomy";
 import { listedCohortStockCodes, resolveCompanyRouteId } from "./dartLite";
-import { passesRankingDivergence, RANKING_METHOD_REVISED_DATE } from "./dartRankingGuards";
+import {
+  DART_FISCAL_YEAR,
+  DART_PREV_FISCAL_YEAR,
+  decodeDartName,
+  passesRankingDivergence,
+  RANKING_METHOD_REVISED_DATE,
+} from "./dartRankingGuards";
+import { historyPassesDivergence } from "./dartHistoryGuards";
 
-export const DART_RANKING_YEAR = "2025";
+export const DART_RANKING_YEAR = DART_FISCAL_YEAR;
 /** DART 공시 수집 기준일 — 페이지에 보이는 '데이터 기준일' */
 export const DART_RANKING_DATE = DART_DATA_DATE;
 /**
@@ -42,10 +51,10 @@ export const DART_RANKING_DATE = DART_DATA_DATE;
 export const DART_RANKING_PAGE_MODIFIED =
   DART_RANKING_DATE >= RANKING_METHOD_REVISED_DATE ? DART_RANKING_DATE : RANKING_METHOD_REVISED_DATE;
 /** 인상률 비교 기준(전년) 사업연도 */
-export const RAISE_PREV_YEAR = String(Number(DART_RANKING_YEAR) - 1);
+export const RAISE_PREV_YEAR = DART_PREV_FISCAL_YEAR;
 
 /** 업종 랭킹 페이지 생성 최소 상장사 수 */
-export const INDUSTRY_MIN_LISTED = 5;
+const INDUSTRY_MIN_LISTED = 5;
 /** 페이지당 순위표 상한 (대형 업종 캡 — 전체 모수는 본문에 명시) */
 export const RANK_ROWS_CAP = 100;
 /** 인상률 랭킹 제외 가드: 직원 수 변동 30% 초과 시 합병·분할 왜곡으로 간주 */
@@ -66,15 +75,6 @@ export const MIN_WAGE_ANNUAL_MANWON: Readonly<Record<string, number>> = Object.f
     w.yearly / 10_000,
   ])
 );
-
-function decodeName(s: string): string {
-  return s
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'");
-}
 
 const companyIdByCorp = new Map<string, string>();
 for (const [id, entry] of Object.entries(corpCodeMap)) {
@@ -147,7 +147,7 @@ function toRow(d: DartDisclosedEntry, rank: number): RankingRow {
   const industryId = mapKsicToIndustry(d.ksicCode);
   return {
     rank,
-    nameKo: decodeName(d.corpNameKo),
+    nameKo: decodeDartName(d.corpNameKo),
     stockCode: d.stockCode,
     href: linkFor(d),
     avgSalaryManwon: d.avgSalaryManwonRaw,
@@ -247,7 +247,7 @@ interface RaiseCandidate {
 
 /**
  * 인상률 후보 — 전년(FY2024) 이력 보유 + 직원 수 급변(±30%) 제외 + 두 해 모두 연간 최저임금
- * 환산액 이상(DATA-07 (a)). 인상률 내림차순.
+ * 환산액 이상(DATA-07 (a)) + 두 해 모두 집계 괴리 10% 이하(현행은 listedEligible, 전년은 아래). 인상률 내림차순.
  */
 const raiseCandidates: RaiseCandidate[] = (() => {
   const curMin = MIN_WAGE_ANNUAL_MANWON[DART_RANKING_YEAR];
@@ -258,6 +258,7 @@ const raiseCandidates: RaiseCandidate[] = (() => {
   for (const d of listedEligible) {
     const prev = d.history?.find((h) => h.fiscalYear === RAISE_PREV_YEAR);
     if (!prev || prev.avgSalaryManwonRaw <= 0 || prev.employeeCount <= 0) continue;
+    if (!historyPassesDivergence(d.corpCode, RAISE_PREV_YEAR)) continue;
     const empChange = Math.abs(d.employeeCount - prev.employeeCount) / prev.employeeCount;
     if (empChange > RAISE_EMPLOYEE_CHANGE_MAX) continue;
     if (d.avgSalaryManwonRaw < curMin || prev.avgSalaryManwonRaw < prevMin) continue;

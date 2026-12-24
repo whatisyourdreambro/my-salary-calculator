@@ -136,11 +136,6 @@ export const companyRepository = {
  getByIndustry: (industryId: string): CompanyProfile[] => {
  return enrichedCompanies.filter((c) => c.industryId === industryId);
  },
-
- /** 데이터에 실제 존재하는 표준 업종 id 목록. */
- getIndustryIds: (): string[] => {
- return Array.from(new Set(enrichedCompanies.map((c) => c.industryId ?? "etc")));
- },
 };
 
 /** 회사 페이지 Organization JSON-LD alternateName — 별칭(aliases) + 검색 전용 별칭(searchAliases).
