@@ -110,10 +110,10 @@ describe("사실 정정 — 옛 오류 문구 재발 금지", () => {
     expect(oop).not.toContain("자동 환급");
   });
 
-  it("SK하이닉스 FAQ 답변에 9/16 가결 결과가 붙는다", () => {
+  it("SK하이닉스 FAQ 답변이 9/16 가결 결과로 답한다", () => {
     const faqs = extractGuideFaqs(bySlug("sk-hynix-bonus-renegotiation-sept-2026").content);
     const stale = faqs.find((f) => f.question.includes("예전처럼 전액 현금"));
-    expect(stale?.answer).toContain("9/16 업데이트");
+    expect(stale?.answer).toContain("9월 16일 가결된 수정안");
     expect(text("sk-hynix-ps-cash-vs-stock-scenarios-2026")).toContain("9/16");
   });
 

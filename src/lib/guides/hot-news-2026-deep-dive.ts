@@ -17,7 +17,7 @@ const employeeStockOwnership = `
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 우리사주 세금 구조</h2>
 <ul class="space-y-2 mt-4">
 <li>· 시가 대비 30% 할인 매수 가능 (예: 시가 10만원 → 7만원)</li>
-<li>· 출자금 연 400만원까지 비과세</li>
+<li>· 할인분: 출자 연 400만원까지 비과세</li>
 <li>· 1년 의무 보유 (보호예수)</li>
 <li>· 매도 시 양도세: 일반 상장주식이면 비과세, 비상장이면 과세</li>
 </ul>
@@ -155,7 +155,7 @@ const carryoverLoss = `
 `;
 
 const taxReductionDisabled = `
-<p class="lead">장애인은 인적공제 200만원 + 의료비 한도 없음 + 보험료 100만원 추가 한도 + 교육비 무제한 등 다양한 세제 혜택. 본인·부양가족이 장애인이면 적용됩니다.</p>
+<p class="lead">장애인은 인적공제 200만원 + 의료비 한도 없음 + 보험료 100만원 추가 한도 + 특수교육비 무제한 등 다양한 세제 혜택. 본인·부양가족이 장애인이면 적용됩니다.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 장애인 세제 혜택</h2>
 <ul class="space-y-2 mt-4">
 <li>· <strong>인적공제 200만원</strong>: 일반 150 + 추가 200 = 350만원</li>
@@ -339,7 +339,7 @@ const familyTrust = `
 `;
 
 const annuityRetirement = `
-<p class="lead">노후 자산 인출 순서가 절세 핵심. ISA → 예적금 → 연금저축·IRP → 국민연금 순서로 인출하면 세금 최소화. 연금소득세는 만 80세부터 3.3%로 낮아집니다.</p>
+<p class="lead">노후 자산 인출 순서가 절세 핵심. ISA → 예적금 → 연금저축·IRP → 국민연금 순서로 인출하면 세금 최소화. 연금소득세는 만 80세부터 3.3%.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 노후 인출 순서</h2>
 <ol class="space-y-2 mt-4">
 <li><strong>1순위: 비과세 자산(ISA·청년도약 만기)</strong> — 즉시 세금 0</li>
@@ -382,7 +382,7 @@ const retirementHomePurchase = `
 `;
 
 const lifeExpectancyPlanning = `
-<p class="lead">60세의 기대수명은 남자 약 84세·여자 약 88세. 60세 은퇴 시 24~28년 자산 필요. 월 생활비 250만원이면 약 7~8.5억 필요. 은퇴 자산 적정 규모 계산.</p>
+<p class="lead">60세 기대수명은 남자 84세·여자 88세. 60세 은퇴 시 24~28년 자산 필요. 월 생활비 250만원이면 약 7~8.5억. 은퇴 자산 적정 규모 계산.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📊 은퇴 자산 시뮬</h2>
 <p>월 생활비 250만원, 은퇴 60세, 사망 90세 (30년):</p>
 <ul class="space-y-2 mt-4">
@@ -411,7 +411,7 @@ const healthInsuranceContinue = `
 `;
 
 const childLifecycleSavings = `
-<p class="lead">자녀 출생부터 성인까지 저축 로드맵: 0세 비과세 증여 2천 → 5세 자녀 펀드 → 14세 청약통장 → 19세 청년주택드림. 30년 누적 약 1.5억+ 자녀 자산 형성.</p>
+<p class="lead">자녀 출생부터 성인까지 저축 로드맵: 0세 비과세 증여 2천 → 5세 자녀 펀드 → 14세 청약통장 → 19세 청년주택드림. 30년 누적 약 1.5억+.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📅 시점별 자녀 저축</h2>
 <ol class="space-y-2 mt-4">
 <li><strong>0~10세</strong>: 비과세 증여 2,000만원 + 자녀 명의 펀드 운용 (10년 7% = 약 3,900만원)</li>
@@ -513,7 +513,7 @@ const wageDelayed = `
 <thead><tr><th scope="col">지원</th><th scope="col">기간·기한</th><th scope="col">확인할 내용</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="https://labor.moel.go.kr">고용노동부 진정</a></th><td>임금 시효 3년 안에</td><td>진정을 냈다는 이유만으로 민사 시효가 멈추지는 않음</td></tr>
-<tr><th scope="row"><a href="https://welfare.comwel.or.kr">체불근로자 생계비 융자</a></th><td>연중 신청(공단 예산 확인)</td><td>연 1.5%, 신용보증료 1.0% 별도. 추석 인하 금리는 종료</td></tr>
+<tr><th scope="row"><a href="https://welfare.comwel.or.kr">체불근로자 생계비 융자</a></th><td>접수 여부는 공단에 확인</td><td>연 1.5%, 신용보증료 1.0% 별도. 추석 인하 금리는 종료</td></tr>
 <tr><th scope="row">간이대지급금</th><td>확인서 발급 후 6개월, 판결 확정 후 1년 안에</td><td>생계비 대출과 다른 제도. 진정과 별도로 공단에 청구해야 함</td></tr>
 </tbody></table></div>
 <p>출처: <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19851">고용노동부 2026년 8월 31일 집중지도 발표</a>, <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19862">2026년 9월 1일 근로복지공단 지원 발표</a>. 추석 한시 지원은 끝났고 상시 절차만 남았습니다.</p>
@@ -536,7 +536,7 @@ const wageDelayed = `
 <li><strong>퇴직자:</strong> 신청일 전 6개월 이내 퇴직한 경우로, 최종 3개월분의 임금 등과 최종 3년분의 퇴직금 중 체불액을 기준으로 안내합니다.</li>
 <li><strong>신청:</strong> <a href="https://welfare.comwel.or.kr">근로복지넷</a> 또는 근로복지공단 지사. 한도·보증 심사·필요 서류·실행 가능일은 공단에서 확인하세요.</li>
 </ul>
-<p>지금 금리는 연 1.5%이고 신용보증료가 별도로 붙습니다. 모든 신청자가 정해진 날에 승인·입금된다는 보장은 아니므로 서류 보완 여부와 처리 상태를 따로 확인해야 합니다. 근거는 위 9월 1일 발표입니다.</p>
+<p>금리는 연 1.5%이고 신용보증료가 별도로 붙습니다. 모든 신청자가 정해진 날에 승인·입금된다는 보장은 아니므로 서류 보완 여부와 처리 상태를 따로 확인해야 합니다. 근거는 위 9월 1일 발표입니다.</p>
 
 <h2 id="prepare-claim">오늘 준비할 체불 내역과 서류</h2>
 <ol>
@@ -558,7 +558,7 @@ const wageDelayed = `
 `;
 
 const sexualHarassmentLaw = `
-<p class="lead">직장 내 성희롱 시 사업주 조사 의무 + 가해자 징계 + 피해자 보호. 미이행 시 과태료 500만원 이하, 손해배상. 노동부 신고는 익명 가능.</p>
+<p class="lead">직장 내 성희롱 시 사업주 조사 의무 + 가해자 징계 + 피해자 보호. 미이행 시 500만 이하 과태료 + 손해배상. 노동부 신고는 익명 가능.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 성희롱 대응 절차</h2>
 <ol class="space-y-2 mt-4">
 <li>1. 증거 확보 (메시지·이메일·녹음)</li>
@@ -602,7 +602,7 @@ const blacklistEmployer = `
 <ul class="space-y-2 mt-4">
 <li>· <strong>잡플래닛</strong>: 전·현직 직원 리뷰</li>
 <li>· <strong>블라인드</strong>: 회사 메일 인증 커뮤니티</li>
-<li>· <strong>DART</strong>: 재무제표·직원 수 공시</li>
+<li>· <strong>DART</strong>: 재무·직원 수 공시</li>
 <li>· <strong>국세청 사업자등록 폐업 조회</strong>: 폐업·휴업 여부</li>
 <li>· <strong>고용노동부 체불사업주 명단</strong>: 공식 임금체불 회사 리스트</li>
 </ul>
@@ -677,11 +677,11 @@ const basicPension2026 = `
 `;
 
 const digitalNomadVisa = `
-<p class="lead">한국 디지털 노마드 비자 (2024 시행) — 외국인 원격 근무자가 최대 3년 한국 체류 가능(2026-06-30 정식 운영). 연소득 1인당 GNI의 2배 이상 + 의료보험.</p>
+<p class="lead">한국 디지털 노마드 비자 (2024 시행) — 외국인 원격 근무자가 최대 3년 체류 가능(2026-06-30 정식 운영). 연소득 GNI 1~2배 이상 + 의료보험.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 비자 자격</h2>
 <ul class="space-y-2 mt-4">
 <li>· 외국 회사 원격 근무자 또는 외국 클라이언트 프리랜서</li>
-<li>· 연소득 GNI 2배 (2026년 약 1.05억)</li>
+<li>· 연소득 GNI 1~2배 (나이·지역별)</li>
 <li>· 한국에서 한국 회사 일하지 않음</li>
 <li>· 의료보험 가입</li>
 <li>· 1년씩 연장, 최대 3년</li>
@@ -811,7 +811,7 @@ export const hotNewsDeepDive: Guide[] = [
   { slug: "youth-monthly-rent-support-2026", title: "2026 청년 월세 지원 — 월 20만원 × 24개월 = 480만원", description: "만 19~34세 무주택 + 본인 소득 중위 60% 이하 + 보증금 5천·월세 70만 이하. 최대 24개월 지원.", category: "부동산", tags: ["청년월세", "정부지원", "무주택", "특별지원", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: youthMonthlyRentSupport, lang: "ko" },
   { slug: "child-support-100-2026", title: "아동수당 — 만 0~8세 월 10만원 + 부모급여 100만원 중복", description: "소득 무관 보편 지급. 만 0세 부모급여 100만/월 + 아동수당 10만 중복. 비수도권 가산.", category: "기초", tags: ["아동수당", "부모급여", "출산", "보편지급", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: childSupport100, lang: "ko" },
   { slug: "basic-pension-65-2026", title: "기초연금 2026 — 단독 349,700원·부부 559,520원", description: "소득 하위 70%. 단독 최대 349,700원, 부부 동시 수령 시 각 20% 감액(합산 559,520원). 국민연금 수령자도 일부 가능.", category: "기초", tags: ["기초연금", "노후", "65세", "정부지원", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: basicPension2026, lang: "ko" },
-  { slug: "digital-nomad-visa-korea-2026", title: "한국 디지털 노마드 비자 — 소득 요건과 최대 3년 체류", description: "외국 회사 원격 근무 + 연소득 GNI 2배 + 의료보험. 최대 3년 체류, 183일 이상이면 과세 확인.", category: "커리어", tags: ["디지털노마드", "비자", "외국인", "원격근무", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: digitalNomadVisa, lang: "ko" },
+  { slug: "digital-nomad-visa-korea-2026", title: "한국 디지털 노마드 비자 — 소득 요건과 최대 3년 체류", description: "외국 회사 원격 근무 + 연소득 GNI 1~2배 + 의료보험. 최대 3년 체류, 183일 이상이면 과세 확인.", category: "커리어", tags: ["디지털노마드", "비자", "외국인", "원격근무", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: digitalNomadVisa, lang: "ko" },
   { slug: "childcare-support-comprehensive-2026", title: "자녀 1명 0~18세 정부 지원 — 아동수당·부모급여 나이별 정리", description: "0~1세 부모급여부터 2026년 만 9세 미만 아동수당 월 10만원, 어린이집 보육료, 초등 돌봄, 자녀세액공제까지.", category: "기초", tags: ["육아지원", "아동수당", "보육료", "학자금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childcareSupport, lang: "ko" },
   { slug: "elder-care-insurance-2026", title: "장기요양보험 — 부모 등급 받으면 월 50~200만원 서비스", description: "만 65+ 또는 노인성 질환. 등급별 시설·재가 서비스 본인부담 15~20%. 의료비 공제까지.", category: "기초", tags: ["장기요양보험", "요양시설", "재가서비스", "노인", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: elderCare, lang: "ko" },
   { slug: "veteran-benefit-2026", title: "국가유공자·보훈대상자 — 보훈병원 진료 + 자녀 대학 지원", description: "상이등급별 보상금 + 보훈병원 국비 진료·60% 감면 + 자녀 대학 수업료 면제 + 대부 지원.", category: "기초", tags: ["국가유공자", "보훈", "의료지원", "대학학자금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: veteranBenefit, lang: "ko" },
