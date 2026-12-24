@@ -7,6 +7,7 @@ import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { SALARY_CALCULATION_METHOD_HREF, SALARY_MODEL_2026 } from "@/lib/salaryModelContent";
 // 요율 문구·연도 표기는 현행 요율 포인터 — 1/1 전환 시 계산(calculateSalary2026 기본 요율)과 함께 바뀐다 (2026-09-25 N3)
 import { CURRENT_RATES_YEAR, CURRENT_RATE_LABELS } from "@/config/currentRates";
+import { OFFICIAL_WAGE_STATS, officialWageStanding } from "@/data/officialWageStats";
 import SalaryTierCard from "@/components/SalaryTierCard";
 import SalaryResultCard from "@/components/SalaryResultCard";
 import RelatedCalculators from "@/components/RelatedCalculators";
@@ -99,6 +100,7 @@ function buildSalaryFaq(amount: number, monthlyNet: number, totalDeduction: numb
  const netManwon = Math.round(monthlyNet / 10000).toLocaleString("ko-KR");
  const deductionManwon = Math.round(totalDeduction / 10000).toLocaleString("ko-KR");
  const repaymentReference = formatManwonKorean(Math.round((amount * 0.4) / 10000));
+ const grossManwon = Math.max(0, Math.round(amount / 10000) - 240);
  // 질문은 접힌 FAQ 의 <summary> 로 화면에 보인다 — 억 표기는 "12,000만원" 보다 한 글자쯤 길어
  // 356~378px·426~440px 폭에서 질문이 한 줄 늘고 아래 GuideMidAd 가 20px 밀렸다(폰트 실측).
  // 1억 이상은 질문을 조금 줄여 전 폭(320~1920px, 정적 1억+ 135쪽)에서 줄 수 증가 0 을 확인했다.
@@ -125,11 +127,10 @@ function buildSalaryFaq(amount: number, monthlyNet: number, totalDeduction: numb
  answer: `세전 연봉의 40%를 상환 부담 비교용으로 가정하면 연 ${repaymentReference}입니다. 이는 단순 비율 예시이며 대출 가능 금액이나 DSR 심사 결과가 아닙니다. 기존 대출의 원리금, 금리·만기와 금융기관의 인정 소득·심사 조건을 함께 확인해야 합니다.`,
  },
  {
- // G9 (2026-09-25): 종전 답변의 "2024년 국세청 통계 기준 평균 약 4,200만원·중위 약 3,200만원"은
- // 원문(기준연도·집계 대상) 확인 전이라 연도·수치 주장을 뺐다. 표현은 같은 페이지
- // SalaryTierCard 의 "자체 참고표에 따른 분류 · 공식 전국 순위가 아닙니다"와 맞춘다.
+ // 2026-12-25: 국세청 통계로 답한다(src/data/officialWageStats.ts). 이 쪽 계산은 연봉에 비과세 월 20만원이 들어 있다고
+ // 보므로 총급여 = 연봉 - 240만원으로 견준다. 티어 카드는 자체 참고표라 공식 위치와 다르다고 밝힌다.
  question: questions[2],
- answer: `연봉 ${amountLabel}의 위치는 이 페이지의 연봉 티어 카드에서 확인할 수 있습니다. 티어와 상위 비율은 머니샐러리 자체 참고표에 따른 분류이며 공식 전국 순위가 아닙니다. 공식 통계와 비교할 때는 발표 기관의 기준연도와 집계 대상을 함께 확인하세요.`,
+ answer: `국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속 통계와 견주면 ${officialWageStanding(grossManwon)}입니다(비과세 연 240만원을 뺀 총급여 ${formatManwonKorean(grossManwon)} 기준). 그해 근로소득을 신고한 ${OFFICIAL_WAGE_STATS.filersManPeople.toLocaleString("ko-KR")}만 명의 1인당 평균 총급여는 ${OFFICIAL_WAGE_STATS.meanManwon.toLocaleString("ko-KR")}만원, 한가운데인 중위는 ${OFFICIAL_WAGE_STATS.medianManwon.toLocaleString("ko-KR")}만원이고, 1억원을 넘은 사람은 ${OFFICIAL_WAGE_STATS.over100m.manPeople}만 명(${OFFICIAL_WAGE_STATS.over100m.sharePercent}%)입니다. 이 페이지의 티어 카드는 자체 참고표라 이 위치와 다를 수 있습니다.`,
  },
  {
  question: "실수령액이 더 늘어나는 방법이 있나요?",

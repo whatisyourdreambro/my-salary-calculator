@@ -212,11 +212,13 @@ describe("/salary·/monthly FAQ (FAQPage JSON-LD 원천)", () => {
     expect(repayment).toContain("가정하면 연 1억원입니다");
   });
 
-  it("G9: 출처 미확인 통계 수치(2024년 국세청 평균 4,200만원·중위 3,200만원)를 싣지 않는다", async () => {
+  // 2026-12-25: 출처를 확인한 국세청 숫자(src/data/officialWageStats.ts)로 답한다. 확인하지 못했던 옛 숫자는 돌아오면 안 된다.
+  it("G9: 연봉 위치는 출처가 확인된 국세청 통계로만 답하고, 티어 카드가 자체 참고표임을 밝힌다", async () => {
     const text = JSON.stringify(await renderSalary(50_000_000));
-    expect(text).not.toMatch(/국세청 통계|4,200만원|3,200만원/);
-    expect(text).toContain("자체 참고표");
-    expect(text).toContain("공식 전국 순위가 아닙니다");
+    expect(text).not.toMatch(/4,200만원|3,200만원/);
+    expect(text).toContain("국세청 2024년 귀속 통계와 견주면 상위 30~40% 사이입니다(비과세 연 240만원을 뺀 총급여 4,760만원 기준)");
+    expect(text).toContain("1인당 평균 총급여는 4,475만원, 한가운데인 중위는 3,417만원");
+    expect(text).toContain("티어 카드는 자체 참고표라");
   });
 
   it("/monthly FAQ 의 상여 400% 환산 연봉은 1억 이상에서 억 표기, 미만은 종전 그대로", async () => {
