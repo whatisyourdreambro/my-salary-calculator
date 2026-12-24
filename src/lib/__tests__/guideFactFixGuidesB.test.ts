@@ -238,12 +238,12 @@ const REVERTED_BODY_PINS: Array<[string, string[]]> = [
   ["comprehensive-income-tax-2026", ["2회 분할, 8월 31일까지", "연 9.125% (일할 계산)"]],
   // 2026-12-25 isa-account-guide 는 본문 주의사항을 공포된 법(조특법 제91조의29) 기준으로 고쳐 옛 문구 가드에서 뺐다(보강 문장도 정리함)
   ["n-job-tax-2026", ["연 500만원까지 소득공제"]],
-  ["p2p-investment-risk", ["실 세율 27.5%."]],
+  // 2026-12-25 p2p-investment-risk 본문의 27.5%를 15.4%로 고쳐 뺐다(보강 문장 정리는 같은 게시)
   // 2026-12-25 반도체 성과급 3편은 본문을 2026년 세율 0.2%로 고쳤다(보강 문장도 정리함)
   ["samsung-bonus-treasury-stock-15-trillion-2026", ["농특세 포함 0.2%", "증권거래세 0.2%가 붙습니다"]],
   ["samsung-vs-sk-hynix-stock-bonus-2026", ["농특세 포함 0.2%"]],
   ["sk-hynix-ps-cash-vs-stock-scenarios-2026", ["농특세 포함 0.2%", "거래세 0.2% 외에", "증권거래세 0.2%, 배당은"]],
-  ["unemployment-insurance-2026", ["일급 한도 6만", "최저 약 90만", "매 4주 4회 이상", "월 50만 초과 부정 수급", "수강료 100% 지원"]],
+  // 2026-12-25 unemployment-insurance-2026 본문을 2026년 상한(68,100원)과 현행 절차로 고쳐 뺐다(y27GuidesLifecycleNegotiation)
 ];
 
 describe("(3-1) 스윕 수정 — 보강이 가리키는 본문 문구", () => {

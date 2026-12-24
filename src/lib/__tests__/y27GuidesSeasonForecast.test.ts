@@ -39,7 +39,9 @@ describe("삼성 OPI·SK하이닉스 PS 전망", () => {
   });
   it("2026년분 PS 지급 방식과 확정 시점을 바르게 적는다", () => {
     expect(ps.content).toContain("2026년분부터 현금 50%+자사주 30%+이연 20%");
-    expect(opi.content).toContain("1월 중순 회사 발표");
+    expect(opi.content).toContain("2026년 1월 16일 확정 지급률");
+    expect(opi.content).not.toContain("1월 중순 회사 발표"); // 2027년 발표일은 공지 전
+    expect(ps.content).not.toContain("하반기 본격 확대 예정");
     expect(opi.content).not.toContain("12월 말~1월 초");
   });
   it("상대 연도 표현이 없다", () => {
