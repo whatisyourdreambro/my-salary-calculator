@@ -10,13 +10,6 @@
   "base": "3b564c80",
   "forbiddenHits": [
     {
-      "slug": "minus-loan-vs-credit-loan-2026",
-      "patternId": "base-rate-2.75",
-      "snippet": "이 7월 16일 기준금리를 연 2.75%로 인상(2023년 1월 이",
-      "tag": "dated-historical",
-      "note": "2026-07-16 2.75% 인상(2023-01 이후 첫 인상) 이력 — bok.or.kr 와 일치"
-    },
-    {
       "slug": "officetel-investment",
       "patternId": "base-rate-2.75",
       "snippet": "6년은 기준금리 인상(7월 연 2.75% → 8월 27일 3.00%",
