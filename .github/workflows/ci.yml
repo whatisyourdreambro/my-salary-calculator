@@ -22,12 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # 게시 대기 감시(B20)가 운영 커밋(/.well-known/moneysalary-release.json 의 commit)과 main 을 git diff 로 비교한다.
           # 기본값 1(얕은 clone)이면 운영 커밋이 clone 에 없어 그 점검이 WARN 으로 생략된다.
           fetch-depth: 0
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           package-manager-cache: false
@@ -38,6 +38,24 @@ jobs:
           sleep 300
           node scripts/health-check.mjs
 
+  # 주간 보안 점검 (2026-12-25, SEC-11) — 새로 공개된 패키지 경고를 게시하려고 푸시한 날이 아니라 그 주 월요일에 메일로 알게 한다.
+  # verify 와 같은 점검·같은 기준이고, npm 설치가 필요해 health(설치 없이 도는 작업)와 나눈다.
+  # 게시 단계는 이름이 정확히 'verify' 인 작업 하나만 받으므로 이 작업 이름을 verify 로 바꾸지 말 것.
+  security-weekly:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run verify:framework-security
+
   verify:
     if: github.event_name != 'schedule' && github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -45,12 +63,12 @@ jobs:
     # take 27 minutes, and browser dependency downloads can add several minutes.
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # 광고 위 UI 게이트(ad-audit --diff)가 push 이전 커밋·PR base 커밋과 비교하려면 전체 이력이 필요.
           # 기본값 1(얕은 clone)이면 git diff 가 실패하고, 스크립트는 CI 에서 그 경우 exit 2 로 멈춘다.
           fetch-depth: 0
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -102,14 +120,14 @@ jobs:
       - run: npm run qa:quality -- --next-dir .pages-qa/.next
       - name: 전체 URL 품질 장부 업로드
         if: always()
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: page-quality-ledger
           path: .artifacts/page-quality/
           if-no-files-found: ignore
       - name: 공유 경로 소스 장부 업로드
         if: always()
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: share-source-ledger
           path: .artifacts/share-coverage/
@@ -148,35 +166,35 @@ jobs:
           npm run qa:run -- scripts/qa-interaction-states.mjs
       - name: 로컬 화면 및 대비 검증 근거
         if: always()
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: experience-qa
           path: .artifacts/experience-qa/
           if-no-files-found: ignore
       - name: Keyboard focus and input guidance evidence
         if: always()
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: focus-input-qa
           path: .artifacts/focus-input-qa/
           if-no-files-found: ignore
       - name: Calculation, error, modal and radio interaction evidence
         if: always()
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: interaction-states-qa
           path: .artifacts/interaction-states-qa/
           if-no-files-found: ignore
       - name: English page quality ledger
         if: always()
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: english-page-quality
           path: .artifacts/english-page-quality/
           if-no-files-found: ignore
       - name: qa-report 업로드
         if: always()
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: qa-report
           path: qa-report.md

@@ -10,9 +10,6 @@ const semantic = (token: string) => `hsl(var(--${token}) / <alpha-value>)`;
 const config = {
   darkMode: ["class"],
   content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
     "./src/**/*.{ts,tsx}",
   ],
   prefix: "",
@@ -79,18 +76,6 @@ const config = {
         primary: {
           DEFAULT:    semantic("primary"),
           foreground: semantic("primary-foreground"),
-          // Opacity shades (all Electric Blue family)
-          5:   "#0145F20D",
-          10:  "#0145F21A",
-          15:  "#0145F226",
-          20:  "#0145F233",
-          30:  "#0145F24D",
-          40:  "#0145F266",
-          50:  "#0145F280",
-          60:  "#0145F299",
-          70:  "#0145F2B3",
-          80:  "#0145F2CC",
-          90:  "#0145F2E6",
         },
 
         // Legacy names now follow semantic text/border tokens; numbered shades stay fixed.
@@ -164,29 +149,9 @@ const config = {
       },
 
       keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to:   { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to:   { height: "0" },
-        },
         "fade-in-up": {
           "0%":   { opacity: "0", transform: "translateY(6px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        "reveal-up": {
-          "0%":   { opacity: "0", transform: "translateY(8px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        "shimmer": {
-          "0%":   { backgroundPosition: "200% 0" },
-          "100%": { backgroundPosition: "-200% 0" },
-        },
-        "float": {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%":       { transform: "translateY(-10px)" },
         },
         "pulse-glow": {
           "0%, 100%": { opacity: "1",   boxShadow: `0 0 24px -4px ${ELECTRIC_BLUE}55` },
@@ -196,42 +161,19 @@ const config = {
           "0%":   { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
         },
-        "blob": {
-          "0%":   { transform: "translate(0px, 0px) scale(1)" },
-          "33%":  { transform: "translate(30px, -50px) scale(1.1)" },
-          "66%":  { transform: "translate(-20px, 20px) scale(0.9)" },
-          "100%": { transform: "translate(0px, 0px) scale(1)" },
-        },
       },
 
       animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up":   "accordion-up 0.2s ease-out",
         "fade-in-up":     "fade-in-up 0.18s ease-out backwards",
-        "reveal-up":      "reveal-up 0.22s ease-out backwards",
-        "shimmer":        "shimmer 8s linear infinite",
-        "float":          "float 6s ease-in-out infinite",
         "pulse-glow":     "pulse-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
         "spin-slow":      "spin-slow 20s linear infinite",
-        "blob":           "blob 10s infinite",
       },
 
       backgroundImage: {
         "gradient-radial":    "radial-gradient(var(--tw-gradient-stops))",
-        "hero-gradient":      "linear-gradient(to bottom, hsl(var(--background)), hsl(var(--card)))",
-        "primary-gradient":   `linear-gradient(135deg, ${ELECTRIC_BLUE} 0%, #0D5BFF 100%)`,
-        "canvas-gradient":    "linear-gradient(135deg, hsl(var(--background)), hsl(var(--secondary)))",
-        "duotone-gradient":   "linear-gradient(160deg, hsl(var(--background)), hsl(var(--secondary)) 50%, hsl(var(--muted)))",
       },
 
       boxShadow: {
-        "primary-sm":  `0 2px 8px -1px ${ELECTRIC_BLUE}22`,
-        "primary-md":  `0 4px 16px -2px ${ELECTRIC_BLUE}33`,
-        "primary-lg":  `0 8px 32px -4px ${ELECTRIC_BLUE}44`,
-        "primary-xl":  `0 12px 48px -6px ${ELECTRIC_BLUE}55`,
-        "canvas-sm":   `0 2px 8px -1px #0A182922`,
-        "canvas-md":   `0 4px 16px -2px #0A182933`,
-        "canvas-lg":   `0 8px 32px -4px #0A182944`,
         "card":        "var(--shadow-card)",
         "card-hover":  "var(--shadow-raised)",
       },

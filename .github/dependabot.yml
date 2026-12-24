@@ -1,0 +1,17 @@
+# GitHub Actions 만 주 1회 확인한다 (2026-12-25, SEC-11).
+# 워크플로는 액션을 커밋 해시로 고정하므로, 새 판이 나오면 해시와 뒤의 버전 주석을 함께 올리는 PR 을 한 개로 묶어 만든다.
+# npm 패키지는 넣지 않는다: overrides 고정, vendor 의 file: 패키지, Next og 패치 때문에 자동 PR 이 대부분 실패한다.
+# npm 경고는 ci.yml 의 security-weekly 작업이 매주 알려 준다.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:30"
+      timezone: Asia/Seoul
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns: ["*"]

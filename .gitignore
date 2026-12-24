@@ -70,4 +70,11 @@ scripts/.dart-cache/
 qa-report.md
 
 # Local business metrics and authenticated reporting evidence; never publish.
-/docs/revenue-audit-2026-10-23/
+# Checked by scripts/__tests__/y27-private-exports.test.mjs. docs/naver-blog/ (published drafts) stays tracked.
+/docs/revenue-audit-*/
+/docs/search-console*/
+/docs/invalid-traffic-*/
+/docs/naver-blog-100-*/
+/docs/*.zip
+/docs/drafts/adsense-support-*
+/hf70.html
