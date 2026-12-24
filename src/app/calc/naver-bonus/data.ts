@@ -9,13 +9,18 @@
 // ② bonusData.ts 프로필 ③ page.tsx 출처 문구를 함께 갱신한 뒤
 // `node scripts/verify-bonus-data.mjs`(Client.tsx + data.ts 합산 스캔) 로 정합 확인.
 
+// 2026-12-25: 버튼을 보도된 평가 등급으로 바꿨다. 2025년분(2026년 설 연휴쯤 지급) 최소 지급률은
+//   B 9.6% · A(평균 등급) 16% · Aa 20.8% · Ss 25.6% · Sss 40% — 뉴스1 2026-03-10 https://v.daum.net/v/20260310060236913
+//   버튼 값은 정수로 반올림했다(9.6 → 10, 25.6 → 26). 새 지급률 보도(보통 1~3월)가 나오면 여기와 page.tsx 를 함께 고친다.
 export const PI_SCENARIOS = [
-  { value: 10, label: "10% (낮은 평가)" },
-  { value: 20, label: "20% (보통)" },
-  { value: 30, label: "30% (높음)" },
-  { value: 40, label: "40% (최상위)" },
+  { value: 10, label: "10% (B)" },
+  { value: 16, label: "16% (A)" },
+  { value: 26, label: "26% (Ss)" },
+  { value: 40, label: "40% (Sss)" },
 ] as const;
 
-export const DEFAULT_SALARY_MANWON = 8000; // 네이버 평균 8천만~1억
-export const DEFAULT_NAVER_STOCK = 230_000;
+/** 처음 선택된 지급률 — 평균 등급 A */
+export const DEFAULT_PI_PERCENT = 16;
+export const DEFAULT_SALARY_MANWON = 8000; // 입력 예시값(기본 연봉 평균은 공시되지 않는다)
+export const DEFAULT_NAVER_STOCK = 160_000; // 2026-12-24 종가 158,500원 https://news.jkn.co.kr/post/1193211
 export const DEFAULT_RSU_SHARES = 50; // 일반 직원 RSU 가정
