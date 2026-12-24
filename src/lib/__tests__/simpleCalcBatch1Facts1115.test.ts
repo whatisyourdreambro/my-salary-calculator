@@ -150,10 +150,10 @@ describe("simple-calc-b01-F01 — 근로소득세 간편 계산 = 2026 별표2 �
     expect(lines.length).toBeLessThanOrEqual(3);
     for (const l of lines) expect([...l].length).toBeLessThan(90);
   });
-  it("메타 재료(설명문)·제목·설명은 그대로 — calcDescriptionFreeze 대상 아님", () => {
+  it("설명문은 간이세액표를 국세청 고시라고 하지 않는다 (소득세법 시행령 별표 2) — 메타는 calcDescriptionFreeze 가 고정", () => {
     const c = eit();
     expect(c.description).toBe("월 급여 → 간이세액표 기반 원천징수액");
-    expect(c.explanation?.startsWith("근로소득세는 매월 급여에서 원천징수되는 세금으로, 간이세액표(국세청 고시) 기준")).toBe(true);
+    expect(c.explanation?.startsWith("근로소득세는 매월 급여에서 원천징수되는 세금으로, 간이세액표 기준")).toBe(true);
   });
 });
 
