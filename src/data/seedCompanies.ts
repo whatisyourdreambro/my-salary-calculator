@@ -17,7 +17,7 @@ export const seedCompanies: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🏢",
  description:
- "대한민국 시가총액 1위, 글로벌 반도체·모바일·가전 리더. DS(반도체) / DX(가전·모바일) / 하만 3대 사업부 운영, 임직원 약 12만명. 2026년 임금협약 타결(2026-05-27 조합원 투표 가결, 찬성 73.7% — Base-up 4.1% + 성과인상률 평균 2.1%)로 셀러리캡 전면 상향 — CL2 0.76→0.80억, CL3 1.03→1.10억, CL4 (개발 1.22억/비개발 1.20억) → 개발·비개발 통합 1.30억. 전 직급 가중 평균 영끌 연봉 약 8,000만원(반도체 사이클 평탄화 기준).",
+ "글로벌 반도체·모바일·가전 리더. DS(반도체) / DX(가전·모바일) / 하만 3대 사업부 운영, 임직원 약 13만명. 2026년 임금협약 타결(2026-05-27 조합원 투표 가결, 찬성 73.7% — Base-up 4.1% + 성과인상률 평균 2.1%)로 셀러리캡 전면 상향 — CL2 0.76→0.80억, CL3 1.03→1.10억, CL4 (개발 1.22억/비개발 1.20억) → 개발·비개발 통합 1.30억. 2025년 공시 평균 연봉은 약 1억 5,800만원.",
  salary: {
  // CL1 (신입~사원): base 4,800만 + OPI/TAI 평균 800만 = 영끌 5,600만원.
  // 평균 OPI 회사 인상률에 OPI 변동 ±30% 반영.
@@ -173,26 +173,16 @@ export const seedCompanies: CompanyProfile[] = [
  ],
  },
  {
- group: "임원 (수석·연구위원·상무 이상)",
- promotionNote: "CL4 → 임원 진급률 약 1%. 보도 임원 평균 연봉 2억 5,600만원",
+ group: "임원 (연구위원·상무 이상)",
+ // 2025년 사업보고서(DART 2026-03-10 제출 https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820) '미등기임원 보수 현황':
+ // 989명, 1인평균 744백만원(평균 재직 947명 기준). 종전 세 줄(상무·전무·사장)은 근거 없는 추정이었고 전무 직급은
+ // 2021-11-29 인사제도 개편에서 부사장으로 합쳐졌다(아이뉴스24 https://www.inews24.com/view/1427261).
+ promotionNote: "CL4 → 임원 진급률 약 1%",
  steps: [
  {
- label: "상무 (1~3년차)",
- description: "상무보 진급. base 1.5억 + 성과급/RSU 50%",
- baseManwon: 15000,
- totalManwon: 22000,
- },
- {
- label: "상무 (4년차+)·전무",
- description: "사업부 임원. RSU 비중 증가",
- baseManwon: 18000,
- totalManwon: 28000,
- },
- {
- label: "부사장·사장",
- description: "그룹 핵심 경영진. base + RSU + 장기 인센티브 누적",
- baseManwon: 30000,
- totalManwon: 60000,
+ label: "미등기임원 (평균)",
+ description: "2025년 사업보고서 기준 989명 평균",
+ totalManwon: 74400,
  },
  ],
  },
@@ -224,11 +214,11 @@ export const seedCompanies: CompanyProfile[] = [
  benefits: [
  { category: "financial", title: "OPI (성과인센티브)", description: "연 1회, 사업부 영업이익 연동. 연봉의 최대 50% — 단, 사업부 적자 시 0% 지급(셀러리캡 상한 도달 시 가장 큰 변동성).", value: 12000000 },
  { category: "financial", title: "TAI (목표달성장려금)", description: "연 2회(상/하반기), 월 기본급의 최대 100%. OPI보다 변동성 낮음.", value: 6000000 },
- { category: "financial", title: "성과인상률 (2026 신규)", description: "기준 Base-up 4.1% 외 성과인상률 평균 2.1%를 CL/고과 차등 적용 — 합산 약 6.2%", value: 2000000 },
+ { category: "financial", title: "성과인상률", description: "기준 Base-up 4.1% 외 성과인상률 평균 2.1%를 CL/고과 차등 적용 — 합산 약 6.2%", value: 2000000 },
  { category: "financial", title: "사내 주택대부 (2026 신규)", description: "무주택 조합원 주거안정 지원 — 임금협약 타결 보도(아주경제 2026-05-21), 세부 금액·대상은 별도 인사규정", value: 5000000 },
  { category: "financial", title: "우리사주조합", description: "급여의 일정 비율을 자사주로 매입, 1년 보호예수 후 매도 가능", value: 3000000 },
  { category: "family", title: "자녀출산경조금 (2026 상향)", description: "첫째 30→100만 / 둘째 50→200만 / 셋째이상 100→500만으로 대폭 상향", value: 1000000 },
- { category: "family", title: "자녀 학자금", description: "유치원~대학원 학자금 지원, 2자녀 출산 시 추가 지원", value: 18000000 },
+ { category: "family", title: "자녀 학자금", description: "유치원~대학교 학자금 지원, 2자녀 출산 시 추가 지원", value: 18000000 },
  { category: "family", title: "출산·육아 휴직", description: "육아휴직 보장 + 자녀양육수당", value: 2000000 },
  { category: "health", title: "사내 병원/약국 + 가족 의료비", description: "임직원 및 가족 의료비 지원, 평택·기흥·수원 종합검진 무료", value: 2000000 },
  { category: "lifestyle", title: "삼시세끼 무료", description: "아침·점심·저녁 사내식당 무료 제공 (전 사업장)", value: 3600000 },
@@ -362,13 +352,13 @@ export const seedCompanies: CompanyProfile[] = [
  culture: {
  score: 8.5,
  keywords: ["수평적 지향", "성과공유", "해피프라이데이"],
- pros: ["해피프라이데이(월 2회 휴무)", "높은 성과급", "자유로운 연차 사용"],
+ pros: ["해피프라이데이(월 1회 휴무)", "높은 성과급", "자유로운 연차 사용"],
  cons: ["이천/청주 근무", "반도체 사이클에 따른 성과급 변동"],
  },
  benefits: [
- { category: "lifestyle", title: "해피프라이데이", description: "월 2회 금요일 휴무 (주 4일 근무 효과)", value: 5000000 },
+ { category: "lifestyle", title: "해피프라이데이", description: "월 1회 금요일 휴무", value: 5000000 },
  { category: "financial", title: "PS (초과이익분배금)", description: "영업이익의 10% 재원 활용", value: 30000000 },
- { category: "family", title: "난임 시술 지원", description: "최대 1000만원 지원", value: 0 },
+ { category: "family", title: "난임 시술 지원", description: "횟수 제한 없이 지원", value: 0 },
  ],
  lastUpdated: "2026-06-06",
  },
@@ -419,7 +409,7 @@ export const seedCompanies: CompanyProfile[] = [
  {
  group: "리더-팀원 2단계 (2014년 직급 폐지)",
  promotionNote:
- "네이버는 2014년 직급을 폐지하고 '리더-팀원' 2단계 체계 운영(비즈워치 2020-11). 2021년부터 기술직군에 5단계 비공개 '레벨' 제도가 있으나 레벨별 연봉은 비공개. 별도로 2021~2023년 전 직원에 매년 1,000만원 상당 스톡그랜트 지급(한국경제 2021-04). 성과 평가에 따라 최대 연봉의 50% 성과급(아시아경제 2025-08).",
+ "네이버는 2014년 직급을 폐지하고 '리더-팀원' 2단계 체계 운영(비즈워치 2020-11). 2021년부터 기술직군에 5단계 비공개 '레벨' 제도가 있으나 레벨별 연봉은 비공개. 성과 평가에 따라 최대 연봉의 50% 성과급(아시아경제 2025-08).",
  steps: [
  {
  label: "팀원 (신입·공채 초봉)",
@@ -436,8 +426,8 @@ export const seedCompanies: CompanyProfile[] = [
  {
  label: "미등기임원 (舊 책임리더급)",
  description:
- "임원. 2021년 사업보고서 기준 미등기임원 평균 4억630만원 — 임원 제외 직원 평균의 3.6배(데이터뉴스 2022-07). 책임리더(비등기임원)는 2019-03 도입 후 2024-04 폐지, 현재 C레벨-부문장(임원)-리더 체계(이데일리 2024-04)",
- totalManwon: 40630,
+ "임원. 2025년 사업보고서 기준 미등기임원 평균 5억3,900만원 — 직원 평균의 3.7배(DART 2026-03). 책임리더(비등기임원)는 2019-03 도입 후 2024-04 폐지, 현재 C레벨-부문장(임원)-리더 체계(이데일리 2024-04)",
+ totalManwon: 53900,
  },
  ],
  },
@@ -450,7 +440,7 @@ export const seedCompanies: CompanyProfile[] = [
  culture: {
  score: 9.0,
  keywords: ["자율", "수평", "기술중심", "워라밸"],
- pros: ["완전 자율 근무(재택 선택)", "눈치 안 보는 휴가", "최고의 동료"],
+ pros: ["자율 근무(재택 선택)", "눈치 안 보는 휴가", "최고의 동료"],
  cons: ["성과 압박", "개인주의 성향", "정체된 연봉 상승률"],
  },
  benefits: [
@@ -526,8 +516,8 @@ export const seedCompanies: CompanyProfile[] = [
  },
  benefits: [
  { category: "health", title: "안식휴가", description: "3년 근속 시 1개월 유급 휴가", value: 5000000 },
- { category: "financial", title: "대출 지원", description: "최대 3억 주택자금 대출 이자 지원", value: 4000000 },
- { category: "lifestyle", title: "점심/저녁 식대", description: "월 30만원 포인트 지급", value: 3600000 },
+ { category: "financial", title: "대출 지원", description: "최대 1.5억 대출 이자 지원", value: 4000000 },
+ { category: "lifestyle", title: "복지포인트", description: "연 360만원 지급", value: 3600000 },
  ],
  culture: {
  score: 8.5,
@@ -615,7 +605,7 @@ export const seedCompanies: CompanyProfile[] = [
  source:
  "뉴시스 2026-03-18 '현대차, 작년 직원 평균 급여 1억3100만원…전년比 5.6%↑' — 2025년 사업보고서 인용",
  sourceUrl: "https://www.newsis.com/view/NISX20260318_0003553411",
- note: "남 1억3,100만/여 1억1,800만원(공시 전체값). 평균 근속 15년 8개월(약 15.7년)도 같은 사업보고서 인용 보도에서 확인.",
+ note: "남 1억3,200만/여 1억1,800만원(공시). 평균 근속 15년 8개월(약 15.7년)도 같은 사업보고서 인용 보도에서 확인.",
  },
  name: { ko: "현대자동차", en: "Hyundai Motor" },
  industry: "Automotive",
@@ -714,7 +704,7 @@ export const seedCompanies: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🔋",
  description:
- "글로벌 배터리 시장을 선도하는 2차전지 분야의 세계적 기업. LG화학에서 분사한 후 코스피 시가총액 상위권으로 직진. 전기차(EV) 배터리·ESS·소형 배터리 사업 + GM·스텔란티스·혼다 등 글로벌 합작 공장 운영. 신입 영끌 6,800만원, 시니어 1억원 수준.",
+ "글로벌 배터리 시장을 선도하는 2차전지 분야의 세계적 기업. LG화학에서 분사한 후 코스피 시가총액 상위권. 전기차(EV) 배터리·ESS·소형 배터리 사업 + GM·혼다 등 글로벌 합작 공장 운영. 신입 영끌 6,800만원, 시니어 1억원 수준.",
  salary: {
  entry: { base: 53000000, incentive: { target: 20, max: 40, avgAmount: 15000000 }, signOn: 0 },
  junior: { base: 62000000, incentive: { target: 20, max: 40, avgAmount: 18000000 } },
@@ -730,7 +720,7 @@ export const seedCompanies: CompanyProfile[] = [
  benefits: [
  { category: "financial", title: "복지 포인트", description: "연 200만원 지급", value: 2000000 },
  { category: "health", title: "의료비 지원", description: "본인/가족 실비 지원, 종합검진 연 1회", value: 1000000 },
- { category: "financial", title: "성과급 PS", description: "전년 실적 연동, 호황기 기본급 400~700% 사례", value: 18000000 },
+ { category: "financial", title: "성과급 PS", description: "전년 실적 연동, 호황기 기본급 870% 사례", value: 18000000 },
  { category: "family", title: "사택·기숙사", description: "오창·대전 근무자 사택 + 자녀 학자금", value: 12000000 },
  { category: "growth", title: "해외 법인 파견", description: "미국·헝가리·인도네시아 공장 파견 기회", value: 0 },
  ],
@@ -738,11 +728,11 @@ export const seedCompanies: CompanyProfile[] = [
  score: 8.3,
  keywords: ["성장", "글로벌", "인화", "전기차배터리", "GM합작", "ESS"],
  pros: [
- "폭발적인 산업 성장성 (EV 시장 확대)",
+ "산업 성장성 (EV 시장 확대)",
  "LG 특유의 인화 문화 + 워라밸 비교적 양호",
- "높은 성과급 기대감 (호황기 기본급 400~700%)",
+ "높은 성과급 기대감 (호황기 기본급 870%)",
  "글로벌 합작 공장 다수로 해외 파견 기회",
- "코스피 상위주 + 우리사주 매력",
+ "코스피 상위주",
  ],
  cons: [
  "오창·대전 등 지방 근무 가능성",

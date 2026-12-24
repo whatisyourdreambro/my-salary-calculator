@@ -30,7 +30,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
     industry: "Construction",
     tier: "conglomerate",
     logo: "🏢",
-    description: "아이파크(IPARK). 디벨로퍼를 지향하는 건설사.",
+    description: "2026년 아이파크현대산업개발로 개명.",
     salary: {
       entry: { base: 53000000, incentive: { target: 15, max: 30, avgAmount: 9000000 } },
       junior: { base: 65000000, incentive: { target: 15, max: 30, avgAmount: 13000000 } },
@@ -52,7 +52,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
     industry: "Construction",
     tier: "conglomerate",
     logo: "🏭",
-    description: "글로벌 No.1 EPC 기업. 플랜트 엔지니어링의 강자.",
+    description: "글로벌 EPC 기업. 플랜트 엔지니어링의 강자.",
     salary: {
       entry: { base: 55000000, incentive: { target: 18, max: 40, avgAmount: 13000000 } },
       junior: { base: 68000000, incentive: { target: 18, max: 40, avgAmount: 18000000 } },
@@ -78,7 +78,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       source:
         "매일경제 2026-05-06 '발전 공기업 연봉 1억원 시대' — 알리오(공공기관 경영정보 공개시스템) 2025년 정규직 평균보수 인용",
       sourceUrl: "https://v.daum.net/v/20260506150304666",
-      note: "금감원 사업보고서가 아닌 알리오(ALIO) 공시 기준(정규직 1인당 평균보수). 상장사인 한전은 DART 사업보고서에도 직원 현황이 공시되나 산정 방식 차이로 소폭 다를 수 있음. 알리오 2025년 결산 공시 확정치: 신입 초임 4,721만원(기본급 4,051만원, 성과급은 전년 실적 평가분이라 신입 미지급), 평균 근속 191개월(약 15.9년) — 2026-08 원문 재검증. 취업포털의 8,000만~9,100만원대 참고치는 구버전 데이터.",
+      note: "금감원 사업보고서가 아닌 알리오(ALIO) 공시 기준(정규직 1인당 평균보수). 상장사인 한전은 DART 사업보고서에도 직원 현황이 공시되나 산정 방식 차이로 소폭 다를 수 있음. 알리오 2025년 결산 공시 확정치: 신입 초임 4,721만원(기본급 4,051만원, 성과급은 전년 실적 평가분이라 신입 미지급), 평균 근속 191개월(약 15.9년).",
       avgTenureYears: 15.9,
     },
     name: { ko: "한국전력공사", en: "KEPCO" },
@@ -124,7 +124,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       {
         group: "신입 → 전 직원 평균 → 임원 (알리오 경영공시 확정치)",
         promotionNote:
-          "중간 직급(과장·차장·부장급 등)별 평균연봉 확정치는 알리오 공시·국정감사 보도 어디에서도 공개되지 않아 수록하지 않음(추정 금지). 평균보수는 성과상여금·교대근무 수당 포함 총액 기준 — 2022년 억대연봉자 1,415명 중 577명이 24시간 가스공급을 위한 장기근속 교대근무자였음(노컷뉴스 2023-02-17). 경영평가 등급에 따라 성과급이 크게 출렁여 연도별 평균이 1,000만원 이상 변동(2024년 9,402만→2025년 1억 609만원).",
+          "중간 직급(과장·차장·부장급 등)별 평균연봉 확정치는 알리오 공시·국정감사 보도 어디에서도 공개되지 않아 수록하지 않음. 평균보수는 성과상여금·교대근무 수당 포함 총액 기준 — 2022년 억대연봉자 1,415명 중 577명이 24시간 가스공급을 위한 장기근속 교대근무자였음(노컷뉴스 2023-02-17). 경영평가 등급에 따라 성과급이 크게 출렁여 연도별 평균이 1,000만원 이상 변동(2024년 9,402만→2025년 1억 609만원).",
         steps: [
           {
             label: "신입사원 초임 (대졸 최하위 직급)",
@@ -188,7 +188,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
     industry: "Chemical",
     tier: "conglomerate",
     logo: "⚗️",
-    description: "We connect science to life for a better future.",
+    description: "석유화학·양극재·생명과학 기업.",
     salary: {
       entry: { base: 57000000, incentive: { target: 20, max: 45, avgAmount: 15000000 } },
       junior: { base: 70000000, incentive: { target: 20, max: 45, avgAmount: 20000000 } },
@@ -231,7 +231,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       { category: "financial", title: "자녀 학자금", description: "대학 등록금 전액 지원", value: 12000000 },
       { category: "health", title: "종합건강검진", description: "본인 및 배우자 검진 지원", value: 1500000 },
     ],
-    culture: { score: 8.3, keywords: ["배터리", "성과급", "글로벌"], pros: ["국내 화학·배터리 산업 선두 기업", "높은 성과급과 체계적 처우", "LG 계열의 안정적 복지"], cons: ["석유화학 업황 변동에 따른 성과급 등락", "사업부별 분위기 편차"] },
+    culture: { score: 8.3, keywords: ["화학", "성과급", "글로벌"], pros: ["국내 화학 산업 선두 기업", "높은 성과급과 체계적 처우", "LG 계열의 안정적 복지"], cons: ["석유화학 업황 변동에 따른 성과급 등락", "사업부별 분위기 편차"] },
     lastUpdated: "2026-08-15",
   },
   {
@@ -262,7 +262,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
     industry: "Chemical",
     tier: "conglomerate",
     logo: "🧪",
-    description: "We Build a Greater Tomorrow with Chemistry.",
+    description: "기초소재·첨단소재 석유화학 기업.",
     salary: {
       entry: { base: 56000000, incentive: { target: 20, max: 45, avgAmount: 14000000 } },
       junior: { base: 69000000, incentive: { target: 20, max: 45, avgAmount: 19000000 } },
@@ -345,7 +345,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       { category: "family", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 8000000 },
       { category: "lifestyle", title: "휴양소", description: "법인 콘도·휴양시설 이용", value: 1500000 },
     ],
-    culture: { score: 7.4, keywords: ["주류", "참이슬", "안정"], pros: ["참이슬·테라의 압도적 시장 점유율", "주류 산업의 안정적 수요", "준수한 워라밸"], cons: ["영업 부문의 실적 압박", "보수적인 주류업계 문화"] },
+    culture: { score: 7.4, keywords: ["주류", "참이슬", "안정"], pros: ["참이슬의 압도적 시장 점유율", "주류 산업의 안정적 수요", "준수한 워라밸"], cons: ["영업 부문의 실적 압박", "보수적인 주류업계 문화"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -400,7 +400,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
     industry: "Retail",
     tier: "conglomerate",
     logo: "💧",
-    description: "Best Life Solution Company. 환경가전 렌탈 1위.",
+    description: "환경가전 렌탈 1위.",
     salary: {
       entry: { base: 49000000, incentive: { target: 15, max: 30, avgAmount: 8000000 } },
       junior: { base: 60000000, incentive: { target: 15, max: 30, avgAmount: 12000000 } },
