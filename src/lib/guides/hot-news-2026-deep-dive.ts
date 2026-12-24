@@ -513,7 +513,7 @@ const wageDelayed = `
 <thead><tr><th scope="col">지원</th><th scope="col">기간·기한</th><th scope="col">확인할 내용</th></tr></thead>
 <tbody>
 <tr><th scope="row"><a href="https://labor.moel.go.kr">고용노동부 진정</a></th><td>임금 시효 3년 안에</td><td>진정을 냈다는 이유만으로 민사 시효가 멈추지는 않음</td></tr>
-<tr><th scope="row"><a href="https://welfare.comwel.or.kr">체불근로자 생계비 융자</a></th><td>연중 신청(공단 예산 확인)</td><td>연 1.5%, 신용보증료 1.0% 별도. 추석 인하 금리는 종료</td></tr>
+<tr><th scope="row"><a href="https://welfare.comwel.or.kr">체불근로자 생계비 융자</a></th><td>접수 여부는 공단에 확인</td><td>연 1.5%, 신용보증료 1.0% 별도. 추석 인하 금리는 종료</td></tr>
 <tr><th scope="row">간이대지급금</th><td>확인서 발급 후 6개월, 판결 확정 후 1년 안에</td><td>생계비 대출과 다른 제도. 진정과 별도로 공단에 청구해야 함</td></tr>
 </tbody></table></div>
 <p>출처: <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19851">고용노동부 2026년 8월 31일 집중지도 발표</a>, <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19862">2026년 9월 1일 근로복지공단 지원 발표</a>. 추석 한시 지원은 끝났고 상시 절차만 남았습니다.</p>
