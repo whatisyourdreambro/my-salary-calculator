@@ -8,8 +8,8 @@
 //   /year-end-tax-2027                  : ★허브 — 시즌 전체 로드맵 (2026-08-23 신설)
 //   /year-end-tax                       : 계산기 도구 (시즌 무관)
 //   /year-end-tax-preview               : 홈택스 미리보기 이용법 (2026-08-23 신설)
-//   /year-end-tax-settlement-2026       : 근로자 12월 시즌 가이드
-//   /year-end-tax-checklist             : 12월 마감 전 체크리스트
+//   /year-end-tax-settlement-2026       : 근로자 성과급·공제 가이드
+//   /year-end-tax-checklist             : 회사 제출 전 체크리스트
 //   /year-end-tax-2026                  : 프리랜서 5월 종소세 가이드
 //   /income-tax-2026                    : 종소세 계산기 (누진세율 산출)
 //   /year-end-tax-mid-resign            : 중도퇴사·이직자 연말정산 (2026-08-15 신설)
@@ -23,8 +23,8 @@ const PAGES = [
  { path: "/year-end-tax-2027", label: "2027 총정리", hint: "시즌 전체 로드맵·일정" },
  { path: "/year-end-tax", label: "계산기", hint: "도구·즉시 계산" },
  { path: "/year-end-tax-preview", label: "미리보기", hint: "홈택스 미리보기 이용법" },
- { path: "/year-end-tax-settlement-2026", label: "근로자 12월", hint: "성과급·절세 전략" },
- { path: "/year-end-tax-checklist", label: "12월 체크리스트", hint: "마감 전 40+ 항목" },
+ { path: "/year-end-tax-settlement-2026", label: "성과급 절세", hint: "성과급·6대 공제 점검" },
+ { path: "/year-end-tax-checklist", label: "체크리스트", hint: "제출 전 40+ 항목" },
  { path: "/year-end-tax-2026", label: "프리랜서 5월", hint: "종소세 신고" },
  { path: "/income-tax-2026", label: "종소세 계산기", hint: "누진세율 즉시 산출" },
  { path: "/year-end-tax-mid-resign", label: "중도퇴사·이직", hint: "퇴사 후 환급 방법" },

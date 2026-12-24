@@ -8,6 +8,7 @@
 // 광고: GuideMid(로드맵 직후)·Multiplex(하단) — 운영자 일괄 승인 2026-08-23.
 // 2026-09-25 (수익 추천 #10): 히어로의 '12월 31일에 마감' 을 IRP·연금저축 계산기 링크로 — 같은 글자·
 // 같은 굵기의 인라인 교체라 첫 광고(GuideMid) 위 높이 불변. 12/31 까지 납입분만 연금계좌 공제 대상.
+// 2026-12-25: 간소화 1월 15일(금) 개통(국세청 2026-12-16)과 공포된 세법 반영 — 광고 위 문구는 모두 종전보다 좁다.
 
 import type { Metadata } from "next";
 import ShareSection from "@/components/ShareSection";
@@ -50,7 +51,7 @@ const PAGE_PATH = "/year-end-tax-2027";
 export const metadata: Metadata = buildPageMetadata({
   title: `연말정산 ${YEAR_END_SEASON.filingYear} 총정리 — ${YEAR_END_SEASON.attributionYear}년 귀속, 일정·계산기·단계별 로드맵`,
   description:
-    `${YEAR_END_SEASON.attributionYear}년 귀속 연말정산(${YEAR_END_SEASON.filingYear}년 1~2월 신고)의 모든 것. 홈택스 미리보기부터 12월 지출 마감, 1월 간소화 제출, 2월 환급 확인까지 단계별 로드맵과 계산기·체크리스트를 한 곳에 모았습니다.`,
+    `${YEAR_END_SEASON.attributionYear}년 귀속 연말정산(${YEAR_END_SEASON.filingYear}년 1~2월 신고) 일정: 간소화 1월 15일 개통, 일괄제공 동의 1월 19일까지, 2월 급여에서 환급(법정 기한 4월 9일). 단계별 로드맵과 계산기·체크리스트를 한 곳에 모았습니다.`,
   path: PAGE_PATH,
   keywords: [
     "연말정산 2027",
@@ -66,12 +67,12 @@ const FAQS = [
   {
     question: "연말정산 2027은 언제 하나요?",
     answer:
-      "2026년 1월~12월 소득(2026년 귀속)에 대한 연말정산을 2027년 1~2월에 합니다. 간소화 서비스는 예년 기준 1월 중순에 열리고, 회사 제출을 거쳐 보통 2월 급여에 환급·추가납부가 반영됩니다.",
+      "2026년 1월~12월 소득(2026년 귀속)에 대한 연말정산을 2027년 1~2월에 합니다. 간소화 서비스는 1월 15일에 열리고, 회사 제출을 거쳐 보통 2월 급여에 환급·추가납부가 반영됩니다.",
   },
   {
-    question: "지금(연말 전) 미리 준비하면 무엇이 달라지나요?",
+    question: "미리 계산해 보면 무엇이 달라지나요?",
     answer:
-      "공제 대상 지출은 12월 31일에 마감됩니다. 미리 예상 환급액을 계산해 보면 연금저축·IRP 추가 납입, 카드 사용 수단 조절(신용 15% vs 체크 30%), 월세 서류 준비 같은 '아직 할 수 있는 절세'를 놓치지 않을 수 있습니다.",
+      "공제 대상 지출은 12월 31일까지 낸 돈으로 정해집니다. 그 전에는 연금저축·IRP 추가 납입이나 결제수단 조절(신용 15%, 체크 30%)로 공제를 늘릴 수 있습니다. 1월부터는 간소화 자료에 빠지기 쉬운 월세·안경·교복 영수증을 챙기고 부양가족 공제를 확인하면 회사에 내기 전에 누락을 찾을 수 있습니다.",
   },
   {
     question: "세액공제율에 왜 16.5%와 15% 두 숫자가 있나요?",
@@ -125,9 +126,9 @@ export default function YearEndTax2027HubPage() {
             </h1>
             <p className="speakable-summary text-sm sm:text-[15px] leading-7 text-muted-blue max-w-3xl">
               2026년 1~12월 소득에 대한 연말정산을 2027년 1~2월에 합니다. 공제 지출은{" "}
-              <Link href="/tools/finance/irp" title="IRP·연금저축 세액공제 계산기" className="font-bold text-electric hover:underline">12월 31일에 마감</Link>되므로, 지금 예상
-              환급액을 계산하고 남은 기간의 절세 액션을 챙기는 것이 환급액을 가르는
-              핵심입니다. 아래 로드맵을 시기 순서대로 따라가면 됩니다.
+              <Link href="/tools/finance/irp" title="IRP·연금저축 세액공제 계산기" className="font-bold text-electric hover:underline">12월 31일에 마감</Link>되고, 간소화는
+              1월 15일(금)에 열립니다. 예상 환급액을 먼저 계산하고 간소화 자료로 맞춰
+              보세요. 아래 로드맵을 시기 순서대로 따라가면 됩니다.
             </p>
             <YearEndTaxCluster />
           </section>
@@ -203,7 +204,7 @@ export default function YearEndTax2027HubPage() {
               </table>
             </div>
             <p className="mt-3 text-xs text-faint-blue">
-              ※ &ldquo;예년 기준&rdquo; 일정은 국세청 공식 발표 시 확정 반영합니다 (10월 말·1월 초 갱신).
+              ※ 간소화·지급명세서 날짜는 국세청 2026년 12월 16일 발표 기준입니다.
             </p>
           </section>
 
@@ -215,7 +216,7 @@ export default function YearEndTax2027HubPage() {
           <section className="mb-12 rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8" aria-labelledby="news-heading">
             <h2 id="news-heading" className="text-2xl font-black text-navy mb-4 flex items-center gap-2">
               <Newspaper className="w-6 h-6 text-primary" aria-hidden="true" />
-              올해 달라진 점·변경사항
+              2026년 귀속 달라진 점
             </h2>
             <ul className="space-y-2">
               {YEAR_END_NEWS.map((n) => (
@@ -267,33 +268,41 @@ export default function YearEndTax2027HubPage() {
           {/* 공유 버튼 — 마지막 광고 아래(하이드레이션 뒤에 나타나도 광고가 밀리지 않게, OF4 A1). 광고 위로 되돌리지 말 것. */}
           <ShareSection contentType="guide" className="mb-12" />
 
-          {/* 2026 세제개편안 정부안 — 마지막 광고(Multiplex) 아래 새 블록 (SEASON-05 2026-09-26 작성, 2026-11-01 B30 이식).
-              광고 위 형제 요소는 그대로라 광고 위 높이 불변. 광고 위 뉴스 목록(YEAR_END_NEWS)의 '세제개편안 발표' 행은
-              건드리지 않는다(광고 위 목록 행 수·문구 고정). ★국회 의결 뒤 이 블록을 통과안 기준으로 다시 쓴다(yearEndTaxHub.ts). */}
+          {/* 2026년 세법개정(2026-12-22 공포) — 마지막 광고(Multiplex) 아래 블록 (2026-09-26 정부안으로 작성, 2026-12-25 공포본으로 교체).
+              광고 위 뉴스 목록(YEAR_END_NEWS)은 2026년 귀속 개정만 다루므로 건드리지 않는다(행 수·문구 고정). */}
           <section className="mb-12 rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8" aria-labelledby="reform-2027-heading">
             <p className="text-xs font-black text-electric mb-1">{YEAR_END_REFORM_2027.label}</p>
             <h2 id="reform-2027-heading" className="text-2xl font-black text-navy mb-2">
-              2027년 귀속부터 바뀔 수 있는 것 — 2026 세제개편안
+              2027년 귀속부터 바뀌는 공제
             </h2>
             <p className="text-sm leading-7 text-muted-blue mb-4">
-              <time dateTime={YEAR_END_REFORM_2027.announced}>2026년 8월 3일</time> 발표,{" "}
-              <time dateTime={YEAR_END_REFORM_2027.confirmed}>9월 1일</time> 국무회의에서 정부안이 확정돼 국회에
-              제출됐고, <time dateTime={YEAR_END_REFORM_2027.statusCheckedOn}>2026년 11월 1일</time> 확인 기준 아직 국회
-              의결 전입니다. 국회를 통과해야 2027년 1월 이후 소득분(2028년 초 연말정산)부터 적용되며, 올해(2026년 귀속)
-              연말정산에는 적용되지 않습니다.
+              <time dateTime={YEAR_END_REFORM_2027.passed}>2026년 12월 2일</time> 국회를 통과해{" "}
+              <time dateTime={YEAR_END_REFORM_2027.promulgated}>12월 22일</time> 공포된 개정법입니다. 2027년 귀속분(2028년
+              초 연말정산)부터 적용됩니다. <strong className="text-navy">2026년 귀속 연말정산(2027년 1~2월)은 종전
+              기준입니다.</strong>
             </p>
             <ul className="space-y-3">
               {YEAR_END_REFORM_2027.rows.map((r) => (
                 <li key={r.item} className="text-sm leading-7 text-muted-blue">
-                  <strong className="text-navy">{r.item}</strong> — 현행 {r.now} → 정부안 {r.plan}
+                  <strong className="text-navy">{r.item}</strong>
+                  <span className="block">2026년 귀속: {r.now}</span>
+                  <span className="block">개정 후: {r.after}</span>
                 </li>
               ))}
             </ul>
             <p className="mt-3 text-xs text-faint-blue">
-              출처: 재정경제부 「2026년 세제개편안」 상세본(2026. 8. 3.)·「2026년 세제개편안 정부안 확정」(2026. 9. 1.).
-              국회 심사에서 달라질 수 있습니다. 전체 내용은{" "}
+              출처: 국가법령정보센터{" "}
+              {YEAR_END_REFORM_2027.sources.map((s, i) => (
+                <span key={s.href}>
+                  {i > 0 && "·"}
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-electric hover:underline">
+                    {s.label}
+                  </a>
+                </span>
+              ))}
+              , <time dateTime={YEAR_END_REFORM_2027.checkedOn}>2026년 12월 25일</time> 확인. 전체 내용은{" "}
               <Link href="/tax-reform-2026" className="font-bold text-electric hover:underline">
-                2026 세법개정안 총정리
+                2026 세법개정 총정리
               </Link>
               에서 확인하세요.
             </p>
@@ -306,7 +315,7 @@ export default function YearEndTax2027HubPage() {
           />
 
           {/* 시즌 도구 더 보기 — 페이지 마지막 광고(MultiplexAd) 아래 (TS-08 2026-09-29 작성, 2026-11-01 B30 이식).
-              RelatedCalculators(limit 4)에 안 나오는 기부금·맞벌이·자녀·13월·IRP·중기 감면·개편안 */}
+              RelatedCalculators(limit 4)에 안 나오는 기부금·맞벌이·자녀·13월·IRP·중기 감면·세법개정 */}
           <section className="mt-12" aria-labelledby="more-tools-heading">
             <h2 id="more-tools-heading" className="text-2xl font-black text-navy mb-4">
               연말정산 시즌 도구 더 보기

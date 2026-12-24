@@ -3,10 +3,10 @@
 // B30 (SEO-07-b, 운영자 승인 2026-11-01 8번) — 연말정산 시즌 블록은 모두 페이지의 마지막 광고보다 아래에만 붙는다.
 //   1) /year-end-tax-preview: 최근 개통일 표·메뉴 경로·활용 가이드 링크(TS-06)가 모든 광고 표시보다 아래이고,
 //      표의 날짜는 광고 위 FAQ 문장과 같다(국세청 발표, 대한민국 정책브리핑 기사로 2026-11-01 확인).
-//   2) /year-end-tax-2027: 세제개편안 정부안 블록·시즌 도구 더 보기·질문형 FAQ 가 모든 광고 표시보다 아래이고,
+//   2) /year-end-tax-2027: 개정 세법 블록·시즌 도구 더 보기·질문형 FAQ 가 모든 광고 표시보다 아래이고,
 //      광고 위 뉴스 목록(YEAR_END_NEWS)은 3행 그대로이고 문구는 늘지 않는다(2026-11-02 T2 '출산·' 삭제만).
-//      정부안 블록은 '국회 의결 전' 확인일을 날짜로 보여 준다.
-//   3) 정부안 행 문구는 재정경제부 「2026년 세제개편안」 상세본(2026-08-03)의 현행/개정안 표와 같다.
+//      개정 세법 블록은 국회 통과일·공포일·조문 확인일을 날짜로 보여 준다(2026-12-25 정부안 → 공포본).
+//   3) 행 문구는 공포된 소득세법(법률 제22151호)·조세특례제한법(제22152호) 조문·부칙과 같다.
 import { createElement, type AnchorHTMLAttributes } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -90,12 +90,12 @@ describe("/year-end-tax-preview — 최근 개통일 표는 마지막 광고 아
   });
 });
 
-describe("/year-end-tax-2027 — 정부안 블록·시즌 도구·질문형 FAQ 는 마지막 광고 아래", () => {
+describe("/year-end-tax-2027 — 개정 세법 블록·시즌 도구·질문형 FAQ 는 마지막 광고 아래", () => {
   const raw = renderToStaticMarkup(createElement(HubPage));
   const html = visible(raw);
   const lastAd = lastAdIndex(html);
 
-  it("세 블록 모두 마지막 광고(멀티플렉스)보다 아래이고 순서는 정부안 → 관련 계산기 → 도구 → FAQ", () => {
+  it("세 블록 모두 마지막 광고(멀티플렉스)보다 아래이고 순서는 개정 세법 → 관련 계산기 → 도구 → FAQ", () => {
     expect(html.slice(lastAd, lastAd + 40)).toContain('data-test-ad="multiplex"');
     const reform = html.indexOf('id="reform-2027-heading"');
     const related = html.indexOf('data-test="related"');
@@ -124,36 +124,43 @@ describe("/year-end-tax-2027 — 정부안 블록·시즌 도구·질문형 FAQ 
     expect(above).not.toContain("hub-dated-faq");
   });
 
-  it("정부안 블록은 발표일·국무회의 확정일·국회 의결 전 확인일을 날짜로 보여 준다", () => {
-    expect(YEAR_END_REFORM_2027.announced).toBe("2026-08-03");
-    expect(YEAR_END_REFORM_2027.confirmed).toBe("2026-09-01");
-    expect(YEAR_END_REFORM_2027.statusCheckedOn).toBe("2026-11-01");
+  it("개정 세법 블록은 국회 통과일·공포일·조문 확인일을 날짜로 보여 주고, 2026년 귀속은 종전 기준이라고 적는다", () => {
+    expect(YEAR_END_REFORM_2027.passed).toBe("2026-12-02");
+    expect(YEAR_END_REFORM_2027.promulgated).toBe("2026-12-22");
     const block = html.slice(html.indexOf('id="reform-2027-heading"'), html.indexOf('data-test="related"'));
-    expect(block).toContain('<time dateTime="2026-08-03">2026년 8월 3일</time>');
-    expect(block).toContain('<time dateTime="2026-09-01">9월 1일</time>');
-    expect(block).toContain('<time dateTime="2026-11-01">2026년 11월 1일</time> 확인 기준 아직 국회');
-    expect(block).toContain("의결 전입니다");
-    expect(block).toContain("올해(2026년 귀속)");
+    expect(block).toContain('<time dateTime="2026-12-02">2026년 12월 2일</time>');
+    expect(block).toContain('<time dateTime="2026-12-22">12월 22일</time>');
+    expect(block).toContain('<time dateTime="2026-12-25">2026년 12월 25일</time> 확인');
+    expect(block).toContain("2026년 귀속 연말정산(2027년 1~2월)은 종전 기준입니다.");
+    for (const s of YEAR_END_REFORM_2027.sources) expect(s.href.startsWith("https://www.law.go.kr/법령/")).toBe(true);
+    expect(block).not.toMatch(/정부안|국회 통과 시|올해|내년|재정지원/);
   });
 
-  it("정부안 행은 상세본의 현행/개정안 표와 같다 (5행)", () => {
+  it("개정 행은 공포된 조문과 같다 (10행)", () => {
     const rows = Object.fromEntries(YEAR_END_REFORM_2027.rows.map((r) => [r.item, r]));
     expect(Object.keys(rows)).toEqual([
-      "신용카드 대중교통 사용분",
-      "신용카드 추가공제 한도",
       "월세 세액공제",
       "부양가족 기본공제 소득요건",
+      "신용카드 대중교통 사용분",
+      "신용카드 추가공제 한도",
+      "출산·입양 세액공제",
       "혼인세액공제",
+      "취학 전 아동 학원비",
+      "주택담보대출 이자 소득공제",
+      "청년 퇴직연금(IRP) 세액공제율",
+      "고향사랑기부금 10만원 초과 20만원 이하",
     ]);
-    expect(rows["신용카드 대중교통 사용분"].plan).toContain("신용 15%·체크 30%");
-    expect(rows["신용카드 추가공제 한도"].now).toBe("총급여 7천만원 이하 300만원·초과 200만원");
-    expect(rows["신용카드 추가공제 한도"].plan).toContain("200만원·100만원");
     expect(rows["월세 세액공제"].now).toBe("월세 연 1,000만원 한도, 15%(총급여 5,500만원 이하 17%)");
-    expect(rows["월세 세액공제"].plan).toBe("월세 연 1,200만원 한도, 청년(15~34세)은 17%");
-    expect(rows["부양가족 기본공제 소득요건"].plan).toBe("300만원(총급여 750만원) 이하");
-    expect(rows["혼인세액공제"].plan).toBe("적용기한 연장 없이 종료, 재정지원으로 전환");
+    expect(rows["월세 세액공제"].after).toContain("연 1,400만원 한도");
+    expect(rows["부양가족 기본공제 소득요건"].after).toBe("300만원(근로소득만 있으면 총급여 750만원) 이하");
+    expect(rows["신용카드 대중교통 사용분"].after).toContain("신용 15%·체크 30%");
+    expect(rows["신용카드 추가공제 한도"].now).toBe("총급여 7천만원 이하 300만원·초과 200만원");
+    expect(rows["신용카드 추가공제 한도"].after).toContain("200만원·100만원");
+    expect(rows["출산·입양 세액공제"].after).toContain("2026년 출산·입양은 이번 정산에서 그대로 공제");
+    // 청년 나이는 시행령 몫 — 숫자로 단정하지 않는다
+    expect(JSON.stringify(YEAR_END_REFORM_2027.rows)).not.toMatch(/34세|1,200만원/);
     const block = html.slice(html.indexOf('id="reform-2027-heading"'), html.indexOf('data-test="related"'));
-    for (const r of YEAR_END_REFORM_2027.rows) expect(block).toContain(r.plan);
+    for (const r of YEAR_END_REFORM_2027.rows) expect(block).toContain(r.after);
   });
 
   it("FAQPage 는 하나이고 맨 끝 질문형 FAQ 3문항을 포함한다", () => {

@@ -296,12 +296,12 @@ describe("/year-end-tax 페이지 — 한도표·FAQ 배치와 FAQPage JSON-LD",
   const html = renderToStaticMarkup(createElement(YearEndTaxPage));
   const visible = decodeEntities(visibleContent(html));
 
-  it("FAQPage 는 하나이고 모든 문항이 화면 본문과 글자 그대로 같다 (기존 4 + 한도 6)", () => {
+  it("FAQPage 는 하나이고 모든 문항이 화면 본문과 글자 그대로 같다 (기존 4 + 한도 6 + 날짜 FAQ 2)", () => {
     const faqPages = structuredItems(html).filter((d) => d["@type"] === "FAQPage");
     expect(faqPages).toHaveLength(1);
     const entities = faqPages[0].mainEntity as { name: string; acceptedAnswer: { text: string } }[];
-    expect(entities).toHaveLength(10);
-    expect(entities.slice(4).map((e) => e.name)).toEqual(YEAR_END_LIMIT_FAQS.map((f) => f.question));
+    expect(entities).toHaveLength(12);
+    expect(entities.slice(4, 10).map((e) => e.name)).toEqual(YEAR_END_LIMIT_FAQS.map((f) => f.question));
     for (const e of entities) {
       expect(visible).toContain(e.name);
       expect(visible).toContain(e.acceptedAnswer.text);

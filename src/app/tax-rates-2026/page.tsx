@@ -39,7 +39,7 @@ const FAQ_ITEMS = [
  // 자녀세액공제 나이는 소득세법 부칙(법률 제21548호, 2026. 4. 21.) 제2조 — 2026년 귀속 9세 이상, 2017년생 제외.
  question: "2026년 소득세율이 변경되었나요?",
  answer:
- "2026년 소득세 누진세율은 6~45% 8단계 구조로 유지됩니다. 혼인세액공제(1명 50만원)는 2024~2026년 혼인신고분에 적용되며, 2026년 귀속 자녀세액공제는 9세 이상(2017년생 제외) 자녀가 대상입니다.",
+ "2026년 소득세 누진세율은 6~45% 8단계 구조로 유지됩니다. 2026년 12월 22일 공포된 개정 소득세법에도 과세표준 구간과 세율 변경이 없어 2027년 귀속에도 같습니다. 혼인세액공제(1명 50만원)는 2024~2026년 혼인신고분에 적용되며, 2026년 귀속 자녀세액공제는 9세 이상(2017년생 제외) 자녀가 대상입니다.",
  },
  {
  question: "누진세율은 어떻게 적용되나요?",
@@ -82,7 +82,7 @@ const CORPORATE_TAX_BRACKETS = [
 ];
 
 function formatKrw(num: number): string {
- if (num >= 100000000) return `${(num / 100000000).toFixed(1)}억`;
+ if (num >= 100000000) return `${(num / 100000000).toLocaleString("ko-KR")}억`;
  if (num >= 10000) return `${(num / 10000).toLocaleString("ko-KR")}만`;
  return num.toLocaleString("ko-KR");
 }
@@ -126,7 +126,7 @@ export default function TaxRates2026Page() {
  종합소득세·근로소득세 누진세율
  </h2>
  <p className="text-sm text-faint-blue mb-6">
- 과세표준 기준 8단계 누진세율. 지방소득세 10% 별도 (실효세율 +10%).
+ 과세표준 기준 8단계 누진세율. 지방소득세 10% 별도 (세액의 10%).
  </p>
  <div className="overflow-x-auto">
  <table className="w-full text-sm">
@@ -141,8 +141,9 @@ export default function TaxRates2026Page() {
  {INCOME_TAX_BRACKETS.map((bracket, idx) => (
  <tr key={idx} className="border-b border-canvas">
  <td className="py-3 px-2 text-muted-blue">
- {bracket.min === 0 ? "0" : formatKrw(bracket.min)} ~{" "}
- {bracket.max ? formatKrw(bracket.max) : "초과"}
+ {bracket.max === null
+ ? `${formatKrw(bracket.min)} 초과`
+ : `${bracket.min === 0 ? "0" : formatKrw(bracket.min)} ~ ${formatKrw(bracket.max)}`}
  </td>
  <td className="py-3 px-2 text-center font-bold text-electric">{bracket.rate}</td>
  <td className="py-3 px-2 text-right text-muted-blue tabular-nums">
@@ -226,7 +227,7 @@ export default function TaxRates2026Page() {
  </p>
  <ul className="space-y-2 text-sm text-muted-blue">
  <li><strong className="text-navy">1세대 1주택자:</strong> 12억 비과세 (2년 보유·거주)</li>
- <li><strong className="text-navy">다주택자 중과 (2026.5.10 재개):</strong> 조정대상지역 2주택 +20%p·3주택 이상 +30%p — 한시 배제(2022.5.10~2026.5.9) 종료. 2026.8.3 세제개편안의 2027~28년 한시 완화는 국회 통과 전</li>
+ <li><strong className="text-navy">다주택자 중과 (2026.5.10 재개):</strong> 조정대상지역 2주택 +20%p·3주택 이상 +30%p. 2027년 +5·10%p, 2028년 +10·15%p로 완화(대상 주택은 시행령)</li>
  <li><strong className="text-navy">장기보유특별공제:</strong> 3~15년 보유, 6%~30% (1세대 1주택은 최대 80%)</li>
  <li><strong className="text-navy">주식 양도세:</strong> 국내 일반인 비과세, 대주주·해외주식 22% (250만 공제)</li>
  </ul>
@@ -313,6 +314,32 @@ export default function TaxRates2026Page() {
  <div className="mt-10">
  <MultiplexAd />
  </div>
+
+ {/* 2027년부터 바뀌는 양도세 — 소득세법 법률 제22151호 §95·§103·§104⑧·부칙 §1·§13·§14. 마지막 광고 아래에만 둔다 */}
+ <section className="mt-12 p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200" aria-labelledby="transfer-tax-2027-heading">
+ <h2 id="transfer-tax-2027-heading" className="text-xl sm:text-2xl font-black text-navy mb-2">
+ 2027년부터 바뀌는 부동산 양도세
+ </h2>
+ <p className="text-sm text-muted-blue leading-relaxed mb-4">
+ 2026년 12월 22일 공포된 소득세법 기준입니다. 소득세 구간과 세율(6~45%)은 그대로입니다.
+ </p>
+ <ul className="space-y-3 text-sm text-muted-blue leading-relaxed">
+ <li><strong className="text-navy">조정대상지역 다주택 중과:</strong> 2주택 가산세율은 2027년 5%p·2028년 10%p, 3주택 이상은 10%p·15%p이고 2029년부터 다시 20%p·30%p입니다. 완화되는 대상 주택은 시행령에서 정합니다.</li>
+ <li><strong className="text-navy">2026년 5월 10일~12월 31일에 판 경우:</strong> 대상 주택을 2027년 이후 신고하면 2주택 5%p, 3주택 이상 10%p가 적용됩니다(소득세법 부칙 제14조). 신고 전에 세무서나 세무사에게 대상 여부를 확인하세요.</li>
+ <li><strong className="text-navy">장기거주 1주택:</strong> 10년 이상 거주하고 30억원 이하에 파는 1세대 1주택은 2027년 양도분부터 기본공제가 250만원에서 2,500만원으로 늘어납니다.</li>
+ <li><strong className="text-navy">장기보유특별공제:</strong> 주택은 2028년 양도분부터 거주 기간 중심의 장기거주 소득공제로 바뀝니다.</li>
+ </ul>
+ <p className="mt-4 text-xs text-faint-blue">
+ 출처:{" "}
+ <a className="text-electric font-bold hover:underline" href="https://www.law.go.kr/법령/소득세법/(22151,20261222)" target="_blank" rel="noopener noreferrer">
+ 소득세법(법률 제22151호)
+ </a>
+ {" "}·{" "}
+ <Link href="/tax-reform-2026" className="text-electric font-bold hover:underline">
+ 2026 세법개정 총정리
+ </Link>
+ </p>
+ </section>
  </div>
  </main>
  );

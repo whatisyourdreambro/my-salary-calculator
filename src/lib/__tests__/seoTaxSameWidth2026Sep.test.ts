@@ -32,10 +32,8 @@ const shape = (s: string) =>
   });
 
 const SAME_WIDTH: [string, string, string][] = [
-  ["src/app/tax-reform-2026/page.tsx", "실거주 14억·비거주 9억 차등화", "실거주 14억·비거주 9억 철회됨"],
-  ["src/app/tax-reform-2026/page.tsx", "'실거주 여부'가 종부세의 핵심 기준이 됩니다.", "'비거주 축소'는 국무회의 확정 시점에 철회됨."],
-  // 2026-11-13: 국세청 10/23 안내로 개통 확정 — 같은 어절 구성으로 다시 교체(lens-season-F03)
-  ["src/data/yearEndTaxHub.ts", "예년 기준 10월 말 이후) 전에도", "올해 기준 10월 말 개통) 기간에"],
+  // /tax-reform-2026 종부세 두 행은 2026-12-25 공포본 문구(종전보다 좁음)로 바뀌어 뺐다 — y27TaxReformPages.test.ts 가 확인한다.
+  // 허브 미리보기 단계 행은 2026-12-25 운영 종료 문구(종전보다 좁음)로 바뀌어 뺐다 — y27YearEndHubPages.test.ts 가 확인한다.
   ["src/app/health-insurance-fee-2026/page.tsx", "재산세 과세표준 5.4억 이하 필요.", "재산세 과세표준 5.4억 이하 원칙."],
   ["src/app/health-insurance-fee-2026/page.tsx", "본인+회사분 모두 본인 부담.", "본인+회사분 절반 본인 부담."],
   ["src/app/tools/finance/stock-tax/page.tsx", "매년 5월 종합소득세 신고 필요.", "매년 5월 양도소득세 신고 필요."],
@@ -43,7 +41,7 @@ const SAME_WIDTH: [string, string, string][] = [
   // 교육비 점검 카드 행(TS-23 '유아·초등 예체능, 교복비 등 일부 공제 가능.')은 2026-11-15 N2-app-pages-09 에서 뺐다 —
   // 같은 어절 구성이 아니라 더 짧은 문구로 정정했고, 광고 위치는 통합 단계 1px 스윕으로 확인한다. 아래 사실 정정 고정 참고.
   ["src/app/year-end-tax-checklist/page.tsx", "지정기부금 영수증 (15% 세액공제, 1천만 초과 30%)", "일반기부금 영수증 (15% 세액공제, 1천만 초과 30%)"],
-  ["src/app/rent-tax-credit-2026/page.tsx", "기획재정부 2026년 8월 3일 세제개편안", "재정경제부 2026년 8월 3일 세제개편안"],
+  // /rent-tax-credit-2026 출처 행은 2026-12-25 공포된 법률 번호로 바뀌어 뺐다 — y27TaxReformPages.test.ts 가 확인한다.
   ["src/app/credit-card-deduction-2026/page.tsx", "· 기획재정부 2026년", "· 재정경제부 2026년"],
 ];
 
@@ -56,19 +54,6 @@ describe("광고 위 제자리 교체는 어절 구성이 원문과 같다", () 
       expect(src).not.toContain(before);
     });
   }
-  // 유일한 예외 — 문단 마지막 어절(한글 5+마침표)을 한글 3·2 두 어절로 나눴다(합 폭 −0.05px).
-  // keep-all 에서 마지막 어절만 나뉘면 줄 수가 같다: 원문 끝 어절이 앞줄에 들어가면 새 문구도 들어가고,
-  // 넘어가면 앞 3음절이 앞줄에 남거나 함께 넘어가 줄 수 동일. 카드 288~768px 1px 간격 렌더로도 높이 차이 0.
-  // 통합 담당 폭 스윕에서 광고 top 이 한 폭이라도 바뀌면 이 문구만 원문(상향합니다.)으로 되돌리고 이 단언을 뺀다.
-  it("세부담상한 문장 끝 — 마지막 어절 상향합니다. → 상향안 철회 (한글 총량 5 동일, 마침표 대신 빈칸)", () => {
-    const before = "세부담상한은 150%에서 200%로 상향합니다.";
-    const after = "세부담상한은 150%에서 200%로 상향안 철회";
-    expect(shape(after).slice(0, -2)).toEqual(shape(before).slice(0, -1));
-    expect(shape(after).slice(-2).map((w) => Number(w.split("|")[0]))).toEqual([3, 2]);
-    const src = readSrc("src/app/tax-reform-2026/page.tsx");
-    expect(src).toContain(`${after}"`);
-    expect(src).not.toContain(before);
-  });
 });
 
 describe("사실 정정 고정 — 10/2~3 묶음", () => {
@@ -82,13 +67,13 @@ describe("사실 정정 고정 — 10/2~3 묶음", () => {
   it("연말정산 미리보기 — 2026년 귀속 운영 기간(국세청 10/23 안내), 접힌 FAQ 에 최근 3년 개통일", () => {
     const src = readSrc("src/app/year-end-tax-preview/page.tsx");
     expect(src).toContain("최근 3년은 2023년 10월 31일, 2024년 11월 15일, 2025년 11월 5일에 열렸습니다(국세청 발표)");
-    expect(src).toContain("2026년 귀속분은 2026년 10월 28일(수)에 열렸고 12월 18일(금)까지 운영됩니다");
+    expect(src).toContain("2026년 귀속분은 2026년 10월 28일(수)에 열려 12월 18일(금)까지 운영됐습니다");
     expect(src).not.toContain("10월 말~11월 중순 오픈");
   });
   it("연말정산 허브 — 가이드 제목 100%·개통 시기", () => {
     const preview = YEAR_END_STEPS.find((s) => s.id === "preview")!;
-    expect(preview.desc).toContain("올해 기준 10월 말 개통");
-    expect(preview.entries.map((e) => e.title)).toContain("미리보기 100% 활용 가이드");
+    expect(preview.desc).toContain("12월 18일에 끝났습니다");
+    expect(preview.entries.map((e) => e.title)).toContain("미리보기·간소화 가이드");
   });
   it("최저임금 2027 — 건강보험 2027 동결 확정(접힌 FAQ)·요율 CTA 는 2027 요율표", () => {
     const src = readSrc("src/app/minimum-wage-2027/page.tsx");

@@ -1,5 +1,6 @@
 // src/app/year-end-tax-checklist/page.tsx
-// 연말정산 체크리스트 — 12월 마감 전 점검 항목
+// 연말정산 체크리스트 — 회사 제출 전 점검 항목
+// 2026-12-25: 공포된 세법(2026-12-22) 문구로 교체, 광고 위 문장은 모두 종전보다 좁다. 출산·혼인 공제 종료 안내는 마지막 광고 아래.
 
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -53,21 +54,21 @@ const FAQ_ITEMS = [
  "환급은 최종 세금보다 미리 낸 금액이 많을 때, 추가 납부는 적을 때 생깁니다. 원천징수액이 다르면 같은 최종 세금이어도 결과가 달라집니다. 환급이 크다는 이유만으로 절세를 잘했다고, 추가 납부라는 이유만으로 공제를 놓쳤다고 판단하지 않습니다.",
  },
  {
- question: "올해(2026년 귀속) 연말정산에서 새로 챙길 항목은?",
+ question: "2026년 귀속 연말정산에서 새로 챙길 항목은?",
  answer:
- "2026년에는 자녀 수에 따른 카드공제 기본 한도 가산, 회사 보육수당의 자녀 1명당 월 20만원 비과세 한도, 초등 저학년 예체능 교육비 확대 등을 확인하세요. 자녀세액공제는 2026년 4월 법 개정(법률 제21548호)으로 2026년 귀속 9세 이상(2017년생 제외), 즉 2016년 이전 출생 자녀만 대상입니다. 교육비의 자녀 소득 요건과 기본 인적공제의 소득 요건은 다릅니다. 향후 개편안은 공포·시행 내용을 확인하기 전 올해 공제에 적용하지 않습니다.",
+ "2026년에는 자녀 수에 따른 카드공제 기본 한도 가산, 회사 보육수당의 자녀 1명당 월 20만원 비과세 한도, 초등 저학년 예체능 교육비 확대 등을 확인하세요. 자녀세액공제는 2026년 4월 법 개정(법률 제21548호)으로 2026년 귀속 9세 이상(2017년생 제외), 즉 2016년 이전 출생 자녀만 대상입니다. 교육비의 자녀 소득 요건과 기본 인적공제의 소득 요건은 다릅니다. 2026년 12월 22일 공포된 개정법(기본공제 소득요건 300만원, 월세 한도 1,400만원 등)은 2027년 귀속분부터 적용되고, 2026년 귀속 연말정산은 종전 기준입니다.",
  },
 ];
 
 const CHECKLIST = [
  {
- category: "🆕 올해(2026년 귀속) 달라진 것부터 확인",
+ category: "🆕 2026년 귀속 달라진 것부터 확인",
  items: [
  "신용카드 공제: 자녀 1명 +50만, 2명 이상 +100만 추가 한도 (총급여 7천만 초과는 절반)",
  "6세 이하 자녀 보육 관련 회사 급여: 자녀 1명당 월 20만원 비과세 한도 확인",
  "교육비: 자녀 소득요건 폐지와 만 9세 미만 또는 초등 2학년 이하 예능학원·체육시설 대상 확인",
  "월세: 부부 각자의 주거·소득 요건과 부부합산 공제대상 월세 한도 확인",
- "향후 세제개편안은 정부안 발표와 법률 공포·시행을 구분 — 2026년 공제에 선반영하지 않음",
+ "2027년부터 바뀌는 공제(월세 한도 1,400만원 등)는 2026년 귀속에 적용되지 않음",
  ],
  },
  {
@@ -115,7 +116,7 @@ const CHECKLIST = [
  "1인당 150만 소득공제",
  "경로 (만 70세 이상) +100만, 장애인 +200만, 부녀자 +50만",
  "연간 소득금액 100만원 이하 또는 근로소득만 있는 경우 총급여 500만원 이하 확인",
- "장애인은 나이 요건 예외가 있어도 소득 요건 확인 — 향후 개편안을 올해 요건과 혼동하지 않기",
+ "장애인은 나이 요건 예외가 있어도 소득 요건 확인 — 300만원 기준은 2027년 귀속부터",
  "맞벌이 부부: 동일 부양가족 중복 공제 방지·각자의 전체 세액 비교",
  ],
  },
@@ -172,7 +173,7 @@ export default function YearEndTaxChecklistPage() {
  <div className="text-center mb-12">
  <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
  <CheckCircle2 className="w-4 h-4" />
- 12월 마감 전 점검
+ 회사 제출 전 점검
  </p>
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  {YEAR_END_SEASON.filingYear} 연말정산 <span className="text-electric">체크리스트</span>
@@ -181,7 +182,7 @@ export default function YearEndTaxChecklistPage() {
  <YearEndTaxCluster />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
  공제 요건과 증빙 누락을 확인하는 9개 카테고리·40+ 항목.
- 올해 달라진 것부터 확인하고, 인쇄해서 하나씩 체크하세요.
+ 달라진 것부터 확인하고, 인쇄해서 하나씩 체크하세요.
  </p>
  </div>
 
@@ -197,8 +198,8 @@ export default function YearEndTaxChecklistPage() {
  <div>
  <h3 className="font-black text-navy text-base mb-2">12월 31일이 마감</h3>
  <p className="text-sm text-muted-blue leading-relaxed">
- 12월 31일 이후 이체·결제·기부는 그 해 연말정산에 반영 X.
- 특히 <strong>연금저축·IRP는 12월 30일까지</strong> 입금 (이체 처리 1~2일).
+ 2027년에 낸 돈은 2026년 귀속에 들어가지 않습니다.{" "}
+ <strong>연금저축·IRP</strong>는 금융회사 마감 시각 전에 입금하세요.
  </p>
  </div>
  </div>
@@ -226,10 +227,10 @@ export default function YearEndTaxChecklistPage() {
  </div>
 
  <p className="text-xs text-faint-blue -mt-6 mb-12">
- ※ 8월 3일 발표된 2026 세제개편안(2027년분부터 적용 예정, 국회 통과
- 필요)의 상세 내용은{" "}
+ ※ 2026년 12월 22일 공포된 개정 세법(2027년 귀속분부터 적용)의
+ 상세 내용은{" "}
  <Link href="/tax-reform-2026" className="text-electric font-bold hover:underline">
- 2026 세법개정안 총정리
+ 2026 세법개정 총정리
  </Link>
  에서 확인하세요.
  </p>
@@ -347,6 +348,25 @@ export default function YearEndTaxChecklistPage() {
  <div className="mt-10">
  <MultiplexAd />
  </div>
+
+ {/* 출산·입양·혼인 공제 종료 안내 — 마지막 본문 광고(MultiplexAd) 아래 (2026-12-25).
+ 소득세법 제59조의2 제3항 삭제·부칙 제21조(법률 제22151호), 조세특례제한법 제92조(2026-12-31 이전 혼인신고).
+ 대체 재정지원은 확정 전이라 적지 않는다. */}
+ <section className="mt-10 p-5 rounded-2xl border border-canvas-200 bg-white text-sm text-muted-blue leading-relaxed" aria-labelledby="ending-credits">
+ <h2 id="ending-credits" className="font-bold text-navy mb-3">출산·입양, 혼인세액공제는 2026년분까지</h2>
+ <p>
+ 2027년 1월 1일 이후 출산·입양과 혼인신고에는 이 세액공제가 없습니다. 2026년에 출산·입양했거나 혼인신고를 했다면
+ 2026년 귀속 연말정산(2027년 1~2월)에서 그대로 공제받습니다. 태어난 해를 기준으로 하므로 출생신고가 늦어져도
+ 2026년 출생이면 대상입니다.
+ </p>
+ <p className="mt-3 text-xs text-faint-blue">
+ 근거:{" "}
+ <a className="text-electric underline" href="https://www.law.go.kr/법령/소득세법/(22151,20261222)" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호, 2026년 12월 22일 공포)</a>
+ ,{" "}
+ <a className="text-electric underline" href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer">조세특례제한법 제92조</a>
+ . <time dateTime="2026-12-25">2026년 12월 25일</time> 확인.
+ </p>
+ </section>
  </div>
 
  {/* Desktop sticky sidebar — 광고 + 쿠팡 (salary/[amount] 동일 조합) */}

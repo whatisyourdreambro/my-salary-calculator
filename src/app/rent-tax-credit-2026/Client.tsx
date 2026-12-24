@@ -131,7 +131,7 @@ export default function RentTaxCreditClient() {
         {/* 3단계 — 지급 개월 수 */}
         <div {...measurement.inputProps} className="mb-5">
           <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
-            ③ 올해 월세 지급 개월 수: {months}개월
+            ③ 월세 지급 개월 수: {months}개월
           </label>
           <input
             type="range"

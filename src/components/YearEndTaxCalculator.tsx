@@ -513,7 +513,7 @@ export default function YearEndTaxCalculator() {
  label="신용카드"
  tip="총급여의 25% 초과 사용분부터 공제 대상이 됩니다."
  value={inputs.creditCard}
- max={inputs.grossSalary}
+ max={Math.max(inputs.grossSalary, inputs.creditCard)}
  onChange={(v) => handleNumberChange("creditCard", v)}
  />
  </div>

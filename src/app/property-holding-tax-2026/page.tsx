@@ -79,11 +79,11 @@ const FAQS = [
   },
   {
     q: "1세대 1주택자 종부세 공제 12억원이 무엇인가요?",
-    a: "1세대가 1주택만 보유한 경우 공시가격에서 12억원을 공제한 후 종부세를 계산합니다. 즉 공시가 12억 이하 1주택자는 종부세 부담이 0원입니다. 공시가 15억 1주택자라면 15-12=3억에 공정시장가액비율 60%를 곱한 1.8억원이 과세표준이라 종부세는 0.5%인 90만원이고, 농어촌특별세 18만원(종부세의 20%)이 더해져 108만원입니다(재산세 중복분 공제·세액공제 전). 과세기준일(6월 1일) 현재 만 60세 이상이면 20~40%, 5년 이상 보유했다면 20~50%의 세액공제를 합계 80%까지 받습니다. 1세대 1주택이 아닌 경우에도 인별 9억원이 기본 공제됩니다(다주택자 포함, 2023년 개정).",
+    a: "1세대가 1주택만 보유한 경우 공시가격에서 12억원을 공제한 후 종부세를 계산합니다. 즉 공시가 12억 이하 1주택자는 종부세 부담이 0원입니다. 공시가 15억 1주택자라면 15-12=3억에 공정시장가액비율 60%를 곱한 1.8억원이 과세표준이라 종부세는 0.5%인 90만원이고, 농어촌특별세 18만원(종부세의 20%)이 더해져 108만원입니다(재산세 중복분 공제·세액공제 전). 과세기준일(6월 1일) 현재 만 60세 이상이면 20~40%, 5년 이상 보유했다면 20~50%의 세액공제를 합계 80%까지 받습니다. 1세대 1주택이 아닌 경우에도 인별 9억원이 기본 공제됩니다(다주택자 포함, 2023년 개정). 2027년분부터는 그 집에 실제 거주하면 14억원, 거주하지 않으면 12억원을 공제합니다.",
   },
   {
     q: "다주택자 종부세 세율은 어떻게 되나요?",
-    a: "2023년 개정으로 조정대상지역 2주택 중과는 폐지되어, 2주택 이하는 일반세율(0.5~2.7%)이 적용됩니다. 중과세율은 3주택 이상 보유하면서 과세표준 12억원을 초과하는 구간부터 적용되며 해당 구간 세율은 2.0~5.0%입니다. 종부세는 세부담상한(전년 대비 150%)으로 급격한 증가를 막습니다.",
+    a: "2023년 개정으로 조정대상지역 2주택 중과는 폐지되어, 2주택 이하는 일반세율(0.5~2.7%)이 적용됩니다. 중과세율은 3주택 이상 보유하면서 과세표준 12억원을 초과하는 구간부터 적용되며 해당 구간 세율은 2.0~5.0%입니다. 2027년분부터는 과세표준 6~12억원 구간이 1.0%에서 1.3%로 오르고, 2028년분부터 주택 수에 따른 구분이 없어집니다. 종부세는 세부담상한(전년 대비 150%)으로 급격한 증가를 막습니다.",
   },
   {
     q: "세부담상한제는 어떻게 작동하나요?",
@@ -101,6 +101,21 @@ const FAQS = [
     q: "재산세를 신용카드로 내면 수수료가 있나요?",
     a: `없습니다. 재산세 같은 지방세는 신용카드로 납부해도 수수료가 0원입니다(납부대행 수수료가 붙는 국세와 다른 점). 2026년 ${SEPT_SECTION.cardNotice}(7월에 진행된 우리·현대·삼성·롯데·KB국민 이벤트는 종료). 캐시백·적립 등 세부 혜택 조건은 카드사·시기별로 달라지므로 결제 전 각 카드사 앱에서 확인하세요.`,
   },
+];
+
+/**
+ * 2027년분부터 바뀌는 종부세 — 종합부동산세법 법률 제22153호(2026.12.22 공포, 부칙 §1·§2: 2027년분부터) §8·§9,
+ * 국회예산정책처 「2026년 개정세법 심의 결과 및 주요 내용」(2026.12.8) 표 26. 계산기는 2026년분 그대로다.
+ */
+const HOLDING_TAX_2027_ROWS = [
+  { item: "1세대 1주택 기본공제", y2026: "12억원", y2027: "실거주 14억원, 비거주 12억원" },
+  { item: "부부 공동명의 1주택 (1인당)", y2026: "9억원", y2027: "거주 9억원, 비거주 6억원" },
+  { item: "그 밖의 기본공제", y2026: "9억원", y2027: "4억원 + 5억원 × (거주주택가액 ÷ 주택가액 합계)" },
+  { item: "공정시장가액비율", y2026: "60%", y2027: "70~100% 범위에서 시행령으로 정함" },
+  { item: "세율: 과세표준 6~12억원", y2026: "1.0%", y2027: "1.3%" },
+  { item: "세율: 12~25억원 (2주택 이하)", y2026: "1.3%", y2027: "1.5% (2028년분부터 2.0%)" },
+  { item: "1세대 1주택 세액공제", y2026: "나이+보유 기간, 합계 80%", y2027: "나이+거주 기간, 합계 80%·최대 800만원 (2028년분부터 600만원)" },
+  { item: "세부담상한", y2026: "150%", y2027: "150%" },
 ];
 
 const HOWTO_STEPS = [
@@ -185,7 +200,7 @@ export default function PropertyHoldingTax2026Page() {
           <p>
             {SEPT_SECTION.missedLead}
             {" "}미납 세액이 45만원 이상이면 매월 0.66%씩 가산세가 계속 쌓이므로, 늦출수록 부담만
-            커집니다. 고지서 금액이 예상과 다르다면 위 계산기에 올해 공시가격을 넣어 세액 수준을
+            커집니다. 고지서 금액이 예상과 다르다면 위 계산기에 공시가격을 넣어 세액 수준을
             확인해 보세요.
           </p>
 
@@ -317,6 +332,48 @@ export default function PropertyHoldingTax2026Page() {
         {/* 2026-11-01 R2-HOLD: 12월 종부세 상세(나이·보유기간 입력, 세액공제·농특세 내역) — 마지막 광고 아래라
             어떤 광고도 밀지 않는다. 입력은 위 계산기와 공유(holdingTaxInputs.ts) */}
         <PropertyHoldingTaxDetail />
+
+        {/* 2027년분부터 바뀌는 종부세 — 마지막 광고(MultiplexAd) 아래에만 둔다 */}
+        <section className="mt-12" aria-labelledby="holding-tax-2027-heading">
+          <h2 id="holding-tax-2027-heading" className="text-xl font-black text-navy dark:text-canvas-50 mb-3">
+            종부세, 2027년분부터 바뀌는 것
+          </h2>
+          <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300 mb-4">
+            이 계산기는 2026년분 기준입니다. 2027년분은 공제액과 세율이 바뀌며 공정시장가액비율은
+            시행령에서 정합니다. 2027년분은 6월 1일에 보유한 주택을 기준으로 12월에 냅니다.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-900">
+            <table className="w-full text-sm">
+              <caption className="sr-only">종합부동산세 2026년분과 2027년분 비교</caption>
+              <thead>
+                <tr className="border-b border-canvas-200 dark:border-canvas-700 text-left text-navy dark:text-canvas-50">
+                  <th scope="col" className="p-3 font-bold">항목</th>
+                  <th scope="col" className="p-3 font-bold">2026년분</th>
+                  <th scope="col" className="p-3 font-bold">2027년분</th>
+                </tr>
+              </thead>
+              <tbody>
+                {HOLDING_TAX_2027_ROWS.map((row) => (
+                  <tr key={row.item} className="border-b border-canvas-200 last:border-0 dark:border-canvas-700 align-top text-muted-blue dark:text-canvas-300">
+                    <th scope="row" className="p-3 text-left font-bold text-navy dark:text-canvas-50">{row.item}</th>
+                    <td className="p-3">{row.y2026}</td>
+                    <td className="p-3">{row.y2027}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs leading-6 text-faint-blue">
+            2027년분은 거주 기간 공제와 보유 기간 공제의 절반 가운데 높은 쪽을 적용합니다. 출처:{" "}
+            <a className="text-electric font-bold hover:underline" href="https://www.law.go.kr/법령/종합부동산세법/(22153,20261222)" target="_blank" rel="noopener noreferrer">
+              종합부동산세법(법률 제22153호, 2026년 12월 22일 공포)
+            </a>{" "}
+            ·{" "}
+            <a className="text-electric font-bold hover:underline" href="https://nabo.go.kr/ko/notice/releasesView.do?idx=9605" target="_blank" rel="noopener noreferrer">
+              국회예산정책처 (2026년 12월 8일)
+            </a>
+          </p>
+        </section>
 
         {/* 만든 사람과 확인 방법(G4, 운영자 승인 2026-11-01 구글 개선 5번) — 마지막 광고(MultiplexAd)·종부세 상세 아래 맨 끝 */}
         <EditorialTrustNote path="/property-holding-tax-2026" className="mt-10" />
