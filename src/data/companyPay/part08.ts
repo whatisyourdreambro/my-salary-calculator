@@ -8,11 +8,11 @@ export const companyPayPart08: CompanyPayPart = {
     points: [
       {
         title: "2025년 몫 경영성과급 없음",
-        text: "2026년 2월 회사가 성과급을 주지 않기로 했다고 보도됐고, 사업보고서에도 2025년 경영성과급은 발생하지 않았다고 적혀 있습니다. 2024년에는 연봉의 17%를 지급했습니다.",
+        text: "사업보고서에 2025년 경영성과급은 발생하지 않았다고 적혀 있습니다. 대신 2026년 3월 한 달 치 월급 수준의 격려금을 자사주로 주기로 했다고 보도됐습니다. 2024년에 준 성과급은 연봉의 17%였습니다.",
       },
       {
         title: "가장 많을 때는 716%",
-        text: "2018년 3월에 준 비율이고 기준월봉에 곱합니다. 당기순이익에 따라 0%인 해도 있었습니다.",
+        text: "2018년 3월에 준 비율이고 기준월봉에 곱합니다. 2006년과 2007년에는 당기순이익이 기준에 못 미쳐 나오지 않았습니다.",
       },
       {
         title: "성과급은 임금이 아니라는 판결",
@@ -23,16 +23,16 @@ export const companyPayPart08: CompanyPayPart = {
         text: "2025년 남성은 1억3,100만원(17년 3개월), 여성은 7,600만원(13년 5개월)입니다.",
       },
       {
-        title: "2023년 희망퇴직",
-        text: "1968~1983년생에게 월봉 70개월치와 대학 학자금, 자기계발지원금을 조건으로 내걸었습니다.",
+        title: "성과급 기준 개편",
+        text: "당기순이익에 자본건전성까지 반영하는 지급 기준을 마련하고 있다고 2026년 11월 23일 보도됐습니다.",
       },
     ],
     sources: [
-      { label: "머니투데이 2026-02-13", url: "https://www.mt.co.kr/finance/2026/02/13/2026021316131692634" },
+      { label: "스마트투데이 2026-03-13", url: "https://www.smarttoday.co.kr/ko-kr/articles/104899" },
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001448" },
       { label: "MTN 2025-02-05", url: "https://news.mtn.co.kr/news-detail/2025020514101298038" },
       { label: "뉴시스 2026-04-08", url: "https://mobile.newsis.com/view/NISX20260407_0003581690" },
-      { label: "뉴스토마토 2024-07-26", url: "https://www.newstomato.com/ReadNews.aspx?no=1236269" },
+      { label: "MTN 2026-11-23", url: "https://news.mtn.co.kr/article/2026112308540113657" },
     ],
   },
   "samsung-life": {
@@ -40,15 +40,15 @@ export const companyPayPart08: CompanyPayPart = {
     points: [
       {
         title: "OPI는 연봉의 41%",
-        text: "2025년 실적으로 2026년 초에 정한 초과이익성과급 비율입니다. 2025년에 받은 비율은 38%, 2024년에 받은 비율은 29%였습니다.",
+        text: "2025년 실적으로 2026년 초에 정한 초과이익성과급 비율입니다. 2025년에 받은 비율은 38%였습니다.",
       },
       {
         title: "2026년 임금 평균 6.2% 인상",
         text: "기본급 인상 4.8%와 성과 인상 1.4%를 더한 값으로, 6월 초 타결됐습니다. 건강증진·AI 활용 복지포인트도 추가로 주기로 했습니다.",
       },
       {
-        title: "OPI와 주식보상 재검토",
-        text: "노사가 2026년 하반기부터 공동 태스크포스에서 두 제도를 살펴보기로 했습니다. 6월 24일 보도 때 개편 방향은 정해지지 않았습니다.",
+        title: "성과급 퇴직금 소송 1심은 직원 패소",
+        text: "직원들이 낸 소송에서 서울중앙지법은 2026년 8월 27일 목표·성과 인센티브가 평균임금에 들어가지 않는다고 판결했습니다. 직원들은 항소할 예정이라고 보도됐습니다.",
       },
       {
         title: "남녀 평균과 근속",
@@ -61,8 +61,8 @@ export const companyPayPart08: CompanyPayPart = {
     ],
     sources: [
       { label: "머니투데이 2026-02-13", url: "https://www.mt.co.kr/finance/2026/02/13/2026021316131692634" },
-      { label: "뉴데일리 2024-02-05", url: "https://biz.newdaily.co.kr/site/data/html/2024/02/05/2024020500170.html" },
       { label: "SBS Biz 2026-06-24", url: "https://biz.sbs.co.kr/amp/article/20000318590" },
+      { label: "한국경제 2026-09-08", url: "https://www.hankyung.com/article/2026090820721" },
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331004244" },
       { label: "CEO스코어데일리 2026-09-07", url: "https://ceoscoredaily.com/page/view/2026090114230959737" },
     ],
@@ -71,11 +71,11 @@ export const companyPayPart08: CompanyPayPart = {
     checkedOn: "2026-12-25",
     points: [
       {
-        title: "OPI는 연봉의 45~48%",
-        text: "2025년 실적으로 2026년 1월 말에 줄 비율로 보도됐습니다. 2월에는 50% 수준을 지급했다는 보도도 나왔습니다. 본부별로 차이를 둬 자동차보험 쪽은 평균보다 적었습니다.",
+        title: "OPI는 연봉의 50% 수준",
+        text: "2025년 실적 몫으로 2026년 초에 지급한 비율이라고 2월과 3월에 보도됐습니다. 본부별로 차이를 둬 자동차보험 쪽은 평균보다 적었습니다.",
       },
       {
-        title: "앞선 두 해의 OPI",
+        title: "2022·2023년 실적 몫 OPI",
         text: "2023년 실적 몫은 상한인 연봉의 50%, 2022년 실적 몫은 47%였습니다.",
       },
       {
@@ -92,7 +92,7 @@ export const companyPayPart08: CompanyPayPart = {
       },
     ],
     sources: [
-      { label: "글로벌에픽 2026-01-12", url: "https://www.globalepic.co.kr/view.php?ud=2026011208565633237cc35ccc5c_29" },
+      { label: "보험매일 2026-03-03", url: "https://www.fins.co.kr/news/articleView.html?idxno=107695" },
       { label: "머니투데이 2026-02-13", url: "https://www.mt.co.kr/finance/2026/02/13/2026021316131692634" },
       { label: "뉴데일리 2024-02-05", url: "https://biz.newdaily.co.kr/site/data/html/2024/02/05/2024020500170.html" },
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001399" },
@@ -138,8 +138,8 @@ export const companyPayPart08: CompanyPayPart = {
         text: "위탁매매는 남성 2억2,200만원·여성 1억7,800만원, 기업금융은 남성 1억6,900만원·여성 1억1,700만원, 자기매매는 남성 2억1,000만원·여성 1억1,300만원입니다.",
       },
       {
-        title: "성과급은 OPI 하나",
-        text: "생명·화재·카드가 받는 TAI는 없고, 해마다 연봉의 최대 50%까지 나오는 OPI만 있다고 2022년 12월 보도됐습니다.",
+        title: "TAI는 없고 OPI만",
+        text: "생명·화재·카드가 받는 TAI 대상이 아니고, 삼성그룹 성과급 가운데 연봉의 최대 50%까지 나오는 OPI만 받는 것으로 2022년 12월 보도됐습니다.",
       },
       {
         title: "기업금융은 넷 중 셋이 기간제",
@@ -226,8 +226,8 @@ export const companyPayPart08: CompanyPayPart = {
     checkedOn: "2026-12-25",
     points: [
       {
-        title: "성과급은 연봉의 60%",
-        text: "2025년에 지급한 비율로 2026년 2월 보도됐습니다. 2025년 실적 몫은 2026년 설 연휴 뒤에 줄 예정이라고 했고 비율은 나오지 않았습니다.",
+        title: "성과급 62%에서 50% 수준으로",
+        text: "2025년 실적 몫은 본봉의 50% 수준으로 지급됐다고 2026년 3월 3일 보도됐습니다. 그 전해에 준 비율은 62% 수준이었습니다.",
       },
       {
         title: "2026년 상반기 9,188만원",
@@ -235,7 +235,7 @@ export const companyPayPart08: CompanyPayPart = {
       },
       {
         title: "남녀 평균 차이",
-        text: "2025년 남성은 1억7,572만원, 여성은 1억209만원입니다. 기간제는 남성 1,216명 중 132명, 여성 1,811명 중 570명입니다.",
+        text: "2025년 남성은 1억7,572만원, 여성은 1억209만원이고 상담직과 단순계약직은 뺀 금액입니다. 이들까지 센 기간제는 남성 1,216명 중 132명, 여성 1,811명 중 570명입니다.",
       },
       {
         title: "임원 평균 7억6,000만원",
@@ -247,7 +247,7 @@ export const companyPayPart08: CompanyPayPart = {
       },
     ],
     sources: [
-      { label: "머니투데이 2026-02-13", url: "https://www.mt.co.kr/finance/2026/02/13/2026021316131692634" },
+      { label: "보험매일 2026-03-03", url: "https://www.fins.co.kr/news/articleView.html?idxno=107695" },
       { label: "CEO스코어데일리 2026-09-07", url: "https://ceoscoredaily.com/page/view/2026090114230959737" },
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331003916" },
       { label: "시대신문 2026-03-17", url: "https://v.daum.net/v/20260317111145400" },
@@ -262,7 +262,7 @@ export const companyPayPart08: CompanyPayPart = {
         text: "2025년 1인 평균으로 적힌 금액입니다. 급여 총액을 연말 인원으로 나누면 1억8,407만원이 됩니다. 2024년은 1억4,900만원이었습니다.",
       },
       {
-        title: "Retail영업은 여성이 더 많다",
+        title: "Retail영업은 여성 평균이 높다",
         text: "2025년 여성은 2억7,377만원(근속 22.7년), 남성은 2억4,229만원(14년)입니다. 본사영업은 남성 2억3,894만원, 여성 1억3,705만원입니다.",
       },
       {
@@ -295,7 +295,7 @@ export const companyPayPart08: CompanyPayPart = {
       },
       {
         title: "경영평가 B에서 D로",
-        text: "2026년 6월 나온 2025년도 결과입니다. 경영평가 성과급은 C 이상만 받습니다. 2025년 결산의 1인당 경영평가 성과급은 277만원이었습니다.",
+        text: "2026년 6월 나온 2025년도 결과입니다. 경영평가 성과급은 C 이상만 받습니다. 2025년 결산에서 일반정규직 1인당 경영평가 성과급은 277만원이었습니다.",
       },
       {
         title: "일반정규직과 무기계약직",
