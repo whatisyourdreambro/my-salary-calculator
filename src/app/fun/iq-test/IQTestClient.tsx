@@ -121,6 +121,7 @@ export default function IQTestClient() {
  const [answers, setAnswers] = useState<number[]>(Array(questions.length).fill(-1));
  const [showResult, setShowResult] = useState(false);
  const [score, setScore] = useState(0);
+ const [showAnswers, setShowAnswers] = useState(false);
  const [pending, setPending] = useState(false);
  const pendingRef = useRef(false);
  const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -168,6 +169,7 @@ export default function IQTestClient() {
  setCurrentQuestion(0);
  setAnswers(Array(questions.length).fill(-1));
  setShowResult(false);
+ setShowAnswers(false);
  setScore(0);
  };
 
@@ -192,10 +194,8 @@ export default function IQTestClient() {
  </div>
  </section>
 
- {/* Ad Unit: Top - REMOVED */}
-
  <div className="max-w-2xl mx-auto px-4 pb-20 relative z-10">
- <AnimatePresence mode="wait">
+ <AnimatePresence mode="wait" initial={false}>
  {!showResult ? (
  <motion.div
  key="question"
@@ -246,9 +246,8 @@ export default function IQTestClient() {
  ) : (
  <motion.div
  key="result"
- initial={{ opacity: 0, scale: 0.95, y: 20 }}
+ initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
  animate={{ opacity: 1, scale: 1, y: 0 }}
- transition={{ duration: 0.5, ease: "backOut" }}
  className="relative"
  >
  {/* Result Card */}
@@ -313,16 +312,19 @@ export default function IQTestClient() {
  {/* Answers Section */}
  <div className="text-left bg-electric/30 p-6 rounded-3xl border border-white/5">
  <button
- onClick={() => document.getElementById('answers-list')?.classList.toggle('hidden')}
+ type="button"
+ aria-expanded={showAnswers}
+ aria-controls="answers-list"
+ onClick={() => setShowAnswers((open) => !open)}
  className="w-full flex items-center justify-between font-bold text-muted-blue mb-2 group"
  >
  <span className="flex items-center gap-2 group-hover:text-navy transition-colors">
  <CheckCircle2 className="text-primary" size={20} /> 정답 및 해설 보기
  </span>
- <span className="text-xs text-muted-blue">Click to toggle</span>
+ <span className="text-xs text-muted-blue">{showAnswers ? "접기" : "펼치기"}</span>
  </button>
 
- <div id="answers-list" className="hidden space-y-6 mt-6 border-t border-white/5 pt-6">
+ <div id="answers-list" className={`${showAnswers ? "" : "hidden "}space-y-6 mt-6 border-t border-white/5 pt-6`}>
  {questions.map((q, idx) => (
  <div key={q.id} className="border-b border-white/5 last:border-0 pb-4 last:pb-0">
  <p className="font-bold text-sm mb-2 text-muted-blue">Q{idx + 1}. {q.question}</p>

@@ -8,9 +8,11 @@ import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
 // --- Constants & Data ---
 
-const YEARS = Array.from({ length: 80 }, (_, i) => 2025 - i); // 2025 down to 1946
+const YEARS = Array.from({ length: 81 }, (_, i) => 2026 - i); // 2026 down to 1946
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
-const DAYS = Array.from({ length: 31 }, (_, i) => i + 1);
+// 음력 한 달은 길어야 30일
+const daysInMonth = (year: number, month: number, calendar: "solar" | "lunar") =>
+ calendar === "lunar" ? 30 : new Date(year, month, 0).getDate();
 const TIMES = [
  { label: "자시 (23:30 ~ 01:29)", value: "ja" },
  { label: "축시 (01:30 ~ 03:29)", value: "chuk" },
@@ -35,7 +37,7 @@ const SAJU_TITLES = [
 
 const TOTAL_LUCK_TEXTS = [
  "2027년 정미년은 당신에게 있어 '도약'의 해입니다. 그동안 준비해온 것들이 빛을 발하며, 주변의 인정을 받게 됩니다. 특히 상반기보다는 하반기에 운의 흐름이 더욱 강력해지니, 조급해하지 말고 꾸준히 정진하세요.",
- "올해는 '변화'의 바람이 강하게 부는 시기입니다. 익숙한 곳을 떠나 새로운 도전을 하게 될 수도 있습니다. 두려워하지 마세요. 이 변화는 당신을 더 높은 곳으로 이끌어줄 발판이 될 것입니다.",
+ "'변화'의 바람이 강하게 부는 시기입니다. 익숙한 곳을 떠나 새로운 도전을 하게 될 수도 있습니다. 두려워하지 마세요. 이 변화는 당신을 더 높은 곳으로 이끌어줄 발판이 될 것입니다.",
  "안정과 평화가 깃드는 한 해입니다. 큰 굴곡 없이 평온한 나날이 이어지며, 내실을 다지기에 최적의 시기입니다. 새로운 일을 벌이기보다는 기존의 것을 지키고 가꾸는 데 집중하는 것이 좋습니다.",
  "귀인의 도움으로 어려움을 극복하는 형국입니다. 혼자 해결하려 끙끙대지 말고 주변에 손을 내미세요. 뜻밖의 인연이 당신에게 큰 행운을 가져다줄 것입니다.",
  "재물운이 폭발하는 시기입니다. 투자나 사업에서 좋은 성과를 거둘 수 있으며, 생각지 못한 횡재수도 있습니다. 다만, 들어오는 만큼 나가는 돈도 많을 수 있으니 지출 관리에 유의하세요."
@@ -79,9 +81,12 @@ export default function FortunePage() {
  const [gender, setGender] = useState<"male" | "female">("male");
  const [year, setYear] = useState(1990);
  const [month, setMonth] = useState(1);
- const [day, setDay] = useState(1);
+ const [selectedDay, setDay] = useState(1);
  const [time, setTime] = useState("unknown");
  const [calendar, setCalendar] = useState<"solar" | "lunar">("solar");
+ // 31일을 고른 뒤 2월로 바꾸면 그 달의 마지막 날로 맞춘다
+ const maxDay = daysInMonth(year, month, calendar);
+ const day = Math.min(selectedDay, maxDay);
 
  // Result State
  const [resultData, setResultData] = useState<{
@@ -95,7 +100,7 @@ export default function FortunePage() {
  } | null>(null);
 
  const handleAnalyze = () => {
- if (!name) return;
+ if (!name.trim()) return;
  setStep("loading");
 
  // Generate Deterministic Result
@@ -164,7 +169,7 @@ export default function FortunePage() {
  <div className="grid grid-cols-2 gap-4">
  <div className="space-y-2">
  <label className="text-sm font-medium text-faint-blue">성별</label>
- <div className="flex bg-electric/30 rounded-xl p-1 border border-canvas">
+ <div role="group" aria-label="성별" className="flex bg-electric/30 rounded-xl p-1 border border-canvas">
  {(["male", "female"] as const).map((g) => (
  <button
  key={g}
@@ -180,7 +185,7 @@ export default function FortunePage() {
  </div>
  <div className="space-y-2">
  <label className="text-sm font-medium text-faint-blue">양력/음력</label>
- <div className="flex bg-electric/30 rounded-xl p-1 border border-canvas">
+ <div role="group" aria-label="양력/음력" className="flex bg-electric/30 rounded-xl p-1 border border-canvas">
  {(["solar", "lunar"] as const).map((c) => (
  <button
  key={c}
@@ -224,7 +229,7 @@ export default function FortunePage() {
  onChange={(e) => setDay(Number(e.target.value))}
  className="bg-electric/30 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
  >
- {DAYS.map(d => <option key={d} value={d}>{d}일</option>)}
+ {Array.from({ length: maxDay }, (_, i) => i + 1).map(d => <option key={d} value={d}>{d}일</option>)}
  </select>
  </div>
  </div>
@@ -246,7 +251,7 @@ export default function FortunePage() {
 
  <button
  onClick={handleAnalyze}
- disabled={!name}
+ disabled={!name.trim()}
  className="w-full py-4 bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white font-bold text-xl rounded-xl shadow-lg shadow-red-900/30 transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed mt-4"
  >
  운세 확인하기
@@ -291,7 +296,7 @@ export default function FortunePage() {
  {step === "result" && resultData && (
  <motion.div
  key="result"
- initial={{ opacity: 0, scale: 0.95 }}
+ initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
  animate={{ opacity: 1, scale: 1 }}
  className="space-y-8"
  >
@@ -323,7 +328,7 @@ export default function FortunePage() {
  <div className="space-y-8">
  <section>
  <h3 className="flex items-center gap-2 text-xl font-bold text-primary mb-3 font-sans">
- <Sparkles size={20} /> 총운 (Total Luck)
+ <Sparkles size={20} /> 총운
  </h3>
  <p className="text-lg leading-relaxed text-primary text-justify">
  {resultData.totalLuck}

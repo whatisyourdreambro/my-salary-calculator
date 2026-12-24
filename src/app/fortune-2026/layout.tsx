@@ -7,7 +7,7 @@ import { autoBreadcrumbLd } from "@/lib/structuredData";
 export const metadata: Metadata = buildPageMetadata({
  title: "2026 운세 — 직장인 재물·연봉 운세 한 번에",
  description:
- "2026년 직장인 재물 운세, 연봉 변화, 이직·승진 가능성을 띠별로 풀이. 머니샐러리 연봉 데이터와 함께 보는 2026년 직장 생활 가이드.",
+ "태어난 연도와 월을 넣으면 띠와 2026년 재물운·커리어운·연봉운 문구를 보여 주는 재미용 직장인 운세입니다. 실제 운세나 투자 시기를 예측하지 않습니다.",
  path: "/fortune-2026",
  keywords: ["2026 운세", "직장인 운세", "재물운", "연봉 운세", "이직 운세"],
 });

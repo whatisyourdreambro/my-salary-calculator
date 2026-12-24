@@ -105,7 +105,7 @@ export default function FinancialMBTIPage() {
  </div>
 
  <div className="max-w-3xl mx-auto relative min-h-[500px]">
- <AnimatePresence mode="wait">
+ <AnimatePresence mode="wait" initial={false}>
  {!result ? (
  <motion.div
  key={"question-" + step}
@@ -146,7 +146,7 @@ export default function FinancialMBTIPage() {
  ) : (
  <motion.div
  key="result"
- initial={{ opacity: 0, scale: 0.98 }}
+ initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
  animate={{ opacity: 1, scale: 1 }}
  className="space-y-6"
  >
