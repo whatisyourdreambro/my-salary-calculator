@@ -1763,7 +1763,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4328
+  "contentChars": 4324
  },
  {
   "slug": "semiconductor-cycle-2026",
@@ -2061,7 +2061,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6009
+  "contentChars": 6014
  },
  {
   "slug": "hbm-supercycle-worker-2026",
@@ -4710,7 +4710,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6714
+  "contentChars": 6711
  },
  {
   "slug": "lg-hyundai-posco-bonus-2026",
@@ -4920,7 +4920,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4756
+  "contentChars": 4749
  },
  {
   "slug": "four-insurance-ceiling-summary-2026",
@@ -4939,7 +4939,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5371
+  "contentChars": 5370
  },
  {
   "slug": "dependent-check-before-bonus-2026",

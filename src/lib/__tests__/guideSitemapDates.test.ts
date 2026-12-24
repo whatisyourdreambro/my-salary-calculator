@@ -201,7 +201,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "tax-refund-mistakes-2026": ["47a9348456de53bb", "2026-11-03"],
   "temp-two-home-3year-rule-2026": ["a9bf9822802e740a", "2026-11-01"],
   "unemployment-benefits-complete": ["75ce4bb76c1c50c6", "2026-11-18"],
-  "unemployment-insurance-2026": ["bbd415a745c81f84", "2026-11-03"],
+  "unemployment-insurance-2026": ["8c97bf0cc9cb523e", "2026-11-03"],
   "vat-filing-2026": ["b88455d06fb69eff", "2026-11-03"],
   "year-end-tax-2026": ["0e6877c204c8d3a0", "2026-11-03"],
 };
