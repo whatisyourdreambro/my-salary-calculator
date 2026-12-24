@@ -52,7 +52,8 @@ export async function dispatchApprovedCloudRelease({ commit, articleSlug = '', a
 } = {}) {
   assert.match(commit || '', SHA, 'Use the full human-approved commit');
   assert.match(articleSlug, /^(?:[a-z0-9]+(?:-[a-z0-9]+)*)?$/);
-  assert.ok(articleSlug.length <= 160 && articleMarker.length <= 500 && !/[\u0000-\u001f]/.test(articleMarker));
+  assert.ok(articleSlug.length <= 160 && articleMarker.length <= 500 && !/[\u0000-\u001f\u007f]/.test(articleMarker));
+  assert.equal(articleMarker.trim(), articleMarker, 'Article marker must not start or end with a space'); // the verifier refuses it
   assert.ok(!articleMarker || articleSlug, 'Article marker requires slug');
   assert.ok(!articleSlug || articleMarker || retirementTo, 'Article requires its approved marker or retirement target');
   assert.ok(!retirementTo || (articleSlug && !articleMarker && /^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$/.test(retirementTo)
@@ -60,7 +61,10 @@ export async function dispatchApprovedCloudRelease({ commit, articleSlug = '', a
   assert.equal(typeof reserve, 'function'); assert.equal(typeof persist, 'function');
   const enabled = await api(PREFIX + '/actions/variables/PAGES_CLOUD_PUBLISH_ENABLED');
   assert.equal(enabled.name, 'PAGES_CLOUD_PUBLISH_ENABLED'); assert.equal(enabled.value, 'true');
-  assert.equal((await api(PREFIX + '/commits/main')).sha, commit, 'Approved commit must still be main');
+  // The ref answer stays small; commits/main grows with the commit's patches and could pass the response limit.
+  const main = await api(PREFIX + '/git/ref/heads/main');
+  assert.equal(main.ref, 'refs/heads/main'); assert.equal(main.object?.type, 'commit');
+  assert.equal(main.object.sha, commit, 'Approved commit must still be main');
   const workflow = await api(PREFIX + '/actions/workflows/pages-publish.yml');
   assert.equal(workflow.path, '.github/workflows/pages-publish.yml'); assert.equal(workflow.state, 'active');
   const receipt = { schemaVersion: 1, commit, approved: true, articleSlug, articleMarker, retirementTo,

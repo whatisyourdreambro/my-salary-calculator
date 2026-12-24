@@ -1,6 +1,13 @@
 // IndexNow 핑 — 이번 빌드에서 바뀐 URL 만 api.indexnow.org(빙·네이버 등 참여 엔진 공유
 // 엔드포인트)로 제출해 신규·갱신·삭제 페이지의 재수집을 요청한다.
 //
+// ★현재 운영 게시는 이 파일의 main() 으로 알리지 않는다(2026-12-25 확인). 'Pages · 승인 후 게시' 워크플로의
+//   scripts/pages-cloud-verify.mjs --capture(게시 전)·--submit-indexnow(게시 확인 뒤)가 같은 변경분 규칙
+//   (indexnow-diff.mjs)과 같은 전송 코드(indexnow-submit.mjs)로 한 번만 보낸다. 게시용 빌드는
+//   codex/pages-production 브랜치에서 next build 를 직접 실행해 postbuild 를 거치지 않는다.
+//   여기 남은 것: `npm run build` 뒤 postbuild(조건 밖이면 건너뜀) · QA 산출물 제출 금지 검사
+//   assertIndexNowProduction(pages-indexnow.mjs 가 import) · 옛 Workers 전환용 --capture/--submit.
+//
 // 2026-09-25 B7(SEO-CRAWL-02) — 전량 제출 → 변경분 제출로 전환:
 //   종전에는 매 프로덕션 빌드마다 사이트맵 전체(약 1,990 URL)를 제출했다. 9월에만 16일 배포 →
 //   엔진이 바뀌지 않은 URL 까지 되가져가 캐시 안 된 Worker 호출(1102 노출)을 만들었다.
@@ -21,14 +28,13 @@
 // (package.json postbuild 에서 `|| echo` 이중 안전망과 함께 사용)
 // 예외: `--selftest` 는 개발 게이트라 불일치 시 exit 1.
 //
-// 실행 조건: Cloudflare Pages 프로덕션 빌드(CF_PAGES=1 && CF_PAGES_BRANCH=main)만.
+// main() 실행 조건: CF_PAGES=1 && CF_PAGES_BRANCH=main 인 빌드만(현재 게시 방식에서는 생기지 않는다).
 // 로컬 수동 테스트: INDEXNOW_FORCE=1 node scripts/indexnow-ping.mjs (실제 제출됨 — 주의)
 // 로컬 규칙 검증: node scripts/indexnow-ping.mjs --selftest (네트워크 없음, 픽스처 XML 2개)
 //
 // 키 파일: public/{32자hex}.txt (파일명에서 자동 발견 — 상수/파일 불일치 원천 차단)
-// 운영 확인: CF Pages 빌드 로그의 "[indexnow]" 라인 — "diff: 신규 N · 변경 N · 삭제 N" 과
-// 제출/건너뜀 사유가 찍힌다. 로그에 없으면 대시보드가 npm run build를 우회하는 구성 —
-// build 스크립트를 "next build && node scripts/indexnow-ping.mjs ..." 로 변경(플랜 B).
+// 운영 확인: 게시 워크플로 실행 화면의 'IndexNow 알림' 요약(상태·알림 대상 URL 수·엔드포인트별 HTTP 상태).
+// CF Pages 빌드 로그에 "[indexnow]" 줄이 없는 것은 정상이다 — build 스크립트를 고칠 필요가 없다.
 // Workers: set CF_DEPLOY_TARGET=workers (or INDEXNOW_DEFER=1) during build. Before
 // cutover: --capture <manifest.json>, after activation: --submit <same manifest>.
 // Required: CF_ACCOUNT_ID / CF_WORKER_NAME / CF_RELEASE_TAG; submit also needs

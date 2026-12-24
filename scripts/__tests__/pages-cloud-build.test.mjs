@@ -70,7 +70,7 @@ function gateFixture(change = {}) {
     actor: { login: OWNER }, triggering_actor: { login: OWNER }, ...change.approval };
   const get = async resource => {
     calls.push(resource);
-    if (resource.endsWith('/commits/main')) return { sha: change.main ?? COMMIT };
+    if (resource.endsWith('/git/ref/heads/main')) return { ref: 'refs/heads/main', object: { type: 'commit', sha: change.main ?? COMMIT } };
     if (resource.endsWith(`/git/ref/heads/${CLOUD_BUILD_BRANCH}`)) return { object: { sha: change.branch ?? COMMIT } };
     if (resource.endsWith('/actions/workflows/ci.yml')) return { id: 1, path: '.github/workflows/ci.yml', state: 'active' };
     if (resource.endsWith('/actions/workflows/pages-publish.yml')) return { id: 2, path: '.github/workflows/pages-publish.yml', state: 'active' };
@@ -422,7 +422,7 @@ test('approval diagnostics distinguish transport and bounded response failures w
 
 test('approval contract mismatches retain their request category without assertion values', async () => {
   const change = {
-    'main-ref': data => { data.sha = privateDiagnostic; },
+    'main-ref': data => { data.object.sha = privateDiagnostic; },
     'production-ref': data => { data.object.sha = privateDiagnostic; },
     'ci-workflow': data => { data.state = privateDiagnostic; },
     'ci-runs': data => { data.workflow_runs[0].conclusion = privateDiagnostic; },

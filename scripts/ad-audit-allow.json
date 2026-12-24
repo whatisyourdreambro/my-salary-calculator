@@ -2,17 +2,17 @@
   {
     "route": "/guides/[slug]",
     "slot": "GUIDE_MID",
-    "reason": "오탐 — GuidePageClient 215/225는 segments.length===1 vs >=2 상호 배타 분기라 동시 렌더 불가"
+    "reason": "오탐 — GuidePageClient 의 두 자리는 segments.length===1 vs >=2 상호 배타 분기라 동시 렌더 불가"
   },
   {
     "route": "/guides/[slug]",
     "slot": "IN_ARTICLE",
-    "reason": "오탐 — GuidePageClient 236/271은 segments.length>=3 vs <3 상호 배타 분기라 동시 렌더 불가"
+    "reason": "오탐 — GuidePageClient 의 두 자리는 segments.length>=3 vs <3 상호 배타 분기라 동시 렌더 불가"
   },
   {
     "route": "/car-loan",
     "slot": "IN_ARTICLE",
-    "reason": "알려진 충돌(하단 PageFooterAds InArticle 양보) — 중단 466을 실험 #2a에서 Display2로 이관 예정 (docs/ad-experiments.md)"
+    "reason": "알려진 충돌(하단 PageFooterAds InArticle 양보) — 중단 유닛을 Display2 로 바꾸는 실험 #2a 는 운영자 승인 전까지 잠금 (docs/ad-experiments.md)"
   },
   {
     "route": "/calc/[slug]",
@@ -28,9 +28,5 @@
     "route": "/salary-db/[id]",
     "slot": "COUPANG",
     "reason": "의도 구조 — page 쿠팡(본문+사이드바) 2개 + layout PageFooterAds 쿠팡 양보. 2026-08-24 점검에서 확인"
-  },
-  {
-    "deletedFile": "src/app/company/page.tsx",
-    "reason": "승인 삭제(결정 10 2단계 A27, 운영자 2026-09-25) — /company 는 2026-06부터 next.config 308(→/salary-db)로 도달 불가라 이 페이지의 HomeTop·InArticle·쿠팡은 렌더되지 않았음. 광고 노출 변화 0"
   }
 ]

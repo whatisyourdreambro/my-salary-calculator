@@ -17,16 +17,24 @@
 // (GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385) were resolved by
 // adopting next 15.5.29 on the owner's decision of 2026-11-22, not by an exception. An
 // entry whose `ownerDecision` is not a date (PENDING) is still refused.
+//
+// Support window (https://nextjs.org/support-policy, checked 2026-12-25): Next.js 15 gets
+// security releases only through 2027-01-31. A next advisory published after that day may have
+// no fixed 15.x release, so this gate blocks until Next 16 is adopted or the owner approves
+// a short exception below (at most 31 days, never for a critical one).
 
 // Add an entry only after review, at most 183 days ahead (tests enforce this).
 // When it expires the advisory blocks again and must be re-reviewed.
 // A new dev-only moderate-or-lower advisory with no patched release gets one small
 // commit adding { id, package, reviewed, expires, reason } here, then CI and the
-// owner's publish click.
-export const REVIEWED_DEV_ADVISORIES = Object.freeze([
-  Object.freeze({ id: 'GHSA-g3hv-75wg-m249', package: 'minimatch', reviewed: '2026-11-01', expires: '2027-03-31',
-    reason: 'minimatch 3.x/10.x is reached only through ESLint 9, eslint-config-next and typescript-eslint (CI lint only, never bundled or run by the Pages build); no patched 3.x/10.x line exists and eslint-config-next 15 does not support ESLint 10.' }),
-]);
+// owner's publish click. Remove an entry as soon as no installed copy is affected.
+//
+// Empty since 2026-12-25. Its only entry (minimatch GHSA-g3hv-75wg-m249, reviewed 2026-11-01,
+// expiring 2027-03-31) covered nothing any more: the advisory lists only >=7.0.0 <11.0.1
+// (https://github.com/advisories/GHSA-g3hv-75wg-m249, changed 2026-11-04), and package-lock.json
+// has had only 3.1.5 (not affected) and 11.0.10 (fixed) since 2026-12-06. If the advisory ever
+// applies again it blocks and needs a new review.
+export const REVIEWED_DEV_ADVISORIES = Object.freeze([]);
 
 // Owner-approved exceptions: one entry per explicit owner decision, never added by an
 // agent alone. An entry is honoured only
