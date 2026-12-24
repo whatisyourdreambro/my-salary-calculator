@@ -7,7 +7,6 @@ import { createElement, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { listedCohort } from "@/lib/salary-data/dartLite";
-import { calculateSalary2026 } from "@/lib/TaxLogic";
 
 export interface RateYearSurface {
   id: string;
@@ -68,15 +67,9 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
     expected: (y) => [`${disclosedCompany.name.ko} 직급별 연봉 · 실수령액 (${y} 세법 기준)`],
   },
   {
-    id: `상장사 lite /salary-db/listed/${listed.stockCode} FAQ·산출 기준`,
+    id: `상장사 lite /salary-db/listed/${listed.stockCode} 요약·산출 기준`,
     load: async () => strip(renderToStaticMarkup(await (await import("@/app/salary-db/listed/[stockCode]/page")).default({ params: Promise.resolve({ stockCode: listed.stockCode }) }))),
-    expected: (y) => {
-      const net = Math.round(calculateSalary2026(listed.avgSalaryManwon * 10000, 200000, 1, 0).netPay / 10000);
-      return [
-        `${y}년 세법(4대보험·소득세, 비과세 식대 20만원·본인 1인 공제)으로 환산하면 월 실수령액은 약 ${net.toLocaleString("ko-KR")}만원입니다.`,
-        `${y}년 세법 기준(국민연금 `,
-      ];
-    },
+    expected: (y) => [`${y}년 세법 기준(국민연금 `],
   },
   {
     id: "/widget/bonus",

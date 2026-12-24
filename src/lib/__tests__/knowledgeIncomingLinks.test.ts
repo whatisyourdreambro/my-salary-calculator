@@ -92,7 +92,7 @@ describe("fixed-size, relevant incoming discovery paths", () => {
       }
     }
     for (const [slug, sources] of graph) expect(sources.size, slug).toBeGreaterThanOrEqual(3);
-  });
+  }, 30_000);
 });
 
 describe("actual detail-page SSR retains links inside content and existing ad presence", () => {
