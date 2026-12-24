@@ -1085,7 +1085,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2604
+  "contentChars": 2595
  },
  {
   "slug": "youth-jump-account-2026",
@@ -1102,12 +1102,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-18",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2847
+  "contentChars": 2846
  },
  {
   "slug": "credit-score-up-2026",
   "title": "신용점수 950점 만들기: 6개월 만에 70점 올리는 8가지 실전법",
-  "description": "신용평점 KCB·NICE 차이, 연체 1회의 영향, 카드 이용률, 통신비 자동이체 - 신용점수 끌어올리는 8가지 검증된 방법.",
+  "description": "신용평점 KCB·NICE 차이, 연체 1회의 영향, 카드 이용률, 통신비 납부내역 - 신용점수 끌어올리는 8가지 검증된 방법.",
   "category": "기초",
   "tags": [
    "신용점수",
@@ -1119,7 +1119,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-15",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2364
+  "contentChars": 2322
  },
  {
   "slug": "fire-movement-realistic-2026",
@@ -1136,7 +1136,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2761
+  "contentChars": 2758
  },
  {
   "slug": "etf-portfolio-2026",
@@ -1172,7 +1172,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-04",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2911
+  "contentChars": 2893
  },
  {
   "slug": "side-income-tax-pipeline",
@@ -1189,7 +1189,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-30",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3340
+  "contentChars": 3322
  },
  {
   "slug": "big-corp-vs-mid-2026",
@@ -1241,7 +1241,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2145
+  "contentChars": 2134
  },
  {
   "slug": "industry-best-jobs-2026",
@@ -1258,7 +1258,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-08",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3156
+  "contentChars": 3152
  },
  {
   "slug": "first-home-2026-strategy",
@@ -1277,7 +1277,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2714
+  "contentChars": 2690
  },
  {
   "slug": "loan-types-comparison-2026",
@@ -1294,7 +1294,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-20",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2727
+  "contentChars": 2705
  },
  {
   "slug": "jeonse-vs-monthly-rent-2026",
@@ -1311,7 +1311,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-15",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2467
+  "contentChars": 2459
  },
  {
   "slug": "auto-loan-vs-lease-2026",
@@ -1329,7 +1329,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-10",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2642
+  "contentChars": 2634
  },
  {
   "slug": "rent-deposit-protection",
@@ -1346,7 +1346,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-05",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2819
+  "contentChars": 2816
  },
  {
   "slug": "first-job-financial-setup",
@@ -5258,7 +5258,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3952
+  "contentChars": 3900
  },
  {
   "slug": "power-company-salary-2026",
@@ -5301,8 +5301,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "hl-mando-salary-2026",
-  "title": "HL만도 연봉 총정리 — 자동차 부품 1위의 보상",
-  "description": "HL만도 평균연봉 1억700만원(FY2024 사업보고서) — 자동차 부품사가 완성차급 보상을 주는 이유. 근속 18.1년이라는 안정성, 매출 8조8천억·영업이익 +29% 실적, 남녀 연봉 격차의 해석까지 공시 기준으로 정리했다.",
+  "title": "HL만도 연봉 총정리 — 자동차 부품사의 보상",
+  "description": "HL만도 평균연봉 1억800만원(FY2025 공시) — 자동차 부품사가 완성차급 보상을 주는 이유. 근속 18.4년이라는 안정성, FY2024 영업이익 +29% 실적, 남녀 연봉 격차의 해석까지 공시로 정리했다.",
   "category": "연봉",
   "tags": [
    "HL만도",
@@ -5316,7 +5316,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3579
+  "contentChars": 3383
  },
  {
   "slug": "cpa-salary-table-2026",
@@ -5418,7 +5418,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "mortgage-refinance-guide-2026",
   "title": "주택담보대출 갈아타기 2026 — 온라인 대환으로 이자 아끼는 법",
-  "description": "2026년 기준금리 3.00%(7·8월 연속 인상), 주담대 갈아타기가 진짜 이득인지 계산하는 법. 온라인 대환대출 이용 조건·중도상환수수료 개편·손익분기 계산 공식·스트레스 DSR 함정까지 실측 수치로 정리.",
+  "description": "2026년 기준금리 3.25%(11월 또 인상), 주담대 갈아타기가 진짜 이득인지 계산하는 법. 온라인 대환대출 이용 조건·중도상환수수료 개편·손익분기 계산 공식·스트레스 DSR 함정까지 실측 수치로 정리.",
   "category": "부동산",
   "tags": [
    "주택담보대출",
@@ -5433,7 +5433,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5627
+  "contentChars": 5575
  },
  {
   "slug": "irp-pension-year-end-2026",
@@ -5453,7 +5453,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5935
+  "contentChars": 5858
  },
  {
   "slug": "minus-loan-vs-credit-loan-2026",
@@ -5472,7 +5472,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5576
+  "contentChars": 5543
  },
  {
   "slug": "samsung-ds-special-bonus-details-oct-2026",
