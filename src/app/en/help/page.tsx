@@ -31,9 +31,9 @@ export default function EnglishHelpPage() {
         </section>
         <section id="flat-tax" className="scroll-mt-28 rounded-2xl border border-border p-5 sm:p-7">
           <h2 className="text-2xl font-bold">Compare Korean income-tax methods</h2>
-          <p className="mt-4">The foreign-employee flat rate is 19% national income tax. Adding local income tax at 10% of national tax gives a combined 20.9% model. The progressive comparison uses the 2026 national brackets, the earned-income deduction, the employee&apos;s KRW 1.5 million basic deduction, entered deductible contributions and the earned-income tax credit.</p>
+          <p className="mt-4">The foreign-employee flat rate is 19% on 2026 pay and 21% from 2027 (20.9% and 23.1% with local income tax). The progressive comparison uses the 2026 national brackets, the earned-income deduction, the employee&apos;s KRW 1.5 million basic deduction, entered deductible contributions and the earned-income tax credit.</p>
           <ul className="mt-4 list-disc space-y-2 pl-5">
-            <li>Confirm your first date of work in Korea. Current law requires that first work to start by 31 December 2026 and limits the applicable period to 20 years from that date.</li>
+            <li>Confirm your first date of work in Korea. Current law requires that first work to start by 31 December 2029 and limits the applicable period to 20 years from that date.</li>
             <li>Confirm eligible foreign-employee status and related-enterprise restrictions. Daily workers are excluded; certain headquarters exceptions exist.</li>
             <li>Check the remuneration base with payroll. Generally, exemptions, deductions and credits used under the progressive method do not apply to the flat method, but the statute contains an exception for specified benefits.</li>
             <li>The calculator assumes a resident employee for its limited progressive model. It omits non-resident and treaty rules, dependent deductions, rent, standard and other special credits. Their effect can change the comparison.</li>

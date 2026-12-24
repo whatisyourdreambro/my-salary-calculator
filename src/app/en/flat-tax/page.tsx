@@ -20,13 +20,14 @@ export default function FlatTaxPage() {
   const paid = parseWholeKRW(contributions);
   const result = gross !== null && exemptAmount !== null && paid !== null
     ? compareKoreanIncomeTax(gross, exemptAmount, paid) : null;
+  const flatGapFrom2027 = result ? result.flatFrom2027.total - result.progressive.total : 0;
   const { inputProps, resultRef } = useCalculatorMeasurement({ calcType: "en-flat-tax", valid: result !== null, resultKey: result });
 
   return (
-    <EnglishPageShell eyebrow="Calculators · Korean income tax" title="Korea flat tax vs progressive tax" description="Compare annual income tax in a limited resident-employee model. The 19% national flat rate becomes 20.9% when local income tax is included." breadcrumbs={[{ name: "Calculators", href: "/en/calculators" }, { name: "Income-tax comparison", href: "/en/flat-tax" }]}>
+    <EnglishPageShell eyebrow="Calculators · Korean income tax" title="Korea flat tax vs progressive tax" description="Compare annual income tax in a limited resident-employee model. With local tax the flat rate is 20.9% on 2026 pay, 23.1% from 2027." breadcrumbs={[{ name: "Calculators", href: "/en/calculators" }, { name: "Income-tax comparison", href: "/en/flat-tax" }]}>
       <section aria-labelledby="eligibility" className="mb-8 rounded-2xl border border-border bg-secondary/30 p-5">
         <h2 id="eligibility" className="text-xl font-bold">Check eligibility before comparing</h2>
-        <p className="mt-2">The election is for qualifying foreign employees, excluding daily workers and certain related-enterprise employment. Under the law reviewed on 9 September 2026, first work in Korea must start by 31 December 2026; the applicable period is up to 20 years from that first date. An application is required.</p>
+        <p className="mt-2">The election is for qualifying foreign employees, excluding daily workers and certain related-enterprise employment. First work in Korea must start by 31 December 2029; the applicable period is up to 20 years from that first date. An application is required.</p>
         <p className="mt-2 text-sm text-muted-foreground">Residence status, employment history and remuneration rules need separate confirmation. This tool does not determine eligibility.</p>
         <Link href="/en/help#flat-tax" className="mt-3 inline-flex min-h-11 items-center text-primary underline">Eligibility checklist and official sources</Link>
       </section>
@@ -53,9 +54,9 @@ export default function FlatTaxPage() {
         {result && (
           <div className="mt-8">
             <div ref={resultRef} className="rounded-2xl bg-secondary/40 p-5" aria-live="polite" aria-atomic="true">
-              <h2 className="text-xl font-bold">Annual income tax in this model</h2>
+              <h2 className="text-xl font-bold">Income tax on 2026 pay</h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                {[{ label: "Progressive method", values: result.progressive }, { label: "Flat-tax method", values: result.flat }].map(({ label, values }) => (
+                {[{ label: "Progressive method", values: result.progressive }, { label: "Flat tax at 19%", values: result.flat }].map(({ label, values }) => (
                   <section key={label} className="min-w-0 rounded-xl border border-border bg-background p-4">
                     <h3 className="font-bold">{label}</h3>
                     <dl className="mt-3 space-y-2 text-sm">
@@ -67,7 +68,7 @@ export default function FlatTaxPage() {
                 ))}
               </div>
               <p className="mt-4 font-semibold">{result.difference === 0 ? "The modeled tax amounts are equal." : `The ${result.difference > 0 ? "progressive" : "flat-tax"} amount is ${money(Math.abs(result.difference))} KRW lower in this model.`}</p>
-              <p className="mt-2 text-sm">This is not take-home pay, a refund estimate or a recommendation to elect a method.</p>
+              <p className="mt-2 text-sm">On pay from 2027 (21%), flat tax is {money(result.flatFrom2027.total)} KRW. Not a refund estimate or advice.</p>
             </div>
             <details className="mt-4 rounded-xl border border-border p-4">
               <summary className="cursor-pointer py-2 font-semibold">How the progressive amount is calculated</summary>
@@ -79,6 +80,7 @@ export default function FlatTaxPage() {
                 <div><dt>Earned-income tax credit applied</dt><dd>{money(result.progressive.earnedCredit)} KRW</dd></div>
               </dl>
               <p className="mt-3 text-sm">National progressive brackets are 6–45%. Other deductions, standard and special credits, dependants, rent, treaty relief and non-resident rules are omitted. Local tax is modeled as 10% of national tax; displayed amounts are rounded to KRW and are not payroll withholding instructions.</p>
+              <p className="mt-3 text-sm">The national flat rate is 19% on pay earned in 2026 and 21% on pay earned from January 1, 2027 (Act No. 22152, December 22, 2026). The progressive rules used here are the same in both years. On pay from 2027, {flatGapFrom2027 === 0 ? "the two modeled amounts are equal." : `the ${flatGapFrom2027 > 0 ? "progressive" : "flat-tax"} amount is ${money(Math.abs(flatGapFrom2027))} KRW lower in this model.`}</p>
             </details>
           </div>
         )}

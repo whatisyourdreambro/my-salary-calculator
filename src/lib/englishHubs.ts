@@ -1,3 +1,4 @@
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { ENGLISH_TOOLS, type EnglishToolSlug } from "./englishTools";
 
 type Task = { title: string; description: string; href: string };
@@ -10,7 +11,7 @@ const tool = (slug: EnglishToolSlug): Task => {
   return { title: entry.title, description: entry.description, href: `/en/tools/${slug}` };
 };
 const guide = (slug: string, title: string, description: string): Task => ({ href: `/en/guides/${slug}`, title, description });
-const salary: Task = { href: "/en#calculator", title: "Korea take-home salary estimate", description: "A simplified 2026 regular-employee estimate in KRW, including modeled insurance and national/local tax." };
+const salary: Task = { href: "/en#calculator", title: "Korea take-home salary estimate", description: `A simplified ${CURRENT_RATES_YEAR} regular-employee estimate in KRW, including modeled insurance and national/local tax.` };
 const flat: Task = { href: "/en/flat-tax", title: "Korean income-tax comparison", description: "Compare a limited progressive model with the foreign-employee flat method; eligibility is separate." };
 const currency: Task = { href: "/en/salary-converter", title: "Gross salary currency converter", description: "Convert annual KRW pay using editable exchange rates; no overseas tax or cost-of-living model." };
 
