@@ -46,6 +46,20 @@ test('an empty or missing --base value stops the gate instead of comparing with 
   }
 });
 
+test('a mistyped option stops the gate instead of silently checking less', () => {
+  for (const [args, message] of [
+    [['--diff', '--base=origin/main'], /알 수 없는 인자: --base=origin\/main/],
+    [['--dif'], /알 수 없는 인자: --dif/],
+    [['--diff', 'origin/main'], /알 수 없는 인자: origin\/main/],
+    [['--base', 'HEAD'], /--base 는 --diff 와 함께/],
+  ]) {
+    const result = spawnSync(process.execPath, [SCRIPT, ...args], { encoding: 'utf8', timeout: 60000, windowsHide: true });
+    assert.equal(result.status, 1, args.join(' '));
+    assert.match(result.stderr, message);
+    assert.equal(result.stdout, '');
+  }
+});
+
 test('personal git settings and Korean file names cannot hide a new block above an ad', t => {
   for (const [name, configs] of [
     ['src/app/x/page.tsx', [['diff.noprefix', 'true']]],
@@ -62,6 +76,22 @@ test('personal git settings and Korean file names cannot hide a new block above 
     assert.equal(status, 1, `${name} ${JSON.stringify(configs)}\n${out}`);
     assert.ok(out.includes(`ERROR  ${name}:5 광고 <CalcResultAd>`), out);
   }
+});
+
+test('blank lines and renamed files are still compared when personal git settings change them', t => {
+  const f = fixture(t, { 'src/app/x/page.tsx': page('\n'), 'src/app/old/page.tsx': page() });
+  f.git('init', '-q');
+  f.git('config', 'diff.suppressBlankEmpty', 'true');
+  f.git('config', 'diff.renames', 'false');
+  f.git('add', '-A');
+  f.git('commit', '-q', '-m', 'base');
+  f.write('src/app/x/page.tsx', page('      <p>new</p>\n\n'));
+  f.git('mv', 'src/app/old', 'src/app/new');
+  f.write('src/app/new/page.tsx', page('      <p>new</p>\n'));
+  const { status, out } = f.run('--diff', '--base', 'HEAD');
+  assert.equal(status, 1, out);
+  assert.ok(out.includes('ERROR  src/app/x/page.tsx:5 광고 <CalcResultAd>(:7)'), out);
+  assert.ok(out.includes('ERROR  src/app/new/page.tsx:5 광고 <CalcResultAd>(:6)'), out);
 });
 
 test('an ad far down the import chain, or behind a re-export, still counts as a duplicate slot', t => {

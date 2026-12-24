@@ -58,6 +58,12 @@ if (DIFF_BASE.startsWith("-") || !/^[\w./~^-]+$/.test(DIFF_BASE)) {
   console.error("--base 값이 올바르지 않습니다:", DIFF_BASE || "(비어 있음)");
   process.exit(1);
 }
+// 모르는 인자도 멈춘다 — `--base=<ref>` 나 `--dif` 를 조용히 무시하면 diff 기준이 HEAD 로 바뀌거나 게이트가 꺼진 채 통과한다.
+const badArg = process.argv.slice(2).find((a, i) => !["--diff", "--verbose", "--base"].includes(a) && i + 2 !== BASE_IDX + 1);
+if (badArg !== undefined || (BASE_IDX > -1 && !DIFF_MODE)) {
+  console.error(badArg !== undefined ? `알 수 없는 인자: ${badArg} (기준 커밋은 --base <ref> 로 띄어 쓴다)` : "--base 는 --diff 와 함께 쓴다");
+  process.exit(1);
+}
 // CI 판정 — GitHub Actions 는 CI=true 를 넣는다. "false"/"0" 은 로컬 취급.
 const IN_CI = !!process.env.CI && !/^(0|false)$/i.test(process.env.CI);
 
@@ -446,9 +452,10 @@ let diffFailed = false;
 const gitDiff = (context) => {
   try {
     // -c core.safecrlf=false: 작업 트리 LF/CRLF 경고(stderr 소음) 억제 — 결과 영향 없음
-    // 나머지는 출력 형식 고정: 개인 git 설정(색·외부 diff·접두사 a/ b/ 제거)이나 한글 파일 이름의 따옴표 표기가
-    // 있으면 아래 파서가 파일 이름을 못 읽어 게이트가 아무것도 보지 않고 통과한다(2026-12-25).
-    return execFileSync("git", ["-c", "core.safecrlf=false", "-c", "core.quotepath=false", "diff", "--no-color", "--no-ext-diff",
+    // 나머지는 출력 형식 고정: 개인 git 설정(색·외부 diff·접두사 a/ b/ 제거·빈 줄의 앞 공백 생략·이름 변경 추적 끄기)이나
+    // 한글 파일 이름의 따옴표 표기가 있으면 아래 파서가 파일 이름이나 기존 광고 줄을 못 읽어 게이트가 그냥 통과한다(2026-12-25).
+    return execFileSync("git", ["-c", "core.safecrlf=false", "-c", "core.quotepath=false", "-c", "diff.suppressBlankEmpty=false",
+      "diff", "--no-color", "--no-ext-diff", "--find-renames",
       "--src-prefix=a/", "--dst-prefix=b/", `-U${context}`, DIFF_BASE, "--", "src/**/*.tsx"], {
       cwd: ROOT,
       encoding: "utf8",
