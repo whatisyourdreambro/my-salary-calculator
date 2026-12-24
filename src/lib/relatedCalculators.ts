@@ -158,7 +158,7 @@ export const CATEGORY_RECOMMENDATIONS: Record<string, RelatedItem[]> = {
  family: [
  { path: "/hub/daily-life", title: "생활·건강·가족 허브", description: "결혼·육아 비용 계산 모음", icon: "Users" },
  { path: "/calc/baby-yearly-cost", title: "자녀 양육비 1년차", description: "출산·기저귀·분유 합산", icon: "Heart" },
- { path: "/calc/education-cost-cumulative", title: "교육비 18년 누적", description: "유치원~대학 누적 교육비", icon: "TrendingUp" },
+ { path: "/calc/education-cost-cumulative", title: "교육비 누적", description: "유치원~대학 누적 교육비", icon: "TrendingUp" },
  { path: "/parental-leave", title: "육아휴직 급여", description: "월 급여별 수령액 계산", icon: "Calendar" },
  ],
 };

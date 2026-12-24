@@ -697,7 +697,7 @@ export const seedCompanies: CompanyProfile[] = [
  source:
  "에너지경제 2026-03-12 — 2025년 사업보고서 인용 (등기임원 제외, 직원 1만2,922명·기간제 225명 포함)",
  sourceUrl: "https://m.ekn.kr/view.php?key=20260312027067373",
- note: "평균 근속 8년 2개월을 8.2년으로 표기. 성과급 호황기였던 2023년(1억2,300만원) 대비 낮아졌다가 회복 중.",
+ note: "평균 근속 8년 2개월을 8.2년으로 표기. 성과급 호황기였던 2023년(1억2,300만원) 대비 낮아졌다.",
  },
  name: { ko: "LG에너지솔루션", en: "LG Energy Solution" },
  industry: "Battery",
