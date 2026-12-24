@@ -94,8 +94,8 @@ describe("메리츠화재 공시 카드 — 세계일보 인용 -> DART 2025 사
     expect(d.note).toBe("2024년은 1억3,876만원(2024 사업보고서 합계).");
     // 보도 인용·다른 공시(지배구조 연차보고서) 값·원문이 싣지 않는 파생값(성별 행 가중 13,167·급여총액÷인원 9,689)은 카드에 없다
     expect(JSON.stringify(c)).not.toMatch(/세계일보|머니S|13,164|v\.daum\.net|13,167|9,689/);
-    // 데이터 날짜는 그대로(메타 동결 — cfa4c670c 와 같다)
-    expect(allCompanies.find((x) => x.id === "meritz-fire")!.lastUpdated).toBe("2026-05-15");
+    // 데이터 날짜는 성과급 추정을 보도된 지급률(연봉의 60%)에 맞춘 2026-12-25 (y27PayTablesB.test.ts)
+    expect(allCompanies.find((x) => x.id === "meritz-fire")!.lastUpdated).toBe("2026-12-25");
     // 비교 기준 OLD 는 운영 문구 그대로다 — bd68d860 고정본(재생성 금지)이 종전 출처를 그대로 가진다
     expect((preGateSnapshot as { disclosedSources: Record<string, string> }).disclosedSources["meritz-fire"]).toBe(OLD.source);
   });
@@ -149,7 +149,7 @@ describe("메리츠화재 공시 카드 — 세계일보 인용 -> DART 2025 사
     expect(text).not.toContain("전년 대비");
   });
 
-  it("제목·meta description·페이지 수정일은 그대로 — 출처가 DART 원문이 돼도 L10' 후미 대상이 되지 않는다(메타 동결)", async () => {
+  it("제목 틀·meta description 은 그대로(제목 금액만 2026-12-25 연봉표 정정) — 출처가 DART 원문이 돼도 L10' 후미 대상이 되지 않는다(메타 동결)", async () => {
     const { companyPageTitleAndDescription } = await import("@/lib/companyPageMetadata");
     const { companyMetaDisclosedFigure, DISCLOSED_CORRECTION_HOLD_IDS } = await import("@/lib/companyMetaDisclosed");
     const { companyPageModified } = await import("@/lib/pageModified");
@@ -163,7 +163,7 @@ describe("메리츠화재 공시 카드 — 세계일보 인용 -> DART 2025 사
       fiscalYear: "2025",
     });
     const { title, description } = companyPageTitleAndDescription(c);
-    expect(title).toBe("메리츠화재 연봉 2026 — 신입 8,500만원~시니어 1억 6,200만원 직급별 연봉표 | 머니샐러리");
+    expect(title).toBe("메리츠화재 연봉 2026 — 신입 8,800만원~시니어 1억 4,700만원 직급별 연봉표 | 머니샐러리");
     expect(description).not.toContain("공시 평균연봉");
     const before = companyPageModified(c, new Date("2026-09-30T14:59:59.999Z")).getTime();
     expect(companyPageModified(c, new Date("2026-11-02T03:00:00Z")).getTime()).toBe(before);

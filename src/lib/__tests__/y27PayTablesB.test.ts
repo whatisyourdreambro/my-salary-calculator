@@ -1,0 +1,110 @@
+// 은행·보험 직급별 연봉표 — 같은 쪽에 적힌 직급별 평균(은행연합회 공시)·성과급 지급률(보도)·알리오 공시와 어긋나지 않게 고정한다(2026-12-25).
+// 종전에는 은행의 11~15년차가 공시된 책임자 평균보다 1,700만~2,500만원 높았고, 성과급 추정이 실제 지급액의 두세 배였다.
+import { describe, expect, it } from "vitest";
+import { getCompanyPayNotes } from "@/data/companyPay";
+import { officialEntryPayById } from "@/data/publicEntryPay";
+import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { getSalaryGroupPeers } from "@/lib/companyContentBuilder";
+import type { JobLevel } from "@/types/company";
+
+const RANKS: JobLevel[] = ["entry", "junior", "senior", "lead", "executive"];
+const get = (id: string) => companyRepository.getById(id)!;
+const base = (id: string, rank: JobLevel) => get(id).salary[rank].base / 10_000;
+const incentive = (id: string, rank: JobLevel) => (get(id).salary[rank].incentive.avgAmount ?? 0) / 10_000;
+const total = (id: string, rank: JobLevel) => base(id, rank) + incentive(id, rank);
+const facts = (id: string) => getCompanyPayNotes(id)!.points.map((p) => `${p.title} ${p.text}`).join(" ");
+
+/** 고친 회사의 총액 다섯 개(만원) */
+const TOTALS: Readonly<Record<string, readonly number[]>> = {
+  "hana-bank": [6700, 8600, 12000, 14500, 33000],
+  "shinhan-bank": [6400, 8200, 11400, 13500, 32000],
+  "kb-bank": [6450, 8350, 11600, 14200, 32700],
+  "woori-bank": [6100, 7900, 10900, 13500, 30500],
+  ibk: [6200, 6800, 8350, 10300, 27000],
+  "hyundai-marine": [5800, 7350, 9900, 13350, 29500],
+  "kb-insurance": [5800, 7200, 9850, 13450, 28800],
+  "meritz-fire": [8800, 10900, 14700, 20000, 42000],
+};
+
+describe("은행·보험 직급별 연봉표", () => {
+  it.each(Object.entries(TOTALS))("%s: 총액 다섯 개가 고친 값이고 직급마다 커진다", (id, totals) => {
+    const now = RANKS.map((rank) => total(id, rank));
+    expect(now).toEqual(totals);
+    for (let i = 1; i < now.length; i++) {
+      expect(now[i]).toBeGreaterThan(now[i - 1]);
+      expect(base(id, RANKS[i])).toBeGreaterThan(base(id, RANKS[i - 1]));
+      expect(incentive(id, RANKS[i])).toBeGreaterThanOrEqual(incentive(id, RANKS[i - 1]));
+    }
+    expect((now[0] * 10_000) % 500_000).toBe(0);
+    expect(get(id).lastUpdated >= "2026-12-25").toBe(true);
+  });
+
+  // 같은 쪽 사실에 적힌 2025년 책임자 평균
+  it.each([
+    ["hana-bank", 14500, "책임자 1억4,500만원"],
+    ["shinhan-bank", 13500, "책임자 1억3,500만원"],
+    ["kb-bank", 14200, "책임자 1억4,200만원"],
+    ["woori-bank", 13500, "책임자급 1억3,500만원"],
+  ])("%s: 11~15년차 총액이 공시된 책임자 평균과 같다", (id, manager, written) => {
+    expect(facts(id)).toContain(written);
+    expect(total(id, "lead")).toBe(manager);
+  });
+
+  it("하나·국민·우리은행의 6~10년차는 행원 평균과 책임자 평균의 가운데에서 3% 안이다", () => {
+    for (const [id, staff, manager] of [["hana-bank", 8900, 14500], ["kb-bank", 9400, 14200], ["woori-bank", 8400, 13500]] as const) {
+      expect(Math.abs(total(id, "senior") / ((staff + manager) / 2) - 1), id).toBeLessThan(0.03);
+    }
+  });
+
+  it("은행 성과급은 보도·공시된 지급액 크기다 (책임자급 총액의 8~16%)", () => {
+    // 우리은행: 1인당 평균 738만(2024)·976만원(2025) + 현금성 포인트 200만·300만원, 신한은행: 경영성과급 1,133만·1,006만원 + 기타 720만원
+    expect(facts("woori-bank")).toContain("976만원");
+    expect(facts("shinhan-bank")).toContain("1,006만원");
+    const average = { "woori-bank": (738 + 976) / 2 + (200 + 300) / 2, "shinhan-bank": (1133 + 1006) / 2 + 720 };
+    for (const [id, won] of Object.entries(average)) {
+      expect(Math.abs(incentive(id, "lead") / won - 1), id).toBeLessThan(0.2);
+    }
+    for (const id of ["hana-bank", "shinhan-bank", "kb-bank", "woori-bank"]) {
+      const share = incentive(id, "lead") / total(id, "lead");
+      expect(share, id).toBeGreaterThan(0.08);
+      expect(share, id).toBeLessThan(0.16);
+    }
+  });
+
+  it("기업은행: 공시 초임 5,820만원과 일반정규직 평균 1억1,544만원(근속 195개월)을 이은 선 위에 있다", () => {
+    expect(facts("ibk")).toContain("5,820만원");
+    expect(facts("ibk")).toContain("1억1,544만원");
+    const at = (year: number) => 5820.2 + ((11543.9 - 5820.2) / (195 / 12 - 1.5)) * (year - 1.5);
+    for (const [rank, year] of [["junior", 4], ["senior", 8], ["lead", 13]] as const) {
+      expect(Math.abs(total("ibk", rank) / at(year) - 1), rank).toBeLessThan(0.01);
+    }
+  });
+
+  it("보험사 인센티브는 보도된 지급률이다 — 현대해상 11.3%(17·17·0%), KB손해보험 20%, 메리츠화재 60%", () => {
+    for (const [id, rate, ranks] of [
+      ["hyundai-marine", (17 + 17 + 0) / 3 / 100, ["entry", "junior", "senior", "lead"]],
+      ["kb-insurance", 0.2, ["junior", "senior", "lead"]],
+      ["meritz-fire", 0.6, ["entry", "junior", "senior", "lead"]],
+    ] as const) {
+      for (const rank of ranks) expect(Math.abs(incentive(id, rank) / base(id, rank) - rate), `${id} ${rank}`).toBeLessThan(0.01);
+    }
+  });
+
+  it("하나은행과 신한은행의 기본급 추정이 달라져 '수치가 동일한 회사들' 안내에서 빠진다", () => {
+    expect(getSalaryGroupPeers(get("hana-bank"))).toEqual([]);
+    expect(getSalaryGroupPeers(get("shinhan-bank"))).toEqual([]);
+  });
+});
+
+describe("산업은행·국민건강보험공단 신입 행", () => {
+  it.each([
+    ["kdb", "5,483만원", 7200],
+    ["nhis", "4,321만원", 5300],
+  ])("%s: 표의 신입은 알리오 초임이고, 자체 추정(제목·요약)은 그대로다", (id, written, estimate) => {
+    const pay = officialEntryPayById.get(id)!;
+    expect(facts(id)).toContain(written);
+    expect(Math.round(pay.totalWon / 10_000).toLocaleString("ko-KR") + "만원").toBe(written);
+    expect(total(id, "entry")).toBe(estimate);
+    expect(estimate * 10_000).toBeGreaterThan(pay.totalWon * 1.2);
+  });
+});

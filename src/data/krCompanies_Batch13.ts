@@ -31,7 +31,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
       pros: ["공공금융 중 최고 수준의 연봉 패키지", "국가 산업 금융의 핵심 역할로 높은 직업적 자부심", "MBA·해외 파견 등 풍부한 성장 지원"],
       cons: ["높은 업무 강도와 야근 빈도", "기업 구조조정 등 스트레스성 업무 존재", "여의도 본사 중심으로 출퇴근 부담"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "exim-bank",

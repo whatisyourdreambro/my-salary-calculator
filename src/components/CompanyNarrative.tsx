@@ -51,7 +51,7 @@ export default function CompanyNarrative({ company }: Props) {
   const executiveTotal =
     company.salary.executive.base +
     (company.salary.executive.incentive.avgAmount || 0);
-  // 공공기관 7곳은 위 표의 신입 행이 공시 초임이라, 여기 신입 금액이 추정임을 밝힌다 (글자 수·텍스트 노드 구조는 다른 회사와 같다 — 광고 위)
+  // 공공기관 9곳은 위 표의 신입 행이 공시 초임이라, 여기 신입 금액이 추정임을 밝힌다 (글자 수·텍스트 노드 구조는 다른 회사와 같다 — 광고 위)
   const hasOfficialEntry = getOfficialEntryPay(company) !== null;
   const notes = getCompanyPayNotes(company.id);
   // 사업보고서의 남녀·부문별 값 — 아래 확인한 사실에 이미 적은 회사는 되풀이하지 않는다

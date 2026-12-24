@@ -103,11 +103,14 @@ export const krCompanies_Batch31: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🛡️",
     description: "KB금융그룹 계열 손해보험사. 자동차·장기·일반보험 사업을 운영.",
+    // 2026-12-25: 인센티브를 보도된 비율에 맞췄다 — 성과급은 '매년 연봉의 20% 내외'(머니투데이 2026-02-13
+    //   https://www.mt.co.kr/finance/2026/02/13/2026021316131692634). 종전에는 6~10년차 27%, 11~15년차 32%였다. 신입은 이미 21%라 그대로다.
+    //   노사 합의 비율(750% · 400%+390만원)은 상여 기준이라 연봉으로 바꿀 수 없어 쓰지 않았다. base 는 초임 보도가 없어 그대로다.
     salary: {
       entry: { base: 48000000, incentive: { target: 18, max: 50, avgAmount: 10000000 } },
-      junior: { base: 60000000, incentive: { target: 18, max: 50, avgAmount: 13000000 } },
-      senior: { base: 82000000, incentive: { target: 22, max: 60, avgAmount: 22000000 } },
-      lead: { base: 112000000, incentive: { target: 27, max: 72, avgAmount: 36000000 } },
+      junior: { base: 60000000, incentive: { target: 18, max: 50, avgAmount: 12000000 } },
+      senior: { base: 82000000, incentive: { target: 22, max: 60, avgAmount: 16500000 } },
+      lead: { base: 112000000, incentive: { target: 27, max: 72, avgAmount: 22500000 } },
       executive: { base: 200000000, incentive: { target: 42, max: 100, avgAmount: 88000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 21, usageRate: 80 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "본사 일부 유연근무, 영업·심사 직군 출근" } },
@@ -116,7 +119,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       { category: "family", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 12000000 },
     ],
     culture: { score: 7.7, keywords: ["보험", "KB계열", "안정"], pros: ["KB금융 계열 안정성과 복지", "양호한 워라밸"], cons: ["보험업 특유의 보수적 문화", "영업 직군 실적 압박"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "shinhan-life",

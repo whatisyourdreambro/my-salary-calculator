@@ -18,11 +18,16 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🏦",
     description: "리딩뱅크. 더 쉽고 편안한, 더 새로운 금융.",
+    // 2026-12-25: 11~15년차 1억6,000만원이 같은 쪽에 있는 책임자 평균 1억3,500만원(2025년, 성과급 포함)보다 높아 그 평균으로 맞췄다.
+    //   은행연합회 지배구조공시 2026-04-15 https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6156 — 관리자 1억8,000만 · 책임자 1억3,500만 · 행원 등 6,800만원.
+    //   행원 등 평균에는 다른 직군이 섞여 있어 신입~10년차 총액의 근거로 쓰지 않고 총액을 그대로 둔다.
+    // 인센티브 = 1인당 평균 경영성과급 1,133만(2024) · 1,006만원(2025)과 기타 성과보수 720만원(2025) — 직원 평균 1억2,300만원의 약 15%.
+    //   신입과 3~5년차는 이미 이 비율과 맞아 그대로다. 은행연합회 2025년 경영현황 보고서 https://www.kfb.or.kr/publicdata/business_open_report.php
     salary: {
       entry: { base: 54000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
       junior: { base: 68000000, incentive: { target: 15, max: 30, avgAmount: 14000000 } },
-      senior: { base: 92000000, incentive: { target: 15, max: 35, avgAmount: 22000000 } },
-      lead: { base: 125000000, incentive: { target: 20, max: 40, avgAmount: 35000000 } },
+      senior: { base: 96000000, incentive: { target: 15, max: 35, avgAmount: 18000000 } },
+      lead: { base: 114000000, incentive: { target: 20, max: 40, avgAmount: 21000000 } },
       executive: { base: 230000000, incentive: { target: 35, max: 70, avgAmount: 90000000 } },
     },
     // 직급별 연봉 — 보수체계 연차보고서 공시(뉴스1 2026-03)·금감원 국감자료(이데일리 2023-10)·
@@ -69,7 +74,7 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "영업점 중심 근무" } },
     benefits: [{ category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 }, { category: "financial", title: "사내대출", description: "저금리 주택자금 대출", value: 5000000 }],
     culture: { score: 8.3, keywords: ["리딩뱅크", "안정", "성과급"], pros: ["국내 최고 수준의 은행 연봉과 성과급", "높은 고용 안정성", "탄탄한 복지 제도"], cons: ["영업점 실적 압박", "보수적인 조직 문화"] },
-    lastUpdated: "2026-08-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "kb-bank",
@@ -86,11 +91,17 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🏦",
     description: "국민의 평생 금융 파트너.",
+    // 2026-12-25: 11~15년차 1억6,300만원이 같은 쪽에 있는 책임자 평균 1억4,200만원(2025년, 성과급 포함)보다 높아 그 평균으로 맞췄다.
+    //   은행연합회 지배구조공시 2026-04-15 https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6155 — 관리자 이상 1억8,900만 · 책임자 1억4,200만 · 행원 9,400만원.
+    // 6~10년차 1억1,600만원은 행원과 책임자 평균의 가운데(1억1,800만원)와 가까워 신입~10년차 총액은 그대로 둔다.
+    // 인센티브 = 2024년 230%, 2025년 300%(현금 250%+우리사주 50%)+200만원, 2026년 300%+700만원의 평균. 250%가 1인당 836만원이었으므로
+    //   100%는 직원 평균 1억2,300만원의 약 2.7%이고, 평균 277%는 7.5%다. 여기에 현금 평균 300만원을 더했다. 3~5년차는 신입보다 작지 않게 두었다.
+    //   https://www.nocutnews.co.kr/news/6078686 · https://www.smarttoday.co.kr/ko-kr/articles/70511 · https://www.ajunews.com/view/20260220062007969
     salary: {
       entry: { base: 54000000, incentive: { target: 15, max: 30, avgAmount: 10500000 } },
-      junior: { base: 69000000, incentive: { target: 15, max: 30, avgAmount: 14500000 } },
-      senior: { base: 93000000, incentive: { target: 15, max: 35, avgAmount: 23000000 } },
-      lead: { base: 127000000, incentive: { target: 20, max: 40, avgAmount: 36000000 } },
+      junior: { base: 73000000, incentive: { target: 15, max: 30, avgAmount: 10500000 } },
+      senior: { base: 104000000, incentive: { target: 15, max: 35, avgAmount: 12000000 } },
+      lead: { base: 128000000, incentive: { target: 20, max: 40, avgAmount: 14000000 } },
       executive: { base: 235000000, incentive: { target: 35, max: 70, avgAmount: 92000000 } },
     },
     // 직급별 연봉 — 보수체계 연차보고서 공시(뉴스1 2026-03)·금감원 국감자료(이데일리 2023-10)·
@@ -137,7 +148,7 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 78 }, remoteWork: { policy: "office", description: "영업점 중심 근무" } },
     benefits: [{ category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 }, { category: "health", title: "종합건강검진", description: "본인·배우자 검진 지원", value: 1500000 }],
     culture: { score: 8.2, keywords: ["1등은행", "안정", "복지"], pros: ["국내 1위 은행의 압도적 규모와 안정성", "업계 최상위 복지 수준", "다양한 직무 경험 기회"], cons: ["조직 규모가 커 의사결정이 느림", "영업 실적 부담"] },
-    lastUpdated: "2026-08-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "woori-bank",
@@ -155,11 +166,17 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🏦",
     description: "우리나라 1등 은행을 향한 도전. 우리 WON.",
+    // 2026-12-25: 11~15년차 1억5,200만원이 같은 쪽 직급표의 책임자급 평균 1억3,500만원(2025년, 성과급 포함)보다 높아 그 평균으로 맞췄다.
+    //   관리자급 이상 1억8,600만 · 책임자급 1억3,500만 · 행원급 이하 8,400만원 — 이데일리 2026-03-07 https://marketin.edaily.co.kr/News/ReadE?newsId=05910566645380696
+    // 6~10년차 1억900만원은 행원급과 책임자급 평균의 가운데(1억950만원)라 신입~10년차 총액은 그대로 둔다.
+    // 인센티브 = 1인당 평균 경영성과급 738만(2024) · 976만원(2025, 월 기본급의 233.5%) — 직원 평균의 약 7% — 과 현금성 포인트 200만 · 300만원.
+    //   종전 3,200만원은 1인당 평균의 세 배가 넘었다. 3~5년차는 신입보다 작지 않게 두었다.
+    //   https://www.kfb.or.kr/publicdata/business_open_report.php · https://www.hankyung.com/article/2025011332541
     salary: {
       entry: { base: 52000000, incentive: { target: 15, max: 30, avgAmount: 9000000 } },
-      junior: { base: 66000000, incentive: { target: 15, max: 30, avgAmount: 13000000 } },
-      senior: { base: 89000000, incentive: { target: 15, max: 35, avgAmount: 20000000 } },
-      lead: { base: 120000000, incentive: { target: 20, max: 40, avgAmount: 32000000 } },
+      junior: { base: 70000000, incentive: { target: 15, max: 30, avgAmount: 9000000 } },
+      senior: { base: 98500000, incentive: { target: 15, max: 35, avgAmount: 10500000 } },
+      lead: { base: 123000000, incentive: { target: 20, max: 40, avgAmount: 12000000 } },
       executive: { base: 220000000, incentive: { target: 35, max: 70, avgAmount: 85000000 } },
     },
     // 직급별 연봉 — 2025년 지배구조 및 보수체계 연차보고서 공시(데일리머니 2026-03·뉴스1 2026-03·
@@ -194,7 +211,7 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 76 }, remoteWork: { policy: "office", description: "영업점 중심 근무" } },
     benefits: [{ category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 11000000 }, { category: "lifestyle", title: "휴양시설", description: "제휴 콘도·리조트 이용", value: 1000000 }],
     culture: { score: 7.9, keywords: ["전통", "안정", "보수적"], pros: ["역사 깊은 시중은행의 안정성", "탄탄한 학자금·대출 복지", "공채 기수 문화의 끈끈함"], cons: ["4대 은행 중 보수적인 편", "영업점 실적 압박"] },
-    lastUpdated: "2026-08-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "kbank",
@@ -394,17 +411,20 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🌊",
     description: "사람을 생각하는 손해보험. 하이카로 잇는 안심.",
+    // 2026-12-25: 인센티브를 실제 지급률의 평균으로 바로잡았다 — 2024년 연봉의 17%, 2025년 2월 7일 17%, 2026년 없음 → 11.3%. 종전 값은 19~27%였다.
+    //   https://www.sidae.com/article/2025021209135329625 · https://www.mt.co.kr/finance/2026/02/13/2026021316131692634
+    // base 는 그대로 — 공시 평균(남 1억3,100만원·17.3년, 여 7,600만원·13.4년)은 직군이 나뉘어 있지 않고, 보도된 초임도 없다.
     salary: {
-      entry: { base: 52000000, incentive: { target: 15, max: 35, avgAmount: 10000000 } },
-      junior: { base: 66000000, incentive: { target: 15, max: 35, avgAmount: 14000000 } },
-      senior: { base: 89000000, incentive: { target: 15, max: 40, avgAmount: 21000000 } },
-      lead: { base: 120000000, incentive: { target: 20, max: 45, avgAmount: 32000000 } },
+      entry: { base: 52000000, incentive: { target: 15, max: 35, avgAmount: 6000000 } },
+      junior: { base: 66000000, incentive: { target: 15, max: 35, avgAmount: 7500000 } },
+      senior: { base: 89000000, incentive: { target: 15, max: 40, avgAmount: 10000000 } },
+      lead: { base: 120000000, incentive: { target: 20, max: 45, avgAmount: 13500000 } },
       executive: { base: 215000000, incentive: { target: 35, max: 70, avgAmount: 80000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "본사·지점 근무" } },
     benefits: [{ category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 11000000 }, { category: "lifestyle", title: "휴양시설", description: "제휴 콘도·리조트 이용", value: 1000000 }],
     culture: { score: 8.0, keywords: ["손보", "안정", "워라밸"], pros: ["손해보험 상위권의 안정적 기반", "보험업계 중 준수한 워라밸", "탄탄한 학자금·복지 제도"], cons: ["보수적인 보험업 문화", "영업 부서의 실적 압박"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "hanwha-life",
