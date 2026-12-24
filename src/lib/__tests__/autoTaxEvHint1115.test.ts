@@ -9,15 +9,16 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import AutoTaxClient from "@/app/auto-tax-2026/AutoTaxClient";
+import { calcAutoTax } from "@/lib/autoTax";
 
 const src = readFileSync(resolve(process.cwd(), "src/app/auto-tax-2026/AutoTaxClient.tsx"), "utf8");
 
 describe("/auto-tax-2026 전기차 경감률 안내", () => {
   it("전기차면 '(전기차는 경감 없음)', 아니면 기존 두 안내 그대로", () => {
     expect(src).toContain(
-      '경감률: {result.depRate}% {isElectric ? "(전기차는 경감 없음)" : years < 3 ? "(3년차부터 경감 시작)" : `(매년 5%씩 차감, 최대 50%)`}',
+      '경감률: {reductionPercent}% {isElectric ? "(전기차는 경감 없음)" : years < 3 ? "(3년차부터 경감 시작)" : `(매년 5%씩 차감, 최대 50%)`}',
     );
-    expect(src).toContain("const depRate = isElectric ? 0 : getDepreciationRate(years);");
+    expect(calcAutoTax({ cc: 2000, years: 12, electric: true }).ageReduction).toBe(0);
   });
 
   it("기본 렌더(전기차 아님·3년차)는 종전과 같은 안내를 낸다", () => {

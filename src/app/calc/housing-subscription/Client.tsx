@@ -18,10 +18,10 @@ export default function HousingSubscriptionClient() {
     <div className="space-y-5 mb-10">
       <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 space-y-5">
         <div>
-          <label className="text-xs font-bold uppercase tracking-widest block mb-2 text-faint-blue">월 납입액</label>
-          <input type="range" min="50000" max="500000" step="10000" value={monthly}
+          <label htmlFor="hs-monthly" className="text-xs font-bold uppercase tracking-widest block mb-2 text-faint-blue">월 납입액</label>
+          <input id="hs-monthly" type="range" min="50000" max="500000" step="10000" value={monthly}
             onChange={(e) => setMonthly(Number(e.target.value))} className="w-full accent-electric"
-            aria-label="월 납입액" />
+            aria-valuetext={`${fmt(monthly)}원`} />
           <div className="flex justify-between mt-2">
             <span className="text-2xl font-black text-electric">{fmt(monthly)}원</span>
             <span className="text-xs text-faint-blue">연 {fmt(result.yearlyContribution)}원</span>
@@ -33,10 +33,10 @@ export default function HousingSubscriptionClient() {
           )}
         </div>
         <div>
-          <label className="text-xs font-bold uppercase tracking-widest block mb-2 text-faint-blue">총급여</label>
-          <input type="range" min="20000000" max="150000000" step="5000000" value={salary}
+          <label htmlFor="hs-salary" className="text-xs font-bold uppercase tracking-widest block mb-2 text-faint-blue">총급여</label>
+          <input id="hs-salary" type="range" min="20000000" max="150000000" step="5000000" value={salary}
             onChange={(e) => setSalary(Number(e.target.value))} className="w-full accent-electric"
-            aria-label="총급여" />
+            aria-valuetext={`${fmt(salary)}원`} />
           <div className="text-sm text-navy dark:text-canvas-50 font-bold mt-1">{fmt(salary)}원</div>
           {!result.eligibleForDeduction && (
             <p className="text-xs text-rose-500 mt-1 font-bold">

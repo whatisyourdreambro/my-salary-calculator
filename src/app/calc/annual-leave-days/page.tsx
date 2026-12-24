@@ -12,17 +12,18 @@ import { GuideMidAd, InArticleAd } from "@/components/AdPlacement";
 import { CalendarDays, Info } from "lucide-react";
 import AnnualLeaveDaysClient from "./Client";
 import { staticRouteLastModified } from "@/app/sitemap";
+import { toKstIsoDateTime } from "@/config/siteDates";
 
 /** 정적 HTML 의 기준일 — 빌드 시각의 KST 날짜 (클라이언트가 마운트 뒤 방문일로 바꾼다) */
 function buildDayKst(): string {
-  return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  return toKstIsoDateTime(new Date()).slice(0, 10);
 }
 
 const FAQ_ITEMS = [
   {
     question: "연차는 1년에 몇 개 발생하나요?",
     answer:
-      "1년간 80% 이상 출근하면 15일이 발생하고, 3년 이상 계속 근로하면 최초 1년을 초과하는 매 2년마다 1일씩 가산됩니다(근로기준법 60조). 공식은 15 + (근속연수−1)÷2의 내림값이며 상한은 25일입니다. 예: 만 3년차 16일, 만 7년차 18일, 만 21년 이상 25일.",
+      "1년간 80% 이상 출근하면 15일이 발생하고, 3년 이상 계속 근로하면 최초 1년을 초과하는 매 2년마다 1일씩 가산됩니다(근로기준법 60조). 공식은 15 + (근속연수−1)÷2의 내림값이며 상한은 25일입니다. 예: 만 3년 16일, 만 7년 18일, 만 21년 이상 25일. 육아휴직, 출산전후휴가, 업무상 부상·질병으로 쉰 기간은 출근한 것으로 봅니다(같은 조 6항).",
   },
   {
     question: "입사 1년 미만인데 연차가 있나요?",
@@ -131,7 +132,7 @@ export default function AnnualLeaveDaysPage() {
             <Info size={18} className="text-electric flex-shrink-0 mt-1" />
             <p className="text-xs text-muted-blue dark:text-canvas-300 leading-relaxed">
               개근·80% 출근을 가정한 법정 최소 기준입니다. 취업규칙·단체협약이 더 유리하면 그
-              기준이 우선하며, 회계연도 방식의 비례연차 소수점 처리와 육아휴직·휴직 기간 처리는
+              기준이 우선하며, 회계연도 방식의 비례연차 소수점 처리와 휴직 기간 처리는
               회사 규정 확인이 필요합니다. 구체적 분쟁은 노무사 상담을 권합니다.
             </p>
           </div>

@@ -20,7 +20,7 @@ describe("/auto-tax-2026 — 2027년 1월 연납 답 (SEASONB ideas[1])", () => 
     const a = faqs.slice(faqs.indexOf('q: "자동차세 연납 할인은 얼마나 되나요?"'));
     const answer = a.slice(0, a.indexOf("},"));
     expect(answer).toContain("2027년 1월 연납도 같은 방식입니다.");
-    expect(answer).toContain("2026년 11월 15일 현재 지방세법 시행령 제125조 제6항은 공제 이자율을 연도 제한 없이 5%로 정하고 있어");
+    expect(answer).toContain("2026년 12월 25일 현재 지방세법 시행령 제125조 제6항은 공제 이자율을 연도 제한 없이 5%로 정하고 있어");
     expect(answer).toContain("2027년 1월 16~31일(31일이 일요일이라 2월 1일까지, 지방세기본법 제24조)");
     // 리뷰 2026-11-15: 시행령은 연말에 자주 바뀌어 왔다 — 2027년 공제율은 현행 조문 조건부로만 쓴다(미래 결정 단정 금지)
     expect(answer).toContain("5%로 정하고 있어, 개정이 없으면 2027년 1월 16~31일");

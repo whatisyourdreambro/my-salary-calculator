@@ -154,8 +154,7 @@ function renderVerdictCard(
             <div className="rounded-xl px-4 py-3 bg-canvas-50 dark:bg-canvas-800 text-[11px] text-muted-blue dark:text-canvas-300 leading-relaxed">
               이 판정은 <strong className="text-navy dark:text-canvas-50">2026년 귀속분(2027년 1~2월 정산)</strong> 기준으로,
               소득요건은 연간 소득금액 <strong className="text-navy dark:text-canvas-50">100만원 이하</strong>(근로소득만 있으면 총급여
-              500만원 이하)입니다. 2026년 8월 3일 발표된 세제개편안의 <strong className="text-navy dark:text-canvas-50">300만원 완화</strong>는
-              국회를 통과해야 하며, 통과 시에도 <strong className="text-navy dark:text-canvas-50">2027년 귀속분(2028년 초 정산)부터</strong> 적용됩니다.
+              500만원 이하)입니다. 2026년 공포된 개정법의 <strong className="text-navy dark:text-canvas-50">300만원 완화</strong>는 <strong className="text-navy dark:text-canvas-50">2027년 귀속분(2028년 초 정산)부터</strong> 적용됩니다.
             </div>
           </div>
         </div>
@@ -354,7 +353,7 @@ export default function DependentCheckClient() {
           부양가족을 확인했다면, 환급액도 미리 계산해 보세요
         </h2>
         <p className="text-sm text-muted-blue dark:text-canvas-300 mb-4 leading-relaxed">
-          기본공제 대상자 수를 연말정산 계산기에 넣으면 올해 예상 환급(또는 추가 납부)액이 바로 나옵니다.
+          기본공제 대상자 수를 연말정산 계산기에 넣으면 예상 환급(또는 추가 납부)액이 바로 나옵니다.
         </p>
         <Link
           href="/year-end-tax"
