@@ -74,8 +74,13 @@ export interface CalculatorDef {
  caveats?: string[];
  /** 관련 계산기 슬러그 (3~5개 권장) */
  relatedSlugs?: string[];
- /** Publication date of a new calculator, independent of site-wide releases. */
+ /**
+  * 공개일(YYYY-MM-DD, KST). 사이트맵 날짜로 쓰이고, "2026-09-10" 은 /calc 목록의 '새 계산기' 거르기 기준이기도 하다
+  * (CalcIndexClient.tsx). 그래서 expandedFinance/Practical 의 내용 수정일은 여기가 아니라 modifiedAt 에 적는다.
+  */
  publishedAt?: string;
+ /** 설명·FAQ·계산이 실제로 바뀐 날(YYYY-MM-DD, KST). 화면에는 나오지 않는다. 사이트맵(sitemap.ts)이 이 값을 publishedAt 보다 먼저 읽도록 이어야 검색엔진에 전해진다. */
+ modifiedAt?: string;
  /** Public references explaining the model or calculation method. */
  sources?: CalculatorSource[];
  /**

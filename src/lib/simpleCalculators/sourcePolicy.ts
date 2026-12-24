@@ -62,8 +62,6 @@ export const OFFICIAL_SOURCE_HOSTS = [
   "opinet.co.kr", // 오피넷(한국석유공사 운영) — 석유제품 판매가격 공개
 ] as const;
 
-export type OfficialSourceHost = (typeof OFFICIAL_SOURCE_HOSTS)[number];
-
 /** URL 의 호스트(소문자). 파싱할 수 없으면 null. */
 export function sourceHostOf(url: string): string | null {
   try {
