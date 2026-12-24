@@ -12,6 +12,16 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import ShareButtons from "@/components/ShareButtons";
 import WeeklyHolidayAllowanceClient from "./WeeklyHolidayAllowanceClient";
+import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
+
+const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
+
+// 맨 아래 표 — 주당 시간별 주휴수당(시급 × 주 소정근로시간 ÷ 40 × 8시간), 최저시급 기준 2026·2027
+const HOLIDAY_PAY_ROWS = [15, 20, 25, 30, 35, 40].map((hours) => ({
+  hours,
+  y2026: (hours / 40) * 8 * MINIMUM_WAGE_2026.hourly,
+  y2027: (hours / 40) * 8 * MINIMUM_WAGE_2027.hourly,
+}));
 
 export const metadata: Metadata = buildPageMetadata({
   title: "2026 주휴수당 계산기 — 4주 평균시간·개근 조건 확인",
@@ -50,7 +60,7 @@ const FAQS = [
   },
   {
     q: "포괄임금제·월급제도 주휴수당이 따로 나오나요?",
-    a: "월급제 근로자는 이미 월급에 주휴수당이 포함되어 있는 것이 일반적입니다. 예: 월급 환산 시 한 달 약 209시간(주 40시간 × 4.345주 + 주휴 8시간 × 4.345주 ≒ 209시간)으로 계산되며, 이때 8시간분이 주휴수당입니다. 시급제·일급제 알바만 별도 주휴수당 계산이 필요합니다.",
+    a: "월급제 근로자는 이미 월급에 주휴수당이 포함되어 있는 것이 일반적입니다. 예: 월급 환산 시 한 달 약 209시간(주 40시간 × 4.345주 + 주휴 8시간 × 4.345주 ≒ 209시간)으로 계산되며, 이 가운데 약 35시간분(8시간 × 4.345주)이 주휴수당입니다. 시급제·일급제 알바만 별도 주휴수당 계산이 필요합니다.",
   },
   {
     q: "주휴수당 안 주면 어떻게 해야 하나요?",
@@ -217,7 +227,7 @@ export default function WeeklyHolidayAllowance2026Page() {
             <li><strong>1단계:</strong> 근무 시간·근무일 기록(타임카드, 카톡 출근 인증 등) 확보</li>
             <li><strong>2단계:</strong> 사업주에게 정중하게 미지급 주휴수당 지급 요청</li>
             <li>
-              <strong>3단계:</strong> 거부 시 고용노동부 임금체불 진정(고용노동청 방문 또는
+              <strong>3단계:</strong> 거부 시 고용노동부 임금체불 진정(고용노동청 또는{" "}
               <a href="https://labor.moel.go.kr" className="underline">노동포털</a>)
             </li>
             <li>
@@ -320,6 +330,53 @@ export default function WeeklyHolidayAllowance2026Page() {
         {/* 본문 끝 관련콘텐츠형 광고 — 관련 링크 직후, 전면 최적화 (운영자 지시 2026-09-02) */}
         <div className="my-10">
           <MultiplexAd />
+        </div>
+
+        {/* 주당 시간별 금액표 — 모든 광고 아래. section 이 아니라 div: 자동광고가 저장한 형제 section 순번을 바꾸지 않는다 */}
+        <div
+          id="weekly-holiday-table"
+          className="scroll-mt-24 my-10 p-6 sm:p-8 bg-white dark:bg-canvas-900 rounded-3xl border border-canvas-200 dark:border-canvas-700"
+        >
+          <h2 className="text-xl font-black text-navy dark:text-canvas-50 mb-2">
+            주당 시간별 주휴수당 — 2026년 {won(MINIMUM_WAGE_2026.hourly)}·2027년 {won(MINIMUM_WAGE_2027.hourly)}
+          </h2>
+          <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300 mb-4">
+            최저시급을 받을 때 한 주에 받는 주휴수당입니다. 위 계산기에서 {won(MINIMUM_WAGE_2027.hourly)} 버튼을 누르면
+            2027년 시급으로 주급과 월 환산액까지 계산합니다.
+          </p>
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b-2 border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50">
+                <th scope="col" className="py-3 pr-2 text-left font-black">주 근로시간</th>
+                <th scope="col" className="py-3 px-2 text-right font-black">2026년</th>
+                <th scope="col" className="py-3 pl-2 text-right font-black">2027년</th>
+              </tr>
+            </thead>
+            <tbody>
+              {HOLIDAY_PAY_ROWS.map((row) => (
+                <tr key={row.hours} className="border-b border-canvas-100 dark:border-canvas-800">
+                  <th scope="row" className="py-2.5 pr-2 text-left font-bold text-navy dark:text-canvas-50">{row.hours}시간</th>
+                  <td className="py-2.5 px-2 text-right text-muted-blue dark:text-canvas-300 tabular-nums">{won(row.y2026)}</td>
+                  <td className="py-2.5 pl-2 text-right font-bold text-navy dark:text-canvas-50 tabular-nums">{won(row.y2027)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-4 text-xs leading-6 text-muted-blue dark:text-canvas-300">
+            1주 소정근로시간 15시간 이상, 소정근로일 개근, 주 40시간 사업장 기준입니다. 2027년 금액은 2027년 1월 1일
+            근로분부터 적용됩니다.
+          </p>
+          <p className="mt-3 text-sm leading-7 text-muted-blue dark:text-canvas-300">
+            월급으로 바꾼 금액은{" "}
+            <Link href="/minimum-wage-2027" className="text-electric font-bold hover:underline">
+              2027 최저임금 월급·연봉 환산
+            </Link>
+            , 세후 금액은{" "}
+            <Link href="/table/2027/hourly" className="text-electric font-bold hover:underline">
+              2027 시급 실수령액 표
+            </Link>
+            에서 볼 수 있습니다.
+          </p>
         </div>
       </div>
     </main>

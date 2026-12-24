@@ -230,9 +230,9 @@ export default function TeacherPay2026Page() {
                 <table className="w-full text-sm min-w-[320px]">
                   <thead>
                     <tr className="border-b-2 border-canvas-200 text-navy">
-                      <th className="py-3 px-2 text-left font-black">호봉</th>
-                      <th className="py-3 px-2 text-right font-black">월 봉급액</th>
-                      <th className="py-3 px-2 text-left font-black pl-6">참고</th>
+                      <th scope="col" className="py-3 px-2 text-left font-black">호봉</th>
+                      <th scope="col" className="py-3 px-2 text-right font-black">월 봉급액</th>
+                      <th scope="col" className="py-3 px-2 text-left font-black pl-6">참고</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -313,12 +313,12 @@ export default function TeacherPay2026Page() {
                 <p className="text-sm text-muted-blue">임용·커리어별 연봉 흐름</p>
               </Link>
               <Link
-                href="/national-pension-estimate-2026"
+                href="/calc/civil-servant-net-pay#teacher"
                 className="block p-6 bg-white border border-canvas-200 rounded-3xl text-navy hover:border-electric transition-colors"
               >
                 <FileText className="w-8 h-8 text-electric mb-3" />
-                <h3 className="text-lg font-black mb-2">연금 예상수령액</h3>
-                <p className="text-sm text-muted-blue">노후 설계 계산기</p>
+                <h3 className="text-lg font-black mb-2">교사 실수령액</h3>
+                <p className="text-sm text-muted-blue">세후 월급 계산</p>
               </Link>
             </section>
 
@@ -434,7 +434,12 @@ export default function TeacherPay2026Page() {
               <Link href="/calc/civil-servant-net-pay#teacher" className="font-bold text-electric hover:underline">
                 교사 실수령액 계산기
               </Link>
-              에서 호봉별로 바로 계산할 수 있습니다.
+              에서 호봉별로 바로 계산할 수 있습니다. 2027년 예산은 공무원 총보수 3.9% 인상으로 2026년 12월 2일
+              국회를 통과했으며, 2027년 교사 봉급은 개정된 공무원보수규정이 공포되면 확정됩니다. 일반직 기준 금액은{" "}
+              <Link href="/civil-servant-pay-2027" className="font-bold text-electric hover:underline">
+                2027 공무원 봉급표
+              </Link>
+              에 있습니다.
             </p>
 
             {/* 2026 교원 수당 한눈에 (RL-12 T14b, 운영자 승인 2026-11-13 질문 2) — 본문 칼럼 맨 끝, 마지막 광고 아래·사이드바 앞 */}
@@ -447,9 +452,9 @@ export default function TeacherPay2026Page() {
                 <table className="w-full text-sm min-w-[320px]">
                   <thead>
                     <tr className="border-b-2 border-canvas-200 text-navy">
-                      <th className="py-3 px-2 text-left font-black">수당</th>
-                      <th className="py-3 px-2 text-right font-black">금액</th>
-                      <th className="py-3 px-2 text-left font-black pl-6">대상·지급</th>
+                      <th scope="col" className="py-3 px-2 text-left font-black">수당</th>
+                      <th scope="col" className="py-3 px-2 text-right font-black">금액</th>
+                      <th scope="col" className="py-3 px-2 text-left font-black pl-6">대상·지급</th>
                     </tr>
                   </thead>
                   <tbody>

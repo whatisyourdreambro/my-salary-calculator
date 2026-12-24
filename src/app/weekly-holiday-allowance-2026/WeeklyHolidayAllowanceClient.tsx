@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import NumberInput from "@/components/NumberInput";
-import { MINIMUM_WAGE_2026, MONTHLY_HOURS } from "@/config/minimumWage";
+import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027, MONTHLY_HOURS } from "@/config/minimumWage";
 
 function fmt(n: number): string {
   return Math.round(n).toLocaleString("ko-KR");
@@ -25,7 +25,7 @@ export default function WeeklyHolidayAllowanceClient() {
         allowanceHours: 0,
       };
     }
-    const allowanceHours = Math.min(8, (Math.min(weeklyHours, 40) / 40) * 8);
+    const allowanceHours = (weeklyHours / 40) * 8; // 입력 칸이 1~40시간이라 최대 8시간
     const weeklyAllowance = hourlyWage * allowanceHours;
     const weeklyBaseline = hourlyWage * weeklyHours;
     const weeklyTotal = weeklyBaseline + weeklyAllowance;
@@ -53,20 +53,20 @@ export default function WeeklyHolidayAllowanceClient() {
 
         {/* 시급 */}
         <div className="mb-4">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor="weekly-holiday-wage" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             시급 (원)
           </label>
           <NumberInput
+            id="weekly-holiday-wage"
             type="number"
             value={hourlyWage}
             onChange={(e) => setHourlyWage(Math.max(0, Number(e.target.value) || 0))}
             min={0}
             step={10}
             className="w-full px-4 py-3 rounded-xl border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-800 text-navy dark:text-canvas-50 font-bold text-lg focus:outline-none focus:border-electric"
-            aria-label="시급 (원)"
           />
           <div className="flex flex-wrap gap-2 mt-2">
-            {[MINIMUM_WAGE_2026.hourly, 12000, 15000, 20000].map((v) => (
+            {[MINIMUM_WAGE_2026.hourly, MINIMUM_WAGE_2027.hourly, 15000, 20000].map((v) => (
               <button
                 key={v}
                 type="button"
@@ -84,10 +84,11 @@ export default function WeeklyHolidayAllowanceClient() {
 
         {/* 주 근무시간 */}
         <div className="mb-4">
-          <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
+          <label htmlFor="weekly-holiday-hours" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             4주 평균 1주 소정근로시간: {weeklyHours}시간
           </label>
           <input
+            id="weekly-holiday-hours"
             type="range"
             value={weeklyHours}
             onChange={(e) => setWeeklyHours(Number(e.target.value))}
@@ -96,6 +97,7 @@ export default function WeeklyHolidayAllowanceClient() {
             step={0.25}
             className="w-full"
             aria-label="4주 평균 1주 소정근로시간"
+            aria-valuetext={`${weeklyHours}시간`}
             aria-describedby="weekly-hours-help"
           />
           <div className="flex justify-between text-xs text-faint-blue mt-1">
@@ -114,7 +116,7 @@ export default function WeeklyHolidayAllowanceClient() {
         </div>
 
         {/* 결과 */}
-        <div className="mt-6 p-5 rounded-2xl bg-electric-5 border border-electric-20">
+        <div className="mt-6 p-5 rounded-2xl bg-electric-5 border border-electric-20" aria-live="polite">
           {result.eligible ? (
             <>
               <p className="text-xs font-bold text-electric uppercase tracking-wider mb-2">
@@ -125,9 +127,7 @@ export default function WeeklyHolidayAllowanceClient() {
               </p>
               <p className="text-xs text-muted-blue dark:text-canvas-300 mb-4">
                 = 시급 {fmt(hourlyWage)}원 × {result.allowanceHours.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}시간
-                {weeklyHours > 40
-                  ? " (소정근로 40시간 상한 적용 — 초과분은 연장근로라 주휴수당에 산입되지 않습니다)"
-                  : ` (4주 평균 주 ${weeklyHours}시간 ÷ 40 × 8)`}
+                {` (4주 평균 주 ${weeklyHours}시간 ÷ 40 × 8)`}
               </p>
               <div className="space-y-1 text-sm pt-3 border-t border-electric-20">
                 <div className="flex justify-between text-muted-blue dark:text-canvas-300">

@@ -11,13 +11,13 @@ export default function SalaryTableNextSteps({ year, unit }: { year: 2026 | 2027
   const otherYear = year === 2026 ? 2027 : 2026;
   return <section data-msy-module="salary-table-comparison" className="mx-auto my-10 max-w-5xl rounded-2xl border border-border bg-background p-6 text-foreground">
     <h2 className="text-xl font-bold">급여 단위와 적용 연도를 함께 비교하세요</h2>
-    <p className="mt-3 text-sm leading-6 text-muted-foreground">급여 단위가 달라지면 근무시간과 환산 조건도 달라집니다. 다음 표에서 각 계산의 전제를 확인하세요. 2027년 표는 확정 전 항목을 가정한 참고용 전망입니다.</p>
+    <p className="mt-3 text-sm leading-6 text-muted-foreground">급여 단위가 달라지면 근무시간과 환산 조건도 달라집니다. 다음 표에서 각 계산의 전제를 확인하세요. 2027년 표는 2027년 보험료율을 반영한 참고용 금액이며, 실제 급여는 회사의 공제 조건에 따라 달라집니다.</p>
     <ul className="ms-rise-list mt-5 grid gap-5 sm:grid-cols-2">
       {Object.entries(units).filter(([key]) => key !== unit).map(([key, item]) => <li key={key}>
         <Link href={`/table/${year}/${key}`} className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4">{year} {item.title} 실수령액 표 →</Link>
         <p className="text-sm leading-6 text-muted-foreground">{item.reason}</p>
       </li>)}
-      <li><Link href={`/table/${otherYear}/${unit}`} className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4">{otherYear} {units[unit].title} 표와 비교 →</Link><p className="text-sm leading-6 text-muted-foreground">{otherYear === 2027 ? '다음 연도 전망의 가정을 확인하고, 확정값과 구분해 예산을 검토하세요.' : '2026년 적용 기준을 확인하고 다음 연도 전망과의 차이를 살펴보세요.'}</p></li>
+      <li><Link href={`/table/${otherYear}/${unit}`} className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4">{otherYear} {units[unit].title} 표와 비교 →</Link><p className="text-sm leading-6 text-muted-foreground">{otherYear === 2027 ? '2027년 국민연금 요율 인상 등을 반영한 금액과 비교해 보세요. 고용보험 요율은 공포 내용에 따라 달라질 수 있습니다.' : '2026년 기준으로 계산한 금액과 비교해 보세요.'}</p></li>
     </ul>
     {year === 2026 && unit === 'monthly' && <p className="mt-5 text-sm leading-6 text-muted-foreground">고소득 구간의 계산 예시가 필요하다면 <Link href="/monthly/20000000" className="text-primary underline underline-offset-4">월급 2,000만원의 공제 항목과 실수령액</Link>을 따로 확인할 수 있습니다.</p>}
   </section>;

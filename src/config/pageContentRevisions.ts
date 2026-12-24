@@ -53,9 +53,9 @@ export function pageContentRevision(path: string): Date | undefined {
   if (PAGE_ACCURACY_REVIEW_PATHS.has(path)) return PAGE_ACCURACY_REVIEW_DATE;
   if (PAGE_LINK_REVIEW_PATHS.has(path)) return PAGE_LINK_REVIEW_DATE;
   if (/^\/region\/[^/]+$/.test(path)) return REGION_ESTIMATE_LABEL_DATE;
-  // Industry and region net-pay descriptions were substantively corrected by
+  // Industry net-pay descriptions were substantively corrected by
   // commit 579d60bb on this day. Job/calculator recommendation changes alone do
   // not advance their content date.
-  if (/^\/(?:region|industry)\/[^/]+$/.test(path)) return PAGE_LINK_REVIEW_DATE;
+  if (/^\/industry\/[^/]+$/.test(path)) return PAGE_LINK_REVIEW_DATE;
   return undefined;
 }
