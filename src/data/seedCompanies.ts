@@ -709,17 +709,19 @@ export const seedCompanies: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🔋",
  description:
- "글로벌 배터리 시장을 선도하는 2차전지 분야의 세계적 기업. LG화학에서 분사한 후 코스피 시가총액 상위권. 전기차(EV) 배터리·ESS·소형 배터리 사업 + GM·혼다 등 글로벌 합작 공장 운영. 신입 영끌 5,750만원, 시니어 1억원 수준.",
+ "글로벌 배터리 시장을 선도하는 2차전지 분야의 세계적 기업. LG화학에서 분사한 후 코스피 시가총액 상위권. 전기차(EV) 배터리·ESS·소형 배터리 사업 + GM·혼다 등 글로벌 합작 공장 운영.",
  // 2026-12-25: 인센티브를 2024~2026년에 지급된 성과급 평균(연봉의 약 8%)으로 바로잡았다. 종전 28~33%는 호황기 값이었다.
- //   평균 362%(2024) · 50%(2025) · 75%(2026) → 162% ÷ 20(월 기본급 = 연봉의 1/20) = 8.1%.
+ //   평균 362%(2024) · 50%(2025) · 75%(2026) → 162% ÷ 20 = 8.1%. 월 기본급은 LG전자 보도처럼 연봉의 1/20 로 봤다(이 회사 보도는 % 만 적는다).
  //   https://m.seoul.co.kr/news/2024/02/08/20240208500180 · https://tv.edaily.co.kr/News/NewsRead?NewsId=03922886645347240&Kind=257
- // 시니어·리드 총액은 그대로 두고 base 를 올렸다 — 성과급이 50%뿐이던 2025년에도 공시 평균이 1억1,200만원(근속 8.2년, 생산직 포함)이라
- //   그 연차의 기본 연봉은 1억원 안팎이다(https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312000217). 신입 base 는 보도된 초임이 없어 그대로, 주니어는 둘 사이다.
+ // base 는 네 구간 모두 종전 추정 그대로다. 보도된 대졸 초임은 2023년 5,100만원(핀포인트뉴스 https://www.pinpointnews.co.kr/news/articleView.html?idxno=186059)이고,
+ //   초임이 같던 LG화학의 2023년 책임(9년차 이상) 초임이 7,250만원이라 6~10년차 기본급을 1억원 가까이로 올릴 근거가 없다.
+ //   공시 평균 1억1,200만원(근속 8.2년)은 생산직과 경력 입사자를 포함한 전 직원 값이라 이 표의 근거로 쓰지 않았다. 6~10년차 추정(8,850만원)은 그보다 낮다
+ //   (https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312000217).
  salary: {
  entry: { base: 53000000, incentive: { target: 20, max: 40, avgAmount: 4500000 }, signOn: 0 },
- junior: { base: 70500000, incentive: { target: 20, max: 40, avgAmount: 5500000 } },
- senior: { base: 99000000, incentive: { target: 20, max: 40, avgAmount: 8000000 } },
- lead: { base: 129500000, incentive: { target: 20, max: 40, avgAmount: 10500000 } },
+ junior: { base: 62000000, incentive: { target: 20, max: 40, avgAmount: 5000000 } },
+ senior: { base: 82000000, incentive: { target: 20, max: 40, avgAmount: 6500000 } },
+ lead: { base: 105000000, incentive: { target: 20, max: 40, avgAmount: 8500000 } },
  executive: { base: 190000000, incentive: { target: 40, max: 80, avgAmount: 80000000 } },
  },
  workLife: {
@@ -730,7 +732,7 @@ export const seedCompanies: CompanyProfile[] = [
  benefits: [
  { category: "financial", title: "복지 포인트", description: "연 200만원 지급", value: 2000000 },
  { category: "health", title: "의료비 지원", description: "본인/가족 실비 지원, 종합검진 연 1회", value: 1000000 },
- { category: "financial", title: "성과급 PS", description: "전년 실적 연동, 호황기 기본급 870% 사례", value: 8000000 },
+ { category: "financial", title: "성과급 PS", description: "전년 실적 연동, 호황기 기본급 870% 사례", value: 6600000 },
  { category: "family", title: "사택·기숙사", description: "오창·대전 근무자 사택 + 자녀 학자금", value: 12000000 },
  { category: "growth", title: "해외 법인 파견", description: "미국·폴란드·인도네시아 공장 파견 기회", value: 0 },
  ],

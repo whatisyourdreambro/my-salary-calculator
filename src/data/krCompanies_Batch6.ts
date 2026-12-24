@@ -161,12 +161,12 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🔌",
     description: "MLCC와 반도체 기판의 글로벌 강자.",
-    // 2026-12-25: 인센티브를 2024~2026년에 지급된 OPI·TAI 평균(연봉의 약 12%)으로 바로잡았다. 종전 26~35%는 지급률 보도와 맞지 않았다.
-    //   OPI 1%(2024) · 5%(2025) · 5~6%(2026) → 평균 약 4%. TAI 는 월 기본급(연봉의 1/20) 기준 50% · 75~100% · 75~100% · 100% · 100%
-    //   → 반기 평균 약 85%, 한 해 170% = 연봉의 8.5%. 2024년 상반기 TAI 는 보도를 찾지 못해 뺐다.
+    // 2026-12-25: 인센티브를 2024~2026년에 지급된 OPI·TAI 평균(연봉의 약 12~13%)으로 바로잡았다. 종전 26~35%는 지급률 보도와 맞지 않았다.
+    //   OPI 1%(2024) · 5%(2025) · 5~6%(2026) → 평균 약 4%. TAI 는 월 기본급(연봉의 1/20) 기준 100% · 50% · 75~100% · 75~100% · 100% · 100%
+    //   (2024년 상반기부터 여섯 번) → 반기 평균 약 88%, 한 해 175% = 연봉의 약 8.8%.
     //   https://biz.sbs.co.kr/amp/article/20000214201 · https://ceoscoredaily.com/page/view/2026012813221623230 (OPI)
-    //   https://v.daum.net/v/20241220173748093 · https://ceoscoredaily.com/page/view/2025070415090256143 · https://ceoscoredaily.com/page/view/2025122217312751907
-    //   https://www.segye.com/newsView/20260706511349 · https://news.dealsitetv.com/articles/180394 (TAI)
+    //   https://www.jeonmae.co.kr/news/articleView.html?idxno=1053092 · https://v.daum.net/v/20241220173748093 · https://ceoscoredaily.com/page/view/2025070415090256143
+    //   https://ceoscoredaily.com/page/view/2025122217312751907 · https://www.segye.com/newsView/20260706511349 · https://news.dealsitetv.com/articles/180394 (TAI)
     // base 는 그대로 — 공시 평균 1억1,000만원(근속 15.7년)은 생산직을 포함한 전 직원 값이라 사무·연구직 기본급을 되짚는 근거로 쓰지 않았다.
     salary: {
       entry: { base: 57000000, incentive: { target: 18, max: 40, avgAmount: 7000000 } },
@@ -201,10 +201,10 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     description: "초격차 기술로 미래 에너지를 선도하는 배터리 기업.",
     // 2026-12-25: 11~15년차 1억8,000만원이 같은 쪽의 공시 평균 9,500만원(근속 12.6년)·OPI 0%와 어긋나 다시 계산했다.
     // 인센티브 = 2024~2026년에 지급된 배터리 부문 OPI·TAI 평균, 연봉의 약 15%.
-    //   OPI 32%(2024) · 0%(2025) · 0%(2026) → 10.7%. TAI(월 기본급 = 연봉의 1/20) 37.5% · 0% · 0% · 75% · 100% → 한 해 85% = 연봉의 4.3%(2024년 상반기는 보도를 찾지 못해 뺐다).
+    //   OPI 32%(2024) · 0%(2025) · 0%(2026) → 10.7%. TAI(월 기본급 = 연봉의 1/20) 75% · 37.5% · 0% · 0% · 75% · 100%(2024년 상반기부터 여섯 번) → 한 해 96% = 연봉의 4.8%.
     //   https://biz.sbs.co.kr/amp/article/20000214201 · https://ceoscoredaily.com/page/view/2026012813221623230 (OPI)
-    //   https://v.daum.net/v/20241220173748093 · https://ceoscoredaily.com/page/view/2025070415090256143 · https://ceoscoredaily.com/page/view/2025122217312751907
-    //   https://www.segye.com/newsView/20260706511349 · https://news.dealsitetv.com/articles/180394 (TAI)
+    //   https://www.jeonmae.co.kr/news/articleView.html?idxno=1053092 · https://v.daum.net/v/20241220173748093 · https://ceoscoredaily.com/page/view/2025070415090256143
+    //   https://ceoscoredaily.com/page/view/2025122217312751907 · https://www.segye.com/newsView/20260706511349 · https://news.dealsitetv.com/articles/180394 (TAI)
     // 리드 base = 2025 사업보고서의 에너지솔루션 부문 남성 평균 9,800만원(근속 13.0년) — 그해 배터리 부문은 OPI·TAI 가 모두 0%라 성과급이 섞이지 않은 값이다
     //   (생산직 포함, https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002954). 신입 base 는 보도된 초임이 없어 그대로, 사이 두 구간은 연차로 고르게 이었다.
     salary: {
@@ -231,9 +231,10 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     logo: "📱",
     description: "OLED 기술로 디스플레이의 미래를 만드는 기업.",
     // 2026-12-25: 인센티브를 2024~2026년에 지급된 경영성과급 평균(연봉의 약 2.5%)으로 바로잡았다. 종전 17~26%는 실제 지급과 맞지 않았다.
-    //   2024년과 2025년 지급 없음(3년 연속 적자), 2026년 2월 기본급의 150% → 평균 50% ÷ 20(월 기본급 = 연봉의 1/20) = 2.5%.
+    //   2024년과 2025년 지급 없음(3년 연속 적자), 2026년 2월 기본급의 150% → 평균 50% ÷ 20 = 2.5%. 월 기본급은 LG전자 보도처럼 연봉의 1/20 로 봤다.
     //   https://www.hankyung.com/article/2026012906777 (150%, 2022~2024년 적자로 미지급)
     // base 는 그대로 — 공시 평균 8,600만원(근속 14.9년)은 생산직이 많은 전 직원 2만4,430명의 값이라 사무·연구직 기본급의 근거가 아니다.
+    //   보도된 대졸 초임은 2022년 4,900만원(뉴시스 https://www.newsis.com/view/NISX20220418_0001836977)뿐이라 신입 5,400만원은 추정이다.
     salary: {
       entry: { base: 54000000, incentive: { target: 12, max: 30, avgAmount: 1500000 } },
       junior: { base: 66000000, incentive: { target: 12, max: 30, avgAmount: 1500000 } },

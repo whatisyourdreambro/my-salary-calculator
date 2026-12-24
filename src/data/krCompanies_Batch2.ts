@@ -152,7 +152,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  logo: "⚔️",
  description: "현 엔씨. '리니지' 중심의 게임사.",
  // 2026-12-25: 다른 두 회사와 똑같던 기본급 추정치를 이 회사 보도로 바꿨다.
- //   신입 5,500만원 = 개발직 시작 연봉(뉴시스 2021-03-11 https://mobile.newsis.com/view/NISX20210311_0001367624).
+ //   신입 5,500만원 = 개발직 시작 연봉(뉴시스 2021-03-11 https://mobile.newsis.com/view/NISX20210311_0001367624), 2025년 공채도 5,500만원 보장(헤럴드경제 2025-10-03 https://biz.heraldcorp.com/article/10589089).
  //   6~10년차 8,300만원 = 직원 1인당 평균 기본급. 2026년 기본급 재원을 3.77%, 1인 평균 300만원 올리기로 했으므로 인상 전 약 7,960만원,
  //   인상 뒤 약 8,260만원이다(머니투데이방송 2026-04-23 https://news.mtn.co.kr/news-detail/2026042315424183816). 평균 근속은 7.5년이다.
  //   3~5년차와 11~15년차 기본급은 이 두 값의 한 해 증가폭(약 430만원)으로 이었다. 인센티브는 지급률 보도가 없어 그대로 둔다.
@@ -318,7 +318,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  //   2024년: H&A 445~665% · VS 455% · HE 200~300% · BS 135~185% https://www.ajunews.com/view/20240126173813580
  //   2025년: VS 510% · H&A 170~470% · HE 80~140% · BS 50% https://www.inews24.com/view/1808067
  //   2026년: VS 539% · HS 200~320% · ES 215~445% · MS 47% https://biz.sbs.co.kr/amp/article/20000288706
- //   사업본부 인원(2025 사업보고서)으로 가중하면 약 450% · 300% · 255%, 평균 335% ÷ 20 = 16.8%.
+ //   사업본부 네 곳의 인원(2025 사업보고서)으로 가중하면 약 450% · 300% · 255%, 평균 335% ÷ 20 = 16.8%. 본사 소속 1만2,382명의 지급률은 보도가 없어 뺐다.
  salary: {
  entry: { base: 53000000, incentive: { target: 20, max: 40, avgAmount: 9000000 } },
  junior: { base: 65000000, incentive: { target: 20, max: 40, avgAmount: 11000000 } },

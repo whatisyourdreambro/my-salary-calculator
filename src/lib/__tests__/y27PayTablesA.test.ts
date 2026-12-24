@@ -23,7 +23,7 @@ const TABLES: [string, number[]][] = [
   ["samsung-sdi", [6800, 7700, 9300, 11300, 34500]],
   ["samsung-electro-mechanics", [6400, 7850, 10450, 13950, 32000]],
   ["lgelectronics", [6200, 7600, 10300, 13500, 30000]],
-  ["lgensol", [5750, 7600, 10700, 14000, 27000]],
+  ["lgensol", [5750, 6700, 8850, 11350, 27000]],
   ["lg-cns", [5750, 7100, 9500, 12200, 27000]],
   ["lg-display", [5550, 6750, 8900, 11700, 27500]],
   ["posco-dx", [6900, 7500, 8400, 9550, 28300]],
@@ -40,10 +40,10 @@ describe("직급별 연봉표 — 전자·배터리·IT 8개사", () => {
 
   // [회사, 최근 3년에 지급된 성과급의 연봉 대비 %]
   const rates: [string, number][] = [
-    // OPI 32·0·0(배터리), TAI 다섯 번(월 기본급 %)
-    ["samsung-sdi", mean([32, 0, 0]) + (mean([37.5, 0, 0, 75, 100]) * 2) / 20],
-    // OPI 1·5·5.7(5~6% 인원 가중), TAI 50 · 83 · 93(75~100% 인원 가중) · 100 · 100
-    ["samsung-electro-mechanics", mean([1, 5, 5.7]) + (mean([50, 83, 93, 100, 100]) * 2) / 20],
+    // OPI 32·0·0(배터리), TAI 2024년 상반기~2026년 하반기 여섯 번(월 기본급 %)
+    ["samsung-sdi", mean([32, 0, 0]) + (mean([75, 37.5, 0, 0, 75, 100]) * 2) / 20],
+    // OPI 1·5·5.7(5~6% 인원 가중), TAI 100 · 50 · 83 · 93(75~100% 인원 가중) · 100 · 100
+    ["samsung-electro-mechanics", mean([1, 5, 5.7]) + (mean([100, 50, 83, 93, 100, 100]) * 2) / 20],
     // 사업본부 인원으로 가중한 2024·2025·2026년 지급률
     ["lgelectronics", mean([450, 300, 255]) / 20],
     ["lgensol", mean([362, 50, 75]) / 20],
@@ -93,7 +93,19 @@ describe("직급별 연봉표 — 전자·배터리·IT 8개사", () => {
     expect(getSalaryGroupPeers(get("woowabros")).map((c) => c.id)).toEqual(["kakaobank"]);
   });
 
-  it("LG에너지솔루션 소개 문장의 신입 금액이 표와 같다", () => {
-    expect(get("lgensol").description).toContain("신입 영끌 5,750만원");
+  it("LG에너지솔루션 소개 문장은 금액을 되풀이하지 않는다 — 표를 고칠 때마다 어긋나던 문장", () => {
+    expect(get("lgensol").description).not.toMatch(/만원|억원/);
+  });
+
+  it("OPI·PS 복지 항목의 연 가치가 표의 시니어 기본급 × 최근 3년 평균 지급률과 같다", () => {
+    const cases: [string, string, number][] = [
+      ["samsung-sdi", "OPI 성과급", mean([32, 0, 0])],
+      ["samsung-electro-mechanics", "OPI 성과급", mean([1, 5, 5.7])],
+      ["lgensol", "성과급 PS", mean([362, 50, 75]) / 20],
+    ];
+    for (const [id, title, percent] of cases) {
+      const value = get(id).benefits.find((b) => b.title === title)!.value!;
+      expect(Math.abs(value - (get(id).salary.senior.base * percent) / 100), id).toBeLessThan(100_000);
+    }
   });
 });
