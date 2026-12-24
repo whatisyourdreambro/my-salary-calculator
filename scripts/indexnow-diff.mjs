@@ -1,6 +1,7 @@
 // IndexNow 제출 대상 계산 — 순수 함수 모듈 (2026-09-25 B7, SEO-CRAWL-02).
 //
-// scripts/indexnow-ping.mjs(postbuild)가 쓰고, scripts/__tests__/indexnow-diff.test.mjs 와
+// 운영 게시(scripts/pages-cloud-verify.mjs·pages-indexnow.mjs)와 scripts/indexnow-ping.mjs(postbuild)가
+// 같은 규칙을 쓰고, scripts/__tests__/indexnow-diff.test.mjs 와
 // `node scripts/indexnow-ping.mjs --selftest` 가 검증한다. 네트워크·파일 I/O 없음.
 //
 // 규칙: 빌드 사이트맵(이번 배포)과 운영 사이트맵(직전 배포)의 (loc, lastmod) 쌍을 비교해

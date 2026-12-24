@@ -7,8 +7,9 @@
 // 시즌 세트(S1-1, 2026-09-11): 프로덕션 /table/2026/annual 의 data-season-key 가 '오늘 키'와
 //       같은지 검사한다(경계표 scripts/season-key.mjs = src/lib/seasonKey.ts 사본, 오버라이드는
 //       TS 파일에서 읽음).
-// 원본/엣지 분리(CRAWL-11, 2026-09-26): 9/25 캐시 규칙 B 이후 HTML 도 엣지에 캐시된다(1h, /salary/* 4h).
-//       그래서 시즌 키·날짜 게이트 검사는 두 번 가져온다 — 원본 = ?hc=<실행 시각>(쿼리가 다르면 캐시 키가
+// 원본/엣지 분리(CRAWL-11, 2026-09-26): HTML 이 엣지에 캐시되면 게시 뒤에도 옛 화면이 남는다. 10/17 Pages 전환 뒤
+//       HTML 사용자 캐시 규칙은 꺼 두는 것이 운영 규칙이지만(README), 다시 켜지는 일까지 잡으려고
+//       시즌 키·날짜 게이트 검사는 두 번 가져온다 — 원본 = ?hc=<실행 시각>(쿼리가 다르면 캐시 키가
 //       달라 MISS), 엣지 = 평문 URL. FAIL 문구가 "빌드 미갱신"(원본부터 틀림 → 재생성·재배포)과
 //       "퍼지 누락"(원본은 맞고 엣지만 구버전 → CF 퍼지)을 가른다. 두 쪽의 cf-cache-status·Age 를 찍는다.
 // 게시 대기 감시(B20, 2026-11-01 운영자 승인 11번): main 에 합쳐졌는데 48시간 넘게 사이트에 게시되지 않은 변경
@@ -89,9 +90,8 @@ const CHECKS = [
     "Q&A 한글 슬러그",
   ],
   // edge 워커 생존 감시 (전부 404면 스텁 워커 사고)
-  // 2026-09-28 감사 S31: /api/ 는 엣지 캐시 규칙 밖이라 프로브마다 워커가 표를 만든다(새 isolate 면 전 행 세액 계산).
-  // 종전 type=annual(2,401행, 로컬 V8 5~7ms)은 CF CPU 10ms 한도(1102)와 여유가 작아, 워커는 살아 있는데 프로브만
-  // 503 이 나는 오탐 여지가 있었다 → 가장 가벼운 주급표(57행, 로컬 0.1ms 미만)로 바꿈. 워커 생존 신호라는 목적은 같다.
+  // /api/ 는 엣지 캐시 규칙 밖이라 프로브마다 워커가 답한다. 10/17 Pages 전환 뒤 워커는 표를 계산하지 않고 빌드 때
+  // 만든 JSON 조각을 읽는다(cloudflare/pages-dynamic.ts). 가장 작은 주급표로 워커와 조각이 살아 있는지만 본다.
   ["/api/salary-table?type=weekly", 200, null, "edge API (워커 생존 신호)"],
   [
     "/api/og?type=salary&amount=50000000&net=3300000",
@@ -111,6 +111,8 @@ const CHECKS = [
     null,
     /^image\/png\b/,
   ],
+  // 기한이 지난 비공개 글을 지우는 정리 Worker 의 생존 — 마지막 정리가 26시간을 넘기면 이 API 가 503 을 준다.
+  ["/api/participation/summary?target=samsung_bonus", 200, '"ok":true', "참여 데이터 정리 상태"],
   // SEO 인프라
   ["/sitemap.xml", 200, "<loc>", "사이트맵"],
   ["/rss.xml", 200, "<rss", "RSS"],
@@ -124,22 +126,21 @@ const CHECKS = [
 // 날짜 게이트(예: 10/1 09:10 재빌드) 검사를 추가할 때도 여기에 {path, expect, marker, desc, diagnose, fixBuild} 로 넣는다.
 const ORIGIN_EDGE_CHECKS = [
   // 시즌 세트 만료 감시 (S1-1) — 표 페이지 SeasonalLinks 섹션의 data-season-key == 오늘 키.
-  // 9/25 규칙 B 부터 이 경로도 엣지 캐시(HTML 1h)된다 — 종전 주석 "이 경로는 엣지 캐시 없음"은 더 이상 사실이 아님.
   {
     path: "/table/2026/annual",
     expect: 200,
     marker: SEASON_MARKER,
-    desc: `시즌 세트 키 == 오늘 키 ${EXPECTED_SEASON_KEY} (HTML 엣지 캐시 1h)`,
+    desc: `시즌 세트 키 == 오늘 키 ${EXPECTED_SEASON_KEY} (표 페이지)`,
     diagnose: diagnoseSeasonKey,
     fixBuild: SEASON_BUILD_FIX,
   },
-  // 엣지 캐시 경로(/salary/* 14400s)에서도 대조 — 경계일 이후 배포해도 최대 4h 구 세트가 남는 것을 잡는다(2026-09-12 리뷰).
+  // /salary/* 에서도 대조 — 종전 캐시 규칙은 이 묶음만 4시간으로 더 길었다(2026-09-12 리뷰).
   // 격자 위 금액만 유효(dynamicParams=false) — 5,000만은 정적 격자 고정값.
   {
     path: "/salary/50000000",
     expect: 200,
     marker: SEASON_MARKER,
-    desc: `시즌 세트 키 == 오늘 키 ${EXPECTED_SEASON_KEY} (엣지 캐시 경로 /salary/* 4h)`,
+    desc: `시즌 세트 키 == 오늘 키 ${EXPECTED_SEASON_KEY} (연봉 격자 /salary/*)`,
     diagnose: diagnoseSeasonKey,
     fixBuild: SEASON_BUILD_FIX,
   },

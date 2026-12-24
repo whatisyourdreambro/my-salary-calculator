@@ -19,7 +19,7 @@
 // 버킷 기준 (docs/gsc-sniping-log.md 절차서와 동일, 임계값은 위 플래그로 조정):
 //   A. 타이틀 개선: 노출≥A AND CTR<2% AND 순위≤10  → 메타만 수정(company·/salary 제목 제외)
 //   B. 순위 보강:   순위 8~20 AND 노출≥B           → FAQ·내부링크·섹션 확장
-//   C. 신규 검토:   순위>20 AND 노출≥C             → 격자 확장·신규 페이지(10월 말까지만)
+//   C. 신규 검토:   순위>20 AND 노출≥C             → 기존 페이지 보강 먼저, 새 URL 은 동결기(11/1~1/31) 밖에서만
 // 우선순위 점수 = 노출 × (목표CTR 4% − 현재CTR), 음수는 0 처리.
 //
 // ★제목 동결 가드 (2026-09-28 감사 S28) — 버킷 A 에만 적용, 행을 조용히 버리지 않는다:
@@ -144,7 +144,8 @@ const header = rows[0].map((h) => h.trim().normalize("NFC").toLowerCase());
 // 한국어/영어 UI 내보내기 모두 대응
 // ★한국어 검색어 내보내기 헤더는 '인기 검색어'(쿼리 아님) — '검색어' 없으면 인식 실패로 죽는다.
 const col = (names) => header.findIndex((h) => names.some((n) => h.includes(n)));
-const iKey = col(["검색어", "쿼리", "query", "페이지", "page", "url"]);
+// 영어 화면은 'Top queries'(복수형) — 'query' 로는 잡히지 않는다.
+const iKey = col(["검색어", "쿼리", "query", "queries", "페이지", "page", "url"]);
 const iClicks = col(["클릭", "click"]);
 const iImpr = col(["노출", "impression"]);
 const iCtr = col(["ctr"]);
@@ -239,6 +240,6 @@ if (bucketAFrozen.length) {
 }
 console.log(`## 버킷 B — 순위 ${B_POS_MIN}~${B_POS_MAX} 보강 (노출≥${B_IMPR}) — ${bucketB.length}건`);
 console.log(table(bucketB));
-console.log(`## 버킷 C — 미커버·신규 검토 (순위>${B_POS_MAX}·노출≥${C_IMPR}) — ${bucketC.length}건 ★10월 말까지만 실행`);
+console.log(`## 버킷 C — 미커버·신규 검토 (순위>${B_POS_MAX}·노출≥${C_IMPR}) — ${bucketC.length}건 ★동결기(11/1~1/31)에는 새 URL 0개`);
 console.log(table(bucketC));
 console.log("→ 라운드당 상위 5건만 실행하고 docs/gsc-sniping-log.md에 기록하세요.");
