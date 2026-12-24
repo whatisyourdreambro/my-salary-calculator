@@ -19,11 +19,17 @@ import {
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 
-const COLORS = ["#0052ff", "#ffc82c", "#00C49F", "#FF8042", "#8884d8"];
+// 조각 색과 그 위 글자색(실수령액·세금/보험료 두 조각). 노랑 위 흰 글자는 1.5:1 이라 진한 글자를 쓴다.
+const SLICES = [
+ { fill: "#0052ff", text: "#ffffff" },
+ { fill: "#ffc82c", text: "#0A1829" },
+];
 
 const RADIAN = Math.PI / 180;
 
-// 타입 단언에 사용할 인터페이스를 정의합니다. (인덱스 시그니처 제거)
+// 범례 글자는 조각 색 대신 화면 글자색 — 노란 글자가 흰 카드에서 안 읽혔다.
+const legendText = (value: string) => <span style={{ color: "hsl(var(--foreground))" }}>{value}</span>;
+
 interface PieCustomLabelProps {
  cx: number;
  cy: number;
@@ -31,16 +37,15 @@ interface PieCustomLabelProps {
  innerRadius: number;
  outerRadius: number;
  percent: number;
- name: string;
+ index: number;
 }
 
-// 1. 함수의 인자 타입을 일반 object로 변경하여 타입 호환성 문제를 해결합니다.
+// 조각 안에는 비율만 적는다. 이름까지 적으면 글자가 조각 밖 흰 카드로 넘쳐 흰 글자가 사라졌다. 이름은 범례에 있다.
 const renderCustomizedLabel = (props: object) => {
- // 2. 함수 내부에서 'as'를 사용해 props의 타입을 단언해줍니다.
- const { cx, cy, midAngle, innerRadius, outerRadius, percent, name } =
+ const { cx, cy, midAngle, innerRadius, outerRadius, percent, index } =
  props as PieCustomLabelProps;
 
- const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
+ const radius = innerRadius + (outerRadius - innerRadius) * 0.6;
  const x = cx + radius * Math.cos(-midAngle * RADIAN);
  const y = cy + radius * Math.sin(-midAngle * RADIAN);
 
@@ -48,12 +53,12 @@ const renderCustomizedLabel = (props: object) => {
  <text
  x={x}
  y={y}
- fill="white"
- textAnchor={x > cx ? "start" : "end"}
+ fill={SLICES[index % SLICES.length].text}
+ textAnchor="middle"
  dominantBaseline="central"
  className="font-bold text-xs"
  >
- {`${name} ${(percent * 100).toFixed(0)}%`}
+ {`${(percent * 100).toFixed(0)}%`}
  </text>
  );
 };
@@ -89,14 +94,15 @@ export function AnnualCompositionPieChart({
  {data.map((entry, index) => (
  <Cell
  key={`cell-${index}`}
- fill={COLORS[index % COLORS.length]}
+ fill={SLICES[index % SLICES.length].fill}
  />
  ))}
  </Pie>
  <Tooltip
+ itemStyle={{ color: "inherit" }}
  formatter={(value: number) => `${formatNumber(value)}원`}
  />
- <Legend />
+ <Legend formatter={legendText} />
  </PieChart>
  </ResponsiveContainer>
  );
@@ -115,11 +121,12 @@ export function FutureProjectionBarChart({
  >
  <CartesianGrid strokeDasharray="3 3" />
  <XAxis dataKey="year" />
- <YAxis tickFormatter={(value) => `${value / 10000}만원`} />
+ <YAxis tickFormatter={(value: number) => `${formatNumber(Math.round(value / 10000))}만원`} />
  <Tooltip
+ itemStyle={{ color: "inherit" }}
  formatter={(value: number) => `${formatNumber(value)}원`}
  />
- <Legend />
+ <Legend formatter={legendText} />
  <Bar dataKey="내 연봉" fill="#0052ff" />
  </BarChart>
  </ResponsiveContainer>

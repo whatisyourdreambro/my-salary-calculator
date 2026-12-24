@@ -1,6 +1,6 @@
 // src/lib/salaryData.ts
 
-// 직군, 경력, 연령, 지역별 상세 연봉 통계 데이터 구조
+// 연봉 참고 분포의 구조
 export interface SalaryStat {
  median: number; // 중위 연봉
  average: number; // 평균 연봉
@@ -8,7 +8,7 @@ export interface SalaryStat {
 }
 
 // 자체 참고 분포입니다. 공식 원자료와 기준 연도를 검증한 통계로 제공하지 않습니다.
-// 직군·경력·연령·지역 키의 예시이며, 없는 조합은 참고 분포로 대체됩니다.
+// 키는 직군-경력-연령-지역 형식이지만 근거 자료가 있는 세부 조합이 없어 전체 분포 하나만 둔다.
 // 개인의 전국 등수·시장 가치·역량을 측정하는 자료가 아닙니다.
 export const salaryData: Record<string, SalaryStat> = {
  // --- 전체 데이터 ---
@@ -26,71 +26,12 @@ export const salaryData: Record<string, SalaryStat> = {
  99: 22000000,
  },
  },
- // --- IT/개발 직군 ---
- "it_dev-1-2-20s-capital": {
- median: 55000000,
- average: 58000000,
- percentiles: {
- 1: 120000000,
- 10: 80000000,
- 25: 65000000,
- 50: 55000000,
- 75: 45000000,
- 90: 40000000,
- 99: 36000000,
- },
- },
- "it_dev-3-6-30s-capital": {
- median: 85000000,
- average: 92000000,
- percentiles: {
- 1: 200000000,
- 10: 140000000,
- 25: 110000000,
- 50: 85000000,
- 75: 70000000,
- 90: 60000000,
- 99: 55000000,
- },
- },
- // --- 추가된 예시 데이터 ---
- "marketing-all-all-capital": {
- // 마케팅/영업, 수도권 (스크린샷에 대응하는 넓은 범위의 예시 데이터)
- median: 42000000,
- average: 48500000,
- percentiles: {
- 1: 150000000,
- 5: 110000000,
- 10: 95000000,
- 25: 68000000,
- 50: 42000000,
- 75: 31000000,
- 90: 26000000,
- 99: 22000000,
- },
- },
- "professional-11-14-40s-all": {
- median: 150000000,
- average: 180000000,
- percentiles: {
- 1: 500000000,
- 10: 350000000,
- 25: 220000000,
- 50: 150000000,
- 75: 100000000,
- 90: 80000000,
- 99: 70000000,
- },
- },
 };
 
 // [수정] 1% 단위의 정밀한 연봉 순위를 계산하는 함수 로직 전체 개선
 export const calculateRank = (annualSalary: number, key: string) => {
- const data =
- salaryData[key] ||
- salaryData["marketing-all-all-capital"] ||
- salaryData["all-all-all-all"];
- if (annualSalary <= 0) {
+ const data = salaryData[key] ?? salaryData["all-all-all-all"];
+ if (!Number.isFinite(annualSalary) || annualSalary <= 0) {
  return { rank: null, median: data.median, average: data.average };
  }
 
@@ -137,7 +78,3 @@ export const calculateRank = (annualSalary: number, key: string) => {
  average: data.average,
  };
 };
-
-export const salaryDistribution = Object.entries(
- salaryData["all-all-all-all"].percentiles
-).map(([p, s]) => ({ salaryRange: s, percentage: 100 - parseInt(p, 10) }));

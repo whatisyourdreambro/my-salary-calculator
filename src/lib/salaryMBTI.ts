@@ -11,10 +11,6 @@ export interface SalaryMBTIType {
  };
  icon: string; // 3D Icon identifier
  data: { age: number; salary: number }[];
- guide: {
- link: string;
- title: string;
- };
  growthPlan: {
  step: number;
  title: string;
@@ -89,10 +85,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 15 },
  { age: 60, salary: 30 },
  ],
- guide: {
- link: "/guides/year-end-tax-2026",
- title: "절세 전략 가이드 보기",
- },
  growthPlan: [
  {
  step: 1,
@@ -137,10 +129,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 40, salary: 8 },
  { age: 60, salary: 5 },
  ],
- guide: {
- link: "/guides/side-project-income",
- title: "N잡으로 월 100만원 벌기",
- },
  growthPlan: [
  {
  step: 1,
@@ -148,7 +136,7 @@ const resultTypes: SalaryMBTIType[] = [
  description:
  "당신의 다양한 재능을 활용해 여러 개의 수입 파이프라인을 구축해보세요.",
  link: "/guides/side-project-income",
- linkText: "N잡으로 월 100만원 벌기",
+ linkText: "N잡으로 돈 벌기",
  },
  {
  step: 2,
@@ -185,10 +173,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 10 },
  { age: 60, salary: 20 },
  ],
- guide: {
- link: "/guides/salary-negotiation-secret",
- title: "연봉 협상 전략 가이드",
- },
  growthPlan: [
  {
  step: 1,
@@ -234,14 +218,10 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 2.5 },
  { age: 60, salary: 4 },
  ],
- guide: {
- link: "/guides/side-project-income",
- title: "N잡 가이드 보기",
- },
  growthPlan: [
  {
  step: 1,
- title: "N잡으로 월 100만원 벌기",
+ title: "N잡으로 돈 벌기",
  description:
  "당신의 넘치는 열정과 아이디어를 추가 수입으로 연결해보세요.",
  link: "/guides/side-project-income",
@@ -251,8 +231,8 @@ const resultTypes: SalaryMBTIType[] = [
  step: 2,
  title: "디지털 노마드 라이프",
  description: "돈에 얽매이지 않고 자유롭게 사는 삶, 어떻게 가능할까요?",
- link: "/guides/first-job-financial-setup",
- linkText: "첫 월급 재테크 알아보기",
+ link: "/fire-calculator",
+ linkText: "조기 은퇴 계산",
  },
  {
  step: 3,
@@ -282,18 +262,14 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 1.2 },
  { age: 60, salary: 1.5 },
  ],
- guide: {
- link: "/guides/public-sector-vs-private",
- title: "공무원 월급 가이드",
- },
  growthPlan: [
  {
  step: 1,
  title: "공무원 월급 파헤치기",
  description:
  "기본급 외에 숨겨진 각종 수당을 파악하여 당신의 진짜 소득을 알아보세요.",
- link: "/guides/public-sector-vs-private",
- linkText: "공무원 월급 가이드",
+ link: "/calc/civil-servant-net-pay",
+ linkText: "공무원 월급 계산",
  },
  {
  step: 2,
@@ -331,14 +307,10 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 2.0 },
  { age: 60, salary: 3.0 },
  ],
- guide: {
- link: "/guides/first-job-financial-setup",
- title: "첫 월급 재테크 가이드",
- },
  growthPlan: [
  {
  step: 1,
- title: "첫 월급 100만원 재테크",
+ title: "첫 월급 재테크",
  description:
  "저축만으로는 부족합니다. 당신의 첫 종잣돈을 안전하게 굴리는 법을 배우세요.",
  link: "/guides/first-job-financial-setup",
@@ -379,10 +351,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 8 },
  { age: 60, salary: 15 },
  ],
- guide: {
- link: "/guides/etf-portfolio-2026",
- title: "투자 파이프라인 구축 가이드",
- },
  growthPlan: [
  {
  step: 1,
@@ -428,10 +396,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 3 },
  { age: 60, salary: 3.5 },
  ],
- guide: {
- link: "/guides/nekarakubae-salary-truth",
- title: "네카라쿠배 연봉 가이드",
- },
  growthPlan: [
  {
  step: 1,
@@ -475,10 +439,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 4.0 },
  { age: 60, salary: 5.0 },
  ],
- guide: {
- link: "/guides/bonus-tax-rate",
- title: "성과급 세금 가이드 보기",
- },
  growthPlan: [
  {
  step: 1,
@@ -524,10 +484,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 1.5 },
  { age: 60, salary: 2.0 },
  ],
- guide: {
- link: "/guides/first-home-buyer-loan",
- title: "디딤돌 vs 보금자리론",
- },
  growthPlan: [
  {
  step: 1,
@@ -573,10 +529,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 40, salary: 15 },
  { age: 60, salary: 50 },
  ],
- guide: {
- link: "/guides/dollar-investment",
- title: "환율 가이드 보기",
- },
  growthPlan: [
  {
  step: 1,
@@ -621,10 +573,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 1.0 },
  { age: 60, salary: 0.8 },
  ],
- guide: {
- link: "/car-loan",
- title: "자동차 구매 계산기",
- },
  growthPlan: [
  {
  step: 1,
@@ -671,10 +619,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 4.0 },
  { age: 60, salary: 8.0 },
  ],
- guide: {
- link: "/guides/rule-of-72",
- title: "복리 가이드 보기",
- },
  growthPlan: [
  {
  step: 1,
@@ -720,10 +664,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 2.0 },
  { age: 60, salary: 3.0 },
  ],
- guide: {
- link: "/guides/side-project-income",
- title: "N잡 가이드 보기",
- },
  growthPlan: [
  {
  step: 1,
@@ -768,10 +708,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 45, salary: 0.5 },
  { age: 60, salary: 0.5 },
  ],
- guide: {
- link: "/fire-calculator",
- title: "FIRE 계산기",
- },
  growthPlan: [
  {
  step: 1,
@@ -816,10 +752,6 @@ const resultTypes: SalaryMBTIType[] = [
  { age: 50, salary: 1.2 },
  { age: 60, salary: 1.0 },
  ],
- guide: {
- link: "/?tab=freelancer",
- title: "프리랜서 계산기",
- },
  growthPlan: [
  {
  step: 1,

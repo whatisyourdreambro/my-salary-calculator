@@ -4,11 +4,10 @@
 
 import { useState, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
-// [수정] 사용하지 않는 salaryDistribution 제거
 import { calculateRank, salaryData } from "@/lib/salaryData";
 import CurrencyInput from "./CurrencyInput";
 import type { StoredFinancialData, StoredRankData } from "@/app/types";
-import { Save, RotateCcw, Users, BarChart2 } from "lucide-react"; // TrendingUp 제거
+import { Save, RotateCcw, Users, BarChart2 } from "lucide-react";
 import CountUp from "react-countup";
 import {
  BarChart,
@@ -22,7 +21,6 @@ import {
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 
-// 타입 정의 추가
 type CustomTooltipProps = {
  active?: boolean;
  payload?: { value: number }[];
@@ -62,7 +60,6 @@ export default function SalaryRank() {
  const rankResult = useMemo(() => {
  const salaryNum = Number(annualSalary.replace(/,/g, ""));
  if (isNaN(salaryNum) || salaryNum <= 0) return null;
- // calculateRank 함수 사용 및 필요한 인자 전달
  return calculateRank(salaryNum, "all-all-all-all");
  }, [annualSalary]);
 
@@ -75,7 +72,6 @@ export default function SalaryRank() {
  alert("연봉이 올바르게 입력되지 않았습니다.");
  return;
  }
- // [수정] rankResult.rank가 null인지 명시적으로 확인
  if (rankResult.rank === null) {
  alert("연봉 순위를 계산할 수 없습니다.");
  return;
@@ -91,13 +87,12 @@ export default function SalaryRank() {
 
  const salaryNum = Number(annualSalary.replace(/,/g, ""));
 
- // StoredRankData 타입에 맞게 데이터 구성
  const rankDataToStore: StoredRankData = {
- annualSalary: salaryNum, // annualSalary 추가
- rank: rankResult.rank, // null 체크 후 할당
- condition: "all-all-all-all", // condition 추가 (예시)
- median: rankResult.median, // median 추가
- average: rankResult.average, // average 추가
+ annualSalary: salaryNum,
+ rank: rankResult.rank,
+ condition: "all-all-all-all",
+ median: rankResult.median,
+ average: rankResult.average,
  };
 
  const updatedData: StoredFinancialData = {
@@ -148,10 +143,9 @@ export default function SalaryRank() {
  <h2 className="text-2xl font-bold text-center mb-4">
  💰 연봉 참고 순위
  </h2>
- {rankResult && rankResult.rank !== null ? ( // rankResult.rank null 체크 추가
+ {rankResult && rankResult.rank !== null ? (
  <div className="text-center">
  <p className="text-lg text-muted-foreground">
- {/* [수정] annualSalary를 사용하도록 변경 */}
  연봉 {formatNumber(Number(annualSalary.replace(/,/g, "")))}원
  </p>
  <p className="my-2">
@@ -159,10 +153,6 @@ export default function SalaryRank() {
  상위 <CountUp end={rankResult.rank} duration={1.5} />%
  </span>
  </p>
- {/* 전체 순위 등수 표시 (선택적) */}
- {/* <p className="font-semibold text-muted-foreground">
- (대한민국 상위 {rankResult.totalRank?.toLocaleString('ko-KR')}등 이내)
- </p> */}
 
  <div className="mt-6 pt-6 border-t">
  <h3 className="text-lg font-bold text-center mb-2">

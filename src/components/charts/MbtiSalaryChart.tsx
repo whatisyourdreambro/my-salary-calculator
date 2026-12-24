@@ -36,13 +36,13 @@ export default function MbtiSalaryChart({ data }: { data: SalaryDatum[] }) {
  tickFormatter={(value) => `${value}억`}
  stroke="currentColor"
  />
+ {/* 툴팁 상자는 globals.css 가 카드색으로 칠한다 — 값 줄은 상자 글자색을, 범례는 진한 글자색을 쓴다(선 색 #8884d8 은 이 밝은 카드 위 3:1 안팎, 카드는 다크 테마에서도 밝다) */}
  <Tooltip
- contentStyle={{
- backgroundColor: "rgba(30,30,30,0.8)",
- border: "1px solid rgba(255,255,255,0.3)",
- }}
+ contentStyle={{ borderRadius: "0.75rem" }}
+ itemStyle={{ color: "inherit" }}
+ labelFormatter={(label) => `${label}세`}
  />
- <Legend />
+ <Legend formatter={(value) => <span style={{ color: "#3D5E78" }}>{value}</span>} />
  <Line
  type="monotone"
  dataKey="salary"

@@ -75,7 +75,10 @@ describe("첫 화면 로고 장식", () => {
     expect(hero).toContain("prefers-reduced-motion: reduce");
     expect(hero).toContain("saveData");
     expect(hero).toContain('aria-hidden="true"');
-    expect(hero).toMatch(/PLAY_MS = 5020/);
+    // 저절로 움직이는 시간은 5초 이하(WCAG 2.2.2), 81장 × 62ms 의 마지막 장(4,960ms)이 나온 뒤에 멈춘다
+    const playMs = Number(hero.match(/const PLAY_MS = ([\d_]+);/)?.[1].replaceAll("_", ""));
+    expect(playMs).toBeGreaterThanOrEqual(80 * 62);
+    expect(playMs).toBeLessThanOrEqual(5000);
     expect(hero).not.toMatch(/googlesyndication|adsbygoogle|data-ad-/);
   });
 

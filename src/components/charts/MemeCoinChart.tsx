@@ -26,9 +26,10 @@ export default function MemeCoinChart({
       <LineChart data={data}>
         <XAxis dataKey="time" stroke="#555" tick={{ fontSize: 11 }} />
         <YAxis stroke="#555" tick={{ fontSize: 10 }} tickFormatter={v => `${Math.round(v / 10000)}만`} />
+        {/* 툴팁 상자는 globals.css 가 카드색(라이트 흰색)으로 칠한다 — 선 색(#4ade80·#f87171) 글자는 흰 상자에서 안 읽혔다 */}
         <Tooltip
-          contentStyle={{ backgroundColor: "#161B22", borderColor: "#30363D", borderRadius: "8px" }}
-          labelStyle={{ color: "#888" }}
+          contentStyle={{ borderRadius: "8px" }}
+          itemStyle={{ color: "inherit" }}
           formatter={(v: number) => [`${fmt(Math.round(v))}원`, "평가액"]}
         />
         <ReferenceLine y={totalInvested} stroke="#555" strokeDasharray="4 4" label={{ value: "투자액", fill: "#666", fontSize: 10 }} />

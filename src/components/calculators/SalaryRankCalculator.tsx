@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Share2, RefreshCw, Crown, CreditCard, Sparkles, CheckCircle2 } from "lucide-react";
 import { calculateSalaryRank, AGE_GROUPS } from "@/data/salaryRankData";
@@ -18,13 +18,17 @@ export default function SalaryRankCalculator() {
   // 결과 카드·저장 이미지의 나이대는 계산한 그 나이대 — 계산 뒤 다른 나이대를 눌러도 옛 백분위에 새 나이대가 붙지 않게
   const [calculatedLabel, setCalculatedLabel] = useState("");
   const cardRef = useRef<HTMLDivElement>(null);
+  const timerRef = useRef<number | undefined>(undefined);
+  const salaryVal = Number(salary.replace(/[^0-9]/g, ""));
+
+  // 분석 중에 다른 화면으로 가면 남은 타이머를 지운다
+  useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
   const handleCalculate = () => {
-    const salaryVal = Number(salary.replace(/[^0-9]/g, ""));
     if (!salaryVal) return;
 
     setIsCalculating(true);
-    setTimeout(() => {
+    timerRef.current = window.setTimeout(() => {
       const rank = calculateSalaryRank(ageGroup, salaryVal);
       setResult(rank);
       setCalculatedLabel(AGE_GROUPS.find((g) => g.key === ageGroup)?.label ?? "");
@@ -96,13 +100,14 @@ export default function SalaryRankCalculator() {
           <div className="space-y-8 relative z-10">
             {/* Age Group */}
             <div>
-              <label className="block text-xs font-bold text-faint-blue uppercase tracking-widest mb-3">
+              <div id="salary-rank-age-label" className="block text-xs font-bold text-faint-blue uppercase tracking-widest mb-3">
                 나이대
-              </label>
-              <div className="grid grid-cols-2 gap-2">
+              </div>
+              <div role="group" aria-labelledby="salary-rank-age-label" className="grid grid-cols-2 gap-2">
                 {AGE_GROUPS.map((ag) => (
                   <button
                     key={ag.key}
+                    type="button"
                     onClick={() => setAgeGroup(ag.key)}
                     aria-pressed={ageGroup === ag.key}
                     className={`py-3 rounded-xl font-bold text-sm transition-all duration-200 ${
@@ -129,7 +134,7 @@ export default function SalaryRankCalculator() {
                   value={salary}
                   onChange={(e) => {
                     const val = e.target.value.replace(/[^0-9]/g, "");
-                    setSalary(Number(val).toLocaleString("ko-KR"));
+                    setSalary(val ? Number(val).toLocaleString("ko-KR") : "");
                   }}
                   className="w-full p-6 text-3xl font-black bg-white border border-canvas rounded-2xl focus:border-primary/50 outline-none text-navy placeholder-zinc-800 transition-all text-right tracking-tight"
                   placeholder="0"
@@ -142,8 +147,9 @@ export default function SalaryRankCalculator() {
 
             {/* CTA Button */}
             <button
+              type="button"
               onClick={handleCalculate}
-              disabled={isCalculating || !salary}
+              disabled={isCalculating || !salaryVal}
               className="w-full py-6 bg-gradient-to-r from-primary to-primary/80 text-primary-foreground font-black text-xl rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_0_40px_rgba(234,179,8,0.3)] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none flex items-center justify-center gap-3 group"
             >
               {isCalculating ? (
@@ -189,7 +195,7 @@ export default function SalaryRankCalculator() {
                   <div className="w-24 h-24 border-4 border-canvas rounded-full" />
                   <div className="absolute inset-0 w-24 h-24 border-4 border-primary border-t-transparent rounded-full animate-spin shadow-[0_0_30px_rgba(234,179,8,0.4)]" />
                 </div>
-                <p className="text-primary font-bold mt-8 animate-pulse tracking-widest text-sm">
+                <p role="status" className="text-primary font-bold mt-8 animate-pulse tracking-widest text-sm">
                   데이터 분석 중...
                 </p>
               </motion.div>
@@ -198,9 +204,8 @@ export default function SalaryRankCalculator() {
             {result && !isCalculating && (
               <motion.div
                 key="result"
-                initial={{ opacity: 0, scale: 0.9, rotateY: 90 }}
-                animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-                transition={{ type: "spring", bounce: 0.4, duration: 0.8 }}
+                // 이 칸은 아래 결과 인접 광고를 감싼다 — 광고가 투명하거나 돌아간 칸 안에서 열리지 않게 등장 효과를 두지 않는다
+                initial={false}
                 className="w-full h-full relative"
               >
                 {/* 결과 카드 */}
@@ -317,8 +322,6 @@ export default function SalaryRankCalculator() {
       {/* 면책 고지 */}
       <p className="text-center text-muted-blue text-xs mt-16 font-sans">
         * 자체 참고표에 따른 분류이며 공식 전국 순위가 아닙니다. 참고용으로만 활용하세요.
-        <br />
-        머니샐러리 연봉 분석 서비스 © 2026
       </p>
     </div>
   );

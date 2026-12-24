@@ -1,5 +1,4 @@
-/** Version 2: a page visit + calculator is a funnel, not every input keystroke. */
-export const CALC_MEASUREMENT_VERSION = "2";
+/** Version 2 (analytics.ts sends measurement_version "2"): a page visit + calculator is a funnel, not every input keystroke. */
 export type CalculationEventName = "calc_start" | "calc_success" | "result_view";
 export type CalculationEvent = {
   name: CalculationEventName;

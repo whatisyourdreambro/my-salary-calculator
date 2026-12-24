@@ -55,7 +55,7 @@ export default function HomeWorkClockSection() {
             </div>
           )}
         </div>
-        <p className={styles.privacy}>‘이 브라우저에 저장’을 켠 경우에만 기록을 기기에 보관합니다. 메인과 전체 화면에서 같은 기록을 사용하며, 다른 기기와 동기화되지 않습니다. 예상 수입은 실제 급여명세서와 다를 수 있습니다.</p>
+        <p className={styles.privacy}>‘이 브라우저에 저장’을 켜야만 기록을 기기에 보관합니다. 메인과 전체 화면에서 같은 기록을 사용하며, 다른 기기와 동기화되지 않습니다. 예상 수입은 실제 급여명세서와 다를 수 있습니다.</p>
       </div>
     </section>
   );

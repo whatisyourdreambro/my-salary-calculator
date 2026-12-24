@@ -89,7 +89,7 @@ const MungMascot = ({ mood }: { mood: "normal" | "happy" | "shocked" | "cool" })
  };
 
  return (
- <div className={`relative w-24 h-24 rounded-full border-4 flex items-center justify-center text-5xl shadow-lg transition-all duration-500 transform hover:scale-110 ${getColor()}`}>
+ <div aria-hidden="true" className={`relative w-24 h-24 rounded-full border-4 flex items-center justify-center text-5xl shadow-lg transition-all duration-500 transform hover:scale-110 ${getColor()}`}>
  {getEmoji()}
  {mood === "shocked" && (
  <div className="absolute -top-2 -right-2 bg-canvas-deeper text-navy text-xs font-bold px-2 py-1 rounded-full animate-bounce">
@@ -328,8 +328,6 @@ export default function SalaryCalculator() {
  focusCalculationResult(resultRegionRef.current?.querySelector<HTMLElement>("[data-salary-result-summary]") ?? null);
  }, [currentResult, resultRequest]);
 
- // ... (Handlers for Seniors/Disabled omitted for brevity but logic remains in state if needed for future extension, keeping UI cleaner for now as per design)
- // Re-adding essential handlers if specific inputs are exposed
  const handleSaveData = () => {
  if (!currentResult) {
  alert("입력값이 바뀌었거나 올바르지 않습니다. 다시 계산한 뒤 저장해 주세요.");
@@ -412,7 +410,7 @@ export default function SalaryCalculator() {
  </div>
 
  <MoneyInput
- label={incomeType === "regular" ? (payBasis === "annual" ? "계약 연봉" : "세전 월급") : "지급 총액"}
+ label={incomeType === "regular" ? (payBasis === "annual" ? "계약 연봉" : "세전 월급") : "월 지급 총액"}
  value={salaryInput}
  onValueChange={(value) => { setSalaryInput(value); setInputOrigin("user"); }}
  aria-invalid={invalidAttempt && salaryAmountInvalid}
@@ -565,7 +563,7 @@ export default function SalaryCalculator() {
  {currentResult ? <ResultSharePanel
  resultKey={inputSnapshot}
  pageUrl="https://www.moneysalary.com/"
- pageTitle="2026 연봉 실수령액 계산기 | 머니샐러리"
+ pageTitle={`${CURRENT_RATES_YEAR} 연봉 실수령액 계산기 | 머니샐러리`}
  pageDescription="소득 조건을 직접 입력해 월 수령액을 계산해 보세요."
  previewDescription="아래 문구의 연봉 또는 연 환산 소득과 월 수령 추정액을 공개해도 되는지 확인해 주세요. 함께 보내는 링크와 링크 미리보기 이미지에는 개인 입력을 넣지 않으며, 받은 사람이 입력 조건을 복원할 수 없습니다."
  url="https://www.moneysalary.com/"
