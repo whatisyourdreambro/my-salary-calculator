@@ -104,10 +104,10 @@ const CL_OPTIONS: { id: MyCl; label: string; desc: string }[] = [
   { id: "cl4", label: "CL4", desc: "부장·수석" },
 ];
 
-const EVAL_OPTIONS: { id: EvalGrade; label: string; shortLabel: string; mult: number; color: string }[] = [
-  { id: "normal", label: "일반 (1.0배)", shortLabel: "일반", mult: 1.0, color: "#64748B" },
-  { id: "na", label: "나고과 (1.2배)", shortLabel: "나", mult: 1.2, color: "#10B981" },
-  { id: "ga", label: "가고과 (1.4배)", shortLabel: "가", mult: 1.4, color: "#F59E0B" },
+const EVAL_OPTIONS: { id: EvalGrade; label: string }[] = [
+  { id: "normal", label: "일반 (1.0배)" },
+  { id: "na", label: "나고과 (1.2배)" },
+  { id: "ga", label: "가고과 (1.4배)" },
 ];
 
 export default function MultiYearBonusSimulator({
@@ -244,7 +244,10 @@ export default function MultiYearBonusSimulator({
     const used = new Set(rows.map((r) => r.year));
     let newYear = last ? last.year + 1 : 2026;
     while (newYear <= 2035 && used.has(newYear)) newYear++;
-    if (newYear > 2035) return; // 합의 범위(2026~2035) 소진
+    // 마지막 행 뒤에 빈 해가 없으면 앞쪽 빈 해를 채운다(마지막 행이 2035년이면 버튼이 아무 일도 하지 않던 문제)
+    if (newYear > 2035) newYear = 2026;
+    while (newYear <= 2035 && used.has(newYear)) newYear++;
+    if (newYear > 2035) return; // 합의 범위(2026~2035) 소진 — 버튼도 비활성
     setRows((prev) => [
       ...prev,
       {
@@ -260,7 +263,11 @@ export default function MultiYearBonusSimulator({
     );
   }
 
+  const allYearsUsed = new Set(rows.map((r) => r.year)).size >= 10; // 2026~2035
+
   const targetDivision = DIVISIONS.find((d) => d.id === targetDivId) ?? DIVISIONS[0];
+  // 사업부 색 띠 위 글자색 — 주황·빨강 바탕에서는 흰 글자가 잘 안 읽혀 짙은 색을 쓴다(Client.tsx textColorOn 과 같은 규칙)
+  const onDivisionColor = targetDivision.color === "#0145F2" ? "#FFFFFF" : "#111827";
 
   const computed = useMemo(() => {
     const countNums = Object.fromEntries(
@@ -352,9 +359,6 @@ export default function MultiYearBonusSimulator({
       const buPer = totalCount > 0 ? buFund / totalCount : 0;
       // 사업부 풀 단위 — 효과 인원 기준
       const saUnit = wTotal > 0 ? saFund / wTotal : 0;
-      // 사업부 평균 (1.0배 기준) — UI 표시용
-      const avgPerPersonManwon = buPer + saUnit * targetWeight;
-
       // OPI2 — 부문(균등) + 사업부(가/나 가중) + 그 해 연봉 비례
       const opi2BuManwon = buPer * personalRatio;
       // 사업부분에 myEvalMult 적용 (CL4 가/나/일반 배수)
@@ -388,14 +392,12 @@ export default function MultiYearBonusSimulator({
         profit,
         threshold: th,
         triggered: ok,
-        avgPerPersonManwon,
         opi1Manwon,
         opi2Manwon,
         opi2BuManwon,
         opi2SaManwon,
         myGrossManwon: totalGrossManwon,
         myNetManwon,
-        myDeductManwon: totalGrossManwon - myNetManwon,
         // UI 표시용
         appliedSalaryManwon: yearSalary / 10000,
         appliedCl: effectiveCl,
@@ -433,7 +435,7 @@ export default function MultiYearBonusSimulator({
       <p className="text-[11px] text-faint-blue mb-5 leading-relaxed">
         사업부를 선택하고 연도별 영업이익만 입력하세요. <strong>OPI1(연봉×
         {opi1Rate}%) + OPI2(특별경영성과급)</strong>을 합산해 세금까지 자동
-        계산. 위 메인 시뮬의 인원·가중치·본인 연봉·OPI1 지급률을 그대로 사용.
+        계산. 위 인원·가중치·본인 연봉·OPI1 지급률을 그대로 사용.
         26~28년 200조, 29~35년 100조 미달 연도는 OPI2만 0원이 되고 OPI1은
         그대로 지급.
       </p>
@@ -514,7 +516,7 @@ export default function MultiYearBonusSimulator({
         </div>
         <p className="text-[10px] text-faint-blue mt-2 leading-relaxed">
           {myCl === "cl4"
-            ? "🟡 CL4 선택 — 아래 'CL4 가/나고과 설정'에서 본인이 그 해 가/나/일반 등급을 받았는지 연도별로 선택할 수 있어요."
+            ? "🟡 CL4 선택 — 아래 'CL4 가/나고과 설정'을 켜면 가/나/일반 등급을 연도별로 선택할 수 있어요."
             : `💡 ${myCl.toUpperCase()} 본인은 평가 가중치 1.0배 고정. 단, CL4 가/나고과 설정 ON 시 회사 사업부 풀에서 가/나고과 인력이 더 가져가므로 본인 OPI2 사업부분이 줄어듭니다.`}
         </p>
       </div>
@@ -543,7 +545,7 @@ export default function MultiYearBonusSimulator({
               <p className="text-sm font-black text-navy dark:text-canvas-50">
                 CL4 가/나고과 분포 설정
                 <span className={`ml-2 text-[10px] font-black px-1.5 py-0.5 rounded ${
-                  evalEnabled ? "bg-amber-500 text-white" : "bg-canvas-200 text-faint-blue"
+                  evalEnabled ? "bg-amber-500 text-[#111827]" : "bg-canvas-200 text-faint-blue"
                 }`}>
                   {evalEnabled ? "ON" : "OFF"}
                 </span>
@@ -551,7 +553,7 @@ export default function MultiYearBonusSimulator({
               <p className="text-[10px] text-faint-blue mt-0.5">
                 {evalEnabled
                   ? "사업부 풀에서 가(1.4배)·나(1.2배) 인력 가중 → 일반 인력 적게 받음"
-                  : "OFF: 모든 인력 1.0배 동일 (기존 동작)"}
+                  : "OFF: 모든 인력 1.0배 동일"}
               </p>
             </div>
           </div>
@@ -724,6 +726,7 @@ export default function MultiYearBonusSimulator({
                   key={r}
                   type="button"
                   onClick={() => setGrowthRate(r)}
+                  aria-pressed={growthRate === r}
                   className={`px-2.5 py-1 rounded-md text-[10px] font-black border transition-all ${
                     growthRate === r
                       ? "bg-electric text-white border-electric"
@@ -734,10 +737,11 @@ export default function MultiYearBonusSimulator({
                 </button>
               ))}
             </div>
+            {/* 2026년 인상률 = 기본 4.1% + 성과 평균 2.1%: https://www.hankyung.com/article/2026052102857 */}
             <p className="text-[10px] text-faint-blue mt-2 leading-relaxed">
               💡 가장 이른 연도({baseYearForGrowthDisplay(rows)}) 기준 매년
               복리로 인상. 예: 8,000만 + 5% → 1년 후 8,400만, 5년 후 ≈ 10,210만.
-              삼성전자 평균 인상률은 3~6% 수준입니다.
+              삼성전자 2026년 인상률은 6.2%입니다.
             </p>
           </div>
         )}
@@ -759,6 +763,7 @@ export default function MultiYearBonusSimulator({
         <button
           type="button"
           onClick={() => setBulkExpanded(!bulkExpanded)}
+          aria-expanded={bulkExpanded}
           className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl border-2 transition-all ${
             bulkExpanded
               ? "border-electric bg-electric-10"
@@ -768,17 +773,17 @@ export default function MultiYearBonusSimulator({
           <div className="flex items-center gap-2">
             <Settings size={14} className={bulkExpanded ? "text-electric" : "text-faint-blue"} aria-hidden />
             <span className="text-xs font-black uppercase tracking-widest text-navy dark:text-canvas-50">
-              영업이익 일괄 입력 (귀찮은 분들용)
+              영업이익 일괄 입력
             </span>
           </div>
-          <span className="text-xs font-bold text-faint-blue">{bulkExpanded ? "▲" : "▼"}</span>
+          <span className="text-xs font-bold text-faint-blue" aria-hidden>{bulkExpanded ? "▲" : "▼"}</span>
         </button>
 
         {bulkExpanded && (
           <div className="mt-2 rounded-xl border border-electric-20 bg-electric-5 p-4">
             <p className="text-[11px] text-faint-blue mb-3 leading-relaxed">
-              📅 구간별로 한 번에 입력 — 예: &quot;2026~2028년 = 350조&quot;. 적용하면 위 연도
-              행들의 영업이익이 일괄 변경됩니다. &quot;구간 → 연도 자동 생성&quot; 누르면 위
+              📅 구간별로 한 번에 입력 — 예: &quot;2026~2028년 = 350조&quot;. 적용하면 연도
+              행들의 영업이익이 일괄 변경됩니다. &quot;구간 → 연도 자동 생성&quot; 누르면
               연도 행이 구간 기준으로 재생성됩니다.
             </p>
             <div className="space-y-2">
@@ -796,11 +801,11 @@ export default function MultiYearBonusSimulator({
                         startYear: Number(e.target.value) || 0,
                       })
                     }
-                    onBlur={() =>
-                      updateBulkRange(b.id, {
-                        startYear: Math.min(2035, Math.max(2026, b.startYear || 2026)),
-                      })
-                    }
+                    onBlur={() => {
+                      const startYear = Math.min(2035, Math.max(2026, b.startYear || 2026));
+                      // 시작 연도가 끝 연도를 넘으면 끝 연도도 올린다 — 빈 구간이 되면 '적용'이 말없이 아무것도 바꾸지 않는다
+                      updateBulkRange(b.id, { startYear, endYear: Math.max(startYear, b.endYear || startYear) });
+                    }}
                     className="w-full px-2 py-1.5 rounded-md text-base font-bold tabular-nums bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 focus:outline-none focus:border-electric text-navy dark:text-canvas-50"
                     aria-label="시작 연도"
                   />
@@ -837,7 +842,7 @@ export default function MultiYearBonusSimulator({
                         })
                       }
                       className="w-full px-2 py-1.5 pr-7 rounded-md text-sm font-bold tabular-nums bg-white dark:bg-canvas-900 border border-electric-30 focus:outline-none focus:border-electric"
-                      aria-label="영업이익 (조)"
+                      aria-label="구간 영업이익 (조원)"
                     />
                     <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-faint-blue pointer-events-none">
                       조
@@ -869,12 +874,12 @@ export default function MultiYearBonusSimulator({
                 onClick={applyBulkRanges}
                 className="px-3 py-2 rounded-lg text-[11px] font-black bg-electric text-white hover:opacity-90 transition-opacity"
               >
-                ✓ 위 연도에 일괄 적용
+                ✓ 연도에 일괄 적용
               </button>
               <button
                 type="button"
                 onClick={expandBulkToRows}
-                className="px-3 py-2 rounded-lg text-[11px] font-black bg-amber-500 text-white hover:opacity-90 transition-opacity"
+                className="px-3 py-2 rounded-lg text-[11px] font-black bg-amber-500 text-[#111827] hover:opacity-90 transition-opacity"
               >
                 🔄 구간 → 연도 자동 생성
               </button>
@@ -930,7 +935,8 @@ export default function MultiYearBonusSimulator({
       <button
         type="button"
         onClick={addRow}
-        className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-dashed border-canvas-300 dark:border-canvas-700 text-faint-blue text-xs font-black uppercase tracking-widest hover:border-electric hover:text-electric transition-colors mb-5"
+        disabled={allYearsUsed}
+        className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-dashed border-canvas-300 dark:border-canvas-700 text-faint-blue text-xs font-black uppercase tracking-widest hover:border-electric hover:text-electric transition-colors mb-5 disabled:opacity-40 disabled:cursor-not-allowed"
       >
         <Plus size={14} aria-hidden /> 연도 추가 (~2035)
       </button>
@@ -948,12 +954,12 @@ export default function MultiYearBonusSimulator({
         {/* 헤더 띠 */}
         <div
           className="px-5 py-3 flex items-center justify-between"
-          style={{ backgroundColor: targetDivision.color }}
+          style={{ backgroundColor: targetDivision.color, color: onDivisionColor }}
         >
-          <p className="text-sm font-black text-white">
+          <p className="text-sm font-black">
             {targetDivision.label} · {rows.length}개 연도 누적
           </p>
-          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/85">
+          <span className="text-[10px] font-bold uppercase tracking-[0.18em]">
             OPI1 + OPI2
           </span>
         </div>
@@ -1102,7 +1108,7 @@ export default function MultiYearBonusSimulator({
       <p className="text-[10px] text-faint-blue mt-3 leading-relaxed">
         ※ 본인 연봉 {(salary / 10000).toLocaleString("ko-KR")}만원 비례 적용 ·
         추가 세액공제 {creditRate}% · 4대보험 {applyInsurance ? "ON" : "OFF"} (위 본인
-        케이스 가정 동일). 인원·가중치는 메인 시뮬 그대로.
+        케이스 가정 동일). 인원·가중치는 위 계산 그대로.
       </p>
     </section>
   );
@@ -1234,7 +1240,7 @@ function YearProfitRowCard({
               style={{
                 border: "1.5px solid hsl(var(--input))",
               }}
-              aria-label={`${row.year}년 영업이익 (조원)`}
+              aria-label={`${row.year}년 DS부문 영업이익 (조원)`}
             />
             <span className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-faint-blue pointer-events-none">
               조
@@ -1311,7 +1317,7 @@ function YearProfitRowCard({
 
       {/* ── 연도별 CL 선택 (옵션) ──────────────────────────── */}
       {perYearClEnabled && (
-        <div className="mt-2.5 flex items-center gap-2 flex-wrap p-2 rounded-md bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700">
+        <div role="group" aria-label={`${row.year}년 CL`} className="mt-2.5 flex items-center gap-2 flex-wrap p-2 rounded-md bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700">
           <span className="text-[10px] font-bold text-faint-blue uppercase tracking-widest mr-1">
             {row.year}년 CL:
           </span>
@@ -1321,6 +1327,7 @@ function YearProfitRowCard({
               <button
                 key={c.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => onUpdate({ myClPerYear: c.id })}
                 className={`px-2 py-0.5 rounded text-[10px] font-black border transition-all ${
                   active
@@ -1347,7 +1354,7 @@ function YearProfitRowCard({
 
       {/* ── CL4 본인 + 평가 ON 일 때 가/나/일반 선택 ─────────── */}
       {showEvalPicker && (
-        <div className="mt-2 flex items-center gap-2 flex-wrap p-2 rounded-md bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40">
+        <div role="group" aria-label={`${row.year}년 본인 평가`} className="mt-2 flex items-center gap-2 flex-wrap p-2 rounded-md bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40">
           <span className="text-[10px] font-bold text-amber-700 dark:text-amber-400 uppercase tracking-widest mr-1">
             {row.year}년 본인 평가:
           </span>
@@ -1357,6 +1364,7 @@ function YearProfitRowCard({
               <button
                 key={ev.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => onUpdate({ myEvalGrade: ev.id })}
                 className={`px-2.5 py-1 rounded-md text-[10px] font-black border transition-all ${
                   active ? "text-white scale-[1.02] shadow-sm" : "bg-white dark:bg-canvas-900 hover:scale-[1.01]"
@@ -1523,7 +1531,7 @@ function BonusBarChart({
         <p className="text-[10px] font-black uppercase tracking-[0.2em] text-faint-blue">
           연도별 본인 케이스
         </p>
-        <ChartViewToggle view={view} setView={setView} color={color} />
+        <ChartViewToggle view={view} setView={setView} />
       </div>
 
       {view === "bar" && (
@@ -1801,7 +1809,6 @@ function ChartViewToggle({
 }: {
   view: "bar" | "pie" | "compare";
   setView: (v: "bar" | "pie" | "compare") => void;
-  color: string;
 }) {
   const opts: Array<{ key: "bar" | "pie" | "compare"; label: string }> = [
     { key: "bar", label: "막대" },
@@ -1810,7 +1817,7 @@ function ChartViewToggle({
   ];
   return (
     <div
-      role="tablist"
+      role="group"
       aria-label="차트 보기 방식"
       className="inline-flex rounded-lg border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-900 p-0.5"
     >
@@ -1820,8 +1827,7 @@ function ChartViewToggle({
           <button
             key={o.key}
             type="button"
-            role="tab"
-            aria-selected={active}
+            aria-pressed={active}
             onClick={() => setView(o.key)}
             className="ms-focus-inset px-2.5 py-1 rounded-md text-[11px] font-black transition-colors [--focus-inset-color:currentColor]"
             style={{
@@ -1989,8 +1995,7 @@ function PieLegendRow({
 }
 
 // ── 나이대 비교 뷰 — 연봉+평균성과급 vs 연령대 연봉 백분위 ───────
-// 데이터: src/data/salaryRankData.ts (통계청·고용노동부 기반 추정치, 참고용).
-// 지어낸 수치 없음. 순자산 비교는 검증된 데이터가 없어 제외.
+// 데이터: src/data/salaryRankData.ts (자체 참고표 — 공식 원자료·기준연도 미검증)·src/data/netWorthData.ts (통계청 순자산).
 function AgeCompareView({
   ageGroup,
   setAgeGroup,
@@ -2033,12 +2038,12 @@ function AgeCompareView({
     <div className="py-1">
       {/* 연령대 선택 */}
       <div className="flex items-center gap-2 mb-3 flex-wrap">
-        <label className="text-[11px] font-bold text-faint-blue">연령대</label>
+        <label htmlFor="samsung-age-group" className="text-[11px] font-bold text-faint-blue">연령대</label>
         <select
+          id="samsung-age-group"
           value={ageGroup}
           onChange={(e) => setAgeGroup(e.target.value)}
           className="text-xs font-bold rounded-lg border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-900 px-2 py-1 text-navy dark:text-canvas-50"
-          aria-label="비교할 연령대 선택"
         >
           {AGE_GROUPS.map((g) => (
             <option key={g.key} value={g.key}>
@@ -2194,13 +2199,9 @@ function SalaryModeCard({
   iconName: "lock" | "trending" | "edit";
 }) {
   const Icon = iconName === "lock" ? Lock : iconName === "trending" ? TrendingUp : Pencil;
-  // 모드별 색상 — 고정(slate) / 인상(electric) / 입력(amber)
-  const accent =
-    mode === "fixed"
-      ? { color: "#64748B", bg: "#64748B" }
-      : mode === "growth"
-      ? { color: "#0145F2", bg: "#0145F2" }
-      : { color: "#D97706", bg: "#D97706" };
+  // 선택 전 아이콘 색 — 고정(slate) / 인상(electric) / 입력(amber). 선택되면 바탕이 파랑이라 글자·아이콘 칸을 흰색 계열로 통일한다
+  // (종전에는 선택된 카드의 제목이 이 색 그대로라 '자동 인상'은 파랑 위 파랑이었다)
+  const accent = mode === "fixed" ? "#64748B" : mode === "growth" ? "#0145F2" : "#D97706";
   return (
     <button
       type="button"
@@ -2208,7 +2209,7 @@ function SalaryModeCard({
       onClick={onClick}
       className={`relative rounded-xl px-3 py-3 text-left transition-all border-2 group ${
         active
-          ? "shadow-md scale-[1.02]"
+          ? "bg-electric shadow-md scale-[1.02]"
           : "bg-white dark:bg-canvas-900 hover:scale-[1.01] hover:shadow-sm"
       }`}
       style={{
@@ -2220,27 +2221,22 @@ function SalaryModeCard({
       {active && (
         <span
           className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full flex items-center justify-center"
-          style={{ backgroundColor: accent.color }}
+          style={{ backgroundColor: "hsl(var(--primary-foreground))", color: "hsl(var(--primary))" }}
           aria-hidden
         >
-          <Check size={10} className="text-white" />
+          <Check size={10} />
         </span>
       )}
       <div
         className="w-8 h-8 rounded-lg flex items-center justify-center mb-1.5 transition-colors"
         style={{
-          backgroundColor: active ? accent.color : `${accent.color}15`,
-          color: active ? "#fff" : accent.color,
+          backgroundColor: active ? "hsl(var(--primary-foreground))" : `${accent}15`,
+          color: active ? "hsl(var(--primary))" : accent,
         }}
       >
         <Icon size={16} aria-hidden />
       </div>
-      <p
-        className={`text-[12px] font-black mb-0.5 ${active ? "" : "text-navy"}`}
-        style={active ? { color: accent.color } : undefined}
-      >
-        {title}
-      </p>
+      <p className="text-[12px] font-black mb-0.5 text-navy">{title}</p>
       <p className="text-[10px] text-faint-blue leading-tight">{desc}</p>
     </button>
   );
