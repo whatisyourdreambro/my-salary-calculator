@@ -21,6 +21,7 @@ describe("y27 가이드 03 — 금리·대출", () => {
   it("지방 스트레스 DSR 유예는 2027년 6월 말까지(금융위 2026-12-10)", () => {
     const text = body("mortgage-refinance-guide-2026");
     expect(text).toContain("2027년 6월 말까지 2단계 수준(실질 가산 0.75%p)");
+    expect(text).toContain("지방 비규제지역 주담대는");
     expect(text).not.toContain("2026년 말까지 2단계");
   });
 

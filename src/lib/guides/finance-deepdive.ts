@@ -12,7 +12,7 @@ export const financeGuides = [
  publishedDate: "2026-04-22", modifiedDate: "2026-10-03",
  views: 0,
  content: `
-<p class="lead">"ISA 좋다고 해서 가입했는데 연금저축도 해야 한다고? IRP는 또 뭐야?" — 직장인 절세 계좌 3대장은 각자 역할이 다릅니다. <strong>제대로 이해하면 연 148만원 절세 가능</strong>.</p>
+<p class="lead">"ISA 좋다고 해서 가입했는데 연금저축도 해야 한다고? IRP는 또 뭐야?" — 직장인 절세 계좌 3대장은 각자 역할이 다릅니다. <strong>제대로 이해하면 연 최대 148만원 절세</strong>.</p>
 
 <h2>📊 한눈에 보는 차이</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">

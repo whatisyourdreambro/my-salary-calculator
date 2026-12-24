@@ -5418,7 +5418,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "mortgage-refinance-guide-2026",
   "title": "주택담보대출 갈아타기 2026 — 온라인 대환으로 이자 아끼는 법",
-  "description": "2026년 기준금리 3.25%(11월 또 인상), 주담대 갈아타기가 진짜 이득인지 계산하는 법. 온라인 대환대출 이용 조건·중도상환수수료 개편·손익분기 계산 공식·스트레스 DSR 함정까지 실측 수치로 정리.",
+  "description": "2026년 기준금리 3.25%(3회 인상), 주담대 갈아타기가 진짜 이득인지 계산하는 법. 온라인 대환대출 이용 조건·중도상환수수료 개편·손익분기 계산 공식·스트레스 DSR 함정까지 실측 수치로 정리.",
   "category": "부동산",
   "tags": [
    "주택담보대출",
@@ -5433,7 +5433,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5575
+  "contentChars": 5563
  },
  {
   "slug": "irp-pension-year-end-2026",
