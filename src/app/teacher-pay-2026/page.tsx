@@ -35,6 +35,7 @@ import {
   TEACHER_START_HOBONG,
 } from "@/lib/civilServantPay";
 import { TEACHER_PAY_FULL_2026 } from "@/lib/payTablesFull2026";
+import { PAY_2027_CONFIRMED } from "@/lib/payTablesFull2027";
 import {
   CIVIL_FAMILY_ALLOWANCE_2026,
   CIVIL_HOLIDAY_BONUS_RATE_2026,
@@ -404,6 +405,10 @@ export default function TeacherPay2026Page() {
                   · 인사혁신처 2026년 공무원 봉급표. 일반직 9급~1급 전 호봉은{" "}
                   <Link href="/civil-servant-pay-2026#general-full-table" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
                     2026 공무원 봉급표 전체
+                  </Link>
+                  에서, 2027년 금액은{" "}
+                  <Link href="/teacher-pay-2027" data-msy-module="pay-full-next" className="text-electric font-bold hover:underline">
+                    {PAY_2027_CONFIRMED ? "2027 교사 봉급표" : "2027 교사 봉급표 예상"}
                   </Link>
                   에서 볼 수 있습니다.
                 </p>

@@ -86,3 +86,11 @@ export const COMPANY_META_DISCLOSED_DATE = "2026-10-01";
  *   원천징수액으로 전환해 전 회사 실수령액 열(CompanySalaryTable·CompanyNarrative)이 다시 계산됐다.
  */
 export const TAX_TABLE_EFFECTIVE_DATE = "2026-09-25";
+
+/**
+ * 2027 교사·경찰·소방 봉급표 3쪽(/teacher-pay-2027·/police-pay-2027·/firefighter-pay-2027)의 첫 공개일(KST).
+ * 세 쪽의 발행일(메타·Article·화면)과 사이트맵 날짜가 이 값을 쓴다. 확정 봉급표를 넣은 뒤의 수정일은
+ * payTablesFull2027.ts PAY_2027_PAGES_MODIFIED 가 원문 대조일로 바꾼다.
+ * ★ 실제 게시일이 다르면 게시 커밋에서 이 한 줄만 그날로 고친다(docs/pay-2027-dday-runbook.md 0단계).
+ */
+export const PAY_2027_PAGES_PUBLISHED = "2027-01-01";

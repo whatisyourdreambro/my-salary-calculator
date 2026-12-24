@@ -122,16 +122,25 @@ export const CATEGORY_RECOMMENDATIONS: Record<string, RelatedItem[]> = {
  ],
  // 2026-11-15 RL-09 (10월 dfcb3db24 PT-09 재착지) — 공무원 봉급 묶음. 교사·경찰·소방·군인 봉급표 4쪽이 salary 폴백
  // (홈·삼성 성과급·주휴수당·통상임금)을 추천하던 문맥 불일치 해소. 2027 봉급표·실수령 계산기를 앞에 둬 각 페이지에
- // 새 내부 링크가 생기게 한다. 2027 은 국회 의결·보수규정 개정 전이라 '예산안 기준 예상'으로만 쓴다
- // (1월 확정 봉급표가 나오면 설명을 확정 문구로 바꿀 것).
+ // 새 내부 링크가 생기게 한다. 2027 카드 설명은 봉급표 공포 전후 모두 맞는 말만 쓴다.
  publicPay: [
- { path: "/civil-servant-pay-2027", title: "2027 공무원 봉급표", description: "예산안 기준 예상 월급·확정 일정", icon: "TrendingUp" },
+ { path: "/civil-servant-pay-2027", title: "2027 공무원 봉급표", description: "9급~5급 호봉별 월급·확정 일정", icon: "TrendingUp" },
  { path: "/calc/civil-servant-net-pay", title: "공무원 월급 실수령액 계산기", description: "기여금·건보·소득세 뺀 세후 월급", icon: "Calculator" },
  { path: "/teacher-pay-2026", title: "교사 호봉표 2026", description: "유·초·중등 교원 호봉별 월급", icon: "Users" },
  { path: "/police-pay-2026", title: "경찰 봉급표 2026", description: "순경~경감 계급·호봉별 월급", icon: "Briefcase" },
  { path: "/firefighter-pay-2026", title: "소방 봉급표 2026", description: "소방사~소방경 계급별 월급", icon: "Flame" },
  { path: "/military-pay-2026", title: "군인 월급 2026", description: "병 봉급표·장병내일준비적금", icon: "PiggyBank" },
  { path: "/civil-servant-pay-2026", title: "공무원 봉급표 2026", description: "일반직 9~5급 호봉별 월급", icon: "Building2" },
+ ],
+ // 2027 직렬별 봉급표 3종 (2027-01 공개) — 같은 직렬 2026 쪽의 첫 카드와 2027 쪽끼리의 카드로만 쓴다(모두 마지막 본문 광고 아래).
+ teacherPay2027: [
+ { path: "/teacher-pay-2027", title: "2027 교사 봉급표", description: "교원 호봉별 월급·2026년 대비", icon: "Users" },
+ ],
+ policePay2027: [
+ { path: "/police-pay-2027", title: "2027 경찰 봉급표", description: "순경~경정 월급·수당 개정안", icon: "Briefcase" },
+ ],
+ firePay2027: [
+ { path: "/firefighter-pay-2027", title: "2027 소방 봉급표", description: "소방사~소방령 월급·수당 개정안", icon: "Flame" },
  ],
  // 2026-11-18 R5 CALC2 RL-27 (10월 769045393542 SE-05 재착지) — 시즌 성과급 세금 계산기 4쪽(명절·연말 보너스·성과급 세금·인센티브)의
  // 관련 카드. 종전엔 PATH 키가 없어 salary 폴백(홈·삼성 성과급·주휴수당·통상임금)을 받았다. 카드 4장·높이 불변(광고 위 블록 —
@@ -297,10 +306,14 @@ const PATH_RECOMMENDATIONS: Record<string, string[]> = {
  // 2026-09-27 — 공무원 월급 실수령액 계산기 (카테고리 배열은 그대로, 경로 매핑만 추가)
  "/calc/civil-servant-net-pay": ["salary", "tax"],
  // 2026-11-15 RL-09 (dfcb3db24 PT-09) — 봉급표 4쪽은 공무원 봉급 묶음 우선 (limit 4 그대로, /civil-servant-pay-2026·2027 은 매핑 없음)
- "/teacher-pay-2026": ["publicPay", "salary"],
- "/police-pay-2026": ["publicPay", "salary"],
- "/firefighter-pay-2026": ["publicPay", "salary"],
+ // 2027-01 — 교사·경찰·소방은 같은 직렬의 2027 쪽을 첫 카드로
+ "/teacher-pay-2026": ["teacherPay2027", "publicPay", "salary"],
+ "/police-pay-2026": ["policePay2027", "publicPay", "salary"],
+ "/firefighter-pay-2026": ["firePay2027", "publicPay", "salary"],
  "/military-pay-2026": ["publicPay", "salary"],
+ "/teacher-pay-2027": ["policePay2027", "firePay2027", "publicPay", "salary"],
+ "/police-pay-2027": ["firePay2027", "teacherPay2027", "publicPay", "salary"],
+ "/firefighter-pay-2027": ["policePay2027", "teacherPay2027", "publicPay", "salary"],
 };
 
 /**

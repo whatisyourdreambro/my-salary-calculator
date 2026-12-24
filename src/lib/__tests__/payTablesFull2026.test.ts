@@ -9,7 +9,7 @@
 //  (3) 모든 열이 호봉 오름차순으로 증가하고, 호봉이 1부터 빈틈없이 이어지며, 열별 최고 호봉 수가 원문과 같다
 //  (4) 기존 발췌표(civilServantPay.ts — 광고 위 요약표)와 겹치는 칸이 전부 같다
 //  (5) 경찰·소방·일반직 전체표는 기본 접힘 상자 안, 본문 칼럼의 마지막 광고 아래(경찰·소방 = 쿠팡 배너 뒤,
-//      일반직 = MultiplexAd·역링크 뒤)에 있고, 광고 순서·광고 위 영역은 그대로다. 없는 2027 직렬 페이지로 링크하지 않는다.
+//      일반직 = MultiplexAd·역링크 뒤)에 있고, 광고 순서·광고 위 영역은 그대로다. 2027 링크는 같은 직렬의 2027 쪽으로 간다.
 import { existsSync } from "node:fs";
 import { createElement, type AnchorHTMLAttributes } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -247,7 +247,7 @@ const PAGE_CASES = [
     ads: ["home-top", "calc-result", "in-article", "guide-mid", "coupang", "sidebar", "coupang"],
     cells: POLICE_FIRE_CELLS,
     headers: POLICE,
-    links: ["/firefighter-pay-2026#fire-full-table", "/civil-servant-pay-2027"],
+    links: ["/firefighter-pay-2026#fire-full-table", "/police-pay-2027"],
     law: "bylNo=0010",
   },
   {
@@ -259,7 +259,7 @@ const PAGE_CASES = [
     ads: ["home-top", "calc-result", "in-article", "guide-mid", "coupang", "sidebar", "coupang"],
     cells: POLICE_FIRE_CELLS,
     headers: FIRE,
-    links: ["/police-pay-2026#police-full-table", "/civil-servant-pay-2027"],
+    links: ["/police-pay-2026#police-full-table", "/firefighter-pay-2027"],
     law: "bylNo=0010",
   },
   {
@@ -276,6 +276,9 @@ const PAGE_CASES = [
       "/police-pay-2026#police-full-table",
       "/firefighter-pay-2026#fire-full-table",
       "/civil-servant-pay-2027",
+      "/teacher-pay-2027",
+      "/police-pay-2027",
+      "/firefighter-pay-2027",
     ],
     law: "bylNo=0003",
   },
@@ -321,12 +324,11 @@ describe("전체표 상자 배치 — 본문 칼럼 마지막 광고 아래, 기
     expect(b.src).toMatch(/<th scope="row"[^>]*>1<!-- -->호봉<\/th>|<th scope="row"[^>]*>1호봉<\/th>/);
   });
 
-  it.each(PAGE_CASES)("$name: 출처(법제처 별표·확인일)와 교차 링크, 없는 2027 직렬 페이지 링크 0", ({ Page, id, links, law }) => {
+  it.each(PAGE_CASES)("$name: 출처(법제처 별표·확인일)와 교차 링크, 링크는 모두 있는 라우트", ({ Page, id, links, law }) => {
     const b = box(render(Page).html, id);
     expect(b.src).toContain(law);
     expect(b.src).toContain(`확인일 ${PAY_FULL_2026_CHECKED}`);
     for (const href of links) expect(b.src, href).toContain(`href="${href}"`);
-    expect(b.src).not.toMatch(/href="\/(?:teacher|police|firefighter)-pay-2027/);
     // 상자 안 내부 링크는 모두 있는 라우트
     for (const m of b.src.matchAll(/href="(\/[^"#]*)/g)) {
       expect(existsSync(`src/app${m[1]}/page.tsx`), m[1]).toBe(true);
@@ -343,6 +345,7 @@ describe("전체표 상자 배치 — 본문 칼럼 마지막 광고 아래, 기
   it("교사 1~40호봉 상자 각주는 일반직 전체표로 잇는다 (B35 상자, 기본 접힘 그대로)", () => {
     const b = box(render(TeacherPage).html, "teacher-full-table");
     expect(b.src).toContain('href="/civil-servant-pay-2026#general-full-table"');
+    expect(b.src).toContain('href="/teacher-pay-2027"');
     expect(b.src.slice(0, b.src.indexOf(">") + 1)).not.toMatch(/\sopen(?:[\s=>]|$)/);
   });
 });
