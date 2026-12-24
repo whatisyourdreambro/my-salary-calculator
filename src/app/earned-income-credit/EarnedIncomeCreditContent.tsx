@@ -45,7 +45,7 @@ const HOUSEHOLD_CONFIGS: Record<HouseholdType, HouseholdConfig> = {
  },
  "one-earner": {
   label: "홑벌이가구",
-  description: "배우자(소득 300만 미만)·부양자녀·70세↑ 부모 있음",
+  description: "배우자(소득 300만 미만)·부양자녀·70세 이상 부모",
   maxIncome: 3200,
   peakStart: 700,
   peakEnd: 1400,
