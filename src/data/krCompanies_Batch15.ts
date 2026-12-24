@@ -87,7 +87,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 120000000, incentive: { target: 20, max: 45, avgAmount: 42000000 } },
       executive: { base: 218000000, incentive: { target: 38, max: 75, avgAmount: 88000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "송도 본사·해외 법인 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "서울 본사·해외 법인 근무" } },
     benefits: [
       { category: "growth", title: "해외 파견 기회", description: "전 세계 법인 근무 경험", value: 20000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
@@ -110,13 +110,13 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 135000000, incentive: { target: 30, max: 60, avgAmount: 60000000 } },
       executive: { base: 245000000, incentive: { target: 45, max: 90, avgAmount: 118000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 18, usageRate: 78 }, remoteWork: { policy: "office", description: "포항·광양·구미 공장 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 18, usageRate: 78 }, remoteWork: { policy: "office", description: "포항·광양 공장 근무" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "배터리 소재 성장 연동 성과급", value: 23000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
       { category: "lifestyle", title: "사내 기숙사", description: "포항·광양 사업장 제공", value: 4000000 },
     ],
-    culture: { score: 8.1, keywords: ["양극재", "배터리소재", "고성장"], pros: ["배터리 소재 분야 급성장에 따른 높은 성과급", "포스코그룹 안정성 + 첨단 소재 기술 경험", "글로벌 배터리 셀 메이커 대상 공급망 핵심 포지션"], cons: ["포항·광양·구미 지방 공장 근무 부담", "배터리 업황에 민감한 수주 구조", "빠른 증설 속도에 따른 높은 업무 강도"] },
+    culture: { score: 8.1, keywords: ["양극재", "배터리소재", "고성장"], pros: ["배터리 소재 분야 급성장에 따른 높은 성과급", "포스코그룹 안정성 + 첨단 소재 기술 경험", "글로벌 배터리 셀 메이커 대상 공급망 핵심 포지션"], cons: ["포항·광양 지방 공장 근무 부담", "배터리 업황에 민감한 수주 구조", "빠른 증설 속도에 따른 높은 업무 강도"] },
     lastUpdated: "2026-05-15",
   },
   {

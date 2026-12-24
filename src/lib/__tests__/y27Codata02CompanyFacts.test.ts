@@ -22,7 +22,12 @@ const FACTS: [string, string, string][] = [
   ["lg-hnh", "서울 본사", "여의도"],
   ["lx-semicon", "대전 본사", "판교"],
   ["lg-hellovision", "고양 삼송", "상암"],
-  ["posco-international", "송도 본사", "서울 본사"],
+  // 2025년 사업보고서의 본사 주소는 서울 강남구 테헤란로 440 포스코센터다(dart.fss.or.kr rcpNo=20260318001494).
+  ["posco-international", "서울 본사", "송도 본사"],
+  // 구미 양극재 공장은 2025년 6월 매각됐다(2025년 사업보고서, dart.fss.or.kr rcpNo=20260312000826).
+  ["posco-future-m", "포항·광양 공장", "구미"],
+  // 2026-10-30 최대주주가 TPG 쪽으로 바뀌었다(https://biz.sbs.co.kr/amp/article/20000343360).
+  ["lotte-rental", "국내 1위 렌터카", "롯데그룹"],
   ["hd-hyundai", "판교 본사", "종로"],
   ["hd-hyundai-oilbank", "국내 4위 정유사", "독립계"],
   ["hd-ksoe", "HD현대삼호", "현대삼호조선"],
