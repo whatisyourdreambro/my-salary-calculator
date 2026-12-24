@@ -20,6 +20,8 @@ const FACTS: [string, string, string][] = [
   ["kakao", "연 360만원", "점심/저녁 식대"],
   ["lgensol", "GM·혼다", "스텔란티스"],
   ["lgensol", "기본급 870%", "400~700%"],
+  // 유럽 공장은 폴란드 브로츠와프다(https://www.lg.co.kr/media/release/28772).
+  ["lgensol", "미국·폴란드·인도네시아", "헝가리"],
   ["hdc-hyundai", "아이파크현대산업개발로 개명", "지향하는 건설사"],
   ["samsung-engineering", "글로벌 EPC 기업", "No.1"],
   ["lg-chem", "석유화학·양극재·생명과학", "배터리"],
