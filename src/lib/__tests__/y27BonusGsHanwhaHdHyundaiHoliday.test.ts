@@ -22,6 +22,8 @@ describe("HD현대중공업", () => {
     const visible = page.slice(page.indexOf("<header"), page.indexOf("<GuideMidAd"));
     expect(visible).not.toMatch(/노조|~1,400%/);
     expect(visible).toContain("+ 1,150만원 (10월 27일 투표 가결)");
+    // 200%는 성과급이 아니라 일시금(격려금)이다 — 성과급은 따로 지급된다(뉴스투데이 2026-10-27).
+    expect(visible).toContain(">2026 격려금</td>");
     expect(page.slice(page.indexOf("const PAGE_DESC"), page.indexOf("const FAQ_ITEMS"))).not.toContain("요구안");
   });
   it("2조원은 2025년 영업이익이고 근거 없는 ±10% 오차는 없다", () => {
@@ -38,6 +40,7 @@ describe("현대차 주가 예시", () => {
     const man = price / 10_000;
     expect(client).toContain(`기본값 ${man}만원은 계산용 예시입니다.`);
     expect(client.match(/\[([\d_, ]+)\]\.map\(\(p\)/)![1].replace(/_/g, "").split(", ").map(Number)).toContain(price);
+    expect(page).toContain(`기본 입력값 ${man}만원은 2026년분 주식이 지급된 2026년 11월 20일 종가 25만 5,000원(DART`);
     const shares = 15 * man;
     expect(page).toContain(`15주는 ${shares}만원입니다.`);
     expect(page).toContain(`합산 가치는 ${(2_000 + 1_270 + shares + 50).toLocaleString("en-US")}만원입니다.`);
