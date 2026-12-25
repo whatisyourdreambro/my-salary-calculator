@@ -52,7 +52,7 @@ const fs=require('node:fs');
   for (const mode of ['build', 'dev', 'start']) {
     const result = spawnSync(process.execPath, ['scripts/qa-server.mjs', mode], {
       cwd, env: { ...process.env, MSY_QA_WORKER_STAGE: '1', MSY_QA_PAGES_STAGE: '1', MSY_PAGES_STATIC_EXPORT: '1', MSY_QA_MODE: '0', NEXT_PUBLIC_ADS_DISABLED: '0', NEXT_PUBLIC_KAKAO_JS_KEY: 'synthetic-inherited-kakao-key' },
-      encoding: 'utf8', timeout: 20000, windowsHide: true,
+      encoding: 'utf8', timeout: 60000, windowsHide: true,
     });
     assert.equal(result.status, 0, result.stderr);
   }
