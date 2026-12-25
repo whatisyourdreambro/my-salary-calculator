@@ -176,11 +176,9 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
             <br className="hidden sm:block" /> — {c.fiscalYear} 사업보고서 공시
           </h1>
           <p className="speakable-summary text-sm sm:text-[15px] leading-7 text-muted-blue max-w-3xl">
-            {c.nameKo}(종목코드 {c.stockCode})의 {c.fiscalYear} 사업연도 공시 평균연봉은{" "}
-            {formatManwonKorean(c.avgSalaryManwon)}, 월 실수령액으로 환산하면 약{" "}
-            {monthlyNetManwon.toLocaleString("ko-KR")}만원입니다. 급여총액을 직원 수(등기임원
-            제외 {c.employeeCount.toLocaleString("ko-KR")}명)로 나눈 값으로, 신입 초봉이 아니라
-            전 직급 평균입니다.
+            {/* 한 덩어리 글(템플릿 문자열)로 둔다 — 값마다 글 조각이 나뉘면 웹 글꼴이 도착할 때 조각이 줄 사이를 건너뛰어
+                화면 밀림(CLS)이 6배로 계산된다(실측 0.04 → 0.21, 2026-12-25). 문장·줄바꿈은 같다. */}
+            {`${c.nameKo}(종목코드 ${c.stockCode})의 ${c.fiscalYear} 사업연도 공시 평균연봉은 ${formatManwonKorean(c.avgSalaryManwon)}, 월 실수령액으로 환산하면 약 ${monthlyNetManwon.toLocaleString("ko-KR")}만원입니다. 급여총액을 직원 수(등기임원 제외 ${c.employeeCount.toLocaleString("ko-KR")}명)로 나눈 값으로, 신입 초봉이 아니라 전 직급 평균입니다.`}
           </p>
         </section>
 

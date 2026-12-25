@@ -131,13 +131,12 @@ export default function HyundaiBonusPage() {
               2026 임협 타결안(8/31 가결) + 2025 합의 비교 시나리오
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              현대차 성과급 계산기 <span className="text-primary">2026</span>
+              현대차 성과급 계산기 2026
               <span className="mt-2 block text-lg font-bold sm:text-xl">현금·주식·예상 공제액 비교</span>
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              2026 임금협상 타결 보도 시나리오에 월 기준금액과 주가 가정을 입력해{" "}
-              <strong>성과금 400% + 정액 1,270만 + 주식 15주 + 복지포인트 50만</strong>{" "}
-              합산 가치와 예상 공제액을 비교합니다. 주식·포인트 평가액이 포함되며 개인별 현금 입금액은 아닙니다.
+              2026 임금협상 타결 보도 시나리오에 월 기준금액과 주가 가정을 입력해 성과금 400% + 정액 1,270만 + 주식 15주 + 복지포인트 50만 합산 가치와 예상 공제액을 비교합니다. 주식·포인트 평가액이 포함되며 개인별 현금 입금액은 아닙니다.
             </p>
             {/* 9/19 에 넣은 바로가기 버튼 줄은 첫 광고(CalcResultAd) 위라 광고 아래로 옮겼다(2026-10-05 운영자 승인 #6). 여기에 다시 넣지 말 것. */}
             <div className="mt-5">

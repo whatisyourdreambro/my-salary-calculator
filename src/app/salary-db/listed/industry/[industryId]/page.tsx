@@ -186,17 +186,11 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
             DART 사업보고서 공시 기준
           </p>
           <h1 className="text-2xl sm:text-4xl font-black text-navy leading-tight mb-3">
-            {r.industryKo} 공시기업 연봉 순위{" "}
-            <span className="text-primary">{r.companyCount}곳</span>
+            {`${r.industryKo} 공시기업 연봉 순위 ${r.companyCount}곳`}
           </h1>
           <p className="speakable-summary text-sm sm:text-[15px] leading-7 text-muted-blue max-w-3xl">
-            {DART_RANKING_YEAR} 사업연도 사업보고서 공시 기준 {r.industryKo} 공시기업{" "}
-            {r.companyCount}곳의 평균연봉 순위입니다. 업종 가중 평균은{" "}
-            <strong className="text-navy">{formatManwonKorean(r.weightedAvgManwon)}</strong>, 중위값은{" "}
-            <strong className="text-navy">{formatManwonKorean(r.medianManwon)}</strong>이며, 1위는{" "}
-            <strong className="text-navy">{top1.nameKo}</strong>(
-            {formatManwonKorean(top1.avgSalaryManwon)})입니다. 급여총액 ÷ 직원 수 산정치로, 신입
-            초봉이 아닙니다.
+            {/* 값·굵은 글씨로 글 조각을 나누지 않는다 — 웹 글꼴이 도착할 때 조각이 줄 사이를 건너뛰면 화면 밀림(CLS)이 몇 배로 계산된다(2026-12-25) */}
+            {`${DART_RANKING_YEAR} 사업연도 사업보고서 공시 기준 ${r.industryKo} 공시기업 ${r.companyCount}곳의 평균연봉 순위입니다. 업종 가중 평균은 ${formatManwonKorean(r.weightedAvgManwon)}, 중위값은 ${formatManwonKorean(r.medianManwon)}이며, 1위는 ${top1.nameKo}(${formatManwonKorean(top1.avgSalaryManwon)})입니다. 급여총액 ÷ 직원 수 산정치로, 신입 초봉이 아닙니다.`}
           </p>
         </section>
 

@@ -266,14 +266,13 @@ export default function FirefighterPay2027Page() {
           <PublishedMeta publishedDate={PUBLISHED} updatedDate={MODIFIED} className="mb-2" />
           {CONFIRMED ? (
             <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
-              <strong>2027년 소방공무원 봉급표가 확정됐습니다(보수 인상률 {finalPct}%).</strong> 소방사
-              1호봉은 월 {fmt(ENTRY.pay2027)}원, 2026년보다 {fmt(ENTRY.monthlyIncrease)}원 올랐습니다. 수당 제외입니다.
+              {/* 머리글은 굵은 글씨·값 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
+              {`2027년 소방공무원 봉급표가 확정됐습니다(보수 인상률 ${finalPct}%). 소방사 1호봉은 월 ${fmt(ENTRY.pay2027)}원, 2026년보다 ${fmt(ENTRY.monthlyIncrease)}원 올랐습니다. 수당 제외입니다.`}
             </p>
           ) : (
             <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
-              <strong>소방사 1호봉의 2027년 봉급은 약 {fmt(ENTRY.pay2027)}원으로 예상됩니다.</strong> 2026년
-              봉급에 국회 통과 예산의 보수 인상률 {pct}%를 적용한 수당·공제 전 금액이며, 소방 봉급표는 공포로
-              확정됩니다.
+              {/* 머리글은 굵은 글씨·값 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
+              {`소방사 1호봉의 2027년 봉급은 약 ${fmt(ENTRY.pay2027)}원으로 예상됩니다. 2026년 봉급에 국회 통과 예산의 보수 인상률 ${pct}%를 적용한 수당·공제 전 금액이며, 소방 봉급표는 공포로 확정됩니다.`}
             </p>
           )}
           {CONFIRMED ? (

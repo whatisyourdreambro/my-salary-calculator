@@ -250,12 +250,13 @@ export default function SkHynixBonusPage() {
               {STATUS_BADGE}
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              SK하이닉스 성과급 계산기 <span className="text-primary">2026</span>
+              SK하이닉스 성과급 계산기 2026
             </h1>
+            {/* 머리글·안내 상자: 값·굵은 글씨로 글 조각을 나누지 않는다 — 웹 글꼴이 도착할 때 조각이 줄 사이를 건너뛰면 화면 밀림(CLS)이 몇 배로 계산된다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               PS(영업이익 10% 풀) + PI(반기 기본급 최대 150% × 2회) 합산
-              시뮬레이터. 2026 임단협 타결(9/16 가결)의{" "}
-              <strong>현금 50% + 자사주 50%</strong> 지급 방식과 구 체계를
+              시뮬레이터. 2026 임단협 타결(9/16 가결)의
+              현금 50% + 자사주 50% 지급 방식과 구 체계를
               나란히 비교하고, 세전·세후 실수령액까지 즉시 계산합니다.
             </p>
             <div className="mt-5">
@@ -281,16 +282,16 @@ export default function SkHynixBonusPage() {
                   : "⏰ 2026 임단협 잠정합의 — 총투표 전"}
             </p>
             <p className="text-sm leading-relaxed text-navy">
-              2026년 초에는 PI가 <strong>1월 30일</strong>, PS가{" "}
-              <strong>2월 5일</strong>에 지급됐습니다. 2027년 지급일은 2026년
-              12월 25일까지 발표되지 않았습니다. 2026년분 PS는 당해 80%를{" "}
-              <strong>현금 50% + 자사주 30%</strong>(즉시 매도 가능)로, 나머지
+              2026년 초에는 PI가 1월 30일, PS가
+              2월 5일에 지급됐습니다. 2027년 지급일은 2026년
+              12월 25일까지 발표되지 않았습니다. 2026년분 PS는 당해 80%를
+              현금 50% + 자사주 30%(즉시 매도 가능)로, 나머지
               20%는 1·2년 후 자사주 10%p씩 이연 지급합니다(9월 16일 가결, 복수
-              언론 보도). 임금은 <strong>6.3% 인상</strong>됐고, 현금 일부는
+              언론 보도). 임금은 6.3% 인상됐고, 현금 일부는
               본인 요청 시 10% 단위로 주식 전환이 가능합니다.
             </p>
             <p className="text-xs text-faint mt-2 leading-relaxed">
-              한편 <strong>2026 상반기 PI는 최대치 150%로 확정</strong>되어 7월
+              한편 2026 상반기 PI는 최대치 150%로 확정되어 7월
               30일 지급됐습니다(상반기 영업이익 98.2조원). 아래 계산기는 두
               내용을 모두 반영했으며,{" "}
               {STATUS === "rejected"

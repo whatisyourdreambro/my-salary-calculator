@@ -130,13 +130,11 @@ export default function CelltrionBonusPage() {
               2025년 실적분 최대 50% · 2024년 실적분 역대 최대 53%
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              셀트리온 성과급 계산기 <span className="text-primary">2026</span>
+              셀트리온 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              기본급 연봉만 입력하면{" "}
-              <strong>연봉의 최대 50%(2025년 실적분) · 최대 53%(2024년 실적분) · 42%(2023년 실적분)</strong>{" "}
-              시나리오별 세전·세후 실수령액이 즉시 계산됩니다. 1월 약 43% 선지급 +
-              3월 평가 확정 후 잔여 지급 구조까지 반영.
+              기본급 연봉만 입력하면 연봉의 최대 50%(2025년 실적분) · 최대 53%(2024년 실적분) · 42%(2023년 실적분) 시나리오별 세전·세후 실수령액이 즉시 계산됩니다. 1월 약 43% 선지급 + 3월 평가 확정 후 잔여 지급 구조까지 반영.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />

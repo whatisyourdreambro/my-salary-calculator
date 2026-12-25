@@ -250,15 +250,13 @@ export default function TeacherPay2027Page() {
           <PublishedMeta publishedDate={PUBLISHED} updatedDate={MODIFIED} className="mb-2" />
           {CONFIRMED ? (
             <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
-              <strong>2027년 교원 봉급표가 확정됐습니다(공무원 보수 인상률 {finalPct}%).</strong> 신규 교사 통상
-              시작인 {START.label}은 월 {fmt(START.pay2027)}원, 2026년보다 {fmt(START.monthlyIncrease)}원
-              올랐습니다.
+              {/* 머리글은 굵은 글씨·값 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
+              {`2027년 교원 봉급표가 확정됐습니다(공무원 보수 인상률 ${finalPct}%). 신규 교사 통상 시작인 ${START.label}은 월 ${fmt(START.pay2027)}원, 2026년보다 ${fmt(START.monthlyIncrease)}원 올랐습니다.`}
             </p>
           ) : (
             <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
-              <strong>2027년 교사에게 적용되는 공무원 보수 인상률은 {pct}%</strong>(국회 통과 예산)입니다. 봉급표는
-              공포로 확정됩니다. 2026년 봉급에 {FACTOR}를 곱하면 신규 교사 통상 시작인 {START.label}은 약{" "}
-              {fmt(START.pay2027)}원, 수당·공제 전 예상치입니다.
+              {/* 머리글은 굵은 글씨·값 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
+              {`2027년 교사에게 적용되는 공무원 보수 인상률은 ${pct}%(국회 통과 예산)입니다. 봉급표는 공포로 확정됩니다. 2026년 봉급에 ${FACTOR}를 곱하면 신규 교사 통상 시작인 ${START.label}은 약 ${fmt(START.pay2027)}원, 수당·공제 전 예상치입니다.`}
             </p>
           )}
           {CONFIRMED ? (

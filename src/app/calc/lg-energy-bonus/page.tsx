@@ -120,12 +120,11 @@ export default function LgEnergyBonusPage() {
               2022 870% · 2023 340% · 2024 50% · 2025 75% 실 지급 이력
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              LG에너지솔루션 성과급 계산기 <span className="text-primary">2026</span>
+              LG에너지솔루션 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              배터리 사이클별 시나리오와 본인 기본급만 입력하면{" "}
-              <strong>세전·세후 실수령액</strong>이 즉시 계산됩니다. 적자(50%)부터
-              호황(900%)까지 5가지 시나리오 비교.
+              배터리 사이클별 시나리오와 본인 기본급만 입력하면 세전·세후 실수령액이 즉시 계산됩니다. 적자(50%)부터 호황(900%)까지 5가지 시나리오 비교.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />

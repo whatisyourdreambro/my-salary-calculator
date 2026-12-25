@@ -106,10 +106,12 @@ export default function CompanyDetailClient({ company, summary }: {
  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border bg-secondary text-2xl font-bold text-link" aria-hidden="true">
  {company.name.ko.slice(0, 1)}
  </div>
- <div className="min-w-0">
+ {/* 휴대폰에서는 분류 배지를 위 줄(회사 첫 글자 상자 오른쪽 빈자리)에 둔다(2026-12-25). 제목 옆에 두면 웹 글꼴이 도착하는 순간
+     배지가 다음 줄 → 제목 옆으로 튀면서 화면 전체 밀림(CLS)이 0.2 까지 커졌다. 제목·아래 광고의 높이는 같거나 줄어든다. */}
+ <div className="relative min-w-0">
  <div className="mb-4 flex flex-wrap items-center gap-3">
- <h1 className="ms-title">{company.name.ko} 연봉 2026</h1>
- <span className="rounded-lg border border-border bg-secondary px-2.5 py-1 text-sm font-medium text-foreground">
+ <h1 className="ms-title">{`${company.name.ko} 연봉 2026`}</h1>
+ <span className="absolute left-[4.25rem] top-[-3.9375rem] whitespace-nowrap md:static rounded-lg border border-border bg-secondary px-2.5 py-1 text-sm font-medium text-foreground">
  {/* 분류 보정(금융기관·상장사 등)은 원래 라벨과 같은 음절 수 — src/lib/companyDisplayTier.ts */}
  {displayTierBadge(company) ?? TIER_LABEL_KO[company.tier] ?? company.tier}
  </span>

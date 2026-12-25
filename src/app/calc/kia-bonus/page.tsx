@@ -131,12 +131,11 @@ export default function KiaBonusPage() {
               2026 임단협 타결안(8/28 가결·6년 연속 무분규) + 2025 합의 비교
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              기아 성과급 계산기 <span className="text-primary">2026</span>
+              기아 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              2026 임단협 타결안 기준 본인 기본급만 입력하면{" "}
-              <strong>성과금·격려금 400% + 정액 1,270만 + 자사주 47주 + 특별 포인트 50만</strong>{" "}
-              합산 세전·세후 실수령액이 즉시 계산됩니다.
+              2026 임단협 타결안 기준 본인 기본급만 입력하면 성과금·격려금 400% + 정액 1,270만 + 자사주 47주 + 특별 포인트 50만 합산 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />

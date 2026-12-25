@@ -156,7 +156,7 @@ export default async function GlossaryDetailPage({
  {item.title}
  </h1>
  <p className="text-lg text-muted-blue italic">
- &ldquo;{item.summary}&rdquo;
+ {`“${item.summary}”`}
  </p>
  </div>
  </div>
