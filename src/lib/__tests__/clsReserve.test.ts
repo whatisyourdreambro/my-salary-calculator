@@ -237,8 +237,8 @@ describe("ShareButtons — 인라인 공유 줄 자리", () => {
   });
 });
 
-describe("CalculatorTabs — 고른 탭의 청크를 기다리는 동안 탭 줄은 그대로, 패널 안 560px 자리", () => {
-  it("청크 대기 중: 탭 9개가 남고 패널 안에 min-h-[560px] 자리 — 바깥 44px 뼈대로 무너지지 않는다", () => {
+describe("CalculatorTabs — 고른 탭의 청크를 기다리는 동안 탭 줄은 그대로, 패널 안에 계산기 높이만큼의 자리", () => {
+  it("청크 대기 중: 탭 9개가 남고 패널 안에 정규직 계산기 높이의 자리(2026-12-25) — 바깥 44px 뼈대로 무너지지 않는다", () => {
     nav.pathname = "/";
     const html = renderToStaticMarkup(createElement(CalculatorTabs));
     expect(html).toContain('role="tablist"');
@@ -246,7 +246,7 @@ describe("CalculatorTabs — 고른 탭의 청크를 기다리는 동안 탭 줄
     const panelStart = html.indexOf('role="tabpanel"');
     expect(panelStart).toBeGreaterThan(html.indexOf('role="tablist"'));
     const panel = html.slice(panelStart);
-    expect(panel).toContain('<div class="flex min-h-[560px] items-center justify-center" role="status"><span class="text-sm text-muted-foreground">계산기를 준비하고 있습니다.</span></div>');
+    expect(panel).toContain('<div class="flex min-h-[992px] items-start justify-center pt-[11rem] min-[431px]:min-h-[941px] lg:min-h-[676px]" role="status"><span class="text-sm text-muted-foreground">계산기를 준비하고 있습니다.</span></div>');
     // 바깥 Suspense 의 뼈대(애니메이션 회색 칸)는 그리지 않는다
     expect(html).not.toContain("animate-pulse");
     expect(html).not.toContain("salary calculator");
@@ -259,7 +259,7 @@ describe("CalculatorTabs — 고른 탭의 청크를 기다리는 동안 탭 줄
     for (let i = 0; i < 5; i += 1) await new Promise((resolve) => setTimeout(resolve, 0));
     const html = renderToStaticMarkup(createElement(CalculatorTabs));
     expect(html).not.toContain("계산기를 준비하고 있습니다.");
-    expect(html).not.toContain("min-h-[560px]");
+    expect(html).not.toContain("min-h-[992px]");
     expect(html).toMatch(/role="tabpanel"[^>]*><div data-testid="salary-calculator">salary calculator<\/div><\/div><\/div>$/);
   });
 });
