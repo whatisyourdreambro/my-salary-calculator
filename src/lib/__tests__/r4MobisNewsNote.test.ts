@@ -17,7 +17,7 @@ describe("현대모비스 보도·공시 요약 (더팩트 2026-08-26·09-04, DA
   it("경로에 날짜 박힌 항목이 있다", () => {
     expect(item).not.toBeNull();
     expect(CALC_NEWS_NOTES[ROUTE]).toBe(item);
-    expect(item.title).toBe("2026 임단협 타결과 주식 지급 — 2026년 11월 18일 기준 공개 자료 요약");
+    expect(item.title).toBe("2026 임단협 타결과 주식 지급 — 2026년 11월 30일 공시까지 반영한 공개 자료 요약");
   });
 
   it("타결 내용은 매체·날짜를 붙인 보도 문장, 수치는 보도값 그대로", () => {
@@ -37,7 +37,7 @@ describe("현대모비스 보도·공시 요약 (더팩트 2026-08-26·09-04, DA
   it("공개 출처 표현, 노사 합의 원문이 아님을 밝히고 링크는 실제 회사 연봉 페이지", () => {
     expect(all()).not.toMatch(INTERNAL);
     expect(all()).not.toMatch(PROMISE);
-    expect(item.source).toBe("출처: 더팩트 2026년 8월 26일·9월 4일 보도, 현대모비스 2026년 10월 30일 DART 공시. 노사 합의 원문이 아닙니다.");
+    expect(item.source).toBe("출처: 더팩트 2026년 8월 26일·9월 4일 보도, 현대모비스 2026년 10월 30일·11월 30일 DART 공시. 노사 합의 원문이 아닙니다.");
     expect(item.href).toBe("/salary-db/hyundai-mobis");
     expect(companyRepository.getById("hyundai-mobis")).toBeDefined();
   });
