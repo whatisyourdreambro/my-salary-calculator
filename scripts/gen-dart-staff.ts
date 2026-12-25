@@ -56,7 +56,8 @@ export function buildStaff(rows: RawRow[]): { segments: [string, Cell | null, Ce
     const m = Math.round((value * scale) / 10_000);
     return m >= 1_200 && m <= 100_000 ? m : null;
   };
-  const names = rows.map((r) => r.fo_bbm.replace(/\s+/g, " ").trim());
+  // 한화에어로스페이스 2025 사업보고서는 방산 여성 줄에 "빙산"이라고 적었다 — 같은 부문으로 합친다
+  const names = rows.map((r) => r.fo_bbm.replace(/\s+/g, " ").trim().replace(/^빙산$/, "방산"));
   const named = [...new Set(names.filter((n) => !BLANK_NAME.test(n)))];
   const isTotalName = (name: string) => TOTAL_NAME.test(name.replace(/\s/g, ""));
   /** 빈 칸·'-' 는 부문이 하나뿐이면 그 부문(병합된 칸), 아니면 회사 전체로 읽는다 */

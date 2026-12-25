@@ -132,7 +132,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 82000000, incentive: { target: 16, max: 48, avgAmount: 14500000 } },
       executive: { base: 126000000, incentive: { target: 25, max: 66, avgAmount: 36000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 16, usageRate: 75 }, remoteWork: { policy: "office", description: "강남 본사·음성 공장 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 16, usageRate: 75 }, remoteWork: { policy: "hybrid", description: "강남 본사, 재택 405명·선택근무 329명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과급", description: "사업부 실적 기반 성과급", value: 4500000 },
       { category: "health", title: "의료비 지원", description: "본인·가족 의료비 지원" },
@@ -294,7 +294,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 110000000, incentive: { target: 26, max: 78, avgAmount: 34000000 } },
       executive: { base: 175000000, incentive: { target: 38, max: 100, avgAmount: 72000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "office", description: "선택근무 1,703명·재택 11명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "office", description: "강남 근무, 선택근무 1,703명·재택 11명(2025년)" } },
     benefits: [
       { category: "financial", title: "넥슨 계열 성과급", description: "넥슨 그룹 성과 보상 체계 적용", value: 12000000 },
       { category: "lifestyle", title: "복지포인트·개발 환경", description: "복지포인트·장비 지원", value: 3000000 },
@@ -316,7 +316,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 96000000, incentive: { target: 21, max: 62, avgAmount: 24000000 } },
       executive: { base: 152000000, incentive: { target: 32, max: 82, avgAmount: 52000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 17, usageRate: 78 }, remoteWork: { policy: "office", description: "선택근무 429명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 17, usageRate: 78 }, remoteWork: { policy: "office", description: "판교 근무, 선택근무 429명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과급", description: "게임 매출 기반 성과급", value: 7000000 },
       { category: "lifestyle", title: "복지포인트", description: "복지포인트·자기계발 지원" },
@@ -338,7 +338,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       lead: { base: 104000000, incentive: { target: 24, max: 72, avgAmount: 30000000 } },
       executive: { base: 165000000, incentive: { target: 36, max: 95, avgAmount: 64000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "office", description: "시차출퇴근 383명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "office", description: "서울 근무, 시차출퇴근 383명(2025년)" } },
     benefits: [
       { category: "financial", title: "고수익성 성과급", description: "안정적 수익성 기반 성과급", value: 11000000 },
       { category: "lifestyle", title: "복지·근무 환경", description: "복지포인트·자기계발 지원" },

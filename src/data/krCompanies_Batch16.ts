@@ -18,11 +18,11 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 45 },
       vacation: { days: 18, usageRate: 78 },
-      remoteWork: { policy: "office", description: "선택근무 3,574명·재택 741명(2025년)" },
+      remoteWork: { policy: "office", description: "선택근무 3,574명·시차출퇴근 1,297명(2025년)" },
     },
     benefits: [
       { category: "growth", title: "자격증 지원", description: "방산·IT 자격증 취득 비용 전액 지원", value: 1500000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 8.0,
@@ -53,7 +53,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "임직원 쇼핑 할인", description: "갤러리아 입점 브랜드 할인 혜택 제공", value: 2000000 },
-      { category: "financial", title: "복지포인트", description: "연 80만원", value: 800000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 800000 },
     ],
     culture: {
       score: 7.2,
@@ -80,11 +80,11 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 17, usageRate: 74 },
-      remoteWork: { policy: "hybrid", description: "재택·선택근무 603명(2025년)" },
+      remoteWork: { policy: "hybrid", description: "선택근무 603명은 재택 가능(2025년)" },
     },
     benefits: [
       { category: "growth", title: "기술연구 지원", description: "로봇·자동화 연구개발비 지원 및 특허 인센티브", value: 2000000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.8,
@@ -115,7 +115,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "임직원 구매 할인", description: "GS25·GS더프레시 임직원 할인 혜택", value: 1000000 },
-      { category: "financial", title: "복지포인트", description: "연 80만원", value: 800000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 800000 },
     ],
     culture: {
       score: 7.0,
@@ -177,7 +177,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "호텔 임직원 할인", description: "롯데호텔·리조트 객실·식음 임직원 할인", value: 2000000 },
-      { category: "financial", title: "복지포인트", description: "연 70만원", value: 700000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 700000 },
     ],
     culture: {
       score: 7.0,
@@ -208,7 +208,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "음료·주류 임직원 제공", description: "칠성사이다·처음처럼 등 자사 제품 무상 제공", value: 600000 },
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
     ],
     culture: {
       score: 7.5,
@@ -239,7 +239,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "IT 자격증·교육 지원", description: "클라우드·보안 자격증 취득 비용 지원", value: 1200000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.8,
@@ -270,7 +270,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "카드 포인트 지원", description: "롯데카드 임직원 포인트 적립 혜택", value: 1000000 },
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.8,
@@ -301,7 +301,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "자사 제품 무상 지급", description: "빼빼로·초콜릿 등 자사 제과 제품 제공", value: 500000 },
-      { category: "financial", title: "복지포인트", description: "연 80만원", value: 800000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 800000 },
     ],
     culture: {
       score: 7.2,
@@ -328,11 +328,11 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 16, usageRate: 72 },
-      remoteWork: { policy: "hybrid", description: "재택 934명·시차출퇴근 494명(2025년)" },
+      remoteWork: { policy: "office", description: "시차출퇴근 494명, 재택은 자녀 있는 직원만(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "임직원 차량 렌트 할인", description: "롯데렌탈 임직원 차량 대여 특별 할인", value: 1500000 },
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
     ],
     culture: {
       score: 7.3,

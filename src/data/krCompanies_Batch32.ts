@@ -465,7 +465,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       lead: { base: 100000000, incentive: { target: 21, max: 60, avgAmount: 25000000 } },
       executive: { base: 162000000, incentive: { target: 33, max: 85, avgAmount: 60000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 76 }, remoteWork: { policy: "office", description: "선택근무 214명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 76 }, remoteWork: { policy: "office", description: "수원·분당 근무, 선택근무 214명·시차출퇴근 24명(2025년)" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "두산그룹 성과 보상 체계", value: 10000000 },
       { category: "growth", title: "로봇 직무", description: "협동로봇 R&D·사업 직무 경험", value: 3000000 },
@@ -487,7 +487,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       lead: { base: 100000000, incentive: { target: 21, max: 62, avgAmount: 24000000 } },
       executive: { base: 158000000, incentive: { target: 33, max: 85, avgAmount: 56000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 17, usageRate: 74 }, remoteWork: { policy: "office", description: "선택근무 107명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 17, usageRate: 74 }, remoteWork: { policy: "office", description: "서울 근무, 선택근무 107명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과급", description: "드라마 흥행·판매 기반 성과급", value: 8000000 },
       { category: "growth", title: "콘텐츠 제작 경력", description: "글로벌 드라마 제작·기획 경력" },

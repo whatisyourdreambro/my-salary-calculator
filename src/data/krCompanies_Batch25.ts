@@ -85,7 +85,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "대구 본사 및 현장 근무 중심" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 150만원", value: 1500000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1500000 },
       { category: "financial", title: "주택지원", description: "사택·기숙사 제공 또는 주거비 지원", value: 2500000 },
     ],
     culture: {
@@ -147,7 +147,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "진주 본사·전국 지역본부 근무" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1300000 },
     ],
     culture: {
       score: 7.2,
@@ -178,7 +178,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "김천 본사 및 전국 현장 근무" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1300000 },
       { category: "lifestyle", title: "하이패스 통행료 감면", description: "임직원 고속도로 통행료 감면", value: 600000 },
     ],
     culture: {
@@ -303,7 +303,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "공항 특성상 현장 근무 중심" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 160만원", value: 1600000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1600000 },
       { category: "lifestyle", title: "항공·면세 혜택", description: "항공사·면세점 임직원 할인", value: 1000000 },
     ],
     culture: {
@@ -334,7 +334,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "공항 현장 근무 중심" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 140만원", value: 1400000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1400000 },
     ],
     culture: {
       score: 7.7,
@@ -395,7 +395,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "여의도 본점·일부 재택" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 180만원", value: 1800000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1800000 },
       { category: "financial", title: "직원 대출 우대", description: "주택·전세 우대 대출", value: 3000000 },
     ],
     culture: {
@@ -426,7 +426,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "여의도 본점, 일부 재택" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 170만원", value: 1700000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1700000 },
       { category: "lifestyle", title: "해외 출장 기회", description: "수출입·해외투자 지원 특성상 글로벌 출장", value: 0 },
     ],
     culture: {
@@ -458,7 +458,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "원주 본원, 재택 3,396명·시차출퇴근 2,137명(2025년)" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.8,
@@ -489,7 +489,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "울산 본부, 재택 4,452명·시차출퇴근 2,846명(2025년)" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.6,
@@ -526,10 +526,10 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 20, usageRate: 88 },
-      remoteWork: { policy: "office", description: "분당 본사 및 현장 근무" },
+      remoteWork: { policy: "hybrid", description: "분당 본사, 재택 1,881명·시차출퇴근 231명(2025년)" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1300000 },
     ],
     culture: {
       score: 7.7,
@@ -560,7 +560,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "대전 본사 및 제조 현장 근무" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 7.5,
@@ -626,7 +626,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "서울 본사, 재택 316명·시차출퇴근 784명(2025년)" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 150만원", value: 1500000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1500000 },
     ],
     culture: {
       score: 7.9,
@@ -688,7 +688,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "대전 대덕특구 본원, 일부 재택" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 140만원", value: 1400000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1400000 },
       { category: "financial", title: "연구장려금", description: "연구 성과에 따른 장려금", value: 3000000 },
     ],
     culture: {

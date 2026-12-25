@@ -8,6 +8,7 @@
 남녀 사용률은 (1) 0~100% 이고 (2) 전체 사용률이 남녀 사이에 있고 (3) 여성 사용률이 15% 이상일 때만 싣는다. 벗어난 회사는 분모를 다르게 센 것이라 다른 회사와 견줄 수 없다.
 캐시는 저장소에 넣지 않는다(.gitignore 의 .dart-cache). 키는 환경 변수로만 받고 화면에 찍지 않는다.
 """
+from decimal import ROUND_HALF_UP, Decimal
 import glob
 import html
 import io
@@ -149,7 +150,7 @@ def percent(text):
     )
     if not m or BLANK.match(text):
         return None
-    value = round(float(m.group(1)), 1)
+    value = float(Decimal(m.group(1)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
     return int(value) if value == int(value) else value
 
 
@@ -160,13 +161,13 @@ ROWS = [
     ("rateMen", r"^육아휴직사용[률율룔].*남[성자]?$", percent),
     ("rateWomen", r"^육아휴직사용[률율룔].*여[성자]?$", percent),
     ("rateAll", r"^육아휴직사용[률율룔].*(전체|합계|계)$", percent),
-    ("shorter", r"^육아기.*단축근[무로]제?.*사용", number),
-    ("paternity", r"^배우자출산휴[가자].*사용", number),
-    ("stagger", r"^시차출퇴?근제?.*사용", number),
-    ("select", r"^(선택근무제?|선택적근로시간제|선택근로제).*사용", number),
+    ("shorter", r"^육아기.*단축근[무로]제?(사용(자수?|인원))?B?$", number),
+    ("paternity", r"^배우자출산휴[가자]사용(자수?|인원)", number),
+    ("stagger", r"^[시사]차출퇴?근제?.*사용", number),
+    ("select", r"^(선택적?근무제?|선택적근로시간제|선택근로제).*사용", number),
     ("remote", r"^원격근무제?(.*사용|재택근무포함$)", number),
 ]
-PERIOD = re.compile(r"당기|전기|20\d\d|제\d+기|\d+기")
+PERIOD = re.compile(r"당기|전기|20\d\d|제\d+기|\d+기|^2\d12$")
 
 
 def newest_first(head):
@@ -175,7 +176,8 @@ def newest_first(head):
 
     def rank(x):
         year = re.search(r"20(2\d)", x)
-        return 2000 + int(year.group(1)) if year else 0 if "전전" in x else 1 if "전기" in x or "전)" in x else 2 if "당" in x else None
+        short = re.fullmatch(r"(2\d)12", x)
+        return 2000 + int(year.group(1)) if year else 2000 + int(short.group(1)) if short else 0 if "전전" in x else 1 if "전기" in x or "전)" in x else 2 if "당" in x else None
 
     ranks = [rank(x) for x in h if x]
     if len(ranks) >= 2 and None not in ranks and ranks[0] != ranks[-1]:
@@ -186,14 +188,16 @@ def newest_first(head):
 
 def read(text, year):
     found = {}
-    for table in re.findall(r"<TABLE\b.*?</TABLE>", text, flags=re.S):
+    for m in re.finditer(r"<TABLE\b.*?</TABLE>", text, flags=re.S):
+        table = m.group(0)
+        division = re.search(r"\[[^\]]{1,20}부문\]\s*(\([^)]*\)\s*)?$", clean(text[max(0, m.start() - 600):m.start()]))
         g = grid(table)
         head = next((r for r in g if any(PERIOD.search(norm(c)) and "기준일" not in c for c in r)), None)
         while head and len(head) > 4 and re.fullmatch(r"비고.*|주\d*|기타|", norm(head[-1])):  # 맨 끝의 비고 칸은 해가 아니다
             width = len(head)
             g, head = [r[:-1] if len(r) == width else r for r in g], head[:-1]
         flat = norm(" ".join(" ".join(r) for r in g))
-        if not re.search("육아휴직사용|선택근무|원격근무", flat):
+        if not re.search("육아휴직사용|선택적?근[무로]|원격근무|배우자출산휴[가자]|육아기단축근[무로]|시차출", flat):
             continue
         two = bool(head) and len(head) == 3  # 생긴 지 얼마 안 된 회사는 두 해뿐이다
         ordered = newest_first(head[1:] if two else head[-3:]) if head else None
@@ -211,8 +215,13 @@ def read(text, year):
             label = re.sub(r"^(주\d*|\*+\d*|※)+", "", label)  # 각주 표시. 사업부문별로 나눠 적은 표는 회사 전체 값이 아니라 읽지 않는다
             values = r[-3:] if ordered else r[-3:][::-1]
             for name, pattern, parse in ROWS:
-                if name not in found and re.search(pattern, label):
-                    found[name] = [parse(v) for v in values]
+                if re.search(pattern, label):
+                    if division:  # 사업부문별 표: 인원은 더하고, 사용률은 더할 수 없어 싣지 않는다
+                        if not name.startswith("rate"):
+                            old, new = found.get(name, [None] * 3), [parse(v) for v in values]
+                            found[name] = [None if a is None and b is None else (a or 0) + (b or 0) for a, b in zip(old, new)]
+                    elif name not in found:
+                        found[name] = [parse(v) for v in values]
                     break
     return found
 
@@ -224,8 +233,9 @@ def entry(raw):
     out = {}
     leave = []
     for men, women, total in zip(get("leaveMen"), get("leaveWomen"), get("leaveAll")):
-        if men is not None and women is not None:
-            leave.append(men + women if total in (None, men + women) else None)
+        if men is not None or women is not None:
+            whole = (men or 0) + (women or 0)
+            leave.append(whole if total in (None, whole) else None)
         else:
             leave.append(total)
     out["leave"] = leave
@@ -235,8 +245,7 @@ def entry(raw):
     )
     # 여성 사용률이 0보다 크고 15%보다 작으면 분모를 전 직원으로 잡았거나 0.5 를 50%의 뜻으로 적은 것이다(2025년 공시에서 확인한 8곳이 모두 그랬다)
     if fair and not any(v is not None and 0 < v < 15 for v in get("rateWomen")):
-        # 여성 0%는 '쓴 사람이 없다'가 아니라 대상자가 없던 해라서 비운다
-        out["rateWomen"], out["rateMen"] = [v or None for v in get("rateWomen")], get("rateMen")
+        out["rateWomen"], out["rateMen"] = get("rateWomen"), get("rateMen")
     for name in ("shorter", "paternity", "remote", "select", "stagger"):
         out[name] = get(name)
     return {k: v for k, v in out.items() if any(x is not None for x in v)}
@@ -244,12 +253,61 @@ def entry(raw):
 
 YEAR_BASIS = re.compile(
     r"(출산이후|출산후|출산일기준|출산일로부터|출생일로부터|출생후|생후)1년|1년이내의?자녀|12개월이하의?자녀|당해(년도|연도)?에?(본인또는배우자가)?출산|당해(년도|연도)출생한?자녀|당해출생"
+    r"|만1세미만|출생아부모|출생예정일|당기출생|(당해|해당)(년도|연도)에?(자녀를)?(출산한|출생한|태어난)|사업(년도|연도)내출생|12개월이내출생|만1년이내출산|년에자녀를출산한|내출산자녀가있는|해당기간에자녀가출생"
 )
-WIDE_BASIS = re.compile(r"사용률.{0,200}?(8세이하|9세이하|초등학교2학년|육아휴직대상근로자|육아휴직대상자|대상자녀가있는|사용가능한?(근로자|대상자|인원))")
+WIDE_BASIS = re.compile(r"사용률.{0,200}?(8세이하|9세이하|초등학교2학년|육아휴직대상(근로자|자|인원|연령)|대상자녀가있는|사용가능한?(근로자|대상자|인원|자)|육아휴직가능인원)")
 
 
-def basis(text):
+# 회사가 적은 계산식(또는 숫자의 분모)이 위의 두 방법과 다르다 — 원문을 읽고 정한 목록(2026-12-25). 해마다 다시 읽는다
+# 적힌 숫자가 그 줄의 뜻과 달라 싣지 않는 칸 — 원문을 읽고 정했다(2026-12-25). 열 번호: 0=올해, 1=작년, 2=재작년
+LEAVE_OUT = {
+    # 사용률이 '아이가 태어난 직원 가운데'가 아니라 '그해 육아휴직을 쓴 사람 가운데'의 몫이다
+    "00425351": {"rate": (0, 1, 2)},  # 멀티캠퍼스 — 남녀 비중(7/45, 38/45)
+    "00351092": {"rate": (0,)},  # 삼보모터스 — 남녀 비중(4/5, 1/5), 전체는 20.8%
+    "00120216": {"rate": (0, 1, 2)},  # KB손해보험 — 1/13, 36/96, 37/109
+    "00414850": {"rate": (0, 1, 2)},  # 효성 ITX — 9/22, 109/251, 118/273
+    "00449379": {"rate": (0, 1, 2)},  # 도이치모터스 — 7/18, 3/6, 10/24
+    "00102353": {"rate": (0,)},  # 경창산업 — 4/13, 1/2, 5/15
+    "00101664": {"rate": (0,)},  # 경보제약 — 3/4, 7/8, 10/12
+    "01316254": {"rate": (0, 1)},  # HS효성첨단소재 — 5/5, 4/4 (배우자 출산휴가는 14명)
+    "01138364": {"rate": (0, 1)},  # 더핑크퐁컴퍼니 — 2/2, 22/22 (배우자 출산휴가는 3명)
+    "00541349": {"rate": (0, 1, 2)},  # 셀트리온제약 — 분모가 육아휴직·배우자 출산휴가 사용자
+    "00888347": {"rate": (0,)},  # 휴젤 — 남 88%·여 38%·전체 63%: 남녀가 바뀐 것으로 보인다
+    "00125530": {"rate": (1, 2)},  # SPC삼립 — 여성 값이 전체 값과 같다(26.1, 28.9)
+    "00871833": {"leave": (1, 2)},  # 에스티팜 — 2024·2023년 118·100명은 다른 기준
+    # 사람 수가 아니다
+    "00126380": {"remote": (0, 1, 2)}, "00992871": {"remote": (0, 1, 2)}, "00132992": {"remote": (0, 1, 2)},  # 연간 건수 ÷ 평일 수
+    "01234507": {"remote": (0, 1, 2)}, "00120988": {"remote": (0, 1, 2)}, "00227333": {"remote": (0, 1, 2)},
+    "00545716": {"remote": (0, 1, 2)},  # 롯데렌탈 — 사용 횟수(중복 포함)
+    "00160144": {"remote": (0, 1, 2)},  # 한국투자증권 — 원격접속 계정 수
+    "00113492": {"remote": (0, 1, 2)},  # 깨끗한나라 — 간주근로제 영업직원 수
+    "00565154": {"remote": (0, 1, 2)},  # 이노션 — 연간 평균 사용률로 계산
+    "00113359": {"select": (0, 1, 2)},  # 교보증권 — 2,921명(직원 972명)
+}
+OTHER_BASIS = {
+    "00170558": "직전연도·당해연도 출생 자녀",  # 코웨이
+    "00115676": "직전년도~당해년도 출생 자녀",  # KG스틸
+    "01074862": "24~25년 출생 자녀",  # 메가스터디교육
+    "00164724": "전기 9월~당기 8월 출산",  # 현대엘리베이터
+    "00541349": "분모가 육아휴직·배우자 출산휴가 사용자",  # 셀트리온제약
+    "00265324": "분모가 출산휴가 사용자",  # CJ ENM
+    "00372873": "분모가 출산휴가 사용자",  # KTis
+    "00653024": "분모가 출산휴가 개시 인원",  # 진에어
+    "01204056": "분모가 출산휴가 사용자",  # 하이브
+    "01203312": "전년도 출생 자녀",  # 케이뱅크
+}
+
+
+# 각주에 1년이라는 말이 있어도 사용자 수의 설명일 뿐, 사용률의 계산식은 적지 않은 회사
+NO_BASIS = {"00555874", "00266961", "00679314"}  # 제주항공·네이버·동성케미컬
+
+
+def basis(corp, text):
     """사용률의 분모 — 'year': 아이가 태어난 지 1년 안인 직원(공시 서식의 계산법), 'wide': 육아휴직을 쓸 수 있는 직원 전체, None: 적지 않음"""
+    if corp in OTHER_BASIS:
+        return "other"
+    if corp in NO_BASIS:
+        return None
     flat = re.sub(r"\s+", "", clean(text))
     return "year" if YEAR_BASIS.search(flat) else "wide" if WIDE_BASIS.search(flat) else None
 
@@ -260,10 +318,17 @@ def build():
         path = os.path.join(CACHE, corp + ".xml")
         text = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
         data = entry(read(text, year)) if "NOT FOUND" not in text[:80] else {}
+        if rcept.startswith(str(year)):  # 그해에 낸 보고서는 12월 결산이 아니다(신영증권 2024.4~2025.3) — 해 이름이 어긋나 싣지 않는다
+            data = {}
+        for group, columns in LEAVE_OUT.get(corp, {}).items():
+            for name in ("rateWomen", "rateMen") if group == "rate" else (group,):
+                if name in data:
+                    data[name] = [None if i in columns else v for i, v in enumerate(data[name])]
+        data = {k: v for k, v in data.items() if any(x is not None for x in v)}
         if len(data) < 2:
             skipped.append(corp)
             continue
-        kind = basis(text) if "rateWomen" in data or "rateMen" in data else None
+        kind = basis(corp, text) if "rateWomen" in data or "rateMen" in data else None
         cells = (f'basis: "{kind}", ' if kind else "") + ", ".join(f"{k}: [{', '.join('null' if x is None else str(x) for x in v)}]" for k, v in data.items())
         rows.append(f'  "{corp}": {{ rcept: "{rcept}", {cells} }},')
     text = "\n".join([
@@ -279,8 +344,8 @@ def build():
         "  rcept: string;",
         "  /** 육아휴직 사용자(명) */",
         "  leave?: WelfareTriple;",
-        "  /** 사용률의 분모 — year: 아이가 태어난 지 1년 안인 직원(공시 서식의 계산법), wide: 육아휴직을 쓸 수 있는 직원 전체, 없음: 회사가 계산식을 적지 않음 */",
-        '  basis?: "year" | "wide";',
+        "  /** 사용률의 분모 — year: 아이가 태어난 지 1년 안인 직원(공시 서식의 계산법), wide: 육아휴직을 쓸 수 있는 직원 전체, other: 회사가 정한 다른 방법, 없음: 계산식을 찾지 못함 */",
+        '  basis?: "year" | "wide" | "other";',
         "  /** 육아휴직 사용률(%) */",
         "  rateWomen?: WelfareTriple;",
         "  rateMen?: WelfareTriple;",

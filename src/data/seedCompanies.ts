@@ -189,7 +189,7 @@ export const seedCompanies: CompanyProfile[] = [
  ],
  workLife: {
  weeklyHours: { contract: 40, real: 48 },
- remoteWork: { policy: "office", description: "선택근무 105,038명·재택 830명(2025년)" },
+ remoteWork: { policy: "office", description: "원칙적 출근, 선택근무 105,038명(2025년)" },
  vacation: { days: 15, usageRate: 85 },
  },
  culture: {
@@ -358,7 +358,7 @@ export const seedCompanies: CompanyProfile[] = [
  weeklyHours: { contract: 40, real: 46 },
  // 2025년 사업보고서 유연근무 현황: 직원 3만4,549명 중 선택근무 20,923명, 원격근무 53명(https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635).
  // 종전 '혼합형·주 1일'은 근거가 없었다(2026-12-25).
- remoteWork: { policy: "office", description: "선택근무 2만923명(2025년)" },
+ remoteWork: { policy: "office", description: "선택근무 20,923명(2025년)" },
  vacation: { days: 15, usageRate: 90 },
  },
  culture: {
@@ -450,7 +450,7 @@ export const seedCompanies: CompanyProfile[] = [
  ],
  workLife: {
  weeklyHours: { contract: 40, real: 42 },
- remoteWork: { policy: "hybrid", description: "재택·선택근무 4,887명(2025년)" },
+ remoteWork: { policy: "hybrid", description: "원격(R)·주 3일 출근(O) 중 선택" },
  vacation: { days: 20, usageRate: 95 },
  },
  culture: {
@@ -467,7 +467,7 @@ export const seedCompanies: CompanyProfile[] = [
  // 지금 받는 복지가 아니므로 value 0(연 가치 줄 숨김) — N2-data-07 3번, 운영자 승인 2026-11-18. 패키지 문구 2021~23년은
  // 2024년 지급 보도와 어긋나 쓰지 않고, 종전보다 좁은 문구로 바꿨다.
  { category: "financial", title: "스톡그랜트", description: "자사주 지급, 2025년 종료", value: 0 },
- { category: "lifestyle", title: "커넥티드 워크", description: "원격 근무 지원금 (월 15만원)", value: 1800000 },
+ { category: "lifestyle", title: "커넥티드 워크", description: "원격 근무 지원금", value: 1800000 },
  ],
  lastUpdated: "2026-12-25",
  },
@@ -530,7 +530,7 @@ export const seedCompanies: CompanyProfile[] = [
  workLife: {
  weeklyHours: { contract: 40, real: 42 },
  vacation: { days: 25, usageRate: 95 },
- remoteWork: { policy: "hybrid", description: "재택·선택근무 3,854명(2025년)" },
+ remoteWork: { policy: "hybrid", description: "주 1회 재택(2025년 1월부터), 선택근무" },
  },
  benefits: [
  { category: "health", title: "안식휴가", description: "3년 근속 시 1개월 유급 휴가", value: 5000000 },
@@ -566,7 +566,7 @@ export const seedCompanies: CompanyProfile[] = [
  remoteWork: { policy: "hybrid", description: "주 1~2회 재택 (직군별 상이)" },
  },
  benefits: [
- { category: "lifestyle", title: "쿠팡캐시", description: "연 100만원 상당 지급", value: 1000000 },
+ { category: "lifestyle", title: "쿠팡캐시", description: "쿠팡캐시 지급", value: 1000000 },
  { category: "financial", title: "단체상해보험", description: "본인 및 가족 의료비 지원", value: 1000000 },
  ],
  culture: {
@@ -603,7 +603,7 @@ export const seedCompanies: CompanyProfile[] = [
  benefits: [
  { category: "lifestyle", title: "식대/간식 무제한", description: "법인카드 식대 전액 지원", value: 6000000 },
  { category: "financial", title: "주택자금 대출", description: "1억 무이자 대출", value: 5000000 },
- { category: "lifestyle", title: "통신비 지원", description: "월 10만원 지원", value: 1200000 },
+ { category: "lifestyle", title: "통신비 지원", description: "매달 통신비 지원", value: 1200000 },
  ],
  culture: {
  score: 8.2,
@@ -688,7 +688,7 @@ export const seedCompanies: CompanyProfile[] = [
  weeklyHours: { contract: 40, real: 40 },
  vacation: { days: 15, usageRate: 95 },
  // 근무 형태: 2025년 사업보고서의 유연근무 현황 — 원격근무 1만8,168명(직원 7만2,598명), 선택근무 3만673명. 종전 '주 1~2회 재택 권장'은 근거를 찾지 못했다
- remoteWork: { policy: "hybrid", description: "원격근무 1만8,168명 (2025년)" },
+ remoteWork: { policy: "hybrid", description: "원격근무 18,168명 (2025년)" },
  },
  // 차량 할인: 근속 5년 미만 10%·26년 이상 30%(한경비즈니스 2023-03-10), 2026년 교섭에서 20% 통일안이 무산돼 그대로(서울경제 2026-09-06 http://v.daum.net/v/20260906063149263).
  // 자녀 지원은 2026 지속가능성보고서 100·103쪽. 근거 없던 '연 1,000만원·300만원'과 '삼시세끼'는 뺐다(2026-12-25).

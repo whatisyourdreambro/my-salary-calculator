@@ -42,7 +42,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "대전 본사, 재택 982명·선택근무 1,417명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "DDI 실적 연동 고성과급", value: 21000000 },
-      { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
+      { category: "lifestyle", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 2000000 },
       { category: "growth", title: "반도체 설계 교육", description: "IP·EDA 전문 역량 개발 지원", value: 3000000 },
     ],
     culture: { score: 8.2, keywords: ["반도체설계", "DDI", "팹리스"], pros: ["DDI 설계 분야 국내 1위 기술력", "팹리스 특유의 수평적이고 기술 중심 문화", "대전 본사의 쾌적한 근무 환경과 유연 근무"], cons: ["디스플레이 수요 사이클에 민감한 실적", "중화권 경쟁사 추격에 따른 시장 경쟁 심화", "LX그룹 독립 초기의 브랜드 인지도 한계"] },
@@ -66,7 +66,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     benefits: [
       { category: "lifestyle", title: "케이블TV·인터넷 무료", description: "임직원 서비스 무상 제공", value: 1200000 },
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 지원", value: 8000000 },
-      { category: "lifestyle", title: "복지포인트", description: "연 120만원 상당", value: 1200000 },
+      { category: "lifestyle", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: { score: 7.3, keywords: ["케이블TV", "지역미디어", "LG"], pros: ["LG유플러스 계열의 안정적 그룹 지원", "케이블·인터넷·알뜰폰 통합 미디어 경험", "비교적 안정적인 워라밸"], cons: ["케이블TV 구독자 감소 등 미디어 환경 변화", "통신·미디어 업계 특유의 낮은 기본급 구조", "OTT 경쟁에 따른 사업 성장 한계"] },
     lastUpdated: "2026-05-15",
@@ -91,7 +91,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     benefits: [
       { category: "growth", title: "해외 파견 기회", description: "전 세계 법인 근무 경험", value: 20000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
-      { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
+      { category: "lifestyle", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 2000000 },
     ],
     culture: { score: 7.9, keywords: ["종합상사", "글로벌", "포스코"], pros: ["글로벌 비즈니스 경험과 해외 파견 기회", "포스코그룹 안정성 + 상사 특유의 다양한 사업 경험", "에너지·곡물 등 실물 자산 기반의 안정적 수익"], cons: ["해외 출장·파견이 잦은 워라밸 도전", "종합상사 특유의 수직적·성과 지향적 문화", "미얀마 사업 등 지정학적 리스크"] },
     lastUpdated: "2026-05-15",
@@ -144,7 +144,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     benefits: [
       { category: "financial", title: "해외 근무 수당", description: "해외 현장 근무 시 가산", value: 15000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
-      { category: "lifestyle", title: "복지포인트", description: "연 150만원 상당", value: 1500000 },
+      { category: "lifestyle", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1500000 },
     ],
     culture: { score: 7.6, keywords: ["더샵", "플랜트", "포스코"], pros: ["더샵 프리미엄 브랜드 인지도와 주택 사업 강점", "포스코그룹 계열 안정성", "플랜트·주택 균형 잡힌 사업 포트폴리오"], cons: ["건설업 특유의 야근과 현장 근무 부담", "해외 플랜트 현장 파견의 워라밸 영향", "부동산 경기 의존도"] },
     lastUpdated: "2026-12-25",
@@ -171,7 +171,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "DX 프로젝트 성과 연동 성과급", value: 14000000 },
       { category: "growth", title: "IT 교육 지원", description: "AI·클라우드·빅데이터 전문 교육 지원", value: 3000000 },
-      { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
+      { category: "lifestyle", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 2000000 },
     ],
     culture: { score: 7.8, keywords: ["DX", "스마트팩토리", "포스코"], pros: ["포스코그룹 DX 독점 사업으로 안정적 매출 기반", "제조업+IT 융합 커리어의 독특한 경험", "스마트팩토리·AI 분야 선도적 실무 역량 축적"], cons: ["그룹사 SI 계열사 특유의 낮은 연봉 상한", "포스코그룹 의존도에 따른 사업 다각화 한계", "보수적인 제조업 계열 조직 문화"] },
     lastUpdated: "2026-12-25",
@@ -193,7 +193,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 126000000, incentive: { target: 25, max: 50, avgAmount: 52000000 } },
       executive: { base: 228000000, incentive: { target: 40, max: 80, avgAmount: 100000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "판교 본사, 재택 18명·선택근무 36명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "판교 본사 48명 중 재택 18명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "조선 슈퍼사이클 연동 고성과급", value: 18000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
@@ -243,7 +243,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 127000000, incentive: { target: 25, max: 55, avgAmount: 54000000 } },
       executive: { base: 230000000, incentive: { target: 42, max: 85, avgAmount: 107000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 18, usageRate: 77 }, remoteWork: { policy: "office", description: "판교 본사·울산 조선소 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 18, usageRate: 77 }, remoteWork: { policy: "hybrid", description: "판교 본사, 재택 633명·선택근무 1,311명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "조선 수주 실적 연동 성과급", value: 18000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },

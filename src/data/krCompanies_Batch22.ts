@@ -23,7 +23,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "문화 복지", description: "콘서트·공연 무료 입장, 사내 체육관", value: 2000000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.5,
@@ -54,7 +54,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "방송 콘텐츠 혜택", description: "SBS 스포츠·골프 채널 시청권, 공연·스포츠 초대권", value: 1500000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.3,
@@ -84,7 +84,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "24시간 뉴스 특성상 교대 근무 포함, 현장 취재 중심" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
       { category: "health", title: "건강검진", description: "종합건강검진 연 1회 제공", value: 500000 },
     ],
     culture: {
@@ -118,7 +118,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "글로벌 연수", description: "해외 법인 파견·크리에이티브 연수 기회", value: 3000000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 7.8,
@@ -145,11 +145,11 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
       vacation: { days: 20, usageRate: 76 },
-      remoteWork: { policy: "office", description: "역삼동 사옥, 선택근무 1,001명·재택 46명(2025년)" },
+      remoteWork: { policy: "office", description: "역삼동 사옥, 선택근무 1,001명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "현대기아차 임직원 구매 혜택", description: "현대·기아·제네시스 차량 임직원가 구매", value: 2000000 },
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.6,
@@ -182,7 +182,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "자녀 교육 지원", description: "임직원 자녀 메가스터디 수강료 할인", value: 1500000 },
-      { category: "financial", title: "복지포인트", description: "연 80만원", value: 800000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 800000 },
     ],
     culture: {
       score: 7.2,
@@ -209,11 +209,11 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 15, usageRate: 70 },
-      remoteWork: { policy: "office", description: "과천 사옥 중심 근무, 출판·콘텐츠 제작 현장 필요" },
+      remoteWork: { policy: "hybrid", description: "과천 사옥, 전 직원 시차출퇴근·원격근무(2025년)" },
     },
     benefits: [
       { category: "growth", title: "자녀 교재 지원", description: "임직원 자녀 비상 교재·참고서 무료 제공", value: 500000 },
-      { category: "financial", title: "복지포인트", description: "연 70만원", value: 700000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 700000 },
     ],
     culture: {
       score: 7.0,
@@ -244,7 +244,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "강의 수강 지원", description: "이투스 전 강좌 임직원 무료 수강", value: 1000000 },
-      { category: "financial", title: "복지포인트", description: "연 70만원", value: 700000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 700000 },
     ],
     culture: {
       score: 7.0,
@@ -277,7 +277,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "연구비 지원", description: "컨퍼런스 참가비·논문 게재료·GPU 크레딧 전액 지원", value: 5000000 },
-      { category: "financial", title: "복지포인트", description: "연 150만원", value: 1500000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1500000 },
     ],
     culture: {
       score: 8.8,

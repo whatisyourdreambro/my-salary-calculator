@@ -22,7 +22,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "사내 의류 할인", description: "LF 브랜드 최대 60% 직원 할인", value: 2000000 },
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
       { category: "health", title: "건강검진", description: "연 1회 종합건강검진 지원" },
     ],
     culture: {
@@ -54,7 +54,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "자사 브랜드 할인", description: "코오롱스포츠 등 브랜드 최대 50% 직원 할인", value: 1500000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
       { category: "health", title: "건강검진", description: "연 1회 종합건강검진 지원" },
     ],
     culture: {
@@ -86,7 +86,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "가구·인테리어 임직원 할인", description: "한샘 제품 최대 40% 할인", value: 1000000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
       { category: "family", title: "자녀 학자금", description: "중·고·대학교 자녀 학자금 지원" },
     ],
     culture: {
@@ -114,11 +114,11 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 48 },
       vacation: { days: 15, usageRate: 65 },
-      remoteWork: { policy: "hybrid", description: "재택 1,608명·선택근무 25명(2025년)" },
+      remoteWork: { policy: "hybrid", description: "재택 1,608명·시차출퇴근 226명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "CU 상품 할인", description: "편의점 상품 임직원 할인 제공", value: 600000 },
-      { category: "financial", title: "복지포인트", description: "연 80만원", value: 800000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 800000 },
       { category: "health", title: "건강검진", description: "연 1회 건강검진 지원" },
     ],
     culture: {
@@ -146,11 +146,11 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 15, usageRate: 72 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "직무별 선택적 재택" },
+      remoteWork: { policy: "office", description: "유연근무제 없음(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "자사 제품 할인", description: "쿠쿠 밥솥·정수기 등 임직원 할인", value: 500000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
       { category: "health", title: "단체보험", description: "임직원 및 가족 단체보험 가입" },
     ],
     culture: {
@@ -182,7 +182,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "식사 제공", description: "구내식당 무료 식사 제공", value: 1200000 },
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
       { category: "family", title: "자녀 학자금", description: "자녀 학자금 일부 지원" },
     ],
     culture: {
@@ -210,11 +210,11 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 15, usageRate: 72 },
-      remoteWork: { policy: "office", description: "선택근무 325명·재택 35명(2025년)" },
+      remoteWork: { policy: "office", description: "선택근무 325명·시차출퇴근 83명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "자사 브랜드 할인", description: "스튜디오 톰보이 등 최대 50% 할인", value: 2000000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
       { category: "lifestyle", title: "명품 임직원 구매", description: "유통 명품 브랜드 임직원가 구매 기회" },
     ],
     culture: {
@@ -247,7 +247,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "식사 제공", description: "구내식당 무료 식사 제공", value: 1200000 },
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
       { category: "lifestyle", title: "CJ 임직원몰", description: "CJ그룹 제품 임직원 할인 구매" },
     ],
     culture: {
@@ -280,7 +280,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "물류·택배 현장 운영 특성상 출근 필수" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
       { category: "lifestyle", title: "롯데 임직원몰", description: "롯데그룹 계열사 상품 할인 구매" },
       { category: "health", title: "건강검진", description: "연 1회 건강검진 지원" },
     ],
@@ -313,7 +313,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "홈쇼핑 구매 할인", description: "현대홈쇼핑 방송 상품 임직원 할인", value: 800000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
       { category: "family", title: "자녀 학자금", description: "자녀 학자금 지원" },
     ],
     culture: {
@@ -345,7 +345,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "자사 제품 할인", description: "락앤락 제품 임직원 할인 및 제공", value: 400000 },
-      { category: "financial", title: "복지포인트", description: "연 80만원", value: 800000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 800000 },
       { category: "health", title: "건강검진", description: "연 1회 건강검진 지원" },
     ],
     culture: {
@@ -377,7 +377,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "건강기능식품 제공", description: "자사 건기식 제품 정기 지급", value: 600000 },
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
       { category: "health", title: "건강검진", description: "연 1회 종합건강검진 지원" },
     ],
     culture: {
