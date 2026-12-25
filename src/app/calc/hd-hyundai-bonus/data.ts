@@ -9,12 +9,17 @@
 // ② bonusData.ts 프로필 ③ page.tsx 출처 문구를 함께 갱신한 뒤
 // `node scripts/verify-bonus-data.mjs`(Client.tsx + data.ts 합산 스캔) 로 정합 확인.
 
-// HD현대중공업 시나리오
+// HD현대중공업 시나리오 — 2026-12-25: 10월 27일 타결로 끝난 '노조 요구 1,400%' 를 빼고 보도된 지급률로 바꿨다.
+//   2025년 연말: 합병 전 HD현대중공업 소속 638%(통합 600%대, HD현대미포 소속 559%), HD현대삼호 837% — 파이낸셜뉴스 2025-12-30
+//     https://www.fnnews.com/news/202512301745275677
+//   2026년 2월 추가분 뒤: HD현대중공업 600~800%, HD현대삼호 상한 1,000% — 대한경제 2026-02-09
+//     https://www.dnews.co.kr/uhtml/view.jsp?idxno=202602091543476930292
+//   2026년분은 12월 31일 지급 예정(전자신문 2026-12-17). 지급률이 보도되면 current 를 그 값으로 바꾼다.
 export const SCENARIOS = [
   { id: "average", label: "평년 (400%)", percent: 400, hint: "사이클 평균" },
-  { id: "current", label: "2025 연말 (600%)", percent: 600, hint: "통합 HD현대중공업" },
-  { id: "samho", label: "HD현대삼호 (837%)", percent: 837, hint: "사업부별 차등" },
-  { id: "union", label: "2026 노조 요구 (~1,400%)", percent: 1400, hint: "영업이익 30% 분배" },
+  { id: "current", label: "2025 연말 (638%)", percent: 638, hint: "HD현대중공업 소속" },
+  { id: "samho", label: "HD현대삼호 (1,000%)", percent: 1000, hint: "추가분 포함 상한" },
+  { id: "extra", label: "추가분 포함 (800%)", percent: 800, hint: "600~800% 보도" },
 ] as const;
 
 export const DEFAULT_BASIC_MANWON = 450;

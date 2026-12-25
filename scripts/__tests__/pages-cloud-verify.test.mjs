@@ -11,7 +11,7 @@ import { ATTESTATION_PATH, articleContract, assertCloudVerificationContext, asse
   validateAttestation, assertPromotion, readNativeAttestation, waitForNativeAttestation,
   captureCloudSitemap, verifyNativePublicRelease, cloudIndexNowPlan, submitCloudIndexNowOnce,
   verifyCloudArticle, assertCloudRemoteRef, cloudFailureDiagnostic, cloudIndexNowSummary,
-  cloudIndexNowStepSummary, reportCloudIndexNow } from '../pages-cloud-verify.mjs';
+  cloudIndexNowStepSummary, reportCloudIndexNow, main } from '../pages-cloud-verify.mjs';
 
 const COMMIT = 'a'.repeat(40), ORIGIN = 'https://www.moneysalary.com';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -233,6 +233,9 @@ test('IndexNow computes only added/changed/removed URLs and refuses incomplete o
   }
   for (const change of [{ schemaVersion: 2 }, { commit: 'f'.repeat(40) }])
     assert.throws(() => cloudIndexNowPlan({ ...capture, ...change }, verification, promotion()));
+  // A damaged sitemap record taken before the release cannot decide what is notified.
+  for (const change of [{ sha256: 'short' }, { entries: [[ORIGIN + '/']] }, { entries: [[ORIGIN + '/', 20261018]] }, { entries: [['https://other.invalid/', null]] }])
+    assert.throws(() => cloudIndexNowPlan({ ...capture, snapshot: { ...capture.snapshot, ...change } }, verification, promotion()), JSON.stringify(change));
   // An approved article must have passed its own check under the same slug and marker.
   const article = { slug: 'approved-article', retire: false, marker: 'Title' };
   const checked = { ...verification, article: { ...article, contractPassed: true } };
@@ -342,6 +345,14 @@ test('the IndexNow CLI step reports in a finally block and keeps the needs-revie
   assert.match(source, /writeVerificationJson\(receiptFile, receipt\); assert\.equal\(receipt\.state, 'completed'\);/);
 });
 
+test('the CLI refuses every other command form before it reads anything, and rechecks the article and the live release before notifying', async () => {
+  for (const args of [[], ['--verify', '--commit'], ['--publish', '--commit', COMMIT], ['--verify', '--sha', COMMIT], ['--verify', '--commit', COMMIT, '--force']])
+    await assert.rejects(main(args, {}), { code: 'ERR_ASSERTION' }, args.join(' '));
+  const source = readFileSync(new URL('../pages-cloud-verify.mjs', import.meta.url), 'utf8');
+  assert.match(source, /const capture = readJson\(file\('sitemap-before\.json'\)\); assert\.deepEqual\(capture\.article, article\);/);
+  assert.match(source, /assert\.deepEqual\(await readNativeAttestation\(\), verification\.attestation\); await assertRef\(\);[\s\S]*claim\(file\('indexnow\.json'\), manifest\)/);
+});
+
 test('article inputs are one approved slug with either a bounded marker or a distinct internal retirement target', () => {
   assert.equal(articleContract({}), null);
   assert.deepEqual(articleContract({ PAGES_ARTICLE_SLUG: 'approved-article', PAGES_ARTICLE_MARKER: 'Title & salary' }), { slug: 'approved-article', retire: false, marker: 'Title & salary' });
@@ -367,6 +378,9 @@ test('article acceptance checks title and sitemap; retirement checks one HEAD 30
     page('Title & "salary"', { headers: { 'x-moneysalary-build': 'old' } }), page('Title & "salary"', { headers: { 'x-moneysalary-qa': 'ads-disabled' } }),
     page('Title & "salary"', { status: 404 }), page('Title & "salary"', { body: 'error code: 1102' })])
     await assert.rejects(verifyCloudArticle(article, attestation(), snapshot, { fetchFn }));
+  // Nor is a document that has no title element at all.
+  await assert.rejects(verifyCloudArticle(article, attestation(), snapshot, { fetchFn: async () => new Response('<html><script>Title & "salary"</script></html>',
+    { headers: { 'content-type': 'text/html', 'x-moneysalary-build': attestation().buildId } }) }), { code: 'ERR_ASSERTION' });
   await assert.rejects(verifyCloudArticle({ ...article, slug: 'not-in-sitemap' }, attestation(), snapshot, { fetchFn: page('Title & "salary"') }));
   assert.equal(await verifyCloudArticle(null, attestation(), snapshot, { fetchFn: () => assert.fail('No request without an article') }), null);
   const retired = { slug: 'removed', retire: true, to: '/guides' };

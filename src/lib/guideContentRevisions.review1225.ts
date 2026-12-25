@@ -9,14 +9,18 @@ export const GUIDE_REVIEW_1225_DAY = "2026-12-25";
 
 export const GUIDE_CONTENT_REVISED_REVIEW_1225: Readonly<Record<string, string>> = Object.fromEntries(
   [
-    // 연말정산
+    // 세금·연말정산·임금
+    "crypto-tax-deferred-2027-2026",
     "hometax-year-end-preview-2026",
     "newlywed-deduction-first-year-2026",
+    "standard-vs-special-deduction-2026",
+    "wage-delayed-claim-2026",
     "year-end-tax-deductions-guide",
     // 성과급
     "lg-hyundai-posco-bonus-2026",
     "samsung-bonus-treasury-stock-15-trillion-2026",
     "samsung-opi-forecast-2027",
+    "samsung-opi-tai-complete-2026",
     "samsung-special-bonus-q3-preview-2027",
     "samsung-vs-sk-hynix-stock-bonus-2026",
     "semiconductor-entry-salary-2026",

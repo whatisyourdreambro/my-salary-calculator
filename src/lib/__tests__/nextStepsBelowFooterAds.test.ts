@@ -14,7 +14,7 @@
 //  이 상자 뒤 맨 끝에 온다 — 이 상자는 여전히 모든 광고·공유 뒤이고, 그 뒤에는 그 상자 하나만 올 수 있다
 //  (그 상자의 배치는 editorialTrustNote.test.ts 가 따로 고정).
 
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -271,6 +271,13 @@ describe("소스: 페이지 본문에 상자를 다시 두지 않고, layout 에
     for (const file of ["src/app/calc/2026-year/page.tsx", "src/app/calc/bonus-home-plan/page.tsx", "src/app/calc/samsung-bonus/page.tsx", "src/app/insights/page.tsx"]) {
       expect(code(file), file).not.toContain("TopicNextSteps");
     }
+  });
+
+  // 위 렌더 검사는 layout 만 그린다 — 페이지가 스스로 상자를 넣으면 그 아래 광고가 내려가는데도 통과하므로 맵 전체를 소스로 본다.
+  it.each(CALC_TOPIC_PATHS)("%s 폴더의 화면 파일에 상자가 없다", (path) => {
+    const files = readdirSync(resolve(process.cwd(), `src/app${path}`)).filter((name) => name.endsWith(".tsx"));
+    expect(files).toContain("page.tsx");
+    for (const name of files) expect(code(`src/app${path}/${name}`), name).not.toContain("TopicNextSteps");
   });
 
   it.each([
