@@ -3,13 +3,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { metadataTitle, walkRoutes } from "../trend-radar/lib/site-map.mjs";
 import { parseArgs, UsageError } from "../trend-radar/run.mjs";
+import { DEFAULT_BASELINE, GATE_PAGES, uncoveredGatePages } from "../verify-autoads-paths.mjs";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
 const AUTOADS = join(ROOT, "scripts", "verify-autoads-paths.mjs");
@@ -25,7 +26,7 @@ test("페이지 제목은 metadata 에서만 읽고 본문 카드 제목은 쓰�
 test("상수·조건식·도우미 함수·계산값이 든 제목도 읽는다", () => {
   const meta = "export const metadata: Metadata = {\n  ...buildPageMetadata({\n    title: PAGE_TITLE,\n  }),\n};\n";
   assert.equal(metadataTitle(`const PAGE_TITLE = "회사 성과급 계산기";\n${meta}`), "회사 성과급 계산기");
-  assert.equal(metadataTitle(`const PAGE_TITLE = OK\n  ? \`확정 \${man(1)}만원\`\n  : "예상";\n${meta}`), "확정 만원");
+  assert.equal(metadataTitle(`const PAGE_TITLE = OK\n  ? \`확정 \${man(1)}만원\`\n  : "예상";\n${meta}`), "확정 만원"); // 겹치는 낱말이 없으면 첫 갈래
   assert.equal(metadataTitle(`import { PAGE_TITLE } from "./t";\n${meta}`), "");
   assert.equal(metadataTitle('const T = "인상 계산기";\nexport const metadata = buildPageMetadata({\n  title: `${T} 2027 — 요율`,\n});\n'), "인상 계산기 2027 — 요율");
   assert.equal(metadataTitle('export const metadata = buildToolMetadata({\n  name: "연차 계산기",\n});\n'), "연차 계산기");
@@ -62,4 +63,49 @@ test("자동광고 경로 게이트: 옵션 값이 빠지면 다른 빌드를 �
   assert.equal(empty.status, 1);
   assert.match(empty.stderr, /--pages 에 페이지가 없습니다/);
   assert.ok(!existsSync(baseline)); // 빈 기준선을 쓰지 않는다
+});
+
+test("확정·예상으로 갈리는 제목은 어느 쪽인지 단정하지 않는다", () => {
+  const meta = "export const metadata = buildPageMetadata({\n  title: PAGE_TITLE,\n});\n";
+  const src = (a, b) => `const PAGE_TITLE = CONFIRMED\n  ? "${a}"\n  : "${b}";\n${meta}`;
+  assert.equal(metadataTitle(src("2027 교사 봉급표 확정 — 9호봉 인상률", "2027 교사 봉급표 예상 — 9호봉 약 인상률")), "2027 교사 봉급표 — 9호봉 인상률");
+  const titles = new Map(walkRoutes(ROOT).map((r) => [r.route, r.title]));
+  for (const route of ["/civil-servant-pay-2027", "/teacher-pay-2027", "/police-pay-2027", "/firefighter-pay-2027"]) {
+    assert.match(titles.get(route), /2027.*봉급표/, route);
+    assert.doesNotMatch(titles.get(route), /확정|예상/, route); // 봉급표 공포 전에 '확정' 으로 보고하지 않는다
+  }
+});
+
+test("한 줄로 끝난 metadata 선언 뒤의 카드 제목은 읽지 않는다", () => {
+  const body = 'export default function P() {\n  const cards = [{ title: "카드 제목" }];\n}\n';
+  assert.equal(metadataTitle(`export const metadata: Metadata = sharedMetadata;\n${body}`), "");
+  assert.equal(metadataTitle(`export const metadata = buildPageMetadata({ title: "한 줄 제목", path: "/x" });\n${body}`), "한 줄 제목");
+});
+
+test("레이더 옵션: 빈 값은 사용법 오류(빈 --out 이 현재 폴더에 쓰지 않게)", () => {
+  for (const flag of ["--out", "--datalab-usage", "--today", "--max-requests"]) assert.throws(() => parseArgs(["--fixtures", flag, ""]), UsageError, flag);
+});
+
+test("자동광고 경로 게이트: 커밋된 기준선에서 대표 페이지가 빠지면 실패한다", (t) => {
+  const committed = JSON.parse(readFileSync(DEFAULT_BASELINE, "utf8"));
+  assert.deepEqual(uncoveredGatePages(committed), []);
+
+  // 스크립트를 임시 저장소로 옮겨, 커밋 자리의 기준선이 일부만 담았을 때를 본다
+  const repo = mkdtempSync(join(tmpdir(), "autoads-repo-"));
+  t.after(() => rmSync(repo, { recursive: true, force: true }));
+  mkdirSync(join(repo, "scripts"), { recursive: true });
+  const script = join(repo, "scripts", "verify-autoads-paths.mjs");
+  copyFileSync(AUTOADS, script);
+  for (const route of GATE_PAGES) {
+    const file = join(repo, ".next", "server", "app", route === "/" ? "index.html" : `${route.slice(1)}.html`);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, '<body><div class="flex"><main id="main-content"><div class="w-full"><p class="lead">x</p></div></main></div></body>');
+  }
+  const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: "utf8" });
+  assert.equal(run("--update").status, 0);
+  assert.equal(run().status, 0);
+  assert.equal(run("--update", "--pages", "/").status, 0);
+  const partial = run();
+  assert.equal(partial.status, 1, partial.stdout);
+  assert.match(partial.stdout, /기준선 없음 10\)/);
 });

@@ -57,7 +57,7 @@ function expressionAt(src, from) {
   return src.slice(from);
 }
 
-/** 식 안의 첫 한글 문자열(조건식이면 첫 갈래). 이름만 있으면 같은 파일의 const 를 따라가고, 풀 수 없는 ${…} 는 비운다. */
+/** 식 안의 첫 한글 문자열(조건식이면 두 갈래에 다 있는 낱말만 — '확정'·'예상' 처럼 갈리는 말은 뺀다). 이름만 있으면 같은 파일의 const 를 따라가고, 풀 수 없는 ${…} 는 비운다. */
 function koreanText(expr, src, depth = 0) {
   if (depth > 3) return "";
   const constant = (name) => {
@@ -66,15 +66,22 @@ function koreanText(expr, src, depth = 0) {
   };
   const id = /^\s*([A-Za-z_]\w*)\s*$/.exec(expr);
   if (id) return constant(id[1]);
+  const found = [];
   for (const [lit] of expr.matchAll(LITERAL_RE)) {
     let v = lit.slice(1, -1);
     if (lit[0] === "`") v = v.replace(/\$\{([^{}]*)\}/g, (_, inner) => (/^\w+$/.test(inner) ? constant(inner) : ""));
     v = v.replace(/\\(.)/g, "$1").replace(/\s+/g, " ").trim();
     if (!/[가-힣]/.test(v) || v.includes("%s")) continue; // '%s | 사이트 이름' 은 제목 틀이라 뺀다
-    // yearEndLeadTitle("체크리스트") 는 화면 제목 앞에 '연말정산' 을 붙이는 도우미다(src/lib/yearEndSeason.ts)
-    return /^\s*yearEndLeadTitle\(/.test(expr) ? `연말정산 ${v}` : v;
+    put(found, v);
   }
-  return "";
+  if (!found.length) return "";
+  if (found.length > 1 && /^[^"'`,()[\]{}?]*\?(?![.?])/.test(expr)) {
+    const other = new Set(found[1].split(" "));
+    const common = found[0].split(" ").filter((w) => other.has(w)).join(" ");
+    if (/[가-힣]/.test(common)) return common;
+  }
+  // yearEndLeadTitle("체크리스트") 는 화면 제목 앞에 '연말정산' 을 붙이는 도우미다(src/lib/yearEndSeason.ts)
+  return /^\s*yearEndLeadTitle\(/.test(expr) ? `연말정산 ${found[0]}` : found[0];
 }
 
 /** 파일의 metadata 제목. 선언이 없거나 글자를 알 수 없으면 "" */
@@ -83,7 +90,9 @@ export function metadataTitle(text) {
   const m = META_RE.exec(src);
   if (!m) return "";
   const rest = src.slice(m.index);
-  const end = rest.search(/\n[})][^\n]*(?:\n|$)/);
+  // 'export const metadata = 이름;' 처럼 한 줄로 끝난 선언은 그 줄까지만 본다(뒤따르는 화면 코드의 카드 제목을 읽지 않게)
+  const line = /^export\s+const[^\n]*;[ \t]*(?=\n|$)/.exec(rest);
+  const end = line ? line[0].length : rest.search(/\n[})][^\n]*(?:\n|$)/);
   const block = end < 0 ? rest : rest.slice(0, end);
   for (const key of /buildToolMetadata\(/.test(block) ? ["title", "name"] : ["title"]) {
     const k = new RegExp(`\\b${key}\\s*:\\s*`).exec(block);

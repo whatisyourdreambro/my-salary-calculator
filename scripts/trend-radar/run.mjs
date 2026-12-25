@@ -69,7 +69,7 @@ export function parseArgs(argv) {
     const a = argv[i];
     const val = () => {
       const v = argv[i + 1];
-      if (v === undefined || v.startsWith("--")) throw new UsageError(`${a} 값이 없습니다`);
+      if (!v || v.startsWith("--")) throw new UsageError(`${a} 값이 없습니다`);
       i += 1;
       return v;
     };
