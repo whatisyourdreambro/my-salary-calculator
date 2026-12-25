@@ -154,17 +154,17 @@ def percent(text):
 
 
 ROWS = [
-    ("leaveMen", r"육아휴직사용자수?.*남", number),
-    ("leaveWomen", r"육아휴직사용자수?.*여", number),
-    ("leaveAll", r"육아휴직사용자수?.*(전체|합계|계)$", number),
-    ("rateMen", r"육아휴직사용률.*남", percent),
-    ("rateWomen", r"육아휴직사용률.*여", percent),
-    ("rateAll", r"육아휴직사용률.*(전체|합계|계)$", percent),
-    ("shorter", r"육아기.*단축근무제?.*사용자", number),
-    ("paternity", r"배우자출산휴가.*사용자", number),
-    ("stagger", r"시차출퇴근제?.*사용자", number),
-    ("select", r"선택근무제?.*사용자", number),
-    ("remote", r"원격근무제?.*사용자", number),
+    ("leaveMen", r"^육아휴직사용(자수?|인원).*남[성자]?$", number),
+    ("leaveWomen", r"^육아휴직사용(자수?|인원).*여[성자]?$", number),
+    ("leaveAll", r"^육아휴직사용(자수?|인원).*(전체|합계|계)$", number),
+    ("rateMen", r"^육아휴직사용[률율룔].*남[성자]?$", percent),
+    ("rateWomen", r"^육아휴직사용[률율룔].*여[성자]?$", percent),
+    ("rateAll", r"^육아휴직사용[률율룔].*(전체|합계|계)$", percent),
+    ("shorter", r"^육아기.*단축근[무로]제?.*사용", number),
+    ("paternity", r"^배우자출산휴[가자].*사용", number),
+    ("stagger", r"^시차출퇴?근제?.*사용", number),
+    ("select", r"^(선택근무제?|선택적근로시간제|선택근로제).*사용", number),
+    ("remote", r"^원격근무제?(.*사용|재택근무포함$)", number),
 ]
 PERIOD = re.compile(r"당기|전기|20\d\d|제\d+기|\d+기")
 
@@ -207,7 +207,8 @@ def read(text, year):
                 r = r + [""] if ordered else [r[0], "", r[1], r[2]]
             if len(r) < 4:
                 continue
-            label = re.sub(r"(주\d*|\*+|※|비고)+$", "", norm("".join(dict.fromkeys(r[:-3]))))
+            label = re.sub(r"(주\d*|\*+\d*|※|비고|%|명)+$", "", norm("".join(dict.fromkeys(r[:-3]))))
+            label = re.sub(r"^(주\d*|\*+\d*|※)+", "", label)  # 각주 표시. 사업부문별로 나눠 적은 표는 회사 전체 값이 아니라 읽지 않는다
             values = r[-3:] if ordered else r[-3:][::-1]
             for name, pattern, parse in ROWS:
                 if name not in found and re.search(pattern, label):
