@@ -151,15 +151,20 @@ describe("samsung-wage-negotiation-2026 — 타결 결과 보강 섹션과 본�
   });
 
   // R8-B(같은 10/5 푸시)가 통합 페이지 마지막 광고 아래에 '2026 임금협약 타결 결과' 요약을 넣으므로, 링크 문장은 그 요약을
-  // 가리키되 쟁점 카드·직급별 표가 협상 전 시나리오임을 밝힌다. R8-B 를 빼고 내보내면 이 문장이 거짓이 되므로 교차 단언한다.
-  it("통합 페이지 링크는 그 페이지의 타결 결과 요약을 가리키고, 쟁점 카드·직급별 표는 협상 전 시나리오라고 밝힌다", () => {
+  // 가리킨다. R8-B 를 빼고 내보내면 이 문장이 거짓이 되므로 교차 단언한다. 2026-12-25: 그 페이지의 쟁점 카드·직급별 표가 타결 결과로 바뀌어
+  // 협상 전 시나리오라는 설명을 뺐다(표가 다시 가정 인상률로 돌아가면 이 시험이 잡는다).
+  it("통합 페이지 링크는 그 페이지의 타결 결과 요약과 2027년 교섭 상황을 가리키고, 그 페이지의 표는 타결 인상률로 계산한다", () => {
     expect(s).toContain(
-      "협상 쟁점 배경과 타결 결과 요약은 <a href=\"/samsung-negotiation-2026\">삼성전자 2026 임금협상 통합 페이지</a>에도 정리돼 있습니다(그 페이지의 쟁점 카드·직급별 인상폭 표는 협상 전 시나리오입니다)",
+      "협상 쟁점 배경과 타결 결과 요약은 <a href=\"/samsung-negotiation-2026\">삼성전자 2026 임금협상 통합 페이지</a>에 정리돼 있고, 2027년 임금교섭 진행 상황도 그곳에 이어서 적습니다.",
     );
     expect(s).not.toContain("협상 전체 흐름은");
     expect(s).not.toContain("타결 전에 만든 <a");
     const hub = readFileSync(resolve(process.cwd(), "src/app/samsung-negotiation-2026/page.tsx"), "utf8");
     expect(hub).toContain("2026 임금협약 타결 결과");
+    expect(hub).toContain("2027년 임금교섭, 어디까지 왔나");
+    expect(hub).toContain("const BASE_RAISE = 0.041;");
+    expect(hub).toContain("const AVERAGE_RAISE = 0.062;");
+    expect(hub).not.toContain("협상 전 시나리오");
   });
 
   // R8-D 리뷰 minor 3·4 + dedupe 13 (2026-09-30): 소급 시점·인상률 비교의 주어·재원 표현·OPI 줄의 지급 시점 추론 정정.
