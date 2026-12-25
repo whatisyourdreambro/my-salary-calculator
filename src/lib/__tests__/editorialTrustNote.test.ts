@@ -422,8 +422,11 @@ describe("배치: layout 맨 끝(계산기·표·회사 페이지)", () => {
     const html = renderLayoutAt(path, CalcLayout);
     expect(html.indexOf('data-test="page-body"')).toBeLessThan(html.indexOf('data-test-ad="in-article"'));
     expectAfterEveryAd(html, 3);
+    // 두 상자는 이 두 계산기에서 늘 나온다 — 모든 광고 아래, 신뢰 상자 위
+    const lastAd = html.lastIndexOf("data-test-ad=");
     for (const box of ['data-msy-module="calc-news-note"', 'data-msy-module="topic-next-steps"']) {
-      if (html.includes(box)) expect(html.indexOf(box)).toBeLessThan(html.indexOf(NOTE));
+      expect(html.indexOf(box), box).toBeGreaterThan(lastAd);
+      expect(html.indexOf(box), box).toBeLessThan(html.indexOf(NOTE));
     }
     expectNoteIsLast(html);
     expectNoSectionSelectorMatchesNote(html);
@@ -451,9 +454,9 @@ describe("배치: layout 맨 끝(계산기·표·회사 페이지)", () => {
   it.each(["/salary-db/samsung-electronics", "/salary-db/sk-hynix", "/salary-db/naver"])("%s: PageFooterAds·직업 링크·공유 뒤 맨 끝", (path) => {
     const html = renderLayoutAt(path, SalaryDbLayout);
     expectAfterEveryAd(html, 3);
-    if (html.includes('data-msy-module="job-related"')) {
-      expect(html.indexOf('data-msy-module="job-related"')).toBeLessThan(html.indexOf(NOTE));
-    }
+    // 직업 링크 상자는 세 회사 모두에 나온다 — 모든 광고 아래, 신뢰 상자 위
+    expect(html.indexOf('data-msy-module="job-related"')).toBeGreaterThan(html.lastIndexOf("data-test-ad="));
+    expect(html.indexOf('data-msy-module="job-related"')).toBeLessThan(html.indexOf(NOTE));
     expectNoteIsLast(html);
     expectNoSectionSelectorMatchesNote(html);
   });
