@@ -12,6 +12,7 @@ import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import sitemap, { ROUTE_OVERRIDES, staticRouteLastModified } from "@/app/sitemap";
 import { appLdDateFields, assessContentReview, expectedPageRevisionDay, isFutureSitemapDate, koreanDay, pageRevisionFields } from "./lib/sitemap-freshness.mjs";
+import { isRouteSlotDir } from "./lib/app-route-slots.mjs";
 import {
   PAGE_ACCURACY_REVIEW_PATHS,
   PAGE_LINK_REVIEW_DATE,
@@ -331,8 +332,9 @@ function fsStaticRoutes(dir = APP_DIR, prefix = ""): string[] {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (!statSync(p).isDirectory()) continue;
-    // 동적 세그먼트([slug])·라우트 그룹·api 는 정적 라우트가 아님
+    // 동적 세그먼트([slug])·라우트 그룹·병렬 라우트(@below)·api 는 정적 라우트가 아님
     if (
+      isRouteSlotDir(name) ||
       name.startsWith("[") ||
       name.startsWith("(") ||
       name.startsWith("_") ||

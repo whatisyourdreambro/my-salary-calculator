@@ -5,7 +5,7 @@
 // - "자주 묻는 질문" H2 는 src/lib/guideFaq.ts 추출 패턴(<h2>…자주 묻는 질문…</h2><ul><li><strong>Q. …</strong> — 답변</li></ul>)을
 //   지켜 page.tsx 가 FAQPage 로 내보낸다(가시 내용과 1:1, 유효 항목 2개 이상일 때만).
 // - 수치는 정본 상수(config/unemploymentBenefit·minimumWage)에서 끼워 넣거나, 커밋 메시지에 공식 출처를 적은 값만 쓴다.
-// - GuideSupplement 는 맵 전체를 클라이언트 prop 으로 넘기므로 항목이 늘면 모든 /guides/* RSC payload 가 커진다 — 짧게 쓸 것.
+// - 항목은 그 글의 쪽에만 실린다(병렬 라우트 @below). 항목당 상한은 guidesLayoutPayload.test.ts.
 // supplements.ts 파일 끝에서 guideSupplements 에 합친다(guidesa 배치가 같은 파일의 맵·import 줄을 고치므로 줄 충돌을 피하려고 별도 모듈).
 
 import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
