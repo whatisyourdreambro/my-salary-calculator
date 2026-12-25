@@ -14,7 +14,10 @@ describe("pension increase comparison boundaries", () => {
     expect(r.totalWithEmployer2027).toBe(350000);
   });
   it("applies the legal bounds only after positive input validation", () => {
-    expect(calculatePensionHike("1")).toMatchObject({ base: 410000, floored: true });
+    // 하한 410,000원 x 4.75% = 19,475원, x 5% = 20,500원
+    expect(calculatePensionHike("1")).toMatchObject({ base: 410000, floored: true, p2026: 19475, p2027: 20500 });
+    expect(calculatePensionHike("409999")).toMatchObject({ base: 410000, floored: true });
+    expect(calculatePensionHike("410000")).toMatchObject({ base: 410000, floored: false });
     expect(calculatePensionHike("6590001")).toMatchObject({ base: 6590000, capped: true });
     expect(calculatePensionHike("6590000")).toMatchObject({ base: 6590000, capped: false });
   });

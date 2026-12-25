@@ -51,7 +51,7 @@ describe("성과급 화면 출처에 '노조 자료'·'연봉체계 자료'가 �
     expect(PAGE_FILES.length).toBeGreaterThan(40);
     const hits = PAGE_FILES.filter((f) => FORBIDDEN.test(visibleText(f)));
     expect(hits).toEqual([]);
-  });
+  }, 30_000); // 파일 80여 개의 구문 분석
   it("LG화학 계산기는 '사람인'도 출처로 쓰지 않는다", () => {
     for (const f of walk("src/app/calc/lg-chem-bonus")) expect(visibleText(f), f).not.toContain("사람인");
   });

@@ -4,7 +4,7 @@
 // /teacher-pay-2026 40,005·1.2%, /firefighter-pay-2026 23,558·2.1%)의 title·description·H1·리드를
 // 주 검색어 형태로 맞추고 리드 첫 문장이 핵심 수치를 바로 답하게 제자리 교체했다.
 // 이 테스트가 고정하는 것:
-//  (1) <title>(absolute)·og:title·twitter:title 이 같은 문자열이고 검색어 형태로 시작, 약 40자 이내
+//  (1) <title>(absolute)·og:title·twitter:title 이 같은 문자열이고 검색어 형태로 시작, 사이트명 포함 46자 이내
 //  (2) description(=og·twitter) 80~120자, 핵심 수치는 데이터 모듈 값과 일치 (하드코딩 드리프트 방지)
 //  (3) 광고 위 헤더 블록 구성은 이전과 같고(새 블록 없음), 리드 글자 수는 이전 리드 이하 수준,
 //      H1 은 확정 문구 그대로이고 글자 수·추정 폭이 이전 H1 이하
@@ -207,12 +207,12 @@ const CASES: Case[] = [
 ];
 
 describe("봉급표 3종 — 검색어 정렬 메타·첫 답변 (B20)", () => {
-  it.each(CASES)("$name: title·og·twitter 가 한 문자열이고 검색어 형태로 시작, 약 40자 이내", ({ meta, titlePrefix }) => {
+  it.each(CASES)("$name: title·og·twitter 가 한 문자열이고 검색어 형태로 시작, 사이트명 포함 46자 이내", ({ meta, titlePrefix }) => {
     const m = metaStrings(meta);
     expect(m.title.startsWith(titlePrefix), m.title).toBe(true);
     expect(m.title.endsWith(" | 머니샐러리")).toBe(true);
-    // 사이트명 포함 46자 — 2027 페이지 title 에 근거 '예산안'을 남기며 늘림(리뷰 2026-09-25, YMYL).
-    // 검색어·근거(2027년 공무원 봉급표 예상 — 예산안 인상률 3.9%)는 앞 30자 안, 잘려도 되는 건 꼬리뿐.
+    // 사이트명 포함 46자 — 2027 페이지 title 에 근거 '예산'을 남기며 늘림(리뷰 2026-09-25, YMYL).
+    // 검색어·근거(2027년 공무원 봉급표 예상 — 예산 인상률 3.9%)는 앞 30자 안, 잘려도 되는 건 꼬리뿐.
     expect(len(m.title), m.title).toBeLessThanOrEqual(46);
     expect(m.ogTitle).toBe(m.title);
     expect(m.twTitle).toBe(m.title);
