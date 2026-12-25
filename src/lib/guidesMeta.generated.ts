@@ -632,7 +632,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "resume-writing-tips",
   "title": "광탈을 부르는 이력서 vs 합격을 부르는 이력서 📝",
-  "description": "인사담당자가 3초 만에 뽑고 싶게 만드는 경력기술서 작성법. 성과를 숫자로 증명하라!",
+  "description": "인사담당자가 뽑고 싶게 만드는 경력기술서 작성법. 성과를 숫자로 증명하라!",
   "category": "커리어",
   "tags": [
    "이력서",
