@@ -145,8 +145,9 @@ const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   "posco-enc": "포스코이앤씨 연봉 2026 — 신입 6,500만원~시니어 8,650만원 직급별 연봉표 | 머니샐러리",
   hyundai: "현대자동차 연봉 2026 — 신입 8,800만원~시니어 1억 2,400만원 직급별 연봉표 | 머니샐러리",
 };
-/** 제목 금액은 그대로이고 설명 속 금액만 바로잡은 회사(2026-12-25) — 은행 다섯 곳은 책임급(은행연합회 직급별 공시), 산업은행·국민건강보험공단은 신입(알리오 공시 초임) */
-const PAY_TABLE_DESCRIPTION_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank", "kdb", "nhis"]);
+/** 제목 금액은 그대로이고 설명 속 금액만 바로잡은 회사(2026-12-25) — 은행 네 곳의 책임급(은행연합회 직급별 공시).
+ * NH농협은행·산업은행·국민건강보험공단은 금액이 고정본과 같고 업데이트 달만 달랐다. 위 historicalCompanies 가 날짜를 맞춘 뒤로는 고정본과 같다. */
+const PAY_TABLE_DESCRIPTION_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank"]);
 const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? snapshot[id];
 /** 상호 변경 회사의 적용 후 description 머리 문장 — seo.ts buildCompanyMetadata 와 같은 규칙(B34). 그 밖의 회사는 빈 문자열 */
 const nameChangeLead = (c: CompanyProfile) =>

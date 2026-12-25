@@ -43,6 +43,7 @@
       "src/lib/guides/hot-bonus-tax-complete.ts": "2026년 성과급·4대보험 글 — 금액·요율을 INSURANCE_RATES_2026 으로 고정해 계산하고 문장에 2026년을 명시한 연도 글",
       "src/lib/guides/legacy-rewrite-2.ts": "nurse-salary 는 2026년 요율이라고 밝힌 고정 페이지(guideSpec.test.ts 가 광고 자동 배치 기준 페이지로 고정), 나머지 글은 2027년 값으로 교체",
       "src/lib/simpleCalculators/enrichments-ext-b.ts": "employee-cost-quick FAQ — '이 계산기는 2026년 요율로 계산합니다' 연도 명시 문장, 계산도 INSURANCE_RATES_2026 고정",
+      "src/data/jobPay/part03.ts": "교수 급여 안내 — '국민연금 근로자 몫(2026년 4.75%, 2027년 5%)' 처럼 두 해를 나란히 적은 비교 문장, 포인터 무관",
       "src/lib/trendBriefs/impacts.ts": "브리프 영향 표의 이름·선택지 설명 '2026년 요율' — 왼쪽 열은 언제나 INSURANCE_RATES_2026 을 명시해 계산한다, 4대보험 포인터 무관"
     },
     "manual": {

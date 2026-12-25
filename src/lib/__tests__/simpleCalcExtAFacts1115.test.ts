@@ -41,14 +41,18 @@ describe("simple-calc-b02-F01 — 2027년 최저임금은 계약 시점이 아�
 
 // 감사 아이디어 ideas[0] (시즌: 2027 주휴수당·최저 주급 검색 12~1월) — 기존 닫힌 FAQ 답 끝에만 덧붙인다(닫힌 높이 불변).
 describe("2027 최저임금 숫자 — 주휴수당·주급 접힌 FAQ (최저임금위원회 결정현황 2027: 시급 10,700원·월 2,236,300원, 고시 2026-08-05)", () => {
-  it("주휴수당 FAQ: 85,600원·372,717원은 이 계산기 compute 값", () => {
+  it("주휴수당 FAQ: 2027년 372,717원, 2026년에 일한 기간 82,560원·359,480원은 이 계산기 compute 값", () => {
     const c = getCalculatorBySlug("holiday-allowance-quick");
-    const a = (c?.faqs ?? []).find((f) => f.q === "주휴수당을 포함한 2026년 최저 월급은 얼마인가요?")?.a ?? "";
-    expect(a).toContain("2027년 1월 1일부터는 2026년 8월 5일 고시된 시급 10,700원이 적용되어");
-    expect(a).toContain("주 1회 주휴수당은 85,600원, 월 환산분은 372,717원");
+    const a = (c?.faqs ?? []).find((f) => f.q === "주휴수당을 포함한 2027년 최저 월급은 얼마인가요?")?.a ?? "";
+    expect(a).toContain("2027년 최저임금은 시급 10,700원이고, 주 40시간 근무에 주휴 8시간을 더한 월 209시간으로 환산한 월급은 2,236,300원입니다. 이 금액에는 이 계산기의 월 환산분 372,717원이");
+    expect(a).toContain("2026년에 일한 기간은 시급 10,320원이 적용되어, 이 계산기에 넣으면 주 1회 주휴수당은 82,560원, 월 환산분은 359,480원");
+    expect(c!.details).toContain("시급 10,700원을 넣으면 주 1회 주휴수당은 85,600원, 월 환산분(209시간 기준)은 372,717원");
     const r = c!.compute({ hourly: 10_700 });
     expect(r.primary.value).toBe(85_600);
     expect(r.secondary?.[0]?.value).toBe(372_717);
+    // 손 계산(2026): 10,320 × 8 = 82,560원, 82,560 × 209 ÷ 48 = 359,480원
+    const r2026 = c!.compute({ hourly: 10_320 });
+    expect([r2026.primary.value, r2026.secondary?.[0]?.value]).toEqual([82_560, 359_480]);
   });
   it("주급 FAQ: 2,236,300원 → 주급 513,600원·일급 102,720원은 이 계산기 compute 값", () => {
     const c = getCalculatorBySlug("weekly-pay");
