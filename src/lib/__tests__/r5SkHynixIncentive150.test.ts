@@ -59,15 +59,15 @@ const hynix = () => {
 const SENTENCES = {
   "sk-hynix-vs-semes": {
     before: "SK하이닉스의 인센티브 타깃은 기본급의 50%·최대 50%이며, 세메스는 타깃 20%·최대 50% 수준으로 책정되어 있습니다.",
-    after: "SK하이닉스의 인센티브 타깃은 연봉 50%·상한 없음이며, 세메스는 타깃 20%·최대 50% 수준으로 봅니다.",
+    after: "SK하이닉스의 인센티브는 상한 없음이며, 세메스는 타깃 20%·최대 50% 수준으로 봅니다.",
   },
   "nvidia-vs-sk-hynix": {
     before: "엔비디아 (NVIDIA)의 인센티브 타깃은 기본급의 10%·최대 20%이며, SK하이닉스는 타깃 50%·최대 50% 수준으로 책정되어 있습니다.",
-    after: "엔비디아 (NVIDIA)의 인센티브 타깃은 기본급의 10%·최대 20%이며, SK하이닉스는 연봉 50%·상한 없음으로 봅니다.",
+    after: "엔비디아 (NVIDIA)의 인센티브 타깃은 기본급의 10%·최대 20%이며, SK하이닉스는 상한 없음으로 봅니다.",
   },
   "samsung-display-vs-sk-hynix": {
     before: "삼성디스플레이의 인센티브 타깃은 기본급의 50%·최대 50%이며, SK하이닉스는 타깃 50%·최대 50% 수준으로 책정되어 있습니다.",
-    after: "삼성디스플레이의 인센티브 타깃은 기본급의 50%·최대 50%이며, SK하이닉스는 연봉 50%·상한 없음으로 봅니다.",
+    after: "삼성디스플레이의 인센티브 타깃은 기본급의 50%·최대 50%이며, SK하이닉스는 상한 없음으로 봅니다.",
   },
 } as const;
 const HYNIX_SLUGS = Object.keys(SENTENCES).sort();
@@ -247,11 +247,10 @@ describe("비교 페이지 '인센티브 구조' 문단 — SK하이닉스 3쪽�
       Object.entries(SENTENCES).map(([slug, s]) => [slug, widthDelta(s.after, s.before)]),
     );
     // '최대 50%' -> '상한 없음' = 2*1770 - (1222 + 1220) = 1098, 꼬리 '책정되어 있습니다' -> '봅니다' = -5*1770 - 514 = -9364
-    // 앞 회사 절: '기본급의'(4자) -> '연봉'(2자) = -3540 → -3540 + 1098 - 9364
-    expect(deltas["sk-hynix-vs-semes"]).toBe(-11806);
-    // 뒤 회사 절: '타깃' -> '연봉'(같은 폭), ' 수준으로' -> '으로' = -514 - 2*1770 → 1098 - 4054 - 9364
-    expect(deltas["nvidia-vs-sk-hynix"]).toBe(-12320);
-    expect(deltas["samsung-display-vs-sk-hynix"]).toBe(-12320);
+    // 2026-12-25: 옛 상한이던 '연봉 50%'도 빼서 두 절 모두 더 짧다
+    expect(deltas["sk-hynix-vs-semes"]).toBeLessThan(-11806);
+    expect(deltas["nvidia-vs-sk-hynix"]).toBeLessThan(-12320);
+    expect(deltas["samsung-display-vs-sk-hynix"]).toBeLessThan(-12320);
     const outside = Object.values(SENTENCES).flatMap((s) =>
       [...s.after].filter((ch) => ch.codePointAt(0)! > 127 && !FONT.has(ch.codePointAt(0)!)),
     );

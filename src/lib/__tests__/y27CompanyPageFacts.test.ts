@@ -36,8 +36,8 @@ const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ")
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
 describe("공공기관 신입 행 — 알리오 2025년 결산 초임", () => {
-  it("대상은 급여 공시를 옮긴 곳과 국책은행 두 곳이고, 공시 메모나 확인한 사실에 적은 초임이 있으면 같은 값이다", () => {
-    expect([...officialEntryPayById.keys()].sort()).toEqual([...PUBLIC_PAY_IDS, "ibk", "kdb"].sort());
+  it("대상은 급여 공시를 옮긴 곳과 기업은행이고, 공시 메모나 확인한 사실에 적은 초임이 있으면 같은 값이다", () => {
+    expect([...officialEntryPayById.keys()].sort()).toEqual([...PUBLIC_PAY_IDS, "ibk"].sort());
     let written = 0;
     for (const [id, pay] of officialEntryPayById) {
       const facts = `${company(id).disclosed?.note ?? ""} ${JSON.stringify(getCompanyPayNotes(id) ?? "")}`;
@@ -57,9 +57,10 @@ describe("공공기관 신입 행 — 알리오 2025년 결산 초임", () => {
       const c = company(id);
       const body = text(renderToStaticMarkup(createElement(CompanySalaryTable, { company: c })));
       expect(body, id).toContain(won(pay.totalWon));
-      expect(body, id).toContain(won(pay.baseWon));
+      expect(body, id).toContain(won(pay.totalWon - pay.bonusWon)); // 기본급·수당 칸 — 성과급 칸과 더하면 총 연봉
+      expect(body.replace(/\s+/g, ""), id).toContain("신입(첫해)");
       // 국책은행 두 곳은 경영평가로 정하는 성과급이 '성과상여금' 칸에 들어 있어 '제외'라고 쓰지 않는다(더 짧은 말)
-      const scope = id === "kdb" || id === "ibk" ? "성과상여금 포함" : "경영평가 성과급 제외";
+      const scope = id === "ibk" ? "성과상여금 포함" : "경영평가 성과급 제외";
       expect(body, id).toContain(
         getPublicPay(id)
           ? "신입·임원은 알리오 공시 금액, 3~15년차는 공시 초임과 평균을 이은 추정입니다."

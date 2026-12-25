@@ -31,15 +31,15 @@ describe("병렬 라우트 폴더 판별", () => {
     expect(isInRouteSlot("guides/[slug]/page.tsx")).toBe(false);
   });
 
-  it("쓰는 곳은 guides·salary-db 의 @below 둘뿐이다", () => {
+  it("쓰는 곳은 guides·salary-db·glossary·qna 의 @below 넷뿐이다", () => {
     const slots = readdirSync(APP, { recursive: true, encoding: "utf8" })
       .map((dir) => dir.replaceAll("\\", "/"))
       .filter((dir) => isRouteSlotDir(dir.split("/").at(-1)!));
-    expect(slots.sort()).toEqual(["guides/@below", "salary-db/@below"]);
+    expect(slots.sort()).toEqual(["glossary/@below", "guides/@below", "qna/@below", "salary-db/@below"]);
   });
 });
 
-describe.each(["guides", "salary-db"])("%s/@below", (section) => {
+describe.each(["guides", "salary-db", "glossary", "qna"])("%s/@below", (section) => {
   const slotFiles = readdirSync(path.join(APP, section, "@below"), { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".tsx"));
   const source = (file: string) => readFileSync(path.join(APP, section, "@below", file), "utf8").replace(/^\s*\/\/.*$/gm, "");
 

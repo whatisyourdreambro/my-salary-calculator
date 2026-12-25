@@ -51,7 +51,8 @@ export const INDUSTRY_LISTED_PAIRS: readonly IndustryListedPair[] = [
 
 /** /industry/{slug} 아래에 걸 공시 순위 링크 (없으면 빈 배열) */
 export function listedRankingLinksForIndustry(slug: string): { href: string; name: string }[] {
-  return INDUSTRY_LISTED_PAIRS.filter((p) => p.industry === slug).map((p) => ({
+  // 상장사 '컨설팅·회계' 묶음에는 회계법인이 하나도 없다(NICE·제일기획·INVENI 등) — 회계법인 쪽에서 순위로 걸지 않는다(2026-12-25). 반대 방향 링크는 그대로다
+  return INDUSTRY_LISTED_PAIRS.filter((p) => p.industry === slug && p.listed !== "consulting").map((p) => ({
     href: `/salary-db/listed/industry/${p.listed}`,
     name: p.listedName,
   }));

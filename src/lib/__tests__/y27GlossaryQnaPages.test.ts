@@ -11,6 +11,7 @@ vi.mock("@/components/AppLink", () => ({
 
 import KeyFigures2027 from "@/components/KeyFigures2027";
 import { glossaryData } from "@/data/glossaryData";
+import { keyFigureTopics, type KeyFigureTopic } from "@/lib/keyFigureTopics";
 import { normalizeSearch } from "@/lib/searchMatch";
 
 const read = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8").replace(/\r\n/g, "\n");
@@ -31,11 +32,39 @@ describe("2026년·2027년 숫자 표", () => {
     expect(html).not.toContain("고용보험");
   });
 
-  it.each(["src/app/glossary/layout.tsx", "src/app/qna/layout.tsx"])("%s: 마지막 광고(PageFooterAds) 아래에만 있다", (file) => {
-    const src = read(file);
-    expect(src.match(/<KeyFigures2027 \/>/g)).toHaveLength(1);
-    expect(src.indexOf("<KeyFigures2027 />")).toBeGreaterThan(src.indexOf("<PageFooterAds"));
-    expect(src.slice(src.indexOf("<KeyFigures2027 />"))).not.toMatch(/<[A-Za-z]*Ads? |CoupangBanner/);
+  it.each(["glossary", "qna"])("/%s: 마지막 광고(PageFooterAds) 아래 {below} 자리에만 있다", (kind) => {
+    const src = read(`src/app/${kind}/layout.tsx`);
+    expect(src.match(/\{below\}/g)).toHaveLength(1);
+    expect(src.indexOf("{below}")).toBeGreaterThan(src.indexOf("<PageFooterAds"));
+    expect(src.slice(src.indexOf("{below}"))).not.toMatch(/<[A-Za-z]*Ads? |CoupangBanner/);
+    expect(src).not.toContain("<KeyFigures2027");
+    expect(read(`src/app/${kind}/@below/page.tsx`)).toContain("return <KeyFigures2027 />;");
+    expect(read(`src/app/${kind}/@below/[slug]/page.tsx`)).toContain("<KeyFigures2027 topics={keyFigureTopics(");
+    expect(read(`src/app/${kind}/@below/default.tsx`)).toContain("return null;");
+  });
+
+  it("한 쪽에는 그 글이 다루는 주제의 줄·설명·링크만 나오고, 상관있는 줄이 없으면 표가 없다", () => {
+    const of = (...topics: KeyFigureTopic[]) => renderToStaticMarkup(createElement(KeyFigures2027, { topics }));
+    expect(of()).toBe("");
+    const wage = of("minimumWage");
+    expect(wage).toContain("최저임금 시급");
+    expect(wage).toContain("/minimum-wage-2027");
+    for (const other of ["국민연금", "건강보험", "실업급여", "원천징수", "월세", "/social-insurance-rates-2027"]) expect(wage, other).not.toContain(other);
+    const freelance = of("freelance");
+    expect(freelance).toContain("2027년에도 3.3%를 뗍니다");
+    expect(freelance).not.toContain("<ul");
+    expect(of("unemployment")).toContain("퇴사한 날이 기준");
+  });
+
+  it("주제는 글에서 고른다", () => {
+    const topics = (title: string) => { const g = term(title); return keyFigureTopics(g.title, g.summary, g.content, g.tip, g.stat2026, g.example300); };
+    expect(topics("최저임금")).toEqual(["minimumWage"]);
+    expect(topics("실업급여")).toContain("unemployment");
+    expect(topics("국민연금")).toContain("pension");
+    expect(topics("ETF")).toEqual([]);
+    const shown = glossaryData.filter((g) => keyFigureTopics(g.title, g.summary, g.content, g.tip, g.stat2026, g.example300).length > 0).length;
+    expect(shown).toBeGreaterThan(15);
+    expect(shown).toBeLessThan(glossaryData.length * 0.6);
   });
 });
 

@@ -18,6 +18,8 @@ export const seedCompanies: CompanyProfile[] = [
  logo: "🏢",
  description:
  "글로벌 반도체·모바일·가전 리더. DS(반도체) / DX(가전·모바일) 부문 운영, 임직원 약 13만명. 2026년 임금협약 타결(2026-05-27 조합원 투표 가결, 찬성 73.7% — Base-up 4.1% + 성과인상률 평균 2.1%)로 샐러리캡 전면 상향 — CL2 0.76→0.80억, CL3 1.03→1.10억, CL4 (개발 1.22억/비개발 1.20억) → 개발·비개발 통합 1.30억. 2025년 공시 평균 연봉은 약 1억 5,800만원.",
+ // 50%는 OPI 상한이다. 2026년분부터 DS부문에는 상한 없는 특별경영성과급이 따로 있다(한국경제 2026-05-21 https://www.hankyung.com/article/2026052102857)
+ incentiveCard: { sub: "OPI 기준, DS 특별분 별도" },
  salary: {
  // 2026-12-25: 네 구간을 아래 careerLevels(직급·연차별 표)의 같은 연차 평균으로 맞췄다. 종전 값(신입 5,600만 등)은 같은 쪽의
  // 직급표(CL2 1~2년차 7,200만)와 어긋났고 공시 평균(2025년 1억5,800만, 근속 13.7년)보다 크게 낮았다.
@@ -75,7 +77,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  label: "CL1-2 (3~4년차)",
- description: "CL1-1 이후 호봉 상승, CL2 진급 직전 구간",
+ description: "CL1-1 다음 단계",
  baseManwon: 4200,
  totalManwon: 5400,
  },
@@ -94,7 +96,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  label: "CL2 (3~4년차)",
- description: "사원 중반. 호봉 + Base-up 4.1% + 성과인상률 2.1% 누적",
+ description: "사원 중반. Base-up 4.1% + 성과인상률 2.1% 누적",
  baseManwon: 6000,
  totalManwon: 8100,
  },
@@ -164,7 +166,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  label: "CL4 (5년차+)",
- description: "수석부장. 2026 신규 샐러리캡 1.30억 도달 — 임원 진급 대기 구간",
+ description: "수석부장. 2026 신규 샐러리캡 1.30억 도달",
  baseManwon: 13000,
  totalManwon: 19500,
  isCapReached: true,
@@ -282,9 +284,10 @@ export const seedCompanies: CompanyProfile[] = [
  base: 100000000,
  incentive: { target: 50, max: 150, avgAmount: 87000000 },
  },
+ // 임원 합계 9억200만원 = 2025년 사업보고서 미등기임원 1인평균(203명, rcpNo=20260317000635). 기본급은 추정, 나머지를 성과급 칸에 둔다(2026-12-25 두 번째 확인 — 삼성전자만 공시값이라 두 회사 순서가 뒤집혀 있었다)
  executive: {
  base: 260000000,
- incentive: { target: 50, max: 50, avgAmount: 150000000 },
+ incentive: { target: 50, max: 50, avgAmount: 642000000 },
  },
  },
  // ─────────────────────────────────────────────────────────────
@@ -726,19 +729,19 @@ export const seedCompanies: CompanyProfile[] = [
  // 2026-12-25: 인센티브를 2024~2026년에 지급된 성과급 평균(연봉의 약 8%)으로 바로잡았다. 종전 28~33%는 호황기 값이었다.
  //   평균 362%(2024) · 50%(2025) · 75%(2026) → 162% ÷ 20 = 8.1%. 월 기본급은 LG전자 보도처럼 연봉의 1/20 로 봤다(이 회사 보도는 % 만 적는다).
  //   https://m.seoul.co.kr/news/2024/02/08/20240208500180 · https://tv.edaily.co.kr/News/NewsRead?NewsId=03922886645347240&Kind=257
- // base 는 네 구간 모두 종전 추정 그대로다. 보도된 대졸 초임은 2023년 5,100만원(핀포인트뉴스 https://www.pinpointnews.co.kr/news/articleView.html?idxno=186059)이고,
- //   초임이 같던 LG화학의 2023년 책임(9년차 이상) 초임이 7,250만원이라 6~10년차 기본급을 1억원 가까이로 올릴 근거가 없다.
- //   공시 평균 1억1,200만원(근속 8.2년)은 생산직과 경력 입사자를 포함한 전 직원 값이라 이 표의 근거로 쓰지 않았다. 6~10년차 추정(8,850만원)은 그보다 낮다
- //   (https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312000217).
+ // 신입 기본급은 보도된 대졸 초임(2023년 5,100만원, 핀포인트뉴스 https://www.pinpointnews.co.kr/news/articleView.html?idxno=186059)에 맞춘 종전 값 그대로다.
+ // 3~15년차 총액은 종전 추정(8,000만·1억700만·1억4,000만원)을 그대로 두고 성과급 몫만 8%로 나눴다 — 공시 평균 1억1,200만원(근속 8.2년, 성과급이 50%뿐이던 2025년)과 맞는 것이 이 총액이다
+ //   (https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312000217). 성과급만 줄여 6~10년차를 8,850만원으로 두면 공시보다 21% 낮아진다(2026-12-25 두 번째 확인에서 바로잡음).
  // 최고 지급률: 2022년분(2023년 2월 지급)이 평균 870%, 조직에 따라 최대 900% = 연봉의 45%다. 기본급은 연봉의 20분의 1이라고 같은 기사가 적는다
  //   (매일경제 2023-02-01 https://www.mk.co.kr/news/business/10626745). 종전 max 40 은 실제 지급보다 낮았다(2026-12-25).
  incentiveCard: { sub: "2022년분 지급 기준" },
  salary: {
  entry: { base: 53000000, incentive: { target: 20, max: 45, avgAmount: 4500000 }, signOn: 0 },
- junior: { base: 62000000, incentive: { target: 20, max: 45, avgAmount: 5000000 } },
- senior: { base: 82000000, incentive: { target: 20, max: 45, avgAmount: 6500000 } },
- lead: { base: 105000000, incentive: { target: 20, max: 45, avgAmount: 8500000 } },
- executive: { base: 190000000, incentive: { target: 40, max: 80, avgAmount: 80000000 } },
+ junior: { base: 74000000, incentive: { target: 20, max: 45, avgAmount: 6000000 } },
+ senior: { base: 99000000, incentive: { target: 20, max: 45, avgAmount: 8000000 } },
+ lead: { base: 129500000, incentive: { target: 20, max: 45, avgAmount: 10500000 } },
+ // 임원 합계 4억6,200만원 = 2025년 사업보고서 미등기임원 1인평균(114명, rcpNo=20260312000217). 기본급은 추정, 나머지를 성과급 칸에 둔다(2026-12-25 두 번째 확인 — 삼성전자만 공시값이라 두 회사 순서가 뒤집혀 있었다)
+ executive: { base: 190000000, incentive: { target: 40, max: 80, avgAmount: 272000000 } },
  },
  workLife: {
  weeklyHours: { contract: 40, real: 42 },
@@ -750,7 +753,7 @@ export const seedCompanies: CompanyProfile[] = [
  benefits: [
  { category: "financial", title: "복지 포인트", description: "네 가지 항목 중 골라 사용" },
  { category: "health", title: "의료비 지원", description: "본인·배우자·자녀·부모" },
- { category: "financial", title: "성과급 PS", description: "전년 실적 연동, 호황기 기본급 870% 사례", value: 6600000 },
+ { category: "financial", title: "성과급 PS", description: "전년 실적 연동, 호황기 기본급 870% 사례", value: 8000000 },
  { category: "family", title: "사택·기숙사", description: "공장 근무자 사택·기숙사, 오창·대전 신규 입사자 월세" },
  { category: "family", title: "학자금", description: "중·고·대학생 자녀" },
  ],

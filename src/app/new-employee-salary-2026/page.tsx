@@ -248,7 +248,7 @@ export default function NewEmployeeSalary2026Page() {
  { label: "대기업 신입 초봉 TOP 10", list: conglomerateTop, anchor: "conglomerate" },
  { label: "IT 유니콘 신입 초봉 TOP 10", list: unicornTop, anchor: "unicorn" },
  { label: `외국계 신입 초봉 TOP ${foreignTop.length}`, list: foreignTop, anchor: "foreign" },
- { label: "공공기관 신입 초임 TOP 10", list: publicTop, anchor: "public" },
+ { label: `공공기관 ${officialEntryPayById.size}곳 초임 TOP 10`, list: publicTop, anchor: "public" },
  ].map((cat) =>
  cat.list.length > 0 ? (
  <section key={cat.anchor} id={cat.anchor} className="mb-12">

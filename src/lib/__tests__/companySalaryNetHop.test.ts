@@ -131,7 +131,8 @@ describe("CompanySalaryTable 소스 — 높이 0 링크·계측 속성", () => {
     const table = src.slice(src.indexOf("<table "), src.indexOf("</table>"));
     expect(table).toMatch(/^<table className="[^"]*\bwhitespace-nowrap\b/);
     const heads = [...table.matchAll(/<th className="[^"]*">([^<]+)<\/th>/g)].map((m) => m[1]);
-    expect(heads).toEqual(["직급", "총 연봉", "월 실수령", "기본급", "인센티브", "주식보상 포함", "세금·4대보험", "연 실수령"]);
+    // 공시 초임이 있는 공공기관은 기본급 칸에 수당이 들어 있어 머리글이 다르다
+    expect(heads).toEqual(["직급", "총 연봉", "월 실수령", '{officialEntry ? "기본급·수당" : "기본급"}', "인센티브", "주식보상 포함", "세금·4대보험", "연 실수령"]);
     const values = ["row.name", "fmt(row.total)", "fmt(row.netMonthly)", "fmt(row.base)", "row.incentive > 0", "row.stock > 0", "fmt(row.totalDeduction)", "fmt(row.netAnnual)"];
     const at = values.map((value) => table.indexOf(value));
     expect(at.every((i) => i > 0)).toBe(true);

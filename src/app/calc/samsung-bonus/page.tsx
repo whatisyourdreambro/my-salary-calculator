@@ -851,7 +851,7 @@ export default function SamsungBonusCalculatorPage() {
                   </tr>
                   <tr className="border-b border-canvas-200/60 dark:border-canvas-800/60">
                     <td className="py-2 pr-3 font-bold">CL4 나고과</td>
-                    <td className="py-2 pr-3">부장·수석 중위 평가</td>
+                    <td className="py-2 pr-3">부장·수석 상위 평가</td>
                     <td className="py-2 pr-3 tabular-nums font-black text-electric">1.2배</td>
                     <td className="py-2">상위 30% (보도)</td>
                   </tr>

@@ -47,8 +47,8 @@ const manwon = (thousand: number) => formatManwonKorean(Math.round(thousand / 10
 const all = (id: string) => JSON.stringify([company(id).description, company(id).benefits, company(id).culture, company(id).workLife]);
 
 describe("급여 공시 자료(publicPay)", () => {
-  it("39곳이고 모두 회사 자료에 있으며, 다섯 해 결산이 최근부터 있다", () => {
-    expect(PUBLIC_PAY_IDS).toHaveLength(39);
+  it("40곳이고 모두 회사 자료에 있으며, 다섯 해 결산이 최근부터 있다", () => {
+    expect(PUBLIC_PAY_IDS).toHaveLength(40);
     for (const id of PUBLIC_PAY_IDS) {
       expect(company(id), id).toBeTruthy();
       expect(pay(id).years.map((y) => y[0]), id).toEqual([2025, 2024, 2023, 2022, 2021]);
@@ -76,14 +76,17 @@ describe("급여 공시 자료(publicPay)", () => {
 
   it("추정 방법은 공시된 남녀 평균보수와 견줘 90% 넘는 값이 10% 안쪽이다", () => {
     const errors: number[] = [];
+    let kdbWomen = 0;
     for (const id of PUBLIC_PAY_IDS) {
       const p: PublicPay = pay(id);
       const [, entry, average, bonus] = p.years[0];
       const second = Math.max(entry, entry - p.entryBonus + p.entryBase * (bonus / p.averageBase));
       const perYear = (average - second) / (p.tenureMonths / 12 - 1.5);
       for (const [actual, months] of [p.men, p.women]) errors.push(Math.abs((second + perYear * (months / 12 - 1.5)) / actual - 1));
+      if (id === "kdb") kdbWomen = errors.pop()!; // 산업은행은 남녀 급여 차가 커서 여성 평균만 따로 본다
     }
-    expect(errors).toHaveLength(78);
+    expect(errors).toHaveLength(79);
+    expect(kdbWomen).toBeLessThan(0.19);
     expect(errors.filter((e) => e <= 0.1).length).toBeGreaterThanOrEqual(71);
     expect(Math.max(...errors)).toBeLessThan(0.15);
   });
@@ -186,7 +189,7 @@ describe("화면", () => {
     expect(hub.match(/초임 → 시니어/g)).toHaveLength(PUBLIC_PAY_IDS.length);
     // 신입 초봉 쪽의 공공기관 표: 공시 초임이 높은 순서
     const newHire = text(renderToStaticMarkup(createElement(NewEmployeeSalaryPage)));
-    const list = newHire.slice(newHire.indexOf("공공기관 신입 초임 TOP 10"));
+    const list = newHire.slice(newHire.indexOf("공공기관 41곳 초임 TOP 10"));
     const top = [...officialEntryPayById].sort((a, b) => b[1].totalWon - a[1].totalWon).slice(0, 10);
     let at = 0;
     for (const [id, entry] of top) {

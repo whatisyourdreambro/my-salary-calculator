@@ -280,7 +280,7 @@ export default function CompanyCareerLevels({ company }: Props) {
                 시 OPI 0% 지급 사례 있음(DS 사업부 2023년분).
               </li>
               <li>
-                실제 연봉은 사업부·직무·고과·성과·연차별 호봉에 따라 차이
+                실제 연봉은 사업부·직무·고과·성과·연차에 따라 차이
                 가능. 보도값(머니투데이·아주경제·잡코리아 등)으로 보강.
               </li>
             </ul>

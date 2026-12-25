@@ -99,9 +99,9 @@ export const krCompanies_Batch9: CompanyProfile[] = [
         group: "L1 행원 → L2 책임자 → L3·L4 관리자 (2025년 공시 기준)",
         sourceUrl: "https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6155",
         promotionNote:
-          "대리까지 L1, 과장·차장 L2, 수석차장·팀장·부지점장 L3, 지점장 L4입니다. 계약직(평균 5,300만원)은 따로 셉니다. 신입 초봉은 공시하지 않고, 주요 시중은행은 성과급과 복지성 급여를 합쳐 6,500만~7,000만원 안팎이라고 2026년 5월 보도됐습니다.",
+          "대리 L1, 과장·차장 L2, 수석차장·팀장·부지점장 L3, 고참 지점장 L4이고 창구·사무직은 L0입니다(2019년 보도). 계약직(평균 5,300만원)은 따로 셉니다. 신입 초봉은 공시하지 않고, 주요 시중은행은 성과급과 복지성 급여를 합쳐 6,500만~7,000만원 안팎이라고 2026년 5월 보도됐습니다.",
         steps: [
-          { label: "행원 (L1, 행원·대리)", description: "남 9,000만원, 여 9,500만원", totalManwon: 9400 },
+          { label: "행원 (L0·L1)", description: "남 9,000만원, 여 9,500만원", totalManwon: 9400 },
           { label: "책임자 (L2, 과장·차장)", description: "남 1억4,500만원, 여 1억3,900만원", totalManwon: 14200 },
           { label: "관리자 이상 (L3·L4)", description: "남 1억9,300만원, 여 1억8,200만원", totalManwon: 18900 },
         ],

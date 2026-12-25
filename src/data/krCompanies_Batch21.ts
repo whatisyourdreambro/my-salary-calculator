@@ -46,13 +46,15 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     // 복지·성과급 제도: 회사 인사제도 안내 https://www.ips.co.kr/ko/careers/system.php , 해외 학회: 같은 사이트 조직문화 안내. 종전 복지포인트 연 120만원·검진 40만원은 근거가 없어 뺐다(2026-12-25).
     description: "CVD·ALD 반도체 증착 장비 전문기업. 삼성·SK하이닉스 등에 납품하는 코스닥 상장사.",
     incentiveCard: { sub: "연봉 대비 추정" },
-    // 2026-12-25 검토: 초임·성과급 지급률 보도가 없어 연봉표는 그대로 둔다. 공시 평균 8,600만원(근속 7.6년)은 설비 인력을 포함한 전 직원 값이고, 이 표는 그보다 높은 추정이다.
+    // 2026-12-25 두 번째 확인: 초임·성과급 지급률 보도가 없어 사업보고서에 맞춘 추정이다 — 6~10년차 8,500만원 = 2025년 1인 평균 8,554만원(근속 7.6년),
+    //   나머지는 남성 8,883만원(7.8년)·여성 6,332만원(6.1년) 사이의 기울기로 이었다. 종전 6~10년차 1억2,000만원은 공시 평균보다 40% 높았다.
+    //   임원 합계 2억6,400만원 = 같은 보고서의 미등기임원 1인평균(44명, rcpNo=20260316001453). 기본급은 추정, 나머지를 성과급 칸에 둔다.
     salary: {
-      entry: { base: 58000000, incentive: { target: 15, max: 40, avgAmount: 10000000 } },
-      junior: { base: 72000000, incentive: { target: 18, max: 45, avgAmount: 15000000 } },
-      senior: { base: 95000000, incentive: { target: 20, max: 50, avgAmount: 25000000 } },
-      lead: { base: 120000000, incentive: { target: 22, max: 55, avgAmount: 36000000 } },
-      executive: { base: 200000000, incentive: { target: 28, max: 70, avgAmount: 75000000 } },
+      entry: { base: 42000000, incentive: { target: 15, max: 40, avgAmount: 8000000 } },
+      junior: { base: 55000000, incentive: { target: 18, max: 45, avgAmount: 10000000 } },
+      senior: { base: 72000000, incentive: { target: 20, max: 50, avgAmount: 13000000 } },
+      lead: { base: 89000000, incentive: { target: 22, max: 55, avgAmount: 16000000 } },
+      executive: { base: 200000000, incentive: { target: 28, max: 70, avgAmount: 64000000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 47 },

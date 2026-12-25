@@ -33,7 +33,7 @@ export const companyPayPart06: CompanyPayPart = {
     points: [
       {
         title: "영업이익 10%를 똑같이 나누는 성과급",
-        text: "2022년부터 별도 기준 영업이익의 10%를 직급·보직·평가와 관계없이 전 직원에게 똑같이 나눕니다. 영업이익이 1조원을 넘어야 줍니다. 위 표의 직급별 인센티브는 이 제도를 반영하지 않은 자체 계산값입니다.",
+        text: "2022년부터 별도 기준 영업이익의 10%를 직급·보직·평가와 관계없이 전 직원에게 똑같이 나눕니다. 2025년 1차분은 한 사람에 957만원이었습니다. 위 표도 직급마다 1,000만원으로 두었습니다.",
       },
       {
         title: "신입 초봉",
@@ -53,7 +53,7 @@ export const companyPayPart06: CompanyPayPart = {
       },
     ],
     sources: [
-      { label: "이투데이 2026-05-25", url: "https://www.etoday.co.kr/news/view/2587285" },
+      { label: "조선일보 2025-12-01", url: "https://v.daum.net/v/20251201105100748" },
       { label: "헤럴드경제 2022-11-15", url: "https://biz.heraldcorp.com/article/3000795" },
       { label: "아이뉴스24 2026-10-16", url: "https://www.inews24.com/view/2015635" },
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001553" },
