@@ -321,19 +321,19 @@ const giftVsTransfer = `
 `;
 
 const familyTrust = `
-<p class="lead">가족 신탁은 본인 사망·치매 시 자산을 미리 정한 대로 관리·이전. 상속분쟁 예방 + 본인 의사 반영 + 세금 효율적 분배. 한국에서도 점차 활성화 중.</p>
+<p class="lead">가족 신탁은 본인 사망·치매 시 자산을 미리 정한 대로 관리·이전. 상속분쟁 예방 + 본인 의사 반영. 한국에서도 점차 활성화 중.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 가족 신탁 장점</h2>
 <ul class="space-y-2 mt-4">
 <li>· 본인 사후 자산 관리 의사 반영</li>
 <li>· 상속분쟁 예방</li>
 <li>· 치매·장애 시 본인 보호</li>
-<li>· 세금 분산 효과 가능</li>
+<li>· 받을 시기 지정 가능</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">⚠️ 단점</h2>
 <ul class="space-y-2 mt-4">
 <li>· 신탁 수수료 (연 0.5~1%)</li>
 <li>· 한국 신탁 제도 미성숙</li>
-<li>· 가족 합의 필수</li>
+<li>· 가족 다툼 가능</li>
 </ul>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/tools/real-estate/gift-tax" class="text-primary underline">증여세 계산</a></li></ul></div>
 `;

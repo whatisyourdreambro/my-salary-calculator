@@ -154,7 +154,7 @@ export default function GiftTaxPage() {
  <div className="p-5 bg-canvas border border-canvas rounded-xl flex gap-3 mb-8">
  <Info size={16} className="text-primary flex-shrink-0 mt-0.5" />
  <p className="text-xs text-muted-blue leading-relaxed">
- 증여 공제는 <strong>10년 합산</strong> 기준입니다. 10년 내 동일인으로부터 받은 증여액을 합산하여 계산합니다.
+ 증여 공제는 <strong>10년 합산</strong> 기준입니다. 10년 안에 받은 증여가 있으면 더해서 넣으세요.
  수증자가 미성년 직계비속이면 공제한도 2천만원이 적용됩니다.
  혼인신고일 전후 2년 또는 자녀 출생일부터 2년 내 직계존속에게서 받은 증여는 기본공제와 별도로 1억원(혼인·출산 통합 한도)이 추가 공제됩니다.
  신고기한(증여일이 속하는 달의 말일부터 3개월) 내 자진신고 시 산출세액의 3%가 공제됩니다.

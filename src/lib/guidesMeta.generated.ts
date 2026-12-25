@@ -4195,7 +4195,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 724
+  "contentChars": 712
  },
  {
   "slug": "annuity-retirement-order-2026",
