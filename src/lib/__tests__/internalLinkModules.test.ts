@@ -31,6 +31,9 @@ const MODULES: Record<string, string[]> = {
   "src/components/CompanySalaryTable.tsx": ["company-salary-net"],
   // 2026-10-09 삼성 DS 특별성과급 세부안 보도 요약 — calc/layout 맨 끝(모든 광고 아래), 새 글 링크 1개
   "src/components/CalcNewsNote.tsx": ["calc-news-note"],
+  // 2026-12-26 계산기별 글(CalcArticle, 광고 아래)과 회사 쪽의 성과급 한 문단
+  "src/components/calc-articles/ArticleBody.tsx": ["calc-article"],
+  "src/components/CompanyBonusLine.tsx": ["company-bonus-line"],
   // 2026-11-18 R5 AFTERADS(RL-29·RL-30, 10월 S18·CS-27 재착지) — calc/layout 의 CalcNewsNote 뒤·TopicNextSteps 앞(모든 광고 아래)
   // 페이지별 링크 줄과 같은 자리의 공식 기준표
   "src/components/CalcAfterAdsLink.tsx": ["calc-after-ads", "calc-after-ads-facts"],

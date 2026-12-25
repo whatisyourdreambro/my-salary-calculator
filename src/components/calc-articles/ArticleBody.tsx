@@ -1,0 +1,19 @@
+// 계산기 '마지막 광고 아래' 글의 겉모양 — 가이드 보강(GuideSupplement)과 같은 글 모양이다.
+// 표의 휴대폰용 클래스(ms-tight-table 등)는 html 에 미리 달아 둔다(calcArticles.test.ts 가 fitPhoneTables 결과와 같은지 본다).
+
+const PROSE_CLASS = `prose prose-lg max-w-none
+ prose-headings:font-bold prose-headings:tracking-tight prose-headings:scroll-mt-28
+ prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-6 prose-h2:pb-4 prose-h2:border-b prose-h2:border-border
+ prose-h3:text-xl prose-h3:mt-8 prose-h3:text-foreground
+ prose-p:text-muted-foreground prose-p:leading-8
+ prose-strong:text-foreground prose-strong:font-bold
+ prose-a:text-link prose-a:underline prose-a:underline-offset-4 prose-a:font-semibold
+ prose-ul:list-disc prose-ul:pl-6 prose-li:marker:text-link prose-table:text-sm`;
+
+export default function ArticleBody({ html }: { html: string }) {
+  return (
+    <section data-msy-module="calc-article" aria-label="자세한 설명" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+      <div className={PROSE_CLASS} dangerouslySetInnerHTML={{ __html: html }} />
+    </section>
+  );
+}
