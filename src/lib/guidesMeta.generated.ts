@@ -1050,7 +1050,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-01",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2801
+  "contentChars": 2805
  },
  {
   "slug": "career-change-mid-level",
@@ -3351,7 +3351,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 822
+  "contentChars": 820
  },
  {
   "slug": "child-gift-10year-rule-2026",
@@ -3574,7 +3574,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 894
+  "contentChars": 892
  },
  {
   "slug": "child-fund-gift-strategy-2026",
@@ -5297,7 +5297,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3973
+  "contentChars": 4030
  },
  {
   "slug": "hl-mando-salary-2026",

@@ -399,7 +399,7 @@ const burdenedGift = `
 <ul class="space-y-2 mt-4">
 <li>· 증여 부분: 10억 - 6억 = 4억 (증여세 약 6,000만원)</li>
 <li>· 양도 부분: 채무 인수 6억 (부모 양도세 발생)</li>
-<li>· <strong>단순 증여</strong> 10억일 때 증여세 2.25억 → <strong>부담부증여</strong>는 절반 이하</li>
+<li>· <strong>단순 증여</strong> 10억: 증여세 2.25억 → <strong>부담부증여</strong>는 절반 이하</li>
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">⚠️ 함정 — 자녀가 대출 상환 가능해야</h2>
@@ -930,7 +930,7 @@ const fundSellTiming = `
 <ul class="space-y-2 mt-4">
 <li>· <strong>국내 주식형</strong>: 매매차익 비과세, 배당 15.4% 분리</li>
 <li>· <strong>해외 주식형</strong>: 매매차익 15.4% 분리</li>
-<li>· <strong>채권형</strong>: 매매차익·분배금 15.4%</li>
+<li>· <strong>채권형</strong>: 차익·분배금 15.4%</li>
 <li>· <strong>혼합형</strong>: 자산 비율에 따라 다름</li>
 <li>· <strong>ETF</strong>: 국내 주식형 ETF만 주식과 동일</li>
 </ul>
