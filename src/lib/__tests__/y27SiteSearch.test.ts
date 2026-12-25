@@ -46,6 +46,26 @@ describe("사이트 검색 — 자연스러운 말", () => {
     (q) => expect(searchEntries(q, 8).length).toBeGreaterThanOrEqual(3),
   );
 
+  it.each([
+    ["TAI", "/calc/samsung-bonus"],
+    ["OPI", "/calc/samsung-bonus"],
+    ["PS", "/calc/sk-hynix-bonus"],
+    ["로또", "/lotto"],
+    ["신년운세", "/fun/fortune"],
+    ["설 상여금", "/calc/holiday-bonus"],
+  ])("짧은 말 '%s' → %s 가 첫 결과", (q, href) => {
+    expect(first(q)).toBe(href);
+  });
+
+  it("짧은 영문은 다른 낱말의 가운데에 걸리지 않는다", () => {
+    const hrefs = (q: string) => searchEntries(q, 10).map((e) => e.href);
+    expect(hrefs("TAI")).not.toContain("/salary-db/kt-research");
+    expect(hrefs("PS")).not.toContain("/salary-db/wonik-ips");
+    expect(hrefs("설 상여금")).not.toContain("/salary-db/hyundai-enc");
+    expect(first("KT")).toBe("/salary-db/kt");
+    expect(first("HMM")).toBe("/salary-db/hmm");
+  });
+
   it("뜻이 없는 글이면 결과도 없다", () => {
     for (const q of ["", "   ", "ㅁㄴㅇㄹ", "쀍쀍쀍", "%%%"]) expect(searchEntries(q), q).toEqual([]);
   });
@@ -92,7 +112,7 @@ describe("사이트 검색 — 금액", () => {
         if (href?.startsWith(prefix)) expect(set.has(href), `${q} → ${href}`).toBe(true);
       }
     }
-  });
+  }, 30_000); // 검색 1,100여 번 — 바쁜 CI 에서 기본 5초를 넘긴다
 });
 
 describe("목록 걸러내기(회사 목록·가이드·용어·Q&A·계산기 목록)", () => {

@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cloudDispatchApi, dispatchApprovedCloudRelease } from '../pages-cloud-dispatch.mjs';
 const commit = 'a'.repeat(40), prefix = '/repos/whatisyourdreambro/my-salary-calculator';
-function fixture({ enabled = 'true', main = commit, ambiguous = false, reserved = false, workflow = {} } = {}) {
+function fixture({ enabled = 'true', main = commit, ambiguous = false, reserved = false, workflow = {}, variable = {}, ref = {} } = {}) {
   const calls = [], receipts = []; let reservation = reserved;
   return { calls, receipts, deps: {
     api: async (resource, method = 'GET', body) => {
       calls.push({ resource, method, body });
       if (method === 'POST') { if (ambiguous) throw Error('timeout'); return null; }
-      if (resource.endsWith('/variables/PAGES_CLOUD_PUBLISH_ENABLED')) return { name: 'PAGES_CLOUD_PUBLISH_ENABLED', value: enabled };
-      if (resource.endsWith('/git/ref/heads/main')) return { ref: 'refs/heads/main', object: { type: 'commit', sha: main } };
+      if (resource.endsWith('/variables/PAGES_CLOUD_PUBLISH_ENABLED')) return { name: 'PAGES_CLOUD_PUBLISH_ENABLED', value: enabled, ...variable };
+      if (resource.endsWith('/git/ref/heads/main')) return { ref: 'refs/heads/main', object: { type: 'commit', sha: main }, ...ref };
       return { path: '.github/workflows/pages-publish.yml', state: 'active', ...workflow };
     },
     reserve: value => { assert.equal(reservation, false, 'Already attempted'); reservation = true; receipts.push(structuredClone(value)); },
@@ -28,7 +28,9 @@ test('approval dispatch reserves before one exact-SHA cloud handoff; queued is n
 });
 test('disabled, stale, duplicate or invalid article never dispatches', async () => {
   for (const options of [{ enabled: 'false' }, { main: 'b'.repeat(40) }, { reserved: true },
-    { workflow: { state: 'disabled_manually' } }, { workflow: { path: '.github/workflows/other.yml' } }]) {
+    { workflow: { state: 'disabled_manually' } }, { workflow: { path: '.github/workflows/other.yml' } },
+    // The approved SHA under another branch or as a tag, or the switch value of another variable, is not an approval of main.
+    { ref: { ref: 'refs/heads/other' } }, { ref: { object: { type: 'tag', sha: commit } } }, { variable: { name: 'OTHER' } }]) {
     const f = fixture(options); await assert.rejects(dispatchApprovedCloudRelease({ commit }, f.deps));
     assert.equal(f.calls.some(x => x.method === 'POST'), false);
   }
@@ -50,6 +52,12 @@ test('API credential remains only in request header, redirects rejected and othe
   assert.equal(seen[0].options.headers.Authorization, 'Bearer fixture-only');
   await assert.rejects(api(prefix + '/git/refs/heads/main', 'POST', {})); assert.equal(seen.length, 1);
 });
+test('without a receipt writer nothing is read or sent, so a sent dispatch always leaves a record', async () => {
+  for (const missing of ['reserve', 'persist']) {
+    const f = fixture(); await assert.rejects(dispatchApprovedCloudRelease({ commit }, { ...f.deps, [missing]: undefined }));
+    assert.deepEqual(f.calls, []); assert.deepEqual(f.receipts, []);
+  }
+});
 test('the client sends the one allowed dispatch as a POST and accepts only its empty 204 answer', async () => {
   const dispatches = prefix + '/actions/workflows/pages-publish.yml/dispatches', body = { ref: 'main', inputs: { approved_commit: commit } };
   const seen = []; let status = 204;
@@ -65,6 +73,9 @@ test('the client sends the one allowed dispatch as a POST and accepts only its e
   // Another repository, a header break or a fragment never reaches GitHub.
   for (const resource of ['/repos/other/repo/git/ref/heads/main', prefix + '/a\r\nb', prefix + '/a#b']) await assert.rejects(api(resource));
   assert.equal(seen.length, 5);
+  const sized = length => cloudDispatchApi({ env: { GITHUB_TOKEN: 'fixture-only' }, fetchFn: async () => new Response('1'.padEnd(length)) });
+  assert.equal(await sized(1_999_999)(prefix + '/git/ref/heads/main'), 1);
+  await assert.rejects(sized(2_000_000)(prefix + '/git/ref/heads/main'), /too large/);
 });
 test('without a token variable the stored Git credential is used without a prompt; an unusable one stops before any request', async () => {
   const asked = []; let requests = 0;

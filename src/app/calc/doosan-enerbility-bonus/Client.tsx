@@ -35,7 +35,7 @@ const SCENARIOS = [
 ] as const;
 
 const DEFAULT_ANNUAL_MANWON = 8_000; // 연봉 8,000만원 (FY2025 평균 1억원보다 보수적)
-const DEFAULT_BASIC_MANWON = 400; // 월 기본급 400만원
+const DEFAULT_BASIC_MANWON = 420; // 월 기본급 420만원 — 두 보도(2025년 재원 연봉의 약 27%, 상한 기본급의 530%)가 함께 맞으려면 연봉 8,000만원의 기본급은 408만원 이상이다
 
 export default function DoosanEnerbilityBonusClient() {
   const [scenarioId, setScenarioId] =

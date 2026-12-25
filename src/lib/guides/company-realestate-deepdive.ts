@@ -23,7 +23,7 @@ export const companyRealEstateGuides = [
 <thead><tr><th>구분</th><th>대기업</th><th>중견기업</th><th>스타트업 B+</th></tr></thead>
 <tbody>
 <tr><td>신입 영끌</td><td>5,000~7,000만</td><td>3,500~5,000만</td><td>4,500~6,500만</td></tr>
-<tr><td>5년차 추정</td><td>7,500~1억</td><td>5,500~7,500만</td><td>6,500~1억 + 옵션</td></tr>
+<tr><td>5년차 추정</td><td>0.75~1억</td><td>5,500~7,500만</td><td>0.65~1억 + 옵션</td></tr>
 <tr><td>승진 속도</td><td>느림 (체계)</td><td>빠름</td><td>매우 빠름</td></tr>
 <tr><td>안정성</td><td>매우 높음</td><td>중간</td><td>낮음 (회사 폐업 리스크)</td></tr>
 <tr><td>학습 속도</td><td>느림 (분업)</td><td>중간</td><td>매우 빠름 (멀티)</td></tr>
@@ -209,7 +209,7 @@ export const companyRealEstateGuides = [
 <tr><td>한전·KBS·코레일</td><td>7,500~8,500만</td><td>1.0~1.2억</td></tr>
 <tr><td>금감원·한국은행</td><td>1.0~1.2억</td><td>1.5억+</td></tr>
 <tr><td>주요 사기업 대기업</td><td>9,000만~1.3억</td><td>1.2~1.8억 (또는 정체)</td></tr>
-<tr><td>중견기업</td><td>6,000~8,000만</td><td>8,000~1.2억</td></tr>
+<tr><td>중견기업</td><td>6,000~8,000만</td><td>0.8~1.2억</td></tr>
 </tbody>
 </table>
 </div>

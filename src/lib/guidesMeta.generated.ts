@@ -189,7 +189,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 200000,
   "lang": "ko",
-  "contentChars": 5430
+  "contentChars": 5427
  },
  {
   "slug": "comprehensive-income-tax",
@@ -254,7 +254,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 60000,
   "lang": "ko",
-  "contentChars": 5026
+  "contentChars": 5027
  },
  {
   "slug": "cash-receipt-guide",
@@ -1067,7 +1067,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2829
+  "contentChars": 2827
  },
  {
   "slug": "isa-vs-pension-savings",
@@ -1206,7 +1206,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-22",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2630
+  "contentChars": 2628
  },
  {
   "slug": "foreign-company-korea-2026",
@@ -1241,7 +1241,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2134
+  "contentChars": 2132
  },
  {
   "slug": "industry-best-jobs-2026",
@@ -2311,7 +2311,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3025
+  "contentChars": 3031
  },
  {
   "slug": "etf-beginner",
@@ -5593,6 +5593,6 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 12008
+  "contentChars": 11995
  }
 ];

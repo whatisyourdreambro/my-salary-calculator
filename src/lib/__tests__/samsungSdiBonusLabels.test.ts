@@ -35,10 +35,12 @@ describe("입력 칸이 카드 밖으로 넘치지 않는다 — min-w-0 (calc-0
 });
 
 describe("삼성디스플레이 상반기 TAI 입력 칸 안내 — 2026 상반기 확정치 (calc-04-F08, 더 짧은 글)", () => {
-  it("2025 전망 대신 2026 상반기 대형 75%·중소형 100%, 기본값 50% 는 그대로", () => {
+  it("2025 전망 대신 2026 상반기 대형 75%·중소형 100%, 첫 결과도 근거 없는 50% 대신 보도된 75%", () => {
     expect(display.client).toContain('note="2026 상반기: 대형 75%·중소형 100% 확정 (뉴스핌·헤럴드경제 2026-07-06)"');
     expect(display.client).not.toContain("2025 상반기 확정치 보도 미확보");
-    expect(display.client).toContain("const [taiH1Percent, setTaiH1Percent] = useState(50);");
+    expect(display.client).toContain("const [taiH1Percent, setTaiH1Percent] = useState(75);");
+    // 예시 표도 같은 75%: 8,000만원 → 2,880 + 400 × 0.75 × 2 = 3,480만원
+    expect(read("src/app/calc/samsung-display-bonus/page.tsx")).toContain("3,480만원");
   });
 });
 

@@ -70,11 +70,12 @@ function gateFixture(change = {}) {
     actor: { login: OWNER }, triggering_actor: { login: OWNER }, ...change.approval };
   const get = async resource => {
     calls.push(resource);
-    if (resource.endsWith('/git/ref/heads/main')) return { ref: 'refs/heads/main', object: { type: 'commit', sha: change.main ?? COMMIT } };
+    if (resource.endsWith('/git/ref/heads/main')) return { ref: 'refs/heads/main', object: { type: 'commit', sha: change.main ?? COMMIT }, ...change.mainRef };
     if (resource.endsWith(`/git/ref/heads/${CLOUD_BUILD_BRANCH}`)) return { object: { sha: change.branch ?? COMMIT } };
-    if (resource.endsWith('/actions/workflows/ci.yml')) return { id: 1, path: '.github/workflows/ci.yml', state: 'active' };
-    if (resource.endsWith('/actions/workflows/pages-publish.yml')) return { id: 2, path: '.github/workflows/pages-publish.yml', state: 'active' };
-    if (resource.includes('/actions/workflows/1/runs?')) return { total_count: change.ciTotal ?? 1, workflow_runs: [ci] };
+    if (resource.endsWith('/actions/workflows/ci.yml')) return { id: 1, path: '.github/workflows/ci.yml', state: 'active', ...change.ciWorkflow };
+    if (resource.endsWith('/actions/workflows/pages-publish.yml')) return { id: 2, path: '.github/workflows/pages-publish.yml', state: 'active', ...change.publisherWorkflow };
+    if (resource.includes('/actions/workflows/1/runs?')) return { total_count: change.ciTotal ?? 1,
+      workflow_runs: change.laterCi ? [ci, { ...ci, id: 12, ...change.laterCi }] : [ci] };
     if (resource.includes('/actions/runs/10/jobs?')) {
       const job = { id: 11, run_id: 10, head_sha: COMMIT, name: 'verify', status: 'completed', conclusion: 'success', ...change.job };
       return { total_count: change.jobTotal ?? 1, jobs: change.secondJob ? [job, { ...job, id: 12 }] : [job] };
@@ -179,7 +180,11 @@ test('public gate links one owner dispatch to exact main CI verify and productio
     { ci: { head_branch: 'other' } }, { ci: { event: 'pull_request' } }, { ci: { workflow_id: 3 } }, { ciTotal: 101 },
     { secondJob: true }, { job: { status: 'in_progress' } }, { job: { id: 0 } }, { jobTotal: 101 }, { approvalTotal: 101 },
     { approval: { head_branch: 'other' } }, { approval: { head_repository: { full_name: 'other/repo' } } },
-    { approval: { workflow_id: 3 } }, { approval: { conclusion: 'cancelled' } }, { approval: { id: 0 } }])
+    { approval: { workflow_id: 3 } }, { approval: { conclusion: 'cancelled' } }, { approval: { id: 0 } },
+    // A later failed CI run of the same commit outweighs the earlier green one; a tag or another ref with the approved SHA
+    // is not main; a switched-off or renamed workflow gives no approval.
+    { laterCi: { conclusion: 'failure' } }, { mainRef: { ref: 'refs/heads/other' } }, { mainRef: { object: { type: 'tag', sha: COMMIT } } },
+    ...['ciWorkflow', 'publisherWorkflow'].flatMap(name => [{ state: 'disabled_manually' }, { path: '.github/workflows/other.yml' }, { id: 0 }].map(part => ({ [name]: part })))])
     await assert.rejects(verifyCloudBuildApproval(COMMIT, gateFixture(change).get));
 });
 

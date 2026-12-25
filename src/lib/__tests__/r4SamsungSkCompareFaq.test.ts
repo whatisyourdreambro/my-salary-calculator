@@ -15,7 +15,7 @@ describe("삼성 성과급 SK 비교 FAQ — 9/16 가결안 지급 구조 (CB-11
   it("이연분 조기 지급과 2026년분 새 구조를 말하고, 종전 '2년에 걸쳐 이연 지급됩니다'는 없다", () => {
     const i = faq.indexOf('question: "SK하이닉스 성과급과 어떻게 다른가요?"');
     const answer = faq.slice(i, faq.indexOf("},", i));
-    expect(answer).toContain("이연분 20%도 2026년 안에 앞당겨 지급하기로 했고");
+    expect(answer).toContain("이연분 20%도 2026년 9월 22일 앞당겨 지급했고(아이뉴스24 2026-09-29)");
     expect(answer).toContain("당해 현금 50%+자사주 30%, 1·2년 후 자사주 10%씩");
     expect(answer).not.toContain("20%는 2년에 걸쳐 이연 지급됩니다");
   });

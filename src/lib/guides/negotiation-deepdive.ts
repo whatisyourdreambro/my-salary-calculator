@@ -436,7 +436,7 @@ export const negotiationGuides = [
 <thead><tr><th>직급</th><th>경력 (년차)</th><th>연봉 범위 (영끌)</th></tr></thead>
 <tbody>
 <tr><td>주니어</td><td>1~3</td><td>5,500~7,500만</td></tr>
-<tr><td>시니어</td><td>4~7</td><td>8,000~1.2억</td></tr>
+<tr><td>시니어</td><td>4~7</td><td>0.8~1.2억</td></tr>
 <tr><td>리드 (Tech Lead/PM)</td><td>7~10</td><td>1.2~1.8억</td></tr>
 <tr><td>스태프/프린시플</td><td>10~13</td><td>1.5~2.5억</td></tr>
 <tr><td>VP/Director</td><td>13~</td><td>2~5억+</td></tr>

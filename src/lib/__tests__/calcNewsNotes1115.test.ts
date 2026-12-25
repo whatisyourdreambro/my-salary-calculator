@@ -41,7 +41,7 @@ describe("삼성바이오로직스 보도 요약 (아시아경제·재경일보 
   const route = "/calc/samsung-biologics-bonus";
   it("교섭 재개 결과·회사 제안·쟁점·부분파업 일정은 매체·날짜를 붙인 보도 문장", () => {
     const item = calcNewsNoteFor(route)!;
-    expect(item.title).toBe("임금·성과급 교섭과 부분파업 — 2026년 11월 17일 언론 보도 기준");
+    expect(item.title).toBe("임금·성과급 교섭과 부분파업 — 2026년 12월 4일까지 언론 보도 기준");
     expect(item.points[0]).toMatch(/^아시아경제·재경일보 2026년 11월 17일 보도에 따르면/);
     for (const s of ["11월 17일 교섭을 다시 열었지만 합의하지 못했습니다", "평균 6.2% 인상을 임금협약 체결 전에 먼저 적용", "12월 급여부터", "받아들이지 않겠다는 입장"]) {
       expect(item.points[0]).toContain(s);
@@ -63,7 +63,7 @@ describe("삼성바이오로직스 보도 요약 (아시아경제·재경일보 
   });
 
   it("협약 체결 여부는 날짜를 박아 쓰고 예측하지 않는다", () => {
-    expect(text(route)).toContain("2026년 11월 17일 보도 기준 임금협약은 체결되지 않았습니다");
+    expect(text(route)).toContain("그 뒤 타결 보도는 2026년 12월 25일까지 확인되지 않았습니다");
     expect(text(route)).not.toMatch(PROMISE);
   });
 });

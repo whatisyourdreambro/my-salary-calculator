@@ -23,7 +23,7 @@ import FavoritesButton from "@/components/FavoritesButton";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
-import { formatManwonKorean } from "@/lib/manwonFormat";
+import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
 
 // 원 → "7,200만원"·"1억 6,000만원" (다섯 자리 만원은 읽기 어렵다)
 const formatMoney = (val: number) => formatManwonKorean(val / 10000);
@@ -137,7 +137,7 @@ export default function CompanyDetailClient({ company, summary }: {
  <StatCard
  icon={DollarSign}
  label="신입 총보상 추정"
- value={formatMoney(company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0))}
+ value={formatManwonShort((company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0)) / 10000)}
  sub="기본급 + 평균 인센티브 추정"
  color="text-primary"
  />

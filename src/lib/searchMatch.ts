@@ -86,7 +86,7 @@ export function scoreSearch(doc: SearchDoc, whole: string, tokens: readonly stri
     const joined = rest.join("");
     if (asked && joined) {
       const exact = doc.name === joined || doc.words.includes(joined);
-      const near = doc.name.startsWith(joined) || rest.every((t) => doc.name!.includes(t) || inWords(t, doc.words));
+      const near = doc.name.startsWith(joined) || rest.every((t) => t.length > 1 && (doc.name!.includes(t) || inWords(t, doc.words)));
       // 성과급은 계산기가, 순위는 순위표가 먼저 — 이 말이 섞이면 이름 쪽을 그 뒤로 둔다
       const elsewhere = tokens.some((t) => BONUS.has(t) || t === "순위");
       if (exact) return elsewhere ? 57 : 95;

@@ -92,7 +92,7 @@ export default function RegionIndexPage() {
             </div>
             <div>
               <span className="text-electric text-2xl font-black">{lowest.salary.overall.toLocaleString("ko-KR")}</span>
-              <span className="ml-1">만원 비교 기준 가정</span>
+              <span className="ml-1">만원 최저 참고값</span>
             </div>
           </div>
         </div>
@@ -219,7 +219,7 @@ export default function RegionIndexPage() {
           </h2>
           <div className="prose prose-slate dark:prose-invert max-w-none text-sm leading-7 text-muted-blue dark:text-canvas-300">
             <p>
-              이 페이지의 자체 참고 자료에서 여의도({manwon("yeouido")}만원)는 비교 기준 가정({lowest.salary.overall.toLocaleString("ko-KR")}만원)의 두 배를 넘습니다.
+              이 페이지의 자체 참고 자료에서 여의도({manwon("yeouido")}만원)는 최저 참고값({lowest.salary.overall.toLocaleString("ko-KR")}만원)의 두 배를 넘습니다.
               판교({manwon("pangyo")}만원)와 인천({manwon("incheon")}만원)도 자료 내 차이가 있지만,
               지역만으로 개인 연봉이 정해지는 것은 아닙니다.
             </p>

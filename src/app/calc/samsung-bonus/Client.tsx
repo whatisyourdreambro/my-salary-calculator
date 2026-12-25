@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect, useDeferredValue, useId } from "react";
+import { Fragment, useState, useMemo, useEffect, useDeferredValue, useId } from "react";
 import dynamic from "next/dynamic";
 import Link from "@/components/AppLink";
 import ResultSharePanel from "@/components/ResultSharePanel";
@@ -568,7 +568,7 @@ export default function SamsungBonusClient() {
                   <li>
                     메모리 <strong>1.0</strong> · 공통 <strong>0.55</strong> ·
                     파운드리·LSI <strong>0.05</strong> → 350조 입력 시 약
-                    858/579/269% (사이트 추정값)
+                    859/579/269% (사이트 추정값)
                   </li>
                   <li>
                     보도된 합의는 <strong>1.0 / 0.7 / 0.0</strong> — 위 값으로 직접
@@ -936,7 +936,7 @@ function MySalaryCalculator({
                       : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
                   }`}
                 >
-                  {(v / 10000).toLocaleString("ko-KR")}만
+                  {v >= 100_000_000 ? `${v / 100_000_000}억` : `${(v / 10000).toLocaleString("ko-KR")}만`}
                 </button>
               );
             })}
@@ -991,7 +991,15 @@ function MySalaryCalculator({
                   }}
                 >
                   {active && <Check size={12} aria-hidden />}
-                  {d.label}
+                  {/* "파운드리·시스템LSI"는 가운뎃점에서만 줄을 바꾼다 */}
+                  <span>
+                    {d.label.split("·").map((part, i) => (
+                      <Fragment key={part}>
+                        {i > 0 && <>·<wbr /></>}
+                        <span className="whitespace-nowrap">{part}</span>
+                      </Fragment>
+                    ))}
+                  </span>
                 </button>
               );
             })}

@@ -24,13 +24,15 @@ function fmt(n: number) {
   return Math.round(n).toLocaleString("ko-KR");
 }
 
+// 만원 단위 반올림 — 버리면 공제 32만원·실수령 117만원처럼 둘을 더해도 성과급 150만원이 안 된다
 function toEok(n: number): string {
-  if (n >= 100_000_000) {
-    const eok = Math.floor(n / 100_000_000);
-    const man = Math.floor((n % 100_000_000) / 10_000);
+  if (n >= 10_000) {
+    const total = Math.round(n / 10_000);
+    const eok = Math.floor(total / 10_000);
+    const man = total % 10_000;
+    if (eok === 0) return `${man.toLocaleString("ko-KR")}만원`;
     return man > 0 ? `${eok}억 ${man.toLocaleString("ko-KR")}만원` : `${eok}억원`;
   }
-  if (n >= 10_000) return `${Math.floor(n / 10_000).toLocaleString("ko-KR")}만원`;
   return `${n.toLocaleString("ko-KR")}원`;
 }
 

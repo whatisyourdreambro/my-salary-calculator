@@ -66,7 +66,7 @@ describe("SK하이닉스 2022년 실적분 PS 820%(회사 인용 보도 기준)"
     const sk = BONUS_PROFILES.find((p) => p.calcSlug === "sk-hynix-bonus")!;
     const pay2023 = sk.payouts.find((p) => p.year === 2023 && p.scheme === "PS")!;
     expect(pay2023.percentOfBase).toBe(820);
-    expect(pay2023.source).toBe("회사 인용 보도 (psData.ts PS_HISTORY)");
+    expect(pay2023.source).toBe("회사 인용 보도");
     // /insights 표(광고 위) 줄 수 불변 — 옛 출처 문구와 같은 음절 구조
     expect(syllables("회사 인용 보도")).toEqual(syllables("공개 보도 수치"));
   });

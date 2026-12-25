@@ -73,7 +73,7 @@ const COMPANY_BONUS_MAP: Record<
   "lg-chem": {
     calc: "/calc/lg-chem-bonus",
     label: "LG화학 성과급 계산기",
-    desc: "PS(0~850%) + PI(고정 200%) 사업부별",
+    desc: "PS(0~850%) + PI(가정 200%) 사업부별",
   },
   celltrion: {
     calc: "/calc/celltrion-bonus",

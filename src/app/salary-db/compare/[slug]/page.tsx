@@ -113,10 +113,10 @@ function overallGapText(a: CompanyProfile, b: CompanyProfile): string {
   if (diffs.length === 0) return "직급별 격차가 제한적입니다";
   const avg = diffs.reduce((x, y) => x + y, 0) / diffs.length;
   const abs = Math.abs(Math.round(avg));
-  if (abs === 0) return `${josa(a.name.ko, "과/와")} ${josa(b.name.ko, "은/는")} 직급 전체 평균 연봉이 거의 같은 수준`;
-  if (abs < 3) return `${josa(a.name.ko, "과/와")} ${josa(b.name.ko, "은/는")} 직급별 평균 격차가 ${abs}% 이내로 거의 동등한 수준`;
-  if (avg > 0) return `직급 전반에 걸쳐 ${josa(a.name.ko, "이/가")} 평균 약 ${abs}% 높은 보상 수준`;
-  return `직급 전반에 걸쳐 ${josa(a.name.ko, "은/는")} ${b.name.ko} 대비 평균 약 ${abs}% 낮은 보상 수준`;
+  // 2026-12-25: "…보상 수준."처럼 끊기던 문장을 맺었다. 모두 종전보다 짧다(광고 위)
+  if (abs === 0) return "직급 전체 평균 연봉은 거의 같습니다";
+  if (abs < 3) return `직급 전체 평균 격차는 ${abs}% 이내로 거의 같습니다`;
+  return `직급 전체로는 ${josa(a.name.ko, "이/가")} 평균 약 ${abs}% ${avg > 0 ? "높습니다" : "낮습니다"}`;
 }
 
 /** 인센티브 비중 차이 분석. */
@@ -355,6 +355,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
   const bSenior = levelTotal(b, "senior");
   const entryWinner = aEntry >= bEntry ? a : b;
   const seniorWinner = aSenior >= bSenior ? a : b;
+  /** 신입과 시니어 모두 같은 회사가 높은가(동률 없음) */
+  const sameWinner = aEntry !== bEntry && aSenior !== bSenior && entryWinner.id === seniorWinner.id;
   const aIndustry = industryLabelKo(a.industry);
   const bIndustry = industryLabelKo(b.industry);
   // 원문이 달라도('건설'·'엔지니어링') 화면 라벨이 같으면 같은 업종 — '건설·부동산과 건설·부동산 업종에 속한'이 되지 않게
@@ -486,20 +488,30 @@ export default async function ComparePage({ params: pendingParams }: Props) {
           나란히 비교합니다.{" "}
           {/* 종전에는 동률일 때도 한쪽을 "더 높으며"로 단정해, 표에 같은 숫자가
               찍힌 비교 페이지 72곳이 본문과 모순됐다 (2026-09-06 전수검사). */}
-          {aEntry === bEntry ? (
-            <>신입 영끌 연봉은 두 회사가 같고, </>
-          ) : (
+          {sameWinner ? (
+            // 둘 다 같은 회사가 높으면 한 문장으로 — 회사 이름을 두 번 되풀이하던 문장보다 늘 짧다(2026-12-25)
             <>
-              신입 영끌 연봉 기준{" "}
-              <strong className="text-electric">{entryWinner.name.ko}</strong>{josaParticle(entryWinner.name.ko, "이/가")} 더 높으며,{" "}
+              신입·시니어 영끌 연봉 모두{" "}
+              <strong className="text-electric">{entryWinner.name.ko}</strong>{josaParticle(entryWinner.name.ko, "이/가")} 더 높습니다.
             </>
-          )}
-          {aSenior === bSenior ? (
-            <>시니어 기준도 동일합니다.</>
           ) : (
             <>
-              시니어 기준으로는{" "}
-              <strong className="text-electric">{seniorWinner.name.ko}</strong>{josaParticle(seniorWinner.name.ko, "이/가")} 앞섭니다.
+              {aEntry === bEntry ? (
+                <>{aSenior === bSenior ? "신입 영끌 연봉이 같고 " : "신입 영끌 연봉은 두 회사가 같고, "}</>
+              ) : (
+                <>
+                  신입 영끌 연봉 기준{" "}
+                  <strong className="text-electric">{entryWinner.name.ko}</strong>{josaParticle(entryWinner.name.ko, "이/가")} 더 높으며,{" "}
+                </>
+              )}
+              {aSenior === bSenior ? (
+                <>시니어 기준도 동일합니다.</>
+              ) : (
+                <>
+                  시니어 기준으로는{" "}
+                  <strong className="text-electric">{seniorWinner.name.ko}</strong>{josaParticle(seniorWinner.name.ko, "이/가")} 앞섭니다.
+                </>
+              )}
             </>
           )}{" "}
           {overallGapText(a, b)}.

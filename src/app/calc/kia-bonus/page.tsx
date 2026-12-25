@@ -173,7 +173,7 @@ export default function KiaBonusPage() {
                 <ul className="space-y-1 text-sm leading-relaxed">
                   <li>• 기본급 월 10만원 인상 (호봉승급 포함)</li>
                   <li>• 경영성과금 <strong>350% + 700만원</strong></li>
-                  <li>• 생산판매 격려금 <strong>100% + 400만원</strong></li>
+                  <li>• 생산판매 격려금 <strong>100% + 380만원</strong></li>
                   <li>• World Car 격려금 <strong>500만원</strong></li>
                   <li>• 무상주 <strong>53주</strong></li>
                   <li>• 전통시장 상품권 <strong>20만원</strong></li>

@@ -230,6 +230,8 @@ describe("다음 링크 중복 제거 (S2-3) — 표본 페이지", () => {
     expect(at, `${file} ${open}`).toBeGreaterThan(-1);
     const tag = src.slice(at, src.indexOf("/>", at));
     expect(tag).toContain(exclude);
+    // 표본은 4개(RELATED_LIMIT)로 계산한다 — 페이지가 다른 개수를 넘기면 광고 위 블록 높이가 달라진다
+    expect(tag.replace(`limit={${RELATED_LIMIT}}`, "")).not.toMatch(/\blimit=/);
     expect(src.split("<RelatedCalculators ")).toHaveLength(2);
   });
 
@@ -259,6 +261,8 @@ describe("다음 링크 중복 제거 (S2-3) — 표본 페이지", () => {
     // page.tsx 의 가드 (source scan)
     const src = readFileSync(resolve(process.cwd(), "src/app/calc/[slug]/page.tsx"), "utf8");
     expect(src).toContain("...(nextActionCategory ? nextActionHrefs(nextActionCategory, `/calc/${calc.slug}`) : []),");
+    // 같은 제외 목록에 결과 핀·관련 카드도 들어 있다 — 빠지면 바로 위 카드와 같은 링크가 되풀이된다
+    expect(src.replace(/\s+/g, " ")).toContain("const relatedExclude = [ ...calcPinHrefs(clientCalc), ");
     expect(src).not.toMatch(/\.\.\.nextActionHrefs\(nextActionCategory,/);
   });
 

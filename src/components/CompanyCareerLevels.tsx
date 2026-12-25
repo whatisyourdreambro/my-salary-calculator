@@ -122,13 +122,13 @@ export default function CompanyCareerLevels({ company }: Props) {
               <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-canvas-deep text-left">
-                    <th className="py-3 pr-4 font-bold text-faint text-xs uppercase tracking-wider">
+                    <th className="whitespace-nowrap py-3 pl-2 pr-2 font-bold text-faint text-xs uppercase tracking-wider sm:px-4">
                       직급·연차
                     </th>
-                    <th className="py-3 pr-4 font-bold text-faint text-xs uppercase tracking-wider text-right">
+                    <th className="whitespace-nowrap py-3 px-2 font-bold text-faint text-xs uppercase tracking-wider text-right sm:px-4">
                       base(계약)
                     </th>
-                    <th className="py-3 pr-4 font-bold text-faint text-xs uppercase tracking-wider text-right">
+                    <th className="whitespace-nowrap py-3 px-2 font-bold text-faint text-xs uppercase tracking-wider text-right sm:px-4">
                       영끌(평균)
                     </th>
                     <th className="py-3 font-bold text-faint text-xs uppercase tracking-wider hidden md:table-cell">
@@ -138,14 +138,14 @@ export default function CompanyCareerLevels({ company }: Props) {
                 </thead>
                 <tbody>
                   {group.steps.map((step) => {
-                    // 아래에 설명 줄이 붙는 좁은 화면에서는 금액과 설명이 한 묶음으로 보이게 아래 여백을 줄인다
-                    const pad = step.description ? "pt-3 pb-1 md:pb-3" : "py-3";
+                    // 아래에 설명 줄이 붙는 좁은 화면에서는 금액과 설명이 한 묶음으로 보이게 아래 여백을 줄이고 줄을 긋지 않는다
+                    const pad = step.description ? "border-b-0 pt-3 pb-1 md:border-b md:pb-3" : "py-3";
                     return (
                     <Fragment key={step.label}>
                     <tr
                       className={`border-canvas-deep/60 align-top md:border-b md:last:border-0${step.description ? "" : " border-b last:border-0"}`}
                     >
-                      <td className={`${pad} pr-2 font-bold sm:pr-4 sm:whitespace-nowrap`}>
+                      <td className={`${pad} px-2 font-bold sm:px-4 sm:whitespace-nowrap`}>
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="whitespace-nowrap">{step.label}</span>
                           {step.isCapReached && (
@@ -155,10 +155,10 @@ export default function CompanyCareerLevels({ company }: Props) {
                           )}
                         </div>
                       </td>
-                      <td className={`whitespace-nowrap ${pad} pr-2 text-right tabular-nums font-semibold sm:pr-4`}>
+                      <td className={`whitespace-nowrap ${pad} px-2 text-right tabular-nums font-semibold sm:px-4`}>
                         {typeof step.baseManwon === "number" ? fmt(step.baseManwon) : "—"}
                       </td>
-                      <td className={`whitespace-nowrap ${pad} text-right tabular-nums font-bold text-primary sm:pr-4`}>
+                      <td className={`whitespace-nowrap ${pad} px-2 text-right tabular-nums font-bold text-primary sm:px-4`}>
                         {step.totalManwon ? fmt(step.totalManwon) : "—"}
                       </td>
                       <td className="py-3 text-xs text-faint hidden md:table-cell leading-relaxed">
@@ -168,7 +168,7 @@ export default function CompanyCareerLevels({ company }: Props) {
                     {/* 휴대폰·좁은 화면: 설명은 금액 줄 아래에 표 너비로 — 첫 열에 넣으면 영끌 금액이 화면 밖으로 밀리거나 표가 아주 길어진다(2026-12-25) */}
                     {step.description && (
                       <tr className="border-b border-canvas-deep/60 last:border-0 md:hidden">
-                        <td colSpan={3} className="pb-3 text-xs text-faint leading-relaxed">
+                        <td colSpan={3} className="px-2 pt-0 pb-3 text-xs text-faint leading-relaxed sm:px-4">
                           {step.description}
                         </td>
                       </tr>

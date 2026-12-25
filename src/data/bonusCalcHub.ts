@@ -320,7 +320,7 @@ export const BONUS_NEWS_2026: Array<{
   },
   {
     date: "2026-08-21",
-    text: "삼성전자 이사회, 임직원 보상용 자사주 약 15조 매입 의결 — OPI·특별경영성과급 주식보상 재원(취득기한 11/21)",
+    text: "삼성전자 이사회, 임직원 보상용 자사주 약 15조 매입 의결 — OPI·특별경영성과급 주식보상 재원",
     href: "/guides/samsung-bonus-treasury-stock-15-trillion-2026",
   },
   {

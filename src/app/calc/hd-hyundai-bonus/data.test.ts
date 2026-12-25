@@ -7,12 +7,12 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_BASIC_MANWON, SCENARIOS } from "./data";
 
 describe("hd-hyundai-bonus/data 동결값", () => {
-  it("SCENARIOS — 2026-09-05 Client.tsx 인라인 리터럴과 동일", () => {
+  it("SCENARIOS — 보도된 지급률(2026-12-25 갱신)", () => {
     expect(SCENARIOS).toEqual([
       { id: "average", label: "평년 (400%)", percent: 400, hint: "사이클 평균" },
-      { id: "current", label: "2025 연말 (600%)", percent: 600, hint: "통합 HD현대중공업" },
-      { id: "samho", label: "HD현대삼호 (837%)", percent: 837, hint: "사업부별 차등" },
-      { id: "union", label: "2026 노조 요구 (~1,400%)", percent: 1400, hint: "영업이익 30% 분배" },
+      { id: "current", label: "2025 연말 (638%)", percent: 638, hint: "HD현대중공업 소속" },
+      { id: "samho", label: "HD현대삼호 (1,000%)", percent: 1000, hint: "추가분 포함 상한" },
+      { id: "extra", label: "추가분 포함 (800%)", percent: 800, hint: "600~800% 보도" },
     ]);
   });
   it("기본값", () => {
