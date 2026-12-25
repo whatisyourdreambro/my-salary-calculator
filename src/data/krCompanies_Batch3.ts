@@ -158,18 +158,22 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  industry: "Construction / Trade",
  tier: "conglomerate",
  logo: "🏢",
- description: "Global Business Partner & Lifestyle Innovator.",
+ description: "건설·상사·패션·리조트 4개 부문. 2025년 공시 평균 연봉 1억 2,300만원.",
  salary: {
- entry: { base: 56000000, incentive: { target: 20, max: 40, avgAmount: 15000000 } },
- junior: { base: 70000000, incentive: { target: 20, max: 40, avgAmount: 20000000 } },
- senior: { base: 92000000, incentive: { target: 20, max: 40, avgAmount: 30000000 } },
- lead: { base: 120000000, incentive: { target: 20, max: 40, avgAmount: 40000000 } },
- executive: { base: 220000000, incentive: { target: 40, max: 80, avgAmount: 100000000 } },
+ // 2026-12-25: OPI 상한은 연봉의 50%(SBS Biz 2026-11-23 https://biz.sbs.co.kr/amp/article/20000348174)라 max 를 40 에서 50 으로, target 은 위 평균 비율(27%)로 맞췄다.
+ entry: { base: 56000000, incentive: { target: 27, max: 50, avgAmount: 15000000 } },
+ junior: { base: 70000000, incentive: { target: 27, max: 50, avgAmount: 20000000 } },
+ senior: { base: 92000000, incentive: { target: 27, max: 50, avgAmount: 30000000 } },
+ lead: { base: 120000000, incentive: { target: 27, max: 50, avgAmount: 40000000 } },
+ // 임원 합계 3억6,500만원 = 2025년 사업보고서 미등기임원 1인평균(157명, 위 disclosed 와 같은 보고서). 기본급은 추정, 나머지를 성과급 칸에 둔다
+ executive: { base: 220000000, incentive: { target: 40, max: 80, avgAmount: 145000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "부문별 상이" } },
- benefits: [{ category: "lifestyle", title: "삼성 복지", description: "삼성전자 수준 복지", value: 5000000 }, { category: "financial", title: "학자금", description: "전액 지원", value: 10000000 }],
+ // 근무 형태: 같은 사업보고서의 유연근무 현황에 원격근무 사용자는 없고 선택근무 7,503명·시차출퇴근 2,036명이다. 종전 '하이브리드'는 틀렸다.
+ workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "부문별 선택근무제" } },
+ // 복지: 삼성 채용 홈페이지의 건설 https://www.samsungcareers.com/subsid/detail/B12 · 상사 B11 · 리조트 E71 · 패션 E7A 네 쪽에 함께 있는 것만 적는다
+ benefits: [{ category: "health", title: "건강검진·의료비", description: "네 부문 모두 지원" }, { category: "family", title: "자녀 학자금", description: "네 부문 모두 지원" }],
  culture: { score: 8.3, keywords: ["엘리트", "삼성", "글로벌"], pros: ["삼성 그룹의 모태", "다양한 사업 포트폴리오", "좋은 복지"], cons: ["부문(상사/건설/패션/리조트)간 격차", "높은 업무 강도"] },
- lastUpdated: "2025-11-23",
+ lastUpdated: "2026-12-25",
  },
 
  // --- IT / SI ---

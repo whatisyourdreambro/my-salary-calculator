@@ -117,7 +117,7 @@ export function describeSalaryGrowth(company: CompanyProfile): string {
 }
 
 /**
- * 워라밸 텍스트 생성.
+ * 워라밸 텍스트 생성. 근무시간은 출처 없는 DB 입력값이라 '추정'이라고 쓴다(2026-12-25, 종전 '평균'과 글자 수가 같다).
  */
 export function describeWorkLife(company: CompanyProfile): string {
  const real = company.workLife.weeklyHours.real;
@@ -125,12 +125,12 @@ export function describeWorkLife(company: CompanyProfile): string {
  const overhours = real - contract;
 
  if (overhours <= 2) {
- return `평균 주 ${real}시간 — 워라밸 양호`;
+ return `추정 주 ${real}시간 — 워라밸 양호`;
  }
  if (overhours <= 5) {
- return `평균 주 ${real}시간 (계약 대비 +${overhours}시간) — 보통`;
+ return `추정 주 ${real}시간 (계약 대비 +${overhours}시간) — 보통`;
  }
- return `평균 주 ${real}시간 (계약 대비 +${overhours}시간) — 강도 높음`;
+ return `추정 주 ${real}시간 (계약 대비 +${overhours}시간) — 강도 높음`;
 }
 
 // ─────────────────────────────────────────────────────────────

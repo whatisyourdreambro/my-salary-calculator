@@ -8,6 +8,7 @@ import type { CompanyProfile } from "@/types/company";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import {
   getIndustryBenchmark,
+  getIndustryRanking,
   formatSalaryKorean,
   describeSalaryGrowth,
   describeWorkLife,
@@ -37,7 +38,7 @@ const TIER_LABEL: Record<CompanyProfile["tier"], string> = {
 const REMOTE_LABEL: Record<CompanyProfile["workLife"]["remoteWork"]["policy"], string> = {
   remote: "전면 원격 가능",
   hybrid: "하이브리드(주 일부 출근)",
-  office: "전면 사무실 근무",
+  office: "사무실 근무",
 };
 
 export default function CompanyNarrative({ company }: Props) {
@@ -65,6 +66,8 @@ export default function CompanyNarrative({ company }: Props) {
     noteSources.push({ label: `DART ${staff.fiscalYear} 사업보고서`, url: staff.dartUrl });
   }
   const benchmark = getIndustryBenchmark(company);
+  // 업종 안 위치는 아래 '업종 연봉 순위'와 같은 순위로 적는다 — 종전 '상위 N%'는 자기 회사를 뺀 비율이라 20곳 중 2위가 '상위 5%'로 찍혔다(2026-12-25)
+  const industryRank = getIndustryRanking(company)?.myRank;
   // 업종 평균 대비 신입 차이(%) — 반올림해 0 이면 '0% 낮은' 대신 '같은'(더 긴 말은 특정 폭에서 한 줄 늘어난다)
   const entryVsIndustryPercent = benchmark
     ? Math.round(((entryTotal - benchmark.averageEntry) / benchmark.averageEntry) * 100)
@@ -110,7 +113,7 @@ export default function CompanyNarrative({ company }: Props) {
         <p>
           <strong className="text-navy dark:text-canvas-50">{koName}</strong>{josaParticle(koName, "은/는")}{" "}
           <strong>{displayTierNarrative(company) ?? TIER_LABEL[company.tier]}</strong> 분류의{" "}
-          <strong>{industryLabelKo(company.industry)}</strong>{hasOfficialEntry ? " 기업입니다. 신입 영끌 추정 연봉은" : " 기업입니다. 신입 영끌 평균 연봉은"}{" "}
+          <strong>{industryLabelKo(company.industry)}</strong>{" 기업입니다. 신입 영끌 추정 연봉은"}{" "}
           <strong>{formatSalaryKorean(entryTotal)}</strong> 수준이며, 시니어급은{" "}
           <strong>{formatSalaryKorean(seniorTotal)}</strong>까지 올라갑니다.
         </p>
@@ -162,8 +165,7 @@ export default function CompanyNarrative({ company }: Props) {
                     ? `+${entryVsIndustryPercent}% 높은`
                     : `${-entryVsIndustryPercent}% 낮은`}
               </strong>{" "}
-              수준이며, 업종 내 상위{" "}
-              <strong>{benchmark.topPercent}%</strong> 구간에 위치합니다.
+              수준이며, 업종 내 <strong>{industryRank}위</strong>입니다.
             </p>
           </>
         )}
@@ -193,8 +195,8 @@ export default function CompanyNarrative({ company }: Props) {
         </h3>
         <p>
           {koName}{hasOfficialEntry
-            ? "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(추정)은"
-            : "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(사원)은"}{" "}
+            ? "의 직급별 연봉(영끌 기준)은 다음과 같이 추정합니다. 신입(추정)은"
+            : "의 직급별 연봉(영끌 기준)은 다음과 같이 추정합니다. 신입(사원)은"}{" "}
           <strong>{formatSalaryKorean(entryTotal)}</strong>, 주니어(사원·대리,
           3~5년차)는 <strong>{formatSalaryKorean(juniorTotal)}</strong>, 시니어(과장·차장,
           6~10년차)는 <strong>{formatSalaryKorean(seniorTotal)}</strong>,

@@ -17,7 +17,7 @@ const employeeStockOwnership = `
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 우리사주 세금 구조</h2>
 <ul class="space-y-2 mt-4">
 <li>· 시가 대비 30% 할인 매수 가능 (예: 시가 10만원 → 7만원)</li>
-<li>· 할인분: 연 400만원까지 비과세</li>
+<li>· 할인분: 비과세</li>
 <li>· 1년 의무 보유 (보호예수)</li>
 <li>· 매도 시 양도세: 일반 상장주식이면 비과세, 비상장이면 과세</li>
 </ul>
@@ -641,7 +641,7 @@ const youthMonthlyRentSupport = `
 <li>· 만 19~34세 무주택 청년</li>
 <li>· 부모 가구 소득 중위 100% 이하</li>
 <li>· 본인 소득 중위 60% 이하</li>
-<li>· 보증금 5천만 + 월세 70만원 이하 주택</li>
+<li>· 부모와 따로 사는 월세 주택</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 지원금</h2>
 <p>월 20만원 × 24개월 = 최대 480만원. 2026년 접수는 끝났고, 다음 접수는 복지로(bokjiro.go.kr) 공고로 확인.</p>
@@ -808,7 +808,7 @@ export const hotNewsDeepDive: Guide[] = [
   { slug: "employer-blacklist-check-2026", title: "취업 전 회사 평판 조회 5채널 — 임금체불 명단까지", description: "잡플래닛·블라인드·DART·국세청 폐업·노동부 체불 명단. 별점 2.5 이하 회피, 체불 명단 절대 입사 X.", category: "커리어", tags: ["회사평판", "잡플래닛", "블라인드", "체불사업주", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: blacklistEmployer, lang: "ko" },
   { slug: "voluntary-vs-recommended-resignation-2026", title: "권고사직 안전 절차 5단계 — \"일신상 사유\" 절대 금지", description: "권고사직 → 실업급여 가능. 단 \"일신상 사유\" 표현 거부 + \"경영상 이유\" 명시. 잘못 처리 시 약 1,000만원 손해.", category: "커리어", tags: ["권고사직", "자진퇴사", "실업급여", "사직서", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: employmentEstoppel, lang: "ko" },
   // 2026 정책 신설 10편
-  { slug: "youth-monthly-rent-support-2026", title: "2026 청년 월세 지원 — 월 20만원 × 24개월 = 480만원", description: "만 19~34세 무주택 + 본인 소득 중위 60% 이하 + 보증금 5천·월세 70만 이하. 최대 24개월 지원.", category: "부동산", tags: ["청년월세", "정부지원", "무주택", "특별지원", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: youthMonthlyRentSupport, lang: "ko" },
+  { slug: "youth-monthly-rent-support-2026", title: "2026 청년 월세 지원 — 월 20만원 × 24개월 = 480만원", description: "만 19~34세 무주택 + 본인 소득 중위 60% 이하 + 부모와 따로 거주. 최대 24개월 지원.", category: "부동산", tags: ["청년월세", "정부지원", "무주택", "특별지원", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: youthMonthlyRentSupport, lang: "ko" },
   { slug: "child-support-100-2026", title: "아동수당 — 만 0~8세 월 10만원 + 부모급여 100만원 중복", description: "소득 무관 보편 지급. 만 0세 부모급여 100만/월 + 아동수당 10만 중복. 비수도권 가산.", category: "기초", tags: ["아동수당", "부모급여", "출산", "보편지급", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: childSupport100, lang: "ko" },
   { slug: "basic-pension-65-2026", title: "기초연금 2026 — 단독 349,700원·부부 559,520원", description: "소득 하위 70%. 단독 최대 349,700원, 부부 동시 수령 시 각 20% 감액(합산 559,520원). 국민연금 수령자도 일부 가능.", category: "기초", tags: ["기초연금", "노후", "65세", "정부지원", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: basicPension2026, lang: "ko" },
   { slug: "digital-nomad-visa-korea-2026", title: "한국 디지털 노마드 비자 — 소득 요건과 최대 3년 체류", description: "외국 회사 원격 근무 + 연소득 GNI 1~2배 + 의료보험. 최대 3년 체류, 183일 이상이면 과세 확인.", category: "커리어", tags: ["디지털노마드", "비자", "외국인", "원격근무", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: digitalNomadVisa, lang: "ko" },

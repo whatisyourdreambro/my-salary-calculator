@@ -46,7 +46,7 @@ describe("성과급·주식 보상 보강의 예시 금액", () => {
     has("stock-option-exercise-timing-2026", bonusNet2026(8_000 * M, 3_000 * M).totalDeductions / M);
     const same = tax(15_000) + tax(7_000);
     const next = tax(10_000) + tax(12_000);
-    has("stock-option-with-bonus-2026", same, next, same - next);
+    has("stock-option-with-bonus-2026", same, next); // 차이 403.6만원은 표의 두 값을 빼면 403이라 글에는 약 400만원으로 적는다 (y27ThinBonusReview.test.ts)
   });
   it("월급 밖의 소득을 합친 해", () => {
     const pay = annualTax2026(12_000 * M);

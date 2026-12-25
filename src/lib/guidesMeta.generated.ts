@@ -54,7 +54,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 120000,
   "lang": "ko",
-  "contentChars": 5020
+  "contentChars": 4999
  },
  {
   "slug": "minimum-wage-2026",
@@ -135,7 +135,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-25",
   "views": 92000,
   "lang": "ko",
-  "contentChars": 5219
+  "contentChars": 5213
  },
  {
   "slug": "nurse-salary",
@@ -1031,7 +1031,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-05",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2676
+  "contentChars": 2670
  },
  {
   "slug": "first-job-salary-negotiation",
@@ -2602,7 +2602,7 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "isa-maturity-tax-saving-2026",
-  "title": "ISA 만기 비과세 200만원 + 9.9% 분리과세 — 일반 계좌 대비 150만원 절감",
+  "title": "ISA 만기 비과세 200만원 + 9.9% 분리과세 — 130만원 절감",
   "description": "5,000만원 원금 → 7,000만원 만기 시 일반 증권 308만원 세금 vs ISA 서민형 158만원 = 150만원 절감. 연 2,000만원 한도, 5년 누적 1억. 만기 후 IRP 전환 시 추가 공제 300만원.",
   "category": "세금",
   "tags": [
@@ -2617,7 +2617,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1389
+  "contentChars": 1387
  },
  {
   "slug": "one-home-prop-tax-12eok-2026",
@@ -2693,7 +2693,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1808
+  "contentChars": 1807
  },
  {
   "slug": "us-stock-tax-saving-5strategies-2026",
@@ -2750,7 +2750,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1943
+  "contentChars": 1937
  },
  {
   "slug": "parent-support-deduction-integration-2026",
@@ -2870,7 +2870,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "youth-housing-dream-1eok-2026",
   "title": "청년주택드림 청약통장 — 만 19~34세, 5년 누적 440만원 혜택 + 3억 대출",
-  "description": "만 19~34세, 연소득 5천만원 이하. 4.5% 우대 적금 + 연 120만원 소득공제 + 청년주택드림 대출(최대 3억) 자격. 월 50만원 5년 시 총 혜택 약 440만원.",
+  "description": "만 19~34세, 연소득 7천만원 이하. 4.5% 우대 적금 + 연 120만원 소득공제 + 청년주택드림 대출(최대 3억) 자격. 월 50만원 5년 시 총 혜택 약 440만원.",
   "category": "부동산",
   "tags": [
    "청년주택드림",
@@ -3056,7 +3056,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1742
+  "contentChars": 1738
  },
  {
   "slug": "youth-subscription-60points-2026",
@@ -3075,12 +3075,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1102
+  "contentChars": 1100
  },
  {
   "slug": "youth-housing-dream-account-detail-2026",
   "title": "청년우대형 vs 청년주택드림 청약통장 — 최고 4.5%·전용 대출",
-  "description": "청년주택드림(만 19~34세, 연소득 5천 이하) 최고 4.5% 금리 + 연 120만원 소득공제 + 당첨 시 분양가 80% 대출 연계.",
+  "description": "청년주택드림(만 19~34세, 연소득 7천 이하) 최고 4.5% 금리 + 연 120만원 소득공제 + 당첨 시 분양가 80% 대출 연계.",
   "category": "부동산",
   "tags": [
    "청년주택드림",
@@ -3093,7 +3093,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1262
+  "contentChars": 1255
  },
  {
   "slug": "newlywed-deduction-first-year-2026",
@@ -3538,7 +3538,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 871
+  "contentChars": 863
  },
  {
   "slug": "reits-tax-vs-direct-real-estate-2026",
@@ -3598,7 +3598,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "dividend-vs-growth-tax-2026",
   "title": "배당주 vs 성장주 세금 — 10년 누적 600만원 차이",
-  "description": "1억 + 7% 운용 10년 시 배당주 누적 세금 600만원 vs 성장주 0원(국내). 배당주는 ISA·연금계좌로 운용 시 절세.",
+  "description": "1억 + 7% 운용 10년 시 배당주 누적 세금 600만원 vs 성장주 0원(국내). 배당주는 ISA로 운용 시 절세.",
   "category": "투자",
   "tags": [
    "배당주",
@@ -3611,7 +3611,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 786
+  "contentChars": 781
  },
  {
   "slug": "us-dividend-withholding-15-2026",
@@ -3671,7 +3671,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "bond-fund-distribution-tax-2026",
   "title": "채권형 펀드 분배금 — 15.4% 분리, ISA 활용 시 비과세",
-  "description": "채권형 펀드 분배금 15.4% 분리과세 + 매매차익 과세. ISA·연금계좌 활용 시 비과세 한도 활용 가능.",
+  "description": "채권형 펀드 분배금 15.4% 분리과세 + 매매차익 과세. ISA 활용 시 비과세 한도 활용 가능.",
   "category": "투자",
   "tags": [
    "채권형펀드",
@@ -3684,7 +3684,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 788
+  "contentChars": 783
  },
  {
   "slug": "severance-lump-vs-irp-2026",
@@ -3831,7 +3831,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 896
+  "contentChars": 881
  },
  {
   "slug": "incentive-split-payout-2026",
@@ -3886,7 +3886,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 899
+  "contentChars": 889
  },
  {
   "slug": "overseas-resident-tax-2026",
@@ -4492,7 +4492,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "youth-monthly-rent-support-2026",
   "title": "2026 청년 월세 지원 — 월 20만원 × 24개월 = 480만원",
-  "description": "만 19~34세 무주택 + 본인 소득 중위 60% 이하 + 보증금 5천·월세 70만 이하. 최대 24개월 지원.",
+  "description": "만 19~34세 무주택 + 본인 소득 중위 60% 이하 + 부모와 따로 거주. 최대 24개월 지원.",
   "category": "부동산",
   "tags": [
    "청년월세",
@@ -4505,7 +4505,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 723
+  "contentChars": 715
  },
  {
   "slug": "child-support-100-2026",
@@ -4807,7 +4807,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1194
+  "contentChars": 1165
  },
  {
   "slug": "executive-bonus-corporate-limit-2026",
@@ -5552,7 +5552,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11656
+  "contentChars": 11657
  },
  {
   "slug": "samsung-vs-sk-hynix-stock-bonus-2026",
@@ -5593,6 +5593,6 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11995
+  "contentChars": 11971
  }
 ];

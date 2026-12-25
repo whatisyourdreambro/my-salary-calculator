@@ -530,7 +530,7 @@ const signOnBonus = `
 `;
 
 const retentionBonus = `
-<p class="lead">리텐션 보너스(장기 근속·잔존 보너스)는 특정 기간 근속 시 지급되는 보너스. 통상 M&A·구조조정 후 핵심 인재 유지 목적. 일시 지급되며 한 번에 큰 금액으로 세금 부담 큼.</p>
+<p class="lead">리텐션 보너스(장기 근속·잔존 보너스)는 특정 기간 근속 시 지급되는 보너스. 통상 M&A·구조조정 후 핵심 인재 유지 목적.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 리텐션 보너스 유형</h2>
 <ul class="space-y-3 mt-4">

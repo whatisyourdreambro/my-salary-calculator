@@ -1,6 +1,13 @@
 import { CompanyProfile } from "@/types/company";
 
 // Batch27: 법률/회계법인/컨설팅 (13개) + 교육/에듀테크 (12개) = 25개
+// 2026-12-25 회계법인 4곳·전략 컨설팅 3곳: 출처를 찾지 못한 복지 금액(복지포인트 연 110만~200만원 등), 재택 일수, '최다·가장·특화' 표현을 뺐다.
+//   복지·근무 제도는 회사가 직접 밝힌 것만 적는다 — 삼일 https://www.pwc.com/kr/ko/career/life-at-samil.html ,
+//   삼정 https://kpmg.com/kr/ko/media/newsletter/202606/people-first-1.html , 안진 https://www.deloitte.com/kr/ko/about/press-room/2025/press-2025-03-07.html
+//   와 제41기 사업보고서, 한영은 채용 사이트의 회사 소개(선택적 복지제도·자율 좌석제·공유오피스·어학 학습비)와 2026 투명성보고서(산업별 조직),
+//   맥킨지 https://www.mckinsey.com/kr/careers · /kr/our-history , 베인 https://www.bain.com/ko/offices/seoul/ · /ko/careers/life-at-bain/ · …/benefits/ , BCG https://www.bcg.com/offices/seoul .
+//   M&A 재무자문은 2026년 1~9월 누적 삼일 1위(99건)·삼정 2위(45건): https://dealsite.co.kr/articles/169936
+//   미국 신입 기본급은 맥킨지·BCG·베인이 같다(2027년 입사, 학부 12만·MBA 20만달러): poetsandquants.com 2026-10-27
 export const krCompanies_Batch27: CompanyProfile[] = [
   {
     id: "pwc-korea",
@@ -8,7 +15,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     industry: "Accounting / Consulting",
     tier: "foreign",
     logo: "🏛️",
-    description: "PwC 한국 파트너사, 국내 4대 회계법인 중 최대 규모. 회계감사·세무·딜자문·경영컨설팅 종합 서비스. 금융·제조·IT 등 전 산업 대형 고객사 보유.",
+    description: "PwC 한국 회원사, 국내 4대 회계법인 중 최대 규모. 회계감사·세무·딜자문·경영컨설팅 종합 서비스. 금융·제조·IT 등 전 산업 대형 고객사 보유.",
     salary: {
       entry: { base: 55000000, incentive: { target: 15, max: 28, avgAmount: 9000000 } },
       junior: { base: 69000000, incentive: { target: 15, max: 28, avgAmount: 12000000 } },
@@ -19,17 +26,17 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 52 },
       vacation: { days: 18, usageRate: 70 },
-      remoteWork: { policy: "hybrid", description: "주 2~3일 재택, 감사 시즌 현장 출근" },
+      remoteWork: { policy: "hybrid", description: "재량·선택근로제, 재택·공유 오피스" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
-      { category: "lifestyle", title: "글로벌 네트워크", description: "PwC 전 세계 오피스 네트워크", value: 0 },
+      { category: "financial", title: "비타민 포인트", description: "매월 받는 선택형 복지", value: 0 },
+      { category: "lifestyle", title: "Refresh Off", description: "기준 근로시간을 넘긴 만큼 휴가", value: 0 },
     ],
     culture: {
       score: 8.0,
       keywords: ["4대회계법인", "글로벌컨설팅", "전문직"],
-      pros: ["글로벌 4대 회계법인 브랜드", "다양한 산업·딜 경험", "CPA 취득 지원"],
-      cons: ["감사 시즌 극도의 야근", "Up-or-out 문화"],
+      pros: ["글로벌 4대 회계법인 브랜드", "다양한 산업·딜 경험", "해외 파견 지원"],
+      cons: ["감사 시즌 야근"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -49,7 +56,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     industry: "Accounting / Consulting",
     tier: "foreign",
     logo: "🏛️",
-    description: "딜로이트 한국 파트너사. 회계감사·세무·컨설팅·리스크어드바이저리. 금융·공공·테크 분야 강점.",
+    description: "딜로이트 한국 회원사. 회계감사·세무·컨설팅·리스크어드바이저리.",
     salary: {
       entry: { base: 52000000, incentive: { target: 15, max: 28, avgAmount: 8500000 } },
       junior: { base: 65000000, incentive: { target: 15, max: 28, avgAmount: 11000000 } },
@@ -60,16 +67,16 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 51 },
       vacation: { days: 18, usageRate: 70 },
-      remoteWork: { policy: "hybrid", description: "주 2일 재택, 감사 시즌 제외" },
+      remoteWork: { policy: "hybrid", description: "재택근무·시차출퇴근 운영" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "lifestyle", title: "일·가정 양립", description: "육아기 단축근무·난임 휴가", value: 0 },
     ],
     culture: {
       score: 7.9,
       keywords: ["딜로이트", "회계감사", "컨설팅"],
-      pros: ["글로벌 딜로이트 브랜드", "다양한 서비스라인 경험", "자격증 취득 지원"],
-      cons: ["감사 시즌 업무량", "Up-or-out 압박"],
+      pros: ["글로벌 딜로이트 브랜드", "다양한 서비스라인 경험", "외국어·AI 교육"],
+      cons: ["감사 시즌 업무량"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -79,7 +86,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     industry: "Accounting / Consulting",
     tier: "foreign",
     logo: "🏛️",
-    description: "KPMG 한국 파트너사. M&A자문·회계감사·세무·경영컨설팅. 국내 M&A 딜 어드바이저리 선두.",
+    description: "KPMG 한국 회원사. M&A자문·회계감사·세무·경영컨설팅.",
     salary: {
       entry: { base: 53000000, incentive: { target: 15, max: 28, avgAmount: 8800000 } },
       junior: { base: 66000000, incentive: { target: 15, max: 28, avgAmount: 11500000 } },
@@ -90,16 +97,16 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 51 },
       vacation: { days: 18, usageRate: 71 },
-      remoteWork: { policy: "hybrid", description: "주 2일 재택 기본" },
+      remoteWork: { policy: "hybrid", description: "재량근로제" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "financial", title: "복지카드", description: "자기계발·문화생활 지원", value: 0 },
     ],
     culture: {
       score: 8.0,
       keywords: ["M&A어드바이저리", "KPMG", "전문직"],
-      pros: ["국내 M&A 딜 최다 경험", "글로벌 KPMG 네트워크", "금융 전문성"],
-      cons: ["딜 마감 시 야근", "클라이언트 압박"],
+      pros: ["국내 M&A 딜 경험", "글로벌 KPMG 네트워크", "산업별 조직"],
+      cons: ["감사 시즌 야근"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -109,7 +116,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     industry: "Accounting / Consulting",
     tier: "foreign",
     logo: "🏛️",
-    description: "EY 한국 파트너사. 회계감사·세무·트랜잭션어드바이저리. 스타트업·바이오 분야 특화.",
+    description: "EY 한국 회원사. 회계감사·세무·재무자문·경영자문. 매출 61%가 경영자문(2026년 6월 결산).",
     salary: {
       entry: { base: 51000000, incentive: { target: 14, max: 26, avgAmount: 8000000 } },
       junior: { base: 64000000, incentive: { target: 14, max: 26, avgAmount: 10500000 } },
@@ -120,16 +127,16 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 50 },
       vacation: { days: 18, usageRate: 72 },
-      remoteWork: { policy: "hybrid", description: "주 2일 재택 가능" },
+      remoteWork: { policy: "hybrid", description: "자율좌석·공유오피스" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "골라 쓰는 선택적 복지", value: 0 },
     ],
     culture: {
       score: 7.9,
-      keywords: ["EY", "스타트업감사", "바이오특화"],
-      pros: ["스타트업·바이오 감사 경험", "EY 글로벌 네트워크", "합리적 조직 문화"],
-      cons: ["감사 시즌 야근", "중소 클라이언트 비중"],
+      keywords: ["EY", "4대회계법인", "경영자문"],
+      pros: ["산업별 전문 조직", "EY 글로벌 네트워크", "어학 학습비 지원"],
+      cons: ["감사 시즌 야근"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -139,7 +146,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     industry: "Management Consulting",
     tier: "foreign",
     logo: "💼",
-    description: "글로벌 전략 컨설팅 1위. 국내 대기업·금융·공공 대상 최상위 전략 자문. 서울 오피스 약 200명 규모.",
+    description: "글로벌 전략 컨설팅사. 국내 대기업·금융·공공 대상 전략 자문. 1991년 서울 사무소 개설.",
     salary: {
       entry: { base: 95000000, incentive: { target: 30, max: 60, avgAmount: 30000000 } },
       junior: { base: 119000000, incentive: { target: 30, max: 60, avgAmount: 40000000 } },
@@ -150,16 +157,16 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 60 },
       vacation: { days: 20, usageRate: 60 },
-      remoteWork: { policy: "hybrid", description: "클라이언트 사이트·본사 혼합, 출장 잦음" },
+      remoteWork: { policy: "hybrid", description: "클라이언트 사이트·본사 혼합" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 200만원+", value: 2000000 },
+      { category: "lifestyle", title: "멘토링", description: "상시 학습 과정", value: 0 },
     ],
     culture: {
       score: 8.5,
-      keywords: ["전략컨설팅1위", "업계최고급여", "극한강도"],
+      keywords: ["전략컨설팅", "경영자문", "글로벌"],
       pros: ["전략 컨설팅 대표 브랜드", "높은 연봉", "글로벌 네트워크"],
-      cons: ["주 60~80시간 업무 강도", "Up-or-out 구조", "번아웃 위험"],
+      cons: ["업무 강도", "Up-or-out 구조"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -169,7 +176,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     industry: "Management Consulting",
     tier: "foreign",
     logo: "💼",
-    description: "보스턴컨설팅그룹 한국 오피스. 디지털·AI·지속가능성 전략 특화. 맥킨지와 함께 MBB 3대 컨설팅.",
+    description: "보스턴컨설팅그룹 한국 오피스. 디지털·AI·지속가능성 전략. 맥킨지·베인과 함께 MBB 3대 컨설팅.",
     salary: {
       entry: { base: 90000000, incentive: { target: 28, max: 58, avgAmount: 27000000 } },
       junior: { base: 113000000, incentive: { target: 28, max: 58, avgAmount: 36000000 } },
@@ -183,13 +190,13 @@ export const krCompanies_Batch27: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "클라이언트 현장 중심, 일부 재택" },
     },
     benefits: [
-      { category: "financial", title: "사이닝보너스", description: "신입 입사 시 사이닝보너스 지급", value: 10000000 },
+      { category: "lifestyle", title: "멘토링", description: "업무 코칭", value: 0 },
     ],
     culture: {
       score: 8.4,
-      keywords: ["MBB컨설팅", "디지털AI전략", "최상위급여"],
-      pros: ["MBB 3대 컨설팅 브랜드", "디지털·AI 전략 선도", "이직 후 몸값 급상승"],
-      cons: ["주 60시간 내외 업무 강도", "번아웃 경험자 다수"],
+      keywords: ["MBB컨설팅", "디지털AI전략", "글로벌"],
+      pros: ["MBB 3대 컨설팅 브랜드", "디지털·AI 전략", "글로벌 네트워크"],
+      cons: ["업무 강도"],
     },
     lastUpdated: "2026-05-15",
   },
@@ -199,7 +206,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     industry: "Management Consulting",
     tier: "foreign",
     logo: "💼",
-    description: "베인앤컴퍼니 한국 오피스. PE·M&A 실사 및 전략 컨설팅 강점. MBB 중 상대적으로 수평적 문화.",
+    description: "베인앤컴퍼니 한국 오피스(1991년 설립). PE·M&A 실사 및 전략 컨설팅.",
     salary: {
       entry: { base: 88000000, incentive: { target: 28, max: 56, avgAmount: 26000000 } },
       junior: { base: 110000000, incentive: { target: 28, max: 56, avgAmount: 34000000 } },
@@ -210,16 +217,16 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 55 },
       vacation: { days: 20, usageRate: 65 },
-      remoteWork: { policy: "hybrid", description: "MBB 중 워라밸 상대적으로 나음" },
+      remoteWork: { policy: "hybrid", description: "유연 근무·휴직 제도 운영" },
     },
     benefits: [
-      { category: "lifestyle", title: "팀 빌딩", description: "팀 단위 해외 워크샵·문화 활동", value: 500000 },
+      { category: "lifestyle", title: "멘토링", description: "코칭과 사내 동호회 운영", value: 0 },
     ],
     culture: {
       score: 8.3,
-      keywords: ["MBB컨설팅", "PE실사강점", "수평문화"],
-      pros: ["MBB 중 가장 수평적 문화", "PE·M&A 실사 전문성", "퇴직자 네트워크 탄탄"],
-      cons: ["여전히 높은 업무 강도", "주니어 번아웃"],
+      keywords: ["MBB컨설팅", "PE자문", "협력문화"],
+      pros: ["협력적 문화", "PE·M&A 실사 전문성", "동문 네트워크"],
+      cons: ["높은 업무 강도"],
     },
     lastUpdated: "2026-05-15",
   },

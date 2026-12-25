@@ -6,11 +6,11 @@ export const companyPayPart02: CompanyPayPart = {
     points: [
       {
         title: "2025년분 OPI 지급률",
-        text: "연봉 기준 모바일(MX) 50%, 반도체(DS) 47%, 경영지원 39%로 확정됐습니다. DS는 2023년분 0%, 2024년분 14%였습니다.",
+        text: "연봉 기준 모바일(MX) 50%, 반도체(DS) 47%, 경영지원 39%로 확정됐습니다. DS는 2023년분 0%, 2024년분 14%였습니다. 2027년 1월에 받을 2026년분은 스마트폰·가전을 맡는 DX부문이 사실상 0%에 그칠 것이라는 관측이 보도됐습니다.",
       },
       {
         title: "DS 특별경영성과급 신설",
-        text: "2026년 5월 27일 조합원 투표로 확정됐습니다. DS 영업이익의 10.5%를 부문 40%, 사업부 60%로 나눠 자사주로 줍니다. 2026~2028년분은 그해 DS 영업이익이 200조원을 달성해야 하고, 받은 주식의 3분의 1은 1년, 3분의 1은 2년 동안 팔 수 없습니다.",
+        text: "2026년 5월 노사가 합의했습니다. DS 영업이익의 10.5%를 부문 40%, 사업부 60%로 나눠 자사주로 줍니다. 2026~2028년분은 그해 DS 영업이익이 200조원을 달성해야 하고, 받은 주식의 3분의 1은 1년, 3분의 1은 2년 동안 팔 수 없습니다.",
       },
       {
         title: "2026년 하반기 TAI",
@@ -24,8 +24,8 @@ export const companyPayPart02: CompanyPayPart = {
     sources: [
       { label: "CEO스코어데일리 2026-01-16", url: "https://ceoscoredaily.com/page/view/2026011616174554519" },
       { label: "헤럴드경제 2026-05-20", url: "https://www.heraldk.com/article/2026052018245365260" },
-      { label: "MTN 2026-05-27", url: "https://news.mtn.co.kr/news-detail/2026052710465440739" },
       { label: "지디넷코리아 2026-12-22", url: "https://zdnet.co.kr/view?no=20261222150706" },
+      { label: "IT조선 2026-12-10", url: "https://v.daum.net/v/20261210163317401" },
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820" },
     ],
   },
@@ -105,7 +105,7 @@ export const companyPayPart02: CompanyPayPart = {
       },
       {
         title: "근무시간과 휴가",
-        text: "2026년 협약으로 고정 초과근무가 14시간에서 12시간으로 줄고, 근속 5·15·25·35년에 3일짜리 휴가가 생겼습니다. 집이 없는 직원을 위한 주택 대부도 도입했습니다.",
+        text: "2026년 협약으로 고정 초과근무가 14시간에서 12시간으로 줄고, 근속 5·15·25·35년에 3일짜리 휴가가 생겼습니다. 무주택 직원에게 최대 5억원을 연 1.5%로 빌려주는 제도도 도입했습니다.",
       },
       {
         title: "평균 연봉 공시가 없는 이유",
@@ -116,6 +116,7 @@ export const companyPayPart02: CompanyPayPart = {
       { label: "CEO스코어데일리 2026-01-28", url: "https://ceoscoredaily.com/page/view/2026012813221623230" },
       { label: "딜사이트경제TV 2026-12-22", url: "https://news.dealsitetv.com/articles/180394" },
       { label: "헤럴드경제 2026-03-23", url: "https://www.heraldk.com/article/2026032317404737759" },
+      { label: "뉴시스 2026-10-22", url: "https://v.daum.net/v/20261022060143135" },
       { label: "DART 2025 감사보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000377" },
     ],
   },
@@ -127,16 +128,16 @@ export const companyPayPart02: CompanyPayPart = {
         text: "컴포넌트·광학솔루션 사업부는 연봉의 6%, 패키지솔루션 사업부는 5%입니다. 2023년분은 1%였습니다.",
       },
       {
-        title: "2027년 초 지급분부터 새 기준",
-        text: "OPI 재원이 경제적부가가치(EVA)의 20%에서 영업이익의 10%로 바뀝니다. 2026년 6월 임직원 투표에서 참여자 9,343명 중 97.1%가 찬성했습니다. 개인 한도는 연봉의 50%입니다.",
+        title: "2027년 초 OPI부터 새 기준",
+        text: "재원이 경제적부가가치(EVA)의 20%에서 영업이익의 10%로 바뀌고, 개인 한도는 연봉의 50%입니다. 증권사 이익 전망치로 단순 계산하면 1인당 1,779만원꼴이라고 2026년 12월 보도됐습니다.",
       },
       {
-        title: "2026년 임금 협의안",
-        text: "뉴스1 4월 보도에 따르면 노사협의회가 기본 3.8%와 성과 2.1%를 더한 최대 5.9% 인상안을 마련했습니다. 노조 교섭이 타결돼야 확정되는 안입니다. 고정 연장근로 한도를 16.5시간에서 14시간으로 줄이는 내용도 들어 있습니다.",
+        title: "2026년 임금 5.9% 인상",
+        text: "기본 3.8%와 성과 2.1%를 더한 값으로, 4월 노사협의회에서 마련했습니다. 고정 연장근로 한도도 16.5시간에서 14시간으로 줄이기로 했습니다.",
       },
       {
-        title: "2026년 하반기 TAI",
-        text: "컴포넌트·패키지솔루션·광학솔루션 모두 월 기본급의 100%입니다(지급일 12월 24일).",
+        title: "12월 TAI 100%와 격려금 300%",
+        text: "2026년 하반기 TAI는 모든 사업부가 월 기본급의 100%입니다. 이와 따로 상여 기초액의 300%를 '한계돌파 격려금'으로 12월 24일 지급하고, 주식으로 고른 몫은 2027년 3월 말에 줍니다.",
       },
       {
         title: "남녀 평균과 근속",
@@ -147,7 +148,7 @@ export const companyPayPart02: CompanyPayPart = {
       { label: "CEO스코어데일리 2026-01-28", url: "https://ceoscoredaily.com/page/view/2026012813221623230" },
       { label: "CEO스코어데일리 2026-07-01", url: "https://ceoscoredaily.com/page/view/2026070113543319215" },
       { label: "뉴스1 2026-04-06", url: "https://v.daum.net/v/20260406154825378?f=p" },
-      { label: "딜사이트경제TV 2026-12-22", url: "https://news.dealsitetv.com/articles/180394" },
+      { label: "뉴스웨이 2026-12-23", url: "https://v.daum.net/v/20261223152603416" },
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310003071" },
     ],
   },

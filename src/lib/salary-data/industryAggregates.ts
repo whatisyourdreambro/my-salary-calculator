@@ -5,6 +5,7 @@
 // "{업종} 회사별 연봉 순위" 표·평균·중앙값을 실제 회사 데이터에서 계산.
 
 import type { CompanyProfile } from "@/types/company";
+import { companyDisplayTier } from "@/lib/companyDisplayTier";
 import { companyRepository } from "./CompanyRepository";
 
 export interface IndustryAggregateRow {
@@ -112,7 +113,8 @@ export function getCompaniesForIndustry(
   if (source.aggregateTier) {
     return companyRepository
       .getAll()
-      .filter((c) => c.tier === source.aggregateTier);
+      // 4대 회계법인은 국내 회계사가 출자한 법인이라 외국계 집계에 넣지 않는다(회사 쪽 배지 '빅4'와 같은 기준)
+      .filter((c) => c.tier === source.aggregateTier && companyDisplayTier(c) !== "big4");
   }
   return (source.industryIds ?? []).flatMap((id) =>
     companyRepository.getByIndustry(id)
