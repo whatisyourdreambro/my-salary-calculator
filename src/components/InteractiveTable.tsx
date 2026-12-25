@@ -103,13 +103,17 @@ export default function InteractiveTable({
  const totalDeductions = result.totalDeduction;
 
  // 색은 아래 "상세 공제 내역"의 같은 항목 점 색과 맞춘다.
- const chartData = useMemo(() => [
- { name: "국민연금", value: parseFloat(((result.pension / totalDeductions) * 100).toFixed(1)), color: "#0145F2" },
+ const chartData = useMemo(() => {
+ // 월급이 모두 비과세면 공제가 0원이다(주급 10만원·비과세 월 50만원 등) — 0 으로 나눠 'NaN%' 가 보이지 않게 한다
+ const share = (amount: number) => totalDeductions > 0 ? parseFloat(((amount / totalDeductions) * 100).toFixed(1)) : 0;
+ return [
+ { name: "국민연금", value: share(result.pension), color: "#0145F2" },
  // health 는 건강보험만이라 장기요양분이 빠져 막대 합이 96.5% 였다.
- { name: "건강보험+장기요양", value: parseFloat((((result.health + result.longTermCare) / totalDeductions) * 100).toFixed(1)), color: "#3D7FF5" },
- { name: "고용보험", value: parseFloat(((result.employment / totalDeductions) * 100).toFixed(1)), color: "#A8BCCD" },
- { name: "소득세", value: parseFloat((((result.incomeTax + result.localTax) / totalDeductions) * 100).toFixed(1)), color: "#3D5E78" },
- ], [result, totalDeductions]);
+ { name: "건강보험+장기요양", value: share(result.health + result.longTermCare), color: "#3D7FF5" },
+ { name: "고용보험", value: share(result.employment), color: "#A8BCCD" },
+ { name: "소득세", value: share(result.incomeTax + result.localTax), color: "#3D5E78" },
+ ];
+ }, [result, totalDeductions]);
 
  // 공제율 = 공제액 ÷ 세전. 종전에는 분모가 실수령액(monthlyNet)이라 같은 카드가
  // 나란히 보여 주는 '세전 (월환산)'·'총 공제액'으로 검산하면 맞지 않았다

@@ -146,7 +146,8 @@ export default function FreelancerCalculator() {
  layout="vertical"
  margin={{ top: 20, right: 8, left: 0, bottom: 5 }}
  >
- <XAxis type="number" hide />
+ {/* 축 끝을 실수령액에 맞춘다 — 자동 눈금은 450만원일 때 막대를 73% 폭으로 줄여, 휴대폰에서 막대 밖에 쓴 금액이 차트 밖으로 잘렸다 */}
+ <XAxis type="number" domain={[0, "dataMax"]} hide />
  <YAxis type="category" dataKey="name" hide />
  <Tooltip
  formatter={(value: string | number) =>

@@ -63,5 +63,7 @@ describe("2026-12-25 화면 문구·값", () => {
     expect(result.indexOf("<motion.div initial={false}")).toBeLessThan(result.indexOf("<InArticleAd />"));
     expect(src).toContain("isImageDownloadRestricted(navigator.userAgent)");
     expect(src).toContain("openPreviewRequest={previewRequest}");
+    // 다시 시작하면 요청 횟수도 0 — 아니면 다음 결과에서 미리보기가 저절로 열린다
+    expect(src.slice(src.indexOf("const resetAll"), src.indexOf("return (", src.indexOf("const resetAll")))).toContain("setPreviewRequest(0);");
   });
 });
