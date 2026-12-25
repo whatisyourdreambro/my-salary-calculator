@@ -206,7 +206,8 @@ export default function CompanyDisclosedSalary({
                 )
               )}
             </span>
-            {dartStats.listedRank != null && (
+            {/* TOP 100 배지가 있으면 순위는 그쪽에만 — 모수와 제외 규칙이 달라 한 카드에 서로 다른 두 순위가 함께 보였다(SK하이닉스 17위·18위, 2026-12-25) */}
+            {dartStats.listedRank != null && !dartRank && (
               <span className="text-xs font-bold text-muted-blue dark:text-canvas-300">
                 상장 {dartStats.listedTotal.toLocaleString("ko-KR")}곳 중{" "}
                 {dartStats.listedRank.toLocaleString("ko-KR")}위 ·{" "}

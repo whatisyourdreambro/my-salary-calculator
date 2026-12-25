@@ -37,10 +37,12 @@ describe("회사 연봉 설명의 추정치 표시", () => {
     { id: "example", name: "예시 회사" },
     { id: "example", name: "예시 회사", averageSalary: 50_000_000, seniorSalary: 80_000_000 },
     { id: "example", name: "예시 회사", averageSalary: 50_000_000, seniorSalary: 80_000_000, juniorSalary: 60_000_000, leadSalary: 100_000_000, hasCareerLevels: true },
+    { id: "sk-hynix", name: "SK하이닉스", averageSalary: 50_000_000, seniorSalary: 80_000_000, juniorSalary: 60_000_000, leadSalary: 100_000_000, hasCareerLevels: true },
   ])("회사 메타 분기 모두 자체 추정을 표시한다: %j", (company) => {
     const metadata = buildCompanyMetadata(company);
     expect(metadata.description).toContain("자체 추정치");
     expect(metadata.description).not.toContain("공식 직급");
-    if ("hasCareerLevels" in company) expect(metadata.description).toContain("직급(CL)별 추정 연봉표");
+    // 'CL'은 삼성전자·SK하이닉스의 직급 이름 — 다른 회사는 직급표가 있어도 '직급별'
+    if ("hasCareerLevels" in company) expect(metadata.description).toContain(company.id === "sk-hynix" ? "직급(CL)별 추정 연봉표" : " 직급별 추정 연봉표");
   });
 });

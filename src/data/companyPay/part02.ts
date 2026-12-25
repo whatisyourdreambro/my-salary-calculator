@@ -64,6 +64,10 @@ export const companyPayPart02: CompanyPayPart = {
         text: "사업보고서의 1인 평균 급여는 2023년 7,047만원, 2024년 7,521만원, 2025년 8,554만원입니다. 같은 기간 연말 직원 수는 1,606명에서 1,509명으로 줄었습니다.",
       },
       {
+        title: "공시 평균과 위 표의 차이",
+        text: "공시 평균 8,554만원은 평균 근속 7.6년인 전 직원의 값입니다. 위 표의 6~10년차 1억2,000만원은 이보다 40% 높게 잡은 자체 계산값이니 공시 평균을 함께 보세요.",
+      },
+      {
         title: "2025년 남녀 평균과 근속",
         text: "남성 1,319명은 평균 8,883만원에 근속 7.8년, 여성 190명은 평균 6,332만원에 근속 6.1년입니다.",
       },
@@ -153,11 +157,11 @@ export const companyPayPart02: CompanyPayPart = {
     points: [
       {
         title: "2025년분 PS 2,964%",
-        text: "기본급 기준이며 연봉 1억원이면 1억4,820만원입니다. 2026년 2월 5일에 이 가운데 80%를 주었고, 나머지 20%는 9월 합의에서 앞당겨 주기로 했습니다.",
+        text: "기본급 기준이며 연봉 1억원이면 1억4,820만원입니다. 80%는 2026년 2월 5일에 주었고, 2년에 나눠 주려던 20%도 9월 22일에 앞당겨 주었습니다.",
       },
       {
-        title: "2026년분 PS는 주식이 절반",
-        text: "현금 50%와 자사주 30%를 먼저 주고, 자사주 10%씩을 1년 뒤와 2년 뒤에 줍니다. 지급률이 기본급의 1,000%에 못 미치면 전액 현금입니다.",
+        title: "2026년분 PS는 1인 평균 약 8억원 전망",
+        text: "증권가 전망대로 영업이익이 약 284조원일 때의 세전 금액으로 11월에 보도됐습니다. 현금 50%와 자사주 30%를 먼저 주고, 자사주 10%씩을 1년 뒤와 2년 뒤에 줍니다.",
       },
       {
         title: "2026년 임금 6.3% 인상",
@@ -174,8 +178,8 @@ export const companyPayPart02: CompanyPayPart = {
     ],
     sources: [
       { label: "뉴시스 2026-02-04", url: "https://www.newsis.com/view/NISX20260204_0003502924" },
-      { label: "MTN 2026-09-16", url: "https://news.mtn.co.kr/news-detail/2026091609515468850" },
-      { label: "디일렉 2026-09-16", url: "https://www.thelec.kr/news/articleView.html?idxno=62350" },
+      { label: "아이뉴스24 2026-09-29", url: "https://inews24.com/view/2010139" },
+      { label: "헤럴드경제 2026-11-11", url: "https://biz.heraldcorp.com/article/10933434" },
       { label: "스트레이트뉴스 2026-10-23", url: "https://www.straightnews.co.kr/news/articleView.html?idxno=313834" },
       { label: "DART 2026 반기보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003509" },
     ],

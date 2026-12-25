@@ -110,7 +110,7 @@ describe("4대 회계법인은 외국계가 아니다", () => {
     expect(foreign).toContain("mckinsey-korea");
     expect(foreign.filter((id) => BIG4.includes(id))).toEqual([]);
     const entry = readFileSync("src/app/new-employee-salary-2026/page.tsx", "utf8");
-    expect(entry).toContain('!c.isGlobal && companyDisplayTier(c) !== "big4"');
+    expect(entry).toContain('!c.isGlobal && companyDisplayTier(c) === null');
     expect(entry).toContain("외국계 신입 초봉 TOP ${foreignTop.length}");
     expect(displayTierBadge(company("pwc-korea"))).toBe("빅4");
     expect(readFileSync("src/app/salary-db/page.tsx", "utf8")).toContain("...(displayTierBadge(c) ? { badge: displayTierBadge(c)! } : {})");
@@ -130,7 +130,7 @@ describe("비교 쪽", () => {
     for (const slug of ["kpmg-korea-vs-deloitte-anjin", "mckinsey-korea-vs-bain-korea"]) {
       const t = text(renderToStaticMarkup(await ComparePage({ params: Promise.resolve({ slug }) })));
       expect(t, slug).toContain("직급별 추정 연봉");
-      expect(t, slug).toContain("추정 사용률은");
+      expect(t, slug).toContain("추정 연차 사용률은");
       expect(t, slug).toContain("자체 추정치이며");
       expect(t, slug).not.toMatch(/공개 자료 기반|실제 사용률|평균 주당|책정되어 있습니다|복지 금전가치/);
     }

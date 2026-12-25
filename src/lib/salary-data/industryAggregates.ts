@@ -114,7 +114,7 @@ export function getCompaniesForIndustry(
     return companyRepository
       .getAll()
       // 4대 회계법인은 국내 회계사가 출자한 법인이라 외국계 집계에 넣지 않는다(회사 쪽 배지 '빅4'와 같은 기준)
-      .filter((c) => c.tier === source.aggregateTier && companyDisplayTier(c) !== "big4");
+      .filter((c) => c.tier === source.aggregateTier && (source.aggregateTier !== "foreign" || companyDisplayTier(c) === null));
   }
   return (source.industryIds ?? []).flatMap((id) =>
     companyRepository.getByIndustry(id)

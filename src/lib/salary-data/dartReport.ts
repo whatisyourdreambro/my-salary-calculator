@@ -27,7 +27,7 @@ import {
   RANKING_DIVERGENCE_MAX_PCT,
   RANKING_METHOD_REVISED_DATE,
 } from "./dartRankingGuards";
-import { comparableHistory } from "./dartHistoryGuards";
+import { CARD_YOY_CONFLICT_CORPS, comparableHistory } from "./dartHistoryGuards";
 
 /** corpCode → 사이트 회사 id 역매핑 (TOP 100 표의 내부 링크용) */
 const companyIdByCorp = new Map<string, string>();
@@ -185,7 +185,7 @@ export const dartCompanyStatsById: Map<string, DartCompanyStats> = (() => {
     // 통째로 잃는다(중복 한글명으로 dedupe 된 15곳).
     const companyId = resolveCompanyRouteId(companyIdByCorp.get(d.corpCode), d.corpNameKo);
     if (!companyId || map.has(companyId)) continue;
-    const history = comparableHistory(d);
+    const history = CARD_YOY_CONFLICT_CORPS.has(d.corpCode) ? [] : comparableHistory(d);
     const prev = history.find((h) => h.fiscalYear === DART_PREV_FISCAL_YEAR);
     let yoyPct: number | null = null;
     let prevSalaryManwon: number | null = null;

@@ -470,7 +470,7 @@ export const krCompanies_Batch28: CompanyProfile[] = [
     id: "starbucks-korea",
     name: { ko: "스타벅스코리아", en: "Starbucks Korea" },
     industry: "Food & Beverage",
-    tier: "foreign",
+    tier: "foreign", // 이마트(신세계그룹)가 67.5%를 가진 계열사라 화면 분류는 대기업(companyDisplayTier.ts groupAffiliate)
     logo: "☕",
     description: "이마트(신세계) 지분 보유 스타벅스 한국법인. 전국 2천여 매장, 국내 커피 1위 브랜드.",
     salary: {
