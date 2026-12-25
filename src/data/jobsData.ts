@@ -1943,7 +1943,7 @@ export const jobsData: JobProfile[] = [
       overall: 4000,
     },
     description: "개인·집단 심리상담을 통해 정신건강을 돕는 전문직. 민간 자격증부터 정신건강전문요원까지 다양한 자격 체계.",
-    requirements: ["심리학·상담학 학위", "임상심리사·정신건강상담사 등 자격증"],
+    requirements: ["심리학·상담학 학위", "임상심리사·청소년상담사 등 자격증"],
     relatedCompanyIds: [],
     relatedCalcSlugs: ["earned-income-tax-quick"],
     faqs: [
