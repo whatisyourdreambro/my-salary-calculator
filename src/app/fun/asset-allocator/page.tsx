@@ -255,6 +255,8 @@ export default function AssetAllocatorGame() {
  lastWidth = window.innerWidth;
  canvasRef.current.width = window.innerWidth > 600 ? 600 : window.innerWidth - 32;
  canvasRef.current.height = window.innerHeight * 0.7;
+ canvasRef.current.style.width = "auto";
+ canvasRef.current.style.height = "auto";
  basketPos.current.x = Math.max(0, Math.min(basketPos.current.x, canvasRef.current.width - BASKET_WIDTH));
  basketPos.current.y = canvasRef.current.height - BASKET_HEIGHT - 20;
  }
@@ -308,7 +310,9 @@ export default function AssetAllocatorGame() {
 
  <canvas
  ref={canvasRef}
- className="block relative z-10 touch-none cursor-none"
+ // 크기 class 는 스크립트가 캔버스 크기를 정하기 전까지의 자리다(기본 300×150 → 화면 70% 로 커지며 첫 화면이 밀렸다, CLS 0.18).
+ // 크기가 정해지면 handleResize 가 인라인 auto 로 풀어 종전과 같은 크기가 된다(2026-12-25).
+ className="block relative z-10 touch-none cursor-none h-[70svh] w-[calc(100vw-32px)] min-[601px]:w-[600px]"
  />
 
  {/* Start Overlay */}
