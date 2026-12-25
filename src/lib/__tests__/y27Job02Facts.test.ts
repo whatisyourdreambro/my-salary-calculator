@@ -12,7 +12,7 @@ const visible = (id: string) => {
 describe("직업 데이터 사실", () => {
   it("검사 소개에 수사 직무와 폐지된 사법시험이 없다", () => {
     expect(visible("prosecutor")).not.toMatch(/사법시험|수사하/);
-    expect(visible("prosecutor")).toContain("공소를 제기하는 법무직 공무원");
+    expect(visible("prosecutor")).toContain("공소를 제기하는 특정직 공무원");
   });
 
   it("판사 임용 경력은 5년, 세무사 실무교육은 6개월이다", () => {
