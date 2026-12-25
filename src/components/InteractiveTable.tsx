@@ -102,12 +102,13 @@ export default function InteractiveTable({
 
  const totalDeductions = result.totalDeduction;
 
+ // 색은 아래 "상세 공제 내역"의 같은 항목 점 색과 맞춘다.
  const chartData = useMemo(() => [
  { name: "국민연금", value: parseFloat(((result.pension / totalDeductions) * 100).toFixed(1)), color: "#0145F2" },
  // health 는 건강보험만이라 장기요양분이 빠져 막대 합이 96.5% 였다.
  { name: "건강보험+장기요양", value: parseFloat((((result.health + result.longTermCare) / totalDeductions) * 100).toFixed(1)), color: "#3D7FF5" },
- { name: "고용보험", value: parseFloat(((result.employment / totalDeductions) * 100).toFixed(1)), color: "#7AADF5" },
- { name: "소득세", value: parseFloat((((result.incomeTax + result.localTax) / totalDeductions) * 100).toFixed(1)), color: "#A8BCCD" },
+ { name: "고용보험", value: parseFloat(((result.employment / totalDeductions) * 100).toFixed(1)), color: "#A8BCCD" },
+ { name: "소득세", value: parseFloat((((result.incomeTax + result.localTax) / totalDeductions) * 100).toFixed(1)), color: "#3D5E78" },
  ], [result, totalDeductions]);
 
  // 공제율 = 공제액 ÷ 세전. 종전에는 분모가 실수령액(monthlyNet)이라 같은 카드가
@@ -162,8 +163,8 @@ export default function InteractiveTable({
  {/* 부양가족 슬라이더 */}
  <div className="space-y-3">
  <div className="flex justify-between items-baseline">
- <Label id="dependents-label" htmlFor="dependents" onClick={() => document.getElementById("dependents")?.focus()} className="text-sm font-bold text-muted-foreground uppercase tracking-wider">
- 부양가족
+ <Label id="dependents-label" htmlFor="dependents" onClick={() => document.getElementById("dependents")?.focus()} className="whitespace-nowrap text-sm font-bold text-muted-foreground uppercase tracking-wider">
+ 부양가족 (본인 포함)
  </Label>
  <span className="text-2xl font-black text-foreground tabular-nums">
  {dependents}
@@ -173,7 +174,7 @@ export default function InteractiveTable({
  <Slider
  id="dependents"
  aria-labelledby="dependents-label"
- aria-valuetext={`${dependents}명`}
+ aria-valuetext={`본인 포함 ${dependents}명`}
  min={1}
  max={10}
  step={1}
@@ -234,9 +235,6 @@ export default function InteractiveTable({
  <div
  className="rounded-2xl bg-primary p-6 relative overflow-hidden"
  >
- {/* 내부 글로우 */}
-
-
  <p className="text-xs font-black uppercase tracking-widest mb-3 relative z-10 text-white">
  예상 월 실수령액
  </p>
@@ -294,12 +292,8 @@ export default function InteractiveTable({
  </div>
  </div>
 
- {/* 사이드 광고 */}
  </div>
  </div>
-
- {/* 테이블 중간 광고 */}
-
 
  {/* 전체 테이블 섹션 */}
  <div

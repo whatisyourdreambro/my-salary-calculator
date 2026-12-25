@@ -96,6 +96,8 @@ export default function RandomDrawGame() {
  // 칸을 비우면 Number('') = 0 — 특별상도 없으면 당첨자 없는 레이스가 돌았다(N2-components-11)
  if (!Number.isInteger(winnerCount) || winnerCount < 0 || (winnerCount === 0 && specialPrizes.length === 0)) return alert("당첨자 수를 1명 이상 입력해주세요!");
  if (winnerCount > names.length) return alert("당첨자 수가 참가자 수보다 많습니다!");
+ // 없는 등수에 건 특별상은 아무도 받지 못한 채 레이스가 끝난다
+ if (specialPrizes.some(p => !Number.isInteger(p.rank) || p.rank < 1 || p.rank > names.length)) return alert(`특별상 등수는 1부터 참가자 수(${names.length})까지 입력해주세요!`);
 
  // Create Balls with Avatars
  ballsRef.current = names.map((name, i) => ({
@@ -179,7 +181,8 @@ export default function RandomDrawGame() {
  const width = window.innerWidth < 600 ? 400 : 900;
  const height = 800;
 
- if (canvas.width !== width * dpr) {
+ // 비트맵 폭은 정수로 내려간다 — 브라우저 배율(110% 등)에서 반올림 없이 비교하면 매 프레임 판을 새로 만든다
+ if (canvas.width !== Math.floor(width * dpr)) {
  canvas.width = width * dpr;
  canvas.height = height * dpr;
  // 판(비트맵)은 논리 400x800·900x800 그대로 두고 화면 폭에 맞춰 줄인다 — 고정 px 폭이면 휴대폰에서 오른쪽 벽이 잘렸다.
@@ -236,12 +239,13 @@ export default function RandomDrawGame() {
  });
 
  // Update & Draw Particles
- particlesRef.current.forEach((p, i) => {
+ particlesRef.current = particlesRef.current.filter(p => {
  p.x += p.vx;
  p.y += p.vy;
  p.life -= 0.02;
- if (p.life <= 0) particlesRef.current.splice(i, 1);
-
+ return p.life > 0;
+ });
+ particlesRef.current.forEach(p => {
  ctx.globalAlpha = p.life;
  if (p.type === "text") {
  ctx.font = `900 ${p.size}px sans-serif`;
@@ -444,7 +448,7 @@ export default function RandomDrawGame() {
  <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-primary/30 rounded-full blur-3xl pointer-events-none" />
 
  <div className="text-center mb-10 relative z-10">
- <h2 className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/80 mb-4 tracking-tight">
+ <h2 className="text-5xl font-black text-navy mb-4 tracking-tight">
  NEON MARBLE RACE
  <span className="block text-lg font-bold text-navy mt-2 tracking-widest opacity-80">GOD MODE EDITION</span>
  </h2>
@@ -508,12 +512,12 @@ export default function RandomDrawGame() {
  {/* Special Prizes */}
  <div className="bg-white/30 border border-canvas rounded-xl p-5">
  <div className="flex items-center justify-between mb-4">
- <label className="text-sm font-bold text-primary flex items-center gap-2">
+ <p className="text-sm font-bold text-navy flex items-center gap-2">
  <Gift className="w-4 h-4" /> 특별상 설정
- </label>
+ </p>
  <button
  onClick={addSpecialPrize}
- className="text-xs bg-canvas-dark hover:bg-canvas-deeper text-navy px-3 py-1 rounded-lg flex items-center gap-1 transition-colors"
+ className="text-xs bg-canvas-dark hover:bg-canvas-deeper text-secondary-foreground px-3 py-1 rounded-lg flex items-center gap-1 transition-colors"
  >
  <Plus className="w-3 h-3" /> 추가
  </button>
@@ -580,7 +584,7 @@ export default function RandomDrawGame() {
  animate={{ scale: 1, rotate: 0 }}
  className="mt-4 inline-block px-8 py-3 bg-gradient-to-r from-red-600 to-primary/80 text-navy font-black text-xl rounded-full shadow-[0_0_30px_rgba(220,38,38,0.6)]"
  >
- RACE FINISHED!
+ 레이스 종료!
  </motion.div>
  )}
  </div>
@@ -588,15 +592,17 @@ export default function RandomDrawGame() {
  {/* Canvas */}
  <canvas
  ref={canvasRef}
+ role="img"
+ aria-label="구슬 레이스 화면. 순위는 실시간 순위 목록에 나옵니다."
  className="w-full h-[600px] md:h-[800px] bg-[#0a0a0a] rounded-3xl border-4 border-canvas shadow-2xl cursor-crosshair"
  />
 
  {/* Live Leaderboard — 판 높이 안에서만(max-h). 판이 휴대폰·태블릿 폭에서 낮아져 당첨자가 많으면 상자가 판 아래 광고 위로 넘쳤다(pointer-events-none 이라 탭이 광고로 감) */}
  <div className="absolute top-24 right-2 sm:right-6 w-40 sm:w-80 max-h-[calc(100%_-_7rem)] overflow-hidden bg-electric/80 backdrop-blur-xl border border-white/10 rounded-2xl p-3 sm:p-6 pointer-events-none shadow-2xl">
  <h3 className="text-navy font-black mb-2 sm:mb-4 flex items-center gap-2 text-sm sm:text-lg">
- <Trophy className="w-5 h-5 text-primary" /> LIVE RANKING
+ <Trophy className="w-5 h-5" /> 실시간 순위
  </h3>
- <div className="space-y-2 max-h-[500px] overflow-hidden">
+ <div aria-live="polite" className="space-y-2 max-h-[500px] overflow-hidden">
  <AnimatePresence>
  {winners.map((ball) => {
  const specialPrize = specialPrizes.find(p => p.rank === ball.rank);
@@ -613,7 +619,7 @@ export default function RandomDrawGame() {
  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-black shadow-lg ${ball.rank === 1 ? "bg-gradient-to-br from-primary to-primary/80 text-primary-foreground" :
  ball.rank === 2 ? "bg-gradient-to-br from-gray-300 to-gray-500 text-black" :
  ball.rank === 3 ? "bg-gradient-to-br from-primary to-primary/80 text-white" :
- "bg-canvas-dark text-faint-blue"
+ "bg-canvas-dark text-secondary-foreground"
  }`}>
  {ball.rank}
  </div>
@@ -621,20 +627,20 @@ export default function RandomDrawGame() {
  <div className="flex items-center gap-2">
  <span className="text-navy font-bold text-lg truncate">{ball.name}</span>
  {specialPrize && (
- <span className="text-[10px] font-bold bg-secondary text-foreground px-1.5 py-0.5 rounded-full animate-pulse">
- {specialPrize.name}
+ <span className="text-[10px] font-bold bg-secondary text-secondary-foreground px-1.5 py-0.5 rounded-full animate-pulse">
+ {specialPrize.name || "특별상"}
  </span>
  )}
  </div>
  </div>
- {ball.rank === 1 && <Sparkles className="w-4 h-4 text-primary ml-auto animate-pulse" />}
+ {ball.rank === 1 && <Sparkles className="w-4 h-4 text-navy ml-auto animate-pulse" />}
  </motion.div>
  );
  })}
  </AnimatePresence>
  {winners.length === 0 && (
  <div className="text-faint-blue text-sm text-center py-8 italic">
- {gameState === "finished" ? "당첨자가 없습니다" : "Racing in progress..."}
+ {gameState === "finished" ? "당첨자가 없습니다" : "레이스 진행 중"}
  </div>
  )}
  </div>
@@ -645,15 +651,15 @@ export default function RandomDrawGame() {
  <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-4 z-20">
  <button
  onClick={() => setGameState("setup")}
- className="px-10 py-4 bg-card text-foreground font-black text-xl rounded-full hover:scale-110 transition-transform shadow-[0_0_30px_rgba(255,255,255,0.4)] flex items-center gap-2"
+ className="whitespace-nowrap px-10 py-4 bg-card text-foreground font-black text-xl rounded-full hover:scale-110 transition-transform shadow-[0_0_30px_rgba(255,255,255,0.4)] flex items-center gap-2"
  >
- <RotateCcw className="w-5 h-5" /> RESTART
+ <RotateCcw className="w-5 h-5" /> 다시 하기
  </button>
  </div>
  )}
  </div>
 
- {/* 레이스 종료(finished) 시에만 캔버스 아래 본문 흐름에 광고 — 오버레이(absolute RESTART·LIVE RANKING) 내부 배치는
+ {/* 레이스 종료(finished) 시에만 캔버스 아래 본문 흐름에 광고 — 오버레이(absolute 다시 하기·실시간 순위) 내부 배치는
  오클릭 정책 리스크라 금지. fun/layout(CALC_RESULT·쿠팡·HOME_TOP)과 무충돌, 다른 /fun 결과 화면 C3 배치와 동일 패턴
  — 전면 최적화 (운영자 지시 2026-09-02) */}
  {gameState === "finished" && (

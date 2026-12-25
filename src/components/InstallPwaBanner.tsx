@@ -48,20 +48,21 @@ export default function InstallPwaBanner() {
   useEffect(() => {
     if (!deferred) return;
     const startedAt = Date.now();
-    let yielded = false;
     const evaluate = () => {
       try {
         if (Date.now() - startedAt < BOTTOM_AD_GRACE_MS) {
           setAdBlocked(true);
           return;
         }
-        if (!yielded && isBottomAdPresent()) yielded = true;
-        setAdBlocked(yielded);
+        const adPresent = isBottomAdPresent();
+        setAdBlocked(adPresent);
+        // 한 번 양보하면 되돌리지 않으므로 더 확인할 것이 없다.
+        if (adPresent) clearInterval(interval);
       } catch {
         setAdBlocked(true);
       }
     };
-    evaluate();
+    setAdBlocked(true);
     const interval = setInterval(evaluate, BOTTOM_AD_CHECK_INTERVAL_MS);
     return () => clearInterval(interval);
   }, [deferred]);
@@ -112,6 +113,7 @@ export default function InstallPwaBanner() {
 
   const handleDismiss = () => {
     setVisible(false);
+    setDeferred(null); // 닫은 뒤에는 하단 광고 확인(1초 주기)도 멈춘다
     rememberDismiss();
   };
 
@@ -122,8 +124,7 @@ export default function InstallPwaBanner() {
       data-pwa-install-banner
       role="region"
       aria-label={english ? "Add to home screen" : "홈 화면에 추가"}
-      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md p-4 rounded-2xl bg-navy text-white shadow-2xl flex items-center gap-3 animate-slide-up"
-      style={{ animation: "slideUp 0.3s ease-out" }}
+      className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md p-4 rounded-2xl bg-navy text-white shadow-2xl flex items-center gap-3 animate-fade-in-up"
     >
       <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-electric flex items-center justify-center">
         <Download className="w-5 h-5" />

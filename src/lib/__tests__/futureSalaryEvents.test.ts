@@ -21,12 +21,11 @@ describe("이벤트 유형 변경 시 값 초기화", () => {
 
 describe("미래 연봉 탭 접근성 이름·상태 (2026-11-15 감사 components-b03-F03·F04, N2-components-07)", () => {
   const src = () => readFileSync(resolve(process.cwd(), "src/components/FutureSalaryCalculator.tsx"), "utf8");
-  it("직군·경력·상승률 제목이 입력칸과 이어진다", () => {
+  it("상승률 제목이 입력칸과 이어지고, 골라도 결과가 바뀌지 않던 직군·경력 칸은 없다", () => {
     const s = src();
-    for (const id of ["future-job", "future-exp", "future-rate"]) {
-      expect(s).toContain(`htmlFor="${id}"`);
-      expect(s).toContain(`id="${id}"`);
-    }
+    expect(s).toContain('htmlFor="future-rate"');
+    expect(s).toContain('id="future-rate"');
+    expect(s).not.toMatch(/future-job|future-exp|jobCategory|experienceLevel/);
   });
   it("예측/목표 전환은 눌림 상태를, 이벤트 칸과 삭제 단추는 이름을 갖는다", () => {
     const s = src();

@@ -66,8 +66,8 @@ describe("레이스 판은 열 폭에 맞춰 줄어든다 (components-b04-F02 1�
     expect(blocked(1, 0)).toBe(false);
   });
 
-  it("종료됐는데 당첨자가 없으면 'Racing in progress...' 대신 '당첨자가 없습니다'", () => {
-    expect(src).toContain('{gameState === "finished" ? "당첨자가 없습니다" : "Racing in progress..."}');
+  it("종료됐는데 당첨자가 없으면 '레이스 진행 중' 대신 '당첨자가 없습니다'", () => {
+    expect(src).toContain('{gameState === "finished" ? "당첨자가 없습니다" : "레이스 진행 중"}');
   });
 
   it("종료 상태 광고 자리는 그대로 캔버스 아래 본문 흐름 (광고 코드 변경 없음)", () => {
