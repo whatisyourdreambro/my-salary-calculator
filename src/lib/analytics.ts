@@ -76,20 +76,6 @@ export function trackCoupangClick(
 }
 
 /**
- * 금액을 500만원 구간 라벨로 변환한다 (예: 52,000,000 → "5000-5500만").
- *
- * Legacy helper preserved for callers/tests. The v2 calculation events do not send
- * monetary bands either. Upstream had already replaced exact values with bands;
- * this release removes those bands from calculation telemetry entirely.
- */
-export function salaryBand(amount: number): string {
-  if (!Number.isFinite(amount) || amount <= 0) return "unknown";
-  const step = 5_000_000;
-  const lo = Math.floor(amount / step) * step;
-  return `${lo / 10_000}-${(lo + step) / 10_000}만`;
-}
-
-/**
  * v2 successful calculation: trusted interaction + valid current result visible.
  * calc_submit was an inconsistent legacy input-idle/recalculate proxy and is retired.
  * Deliberately no arbitrary metadata argument: input amounts must stay in the browser.
@@ -395,7 +381,7 @@ export function trackAdFillStatus(
  * 제휴 오퍼 배치 — GA4 맞춤 측정기준 'position'(제휴 배치, Slot03)의 값.
  *   offer-slot  = OfferSlot(결과 연동 CTA 옆 병기, 쿠팡 폴백 없음)
  *   banner-slot = CoupangBanner 호출부를 오퍼 카드가 대체한 자리
- * 종전에는 position 을 보내지 않아 affiliate_impression 2,233건 전부 (not set) 이었다(2026-09-25 수정).
+ * 종전에는 position 을 보내지 않아 affiliate_impression 이 전부 (not set) 이었다(2026-09-25 수정).
  */
 export type AffiliatePlacement = "offer-slot" | "banner-slot";
 

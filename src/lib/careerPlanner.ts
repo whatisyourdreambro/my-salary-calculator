@@ -26,7 +26,7 @@ export interface JobChangeEvent extends BaseCareerEvent {
 
 export interface EducationEvent extends BaseCareerEvent {
  type: "education";
- durationYears: number; // How many years the education/sabbatical lasts
+ durationYears: number; // 계산에 쓰지 않는다 — 복귀 연봉은 이직 이벤트로 넣도록 화면에서 안내한다
  incomeDuringEvent: number; // Annual income during this period (can be 0)
  costPerYear: number; // e.g., tuition
 }
@@ -34,7 +34,7 @@ export interface EducationEvent extends BaseCareerEvent {
 export interface SideProjectEvent extends BaseCareerEvent {
  type: "side_project";
  initialAnnualIncome: number;
- growthRatePercent: number; // Annual growth rate of the side income
+ growthRatePercent: number; // 계산에 쓰지 않는다(매년 같은 금액) — 화면에도 그렇게 안내한다
 }
 
 export type CareerEvent = PromotionEvent | JobChangeEvent | EducationEvent | SideProjectEvent;
@@ -106,12 +106,6 @@ export function runCareerSimulation(
  currentSalary *= (1 + inputs.baseSalaryIncreasePercent / 100);
  }
 
- // Apply side income growth
- if (currentSideIncome > 0) {
- // Assuming a simple growth model for now
- // A more robust model would check which event started the side income
- }
-
  // Check for and apply career events
  for (const event of eventsByYear.get(i) ?? []) {
  eventDescription = eventDescription ? `${eventDescription} · ${event.description}` : event.description;
@@ -127,7 +121,7 @@ export function runCareerSimulation(
  currentSideIncome = event.initialAnnualIncome;
  break;
  case "education":
- // This is highly simplified. A real model would handle the duration.
+ // 비용은 그해 한 번만 빼고, 소득은 다음 이벤트가 있을 때까지 이 금액에서 이어진다.
  currentSalary = event.incomeDuringEvent;
  investedAssets -= event.costPerYear;
  break;

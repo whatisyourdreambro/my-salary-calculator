@@ -1,22 +1,13 @@
 // src/lib/freelancerCalculator.ts
 
-import { PENSION_BASE_2026 } from "./taxConstants2026";
-// 4대보험 요율은 현행 포인터 — 1/1 연도 전환 시 src/config/currentRates.ts 한 줄로 반영 (2026-09-25 N3)
-import { CURRENT_INSURANCE_RATES } from "@/config/currentRates";
-import { withholdingIncomeTax2026 } from "./withholdingTaxTable2026";
+import { calculateSalary2026 } from "./TaxLogic";
 
-/**
- * 3.3% 사업소득 또는 4대보험 적용 아르바이트 급여를 계산합니다.
- * @param income 월 소득 (세전)
- * @param taxType 세금 종류 ('freelancer' 또는 'part_time')
- * @returns 월 실수령액, 공제액 합계, 각 공제 항목
- */
-export function calculatePartTimeSalary(
- income: number,
- taxType: "freelancer" | "part_time"
-) {
- if (income <= 0) {
- return {
+// 인적용역 사업소득 원천징수 세율(소득세법 제129조 제1항 제3호). 지방소득세는 소득세의 10%.
+// 2027-01-01 지급분부터 2%(합계 2.2%)로 바뀐다(법률 제22151호 부칙 제16조). 화면의 '3.3%' 이름과 함께 바꿔야 한다.
+const FREELANCER_INCOME_TAX_RATE = 0.03;
+const LOCAL_TAX_RATIO = 0.1;
+
+const ZERO_RESULT = {
  netPay: 0,
  totalDeduction: 0,
  incomeTax: 0,
@@ -25,69 +16,47 @@ export function calculatePartTimeSalary(
  healthInsurance: 0,
  longTermCare: 0,
  employmentInsurance: 0,
- };
- }
+};
+
+/**
+ * 원천징수만 하는 사업소득 또는 4대보험 적용 아르바이트 급여를 계산합니다.
+ * @param income 월 소득 (세전)
+ * @param taxType 세금 종류 ('freelancer' 또는 'part_time')
+ * @returns 월 실수령액, 공제액 합계, 각 공제 항목
+ */
+export function calculatePartTimeSalary(
+ income: number,
+ taxType: "freelancer" | "part_time"
+) {
+ if (!Number.isFinite(income) || income <= 0) return { ...ZERO_RESULT };
 
  if (taxType === "freelancer") {
- // 사업소득 원천징수: 3.3% = 소득세 3% + 지방소득세 0.3% (소득세의 10%)
- const incomeTax = Math.round(income * 0.03); // 소득세 3%
- const localTax = Math.round(income * 0.003); // 지방소득세 0.3%
- const totalDeduction = incomeTax + localTax; // 합계 3.3%
- const netPay = income - totalDeduction;
+ const incomeTax = Math.round(income * FREELANCER_INCOME_TAX_RATE);
+ const localTax = Math.round(income * FREELANCER_INCOME_TAX_RATE * LOCAL_TAX_RATIO);
+ const totalDeduction = incomeTax + localTax;
  return {
- netPay: Math.round(netPay),
+ ...ZERO_RESULT,
+ netPay: Math.round(income - totalDeduction),
  totalDeduction,
  incomeTax,
  localTax,
- nationalPension: 0,
- healthInsurance: 0,
- longTermCare: 0,
- employmentInsurance: 0,
- };
- } else {
- // 4대보험 적용 (월 60시간 이상 근로자 기준) — 요율은 현행 포인터(CURRENT_INSURANCE_RATES) 사용.
- // 2026-08 대규모 점검: 장기요양보험(건강보험료의 13.14%) 누락 보완.
- // 국민연금 — 기준소득월액 상·하한 클램프 (2026.7~: 월 41만~659만, 정본)
- const pensionBase = Math.min(
- Math.max(income, PENSION_BASE_2026.MIN_MONTHLY),
- PENSION_BASE_2026.MAX_MONTHLY
- );
- const nationalPension = pensionBase * CURRENT_INSURANCE_RATES.NATIONAL_PENSION;
- const healthInsurance = income * CURRENT_INSURANCE_RATES.HEALTH_INSURANCE;
- const longTermCare =
- healthInsurance * CURRENT_INSURANCE_RATES.LONG_TERM_CARE_RATIO;
- const employmentInsurance =
- income * CURRENT_INSURANCE_RATES.EMPLOYMENT_INSURANCE;
-
- // 근로소득세 (1인 가구 기준) — 월 60시간 이상 4대보험 가입 알바는 세법상
- // 근로소득자다. 따라서 직장인 탭(TaxLogic.calculateSalary2026)과 같은 정본
- // 경로를 써야 한다.
- // 2026-09-06 전수검사 정정: 종전에는 근로소득공제를 일률 30% 로 근사하고,
- // 바로 위에서 계산한 국민연금(연금보험료공제)과 근로소득세액공제(§59)를
- // 과세표준·세액에서 빼지 않았다. 같은 화면에서 '직장인' 탭과 '알바' 탭이
- // 월 최대 10만원 가까이 다른 답을 냈다.
- // 2026-09-25(A17): 직장인 탭과 함께 근로소득 간이세액표(별표2) 월 원천징수액으로 전환.
- const incomeTax = withholdingIncomeTax2026(income, 1, 0);
- const localTax = incomeTax * 0.1;
-
- const totalDeduction =
- nationalPension +
- healthInsurance +
- longTermCare +
- employmentInsurance +
- incomeTax +
- localTax;
- const netPay = income - totalDeduction;
-
- return {
- netPay: Math.round(netPay),
- totalDeduction: Math.round(totalDeduction),
- incomeTax: Math.round(incomeTax),
- localTax: Math.round(localTax),
- nationalPension: Math.round(nationalPension),
- healthInsurance: Math.round(healthInsurance),
- longTermCare: Math.round(longTermCare),
- employmentInsurance: Math.round(employmentInsurance),
  };
  }
+
+ // 4대보험 적용 (월 60시간 이상 근로자 기준). 세법상 근로소득자이므로 직장인 탭과 같은 엔진을 그대로 쓴다
+ // (본인 1명·비과세 0원). 요율은 현행 포인터(src/config/currentRates.ts)를 따른다.
+ // 2026-12-25: 종전에는 같은 식을 따로 적어 보험료를 10원 미만에서 자르지 않았다 — 직장인 탭과 몇십 원씩 달랐고,
+ // 화면의 공제 항목을 더해도 총 공제액과 1~2원 어긋났다.
+ const salary = calculateSalary2026(income * 12, 0, 1, 0);
+ return {
+ // 월 소득이 국민연금 하한 보험료보다도 작은 입력(예: 1원)에서 실수령이 음수로 보이지 않게 한다.
+ netPay: Math.max(0, salary.netPay),
+ totalDeduction: salary.totalDeductions,
+ incomeTax: salary.incomeTax,
+ localTax: salary.localIncomeTax,
+ nationalPension: salary.nationalPension,
+ healthInsurance: salary.healthInsurance,
+ longTermCare: salary.longTermCare,
+ employmentInsurance: salary.employmentInsurance,
+ };
 }
