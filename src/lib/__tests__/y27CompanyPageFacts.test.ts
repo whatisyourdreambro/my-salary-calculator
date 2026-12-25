@@ -65,13 +65,15 @@ describe("공공기관 10곳 신입 행 — 알리오 2025년 결산 초임", ()
     }
   });
 
-  it("다른 회사 표는 종전 추정·종전 문장이다", () => {
+  it("다른 회사 표는 추정치이고 안내 문장도 추정이라고 적는다", () => {
     const samsung = company("samsung-electronics");
     const row = companySalaryTableRow(samsung, "entry");
     expect(row.official).toBeNull();
     expect(row.total).toBe(samsung.salary.entry.base + (samsung.salary.entry.incentive.avgAmount || 0));
     const body = text(renderToStaticMarkup(createElement(CompanySalaryTable, { company: samsung })));
-    expect(body).toContain("신입부터 임원까지 직급별 평균 연봉");
+    expect(body).toContain("신입부터 임원까지 직급별 추정 연봉");
+    expect(body).toContain("삼성전자 신입 추정");
+    expect(body).not.toMatch(/신입 평균|임원 평균/);
     expect(body).toContain("상승. 동일 업종 평균과 비교는 아래 인사이트 섹션에서 확인하세요.");
   });
 });
@@ -85,13 +87,14 @@ describe("회사 본문", () => {
     }
   });
 
-  it("표 신입 행이 공시 초임인 10곳만 본문의 신입 금액을 추정이라고 적는다", () => {
+  it("본문의 신입 금액은 모든 회사에서 추정이라고 적고, 공시 초임이 표에 있는 10곳은 직급별 문장에서도 밝힌다", () => {
     for (const c of companies) {
       const body = text(renderToStaticMarkup(createElement(CompanyNarrative, { company: c })));
       const official = officialEntryPayById.has(c.id);
-      expect(body.includes("신입 영끌 추정 연봉은"), c.id).toBe(official);
+      expect(body, c.id).toContain("신입 영끌 추정 연봉은");
+      expect(body, c.id).not.toContain("신입 영끌 평균 연봉은");
+      expect(body, c.id).toContain("다음과 같이 추정합니다.");
       expect(body.includes("신입(추정)은"), c.id).toBe(official);
-      expect(body.includes("신입 영끌 평균 연봉은"), c.id).toBe(!official);
     }
   });
 

@@ -206,7 +206,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                 <strong className="text-gray-800 dark:text-gray-200">{aggregate.count}개사</strong>의 신입 영끌 연봉
                 평균은 <strong className="text-blue-600 dark:text-blue-400">{formatSalaryKorean(aggregate.avgEntry)}</strong>,
                 중앙값은 {formatSalaryKorean(aggregate.medianEntry)}, 시니어 평균은{" "}
-                {formatSalaryKorean(aggregate.avgSenior)} 수준입니다. 평균 주당 근무시간은 약{" "}
+                {formatSalaryKorean(aggregate.avgSenior)} 수준입니다. 추정 주당 근무시간은 약{" "}
                 {aggregate.avgWeeklyHours}시간입니다.
               </p>
               {/* 모듈 id industry-list: InternalLinkTracker 위임 클릭 계측(속성만). 이 파일의 목록 3곳(회사·직업·다른 업계)이
@@ -237,7 +237,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                 ))}
               </div>
               <p className="mt-3 text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-                ※ 신입 영끌 연봉 = 기본급 + 평균 인센티브. 공개 자료 기반 추정치이며 부서·성과·연도에 따라
+                ※ 신입 영끌 연봉 = 기본급 + 평균 인센티브. 자체 추정치이며 부서·성과·연도에 따라
                 실제 금액과 다를 수 있습니다. 2026년 기준.
               </p>
             </section>

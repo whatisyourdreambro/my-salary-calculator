@@ -51,7 +51,7 @@ const CIVIL_NET_PAY_ANCHORS: Record<string, string> = {
 // 2026-12-25 INDEXING-07 — 직업 → 같은 직업의 급여 가이드 한 줄. 마지막 광고(MultiplexAd) 뒤에만 렌더.
 const JOB_GUIDE_LINKS: Record<string, { href: string; label: string }> = {
   nurse: { href: "/guides/nurse-salary", label: "간호사 신규·5년차·수간호사 월급 실수령액 표" },
-  cpa: { href: "/guides/cpa-salary-table-2026", label: "회계사 빅4·로컬·연차별 연봉 정리" },
+  cpa: { href: "/guides/cpa-salary-table-2026", label: "회계사 빅4·수습·파트너 연봉 정리" },
   banker: { href: "/guides/banker-starting-salary-2026", label: "5대 시중은행 신입 연봉 비교" },
 };
 

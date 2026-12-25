@@ -78,7 +78,7 @@ describe("salary-db/@below 가 그리는 것", () => {
     for (const { id } of companyRepository.getAll()) expect(modules(await html(CompanyBelow, { id })), id).toContain("company-after-ads");
   }, 20_000);
 
-  it("상장사 쪽은 직업 링크만, 비교 쪽은 비교 블록만", async () => {
+  it("상장사 쪽은 직업 링크만, 비교 쪽은 비교 블록과 확인한 급여만", async () => {
     let withJobs = 0;
     for (const { stockCode } of listedCohort) {
       const found = modules(await html(ListedBelow, { stockCode }));
@@ -87,7 +87,8 @@ describe("salary-db/@below 가 그리는 것", () => {
     }
     expect(withJobs).toBeGreaterThan(100);
     for (const { slug } of getComparePairs()) {
-      expect(modules(await html(CompareBelow, { slug })).filter((name) => name !== "company-after-ads"), slug).toEqual([]);
+      // compare-pay-facts 는 공시 평균 표를 만들 수 없는 쌍에만(어느 쌍인지는 y27TopPagesT3.test.ts)
+      expect(modules(await html(CompareBelow, { slug })).filter((name) => !["company-after-ads", "compare-pay-facts"].includes(name)), slug).toEqual([]);
     }
   }, 20_000);
 });

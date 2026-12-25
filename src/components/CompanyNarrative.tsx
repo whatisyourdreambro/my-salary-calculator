@@ -110,7 +110,7 @@ export default function CompanyNarrative({ company }: Props) {
         <p>
           <strong className="text-navy dark:text-canvas-50">{koName}</strong>{josaParticle(koName, "은/는")}{" "}
           <strong>{displayTierNarrative(company) ?? TIER_LABEL[company.tier]}</strong> 분류의{" "}
-          <strong>{industryLabelKo(company.industry)}</strong>{hasOfficialEntry ? " 기업입니다. 신입 영끌 추정 연봉은" : " 기업입니다. 신입 영끌 평균 연봉은"}{" "}
+          <strong>{industryLabelKo(company.industry)}</strong>{" 기업입니다. 신입 영끌 추정 연봉은"}{" "}
           <strong>{formatSalaryKorean(entryTotal)}</strong> 수준이며, 시니어급은{" "}
           <strong>{formatSalaryKorean(seniorTotal)}</strong>까지 올라갑니다.
         </p>
@@ -193,8 +193,8 @@ export default function CompanyNarrative({ company }: Props) {
         </h3>
         <p>
           {koName}{hasOfficialEntry
-            ? "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(추정)은"
-            : "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(사원)은"}{" "}
+            ? "의 직급별 연봉(영끌 기준)은 다음과 같이 추정합니다. 신입(추정)은"
+            : "의 직급별 연봉(영끌 기준)은 다음과 같이 추정합니다. 신입(사원)은"}{" "}
           <strong>{formatSalaryKorean(entryTotal)}</strong>, 주니어(사원·대리,
           3~5년차)는 <strong>{formatSalaryKorean(juniorTotal)}</strong>, 시니어(과장·차장,
           6~10년차)는 <strong>{formatSalaryKorean(seniorTotal)}</strong>,
