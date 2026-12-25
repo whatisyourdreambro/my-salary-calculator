@@ -1620,7 +1620,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["income-tax-bracket-sim", "earned-income-tax-quick"],
     faqs: [
-      { q: "경영 컨설턴트 연봉은 얼마인가요?", a: "McKinsey·BCG·Bain은 연봉을 공개하지 않습니다. 머니샐러리는 신입 어소시에이트를 7,000만~1억원, 성과 보너스까지 1억~1억5,000만원으로 추정합니다." },
+      { q: "경영 컨설턴트 연봉은 얼마인가요?", a: "McKinsey·BCG·Bain은 연봉을 공개하지 않습니다. 신입 어소시에이트는 7,000만~1억원, 성과 보너스까지 1억~1억5,000만원으로 추정합니다." },
     ],
     keywords: ["컨설턴트 연봉", "경영 컨설턴트 연봉", "McKinsey 연봉", "BCG 연봉", "컨설팅 연봉"],
     officialStats: {

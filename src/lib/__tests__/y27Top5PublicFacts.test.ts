@@ -160,7 +160,7 @@ describe("화면", () => {
       expect(cards.map((card) => card.value), id).toEqual([manwon(entry), averageCard, `${tenureYears(p.tenureMonths)}년`, manwon(bonus)]);
       expect(Math.max(...cards.map((card) => card.value.length)), id).toBeLessThanOrEqual("1억 847만원".length);
       const client = text(renderToStaticMarkup(createElement(CompanyDetailClient, { company: c, publicCards: cards })));
-      expect(client, id).toContain(`신입 초임 공시 ${cards[0].value} 2025년 결산`);
+      expect(client, id).toContain(`신입 초임 공시 ${cards[0].value} 2025년`);
       expect(client, id).not.toMatch(/문화 참고 지표|인센티브 범위|신입 총보상 추정/);
       const answer = buildCompanyFaq(c).find((item) => item.question.includes("신입 초봉"))!.answer;
       expect(answer, id).toContain(`초임은 2025년 결산 공시 기준 ${manwon(entry)}입니다`);

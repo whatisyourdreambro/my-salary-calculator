@@ -429,7 +429,7 @@ const cardAmount = (thousand: number) => {
 export function publicPayCards(p: PublicPay): readonly { label: string; value: string; sub: string }[] {
   const [year, entry, average, bonus] = p.years[0];
   return [
-    { label: "신입 초임 공시", value: cardAmount(entry), sub: `${year}년 결산 · 성과급 ${entryIncludesBonus(p) ? "일부 포함" : "제외"}` },
+    { label: "신입 초임 공시", value: cardAmount(entry), sub: entryIncludesBonus(p) ? `${year}년 · 성과급 일부 포함` : `${year}년 결산 · 성과급 제외` },
     { label: "직원 평균보수", value: cardAmount(average), sub: `${year}년 정규직 · 성과급 포함` },
     { label: "평균 근속", value: `${tenureYears(p.tenureMonths)}년`, sub: `${year}년 정규직` },
     { label: "성과급 평균", value: cardAmount(bonus), sub: `${year}년 1인당` },
