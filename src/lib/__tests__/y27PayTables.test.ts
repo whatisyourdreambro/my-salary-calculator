@@ -37,6 +37,7 @@ describe("2026 표 끝의 금액 링크", () => {
     expect(hrefs).toEqual(getStaticMonthlyAmounts().map((amount) => `/monthly/${amount}`));
     expect(new Set(hrefs).size).toBe(hrefs.length);
     expect(linksAt("/table/2026/monthly/")).toEqual(hrefs);
+    expect(linksAt("/table/2027/monthly")).toEqual(hrefs);
   });
   it("연봉 표: 사이트맵에 있는 낮은 연봉 5개", () => {
     const hrefs = linksAt("/table/2026/annual");
@@ -45,7 +46,7 @@ describe("2026 표 끝의 금액 링크", () => {
     for (const href of hrefs) expect(grid.has(Number(href.replace("/salary/", ""))), href).toBe(true);
   });
   it("주급·시급 표에는 없다", () => {
-    for (const p of ["/table/2026/weekly", "/table/2026/hourly", "/"]) expect(linksAt(p), p).toEqual([]);
+    for (const p of ["/table/2026/weekly", "/table/2026/hourly", "/table/2027/annual", "/table/2027/weekly", "/table/2027/hourly", "/"]) expect(linksAt(p), p).toEqual([]);
   });
   it("모든 광고·공유 뒤에 있다", () => {
     const src = read("src/app/table/2026/layout.tsx");
@@ -74,7 +75,11 @@ describe("2027 연봉 표 끝의 비교표", () => {
   });
   it("모든 광고 뒤에 있다", () => {
     const src = read("src/app/table/2027/layout.tsx");
-    expect(src.indexOf("<PageFooterAds")).toBeLessThan(src.indexOf("<AnnualComparisonFromPath"));
+    for (const box of ["<AnnualComparisonFromPath", "<AmountLinksFromPath />"]) {
+      expect(src.indexOf("<PageFooterAds"), box).toBeGreaterThan(-1);
+      expect(src.indexOf("<PageFooterAds"), box).toBeLessThan(src.indexOf(box));
+      expect(src.indexOf("<SalaryTableNextStepsFromPath"), box).toBeLessThan(src.indexOf(box));
+    }
   });
 });
 

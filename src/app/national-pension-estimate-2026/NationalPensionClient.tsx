@@ -12,7 +12,7 @@ function fmt(n: number): string {
 
 /**
  * 단순화된 국민연금 예상수령액 계산:
- *  - 40년 가입 시 소득대체율 43% (2026년 적용, 연금개혁 반영)
+ *  - 40년 가입 시 소득대체율 43% (2027년 적용, 연금개혁 반영)
  *  - 가입기간에 비례 (40년 = 100%, 40년을 넘으면 1년마다 40년분의 2.5% 더 — 국민연금법 제51조 제1항 단서:
  *    20년 초과 1년마다 5% 가산, 상한 없음. 종전에는 40년에서 멈춰 41~45년 결과가 같았다)
  *  - 10년 미만은 반환일시금 처리 (월 연금 0), 소득이 비어 있으면 0원 (하한 41만원으로 올려 계산하지 않는다)
@@ -26,7 +26,7 @@ function calcMonthlyPension(years: number, avgMonthlyIncome: number): number {
     PENSION_BASE_2026.MAX_MONTHLY
   );
   const yearRatio = years / 40;
-  const replacementRate = 0.43; // 40년 기준 43% (2026년 적용)
+  const replacementRate = 0.43; // 40년 기준 43% (2027년 적용)
   return clampedIncome * replacementRate * yearRatio;
 }
 
@@ -153,7 +153,7 @@ export default function NationalPensionClient() {
         </div>
 
         <p className="mt-4 text-xs text-faint-blue leading-relaxed">
-          ※ 본 계산기는 40년 가입 시 소득대체율 43%(2026년 적용)를 기준으로 한 단순 추정치입니다.
+          ※ 본 계산기는 40년 가입 시 소득대체율 43%(2027년 적용)를 기준으로 한 단순 추정치입니다.
           실제로는 연도별 소득대체율이 다르지만 40년 전 기간에 43%를 가정해 단순화했습니다. 실제
           연금액은 A값(전체 가입자 평균소득)·B값(본인 평균소득)·물가상승률 등을 반영한 정밀 공식으로
           산정되며, 국민연금공단(1355) 또는 NPS 홈페이지의 &quot;내 연금 알아보기&quot;에서 정확한

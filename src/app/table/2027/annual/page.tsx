@@ -63,7 +63,7 @@ const FAQ_ITEMS = [
   {
     question: "2026년 표와 어떤 점이 다른가요?",
     answer:
-      "계산 기준(비과세 식대 월 20만원·본인 1인 공제)과 표 구간은 동일하고, 국민연금·장기요양 요율만 바뀌었습니다. 각 행의 링크로 들어가는 상세 페이지는 2026년 기준이므로 두 항목이 소폭 다를 수 있습니다.",
+      "계산 기준(비과세 식대 월 20만원·본인 1인 공제)과 표 구간은 동일하고, 국민연금·장기요양 요율만 바뀌었습니다. 각 행의 링크로 들어가는 상세 페이지도 2027년 기준입니다.",
   },
 ];
 
@@ -91,11 +91,11 @@ function AnnualTable2027() {
       <JsonLd data={tableJsonLd} />
       <TableHero
         tableOverlap
-        badgeText="2027 국민연금 5.0% 인상 선반영"
+        badgeText="2027 국민연금 5.0% 인상 반영"
         title={
           <>
             2027 연봉 실수령액 <br className="sm:hidden" />
-            <span className="text-electric whitespace-nowrap">미리보기</span>
+            <span className="text-electric whitespace-nowrap">표</span>
           </>
         }
         description={
@@ -170,7 +170,7 @@ function AnnualTable2027() {
 
         <div className="mt-4 text-center text-faint-blue text-sm pb-8">
           * 월 비과세 20만원·본인 1명·자녀 0명 기준. 국민연금 5.0%·건강보험 3.595% 적용, 고용보험·근로소득 간이세액표는 2026년 기준 준용입니다.
-          실제 지급액은 당시 공식 기준과 급여 정산 조건에 따라 달라질 수 있습니다. 각 행의 상세 페이지는 2026년 기준입니다.
+          실제 지급액은 당시 공식 기준과 급여 정산 조건에 따라 달라질 수 있습니다. 각 행의 상세 페이지는 2027년 기준입니다.
         </div>
       </div>
     </main>

@@ -328,12 +328,12 @@ export default function MinimumWage2027Page() {
             <p className="text-sm opacity-90">본인 시급 vs 최저임금 비교</p>
           </Link>
           <Link
-            href="/minimum-wage-2026"
+            href="/table/2027/monthly"
             className="block p-6 bg-white border border-canvas-200 rounded-3xl text-navy hover:border-electric transition-colors"
           >
             <FileText className="w-8 h-8 text-electric mb-3" />
-            <h3 className="text-lg font-black mb-2">최저임금 2026</h3>
-            <p className="text-sm text-muted-blue">2026년 말까지 적용</p>
+            <h3 className="text-lg font-black mb-2">2027 월급 표</h3>
+            <p className="text-sm text-muted-blue">세후 금액 바로 보기</p>
           </Link>
           <Link
             href="/social-insurance-rates-2027"
