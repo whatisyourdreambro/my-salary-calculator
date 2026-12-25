@@ -214,7 +214,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "hl-mando-salary-2026": ["9b6fc0e1fe90c437", "2026-12-25"],
   "isa-account-guide": ["e2d7d468d84cc321", "2026-11-03"],
   "kai-salary-2026": ["691e4ded995b694d", "2026-11-03"],
-  "minimum-wage-impact-2026": ["85d5f0028af37646", "2026-11-03"],
+  "minimum-wage-impact-2026": ["a1f526db18643197", "2027-01-01"],
   "n-job-tax-2026": ["2546c08b4dc0201d", "2026-11-03"],
   "national-pension-strategy-2026": ["1cd901d5acebd066", "2026-12-25"],
   "newlywed-tax-benefits-2026": ["16bb6961a12c90ec", "2026-11-03"],
@@ -251,6 +251,13 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "vat-filing-2026": ["b88455d06fb69eff", "2026-11-03"],
   "year-end-tax-2026": ["0e6877c204c8d3a0", "2026-11-03"],
   "multi-home-heavy-tax-2026": ["39f17af8a50dba60", "2026-12-25"],
+  "jeonse-scam-prevention": ["5583f195a13db3d9", "2026-12-25"],
+  "marriage-tax-benefits-2026": ["edba0d1d2eaef8fa", "2026-12-25"],
+  "real-estate-tax-comprehensive": ["e0636e3413da9af5", "2026-12-25"],
+  "subscription-account-tips": ["af3d7fc4ee3759a0", "2026-12-25"],
+  "burdened-gift-strategy-2026": ["a663a2f2955fb500", "2026-12-25"],
+  "child-lifecycle-savings-2026": ["9a04d12748a23943", "2026-12-25"],
+  "gift-children-with-bonus-2026": ["591184ceb734718f", "2026-12-25"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);
