@@ -1,5 +1,8 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { OFFICIAL_WAGE_STATS, officialWageStanding } from "@/data/officialWageStats";
+import SalaryTierCard from "@/components/SalaryTierCard";
+import { OFFICIAL_WAGE_STATS, officialWageStanding, officialWageTier } from "@/data/officialWageStats";
 
 describe("국세청 근로소득 통계로 본 위치", () => {
   it("백분위 값 사이는 채워 넣지 않고 구간으로만 말한다", () => {
@@ -23,5 +26,27 @@ describe("국세청 근로소득 통계로 본 위치", () => {
     }
     expect(points[points.length - 1]).toEqual([50, medianManwon]);
     expect(meanManwon).toBeGreaterThan(medianManwon);
+  });
+});
+
+describe("연봉 카드", () => {
+  it("카드의 큰 글자는 같은 통계의 구간과 같다", () => {
+    for (let gross = 0; gross <= 20_000; gross += 37) {
+      const { headline } = officialWageTier(gross);
+      const standing = officialWageStanding(gross);
+      expect(standing.startsWith(headline) || (headline === "중위보다 아래" && standing.endsWith("보다 아래")), `${gross}: ${headline} / ${standing}`).toBe(true);
+    }
+    expect(["CHALLENGER", "GRANDMASTER", "MASTER", "DIAMOND", "PLATINUM", "GOLD", "SILVER"]).toEqual(
+      [10_001, 9_117, 6_500, 5_100, 4_100, 3_417, 3_416].map((gross) => officialWageTier(gross).name));
+  });
+
+  it("비과세 식대 연 240만원을 뺀 총급여로 견주고, 출처 없는 30대 참고표를 쓰지 않는다", () => {
+    const card = (annualSalary: number) => renderToStaticMarkup(createElement(SalaryTierCard, { annualSalary }));
+    // 연봉 5,300만원 − 240만원 = 5,060만원 → 30~40%, 5,340만원 − 240만원 = 5,100만원 → 20~30%
+    expect(card(53_000_000)).toContain("상위 30~40%");
+    expect(card(53_400_000)).toContain("상위 20~30%");
+    const html = card(50_000_000);
+    expect(html).toContain("국세청 2024년 귀속 통계 기준");
+    expect(html).not.toMatch(/30대|자체 참고표|LEVEL MAX|🥔/);
   });
 });

@@ -34,6 +34,7 @@ export const jobPayPart02: JobPayPart = {
         text: ["2026년 10월 2일 신임 법관 146명이 임명됐고, 연수를 마친 뒤 2027년 2월 22일 각급 법원에 배치됩니다. 판사 임기는 10년이며 연임할 수 있고 정년은 65세입니다. 경력 20년 이상을 뽑는 전담법관은 처음 호봉이 13호봉을 넘지 못합니다."],
       },
     ],
+    publicPension: { fund: "civil", mealIncluded: true },
     netExamples: [
       { label: "2026년 3호봉, 법조경력 10년 미만", annualManwon: 7428 },
       { label: "2026년 9호봉, 경력 15년에 한 번 연임", annualManwon: 12376 },
@@ -93,6 +94,7 @@ export const jobPayPart02: JobPayPart = {
         ],
       },
     ],
+    publicPension: { fund: "civil", mealIncluded: true },
     netExamples: [
       { label: "2026년 1호봉(직무성과금 제외)", annualManwon: 6248 },
       { label: "2026년 9호봉, 근무 15년(직무성과금 제외)", annualManwon: 11800 },
@@ -152,6 +154,7 @@ export const jobPayPart02: JobPayPart = {
         text: ["원서 접수는 2027년 1월 25~29일, 필기는 3월 27일입니다. 이 시험부터 한국사는 한국사능력검정시험 3급 이상 성적으로 대신합니다. 2026년에는 3,802명을 뽑는 데 10만8,718명이 지원했습니다."],
       },
     ],
+    publicPension: { fund: "civil", mealIncluded: true },
     netExamples: [
       { label: "2026년 8급 5호봉, 근무 5년 6개월", annualManwon: 3656 },
       { label: "2026년 7급 11호봉, 근무 12년 6개월", annualManwon: 5071 },
@@ -216,6 +219,7 @@ export const jobPayPart02: JobPayPart = {
         text: ["PSAT 성적이 1차 시험을 대신하지만 공채 원서는 따로 내야 합니다. 영어와 한국사 성적은 7월 16일까지 발표된 것만 인정됩니다."],
       },
     ],
+    publicPension: { fund: "civil", mealIncluded: true },
     netExamples: [
       { label: "2026년 7급 6호봉, 근무 5년", annualManwon: 4143 },
       { label: "2026년 6급 11호봉, 근무 11년", annualManwon: 5570 },
@@ -242,7 +246,7 @@ export const jobPayPart02: JobPayPart = {
       {
         title: "처음 연봉은 이렇게 잡힙니다",
         text: [
-          "5급으로 새로 임용되면 같은 경력의 호봉제 공무원이 받을 봉급과 정근수당 등을 합쳐 기본연봉을 정합니다. 그 금액이 하한보다 적으면 하한액으로 맞춥니다.",
+          "5급으로 새로 임용되면 같은 경력의 호봉제 공무원이 받을 봉급과 정근수당 등을 합쳐 기본연봉을 정합니다. 그 금액이 하한보다 적으면 하한액으로 맞춥니다. 하한액에 아래의 직급보조비와 급식비를 더하면 세전 연 4,702만원입니다.",
           "승진한 6급도 승진한 해 12월 31일의 호봉으로 같은 계산을 합니다. 그래서 같은 사무관이라도 공채로 막 들어온 사람보다 20년 근무 끝에 승진한 사람의 기본연봉이 높습니다.",
         ],
       },
@@ -275,9 +279,10 @@ export const jobPayPart02: JobPayPart = {
         text: ["2027년에는 PSAT '심화' 시험이 2월 27일, 공채 원서 접수가 3월 4~8일, 2차 시험이 행정직 7월 13~17일, 과학기술직 7월 20~23일입니다. 2026년 최종합격자는 행정직 259명과 과학기술직 101명이었고 평균 나이는 두 직군 모두 27.8세였습니다."],
       },
     ],
+    publicPension: { fund: "civil", mealIncluded: true },
     netExamples: [
-      { label: "2026년 5급 연봉 하한액(직급보조비 등 별도)", annualManwon: 4210 },
-      { label: "2026년 5급 연봉 상한액(직급보조비 등 별도)", annualManwon: 8652 },
+      { label: "2026년 5급 연봉 하한액 + 직급보조비·급식비", annualManwon: 4702 },
+      { label: "2026년 5급 연봉 상한액 + 직급보조비·급식비", annualManwon: 9144 },
     ],
     links: [
       { href: "/civil-servant-pay-2026", label: "2026년 5급 이상 봉급표 보기" },
@@ -332,6 +337,7 @@ export const jobPayPart02: JobPayPart = {
         text: ["소방청은 2025년 7월, 이듬해 채용부터 필기를 3월 초로 당기고 5월에 최종 합격자를 발표하겠다고 밝혔습니다. 신임 교육은 전국이 똑같이 7월부터 12월까지이고, 마치면 그다음 1월에 임용되는 일정입니다."],
       },
     ],
+    publicPension: { fund: "civil", mealIncluded: true },
     netExamples: [
       { label: "2026년 소방사 1호봉(위험·진화 수당 포함, 시간외·야간·휴일 제외)", annualManwon: 3488 },
       { label: "2026년 소방교 4호봉(위험·진화 수당 포함, 시간외·야간·휴일 제외)", annualManwon: 3827 },
@@ -388,6 +394,7 @@ export const jobPayPart02: JobPayPart = {
         text: ["2026년 순경 공채는 남녀 구분을 없애고 6,062명을 뽑는 계획으로 공고됐습니다. 체력은 장애물 달리기, 장대 허들넘기, 밀기·당기기, 구조하기, 방아쇠 당기기를 4분 40초 안에 이어서 마쳐야 하고, 합격하면 9개월 동안 신임 교육을 받습니다."],
       },
     ],
+    publicPension: { fund: "civil", mealIncluded: true },
     netExamples: [
       { label: "2026년 순경 1호봉 외근(시간외·야간·출동수당 제외)", annualManwon: 3392 },
       { label: "2026년 경위 1호봉(시간외·위험근무수당 제외)", annualManwon: 3810 },
@@ -449,6 +456,7 @@ export const jobPayPart02: JobPayPart = {
         text: ["2026년 12월 2일 국회를 통과한 예산을 다룬 보도의 내용입니다. 호봉별 봉급은 공무원보수규정 별표 13이 개정·공포돼야 확정됩니다."],
       },
     ],
+    publicPension: { fund: "military", mealIncluded: true },
     netExamples: [
       { label: "하사 1호봉(2027년 월평균 약 300만원)", annualManwon: 3600 },
       { label: "2026년 상사 7호봉, 복무 10~15년(주택·장려수당 포함, 시간외수당 제외)", annualManwon: 5290 },
@@ -505,6 +513,7 @@ export const jobPayPart02: JobPayPart = {
         text: ["9급에서 5년 6개월, 8급에서 7년을 채우면 근속승진 대상이고 7급에서 6급은 11년입니다. 6급 근속승진은 한 해 후보자의 절반까지만 됩니다. 군인 계급과 견준 표에는 5급이 소령, 6급이 대위, 7급 이하가 부사관으로 적혀 있지만 징계권자를 정할 때만 쓰는 기준이고 봉급과는 관계가 없습니다."],
       },
     ],
+    publicPension: { fund: "civil", mealIncluded: true },
     netExamples: [{ label: "2026년 9급 5호봉, 부사관 경력 4년(시간외수당 제외)", annualManwon: 3465 }],
     links: [
       { href: "/calc/civil-servant-net-pay", label: "군무원 호봉으로 실수령액 계산하기" },

@@ -28,6 +28,7 @@ import {
   DART_CITATION,
   reportDataUrls,
   temporalCoverageOfYears,
+  visibleBonusSource,
 } from "./reportDatasetMeta";
 
 const SITE_URL = "https://www.moneysalary.com";
@@ -269,7 +270,7 @@ export function buildBonusRows(): BonusDatasetRow[] {
         fixedAmountManwon: pay.fixedAmountManwon ?? null,
         status: BONUS_STATUS_OVERRIDE[`${p.calcSlug}:${pay.year}:${pay.scheme}`] ?? payoutStatus(pay),
         grade: /사업보고서|공시/.test(pay.source) ? "공시" : "보도",
-        source: pay.source,
+        source: visibleBonusSource(pay.source),
         note: pay.note ?? "",
       });
     }

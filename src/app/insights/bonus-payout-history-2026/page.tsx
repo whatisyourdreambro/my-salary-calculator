@@ -24,6 +24,7 @@ import {
   DART_CITATION,
   reportDataUrls,
   temporalCoverageOfYears,
+  visibleBonusSource,
 } from "../_lib/reportDatasetMeta";
 
 export const dynamic = "force-static";
@@ -146,7 +147,7 @@ function PayoutTable({
                 <td className="py-2 px-3 tabular-nums font-black text-electric">{renderValue(r)}</td>
                 <td className="py-2 px-3 text-xs text-muted-blue max-w-[320px]">
                   {r.note ? <>{r.note} — </> : null}
-                  {r.source}
+                  {visibleBonusSource(r.source)}
                 </td>
               </tr>
             ))}

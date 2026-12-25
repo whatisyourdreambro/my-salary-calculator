@@ -48,3 +48,30 @@ export function officialWageStanding(grossManwon: number, stats: OfficialWageSta
   }
   return `중위(${stats.medianManwon.toLocaleString("ko-KR")}만원)보다 아래`;
 }
+
+export interface OfficialWageTier {
+  /** 카드 가운데에 크게 적는 말 — "상위 7.3%", "상위 10~20%", "중위보다 아래" */
+  headline: string;
+  name: string;
+  icon: string;
+  color: string;
+}
+
+const TIERS = [
+  { name: "CHALLENGER", icon: "👑", color: "from-blue-400 to-cyan-300" },
+  { name: "GRANDMASTER", icon: "🔥", color: "from-yellow-400 to-orange-400" },
+  { name: "MASTER", icon: "🦁", color: "from-red-500 to-orange-400" },
+  { name: "DIAMOND", icon: "💎", color: "from-sky-400 to-blue-500" },
+  { name: "PLATINUM", icon: "☘️", color: "from-teal-400 to-green-400" },
+  { name: "GOLD", icon: "🥇", color: "from-yellow-500 to-amber-400" },
+  { name: "SILVER", icon: "🥈", color: "from-slate-300 to-slate-400" },
+] as const;
+
+/** 연봉 카드의 등급 — 공식 통계에 있는 경계(1억원 초과, 상위 10·20·30·40·50%)만 쓴다 */
+export function officialWageTier(grossManwon: number, stats: OfficialWageStats = OFFICIAL_WAGE_STATS): OfficialWageTier {
+  if (grossManwon > 10_000) return { headline: `상위 ${stats.over100m.sharePercent}%`, ...TIERS[0] };
+  const i = stats.points.findIndex(([, manwon]) => grossManwon >= manwon);
+  if (i < 0) return { headline: "중위보다 아래", ...TIERS[TIERS.length - 1] };
+  const top = stats.points[i][0];
+  return { headline: i === 0 ? `상위 ${top}%` : `상위 ${stats.points[i - 1][0]}~${top}%`, ...TIERS[i + 1] };
+}

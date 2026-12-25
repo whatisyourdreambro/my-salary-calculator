@@ -30,7 +30,7 @@ vi.mock("@/components/Breadcrumbs", () => ({ default: () => null }));
 vi.mock("@/app/table/2026/SeasonalLinks", () => ({ default: () => null }));
 vi.mock("@/lib/relatedGuides", () => ({ getRelatedGuides: () => [] }));
 
-import { formatManwonKorean, formatManwonRange } from "@/lib/manwonFormat";
+import { formatManwonKorean, formatManwonRange, formatManwonShort } from "@/lib/manwonFormat";
 import { formatSalaryKorean } from "@/lib/seo";
 import { jobsData } from "@/data/jobsData";
 import { industriesData } from "@/data/industriesData";
@@ -93,6 +93,17 @@ describe("formatManwonKorean", () => {
       expect(out).toBe(formatSalaryKorean(n * 10000));
       expect(out).not.toMatch(FIVE_DIGIT_MANWON);
     }
+  });
+});
+
+describe("formatManwonShort", () => {
+  it("좁은 칸에서는 1억 이상을 소수점 억으로, 종전 다섯 자리보다 짧게", () => {
+    expect(formatManwonShort(13_000)).toBe("1.3억원");
+    expect(formatManwonShort(10_500)).toBe("1.05억원");
+    expect(formatManwonShort(10_000)).toBe("1억원");
+    expect(formatManwonShort(9_900)).toBe("9,900만원");
+    expect(formatManwonShort(12_147)).toBe("1억 2,147만원");
+    for (let n = 10_000; n <= 60_000; n += 100) expect(formatManwonShort(n).length).toBeLessThan(`${n.toLocaleString("ko-KR")}만원`.length);
   });
 });
 
@@ -227,12 +238,13 @@ describe("/salary·/monthly FAQ (FAQPage JSON-LD 원천)", () => {
   });
 
   // 2026-12-25: 출처를 확인한 국세청 숫자(src/data/officialWageStats.ts)로 답한다. 확인하지 못했던 옛 숫자는 돌아오면 안 된다.
-  it("G9: 연봉 위치는 출처가 확인된 국세청 통계로만 답하고, 티어 카드가 자체 참고표임을 밝힌다", async () => {
+  it("G9: 연봉 위치는 출처가 확인된 국세청 통계로만 답한다(연봉 카드도 같은 통계를 쓴다)", async () => {
     const text = JSON.stringify(await renderSalary(50_000_000));
     expect(text).not.toMatch(/4,200만원|3,200만원/);
     expect(text).toContain("국세청 2024년 귀속 통계와 견주면 상위 30~40% 사이입니다(비과세 연 240만원을 뺀 총급여 4,760만원 기준)");
     expect(text).toContain("1인당 평균 총급여는 4,475만원, 한가운데인 중위는 3,417만원");
-    expect(text).toContain("티어 카드는 자체 참고표라");
+    expect(text).not.toContain("자체 참고표");
+    expect(text).toContain("나이·직업을 나누지 않은 전체 근로자 통계입니다.");
   });
 
   it("/monthly FAQ 의 상여 400% 환산 연봉은 1억 이상에서 억 표기, 미만은 종전 그대로", async () => {

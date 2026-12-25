@@ -13,7 +13,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
 import JsonLd from "@/components/JsonLd";
 import SiblingHubsNav from "@/components/SiblingHubsNav";
-import { formatManwonKorean } from "@/lib/manwonFormat";
+import { formatManwonShort } from "@/lib/manwonFormat";
 
 export const dynamic = "force-static";
 
@@ -158,19 +158,19 @@ export default function RegionIndexPage() {
                     <div className="flex justify-between items-center">
                       <span className="text-muted-blue dark:text-canvas-400">신입</span>
                       <span className="font-bold text-foreground dark:text-canvas-200">
-                        {formatManwonKorean(region.salary.entry.avg)}
+                        {formatManwonShort(region.salary.entry.avg)}
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-muted-blue dark:text-canvas-400">3~5년차</span>
                       <span className="font-bold text-foreground dark:text-canvas-200">
-                        {formatManwonKorean(region.salary.junior.avg)}
+                        {formatManwonShort(region.salary.junior.avg)}
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-muted-blue dark:text-canvas-400">시니어(10년+)</span>
                       <span className="font-bold text-foreground dark:text-canvas-200">
-                        {formatManwonKorean(region.salary.senior.avg)}
+                        {formatManwonShort(region.salary.senior.avg)}
                       </span>
                     </div>
                   </div>

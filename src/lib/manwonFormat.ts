@@ -42,3 +42,19 @@ export function formatManwonRange(min: number, max: number): string {
   if (max < EOK_IN_MANWON) return `${min.toLocaleString("ko-KR")}~${max.toLocaleString("ko-KR")}만원`;
   return `${formatManwonKorean(min).replace(/원$/, "")}~${formatManwonKorean(max)}`;
 }
+
+/**
+ * 좁은 칸용 짧은 표기 — 1억 이상이고 100만원 단위로 떨어지면 "1.35억원", 아니면 formatManwonKorean 과 같다.
+ * 광고 위 표·버튼에서 "13,500만원"을 "1억 3,500만원"으로 쓰면 글자가 넓어져 줄이 늘고 광고가 최대 75px 내려갔다
+ * (2026-12-25 실측: 직업 24쪽·업종 2쪽, 360~547px 화면). 이 표기는 종전 글자보다 넓지 않다.
+ */
+export function formatManwonShort(manwon: number): string {
+  if (!Number.isFinite(manwon) || manwon < EOK_IN_MANWON || manwon % 100 !== 0) return formatManwonKorean(manwon);
+  return `${Math.round(manwon / 100) / 100}억원`;
+}
+
+/** 짧은 범위 표기 — "5,500~9,000만원"·"8,000만~1.3억원"·"1억~1.8억원" */
+export function formatManwonShortRange(min: number, max: number): string {
+  if (max < EOK_IN_MANWON) return formatManwonRange(min, max);
+  return `${formatManwonShort(min).replace(/원$/, "")}~${formatManwonShort(max)}`;
+}
