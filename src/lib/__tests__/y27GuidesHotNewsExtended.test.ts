@@ -72,7 +72,7 @@ describe("hot-news-2026-extended 사실관계", () => {
   });
 
   it("2026년까지만 적용되는 공제에는 기한을 적는다", () => {
-    expect(text("newlywed-child-birth-benefit-2026")).toContain("출산·입양 공제(2026년까지)");
+    expect(text("newlywed-child-birth-benefit-2026")).toContain("출산 공제(2026년까지)");
     expect(text("newlywed-deduction-first-year-2026")).toContain("2026년 출산·입양분까지");
     expect(text("child-education-deduction-limit-2026")).toContain("2027년에 낸 영어학원비는 제외");
     expect(text("youth-k-pass-mass-transit-2026")).not.toContain("대중교통 40%");

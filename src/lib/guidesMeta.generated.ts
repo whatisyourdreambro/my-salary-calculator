@@ -3117,7 +3117,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "newlywed-child-birth-benefit-2026",
   "title": "자녀 1명 출산 시 정부 지원 총정리 — 6+6 + 자녀세액공제 + 산후조리원",
-  "description": "출산휴가 90일 + 6+6 부모육아휴직 + 산후조리원 200만원 + 자녀장려금 100만원 + 출산·입양 공제(2026년까지).",
+  "description": "출산휴가 90일 + 6+6 부모육아휴직 + 산후조리원 200만원 + 자녀장려금 100만원 + 출산 공제(2026년까지).",
   "category": "세금",
   "tags": [
    "출산",
@@ -3574,7 +3574,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 892
+  "contentChars": 890
  },
  {
   "slug": "child-fund-gift-strategy-2026",
@@ -5394,7 +5394,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5201
+  "contentChars": 5195
  },
  {
   "slug": "it-service-big3-salary-2026",
