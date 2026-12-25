@@ -5,13 +5,14 @@
 
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
-import MetricRankingView, { fmtManwon } from "../MetricRankingView";
+import MetricRankingView from "../MetricRankingView";
 import { josa } from "@/lib/josa";
 import {
   topEmployeesRows,
   LISTED_ALL_TOTAL,
   DART_RANKING_YEAR,
 } from "@/lib/salary-data/dartRanking";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 export const dynamic = "force-static";
 
@@ -38,21 +39,21 @@ export default function TopEmployeesPage() {
             공시기업 {LISTED_ALL_TOTAL.toLocaleString("ko-KR")}곳 중 1위는{" "}
             <strong className="text-navy">{top1.nameKo}</strong>(
             {top1.employeeCount.toLocaleString("ko-KR")}명, 평균연봉{" "}
-            {fmtManwon(top1.avgSalaryManwon)})입니다. 직원 수는 채용 기회의 규모이기도 합니다.
+            {formatManwonKorean(top1.avgSalaryManwon)})입니다. 직원 수는 채용 기회의 규모이기도 합니다.
           </>
         ),
         valueHeader: "직원 수",
         renderValue: (row) => `${row.employeeCount.toLocaleString("ko-KR")}명`,
         // R2 B4 (2026-08-31) — 데이터 변수 기반 인용문 (하드코딩 금지)
         citation: {
-          quote: `${DART_RANKING_YEAR} 사업연도 DART 공시 기준 직원 수가 가장 많은 공시기업은 ${top1.nameKo}(${top1.employeeCount.toLocaleString("ko-KR")}명, 공시 평균연봉 ${fmtManwon(top1.avgSalaryManwon)})다. 공시기업 ${LISTED_ALL_TOTAL.toLocaleString("ko-KR")}곳 전수 기준.`,
+          quote: `${DART_RANKING_YEAR} 사업연도 DART 공시 기준 직원 수가 가장 많은 공시기업은 ${top1.nameKo}(${top1.employeeCount.toLocaleString("ko-KR")}명, 공시 평균연봉 ${formatManwonKorean(top1.avgSalaryManwon)})다. 공시기업 ${LISTED_ALL_TOTAL.toLocaleString("ko-KR")}곳 전수 기준.`,
           quoteId: "top-employees-no1",
         },
         faqItems: [
           {
             question: "직원 수가 가장 많은 공시기업은 어디인가요?",
             // 조사는 회사명 받침으로 — 오늘 1위(삼성전자)는 '로' 그대로, 데이터가 바뀌어도 맞게 (2026-11-15 app-data-pages-b03-F08)
-            answer: `${DART_RANKING_YEAR} 공시 기준 ${josa(top1.nameKo, "으로/로")}, 직원 ${top1.employeeCount.toLocaleString("ko-KR")}명입니다 (평균연봉 ${fmtManwon(top1.avgSalaryManwon)}).`,
+            answer: `${DART_RANKING_YEAR} 공시 기준 ${josa(top1.nameKo, "으로/로")}, 직원 ${top1.employeeCount.toLocaleString("ko-KR")}명입니다 (평균연봉 ${formatManwonKorean(top1.avgSalaryManwon)}).`,
           },
           {
             question: "직원 수는 어떤 기준인가요?",

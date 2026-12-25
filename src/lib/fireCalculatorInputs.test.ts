@@ -29,6 +29,9 @@ describe('FIRE — 1년차 저축은 입력값 그대로 (code10-05)', () => {
     const r = calculate(DEFAULTS, []);
     expect(r?.yearsToFire).toBe(21);
     expect(r?.finalAge).toBe(51);
+    // 연도별 손 계산 장부: 목표 9억 x 1.02^21, 저축 = 5,000만 + 1,800만원부터 매년 5%씩 오른 21년치
+    expect(r?.finalTargetAmount).toBe(1_364_099_710);
+    expect(r?.totalContributions).toBe(692_946_533);
   });
   it('1년 뒤 목표 달성이면 기여액은 입력 월 저축 x 12 그대로', () => {
     const r = calculate({ ...DEFAULTS, currentSavings: '890,000,000', monthlySavings: '1,000,000' }, []);

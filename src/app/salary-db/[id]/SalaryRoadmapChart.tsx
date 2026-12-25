@@ -13,9 +13,9 @@ import {
  Tooltip,
  ResponsiveContainer,
 } from "recharts";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
-const formatMoney = (val: number) =>
- `${(val / 10000).toLocaleString("ko-KR")}만원`;
+const formatMoney = (val: number) => formatManwonKorean(val / 10000);
 
 /**
  * Y축 눈금 — 값은 원 단위. 1억 이상은 억(1.5억·2.25억), 그 아래는 천만(5천만·6.3천만).

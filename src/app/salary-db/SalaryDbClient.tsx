@@ -11,6 +11,7 @@ import { HomeTopAd, InArticleAd, CalcResultAd, Display2Ad } from "@/components/A
 import CoupangBanner from "@/components/CoupangBanner";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import { matchesSearch } from "@/lib/searchMatch";
+import { formatManwonRange } from "@/lib/manwonFormat";
 
 /** 목록 카드·검색에 필요한 필드만 담은 경량 인덱스 항목 (서버에서 생성). */
 export interface CompanyIndexItem {
@@ -305,7 +306,7 @@ export default function SalaryDbClient({
  <Users className="w-4 h-4" /> 신입 → 시니어
  </span>
  <span className="font-bold text-foreground tabular-nums">
- {(company.entryBase / 10000).toLocaleString('ko-KR')}~{(company.seniorBase / 10000).toLocaleString('ko-KR')}만원
+ {formatManwonRange(company.entryBase / 10000, company.seniorBase / 10000)}
  </span>
  </div>
  <div className="flex justify-between items-center text-sm">

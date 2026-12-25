@@ -5297,7 +5297,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4047
+  "contentChars": 4040
  },
  {
   "slug": "hl-mando-salary-2026",

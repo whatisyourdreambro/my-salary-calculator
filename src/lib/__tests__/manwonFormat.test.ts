@@ -30,7 +30,7 @@ vi.mock("@/components/Breadcrumbs", () => ({ default: () => null }));
 vi.mock("@/app/table/2026/SeasonalLinks", () => ({ default: () => null }));
 vi.mock("@/lib/relatedGuides", () => ({ getRelatedGuides: () => [] }));
 
-import { formatManwonKorean } from "@/lib/manwonFormat";
+import { formatManwonKorean, formatManwonRange } from "@/lib/manwonFormat";
 import { formatSalaryKorean } from "@/lib/seo";
 import { jobsData } from "@/data/jobsData";
 import { industriesData } from "@/data/industriesData";
@@ -93,6 +93,20 @@ describe("formatManwonKorean", () => {
       expect(out).toBe(formatSalaryKorean(n * 10000));
       expect(out).not.toMatch(FIVE_DIGIT_MANWON);
     }
+  });
+});
+
+describe("formatManwonRange", () => {
+  it("둘 다 1억 미만이면 종전 글자 그대로", () => {
+    expect(formatManwonRange(5_500, 9_000)).toBe("5,500~9,000만원");
+    expect(formatManwonRange(800, 9_999)).toBe("800~9,999만원");
+  });
+
+  it("한쪽이라도 1억 이상이면 억으로 적는다", () => {
+    expect(formatManwonRange(8_000, 13_000)).toBe("8,000만~1억 3,000만원");
+    expect(formatManwonRange(10_000, 18_000)).toBe("1억~1억 8,000만원");
+    expect(formatManwonRange(15_000, 40_000)).toBe("1억 5,000만~4억원");
+    expect(formatManwonRange(7_000, 10_000)).toBe("7,000만~1억원");
   });
 });
 

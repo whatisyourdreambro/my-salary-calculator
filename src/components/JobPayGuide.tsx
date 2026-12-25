@@ -5,6 +5,7 @@ import Link from "@/components/AppLink";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { getJobPayGuide } from "@/data/jobPay";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 /** 세전 연봉(만원) → 세후 월급(만원). 본인 1명, 비과세 식대 월 20만원 */
 export function jobPayMonthlyNet(annualManwon: number): number {
@@ -55,7 +56,7 @@ export default function JobPayGuide({ jobId, jobName }: { jobId: string; jobName
             {guide.netExamples.map((example) => (
               <div key={example.label} className="flex flex-wrap justify-between gap-x-4 gap-y-1 px-4 py-3">
                 <dt className="text-gray-600 dark:text-gray-300">
-                  {example.label} · 세전 {example.annualManwon.toLocaleString("ko-KR")}만원
+                  {example.label} · 세전 {formatManwonKorean(example.annualManwon)}
                 </dt>
                 <dd className="font-semibold text-gray-900 dark:text-white">
                   월 약 {jobPayMonthlyNet(example.annualManwon).toLocaleString("ko-KR")}만원

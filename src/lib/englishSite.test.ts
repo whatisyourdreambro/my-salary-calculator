@@ -55,6 +55,7 @@ describe("English navigation and publication contracts", () => {
     expect(manifest.lang).toBe("en");
     expect(manifest.id).toBe("/en");
     expect(new URL(manifest.start_url, "https://www.moneysalary.com").pathname).toBe("/en");
+    expect(manifest.shortcuts.length).toBeGreaterThan(0);
     for (const shortcut of manifest.shortcuts) expect(EN_ALL_PAGE_PATHS).toContain(shortcut.url.split(/[?#]/)[0]);
   });
 });

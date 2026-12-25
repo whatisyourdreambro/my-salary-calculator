@@ -24,6 +24,7 @@ import PublishedMeta from "@/components/PublishedMeta";
 import CitationCopyButton from "@/components/CitationCopyButton";
 import { InArticleAd, GuideMidAd, HomeTopAd, MultiplexAd } from "@/components/AdPlacement";
 import { CITATION_POLICY_URL, DART_CITATION, reportDataUrls } from "../_lib/reportDatasetMeta";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 export const dynamic = "force-static";
 
@@ -42,17 +43,9 @@ export const metadata: Metadata = buildPageMetadata({
   modifiedTime: report.updatedDate,
 });
 
-function manwonFmt(manwon: number): string {
-  const eok = Math.floor(manwon / 10000);
-  const rest = manwon % 10000;
-  if (eok > 0 && rest > 0) return `${eok}억 ${rest.toLocaleString("ko-KR")}만원`;
-  if (eok > 0) return `${eok}억원`;
-  return `${rest.toLocaleString("ko-KR")}만원`;
-}
-
 const top1 = dartTop100[0];
-const heroQuote = `머니샐러리가 금융감독원 전자공시(DART) 사업보고서 ${stats.companyCount.toLocaleString("ko-KR")}곳의 '직원 등의 현황'을 전수 집계한 결과, ${stats.rankYear}년 평균연봉 1위는 ${top1.nameKo}(${manwonFmt(top1.avgSalaryManwon)})로 나타났다.`;
-const statQuote = `공시 기준 ${stats.companyCount.toLocaleString("ko-KR")}개사 직원 ${Math.round(stats.totalEmployees / 10000).toLocaleString("ko-KR")}만여 명의 ${stats.rankYear}년 평균연봉은 ${manwonFmt(stats.weightedAvgManwon)}(직원 수 가중), 회사 기준 중앙값은 ${manwonFmt(stats.medianManwon)}이었다.`;
+const heroQuote = `머니샐러리가 금융감독원 전자공시(DART) 사업보고서 ${stats.companyCount.toLocaleString("ko-KR")}곳의 '직원 등의 현황'을 전수 집계한 결과, ${stats.rankYear}년 평균연봉 1위는 ${top1.nameKo}(${formatManwonKorean(top1.avgSalaryManwon)})로 나타났다.`;
+const statQuote = `공시 기준 ${stats.companyCount.toLocaleString("ko-KR")}개사 직원 ${Math.round(stats.totalEmployees / 10000).toLocaleString("ko-KR")}만여 명의 ${stats.rankYear}년 평균연봉은 ${formatManwonKorean(stats.weightedAvgManwon)}(직원 수 가중), 회사 기준 중앙값은 ${formatManwonKorean(stats.medianManwon)}이었다.`;
 
 const faqs = [
   {
@@ -142,13 +135,13 @@ export default function ListedAvgSalaryTop100Report() {
               <p className="text-xs font-bold text-faint-blue mb-1">평균연봉 1위</p>
               <p className="text-lg font-black text-navy">{top1.nameKo}</p>
               <p className="text-sm font-bold text-electric">
-                {manwonFmt(top1.avgSalaryManwon)}
+                {formatManwonKorean(top1.avgSalaryManwon)}
               </p>
             </div>
             <div className="rounded-2xl border border-canvas-200 bg-white p-4">
               <p className="text-xs font-bold text-faint-blue mb-1">전체 가중 평균</p>
               <p className="text-lg font-black text-navy">
-                {manwonFmt(stats.weightedAvgManwon)}
+                {formatManwonKorean(stats.weightedAvgManwon)}
               </p>
               <p className="text-sm text-faint-blue">
                 직원 {Math.round(stats.totalEmployees / 10000).toLocaleString("ko-KR")}만여 명 기준
@@ -156,7 +149,7 @@ export default function ListedAvgSalaryTop100Report() {
             </div>
             <div className="rounded-2xl border border-canvas-200 bg-white p-4">
               <p className="text-xs font-bold text-faint-blue mb-1">회사 기준 중앙값</p>
-              <p className="text-lg font-black text-navy">{manwonFmt(stats.medianManwon)}</p>
+              <p className="text-lg font-black text-navy">{formatManwonKorean(stats.medianManwon)}</p>
               <p className="text-sm text-faint-blue">{stats.rankYear} 사업연도</p>
             </div>
           </div>
@@ -224,7 +217,7 @@ export default function ListedAvgSalaryTop100Report() {
                       )}
                     </td>
                     <td className="py-2 px-3 tabular-nums font-bold">
-                      {manwonFmt(row.avgSalaryManwon)}
+                      {formatManwonKorean(row.avgSalaryManwon)}
                     </td>
                     <td className="py-2 px-3 tabular-nums">
                       {row.employeeCount.toLocaleString("ko-KR")}명
@@ -265,7 +258,7 @@ export default function ListedAvgSalaryTop100Report() {
                   <tr key={row.industryId} className="border-b border-canvas-200/60">
                     <td className="py-2 px-3 font-bold">{row.industryKo}</td>
                     <td className="py-2 px-3 tabular-nums font-bold">
-                      {manwonFmt(row.weightedAvgManwon)}
+                      {formatManwonKorean(row.weightedAvgManwon)}
                     </td>
                     <td className="py-2 px-3 tabular-nums">
                       {row.companyCount.toLocaleString("ko-KR")}곳
@@ -282,7 +275,7 @@ export default function ListedAvgSalaryTop100Report() {
                         row.topCompany.nameKo
                       )}{" "}
                       <span className="text-faint-blue tabular-nums">
-                        ({manwonFmt(row.topCompany.avgSalaryManwon)})
+                        ({formatManwonKorean(row.topCompany.avgSalaryManwon)})
                       </span>
                     </td>
                   </tr>

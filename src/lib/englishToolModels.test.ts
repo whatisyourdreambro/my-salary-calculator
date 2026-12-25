@@ -63,7 +63,7 @@ describe('independent arithmetic examples and accounting identities', () => {
   it('zero and negative investment returns do not become NaN or a false positive gain', () => {
     expect(value(model('compound-interest', { principal: 0, monthly: 0, annualRate: 0, years: 1 }), 'balance')).toBe(0);
     expect(value(model('compound-interest', { principal: 1000, monthly: 100, annualRate: 0, years: 1 }), 'balance')).toBe(2200);
-    expect(value(model('compound-interest', { principal: 1000, monthly: 0, annualRate: -12, years: 1 }), 'gain')).toBeLessThan(0);
+    expect(value(model('compound-interest', { principal: 1000, monthly: 0, annualRate: -12, years: 1 }), 'gain')).toBeCloseTo(-113.615128, 6); // 1,000 x 0.99^12 - 1,000
   });
   it('savings contribution reaches the goal after currency rounding', () => {
     expect(value(model('savings-goal', { current: 1000, target: 2200, annualRate: 0, months: 12 }), 'monthly')).toBe(100);

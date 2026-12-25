@@ -19,6 +19,7 @@ import { getCompanyPayNotes } from "@/data/companyPay";
 import { companySalaryTableRow, getOfficialEntryPay } from "@/data/publicEntryPay";
 import StaffPayTable from "@/components/StaffPayTable";
 import { getStaffPayByCompany, staffPaySentences } from "@/lib/salary-data/staffPay";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 interface Props {
   company: CompanyProfile;
@@ -135,9 +136,9 @@ export default function CompanyNarrative({ company }: Props) {
           ) : (
             <>
               인센티브는 신입 평균{" "}
-              {Math.round((company.salary.entry.incentive.avgAmount || 0) / 10000).toLocaleString("ko-KR")}만원,
+              {formatManwonKorean(Math.round((company.salary.entry.incentive.avgAmount || 0) / 10000))},
               시니어 평균{" "}
-              {Math.round((company.salary.senior.incentive.avgAmount || 0) / 10000).toLocaleString("ko-KR")}만원
+              {formatManwonKorean(Math.round((company.salary.senior.incentive.avgAmount || 0) / 10000))}
               수준이 추정됩니다.
             </>
           )}
@@ -213,15 +214,7 @@ export default function CompanyNarrative({ company }: Props) {
             href={`/salary/${entryTotal}`}
             className="text-electric font-bold underline-offset-2 hover:underline"
           >
-            {/* 딱 1억원이면 '10,000만원'으로 쓰지 않는다. 다른 금액은 텍스트 노드 구조까지 종전 그대로(광고 위) */}
-            {entryTotal % 100_000_000 === 0 ? (
-              <>연봉 {entryTotal / 100_000_000}억원 실수령액 페이지</>
-            ) : (
-              <>
-                연봉 {Math.round(entryTotal / 10000).toLocaleString("ko-KR")}만원
-                실수령액 페이지
-              </>
-            )}
+            연봉 {formatManwonKorean(Math.round(entryTotal / 10000))} 실수령액 페이지
           </Link>
           에서 확인할 수 있습니다.
         </p>

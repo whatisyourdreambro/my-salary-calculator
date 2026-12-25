@@ -23,10 +23,10 @@ import FavoritesButton from "@/components/FavoritesButton";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
-// 딱 떨어지는 억은 '10,000만원' 대신 '1억원' — 더 짧아서 광고 위 높이가 늘지 않는다
-const formatMoney = (val: number) =>
- val > 0 && val % 100_000_000 === 0 ? `${val / 100_000_000}억원` : `${(val / 10000).toLocaleString('ko-KR')}만원`;
+// 원 → "7,200만원"·"1억 6,000만원" (다섯 자리 만원은 읽기 어렵다)
+const formatMoney = (val: number) => formatManwonKorean(val / 10000);
 
 // 히어로 배지 — 영문 enum(CONGLOMERATE 등) raw 노출 방지 한글 매핑
 // (SalaryDbClient 의 TIER_LABEL 과 동일 규칙)

@@ -7,6 +7,7 @@ import { calculateSalaryRank } from "@/data/salaryRankData";
 import { Download, Zap } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { isImageDownloadRestricted } from "@/lib/inAppBrowser";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 interface SalaryTierCardProps {
  annualSalary: number;
@@ -133,7 +134,7 @@ export default function SalaryTierCard({ annualSalary }: SalaryTierCardProps) {
  <div className="relative z-10 border-t border-white/20 pt-6 flex justify-between items-end">
  <div>
  <div className="text-white/60 text-[10px] mb-1">Annual Salary</div>
- <div className="text-xl font-bold text-white">{Math.round(annualSalary / 10000).toLocaleString('ko-KR')}만원</div>
+ <div className="text-xl font-bold text-white">{formatManwonKorean(Math.round(annualSalary / 10000))}</div>
  </div>
  <div className="text-right">
  <div className="text-[10px] font-bold text-white/80 leading-tight">

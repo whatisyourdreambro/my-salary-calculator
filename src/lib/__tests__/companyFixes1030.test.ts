@@ -147,8 +147,8 @@ describe("DB손해보험 공시 카드 — 원문에 없는 1억3,700만원 -> D
     expect(text).toContain("1억 370만원");
     expect(text).toContain("추정이 아닌 공식 수치");
     expect(text).toContain("평균 근속 12.8년");
-    expect(text).toContain("은 10,370만원입니다.");
-    expect(text).not.toContain("산정치 10,370만원"); // 종전 괴리 병기 '(DART 급여총액÷인원 산정치 10,370만원)' — 값이 같아 사라짐(짧아짐)
+    expect(text).toContain("은 1억 370만원입니다.");
+    expect(text).not.toContain("산정치"); // 종전 괴리 병기 '(DART 급여총액÷인원 산정치 10,370만원)' — 값이 같아 사라짐(짧아짐)
     expect(html).not.toContain("<table");
     expect(text).not.toContain("전년 대비 +");
     expect(html).toContain("원문: <a href=");

@@ -139,7 +139,7 @@ describe("메리츠화재 공시 카드 — 세계일보 인용 -> DART 2025 사
     expect(text).toContain("메리츠화재 공시 기준 평균연봉 — 추정이 아닌 공식 수치");
     expect(text).toContain("1억 4,397만원");
     expect(text).toContain("사업연도 2025 기준");
-    expect(text).toContain("은 14,397만원입니다.");
+    expect(text).toContain("은 1억 4,397만원입니다.");
     expect(text).toContain("2024년은 1억3,876만원(2024 사업보고서 합계).");
     expect(html).toContain(`원문: <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${RCPT_2025}"`);
     expect(html).not.toContain("보도:");

@@ -3,6 +3,7 @@ import Link from "@/components/AppLink";
 import type { CompanyProfile } from "@/types/company";
 import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import SamsungCompanySummaryLinks from "./SamsungCompanySummaryLinks";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 export function SamsungSectionAnchor({
   companyId, id, children,
@@ -32,13 +33,13 @@ export default function SamsungCompanySummary({ company, dartSalaryManwon }: {
         {disclosed && (
           <div>
             <dt className="text-sm font-bold text-muted-foreground">공시 기준 직원 평균 · {disclosed.fiscalYear} 사업연도</dt>
-            <dd className="mt-1 text-2xl font-black tabular-nums">{disclosed.avgSalaryManwon.toLocaleString("ko-KR")}만원</dd>
+            <dd className="mt-1 text-2xl font-black tabular-nums">{formatManwonKorean(disclosed.avgSalaryManwon)}</dd>
             <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">여러 직급·연차의 직원 평균입니다. 신입 초봉이나 개인 지급액과 구분해서 보세요.</dd>
           </div>
         )}
         <div>
           <dt className="text-sm font-bold text-muted-foreground">본 DB 신입 총연봉 추정 · 세전</dt>
-          <dd className="mt-1 text-2xl font-black tabular-nums">{(entryTotal / 10000).toLocaleString("ko-KR")}만원</dd>
+          <dd className="mt-1 text-2xl font-black tabular-nums">{formatManwonKorean(entryTotal / 10000)}</dd>
           <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">기본급 + 평균 인센티브. 아래 5단계 연봉표·회사 비교에 사용하는 추정값입니다.</dd>
         </div>
       </dl>
@@ -46,7 +47,7 @@ export default function SamsungCompanySummary({ company, dartSalaryManwon }: {
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">CL 표는 보도·공개 자료와 성과급 가정을 반영한 별도 기준입니다. 같은 신입이라도 학력·직급·보상 범위가 달라 위 추정 초봉과 다를 수 있습니다.</p>
       )}
       {hasDartGap && (
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">DART 급여총액÷인원 산정치는 {dartSalaryManwon!.toLocaleString("ko-KR")}만원으로, 위 공시 인용값과 차이가 있습니다. 기존 공시 카드에 병기한 값이며 출처와 산정 범위를 함께 확인하세요.</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">DART 급여총액÷인원 산정치는 {formatManwonKorean(dartSalaryManwon!)}으로, 위 공시 인용값과 차이가 있습니다. 기존 공시 카드에 병기한 값이며 출처와 산정 범위를 함께 확인하세요.</p>
       )}
       {disclosed && <p className="mt-3 text-xs leading-relaxed text-muted-foreground">출처: {disclosed.source}</p>}
       <SamsungCompanySummaryLinks>

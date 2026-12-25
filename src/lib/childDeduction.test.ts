@@ -47,7 +47,13 @@ describe("2026 귀속 자녀 공제액", () => {
       birthAdoptionTaxCredit: 800_000, taxCreditBeforeLimit: 800_000,
     });
   });
-  it("올해 입양한 연간 세액공제 적격 자녀는 두 세액공제 항목을 구분해 산출한다", () => {
+  it("셋째 이상은 여러 명이어도 1명당 70만원씩이다", () => {
+    expect(calculateChildDeduction2026({ ...empty, basicDeductionChildren: 2, thirdPlusBirthOrAdoption: 2 })).toEqual({
+      valid: true, incomeDeduction: 3_000_000, childTaxCredit: 0,
+      birthAdoptionTaxCredit: 1_400_000, taxCreditBeforeLimit: 1_400_000,
+    });
+  });
+  it("2026년에 입양한 연간 세액공제 적격 자녀는 두 세액공제 항목을 구분해 산출한다", () => {
     expect(calculateChildDeduction2026({ ...empty, basicDeductionChildren: 1, childTaxCreditEligibleChildren: 1, firstBirthOrAdoption: 1 })).toEqual({
       valid: true, incomeDeduction: 1_500_000, childTaxCredit: 250_000,
       birthAdoptionTaxCredit: 300_000, taxCreditBeforeLimit: 550_000,
@@ -60,9 +66,10 @@ describe("2026 귀속 자녀 공제액", () => {
   it("연간 적격 인원은 기본공제 인원을 넘지 않는다", () => {
     expect(calculateChildDeduction2026({ ...empty, basicDeductionChildren: 1, childTaxCreditEligibleChildren: 2 }).valid).toBe(false);
   });
-  it("기본공제 대상보다 출산·입양 인원이 많거나 첫째가 중복되면 입력 확인을 요청한다", () => {
+  it("기본공제 대상보다 출산·입양 인원이 많거나 첫째·둘째가 중복되면 입력 확인을 요청한다", () => {
     expect(calculateChildDeduction2026({ ...empty, firstBirthOrAdoption: 1 }).valid).toBe(false);
     expect(calculateChildDeduction2026({ ...empty, basicDeductionChildren: 2, firstBirthOrAdoption: 2 }).valid).toBe(false);
+    expect(calculateChildDeduction2026({ ...empty, basicDeductionChildren: 2, secondBirthOrAdoption: 2 }).valid).toBe(false);
   });
 });
 
