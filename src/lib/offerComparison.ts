@@ -50,6 +50,10 @@ export function compareOffers(offers: OfferInput[], settings: OfferSettings):
     if (![net.netPay, annualDeduction, annualInsurance, annualTax].every(Number.isFinite)) {
       return { ok: false, error: "계산할 수 없는 값이 있습니다. 입력 금액과 공통 조건을 확인해 주세요." };
     }
+    // 보험료 하한보다 적은 금액(예: 5,000만원을 5,000으로 입력)은 월 실수령이 음수로 나온다.
+    if (net.netPay < 0) {
+      return { ok: false, error: `${index + 1}번째 오퍼의 금액이 보험료보다 적어 계산할 수 없습니다. 원 단위로 입력했는지 확인해 주세요.` };
+    }
     results.push({ id: offer.id, companyName: offer.companyName.trim() || `오퍼 ${index + 1}`,
       salary, bonus, overtime, totalAnnual, monthlyNet: net.netPay, annualNet, annualDeduction,
       annualInsurance, annualTax, roundingAdjustment: annualDeduction - annualInsurance - annualTax });

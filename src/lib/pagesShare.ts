@@ -3,7 +3,6 @@ import { decodeSharedSalary, encodeSalarySharePayload } from "./salarySharePaylo
 import { salaryReportHrefOrNearest } from "./salaryRedirect";
 
 export const PAGES_SHARE_BOOTSTRAP_ID = "msy-pages-share-bootstrap";
-export const PAGES_SHARE_RESULT_SELECTOR = "[data-pages-share-result]";
 const SITE_URL = "https://www.moneysalary.com";
 // Keep the default decimal precision of Number#toLocaleString, including legacy inputs.
 const numberFormatter = new Intl.NumberFormat("ko-KR");
