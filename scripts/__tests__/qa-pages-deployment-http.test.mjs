@@ -150,5 +150,7 @@ test('bounded body reader rejects declared and streamed byte overflow', async ()
   await assert.rejects(readPagesQaBody(new Response('x', { headers: { 'content-type': 'text/plain', 'content-length': '100' } }), { maxBytes: 10 }), /Content-Length/);
   // Four Korean characters are twelve UTF-8 bytes, not four bytes.
   await assert.rejects(readPagesQaBody(new Response('가나다라', { headers: { 'content-type': 'text/plain' } }), { maxBytes: 10 }), /stream exceeds/);
-  await assert.rejects(readPagesQaBody(new Response('x', { headers: { 'content-type': 'text/plain' } }), { maxBytes: 0 }), /bounds/);
+  await assert.rejects(readPagesQaBody(new Response('x', { headers: { 'content-type': 'text/plain', 'content-length': '-1' } })), /Content-Length/);
+  for (const maxBytes of [0, 16 * 1024 * 1024 + 1])
+    await assert.rejects(readPagesQaBody(new Response('x', { headers: { 'content-type': 'text/plain' } }), { maxBytes }), /bounds/);
 });

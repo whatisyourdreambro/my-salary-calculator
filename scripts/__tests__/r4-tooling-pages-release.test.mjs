@@ -42,7 +42,7 @@ test('local recovery CI check passes with the local switch on and the cloud swit
 test('local recovery CI check still refuses a disabled local switch, a moved main and a failed verify job', async () => {
   await assert.rejects(approvedLocalCiCheck(localGithub({ localEnabled: 'false' }).get, COMMIT), /PAGES_LOCAL_PUBLISH_ENABLED/);
   await assert.rejects(approvedLocalCiCheck(localGithub({ mainSha: OTHER }).get, COMMIT), /Main changed/);
-  await assert.rejects(approvedLocalCiCheck(localGithub({ jobConclusion: 'failure' }).get, COMMIT));
+  await assert.rejects(approvedLocalCiCheck(localGithub({ jobConclusion: 'failure' }).get, COMMIT), /CI verify job이 성공하지 않음/);
 });
 
 test('runApprovedLocalPagesRelease uses the local-mode check for both CI checks', () => {
