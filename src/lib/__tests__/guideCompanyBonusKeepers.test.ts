@@ -2,6 +2,8 @@
 // 본문 수치는 계산기와 같은 데이터 모듈(opiData·taiData·psData·bonusData)·DART 공시·성과급 엔진(2026 요율)에서
 // 끼워 넣는다. 이 테스트는 (1) 본문이 그 값과 같은지, (2) 회사 페이지 헤드라인 평균 급여와 같은지,
 // (3) 재작성 전 틀린 문구가 돌아오지 않는지를 본다. 데이터 모듈이 바뀌면 여기서 실패하니 본문 문맥도 함께 볼 것.
+// (4) 세후 금액은 엔진 출력과 비교하는 것만으로는 엔진이 틀려도 통과하므로, 소득세법 제47·50·55·59조와 2026 요율로
+//     따로 계산한 금액(2026-12-25)을 글자로도 고정한다.
 import { describe, expect, it } from "vitest";
 import { koGuides } from "@/lib/guidesContent";
 import { formatManwonKorean } from "@/lib/manwonFormat";
@@ -62,6 +64,8 @@ describe("삼성전자 OPI·TAI 키퍼", () => {
       expect(c).toContain(`${manKo(gross)} → ${manKo(bonusNet2026(salary, gross).net)}`);
     }
     expect(c).toContain(`세후는 약 ${manKo(bonusNet2026(80_000_000, 4_000_000).net)}`);
+    // 손 계산값 — 연봉 6천·8천·1억의 OPI 47%, 연봉 8천만의 TAI 400만원
+    for (const s of ["2,820만원 → 2,025만원", "3,760만원 → 2,624만원", "4,700만원 → 2,907만원", "세후는 약 285만원"]) expect(c, s).toContain(s);
     expect(c).toContain(`2025년 사업보고서 ${headline("samsung-electronics").text}`);
   });
 
@@ -129,6 +133,13 @@ describe("SK하이닉스 PS 키퍼", () => {
       const r = bonusNet2026(salary, total);
       expect(c).toContain(`<tr><td>${manKo(salary)}</td><td>${manKo(total)}</td><td>${manKo(r.totalDeductions)}</td><td>${manKo(r.net)}</td><td>${r.effectiveRate}%</td></tr>`);
     }
+    // 손 계산값 — 연봉 ÷ 20 × 2,964%
+    for (const row of [
+      "<td>6,000만원</td><td>8,892만원</td><td>3,005만원</td><td>5,887만원</td><td>33.8%</td>",
+      "<td>8,000만원</td><td>1억 1,856만원</td><td>4,526만원</td><td>7,330만원</td><td>38.2%</td>",
+      "<td>1억원</td><td>1억 4,820만원</td><td>6,128만원</td><td>8,692만원</td><td>41.3%</td>",
+      "<td>1억 2,000만원</td><td>1억 7,784만원</td><td>7,646만원</td><td>1억 138만원</td><td>43%</td>",
+    ]) expect(c, row).toContain(row);
     expect(c).toContain("2026년 안에 앞당겨");
     for (const bad of ["나머지는 2027년과 2028년에", "이연분은 실제로 받는 해의 급여와 함께", "2026년 지급분</th>"]) expect(c, bad).not.toContain(bad);
   });
@@ -222,10 +233,20 @@ describe("LG·현대차·기아·포스코 키퍼", () => {
     }
   });
 
-  it("근거 없는 사업부 격차·주기 문구가 없고 포스코 기준 시점은 2026년 4월이다", () => {
+  it("세후 표의 금액은 손 계산과 같다 (연봉 8,000만원)", () => {
+    const c = content(slug);
+    for (const row of [
+      "<td>1,000만원</td><td>287만원</td><td>713만원</td><td>28.7%</td>",
+      "<td>2,000만원</td><td>575만원</td><td>1,425만원</td><td>28.7%</td>",
+      "<td>3,000만원</td><td>870만원</td><td>2,130만원</td><td>29%</td>",
+      "<td>5,000만원</td><td>1,674만원</td><td>3,326만원</td><td>33.5%</td>",
+    ]) expect(c, row).toContain(row);
+  });
+
+  it("근거 없는 사업부 격차·주기 문구가 없고 포스코 협력사 직고용 처우는 2026년 4월 보도라고 밝힌다", () => {
     const t = text(slug);
     for (const bad of ["±50%", "600~1,200%", "분기 + 연말", "7,300만원"]) expect(t, bad).not.toContain(bad);
-    expect(t).toContain("2026년 4월");
+    expect(t).toContain("2026년 4월 보도된 협력사 직고용(S직군) 처우 기준");
   });
 });
 
@@ -236,6 +257,7 @@ describe("성과급·인센티브·격려금 키퍼", () => {
     const c = content(slug);
     const enc = bonusNet2026(60_000_000, 10_000_000);
     expect(c).toContain(`약 ${manKo(enc.totalDeductions)}, 세후는 약 ${manKo(enc.net)}`);
+    expect(c).toContain("약 238만원, 세후는 약 762만원"); // 손 계산값(연봉 6,000만 + 1,000만)
     expect(c).toContain("한계세율은 15%");
   });
 
