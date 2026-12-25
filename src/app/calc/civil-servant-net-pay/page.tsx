@@ -154,7 +154,7 @@ export default function CivilServantNetPayPage() {
 
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">2026 주요 수당 금액 (법령 기준)</h2>
             <div className="not-prose overflow-x-auto">
-              <table className="w-full min-w-[480px] text-sm">
+              <table className="ms-tight-table w-full min-w-[480px] text-sm">
                 <thead>
                   <tr className="border-b border-canvas-200 dark:border-canvas-700 text-left text-xs text-faint-blue">
                     <th scope="col" className="py-2 pr-3 font-bold">수당</th>

@@ -348,7 +348,7 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
             )}
             <details className="mt-4 rounded-xl border border-canvas-200 p-3 dark:border-canvas-800">
               <summary className="cursor-pointer text-sm font-bold text-navy dark:text-canvas-50">과거 실적(참고, DART 연결 영업이익)</summary>
-              <table className="mt-2 w-full text-sm">
+              <table className="ms-tight-table mt-2 w-full text-sm">
                 <tbody>
                   {(raw.company === "samsung" ? SAMSUNG_OP_HISTORY : SK_OP_HISTORY).map((h) => (
                     <tr key={h.label} className="border-b border-canvas-100 dark:border-canvas-800">
@@ -378,7 +378,7 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
       <section aria-labelledby="bhp-year-title" className="rounded-2xl border border-canvas-200 bg-white p-5 dark:border-canvas-800 dark:bg-canvas-900 sm:p-6">
         <h2 id="bhp-year-title" className="text-lg font-black text-navy dark:text-canvas-50">연도별 계산 (2027~2031년) — {scenarioText(raw.company, plan.scenario)}</h2>
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[860px] whitespace-nowrap text-right text-xs tabular-nums sm:text-sm">
+          <table className="ms-tight-table w-full min-w-[860px] whitespace-nowrap text-right text-xs tabular-nums sm:text-sm">
             <thead>
               <tr className="border-b border-canvas-200 text-faint-blue dark:border-canvas-700">
                 <th className="py-2 text-left">연도</th>
@@ -431,7 +431,7 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
         <h2 id="bhp-scn-title" className="text-lg font-black text-navy dark:text-canvas-50">시나리오(가정) 3종 비교 — {plan.region.label}</h2>
         {plan.scenarioRows.length > 0 ? (
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[640px] whitespace-nowrap text-right text-sm tabular-nums">
+            <table className="ms-tight-table w-full min-w-[640px] whitespace-nowrap text-right text-sm tabular-nums">
               <thead>
                 <tr className="border-b border-canvas-200 text-xs text-faint-blue dark:border-canvas-700">
                   <th className="py-2 text-left">시나리오(가정)</th>
@@ -464,7 +464,7 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
         <h2 id="bhp-region-title" className="text-lg font-black text-navy dark:text-canvas-50">지역 비교 — 아파트 중위가격 {MARKET_SNAPSHOT.rone.monthLabel} (한국부동산원)</h2>
         <p className="mt-1 text-xs text-faint-blue">{scenarioText(raw.company, plan.scenario)} · 지역별 기본 LTV·스트레스 금리·주담대 한도 적용 · 집값 변동 가정 {state.priceGrowthPct}%</p>
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[760px] whitespace-nowrap text-right text-sm tabular-nums">
+          <table className="ms-tight-table w-full min-w-[760px] whitespace-nowrap text-right text-sm tabular-nums">
             <thead>
               <tr className="border-b border-canvas-200 text-xs text-faint-blue dark:border-canvas-700">
                 <th className="py-2 text-left">지역</th>

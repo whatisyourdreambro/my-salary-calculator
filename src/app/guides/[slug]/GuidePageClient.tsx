@@ -11,6 +11,7 @@ import { hubSlugByCategoryId } from "@/lib/guideCategories";
 import { guideSearchHref } from "@/lib/guideDiscovery";
 import { formatGuideDate, getGuideModifiedDate } from "@/lib/guideDates";
 import { prepareGuideHeadings } from "@/lib/guideHeadings";
+import { fitPhoneTables } from "@/lib/phoneTables";
 import TableOfContents from "@/components/guides/TableOfContents";
 import CoupangBanner from "@/components/CoupangBanner";
 import { GuideMidAd, InArticleAd, MultiplexAd, SidebarAd } from "@/components/AdPlacement";
@@ -143,7 +144,8 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
 
  // 본문을 h2 경계로 2~3분할해 사이에 광고 배치 (h2 2개 미만이면 분할 없음)
  const articleContent = prepareGuideHeadings(guide.content, splitContentByH2(guide.content));
- const segments = articleContent.segments;
+ // 광고 자리는 위에서 정해졌으므로 표 클래스는 나눈 뒤에 단다(글자 수가 늘어 나누는 곳이 바뀌지 않게). 74px = 화면과 글 칸의 너비 차
+ const segments = articleContent.segments.map((segment) => fitPhoneTables(segment, 74));
 
  return (
  <main className="min-h-screen bg-canvas relative selection:bg-primary/20">

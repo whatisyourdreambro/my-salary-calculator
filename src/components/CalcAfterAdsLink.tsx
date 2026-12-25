@@ -468,7 +468,7 @@ export default function CalcAfterAdsLink() {
         >
           <h2 className="mb-3 text-lg font-bold text-foreground">{facts.title}</h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="ms-tight-table w-full text-sm">
               <thead>
                 <tr className="border-b border-border">
                   {facts.columns.map((col) => (
