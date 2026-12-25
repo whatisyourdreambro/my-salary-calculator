@@ -11,6 +11,7 @@ import {
   formatSalaryKorean,
   industryLabelKo,
   getIndustryBenchmark,
+  getIndustryRanking,
   getOverallRank,
   getRealHourlyWage,
   getBenefitsValue,
@@ -452,9 +453,15 @@ export default async function ComparePage({ params: pendingParams }: Props) {
         ? `초봉을 우선시한다면 ${josa(entryWinner.name.ko, "이/가")} 유리하고, 시니어 연봉은 두 회사가 같습니다.`
         : `${aEntry === bEntry ? "초봉은 두 회사가 같고" : `초봉을 우선시한다면 ${entryWinner.name.ko}`}, 장기 커리어와 시니어 연봉 상승을 본다면 ${josa(seniorWinner.name.ko, "이/가")} 유리할 수 있습니다.`;
 
+  // 둘 다 대기업·공공기관이면 안정성으로 한쪽을 권하지 않는다 — 종전에는 근거 없이 늘 앞 회사를 가리켰다(2026-12-25). 문장은 짧아지기만 한다(광고 위)
+  const isStable = (c: CompanyProfile) => c.tier === "conglomerate" || c.tier === "public";
+  const stabilityAdvice =
+    isStable(a) && isStable(b)
+      ? ""
+      : `, 안정성은 ${isStable(a) ? josa(a.name.ko, "을/를") : isStable(b) ? josa(b.name.ko, "을/를") : "두 회사 재무 상태를"}`;
   faqItems.push({
     question: `${a.name.ko} vs ${b.name.ko} 어디로 입사하는 게 좋을까요?`,
-    answer: `${joinAdvice} 워라밸은 주당 실근무시간이 짧은 회사를, 안정성은 ${a.tier === "conglomerate" || a.tier === "public" ? josa(a.name.ko, "을/를") : b.tier === "conglomerate" || b.tier === "public" ? josa(b.name.ko, "을/를") : "두 회사 재무 상태를"} 고려하세요.`,
+    answer: `${joinAdvice} 워라밸은 주당 실근무시간이 짧은 회사를${stabilityAdvice} 고려하세요.`,
   });
 
   // autoBreadcrumbLd는 중간 세그먼트 /salary-db/compare(인덱스 없음 → 308)를
@@ -808,7 +815,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   </p>
                   <p className="text-xs text-muted-blue dark:text-canvas-300 leading-6">
                     {aIndustry} 업종 {aBench.sampleSize}개사 중 신입 영끌{" "}
-                    <strong className="text-electric">상위 {aBench.topPercent}%</strong>
+                    <strong className="text-electric">{getIndustryRanking(a)?.myRank}위</strong>
                     <br />
                     {/* 자기 회사를 뺀 평균이라 두 회사의 값이 다르다 — '업종 평균'이면 같은 업종인데 숫자가 둘로 보인다 */}
                     타사 평균: {formatSalaryKorean(aBench.averageEntry)}
@@ -822,7 +829,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   </p>
                   <p className="text-xs text-muted-blue dark:text-canvas-300 leading-6">
                     {bIndustry} 업종 {bBench.sampleSize}개사 중 신입 영끌{" "}
-                    <strong className="text-electric">상위 {bBench.topPercent}%</strong>
+                    <strong className="text-electric">{getIndustryRanking(b)?.myRank}위</strong>
                     <br />
                     타사 평균: {formatSalaryKorean(bBench.averageEntry)}
                   </p>

@@ -61,19 +61,22 @@ export const krCompanies_Batch8: CompanyProfile[] = [
     logo: "🏭",
     description: "글로벌 EPC 기업. 플랜트 엔지니어링의 강자.",
     salary: {
-      entry: { base: 55000000, incentive: { target: 18, max: 40, avgAmount: 13000000 } },
-      junior: { base: 68000000, incentive: { target: 18, max: 40, avgAmount: 18000000 } },
-      senior: { base: 90000000, incentive: { target: 18, max: 40, avgAmount: 27000000 } },
-      lead: { base: 118000000, incentive: { target: 18, max: 40, avgAmount: 38000000 } },
-      executive: { base: 215000000, incentive: { target: 35, max: 70, avgAmount: 80000000 } },
+      // 2026-12-25: OPI 상한은 연봉의 50%(아주경제 2026-11-10 https://www.ajunews.com/view/20261110155840823)라 max 를 40 에서 50 으로, target 은 신입 평균 비율(24%)로 맞췄다.
+      entry: { base: 55000000, incentive: { target: 24, max: 50, avgAmount: 13000000 } },
+      junior: { base: 68000000, incentive: { target: 24, max: 50, avgAmount: 18000000 } },
+      senior: { base: 90000000, incentive: { target: 24, max: 50, avgAmount: 27000000 } },
+      lead: { base: 118000000, incentive: { target: 24, max: 50, avgAmount: 38000000 } },
+      // 임원 합계 4억3,500만원 = 2025년 사업보고서 미등기임원 1인평균(55명, rcpNo=20260311003927). 기본급은 추정, 나머지를 성과급 칸에 둔다
+      executive: { base: 215000000, incentive: { target: 35, max: 70, avgAmount: 220000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 75 }, remoteWork: { policy: "office", description: "본사 및 해외 현장 근무" } },
+    // 복지: 삼성 채용 홈페이지 https://www.samsungcareers.com/subsid/detail/D80 안내. 근거 없던 해외 수당 연 2,000만원·학자금 연 1,200만원은 뺐다(2026-12-25)
     benefits: [
-      { category: "financial", title: "해외 파견 수당", description: "해외 프로젝트 근무 시 가산 및 체재비", value: 20000000 },
-      { category: "family", title: "자녀 학자금", description: "유치원~대학 학자금 지원", value: 12000000 },
+      { category: "health", title: "건강검진·의료비", description: "본인·배우자 종합검진, 가족 실손의료비" },
+      { category: "family", title: "자녀 학자금", description: "유치원~대학 학자금 지원" },
     ],
-    culture: { score: 7.7, keywords: ["EPC", "삼성", "해외"], pros: ["삼성 계열의 안정적 처우와 시스템", "글로벌 플랜트 프로젝트 경험", "실적 개선에 따른 성과급 회복"], cons: ["해외 현장 장기 파견 부담", "프로젝트 수주 사이클에 따른 변동성"] },
-    lastUpdated: "2026-05-15",
+    culture: { score: 7.7, keywords: ["EPC", "삼성", "해외"], pros: ["삼성 계열의 안정적 처우와 시스템", "글로벌 플랜트 프로젝트 경험", "2026년 12월 격려금 지급"], cons: ["해외 현장 장기 파견 부담", "프로젝트 수주 사이클에 따른 변동성"] },
+    lastUpdated: "2026-12-25",
   },
 
   // --- PUBLIC ENERGY ---

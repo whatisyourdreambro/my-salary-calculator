@@ -145,7 +145,8 @@ const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   hyundai: "현대자동차 연봉 2026 — 신입 8,800만원~시니어 1억 2,400만원 직급별 연봉표 | 머니샐러리",
 };
 /** 제목 금액은 그대로이고 설명 속 금액만 바로잡은 회사(2026-12-25) — 은행 다섯 곳은 책임급(은행연합회 직급별 공시), 산업은행·국민건강보험공단은 신입(알리오 공시 초임) */
-const PAY_TABLE_DESCRIPTION_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank", "kdb", "nhis"]);
+// 삼성 네 곳은 금액은 그대로이고 데이터 날짜(설명 꼬리 '2026년 12월 업데이트')만 달라졌다 — y27Top1SamsungFacts.test.ts
+const PAY_TABLE_DESCRIPTION_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank", "kdb", "nhis", "samsung-cnt", "samsung-display", "samsung-engineering", "samsung-life"]);
 const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? snapshot[id];
 /** 상호 변경 회사의 적용 후 description 머리 문장 — seo.ts buildCompanyMetadata 와 같은 규칙(B34). 그 밖의 회사는 빈 문자열 */
 const nameChangeLead = (c: CompanyProfile) =>

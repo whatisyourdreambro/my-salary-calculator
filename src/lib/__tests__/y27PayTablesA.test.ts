@@ -21,7 +21,7 @@ function estimateAt(id: string, years: number): number {
 
 const TABLES: [string, number[]][] = [
   ["samsung-sdi", [6800, 7700, 9300, 11300, 34500]],
-  ["samsung-electro-mechanics", [6400, 7850, 10450, 13950, 32000]],
+  ["samsung-electro-mechanics", [6400, 7850, 10450, 13950, 34600]], // 임원 = 2025년 사업보고서 미등기임원 1인평균
   ["lgelectronics", [6200, 7600, 10300, 13500, 30000]],
   ["lgensol", [5750, 6700, 8850, 11350, 27000]],
   ["lg-cns", [5750, 7100, 9500, 12200, 27000]],
