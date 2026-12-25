@@ -123,6 +123,11 @@ export default function SamsungBonusClient() {
     setCounts(defaultDivisionCounts());
     setRatios(defaultDivisionRatios());
   }
+  const usesDefaultDivisions = useMemo(() => {
+    const defaultCounts = defaultDivisionCounts();
+    const defaultRatios = defaultDivisionRatios();
+    return DIVISION_IDS.every((id) => parseNumberInput(counts[id]) === parseNumberInput(defaultCounts[id]) && Number(ratios[id]) === Number(defaultRatios[id]));
+  }, [counts, ratios]);
 
   const profit = Math.max(0, Number(profitFmt) || 0);
   const threshold = getThreshold(year);
@@ -425,8 +430,8 @@ export default function SamsungBonusClient() {
           </div>
         </div>
 
-        {/* 고정 정책 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {/* 고정 정책 — 휴대폰에서도 나란히 */}
+        <div className="grid grid-cols-2 gap-3">
           <FixedPolicyCard
             label="성과급 재원 비율"
             value="10.5%"
@@ -470,105 +475,114 @@ export default function SamsungBonusClient() {
         aria-labelledby="division-section-title"
         {...poolMeasurement.inputProps}
       >
-        <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-          <h2
-            id="division-section-title"
-            className="text-[10px] font-black uppercase tracking-[0.2em] text-faint-blue"
-          >
-            사업부 설정
-          </h2>
-          <div className="flex items-center gap-3">
-            <p className="text-[11px] text-faint-blue">
-              가중치 합계{" "}
-              <span className="text-navy dark:text-canvas-50 font-black tabular-nums">
-                {result.ratioSum.toFixed(1)}
-              </span>{" "}
-              (상대값 — 1.0이 표준)
-            </p>
-            <button
-              type="button"
-              onClick={resetDivisions}
-              aria-label="사업부 인원·가중치 초기화"
-              className="text-[10px] font-black px-2.5 py-1.5 rounded-lg bg-canvas-50 dark:bg-canvas-800 text-muted-blue border border-canvas-200 dark:border-canvas-700 hover:border-electric hover:text-electric transition-colors inline-flex items-center gap-1"
-            >
-              <RotateCcw size={10} aria-hidden /> 초기화
-            </button>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {DIVISIONS.map((d) => (
-            <div key={d.id}>
-              <p
-                className="text-sm font-black mb-3 inline-flex items-center gap-1.5"
-                style={{ color: "hsl(var(--link))" }}
-              >
-                <span
-                  className="w-3 h-3 rounded-full inline-flex items-center justify-center text-[8px] font-black"
-                  style={{ backgroundColor: d.color, color: textColorOn(d.color) }}
-                  aria-hidden
-                >
-                  {d.shortLabel}
-                </span>
-                {d.label}
+        {/* 고급 설정이라 접어 둔다(2026-12-25). 휴대폰에서 이 칸이 880px 을 차지해 결과와 첫 광고가 네 화면 아래에 있었다.
+            기본값으로 이미 계산돼 있고, 누르면 같은 칸이 그대로 열린다. */}
+        <details className="group">
+          <summary className="grid min-h-11 cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-3 [&::-webkit-details-marker]:hidden">
+            <h2 id="division-section-title" className="text-sm font-black text-navy dark:text-canvas-50">
+              사업부 인원·가중치
+            </h2>
+            <span className="row-span-2 text-electric transition-transform group-open:rotate-180" aria-hidden>
+              ▾
+            </span>
+            <span className="text-xs text-faint-blue">
+              {!poolInputsValid ? "입력값을 확인해 주세요" : usesDefaultDivisions ? "기본값으로 계산 중 · 눌러서 바꾸기" : "직접 바꾼 값으로 계산 중"}
+            </span>
+          </summary>
+          <div className="mt-5">
+            <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
+              <p className="text-[11px] text-faint-blue">
+                가중치 합계{" "}
+                <span className="text-navy dark:text-canvas-50 font-black tabular-nums">
+                  {result.ratioSum.toFixed(1)}
+                </span>{" "}
+                (상대값 — 1.0이 표준)
               </p>
-              <div className="space-y-3">
-                <LabeledCommaInput
-                  division={d.label}
-                  label="인원"
-                  unit="명"
-                  value={counts[d.id]}
-                  onChange={(v) =>
-                    setCounts((prev) => ({ ...prev, [d.id]: v }))
-                  }
-                  color={d.color}
-                />
-                <LabeledDecimalInput
-                  division={d.label}
-                  label="사업부 가중치"
-                  unit="× 표준"
-                  value={ratios[d.id]}
-                  onChange={(v) =>
-                    setRatios((prev) => ({ ...prev, [d.id]: v }))
-                  }
-                  color={d.color}
-                />
+              <button
+                type="button"
+                onClick={resetDivisions}
+                aria-label="사업부 인원·가중치 초기화"
+                className="text-[10px] font-black px-2.5 py-1.5 rounded-lg bg-canvas-50 dark:bg-canvas-800 text-muted-blue border border-canvas-200 dark:border-canvas-700 hover:border-electric hover:text-electric transition-colors inline-flex items-center gap-1"
+              >
+                <RotateCcw size={10} aria-hidden /> 초기화
+              </button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {DIVISIONS.map((d) => (
+                <div key={d.id}>
+                  <p
+                    className="text-sm font-black mb-3 inline-flex items-center gap-1.5"
+                    style={{ color: "hsl(var(--link))" }}
+                  >
+                    <span
+                      className="w-3 h-3 rounded-full inline-flex items-center justify-center text-[8px] font-black"
+                      style={{ backgroundColor: d.color, color: textColorOn(d.color) }}
+                      aria-hidden
+                    >
+                      {d.shortLabel}
+                    </span>
+                    {d.label}
+                  </p>
+                  <div className="space-y-3">
+                    <LabeledCommaInput
+                      division={d.label}
+                      label="인원"
+                      unit="명"
+                      value={counts[d.id]}
+                      onChange={(v) =>
+                        setCounts((prev) => ({ ...prev, [d.id]: v }))
+                      }
+                      color={d.color}
+                    />
+                    <LabeledDecimalInput
+                      division={d.label}
+                      label="사업부 가중치"
+                      unit="× 표준"
+                      value={ratios[d.id]}
+                      onChange={(v) =>
+                        setRatios((prev) => ({ ...prev, [d.id]: v }))
+                      }
+                      color={d.color}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 space-y-2">
+              <p className="text-[11px] text-faint-blue leading-relaxed">
+                가중치는 절대 합이 1일 필요 없는 <strong>상대값</strong>입니다.
+                1.0이 표준, 0.7이 70% 가중, 0.0이면 사업부 분배 제외. 사업부 풀(60%)을
+                Σ(인원×가중치)로 정규화해 분배합니다.
+              </p>
+              <div
+                className="rounded-lg px-3 py-2.5 text-[11px] leading-relaxed"
+                style={{
+                  backgroundColor: "#F59E0B0F",
+                  border: "1px solid #F59E0B33",
+                }}
+              >
+                <p className="font-black text-amber-700 dark:text-amber-400 mb-1">
+                  기본 가중치 — 사이트 추정 보정
+                </p>
+                <ul className="text-muted-blue dark:text-canvas-400 space-y-0.5 list-disc pl-4">
+                  <li>
+                    메모리 <strong>1.0</strong> · 공통 <strong>0.55</strong> ·
+                    파운드리·LSI <strong>0.05</strong> → 350조 입력 시 약
+                    858/579/269% (사이트 추정값)
+                  </li>
+                  <li>
+                    보도된 합의는 <strong>1.0 / 0.7 / 0.0</strong> — 위 값으로 직접
+                    입력 가능 (기본값은 사이트 추정)
+                  </li>
+                  <li>
+                    <strong>2026년</strong>: 적자 사업부(파운드리·LSI) 가중치 0
+                    근처. <strong>2027년~</strong>: 사업부 성과에 따라 가변.
+                  </li>
+                </ul>
               </div>
             </div>
-          ))}
-        </div>
-        <div className="mt-4 space-y-2">
-          <p className="text-[11px] text-faint-blue leading-relaxed">
-            가중치는 절대 합이 1일 필요 없는 <strong>상대값</strong>입니다.
-            1.0이 표준, 0.7이 70% 가중, 0.0이면 사업부 분배 제외. 사업부 풀(60%)을
-            Σ(인원×가중치)로 정규화해 분배합니다.
-          </p>
-          <div
-            className="rounded-lg px-3 py-2.5 text-[11px] leading-relaxed"
-            style={{
-              backgroundColor: "#F59E0B0F",
-              border: "1px solid #F59E0B33",
-            }}
-          >
-            <p className="font-black text-amber-700 dark:text-amber-400 mb-1">
-              기본 가중치 — 사이트 추정 보정
-            </p>
-            <ul className="text-muted-blue dark:text-canvas-400 space-y-0.5 list-disc pl-4">
-              <li>
-                메모리 <strong>1.0</strong> · 공통 <strong>0.55</strong> ·
-                파운드리·LSI <strong>0.05</strong> → 350조 입력 시 약
-                858/579/269% (사이트 추정값)
-              </li>
-              <li>
-                보도된 합의는 <strong>1.0 / 0.7 / 0.0</strong> — 위 값으로 직접
-                입력 가능 (기본값은 사이트 추정)
-              </li>
-              <li>
-                <strong>2026년</strong>: 적자 사업부(파운드리·LSI) 가중치 0
-                근처. <strong>2027년~</strong>: 사업부 성과에 따라 가변.
-              </li>
-            </ul>
           </div>
-        </div>
+        </details>
       </section>
 
       {/* 1인당 평균 결과 */}
