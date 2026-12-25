@@ -43,12 +43,12 @@ function estimateNetSalary(annualSalary: number): {
   };
 }
 
-const RANK_LABELS: Record<JobLevel, { ko: string; range: string }> = {
-  entry: { ko: "신입 (1~2년차)", range: "사원" },
-  junior: { ko: "주니어 (3~5년차)", range: "사원·대리" },
-  senior: { ko: "시니어 (6~10년차)", range: "과장·차장" },
-  lead: { ko: "리드 (11~15년차)", range: "차장·부장" },
-  executive: { ko: "임원 (15년차 이상)", range: "임원급" },
+const RANK_LABELS: Record<JobLevel, { ko: string; years: string; range: string }> = {
+  entry: { ko: "신입", years: "(1~2년차)", range: "사원" },
+  junior: { ko: "주니어", years: "(3~5년차)", range: "사원·대리" },
+  senior: { ko: "시니어", years: "(6~10년차)", range: "과장·차장" },
+  lead: { ko: "리드", years: "(11~15년차)", range: "차장·부장" },
+  executive: { ko: "임원", years: "(15년차 이상)", range: "임원급" },
 };
 
 function fmt(n: number) {
@@ -79,7 +79,9 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
 
     return {
       rank,
-      label: RANK_LABELS[rank].ko,
+      label: `${RANK_LABELS[rank].ko} ${RANK_LABELS[rank].years}`,
+      name: RANK_LABELS[rank].ko,
+      years: RANK_LABELS[rank].years,
       range: RANK_LABELS[rank].range,
       base,
       incentive,
@@ -114,39 +116,46 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-canvas-200 dark:border-canvas-800 bg-white dark:bg-canvas-900">
-        <table className="w-full text-sm">
+        {/* 총 연봉·월 실수령을 앞에 둔다 — 휴대폰에서는 앞의 세 열만 보이는데, 종전 순서로는 찾는 금액 둘이 화면 밖에 있었다(2026-12-25).
+            금액은 줄바꿈하지 않는다('원'만 다음 줄로 떨어지던 것). 나머지 열은 옆으로 밀어 본다. */}
+        <table className="w-full whitespace-nowrap text-[13px] sm:text-sm">
           <thead className="bg-electric text-white">
             <tr>
-              <th className="px-4 py-3 text-left font-black">직급</th>
-              <th className="px-4 py-3 text-right font-black">기본급</th>
-              <th className="px-4 py-3 text-right font-black">인센티브</th>
-              <th className="px-4 py-3 text-right font-black">총 연봉</th>
+              <th className="py-3 pl-3 pr-2 text-left font-black sm:px-4">직급</th>
+              <th className="px-2 py-3 text-right font-black sm:px-4">총 연봉</th>
+              <th className="px-2 py-3 text-right font-black sm:px-4">월 실수령</th>
+              <th className="px-2 py-3 text-right font-black sm:px-4">기본급</th>
+              <th className="px-2 py-3 text-right font-black sm:px-4">인센티브</th>
               {hasStock && (
-                <th className="px-4 py-3 text-right font-black">주식보상 포함</th>
+                <th className="px-2 py-3 text-right font-black sm:px-4">주식보상 포함</th>
               )}
-              <th className="px-4 py-3 text-right font-black">세금·4대보험</th>
-              <th className="px-4 py-3 text-right font-black">연 실수령</th>
-              <th className="px-4 py-3 text-right font-black">월 실수령</th>
+              <th className="px-2 py-3 text-right font-black sm:px-4">세금·4대보험</th>
+              <th className="px-2 py-3 text-right font-black sm:px-4">연 실수령</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-canvas-200 dark:divide-canvas-800">
             {rows.map((row) => (
               <tr key={row.rank} className="hover:bg-electric-5 dark:hover:bg-canvas-800">
-                <td className="px-4 py-3.5">
-                  <div className="font-black text-navy dark:text-canvas-50">{row.label}</div>
+                <td className="py-3.5 pl-3 pr-2 sm:px-4">
+                  <div className="font-black text-navy dark:text-canvas-50">
+                    {row.name} <span className="block text-xs font-bold sm:inline sm:text-sm sm:font-black">{row.years}</span>
+                  </div>
                   <div className="text-xs text-faint-blue mt-0.5">{row.range}</div>
                 </td>
-                <td className="px-4 py-3.5 text-right text-muted-blue dark:text-canvas-300 tabular-nums">
-                  {fmt(row.base)}원
-                </td>
-                <td className="px-4 py-3.5 text-right text-muted-blue dark:text-canvas-300 tabular-nums">
-                  {row.incentive > 0 ? `${fmt(row.incentive)}원` : "—"}
-                </td>
-                <td className="px-4 py-3.5 text-right font-black text-navy dark:text-canvas-50 tabular-nums">
+                <td className="px-2 py-3.5 text-right font-black text-navy dark:text-canvas-50 tabular-nums sm:px-4">
                   {fmt(row.total)}원
                 </td>
+                <td className="px-2 py-3.5 text-right font-black text-electric tabular-nums sm:px-4">
+                  {fmt(row.netMonthly)}원
+                </td>
+                <td className="px-2 py-3.5 text-right text-muted-blue dark:text-canvas-300 tabular-nums sm:px-4">
+                  {fmt(row.base)}원
+                </td>
+                <td className="px-2 py-3.5 text-right text-muted-blue dark:text-canvas-300 tabular-nums sm:px-4">
+                  {row.incentive > 0 ? `${fmt(row.incentive)}원` : "—"}
+                </td>
                 {hasStock && (
-                  <td className="px-4 py-3.5 text-right tabular-nums">
+                  <td className="px-2 py-3.5 text-right tabular-nums sm:px-4">
                     {row.stock > 0 ? (
                       <>
                         <div className="font-black text-violet-600 dark:text-violet-400">
@@ -162,10 +171,10 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
                     )}
                   </td>
                 )}
-                <td className="px-4 py-3.5 text-right text-rose-500 tabular-nums">
+                <td className="px-2 py-3.5 text-right text-rose-500 tabular-nums sm:px-4">
                   -{fmt(row.totalDeduction)}원
                 </td>
-                <td className="px-4 py-3.5 text-right font-black text-electric tabular-nums">
+                <td className="px-2 py-3.5 text-right font-bold text-muted-blue dark:text-canvas-300 tabular-nums sm:px-4">
                   {row.salaryHref ? (
                     <Link
                       href={row.salaryHref}
@@ -177,9 +186,6 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
                   ) : (
                     `${fmt(row.netAnnual)}원`
                   )}
-                </td>
-                <td className="px-4 py-3.5 text-right text-muted-blue dark:text-canvas-300 tabular-nums">
-                  {fmt(row.netMonthly)}원
                 </td>
               </tr>
             ))}

@@ -194,7 +194,7 @@ export default function CompanyDetailClient({ company, summary }: {
  </h2>
  <div className="relative z-10">
  <p className="mb-6 text-base leading-7 text-muted-foreground">
- 신입 영끌 연봉으로 계산한 월 실수령 추정액의 50%를 저축한다면,<br />
+ 신입 영끌 연봉으로 계산한 월 실수령 추정액의 <span className="whitespace-nowrap">50%를</span> 저축한다면,<br />
  <span className="font-semibold text-foreground">목표 6,000만원</span>까지 얼마나 걸릴까요?
  </p>
  <div className="flex items-baseline gap-2">

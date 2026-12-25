@@ -97,7 +97,7 @@ describe("CompanySalaryTable 연 실수령 hop — 회사 전수 × 5행", () =>
 
 describe("CompanySalaryTable 소스 — 높이 0 링크·계측 속성", () => {
   const src = read("src/components/CompanySalaryTable.tsx");
-  const NET_TD_CLASS = 'className="px-4 py-3.5 text-right font-black text-electric tabular-nums"';
+  const NET_TD_CLASS = 'className="px-2 py-3.5 text-right font-bold text-muted-blue dark:text-canvas-300 tabular-nums sm:px-4"';
 
   it("(d) AppLink·서버 컴포넌트·모듈 속성·정본 helper, onClick 없음", () => {
     expect(src).toContain('import Link from "@/components/AppLink";');
@@ -123,8 +123,19 @@ describe("CompanySalaryTable 소스 — 높이 0 링크·계측 속성", () => {
   });
 
   it("(d) 총 연봉·월 실수령 셀은 여전히 평문", () => {
-    expect(src).toMatch(/text-navy dark:text-canvas-50 tabular-nums">\s*\{fmt\(row\.total\)\}원\s*<\/td>/);
-    expect(src).toMatch(/text-muted-blue dark:text-canvas-300 tabular-nums">\s*\{fmt\(row\.netMonthly\)\}원\s*<\/td>/);
+    expect(src).toMatch(/text-navy dark:text-canvas-50 tabular-nums sm:px-4">\s*\{fmt\(row\.total\)\}원\s*<\/td>/);
+    expect(src).toMatch(/text-electric tabular-nums sm:px-4">\s*\{fmt\(row\.netMonthly\)\}원\s*<\/td>/);
+  });
+
+  it("휴대폰에서 보이는 앞 세 열은 직급·총 연봉·월 실수령이고, 머리글과 값의 차례가 같으며, 금액은 줄바꿈하지 않는다 (2026-12-25)", () => {
+    const table = src.slice(src.indexOf("<table "), src.indexOf("</table>"));
+    expect(table).toMatch(/^<table className="[^"]*\bwhitespace-nowrap\b/);
+    const heads = [...table.matchAll(/<th className="[^"]*">([^<]+)<\/th>/g)].map((m) => m[1]);
+    expect(heads).toEqual(["직급", "총 연봉", "월 실수령", "기본급", "인센티브", "주식보상 포함", "세금·4대보험", "연 실수령"]);
+    const values = ["row.name", "fmt(row.total)", "fmt(row.netMonthly)", "fmt(row.base)", "row.incentive > 0", "row.stock > 0", "fmt(row.totalDeduction)", "fmt(row.netAnnual)"];
+    const at = values.map((value) => table.indexOf(value));
+    expect(at.every((i) => i > 0)).toBe(true);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
   });
 
   it("(e) 로컬 스냅 복제 2벌 제거 — ShareableResult·/monthly 는 정본 salaryReportHref 계열 사용", () => {

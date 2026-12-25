@@ -204,11 +204,14 @@ export default function SamsungBonusClient() {
     [result]
   );
   const deferredDivisionTotals = useDeferredValue(divisionTotals);
+  // "47%" 와 "였습니다" 사이에서 줄이 갈라지지 않게 마지막 숫자를 뒤 낱말과 묶는다
+  const latestOpi = opiRateSummary(2);
+  const lastRateAt = latestOpi.lastIndexOf(" ") + 1;
 
   return (
     <div className="space-y-4 mb-10">
       <section aria-label="계산 자료와 가정 구분" className="rounded-2xl border border-electric/20 bg-electric-5 p-4 text-sm leading-relaxed text-muted-blue dark:text-canvas-300">
-        <p><strong className="text-navy dark:text-canvas-50">지급 이력:</strong> {`${OPI_LATEST.fiscalYear}년분 OPI는 ${opiRateSummary(2)}였습니다(보도 기준).`} 개인 지급액을 확정하지 않습니다.</p>
+        <p><strong className="text-navy dark:text-canvas-50">지급 이력:</strong> {`${OPI_LATEST.fiscalYear}년분 OPI는 ${latestOpi.slice(0, lastRateAt)}`}<span className="whitespace-nowrap">{`${latestOpi.slice(lastRateAt)}였습니다`}</span>(보도 기준). 개인 지급액을 확정하지 않습니다.</p>
         <p className="mt-2"><strong className="text-navy dark:text-canvas-50">모델 가정:</strong> 최초 영업이익 {SHARE_DEFAULTS.p}조원·기준 연봉 8,000만원과 사업부 인원·가중치는 계산용 가정입니다. 실제 확정 실적이나 회사의 개인별 산정 기준이 아닙니다.</p>
         <p className="mt-2"><strong className="text-navy dark:text-canvas-50">직접 입력:</strong> 영업이익·연봉·사업부·세금 가정을 조정하면 현재 입력을 바탕으로 추정합니다. 초기 예시값을 본인 조건에 맞게 바꿔 주세요.</p>
       </section>
