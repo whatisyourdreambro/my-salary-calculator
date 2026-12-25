@@ -108,6 +108,7 @@ export const krCompanies_Batch10: CompanyProfile[] = [
     tier: "unicorn",
     logo: "🪙",
     description: "업비트 운영사. 국내 1위 가상자산 거래소.",
+    // 2026-12-25 검토: 연봉표는 그대로 둔다. 공시 평균 2억5,400만원에는 스톡옵션·RSU 와 미등기임원 13명의 보수(143억원)가 들어 있고, 2023년에는 1억1,200만원이었다. 초임·성과급 지급률 보도도 없다. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260330001631
     salary: {
       entry: { base: 60000000, incentive: { target: 15, max: 50, avgAmount: 12000000 } },
       junior: { base: 75000000, incentive: { target: 15, max: 50, avgAmount: 18000000 } },
@@ -128,6 +129,7 @@ export const krCompanies_Batch10: CompanyProfile[] = [
     tier: "unicorn",
     logo: "🥬",
     description: "마켓컬리. 새벽배송으로 장보기를 바꾸다.",
+    // 2026-12-25 검토: 초임 보도가 없어 연봉표는 그대로 둔다. 공시 평균 4,800만원은 2,902명 중 943명이 기간제이고 근속이 2.4년인 전 직원 값이다. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260327000997
     salary: {
       entry: { base: 50000000, incentive: { target: 8, max: 20, avgAmount: 4000000 } },
       junior: { base: 62000000, incentive: { target: 8, max: 20, avgAmount: 6000000 } },

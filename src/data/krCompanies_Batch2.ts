@@ -18,17 +18,24 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🧬",
  description: "세계 최대 바이오 의약품 위탁생산(CMO) 기업.",
+ // 2026-12-25: OPI 가 2024·2025·2026년에 모두 상한인 연봉의 50%였는데 표는 27~36%, '최대 40%'로 적혀 있어 바로잡았다. 인센티브 = 연봉의 약 59%.
+ //   OPI 50%: https://biz.newdaily.co.kr/site/data/html/2024/01/31/2024013100202.amp.html · https://www.hankyung.com/article/2025070838617 ·
+ //   https://www.dailymedi.com/news/news_view.php?wr_id=933534
+ //   TAI(월 기본급 = 연봉의 1/20): 2024년 두 번과 2025년 상반기 100%('2023년부터 최고 수준', https://www.insight.co.kr/news/513220 · https://v.daum.net/v/20260211154826025),
+ //   2025년 하반기 50%(https://www.kukinews.com/article/view/kuk202606110023) → 평균 87.5% × 2회 = 연봉의 8.75%. 2026년 지급분은 보도를 찾지 못했다(낮을 것이라는 전망만 있다).
+ //   최대 60% = OPI 상한 50% + TAI 상한 100% × 2회(연봉의 10%). base 는 보도된 초임이 없어 그대로.
+ //   근속 5.3년 추정이 9,475만 → 약 1억1,340만원이 되어 공시 평균 1억1,400만원과 맞는다.
  salary: {
- entry: { base: 55000000, incentive: { target: 20, max: 40, avgAmount: 15000000 } },
- junior: { base: 65000000, incentive: { target: 20, max: 40, avgAmount: 20000000 } },
- senior: { base: 85000000, incentive: { target: 20, max: 40, avgAmount: 30000000 } },
- lead: { base: 110000000, incentive: { target: 20, max: 40, avgAmount: 40000000 } },
+ entry: { base: 55000000, incentive: { target: 50, max: 60, avgAmount: 32500000 } },
+ junior: { base: 65000000, incentive: { target: 50, max: 60, avgAmount: 38000000 } },
+ senior: { base: 85000000, incentive: { target: 50, max: 60, avgAmount: 50000000 } },
+ lead: { base: 110000000, incentive: { target: 50, max: 60, avgAmount: 64500000 } },
  executive: { base: 200000000, incentive: { target: 50, max: 100, avgAmount: 100000000 } },
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "송도 본사 근무 필수" } },
  benefits: [{ category: "health", title: "기숙사 지원", description: "송도 기숙사 제공", value: 6000000 }, { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 }],
  culture: { score: 8.0, keywords: ["성장", "글로벌", "송도"], pros: ["압도적인 성장세", "높은 성과급", "깨끗한 근무 환경"], cons: ["송도 근무의 고립감", "보수적인 생산직 문화 혼재"] },
- lastUpdated: "2025-11-23",
+ lastUpdated: "2026-12-25",
  },
  {
  id: "celltrion",

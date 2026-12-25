@@ -121,9 +121,16 @@ const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   "hyundai-marine": "현대해상 연봉 2026 — 신입 5,800만원~시니어 9,900만원 직급별 연봉표 | 머니샐러리",
   "kb-insurance": "KB손해보험 연봉 2026 — 신입 5,800만원~시니어 9,850만원 직급별 연봉표 | 머니샐러리",
   "meritz-fire": "메리츠화재 연봉 2026 — 신입 9,750만원~시니어 1억 4,700만원 직급별 연봉표 | 머니샐러리",
+  // 2026-12-25 화학·바이오·정유·유통 묶음 — 실제로 지급된 성과급과 공시 평균에 맞춤(y27PayTablesD.test.ts)
+  "lg-chem": "LG화학 연봉 2026 — 신입 5,800만원~시니어 8,900만원 직급별 연봉표 | 머니샐러리",
+  "sk-on": "SK온 연봉 2026 — 신입 6,150만원~시니어 1억 50만원 직급별 연봉표 | 머니샐러리",
+  "sk-bioscience": "SK바이오사이언스 연봉 2026 — 신입 6,000만원~시니어 9,700만원 직급별 연봉표 | 머니샐러리",
+  "samsung-biologics": "삼성바이오로직스 연봉 2026 — 신입 8,750만원~시니어 1억 3,500만원 직급별 연봉표 | 머니샐러리",
+  "hd-hyundai-oilbank": "HD현대오일뱅크 연봉 2026 — 신입 7,250만원~시니어 1억 1,850만원 직급별 연봉표 | 머니샐러리",
+  "lotte-mart": "롯데마트 연봉 2026 — 신입 5,050만원~시니어 7,700만원 직급별 연봉표 | 머니샐러리",
 };
-/** 제목의 신입·시니어 금액은 그대로이고 설명 속 책임급 금액만 바로잡은 회사(2026-12-25, 은행연합회 직급별 공시) */
-const PAY_TABLE_LEAD_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank"]);
+/** 제목 금액은 그대로이고 설명 속 금액만 바로잡은 회사(2026-12-25) — 은행 다섯 곳은 책임급(은행연합회 직급별 공시), 산업은행·국민건강보험공단은 신입(알리오 공시 초임) */
+const PAY_TABLE_DESCRIPTION_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank", "kdb", "nhis"]);
 const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? snapshot[id];
 /** 상호 변경 회사의 적용 후 description 머리 문장 — seo.ts buildCompanyMetadata 와 같은 규칙(B34). 그 밖의 회사는 빈 문자열 */
 const nameChangeLead = (c: CompanyProfile) =>
@@ -441,7 +448,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
 
   it("description·og·twitter·RSS description 이 전 회사 bd68d860 출력과 같다", () => {
     at(BEFORE);
-    for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES) && !PAY_TABLE_LEAD_ONLY.has(x.id))) {
+    for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES) && !PAY_TABLE_DESCRIPTION_ONLY.has(x.id))) {
       const { metadata, description } = metaOf(c);
       expect(description, c.id).toBe(pre.descriptions[c.id]);
       expect(metadata.openGraph?.description, c.id).toBe(pre.descriptions[c.id]);

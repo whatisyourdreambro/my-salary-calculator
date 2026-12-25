@@ -232,6 +232,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🚚",
     description: "CJ그룹 계열 식자재 유통·단체급식 전문기업. 국내 식자재 유통 2위, 외식·급식 토탈 솔루션.",
+    // 2026-12-25 검토: 연봉표는 그대로 둔다. 공시 평균 3,700만원은 직원 열에 여덟이 단체급식 현장 소속인 값이고, 사무직이 많은 경영지원실 남성은 8,100만원(근속 6.8년), 식자재유통 남성은 6,600만원(6.3년)으로 표와 어긋나지 않는다. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000895
     salary: {
       entry: { base: 42000000, incentive: { target: 8, max: 18, avgAmount: 5000000 } },
       junior: { base: 52000000, incentive: { target: 10, max: 20, avgAmount: 7000000 } },

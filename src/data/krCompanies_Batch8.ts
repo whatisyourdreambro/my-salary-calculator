@@ -189,11 +189,18 @@ export const krCompanies_Batch8: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "⚗️",
     description: "석유화학·양극재·생명과학 기업.",
+    // 2026-12-25: 11~15년차 1억7,000만원이 같은 쪽의 공시 평균 1억700만원(근속 14년)·2026년 성과급 0원과 어긋나 다시 맞췄다.
+    // 신입 base = 보도된 대졸 초임 5,100만원(2023년, 아래 careerLevels 와 같은 값). 인센티브 = 연봉의 약 13.5%:
+    //   경영성과급 평균 69%(기본급 기준) — 2024년 석유화학 46%·첨단소재 130%·생명과학 230%, 2025년 150만원(약 38%)·175%·188%, 2026년 전사 0원을 부문 인원으로 가중.
+    //   여기에 고정 PI 200%(아래 careerLevels 의 2023년 보도)를 더해 ÷ 20(월 기본급 = 연봉의 1/20, 5,100만 → PI 포함 5,610만원이 그 비율이다).
+    //   https://v.daum.net/v/3WnpHu6Fch?f=p · https://www.edaily.co.kr/News/Read?newsId=04395206642067896&mediaCodeNo=257 · https://www.dt.co.kr/article/12044235
+    // 주니어~리드 총액은 신입과, 생산직이 적은 '공통부문 및 기타' 평균 1억677만원(1,773명, 근속 11.8년)을 연차로 고르게 이었다(한 해 약 474만원).
+    //   https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313001195 (남 1,216명 1억1,400만·12.3년, 여 557명 9,100만·10.8년)
     salary: {
-      entry: { base: 57000000, incentive: { target: 20, max: 45, avgAmount: 15000000 } },
-      junior: { base: 70000000, incentive: { target: 20, max: 45, avgAmount: 20000000 } },
-      senior: { base: 93000000, incentive: { target: 20, max: 45, avgAmount: 32000000 } },
-      lead: { base: 125000000, incentive: { target: 20, max: 45, avgAmount: 45000000 } },
+      entry: { base: 51000000, incentive: { target: 20, max: 45, avgAmount: 7000000 } },
+      junior: { base: 61500000, incentive: { target: 20, max: 45, avgAmount: 8500000 } },
+      senior: { base: 78500000, incentive: { target: 20, max: 45, avgAmount: 10500000 } },
+      lead: { base: 99000000, incentive: { target: 20, max: 45, avgAmount: 13500000 } },
       executive: { base: 240000000, incentive: { target: 40, max: 80, avgAmount: 100000000 } },
     },
     // 직급별 초임 — 핀포인트뉴스 2023-03 단독 보도(2023년 기준)·서울경제 2021-03 기반. 추정 창작 금지.
@@ -232,7 +239,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       { category: "health", title: "종합건강검진", description: "본인 및 배우자 검진 지원", value: 1500000 },
     ],
     culture: { score: 8.3, keywords: ["화학", "성과급", "글로벌"], pros: ["국내 화학 산업 선두 기업", "높은 성과급과 체계적 처우", "LG 계열의 안정적 복지"], cons: ["석유화학 업황 변동에 따른 성과급 등락", "사업부별 분위기 편차"] },
-    lastUpdated: "2026-08-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "hanwha-solutions",
@@ -287,6 +294,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🛒",
     description: "대한민국 대표 대형마트. 일상의 가치를 더하다.",
+    // 2026-12-25 검토: 연봉표는 그대로 둔다. 공시 평균 5,200만원(근속 13.9년)은 점포 직원이 대부분인 값이고, 사무직 초임·성과급 지급률 보도가 없다. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001024
     salary: {
       entry: { base: 46000000, incentive: { target: 10, max: 20, avgAmount: 5000000 } },
       junior: { base: 55000000, incentive: { target: 10, max: 20, avgAmount: 7000000 } },
