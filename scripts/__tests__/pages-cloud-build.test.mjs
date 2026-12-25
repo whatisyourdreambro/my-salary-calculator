@@ -74,10 +74,12 @@ function gateFixture(change = {}) {
     if (resource.endsWith(`/git/ref/heads/${CLOUD_BUILD_BRANCH}`)) return { object: { sha: change.branch ?? COMMIT } };
     if (resource.endsWith('/actions/workflows/ci.yml')) return { id: 1, path: '.github/workflows/ci.yml', state: 'active' };
     if (resource.endsWith('/actions/workflows/pages-publish.yml')) return { id: 2, path: '.github/workflows/pages-publish.yml', state: 'active' };
-    if (resource.includes('/actions/workflows/1/runs?')) return { total_count: 1, workflow_runs: [ci] };
-    if (resource.includes('/actions/runs/10/jobs?')) return { total_count: 1, jobs: [{ id: 11, run_id: 10, head_sha: COMMIT,
-      name: 'verify', status: 'completed', conclusion: 'success', ...change.job }] };
-    if (resource.includes('/actions/workflows/2/runs?')) return { total_count: change.duplicate ? 2 : 1,
+    if (resource.includes('/actions/workflows/1/runs?')) return { total_count: change.ciTotal ?? 1, workflow_runs: [ci] };
+    if (resource.includes('/actions/runs/10/jobs?')) {
+      const job = { id: 11, run_id: 10, head_sha: COMMIT, name: 'verify', status: 'completed', conclusion: 'success', ...change.job };
+      return { total_count: change.jobTotal ?? 1, jobs: change.secondJob ? [job, { ...job, id: 12 }] : [job] };
+    }
+    if (resource.includes('/actions/workflows/2/runs?')) return { total_count: change.approvalTotal ?? (change.duplicate ? 2 : 1),
       workflow_runs: change.duplicate ? [approval, { ...approval, id: 21 }] : [approval] };
     throw new Error('Unexpected synthetic API request');
   };
@@ -171,7 +173,13 @@ test('public gate links one owner dispatch to exact main CI verify and productio
     { job: { conclusion: 'skipped' } }, { job: { run_id: 99 } }, { job: { head_sha: OTHER } },
     { approval: { event: 'push' } }, { approval: { status: 'completed' } }, { approval: { head_sha: OTHER } },
     { approval: { actor: { login: 'other' } } }, { approval: { triggering_actor: undefined } },
-    { approval: { triggering_actor: { login: 'other' } } }, { approval: { run_attempt: 2 } }, { duplicate: true }])
+    { approval: { triggering_actor: { login: 'other' } } }, { approval: { run_attempt: 2 } }, { duplicate: true },
+    // A green run of another branch, event or workflow, an ambiguous or unfinished verify job, a listing that is cut off,
+    // and an approval of another branch, repository or workflow or one that already ended.
+    { ci: { head_branch: 'other' } }, { ci: { event: 'pull_request' } }, { ci: { workflow_id: 3 } }, { ciTotal: 101 },
+    { secondJob: true }, { job: { status: 'in_progress' } }, { job: { id: 0 } }, { jobTotal: 101 }, { approvalTotal: 101 },
+    { approval: { head_branch: 'other' } }, { approval: { head_repository: { full_name: 'other/repo' } } },
+    { approval: { workflow_id: 3 } }, { approval: { conclusion: 'cancelled' } }, { approval: { id: 0 } }])
     await assert.rejects(verifyCloudBuildApproval(COMMIT, gateFixture(change).get));
 });
 
@@ -189,7 +197,11 @@ test('without a token the GitHub gate is bounded fixed-origin GET with no Author
   const resource = `/repos/${CLOUD_BUILD_REPOSITORY}/commits/main`;
   for (let i = 0; i < 24; i++) assert.deepEqual(await get(resource), { ok: true });
   await assert.rejects(get(resource)); assert.equal(calls, 24);
-  await assert.rejects(get('/repos/other/repo/commits/main')); assert.equal(calls, 24);
+  // Another repository, a parent path, a header break or a fragment is refused before a request of a fresh client.
+  let sent = 0; const strict = publicGithubBuildClient(async () => { sent++; return Response.json({ ok: true }); });
+  for (const other of ['/repos/other/repo/commits/main', `/repos/${CLOUD_BUILD_REPOSITORY}/../x`, resource + '\r\nx', resource + '#x'])
+    await assert.rejects(strict(other));
+  assert.equal(sent, 0);
   for (const response of [new Response(null, { status: 302, headers: { location: 'https://example.invalid/' } }),
     new Response('not JSON'), new Response('x'.repeat(2 * 1024 * 1024 + 1))])
     await assert.rejects(publicGithubBuildClient(async () => response)(resource));
@@ -220,6 +232,18 @@ test('native orchestration rechecks source and same active approval after build;
       assert.equal(after.calls.some(resource => resource.endsWith('.yml')), false);
     }
     assert.ok(calls.every(value => ['install', 'build', 'verify'].includes(value)));
+  }
+});
+
+test('a finished build is refused when its own release record names another commit, CI run or approval', async () => {
+  for (const change of [r => { r.commit = OTHER; }, r => { r.ci.jobId = 99; }, r => { r.ci.runId = 99; }, r => { r.approval.runId = 99; }]) {
+    const nativeRelease = structuredClone(release()); change(nativeRelease); validateNativeRelease(nativeRelease);
+    const gate = gateFixture();
+    await assert.rejects(orchestrateCloudBuild({ env, readLocal: async () => local, get: gate.get, install: async () => {}, build: async () => {},
+      verify: async () => ({ marker: { buildId: 'synthetic-build' }, manifest: { nativeRelease } }) }), error => {
+      assert.equal(nativeBuildDiagnostic(error).phase, 'attestation-verification'); return true;
+    });
+    assert.equal(gate.calls.length, 7);
   }
 });
 

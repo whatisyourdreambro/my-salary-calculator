@@ -122,11 +122,22 @@ test('wrong home build, changed sitemap, redirect, oversized body and resource-l
     (item, output) => { output.status = 302; output.headers.set('location', 'https://external.invalid/adgk/'); },
     (item, output) => output.headers.set('content-length', String(9 * 1024 * 1024)),
     (item, output) => output.body = '<html>Worker exceeded resource limits</html>',
+    (item, output) => output.headers.set('x-moneysalary-qa', '1'), // an ad-free QA build must never pass as the live site
   ];
   for (const mutate of mutations) {
     const f = fixture(mutate); await assert.rejects(verifyPagesReleaseHttp(f.state, f.options));
     assert.ok(f.calls.length <= 2); assert.equal(f.checks(), 1);
     assert.equal(JSON.stringify(f.reports).includes('external.invalid'), false);
+  }
+});
+
+// The home mutation above also breaks the canonical check, so the 1102 text needs its own case on a page without one.
+test('a CPU-limit error page is rejected by its text on a page that has no canonical contract', async () => {
+  for (const text of ['Error 1102', 'Worker exceeded resource limits', 'error code: 1102']) {
+    const f = fixture((item, output) => { if (item.kind === 'salary') output.body = publicPage(item.route).replace('Fixture</main>', `${text}</main>`); });
+    await assert.rejects(verifyPagesReleaseHttp(f.state, f.options));
+    assert.equal(f.calls.length, 4); assert.equal(f.checks(), 1);
+    assert.equal(f.reports.at(-1).results.at(-1).checkpoint, 'html-contract', text);
   }
 });
 

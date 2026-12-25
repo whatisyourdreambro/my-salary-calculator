@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,10 +29,15 @@ test('Pages delta captures only changed URLs and rejects QA/tampered identity', 
   assert.throws(() => make({ marker: { ...marker, adsDisabled: true } }));
   assert.throws(() => validatePagesIndexNowManifest({ ...manifest, commit: 'd'.repeat(40) }, { commit, marker }));
   assert.throws(() => validatePagesIndexNowManifest(manifest, { commit, marker: { ...marker, buildId: 'other' } }));
-  assert.throws(() => make({ previous: { ok: false } }));
+  for (const change of [{ previous: { ...previous, ok: false } }, { build: { ...build, ok: false } }, { commit: commit.slice(0, 7) },
+    ...[{ mode: 'qa' }, { buildId: '' }, { outputHash: 'short' }, { sourceHash: 'short' }].map(part => ({ marker: { ...marker, ...part } })),
+    { previous: { ok: true, entries: new Map() } }, { build: { ok: true, entries: new Map([[url, 20261017]]) } }])
+    assert.throws(() => make(change), JSON.stringify(change));
   assert.throws(() => make({ build: { ok: true, entries: new Map([['https://www.moneysalary.com/adgk/fixture', null]]) } }));
 });
 test('Pages QA cannot submit even with force or paths disguised as root', () => {
+  // The same call from the production stage passes, so only the QA path or flag refuses the others.
+  assert.doesNotThrow(() => assertIndexNowProduction({ INDEXNOW_FORCE: '1' }, path.resolve('.pages-build')));
   assert.throws(() => assertIndexNowProduction({ INDEXNOW_FORCE: '1' }, path.resolve('.pages-qa')));
   assert.throws(() => assertIndexNowProduction({ MSY_QA_PAGES_STAGE: '1', INDEXNOW_FORCE: '1' }));
 });
@@ -44,6 +49,15 @@ test('notification requires exact successful HTTP evidence', () => {
   assert.throws(() => assertPagesNotificationVerification({ ...good, pins: { ...pins, deploymentId: 'other' } }, pins, manifest));
   assert.throws(() => assertPagesNotificationVerification({ ...good, passedRequests: 0 }, pins, manifest));
   assert.throws(() => assertPagesNotificationVerification({ ...good, purgeVerified: false }, pins, manifest));
+  for (const change of [{ canonicalVerifiedBefore: false }, { canonicalVerifiedAfter: false }, { expectedRequests: 15 }, { attemptedRequests: 15 },
+    { executedDocumentJavaScript: true }, { followedRedirects: 1 }, { subresourceRequests: 1 }, { automaticRetries: 1 }])
+    assert.throws(() => assertPagesNotificationVerification({ ...good, ...change }, pins, manifest), JSON.stringify(change));
+  // The pins and the evidence agree with each other but not with the captured manifest, or the pins record no purge.
+  for (const change of [{ commit: 'd'.repeat(40) }, { buildId: 'other' }, { artifactHash: 'd'.repeat(64) }, { sourceHash: 'd'.repeat(64) },
+    { purgeVerified: false }, { configurationHash: undefined }]) {
+    const other = { ...pins, ...change };
+    assert.throws(() => assertPagesNotificationVerification({ ...good, pins: other }, other, manifest), JSON.stringify(change));
+  }
   assert.throws(() => assertPagesNotificationVerification({ ...good, pins: { ...pins, sourceHash: 'f'.repeat(64) } }, pins, manifest));
 });
 test('notification claims before POST, saves only sanitized status, never resends', async () => {
@@ -56,8 +70,13 @@ test('notification claims before POST, saves only sanitized status, never resend
     return new Response(null, { status: 202 });
   } };
   try {
+    for (const key of [undefined, 'd'.repeat(31), 'D'.repeat(32)]) await assert.rejects(submitPagesNotificationOnce({ ...args, key }));
+    assert.equal(requests, 0); assert.equal(existsSync(receiptFile), false);
     const result = await submitPagesNotificationOnce(args); assert.equal(result.state, 'completed'); assert.equal(requests, 2);
     await submitPagesNotificationOnce(args); assert.equal(requests, 2);
+    // A receipt of another deployment or another manifest is not evidence for this one.
+    await assert.rejects(submitPagesNotificationOnce({ ...args, deploymentId: 'other-id' }));
+    await assert.rejects(submitPagesNotificationOnce({ ...args, manifest: make({ build: previous }) })); assert.equal(requests, 2);
     assert.ok(!readFileSync(receiptFile, 'utf8').includes('d'.repeat(32)));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
@@ -82,4 +101,5 @@ test('canonical sitemap reader is bounded non-rendering and refuses redirects', 
   });
   assert.equal(result.ok, true); assert.equal(calls, 1);
   await assert.rejects(readCanonicalSitemap(async () => new Response(null, { status: 302, headers: { location: 'https://example.invalid/' } })));
+  await assert.rejects(readCanonicalSitemap(async () => new Response(`<urlset><url><loc>${url}</loc></url></urlset>`, { status: 503 })));
 });

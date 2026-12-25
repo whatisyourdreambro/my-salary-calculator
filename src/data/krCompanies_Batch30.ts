@@ -501,7 +501,7 @@ export const krCompanies_Batch30: CompanyProfile[] = [
       { category: "financial", title: "성과급", description: "안정적 수익성 기반 성과급", value: 7000000 },
       { category: "lifestyle", title: "워라밸·복지", description: "정시 퇴근 문화와 복지 지원" },
     ],
-    culture: { score: 7.4, keywords: ["식품", "커피", "워라밸"], pros: ["인스턴트 커피 1위의 안정성", "업계 최고 수준 워라밸"], cons: ["성숙 시장의 낮은 성장성", "보수적 조직 문화"] },
+    culture: { score: 7.4, keywords: ["식품", "커피", "워라밸"], pros: ["인스턴트 커피 1위의 안정성", "좋은 워라밸"], cons: ["성숙 시장의 낮은 성장성", "보수적 조직 문화"] },
     lastUpdated: "2026-05-18",
   },
   {

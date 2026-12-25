@@ -24,7 +24,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "financial", title: "공공기관 안정성", description: "정년 보장 수준의 고용 안정성", value: 0 },
       { category: "family", title: "사택·학자금", description: "사택 제공과 자녀 학자금 지원", value: 12000000 },
     ],
-    culture: { score: 7.8, keywords: ["공기업", "발전", "안정"], pros: ["압도적인 고용 안정성과 워라밸", "사택·학자금 등 탄탄한 복지"], cons: ["발전소 교대근무 직군의 강도", "공공기관 특유의 경직된 문화"] },
+    culture: { score: 7.8, keywords: ["공기업", "발전", "안정"], pros: ["높은 고용 안정성과 워라밸", "사택·학자금 등 탄탄한 복지"], cons: ["발전소 교대근무 직군의 강도", "공공기관 특유의 경직된 문화"] },
     lastUpdated: "2026-05-18",
   },
   {

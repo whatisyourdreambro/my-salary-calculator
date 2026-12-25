@@ -445,7 +445,7 @@ export const seedCompanies: CompanyProfile[] = [
  culture: {
  score: 9.0,
  keywords: ["자율", "수평", "기술중심", "워라밸"],
- pros: ["자율 근무(재택 선택)", "눈치 안 보는 휴가", "최고의 동료"],
+ pros: ["자율 근무(재택 선택)", "눈치 안 보는 휴가", "뛰어난 동료"],
  cons: ["성과 압박", "개인주의 성향", "정체된 연봉 상승률"],
  },
  benefits: [
@@ -559,7 +559,7 @@ export const seedCompanies: CompanyProfile[] = [
  culture: {
  score: 7.8,
  keywords: ["치열함", "데이터", "글로벌"],
- pros: ["업계 최고 수준의 연봉", "글로벌 인재와 협업 기회", "빠른 성장 속도"],
+ pros: ["높은 연봉", "글로벌 인재와 협업 기회", "빠른 성장 속도"],
  cons: ["높은 업무 강도", "성과 압박", "외국계 특유의 냉정함"],
  },
  lastUpdated: "2025-11-23",
@@ -595,7 +595,7 @@ export const seedCompanies: CompanyProfile[] = [
  culture: {
  score: 8.2,
  keywords: ["몰입", "자율", "책임"],
- pros: ["업계 최고 대우 (사이닝, 스톡)", "최고의 동료들", "식대 무제한 등 실질적 복지"],
+ pros: ["사이닝·스톡 보상", "뛰어난 동료들", "식대 무제한 등 실질적 복지"],
  cons: ["높은 업무 강도 (워라밸 부족)", "치열한 생존 경쟁"],
  },
  lastUpdated: "2026-05-15",

@@ -158,7 +158,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     culture: {
       score: 8.5,
       keywords: ["전략컨설팅1위", "업계최고급여", "극한강도"],
-      pros: ["전략 컨설팅 최상위 브랜드", "국내 최고 수준 연봉", "글로벌 네트워크"],
+      pros: ["전략 컨설팅 대표 브랜드", "높은 연봉", "글로벌 네트워크"],
       cons: ["주 60~80시간 업무 강도", "Up-or-out 구조", "번아웃 위험"],
     },
     lastUpdated: "2026-05-15",
@@ -248,7 +248,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     culture: {
       score: 7.8,
       keywords: ["대형로펌", "M&A법률", "변호사엘리트"],
-      pros: ["국내 대형 로펌 브랜드", "대형 딜·소송 경험", "법조계 최상위 네트워크"],
+      pros: ["국내 대형 로펌 브랜드", "대형 딜·소송 경험", "법조계의 넓은 네트워크"],
       cons: ["극도의 야근", "상명하복 문화"],
     },
     lastUpdated: "2026-05-15",
@@ -278,7 +278,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     culture: {
       score: 7.8,
       keywords: ["대형로펌", "금융자본시장", "법조엘리트"],
-      pros: ["금융·자본시장 법률 최상위 전문성", "대형 IPO·M&A 경험"],
+      pros: ["금융·자본시장 법률 전문성", "대형 IPO·M&A 경험"],
       cons: ["야근 불가피", "업무 강도 높음"],
     },
     lastUpdated: "2026-05-15",
@@ -338,7 +338,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     culture: {
       score: 7.8,
       keywords: ["조세전문로펌", "세무변호사", "법률세무통합"],
-      pros: ["조세·세무 분야 국내 최고", "세무사·회계사 협력 구조"],
+      pros: ["조세·세무 분야 전문성", "세무사·회계사 협력 구조"],
       cons: ["야근 빈번", "세금 분쟁 시 강도 높은 업무"],
     },
     lastUpdated: "2026-05-15",

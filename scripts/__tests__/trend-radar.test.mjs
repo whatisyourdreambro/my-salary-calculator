@@ -87,17 +87,23 @@ test("RSS 파서는 description·content:encoded 를 절대 읽지 않는다", (
 
 test("심은 <description>BODY</description> 는 레이더 JSON·보고서·헤드라인 어디에도 안 나온다", async () => {
   const base = fixtureFetch(cfg.sources);
+  // 후보가 나오는 소스에 심어야 새는지 알 수 있다 — 모든 RSS·트렌드 목록의 제목 앞에, 제목인 척하는 금융 주제 본문을 넣는다
+  // (본문을 지우지 않으면 이 가짜 제목이 후보 제목이 된다). 2026-12-25 검토 전에는 후보가 0건인 fsc-press 에만 심어 늘 통과했다.
+  const rssIds = new Set(cfg.sources.filter((s) => ["rss", "gtrends"].includes(s.kind)).map((s) => s.id));
   let plantedBodies = 0;
   const planted = async (url) => {
     const res = await base(url);
-    if (url !== srcById["fsc-press"].url) return res;
-    const xml = (await res.text()).replace(/<\/title>/g, "</title><description><![CDATA[PLANTED_BODY 본문 전문]]></description><content:encoded>PLANTED_BODY2</content:encoded>");
+    if (!cfg.sources.some((s) => rssIds.has(s.id) && s.url === url)) return res;
+    const xml = (await res.text())
+      .replace(/<title>/g, "<description><![CDATA[<title>고용보험 PLANTED_BODY 본문 전문</title>]]></description><content:encoded><![CDATA[<title>최저임금 PLANTED_BODY2</title>]]></content:encoded><title>");
     plantedBodies += xml.split("PLANTED_BODY2").length - 1;
     return okResponse(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
   };
   const { radar, headlines, exitCode } = await runRadar({ mode: "fixtures", today: "2026-09-26", fetchImpl: planted, write: false, log: () => {} });
   assert.equal(exitCode, 0);
-  assert.ok(plantedBodies > 1, "본문을 실제로 심었다(채널 제목 + 항목)");
+  assert.ok(plantedBodies > rssIds.size, "본문을 실제로 심었다(소스마다 채널 제목 + 항목)");
+  assert.ok(radar.sources.filter((s) => rssIds.has(s.id)).every((s) => s.ok && s.items > 0), "심은 목록도 끝까지 읽혔다");
+  assert.ok(radar.candidates.filter((c) => rssIds.has(c.src)).length >= 10, "심은 소스에서 후보가 나와야 새는지 볼 수 있다");
   const all = JSON.stringify(radar) + renderMarkdown(radar) + JSON.stringify(headlines);
   assert.doesNotMatch(all, /PLANTED_BODY|본문 전문/);
 });
