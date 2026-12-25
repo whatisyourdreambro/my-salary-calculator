@@ -149,7 +149,7 @@ const toolPages: SearchEntry[] = [
  { title: "2026 연봉 실수령액 표", href: "/table/2026/annual", category: "도구" },
  { title: "2026 월급 실수령액 표", href: "/table/2026/monthly", category: "도구" },
  // 2026-08-31 — 8/30 신설 2027 표·상장사 랭킹 등재
- { title: "2027 연봉 실수령액 표", href: "/table/2027/annual", category: "도구", description: "최저임금 223.6만·연금 5% 반영" },
+ { title: "2027 연봉 실수령액 표", href: "/table/2027/annual", category: "도구", description: "최저임금 223.6만·연금 5% 반영", priority: 1 },
  { title: "2027 월급 실수령액 표", href: "/table/2027/monthly", category: "도구" },
  { title: "공시기업 공시 연봉 DB", href: "/salary-db/listed", category: "도구", description: "DART 사업보고서 기준 — 추정 0" },
  { title: "공기업·공공기관 연봉 계산기", href: "/public-institutions", category: "계산기", description: "공기업·준정부기관·지방공기업의 ALIO·클린아이 공시 확인과 개인 실수령액 계산", priority: 1 },
