@@ -15,7 +15,7 @@ import { staticRouteLastModified } from "@/app/sitemap";
 export const metadata: Metadata = buildPageMetadata({
  title: "2027 연봉 계산기 PRO - 최신 세법·티어 카드·자산 시뮬",
  description:
- "2027년 변경 국민연금/건강보험 요율 자동 적용. 실수령액 + 연봉 티어 카드 + 미래 자산 시뮬레이션까지 한 페이지에서 무료로 확인하세요.",
+ "2027년 국민연금/건강보험 요율 자동 적용. 실수령액 + 연봉 티어 카드 + 미래 자산 시뮬레이션까지 한 페이지에서 무료로 확인하세요.",
  path: "/calc/2026-year",
  keywords: [
  "2027 연봉계산기",
@@ -34,7 +34,7 @@ export default function Calc2026Page() {
  softwareApplicationLd({
  name: "2027 연봉 계산기 PRO",
  description:
- "2027년 변경 국민연금/건강보험 요율 자동 적용. 실수령액 + 연봉 티어 카드 + 미래 자산 시뮬레이션까지 한 페이지에서 무료로 확인하세요.",
+ "2027년 국민연금/건강보험 요율 자동 적용. 실수령액 + 연봉 티어 카드 + 미래 자산 시뮬레이션까지 한 페이지에서 무료로 확인하세요.",
  url: "/calc/2026-year",
  dateModified: staticRouteLastModified("/calc/2026-year"),
  }),

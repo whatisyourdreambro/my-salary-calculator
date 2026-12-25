@@ -400,12 +400,13 @@ describe("대조일: 이미 있는 출처 값과 같다 (새 날짜를 만들지
     expect(ledger.routes["/year-end-tax-preview"].contentDate).toBe(page("/year-end-tax-preview"));
   });
 
-  it("2027 4대보험 요율·2027 최저임금 = PublishedMeta updatedDate, 보유세 = metadata modifiedTime", () => {
-    for (const path of ["/social-insurance-rates-2027", "/minimum-wage-2027"]) {
-      const values = revision(`src/app${path}/page.tsx`, "updatedDate");
-      expect(values.length, path).toBeGreaterThan(0);
-      for (const value of values) expect(value, path).toBe(page(path));
-    }
+  it("2027 최저임금 = PublishedMeta updatedDate, 보유세 = metadata modifiedTime", () => {
+    const values = revision("src/app/minimum-wage-2027/page.tsx", "updatedDate");
+    expect(values.length).toBeGreaterThan(0);
+    for (const value of values) expect(value).toBe(page("/minimum-wage-2027"));
+    // 2027 요율표는 새해 게시에서 글을 고쳤지만 법령 연혁을 대조한 날은 2026-12-25 그대로다
+    expect(page("/social-insurance-rates-2027")).toBe("2026-12-25");
+    expect(revision("src/app/social-insurance-rates-2027/page.tsx", "updatedDate")).toEqual(["2027-01-01"]);
     expect(revision("src/app/property-holding-tax-2026/page.tsx", "modifiedTime")).toEqual([page("/property-holding-tax-2026")]);
   });
 

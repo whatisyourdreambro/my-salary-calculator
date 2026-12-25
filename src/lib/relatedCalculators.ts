@@ -112,7 +112,7 @@ export const CATEGORY_RECOMMENDATIONS: Record<string, RelatedItem[]> = {
  { path: "/hub/business", title: "사장님·프리랜서 허브", description: "수익·인건비·세금 계산 모음", icon: "Briefcase" },
  { path: "/calc/business-margin-quick", title: "사업 마진율", description: "매출·원가로 마진율 산출", icon: "TrendingUp" },
  { path: "/calc/employee-cost-quick", title: "직원 인건비", description: "4대보험 포함 회사 실부담", icon: "Users" },
- { path: "/tools/finance/freelance-tax", title: "프리랜서 종합소득세", description: "3.3% 원천징수·종소세", icon: "Laptop" },
+ { path: "/tools/finance/freelance-tax", title: "프리랜서 종합소득세", description: "원천징수·종소세", icon: "Laptop" },
  ],
  health: [
  { path: "/hub/daily-life", title: "생활·건강·가족 허브", description: "건강·생활비 계산기 모음", icon: "Heart" },

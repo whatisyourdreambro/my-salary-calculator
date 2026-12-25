@@ -275,7 +275,7 @@ export const hubs: Hub[] = [
       {
         heading: "프리랜서·N잡 세금",
         links: [
-          { label: "프리랜서 세금 계산기", href: "/tools/finance/freelance-tax", desc: "3.3% 원천징수·종소세" },
+          { label: "프리랜서 세금 계산기", href: "/tools/finance/freelance-tax", desc: "원천징수·종소세" },
           { label: "부업 순수입 계산", href: "/calc/side-business-net", desc: "필요경비·세금 차감 순수입" },
           { label: "부가가치세 계산", href: "/calc/vat-quick", desc: "공급가액 기준 VAT 10%" },
         ],
@@ -436,7 +436,7 @@ export const hubs: Hub[] = [
           { label: "부가세 역산", href: "/calc/vat-reverse-quick", desc: "VAT 포함가 → 공급가 분리" },
           { label: "법인세 간편 계산", href: "/calc/corporate-tax-quick", desc: "과세표준 4단계 누진" },
           { label: "해외 직구 관세·부가세", href: "/calc/import-tax-quick", desc: "구매가+관세+VAT 총 세금" },
-          { label: "프리랜서 종합소득세", href: "/tools/finance/freelance-tax", desc: "3.3% 원천징수·종소세 정산" },
+          { label: "프리랜서 종합소득세", href: "/tools/finance/freelance-tax", desc: "원천징수·종소세 정산" },
           { label: "부업 순수입 계산", href: "/calc/side-business-net", desc: "필요경비·세금 차감 순수입" },
         ],
       },

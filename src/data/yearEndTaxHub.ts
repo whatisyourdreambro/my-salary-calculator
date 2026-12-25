@@ -70,7 +70,7 @@ export const YEAR_END_STEPS: YearEndStep[] = [
     title: "환급 확인",
     desc: "정산 결과는 보통 2월 급여에 반영됩니다(회사별 상이). 명세서의 연말정산 항목으로 환급·추가납부를 확인하세요.",
     entries: [
-      { href: "/table/2026/monthly", title: "월급 실수령액표", desc: "환급 반영된 2월 월급 확인", kind: "calculator" },
+      { href: "/table/2027/monthly", title: "월급 실수령액표", desc: "환급 반영된 2월 월급 확인", kind: "calculator" },
       { href: "/guides/year-end-tax-refund-secrets-2026", title: "환급 더 받는 비법", desc: "놓치기 쉬운 공제 총정리", kind: "guide" },
       { href: "/guides/tax-refund-mistakes-2026", title: "놓친 공제 점검", desc: "월세·안경·교복 — 점검 목록", kind: "guide" },
     ],

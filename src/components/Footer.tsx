@@ -46,7 +46,7 @@ export default function Footer() {
         { name: "Seasonal Checklist", href: "/en/season" },
         { name: "Bonus Planning", href: "/en/bonus" },
         { name: "Year-end Tax Deductions", href: "/en/guides/year-end-tax-deductions-guide" },
-        { name: "Health Insurance in 2026", href: "/en/guides/health-insurance-2026-guide" },
+        { name: "Health Insurance in 2027", href: "/en/guides/health-insurance-2026-guide" },
       ]
     : footerSeasonLinks;
 

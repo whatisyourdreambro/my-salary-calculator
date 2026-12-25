@@ -246,7 +246,7 @@ const cancerCheckup5 = `
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 비용</h2>
 <p>대장·자궁경부는 무료, 위·간·유방은 비용의 10%만. 폐암은 54~74세 고위험군만 2년 1회. 그 밖은 본인 부담.</p>
-<div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/health-checkup-2026" class="text-primary underline">건강검진 2026 가이드</a></li></ul></div>
+<div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/health-checkup-2026" class="text-primary underline">건강검진 2027 가이드</a></li></ul></div>
 `;
 
 const realLifeInsurance = `

@@ -115,7 +115,7 @@ export const glossaryData: GlossaryItem[] = [
  relatedNote: "연봉 실수령액 계산기에서 국민연금을 포함한 4대 보험 공제액을 한 번에 확인할 수 있습니다.",
  relatedLinks: [
  { label: "연봉 실수령액 계산기", href: "/" },
- { label: "2026 국민연금 예상 수령액 알아보기", href: "/national-pension-estimate-2026" },
+ { label: "2027 국민연금 예상 수령액 알아보기", href: "/national-pension-estimate-2026" },
  ]
  },
  {
@@ -213,7 +213,7 @@ export const glossaryData: GlossaryItem[] = [
  relatedNote: "수당 계산의 출발점인 내 실수령액부터 연봉 계산기로 확인해보세요.",
  relatedLinks: [
  { label: "연봉 실수령액 계산기", href: "/" },
- { label: "2026 주휴수당 완벽 정리", href: "/weekly-holiday-allowance-2026" },
+ { label: "2027 주휴수당 완벽 정리", href: "/weekly-holiday-allowance-2026" },
  ]
  },
  {
@@ -260,7 +260,7 @@ export const glossaryData: GlossaryItem[] = [
  example300: "시급 10,700원으로 주 40시간 일하면 주휴수당은 8시간 × 10,700원 = 85,600원/주입니다. 월급제인 월급 300만원에는 주휴수당이 이미 포함된 것으로 봅니다(209시간에 주휴 시간 포함). 주 20시간 알바라면 주휴는 4시간분(42,800원)으로 비례 계산됩니다.",
  relatedNote: "주휴수당 포함 월급 환산은 주휴수당 가이드와 최저임금 페이지에서 확인할 수 있습니다.",
  relatedLinks: [
- { label: "2026 주휴수당 완벽 정리", href: "/weekly-holiday-allowance-2026" },
+ { label: "2027 주휴수당 완벽 정리", href: "/weekly-holiday-allowance-2026" },
  { label: "2027 최저임금 총정리", href: "/minimum-wage-2027" },
  ]
  },
@@ -443,7 +443,7 @@ export const glossaryData: GlossaryItem[] = [
  relatedNote: "물가를 이기는 자산 증식 계획은 복리 계산기로 세워보세요.",
  relatedLinks: [
  { label: "복리 계산기", href: "/tools/finance/compound" },
- { label: "2026 연봉 인상률 가이드", href: "/salary-raise-2026" },
+ { label: "2027 연봉 인상률 가이드", href: "/salary-raise-2026" },
  ]
  },
  {

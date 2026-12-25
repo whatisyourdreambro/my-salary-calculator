@@ -2469,7 +2469,7 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "health-insurance-2026-guide",
-  "title": "Korea National Health Insurance 2026 — Premiums, Dependents, and Caps",
+  "title": "Korea National Health Insurance 2027 — Premiums, Dependents, and Caps",
   "description": "Workplace vs regional subscribers, dependent eligibility, voluntary continued enrollment after job loss, and the annual out-of-pocket cap.",
   "category": "Tax",
   "tags": [

@@ -141,7 +141,7 @@ const toolPages: SearchEntry[] = [
  // 2026-12-25 — 메뉴 Fun 묶음은 검색에 하나도 없어 "로또"·"운세"가 0건이었다. 제목은 각 쪽 제목과 같은 말만 쓴다.
  { title: "로또 번호 생성기", href: "/lotto", category: "도구", description: "조건별 무작위 번호" },
  { title: "2027년 신년운세", href: "/fun/fortune", category: "도구", description: "재미로 보는 운세" },
- { title: "2026 재물운 사주", href: "/fortune-2026", category: "도구", description: "재물운 풀이" },
+ { title: "2027 재물운 사주", href: "/fortune-2026", category: "도구", description: "재물운 풀이" },
  { title: "직장인 테스트·게임 모음", href: "/fun", category: "도구", description: "심심풀이 테스트와 게임 20여 종" },
  { title: "금융 MBTI 테스트", href: "/fun/financial-mbti", category: "도구", description: "돈을 대하는 성향 돌아보기" },
  { title: "직장인 IQ 테스트", href: "/fun/iq-test", category: "도구", description: "재미로 푸는 문제" },

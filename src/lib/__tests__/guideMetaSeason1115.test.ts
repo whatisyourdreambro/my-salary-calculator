@@ -53,7 +53,7 @@ describe("시즌 옛 글 14편 검색 설명", () => {
     expect(MINIMUM_WAGE_2026.hourly).toBe(10_320);
     expect(MINIMUM_WAGE_2027).toMatchObject({ hourly: 10_700, monthly: 2_236_300 });
     expect(meta("minimum-wage-impact-2026")).toContain(`2027년 시급 ${won(MINIMUM_WAGE_2027.hourly)}원과 비교`);
-    expect(meta("unemployment-insurance-2026")).toContain(`하한은 하루 ${won(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))}원(8시간)으로 상한 ${won(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원보다 많습니다`);
+    expect(meta("unemployment-insurance-2026")).toContain(`2026년 이직자 ${won(unemploymentDailyLowerBound())}~${won(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원, 2027년 이직자 ${won(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))}원`);
     expect(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027)).toBe(68_480);
     const net1eok = calculateSalary2026(100_000_000, 200_000, 1, 0, INSURANCE_RATES_2027).netPay;
     expect(`약 ${Math.round(net1eok / 10_000)}만원`).toBe("약 651만원");

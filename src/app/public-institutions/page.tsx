@@ -110,7 +110,7 @@ export default function PublicInstitutionsPage() {
             <li><a href="https://job.alio.go.kr/information.do" target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">JOB-ALIO 공공기관 유형 안내</a> · 공기업·준정부기관·기타공공기관 구분</li>
             <li><a href="https://www.alio.go.kr/" target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">ALIO 공공기관 경영정보</a> · 기관별 직원 평균보수·신입사원 초임 및 원문 주석</li>
             <li><a href="https://www.cleaneye.go.kr/siteGuide/gongsiIntro.do" target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">클린아이 경영공시 안내</a> · 지방공기업·출자출연기관의 인건비 공시 항목</li>
-            <li><Link href="/social-insurance-rates-2026" className="text-link underline underline-offset-4">2026 사회보험 요율 안내</Link> · 사이트의 일반 근로자 실수령 추정 모형 적용</li>
+            <li><Link href="/social-insurance-rates-2027" className="text-link underline underline-offset-4">2027 사회보험 요율 안내</Link> · 사이트의 일반 근로자 실수령 추정 모형 적용</li>
           </ul>
           <p className="mt-4">안내 확인일: 2026년 9월 19일. 기관 공시는 수정될 수 있으므로 입력 시 원문 기준을 다시 확인하세요. 이 페이지는 머니샐러리의 비교 도구이며 정부·개별 기관의 공식 급여 산정 서비스가 아닙니다.</p>
         </section>

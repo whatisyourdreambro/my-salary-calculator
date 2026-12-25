@@ -5,7 +5,7 @@
 // 게시일이 1월 1일이 아니면 네 곳의 날짜를 그날로 함께 바꾼다. 서버 전용(클라이언트에서 가져오지 않는다).
 const BY_PREFIX: Readonly<Record<string, string>> = {
   '/': `
-    about calc en global glossary health-checkup-2026 national-pension-estimate-2026 parental-leave public-institutions qna salary-raise-2026 tips
+    about calc en global glossary health-checkup-2026 national-pension-estimate-2026 parental-leave public-institutions qna salary-raise-2026 social-insurance-rates-2027 tips
     unemployment-benefit weekly-holiday-allowance-2026 year-end-tax-checklist year-end-tax-settlement-2026`,
   '/calc/': `
     2026-year bonus-calculators celltrion-bonus doosan-enerbility-bonus gs-caltex-bonus hanwha-aerospace-bonus hd-hyundai-bonus holiday-allowance-quick

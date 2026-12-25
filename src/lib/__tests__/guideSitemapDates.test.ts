@@ -208,7 +208,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "etf-beginner": ["02d83e22676c9dea", "2026-05-16"],
   "financial-income-tax": ["944a9b785ee6d62d", "2026-11-03"],
   "first-home-2026-strategy": ["30fac7642e3eae7b", "2026-12-25"],
-  "four-major-insurance-complete": ["a749e0f2aeaff996", "2026-11-03"],
+  "four-major-insurance-complete": ["dc9f27a510e0fb2c", "2027-01-01"],
   "gap-investment-risk": ["d65abbf98c3a3bfc", "2026-11-03"],
   "health-insurance-2026-guide": ["4e29f8373682e474", "2026-12-25"],
   "hl-mando-salary-2026": ["9b6fc0e1fe90c437", "2026-12-25"],

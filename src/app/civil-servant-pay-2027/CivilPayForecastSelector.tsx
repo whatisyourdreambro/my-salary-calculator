@@ -23,7 +23,7 @@ export default function CivilPayForecastSelector({ confirmedRows = null }: Civil
   const confirmed = confirmedRows !== null;
   // 예상 월 기본급을 /monthly 정적 격자에 스냅한 실수령 참고 링크(격자 밖 href 는 404).
   // /monthly 는 일반 근로자(4대보험) 기준이라 공무원연금·수당은 미반영 — 라벨에 '일반 근로자 기준 … 참고'를 명시(2026-09-12 리뷰).
-  const netHref = result ? `/monthly/${nearestStaticMonthlyAmount(result.predicted2027)}` : "/table/2026/monthly";
+  const netHref = result ? `/monthly/${nearestStaticMonthlyAmount(result.predicted2027)}` : "/table/2027/monthly";
   const measurement = useCalculatorMeasurement({
     calcType: "civil-servant-pay-2027",
     valid: result !== null,

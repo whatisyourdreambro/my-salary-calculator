@@ -293,7 +293,7 @@ const firstHomeSupplement = `
 
 const fourMajorInsuranceSupplement = `
 <h2>4대보험 상한·하한과 계산 도구</h2>
-<p>국민연금 기준소득월액은 ${NPS_MIN}~${NPS_MAX}원(2026년 7월~2027년 6월)입니다. 2027년 1월부터 국민연금 근로자 요율은 ${PENSION_RATE_2027}, 장기요양보험료는 건보료의 ${CARE_RATIO_2027}이고 건강보험료율은 2026년과 같습니다. 항목별 요율은 <a href="/social-insurance-rates-2026">4대보험 요율표</a>, 성과급을 포함한 상한·하한은 <a href="/guides/four-insurance-ceiling-summary-2026">4대보험 상한·하한 정리</a>, 노후 수령액은 <a href="/national-pension-estimate-2026">국민연금 예상액</a>에서 확인하세요.</p>
+<p>국민연금 기준소득월액은 ${NPS_MIN}~${NPS_MAX}원(2026년 7월~2027년 6월)입니다. 2027년 1월부터 국민연금 근로자 요율은 ${PENSION_RATE_2027}, 장기요양보험료는 건보료의 ${CARE_RATIO_2027}이고 건강보험료율은 2026년과 같습니다. 항목별 요율은 <a href="/social-insurance-rates-2027">4대보험 요율표</a>, 성과급을 포함한 상한·하한은 <a href="/guides/four-insurance-ceiling-summary-2026">4대보험 상한·하한 정리</a>, 노후 수령액은 <a href="/national-pension-estimate-2026">국민연금 예상액</a>에서 확인하세요.</p>
 `;
 
 const healthInsuranceGuideSupplement = `

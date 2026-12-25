@@ -380,7 +380,7 @@ const allRawGuides = [
 const wonKo = (n: number) => n.toLocaleString("ko-KR");
 const META_MINIMUM_WAGE_2026 = `2027년 최저임금은 시급 ${wonKo(MINIMUM_WAGE_2027.hourly)}원, 주휴 포함 월 ${wonKo(MINIMUM_WAGE_2027.monthly)}원입니다. 2026년은 시급 ${wonKo(MINIMUM_WAGE_2026.hourly)}원(월 ${wonKo(MINIMUM_WAGE_2026.monthly)}원)이었습니다. 산입범위·수습 감액·미달 시 대응을 정리했습니다.`;
 const META_MINIMUM_WAGE_IMPACT_2026 = `내 월급이 최저임금 미달인지는 월급을 209시간으로 나눠 2027년 시급 ${wonKo(MINIMUM_WAGE_2027.hourly)}원과 비교하면 됩니다. 2026년 12월까지 일한 몫은 ${wonKo(MINIMUM_WAGE_2026.hourly)}원이 기준이며, 미달 시 차액 청구 방법을 정리했습니다.`;
-const META_UNEMPLOYMENT_2026 = `2027년 이직자의 실업급여 하한은 하루 ${wonKo(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))}원(8시간)으로 상한 ${wonKo(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원보다 많습니다. 가입기간·나이별 120~270일 수급 기간과 자발적 퇴사 인정 사유, 고용24 신청 절차를 정리했습니다.`;
+const META_UNEMPLOYMENT_2026 = `실업급여는 하루(8시간) 2026년 이직자 ${wonKo(unemploymentDailyLowerBound())}~${wonKo(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원, 2027년 이직자 ${wonKo(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))}원입니다. 가입기간·나이별 120~270일 수급 기간과 자발적 퇴사 인정 사유, 고용24 신청 절차를 정리했습니다.`;
 
 // 검색 결과(meta description) 전용 설명 — META-07 (2026-09-25 감사).
 // 설명이 50자 미만이던 39편만 80~120자로 보강한다: 검색 구절로 시작, 구체 수치 1개, 이모지 없음.

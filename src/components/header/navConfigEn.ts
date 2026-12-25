@@ -11,7 +11,7 @@ const items: Record<(typeof EN_SECTIONS)[number]["id"], DropdownSubItem[]> = {
   ],
   calculators: [
     { name: "All calculators", href: "/en/calculators", description: "Find the tool that answers your question", badge: "MUST" },
-    { name: "Korea take-home salary", href: "/en#calculator", description: "2026 Korean employee estimate" },
+    { name: "Korea take-home salary", href: "/en#calculator", description: "2027 Korean employee estimate" },
     { name: "Foreign employee income-tax comparison", href: "/en/flat-tax", description: "Compare methods; check eligibility separately" },
     { name: "Gross salary currency converter", href: "/en/salary-converter", description: "Use an exchange rate you choose" },
     { name: "Hourly pay to annual salary", href: "/en/tools/hourly-to-salary" },

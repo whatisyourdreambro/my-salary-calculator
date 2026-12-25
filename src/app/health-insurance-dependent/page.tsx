@@ -491,11 +491,11 @@ export default function HealthInsuranceDependentPage() {
               </p>
             </Link>
             <Link
-              href="/social-insurance-rates-2026"
+              href="/social-insurance-rates-2027"
               className="block p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors"
             >
               <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
-                2026 4대보험 요율표
+                2027 4대보험 요율표
               </p>
               <p className="text-xs text-muted-blue dark:text-canvas-300">
                 건강보험 3.595% 등 최신 요율 총정리

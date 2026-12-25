@@ -498,7 +498,7 @@ export default function CivilServantPay2027Page() {
             <p className="text-sm text-muted-blue">직업 정보·연차별 연봉 흐름</p>
           </Link>
           <Link
-            href="/social-insurance-rates-2026"
+            href="/social-insurance-rates-2027"
             className="block p-6 bg-white border border-canvas-200 rounded-3xl text-navy hover:border-electric transition-colors"
           >
             <Calculator className="w-8 h-8 text-electric mb-3" />

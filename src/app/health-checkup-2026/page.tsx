@@ -257,11 +257,11 @@ export default function HealthCheckup2026Page() {
  <p className="text-sm opacity-90">4월 추가 부과 대응</p>
  </Link>
  <Link
- href="/social-insurance-rates-2026"
+ href="/social-insurance-rates-2027"
  className="block p-6 bg-white border border-canvas-200 rounded-3xl text-navy hover:border-electric transition-colors"
  >
  <FileText className="w-8 h-8 text-electric mb-3" />
- <h3 className="text-lg font-black mb-2">4대보험 요율 2026</h3>
+ <h3 className="text-lg font-black mb-2">4대보험 요율 2027</h3>
  <p className="text-sm text-muted-blue">건강·국민·고용·산재 요율</p>
  </Link>
  <Link
