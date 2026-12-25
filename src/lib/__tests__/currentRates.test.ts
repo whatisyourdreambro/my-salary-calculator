@@ -183,8 +183,8 @@ describe("연도 고정 표면 — 포인터와 무관하게 2026 요율", () =>
     );
   });
 
-  it("/salary-raise-2026 은 2026 요율 고정", () => {
-    expect(calcAnnualNet(50_000_000)).toBe(calculateSalary2026(50_000_000, 200_000, 1, 0, INSURANCE_RATES_2026).netPay * 12);
+  it("/salary-raise-2026 은 제목의 연도(2027) 요율 고정", () => {
+    expect(calcAnnualNet(50_000_000)).toBe(calculateSalary2026(50_000_000, 200_000, 1, 0, INSURANCE_RATES_BY_YEAR[2027]).netPay * 12);
   });
 
   it("2026 귀속 연말정산·중소기업 감면 계산기는 2026 요율 상수를 직접 쓴다 (포인터 미사용)", () => {

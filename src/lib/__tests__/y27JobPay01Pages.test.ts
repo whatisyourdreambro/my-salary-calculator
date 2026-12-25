@@ -26,7 +26,7 @@ import NewEmployeeSalaryPage from "@/app/new-employee-salary-2026/page";
 import SalaryRaisePage from "@/app/salary-raise-2026/page";
 import { guideCards } from "@/lib/guidesMeta.generated";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
-import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 
 const read = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8");
 const renderJob = async (slug: string) => renderToStaticMarkup(await JobPage({ params: Promise.resolve({ slug }) }));
@@ -101,7 +101,7 @@ describe("/salary-raise-2026 — 2027년 비교 인상률", () => {
 
   it("표는 마지막 광고 아래에 있고 세후 월급은 엔진 값과 같다", () => {
     expect(tail.startsWith('data-test-ad="multiplex"')).toBe(true);
-    const net = (salary: number) => calculateSalary2026(salary, 200_000, 1, 0, INSURANCE_RATES_2026).netPay;
+    const net = (salary: number) => calculateSalary2026(salary, 200_000, 1, 0, INSURANCE_RATES_2027).netPay;
     for (const pct of [3.7, 3.9, 3.6, 3.0]) {
       const gain = Math.round((net(50_000_000 * (1 + pct / 100)) - net(50_000_000)) / 1000) * 1000;
       expect(tail).toContain(`${pct.toFixed(1)}%`);

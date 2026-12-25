@@ -28,7 +28,7 @@ import { pctLabel } from "@/config/currentRates";
 
 const SITE_URL = "https://www.moneysalary.com";
 const PAGE_PATH = "/salary-raise-2026";
-const PAGE_TITLE = "연봉 인상 협상 시뮬레이터 2026";
+const PAGE_TITLE = "연봉 인상 협상 시뮬레이터 2027";
 const PAGE_DESC =
   "연봉 인상 협상 시뮬레이터 — 현재 연봉과 인상률을 입력하면 인상 후 세전·세후 실수령액, 월 실수령 차이, 5년 누적 효과까지 즉시 계산. 임금협상·승진·이직 시 인상률 의사결정에 활용하세요.";
 
@@ -47,7 +47,7 @@ const FAQ_ITEMS = [
   {
     question: "10% 인상하면 실제로 월급은 얼마나 늘어나나요?",
     answer:
-      "현재 연봉 5,000만원 + 10% 인상 = 5,500만원 기준 세후 연 실수령은 약 377만원 증가, 월 약 31만원 늘어납니다(비과세 식대 월 20만원·본인 1인 기준). 누진세 구간 진입 정도에 따라 다르며, 본 계산기에서 정확한 본인 케이스를 시뮬레이션할 수 있습니다.",
+      "현재 연봉 5,000만원 + 10% 인상 = 5,500만원 기준 세후 연 실수령은 약 376만원 증가, 월 약 31만원 늘어납니다(비과세 식대 월 20만원·본인 1인 기준). 누진세 구간 진입 정도에 따라 다르며, 본 계산기에서 정확한 본인 케이스를 시뮬레이션할 수 있습니다.",
   },
   {
     question: "이직과 내부 승진 중 어떤 게 유리한가요?",
@@ -113,9 +113,9 @@ const RAISE_BENCHMARKS = [
 ];
 const BENCHMARK_SALARY = 50_000_000;
 
-// 세후 월급 — 위 계산기와 같은 조건(2026년 요율, 본인 1인, 비과세 식대 월 20만원)
+// 세후 월급 — 위 계산기와 같은 조건(2027년 요율, 본인 1인, 비과세 식대 월 20만원)
 const monthlyNet = (salary: number) =>
-  calculateSalary2026(salary, 200_000, 1, 0, INSURANCE_RATES_2026).netPay;
+  calculateSalary2026(salary, 200_000, 1, 0, INSURANCE_RATES_2027).netPay;
 
 /** 5,000만원에 인상률을 적용했을 때 늘어나는 세후 월급(1,000원 단위 반올림) */
 function benchmarkMonthlyGain(pct: number): string {
@@ -220,7 +220,7 @@ export default function SalaryRaisePage() {
         <div className="max-w-2xl mx-auto">
           <header className="text-center mb-8">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-5 bg-electric-10 text-electric border border-electric-30">
-              <Sparkles size={12} aria-hidden /> Salary Raise 2026
+              <Sparkles size={12} aria-hidden /> Salary Raise 2027
             </div>
             <h1
               className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50"
@@ -546,9 +546,10 @@ export default function SalaryRaisePage() {
               </table>
             </div>
             <p className="mt-3 text-xs text-muted-blue dark:text-canvas-300 leading-relaxed">
-              세후 월급은 2026년 요율, 본인 1인, 비과세 식대 월 20만원으로 계산했습니다. 2027년에는
-              국민연금 근로자 요율이 {pctLabel(INSURANCE_RATES_2026.NATIONAL_PENSION)}에서{" "}
-              {pctLabel(INSURANCE_RATES_2027.NATIONAL_PENSION)}로 올라 실제로 늘어나는 금액은 이보다 적습니다.{" "}
+              세후 월급은 2027년 요율, 본인 1인, 비과세 식대 월 20만원으로 계산했습니다. 국민연금
+              근로자 요율이 {pctLabel(INSURANCE_RATES_2026.NATIONAL_PENSION)}에서{" "}
+              {pctLabel(INSURANCE_RATES_2027.NATIONAL_PENSION)}로 올라 2026년 월급과 비교하면 늘어나는 금액은 이보다
+              적습니다.{" "}
               <Link href="/table/2027/annual" className="font-bold text-electric hover:underline">
                 2027년 연봉 실수령액 표
               </Link>
