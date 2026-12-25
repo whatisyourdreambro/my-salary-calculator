@@ -796,6 +796,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
  });
  }
 
+ // 공공기관·지방공기업별 연봉 쪽 (2026-12-26) — 알리오·클린아이 공시 원문, generateStaticParams 와 같은 목록(밖은 404).
+ // eslint-disable-next-line @typescript-eslint/no-require-imports -- 대용량 데이터(공시) 지연 로드
+ const { PUBLIC_INSTITUTIONS, PUBLIC_INSTITUTIONS_READ_ON } = require('@/data/publicInstitutions');
+ (PUBLIC_INSTITUTIONS as Array<{ slug: string }>).forEach((item) => {
+ companyUrls.push({
+ url: `${baseUrl}/public-institutions/${item.slug}`,
+ lastModified: new Date(PUBLIC_INSTITUTIONS_READ_ON),
+ changeFrequency: 'monthly',
+ priority: 0.7,
+ });
+ });
+
  // [2026-08-10 제거] 회사 비교 413페이지(/salary-db/compare/[slug]) 사이트맵 등재 중단.
  // 전체 사이트맵 1,865 URL의 22%를 차지하면서 GSC "발견됨-색인 안 됨" 상태의
  // priority 0.6 템플릿 페이지 — 재크롤 수요만 유발해 CF Workers 일 요청 한도를

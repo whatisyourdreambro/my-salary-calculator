@@ -24,6 +24,7 @@ const routes = [
   ["industry", "industry/[slug]", () => import("@/app/industry/[slug]/page")],
   ["job", "job/[slug]", () => import("@/app/job/[slug]/page")],
   ["monthly", "monthly/[amount]", () => import("@/app/monthly/[amount]/page")],
+  ["public institution", "public-institutions/[slug]", () => import("@/app/public-institutions/[slug]/page")],
   ["Q&A", "qna/[slug]", () => import("@/app/qna/[slug]/page")],
   ["region", "region/[slug]", () => import("@/app/region/[slug]/page")],
   ["salary", "salary/[amount]", () => import("@/app/salary/[amount]/page")],
