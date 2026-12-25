@@ -69,7 +69,7 @@ export default function ReportDataLinks({
             href={`/embed#${meta.embedAnchor}`}
             className="text-electric font-bold underline underline-offset-2"
           >
-            /embed 에서 내 블로그에 달기 →
+            위젯 페이지에서 코드 복사하기 →
           </a>
         </p>
       </div>
