@@ -226,6 +226,9 @@ function deepVerdictText(
   );
   const salaryWinner = s.aEntry >= s.bEntry ? a : b;
   const seniorWinner = s.aSenior >= s.bSenior ? a : b;
+  /** 신입과 시니어 모두 같은 회사가 높은가(동률 없음) */
+  const sameWinner = aEntry !== bEntry && aSenior !== bSenior && entryWinner.id === seniorWinner.id;
+  const gapText = overallGapText(a, b);
 
   // ① 역전형 — 연봉 우위와 실질 시급 우위가 다른 회사
   if (s.aHourly && s.bHourly && entryDiffPct >= 3) {
@@ -486,23 +489,34 @@ export default async function ComparePage({ params: pendingParams }: Props) {
           나란히 비교합니다.{" "}
           {/* 종전에는 동률일 때도 한쪽을 "더 높으며"로 단정해, 표에 같은 숫자가
               찍힌 비교 페이지 72곳이 본문과 모순됐다 (2026-09-06 전수검사). */}
-          {aEntry === bEntry ? (
-            <>신입 영끌 연봉은 두 회사가 같고, </>
-          ) : (
+          {sameWinner ? (
+            // 둘 다 같은 회사가 높으면 한 문장으로 — 회사 이름을 두 번 되풀이하던 문장보다 늘 짧다(2026-12-25)
             <>
-              신입 영끌 연봉 기준{" "}
-              <strong className="text-electric">{entryWinner.name.ko}</strong>{josaParticle(entryWinner.name.ko, "이/가")} 더 높으며,{" "}
+              신입·시니어 영끌 연봉 모두{" "}
+              <strong className="text-electric">{entryWinner.name.ko}</strong>{josaParticle(entryWinner.name.ko, "이/가")} 더 높습니다.
             </>
-          )}
-          {aSenior === bSenior ? (
-            <>시니어 기준도 동일합니다.</>
           ) : (
             <>
-              시니어 기준으로는{" "}
-              <strong className="text-electric">{seniorWinner.name.ko}</strong>{josaParticle(seniorWinner.name.ko, "이/가")} 앞섭니다.
+              {aEntry === bEntry ? (
+                <>신입 영끌 연봉은 두 회사가 같고, </>
+              ) : (
+                <>
+                  신입 영끌 연봉 기준{" "}
+                  <strong className="text-electric">{entryWinner.name.ko}</strong>{josaParticle(entryWinner.name.ko, "이/가")} 더 높으며,{" "}
+                </>
+              )}
+              {aSenior === bSenior ? (
+                <>시니어 기준도 동일합니다.</>
+              ) : (
+                <>
+                  시니어 기준으로는{" "}
+                  <strong className="text-electric">{seniorWinner.name.ko}</strong>{josaParticle(seniorWinner.name.ko, "이/가")} 앞섭니다.
+                </>
+              )}
             </>
           )}{" "}
-          {overallGapText(a, b)}.
+          {/* 문장이 짧아진 만큼만 "…수준."을 "…수준입니다."로 맺는다 */}
+          {gapText}{sameWinner && !gapText.endsWith("니다") ? "입니다" : ""}.
         </p>
 
         <HomeTopAd />
