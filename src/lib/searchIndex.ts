@@ -10,6 +10,7 @@ import { koGuideCards } from "@/lib/guidesData";
 import { glossaryData, toGlossarySlug } from "@/data/glossaryData";
 import { qnaData, toQnaSlug } from "@/data/qnaData";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
 import { bonusCalcCountKo, companyCountKo } from "@/config/site";
 // 회사별 성과급 계산기 레지스트리(순수 데이터 10KB, import 0) — 허브 카드와 동일 소스로 검색 등재 (전면 최적화, 운영자 지시 2026-09-02)
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
@@ -272,7 +273,7 @@ const companyEntries: SearchEntry[] = companyRepository.getAll().map((c) => ({
  title: c.name.ko,
  href: `/salary-db/${c.id}`,
  category: "회사" as const,
- description: c.industry,
+ description: industryLabelKo(c.industry),
  keywords: companyKeywords(c),
  name: c.name.ko,
 }));

@@ -424,7 +424,7 @@ export default function FirefighterPay2026Page() {
                 위험근무수당 같은 현장 수당이 붙고, 계급에 따라 직급보조비가 달라집니다.
               </p>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm min-w-[320px]">
+                <table className="ms-tight-table w-full text-sm min-w-[280px]">
                   <thead>
                     <tr className="border-b-2 border-canvas-200 text-navy">
                       <th scope="col" className="py-3 px-2 text-left font-black">수당</th>
@@ -445,7 +445,7 @@ export default function FirefighterPay2026Page() {
               </div>
               <h3 className="text-lg font-black text-navy mt-8 mb-3">계급별 직급보조비</h3>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm min-w-[320px]">
+                <table className="ms-tight-table w-full text-sm min-w-[280px]">
                   <thead>
                     <tr className="border-b-2 border-canvas-200 text-navy">
                       <th scope="col" className="py-3 px-2 text-left font-black">계급</th>

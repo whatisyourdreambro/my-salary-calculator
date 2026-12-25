@@ -83,7 +83,7 @@ export default function KeyFigures2027() {
           2027년 1월 1일부터 달라진 금액과 요율입니다. 2026년에 일하거나 받은 돈은 2026년 칸을 보세요.
         </p>
         <div className="overflow-x-auto">
-          <table className="w-full tabular-nums">
+          <table className="ms-tight-table w-full tabular-nums">
             <caption className="sr-only">2026년과 2027년 최저임금, 4대보험, 세금 기준 비교</caption>
             <thead>
               <tr>

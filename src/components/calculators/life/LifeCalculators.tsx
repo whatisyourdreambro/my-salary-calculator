@@ -31,7 +31,7 @@ export function DutchPayCalculator() {
  inputMode="numeric"
  value={amount}
  onChange={(e) => setAmount(e.target.value)}
- className="w-full p-4 bg-electric border border-canvas rounded-xl text-white focus:border-primary outline-none"
+ className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
  placeholder="0"
  />
  </div>
@@ -44,7 +44,7 @@ export function DutchPayCalculator() {
  allowNegative={false}
  value={people}
  onChange={(e) => setPeople(e.target.value)}
- className="w-full p-4 bg-electric border border-canvas rounded-xl text-white focus:border-primary outline-none"
+ className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
  placeholder="0"
  />
  </div>
@@ -96,7 +96,7 @@ export function FuelCostCalculator() {
  type="number"
  value={distance}
  onChange={(e) => setDistance(e.target.value)}
- className="w-full p-4 bg-electric border border-canvas rounded-xl text-white focus:border-primary outline-none"
+ className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
  />
  </div>
  <div>
@@ -106,7 +106,7 @@ export function FuelCostCalculator() {
  type="number"
  value={efficiency}
  onChange={(e) => setEfficiency(e.target.value)}
- className="w-full p-4 bg-electric border border-canvas rounded-xl text-white focus:border-primary outline-none"
+ className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
  />
  </div>
  <div>
@@ -116,7 +116,7 @@ export function FuelCostCalculator() {
  type="number"
  value={price}
  onChange={(e) => setPrice(e.target.value)}
- className="w-full p-4 bg-electric border border-canvas rounded-xl text-white focus:border-primary outline-none"
+ className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
  />
  </div>
  <button
@@ -171,12 +171,12 @@ export function UnitConverter() {
  <Ruler className="text-primary" /> 단위 변환기
  </h2>
  <div className="space-y-6">
- <div className="flex gap-4 p-1 bg-electric rounded-xl border border-canvas">
+ <div className="flex gap-4 p-1 bg-canvas rounded-xl border border-canvas">
  <button
  type="button"
  aria-pressed={type === "length"}
  onClick={() => { setType("length"); setResult(null); }}
- className={`flex-1 py-2 rounded-lg font-bold transition-colors ${type === "length" ? "bg-primary text-white" : "text-faint-blue hover:text-white"}`}
+ className={`flex-1 py-2 rounded-lg font-bold transition-colors ${type === "length" ? "bg-primary text-white" : "text-faint-blue hover:text-navy"}`}
  >
  길이 (cm)
  </button>
@@ -184,7 +184,7 @@ export function UnitConverter() {
  type="button"
  aria-pressed={type === "weight"}
  onClick={() => { setType("weight"); setResult(null); }}
- className={`flex-1 py-2 rounded-lg font-bold transition-colors ${type === "weight" ? "bg-primary text-white" : "text-faint-blue hover:text-white"}`}
+ className={`flex-1 py-2 rounded-lg font-bold transition-colors ${type === "weight" ? "bg-primary text-white" : "text-faint-blue hover:text-navy"}`}
  >
  무게 (kg)
  </button>
@@ -198,7 +198,7 @@ export function UnitConverter() {
  type="number"
  value={value}
  onChange={(e) => setValue(e.target.value)}
- className="w-full p-4 bg-electric border border-canvas rounded-xl text-white focus:border-primary outline-none"
+ className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
  />
  </div>
  <button

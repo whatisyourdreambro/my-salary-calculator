@@ -38,7 +38,7 @@ export default function NotFound() {
         페이지를 찾을 수 없습니다
       </h1>
       <p className="mt-4 text-base sm:text-lg leading-7 text-muted-blue dark:text-canvas-300 max-w-xl mx-auto">
-        요청하신 페이지가 존재하지 않거나, 주소가 변경되었습니다.
+        요청하신 페이지가 존재하지 않거나, 주소가 변경되었습니다.{" "}
         <br className="hidden sm:block" />
         아래 인기 계산기에서 원하시는 도구를 찾아보세요.
       </p>

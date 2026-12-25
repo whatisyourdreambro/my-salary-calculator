@@ -256,13 +256,15 @@ export default function TetrisPage() {
  <div className="absolute top-0 left-0 right-0 h-[500px] bg-gradient-to-b from-primary/10 via-blue-500/5 to-transparent blur-3xl" />
  </div>
 
- <div className="relative z-10 max-w-5xl mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8 items-center lg:items-start justify-center h-full">
+ {/* max-lg:pt-20: 휴대폰에서 판 위쪽이 고정 머리글 뒤에 숨어 새 블록이 안 보였다. 늘린 48px 는 맨 아래 점수판
+     제목을 한 줄로 줄여 뺐다 — 방향 버튼 ↔ 광고 거리(gameControlAdDistance.test.ts)와 광고 위치는 그대로 */}
+ <div className="relative z-10 max-w-5xl mx-auto px-4 py-8 flex flex-col lg:flex-row gap-8 items-center lg:items-start justify-center h-full max-lg:pt-20">
 
  {/* Left Panel: Stats & Info */}
  <div className="w-full lg:w-64 flex flex-col gap-4 order-4 lg:order-1">
  <div className="bg-slate-900/80 backdrop-blur-md border border-canvas p-6 rounded-2xl shadow-xl">
- <h1 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/80 mb-6 tracking-tighter">
- 직장인<br />테트리스
+ <h1 className="text-2xl font-black text-white mb-6 max-lg:mb-2 tracking-tighter">
+ 직장인{" "}<br className="max-lg:hidden" />테트리스
  </h1>
 
  <div className="space-y-4">

@@ -205,7 +205,8 @@ function CalculatorTabsComponent() {
  >
  {/* Keep the selected tab mounted while its calculator chunk loads. */}
  <Suspense fallback={
- <div className="flex min-h-[560px] items-center justify-center" role="status">
+ // 첫 탭(정규직 계산기)은 실제 높이만큼 — HomeClient 로딩 자리와 이어진다(2026-12-25). 다른 탭은 높이가 제각각이라 560px 그대로.
+ <div className={activeTab === TABS.SALARY ? "flex min-h-[992px] items-start justify-center pt-[11rem] min-[431px]:min-h-[941px] lg:min-h-[676px]" : "flex min-h-[560px] items-center justify-center"} role="status">
  <span className="text-sm text-muted-foreground">계산기를 준비하고 있습니다.</span>
  </div>
  }>

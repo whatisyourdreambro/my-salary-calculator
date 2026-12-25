@@ -34,7 +34,7 @@ const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "
 describe("일시적 2주택 처분 기한 개정 — 광고 아래 보강", () => {
   it("보강 4편이 guideSupplements 에 합쳐져 있고 다른 슬러그는 없다", () => {
     expect(Object.keys(guideSupplementsTwoHomeLaw).sort()).toEqual([...SLUGS]);
-    for (const slug of SLUGS) expect(guideSupplements[slug], slug).toBe(guideSupplementsTwoHomeLaw[slug]);
+    for (const slug of SLUGS) expect(guideSupplements[slug].startsWith(guideSupplementsTwoHomeLaw[slug]), slug).toBe(true); // 뒤에 다른 보강이 이어질 수 있다(2026-12-25 짧은 글 보강)
   });
 
   it("4편 모두 실제 한국어 가이드이고, 본문(광고 위)에는 개정 문구를 넣지 않았다", () => {

@@ -204,7 +204,7 @@ export default function BasicPension2026Page() {
             2026 기초연금 핵심 수치 한눈에
           </h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="ms-tight-table w-full text-sm">
               <thead>
                 <tr className="border-b border-canvas-200 text-left">
                   <th scope="col" className="py-3 pr-4 font-bold text-faint-blue">구분</th>

@@ -137,7 +137,7 @@ export default function BonusHomePlanPage() {
               정해진 규칙을 곱한 시나리오(가정)입니다. 증권사 컨센서스·전망이 아닙니다. &lsquo;직접&rsquo; 시나리오에서 바꿀 수 있습니다.
             </p>
             <div className="not-prose overflow-x-auto mb-4">
-              <table className="w-full min-w-[560px] rounded-xl bg-white dark:bg-canvas-900">
+              <table className="ms-tight-table w-full min-w-[560px] rounded-xl bg-white dark:bg-canvas-900">
                 <thead>
                   <tr className="border-b border-canvas-200 dark:border-canvas-800">
                     <th className={TH}>시나리오(가정)</th>
@@ -166,7 +166,7 @@ export default function BonusHomePlanPage() {
 
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">지역 아파트 중위가격 — 한국부동산원 {asOfLabel}</h2>
             <div className="not-prose overflow-x-auto mb-4">
-              <table className="w-full min-w-[620px] rounded-xl bg-white dark:bg-canvas-900">
+              <table className="ms-tight-table w-full min-w-[620px] rounded-xl bg-white dark:bg-canvas-900">
                 <thead>
                   <tr className="border-b border-canvas-200 dark:border-canvas-800">
                     <th className={TH}>시·구</th>

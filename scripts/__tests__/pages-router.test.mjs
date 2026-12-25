@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createPagesHandler } from '../../cloudflare/pages-router.mjs';
+import { canonicalPathname } from '../lib/pages-export.mjs';
 
 const htmlRoute = (name, status = 200) => ({ asset: `/_msy/doc/${name}.body`, rscAsset: `/_msy/doc/${name}.txt`, status, contentType: 'text/html; charset=utf-8' });
 const korean = '/glossary/' + encodeURIComponent('연봉');
@@ -42,6 +43,7 @@ test('HTML and native export Flight have different URLs, MIME and private ASCII 
   assert.equal(rsc.headers.get('X-Robots-Tag'), 'noindex');
   assert.equal(html.headers.get('X-Robots-Tag'), null);
   assert.equal((await f.request('/index.txt', { headers: { rsc: '1' } })).status, 200);
+  for (const path of ['/guides.pdf', '/guidesabcd']) assert.equal((await f.request(path)).status, 404, 'only .txt asks for page data: ' + path);
   assert.ok(f.reads.every(read => !new URL(read.url).search && !read.headers.cookie && !read.headers.authorization));
   assert.equal((await f.request('/guides', { headers: { rsc: '1' } })).status, 404);
 });
@@ -88,7 +90,7 @@ test('Korean canonical and previously double-encoded aliases retain the same kno
 
 test('private assets, malformed paths, wrong methods and denied agents fail before asset access', async () => {
   const f = fixture();
-  for (const path of ['/_msy/doc/home.body', '/_msy/data/v1/company/test.html', '/guides%2fsecret', '/%xx', '/guides%5csecret']) {
+  for (const path of ['/_msy', '/_msy/doc/home.body', '/_msy/data/v1/company/test.html', '/guides%2fsecret', '/%xx', '/guides%5csecret', '/guides%00', '/guides%20x', '/guides%3fq=1', '/guides%23x']) {
     assert.ok((await f.request(path)).status >= 400, path);
   }
   assert.equal((await f.request('/guides', { method: 'POST', body: 'x' })).status, 405);
@@ -151,6 +153,18 @@ test('catch-all chunk filenames are valid assets but traversal segments never re
       headers: { 'User-Agent': 'MoneySalary-QA/1.0' },
     }), f.env), /Unsafe manifest asset path/);
     assert.equal(f.reads.length, count, asset);
+  }
+});
+
+test('chunks of a parallel route folder (@below) are found under the packaged spelling', async () => {
+  const f = fixture();
+  const chunk = canonicalPathname('/_next/static/chunks/app/salary-db/@below/[id]/page-fixture.js');
+  assert.equal(chunk, '/_next/static/chunks/app/salary-db/@below/%5Bid%5D/page-fixture.js');
+  const handler = createPagesHandler({ ...manifest, publicAssets: [chunk] });
+  for (const pathname of [chunk, chunk.replace('@', '%40')]) {
+    const response = await handler.fetch(new Request('https://qa.invalid' + pathname), f.env);
+    assert.equal(response.status, 200, pathname);
+    assert.equal(f.reads.at(-1).url, 'https://qa.invalid' + chunk);
   }
 });
 
@@ -221,4 +235,66 @@ test('the public release identity belongs to exactly this production build and i
   assert.deepEqual(await response.json(), nativeRelease);
   assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
   assert.equal((await get('/.well-known/moneysalary-release.json?x=1')).status, 404);
+  assert.equal((await get('/.well-known/moneysalary%2Drelease.json')).status, 404, 'only the exact spelling');
+  const post = await handler.fetch(new Request('https://www.moneysalary.com/.well-known/moneysalary-release.json', { method: 'POST', body: 'x' }), fixture().env);
+  assert.equal(post.status, 405); assert.equal(post.headers.get('Allow'), 'GET, HEAD');
+  assert.equal((await fixture().request('/.well-known/moneysalary-release.json')).status, 404, 'a build without a release identity');
+});
+
+test('a broken manifest stops the build instead of serving an empty site', () => {
+  assert.throws(() => createPagesHandler({ ...manifest, version: 2 }), /Unsupported Pages manifest/);
+  assert.doesNotThrow(() => createPagesHandler({ ...manifest, version: undefined, schemaVersion: 1 }));
+  for (const routes of [undefined, {}]) assert.throws(() => createPagesHandler({ ...manifest, routes }), /Missing Pages routes/);
+});
+
+test('a search word matters only on the guide lists; other pages stay shared and indexable', async () => {
+  const response = await fixture().request('/?q=tax');
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('Cache-Control'), 'public, max-age=0, s-maxage=21600');
+  assert.equal(response.headers.get('X-Robots-Tag'), null);
+});
+
+test('errors, redirects and API replies carry the site security header without replacing their own headers', async () => {
+  const f = fixture({ dynamic: async request => new URL(request.url).pathname === '/api/other'
+    ? new Response('bad', { status: 400, headers: { 'Cache-Control': 'public, max-age=3600', 'Content-Security-Policy': "default-src 'none'" } }) : null });
+  for (const path of ['/unknown', '/old/item', '/guides%2fsecret'])
+    assert.equal((await f.request(path)).headers.get('Content-Security-Policy'), "default-src 'self'", path);
+  const failed = await f.request('/api/other');
+  assert.equal(failed.headers.get('Content-Security-Policy'), "default-src 'none'");
+  assert.equal(failed.headers.get('Cache-Control'), 'private, no-store', 'an error is never stored for other visitors');
+});
+
+test('missing pages answer HEAD without a body, use the English page for /en and survive a failing asset store', async () => {
+  const f = fixture();
+  const head = await f.request('/unknown', { method: 'HEAD' });
+  assert.equal(head.status, 404); assert.equal(await head.text(), '');
+  assert.match(await (await f.request('/en')).text(), /en404.body/);
+  const broken = await f.handler.fetch(new Request('https://qa.invalid/unknown', { headers: { 'User-Agent': 'MoneySalary-QA/1.0' } }),
+    { ASSETS: { fetch: async () => new Response('store error', { status: 500 }) } });
+  assert.equal(broken.status, 404); assert.equal(await broken.text(), 'Not Found');
+  assert.equal(broken.headers.get('Cache-Control'), 'private, no-store');
+});
+
+test('garbled and overlong Korean aliases reach the one canonical page', async () => {
+  const f = fixture();
+  // The UTF-8 bytes of the word read as Latin-1, as some old links wrote them.
+  const garbled = await f.request('/glossary/' + encodeURIComponent(Buffer.from('연봉', 'utf8').toString('latin1')));
+  assert.equal(garbled.status, 308); assert.equal(new URL(garbled.headers.get('location')).pathname, korean);
+  // Question addresses are cut at 60 characters, glossary addresses are not.
+  const [question, term] = ['qna', 'glossary'].map(kind => `/${kind}/` + encodeURIComponent('가'.repeat(60)));
+  const handler = createPagesHandler({ ...manifest, routes: { ...manifest.routes, [question]: htmlRoute('q'), [term]: htmlRoute('t') } });
+  const get = kind => handler.fetch(new Request(`https://qa.invalid/${kind}/` + encodeURIComponent('가'.repeat(70)), { headers: { 'User-Agent': 'MoneySalary-QA/1.0' } }), f.env);
+  const long = await get('qna');
+  assert.equal(long.status, 308); assert.equal(new URL(long.headers.get('location')).pathname, question);
+  assert.equal((await get('glossary')).status, 404);
+});
+
+test('share data requests are never answered with a document, and a missing template is an uncached 503', async () => {
+  const f = fixture({ share: async () => assert.fail('no personal document for a data request') });
+  assert.equal((await f.request('/share/opaque.txt')).status, 404);
+  assert.equal((await f.request('/share/opaque', { headers: { rsc: '1' } })).status, 404);
+  const routes = { ...manifest.routes }; delete routes['/share'];
+  const handler = createPagesHandler({ ...manifest, routes }, { share: async () => assert.fail('no template') });
+  const response = await handler.fetch(new Request('https://qa.invalid/share/opaque', { headers: { 'User-Agent': 'MoneySalary-QA/1.0' } }), f.env);
+  assert.equal(response.status, 503); assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
 });

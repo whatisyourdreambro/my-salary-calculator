@@ -233,7 +233,7 @@ export default function IQTestClient() {
  disabled={pending}
  className="w-full p-5 text-left rounded-xl border border-white/5 bg-white/5 hover:bg-primary/20 hover:border-primary/50 transition-all font-medium text-muted-blue active:scale-[0.98] group"
  >
- <span className="inline-block w-6 h-6 rounded-full bg-electric/40 text-xs text-center leading-6 mr-3 text-faint-blue group-hover:text-primary">
+ <span className="inline-block w-6 h-6 rounded-full bg-secondary text-xs text-center leading-6 mr-3 text-faint-blue group-hover:text-primary">
  {String.fromCharCode(65 + index)}
  </span>
  <span className="group-hover:text-navy transition-colors">
@@ -261,7 +261,7 @@ export default function IQTestClient() {
  initial={{ scale: 0 }}
  animate={{ scale: 1 }}
  transition={{ delay: 0.2, type: "spring" }}
- className="w-48 h-48 mx-auto bg-electric/50 rounded-full shadow-2xl flex flex-col items-center justify-center mb-8 border-4 border-primary/30 backdrop-blur-xl relative z-20 ring-4 ring-black/20"
+ className="w-48 h-48 mx-auto bg-card rounded-full shadow-2xl flex flex-col items-center justify-center mb-8 border-4 border-primary/30 backdrop-blur-xl relative z-20 ring-4 ring-black/20"
  >
  <span className="text-sm font-bold text-faint-blue uppercase tracking-widest mb-1">퀴즈 참고 점수</span>
  <span className="text-7xl font-black text-transparent bg-clip-text bg-gradient-to-br from-primary to-primary/80 tracking-tighter">
@@ -310,7 +310,7 @@ export default function IQTestClient() {
  </div>
 
  {/* Answers Section */}
- <div className="text-left bg-electric/30 p-6 rounded-3xl border border-white/5">
+ <div className="text-left bg-secondary/60 p-6 rounded-3xl border border-border">
  <button
  type="button"
  aria-expanded={showAnswers}

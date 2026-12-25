@@ -31,7 +31,7 @@ const newlywedDidimdolVsBomgijari = `
 <div class="overflow-x-auto my-6"><table class="w-full text-sm border border-border"><thead class="bg-secondary"><tr><th class="p-3">항목</th><th class="p-3">디딤돌</th><th class="p-3">보금자리론</th></tr></thead><tbody>
 <tr class="border-t"><td class="p-3">금리</td><td class="p-3">연 2.85~4.15% (소득·만기별)</td><td class="p-3">고정금리, 주택금융공사 매월 공시</td></tr>
 <tr class="border-t"><td class="p-3">한도</td><td class="p-3">신혼·2자녀 3.2억 (일반 2억)</td><td class="p-3">3.6억 (생애최초 4.2억)</td></tr>
-<tr class="border-t"><td class="p-3">소득 요건</td><td class="p-3">부부 6천 이하 (신혼 8.5천)</td><td class="p-3">부부 7천 이하 (신혼 8.5천)</td></tr>
+<tr class="border-t"><td class="p-3">소득 요건</td><td class="p-3">본인 6천 또는 합산 8.5천</td><td class="p-3">본인 7천 또는 합산 8.5천</td></tr>
 <tr class="border-t"><td class="p-3">집값</td><td class="p-3">신혼·2자녀 6억 이하 (일반 5억)</td><td class="p-3">6억 이하</td></tr>
 <tr class="border-t"><td class="p-3">자녀 우대</td><td class="p-3">1명 0.3%p·2명 0.5%p·3명+ 0.7%p</td><td class="p-3">2자녀 0.5%p·3자녀+ 0.7%p</td></tr>
 </tbody></table></div>
@@ -58,7 +58,7 @@ const youthSubscriptionGapyo5y = `
 <li><strong>⑤ 청년주택드림 통장 조건 확인</strong>: 가입·우대금리·소득공제·연계 대출은 각각 적용 요건이 다르므로 은행과 주택도시기금 안내로 확인하세요.</li>
 </ol>
 
-<div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련 도구</p><ul class="space-y-1 text-sm"><li>· <a href="/calc/housing-subscription" class="text-primary underline">청약 가점 시뮬레이터</a></li></ul></div>
+<div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련 도구</p><ul class="space-y-1 text-sm"><li>· <a href="/calc/housing-subscription" class="text-primary underline">청약 공제 계산기</a></li></ul></div>
 `;
 
 const youthSubscriptionAccount = `
@@ -67,7 +67,7 @@ const youthSubscriptionAccount = `
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 청년우대형 vs 청년주택드림 비교</h2>
 <ul class="space-y-2 mt-4">
 <li>· 청년우대형: 신규 가입이 끝난 옛 상품 — 기존 가입자는 청년주택드림으로 자동 전환</li>
-<li>· 청년주택드림: 만 19~34세·연소득 5,000만원 이하 무주택자, 출시 발표 최고 연 4.5% + 소득공제 40% × 연 300만원(최대 120만원) + 이자소득 500만원까지 비과세(소득 요건) + 청약 당첨 시 분양대금 최대 80%·2%대 금리 전용 대출 연계</li>
+<li>· 청년주택드림: 만 19~34세·연소득 7,000만원 이하 무주택자, 출시 발표 최고 연 4.5% + 소득공제 40% × 연 300만원(최대 120만원) + 이자소득 500만원까지 비과세(소득 요건) + 청약 당첨 시 분양대금 최대 80% 전용 대출 연계</li>
 </ul>
 <p>청년우대형 기존 가입자는 출시일(2024년 2월 21일)에 별도 신청 없이 청년주택드림으로 전환됐습니다. 우대금리·비과세 요건 충족 여부는 가입 은행에서 확인하세요.</p>
 
@@ -79,7 +79,7 @@ const youthSubscriptionAccount = `
 <li>· 청년주택드림대출: 청약 당첨 시 분양대금 최대 80%·2%대 금리 (2024년 2월 발표 기준, 세부 한도·요건은 주택도시기금 안내 확인)</li>
 </ul>
 
-<div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련 도구</p><ul class="space-y-1 text-sm"><li>· <a href="/calc/housing-subscription" class="text-primary underline">청약 시뮬레이터</a></li></ul></div>
+<div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련 도구</p><ul class="space-y-1 text-sm"><li>· <a href="/calc/housing-subscription" class="text-primary underline">청약 공제계산기</a></li></ul></div>
 `;
 
 const newlywedDeduction = `
@@ -184,7 +184,7 @@ const youthAccountCombination = `
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 동시 가입 자격</h2>
 <ul class="space-y-2 mt-4">
 <li>· 청년도약: 만 19~34세, 연 7,500만원 이하</li>
-<li>· 청년주택드림: 만 19~34세, 무주택 본인, 연 5,000만원 이하</li>
+<li>· 청년주택드림: 만 19~34세, 무주택 본인, 연 7,000만원 이하</li>
 <li>· 청년형 장기투자: 만 19~34세, 총급여 5,000만원 이하</li>
 <li>· 2026년 신규 가입은 청년주택드림만 가능 — 도약계좌·장기투자는 2025-12-31 신규 가입 종료</li>
 </ul>
@@ -197,7 +197,7 @@ const youthKpass = `
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📊 K-패스 환급률 비교</h2>
 <ul class="space-y-2 mt-4">
-<li>· <strong>일반</strong>: 20% (월 한도 약 60회)</li>
+<li>· <strong>일반</strong>: 20%</li>
 <li>· <strong>청년 (만 19~34세)</strong>: 30%</li>
 <li>· <strong>저소득층</strong>: 53.3%</li>
 </ul>
@@ -213,7 +213,7 @@ const youthKpass = `
 <ol class="space-y-2 mt-4">
 <li>1. K-패스 앱 또는 카드사 앱에서 발급 (KB·신한·삼성·NH·하나·우리)</li>
 <li>2. 신용/체크카드 형태로 발급</li>
-<li>3. 매월 자동 환급 (사용 다음 달 말 카드 결제 청구액 차감)</li>
+<li>3. 매월 자동 환급 (사용 다음 달)</li>
 </ol>
 
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/year-end-tax" class="text-primary underline">대중교통 공제 활용</a></li></ul></div>
@@ -319,7 +319,7 @@ const tempTwoHomeRule = `
 `;
 
 const redevelopmentTax = `
-<p class="lead">재건축·재개발 입주권 양도 시 토지·건물 분리 과세 + 청산금 추가 정산. 일반 주택 양도와 다른 복잡한 세금 구조라 사전 시뮬레이션 필수.</p>
+<p class="lead">재건축·재개발 입주권 양도 시 차익을 나눠 과세 + 청산금 추가 정산. 일반 주택 양도와 다른 복잡한 세금 구조라 사전 시뮬레이션 필수.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 재건축·재개발 양도세 3단계</h2>
 <ol class="space-y-2 mt-4">
@@ -368,7 +368,7 @@ const farmlandForestTax = `
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 임야 양도 — 일반 양도세</h2>
-<p>임야는 농지가 아니라 일반 토지 양도세 적용. 비사업용 토지는 양도세 + 10%p 가산. 사업용 토지(임업·축산업 등록)는 일반 양도세.</p>
+<p>임야는 농지가 아니라 일반 토지 양도세 적용. 비사업용 토지는 양도세 + 10%p 가산. 사업용 토지(근처 거주)는 일반 양도세.</p>
 
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/calc/real-estate-capital-gains-quick" class="text-primary underline">양도세 계산</a></li></ul></div>
 `;
@@ -847,12 +847,12 @@ const foreignFlatTax19 = `
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 비교 — 연봉 1억</h2>
 <ul class="space-y-2 mt-4">
 <li>· 일반 누진세율: 약 1,300~1,500만원 세금</li>
-<li>· 단일세율: 2026년 2,090만원, 2027년 2,310만원</li>
+<li>· 단일세율: 2026년 2,199만원, 2027년 2,431만원</li>
 <li>· 일반 누진세율이 유리</li>
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 유리한 구간</h2>
-<p>보험료·본인 공제만 있으면 2026년은 약 1.6억, 2027년은 약 1.9억 초과부터 단일세율 유리.</p>
+<p>보험료·본인 공제만 있으면 2026년은 약 1.7억, 2027년은 약 2억 초과부터 단일세율 유리.</p>
 
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/en/flat-tax" class="text-primary underline">Foreign Worker Flat Tax (EN)</a></li></ul></div>
 `;
@@ -883,7 +883,7 @@ const domesticVsOverseasEtf = `
 `;
 
 const bondTax = `
-<p class="lead">채권 투자 세금: 만기 시 원금 회수는 비과세, 이자·쿠폰은 15.4% 분리과세, 채권 자체를 매매한 차익은 비과세(일반). 다만 가산금리 채권·환매조건부채권(RP)은 다른 처리.</p>
+<p class="lead">채권 투자 세금: 만기 시 원금 회수는 비과세, 이자·쿠폰은 15.4% 분리과세, 채권 자체를 매매한 차익은 비과세(일반). 다만 환매조건부채권(RP)은 다른 처리.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 채권 세금 구조</h2>
 <ul class="space-y-2 mt-4">
@@ -970,7 +970,7 @@ const dividendVsGrowth = `
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 절세 전략</h2>
-<p>배당주는 ISA·연금저축 계좌로 운용 → 비과세 또는 분리과세 우대. 성장주는 일반 계좌 OK. 미국 주식은 ISA에 담을 수 없음.</p>
+<p>배당주는 ISA 계좌로 운용 → 비과세 또는 분리과세 우대. 성장주는 일반 계좌 OK. 미국 주식은 ISA에 담을 수 없음.</p>
 
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/tools/finance/stock-tax" class="text-primary underline">주식 양도세 계산</a></li></ul></div>
 `;
@@ -1039,7 +1039,7 @@ const bondFundDistribution = `
 <li>· 분배금(이자성): 15.4% 분리과세</li>
 <li>· 매매차익: 15.4% (직접은 비과세)</li>
 <li>· 분배락 전 환매: 보유 기간 이익에 과세</li>
-<li>· ISA·연금계좌 활용: 비과세 한도 활용</li>
+<li>· ISA 활용: 비과세 한도 활용</li>
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 채권형 펀드 vs 채권 직접</h2>
@@ -1139,7 +1139,7 @@ const childTuitionTaxFree = `
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 활용 — 사내복지기금 등록 회사</h2>
-<p>사내복지기금으로 학자금을 주는 회사가 있음. 입사 전 회사 복지 항목 확인. 자녀 1명 학자금 연 500만원 비과세 = 한계세율 35% 시 약 175만원 세금 차이.</p>
+<p>사내복지기금으로 학자금을 주는 회사가 있음. 입사 전 회사 복지 항목 확인. 연봉 8,000만원이면 학자금 연 500만원에 세금·보험료 약 61만원 차이.</p>
 
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/salary-db" class="text-primary underline">회사별 연봉·복지</a></li></ul></div>
 `;
@@ -1282,7 +1282,7 @@ const stockOptionExercise = `
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 일반 vs 적격 스톡옵션</h2>
 <ul class="space-y-3 mt-4">
-<li><strong>일반 스톡옵션</strong>: 행사 시 차익 근로소득세(누진 35~45%) + 매도 시 양도세 22%</li>
+<li><strong>일반 스톡옵션</strong>: 행사 시 차익 근로소득세 + 매도 시 양도세</li>
 <li><strong>적격 스톡옵션</strong>: 매도 시점 양도세 22%만 적용</li>
 <li><strong>적격 요건</strong>: 부여 후 2년 + 행사 후 1년 보유 + 한도 등 조건 충족</li>
 </ul>
@@ -1366,7 +1366,7 @@ export const hotNewsExtended: Guide[] = [
   { slug: "newlywed-didimdol-bomgijari-2026", title: "신혼부부 디딤돌 vs 보금자리론 — 소득·집값·한도 비교", description: "디딤돌 신혼 한도 3.2억 vs 보금자리론 3.6억, 둘 다 주택 6억 이하. 소득 요건별 선택.", category: "부동산", tags: ["신혼부부", "디딤돌", "보금자리론", "주택대출", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: newlywedDidimdolVsBomgijari, lang: "ko" },
   { slug: "youth-subscription-60points-2026", title: "청약 가점 60점+ 만들기 전 5가지 점검", description: "청약통장 만 17점·무주택 10점·부양가족 25점 = 52점. 청년주택드림 + 특별공급 활용.", category: "부동산", tags: ["청약", "가점", "청년", "특별공급", "2026"], level: "중급", publishedDate: "2026-05-23",
     modifiedDate: "2026-10-03", views: 0, content: youthSubscriptionGapyo5y, lang: "ko" },
-  { slug: "youth-housing-dream-account-detail-2026", title: "청년우대형 vs 청년주택드림 청약통장 — 최고 4.5%·전용 대출", description: "청년주택드림(만 19~34세, 연소득 5천 이하) 최고 4.5% 금리 + 연 120만원 소득공제 + 당첨 시 분양가 80% 대출 연계.", category: "부동산", tags: ["청년주택드림", "청약", "청년", "내집마련", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: youthSubscriptionAccount, lang: "ko" },
+  { slug: "youth-housing-dream-account-detail-2026", title: "청년우대형 vs 청년주택드림 청약통장 — 최고 4.5%·전용 대출", description: "청년주택드림(만 19~34세, 연소득 7천 이하) 최고 4.5% 금리 + 연 120만원 소득공제 + 당첨 시 분양가 80% 대출 연계.", category: "부동산", tags: ["청년주택드림", "청약", "청년", "내집마련", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: youthSubscriptionAccount, lang: "ko" },
   { slug: "newlywed-deduction-first-year-2026", title: "신혼부부 첫 연말정산 2026 — 혼인 세액공제 50만원", description: "2026년 혼인신고 시 부부 각자 혼인 세액공제 50만원, 배우자·양가 부모 기본공제는 12월 31일 기준으로 판정합니다.", metaDescription: "2026년에 혼인신고를 했다면 부부 각자 혼인 세액공제 50만원을 받습니다. 배우자·양가 부모 기본공제, 월세·청약 공제, 출산·산후조리원까지 신혼 첫 연말정산 항목을 계산 예시와 정리했습니다.", category: "세금", tags: ["신혼부부", "연말정산", "인적공제", "혼인세액공제", "2026"], level: "초급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: newlywedDeduction, lang: "ko" },
   { slug: "newlywed-child-birth-benefit-2026", title: "자녀 1명 출산 시 정부 지원 총정리 — 6+6 + 자녀세액공제 + 산후조리원", description: "출산휴가 90일 + 6+6 부모육아휴직 + 산후조리원 200만원 + 자녀장려금 100만원 + 출산 공제(2026년까지).", category: "세금", tags: ["출산", "자녀", "정부지원", "육아휴직", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: newlywedChildBirthBenefit, lang: "ko" },
   { slug: "youth-3account-combination-2026", title: "청년 3종 조합 — 도약계좌·장기투자 2025년 말 신규 종료", description: "청년도약·청년형 장기투자는 2025-12-31 신규 가입 종료(청년미래적금 참고). 기존 가입자 기준 도약 243만 + 주택드림 약 340만원.", category: "투자", tags: ["청년", "도약계좌", "주택드림", "장기투자", "절세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: youthAccountCombination, lang: "ko" },
@@ -1392,24 +1392,24 @@ export const hotNewsExtended: Guide[] = [
   { slug: "child-education-deduction-limit-2026", title: "자녀 교육비 세액공제 2026 — 300만·900만원 한도", description: "취학 전·초중고 1명당 300만원, 대학생 900만원 한도로 15% 공제. 2026년부터 초1·2 예체능 학원비 포함, 자녀 소득 요건 폐지.", metaDescription: "자녀 교육비 세액공제는 취학 전·초중고 1명당 연 300만원, 대학생 900만원 한도로 15%입니다. 2026년 추가된 초1·2 예체능 학원비와 자녀 소득 요건 폐지, 계산 예시를 정리했습니다.", category: "세금", tags: ["자녀교육비", "공제", "대학등록금", "학원비", "2026"], level: "초급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: childEducationLimit, lang: "ko" },
   // W3-A 1차 키퍼 재작성 — 소득세법 §59의4①, 시행령 §118의4, 국세상담센터 보험료 사례 (사실 원장 docs/guides-facts-2026-10-G1A.md)
   { slug: "insurance-100man-limit-2026", title: "보장성 보험료 세액공제 2026 — 100만원 한도·12%", description: "보장성 보험료 연 100만원 한도 12%, 장애인전용은 별도 100만원 15%. 피보험자는 기본공제대상자여야 합니다.", metaDescription: "2026년 귀속 보장성 보험료 세액공제는 연 100만원 한도로 12%, 장애인전용 보장성보험은 별도 100만원 한도로 15%입니다. 계약자·피보험자 조합별 공제 여부와 제외 보험을 정리했습니다.", category: "세금", tags: ["보험료공제", "종신보험", "실손보험", "자동차보험", "2026"], level: "초급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: insurance100Limit, lang: "ko" },
-  { slug: "foreign-flat-tax-19-2026", title: "외국인 근로자 단일세율 19% — 2027년부터 21%", description: "외국인 근로자 단일세율은 지방세 포함 2026년 20.9%, 2027년 23.1%. 연봉 약 1.6억~1.9억부터 일반 누진세율 대비 유리.", category: "세금", tags: ["외국인", "단일세율", "Flat Tax", "근로자", "2026"], level: "고급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: foreignFlatTax19, lang: "ko" },
+  { slug: "foreign-flat-tax-19-2026", title: "외국인 근로자 단일세율 19% — 2027년부터 21%", description: "외국인 근로자 단일세율은 지방세 포함 2026년 20.9%, 2027년 23.1%. 연봉 약 1.7억~2억부터 일반 누진세율 대비 유리.", category: "세금", tags: ["외국인", "단일세율", "Flat Tax", "근로자", "2026"], level: "고급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: foreignFlatTax19, lang: "ko" },
   // 투자·재테크 10편
   { slug: "domestic-vs-overseas-etf-tax-2026", title: "국내상장 vs 해외 ETF 세금 — 5천 → 7천 매도 시 77만원 차이", description: "같은 S&P500이라도 TIGER(국내상장) 배당소득 15.4% vs SPY(미국) 22% 양도세. 2,000만원 차익 시 308만 vs 385만원, 약 77만원 차이.", category: "투자", tags: ["ETF", "양도세", "S&P500", "TIGER", "SPY", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: domesticVsOverseasEtf, lang: "ko" },
   { slug: "bond-investment-tax-2026", title: "채권 투자 세금 — 이자 15.4% 분리, 매매차익 비과세", description: "1억 국채 10년 5% 보유 시 연 이자 500만원 × 15.4% = 77만원 세금, 10년 누적 770만원. 매매차익은 일반인 비과세.", category: "투자", tags: ["채권", "국채", "이자소득세", "분리과세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: bondTax, lang: "ko" },
   { slug: "reits-tax-vs-direct-real-estate-2026", title: "리츠 vs 직접 부동산 — 5천 투자 연 6% 배당 시 46만원 세금만", description: "리츠 매매차익 비과세 + 배당 15.4% 분리 + 보유세 0원 + 취득세 0원. 직접 부동산 임대소득 종합과세 대비 40~60% 절세.", category: "투자", tags: ["REITs", "리츠", "부동산", "배당세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: reitsTax, lang: "ko" },
   { slug: "fund-sell-timing-tax-2026", title: "펀드 매도 시점 — 분배락 전후 세금 차이", description: "국내 주식형 비과세, 해외 주식형 15.4%, 채권형 15.4%. 국내 주식형 ETF는 분배락 전에 팔면 분배금 세금 없음.", category: "투자", tags: ["펀드", "매도", "분배락", "분배금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: fundSellTiming, lang: "ko" },
   { slug: "child-fund-gift-strategy-2026", title: "자녀 명의 펀드 — 18세 6,760만원 만들기", description: "2,000만원을 연 7%로 18년 운용하면 세금·수수료 전 약 6,760만원. 가정 수익률은 보장되지 않습니다.", category: "투자", tags: ["자녀", "펀드", "증여세", "10년룰", "2026"], level: "중급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: childFundGift, lang: "ko" },
-  { slug: "dividend-vs-growth-tax-2026", title: "배당주 vs 성장주 세금 — 10년 누적 600만원 차이", description: "1억 + 7% 운용 10년 시 배당주 누적 세금 600만원 vs 성장주 0원(국내). 배당주는 ISA·연금계좌로 운용 시 절세.", category: "투자", tags: ["배당주", "성장주", "세금", "ISA", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: dividendVsGrowth, lang: "ko" },
+  { slug: "dividend-vs-growth-tax-2026", title: "배당주 vs 성장주 세금 — 10년 누적 600만원 차이", description: "1억 + 7% 운용 10년 시 배당주 누적 세금 600만원 vs 성장주 0원(국내). 배당주는 ISA로 운용 시 절세.", category: "투자", tags: ["배당주", "성장주", "세금", "ISA", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: dividendVsGrowth, lang: "ko" },
   { slug: "us-dividend-withholding-15-2026", title: "미국 주식 배당 15% 원천징수 — 한국 추가 과세 0원", description: "한미조세조약으로 미국 15% 원천징수 후 한국 추가 과세 없음. 미국 배당주 5천만원 연 3% 시 22.5만원만 세금.", category: "투자", tags: ["미국주식", "배당", "원천징수", "조세조약", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: usDividendWithholding, lang: "ko" },
   { slug: "fx-gain-tax-2026", title: "환차익 세금 — 외화 현금·예금·채권 비과세, 해외주식은 과세", description: "외화 현금·예금·채권 환차익 비과세. 해외주식·해외부동산 매도 시 환차익 양도세에 포함. 환율 활용 절세 가능.", category: "투자", tags: ["환차익", "외화", "양도세", "환율", "2026"], level: "고급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: fxGainTax, lang: "ko" },
   { slug: "p2p-investment-tax-2026", title: "P2P 투자 세금 — 15.4% + 손실 시 손익통산 불가", description: "P2P 이자 15.4% 원천징수 + 종합과세 한도 2천만원 초과 시 종합. 부도 시 손실 비용 인정 안 됨 + 예금자보호 대상 아님.", category: "투자", tags: ["P2P", "이자소득", "온라인투자", "리스크", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: p2pTax, lang: "ko" },
-  { slug: "bond-fund-distribution-tax-2026", title: "채권형 펀드 분배금 — 15.4% 분리, ISA 활용 시 비과세", description: "채권형 펀드 분배금 15.4% 분리과세 + 매매차익 과세. ISA·연금계좌 활용 시 비과세 한도 활용 가능.", category: "투자", tags: ["채권형펀드", "분배금", "ISA", "분리과세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: bondFundDistribution, lang: "ko" },
+  { slug: "bond-fund-distribution-tax-2026", title: "채권형 펀드 분배금 — 15.4% 분리, ISA 활용 시 비과세", description: "채권형 펀드 분배금 15.4% 분리과세 + 매매차익 과세. ISA 활용 시 비과세 한도 활용 가능.", category: "투자", tags: ["채권형펀드", "분배금", "ISA", "분리과세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: bondFundDistribution, lang: "ko" },
   // 직업·이직 10편
   { slug: "severance-lump-vs-irp-2026", title: "퇴직금 일시금 vs IRP — 1억 퇴직금 시 300만원 절감", description: "일시금 세금 1,000만원 vs IRP 이전 후 10년 이내 연금수령 700만원(30% 감면). 만 55세부터 수령 + 운용수익 누적까지 IRP 우위.", category: "커리어", tags: ["퇴직금", "IRP", "연금수령", "절세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: severanceLumpVsIrp, lang: "ko" },
   { slug: "career-gap-rehire-benefit-2026", title: "경력단절 후 재취업 — 정부지원 4가지 + 중소기업 감면", description: "중소기업 취업 소득세 70~90% 감면 + 직업훈련 500만원 + 새일센터 취업 연계. 고용촉진장려금은 회사가 받음.", category: "커리어", tags: ["경력단절", "재취업", "고용촉진", "중소기업감면", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: careerGapRehire, lang: "ko" },
   { slug: "tax-free-meal-commute-2026", title: "비과세 식대 20만원 + 자가운전 — 연 360만원 세금 부담 없는 소득", description: "월 비과세 식대 20만원 + 자가운전보조금 20만원(요건 충족 시) + 일직수당. 월 30만원 비과세 시 연 360만원 → 한계세율 24%면 86만원 절감.", category: "연봉", tags: ["비과세", "식대", "통신비", "자가운전", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: taxFreeMealCommute, lang: "ko" },
   { slug: "business-trip-expense-tax-2026", title: "출장비 비과세 — 국내 2만원·해외 5만원 오해", description: "출장비의 실비변상 성격과 지급 규정·증빙으로 비과세 여부를 확인합니다.", category: "연봉", tags: ["출장비", "일비", "비과세", "해외출장", "2026"], level: "초급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: travelExpenseTax, lang: "ko" },
-  { slug: "child-tuition-tax-free-2026", title: "자녀 학자금 비과세 — 사내복지기금 vs 회사 직접 지급", description: "사내복지기금 학자금 지원 비과세 + 본인 대학원 업무 관련 비과세. 회사가 직접 주면 과세. 연 500만원 = 175만원 절감.", category: "연봉", tags: ["자녀학자금", "사내복지기금", "비과세", "주재원", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childTuitionTaxFree, lang: "ko" },
+  { slug: "child-tuition-tax-free-2026", title: "자녀 학자금 비과세 — 사내복지기금 vs 회사 직접 지급", description: "사내복지기금 학자금 지원 비과세 + 본인 대학원 업무 관련 비과세. 회사가 직접 주면 과세. 연 500만원에 약 61만원 차이.", category: "연봉", tags: ["자녀학자금", "사내복지기금", "비과세", "주재원", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childTuitionTaxFree, lang: "ko" },
   { slug: "bonus-payout-timing-2026", title: "성과급 12월·1월 지급 차이 — 귀속연도와 원천징수 확인", description: "성과급 지급일과 소득 귀속연도는 다를 수 있습니다. 국세청 2026년 답변으로 분할 지급, 최종 세금과 원천징수, IRP 세액공제를 구분합니다.", category: "세금", tags: ["성과급", "귀속연도", "원천징수", "IRP", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-09", views: 0, content: bonusTiming, lang: "ko" },
   { slug: "executive-severance-limit-2026", title: "임원 퇴직금 한도 계산 2026 — 초과분은 근로소득", description: "임원 퇴직금은 소득세법 한도(2012~2019분 3배·2020년 이후 2배)까지만 퇴직소득이고, 넘는 금액은 근로소득으로 과세합니다.", metaDescription: "임원 퇴직금 한도는 2012~2019년 근무분 3배, 2020년 이후 2배로 계산하고 넘는 금액은 근로소득으로 과세합니다. 국세청 계산 사례와 퇴직금 8억원 예시로 세금 차이를 정리했습니다.", category: "커리어", tags: ["임원", "퇴직금", "퇴직소득 한도", "근로소득", "2026"], level: "고급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: executiveSeveranceLimit, lang: "ko" },
   { slug: "stock-option-exercise-timing-2026", title: "스톡옵션 행사 시점 — 일반 vs 적격 2,035만원 차이", description: "일반 스톡옵션: 행사 시 근로소득세 + 매도 양도세 22%. 적격: 매도 시 양도세만. 1억 차익 시 2,035만원 절감.", category: "주식", tags: ["스톡옵션", "행사", "적격스톡옵션", "양도세", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: stockOptionExercise, lang: "ko" },

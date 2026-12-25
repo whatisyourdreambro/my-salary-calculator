@@ -165,12 +165,12 @@ export default function MbtiSalaryPage() {
  <div className="relative z-10 flex items-center justify-center min-h-screen p-4">
  {step === "intro" && (
  <div className="text-center animate-fade-in-up">
- <h1 className="text-4xl sm:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-[#3D7FF5] 300">
+ <h1 className="text-4xl sm:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-[#3D7FF5]">
  당신의 부(富)는
  <br />
  어떤 모습일까요?
  </h1>
- <p className="mt-6 max-w-2xl mx-auto text-lg sm:text-xl text-light-text-secondary 100">
+ <p className="mt-6 max-w-2xl mx-auto text-lg sm:text-xl text-muted-foreground">
  5가지 질문에 답하고, 재미로 보는 캐릭터와
  <br />
  가상의 인생 연봉 그래프를 확인해보세요.
@@ -219,7 +219,7 @@ export default function MbtiSalaryPage() {
  onClick={(event) => {
  if (event.detail <= 1) handleAnswer(option.type);
  }}
- className="w-full text-left p-5 border-2 border-canvas rounded-lg bg-canvas-dark/50 hover:border-primary hover:bg-primary/10 transition-all transform hover:scale-105"
+ className="w-full text-left p-5 border-2 border-canvas rounded-lg bg-secondary/50 hover:border-primary hover:bg-primary/10 transition-all transform hover:scale-105"
  >
  <p className="text-lg font-semibold">{option.text}</p>
  </button>
@@ -248,13 +248,13 @@ export default function MbtiSalaryPage() {
  ref={resultRef}
  className="bg-gray-100 p-8 rounded-2xl shadow-2xl border border-canvas"
  >
- <p className="text-center font-semibold text-primary 300">
+ <p className="text-center font-semibold text-primary">
  캐릭터의 가상 연봉 그래프는...
  </p>
- <h2 className="text-4xl font-bold text-center my-2 bg-clip-text text-transparent bg-gradient-to-r from-primary to-[#3D7FF5] 300">
+ <h2 className="text-4xl font-bold text-center my-2 bg-clip-text text-transparent bg-gradient-to-r from-primary to-[#3D7FF5]">
  {result.title} <span className="text-3xl">{result.icon}</span>
  </h2>
- <p className="text-center text-light-text-secondary 300 max-w-md mx-auto">
+ <p className="text-center text-muted-foreground max-w-md mx-auto">
  {result.description}
  </p>
  <div className="flex justify-center gap-2 my-4">
@@ -275,13 +275,13 @@ export default function MbtiSalaryPage() {
 
  {/* [가치 증대] 개인 맞춤형 분석 추가 */}
  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
- <div className="bg-canvas-deeper/50 p-4 rounded-lg">
+ <div className="bg-border/50 p-4 rounded-lg">
  <h4 className="font-bold text-lg text-primary ">
  Financial DNA: 강점
  </h4>
  <p className="text-sm mt-2">{result.dna.strength}</p>
  </div>
- <div className="bg-canvas-deeper/50 p-4 rounded-lg">
+ <div className="bg-border/50 p-4 rounded-lg">
  <h4 className="font-bold text-lg text-electric ">
  Financial DNA: 약점
  </h4>
@@ -319,7 +319,7 @@ export default function MbtiSalaryPage() {
  <h4 className="font-bold text-lg mt-1">
  {plan.title}
  </h4>
- <p className="text-sm text-light-text-secondary 300 mt-2">
+ <p className="text-sm text-muted-foreground mt-2">
  {plan.description}
  </p>
  <Link

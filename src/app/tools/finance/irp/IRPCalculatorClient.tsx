@@ -72,10 +72,10 @@ export default function IRPCalculatorClient() {
  key={result.taxCredit}
  initial={{ opacity: 0, y: 10 }}
  animate={{ opacity: 1, y: 0 }}
- className="mt-8 p-8 bg-primary rounded-xl text-center"
+ className="mt-8 px-4 py-8 sm:px-8 bg-primary rounded-xl text-center"
  >
  <p className="text-primary-foreground/70 text-sm font-bold uppercase tracking-widest mb-2">예상 세액공제액</p>
- <p className="text-5xl font-black text-navy tracking-tight">
+ <p className="text-3xl min-[380px]:text-4xl sm:text-5xl font-black text-navy tracking-tight">
  {result.taxCredit.toLocaleString('ko-KR')}원
  </p>
  <p className="text-primary-foreground/70 text-sm mt-2">

@@ -381,7 +381,7 @@ export default function CivilServantPay2026Page() {
             단위: 원(월 봉급액) · 출처: 인사혁신처 2026년 공무원 봉급표
           </p>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm min-w-[320px]">
+            <table className="ms-tight-table w-full text-sm sm:min-w-[320px]">
               <thead>
                 <tr className="border-b-2 border-canvas-200 text-navy">
                   <th scope="col" className="py-3 px-2 text-left font-black">호봉</th>

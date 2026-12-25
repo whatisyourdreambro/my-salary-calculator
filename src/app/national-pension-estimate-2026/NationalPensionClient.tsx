@@ -1,5 +1,6 @@
 "use client";
 
+import { formatManwonShort } from "@/lib/manwonFormat";
 import { useMemo, useState } from "react";
 import Link from "@/components/AppLink";
 import { ArrowRight } from "lucide-react";
@@ -115,7 +116,7 @@ export default function NationalPensionClient() {
                 </div>
                 <div className="flex justify-between text-navy dark:text-canvas-50 font-bold pt-2 border-t border-electric-20 mt-2">
                   <span>25년 수령 누적 (~만 90세)</span>
-                  <span>{fmt(result.total25y / 10000)}만원</span>
+                  <span>{formatManwonShort(Math.round(result.total25y / 10000))}</span>
                 </div>
               </div>
             </>

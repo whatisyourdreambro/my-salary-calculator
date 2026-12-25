@@ -259,8 +259,7 @@ export default function SalaryRaisePage() {
                   style={{ borderLeft: `4px solid ${s.color}` }}
                 >
                   <p
-                    className="font-black mb-2"
-                    style={{ color: s.color }}
+                    className="font-black mb-2 text-navy dark:text-canvas-50"
                   >
                     {s.title}
                   </p>
@@ -516,7 +515,7 @@ export default function SalaryRaisePage() {
               인상률을 적용했을 때 늘어나는 세후 월급입니다.
             </p>
             <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 px-4 py-2">
-              <table className="w-full text-sm">
+              <table className="ms-tight-table w-full text-sm">
                 <caption className="sr-only">2027년 연봉 협상 비교 기준과 세후 월급 증가액</caption>
                 <thead>
                   <tr className="text-left text-xs text-muted-blue dark:text-canvas-300">

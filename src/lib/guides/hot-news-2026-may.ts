@@ -222,7 +222,7 @@ const youthLeapAccount = `
 // ═══════════════════════════════════════════════════════════════
 const isaMaturity = `
 <p class="lead">
-ISA(개인종합자산관리계좌)는 연간 2,000만원 한도(5년 누적 1억)로 적립할 수 있는 만능 절세 계좌. 만기(3~5년) 시 발생한 손익을 통산해 비과세 200만원(서민형 400만원), 초과분 9.9% 분리과세로 처리됩니다.
+ISA(개인종합자산관리계좌)는 연간 2,000만원 한도(5년 누적 1억)로 적립할 수 있는 만능 절세 계좌. 만기(3년) 시 발생한 손익을 통산해 비과세 200만원(서민형 400만원), 초과분 9.9% 분리과세로 처리됩니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 ISA 3가지 유형</h2>
@@ -417,7 +417,7 @@ const internetBankSavings = `
 <table class="w-full text-sm border border-border">
 <thead class="bg-secondary"><tr><th class="p-3">상품</th><th class="p-3">기본금리</th><th class="p-3">우대 후</th><th class="p-3">한도</th></tr></thead>
 <tbody>
-<tr class="border-t"><td class="p-3">카카오뱅크 26주적금</td><td class="p-3">3.5%</td><td class="p-3">최대 7.0%</td><td class="p-3">월 10만원 (26주)</td></tr>
+<tr class="border-t"><td class="p-3">카카오뱅크 26주적금</td><td class="p-3">3.5%</td><td class="p-3">최대 7.0%</td><td class="p-3">첫 1만원 (26주)</td></tr>
 <tr class="border-t"><td class="p-3">토스뱅크 자유적금</td><td class="p-3">4.0%</td><td class="p-3">최대 5.5%</td><td class="p-3">월 100만원</td></tr>
 <tr class="border-t"><td class="p-3">케이뱅크 코드K 자유적금</td><td class="p-3">3.5%</td><td class="p-3">최대 5.0%</td><td class="p-3">월 30만원</td></tr>
 <tr class="border-t"><td class="p-3">신한 쏠편한 정기적금</td><td class="p-3">3.2%</td><td class="p-3">최대 4.7%</td><td class="p-3">월 100만원</td></tr>
@@ -566,7 +566,7 @@ const creditScore850 = `
 <li>· 10만원 이상을 5영업일 넘게 연체</li>
 <li>· 마통 한도 가까이 사용</li>
 <li>· 카드론·현금서비스 빈번 이용</li>
-<li>· 짧은 기간 다수 카드 발급 신청</li>
+<li>· 할부 계속 많이 쓰기</li>
 <li>· 통신비 자동이체 해지 후 청구서 미납</li>
 </ul>
 
@@ -691,7 +691,7 @@ IRP·연금저축은 만 55세 이상부터 수령 가능. 일시금 수령 시 
 <ol class="space-y-3 mt-4">
 <li><strong>① 10년 이상 분할</strong>: 최소 10년 분할 수령 → 연 1,500만원 이하 유지로 3.3~5.5%</li>
 <li><strong>② 만 70세 이후 본격 수령</strong>: 만 55~69세는 일부, 만 70세 이후 본격 → 4.4% 적용</li>
-<li><strong>③ 종합과세 한도 관리</strong>: 연 1,500만원 초과 시 종합과세 전환. 다른 연금소득과 합산 주의</li>
+<li><strong>③ 종합과세 한도 관리</strong>: 연 1,500만원 초과 시 종합과세 또는 분리과세 선택</li>
 <li><strong>④ ISA 만기 자금 추가 적립</strong>: ISA 만기 자금 전환액의 10%(최대 300만원) 추가 공제</li>
 </ol>
 
@@ -971,7 +971,7 @@ const youthHousingDream = `
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 가입 자격</h2>
 <ul class="space-y-2 mt-4">
 <li>· <strong>나이</strong>: 만 19~34세 (병역 기간 최대 6년 인정)</li>
-<li>· <strong>소득</strong>: 연 5,000만원 이하 (직전 연도 신고 소득)</li>
+<li>· <strong>소득</strong>: 연 7,000만원 이하 (직전 연도 신고 소득)</li>
 <li>· <strong>무주택</strong>: 본인 무주택 (세대 무주택일 필요는 없음)</li>
 </ul>
 
@@ -1003,7 +1003,7 @@ const youthHousingDream = `
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20">
 <p class="font-bold text-primary mb-2">📌 관련 도구</p>
 <ul class="space-y-1 text-sm">
-<li>· <a href="/calc/housing-subscription" class="text-primary underline">청약 시뮬레이터</a></li>
+<li>· <a href="/calc/housing-subscription" class="text-primary underline">청약 공제계산기</a></li>
 <li>· <a href="/home-loan" class="text-primary underline">주택담보대출 계산기</a></li>
 </ul>
 </div>
@@ -1263,8 +1263,8 @@ const rentalBusinessPropTax = `
 <li>· <strong>임대 기간</strong>: 10년 장기 또는 6년 단기 등록 (6년 단기는 아파트 제외)</li>
 <li>· <strong>임대료 상한</strong>: 연 5% 이내 인상</li>
 <li>· <strong>면적</strong>: 건설임대는 149㎡ 이하</li>
-<li>· <strong>공시가</strong>: 6억 이하 (수도권 외 3억)</li>
-<li>· <strong>등록</strong>: 렌트홈(rent.go.kr) 또는 시청 임대등록</li>
+<li>· <strong>공시가</strong>: 6억(6년 4억), 지방 절반</li>
+<li>· <strong>등록</strong>: 렌트홈 또는 시청 임대등록</li>
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 합산 배제 효과</h2>
@@ -1280,7 +1280,7 @@ const rentalBusinessPropTax = `
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 추가 혜택</h2>
 <ol class="space-y-3 mt-4">
 <li><strong>① 양도세 우대</strong>: 2027년까지 등록한 건설임대는 10년 뒤 장기보유공제 70%</li>
-<li><strong>② 재산세 감면</strong>: 신축 임대주택 25~75% 재산세 감면</li>
+<li><strong>② 재산세 감면</strong>: 두 채부터 절반 이상</li>
 <li><strong>③ 임대소득세 분리과세 우대</strong>: 등록 임대는 필요경비율 60% (비등록 50%) + 기본공제 400만원 (비등록 200만원)</li>
 </ol>
 
@@ -1311,7 +1311,7 @@ const parentalLeave66 = `
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 6+6 부모 육아휴직 핵심</h2>
 <ul class="space-y-3 mt-4">
-<li><strong>① 첫 6개월</strong>: 통상임금 100% (월 상한 250만원~450만원, 차수별 인상)</li>
+<li><strong>① 첫 6개월</strong>: 100% (월 상한 250·250·300·350·400·450만원)</li>
 <li><strong>② 7~12개월</strong>: 통상임금 80% (월 상한 160만원)</li>
 <li><strong>③ 부모 모두 사용 시</strong>: 둘 다 6개월 100% 지원</li>
 <li><strong>④ 사용 기간 제한</strong>: 생후 18개월 안에 시작 (휴직 자체는 만 8세까지)</li>
@@ -1323,8 +1323,8 @@ const parentalLeave66 = `
 <thead class="bg-secondary"><tr><th class="p-3">단계</th><th class="p-3">기간</th><th class="p-3">지원금</th></tr></thead>
 <tbody>
 <tr class="border-t"><td class="p-3">출산휴가 (산모)</td><td class="p-3">90일</td><td class="p-3">월 통상임금 100% (상한 별도)</td></tr>
-<tr class="border-t"><td class="p-3">아빠 육아휴직</td><td class="p-3">최대 12개월</td><td class="p-3">6+6 적용 시 첫 6개월 100%</td></tr>
-<tr class="border-t"><td class="p-3">엄마 육아휴직</td><td class="p-3">최대 12개월</td><td class="p-3">6+6 적용 시 첫 6개월 100%</td></tr>
+<tr class="border-t"><td class="p-3">아빠 육아휴직</td><td class="p-3">1년 6개월</td><td class="p-3">6+6 적용 시 첫 6개월 100%</td></tr>
+<tr class="border-t"><td class="p-3">엄마 육아휴직</td><td class="p-3">1년 6개월</td><td class="p-3">6+6 적용 시 첫 6개월 100%</td></tr>
 <tr class="border-t"><td class="p-3">총 부모 합산</td><td class="p-3">첫 6개월씩</td><td class="p-3">최대 4,000만원</td></tr>
 </tbody>
 </table>
@@ -1339,7 +1339,7 @@ const parentalLeave66 = `
 
 <h2 class="mt-12 text-2xl font-bold text-primary">⚠️ 회사가 거부할 수 있나요</h2>
 <p>
-법적으로 회사는 육아휴직 신청을 거부할 수 없음. 단 인사 평가나 복귀 후 보직 등에서 불이익 발생 시 노동부·노동위원회 진정 가능. 또한 휴직 후 복귀하지 않아도 지원금 환수 없음.
+회사는 근속 6개월 이상인 직원의 신청을 거부할 수 없습니다. 인사 평가나 보직에서 불이익을 받으면 노동부·노동위원회에 진정할 수 있습니다.
 </p>
 
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20">
@@ -1482,7 +1482,7 @@ export const hotNewsMay2026: Guide[] = [
   },
   {
     slug: "isa-maturity-tax-saving-2026",
-    title: "ISA 만기 비과세 200만원 + 9.9% 분리과세 — 일반 계좌 대비 150만원 절감",
+    title: "ISA 만기 비과세 200만원 + 9.9% 분리과세 — 130만원 절감",
     description:
       "5,000만원 원금 → 7,000만원 만기 시 일반 증권 308만원 세금 vs ISA 서민형 158만원 = 150만원 절감. 연 2,000만원 한도, 5년 누적 1억. 만기 후 IRP 전환 시 추가 공제 300만원.",
     category: "세금",
@@ -1682,7 +1682,7 @@ export const hotNewsMay2026: Guide[] = [
     slug: "youth-housing-dream-1eok-2026",
     title: "청년주택드림 청약통장 — 만 19~34세, 5년 누적 440만원 혜택 + 3억 대출",
     description:
-      "만 19~34세, 연소득 5천만원 이하. 4.5% 우대 적금 + 연 120만원 소득공제 + 청년주택드림 대출(최대 3억) 자격. 월 50만원 5년 시 총 혜택 약 440만원.",
+      "만 19~34세, 연소득 7천만원 이하. 4.5% 우대 적금 + 연 120만원 소득공제 + 청년주택드림 대출(최대 3억) 자격. 월 50만원 5년 시 총 혜택 약 440만원.",
     category: "부동산",
     tags: ["청년주택드림", "청약통장", "청년", "내집마련", "디딤돌", "2026"],
     level: "중급",
@@ -1751,7 +1751,7 @@ export const hotNewsMay2026: Guide[] = [
     slug: "rental-business-prop-tax-exclusion-2026",
     title: "부동산 임대업 등록 종부세 합산 배제 — 다주택자 연 수백만 원 절세",
     description:
-      "임대 10년 장기(6년 단기) 등록 + 임대료 5% 상한 + 공시가 6억 이하. 3주택자 종부세 318만원 → 본채만 0원으로 절감. 조정지역 신규 취득은 제외.",
+      "임대 10년 장기 등록 + 임대료 5% 상한 + 공시가 6억 이하. 3주택자 종부세 318만원 → 본채만 0원으로 절감. 조정지역 신규 취득은 제외.",
     category: "부동산",
     tags: ["임대사업자", "종합부동산세", "다주택자", "장기임대", "절세", "2026"],
     level: "고급",

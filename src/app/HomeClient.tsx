@@ -18,7 +18,9 @@ import type { SeasonalSeed } from "@/lib/seasonalCalendar";
 // 청크 로드 실패는 1초 뒤 1회 재시도(A14) — 그래도 실패하면 아래 CalculatorTabs 경계가 이 자리에서만 대체.
 const DynamicCalculatorTabs = dynamic(() => retryChunkImport(() => import("@/components/CalculatorTabs")), {
   ssr: false,
-  loading: () => <div className="flex min-h-[560px] w-full items-center justify-center" role="status">
+  // 자리 높이 = 연봉 계산기 탭의 실제 높이(2026-12-25 실측: 344~430px 1,085 · 431px 부터 1,034~1,069 · lg 769). 종전 560px 는
+  // 계산기가 준비되기 전에 그 아래까지 스크롤한 방문자의 화면을 500px 밀었다. 준비된 뒤의 높이·광고 위치는 그대로.
+  loading: () => <div className="flex min-h-[1085px] w-full items-start justify-center pt-[17rem] min-[431px]:min-h-[1034px] lg:min-h-[769px]" role="status">
     <span className="text-sm text-muted-foreground">계산기를 준비하고 있습니다.</span>
   </div>,
 });

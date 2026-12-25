@@ -142,7 +142,7 @@ export default function LgEnergyBonusPage() {
           <section className="mt-12 rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
             <h2 className="text-2xl font-black mb-4">LG에너지솔루션 성과급 지급 이력</h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse">
+              <table className="ms-tight-table w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b-2 border-canvas-deep">
                     <th scope="col" className="py-2 px-3 text-left font-bold">연도</th>

@@ -148,7 +148,7 @@ export default function SalaryTable({
  <Fragment key={index}>
  <tr
  className={`group transition-colors duration-150 ${isHighlighted
- ? "bg-primary/5 hover:bg-primary/8"
+ ? "bg-primary/5 hover:bg-primary/10"
  : "hover:bg-secondary"
  }`}
  >

@@ -21,7 +21,7 @@ const LABELS = {
     'src/components/calculators/LoanCalculator.tsx': ['상환 방식', 'loan-input-error'],
     'src/components/calculators/DepositCalculator.tsx': ['저축 방식', '과세 구분', 'deposit-input-error'],
     'src/components/PrivateFeedback.tsx': ['헷갈려요', '가장 가까운 이유 하나를 골라 주세요'],
-    'src/components/header/HeaderSearch.tsx': ['검색 열기', '사이트 검색', '계산기·가이드·용어 검색', '검색 결과가 없습니다. 다른 키워드로 검색해 보세요.', 'site-search-results'],
+    'src/components/header/HeaderSearch.tsx': ['검색 열기', '사이트 검색', '회사·계산기·가이드 검색', '검색 결과가 없습니다. 다른 키워드로 검색해 보세요.', 'site-search-results'],
     'src/components/Header.tsx': ['메뉴 열기', '모바일 메뉴', '메뉴 닫기'],
     'src/app/fun/salary-battle/SalaryBattleClient.tsx': ['FIGHT!'],
     'src/components/BoxingGame.tsx': ['연봉 비교 게임', '애니메이션 건너뛰고 결과 보기', '게임이 끝났습니다.', '재미용 게임 결과이며 실제 보상 비교 결과와 별개입니다.'],

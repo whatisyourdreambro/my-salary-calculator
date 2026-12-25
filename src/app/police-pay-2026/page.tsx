@@ -402,7 +402,7 @@ export default function PolicePay2026Page() {
                 수당을 받습니다. 직급보조비는 계급이 오를수록 커집니다.
               </p>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm min-w-[320px]">
+                <table className="ms-tight-table w-full text-sm sm:min-w-[320px]">
                   <thead>
                     <tr className="border-b-2 border-canvas-200 text-navy">
                       <th scope="col" className="py-3 px-2 text-left font-black">계급</th>
@@ -421,7 +421,7 @@ export default function PolicePay2026Page() {
               </div>
               <h3 className="text-lg font-black text-navy mt-8 mb-3">현장 수당</h3>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm min-w-[320px]">
+                <table className="ms-tight-table w-full text-sm sm:min-w-[320px]">
                   <thead>
                     <tr className="border-b-2 border-canvas-200 text-navy">
                       <th scope="col" className="py-3 px-2 text-left font-black">수당</th>

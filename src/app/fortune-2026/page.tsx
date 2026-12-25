@@ -95,7 +95,7 @@ export default function FinancialFortunePage() {
  <select id="ms-fortune-2026-field-1"
  value={birthMonth}
  onChange={e => setBirthMonth(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3 text-navy font-bold text-center focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
+ className="w-full border border-canvas rounded-xl px-4 py-3 text-navy font-bold text-xl text-center focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
  >
  {Array.from({ length: 12 }, (_, i) => (
  <option key={i + 1} value={i + 1}>{i + 1}월</option>

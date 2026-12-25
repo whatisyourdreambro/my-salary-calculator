@@ -10,18 +10,22 @@ const base = 'http://127.0.0.1:3100';
 test('only loopback origins are valid QA targets', () => {
   for (const origin of [base, 'http://localhost:3000', 'http://[::1]:3100']) assert.equal(assertLocalQaTarget(origin), origin);
   for (const origin of ['https://www.moneysalary.com', 'https://preview.pages.dev', 'http://127.0.0.1.evil.test',
-    'http://localhost@evil.test', 'http://user:password@localhost:3100', 'file:///tmp/x', base + '/path', base + '?x=1']) {
+    'http://localhost@evil.test', 'http://user:password@localhost:3100', 'file:///tmp/x', base + '/path', base + '?x=1',
+    'http://user@localhost:3100', 'http://:password@localhost:3100', base + '#x', 'ftp://localhost:3100', 'localhost:3100', '']) {
     assert.throws(() => assertLocalQaTarget(origin), /qa-safety/);
   }
 });
 
 test('network allowlist rejects external, telemetry, writes and encoded proxy paths', () => {
-  for (const path of ['/', '/calc/samsung-bonus', '/_next/static/chunks/app.js', '/fonts/local.woff2']) {
+  for (const path of ['/', '/calc/samsung-bonus', '/_next/static/chunks/app.js', '/fonts/local.woff2', '/glossary/%EC%97%B0%EB%B4%89', '/guides/tracking-salary', '/adoption']) {
     assert.equal(isAllowedQaRequest(base + path, base), true, path);
   }
   for (const url of ['https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', 'http://127.0.0.1:9999/',
     base + '/adgk/g/collect', base + '/gtag.js', base + '/adgk;collect', base + '/cdn-cgi/rum', base + '/api/analytics', base + '/collect', base + '/proxy',
-    base + '/%61dgk/collect', base + '/foo/%252e%252e/adgk/collect', base + '/%ZZ', 'data:text/html,test']) {
+    base + '/%61dgk/collect', base + '/foo/%252e%252e/adgk/collect', base + '/%ZZ', 'data:text/html,test',
+    // Encoded four times: still encoded after the three decoding rounds, so it is refused.
+    base + '/%25252561dgk/collect', base + '/foo%5cbar', 'http://user@127.0.0.1:3100/', 'http://:password@127.0.0.1:3100/',
+    ...['/pagead/js', '/ad', '/ads/x', '/adsense', '/analytics', '/gtm.js', '/ga', '/g/collect', '/j/collect', '/track', '/tracking', '/beacon', '/api/ga', '/api/collect', '//adgk/x'].map(path => base + path)]) {
     assert.equal(isAllowedQaRequest(url, base), false, url);
   }
   assert.equal(isAllowedQaRequest(base + '/api/contact', base, 'POST'), false);
@@ -40,7 +44,12 @@ test('HTTP-only QA blocks telemetry paths and forces manual redirects before any
   assert.equal(response.status, 302);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].options.redirect, 'manual');
-  assert(calls[0].options.headers.get('User-Agent').includes('MoneySalary-QA/1.0'));
+  assert.equal(calls[0].options.headers.get('User-Agent'), 'Mozilla/5.0 MoneySalary-QA/1.0');
+  await safety.fetchQaDocument(base + '/calc', base, { method: 'HEAD', headers: { 'User-Agent': 'Googlebot/2.1' } });
+  assert.equal(calls[1].options.method, 'HEAD');
+  assert.equal(calls[1].options.headers.get('User-Agent'), 'Googlebot/2.1 MoneySalary-QA/1.0');
+  await assert.rejects(safety.fetchQaDocument(base + '/calc', base, { method: 'POST' }), /HTTP QA cannot/);
+  assert.equal(calls.length, 2);
 });
 
 test('owned proxy rejects HTTP and CONNECT without forwarding', async () => {
@@ -60,6 +69,10 @@ test('owned proxy rejects HTTP and CONNECT without forwarding', async () => {
     const args = chromiumQaArgs(base, proxy.port);
     assert(args.includes(`--proxy-server=http://127.0.0.1:${proxy.port}`));
     assert(args.includes('--proxy-bypass-list=<-loopback>;127.0.0.1:3100'));
+    // Only the one QA port may bypass the proxy, also when the address names no port.
+    for (const [origin, bypass] of [['http://localhost', 'localhost:80'], ['https://localhost', 'localhost:443']])
+      assert(chromiumQaArgs(origin, proxy.port).includes('--proxy-bypass-list=<-loopback>;' + bypass), origin);
+    for (const port of [undefined, 0, 1.5, 65536]) assert.throws(() => chromiumQaArgs(base, port), /deny proxy is required/, String(port));
   } finally { await proxy.close(); }
 });
 
@@ -106,7 +119,8 @@ function mocks() {
   const context = new EventEmitter();
   Object.assign(context, { pages: () => [], serviceWorkers: () => [], request: {},
     route: async (pattern, handler) => { events.push('route'); routes.push({ pattern, handler }); },
-    routeWebSocket: async () => events.push('websocket-block'), addInitScript: async () => events.push('init'),
+    routeWebSocket: async (pattern, handler) => { events.push('websocket-block'); context.socketGuard = { pattern, handler }; },
+    addInitScript: async script => { events.push('init'); context.initScript = script; },
     close: async () => events.push('context-close'),
     newPage: async () => {
       events.push('newPage');
@@ -121,10 +135,10 @@ function mocks() {
   return { events, routes, pageRoutes, context, browser, chromium };
 }
 
-function route(url, status = 200, disposeError) {
+function route(url, status = 200, disposeError, method = 'GET') {
   const calls = [];
   const response = { status: () => status, dispose: async () => { calls.push('dispose'); if (disposeError) throw disposeError; } };
-  return { calls, request: () => ({ url: () => url, method: () => 'GET' }),
+  return { calls, request: () => ({ url: () => url, method: () => method }),
     abort: async () => calls.push('abort'),
     fetch: async options => { calls.push({ fetch: options }); return response; },
     fulfill: async () => calls.push('fulfill'),
@@ -144,6 +158,7 @@ async function qaEnvironment(fn) {
 test('visible screen-reader launch requires an exact opt-in and never changes the headless default', async () => {
   await qaEnvironment(async () => {
     assert.equal(safety.chromiumQaLaunchOptions(base, {}, 12345).headless, true);
+    assert.deepEqual(safety.chromiumQaLaunchOptions(base, { args: ['--lang=ko'] }, 12345).args, ['--lang=ko', ...chromiumQaArgs(base, 12345)]);
     for (const value of [undefined, '0', 'true', 'yes']) {
       if (value === undefined) delete process.env.MSY_QA_SCREEN_READER;
       else process.env.MSY_QA_SCREEN_READER = value;
@@ -215,13 +230,14 @@ for (const headless of [true, false]) test(`context, pages, custom routes, API r
       assert(m.browser.options.args.some(arg => /^--proxy-server=http:\/\/127\.0\.0\.1:\d+$/.test(arg)));
       const context = await browser.newContext({ userAgent: 'Existing fixture UA' });
       assert.equal(context.options.serviceWorkers, 'block');
-      assert(context.options.userAgent.endsWith(' MoneySalary-QA/1.0'));
+      assert.equal(context.options.userAgent, 'Existing fixture UA MoneySalary-QA/1.0');
       assert.deepEqual(m.events, ['launch', 'context', 'route', 'websocket-block', 'init']);
       const page = await context.newPage();
       assert.throws(() => context.request.get('https://external.invalid'), /APIRequestContext/);
       assert.throws(() => page.request.fetch(base + '/adgk'), /APIRequestContext/);
-      assert.throws(() => context.newCDPSession(page), /CDP/);
-      assert.throws(() => browser.newBrowserCDPSession(), /CDP/);
+      // 'Raw CDP': a TypeError for a missing method would also contain 'CDP'.
+      assert.throws(() => context.newCDPSession(page), /Raw CDP/);
+      assert.throws(() => browser.newBrowserCDPSession(), /Raw CDP/);
       assert.throws(() => context.unrouteAll(), /cannot be removed/);
       assert.throws(() => context.unroute('**/*'), /cannot be removed/);
       assert.throws(() => page.routeWebSocket('**/*', () => {}), /WebSocket overrides/);
@@ -278,6 +294,7 @@ test('closing the browser stops its proxy, and a context that already has a page
       await assert.rejects(browser.newContext(), /before creating any page/);
       assert.equal(m.events.at(-1), 'context-close', 'the refused context is closed');
     } finally { await browser.close(); }
+    assert.equal(m.events.at(-1), 'browser-close');
     await assert.rejects(status(), { code: 'ECONNREFUSED' });
   });
 });
@@ -340,5 +357,98 @@ test('Lighthouse configuration requires the guarded wrapper and has local-only t
     process.env.BASE_URL = 'https://www.moneysalary.com';
     assert.throws(() => require(filename), /loopback/);
     delete require.cache[filename];
+  });
+});
+
+test('both QA switches are required by every entry, and a server that does not answer 200 is refused', async t => {
+  await qaEnvironment(async () => {
+    let status = 200;
+    t.mock.method(globalThis, 'fetch', async () => new Response('', { status, headers: { 'x-moneysalary-qa': 'ads-disabled' } }));
+    const m = mocks();
+    const browser = await launchQaBrowser(m.chromium, base);
+    try {
+      const context = await browser.newContext();
+      for (const name of ['NEXT_PUBLIC_ADS_DISABLED', 'MSY_QA_MODE']) for (const value of [undefined, '0', 'true']) {
+        if (value === undefined) delete process.env[name]; else process.env[name] = value;
+        assert.throws(() => safety.assertQaEnvironment(), /qa:run/, name);
+        assert.throws(() => safety.chromiumQaLaunchOptions(base, {}, 12345), /qa:run/, name);
+        await assert.rejects(safety.createQaContext(browser, base), /qa:run/, name);
+        await assert.rejects(safety.installQaContext(context, base), /qa:run/, name);
+        await assert.rejects(safety.verifyQaServer(base), /qa:run/, name);
+        process.env[name] = '1';
+      }
+    } finally { await browser.close(); }
+    for (status of [302, 404, 500]) await assert.rejects(launchQaBrowser(m.chromium, base), /not an ads-disabled QA build/, String(status));
+  });
+});
+
+test('the page script, socket block, pop-ups, methods and error pages follow the same guard', async t => {
+  await qaEnvironment(async () => {
+    t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 200, headers: { 'x-moneysalary-qa': 'ads-disabled' } }));
+    const m = mocks();
+    const browser = await launchQaBrowser(m.chromium, base);
+    try {
+      const context = await browser.newContext({ serviceWorkers: 'block' });
+      assert.equal(context.options.userAgent, 'Mozilla/5.0 (local browser QA) MoneySalary-QA/1.0');
+      // The marker that keeps ads and analytics off in the page itself; the page cannot unset it.
+      const window = {}, navigator = { serviceWorker: { register: async () => 'registered' } };
+      const install = new Function('window', 'navigator', `(${m.context.initScript})()`);
+      install(window, navigator);
+      assert.deepEqual(Object.getOwnPropertyDescriptor(window, '__MSY_TEST_MODE__'), { value: true, writable: false, configurable: false, enumerable: false });
+      await assert.rejects(navigator.serviceWorker.register('/sw.js'), /disabled during QA/);
+      assert.doesNotThrow(() => install({}, {}), 'a page without service workers');
+      assert.equal(m.routes[0].pattern, '**/*');
+      assert.equal(m.context.socketGuard.pattern, '**/*');
+      let closed = 0; m.context.socketGuard.handler({ close: () => { closed++; } }); assert.equal(closed, 1);
+      // A pop-up arrives only as an event.
+      const popupRoutes = [], popup = { route: async (_pattern, handler) => popupRoutes.push(handler) };
+      m.context.emit('page', popup);
+      assert.throws(() => popup.routeWebSocket('**/*', () => {}), /WebSocket overrides/);
+      await popup.route('**/*', () => assert.fail('an external request never reaches a page handler'));
+      const external = route('https://external.invalid/');
+      await popupRoutes[0](external); assert.deepEqual(external.calls, ['abort']);
+      const write = route(base + '/api/contact', 200, undefined, 'POST');
+      await m.routes[0].handler(write); assert.deepEqual(write.calls, ['abort']);
+      // 300 to 399 is refused, an error page is shown as it is.
+      for (const [status, answer] of [[300, 'abort'], [399, 'abort'], [400, 'fulfill'], [404, 'fulfill'], [500, 'fulfill']]) {
+        const reply = route(base + '/', status);
+        await m.routes[0].handler(reply); assert.equal(reply.calls[1], answer, String(status));
+        await popup.route('**/*', r => { assert.equal(r.request().url(), base + '/'); return r.fulfill({ status }); });
+        const own = route(base + '/');
+        await popupRoutes.at(-1)(own); assert.deepEqual(own.calls, [answer], String(status));
+      }
+      for (const override of [{ url: 'https://external.invalid/' }, { method: 'POST' }]) {
+        await popup.route('**/*', r => r.continue(override));
+        const changed = route(base + '/');
+        await popupRoutes.at(-1)(changed); assert.deepEqual(changed.calls, ['abort'], JSON.stringify(override));
+      }
+    } finally { await browser.close(); }
+  });
+});
+
+test('a context with a running service worker or without WebSocket blocking is closed, not used', async t => {
+  await qaEnvironment(async () => {
+    t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 200, headers: { 'x-moneysalary-qa': 'ads-disabled' } }));
+    for (const [change, reason] of [[context => { context.serviceWorkers = () => [{}]; }, /service worker/], [context => { delete context.routeWebSocket; }, /routeWebSocket support/]]) {
+      const m = mocks(); change(m.context);
+      const browser = await launchQaBrowser(m.chromium, base);
+      try { await assert.rejects(browser.newContext(), reason); assert.equal(m.events.at(-1), 'context-close'); }
+      finally { await browser.close(); }
+    }
+  });
+});
+
+test('a failed launch or a crashed browser leaves no proxy running', async t => {
+  await qaEnvironment(async () => {
+    t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 200, headers: { 'x-moneysalary-qa': 'ads-disabled' } }));
+    const servers = [], createServer = http.createServer;
+    t.mock.method(http, 'createServer', (...args) => { const server = createServer(...args); servers.push(server); return server; });
+    await assert.rejects(launchQaBrowser({ launch: async () => { throw new Error('no browser'); } }, base), /no browser/);
+    assert.equal(servers[0].listening, false);
+    const m = mocks();
+    await launchQaBrowser(m.chromium, base);
+    assert.equal(servers[1].listening, true);
+    m.browser.emit('disconnected');
+    assert.equal(servers[1].listening, false);
   });
 });

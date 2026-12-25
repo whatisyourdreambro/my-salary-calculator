@@ -10,6 +10,7 @@
 // ⚠️ 안내문·출처 박스는 회사별 분기 — 삼성전자 전용 내용(CL 정의·임금협약·OPI/TAI)이
 //    다른 회사 페이지에 노출되지 않도록 company.id 로 분기한다.
 
+import { formatManwonShort } from "@/lib/manwonFormat";
 import { Fragment } from "react";
 import type { CompanyProfile } from "@/types/company";
 
@@ -20,7 +21,7 @@ interface Props {
 export default function CompanyCareerLevels({ company }: Props) {
   if (!company.careerLevels || company.careerLevels.length === 0) return null;
 
-  const fmt = (manwon: number) => `${manwon.toLocaleString("ko-KR")}만원`;
+  const fmt = formatManwonShort; // "14,600만원" 대신 "1.46억원"
   const isSamsung = company.id === "samsung-electronics";
   const isHynix = company.id === "sk-hynix";
 
@@ -126,7 +127,7 @@ export default function CompanyCareerLevels({ company }: Props) {
             </header>
 
             <div className="overflow-x-auto -mx-6 sm:-mx-8 px-6 sm:px-8">
-              <table className="w-full text-sm border-collapse">
+              <table className="ms-tight-table w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-canvas-deep text-left">
                     <th className="whitespace-nowrap py-3 pl-2 pr-2 font-bold text-faint text-xs uppercase tracking-wider sm:px-4">

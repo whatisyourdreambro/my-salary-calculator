@@ -239,7 +239,7 @@ export default function RichDNAClient() {
  </div>
 
  <div className="bg-white/5 rounded-2xl p-8 mb-10 border border-white/5">
- <p className="text-lg leading-relaxed text-muted-blue font-medium keep-all">
+ <p className="text-lg leading-relaxed text-muted-blue font-medium">
  {result.description}
  </p>
  </div>

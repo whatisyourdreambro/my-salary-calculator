@@ -110,6 +110,35 @@ test('the called context policy must retain every required predicate and truth v
   assert.throws(() => inspect(guard + '\ncontext=()=>false;'), /no executable/, 'reassigned callee');
   assert.throws(() => inspect(guard.replace('try{', 'try{const context=()=>false;')), /no executable/, 'shadowed callee');
 });
+test('each condition is tied to its own property, host and browser value; none can be dropped or added', () => {
+  const inspect = source => inspectClientAdvertising([{ filename: 'layout.js', source: chunk(source) }]);
+  const uaTest = /&&!\/[^/]+\/i\.test\(c\.userAgent\?\?''\)/.exec(guard)[0]; // read from the fixture: the safety audit refuses driver names in new strings
+  for (const [before, after] of [
+    ['c.production===true', 'c.other===true'], ["c.protocol==='https:'", "c.scheme==='https:'"], ['c.topLevel===true', 'c.other===true'],
+    ['c.automated!==true', 'c.other!==true'], ['c.disabled!==true', 'c.other!==true'], ["c.userAgent??''", "c.other??''"], ["c.userAgent??''", "c.userAgent??'selenium'"],
+    // Without the www address no visitor would see an ad; the other cases would allow ads where they are forbidden.
+    ["||c.hostname==='www.moneysalary.com'", ''], ["c.hostname==='www.moneysalary.com'", "c.hostname==='preview.pages.dev'"],
+    ["c.hostname==='www.moneysalary.com')", "c.hostname==='www.moneysalary.com'||c.hostname==='preview.pages.dev')"],
+    ['&&c.topLevel===true', ''], ['&&c.automated!==true', ''], ['&&c.disabled!==true', ''], [uaTest, ''], [uaTest, uaTest + '&&c.extra===true'],
+    ['lighthouse|moneysalary-qa', 'moneysalary-qa'],
+    ['protocol:window.location.protocol', "protocol:'https:'"], ['hostname:window.location.hostname', "hostname:'www.moneysalary.com'"],
+    ['automated:window.navigator.webdriver', 'automated:false'], ['userAgent:window.navigator.userAgent', "userAgent:''"],
+    ['&&window.parent===window', ''], ['window.frameElement===null', 'window.frameElement!==null'], ['&&window.frameElement===null', '&&true'],
+    [/disabled:off[^}]*/, 'disabled:false'], ['disabled:off||', "disabled:off&&false&&"], ['production:true,', 'production:true,production:true,'], ['userAgent:window.navigator.userAgent,', 'userAgent:window.navigator.userAgent,...window.other,'],
+    ["if(typeof window==='undefined')return false;", 'if(true)return false;'], ['try{', "try{if(window.x)throw new Error('x');"], ['try{', 'try{if(window.x)return false;'],
+    ['}catch(e){return false;}', '}finally{}'], ['return context({', 'return !context({'],
+  ]) {
+    const changed = guard.replace(before, () => after);
+    assert.notEqual(changed, guard, String(before));
+    assert.throws(() => inspect(changed), /no executable/, `${before} -> ${after}`);
+  }
+  // The right address elsewhere in the module does not repair a wrong one in the condition.
+  for (const host of ['moneysalary.com', 'www.moneysalary.com'])
+    assert.throws(() => inspect(guard.replace(`c.hostname==='${host}'`, "c.hostname==='preview.pages.dev'") + `\nconst unused='${host}';`), /no executable/, host);
+  assert.throws(() => inspect('function broken( {'), /cannot parse/);
+  assert.throws(() => inspectClientAdvertising([{ filename: 'a.js', source: chunk() }, { filename: 'b.js', source: chunk() }]), /duplicate client module/);
+  assert.throws(() => inspectClientAdvertising([{ filename: 'a.js', source: chunk().replace('document.head.appendChild(', 'console.log(') }]), /not connected/);
+});
 test('policy comparison supports reversed minified booleans and SWC user-agent fallback', () => {
   const compact = guard.replace('c.production===true', '!0===c.production').replace('c.automated!==true', '!0!==c.automated')
     .replace('function context(c){return ', 'function context(c){var ua;return ').replace("c.userAgent??''", "null!=(ua=c.userAgent)?ua:''");
@@ -162,6 +191,20 @@ for (const [label, mutate, expected] of [
   ['an entry without the request size limit', f => f.write('cloudflare/worker-entry.mjs', `import generated from '../.open-next/worker.js'; import {withRequestBodyLimits} from './request-body-limit.mjs'; export * from '../.open-next/worker.js'; export default generated;`), /guard is not applied/],
   ['an entry that drops the generated exports', f => f.write('cloudflare/worker-entry.mjs', `import generated from '../.open-next/worker.js'; import {withRequestBodyLimits} from './request-body-limit.mjs'; export default withRequestBodyLimits(generated);`), /named exports are not preserved/],
   ['a Worker without the server handler', f => f.write('.open-next/worker.js', 'export default {async fetch(){return new Response()}};'), /not linked to the server handler/],
+  ['another account', f => { const value = f.read('wrangler.jsonc'); value.account_id = '0'.repeat(32); f.write('wrangler.jsonc', json(value)); }, /Worker identity/],
+  ['another entry file', f => { const value = f.read('wrangler.jsonc'); value.main = '.open-next/worker.js'; f.write('wrangler.jsonc', json(value)); }, /entry\/assets/],
+  ['another assets binding', f => { const value = f.read('wrangler.jsonc'); value.assets.binding = 'FILES'; f.write('wrangler.jsonc', json(value)); }, /entry\/assets/],
+  ['a single attached route', f => { const value = f.read('wrangler.jsonc'); value.route = 'www.moneysalary.com/*'; f.write('wrangler.jsonc', json(value)); }, /routes must stay detached/],
+  ['QA mode in the Worker config', f => { const value = f.read('wrangler.jsonc'); value.vars = { MSY_QA_MODE: '1' }; f.write('wrangler.jsonc', json(value)); }, /QA variable in deployment config/],
+  ['a broken Worker config', f => f.write('wrangler.jsonc', '{ "name": '), /invalid Wrangler JSONC/],
+  ['another Next output folder', f => { const value = f.read('.next/required-server-files.json'); value.config.distDir = '.next-other'; f.write('.next/required-server-files.json', json(value)); }, /unexpected Next output/],
+  ['a static export build', f => { const value = f.read('.next/required-server-files.json'); value.config.output = 'export'; f.write('.next/required-server-files.json', json(value)); }, /unexpected Next output/],
+  ['a build from another folder', f => { const value = f.read('.next/required-server-files.json'); value.appDir = os.tmpdir(); f.write('.next/required-server-files.json', json(value)); }, /different or QA/],
+  ['QA mode in the Next build', f => { const value = f.read('.next/required-server-files.json'); value.config.env.MSY_QA_MODE = '1'; f.write('.next/required-server-files.json', json(value)); }, /QA env in Next artifact/],
+  ['an empty build ID', f => { f.write('.next/BUILD_ID', ''); f.write('.open-next/assets/BUILD_ID', ''); }, /BUILD_ID mismatch/],
+  ['a layout without scripts', f => f.write('.next/app-build-manifest.json', json({ pages: { '/layout': ['static/css/a.css'] } })), /layout client manifest is empty/],
+  ['an entry without the generated Worker', f => f.write('cloudflare/worker-entry.mjs', `export * from '../.open-next/worker.js'; export default {};`), /does not import the generated/],
+  ['a missing server handler file', f => fs.unlinkSync(path.join(f.root, '.open-next/server-functions/default/handler.mjs')), /ENOENT/],
   ['attached canonical routes', f => { const value = f.read('wrangler.jsonc'); value.routes = [{ pattern: 'www.moneysalary.com/*', zone_name: 'moneysalary.com' }]; f.write('wrangler.jsonc', json(value)); }, /routes must stay detached/],
   ['different build ID', f => f.write('.open-next/assets/BUILD_ID', 'other'), /BUILD_ID mismatch/],
   ['changed deployed JS', f => f.write('.open-next/assets/_next/static/chunks/app/layout.js', chunk() + '\n// drift'), /client chunk differs/],

@@ -63,6 +63,8 @@ describe("y27 가이드 12 — 이직·협상 숫자", () => {
 
   it("출처 없는 '평균'으로 쓰지 않는다", () => {
     expect(body("job-change-salary-jump-2026")).not.toContain("평균 인상률");
-    expect(body("career-change-mid-level")).toContain("직급별 추정 연봉");
+    // 근거 없는 직급별 범위 대신 사업보고서 평균과 근속
+    expect(body("career-change-mid-level")).toContain("직급별 연봉은 공시되지 않습니다");
+    expect(body("career-change-mid-level")).not.toMatch(/추정 연봉|영끌|\+25~35%/);
   });
 });

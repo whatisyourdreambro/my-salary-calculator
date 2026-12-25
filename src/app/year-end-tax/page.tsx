@@ -120,8 +120,8 @@ export default function YearEndTaxPage() {
  <span className="text-primary">미리 계산해보세요</span>
  </h1>
  <YearEndTaxCluster />
- <p className="text-lg sm:text-xl text-faint-blue leading-relaxed font-medium">
- 2026년 귀속 연말정산, 예상 환급금을 미리 계산하고<br className="hidden sm:block" />
+ <p className="text-lg max-sm:tracking-[-0.015em] sm:text-xl text-faint-blue leading-relaxed font-medium">
+ 2026년 귀속 연말정산, 예상 환급금을 미리 계산하고{" "}<br className="hidden sm:block" />
  절세 전략을 세워보세요.
  </p>
 
@@ -284,7 +284,7 @@ export default function YearEndTaxPage() {
  <th scope="col" className="py-3 px-4 text-left font-black">한도·요건</th>
  </tr>
  </thead>
- <tbody className="block sm:table-row-group">
+ <tbody className="block break-keep sm:table-row-group">
  {YEAR_END_LIMIT_ROWS.map((row) => (
  <tr
  key={row.item}

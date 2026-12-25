@@ -259,7 +259,7 @@ export default function SpendingTestPage() {
                   </h2>
 
                   <div className={`${result.bg} border ${result.border} rounded-2xl p-5 mb-5`}>
-                    <p className="text-base leading-relaxed text-gray-300 text-center keep-all">
+                    <p className="text-base leading-relaxed text-gray-300 text-center">
                       {result.description}
                     </p>
                   </div>

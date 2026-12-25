@@ -3,8 +3,8 @@
 // 가이드 보강 섹션 2026-11 사실 정정 배치(RL-08 재착지, 10월 8b46a5e36·25bc65494) — supplements.ts 와 같은 규칙을 따른다.
 // - guides/layout.tsx 의 마지막 광고(PageFooterAds) 아래에서만 렌더된다(GuideSupplement). 본문은 광고 위 같은 폭 이하 교체만 했다.
 // - 본문 광고 위 문장은 폭을 맞추느라 어림값·범위로 고쳤다 — 공식 원문 수치는 여기에 둔다. FAQ 헤더는 넣지 않는다(FAQPage 항목 수 불변).
-// - 수치는 아래 주석과 커밋 메시지에 적은 공식 출처의 값만 쓴다. GuideSupplement 는 맵 전체를 모든 /guides/* RSC 에 싣는다 — 짧게
-//   (guidesLayoutPayload.test.ts 합계 게이트).
+// - 수치는 아래 주석과 커밋 메시지에 적은 공식 출처의 값만 쓴다. 항목은 그 글의 쪽에만 실린다(병렬 라우트 @below) — 그래도 짧게
+//   (guidesLayoutPayload.test.ts 항목당 상한).
 // supplements.ts 파일 끝에서 guideSupplements 에 합친다(다른 배치가 고치는 맵·import 줄과 겹치지 않도록 별도 모듈).
 
 // ── child-support-100-2026 — 보건복지부 보도자료 「아동수당 대상·금액 확대, 4월부터 지급 시작」(2026-04-23) 기준 ──

@@ -278,7 +278,7 @@ export default function MinimumWage2027Page() {
             비과세액 0원, 부양가족 본인 1인 기준.
           </p>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="ms-tight-table w-full text-sm">
               <tbody>
                 <tr className="border-b border-canvas-200">
                   <td className="py-3 font-bold text-navy">세전 월급 (주휴 포함)</td>
@@ -395,7 +395,7 @@ export default function MinimumWage2027Page() {
             한 주에 받는 주휴수당입니다. 최저시급을 받는 경우이며, 시급이 더 높으면 그만큼 늘어납니다.
           </p>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="ms-tight-table w-full text-sm">
               <thead>
                 <tr className="border-b-2 border-canvas-200 text-navy">
                   <th scope="col" className="py-3 pr-2 text-left font-black">주 근로시간</th>

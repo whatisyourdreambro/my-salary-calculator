@@ -75,7 +75,7 @@ export default function YearEndBonusClient({ scenarios }: { scenarios: Scenario[
                 <div className="text-sm font-black">{s.rank}</div>
                 <div
                   className="text-[10px] mt-1 font-medium"
-                  style={{ color: active ? "rgba(255,255,255,0.75)" : "#7A9AB5" }}
+                  style={{ color: active ? "rgba(255,255,255,0.85)" : "#526176" }}
                 >
                   연 {toEok(s.salary)}
                 </div>

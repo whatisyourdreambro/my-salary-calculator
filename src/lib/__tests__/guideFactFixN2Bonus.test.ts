@@ -113,23 +113,23 @@ describe("b03-F03 (69b3489b1) 가족 피부양자 점검 — 2022년 9월 개편
 describe("b03-F04 (f19859c27) 종합 정산 시뮬 — 배당 2,000만원 분리과세, 사이트 세금 엔진과 같은 자릿수", () => {
   it("본문·제목·설명의 새 숫자, 옛 2억·4,500만·5,750만 없음", () => {
     const g = guide("total-income-adjustment-bonus-2026");
-    for (const s of ["<li>· 종합과세: 1.8억</li>", "<li>· 소득세: 약 4,100만</li>", "<li>· 지방세: 410만</li>", "<strong>총 부담: 약 5,300만</strong>"]) {
+    for (const s of ["<li>· 종합과세: 1.8억</li>", "<li>· 소득세: 약 4,100만</li>", "<li>· 지방세: 410만</li>", "<li>· 건강보험료 추가: 약 490만</li>", "<strong>총 부담: 약 5,000만</strong>"]) {
       expect(g.content).toContain(s);
     }
     // R4 수리(2026-11-20): '종합정산'(붙여 쓴 한 낱말)이 426~464px 에서 H1 을 한 줄 늘려 광고가 38px 내려갔다 — N 의 띄어 쓴
     // '종합 정산'으로 되돌리고, 끝말은 N 의 '추가'보다 좁은 '총'(5,300만 은 5,750만 보다 0.06em 넓다)으로 줄 수가 N 이하.
-    expect(g.title).toBe("성과급 + 임대 + 금융 + 사업 종합 정산 — 영끌 2억 시 총 5,300만");
+    expect(g.title).toBe("성과급 + 임대 + 금융 + 사업 종합 정산 — 영끌 2억 시 총 5,000만");
     expect(g.title).not.toContain("종합정산");
     // R4 수리 2회차(2026-11-20): 옛 첫 문장 '성과급 5,000만 + 임대 3,000만 + 배당 2,000만 + 사업 3,000만 = 영끌 2억' 은 더하면
     // 1.3억이었다(검토 B-1) — 본문 시나리오(연봉 7,000만 + 성과급 5,000만)대로 급여 1.2억. 4,100만은 종합과세 1.8억의
     // 종합소득세라 N 처럼 '종소세'(1회차의 '소득세' 는 /guides?q=종소세 결과를 7편 -> 5편으로 바꿔 GuideMidAd 를 없앴다).
-    expect(g.description).toBe("급여 1.2억 + 임대 3,000만 + 배당 2,000만 + 사업 3,000만 = 영끌 2억. 종소세 4,100만 + 지방세 + 정산 800만 = 약 5,300만 부담.");
+    expect(g.description).toBe("급여 1.2억 + 임대 3,000만 + 배당 2,000만 + 사업 3,000만 = 영끌 2억. 종소세 4,100만 + 지방세 + 건보 490만 = 약 5,000만 부담.");
     expect(g.description).not.toContain("성과급 5,000만 + 임대");
     expect(all(g.slug)).not.toContain("5,750만");
     expect(all(g.slug)).not.toContain("종합소득 총: 2억");
     expect(all(g.slug)).not.toContain("4,500만");
   });
-  it("taxConstants2026 엔진: 총급여 1.2억 + 임대·사업 소득금액 6,000만, 배당 2,000만 14% 분리과세 → 약 4,100만·410만·5,300만", () => {
+  it("taxConstants2026 엔진: 총급여 1.2억 + 임대·사업 소득금액 6,000만, 배당 2,000만 14% 분리과세, 보수 외 소득 건강보험료 → 약 4,100만·410만·490만·5,000만", () => {
     const gross = 120_000_000;
     const earned = gross - earnedIncomeDeduction2026(gross);
     const total = earned + 60_000_000;
@@ -143,7 +143,10 @@ describe("b03-F04 (f19859c27) 종합 정산 시뮬 — 배당 2,000만원 분리
     const man = (x: number, unit: number) => Math.round(x / 10_000 / unit) * unit;
     expect(man(incomeTax, 100)).toBe(4100);
     expect(man(local, 10)).toBe(410);
-    expect(man(incomeTax + local + 8_000_000, 100)).toBe(5300);
+    // 2026-12-25: 근거 없던 "4대보험 정산 800만" 대신 보수 외 소득 8,000만 - 2,000만에 붙는 건강보험+장기요양(본인이 전액)
+    const extraHealth = 60_000_000 * INSURANCE_RATES_2026.HEALTH_INSURANCE * 2 * (1 + INSURANCE_RATES_2026.LONG_TERM_CARE_RATIO);
+    expect(man(extraHealth, 10)).toBe(490);
+    expect(man(incomeTax + local + extraHealth, 100)).toBe(5000);
   });
 });
 

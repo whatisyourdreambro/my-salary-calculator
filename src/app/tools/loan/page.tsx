@@ -56,7 +56,7 @@ export default function LoanCalculatorPage() {
  대출 이자 계산기
  </h1>
  <p className="text-lg text-muted-blue max-w-2xl mx-auto">
- 대출 금액·연 이자율·기간을 넣어 월 상환액과 총 이자를 확인하세요.
+ 대출 금액·연 이자율·기간을 넣어 월 상환액과 총 이자를 확인하세요.{" "}
  <br className="hidden sm:block" />
  같은 조건에서 원리금균등, 원금균등, 만기일시 방식을 바꾸어 비교할 수 있습니다.
  </p>

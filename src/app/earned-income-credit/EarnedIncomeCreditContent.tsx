@@ -343,7 +343,7 @@ export default function EarnedIncomeCreditContent() {
      2026년 가구 유형별 지급액 구조
     </h2>
     <div className="overflow-x-auto">
-     <table className="w-full text-sm border-collapse">
+     <table className="ms-tight-table w-full text-sm border-collapse">
       <thead>
        <tr className="bg-canvas text-navy">
         <th className="text-left px-3 py-2.5 rounded-tl-lg font-semibold">가구 유형</th>
@@ -465,7 +465,7 @@ export default function EarnedIncomeCreditContent() {
      오른 기준은 2027년 9월 반기 신청과 2028년 5월 정기 신청부터 적용됩니다.
     </p>
     <div className="overflow-x-auto">
-     <table className="w-full text-sm border-collapse">
+     <table className="ms-tight-table w-full text-sm border-collapse">
       <thead>
        <tr className="bg-canvas text-navy">
         <th scope="col" className="text-left px-2 py-2.5 font-semibold">가구 유형</th>

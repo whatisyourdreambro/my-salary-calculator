@@ -147,7 +147,7 @@ export default function HdHyundaiBonusPage() {
           <section className="mt-12 rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
             <h2 className="text-2xl font-black mb-4">HD현대중공업 성과급 지급 이력</h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse">
+              <table className="ms-tight-table w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b-2 border-canvas-deep">
                     <th className="py-2 px-3 text-left font-bold">시점</th>

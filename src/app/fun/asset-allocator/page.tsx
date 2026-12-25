@@ -343,7 +343,7 @@ export default function AssetAllocatorGame() {
 
  <button
  onClick={startGame}
- className="mb-auto bg-[#CBA577] hover:bg-[#B59164] text-black font-bold text-xl px-12 py-8 rounded-full shadow-[0_0_30px_rgba(203,165,119,0.4)] transition-all hover:scale-105 flex items-center justify-center"
+ className="mb-auto bg-[#CBA577] hover:bg-[#B59164] text-[#101216] font-bold text-xl px-12 py-8 rounded-full shadow-[0_0_30px_rgba(203,165,119,0.4)] transition-all hover:scale-105 flex items-center justify-center"
  >
  <Play className="fill-black mr-2 w-6 h-6" /> PLAY NOW
  </button>

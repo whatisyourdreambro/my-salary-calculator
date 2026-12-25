@@ -271,8 +271,7 @@ export default function RetirementPension2026Page() {
  >
  <div className="flex items-center justify-between mb-2">
  <p
- className="text-xl font-black"
- style={{ color: a.color }}
+ className="text-xl font-black text-navy"
  >
  {a.age}
  </p>

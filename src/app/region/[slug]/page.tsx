@@ -129,7 +129,7 @@ function RegionDisclosedPaySection({ regionId, nameShort }: { regionId: string; 
         <strong className="text-electric">{formatManwonKorean(pay.medianManwon)}</strong>입니다. 이 가운데 직원이 많은{" "}
         {pay.largestEmployers.length}곳은 아래와 같습니다.
       </p>
-      <table className="mt-4 w-full text-sm">
+      <table className="ms-tight-table mt-4 w-full text-sm">
         <caption className="sr-only">{nameShort} 본사 회사의 공시 평균 급여와 직원 수</caption>
         <thead>
           <tr>
@@ -331,8 +331,9 @@ export default async function RegionDetailPage({
               </div>
               <p className="text-xs text-muted-blue dark:text-canvas-400 mb-1">경력 10년+</p>
               <p className="text-3xl font-black text-electric mb-3">
-                {region.salary.senior.avg.toLocaleString("ko-KR")}
-                <span className="text-sm font-bold text-muted-blue dark:text-canvas-400 ml-1">만원</span>
+                {/* 1억 이상(여의도)은 "1.2억원" */}
+                {(region.salary.senior.avg >= 10_000 ? region.salary.senior.avg / 10_000 : region.salary.senior.avg).toLocaleString("ko-KR")}
+                <span className="text-sm font-bold text-muted-blue dark:text-canvas-400 ml-1">{region.salary.senior.avg >= 10_000 ? "억원" : "만원"}</span>
               </p>
               <div className="text-xs text-muted-blue dark:text-canvas-400 space-y-1">
                 <div className="flex justify-between">
@@ -378,7 +379,7 @@ export default async function RegionDetailPage({
               const matched = findIndustryByName(industry);
               const body = (
                 <>
-                  <span className="text-xl font-black text-electric opacity-50">
+                  <span className="text-xl font-black text-electric opacity-75">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <span className="font-bold text-navy dark:text-canvas-100 flex-1">{industry}</span>

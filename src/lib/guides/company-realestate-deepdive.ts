@@ -8,29 +8,28 @@ export const companyRealEstateGuides = [
  {
  slug: "big-corp-vs-mid-2026",
  title: "대기업 vs 중견기업 vs 스타트업: 30대 직장인 선택 가이드",
- description: "대기업 안정성, 중견기업 직급 점프, 스타트업 옵션 잭팟 - 3가지 회사 유형의 5년·10년 후 격차와 본인 적합성 분석.",
+ description: "대기업 안정성, 중견기업 직급 점프, 스타트업 옵션 잭팟 - 3가지 회사 유형의 차이와 본인 적합성 분석.",
  category: "커리어",
  tags: ["대기업", "중견기업", "스타트업", "이직"],
  level: "중급" as const,
  publishedDate: "2026-04-22",
  views: 0,
  content: `
-<p class="lead">"대기업 가야 안정적이지" vs "스타트업 옵션 잭팟" — 답은 본인 라이프 스테이지·위험 성향에 달렸습니다. <strong>대기업 vs 중견 vs 스타트업의 5년·10년 후 격차</strong>를 솔직히 비교합니다.</p>
+<p class="lead">"대기업 가야 안정적이지" vs "스타트업 옵션 잭팟" — 답은 본인 라이프 스테이지·위험 성향에 달렸습니다. <strong>대기업 vs 중견 vs 스타트업의 차이</strong>를 솔직히 비교합니다.</p>
 
 <h2>📊 3가지 회사 유형 핵심 비교</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
 <table class="w-full text-sm">
 <thead><tr><th>구분</th><th>대기업</th><th>중견기업</th><th>스타트업 B+</th></tr></thead>
 <tbody>
-<tr><td>신입 영끌</td><td>5,000~7,000만</td><td>3,500~5,000만</td><td>4,500~6,500만</td></tr>
-<tr><td>5년차 추정</td><td>0.75~1억</td><td>5,500~7,500만</td><td>0.65~1억 + 옵션</td></tr>
-<tr><td>승진 속도</td><td>느림 (체계)</td><td>빠름</td><td>매우 빠름</td></tr>
-<tr><td>안정성</td><td>매우 높음</td><td>중간</td><td>낮음 (회사 폐업 리스크)</td></tr>
-<tr><td>학습 속도</td><td>느림 (분업)</td><td>중간</td><td>매우 빠름 (멀티)</td></tr>
-<tr><td>워라밸</td><td>중간</td><td>회사별</td><td>나쁨 (단계별)</td></tr>
+<tr><td>승진 속도</td><td>느림</td><td>빠름</td><td>매우 빠름</td></tr>
+<tr><td>안정성</td><td>매우 높음</td><td>중간</td><td>낮음</td></tr>
+<tr><td>학습 속도</td><td>느림</td><td>중간</td><td>매우 빠름</td></tr>
+<tr><td>워라밸</td><td>중간</td><td>회사별</td><td>회사별</td></tr>
 <tr><td>옵션·RSU</td><td>대기업 RSU 일부</td><td>거의 없음</td><td>옵션 잭팟 가능</td></tr>
 </tbody>
 </table>
+<p class="mt-3 text-sm">대졸 초임 평균은 300인 이상 5,001만원, 30~299인 3,595만원입니다(<a href="https://www.hankyung.com/article/202501120596Y" target="_blank" rel="noopener noreferrer">경총, 2023년 기준</a>).</p>
 </div>
 
 <h2>🏢 대기업 (삼성·SK·현대·LG·네이버·카카오 등)</h2>
@@ -43,8 +42,7 @@ export const companyRealEstateGuides = [
 </ul>
 <h3>단점</h3>
 <ul>
-<li>승진 속도 느림 (10년에 차장)</li>
-<li>업무 분업 → 본인 전문성 깊이는 X, 폭만 늘어남</li>
+<li>승진 속도 느림</li>
 <li>관료주의·정치 (특히 임원급)</li>
 <li>큰 폭 연봉 점프 어려움 (시스템 통일)</li>
 </ul>
@@ -64,7 +62,7 @@ export const companyRealEstateGuides = [
 <ul>
 <li>회사별 편차 큼 — '좋은 중견' 찾기가 핵심</li>
 <li>복지 대기업 대비 부족</li>
-<li>연봉 평균이 대기업보다 약간 낮음</li>
+<li>연봉 평균이 대기업보다 낮음</li>
 <li>인지도 낮은 회사는 이직 시 brand 효과 약함</li>
 </ul>
 
@@ -74,14 +72,14 @@ export const companyRealEstateGuides = [
 <h2>🚀 스타트업 (시리즈 B+)</h2>
 <h3>장점</h3>
 <ul>
-<li>매우 빠른 승진 (1~2년에 시니어, 3~5년에 리드)</li>
+<li>매우 빠른 승진</li>
 <li>옵션·RSU 큰 부여 (회사 IPO/매각 시 잭팟)</li>
 <li>의사결정 매우 빠름 — CEO와 직접 소통</li>
 <li>새 기술·트렌드 학습 매우 빠름</li>
 </ul>
 <h3>단점</h3>
 <ul>
-<li>회사 폐업 리스크 (시리즈 B+도 50% 살아남음)</li>
+<li>회사 폐업 리스크</li>
 <li>급여 변동성 — 펀딩 어려우면 동결·삭감</li>
 <li>워라밸 단계별 — 초기엔 매우 나쁨</li>
 <li>옵션 잭팟은 IPO/M&A 성공 시만</li>
@@ -109,7 +107,7 @@ export const companyRealEstateGuides = [
  {
  slug: "foreign-company-korea-2026",
  title: "외국계 한국 지사: 연봉·복지·승진 한국 대기업과 어떻게 다른가",
- description: "Google·Meta·Microsoft·Amazon 한국 지사 vs 삼성·네이버 비교. 연봉 격차, 복지, 승진 체계, 본사 vs 지사의 한계.",
+ description: "Google·Meta·Microsoft·Amazon 한국 지사 vs 삼성·네이버 비교. 복지, 승진 체계, 본사 vs 지사의 한계.",
  category: "커리어",
  tags: ["외국계", "Google Korea", "Microsoft Korea", "Meta", "Amazon"],
  level: "고급" as const,
@@ -118,19 +116,18 @@ export const companyRealEstateGuides = [
  content: `
 <p class="lead">"외국계는 연봉이 1.5배 더 높다"는 말, 진짜일까? <strong>외국계 한국 지사의 진짜 가치</strong>는 단순 연봉이 아니라 영어·글로벌 경력·차별화된 복지에 있습니다. 본사로 갈 수 있는지가 핵심.</p>
 
-<h2>📊 외국계 한국 vs 한국 대기업 추정 (5년차 시니어 기준)</h2>
+<h2>📊 공시로 확인되는 평균 급여 (2025년)</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
 <table class="w-full text-sm">
-<thead><tr><th>회사</th><th>기본급</th><th>RSU/보너스</th><th>총 영끌</th></tr></thead>
+<thead><tr><th>회사</th><th>1인 평균 급여</th><th>평균 근속</th></tr></thead>
 <tbody>
-<tr><td>Google Korea</td><td>1.0~1.3억</td><td>RSU 5,000만+</td><td>1.5~2억</td></tr>
-<tr><td>Meta Korea</td><td>1.1~1.4억</td><td>RSU 6,000만+</td><td>1.7~2.2억</td></tr>
-<tr><td>Microsoft Korea</td><td>9,000만~1.2억</td><td>RSU 4,000만+</td><td>1.3~1.8억</td></tr>
-<tr><td>Amazon Korea</td><td>9,000만~1.1억</td><td>RSU 3,000만+</td><td>1.2~1.6억</td></tr>
-<tr><td>삼성전자</td><td>8,000만</td><td>OPI 2,000~5,000만</td><td>1.0~1.3억</td></tr>
-<tr><td>네이버·카카오</td><td>8,000~9,000만</td><td>RSU 2,000~5,000만</td><td>1.0~1.5억</td></tr>
+<tr><td><a href="/salary-db/samsung-electronics">삼성전자</a></td><td>1.58억</td><td>13.7년</td></tr>
+<tr><td><a href="/salary-db/naver">네이버</a></td><td>1.46억</td><td>7.7년</td></tr>
+<tr><td><a href="/salary-db/kakao">카카오</a></td><td>1.09억</td><td>6.3년</td></tr>
+<tr><td>Google·Meta·Microsoft·Amazon 한국 지사</td><td>공시 없음</td><td>공시 없음</td></tr>
 </tbody>
 </table>
+<p class="mt-3 text-sm">국내 회사는 2025년 사업보고서의 전 직원 평균입니다. 외국계 지사는 사업보고서를 내지 않아 평균을 알 수 없습니다. 오퍼를 받으면 기본급, 보너스, RSU를 나눠 비교하세요.</p>
 </div>
 
 <h2>💎 외국계의 진짜 장점</h2>
@@ -142,8 +139,8 @@ export const companyRealEstateGuides = [
 
 <h3>3. 워라밸·복지</h3>
 <ul>
-<li>유급 휴가 25~30일 (한국 평균 15일)</li>
-<li>육아휴직 6개월~1년 유급 (남녀 모두)</li>
+<li>회사별 추가 유급 휴가</li>
+<li>회사별 유급 육아휴직</li>
 <li>건강검진·의료비 지원 매우 높음</li>
 <li>재택근무 자유</li>
 </ul>
@@ -152,7 +149,7 @@ export const companyRealEstateGuides = [
 <p>본사 가이드라인 따르되 한국 지사 의사결정 자율. 본사 보고는 결과만.</p>
 
 <h3>5. 본사 이동 가능성</h3>
-<p>4~5년 후 미국·싱가포르 본사 이동 기회. 본사 연봉 = 한국의 1.5~2배.</p>
+<p>몇 년 근무한 뒤 미국·싱가포르로 옮길 기회가 있음.</p>
 
 <h2>⚠️ 외국계의 한계</h2>
 <h3>1. 한국 지사는 영업·운영 중심</h3>
@@ -169,7 +166,7 @@ export const companyRealEstateGuides = [
 
 <h2>🚀 외국계 입사 5단계</h2>
 <h3>1. 영어 실력 확보</h3>
-<p>업무 영어 가능 = TOEIC 850+ + 비즈니스 영어 2년+. 면접 영어 어려움.</p>
+<p>회의와 문서를 영어로 할 수 있어야 함. 면접 영어 어려움.</p>
 
 <h3>2. 링크드인 프로필 영문 정비</h3>
 <p>외국계 헤드헌터는 링크드인에서 직접 컨택. 영문 프로필 + 키워드 최적화.</p>
@@ -181,42 +178,43 @@ export const companyRealEstateGuides = [
 <p>STAR 방식 (Situation, Task, Action, Result) + 영어 사례 10개 준비.</p>
 
 <h3>5. 협상 — 적극적으로</h3>
-<p>외국계는 협상이 매우 자유로움. 사이닝 5,000만+, 본사 이전 옵션, 추가 RSU 등.</p>
+<p>외국계는 협상이 매우 자유로움. 사이닝 보너스, 추가 RSU 등.</p>
 
 <h2>📝 결론</h2>
-<p>외국계 한국 지사는 <strong>높은 연봉 + 영어 환경 + 글로벌 경력</strong>이 큰 가치입니다. 단, 한국 지사 시니어 직급의 한계도 명확. 4~5년 후 본사 이동 또는 다른 외국계로의 이직 발판으로 활용하면 최고의 커리어.</p>
-<p>주요 외국계 한국 지사의 평균 연봉은 <a href="/salary-db">회사별 연봉 데이터베이스</a>에서 비교 가능합니다.</p>
+<p>외국계 한국 지사는 <strong>영어 환경 + 글로벌 경력</strong>이 큰 가치입니다. 단, 한국 지사 시니어 직급의 한계도 명확. 4~5년 후 본사 이동 또는 다른 외국계로의 이직 발판으로 활용하면 최고의 커리어.</p>
+<p>국내 회사의 평균 연봉은 <a href="/salary-db">회사별 연봉 데이터베이스</a>에서 비교 가능합니다.</p>
 `.trim(),
  },
 
  {
  slug: "public-sector-vs-private",
  title: "공기업·공공기관 vs 사기업: 30대 후 진짜 격차 비교",
- description: "공기업 호봉제 안정성 vs 사기업 성과주의 - 5년·10년·20년 후 연봉 격차, 복지, 워라밸 솔직 비교.",
+ description: "공기업 호봉제 안정성 vs 사기업 성과주의 - 연봉, 복지, 워라밸 솔직 비교.",
  category: "커리어",
  tags: ["공기업", "공공기관", "공무원", "사기업"],
  level: "중급" as const,
  publishedDate: "2026-04-12",
  views: 0,
  content: `
-<p class="lead">"공기업 가면 평생 안정"은 진짜? 30대 초반엔 사기업이 연봉 더 높아 보이지만 <strong>10~20년 후 격차가 좁혀지거나 역전</strong>됩니다. 공기업 호봉제와 사기업 성과주의의 진짜 차이.</p>
+<p class="lead">"공기업 가면 평생 안정"은 진짜? 평균 급여는 대기업이 높고, <strong>공기업은 정년까지 다니기 쉬운 편</strong>입니다. 공기업 호봉제와 사기업 성과주의의 차이.</p>
 
-<h2>📊 30대 후반 추정 연봉 (10년차 기준)</h2>
+<h2>📊 1인 평균 급여와 근속 (2025년)</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
 <table class="w-full text-sm">
-<thead><tr><th>구분</th><th>10년차 추정</th><th>20년차 추정</th></tr></thead>
+<thead><tr><th>회사</th><th>평균 급여</th><th>평균 근속</th></tr></thead>
 <tbody>
-<tr><td>한전·KBS·코레일</td><td>7,500~8,500만</td><td>1.0~1.2억</td></tr>
-<tr><td>금감원·한국은행</td><td>1.0~1.2억</td><td>1.5억+</td></tr>
-<tr><td>주요 사기업 대기업</td><td>9,000만~1.3억</td><td>1.2~1.8억 (또는 정체)</td></tr>
-<tr><td>중견기업</td><td>6,000~8,000만</td><td>0.8~1.2억</td></tr>
+<tr><td><a href="/salary-db/kepco">한국전력</a></td><td>9,638만</td><td>15.9년</td></tr>
+<tr><td><a href="/salary-db/korail">코레일</a></td><td>7,738만</td><td>15.9년</td></tr>
+<tr><td><a href="/salary-db/hyundai">현대자동차</a></td><td>1.31억</td><td>15.7년</td></tr>
+<tr><td><a href="/salary-db/samsung-electronics">삼성전자</a></td><td>1.58억</td><td>13.7년</td></tr>
 </tbody>
 </table>
+<p class="mt-3 text-sm">공기업은 알리오 2025년 결산(정규직), 사기업은 사업보고서의 전 직원 평균입니다.</p>
 </div>
 
 <h2>🏢 공기업·공공기관의 진짜 장점</h2>
 <h3>1. 안정성 — 평생 직장</h3>
-<p>구조조정·해고 사실상 없음. 코로나19에도 동일 임금. <strong>"평생 직장" 개념이 살아있는 거의 마지막 곳</strong>.</p>
+<p>구조조정·해고 드묾. <strong>정년까지 다니는 직원이 많은 편</strong>.</p>
 
 <h3>2. 호봉제 — 매년 자동 인상</h3>
 <p>호봉 1년에 1단계, 매년 자동 상승. 60세 정년까지 누적 인상.</p>
@@ -226,7 +224,7 @@ export const companyRealEstateGuides = [
 
 <h3>4. 복지 — 조직 규모 대비 매우 좋음</h3>
 <ul>
-<li>사내 어린이집·복지카드 (연 100만+)</li>
+<li>사내 어린이집·복지카드</li>
 <li>휴양시설·숙박 지원</li>
 <li>주택자금·학자금 무이자 대출</li>
 <li>건강검진·종합검진 지원</li>
@@ -236,15 +234,12 @@ export const companyRealEstateGuides = [
 <h3>5. 워라밸 — 정시 퇴근 문화</h3>
 <p>대부분 정시 퇴근, 주말·공휴일 보장. 야근 거의 없음. 자녀 양육·취미·자기계발 시간 확보.</p>
 
-<h3>6. 사회적 인식·신뢰</h3>
-<p>대출·신용·결혼 시 "공기업" 신뢰도 높음.</p>
-
 <h2>⚠️ 공기업의 단점</h2>
 <h3>1. 연봉 폭발적 상승 X</h3>
-<p>30대까지는 사기업이 더 높음. 격차는 40대 후반에 좁혀짐.</p>
+<p>위 표처럼 평균 급여는 대기업이 더 높음.</p>
 
 <h3>2. 입사 매우 어려움</h3>
-<p>공기업 NCS·면접 경쟁률 100~500:1. 평균 준비기간 2~3년.</p>
+<p>NCS·면접 경쟁이 치열하고 준비 기간이 긴 편.</p>
 
 <h3>3. 승진·이동 제한적</h3>
 <p>호봉제로 큰 점프 X. 부서 이동·해외 파견 등 단조로움.</p>
@@ -681,14 +676,14 @@ export const companyRealEstateGuides = [
 <table class="w-full text-sm">
 <thead><tr><th>구분</th><th>3년 누적 비용</th><th>잔존가치</th><th>실비용</th></tr></thead>
 <tbody>
-<tr><td>일시불 5,000만</td><td>5,000만</td><td>약 3,000만 매도가</td><td>2,000만</td></tr>
-<tr><td>할부 (3년, 6%)</td><td>약 5,470만</td><td>약 3,000만</td><td>약 2,470만</td></tr>
-<tr><td>운용리스 (월 90만)</td><td>3,240만 (월세)</td><td>0 (반납)</td><td>3,240만</td></tr>
-<tr><td>운용리스 + 인수</td><td>3,240만 + 인수가 2천</td><td>약 1,000만 매도가</td><td>약 4,240만</td></tr>
+<tr><td>일시불 5,000만</td><td>5,000만</td><td>3,000만</td><td>2,000만</td></tr>
+<tr><td>할부 (3년, 6%)</td><td>약 5,476만</td><td>3,000만</td><td>약 2,476만</td></tr>
+<tr><td>운용리스 (월 90만)</td><td>3,240만</td><td>0 (반납)</td><td>3,240만</td></tr>
+<tr><td>운용리스 + 인수</td><td>3,240만 + 인수가 3천</td><td>3,000만</td><td>3,240만</td></tr>
 </tbody>
 </table>
 </div>
-<p>표의 리스+인수 시나리오는 매도가를 1,000만원으로, 일시불·할부는 3,000만원으로 가정해 비교 조건이 다릅니다. 같은 보유 기간과 같은 매도가로 실비용을 다시 계산한 뒤 절세·자금 흐름을 함께 비교하세요.</p>
+<p>계산 예입니다. 3년 뒤 매도가와 리스 인수가를 모두 3,000만원으로 놓았고, 취득세와 보험료는 뺐습니다. 받은 견적서의 값으로 바꿔 비교하세요.</p>
 
 <h2>💰 일시불의 진짜 장단점</h2>
 <h3>장점</h3>
@@ -712,7 +707,7 @@ export const companyRealEstateGuides = [
 </ul>
 <h3>단점</h3>
 <ul>
-<li>이자 비용 누적 (3년 약 470만)</li>
+<li>이자 비용 누적 (3년 약 476만)</li>
 <li>금리 변동 시 부담 증가</li>
 <li>중도상환수수료</li>
 </ul>

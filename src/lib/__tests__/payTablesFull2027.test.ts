@@ -38,9 +38,9 @@ describe("실제 PAY_FULL_2027 상태", () => {
     expect(civil).toContain(`const MODIFIED = "${PAY_FULL_2027.checked}";`);
   });
 
-  it("첫 공개일 상수는 2026-12-26 이후의 YYYY-MM-DD", () => {
+  it("첫 공개일 상수는 2026-12-25 이후의 YYYY-MM-DD", () => {
     expect(PAY_2027_PAGES_PUBLISHED).toMatch(/^202[67]-\d{2}-\d{2}$/);
-    expect(PAY_2027_PAGES_PUBLISHED >= "2026-12-26").toBe(true);
+    expect(PAY_2027_PAGES_PUBLISHED >= "2026-12-25").toBe(true);
     expect(new Date(PAY_2027_PAGES_PUBLISHED).toISOString().slice(0, 10)).toBe(PAY_2027_PAGES_PUBLISHED);
   });
 });
@@ -98,7 +98,7 @@ describe("validatePayFull2027 — 입력 실수 잡기", () => {
   it("공포 예정 문구나 첫 공개일보다 빠른 확인일도 실패", () => {
     const d = clone(buildPayFull2027Fixture());
     d.basis = "대통령령 제00000호, 2027년 1월 5일 공포 예정";
-    d.checked = "2026-12-25";
+    d.checked = "2026-12-24"; // 첫 공개일(2026-12-25)보다 빠른 날
     const problems = validatePayFull2027(d);
     expect(problems).toHaveLength(2);
     expect(problems.join("\n")).toContain("공포된 뒤에만 넣는다");

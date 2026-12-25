@@ -228,7 +228,7 @@ export default function TeacherPay2026Page() {
                 단위: 원(월 봉급액) · 유치원·초·중·고 교원 공통 · 출처: 공무원보수규정 별표 11
               </p>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm min-w-[320px]">
+                <table className="ms-tight-table w-full text-sm sm:min-w-[320px]">
                   <thead>
                     <tr className="border-b-2 border-canvas-200 text-navy">
                       <th scope="col" className="py-3 px-2 text-left font-black">호봉</th>
@@ -366,7 +366,7 @@ export default function TeacherPay2026Page() {
                 </p>
                 <div className="grid gap-6 sm:grid-cols-2">
                   {FULL_TABLE_HALVES.map(({ caption, rows }) => (
-                    <table key={caption} className="w-full text-sm tabular-nums">
+                    <table key={caption} className="ms-tight-table w-full text-sm tabular-nums">
                       <caption className="mb-2 text-left text-xs font-bold text-muted-blue">{caption}</caption>
                       <thead>
                         <tr className="border-b-2 border-canvas-200 text-navy">
@@ -454,7 +454,7 @@ export default function TeacherPay2026Page() {
                 호봉표(기본급) 위에 더해지는 주요 수당 · 유치원·초·중·고 교원 공통
               </p>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm min-w-[320px]">
+                <table className="ms-tight-table w-full text-sm sm:min-w-[320px]">
                   <thead>
                     <tr className="border-b-2 border-canvas-200 text-navy">
                       <th scope="col" className="py-3 px-2 text-left font-black">수당</th>

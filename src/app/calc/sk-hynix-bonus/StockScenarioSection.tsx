@@ -8,7 +8,8 @@ import dynamic from "next/dynamic";
 const StockScenarioSimulator = dynamic(() => import("./StockScenarioSimulator"), {
   ssr: false,
   loading: () => (
-    <div className="rounded-xl border border-canvas-deep bg-canvas/30 p-5 text-center text-xs text-faint">
+    // 실제 시뮬레이터 높이(휴대폰 938~1,077px, 640px 부터 632~648px, 2026-12-25 실측)만큼 미리 잡아 둔다 — 종전 58px
+    <div className="min-h-[954px] min-[560px]:min-h-[938px] sm:min-h-[632px] rounded-xl border border-canvas-deep bg-canvas/30 p-5 text-center text-xs text-faint">
       주가 시나리오 시뮬레이터 불러오는 중…
     </div>
   ),

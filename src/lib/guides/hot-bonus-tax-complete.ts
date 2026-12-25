@@ -530,7 +530,7 @@ const signOnBonus = `
 `;
 
 const retentionBonus = `
-<p class="lead">리텐션 보너스(장기 근속·잔존 보너스)는 특정 기간 근속 시 지급되는 보너스. 통상 M&A·구조조정 후 핵심 인재 유지 목적. 일시 지급되며 한 번에 큰 금액으로 세금 부담 큼.</p>
+<p class="lead">리텐션 보너스(장기 근속·잔존 보너스)는 특정 기간 근속 시 지급되는 보너스. 통상 M&A·구조조정 후 핵심 인재 유지 목적.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 리텐션 보너스 유형</h2>
 <ul class="space-y-3 mt-4">
@@ -919,8 +919,8 @@ const incomeAdjustmentTotal = `
 <li>· 종합과세: 1.8억</li>
 <li>· 소득세: 약 4,100만</li>
 <li>· 지방세: 410만</li>
-<li>· 4대보험 정산 추가: 약 800만</li>
-<li>· <strong>총 부담: 약 5,300만</strong></li>
+<li>· 건강보험료 추가: 약 490만</li>
+<li>· <strong>총 부담: 약 5,000만</strong></li>
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 분산 절세</h2>
@@ -935,7 +935,7 @@ const incomeAdjustmentTotal = `
 `;
 
 const optionalContinueAfterBonus = `
-<p class="lead">성과급 큰 직원이 퇴직하면 임의계속가입이 유리한 경우가 많습니다. 지역가입자 보험료는 소득과 재산으로 다시 매겨지지만, 임의계속가입은 퇴직 전 최근 12개월 평균 보수월액 기준 보험료를 최대 36개월 유지합니다.</p>
+<p class="lead">성과급 큰 직원이 퇴직하면 임의계속가입이 유리할 수 있습니다. 지역가입자 보험료는 소득과 재산으로 다시 매겨지지만, 임의계속가입은 퇴직 전 최근 12개월 평균 보수월액 기준 보험료를 최대 36개월 유지합니다.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 임의계속가입 신청</h2>
 <ul class="space-y-2 mt-4">
@@ -948,7 +948,7 @@ const optionalContinueAfterBonus = `
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 시뮬 — 성과급 큰 임원 퇴직</h2>
 <p>연봉 1.5억 + 성과급 5,000만 임원 퇴직 후:</p>
 <ul class="space-y-2 mt-4">
-<li>· <strong>지역가입자</strong>: 전년도 소득과 주택 등 재산으로 보험료 산정 — 소득·재산이 크면 직장 시절 본인 부담보다 커질 수 있음 (월 상한 4,591,740원)</li>
+<li>· <strong>지역가입자</strong>: 지난 소득과 주택 등 재산으로 보험료 산정 — 소득·재산이 크면 직장 시절 본인 부담보다 커질 수 있음 (월 상한 4,591,740원)</li>
 <li>· <strong>임의계속가입</strong>: 퇴직 전 12개월 평균 보수월액 기준 보험료를 최대 36개월</li>
 <li>· <strong>절감액은 사람마다 다름</strong> — 건강보험공단에서 지역보험료 예상액을 확인해 두 금액을 비교</li>
 </ul>
@@ -1333,7 +1333,7 @@ export const hotBonusTaxComplete: Guide[] = [
     lang: "ko",
   },
   { slug: "dependent-check-before-bonus-2026", title: "성과급 받기 전 가족 피부양자 점검 — 소득 2,000만 + 박탈", description: "본인 성과급으로 피부양자 자격 직접 영향 없음. 단 가족 1인 연금·이자 합산 2,000만+ 시 박탈 → 지역가입자 부담.", category: "기초", tags: ["피부양자", "건강보험", "성과급", "지역가입자", "2026"], level: "고급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: dependentBeforeBonus, lang: "ko" },
-  { slug: "total-income-adjustment-bonus-2026", title: "성과급 + 임대 + 금융 + 사업 종합 정산 — 영끌 2억 시 총 5,300만", description: "급여 1.2억 + 임대 3,000만 + 배당 2,000만 + 사업 3,000만 = 영끌 2억. 종소세 4,100만 + 지방세 + 정산 800만 = 약 5,300만 부담.", category: "기초", tags: ["종합과세", "성과급", "임대소득", "정산", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: incomeAdjustmentTotal, lang: "ko" },
+  { slug: "total-income-adjustment-bonus-2026", title: "성과급 + 임대 + 금융 + 사업 종합 정산 — 영끌 2억 시 총 5,000만", description: "급여 1.2억 + 임대 3,000만 + 배당 2,000만 + 사업 3,000만 = 영끌 2억. 종소세 4,100만 + 지방세 + 건보 490만 = 약 5,000만 부담.", category: "기초", tags: ["종합과세", "성과급", "임대소득", "정산", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: incomeAdjustmentTotal, lang: "ko" },
   { slug: "optional-continue-after-bonus-2026", title: "성과급 큰 임원 퇴직 후 임의계속가입 — 신청 기한·36개월", description: "성과급 큰 임원이 퇴직하면 지역보험료가 커질 수 있다. 임의계속가입은 퇴직 전 12개월 평균 보수월액 기준으로 최대 36개월.", category: "기초", tags: ["임의계속가입", "퇴직", "건강보험", "임원", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: optionalContinueAfterBonus, lang: "ko" },
   // 영역 D — 성과급 절세 심화
   { slug: "gift-children-with-bonus-2026", title: "성과급 받는 해 자녀 5,000만 증여 — 평생 1.4억+ 비과세", description: "성인 자녀 10년 5,000만 비과세. 증여 절세 + 자녀 자산 형성 + 세대 간 이전 효과. 10년 반복 시 평생 1.4억+ 비과세.", category: "세금", tags: ["증여", "자녀", "비과세", "5000만", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: giftWithBonus, lang: "ko" },
