@@ -135,7 +135,7 @@ export default function SamsungBiologicsBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <SamsungBiologicsBonusClient />
@@ -242,7 +242,7 @@ export default function SamsungBiologicsBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   아시아경제·산경투데이·컨슈머타임스·한국경제·데일리안·뉴데일리경제
                   공개 보도 기반 추정. 향후 연도 지급률은

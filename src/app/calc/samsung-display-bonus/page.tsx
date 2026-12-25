@@ -133,7 +133,7 @@ export default function SamsungDisplayBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <SamsungDisplayBonusClient />
@@ -290,7 +290,7 @@ export default function SamsungDisplayBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   연합뉴스(2026-01-28·12-22)·뉴스핌(2026-07-06) 등
                   공개 보도 기반 추정. 실제 지급은 사업부·평가·근속·기본급 산정 방식에 따라

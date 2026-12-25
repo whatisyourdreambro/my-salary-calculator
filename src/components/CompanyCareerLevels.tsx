@@ -39,6 +39,13 @@ export default function CompanyCareerLevels({ company }: Props) {
     entryStepTotals.length > 0 &&
     entryStepTotals.every((total) => Math.abs(total - entryTotalWon) / entryTotalWon > 0.1);
 
+  // 휴대폰에서 직급 이름을 접어 영끌 금액 열이 화면 안에 들어오게 한다. 설명이 아주 긴 표(국민연금공단)는
+  // 표가 좁아지면 설명 줄이 크게 늘어 아래 광고를 밀므로 종전처럼 이름을 한 줄로 둔다(2026-12-25 실측).
+  const notesLength = company.careerLevels
+    .flatMap((g) => g.steps)
+    .reduce((sum, s) => sum + (s.description?.length ?? 0), 0);
+  const labelWrap = notesLength > 1000 ? "whitespace-nowrap" : "break-keep sm:whitespace-nowrap";
+
   return (
     <section className="page-width py-12" aria-labelledby="career-levels-heading">
       <div className="mb-8 max-w-3xl">
@@ -119,14 +126,14 @@ export default function CompanyCareerLevels({ company }: Props) {
             </header>
 
             <div className="overflow-x-auto -mx-6 sm:-mx-8 px-6 sm:px-8">
-              <table className="w-full text-sm border-collapse">
+              <table className="w-full text-sm border-collapse max-sm:[&_td]:px-2 max-sm:[&_th]:px-2">
                 <thead>
                   <tr className="border-b border-canvas-deep text-left">
                     <th className="py-3 pr-4 font-bold text-faint text-xs uppercase tracking-wider">
                       직급·연차
                     </th>
                     <th className="py-3 pr-4 font-bold text-faint text-xs uppercase tracking-wider text-right">
-                      base(계약)
+                      계약연봉
                     </th>
                     <th className="py-3 pr-4 font-bold text-faint text-xs uppercase tracking-wider text-right">
                       영끌(평균)
@@ -147,9 +154,9 @@ export default function CompanyCareerLevels({ company }: Props) {
                     >
                       <td className={`${pad} pr-2 font-bold sm:pr-4 sm:whitespace-nowrap`}>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="whitespace-nowrap">{step.label}</span>
+                          <span className={labelWrap}>{step.label}</span>
                           {step.isCapReached && (
-                            <span className="inline-flex items-center rounded-full bg-orange-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-600">
+                            <span className="inline-flex items-center rounded-full bg-orange-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-800 dark:text-orange-300">
                               CAP
                             </span>
                           )}
@@ -168,7 +175,7 @@ export default function CompanyCareerLevels({ company }: Props) {
                     {/* 휴대폰·좁은 화면: 설명은 금액 줄 아래에 표 너비로 — 첫 열에 넣으면 영끌 금액이 화면 밖으로 밀리거나 표가 아주 길어진다(2026-12-25) */}
                     {step.description && (
                       <tr className="border-b border-canvas-deep/60 last:border-0 md:hidden">
-                        <td colSpan={3} className="pb-3 text-xs text-faint leading-relaxed">
+                        <td colSpan={3} className="pb-3 text-xs text-faint leading-snug">
                           {step.description}
                         </td>
                       </tr>

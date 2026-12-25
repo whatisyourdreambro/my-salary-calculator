@@ -264,7 +264,7 @@ export default function SkHynixBonusPage() {
                 description={PAGE_DESC}
               />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           {/* 시즌 노티스 — CalcResultAd 위라 종전보다 짧게만 바꾼다. 2026-12-25: 투표율 대신 지급일(뉴시스 NISX20260204_0003502924).

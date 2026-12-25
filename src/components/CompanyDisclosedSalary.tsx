@@ -251,10 +251,13 @@ export default function CompanyDisclosedSalary({
               className="inline-flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1.5 text-xs font-bold text-electric hover:bg-electric/20 transition-colors"
             >
               <Trophy size={13} className="flex-shrink-0" aria-hidden="true" />
-              {dartRank.rankYear} 공시 평균연봉 — 공시기업{" "}
-              {dartRank.companyCount.toLocaleString("ko-KR")}곳 중{" "}
-              <strong>{dartRank.rank}위</strong> · DART 산정{" "}
-              {formatManwonKorean(dartRank.salaryManwon)} 기준 · TOP 100 리포트 보기 →
+              {/* 한 span 으로 묶는다 — 따로 두면 flex 칸이 셋으로 갈려 좁은 화면에서 '37위'가 세로로 한 글자씩 쪼개졌다 */}
+              <span>
+                {dartRank.rankYear} 공시 평균연봉 — 공시기업{" "}
+                {dartRank.companyCount.toLocaleString("ko-KR")}곳 중{" "}
+                <strong>{dartRank.rank}위</strong> · DART 산정{" "}
+                {formatManwonKorean(dartRank.salaryManwon)} 기준 · TOP 100 보기 →
+              </span>
             </Link>
           </p>
         )}

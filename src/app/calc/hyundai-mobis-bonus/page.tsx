@@ -155,7 +155,7 @@ export default function HyundaiMobisBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <HyundaiMobisBonusClient />
@@ -287,7 +287,7 @@ export default function HyundaiMobisBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   2026년 임단협 타결 보도·DART 공시 + 2025년 10월 타결 공개 보도 기반 추정.
                   실제 지급은 직군·근속·평가에 따라 차이 가능하며, 주식 평가액은 지급

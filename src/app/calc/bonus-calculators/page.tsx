@@ -170,7 +170,7 @@ export default function BonusCalculatorsHubPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           {/* 인트로 — 성과급 종류·세금 구조 */}

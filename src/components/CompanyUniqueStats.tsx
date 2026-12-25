@@ -127,7 +127,7 @@ export default function CompanyUniqueStats({
             {hourlyWage.diffPercent !== null && (
               <p
                 className={`text-sm font-bold mb-2 ${
-                  hourlyWage.diffPercent >= 0 ? "text-green-600" : "text-red-500"
+                  hourlyWage.diffPercent >= 0 ? "text-green-700" : "text-red-600"
                 }`}
               >
                 {industryKo} 평균 대비 {signedPercent(hourlyWage.diffPercent)}
@@ -158,8 +158,8 @@ export default function CompanyUniqueStats({
               <p
                 className={`text-sm font-bold mb-2 ${
                   benefitsValue.diffPercent >= 0
-                    ? "text-green-600"
-                    : "text-red-500"
+                    ? "text-green-700"
+                    : "text-red-600"
                 }`}
               >
                 {industryKo} 평균 대비 {signedPercent(benefitsValue.diffPercent)}

@@ -141,7 +141,7 @@ export default function KiaBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <KiaBonusClient />
@@ -213,7 +213,7 @@ export default function KiaBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   2026 임단협 타결안(8/28 가결)·2025 합의안 공개 보도 기반 추정.
                   실제 지급은 직군·근속·평가에 따라 차이 가능, 지급 시기·세부 배분은 회사 공지 확인.

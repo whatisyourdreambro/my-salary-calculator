@@ -41,7 +41,7 @@ export const metadata: Metadata = buildPageMetadata({
 const tableHeaders = [
   { key: "monthlyPreTax", label: "월급 (세전)" },
   { key: "monthlyNet", label: "월 실수령액" },
-  { key: "changeValue", label: "요율 비교 (2026比)" },
+  { key: "changeValue", label: "2026년 대비" },
   { key: "totalDeduction", label: "공제총액" },
   { key: "pension", label: "국민연금" },
   { key: "health", label: "건강보험·장기요양" },
