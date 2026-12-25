@@ -26,7 +26,9 @@ vi.mock("@/components/AdPlacement", () => ({
 vi.mock("@/components/CoupangBanner", () => ({
   default: () => createElement("div", { "data-test-ad": "coupang" }),
 }));
-vi.mock("@/components/affiliate/AffiliateSlot", () => ({ OfferSlot: () => null }));
+vi.mock("@/components/affiliate/AffiliateSlot", () => ({
+  OfferSlot: () => createElement("div", { "data-test-ad": "offer" }),
+}));
 vi.mock("@/components/YearEndTaxCalculator", () => ({ default: () => null }));
 vi.mock("@/components/YearEndTaxCluster", () => ({ default: () => null }));
 vi.mock("@/components/RelatedCalculators", () => ({ default: () => null }));
@@ -323,7 +325,7 @@ describe("/year-end-tax 페이지 — 한도표·FAQ 배치와 FAQPage JSON-LD",
     const sectionAt = html.indexOf('id="year-end-limits-heading"');
     expect(sectionAt).toBeGreaterThan(-1);
     const adPositions = [...html.matchAll(/data-test-ad="([^"]+)"/g)].map((m) => m.index ?? -1);
-    expect(adPositions.length).toBeGreaterThanOrEqual(5);
+    expect(adPositions.length).toBeGreaterThanOrEqual(6); // 광고 4 + 제휴 1 + 쿠팡 1
     expect(Math.max(...adPositions)).toBeLessThan(sectionAt);
     expect(html.indexOf('data-test-ad="coupang"')).toBeLessThan(sectionAt);
     // 공유 섹션 뒤(컨테이너 맨 끝) — 기존 형제 요소 순서 불변

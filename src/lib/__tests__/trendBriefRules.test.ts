@@ -8,7 +8,16 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it, onTestFinished } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// 이 파일은 '결정 전 값 고지' 장치를 본다. 고용보험 2027 요율이 공포돼 상태가 confirmed 로 바뀐 뒤에도 계속 검사하도록
+// 이 파일에서만 '결정 전'으로 둔다(실제 상태는 trendBriefImpacts.test.ts 가 본다). impactTable 이 결과를 캐시하고
+// 픽스처(unannounced-facts, base 2027)도 같은 상태를 쓰므로 시험 하나 안에서 바꾸면 늦다.
+vi.mock("@/lib/taxConstants2027", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/taxConstants2027")>();
+  return { ...real, INSURANCE_RATES_2027_STATUS: { ...real.INSURANCE_RATES_2027_STATUS, EMPLOYMENT_INSURANCE: "provisional" as const } };
+});
+
 import { koGuides } from "@/lib/guidesContent";
 import {
   GUIDESPEC_FORBIDDEN,
@@ -29,7 +38,6 @@ import {
 } from "@/lib/trendBriefs/rules";
 import { autoConstText, draftToHtml } from "@/lib/trendBriefs/render";
 import { impactTable, provisionalDisclosure, stripProvisionalDisclosures } from "@/lib/trendBriefs/impacts";
-import { INSURANCE_RATES_2027_STATUS } from "@/lib/taxConstants2027";
 import { visibleText } from "@/lib/trendBriefs/text";
 import {
   FIRST_PUBLISH_NOT_BEFORE,
@@ -128,11 +136,6 @@ describe("critic fix 2026-09-26 — 출처 전체 유사도 · 레이더 후보 
   });
 
   it("영향 표 base 기본값은 2026 — 2027 은 명시할 때만, 그때 결정 전 값 고지가 표 설명에 자동으로 붙는다", () => {
-    // 고용보험 2027 요율이 공포돼 상태가 confirmed 로 바뀐 뒤에도 고지 장치를 계속 검사하도록 이 시험 안에서만 '결정 전'으로 둔다
-    const status = INSURANCE_RATES_2027_STATUS as Record<string, "confirmed" | "provisional">;
-    const real = status.EMPLOYMENT_INSURANCE;
-    onTestFinished(() => { status.EMPLOYMENT_INSURANCE = real; });
-    status.EMPLOYMENT_INSURANCE = "provisional";
     const params = FX.good.impact.table.params as Record<string, unknown>;
     const noBase = { ...params };
     delete noBase.base;

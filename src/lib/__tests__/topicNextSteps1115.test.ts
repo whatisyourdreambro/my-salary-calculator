@@ -19,7 +19,7 @@ const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 const code = (p: string) => read(p).replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/^\s*\/\/.*$/gm, "");
 /** 광고 태그 전부의 위치 — 마지막 광고까지 본다(첫 등장만 보면 상자 뒤에 더한 광고를 놓친다) */
 const adsAt = (src: string) =>
-  [...src.matchAll(/<(HomeTopAd|InArticleAd|CalcResultAd|ResultAd|GuideMidAd|SidebarAd|MultiplexAd|Display2Ad|CompanyTopAd|PageFooterAds|CoupangBanner|OfferSlot)\b/g)].map((m) => ({ ad: m[1], at: m.index }));
+  [...src.matchAll(/<(HomeTopAd|InArticleAd|CalcResultAd|ResultAd|GuideMidAd|SidebarAd|MultiplexAd|Display2Ad|CompanyTopAd|PageFooterAds|CoupangBanner|AffiliateSlot|OfferSlot)\b/g)].map((m) => ({ ad: m[1], at: m.index }));
 const pageExists = (href: string) => existsSync(resolve(process.cwd(), "src/app", href.slice(1), "page.tsx"));
 
 /** 이 묶음이 더한 행 (calc ideas[6]) */
@@ -33,6 +33,11 @@ const CALC_ROWS: Record<string, string[]> = {
 };
 
 describe("calc/layout 의 TopicNextSteps 는 모든 광고 뒤", () => {
+  it("adsAt 은 AdPlacement 가 내보내는 광고를 빠짐없이 안다 (새 광고가 생기면 목록도 늘린다)", () => {
+    const names = [...read("src/components/AdPlacement.tsx").matchAll(/^export (?:function|const) (\w*Ad)\b/gm)].map((m) => m[1]);
+    expect(names.length).toBeGreaterThanOrEqual(9);
+    expect(adsAt(names.map((name) => `<${name} />`).join("\n")).map((x) => x.ad)).toEqual(names);
+  });
   it("InArticleAd·CoupangBanner·HomeTopAd 뒤, CalcNewsNote 뒤에 온다", () => {
     const layout = code("src/app/calc/layout.tsx");
     const at = (s: string) => layout.indexOf(s);
