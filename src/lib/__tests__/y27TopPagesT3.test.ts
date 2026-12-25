@@ -110,7 +110,7 @@ describe("4대 회계법인은 외국계가 아니다", () => {
     expect(foreign).toContain("mckinsey-korea");
     expect(foreign.filter((id) => BIG4.includes(id))).toEqual([]);
     const entry = readFileSync("src/app/new-employee-salary-2026/page.tsx", "utf8");
-    expect(entry).toContain('!c.isGlobal && companyDisplayTier(c) !== "big4"');
+    expect(entry).toContain('!c.isGlobal && companyDisplayTier(c) === null');
     expect(entry).toContain("외국계 신입 초봉 TOP ${foreignTop.length}");
     expect(displayTierBadge(company("pwc-korea"))).toBe("빅4");
     expect(readFileSync("src/app/salary-db/page.tsx", "utf8")).toContain("...(displayTierBadge(c) ? { badge: displayTierBadge(c)! } : {})");

@@ -7,6 +7,7 @@
 //  - tier "unicorn" 인데 국내 거래소 상장사
 //  - tier "conglomerate" 인데 대기업집단에서 나온 곳(독립계), 공공기관운영법상 공기업(한국전력공사·한국가스공사)
 //  - tier "foreign" 인데 국내 회계사가 출자한 회계법인(4대 회계법인은 해외 네트워크의 한국 회원사이지 외국계 회사가 아니다, 2026-12-25)
+//  - tier "foreign" 인데 국내 대기업집단 계열사(스타벅스코리아 = 이마트가 67.5%를 가진 에스씨케이컴퍼니, 2026-12-25)
 //  - tier "public" 인데 공기업이 아닌 방송사(MBC 는 방송문화진흥회가 최대주주인 주식회사, YTN 은 2024년부터 유진그룹 계열이 최대주주)
 // ⚠️ 이 라벨들은 광고 위에 놓인다. 보정 라벨은 원래 라벨과 같은 음절 수이거나 더 짧아야 하고(한글 음절 폭은 모두 같다),
 //    원래 tier 가 맞지 않는 보정은 적용하지 않는다(DISPLAY_TIER_BASE).
@@ -23,7 +24,8 @@ export type CompanyDisplayTier =
   | "independent"
   | "publicCorp"
   | "broadcaster"
-  | "big4";
+  | "big4"
+  | "groupAffiliate";
 
 type TierCompany = Pick<CompanyProfile, "id" | "tier">;
 
@@ -38,6 +40,7 @@ const DISPLAY_TIER_BASE: Record<CompanyDisplayTier, CompanyProfile["tier"]> = {
   publicCorp: "conglomerate",
   broadcaster: "public",
   big4: "foreign",
+  groupAffiliate: "foreign",
 };
 
 /**
@@ -72,6 +75,7 @@ const DISPLAY_TIER_IDS: Record<CompanyDisplayTier, readonly string[]> = {
   publicCorp: ["kepco", "kogas"],
   broadcaster: ["mbc", "ytn"],
   big4: ["pwc-korea", "kpmg-korea", "ey-hanyoung", "deloitte-anjin"],
+  groupAffiliate: ["starbucks-korea"],
 };
 
 const DISPLAY_TIER_BY_ID: ReadonlyMap<string, CompanyDisplayTier> = new Map(
@@ -91,6 +95,7 @@ const BADGE: Record<CompanyDisplayTier, string> = {
   publicCorp: "공기업",
   broadcaster: "방송사",
   big4: "빅4",
+  groupAffiliate: "대기업",
 };
 
 /** 회사 본문 첫 문단 '{라벨} 분류의' — 원래 문구(성장 단계 스타트업·유니콘 IT/스타트업·대기업 계열·공기업/공공기관)와 같은 띄어쓰기·음절 수 */
@@ -104,6 +109,7 @@ const NARRATIVE: Record<CompanyDisplayTier, string> = {
   publicCorp: "공기업 계열",
   broadcaster: "방송사/언론기관",
   big4: "빅4",
+  groupAffiliate: "대기업",
 };
 
 /** 원래 tier 가 맞는 보정 라벨만 돌려준다 (없으면 null → 종전 라벨) */
