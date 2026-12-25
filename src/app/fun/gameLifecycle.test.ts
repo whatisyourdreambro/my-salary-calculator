@@ -131,6 +131,10 @@ describe("game lifecycle regressions", () => {
     const preventDefault = vi.fn();
     listeners.get("keydown")!({ key: "ArrowDown", preventDefault });
     expect(preventDefault).not.toHaveBeenCalled();
+    // control: the same key is taken over by the running game, so the handler above was the real one
+    click("START GAME");
+    listeners.get("keydown")!({ key: "ArrowDown", preventDefault });
+    expect(preventDefault).toHaveBeenCalledTimes(1);
   });
 
   it("finishes the asset game once when React replays state updaters", async () => {
