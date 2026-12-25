@@ -150,7 +150,7 @@ const MAX_MODULE_IDS = 60;
 const ATTR_RE = /data-msy-module="([a-z0-9-]+)"/g;
 
 /** 광고·쿠팡 컴포넌트 — 모듈 속성을 단 요소 안에 있으면 안 된다(광고 클릭은 ad_unit_click 몫, 속성은 링크 목록만 감싼다) */
-const AD_COMPONENT_RE = /<(?:[A-Z][A-Za-z0-9]*Ad|AdPlacement|CoupangBanner)\b/;
+const AD_COMPONENT_RE = /<(?:[A-Z][A-Za-z0-9]*Ad|PageFooterAds|AdPlacement|CoupangBanner|AffiliateSlot|OfferSlot)\b/;
 
 /**
  * 소스에서 data-msy-module 리터럴을 단 JSX 요소의 원문(여는 태그 ~ 짝 닫는 태그)을 뽑는다.
@@ -346,8 +346,8 @@ describe("봉급표 공유 모듈 pay-full-next (RL-12 T14f)", () => {
 
   it("속성은 있는 내부 라우트로 가는 <Link> 에만 붙고, 그 안에 광고·쿠팡 컴포넌트가 없다", () => {
     for (const [file, count] of [...Object.entries(PAY_FULL_NEXT_FILES), ...Object.entries(PAY_2027_NEXT_FILES)]) {
-      // 2027 일반직 쪽의 pay-net-calc 는 문단에 단 속성이라 뺀다 — 봉급표끼리 링크 두 모듈만 본다
-      const links = taggedElementSources(read(file)).filter((element) => /^<[^>]*data-msy-module="pay-(?:full|2027)-next"/.test(element));
+      // 문단에 단 pay-net-calc(2027 일반직 쪽) 하나만 뺀다 — 이 8쪽에 다른 id 가 새로 붙어도 링크인지 본다
+      const links = taggedElementSources(read(file)).filter((element) => !/^<p\b[^>]*data-msy-module="pay-net-calc"/.test(element));
       expect(links, file).toHaveLength(count);
       for (const element of links) {
         expect(element.startsWith("<Link"), `${file}: ${element.slice(0, 60)}`).toBe(true);
