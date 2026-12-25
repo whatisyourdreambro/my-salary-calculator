@@ -389,7 +389,7 @@ export async function main() {
       await tabTo(opener); await pressModalOpener(opener);
       const dialog = page.getByRole('dialog', { name: '사이트 검색', exact: true });
       await dialog.waitFor();
-      const input = dialog.getByRole('textbox', { name: '계산기·가이드·용어 검색', exact: true });
+      const input = dialog.getByRole('textbox', { name: '회사·계산기·가이드 검색', exact: true });
       await input.fill('MSY_QA_NO_SEARCH_RESULT');
       await dialog.getByText('검색 결과가 없습니다. 다른 키워드로 검색해 보세요.', { exact: true }).waitFor();
       await text('dialog[open]', 'empty search result');

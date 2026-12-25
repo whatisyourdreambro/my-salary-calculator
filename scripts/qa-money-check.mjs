@@ -97,7 +97,7 @@ async function main() {
     assert(!(await menu.isVisible()));
     await page.getByRole('button', { name: '검색 열기', exact: true }).click();
     const search = page.getByRole('dialog', { name: '사이트 검색' });
-    await search.getByRole('textbox', { name: '계산기·가이드·용어 검색' }).fill('내 돈 체크');
+    await search.getByRole('textbox', { name: '회사·계산기·가이드 검색' }).fill('내 돈 체크');
     await search.locator('a[href="/money-check"]').waitFor();
     await page.keyboard.press('Escape');
     await page.evaluate(() => document.documentElement.classList.add('dark'));
