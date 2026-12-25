@@ -160,8 +160,8 @@ export default function CompanyDetailClient({ company, summary }: {
  <StatCard
  icon={Zap}
  label="인센티브 범위"
- value={company.salary.entry.incentive.max > 0 ? `최대 ${company.salary.entry.incentive.max}%` : "현금 중심 보상"}
- sub={company.salary.entry.incentive.max > 0 ? "연봉 대비 비율" : "별도 인센티브 없이 연봉 중심 책정"}
+ value={company.incentiveCard?.value ?? (company.salary.entry.incentive.max > 0 ? `최대 ${company.salary.entry.incentive.max}%` : "현금 중심 보상")}
+ sub={company.incentiveCard?.sub ?? (company.salary.entry.incentive.max > 0 ? "연봉 대비 비율" : "별도 인센티브 없이 연봉 중심 책정")}
  color="text-primary"
  />
  </div>

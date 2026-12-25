@@ -82,7 +82,7 @@ const YEAR_SWITCH_COUNTS: ReadonlyArray<readonly [string, number, number]> = [
   ["유예", 1, 1],
   ["12월", 5, 4],
   ["추석", 2, 1],
-  ["2026년", 48, 51],
+  ["2026년", 48, 52],
   ["IT", 7, 6],
   ["소득공제", 9, 10],
 ];

@@ -15,7 +15,10 @@ const ORIGINAL: Record<string, { badge: string; narrative: string }> = {
   unicorn: { badge: "유니콘", narrative: "유니콘 IT/스타트업" },
   conglomerate: { badge: "대기업", narrative: "대기업 계열" },
   public: { badge: "공기업", narrative: "공기업/공공기관" },
+  foreign: { badge: "외국계", narrative: "외국계" },
 };
+/** 4대 회계법인 — 국내 회계사가 출자한 법인이라 외국계가 아니다. '빅4'는 한 글자와 숫자라 '외국계'보다 좁다 */
+const BIG4 = ["deloitte-anjin", "ey-hanyoung", "kpmg-korea", "pwc-korea"];
 /** 한글 음절은 폭이 모두 같다 — 한글을 '가'로 바꿔 글자 배열이 같은지 본다 */
 const shape = (text: string) => text.replace(/[가-힣]/g, "가");
 
@@ -25,6 +28,7 @@ describe("companyDisplayTier", () => {
   it("배지·본문 문구는 원래 문구와 폭이 같다", () => {
     expect(corrected.length).toBeGreaterThan(60);
     for (const company of corrected) {
+      if (BIG4.includes(company.id)) continue;
       const original = ORIGINAL[company.tier];
       expect(shape(displayTierBadge(company)!), company.id).toBe(shape(original.badge));
       expect(shape(displayTierNarrative(company)!), company.id).toBe(shape(original.narrative));
@@ -40,6 +44,16 @@ describe("companyDisplayTier", () => {
     expect(displayTierBadge(byId("mbc"))).toBe("방송사");
     const stillStartup = companies.filter((c) => c.tier === "startup" && !companyDisplayTier(c)).map((c) => c.id).sort();
     expect(stillStartup).toEqual(["bespin-global", "class101", "fastcampus", "megazone-cloud", "moloco", "myrealtrip"]);
+  });
+
+  it("외국계로 넣은 회사 가운데 4대 회계법인만 '빅4'로 보인다", () => {
+    const big4 = corrected.filter((c) => companyDisplayTier(c) === "big4");
+    expect(big4.map((c) => c.id).sort()).toEqual(BIG4);
+    for (const c of big4) {
+      expect(c.tier, c.id).toBe("foreign");
+      expect([displayTierBadge(c), displayTierNarrative(c)], c.id).toEqual(["빅4", "빅4"]);
+    }
+    expect(companyDisplayTier(byId("mckinsey-korea"))).toBeNull();
   });
 
   it("원래 tier 가 다르면 보정하지 않는다", () => {

@@ -7,7 +7,8 @@
 // '연봉 대비 비율'로 적는다. 그런데 비교 문단은 숫자 앞에 '기본급의'를 하드코딩했고, 이 사이트에서 '기본급의 N%'는 월 기본급
 // 기준으로 읽힌다(/calc/sk-hynix-bonus '기본급의 2,964%'). 그래서 CompanyProfile.incentiveBasis '연봉'을 SK하이닉스에만 두고,
 // 비교 문단은 그 회사 숫자 앞에 '연봉'을 쓴다. 뒤 회사일 때 꼬리 '% 수준으로'는 '%로'로 줄였다(더 짧게 쓸 수 있으면 줄인다).
-// SK하이닉스가 없는 쌍의 문단은 종전 글자 그대로이고, 바뀐 세 문장은 모두 종전보다 좁다(InArticleAd 위).
+// SK하이닉스가 없는 쌍은 이때 글자 그대로 두었고, 바뀐 세 문장은 모두 종전보다 좁다(InArticleAd 위).
+// 2026-12-25: 나머지 회사의 인센티브 값은 회사가 밝힌 것이 아니라 자체 추정이라 꼬리를 '책정되어 있습니다' → '봅니다'로 줄였다(모든 쌍에서 좁아짐).
 // 이 정정 때 회사 기록 lastUpdated 는 바꾸지 않았다(제자리 사실 정정 선례 fb07ae042·companyFactFixesN2a). 지금 값 2026-12-25 는
 // 뒤에 직급별 연봉표를 공시 평균과 실제 지급된 성과급에 다시 맞춘 날이다(dc834c40b).
 import { readFileSync } from "node:fs";
@@ -57,21 +58,21 @@ const hynix = () => {
 const SENTENCES = {
   "sk-hynix-vs-semes": {
     before: "SK하이닉스의 인센티브 타깃은 기본급의 50%·최대 50%이며, 세메스는 타깃 20%·최대 50% 수준으로 책정되어 있습니다.",
-    after: "SK하이닉스의 인센티브 타깃은 연봉 50%·최대 150%이며, 세메스는 타깃 20%·최대 50% 수준으로 책정되어 있습니다.",
+    after: "SK하이닉스의 인센티브 타깃은 연봉 50%·상한 없음이며, 세메스는 타깃 20%·최대 50% 수준으로 봅니다.",
   },
   "nvidia-vs-sk-hynix": {
     before: "엔비디아 (NVIDIA)의 인센티브 타깃은 기본급의 10%·최대 20%이며, SK하이닉스는 타깃 50%·최대 50% 수준으로 책정되어 있습니다.",
-    after: "엔비디아 (NVIDIA)의 인센티브 타깃은 기본급의 10%·최대 20%이며, SK하이닉스는 연봉 50%·최대 150%로 책정되어 있습니다.",
+    after: "엔비디아 (NVIDIA)의 인센티브 타깃은 기본급의 10%·최대 20%이며, SK하이닉스는 연봉 50%·상한 없음으로 봅니다.",
   },
   "samsung-display-vs-sk-hynix": {
     before: "삼성디스플레이의 인센티브 타깃은 기본급의 50%·최대 50%이며, SK하이닉스는 타깃 50%·최대 50% 수준으로 책정되어 있습니다.",
-    after: "삼성디스플레이의 인센티브 타깃은 기본급의 50%·최대 50%이며, SK하이닉스는 연봉 50%·최대 150%로 책정되어 있습니다.",
+    after: "삼성디스플레이의 인센티브 타깃은 기본급의 50%·최대 50%이며, SK하이닉스는 연봉 50%·상한 없음으로 봅니다.",
   },
 } as const;
 const HYNIX_SLUGS = Object.keys(SENTENCES).sort();
 
-/** 종전 템플릿 문장 — SK하이닉스가 없는 쌍은 모두 이 꼴 그대로여야 한다 */
-const OLD_SHAPE = /의 인센티브 타깃은 기본급의 \d+%·최대 \d+%이며, .+ 타깃 \d+%·최대 \d+% 수준으로 책정되어 있습니다\.$/;
+/** 템플릿 문장 — SK하이닉스가 없는 쌍은 모두 이 꼴이어야 한다(추정치라 '봅니다'로 끝낸다) */
+const COMMON_SHAPE = /의 인센티브 타깃은 기본급의 \d+%·최대 \d+%이며, .+ 타깃 \d+%·최대 \d+% 수준으로 봅니다\.$/;
 
 function decode(html: string): string {
   return html
@@ -184,11 +185,12 @@ describe("SK하이닉스 incentive — 최대 150 (연봉 대비), 운영자 202
     expect(raw[0].lastUpdated).toBe("2026-12-25");
   });
 
-  it("회사 카드는 코드 그대로 '최대 {max}%'·'연봉 대비 비율' — SK하이닉스는 '최대 150%'", () => {
+  it("회사 카드의 기본 글은 '최대 {max}%'·'연봉 대비 비율' — SK하이닉스는 PS 상한이 없어 '상한 없음'으로 적는다(2026-12-25)", () => {
     const client = readFileSync("src/app/salary-db/[id]/CompanyDetailClient.tsx", "utf8");
     expect(client).toContain("`최대 ${company.salary.entry.incentive.max}%`");
     expect(client).toContain('"연봉 대비 비율"');
-    expect(`최대 ${hynix().salary.entry.incentive.max}%`).toBe("최대 150%");
+    // 상한은 2025년 9월에 없어졌고 2025년분 PS 는 연봉의 148%(연봉 1억원에 1억4,820만원)였다. 비교 3쪽도 같은 말을 쓴다
+    expect(hynix().incentiveCard).toEqual({ value: "상한 없음", sub: "2025년분 연봉의 148%" });
   });
 });
 
@@ -207,25 +209,25 @@ describe("비교 페이지 '인센티브 구조' 문단 — SK하이닉스 3쪽�
     expect(withHynix).toEqual(HYNIX_SLUGS);
   });
 
-  it("3쪽 문단은 새 문장으로 끝나고, 표 칸은 '50% / 150%'", () => {
+  it("3쪽 문단은 새 문장으로 끝나고, 표 칸은 '상한 없음'", () => {
     for (const [slug, s] of Object.entries(SENTENCES)) {
       const html = rendered.get(slug);
       if (!html) throw new Error(`${slug} 렌더 없음`);
       const para = incentiveParagraph(html, slug);
       expect(para.endsWith(` ${s.after}`), `${slug}: ${para}`).toBe(true);
-      expect(para).not.toContain("기본급의 50%·최대 150%");
+      expect(para).not.toContain("최대 150%");
       const [aCell, bCell] = incentiveCells(html, slug);
-      expect(slug.startsWith("sk-hynix-") ? aCell : bCell, slug).toBe("50% / 150%");
+      expect(slug.startsWith("sk-hynix-") ? aCell : bCell, slug).toBe("상한 없음");
     }
   });
 
-  it("SK하이닉스가 없는 쌍은 모두 종전 문장 꼴 그대로('기본급의'·' 타깃 '·'% 수준으로')", () => {
+  it("SK하이닉스가 없는 쌍은 모두 같은 문장 꼴('기본급의'·' 타깃 '·'% 수준으로 봅니다')", () => {
     const off: string[] = [];
     let checked = 0;
     for (const p of pairs) {
       if (HYNIX_SLUGS.includes(p.slug)) continue;
       const para = incentiveParagraph(rendered.get(p.slug) ?? "", p.slug);
-      if (!OLD_SHAPE.test(para)) off.push(`${p.slug}: ${para.slice(-90)}`);
+      if (!COMMON_SHAPE.test(para)) off.push(`${p.slug}: ${para.slice(-90)}`);
       checked++;
     }
     expect(checked).toBe(pairs.length - 3);
@@ -236,11 +238,12 @@ describe("비교 페이지 '인센티브 구조' 문단 — SK하이닉스 3쪽�
     const deltas = Object.fromEntries(
       Object.entries(SENTENCES).map(([slug, s]) => [slug, widthDelta(s.after, s.before)]),
     );
-    // 앞 회사 절: '기본급의'(4자) -> '연봉'(2자), 숫자 1 추가 = 2*1770 - 4*1770 + 898
-    expect(deltas["sk-hynix-vs-semes"]).toBe(-2642);
-    // 뒤 회사 절: '타깃' -> '연봉'(같은 폭), 숫자 1 추가, ' 수준으' 삭제 = 898 - 514 - 3*1770
-    expect(deltas["nvidia-vs-sk-hynix"]).toBe(-4926);
-    expect(deltas["samsung-display-vs-sk-hynix"]).toBe(-4926);
+    // '최대 50%' -> '상한 없음' = 2*1770 - (1222 + 1220) = 1098, 꼬리 '책정되어 있습니다' -> '봅니다' = -5*1770 - 514 = -9364
+    // 앞 회사 절: '기본급의'(4자) -> '연봉'(2자) = -3540 → -3540 + 1098 - 9364
+    expect(deltas["sk-hynix-vs-semes"]).toBe(-11806);
+    // 뒤 회사 절: '타깃' -> '연봉'(같은 폭), ' 수준으로' -> '으로' = -514 - 2*1770 → 1098 - 4054 - 9364
+    expect(deltas["nvidia-vs-sk-hynix"]).toBe(-12320);
+    expect(deltas["samsung-display-vs-sk-hynix"]).toBe(-12320);
     const outside = Object.values(SENTENCES).flatMap((s) =>
       [...s.after].filter((ch) => ch.codePointAt(0)! > 127 && !FONT.has(ch.codePointAt(0)!)),
     );

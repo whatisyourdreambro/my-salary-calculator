@@ -189,7 +189,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 200000,
   "lang": "ko",
-  "contentChars": 5450
+  "contentChars": 5414
  },
  {
   "slug": "comprehensive-income-tax",
@@ -5221,7 +5221,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6541
+  "contentChars": 6523
  },
  {
   "slug": "sk-ax-salary-2026",
@@ -5240,7 +5240,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4147
+  "contentChars": 4113
  },
  {
   "slug": "samsung-medison-salary-2026",
@@ -5283,7 +5283,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "deloitte-anjin-salary-2026",
   "title": "딜로이트 안진 연봉 — 어소시에이트부터 파트너까지",
-  "description": "딜로이트안진 1인당 평균 보수 1억1,510만원(금감원 제출 사업보고서 기준) — 빅4 중 어디쯤일까. 삼일·한영·삼정과의 비교, 수습 회계사 초봉 6~7천만원대, 연차별 통상 수준과 채용 확대 흐름까지 정리했다.",
+  "description": "딜로이트안진 1인당 평균 보수 1억1,510만원(금감원 제출 사업보고서 기준) — 빅4 중 어디쯤일까. 삼일·한영·삼정과의 비교, 수습 회계사 초봉 6~7천만원대, 연차별 인원과 채용 확대 흐름까지 정리했다.",
   "category": "연봉",
   "tags": [
    "딜로이트안진",
@@ -5297,7 +5297,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4026
+  "contentChars": 4131
  },
  {
   "slug": "hl-mando-salary-2026",
@@ -5320,8 +5320,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "cpa-salary-table-2026",
-  "title": "회계사 연봉 테이블 2026 — 빅4·로컬·연차별 총정리",
-  "description": "공인회계사 연차별 연봉 테이블 2026 총정리. 수습 1년차부터 파트너까지 단계별 연봉, 금감원 공시 기반 빅4(삼일·한영·삼정·안진) 평균 보수 비교, 신입 초임 인하 논의와 구직난까지 회계사 연봉의 모든 것.",
+  "title": "회계사 연봉 테이블 2026 — 빅4·수습·파트너 총정리",
+  "description": "회계사 연봉은 수습 6,000만~7,000만원대, 중간값 1억1,000만원, 빅4(삼일·삼정·한영·안진) 1인당 평균 1억1,510만~1억9,024만원입니다. 2026년 공시와 보도로 확인되는 금액만 모았습니다.",
   "category": "연봉",
   "tags": [
    "회계사 연봉",
@@ -5335,7 +5335,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5071
+  "contentChars": 5014
  },
  {
   "slug": "banker-starting-salary-2026",
@@ -5512,7 +5512,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11389
+  "contentChars": 11384
  },
  {
   "slug": "sk-hynix-ps-cash-vs-stock-scenarios-2026",
@@ -5532,7 +5532,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11443
+  "contentChars": 11429
  },
  {
   "slug": "samsung-bonus-treasury-stock-15-trillion-2026",
@@ -5552,7 +5552,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11656
+  "contentChars": 11657
  },
  {
   "slug": "samsung-vs-sk-hynix-stock-bonus-2026",
@@ -5593,6 +5593,6 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11995
+  "contentChars": 11971
  }
 ];
