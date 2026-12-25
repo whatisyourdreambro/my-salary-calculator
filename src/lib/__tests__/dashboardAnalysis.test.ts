@@ -43,9 +43,26 @@ describe("dashboard unknown inputs", () => {
   it("does not combine a rank from a different salary into a definitive score", () => {
     expect(calculateHealthScore({ ...complete, rank: { ...complete.rank!, annualSalary: 50_000_000 } }).score).toBeNull();
   });
+  // 손 계산: 순위 (50 − 상위 %) ÷ 2, 저축률 50% 이상 35점·10% 이상 14점, 상환 비율 20% 미만 25점·40% 미만 5점,
+  // 연 증가율 5% 초과 10.5점·3% 초과 6점
+  it("scores the saved example as worked out by hand: 15 + 35 + 25 + 10.5 = 85.5", () => {
+    expect(calculateSavingRate(complete)).toBe(50);
+    expect(calculateHealthScore(complete)).toEqual({ score: 86, rating: "참고 점수 높음", missing: [] });
+  });
+  it("scores a tight budget as worked out by hand: 0 + 14 + 5 + 6 = 25", () => {
+    const tight: StoredFinancialData = { ...complete,
+      salary: { ...complete.salary!, monthlyExpenses: 3_500_000 }, // 50만 ÷ 400만 = 12.5% → 13%
+      homeLoan: { monthlyPayment: 1_500_000, loanSuggestion: "" }, // 150만 ÷ 500만 = 30%
+      rank: { ...complete.rank!, rank: 60 },
+      futureSalary: { years: 5, finalSalary: 70_000_000, totalIncrease: 10_000_000 }, // 연 3.33%
+    };
+    expect(calculateSavingRate(tight)).toBe(13);
+    expect(calculateDTI(tight)).toBe(30);
+    expect(calculateHealthScore(tight)).toEqual({ score: 25, rating: "참고 점수 낮음", missing: [] });
+  });
   it("accepts a finite zero percentile rather than treating it as missing", () => {
     const outcome = calculateHealthScore({ ...complete, rank: { ...complete.rank!, rank: 0 } });
     expect(outcome.missing).toEqual([]);
-    expect(outcome.score).not.toBeNull();
+    expect(outcome.score).toBe(96); // 25 + 35 + 25 + 10.5 = 95.5
   });
 });

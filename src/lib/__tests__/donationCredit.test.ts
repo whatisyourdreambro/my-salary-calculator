@@ -8,6 +8,7 @@ import {
   calcDonationCredit2026,
   DONATION_CREDIT_2026,
 } from "../donationCredit";
+import { calculateYearEndTax, deriveAnnualSocialInsurance2026 } from "../yearEndTaxCalculator";
 
 const ZERO = {
   grossSalary: 50_000_000,
@@ -40,18 +41,29 @@ describe("calcDonationCredit2026 — 일반·특례 축 (15%·30%)", () => {
     expect(r.generalAxisCredit).toBe(2_100_000);
   });
 
-  it("연말정산 엔진(yearEndTaxCalculator 137-138행) 산식과 동일 수치", () => {
-    // 엔진: min(d, 1천만)×0.15 + max(0, d−1천만)×0.3 — 한도 미달 구간에서 일치해야 함
-    for (const d of [500_000, 5_000_000, 10_000_000, 12_000_000]) {
-      const engine = Math.round(
-        Math.min(d, 10_000_000) * 0.15 + Math.max(0, d - 10_000_000) * 0.3
-      );
+  it("연말정산 엔진(calculateYearEndTax)이 줄여 주는 결정세액과 같은 금액", () => {
+    // 총급여 1억은 산출세액이 넉넉하고 근로소득금액 한도에도 걸리지 않아, 결정세액 차이가 곧 기부금 세액공제다
+    const engineTax = (donation: number) => calculateYearEndTax({
+      grossSalary: 100_000_000, prepaidTax: 0, ...deriveAnnualSocialInsurance2026(100_000_000),
+      dependents: 1, disabledDependents: 0, seniorDependents: 0, housingSubscription: 0,
+      creditCard: 0, debitCardAndCash: 0, traditionalMarket: 0, publicTransport: 0,
+      children: 0, childTaxCreditEligibleChildren: 0, birthsOrAdoptions: 0, pensionSavings: 0, irp: 0,
+      lifeInsurance: 0, medicalExpenses: 0, educationExpenses: 0, donation, monthlyRent: 0,
+    }).determinedTax;
+    // 손 계산: 1천만원까지 15%, 넘는 200만원은 30%
+    for (const [d, credit] of [
+      [500_000, 75_000],
+      [5_000_000, 750_000],
+      [10_000_000, 1_500_000],
+      [12_000_000, 2_100_000],
+    ]) {
       const r = calcDonationCredit2026({
         ...ZERO,
         grossSalary: 100_000_000,
         statutory: d,
       });
-      expect(r.generalAxisCredit).toBe(engine);
+      expect(r.generalAxisCredit).toBe(credit);
+      expect(engineTax(0) - engineTax(d)).toBe(credit);
     }
   });
 
