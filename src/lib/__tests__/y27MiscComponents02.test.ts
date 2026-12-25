@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ChartRowLabel } from "@/components/FreelancerCalculator";
 import NumberStepper from "@/components/NumberStepper";
+import { calculateNetSalary2026 } from "@/lib/calculator";
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8").replace(/\r\n/g, "\n");
 
@@ -18,6 +19,10 @@ describe("홈 프리랜서 탭 차트 (misc-02, 2026-12-25)", () => {
     expect(render(240)).toContain('fill="white"');
     expect(render(3)).toContain('x="11"');
     for (const width of [3, 240]) expect(render(width)).toContain("실수령액 2,901,000원");
+  });
+
+  it("가장 긴 막대(실수령액)가 차트 폭을 채운다 — 자동 눈금이면 휴대폰에서 금액이 막대 밖으로 나가 잘린다", () => {
+    expect(read("src/components/FreelancerCalculator.tsx")).toContain('<XAxis type="number" domain={[0, "dataMax"]} hide />');
   });
 
   it("차트 칸 높이는 그대로다 — 아래 광고 자리가 움직이지 않는다", () => {
@@ -40,6 +45,12 @@ describe("시급·주급 표 시뮬레이터 (misc-02, 2026-12-25)", () => {
   const src = read("src/components/InteractiveTable.tsx");
   it("부양가족 1명이 본인이라는 것을 밝히고 한 줄을 넘기지 않는다", () => {
     expect(src).toMatch(/className="whitespace-nowrap [^"]+">\n 부양가족 \(본인 포함\)\n/);
+  });
+  it("공제가 0원인 조건(주급 10만원·비과세 월 100만원)이 실제로 있고, 그때 비율을 0 으로 나누지 않는다", () => {
+    const settings = { isSmeYouth: false, disabledDependents: 0, seniorDependents: 0 };
+    expect(calculateNetSalary2026(100_000 * 52, 1_000_000 * 12, 1, 0, settings).totalDeduction).toBe(0);
+    expect(src).toContain("totalDeductions > 0 ?");
+    expect(src.match(/\/ totalDeductions/g)).toHaveLength(1);
   });
   it("차트 막대 색이 상세 공제 내역의 같은 항목 색과 같다", () => {
     for (const [name, color] of [["국민연금", "#0145F2"], ["고용보험", "#A8BCCD"], ["소득세", "#3D5E78"]]) {
