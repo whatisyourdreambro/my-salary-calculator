@@ -37,7 +37,7 @@ describe("회사 자료", () => {
       expect(get(id).benefits.filter((b) => (b.value ?? 0) > 0), id).toEqual([]);
       expect(get(id).incentiveCard, id).toEqual({ sub: "연봉 대비 추정" });
       expect(get(id).workLife.vacation.days, id).toBe(15);
-      expect(get(id).lastUpdated, id).toBe("2026-12-25");
+      expect((get(id).lastUpdated ?? "") >= "2026-12-25", id).toBe(true); // 새해 요율로 다시 계산된 회사는 2027-01-01
     }
     // 원격근무를 쓰는 직원이 넷 중 하나인 현대차만 혼합형
     expect(IDS.filter((id) => get(id).workLife.remoteWork.policy !== "office")).toEqual(["hyundai"]);
