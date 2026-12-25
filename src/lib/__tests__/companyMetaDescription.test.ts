@@ -82,8 +82,10 @@ const pre = preGateSnapshot as {
  *  sk-innovation: 바로 아래 DART 배지(+20.3%)와 반대로 읽히던 근거 없는 '2024년(1억6,800만원) 대비 하락' 문장 삭제
  *  (더 짧은 note, N2-data-03 data-b04-M01, 2026-11-18 — companyFactFixesN2a.test.ts 가 새 note 를 고정).
  *  hyundai: 남 평균 1억3,100만 -> DART 값 1억3,200만, kepco: 내부 작업 말 삭제(2026-12-25 — y27Codata05CompanyFacts.test.ts 가 고정).
- *  lgensol: '낮아졌다가 회복 중' -> '낮아졌다'(사업보고서 2023년 1억2,300만 · 2024년 1억1,800만 · 2025년 1억1,200만, 2026-12-25). */
-const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", "sk-innovation", "hyundai", "kepco", "lgensol"];
+ *  lgensol: '낮아졌다가 회복 중' -> '낮아졌다'(사업보고서 2023년 1억2,300만 · 2024년 1억1,800만 · 2025년 1억1,200만, 2026-12-25).
+ *  hd-hyundai-heavy: 보고서에 없는 '법인 재산정 기준'·'전년 대비 급등' 삭제, 2019년 분할 설립 사실로 바꿈(2026-12-25 — y27Top6CompanyFacts.test.ts).
+ *  hyundai 는 출처도 보도 인용에서 사업보고서 원문으로, 근속 15.7년 -> 15.8년(아래 출처 목록에도 있다). */
+const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", "sk-innovation", "hyundai", "kepco", "lgensol", "hd-hyundai-heavy"];
 /** 고정본 뒤 수기 공시 카드의 헤드라인·출처·note 를 원문 값으로 바로잡은 회사 — 적용 전 카드 바이트 대조에서만 뺀다
  *  (적용 후 '출처 줄 글자 수 ≤ 종전' 검사는 그대로 받는다). 고친 값은 companyFixes1030.test.ts(db-insurance)·
  *  companyFixes1102.test.ts(meritz-fire)가 고정한다. 고정본 bd68d860 은 재생성하지 않는다.
@@ -97,8 +99,8 @@ const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", 
  *  ibk: 근속을 평균과 같은 전 직원 기준(15.5년)으로, note 는 은행연합회·알리오 두 공시의 집계 범위 차이로 바로잡음(2026-12-25).
  *  nh-securities: 부문별 가중 근사치 1억8,500만 -> 사업보고서 합계 행 1억8,400만원(2026-12-25). 아래 네 줄은 y27Top4BankFacts.test.ts 가 고정한다. */
 const DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "hyosung-heavy", "hyosung-tnc", "st-pharm", "gs-enc", "hmm", "deloitte-anjin", "hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "ibk", "nh-securities"];
-/** 위 목록 가운데 출처 문구까지 바뀐 회사 — FAQ 출처 대조는 이 아홉 곳만 뺀다(나머지 다섯 곳은 숫자만 바뀌었다) */
-const DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "deloitte-anjin", "hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "ibk", "nh-securities"];
+/** 위 두 목록 가운데 출처 문구까지 바뀐 회사 — FAQ 출처 대조는 이 열 곳만 뺀다(나머지는 숫자나 note 만 바뀌었다) */
+const DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "deloitte-anjin", "hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "ibk", "nh-securities", "hyundai"];
 /** 고정본(58b8876d 출력) 뒤 운영자 승인으로 <title> 을 바꾼 회사 — 이 회사만 새 제목을 기대하고, 나머지 전 회사는
  *  고정본과 바이트 동일해야 한다. 2026-11-01 승인 목록 8번(B34):
  *  - kotra: 검색 표기 '코트라' + 자체 추정 수치 생략(titleName·titleFigures — 신입 추정이 알리오 2025 결산 초임보다 높다)
@@ -133,9 +135,9 @@ const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   "hd-hyundai-oilbank": "HD현대오일뱅크 연봉 2026 — 신입 7,250만원~시니어 1억 1,850만원 직급별 연봉표 | 머니샐러리",
   "lotte-mart": "롯데마트 연봉 2026 — 신입 5,050만원~시니어 7,700만원 직급별 연봉표 | 머니샐러리",
   // 2026-12-25 자동차·조선·건설 묶음 — 실제로 지급된 성과급과 회사가 밝힌 평균에 맞춤(y27PayTablesC.test.ts)
-  kia: "기아 연봉 2026 — 신입 9,400만원~시니어 1억 2,400만원 직급별 연봉표 | 머니샐러리",
+  kia: "기아 연봉 2026 — 신입 9,000만원~시니어 1억 2,300만원 직급별 연봉표 | 머니샐러리",
   "hyundai-mobis": "현대모비스 연봉 2026 — 신입 8,900만원~시니어 1억 2,200만원 직급별 연봉표 | 머니샐러리",
-  "hd-hyundai-heavy": "HD현대중공업 연봉 2026 — 신입 6,800만원~시니어 1억 600만원 직급별 연봉표 | 머니샐러리",
+  "hd-hyundai-heavy": "HD현대중공업 연봉 2026 — 신입 7,000만원~시니어 9,300만원 직급별 연봉표 | 머니샐러리",
   "samsung-heavy": "삼성중공업 연봉 2026 — 신입 6,800만원~시니어 1억 750만원 직급별 연봉표 | 머니샐러리",
   "hyundai-enc": "현대건설 연봉 2026 — 신입 6,250만원~시니어 9,950만원 직급별 연봉표 | 머니샐러리",
   "hyundai-engineering": "현대엔지니어링 연봉 2026 — 신입 5,800만원~시니어 9,200만원 직급별 연봉표 | 머니샐러리",
@@ -145,6 +147,8 @@ const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   "dl-enc": "DL이앤씨 연봉 2026 — 신입 6,400만원~시니어 8,500만원 직급별 연봉표 | 머니샐러리",
   "posco-enc": "포스코이앤씨 연봉 2026 — 신입 6,500만원~시니어 8,650만원 직급별 연봉표 | 머니샐러리",
   hyundai: "현대자동차 연봉 2026 — 신입 8,800만원~시니어 1억 2,400만원 직급별 연봉표 | 머니샐러리",
+  // 2026-12-25 방문이 많은 쪽 다시 확인 — 교육부가 밝힌 초봉과 사무직 공시 평균에 맞춤(y27Top6CompanyFacts.test.ts)
+  kai: "한국항공우주산업 연봉 2026 — 신입 7,000만원~시니어 1억 200만원 직급별 연봉표 | 머니샐러리",
 };
 /** 제목 금액은 그대로이고 설명 속 금액만 바로잡은 회사(2026-12-25) — 은행 다섯 곳은 책임급(은행연합회 직급별 공시), 산업은행·국민건강보험공단은 신입(알리오 공시 초임) */
 // 삼성 네 곳은 금액은 그대로이고 데이터 날짜(설명 꼬리 '2026년 12월 업데이트')만 달라졌다 — y27Top1SamsungFacts.test.ts
@@ -155,7 +159,7 @@ const nameChangeLead = (c: CompanyProfile) =>
   c.nameChange ? `${c.nameChange.changedAt} ${c.name.ko}에서 상호 변경. ` : "";
 const SUFFIX_RE = / 공시 평균연봉 (.+)\((\d{4}) 사업연도\)\.$/;
 /** 금액은 그대로이고 데이터 날짜(적용 전 설명 꼬리의 'N월 업데이트')만 달라진 회사 — 2026-12-25 복지·근무 형태·장단점을 공시와 회사 안내로 다시 적은 다섯 곳(y27Top2CompanyFacts.test.ts · nh-securities 는 y27Top4BankFacts.test.ts) */
-const DATA_DATE_ONLY: ReadonlySet<string> = new Set(["kt", "skt", "sk-cc", "wonik-ips", "nh-securities"]);
+const DATA_DATE_ONLY: ReadonlySet<string> = new Set(["kt", "skt", "sk-cc", "wonik-ips", "nh-securities", "samsung-seoul-hospital"]);
 const INJECTED_SOURCE_SAMPLE = "금융감독원 전자공시(DART) 사업보고서(2025 사업연도) '직원 등의 현황'";
 
 // base64 표기 — 고정본에 긴 hex 열을 두지 않는다(DART 키 커밋 전 40자리 hex 스캔 게이트 오탐 방지)

@@ -51,6 +51,9 @@ export default function CompanyCareerLevels({ company }: Props) {
     .reduce((sum, s) => sum + (s.description?.length ?? 0), 0);
   const labelWrap = notesLength > 1000 ? "whitespace-nowrap" : "break-keep sm:whitespace-nowrap";
 
+  // 현대자동차의 사무·연구직 칸은 회사 지속가능성보고서에 실린 평균이라 '추정치·공식 수치 아님'이 틀린 말이 된다(2026-12-25)
+  const isHyundai = company.id === "hyundai";
+
   return (
     <section className="page-width py-12" aria-labelledby="career-levels-heading">
       <div className="mb-8 max-w-3xl">
@@ -92,7 +95,7 @@ export default function CompanyCareerLevels({ company }: Props) {
             {company.name.ko}의 직급별 세부 연봉표입니다. 직급 체계와 호칭,
             연차별 인상 구조는 회사마다 다르며, 아래 표는 공개 자료·보도값을
             기반으로 정리한 직급별 base(계약 연봉)와 영끌(평균 총보상)
-            추정치입니다.
+            {isHyundai ? " 금액입니다." : " 추정치입니다."}
           </p>
         )}
         {hasBasisGap && (
@@ -303,14 +306,21 @@ export default function CompanyCareerLevels({ company }: Props) {
             </ul>
           ) : (
             <ul className="space-y-1 list-disc list-inside">
-              <li>
-                직급별 연봉은 공개 자료·보도값 기반 <strong>추정치</strong>이며,
-                회사 공식 발표 수치가 아님.
-              </li>
+              {isHyundai ? (
+                <li>
+                  사무·연구직은 <strong>회사 보고서의 2025년 평균</strong>,
+                  생산직은 2023년 보도값.
+                </li>
+              ) : (
+                <li>
+                  직급별 연봉은 공개 자료·보도값 기반 <strong>추정치</strong>이며,
+                  회사 공식 발표 수치가 아님.
+                </li>
+              )}
               <li>
                 <strong>base(계약 연봉)</strong>는 회사와 체결한 연 단위 기본
                 급여, <strong>영끌(평균)</strong>은 base + 평균 성과급·수당 합산
-                추정치.
+                {isHyundai ? " 금액." : " 추정치."}
               </li>
               <li>
                 실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.

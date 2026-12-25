@@ -16,17 +16,17 @@ const base = (id: string, k: (typeof LEVELS)[number]) => get(id).salary[k].base 
 const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
 const TABLES: [string, number[]][] = [
-  ["hyundai", [8800, 10000, 12400, 15500, 30000]],
-  ["kia", [9400, 10500, 12400, 15500, 36000]],
+  ["hyundai", [8800, 10000, 12400, 15500, 56300]],
+  ["kia", [9000, 10200, 12300, 15500, 44600]],
   ["hyundai-mobis", [8900, 10100, 12200, 14600, 33000]],
-  ["hd-hyundai-heavy", [6800, 8200, 10600, 13500, 25000]],
+  ["hd-hyundai-heavy", [7000, 7950, 9300, 12400, 42300]],
   ["samsung-heavy", [6800, 8400, 10750, 13900, 29500]],
-  ["hyundai-enc", [6250, 7700, 9950, 12400, 28000]],
+  ["hyundai-enc", [6250, 7700, 9950, 12400, 34800]],
   ["hyundai-engineering", [5800, 7050, 9200, 11800, 27500]],
   ["hdc-hyundai", [5350, 6600, 8600, 10950, 26000]],
   ["daewoo-enc", [5400, 6600, 8600, 10900, 25000]],
   ["gs-enc", [6400, 7200, 8500, 10100, 28000]],
-  ["dl-enc", [6400, 7200, 8500, 10100, 27000]],
+  ["dl-enc", [6400, 7200, 8500, 10100, 32500]],
   ["posco-enc", [6500, 7300, 8650, 10250, 27500]],
 ];
 
@@ -129,10 +129,9 @@ describe("직급별 연봉표 — 건설·자동차·조선 12개사", () => {
     }
   });
 
-  it("기본급 다섯 개가 같은 회사 안내는 그대로다", () => {
-    expect(getSalaryGroupPeers(get("hyundai")).map((c) => c.id)).toEqual(["samsung-biologics"]);
-    expect(getSalaryGroupPeers(get("hd-hyundai-heavy")).map((c) => c.id)).toEqual(["hankook-tire"]);
-    for (const [id] of TABLES) if (id !== "hyundai" && id !== "hd-hyundai-heavy") expect(getSalaryGroupPeers(get(id)), id).toEqual([]);
+  it("기본급 다섯 개가 다른 회사와 똑같은 곳은 없다", () => {
+    // 현대차·삼성바이오로직스, HD현대중공업·한국타이어는 추정 기본급이 우연히 같았다 — 회사 보고서의 책임급·관리직 평균에 맞춰 갈라졌다(2026-12-25)
+    for (const [id] of TABLES) expect(getSalaryGroupPeers(get(id)), id).toEqual([]);
   });
 
   it("업종·직업 문답의 현대차·기아 신입 금액(9,000만원 안팎)이 두 회사 표와 5% 안에서 맞는다", () => {

@@ -709,9 +709,10 @@ export const BONUS_PROFILES: CompanyBonusProfile[] = [
       {
         year: 2025,
         scheme: "연말 성과급",
-        percentOfBase: 600,
-        note: "2025 연말 — 통합 HD현대중공업. 2026년 2월 추가분을 더해 800% 전후로 발표",
-        source: "2025년 12월 연말 성과급 보도 (아주경제·ZDNet)",
+        percentOfBase: 638,
+        // 파이낸셜뉴스 2025-12-30 https://www.fnnews.com/news/202512301745275677 · 대한경제 2026-02-09 https://www.dnews.co.kr/uhtml/view.jsp?idxno=202602091543476930292
+        note: "2025 연말 (옛 HD현대미포 559%). 2026년 2월 추가분까지 600~800%",
+        source: "파이낸셜뉴스 2025-12-30, 대한경제 2026-02-09",
       },
       {
         year: 2025,
@@ -720,7 +721,7 @@ export const BONUS_PROFILES: CompanyBonusProfile[] = [
         percentOfBase: 837,
         // 연말 837% 뒤 추가분이 붙어 상한 1,000%: 대한경제 2026-02-09 https://www.dnews.co.kr/uhtml/view.jsp?idxno=202602091543476930292
         note: "2025 연말. 2026년 2월 상한 1,000%로 발표",
-        source: "2025년 12월 연말 성과급 보도 (아주경제·ZDNet)",
+        source: "파이낸셜뉴스 2025-12-30, 대한경제 2026-02-09",
       },
     ],
   },

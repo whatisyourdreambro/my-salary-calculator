@@ -126,21 +126,26 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  industry: "Construction",
  tier: "conglomerate",
  logo: "🏗️",
- description: "We Build Tomorrow. 대한민국 건설의 역사.",
+ description: "2026년 시공능력평가 2위. 공시 평균 연봉 1억 1,200만원.",
  // 2026-12-25: 인센티브(연봉의 18~27%)를 보도된 지급률에 맞춰 낮췄다. 2026년은 기본급의 7.8%(전 직군 평균)+격려금 150만원
  //   https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=05530086645421368 · 2024년은 회사 관계자가 '예년에는 연봉의 15~18%, 올해도 비슷한 수준'이라고 했다
  //   https://www.youthdaily.co.kr/news/article.html?no=146907 · 별도 기준 적자였던 2024년 실적분(2025년 지급)은 보도를 찾지 못해 두 해를 평균했다(12.2%+75만원).
  //   base 는 그대로. 근속 13.8년 추정이 1억4,300만 → 1억2,600만원이 되어 공시 평균 1억1,200만원에 가까워졌다.
+ //   리드 1억2,400만원은 회사가 밝힌 2025년 관리직(책임매니저) 평균 남 1억2,922만·여 1억766만원 사이다(2026 지속가능경영보고서 146쪽). 임원 합계 3억4,800만원 = 2025년 사업보고서 미등기임원 1인평균(76명).
+ //   https://kind.krx.co.kr/external/2026/07/31/000534/20260729002750/2026_HDEC_Sustainability_Report_K.pdf
  salary: {
  entry: { base: 55000000, incentive: { target: 15, max: 30, avgAmount: 7500000 } },
  junior: { base: 68000000, incentive: { target: 15, max: 30, avgAmount: 9000000 } },
  senior: { base: 88000000, incentive: { target: 15, max: 30, avgAmount: 11500000 } },
  lead: { base: 110000000, incentive: { target: 15, max: 30, avgAmount: 14000000 } },
- executive: { base: 200000000, incentive: { target: 30, max: 60, avgAmount: 80000000 } },
+ executive: { base: 200000000, incentive: { target: 60, max: 80, avgAmount: 148000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 50 }, vacation: { days: 15, usageRate: 60 }, remoteWork: { policy: "office", description: "현장 근무 필수" } },
- benefits: [{ category: "financial", title: "해외수당", description: "해외 근무 시 1.5배", value: 20000000 }, { category: "health", title: "건강검진", description: "가족 포함", value: 1000000 }],
- culture: { score: 7.5, keywords: ["현장", "해외"], pros: ["시공능력 2위", "해외 근무 기회 (목돈 마련)", "높은 연봉"], cons: ["강한 위계 문화", "잦은 회식", "거친 현장 분위기"] },
+ incentiveCard: { sub: "연봉 대비 추정" }, // 회사가 밝힌 상한이 아니라 보도된 지급에서 셈한 추정이다(2026-12-25)
+ // 근무·복지: 같은 보고서 101~102쪽(본인·배우자 검진, 격주 금요일 단축근무), 차량 할인은 아시아타임즈 2026-11-01 https://cp.news.search.daum.net/p/183713037
+ //   남성 육아휴직 사용률은 2025년 값(아시아타임즈 2026-10-29 https://cp.news.search.daum.net/p/183621429). 근거 없던 '해외수당 1.5배(연 2,000만원)'와 '잦은 회식'·'거친 현장 분위기'·'강한 위계 문화'는 뺐다(2026-12-25).
+ workLife: { weeklyHours: { contract: 40, real: 50 }, vacation: { days: 15, usageRate: 60 }, remoteWork: { policy: "office", description: "본사·현장 근무" } },
+ benefits: [{ category: "lifestyle", title: "차량 할인", description: "현대차·기아 13~30%" }, { category: "health", title: "건강검진", description: "본인·배우자" }],
+ culture: { score: 7.5, keywords: ["현장", "해외"], pros: ["시공능력 2위", "해외 근무 기회", "격주 금요일 단축근무"], cons: ["지방·해외 현장 근무", "사업부별 성과급 차이", "남성 육아휴직 사용률 7.3% (2025년)"] },
  lastUpdated: "2026-12-25",
  },
  {

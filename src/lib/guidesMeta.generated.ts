@@ -5374,7 +5374,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4651
+  "contentChars": 4659
  },
  {
   "slug": "public-company-salary-ranking-2026",
