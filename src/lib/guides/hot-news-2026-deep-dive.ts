@@ -652,7 +652,7 @@ const childSupport100 = `
 <p class="lead">아동수당 — 만 0~9세 자녀에게 월 10만원, 매월 25일 지급. 부모 소득 무관. 자녀 1명 기준 연 120만원, 비수도권 가산.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 아동수당</h2>
 <ul class="space-y-2 mt-4">
-<li>· 대상: 만 0~9세 모든 아동 (출생~만 10세 생일 전월)</li>
+<li>· 대상: 만 0~9세 아동 (출생~만 10세 생일 전월)</li>
 <li>· 금액: 월 10만~12만원</li>
 <li>· 지급일: 매월 25일</li>
 <li>· 소득 무관 보편 지급</li>
@@ -696,7 +696,7 @@ const childcareSupport = `
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 단계별 지원</h2>
 <ul class="space-y-2 mt-4">
 <li>· <strong>0~1세</strong>: 부모급여 월 100만원/50만원 + 아동수당 10만원</li>
-<li>· <strong>2~9세</strong>: 아동수당 월 10만원(2027년 만 10세 미만, 비수도권·인구감소지역은 추가 지급) + 어린이집을 다니면 0~5세반 보육료 지원(소득 무관)</li>
+<li>· <strong>2~9세</strong>: 아동수당 월 10만원(2027년 만 10세 미만, 비수도권·인구감소지역은 추가) + 어린이집을 다니면 0~5세반 보육료 지원(소득 무관)</li>
 <li>· <strong>초등</strong>: 초등 돌봄교실 + 방학 돌봄</li>
 <li>· <strong>중·고등</strong>: 자녀세액공제 + 학자금</li>
 <li>· <strong>대학</strong>: 청년주택드림 + 학자금 대출</li>

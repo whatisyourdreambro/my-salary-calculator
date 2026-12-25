@@ -1505,7 +1505,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-28",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2526
+  "contentChars": 2523
  },
  {
   "slug": "tax-refund-mistakes-2026",
@@ -3707,7 +3707,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "career-gap-rehire-benefit-2026",
   "title": "경력단절 후 재취업 — 정부지원 4가지 + 중소기업 감면",
-  "description": "중소기업 취업 소득세 70~90% 감면 + 직업훈련 500만원 + 새일센터 취업 연계. 고용촉진장려금은 회사가 받음.",
+  "description": "중소기업 취업 소득세 70~90% 감면 + 직업훈련 500만원 + 새일센터 연계. 고용촉진장려금은 회사가 받음.",
   "category": "커리어",
   "tags": [
    "경력단절",
@@ -3720,7 +3720,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 677
+  "contentChars": 674
  },
  {
   "slug": "tax-free-meal-commute-2026",
@@ -4523,7 +4523,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 703
+  "contentChars": 700
  },
  {
   "slug": "basic-pension-65-2026",
@@ -4577,7 +4577,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1048
+  "contentChars": 1045
  },
  {
   "slug": "elder-care-insurance-2026",
