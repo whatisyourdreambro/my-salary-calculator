@@ -1714,7 +1714,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "samsung-employee-rsu-stock",
   "title": "삼성전자 직원 자사주: 주가 +30%일 때 내 자산은? 💼",
-  "description": "우리사주조합·매입대출·임원 RSU까지. 연봉별 자사주 계산과 주가 변동 시 평가액.",
+  "description": "OPI 자사주 선택·RSA·PSU까지. 연봉별 자사주 계산과 주가 변동 시 평가액.",
   "category": "주식",
   "tags": [
    "삼성전자",
@@ -1727,7 +1727,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4320
+  "contentChars": 4214
  },
  {
   "slug": "sk-hynix-stock-2026",
@@ -2105,7 +2105,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "chip-rsu-stock-tax-2026",
   "title": "반도체 우리사주·RSU·자사주 절세 통합 가이드 2026 💼",
-  "description": "우리사주 청약, 매입대출, 임원 RSU, 일반 자사주 매도까지. 매수·매도 시점별 세금과 4가지 절세 원칙.",
+  "description": "우리사주 청약, 성과급 자사주, RSA·PSU, 매도 세금까지. 매수·매도 시점별 세금과 4가지 절세 원칙.",
   "category": "주식",
   "tags": [
    "우리사주",
@@ -2120,7 +2120,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5895
+  "contentChars": 5802
  },
  {
   "slug": "year-end-tax-refund-secrets-2026",

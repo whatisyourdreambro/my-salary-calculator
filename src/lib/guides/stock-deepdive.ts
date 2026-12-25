@@ -98,23 +98,23 @@ ${DISCLAIMER_HTML}
 const samsungEmployeeRsu = `
 <p class="lead">
  삼성전자 직원에게 주가는 단순한 관심사가 아닌 본인 자산의 큰 축입니다.
- 우리사주조합, 자사주 매입제도(ESPP 형식), 그리고 임원/특정 직군에 부여되는 양도제한조건부주식(RSU) 모두 주가 변동에 직접 연동되기 때문입니다.
+ OPI로 고르는 자사주, 양도제한주식(RSA), 성과연동주식(PSU)의 가치가 모두 주가에 따라 달라지기 때문입니다.
  이 글은 연봉 예시 세 가지로, 주가가 오르거나 내릴 때 자사주 평가액이 얼마가 되는지 계산합니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🏢 삼성전자 자사주 제도 한눈에 보기</h2>
 <div class="grid md:grid-cols-3 gap-4 mt-6">
  <div class="bg-card p-5 rounded-xl border border-border">
-  <h4 class="font-bold mb-2">① 우리사주조합</h4>
-  <p class="text-sm text-muted-foreground">신주 발행 시 시장가보다 낮은 가격으로 우선 청약. 1년 의무 보호예수.</p>
+  <h4 class="font-bold mb-2">① OPI 자사주</h4>
+  <p class="text-sm text-muted-foreground">OPI의 0~50%를 선택. 1년 보유하면 15% 추가.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">
-  <h4 class="font-bold mb-2">② 우리사주 매입대출</h4>
-  <p class="text-sm text-muted-foreground">회사가 이자 일부 보전. 자기자본 부족분을 대출로 메워 청약 가능.</p>
+  <h4 class="font-bold mb-2">② 양도제한주식</h4>
+  <p class="text-sm text-muted-foreground">RSA. OPI 일부를 주식으로 받고 1년(임원 2년) 매도 제한.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">
-  <h4 class="font-bold mb-2">③ 임원 RSU/스톡옵션</h4>
-  <p class="text-sm text-muted-foreground">상무 이상 일부 직군. 일정 베스팅 기간 후 부여. 근로소득세 적용.</p>
+  <h4 class="font-bold mb-2">③ 성과연동주식</h4>
+  <p class="text-sm text-muted-foreground">PSU. 12만 8,322명에게 부여. 2028년 10월부터 지급.</p>
  </div>
 </div>
 
@@ -169,33 +169,33 @@ const samsungEmployeeRsu = `
  </table>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">⚖️ 우리사주 매입의 3가지 함정</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">⚖️ 자사주로 받을 때 3가지 함정</h2>
 
 <h3 class="text-xl font-bold mt-8 mb-3">함정 1. 자산 집중 리스크</h3>
 <p>
  회사에서 받는 월급, 그리고 자사주가 모두 같은 기업의 운명에 묶입니다.
  회사가 어려워지면 월급도 자산도 동시에 흔들립니다.
- 분산 투자 원칙상 자사주 비중은 <strong>금융자산의 20% 이내</strong>로 제한하는 것이 일반적인 권고입니다.
+ 자사주가 <strong>금융자산에서 차지하는 비중</strong>을 미리 정해 두세요.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">함정 2. 보호예수 기간 동안의 기회비용</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">함정 2. 매도 제한 기간의 기회비용</h3>
 <p>
- 우리사주는 통상 1년 의무 보호예수가 적용됩니다.
- 이 기간 동안 주가가 하락하면 매도할 수 없고, 다른 종목으로 갈아탈 기회도 잃습니다.
- 청약 직전에 시장 상황을 점검하는 습관이 필요합니다.
+ RSA는 1년(임원 2년) 동안 팔 수 없습니다.
+ 이 기간 동안 주가가 하락해도 매도할 수 없고, 다른 종목으로 갈아탈 기회도 잃습니다.
+ 1년 안에 쓸 돈이라면 현금으로 받는 편이 낫습니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">함정 3. 매입대출 이자의 실효 부담</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">함정 3. 15% 추가 지급의 손익</h3>
 <p>
- 매입대출을 활용해 청약 규모를 키우는 직원이 많지만, 회사 보전 후에도 본인 부담 이자가 남습니다.
- 주가 상승률이 본인 부담 이자율보다 낮으면 실질 수익률은 마이너스가 될 수 있습니다.
+ 추가분도 주식이라면, 1년 뒤 주가가 약 13% 떨어질 때 현금으로 받은 것과 같아집니다.
+ 그보다 더 떨어지면 현금으로 받는 쪽이 낫습니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">🎯 직급별 추천 전략</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">🎯 고르기 전에 확인할 것</h2>
 <ul class="space-y-3 mt-4">
- <li><strong>사원~대리:</strong> 청약 한도의 50% 정도만 매입, 나머지는 ETF·연금저축으로 분산.</li>
- <li><strong>책임~수석:</strong> 비중 관리가 핵심. 자사주 평가액이 금융자산의 25% 초과 시 일부 매도 검토.</li>
- <li><strong>임원/RSU 부여 대상:</strong> 베스팅 직후 일부 매도(20~30%)로 분산 + 잔여분 장기 보유.</li>
+ <li><strong>1년 안에 쓸 돈:</strong> 전세금이나 대출 상환이 있으면 현금 비율을 높입니다.</li>
+ <li><strong>세금 낼 돈:</strong> 주식으로 받아도 받는 때의 시가로 근로소득세를 냅니다.</li>
+ <li><strong>팔 때:</strong> 소액주주가 장내에서 판 차익에는 양도세가 없습니다.</li>
 </ul>
 
 ${DISCLAIMER_HTML}
@@ -204,7 +204,7 @@ ${DISCLAIMER_HTML}
  <p class="font-bold text-primary mb-2">🛠 함께 사용하면 좋은 도구</p>
  <ul class="space-y-1 text-sm">
   <li>· <a href="/salary-db" class="text-primary underline">기업별 연봉 DB</a> — 삼성전자 직급별 평균 연봉</li>
-  <li>· <a href="/calc" class="text-primary underline">계산기 모음</a> — 자사주 매도 시 양도소득세 계산</li>
+  <li>· <a href="/calc/samsung-bonus" class="text-primary underline">성과급 계산기</a> — OPI 자사주 선택 계산</li>
   <li>· <a href="/fire-calculator" class="text-primary underline">FIRE 계산기</a> — 자사주 포함 자산 기반 은퇴 시뮬레이션</li>
  </ul>
 </div>
@@ -805,7 +805,7 @@ export const stockDeepdiveGuides = [
  {
   slug: "samsung-employee-rsu-stock",
   title: "삼성전자 직원 자사주: 주가 +30%일 때 내 자산은? 💼",
-  description: "우리사주조합·매입대출·임원 RSU까지. 연봉별 자사주 계산과 주가 변동 시 평가액.",
+  description: "OPI 자사주 선택·RSA·PSU까지. 연봉별 자사주 계산과 주가 변동 시 평가액.",
   category: "주식",
   tags: ["삼성전자", "우리사주", "RSU", "직원", "자산관리"],
   level: "중급" as const,

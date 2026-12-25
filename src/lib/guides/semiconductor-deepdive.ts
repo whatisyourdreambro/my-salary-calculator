@@ -844,9 +844,9 @@ ${DISCLAIMER_HTML}
 
 const chipRsuStockTax2026 = `
 <p class="lead">
- 반도체 대기업 직원의 자산 구성에서 우리사주·자사주 매입 비중은 30%를 넘는 경우가 흔합니다.
+ 반도체 대기업 직원은 월급과 성과급, 자사주가 한 회사에 몰리기 쉽습니다.
  매입 시점과 매도 시점의 세금 처리를 잘못하면 같은 보유 기간에도 실효 수익률이 크게 달라집니다.
- 본 가이드는 우리사주·매입대출·임원 RSU·자사주 매도 시 세금까지 직장인 관점에서 통합 정리합니다.
+ 이 글은 우리사주·성과급 자사주·RSA와 PSU·매도 시 세금까지 직장인 관점에서 정리합니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📚 4가지 자사주 제도 한눈에</h2>
@@ -858,14 +858,14 @@ const chipRsuStockTax2026 = `
   <p class="text-xs"><strong>세무:</strong> 청약 차익은 근로소득 비과세. 매도 시점에 양도소득세 적용 가능성.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">
-  <h4 class="font-bold mb-2">② 우리사주 매입대출</h4>
-  <p class="text-sm text-muted-foreground mb-2">회사가 이자 일부 보전. 본인 부담 이자는 비용 처리 불가.</p>
-  <p class="text-xs"><strong>세무:</strong> 회사 보전 이자는 근로소득에 합산되어 과세.</p>
+  <h4 class="font-bold mb-2">② 성과급 자사주</h4>
+  <p class="text-sm text-muted-foreground mb-2">삼성전자 OPI의 0~50%, SK하이닉스 PS의 30%.</p>
+  <p class="text-xs"><strong>세무:</strong> 받을 때 시가로 근로소득 과세.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-primary">
-  <h4 class="font-bold mb-2">③ 임원 RSU (양도제한조건부주식)</h4>
-  <p class="text-sm text-muted-foreground mb-2">상무 이상 일부 직군. 베스팅 기간 후 부여. 베스팅 시점에 시가 기준 근로소득 과세.</p>
-  <p class="text-xs"><strong>세무:</strong> 베스팅 시점 가치 = 근로소득 과세. 이후 양도 차익은 별도 양도소득세.</p>
+  <h4 class="font-bold mb-2">③ RSA·PSU (조건부 주식)</h4>
+  <p class="text-sm text-muted-foreground mb-2">삼성전자 RSA는 5만 1,647명 대상. 1년(임원 2년) 매도 제한.</p>
+  <p class="text-xs"><strong>세무:</strong> 받는 시점 시가 = 근로소득 과세. 이후 장내 차익은 소액주주 비과세.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">
   <h4 class="font-bold mb-2">④ 일반 자사주 직접 매수</h4>
@@ -909,9 +909,9 @@ const chipRsuStockTax2026 = `
     <td class="p-3 font-bold text-amber-700">6,615만원</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">임원 RSU 매도</td>
-    <td class="p-3">베스팅 시 근로소득 과세 + 매도 시 양도세 가능</td>
-    <td class="p-3">6,300만원~ (개인 누진세율 의존)</td>
+    <td class="p-3">RSA·PSU 매도</td>
+    <td class="p-3">받을 때 근로소득 과세, 대주주 아니면 매도 비과세</td>
+    <td class="p-3">받을 때 세율에 따라 다름</td>
    </tr>
   </tbody>
  </table>
@@ -923,10 +923,10 @@ const chipRsuStockTax2026 = `
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 매수·매도 시점 결정 4원칙</h2>
 
-<h3 class="text-xl font-bold mt-8 mb-3">원칙 1. 우리사주 청약은 시장가 -할인폭이 본인 부담 이자보다 클 때만</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">원칙 1. 대출로 청약할 때는 할인폭이 이자보다 클 때만</h3>
 <p>
- 회사가 보전해주는 이자 외에 본인이 부담하는 이자가 시장가 대비 할인폭보다 크면, 청약 자체가 손해가 됩니다.
- 청약 직전에 본인 부담 이자율과 청약 할인율을 명확히 계산.
+ 빌린 돈으로 청약하면 1년 동안 낼 이자가 시장가 대비 할인폭보다 클 때 청약 자체가 손해가 됩니다.
+ 청약 전에 이자율과 할인율을 계산하세요.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">원칙 2. ISA 한도 우선, 그다음 일반 계좌</h3>
@@ -937,8 +937,8 @@ const chipRsuStockTax2026 = `
 
 <h3 class="text-xl font-bold mt-8 mb-3">원칙 3. 보호예수 해제일 매도 가능 시점 캘린더에 등록</h3>
 <p>
- 우리사주 1년 보호예수 해제일을 캘린더에 등록하고, 그 시점에 시장 상황을 점검해 부분 매도 여부를 결정.
- 호황기 사이클 정점에 해제일이 걸린다면 절호의 차익실현 기회.
+ 우리사주 1년 보호예수 해제일을 캘린더에 등록하고, 그 시점에 자산 비중을 점검해 부분 매도 여부를 결정.
+ 해제일의 주가는 미리 알 수 없습니다.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">원칙 4. 매도 시점과 과세 유형 확인</h3>
@@ -947,9 +947,9 @@ const chipRsuStockTax2026 = `
  단순 주식 매도 차익을 모두 종합소득세에 더하거나, 분산 매도만으로 세금이 줄어든다고 계산하지 않습니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">🧮 사례: PS + 우리사주 통합 절세 시뮬레이션</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">🧮 계산 예: PS + 우리사주 통합 절세</h2>
 
-<p>SK하이닉스 10년차(연봉 1.2억) PS 6,000만원 + 우리사주 평가차익 2,000만원 케이스:</p>
+<p>연봉 1.2억, PS 6,000만원, 우리사주 차익 2,000만원을 가정한 값입니다.</p>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
@@ -1068,7 +1068,7 @@ export const semiconductorDeepdiveGuides = [
  {
   slug: "chip-rsu-stock-tax-2026",
   title: "반도체 우리사주·RSU·자사주 절세 통합 가이드 2026 💼",
-  description: "우리사주 청약, 매입대출, 임원 RSU, 일반 자사주 매도까지. 매수·매도 시점별 세금과 4가지 절세 원칙.",
+  description: "우리사주 청약, 성과급 자사주, RSA·PSU, 매도 세금까지. 매수·매도 시점별 세금과 4가지 절세 원칙.",
   category: "주식",
   tags: ["우리사주", "RSU", "자사주", "절세", "양도소득세", "반도체"],
   level: "고급" as const,
