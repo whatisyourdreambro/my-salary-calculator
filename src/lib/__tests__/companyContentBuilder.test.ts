@@ -41,7 +41,7 @@ describe("getBenefitsValue — domestic pool membership", () => {
   });
 
   it("a domestic member is excluded from its own peer average", () => {
-    const company = domestic.find((item) => item.id === "samsung-electronics")!;
+    const company = domestic.find((item) => item.id === "sk-hynix")!; // 삼성전자는 2026-12-25 부터 복지 금액을 적지 않는다
     const peers = domestic.filter(
       (peer) => peer.id !== company.id && normalizeIndustry(peer.industry) === normalizeIndustry(company.industry),
     ).map((peer) => getBenefitsValue(peer)?.totalAnnualValue ?? 0).filter((value) => value > 0);

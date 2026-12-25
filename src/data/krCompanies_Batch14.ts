@@ -16,14 +16,17 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 120000000, incentive: { target: 50, max: 50, avgAmount: 60000000 } },
       executive: { base: 220000000, incentive: { target: 50, max: 100, avgAmount: 110000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "아산·천안 공장 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "기흥·아산·천안 근무" } },
+    // 2026-12-25: '무료 카페테리아'·'30% 할인'·'전액 지원'과 항목별 금액은 근거가 없어 뺐다. 시설·학자금은 삼성 채용 홈페이지
+    //   https://www.samsungcareers.com/subsid/detail/C90 , 주택안정대출은 뉴시스 2026-10-22 https://v.daum.net/v/20261022060143135 .
+    //   본사는 용인 기흥이다(감사보고서 '일반적 사항', 채용 홈페이지 주소).
     benefits: [
-      { category: "lifestyle", title: "사내 식당", description: "3식 제공, 무료 카페테리아", value: 3000000 },
-      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 30% 할인", value: 2000000 },
-      { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
+      { category: "lifestyle", title: "사내 시설", description: "식당·병원·피트니스·어린이집" },
+      { category: "financial", title: "주택안정대출", description: "무주택 직원에게 연 1.5%로 최대 5억원" },
+      { category: "financial", title: "자녀 학자금", description: "유치원·고교·대학교 학자금 지원" },
     ],
-    culture: { score: 8.1, keywords: ["OLED", "삼성", "반도체급 처우"], pros: ["삼성전자에 준하는 높은 성과급", "OLED 패권 독점으로 안정적 실적", "첨단 기술 최전선"], cons: ["아산·천안 지역 근무 한계", "경기 사이클에 민감한 디스플레이 업황", "삼성 특유의 수직적 조직 문화"] },
-    lastUpdated: "2026-05-15",
+    culture: { score: 8.1, keywords: ["OLED", "삼성", "반도체급 처우"], pros: ["삼성전자에 준하는 높은 성과급", "OLED 매출 1위(2026년 상반기 45.6%)", "첨단 기술 최전선"], cons: ["아산·천안 지역 근무 여부", "경기 사이클에 민감한 디스플레이 업황", "삼성 특유의 수직적 조직 문화"] },
+    lastUpdated: "2026-12-25",
   },
   {
     id: "samsung-bioepis",

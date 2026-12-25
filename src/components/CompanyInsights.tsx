@@ -8,6 +8,7 @@ import { TrendingUp, Award, ArrowRight, Building2 } from "lucide-react";
 import type { CompanyProfile } from "@/types/company";
 import {
  getIndustryBenchmark,
+ getIndustryRanking,
  getSimilarSalaryCompanies,
  formatSalaryKorean,
  industryLabelKo,
@@ -65,8 +66,8 @@ export default function CompanyInsights({ company }: CompanyInsightsProps) {
  {formatSalaryKorean(benchmark.averageSenior)}
  </p>
  <p className="text-xs text-faint-blue">
- {/* topPercent 는 신입 영끌 기준 순위 — 시니어 순위처럼 읽히지 않게 기준을 밝힌다 */}
- 신입 기준 업종 내 상위 {benchmark.topPercent}%
+ {/* 신입 영끌 기준 순위(아래 '업종 연봉 순위'와 같은 값) — 시니어 순위처럼 읽히지 않게 기준을 밝힌다 */}
+ 신입 기준 업종 내 {getIndustryRanking(company)?.myRank}위
  </p>
  </div>
  </div>

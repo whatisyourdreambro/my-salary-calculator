@@ -53,22 +53,15 @@ export default function CompanyUniqueStats({
   const industryKo = industryLabelKo(company.industry);
   const lastPoint = cumulativeIncome?.[cumulativeIncome.length - 1];
 
-  // 복지 가치 업종 비교는 회사별 데이터 완성도 차이(어떤 회사는 14개 항목에
-  // 금액이 있고 어떤 회사는 1개뿐)로 극단값이 나올 수 있다 — 실제 격차가
-  // 아니라 수집 밀도 차이인 구간(+300% 초과 / −80% 미만)은 비교 표시를
-  // 생략하고 합산액만 노출한다. (2026-08-07 전수 스캔: 극단 9개사 확인)
-  const showBenefitsComparison =
-    benefitsValue !== null &&
-    benefitsValue.diffPercent !== null &&
-    benefitsValue.industryAvg !== null &&
-    benefitsValue.diffPercent <= 300 &&
-    benefitsValue.diffPercent >= -80;
+  // 복지 금액은 업종 평균과 견주지 않는다(2026-12-25). 회사마다 금액을 적은 항목 수가 1~11개로 달라, '업종 평균 대비 +68%' 같은 말은
+  // 복지 차이가 아니라 적어 둔 항목 수의 차이였다. 줄과 낱말을 빼기만 해서 아래 광고는 내려가지 않는다.
 
   return (
     <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div className="mb-6">
         <h2 className="text-2xl sm:text-3xl font-black text-navy dark:text-canvas-50 mb-2">
-          {koName} 심층 지표 — 전국 순위·실질 시급·복지·누적 소득
+          {koName}
+          {benefitsValue ? " 심층 지표 — 전국 순위·실질 시급·복지·누적 소득" : " 심층 지표 — 전국 순위·실질 시급·누적 소득"}
         </h2>
         <p className="text-sm text-muted-blue dark:text-canvas-300">
           머니샐러리 연봉 DB 추정치로 {koName}의 위치를 계산한 참고 지표입니다.
@@ -154,27 +147,11 @@ export default function CompanyUniqueStats({
             <p className="text-2xl font-black text-navy dark:text-canvas-50 mb-1">
               연 {formatSalaryKorean(benefitsValue.totalAnnualValue)} 상당
             </p>
-            {showBenefitsComparison && benefitsValue.diffPercent !== null && (
-              <p
-                className={`text-sm font-bold mb-2 ${
-                  benefitsValue.diffPercent >= 0
-                    ? "text-green-700"
-                    : "text-red-600"
-                }`}
-              >
-                {industryKo} 평균 대비 {signedPercent(benefitsValue.diffPercent)}
-              </p>
-            )}
             <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
               복지 {benefitsValue.totalItems}개 항목 중, 성과급·주식보상을 빼고
               금액 환산이 가능한{" "}
-              {benefitsValue.countedItems}개를 합산한 연 환산액으로
-              {showBenefitsComparison &&
-              benefitsValue.industryAvg !== null &&
-              benefitsValue.diffPercent !== null
-                ? `, 업종 평균(연 ${formatSalaryKorean(benefitsValue.industryAvg)}) 대비 ${signedPercent(benefitsValue.diffPercent)} 수준입니다.`
-                : ", 연봉 협상 시 총보상 비교에 활용할 수 있습니다."}{" "}
-              학자금처럼 지원 대상 조건이 있는 항목도 포함된 값입니다.
+              {benefitsValue.countedItems}개를 합산한 연간 금액입니다. 학자금처럼
+              지원 대상 조건이 있는 항목도 포함된 값입니다.
             </p>
           </div>
         )}

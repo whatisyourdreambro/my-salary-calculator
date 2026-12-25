@@ -102,9 +102,9 @@ describe("회사 본문", () => {
     expect(narrative("samsung-electronics")).toContain("대기업 계열 분류의");
   });
 
-  it("업종 내 상위 N% 는 신입 기준임을 밝힌다", () => {
+  it("업종 내 순위는 신입 기준임을 밝힌다", () => {
     const body = text(renderToStaticMarkup(createElement(CompanyInsights, { company: company("samsung-electronics") })));
-    expect(body).toMatch(/신입 기준 업종 내 상위 \d+%/);
+    expect(body).toMatch(/신입 기준 업종 내 \d+위/);
     expect(body).not.toContain("백분위");
   });
 });

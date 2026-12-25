@@ -294,7 +294,7 @@ export default function CompanyDetailClient({ company, summary }: {
  {/* value 0 은 숫자 0 이 그대로 찍히던 && 단락 평가 — 불리언으로 비교 (29쪽 '0' 잔여 글자 제거) */}
  {benefit.value != null && benefit.value > 0 && (
  <p className="text-xs text-primary font-medium mt-0.5">
- + 연 {formatMoney(benefit.value)} 가치
+ + 연 {formatMoney(benefit.value)} 추정
  </p>
  )}
  </div>

@@ -66,9 +66,8 @@ export default function CompanyCareerLevels({ company }: Props) {
           <p className="text-base text-faint leading-relaxed">
             {company.name.ko}의 Career Level(CL) 체계 — <strong>CL1(고졸·전문대졸)</strong>{" "}
             / <strong>CL2(대졸 사원·대리)</strong> / <strong>CL3(과장·차장)</strong> /{" "}
-            <strong>CL4(부장·수석)</strong> 4단계로 나뉘며, 각 CL 내에서 호봉이
-            2년 단위로 단계적으로 상승합니다. <strong>셀러리캡(Salary Cap)</strong>은
-            같은 CL에서 받을 수 있는 base(계약) 연봉 상한선으로, 진급 없이는 캡을
+            <strong>CL4(부장·수석)</strong> 4단계로 나뉩니다.{" "}
+            <strong>샐러리캡(Salary Cap)</strong>은 같은 CL에서 받을 수 있는 base(계약) 연봉 상한선으로, 진급 없이는 캡을
             넘을 수 없습니다.
           </p>
         ) : isHynix ? (
@@ -119,7 +118,7 @@ export default function CompanyCareerLevels({ company }: Props) {
               {typeof group.salaryCapManwon === "number" && (
                 <div className="inline-flex items-center gap-2 rounded-full bg-electric/10 px-4 py-2 text-sm font-bold text-electric self-start whitespace-nowrap">
                   <span className="text-xs uppercase tracking-wider opacity-70">
-                    셀러리캡
+                    샐러리캡
                   </span>
                   <span>base {fmt(group.salaryCapManwon)}</span>
                 </div>
@@ -201,7 +200,7 @@ export default function CompanyCareerLevels({ company }: Props) {
           </p>
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
-              <p className="font-bold mb-1 text-primary">셀러리캡 전면 상향</p>
+              <p className="font-bold mb-1 text-primary">샐러리캡 전면 상향</p>
               <ul className="space-y-0.5 text-xs">
                 <li>• CL2: <strong>0.76억 → 0.80억</strong></li>
                 <li>• CL3: <strong>1.03억 → 1.10억</strong></li>
@@ -241,20 +240,20 @@ export default function CompanyCareerLevels({ company }: Props) {
           {isSamsung ? (
             <ul className="space-y-1 list-disc list-inside">
               <li>
-                <strong>셀러리캡 수치</strong>는 아주경제 2026-05-21 보도 기준.
+                <strong>샐러리캡 수치</strong>는 아주경제 2026-05-21 보도 기준.
               </li>
               <li>
                 <strong>base(계약 연봉)</strong>는 회사와 체결한 연 단위 기본
                 급여, <strong>영끌(평균)</strong>은 base + 평균 OPI(연봉의 25~50%)
                 + TAI(월 기본급의 100% × 2회) 합산 추정치.
               </li>
-              {/* DS OPI 2023년분 0%·2024년분 14%·2025년분 47% — 뉴시스 2025-01-17 https://www.newsis.com/view/NISX20250117_0003036286 · 아시아경제 2026-01-16 https://www.asiae.co.kr/en/article/2026011615432590212 */}
+              {/* 종전 '±30% 변동'·'±15% 차이'는 근거가 없어 뺐다(2026-12-25). DS OPI 2023년분 0%·2024년분 14%·2025년분 47% — 뉴시스 2025-01-17 https://www.newsis.com/view/NISX20250117_0003036286 · 아시아경제 2026-01-16 https://www.asiae.co.kr/en/article/2026011615432590212 */}
               <li>
-                반도체 사이클·사업부 흑/적자에 따라 OPI는 ±30% 변동 — 다운사이클
+                반도체 사이클·사업부 흑/적자에 따라 OPI 변동 — 다운사이클
                 시 OPI 0% 지급 사례 있음(DS 사업부 2023년분).
               </li>
               <li>
-                실제 연봉은 사업부·직무·고과·성과·연차별 호봉에 따라 ±15% 차이
+                실제 연봉은 사업부·직무·고과·성과·연차별 호봉에 따라 차이
                 가능. 보도값(머니투데이·아주경제·잡코리아 등)으로 보강.
               </li>
             </ul>
@@ -275,7 +274,7 @@ export default function CompanyCareerLevels({ company }: Props) {
               </li>
               {/* 출처 없는 셀러리캡 추정치·CAP 표시를 지워(N2-data-07 2번, 2026-11-18) 그 설명 문장도 뺐다 — 더 짧은 항목 */}
               <li>
-                실제 연봉은 직무·고과·성과·연차별 호봉에 따라 ±15% 차이 가능.
+                실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.
               </li>
             </ul>
           ) : (
@@ -290,7 +289,7 @@ export default function CompanyCareerLevels({ company }: Props) {
                 추정치.
               </li>
               <li>
-                실제 연봉은 직무·고과·성과·연차별 호봉에 따라 ±15% 차이 가능.
+                실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.
               </li>
             </ul>
           )}

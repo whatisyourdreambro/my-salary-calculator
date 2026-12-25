@@ -73,8 +73,9 @@ export default function TaiCalculator() {
             </span>
           </div>
           <p className="text-[10px] text-faint-blue mt-1.5 leading-relaxed">
+            {/* 연봉의 20분의 1: 한국경제 2026-07-06 https://www.hankyung.com/article/202607068178g (신입 계약연봉 5,300만원이면 265만원 안팎). 종전 '60~75%'는 근거가 없었다 */}
             기본급은 연봉 총액이 아닌 급여명세서의 기본급 항목입니다 (통상 연봉의
-            60~75% 수준).
+            20분의 1 수준).
           </p>
         </div>
 

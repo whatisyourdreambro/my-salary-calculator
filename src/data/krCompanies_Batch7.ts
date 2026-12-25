@@ -215,21 +215,26 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     industry: "Insurance",
     tier: "conglomerate",
     logo: "🛡️",
-    description: "대한민국 1등 생명보험사. 사람, 사랑, 그 가치를 위해.",
+    description: "대한민국 1등 생명보험사. 2025년 공시 평균 연봉 1억 5,500만원.",
     salary: {
-      entry: { base: 56000000, incentive: { target: 20, max: 50, avgAmount: 15000000 } },
-      junior: { base: 70000000, incentive: { target: 20, max: 50, avgAmount: 20000000 } },
-      senior: { base: 95000000, incentive: { target: 20, max: 50, avgAmount: 30000000 } },
-      lead: { base: 130000000, incentive: { target: 25, max: 60, avgAmount: 45000000 } },
-      executive: { base: 250000000, incentive: { target: 45, max: 100, avgAmount: 120000000 } },
+      // 2026-12-25: 총액은 그대로 두고 기본급과 성과급을 다시 나눴다. 성과급 = 최근 세 해 OPI 평균(연봉의 36%) — 2023년분 29%(뉴데일리경제 2024-02-05
+      //   https://biz.newdaily.co.kr/site/data/html/2024/02/05/2024020500170.html) · 2024년분 38% · 2025년분 41%(머니투데이 2026-02-13). 종전 비율(신입 27%)은 같은 쪽의 '41%'와 어긋났다.
+      //   신입 기본급 5,200만원은 대형 보험사 초봉 4,000만원 후반~5,000만원 초반(머니투데이 2026-03-24 https://v.daum.net/v/20260324114403869)과 맞는다.
+      entry: { base: 52000000, incentive: { target: 36, max: 50, avgAmount: 19000000 } },
+      junior: { base: 66000000, incentive: { target: 36, max: 50, avgAmount: 24000000 } },
+      senior: { base: 92000000, incentive: { target: 36, max: 50, avgAmount: 33000000 } },
+      lead: { base: 129000000, incentive: { target: 36, max: 50, avgAmount: 46000000 } },
+      // 임원 합계 4억6,200만원 = 2025년 사업보고서 미등기임원 1인평균(57명, rcpNo=20260331004244). 기본급은 추정, 나머지를 성과급 칸에 둔다
+      executive: { base: 250000000, incentive: { target: 45, max: 100, avgAmount: 212000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 80 }, remoteWork: { policy: "office", description: "선택근무제 운영" } },
+    // 복지: 삼성 채용 홈페이지 https://www.samsungcareers.com/subsid/detail/E11 안내. 근거 없던 연 환산 금액은 뺐다(2026-12-25)
     benefits: [
-      { category: "financial", title: "삼성 성과급 (OPI/TAI)", description: "삼성 그룹 공통 성과인센티브", value: 20000000 },
-      { category: "health", title: "임직원 보험 / 검진", description: "본인·가족 보험 및 종합건강검진 지원", value: 3000000 },
+      { category: "financial", title: "삼성 성과급 (OPI/TAI)", description: "삼성 그룹 공통 성과인센티브" },
+      { category: "health", title: "임직원 보험 / 검진", description: "본인·배우자·자녀 단체보험, 정기 검진" },
     ],
     culture: { score: 8.3, keywords: ["삼성", "안정", "1등"], pros: ["삼성 브랜드의 안정성과 복지", "생보업계 1위 지위", "체계적인 시스템과 교육"], cons: ["보수적이고 위계적인 조직 문화", "보험업 성장 둔화에 따른 부담"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "samsung-card",

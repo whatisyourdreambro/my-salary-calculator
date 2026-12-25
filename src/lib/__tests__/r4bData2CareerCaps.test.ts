@@ -63,18 +63,19 @@ describe("N2-data-07 2번 — 셀러리캡 숫자·CAP 배지", () => {
 
   it("렌더: SK하이닉스 직급표에 '셀러리캡'·CAP 배지가 없고 SK 주의 항목은 짧은 문장 하나", () => {
     const sk = html("sk-hynix");
-    expect(sk).not.toContain("셀러리캡");
+    expect(sk).not.toMatch(/[셀샐]러리캡/);
     expect(sk).not.toContain(">CAP<");
-    expect(sk).toContain("<li>실제 연봉은 직무·고과·성과·연차별 호봉에 따라 ±15% 차이 가능.</li>");
+    expect(sk).toContain("<li>실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.</li>"); // 근거 없던 '±15%'는 2026-12-25 뺐다
     expect(sk).not.toContain("보도·추정 기준 참고용");
   });
 
-  it("렌더: 삼성전자 직급표는 셀러리캡 알약 3개(CL2~CL4)·CAP 배지 3개, 출처 박스 문장은 그대로", () => {
+  it("렌더: 삼성전자 직급표는 샐러리캡 알약 3개(CL2~CL4)·CAP 배지 3개, 출처 박스 문장은 그대로", () => {
     const sam = html("samsung-electronics");
     expect(count(sam, ">CAP<")).toBe(3);
-    expect(count(sam, ">셀러리캡</span>")).toBe(3);
+    expect(count(sam, ">샐러리캡</span>")).toBe(3); // 외래어 표기에 맞춰 '셀러리캡'을 고쳤다(2026-12-25)
+    expect(sam).not.toContain("셀러리캡");
     expect(sam).not.toContain("base 5,000만원");
-    expect(sam).toContain("셀러리캡 수치</strong>는 아주경제 2026-05-21 보도 기준.");
+    expect(sam).toContain("샐러리캡 수치</strong>는 아주경제 2026-05-21 보도 기준.");
   });
 
   it("SK 주의 항목 정정은 출처 박스의 SK 분기 한 곳뿐 — 삼성 분기(OPI 줄 포함)는 그대로", () => {
