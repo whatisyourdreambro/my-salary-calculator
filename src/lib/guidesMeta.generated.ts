@@ -70,7 +70,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 85000,
   "lang": "ko",
-  "contentChars": 5027
+  "contentChars": 5022
  },
  {
   "slug": "severance-pay-guide",
@@ -5297,7 +5297,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4037
+  "contentChars": 4026
  },
  {
   "slug": "hl-mando-salary-2026",
