@@ -120,7 +120,7 @@ const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   "samsung-electronics": "삼성전자 연봉 2026 — 신입 7,200만원~시니어 1억 700만원 직급별 연봉표 | 머니샐러리",
   "sk-hynix": "SK하이닉스 연봉 2026 — 신입 1억원~시니어 1억 4,800만원 직급별 연봉표 | 머니샐러리",
   // 2026-12-25 첫 묶음 — 실제로 지급된 성과급과 공시 평균에 맞춤(y27PayTablesA.test.ts)
-  lgensol: "LG에너지솔루션 연봉 2026 — 신입 5,750만원~시니어 8,850만원 직급별 연봉표 | 머니샐러리",
+  lgensol: "LG에너지솔루션 연봉 2026 — 신입 5,750만원~시니어 1억 700만원 직급별 연봉표 | 머니샐러리",
   ncsoft: "엔씨소프트 연봉 2026 — 신입 6,500만원~시니어 1억 800만원 직급별 연봉표 | 머니샐러리",
   lgelectronics: "LG전자 연봉 2026 — 신입 6,200만원~시니어 1억 300만원 직급별 연봉표 | 머니샐러리",
   "lg-cns": "LG CNS 연봉 2026 — 신입 5,750만원~시니어 9,500만원 직급별 연봉표 | 머니샐러리",
@@ -143,20 +143,24 @@ const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   // 2026-12-25 자동차·조선·건설 묶음 — 실제로 지급된 성과급과 회사가 밝힌 평균에 맞춤(y27PayTablesC.test.ts)
   kia: "기아 연봉 2026 — 신입 9,000만원~시니어 1억 2,300만원 직급별 연봉표 | 머니샐러리",
   "hyundai-mobis": "현대모비스 연봉 2026 — 신입 8,900만원~시니어 1억 2,200만원 직급별 연봉표 | 머니샐러리",
-  "hd-hyundai-heavy": "HD현대중공업 연봉 2026 — 신입 7,000만원~시니어 9,300만원 직급별 연봉표 | 머니샐러리",
+  "hd-hyundai-heavy": "HD현대중공업 연봉 2026 — 신입 7,000만원~시니어 1억 600만원 직급별 연봉표 | 머니샐러리",
   "samsung-heavy": "삼성중공업 연봉 2026 — 신입 6,800만원~시니어 1억 750만원 직급별 연봉표 | 머니샐러리",
   "hyundai-enc": "현대건설 연봉 2026 — 신입 6,250만원~시니어 9,950만원 직급별 연봉표 | 머니샐러리",
   "hyundai-engineering": "현대엔지니어링 연봉 2026 — 신입 5,800만원~시니어 9,200만원 직급별 연봉표 | 머니샐러리",
   "hdc-hyundai": "HDC현대산업개발 연봉 2026 — 신입 5,350만원~시니어 8,600만원 직급별 연봉표 | 머니샐러리",
   "daewoo-enc": "대우건설 연봉 2026 — 신입 5,400만원~시니어 8,600만원 직급별 연봉표 | 머니샐러리",
   "gs-enc": "GS건설 연봉 2026 — 신입 6,400만원~시니어 8,500만원 직급별 연봉표 | 머니샐러리",
-  "dl-enc": "DL이앤씨 연봉 2026 — 신입 6,400만원~시니어 8,500만원 직급별 연봉표 | 머니샐러리",
+  "dl-enc": "DL이앤씨 연봉 2026 — 신입 5,350만원~시니어 8,500만원 직급별 연봉표 | 머니샐러리",
   "posco-enc": "포스코이앤씨 연봉 2026 — 신입 6,500만원~시니어 8,650만원 직급별 연봉표 | 머니샐러리",
+  // 2026-12-25 두 번째 확인 — KT 신입은 합의된 초봉 기준, 원익IPS 는 공시 평균 기준, EY한영은 보도된 수습 연봉의 아래 끝
+  kt: "KT 연봉 2026 — 신입 7,000만원~시니어 1억 500만원 직급별 연봉표 | 머니샐러리",
+  "wonik-ips": "원익IPS 연봉 2026 — 신입 5,000만원~시니어 8,500만원 직급별 연봉표 | 머니샐러리",
+  "ey-hanyoung": "EY한영 연봉 2026 — 신입 6,000만원~시니어 1억 2,300만원 직급별 연봉표 | 머니샐러리",
   hyundai: "현대자동차 연봉 2026 — 신입 8,800만원~시니어 1억 2,400만원 직급별 연봉표 | 머니샐러리",
   // 2026-12-25 방문이 많은 쪽 다시 확인 — 교육부가 밝힌 초봉과 사무직 공시 평균에 맞춤(y27Top6CompanyFacts.test.ts)
   kai: "한국항공우주산업 연봉 2026 — 신입 7,000만원~시니어 1억 200만원 직급별 연봉표 | 머니샐러리",
 };
-/** 급여 공시 전체를 옮긴 공공기관 39곳(src/data/publicPay.ts, 2026-12-25) — 신입은 알리오 공시 초임, 시니어는 공시 초임과 평균보수를 이은 추정. 제목 틀은 그대로다 */
+/** 급여 공시 전체를 옮긴 공공기관 40곳(src/data/publicPay.ts, 2026-12-25) — 신입은 알리오 공시 초임, 시니어는 공시 초임과 평균보수를 이은 추정. 제목 틀은 그대로다 */
 const PUBLIC_PAY_TITLES: Readonly<Record<string, string>> = {
   korail: "한국철도공사 연봉 2026 — 신입 3,917만원~시니어 5,900만원 직급별 연봉표 | 머니샐러리",
   kepco: "한국전력공사 연봉 2026 — 신입 4,721만원~시니어 7,700만원 직급별 연봉표 | 머니샐러리",
@@ -174,7 +178,7 @@ const PUBLIC_PAY_TITLES: Readonly<Record<string, string>> = {
   "incheon-airport": "인천국제공항공사 연봉 2026 — 신입 4,888만원~시니어 7,850만원 직급별 연봉표 | 머니샐러리",
   kamco: "한국자산관리공사 연봉 2026 — 신입 4,866만원~시니어 7,250만원 직급별 연봉표 | 머니샐러리",
   "kangwon-land": "강원랜드 연봉 2026 — 신입 4,045만원~시니어 6,000만원 직급별 연봉표 | 머니샐러리",
-  kcomwel: "근로복지공단 연봉 2026 — 신입 3,664만원~시니어 5,300만원 직급별 연봉표 | 머니샐러리",
+  kcomwel: "근로복지공단 연봉 2026 — 신입 3,664만원~시니어 5,050만원 직급별 연봉표 | 머니샐러리",
   kdhc: "한국지역난방공사 연봉 2026 — 신입 3,788만원~시니어 6,650만원 직급별 연봉표 | 머니샐러리",
   "kepco-engineering": "한국전력기술 연봉 2026 — 신입 4,313만원~시니어 7,650만원 직급별 연봉표 | 머니샐러리",
   "kepco-kdn": "한전KDN 연봉 2026 — 신입 3,730만원~시니어 6,300만원 직급별 연봉표 | 머니샐러리",
@@ -196,18 +200,19 @@ const PUBLIC_PAY_TITLES: Readonly<Record<string, string>> = {
   "korea-southern-power": "한국남부발전 연봉 2026 — 신입 4,698만원~시니어 7,800만원 직급별 연봉표 | 머니샐러리",
   "korea-western-power": "한국서부발전 연봉 2026 — 신입 4,981만원~시니어 7,900만원 직급별 연봉표 | 머니샐러리",
   koroad: "도로교통공단 연봉 2026 — 신입 3,262만원~시니어 5,400만원 직급별 연봉표 | 머니샐러리",
+  kdb: "한국산업은행 연봉 2026 — 신입 5,483만원~시니어 8,550만원 직급별 연봉표 | 머니샐러리",
   kspo: "국민체육진흥공단 연봉 2026 — 신입 4,533만원~시니어 6,000만원 직급별 연봉표 | 머니샐러리",
 };
 /** 제목 금액은 그대로이고 설명 속 금액만 바로잡은 회사(2026-12-25) — 은행 다섯 곳은 책임급(은행연합회 직급별 공시), 산업은행·국민건강보험공단은 신입(알리오 공시 초임) */
 // 삼성 네 곳은 금액은 그대로이고 데이터 날짜(설명 꼬리 '2026년 12월 업데이트')만 달라졌다 — y27Top1SamsungFacts.test.ts
-const PAY_TABLE_DESCRIPTION_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank", "kdb", "samsung-cnt", "samsung-display", "samsung-engineering", "samsung-life", "naver", "kakao"]);
+const PAY_TABLE_DESCRIPTION_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank", "samsung-cnt", "samsung-display", "samsung-engineering", "samsung-life", "naver", "kakao"]);
 const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? PUBLIC_PAY_TITLES[id] ?? snapshot[id];
 /** 상호 변경 회사의 적용 후 description 머리 문장 — seo.ts buildCompanyMetadata 와 같은 규칙(B34). 그 밖의 회사는 빈 문자열 */
 const nameChangeLead = (c: CompanyProfile) =>
   c.nameChange ? `${c.nameChange.changedAt} ${c.name.ko}에서 상호 변경. ` : "";
 const SUFFIX_RE = / 공시 평균연봉 (.+)\((\d{4}) 사업연도\)\.$/;
 /** 금액은 그대로이고 데이터 날짜(적용 전 설명 꼬리의 'N월 업데이트')만 달라진 회사 — 2026-12-25 복지·근무 형태·장단점을 공시와 회사 안내로 다시 적은 다섯 곳(y27Top2CompanyFacts.test.ts · nh-securities 는 y27Top4BankFacts.test.ts) */
-const DATA_DATE_ONLY: ReadonlySet<string> = new Set(["kt", "skt", "sk-cc", "wonik-ips", "nh-securities", "samsung-seoul-hospital"]);
+const DATA_DATE_ONLY: ReadonlySet<string> = new Set(["skt", "sk-cc", "nh-securities", "samsung-seoul-hospital"]);
 const INJECTED_SOURCE_SAMPLE = "금융감독원 전자공시(DART) 사업보고서(2025 사업연도) '직원 등의 현황'";
 
 // base64 표기 — 고정본에 긴 hex 열을 두지 않는다(DART 키 커밋 전 40자리 hex 스캔 게이트 오탐 방지)

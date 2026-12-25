@@ -224,14 +224,14 @@ export const companySalaryDeepdive2026 = [
 </thead>
 <tbody>
 <tr><td>삼일PwC</td><td>2025.7 ~ 2026.6</td><td>1억9,024만원</td><td>+1.9%</td></tr>
-<tr><td>삼정 KPMG</td><td>2025.4 ~ 2026.3</td><td>1억3,873만원</td><td>+9.1%</td></tr>
+<tr><td>삼정 KPMG</td><td>2025.4 ~ 2026.3</td><td>1억3,873만원</td><td>+9.4%</td></tr>
 <tr><td>한영EY</td><td>2025.7 ~ 2026.6</td><td>1억2,990만원</td><td>+0.2%</td></tr>
 <tr><td><strong>딜로이트 안진</strong></td><td>2025.6 ~ 2026.5</td><td><strong>1억1,510만원</strong></td><td>-1.7%</td></tr>
 </tbody>
 </table>
 <ul>
 <li><strong>안진은 4위, 한 해 전보다 1.7% 감소</strong>: 직전 연도는 1억1,711만원이었습니다. 그해에는 <strong>경영자문(컨설팅) 파트가 +12.7%</strong>로 감사보다 많이 올랐습니다</li>
-<li><strong>삼정이 다시 2위</strong>: 9.1% 올라 한영(+0.2%)을 앞섰습니다. 한 해 전에는 한영 1억2,968만원, 삼정 1억2,681만원이었습니다</li>
+<li><strong>삼정이 다시 2위</strong>: 9.4% 올라 한영(+0.2%)을 앞섰습니다. 한 해 전에는 한영 1억2,968만원, 삼정 1억2,681만원이었습니다</li>
 <li><strong>삼일 1억9,024만원은 별격</strong>: 파트너 보수까지 합친 총액 8,137억원을 4,277명으로 나눈 값입니다(제56기 사업보고서)</li>
 </ul>
 
@@ -260,7 +260,7 @@ export const companySalaryDeepdive2026 = [
 <h2>🏛️ 안진이라는 선택지 — 무엇을 보고 고를까</h2>
 <ul>
 <li><strong>평균 보수는 빅4 최저</strong>: 한영보다 약 1,500만원, 삼정보다 약 2,400만원 적습니다</li>
-<li><strong>자문 부문의 성장</strong>: 2024/25 회계연도에 경영자문 파트가 +12.7% — 감사 외 커리어를 그리는 회계사에게 유리한 신호</li>
+<li><strong>자문 부문은 줄었다</strong>: 2025/26 회계연도 경영자문 1인 평균은 1억955만원으로 7.5% 줄었고, 인원도 791명에서 675명이 됐습니다</li>
 <li><strong>채용 확대 기조</strong>: 시장 전체가 얼어붙은 해에 채용을 늘린 두 법인 중 하나</li>
 </ul>
 <p>빅4 각사의 상세 정보는 머니샐러리 DB에서 비교할 수 있습니다 — <a href="/salary-db/deloitte-anjin">딜로이트안진</a>, <a href="/salary-db/pwc-korea">삼일PwC</a>, <a href="/salary-db/kpmg-korea">삼정KPMG</a>, <a href="/salary-db/ey-hanyoung">한영EY</a>.</p>

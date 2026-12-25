@@ -94,13 +94,14 @@ describe("회사 자료", () => {
     expect(card("naver")).toContain("연봉 대비 비율");
   });
 
-  it("KT 본문은 전 직원 균등 성과급과 신입 초봉 합의를, 원익IPS 본문은 표와 공시 평균의 차이를 적는다", () => {
+  it("KT 는 신입 기본급이 합의된 초봉 6,000만원이고 성과급이 직급마다 같으며, 원익IPS 6~10년차는 공시 평균과 같다", () => {
     expect(notes("kt")).toContain("영업이익의 10%를 직급·보직·평가와 관계없이 전 직원에게 똑같이");
     expect(notes("kt")).toContain("2024년까지 6,000만원 수준");
+    expect(get("kt").salary.entry.base).toBe(60_000_000);
+    for (const k of ["entry", "junior", "senior", "lead"] as const) expect(get("kt").salary[k].incentive.avgAmount, k).toBe(10_000_000);
     const s = get("wonik-ips").salary.senior;
-    expect(s.base + (s.incentive.avgAmount ?? 0)).toBe(120_000_000);
-    expect(Math.round((120_000_000 / 85_540_000 - 1) * 100)).toBe(40);
-    expect(notes("wonik-ips")).toContain("6~10년차 1억2,000만원은 이보다 40% 높게 잡은");
+    expect(Math.abs((s.base + (s.incentive.avgAmount ?? 0)) / 85_540_000 - 1)).toBeLessThan(0.02);
+    expect(notes("wonik-ips")).toContain("6~10년차를 공시 평균 8,554만원(평균 근속 7.6년)에 맞추고");
   });
 
   it("SK하이닉스 본문: 이연분은 9월 22일에 이미 주었고, 2026년분은 보도된 전망이라고 적는다", () => {

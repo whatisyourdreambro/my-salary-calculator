@@ -107,7 +107,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     // 복지: 알리오 2025년 결산 복리후생비(기관코드 C0127, 2026-04-13 공시 https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0127&reportFormRootNo=2080).
     //   대학 학자금은 지원금이 아니라 갚는 무이자 대출이다(등록금 100%, 학기당 721만1천원까지, 5년 뒤 일시 상환). 종전 '연 1,000만원 지원'은 틀렸다.
     benefits: [
-      { category: "family", title: "대학 등록금 무이자 대출", description: "자녀 학기당 최대 721만원, 5년 뒤 상환" },
+      { category: "family", title: "대학 등록금 무이자 대출", description: "자녀 학기당 최대 721만원, 직원 상조회가 5년 뒤 상환" },
       { category: "health", title: "건강검진비·사택", description: "검진비 최대 30만원, 격지 근무자 사택" },
     ],
     culture: { score: 8.1, keywords: ["국책은행", "안정", "공공기관"], pros: ["국책은행 특유의 안정성", "초임과 성과급 기준을 공시", "본점 서울 잔류"], cons: ["5대 은행 평균의 80% 수준인 연봉", "총인건비 한도에 묶인 임금 인상"] },

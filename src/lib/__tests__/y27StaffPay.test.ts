@@ -96,7 +96,8 @@ describe("부문·성별 직원 자료", () => {
       const staff = getStaffPayByCompany(company.id);
       if (!staff) continue;
       const text = staffPaySentences(company.name.ko, staff).join(" ");
-      expect(text, company.id).toMatch(/^.+(이|가|이\(가\)) 사업보고서에 적은 2025년 1인 평균 급여는 .+입니다\./);
+      // 남녀 합계 줄이 없어 부문별 금액을 평균한 회사는 그렇게 밝힌다
+      expect(text, company.id).toMatch(staff.weighted ? /^.+ 사업보고서의 부문별 급여를 평균하면 2025년 .+입니다\./ : /^.+(이|가|이\(가\)) 사업보고서에 적은 2025년 1인 평균 급여는 .+입니다\./);
       expect(text, company.id).not.toMatch(/undefined|NaN|null|\d{5,}만원/);
     }
   });

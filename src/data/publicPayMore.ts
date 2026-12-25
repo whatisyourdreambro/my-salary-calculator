@@ -1,8 +1,8 @@
 // src/data/publicPayMore.ts
 //
-// 공공기관 31곳의 급여 공시 원문 값(천원) — 형식과 뜻은 publicPay.ts 의 PublicPay. 직급별 기본급(보수규정)은 여덟 곳만 옮겼고 여기에는 없다.
+// 공공기관 32곳의 급여 공시 원문 값(천원) — 형식과 뜻은 publicPay.ts 의 PublicPay. 직급별 기본급(보수규정)은 여덟 곳만 옮겼고 여기에는 없다.
 // 2026-12-25 알리오 공시 문서(2060·2050·2040·2140)의 표를 프로그램으로 읽었다. 해마다 기본급·고정수당·실적수당·급여성 복리후생비·성과상여금·기타를 더해
-// 공시 합계와 맞는지, 신입 초임도 항목을 더해 합계와 맞는지 확인했다(39곳 모두 맞음). 손으로 옮긴 여덟 곳과도 값이 같다.
+// 공시 합계와 맞는지, 신입 초임도 항목을 더해 합계와 맞는지 확인했다(40곳 모두 맞음). 손으로 옮긴 여덟 곳과도 값이 같다.
 import type { PublicPay } from "./publicPay";
 
 export const publicPayMore: Readonly<Record<string, PublicPay>> = {
@@ -28,7 +28,7 @@ export const publicPayMore: Readonly<Record<string, PublicPay>> = {
     apbaId: "C0006", submittedOn: "2026-04-10",
     years: [[2025, 42_006, 73_335, 6_468], [2024, 41_248, 71_130, 6_082], [2023, 40_249, 69_566, 6_033], [2022, 39_355, 67_483, 4_889], [2021, 38_562, 66_936, 5_517]],
     entryBase: 34_159, entryBonus: 0, entryBudget: 43_310, averageBase: 54_926, tenureMonths: 135,
-    men: [76_191, 143], women: [72_514, 133], director: [59_189, 185_830], hires: [201, 131], leave: [69, 679], flex: [2_137, 5, 3_396, 0],
+    men: [76_191, 143], women: [72_514, 133], director: [59_189, 185_830], hires: [201, 131], leave: [69, 679], flex: [2_137, 5, 3_396, 0], entryFamily: 1_080,
   },
   "housing-finance": {
     apbaId: "C0258", submittedOn: "2026-04-14",
@@ -54,11 +54,18 @@ export const publicPayMore: Readonly<Record<string, PublicPay>> = {
     entryBase: 29_422, entryBonus: 4_903, entryBudget: 41_310, averageBase: 58_433, tenureMonths: 199,
     men: [88_681, 205], women: [78_936, 186], director: [42_748, 169_389], hires: [158, 129], leave: [114, 162], flex: [115, 0, 0, 0],
   },
+  // 산업은행은 성과급을 모두 '성과상여금' 칸에 적고, 상임이사는 전무이사 기준이다(공시 각주)
+  kdb: {
+    apbaId: "C0210", submittedOn: "2026-04-13",
+    years: [[2025, 54_828, 117_900, 39_981], [2024, 52_848, 114_659, 38_866], [2023, 51_636, 112_999, 38_875], [2022, 51_305, 112_890, 38_475], [2021, 50_521, 113_703, 39_458]],
+    entryBase: 30_451, entryBonus: 16_219, entryBudget: 56_745, averageBase: 54_366, tenureMonths: 185,
+    men: [134_282, 194], women: [96_069, 173], director: [123_374, 299_353], hires: [168, 71], leave: [16, 165], flex: [2_032, 123, 138, 76],
+  },
   kcomwel: {
     apbaId: "C0035", submittedOn: "2026-04-06",
     years: [[2025, 36_638, 68_282, 7_686], [2024, 34_435, 64_992, 6_439], [2023, 34_437, 63_347, 6_084], [2022, 33_452, 62_684, 6_024], [2021, 32_225, 61_068, 5_780]],
     entryBase: 26_200, entryBonus: 0, entryBudget: 37_742, averageBase: 48_065, tenureMonths: 178,
-    men: [77_979, 189], women: [62_291, 171], director: [51_791, 178_432], hires: [638, 472], leave: [119, 800], flex: [2_846, 165, 4_452, 67],
+    men: [77_979, 189], women: [62_291, 171], director: [51_791, 178_432], hires: [638, 472], leave: [119, 800], flex: [2_846, 165, 4_452, 67], estimateAverage: 62_690,
   },
   kdhc: {
     apbaId: "C0261", submittedOn: "2026-04-13",
@@ -106,7 +113,7 @@ export const publicPayMore: Readonly<Record<string, PublicPay>> = {
     apbaId: "C0165", submittedOn: "2026-04-10",
     years: [[2025, 37_800, 83_353, 13_043], [2024, 37_560, 84_880, 16_983], [2023, 37_200, 85_699, 19_695], [2022, 37_080, 83_003, 17_649], [2021, 36_716, 84_102, 18_295]],
     entryBase: 36_720, entryBonus: 0, entryBudget: 38_902, averageBase: 62_968, tenureMonths: 190,
-    men: [88_208, 211], women: [79_117, 173], director: [12_737, 121_745], hires: [34, 43], leave: [8, 39], flex: [127, 709, 91, 2],
+    men: [88_208, 211], women: [79_117, 173], director: [12_737, 121_745], hires: [34, 43], leave: [8, 39], flex: [127, 709, 91, 2], entryFamily: 1_080,
   },
   kogas: {
     apbaId: "C0147", submittedOn: "2026-04-09",
@@ -161,6 +168,7 @@ export const publicPayMore: Readonly<Record<string, PublicPay>> = {
     years: [[2025, 47_448, 97_265, 19_923], [2024, 46_771, 94_208, 17_350], [2023, 43_911, 99_983, 23_573], [2022, 43_684, 91_804, 15_794], [2021, 43_188, 88_889, 14_827]],
     entryBase: 39_384, entryBonus: 0, entryBudget: 49_094, averageBase: 65_154, tenureMonths: 206,
     men: [100_240, 227], women: [87_479, 137], director: [36_510, 154_187], hires: [60, 64], leave: [39, 65], flex: [316, 559, 28, 8],
+    yearsNote: "2021년 신입 초임은 그해 채용이 없어 2019년 금액입니다.",
   },
   "korea-south-east-power": {
     apbaId: "C0042", submittedOn: "2026-04-10",

@@ -476,11 +476,12 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     logo: "👷",
     description: "산재보험·고용보험·산업재해 보상 준정부기관. 산재 인정·요양·복직 지원 핵심 기관.",
     // 2026-12-25 직급별 연봉은 알리오 공시(C0035)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
+    // 평균은 산재병원 의사직을 뺀 6,269만원을 쓴다(공시 평균 6,828만원에는 의사직이 들어 있다 — 두 번째 확인에서 바로잡음)
     salary: {
       entry: { base: 36800000, incentive: { target: 16, max: 16, avgAmount: 4200000 } },
-      junior: { base: 39900000, incentive: { target: 16, max: 16, avgAmount: 5100000 } },
-      senior: { base: 47000000, incentive: { target: 16, max: 16, avgAmount: 6000000 } },
-      lead: { base: 56400000, incentive: { target: 16, max: 16, avgAmount: 7100000 } },
+      junior: { base: 39000000, incentive: { target: 16, max: 16, avgAmount: 5000000 } },
+      senior: { base: 44800000, incentive: { target: 16, max: 16, avgAmount: 5700000 } },
+      lead: { base: 52400000, incentive: { target: 16, max: 16, avgAmount: 6600000 } },
       executive: { base: 126640000, incentive: { target: 41, max: 41, avgAmount: 51790000 } },
     },
     workLife: {

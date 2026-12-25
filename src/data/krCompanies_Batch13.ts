@@ -9,20 +9,21 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     tier: "public",
     logo: "🏦",
     description: "국가 산업 발전을 위한 정책금융을 담당하는 국책은행. 기업 구조조정·산업 육성·해외 인프라 금융을 총괄.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0210)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사(전무이사) 공시값
     salary: {
-      entry: { base: 60000000, incentive: { target: 15, max: 35, avgAmount: 12000000 } },
-      junior: { base: 74000000, incentive: { target: 15, max: 35, avgAmount: 14000000 } },
-      senior: { base: 95000000, incentive: { target: 15, max: 35, avgAmount: 18000000 } },
-      lead: { base: 120000000, incentive: { target: 15, max: 35, avgAmount: 23000000 } },
-      executive: { base: 180000000, incentive: { target: 20, max: 45, avgAmount: 45000000 } },
+      entry: { base: 38600000, incentive: { target: 74, max: 74, avgAmount: 22400000 } },
+      junior: { base: 45600000, incentive: { target: 74, max: 74, avgAmount: 23400000 } },
+      senior: { base: 56500000, incentive: { target: 74, max: 74, avgAmount: 29000000 } },
+      lead: { base: 70100000, incentive: { target: 74, max: 74, avgAmount: 35900000 } },
+      executive: { base: 175980000, incentive: { target: 70, max: 70, avgAmount: 123370000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 22, usageRate: 85 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "본사(서울 여의도) 및 해외 지점 근무" },
+      remoteWork: { policy: "office", description: "서울 여의도 본점, 시차출퇴근 2,032명·재택 138명(2025년)" }, // 알리오 2140
     },
     benefits: [
-      { category: "financial", title: "금융공기업 최고 수준 성과급", description: "목표 초과 달성 시 기본급의 최대 35% 성과급 지급", value: 12000000 },
+      { category: "financial", title: "성과상여금", description: "2025년 정규직 1인 평균 3,998만원 (알리오)" },
       { category: "growth", title: "해외연수 및 자기계발비", description: "MBA·CFA 등 자격증 취득 및 해외연수 지원", value: 5000000 },
     ],
     culture: {
@@ -173,7 +174,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     },
     // 2026-12-25 근무 형태·복지·장단점은 확인한 값만 — 연차는 법정 15일, 사용률·실근무시간은 출처가 없는 참고값이라 화면에 추정이라고 쓴다.
     // 복지포인트(기본 60만원, 근속·생일·다자녀 가산): 알리오 2080(C0028). 의료비는 지원이 아니라 대부(400만원, 연 4.6%)다. 유연근무 2025년: 2140.
-    // 기금운용직 성과급: 세계일보 2026-10-23(411명, 2025년도분). 정규직(기금운용직 포함) 평균 성과상여금 457만원: 2060
+    // 기금운용직 성과급: 세계일보 2026-10-23(411명, 2025년도분). 정규직(기금운용직 포함) 평균 경영평가 성과급 457만원: 2060
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 15, usageRate: 90 },
@@ -187,7 +188,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
       score: 8.2,
       keywords: ["안정", "연금", "기금운용", "정년보장"],
       pros: ["2025년도 경영평가 우수(A)", "선택근무 2,122명(2025년)", "비연고지 근무자금 무이자 대부"],
-      cons: ["본사 전북 전주", "정규직 평균 성과상여금 457만원", "운용직과 성과급 차이가 큼"],
+      cons: ["본사 전북 전주", "정규직 평균 경영평가 성과급 457만원", "운용직과 성과급 차이가 큼"],
     },
     lastUpdated: "2026-12-25",
   },

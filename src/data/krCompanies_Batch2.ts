@@ -199,27 +199,29 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  junior: { base: 75000000, incentive: { target: 40, max: 60, avgAmount: 35000000 } },
  senior: { base: 105000000, incentive: { target: 40, max: 60, avgAmount: 45000000 } },
  lead: { base: 140000000, incentive: { target: 40, max: 60, avgAmount: 60000000 } },
- executive: { base: 250000000, incentive: { target: 50, max: 100, avgAmount: 120000000 } },
+ // 임원 합계 6억2,900만원 = 2025년 사업보고서 미등기임원 1인평균(96명, rcpNo=20260318000532). 기본급은 추정, 나머지를 성과급 칸에 둔다(2026-12-25 두 번째 확인 — 삼성전자만 공시값이라 두 회사 순서가 뒤집혀 있었다)
+ executive: { base: 250000000, incentive: { target: 50, max: 100, avgAmount: 379000000 } },
  },
  // 직급별 연봉 — 사업보고서 공시(글로벌이코노믹 2026-03·SR타임스)·헤럴드경제 2024-09(초봉)·
  // DART 2026-03(임원) 기반. 추정 창작 금지.
  careerLevels: [
  {
- group: "매니저 단일 호칭 (직급체계 폐지)",
+ group: "직급 없이 모두 ‘님’ (직급체계 폐지)",
  promotionNote:
  // 매일경제 2006-10-17 https://www.mk.co.kr/news/all/4164576 . 종전의 '2019년 8월 직급체계 완전 폐지'는 SK그룹 임원 직급(상무·전무·부사장) 통합을 잘못 옮긴 것이다
  // (이데일리 2022-01-17 https://www.edaily.co.kr/News/Read?newsId=01203766632198704&mediaCodeNo=257).
- "SK텔레콤은 2006년 사원~부장 직위를 폐지하고 팀장 등 직책자를 제외한 전원을 '매니저' 단일 호칭으로 통일(매일경제 2006-10) — 전통적 직급별 연봉표는 존재하지 않음. 아래는 공시·보도 기준 구간별 수치.",
+ // 2018년 1월 11일부터 '님': 헤럴드경제 2018-01-12 https://v.daum.net/v/20180112101548700
+ "SK텔레콤은 2006년 사원~부장 직위를 없앴고(매일경제 2006-10) 2018년 1월부터 서로 '님'으로 부릅니다(헤럴드경제 2018-01). 그래서 직급별 연봉표가 없습니다. 아래는 공시·보도 기준 구간별 수치입니다.",
  steps: [
  {
- label: "매니저 (신입·대졸 초임)",
+ label: "신입 (대졸 초임)",
  description:
  // 헤럴드경제 2024-09-28 https://biz.heraldcorp.com/article/3480995 — 월 2회 금요일 휴무, 연차 15일이면 '연 39일'(종전 '연 54일'은 기사에 없다)
  "1년차. 신입 초봉 6,000만원대 — 헤럴드경제 2024-09 보도(기본급/성과급 구분 미상). 월 2회 금요일 휴무에 연차 15일을 더해 연 39일 휴무 보도",
  totalManwon: 6000,
  },
  {
- label: "매니저 (전사 평균)",
+ label: "전 직원 평균",
  description:
  "평균 근속 13.7년. 2025년 사업보고서(2026-03 공시) 기준 직원 5,316명 1인 평균 급여 1억6,300만원 — 이통3사 1위(글로벌이코노믹 2026-03). 2024년 기준 1억6,100만원(SR타임스). 2025년 상반기에만 평균 9,200만원 지급 보도(헤럴드경제 2025-08)",
  totalManwon: 16300,
@@ -260,11 +262,15 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  description: "대한민국 통신 네트워크의 근간.",
  incentiveCard: { sub: "연봉 대비 추정" }, // 이익 배분 성과급은 전 직원 균등(이투데이 2026-05-25, companyPay/part06) — 직급별 비율은 자체 추정
  salary: {
- entry: { base: 50000000, incentive: { target: 20, max: 30, avgAmount: 10000000 } },
- junior: { base: 62000000, incentive: { target: 20, max: 30, avgAmount: 15000000 } },
- senior: { base: 85000000, incentive: { target: 20, max: 30, avgAmount: 20000000 } },
- lead: { base: 110000000, incentive: { target: 20, max: 30, avgAmount: 30000000 } },
- executive: { base: 200000000, incentive: { target: 30, max: 60, avgAmount: 80000000 } },
+ // 2026-12-25 두 번째 확인: 신입 기본급은 노사가 합의한 초봉(2022년 4,840만 → 2023년 5,400만 → 2024년 6,000만원대, 헤럴드경제 2022-11-15 · 뉴스포스트 2025-09-05
+ //   https://cp.news.search.daum.net/p/167702434), 성과급은 직급과 관계없이 같은 금액이라 네 구간 모두 약 1,000만원(2025년 1차 957만원, 조선일보 2025-12-01
+ //   https://v.daum.net/v/20251201105100748). 3~15년차 총액은 종전 추정 그대로다.
+ entry: { base: 60000000, incentive: { target: 17, max: 20, avgAmount: 10000000 } },
+ junior: { base: 67000000, incentive: { target: 15, max: 20, avgAmount: 10000000 } },
+ senior: { base: 95000000, incentive: { target: 11, max: 20, avgAmount: 10000000 } },
+ lead: { base: 130000000, incentive: { target: 8, max: 20, avgAmount: 10000000 } },
+ // 임원 합계 4억2,800만원 = 2025년 사업보고서 미등기임원 1인평균(94명, rcpNo=20260323001553). 기본급은 추정, 나머지를 성과급 칸에 둔다(2026-12-25 두 번째 확인 — 삼성전자만 공시값이라 두 회사 순서가 뒤집혀 있었다)
+ executive: { base: 200000000, incentive: { target: 30, max: 60, avgAmount: 228000000 } },
  },
  // 2025년 사업보고서 유연근무 현황(하루라도 쓴 사람): 직원 1만4,701명 중 원격근무 7,785명·선택근무 9,854명
  workLife: { weeklyHours: { contract: 40, real: 40 }, vacation: { days: 15, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "재택 7,785명·선택근무 9,854명(2025년)" } },
@@ -344,7 +350,8 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  junior: { base: 65000000, incentive: { target: 20, max: 36, avgAmount: 11000000 } },
  senior: { base: 88000000, incentive: { target: 20, max: 36, avgAmount: 15000000 } },
  lead: { base: 115000000, incentive: { target: 20, max: 36, avgAmount: 20000000 } },
- executive: { base: 220000000, incentive: { target: 40, max: 80, avgAmount: 80000000 } },
+ // 임원 합계 5억1,000만원 = 2025년 사업보고서 미등기임원 1인평균(298명, rcpNo=20260706000276). 기본급은 추정, 나머지를 성과급 칸에 둔다(2026-12-25 두 번째 확인 — 삼성전자만 공시값이라 두 회사 순서가 뒤집혀 있었다)
+ executive: { base: 220000000, incentive: { target: 40, max: 80, avgAmount: 290000000 } },
  },
  // 최고 지급률: 2021년분(2022년 2월 지급) TV사업부 710% = 연봉의 35.5%(전자신문 2022-02-11 https://www.etnews.com/20220211000128). 종전 max 40 은 근거가 없었다(2026-12-25).
  incentiveCard: { sub: "2021년분 지급 기준" },

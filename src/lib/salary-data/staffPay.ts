@@ -73,7 +73,12 @@ export function staffPaySentences(companyName: string, staff: StaffPay): string[
   const side = (label: string, cell: StaffCell | null) =>
     cell?.[2] ? `${label}(${count(cell[0])}명${cell[1] === null ? "" : `, 평균 근속 ${cell[1]}년`}) ${won(cell[2])}` : null;
   const both = [side("남성", men), side("여성", women)].filter(Boolean);
-  out.push(`${josa(companyName, "이/가")} 사업보고서에 적은 ${fiscalYear}년 1인 평균 급여는 ${both.join(", ")}입니다.`);
+  // 남녀 합계 줄이 없는 회사는 부문별 금액을 인원으로 평균한 값이라 '적은'이라고 하지 않는다(2026-12-25)
+  out.push(
+    staff.weighted
+      ? `${companyName} 사업보고서의 부문별 급여를 평균하면 ${fiscalYear}년 ${both.join(", ")}입니다.`
+      : `${josa(companyName, "이/가")} 사업보고서에 적은 ${fiscalYear}년 1인 평균 급여는 ${both.join(", ")}입니다.`,
+  );
 
   // 열 명이 안 되는 줄은 한두 사람 급여에 좌우돼 순위에서 뺀다
   const cells = segments

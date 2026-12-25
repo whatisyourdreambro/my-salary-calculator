@@ -19,14 +19,14 @@ const TABLES: [string, number[]][] = [
   ["hyundai", [8800, 10000, 12400, 15500, 56300]],
   ["kia", [9000, 10200, 12300, 15500, 44600]],
   ["hyundai-mobis", [8900, 10100, 12200, 14600, 33000]],
-  ["hd-hyundai-heavy", [7000, 7950, 9300, 12400, 42300]],
+  ["hd-hyundai-heavy", [7000, 8500, 10600, 13500, 42300]],
   ["samsung-heavy", [6800, 8400, 10750, 13900, 29500]],
   ["hyundai-enc", [6250, 7700, 9950, 12400, 34800]],
   ["hyundai-engineering", [5800, 7050, 9200, 11800, 27500]],
   ["hdc-hyundai", [5350, 6600, 8600, 10950, 26000]],
   ["daewoo-enc", [5400, 6600, 8600, 10900, 25000]],
   ["gs-enc", [6400, 7200, 8500, 10100, 28000]],
-  ["dl-enc", [6400, 7200, 8500, 10100, 32500]],
+  ["dl-enc", [5350, 6700, 8500, 10100, 32500]],
   ["posco-enc", [6500, 7300, 8650, 10250, 27500]],
 ];
 
@@ -114,7 +114,15 @@ describe("직급별 연봉표 — 건설·자동차·조선 12개사", () => {
     expect(mean([...POSCO_ENC_MEN.map((x) => x[0]), avg2025])).toBeCloseTo(10555, -1);
   });
 
-  it.each(["gs-enc", "dl-enc", "posco-enc"])("%s: 신입 총액과 사업보고서 남성 평균(근속 14~16년)을 이은 선 위에 있다", (id) => {
+  it("DL이앤씨: 신입 기본급은 회사 보고서의 최저임금 1.7~1.8배, 3~5년차는 대리·사원 평균(남 6,700만·여 6,300만원) 안", () => {
+    const minimum2025 = (10_030 * 209 * 12) / 10_000;
+    expect(base("dl-enc", "entry")).toBeGreaterThan(minimum2025 * 1.7);
+    expect(base("dl-enc", "entry")).toBeLessThan(minimum2025 * 1.8);
+    expect(totals("dl-enc")[1]).toBeGreaterThanOrEqual(6300);
+    expect(totals("dl-enc")[1]).toBeLessThanOrEqual(6700);
+  });
+
+  it.each(["gs-enc", "posco-enc"])("%s: 신입 총액과 사업보고서 남성 평균(근속 14~16년)을 이은 선 위에 있다", (id) => {
     const latest = menAverage(id);
     const years = id === "posco-enc" ? [...POSCO_ENC_MEN, latest] : [latest];
     const [avg, tenure] = [mean(years.map((x) => x[0])), mean(years.map((x) => x[1]))];

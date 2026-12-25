@@ -2,7 +2,7 @@ import type { CompanyProfile } from "@/types/company";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { displayedDisclosedSource } from "@/lib/companyMetaGate";
 import { getOfficialEntryPay, type OfficialEntryPay } from "@/data/publicEntryPay";
-import { bonusPercentOfBase, entryHasFullBonus, getPublicPay, type PublicPay } from "@/data/publicPay";
+import { bonusPercentOfBase, entryHasFullBonus, getPublicPay, tenureYears, type PublicPay } from "@/data/publicPay";
 
 type SalaryBasisCompany = Pick<CompanyProfile, "salary" | "disclosed">;
 
@@ -56,6 +56,8 @@ export function buildCompanySalaryFaq(
   const name = company.name.ko;
   const estimateLabel = wonLabel(entryTotalWon);
   const officialEntry = getOfficialEntryPay(company);
+  // 사업보고서를 내지 않는 공공기관은 알리오 정규직 평균보수로 답한다 — 종전에는 같은 쪽에 평균이 있는데 '공시 자료는 없습니다'라고 했다(2026-12-25)
+  const publicPay = getPublicPay(company.id);
   const totalOf = (rank: "junior" | "senior") =>
     company.salary[rank].base + (company.salary[rank].incentive.avgAmount || 0);
   // 출처 문구는 공시 카드 출처 줄과 같은 표시 규칙(A4', L10' 빌드 시점 게이트) —
@@ -68,6 +70,8 @@ export function buildCompanySalaryFaq(
       // 공시 원값은 소수 만원도 반올림 없이 보존한다.
       answer: disclosed
         ? `${name}의 공시 기준 직원 평균연봉은 ${disclosed.fiscalYear} 사업연도 ${formatManwonKorean(disclosed.avgSalaryManwon)}${disclosed.basis === "computed" ? "(연간 급여총액÷인원 산정)" : ""}입니다. 공시 인용 출처: ${sourceText}. 신입 초봉이 아니라 직원 전체 평균입니다.`
+        : publicPay
+        ? `${name}의 ${publicPay.years[0][0]}년 정규직 1인 평균 보수는 ${formatManwonKorean(Math.round(publicPay.years[0][2] / 10))}입니다(알리오 공시, 평균 근속 ${tenureYears(publicPay.tenureMonths)}년). 추정한 세전 총연봉은 3~5년차 약 ${wonLabel(totalOf("junior"))}, 6~10년차 약 ${wonLabel(totalOf("senior"))}입니다.`
         : `본 DB에서 확인한 ${name}의 직원 전체 평균연봉 공시 자료는 없습니다. 자체 추정한 세전 총연봉은 3~5년차 약 ${wonLabel(totalOf("junior"))}, 6~10년차 약 ${wonLabel(totalOf("senior"))}이며, 직원 전체 평균은 아닙니다.`,
     },
     {

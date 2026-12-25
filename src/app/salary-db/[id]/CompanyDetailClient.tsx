@@ -219,7 +219,7 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  <span className="text-xl font-bold">개월</span>
  </div>
  <p className="mt-3 text-sm text-muted-foreground">
- {monthsToGoal === null ? "급여 자료를 확인해 주세요." : `(약 ${Math.ceil(monthsToGoal / 12)}년 · 현재 저축액 0원, 이자·물가 변화 제외)`}
+ {monthsToGoal === null ? "급여 자료를 확인해 주세요." : `(약 ${Math.max(1, Math.round(monthsToGoal / 12))}년 · 현재 저축액 0원, 이자·물가 변화 제외)`}
  </p>
  <p className="mt-3 text-sm leading-6 text-muted-foreground">
  본인 1명·자녀 0명·월 비과세 20만원, 소득세는 근로소득 간이세액표 기준의 간이 추정입니다.

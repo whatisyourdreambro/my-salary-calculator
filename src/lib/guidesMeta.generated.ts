@@ -5297,7 +5297,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4131
+  "contentChars": 4140
  },
  {
   "slug": "hl-mando-salary-2026",
@@ -5335,7 +5335,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5014
+  "contentChars": 5001
  },
  {
   "slug": "banker-starting-salary-2026",
@@ -5359,7 +5359,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "kai-salary-2026",
   "title": "KAI 한국항공우주 연봉 — 방산 슈퍼사이클의 보상",
-  "description": "KAI 한국항공우주산업 연봉 심층 분석. 공시 기준 평균연봉 1억1,600만원, 방산 4사(현대로템·한화에어로·LIG넥스원) 비교, 수주잔고 27조원과 2026년 매출 가이던스까지 방산 슈퍼사이클이 보상에 미치는 영향 총정리.",
+  "description": "KAI 한국항공우주산업 연봉 심층 분석. 2025년 평균연봉 1억2,000만원, 방산 4사(현대로템·한화에어로·LIG넥스원) 비교, 수주잔고 27조원과 2026년 매출 가이던스까지 방산 슈퍼사이클이 보상에 미치는 영향 총정리.",
   "category": "연봉",
   "tags": [
    "KAI 연봉",
@@ -5374,7 +5374,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4659
+  "contentChars": 4669
  },
  {
   "slug": "public-company-salary-ranking-2026",

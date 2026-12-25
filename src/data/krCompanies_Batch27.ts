@@ -118,7 +118,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
     logo: "🏛️",
     description: "EY 한국 회원사. 회계감사·세무·재무자문·경영자문. 매출 61%가 경영자문(2026년 6월 결산).",
     salary: {
-      entry: { base: 51000000, incentive: { target: 14, max: 26, avgAmount: 8000000 } },
+      entry: { base: 52000000, incentive: { target: 14, max: 26, avgAmount: 8000000 } }, // 보도된 대형 법인 수습 연봉 6,000만~7,000만원대의 아래 끝(2026-12-25)
       junior: { base: 64000000, incentive: { target: 14, max: 26, avgAmount: 10500000 } },
       senior: { base: 102000000, incentive: { target: 18, max: 35, avgAmount: 21000000 } },
       lead: { base: 128000000, incentive: { target: 20, max: 40, avgAmount: 29000000 } },

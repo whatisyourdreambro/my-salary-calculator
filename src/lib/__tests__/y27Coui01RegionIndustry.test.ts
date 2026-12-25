@@ -24,8 +24,8 @@ describe("지역·업계 공시 평균 급여", () => {
     const industry = industriesData.find((i) => i.id === "public-enterprise")!;
     const companies = getIndustryAggregate(industry)!.rows.map((r) => r.company);
     const top = getDisclosedCompanies(companies)!;
-    expect(top.rows.slice(0, 3).map((r) => r.id)).toEqual(["kic", "exim-bank", "khnp"]);
-    expect(top.count).toBeGreaterThanOrEqual(38);
+    expect(top.rows.slice(0, 3).map((r) => r.id)).toEqual(["kic", "kdb", "exim-bank"]);
+    expect(top.count).toBeGreaterThanOrEqual(39);
     const withOfficial = companies.filter((c) => getPublicPay(c.id)).length;
     expect(top.count).toBeGreaterThanOrEqual(withOfficial);
   });

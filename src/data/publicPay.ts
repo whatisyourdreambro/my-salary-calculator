@@ -1,6 +1,6 @@
 // src/data/publicPay.ts
 //
-// 공공기관의 급여 공시 원문 값(천원). 여기 있는 여덟 곳은 보수규정의 직급별 기본급까지 옮겼고, 나머지 31곳은 publicPayMore.ts 에 있다.
+// 공공기관의 급여 공시 원문 값(천원). 여기 있는 여덟 곳은 보수규정의 직급별 기본급까지 옮겼고, 나머지 32곳은 publicPayMore.ts 에 있다.
 // 자료 칸에는 추정이 하나도 없다 — 추정은 아래 publicPayEstimate 가 이 값으로만 계산한다.
 //   알리오(공공기관 경영정보 공개시스템) https://www.alio.go.kr/item/itemReportTerm.do?apbaId={기관}&reportFormRootNo={번호}
 //     2060 직원 평균보수·신입사원 초임 · 2050 임원연봉 · 2020 임직원 수(직급별 인원) · 2040 신규채용 · 2140 육아휴직·유연근무
@@ -52,6 +52,12 @@ export interface PublicPay {
   leave: readonly [number, number];
   /** 2025년 유연근무 사용자 [시차출퇴근, 근무시간 선택, 재택근무, 스마트워크] */
   flex: readonly [stagger: number, select: number, remote: number, smart: number];
+  /** 신입 초임에 든 가족수당(천원, 배우자와 자녀 1명) — 공시 작성기준이 '가족이 있는 신입'인 네 곳만 */
+  entryFamily?: number;
+  /** 5년 표에 붙는 공시 각주 */
+  yearsNote?: string;
+  /** 추정에 쓰는 평균보수(천원) — 공시 평균에 산재병원 의사직이 든 근로복지공단만, 의사직을 뺀 평균(헤럴드경제 2026-11-04) */
+  estimateAverage?: number;
   /** 보수규정의 직급별 기본급 — 직접 읽은 여덟 곳만 */
   scale?: PublicPayScale;
 }
@@ -182,6 +188,7 @@ const publicPayById: Readonly<Record<string, PublicPay>> = {
     ],
     entryBase: 29_928,
     entryBonus: 0,
+    entryFamily: 1_080,
     entryBudget: 44_451,
     averageBase: 48_060,
     tenureMonths: 159,
@@ -285,6 +292,7 @@ const publicPayById: Readonly<Record<string, PublicPay>> = {
     ],
     entryBase: 25_152,
     entryBonus: 0,
+    entryFamily: 1_080,
     entryBudget: 42_169,
     averageBase: 49_237,
     tenureMonths: 176,
@@ -371,6 +379,9 @@ export function flexText(p: PublicPay): string {
 /** 평균 성과상여금 ÷ 평균 기본급 (%) — 소수 첫째 자리 */
 export const bonusPercentOfBase = (p: PublicPay) => Math.round((p.years[0][3] / p.averageBase) * 1000) / 10;
 
+/** 신입 초임에 성과급이 들어 있는가 — 1만원이 안 되는 반올림 값(한전KDN 2천원)은 없는 것으로 본다 */
+export const entryIncludesBonus = (p: PublicPay) => p.entryBonus >= 10;
+
 /** 신입 초임에 이미 직원 평균 비율 이상의 성과급이 들어 있는가(한국국제협력단) — 이때 2년차는 초임과 같은 금액으로 본다 */
 export const entryHasFullBonus = (p: PublicPay) => p.entryBonus * p.averageBase >= p.entryBase * p.years[0][3];
 
@@ -384,10 +395,11 @@ const RANK_TENURE = { junior: 3.5, senior: 7.5, lead: 12.5 } as const;
  *  2) 평균 근속일 때 = 정규직 평균보수
  *  3) 그 사이는 해마다 같은 금액이 오른다고 보고 구간 한가운데를 읽어 50만원 단위로 맞춘다
  * 신입 초임에 이미 평균보다 많은 성과급이 들어 있으면(한국국제협력단) 초임을 그대로 2년차로 본다.
- * 맞는지는 공시의 남녀 평균으로 보았다: 39곳의 남녀 평균 근속을 넣어 나온 값이 공시된 남녀 평균보수와 견줘 78개 가운데 71개가 10% 안쪽, 가장 큰 차이는 14%다.
+ * 맞는지는 공시의 남녀 평균으로 보았다: 40곳의 남녀 평균 근속을 넣어 나온 값이 공시된 남녀 평균보수와 견줘 80개 가운데 71개 넘게 10% 안쪽, 가장 큰 차이는 14%다(남녀 급여 차가 큰 산업은행 여성만 18%).
  */
 export function publicPayEstimate(p: PublicPay): Record<EstimatedRank | "executive", { base: number; bonus: number; total: number }> {
-  const [, entry, average, bonus] = p.years[0];
+  const [, entry, disclosedAverage, bonus] = p.years[0];
+  const average = p.estimateAverage ?? disclosedAverage;
   const secondYear = Math.max(entry, entry - p.entryBonus + p.entryBase * (bonus / p.averageBase));
   const perYear = (average - secondYear) / (p.tenureMonths / 12 - 1.5);
   const round50 = (thousand: number) => Math.round(thousand / 500) * 50;
@@ -395,7 +407,7 @@ export function publicPayEstimate(p: PublicPay): Record<EstimatedRank | "executi
     const part = Math.round((total * bonusShare) / 10) * 10;
     return { base: total - part, bonus: part, total };
   };
-  const share = bonus / average;
+  const share = bonus / disclosedAverage;
   const at = (rank: keyof typeof RANK_TENURE) => split(round50(secondYear + perYear * (RANK_TENURE[rank] - 1.5)), share);
   const [directorBonus, directorTotal] = p.director;
   return {
@@ -417,7 +429,7 @@ const cardAmount = (thousand: number) => {
 export function publicPayCards(p: PublicPay): readonly { label: string; value: string; sub: string }[] {
   const [year, entry, average, bonus] = p.years[0];
   return [
-    { label: "신입 초임 공시", value: cardAmount(entry), sub: `${year}년 결산 · 성과급 ${p.entryBonus > 0 ? "일부 포함" : "제외"}` },
+    { label: "신입 초임 공시", value: cardAmount(entry), sub: `${year}년 결산 · 성과급 ${entryIncludesBonus(p) ? "일부 포함" : "제외"}` },
     { label: "직원 평균보수", value: cardAmount(average), sub: `${year}년 정규직 · 성과급 포함` },
     { label: "평균 근속", value: `${tenureYears(p.tenureMonths)}년`, sub: `${year}년 정규직` },
     { label: "성과급 평균", value: cardAmount(bonus), sub: `${year}년 1인당` },

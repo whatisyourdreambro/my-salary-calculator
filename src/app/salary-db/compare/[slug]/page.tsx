@@ -92,21 +92,21 @@ function compareText(aName: string, aVal: number, bName: string, bVal: number): 
   return `${josa(higher, "이/가")} 약 ${diff}% 높습니다`;
 }
 
-/** 직급별 격차 평균 — 단순 표 외에 "전반적으로 어느 쪽이 우세인가" 한 줄 요약. */
+/**
+ * "전반적으로 어느 쪽이 우세인가" 한 줄 — 신입~리드 네 직급 금액의 평균끼리 견준다.
+ * 종전에는 직급마다 낸 차이(%)를 평균해, 표의 평균이 6.7% 다른데 '거의 같습니다', 방향이 반대인데 '9% 높습니다'가 나왔다(2026-12-25).
+ * 임원은 뺀다 — 공시된 미등기임원 평균을 쓰는 회사와 자체 추정인 회사가 섞여 있고, 금액이 커서 혼자 결과를 바꾼다.
+ */
 function overallGapText(a: CompanyProfile, b: CompanyProfile): string {
-  const diffs = LEVELS.map(({ key }) => {
-    const av = levelTotal(a, key);
-    const bv = levelTotal(b, key);
-    if (av === 0 || bv === 0) return 0;
-    return ((av - bv) / bv) * 100;
-  }).filter((d) => Number.isFinite(d));
-  if (diffs.length === 0) return "직급별 격차가 제한적입니다";
-  const avg = diffs.reduce((x, y) => x + y, 0) / diffs.length;
+  const mean = (c: CompanyProfile) => LEVELS.filter(({ key }) => key !== "executive").reduce((sum, { key }) => sum + levelTotal(c, key), 0);
+  const [av, bv] = [mean(a), mean(b)];
+  if (av === 0 || bv === 0) return "직급별 격차가 제한적입니다";
+  const avg = ((av - bv) / bv) * 100;
   const abs = Math.abs(Math.round(avg));
   // 2026-12-25: "…보상 수준."처럼 끊기던 문장을 맺었다. 모두 종전보다 짧다(광고 위)
-  if (abs === 0) return "직급 전체 평균 격차는 거의 없습니다"; // 직급별 차이(%)의 평균이라 '평균 연봉'이라 하지 않는다
-  if (abs < 3) return `직급 전체 평균 격차는 ${abs}% 이내로 거의 같습니다`;
-  return `직급 전체로는 ${josa(a.name.ko, "이/가")} 평균 약 ${abs}% ${avg > 0 ? "높습니다" : "낮습니다"}`;
+  if (abs === 0) return "임원을 뺀 평균은 거의 같습니다";
+  if (abs < 3) return `임원을 뺀 평균 격차는 ${abs}% 이내로 거의 같습니다`;
+  return `임원을 뺀 평균은 ${josa(a.name.ko, "이/가")} 약 ${abs}% ${avg > 0 ? "높습니다" : "낮습니다"}`;
 }
 
 /** 인센티브 비중 차이 분석. */
@@ -131,6 +131,17 @@ function incentiveMaxText(c: CompanyProfile): string {
   return c.incentiveCard?.value ?? `최대 ${c.salary.entry.incentive.max}%`;
 }
 
+/** 문장 속의 'N%·최대 M%'. 상한이 없는 회사는 목표 비율도 없으므로 '상한 없음'만 — 종전 SK하이닉스 '연봉 50%'는 2025년 9월에 없앤 옛 상한이었다(2026-12-25) */
+function incentiveTargetText(c: CompanyProfile): string {
+  return c.incentiveCard?.value ?? `${c.salary.entry.incentive.target}%·${incentiveMaxText(c)}`;
+}
+
+/** 앞 회사 이름 뒤에 붙는 말 */
+function incentiveSubject(c: CompanyProfile): string {
+  if (c.incentiveCard?.value) return "의 인센티브는 ";
+  return c.incentiveBasis ? `의 인센티브 타깃은 ${c.incentiveBasis} ` : "의 인센티브 타깃은 기본급의 ";
+}
+
 /** 급여 공시를 옮긴 공공기관은 목표·상한 % 대신 공시된 1인 평균 성과상여금을 쓴다('1,056만원'). 아니면 null */
 function officialBonus(c: CompanyProfile): string | null {
   const pay = getPublicPay(c.id);
@@ -148,13 +159,13 @@ function bonusCell(c: CompanyProfile, other: CompanyProfile): string {
 
 /** 앞이나 뒤가 급여 공시를 옮긴 공공기관인 짝의 '인센티브 구조' 뒤 문장 — 그 기관은 공시된 1인 평균 성과상여금, 상대 회사는 종전 식 그대로 */
 function officialBonusText(a: CompanyProfile, b: CompanyProfile): string {
-  const target = (c: CompanyProfile) => `${c.salary.entry.incentive.target}%·${incentiveMaxText(c)}`;
+  const target = incentiveTargetText;
   const first = officialBonus(a)
     ? `의 성과급은 2025년 1인 평균 ${officialBonus(a)}이며,`
-    : `의 인센티브 타깃은 ${a.incentiveBasis ?? "기본급의"} ${target(a)}이며,`;
+    : `${incentiveSubject(a)}${target(a)}이며,`;
   const second = officialBonus(b)
     ? `성과급이 2025년 1인 평균 ${officialBonus(b)}입니다.`
-    : `${b.incentiveBasis ?? "인센티브 타깃"} ${target(b)}${b.incentiveCard?.value ? "으로 봅니다." : " 수준으로 봅니다."}`;
+    : b.incentiveCard?.value ? `${target(b)}으로 봅니다.` : `${b.incentiveBasis ?? "인센티브 타깃"} ${target(b)} 수준으로 봅니다.`;
   return `${first} ${josa(b.name.ko, "은/는")} ${second}`;
 }
 
@@ -589,10 +600,9 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             <strong>인센티브 구조</strong> — {incentiveCompareText(a, b)} {a.name.ko}
             {officialBonus(a) || officialBonus(b) ? officialBonusText(a, b) : (
             <>
-            {a.incentiveBasis ? `의 인센티브 타깃은 ${a.incentiveBasis} ` : "의 인센티브 타깃은 기본급의 "}
-            {a.salary.entry.incentive.target}%·{incentiveMaxText(a)}이며, {josa(b.name.ko, "은/는")}
-            {b.incentiveBasis ? ` ${b.incentiveBasis} ` : " 타깃 "}
-            {b.salary.entry.incentive.target}%·{incentiveMaxText(b)}
+            {incentiveSubject(a)}{incentiveTargetText(a)}이며, {josa(b.name.ko, "은/는")}
+            {b.incentiveCard?.value ? " " : b.incentiveBasis ? ` ${b.incentiveBasis} ` : " 타깃 "}
+            {incentiveTargetText(b)}
             {b.incentiveCard?.value ? "으로 봅니다." : " 수준으로 봅니다."}
             </>
             )}

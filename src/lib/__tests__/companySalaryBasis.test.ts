@@ -1,3 +1,4 @@
+import { getPublicPay } from "@/data/publicPay";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -134,6 +135,9 @@ describe("회사 평균과 신입 연봉의 자료 기준", () => {
         expect(average.answer, company.id).toContain(`${company.disclosed.fiscalYear} 사업연도 ${formatManwonKorean(company.disclosed.avgSalaryManwon)}`);
         // 출처 문구는 공시 카드와 같은 표시 규칙(A4' 빌드 시점 게이트 — 켜진 뒤 DART 주입 꼬리 생략, companyMetaDescription.test.ts)
         expect(average.answer, company.id).toContain(displayedDisclosedSource(company.disclosed.source));
+      } else if (getPublicPay(company.id)) {
+        // 사업보고서를 내지 않는 공공기관은 알리오 정규직 평균보수로 답한다
+        expect(average.answer, company.id).toContain(`정규직 1인 평균 보수는 ${formatManwonKorean(Math.round(getPublicPay(company.id)!.years[0][2] / 10))}입니다(알리오 공시`);
       } else {
         expect(average.answer, company.id).toContain("평균연봉 공시 자료는 없습니다");
       }

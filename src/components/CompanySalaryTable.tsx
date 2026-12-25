@@ -65,7 +65,8 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
   const publicPay = getPublicPay(company.id);
   const rows = ranks.map((rank) => {
     const comp = company.salary[rank];
-    // 공시 초임 행: 기본급·성과급 칸은 공시 표의 값, 총 연봉은 공시 합계(수당 포함이라 두 칸의 합보다 크다)
+    // 공시 초임 행: 총 연봉은 공시 합계, 성과급 칸은 공시 값, 기본급 칸은 나머지(수당 포함)
+    const years = rank === "entry" && officialEntry ? "(첫해)" : RANK_LABELS[rank].years; // 공시 초임은 첫해 금액 — 2년차부터는 성과급이 더해진다
     const { base, incentive, total } = companySalaryTableRow(company, rank);
     const stockValue = comp.stock?.amount || 0;
     const totalWithStock = total + stockValue;
@@ -82,9 +83,9 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
 
     return {
       rank,
-      label: `${RANK_LABELS[rank].ko} ${RANK_LABELS[rank].years}`,
+      label: `${RANK_LABELS[rank].ko} ${years}`,
       name: RANK_LABELS[rank].ko,
-      years: RANK_LABELS[rank].years,
+      years,
       range: RANK_LABELS[rank].range,
       base,
       incentive,
@@ -129,7 +130,7 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
               <th className="py-3 pl-3 pr-2 text-left font-black sm:px-4">직급</th>
               <th className="px-2 py-3 text-right font-black sm:px-4">총 연봉</th>
               <th className="px-2 py-3 text-right font-black sm:px-4">월 실수령</th>
-              <th className="px-2 py-3 text-right font-black sm:px-4">기본급</th>
+              <th className="px-2 py-3 text-right font-black sm:px-4">{officialEntry ? "기본급·수당" : "기본급"}</th>
               <th className="px-2 py-3 text-right font-black sm:px-4">인센티브</th>
               {hasStock && (
                 <th className="px-2 py-3 text-right font-black sm:px-4">주식보상 포함</th>

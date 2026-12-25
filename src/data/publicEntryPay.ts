@@ -15,7 +15,7 @@
 // ⚠️ 회사 데이터·DART 배열을 여기서 import 하지 않는다(타입만) — sitemap·RSS·메타 경로에도 실릴 수 있다.
 
 import type { CompanyProfile, JobLevel } from "@/types/company";
-import { getPublicPay, PUBLIC_PAY_IDS } from "./publicPay";
+import { entryIncludesBonus, getPublicPay, PUBLIC_PAY_IDS } from "./publicPay";
 
 export interface OfficialEntryPay {
   /** 알리오 기관 코드(apbaId) — 출처 인용 */
@@ -73,8 +73,8 @@ export const officialEntryPayById: ReadonlyMap<string, OfficialEntryPay> = new M
   // 급여 공시 전체를 옮긴 39곳(publicPay.ts, 2026-12-25) — 같은 표에서 온 초임이라 여기 다시 적지 않는다. 위에 이미 있는 곳과는 값이 같다(시험이 견준다)
   ...PUBLIC_PAY_IDS.map((id): [string, OfficialEntryPay] => {
     const pay = getPublicPay(id)!;
-    const row = entry(pay.apbaId, pay.submittedOn, pay.years[0][1] * 1000, pay.entryBase * 1000, pay.entryBonus * 1000, pay.entryBudget * 1000);
-    return [id, id === "exim-bank" || id === "kic" ? { ...row, bonusCoversAppraisal: true } : row];
+    const row = entry(pay.apbaId, pay.submittedOn, pay.years[0][1] * 1000, pay.entryBase * 1000, entryIncludesBonus(pay) ? pay.entryBonus * 1000 : 0, pay.entryBudget * 1000);
+    return [id, id === "exim-bank" || id === "kic" || id === "kdb" ? { ...row, bonusCoversAppraisal: true } : row];
   }),
 ]);
 
@@ -85,7 +85,7 @@ export function getOfficialEntryPay(company: { id?: string }): OfficialEntryPay 
 
 /**
  * 직급별 연봉표(CompanySalaryTable) 한 행의 금액(원) — 표·링크 검사·테스트의 단일 소스.
- * 신입 행은 공식 초임이 있으면 그 값(합계에는 수당이 들어 있어 기본급+성과급보다 크다),
+ * 신입 행은 공식 초임이 있으면 그 값 — 다른 행처럼 기본급 칸에 수당을 넣어 두 칸의 합이 총액과 같다(종전에는 3~5년차 기본급이 두 배로 뛰어 보였다),
  * 그 밖은 자체 추정(기본급 + 평균 인센티브).
  */
 export function companySalaryTableRow(
@@ -94,7 +94,7 @@ export function companySalaryTableRow(
 ): { base: number; incentive: number; total: number; official: OfficialEntryPay | null } {
   const official = rank === "entry" ? getOfficialEntryPay(company) : null;
   if (official) {
-    return { base: official.baseWon, incentive: official.bonusWon, total: official.totalWon, official };
+    return { base: official.totalWon - official.bonusWon, incentive: official.bonusWon, total: official.totalWon, official };
   }
   const comp = company.salary[rank];
   const incentive = comp.incentive.avgAmount || 0;

@@ -113,12 +113,12 @@ describe("은행·보험 직급별 연봉표", () => {
 
 describe("산업은행 신입 행", () => {
   it.each([
-    ["kdb", "5,483만원", 7200], // 국민건강보험공단은 2026-12-25 부터 제목·요약도 공시 초임이다(y27Top5PublicFacts.test.ts)
-  ])("%s: 표의 신입은 알리오 초임이고, 자체 추정(제목·요약)은 그대로다", (id, written, estimate) => {
+    ["kdb", "5,483만원", 6100], // 2026-12-25 두 번째 확인부터 다른 공공기관과 같은 방법(publicPayEstimate) — 6,100만원은 성과급까지 받는 2년차 추정
+  ])("%s: 표와 제목의 신입은 알리오 초임이다", (id, written, estimate) => {
     const pay = officialEntryPayById.get(id)!;
     expect(facts(id)).toContain(written);
     expect(Math.round(pay.totalWon / 10_000).toLocaleString("ko-KR") + "만원").toBe(written);
     expect(total(id, "entry")).toBe(estimate);
-    expect(estimate * 10_000).toBeGreaterThan(pay.totalWon * 1.2);
+    expect(estimate * 10_000).toBeGreaterThan(pay.totalWon);
   });
 });

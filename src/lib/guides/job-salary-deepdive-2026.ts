@@ -16,7 +16,7 @@ export const jobSalaryDeepdive2026 = [
     content: `
 <p class="lead">"회계사 연봉 테이블"을 검색하는 사람이 원하는 건 한 장의 표입니다. 그런데 회계법인은 <strong>연차별 연봉표를 공개하지 않습니다</strong>. 같은 빅4 안에서도 법인별 평균 보수가 7,500만원가량 벌어집니다. 이 글은 사업보고서와 언론 보도, 고용정보원 조사로 <strong>출처를 확인한 금액</strong>만 한 번에 정리합니다.</p>
 
-<h2>📋 연차별 연봉 테이블 — 확인되는 금액</h2>
+<h2>📋 확인되는 회계사 연봉</h2>
 <p>5년차·10년차에 얼마를 받는다는 표가 온라인에 많지만, 공시나 보도로 확인되지 않아 싣지 않았습니다. 대신 <strong>수습부터 파트너까지</strong> 출처가 있는 금액을 낮은 순서로 놓았습니다.</p>
 <table class="w-full text-sm">
 <thead>
@@ -41,7 +41,7 @@ export const jobSalaryDeepdive2026 = [
 </thead>
 <tbody>
 <tr><td><strong>삼일PwC</strong></td><td>2025.7 ~ 2026.6</td><td>1억9,024만원</td><td>+1.9%</td></tr>
-<tr><td><strong>삼정 KPMG</strong></td><td>2025.4 ~ 2026.3</td><td>1억3,873만원</td><td>+9.1%</td></tr>
+<tr><td><strong>삼정 KPMG</strong></td><td>2025.4 ~ 2026.3</td><td>1억3,873만원</td><td>+9.4%</td></tr>
 <tr><td><strong>한영EY</strong></td><td>2025.7 ~ 2026.6</td><td>1억2,990만원</td><td>+0.2%</td></tr>
 <tr><td><strong>딜로이트 안진</strong></td><td>2025.6 ~ 2026.5</td><td>1억1,510만원</td><td>-1.7%</td></tr>
 </tbody>
@@ -82,7 +82,7 @@ export const jobSalaryDeepdive2026 = [
 
 <h2>🔗 다음 단계</h2>
 <ul>
-<li><a href="/job/cpa">공인회계사 직업 페이지</a> — 공식 통계 기반 평균 연봉과 초봉·시니어 구간, 관련 계산기 모음</li>
+<li><a href="/job/cpa">공인회계사 직업 페이지</a> — 공식 통계의 중간값과 연차별 참고 금액, 관련 계산기 모음</li>
 <li><a href="/industry/consulting-accounting">컨설팅·회계법인 업계 페이지</a> — 회계법인과 전략 컨설팅펌의 연봉 지형 비교</li>
 <li><a href="/salary-db/ranking">전체 기업 연봉 랭킹</a> — 빅4가 국내 전체 연봉 지형에서 어디쯤인지 확인</li>
 </ul>
@@ -180,7 +180,7 @@ export const jobSalaryDeepdive2026 = [
     slug: "kai-salary-2026",
     title: "KAI 한국항공우주 연봉 — 방산 슈퍼사이클의 보상",
     description:
-      "KAI 한국항공우주산업 연봉 심층 분석. 공시 기준 평균연봉 1억1,600만원, 방산 4사(현대로템·한화에어로·LIG넥스원) 비교, 수주잔고 27조원과 2026년 매출 가이던스까지 방산 슈퍼사이클이 보상에 미치는 영향 총정리.",
+      "KAI 한국항공우주산업 연봉 심층 분석. 2025년 평균연봉 1억2,000만원, 방산 4사(현대로템·한화에어로·LIG넥스원) 비교, 수주잔고 27조원과 2026년 매출 가이던스까지 방산 슈퍼사이클이 보상에 미치는 영향 총정리.",
     category: "연봉",
     tags: ["KAI 연봉", "한국항공우주", "방산 연봉", "KF-21", "방위산업", "2026"],
     level: "중급" as const,
@@ -191,7 +191,7 @@ export const jobSalaryDeepdive2026 = [
 
 <h2>💰 KAI 평균연봉 — 공시 확정 수치</h2>
 <p>뉴데일리경제 보도(2025-07)가 인용한 FY2024 사업보고서 기준, KAI 직원 평균연봉은 <strong>1억1,600만원</strong>입니다(남성 1억1,800만원, 여성 8,200만원). 아래 비교표에서 세 회사는 평균 1억원을 넘었고, LIG넥스원 전체 평균은 9,600만원입니다.</p>
-<p>FY2025 평균연봉은 하단표에 정리, 비교 가능한 공통값은 FY2024 수치입니다. 최신 데이터와 신입 연봉 구조는 <a href="/salary-db/kai">KAI 연봉 상세 페이지</a>에서 확인하세요.</p>
+<p>2025년 평균은 1억2,000만원으로 올랐습니다. 아래 표는 네 회사 공통인 FY2024 수치입니다. 최신 데이터와 신입 연봉 구조는 <a href="/salary-db/kai">KAI 연봉 상세 페이지</a>에서 확인하세요.</p>
 
 <h2>📊 방산 4사 비교 — 연봉과 이익률의 온도차</h2>
 <table class="w-full text-sm">

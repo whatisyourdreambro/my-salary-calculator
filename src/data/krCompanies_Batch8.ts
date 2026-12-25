@@ -192,7 +192,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 21, usageRate: 87 }, remoteWork: { policy: "office", description: "선택근무 2,200명·시차출퇴근 685명(2025년)" } },
     benefits: [
       { category: "family", title: "사택 제공", description: "대구 본사 및 생산기지 사택 지원", value: 6000000 },
-      { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 전액 지원", value: 9000000 },
+      { category: "financial", title: "자녀 학자금", description: "대학생 자녀 무이자 대부, 졸업 뒤 상환" }, // 알리오 2080: 졸업 뒤 3년 거치 3년 상환
     ],
     culture: { score: 7.9, keywords: ["공기업", "안정", "에너지"], pros: ["우수한 고용 안정성과 복지", "에너지 공기업 중 양호한 처우", "수도권 외 본사의 쾌적한 환경"], cons: ["대구 본사 이전에 따른 거주지 고민", "공기업 특유의 보수적 의사결정"] },
     lastUpdated: "2026-12-25",

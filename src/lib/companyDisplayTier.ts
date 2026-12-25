@@ -5,7 +5,7 @@
 // 데이터의 tier 는 순위·집계·필터가 함께 쓰는 값이라 그대로 두고, 화면에 보이는 분류 말만 실제 기업 성격에 맞춘다.
 //  - tier "startup" 인데 스타트업이 아닌 곳: 금융지주·증권사·대학병원·거래소 상장사·비상장 중견기업
 //  - tier "unicorn" 인데 국내 거래소 상장사
-//  - tier "conglomerate" 인데 대기업집단에서 나온 곳(독립계), 공공기관(한국전력공사·한국가스공사, 정부가 지분 59.5%를 가진 국책은행 기업은행)
+//  - tier "conglomerate" 인데 대기업집단에서 나온 곳(독립계), 공공기관(한국전력공사·한국가스공사는 공기업, 정부가 지분 59.5%를 가진 국책은행 기업은행은 기타공공기관)
 //  - tier "foreign" 인데 국내 회계사가 출자한 회계법인(4대 회계법인은 해외 네트워크의 한국 회원사이지 외국계 회사가 아니다, 2026-12-25)
 //  - tier "foreign" 인데 국내 대기업집단 계열사(스타벅스코리아 = 이마트가 67.5%를 가진 에스씨케이컴퍼니, 2026-12-25)
 //  - tier "public" 인데 공기업이 아니라 준정부기관·기타공공기관인 곳(알리오 기관 목록의 '기관유형', 2026-12-25 — 건강보험공단·국민연금공단·수출입은행 등 18곳).
@@ -33,7 +33,7 @@ export type CompanyDisplayTier =
 type TierCompany = Pick<CompanyProfile, "id" | "tier">;
 
 /** 보정 라벨마다 허용되는 원래 tier (폭이 맞는 조합만) */
-const DISPLAY_TIER_BASE: Record<CompanyDisplayTier, CompanyProfile["tier"]> = {
+const DISPLAY_TIER_BASE: Record<CompanyDisplayTier, CompanyProfile["tier"] | readonly CompanyProfile["tier"][]> = {
   finance: "startup",
   hospital: "startup",
   listed: "startup",
@@ -44,7 +44,7 @@ const DISPLAY_TIER_BASE: Record<CompanyDisplayTier, CompanyProfile["tier"]> = {
   broadcaster: "public",
   big4: "foreign",
   groupAffiliate: "foreign",
-  publicBody: "public",
+  publicBody: ["public", "conglomerate"], // 뒤쪽은 기업은행
 };
 
 /**
@@ -76,13 +76,13 @@ const DISPLAY_TIER_IDS: Record<CompanyDisplayTier, readonly string[]> = {
     "wemade", "neowiz", "devsisters", "shift-up", "kakaopay", "afreecatv", "kbank", "socar", "thepinkfong-company",
   ],
   independent: ["sk-rent", "sk-securities", "lotte-insurance", "lotte-card"],
-  publicCorp: ["kepco", "kogas", "ibk"],
+  publicCorp: ["kepco", "kogas"],
   broadcaster: ["mbc", "ytn"],
   big4: ["pwc-korea", "kpmg-korea", "ey-hanyoung", "deloitte-anjin"],
   groupAffiliate: ["starbucks-korea"],
   publicBody: [
     "nhis", "nps", "krc", "hira", "knto", "koica", "korea-env-corp", "koroad", "credit-guarantee", "depic", "housing-finance", "kamco", "kcomwel",
-    "kibo", "kspo", "exim-bank", "kic", "kdb",
+    "kibo", "kspo", "exim-bank", "kic", "kdb", "ibk",
   ],
 };
 
@@ -125,7 +125,7 @@ const NARRATIVE: Record<CompanyDisplayTier, string> = {
 /** 원래 tier 가 맞는 보정 라벨만 돌려준다 (없으면 null → 종전 라벨) */
 export function companyDisplayTier(company: TierCompany): CompanyDisplayTier | null {
   const display = DISPLAY_TIER_BY_ID.get(company.id);
-  return display && DISPLAY_TIER_BASE[display] === company.tier ? display : null;
+  return display && [DISPLAY_TIER_BASE[display]].flat().includes(company.tier) ? display : null;
 }
 
 export function displayTierBadge(company: TierCompany): string | null {

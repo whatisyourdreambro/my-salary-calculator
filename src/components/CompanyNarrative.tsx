@@ -168,7 +168,7 @@ export default function CompanyNarrative({ company }: Props) {
             </h3>
             <p>
               {industryLabelKo(company.industry)} 업종 내 {benchmark.sampleSize}개 회사 데이터 기준,{" "}
-              {koName}의 신입 평균은 업종 평균(
+              {koName}의 {officialEntry ? "2년차 추정은" : "신입 평균은"} 업종 평균(
               {formatSalaryKorean(benchmark.averageEntry)}) 대비{" "}
               <strong>
                 {entryVsIndustryPercent === 0

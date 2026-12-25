@@ -94,8 +94,8 @@ describe("직급별 평균 (은행연합회 지배구조공시, 2025년)", () =>
 });
 
 describe("기업은행 — 국책은행이고, 신입은 알리오 공시 초임이다", () => {
-  it("분류는 대기업이 아니라 공기업이고, 표의 신입 행은 5,820만원이다", () => {
-    expect(displayTierBadge(get("ibk"))).toBe("공기업");
+  it("분류는 대기업·공기업이 아니라 공공기관(기타공공기관)이고, 표의 신입 행은 5,820만원이다", () => {
+    expect(displayTierBadge(get("ibk"))).toBe(displayTierBadge(get("exim-bank"))); // 산업은행·수출입은행과 같은 분류
     const pay = getOfficialEntryPay({ id: "ibk" })!;
     // 기본급 31,722 + 고정수당 15,861 + 실적수당 4,916 + 급여성 복리후생비 402 + 성과상여금 5,291 + 기타 10 (천원)
     expect(pay.totalWon).toBe((31_722 + 15_861 + 4_916 + 402 + 5_291 + 10) * 1000);
@@ -119,8 +119,8 @@ describe("기업은행 — 국책은행이고, 신입은 알리오 공시 초임
   it("공공기관 연봉 쪽의 표에는 넣지 않는다 — 카드의 평균이 정규직 1인당 값이 아니다", () => {
     const html = renderToStaticMarkup(createElement(PublicInstitutionsPage));
     expect(html).not.toContain("/salary-db/ibk");
-    // 급여 공시를 옮긴 39곳(publicPay.ts) — 산업은행은 공시 카드가 없어 들어가지 않는다
-    expect(html).toContain("주요 공공기관 39곳의 공시 연봉");
+    // 급여 공시를 옮긴 40곳(publicPay.ts)
+    expect(html).toContain("주요 공공기관 40곳의 공시 연봉");
   });
 });
 
