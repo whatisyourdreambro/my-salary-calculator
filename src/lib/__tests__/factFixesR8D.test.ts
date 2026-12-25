@@ -200,7 +200,8 @@ describe("samsung-wage-negotiation-2026 — 타결 결과 보강 섹션과 본�
     const body = flat(guide(slug).content);
     expect(body).not.toMatch(/추정: |쟁점|노조 측|신경전|복지포인트/);
     const ko = (man: number) => (man >= 10_000 ? `1억 ${(man - 10_000).toLocaleString("en-US")}만원` : `${man.toLocaleString("en-US")}만원`);
-    for (const pay of [5_500, 7_500, 10_000, 14_000]) {
+    // 마지막 행은 1.2억원 — 1.4억원은 부장급(CL4) 연봉 상한 1억 3,000만원을 넘는다(2026-12-25 검토)
+    for (const pay of [5_500, 7_500, 10_000, 12_000]) {
       for (const pct of [SAMSUNG_WAGE_2026.basePct, SAMSUNG_WAGE_2026.totalPct]) {
         expect(body, `${pay} ${pct}`).toContain(`<td class="p-3">${ko(Math.round((pay * (1000 + pct * 10)) / 1000 + 1e-6))}</td>`);
       }
