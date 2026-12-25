@@ -33,3 +33,12 @@ export function formatManwonKorean(manwon: number): string {
     ? `${eok}억 ${rest.toLocaleString("ko-KR")}만원`
     : `${eok}억원`;
 }
+
+/**
+ * 만원 범위. 둘 다 1억 미만이면 종전 글자 그대로 "5,500~9,000만원", 한쪽이라도 1억 이상이면
+ * "8,000만~1억 3,000만원"·"1억~1억 8,000만원" 처럼 억으로 적는다("10,000~18,000만원"은 읽기 어렵다).
+ */
+export function formatManwonRange(min: number, max: number): string {
+  if (max < EOK_IN_MANWON) return `${min.toLocaleString("ko-KR")}~${max.toLocaleString("ko-KR")}만원`;
+  return `${formatManwonKorean(min).replace(/원$/, "")}~${formatManwonKorean(max)}`;
+}

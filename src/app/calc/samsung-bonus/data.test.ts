@@ -2,7 +2,7 @@
 //
 // 1) opiData/taiData/annualOp 의 발표 전 null 강제·라벨 파생을 검사한다.
 // 2) page.tsx·Client.tsx·TaiCalculator.tsx 본문에 반기·실지급률 리터럴이 다시 박히지 않도록
-//    허용 목록 방식으로 스캔한다 — 12월 TAI H2·1월 OPI 발표 때 데이터 파일만 고치면 되게.
+//    소스 텍스트를 스캔한다 — 다음 TAI·OPI 발표 때 데이터 파일만 고치면 되게.
 // jsdom 없음 — 순수 데이터와 소스 텍스트만 본다.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,6 +14,7 @@ import {
   TAI_H2_PAY_DATE,
   TAI_LATEST,
   TAI_LATEST_TOP,
+  TAI_PREVIOUS,
   TAI_RATES_2026_H1,
   TAI_RATES_2026_H2,
   taiRateSummary,
@@ -40,29 +41,25 @@ describe("opiData — 2025년 실적분 동결값·파생", () => {
   });
 });
 
-describe("taiData — H1 동결값 · H2 null 슬롯 · 라벨 파생", () => {
+describe("taiData — H1 동결값 · H2 확정 · 라벨 파생", () => {
   it("2026 상반기 11행 (2026-07-06 발표)", () => {
     expect(TAI_RATES_2026_H1).toHaveLength(11);
     expect(TAI_RATES_2026_H1.find((r) => r.id === "memory")?.rate).toBe(100);
     expect(TAI_RATES_2026_H1.find((r) => r.id === "mx")?.rate).toBe(50);
     expect(TAI_RATES_2026_H1.find((r) => r.id === "da")?.rate).toBe(25);
   });
-  it("하반기 슬롯: 발표 전 3필드 전부 null, 채우면 전부 non-null (추정 카피 금지)", () => {
-    if (TAI_RATES_2026_H2) {
-      expect(TAI_RATES_2026_H2.length).toBeGreaterThan(0);
-      expect(TAI_H2_ANNOUNCED_DATE).not.toBeNull();
-      expect(TAI_H2_PAY_DATE).not.toBeNull();
-      expect(TAI_LATEST.half).toBe("H2");
-    } else {
-      expect(TAI_H2_ANNOUNCED_DATE).toBeNull();
-      expect(TAI_H2_PAY_DATE).toBeNull();
-      expect(TAI_LATEST.half).toBe("H1");
-      expect(TAI_LATEST.periodLabel).toBe("2026년 상반기");
-      expect(TAI_LATEST.shortLabel).toBe("2026 상반기");
-      expect(TAI_LATEST.rates).toBe(TAI_RATES_2026_H1);
-      expect(TAI_LATEST.announcedDate).toBe("2026년 7월 6일");
-      expect(TAI_LATEST.payDate).toBe("2026년 7월 8일");
-    }
+  // 지급률 11행의 값은 src/lib/__tests__/y27SamsungTaiH2.test.ts 가 보도와 대조한다.
+  it("2026 하반기는 발표됐다 — 3필드가 모두 있고, 최신 반기의 이름·날짜가 거기서 나온다", () => {
+    expect(TAI_RATES_2026_H2).toHaveLength(11);
+    expect(TAI_H2_ANNOUNCED_DATE).toBe("2026년 12월 22일");
+    expect(TAI_H2_PAY_DATE).toBe("2026년 12월 24일");
+    expect(TAI_LATEST).toMatchObject({ half: "H2", periodLabel: "2026년 하반기", shortLabel: "2026 하반기" });
+    expect(TAI_LATEST.rates).toBe(TAI_RATES_2026_H2);
+    expect(TAI_LATEST.announcedDate).toBe(TAI_H2_ANNOUNCED_DATE);
+    expect(TAI_LATEST.payDate).toBe(TAI_H2_PAY_DATE);
+    // 바로 앞 반기(비교 문장용)는 상반기 — 2026-07-06 보도, 7월 8일 지급
+    expect(TAI_PREVIOUS).toMatchObject({ half: "H1", periodLabel: "2026년 상반기", shortLabel: "2026 상반기", announcedDate: "2026년 7월 6일", payDate: "2026년 7월 8일" });
+    expect(TAI_PREVIOUS?.rates).toBe(TAI_RATES_2026_H1);
   });
   it("최고 지급률 행·요약 문자열", () => {
     expect(TAI_LATEST_TOP.division).toBe("메모리");
@@ -110,9 +107,8 @@ describe("annualOp — 잠정실적 트리거 (1/8)", () => {
   });
 });
 
-// ── 잔존 문자열 게이트 (허용 목록 방식) ─────────────────────────────────────
-// 본문 파일에 반기 라벨·실지급률·지급일 리터럴이 남아 있으면 실패한다. 주석 줄과
-// 아래 ALLOW 에 등록된 줄(검색 키워드 등 의도적 고정 문자열)만 통과.
+// ── 잔존 문자열 게이트 ─────────────────────────────────────
+// 본문 파일에 반기 라벨·실지급률·지급일 리터럴이 남아 있으면 실패한다. 주석 줄만 통과한다.
 const DIR = join(__dirname);
 const SCAN_FILES = ["page.tsx", "Client.tsx", "TaiCalculator.tsx"];
 const FORBIDDEN: RegExp[] = [
@@ -127,12 +123,11 @@ const FORBIDDEN: RegExp[] = [
   /2026-01-30/,
   /2026년 1월 30일/,
   /메모리 100%/,
+  /MX(?: \(스마트폰\))? 25%/,
+  /\(DA\) 12\.5%/,
+  /12월 2[24]일/,
   /7월 6일 사내 공지/,
 ];
-const ALLOW: string[] = [
-  '"삼성 TAI 상반기"', // 검색 키워드(메타) — 반기 고정 표기 의도
-  "잠정합의안(현금 40% + 자사주 60%)", // (SK 문장은 이번 배치에서 제거 — 남아 있으면 실패해야 하므로 등록하지 않음)
-].filter((s) => !s.startsWith("잠정합의안"));
 const isComment = (line: string) => /^\s*(?:\/\/|\/\*|\*|\{\/\*)/.test(line);
 
 describe("잔존 문자열 게이트 — 반기·실지급률 리터럴은 데이터 파일에만", () => {
@@ -142,7 +137,6 @@ describe("잔존 문자열 게이트 — 반기·실지급률 리터럴은 데�
       const hits: string[] = [];
       lines.forEach((line, i) => {
         if (isComment(line)) return;
-        if (ALLOW.some((a) => line.includes(a))) return;
         for (const re of FORBIDDEN) {
           if (re.test(line)) hits.push(`${file}:${i + 1} ${re} :: ${line.trim().slice(0, 90)}`);
         }

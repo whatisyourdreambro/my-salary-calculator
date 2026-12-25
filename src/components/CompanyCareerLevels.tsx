@@ -137,12 +137,15 @@ export default function CompanyCareerLevels({ company }: Props) {
                   </tr>
                 </thead>
                 <tbody>
-                  {group.steps.map((step) => (
+                  {group.steps.map((step) => {
+                    // 아래에 설명 줄이 붙는 좁은 화면에서는 금액과 설명이 한 묶음으로 보이게 아래 여백을 줄인다
+                    const pad = step.description ? "pt-3 pb-1 md:pb-3" : "py-3";
+                    return (
                     <Fragment key={step.label}>
                     <tr
                       className={`border-canvas-deep/60 align-top md:border-b md:last:border-0${step.description ? "" : " border-b last:border-0"}`}
                     >
-                      <td className="py-3 pr-2 font-bold sm:pr-4 sm:whitespace-nowrap">
+                      <td className={`${pad} pr-2 font-bold sm:pr-4 sm:whitespace-nowrap`}>
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="whitespace-nowrap">{step.label}</span>
                           {step.isCapReached && (
@@ -152,10 +155,10 @@ export default function CompanyCareerLevels({ company }: Props) {
                           )}
                         </div>
                       </td>
-                      <td className="whitespace-nowrap py-3 pr-2 text-right tabular-nums font-semibold sm:pr-4">
+                      <td className={`whitespace-nowrap ${pad} pr-2 text-right tabular-nums font-semibold sm:pr-4`}>
                         {typeof step.baseManwon === "number" ? fmt(step.baseManwon) : "—"}
                       </td>
-                      <td className="whitespace-nowrap py-3 text-right tabular-nums font-bold text-primary sm:pr-4">
+                      <td className={`whitespace-nowrap ${pad} text-right tabular-nums font-bold text-primary sm:pr-4`}>
                         {step.totalManwon ? fmt(step.totalManwon) : "—"}
                       </td>
                       <td className="py-3 text-xs text-faint hidden md:table-cell leading-relaxed">
@@ -171,7 +174,8 @@ export default function CompanyCareerLevels({ company }: Props) {
                       </tr>
                     )}
                     </Fragment>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

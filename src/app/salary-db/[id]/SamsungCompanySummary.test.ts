@@ -7,6 +7,7 @@ import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { dartCompanyStatsById } from "@/lib/salary-data/dartReport";
 import CompanyDisclosedSalary from "@/components/CompanyDisclosedSalary";
 import SamsungCompanySummary, { SamsungSectionAnchor } from "./SamsungCompanySummary";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/salary-db/samsung-electronics" }));
 
@@ -18,9 +19,9 @@ describe("삼성 회사 페이지의 연봉 기준 요약", () => {
     const html = renderToStaticMarkup(createElement(SamsungCompanySummary, { company: samsung, dartSalaryManwon }));
     expect(html).toContain("공시 기준 직원 평균");
     expect(html).toContain(`${samsung.disclosed!.fiscalYear} 사업연도`);
-    expect(html).toContain(`${samsung.disclosed!.avgSalaryManwon.toLocaleString("ko-KR")}만원`);
+    expect(html).toContain(formatManwonKorean(samsung.disclosed!.avgSalaryManwon));
     expect(html).toContain("본 DB 신입 총연봉 추정 · 세전");
-    expect(html).toContain(`${((samsung.salary.entry.base + (samsung.salary.entry.incentive.avgAmount || 0)) / 10000).toLocaleString("ko-KR")}만원`);
+    expect(html).toContain(formatManwonKorean((samsung.salary.entry.base + (samsung.salary.entry.incentive.avgAmount || 0)) / 10000));
     expect(html).toContain("CL 표는 보도·공개 자료와 성과급 가정을 반영한 별도 기준");
     const escapedSource = renderToStaticMarkup(createElement("span", null, samsung.disclosed!.source)).slice(6, -7);
     expect(html).toContain(escapedSource);
@@ -34,7 +35,7 @@ describe("삼성 회사 페이지의 연봉 기준 요약", () => {
     const card = renderToStaticMarkup(createElement(CompanyDisclosedSalary, { company: samsung, dartSalaryManwon }));
     expect(card.includes("DART 급여총액÷인원 산정치")).toBe(html.includes("DART 급여총액÷인원 산정치"));
     if (card.includes("DART 급여총액÷인원 산정치")) {
-      expect(html).toContain(`${dartSalaryManwon!.toLocaleString("ko-KR")}만원`);
+      expect(html).toContain(formatManwonKorean(dartSalaryManwon!));
     }
   });
 
@@ -57,7 +58,7 @@ describe("삼성 회사 페이지의 연봉 기준 요약", () => {
       company: samsung, dartSalaryManwon: 20000,
     }));
     expect(near).not.toContain("DART 급여총액÷인원 산정치");
-    expect(far).toContain("DART 급여총액÷인원 산정치는 20,000만원");
+    expect(far).toContain("DART 급여총액÷인원 산정치는 2억원");
   });
 
   it("다른 회사에는 요약이나 앵커 wrapper DOM을 추가하지 않는다", () => {

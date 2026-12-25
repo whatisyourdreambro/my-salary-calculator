@@ -29,7 +29,9 @@ describe('home loan repayment illustration', () => {
 
   it.each([[0, 4, 30], [-1, 4, 30], [100, -1, 30], [100, 4, 0], [NaN, 4, 30]])(
     'does not return an invalid repayment for %s / %s / %s', (principal, rate, years) => {
-      expect(calculateHomeLoanRepayment(principal, rate, years, 'equalPrincipalAndInterest').monthlyPayment).toBe(0);
+      for (const type of ['equalPrincipal', 'equalPrincipalAndInterest'] as const) {
+        expect(calculateHomeLoanRepayment(principal, rate, years, type)).toEqual({ monthlyPayment: 0, totalInterest: 0, totalPayment: 0 });
+      }
     },
   );
 });

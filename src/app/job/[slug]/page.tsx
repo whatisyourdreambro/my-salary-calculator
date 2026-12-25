@@ -13,7 +13,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { formatSalaryKorean } from "@/lib/companyContentBuilder";
-import { formatManwonKorean } from "@/lib/manwonFormat";
+import { formatManwonKorean, formatManwonRange } from "@/lib/manwonFormat";
 import { resolveJobMeta } from "@/lib/jobSeoOverrides";
 import { jobSalaryHref } from "@/lib/salaryStaticParams";
 
@@ -136,7 +136,10 @@ export default async function JobPage({ params: pendingParams }: Props) {
 
   const maxSalary = job.salary.senior.max;
   // 경력별 연봉 표·실수령액 버튼 금액 표기 — compactManwon 직업만 쉼표 없이(값은 그대로, jobsData 주석 참조)
-  const manwon = (n: number) => (job.compactManwon ? String(n) : n.toLocaleString());
+  // 1억 이상은 억으로 적는다(1억 3,000만원). 1억 미만은 종전 글자 그대로(좁은 카드용 compactManwon 은 쉼표 없이).
+  const manwon = (n: number) => (job.compactManwon && n < 10_000 ? `${n}만원` : formatManwonKorean(n));
+  const manwonRange = (min: number, max: number) =>
+    job.compactManwon && max < 10_000 ? `${min}~${max}만원` : formatManwonRange(min, max);
 
   const breadcrumb = autoBreadcrumbLd(`/job/${job.id}`, {
     overrides: { job: "직업별 연봉" },
@@ -234,7 +237,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
               <div className="sm:text-right flex-shrink-0">
                 <div className="text-sm text-gray-500 dark:text-gray-400">전체 평균</div>
                 <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
-                  {job.salary.overall.toLocaleString()}만원
+                  {formatManwonKorean(job.salary.overall)}
                 </div>
                 <Link
                   href={jobSalaryHref(job.salary.overall)}
@@ -261,12 +264,12 @@ export default async function JobPage({ params: pendingParams }: Props) {
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</span>
                     <div className="flex items-center gap-3 text-sm">
-                      <span className="text-muted-foreground">{manwon(data.min)}~{manwon(data.max)}만원</span>
+                      <span className="text-muted-foreground">{manwonRange(data.min, data.max)}</span>
                       <Link
                         href={href}
                         className="font-bold text-blue-600 dark:text-blue-400 hover:underline"
                       >
-                        평균 {manwon(data.avg)}만원
+                        평균 {manwon(data.avg)}
                       </Link>
                     </div>
                   </div>
@@ -294,7 +297,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
           <section className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-6 mb-6 text-white">
             <h2 className="text-lg font-bold mb-2">세후 실수령액 바로 계산</h2>
             <p className="text-blue-100 text-sm mb-4">
-              {job.name} 평균 연봉 {job.salary.overall.toLocaleString()}만원 기준 월 실수령액은 얼마일까요?
+              {job.name} 평균 연봉 {formatManwonKorean(job.salary.overall)} 기준 월 실수령액은 얼마일까요?
             </p>
             <div className="flex flex-wrap gap-2">
               {[job.salary.entry.avg, job.salary.junior.avg, job.salary.senior.avg].map((amt) => (
@@ -303,7 +306,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
                   href={jobSalaryHref(amt)}
                   className="px-4 py-2 bg-white/10 hover:bg-white/15 rounded-lg text-sm font-medium transition-colors"
                 >
-                  연봉 {manwon(amt)}만원 →
+                  연봉 {manwon(amt)} →
                 </Link>
               ))}
             </div>
@@ -432,7 +435,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
                       {j.name}
                     </span>
                     <span className="text-sm text-blue-600 dark:text-blue-400 font-semibold">
-                      평균 {j.salary.overall.toLocaleString()}만원
+                      평균 {formatManwonKorean(j.salary.overall)}
                     </span>
                   </Link>
                 ))}

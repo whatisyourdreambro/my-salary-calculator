@@ -36,6 +36,7 @@ import { ShieldCheck, TrendingUp } from "lucide-react";
 import { GuideMidAd, CalcResultAd } from "@/components/AdPlacement";
 import CitationCopyButton from "@/components/CitationCopyButton";
 import type { RankingRow } from "@/lib/salary-data/dartRanking";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -73,7 +74,7 @@ function IndustryRankTable({ rows }: { rows: RankingRow[] }) {
                 )}
               </td>
               <td className="py-2 px-3 tabular-nums font-black text-electric">
-                {fmtManwon(row.avgSalaryManwon)}
+                {formatManwonKorean(row.avgSalaryManwon)}
               </td>
               <td className="py-2 px-3 tabular-nums text-muted-blue">
                 {row.employeeCount.toLocaleString("ko-KR")}명
@@ -89,14 +90,6 @@ function IndustryRankTable({ rows }: { rows: RankingRow[] }) {
   );
 }
 
-function fmtManwon(manwon: number): string {
-  const eok = Math.floor(manwon / 10000);
-  const rest = manwon % 10000;
-  if (eok > 0 && rest > 0) return `${eok}억 ${rest.toLocaleString("ko-KR")}만원`;
-  if (eok > 0) return `${eok}억원`;
-  return `${rest.toLocaleString("ko-KR")}만원`;
-}
-
 export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
   const params = await pendingParams;
   const r = getIndustryRanking(params.industryId);
@@ -104,9 +97,9 @@ export async function generateMetadata({ params: pendingParams }: Props): Promis
   return buildPageMetadata({
     // 검색어 '상장사'는 head 메타 전용 — 본문은 공시기업+상장 여부 단서 유지 (591d437de/SEO-04)
     title: `${r.industryKo} 상장사 연봉 순위 — 공시 평균연봉 ${r.companyCount}곳 (${DART_RANKING_YEAR})`,
-    description: `${r.industryKo} 상장사 ${r.companyCount}곳의 DART 사업보고서 공시 평균연봉 순위입니다. 업종 가중 평균 ${fmtManwon(
+    description: `${r.industryKo} 상장사 ${r.companyCount}곳의 DART 사업보고서 공시 평균연봉 순위입니다. 업종 가중 평균 ${formatManwonKorean(
       r.weightedAvgManwon
-    )}·중위 ${fmtManwon(r.medianManwon)} — 추정이 아닌 공시 원값 전수 순위표.`,
+    )}·중위 ${formatManwonKorean(r.medianManwon)} — 추정이 아닌 공시 원값 전수 순위표.`,
     path: `/salary-db/listed/industry/${r.industryId}`,
     keywords: [
       `${r.industryKo} 연봉 순위`,
@@ -137,16 +130,16 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
   const faqItems = [
     {
       question: `${r.industryKo} 공시기업 평균연봉은 얼마인가요?`,
-      answer: `${DART_RANKING_YEAR} 사업연도 공시 기준 ${r.industryKo} 공시기업 ${r.companyCount}곳의 직원 수 가중 평균연봉은 ${fmtManwon(
+      answer: `${DART_RANKING_YEAR} 사업연도 공시 기준 ${r.industryKo} 공시기업 ${r.companyCount}곳의 직원 수 가중 평균연봉은 ${formatManwonKorean(
         r.weightedAvgManwon
-      )}, 중위값은 ${fmtManwon(r.medianManwon)}입니다 (직원 합계 ${r.totalEmployees.toLocaleString(
+      )}, 중위값은 ${formatManwonKorean(r.medianManwon)}입니다 (직원 합계 ${r.totalEmployees.toLocaleString(
         "ko-KR"
       )}명).`,
     },
     {
       question: `${r.industryKo}에서 평균연봉이 가장 높은 공시기업은 어디인가요?`,
       // 조사는 회사명 받침으로 (2026-11-15 app-data-pages-b03-F08 — 종전 '한국씨티은행로'·'SK텔레콤로'·'HMM로')
-      answer: `${josa(top1.nameKo, "으로/로")}, ${DART_RANKING_YEAR} 공시 평균연봉 ${fmtManwon(
+      answer: `${josa(top1.nameKo, "으로/로")}, ${DART_RANKING_YEAR} 공시 평균연봉 ${formatManwonKorean(
         top1.avgSalaryManwon
       )}(직원 ${top1.employeeCount.toLocaleString("ko-KR")}명)입니다.`,
     },
@@ -170,7 +163,7 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
           datasetLd({
             name: `${r.industryKo} 공시기업 공시 평균연봉 순위 (${DART_RANKING_YEAR})`,
             // META-11 — Google Dataset description 50자 이상: 사업연도·가중 평균까지 업종 고유 값으로
-            description: `DART 사업보고서 ${DART_RANKING_YEAR} 사업연도 기준 ${r.industryKo} 공시기업 ${r.companyCount}곳의 평균연봉·직원 수·근속연수 순위 데이터 (직원 수 가중 평균 ${fmtManwon(r.weightedAvgManwon)})`,
+            description: `DART 사업보고서 ${DART_RANKING_YEAR} 사업연도 기준 ${r.industryKo} 공시기업 ${r.companyCount}곳의 평균연봉·직원 수·근속연수 순위 데이터 (직원 수 가중 평균 ${formatManwonKorean(r.weightedAvgManwon)})`,
             url: path,
             // 페이지 수정일(순위 기준 변경) — 보이는 '데이터 기준일'은 DART_RANKING_DATE 그대로
             dateModified: DART_RANKING_PAGE_MODIFIED,
@@ -199,10 +192,10 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
           <p className="speakable-summary text-sm sm:text-[15px] leading-7 text-muted-blue max-w-3xl">
             {DART_RANKING_YEAR} 사업연도 사업보고서 공시 기준 {r.industryKo} 공시기업{" "}
             {r.companyCount}곳의 평균연봉 순위입니다. 업종 가중 평균은{" "}
-            <strong className="text-navy">{fmtManwon(r.weightedAvgManwon)}</strong>, 중위값은{" "}
-            <strong className="text-navy">{fmtManwon(r.medianManwon)}</strong>이며, 1위는{" "}
+            <strong className="text-navy">{formatManwonKorean(r.weightedAvgManwon)}</strong>, 중위값은{" "}
+            <strong className="text-navy">{formatManwonKorean(r.medianManwon)}</strong>이며, 1위는{" "}
             <strong className="text-navy">{top1.nameKo}</strong>(
-            {fmtManwon(top1.avgSalaryManwon)})입니다. 급여총액 ÷ 직원 수 산정치로, 신입
+            {formatManwonKorean(top1.avgSalaryManwon)})입니다. 급여총액 ÷ 직원 수 산정치로, 신입
             초봉이 아닙니다.
           </p>
         </section>
@@ -211,11 +204,11 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
         <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8" aria-label="업종 핵심 지표">
           <div className="rounded-2xl border border-canvas-200 bg-white p-4">
             <p className="text-xs text-faint-blue mb-1">가중 평균연봉</p>
-            <p className="font-black text-navy text-lg leading-tight">{fmtManwon(r.weightedAvgManwon)}</p>
+            <p className="font-black text-navy text-lg leading-tight">{formatManwonKorean(r.weightedAvgManwon)}</p>
           </div>
           <div className="rounded-2xl border border-canvas-200 bg-white p-4">
             <p className="text-xs text-faint-blue mb-1">중위 연봉</p>
-            <p className="font-black text-navy text-lg leading-tight">{fmtManwon(r.medianManwon)}</p>
+            <p className="font-black text-navy text-lg leading-tight">{formatManwonKorean(r.medianManwon)}</p>
           </div>
           <div className="rounded-2xl border border-canvas-200 bg-white p-4">
             <p className="text-xs text-faint-blue mb-1">공시기업 수</p>
@@ -319,7 +312,7 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
           </p>
           {/* 인용 복사 — R2 B4 (운영자 승인 2026-08-31): 데이터 변수 기반 빌드타임 생성 */}
           <CitationCopyButton
-            quote={`${DART_RANKING_YEAR} 사업연도 DART 공시 기준 ${r.industryKo} 공시기업 ${r.companyCount}곳의 평균연봉은 직원 수 가중 평균 ${fmtManwon(r.weightedAvgManwon)}, 중위 ${fmtManwon(r.medianManwon)}이며, 1위는 ${top1.nameKo}(${fmtManwon(top1.avgSalaryManwon)})다.`}
+            quote={`${DART_RANKING_YEAR} 사업연도 DART 공시 기준 ${r.industryKo} 공시기업 ${r.companyCount}곳의 평균연봉은 직원 수 가중 평균 ${formatManwonKorean(r.weightedAvgManwon)}, 중위 ${formatManwonKorean(r.medianManwon)}이며, 1위는 ${top1.nameKo}(${formatManwonKorean(top1.avgSalaryManwon)})다.`}
             path={path}
             quoteId={`industry-${r.industryId}`}
             sourceLabel="공시기업 공시 연봉 DB"

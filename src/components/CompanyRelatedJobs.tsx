@@ -17,6 +17,7 @@ import Link from "@/components/AppLink";
 // 2026-09-11: companyJobsMap.ts(industriesData·jobsData 118KB 를 최상위 import)가 아니라 데이터 없는
 // companyJobsResolve.ts 를 import — /salary-db/* layout 청크에서 직업 프로필 전체(30KB br)가 빠진다.
 import { resolveHub, type CompanyJobsMap } from "@/lib/companyJobsResolve";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 const MAX_WIDTH_CLASS = {
   "3xl": "max-w-3xl",
@@ -30,15 +31,6 @@ interface CompanyRelatedJobsProps {
   /** 소속 layout 컨테이너 폭과 맞출 것 (salary-db 는 5xl) */
   maxWidth?: keyof typeof MAX_WIDTH_CLASS;
   className?: string;
-}
-
-/** 만원 단위 → "1억 2,000만원" / "4,500만원" */
-function formatManwon(manwon: number): string {
-  const eok = Math.floor(manwon / 10000);
-  const rest = manwon % 10000;
-  if (eok > 0 && rest > 0) return `${eok}억 ${rest.toLocaleString("ko-KR")}만원`;
-  if (eok > 0) return `${eok}억원`;
-  return `${rest.toLocaleString("ko-KR")}만원`;
 }
 
 export default function CompanyRelatedJobs({
@@ -71,7 +63,7 @@ export default function CompanyRelatedJobs({
               {job.name} 연봉
             </span>
             <span className="text-xs text-muted-blue dark:text-canvas-300">
-              평균 {formatManwon(job.avg)}
+              평균 {formatManwonKorean(job.avg)}
             </span>
             <ArrowRight className="w-3.5 h-3.5 text-electric flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
           </Link>

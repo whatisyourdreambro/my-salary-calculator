@@ -9,14 +9,7 @@
 import Link from "@/components/AppLink";
 import { dartReportStats, getListedBySalaryBand } from "@/lib/salary-data/dartReport";
 import { ShieldCheck } from "lucide-react";
-
-function fmtManwon(manwon: number): string {
-  const eok = Math.floor(manwon / 10000);
-  const rest = manwon % 10000;
-  if (eok > 0 && rest > 0) return `${eok}억 ${rest.toLocaleString("ko-KR")}만원`;
-  if (eok > 0) return `${eok}억원`;
-  return `${rest.toLocaleString("ko-KR")}만원`;
-}
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 export default function ListedSalaryBandTable({
   annualWon,
@@ -36,7 +29,7 @@ export default function ListedSalaryBandTable({
         className="text-lg font-black text-navy mb-1 inline-flex items-center gap-2"
       >
         <ShieldCheck size={17} className="text-electric" aria-hidden="true" />
-        {title ?? `연봉 ${fmtManwon(Math.round(annualWon / 10000))} 수준의 공시기업`}
+        {title ?? `연봉 ${formatManwonKorean(Math.round(annualWon / 10000))} 수준의 공시기업`}
       </h2>
       <p className="text-xs text-muted-blue mb-4">
         {dartReportStats.rankYear} 사업연도 DART 사업보고서 직원 현황의 연간 급여총액을 인원으로 나눈 값이
@@ -65,7 +58,7 @@ export default function ListedSalaryBandTable({
                   )}
                 </td>
                 <td className="py-2 px-3 tabular-nums font-black text-electric">
-                  {fmtManwon(row.avgSalaryManwon)}
+                  {formatManwonKorean(row.avgSalaryManwon)}
                 </td>
                 <td className="py-2 px-3 tabular-nums text-muted-blue">
                   {row.employeeCount.toLocaleString("ko-KR")}명

@@ -47,14 +47,18 @@ describe('FIRE same-year life events from the actual route calculation', () => {
     expect(combined).toEqual(calculate(inputs, [event('oneTimeIncome', 20_000_000), event('oneTimeExpense', 10_000_000)]));
   });
 
-  it('preserves single-event results and keeps a future event out of the wrong year', () => {
-    const oldCode = code.replace('lifeEvents.filter((e) => e.year === years)', 'lifeEvents.find((e) => e.year === years)')
-      .replace('for (const eventForYear of eventsForYear)', 'if (eventsForYear)')
-      .replace('if (eventsForYear) {', 'if (eventsForYear) { const eventForYear = eventsForYear;');
-    const previous = new Function(oldCode + '\nreturn calculateFireDate;')() as typeof calculate;
-    for (const events of [[], [event('oneTimeExpense', 10_000_000)], [event('oneTimeIncome', 20_000_000)],
-      [{ ...event('oneTimeExpense', 10_000_000), year: 3 }]]) {
-      expect(calculate(inputs, events)).toEqual(previous(inputs, events));
-    }
+  // Expected values come from a separate year-by-year ledger, not from the page code: assets x 1.04, then that year's
+  // event, while the 300m target (12 x 1m / 4%) grows 2% a year. No event: ln 3 / ln(1.04 / 1.02) = 56.58, so 57 years.
+  it.each([
+    ['no event', [], { yearsToFire: 57, finalAge: 87, finalTargetAmount: 927_536_578, totalContributions: 100_000_000, totalReturns: 835_191_046 }],
+    ['a 10m expense in year 1', [event('oneTimeExpense', 10_000_000)],
+      { yearsToFire: 62, finalAge: 92, finalTargetAmount: 1_024_075_330, totalContributions: 100_000_000, totalReturns: 938_398_775 }],
+    ['a 20m income in year 1', [event('oneTimeIncome', 20_000_000)],
+      { yearsToFire: 48, finalAge: 78, finalTargetAmount: 776_121_116, totalContributions: 120_000_000, totalReturns: 663_409_137 }],
+    ['the same 10m expense in year 3, which costs less growth', [{ ...event('oneTimeExpense', 10_000_000), year: 3 }],
+      { yearsToFire: 62, finalAge: 92, finalTargetAmount: 1_024_075_330, totalContributions: 100_000_000, totalReturns: 946_652_637 }],
+  ] as [string, Event[], Record<string, number>][])('applies %s in its own year', (_name, events, expected) => {
+    // Coast target: 300m x (1.02 / 1.04)^35. Barista target: half of the spending, 6m / 4%.
+    expect(calculate(inputs, events)).toEqual({ ...expected, coastFireTarget: 152_040_886, baristaTargetAmount: 150_000_000 });
   });
 });

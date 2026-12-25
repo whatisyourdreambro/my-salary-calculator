@@ -16,13 +16,13 @@ describe("guide heading targets", () => {
   it("keeps the first explicit ID and makes duplicate titles/IDs reachable", () => {
     const result = prepareGuideHeadings("<h2 id='same'>제목</h2><h2 id='same'>제목</h2><h2>제목</h2>");
     expect(result.headings.map(heading => heading.id)).toEqual(["same", "guide-section-1", "guide-section-2"]);
+    expect(result.html).toBe('<h2 id=\'same\'>제목</h2><h2 id="guide-section-1">제목</h2><h2 id="guide-section-2">제목</h2>');
   });
   it("adds IDs after original article/ad segmentation without moving boundaries", () => {
     const segments = ['<p>요약</p><h2>첫 항목</h2><p>값</p>', '<h2 id="source">출처</h2><p>공식 자료</p>'];
     const result = prepareGuideHeadings(segments.join(""), segments);
     expect(result.segments).toHaveLength(2);
-    expect(result.segments[0]).toContain("첫 항목");
-    expect(result.segments[0]).not.toContain("공식 자료");
+    expect(result.segments[0]).toBe('<p>요약</p><h2 id="guide-section-1">첫 항목</h2><p>값</p>');
     expect(result.segments[1]).toBe(segments[1]);
     expect(prepareGuideHeadings(result.html).html).toBe(result.html);
   });

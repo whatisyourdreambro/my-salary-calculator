@@ -10,7 +10,7 @@
 
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
-import MetricRankingView, { fmtManwon } from "../MetricRankingView";
+import MetricRankingView from "../MetricRankingView";
 import { josa } from "@/lib/josa";
 import {
   topRaiseRows,
@@ -25,6 +25,7 @@ import {
   LISTED_DIVERGENCE_EXCLUDED,
 } from "@/lib/salary-data/dartRanking";
 import { RANKING_DIVERGENCE_MAX_PCT } from "@/lib/salary-data/dartRankingGuards";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 export const dynamic = "force-static";
 
@@ -69,7 +70,7 @@ function OutlierList() {
               <tr key={row.stockCode || row.nameKo} className="border-b border-canvas-200/60">
                 <td className="py-1.5 pr-3 font-bold text-navy">{row.nameKo}</td>
                 <td className="py-1.5 pr-3 tabular-nums text-muted-blue">
-                  {pct(row.raisePct)}% ({fmtManwon(row.prevSalaryManwon ?? 0)}→{fmtManwon(row.avgSalaryManwon)})
+                  {pct(row.raisePct)}% ({formatManwonKorean(row.prevSalaryManwon ?? 0)}→{formatManwonKorean(row.avgSalaryManwon)})
                 </td>
                 <td className="py-1.5 pr-3 tabular-nums text-muted-blue">
                   {row.employeeCount.toLocaleString("ko-KR")}명
@@ -100,7 +101,7 @@ export default function TopRaisePage() {
             순위입니다. 비교 가능한 공시기업 {raiseEligibleCount.toLocaleString("ko-KR")}곳 기준이며,
             1위는 <strong className="text-navy">{top1.nameKo}</strong>(
             {pct(top1.raisePct)}%,{" "}
-            {fmtManwon(top1.prevSalaryManwon ?? 0)} → {fmtManwon(top1.avgSalaryManwon)})입니다.
+            {formatManwonKorean(top1.prevSalaryManwon ?? 0)} → {formatManwonKorean(top1.avgSalaryManwon)})입니다.
             직원 수 급변·최저임금 미달 등 왜곡 가능성이 큰 회사는 순위에서 뺐습니다.
           </>
         ),
@@ -110,7 +111,7 @@ export default function TopRaisePage() {
             {pct(row.raisePct)}%
             {row.prevSalaryManwon != null && (
               <span className="ml-1 text-xs font-normal text-faint-blue">
-                ({fmtManwon(row.prevSalaryManwon)}→)
+                ({formatManwonKorean(row.prevSalaryManwon)}→)
               </span>
             )}
           </>
@@ -118,9 +119,9 @@ export default function TopRaisePage() {
         faqItems: [
           {
             question: "연봉 인상률이 가장 높은 공시기업은 어디인가요?",
-            answer: `${DART_RANKING_YEAR} 공시 기준 ${josa(top1.nameKo, "으로/로")}, 전년 대비 ${pct(top1.raisePct)}%(${fmtManwon(
+            answer: `${DART_RANKING_YEAR} 공시 기준 ${josa(top1.nameKo, "으로/로")}, 전년 대비 ${pct(top1.raisePct)}%(${formatManwonKorean(
               top1.prevSalaryManwon ?? 0
-            )} → ${fmtManwon(top1.avgSalaryManwon)}) 올랐습니다.`,
+            )} → ${formatManwonKorean(top1.avgSalaryManwon)}) 올랐습니다.`,
           },
           {
             question: "인상률은 어떻게 계산하나요?",
@@ -148,7 +149,7 @@ export default function TopRaisePage() {
         rows: topRaiseRows,
         // R2 B4 (2026-08-31) — 데이터 변수 기반 인용문 (하드코딩 금지). 순위 행(top1)만 사용 — 이상치 인용 금지
         citation: {
-          quote: `${DART_RANKING_YEAR} 사업연도 DART 공시 기준 평균연봉 인상률 1위 공시기업은 ${josa(top1.nameKo, "으로/로")}, 전년 대비 ${pct(top1.raisePct)}%(${fmtManwon(top1.prevSalaryManwon ?? 0)} → ${fmtManwon(top1.avgSalaryManwon)}) 올랐다. 비교 가능한 공시기업 ${raiseEligibleCount.toLocaleString("ko-KR")}곳 기준이며 직원 수 급변·최저임금 미달·이상치 기업은 제외했다.`,
+          quote: `${DART_RANKING_YEAR} 사업연도 DART 공시 기준 평균연봉 인상률 1위 공시기업은 ${josa(top1.nameKo, "으로/로")}, 전년 대비 ${pct(top1.raisePct)}%(${formatManwonKorean(top1.prevSalaryManwon ?? 0)} → ${formatManwonKorean(top1.avgSalaryManwon)}) 올랐다. 비교 가능한 공시기업 ${raiseEligibleCount.toLocaleString("ko-KR")}곳 기준이며 직원 수 급변·최저임금 미달·이상치 기업은 제외했다.`,
           quoteId: "top-raise-no1",
         },
       }}
