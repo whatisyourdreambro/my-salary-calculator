@@ -352,9 +352,10 @@ describe("프리랜서/알바 계산기 (freelancerCalculator)", () => {
   it("4대보험 분기 — 장기요양보험 포함 (2026-08 누락 보완 회귀 방지)", () => {
     const income = 2_500_000;
     const r = calculatePartTimeSalary(income, "part_time");
-    const expectedLtc = Math.round(
-      income *
-        CURRENT_INSURANCE_RATES.HEALTH_INSURANCE *
+    // 직장인 탭과 같이 건강보험료·장기요양보험료를 각각 10원 미만에서 자른다 (2026-12-25)
+    const floorTo10 = (won: number) => Math.floor(Math.round(won) / 10) * 10;
+    const expectedLtc = floorTo10(
+      floorTo10(income * CURRENT_INSURANCE_RATES.HEALTH_INSURANCE) *
         CURRENT_INSURANCE_RATES.LONG_TERM_CARE_RATIO
     );
     expect(r.longTermCare).toBe(expectedLtc);

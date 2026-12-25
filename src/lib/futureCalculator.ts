@@ -146,7 +146,7 @@ export function calculatePathToGoal(
  if (requiredAvgRateLeap > 0) {
  paths.push({
  scenario: "퀀텀 점프형",
- description: `초기 경력을 바탕으로 성공적인 이직을 통해 연봉을 크게 올리고, 새로운 회사에서 목표를 달성하는 가장 빠른 경로입니다.`,
+ description: `초기 경력을 바탕으로 성공적인 이직을 통해 연봉을 크게 올리고, 새로운 회사에서 목표를 달성하는 경로입니다.`,
  events: [
  {
  yearIndex: jobChangeYear,

@@ -15,7 +15,7 @@ const COMPARE_KEYS = new Set(["comparison_mode", "section", "measurement_version
 /**
  * gtag event parameters GA4 reads as the session's traffic source (utm_* equivalents).
  * A custom event sending `source: "add"` restarted attribution as "add / (not set)" —
- * GA4 28d (2026-08-27..09-23) had 484 sessions under add·remove·compare-page·header_badge·
+ * GA4 (2026-08-27..09-23) showed sessions under add·remove·compare-page·header_badge·
  * toast_dashboard, exactly the bookmark_click/compare_view `source` values. Such keys are
  * renamed to `ui_<key>` so UI context survives without overwriting the real channel.
  */
@@ -28,7 +28,7 @@ export const RESERVED_TRAFFIC_SOURCE_PARAMS = new Set([
  * Page-scoped ad/affiliate measurement events. Their only use is "which page earned/showed what",
  * so they must land on the same Page path as page_view/ad_impression. The default amount redaction
  * turned every /monthly/N and /salary/N row into the literal "/monthly/[amount]"·"/salary/[amount]"
- * (GA4 28d: 3,811 + 1,837 ad_request_attempt that could not be joined to any real page).
+ * (ad_request_attempt rows that could not be joined to any real page).
  * Calculation, share and all other events keep the redaction.
  * autoads_seen (auto-ad observation per landing view, 2026-09-26) is page-scoped the same way.
  */

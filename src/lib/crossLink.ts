@@ -212,7 +212,7 @@ export const STATIC_CALC_CARDS: Record<
   "donation-tax-credit-2026": {
     slug: "donation-tax-credit-2026",
     title: "기부금 세액공제 계산기",
-    description: "정치자금·고향사랑 전액공제·유형별 한도·이월 자동 계산",
+    description: "정치자금·고향사랑 공제·유형별 한도·이월 자동 계산",
     href: "/donation-tax-credit-2026",
   },
   "health-insurance-dependent": {
@@ -224,7 +224,7 @@ export const STATIC_CALC_CARDS: Record<
   "social-insurance-rates-2027": {
     slug: "social-insurance-rates-2027",
     title: "2027 4대보험 요율표",
-    description: "국민연금 10% 확정 — 내 월급 공제 변화 미리 확인",
+    description: "국민연금 10% 확정 — 내 월급 공제 변화 확인",
     href: "/social-insurance-rates-2027",
   },
   // 공무원 월급 실수령액 계산기 (2026-09-27) — 가이드가 CALC_TO_GUIDES 로 매핑될 때만 렌더(현재 매핑 없음)
@@ -255,6 +255,8 @@ export const STATIC_CALC_CARDS: Record<
   // 에도 STATIC_CALC_CARDS 에도 없던 실존 정적 라우트 9종. 등재 전에는
   // getGuideRelatedCalcs 결과가 렌더 단계에서 전량 탈락해 '관련 계산기' 블록이
   // 통째로 사라졌다(가이드 3편은 매핑이 전부 미해결이라 블록 0건).
+  // 이름·설명은 그 페이지가 실제로 계산하는 것만 적는다(2026-12-25: 없는 가점·리스·1월 성과급 계산을 약속하던 카드를 고침).
+  // 카드는 가이드의 광고 위에 놓이므로 바꿀 때는 종전보다 넓어지지 않게 한다.
   "year-end-bonus": {
     slug: "year-end-bonus",
     title: "연말 성과급 계산기",
@@ -262,18 +264,18 @@ export const STATIC_CALC_CARDS: Record<
   },
   "year-end-bonus-tax": {
     slug: "year-end-bonus-tax",
-    title: "성과급 지급 시점 세금 비교",
-    description: "12월 vs 1월 지급 — 어느 쪽이 유리한지 비교",
+    title: "성과급 귀속 연도 세금 비교",
+    description: "12월 vs 1월 귀속 — 어느 쪽이 유리한지 비교",
   },
   "incentive-tax": {
     slug: "incentive-tax",
     title: "인센티브 세금 계산기",
-    description: "인센티브·상여금 원천징수와 연말정산 정산액",
+    description: "인센티브 합산과세와 스톡옵션 특례",
   },
   "january-bonus": {
     slug: "january-bonus",
-    title: "1월 성과급 세금 계산기",
-    description: "1월 지급 성과급의 소득세·4대보험 실수령",
+    title: "환급액 예상 계산기",
+    description: "연말정산 환급액·추징액 계산",
   },
   "holiday-bonus": {
     slug: "holiday-bonus",
@@ -292,8 +294,8 @@ export const STATIC_CALC_CARDS: Record<
   },
   "housing-subscription": {
     slug: "housing-subscription",
-    title: "주택청약 가점 계산기",
-    description: "청약 가점·소득공제 한도 즉시 확인",
+    title: "주택청약 공제 계산기",
+    description: "청약 소득공제 한도 즉시 확인",
   },
   "child-deduction": {
     slug: "child-deduction",
@@ -303,8 +305,8 @@ export const STATIC_CALC_CARDS: Record<
   // 전용 라우트가 /calc 밖에 있는 경우 href 로 목적지를 명시한다.
   "car-loan": {
     slug: "car-loan",
-    title: "자동차 할부·리스 계산기",
-    description: "할부 vs 리스 총비용 비교 — 이자·감가 포함",
+    title: "자동차 할부 계산기",
+    description: "월 할부금 비교 — 유지비 포함",
     href: "/car-loan",
   },
   severance: {
