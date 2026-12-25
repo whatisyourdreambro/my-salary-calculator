@@ -1,5 +1,7 @@
 // SK하이닉스 3분기 실적(2026-10-28 SK하이닉스 뉴스룸) 반영 회귀 가드 — B27 DATA-03
 // (운영자 승인 2026-11-01, 승인 목록 5번 권장안: 숫자 변경 예, 기본값 250조 유지).
+// 2026-12-25: 3분기 실적 뒤 증권가 전망이 약 284조원·1인당 평균 약 8억원으로 보도돼(헤럴드경제 2026-11-11 https://biz.heraldcorp.com/article/10933434)
+// 컨센서스 버튼과 기본값을 250 → 284 로 바꿨다(세 자리 숫자라 버튼 폭은 그대로, 결과 숫자 자릿수도 그대로).
 // ① psData: 1~3분기 누적 181.5조 = 세 분기 발표치 합의 반올림, 보수 = 그 값(4분기 0 가정), 누적 연환산 = ×4/3 반올림 242.
 // ② CalcResultAd 위(칩·1단계 문단)와 허브 '최근 성과급 소식'(CalcResultAd 위)은 옛 문구보다 짧은 문구만 — 정확한 문자열을 고정한다.
 //    폭은 사이트 글꼴 추정(320~1440px 줄 수 증가 없음)으로 골랐고 실측은 단계 스윕이 한다.
@@ -60,7 +62,7 @@ describe("① psData 3분기 실적 시나리오", () => {
     expect(H1_2026_PROFIT_TRIL).toBe(98.2);
   });
 
-  it("보수 = 누적(4분기 0 가정), 누적 연환산 = ×4/3 반올림 242, 2025 실적·컨센서스·기본값 250조 유지", () => {
+  it("보수 = 누적(4분기 0 가정), 누적 연환산 = ×4/3 반올림 242, 2025 실적 유지, 컨센서스·기본값은 11월 보도의 284조", () => {
     expect(PROFIT_SCENARIOS.map((s) => s.id)).toEqual(["actual2025", "conservative", "runrate", "consensus"]);
     const [actual, conservative, runrate, consensus] = PROFIT_SCENARIOS;
     expect(actual).toEqual({ id: "actual2025", label: "2025 실적", trillion: 47.2, hint: "PS 2,964% 근거" });
@@ -72,8 +74,10 @@ describe("① psData 3분기 실적 시나리오", () => {
       hint: `${Q1_Q3_2026_PROFIT_TRIL}조×4/3`,
     });
     expect(runrate.trillion).toBe(242);
-    expect(consensus).toEqual({ id: "consensus", label: "컨센서스", trillion: 250, hint: "증권가 2026 전망" });
-    expect(DEFAULT_PROFIT_TRILLION).toBe(250);
+    expect(consensus).toEqual({ id: "consensus", label: "컨센서스", trillion: 284, hint: "증권가 2026 전망" });
+    expect(DEFAULT_PROFIT_TRILLION).toBe(284);
+    // 1~3분기 누적보다 작은 전망은 4분기 적자를 뜻하므로 두지 않는다
+    expect(DEFAULT_PROFIT_TRILLION).toBeGreaterThan(Q1_Q3_2026_PROFIT_TRIL);
     expect(LAST_UPDATED).toBe("2026-12-25"); // 전체 점검에서 본문을 다시 고친 날
   });
 });
@@ -81,7 +85,7 @@ describe("① psData 3분기 실적 시나리오", () => {
 describe("② /calc/sk-hynix-bonus 화면", () => {
   it("칩·1단계 문단은 새 값과 짧은 문구, 옛 상반기 연환산 문구는 화면·구조화 데이터 어디에도 없다", async () => {
     const page = await html(() => import("@/app/calc/sk-hynix-bonus/page"));
-    for (const s of ["181.5조", "4분기 0 가정", "누적 연환산", "242조", "181.5조×4/3", "250조"]) expect(page).toContain(s);
+    for (const s of ["181.5조", "4분기 0 가정", "누적 연환산", "242조", "181.5조×4/3", "284조"]) expect(page).toContain(s);
     expect(page).toContain("2026년 1~3분기 실적만 181.5조원(10/28 발표)입니다.");
     for (const old of ["하반기 급락 가정", "상반기 연환산", "상반기 98.2조 × 2", "196.4조", "150조", "2026 상반기 실적만 98.2조원"]) {
       expect(page, old).not.toContain(old);
@@ -99,7 +103,8 @@ describe("② /calc/sk-hynix-bonus 화면", () => {
     expect(answer).toContain("회사가 2026년 10월 28일 발표한 1~3분기 누적 영업이익은 181.5조원(3분기 83조 3,338억원, SK하이닉스 뉴스룸)입니다.");
     expect(answer).toContain("계산기의 '보수' 시나리오(181.5조원)는 4분기 영업이익을 0으로 둔 값이고, '누적 연환산'(242조원)은 1~3분기 흐름이 4분기에도 이어진다고 가정한 값입니다.");
     expect(answer).toContain("자사주 20조원 매입을 결의했고, 그중 약 10조원은 임직원 보상용이라고 밝혔습니다.");
-    expect(answer).toContain("컨센서스 250조원");
+    expect(answer).toContain("2026년 11월 보도에 쓰인 증권가의 2026년 영업이익 전망 약 284조원이 실현되면 PS 재원은 그 10%인 약 28조원");
+    expect(answer).toContain("1인 평균 세전 약 8억원입니다(헤럴드경제 2026-11-11)");
     // 화면의 FAQ 답은 <details> 안(기본 닫힘)에만 있다.
     const details = [...page.matchAll(/<details(?![^>]*\sopen="")[^>]*>([\s\S]*?)<\/details>/g)].map((m) => m[1]);
     expect(details.some((d) => d.includes("임직원 보상용이라고 밝혔습니다."))).toBe(true);

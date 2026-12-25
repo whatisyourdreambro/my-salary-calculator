@@ -41,7 +41,11 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     industry: "Semiconductor Equipment",
     tier: "startup",
     logo: "🔬",
-    description: "CVD·ALD 반도체 증착 장비 전문기업. 삼성·SK하이닉스 등에 납품하는 독립계 반도체 장비 1위.",
+    // 고객사: 전자신문 2026-12-03 https://www.etnews.com/20261203000104 · 이데일리(키움증권) newsId=02581366645382008 . '독립계 장비 1위'는 근거가 없고
+    //   사업보고서는 시장점유율을 추정할 수 없다고 적는다(https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001453).
+    // 복지·성과급 제도: 회사 인사제도 안내 https://www.ips.co.kr/ko/careers/system.php , 해외 학회: 같은 사이트 조직문화 안내. 종전 복지포인트 연 120만원·검진 40만원은 근거가 없어 뺐다(2026-12-25).
+    description: "CVD·ALD 반도체 증착 장비 전문기업. 삼성·SK하이닉스 등에 납품하는 코스닥 상장사.",
+    incentiveCard: { sub: "연봉 대비 추정" },
     // 2026-12-25 검토: 초임·성과급 지급률 보도가 없어 연봉표는 그대로 둔다. 공시 평균 8,600만원(근속 7.6년)은 설비 인력을 포함한 전 직원 값이고, 이 표는 그보다 높은 추정이다.
     salary: {
       entry: { base: 58000000, incentive: { target: 15, max: 40, avgAmount: 10000000 } },
@@ -52,21 +56,22 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     },
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
-      vacation: { days: 18, usageRate: 78 },
-      remoteWork: { policy: "office", description: "장비 개발·테스트 특성상 클린룸 출근 필수" },
+      vacation: { days: 15, usageRate: 78 },
+      // 2025년 사업보고서 유연근무 현황: 선택근무 1,012명, 원격근무 없음(직원 1,509명)
+      remoteWork: { policy: "office", description: "선택근무 1,012명, 재택 없음(2025년)" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
-      { category: "health", title: "건강검진", description: "연 1회 종합건강검진 지원", value: 400000 },
-      { category: "growth", title: "교육 지원", description: "반도체 기술 교육·해외 학회 참가비 지원" },
+      { category: "family", title: "학자금", description: "본인·자녀 학자금 지원" },
+      { category: "lifestyle", title: "기숙사·식사", description: "기숙사·주거비 지원, 하루 세 끼 무상" },
+      { category: "growth", title: "교육 지원", description: "외국어 교육, 해외 학회 연수(선발)" },
     ],
     culture: {
       score: 7.8,
       keywords: ["반도체장비", "CVD", "ALD"],
-      pros: ["반도체 증착 장비 핵심 기술", "다양한 고객사(삼성·하이닉스)", "성과 연동 높은 보상"],
-      cons: ["반도체 업황 싸이클 영향", "장비 개발 특성상 잦은 야근", "클린룸 근무 환경"],
+      pros: ["반도체 증착 장비 핵심 기술", "다양한 고객사(삼성·하이닉스)", "목표 달성하면 성과급"],
+      cons: ["반도체 업황 사이클 영향", "평택 본사 근무"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "jusung-engineering",

@@ -230,8 +230,13 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  industry: "IT Services",
  tier: "conglomerate",
  logo: "🖥️",
+ // 2026-12-25 다시 확인: SK AX 는 SK㈜의 사업부문이다. 사업 내용·유연근무·육아휴직 수치는 SK㈜ 2025년 사업보고서(지주 인력까지 합친 4,419명)
+ // https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001157 , AI 프로젝트 매출은 지디넷코리아 2026-11-16 https://zdnet.co.kr/view/?no=20261116163207 .
+ // 판교 데이터센터는 2025년 7월 SK브로드밴드에 넘겼고 판교사옥 지분도 2025년 11월 팔았다(같은 보고서). 종전의 'SK클라우드존·BPO·대전 데이터센터',
+ // 주 2일 재택, 복지 다섯 항목의 금액은 근거를 찾지 못해 뺐다. 이 표의 급여와 인센티브는 자체 추정이다(회사가 따로 공시한 값이 없다).
  description:
- "구 SK C&C. 2025년 6월 사명 변경 후 SK그룹의 AI·디지털 전환(DX) 전문 기업으로 재포지셔닝. 클라우드(SK클라우드존)·AI 솔루션·SI(시스템통합)·BPO 사업. 판교·분당·서울 사무실 + 대전 데이터센터 운영.",
+ "구 SK C&C. 2025년 6월 사명을 바꾼 SK㈜의 AI·IT서비스 사업부문. IT 컨설팅·SI(시스템통합)·운영 대행·클라우드·AI 전환 사업. 본사는 경기 성남 분당.",
+ incentiveCard: { sub: "연봉 대비 추정" },
  salary: {
  entry: { base: 54000000, incentive: { target: 20, max: 40, avgAmount: 12000000 } },
  junior: { base: 66000000, incentive: { target: 20, max: 40, avgAmount: 18000000 } },
@@ -239,30 +244,24 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  lead: { base: 115000000, incentive: { target: 20, max: 40, avgAmount: 38000000 } },
  executive: { base: 210000000, incentive: { target: 40, max: 80, avgAmount: 80000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "유연 근무, 주 2일 재택 가능" } },
+ // 재택: SK㈜ 원격근무 사용자 2,726명(2023) → 1,700명(2024) → 997명(2025) → 437명(2026년 상반기, 반기보고서 rcpNo=20260814002185)
+ workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 15, usageRate: 90 }, remoteWork: { policy: "office", description: "선택근무 4,131명(SK㈜ 2025년)" } },
  benefits: [
- { category: "lifestyle", title: "통신비", description: "SK텔레콤 통신비 지원", value: 1000000 },
- { category: "financial", title: "복지포인트", description: "연 200만원 + 명절 상여", value: 2000000 },
- { category: "financial", title: "성과급 PS·PI", description: "전사 성과 PS + 본부별 PI", value: 12000000 },
- { category: "growth", title: "AI·클라우드 자격증 지원", description: "AWS·Azure·MS 자격증 시험비·교육비", value: 1500000 },
- { category: "health", title: "사내 검진·심리 상담", description: "본인·배우자 종합검진 + 사내 EAP" },
+ { category: "lifestyle", title: "선택근무제", description: "SK㈜ 직원 4,419명 중 4,131명 사용(2025년)" },
+ { category: "family", title: "육아휴직", description: "2025년 사용률 여성 87.7%·남성 15.1%(SK㈜)" },
  ],
  culture: {
  score: 8.5,
- keywords: ["SK", "판교", "워라밸", "AI/DX", "구SK C&C", "클라우드"],
+ keywords: ["SK", "AI/DX", "구SK C&C", "클라우드"],
  pros: [
- "SK 그룹의 좋은 복지 (성과급·복지포인트·통신비)",
- "판교·분당 근무 중심 (출퇴근 편리)",
- "상대적으로 좋은 워라밸 (주 42시간 평균)",
- "AI·클라우드 전환 흐름에서 신사업 기회",
+ "평균 근속 11.6년(SK㈜ 2025년)",
+ "AI 프로젝트 매출 132% 증가(2026년 1~3분기)",
  ],
  cons: [
- "지주사(SK)와의 사업 의존도 높음",
- "데이터센터 화재(2022) 이후 분위기 변화",
- "SI 프로젝트 시 클라이언트사 상주 가능성",
- "AI 사업 정착까지 조직 변동성",
+ "재택근무 감소(2023년 2,726명→2025년 997명)",
+ "평균 급여는 SK㈜에 합쳐 공시",
  ],
  },
- lastUpdated: "2026-05-22",
+ lastUpdated: "2026-12-25",
  },
 ];

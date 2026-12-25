@@ -151,6 +151,8 @@ const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CO
 const nameChangeLead = (c: CompanyProfile) =>
   c.nameChange ? `${c.nameChange.changedAt} ${c.name.ko}에서 상호 변경. ` : "";
 const SUFFIX_RE = / 공시 평균연봉 (.+)\((\d{4}) 사업연도\)\.$/;
+/** 금액은 그대로이고 데이터 날짜(적용 전 설명 꼬리의 'N월 업데이트')만 달라진 회사 — 2026-12-25 복지·근무 형태·장단점을 공시와 회사 안내로 다시 적은 네 곳(y27Top2CompanyFacts.test.ts) */
+const DATA_DATE_ONLY: ReadonlySet<string> = new Set(["kt", "skt", "sk-cc", "wonik-ips"]);
 const INJECTED_SOURCE_SAMPLE = "금융감독원 전자공시(DART) 사업보고서(2025 사업연도) '직원 등의 현황'";
 
 // base64 표기 — 고정본에 긴 hex 열을 두지 않는다(DART 키 커밋 전 40자리 hex 스캔 게이트 오탐 방지)
@@ -479,7 +481,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
     const disclosed = historicalCompanies.filter((c) => c.disclosed);
     const ids = (list: CompanyProfile[]) => list.map((c) => c.id).sort();
     expect(ids(historicalCompanies.filter((c) => metaOf(c).description !== pre.descriptions[c.id]))).toEqual(
-      [...Object.keys(PAY_TABLE_CORRECTED_TITLES), ...PAY_TABLE_DESCRIPTION_ONLY].sort()
+      [...Object.keys(PAY_TABLE_CORRECTED_TITLES), ...PAY_TABLE_DESCRIPTION_ONLY, ...DATA_DATE_ONLY].sort()
     );
     expect(ids(disclosed.filter((c) => sha256(withFixtureIntro(renderCard(c))) !== pre.cardSha256[c.id]))).toEqual(
       [...CARD_NOTE_CHANGED_AFTER_FIXTURE, ...DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE, ...Object.keys(CM04_HOLDING_NOTE_CHANGE)].sort()
@@ -491,7 +493,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
 
   it("description·og·twitter·RSS description 이 전 회사 bd68d860 출력과 같다", () => {
     at(BEFORE);
-    for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES) && !PAY_TABLE_DESCRIPTION_ONLY.has(x.id))) {
+    for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES) && !PAY_TABLE_DESCRIPTION_ONLY.has(x.id) && !DATA_DATE_ONLY.has(x.id))) {
       const { metadata, description } = metaOf(c);
       expect(description, c.id).toBe(pre.descriptions[c.id]);
       expect(metadata.openGraph?.description, c.id).toBe(pre.descriptions[c.id]);

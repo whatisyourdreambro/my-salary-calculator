@@ -261,7 +261,7 @@ export default function CompanyCareerLevels({ company }: Props) {
           ) : isHynix ? (
             <ul className="space-y-1 list-disc list-inside">
               <li>
-                직급별 연봉은 채용 플랫폼·언론 <strong>보도값(2026) 기반
+                직급별 연봉은 보도된 초임과 <strong>공시 평균에 맞춘
                 추정치</strong>이며, 회사 공식 발표 수치가 아님.
               </li>
               <li>

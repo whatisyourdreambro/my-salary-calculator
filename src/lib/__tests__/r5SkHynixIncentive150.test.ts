@@ -184,11 +184,12 @@ describe("SK하이닉스 incentive — 최대 150 (연봉 대비), 운영자 202
     expect(raw[0].lastUpdated).toBe("2026-12-25");
   });
 
-  it("회사 카드는 코드 그대로 '최대 {max}%'·'연봉 대비 비율' — SK하이닉스는 '최대 150%'", () => {
+  it("회사 카드의 기본 글은 '최대 {max}%'·'연봉 대비 비율' — SK하이닉스는 PS 상한이 없어 '상한 없음'으로 적는다(2026-12-25)", () => {
     const client = readFileSync("src/app/salary-db/[id]/CompanyDetailClient.tsx", "utf8");
     expect(client).toContain("`최대 ${company.salary.entry.incentive.max}%`");
     expect(client).toContain('"연봉 대비 비율"');
-    expect(`최대 ${hynix().salary.entry.incentive.max}%`).toBe("최대 150%");
+    // 상한은 2025년 9월에 없어졌고 2025년분 PS 는 연봉의 148%(연봉 1억원에 1억4,820만원)였다. 비교 문단의 '최대 150%'는 운영자 결정(11/22) 그대로 둔다
+    expect(hynix().incentiveCard).toEqual({ value: "상한 없음", sub: "2025년분 연봉의 148%" });
   });
 });
 
