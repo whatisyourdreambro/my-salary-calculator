@@ -120,7 +120,7 @@ describe("LTV 계산기 — 규제지역 무주택 LTV 40%, 서울 25구·경기
 describe("아동수당 — 대상·금액 줄과 지역별 금액 보강 (0864b0d3a·25bc65494·170f75eeb)", () => {
   const g = guide("child-support-100-2026");
   it("광고 위 대상·금액 줄은 만 0~9세(2027년 만 10세 미만)·월 10만~12만원 범위다", () => {
-    expect(g.content).toContain("<li>· 대상: 만 0~9세 모든 아동 (출생~만 10세 생일 전월)</li>");
+    expect(g.content).toContain("<li>· 대상: 만 0~9세 아동 (출생~만 10세 생일 전월)</li>");
     expect(g.content).toContain("<li>· 금액: 월 10만~12만원</li>");
     expect(g.title).toBe("아동수당 — 만 0~9세 월 10만원 + 부모급여 100만원 중복");
   });
