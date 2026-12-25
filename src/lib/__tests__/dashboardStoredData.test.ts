@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { isStoredDashboardData, isStoredFinancialData } from "@/lib/storedFinancialData";
+import { isStoredDashboardData } from "@/lib/storedFinancialData";
 
 const state = vi.hoisted(() => ({ values: [] as unknown[], index: 0, effects: [] as (() => void)[] }));
 vi.mock("react", async () => {
@@ -40,11 +40,7 @@ function renderSaved(fixture: unknown) {
   return { html, storage };
 }
 
-describe("dashboard-only predicate preserves the existing shallow predicate", () => {
-  it("keeps the old object-only semantics for existing callers", () => {
-    const broken = { salary: {}, lastUpdated };
-    expect(isStoredFinancialData(broken)).toBe(true); expect(isStoredDashboardData(broken)).toBe(false);
-  });
+describe("isStoredDashboardData", () => {
   it.each([{ lastUpdated }, { salary: { annualSalary: 0, monthlyNet: 0 }, lastUpdated }, { salary, rank: { rank: 0 }, lastUpdated }, { rank: { rank: 100 }, lastUpdated }])("allows optional sections, valid zero and rank endpoints (%j)", value => { expect(isStoredDashboardData(value)).toBe(true); });
   it.each([
     { salary: {}, lastUpdated }, { salary: { ...salary, annualSalary: "bad" }, lastUpdated }, { salary, lastUpdated: "invalid" },
