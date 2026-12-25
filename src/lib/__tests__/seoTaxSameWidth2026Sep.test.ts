@@ -70,7 +70,7 @@ describe("사실 정정 고정 — 10/2~3 묶음", () => {
     expect(src).toContain("2026년 귀속분은 2026년 10월 28일(수)에 열려 12월 18일(금)까지 운영됐습니다");
     expect(src).not.toContain("10월 말~11월 중순 오픈");
   });
-  it("연말정산 허브 — 가이드 제목 100%·개통 시기", () => {
+  it("연말정산 허브 — 미리보기 운영 종료 안내·가이드 제목", () => {
     const preview = YEAR_END_STEPS.find((s) => s.id === "preview")!;
     expect(preview.desc).toContain("12월 18일에 끝났습니다");
     expect(preview.entries.map((e) => e.title)).toContain("미리보기·간소화 가이드");
@@ -131,6 +131,7 @@ describe("사실 정정 고정 — 10/2~3 묶음", () => {
     const paragraphStart = src.indexOf("세액공제를 받은 납입금과 운용수익의 일반적인 연금외수령에는");
     const paragraphEnd = src.indexOf("</p>", paragraphStart);
     const paragraph = src.slice(paragraphStart, paragraphEnd).replace(/\s+/g, " ");
+    expect(src.indexOf("<GuideMidAd />")).toBeGreaterThan(-1);
     expect(paragraphStart).toBeGreaterThan(src.indexOf("<GuideMidAd />"));
     expect(paragraph).toContain("기타소득세 15%(지방소득세 포함 16.5%)");
     expect(paragraph).toContain("미공제 납입 원금은 과세제외");

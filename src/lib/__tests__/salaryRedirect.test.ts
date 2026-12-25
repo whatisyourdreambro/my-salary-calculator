@@ -43,7 +43,7 @@ describe("nearestStaticSalaryAmount", () => {
   it("returns members unchanged and snaps others to the closest member", async () => {
     for (const a of [50_000_000, 62_500_000, SALARY_STATIC_AMOUNTS[0], SALARY_STATIC_AMOUNTS.at(-1)!]) expect(nearestStaticSalaryAmount(a)).toBe(a);
     expect(nearestStaticSalaryAmount(69_800_000)).toBe(70_000_000);
-    expect(nearestStaticSalaryAmount(210_000_000)).toBe(SALARY_STATIC_AMOUNTS.filter((x) => x <= 210_000_000).at(-1)! >= 200_000_000 ? nearestStaticSalaryAmount(210_000_000) : 200_000_000);
+    expect(nearestStaticSalaryAmount(210_000_000)).toBe(207_000_000); // 이웃은 2.07억(차이 300만)과 2.185억(차이 850만)
     expect(nearestStaticSalaryAmount(1)).toBe(SALARY_STATIC_AMOUNTS[0]);
     expect(nearestStaticSalaryAmount(10_000_000_000)).toBe(SALARY_STATIC_AMOUNTS.at(-1));
     // 항상 집합의 원소여야 한다
@@ -81,10 +81,14 @@ describe("salaryReportHref (내부 링크 — 클램프 금지·오차 2% 게이
     expect(salaryReportHref(275_000_000)).toBeNull(); // 최근접 2.5억/3억, 9.1%
   });
   it("every non-null result is a member of the static set", async () => {
+    let linked = 0;
     for (let a = 5_000_000; a <= 360_000_000; a += 1_234_567) {
       const h = salaryReportHref(a);
-      if (h !== null) expect(SALARY_STATIC_AMOUNTS).toContain(Number(h.replace("/salary/", "")));
+      if (h === null) continue;
+      linked++;
+      expect(SALARY_STATIC_AMOUNTS).toContain(Number(h.replace("/salary/", "")));
     }
+    expect(linked).toBeGreaterThan(100); // 대부분 null 이면 위 검사가 비게 된다
   });
 });
 
@@ -107,9 +111,7 @@ describe("resolveSalaryRedirect", () => {
     expect(resolveSalaryRedirect("/salary/6980-manwon")).toBe("/salary/70000000");
     expect(resolveSalaryRedirect("/salary/5000-manwon")).toBe("/salary/50000000");
     expect(resolveSalaryRedirect("/salary/1-eok")).toBe("/salary/100000000");
-    const off = resolveSalaryRedirect("/salary/210000000");
-    expect(off).not.toBeNull();
-    expect(SALARY_STATIC_AMOUNTS).toContain(Number(off!.replace("/salary/", "")));
+    expect(resolveSalaryRedirect("/salary/210000000")).toBe("/salary/207000000");
     expect(resolveSalaryRedirect("/salary/50000000/")).toBeNull();
     expect(resolveSalaryRedirect("/salary/abc")).toBeNull();
     expect(resolveSalaryRedirect("/salary")).toBeNull();
@@ -179,7 +181,7 @@ describe("middleware /salary normalization", () => {
     expect(new URL(r1.headers.get("location")!).pathname).toBe("/salary/70000000");
     const r2 = await middleware(request("/salary/13400-manwon"));
     expect(r2.status).toBe(308);
-    expect(SALARY_STATIC_AMOUNTS).toContain(Number(new URL(r2.headers.get("location")!).pathname.replace("/salary/", "")));
+    expect(new URL(r2.headers.get("location")!).pathname).toBe("/salary/134000000");
     const ok = await middleware(request("/salary/50000000"));
     expect(ok.status).toBe(200);
     expect(ok.headers.get("x-middleware-next")).toBe("1");

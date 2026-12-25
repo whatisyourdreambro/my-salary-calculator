@@ -62,13 +62,14 @@ describe("연말정산 시즌 계산기 계측 배선", () => {
     for (const { calcType } of CALCS) {
       expect(all.split(`calcType: "${calcType}"`).length - 1).toBe(1);
     }
-  });
+  }, 20_000); // src 전체 파일을 읽는다 — 느린 디스크에서 기본 5초에 걸리지 않게
 
   it("/year-end-tax 아코디언 헤더 토글 버튼은 계산 시작으로 치지 않는다 (내용 div 에만 inputProps)", () => {
     const src = read("src/components/YearEndTaxCalculator.tsx");
     const spreadLine = src.split("\n").find((line) => line.includes("{...contentProps}"));
     expect(spreadLine).toContain('className="p-4 space-y-4 bg-card border-t border-border"');
     const header = src.slice(src.indexOf("<h3 className=\"text-lg font-semibold\">"), src.indexOf("</h3>"));
+    expect(header).toContain("setIsOpen(!isOpen)"); // 토글 버튼이 든 구간을 실제로 잘랐는지
     expect(header).not.toContain("contentProps");
     expect(header).not.toContain("inputProps");
     // '리포트 보기' 토글도 입력 영역 밖

@@ -87,6 +87,7 @@ describe("시간대와 무관", () => {
 
   it.each(["America/Los_Angeles", "Asia/Seoul", "UTC"])("%s 에서도 같은 일수·금액", (tz) => {
     process.env.TZ = tz;
+    expect(Intl.DateTimeFormat().resolvedOptions().timeZone).toBe(tz); // 시간대가 실제로 바뀌었는지
     const r = calculateSeverancePay("2016-06-01", "2026-05-31", [4_000_000, 4_000_000, 4_000_000]);
     expect(r.averageDailyWage).toBe(Math.round(12_000_000 / 92));
     expect(r.estimatedSeverancePay).toBe(39_151_876);
