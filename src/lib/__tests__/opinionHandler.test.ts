@@ -64,6 +64,10 @@ describe("private opinion release gate and bounded validation", () => {
     expect((await handleOpinionPost(request(), bindings, now)).status).toBe(503);
     expect(vi.mocked(db.batch).mock.calls.every(([statements]) => statements.length === 1)).toBe(true);
   });
+  it("keeps the published periods: 90-day retention and a 26-hour cleanup window", () => {
+    expect(OPINION_RETENTION_SECONDS).toBe(7_776_000);
+    expect(PARTICIPATION_HEALTH_MAX_AGE_SECONDS).toBe(93_600);
+  });
   it.each([[PARTICIPATION_HEALTH_MAX_AGE_SECONDS - 1, true], [PARTICIPATION_HEALTH_MAX_AGE_SECONDS, false], [PARTICIPATION_HEALTH_MAX_AGE_SECONDS + 1, false]])("requires cleanup age %i to be strictly below 26 hours", async (age, fresh) => {
     const { db } = storage(seconds - Number(age));
     expect(await hasFreshParticipationCleanup(db, seconds)).toBe(fresh);
@@ -125,6 +129,7 @@ describe("private opinion moderation, receipts and storage", () => {
     const error = vi.spyOn(console, "error");
     vi.mocked(db.batch).mockRejectedValue(new Error(`synthetic private SQL ${input.body}`));
     const result = await handleOpinionPost(request(), bindings, now);
+    expect(result.status).toBe(503);
     expect(await result.json()).toEqual({ ok: false, error: "UNAVAILABLE" });
     expect(error).not.toHaveBeenCalled();
   });

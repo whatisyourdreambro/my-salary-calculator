@@ -2,7 +2,7 @@
 // 'DC→DB 전환 검토'를 권했지만 같은 페이지 FAQ(FAQPage JSON-LD 포함)는 'DC→DB는 불가'라고 답한다.
 // 카드를 중립 문구(안전자산 비중 점진 확대)로 바꾼다. 카드는 CalcResultAd 와 GuideMidAd 사이(광고 위)라
 // 옛 문구보다 좁아야 한다 — 사이트 글꼴 advance 폭으로 전략 143.2 → 116.6px(굵게), 설명 384.1 → 376.1px,
-// 0.25px 간격 모든 폭에서 줄 수가 옛 문구 이하(실측은 통합 단계 1px 스윕). 화면 날짜(2026-10-26)는 광고 위라 그대로.
+// 0.25px 간격 모든 폭에서 줄 수가 옛 문구 이하(실측은 통합 단계 1px 스윕). 쪽 날짜는 2026-12-25 정정 때 함께 올렸다.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -30,8 +30,8 @@ describe("/retirement-pension-2026 50대 연령 카드", () => {
     expect([...detail].length).toBeLessThan([...OLD_DETAIL].length);
   });
 
-  it("화면·OG 날짜는 그대로(2026-10-26)", () => {
-    expect(src).toContain('<PublishedMeta publishedDate="2026-02-01" updatedDate="2026-10-26" className="mb-2" />');
-    expect(src).toContain('modifiedTime: "2026-10-26"');
+  it("화면·OG 날짜는 마지막 내용 정정일(2026-12-25)", () => {
+    expect(src).toContain('<PublishedMeta publishedDate="2026-02-01" updatedDate="2026-12-25" className="mb-2" />');
+    expect(src).toContain('modifiedTime: "2026-12-25"');
   });
 });

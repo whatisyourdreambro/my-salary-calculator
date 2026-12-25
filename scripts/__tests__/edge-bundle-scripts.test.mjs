@@ -78,7 +78,9 @@ test('verify-edge-bundle: clean bundle passes and company/guide data is INFO onl
 test('verify-edge-bundle: missing build output is not a pass', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'edge-bundle-empty-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  assert.equal(run('verify-edge-bundle.mjs', dir).status, 1);
+  const r = run('verify-edge-bundle.mjs', dir);
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stderr, /middleware-manifest\.json 없음/);
 });
 
 /** Next 15/OpenNext: middleware remains Edge; DSR is a traced Node route. */
@@ -139,7 +141,9 @@ test('verify-edge-bundle: missing Node route trace and invalid sources both fail
   const dir = fakeNodeNext();
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   writeFileSync(join(dir, 'server/chunks/321.js.map'), JSON.stringify({ version: 3, sources: [] }));
-  assert.equal(run('verify-edge-bundle.mjs', dir).status, 1);
+  const invalid = run('verify-edge-bundle.mjs', dir);
+  assert.equal(invalid.status, 1, invalid.stdout + invalid.stderr);
+  assert.match(invalid.stderr, /소스맵 파싱 실패: .*321\.js\.map/);
   unlinkSync(join(dir, 'server/app/widget/dsr/route.js.nft.json'));
   const result = run('verify-edge-bundle.mjs', dir);
   assert.equal(result.status, 1, result.stdout + result.stderr);
@@ -163,5 +167,7 @@ test('check-worker-size: sums gzip per file, skips nop-build-log.json, exits 0',
 test('check-worker-size: missing output directory exits 1', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'worker-size-missing-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  assert.equal(run('check-worker-size.mjs', join(dir, 'nope')).status, 1);
+  const r = run('check-worker-size.mjs', join(dir, 'nope'));
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stderr, /산출물 디렉터리 없음/);
 });

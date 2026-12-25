@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 import { classifyDeployments, commitMatches, isFatalApiError, main } from "../cf-purge-after-deploy.mjs";
 
-// 배포 후 CF 캐시 자동 Purge(승인 A35) — 판정 함수와 main() 흐름을 fetch 스텁으로 검증한다(네트워크 없음).
+// 배포 확인 뒤 CF 캐시 Purge — 판정 함수와 main() 흐름을 fetch 스텁으로 검증한다(네트워크 없음).
+// 푸시로 저절로 돌지 않는다: cf-purge.yml 수동 실행과 pages-verified-purge.mjs 가 부른다.
 const SHA = "4d80ce3ef00efac6702a02d450352da9f73f009c";
 const OTHER = "e801fd1c15633076f5ace87e7e482408fcb62e2d";
 
@@ -230,6 +231,42 @@ test("main: 일시 오류(500)는 재시도하고 시간 초과면 1", async () 
   assert.ok(calls.length >= 1);
   assert.equal(calls.filter((c) => c.url.includes("/purge_cache")).length, 0);
   assert.ok(logs.some((l) => l.startsWith("::error::") && l.includes("수동 Purge")));
+});
+
+test("main: 목록 조회가 한 번 500·한 번 끊겨도 다시 물어 성공하면 Purge 하고 0", async () => {
+  let n = 0;
+  globalThis.fetch = async (url, init = {}) => {
+    calls.push({ url: String(url), init });
+    if (String(url).includes("/purge_cache")) return json(200, { success: true, result: { id: "p1" } });
+    n++;
+    if (n === 1) return json(500, { success: false, errors: [{ code: 10013, message: "internal" }] });
+    if (n === 2) throw new Error("ECONNRESET");
+    return json(200, { success: true, result: [dep(SHA, "deploy", "success")] });
+  };
+  assert.equal(await main(ENV), 0);
+  assert.equal(n, 3);
+  assert.equal(calls.filter((c) => c.url.includes("/purge_cache")).length, 1);
+});
+
+test("main: 더 뒤 커밋의 배포가 이미 성공했으면 이 실행은 Purge 없이 0", async () => {
+  const later = new Date(Date.now() + 60_000).toISOString();
+  stubFetch([json(200, { success: true, result: [dep(OTHER, "deploy", "success", { created_on: later })] })]);
+  assert.equal(await main(ENV), 0);
+  assert.equal(calls.length, 1);
+  assert.equal(calls.filter((c) => c.url.includes("/purge_cache")).length, 0);
+});
+
+test("main: Purge 가 계속 500 이면 3번만 보내고 1", async () => {
+  const realSetTimeout = globalThis.setTimeout;
+  try {
+    globalThis.setTimeout = (fn, _ms, ...args) => realSetTimeout(fn, 0, ...args);
+    stubFetch([json(200, { success: true, result: [dep(SHA, "deploy", "success")] })], json(500, { success: false }));
+    assert.equal(await main(ENV), 1);
+  } finally {
+    globalThis.setTimeout = realSetTimeout;
+  }
+  assert.equal(calls.filter((c) => c.url.includes("/purge_cache")).length, 3);
+  assert.ok(logs.some((l) => l.startsWith("::error::Purge 3회 실패")));
 });
 
 test("main: Purge 권한 거부면 1", async () => {

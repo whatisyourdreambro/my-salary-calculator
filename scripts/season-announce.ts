@@ -22,6 +22,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import sitemap, { ROUTE_OVERRIDES } from "@/app/sitemap";
+import { pageContentRevision } from "@/config/pageContentRevisions";
 import {
   EVENT_IDS_LABEL,
   GSC_INSPECT_CAP,
@@ -104,7 +105,13 @@ async function cmdCheck(registry: SeasonRegistry, root: string): Promise<number>
   const overrideKeys = Object.keys(ROUTE_OVERRIDES);
   const overrideDays = new Map<string, string>();
   for (const [key, o] of Object.entries(ROUTE_OVERRIDES)) {
-    if (o.lastModified) overrideDays.set(key, kstDay(o.lastModified));
+    if (!o.lastModified) continue;
+    // 사이트맵은 ROUTE_OVERRIDES 날짜와 쪽별 내용 수정일(pageContentRevision) 가운데 늦은 쪽을 쓴다. 같은 규칙으로 견줘야
+    // 수정일이 더 늦은 쪽을 '죽은 손잡이'로 잘못 세지 않는다 — 손잡이를 그보다 늦은 날로 올리면 그대로 나간다.
+    const handle = kstDay(o.lastModified);
+    const revision = pageContentRevision(key);
+    const revised = revision ? kstDay(revision) : "";
+    overrideDays.set(key, revised > handle ? revised : handle);
   }
   const rssTables = await loadRssTables(root);
   const errors = validateRegistry(registry, lastmods.keys(), overrideKeys, {

@@ -33,7 +33,7 @@ import {
   DIVISIONS,
   fmtManwon,
   fmtManwonInt,
-  fmtEok,
+  fmtManwonKo,
   fmtTrillion,
   fmtEokInt,
   formatNumberInput,
@@ -1167,8 +1167,8 @@ function MySalaryCalculator({
         <div className="rounded-2xl overflow-hidden border border-canvas-200 dark:border-canvas-800 bg-white dark:bg-canvas-900">
           <p className="sr-only" aria-live="polite">
             {selected.label} 사업부 현재 입력 기준 추정 — 세전 합계{" "}
-            {fmtManwon(personal.totalGrossManwon)}, 세후 실수령{" "}
-            {fmtManwon(personal.netManwon)}
+            {fmtManwonKo(personal.totalGrossManwon)}, 세후 실수령{" "}
+            {fmtManwonKo(personal.netManwon)}
           </p>
           {/* 헤더 — 사업부 라벨 (단색 액센트 바) */}
           <div
@@ -1192,28 +1192,21 @@ function MySalaryCalculator({
             </span>
           </div>
 
-          {/* 메인 결과 — 세전 합계 / 세후 실수령 */}
-          <div ref={personalMeasurement.resultRef} className="grid grid-cols-2 divide-x divide-canvas-200 dark:divide-canvas-800 border-b border-canvas-200 dark:border-canvas-800">
-            <div className="px-5 py-5">
+          {/* 메인 결과 — 세전 합계 / 세후 실수령. 휴대폰은 위아래로 쌓아 '7억 2,685만원'이 한 줄로 보이게 한다(2026-12-25: 종전에는 '만원'이 다음 줄로 떨어졌다) */}
+          <div ref={personalMeasurement.resultRef} className="grid grid-cols-1 divide-y sm:grid-cols-2 sm:divide-x sm:divide-y-0 divide-canvas-200 dark:divide-canvas-800 border-b border-canvas-200 dark:border-canvas-800">
+            <div className="px-5 py-3.5 sm:py-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint-blue mb-1.5">
                 세전 합계
               </p>
-              {/* 숫자는 줄바꿈 금지·'만원' 앞에서만 줄바꿈(N2-calc-07 calc-03-F06 — 360~375px 에서 '39,60/8만원'처럼 숫자 중간이 끊기던 것).
-                  줄 수는 종전 이하라 결과 직하 광고는 그대로이거나 위로만 간다. */}
-              <p className="text-2xl sm:text-3xl font-black tabular-nums text-navy dark:text-canvas-50">
-                <span className="whitespace-nowrap">{fmtManwonInt(animGross)}</span><wbr />만원
+              <p className="whitespace-nowrap text-2xl sm:text-3xl font-black tabular-nums text-navy dark:text-canvas-50">
+                {fmtManwonKo(animGross)}
               </p>
               <p className="text-[11px] text-faint-blue mt-1 tabular-nums">
-                {[
-                  fmtEok(personal.totalGrossManwon),
-                  `연봉의 ${personal.grossPct.toFixed(0)}%`,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
+                연봉의 {personal.grossPct.toFixed(0)}%
               </p>
             </div>
             <div
-              className="px-5 py-5"
+              className="px-5 py-3.5 sm:py-5"
               style={{ backgroundColor: `${selected.color}08` }}
             >
               <p
@@ -1222,18 +1215,15 @@ function MySalaryCalculator({
               >
                 세후 실수령
               </p>
-              {/* 세후 칸은 카드 오른쪽 끝(overflow-hidden)이라 줄바꿈 금지 숫자가 안쪽 여백(20px)을 넘으면 잘린다 —
-                  360px 미만은 한 단계 작은 글씨, 10억(100,000만원) 이상은 한 단계 더 작게(N2-calc-07, 2026-11-18 글꼴 폭 실측). */}
+              {/* 두 칸으로 놓는 넓은 화면에서 10억 이상은 한 단계 작은 글씨 — 카드 끝(overflow-hidden)에서 잘리지 않게 */}
               <p
-                className={`${personal.netManwon >= 100000 ? "text-xl min-[360px]:text-2xl" : "text-2xl min-[360px]:text-3xl"} sm:text-4xl font-black tabular-nums`}
+                className={`whitespace-nowrap text-3xl ${personal.netManwon >= 100000 ? "sm:text-3xl" : "sm:text-4xl"} font-black tabular-nums`}
                 style={{ color: "hsl(var(--link))" }}
               >
-                <span className="whitespace-nowrap">{fmtManwonInt(animNet)}</span><wbr />만원
+                {fmtManwonKo(animNet)}
               </p>
               <p className="text-[11px] text-faint-blue mt-1 tabular-nums">
-                {[fmtEok(personal.netManwon), `공제 ${personal.effRate.toFixed(1)}%`]
-                  .filter(Boolean)
-                  .join(" · ")}
+                공제 {personal.effRate.toFixed(1)}%
               </p>
             </div>
           </div>
@@ -1254,8 +1244,8 @@ function MySalaryCalculator({
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-base font-black tabular-nums text-navy dark:text-canvas-50">
-                  {fmtManwon(animOpi1)}
+                <p className="whitespace-nowrap text-base font-black tabular-nums text-navy dark:text-canvas-50">
+                  {fmtManwonKo(animOpi1)}
                 </p>
                 <p className="text-[10px] text-faint-blue tabular-nums">
                   연봉의 {opi1Rate.toFixed(1)}%
@@ -1285,8 +1275,8 @@ function MySalaryCalculator({
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-base font-black tabular-nums text-navy dark:text-canvas-50">
-                    {fmtManwon(animOpi2)}
+                  <p className="whitespace-nowrap text-base font-black tabular-nums text-navy dark:text-canvas-50">
+                    {fmtManwonKo(animOpi2)}
                   </p>
                   <p className="text-[10px] text-faint-blue tabular-nums">
                     연봉의 {(personal.opi2Multiplier * 100).toFixed(0)}%
@@ -1299,7 +1289,7 @@ function MySalaryCalculator({
                     부문 (균등 40%)
                   </p>
                   <p className="text-sm font-black tabular-nums text-navy dark:text-canvas-50">
-                    {fmtManwon(personal.opi2BuManwon)}
+                    {fmtManwonKo(personal.opi2BuManwon)}
                   </p>
                 </div>
                 <div
@@ -1316,7 +1306,7 @@ function MySalaryCalculator({
                     className="text-sm font-black tabular-nums"
                     style={{ color: "hsl(var(--link))" }}
                   >
-                    {fmtManwon(personal.opi2SaManwon)}
+                    {fmtManwonKo(personal.opi2SaManwon)}
                   </p>
                 </div>
               </div>
@@ -1331,7 +1321,7 @@ function MySalaryCalculator({
               {fmtManwonInt(personal.opi2BuManwon)} + 사업부{" "}
               {fmtManwonInt(personal.opi2SaManwon)}) ={" "}
               <strong className="text-navy dark:text-canvas-50">
-                세전 {fmtManwonInt(personal.totalGrossManwon)}만원
+                세전 {fmtManwonKo(personal.totalGrossManwon)}
               </strong>
             </p>
           </div>
@@ -1444,21 +1434,15 @@ function MySalaryCalculator({
               공유하기
             </p>
             <p className="text-[11px] text-faint-blue mb-3 leading-relaxed tabular-nums">
-              {selected.label} 사업부 · 세전 {fmtManwonInt(personal.totalGrossManwon)}만원
-              · 세후 {fmtManwonInt(personal.netManwon)}만원 결과를 카카오·링크로
+              {selected.label} 사업부 · 세전 {fmtManwonKo(personal.totalGrossManwon)}
+              · 세후 {fmtManwonKo(personal.netManwon)} 결과를 카카오·링크로
               공유할 수 있습니다. 승인한 문구에는 사업부와 추정 금액이 포함되며,
               링크에는 개인 입력을 넣지 않습니다.
             </p>
             <ResultSharePanel resultIsCurrent={personalInputsValid} resultKey={JSON.stringify([poolInputsValid, perDivision, salaryFmt, selectedDivId, creditRate, applyInsurance, opi1Rate, personal])}
               url={SHARE_URL}
-              title={`삼성전자 ${selected.label} 성과급 — 세전 ${fmtManwonInt(
-                personal.totalGrossManwon
-              )}만원·세후 ${fmtManwonInt(personal.netManwon)}만원 (${scenarioInputs.y}년 추정)`}
-              description={`내 연봉 기준 삼성전자 성과급 추정 결과 — OPI1+OPI2 합산 세전 ${fmtManwonInt(
-                personal.totalGrossManwon
-              )}만원, 세금 공제 후 실수령 약 ${fmtManwonInt(
-                personal.netManwon
-              )}만원. 머니샐러리 삼성 성과급 계산기로 본인 케이스를 확인하세요.`}
+              title={`삼성전자 ${selected.label} 성과급 — 세전 ${fmtManwonKo(personal.totalGrossManwon)}·세후 ${fmtManwonKo(personal.netManwon)} (${scenarioInputs.y}년 추정)`}
+              description={`내 연봉 기준 삼성전자 성과급 추정 결과 — OPI1+OPI2 합산 세전 ${fmtManwonKo(personal.totalGrossManwon)}, 세금 공제 후 실수령 약 ${fmtManwonKo(personal.netManwon)}. 머니샐러리 삼성 성과급 계산기로 본인 케이스를 확인하세요.`}
               contentType="samsung_bonus_result"
             />
           </div>
@@ -1673,20 +1657,19 @@ function ResultCard({
         <div className="flex justify-between">
           <span>부문</span>
           <span className="text-navy dark:text-canvas-50 font-bold tabular-nums">
-            {fmtManwonInt(buPart)}만원
+            {fmtManwonKo(buPart)}
           </span>
         </div>
         <div className="flex justify-between">
           <span>사업부</span>
           <span className="text-navy dark:text-canvas-50 font-bold tabular-nums">
-            {fmtManwonInt(saPart)}만원
+            {fmtManwonKo(saPart)}
           </span>
         </div>
       </div>
       <p className="text-xl font-black tabular-nums" style={{ color: "hsl(var(--link))" }}>
-        {fmtManwon(animTotal)}
+        {fmtManwonKo(animTotal)}
       </p>
-      <p className="text-[11px] text-faint-blue mt-0.5">{fmtEok(total)}</p>
       <div className="mt-2 h-1.5 rounded-full bg-canvas-100 dark:bg-canvas-800 overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-500"

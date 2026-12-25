@@ -59,9 +59,12 @@ describe("/chuseok-bonus-2026 FAQ[0] — 2026 경총 추석 조사 (RL-05, TS-19
 
   it("화면 FAQ 는 질문 문구 그대로, 기본 닫힌 details 안이고 GuideMidAd 아래다", () => {
     const summaryAt = visible.indexOf(QUESTION);
-    expect(summaryAt).toBeGreaterThan(visible.indexOf('data-test-ad="guide"'));
+    const guideAdAt = visible.indexOf('data-test-ad="guide"');
+    expect(guideAdAt).toBeGreaterThan(-1); // 광고가 사라지면 -1 이라 아래 비교가 늘 맞는다
+    expect(summaryAt).toBeGreaterThan(guideAdAt);
     const detailsOpen = visible.lastIndexOf("<details", summaryAt);
     expect(detailsOpen).toBeGreaterThan(-1);
+    expect(visible.slice(detailsOpen, summaryAt)).not.toContain("</details>");
     expect(visible.slice(detailsOpen, visible.indexOf(">", detailsOpen))).not.toMatch(/\bopen\b/);
     expect(visible).toContain("61.0%(300인 이상 66.7%, 300인 미만 60.3%)");
   });

@@ -42,48 +42,48 @@ describe("marketSnapshot.json — 모양·범위", () => {
   });
 });
 
-// 2026-11-15 N2-calc-14 갱신분: R-ONE 2026년 9월(중위·평균, 천원) + ECOS 2026년 9월 주담대 신규취급 4.88%.
-// 2026-11-15 공개 표본 모드로 조회(R-ONE 10월분은 그날 아직 없음). 스크립트 출력과 대조해 옮겨 적었다.
-describe("2026-09 고정값 — 옮겨 적은 표(천원)와 같다", () => {
-  const MEDIAN_2026_09_THOUSAND: Record<string, number> = {
-    "suwon-yeongtong": 720_000,
-    "hwaseong-dongtan": 870_000,
-    "hwaseong-byeongjeom": 399_000,
-    "yongin-giheung": 635_000,
-    "yongin-cheoin": 347_000,
-    pyeongtaek: 244_500,
-    icheon: 174_500,
-    cheongju: 185_000,
-    cheonan: 195_500,
+// 2026-12-25 갱신분: R-ONE 2026년 11월(중위·평균, 천원) + ECOS 2026년 10월 주담대 신규취급 4.98%.
+// 같은 날 공식 주소를 따로 한 번 더 조회해 옮겨 적었다(스냅숏 파일에서 베끼지 않았다).
+describe("2026-11 고정값 — 옮겨 적은 표(천원)와 같다", () => {
+  const MEDIAN_THOUSAND: Record<string, number> = {
+    "suwon-yeongtong": 775_000,
+    "hwaseong-dongtan": 907_500,
+    "hwaseong-byeongjeom": 407_500,
+    "yongin-giheung": 666_000,
+    "yongin-cheoin": 349_000,
+    pyeongtaek: 239_500,
+    icheon: 171_000,
+    cheongju: 185_500,
+    cheonan: 197_000,
     asan: 192_000,
-    "seongnam-bundang": 1_750_000,
+    "seongnam-bundang": 1_806_500,
   };
-  const MEAN_2026_09_THOUSAND_1DP: Record<string, number> = {
-    "suwon-yeongtong": 878_956.4,
-    "hwaseong-dongtan": 942_126.0,
-    "hwaseong-byeongjeom": 451_796.6,
-    "yongin-giheung": 672_739.1,
-    "yongin-cheoin": 344_025.8,
-    pyeongtaek: 274_282.8,
-    icheon: 211_105.9,
-    cheongju: 243_444.1,
-    cheonan: 237_245.7,
-    asan: 202_963.0,
-    "seongnam-bundang": 1_785_204.1,
+  const MEAN_THOUSAND_1DP: Record<string, number> = {
+    "suwon-yeongtong": 920_672.9,
+    "hwaseong-dongtan": 977_280.9,
+    "hwaseong-byeongjeom": 469_991.5,
+    "yongin-giheung": 701_400.0,
+    "yongin-cheoin": 345_966.5,
+    pyeongtaek: 275_918.1,
+    icheon: 207_959.4,
+    cheongju: 244_603.1,
+    cheonan: 235_741.9,
+    asan: 203_144.7,
+    "seongnam-bundang": 1_833_707.1,
   };
   it("고정값 표의 기준월이 스냅숏 기준월과 같다", () => {
-    expect(snapshot.rone.month, "시세를 갱신했으면 이 블록의 중위·평균·전국·금리 값을 새 기준월 원자료로 바꾼다").toBe("202609");
+    expect(snapshot.rone.month, "시세를 갱신했으면 이 블록의 중위·평균·전국·금리 값을 새 기준월 원자료로 바꾼다").toBe("202611");
   });
-  it("중위·평균·전국·ECOS 2026년 9월 4.88%", () => {
-    expect(Object.keys(MEDIAN_2026_09_THOUSAND).sort()).toEqual(HOME_REGIONS.map((r) => r.id).sort());
-    expect(Object.keys(MEAN_2026_09_THOUSAND_1DP).sort()).toEqual(HOME_REGIONS.map((r) => r.id).sort());
-    for (const [id, v] of Object.entries(MEDIAN_2026_09_THOUSAND)) expect(snapshot.rone.regions[id].median, id).toBe(v * 1000);
-    for (const [id, v] of Object.entries(MEAN_2026_09_THOUSAND_1DP)) {
+  it("중위·평균·전국·ECOS 2026년 10월 4.98%", () => {
+    expect(Object.keys(MEDIAN_THOUSAND).sort()).toEqual(HOME_REGIONS.map((r) => r.id).sort());
+    expect(Object.keys(MEAN_THOUSAND_1DP).sort()).toEqual(HOME_REGIONS.map((r) => r.id).sort());
+    for (const [id, v] of Object.entries(MEDIAN_THOUSAND)) expect(snapshot.rone.regions[id].median, id).toBe(v * 1000);
+    for (const [id, v] of Object.entries(MEAN_THOUSAND_1DP)) {
       expect(Math.round(snapshot.rone.regions[id].mean / 100) / 10, id).toBeCloseTo(v, 1);
     }
-    expect(snapshot.rone.nationalMedian).toBe(329_000_000);
-    expect(snapshot.ecos).toMatchObject({ month: "202609", ratePct: 4.88 });
-    expect(snapshot.fetchedAt).toBe("2026-11-15");
+    expect(snapshot.rone.nationalMedian).toBe(331_000_000);
+    expect(snapshot.ecos).toMatchObject({ month: "202610", ratePct: 4.98 });
+    expect(snapshot.fetchedAt).toBe("2026-12-25");
   });
 });
 

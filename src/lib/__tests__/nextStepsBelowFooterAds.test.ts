@@ -71,7 +71,7 @@ import InsightsLayout from "@/app/insights/layout";
 import EnglishLayout from "@/app/en/layout";
 import { salaryTableFromPath } from "@/components/SalaryTableNextStepsFromPath";
 import { englishToolSlugFromPath } from "@/components/english/EnglishAfterAdsLinks";
-import { getTopicNextSteps } from "@/lib/topicNextSteps";
+import { getTopicNextSteps, TOPIC_NEXT_STEPS } from "@/lib/topicNextSteps";
 import { calcNewsNoteFor } from "@/components/CalcNewsNote";
 import { ENGLISH_TOOLS } from "@/lib/englishTools";
 
@@ -152,16 +152,23 @@ describe("표 8종: 급여 단위·연도 비교 상자는 표 layout 맨 끝", 
   });
 });
 
-// 2026-11-15 SEASONA: 계산기 행 7곳(시즌·퇴직 6 + SK하이닉스)이 더해졌다 — 같은 순서 규칙으로 함께 본다.
-const CALC_TOPIC_PATHS = [
-  "/calc/2026-year", "/calc/bonus-home-plan", "/calc/samsung-bonus",
-  "/calc/sk-hynix-bonus", "/calc/year-end-bonus-tax", "/calc/year-end-bonus", "/calc/voluntary-retirement",
-  "/calc/vacation-pay", "/calc/severance-vs-pension", "/calc/smb-income-tax-break",
-];
+// 2026-11-15 SEASONA: 계산기 행 7곳(시즌·퇴직 6 + SK하이닉스), 2026-12-25: 회사 성과급 계산기 21곳이 더해졌다.
+// 맵에서 바로 뽑는다 — 새 행이 생기면 같은 순서 규칙을 자동으로 받는다.
+const CALC_TOPIC_PATHS = Object.keys(TOPIC_NEXT_STEPS).filter((path) => path.startsWith("/calc/"));
 /** G4 '만든 사람과 확인 방법' 상자를 그리는 계산기(src/lib/editorialTrust.ts) */
 const TRUST_CALCS = new Set(["/calc/samsung-bonus", "/calc/sk-hynix-bonus"]);
 
-describe("계산기 10종: 이어서 확인할 내용 상자는 calc/layout 광고 블록·보도 요약 뒤 맨 끝", () => {
+describe("맵에 있는 계산기 전부: 이어서 확인할 내용 상자는 calc/layout 광고 블록·보도 요약 뒤 맨 끝", () => {
+  it("검사 대상에 기존 계산기 10곳과 회사 성과급 계산기가 들어 있다", () => {
+    expect(CALC_TOPIC_PATHS).toEqual(expect.arrayContaining([
+      "/calc/2026-year", "/calc/bonus-home-plan", "/calc/samsung-bonus",
+      "/calc/sk-hynix-bonus", "/calc/year-end-bonus-tax", "/calc/year-end-bonus", "/calc/voluntary-retirement",
+      "/calc/vacation-pay", "/calc/severance-vs-pension", "/calc/smb-income-tax-break",
+      "/calc/kia-bonus", "/calc/s-oil-bonus", "/calc/hyundai-mobis-bonus",
+    ]));
+    expect(CALC_TOPIC_PATHS.length).toBeGreaterThanOrEqual(31);
+  });
+
   it.each(CALC_TOPIC_PATHS)("%s", (path) => {
     const html = renderAt(path, CalcLayout);
     const news = calcNewsNoteFor(path) ? ['data-msy-module="calc-news-note"'] : [];

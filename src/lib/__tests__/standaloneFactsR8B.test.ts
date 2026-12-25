@@ -98,8 +98,8 @@ describe("/savings-interest-2026 청년미래적금(청년도약계좌 신규 �
 
   // 2026-09-27 정정일 고정 → 2026-11-15 목록 정정으로 실제 수정일 갱신(옛 기대값 교체).
   // 사이트맵 ROUTE_OVERRIDES·콘텐츠 검토 원장은 통합 단계(N2-app-pages-19)가 같은 날로 맞춘다.
-  it("modifiedTime 은 마지막 정정일(2026-11-15)", () => {
-    expect(src).toContain('modifiedTime: "2026-11-15"');
+  it("modifiedTime 은 마지막 정정일(2026-12-25)", () => {
+    expect(src).toContain('modifiedTime: "2026-12-25"');
   });
 });
 
@@ -171,9 +171,9 @@ describe("/health-checkup-2026 암검진 본인부담·수검 기한·6대 암 �
 
   it("원발행일을 유지하고 제목·설명·본문을 정정한 11/1 수정일 3곳이 같다", () => {
     expect(src).toContain('publishedTime: "2026-05-22"');
-    expect(src).toContain('modifiedTime: "2026-11-01T00:00:00+09:00"');
-    expect(src).toContain('modifiedDate: "2026-11-01T00:00:00+09:00"');
-    expect(src).toContain('<PublishedMeta publishedDate="2026-05-22" updatedDate="2026-11-01"');
+    expect(src).toContain('modifiedTime: "2026-12-25T00:00:00+09:00"');
+    expect(src).toContain('modifiedDate: "2026-12-25T00:00:00+09:00"');
+    expect(src).toContain('<PublishedMeta publishedDate="2026-05-22" updatedDate="2026-12-25"');
   });
 });
 
@@ -199,8 +199,8 @@ describe("/samsung-negotiation-2026 2026 임금협약 타결 결과(5/27 가결)
     expect(src).not.toContain("본격 협상 시작</time>");
     expect(src).toContain("노조 요구안 상향 가능성. 타결 인상률: 평균 6.2%.");
     expect(src).not.toContain("합의선 추정: 5.0~6.5%");
-    expect(src).toContain('modifiedTime: "2026-09-27"');
-    expect(src).toContain('<PublishedMeta publishedDate="2026-05-12" updatedDate="2026-09-27"');
+    expect(src).toContain('modifiedTime: "2026-12-25"');
+    expect(src).toContain('<PublishedMeta publishedDate="2026-05-12" updatedDate="2026-12-25"');
   });
 
   it("접힌 FAQ: 소급은 3월 급여부터(1월 1일자 아님), 결과 날짜 명시", () => {
@@ -293,14 +293,14 @@ describe("/chuseok-bonus-2026 연휴 이후 히어로 문구", () => {
   // B36 때 마지막 실질 수정은 본문(8/16)이 아니라 9/25 A18 계산 기준 변경이었다(간편 계산기의 calcBonusNet 결과).
   // 2026-11-03 R1 재착지 원장(RL-05): 접힌 FAQ 첫 답의 출처를 2026 경총 추석 조사로 바꾼 실질 수정 — 화면·OG·Article·
   //   sitemap 이 모두 11/3 이다(PAGE_VISIBLE_REVISION_DATES 예외 해제). 화면 날짜는 같은 10글자이고 숫자 폭은 더 좁다.
-  it("계절 문구와 원발행일은 유지하고, 화면·OG·Article 수정일은 마지막 실질 수정일(11/3 FAQ 출처 갱신)이다", () => {
+  it("계절 문구와 원발행일은 유지하고, 화면·OG·Article 수정일은 마지막 실질 수정일(2026-12-25 본문 정정)이다", () => {
     expect(src).toContain("추석 전후로 궁금한 돈 문제를");
     expect(src).not.toContain("추석 앞두고 궁금한");
     expect(syllables("추석 전후로")).toEqual(syllables("추석 앞두고"));
     expect(src).toContain('publishedTime: "2026-08-16"');
-    expect(src).toContain('modifiedTime: "2026-11-03"');
-    expect(src).toContain('modifiedDate: "2026-11-03"');
-    expect(src).toContain('<PublishedMeta publishedDate="2026-08-16" updatedDate="2026-11-03"');
+    expect(src).toContain('modifiedTime: "2026-12-25"');
+    expect(src).toContain('modifiedDate: "2026-12-25"');
+    expect(src).toContain('<PublishedMeta publishedDate="2026-08-16" updatedDate="2026-12-25"');
     expect(src).not.toContain('"2026-09-25"');
     expect(src).not.toContain("2026-10-19");
     expect(src).toContain("2026 추석 9/25(금) · 연휴 9/24~26 · 대체공휴일 없음");

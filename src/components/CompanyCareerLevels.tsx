@@ -10,6 +10,7 @@
 // ⚠️ 안내문·출처 박스는 회사별 분기 — 삼성전자 전용 내용(CL 정의·임금협약·OPI/TAI)이
 //    다른 회사 페이지에 노출되지 않도록 company.id 로 분기한다.
 
+import { Fragment } from "react";
 import type { CompanyProfile } from "@/types/company";
 
 interface Props {
@@ -130,16 +131,16 @@ export default function CompanyCareerLevels({ company }: Props) {
                     <th className="py-3 pr-4 font-bold text-faint text-xs uppercase tracking-wider text-right">
                       영끌(평균)
                     </th>
-                    <th className="py-3 font-bold text-faint text-xs uppercase tracking-wider hidden sm:table-cell">
+                    <th className="py-3 font-bold text-faint text-xs uppercase tracking-wider hidden md:table-cell">
                       설명
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {group.steps.map((step) => (
+                    <Fragment key={step.label}>
                     <tr
-                      key={step.label}
-                      className="border-b border-canvas-deep/60 last:border-0 align-top"
+                      className={`border-canvas-deep/60 align-top md:border-b md:last:border-0${step.description ? "" : " border-b last:border-0"}`}
                     >
                       <td className="py-3 pr-2 font-bold sm:pr-4 sm:whitespace-nowrap">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -150,10 +151,6 @@ export default function CompanyCareerLevels({ company }: Props) {
                             </span>
                           )}
                         </div>
-                        {/* 설명은 줄바꿈한다 — 한 줄로 두면 이 열이 넓어져 영끌 금액이 휴대폰 화면 밖으로 밀린다(2026-12-25) */}
-                        <div className="sm:hidden mt-1 text-xs text-faint font-normal leading-relaxed">
-                          {step.description}
-                        </div>
                       </td>
                       <td className="whitespace-nowrap py-3 pr-2 text-right tabular-nums font-semibold sm:pr-4">
                         {typeof step.baseManwon === "number" ? fmt(step.baseManwon) : "—"}
@@ -161,10 +158,19 @@ export default function CompanyCareerLevels({ company }: Props) {
                       <td className="whitespace-nowrap py-3 text-right tabular-nums font-bold text-primary sm:pr-4">
                         {step.totalManwon ? fmt(step.totalManwon) : "—"}
                       </td>
-                      <td className="py-3 text-xs text-faint hidden sm:table-cell leading-relaxed">
+                      <td className="py-3 text-xs text-faint hidden md:table-cell leading-relaxed">
                         {step.description}
                       </td>
                     </tr>
+                    {/* 휴대폰·좁은 화면: 설명은 금액 줄 아래에 표 너비로 — 첫 열에 넣으면 영끌 금액이 화면 밖으로 밀리거나 표가 아주 길어진다(2026-12-25) */}
+                    {step.description && (
+                      <tr className="border-b border-canvas-deep/60 last:border-0 md:hidden">
+                        <td colSpan={3} className="pb-3 text-xs text-faint leading-relaxed">
+                          {step.description}
+                        </td>
+                      </tr>
+                    )}
+                    </Fragment>
                   ))}
                 </tbody>
               </table>

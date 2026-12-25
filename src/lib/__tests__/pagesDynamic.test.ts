@@ -58,6 +58,14 @@ describe('Pages salary API keeps the existing calculation and query contract', (
     expect(await actual!.json()).toEqual(await previous.json());
   });
 
+  it('serves real rows, so the comparison above is not between two empty answers', async () => {
+    const response = await handlePagesDynamic(request('/api/salary-table?type=annual'), assetsEnv().env);
+    const body = await response!.json() as { data: unknown[]; totalPages: number };
+    expect(response!.status).toBe(200);
+    expect(body.data).toHaveLength(100);
+    expect(body.totalPages).toBeGreaterThan(1);
+  });
+
   it('loads one index plus only the requested page; empty searches load no row chunks', async () => {
     const { env, calls } = assetsEnv();
     await handlePagesDynamic(request('/api/salary-table?type=annual&page=20', { headers: { Cookie: 'not-forwarded', Authorization: 'not-forwarded' } }), env);
@@ -82,6 +90,7 @@ describe('Pages company widget preserves existing HTML, invalid-id fallback and 
     const req = request('/widget/company?id=' + encodeURIComponent(id));
     const actual = await handlePagesDynamic(req, env);
     const previous = await originalCompanyWidget(req);
+    expect(actual!.status).toBe(previous.status);
     expect(await actual!.text()).toBe(await previous.text());
     for (const name of ['content-type', 'content-security-policy', 'x-robots-tag', 'cache-control']) {
       expect(actual!.headers.get(name)).toBe(previous.headers.get(name));
@@ -89,7 +98,7 @@ describe('Pages company widget preserves existing HTML, invalid-id fallback and 
   });
 });
 
-describe('Pages route ownership and failure boundary', () => {
+describe('Pages route ownership and failure boundary', { timeout: 30_000 }, () => {
   it('bundles without Next, OpenNext, React, tax engines or the company catalog at runtime', async () => {
     const result = await build({ entryPoints: ['cloudflare/pages-dynamic.ts'], bundle: true, write: false,
       metafile: true, platform: 'browser', format: 'esm', logLevel: 'silent' });

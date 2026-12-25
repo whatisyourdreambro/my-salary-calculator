@@ -115,16 +115,24 @@ test('invalid old sitemap is not captured and never falls back to full submissio
   assert.equal(existsSync(manifestFile), false);
 });
 
-test('QA flags/paths override FORCE; Worker/deferred postbuild performs no requests', async () => {
+test('QA flags/paths override FORCE; Worker/deferred postbuild performs no requests', async (t) => {
   for (const env of [{ MSY_QA_MODE: '1' }, { MSY_QA_WORKER_STAGE: '1' }, { NEXT_PUBLIC_ADS_DISABLED: '1' }]) {
     assert.throws(() => assertIndexNowProduction({ ...env, INDEXNOW_FORCE: '1' }), /disabled for QA/);
   }
   assert.throws(() => assertIndexNowProduction({}, 'C:/project/.open-next-qa'), /disabled for QA/);
   assert.throws(() => assertIndexNowProduction({}, process.cwd(), 'C:/project/.next-qa'), /disabled for QA/);
-  const original = globalThis.fetch;
-  globalThis.fetch = () => { throw new Error('unexpected network'); };
+  // Counted, because main() reports a failed request without throwing. It runs in a folder that holds a build sitemap
+  // and a key file: without them main() stops before any request, and a removed deferral gate would go unnoticed.
+  const { cwd } = fixture(t);
+  const original = globalThis.fetch, originalCwd = process.cwd();
+  let requests = 0;
+  globalThis.fetch = async () => { requests += 1; throw new Error('unexpected network'); };
   try {
+    process.chdir(cwd);
     await main({ CF_DEPLOY_TARGET: 'workers', INDEXNOW_FORCE: '1' });
     await main({ INDEXNOW_DEFER: '1', CF_PAGES: '1', CF_PAGES_BRANCH: 'main' });
-  } finally { globalThis.fetch = original; }
+    assert.equal(requests, 0);
+    await main({ CF_PAGES: '1', CF_PAGES_BRANCH: 'main' });
+    assert.ok(requests > 0, 'the same folder without a deferral does reach the request step');
+  } finally { process.chdir(originalCwd); globalThis.fetch = original; }
 });
