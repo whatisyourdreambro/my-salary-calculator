@@ -169,11 +169,11 @@ describe("/health-checkup-2026 암검진 본인부담·수검 기한·6대 암 �
     expect(src).not.toContain("본인 부담 약 8,000~15,000원");
   });
 
-  it("원발행일을 유지하고 제목·설명·본문을 정정한 11/1 수정일 3곳이 같다", () => {
+  it("원발행일을 유지하고 2027년 검진 대상으로 바꾼 수정일 3곳이 같다", () => {
     expect(src).toContain('publishedTime: "2026-05-22"');
-    expect(src).toContain('modifiedTime: "2026-12-25T00:00:00+09:00"');
-    expect(src).toContain('modifiedDate: "2026-12-25T00:00:00+09:00"');
-    expect(src).toContain('<PublishedMeta publishedDate="2026-05-22" updatedDate="2026-12-25"');
+    expect(src).toContain('modifiedTime: "2027-01-01T00:00:00+09:00"');
+    expect(src).toContain('modifiedDate: "2027-01-01T00:00:00+09:00"');
+    expect(src).toContain('<PublishedMeta publishedDate="2026-05-22" updatedDate="2027-01-01"');
   });
 });
 

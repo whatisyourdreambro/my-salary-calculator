@@ -15,13 +15,14 @@ import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { GUIDE_CONTENT_REVISED_REVIEW_1225, GUIDE_REVIEW_1225_DAY } from "@/lib/guideContentRevisions.review1225";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
+import { GUIDE_RATE_SWITCH_DAY, GUIDE_RATE_SWITCH_SLUGS } from "@/lib/guideReview20270101";
 
 const TODAY_KST = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 const bySlug = new Map(koGuides.map((g) => [g.slug, g]));
 /** 2026-12-25 에 크게 다시 써서 화면 날짜까지 그날로 올린 글 — 아래 사이트맵 전용 규칙의 대상이 아니다 */
 const screenRaised = (slug: string) => slug in GUIDE_CONTENT_REVISED_REVIEW_1225;
 /** 2026-12-25 전체 점검에서 고친 글은 사이트맵 날짜가 그날보다 이르지 않다 */
-const withReview = (slug: string, day: string) => (GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
+const withReview = (slug: string, day: string) => (GUIDE_RATE_SWITCH_SLUGS.has(slug) ? GUIDE_RATE_SWITCH_DAY : GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
 // 링크 한 줄만 받은 보강 — 날짜를 올리지 않는다(lens-meta-F01 검증).
 const LINK_ONLY = new Set([
   "etf-beginner", "basic-pension-65-2026", "health-insurance-2026-guide", "retirement-planning", "public-company-salary-ranking-2026",
@@ -127,7 +128,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
       expect(getGuideContentDate(guide!), slug).toBe(GUIDE_REVIEW_1225_DAY);
-      expect(getGuideSitemapDate(guide!), slug).toBe(GUIDE_REVIEW_1225_DAY);
+      expect(getGuideSitemapDate(guide!), slug).toBe(withReview(slug, GUIDE_REVIEW_1225_DAY));
     }
   });
 
@@ -139,10 +140,24 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
       expect(screenRaised(slug) || getGuideContentDate(guide!) < GUIDE_FULL_REVIEW_DAY, slug).toBe(true);
-      expect(getGuideSitemapDate(guide!), slug).toBe(GUIDE_FULL_REVIEW_DAY);
+      expect(getGuideSitemapDate(guide!), slug).toBe(withReview(slug, GUIDE_FULL_REVIEW_DAY));
     }
     // 기준 글(자동 광고 확인용)은 이번에도 손대지 않았다
     expect(GUIDE_FULL_REVIEW_SLUGS.has("nurse-salary")).toBe(false);
+  });
+
+  it("2027-01-01 요율 전환 목록 — 실제 글이고, 화면 날짜는 바꾸지 않고, 사이트맵 날짜만 그날이다", () => {
+    expect(GUIDE_RATE_SWITCH_DAY).toBe("2027-01-01");
+    expect(GUIDE_RATE_SWITCH_DAY <= TODAY_KST).toBe(true);
+    expect(GUIDE_RATE_SWITCH_SLUGS.size).toBeGreaterThan(20);
+    for (const slug of GUIDE_RATE_SWITCH_SLUGS) {
+      const guide = bySlug.get(slug);
+      expect(guide, slug).toBeDefined();
+      expect(getGuideContentDate(guide!) < GUIDE_RATE_SWITCH_DAY, slug).toBe(true);
+      expect(getGuideSitemapDate(guide!), slug).toBe(GUIDE_RATE_SWITCH_DAY);
+    }
+    // 2026년 요율이라고 밝힌 기준 글은 전환 대상이 아니다
+    expect(GUIDE_RATE_SWITCH_SLUGS.has("nurse-salary")).toBe(false);
   });
 
   it("보강이 있는 칩 없는 글은 모두 행이 있거나 링크 한 줄 보강이다 — 보강을 더하고 날짜를 잊지 않게", () => {

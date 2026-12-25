@@ -17,10 +17,11 @@ const BY_PREFIX: Readonly<Record<string, string>> = {
   '/glossary/': `
     건강보험 고용보험 과세표준 국민연금 권고사직 기회비용 두루누리-사회보험 비과세 산재보험 수습기간 실업급여 원천징수 인플레이션 장기요양보험 주휴수당 최저임금 통상임금 평균임금 포괄임금제`,
   '/job/': `
-    architect automotive-engineer care-worker chemical-engineer childcare-teacher civil-engineer civil-servant-5 civil-servant-7 civil-servant-9 counselor
-    dentist doctor electrical-engineer firefighter flight-attendant hr-specialist journalist judge logistics-manager marketer mechanical-engineer
-    military-civilian nurse nutritionist-dietitian oriental-medicine-doctor pharmacist physical-therapist pilot police-officer producer-director
-    prosecutor radiographer semiconductor-engineer social-worker soldier`,
+    actuary ai-engineer architect automotive-engineer backend-developer banker biotech-researcher care-worker chemical-engineer childcare-teacher
+    civil-engineer civil-servant-5 clinical-researcher counselor cpa data-scientist dentist devops-engineer doctor electrical-engineer flight-attendant
+    frontend-developer fund-manager game-designer game-developer hr-specialist investment-banker journalist lawyer logistics-manager management-consultant
+    marketer mechanical-engineer nurse nutritionist-dietitian oriental-medicine-doctor pharmacist physical-therapist pilot producer-director radiographer
+    semiconductor-engineer social-worker software-engineer soldier tax-accountant ux-ui-designer`,
   '/qna/': `
     4대-보험료는-회사랑-반반씩-낸다는데-정확한-요율이-궁금해요 실업급여-얼마나-며칠-받을-수-있나요-2026년-기준 실업급여는-얼마를-며칠-동안-받을-수-있나요 연봉-1억을-넘으면-세금이-얼마나-되나요 연봉-5000만원인데-실수령액은-왜-350만원-정도인가요
     월세도-세액공제가-되나요-집주인-동의-필요한가요 중소기업-취업-청년-소득세-감면이-뭔가요-어떻게-신청하나요 최저임금으로-일하면-월급이-정확히-얼마인가요-2026년-기준 프리랜서로-33-떼고-받았는데-4대-보험은-어떻게-되나요`,

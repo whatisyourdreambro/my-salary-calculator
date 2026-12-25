@@ -20,6 +20,7 @@ import { GUIDE_CONTENT_REVISED_RELAND_R1 } from "@/lib/guideContentRevisions.rel
 import { GUIDE_CONTENT_REVISED, getGuideContentDate } from "@/lib/guideContentRevisions";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
+import { GUIDE_RATE_SWITCH_DAY, GUIDE_RATE_SWITCH_SLUGS } from "@/lib/guideReview20270101";
 import { koGuides } from "@/lib/guidesContent";
 
 const readSrc = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
@@ -54,8 +55,8 @@ const LATER_BATCH_SITEMAP_DAY: Readonly<Record<string, string>> = {
   "performance-pay-complete-2026": "2026-11-18",
 };
 
-/** 2026-12-25 전체 점검에서 다시 고친 글은 사이트맵·RSS 날짜가 그날이다(guideReview20261225.ts). 화면 날짜는 바뀌지 않는다. */
-const sitemapDayOf = (slug: string, day: string) => (GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
+/** 2026-12-25 전체 점검과 2027-01-01 요율 전환에서 다시 고친 글은 사이트맵·RSS 날짜가 그날이다(guideReview20261225.ts·guideReview20270101.ts). 화면 날짜는 바뀌지 않는다. */
+const sitemapDayOf = (slug: string, day: string) => (GUIDE_RATE_SWITCH_SLUGS.has(slug) ? GUIDE_RATE_SWITCH_DAY : GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
 
 describe("R1 재착지 가이드 정정일 — 화면 날짜까지 올리는 글은 쿠팡 야간 가이드 1편", () => {
   it("표는 1편, 값은 R1 원장 기준일이고 미래가 아니다", () => {
@@ -127,7 +128,7 @@ describe("R1 원장 기준일 리터럴 동기화 — 설 상여 계산기·추�
     const ledger = JSON.parse(readSrc("scripts/sitemap-content-reviews.json")) as {
       routes: Record<string, { contentDate: string }>;
     };
-    expect(ledger.routes["/calc/holiday-bonus"]?.contentDate).toBe(PAGE_REVISED_AGAIN); // R4 CALCMISC(11/18) 뒤 2026-12-25 전체 점검에서 다시 고침
+    expect(ledger.routes["/calc/holiday-bonus"]?.contentDate).toBe("2027-01-01"); // 2027년 요율로 예시 금액이 다시 계산된 날(revisedPages20270101.ts)
     expect(ledger.routes["/chuseok-bonus-2026"]?.contentDate).toBe(PAGE_REVISED_AGAIN); // 2026-12-25 전체 점검에서 다시 고침
   });
 

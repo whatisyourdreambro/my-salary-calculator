@@ -5,12 +5,15 @@ import { describe, expect, it } from 'vitest';
 import { latestContentDate, STATIC_LAST_MODIFIED } from '@/config/siteDates';
 import { PAGE_VISIBLE_REVISION_DATES } from '@/config/pageContentRevisions';
 import { isRevisedOn20261225 } from '@/config/revisedPages20261225';
+import { isRevisedOn20270101 } from '@/config/revisedPages20270101';
 import { koreanDay, pageRevisionFields } from '../../../scripts/lib/sitemap-freshness.mjs';
 
 // 2026-12-25 전체 점검에서 글이 실제로 달라진 쪽은 그날이 사이트맵 날짜다(revisedPages20261225.ts). 목록에 없는 쪽의 날짜는 종전 규칙 그대로다.
 const FULL_REVIEW = '2026-12-24T15:00:00.000Z';
-const reviewed = (path: string, date: string) => (isRevisedOn20261225(path) && date < FULL_REVIEW ? FULL_REVIEW : date);
-const reviewedDay = (path: string, day: string) => (isRevisedOn20261225(path) && day < '2026-12-25' ? '2026-12-25' : day);
+// 2027-01-01 요율 전환에서 금액이나 글이 달라진 쪽은 그날이다(revisedPages20270101.ts).
+const RATE_SWITCH = '2026-12-31T15:00:00.000Z';
+const reviewed = (path: string, date: string) => (isRevisedOn20270101(path) ? RATE_SWITCH : isRevisedOn20261225(path) && date < FULL_REVIEW ? FULL_REVIEW : date);
+const reviewedDay = (path: string, day: string) => (isRevisedOn20270101(path) ? '2027-01-01' : isRevisedOn20261225(path) && day < '2026-12-25' ? '2026-12-25' : day);
 
 describe('sitemap editorial date integrity', () => {
   it('dates the pension, IRP and civil-pay factual corrections without refreshing the insurance article; the home carries the 2027 rate switch', () => {

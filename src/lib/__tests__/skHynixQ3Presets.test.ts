@@ -74,7 +74,7 @@ describe("① psData 3분기 실적 시나리오", () => {
     expect(runrate.trillion).toBe(242);
     expect(consensus).toEqual({ id: "consensus", label: "컨센서스", trillion: 250, hint: "증권가 2026 전망" });
     expect(DEFAULT_PROFIT_TRILLION).toBe(250);
-    expect(LAST_UPDATED).toBe("2026-12-25"); // 전체 점검에서 본문을 다시 고친 날
+    expect(LAST_UPDATED).toBe("2027-01-01"); // 2027년 요율로 세후 금액이 다시 계산된 날
   });
 });
 
@@ -109,7 +109,7 @@ describe("② /calc/sk-hynix-bonus 화면", () => {
     const sourceDates: string[] = SOURCES.map((s) => s.date);
     expect(sourceDates).not.toContain("2026-10-28");
     const page = await html(() => import("@/app/calc/sk-hynix-bonus/page"));
-    expect(page).toContain("마지막 갱신 2026-12-25.");
+    expect(page).toContain("마지막 갱신 2027-01-01.");
   });
 });
 

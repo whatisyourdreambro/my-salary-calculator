@@ -41,8 +41,8 @@ describe("MI-21·MI-22·MI-23", () => {
     const before = "2023년 이후 출생아를 둔 가구는 최저 1.6% 특례금리(5년)로 최대 5억원까지 대출 가능합니다. 소득 기준 1억 3천만원 이하 확인이 필요합니다.";
     const after = "접수일 기준 2년 내 출산 가구는 연 1.8~4.5% 특례금리로 최대 4억원까지 대출 가능합니다. 소득은 부부합산 1.3억(맞벌이 2억) 이하입니다.";
     expect([...after].length).toBeLessThan([...before].length);
-    // OG modifiedTime 은 실제 정정일 — sitemap '/tips' 행·원장 항목은 통합 단계(N2-app-pages-19)가 같은 날로 넣는다
-    expect(src).toContain('modifiedTime: "2026-11-15T00:00:00+09:00"');
+    // OG modifiedTime 은 마지막 실제 수정일(2027-01-01 요율 전환 때 연도 문구 정리)
+    expect(src).toContain('modifiedTime: "2027-01-01T00:00:00+09:00"');
   });
 
   it("근무일수 계산기 설명은 휴일 제외", () => {

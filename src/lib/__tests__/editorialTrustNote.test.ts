@@ -374,10 +374,13 @@ describe("대조일: 이미 있는 출처 값과 같다 (새 날짜를 만들지
     }
   });
 
-  it("삼성전자 성과급 = 화면 '페이지 수정일', SK하이닉스 성과급 = psData LAST_UPDATED(화면 '마지막 갱신')", () => {
+  // 2027-01-01 요율 전환은 세후 금액만 다시 계산했다 — 보도·공시 원문을 다시 열어 본 날(대조일)은 그 전날들 그대로다.
+  it("삼성전자·SK하이닉스 성과급의 대조일은 화면 수정일('페이지 수정일'·'마지막 갱신')보다 늦지 않다", () => {
     const shown = [...read("src/app/calc/samsung-bonus/page.tsx").matchAll(/페이지 수정일: <time dateTime="(\d{4}-\d{2}-\d{2})">/g)].map((m) => m[1]);
-    expect(shown).toEqual([page("/calc/samsung-bonus")]);
-    expect(page("/calc/sk-hynix-bonus")).toBe(SK_HYNIX_LAST_UPDATED);
+    expect(shown).toEqual(["2027-01-01"]);
+    expect(page("/calc/samsung-bonus")).toBe("2026-12-25");
+    expect(page("/calc/sk-hynix-bonus")).toBe("2026-12-25");
+    expect(SK_HYNIX_LAST_UPDATED).toBe("2027-01-01");
   });
 
   it("연말정산 계산기 = 공제 한도표 근거 문단의 최신 기준일 = 내용 검토 원장 날짜", () => {
