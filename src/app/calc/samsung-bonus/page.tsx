@@ -993,7 +993,7 @@ export default function SamsungBonusCalculatorPage() {
                 성과급 계산기 {bonusCalcCountKo} 전체 보기
               </p>
               <p className="text-xs text-muted-blue mb-3">
-                SK하이닉스·현대차 등 회사별 최신 지급률 + 2026 시즌 캘린더
+                SK하이닉스·현대차 등 회사별 최신 지급률 + 2027 시즌 캘린더
               </p>
               <span className="text-xs font-bold text-electric inline-flex items-center gap-1">
                 전체 목록 보기{" "}
