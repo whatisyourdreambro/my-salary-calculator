@@ -184,7 +184,8 @@ export default function CompanyNarrative({ company }: Props) {
             </>
           ) : (
             <>
-              연차는 연 {vacation.days}일 부여되고 실사용률은 약{" "}
+              {/* 회사별 부여 일수는 출처가 없어 법정 일수(근로기준법 제60조: 1년 이상 근무하면 15일 이상)로 적는다(2026-12-25) */}
+              연차는 연 15일 이상이고 사용률은 약{" "}
               {vacation.usageRate}%로 추정합니다.
             </>
           )}
