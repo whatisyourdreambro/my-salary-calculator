@@ -79,6 +79,10 @@ describe("회사 자료", () => {
     const policy = Object.fromEntries(SEVEN.map((id) => [id, get(id).workLife.remoteWork.policy]));
     expect(policy).toEqual({ "sk-hynix": "office", "sk-cc": "office", "wonik-ips": "office", lgelectronics: "office", kt: "hybrid", skt: "hybrid", lgensol: "hybrid" });
     for (const id of SEVEN) expect(get(id).workLife.vacation.days, id).toBe(15);
+    // 다른 회사의 연차 일수는 출처 없는 입력값이라 비교 쪽에서는 일수를 견주지 않는다
+    const compare = readFileSync("src/app/salary-db/compare/[slug]/page.tsx", "utf8");
+    expect(compare).not.toContain("vacation.days");
+    expect(compare).not.toContain("연차는 각각");
   });
 
   it("인센티브 칸: 상한이 없거나 보도된 최고 지급률은 그대로, 근거가 없는 회사는 '추정'이라고 적는다", () => {
