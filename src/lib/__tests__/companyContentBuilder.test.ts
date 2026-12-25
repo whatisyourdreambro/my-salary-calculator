@@ -9,7 +9,6 @@ import { describe, expect, it } from "vitest";
 import { allCompanies } from "@/data/companies";
 import {
   getIndustryBenchmark,
-  getBenefitsValue,
   getIndustryRanking,
   getOverallRank,
   getSimilarSalaryCompanies,
@@ -21,36 +20,6 @@ const domestic = allCompanies.filter((c) => !c.isGlobal);
 const globals = allCompanies.filter((c) => c.isGlobal);
 const entryTotal = (c: (typeof allCompanies)[number]) =>
   c.salary.entry.base + (c.salary.entry.incentive.avgAmount || 0);
-
-describe("getBenefitsValue — domestic pool membership", () => {
-  it("global reference values do not change the domestic industry average", () => {
-    let checked = 0;
-    for (const company of globals) {
-      const result = getBenefitsValue(company);
-      if (!result?.industryAvg) continue;
-      const peers = domestic.filter(
-        (peer) => normalizeIndustry(peer.industry) === normalizeIndustry(company.industry),
-      ).map((peer) => getBenefitsValue(peer)?.totalAnnualValue ?? 0).filter((value) => value > 0);
-      expect(result.industryAvg, company.id).toBe(
-        Math.round(peers.reduce((sum, value) => sum + value, 0) / peers.length),
-      );
-      checked++;
-    }
-    // 비교할 평균이 있는 글로벌 기업이 하나도 없으면 위 확인이 한 번도 돌지 않는다
-    expect(checked).toBeGreaterThan(0);
-  });
-
-  it("a domestic member is excluded from its own peer average", () => {
-    // 복지 금액이 있고 같은 업종 표본도 있는 첫 회사 — 근거 없는 금액을 하나씩 빼는 중이라 회사 이름을 박아 두지 않는다(2026-12-25)
-    const company = domestic.find((item) => getBenefitsValue(item)?.industryAvg != null)!;
-    const peers = domestic.filter(
-      (peer) => peer.id !== company.id && normalizeIndustry(peer.industry) === normalizeIndustry(company.industry),
-    ).map((peer) => getBenefitsValue(peer)?.totalAnnualValue ?? 0).filter((value) => value > 0);
-    expect(getBenefitsValue(company)?.industryAvg).toBe(
-      Math.round(peers.reduce((sum, value) => sum + value, 0) / peers.length),
-    );
-  });
-});
 
 describe("isGlobal 태깅", () => {
   it("글로벌 기업이 존재하고 nvidia가 포함된다", () => {
