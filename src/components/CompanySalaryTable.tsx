@@ -110,7 +110,7 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
         </h2>
         <p className="text-sm text-muted-blue dark:text-canvas-300">
           {officialEntry
-            ? `신입은 알리오 공시 초임(${officialEntry.fiscalYear}년 결산, 경영평가 성과급 제외), 나머지는 추정치입니다.`
+            ? `신입은 알리오 공시 초임(${officialEntry.fiscalYear}년 결산, ${officialEntry.bonusCoversAppraisal ? "성과상여금 포함" : "경영평가 성과급 제외"}), 나머지는 추정치입니다.`
             : "신입부터 임원까지 직급별 추정 연봉, 세금 공제 후 실수령액, 월 실수령까지 한눈에 비교하세요."}
         </p>
       </div>

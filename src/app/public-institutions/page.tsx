@@ -24,6 +24,8 @@ export const metadata: Metadata = buildPageMetadata({
 const OFFICIAL_PAY_ROWS = [...officialEntryPayById].flatMap(([id, entry]) => {
   const company = companyRepository.getAll().find((c) => c.id === id);
   if (!company?.disclosed || company.disclosed.fiscalYear !== entry.fiscalYear) return [];
+  // 기업은행의 공시 카드는 은행연합회 보고서(무기계약직·임원 포함) 평균이라 이 표의 '정규직 1인당 평균보수'와 범위가 다르다
+  if (id === "ibk") return [];
   return [{
     id, name: company.name.ko, entryManwon: Math.round(entry.totalWon / 10_000), avgManwon: company.disclosed.avgSalaryManwon,
     sourceUrl: `https://www.alio.go.kr/item/itemReportTerm.do?apbaId=${entry.apbaId}&reportFormRootNo=2060`,

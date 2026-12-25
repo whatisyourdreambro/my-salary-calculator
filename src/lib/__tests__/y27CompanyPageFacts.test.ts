@@ -34,15 +34,15 @@ const company = (id: string) => companyRepository.getById(id)!;
 const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
-describe("공공기관 10곳 신입 행 — 알리오 2025년 결산 초임", () => {
-  it("대상은 10곳이고 회사 자료의 공시 메모나 확인한 사실에 적힌 값과 같다", () => {
+describe("공공기관 11곳 신입 행 — 알리오 2025년 결산 초임", () => {
+  it("대상은 11곳이고 회사 자료의 공시 메모나 확인한 사실에 적힌 값과 같다", () => {
     expect([...officialEntryPayById.keys()].sort()).toEqual(
-      ["incheon-airport", "k-water", "kcomwel", "kdb", "khnp", "korail", "korea-highway", "lh", "nhis", "nps"],
+      ["ibk", "incheon-airport", "k-water", "kcomwel", "kdb", "khnp", "korail", "korea-highway", "lh", "nhis", "nps"],
     );
     for (const [id, pay] of officialEntryPayById) {
       if (id === "kcomwel") continue; // 근로복지공단은 공시 카드도 사실 목록도 없다 — 값은 y27PayTablesD.test.ts 가 공시 항목의 합으로 본다
-      // 산업은행·국민건강보험공단은 공시 카드가 없고 companyPay 사실에 초임이 적혀 있다
-      const written = company(id).disclosed?.note ?? JSON.stringify(getCompanyPayNotes(id));
+      // 산업은행·국민건강보험공단은 공시 카드가 없고, 기업은행 카드는 은행연합회 평균이라 — 세 곳은 companyPay 사실에 초임이 적혀 있다
+      const written = (id === "ibk" ? undefined : company(id).disclosed?.note) ?? JSON.stringify(getCompanyPayNotes(id));
       expect(written, id).toContain(formatManwonKorean(Math.round(pay.totalWon / 10000)));
       expect(pay.baseWon + pay.bonusWon, id).toBeLessThanOrEqual(pay.totalWon);
     }
@@ -54,7 +54,9 @@ describe("공공기관 10곳 신입 행 — 알리오 2025년 결산 초임", ()
       const body = text(renderToStaticMarkup(createElement(CompanySalaryTable, { company: c })));
       expect(body, id).toContain(won(pay.totalWon));
       expect(body, id).toContain(won(pay.baseWon));
-      expect(body, id).toContain("신입은 알리오 공시 초임(2025년 결산, 경영평가 성과급 제외), 나머지는 추정치입니다.");
+      // 국책은행 두 곳은 경영평가로 정하는 성과급이 '성과상여금' 칸에 들어 있어 '제외'라고 쓰지 않는다(더 짧은 말)
+      const scope = id === "kdb" || id === "ibk" ? "성과상여금 포함" : "경영평가 성과급 제외";
+      expect(body, id).toContain(`신입은 알리오 공시 초임(2025년 결산, ${scope}), 나머지는 추정치입니다.`);
       expect(body, id).toContain(`신입 초임 ${won(pay.totalWon)}에서`);
       expect(body, id).toContain("상승. 업종 비교는 아래에서 확인하세요.");
       expect(body, id).toContain(won(companySalaryTableRow(c, "senior").total));
