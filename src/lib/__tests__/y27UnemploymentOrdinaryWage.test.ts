@@ -2,7 +2,8 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
+import { UNEMPLOYMENT_BENEFIT_2026, UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { glossaryData } from "@/data/glossaryData";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/unemployment-benefit" }));
@@ -24,14 +25,16 @@ describe("통상임금 기준 구직급여", () => {
   });
 
   it("용어 사전의 월급 300만원 예시도 두 경우를 함께 말한다", () => {
-    const examples = glossaryData.map((g) => g.example300 ?? "").filter((t) => t.includes("66,048원"));
+    const examples = glossaryData.map((g) => g.example300 ?? "").filter((t) => t.includes("68,480원"));
     expect(examples).toHaveLength(2);
     for (const t of examples) {
-      expect(t).toContain("약 198만원");
-      expect(t).toContain("월급이 모두 통상임금이면 상한액");
-      expect(t).toContain("약 204만원");
+      expect(t).toContain("약 205만원");
+      expect(t).toContain("월급이 모두 통상임금이어도 같습니다");
     }
-    expect(Math.round((66_048 * 30) / 10_000)).toBe(198);
-    expect(Math.round((68_100 * 30) / 10_000)).toBe(204);
+    // 2027년: 하한(8시간)이 상한보다 커서 통상임금 기준 60%(68,900원)도 하한액을 받는다(고용보험법 제46조 제2항)
+    const lower2027 = unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027);
+    expect(lower2027).toBe(68_480);
+    expect(lower2027).toBeGreaterThan(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER);
+    expect(Math.round((lower2027 * 30) / 10_000)).toBe(205);
   });
 });

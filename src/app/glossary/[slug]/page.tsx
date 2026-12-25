@@ -110,7 +110,7 @@ export default async function GlossaryDetailPage({
  answer: item.analogy,
  },
  {
- question: `2026년 기준 ${item.title} 핵심 수치는?`,
+ question: `2027년 기준 ${item.title} 핵심 수치는?`,
  answer: item.stat2026,
  },
  {
@@ -197,10 +197,10 @@ export default async function GlossaryDetailPage({
  <GuideMidAd />
  </div>
 
- {/* 2026 확정 수치 — thin content 해소: 용어별 고유 본문 (faqLd와 동일 텍스트) */}
+ {/* 2027 확정 수치 — thin content 해소: 용어별 고유 본문 (faqLd와 동일 텍스트) */}
  <h2 className="text-2xl font-black text-navy dark:text-canvas-50 !mt-10 !mb-4 flex items-center gap-2">
  <TrendingUp className="w-6 h-6 text-electric" />
- 2026년 기준 핵심 수치
+ 2027년 기준 핵심 수치
  </h2>
  <p className="text-base leading-7 text-muted-blue dark:text-canvas-300">
  {item.stat2026}

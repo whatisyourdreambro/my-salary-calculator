@@ -1,10 +1,10 @@
 // Q&A 답변 사실 정정 회귀 가드 (2026-12-25, qna-02)
 // 계산으로 나오는 금액은 정본 계산식과 맞는지, 제도 설명은 옛 규칙으로 되돌아가지 않는지 본다.
 import { describe, expect, it } from "vitest";
-import { MINIMUM_WAGE_2026 } from "@/config/minimumWage";
+import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { qnaData } from "@/data/qnaData";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
-import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 
 const answer = (start: string) => {
   const item = qnaData.find((q) => q.question.startsWith(start));
@@ -13,11 +13,11 @@ const answer = (start: string) => {
   return [conclusion, ...details, tip ?? ""].join("\n").replace(/<[^>]+>/g, "");
 };
 const net = (annual: number, nonTaxable: number) =>
-  calculateSalary2026(annual, nonTaxable, 1, 0, INSURANCE_RATES_2026).netPay;
+  calculateSalary2026(annual, nonTaxable, 1, 0, INSURANCE_RATES_2027).netPay;
 
 describe("Q&A 금액 예시가 계산식과 맞는다", () => {
-  it("최저임금 월급의 실수령액 (2026년, 1인, 비과세 없음)", () => {
-    const manwon = Math.round(net(MINIMUM_WAGE_2026.monthly * 12, 0) / 10_000);
+  it("최저임금 월급의 실수령액 (2027년, 1인, 비과세 없음)", () => {
+    const manwon = Math.round(net(MINIMUM_WAGE_2027.monthly * 12, 0) / 10_000);
     expect(answer("최저임금으로 일하면")).toContain(`실수령액은 약 ${manwon}만원`);
   });
 
