@@ -14,7 +14,7 @@
 // 계산 가정: 대출은 원리금균등 360개월, 적금과 청약통장은 월초 납입 단리, 지방소득세는 소득세의 10%, 이자 세금은 15.4%.
 // 2026-12-25 검토에서 더 연 자료: 청년월세 지원사업 주요 내용(148961039 붙임), 금융 종합대책 안건(156774325 별첨3), 규제지역 유지(148978329),
 //   주택공급에 관한 규칙 제23조·제46조와 2026-11-24 개정 이유, 보금자리론 상품 요건·질의응답(HF 600594 참고 1·2)과 12월 만기별 금리표(600963),
-//   청년미래적금 2차 모집(148972819), 조세특례제한법 제129조의2(제22152호), 카카오뱅크 26주적금 상품안내.
+//   청년미래적금 2차 모집(148972819), 조세특례제한법 제129조의2(제22152호), 은행업감독규정(2026-12-16) 별표 6, 카카오뱅크 26주적금 상품안내.
 
 const youthMonthlyRentSupplement = `
 <h2>2027년에는 월 소득 274만원까지 기준에 듭니다</h2>
@@ -72,10 +72,11 @@ const newlywedLoanLimitSupplement = `
 <tbody>
 <tr><td>규제지역</td><td>40%, 생애최초 70%</td><td>15억원 이하 집은 6억원, 25억원 이하는 4억원, 더 비싸면 2억원</td></tr>
 <tr><td>그 밖의 수도권</td><td>70%</td><td>위와 같음</td></tr>
-<tr><td>그 밖의 지방</td><td>70%, 생애최초 80%</td><td>따로 없음</td></tr>
+<tr><td>그 밖의 지방</td><td>70%, 생애최초 80%</td><td>따로 없음. 생애최초로 80%를 쓰면 6억원</td></tr>
 </tbody>
 </table>
 <p>합산 1억 2,000만원인 부부가 서울에서 9억원짜리 집을 산다고 가정해 봅니다. 생애최초라면 집값의 70%인 6억 3,000만원이 아니라 상한인 6억원까지입니다. 전에 집을 가진 적이 있으면 40%인 3억 6,000만원까지입니다. DSR로 셈한 한도가 이보다 작으면 작은 쪽을 따릅니다.</p>
+<p>처음 사는 집이 아니어도 합산 연소득 9,000만원 이하인 무주택 세대주가 9억원 이하 집을 산다면, 규제지역에서도 은행이 20%p를 더해 60%까지 빌려줄 수 있습니다.</p>
 <p>규제지역은 서울 전역과 경기도 15곳입니다. 화성 동탄구, 용인 기흥구, 구리시가 2026년 7월 1일에 더해졌고, 정부는 2026년 12월 17일 심의에서 이 지역들을 그대로 두기로 했습니다.</p>
 <h2>배우자 소득을 합치면 배우자 빚도 함께 셉니다</h2>
 <p>한 사람 소득으로 신청하면 그 사람의 빚만 봅니다. 두 사람 소득을 더하면 배우자 이름의 대출도 모두 들어갑니다. 쓰지 않는 마이너스통장도 한도 전체를 빌린 것으로 보고 5년 동안 나눠 갚는다고 계산합니다.</p>
@@ -88,7 +89,7 @@ const newlywedLoanLimitSupplement = `
 <li><strong>모자란 돈을 신용대출로 채워도 되나요?</strong> — 만기에 한꺼번에 갚는 신용대출은 5년 동안 나눠 갚는다고 계산해서 한도를 크게 줄입니다. 신용대출이 1억원을 넘으면 빌린 날부터 1년 동안 규제지역에서 집을 살 수 없습니다.</li>
 </ul>
 <p>모든 대출의 한 해 원금과 이자를 더해 <a href="/tools/real-estate/dsr">DSR 계산기</a>에 넣으면 40%를 넘는지 바로 보입니다. 집값이 6억원 이하라면 <a href="/guides/newlywed-didimdol-bomgijari-2026">디딤돌과 보금자리론</a>도 함께 견줘 보세요.</p>
-<p><em>출처: 금융위원회 <a href="https://www.fsc.go.kr/no010101/88341" target="_blank" rel="noopener noreferrer">2027년 상반기 스트레스 DSR 운영방안(2026년 12월 10일)</a>·<a href="https://www.fsc.go.kr/no010101/87222" target="_blank" rel="noopener noreferrer">규제지역 추가 지정(6월 30일)</a>, 정책브리핑 <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148970085" target="_blank" rel="noopener noreferrer">금융 종합대책(8월 13일)</a>·<a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148977685" target="_blank" rel="noopener noreferrer">생애최초 한도</a>·<a href="https://www.korea.kr/news/policyNewsView.do?newsId=148978329" target="_blank" rel="noopener noreferrer">규제지역 유지(12월 18일)</a>, <a href="https://www.law.go.kr/행정규칙/은행업감독업무시행세칙" target="_blank" rel="noopener noreferrer">은행업감독업무시행세칙 별표 18</a> — 2026년 12월 25일 확인</em></p>
+<p><em>출처: 금융위원회 <a href="https://www.fsc.go.kr/no010101/88341" target="_blank" rel="noopener noreferrer">2027년 상반기 스트레스 DSR 운영방안(2026년 12월 10일)</a>·<a href="https://www.fsc.go.kr/no010101/87222" target="_blank" rel="noopener noreferrer">규제지역 추가 지정(6월 30일)</a>, 정책브리핑 <a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148970085" target="_blank" rel="noopener noreferrer">금융 종합대책(8월 13일)</a>·<a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148977685" target="_blank" rel="noopener noreferrer">생애최초 한도</a>·<a href="https://www.korea.kr/news/policyNewsView.do?newsId=148978329" target="_blank" rel="noopener noreferrer">규제지역 유지(12월 18일)</a>, <a href="https://www.law.go.kr/행정규칙/은행업감독규정" target="_blank" rel="noopener noreferrer">은행업감독규정 별표 6</a>, <a href="https://www.law.go.kr/행정규칙/은행업감독업무시행세칙" target="_blank" rel="noopener noreferrer">은행업감독업무시행세칙 별표 18</a> — 2026년 12월 25일 확인</em></p>
 `;
 
 const subscriptionPointsSupplement = `
