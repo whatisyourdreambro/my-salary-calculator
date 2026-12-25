@@ -2,8 +2,8 @@
 //
 // josa.ts 는 숫자 1 을 일(ㄹ받침)로 읽어 '으로/로' 에서 '로' 를 냈다. 회사명 E1 은 이원(ㄴ받침)이라 '으로' 가 맞다.
 // ㄹ받침과 일반 받침은 '으로/로' 에서만 갈리므로 다른 조사 출력은 바뀌지 않는다.
-// 이 이름이 '으로/로' 로 쓰이는 곳은 공시 업종 순위 쪽 FAQ 답(/salary-db/listed/industry/retail-commerce, 닫힌 details 와
-// FAQPage JSON-LD) 하나뿐이라 첫 화면·광고 위치는 그대로다.
+// 회사명에 '으로/로' 를 붙이는 곳은 공시 순위 쪽(업종·직원 수·인상률) 접힌 FAQ 답과 인상률 쪽 인용문이다. E1 이 1위로 나온 곳은
+// 업종 순위(/salary-db/listed/industry/retail-commerce) FAQ 답 하나였다.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { josa, josaParticle } from "@/lib/josa";
@@ -29,11 +29,15 @@ describe("E1 조사", () => {
     expect(josa("클래스101", "으로/로")).toBe("클래스101로");
   });
 
-  it("'으로/로' 를 회사명에 쓰는 곳은 접힌 FAQ 답 두 곳뿐(업종 순위·직원 수 순위) — 화면 첫 줄·광고 위 문장에 없음", () => {
+  it("순위 쪽 세 곳(업종·직원 수·인상률)의 1위 회사명은 josa() 를 거치고, 그 FAQ 답은 접힌 details 안에 있다", () => {
     const industry = readFileSync("src/app/salary-db/listed/industry/[industryId]/page.tsx", "utf8");
     const employees = readFileSync("src/app/salary-db/listed/top-employees/page.tsx", "utf8");
+    const raise = readFileSync("src/app/salary-db/listed/top-raise/page.tsx", "utf8");
+    const rankingView = readFileSync("src/app/salary-db/listed/MetricRankingView.tsx", "utf8"); // 직원 수·인상률 쪽의 공용 화면
     expect(industry).toContain('answer: `${josa(top1.nameKo, "으로/로")}, ${DART_RANKING_YEAR} 공시 평균연봉 ');
     expect(industry).toMatch(/<details key=\{item\.question\}/);
     expect(employees).toContain('josa(top1.nameKo, "으로/로")');
+    expect(raise.split('josa(top1.nameKo, "으로/로")').length - 1).toBe(2); // FAQ 답 1 + 인용문 1
+    expect(rankingView).toMatch(/<details key=\{item\.question\}/);
   });
 });

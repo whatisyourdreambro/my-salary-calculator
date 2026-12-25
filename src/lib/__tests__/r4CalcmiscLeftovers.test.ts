@@ -35,11 +35,12 @@ describe("퇴직금 세금 계산기 설명 글 — 퇴사일은 마지막 근�
 
   it("엔진이 글과 같다: 마지막 근무일을 넣으면 하루를 더해 퇴직일로 보고, 고용노동부 퇴직일자(다음 날)를 넣으면 하루가 늘어난다", () => {
     // 2025-11-19 입사, 마지막 근무일 2026-11-18 → 퇴직일 2026-11-19 = 입사 1주년 → 퇴직금 대상(재직 365일)
+    // 손계산: 퇴직 전 3개월 2026-08-19~11-18 = 13+30+31+18 = 92일, 900만원 ÷ 92일 × 30일 × 365/365 = 2,934,782.6원
     const ok = calculateSeverancePay("2025-11-19", "2026-11-18", [3_000_000, 3_000_000, 3_000_000], 0, 0);
-    expect(ok.estimatedSeverancePay).toBeGreaterThan(0);
+    expect(ok.estimatedSeverancePay).toBe(2_934_783);
     // 마지막 근무일이 하루 앞(2026-11-17)이면 1년 미만 → 0원, 그런데 고용노동부식 퇴직일자(2026-11-18)를 넣으면 대상으로 계산된다
     expect(calculateSeverancePay("2025-11-19", "2026-11-17", [3_000_000, 3_000_000, 3_000_000], 0, 0).estimatedSeverancePay).toBe(0);
     expect(calcLegalSeveranceResult({ startDate: "2025-11-19", endDate: "2026-11-17", monthlySalary: 3_000_000, annualBonus: 0, annualLeavePay: 0 }).severancePay).toBe(0);
-    expect(calcLegalSeveranceResult({ startDate: "2025-11-19", endDate: "2026-11-18", monthlySalary: 3_000_000, annualBonus: 0, annualLeavePay: 0 }).severancePay).toBeGreaterThan(0);
+    expect(calcLegalSeveranceResult({ startDate: "2025-11-19", endDate: "2026-11-18", monthlySalary: 3_000_000, annualBonus: 0, annualLeavePay: 0 }).severancePay).toBe(2_934_783);
   });
 });

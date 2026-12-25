@@ -133,7 +133,9 @@ describe("본문 데이터", () => {
     const second = BODIES[slug].details.split("\n\n")[1];
     const primary = out.primary.value;
     const shown = Number.isInteger(primary) ? fmt(primary) : primary.toFixed(2);
-    expect(second.replace(/,/g, ""), slug).toContain(shown.replace(/,/g, ""));
+    // 앞뒤에 다른 숫자가 붙은 우연한 일치(예: 할인율 30 이 '30000원' 안에)는 세지 않는다. '30.00%' 는 같은 값이다
+    const whole = new RegExp(`(?<![\\d.])${shown.replace(/,/g, "").replace(".", "\\.")}(?!\\d|\\.0*[1-9])`);
+    expect(second.replace(/,/g, ""), slug).toMatch(whole);
   });
 
   it("출처 제목의 '확인' 표기는 다시 연 달(2026년 11월)이고, 지난 확인 달·지난 서머타임 날짜가 없다", () => {
@@ -277,6 +279,20 @@ describe("레지스트리 전체 — 항목이 없는 /calc 쪽은 빈 출력", 
 });
 
 describe("레지스트리 전체 — 대상·문구 규칙", () => {
+  it("한 경로는 목록에 한 번만 적는다 — Map 은 뒤 항목이 앞 항목을 말없이 덮어 표나 링크 줄이 사라진다", () => {
+    const src = read("src/components/CalcAfterAdsLink.tsx").replace(/\r\n/g, "\n");
+    for (const [name, map] of [["CALC_AFTER_ADS_LINKS", CALC_AFTER_ADS_LINKS], ["CALC_AFTER_ADS_FACTS", CALC_AFTER_ADS_FACTS]] as const) {
+      const start = src.indexOf(`export const ${name}`);
+      const block = src.slice(start, src.indexOf("\n]);", start));
+      const written = [...block.matchAll(/^ {2}\[\s*"(\/calc\/[^"]+)"/gm)].map((m) => m[1]);
+      expect(written, name).toEqual([...map.keys()]);
+    }
+  });
+
+  it("기준표의 줄 이름(첫 칸)은 표 안에서 서로 다르다 — React key 로 쓰인다", () => {
+    for (const [from, facts] of CALC_AFTER_ADS_FACTS) expect(new Set(facts.rows.map((r) => r[0])).size, from).toBe(facts.rows.length);
+  });
+
   it("링크·기준표를 다는 쪽은 실제 /calc 라우트다", () => {
     for (const from of [...CALC_AFTER_ADS_LINKS.keys(), ...CALC_AFTER_ADS_FACTS.keys()]) {
       expect(from.startsWith("/calc/"), from).toBe(true);
@@ -309,7 +325,7 @@ describe("레지스트리 전체 — 대상·문구 규칙", () => {
     expect(new Set(befores).size).toBe(befores.length);
   });
 
-  it("R5 규칙 6: 표결 전 정부안을 법처럼 쓰는 말(정부안·국회 통과·올해가 마지막)이 없다", () => {
+  it("R5 규칙 6: 법 상태를 말하는 표현(정부안·국회 통과·올해가 마지막)이 없다 — 공포된 법은 공포일·적용 연도로 적는다", () => {
     const text = allTexts();
     for (const word of ["정부안", "국회 통과", "올해가 마지막"]) expect(text, word).not.toContain(word);
   });

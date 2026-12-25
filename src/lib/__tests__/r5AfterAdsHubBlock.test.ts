@@ -85,6 +85,8 @@ describe("주제 허브 새로 추가된 계산기·안내 (RL-52 MI-15)", () =>
     expect(at).toBeGreaterThan(html.indexOf('data-test-share="1"'));
     expect([...html.matchAll(/data-test-ad="([^"]+)"/g)].map((m) => m[1])).toEqual(["home-top", "calc-result", "in-article", "guide-mid", "coupang", "multiplex"]);
     const topic = html.indexOf('data-msy-module="topic-next-steps"');
+    // TopicNextSteps 상자가 있는 허브에서만 순서를 본다 — 있어야 할 상자가 빠지면 여기서 걸린다
+    expect(topic > -1).toBe((TOPIC_NEXT_STEPS[`/hub/${id}`] ?? []).length > 0);
     if (topic > -1) expect(at).toBeLessThan(topic);
     const block = html.slice(at);
     expect(block).toContain("새로 추가된 계산기·안내");
