@@ -27,6 +27,7 @@ import {
   MILITARY_SAVINGS_2026,
 } from "@/lib/civilServantPay";
 import CitationCopyButton from "@/components/CitationCopyButton";
+import MilitaryPayFullTable from "@/components/MilitaryPayFullTable";
 import SavingsCalc from "./SavingsCalc";
 import Budget2027Section from "./Budget2027Section";
 
@@ -201,10 +202,10 @@ export default function MilitaryPay2026Page() {
               </div>
               <p className="text-xs text-faint-blue mt-4">
                 ※ 간부는 봉급 외 정액급식비(월 16만원)·직급보조비·특수근무 수당이 더해지고,
-                일반 공무원처럼 소득세·기여금이 공제됩니다. 직업군인 커리어·연봉 흐름은{" "}
-                <Link href="/job/soldier" className="text-electric font-bold hover:underline">
-                  직업군인 연봉 페이지
-                </Link>
+                일반 공무원처럼 소득세·기여금이 공제됩니다. 하사부터 소장까지 모든 호봉은{" "}
+                <a href="#all-ranks" className="text-electric font-bold hover:underline">
+                  아래 봉급표 전체
+                </a>
                 에서 확인하세요.
               </p>
             </section>
@@ -323,6 +324,8 @@ export default function MilitaryPay2026Page() {
               </Link>
               에서 호봉별로 바로 계산할 수 있습니다.
             </p>
+
+            <MilitaryPayFullTable />
 
             <Budget2027Section />
           </div>
