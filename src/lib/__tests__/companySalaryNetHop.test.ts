@@ -28,7 +28,7 @@ import { companySalaryTableRow, officialEntryPayById } from "@/data/publicEntryP
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 const RANKS: JobLevel[] = ["entry", "junior", "senior", "lead", "executive"];
-/** CompanySalaryTable 의 행 총액과 같은 단일 소스 (공공기관 9곳 신입 행은 알리오 공시 초임, 그 밖은 기본급 + 인센티브 평균) */
+/** CompanySalaryTable 의 행 총액과 같은 단일 소스 (officialEntryPayById 의 공공기관 신입 행은 알리오 공시 초임, 그 밖은 기본급 + 인센티브 평균) */
 const rowTotal = (c: CompanyProfile, rank: JobLevel) => companySalaryTableRow(c, rank).total;
 
 describe("CompanySalaryTable 연 실수령 hop — 회사 전수 × 5행", () => {

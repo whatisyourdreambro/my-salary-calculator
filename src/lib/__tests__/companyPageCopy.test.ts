@@ -217,6 +217,9 @@ describe("추정치 정직성 문구 (COMP-05·06·07·09·10·12)", () => {
   });
 
   it("COMP-07: '(2026)'은 삼성전자·SK하이닉스 CL 표에만, 삼성 박스는 타결 보도(공개 출처, 2026-10-08)", () => {
+    const withLevels = companies.filter((c) => c.careerLevels?.length).map((c) => c.id);
+    expect(withLevels).toEqual(expect.arrayContaining(["samsung-electronics", "sk-hynix"]));
+    expect(withLevels.length).toBeGreaterThan(10); // 실측 17 — 표가 사라지면 아래 반복이 공허해진다
     for (const c of companies) {
       if (!c.careerLevels?.length) continue;
       const text = toText(pages.get(c.id)!);
