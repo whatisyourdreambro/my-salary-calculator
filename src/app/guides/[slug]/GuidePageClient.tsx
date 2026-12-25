@@ -287,7 +287,7 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  이 글의 기준과 출처 확인
  </p>
  <p className="text-muted-foreground leading-relaxed">
- 적용 연도·대상과 출처는 본문에 표시된 조건을 확인해 주세요.
+ 적용 연도·대상과 출처는 본문에 적힌 조건을 확인해 주세요.
  마지막 내용 수정:{" "}
  <strong className="text-foreground">
  <time dateTime={getGuideModifiedDate(guide)}>{formatGuideDate(getGuideModifiedDate(guide))}</time>
