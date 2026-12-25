@@ -48,14 +48,17 @@ describe("/savings-interest-2026 청년미래적금(청년도약계좌 신규 �
     expect(client).not.toContain("청년도약계좌");
   });
 
-  it("같은 음절 교체 — 상품명 6음절, 자격 문구 단어 구조 동일", () => {
-    expect([..."청년미래적금"].length).toBe([..."청년도약계좌"].length);
-    expect(syllables("청년미래적금(자격 시)")).toEqual(syllables("청년도약계좌(자격 시)"));
-    expect(syllables("ISA·청년미래적금·조합예탁금")).toEqual(syllables("ISA·청년도약계좌·조합예탁금"));
+  it("광고 위 자격 문구는 옛 문구와 단어별 음절 수가 같다", () => {
+    const now = /정기예금 \+ (청년[^+]*?) \+ 채권 ETF/.exec(src)?.[1] ?? "";
+    expect(syllables(now)).toEqual(syllables("청년도약계좌(자격 시)"));
   });
 
-  it("기여금 월 최대 6만원 = 월 납입 한도 50만원 × 우대형 12%", () => {
-    expect(500_000 * 0.12).toBe(60_000);
+  it("기여금 월 최대 6만원 = 월 납입 한도 50만원 × 우대형 12% (화면·FAQ 숫자로 계산)", () => {
+    const list = /월 (\d+)만원·3년, 기여금 월 최대 (\d+)만원, 비과세/.exec(src);
+    const faq = /월 최대 (\d+)만원·3년 만기, 납입액의 6%\(일반형\) 또는 (\d+)%\(우대형\) 정부기여금/.exec(src);
+    expect(list?.slice(1).map(Number)).toEqual([50, 6]);
+    expect(faq?.slice(1).map(Number)).toEqual([50, 12]);
+    expect((Number(faq![1]) * Number(faq![2])) / 100).toBe(Number(list![2]));
   });
 
   it("접힌 FAQ: 청년미래적금 조건·도약계좌 종료·ISA·청년형 장기펀드·조합 예탁금(조특법) 정정", () => {
@@ -184,7 +187,9 @@ describe("/samsung-negotiation-2026 2026 임금협약 타결 결과(5/27 가결)
     expect(samsung.description).toContain("Base-up 4.1% + 성과인상률 평균 2.1%");
     expect(src).toContain("평균 6.2%(기본인상률 4.1% + 성과인상률 평균 2.1%)");
     expect(src).toContain("투표율 95.5%, 찬성 73.7%로 가결");
-    expect(4.1 + 2.1).toBeCloseTo(6.2, 10);
+    // 세 숫자를 페이지에서 읽어 더한다: 기본 4.1 + 성과 2.1 = 평균 6.2
+    const [, total, base, merit] = /평균 ([\d.]+)%\(기본인상률 ([\d.]+)% \+ 성과인상률 평균 ([\d.]+)%\)/.exec(src)!.map(Number);
+    expect(base + merit).toBeCloseTo(total, 10);
   });
 
   it("메타·히어로 배지·쟁점 카드가 협상 전 시점 문구가 아니다", () => {

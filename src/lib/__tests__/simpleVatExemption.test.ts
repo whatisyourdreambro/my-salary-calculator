@@ -11,6 +11,11 @@ describe("simple-vs-general-vat", () => {
     expect(r.secondary?.find((x) => x.label === "간이 절감액")?.value).toBe(3_000_000);
     expect(r.note).toContain("납부의무 면제");
   });
+  it("경계 — 4,800만원 '미만'만 면제: 47,999,999원은 0원, 48,000,000원은 3% 인 144만원", () => {
+    const at = (revenue: number) => calc.compute({ revenue, purchase: 10_000_000, simpleRate: 3 }).primary.value;
+    expect(at(47_999_999)).toBe(0);
+    expect(at(48_000_000)).toBe(1_440_000);
+  });
   it("기본값(6,000만원)은 종전과 같다", () => {
     const r = calc.compute({ revenue: 60_000_000, purchase: 20_000_000, simpleRate: 3 });
     expect(r.primary.value).toBe(1_800_000);

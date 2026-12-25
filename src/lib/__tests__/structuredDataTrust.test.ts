@@ -147,6 +147,7 @@ describe("정적 페이지 JSON-LD 앱 날짜 = 사이트맵 lastmod (G3 단일 
 
   it("sitemap 모듈(사이트맵 데이터 import)은 클라이언트 파일에서 import 하지 않는다", () => {
     const offenders: string[] = [];
+    let clientFiles = 0;
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {
         const abs = join(dir, name);
@@ -154,11 +155,15 @@ describe("정적 페이지 JSON-LD 앱 날짜 = 사이트맵 lastmod (G3 단일 
           if (name !== "__tests__" && name !== "node_modules") walk(abs);
         } else if (/\.tsx?$/.test(name)) {
           const src = readFileSync(abs, "utf8");
-          if (/^\s*["']use client["']/m.test(src.slice(0, 400)) && /from ["'](?:@\/app\/sitemap|\.{1,2}\/(?:\.\.\/)*sitemap)["']/.test(src)) offenders.push(abs);
+          // 머리 주석이 길어 400자 뒤에 "use client" 가 오는 파일(SeasonalBanner 등)도 있어 파일 전체에서 찾는다
+          if (!/^\s*["']use client["']/m.test(src)) continue;
+          clientFiles++;
+          if (/(?:from\s+|import\s*\(\s*|require\s*\(\s*)["'](?:@\/app\/sitemap|\.{1,2}\/(?:\.\.\/)*(?:app\/)?sitemap)["']/.test(src)) offenders.push(abs);
         }
       }
     };
     walk(join(ROOT, "src"));
+    expect(clientFiles, "클라이언트 파일을 실제로 찾았는지").toBeGreaterThan(100);
     expect(offenders).toEqual([]);
   });
 
