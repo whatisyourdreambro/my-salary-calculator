@@ -35,10 +35,18 @@ export function formatManwonKorean(manwon: number): string {
 }
 
 /**
- * 만원 범위. 둘 다 1억 미만이면 종전 글자 그대로 "5,500~9,000만원", 한쪽이라도 1억 이상이면
- * "8,000만~1억 3,000만원"·"1억~1억 8,000만원" 처럼 억으로 적는다("10,000~18,000만원"은 읽기 어렵다).
+ * 좁은 칸(카드·표·제목 옆)용 짧은 표기 — "13,000만원" → "1.3억원", "10,500만원" → "1.05억원". 종전 다섯 자리 표기보다 늘 좁아서
+ * 광고 위 줄 수가 늘지 않는다. 100만원 단위로 떨어지지 않는 금액은 소수점이 길어지므로 "1억 2,147만원"으로 적는다. 1억 미만은 종전 글자 그대로.
+ */
+export function formatManwonShort(manwon: number): string {
+  if (manwon < EOK_IN_MANWON || manwon % 100 !== 0) return formatManwonKorean(manwon);
+  return `${manwon / EOK_IN_MANWON}억원`;
+}
+
+/**
+ * 만원 범위. 둘 다 1억 미만이면 종전 글자 그대로 "5,500~9,000만원", 한쪽이라도 1억 이상이면 "8,000만~1.3억원"·"1억~1.8억원".
  */
 export function formatManwonRange(min: number, max: number): string {
   if (max < EOK_IN_MANWON) return `${min.toLocaleString("ko-KR")}~${max.toLocaleString("ko-KR")}만원`;
-  return `${formatManwonKorean(min).replace(/원$/, "")}~${formatManwonKorean(max)}`;
+  return `${formatManwonShort(min).replace(/원$/, "")}~${formatManwonShort(max)}`;
 }
