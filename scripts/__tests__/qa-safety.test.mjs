@@ -223,6 +223,13 @@ for (const headless of [true, false]) test(`context, pages, custom routes, API r
       assert.throws(() => context.newCDPSession(page), /CDP/);
       assert.throws(() => browser.newBrowserCDPSession(), /CDP/);
       assert.throws(() => context.unrouteAll(), /cannot be removed/);
+      assert.throws(() => context.unroute('**/*'), /cannot be removed/);
+      assert.throws(() => page.routeWebSocket('**/*', () => {}), /WebSocket overrides/);
+      assert.throws(() => browser.newPage(), /guarded context/);
+      await assert.rejects(safety.createQaContext(browser, 'http://127.0.0.1:3101'), /local-only transport/);
+      await assert.rejects(safety.installQaContext(context, 'http://127.0.0.1:3101'), /cannot switch/);
+      for (const options of [{ proxy: { server: 'http://external.invalid' } }, { serviceWorkers: 'allow' }])
+        await assert.rejects(browser.newContext(options), /overrides are forbidden/);
       assert.throws(() => context.routeWebSocket('**/*', () => {}), /cannot be replaced/);
       const external = route('https://pagead2.googlesyndication.com/ad.js');
       await m.routes[0].handler(external);
@@ -240,11 +247,38 @@ for (const headless of [true, false]) test(`context, pages, custom routes, API r
       await page.route('**/*', r => { customCalled = true; return r.continue(); });
       await m.pageRoutes[0].handler(external);
       assert.equal(customCalled, false);
+      // A page's own route handler may neither answer with a redirect nor hand the request to an unguarded route.
+      await page.route('**/*', r => r.fulfill({ status: 302, headers: { location: 'https://external.invalid/' } }));
+      const answered = route(base + '/');
+      await m.pageRoutes[1].handler(answered);
+      assert.deepEqual(answered.calls, ['abort']);
+      await page.route('**/*', r => r.fallback());
+      await assert.rejects(m.pageRoutes[2].handler(route(base + '/')), /fallback can bypass/);
       await context.route('**/*', r => r.fetch({ url: 'https://external.invalid' }));
       await assert.rejects(m.routes[1].handler(route(base + '/')), /forbidden request/);
       await assert.rejects(safety.createQaContext({}, base), /local-only transport/);
       await assert.rejects(safety.installQaContext(mocks().context, base), /raw contexts/);
     } finally { await browser.close(); }
+  });
+});
+
+test('closing the browser stops its proxy, and a context that already has a page is refused', async t => {
+  await qaEnvironment(async () => {
+    t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 200, headers: { 'x-moneysalary-qa': 'ads-disabled' } }));
+    const m = mocks();
+    const browser = await launchQaBrowser(m.chromium, base);
+    const port = Number(/:(\d+)$/.exec(m.browser.options.args.find(arg => arg.startsWith('--proxy-server=')))[1]);
+    const status = () => new Promise((resolve, reject) => {
+      const req = http.request({ host: '127.0.0.1', port, path: 'http://external.invalid/' }, res => { res.resume(); res.on('end', () => resolve(res.statusCode)); });
+      req.on('error', reject); req.end();
+    });
+    try {
+      assert.equal(await status(), 403);
+      m.context.pages = () => [{}];
+      await assert.rejects(browser.newContext(), /before creating any page/);
+      assert.equal(m.events.at(-1), 'context-close', 'the refused context is closed');
+    } finally { await browser.close(); }
+    await assert.rejects(status(), { code: 'ECONNREFUSED' });
   });
 });
 
@@ -297,6 +331,7 @@ test('Lighthouse configuration requires the guarded wrapper and has local-only t
     process.env.MSY_QA_PROXY_PORT = '12345';
     process.env.BASE_URL = base;
     const config = require(filename).ci.collect;
+    assert(config.url.length >= 10, 'an empty page list would pass every check below');
     assert(config.url.every(url => url.startsWith(base + '/')));
     assert.equal(config.startServerCommand, 'npm run qa:start -- --port 3100');
     assert(config.settings.chromeFlags.includes('--proxy-server=http://127.0.0.1:12345'));

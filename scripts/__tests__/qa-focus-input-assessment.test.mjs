@@ -330,3 +330,34 @@ test('atomic band evidence cannot omit or duplicate a source-matched band', () =
   const duplicate = make(); duplicate.geometry[1] = { ...duplicate.geometry[0] };
   assert.equal(assessFocusIndicator(duplicate).reason, 'focus-geometry-evidence-mismatch');
 });
+
+test('evidence without keyboard focus, or taken from an already focused control, is not assessed', () => {
+  const after = { outlineStyle: 'solid', outlineWidth: '2px' };
+  assert.equal(assessFocusIndicator({ ...evidence(after), focusVisible: false }).reason, 'keyboard-focus-visible-not-matched');
+  const focused = evidence(after); focused.before.focusVisible = true;
+  assert.equal(assessFocusIndicator(focused).reason, 'baseline-already-focused');
+  const perspective = evidence(after); perspective.after.effects[0].perspective = '100px';
+  assert.equal(assessFocusIndicator(perspective).reason, 'transformed-indicator-geometry');
+  const strips = evidence(after); strips.geometry[0].visibleStripCount = 0;
+  assert.equal(assessFocusIndicator(strips).assessments[0].reason, 'indicator-clipped-or-obscured');
+});
+
+test('contrast limits stay at 3:1 against the surface and 9:1 between the two C40 colors', () => {
+  // rgb(150, 150, 150) on white is 2.96:1, rgb(148, 148, 148) is 3.03:1.
+  for (const [gray, pass] of [[150, false], [148, true]])
+    assert.equal(assessFocusIndicator(evidence({ outlineStyle: 'solid', outlineWidth: '2px', outlineColor: `rgb(${gray}, ${gray}, ${gray})` })).pass, pass, String(gray));
+  // White against rgb(80, 80, 80) is 8.1:1 and against rgb(70, 70, 70) 9.4:1.
+  const pair = gray => evidence({ outlineStyle: 'solid', outlineWidth: '2px', outlineOffset: '2px', outlineColor: white,
+    boxShadow: `rgb(${gray}, ${gray}, ${gray}) 0px 0px 0px 2px` }, {}, 'rgb(128, 128, 128)');
+  assert.equal(assessFocusIndicator(pair(80)).twoColor, null);
+  assert.equal(assessFocusIndicator(pair(70)).twoColor.method, 'w3c-c40-two-color-solid-backdrop');
+});
+
+test('uneven borders and translucent overlaps are not modeled, and the painted text color is the one measured', () => {
+  assert.equal(focusIndicatorBands(style(), style({ borderTopWidth: '1px', boxShadow: `inset ${black} 0px 0px 0px 2px` })).reason, 'nonuniform-inset-border');
+  assert.equal(focusIndicatorBands(style(), style({ outlineStyle: 'solid', outlineWidth: '2px', outlineColor: 'rgba(0, 0, 0, 0.5)',
+    boxShadow: `${black} 0px 0px 0px 2px` })).reason, 'overlapping-translucent-indicator');
+  const record = { foreground: black, textFillColor: white, threshold: 4.5, layers: [layer(white)] };
+  assert.equal(assessInputText(record).pass, false);
+  assert.equal(assessInputText({ ...record, textFillColor: 'currentcolor' }).pass, true);
+});
