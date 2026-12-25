@@ -259,8 +259,7 @@ export default function SalaryRaisePage() {
                   style={{ borderLeft: `4px solid ${s.color}` }}
                 >
                   <p
-                    className="font-black mb-2"
-                    style={{ color: s.color }}
+                    className="font-black mb-2 text-navy dark:text-canvas-50"
                   >
                     {s.title}
                   </p>

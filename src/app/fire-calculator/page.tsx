@@ -423,7 +423,7 @@ export default function FireCalculatorPage() {
  {/* Header Logo Area */}
  <div className="text-center mb-6">
  {/* 배지가 고정 머리글 뒤에 반쯤 숨던 것 — 아래 여백 36px 를 위로 옮겼다(높이 합은 그대로) */}
- <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-canvas bg-white/50 backdrop-blur-sm text-faint-blue font-sans text-sm tracking-widest uppercase mb-3 shadow-sm">
+ <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full border border-canvas bg-card/60 backdrop-blur-sm text-faint-blue font-sans text-sm tracking-widest uppercase mb-3 shadow-sm">
  <Landmark className="w-4 h-4" />
  <span>파이어 계산기</span>
  </div>

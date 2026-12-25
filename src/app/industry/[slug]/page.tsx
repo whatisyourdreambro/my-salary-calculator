@@ -181,7 +181,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                   <div className="text-xl font-bold text-blue-600 dark:text-blue-400">
                     {formatManwonShort(data.avg)}
                   </div>
-                  <div className="text-xs text-gray-400 mt-1">
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                     {formatManwonShortRange(data.min, data.max)}
                   </div>
                   <Link
@@ -218,7 +218,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                     href={`/salary-db/${row.company.id}`}
                     className="flex items-center gap-3 px-3 sm:px-4 py-3 border-b border-gray-100 dark:border-gray-700 last:border-0 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
                   >
-                    <span className="w-6 text-center text-sm font-bold text-gray-400 flex-shrink-0">
+                    <span className="w-6 text-center text-sm font-bold text-gray-500 dark:text-gray-400 flex-shrink-0">
                       {row.rank}
                     </span>
                     <span className="text-xl flex-shrink-0">{row.company.logo}</span>
@@ -229,14 +229,14 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                       <span className="block text-sm font-bold text-blue-600 dark:text-blue-400">
                         신입 {formatSalaryKorean(row.entryTotal)}
                       </span>
-                      <span className="block text-[11px] text-gray-400">
+                      <span className="block text-[11px] text-gray-500 dark:text-gray-400">
                         시니어 {formatSalaryKorean(row.seniorTotal)}
                       </span>
                     </span>
                   </Link>
                 ))}
               </div>
-              <p className="mt-3 text-xs text-gray-400 leading-relaxed">
+              <p className="mt-3 text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
                 ※ 신입 영끌 연봉 = 기본급 + 평균 인센티브. 공개 자료 기반 추정치이며 부서·성과·연도에 따라
                 실제 금액과 다를 수 있습니다. 2026년 기준.
               </p>
@@ -262,13 +262,13 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                       <span className="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover:text-blue-700 dark:group-hover:text-blue-300">
                         {job.name}
                       </span>
-                      <span className="ml-2 text-xs text-gray-400">{job.category}</span>
+                      <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">{job.category}</span>
                     </div>
                     <div className="text-right">
                       <span className="text-sm font-bold text-blue-600 dark:text-blue-400">
                         평균 {formatManwonShort(job.salary.overall)}
                       </span>
-                      <div className="text-xs text-gray-400">
+                      <div className="text-xs text-gray-500 dark:text-gray-400">
                         신입 {formatManwonShort(job.salary.entry.avg)}~
                       </div>
                     </div>

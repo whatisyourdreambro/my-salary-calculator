@@ -2999,7 +2999,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2137
+  "contentChars": 2135
  },
  {
   "slug": "coupang-fulfillment-night-pay-2026",
@@ -3167,7 +3167,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1085
+  "contentChars": 1057
  },
  {
   "slug": "newlywed-loan-limit-2x-2026",
@@ -4031,7 +4031,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 843
+  "contentChars": 842
  },
  {
   "slug": "tax-amnesty-self-report-2026",
@@ -4072,8 +4072,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "industrial-accident-benefit-2026",
-  "title": "산업재해보상 — 의료비 100% + 휴업급여 70% + 장해연금",
-  "description": "업무 중 부상 시 의료비 무제한 + 휴업급여 평균임금 70% + 후유장해 연금. 임시·알바 모두 의무 가입.",
+  "title": "산업재해보상 — 의료비 + 휴업급여 70% + 장해연금",
+  "description": "업무 중 부상 시 의료비 + 휴업급여 평균임금 70% + 후유장해 연금. 임시·알바 모두 의무 가입.",
   "category": "기초",
   "tags": [
    "산재",
@@ -4086,7 +4086,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 900
+  "contentChars": 889
  },
  {
   "slug": "cancer-checkup-5-2026",
@@ -4109,7 +4109,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "real-life-insurance-combo-2026",
   "title": "실비보험 + 의료비 공제 + 본인부담상한 — 5중 보상 전략",
-  "description": "실비 80~90% + 의료비 공제 15% + 본인부담상한제 환급 + 사내복지기금 + 실비 미보상분만 공제. 영수증 보관 필수.",
+  "description": "실비 + 의료비 공제 15% + 본인부담상한제 환급 + 사내복지기금 + 실비 미보상분만 공제. 영수증 보관 필수.",
   "category": "기초",
   "tags": [
    "실비보험",
@@ -4122,7 +4122,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 876
+  "contentChars": 853
  },
  {
   "slug": "dementia-insurance-2026",
@@ -4581,7 +4581,7 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "elder-care-insurance-2026",
-  "title": "장기요양보험 — 부모 등급 받으면 월 50~200만원 서비스",
+  "title": "장기요양보험 — 부모 등급 받으면 본인부담 15~20%",
   "description": "만 65+ 또는 노인성 질환. 등급별 시설·재가 서비스 본인부담 15~20%. 의료비 공제까지.",
   "category": "기초",
   "tags": [
@@ -4595,7 +4595,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 759
+  "contentChars": 745
  },
  {
   "slug": "veteran-benefit-2026",
@@ -4618,7 +4618,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "low-income-support-4benefits-2026",
   "title": "기초생활보장 4종 — 4인 가구 생계 207만원/월 + 의료급여",
-  "description": "생계·의료·주거·교육 4종 급여. 4인 가구 생계 207만원, 의료 0~5%. 주민센터 또는 복지로 신청.",
+  "description": "생계·의료·주거·교육 4종 급여. 4인 가구 생계 207만원, 의료비 경감. 주민센터 또는 복지로 신청.",
   "category": "기초",
   "tags": [
    "기초생활보장",
@@ -4631,7 +4631,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 762
+  "contentChars": 758
  },
  {
   "slug": "energy-voucher-2026",

@@ -325,7 +325,7 @@ function CompareCard({
     >
       <p
         className="text-xs font-black uppercase tracking-widest mb-3 inline-flex items-center gap-1.5"
-        style={{ color: tint }}
+        style={{ color: highlight ? "hsl(var(--link))" : "hsl(var(--muted-foreground))" }}
       >
         {highlight && <ArrowRight size={11} aria-hidden />}
         {label}
@@ -337,7 +337,7 @@ function CompareCard({
       <p className="text-[11px] text-faint-blue mb-1">세후 연 실수령</p>
       <p
         className="text-xl font-black tabular-nums mb-2"
-        style={{ color: tint }}
+        style={{ color: highlight ? "hsl(var(--link))" : "hsl(var(--muted-foreground))" }}
       >
         {fmtManwon(net)}만원
       </p>

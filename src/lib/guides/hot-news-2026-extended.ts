@@ -197,7 +197,7 @@ const youthKpass = `
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📊 K-패스 환급률 비교</h2>
 <ul class="space-y-2 mt-4">
-<li>· <strong>일반</strong>: 20% (월 한도 약 60회)</li>
+<li>· <strong>일반</strong>: 20%</li>
 <li>· <strong>청년 (만 19~34세)</strong>: 30%</li>
 <li>· <strong>저소득층</strong>: 53.3%</li>
 </ul>
@@ -213,7 +213,7 @@ const youthKpass = `
 <ol class="space-y-2 mt-4">
 <li>1. K-패스 앱 또는 카드사 앱에서 발급 (KB·신한·삼성·NH·하나·우리)</li>
 <li>2. 신용/체크카드 형태로 발급</li>
-<li>3. 매월 자동 환급 (사용 다음 달 말 카드 결제 청구액 차감)</li>
+<li>3. 매월 자동 환급 (사용 다음 달)</li>
 </ol>
 
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/year-end-tax" class="text-primary underline">대중교통 공제 활용</a></li></ul></div>

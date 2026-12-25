@@ -379,7 +379,7 @@ export default async function RegionDetailPage({
               const matched = findIndustryByName(industry);
               const body = (
                 <>
-                  <span className="text-xl font-black text-electric opacity-50">
+                  <span className="text-xl font-black text-electric opacity-75">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <span className="font-bold text-navy dark:text-canvas-100 flex-1">{industry}</span>

@@ -14,6 +14,14 @@
 // 계산 가정: 월 통상임금은 209시간으로 나눔. 2026년 근로자 4대보험은 국민연금 4.75%(월 659만원까지)·건강 3.595%·장기요양 건보료의 13.14%·고용 0.9%,
 // 2027년은 국민연금 5.0%·장기요양 13.90%. 소득세는 본인 공제와 4대보험, 근로소득세액공제만 넣은 결정세액에 지방소득세 10%를 더함(사이트 엔진 annualTax2026 과 같은 값).
 
+import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
+import { unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+
+/** 실업급여 하루 하한(8시간) — 정본 상수에서 */
+const FLOOR_2026 = unemploymentDailyLowerBound(8, MINIMUM_WAGE_2026);
+const FLOOR_2027 = unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027);
+const won = (n: number) => Math.round(n).toLocaleString("ko-KR");
+
 const annualLeaveRefundSupplement = `
 <h2>근속 연수별로 생기는 연차</h2>
 <table>
@@ -368,7 +376,7 @@ const resignationSupplement = `
 <li>고쳐 주지 않으면 고용센터에 권고사직을 제안받은 메시지, 면담 녹음, 사직서 사본을 냅니다.</li>
 </ol>
 <h2>잃을 수 있는 금액</h2>
-<p>고용보험에 3년 이상 5년 미만 든 50세 미만은 180일을 받습니다. 하루 8시간 일한 사람의 가장 낮은 하루 금액은 2026년에 그만두면 66,048원, 2027년 1월 1일 이후에 그만두면 68,480원입니다. 180일이면 약 1,189만원과 약 1,233만원입니다. 본인의 날짜와 임금은 <a href="/unemployment-benefit">실업급여 계산기</a>에 넣어 보세요.</p>
+<p>고용보험에 3년 이상 5년 미만 든 50세 미만은 180일을 받습니다. 하루 8시간 일한 사람의 가장 낮은 하루 금액은 2026년에 그만두면 ${won(FLOOR_2026)}원, 2027년 1월 1일 이후에 그만두면 ${won(FLOOR_2027)}원입니다. 180일이면 약 ${won((FLOOR_2026 * 180) / 10_000)}만원과 약 ${won((FLOOR_2027 * 180) / 10_000)}만원입니다. 본인의 날짜와 임금은 <a href="/unemployment-benefit">실업급여 계산기</a>에 넣어 보세요.</p>
 <h2>서명하기 전에</h2>
 <ul>
 <li>위로금, 지급일, 남은 연차의 수당을 합의서에 숫자로 적습니다. 위로금은 법으로 정해진 금액이 없어 적지 않으면 받기 어렵습니다.</li>

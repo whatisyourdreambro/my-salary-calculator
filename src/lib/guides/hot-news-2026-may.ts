@@ -1323,8 +1323,8 @@ const parentalLeave66 = `
 <thead class="bg-secondary"><tr><th class="p-3">단계</th><th class="p-3">기간</th><th class="p-3">지원금</th></tr></thead>
 <tbody>
 <tr class="border-t"><td class="p-3">출산휴가 (산모)</td><td class="p-3">90일</td><td class="p-3">월 통상임금 100% (상한 별도)</td></tr>
-<tr class="border-t"><td class="p-3">아빠 육아휴직</td><td class="p-3">최대 12개월</td><td class="p-3">6+6 적용 시 첫 6개월 100%</td></tr>
-<tr class="border-t"><td class="p-3">엄마 육아휴직</td><td class="p-3">최대 12개월</td><td class="p-3">6+6 적용 시 첫 6개월 100%</td></tr>
+<tr class="border-t"><td class="p-3">아빠 육아휴직</td><td class="p-3">1년 6개월</td><td class="p-3">6+6 적용 시 첫 6개월 100%</td></tr>
+<tr class="border-t"><td class="p-3">엄마 육아휴직</td><td class="p-3">1년 6개월</td><td class="p-3">6+6 적용 시 첫 6개월 100%</td></tr>
 <tr class="border-t"><td class="p-3">총 부모 합산</td><td class="p-3">첫 6개월씩</td><td class="p-3">최대 4,000만원</td></tr>
 </tbody>
 </table>

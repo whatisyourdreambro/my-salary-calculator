@@ -247,7 +247,7 @@ export default function BonusCalculatorPage() {
   return (
     <main
       className="min-h-screen pb-32 pt-24 px-4 font-sans"
-      style={{ backgroundColor: "#EDF1F5" }}
+      style={{ backgroundColor: "hsl(var(--background))" }}
     >
       <div className="max-w-2xl mx-auto">
 
@@ -257,7 +257,7 @@ export default function BonusCalculatorPage() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-5"
-            style={{ backgroundColor: "#0145F21A", color: "#0145F2", border: "1.5px solid #0145F233" }}
+            style={{ backgroundColor: "#0145F21A", color: "hsl(var(--link))", border: "1.5px solid #0145F233" }}
           >
             <Sparkles size={12} /> {CURRENT_RATES_YEAR} 기준 · 성과급 연간 간이 추정
           </motion.div>
@@ -266,7 +266,7 @@ export default function BonusCalculatorPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08 }}
             className="text-4xl sm:text-5xl font-black tracking-tight mb-3"
-            style={{ color: "#0A1829", letterSpacing: "-0.04em" }}
+            style={{ color: "hsl(var(--foreground))", letterSpacing: "-0.04em" }}
           >
             성과급 세금 계산기
           </motion.h1>
@@ -275,9 +275,9 @@ export default function BonusCalculatorPage() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.15 }}
             className="text-lg font-medium"
-            style={{ color: "#3D5E78" }}
+            style={{ color: "hsl(var(--muted-foreground))" }}
           >
-            성과급을 더한 연간 세금 차이와 보험료를 <strong style={{ color: "#0145F2" }}>간이 추정</strong>합니다
+            성과급을 더한 연간 세금 차이와 보험료를 <strong style={{ color: "hsl(var(--link))" }}>간이 추정</strong>합니다
           </motion.p>
         </div>
 
@@ -296,17 +296,17 @@ export default function BonusCalculatorPage() {
                 }}
                 className="p-3 rounded-xl text-left transition-all text-xs font-bold"
                 style={{
-                  backgroundColor: active ? "#0145F2" : "#FFFFFF",
-                  border: `1.5px solid ${active ? "#0145F2" : "#DDE4EC"}`,
-                  color: active ? "#FFFFFF" : "#3D5E78",
+                  backgroundColor: active ? "#0145F2" : "hsl(var(--card))",
+                  border: `1.5px solid ${active ? "#0145F2" : "hsl(var(--border))"}`,
+                  color: active ? "#FFFFFF" : "hsl(var(--muted-foreground))",
                   boxShadow: active ? "0 4px 16px #0145F230" : "none",
                 }}
               >
-                <div style={{ color: active ? "#FFFFFF" : "#0A1829", fontWeight: 900 }}>{p.label}</div>
-                <div style={{ color: active ? "rgba(255,255,255,0.8)" : "#526176", marginTop: "2px", fontWeight: 500 }}>
+                <div style={{ color: active ? "#FFFFFF" : "hsl(var(--foreground))", fontWeight: 900 }}>{p.label}</div>
+                <div style={{ color: active ? "rgba(255,255,255,0.8)" : "hsl(var(--muted-foreground))", marginTop: "2px", fontWeight: 500 }}>
                   {p.sub}
                 </div>
-                <div style={{ color: active ? "rgba(255,255,255,0.8)" : "#0145F2", fontWeight: 700, marginTop: "4px" }}>
+                <div style={{ color: active ? "rgba(255,255,255,0.8)" : "hsl(var(--link))", fontWeight: 700, marginTop: "4px" }}>
                   성과급 {toEok(p.bonus)}
                 </div>
               </button>
@@ -317,16 +317,16 @@ export default function BonusCalculatorPage() {
         {/* ── 입력 카드 ── */}
         <div
           className="rounded-2xl p-6 sm:p-8 mb-5"
-          style={{ backgroundColor: "#FFFFFF", border: "1.5px solid #DDE4EC", boxShadow: "0 2px 16px #0145F20A" }}
+          style={{ backgroundColor: "hsl(var(--card))", border: "1.5px solid hsl(var(--border))", boxShadow: "0 2px 16px #0145F20A" }}
         >
-          <h2 className="text-xs font-black uppercase tracking-widest mb-5" style={{ color: "#526176" }}>
+          <h2 className="text-xs font-black uppercase tracking-widest mb-5" style={{ color: "hsl(var(--muted-foreground))" }}>
             입력 정보
           </h2>
           <div className="space-y-5">
 
             {/* 연봉 */}
             <div>
-              <label htmlFor="bonus-annual-salary" className="text-xs font-bold uppercase tracking-widest block mb-2" style={{ color: "#526176" }}>
+              <label htmlFor="bonus-annual-salary" className="text-xs font-bold uppercase tracking-widest block mb-2" style={{ color: "hsl(var(--muted-foreground))" }}>
                 성과급 제외 연간 과세급여
               </label>
               <div className="relative">
@@ -338,9 +338,9 @@ export default function BonusCalculatorPage() {
                   onChange={handleSalary}
                   className="w-full rounded-xl px-4 py-4 text-xl font-black focus:outline-none transition pr-12"
                   style={{
-                    backgroundColor: "#F8FAFB",
-                    border: "1.5px solid #DDE4EC",
-                    color: "#0A1829",
+                    backgroundColor: "hsl(var(--secondary))",
+                    border: "1.5px solid hsl(var(--border))",
+                    color: "hsl(var(--foreground))",
                   }}
                   onFocus={(e) => {
                     e.target.style.borderColor = "#0145F2";
@@ -348,21 +348,21 @@ export default function BonusCalculatorPage() {
                     e.target.select();
                   }}
                   onBlur={(e) => {
-                    e.target.style.borderColor = "#DDE4EC";
+                    e.target.style.borderColor = "hsl(var(--border))";
                     e.target.style.boxShadow = "none";
                   }}
                   placeholder="예: 60,000,000"
                 />
-                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold" style={{ color: "#526176" }}>원</span>
+                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold" style={{ color: "hsl(var(--muted-foreground))" }}>원</span>
               </div>
-              <p className="text-xs mt-1.5 font-medium" style={{ color: "#526176" }}>
+              <p className="text-xs mt-1.5 font-medium" style={{ color: "hsl(var(--muted-foreground))" }}>
                 = {toEok(salary)} · 비과세 금액과 이번 성과급은 제외
               </p>
             </div>
 
             {/* 성과급 */}
             <div>
-              <label htmlFor="bonus-gross-bonus" className="text-xs font-bold uppercase tracking-widest block mb-2" style={{ color: "#526176" }}>
+              <label htmlFor="bonus-gross-bonus" className="text-xs font-bold uppercase tracking-widest block mb-2" style={{ color: "hsl(var(--muted-foreground))" }}>
                 성과급 / 인센티브 (세전)
               </label>
               <div className="relative">
@@ -376,7 +376,7 @@ export default function BonusCalculatorPage() {
                   style={{
                     backgroundColor: "#0145F208",
                     border: "2px solid #0145F2",
-                    color: "#0145F2",
+                    color: "hsl(var(--link))",
                   }}
                   onFocus={(e) => {
                     e.target.style.boxShadow = "0 0 0 3px #0145F218";
@@ -385,9 +385,9 @@ export default function BonusCalculatorPage() {
                   onBlur={(e) => { e.target.style.boxShadow = "none"; }}
                   placeholder="예: 10,000,000"
                 />
-                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold" style={{ color: "#0145F2" }}>원</span>
+                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold" style={{ color: "hsl(var(--link))" }}>원</span>
               </div>
-              <p className="text-xs mt-1.5 font-medium" style={{ color: "#0145F2" }}>
+              <p className="text-xs mt-1.5 font-medium" style={{ color: "hsl(var(--link))" }}>
                 = {toEok(bonus)}
               </p>
             </div>
@@ -395,7 +395,7 @@ export default function BonusCalculatorPage() {
             {/* 부양가족 + 배우자 */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label htmlFor="bonus-dependents" className="text-xs font-bold uppercase tracking-widest block mb-2" style={{ color: "#526176" }}>
+                <label htmlFor="bonus-dependents" className="text-xs font-bold uppercase tracking-widest block mb-2" style={{ color: "hsl(var(--muted-foreground))" }}>
                   <Users size={11} className="inline mr-1" />공제 대상 가족 (본인·배우자 제외)
                 </label>
                 <select
@@ -403,7 +403,7 @@ export default function BonusCalculatorPage() {
                   value={dependents}
                   onChange={(e) => setDependents(Number(e.target.value))}
                   className="w-full rounded-xl px-4 py-3.5 font-bold focus:outline-none"
-                  style={{ backgroundColor: "#F8FAFB", border: "1.5px solid #DDE4EC", color: "#0A1829" }}
+                  style={{ backgroundColor: "hsl(var(--secondary))", border: "1.5px solid hsl(var(--border))", color: "hsl(var(--foreground))" }}
                 >
                   {[0,1,2,3,4,5].map((n) => (
                     <option key={n} value={n}>{n}명</option>
@@ -411,7 +411,7 @@ export default function BonusCalculatorPage() {
                 </select>
               </div>
               <div>
-                <label id="bonus-spouse-label" className="text-xs font-bold uppercase tracking-widest block mb-2" style={{ color: "#526176" }}>
+                <label id="bonus-spouse-label" className="text-xs font-bold uppercase tracking-widest block mb-2" style={{ color: "hsl(var(--muted-foreground))" }}>
                   배우자 공제
                 </label>
                 <div className="flex gap-2" role="group" aria-labelledby="bonus-spouse-label">
@@ -423,9 +423,9 @@ export default function BonusCalculatorPage() {
                       onClick={() => setHasSpouse(opt.v)}
                       className="flex-1 py-3.5 rounded-xl text-xs font-bold transition-all"
                       style={{
-                        backgroundColor: hasSpouse === opt.v ? "#0145F2" : "#F8FAFB",
-                        border: `1.5px solid ${hasSpouse === opt.v ? "#0145F2" : "#DDE4EC"}`,
-                        color: hasSpouse === opt.v ? "#FFFFFF" : "#3D5E78",
+                        backgroundColor: hasSpouse === opt.v ? "#0145F2" : "hsl(var(--secondary))",
+                        border: `1.5px solid ${hasSpouse === opt.v ? "#0145F2" : "hsl(var(--border))"}`,
+                        color: hasSpouse === opt.v ? "#FFFFFF" : "hsl(var(--muted-foreground))",
                       }}
                     >
                       {opt.label}
@@ -515,12 +515,12 @@ export default function BonusCalculatorPage() {
                   <div
                     key={row.label}
                     className="flex justify-between items-center py-3"
-                    style={{ borderBottom: i < 6 ? "1px solid #EDF1F5" : "none" }}
+                    style={{ borderBottom: i < 6 ? "1px solid hsl(var(--border))" : "none" }}
                   >
-                    <span className="text-sm font-medium" style={{ color: "#3D5E78" }}>{row.label}</span>
+                    <span className="text-sm font-medium" style={{ color: "hsl(var(--muted-foreground))" }}>{row.label}</span>
                     <span
                       className="text-sm font-black tabular-nums"
-                      style={{ color: row.sign === "-" ? "#E63B5A" : "#0A1829" }}
+                      style={{ color: row.sign === "-" ? "#E63B5A" : "hsl(var(--foreground))" }}
                     >
                       {row.sign}{fmt(row.value)}원
                     </span>
@@ -532,8 +532,8 @@ export default function BonusCalculatorPage() {
                 className="flex justify-between items-center py-4 mt-1"
                 style={{ borderTop: "2px solid #0145F2" }}
               >
-                <span className="font-black text-base" style={{ color: "#0A1829" }}>공제 후 예상액</span>
-                <span className="text-xl font-black" style={{ color: "#0145F2" }}>
+                <span className="font-black text-base" style={{ color: "hsl(var(--foreground))" }}>공제 후 예상액</span>
+                <span className="text-xl font-black" style={{ color: "hsl(var(--link))" }}>
                   {fmt(r.netBonus)}원
                 </span>
               </div>
@@ -544,9 +544,9 @@ export default function BonusCalculatorPage() {
         {/* ── 결과 직후 광고 ── */}
         <CalcResultAd />
 
-        <div className="mb-5 rounded-xl px-4 py-3 text-xs leading-relaxed" style={{ backgroundColor: "#F8FAFB", color: "#526176" }}>
+        <div className="mb-5 rounded-xl px-4 py-3 text-xs leading-relaxed" style={{ backgroundColor: "hsl(var(--secondary))", color: "hsl(var(--muted-foreground))" }}>
           <p>
-            <strong style={{ color: "#0A1829" }}>연간 간이 모델입니다.</strong>{" "}
+            <strong style={{ color: "hsl(var(--foreground))" }}>연간 간이 모델입니다.</strong>{" "}
             실제 상여 원천징수는 지급대상기간·그 기간의 급여·이미 낸 세금에 따라 달라집니다.
             이 결과는 지급일 입금액이나 연말정산 확정액이 아닙니다.
           </p>
@@ -588,9 +588,9 @@ export default function BonusCalculatorPage() {
         {/* ── 공유 버튼 ── */}
         <div
           className="w-full flex flex-col items-center gap-3 py-5 rounded-2xl mb-4"
-          style={{ backgroundColor: "#FFFFFF", border: "1.5px solid #DDE4EC" }}
+          style={{ backgroundColor: "hsl(var(--card))", border: "1.5px solid hsl(var(--border))" }}
         >
-          <p className="text-sm font-bold" style={{ color: "#3D5E78" }}>
+          <p className="text-sm font-bold" style={{ color: "hsl(var(--muted-foreground))" }}>
             연간 간이 추정 결과 공유하기
           </p>
           <ResultSharePanel resultKey={JSON.stringify([salaryFmt, bonusFmt, dependents, hasSpouse, r])} title={shareText} />
@@ -603,18 +603,18 @@ export default function BonusCalculatorPage() {
           onClick={() => setShowDetail(!showDetail)}
           className="w-full flex items-center justify-between px-5 py-4 rounded-2xl mb-4 transition-all"
           style={{
-            backgroundColor: "#FFFFFF",
-            border: "1.5px solid #DDE4EC",
-            color: "#3D5E78",
+            backgroundColor: "hsl(var(--card))",
+            border: "1.5px solid hsl(var(--border))",
+            color: "hsl(var(--muted-foreground))",
           }}
         >
           <span className="font-bold text-sm flex items-center gap-2">
-            <BarChart3 size={16} style={{ color: "#0145F2" }} />
+            <BarChart3 size={16} style={{ color: "hsl(var(--link))" }} />
             세금 계산 상세 내역 보기
           </span>
           {showDetail
-            ? <ChevronUp size={18} style={{ color: "#0145F2" }} />
-            : <ChevronDown size={18} style={{ color: "#526176" }} />
+            ? <ChevronUp size={18} style={{ color: "hsl(var(--link))" }} />
+            : <ChevronDown size={18} style={{ color: "hsl(var(--muted-foreground))" }} />
           }
         </button>
 
@@ -628,7 +628,7 @@ export default function BonusCalculatorPage() {
             >
               <div
                 className="rounded-2xl overflow-hidden"
-                style={{ border: "1.5px solid #DDE4EC" }}
+                style={{ border: "1.5px solid hsl(var(--border))" }}
               >
                 <div className="px-6 py-4 flex items-center gap-2" style={{ backgroundColor: "#0145F2" }}>
                   <Zap size={14} style={{ color: "rgba(255,255,255,0.8)" }} />
@@ -637,7 +637,7 @@ export default function BonusCalculatorPage() {
                   </h3>
                 </div>
 
-                <div style={{ backgroundColor: "#FFFFFF" }}>
+                <div style={{ backgroundColor: "hsl(var(--card))" }}>
                   {[
                     { step: "①", label: "연봉 + 성과급 합계",    value: fmt(r.totalIncome) + "원",      sub: "총 근로소득" },
                     { step: "②", label: "근로소득공제",           value: "-" + fmt(r.empDeductNew) + "원", sub: "소득 규모별 체감 공제" },
@@ -653,29 +653,29 @@ export default function BonusCalculatorPage() {
                     <div
                       key={row.step}
                       className="flex justify-between items-start px-6 py-4"
-                      style={{ borderBottom: i < 9 ? "1px solid #EDF1F5" : "none" }}
+                      style={{ borderBottom: i < 9 ? "1px solid hsl(var(--border))" : "none" }}
                     >
                       <div className="flex items-start gap-3">
                         <span
                           className="text-xs font-black w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-                          style={{ backgroundColor: "#0145F21A", color: "#0145F2" }}
+                          style={{ backgroundColor: "#0145F21A", color: "hsl(var(--link))" }}
                         >
                           {i + 1}
                         </span>
                         <div>
-                          <p className="text-sm font-bold" style={{ color: "#0A1829" }}>{row.label}</p>
-                          <p className="text-xs mt-0.5" style={{ color: "#526176" }}>{row.sub}</p>
+                          <p className="text-sm font-bold" style={{ color: "hsl(var(--foreground))" }}>{row.label}</p>
+                          <p className="text-xs mt-0.5" style={{ color: "hsl(var(--muted-foreground))" }}>{row.sub}</p>
                         </div>
                       </div>
-                      <p className="text-sm font-black tabular-nums" style={{ color: "#3D5E78" }}>{row.value}</p>
+                      <p className="text-sm font-black tabular-nums" style={{ color: "hsl(var(--muted-foreground))" }}>{row.value}</p>
                     </div>
                   ))}
                 </div>
 
                 {/* 면책 */}
-                <div className="px-6 py-4 flex gap-3" style={{ backgroundColor: "#F8FAFB", borderTop: "1px solid #DDE4EC" }}>
-                  <Info size={14} style={{ color: "#0145F2", flexShrink: 0, marginTop: "2px" }} />
-                  <p className="text-xs leading-relaxed" style={{ color: "#526176" }}>
+                <div className="px-6 py-4 flex gap-3" style={{ backgroundColor: "hsl(var(--secondary))", borderTop: "1px solid hsl(var(--border))" }}>
+                  <Info size={14} style={{ color: "hsl(var(--link))", flexShrink: 0, marginTop: "2px" }} />
+                  <p className="text-xs leading-relaxed" style={{ color: "hsl(var(--muted-foreground))" }}>
                     근로소득공제·인적·보험료공제·근로소득세액공제를 적용한 연간 세액의 전후 차이입니다.
                     국민연금은 월 상한 659만원(2026.7~2027.6)을 12개월로 환산해 단순 추정합니다.
                     실제 국민연금은 결정된 기준소득월액을 따르며, 건강보험 등의 상한·정산 일정도 이 모델과 다를 수 있습니다.
@@ -689,11 +689,11 @@ export default function BonusCalculatorPage() {
         {/* ── 절세 팁 카드 ── */}
         <div
           className="rounded-2xl p-6 mb-6"
-          style={{ backgroundColor: "#FFFFFF", border: "1.5px solid #DDE4EC" }}
+          style={{ backgroundColor: "hsl(var(--card))", border: "1.5px solid hsl(var(--border))" }}
         >
           <div className="flex items-center gap-2 mb-4">
-            <Shield size={18} style={{ color: "#0145F2" }} />
-            <h3 className="font-black text-sm" style={{ color: "#0A1829" }}>
+            <Shield size={18} style={{ color: "hsl(var(--link))" }} />
+            <h3 className="font-black text-sm" style={{ color: "hsl(var(--foreground))" }}>
               성과급 세금 줄이는 꿀팁
             </h3>
           </div>
@@ -705,15 +705,15 @@ export default function BonusCalculatorPage() {
               { title: "주택청약 납입",      desc: "연 납입액 300만원 한도에서 40% 소득공제, 급여 7천만원 이하 적용" },
             ].map((tip) => (
               <div key={tip.title} className="flex gap-3">
-                <Zap size={14} style={{ color: "#0145F2", flexShrink: 0, marginTop: "3px" }} />
+                <Zap size={14} style={{ color: "hsl(var(--link))", flexShrink: 0, marginTop: "3px" }} />
                 <div>
-                  <span className="text-sm font-black" style={{ color: "#0A1829" }}>{tip.title}</span>
-                  <span className="text-sm ml-1" style={{ color: "#3D5E78" }}>— {tip.desc}</span>
+                  <span className="text-sm font-black" style={{ color: "hsl(var(--foreground))" }}>{tip.title}</span>
+                  <span className="text-sm ml-1" style={{ color: "hsl(var(--muted-foreground))" }}>— {tip.desc}</span>
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs leading-relaxed" style={{ color: "#526176" }}>
+          <p className="mt-3 text-xs leading-relaxed" style={{ color: "hsl(var(--muted-foreground))" }}>
             세액공제와 실제 환급은 다릅니다. 환급액은 공제 가능한 세액·이미 납부한 세금·다른 공제에 따라 달라집니다.{" "}
             <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=6596" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">국세청 연금계좌 세액공제 기준</a>
           </p>
@@ -801,16 +801,16 @@ function BonusComparison({
     <section className="mb-6">
       <div className="flex items-center gap-2 mb-4">
         <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ backgroundColor: "#0145F21A" }}>
-          <BarChart3 size={16} style={{ color: "#0145F2" }} />
+          <BarChart3 size={16} style={{ color: "hsl(var(--link))" }} />
         </div>
         <div>
-          <h2 className="font-black text-lg" style={{ color: "#0A1829", letterSpacing: "-0.03em" }}>성과급 비교하기</h2>
-          <p className="text-xs" style={{ color: "#526176" }}>본인 공제만 적용한 예시 금액 비교</p>
+          <h2 className="font-black text-lg" style={{ color: "hsl(var(--foreground))", letterSpacing: "-0.03em" }}>성과급 비교하기</h2>
+          <p className="text-xs" style={{ color: "hsl(var(--muted-foreground))" }}>본인 공제만 적용한 예시 금액 비교</p>
         </div>
       </div>
 
       {/* 탭 */}
-      <div className="flex gap-1 p-1 rounded-2xl mb-4" style={{ backgroundColor: "#EDF1F5" }} role="group" aria-label="비교 기준">
+      <div className="flex gap-1 p-1 rounded-2xl mb-4" style={{ backgroundColor: "hsl(var(--secondary))" }} role="group" aria-label="비교 기준">
         {COMPARE_PRESETS.map((g, i) => (
           <button
             key={g.group}
@@ -820,7 +820,7 @@ function BonusComparison({
             className="flex-1 py-2.5 rounded-xl text-xs font-bold transition-all"
             style={{
               backgroundColor: activeGroup === i ? "#0145F2" : "transparent",
-              color: activeGroup === i ? "#FFFFFF" : "#526176",
+              color: activeGroup === i ? "#FFFFFF" : "hsl(var(--muted-foreground))",
               boxShadow: activeGroup === i ? "0 2px 8px #0145F230" : "none",
             }}
           >{g.group}</button>
@@ -828,7 +828,7 @@ function BonusComparison({
       </div>
 
       {/* 테이블 */}
-      <div className="rounded-2xl overflow-hidden" style={{ border: "1.5px solid #DDE4EC", backgroundColor: "#FFFFFF" }}>
+      <div className="rounded-2xl overflow-hidden" style={{ border: "1.5px solid hsl(var(--border))", backgroundColor: "hsl(var(--card))" }}>
         {/* 헤더 */}
         <div className="grid grid-cols-12 gap-1 px-4 py-3 text-xs font-black uppercase tracking-widest" style={{ backgroundColor: "#0145F2", color: "rgba(255,255,255,0.75)" }}>
           <div className="col-span-2">구분</div>
@@ -844,31 +844,31 @@ function BonusComparison({
               const barPct = (row.res.netBonus / maxNet) * 100;
               const isTop = row.res.netBonus === maxNet;
               return (
-                <div key={row.label} style={{ borderBottom: i < rows.length - 1 ? "1px solid #EDF1F5" : "none", backgroundColor: row.isBase ? "#0145F208" : "transparent" }}>
+                <div key={row.label} style={{ borderBottom: i < rows.length - 1 ? "1px solid hsl(var(--border))" : "none", backgroundColor: row.isBase ? "#0145F208" : "transparent" }}>
                   <div className="grid grid-cols-12 gap-1 px-4 py-3.5 items-center">
                     <div className="col-span-2 flex items-center gap-1">
-                      <span className="text-xs font-black" style={{ color: "#0A1829" }}>{row.label}</span>
+                      <span className="text-xs font-black" style={{ color: "hsl(var(--foreground))" }}>{row.label}</span>
                       {row.isBase && <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full" style={{ backgroundColor: "#0145F2", color: "#FFF" }}>나</span>}
                       {isTop && !row.isBase && <span className="text-[11px]" aria-hidden="true">🏆</span>}
                     </div>
                     <div className="col-span-3 text-right">
-                      <span className="text-xs font-bold tabular-nums" style={{ color: "#526176" }}>{toEok(row.bonus)}</span>
+                      <span className="text-xs font-bold tabular-nums" style={{ color: "hsl(var(--muted-foreground))" }}>{toEok(row.bonus)}</span>
                     </div>
                     <div className="col-span-2 text-right">
                       <span className="whitespace-nowrap text-xs font-bold tabular-nums" style={{ color: "#E63B5A" }}>-{toEok(row.res.totalDeduction)}</span>
                     </div>
                     <div className="col-span-3 text-right">
-                      <span className="text-xs font-black tabular-nums" style={{ color: "#0145F2" }}>{toEok(row.res.netBonus)}</span>
+                      <span className="text-xs font-black tabular-nums" style={{ color: "hsl(var(--link))" }}>{toEok(row.res.netBonus)}</span>
                     </div>
                     <div className="col-span-2 text-right">
-                      <span className="text-xs font-black px-2 py-0.5 rounded-full" style={{ backgroundColor: row.res.effectiveRate >= 30 ? "#FEE2E2" : "#EDF1F5", color: row.res.effectiveRate >= 30 ? "#E63B5A" : "#3D5E78" }}>
+                      <span className="text-xs font-black px-2 py-0.5 rounded-full" style={{ backgroundColor: row.res.effectiveRate >= 30 ? "#FEE2E2" : "hsl(var(--secondary))", color: row.res.effectiveRate >= 30 ? "#E63B5A" : "hsl(var(--muted-foreground))" }}>
                         {row.res.effectiveRate.toFixed(1)}%
                       </span>
                     </div>
                   </div>
                   {/* 막대 */}
                   <div className="px-4 pb-2">
-                    <div className="w-full rounded-full overflow-hidden" style={{ height: "4px", backgroundColor: "#EDF1F5" }}>
+                    <div className="w-full rounded-full overflow-hidden" style={{ height: "4px", backgroundColor: "hsl(var(--secondary))" }}>
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${barPct}%` }}
@@ -896,9 +896,9 @@ function BonusComparison({
 
       {/* 인사이트 */}
       <div className="mt-3 rounded-xl px-4 py-3 flex gap-2 items-start" style={{ backgroundColor: "#0145F20D", border: "1px solid #0145F220" }}>
-        <Sparkles size={13} style={{ color: "#0145F2", flexShrink: 0, marginTop: "2px" }} />
-        <p className="text-xs leading-relaxed" style={{ color: "#3D5E78" }}>
-          <strong style={{ color: "#0145F2" }}>세율 구간 주의:</strong>{" "}
+        <Sparkles size={13} style={{ color: "hsl(var(--link))", flexShrink: 0, marginTop: "2px" }} />
+        <p className="text-xs leading-relaxed" style={{ color: "hsl(var(--muted-foreground))" }}>
+          <strong style={{ color: "hsl(var(--link))" }}>세율 구간 주의:</strong>{" "}
           소득공제 후 과세표준이 <strong>{fmt(88_000_000)}원</strong>을 넘으면 한계세율이 <strong style={{ color: "#E63B5A" }}>24% → 35%</strong>로 올라갑니다.
           IRP·연금저축은 과세표준 차감이 아닌 세액공제 항목입니다.
         </p>
@@ -930,35 +930,35 @@ function BonusGlossary() {
     <section className="mb-8">
       <div className="flex items-center gap-2 mb-4">
         <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ backgroundColor: "#0145F21A" }}>
-          <BookOpen size={16} style={{ color: "#0145F2" }} />
+          <BookOpen size={16} style={{ color: "hsl(var(--link))" }} />
         </div>
         <div>
-          <h2 className="font-black text-lg" style={{ color: "#0A1829", letterSpacing: "-0.03em" }}>성과급 핵심 용어사전</h2>
-          <p className="text-xs" style={{ color: "#526176" }}>계산 전 반드시 알아야 할 10가지</p>
+          <h2 className="font-black text-lg" style={{ color: "hsl(var(--foreground))", letterSpacing: "-0.03em" }}>성과급 핵심 용어사전</h2>
+          <p className="text-xs" style={{ color: "hsl(var(--muted-foreground))" }}>계산 전 반드시 알아야 할 10가지</p>
         </div>
       </div>
       <div className="space-y-2">
         {GLOSSARY_TERMS.map((g, i) => {
           const isOpen = openIdx === i;
           return (
-            <motion.div key={g.term} layout className="rounded-2xl overflow-hidden" style={{ border: `1.5px solid ${isOpen ? "#0145F2" : "#DDE4EC"}`, backgroundColor: "#FFFFFF" }}>
+            <motion.div key={g.term} layout className="rounded-2xl overflow-hidden" style={{ border: `1.5px solid ${isOpen ? "#0145F2" : "hsl(var(--border))"}`, backgroundColor: "hsl(var(--card))" }}>
               <button type="button" aria-expanded={isOpen} onClick={() => setOpenIdx(isOpen ? null : i)} className="w-full flex items-center justify-between px-5 py-4 text-left">
                 <div className="flex items-center gap-3">
                   <span className="text-xl" aria-hidden="true">{g.emoji}</span>
-                  <span className="text-sm font-black" style={{ color: isOpen ? "#0145F2" : "#0A1829" }}>{g.term}</span>
+                  <span className="text-sm font-black" style={{ color: isOpen ? "hsl(var(--link))" : "hsl(var(--foreground))" }}>{g.term}</span>
                 </div>
-                <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 transition-all" style={{ backgroundColor: isOpen ? "#0145F2" : "#EDF1F5", transform: isOpen ? "rotate(180deg)" : "none" }}>
-                  <ChevronDown size={14} style={{ color: isOpen ? "#FFFFFF" : "#526176" }} />
+                <div className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 transition-all" style={{ backgroundColor: isOpen ? "#0145F2" : "hsl(var(--secondary))", transform: isOpen ? "rotate(180deg)" : "none" }}>
+                  <ChevronDown size={14} style={{ color: isOpen ? "#FFFFFF" : "hsl(var(--muted-foreground))" }} />
                 </div>
               </button>
               <AnimatePresence>
                 {isOpen && (
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }} style={{ overflow: "hidden" }}>
-                    <div className="px-5 pb-5" style={{ borderTop: "1px solid #EDF1F5" }}>
-                      <p className="text-sm leading-relaxed mt-4 mb-3" style={{ color: "#3D5E78" }}>{g.def}</p>
+                    <div className="px-5 pb-5" style={{ borderTop: "1px solid hsl(var(--border))" }}>
+                      <p className="text-sm leading-relaxed mt-4 mb-3" style={{ color: "hsl(var(--muted-foreground))" }}>{g.def}</p>
                       <div className="flex gap-2 p-3 rounded-xl" style={{ backgroundColor: "#0145F20D" }}>
-                        <Zap size={13} style={{ color: "#0145F2", flexShrink: 0, marginTop: "2px" }} />
-                        <p className="text-xs font-medium leading-relaxed" style={{ color: "#0145F2" }}><strong>TIP.</strong> {g.tip}</p>
+                        <Zap size={13} style={{ color: "hsl(var(--link))", flexShrink: 0, marginTop: "2px" }} />
+                        <p className="text-xs font-medium leading-relaxed" style={{ color: "hsl(var(--link))" }}><strong>TIP.</strong> {g.tip}</p>
                       </div>
                     </div>
                   </motion.div>
