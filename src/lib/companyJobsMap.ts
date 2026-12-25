@@ -1,13 +1,11 @@
 // src/lib/companyJobsMap.ts
 //
 // 회사 페이지 → 업종별 직업 연봉(/job/[slug]) 내부링크용 경량 맵 (google-clusters-2).
-// 이 모듈은 순수 함수만 둔다(클라이언트 안전): 데이터 입력은 호출자(서버 layout)가
+// 이 모듈은 순수 함수만 둔다: 데이터 입력은 호출자(서버 컴포넌트 CompanyBelowAdsBlocks)가
 // companyRepository·listedCohort(dartLite → dartDisclosed 약 1.3MB, 서버 전용)를 읽어 넘긴다.
-// ★이 파일에 dartLite/dartDisclosed/CompanyRepository 를 import 하지 말 것 —
-//   CompanyRelatedJobs(클라)가 resolveHub 를 런타임 import 하므로 클라 번들이 오염된다.
+// ★이 파일에 dartLite/dartDisclosed/CompanyRepository 를 import 하지 말 것 — 자료와 규칙을 나눠 둔다.
 //
-// 구조: 허브(industriesData) 단위로 회사 id·상장 종목코드를 묶어 직렬화 크기를 줄인다
-// (회사마다 hubId 를 반복 저장하면 ~30KB, 허브별 그룹화면 ~15KB — 테스트가 25KB 상한 게이트).
+// 구조: 허브(industriesData) 단위로 회사 id·상장 종목코드를 묶는다. 맵은 브라우저로 가지 않는다(각 쪽에는 직업 링크 4개만 실린다).
 // 매핑 규칙은 CompanyConnections 와 동일: 표준 업종 id(industryIds) 1순위 → tier 집계 허브 폴백.
 // 상장 lite 페이지는 KSIC → 표준 업종(ksicToIndustry) → industryIds 매핑이 있을 때만 포함
 // (tier 정보가 없어 폴백 없음, "etc" 는 제외).

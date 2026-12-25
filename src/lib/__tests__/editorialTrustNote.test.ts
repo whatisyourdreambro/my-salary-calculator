@@ -97,6 +97,7 @@ import CalcLayout from "@/app/calc/layout";
 import Table2026Layout from "@/app/table/2026/layout";
 import Table2027Layout from "@/app/table/2027/layout";
 import SalaryDbLayout from "@/app/salary-db/layout";
+import CompanyBelowAdsBlocks from "@/components/CompanyBelowAdsBlocks";
 import YearEndTaxPage from "@/app/year-end-tax/page";
 import YearEndTaxPreviewPage from "@/app/year-end-tax-preview/page";
 import SocialInsurance2027Page from "@/app/social-insurance-rates-2027/page";
@@ -128,6 +129,12 @@ function renderLayoutAt(pathname: string, Layout: (props: { children: ReactNode 
   location.pathname = pathname;
   return renderToStaticMarkup(createElement(Layout, null, createElement("main", { "data-test": "page-body" }, "page")));
 }
+
+/** 실제 쪽처럼 병렬 라우트 @below 의 블록을 넣은 salary-db layout */
+const salaryDbLayoutAt = (path: string) =>
+  function SalaryDbLayoutWithBelow({ children }: { children: ReactNode }) {
+    return SalaryDbLayout({ children, below: createElement(CompanyBelowAdsBlocks, { path }) });
+  };
 
 function renderPageAt(pathname: string, Page: () => ReactNode) {
   location.pathname = pathname;
@@ -289,7 +296,7 @@ describe("내용: 작성자·확인 방법·대조일·링크", () => {
       expect(html, path).not.toContain("<time");
       expect(html.match(/<dt /g), path).toHaveLength(2);
       // layout 맨 끝에서도 같은 문구 — 배치는 다른 회사와 같다(마지막 형제)
-      const inLayout = renderLayoutAt(path, SalaryDbLayout);
+      const inLayout = renderLayoutAt(path, salaryDbLayoutAt(path));
       expectNoteIsLast(inLayout);
       expect(inLayout, path).toContain("공개 자료와 대조: 공시를 인용한 언론 보도(공시 평균급여)");
     }
@@ -452,7 +459,7 @@ describe("배치: layout 맨 끝(계산기·표·회사 페이지)", () => {
   });
 
   it.each(["/salary-db/samsung-electronics", "/salary-db/sk-hynix", "/salary-db/naver"])("%s: PageFooterAds·직업 링크·공유 뒤 맨 끝", (path) => {
-    const html = renderLayoutAt(path, SalaryDbLayout);
+    const html = renderLayoutAt(path, salaryDbLayoutAt(path));
     expectAfterEveryAd(html, 3);
     // 직업 링크 상자는 세 회사 모두에 나온다 — 모든 광고 아래, 신뢰 상자 위
     expect(html.indexOf('data-msy-module="job-related"')).toBeGreaterThan(html.lastIndexOf("data-test-ad="));
@@ -464,7 +471,7 @@ describe("배치: layout 맨 끝(계산기·표·회사 페이지)", () => {
   it.each(["/salary-db", "/salary-db/ranking", "/salary-db/listed", "/salary-db/listed/005930", "/salary-db/compare/samsung-electronics-vs-sk-hynix"])(
     "%s: 회사 아닌 /salary-db 페이지는 상자 없음",
     (path) => {
-      expect(renderLayoutAt(path, SalaryDbLayout)).not.toContain(NOTE);
+      expect(renderLayoutAt(path, salaryDbLayoutAt(path))).not.toContain(NOTE);
     },
   );
 });

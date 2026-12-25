@@ -80,7 +80,7 @@ describe("일시적 2주택 처분 기한 개정 — 광고 아래 보강", () =
   it("guides/layout.tsx 는 보강을 PageFooterAds 뒤에서만 렌더한다", () => {
     const layout = readFileSync("src/app/guides/layout.tsx", "utf8");
     const ads = layout.indexOf("<PageFooterAds");
-    const supp = layout.indexOf("<GuideSupplement");
+    const supp = layout.lastIndexOf("{below}"); // 병렬 라우트 @below 의 GuideSupplement 자리
     expect(ads).toBeGreaterThan(0);
     expect(supp).toBeGreaterThan(ads);
   });

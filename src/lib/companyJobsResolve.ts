@@ -1,6 +1,6 @@
 // src/lib/companyJobsResolve.ts
 //
-// companyJobsMap 의 "클라이언트 안전" 절반 — 타입과 pathname→허브 조회만 있고 데이터 import 가 없다.
+// companyJobsMap 의 데이터 없는 절반 — 타입과 주소→허브 조회만 있다. 2026-12-25 부터는 서버(CompanyBelowAdsBlocks)에서만 부른다.
 //
 // 배경 (2026-09-11 번들 실측): CompanyRelatedJobs("use client")가 resolveHub 를 companyJobsMap.ts 에서
 // import 했는데, 그 모듈은 industriesData·jobsData(118KB) 를 최상위에서 import 한다. 결과적으로
