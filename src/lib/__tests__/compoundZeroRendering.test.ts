@@ -20,6 +20,5 @@ it("renders the actual zero-investment page without NaN in text or chart widths"
   expect(html).toContain("투자금이 0원이므로 수익 배율은 계산하지 않습니다.");
   expect(html).not.toMatch(/NaN|Infinity/);
   expect(html).toContain("width:0.0%");
-  expect(html).toContain("수익 배율");
-  expect(html).toContain("—");
+  expect(html).toMatch(/>수익 배율<\/p><p[^>]*>—<\/p>/); // 배율 칸 자체가 '—'
 });

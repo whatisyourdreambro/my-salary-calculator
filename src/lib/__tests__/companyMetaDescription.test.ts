@@ -95,6 +95,8 @@ const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", 
  *  gs-enc·hmm: 성별 행 가중 평균 대신 원문 합계 행의 1인평균(1억500만 · 1억3,000만원, 2026-12-25).
  *  deloitte-anjin: 2026년 5월 결산 값 1억1,510만원으로 갱신(직전 1억1,711만원, 2026-12-25). */
 const DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "hyosung-heavy", "hyosung-tnc", "st-pharm", "gs-enc", "hmm", "deloitte-anjin"];
+/** 위 목록 가운데 출처 문구까지 바뀐 회사 — FAQ 출처 대조는 이 세 곳만 뺀다(나머지 다섯 곳은 숫자만 바뀌었다) */
+const DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "deloitte-anjin"];
 /** 고정본(58b8876d 출력) 뒤 운영자 승인으로 <title> 을 바꾼 회사 — 이 회사만 새 제목을 기대하고, 나머지 전 회사는
  *  고정본과 바이트 동일해야 한다. 2026-11-01 승인 목록 8번(B34):
  *  - kotra: 검색 표기 '코트라' + 자체 추정 수치 생략(titleName·titleFigures — 신입 추정이 알리오 2025 결산 초임보다 높다)
@@ -332,10 +334,18 @@ describe("적용 후 description — 150자·A7'·COMP-06·NV-8", () => {
     }
   });
 
-  it("rss-companies.xml 은 페이지 description 을 그대로 쓴다 (적용 후 문구 포함)", () => {
+  it("rss-companies.xml 은 페이지 title·description 을 그대로 쓴다 (적용 후 문구 포함)", async () => {
     at(LIVE);
+    const xml = await (await rssCompaniesGET()).text();
+    const items = xml.split("<item>").slice(1);
+    expect(items).toHaveLength(companies.length);
+    const escapeXml = (text: string) => escapeHtml(text).replace(/&#x27;/g, "&apos;");
     for (const c of companies) {
-      expect(companyPageTitleAndDescription(c).description, c.id).toBe(metaOf(c).description);
+      const { title, description } = metaOf(c);
+      expect(companyPageTitleAndDescription(c), c.id).toEqual({ title, description });
+      const item = items.find((text) => text.includes(`<link>https://www.moneysalary.com/salary-db/${c.id}</link>`));
+      expect(item, c.id).toContain(`<title>${escapeXml(title)}</title>`);
+      expect(item, c.id).toContain(`<description>${escapeXml(description)}</description>`);
     }
   });
 });
@@ -459,6 +469,22 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
     expect(Object.keys(pre.cardSha256).sort()).toEqual(disclosedIds);
   });
 
+  // 대조에서 뺀 회사 목록이 실제로 달라진 회사와 정확히 같아야 한다 — 필요 없는 예외가 남으면 그 회사의 뜻밖의 변경을 놓친다
+  it("고정본 대조에서 뺀 회사는 값이 실제로 달라진 회사뿐이다", () => {
+    at(BEFORE);
+    const disclosed = historicalCompanies.filter((c) => c.disclosed);
+    const ids = (list: CompanyProfile[]) => list.map((c) => c.id).sort();
+    expect(ids(historicalCompanies.filter((c) => metaOf(c).description !== pre.descriptions[c.id]))).toEqual(
+      [...Object.keys(PAY_TABLE_CORRECTED_TITLES), ...PAY_TABLE_DESCRIPTION_ONLY].sort()
+    );
+    expect(ids(disclosed.filter((c) => sha256(withFixtureIntro(renderCard(c))) !== pre.cardSha256[c.id]))).toEqual(
+      [...CARD_NOTE_CHANGED_AFTER_FIXTURE, ...DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE, ...Object.keys(CM04_HOLDING_NOTE_CHANGE)].sort()
+    );
+    expect(ids(disclosed.filter((c) => c.disclosed!.source !== pre.disclosedSources[c.id]))).toEqual(
+      [...DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE].sort()
+    );
+  });
+
   it("description·og·twitter·RSS description 이 전 회사 bd68d860 출력과 같다", () => {
     at(BEFORE);
     for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES) && !PAY_TABLE_DESCRIPTION_ONLY.has(x.id))) {
@@ -511,7 +537,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
   it("A4' 게이트 — 적용 전 회사 연봉 FAQ 가 고정본의 출처 문구를 그대로 인용한다", () => {
     // 답 문장은 2026-12-25 에 짧게 고쳐 쓰였다(y27CompanyFaqNumbers.test.ts) — 여기서는 출처 표시 규칙만 본다.
     at(BEFORE);
-    for (const c of historicalCompanies.filter((x) => !DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE.includes(x.id))) {
+    for (const c of historicalCompanies.filter((x) => !DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE.includes(x.id))) {
       const faq = buildCompanySalaryFaq(c);
       if (c.disclosed) {
         expect(faq[0].answer, c.id).toContain(`공시 인용 출처: ${pre.disclosedSources[c.id]}. `);
