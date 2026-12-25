@@ -45,7 +45,7 @@ describe("Salary explanation and result integrity", () => {
     const source = readFileSync("src/app/layout.tsx", "utf8");
     expect(source.match(/description: HOME_META_DESCRIPTION/g)).toHaveLength(3);
     expect(source.match(/(?:default|title): HOME_META_TITLE/g)).toHaveLength(3);
-    expect(HOME_META_TITLE).toContain("2026 연봉 계산기");
+    expect(HOME_META_TITLE).toContain("2027 연봉 계산기");
     expect(HOME_META_DESCRIPTION).toContain("비과세·부양가족");
     expect(HOME_META_DESCRIPTION).toContain("실제 급여와 차이");
     expect(JSON.stringify([HOME_META_DESCRIPTION, HOME_FAQ_ITEMS, HOME_HOWTO_DATA])).not.toMatch(/최신 세법|100가지|추가 공제 항목|주택담보대출 한도/);

@@ -23,7 +23,7 @@ export const EXCHANGE_RATES: Record<CountryCode, number> = {
  UK: 0.0006, // 1 KRW = 0.0006 GBP
 };
 
-// 4대보험 본인부담 합계 — 요율은 현행 포인터(CURRENT_INSURANCE_RATES, 지금은 2026 정본)
+// 4대보험 본인부담 합계 — 요율은 현행 포인터(CURRENT_INSURANCE_RATES)
 export function krSocialInsurance(grossAnnual: number): number {
  if (grossAnnual <= 0) return 0;
  // 기준소득월액 상·하한 클램프 (2026.7~2027.6: 41만~659만원, taxConstants2026 정본)
@@ -54,7 +54,7 @@ export class GlobalTaxEngine {
  estimateAnnualIncomeTax2026(localGross, CURRENT_INSURANCE_RATES) *
  (1 + CURRENT_INSURANCE_RATES.LOCAL_INCOME_TAX_RATIO);
 
- // Social: 현행 요율 포인터 — 2026 기준 Pension 4.75% (월 659만 상한, 2026.7~) + Health 3.595% + 장기요양 + Employment 0.9%
+ // Social: 현행 요율 포인터 — 국민연금(월 659만 상한, 2026.7~2027.6) + 건강보험 + 장기요양 + 고용보험
  social = krSocialInsurance(localGross);
  break;
 

@@ -12,8 +12,9 @@ describe("카카오 성과급 계산기 — 2026 임금협약 8/7 타결(연봉�
   it("기본 합계는 PI 1,800만 + RSU 675만 + 격려금 300만 = 2,775만원, 세후 아래 줄은 짧은 형식", () => {
     const text = renderToStaticMarkup(createElement(KakaoClient)).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
     expect(text).toContain("격려금300만원2026 노사합의");
+    // 2027 요율 손 계산: 소득세 6,486,223 + 지방소득세 648,622 + 건강·장기요양 1,136,281 + 고용 249,750 = 8,520,876원
     // 358~367px 에서 한 줄 늘지 않게 '세전 '·'세율' 을 뺀 줄(광고 위)
-    expect(text).toContain("2,775만원 − 공제 854만원 (실효 30.8%)");
+    expect(text).toContain("2,775만원 − 공제 852만원 (실효 30.7%)");
     expect(text).not.toContain("실효세율");
   });
   it("제시안 상태 문구가 남지 않고 100만원은 '5월 제시안'으로만 나온다", () => {

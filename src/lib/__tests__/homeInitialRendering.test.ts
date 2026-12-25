@@ -30,7 +30,7 @@ const renderHome = () => renderToStaticMarkup(createElement(HomeClient, {
 describe("Korean home initial rendering", () => {
   it("keeps the heading, calculator anchor and discovery content in visible server HTML", () => {
     const html = renderHome();
-    expect(html).toContain("2026 연봉 계산기");
+    expect(html).toContain("2027 연봉 계산기");
     expect(html).toContain('href="#calculator-section"');
     expect(html).toContain("내 연봉 실수령액 계산");
     expect(html).toContain("결과를 읽는 세 가지 기준");

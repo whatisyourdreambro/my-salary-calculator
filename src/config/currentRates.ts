@@ -1,10 +1,10 @@
 // src/config/currentRates.ts
 //
-// '지금 적용 중인' 4대보험 요율 포인터 (2026-09-25 N3 — 2027-01-01 전환 준비).
+// '지금 적용 중인' 4대보험 요율 포인터 (2026-09-25 N3 — 2027-01-01 전환 준비, 2027 전환판에서 2027 을 가리킨다).
 //
 // 월 실수령 엔진(TaxLogic·calculator·bonusTaxCalc 등)의 기본 요율과, 연도 표기가 없는
-// 상시 페이지의 요율 문구('국민연금 4.75%' 등)가 전부 이 파일에서 나온다. 그래서 1/1 연도
-// 전환은 아래 CURRENT_RATES_YEAR 한 줄(2026 → 2027)만 바꾸면 된다 — 동결기(11/1~1/31)에
+// 상시 페이지의 요율 문구('국민연금 5.0%' 등)가 전부 이 파일에서 나온다. 그래서 연도
+// 전환은 아래 CURRENT_RATES_YEAR 한 줄만 바꾸면 된다 — 동결기(11/1~1/31)에
 // 허용되는 '상수만' 변경이다. 절차·검증: docs/next-upgrade-plan-2026-09-11.md §5 런북.
 //
 // 포인터를 따르지 않는(연도 고정) 표면 — 전환해도 2026 요율 그대로여야 한다:
@@ -34,7 +34,7 @@ export const INSURANCE_RATES_BY_YEAR: Readonly<Record<RateYear, InsuranceRates>>
  *   바꾸기 전 src/lib/taxConstants2027.ts 의 INSURANCE_RATES_2027_STATUS 가 전부 confirmed
  *   여야 한다 (currentRates.test.ts · verify:tax 가 검사).
  */
-export const CURRENT_RATES_YEAR: RateYear = 2026;
+export const CURRENT_RATES_YEAR: RateYear = 2027;
 
 /** 현행 4대보험·지방세 요율 — 월 실수령 엔진의 기본값 */
 export const CURRENT_INSURANCE_RATES: InsuranceRates = INSURANCE_RATES_BY_YEAR[CURRENT_RATES_YEAR];

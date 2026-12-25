@@ -16,7 +16,7 @@
 // 세율·요율 상수는 lib/taxConstants2026.ts 단일 진실 소스에서 import.
 // ★ 2026 블록을 제자리 수정 금지 — 연도 전환은 calcBonusNet 의 선택 인자 rates 로 한다.
 //   calcBonusNet 의 기본값은 현행 요율 포인터(src/config/currentRates.ts CURRENT_INSURANCE_RATES —
-//   지금은 2026)라 1/1 전환은 포인터 한 줄로 인자 없는 성과급 계산기 전부에 반영된다.
+//   2027-01-01 부터 2027)라 인자 없는 성과급 계산기 전부가 이 포인터를 따른다.
 //   estimateAnnualIncomeTax2026 의 기본값은 2026 고정이다(런북 §5-1 '2026 고정' 열) — 현행 연도 계산은 rates 를
 //   명시해 부른다. samsung-bonus/model.ts 는 2026-11-01 B17(런북 P-3)부터 두 결정세액 호출에 같은 rates 를 넘긴다.
 
@@ -151,7 +151,7 @@ export interface BonusNetResult {
  * @param bonusWon 세전 성과급 (원)
  * @param creditRate 추가 세액공제 가정 0~50% (디폴트 0) — 엔진 증가분에서 이 비율만큼 더 뺀다
  * @param applyInsurance 4대보험 추가 부과 적용 여부 (디폴트 true)
- * @param rates 4대보험·지방세 요율 (디폴트 현행 포인터 CURRENT_INSURANCE_RATES, 지금은 2026)
+ * @param rates 4대보험·지방세 요율 (디폴트 현행 포인터 CURRENT_INSURANCE_RATES)
  */
 export function calcBonusNet(
   salaryInput: number,

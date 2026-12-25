@@ -70,7 +70,7 @@ export function webApplicationLd(opts: { dateModified: Date }) {
  name: SITE_NAME,
  url: SITE_URL,
  description:
- "2026년 최신 세법 기준 연봉 실수령액 계산기. 4대보험, 소득세, 연말정산까지 직장인 필수 금융 도구.",
+ "2027년 최신 세법 기준 연봉 실수령액 계산기. 4대보험, 소득세, 연말정산까지 직장인 필수 금융 도구.",
  applicationCategory: "FinanceApplication",
  operatingSystem: "Web",
  inLanguage: "ko",

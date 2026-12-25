@@ -10,6 +10,7 @@ import { describe, expect, it } from "vitest";
 import { koGuides } from "@/lib/guidesContent";
 import { GUIDE_CONTENT_REVISED } from "@/lib/guideContentRevisions";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 
 const guide = (slug: string) => {
   const g = koGuides.find((x) => x.slug === slug);
@@ -74,7 +75,8 @@ describe("쿠팡 야간 알바 — GA-19 (주휴수당은 야간가산 없는 �
     expect(Math.round(17_000 / 1.5)).toBe(11_333);
   });
   it("실수령 291~296만원은 사이트 엔진으로 월 336만원·비과세 0~20만원을 넣은 값이다", () => {
-    const net = (nonTaxable: number) => calculateSalary2026(3_360_000 * 12, nonTaxable, 1, 0).netPay;
+    // 2026년 글(주소 …-2026)의 금액이라 현행 포인터가 아니라 2026 요율로 고정해 대조한다
+    const net = (nonTaxable: number) => calculateSalary2026(3_360_000 * 12, nonTaxable, 1, 0, INSURANCE_RATES_2026).netPay;
     expect(Math.floor(net(0) / 10_000)).toBe(291);
     expect(Math.round(net(200_000) / 10_000)).toBe(296);
   });

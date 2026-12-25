@@ -55,20 +55,22 @@ describe("calc-02-F13 명절 상여·인센티브 — 4대보험 정기·비정�
   });
 });
 
-describe("calc-02-F16 현행 요율 포인터 표면 — 오늘은 종전 문구 그대로", () => {
-  it("명절 상여 FAQ 의 4대보험 예시는 엔진 값(오늘 약 9.7만원)", async () => {
+describe("calc-02-F16 현행 요율 포인터 표면 — 2027 요율", () => {
+  it("명절 상여 FAQ 의 4대보험 예시는 엔진 값(2027 약 10.0만원)", async () => {
     expect(insuranceMan(INSURANCE_RATES_BY_YEAR[2026])).toBe("9.7");
+    // 100만원 × (연금 5.0% + 건강 3.595% × 1.139 + 고용 0.9%) = 50,000 + 40,947 + 9,000 = 99,947원
+    expect(insuranceMan(INSURANCE_RATES_BY_YEAR[2027])).toBe("10.0");
     const out = await html(() => import("@/app/calc/holiday-bonus/page"));
-    expect(out).toContain("소득세 약 2만원 + 지방세 약 2천원 + 4대보험 약 9.7만원으로 실수령 약 88만원, 연봉 9,000만원이면 실수령 약 71만원입니다.");
+    expect(out).toContain("소득세 약 2만원 + 지방세 약 2천원 + 4대보험 약 10.0만원으로 실수령 약 88만원, 연봉 9,000만원이면 실수령 약 71만원입니다.");
     const { metadata } = await import("@/app/calc/holiday-bonus/page");
-    expect(String(metadata.description)).toContain("2026년 세법 기준으로 계산합니다");
+    expect(String(metadata.description)).toContain("2027년 세법 기준으로 계산합니다");
   });
 
-  it("인센티브 메타·하단 안내는 2026", async () => {
+  it("인센티브 메타·하단 안내는 2027", async () => {
     const { metadata } = await import("@/app/calc/incentive-tax/page");
-    expect(String(metadata.description)).toContain("한국 소득세법 2026 기준으로");
+    expect(String(metadata.description)).toContain("한국 소득세법 2027 기준으로");
     const out = await html(() => import("@/app/calc/incentive-tax/page"));
-    expect(out).toContain("본 계산은 2026년 소득세법·조세특례제한법 기준이며 참고용입니다.");
+    expect(out).toContain("본 계산은 2027년 소득세법·조세특례제한법 기준이며 참고용입니다.");
   });
 
   it("두 쪽 소스에 바뀐 자리의 2026 리터럴이 남지 않는다", () => {

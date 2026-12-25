@@ -57,7 +57,7 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
           <div className="min-w-0 max-w-3xl">
             <p className="ms-eyebrow mb-5"><HeroBadge /></p>
             <h1 id="home-title" className="text-[clamp(2.125rem,5.4vw,4rem)] font-bold leading-[1.15] tracking-[-0.045em]">
-              2026 연봉 계산기<br /><span className="text-link">세후 월급을 한눈에.</span>
+              2027 연봉 계산기<br /><span className="text-link">세후 월급을 한눈에.</span>
             </h1>
             <p className="ms-description mt-5 max-w-xl">연봉과 가족 조건을 입력해 공제액과 예상 실수령액을 확인하세요. 이직과 저축 계획의 출발점을 만들어 보세요.</p>
             <nav aria-label="계산 시작" className="mt-7 flex flex-col flex-wrap gap-3 min-[420px]:flex-row">
@@ -86,7 +86,7 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
     <div className="bg-background py-8"><SeasonalBanner seed={seasonalSeed} /></div>
 
     <section id="calculator-section" className="page-width ms-section scroll-mt-24">
-      <noscript><p className="ms-panel mb-6">계산기를 사용하려면 자바스크립트를 켜 주세요. <a href="/table/2026/annual" className="font-semibold text-link underline">2026 연봉별 실수령액 표</a>는 바로 읽을 수 있습니다.</p></noscript>
+      <noscript><p className="ms-panel mb-6">계산기를 사용하려면 자바스크립트를 켜 주세요. <a href="/table/2027/annual" className="font-semibold text-link underline">2027 연봉별 실수령액 표</a>는 바로 읽을 수 있습니다.</p></noscript>
       <CalculatorTabs />
       <div className="mx-auto mt-10 max-w-3xl"><Display2Ad /></div>
     </section>

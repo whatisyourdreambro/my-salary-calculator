@@ -1,10 +1,21 @@
 // R5 TABLES — N2-app-data-pages-05 (app-data-pages-b02-F04): /monthly 160만~210만원 쪽의 접힌 FAQ '시급으로 얼마인가요?'
 // 답변이 그 금액이 현행 연도 최저임금(월 209시간 환산)보다 적다고 조건부로 알린다. 보이는 시급 상자·링크는 그대로.
-// 최저임금은 현행 요율 포인터(CURRENT_RATES_YEAR)를 따른다 — 2027 전환 모킹은 r5TablesMonthlyMinWage2027.test.ts.
+// 최저임금은 현행 요율 포인터(CURRENT_RATES_YEAR)를 따른다 — 여기는 2026, r5TablesMonthlyMinWage2027.test.ts 는 2027 로 모킹한다.
 import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
+vi.mock("@/config/currentRates", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/config/currentRates")>();
+  const rates = actual.INSURANCE_RATES_BY_YEAR[2026];
+  return {
+    ...actual,
+    CURRENT_RATES_YEAR: 2026,
+    CURRENT_INSURANCE_RATES: rates,
+    CURRENT_RATE_LABELS: actual.rateLabels(rates),
+    CURRENT_RATES_AS_OF: actual.RATES_AS_OF_BY_YEAR[2026],
+  };
+});
 vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("not found"); } }));
 vi.mock("@/components/AppLink", () => ({ default: ({ children, ...props }: { children: ReactNode }) => createElement("a", props, children) }));
 vi.mock("@/components/SalaryResultCard", () => ({ default: () => null }));
@@ -33,8 +44,8 @@ const faq3 = (html: string) => {
 const SENTENCE_2026 =
   " 이 금액은 2026년 최저임금(시급 10,320원, 월 209시간 환산 2,156,880원)보다 적습니다. 주 40시간 전일제라면 매월 받는 수당까지 합친 금액이 이보다 적을 때 최저임금 미달이니 근로시간과 임금 구성을 확인하세요.";
 
-describe("/monthly 접힌 FAQ 최저임금 안내 (현행 포인터 2026)", () => {
-  it("포인터는 아직 2026", () => {
+describe("/monthly 접힌 FAQ 최저임금 안내 — 포인터 2026 모킹", () => {
+  it("모킹이 적용됐다", () => {
     expect(CURRENT_RATES_YEAR).toBe(2026);
   });
 

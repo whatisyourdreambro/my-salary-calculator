@@ -66,14 +66,15 @@ describe("2027 건강보험료율 동결 확정 (건정심 2026-09-08)", () => {
     expect(NET_SALARY_RATES_2027.health).toBe(0.03595);
   });
 
-  it("장기요양 비율은 2027 확정 13.90%(2026-10-30 장기요양위원회) — 고용보험만 2026 준용 유지", () => {
+  it("장기요양 비율은 2027 확정 13.90%(2026-10-30 장기요양위원회) — 고용보험은 시행 중인 시행령의 0.9%", () => {
     expect(NET_SALARY_RATES_2027.ltcRatio).toBe(0.139);
     expect(INSURANCE_RATES_2027_STATUS.LONG_TERM_CARE_RATIO).toBe("confirmed");
     expect(NET_SALARY_RATES_2027.employment).toBe(INSURANCE_RATES_2026.EMPLOYMENT_INSURANCE);
     const provisional = Object.entries(INSURANCE_RATES_2027_STATUS)
       .filter(([, status]) => status === "provisional")
       .map(([key]) => key);
-    expect(provisional).toEqual(["EMPLOYMENT_INSURANCE"]);
+    // 2027 전환판: 고용보험 인상 개정령이 공포되지 않아 0.9% 가 그대로 법정 요율이다 — 결정 전 항목이 없다
+    expect(provisional).toEqual([]);
   });
 
   it("옛 '건강보험 미확정·2026 준용' 문구가 2027 페이지 7곳에 남지 않는다", () => {

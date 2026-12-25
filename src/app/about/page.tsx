@@ -129,7 +129,7 @@ export default function AboutPage() {
  <h2 id="salary-method-title" className="mb-4 text-xl font-semibold text-foreground">연봉 실수령액 계산 기준</h2>
  <div className="space-y-4 text-sm leading-7 text-muted-foreground">
  <p>
- 2026년 연봉 계산기와 연봉표의 기본 예시는 <strong className="text-foreground">{SALARY_MODEL_2026.defaultConditions}</strong> 조건입니다.
+ 2027년 연봉 계산기와 연봉표의 기본 예시는 <strong className="text-foreground">{SALARY_MODEL_2026.defaultConditions}</strong> 조건입니다.
  세전 연봉을 12로 나누어 월 급여를 계산하며, 실제 상여금 지급월이나 입사월의 급여를 따로 재현하지 않습니다.
  </p>
  <ol className="list-decimal space-y-2 pl-5">
@@ -140,7 +140,7 @@ export default function AboutPage() {
  </ol>
  <p><strong className="text-foreground">{SALARY_MODEL_2026.incomeTaxMethod}</strong> {SALARY_MODEL_2026.limitation}</p>
  <p>
- 현재 2026년 모형의 국민연금 상·하한은 2026년 7월~2027년 6월 기준입니다.
+ 현재 2027년 모형의 국민연금 상·하한은 2026년 7월~2027년 6월 기준입니다.
  과거 지급월별 보험료 고지나 정산액을 계산하는 기능은 제공하지 않습니다.
  다른 연도의 표는 해당 페이지의 적용 기준도 함께 확인해 주세요.
  </p>

@@ -90,7 +90,7 @@ describe("허브 H1 — 키워드 선행, 슬로건은 부제 (S3-5)", () => {
   });
 
   it("홈(/)·/calc H1 은 M01 판정 게이트(9/20) 안 — 무접촉", () => {
-    expect(read("src/app/HomeClient.tsx")).toContain("2026 연봉 계산기");
+    expect(read("src/app/HomeClient.tsx")).toContain("2027 연봉 계산기");
     const calc = h1Blocks(read("src/app/calc/page.tsx"));
     expect(calc.length).toBeGreaterThanOrEqual(1);
   });

@@ -101,15 +101,16 @@ describe("(c)(d) /salary 금액 표기", () => {
   const render = async (amount: number) =>
     stripComments(renderToStaticMarkup(await SalaryPage({ params: Promise.resolve({ amount: String(amount) }) })));
 
-  it("연봉 2억 FAQ 월 실수령은 '약 1,133만원' (쉼표 없는 '1133만원' 없음)", async () => {
+  it("연봉 2억 FAQ 월 실수령은 2027 요율 '약 1,131만원' (쉼표 없는 '1131만원' 없음)", async () => {
+    // 손 계산: 16,666,667 − 연금 329,500 − 건강 591,970 − 장기요양 82,280 − 고용 148,200 − 소득세 3,822,980 − 지방소득세 382,290 = 11,309,446원
     const html = await render(200_000_000);
     const answers = faqAnswers(html);
-    expect(answers[0]).toContain("예상 월 실수령액은 약 1,133만원입니다.");
+    expect(answers[0]).toContain("예상 월 실수령액은 약 1,131만원입니다.");
     expect(answers.join(" ")).not.toMatch(/\d{4}만원/);
     // 화면의 접힌 FAQ 도 같다. 광고(CalcResultAd) 위 speakable 요약 줄의 '1133만원'은 이 묶음 범위 밖(가드 스윕 몫)이라 그대로다.
     const faq = html.slice(html.indexOf("자주 묻는 질문"), html.indexOf("다른 연봉 리포트"));
-    expect(faq).toContain("약 1,133만원");
-    expect(faq).not.toContain("1133만원");
+    expect(faq).toContain("약 1,131만원");
+    expect(faq).not.toContain("1131만원");
   });
 
   it("1억 미만 FAQ 답은 종전 표기 그대로 (3,000만·5,000만 고정 문장과 같은 형식)", async () => {
