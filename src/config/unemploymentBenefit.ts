@@ -32,6 +32,14 @@ export const UNEMPLOYMENT_BENEFIT_2026 = {
 } as const;
 
 /**
+ * 2027년 이직자 — 상한을 올리는 시행령 개정이 공포되지 않아(2026-12-25 연혁 확인, 최신본 대통령령 제36588호)
+ * 상한은 68,100원 그대로다. 하한 68,480원(10,700원 × 80% × 8시간)이 더 커서 8시간 근로자는 하한액을 받는다.
+ * ★ 새 상한이 공포되면 DAILY_UPPER 를 공포된 값으로 바꾼다(공포 전 수치는 쓰지 않는다).
+ * 하한은 unemploymentDailyLowerBound(시간, MINIMUM_WAGE_2027) 로 부른다.
+ */
+export const UNEMPLOYMENT_BENEFIT_2027 = { ...UNEMPLOYMENT_BENEFIT_2026, YEAR: 2027 } as const;
+
+/**
  * 구직급여 1일 하한액 (원, 반올림 전) — 최저시급 × 80% × 1일 소정근로시간.
  * 기본값(8시간·2026 최저임금)에서 66,048원. 소비자가 시간 입력을 그대로 곱하는
  * /unemployment-benefit 과 동일한 곱셈 순서(시급 × 비율 × 시간)를 유지한다.

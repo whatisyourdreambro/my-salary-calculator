@@ -3,7 +3,8 @@
 
 import type { CalculatorDef } from "./types";
 import { EMPLOYER_ONLY_RATES_2026, INSURANCE_RATES_2026, RENT_CREDIT_2026, calcIncomeTax2026 } from "@/lib/taxConstants2026";
-import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
+import { UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 // 이자율 0% 극한 처리 정본 (batch1 과 동일 사유 — i=0 에서 NaN 방지)
 import { annuityPayment, annuityPrincipal, monthlyRate } from "./finance";
 
@@ -1112,13 +1113,13 @@ const UNEMPLOYMENT: CalculatorDef[] = [
    compute: ({ avgMonthly, workMonths }) => {
      // 일일 평균임금
      const dailyAvg = avgMonthly / 30;
-     // 구직급여 일액 = 일일 평균임금 × 60% (상한: 68,100원 — 2026년 이직자 기준,
-     // 하한: 최저시급 × 80% × 8시간 = 66,048원)
+     // 구직급여 일액 = 일일 평균임금 × 60% (2027년 이직자 기준 — 상한 68,100원,
+     // 하한: 최저시급 10,700원 × 80% × 8시간 = 68,480원)
      // 상·하한 정본: src/config/unemploymentBenefit.ts (상한 고시값 · 하한 최저시급 × 80% × 8시간)
-     const UPPER_LIMIT = UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER;
-     const LOWER_LIMIT = Math.round(unemploymentDailyLowerBound());
+     const UPPER_LIMIT = UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER;
+     const LOWER_LIMIT = Math.round(unemploymentDailyLowerBound(UNEMPLOYMENT_BENEFIT_2027.MAX_DAILY_HOURS, MINIMUM_WAGE_2027));
      // 하한을 마지막에 적용한다 — 고용보험법 제46조 제2항은 60% 금액이 최저구직급여일액보다 낮으면 최저액을 준다.
-     // 2026년 값은 순서와 무관하지만, 2027년 이직자는 하한(68,480원)이 현행 상한(68,100원)보다 높다.
+     // 2027년 이직자는 하한(68,480원)이 상한(68,100원)보다 높아 순서가 결과를 가른다.
      const dailyBenefit = Math.max(LOWER_LIMIT, Math.min(UPPER_LIMIT, Math.round(dailyAvg * 0.6)));
 
      // 소정급여일수 — 현행 고용보험법 별표1 (50세 미만 기준)

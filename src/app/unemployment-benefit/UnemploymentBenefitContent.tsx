@@ -19,7 +19,7 @@ import {
 import NumberInput from "@/components/NumberInput";
 import Link from "@/components/AppLink";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
-import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { UNEMPLOYMENT_BENEFIT_2026, UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { UNEMPLOYMENT_BENEFIT_FAQ } from "./faq";
 
 const formatNumber = (n: number) => Math.round(n).toLocaleString("ko-KR");
@@ -43,7 +43,7 @@ const INSURANCE_PERIODS = [
 ] as const;
 
 // 상·하한 정본: src/config/unemploymentBenefit.ts (상한 = 시행령 임금일액 상한 × 60% · 하한 = 최저시급 × 80% × 1일 소정근로시간)
-const DAILY_UPPER_LIMIT = UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER;
+const DAILY_UPPER_LIMIT = UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER;
 
 // 맨 아래 표 — 퇴사 연도별 1일 하한액. 하한은 이직일 당시 최저임금으로 정한다(고용보험법 제45조·제46조).
 const LOWER_BOUND_ROWS = [8, 7, 6, 5, 4].map((hours) => ({
@@ -73,9 +73,8 @@ export default function UnemploymentBenefitContent() {
   const dailyWage = wage / 30;
   const dailyBenefit = dailyWage * 0.6;
 
-  const lowerLimit = unemploymentDailyLowerBound(hoursPerDay);
-  // 2026년: 상한 68,100원 > 하한(8시간 기준 66,048원) — 상·하한 사이 구간이 존재.
-  // 하한이 상한보다 크면(2027년 이직자, 8시간) 하한액을 지급한다(고용보험법 제46조 제2항) — max 를 바깥에 둘 것.
+  const lowerLimit = unemploymentDailyLowerBound(hoursPerDay, MINIMUM_WAGE_2027);
+  // 2027년 이직자: 하한(8시간 기준 68,480원)이 상한 68,100원보다 크다. 이때는 하한액을 지급한다(고용보험법 제46조 제2항) — max 를 바깥에 둘 것.
   const clampedDailyBenefit = Math.max(
    Math.min(dailyBenefit, DAILY_UPPER_LIMIT),
    lowerLimit
@@ -488,7 +487,7 @@ export default function UnemploymentBenefitContent() {
      하한액은 이직일(고용보험 상실일의 전날)의 최저시급 × 80% × 1일 소정근로시간입니다. 이직일이 2026년
      12월 31일이면 2026년 금액이 적용됩니다. 2027년 최저시급은{" "}
      {formatNumber(MINIMUM_WAGE_2027.hourly)}원이라, 하루 8시간 일한 사람의 하한액이 2026년 이직자
-     상한액 {formatNumber(DAILY_UPPER_LIMIT)}원보다 많습니다. 하한액이 더 많으면 하한액을 받습니다.
+     상한액 {formatNumber(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원보다 많습니다. 하한액이 더 많으면 하한액을 받습니다.
     </p>
     <table className="w-full text-sm">
      <caption className="mb-2 text-left text-xs">구직급여 1일 하한액</caption>
@@ -519,7 +518,7 @@ export default function UnemploymentBenefitContent() {
     <p className="text-sm leading-7 text-muted-foreground">
      월급 {formatNumber(ORDINARY_WAGE_EXAMPLE.monthly)}원이 모두 통상임금이면 하루 통상임금은 월급 ÷ 209시간 × 8시간 ={" "}
      {formatNumber(ORDINARY_WAGE_EXAMPLE.daily)}원입니다. 그 60%는 {formatNumber(ORDINARY_WAGE_EXAMPLE.daily * 0.6)}원이라 2026년
-     퇴사자는 상한액인 하루 {formatNumber(DAILY_UPPER_LIMIT)}원을 받습니다. 위 계산기는 평균임금만 쓰므로 실제 금액이 이보다 많을 수
+     퇴사자는 상한액인 하루 {formatNumber(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원을 받습니다. 위 계산기는 평균임금만 쓰므로 실제 금액이 이보다 많을 수
      있습니다. 일용근로자는 평균임금을 씁니다. 근거:{" "}
      <a
       href="https://www.easylaw.go.kr/CSA/template/hwp/csm/722/2-3-2-27/parsed/content.view.html"

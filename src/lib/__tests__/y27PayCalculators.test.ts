@@ -57,11 +57,11 @@ describe("/weekly-holiday-allowance-2026", () => {
   it("주당 시간별 표는 모든 광고 아래", () => {
     afterLastAd(read("src/app/weekly-holiday-allowance-2026/page.tsx"), 'id="weekly-holiday-table"');
   });
-  it("빠른 단추로 2026·2027 최저시급을 모두 고를 수 있고 기본 결과는 82,560원", () => {
+  it("빠른 단추로 2026·2027 최저시급을 모두 고를 수 있고 기본 결과는 85,600원", () => {
     const html = renderToStaticMarkup(createElement(WeeklyHolidayAllowanceClient));
     expect(html).toContain(">10,320원</button>");
     expect(html).toContain(">10,700원</button>");
-    expect(html).toContain("82,560원");
+    expect(html).toContain("85,600원"); // 10,700 × 8
   });
 });
 

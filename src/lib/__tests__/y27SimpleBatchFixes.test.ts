@@ -11,23 +11,22 @@ const daily = (def: ReturnType<typeof calc>, avgMonthly: number) =>
   def.compute({ avgMonthly, workMonths: 24 }).secondary!.find((s) => s.label === "일일 구직급여")!.value;
 
 describe("실업급여 간편 계산기 — 하한을 상한보다 나중에 적용", () => {
-  it("2026년 상·하한에서는 결과가 그대로다", () => {
+  it("2027년 이직자는 하한 68,480원이 상한 68,100원보다 높아 월급과 관계없이 하한을 준다", () => {
     const def = calc("unemployment-benefit");
-    expect(daily(def, 3_000_000)).toBe(66_048);
-    expect(daily(def, 3_350_000)).toBe(67_000);
-    expect(daily(def, 6_000_000)).toBe(68_100);
+    for (const pay of [3_000_000, 3_350_000, 6_000_000]) expect(daily(def, pay)).toBe(68_480);
   });
 
-  it("하한이 상한보다 높으면(2027년 이직자 68,480원 > 68,100원) 하한을 준다", async () => {
+  it("하한이 상한보다 낮으면(2026년 값 66,048원 < 68,100원) 60% 금액을 상·하한 사이에서 준다", async () => {
     vi.resetModules();
     vi.doMock("@/config/unemploymentBenefit", async (original) => ({
       ...(await original<typeof import("@/config/unemploymentBenefit")>()),
-      unemploymentDailyLowerBound: () => 68_480,
+      unemploymentDailyLowerBound: () => 66_048,
     }));
     const { batch2Calculators } = await import("@/lib/simpleCalculators/batch2");
     const def = batch2Calculators.find((c) => c.slug === "unemployment-benefit")!;
-    expect(daily(def, 3_000_000)).toBe(68_480);
-    expect(daily(def, 6_000_000)).toBe(68_480);
+    expect(daily(def, 3_000_000)).toBe(66_048);
+    expect(daily(def, 3_350_000)).toBe(67_000);
+    expect(daily(def, 6_000_000)).toBe(68_100);
     vi.doUnmock("@/config/unemploymentBenefit");
     vi.resetModules();
   });

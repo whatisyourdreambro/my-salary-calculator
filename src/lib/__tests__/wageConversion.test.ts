@@ -134,17 +134,18 @@ describe("SI-08 — 최저임금·실업급여 상수 정본", () => {
     expect(imports).toEqual(["./minimumWage"]);
   });
 
-  it("unemployment-benefit 퀵 계산기 기본값 출력 불변", () => {
+  it("unemployment-benefit 퀵 계산기 기본값 — 2027년 이직자 하한 68,480원", () => {
     const { result } = run("unemployment-benefit");
-    expect(result.primary.value).toBe(9907200);
-    expect(secondaryValues(result)).toEqual([66048, 150, 1981440]);
+    // 10,700 × 80% × 8시간 = 68,480 · × 150일 = 10,272,000 · × 30일 = 2,054,400
+    expect(result.primary.value).toBe(10272000);
+    expect(secondaryValues(result)).toEqual([68480, 150, 2054400]);
   });
 
   it("시급 입력 퀵 계산기 2종의 기본 시급 = 정본 최저시급", () => {
     for (const slug of ["hourly-to-yearly", "holiday-allowance-quick"]) {
       const def = getCalculatorBySlug(slug);
       expect(def?.fields[0]?.name, slug).toBe("hourly");
-      expect(def?.fields[0]?.defaultValue, slug).toBe(MINIMUM_WAGE_2026.hourly);
+      expect(def?.fields[0]?.defaultValue, slug).toBe(MINIMUM_WAGE_2027.hourly);
     }
   });
 });
@@ -155,10 +156,11 @@ describe("SI-08 — 최저임금·실업급여 상수 정본", () => {
 //   4,541원(0.2%) 어긋났고, 시급 10,320 → 연봉 → 시급 왕복이 10,298 로 돌아왔다.
 // ─────────────────────────────────────────────────────────────
 describe("SI-04 — 시급↔월급 환산 209시간 통일", () => {
-  it("hourly-to-yearly 기본값(10,320·주 40h): 25,882,560 / 2,156,880 / 209h / 주휴 미포함 21,568,800", () => {
+  it("hourly-to-yearly 기본값(10,700·주 40h): 26,835,600 / 2,236,300 / 209h / 주휴 미포함 22,363,000", () => {
     const { result } = run("hourly-to-yearly");
-    expect(result.primary.value).toBe(25882560);
-    expect(secondaryValues(result)).toEqual([2156880, 209, 21568800]);
+    // 10,700 × 209 = 2,236,300 · × 12 = 26,835,600 · 주휴 미포함 26,835,600 × 40 ÷ 48 = 22,363,000
+    expect(result.primary.value).toBe(26835600);
+    expect(secondaryValues(result)).toEqual([2236300, 209, 22363000]);
   });
 
   it("최저임금 왕복: 연봉 ÷ 12 ÷ 209 = 10,320 정확히, 연봉은 정적 /salary 집합에 포함", () => {
@@ -191,10 +193,11 @@ describe("SI-04 — 시급↔월급 환산 209시간 통일", () => {
     expect(secondaryValues(result)).toEqual([137799]);
   });
 
-  it("holiday-allowance-quick 기본값(10,320): 주 82,560 / 월 359,480 — 라벨은 209시간 기준", () => {
+  it("holiday-allowance-quick 기본값(10,700): 주 85,600 / 월 372,717 — 라벨은 209시간 기준", () => {
     const { result } = run("holiday-allowance-quick");
-    expect(result.primary.value).toBe(82560);
-    expect(secondaryValues(result)).toEqual([359480]);
+    // 10,700 × 8 = 85,600 · × 209 ÷ 48 = 372,716.7
+    expect(result.primary.value).toBe(85600);
+    expect(secondaryValues(result)).toEqual([372717]);
     expect(result.secondary?.[0]?.label).toBe("월 환산분 (209시간 기준)");
   });
 

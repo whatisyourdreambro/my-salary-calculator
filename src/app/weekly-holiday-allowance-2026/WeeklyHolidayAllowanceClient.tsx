@@ -9,7 +9,7 @@ function fmt(n: number): string {
 }
 
 export default function WeeklyHolidayAllowanceClient() {
-  const [hourlyWage, setHourlyWage] = useState(MINIMUM_WAGE_2026.hourly);
+  const [hourlyWage, setHourlyWage] = useState(MINIMUM_WAGE_2027.hourly);
   const [weeklyHours, setWeeklyHours] = useState(40);
 
   // 월 환산 = 주급 × 209 ÷ 48 — 정본 MONTHLY_HOURS 기준(주 48시간 유급 = 209시간),
@@ -66,7 +66,7 @@ export default function WeeklyHolidayAllowanceClient() {
             className="w-full px-4 py-3 rounded-xl border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-800 text-navy dark:text-canvas-50 font-bold text-lg focus:outline-none focus:border-electric"
           />
           <div className="flex flex-wrap gap-2 mt-2">
-            {[MINIMUM_WAGE_2026.hourly, MINIMUM_WAGE_2027.hourly, 15000, 20000].map((v) => (
+            {[MINIMUM_WAGE_2027.hourly, MINIMUM_WAGE_2026.hourly, 15000, 20000].map((v) => (
               <button
                 key={v}
                 type="button"

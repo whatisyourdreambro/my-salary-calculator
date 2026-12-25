@@ -6,7 +6,7 @@ import { calculateSeveranceTax } from "@/lib/severanceCalculator";
 import { calcIncomeTax2026 } from "@/lib/taxConstants2026";
 // 근로소득세 간편 계산 — 홈 연봉 계산기와 같은 2026 간이세액표(별표2) 엔진 (2026-11-15 simple-calc-b01-F01)
 import { withholdingIncomeTax2026 } from "@/lib/withholdingTaxTable2026";
-import { MINIMUM_WAGE_2026, MONTHLY_HOURS } from "@/config/minimumWage";
+import { MINIMUM_WAGE_2027, MONTHLY_HOURS } from "@/config/minimumWage";
 // 이자율 0%(무이자 할부·0% 프로모션·수익률 0 가정)에서도 정의된 값을 내는
 // 연금·복리 공식 정본. 인라인 P·i/(1-(1+i)^-n) 은 i=0 에서 NaN 이 된다.
 import {
@@ -416,7 +416,7 @@ const SALARY: CalculatorDef[] = [
  categoryLabel: "연봉",
  keywords: ["시급 연봉 환산", "시급 계산"],
  fields: [
- { name: "hourly", label: "시급", defaultValue: MINIMUM_WAGE_2026.hourly, suffix: "원" },
+ { name: "hourly", label: "시급", defaultValue: MINIMUM_WAGE_2027.hourly, suffix: "원" },
  { name: "weekHours", label: "주 근무시간", defaultValue: 40, suffix: "시간", min: 1 },
  ],
  compute: ({ hourly, weekHours }) => {
@@ -514,7 +514,7 @@ const SALARY: CalculatorDef[] = [
  keywords: ["주휴수당", "주휴수당 계산"],
  // 사이트맵 lastmod(간이 계산기 유일한 날짜) — N2-simple-calc-01 사실 정정을 실제로 고친 날(KST). 화면에는 날짜가 없다.
  publishedAt: "2026-11-15",
- fields: [{ name: "hourly", label: "시급", defaultValue: MINIMUM_WAGE_2026.hourly, suffix: "원" }],
+ fields: [{ name: "hourly", label: "시급", defaultValue: MINIMUM_WAGE_2027.hourly, suffix: "원" }],
  compute: ({ hourly }) => {
  const weekly = hourly * 8;
  return {
