@@ -152,7 +152,7 @@ export function buildActions(
  ];
  if (incomeType === "part_time") return [
  { icon: Calculator, title: "주휴수당 계산", description: "시급·주간 근로시간으로 확인", href: "/weekly-holiday-allowance-2026" },
- { icon: Receipt, title: "최저임금 비교", description: "시급·월급 기준과 적용 조건", href: "/minimum-wage-2026" },
+ { icon: Receipt, title: "최저임금 비교", description: "시급·월급 기준과 적용 조건", href: "/minimum-wage-2027" },
  { icon: PiggyBank, title: "퇴직금 확인", description: "근속 기간·임금·대상 요건 확인", href: "/tools/finance/severance" },
  ];
 
