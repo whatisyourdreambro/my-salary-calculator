@@ -63,6 +63,7 @@ describe("공식 기준표 (RL-30)", () => {
 
   it("중소기업 취업자 감면표는 조세특례제한법 제30조 제1항(법률 제22152호, 2026-12-22 공포) 제1호·제2호의 권역별 기간·율과 같다", () => {
     const facts = CALC_AFTER_ADS_FACTS.get("/calc/smb-income-tax-break")!;
+    expect(facts.title).toBe("2027년 소득부터 적용되는 권역별 감면"); // 부칙 제12조 — 2026년 소득에는 이 표를 쓰지 않는다
     expect(facts.columns).toEqual(["사업장 권역", "청년", "60세 이상·장애인·경력단절"]);
     expect(facts.rows).toEqual([
       ["1권역", "90%, 5년", "70%, 3년"], // 각 호 가목
@@ -72,6 +73,7 @@ describe("공식 기준표 (RL-30)", () => {
     ]);
     expect(facts.note).toContain("과세기간당 200만원");
     expect(facts.note).toContain("2029년 12월 31일까지 취업한 사람");
+    expect(facts.note).toContain("권역에 들어가는 지역은 시행령에서 정합니다"); // 시행령이 공포되면 문장과 이 줄을 함께 고친다
   });
 
   it("기준표는 서버 HTML 에 table 로 들어가고 법인세 쪽은 표 다음에 링크 한 줄", () => {
