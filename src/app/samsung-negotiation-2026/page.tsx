@@ -64,7 +64,7 @@ export const metadata: Metadata = buildPageMetadata({
  ],
  ogType: "article",
  publishedTime: "2026-05-12",
- modifiedTime: "2026-09-27",
+ modifiedTime: "2026-12-25",
 });
 
 const KEY_ISSUES = [
@@ -191,7 +191,7 @@ export default function SamsungNegotiation2026Page() {
  slug: "samsung-negotiation-2026",
  url: "/samsung-negotiation-2026",
  publishedDate: "2026-05-12",
- modifiedDate: "2026-09-27",
+ modifiedDate: "2026-12-25",
  }),
  speakableLd({
  url: "/samsung-negotiation-2026",
@@ -210,7 +210,7 @@ export default function SamsungNegotiation2026Page() {
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  삼성전자 2026 <span className="text-electric">임금협상</span> 가이드
  </h1>
- <PublishedMeta publishedDate="2026-05-12" updatedDate="2026-09-27" className="mb-2" />
+ <PublishedMeta publishedDate="2026-05-12" updatedDate="2026-12-25" className="mb-2" />
  <p className="guide-tldr text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
  평균 6.2% 인상(기본 4.1%+성과 2.1%)으로 타결. <br />
  5가지 핵심 쟁점, 직급별 인상폭 표, SK하이닉스 비교까지 한눈에.

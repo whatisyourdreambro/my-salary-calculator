@@ -63,7 +63,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/minimum-wage-2027",
   ogType: "article",
   publishedTime: "2026-07-16",
-  modifiedTime: "2026-11-01",
+  modifiedTime: "2026-12-25",
   keywords: [
     "2027 최저임금",
     "2027 최저시급",
@@ -147,7 +147,7 @@ export default function MinimumWage2027Page() {
             slug: "minimum-wage-2027",
             url: "/minimum-wage-2027",
             publishedDate: "2026-07-16",
-            modifiedDate: "2026-11-01",
+            modifiedDate: "2026-12-25",
           }),
           speakableLd({
             url: "/minimum-wage-2027",
@@ -165,7 +165,7 @@ export default function MinimumWage2027Page() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
             2027 최저임금 <span className="text-electric">시급 10,700원</span>
           </h1>
-          <PublishedMeta publishedDate="2026-07-16" updatedDate="2026-11-01" className="mb-2" />
+          <PublishedMeta publishedDate="2026-07-16" updatedDate="2026-12-25" className="mb-2" />
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             2027년 최저임금이 시급 10,700원으로 확정됐습니다. 2026년 10,320원 대비
             380원(3.7%) 인상, 주휴수당 포함 월 세전 2,236,300원, 세후 약 198만원입니다.

@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
  path: "/year-end-tax-2026",
  ogType: "article",
  publishedTime: "2026-04-15",
- modifiedTime: "2026-10-04",
+ modifiedTime: "2026-12-25",
  keywords: [
  "2026 종합소득세",
  "5월 종소세",
@@ -138,7 +138,7 @@ export default function YearEndTax2026Page() {
  slug: "year-end-tax-2026",
  url: "/year-end-tax-2026",
  publishedDate: "2026-04-15",
- modifiedDate: "2026-10-04",
+ modifiedDate: "2026-12-25",
  }),
  speakableLd({
  url: "/year-end-tax-2026",
@@ -157,7 +157,7 @@ export default function YearEndTax2026Page() {
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  2026 종합소득세 <span className="text-electric">신고 가이드</span>
  </h1>
- <PublishedMeta publishedDate="2026-04-15" updatedDate="2026-10-04" className="mb-2" />
+ <PublishedMeta publishedDate="2026-04-15" updatedDate="2026-12-25" className="mb-2" />
  <YearEndTaxCluster />
  <p className="speakable-summary text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
  프리랜서·N잡러·사업소득자라면 5월 종합소득세를 꼭 신고해야 합니다.

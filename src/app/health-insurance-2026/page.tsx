@@ -27,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
  path: "/health-insurance-2026",
  ogType: "article",
  publishedTime: "2026-04-01",
- modifiedTime: "2026-10-04",
+ modifiedTime: "2026-12-25",
  keywords: [
  "2026 건강보험료 정산",
  "건강보험료 연말정산",
@@ -107,7 +107,7 @@ export default function HealthInsurance2026Page() {
  slug: "health-insurance-2026",
  url: "/health-insurance-2026",
  publishedDate: "2026-04-01",
- modifiedDate: "2026-10-04",
+ modifiedDate: "2026-12-25",
  }),
  speakableLd({
  url: "/health-insurance-2026",
@@ -125,7 +125,7 @@ export default function HealthInsurance2026Page() {
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  2026 건강보험료 <span className="text-electric">연말정산 가이드</span>
  </h1>
- <PublishedMeta publishedDate="2026-04-01" updatedDate="2026-10-04" className="mb-2" />
+ <PublishedMeta publishedDate="2026-04-01" updatedDate="2026-12-25" className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
  직장인 건강보험료는 매년 4월분 보험료에 작년 실제 보수 기준으로
  정산됩니다. 정산금 부담 줄이는 분할납부(2026년 10월 기준 변경)와 환급 시점,

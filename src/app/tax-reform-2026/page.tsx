@@ -46,7 +46,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/tax-reform-2026",
   ogType: "article",
   publishedTime: "2026-07-16",
-  modifiedTime: "2026-11-01",
+  modifiedTime: "2026-12-25",
   keywords: [
     "2026 세법개정안",
     "2026 세제개편안",
@@ -239,7 +239,7 @@ export default function TaxReform2026Page() {
             slug: "tax-reform-2026",
             url: "/tax-reform-2026",
             publishedDate: "2026-07-16",
-            modifiedDate: "2026-11-01",
+            modifiedDate: "2026-12-25",
           }),
           speakableLd({
             url: "/tax-reform-2026",
@@ -257,7 +257,7 @@ export default function TaxReform2026Page() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
             2026 세법개정안 <span className="text-electric">통과 내용 총정리</span>
           </h1>
-          <PublishedMeta publishedDate="2026-07-16" updatedDate="2026-11-01" className="mb-2" />
+          <PublishedMeta publishedDate="2026-07-16" updatedDate="2026-12-25" className="mb-2" />
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             2026년 세법개정안(정부 공식 명칭: <strong>2026년 세제개편안</strong>)이
             12월 2일 국회를 통과해 12월 22일 공포됐습니다. 직장인 월급 세금과

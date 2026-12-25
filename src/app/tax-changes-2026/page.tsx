@@ -20,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
  path: "/tax-changes-2026",
  ogType: "article",
  publishedTime: "2026-01-01",
- modifiedTime: "2026-11-13",
+ modifiedTime: "2026-12-25",
  keywords: [
  "2026 세법",
  "세법 개정",
@@ -176,7 +176,7 @@ export default function TaxChanges2026Page() {
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  2026 세법 <span className="text-electric">변경사항</span>
  </h1>
- <PublishedMeta publishedDate="2026-01-01" updatedDate="2026-11-13" className="mb-2" />
+ <PublishedMeta publishedDate="2026-01-01" updatedDate="2026-12-25" className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
  2026년 새로 바뀐 항목과 계속 적용되는 공제를 구분했습니다.
  자녀·혼인 공제, 회사 보육수당과 주요 세금의 적용 시점을 확인하세요.

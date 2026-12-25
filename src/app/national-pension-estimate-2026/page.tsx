@@ -23,7 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "가입 30년 평균소득 400만원이면 월 약 129만원, 40년 가입 시 월 약 172만원 수령 예상(40년 전 기간 소득대체율 43% 가정 단순화). 7월부터 기준소득월액 상한 659만원 — 7월 월급 국민연금 공제액이 늘어난 이유까지 확인.",
   path: "/national-pension-estimate-2026",
-  modifiedTime: "2026-07-16",
+  modifiedTime: "2026-12-25",
   keywords: [
     "국민연금 계산기",
     "국민연금 예상수령액",

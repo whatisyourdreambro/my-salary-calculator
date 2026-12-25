@@ -27,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
  path: "/new-employee-salary-2026",
  ogType: "article",
  publishedTime: "2026-05-22",
- modifiedTime: "2026-05-22",
+ modifiedTime: "2026-12-25",
  keywords: [
  "신입 초봉",
  "신입 초봉 2026",
@@ -132,7 +132,7 @@ export default function NewEmployeeSalary2026Page() {
  slug: "new-employee-salary-2026",
  url: "/new-employee-salary-2026",
  publishedDate: "2026-05-22",
- modifiedDate: "2026-05-22",
+ modifiedDate: "2026-12-25",
  }),
  ]}
  />
@@ -146,7 +146,7 @@ export default function NewEmployeeSalary2026Page() {
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  신입 초봉 2026 <span className="text-electric">영끌 TOP 50</span>
  </h1>
- <PublishedMeta publishedDate="2026-05-22" updatedDate="2026-05-22" className="mb-2" />
+ <PublishedMeta publishedDate="2026-05-22" updatedDate="2026-12-25" className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
  머니샐러리 회사 데이터베이스 {companyCountKo}의 신입 영끌(기본급 + 인센티브 평균) 연봉을
  자동 집계한 TOP 50 순위입니다. 같은 직군이라도 회사별로 1,500만원 이상 차이가
