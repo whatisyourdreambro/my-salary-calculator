@@ -4,6 +4,8 @@ import { observeSamsungModuleView } from "./observeSamsungModuleView";
 describe("삼성 결과 링크의 실제 노출", () => {
   let callback: IntersectionObserverCallback;
   let disconnect: ReturnType<typeof vi.fn>;
+  let observe: ReturnType<typeof vi.fn>;
+  let options: IntersectionObserverInit | undefined;
   let page: EventTarget & { visibilityState: string };
   let pageEvents: EventTarget;
   let target: Element;
@@ -14,11 +16,13 @@ describe("삼성 결과 링크의 실제 노출", () => {
     page = Object.assign(new EventTarget(), { visibilityState: "visible" });
     pageEvents = new EventTarget();
     disconnect = vi.fn();
+    observe = vi.fn();
+    options = undefined;
     vi.stubGlobal("document", page);
     vi.stubGlobal("window", pageEvents);
     vi.stubGlobal("IntersectionObserver", class {
-      constructor(cb: IntersectionObserverCallback) { callback = cb; }
-      observe = vi.fn();
+      constructor(cb: IntersectionObserverCallback, init?: IntersectionObserverInit) { callback = cb; options = init; }
+      observe = observe;
       disconnect = disconnect;
     });
   });
@@ -46,11 +50,16 @@ describe("삼성 결과 링크의 실제 노출", () => {
   it("절반 이상을 1초 본 경우 관측 수명당 한 번 전송한다", () => {
     const send = vi.fn();
     const dispose = observeSamsungModuleView(target, send);
+    // 브라우저는 threshold 를 넘을 때만 알려 준다 — 0.5 가 빠지면 절반이 보여도 신호가 오지 않는다
+    expect(options?.threshold).toBe(0.5);
+    expect(observe.mock.calls).toEqual([[target]]);
     intersect(0.5);
     vi.advanceTimersByTime(999);
     expect(send).not.toHaveBeenCalled();
+    expect(disconnect).not.toHaveBeenCalled();
     vi.advanceTimersByTime(1);
     expect(send).toHaveBeenCalledTimes(1);
+    expect(disconnect).toHaveBeenCalledTimes(1);
     intersect(1);
     vi.advanceTimersByTime(2000);
     expect(send).toHaveBeenCalledTimes(1);

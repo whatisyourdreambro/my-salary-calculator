@@ -87,14 +87,17 @@ test("RSS 파서는 description·content:encoded 를 절대 읽지 않는다", (
 
 test("심은 <description>BODY</description> 는 레이더 JSON·보고서·헤드라인 어디에도 안 나온다", async () => {
   const base = fixtureFetch(cfg.sources);
+  let plantedBodies = 0;
   const planted = async (url) => {
     const res = await base(url);
     if (url !== srcById["fsc-press"].url) return res;
     const xml = (await res.text()).replace(/<\/title>/g, "</title><description><![CDATA[PLANTED_BODY 본문 전문]]></description><content:encoded>PLANTED_BODY2</content:encoded>");
+    plantedBodies += xml.split("PLANTED_BODY2").length - 1;
     return okResponse(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
   };
   const { radar, headlines, exitCode } = await runRadar({ mode: "fixtures", today: "2026-09-26", fetchImpl: planted, write: false, log: () => {} });
   assert.equal(exitCode, 0);
+  assert.ok(plantedBodies > 1, "본문을 실제로 심었다(채널 제목 + 항목)");
   const all = JSON.stringify(radar) + renderMarkdown(radar) + JSON.stringify(headlines);
   assert.doesNotMatch(all, /PLANTED_BODY|본문 전문/);
 });
@@ -653,6 +656,7 @@ test("데이터랩: 키 없음·고정 표본은 요청 0 · 키 있으면 실�
     }
     const out = JSON.stringify(r) + lines.join("\n") + readFileSync(usageFile, "utf8");
     for (const v of Object.values(env)) assert.ok(!out.includes(v), "키 값이 결과·로그·사용량 파일에 없다");
+    assert.equal(lines.length, 2, "요청마다 로그 한 줄");
     assert.ok(lines.every((l) => /^\[radar\] POST openapi\.naver\.com\/v1\/datalab\/search 200 \d+ \d+$/.test(l)), lines.join("\n"));
 
     // HTTP 오류: 본문을 옮기지 않는다
