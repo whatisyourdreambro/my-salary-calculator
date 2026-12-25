@@ -127,17 +127,21 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🏗️",
  description: "We Build Tomorrow. 대한민국 건설의 역사.",
+ // 2026-12-25: 인센티브(연봉의 18~27%)를 보도된 지급률에 맞춰 낮췄다. 2026년은 기본급의 7.8%(전 직군 평균)+격려금 150만원
+ //   https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=05530086645421368 · 2024년은 회사 관계자가 '예년에는 연봉의 15~18%, 올해도 비슷한 수준'이라고 했다
+ //   https://www.youthdaily.co.kr/news/article.html?no=146907 · 별도 기준 적자였던 2024년 실적분(2025년 지급)은 보도를 찾지 못해 두 해를 평균했다(12.2%+75만원).
+ //   base 는 그대로. 근속 13.8년 추정이 1억4,300만 → 1억2,600만원이 되어 공시 평균 1억1,200만원에 가까워졌다.
  salary: {
- entry: { base: 55000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
- junior: { base: 68000000, incentive: { target: 15, max: 30, avgAmount: 15000000 } },
- senior: { base: 88000000, incentive: { target: 15, max: 30, avgAmount: 20000000 } },
- lead: { base: 110000000, incentive: { target: 15, max: 30, avgAmount: 30000000 } },
+ entry: { base: 55000000, incentive: { target: 15, max: 30, avgAmount: 7500000 } },
+ junior: { base: 68000000, incentive: { target: 15, max: 30, avgAmount: 9000000 } },
+ senior: { base: 88000000, incentive: { target: 15, max: 30, avgAmount: 11500000 } },
+ lead: { base: 110000000, incentive: { target: 15, max: 30, avgAmount: 14000000 } },
  executive: { base: 200000000, incentive: { target: 30, max: 60, avgAmount: 80000000 } },
  },
  workLife: { weeklyHours: { contract: 40, real: 50 }, vacation: { days: 15, usageRate: 60 }, remoteWork: { policy: "office", description: "현장 근무 필수" } },
  benefits: [{ category: "financial", title: "해외수당", description: "해외 근무 시 1.5배", value: 20000000 }, { category: "health", title: "건강검진", description: "가족 포함", value: 1000000 }],
  culture: { score: 7.5, keywords: ["현장", "해외"], pros: ["시공능력 2위", "해외 근무 기회 (목돈 마련)", "높은 연봉"], cons: ["강한 군대 문화", "잦은 회식", "거친 현장 분위기"] },
- lastUpdated: "2025-11-23",
+ lastUpdated: "2026-12-25",
  },
  {
  id: "samsung-cnt",

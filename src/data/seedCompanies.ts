@@ -617,10 +617,18 @@ export const seedCompanies: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🚙",
  description: "글로벌 Top 3 완성차 업체로 도약한 대한민국 자동차 산업의 심장입니다.",
+ // 2026-12-25: 신입~10년차 인센티브를 2024~2026년 노사 합의에서 지급한 성과금 평균으로 바로잡았다. 종전 신입 2,000만원은 합의의 정액과 주식만 더한 값보다도 작았다.
+ //   2024년 500%+1,800만원·주식 25주 https://www.namdonews.com/news/articleView.html?idxno=779705 · 2025년 450%+1,580만원·30주·상품권 20만원 https://biz.sbs.co.kr/amp/article/20000259846
+ //   2026년 400%+1,270만원·15주·포인트 50만원 https://biz.heraldcorp.com/article/10850616
+ //   성과금 100% = 계약연봉의 약 1/20~1/21(신입 4,865만원에 240만원, 대리 5,665만원에 270만원 — MTN 2022-07-14 https://news.mtn.co.kr/news-detail/2022071409063955897).
+ //   정액 평균 1,550만 + 주식 약 500만(2024년 25주×25만2,500원 https://www.bloter.net/news/articleView.html?idxno=621846, 2026년 15주×25만5,000원의 평균) + 상품권·포인트 30만 = 2,080만원에 450%를 더해 신입 3,300만 · 3,500만 · 3,900만원.
+ //   신입 총액 8,800만원은 2024년에 보도된 '대졸 신입 최고 9,400여만원'(위 남도일보)보다 낮고, 회사는 1억원에 육박한다는 말은 부풀려졌다고 했다(https://www.fnnews.com/news/202407150901515786).
+ // base 와 11~15년차는 그대로 — 회사 지속가능성보고서의 2025년 일반·연구직 평균 기본급은 매니저급 남 6,135만·여 6,409만원, 책임급 남 1억428만·여 9,597만원이고,
+ //   책임급 평균 총급여(남 1억6,255만·여 1억4,252만원)가 1억5,500만원을 사이에 둔다. https://www.hyundai.com/content/dam/hyundai/kr/ko/data/company-report/2026/07/15/hmc-sr-kor-2026.pdf
  salary: {
- entry: { base: 55000000, incentive: { target: 30, max: 50, avgAmount: 20000000 }, signOn: 0 },
- junior: { base: 65000000, incentive: { target: 30, max: 50, avgAmount: 25000000 } },
- senior: { base: 85000000, incentive: { target: 30, max: 50, avgAmount: 35000000 } },
+ entry: { base: 55000000, incentive: { target: 60, max: 70, avgAmount: 33000000 }, signOn: 0 },
+ junior: { base: 65000000, incentive: { target: 55, max: 70, avgAmount: 35000000 } },
+ senior: { base: 85000000, incentive: { target: 45, max: 60, avgAmount: 39000000 } },
  lead: { base: 110000000, incentive: { target: 30, max: 50, avgAmount: 45000000 } },
  executive: { base: 200000000, incentive: { target: 50, max: 100, avgAmount: 100000000 } },
  },
@@ -690,7 +698,7 @@ export const seedCompanies: CompanyProfile[] = [
  pros: ["강력한 노조와 고용 안정성", "높은 성과급", "차량 할인 혜택"],
  cons: ["수직적 조직 문화(부서별 편차)", "보수적인 의사결정"],
  },
- lastUpdated: "2026-08-15",
+ lastUpdated: "2026-12-25",
  },
  // 8. LG Energy Solution
  {

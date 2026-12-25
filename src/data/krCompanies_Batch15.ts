@@ -127,11 +127,17 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🏗️",
     description: "더샵(THE SHARP) 브랜드의 프리미엄 주거와 산업 플랜트. 포스코그룹 건설 계열사.",
+    // 2026-12-25: 11~15년차 1억4,700만원이 공시 평균(9,700만원, 근속 13.9년)의 1.55배라 사업보고서에 맞춰 다시 계산했다. 직원 대부분이 기술·사무직이다.
+    //   부문별 남성 평균 급여를 인원으로 가중하면 2023년 1억790만 · 2024년 1억770만 · 2025년 1억110만원(근속 13.5 · 13.8 · 14.3년, 성과급 포함)
+    //   https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329000806 · rcpNo=20250320001007 · rcpNo=20260318001089
+    //   2025년은 영업적자로 성과금을 줄인 해라 한 해만 쓰지 않고 세 해 평균 1억560만원(13.9년)에 맞췄다. 기간제(2025년 2,277명)가 섞인 평균이라 정규직만 보면 더 높을 수 있다.
+    //   신입 6,500만원(1.5년)과 이 값을 직선으로 이으면 한 해 약 327만원 → 4년 7,300만 · 8년 8,650만 · 13년 1억250만원. 성과급 비중은 신입과 같게 두었다.
+    //   적자였던 2025년 실적분도 줄여서 지급했다는 보도(https://biz.sbs.co.kr/amp/article/20000342150)뿐이고 지급률은 없다. 신입 초봉도 보도가 없어 그대로 둔다.
     salary: {
       entry: { base: 53000000, incentive: { target: 18, max: 38, avgAmount: 12000000 } },
-      junior: { base: 65000000, incentive: { target: 18, max: 38, avgAmount: 16000000 } },
-      senior: { base: 86000000, incentive: { target: 18, max: 38, avgAmount: 24000000 } },
-      lead: { base: 113000000, incentive: { target: 18, max: 38, avgAmount: 34000000 } },
+      junior: { base: 59500000, incentive: { target: 18, max: 38, avgAmount: 13500000 } },
+      senior: { base: 70500000, incentive: { target: 18, max: 38, avgAmount: 16000000 } },
+      lead: { base: 83500000, incentive: { target: 18, max: 38, avgAmount: 19000000 } },
       executive: { base: 205000000, incentive: { target: 32, max: 65, avgAmount: 70000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 16, usageRate: 72 }, remoteWork: { policy: "office", description: "인천 송도 본사·국내외 현장 근무" } },
@@ -141,7 +147,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       { category: "lifestyle", title: "복지포인트", description: "연 150만원 상당", value: 1500000 },
     ],
     culture: { score: 7.6, keywords: ["더샵", "플랜트", "포스코"], pros: ["더샵 프리미엄 브랜드 인지도와 주택 사업 강점", "포스코그룹 계열 안정성", "플랜트·주택 균형 잡힌 사업 포트폴리오"], cons: ["건설업 특유의 야근과 현장 근무 부담", "해외 플랜트 현장 파견의 워라밸 영향", "부동산 경기 의존도"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "posco-dx",

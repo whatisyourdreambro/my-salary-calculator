@@ -115,10 +115,18 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  logo: "🚢",
  description:
  "바다에서 미래를 개척한다. 세계 1위 조선소(LNG·VLCC·컨테이너선). HD현대(지주) 산하 핵심 자회사. 2025년 12월 HD현대미포 합병. 울산 동구 메가 야드 중심. 조선 호황으로 성과급 상승.",
+ // 2026-12-25: 신입~10년차 인센티브를 2024~2026년에 지급된 성과급과 타결 일시금의 평균으로 바로잡았다. 종전 신입 800만원은 2025년 일시금 640만원과 638%에 크게 못 미쳤다.
+ //   2024년 377%+470만원 http://www.haesanews.com/news/articleView.html?idxno=130247 · https://www.metroseoul.co.kr/article/20241121500709
+ //   2025년 638%+특별금 100%+640만원 https://www.fnnews.com/news/202512301745275677 · http://www.haesanews.com/news/articleView.html?idxno=141778
+ //   2026년 일시금 200%+1,150만원·포인트 30만원 https://www.news2day.co.kr/article/20261027500331 (12월 31일 성과급은 지급률 보도가 없어 넣지 않았다) → 평균 438%+약 760만원.
+ //   100% = 고정연봉의 약 1/28 — 회사 보고서의 2024년 비관리직 고정연봉(남 6,100만·여 5,600만원)과 총급여(7,300만·6,900만원)의 차이에서 377%+470만원으로 되짚었다(남 1/32, 여 1/25 의 가운데).
+ //   https://www.hd-ksoe.com/upload/files/2025/06/1e05cc09-7913-45e7-8ec6-e48df3d7fee5.pdf (148쪽). 신입 총액 6,800만원은 2025년 보도 '대졸 신입 7,000만~8,000만원 선'
+ //   (https://www.nanews.co.kr/news/articleView.html?idxno=50904)보다 조금 낮다. 2026년 2월에 더 준 2025년분은 정확한 비율이 없어 뺐다. 이 지급률은 사무직 선임 이하까지라 11~15년차(책임, 연봉제)는 그대로 둔다. base 도 그대로.
+ //   같은 표의 2024년 관리직 평균은 고정연봉 남 8,500만·여 1억200만원, 총급여 남 1억500만·여 1억2,400만원이라 11~15년차 1억3,500만원은 높은 편일 수 있다(연봉제 성과급 보도가 없어 고치지 않았다).
  salary: {
- entry: { base: 52000000, incentive: { target: 10, max: 20, avgAmount: 8000000 } },
- junior: { base: 64000000, incentive: { target: 10, max: 20, avgAmount: 12000000 } },
- senior: { base: 85000000, incentive: { target: 10, max: 20, avgAmount: 18000000 } },
+ entry: { base: 52000000, incentive: { target: 30, max: 40, avgAmount: 16000000 } },
+ junior: { base: 64000000, incentive: { target: 28, max: 40, avgAmount: 18000000 } },
+ senior: { base: 85000000, incentive: { target: 25, max: 35, avgAmount: 21000000 } },
  lead: { base: 110000000, incentive: { target: 10, max: 20, avgAmount: 25000000 } },
  executive: { base: 200000000, incentive: { target: 20, max: 40, avgAmount: 50000000 } },
  },
@@ -146,7 +154,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  "현장 안전사고 리스크",
  ],
  },
- lastUpdated: "2026-05-22",
+ lastUpdated: "2026-12-25",
  },
  {
  id: "hanwha-ocean",

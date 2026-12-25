@@ -59,11 +59,15 @@ export const krCompanies_Batch5: CompanyProfile[] = [
  logo: "🏗️",
  description:
  "e편한세상. 건설의 명가 대림(구 대림산업)에서 분할된 건설 사업 부문. 주택(e편한세상·아크로)·플랜트·토목 사업. 시공능력평가 국내 6위, 해외 화공·정유 플랜트 강자. 마곡 본사 + 전국 현장 + 해외(사우디·인도네시아) 프로젝트.",
+ // 2026-12-25: 11~15년차 1억4,500만원이 공시 평균(9,800만원, 근속 13.5년)의 1.50배라 사업보고서에 맞춰 다시 계산했다. 직원 대부분이 기술·사무직이다.
+ //   2025년 남성 3,978명의 부문별 평균 급여를 인원으로 가중하면 1억460만원, 근속 14.2년(성과급 포함, 기간제 1,554명도 섞여 있다) https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003447
+ //   신입 6,400만원(1.5년)과 이 값을 직선으로 이으면 한 해 약 320만원 → 4년 7,200만 · 8년 8,500만 · 13년 1억100만원. 성과급 비중은 신입과 같게 두었다.
+ //   성과급 지급률과 신입 초봉은 회사 이름이 있는 보도를 찾지 못해 신입 행은 그대로 둔다.
  salary: {
  entry: { base: 54000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
- junior: { base: 66000000, incentive: { target: 15, max: 30, avgAmount: 15000000 } },
- senior: { base: 86000000, incentive: { target: 15, max: 30, avgAmount: 25000000 } },
- lead: { base: 110000000, incentive: { target: 15, max: 30, avgAmount: 35000000 } },
+ junior: { base: 61000000, incentive: { target: 15, max: 30, avgAmount: 11000000 } },
+ senior: { base: 71500000, incentive: { target: 15, max: 30, avgAmount: 13500000 } },
+ lead: { base: 85000000, incentive: { target: 15, max: 30, avgAmount: 16000000 } },
  executive: { base: 200000000, incentive: { target: 30, max: 60, avgAmount: 70000000 } },
  },
  workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 15, usageRate: 70 }, remoteWork: { policy: "office", description: "본사·현장 사무실 근무 중심" } },
@@ -91,7 +95,7 @@ export const krCompanies_Batch5: CompanyProfile[] = [
  "주택 경기 침체기 수주 감소 리스크",
  ],
  },
- lastUpdated: "2026-05-22",
+ lastUpdated: "2026-12-25",
  },
  {
  id: "daewoo-enc",
@@ -100,17 +104,21 @@ export const krCompanies_Batch5: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🏢",
  description: "It's Possible. 푸르지오.",
+ // 2026-12-25: 인센티브(연봉의 15~28%)를 노사가 정한 기준에 맞춰 낮췄다. 당기순이익이 2,700억원에 못 미치면 성과급 대신 격려금 100만원으로 고정되는데
+ //   https://www.sisaon.co.kr/news/articleView.html?idxno=172983 , 2024년 순이익은 2,428억원이고 2025년은 순손실 9,161억원(https://www.hankyung.com/article/202602093407i)이라
+ //   2025·2026년 지급분을 100만원으로 봤다(2026년은 이 기준에 순손실을 넣은 판단이고 지급 보도는 없다). 2024년 지급률은 보도를 찾지 못했다. 신입 base 5,300만원은 2022년 대졸 초임 5,000만원 초과(https://m.sedaily.com/article/13386642)와
+ //   2025년 2.5% 인상에 어긋나지 않는다. base 는 그대로 — 근속 16.5년 추정이 공시 평균 9,900만원의 1.51배 → 1.19배가 됐다.
  salary: {
- entry: { base: 53000000, incentive: { target: 15, max: 30, avgAmount: 8000000 } },
- junior: { base: 65000000, incentive: { target: 15, max: 30, avgAmount: 12000000 } },
- senior: { base: 85000000, incentive: { target: 15, max: 30, avgAmount: 20000000 } },
- lead: { base: 108000000, incentive: { target: 15, max: 30, avgAmount: 30000000 } },
+ entry: { base: 53000000, incentive: { target: 15, max: 30, avgAmount: 1000000 } },
+ junior: { base: 65000000, incentive: { target: 15, max: 30, avgAmount: 1000000 } },
+ senior: { base: 85000000, incentive: { target: 15, max: 30, avgAmount: 1000000 } },
+ lead: { base: 108000000, incentive: { target: 15, max: 30, avgAmount: 1000000 } },
  executive: { base: 190000000, incentive: { target: 30, max: 60, avgAmount: 60000000 } },
  },
  workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 15, usageRate: 70 }, remoteWork: { policy: "office", description: "현장 근무" } },
  benefits: [{ category: "financial", title: "자녀 학자금", description: "전액 지원", value: 10000000 }, { category: "lifestyle", title: "휴양소", description: "법인 콘도", value: 1000000 }],
  culture: { score: 7.6, keywords: ["야성", "도전", "현장"], pros: ["해외 현장의 야성미", "푸르지오 브랜드", "역동적인 문화"], cons: ["주인 없는 회사 시절의 후유증", "거친 현장 문화"] },
- lastUpdated: "2025-11-23",
+ lastUpdated: "2026-12-25",
  },
 
  // --- TECH / GAME ---

@@ -308,16 +308,19 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🏗️",
     description: "플랜트에서 주택까지. 현대차그룹의 종합 엔지니어링사.",
+    // 2026-12-25: 인센티브(연봉의 20~29%)를 실제 지급에 맞춰 낮췄다. 1조원대 적자를 낸 2024년 실적분은 지급이 없었고, 2026년 2월에 기본연봉의 5.5~9.7%(네 본부 단순 평균 7.9%)와
+    //   150만원을 줬다 https://biz.sbs.co.kr/amp/article/20000291744 → 두 해 평균 약 4%+75만원. 2024년 지급률은 보도를 찾지 못했다.
+    //   base 는 그대로. 2025년 공시 평균 1억300만원(근속 10.8년, https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331003081)에 견준 추정이 1.27배 → 1.03배가 됐다.
     salary: {
-      entry: { base: 55000000, incentive: { target: 15, max: 35, avgAmount: 11000000 } },
-      junior: { base: 67000000, incentive: { target: 15, max: 35, avgAmount: 15000000 } },
-      senior: { base: 88000000, incentive: { target: 15, max: 35, avgAmount: 23000000 } },
-      lead: { base: 113000000, incentive: { target: 15, max: 35, avgAmount: 33000000 } },
+      entry: { base: 55000000, incentive: { target: 15, max: 35, avgAmount: 3000000 } },
+      junior: { base: 67000000, incentive: { target: 15, max: 35, avgAmount: 3500000 } },
+      senior: { base: 88000000, incentive: { target: 15, max: 35, avgAmount: 4000000 } },
+      lead: { base: 113000000, incentive: { target: 15, max: 35, avgAmount: 5000000 } },
       executive: { base: 205000000, incentive: { target: 32, max: 65, avgAmount: 70000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 16, usageRate: 70 }, remoteWork: { policy: "office", description: "본사·국내외 현장 근무" } },
     benefits: [{ category: "financial", title: "해외 근무 수당", description: "해외 현장 근무 시 가산", value: 15000000 }, { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 11000000 }],
     culture: { score: 7.6, keywords: ["플랜트", "현대차그룹", "현장"], pros: ["현대차그룹 계열의 높은 안정성", "플랜트·주택 균형 잡힌 사업 포트폴리오", "건설업계 상위권 연봉"], cons: ["해외 현장 근무의 부담", "수주 산업 특유의 야근과 보수적 문화"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
 ];
