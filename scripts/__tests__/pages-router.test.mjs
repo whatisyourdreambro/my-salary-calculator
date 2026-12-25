@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createPagesHandler } from '../../cloudflare/pages-router.mjs';
+import { canonicalPathname } from '../lib/pages-export.mjs';
 
 const htmlRoute = (name, status = 200) => ({ asset: `/_msy/doc/${name}.body`, rscAsset: `/_msy/doc/${name}.txt`, status, contentType: 'text/html; charset=utf-8' });
 const korean = '/glossary/' + encodeURIComponent('연봉');
@@ -141,6 +142,18 @@ test('catch-all chunk filenames are valid assets but traversal segments never re
       headers: { 'User-Agent': 'MoneySalary-QA/1.0' },
     }), f.env), /Unsafe manifest asset path/);
     assert.equal(f.reads.length, count, asset);
+  }
+});
+
+test('chunks of a parallel route folder (@below) are found under the packaged spelling', async () => {
+  const f = fixture();
+  const chunk = canonicalPathname('/_next/static/chunks/app/salary-db/@below/[id]/page-fixture.js');
+  assert.equal(chunk, '/_next/static/chunks/app/salary-db/@below/%5Bid%5D/page-fixture.js');
+  const handler = createPagesHandler({ ...manifest, publicAssets: [chunk] });
+  for (const pathname of [chunk, chunk.replace('@', '%40')]) {
+    const response = await handler.fetch(new Request('https://qa.invalid' + pathname), f.env);
+    assert.equal(response.status, 200, pathname);
+    assert.equal(f.reads.at(-1).url, 'https://qa.invalid' + chunk);
   }
 });
 
