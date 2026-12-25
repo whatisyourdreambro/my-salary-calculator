@@ -18,7 +18,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 45 },
       vacation: { days: 18, usageRate: 78 },
-      remoteWork: { policy: "office", description: "선택근무 3,574명·재택 741명(2025년)" },
+      remoteWork: { policy: "office", description: "선택근무 3,574명·시차출퇴근 1,297명(2025년)" },
     },
     benefits: [
       { category: "growth", title: "자격증 지원", description: "방산·IT 자격증 취득 비용 전액 지원", value: 1500000 },
@@ -80,7 +80,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 17, usageRate: 74 },
-      remoteWork: { policy: "hybrid", description: "재택·선택근무 603명(2025년)" },
+      remoteWork: { policy: "hybrid", description: "선택근무 603명은 재택 가능(2025년)" },
     },
     benefits: [
       { category: "growth", title: "기술연구 지원", description: "로봇·자동화 연구개발비 지원 및 특허 인센티브", value: 2000000 },
@@ -328,7 +328,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 16, usageRate: 72 },
-      remoteWork: { policy: "hybrid", description: "재택 934명·시차출퇴근 494명(2025년)" },
+      remoteWork: { policy: "office", description: "시차출퇴근 494명, 재택은 자녀 있는 직원만(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "임직원 차량 렌트 할인", description: "롯데렌탈 임직원 차량 대여 특별 할인", value: 1500000 },

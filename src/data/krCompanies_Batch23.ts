@@ -267,7 +267,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 50 },
       vacation: { days: 20, usageRate: 70 },
-      remoteWork: { policy: "office", description: "선택근무 1,816명(2025년)" },
+      remoteWork: { policy: "office", description: "선택근무 1,816명·시차출퇴근 637명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "탑 영업직 연 수억원 인센티브 지급 구조", value: 30000000 },

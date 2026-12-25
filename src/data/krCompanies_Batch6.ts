@@ -272,7 +272,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       lead: { base: 114000000, incentive: { target: 18, max: 40, avgAmount: 3000000 } },
       executive: { base: 205000000, incentive: { target: 35, max: 70, avgAmount: 70000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 78 }, remoteWork: { policy: "office", description: "파주·구미 사업장 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 78 }, remoteWork: { policy: "hybrid", description: "재택 5,242명·선택근무 16,242명(2025년)" } },
     benefits: [
       { category: "family", title: "자녀 학자금", description: "대학까지 학자금 지원", value: 10000000 },
       { category: "health", title: "사내 의료 지원", description: "종합 건강검진 및 의료비 지원", value: 1500000 },
@@ -294,7 +294,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       lead: { base: 122000000, incentive: { target: 25, max: 50, avgAmount: 42000000 } },
       executive: { base: 220000000, incentive: { target: 40, max: 80, avgAmount: 90000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "office", description: "구미·평택 사업장 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "재택 3,041명·선택근무 4,895명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과급", description: "사업 실적 연동 성과급", value: 18000000 },
       { category: "family", title: "자녀 학자금", description: "대학 등록금 지원", value: 10000000 },
@@ -327,7 +327,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       lead: { base: 122000000, incentive: { target: 25, max: 50, avgAmount: 42000000 } },
       executive: { base: 225000000, incentive: { target: 40, max: 80, avgAmount: 95000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "선택근무 2,897명·재택 36명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "선택근무 2,897명·시차출퇴근 1,525명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과급", description: "방산 수출 호조 기반 성과급", value: 22000000 },
       { category: "family", title: "자녀 학자금", description: "대학까지 학자금 전액 지원", value: 10000000 },

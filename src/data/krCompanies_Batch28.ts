@@ -391,7 +391,7 @@ export const krCompanies_Batch28: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 18, usageRate: 82 },
-      remoteWork: { policy: "office", description: "선택근무 513명·재택 5명(2025년)" },
+      remoteWork: { policy: "office", description: "지주회사 546명 중 선택근무 513명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "자사 식품 지급", description: "두부·건강식품 임직원 정기 제공", value: 400000 },

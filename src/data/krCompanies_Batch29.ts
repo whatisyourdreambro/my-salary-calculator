@@ -332,7 +332,7 @@ export const krCompanies_Batch29: CompanyProfile[] = [
       lead: { base: 105000000, incentive: { target: 23, max: 62, avgAmount: 28000000 } },
       executive: { base: 175000000, incentive: { target: 35, max: 90, avgAmount: 70000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 18, usageRate: 76 }, remoteWork: { policy: "office", description: "선택근무 239명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 18, usageRate: 76 }, remoteWork: { policy: "office", description: "선택근무 239명·시차출퇴근 67명(2025년)" } },
     benefits: [
       { category: "financial", title: "SK그룹 성과급", description: "SK 계열 성과급 체계 적용", value: 12000000 },
       { category: "health", title: "복지포인트", description: "SK 계열 복지포인트·의료 지원", value: 3000000 },

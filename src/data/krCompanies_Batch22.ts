@@ -145,7 +145,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
       vacation: { days: 20, usageRate: 76 },
-      remoteWork: { policy: "office", description: "역삼동 사옥, 선택근무 1,001명·재택 46명(2025년)" },
+      remoteWork: { policy: "office", description: "역삼동 사옥, 선택근무 1,001명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "현대기아차 임직원 구매 혜택", description: "현대·기아·제네시스 차량 임직원가 구매", value: 2000000 },
@@ -209,7 +209,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 15, usageRate: 70 },
-      remoteWork: { policy: "office", description: "과천 사옥 중심 근무, 출판·콘텐츠 제작 현장 필요" },
+      remoteWork: { policy: "hybrid", description: "과천 사옥, 전 직원 시차출퇴근·원격근무(2025년)" },
     },
     benefits: [
       { category: "growth", title: "자녀 교재 지원", description: "임직원 자녀 비상 교재·참고서 무료 제공", value: 500000 },

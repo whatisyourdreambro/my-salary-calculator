@@ -173,7 +173,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 49 },
       vacation: { days: 18, usageRate: 73 },
-      remoteWork: { policy: "hybrid", description: "아티스트 활동 일정 연동, 부서별 상이" },
+      remoteWork: { policy: "office", description: "성수동 사옥 출근" },
     },
     benefits: [
       { category: "lifestyle", title: "음원·콘서트 혜택", description: "임직원 음원·콘서트 우대", value: 400000 },

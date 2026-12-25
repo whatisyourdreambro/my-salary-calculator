@@ -24,7 +24,7 @@ export const krCompanies_Batch5: CompanyProfile[] = [
  lead: { base: 110000000, incentive: { target: 15, max: 30, avgAmount: 35000000 } },
  executive: { base: 200000000, incentive: { target: 30, max: 60, avgAmount: 80000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 40 }, vacation: { days: 25, usageRate: 95 }, remoteWork: { policy: "office", description: "선택근무 239명(2025년)" } },
+ workLife: { weeklyHours: { contract: 40, real: 40 }, vacation: { days: 25, usageRate: 95 }, remoteWork: { policy: "office", description: "시차출퇴근 267명·선택근무 239명(2025년)" } },
  benefits: [{ category: "financial", title: "자녀 학자금", description: "전액 지원", value: 10000000 }, { category: "lifestyle", title: "안식휴가", description: "장기근속 휴가", value: 3000000 }],
  culture: { score: 9.0, keywords: ["존경", "안정", "주인"], pros: ["창업주 정신이 살아있는 존경받는 기업", "높은 고용 안정성", "우수한 복지"], cons: ["다소 보수적인 제약회사 문화", "느린 의사결정"] },
  lastUpdated: "2025-11-23",

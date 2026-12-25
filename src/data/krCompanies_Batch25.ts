@@ -526,7 +526,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 20, usageRate: 88 },
-      remoteWork: { policy: "office", description: "분당 본사 및 현장 근무" },
+      remoteWork: { policy: "hybrid", description: "분당 본사, 재택 1,881명·시차출퇴근 231명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },

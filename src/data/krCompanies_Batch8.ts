@@ -189,7 +189,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       lead: { base: 77600000, incentive: { target: 33, max: 33, avgAmount: 16400000 } },
       executive: { base: 126640000, incentive: { target: 47, max: 47, avgAmount: 59190000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 21, usageRate: 87 }, remoteWork: { policy: "office", description: "선택근무 2,200명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 21, usageRate: 87 }, remoteWork: { policy: "office", description: "선택근무 2,200명·시차출퇴근 685명(2025년)" } },
     benefits: [
       { category: "family", title: "사택 제공", description: "대구 본사 및 생산기지 사택 지원", value: 6000000 },
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 전액 지원", value: 9000000 },
@@ -259,7 +259,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
         ],
       },
     ],
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "선택근무 7,563명·재택 1,932명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "선택근무 7,563명·시차출퇴근 6,542명(2025년)" } },
     benefits: [
       { category: "financial", title: "자녀 학자금", description: "대학 등록금 전액 지원", value: 12000000 },
       { category: "health", title: "종합건강검진", description: "본인 및 배우자 검진 지원", value: 1500000 },
@@ -281,7 +281,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       lead: { base: 120000000, incentive: { target: 20, max: 40, avgAmount: 40000000 } },
       executive: { base: 220000000, incentive: { target: 38, max: 75, avgAmount: 85000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "선택근무 20명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "시차출퇴근 837명·선택근무 20명(2025년)" } },
     benefits: [
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 10000000 },
       { category: "lifestyle", title: "휴양 시설", description: "한화리조트 임직원 할인", value: 2000000 },
@@ -464,7 +464,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       lead: { base: 110000000, incentive: { target: 15, max: 35, avgAmount: 30000000 } },
       executive: { base: 195000000, incentive: { target: 30, max: 60, avgAmount: 60000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 78 }, remoteWork: { policy: "office", description: "선택근무 1,150명·재택 13명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 78 }, remoteWork: { policy: "office", description: "선택근무 1,150명·시차출퇴근 262명(2025년)" } },
     benefits: [
       { category: "lifestyle", title: "CJ 계열 할인", description: "CJ ONE 포인트 및 계열사 할인", value: 1500000 },
       { category: "growth", title: "콘텐츠 역량 교육", description: "직무별 전문 교육 프로그램", value: 2000000 },

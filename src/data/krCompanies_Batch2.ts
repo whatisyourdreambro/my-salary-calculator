@@ -146,7 +146,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  lead: { base: 160000000, incentive: { target: 20, max: 100, avgAmount: 60000000 } },
  executive: { base: 300000000, incentive: { target: 50, max: 200, avgAmount: 200000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "office", description: "선택근무 2,118명(2025년)" } },
+ workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "office", description: "선택근무 2,118명, 재택은 2025년 11월 종료" } },
  benefits: [{ category: "lifestyle", title: "키친", description: "최고급 사내 식당/카페", value: 4000000 }, { category: "lifestyle", title: "게임비", description: "게임 구매비 지원", value: 1000000 }],
  culture: { score: 8.6, keywords: ["개발자중심", "성과주의", "배그"], pros: ["높은 연봉", "좋은 사옥 시설", "개발자 대우"], cons: ["프로젝트별 고용 불안", "배그 의존도 높음"] },
  lastUpdated: "2025-11-23",
@@ -310,7 +310,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  lead: { base: 130000000, incentive: { target: 15, max: 30, avgAmount: 25000000 } },
  executive: { base: 220000000, incentive: { target: 30, max: 60, avgAmount: 60000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "재택 202명·시차출퇴근 202명(2025년)" } },
+ workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "야놀자 본사 204명 중 재택 202명(2025년)" } },
  benefits: [{ category: "lifestyle", title: "야놀자 포인트", description: "연 100만원", value: 1000000 }, { category: "growth", title: "교육비", description: "무제한", value: 2000000 }],
  culture: { score: 8.3, keywords: ["재택", "여행", "성장"], pros: ["일부 원격 근무", "여행 관련 복지", "나스닥 상장 기대감"], cons: ["잦은 조직 개편", "업무 강도 높음"] },
  lastUpdated: "2025-11-23",
@@ -377,7 +377,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  },
  ],
  // 유연근무 현황: 시차출퇴근·선택근무 25,500명(2025) → 25,026명(2026년 6월), 원격근무 2,659명 → 475명 — 2025 사업보고서(정정)·2026 반기보고서(rcpNo=20260814001997)
- workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 15, usageRate: 85 }, remoteWork: { policy: "office", description: "선택근무 2만5,500명(2025년)" } },
+ workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 15, usageRate: 85 }, remoteWork: { policy: "office", description: "선택근무 25,500명(2025년)" } },
  // 난임휴직 최장 6개월: 파이낸셜뉴스 2026-04-01 https://www.fnnews.com/news/202604011834282163 · 난임치료 휴가 6일 유급: 이데일리 2024-04-26 newsId=02555126638860056 ·
  // 육아휴직 사용률: 2025 사업보고서. 종전 '가전 할인 연 300만원·복지포인트 연 100만원'은 근거가 없어 뺐다(2026-12-25). TV(MS)사업본부 인원 5,817명(2025년 6월) → 5,259명(2026년 6월): 전자신문 2026-08-26 https://www.etnews.com/20260826000198
  benefits: [{ category: "family", title: "난임 지원", description: "유급휴가 6일, 휴직 최장 6개월" }, { category: "family", title: "육아휴직", description: "2025년 사용률 여성 98.1%·남성 15.2%" }],
@@ -420,7 +420,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  lead: { base: 110000000, incentive: { target: 15, max: 30, avgAmount: 30000000 } },
  executive: { base: 200000000, incentive: { target: 30, max: 60, avgAmount: 70000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "office", description: "선택근무 4,366명·재택 1,607명(2025년)" } },
+ workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "office", description: "선택근무 4,366명·시차출퇴근 1,857명(2025년)" } },
  benefits: [{ category: "lifestyle", title: "CJ 40% 할인", description: "올리브영, 빕스 등 계열사 할인", value: 3000000 }, { category: "lifestyle", title: "크리에이티브 위크", description: "연 2주 휴가 권장", value: 0 }],
  culture: { score: 8.5, keywords: ["문화", "님호칭", "트렌디"], pros: ["CJ 계열사 할인 혜택 (올리브영 등)", "수평적 님 호칭 문화", "깔끔한 사옥"], cons: ["업무 강도 높음", "박한 연봉 인상률"] },
  lastUpdated: "2025-11-23",

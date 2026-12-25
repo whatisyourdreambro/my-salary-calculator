@@ -193,7 +193,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 126000000, incentive: { target: 25, max: 50, avgAmount: 52000000 } },
       executive: { base: 228000000, incentive: { target: 40, max: 80, avgAmount: 100000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "판교 본사, 재택 18명·선택근무 36명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "판교 본사 48명 중 재택 18명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "조선 슈퍼사이클 연동 고성과급", value: 18000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
@@ -243,7 +243,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 127000000, incentive: { target: 25, max: 55, avgAmount: 54000000 } },
       executive: { base: 230000000, incentive: { target: 42, max: 85, avgAmount: 107000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 18, usageRate: 77 }, remoteWork: { policy: "office", description: "판교 본사·울산 조선소 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 18, usageRate: 77 }, remoteWork: { policy: "hybrid", description: "판교 본사, 재택 633명·선택근무 1,311명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "조선 수주 실적 연동 성과급", value: 18000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },

@@ -244,7 +244,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 128000000, incentive: { target: 25, max: 60, avgAmount: 43000000 } },
       executive: { base: 240000000, incentive: { target: 45, max: 100, avgAmount: 110000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "office", description: "선택근무 1,845명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "office", description: "선택근무 1,845명·시차출퇴근 8명(2025년)" } },
     benefits: [
       { category: "financial", title: "삼성 성과급 (OPI/TAI)", description: "삼성 그룹 공통 성과인센티브", value: 18000000 },
       { category: "lifestyle", title: "복지포인트 / 수수료 우대", description: "복지포인트 지급 및 임직원 카드 혜택", value: 3000000 },
@@ -380,7 +380,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 108000000, incentive: { target: 15, max: 35, avgAmount: 22000000 } },
       executive: { base: 190000000, incentive: { target: 25, max: 55, avgAmount: 55000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "판교 본사, 선택근무 134명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "판교 본사, 시차출퇴근 807명(2025년)" } },
     benefits: [
       { category: "growth", title: "보안 전문성 / 교육", description: "정보보안 분야 전문 교육 및 자격 지원", value: 3000000 },
       { category: "lifestyle", title: "워라밸 / 복지포인트", description: "안정적 근무 환경 및 복지포인트 지급", value: 2000000 },
@@ -404,7 +404,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 145000000, incentive: { target: 10, max: 25, avgAmount: 18000000 } },
       executive: { base: 230000000, incentive: { target: 20, max: 50, avgAmount: 70000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "office", description: "선택근무 607명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "office", description: "선택근무 607명, 재택은 2025년 10월 종료" } },
     benefits: [
       { category: "growth", title: "스톡옵션", description: "유니콘 성장 기반 스톡옵션 부여", value: 15000000 },
       { category: "lifestyle", title: "자율 근무 / 식대", description: "자율적 근무 문화 및 식대·복지 지원", value: 3000000 },
@@ -426,7 +426,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 125000000, incentive: { target: 18, max: 40, avgAmount: 28000000 } },
       executive: { base: 220000000, incentive: { target: 30, max: 70, avgAmount: 80000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 15, usageRate: 75 }, remoteWork: { policy: "office", description: "성수동 사옥 출근 중심" } },
+    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 15, usageRate: 75 }, remoteWork: { policy: "hybrid", description: "성수동 사옥, 재택·선택근무 1,878명(2025년)" } },
     benefits: [
       { category: "lifestyle", title: "임직원 패션 할인", description: "무신사 스토어 임직원 구매 할인 혜택", value: 3000000 },
       { category: "growth", title: "이커머스·패션 성장", description: "급성장 패션 플랫폼 직무 경험 축적", value: 4000000 },

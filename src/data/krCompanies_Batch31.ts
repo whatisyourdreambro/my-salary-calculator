@@ -136,7 +136,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       lead: { base: 110000000, incentive: { target: 26, max: 70, avgAmount: 34000000 } },
       executive: { base: 195000000, incentive: { target: 40, max: 96, avgAmount: 84000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 21, usageRate: 80 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "본사 일부 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 21, usageRate: 80 }, remoteWork: { policy: "office", description: "시차출퇴근 1,279명·선택근무 227명(2025년)" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "신한금융그룹 성과 보상 체계", value: 13000000 },
       { category: "family", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 12000000 },
@@ -339,7 +339,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       lead: { base: 110000000, incentive: { target: 23, max: 62, avgAmount: 30000000 } },
       executive: { base: 178000000, incentive: { target: 36, max: 88, avgAmount: 70000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 19, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "재택 4,208명·선택근무 5,760명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 19, usageRate: 80 }, remoteWork: { policy: "office", description: "원격근무 2025년 11월 폐지, 선택근무 5,760명" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "현대차그룹 성과 보상 체계", value: 13000000 },
       { category: "family", title: "자녀 학자금·복지", description: "그룹 계열 가족 복지", value: 10000000 },
@@ -471,7 +471,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       lead: { base: 96000000, incentive: { target: 19, max: 56, avgAmount: 19000000 } },
       executive: { base: 150000000, incentive: { target: 31, max: 80, avgAmount: 46000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "재택 365명·시차출퇴근 365명(2025년)" } },
+    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "서울 근무, 재택·시차출퇴근 365명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과급", description: "글로벌 IP 사업 성과 보상", value: 6000000 },
       { category: "lifestyle", title: "콘텐츠 제작 환경", description: "창작 친화적 근무 환경" },

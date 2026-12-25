@@ -19,7 +19,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 20, usageRate: 85 },
-      remoteWork: { policy: "office", description: "선택근무 359명·재택 100명(2025년)" },
+      remoteWork: { policy: "office", description: "시차출퇴근 2,901명·선택근무 359명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "고배당·우리사주", description: "업계 최고 수준 배당 및 우리사주 지원", value: 3000000 },
@@ -81,7 +81,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 17, usageRate: 78 },
-      remoteWork: { policy: "office", description: "선택근무 141명(2025년)" },
+      remoteWork: { policy: "office", description: "선택근무 141명·시차출퇴근 90명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "위성방송 무료 이용", description: "스카이라이프 위성방송 임직원 무료 제공", value: 600000 },
@@ -298,7 +298,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 45 },
       vacation: { days: 17, usageRate: 76 },
-      remoteWork: { policy: "office", description: "선택근무 576명(2025년)" },
+      remoteWork: { policy: "office", description: "선택근무 576명·시차출퇴근 214명(2025년)" },
     },
     benefits: [
       { category: "growth", title: "R&D 연구비 지원", description: "반도체·정밀화학 연구개발비 및 특허 인센티브", value: 2000000 },
@@ -360,7 +360,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 17, usageRate: 75 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "방산 보안 규정 및 제조 특성상 현장 중심 근무" },
+      remoteWork: { policy: "office", description: "방산·제조 특성상 현장 근무" },
     },
     benefits: [
       { category: "growth", title: "방산 자격·교육 지원", description: "방산 기술 및 자동차 부품 자격증 취득 비용 지원", value: 1500000 },

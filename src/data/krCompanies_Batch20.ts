@@ -114,7 +114,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 48 },
       vacation: { days: 15, usageRate: 65 },
-      remoteWork: { policy: "hybrid", description: "재택 1,608명·선택근무 25명(2025년)" },
+      remoteWork: { policy: "hybrid", description: "재택 1,608명·시차출퇴근 226명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "CU 상품 할인", description: "편의점 상품 임직원 할인 제공", value: 600000 },
@@ -146,7 +146,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 15, usageRate: 72 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "직무별 선택적 재택" },
+      remoteWork: { policy: "office", description: "유연근무제 없음(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "자사 제품 할인", description: "쿠쿠 밥솥·정수기 등 임직원 할인", value: 500000 },
@@ -210,7 +210,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 15, usageRate: 72 },
-      remoteWork: { policy: "office", description: "선택근무 325명·재택 35명(2025년)" },
+      remoteWork: { policy: "office", description: "선택근무 325명·시차출퇴근 83명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "자사 브랜드 할인", description: "스튜디오 톰보이 등 최대 50% 할인", value: 2000000 },
