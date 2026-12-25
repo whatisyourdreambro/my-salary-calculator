@@ -307,8 +307,8 @@ const giftVsTransfer = `
 <p>시가 10억 주택을 자녀에게 이전:</p>
 <ul class="space-y-2 mt-4">
 <li>· <strong>단순 증여</strong>: 증여세 2.25억원 (성인 자녀 5,000만원 공제 외 다른 공제·기사용액이 없다고 가정; 9.5억원 × 30% − 6,000만원, 신고세액공제 전)</li>
-<li>· <strong>부담부증여(대출 6억 포함)</strong>: 증여세 6,000만원 + 부모 양도세 약 5,000만원 = 1.1억</li>
-<li>· <strong>양도</strong>: 자녀가 시가 매수 + 양도세 → 1.5억+ 세금</li>
+<li>· <strong>부담부증여(대출 6억 포함)</strong>: 5억에 산 집이면 증여세와 양도세 약 1.4억원</li>
+<li>· <strong>양도</strong>: 자녀가 시가 매수 + 양도세 → 약 1.5억 세금</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 자산별 추천</h2>
 <ul class="space-y-2 mt-4">
@@ -498,7 +498,7 @@ const dismissalProcedure = `
 <li>3. 불이행 시 이행강제금 부과</li>
 </ol>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 예고수당</h2>
-<p>30일 전 예고 없으면 30일분 통상임금 지급(5인 미만도). 통상임금 200만원 직원이면 200만원.</p>
+<p>30일 전 예고 없으면 30일분 통상임금 지급(5인 미만도). 월 통상임금 250만원이면 약 287만원.</p>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/unemployment-benefit" class="text-primary underline">실업급여 계산기</a></li></ul></div>
 `;
 
