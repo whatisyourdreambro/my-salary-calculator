@@ -99,7 +99,7 @@ export default function AutoTaxClient() {
         {/* 결과 */}
         <div className="mt-6 p-5 rounded-2xl bg-electric-5 border border-electric-20">
           <p className="text-xs font-bold text-electric uppercase tracking-wider mb-2">
-            최종 자동차세 (2026년 기준)
+            최종 자동차세 (2027년 기준)
           </p>
           <p className="text-3xl sm:text-4xl font-black text-electric mb-3">
             {fmt(total)}원

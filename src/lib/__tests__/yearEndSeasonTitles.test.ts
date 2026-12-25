@@ -19,8 +19,8 @@ const read = (rel: string) => readFileSync(join(process.cwd(), rel), "utf8");
 /** [파일, 제목 생성 호출 원문, 기대 제목(2027-03-10 까지)] */
 const LEAD: Array<[string, string, string]> = [
   ["src/app/year-end-tax/page.tsx", 'yearEndLeadTitle("환급금 계산기", "즉시 계산")', "2027 연말정산 환급금 계산기(2026년 귀속) — 즉시 계산"],
-  ["src/app/year-end-tax-checklist/page.tsx", 'yearEndLeadTitle("체크리스트", "12월 마감 전 점검표")', "2027 연말정산 체크리스트(2026년 귀속) — 12월 마감 전 점검표"],
-  ["src/app/year-end-tax-settlement-2026/page.tsx", 'yearEndLeadTitle("성과급 절세 가이드", "12월 전략")', "2027 연말정산 성과급 절세 가이드(2026년 귀속) — 12월 전략"],
+  ["src/app/year-end-tax-checklist/page.tsx", 'yearEndLeadTitle("체크리스트", "회사 제출 전 점검표")', "2027 연말정산 체크리스트(2026년 귀속) — 회사 제출 전 점검표"],
+  ["src/app/year-end-tax-settlement-2026/page.tsx", 'yearEndLeadTitle("성과급 절세 가이드", "공제 6가지")', "2027 연말정산 성과급 절세 가이드(2026년 귀속) — 공제 6가지"],
 ];
 
 /** [파일, 계산기 이름] — 제목 = '{이름} — 2026년 귀속·2027 연말정산' */

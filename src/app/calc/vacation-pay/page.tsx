@@ -50,7 +50,7 @@ export const metadata: Metadata = buildToolMetadata({
   name: "연차수당 계산기",
   tagline: "미사용 연차 수당 — 통상임금·세금 자동 계산",
   description:
-    `연봉 4,800만원·미사용 연차 10일이면 연차수당은 세전 약 ${manwon(example.grossPay)}만원, 세후 약 ${manwon(example.net)}만원입니다. 연봉과 남은 연차 일수로 통상임금 기반 연차수당과 세후 실수령액을 계산합니다. 2026년 세법 적용.`,
+    `연봉 4,800만원·미사용 연차 10일이면 연차수당은 세전 약 ${manwon(example.grossPay)}만원, 세후 약 ${manwon(example.net)}만원입니다. 연봉과 남은 연차 일수로 통상임금 기반 연차수당과 세후 실수령액을 계산합니다. 2027년 요율 적용.`,
   path: "/calc/vacation-pay",
   keywords: ["연차수당 계산기", "연차수당", "미사용 연차", "통상임금 계산", "연차수당 세금"],
 });

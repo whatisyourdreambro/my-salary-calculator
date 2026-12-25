@@ -26,7 +26,7 @@ describe("year-end-bonus-tax 귀속연도 정정 (N2-calc-01)", () => {
   });
 
   it("메타 설명은 '귀속연도가 기준', JSON-LD 설명은 귀속연도 비교 — 제목은 그대로", () => {
-    expect(flat).toContain("지급일이 아니라 귀속연도가 기준입니다. 2026년 누진세율 기준.");
+    expect(flat).toContain("지급일이 아니라 귀속연도가 기준입니다. 2027년 누진세율 기준.");
     expect(flat).toContain('description: "귀속연도(올해·다음해)에 따른 보너스 세금·실수령액 차이를 비교 계산합니다."');
     expect(flat).not.toContain("일시 지급과 분할 지급 중 어느 쪽이 절세에 유리한지");
     expect(flat).toContain('name: "연말 보너스 세금 계산기"');

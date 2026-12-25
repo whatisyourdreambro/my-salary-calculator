@@ -17,11 +17,11 @@ import { InArticleAd, HomeTopAd, CalcResultAd, GuideMidAd, SidebarAd, MultiplexA
 import CoupangBanner from "@/components/CoupangBanner";
 
 export const metadata: Metadata = buildPageMetadata({
- // 의도: 12월 31일 마감 전 항목별 점검표 (체크 형태). 계산기·전략은 별도 페이지.
+ // 의도: 회사 제출 전 항목별 점검표 (체크 형태). 계산기·전략은 별도 페이지.
  // SEASON-06 (2026-09-26): 종전 '2026 연말정산 체크리스트 — 12월 31일 마감 전 40+ 항목 점검표'
- title: yearEndLeadTitle("체크리스트", "12월 마감 전 점검표"),
+ title: yearEndLeadTitle("체크리스트", "회사 제출 전 점검표"),
  description:
- "12월 31일 마감 전 빠짐없이 점검해야 할 연말정산 40+ 항목 체크리스트. 신용카드·연금저축·기부금·월세·인적공제 카테고리별 점검표 형식으로 빠르게 확인.",
+ "회사에 서류를 내기 전에 점검할 연말정산 40+ 항목 체크리스트. 신용카드·연금저축·기부금·월세·인적공제 카테고리별 점검표 형식으로 빠르게 확인.",
  path: "/year-end-tax-checklist",
  ogType: "article",
  publishedTime: "2026-01-10",

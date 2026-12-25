@@ -20,7 +20,7 @@ describe("/calc/vacation-pay 검색 설명", () => {
     expect(d).toContain(`연봉 4,800만원·미사용 연차 10일이면 연차수당은 세전 약 ${manwon(r.grossPay)}만원, 세후 약 ${manwon(r.net)}만원입니다.`);
     // 2027 요율 손 계산: 세전 1,531,100원 − 세금 214,751원 − 보험료 153,029원 = 1,163,320원 (2026 요율은 1,166,865원)
     expect([manwon(r.grossPay), manwon(r.net)]).toEqual(["153", "116"]);
-    expect(d).toContain("2026년 세법 적용."); // tax-constants-allow.json 연도 고정 메모와 같은 문구
+    expect(d).toContain("2027년 요율 적용."); // 4대보험은 현행 요율 포인터를 따른다
     expect(String(vacationMeta.openGraph?.description)).toBe(d);
   });
 });
