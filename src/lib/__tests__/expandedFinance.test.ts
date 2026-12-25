@@ -139,6 +139,13 @@ describe("확장 금융 계산기 51종", () => {
     expect(run("loan-term-extension-cost").primary.value).toBeGreaterThan(0);
   });
 
+  it("기간 연장 이자와 세후 이자 비교는 손으로 계산한 금액이다 (표의 두 사례는 0원이라 식이 틀려도 통과한다)", () => {
+    // 100만원·월 1%: 1개월 이자 10,000원. 2개월 월납입 = 10,000 ÷ (1 − 1.01^-2) = 507,512.44원 → 이자 15,024.88원, 차이 5,024.88원
+    expect(run("loan-term-extension-cost", { p: 1000000, rate: 12, old: 1, next: 2 }).primary.value).toBe(5025);
+    // 1,000만원·12개월·15.4% 과세: 4% → 338,400원, 5% → 423,000원, 차이 84,600원
+    expect(run("savings-tax-rate-compare", { p: 10000000, months: 12, a: 4, ta: 15.4, b: 5, tb: 15.4 }).primary.value).toBe(84600);
+  });
+
   it("선취 수수료 유효금리는 동일 현금흐름으로 알려진 월 1%를 역산한다", () => {
     // One month: 1,000,000 received and 1,010,000 repaid -> monthly 1%; (1.01^12-1)*100 = 12.6825%.
     const output = run("loan-cashflow-effective-rate", { p: 1100000, fee: 100000, pay: 1010000, months: 1 });

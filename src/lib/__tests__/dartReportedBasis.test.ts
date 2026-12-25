@@ -5,8 +5,10 @@
 //     '공식 수치' 라벨은 수기·공시 기준(reported)에만, 급여총액÷인원 산정치(computed)는 산정치 라벨.
 //  2. 랭킹 모수 = 두 집계 방식 괴리 10% 이하 (종전 V4 플래그 30%).
 //  3. 광고 위 카드 높이 불변 가드 — 주입 카드는 인라인 병기 없음, 이력 표 게이트 통과,
-//     TOP100 신규 진입사 배지 억제(10/6 이후 해제), 업종 랭킹 도선 유지.
+//     TOP100 신규 진입사 배지 억제(해제 조건은 dartReport.ts 의 dartTop100CardBadgeCorps 주석), 업종 랭킹 도선 유지.
 //  4. COMP-02 — 플래그 항목은 공시 기준값이 있을 때만 주입.
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -116,13 +118,13 @@ describe("회사 카드 — 산정 기준 라벨 (A19)", () => {
   it("H2 — reported·수기는 '공식 수치', computed 는 같은 길이 이하의 산정치 라벨", () => {
     const sample = injected.find((c) => c.disclosed!.basis === "reported")!;
     const html = renderToStaticMarkup(createElement(CompanyDisclosedSalary, { company: sample }));
-    expect(html).toContain("추정이 아닌 공식 수치");
+    const officialLabel = " 공시 기준 평균연봉 — 추정이 아닌 공식 수치";
+    const computedLabel = " 공시 기준 평균연봉 — 급여총액÷인원 산정치";
+    expect(html).toContain(officialLabel);
     const computed = { ...sample, disclosed: { ...sample.disclosed!, basis: "computed" as const } };
     const html2 = renderToStaticMarkup(createElement(CompanyDisclosedSalary, { company: computed }));
     expect(html2).not.toContain("공식 수치");
-    expect(html2).toContain("급여총액÷인원 산정치");
-    const officialLabel = " 공시 기준 평균연봉 — 추정이 아닌 공식 수치";
-    const computedLabel = " 공시 기준 평균연봉 — 급여총액÷인원 산정치";
+    expect(html2).toContain(computedLabel);
     expect(computedLabel.length).toBeLessThanOrEqual(officialLabel.length);
   });
 
@@ -271,6 +273,7 @@ describe("랭킹 모수 — 괴리 10% 초과 제외 (A19)", () => {
         expect(passesRankingDivergence(listedByName.get(row.nameKo)!)).toBe(true);
       }
     }
+    expect(topRaiseRows.length).toBe(100);
     for (const row of topRaiseRows) {
       expect(passesRankingDivergence(listedByName.get(row.nameKo)!)).toBe(true);
     }
@@ -312,8 +315,13 @@ describe("광고 위 카드 높이 불변 가드", () => {
   it("TOP100 카드 배지는 종전 기준에서도 TOP100 이던 corp 에만 (신규 진입사 억제)", () => {
     expect(dartTop100CardBadgeCorps.size).toBe(100);
     const entrants = dartTop100.filter((r) => !dartTop100CardBadgeCorps.has(r.corpCode));
-    // 새 기준으로 들어온 회사가 있고, 그중 회사 페이지 보유사는 카드 배지가 억제된다
-    expect(entrants.length).toBeGreaterThan(0);
+    // 새 기준으로 들어온 회사 가운데 회사 페이지가 있는 곳이 있다 — 가드가 빠지면 그 카드에 배지 줄이 생겨 광고가 내려간다
+    expect(entrants.filter((r) => r.companyId).length).toBeGreaterThan(0);
+    // 회사 페이지가 실제로 이 가드를 거쳐 배지를 넘긴다
+    const page = readFileSync(resolve(process.cwd(), "src/app/salary-db/[id]/page.tsx"), "utf8").replace(/\s+/g, " ");
+    expect(page).toContain(
+      "dartTop100.find( (r) => r.companyId === company.id && dartTop100CardBadgeCorps.has(r.corpCode) )",
+    );
   });
 
   it("업종 랭킹 도선(카드 링크 줄)은 순위 모수 강화와 무관하게 유지 — 업종 페이지 28종 존속", () => {
