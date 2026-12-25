@@ -502,11 +502,11 @@ export default function SkHynixBonusClient() {
             🧾 세금 상세 — 산정 총액 기준 공제 내역
           </summary>
           <div className="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2">
-            <DeductItem label="소득세" value={fmtManwon(calc.tax.incomeTaxDelta)} />
-            <DeductItem label="지방세" value={fmtManwon(calc.tax.localTaxDelta)} />
-            <DeductItem label="국민연금" value={fmtManwon(calc.tax.pensionDelta)} />
-            <DeductItem label="건강+요양" value={fmtManwon(calc.tax.healthDelta)} />
-            <DeductItem label="고용보험" value={fmtManwon(calc.tax.empInsDelta)} />
+            <DeductItem label="소득세" value={fmtEok(calc.tax.incomeTaxDelta)} />
+            <DeductItem label="지방세" value={fmtEok(calc.tax.localTaxDelta)} />
+            <DeductItem label="국민연금" value={fmtEok(calc.tax.pensionDelta)} />
+            <DeductItem label="건강+요양" value={fmtEok(calc.tax.healthDelta)} />
+            <DeductItem label="고용보험" value={fmtEok(calc.tax.empInsDelta)} />
           </div>
           <p className="mt-3 text-faint">
             * 산정 총액 {fmtEok(calc.totalGross)} 기준 세후 실수령 ={" "}

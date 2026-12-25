@@ -331,8 +331,9 @@ export default async function RegionDetailPage({
               </div>
               <p className="text-xs text-muted-blue dark:text-canvas-400 mb-1">경력 10년+</p>
               <p className="text-3xl font-black text-electric mb-3">
-                {region.salary.senior.avg.toLocaleString("ko-KR")}
-                <span className="text-sm font-bold text-muted-blue dark:text-canvas-400 ml-1">만원</span>
+                {/* 1억 이상(여의도)은 "1.2억원" */}
+                {(region.salary.senior.avg >= 10_000 ? region.salary.senior.avg / 10_000 : region.salary.senior.avg).toLocaleString("ko-KR")}
+                <span className="text-sm font-bold text-muted-blue dark:text-canvas-400 ml-1">{region.salary.senior.avg >= 10_000 ? "억원" : "만원"}</span>
               </p>
               <div className="text-xs text-muted-blue dark:text-canvas-400 space-y-1">
                 <div className="flex justify-between">

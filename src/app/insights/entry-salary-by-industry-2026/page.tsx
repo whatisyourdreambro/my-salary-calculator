@@ -3,6 +3,7 @@
 // 목적: 기자·블로거가 인용할 수 있는 1차 가공 데이터 리포트.
 // 인용 1건 = 백링크 1건 (docs/serp-strategy-2026.md 기둥 1).
 // 모든 수치는 빌드 시 자체 DB에서 집계 — 하드코딩 금지(데이터 갱신 시 자동 동기화).
+import { formatManwonShort } from "@/lib/manwonFormat";
 import { josa } from "@/lib/josa";
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -453,7 +454,7 @@ export default function EntrySalaryByIndustryReport() {
                         )}
                       </td>
                       <td className="py-3 px-2 text-right font-black text-navy tabular-nums">
-                        {row.avgSalaryManwon.toLocaleString("ko-KR")}만원
+                        {formatManwonShort(row.avgSalaryManwon)}
                       </td>
                       <td className="py-3 px-3 text-right text-muted-blue tabular-nums hidden sm:table-cell">
                         {row.fiscalYear}
@@ -476,8 +477,7 @@ export default function EntrySalaryByIndustryReport() {
                   </Link>{" "}
                   — 중위연봉{" "}
                   <strong className="text-navy">
-                    {job.officialStats!.medianAnnualManwon.toLocaleString("ko-KR")}
-                    만원
+                    {formatManwonShort(job.officialStats!.medianAnnualManwon)}
                   </strong>{" "}
                   <span className="text-[12px] text-faint-blue">
                     ({job.officialStats!.year},{" "}
