@@ -28,7 +28,7 @@ describe("회사별 성과급 한 표", () => {
   });
 
   it("세후는 계산기와 같은 함수로 셈한다 — 삼성 47% 와 SK하이닉스 2,964%", () => {
-    expect(html).toContain(`${Math.round(bonusNetAt60m(28_200_000) / 10_000).toLocaleString("ko-KR")}만원(47%)`);
+    expect(html).toContain(`${Math.round(bonusNetAt60m(28_200_000) / 10_000).toLocaleString("ko-KR")}만원<span class="text-xs font-normal text-muted-blue"> (47%)</span>`);
     expect(html).toContain(`${Math.round(bonusNetAt60m(88_920_000) / 10_000).toLocaleString("ko-KR")}만원`);
     expect(BONUS_CONVERT.map((row) => row.percent)).toEqual([100, 200, 300, 400, 500, 700, 1000]);
     expect(PAGE).toContain('id="bonus-convert"');

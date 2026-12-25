@@ -27,7 +27,7 @@ export default function InsightsLayout({
 }: {
   children: React.ReactNode;
   /** 병렬 라우트 @below — 그 리포트에서 마지막 광고 아래에 두는 표(성과급 리포트만, 나머지는 null) */
-  below?: React.ReactNode;
+  below: React.ReactNode;
 }) {
   return (
     <>

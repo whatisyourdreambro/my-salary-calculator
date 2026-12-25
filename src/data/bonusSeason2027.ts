@@ -89,8 +89,8 @@ export const BONUS_SEASON_ROWS: readonly BonusSeasonRow[] = [
   { group: "타결 뒤와 연말", companies: [["posco", "포스코"]], scheme: "타결금", rate: "격려금 350만원 + 타결금 220만원", paid: "11/28 가결", net: [["", 5700000]], status: "2027년 교섭 전", sourceLabel: "뉴시스 2026-11-29", sourceUrl: "https://v.daum.net/v/20261129145319894" },
   { group: "타결 뒤와 연말", companies: [["s-oil", "S-OIL"]], rate: "타결금·축하금 400%(기준은 기사에 없음)", paid: "11/30", net: { calc: "/calc/s-oil-bonus" }, status: "성과급 보도 전", sourceLabel: "아주경제 2026-12-02", sourceUrl: "https://www.ajunews.com/view/20261202165643139" },
   { group: "타결 뒤와 연말", companies: [["sk-innovation", "SK이노베이션"]], rate: "연말 격려금, 기본급의 200% 수준", paid: "12/15 보도", net: { calc: "/calc/sk-innovation-bonus" }, status: "경영성과급 협의 중(12/15)", sourceLabel: "뉴스웨이 2026-12-15", sourceUrl: "https://newsway.co.kr/news/view?ud=2026121516023853892" },
-  { group: "타결 뒤와 연말", companies: [["hd-hyundai-electric", "HD현대일렉트릭"]], rate: "약정임금(기본급+고정수당)의 1,195%", paid: "2025/12/31", net: "convert", status: "보도 전", sourceLabel: "뉴스1 2025-12-30", sourceUrl: "https://v.daum.net/v/20251230162234137" },
-  { group: "타결 뒤와 연말", companies: [["hd-hyundai-heavy", "HD현대중공업"]], rate: "기준임금의 638%(옛 미포 559%)", paid: "2025/12/31", net: { calc: "/calc/hd-hyundai-bonus" }, status: "2026년분 12/31 지급 예정", sourceLabel: "뉴스1 2025-12-30", sourceUrl: "https://v.daum.net/v/20251230163140503" },
+  { group: "타결 뒤와 연말", companies: [["hd-hyundai-electric", "HD현대일렉트릭"]], rate: "약정임금(기본급+고정수당)의 1,195%", paid: "2025년 12/31", net: "convert", status: "보도 전", sourceLabel: "뉴스1 2025-12-30", sourceUrl: "https://v.daum.net/v/20251230162234137" },
+  { group: "타결 뒤와 연말", companies: [["hd-hyundai-heavy", "HD현대중공업"]], rate: "기준임금의 638%(옛 미포 559%)", paid: "2025년 12/31", net: { calc: "/calc/hd-hyundai-bonus" }, status: "2026년분 12/31 지급 예정", sourceLabel: "뉴스1 2025-12-30", sourceUrl: "https://v.daum.net/v/20251230163140503" },
 ];
 
 /** 공공기관 — 알리오에 공시된 1인당 경영평가 성과급(원, 결산)과 재정경제부가 2026년 6월 19일에 낸 2025년도 경영평가 등급 */

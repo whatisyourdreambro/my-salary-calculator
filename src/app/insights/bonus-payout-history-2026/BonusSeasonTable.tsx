@@ -23,12 +23,28 @@ const TH = "py-2.5 px-3 font-bold";
 const TD = "py-2 px-3";
 const LINK = "underline decoration-canvas-200 underline-offset-2 transition hover:text-electric";
 
+/** 좁은 첫 칸에서 한 줄에 들어가지 않는 이름만 끊을 자리를 준다 */
+const BREAKS: Readonly<Record<string, readonly [string, string]>> = {
+  한화에어로스페이스: ["한화에어로", "스페이스"],
+  HDC현대산업개발: ["HDC현대", "산업개발"],
+};
+const breakable = (name: string) => (BREAKS[name] ? <>{BREAKS[name][0]}<wbr />{BREAKS[name][1]}</> : name);
+
 function NetCell({ net }: { net: BonusSeasonRow["net"] }) {
   if (net === "zero") return <>0원</>;
   if (net === "none") return <span className="font-normal text-faint-blue">기준 보도 없음</span>;
   if (net === "convert") return <a href="#bonus-convert" className={LINK}>환산표</a>;
   if ("calc" in net) return <Link href={net.calc} className={LINK}>계산기</Link>;
-  return <>{net.map(([label, gross]) => `${man(bonusNetAt60m(gross))}${label && `(${label})`}`).join(" · ")}</>;
+  return (
+    <>
+      {net.map(([label, gross]) => (
+        <span key={gross} className="block">
+          {man(bonusNetAt60m(gross))}
+          {label && <span className="text-xs font-normal text-muted-blue"> ({label})</span>}
+        </span>
+      ))}
+    </>
+  );
 }
 
 export default function BonusSeasonTable() {
@@ -48,13 +64,21 @@ export default function BonusSeasonTable() {
         ))}
       </ul>
       <div className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
-        <table className="ms-tight-table w-full text-sm min-w-[640px]">
+        {/* 휴대폰(폭 360~390)에서 옆으로 밀지 않고도 회사·비율·세후·받은 날까지 보이는 칸 너비 */}
+        <table className="ms-tight-table w-full min-w-[520px] table-fixed text-xs [word-break:keep-all] sm:text-sm">
+          <colgroup>
+            <col className="w-[98px] sm:w-[24%]" />
+            <col className="w-[116px] sm:w-[27%]" />
+            <col className="w-[84px] sm:w-[18%]" />
+            <col className="w-[62px] sm:w-[13%]" />
+            <col />
+          </colgroup>
           <thead>
             <tr className="border-b border-canvas-200 text-left text-xs text-faint-blue">
               <th className={TH}>회사</th>
               <th className={TH}>받은 비율(무엇의 %)</th>
-              <th className={TH}>받은 날(2026년)</th>
-              <th className={TH}>연봉 6,000만원이면 세후</th>
+              <th className={TH}>세후 (연봉 6,000만원)</th>
+              <th className={TH}>2026년 받은 날</th>
               <th className={TH}>2027년 발표</th>
             </tr>
           </thead>
@@ -67,15 +91,15 @@ export default function BonusSeasonTable() {
                 <tr key={row.companies[0][0] + (row.scheme ?? "")} className="border-b border-canvas-200/60 align-top">
                   <td className={`${TD} font-bold`}>
                     {row.companies.map(([id, name], i) => (
-                      <span key={id}>{i > 0 && "·"}<Link href={`/salary-db/${id}`} className={LINK}>{name}</Link></span>
+                      <span key={id}>{i > 0 && "·"}<Link href={`/salary-db/${id}`} className={LINK}>{breakable(name)}</Link></span>
                     ))}
                     {row.scheme && ` ${row.scheme}`}
                   </td>
                   <td className={TD}>{row.rate}</td>
+                  <td className={`${TD} font-black tabular-nums text-electric`}><NetCell net={row.net} /></td>
                   <td className={`${TD} tabular-nums`}>
                     <a href={row.sourceUrl} title={row.sourceLabel} target="_blank" rel="nofollow noopener noreferrer" className={LINK}>{row.paid}</a>
                   </td>
-                  <td className={`${TD} font-black tabular-nums text-electric`}><NetCell net={row.net} /></td>
                   <td className={`${TD} text-xs text-muted-blue`}>{row.status}</td>
                 </tr>
               ))}
