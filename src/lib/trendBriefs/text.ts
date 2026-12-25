@@ -18,11 +18,6 @@ export function visibleText(html: string): string {
     .trim();
 }
 
-/** 태그만 지운 텍스트 길이 기준(guideSpec keeperViolations 의 text) — 공백 정규화 */
-export function strippedText(html: string): string {
-  return html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-}
-
 /** 문자열의 UTF-8 바이트 수 */
 export function utf8Bytes(s: string): number {
   let n = 0;
@@ -76,11 +71,6 @@ export function containment(a: Set<number>, b: Set<number>): number {
     if (b.has(x)) hit++;
   });
   return hit / a.size;
-}
-
-/** 8-gram 포함률 — 브리프 텍스트 조각 중 출처 스냅숏에 있는 비율 */
-export function ngram8Containment(briefText: string, sourceText: string): number {
-  return containment(shingles(briefText, 8), shingles(sourceText, 8));
 }
 
 /** 제목 토큰 — 문장부호·기호로 자르고 2글자 이상만, 소문자 */

@@ -12,7 +12,6 @@ import {
   containment,
   guideSegments,
   longestCommonSubstring,
-  normalizeForShingles,
   shingles,
   titleJaccard,
   utf8Bytes,
@@ -210,13 +209,17 @@ export const GUIDESPEC_FORBIDDEN: readonly { id: string; re: RegExp }[] = [
   { id: "crypto-loss-carry-5y", re: /5년\s?이월\s?결손금|이월결손금\s?[:：]?\s?5년/g },
 ];
 
-/** 주제 금지 목록 — 제목·설명·리드·발표명·요약 문단에 건다 (본문 FAQ 의 곁가지 언급까지 막지 않도록) */
+/**
+ * 주제 금지 목록 — 제목·설명·리드·발표명·요약 문단에 건다 (본문 FAQ 의 곁가지 언급까지 막지 않도록)
+ * 두 글자 낱말(주가·대선·총선·여당·야당·지진)은 다른 말 안에서도 나온다: 사업'주가', 2'주가' 지나면, 우'대선'정, 참'여당'사자, 커'지진' 않습니다.
+ * 앞에 한글(주가는 숫자도)이 붙으면 적중으로 보지 않는다.
+ */
 export const TOPIC_DENYLIST: readonly { id: string; re: RegExp }[] = [
-  { id: "stocks-crypto-funds", re: /주가|종목 추천|코스피|코스닥|비트코인|가상자산|암호화폐|코인 투자|펀드 추천|ETF 추천/ },
+  { id: "stocks-crypto-funds", re: /(?:^|[^가-힣\d])주가|종목 추천|코스피|코스닥|비트코인|가상자산|암호화폐|코인 투자|펀드 추천|ETF 추천/ },
   { id: "price-forecast", re: /집값 전망|부동산 전망|가격 전망|오를까|내릴까|폭등|폭락/ },
-  { id: "politics", re: /선거|대선|총선|지방선거|여당|야당|국민의힘|더불어민주당|정쟁/ },
+  { id: "politics", re: /선거|(?:^|[^가-힣])(?:대선|총선|여당|야당)|조기\s?대선|국민의힘|더불어민주당|정쟁/ },
   { id: "celebrity-sports", re: /연예인|아이돌|배우 .{0,6}(?:결혼|열애)|야구|축구|올림픽|월드컵/ },
-  { id: "accident-crime-disaster", re: /사망|숨져|숨진|참사|살인|범죄|구속 기소|화재 사고|지진|태풍 피해|홍수 피해/ },
+  { id: "accident-crime-disaster", re: /사망|숨져|숨진|참사|살인|범죄|구속 기소|화재 사고|(?:^|[^가-힣])지진|대지진|태풍 피해|홍수 피해/ },
   { id: "health", re: /질병|감염병|코로나|독감|암 환자|의료 사고/ },
   { id: "lottery", re: /로또|복권 당첨/ },
   { id: "credit-score", re: /신용점수|신용등급|올크레딧|NICE지키미/ },
@@ -228,8 +231,8 @@ export const TOPIC_DENYLIST: readonly { id: string; re: RegExp }[] = [
 export const CANONICAL_RELEASE_RE =
   /최저임금.{0,12}(?:고시|결정|의결)|(?:보험료율|요율).{0,8}(?:결정|고시|확정)|봉급표|보수표|기준소득월액.{0,8}(?:상한|하한)|구직급여.{0,8}상한액|기준금리.{0,6}(?:결정|인상|인하|동결)/;
 
-/** '확정' 의 부정·미래 문맥 — 이 표현은 허용 */
-const CONFIRM_NEGATION_RE = /미확정|확정되지|확정\s?전|확정\s?아님|확정이 아닌|확정되면|확정될|확정\s?시|확정\s?후|확정\s?여부|확정\s?예정|확정하지/g;
+/** '확정' 의 부정·미래 문맥과 제도 이름(확정급여·확정기여형 퇴직연금, 확정신고, 확정일자) — 이 표현은 허용 */
+const CONFIRM_NEGATION_RE = /확정\s?(?:급여|기여|신고|일자)|미확정|확정되지|확정\s?전|확정\s?아님|확정이 아닌|확정되면|확정될|확정\s?시|확정\s?후|확정\s?여부|확정\s?예정|확정하지/g;
 
 /** verify-tax-constants.mjs 의 PATTERNS 를 읽는다 — guideSpec.test.ts verifyTaxPatterns 와 같은 파서 */
 export function parseVerifyTaxPatterns(scriptText: string): TaxPattern[] {
@@ -366,7 +369,8 @@ const DATE_SPANS: readonly RegExp[] = [
   /\d{1,2}월\s?\d{1,2}일/g,
   /(?:19|20)\d{2}\s?년(?:도)?/g,
   /(?:19|20)\d{2}(?=\s?(?:귀속|년|상반기|하반기|회계연도|예산|이직자|적용|기준))/g,
-  /\b(?:19|20)\d{2}\b(?![,.]?\d)/g,
+  // 단위 없는 네 자리 연도만 — '2000만원'·'2000명' 은 숫자이므로 지우지 않는다
+  /\b(?:19|20)\d{2}\b(?![,.]?\d|\s?(?:조|억|만)\s?원|\s?원(?!천)|(?:조|억|만|천|%|명|곳|건|개|배|시간|일|세))/g,
   /\d{1,2}월/g,
 ];
 const ORDINAL_SPANS: readonly RegExp[] = [
@@ -374,9 +378,10 @@ const ORDINAL_SPANS: readonly RegExp[] = [
   /§\s?\d+(?:의\s?\d+)?/g,
   /\d+\s?(?:차|번째|째|호봉|급|분기|단계|등급)/g,
   /\d+\s?대\s?(?:보험|사회보험)/g,
-  /\d+\s?(?:조|항)(?:의\s?\d+)?(?=\s|[,.)]|$)/g,
+  // 조항 번호 '50조 1항' — 금액 '30조 원'·'8조 5천억원' 은 뺀다
+  /\d+\s?(?:조(?!\s?(?:원|규모|[\d,]+\s?(?:천|억|만)))|항)(?:의\s?\d+)?(?=\s|[,.)]|$)/g,
 ];
-const NUM_TOKEN_RE = /\d+(?:,\d{3})*(?:\.\d+)?(?:\s?(?:%p|%포인트|%|만\s?원|억\s?원|천\s?원|원|만|억|배|명|곳|건|개월|년|일|시간|세|개|달))?/g;
+const NUM_TOKEN_RE = /\d+(?:,\d{3})*(?:\.\d+)?(?:\s?(?:%p|%포인트|%|만\s?원|조\s?원|억\s?원|천\s?원|원|만|조|억|배|명|곳|건|개월|년|일|시간|세|개|달))?/g;
 
 /** 날짜·서수·조항 번호를 지운 뒤의 숫자 토큰 (공백 제거 정규화) */
 export function numericTokens(text: string): string[] {
@@ -525,7 +530,6 @@ export const RULE_IDS = [
   "similarity-source",
   "similarity-headline",
 ] as const;
-export type RuleId = (typeof RULE_IDS)[number];
 
 export function runRules(input: TrendBriefDraft, ctx: RuleContext): RuleResult[] {
   const out: RuleResult[] = [];
@@ -564,7 +568,7 @@ export function runRules(input: TrendBriefDraft, ctx: RuleContext): RuleResult[]
       cluster: d.cluster,
       primaryUrl: primary?.url,
       primarySha: primary?.sha256,
-      // render --write 가 원장에 이 브리프를 먼저 올려 두므로 자기 자신은 센다(같은 slug 재사용은 render·slug 규칙이 막는다)
+      // render --write 가 원장에 이 브리프를 먼저 올려 두므로 자기 자신은 원장에서 빼고 센다(같은 slug 재사용은 render·slug 규칙이 막는다)
       slug: d.slug,
     });
     if (ctx.updateOf) out.push(r("caps", true, "--update: 기존 글 수정(신규 URL 아님)"));
@@ -1180,6 +1184,3 @@ export function fixtureCase(
 export function headlineShingles15(title: string): number[] {
   return [...shingles(title, 15)];
 }
-
-/** 정규화 텍스트 (외부 도구용 재노출) */
-export { normalizeForShingles };
