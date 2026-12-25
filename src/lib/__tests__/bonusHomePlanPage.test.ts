@@ -31,8 +31,8 @@ const aboveAd = (html: string) => {
   return html.slice(0, i);
 };
 
-// 기하(높이·줄 수)에 영향을 주는 클래스만 남긴다 — 색·테두리 색·커서는 무시. 숨김·칸 합치기도 줄 수를 바꾼다
-const GEOMETRY = /^(?:(?:sm|md|lg|xl):)?(?:hidden$|col-span-|row-span-|h-|min-h-|max-h-|mt-|mb-|my-|pt-|pb-|py-|p-|space-y-|gap-|grid|grid-cols-|flex|block|inline|truncate|line-clamp-|text-(?:xs|sm|base|lg|xl|2xl|3xl|\[)|leading-|overflow-|rounded-)/;
+// 기하(높이·줄 수)에 영향을 주는 클래스만 남긴다 — 색·테두리 색·커서는 무시. 숨김·칸 합치기도 줄 수를 바꾸고, 테두리 두께도 높이다
+const GEOMETRY = /^(?:(?:sm|md|lg|xl):)?(?:hidden$|border(?:-[tby])?(?:-\d)?$|col-span-|row-span-|h-|min-h-|max-h-|mt-|mb-|my-|pt-|pb-|py-|p-|space-y-|gap-|grid|grid-cols-|flex|block|inline|truncate|line-clamp-|text-(?:xs|sm|base|lg|xl|2xl|3xl|\[)|leading-|overflow-|rounded-)/;
 function geometry(html: string): string[] {
   const out: string[] = [];
   for (const m of html.matchAll(/<(\w+)([^>]*)>/g)) {
@@ -79,6 +79,7 @@ describe("광고 순서 = /calc/pension-hike-2027", () => {
     expect([...idx].sort((a, b) => a - b)).toEqual(idx);
     const html = render();
     const pos = ["bhp-company", "구매 가능 시점", AD_MARK, "bhp-op-title", "bhp-region-title"].map((t) => html.indexOf(t));
+    for (const i of pos) expect(i).toBeGreaterThan(-1); // 첫 항목이 사라지면 -1 이라 정렬 검사만으로는 통과한다
     expect([...pos].sort((a, b) => a - b)).toEqual(pos);
   });
 });
@@ -95,6 +96,7 @@ describe("광고 위 고정 높이", () => {
   it("광고 위의 글자 요소는 모두 고정 높이 + truncate/line-clamp", () => {
     for (const st of STATES) {
       const html = aboveAd(render(st));
+      let seen = 0;
       for (const m of html.matchAll(/<(p|label|div|span|button|h\d)([^>]*)>([^<]+)</g)) {
         const [, tag, attrs, text] = m;
         if (!text.trim()) continue;
@@ -102,7 +104,9 @@ describe("광고 위 고정 높이", () => {
         if (/\babsolute\b/.test(cls)) continue;
         expect(cls, `${tag} "${text}"`).toMatch(/(?:^|\s)h-\d/);
         expect(cls, `${tag} "${text}"`).toMatch(/(?:^|\s)(?:truncate|line-clamp-\d)/);
+        seen++;
       }
+      expect(seen, JSON.stringify(st)).toBeGreaterThan(10); // 글자를 하나도 못 찾아 검사가 비는 것을 막는다
     }
   });
   it("입력 6칸·시나리오 4칸은 회사가 바뀌어도 그대로(직접 입력 회사는 시나리오 비활성)", () => {

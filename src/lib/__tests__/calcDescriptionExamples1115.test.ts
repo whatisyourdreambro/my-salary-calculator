@@ -20,12 +20,12 @@ describe("/calc/vacation-pay 검색 설명", () => {
     const d = String(vacationMeta.description);
     expect(d).toContain(`연봉 4,800만원·미사용 연차 10일이면 연차수당은 세전 약 ${manwon(r.grossPay)}만원, 세후 약 ${manwon(r.net)}만원입니다.`);
     // 손 계산: 48,000,000 ÷ 12 ÷ 209 × 8 × 10일 = 1,531,100원. 과표 15% 구간, 근로소득공제 5%, 세액공제는 한도 66만원에 걸려 그대로다.
-    //   2026 요율 — 보험료 9.71738% = 148,778원, 소득세 195,865 + 지방세 19,586 → 세후 1,166,871원 (117만)
+    //   2026 요율 — 보험료 9.71738% = 148,783원, 소득세 195,865 + 지방세 19,587 → 세후 1,166,865원 (117만)
     //   2027 요율 — 보험료 9.99471%(고용 0.9%) = 153,029원, 195,228 + 19,523 → 세후 1,163,320원 (116만, 고용보험이 1.0% 여도 116만)
     expect([manwon(r.grossPay), manwon(r.net)]).toEqual(["153", { 2026: "117", 2027: "116" }[CURRENT_RATES_YEAR]]);
-    // 금액은 현행 요율로 계산되므로 설명의 연도도 같은 해여야 한다 — 요율만 2027 로 바꾸면 여기서 걸린다.
+    // 금액은 현행 요율로 계산되므로 설명의 연도도 같은 해여야 한다 — 요율만 2027 로 바꾸면 여기서 걸린다(2027 문구는 1월 전환 때 쓸 글).
     // 고칠 곳: vacation-pay/page.tsx 설명, tax-constants-allow.json 메모, docs/gsc-sniping-log.md 기록
-    expect(d).toMatch(new RegExp(`${CURRENT_RATES_YEAR}년 (?:세법|요율) 적용\\.`));
+    expect(d).toContain({ 2026: "2026년 세법 적용.", 2027: "2027년 요율 적용." }[CURRENT_RATES_YEAR]);
     expect(String(vacationMeta.openGraph?.description)).toBe(d);
   });
 });
