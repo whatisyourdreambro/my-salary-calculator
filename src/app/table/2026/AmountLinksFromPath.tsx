@@ -1,6 +1,6 @@
 "use client";
 
-// 월급·연봉 표 맨 끝의 금액별 상세 쪽 링크 (INDEXING-04 — 운영자 승인 링크표, 2026-12-25).
+// 월급·연봉 표 맨 끝의 금액별 상세 쪽 링크 (INDEXING-04, 2026-12-25).
 // ★ 배치: table/2026/layout.tsx 의 모든 광고·공유·비교 상자 뒤에만 둔다. layout 에는 params 가 없어 경로로 고른다
 //   (SalaryTableNextStepsFromPath 와 같은 방식 — usePathname 은 서버 렌더에서도 동작해 정적 HTML 에 링크가 그대로 들어간다).
 // 제목에는 연도를 쓰지 않는다: 상세 쪽은 현행 요율(CURRENT_RATES_YEAR)을 따라 1/1 뒤 2027 로 바뀐다.

@@ -253,7 +253,7 @@ export const hubs: Hub[] = [
           { label: "건강보험료 계산기", href: "/health-insurance-fee-2026", desc: "직장/지역 가입자별 본인 부담" },
           { label: "자동차세 계산기", href: "/auto-tax-2026", desc: "6·12월 분납·연납 5% 공제" },
           { label: "2026 세율표", href: "/tax-rates-2026", desc: "소득세·4대보험 요율 정리" },
-          { label: "2026 세법 개정", href: "/tax-changes-2026", desc: "올해 바뀐 세법 핵심" },
+          { label: "2026 세법 개정", href: "/tax-changes-2026", desc: "바뀐 세법 핵심" },
         ],
       },
       {

@@ -43,7 +43,7 @@ const destinations: Record<string, Omit<TopicLink, 'href'>> = {
   '/year-end-tax': { title: '연말정산 환급금 계산기', description: '총급여와 카드·연금계좌·기부금을 넣어 예상 환급액이나 추가 납부액을 계산하세요.' },
   '/calc/dependent-check': { title: '부양가족 인적공제 판정기', description: '부모님·형제자매가 기본공제 150만원 대상인지 나이·소득·동거 기준으로 확인하세요.' },
   // 2026-11-15 SEASONA(감사 lib ideas[3]) — 이번 연말정산 시즌 목적지.
-  '/year-end-tax-checklist': { title: '연말정산 체크리스트', description: '12월 31일 전에 챙길 공제 항목을 신용카드·연금저축·기부금·월세 등 분야별로 점검하세요.' },
+  '/year-end-tax-checklist': { title: '연말정산 체크리스트', description: '공제 항목을 신용카드·연금저축·기부금·월세 등 분야별로 점검하세요.' },
   '/social-insurance-rates-2027': { title: '2027 4대보험 요율표', description: '국민연금 10.0%(근로자 5.0%) 등 2027년 요율로 월급에서 빠지는 보험료를 확인하세요.' },
   '/table/2027/monthly': { title: '2027 월급 실수령액 표', description: '2027년 국민연금 요율 인상을 반영한 월급 구간별 세후 수령액을 미리 확인하세요.' },
   // 2026-11-15 SEASONA(감사 app-tools-fun ideas[3]) — 일반 성과급 세금 계산기에서 회사별 계산기로.
