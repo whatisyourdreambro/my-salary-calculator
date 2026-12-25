@@ -80,7 +80,7 @@ function run(argv) {
   return { code, stdout: out.join(""), stderr: err.join("") };
 }
 
-test("fixed 9 samples (spec) each with a seo-int +10% budget; ENFORCE only names known families", () => {
+test("fixed 9 samples (spec) each with a +10% budget; guides, salary-db and duplicate props are enforced", () => {
   assert.deepEqual(
     SAMPLES.map((s) => s.page),
     [
@@ -100,8 +100,8 @@ test("fixed 9 samples (spec) each with a seo-int +10% budget; ENFORCE only names
     assert.ok(Number.isInteger(b.htmlBr) && b.htmlBr > 1000, page);
     assert.ok(Number.isInteger(b.rscBr) && b.rscBr > 1000, page);
   }
-  const families = new Set(SAMPLES.map((s) => s.family));
-  assert.ok(ENFORCE.families.every((f) => families.has(f)));
+  // WP-08·09 (2026-12-25): layout 맵을 병렬 라우트로 나눈 뒤 강제로 바꿨다 — 되돌리면 맵이 다시 모든 쪽에 실려도 통과한다
+  assert.deepEqual(ENFORCE, { families: ["guides", "salary-db"], duplicateProps: true });
   assert.equal(DUP_MIN_BYTES, 2048);
   const pkg = JSON.parse(fs.readFileSync(path.join(REPO, "package.json"), "utf8"));
   assert.equal(pkg.scripts["verify:payload"], "node scripts/payload-budget.mjs --next .next");
@@ -147,12 +147,13 @@ test("rule 2: same ref + identical ≥2KB props on 2+ different samples → one 
   assert.equal(duplicateProps([row("a", flight({ map: SMALL })), row("b", flight({ map: SMALL }))]).length, 0);
 });
 
-test("rule 1: over budget → WARN in report mode (exit 0), FAIL only for enforced families (exit 1)", () => {
+test("rule 1: over budget → WARN for families that are not enforced, FAIL for enforced ones", () => {
   const rows = [
     { page: "guides/nurse-salary", family: "guides", htmlBr: BUDGETS["guides/nurse-salary"].htmlBr + 1, rscBr: 10 },
     { page: "index", family: "home", htmlBr: 10, rscBr: 10 },
   ];
-  const report = budgetVerdicts(rows);
+  const REPORT_ONLY = { families: [], duplicateProps: false };
+  const report = budgetVerdicts(rows, { enforce: REPORT_ONLY });
   assert.equal(report[0].over.length, 1);
   assert.equal(report[0].over[0].what, "htmlBr");
   assert.equal(report[0].enforced, false);
@@ -161,24 +162,34 @@ test("rule 1: over budget → WARN in report mode (exit 0), FAIL only for enforc
   assert.deepEqual(rsc.over.map((o) => o.what), ["rscBr"]);
   assert.deepEqual(unknown.over.map((o) => o.what), ["budget"], "상한이 없는 표본은 통과가 아니라 지적한다");
   assert.equal(budgetVerdicts(rows, { enforce: { families: ["guides"], duplicateProps: false } })[0].enforced, true);
+  assert.equal(budgetVerdicts(rows)[0].enforced, true, "guides 는 기본으로 강제");
+  assert.equal(budgetVerdicts(rows)[1].enforced, false, "홈은 경고만");
 });
 
-test("CLI: report mode exits 0 with warnings; --enforce turns the same findings into exit 1; errors exit 1", () => {
+test("CLI: a shared layout map fails by default; families outside --enforce only warn; errors exit 1", () => {
   const ok = makeNext("ok");
-  const r = run(["--next", ok]);
+  // 같은 맵이 모든 쪽에 실린 빌드(전환 전 모양)는 인자 없이도 실패한다
+  const shared = run(["--next", ok]);
+  assert.equal(shared.code, 1);
+  assert.match(shared.stdout, /\[verify:payload\] 강제: guides,salary-db,dup · 빌드 1 · 강제 위반·오류 1 · 경고 0 → exit 1/);
+  // 쪽마다 자기 몫만 실은 빌드는 통과한다
+  const own = makeNext("own", { rsc: (s) => flight({ map: { ...BIG_MAP, page: s.page } }) });
+  assert.equal(run(["--next", own]).code, 0);
+
+  const r = run(["--next", ok, "--enforce", "calc"]);
   assert.equal(r.code, 0, r.stderr);
   assert.match(r.stdout, /규칙 ② 쪽 간 중복 props.*— 1건\(보고\)/);
   assert.match(r.stdout, /\| 50442#default \| src\/components\/GuideSupplement\.tsx \| map,maxWidth \|/);
-  assert.match(r.stdout, /\[verify:payload\] 보고 모드 · 빌드 1 · 강제 위반·오류 0 · 경고 1 → exit 0/);
+  assert.match(r.stdout, /\[verify:payload\] 강제: calc · 빌드 1 · 강제 위반·오류 0 · 경고 1 → exit 0/);
   assert.equal((r.stdout.match(/\| OK \|/g) ?? []).length, 9);
 
   assert.equal(run(["--next", ok, "--enforce", "dup"]).code, 1);
   assert.equal(run(["--next", ok, "--enforce", "guides"]).code, 0, "크기 안이면 강제여도 통과");
 
-  // 가이드 HTML 을 예산보다 크게(난수 base64 라 brotli 로 거의 줄지 않는다 — 약 80KB > 상한 약 47KB)
+  // 가이드 HTML 을 예산보다 크게(난수 base64 라 brotli 로 거의 줄지 않는다 — 약 80KB > 상한 약 32KB)
   const noise = crypto.randomBytes(80_000).toString("base64");
   const bigGuide = makeNext("big", { html: (s) => (s.family === "guides" ? `<html><body>${noise}</body></html>` : "<html></html>") });
-  const warn = run(["--next", bigGuide]);
+  const warn = run(["--next", bigGuide, "--enforce", "calc"]);
   assert.equal(warn.code, 0);
   assert.match(warn.stdout, /\| guides\/nurse-salary \|.*\| WARN HTML br \+\d+\.\d%/);
   const fail = run(["--next", bigGuide, "--enforce", "guides"]);

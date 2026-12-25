@@ -2,7 +2,7 @@
 // 사이트 색인 — 후보를 기존 가이드·정적 페이지에 연결한다(읽기 전용, 저장소 파일만).
 //   · 한국어 가이드 카드: src/lib/guidesMeta.generated.ts 의 'guideCards: GuideCardMeta[] = ' 뒤 배열을
 //     그대로 JSON.parse(코드젠 산출물이라 순수 JSON). lang === "ko" 만.
-//   · 정적 라우트: src/app 아래 page.tsx. [동적]·(그룹)·_비공개·api·en 폴더는 건너뛴다.
+//   · 정적 라우트: src/app 아래 page.tsx. [동적]·(그룹)·@병렬 라우트·_비공개·api·en 폴더는 건너뛴다.
 //   · 정적 제목: page.tsx → 같은 폴더 layout.tsx 순으로 metadata 선언의 title(없으면 buildToolMetadata 의 name)을 읽는다.
 //     상수·도우미 함수 인자의 글자까지 따라가고 ${계산값} 은 비운다. 본문 카드의 title 은 절대 쓰지 않는다(없으면 빈 제목).
 //   · 유사도: 한글·영숫자만 남긴 문자 바이그램 Jaccard. 후보마다 가이드 상위 3·페이지 상위 3.
@@ -18,7 +18,7 @@ const put = (arr, ...vals) => {
 };
 
 const GUIDE_MARK = "guideCards: GuideCardMeta[] = ";
-const SKIP_DIR = /^(\[|\(|_|api$|en$|node_modules$)/;
+const SKIP_DIR = /^(\[|\(|@|_|api$|en$|node_modules$)/;
 const META_RE = /^export\s+(?:const|(?:async\s+)?function)\s+(?:metadata|generateMetadata)\b/m;
 const LITERAL_RE = /"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
 
