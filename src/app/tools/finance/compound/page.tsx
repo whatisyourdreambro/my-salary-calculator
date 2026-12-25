@@ -71,14 +71,14 @@ export default function CompoundCalculatorPage() {
  <motion.div key={r.finalBalance} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
  className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
  <div className="bg-primary px-4 py-8 sm:px-8 text-center">
- <p className="text-navy/70 text-xs font-black uppercase tracking-widest mb-2">{years}년 후 최종 자산</p>
+ <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">{years}년 후 최종 자산</p>
  <p className="text-3xl min-[360px]:text-4xl sm:text-5xl font-black text-navy tracking-tight">{fmt(r.finalBalance)}<span className="text-2xl ml-1">원</span></p>
  <div className="flex justify-center gap-2 min-[360px]:gap-3 sm:gap-8 mt-5 pt-5 border-t border-white/20">
- <div className="text-center"><p className="text-navy/60 text-xs mb-1">총 납입원금</p><p className="text-xs min-[380px]:text-sm sm:text-base text-navy font-black">{fmt(r.totalPrincipal)}원</p></div>
+ <div className="text-center"><p className="text-muted-blue text-xs mb-1">총 납입원금</p><p className="text-xs min-[380px]:text-sm sm:text-base text-navy font-black">{fmt(r.totalPrincipal)}원</p></div>
  <div className="w-px bg-white/20" />
- <div className="text-center"><p className="text-navy/60 text-xs mb-1">이자·수익</p><p className="text-xs min-[380px]:text-sm sm:text-base text-navy font-black">{fmt(r.totalInterest)}원</p></div>
+ <div className="text-center"><p className="text-muted-blue text-xs mb-1">이자·수익</p><p className="text-xs min-[380px]:text-sm sm:text-base text-navy font-black">{fmt(r.totalInterest)}원</p></div>
  <div className="w-px bg-white/20" />
- <div className="text-center"><p className="text-navy/60 text-xs mb-1">수익 배율</p><p className="text-xs min-[380px]:text-sm sm:text-base text-navy font-black">{ratios.multiplier === null ? "—" : `${ratios.multiplier.toFixed(2)}배`}</p></div>
+ <div className="text-center"><p className="text-muted-blue text-xs mb-1">수익 배율</p><p className="text-xs min-[380px]:text-sm sm:text-base text-navy font-black">{ratios.multiplier === null ? "—" : `${ratios.multiplier.toFixed(2)}배`}</p></div>
  </div>
  </div>
  <div className="bg-white p-6">

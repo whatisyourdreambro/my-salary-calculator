@@ -101,6 +101,18 @@ const config = {
           foreground: semantic("primary-foreground"),
         },
 
+        // 사이트 고유 이름 electric. 진한 기본값(.bg-electric·.text-electric 등)은 globals.css 가 정하고, 여기서는 옅은 배경·테두리·
+        // 초점 고리(bg-electric/10, border-electric-20, focus:ring-electric/50 …)를 만든다. 2026-12-25 까지는 이 색이 없어서
+        // 약 300곳의 클래스가 빌드 CSS 에 생기지 않았다(색이 조용히 빠졌다). 새 이름을 쓰면 deadClassNames.test.ts 가 확인한다.
+        electric: {
+          DEFAULT: semantic("primary"),
+          5: "hsl(var(--primary) / 0.05)",
+          10: "hsl(var(--primary) / 0.1)",
+          15: "hsl(var(--primary) / 0.15)",
+          20: "hsl(var(--primary) / 0.2)",
+          30: "hsl(var(--primary) / 0.3)",
+        },
+
         // Legacy names now follow semantic text/border tokens; numbered shades stay fixed.
         faint: "hsl(var(--content-muted, var(--muted-foreground)) / <alpha-value>)",
         canvas: {
@@ -163,6 +175,13 @@ const config = {
         },
         success: { DEFAULT: semantic("success"), foreground: semantic("success-foreground") },
         warning: { DEFAULT: semantic("warning"), foreground: semantic("warning-foreground") },
+      },
+
+      // 바탕으로만 쓰는 이름. bg-navy 는 복사 알림·홈 화면 추가 안내처럼 어두운 화면과 밝은 화면 모두에서 흰 글자를 받치는 남색이다.
+      // text-navy 는 테마에 따라 바뀌는 글자색(globals.css)이라 colors 에 넣지 않는다.
+      backgroundColor: {
+        navy: "hsl(221 52% 19% / <alpha-value>)",
+        "faint-blue": "hsl(var(--muted-foreground) / <alpha-value>)",
       },
 
       borderRadius: {

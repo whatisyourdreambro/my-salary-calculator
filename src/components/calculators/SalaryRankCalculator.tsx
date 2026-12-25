@@ -78,7 +78,7 @@ export default function SalaryRankCalculator() {
     <div className="w-full max-w-5xl mx-auto">
       {/* Header */}
       <div className="text-center mb-12">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-primary/80/20 border border-primary/30 mb-6 shadow-[0_0_30px_rgba(234,179,8,0.2)]">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-primary/20 border border-primary/30 mb-6 shadow-[0_0_30px_rgba(234,179,8,0.2)]">
           <Crown className="w-8 h-8 text-primary" />
         </div>
         <h2 className="text-4xl md:text-5xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary/50 to-primary/80 mb-4 tracking-tight">
@@ -223,7 +223,7 @@ export default function SalaryRankCalculator() {
                         {result.name}
                       </h3>
                     </div>
-                    <div className="w-16 h-10 bg-canvas-dark/50 rounded-lg border border-white/10 flex items-center justify-center">
+                    <div className="w-16 h-10 bg-secondary/50 rounded-lg border border-white/10 flex items-center justify-center">
                       <div className="w-10 h-6 bg-gradient-to-br from-primary to-primary/80 rounded opacity-80" />
                     </div>
                   </div>

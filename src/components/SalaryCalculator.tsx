@@ -478,7 +478,7 @@ export default function SalaryCalculator() {
  <button
  onClick={handleCalculateClick}
  aria-describedby={invalidAttempt && !inputsValid ? "salary-invalid-hint" : undefined}
- className="w-full h-13 py-3.5 bg-primary rounded-2xl text-base font-black hover:bg-primary/90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-md"
+ className="w-full py-3.5 bg-primary rounded-2xl text-base font-black hover:bg-primary/90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-md"
  >
  <Zap size={18} className="text-white" />
  <span className="text-white">결과 확인하기</span>

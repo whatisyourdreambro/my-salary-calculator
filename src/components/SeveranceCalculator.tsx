@@ -34,12 +34,12 @@ const Accordion = ({
  return (
  <div className="border border-border rounded-lg overflow-hidden">
  {/* 접근성 표준 패턴: 헤딩이 버튼을 감싸야 함 (button 안 heading 금지) */}
- <h3 className="text-md font-semibold">
+ <h3 className="font-semibold">
  <button
  type="button"
  onClick={() => setIsOpen(!isOpen)}
  aria-expanded={isOpen}
- className="w-full flex justify-between items-center p-4 bg-card hover:bg-secondary/50 transition-colors text-md font-semibold"
+ className="w-full flex justify-between items-center p-4 bg-card hover:bg-secondary/50 transition-colors font-semibold"
  >
  <span>{title}</span>
  <ChevronDown
@@ -281,11 +281,11 @@ export default function SeveranceCalculator() {
  </div>
  <div className="space-y-3">
  <div className="flex justify-between items-baseline">
- <span className="text-md font-semibold text-muted-foreground">세전 퇴직금</span>
+ <span className="font-semibold text-muted-foreground">세전 퇴직금</span>
  <p className="text-xl sm:text-2xl font-bold text-foreground"><CountUp end={result.estimatedSeverancePay} separator="," /> 원</p>
  </div>
  <div className="flex justify-between items-baseline">
- <span className="text-md font-semibold text-destructive">퇴직 소득세</span>
+ <span className="font-semibold text-destructive">퇴직 소득세</span>
  <p className="text-xl sm:text-2xl font-bold text-destructive">- <CountUp end={result.incomeTax + result.localTax} separator="," /> 원</p>
  </div>
  </div>

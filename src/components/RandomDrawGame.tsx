@@ -441,7 +441,7 @@ export default function RandomDrawGame() {
  <motion.div
  initial={{ opacity: 0, y: 20 }}
  animate={{ opacity: 1, y: 0 }}
- className="bg-electric/40 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl relative overflow-hidden"
+ className="bg-card/60 backdrop-blur-xl border border-border rounded-3xl p-8 shadow-2xl relative overflow-hidden"
  >
  {/* Background Glow */}
  <div className="absolute -top-20 -left-20 w-64 h-64 bg-primary/30 rounded-full blur-3xl pointer-events-none" />
@@ -598,8 +598,8 @@ export default function RandomDrawGame() {
  />
 
  {/* Live Leaderboard — 판 높이 안에서만(max-h). 판이 휴대폰·태블릿 폭에서 낮아져 당첨자가 많으면 상자가 판 아래 광고 위로 넘쳤다(pointer-events-none 이라 탭이 광고로 감) */}
- <div className="absolute top-24 right-2 sm:right-6 w-40 sm:w-80 max-h-[calc(100%_-_7rem)] overflow-hidden bg-electric/80 backdrop-blur-xl border border-white/10 rounded-2xl p-3 sm:p-6 pointer-events-none shadow-2xl">
- <h3 className="text-navy font-black mb-2 sm:mb-4 flex items-center gap-2 text-sm sm:text-lg">
+ <div className="absolute top-24 right-2 sm:right-6 w-40 sm:w-80 max-h-[calc(100%_-_7rem)] overflow-hidden bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-2xl p-3 sm:p-6 pointer-events-none shadow-2xl">
+ <h3 className="text-white font-black mb-2 sm:mb-4 flex items-center gap-2 text-sm sm:text-lg">
  <Trophy className="w-5 h-5" /> 실시간 순위
  </h3>
  <div aria-live="polite" className="space-y-2 max-h-[500px] overflow-hidden">
@@ -625,7 +625,7 @@ export default function RandomDrawGame() {
  </div>
  <div className="flex-1 min-w-0">
  <div className="flex items-center gap-2">
- <span className="text-navy font-bold text-lg truncate">{ball.name}</span>
+ <span className="text-white font-bold text-lg truncate">{ball.name}</span>
  {specialPrize && (
  <span className="text-[10px] font-bold bg-secondary text-secondary-foreground px-1.5 py-0.5 rounded-full animate-pulse">
  {specialPrize.name || "특별상"}
@@ -633,13 +633,13 @@ export default function RandomDrawGame() {
  )}
  </div>
  </div>
- {ball.rank === 1 && <Sparkles className="w-4 h-4 text-navy ml-auto animate-pulse" />}
+ {ball.rank === 1 && <Sparkles className="w-4 h-4 text-white ml-auto animate-pulse" />}
  </motion.div>
  );
  })}
  </AnimatePresence>
  {winners.length === 0 && (
- <div className="text-faint-blue text-sm text-center py-8 italic">
+ <div className="text-slate-300 text-sm text-center py-8 italic">
  {gameState === "finished" ? "당첨자가 없습니다" : "레이스 진행 중"}
  </div>
  )}

@@ -101,8 +101,8 @@ const KEY_ISSUES = [
 ];
 
 /** 타결 인상률 — 기본 4.1%, 평균 6.2%(성과 인상 평균 2.1% 포함). 예시 연봉(만원)에 곱해 표를 만든다 */
-const BASE_RAISE = 0.041;
-const AVERAGE_RAISE = 0.062;
+const BASE_RAISE = 41; // 천분율 — 곱셈이 정확히 떨어지게(7,500만원 × 1.041 = 7,808만원)
+const AVERAGE_RAISE = 62;
 const SALARY_INCREASE_TABLE = [
  { rank: "사원 (5,500만원)", salary: 5_500 },
  { rank: "대리 (7,500만원)", salary: 7_500 },
@@ -110,9 +110,9 @@ const SALARY_INCREASE_TABLE = [
  { rank: "수석 (1.4억원)", salary: 14_000 },
 ].map(({ rank, salary }) => ({
  rank,
- base: formatManwonKorean(Math.round(salary * (1 + BASE_RAISE))),
- average: formatManwonKorean(Math.round(salary * (1 + AVERAGE_RAISE))),
- monthly: `${Math.round((salary * AVERAGE_RAISE) / 12)}만원`,
+ base: formatManwonKorean(Math.round((salary * (1000 + BASE_RAISE)) / 1000)),
+ average: formatManwonKorean(Math.round((salary * (1000 + AVERAGE_RAISE)) / 1000)),
+ monthly: `${Math.round((salary * AVERAGE_RAISE) / 12_000)}만원`,
 }));
 
 const RELATED_GUIDES = [
@@ -143,7 +143,7 @@ const RELATED_GUIDES = [
  {
  slug: "hbm-supercycle-worker-2026",
  title: "HBM 슈퍼사이클과 직장인 자산 시나리오",
- description: "강세/조정/다운사이클 3가지 시나리오별 자산 배분 가이드.",
+ description: "호황·둔화·적자였던 해의 성과급과 준비법.",
  emoji: "🚀",
  },
  {

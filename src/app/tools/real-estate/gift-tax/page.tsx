@@ -127,9 +127,9 @@ export default function GiftTaxPage() {
 
  <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
  <div role="status" className="bg-primary p-8 text-center">
- <p className="text-navy/70 text-xs font-black uppercase tracking-widest mb-2">납부 증여세 (신고세액공제 적용)</p>
+ <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">납부 증여세 (신고세액공제 적용)</p>
  <p className="text-5xl font-black text-navy tracking-tight">{fmt(r.finalTax)}<span className="text-2xl ml-1">원</span></p>
- <p className="text-navy/70 text-sm mt-2">한계세율: {r.marginalRate}% · 실수령: {fmt(net)}원</p>
+ <p className="text-muted-blue text-sm mt-2">한계세율: {r.marginalRate}% · 실수령: {fmt(net)}원</p>
  </div>
  <div className="bg-white p-6 space-y-3">
  {[

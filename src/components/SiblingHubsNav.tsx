@@ -58,7 +58,7 @@ export default function SiblingHubsNav({
               className="group flex items-center gap-3 p-3.5 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 rounded-2xl hover:border-electric hover:shadow-md transition-all"
             >
               <div className="w-9 h-9 rounded-xl bg-electric-10 flex items-center justify-center shrink-0">
-                <Icon className="w-4.5 h-4.5 text-electric" />
+                <Icon className="w-5 h-5 text-electric" />
               </div>
               <div className="min-w-0">
                 <p className="font-bold text-navy dark:text-canvas-100 text-[13px] group-hover:text-electric transition-colors leading-tight">
