@@ -33,7 +33,7 @@ describe("calculateSalary2026 — SSR 노출 수치 앵커", () => {
   });
 
   it("ko-KR 포맷 문자열이 안정적이다 (SSR/클라 동일 렌더 전제)", () => {
-    // 2026 요율로 손 계산: 월급 4,166,666원, 과세 월급 3,966,666원(식대 20만원 제외), 항목마다 10원 미만 절사
+    // 2026 요율로 손 계산: 월급 4,166,666.67원, 과세 월급 3,966,666.67원(식대 20만원 제외), 항목마다 10원 미만 절사
     const r = calculateSalary2026(50_000_000, 200_000, 1, 0, INSURANCE_RATES_2026);
     expect(fmt(r.nationalPension)).toBe("188,410"); // 4.75%
     expect(fmt(r.healthInsurance)).toBe("142,600"); // 3.595%

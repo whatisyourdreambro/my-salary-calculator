@@ -36,7 +36,9 @@ describe("연말정산 허브 맨 끝 질문형 FAQ (SE-04)", () => {
     const ads = [...src.matchAll(AD_TAG)].map((m) => m.index ?? Infinity);
     expect(ads.length).toBeGreaterThanOrEqual(4);
     for (const a of ads) expect(a).toBeLessThan(at);
-    expect(src.indexOf("YEAR_END_MORE_TOOLS.map")).toBeLessThan(at);
+    const moreTools = src.indexOf("YEAR_END_MORE_TOOLS.map");
+    expect(moreTools).toBeGreaterThan(-1); // 못 찾으면 -1 이라 아래 비교가 늘 참이 된다
+    expect(moreTools).toBeLessThan(at);
   });
 
   it("FAQPage 는 하나 — 기존 FAQS 와 합치고, 광고 위 FAQS 와 질문이 겹치지 않는다", () => {
