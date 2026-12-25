@@ -104,7 +104,7 @@ function overallGapText(a: CompanyProfile, b: CompanyProfile): string {
   const avg = diffs.reduce((x, y) => x + y, 0) / diffs.length;
   const abs = Math.abs(Math.round(avg));
   // 2026-12-25: "…보상 수준."처럼 끊기던 문장을 맺었다. 모두 종전보다 짧다(광고 위)
-  if (abs === 0) return "직급 전체 평균 연봉은 거의 같습니다";
+  if (abs === 0) return "직급 전체 평균 격차는 거의 없습니다"; // 직급별 차이(%)의 평균이라 '평균 연봉'이라 하지 않는다
   if (abs < 3) return `직급 전체 평균 격차는 ${abs}% 이내로 거의 같습니다`;
   return `직급 전체로는 ${josa(a.name.ko, "이/가")} 평균 약 ${abs}% ${avg > 0 ? "높습니다" : "낮습니다"}`;
 }

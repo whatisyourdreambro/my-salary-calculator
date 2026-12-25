@@ -5278,7 +5278,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4034
+  "contentChars": 4055
  },
  {
   "slug": "deloitte-anjin-salary-2026",

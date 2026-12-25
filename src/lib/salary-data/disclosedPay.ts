@@ -9,6 +9,7 @@
 import { dartDisclosed } from "@/data/dart/dartDisclosed";
 import { corpCodeMap } from "@/data/dart/corpCodeMap";
 import { regionHeadquarters } from "@/data/dart/regionHeadquarters";
+import { getPublicPay } from "@/data/publicPay";
 import type { CompanyProfile } from "@/types/company";
 import { companyRepository } from "./CompanyRepository";
 import { listedCohortStockCodes, resolveCompanyRouteId } from "./dartLite";
@@ -75,11 +76,20 @@ export function getRegionDisclosedPay(regionId: string, limit = 6): RegionDisclo
   return { companyCount: pool.length, medianManwon: median(pool.map((d) => d.avgSalaryManwonRaw)), largestEmployers };
 }
 
+/** 그 회사 페이지가 보여 주는 2025년 공시 평균(만원) — 공공기관은 알리오 정규직 평균보수, 그 밖은 사업보고서. 없으면 null */
+function disclosedAverage(company: CompanyProfile): number | null {
+  const latest = getPublicPay(company.id)?.years[0];
+  if (latest && String(latest[0]) === String(DART_RANKING_YEAR)) return Math.round(latest[2] / 10);
+  return company.disclosed?.fiscalYear === DART_RANKING_YEAR ? company.disclosed.avgSalaryManwon : null;
+}
+
 /** 공시 업종 순위 쪽이 따로 없는 업계(공기업·대기업)용 — 등록 회사 중 공시 평균이 확인된 곳. 3곳 미만이면 null */
 export function getDisclosedCompanies(companies: CompanyProfile[], limit = 8): DisclosedCompanies | null {
   const rows = companies
-    .filter((c) => c.disclosed?.fiscalYear === DART_RANKING_YEAR)
-    .map((c) => ({ id: c.id, name: c.name.ko, avgManwon: c.disclosed!.avgSalaryManwon }))
+    .flatMap((c) => {
+      const avgManwon = disclosedAverage(c);
+      return avgManwon === null ? [] : [{ id: c.id, name: c.name.ko, avgManwon }];
+    })
     .sort((a, b) => b.avgManwon - a.avgManwon || a.id.localeCompare(b.id));
   if (rows.length < 3) return null;
   return { count: rows.length, medianManwon: median(rows.map((r) => r.avgManwon)), rows: rows.slice(0, limit) };

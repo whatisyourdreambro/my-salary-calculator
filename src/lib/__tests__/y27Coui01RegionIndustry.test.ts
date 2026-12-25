@@ -10,6 +10,7 @@ import { dartDisclosed } from "@/data/dart/dartDisclosed";
 import { regionHeadquarters } from "@/data/dart/regionHeadquarters";
 import { industriesData } from "@/data/industriesData";
 import { regionsData } from "@/data/regionsData";
+import { getPublicPay } from "@/data/publicPay";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { getDisclosedCompanies, getRegionDisclosedPay } from "@/lib/salary-data/disclosedPay";
 import { RANKING_DIVERGENCE_MAX_PCT } from "@/lib/salary-data/dartRankingGuards";
@@ -19,6 +20,16 @@ const read = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
 const AD = /<(?:\w*Ad|\w*AdSlot|AdUnit|CoupangBanner\w*|ins)\b/;
 
 describe("지역·업계 공시 평균 급여", () => {
+  it("공기업 순위는 회사 페이지가 싣는 알리오 평균까지 모두 센다 (한국투자공사·수출입은행이 빠져 한수원이 1위로 나오던 것)", () => {
+    const industry = industriesData.find((i) => i.id === "public-enterprise")!;
+    const companies = getIndustryAggregate(industry)!.rows.map((r) => r.company);
+    const top = getDisclosedCompanies(companies)!;
+    expect(top.rows.slice(0, 3).map((r) => r.id)).toEqual(["kic", "exim-bank", "khnp"]);
+    expect(top.count).toBeGreaterThanOrEqual(38);
+    const withOfficial = companies.filter((c) => getPublicPay(c.id)).length;
+    expect(top.count).toBeGreaterThanOrEqual(withOfficial);
+  });
+
   it("마지막 광고 아래에만 있고 뒤에 광고가 없다", () => {
     for (const [file, marker] of [
       ["src/app/region/[slug]/page.tsx", "<RegionDisclosedPaySection"],
