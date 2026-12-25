@@ -36,7 +36,7 @@ export default function AcquisitionTaxPage() {
  <div className="grid grid-cols-3 gap-1 sm:gap-2" role="group" aria-labelledby="acq-type-label">
  {[{v:"apt",l:"아파트"},{v:"single",l:"단독주택"},{v:"land",l:"토지"}].map(t => (
  <button key={t.v} type="button" aria-pressed={propType === t.v} onClick={() => setPropType(t.v as "apt" | "single" | "land")}
- className={`py-2.5 rounded-xl text-[11px] sm:text-xs font-bold border transition-all ${propType === t.v ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>
+ className={`py-2.5 rounded-xl text-[11px] leading-4 sm:text-xs font-bold border transition-all ${propType === t.v ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>
  {t.l}
  </button>
  ))}

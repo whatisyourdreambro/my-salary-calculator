@@ -847,12 +847,12 @@ const foreignFlatTax19 = `
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 비교 — 연봉 1억</h2>
 <ul class="space-y-2 mt-4">
 <li>· 일반 누진세율: 약 1,300~1,500만원 세금</li>
-<li>· 단일세율: 2026년 2,090만원, 2027년 2,310만원</li>
+<li>· 단일세율: 2026년 2,199만원, 2027년 2,431만원</li>
 <li>· 일반 누진세율이 유리</li>
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 유리한 구간</h2>
-<p>보험료·본인 공제만 있으면 2026년은 약 1.6억, 2027년은 약 1.9억 초과부터 단일세율 유리.</p>
+<p>보험료·본인 공제만 있으면 2026년은 약 1.7억, 2027년은 약 2억 초과부터 단일세율 유리.</p>
 
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/en/flat-tax" class="text-primary underline">Foreign Worker Flat Tax (EN)</a></li></ul></div>
 `;
@@ -1392,7 +1392,7 @@ export const hotNewsExtended: Guide[] = [
   { slug: "child-education-deduction-limit-2026", title: "자녀 교육비 세액공제 2026 — 300만·900만원 한도", description: "취학 전·초중고 1명당 300만원, 대학생 900만원 한도로 15% 공제. 2026년부터 초1·2 예체능 학원비 포함, 자녀 소득 요건 폐지.", metaDescription: "자녀 교육비 세액공제는 취학 전·초중고 1명당 연 300만원, 대학생 900만원 한도로 15%입니다. 2026년 추가된 초1·2 예체능 학원비와 자녀 소득 요건 폐지, 계산 예시를 정리했습니다.", category: "세금", tags: ["자녀교육비", "공제", "대학등록금", "학원비", "2026"], level: "초급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: childEducationLimit, lang: "ko" },
   // W3-A 1차 키퍼 재작성 — 소득세법 §59의4①, 시행령 §118의4, 국세상담센터 보험료 사례 (사실 원장 docs/guides-facts-2026-10-G1A.md)
   { slug: "insurance-100man-limit-2026", title: "보장성 보험료 세액공제 2026 — 100만원 한도·12%", description: "보장성 보험료 연 100만원 한도 12%, 장애인전용은 별도 100만원 15%. 피보험자는 기본공제대상자여야 합니다.", metaDescription: "2026년 귀속 보장성 보험료 세액공제는 연 100만원 한도로 12%, 장애인전용 보장성보험은 별도 100만원 한도로 15%입니다. 계약자·피보험자 조합별 공제 여부와 제외 보험을 정리했습니다.", category: "세금", tags: ["보험료공제", "종신보험", "실손보험", "자동차보험", "2026"], level: "초급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: insurance100Limit, lang: "ko" },
-  { slug: "foreign-flat-tax-19-2026", title: "외국인 근로자 단일세율 19% — 2027년부터 21%", description: "외국인 근로자 단일세율은 지방세 포함 2026년 20.9%, 2027년 23.1%. 연봉 약 1.6억~1.9억부터 일반 누진세율 대비 유리.", category: "세금", tags: ["외국인", "단일세율", "Flat Tax", "근로자", "2026"], level: "고급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: foreignFlatTax19, lang: "ko" },
+  { slug: "foreign-flat-tax-19-2026", title: "외국인 근로자 단일세율 19% — 2027년부터 21%", description: "외국인 근로자 단일세율은 지방세 포함 2026년 20.9%, 2027년 23.1%. 연봉 약 1.7억~2억부터 일반 누진세율 대비 유리.", category: "세금", tags: ["외국인", "단일세율", "Flat Tax", "근로자", "2026"], level: "고급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: foreignFlatTax19, lang: "ko" },
   // 투자·재테크 10편
   { slug: "domestic-vs-overseas-etf-tax-2026", title: "국내상장 vs 해외 ETF 세금 — 5천 → 7천 매도 시 77만원 차이", description: "같은 S&P500이라도 TIGER(국내상장) 배당소득 15.4% vs SPY(미국) 22% 양도세. 2,000만원 차익 시 308만 vs 385만원, 약 77만원 차이.", category: "투자", tags: ["ETF", "양도세", "S&P500", "TIGER", "SPY", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: domesticVsOverseasEtf, lang: "ko" },
   { slug: "bond-investment-tax-2026", title: "채권 투자 세금 — 이자 15.4% 분리, 매매차익 비과세", description: "1억 국채 10년 5% 보유 시 연 이자 500만원 × 15.4% = 77만원 세금, 10년 누적 770만원. 매매차익은 일반인 비과세.", category: "투자", tags: ["채권", "국채", "이자소득세", "분리과세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: bondTax, lang: "ko" },

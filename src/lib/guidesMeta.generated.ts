@@ -3487,7 +3487,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "foreign-flat-tax-19-2026",
   "title": "외국인 근로자 단일세율 19% — 2027년부터 21%",
-  "description": "외국인 근로자 단일세율은 지방세 포함 2026년 20.9%, 2027년 23.1%. 연봉 약 1.6억~1.9억부터 일반 누진세율 대비 유리.",
+  "description": "외국인 근로자 단일세율은 지방세 포함 2026년 20.9%, 2027년 23.1%. 연봉 약 1.7억~2억부터 일반 누진세율 대비 유리.",
   "category": "세금",
   "tags": [
    "외국인",
@@ -3501,7 +3501,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 973
+  "contentChars": 971
  },
  {
   "slug": "domestic-vs-overseas-etf-tax-2026",
@@ -4559,7 +4559,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 731
+  "contentChars": 726
  },
  {
   "slug": "childcare-support-comprehensive-2026",

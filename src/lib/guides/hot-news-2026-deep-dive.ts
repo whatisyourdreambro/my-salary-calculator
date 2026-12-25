@@ -680,14 +680,14 @@ const digitalNomadVisa = `
 <p class="lead">한국 디지털 노마드 비자 (2024 시행) — 외국인 원격 근무자가 최대 3년 체류 가능(2026-06-30 정식 운영). 연소득 GNI 1~2배 이상 + 의료보험.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 비자 자격</h2>
 <ul class="space-y-2 mt-4">
-<li>· 외국 회사 원격 근무자 또는 외국 클라이언트 프리랜서</li>
+<li>· 외국 회사 원격 근무자 또는 외국 사업체 소유자</li>
 <li>· 연소득 GNI 1~2배 (나이·지역별)</li>
 <li>· 한국에서 한국 회사 일하지 않음</li>
 <li>· 의료보험 가입</li>
 <li>· 1년씩 연장, 최대 3년</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 한국 세금 — 183일 기준</h2>
-<p>183일 이상 머물면 거주자로 볼 수 있습니다. 비거주자도 한국 내 소득(임대료·예금이자)은 과세.</p>
+<p>183일 이상 머물면 거주자로 볼 수 있습니다. 비거주자도 한국 내 소득(월급·임대료)은 과세.</p>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/global" class="text-primary underline">국가별 연봉 비교</a></li></ul></div>
 `;
 
