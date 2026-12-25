@@ -17,6 +17,7 @@ import type { CompanyProfile } from "@/types/company";
 import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import { companyMetaDisclosedFigure } from "@/lib/companyMetaDisclosed";
 import { buildCompanyMetadata } from "@/lib/seo";
+import { getWelfareByCompany } from "@/lib/salary-data/welfare";
 
 type CompanyMetadataInput = Parameters<typeof buildCompanyMetadata>[0];
 
@@ -30,6 +31,8 @@ export function companyMetadataInput(company: CompanyProfile): CompanyMetadataIn
   const leadTotal =
     company.salary.lead.base + (company.salary.lead.incentive.avgAmount || 0);
   const disclosedAverage = companyMetaDisclosedFigure(company);
+  const welfare = getWelfareByCompany(company.id);
+  const [women, men] = [welfare?.rateWomen?.[0], welfare?.rateMen?.[0]];
 
   return {
     id: company.id,
@@ -46,6 +49,8 @@ export function companyMetadataInput(company: CompanyProfile): CompanyMetadataIn
     lastUpdated: company.lastUpdated,
     // L10' 대상 회사만 — 날짜 게이트(10/1 KST)는 buildCompanyMetadata 가 건다
     ...(disclosedAverage ? { disclosedAverage } : {}),
+    // 육아휴직 사용률을 공시 서식의 방법(태어난 지 1년 안)으로 적은 회사만(2026-12-25) — 다른 방법이면 숫자만으로는 오해를 준다. 제목과 무관하고 description 꼬리에만 쓴다
+    ...(welfare?.basis === "year" && women != null && men != null ? { leaveRates: { women, men } } : {}),
     // 제목 승인 예외(B34 CTR-6) — 회사 데이터에 적힌 회사만 키가 생긴다
     ...(company.titleName ? { titleName: company.titleName } : {}),
     ...(company.titleFigures === false ? { titleFigures: false } : {}),
