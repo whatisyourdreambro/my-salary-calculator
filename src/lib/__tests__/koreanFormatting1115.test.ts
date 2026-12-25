@@ -43,6 +43,7 @@ vi.mock("@/components/CitationCopyButton", () => ({ default: () => null }));
 vi.mock("@/app/table/2026/SeasonalLinks", () => ({ default: () => null }));
 vi.mock("@/lib/relatedGuides", () => ({ getRelatedGuides: () => [] }));
 
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { DART_RANKING_YEAR, industryRankings } from "@/lib/salary-data/dartRanking";
 import IndustryRankingPage from "@/app/salary-db/listed/industry/[industryId]/page";
 import { formatRoadmapTick } from "@/app/salary-db/[id]/SalaryRoadmapChart";
@@ -98,18 +99,22 @@ describe("(b) 회사 로드맵 차트 Y축 눈금", () => {
 });
 
 describe("(c)(d) /salary 금액 표기", () => {
+  // 연봉 2억, 비과세 월 20만원, 본인 1인: 2026 요율 월 11,330,426원, 2027 요율(국민연금 5.0%·장기요양 13.90%) 월 11,309,446원.
+  // 이 페이지는 현행 요율 포인터를 따른다 — 고용보험 요율이 바뀌면 2027 값을 다시 계산한다.
+  const NET_200M = { 2026: "1,133", 2027: "1,131" }[CURRENT_RATES_YEAR];
+
   const render = async (amount: number) =>
     stripComments(renderToStaticMarkup(await SalaryPage({ params: Promise.resolve({ amount: String(amount) }) })));
 
-  it("연봉 2억 FAQ 월 실수령은 '약 1,133만원' (쉼표 없는 '1133만원' 없음)", async () => {
+  it("연봉 2억 FAQ 월 실수령은 쉼표가 있는 금액 (2026 요율 '약 1,133만원', 2027 요율 '약 1,131만원')", async () => {
     const html = await render(200_000_000);
     const answers = faqAnswers(html);
-    expect(answers[0]).toContain("예상 월 실수령액은 약 1,133만원입니다.");
+    expect(answers[0]).toContain(`예상 월 실수령액은 약 ${NET_200M}만원입니다.`);
     expect(answers.join(" ")).not.toMatch(/\d{4}만원/);
-    // 화면의 접힌 FAQ 도 같다. 광고(CalcResultAd) 위 speakable 요약 줄의 '1133만원'은 이 묶음 범위 밖(가드 스윕 몫)이라 그대로다.
+    // 화면의 접힌 FAQ 도 같다. 광고(CalcResultAd) 위 speakable 요약 줄의 쉼표 없는 표기는 이 묶음 범위 밖(가드 스윕 몫)이라 그대로다.
     const faq = html.slice(html.indexOf("자주 묻는 질문"), html.indexOf("다른 연봉 리포트"));
-    expect(faq).toContain("약 1,133만원");
-    expect(faq).not.toContain("1133만원");
+    expect(faq).toContain(`약 ${NET_200M}만원`);
+    expect(faq).not.toContain(`${NET_200M.replace(",", "")}만원`);
   });
 
   it("1억 미만 FAQ 답은 종전 표기 그대로 (3,000만·5,000만 고정 문장과 같은 형식)", async () => {
