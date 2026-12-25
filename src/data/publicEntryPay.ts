@@ -11,10 +11,12 @@
 // 원문 확인: 2026-10-06 각 기관 itemReportTerm.do?apbaId=…&reportFormRootNo=2060 의 2026년 1분기 공시
 // (기준일 2025-12-31) doc.html 표를 직접 읽었다(산업은행·국민건강보험공단은 2026-12-25). 회사 레코드 disclosed.note·careerLevels 나
 // companyPay 사실에 적힌 초임 값과 같다.
+// publicPay.ts 에 급여 공시 전체를 옮긴 곳은 제목과 요약의 신입 금액도 이 초임을 쓴다(2026-12-25).
 // 갱신: 매년 4월 알리오 결산 공시 뒤 — 표의 '2025년 결산'·'2026년 예산' 열이 한 해씩 밀린다.
 // ⚠️ 회사 데이터·DART 배열을 여기서 import 하지 않는다(타입만) — sitemap·RSS·메타 경로에도 실릴 수 있다.
 
 import type { CompanyProfile, JobLevel } from "@/types/company";
+import { getPublicPay, PUBLIC_PAY_IDS } from "./publicPay";
 
 export interface OfficialEntryPay {
   /** 알리오 기관 코드(apbaId) — 출처 인용 */
@@ -65,6 +67,11 @@ export const officialEntryPayById: ReadonlyMap<string, OfficialEntryPay> = new M
   ["nhis", entry("C0026", "2026-04-14", 43_209_000, 29_928_000, 0, 44_451_000)],
   // 근로복지공단(2026-12-25 원문 확인): 기본급 26,200 + 고정수당 6,712 + 실적수당 3,176 + 급여성 복리후생비 550 = 36,638천원, 성과급 없음
   ["kcomwel", entry("C0035", "2026-04-06", 36_638_000, 26_200_000, 0, 37_742_000)],
+  // 급여 공시 전체를 옮긴 39곳(publicPay.ts, 2026-12-25) — 같은 표에서 온 초임이라 여기 다시 적지 않는다. 위에 이미 있는 곳과는 값이 같다(시험이 견준다)
+  ...PUBLIC_PAY_IDS.map((id): [string, OfficialEntryPay] => {
+    const pay = getPublicPay(id)!;
+    return [id, entry(pay.apbaId, pay.submittedOn, pay.years[0][1] * 1000, pay.entryBase * 1000, pay.entryBonus * 1000, pay.entryBudget * 1000)];
+  }),
 ]);
 
 /** 공식 공시 신입 초임 — 있는 공공기관만, 없으면 null */

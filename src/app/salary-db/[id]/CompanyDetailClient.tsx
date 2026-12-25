@@ -23,7 +23,7 @@ import FavoritesButton from "@/components/FavoritesButton";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
-import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
+import { formatManwonShort } from "@/lib/manwonFormat";
 
 // 원 → "7,200만원"·"1억 6,000만원" (다섯 자리 만원은 읽기 어렵다)
 
@@ -80,9 +80,11 @@ function DeferredRoadmapChart({ data }: { data: SalaryRoadmapDatum[] }) {
  );
 }
 
-export default function CompanyDetailClient({ company, summary }: {
+export default function CompanyDetailClient({ company, summary, publicCards }: {
  company: CompanyProfile;
  summary?: ReactNode;
+ /** 급여 공시를 옮긴 공공기관(src/data/publicPay.ts)만 — 맨 위 네 칸을 신입 초임·평균보수·평균 근속·성과급 공시값으로 바꾼다. 칸 수와 구조는 같다 */
+ publicCards?: readonly { label: string; value: string; sub: string }[];
 }) {
  // Prepare Chart Data
  const salaryData = [
@@ -135,6 +137,10 @@ export default function CompanyDetailClient({ company, summary }: {
  <div className="page-width relative space-y-8 pt-8">
  {/* Quick Stats Grid — 휴대폰은 2×2(2026-12-25). 한 줄에 하나씩 쌓으면 600px 을 차지해 연봉표와 첫 광고가 멀어진다 */}
  <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+ {publicCards ? publicCards.map((card, i) => (
+ <StatCard key={card.label} icon={[DollarSign, Trophy, Clock, Zap][i]} color={i === 2 ? "text-electric" : "text-primary"} {...card} />
+ )) : (
+ <>
  <StatCard
  icon={DollarSign}
  label="신입 총보상 추정"
@@ -163,6 +169,8 @@ export default function CompanyDetailClient({ company, summary }: {
  sub={company.incentiveCard?.sub ?? (company.salary.entry.incentive.max > 0 ? "연봉 대비 비율" : "별도 인센티브 없이 연봉 중심 책정")}
  color="text-primary"
  />
+ </>
+ )}
  </div>
 
  {/* Quick Stats 직후 첫 광고 — 회사명 검색 의도 정점 */}

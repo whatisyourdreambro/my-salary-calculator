@@ -54,7 +54,9 @@ describe("회사 본문", () => {
   it("요약과 직급표의 신입 금액이 같은 삼성전자·SK하이닉스에는 '두 값이 다를 수 있습니다' 안내가 없다", () => {
     for (const id of ["samsung-electronics", "sk-hynix"])
       expect(text(renderToStaticMarkup(createElement(CompanyCareerLevels, { company: get(id) }))), id).not.toContain("산정 기준 안내");
-    expect(text(renderToStaticMarkup(createElement(CompanyCareerLevels, { company: get("nps") })))).toContain("산정 기준 안내");
+    expect(text(renderToStaticMarkup(createElement(CompanyCareerLevels, { company: get("skt") })))).toContain("산정 기준 안내");
+    // 국민연금공단은 맨 위 칸도 직급표도 공시 초임이라 안내가 필요 없다
+    expect(text(renderToStaticMarkup(createElement(CompanyCareerLevels, { company: get("nps") })))).not.toContain("산정 기준 안내");
   });
 
   it("'다른 이름' 문장에 회사 이름을 되풀이하지 않고, 딱 1억원은 10,000만원으로 쓰지 않는다", () => {

@@ -25,6 +25,7 @@ import SalaryDBPage from "@/app/salary-db/page";
 import RankingPage from "@/app/salary-db/ranking/page";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { companySalaryTableRow, officialEntryPayById } from "@/data/publicEntryPay";
+import { getPublicPay, PUBLIC_PAY_IDS } from "@/data/publicPay";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { SALARY_HREF_MAX_GAP, salaryReportHref } from "@/lib/salaryRedirect";
@@ -34,18 +35,21 @@ const company = (id: string) => companyRepository.getById(id)!;
 const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
-describe("공공기관 10곳 신입 행 — 알리오 2025년 결산 초임", () => {
-  it("대상은 10곳이고 회사 자료의 공시 메모나 확인한 사실에 적힌 값과 같다", () => {
-    expect([...officialEntryPayById.keys()].sort()).toEqual(
-      ["incheon-airport", "k-water", "kcomwel", "kdb", "khnp", "korail", "korea-highway", "lh", "nhis", "nps"],
-    );
+describe("공공기관 신입 행 — 알리오 2025년 결산 초임", () => {
+  it("대상은 급여 공시를 옮긴 곳과 산업은행이고, 공시 메모나 확인한 사실에 적은 초임이 있으면 같은 값이다", () => {
+    expect([...officialEntryPayById.keys()].sort()).toEqual([...PUBLIC_PAY_IDS, "kdb"].sort());
+    let written = 0;
     for (const [id, pay] of officialEntryPayById) {
-      if (id === "kcomwel") continue; // 근로복지공단은 공시 카드도 사실 목록도 없다 — 값은 y27PayTablesD.test.ts 가 공시 항목의 합으로 본다
-      // 산업은행·국민건강보험공단은 공시 카드가 없고 companyPay 사실에 초임이 적혀 있다
-      const written = company(id).disclosed?.note ?? JSON.stringify(getCompanyPayNotes(id));
-      expect(written, id).toContain(formatManwonKorean(Math.round(pay.totalWon / 10000)));
+      const facts = `${company(id).disclosed?.note ?? ""} ${JSON.stringify(getCompanyPayNotes(id) ?? "")}`;
+      const amount = formatManwonKorean(Math.round(pay.totalWon / 10000));
+      // 초임을 적은 글은 모두 2025년 결산 금액을 함께 적는다
+      if (/2025년 결산[^.]*초임|초임[^.]*2025년/.test(facts)) {
+        written++;
+        expect(facts, id).toContain(amount);
+      }
       expect(pay.baseWon + pay.bonusWon, id).toBeLessThanOrEqual(pay.totalWon);
     }
+    expect(written).toBeGreaterThanOrEqual(10);
   });
 
   it("표 신입 행·안내 문장·성장 문장이 공시 초임이고 나머지 직급은 추정 그대로다", () => {
@@ -54,7 +58,11 @@ describe("공공기관 10곳 신입 행 — 알리오 2025년 결산 초임", ()
       const body = text(renderToStaticMarkup(createElement(CompanySalaryTable, { company: c })));
       expect(body, id).toContain(won(pay.totalWon));
       expect(body, id).toContain(won(pay.baseWon));
-      expect(body, id).toContain("신입은 알리오 공시 초임(2025년 결산, 경영평가 성과급 제외), 나머지는 추정치입니다.");
+      expect(body, id).toContain(
+        getPublicPay(id)
+          ? "신입·임원은 알리오 공시 금액, 3~15년차는 공시 초임과 평균을 이은 추정입니다."
+          : "신입은 알리오 공시 초임(2025년 결산, 경영평가 성과급 제외), 나머지는 추정치입니다.",
+      );
       expect(body, id).toContain(`신입 초임 ${won(pay.totalWon)}에서`);
       expect(body, id).toContain("상승. 업종 비교는 아래에서 확인하세요.");
       expect(body, id).toContain(won(companySalaryTableRow(c, "senior").total));
@@ -87,7 +95,7 @@ describe("회사 본문", () => {
     }
   });
 
-  it("본문의 신입 금액은 모든 회사에서 추정이라고 적고, 공시 초임이 표에 있는 10곳은 직급별 문장에서도 밝힌다", () => {
+  it("본문의 신입 금액은 모든 회사에서 추정이라고 적고, 공시 초임이 표에 있는 공공기관은 직급별 문장에서도 밝힌다", () => {
     for (const c of companies) {
       const body = text(renderToStaticMarkup(createElement(CompanyNarrative, { company: c })));
       const official = officialEntryPayById.has(c.id);

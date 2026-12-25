@@ -355,6 +355,8 @@ export function buildCompanyMetadata(company: {
  * '{상장명}(구 {name}) 연봉 2026 — 신입 초봉·직급별 연봉표'(수치 없음 — 제목 길이).
  */
  currentListedName?: string;
+ /** 신입 금액이 자체 추정이 아니라 알리오 공시 초임인 공공기관(src/data/publicPay.ts) — 제목 틀은 그대로, 설명 첫 구절만 공시와 추정을 나눠 적는다 */
+ officialEntry?: boolean;
  /** 상호 변경일 YYYY-MM-DD(nameChange.changedAt) — L10' 적용 후 description 머리 '{날짜} {name}에서 상호 변경.' */
  nameChangedAt?: string;
 }): Metadata {
@@ -446,7 +448,9 @@ export function buildCompanyMetadata(company: {
  description =
  entryFigure && seniorFigureTitle && juniorFigure && leadFigure
  ? fitCompanyDescription(
- `${estimateSubject} 자체 추정치: 신입 ${entryFigure}, 주니어 ${juniorFigure}, 시니어 ${seniorFigureTitle}, 리드 ${leadFigure} (성과급 포함).`,
+ company.officialEntry
+ ? `${estimateSubject}: 신입 초임 ${entryFigure}(알리오 공시), 자체 추정치 주니어 ${juniorFigure}, 시니어 ${seniorFigureTitle}, 리드 ${leadFigure}(성과급 포함).`
+ : `${estimateSubject} 자체 추정치: 신입 ${entryFigure}, 주니어 ${juniorFigure}, 시니어 ${seniorFigureTitle}, 리드 ${leadFigure} (성과급 포함).`,
  [`${liveTableLabel}와 세후 실수령액, 성과급·복지를 로그인 없이 확인하세요.`, ...shorterTails],
  disclosedSuffix
  )

@@ -49,6 +49,7 @@ import {
 import { CITATION_POLICY_URL } from "@/lib/citationPolicy";
 // Dataset temporalCoverage·variableMeasured (2026-11-15 SEASONC — JSON-LD 만, 화면 불변)
 import { companyDatasetCoverage, companyDatasetVariables } from "@/lib/companyDatasetMeta";
+import { getPublicPay, publicPayCards } from "@/data/publicPay";
 
 export const dynamic = "force-static";
 
@@ -111,6 +112,7 @@ export default async function CompanyDetailPage({
  // DART ETL 원값(급여총액÷인원, 만원) — 수기 disclosed 와의 괴리 투명 공개용 (data-trust-4).
  // dartStats 의 10% 게이트와 별개로 항상 전달 — 게이트로 걸러진 회사일수록 병기가 필요하다.
  const dartSalaryManwon = dartCompanyStatsById.get(company.id)?.dartSalaryManwon ?? null;
+ const publicPay = getPublicPay(company.id);
 
  return (
  <>
@@ -157,6 +159,7 @@ export default async function CompanyDetailPage({
  <CompanyDetailClient
  company={company}
  summary={company.id === "samsung-electronics" ? <SamsungCompanySummary company={company} dartSalaryManwon={dartSalaryManwon} /> : undefined}
+ publicCards={publicPay ? publicPayCards(publicPay) : undefined}
  />
 
  {/* 회사 상단 광고 K1 — 신규 유닛 머니샐러리_회사상단(2026-09-27 운영자 승인·발급, docs/ad-experiments.md 실험 #3).
@@ -214,6 +217,9 @@ export default async function CompanyDetailPage({
  // 수기 disclosed 값과 DART 원값 괴리 10% 초과 시 미전달 (라벨 혼선 방지).
  const stats = dartCompanyStatsById.get(company.id);
  if (!stats || !company.disclosed) return null;
+ // 급여 공시를 옮긴 공공기관은 머리 숫자가 알리오 정규직 평균이다 — 기준이 다른 DART 산정치의 전년 대비·순위·이력을 잇지 않는다
+ // (한전: 알리오 +8.5% 인데 배지는 +1.9% 였다, 2026-12-25). 알리오 다섯 해 추이는 마지막 광고 아래 CompanyPublicPay 에 있다.
+ if (publicPay) return null;
  // DART 자동 주입 블록은 헤드라인·이력이 같은 사업보고서에서 나온다 — 헤드라인이 공시
  // 1인평균 기준(A19)으로 바뀌어 산정치와 벌어져도 배지·이력 표는 유지하고, 카드가
  // 배지·순위에 '급여총액÷인원'·'산정치 기준' 라벨을 달고 같은 연도 산정치를 이력 표

@@ -8,8 +8,10 @@
 import type { CompanyProfile } from "@/types/company";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { getOfficialEntryPay, companySalaryTableRow } from "@/data/publicEntryPay";
+import { flexText, getPublicPay, publicPayGradeText, tenureYears } from "@/data/publicPay";
 import { getIndustryBenchmark, getIndustryRanking, industryLabelKo } from "@/lib/companyContentBuilder";
 import { buildCompanySalaryFaq, getCompanySalaryBasis } from "@/lib/companySalaryBasis";
+import { josa } from "@/lib/josa";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -27,6 +29,8 @@ export function buildCompanyFaq(company: CompanyProfile | undefined) {
   const estimateLabel = label(getCompanySalaryBasis(company).entryTotalWon);
   // 신입 금액은 직급별 연봉표 신입 행과 같은 값 — 알리오 공시 초임이 있는 공공기관은 그 초임
   const officialEntry = getOfficialEntryPay(company);
+  const publicPay = getPublicPay(company.id);
+  const scale = publicPay?.scale;
   const entryTotal = companySalaryTableRow(company, "entry").total;
   const juniorTotal = companySalaryTableRow(company, "junior").total;
   const seniorTotal = companySalaryTableRow(company, "senior").total;
@@ -58,16 +62,18 @@ export function buildCompanyFaq(company: CompanyProfile | undefined) {
     },
     {
       question: `${koName} 시니어 연봉은 신입 대비 얼마나 오르나요?`,
-      answer: `${koName} 시니어(6~10년차)의 세전 총연봉 추정은 약 ${label(seniorTotal)}으로, ${entryName} ${label(entryTotal)}보다 약 ${seniorGapPercent}% 높습니다.${officialEntry ? " 신입은 공시 초임, 시니어는 자체 추정이라 기준이 다릅니다." : ""}`,
+      answer: `${koName} 시니어(6~10년차)의 세전 총연봉 추정은 약 ${label(seniorTotal)}으로, ${entryName} ${label(entryTotal)}보다 약 ${seniorGapPercent}% 높습니다.${publicPay ? ` 시니어는 공시 초임과 정규직 평균보수(평균 근속 ${tenureYears(publicPay.tenureMonths)}년, 성과급 포함) 사이를 근속으로 이은 자체 추정입니다.` : officialEntry ? " 신입은 공시 초임, 시니어는 자체 추정이라 기준이 다릅니다." : ""}`,
     },
     {
       question: `${koName} 대리·과장 직급 연봉은 얼마인가요?`,
-      answer: `${koName} 대리급(주니어, 3~5년차)의 세전 총연봉 추정은 약 ${label(juniorTotal)}, 과장급(시니어, 6~10년차)은 약 ${label(seniorTotal)}입니다. 월 실수령액으로는 각각 약 ${monthlyNetLabel(juniorTotal)}, 약 ${monthlyNetLabel(seniorTotal)}입니다.`,
+      answer: `${koName} 대리급(주니어, 3~5년차)의 세전 총연봉 추정은 약 ${label(juniorTotal)}, 과장급(시니어, 6~10년차)은 약 ${label(seniorTotal)}입니다. 월 실수령액으로는 각각 약 ${monthlyNetLabel(juniorTotal)}, 약 ${monthlyNetLabel(seniorTotal)}입니다.${scale ? ` 규정에 적힌 직급별 ${scale.head}은 ${publicPayGradeText(scale)}입니다(${scale.rule.name}, ${scale.rule.revised} 개정). 수당과 성과급은 따로 붙습니다.` : ""}`,
     },
     {
       question: `${koName} 워라밸은 어떤가요?`,
       // 근무시간은 출처 없는 DB 입력값 — 공식 통계·공시처럼 단정하지 않는다 (COMP-09, 2026-09-25)
-      answer: `${koName}의 주당 근무시간은 머니샐러리 DB 입력 참고값 기준 약 ${realHours}시간(공식 통계·회사 공시 아님)으로, ${hoursComparison}.`,
+      answer: publicPay
+        ? `${josa(koName, "이/가")} 알리오에 공시한 2025년 유연근무 사용자는 ${flexText(publicPay)}. 육아휴직은 ${(publicPay.leave[0] + publicPay.leave[1]).toLocaleString("ko-KR")}명(남성 ${publicPay.leave[0].toLocaleString("ko-KR")}명, 여성 ${publicPay.leave[1].toLocaleString("ko-KR")}명)이 썼습니다. 실제 근무시간은 공시되지 않습니다. 이 페이지의 주당 근무시간은 머니샐러리 DB 입력 참고값 기준 약 ${realHours}시간(공식 통계·회사 공시 아님)입니다.`
+        : `${koName}의 주당 근무시간은 머니샐러리 DB 입력 참고값 기준 약 ${realHours}시간(공식 통계·회사 공시 아님)으로, ${hoursComparison}.`,
     },
   ];
 

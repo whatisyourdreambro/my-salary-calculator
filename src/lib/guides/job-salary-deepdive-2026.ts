@@ -289,7 +289,7 @@ export const jobSalaryDeepdive2026 = [
 <tr><td>1</td><td><strong>한국수력원자력</strong></td><td>1억847만원</td><td>경주</td></tr>
 <tr><td>2</td><td><strong>한국중부발전</strong></td><td>1억233만원</td><td>보령</td></tr>
 <tr><td>3</td><td><strong>한국남부발전</strong></td><td>1억127만원</td><td>부산</td></tr>
-<tr><td>4</td><td><strong>한국남동발전</strong></td><td>9,963만원</td><td>진주</td></tr>
+<tr><td>4</td><td><strong>한국남동발전</strong></td><td>9,964만원</td><td>진주</td></tr>
 <tr><td>5</td><td><strong>한국동서발전</strong></td><td>9,899만원</td><td>울산</td></tr>
 <tr><td>6</td><td><strong>한국서부발전</strong></td><td>9,795만원</td><td>태안</td></tr>
 <tr><td>7</td><td><strong>한국전력공사</strong></td><td>9,638만원</td><td>나주</td></tr>

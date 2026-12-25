@@ -45,6 +45,7 @@ import ComparePage from "@/app/salary-db/compare/[slug]/page";
 import { getComparePairs } from "@/lib/salary-data/companyComparePairs";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { allCompanies } from "@/data/companies";
+import { getPublicPay } from "@/data/publicPay";
 
 const LEVELS = ["entry", "junior", "senior", "lead"] as const;
 
@@ -224,13 +225,20 @@ describe("비교 페이지 '인센티브 구조' 문단 — SK하이닉스 3쪽�
   it("SK하이닉스가 없는 쌍은 모두 같은 문장 꼴('기본급의'·' 타깃 '·'% 수준으로 봅니다')", () => {
     const off: string[] = [];
     let checked = 0;
+    let publicPairs = 0;
     for (const p of pairs) {
       if (HYNIX_SLUGS.includes(p.slug)) continue;
+      // 급여 공시를 옮긴 공공기관이 낀 쌍은 목표·상한 % 대신 공시된 1인 평균 성과상여금을 적는다(2026-12-25, y27Top5PublicFacts.test.ts)
+      if (getPublicPay(p.aId) || getPublicPay(p.bId)) {
+        publicPairs++;
+        continue;
+      }
       const para = incentiveParagraph(rendered.get(p.slug) ?? "", p.slug);
       if (!COMMON_SHAPE.test(para)) off.push(`${p.slug}: ${para.slice(-90)}`);
       checked++;
     }
-    expect(checked).toBe(pairs.length - 3);
+    expect(checked).toBe(pairs.length - 3 - publicPairs);
+    expect(publicPairs).toBeLessThan(pairs.length / 5);
     expect(off.slice(0, 10)).toEqual([]);
   });
 

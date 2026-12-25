@@ -17,6 +17,8 @@ import type { CompanyProfile } from "@/types/company";
 import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import { companyMetaDisclosedFigure } from "@/lib/companyMetaDisclosed";
 import { buildCompanyMetadata } from "@/lib/seo";
+import { getOfficialEntryPay } from "@/data/publicEntryPay";
+import { getPublicPay } from "@/data/publicPay";
 
 type CompanyMetadataInput = Parameters<typeof buildCompanyMetadata>[0];
 
@@ -30,12 +32,15 @@ export function companyMetadataInput(company: CompanyProfile): CompanyMetadataIn
   const leadTotal =
     company.salary.lead.base + (company.salary.lead.incentive.avgAmount || 0);
   const disclosedAverage = companyMetaDisclosedFigure(company);
+  // 급여 공시 전체를 옮긴 공공기관(publicPay.ts)은 쪽의 연봉표 첫 줄·맨 위 칸과 같은 공시 초임을 쓴다(2026-12-25)
+  const officialEntry = getPublicPay(company.id) ? getOfficialEntryPay(company) : null;
 
   return {
     id: company.id,
     name: company.name.ko,
     industry: company.industry,
-    averageSalary: entryTotal,
+    averageSalary: officialEntry?.totalWon ?? entryTotal,
+    ...(officialEntry ? { officialEntry: true } : {}),
     seniorSalary: seniorTotal,
     juniorSalary: juniorTotal,
     leadSalary: leadTotal,

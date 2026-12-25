@@ -8,6 +8,8 @@
 //  - tier "conglomerate" 인데 대기업집단에서 나온 곳(독립계), 공공기관운영법상 공기업(한국전력공사·한국가스공사)
 //  - tier "foreign" 인데 국내 회계사가 출자한 회계법인(4대 회계법인은 해외 네트워크의 한국 회원사이지 외국계 회사가 아니다, 2026-12-25)
 //  - tier "foreign" 인데 국내 대기업집단 계열사(스타벅스코리아 = 이마트가 67.5%를 가진 에스씨케이컴퍼니, 2026-12-25)
+//  - tier "public" 인데 공기업이 아니라 준정부기관·기타공공기관인 곳(알리오 기관 목록의 '기관유형', 2026-12-25 — 건강보험공단·국민연금공단·수출입은행 등 18곳).
+//    배지만 원래보다 한 음절 길다('공공기관') — 휴대폰에서는 배지가 줄 밖에 떠 있고 넓은 화면에서는 제목 옆 자리가 남아 광고가 내려가지 않는다(실측)
 //  - tier "public" 인데 공기업이 아닌 방송사(MBC 는 방송문화진흥회가 최대주주인 주식회사, YTN 은 2024년부터 유진그룹 계열이 최대주주)
 // ⚠️ 이 라벨들은 광고 위에 놓인다. 보정 라벨은 원래 라벨과 같은 음절 수이거나 더 짧아야 하고(한글 음절 폭은 모두 같다),
 //    원래 tier 가 맞지 않는 보정은 적용하지 않는다(DISPLAY_TIER_BASE).
@@ -25,7 +27,8 @@ export type CompanyDisplayTier =
   | "publicCorp"
   | "broadcaster"
   | "big4"
-  | "groupAffiliate";
+  | "groupAffiliate"
+  | "publicBody";
 
 type TierCompany = Pick<CompanyProfile, "id" | "tier">;
 
@@ -41,6 +44,7 @@ const DISPLAY_TIER_BASE: Record<CompanyDisplayTier, CompanyProfile["tier"]> = {
   broadcaster: "public",
   big4: "foreign",
   groupAffiliate: "foreign",
+  publicBody: "public",
 };
 
 /**
@@ -76,6 +80,10 @@ const DISPLAY_TIER_IDS: Record<CompanyDisplayTier, readonly string[]> = {
   broadcaster: ["mbc", "ytn"],
   big4: ["pwc-korea", "kpmg-korea", "ey-hanyoung", "deloitte-anjin"],
   groupAffiliate: ["starbucks-korea"],
+  publicBody: [
+    "nhis", "nps", "krc", "hira", "knto", "koica", "korea-env-corp", "koroad", "credit-guarantee", "depic", "housing-finance", "kamco", "kcomwel",
+    "kibo", "kspo", "exim-bank", "kic", "kdb",
+  ],
 };
 
 const DISPLAY_TIER_BY_ID: ReadonlyMap<string, CompanyDisplayTier> = new Map(
@@ -96,6 +104,7 @@ const BADGE: Record<CompanyDisplayTier, string> = {
   broadcaster: "방송사",
   big4: "빅4",
   groupAffiliate: "대기업",
+  publicBody: "공공기관",
 };
 
 /** 회사 본문 첫 문단 '{라벨} 분류의' — 원래 문구(성장 단계 스타트업·유니콘 IT/스타트업·대기업 계열·공기업/공공기관)와 같은 띄어쓰기·음절 수 */
@@ -110,6 +119,7 @@ const NARRATIVE: Record<CompanyDisplayTier, string> = {
   broadcaster: "방송사/언론기관",
   big4: "빅4",
   groupAffiliate: "대기업",
+  publicBody: "공기업/공공기관",
 };
 
 /** 원래 tier 가 맞는 보정 라벨만 돌려준다 (없으면 null → 종전 라벨) */

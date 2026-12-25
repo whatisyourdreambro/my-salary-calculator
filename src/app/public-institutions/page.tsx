@@ -10,6 +10,7 @@ import { autoBreadcrumbLd, faqLd } from "@/lib/structuredData";
 import { PUBLIC_INSTITUTION_FAQ, PUBLIC_INSTITUTION_SALARY_PATH as PATH, PUBLIC_INSTITUTION_SALARY_TITLE as TITLE } from "@/lib/publicInstitutionSalary";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { officialEntryPayById } from "@/data/publicEntryPay";
+import { getPublicPay } from "@/data/publicPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import PublicInstitutionSalaryClient from "./PublicInstitutionSalaryClient";
 
@@ -20,12 +21,14 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: ["공기업 연봉 계산기", "공공기관 연봉", "알리오 평균보수", "공기업 신입 초임", "지방공기업 연봉", "공기업 실수령액"],
 });
 
-// 알리오 2025년 결산 — 신입 초임(publicEntryPay)과 직원 평균보수(회사 자료 disclosed)가 모두 확인된 기관만
+// 알리오 2025년 결산 — 신입 초임(publicEntryPay)과 직원 평균보수가 모두 확인된 기관만. 평균은 급여 공시를 옮긴 곳(publicPay)이면 그 값, 아니면 회사 자료 disclosed
 const OFFICIAL_PAY_ROWS = [...officialEntryPayById].flatMap(([id, entry]) => {
   const company = companyRepository.getAll().find((c) => c.id === id);
-  if (!company?.disclosed || company.disclosed.fiscalYear !== entry.fiscalYear) return [];
+  const pay = getPublicPay(id);
+  const avgManwon = pay ? Math.round(pay.years[0][2] / 10) : company?.disclosed?.fiscalYear === entry.fiscalYear ? company.disclosed.avgSalaryManwon : null;
+  if (!company || avgManwon === null) return [];
   return [{
-    id, name: company.name.ko, entryManwon: Math.round(entry.totalWon / 10_000), avgManwon: company.disclosed.avgSalaryManwon,
+    id, name: company.name.ko, entryManwon: Math.round(entry.totalWon / 10_000), entryHasBonus: entry.bonusWon > 0, avgManwon,
     sourceUrl: `https://www.alio.go.kr/item/itemReportTerm.do?apbaId=${entry.apbaId}&reportFormRootNo=2060`,
   }];
 }).sort((a, b) => b.entryManwon - a.entryManwon);
@@ -77,13 +80,13 @@ export default function PublicInstitutionsPage() {
               <th scope="col">기관</th><th scope="col" className="text-right">신입 초임</th><th scope="col" className="text-right">평균보수</th><th scope="col" className="text-right">공시</th>
             </tr></thead>
             <tbody>{OFFICIAL_PAY_ROWS.map((row) => <tr key={row.id}>
-              <th scope="row" className="bg-transparent font-semibold"><Link href={`/salary-db/${row.id}`} className="text-link underline underline-offset-4">{row.name}</Link></th>
+              <th scope="row" className="bg-transparent font-semibold"><Link href={`/salary-db/${row.id}`} className="text-link underline underline-offset-4">{row.name}</Link>{row.entryHasBonus ? "*" : ""}</th>
               <td className="text-right tabular-nums">{formatManwonKorean(row.entryManwon)}</td>
               <td className="text-right tabular-nums">{formatManwonKorean(row.avgManwon)}</td>
               <td className="text-right"><a href={row.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${row.name} ALIO 공시 원문`} className="text-link underline underline-offset-4">원문</a></td>
             </tr>)}</tbody>
           </table>
-          <p className="mt-4 text-sm leading-7 text-muted-foreground">평균보수는 정규직 1인당 금액으로 성과급이 들어 있습니다. 신입 초임은 한국수자원공사와 한국도로공사만 성과상여금을 포함하고 나머지는 성과급이 없습니다. 1만원 미만은 반올림했습니다.</p>
+          <p className="mt-4 text-sm leading-7 text-muted-foreground">평균보수는 정규직 1인당 금액으로 성과급이 들어 있습니다. 신입 초임은 대졸 기준이고, *를 붙인 기관만 성과상여금이 들어 있으며 나머지는 성과급이 빠져 있습니다. 1만원 미만은 반올림했습니다.</p>
         </section>
 
         <section aria-labelledby="reading-disclosure-heading" className="mt-14 rounded-2xl border border-border bg-card p-5 sm:p-8">

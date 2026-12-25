@@ -10,6 +10,7 @@ vi.mock("@/components/AppLink", () => ({
 
 import CompanyFaq from "@/components/CompanyFaq";
 import { officialEntryPayById, companySalaryTableRow } from "@/data/publicEntryPay";
+import { getPublicPay, PUBLIC_PAY_IDS } from "@/data/publicPay";
 import { industriesData } from "@/data/industriesData";
 import { getRegionById, regionsData } from "@/data/regionsData";
 import { getIndustryBenchmark, getIndustryRanking } from "@/lib/companyContentBuilder";
@@ -38,7 +39,7 @@ describe("회사 FAQ", () => {
     for (const c of companies) {
       buildCompanyFaq(c).forEach((item, i) => {
         if (i === 0 && !c.disclosed) return expect(item.answer, c.id).toMatch(/3~5년차 약 [\d억, ]+만?원/);
-        expect(item.answer.split(/(?:니다|습니다)[.(]/)[0], `${c.id} ${item.question}`).toMatch(/\d+(만|억|시간|%)|\d만원/);
+        expect(item.answer.split(/(?:니다|습니다)[.(]/)[0], `${c.id} ${item.question}`).toMatch(/\d+(만|억|시간|%|명)|\d만원/);
       });
     }
   });
@@ -65,12 +66,13 @@ describe("회사 FAQ", () => {
     expect(checked).toBe(companies.filter((c) => !c.isGlobal).length);
   });
 
-  it("공공기관 10곳의 신입 답은 알리오 공시 초임이고, 자체 추정과 기준이 다르다고 적는다", () => {
-    expect(officialEntryPayById.size).toBe(10);
+  it("공공기관의 신입 답은 알리오 공시 초임이고, 자체 추정이 따로 있으면 무엇인지 적는다", () => {
+    expect([...officialEntryPayById.keys()].filter((id) => !getPublicPay(id)).sort()).toEqual(["kdb"]);
+    expect(officialEntryPayById.size).toBe(PUBLIC_PAY_IDS.length + 1);
     for (const [id, official] of officialEntryPayById) {
       const entry = answer(id, "신입 초봉");
       expect(entry, id).toContain(`${official.fiscalYear}년 결산 공시 기준 ${label(official.totalWon)}입니다`);
-      expect(entry, id).toContain("자체 추정치로 기준이 다릅니다");
+      expect(entry, id).toContain(getPublicPay(id) ? "성과급까지 받는 2년차는 약 " : "자체 추정치로 기준이 다릅니다");
       expect(answer(id, "월급 실수령액"), id).toContain(`알리오 공시 신입 초임 ${label(official.totalWon)}`);
       expect(answer(id, "시니어 연봉은 신입 대비"), id).toContain(`알리오 공시 신입 초임 ${label(official.totalWon)}보다`);
       expect(answer(id, "같은 업종 내"), id).toContain("공시 초임이 아닌 1~2년차 자체 추정");

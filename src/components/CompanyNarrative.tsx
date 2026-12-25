@@ -18,6 +18,7 @@ import { josa, josaParticle } from "@/lib/josa";
 import { displayTierNarrative } from "@/lib/companyDisplayTier";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { companySalaryTableRow, getOfficialEntryPay } from "@/data/publicEntryPay";
+import { getPublicPay } from "@/data/publicPay";
 import StaffPayTable from "@/components/StaffPayTable";
 import { getStaffPayByCompany, staffPaySentences } from "@/lib/salary-data/staffPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
@@ -56,6 +57,8 @@ export default function CompanyNarrative({ company }: Props) {
     (company.salary.executive.incentive.avgAmount || 0);
   // 알리오 초임이 있는 공공기관은 위 표의 신입 행이 공시 초임이라, 여기 신입 금액이 추정임을 밝힌다 (글자 수·텍스트 노드 구조는 다른 회사와 같다 — 광고 위)
   const hasOfficialEntry = getOfficialEntryPay(company) !== null;
+  // 급여 공시를 옮긴 공공기관 — 인센티브 추정과 연차 사용률 추정 대신 공시된 1인 평균 성과상여금과 육아휴직 인원을 적는다. 두 문장 모두 종전보다 짧다(광고 위)
+  const publicPay = getPublicPay(company.id);
   const notes = getCompanyPayNotes(company.id);
   // 별칭 자료에는 회사 이름과 똑같은 말도 들어 있다(현대자동차·KBS 등) — '다른 이름' 문장에서는 뺀다
   const otherNames = company.aliases?.filter((alias) => alias !== koName) ?? [];
@@ -135,6 +138,8 @@ export default function CompanyNarrative({ company }: Props) {
               보상 구조는 별도 인센티브 없이 전액 현금 연봉 중심으로 책정되는
               것으로 알려져 있어, 기본급 자체가 곧 영끌 연봉에 해당합니다.
             </>
+          ) : publicPay ? (
+            <>{`성과상여금은 ${publicPay.years[0][0]}년 1인 평균 ${formatManwonKorean(Math.round(publicPay.years[0][3] / 10))}입니다.`}</>
           ) : incentiveLeftOut ? (
             // 종전 문장의 낱말 폭 안에 들어가는 말(line-proof SAFE) — 광고 위 줄 수가 늘지 않는다
             <>인센티브는 지급률 보도가 없습니다.</>
@@ -182,6 +187,8 @@ export default function CompanyNarrative({ company }: Props) {
               연차는 무제한(자율) 운영으로 알려져 있어 정해진 일수 없이 팀·개인
               자율에 맡겨집니다.
             </>
+          ) : publicPay ? (
+            <>{`${publicPay.years[0][0]}년 육아휴직은 ${(publicPay.leave[0] + publicPay.leave[1]).toLocaleString("ko-KR")}명이 썼습니다.`}</>
           ) : (
             <>
               연차는 연 {vacation.days}일 부여되고 실사용률은 약{" "}

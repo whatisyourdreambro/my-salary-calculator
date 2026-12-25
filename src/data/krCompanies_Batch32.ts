@@ -12,12 +12,22 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "⚡",
     description: "한국전력 발전 자회사. 화력·신재생 발전소를 운영하는 시장형 공기업.",
+    // 알리오 2025년 결산 원문(2026-12-25) — 한전·가스공사와 같은 기준. DART 사업보고서 평균은 직원 범위와 산정 방식이 달라 카드에 쓰지 않는다
+    disclosed: {
+      avgSalaryManwon: 9899,
+      fiscalYear: "2025",
+      avgTenureYears: 16.9,
+      source: "알리오(공공기관 경영정보 공개시스템) 2025년 결산 직원 평균보수 공시 (2026-04-10 제출)",
+      sourceUrl: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0066&reportFormRootNo=2060",
+      note: "정규직 1인당 평균보수(성과상여금 2,386만원 포함 총액). 신입 초임은 2025년 결산 4,754만원입니다.",
+    },
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0066)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 42000000, incentive: { target: 12, max: 25, avgAmount: 5500000 } },
-      junior: { base: 52000000, incentive: { target: 12, max: 25, avgAmount: 7000000 } },
-      senior: { base: 70000000, incentive: { target: 14, max: 28, avgAmount: 10000000 } },
-      lead: { base: 92000000, incentive: { target: 16, max: 32, avgAmount: 14000000 } },
-      executive: { base: 145000000, incentive: { target: 20, max: 40, avgAmount: 28000000 } },
+      entry: { base: 47500000, incentive: { target: 38, max: 38, avgAmount: 15500000 } },
+      junior: { base: 51200000, incentive: { target: 38, max: 38, avgAmount: 16300000 } },
+      senior: { base: 58400000, incentive: { target: 38, max: 38, avgAmount: 18600000 } },
+      lead: { base: 67200000, incentive: { target: 38, max: 38, avgAmount: 21300000 } },
+      executive: { base: 125520000, incentive: { target: 62, max: 62, avgAmount: 78230000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 23, usageRate: 88 }, remoteWork: { policy: "office", description: "울산 본사·발전소 근무, 발전소는 교대근무" } },
     benefits: [
@@ -25,7 +35,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "family", title: "사택·학자금", description: "사택 제공과 자녀 학자금 지원", value: 12000000 },
     ],
     culture: { score: 7.8, keywords: ["공기업", "발전", "안정"], pros: ["높은 고용 안정성과 워라밸", "사택·학자금 등 탄탄한 복지"], cons: ["발전소 교대근무 직군의 강도", "공공기관 특유의 경직된 문화"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "korea-south-east-power",
@@ -34,12 +44,22 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "⚡",
     description: "한국전력 발전 자회사. 영흥화력 등 발전소와 신재생 사업을 운영.",
+    // 알리오 2025년 결산 원문(2026-12-25) — 한전·가스공사와 같은 기준. DART 사업보고서 평균은 직원 범위와 산정 방식이 달라 카드에 쓰지 않는다
+    disclosed: {
+      avgSalaryManwon: 9964,
+      fiscalYear: "2025",
+      avgTenureYears: 14.7,
+      source: "알리오(공공기관 경영정보 공개시스템) 2025년 결산 직원 평균보수 공시 (2026-04-10 제출)",
+      sourceUrl: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0042&reportFormRootNo=2060",
+      note: "정규직 1인당 평균보수(성과상여금 2,498만원 포함 총액). 신입 초임은 2025년 결산 4,488만원입니다.",
+    },
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0042)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 42000000, incentive: { target: 12, max: 25, avgAmount: 5500000 } },
-      junior: { base: 52000000, incentive: { target: 12, max: 25, avgAmount: 7000000 } },
-      senior: { base: 70000000, incentive: { target: 14, max: 28, avgAmount: 10000000 } },
-      lead: { base: 92000000, incentive: { target: 16, max: 32, avgAmount: 14000000 } },
-      executive: { base: 145000000, incentive: { target: 20, max: 40, avgAmount: 28000000 } },
+      entry: { base: 44800000, incentive: { target: 44, max: 44, avgAmount: 13700000 } },
+      junior: { base: 48700000, incentive: { target: 44, max: 44, avgAmount: 16300000 } },
+      senior: { base: 58100000, incentive: { target: 44, max: 44, avgAmount: 19400000 } },
+      lead: { base: 69700000, incentive: { target: 44, max: 44, avgAmount: 23300000 } },
+      executive: { base: 125530000, incentive: { target: 70, max: 70, avgAmount: 88000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 23, usageRate: 88 }, remoteWork: { policy: "office", description: "진주 본사·발전소 근무, 발전소는 교대근무" } },
     benefits: [
@@ -47,7 +67,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "family", title: "사택·학자금", description: "사택 제공과 자녀 학자금 지원", value: 12000000 },
     ],
     culture: { score: 7.8, keywords: ["공기업", "발전", "안정"], pros: ["높은 고용 안정성과 워라밸", "지방 이전 기관 정주 복지"], cons: ["교대근무 직군 강도", "경직된 공공 문화"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "korea-southern-power",
@@ -64,12 +84,13 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "⚡",
     description: "한국전력 발전 자회사. 하동·신인천 등 발전소와 신재생 사업을 운영.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0043)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 42000000, incentive: { target: 12, max: 25, avgAmount: 5500000 } },
-      junior: { base: 52000000, incentive: { target: 12, max: 25, avgAmount: 7000000 } },
-      senior: { base: 70000000, incentive: { target: 14, max: 28, avgAmount: 10000000 } },
-      lead: { base: 92000000, incentive: { target: 16, max: 32, avgAmount: 14000000 } },
-      executive: { base: 145000000, incentive: { target: 20, max: 40, avgAmount: 28000000 } },
+      entry: { base: 47100000, incentive: { target: 40, max: 40, avgAmount: 13900000 } },
+      junior: { base: 50800000, incentive: { target: 40, max: 40, avgAmount: 15700000 } },
+      senior: { base: 59600000, incentive: { target: 40, max: 40, avgAmount: 18400000 } },
+      lead: { base: 70300000, incentive: { target: 40, max: 40, avgAmount: 21700000 } },
+      executive: { base: 125520000, incentive: { target: 62, max: 62, avgAmount: 78230000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 23, usageRate: 88 }, remoteWork: { policy: "office", description: "부산 본사·발전소 근무, 발전소는 교대근무" } },
     benefits: [
@@ -77,7 +98,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "family", title: "사택·학자금", description: "사택 제공과 자녀 학자금 지원", value: 12000000 },
     ],
     culture: { score: 7.8, keywords: ["공기업", "발전", "안정"], pros: ["높은 고용 안정성", "탄탄한 복지와 워라밸"], cons: ["교대근무 직군 강도", "경직된 공공 문화"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "korea-western-power",
@@ -86,12 +107,22 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "⚡",
     description: "한국전력 발전 자회사. 태안발전본부 등을 운영하는 시장형 공기업.",
+    // 알리오 2025년 결산 원문(2026-12-25) — 한전·가스공사와 같은 기준. DART 사업보고서 평균은 직원 범위와 산정 방식이 달라 카드에 쓰지 않는다
+    disclosed: {
+      avgSalaryManwon: 9795,
+      fiscalYear: "2025",
+      avgTenureYears: 14.8,
+      source: "알리오(공공기관 경영정보 공개시스템) 2025년 결산 직원 평균보수 공시 (2026-04-06 제출)",
+      sourceUrl: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0082&reportFormRootNo=2060",
+      note: "정규직 1인당 평균보수(성과상여금 2,108만원 포함 총액). 신입 초임은 2025년 결산 4,981만원입니다.",
+    },
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0082)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 42000000, incentive: { target: 12, max: 25, avgAmount: 5500000 } },
-      junior: { base: 52000000, incentive: { target: 12, max: 25, avgAmount: 7000000 } },
-      senior: { base: 70000000, incentive: { target: 14, max: 28, avgAmount: 10000000 } },
-      lead: { base: 92000000, incentive: { target: 16, max: 32, avgAmount: 14000000 } },
-      executive: { base: 145000000, incentive: { target: 20, max: 40, avgAmount: 28000000 } },
+      entry: { base: 49800000, incentive: { target: 33, max: 33, avgAmount: 13200000 } },
+      junior: { base: 53800000, incentive: { target: 33, max: 33, avgAmount: 14700000 } },
+      senior: { base: 62000000, incentive: { target: 33, max: 33, avgAmount: 17000000 } },
+      lead: { base: 72200000, incentive: { target: 33, max: 33, avgAmount: 19800000 } },
+      executive: { base: 125530000, incentive: { target: 47, max: 47, avgAmount: 58670000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 23, usageRate: 88 }, remoteWork: { policy: "office", description: "태안 본사·발전소 근무, 발전소는 교대근무" } },
     benefits: [
@@ -99,7 +130,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "family", title: "사택·학자금", description: "사택 제공과 자녀 학자금 지원", value: 12000000 },
     ],
     culture: { score: 7.7, keywords: ["공기업", "발전", "안정"], pros: ["높은 고용 안정성과 복지", "워라밸 양호"], cons: ["교대근무 강도", "지방 발전소 정주 여건"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "korea-midland-power",
@@ -116,12 +147,13 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "⚡",
     description: "한국전력 발전 자회사. 보령발전본부 등을 운영하는 시장형 공기업.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0259)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 42000000, incentive: { target: 12, max: 25, avgAmount: 5500000 } },
-      junior: { base: 52000000, incentive: { target: 12, max: 25, avgAmount: 7000000 } },
-      senior: { base: 70000000, incentive: { target: 14, max: 28, avgAmount: 10000000 } },
-      lead: { base: 92000000, incentive: { target: 16, max: 32, avgAmount: 14000000 } },
-      executive: { base: 145000000, incentive: { target: 20, max: 40, avgAmount: 28000000 } },
+      entry: { base: 47400000, incentive: { target: 39, max: 39, avgAmount: 14100000 } },
+      junior: { base: 51400000, incentive: { target: 39, max: 39, avgAmount: 16100000 } },
+      senior: { base: 60200000, incentive: { target: 39, max: 39, avgAmount: 18800000 } },
+      lead: { base: 71300000, incentive: { target: 39, max: 39, avgAmount: 22200000 } },
+      executive: { base: 125530000, incentive: { target: 55, max: 55, avgAmount: 68450000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 23, usageRate: 88 }, remoteWork: { policy: "office", description: "보령 본사·발전소 근무, 발전소는 교대근무" } },
     benefits: [
@@ -129,7 +161,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "family", title: "사택·학자금", description: "사택 제공과 자녀 학자금 지원", value: 12000000 },
     ],
     culture: { score: 7.7, keywords: ["공기업", "발전", "안정"], pros: ["높은 고용 안정성", "탄탄한 복지와 워라밸"], cons: ["교대근무 강도", "경직된 공공 문화"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "kepco-kps",
@@ -138,12 +170,22 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "🔧",
     description: "발전설비 정비·유지보수 전문 공기업. 국내외 발전소 정비 사업을 수행.",
+    // 알리오 2025년 결산 원문(2026-12-25) — 한전·가스공사와 같은 기준. DART 사업보고서 평균은 직원 범위와 산정 방식이 달라 카드에 쓰지 않는다
+    disclosed: {
+      avgSalaryManwon: 8803,
+      fiscalYear: "2025",
+      avgTenureYears: 14.3,
+      source: "알리오(공공기관 경영정보 공개시스템) 2025년 결산 직원 평균보수 공시 (2026-04-30 제출)",
+      sourceUrl: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0305&reportFormRootNo=2060",
+      note: "정규직 1인당 평균보수(성과상여금 1,758만원 포함 총액). 신입 초임은 2025년 결산 4,457만원입니다.",
+    },
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0305)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 41000000, incentive: { target: 11, max: 24, avgAmount: 5000000 } },
-      junior: { base: 50000000, incentive: { target: 11, max: 24, avgAmount: 6500000 } },
-      senior: { base: 68000000, incentive: { target: 13, max: 27, avgAmount: 9500000 } },
-      lead: { base: 89000000, incentive: { target: 15, max: 30, avgAmount: 13000000 } },
-      executive: { base: 140000000, incentive: { target: 19, max: 38, avgAmount: 26000000 } },
+      entry: { base: 44600000, incentive: { target: 32, max: 32, avgAmount: 12400000 } },
+      junior: { base: 49600000, incentive: { target: 32, max: 32, avgAmount: 12400000 } },
+      senior: { base: 57200000, incentive: { target: 32, max: 32, avgAmount: 14300000 } },
+      lead: { base: 66800000, incentive: { target: 32, max: 32, avgAmount: 16700000 } },
+      executive: { base: 123810000, incentive: { target: 55, max: 55, avgAmount: 67510000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 86 }, remoteWork: { policy: "office", description: "나주 본사·전국 발전소 정비 현장 근무" } },
     benefits: [
@@ -151,7 +193,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "family", title: "사택·학자금", description: "현장 근무자 사택과 학자금 지원", value: 10000000 },
     ],
     culture: { score: 7.4, keywords: ["공기업", "발전정비", "안정"], pros: ["발전설비 정비 분야 안정성", "공공기관 복지"], cons: ["발전소 현장 정비 근무 강도", "지방·해외 현장 파견"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "kepco-kdn",
@@ -160,12 +202,13 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "🖧",
     description: "전력 IT·전력 ICT 시스템을 운영하는 한국전력 계열 공공기관.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0306)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 41000000, incentive: { target: 11, max: 24, avgAmount: 5000000 } },
-      junior: { base: 50000000, incentive: { target: 11, max: 24, avgAmount: 6500000 } },
-      senior: { base: 67000000, incentive: { target: 13, max: 27, avgAmount: 9000000 } },
-      lead: { base: 88000000, incentive: { target: 15, max: 30, avgAmount: 12500000 } },
-      executive: { base: 138000000, incentive: { target: 19, max: 38, avgAmount: 25000000 } },
+      entry: { base: 37300000, incentive: { target: 30, max: 30, avgAmount: 11200000 } },
+      junior: { base: 41700000, incentive: { target: 30, max: 30, avgAmount: 11800000 } },
+      senior: { base: 49100000, incentive: { target: 30, max: 30, avgAmount: 13900000 } },
+      lead: { base: 58800000, incentive: { target: 30, max: 30, avgAmount: 16700000 } },
+      executive: { base: 123810000, incentive: { target: 47, max: 47, avgAmount: 57870000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 22, usageRate: 87 }, remoteWork: { policy: "office", description: "나주 본사 중심 근무" } },
     benefits: [
@@ -173,7 +216,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "family", title: "복지 지원", description: "학자금·경조 등 가족 복지", value: 8000000 },
     ],
     culture: { score: 7.5, keywords: ["공공기관", "전력IT", "안정"], pros: ["전력 IT 분야 공공기관 안정성", "양호한 워라밸"], cons: ["공공 IT 특유의 절차 중심 문화", "나주 소재"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "kepco-engineering",
@@ -182,12 +225,22 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "🏗️",
     description: "원자력·화력 발전소 설계 엔지니어링을 수행하는 한국전력 계열 공공기관.",
+    // 알리오 2025년 결산 원문(2026-12-25) — 한전·가스공사와 같은 기준. DART 사업보고서 평균은 직원 범위와 산정 방식이 달라 카드에 쓰지 않는다
+    disclosed: {
+      avgSalaryManwon: 10097,
+      fiscalYear: "2025",
+      avgTenureYears: 14.9,
+      source: "알리오(공공기관 경영정보 공개시스템) 2025년 결산 직원 평균보수 공시 (2026-09-30 제출)",
+      sourceUrl: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0248&reportFormRootNo=2060",
+      note: "정규직 1인당 평균보수(성과상여금 2,536만원 포함 총액). 신입 초임은 2025년 결산 4,313만원입니다.",
+    },
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0248)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 43000000, incentive: { target: 12, max: 26, avgAmount: 5800000 } },
-      junior: { base: 53000000, incentive: { target: 12, max: 26, avgAmount: 7500000 } },
-      senior: { base: 71000000, incentive: { target: 14, max: 28, avgAmount: 10500000 } },
-      lead: { base: 93000000, incentive: { target: 16, max: 32, avgAmount: 14500000 } },
-      executive: { base: 146000000, incentive: { target: 20, max: 40, avgAmount: 28000000 } },
+      entry: { base: 42200000, incentive: { target: 37, max: 37, avgAmount: 14800000 } },
+      junior: { base: 47600000, incentive: { target: 37, max: 37, avgAmount: 15900000 } },
+      senior: { base: 57300000, incentive: { target: 37, max: 37, avgAmount: 19200000 } },
+      lead: { base: 69600000, incentive: { target: 37, max: 37, avgAmount: 23400000 } },
+      executive: { base: 123800000, incentive: { target: 47, max: 47, avgAmount: 57860000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 86 }, remoteWork: { policy: "office", description: "김천 본사 중심 근무" } },
     benefits: [
@@ -195,7 +248,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "growth", title: "엔지니어링 전문성", description: "원자력·발전 설계 엔지니어 경력" },
     ],
     culture: { score: 7.5, keywords: ["공공기관", "발전설계", "엔지니어링"], pros: ["발전소 설계 엔지니어링 전문성", "공공기관 안정성"], cons: ["원전 정책에 따른 사업 변동", "김천 소재"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
 
   // --- PUBLIC: 금융 공공기관 ---
@@ -206,12 +259,13 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "🏛️",
     description: "부실채권 정리·국유재산 관리·서민금융 지원을 수행하는 금융 공공기관(캠코).",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0240)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 43000000, incentive: { target: 13, max: 27, avgAmount: 6000000 } },
-      junior: { base: 53000000, incentive: { target: 13, max: 27, avgAmount: 7800000 } },
-      senior: { base: 72000000, incentive: { target: 15, max: 30, avgAmount: 11000000 } },
-      lead: { base: 95000000, incentive: { target: 17, max: 34, avgAmount: 15500000 } },
-      executive: { base: 150000000, incentive: { target: 22, max: 42, avgAmount: 30000000 } },
+      entry: { base: 41700000, incentive: { target: 26, max: 26, avgAmount: 10800000 } },
+      junior: { base: 46900000, incentive: { target: 26, max: 26, avgAmount: 12100000 } },
+      senior: { base: 57700000, incentive: { target: 26, max: 26, avgAmount: 14800000 } },
+      lead: { base: 70800000, incentive: { target: 26, max: 26, avgAmount: 18200000 } },
+      executive: { base: 168730000, incentive: { target: 41, max: 41, avgAmount: 68980000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 23, usageRate: 88 }, remoteWork: { policy: "office", description: "부산 본사 중심 근무" } },
     benefits: [
@@ -219,7 +273,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "family", title: "학자금·복지", description: "자녀 학자금 등 가족 복지", value: 10000000 },
     ],
     culture: { score: 7.7, keywords: ["공공기관", "금융", "안정"], pros: ["금융 공공기관의 높은 안정성과 워라밸", "탄탄한 복지"], cons: ["공공기관 특유의 경직된 문화", "부산 소재"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "khug",
@@ -228,12 +282,13 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "🏛️",
     description: "전세보증금 반환보증·주택분양보증을 수행하는 주택금융 공공기관(HUG).",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0061)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 43000000, incentive: { target: 13, max: 27, avgAmount: 6000000 } },
-      junior: { base: 53000000, incentive: { target: 13, max: 27, avgAmount: 7800000 } },
-      senior: { base: 71000000, incentive: { target: 15, max: 30, avgAmount: 10800000 } },
-      lead: { base: 94000000, incentive: { target: 17, max: 34, avgAmount: 15000000 } },
-      executive: { base: 148000000, incentive: { target: 22, max: 42, avgAmount: 29000000 } },
+      entry: { base: 47800000, incentive: { target: 29, max: 29, avgAmount: 13200000 } },
+      junior: { base: 52000000, incentive: { target: 29, max: 29, avgAmount: 14000000 } },
+      senior: { base: 60700000, incentive: { target: 29, max: 29, avgAmount: 16300000 } },
+      lead: { base: 70900000, incentive: { target: 29, max: 29, avgAmount: 19100000 } },
+      executive: { base: 126640000, incentive: { target: 4, max: 4, avgAmount: 4930000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 86 }, remoteWork: { policy: "office", description: "부산 본사 중심 근무" } },
     benefits: [
@@ -241,7 +296,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "family", title: "학자금·복지", description: "자녀 학자금 등 가족 복지", value: 10000000 },
     ],
     culture: { score: 7.4, keywords: ["공공기관", "주택금융", "안정"], pros: ["주택금융 공공기관 안정성", "공공기관 복지"], cons: ["전세보증 사고 증가에 따른 업무 부담", "부산 소재"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
 
   // --- PUBLIC: 연구·기타 공공기관 ---
@@ -275,12 +330,13 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "🚦",
     description: "운전면허·교통안전 기관. 한국도로교통공단으로 개명.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0064)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 38000000, incentive: { target: 9, max: 20, avgAmount: 3800000 } },
-      junior: { base: 47000000, incentive: { target: 9, max: 20, avgAmount: 5000000 } },
-      senior: { base: 63000000, incentive: { target: 11, max: 24, avgAmount: 7500000 } },
-      lead: { base: 83000000, incentive: { target: 13, max: 28, avgAmount: 11000000 } },
-      executive: { base: 128000000, incentive: { target: 17, max: 34, avgAmount: 21000000 } },
+      entry: { base: 31600000, incentive: { target: 19, max: 19, avgAmount: 3900000 } },
+      junior: { base: 36900000, incentive: { target: 19, max: 19, avgAmount: 4600000 } },
+      senior: { base: 48000000, incentive: { target: 19, max: 19, avgAmount: 6000000 } },
+      lead: { base: 61300000, incentive: { target: 19, max: 19, avgAmount: 7700000 } },
+      executive: { base: 126640000, incentive: { target: 41, max: 41, avgAmount: 51790000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 41 }, vacation: { days: 23, usageRate: 89 }, remoteWork: { policy: "office", description: "원주 본사·전국 면허시험장 근무" } },
     benefits: [
@@ -288,7 +344,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "lifestyle", title: "워라밸", description: "정시 퇴근 문화와 높은 연차 사용률" },
     ],
     culture: { score: 7.3, keywords: ["공공기관", "교통안전", "워라밸"], pros: ["우수한 워라밸과 고용 안정성", "전국 근무지"], cons: ["공공기관 특유의 경직된 문화", "대국민 민원 업무"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "kspo",
@@ -297,12 +353,13 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "🏅",
     description: "체육 진흥 기금 조성·경륜경정·스포츠 지원 사업을 수행하는 공공기관.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0029)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 40000000, incentive: { target: 10, max: 22, avgAmount: 4200000 } },
-      junior: { base: 49000000, incentive: { target: 10, max: 22, avgAmount: 5500000 } },
-      senior: { base: 66000000, incentive: { target: 12, max: 26, avgAmount: 8200000 } },
-      lead: { base: 87000000, incentive: { target: 14, max: 30, avgAmount: 12000000 } },
-      executive: { base: 135000000, incentive: { target: 18, max: 36, avgAmount: 23000000 } },
+      entry: { base: 43800000, incentive: { target: 13, max: 13, avgAmount: 5700000 } },
+      junior: { base: 47300000, incentive: { target: 13, max: 13, avgAmount: 5700000 } },
+      senior: { base: 53600000, incentive: { target: 13, max: 13, avgAmount: 6400000 } },
+      lead: { base: 61600000, incentive: { target: 13, max: 13, avgAmount: 7400000 } },
+      executive: { base: 125220000, incentive: { target: 29, max: 29, avgAmount: 36580000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 41 }, vacation: { days: 23, usageRate: 88 }, remoteWork: { policy: "office", description: "서울 송파 본부 중심 근무" } },
     benefits: [
@@ -310,7 +367,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "lifestyle", title: "체육시설 이용", description: "공단 체육시설 이용 지원" },
     ],
     culture: { score: 7.4, keywords: ["공공기관", "체육", "안정"], pros: ["서울 소재 공공기관으로 정주 여건 양호", "우수한 워라밸"], cons: ["경륜경정 등 사업 특성", "공공기관 경직성"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
 
   // --- PUBLIC: 방송·레저 공기업 ---
@@ -343,12 +400,22 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "🎰",
     description: "내국인 출입 카지노·리조트를 운영하는 강원도 폐광지역 진흥 공기업.",
+    // 알리오 2025년 결산 원문(2026-12-25) — 한전·가스공사와 같은 기준. DART 사업보고서 평균은 직원 범위와 산정 방식이 달라 카드에 쓰지 않는다
+    disclosed: {
+      avgSalaryManwon: 8533,
+      fiscalYear: "2025",
+      avgTenureYears: 16.6,
+      source: "알리오(공공기관 경영정보 공개시스템) 2025년 결산 직원 평균보수 공시 (2026-09-30 제출)",
+      sourceUrl: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0005&reportFormRootNo=2060",
+      note: "정규직 1인당 평균보수(성과상여금 1,477만원 포함 총액). 신입 초임은 2025년 결산 4,045만원입니다.",
+    },
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0005)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 42000000, incentive: { target: 12, max: 26, avgAmount: 5500000 } },
-      junior: { base: 52000000, incentive: { target: 12, max: 26, avgAmount: 7000000 } },
-      senior: { base: 70000000, incentive: { target: 14, max: 30, avgAmount: 10000000 } },
-      lead: { base: 92000000, incentive: { target: 16, max: 34, avgAmount: 14000000 } },
-      executive: { base: 145000000, incentive: { target: 20, max: 42, avgAmount: 28000000 } },
+      entry: { base: 35600000, incentive: { target: 25, max: 25, avgAmount: 7400000 } },
+      junior: { base: 40100000, incentive: { target: 25, max: 25, avgAmount: 8400000 } },
+      senior: { base: 49600000, incentive: { target: 25, max: 25, avgAmount: 10400000 } },
+      lead: { base: 61200000, incentive: { target: 25, max: 25, avgAmount: 12800000 } },
+      executive: { base: 126640000, incentive: { target: 34, max: 34, avgAmount: 42750000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 84 }, remoteWork: { policy: "office", description: "강원 정선 본사·리조트 근무, 카지노는 교대근무" } },
     benefits: [
@@ -356,7 +423,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "family", title: "사택·복지", description: "사택 제공과 리조트 이용 복지", value: 10000000 },
     ],
     culture: { score: 7.3, keywords: ["공기업", "리조트", "안정"], pros: ["공기업 안정성과 사택 등 복지", "리조트 이용 복지"], cons: ["카지노 교대·야간 근무", "정선 소재로 정주 여건 제약"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "korea-racing-authority",
@@ -365,12 +432,13 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     tier: "public",
     logo: "🐎",
     description: "경마 시행·말산업 육성·축산발전기금 조성을 수행하는 공기업.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0185)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 41000000, incentive: { target: 11, max: 24, avgAmount: 5000000 } },
-      junior: { base: 51000000, incentive: { target: 11, max: 24, avgAmount: 6500000 } },
-      senior: { base: 68000000, incentive: { target: 13, max: 28, avgAmount: 9500000 } },
-      lead: { base: 90000000, incentive: { target: 15, max: 32, avgAmount: 13500000 } },
-      executive: { base: 140000000, incentive: { target: 19, max: 38, avgAmount: 27000000 } },
+      entry: { base: 47500000, incentive: { target: 31, max: 31, avgAmount: 12000000 } },
+      junior: { base: 51300000, incentive: { target: 31, max: 31, avgAmount: 13200000 } },
+      senior: { base: 58800000, incentive: { target: 31, max: 31, avgAmount: 15200000 } },
+      lead: { base: 68400000, incentive: { target: 31, max: 31, avgAmount: 17600000 } },
+      executive: { base: 117680000, incentive: { target: 31, max: 31, avgAmount: 36510000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "office", description: "과천 본사·경마장·지사 근무, 주말 경마 운영" } },
     benefits: [
@@ -378,7 +446,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
       { category: "family", title: "복지 지원", description: "학자금·경조 등 가족 복지", value: 9000000 },
     ],
     culture: { score: 7.2, keywords: ["공기업", "말산업", "안정"], pros: ["공기업의 높은 고용 안정성", "탄탄한 복지"], cons: ["주말 경마 운영에 따른 근무", "사행산업 규제 환경"] },
-    lastUpdated: "2026-05-18",
+    lastUpdated: "2026-12-25",
   },
 
   // --- 주요 미등록 대기업 ---

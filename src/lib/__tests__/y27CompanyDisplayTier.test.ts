@@ -29,6 +29,11 @@ describe("companyDisplayTier", () => {
     expect(corrected.length).toBeGreaterThan(60);
     for (const company of corrected) {
       if (BIG4.includes(company.id)) continue;
+      // 준정부기관·기타공공기관의 배지 '공공기관'만 한 음절 길다 — 휴대폰에서는 배지가 줄 밖에 떠 있고 넓은 화면에는 자리가 남는다(실측, 2026-12-25)
+      if (companyDisplayTier(company) === "publicBody") {
+        expect([displayTierBadge(company), displayTierNarrative(company)], company.id).toEqual(["공공기관", ORIGINAL.public.narrative]);
+        continue;
+      }
       const original = ORIGINAL[company.tier];
       expect(shape(displayTierBadge(company)!), company.id).toBe(shape(original.badge));
       expect(shape(displayTierNarrative(company)!), company.id).toBe(shape(original.narrative));
@@ -42,6 +47,8 @@ describe("companyDisplayTier", () => {
     expect(displayTierBadge(byId("naver"))).toBe("상장사");
     expect(displayTierBadge(byId("kepco"))).toBe("공기업");
     expect(displayTierBadge(byId("mbc"))).toBe("방송사");
+    expect(displayTierBadge(byId("nps"))).toBe("공공기관");
+    expect(displayTierBadge(byId("korail"))).toBeNull(); // 준시장형 공기업 — 원래 배지 '공기업'
     const stillStartup = companies.filter((c) => c.tier === "startup" && !companyDisplayTier(c)).map((c) => c.id).sort();
     expect(stillStartup).toEqual(["bespin-global", "class101", "fastcampus", "megazone-cloud", "moloco", "myrealtrip"]);
   });

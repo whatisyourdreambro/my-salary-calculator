@@ -82,34 +82,49 @@ export const krCompanies_Batch8: CompanyProfile[] = [
   // --- PUBLIC ENERGY ---
   {
     id: "kepco",
+    // 알리오 2025년 결산 원문(2026-12-25). 상장사라 DART 에도 직원 급여가 있지만 기준이 달라(전년 대비 +1.9%, 알리오는 +8.5%) 카드에 함께 쓰지 않는다
     disclosed: {
       avgSalaryManwon: 9638,
       fiscalYear: "2025",
-      source:
-        "매일경제 2026-05-06 '발전 공기업 연봉 1억원 시대' — 알리오(공공기관 경영정보 공개시스템) 2025년 정규직 평균보수 인용",
-      sourceUrl: "https://v.daum.net/v/20260506150304666",
-      note: "금감원 사업보고서가 아닌 알리오(ALIO) 공시 기준(정규직 1인당 평균보수). 상장사인 한전은 DART 사업보고서에도 직원 현황이 공시되나 산정 방식 차이로 소폭 다를 수 있음. 알리오 2025년 결산 공시 확정치: 신입 초임 4,721만원(기본급 4,051만원, 성과급은 전년 실적 평가분이라 신입 미지급), 평균 근속 191개월(약 15.9년).",
       avgTenureYears: 15.9,
+      source:
+        "알리오(공공기관 경영정보 공개시스템) 2025년 결산 직원 평균보수 공시 (기준일 2025-12-31, 2026-09-22 제출) — 원문 표 직접 확인",
+      sourceUrl: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0247&reportFormRootNo=2060",
+      note: "정규직 1인당 평균보수(성과상여금 2,391만원 포함 총액)로 2024년 8,884만원보다 8.5% 올랐습니다. 금감원 사업보고서(DART)의 평균은 산정 방식이 달라 이 값과 다릅니다. 신입 초임은 2025년 결산 4,721만원(기본급 4,051만원+수당, 성과급 제외)·2026년 예산 4,886만원.",
     },
     name: { ko: "한국전력공사", en: "KEPCO" },
     industry: "Energy",
     tier: "conglomerate",
     logo: "💡",
-    description: "대한민국 전력의 중심. 국민 생활의 빛.",
+    description: "송배전과 전기 판매를 맡는 공기업.",
+    // 직급별 연봉: 신입은 성과급까지 받는 2년차, 3~15년차는 공시 초임과 평균보수 사이를 근속으로 이은 추정, 임원은 상임이사 공시값 — 계산은 src/data/publicPay.ts publicPayEstimate.
+    // target·max 는 2025년 평균 성과상여금 ÷ 평균 기본급(임원은 상임이사 성과급 ÷ 기본급), 화면에는 1인 평균 금액을 쓴다.
     salary: {
-      entry: { base: 44000000, incentive: { target: 10, max: 20, avgAmount: 6000000 } },
-      junior: { base: 54000000, incentive: { target: 10, max: 20, avgAmount: 8000000 } },
-      senior: { base: 72000000, incentive: { target: 10, max: 20, avgAmount: 12000000 } },
-      lead: { base: 92000000, incentive: { target: 10, max: 20, avgAmount: 16000000 } },
-      executive: { base: 170000000, incentive: { target: 20, max: 35, avgAmount: 35000000 } },
+      entry: { base: 47300000, incentive: { target: 39, max: 39, avgAmount: 15700000 } },
+      junior: { base: 50800000, incentive: { target: 39, max: 39, avgAmount: 16700000 } },
+      senior: { base: 57900000, incentive: { target: 39, max: 39, avgAmount: 19100000 } },
+      lead: { base: 66500000, incentive: { target: 39, max: 39, avgAmount: 22000000 } },
+      executive: { base: 138340000, incentive: { target: 62, max: 62, avgAmount: 86070000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 21, usageRate: 88 }, remoteWork: { policy: "hybrid", description: "유연근무제 운영" } },
+    // 2026-12-25 근무 형태·복지·장단점은 확인한 값만 — 연차는 법정 15일, 사용률·실근무시간은 출처가 없는 참고값이라 화면에 추정이라고 쓴다.
+    // 유연근무 2025년: 알리오 2140(C0247). 학자금 대부(이자 없음)와 상환금 지원(학기 최대 200만원)·사택·합숙소: 2080.
+    // 경영평가 성과급 1인 평균 2023년 271만원 · 2025년 1,195만원: 경북매일 2026-09-30. 평가 등급 A(2024·2025년도): 재정경제부 2026-06-19
+    workLife: {
+      weeklyHours: { contract: 40, real: 42 },
+      vacation: { days: 15, usageRate: 88 },
+      remoteWork: { policy: "office", description: "재택 94명·선택근무 10,569명" },
+    },
     benefits: [
-      { category: "family", title: "사택 및 기숙사", description: "전국 사업소 사택·기숙사 제공", value: 6000000 },
-      { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 8000000 },
+      { category: "family", title: "사택 및 기숙사", description: "전국 사업소 사택·합숙소 운영" },
+      { category: "financial", title: "자녀 학자금", description: "대학생 자녀 무이자 대부" },
     ],
-    culture: { score: 7.8, keywords: ["공기업", "안정", "복지"], pros: ["높은 고용 안정성", "체계적인 복지와 연금", "공기업 특유의 워라밸"], cons: ["순환 보직과 지방 발령 가능성"] },
-    lastUpdated: "2026-05-15",
+    culture: {
+      score: 7.8,
+      keywords: ["공기업", "안정", "복지"],
+      pros: ["평균 근속 15.9년", "2년 연속 경영평가 우수(A)", "선택근무 10,569명(2025년)"],
+      cons: ["본사 전남 나주", "성과급 변동 큼(271만~1,195만원)"],
+    },
+    lastUpdated: "2026-12-25",
   },
   {
     id: "kogas",
@@ -166,12 +181,13 @@ export const krCompanies_Batch8: CompanyProfile[] = [
         ],
       },
     ],
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0147)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 46000000, incentive: { target: 10, max: 20, avgAmount: 7000000 } },
-      junior: { base: 56000000, incentive: { target: 10, max: 20, avgAmount: 9000000 } },
-      senior: { base: 75000000, incentive: { target: 10, max: 20, avgAmount: 13000000 } },
-      lead: { base: 95000000, incentive: { target: 10, max: 20, avgAmount: 17000000 } },
-      executive: { base: 175000000, incentive: { target: 20, max: 35, avgAmount: 38000000 } },
+      entry: { base: 50900000, incentive: { target: 33, max: 33, avgAmount: 11600000 } },
+      junior: { base: 56200000, incentive: { target: 33, max: 33, avgAmount: 11800000 } },
+      senior: { base: 65700000, incentive: { target: 33, max: 33, avgAmount: 13800000 } },
+      lead: { base: 77600000, incentive: { target: 33, max: 33, avgAmount: 16400000 } },
+      executive: { base: 126640000, incentive: { target: 47, max: 47, avgAmount: 59190000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 21, usageRate: 87 }, remoteWork: { policy: "hybrid", description: "유연근무제 운영" } },
     benefits: [
@@ -179,7 +195,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 전액 지원", value: 9000000 },
     ],
     culture: { score: 7.9, keywords: ["공기업", "안정", "에너지"], pros: ["우수한 고용 안정성과 복지", "에너지 공기업 중 양호한 처우", "수도권 외 본사의 쾌적한 환경"], cons: ["대구 본사 이전에 따른 거주지 고민", "공기업 특유의 보수적 의사결정"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
 
   // --- CHEMICAL ---

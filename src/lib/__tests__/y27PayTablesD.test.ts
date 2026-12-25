@@ -135,7 +135,7 @@ describe("근로복지공단 — 알리오 2025년 결산 신입사원 초임", 
     expect((26_200 + 6_712 + 3_176 + 550) * 1000).toBe(pay.totalWon);
     expect(pay.baseWon).toBe(26_200_000);
     expect(companySalaryTableRow(get("kcomwel"), "entry").total).toBe(36_638_000);
-    // 요약 카드·제목은 자체 추정 그대로다
-    expect(totals("kcomwel")[0]).toBe(4150);
+    // 성과급까지 받는 2년차 추정 — 순위·비교에 쓴다. 제목과 요약 카드는 공시 초임이다(y27Top5PublicFacts.test.ts)
+    expect(totals("kcomwel")[0]).toBe(4100);
   });
 });

@@ -40,12 +40,13 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     tier: "public",
     logo: "🌏",
     description: "수출입 및 해외 투자 촉진을 위한 정책금융을 공급하는 국책은행. 해외 인프라·방산·플랜트 금융을 전문으로 담당.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0223)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 58000000, incentive: { target: 15, max: 32, avgAmount: 11000000 } },
-      junior: { base: 71000000, incentive: { target: 15, max: 32, avgAmount: 13000000 } },
-      senior: { base: 90000000, incentive: { target: 15, max: 32, avgAmount: 17000000 } },
-      lead: { base: 115000000, incentive: { target: 15, max: 32, avgAmount: 22000000 } },
-      executive: { base: 172000000, incentive: { target: 20, max: 42, avgAmount: 42000000 } },
+      entry: { base: 36100000, incentive: { target: 57, max: 57, avgAmount: 20400000 } },
+      junior: { base: 44600000, incentive: { target: 57, max: 57, avgAmount: 22400000 } },
+      senior: { base: 58500000, incentive: { target: 57, max: 57, avgAmount: 29500000 } },
+      lead: { base: 75800000, incentive: { target: 57, max: 57, avgAmount: 38200000 } },
+      executive: { base: 166780000, incentive: { target: 70, max: 70, avgAmount: 116930000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
@@ -62,7 +63,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
       pros: ["해외 인프라 금융 분야의 전문성", "KDB에 근접하는 높은 연봉 수준", "해외 파견 기회 풍부"],
       cons: ["대형 프로젝트 딜 클로징 시 높은 업무 강도", "여의도 중심 근무로 출퇴근 부담", "공기업 특유의 보수적 의사결정 문화"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "nps",
@@ -162,29 +163,34 @@ export const krCompanies_Batch13: CompanyProfile[] = [
         ],
       },
     ],
+    // 직급별 연봉: 신입은 성과급까지 받는 2년차, 3~15년차는 공시 초임과 평균보수 사이를 근속으로 이은 추정, 임원은 상임이사 공시값 — 계산은 src/data/publicPay.ts publicPayEstimate.
+    // target·max 는 2025년 평균 성과상여금 ÷ 평균 기본급(임원은 상임이사 성과급 ÷ 기본급), 화면에는 1인 평균 금액을 쓴다.
     salary: {
-      entry: { base: 48000000, incentive: { target: 10, max: 22, avgAmount: 6500000 } },
-      junior: { base: 59000000, incentive: { target: 10, max: 22, avgAmount: 8000000 } },
-      senior: { base: 75000000, incentive: { target: 10, max: 22, avgAmount: 10000000 } },
-      lead: { base: 95000000, incentive: { target: 10, max: 22, avgAmount: 13000000 } },
-      executive: { base: 155000000, incentive: { target: 15, max: 30, avgAmount: 30000000 } },
+      entry: { base: 40900000, incentive: { target: 16, max: 16, avgAmount: 4100000 } },
+      junior: { base: 44700000, incentive: { target: 16, max: 16, avgAmount: 5300000 } },
+      senior: { base: 53200000, incentive: { target: 16, max: 16, avgAmount: 6300000 } },
+      lead: { base: 63900000, incentive: { target: 16, max: 16, avgAmount: 7600000 } },
+      executive: { base: 182680000, incentive: { target: 44, max: 44, avgAmount: 80010000 } },
     },
+    // 2026-12-25 근무 형태·복지·장단점은 확인한 값만 — 연차는 법정 15일, 사용률·실근무시간은 출처가 없는 참고값이라 화면에 추정이라고 쓴다.
+    // 복지포인트(기본 60만원, 근속·생일·다자녀 가산): 알리오 2080(C0028). 의료비는 지원이 아니라 대부(400만원, 연 4.6%)다. 유연근무 2025년: 2140.
+    // 기금운용직 성과급: 세계일보 2026-10-23(411명, 2025년도분). 일반직 경영평가 성과급 457만원: 2060
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
-      vacation: { days: 21, usageRate: 90 },
-      remoteWork: { policy: "office", description: "본사(전주) 및 전국 지사 근무" },
+      vacation: { days: 15, usageRate: 90 },
+      remoteWork: { policy: "office", description: "재택 354명·선택근무 2,122명" },
     },
     benefits: [
-      { category: "financial", title: "기금운용 성과급", description: "기금운용 부서의 경우 시장 성과 연동 추가 성과급 지급", value: 5000000 },
-      { category: "health", title: "의료비 지원", description: "본인 및 가족 의료비 연간 최대 200만원 지원", value: 2000000 },
+      { category: "financial", title: "기금운용직 성과급", description: "2025년도분 1인 평균 1억1,103만원" },
+      { category: "financial", title: "복지포인트", description: "기본 연 60만원" },
     ],
     culture: {
       score: 8.2,
-      keywords: ["안정", "워라밸", "기금운용", "정년보장"],
-      pros: ["국내 최대 기관투자자 소속으로 높은 전문성", "합리적인 워라밸과 높은 휴가 사용률", "기금운용 부서 전문직 고연봉 가능"],
-      cons: ["본사 전주 이전으로 지방 근무 부담", "연금 관련 민원 업무 스트레스", "직군별 연봉 격차가 크게 발생"],
+      keywords: ["안정", "연금", "기금운용", "정년보장"],
+      pros: ["2025년도 경영평가 우수(A)", "선택근무 2,122명(2025년)", "비연고지 근무자금 무이자 대부"],
+      cons: ["본사 전북 전주", "일반직 경영평가 성과급 457만원", "운용직과 성과급 차이가 큼"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "housing-finance",
@@ -193,12 +199,13 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     tier: "public",
     logo: "🏡",
     description: "보금자리론·디딤돌대출 등 서민 주거금융을 공급하는 금융 공공기관. 주택 담보대출 유동화(MBS) 전문 기관.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0258)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 52000000, incentive: { target: 12, max: 25, avgAmount: 8000000 } },
-      junior: { base: 63000000, incentive: { target: 12, max: 25, avgAmount: 9500000 } },
-      senior: { base: 78000000, incentive: { target: 12, max: 25, avgAmount: 11500000 } },
-      lead: { base: 99000000, incentive: { target: 12, max: 25, avgAmount: 15000000 } },
-      executive: { base: 158000000, incentive: { target: 18, max: 35, avgAmount: 32000000 } },
+      entry: { base: 42300000, incentive: { target: 14, max: 14, avgAmount: 5700000 } },
+      junior: { base: 50300000, incentive: { target: 14, max: 14, avgAmount: 6700000 } },
+      senior: { base: 66200000, incentive: { target: 14, max: 14, avgAmount: 8800000 } },
+      lead: { base: 85600000, incentive: { target: 14, max: 14, avgAmount: 11400000 } },
+      executive: { base: 170220000, incentive: { target: 29, max: 29, avgAmount: 49720000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
@@ -215,7 +222,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
       pros: ["자사 대출 금리 우대 등 금융 특화 복지", "합리적인 근무환경과 워라밸", "주택금융 분야 전문성 축적 가능"],
       cons: ["본사 부산 소재로 수도권 출신 지방 근무 부담", "금융 공기업 중 상대적으로 낮은 인지도", "업무 특성상 주택 시장 변동성에 민감"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "credit-guarantee",
@@ -224,12 +231,13 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     tier: "public",
     logo: "🛡️",
     description: "담보 능력이 부족한 기업에 신용보증을 제공하는 준정부기관. 중소기업 금융 지원의 핵심 기관.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0091)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 50000000, incentive: { target: 10, max: 22, avgAmount: 7000000 } },
-      junior: { base: 61000000, incentive: { target: 10, max: 22, avgAmount: 8500000 } },
-      senior: { base: 75000000, incentive: { target: 10, max: 22, avgAmount: 10500000 } },
-      lead: { base: 96000000, incentive: { target: 10, max: 22, avgAmount: 13500000 } },
-      executive: { base: 155000000, incentive: { target: 15, max: 30, avgAmount: 29000000 } },
+      entry: { base: 51300000, incentive: { target: 21, max: 21, avgAmount: 6700000 } },
+      junior: { base: 57300000, incentive: { target: 21, max: 21, avgAmount: 7700000 } },
+      senior: { base: 70100000, incentive: { target: 21, max: 21, avgAmount: 9400000 } },
+      lead: { base: 85600000, incentive: { target: 21, max: 21, avgAmount: 11400000 } },
+      executive: { base: 175770000, incentive: { target: 29, max: 29, avgAmount: 51350000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
@@ -246,7 +254,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
       pros: ["신용분석·기업금융 분야 전문성 축적", "안정적인 고용과 합리적인 워라밸", "전국 영업점으로 거주지 인근 근무 가능"],
       cons: ["본사 대구 소재로 수도권 출신 부담", "중소기업 금융심사 업무의 높은 책임감", "금융 공기업 대비 낮은 대외 인지도"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "kibo",
@@ -255,12 +263,13 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     tier: "public",
     logo: "💡",
     description: "기술력 있는 중소·벤처기업에 기술보증을 제공하는 준정부기관. 기술평가를 통한 혁신 기업 금융 지원에 특화.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0038)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 49000000, incentive: { target: 10, max: 20, avgAmount: 6500000 } },
-      junior: { base: 59000000, incentive: { target: 10, max: 20, avgAmount: 8000000 } },
-      senior: { base: 72000000, incentive: { target: 10, max: 20, avgAmount: 9500000 } },
-      lead: { base: 92000000, incentive: { target: 10, max: 20, avgAmount: 12000000 } },
-      executive: { base: 150000000, incentive: { target: 15, max: 28, avgAmount: 27000000 } },
+      entry: { base: 48100000, incentive: { target: 24, max: 24, avgAmount: 7400000 } },
+      junior: { base: 54400000, incentive: { target: 24, max: 24, avgAmount: 8100000 } },
+      senior: { base: 66100000, incentive: { target: 24, max: 24, avgAmount: 9900000 } },
+      lead: { base: 80500000, incentive: { target: 24, max: 24, avgAmount: 12000000 } },
+      executive: { base: 175770000, incentive: { target: 41, max: 41, avgAmount: 71880000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
@@ -277,7 +286,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
       pros: ["기술평가·IP 분야 희귀한 전문성 축적 기회", "벤처·스타트업 생태계와 연계한 흥미로운 업무", "안정적인 고용과 정년 보장"],
       cons: ["신보(신용보증기금) 대비 낮은 인지도", "본사 부산 소재로 수도권 출신 부담", "기술평가 업무의 높은 전문성 요구"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "koica",
@@ -286,12 +295,13 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     tier: "public",
     logo: "🤝",
     description: "개발도상국 지원과 국제개발협력을 담당하는 준정부기관. 50개국 이상에 ODA 사업을 수행하는 한국 공적개발원조의 중추.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0146)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 45000000, incentive: { target: 10, max: 20, avgAmount: 6000000 } },
-      junior: { base: 55000000, incentive: { target: 10, max: 20, avgAmount: 7000000 } },
-      senior: { base: 70000000, incentive: { target: 10, max: 20, avgAmount: 8500000 } },
-      lead: { base: 90000000, incentive: { target: 10, max: 20, avgAmount: 11500000 } },
-      executive: { base: 145000000, incentive: { target: 15, max: 28, avgAmount: 27000000 } },
+      entry: { base: 34400000, incentive: { target: 12, max: 12, avgAmount: 5600000 } },
+      junior: { base: 43300000, incentive: { target: 12, max: 12, avgAmount: 4200000 } },
+      senior: { base: 56900000, incentive: { target: 12, max: 12, avgAmount: 5600000 } },
+      lead: { base: 74300000, incentive: { target: 12, max: 12, avgAmount: 7200000 } },
+      executive: { base: 123560000, incentive: { target: 12, max: 12, avgAmount: 14470000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
@@ -308,7 +318,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
       pros: ["50개국 이상 해외 파견으로 글로벌 커리어 형성", "사회에 기여하는 의미 있는 업무로 높은 직업 만족도", "국제개발협력 분야 전문성"],
       cons: ["개발도상국 파견 시 열악한 환경 감수 필요", "연봉이 금융 공기업 대비 낮은 편", "파견 시 가족 동반·분리 이슈 발생"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
 
   // ─── Government Research Institutes (국책연구기관) ─────────────────────────

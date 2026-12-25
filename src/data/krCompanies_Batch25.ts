@@ -444,12 +444,13 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     tier: "public",
     logo: "📋",
     description: "의료비 심사·평가 준정부기관. 전국 병·의원 진료비 심사, 의료 질 평가 담당.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0006)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 39000000, incentive: { target: 8, max: 14, avgAmount: 3800000 } },
-      junior: { base: 49000000, incentive: { target: 8, max: 14, avgAmount: 5000000 } },
-      senior: { base: 63000000, incentive: { target: 10, max: 17, avgAmount: 7500000 } },
-      lead: { base: 81000000, incentive: { target: 10, max: 17, avgAmount: 9500000 } },
-      executive: { base: 145000000, incentive: { target: 12, max: 20, avgAmount: 21000000 } },
+      entry: { base: 42000000, incentive: { target: 12, max: 12, avgAmount: 4000000 } },
+      junior: { base: 47000000, incentive: { target: 12, max: 12, avgAmount: 4500000 } },
+      senior: { base: 57400000, incentive: { target: 12, max: 12, avgAmount: 5600000 } },
+      lead: { base: 70200000, incentive: { target: 12, max: 12, avgAmount: 6800000 } },
+      executive: { base: 126640000, incentive: { target: 47, max: 47, avgAmount: 59190000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 41 },
@@ -465,7 +466,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       pros: ["공공기관의 좋은 워라밸", "안정적 고용", "의료·데이터 분야 전문성"],
       cons: ["원주 본원 근무지 불편", "급여 공기업 하위권"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "kcomwel",
@@ -474,12 +475,13 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     tier: "public",
     logo: "👷",
     description: "산재보험·고용보험·산업재해 보상 준정부기관. 산재 인정·요양·복직 지원 핵심 기관.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0035)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 38000000, incentive: { target: 8, max: 14, avgAmount: 3500000 } },
-      junior: { base: 47000000, incentive: { target: 8, max: 14, avgAmount: 4800000 } },
-      senior: { base: 62000000, incentive: { target: 10, max: 17, avgAmount: 7000000 } },
-      lead: { base: 79000000, incentive: { target: 10, max: 17, avgAmount: 9000000 } },
-      executive: { base: 140000000, incentive: { target: 12, max: 20, avgAmount: 20000000 } },
+      entry: { base: 36800000, incentive: { target: 16, max: 16, avgAmount: 4200000 } },
+      junior: { base: 39900000, incentive: { target: 16, max: 16, avgAmount: 5100000 } },
+      senior: { base: 47000000, incentive: { target: 16, max: 16, avgAmount: 6000000 } },
+      lead: { base: 56400000, incentive: { target: 16, max: 16, avgAmount: 7100000 } },
+      executive: { base: 126640000, incentive: { target: 41, max: 41, avgAmount: 51790000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 41 },
@@ -495,7 +497,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       pros: ["높은 워라밸", "사회적으로 의미 있는 업무", "고용 안정"],
       cons: ["급여 공기업 중 하위권", "울산 본부 위치 불편"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "kdhc",
@@ -504,12 +506,22 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     tier: "public",
     logo: "♨️",
     description: "수도권·지방 집단에너지(지역난방·열공급) 공기업. 친환경 에너지 전환 추진 중.",
+    // 알리오 2025년 결산 원문(2026-12-25) — 한전·가스공사와 같은 기준. DART 사업보고서 평균은 직원 범위와 산정 방식이 달라 카드에 쓰지 않는다
+    disclosed: {
+      avgSalaryManwon: 8803,
+      fiscalYear: "2025",
+      avgTenureYears: 15.2,
+      source: "알리오(공공기관 경영정보 공개시스템) 2025년 결산 직원 평균보수 공시 (2026-04-13 제출)",
+      sourceUrl: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0261&reportFormRootNo=2060",
+      note: "정규직 1인당 평균보수(성과상여금 1,824만원 포함 총액). 신입 초임은 2025년 결산 3,788만원입니다.",
+    },
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0261)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 44000000, incentive: { target: 10, max: 18, avgAmount: 5000000 } },
-      junior: { base: 55000000, incentive: { target: 10, max: 18, avgAmount: 7000000 } },
-      senior: { base: 71000000, incentive: { target: 12, max: 20, avgAmount: 9500000 } },
-      lead: { base: 91000000, incentive: { target: 12, max: 20, avgAmount: 12500000 } },
-      executive: { base: 160000000, incentive: { target: 15, max: 25, avgAmount: 26000000 } },
+      entry: { base: 38000000, incentive: { target: 32, max: 32, avgAmount: 12000000 } },
+      junior: { base: 44000000, incentive: { target: 32, max: 32, avgAmount: 11500000 } },
+      senior: { base: 52700000, incentive: { target: 32, max: 32, avgAmount: 13800000 } },
+      lead: { base: 63800000, incentive: { target: 32, max: 32, avgAmount: 16700000 } },
+      executive: { base: 120040000, incentive: { target: 49, max: 49, avgAmount: 58440000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
@@ -525,7 +537,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       pros: ["분당 수도권 근무지", "에너지 공기업 안정성", "워라밸 양호"],
       cons: ["중소 규모 공기업으로 대외 인지도 낮음"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "komsco",
@@ -534,12 +546,13 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     tier: "public",
     logo: "🏅",
     description: "화폐·주화·여권·신분증 제조 공기업. 보안인쇄·블록체인 기반 디지털 인증 사업 확대.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0257)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 41000000, incentive: { target: 10, max: 18, avgAmount: 4500000 } },
-      junior: { base: 51000000, incentive: { target: 10, max: 18, avgAmount: 6000000 } },
-      senior: { base: 67000000, incentive: { target: 12, max: 20, avgAmount: 9000000 } },
-      lead: { base: 86000000, incentive: { target: 12, max: 20, avgAmount: 12000000 } },
-      executive: { base: 153000000, incentive: { target: 15, max: 25, avgAmount: 24000000 } },
+      entry: { base: 36000000, incentive: { target: 32, max: 32, avgAmount: 9500000 } },
+      junior: { base: 41400000, incentive: { target: 32, max: 32, avgAmount: 10100000 } },
+      senior: { base: 51100000, incentive: { target: 32, max: 32, avgAmount: 12400000 } },
+      lead: { base: 62800000, incentive: { target: 32, max: 32, avgAmount: 15200000 } },
+      executive: { base: 113970000, incentive: { target: 47, max: 47, avgAmount: 53270000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
@@ -555,7 +568,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       pros: ["독특한 화폐·보안 분야 전문성", "안정적 공기업", "블록체인 디지털 전환 기회"],
       cons: ["대전 근무지 불편", "제조 현장 직군 교대 근무"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "krc",
@@ -563,29 +576,34 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     industry: "Agriculture / Public",
     tier: "public",
     logo: "🌾",
-    description: "농지·수리·농촌개발 공기업. 농업기반시설 관리, 농지은행 운영, 스마트팜 확대.",
+    description: "농지·수리·농촌개발 공공기관. 농업기반시설과 농지은행 운영, 스마트팜 확대.",
+    // 직급별 연봉: 신입은 성과급까지 받는 2년차, 3~15년차는 공시 초임과 평균보수 사이를 근속으로 이은 추정, 임원은 상임이사 공시값 — 계산은 src/data/publicPay.ts publicPayEstimate.
+    // target·max 는 2025년 평균 성과상여금 ÷ 평균 기본급(임원은 상임이사 성과급 ÷ 기본급), 화면에는 1인 평균 금액을 쓴다.
     salary: {
-      entry: { base: 38000000, incentive: { target: 8, max: 15, avgAmount: 3800000 } },
-      junior: { base: 47000000, incentive: { target: 8, max: 15, avgAmount: 5000000 } },
-      senior: { base: 62000000, incentive: { target: 10, max: 17, avgAmount: 7200000 } },
-      lead: { base: 79000000, incentive: { target: 10, max: 17, avgAmount: 9000000 } },
-      executive: { base: 140000000, incentive: { target: 12, max: 20, avgAmount: 20000000 } },
+      entry: { base: 37300000, incentive: { target: 30, max: 30, avgAmount: 11200000 } },
+      junior: { base: 39600000, incentive: { target: 30, max: 30, avgAmount: 11900000 } },
+      senior: { base: 44600000, incentive: { target: 30, max: 30, avgAmount: 13400000 } },
+      lead: { base: 51200000, incentive: { target: 30, max: 30, avgAmount: 15300000 } },
+      executive: { base: 109460000, incentive: { target: 29, max: 29, avgAmount: 31900000 } },
     },
+    // 2026-12-25 근무 형태·복지·장단점은 확인한 값만 — 연차는 법정 15일, 사용률·실근무시간은 출처가 없는 참고값이라 화면에 추정이라고 쓴다.
+    // 선택적복지 1인당 64만 6천원(단체보험 포함)·설 30만원·추석 20만원·창립 20만원 기념품: 알리오 2080(C0046). 유연근무 2025년: 2140.
+    // 모집권역 5년: 정책브리핑 2026년 신입 공고. 경영평가 C(2024·2025년도): 한국경제TV 2025-06-20, 재정경제부 2026-06-19
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
-      vacation: { days: 20, usageRate: 85 },
-      remoteWork: { policy: "office", description: "전남 나주 본사·전국 지사 근무" },
+      vacation: { days: 15, usageRate: 85 },
+      remoteWork: { policy: "office", description: "재택 673명·선택근무 1,021명" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "1인 약 65만원" },
     ],
     culture: {
       score: 7.3,
-      keywords: ["농업공기업", "안정고용", "지방근무"],
-      pros: ["고용 안정성", "농업·환경 분야 전문성", "전국 지사 근무 다양성"],
-      cons: ["지방 근무 중심"],
+      keywords: ["농업기반", "안정고용", "지방근무"],
+      pros: ["평균 근속 17.3년", "선택근무 1,021명(2025년)", "명절·창립 기념품 연 70만원"],
+      cons: ["모집권역에서 5년 의무근무", "2년 연속 경영평가 보통(C)"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "depic",
@@ -594,12 +612,13 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     tier: "public",
     logo: "🛡️",
     description: "금융기관 부보·구조조정 준정부기관. 예금자 보호(1억원 한도), 부실금융 정리.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0101)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 52000000, incentive: { target: 12, max: 22, avgAmount: 8000000 } },
-      junior: { base: 65000000, incentive: { target: 12, max: 22, avgAmount: 10500000 } },
-      senior: { base: 85000000, incentive: { target: 15, max: 26, avgAmount: 15000000 } },
-      lead: { base: 110000000, incentive: { target: 15, max: 26, avgAmount: 20000000 } },
-      executive: { base: 200000000, incentive: { target: 20, max: 35, avgAmount: 50000000 } },
+      entry: { base: 43700000, incentive: { target: 36, max: 36, avgAmount: 11300000 } },
+      junior: { base: 48800000, incentive: { target: 36, max: 36, avgAmount: 12700000 } },
+      senior: { base: 59900000, incentive: { target: 36, max: 36, avgAmount: 15600000 } },
+      lead: { base: 73800000, incentive: { target: 36, max: 36, avgAmount: 19200000 } },
+      executive: { base: 170290000, incentive: { target: 36, max: 36, avgAmount: 62050000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
@@ -615,7 +634,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       pros: ["금융권 규제 기관 전문성", "높은 급여 수준", "서울 근무지"],
       cons: ["경제 위기 시 업무 강도 급증", "규제·감독 특성상 보수적 문화"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "kic",
@@ -624,12 +643,13 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     tier: "public",
     logo: "📈",
     description: "정부 외환보유고·기금 위탁 운용 기관. 운용 규모 2,000억달러 이상, 뉴욕·런던·싱가포르 사무소.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0284)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 65000000, incentive: { target: 25, max: 50, avgAmount: 18000000 } },
-      junior: { base: 85000000, incentive: { target: 25, max: 50, avgAmount: 25000000 } },
-      senior: { base: 120000000, incentive: { target: 30, max: 60, avgAmount: 40000000 } },
-      lead: { base: 165000000, incentive: { target: 35, max: 70, avgAmount: 60000000 } },
-      executive: { base: 300000000, incentive: { target: 40, max: 80, avgAmount: 130000000 } },
+      entry: { base: 41500000, incentive: { target: 51, max: 51, avgAmount: 21000000 } },
+      junior: { base: 57700000, incentive: { target: 51, max: 51, avgAmount: 25800000 } },
+      senior: { base: 86800000, incentive: { target: 51, max: 51, avgAmount: 38700000 } },
+      lead: { base: 122700000, incentive: { target: 51, max: 51, avgAmount: 54800000 } },
+      executive: { base: 189730000, incentive: { target: 72, max: 72, avgAmount: 136780000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 50 },
@@ -646,7 +666,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
       pros: ["공공기관 중 높은 급여", "글로벌 자산운용 경험", "해외 파견 기회"],
       cons: ["고강도 투자 업무", "성과 압박 강함", "소수 정예 채용으로 입사 난이도 높음"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "knrec",

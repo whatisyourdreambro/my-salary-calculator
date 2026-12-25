@@ -2,6 +2,7 @@ import type { CompanyProfile } from "@/types/company";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { displayedDisclosedSource } from "@/lib/companyMetaGate";
 import { getOfficialEntryPay, type OfficialEntryPay } from "@/data/publicEntryPay";
+import { bonusPercentOfBase, entryHasFullBonus, getPublicPay, type PublicPay } from "@/data/publicPay";
 
 type SalaryBasisCompany = Pick<CompanyProfile, "salary" | "disclosed">;
 
@@ -37,12 +38,15 @@ export function getCompanySalaryBasis(
 const wonLabel = (won: number) => formatManwonKorean(Math.round(won / 10000));
 
 /** 알리오 공시 초임이 있는 공공기관 — 직급별 연봉표 신입 행과 같은 값으로 답한다 (COMPANY-05) */
-function officialEntryAnswer(name: string, official: OfficialEntryPay, estimateLabel: string) {
+function officialEntryAnswer(name: string, official: OfficialEntryPay, estimateLabel: string, publicPay: PublicPay | null) {
   const parts =
     official.bonusWon > 0
       ? `기본급 ${wonLabel(official.baseWon)}·성과상여금 ${wonLabel(official.bonusWon)}과 수당, 경영평가 성과급 미포함`
       : `기본급 ${wonLabel(official.baseWon)}과 수당, 성과급 미포함`;
-  return `${name} 신입사원 초임은 ${official.fiscalYear}년 결산 공시 기준 ${wonLabel(official.totalWon)}입니다(${parts}, 알리오 기관코드 ${official.apbaId}). ${official.budgetYear}년 예산 기준은 ${wonLabel(official.budgetWon)}입니다. 페이지 제목·요약의 신입 ${estimateLabel}은 1~2년차 기본급에 평균 인센티브를 더한 자체 추정치로 기준이 다릅니다.`;
+  const estimateNote = publicPay
+    ? `성과급까지 받는 2년차는 약 ${estimateLabel}으로 추정합니다. ${entryHasFullBonus(publicPay) ? "초임에 이미 직원 평균보다 많은 성과급이 들어 있어 같은 금액으로 보았고" : `성과급을 직원 평균 비율(기본급의 ${bonusPercentOfBase(publicPay)}%)만큼 받는다고 본 금액이고`}, 업종 순위와 회사 비교에도 씁니다.`
+    : `페이지 제목·요약의 신입 ${estimateLabel}은 1~2년차 기본급에 평균 인센티브를 더한 자체 추정치로 기준이 다릅니다.`;
+  return `${name} 신입사원 초임은 ${official.fiscalYear}년 결산 공시 기준 ${wonLabel(official.totalWon)}입니다(${parts}, 알리오 기관코드 ${official.apbaId}). ${official.budgetYear}년 예산 기준은 ${wonLabel(official.budgetWon)}입니다. ${estimateNote}`;
 }
 
 export function buildCompanySalaryFaq(
@@ -69,7 +73,7 @@ export function buildCompanySalaryFaq(
     {
       question: `${name} 신입 초봉(첫해 연봉)은 얼마인가요?`,
       answer: officialEntry
-        ? officialEntryAnswer(name, officialEntry, estimateLabel)
+        ? officialEntryAnswer(name, officialEntry, estimateLabel, getPublicPay(company.id))
         : `${name} 신입(1~2년차)의 세전 총연봉 추정은 약 ${estimateLabel}입니다. ${entryIncentiveWon > 0 ? `이 가운데 기본급 추정은 약 ${wonLabel(entryBaseWon)}이고 나머지는 평균 인센티브입니다.` : "인센티브를 뺀 기본급만의 추정입니다."} 자체 추정치라 직무·입사 시점에 따라 실제 첫해 금액은 달라집니다.`,
     },
   ];

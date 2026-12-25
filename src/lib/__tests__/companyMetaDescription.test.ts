@@ -44,6 +44,7 @@ import { formatManwonKorean } from "@/lib/manwonFormat";
 import CompanyDisclosedSalary, { disclosedSourceLabel } from "@/components/CompanyDisclosedSalary";
 import { GET as rssCompaniesGET } from "@/app/rss-companies.xml/route";
 import type { CompanyProfile } from "@/types/company";
+import { getPublicPay, PUBLIC_PAY_IDS } from "@/data/publicPay";
 
 /** 9/30 23:59:59.999 KST — 적용 직전 */
 const BEFORE = new Date("2026-09-30T14:59:59.999Z");
@@ -83,8 +84,13 @@ const pre = preGateSnapshot as {
  *  (더 짧은 note, N2-data-03 data-b04-M01, 2026-11-18 — companyFactFixesN2a.test.ts 가 새 note 를 고정).
  *  hyundai: 남 평균 1억3,100만 -> DART 값 1억3,200만, kepco: 내부 작업 말 삭제(2026-12-25 — y27Codata05CompanyFacts.test.ts 가 고정).
  *  ibk: 취업포털 수치와 상충한다던 설명을 은행연합회·알리오 두 공시의 집계 범위 차이로 바로잡음(2026-12-25).
- *  lgensol: '낮아졌다가 회복 중' -> '낮아졌다'(사업보고서 2023년 1억2,300만 · 2024년 1억1,800만 · 2025년 1억1,200만, 2026-12-25). */
-const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", "sk-innovation", "hyundai", "kepco", "lgensol", "ibk"];
+ *  lgensol: '낮아졌다가 회복 중' -> '낮아졌다'(사업보고서 2023년 1억2,300만 · 2024년 1억1,800만 · 2025년 1억1,200만, 2026-12-25).
+ *  korail·khnp·kepco: 알리오 원문으로 note 를 고치고(코레일) 출처를 보도에서 알리오로 바꿈(한수원·한전), 2026-12-25 — y27Top5PublicFacts.test.ts.
+ *  CARDS_NOW_ALIO: 자동 주입 DART 카드를 알리오 정규직 평균(수기 disclosed)으로 바꾼 상장·발전 공기업 일곱 곳 — 한전·가스공사와 같은 기준(2026-12-25). */
+const CARDS_NOW_ALIO: readonly string[] = [
+  "kangwon-land", "kdhc", "kepco-engineering", "kepco-kps", "korea-east-west-power", "korea-south-east-power", "korea-western-power",
+];
+const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", "sk-innovation", "hyundai", "kepco", "korail", "khnp", "lgensol", "ibk", ...CARDS_NOW_ALIO];
 /** 고정본 뒤 수기 공시 카드의 헤드라인·출처·note 를 원문 값으로 바로잡은 회사 — 적용 전 카드 바이트 대조에서만 뺀다
  *  (적용 후 '출처 줄 글자 수 ≤ 종전' 검사는 그대로 받는다). 고친 값은 companyFixes1030.test.ts(db-insurance)·
  *  companyFixes1102.test.ts(meritz-fire)가 고정한다. 고정본 bd68d860 은 재생성하지 않는다.
@@ -96,7 +102,7 @@ const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", 
  *  deloitte-anjin: 2026년 5월 결산 값 1억1,510만원으로 갱신(직전 1억1,711만원, 2026-12-25). */
 const DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "hyosung-heavy", "hyosung-tnc", "st-pharm", "gs-enc", "hmm", "deloitte-anjin"];
 /** 위 목록 가운데 출처 문구까지 바뀐 회사 — FAQ 출처 대조는 이 세 곳만 뺀다(나머지 다섯 곳은 숫자만 바뀌었다) */
-const DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "deloitte-anjin"];
+const DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "deloitte-anjin", "kepco", "khnp", ...CARDS_NOW_ALIO];
 /** 고정본(58b8876d 출력) 뒤 운영자 승인으로 <title> 을 바꾼 회사 — 이 회사만 새 제목을 기대하고, 나머지 전 회사는
  *  고정본과 바이트 동일해야 한다. 2026-11-01 승인 목록 8번(B34):
  *  - kotra: 검색 표기 '코트라' + 자체 추정 수치 생략(titleName·titleFigures — 신입 추정이 알리오 2025 결산 초임보다 높다)
@@ -144,10 +150,52 @@ const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   "posco-enc": "포스코이앤씨 연봉 2026 — 신입 6,500만원~시니어 8,650만원 직급별 연봉표 | 머니샐러리",
   hyundai: "현대자동차 연봉 2026 — 신입 8,800만원~시니어 1억 2,400만원 직급별 연봉표 | 머니샐러리",
 };
+/** 급여 공시 전체를 옮긴 공공기관 39곳(src/data/publicPay.ts, 2026-12-25) — 신입은 알리오 공시 초임, 시니어는 공시 초임과 평균보수를 이은 추정. 제목 틀은 그대로다 */
+const PUBLIC_PAY_TITLES: Readonly<Record<string, string>> = {
+  korail: "한국철도공사 연봉 2026 — 신입 3,917만원~시니어 5,900만원 직급별 연봉표 | 머니샐러리",
+  kepco: "한국전력공사 연봉 2026 — 신입 4,721만원~시니어 7,700만원 직급별 연봉표 | 머니샐러리",
+  "k-water": "한국수자원공사 연봉 2026 — 신입 4,171만원~시니어 6,650만원 직급별 연봉표 | 머니샐러리",
+  nhis: "국민건강보험공단 연봉 2026 — 신입 4,321만원~시니어 5,850만원 직급별 연봉표 | 머니샐러리",
+  lh: "한국토지주택공사 연봉 2026 — 신입 4,118만원~시니어 6,500만원 직급별 연봉표 | 머니샐러리",
+  khnp: "한국수력원자력 연봉 2026 — 신입 4,441만원~시니어 7,900만원 직급별 연봉표 | 머니샐러리",
+  nps: "국민연금공단 연봉 2026 — 신입 4,105만원~시니어 5,950만원 직급별 연봉표 | 머니샐러리",
+  krc: "한국농어촌공사 연봉 2026 — 신입 3,724만원~시니어 5,800만원 직급별 연봉표 | 머니샐러리",
+  "credit-guarantee": "신용보증기금 연봉 2026 — 신입 5,405만원~시니어 7,950만원 직급별 연봉표 | 머니샐러리",
+  depic: "예금보험공사 연봉 2026 — 신입 5,131만원~시니어 7,550만원 직급별 연봉표 | 머니샐러리",
+  "exim-bank": "한국수출입은행 연봉 2026 — 신입 5,040만원~시니어 8,800만원 직급별 연봉표 | 머니샐러리",
+  hira: "건강보험심사평가원 연봉 2026 — 신입 4,201만원~시니어 6,300만원 직급별 연봉표 | 머니샐러리",
+  "housing-finance": "한국주택금융공사 연봉 2026 — 신입 4,224만원~시니어 7,500만원 직급별 연봉표 | 머니샐러리",
+  "incheon-airport": "인천국제공항공사 연봉 2026 — 신입 4,888만원~시니어 7,850만원 직급별 연봉표 | 머니샐러리",
+  kamco: "한국자산관리공사 연봉 2026 — 신입 4,866만원~시니어 7,250만원 직급별 연봉표 | 머니샐러리",
+  "kangwon-land": "강원랜드 연봉 2026 — 신입 4,045만원~시니어 6,000만원 직급별 연봉표 | 머니샐러리",
+  kcomwel: "근로복지공단 연봉 2026 — 신입 3,664만원~시니어 5,300만원 직급별 연봉표 | 머니샐러리",
+  kdhc: "한국지역난방공사 연봉 2026 — 신입 3,788만원~시니어 6,650만원 직급별 연봉표 | 머니샐러리",
+  "kepco-engineering": "한국전력기술 연봉 2026 — 신입 4,313만원~시니어 7,650만원 직급별 연봉표 | 머니샐러리",
+  "kepco-kdn": "한전KDN 연봉 2026 — 신입 3,730만원~시니어 6,300만원 직급별 연봉표 | 머니샐러리",
+  "kepco-kps": "한전KPS 연봉 2026 — 신입 4,457만원~시니어 7,150만원 직급별 연봉표 | 머니샐러리",
+  khug: "주택도시보증공사 연봉 2026 — 신입 4,772만원~시니어 7,700만원 직급별 연봉표 | 머니샐러리",
+  kibo: "기술보증기금 연봉 2026 — 신입 5,349만원~시니어 7,600만원 직급별 연봉표 | 머니샐러리",
+  kic: "한국투자공사 연봉 2026 — 신입 5,303만원~시니어 1억 2,550만원 직급별 연봉표 | 머니샐러리",
+  knto: "한국관광공사 연봉 2026 — 신입 3,780만원~시니어 6,150만원 직급별 연봉표 | 머니샐러리",
+  kogas: "한국가스공사 연봉 2026 — 신입 5,085만원~시니어 7,950만원 직급별 연봉표 | 머니샐러리",
+  koica: "한국국제협력단 연봉 2026 — 신입 4,002만원~시니어 6,250만원 직급별 연봉표 | 머니샐러리",
+  komsco: "한국조폐공사 연봉 2026 — 신입 4,085만원~시니어 6,350만원 직급별 연봉표 | 머니샐러리",
+  "korea-airports": "한국공항공사 연봉 2026 — 신입 4,077만원~시니어 6,250만원 직급별 연봉표 | 머니샐러리",
+  "korea-east-west-power": "한국동서발전 연봉 2026 — 신입 4,754만원~시니어 7,700만원 직급별 연봉표 | 머니샐러리",
+  "korea-env-corp": "한국환경공단 연봉 2026 — 신입 3,689만원~시니어 5,400만원 직급별 연봉표 | 머니샐러리",
+  "korea-highway": "한국도로공사 연봉 2026 — 신입 4,237만원~시니어 6,700만원 직급별 연봉표 | 머니샐러리",
+  "korea-midland-power": "한국중부발전 연봉 2026 — 신입 4,745만원~시니어 7,900만원 직급별 연봉표 | 머니샐러리",
+  "korea-racing-authority": "한국마사회 연봉 2026 — 신입 4,745만원~시니어 7,400만원 직급별 연봉표 | 머니샐러리",
+  "korea-south-east-power": "한국남동발전 연봉 2026 — 신입 4,488만원~시니어 7,750만원 직급별 연봉표 | 머니샐러리",
+  "korea-southern-power": "한국남부발전 연봉 2026 — 신입 4,698만원~시니어 7,800만원 직급별 연봉표 | 머니샐러리",
+  "korea-western-power": "한국서부발전 연봉 2026 — 신입 4,981만원~시니어 7,900만원 직급별 연봉표 | 머니샐러리",
+  koroad: "도로교통공단 연봉 2026 — 신입 3,262만원~시니어 5,400만원 직급별 연봉표 | 머니샐러리",
+  kspo: "국민체육진흥공단 연봉 2026 — 신입 4,533만원~시니어 6,000만원 직급별 연봉표 | 머니샐러리",
+};
 /** 제목 금액은 그대로이고 설명 속 금액만 바로잡은 회사(2026-12-25) — 은행 다섯 곳은 책임급(은행연합회 직급별 공시), 산업은행·국민건강보험공단은 신입(알리오 공시 초임) */
 // 삼성 네 곳은 금액은 그대로이고 데이터 날짜(설명 꼬리 '2026년 12월 업데이트')만 달라졌다 — y27Top1SamsungFacts.test.ts
-const PAY_TABLE_DESCRIPTION_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank", "kdb", "nhis", "samsung-cnt", "samsung-display", "samsung-engineering", "samsung-life", "naver", "kakao"]);
-const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? snapshot[id];
+const PAY_TABLE_DESCRIPTION_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank", "kdb", "samsung-cnt", "samsung-display", "samsung-engineering", "samsung-life", "naver", "kakao"]);
+const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? PUBLIC_PAY_TITLES[id] ?? snapshot[id];
 /** 상호 변경 회사의 적용 후 description 머리 문장 — seo.ts buildCompanyMetadata 와 같은 규칙(B34). 그 밖의 회사는 빈 문자열 */
 const nameChangeLead = (c: CompanyProfile) =>
   c.nameChange ? `${c.nameChange.changedAt} ${c.name.ko}에서 상호 변경. ` : "";
@@ -238,8 +286,9 @@ describe("회사 <title> 불변 — 전 회사 고정 스냅샷", () => {
       expect(companyPageTitleAndDescription(c).title, c.id).toBe(expectedTitle(c.id));
       if (title !== snapshot[c.id]) changed.push(c.id);
     }
-    // 고정본과 다른 회사 = 위 두 목록 그대로 — 다른 회사 제목은 한 글자도 바뀌지 않았다
-    expect(changed.sort()).toEqual([...Object.keys(APPROVED_TITLE_CHANGES), ...Object.keys(PAY_TABLE_CORRECTED_TITLES)].sort());
+    // 고정본과 다른 회사 = 위 세 목록 그대로 — 다른 회사 제목은 한 글자도 바뀌지 않았다
+    expect(changed.sort()).toEqual([...Object.keys(APPROVED_TITLE_CHANGES), ...Object.keys(PAY_TABLE_CORRECTED_TITLES), ...Object.keys(PUBLIC_PAY_TITLES)].sort());
+    expect(Object.keys(PUBLIC_PAY_TITLES).sort()).toEqual([...PUBLIC_PAY_IDS].sort());
   });
 });
 
@@ -366,6 +415,13 @@ describe("L10' 공시 평균연봉 후미 — 대상 판정과 문구", () => {
     expect(eligible.length).toBeGreaterThanOrEqual(120);
     expect(eligible.length).toBeLessThanOrEqual(220);
     for (const c of eligible) {
+      // 급여 공시를 옮긴 공공기관은 공시 평균을 그대로 싣는다 — 평균 근속이 길어 시니어(6~10년차) 추정보다 높은 것이 정상이다
+      const publicPay = getPublicPay(c.id);
+      if (publicPay) {
+        expect(companyMetaDisclosedFigure(c), c.id).toEqual({ avgSalaryManwon: Math.round(publicPay.years[0][2] / 10), fiscalYear: "2025" });
+        if (c.disclosed) expect(c.disclosed.avgSalaryManwon, c.id).toBe(Math.round(publicPay.years[0][2] / 10));
+        continue;
+      }
       const d = c.disclosed!;
       expect(isOfficialDisclosureUrl(d.sourceUrl), c.id).toBe(true);
       expect(d.fiscalYear, c.id).toBe("2025");
@@ -390,8 +446,10 @@ describe("L10' 공시 평균연봉 후미 — 대상 판정과 문구", () => {
       }
       withSuffix++;
       expect(m, `${c.id}: ${description}`).not.toBeNull();
-      expect(m![1], c.id).toBe(formatManwonKorean(c.disclosed!.avgSalaryManwon));
-      expect(m![2], c.id).toBe(c.disclosed!.fiscalYear);
+      const figure = companyMetaDisclosedFigure(c)!;
+      expect(m![1], c.id).toBe(formatManwonKorean(figure.avgSalaryManwon));
+      expect(m![2], c.id).toBe(figure.fiscalYear);
+      if (c.disclosed) expect(figure.avgSalaryManwon, c.id).toBe(c.disclosed.avgSalaryManwon);
       // 후미 삽입 — 자체 추정치 구절 뒤, 맨 끝
       expect(description.indexOf("공시 평균연봉"), c.id).toBeGreaterThan(
         description.indexOf("자체 추정치")
@@ -399,7 +457,7 @@ describe("L10' 공시 평균연봉 후미 — 대상 판정과 문구", () => {
       // 상호 변경 회사는 머리 문장이 회사명을 담아 뒤 구절의 회사명을 뺀다(B34 — 150자 상한)
       const lead = nameChangeLead(c);
       expect(
-        description.startsWith(lead ? `${lead}연봉 자체 추정치:` : `${c.name.ko} 연봉 자체 추정치:`),
+        description.startsWith(lead ? `${lead}연봉 자체 추정치:` : getPublicPay(c.id) ? `${c.name.ko} 연봉: 신입 초임 ` : `${c.name.ko} 연봉 자체 추정치:`),
         c.id
       ).toBe(true);
     }
@@ -482,7 +540,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
     const disclosed = historicalCompanies.filter((c) => c.disclosed);
     const ids = (list: CompanyProfile[]) => list.map((c) => c.id).sort();
     expect(ids(historicalCompanies.filter((c) => metaOf(c).description !== pre.descriptions[c.id]))).toEqual(
-      [...Object.keys(PAY_TABLE_CORRECTED_TITLES), ...PAY_TABLE_DESCRIPTION_ONLY, ...DATA_DATE_ONLY].sort()
+      [...Object.keys(PAY_TABLE_CORRECTED_TITLES), ...Object.keys(PUBLIC_PAY_TITLES), ...PAY_TABLE_DESCRIPTION_ONLY, ...DATA_DATE_ONLY].sort()
     );
     expect(ids(disclosed.filter((c) => sha256(withFixtureIntro(renderCard(c))) !== pre.cardSha256[c.id]))).toEqual(
       [...CARD_NOTE_CHANGED_AFTER_FIXTURE, ...DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE, ...Object.keys(CM04_HOLDING_NOTE_CHANGE)].sort()
@@ -494,7 +552,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
 
   it("description·og·twitter·RSS description 이 전 회사 bd68d860 출력과 같다", () => {
     at(BEFORE);
-    for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES) && !PAY_TABLE_DESCRIPTION_ONLY.has(x.id) && !DATA_DATE_ONLY.has(x.id))) {
+    for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES) && !(x.id in PUBLIC_PAY_TITLES) && !PAY_TABLE_DESCRIPTION_ONLY.has(x.id) && !DATA_DATE_ONLY.has(x.id))) {
       const { metadata, description } = metaOf(c);
       expect(description, c.id).toBe(pre.descriptions[c.id]);
       expect(metadata.openGraph?.description, c.id).toBe(pre.descriptions[c.id]);

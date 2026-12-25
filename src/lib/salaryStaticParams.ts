@@ -104,6 +104,12 @@ const JOB_LEGACY_OFF_GRID_AMOUNTS: readonly number[] = [
   300_000_000, // investment-banker senior.avg 30,000만원
 ];
 
+/**
+ * 회사 신입 추정을 고치기 전에 있던 격자 밖 금액 (2026-12-25). 심사평가원 4,280만원·한국전력기술 4,880만원을 알리오 공시에 맞춰 바꾸면서
+ * 이 두 쪽을 만들던 회사가 없어졌다. 이미 검색에 나가 있는 주소라 없애지 않는다 — 새 금액은 여기 더하지 않는다.
+ */
+const COMPANY_LEGACY_OFF_GRID_AMOUNTS: readonly number[] = [42_800_000, 48_800_000];
+
 /** 직군·지역·산업 페이지의 /salary/{만원 × 10000} 링크 값 (직업은 위 고정 목록 — 격자 위 값은 격자가 만든다) */
 function jobRegionIndustryAmounts(): number[] {
   const out: number[] = [...JOB_LEGACY_OFF_GRID_AMOUNTS];
@@ -153,6 +159,7 @@ export function getStaticSalaryAmounts(): number[] {
   addAll(sitemapGridAmounts());
   addAll(tableRowLinkAmounts());
   addAll(companyEntryAmounts());
+  addAll([...COMPANY_LEGACY_OFF_GRID_AMOUNTS]);
   addAll(jobRegionIndustryAmounts());
   addAll(POPULAR_SALARY_LINKS.map((l) => l.amount));
   addAll(FIXED_LINK_AMOUNTS);

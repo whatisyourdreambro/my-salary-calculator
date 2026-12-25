@@ -110,10 +110,9 @@ describe("은행·보험 직급별 연봉표", () => {
   });
 });
 
-describe("산업은행·국민건강보험공단 신입 행", () => {
+describe("산업은행 신입 행", () => {
   it.each([
-    ["kdb", "5,483만원", 7200],
-    ["nhis", "4,321만원", 5300],
+    ["kdb", "5,483만원", 7200], // 국민건강보험공단은 2026-12-25 부터 제목·요약도 공시 초임이다(y27Top5PublicFacts.test.ts)
   ])("%s: 표의 신입은 알리오 초임이고, 자체 추정(제목·요약)은 그대로다", (id, written, estimate) => {
     const pay = officialEntryPayById.get(id)!;
     expect(facts(id)).toContain(written);

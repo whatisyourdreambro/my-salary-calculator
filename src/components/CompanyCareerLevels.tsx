@@ -11,6 +11,7 @@
 //    다른 회사 페이지에 노출되지 않도록 company.id 로 분기한다.
 
 import { formatManwonShort } from "@/lib/manwonFormat";
+import { getPublicPay } from "@/data/publicPay";
 import { Fragment } from "react";
 import type { CompanyProfile } from "@/types/company";
 
@@ -24,6 +25,9 @@ export default function CompanyCareerLevels({ company }: Props) {
   const fmt = formatManwonShort; // "14,600만원" 대신 "1.46억원"
   const isSamsung = company.id === "samsung-electronics";
   const isHynix = company.id === "sk-hynix";
+  // LH·국민연금공단·한국수자원공사·인천국제공항공사·한국가스공사 — 보수규정과 알리오 공시를 그대로 옮긴 표라 '추정치'·'공식 발표 수치가 아님'은
+  // 사실이 아니다. 두 안내문 모두 종전보다 짧다(광고 위)
+  const officialTable = getPublicPay(company.id) !== null;
 
   // 산정 기준 괴리 감지 — 상단 요약(신입 영끌: 기본급+평균 인센티브 추정)과
   // 이 표의 신입 단계(보도·공시 초봉 기준)가 모두 10% 넘게 다르면 기준 차이를 명시.
@@ -36,6 +40,8 @@ export default function CompanyCareerLevels({ company }: Props) {
     .flatMap((g) => g.steps)
     .flatMap((s) => (typeof s.totalManwon === "number" && s.description?.includes("신입") ? [s.totalManwon * 10000] : []));
   const hasBasisGap =
+    // 공시를 옮긴 공공기관은 맨 위 칸도 공시 초임이라 표의 신입 줄과 같다
+    !officialTable &&
     entryTotalWon > 0 &&
     entryStepTotals.length > 0 &&
     entryStepTotals.every((total) => Math.abs(total - entryTotalWon) / entryTotalWon > 0.1);
@@ -62,7 +68,11 @@ export default function CompanyCareerLevels({ company }: Props) {
               연도 대신 '(공개 자료)'. 같은 폭이라 제목 줄 수·아래 Display2Ad 위치 불변 (COMP-07, 2026-09-25 실측) */}
           {isSamsung || isHynix ? "CL 직급별 연봉 (2026)" : "직급별 세부 연봉 (공개 자료)"}
         </h2>
-        {isSamsung ? (
+        {officialTable ? (
+          <p className="text-base text-faint leading-relaxed">
+            {`${company.name.ko}의 직급별 연봉표입니다. 보수규정과 알리오 공시에 적힌 금액을 그대로 옮겼습니다. 계약연봉은 성과급과 수당을 뺀 기본급입니다.`}
+          </p>
+        ) : isSamsung ? (
           <p className="text-base text-faint leading-relaxed">
             {company.name.ko}의 Career Level(CL) 체계 — <strong>CL1(고졸·전문대졸)</strong>{" "}
             / <strong>CL2(대졸 사원·대리)</strong> / <strong>CL3(과장·차장)</strong> /{" "}
@@ -237,7 +247,13 @@ export default function CompanyCareerLevels({ company }: Props) {
         {/* 데이터 출처·주의사항 — 회사별 보상 구조(OPI/TAI vs PS 등)에 맞춰 분기 */}
         <div className="rounded-xl border border-canvas-deep bg-canvas/20 p-5 text-xs leading-relaxed text-faint">
           <p className="font-bold text-foreground mb-2">📌 데이터 출처·주의사항</p>
-          {isSamsung ? (
+          {officialTable ? (
+            <ul className="space-y-1 list-disc list-inside">
+              <li>금액은 보수규정과 알리오 공시의 <strong>원문 값</strong>입니다.</li>
+              <li><strong>영끌(평균)</strong>은 공시된 초임·평균보수·임원연봉입니다.</li>
+              <li>실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.</li>
+            </ul>
+          ) : isSamsung ? (
             <ul className="space-y-1 list-disc list-inside">
               <li>
                 <strong>샐러리캡 수치</strong>는 아주경제 2026-05-21 보도 기준.

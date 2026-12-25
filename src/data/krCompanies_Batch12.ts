@@ -20,31 +20,37 @@ export const krCompanies_Batch12: CompanyProfile[] = [
       source:
         "알리오(공공기관 경영정보 공개시스템) 2025년 결산 직원 평균보수 공시 (기준일 2025-12-31, 2026-04-13 제출) — 원문 표 직접 확인",
       sourceUrl: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0268&reportFormRootNo=2060",
-      note: "일반정규직 1인당 평균보수. 2025년 결산엔 경영평가 성과급 258만원 포함(2024년은 미지급 — 2024 결산 7,091만원에서 상승한 주요 원인). 신입 초임은 2025년 결산 3,917만원(기본급 2,775만원+수당, 성과급 미포함)·2026년 예산 4,051만원.",
+      note: "일반정규직 1인당 평균보수. 2024년 7,091만원보다 647만원 늘었는데 성과상여금이 362만원, 실적수당이 278만원 올랐습니다. 신입 초임은 2025년 결산 3,917만원(기본급 2,775만원+수당, 성과급 미포함)·2026년 예산 4,051만원.",
     },
+    // 직급별 연봉: 신입은 성과급까지 받는 2년차, 3~15년차는 공시 초임과 평균보수 사이를 근속으로 이은 추정, 임원은 상임이사 공시값 — 계산은 src/data/publicPay.ts publicPayEstimate.
+    // target·max 는 2025년 평균 성과상여금 ÷ 평균 기본급(임원은 상임이사 성과급 ÷ 기본급), 화면에는 1인 평균 금액을 쓴다.
     salary: {
-      entry: { base: 47000000, incentive: { target: 10, max: 20, avgAmount: 6000000 } },
-      junior: { base: 57000000, incentive: { target: 10, max: 20, avgAmount: 7000000 } },
-      senior: { base: 73000000, incentive: { target: 10, max: 20, avgAmount: 9000000 } },
-      lead: { base: 93000000, incentive: { target: 10, max: 20, avgAmount: 12000000 } },
-      executive: { base: 150000000, incentive: { target: 15, max: 30, avgAmount: 30000000 } },
+      entry: { base: 39200000, incentive: { target: 25, max: 25, avgAmount: 6800000 } },
+      junior: { base: 43600000, incentive: { target: 25, max: 25, avgAmount: 6900000 } },
+      senior: { base: 50900000, incentive: { target: 25, max: 25, avgAmount: 8100000 } },
+      lead: { base: 60400000, incentive: { target: 25, max: 25, avgAmount: 9600000 } },
+      executive: { base: 109210000, incentive: { target: 15, max: 15, avgAmount: 15950000 } },
     },
+    // 2026-12-25 근무 형태·복지·장단점은 확인한 값만 — 연차는 법정 15일, 사용률·실근무시간은 출처가 없는 참고값이라 화면에 추정이라고 쓴다.
+    // 복지포인트: 알리오 복리후생비(C0268, 2080). 유연근무·육아휴직 2025년: 2140. 야간·휴일수당 1인 평균 387만원+306만원: 2060 세부수당 첨부.
+    // 입사 뒤 10년 타 권역 전보 제한·첫 근무지 현장 발령: 2026년 하반기 채용공고(공고 제2026-17호)
+    // 평균보수 2024→2025년: 성과상여금 6,947→10,562, 실적수당 9,283→12,060, 기본급 41,613→43,048천원
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
-      vacation: { days: 21, usageRate: 90 },
-      remoteWork: { policy: "office", description: "역사·본사 현장 근무 중심" },
+      vacation: { days: 15, usageRate: 90 },
+      remoteWork: { policy: "office", description: "재택 없음, 시차출퇴근 5,029명" },
     },
     benefits: [
-      { category: "lifestyle", title: "철도 이용 지원", description: "출퇴근 무임·가족 반값(2018 보도)", value: 3000000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원 복지카드 지급", value: 1200000 },
+      { category: "lifestyle", title: "철도 이용 지원", description: "출퇴근 무임·가족 반값(2018 보도)" },
+      { category: "financial", title: "복지포인트", description: "전 직원 연 80만원" },
     ],
     culture: {
       score: 8.0,
       keywords: ["안정", "정년보장", "공기업", "현장직"],
-      pros: ["공기업 수준의 고용 안정성", "합리적인 워라밸과 휴가 사용률", "직원·가족 열차 이용 혜택"],
-      cons: ["낮은 성과급 상한선", "보수적 조직 문화", "순환근무로 인한 지방 발령 가능성"],
+      pros: ["입사 뒤 10년은 같은 권역 근무", "직원·가족 열차 이용 혜택", "육아휴직 1,150명 중 남성 748명"],
+      cons: ["첫 근무지는 현장 발령이 원칙", "야간·휴일수당 1인 평균 693만원", "2023·2024년 경영평가 성과급 0원"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "incheon-airport",
@@ -111,12 +117,13 @@ export const krCompanies_Batch12: CompanyProfile[] = [
         ],
       },
     ],
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0105)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 62000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
-      junior: { base: 75000000, incentive: { target: 15, max: 30, avgAmount: 12000000 } },
-      senior: { base: 95000000, incentive: { target: 15, max: 30, avgAmount: 16000000 } },
-      lead: { base: 120000000, incentive: { target: 15, max: 30, avgAmount: 20000000 } },
-      executive: { base: 180000000, incentive: { target: 20, max: 40, avgAmount: 40000000 } },
+      entry: { base: 48900000, incentive: { target: 30, max: 30, avgAmount: 13100000 } },
+      junior: { base: 53600000, incentive: { target: 30, max: 30, avgAmount: 13900000 } },
+      senior: { base: 62300000, incentive: { target: 30, max: 30, avgAmount: 16200000 } },
+      lead: { base: 73400000, incentive: { target: 30, max: 30, avgAmount: 19100000 } },
+      executive: { base: 126640000, incentive: { target: 31, max: 31, avgAmount: 39460000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
@@ -133,7 +140,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
       pros: ["공기업 중 높은 연봉", "세계 수준의 근무 환경", "항공 관련 다양한 복지 혜택"],
       cons: ["24시간 운영으로 교대 근무 부서 존재", "공항 인근 근무지 고정", "경쟁률이 매우 높은 채용"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "korea-airports",
@@ -142,12 +149,13 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     tier: "public",
     logo: "🛫",
     description: "김포·김해·제주 등 전국 14개 공항을 운영하는 공기업. 국내 항공 인프라의 핵심 운영 기관.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0157)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 55000000, incentive: { target: 12, max: 25, avgAmount: 8000000 } },
-      junior: { base: 66000000, incentive: { target: 12, max: 25, avgAmount: 9500000 } },
-      senior: { base: 82000000, incentive: { target: 12, max: 25, avgAmount: 12000000 } },
-      lead: { base: 103000000, incentive: { target: 12, max: 25, avgAmount: 15000000 } },
-      executive: { base: 160000000, incentive: { target: 18, max: 35, avgAmount: 32000000 } },
+      entry: { base: 40700000, incentive: { target: 26, max: 26, avgAmount: 10300000 } },
+      junior: { base: 44200000, incentive: { target: 26, max: 26, avgAmount: 10800000 } },
+      senior: { base: 50300000, incentive: { target: 26, max: 26, avgAmount: 12200000 } },
+      lead: { base: 57900000, incentive: { target: 26, max: 26, avgAmount: 14100000 } },
+      executive: { base: 115830000, incentive: { target: 16, max: 16, avgAmount: 18060000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
@@ -164,7 +172,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
       pros: ["항공권 할인 등 특색 있는 복지", "안정적인 고용과 정년 보장", "국내 주요 공항 근무 기회"],
       cons: ["지방 공항 순환 근무 가능성", "보수적인 공기업 조직 문화", "인천공항공사 대비 낮은 연봉"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "lh",
@@ -174,7 +182,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     industry: "Real Estate / Housing",
     tier: "public",
     logo: "🏠",
-    description: "국민 주거안정과 균형 개발을 위해 공공주택 건설·공급을 담당하는 공기업. 국내 최대 부동산 공기업.",
+    description: "공공주택 건설·공급과 토지·도시 개발을 맡는 공기업. 본사는 경남 진주에 있습니다.",
     // 알리오 2025년 결산 공시 + 직원보수규정 원문(규정 제348호) 확정치 —
     // careerLevels 공기업 확대 (2026-08-31, 적대적 재검증 통과: 별표1·2·8 원 단위 대조)
     disclosed: {
@@ -233,28 +241,33 @@ export const krCompanies_Batch12: CompanyProfile[] = [
         ],
       },
     ],
+    // 직급별 연봉: 신입은 성과급까지 받는 2년차, 3~15년차는 공시 초임과 평균보수 사이를 근속으로 이은 추정, 임원은 상임이사 공시값 — 계산은 src/data/publicPay.ts publicPayEstimate.
+    // target·max 는 2025년 평균 성과상여금 ÷ 평균 기본급(임원은 상임이사 성과급 ÷ 기본급), 화면에는 1인 평균 금액을 쓴다.
     salary: {
-      entry: { base: 49000000, incentive: { target: 10, max: 20, avgAmount: 6500000 } },
-      junior: { base: 60000000, incentive: { target: 10, max: 20, avgAmount: 7500000 } },
-      senior: { base: 75000000, incentive: { target: 10, max: 20, avgAmount: 9500000 } },
-      lead: { base: 96000000, incentive: { target: 10, max: 20, avgAmount: 12000000 } },
-      executive: { base: 155000000, incentive: { target: 15, max: 30, avgAmount: 30000000 } },
+      entry: { base: 41100000, incentive: { target: 28, max: 28, avgAmount: 11400000 } },
+      junior: { base: 44600000, incentive: { target: 28, max: 28, avgAmount: 11900000 } },
+      senior: { base: 51300000, incentive: { target: 28, max: 28, avgAmount: 13700000 } },
+      lead: { base: 59600000, incentive: { target: 28, max: 28, avgAmount: 15900000 } },
+      executive: { base: 113030000, incentive: { target: 47, max: 47, avgAmount: 52830000 } },
     },
+    // 2026-12-25 근무 형태·복지·장단점은 확인한 값만 — 연차는 법정 15일, 사용률·실근무시간은 출처가 없는 참고값이라 화면에 추정이라고 쓴다.
+    // 직원포인트(1년 이상 재직, 한도 60만원)·주택구입 대부 7,000만원·임차 9,000만원: 알리오 2080(C0396). 유연근무 2025년: 2140. 초임 36,634→41,184천원: 2060.
+    // 조직 분리: 머니투데이 2026-12-23
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
-      vacation: { days: 21, usageRate: 88 },
-      remoteWork: { policy: "office", description: "본사(진주) 및 지역본부 근무" },
+      vacation: { days: 15, usageRate: 88 },
+      remoteWork: { policy: "hybrid", description: "재택 2,789명·선택근무 3,473명" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 130만원 복지카드 지급", value: 1300000 },
+      { category: "financial", title: "복지포인트", description: "1년 이상 재직 연 최대 60만원" },
     ],
     culture: {
       score: 7.8,
       keywords: ["안정", "정년보장", "부동산", "공공주거"],
-      pros: ["국내 최대 부동산 공기업", "안정적인 공기업 고용 보장", "대규모 국가 프로젝트 참여 기회"],
-      cons: ["본사 진주 이전으로 지방 근무 부담", "보수적인 조직 문화", "LH 주택·토지 취득 제한"],
+      pros: ["재택 2,789명·스마트워크 1,630명", "신입 초임 1년 새 12.4% 인상", "주택 구입·임차자금 대부"],
+      cons: ["본사 경남 진주", "정부가 조직 분리 추진", "LH 주택·토지 취득 제한"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "k-water",
@@ -311,29 +324,34 @@ export const krCompanies_Batch12: CompanyProfile[] = [
         ],
       },
     ],
+    // 직급별 연봉: 신입은 성과급까지 받는 2년차, 3~15년차는 공시 초임과 평균보수 사이를 근속으로 이은 추정, 임원은 상임이사 공시값 — 계산은 src/data/publicPay.ts publicPayEstimate.
+    // target·max 는 2025년 평균 성과상여금 ÷ 평균 기본급(임원은 상임이사 성과급 ÷ 기본급), 화면에는 1인 평균 금액을 쓴다.
     salary: {
-      entry: { base: 50000000, incentive: { target: 10, max: 22, avgAmount: 7000000 } },
-      junior: { base: 61000000, incentive: { target: 10, max: 22, avgAmount: 8000000 } },
-      senior: { base: 78000000, incentive: { target: 10, max: 22, avgAmount: 10000000 } },
-      lead: { base: 99000000, incentive: { target: 10, max: 22, avgAmount: 13000000 } },
-      executive: { base: 158000000, incentive: { target: 15, max: 30, avgAmount: 31000000 } },
+      entry: { base: 38100000, incentive: { target: 32, max: 32, avgAmount: 11900000 } },
+      junior: { base: 42700000, incentive: { target: 32, max: 32, avgAmount: 12800000 } },
+      senior: { base: 51100000, incentive: { target: 32, max: 32, avgAmount: 15400000 } },
+      lead: { base: 61900000, incentive: { target: 32, max: 32, avgAmount: 18600000 } },
+      executive: { base: 111390000, incentive: { target: 31, max: 31, avgAmount: 34710000 } },
     },
+    // 2026-12-25 근무 형태·복지·장단점은 확인한 값만 — 연차는 법정 15일, 사용률·실근무시간은 출처가 없는 참고값이라 화면에 추정이라고 쓴다.
+    // 검진비 26만원·복지포인트(50억 6,501만원 ÷ 6,307명 ≒ 80만원, 한도 210만 8천원)·주택구입 대출 한도 7,000만원: 알리오 2080(C0221). 가족 의료비 지원은 없다. 유연근무 2025년: 2140.
+    // 유역 10년 근무 원칙: 2026년 상반기 2차 일반직 공고. 평균보수 85,541→83,533→82,288, 경영평가 성과급 10,896→7,251→5,548천원(2023~2025년): 2060
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
-      vacation: { days: 21, usageRate: 89 },
-      remoteWork: { policy: "office", description: "본사(대전) 및 댐·수도 현장 근무" },
+      vacation: { days: 15, usageRate: 89 },
+      remoteWork: { policy: "office", description: "재택 126명·선택근무 4,316명" },
     },
     benefits: [
-      { category: "health", title: "건강검진 및 의료비 지원", description: "종합 건강검진 및 본인·가족 의료비 지원", value: 1500000 },
-      { category: "financial", title: "복지포인트", description: "연 130만원 복지카드 지급", value: 1300000 },
+      { category: "health", title: "건강검진", description: "본인 검진비 연 26만원" },
+      { category: "financial", title: "복지포인트", description: "1인 평균 약 80만원" },
     ],
     culture: {
       score: 8.0,
-      keywords: ["안정", "워라밸", "환경", "정년보장"],
-      pros: ["안정적인 공기업 고용과 정년 보장", "합리적인 근무시간과 워라밸", "환경·물 분야 전문성 축적"],
-      cons: ["댐·현장 근무 시 지방 발령 불가피", "연봉 인상 폭이 제한적", "외부 이직 시 민간 대비 경쟁력 약화 우려"],
+      keywords: ["안정", "물관리", "환경", "정년보장"],
+      pros: ["평균 근속 13.1년", "선택근무 4,316명(2025년)", "주택 구입자금 대출 7,000만원"],
+      cons: ["고른 유역에서 10년 근무 원칙", "평균보수 2년 연속 감소", "경영평가 성과급 2년 연속 감소"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "korea-highway",
@@ -356,12 +374,13 @@ export const krCompanies_Batch12: CompanyProfile[] = [
       sourceUrl: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0183&reportFormRootNo=2060",
       note: "일반정규직 1인당 평균보수(성과상여금 2,508만원 — 경영평가 성과급 868만원 포함 — 합산 총액). 무기계약직 평균 5,411만원 별도. 신입 초임은 2025년 결산 4,237만원(기본급 3,587만원+성과상여금 598만원 등)·2026년 예산 4,385만원.",
     },
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0183)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 52000000, incentive: { target: 10, max: 22, avgAmount: 7000000 } },
-      junior: { base: 63000000, incentive: { target: 10, max: 22, avgAmount: 8500000 } },
-      senior: { base: 78000000, incentive: { target: 10, max: 22, avgAmount: 10000000 } },
-      lead: { base: 100000000, incentive: { target: 10, max: 22, avgAmount: 13000000 } },
-      executive: { base: 158000000, incentive: { target: 15, max: 30, avgAmount: 31000000 } },
+      entry: { base: 36500000, incentive: { target: 42, max: 42, avgAmount: 15000000 } },
+      junior: { base: 40900000, incentive: { target: 42, max: 42, avgAmount: 15600000 } },
+      senior: { base: 48500000, incentive: { target: 42, max: 42, avgAmount: 18500000 } },
+      lead: { base: 57900000, incentive: { target: 42, max: 42, avgAmount: 22100000 } },
+      executive: { base: 111350000, incentive: { target: 47, max: 47, avgAmount: 52040000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
@@ -378,7 +397,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
       pros: ["통행료 면제 등 실생활에 유용한 복지", "안정적 고용과 정년 보장", "전국 도로 인프라 관리 전문성"],
       cons: ["본사 김천 이전으로 지방 근무 부담", "현장 순환 근무로 거주지 변동 가능", "보수적인 공기업 조직 문화"],
     },
-    lastUpdated: "2026-10-16",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "nhis",
@@ -387,27 +406,32 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     tier: "public",
     logo: "🏥",
     description: "전 국민 건강보험 운영·관리를 담당하는 공공기관. 보험료 부과·징수부터 건강검진·요양급여까지 총괄.",
+    // 직급별 연봉: 신입은 성과급까지 받는 2년차, 3~15년차는 공시 초임과 평균보수 사이를 근속으로 이은 추정, 임원은 상임이사 공시값 — 계산은 src/data/publicPay.ts publicPayEstimate.
+    // target·max 는 2025년 평균 성과상여금 ÷ 평균 기본급(임원은 상임이사 성과급 ÷ 기본급), 화면에는 1인 평균 금액을 쓴다.
     salary: {
-      entry: { base: 47000000, incentive: { target: 10, max: 20, avgAmount: 6000000 } },
-      junior: { base: 57000000, incentive: { target: 10, max: 20, avgAmount: 7000000 } },
-      senior: { base: 70000000, incentive: { target: 10, max: 20, avgAmount: 8500000 } },
-      lead: { base: 89000000, incentive: { target: 10, max: 20, avgAmount: 11000000 } },
-      executive: { base: 145000000, incentive: { target: 15, max: 30, avgAmount: 28000000 } },
+      entry: { base: 43100000, incentive: { target: 11, max: 11, avgAmount: 3400000 } },
+      junior: { base: 46600000, incentive: { target: 11, max: 11, avgAmount: 3900000 } },
+      senior: { base: 54000000, incentive: { target: 11, max: 11, avgAmount: 4500000 } },
+      lead: { base: 63700000, incentive: { target: 11, max: 11, avgAmount: 5300000 } },
+      executive: { base: 126640000, incentive: { target: 41, max: 41, avgAmount: 51790000 } },
     },
+    // 2026-12-25 근무 형태·복지·장단점은 확인한 값만 — 연차는 법정 15일, 사용률·실근무시간은 출처가 없는 참고값이라 화면에 추정이라고 쓴다.
+    // 비연고지 거주자금(군 지역 5,000만원)·복지포인트(기본 52만원, 근속 1년마다 3천원): 알리오 2080(C0026). 건강검진비 지원은 "해당사항 없음". 유연근무·육아휴직 2025년: 2140.
+    // 모집권역 5년: 2026년 하반기 채용공고. 신입 기본급 2,993만원(2023~2025년): 2060. 인건비 1,443억원 차감: 쿠키뉴스 2025-11-11
     workLife: {
       weeklyHours: { contract: 40, real: 41 },
-      vacation: { days: 20, usageRate: 92 },
-      remoteWork: { policy: "office", description: "지사 및 본사 민원·행정 업무 중심" },
+      vacation: { days: 15, usageRate: 92 },
+      remoteWork: { policy: "office", description: "재택 없음, 시차출퇴근 655명" },
     },
     benefits: [
-      { category: "health", title: "건강검진 전액 지원", description: "본인 및 가족 종합건강검진 전액 지원", value: 2000000 },
-      { category: "financial", title: "복지포인트", description: "연 110만원 복지카드 지급", value: 1100000 },
+      { category: "financial", title: "비연고지 거주자금", description: "무이자 최대 8,000만원 대여" },
+      { category: "financial", title: "복지포인트", description: "기본 연 52만원" },
     ],
     culture: {
       score: 8.2,
-      keywords: ["안정", "워라밸", "민원서비스", "정년보장"],
-      pros: ["공기업 중 우수한 워라밸과 정시 퇴근", "건강보험 관련 탁월한 복지 혜택", "전국 지사 네트워크로 거주지 인근 근무 가능"],
-      cons: ["대민 서비스 직군 민원 스트레스", "연봉 수준이 타 공기업 대비 낮은 편", "업무 다양성이 제한적"],
+      keywords: ["안정", "육아휴직", "민원", "정년보장"],
+      pros: ["육아휴직 2,083명(2025년)", "입사 5년은 모집권역 안 근무", "비연고지 거주자금 무이자 대여"],
+      cons: ["신입 기본급 3년째 2,993만원", "초과 인건비 1,443억원 분할 차감", "2025년도 경영평가 보통(C)"],
     },
     lastUpdated: "2026-12-25",
   },
@@ -448,40 +472,46 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     industry: "Energy / Nuclear",
     tier: "public",
     logo: "⚛️",
-    description: "국내 원자력·수력 발전소를 운영하는 에너지 공기업. 국내 전력 공급의 약 30%를 담당하는 핵심 에너지 기관.",
-    // 알리오 2025년 결산 확정치 (매일경제 2026-05-06 교차 확인). 직급별 확정치는
-    // 공시·국감 어디에도 없어 careerLevels 미수록 (추정 금지 — 2026-08-31 검증).
+    description: "국내 원자력·수력 발전소를 운영하는 공기업. 2025년 한전이 사들인 전기의 31.6%를 공급했습니다.",
+    // 알리오 2025년 결산 원문(2026-12-25). 평균 184개월 = 15.3년. 전력 공기업 7곳 비교는 매일경제 2026-05-06 https://v.daum.net/v/20260506150304666
     disclosed: {
       avgSalaryManwon: 10847,
       fiscalYear: "2025",
+      avgTenureYears: 15.3,
       source:
-        "매일경제 2026-05-06 '발전 공기업 연봉 1억원 시대' — 알리오(공공기관 경영정보 공개시스템) 2025년 결산 정규직 평균보수(10,846.5만원) 인용, 7개 전력 공기업 중 1위",
-      sourceUrl: "https://v.daum.net/v/20260506150304666",
-      note: "발전 공기업 정규직 평균연봉 사상 첫 1억원 돌파 보도의 1위 기관. 신입 초임은 알리오 2025년 결산 공시 기준 4,441만원(알리오 단독 근거 — 언론 교차 확인 전 참고치).",
+        "알리오(공공기관 경영정보 공개시스템) 2025년 결산 직원 평균보수 공시 (기준일 2025-12-31, 2026-04-08 제출) — 원문 표 직접 확인",
+      sourceUrl: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0220&reportFormRootNo=2060",
+      note: "일반정규직 1인당 평균보수(성과상여금 2,276만원 포함 총액). 신입 초임은 2025년 결산 4,441만원(기본급 3,287만원+수당, 성과급 제외)·2026년 예산 4,596만원.",
     },
+    // 직급별 연봉: 신입은 성과급까지 받는 2년차, 3~15년차는 공시 초임과 평균보수 사이를 근속으로 이은 추정, 임원은 상임이사 공시값 — 계산은 src/data/publicPay.ts publicPayEstimate.
+    // target·max 는 2025년 평균 성과상여금 ÷ 평균 기본급(임원은 상임이사 성과급 ÷ 기본급), 화면에는 1인 평균 금액을 쓴다.
     salary: {
-      entry: { base: 58000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
-      junior: { base: 70000000, incentive: { target: 15, max: 30, avgAmount: 12000000 } },
-      senior: { base: 90000000, incentive: { target: 15, max: 30, avgAmount: 15000000 } },
-      lead: { base: 113000000, incentive: { target: 15, max: 30, avgAmount: 18000000 } },
-      executive: { base: 170000000, incentive: { target: 20, max: 38, avgAmount: 38000000 } },
+      entry: { base: 44400000, incentive: { target: 37, max: 37, avgAmount: 12100000 } },
+      junior: { base: 50600000, incentive: { target: 37, max: 37, avgAmount: 13400000 } },
+      senior: { base: 62400000, incentive: { target: 37, max: 37, avgAmount: 16600000 } },
+      lead: { base: 77400000, incentive: { target: 37, max: 37, avgAmount: 20600000 } },
+      executive: { base: 125530000, incentive: { target: 70, max: 70, avgAmount: 88000000 } },
     },
+    // 2026-12-25 근무 형태·복지·장단점은 확인한 값만 — 연차는 법정 15일, 사용률·실근무시간은 출처가 없는 참고값이라 화면에 추정이라고 쓴다.
+    // 학자금 대부·상환액 60% 지원, 출산축하금(첫째 100만원, 둘째 200만원, 셋째 300만원): 알리오 2080(C0220). 의료비 지원은 없고 건강검진비는 1인 9만원이다. 유연근무 2025년: 2140.
+    // 방사선 작업 수당은 보수규정·시행세칙(2026-11 개정)에 없어 뺐다. 교대근무: 보수규정시행세칙 통합직무급. 평균보수 순위: 매일경제 2026-05-06(전력 공기업 7곳)
+    // 한전이 사들인 전력 가운데 한수원 31.6%(2025년): 이투데이 2026-06-16 https://www.etoday.co.kr/news/view/2594010
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
-      vacation: { days: 22, usageRate: 87 },
-      remoteWork: { policy: "office", description: "원전·발전소 현장 및 본사 근무" },
+      vacation: { days: 15, usageRate: 87 },
+      remoteWork: { policy: "office", description: "재택 13명·선택근무 5,736명" },
     },
     benefits: [
-      { category: "financial", title: "방사선 작업 수당", description: "원전 현장 근무자 방사선 특수업무 수당 지급", value: 4000000 },
-      { category: "health", title: "특수건강검진", description: "원전 종사자 방사선 전문 건강검진 및 의료비 지원", value: 2000000 },
+      { category: "financial", title: "대학생 자녀 학자금", description: "무이자 대부, 상환액 60% 지원" },
+      { category: "family", title: "출산축하금", description: "첫째 100·둘째 200·셋째 300만원" },
     ],
     culture: {
       score: 8.5,
       keywords: ["고연봉", "원자력", "전문직", "에너지"],
-      pros: ["에너지 공기업 중 높은 연봉", "방사선 수당 등 원전 특화 복지", "국가 핵심 에너지 인프라 운영 전문성"],
-      cons: ["원전 현장 지방 근무(경주·울진 등) 필수", "원전 안전 규정상 높은 업무 긴장도", "순환 근무로 인한 잦은 발령"],
+      pros: ["전력 공기업 7곳 중 평균 1위", "3년 연속 경영평가 우수(A)", "학자금 상환액 60% 지원"],
+      cons: ["본사 경주, 원전·수력 현장 근무", "발전소 교대근무 직무 있음", "성과급 변동 큼(843만~1,309만원)"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "korea-env-corp",
@@ -490,12 +520,13 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     tier: "public",
     logo: "🌿",
     description: "환경오염 방지·자원순환·기후변화 대응을 총괄하는 정부 산하 공기업. 전국 환경 인프라 관리 담당.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0400)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 46000000, incentive: { target: 10, max: 20, avgAmount: 6000000 } },
-      junior: { base: 56000000, incentive: { target: 10, max: 20, avgAmount: 7000000 } },
-      senior: { base: 70000000, incentive: { target: 10, max: 20, avgAmount: 8500000 } },
-      lead: { base: 89000000, incentive: { target: 10, max: 20, avgAmount: 11000000 } },
-      executive: { base: 143000000, incentive: { target: 15, max: 28, avgAmount: 27000000 } },
+      entry: { base: 36800000, incentive: { target: 12, max: 12, avgAmount: 3200000 } },
+      junior: { base: 40600000, incentive: { target: 12, max: 12, avgAmount: 3900000 } },
+      senior: { base: 49300000, incentive: { target: 12, max: 12, avgAmount: 4700000 } },
+      lead: { base: 59700000, incentive: { target: 12, max: 12, avgAmount: 5800000 } },
+      executive: { base: 120690000, incentive: { target: 42, max: 42, avgAmount: 50690000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
@@ -512,7 +543,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
       pros: ["환경·ESG 분야 전문성 축적 기회", "안정적인 공기업 고용과 정년 보장", "합리적인 근무시간과 워라밸"],
       cons: ["타 공기업 대비 낮은 인지도와 연봉", "환경 현장 근무의 열악한 환경 가능성", "전문성 대비 제한적인 민간 이직 기회"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "knto",
@@ -521,12 +552,13 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     tier: "public",
     logo: "🗺️",
     description: "한국 관광 진흥과 해외 마케팅을 담당하는 문화체육관광부 산하 공기업. 해외 주요 도시에 지사를 운영.",
+    // 2026-12-25 직급별 연봉은 알리오 공시(C0165)로 계산 — src/data/publicPay.ts publicPayEstimate. 임원은 상임이사 공시값
     salary: {
-      entry: { base: 48000000, incentive: { target: 10, max: 22, avgAmount: 6500000 } },
-      junior: { base: 58000000, incentive: { target: 10, max: 22, avgAmount: 7500000 } },
-      senior: { base: 72000000, incentive: { target: 10, max: 22, avgAmount: 9000000 } },
-      lead: { base: 92000000, incentive: { target: 10, max: 22, avgAmount: 12000000 } },
-      executive: { base: 148000000, incentive: { target: 15, max: 30, avgAmount: 28000000 } },
+      entry: { base: 37900000, incentive: { target: 21, max: 21, avgAmount: 7600000 } },
+      junior: { base: 42600000, incentive: { target: 21, max: 21, avgAmount: 7900000 } },
+      senior: { base: 51900000, incentive: { target: 21, max: 21, avgAmount: 9600000 } },
+      lead: { base: 62800000, incentive: { target: 21, max: 21, avgAmount: 11700000 } },
+      executive: { base: 109010000, incentive: { target: 12, max: 12, avgAmount: 12740000 } },
     },
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
@@ -543,7 +575,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
       pros: ["해외 지사 파견 등 글로벌 근무 기회", "관광·문화 분야 흥미로운 업무 환경", "합리적인 워라밸과 휴가 사용률"],
       cons: ["본사 원주 이전으로 지방 근무 부담", "관광산업 특성상 성수기 업무 집중", "공기업 특유의 보수적 의사결정 구조"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "kotra",

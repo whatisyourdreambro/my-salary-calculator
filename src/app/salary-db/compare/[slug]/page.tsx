@@ -22,6 +22,8 @@ import type {
 import { buildPageMetadata } from "@/lib/seo";
 import { josa, josaParticle } from "@/lib/josa";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
+import { getPublicPay } from "@/data/publicPay";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 import { breadcrumbLd, faqLd } from "@/lib/structuredData";
 import JsonLd from "@/components/JsonLd";
 import CompareViewTracker from "@/components/CompareViewTracker";
@@ -127,6 +129,24 @@ function incentiveAnalysis(c: CompanyProfile): {
 /** 인센티브 상한 — 상한이 없는 회사는 회사 카드와 같은 말로 적는다(incentiveCard.value, 현재 SK하이닉스 '상한 없음'. 종전 '최대 150%', 2026-12-25) */
 function incentiveMaxText(c: CompanyProfile): string {
   return c.incentiveCard?.value ?? `최대 ${c.salary.entry.incentive.max}%`;
+}
+
+/** 급여 공시를 옮긴 공공기관은 목표·상한 % 대신 공시된 1인 평균 성과상여금을 쓴다('1,056만원'). 아니면 null */
+function officialBonus(c: CompanyProfile): string | null {
+  const pay = getPublicPay(c.id);
+  return pay && formatManwonKorean(Math.round(pay.years[0][3] / 10));
+}
+
+/** 앞이나 뒤가 급여 공시를 옮긴 공공기관인 짝의 '인센티브 구조' 뒤 문장 — 그 기관은 공시된 1인 평균 성과상여금, 상대 회사는 종전 식 그대로 */
+function officialBonusText(a: CompanyProfile, b: CompanyProfile): string {
+  const target = (c: CompanyProfile) => `${c.salary.entry.incentive.target}%·${incentiveMaxText(c)}`;
+  const first = officialBonus(a)
+    ? `의 성과급은 2025년 1인 평균 ${officialBonus(a)}이며,`
+    : `의 인센티브 타깃은 ${a.incentiveBasis ?? "기본급의"} ${target(a)}이며,`;
+  const second = officialBonus(b)
+    ? `성과급이 2025년 1인 평균 ${officialBonus(b)}입니다.`
+    : `${b.incentiveBasis ?? "인센티브 타깃"} ${target(b)}${b.incentiveCard?.value ? "으로 봅니다." : " 수준으로 봅니다."}`;
+  return `${first} ${josa(b.name.ko, "은/는")} ${second}`;
 }
 
 /** 두 회사의 인센티브 구조 비교 한 줄. */
@@ -545,11 +565,15 @@ export default async function ComparePage({ params: pendingParams }: Props) {
               있으면 그 회사 숫자 앞에 '연봉'을 쓴다. 상한이 없는 회사는 '최대 N%' 대신 '상한 없음'이고 꼬리는 '으로 봅니다.'라 광고 위 폭이 종전보다 좁다. */}
           <p>
             <strong>인센티브 구조</strong> — {incentiveCompareText(a, b)} {a.name.ko}
+            {officialBonus(a) || officialBonus(b) ? officialBonusText(a, b) : (
+            <>
             {a.incentiveBasis ? `의 인센티브 타깃은 ${a.incentiveBasis} ` : "의 인센티브 타깃은 기본급의 "}
             {a.salary.entry.incentive.target}%·{incentiveMaxText(a)}이며, {josa(b.name.ko, "은/는")}
             {b.incentiveBasis ? ` ${b.incentiveBasis} ` : " 타깃 "}
             {b.salary.entry.incentive.target}%·{incentiveMaxText(b)}
             {b.incentiveCard?.value ? "으로 봅니다." : " 수준으로 봅니다."}
+            </>
+            )}
           </p>
           <p>
             {/* 연차 일수는 견주지 않는다(2026-12-25) — 회사가 밝힌 값이 아니라 DB 입력값이고, 법정 15일은 모든 회사에 같다 */}
@@ -679,10 +703,10 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                 인센티브 타깃·최대
               </div>
               <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
-                {a.incentiveCard?.value ?? `${a.salary.entry.incentive.target}% / ${a.salary.entry.incentive.max}%`}
+                {officialBonus(a) ?? a.incentiveCard?.value ?? `${a.salary.entry.incentive.target}% / ${a.salary.entry.incentive.max}%`}
               </div>
               <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
-                {b.incentiveCard?.value ?? `${b.salary.entry.incentive.target}% / ${b.salary.entry.incentive.max}%`}
+                {officialBonus(b) ?? b.incentiveCard?.value ?? `${b.salary.entry.incentive.target}% / ${b.salary.entry.incentive.max}%`}
               </div>
             </div>
             <div role="row" className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">

@@ -17,6 +17,8 @@ import {
 import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import { companyMetaDisclosedFigure } from "@/lib/companyMetaDisclosed";
 import { buildCompanyMetadata } from "@/lib/seo";
+import { getOfficialEntryPay } from "@/data/publicEntryPay";
+import { getPublicPay } from "@/data/publicPay";
 import { COMPANY_FAQ_REVIEW_DATE, STATIC_LAST_MODIFIED } from "@/config/siteDates";
 
 const BASE = "https://www.moneysalary.com";
@@ -99,7 +101,9 @@ describe("companyMetadataInput — 회사 페이지 <title> 불변 이동", () =
         id: c.id,
         name: c.name.ko,
         industry: c.industry,
-        averageSalary: getCompanySalaryBasis(c).entryTotalWon,
+        // 급여 공시를 옮긴 공공기관은 신입 금액이 알리오 공시 초임이다(2026-12-25)
+        averageSalary: getPublicPay(c.id) ? getOfficialEntryPay(c)!.totalWon : getCompanySalaryBasis(c).entryTotalWon,
+        ...(getPublicPay(c.id) ? { officialEntry: true } : {}),
         seniorSalary: total("senior"),
         juniorSalary: total("junior"),
         leadSalary: total("lead"),
