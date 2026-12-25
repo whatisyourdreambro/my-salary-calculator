@@ -40,7 +40,7 @@ const wonLabel = (won: number) => formatManwonKorean(Math.round(won / 10000));
 function officialEntryAnswer(name: string, official: OfficialEntryPay, estimateLabel: string) {
   const parts =
     official.bonusWon > 0
-      ? `기본급 ${wonLabel(official.baseWon)}·성과상여금 ${wonLabel(official.bonusWon)}과 수당, 경영평가 성과급 미포함`
+      ? `기본급 ${wonLabel(official.baseWon)}·성과상여금 ${wonLabel(official.bonusWon)}과 수당${official.bonusCoversAppraisal ? " 포함" : ", 경영평가 성과급 미포함"}`
       : `기본급 ${wonLabel(official.baseWon)}과 수당, 성과급 미포함`;
   return `${name} 신입사원 초임은 ${official.fiscalYear}년 결산 공시 기준 ${wonLabel(official.totalWon)}입니다(${parts}, 알리오 기관코드 ${official.apbaId}). ${official.budgetYear}년 예산 기준은 ${wonLabel(official.budgetWon)}입니다. 페이지 제목·요약의 신입 ${estimateLabel}은 1~2년차 기본급에 평균 인센티브를 더한 자체 추정치로 기준이 다릅니다.`;
 }

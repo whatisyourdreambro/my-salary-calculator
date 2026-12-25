@@ -10,7 +10,7 @@ import { companyPayPart09 } from "./part09";
 import { companyPayPart10 } from "./part10";
 import type { CompanyPayNotes, CompanyPayPart } from "./types";
 
-export type { CompanyPayNotes, CompanyPayPart, CompanyPayPoint } from "./types";
+export type { CompanyPayBelow, CompanyPayNotes, CompanyPayPart, CompanyPayPoint } from "./types";
 
 const PARTS: readonly CompanyPayPart[] = [
   companyPayPart01, companyPayPart02, companyPayPart03, companyPayPart04, companyPayPart05, companyPayPart06, companyPayPart07, companyPayPart08, companyPayPart09, companyPayPart10,

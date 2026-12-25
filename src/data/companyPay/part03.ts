@@ -2,9 +2,21 @@ import type { CompanyPayPart } from "./types";
 
 const KFB_REPORT_URL = "https://www.kfb.or.kr/publicdata/business_open_report.php";
 
+/** 은행 다섯 곳의 신입 초봉 보도 — 은행은 신입 초봉을 공시하지 않는다. https://www.mt.co.kr/finance/2026/03/24/2026032316465380462 · https://v.daum.net/v/20260505152332802 */
+const BANK_ENTRY =
+  "주요 시중은행의 신입 초봉은 6,000만~6,500만원 수준(머니투데이 2026-03-24), 성과급과 복지성 급여를 모두 더하면 6,500만~7,000만원 안팎(머니투데이 2026-05-05)으로 보도됐습니다.";
+
+/** 은행 다섯 곳의 광고 아래 문단에 함께 쓰는 2026년 산별 협약 — 기업은행은 공공기관 총인건비 한도를 따라 쓰지 않는다 */
+const BANK_DEAL_2026 =
+  "금융 노사는 2026년 10월 6일 임금을 총액 기준 3.0% 올리기로 합의했고, 실제 인상률은 은행마다 노사가 따로 정합니다. 2027년 4월부터 영업점은 원칙적으로 오전 9시 30분에 엽니다.";
+const BANK_DEAL_SOURCE = { label: "녹색경제신문 2026-10-07", url: "https://www.greened.kr/news/articleView.html?idxno=351538" };
+const BANK_HIRING_SOURCE = { label: "헤럴드경제 2026-09-04", url: "https://v.daum.net/v/20260904094201902" };
+const BANK_BELOW_TITLE = "신입 채용 인원과 2026년 임금 협약";
+
 export const companyPayPart03: CompanyPayPart = {
   "hana-bank": {
     checkedOn: "2026-12-25",
+    entry: BANK_ENTRY,
     points: [
       {
         title: "성과급 280%와 현금 200만원",
@@ -34,6 +46,11 @@ export const companyPayPart03: CompanyPayPart = {
       { label: "연합뉴스 2026-06-23", url: "https://www.yna.co.kr/view/AKR20260623163200002" },
       { label: "뉴스저널리즘 2026-12-23", url: "https://www.ngetnews.com/news/articleView.html?idxno=557336" },
     ],
+    below: {
+      title: BANK_BELOW_TITLE,
+      text: `신입행원을 2025년에 365명, 2026년 상반기에 180명 뽑았고, 하반기에는 신입과 경력을 합쳐 230여 명을 모집했습니다. ${BANK_DEAL_2026}`,
+      sources: [BANK_HIRING_SOURCE, { label: "서울뉴스통신 2026-09-14", url: "https://www.snakorea.com/news/articleView.html?idxno=1050522" }, BANK_DEAL_SOURCE],
+    },
   },
   ibk: {
     checkedOn: "2026-12-25",
@@ -47,8 +64,8 @@ export const companyPayPart03: CompanyPayPart = {
         text: "국책은행 경영평가가 S등급이면 기본급의 200%, A 180%, B 150%, C 110%입니다. 2024년 평가는 B였고 2025년 평가는 A로 올랐다고 2026년 8월 보도됐습니다.",
       },
       {
-        title: "평균이 두 가지인 이유",
-        text: "은행연합회 보고서의 9,426만원은 무기계약직까지 합친 임직원 평균입니다. 알리오에서 일반정규직만 보면 2025년 1억1,544만원입니다.",
+        title: "직급별 평균 보수",
+        text: "2025년 부점장급 이상 1억7,400만원, 4급~팀장 1억1,700만원, 행원 등 6,900만원입니다. 알리오의 일반정규직 평균은 1억1,544만원입니다.",
       },
       {
         title: "통상임금과 밀린 수당",
@@ -61,14 +78,20 @@ export const companyPayPart03: CompanyPayPart = {
     ],
     sources: [
       { label: "알리오 2025년 결산", url: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0127&reportFormRootNo=2060" },
-      { label: "은행연합회 2025년 경영현황 보고서", url: KFB_REPORT_URL },
+      { label: "은행연합회 지배구조공시 2026-03-03", url: "https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6008" },
       { label: "연합인포맥스 2026-08-03", url: "https://news.einfomax.co.kr/news/articleView.html?idxno=4428246" },
       { label: "블로터 2026-08-27", url: "https://www.bloter.net/news/articleView.html?idxno=671917" },
       { label: "딜사이트 2026-12-22", url: "https://dealsite.co.kr/articles/175049" },
     ],
+    below: {
+      title: "신입 채용 인원과 임금 인상 한도",
+      text: "신입행원을 2025년에 350명 뽑았고, 2026년에는 상반기 160명과 하반기 175명을 모집했습니다. 임금은 공공기관 총인건비 인상률 안에서 오르고, 2026년 인상률은 3.5%로 정해졌습니다.",
+      sources: [{ label: "SR타임스 2026-09-10", url: "https://www.srtimes.kr/news/articleView.html?idxno=212048" }, BANK_HIRING_SOURCE, { label: "머니투데이 2026-05-05", url: "https://v.daum.net/v/20260505152332802" }],
+    },
   },
   "nh-bank": {
     checkedOn: "2026-12-25",
+    entry: BANK_ENTRY,
     average: "2025년 직원 1인 평균 보수는 임원을 빼고 1억 1,692만원입니다(은행연합회 경영현황 보고서).",
     points: [
       {
@@ -88,20 +111,25 @@ export const companyPayPart03: CompanyPayPart = {
         text: "2026년 11월 신청 때 만 48~53세에게 40개월치 임금과 1,000만원을 제시했습니다. 2025년에 나간 443명은 평균 3억3,317만원을 받았습니다.",
       },
       {
-        title: "5급과 6급을 따로 채용",
-        text: "2026년 하반기에 5급 120여 명, 6급 380여 명을 각각 모집했습니다.",
+        title: "직급별 평균 보수",
+        text: "2025년 관리자 1억9,200만원, 책임자 1억5,200만원, 비정규직을 포함한 행원 7,700만원입니다.",
       },
     ],
     sources: [
       { label: "연합뉴스 2026-02-01", url: "https://www.yna.co.kr/view/AKR20260131046200002" },
       { label: "은행연합회 2025년 경영현황 보고서", url: KFB_REPORT_URL },
       { label: "프레스나인 2026-11-20", url: "https://www.press9.kr/news/articleView.html?idxno=86768" },
-      { label: "아웃소싱타임스 2026-09-10", url: "https://www.outsourcing.co.kr/news/articleView.html?idxno=203740" },
-      { label: "뉴시안 2026-10-02", url: "https://www.newsian.co.kr/news/articleView.html?idxno=96458" },
+      { label: "은행연합회 지배구조공시 2026-03-06", url: "https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6034" },
     ],
+    below: {
+      title: BANK_BELOW_TITLE,
+      text: `2024년에 1,145명, 2025년에는 하반기에만 565명을 뽑았습니다. 2026년 하반기에는 5급 120여 명과 6급 380여 명을 따로 모집했습니다. ${BANK_DEAL_2026}`,
+      sources: [BANK_HIRING_SOURCE, { label: "아웃소싱타임스 2026-09-10", url: "https://www.outsourcing.co.kr/news/articleView.html?idxno=203740" }, { label: "뉴시안 2026-10-02", url: "https://www.newsian.co.kr/news/articleView.html?idxno=96458" }, BANK_DEAL_SOURCE],
+    },
   },
   "woori-bank": {
     checkedOn: "2026-12-25",
+    entry: BANK_ENTRY,
     points: [
       {
         title: "경영성과급 233.5%",
@@ -131,9 +159,15 @@ export const companyPayPart03: CompanyPayPart = {
       { label: "뉴스웍스 2026-12-01", url: "https://www.newsworks.co.kr/news/articleView.html?idxno=905145" },
       { label: "연합뉴스 2026-12-17", url: "https://www.yna.co.kr/view/AKR20261217164600002" },
     ],
+    below: {
+      title: BANK_BELOW_TITLE,
+      text: `신입행원을 2024년에 390명, 2025년에 385명 뽑았습니다. 2026년 상반기에는 지역인재·보훈·인턴을 합쳐 95명을 모집했고, 하반기 모집도 두 자릿수로 보도됐습니다. ${BANK_DEAL_2026}`,
+      sources: [BANK_HIRING_SOURCE, { label: "뉴스웍스 2026-06-16", url: "https://www.newsworks.co.kr/news/articleView.html?idxno=844057" }, BANK_DEAL_SOURCE],
+    },
   },
   "shinhan-bank": {
     checkedOn: "2026-12-25",
+    entry: BANK_ENTRY,
     points: [
       {
         title: "성과급 기본급의 350%",
@@ -163,9 +197,15 @@ export const companyPayPart03: CompanyPayPart = {
       { label: "뉴스저널리즘 2026-12-22", url: "https://www.ngetnews.com/news/articleView.html?idxno=557283" },
       { label: "연합뉴스 2026-12-11", url: "https://www.yna.co.kr/view/AKR20261211132000002" },
     ],
+    below: {
+      title: BANK_BELOW_TITLE,
+      text: `신입행원을 2024년에 290여 명, 2025년에 240여 명 뽑았고, 2026년 하반기에는 회계사 특별채용을 포함해 130여 명을 모집했습니다. ${BANK_DEAL_2026}`,
+      sources: [BANK_HIRING_SOURCE, { label: "SR타임스 2026-09-10", url: "https://www.srtimes.kr/news/articleView.html?idxno=212048" }, BANK_DEAL_SOURCE],
+    },
   },
   "kb-bank": {
     checkedOn: "2026-12-25",
+    entry: BANK_ENTRY,
     points: [
       {
         title: "성과급 300%와 700만원",
@@ -173,7 +213,7 @@ export const companyPayPart03: CompanyPayPart = {
       },
       {
         title: "그 전 해 지급액",
-        text: "2024년 실적 몫은 현금으로 기준임금의 250%, 1인당 평균 836만원이었고 2025년 1월에 나왔습니다. 우리사주 50%를 더하면 이때도 300%였습니다.",
+        text: "2024년 실적 몫은 기준임금의 250%와 특별격려금 200만원이었습니다. 250%는 1인당 평균 836만원으로 2025년 1월에 나왔습니다.",
       },
       {
         title: "성과급 상한 폐지",
@@ -193,7 +233,13 @@ export const companyPayPart03: CompanyPayPart = {
       { label: "은행연합회 2025년 경영현황 보고서", url: KFB_REPORT_URL },
       { label: "은행연합회 지배구조공시 2026-04-15", url: "https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6155" },
       { label: "연합뉴스 2026-02-01", url: "https://www.yna.co.kr/view/AKR20260131046200002" },
+      { label: "조선일보 2025-01-20", url: "https://v.daum.net/v/20250120170847518" },
     ],
+    below: {
+      title: BANK_BELOW_TITLE,
+      text: `신입행원을 2025년에 290명, 2026년 상반기에 약 110명 뽑았고, 하반기에는 신입 160명과 경력 20명을 모집했습니다. ${BANK_DEAL_2026}`,
+      sources: [BANK_HIRING_SOURCE, BANK_DEAL_SOURCE],
+    },
   },
   kdb: {
     checkedOn: "2026-12-25",
@@ -291,6 +337,7 @@ export const companyPayPart03: CompanyPayPart = {
   },
   "nh-securities": {
     checkedOn: "2026-12-25",
+    entry: "증권사 대졸 초임은 4,000만~6,000만원대이고 NH투자증권을 비롯한 자본 상위사가 높은 편이라고 보도됐습니다(머니투데이 2025-09-02). 성과급은 부서마다 크게 다릅니다.",
     points: [
       {
         title: "2026년 상반기 1억2,300만원",

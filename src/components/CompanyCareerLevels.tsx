@@ -11,6 +11,7 @@
 //    다른 회사 페이지에 노출되지 않도록 company.id 로 분기한다.
 
 import { formatManwonShort } from "@/lib/manwonFormat";
+import { josa } from "@/lib/josa";
 import { Fragment } from "react";
 import type { CompanyProfile } from "@/types/company";
 
@@ -24,6 +25,9 @@ export default function CompanyCareerLevels({ company }: Props) {
   const fmt = formatManwonShort; // "14,600만원" 대신 "1.46억원"
   const isSamsung = company.id === "samsung-electronics";
   const isHynix = company.id === "sk-hynix";
+  // 회사가 직급별 평균을 직접 공시한 표(은행연합회 지배구조공시, 하나·신한·국민·우리은행) — '추정치'나 '회사 공식 발표 수치가 아님'은 사실이 아니다.
+  // 아래 두 안내문은 종전 문장보다 짧다(광고 위).
+  const disclosureUrl = company.careerLevels.every((g) => g.sourceUrl) ? company.careerLevels[0].sourceUrl : undefined;
 
   // 산정 기준 괴리 감지 — 상단 요약(신입 영끌: 기본급+평균 인센티브 추정)과
   // 이 표의 신입 단계(보도·공시 초봉 기준)가 모두 10% 넘게 다르면 기준 차이를 명시.
@@ -78,6 +82,10 @@ export default function CompanyCareerLevels({ company }: Props) {
             <strong>TL(Technical Leader)</strong>로 통일되어 있습니다.
             영끌(평균)은 base(계약 연봉)에 <strong>PS(초과이익분배금)</strong> 등
             성과급의 최근 3년 지급 평균을 더한 추정치로, 해마다 변동이 큽니다.
+          </p>
+        ) : disclosureUrl ? (
+          <p className="text-base text-faint leading-relaxed">
+            {`${josa(company.name.ko, "이/가")} 은행연합회에 공시한 2025년 직급별 평균 보수입니다. 성과급이 들어 있고 계약 연봉은 따로 공시하지 않습니다.`}
           </p>
         ) : (
           <p className="text-base text-faint leading-relaxed">
@@ -273,6 +281,22 @@ export default function CompanyCareerLevels({ company }: Props) {
                 차이가 큼.
               </li>
               {/* 출처 없는 셀러리캡 추정치·CAP 표시를 지워(N2-data-07 2번, 2026-11-18) 그 설명 문장도 뺐다 — 더 짧은 항목 */}
+              <li>
+                실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.
+              </li>
+            </ul>
+          ) : disclosureUrl ? (
+            <ul className="space-y-1 list-disc list-inside">
+              <li>
+                직급별 금액은{" "}
+                <a href={disclosureUrl} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">
+                  은행연합회 지배구조공시
+                </a>
+                (2025년 연차보고서)의 평균입니다.
+              </li>
+              <li>
+                <strong>영끌(평균)</strong>은 성과급을 포함한 1년 보수입니다.
+              </li>
               <li>
                 실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.
               </li>

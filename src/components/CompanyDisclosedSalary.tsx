@@ -140,6 +140,11 @@ export default function CompanyDisclosedSalary({
   // 라벨은 종전 문구보다 짧게: 배지 '(8,184만원 →)' 11자+ → '(급여총액÷인원)' 9자,
   // 순위 'DART 공시 기준' → '산정치 기준' (광고 위 줄바꿈 증가 없음, 2026-09-25 리뷰 정정)
   const reportedBasis = d.basis === "reported";
+  // 수기 카드도 헤드라인(회사가 적은 1인평균)이 산정치와 1% 넘게 다르면 전년 산정치를 잇지 않는다 — KB국민은행 '1억 2,300만원 · +2.8%(1억 1,730만원 →)'처럼
+  // 카드 안의 두 금액으로는 그 증감률이 나오지 않는다. 바꾼 라벨이 더 짧다(2026-12-25)
+  const headlineOffBasis =
+    dartStats?.dartSalaryManwon != null &&
+    Math.abs(dartStats.dartSalaryManwon - d.avgSalaryManwon) / d.avgSalaryManwon > 0.01;
   const historyRows = disclosedHistoryRows(d, dartStats);
   // A4' 출처 줄 — L10' 과 같은 빌드 시점 게이트. 켜지기 전 빌드는 종전 '출처: ' + 종전 출처 문구 그대로
   // (서버 컴포넌트 정적 프리렌더라 호출 시각 = 빌드 시각)
@@ -196,7 +201,7 @@ export default function CompanyDisclosedSalary({
               }`}
             >
               전년 대비 {dartStats.yoyPct >= 0 ? `+${dartStats.yoyPct}` : dartStats.yoyPct}%
-              {reportedBasis ? (
+              {reportedBasis || headlineOffBasis ? (
                 <span className="font-medium opacity-80">(급여총액÷인원)</span>
               ) : (
                 dartStats.prevSalaryManwon != null && (
@@ -209,7 +214,8 @@ export default function CompanyDisclosedSalary({
             {/* TOP 100 배지가 있으면 순위는 그쪽에만 — 모수와 제외 규칙이 달라 한 카드에 서로 다른 두 순위가 함께 보였다(SK하이닉스 17위·18위, 2026-12-25) */}
             {dartStats.listedRank != null && !dartRank && (
               <span className="text-xs font-bold text-muted-blue dark:text-canvas-300">
-                상장 {dartStats.listedTotal.toLocaleString("ko-KR")}곳 중{" "}
+                {/* '상장'이 아니라 '공시' — 모수에는 종목코드가 남은 비상장 사업보고서 제출사 107곳(신한·KB국민·우리은행 등)이 들어 있다(2026-12-25, 같은 폭) */}
+                공시 {dartStats.listedTotal.toLocaleString("ko-KR")}곳 중{" "}
                 {dartStats.listedRank.toLocaleString("ko-KR")}위 ·{" "}
                 {reportedBasis ? "산정치 기준" : "DART 산정 기준"}
               </span>

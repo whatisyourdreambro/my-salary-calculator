@@ -82,9 +82,8 @@ const pre = preGateSnapshot as {
  *  sk-innovation: 바로 아래 DART 배지(+20.3%)와 반대로 읽히던 근거 없는 '2024년(1억6,800만원) 대비 하락' 문장 삭제
  *  (더 짧은 note, N2-data-03 data-b04-M01, 2026-11-18 — companyFactFixesN2a.test.ts 가 새 note 를 고정).
  *  hyundai: 남 평균 1억3,100만 -> DART 값 1억3,200만, kepco: 내부 작업 말 삭제(2026-12-25 — y27Codata05CompanyFacts.test.ts 가 고정).
- *  ibk: 취업포털 수치와 상충한다던 설명을 은행연합회·알리오 두 공시의 집계 범위 차이로 바로잡음(2026-12-25).
  *  lgensol: '낮아졌다가 회복 중' -> '낮아졌다'(사업보고서 2023년 1억2,300만 · 2024년 1억1,800만 · 2025년 1억1,200만, 2026-12-25). */
-const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", "sk-innovation", "hyundai", "kepco", "lgensol", "ibk"];
+const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", "sk-innovation", "hyundai", "kepco", "lgensol"];
 /** 고정본 뒤 수기 공시 카드의 헤드라인·출처·note 를 원문 값으로 바로잡은 회사 — 적용 전 카드 바이트 대조에서만 뺀다
  *  (적용 후 '출처 줄 글자 수 ≤ 종전' 검사는 그대로 받는다). 고친 값은 companyFixes1030.test.ts(db-insurance)·
  *  companyFixes1102.test.ts(meritz-fire)가 고정한다. 고정본 bd68d860 은 재생성하지 않는다.
@@ -93,10 +92,13 @@ const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", 
  *  hyosung-heavy·hyosung-tnc·st-pharm: 부문 줄과 합계 줄을 모두 더해 두 배로 나오던 직원 수를 바로잡음
  *  (7,134 -> 3,567명 · 2,532 -> 1,266명 · 1,560 -> 780명, 2026-12-25 — scripts/__tests__/dart-rows.test.mjs).
  *  gs-enc·hmm: 성별 행 가중 평균 대신 원문 합계 행의 1인평균(1억500만 · 1억3,000만원, 2026-12-25).
- *  deloitte-anjin: 2026년 5월 결산 값 1억1,510만원으로 갱신(직전 1억1,711만원, 2026-12-25). */
-const DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "hyosung-heavy", "hyosung-tnc", "st-pharm", "gs-enc", "hmm", "deloitte-anjin"];
-/** 위 목록 가운데 출처 문구까지 바뀐 회사 — FAQ 출처 대조는 이 세 곳만 뺀다(나머지 다섯 곳은 숫자만 바뀌었다) */
-const DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "deloitte-anjin"];
+ *  deloitte-anjin: 2026년 5월 결산 값 1억1,510만원으로 갱신(직전 1억1,711만원, 2026-12-25).
+ *  hana-bank·shinhan-bank·kb-bank·woori-bank: 보도 인용을 사업보고서 원문으로 바꾸고 하나·우리은행 근속(15.6 · 16.4년)을 바로잡음. 평균은 그대로다(2026-12-25).
+ *  ibk: 근속을 평균과 같은 전 직원 기준(15.5년)으로, note 는 은행연합회·알리오 두 공시의 집계 범위 차이로 바로잡음(2026-12-25).
+ *  nh-securities: 부문별 가중 근사치 1억8,500만 -> 사업보고서 합계 행 1억8,400만원(2026-12-25). 아래 네 줄은 y27Top4BankFacts.test.ts 가 고정한다. */
+const DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "hyosung-heavy", "hyosung-tnc", "st-pharm", "gs-enc", "hmm", "deloitte-anjin", "hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "ibk", "nh-securities"];
+/** 위 목록 가운데 출처 문구까지 바뀐 회사 — FAQ 출처 대조는 이 아홉 곳만 뺀다(나머지 다섯 곳은 숫자만 바뀌었다) */
+const DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "deloitte-anjin", "hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "ibk", "nh-securities"];
 /** 고정본(58b8876d 출력) 뒤 운영자 승인으로 <title> 을 바꾼 회사 — 이 회사만 새 제목을 기대하고, 나머지 전 회사는
  *  고정본과 바이트 동일해야 한다. 2026-11-01 승인 목록 8번(B34):
  *  - kotra: 검색 표기 '코트라' + 자체 추정 수치 생략(titleName·titleFigures — 신입 추정이 알리오 2025 결산 초임보다 높다)
@@ -119,7 +121,7 @@ const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   "lg-display": "LG디스플레이 연봉 2026 — 신입 5,550만원~시니어 8,900만원 직급별 연봉표 | 머니샐러리",
   "posco-dx": "포스코DX 연봉 2026 — 신입 6,900만원~시니어 8,400만원 직급별 연봉표 | 머니샐러리",
   // 2026-12-25 은행·보험 묶음 — 은행연합회 직급별 공시와 보도된 초봉·성과급에 맞춤(y27PayTablesB.test.ts)
-  ibk: "IBK기업은행 연봉 2026 — 신입 6,200만원~시니어 8,350만원 직급별 연봉표 | 머니샐러리",
+  ibk: "IBK기업은행 연봉 2026 — 신입 6,000만원~시니어 8,350만원 직급별 연봉표 | 머니샐러리",
   "hyundai-marine": "현대해상 연봉 2026 — 신입 5,800만원~시니어 9,900만원 직급별 연봉표 | 머니샐러리",
   "kb-insurance": "KB손해보험 연봉 2026 — 신입 5,800만원~시니어 9,850만원 직급별 연봉표 | 머니샐러리",
   "meritz-fire": "메리츠화재 연봉 2026 — 신입 9,750만원~시니어 1억 4,700만원 직급별 연봉표 | 머니샐러리",
@@ -152,8 +154,8 @@ const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CO
 const nameChangeLead = (c: CompanyProfile) =>
   c.nameChange ? `${c.nameChange.changedAt} ${c.name.ko}에서 상호 변경. ` : "";
 const SUFFIX_RE = / 공시 평균연봉 (.+)\((\d{4}) 사업연도\)\.$/;
-/** 금액은 그대로이고 데이터 날짜(적용 전 설명 꼬리의 'N월 업데이트')만 달라진 회사 — 2026-12-25 복지·근무 형태·장단점을 공시와 회사 안내로 다시 적은 네 곳(y27Top2CompanyFacts.test.ts) */
-const DATA_DATE_ONLY: ReadonlySet<string> = new Set(["kt", "skt", "sk-cc", "wonik-ips"]);
+/** 금액은 그대로이고 데이터 날짜(적용 전 설명 꼬리의 'N월 업데이트')만 달라진 회사 — 2026-12-25 복지·근무 형태·장단점을 공시와 회사 안내로 다시 적은 다섯 곳(y27Top2CompanyFacts.test.ts · nh-securities 는 y27Top4BankFacts.test.ts) */
+const DATA_DATE_ONLY: ReadonlySet<string> = new Set(["kt", "skt", "sk-cc", "wonik-ips", "nh-securities"]);
 const INJECTED_SOURCE_SAMPLE = "금융감독원 전자공시(DART) 사업보고서(2025 사업연도) '직원 등의 현황'";
 
 // base64 표기 — 고정본에 긴 hex 열을 두지 않는다(DART 키 커밋 전 40자리 hex 스캔 게이트 오탐 방지)

@@ -5,7 +5,7 @@
 // 데이터의 tier 는 순위·집계·필터가 함께 쓰는 값이라 그대로 두고, 화면에 보이는 분류 말만 실제 기업 성격에 맞춘다.
 //  - tier "startup" 인데 스타트업이 아닌 곳: 금융지주·증권사·대학병원·거래소 상장사·비상장 중견기업
 //  - tier "unicorn" 인데 국내 거래소 상장사
-//  - tier "conglomerate" 인데 대기업집단에서 나온 곳(독립계), 공공기관운영법상 공기업(한국전력공사·한국가스공사)
+//  - tier "conglomerate" 인데 대기업집단에서 나온 곳(독립계), 공공기관(한국전력공사·한국가스공사, 정부가 지분 59.5%를 가진 국책은행 기업은행)
 //  - tier "foreign" 인데 국내 회계사가 출자한 회계법인(4대 회계법인은 해외 네트워크의 한국 회원사이지 외국계 회사가 아니다, 2026-12-25)
 //  - tier "public" 인데 공기업이 아닌 방송사(MBC 는 방송문화진흥회가 최대주주인 주식회사, YTN 은 2024년부터 유진그룹 계열이 최대주주)
 // ⚠️ 이 라벨들은 광고 위에 놓인다. 보정 라벨은 원래 라벨과 같은 음절 수이거나 더 짧아야 하고(한글 음절 폭은 모두 같다),
@@ -69,7 +69,7 @@ const DISPLAY_TIER_IDS: Record<CompanyDisplayTier, readonly string[]> = {
     "wemade", "neowiz", "devsisters", "shift-up", "kakaopay", "afreecatv", "kbank", "socar", "thepinkfong-company",
   ],
   independent: ["sk-rent", "sk-securities", "lotte-insurance", "lotte-card"],
-  publicCorp: ["kepco", "kogas"],
+  publicCorp: ["kepco", "kogas", "ibk"],
   broadcaster: ["mbc", "ytn"],
   big4: ["pwc-korea", "kpmg-korea", "ey-hanyoung", "deloitte-anjin"],
 };
