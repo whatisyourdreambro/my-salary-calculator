@@ -130,8 +130,8 @@ export default function CompanyDetailClient({ company, summary }: {
  </header>
 
  <div className="page-width relative space-y-8 pt-8">
- {/* Quick Stats Grid */}
- <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+ {/* Quick Stats Grid — 휴대폰은 2×2(2026-12-25). 한 줄에 하나씩 쌓으면 600px 을 차지해 연봉표와 첫 광고가 멀어진다 */}
+ <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
  <StatCard
  icon={DollarSign}
  label="신입 총보상 추정"
@@ -313,14 +313,14 @@ function StatCard({ icon: Icon, label, value, sub, color }: {
  color: string;
 }) {
  return (
- <div className="ms-surface p-5">
- <div className="flex items-center gap-3 mb-2">
- <div className={`p-2 rounded-lg bg-secondary ${color}`}>
- <Icon className="w-5 h-5" />
+ <div className="ms-surface p-4 sm:p-5">
+ <div className="mb-1.5 flex items-center gap-1.5 sm:mb-2 sm:gap-3">
+ <div className={`shrink-0 rounded-lg sm:bg-secondary sm:p-2 ${color}`}>
+ <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
  </div>
- <span className="text-sm font-medium text-muted-foreground">{label}</span>
+ <span className="text-[13px] font-medium leading-5 text-muted-foreground sm:text-sm">{label}</span>
  </div>
- <p className="text-2xl font-black tracking-tight">{value}</p>
+ <p className="text-xl font-black tracking-tight sm:text-2xl">{value}</p>
  <p className="text-xs text-muted-foreground mt-1">{sub}</p>
  </div>
  )
