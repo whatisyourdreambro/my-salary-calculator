@@ -29,7 +29,7 @@ export type AutoSeasonKey = Exclude<SeasonKey, "JAN">;
  * (scripts/season-key.mjs 의 readSeasonKeyOverride 가 이 줄을 정규식으로 읽어 헬스체크 기대값에도
  *  반영하므로 `export const SEASON_KEY_OVERRIDE = <null|"KEY"> as SeasonKey | null;` 꼴을 유지할 것.)
  */
-export const SEASON_KEY_OVERRIDE = null as SeasonKey | null;
+export const SEASON_KEY_OVERRIDE = "JAN" as SeasonKey | null;
 
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
