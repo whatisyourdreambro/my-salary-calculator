@@ -44,7 +44,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "인천 송도 본사 + 유연 근무" } },
     benefits: [
-      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 30% 할인", value: 2000000 },
+      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 할인" },
       { category: "growth", title: "글로벌 직무", description: "미국·유럽 법인 협업 기회", value: 4000000 },
       { category: "health", title: "종합 건강검진", description: "본인·배우자 정기 검진 지원", value: 2000000 },
     ],
@@ -67,7 +67,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "강동 본사 + 유연 근무" } },
     benefits: [
-      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 30% 할인", value: 2000000 },
+      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 할인" },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
       { category: "growth", title: "글로벌 직무", description: "미국·유럽·아시아 법인 근무 기회", value: 4000000 },
     ],
@@ -91,7 +91,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "서울 서초 본사 근무" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "운용 수익 연동 고성과급", value: 38000000 },
-      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 30% 할인", value: 2000000 },
+      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 할인" },
       { category: "growth", title: "CFA·자격증 지원", description: "금융 자격증 취득 비용 지원", value: 3000000 },
     ],
     culture: { score: 8.3, keywords: ["ETF", "운용", "금융"], pros: ["국내 최대 ETF 운용사(KODEX) 브랜드", "금융권의 높은 성과급 체계", "삼성그룹 안정성 + 금융 전문성 겸비"], cons: ["금융 시장 변동성에 따른 실적 압박", "운용업 특유의 고강도 업무", "내부 성과 경쟁이 치열한 편"] },

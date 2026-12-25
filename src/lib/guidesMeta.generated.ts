@@ -5552,7 +5552,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11656
+  "contentChars": 11657
  },
  {
   "slug": "samsung-vs-sk-hynix-stock-bonus-2026",
@@ -5593,6 +5593,6 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11995
+  "contentChars": 11971
  }
 ];
