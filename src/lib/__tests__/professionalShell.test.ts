@@ -74,7 +74,7 @@ describe("Professional shell and home contracts", () => {
     location.pathname = "/en";
     const html = renderToStaticMarkup(createElement(EnLandingClient, { guides: [] }));
     expect([...html.matchAll(/<h1\b/g)]).toHaveLength(1);
-    expect(html).toContain("Korea Salary Calculator 2026");
+    expect(html).toContain(`Korea Salary Calculator ${CURRENT_RATES_YEAR}`);
     expect(html).toContain('href="#calculator"');
     expect(html).toContain('aria-label="Annual gross salary"');
     expect(html.indexOf('id="calculator"')).toBeLessThan(html.indexOf('data-ad="home-top"'));

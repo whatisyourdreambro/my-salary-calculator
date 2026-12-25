@@ -52,9 +52,17 @@ describe("/qna 아코디언 상태 알림과 탭 순서", () => {
     }
   });
 
-  it("답은 여전히 DOM 에 있다(FAQPage 일치) — 마지막 질문의 결론도 렌더된다", () => {
-    const last = items[items.length - 1];
-    expect(html).toContain(`href="/qna/${last.slug}"`);
+  it("답은 접혀 있어도 DOM 에 있다(FAQPage 일치) — 모든 질문의 결론·상세·팁·전용 페이지 링크", () => {
+    const plain = (s: string) =>
+      s.replace(/<[^>]+>/g, "").replaceAll("&quot;", '"').replaceAll("&#x27;", "'").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
+    const page = plain(html);
+    expect(items.length).toBeGreaterThan(50);
+    for (const { question, slug, answer } of items) {
+      for (const part of [answer.conclusion, ...answer.details, ...(answer.tip ? [answer.tip] : [])]) {
+        expect(page.includes(plain(part)), `${question} → ${part.slice(0, 40)}`).toBe(true);
+      }
+      expect(html).toContain(`href="/qna/${slug}"`);
+    }
   });
 
   it("광고는 접힘 래퍼 안에 들어가지 않는다", () => {

@@ -44,6 +44,7 @@ describe("N2-data-08 2단계 — hanwha-qcells 회사명 한화큐셀", () => {
     vi.setSystemTime(new Date("2026-09-30T14:59:59.999Z"));
     const json = JSON.stringify(buildCompanySalaryFaq(companyRepository.getById(ID)!));
     expect(json).toContain(NEW);
+    expect(json).not.toContain(OLD); // 새 이름은 옛 표기의 앞부분이라 위 한 줄만으로는 옛 표기도 통과한다
   });
 
   it("사이트 검색이 새 이름·브랜드 줄임으로 찾는다", () => {
