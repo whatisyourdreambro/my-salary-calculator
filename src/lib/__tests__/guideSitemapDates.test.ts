@@ -219,7 +219,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "unemployment-benefits-complete": ["82240ea83172ac08", "2026-12-25"],
   "unemployment-insurance-2026": ["8c97bf0cc9cb523e", "2026-11-03"],
   "vat-filing-2026": ["b88455d06fb69eff", "2026-11-03"],
-  "year-end-tax-2026": ["0e6877c204c8d3a0", "2026-11-03"],
+  "year-end-tax-2026": ["757ac3c36f060522", "2026-12-25"],
   "multi-home-heavy-tax-2026": ["39f17af8a50dba60", "2026-12-25"],
   "jeonse-scam-prevention": ["5583f195a13db3d9", "2026-12-25"],
   "marriage-tax-benefits-2026": ["edba0d1d2eaef8fa", "2026-12-25"],
@@ -327,6 +327,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "youth-leap-account-2026": ["836055651f02d3e8", "2026-12-25"],
   "youth-monthly-rent-support-2026": ["e50999d8bb169bc3", "2026-12-25"],
   "youth-subscription-60points-2026": ["7e7a1f0acf1c7741", "2026-12-25"],
+  "cpa-salary-table-2026": ["ee44d499c5a3174d", "2026-12-25"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);
