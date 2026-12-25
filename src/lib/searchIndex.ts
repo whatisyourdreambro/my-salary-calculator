@@ -49,7 +49,7 @@ const seasonPages: SearchEntry[] = [
  { title: "2026 건강보험료 정산", href: "/health-insurance-2026", category: "시즌", description: "4월 정산·분납·환급" },
  { title: "2026 연말정산 + 성과급", href: "/year-end-tax-settlement-2026", category: "시즌", description: "12월 근로자 절세" },
  { title: "2026 신입 연봉 협상", href: "/new-employee-2026", category: "시즌", description: "3월 첫 협상" },
- { title: "연말정산 체크리스트", href: "/year-end-tax-checklist", category: "시즌", description: "12월 31일 마감" },
+ { title: "연말정산 체크리스트", href: "/year-end-tax-checklist", category: "시즌", description: "회사 제출 전 40+ 항목" },
  { title: "2026 세율표", href: "/tax-rates-2026", category: "시즌", description: "소득세 구간" },
  { title: "2026 4대보험 요율", href: "/social-insurance-rates-2026", category: "시즌" },
  { title: "2026 세법 변경사항", href: "/tax-changes-2026", category: "시즌" },
