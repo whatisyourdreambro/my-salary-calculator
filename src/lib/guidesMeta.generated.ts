@@ -2602,7 +2602,7 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "isa-maturity-tax-saving-2026",
-  "title": "ISA 만기 비과세 200만원 + 9.9% 분리과세 — 일반 계좌 대비 150만원 절감",
+  "title": "ISA 만기 비과세 200만원 + 9.9% 분리과세 — 130만원 절감",
   "description": "5,000만원 원금 → 7,000만원 만기 시 일반 증권 308만원 세금 vs ISA 서민형 158만원 = 150만원 절감. 연 2,000만원 한도, 5년 누적 1억. 만기 후 IRP 전환 시 추가 공제 300만원.",
   "category": "세금",
   "tags": [
@@ -2617,7 +2617,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1389
+  "contentChars": 1387
  },
  {
   "slug": "one-home-prop-tax-12eok-2026",
@@ -3538,7 +3538,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 871
+  "contentChars": 863
  },
  {
   "slug": "reits-tax-vs-direct-real-estate-2026",
@@ -3598,7 +3598,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "dividend-vs-growth-tax-2026",
   "title": "배당주 vs 성장주 세금 — 10년 누적 600만원 차이",
-  "description": "1억 + 7% 운용 10년 시 배당주 누적 세금 600만원 vs 성장주 0원(국내). 배당주는 ISA·연금계좌로 운용 시 절세.",
+  "description": "1억 + 7% 운용 10년 시 배당주 누적 세금 600만원 vs 성장주 0원(국내). 배당주는 ISA로 운용 시 절세.",
   "category": "투자",
   "tags": [
    "배당주",
@@ -3611,7 +3611,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 786
+  "contentChars": 781
  },
  {
   "slug": "us-dividend-withholding-15-2026",
@@ -3671,7 +3671,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "bond-fund-distribution-tax-2026",
   "title": "채권형 펀드 분배금 — 15.4% 분리, ISA 활용 시 비과세",
-  "description": "채권형 펀드 분배금 15.4% 분리과세 + 매매차익 과세. ISA·연금계좌 활용 시 비과세 한도 활용 가능.",
+  "description": "채권형 펀드 분배금 15.4% 분리과세 + 매매차익 과세. ISA 활용 시 비과세 한도 활용 가능.",
   "category": "투자",
   "tags": [
    "채권형펀드",
@@ -3684,7 +3684,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 788
+  "contentChars": 783
  },
  {
   "slug": "severance-lump-vs-irp-2026",
