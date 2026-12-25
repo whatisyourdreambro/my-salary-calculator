@@ -627,7 +627,7 @@ export const hotKeywordsGuides = [
  {
   slug: "retirement-planning",
   title: "2026 노후 준비 완벽 가이드 — 국민연금부터 퇴직연금·개인연금까지 3층 전략",
-  description: "2026년 기준 노후 준비를 위한 3층 연금 구조 완벽 가이드. 국민연금 예상 수령액, 퇴직연금 DC·DB 비교, IRP·연금저축 절세 전략까지 실전 로드맵 제공.",
+  description: "2026년 기준 노후 준비를 위한 3층 연금 구조 완벽 가이드. 퇴직연금 DC·DB 비교, IRP·연금저축 절세 전략까지 실전 로드맵 제공.",
   category: "투자",
   tags: ["노후준비", "연금", "퇴직연금", "IRP", "연금저축", "국민연금", "FIRE"],
   level: "중급" as const,

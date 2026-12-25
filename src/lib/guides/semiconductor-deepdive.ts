@@ -13,7 +13,7 @@ const DISCLAIMER_HTML = `
 <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-xl p-5 my-8 text-sm">
  <p class="font-bold text-amber-900 dark:text-amber-200 mb-2">⚠️ 본 가이드 이용 안내</p>
  <p class="text-amber-800 dark:text-amber-300 leading-relaxed">
-  본 글의 수치(연봉, 인상률, 성과급, 협상 결과 등)는 공개된 보도자료·DART 공시 등 공개 정보 기반의 값입니다.
+  본 글의 수치(연봉, 인상률, 성과급, 협상 결과 등)는 공개된 보도자료·DART 공시 등 공개 정보 기반의 참고값입니다.
   회사 공식 입장이 아니며, 실제 금액은 회사 안내에 따라 달라질 수 있습니다.
   자세한 사항은 본인 회사 인사팀 또는 노조 공식 발표를 확인하시기 바랍니다.
  </p>
@@ -39,7 +39,7 @@ const samsungWageNegotiation2026 = `
  </ul>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">⚖️ 합의 결과 4가지</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">⚖️ 합의 결과와 TAI</h2>
 
 <h3 class="text-xl font-bold mt-8 mb-3">1. 기본급 인상률</h3>
 <p>
@@ -129,20 +129,12 @@ ${DISCLAIMER_HTML}
 </div>
 `;
 
-// PS 5년 추이 표(2026-09-27 대조). 표는 본문 광고 GuideMidAd 와 InArticleAd 사이라 셀 폭이 바뀌면 열 너비·줄바꿈이 달라져
-// 아래 광고가 움직인다 — 아래 정정은 모두 320~1440px 1px 간격 + 1536·1920px 에서 광고 top 차이 0 을 확인한 폭 맞춤이다.
+// PS 추이 표 — 광고 사이에 있어 셀 폭이 바뀌면 줄바꿈이 달라져 아래 광고가 움직인다. 고치면 320~1442px 를 다시 잰다.
 // - 2022·2025년 행: 계산기 psData.ts PS_HISTORY 값을 그대로 끼워 넣는다(영업이익 = DART 사업보고서 감사 후 연결, PS = 보도 기준).
-//   2022년 PS 820% = 회사 사내 공지 인용 보도(이투데이 2023-02-01, https://www.etoday.co.kr/news/view/2217429), 영업이익 6.8조
-//   (rcpNo 20230321001209 — 잠정 공시 7조66억원과 다름). 2025년 47.2조(rcpNo 20260317000635)·PS 2,964%(2026-02-05 지급, 보도):
-//   옛 '30조원+'·'1,500% 안팎' 정정. PS 칸 뒤의 ' 지급'은 옛 ' 안팎'과 같은 한글 2음절 — 표 숫자는 tabular-nums 라 폭이 같다.
-// - 2021·2024년 행(12조·23조)은 psData(12.4·23.5)를 내림한 옛 표기 그대로다 — 소수점을 붙이면 셀 폭이 바뀌므로 전 폭을 다시 잰 뒤에만.
-// - 2026년 행: 5월 작성 당시 전망(연 30~35조·PS 1,000~1,500%)은 상반기 영업이익 98.2조(회사 발표, psData H1_2026_PROFIT_TRIL)와
-//   맞지 않아 철회했다. 두 숫자는 영업이익·PS 열의 최소 폭(줄바꿈 없는 가장 긴 덩어리)을 정하는 값이라 지우거나 바꾸면
-//   320~544px 에서 표 높이가 바뀐다(2026-09-27 측정) — 그래서 글자는 두고 <s> 취소선과 '(정정)'·'기존 전망 철회'
-//   (옛 '(예상)'·'삼성 경쟁 격화'와 같은 음절 구조)로 철회를 표시한다. 실제 수치·9/16 가결 내용은 레이아웃 푸터 광고 아래
-//   보강 섹션(src/lib/guides/supplements.ts)에 있다. 2026년 행은 2027년 초 연간 실적·PS 확정 뒤 글 재작성(또는 PS 이력
-//   가이드로 308 통합) 때 실제 값으로 바꾼다.
-// - 본문 '합의선 추정: 5.5~7.0%' → '당시의 추정: 5.5~7.0%'(같은 3·2음절). 실제 타결 인상률 6.3% 는 보강 섹션.
+//   2022년 PS 820% = 이투데이 2023-02-01(https://www.etoday.co.kr/news/view/2217429), 영업이익 6.8조
+//   (rcpNo 20230321001209 — 잠정 공시 7조66억원과 다름). 2025년 47.2조(rcpNo 20260317000635)·PS 2,964%(2026-02-05 지급, 보도).
+// - 2021·2024년 행(12.4조·23.5조)도 psData 와 같은 값이다(2026-12-25 에 소수점까지 적고 다시 쟀다).
+// - 2026년 행: 1~3분기 누적 181.5조(psData Q1_Q3_2026_PROFIT_TRIL, 회사 실적 발표). 연간 실적과 PS 지급률이 나오는 2027년 초에 바꾼다.
 const psGuideRow = (year: number) => {
  const row = PS_HISTORY.find((r) => r.year === year);
  if (!row || row.psRatePct == null) throw new Error(`[semiconductor-deepdive] psData PS_HISTORY 에 ${year}년 PS 가 없습니다`);
@@ -245,7 +237,7 @@ const skHynixWage2026 = `
 
 <h3 class="text-xl font-bold mt-8 mb-3">3. PI 지급률 기준</h3>
 <p>
- <a href="https://www.etoday.co.kr/news/view/2297461" target="_blank" rel="noopener noreferrer">보도된</a> PI 지급률은 반기 영업이익률에 따라 정해집니다.
+ <a href="https://www.etoday.co.kr/news/view/2297461" target="_blank" rel="noopener noreferrer">보도된</a> PI 지급률은 생산량 목표를 이룬 반기의 영업이익률로 정해집니다.
  영업이익률 30% 이상이면 기본급의 150%, 15% 이상이면 125%, 0% 이상이면 100%입니다.
 </p>
 
