@@ -273,7 +273,7 @@ export default function SkHynixBonusClient() {
           </div>
           <div>
             <label className="block text-xs font-bold mb-2">
-              하반기 PI <span className="text-faint font-normal">(2027-01 발표 예정)</span>
+              하반기 PI <span className="text-faint font-normal">(2027-01 발표 예상)</span>
             </label>
             <div className="grid grid-cols-4 gap-1">
               {PI_SCENARIOS.map((s) => (

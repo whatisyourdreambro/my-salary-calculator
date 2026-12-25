@@ -144,7 +144,7 @@ export const CALC_AFTER_ADS_LINKS: ReadonlyMap<string, readonly CalcAfterAdsLink
         after: "에서 볼 수 있습니다.",
       },
       {
-        before: "SK하이닉스 PS처럼 기본급 대비 %로 주는 회사와 연봉 대비로 주는 회사를 같은 기준으로 맞춘 대기업별 실지급률은 ",
+        before: "SK하이닉스 PS처럼 기본급 대비 %로 주는 회사와 연봉 대비 %로 주는 회사를 기준별로 나눠 모은 대기업별 실지급률은 ",
         ...PAYOUT_REPORT,
         after: "에서 확인하세요.",
       },

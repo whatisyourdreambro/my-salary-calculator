@@ -138,7 +138,7 @@ export default function CompanyNarrative({ company }: Props) {
               인센티브는 신입 평균{" "}
               {formatManwonKorean(Math.round((company.salary.entry.incentive.avgAmount || 0) / 10000))},
               시니어 평균{" "}
-              {formatManwonKorean(Math.round((company.salary.senior.incentive.avgAmount || 0) / 10000))}
+              {formatManwonKorean(Math.round((company.salary.senior.incentive.avgAmount || 0) / 10000))}{" "}
               수준이 추정됩니다.
             </>
           )}
