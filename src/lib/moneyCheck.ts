@@ -45,8 +45,8 @@ export const MONEY_CHECK_ITEMS: readonly MoneyCheckItem[] = [
   },
   {
     id: "tax-pension", topic: "tax", title: "연금저축·IRP 납입 내역을 확인했나요?",
-    description: "올해 납입한 금액으로 예상 세액공제를 계산해 보세요. 추가 납입을 정하기 전에는 자금이 필요한 시점과 중도 인출 조건도 함께 살펴봅니다.",
-    prepare: "연금계좌별 올해 납입액, 총급여 자료", check: "납입 내역과 공제·인출 조건을 확인했어요",
+    description: "납입한 금액으로 예상 세액공제를 계산해 보세요. 추가 납입을 정하기 전에는 자금이 필요한 시점과 중도 인출 조건도 함께 살펴봅니다.",
+    prepare: "연금계좌별 납입액, 총급여 자료", check: "납입 내역과 공제·인출 조건을 확인했어요",
     calculator: { href: "/tools/finance/irp", label: "연금계좌 공제 계산" }, guide: { href: "/guides/irp-pension-year-end-2026", label: "연금계좌 연말정산 안내" },
   },
   {

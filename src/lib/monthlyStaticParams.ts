@@ -4,7 +4,7 @@
 // sitemap.ts 의 /monthly 등재 구간과 반드시 동일하게 유지할 것.
 // (salaryStaticParams.ts 의 연봉 축 패턴을 월급 축에 그대로 적용 — 2026-08-15 Phase 3)
 
-export const MIN_MONTHLY = 1_600_000; // 월 160만 (2026 최저임금 언저리 하한)
+export const MIN_MONTHLY = 1_600_000; // 월 160만 — 209시간 최저임금(2026년 2,156,880원)보다 적은 단시간 근로 월급까지
 export const MAX_MONTHLY = 20_000_000; // 월 2,000만
 
 let cached: number[] | null = null;
