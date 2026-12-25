@@ -98,5 +98,5 @@ describe("시즌 옛 글 14편 검색 설명", () => {
     const page = readFileSync("src/app/guides/[slug]/page.tsx", "utf8");
     expect(page).toContain("description: guide.metaDescription ?? guide.description,");
     expect(readFileSync("src/app/guides/[slug]/GuidePageClient.tsx", "utf8")).toContain("{guide.description}");
-  });
+  }, 20_000); // src/app·src/components 전체를 읽는다 — PC 가 바쁠 때 기본 5초에 걸리지 않게
 });
