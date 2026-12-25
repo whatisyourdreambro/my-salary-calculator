@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { dsrLimitOf } from "@/lib/widgets/dsrLimit";
 import { calculateHomeLoanRepayment } from "@/lib/homeLoanRepayment";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import {
   DSR_RATIO,
   dsrLoanLimit,
@@ -156,9 +157,9 @@ describe("구매 가능 연도 — 합성 사례(손계산)", () => {
     expect(on.years[1].dsrIncome).toBe(60_000_000 + 12_000_000);
     expect(off.years.map((y) => y.dsrIncome)).toEqual([60_000_000, 60_000_000, 60_000_000, 60_000_000, 60_000_000]);
   });
-  it("기본 월 실수령은 calculateSalary2026(연봉).netPay", () => {
+  it("기본 월 실수령은 2026 요율의 calculateSalary2026(연봉).netPay", () => {
     const r = afford({ netMonthlyOf: undefined });
-    expect(r.years[0].salarySavings).toBe(calculateSalary2026(60_000_000).netPay * 12 * 0.5);
+    expect(r.years[0].salarySavings).toBe(calculateSalary2026(60_000_000, 200_000, 1, 0, INSURANCE_RATES_2026).netPay * 12 * 0.5);
   });
   it("월 상환액은 스트레스 없는 입력 금리의 원리금균등", () => {
     const r = afford({ ratePct: 4.48, stressAddPct: 0.75 });

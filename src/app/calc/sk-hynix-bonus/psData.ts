@@ -178,5 +178,5 @@ export const SOURCES = [
   },
 ] as const;
 
-// 2026-12-25: 전체 점검에서 본문·FAQ 를 다시 고친 날 — 화면 마지막 갱신·JSON-LD·article 수정일·사이트맵이 같은 날(직전은 2026-11-18 상반기 PI 지급일).
-export const LAST_UPDATED = "2026-12-25";
+// 2027-01-01: 2027년 요율로 세후 금액이 다시 계산된 날 — 화면 마지막 갱신·JSON-LD·article 수정일·사이트맵이 같은 날(직전은 2026-12-25 전체 점검).
+export const LAST_UPDATED = "2027-01-01";

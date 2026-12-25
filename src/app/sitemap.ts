@@ -228,7 +228,7 @@ const SALARY_METHOD_REVIEW_DATE = new Date('2027-01-01T00:00:00+09:00');
 const JOB_NET_PAY_FAQ_IDS = new Set(['nurse', 'care-worker']);
 // 2026-09-25 A18: 성과급 소득세를 연간 결정세액 차이로 바꾸고 세액공제 30% 기본 가정을 없애
 // 결과·기본값이 바뀐 계산기. ROUTE_OVERRIDES 에 있는 5곳도 같은 날짜로 맞춰 두었다.
-const BONUS_ENGINE_REVIEW_DATE = new Date('2026-09-25');
+const BONUS_ENGINE_REVIEW_DATE = new Date('2027-01-01T00:00:00+09:00');
 const BONUS_ENGINE_ROUTES = [
  '/calc/samsung-bonus', '/calc/sk-hynix-bonus', '/calc/hyundai-bonus', '/calc/year-end-bonus', '/calc/kia-bonus',
  '/calc/holiday-bonus', '/calc/incentive-tax', '/calc/year-end-bonus-tax',

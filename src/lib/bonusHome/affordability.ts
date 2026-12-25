@@ -14,6 +14,7 @@
 import { calcAcquisitionTax } from "@/lib/acquisitionTax";
 import { calculateHomeLoanRepayment } from "@/lib/homeLoanRepayment";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import type { CompResult } from "./compEngines";
 import { effectiveTermYears, loanLimit, type LoanLimitResult, type RegionClass } from "./loanRules";
 
@@ -48,7 +49,7 @@ export type AffordInputs = {
   termYears: number;
   /** 기존 부채 연간 원리금(원) */
   existingAnnualDebtService: number;
-  /** 월 실수령 함수(테스트 주입용) — 기본 calculateSalary2026(salary).netPay */
+  /** 월 실수령 함수(테스트 주입용) — 기본 calculateSalary2026(2026 요율).netPay */
   netMonthlyOf?: (salary: number) => number;
 };
 
@@ -83,7 +84,8 @@ export type AffordResult = {
 
 const fin = (n: number, fallback = 0): number => (Number.isFinite(n) ? n : fallback);
 const pos = (n: number): number => (Number.isFinite(n) && n > 0 ? n : 0);
-const defaultNetMonthly = (salary: number): number => calculateSalary2026(salary).netPay;
+// 이 계산기는 성과급 세후와 같이 2026 요율로 고정한다(화면 안내 "2026년 요율·세율 기준"). 현행 요율 포인터를 따르지 않는다.
+const defaultNetMonthly = (salary: number): number => calculateSalary2026(salary, 200_000, 1, 0, INSURANCE_RATES_2026).netPay;
 
 export function solveAffordability(p: AffordInputs): AffordResult {
   const netMonthlyOf = p.netMonthlyOf ?? defaultNetMonthly;

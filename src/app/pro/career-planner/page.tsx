@@ -84,9 +84,9 @@ const PLANNER_RELATED_GUIDES: RelatedGuideItem[] = [
  },
  {
  slug: "salary-guide-2026",
- title: "2026년 연봉 실수령액표: 내 월급의 진실 💸",
+ title: "2027년 연봉 실수령액표: 내 월급의 진실 💸",
  description:
- "연봉 1억이면 월 얼마? 2026년 최신 세율과 4대보험 요율을 완벽 반영한 구간별 실수령액 총정리!",
+ "연봉 1억이면 월 얼마? 2027년 최신 세율과 4대보험 요율을 완벽 반영한 구간별 실수령액 총정리!",
  category: "연봉",
  level: "초급",
  },

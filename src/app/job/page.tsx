@@ -17,7 +17,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = buildPageMetadata({
   title: `직업별 연봉 완전 가이드 2026 — ${jobCountGae} 핵심 직종 평균 연봉·실수령액`,
   description:
-    `간호사·의사·공무원·교사·개발자·변호사 등 ${jobCountGae} 핵심 직업의 평균 연봉(자체 참고값)과 신입~경력별 실수령액을 한눈에 확인하세요. 직종별 연봉 비교 및 2026년 실수령액 계산기 제공.`,
+    `간호사·의사·공무원·교사·개발자·변호사 등 ${jobCountGae} 핵심 직업의 평균 연봉(자체 참고값)과 신입~경력별 실수령액을 한눈에 확인하세요. 직종별 연봉 비교 및 2027년 실수령액 계산기 제공.`,
   path: "/job",
   keywords: [
     "직업별 연봉",
