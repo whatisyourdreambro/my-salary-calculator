@@ -5221,7 +5221,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6541
+  "contentChars": 6523
  },
  {
   "slug": "sk-ax-salary-2026",
@@ -5240,7 +5240,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4147
+  "contentChars": 4113
  },
  {
   "slug": "samsung-medison-salary-2026",
@@ -5512,7 +5512,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11389
+  "contentChars": 11384
  },
  {
   "slug": "sk-hynix-ps-cash-vs-stock-scenarios-2026",
@@ -5532,7 +5532,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11443
+  "contentChars": 11429
  },
  {
   "slug": "samsung-bonus-treasury-stock-15-trillion-2026",
