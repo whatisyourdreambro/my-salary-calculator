@@ -23,6 +23,7 @@ import CompanyNarrative from "@/components/CompanyNarrative";
 import CompanySalaryTable from "@/components/CompanySalaryTable";
 import SalaryDBPage from "@/app/salary-db/page";
 import RankingPage from "@/app/salary-db/ranking/page";
+import { getCompanyPayNotes } from "@/data/companyPay";
 import { companySalaryTableRow, officialEntryPayById } from "@/data/publicEntryPay";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { formatManwonKorean } from "@/lib/manwonFormat";
@@ -33,13 +34,15 @@ const company = (id: string) => companyRepository.getById(id)!;
 const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
-describe("공공기관 7곳 신입 행 — 알리오 2025년 결산 초임", () => {
-  it("대상은 7곳이고 회사 자료의 공시 메모와 같은 값이다", () => {
+describe("공공기관 9곳 신입 행 — 알리오 2025년 결산 초임", () => {
+  it("대상은 9곳이고 회사 자료의 공시 메모나 확인한 사실에 적힌 값과 같다", () => {
     expect([...officialEntryPayById.keys()].sort()).toEqual(
-      ["incheon-airport", "k-water", "khnp", "korail", "korea-highway", "lh", "nps"],
+      ["incheon-airport", "k-water", "kdb", "khnp", "korail", "korea-highway", "lh", "nhis", "nps"],
     );
     for (const [id, pay] of officialEntryPayById) {
-      expect(company(id).disclosed?.note, id).toContain(formatManwonKorean(Math.round(pay.totalWon / 10000)));
+      // 산업은행·국민건강보험공단은 공시 카드가 없고 companyPay 사실에 초임이 적혀 있다
+      const written = company(id).disclosed?.note ?? JSON.stringify(getCompanyPayNotes(id));
+      expect(written, id).toContain(formatManwonKorean(Math.round(pay.totalWon / 10000)));
       expect(pay.baseWon + pay.bonusWon, id).toBeLessThanOrEqual(pay.totalWon);
     }
   });
@@ -81,7 +84,7 @@ describe("회사 본문", () => {
     }
   });
 
-  it("표 신입 행이 공시 초임인 7곳만 본문의 신입 금액을 추정이라고 적는다", () => {
+  it("표 신입 행이 공시 초임인 9곳만 본문의 신입 금액을 추정이라고 적는다", () => {
     for (const c of companies) {
       const body = text(renderToStaticMarkup(createElement(CompanyNarrative, { company: c })));
       const official = officialEntryPayById.has(c.id);

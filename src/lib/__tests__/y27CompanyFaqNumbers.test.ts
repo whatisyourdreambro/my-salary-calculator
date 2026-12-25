@@ -65,8 +65,8 @@ describe("회사 FAQ", () => {
     expect(checked).toBe(companies.filter((c) => !c.isGlobal).length);
   });
 
-  it("공공기관 7곳의 신입 답은 알리오 공시 초임이고, 자체 추정과 기준이 다르다고 적는다", () => {
-    expect(officialEntryPayById.size).toBe(7);
+  it("공공기관 9곳의 신입 답은 알리오 공시 초임이고, 자체 추정과 기준이 다르다고 적는다", () => {
+    expect(officialEntryPayById.size).toBe(9);
     for (const [id, official] of officialEntryPayById) {
       const entry = answer(id, "신입 초봉");
       expect(entry, id).toContain(`${official.fiscalYear}년 결산 공시 기준 ${label(official.totalWon)}입니다`);
