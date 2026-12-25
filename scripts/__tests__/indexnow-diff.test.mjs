@@ -11,7 +11,7 @@ import {
   planSubmission,
 } from "../indexnow-diff.mjs";
 
-// 2026-09-25 B7 (SEO-CRAWL-02): postbuild IndexNow 는 변경분만 제출한다.
+// 2026-09-25 B7 (SEO-CRAWL-02): IndexNow 는 변경분만 제출한다(게시 워크플로의 pages-cloud-verify.mjs 와 indexnow-ping.mjs 가 같은 규칙).
 // 픽스처: prod-sitemap.xml = 직전 배포(운영), build-sitemap.xml = 이번 빌드.
 const fixture = (name) =>
   readFileSync(new URL(`./fixtures/indexnow/${name}`, import.meta.url), "utf8");

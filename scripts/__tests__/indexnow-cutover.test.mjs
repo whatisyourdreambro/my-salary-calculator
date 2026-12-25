@@ -121,10 +121,13 @@ test('QA flags/paths override FORCE; Worker/deferred postbuild performs no reque
   }
   assert.throws(() => assertIndexNowProduction({}, 'C:/project/.open-next-qa'), /disabled for QA/);
   assert.throws(() => assertIndexNowProduction({}, process.cwd(), 'C:/project/.next-qa'), /disabled for QA/);
+  // Counted, because main() reports a failed request without throwing.
   const original = globalThis.fetch;
-  globalThis.fetch = () => { throw new Error('unexpected network'); };
+  let requests = 0;
+  globalThis.fetch = async () => { requests += 1; throw new Error('unexpected network'); };
   try {
     await main({ CF_DEPLOY_TARGET: 'workers', INDEXNOW_FORCE: '1' });
     await main({ INDEXNOW_DEFER: '1', CF_PAGES: '1', CF_PAGES_BRANCH: 'main' });
   } finally { globalThis.fetch = original; }
+  assert.equal(requests, 0);
 });

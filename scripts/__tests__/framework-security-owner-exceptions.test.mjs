@@ -209,14 +209,11 @@ test('real audit of 2026-11-18: blocked while PENDING, clear only with a dated d
   assert.deepEqual(names(before.accepted), ['minimatch']);
   assert.deepEqual(before.ownerAccepted, []);
   assert.equal(before.ownerRefused.length, 1);
-  // The committed list itself: while its picomatch entry is PENDING the real audit stays blocked;
-  // once the owner's decision date is committed it is clear inside the window and blocked after it.
-  if (OWNER_APPROVED_ADVISORIES.some(e => e.id === PICO && e.ownerDecision === 'PENDING'))
-    assert.equal(classifyAdvisories(data.audit, data.lock, '2026-11-18').blocked.length, 21, 'a PENDING entry must not open the gate');
-  else if (OWNER_APPROVED_ADVISORIES.some(e => e.id === PICO)) {
-    assert.deepEqual(classifyAdvisories(data.audit, data.lock, '2026-11-18').blocked, [], 'the dated committed entry opens the gate inside its window');
-    assert.equal(classifyAdvisories(data.audit, data.lock, '2026-12-19').blocked.length, 21, 'the committed entry ends after its expiry (UTC)');
-  }
+  // The committed owner list itself (its picomatch entry was removed on 2026-11-22). No list committed later
+  // may open the gate for this audit: an entry that is in force in November 2026 would have to be backdated.
+  assert.ok(!OWNER_APPROVED_ADVISORIES.some(e => e.reviewed <= '2026-12-19'), 'the entries of 2026 have expired: remove them');
+  for (const today of ['2026-11-18', '2026-12-19'])
+    assert.equal(classifyAdvisories(data.audit, data.lock, today, REVIEWED).blocked.length, 21, today);
   const after = classifyAdvisories(data.audit, data.lock, '2026-11-19', REVIEWED, [approved]);
   assert.deepEqual(after.blocked, []);
   assert.deepEqual(names(after.accepted), ['minimatch']);

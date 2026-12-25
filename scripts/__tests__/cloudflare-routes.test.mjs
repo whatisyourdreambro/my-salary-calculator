@@ -100,6 +100,12 @@ test("apple-touch-icon defaults are real 180x180 PNGs", () => {
   }
 });
 
+// One year and "immutable" is right only when a new content gets a new name (hashed build files) or never changes.
+test("only the hashed build files and grid.svg are cached forever", () => {
+  const forever = [...headerRules].filter(([, headers]) => headers.some((header) => /immutable|max-age=31536000/.test(header)));
+  assert.deepEqual(forever, ["/_next/static/*", "/grid.svg"].map((path) => [path, ["Cache-Control: public, max-age=31536000, immutable"]]));
+});
+
 // The brand files keep their names when the picture changes (search engines ask for a stable favicon URL),
 // so a one-year immutable copy would keep showing the previous logo.
 test("brand files that keep their name are cached for one day, not forever", () => {
