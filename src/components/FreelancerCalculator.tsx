@@ -103,7 +103,7 @@ export default function FreelancerCalculator() {
  : "text-muted-foreground hover:bg-secondary/60"
  }`}
  >
- 프리랜서 (3.3%)
+ 프리랜서 (2.2%)
  </button>
  <button
  type="button"

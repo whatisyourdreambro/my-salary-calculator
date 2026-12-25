@@ -341,11 +341,11 @@ describe("연말정산 엔진 (yearEndTaxCalculator)", () => {
 });
 
 describe("프리랜서/알바 계산기 (freelancerCalculator)", () => {
-  it("3.3% 분기 — 소득세 3% + 지방세 0.3%", () => {
+  it("2.2% 분기(2027-01-01 지급분부터) — 소득세 2% + 지방세 0.2%", () => {
     const r = calculatePartTimeSalary(1_000_000, "freelancer");
-    expect(r.incomeTax).toBe(30_000);
-    expect(r.localTax).toBe(3_000);
-    expect(r.netPay).toBe(967_000);
+    expect(r.incomeTax).toBe(20_000);
+    expect(r.localTax).toBe(2_000);
+    expect(r.netPay).toBe(978_000);
     expect(r.longTermCare).toBe(0);
   });
 

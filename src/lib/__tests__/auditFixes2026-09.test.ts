@@ -106,11 +106,12 @@ describe("알바(4대보험) 탭 — 직장인과 같은 정본 세금 경로", 
     }
   });
 
-  it("프리랜서(3.3%) 탭은 그대로", () => {
+  it("프리랜서 탭은 2.2% 원천징수(2027-01-01 지급분부터, 소득세법 제129조)", () => {
     const r = calculatePartTimeSalary(3_000_000, "freelancer");
-    expect(r.incomeTax).toBe(90_000);
-    expect(r.localTax).toBe(9_000);
-    expect(r.netPay).toBe(2_901_000);
+    // 300만 × 2% = 6만, 지방소득세 10% = 6천
+    expect(r.incomeTax).toBe(60_000);
+    expect(r.localTax).toBe(6_000);
+    expect(r.netPay).toBe(2_934_000);
   });
 });
 

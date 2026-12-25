@@ -374,7 +374,7 @@ export default function SalaryCalculator() {
  const annualManwon = Math.round(annualSalary / 10000).toLocaleString("ko-KR");
  return {
  title: `${incomeType === "regular" ? "연봉" : "월 소득의 연 환산"} ${annualManwon}만원 · 월 수령 추정 ${netManwon}만원`,
- description: incomeType === "freelancer" ? "월 사업소득 3.3% 원천징수 추정입니다. 최종 종합소득세와 다릅니다." : `${CURRENT_RATES_YEAR}년 계산 모델의 추정액입니다. 실제 급여명세서·최종 세액과 다를 수 있습니다.`,
+ description: incomeType === "freelancer" ? "월 사업소득 2.2% 원천징수 추정입니다. 최종 종합소득세와 다릅니다." : `${CURRENT_RATES_YEAR}년 계산 모델의 추정액입니다. 실제 급여명세서·최종 세액과 다를 수 있습니다.`,
  };
  }, [annualSalary, result.monthlyNet, incomeType]);
 

@@ -60,7 +60,7 @@ export function calculateSharedSalary(payload: SalarySharePayload) {
     annualSalary = payload.monthlyIncome * 12;
     monthlyNet = calculatePartTimeSalary(payload.monthlyIncome, payload.incomeType).netPay;
     regular = false;
-    modelLabel = payload.incomeType === "freelancer" ? "월 사업소득 3.3% 원천징수 추정 · 최종 종합소득세와 다름" : "월 아르바이트 소득 · 4대보험 적용, 본인 1명 기준 추정";
+    modelLabel = payload.incomeType === "freelancer" ? "월 사업소득 2.2% 원천징수 추정 · 최종 종합소득세와 다름" : "월 아르바이트 소득 · 4대보험 적용, 본인 1명 기준 추정";
   } else {
     annualSalary = payload.annualSalary;
     regular = true;

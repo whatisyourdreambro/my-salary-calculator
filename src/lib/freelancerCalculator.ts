@@ -3,8 +3,9 @@
 import { calculateSalary2026 } from "./TaxLogic";
 
 // 인적용역 사업소득 원천징수 세율(소득세법 제129조 제1항 제3호). 지방소득세는 소득세의 10%.
-// 2027-01-01 지급분부터 2%(합계 2.2%)로 바뀐다(법률 제22151호 부칙 제16조). 화면의 '3.3%' 이름과 함께 바꿔야 한다.
-const FREELANCER_INCOME_TAX_RATE = 0.03;
+// 2027-01-01 지급분부터 2%(합계 2.2%, 법률 제22151호 부칙 제16조). 2026년 지급분은 3%(합계 3.3%)였다.
+// 의료보건 용역·보험모집인·방문판매원·음료품 배달원은 3%(합계 3.3%) 그대로다.
+const FREELANCER_INCOME_TAX_RATE = 0.02;
 const LOCAL_TAX_RATIO = 0.1;
 
 const ZERO_RESULT = {
