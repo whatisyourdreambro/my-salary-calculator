@@ -46,7 +46,7 @@ export const GUIDE_FULL_REVIEW_SLUGS: ReadonlySet<string> = new Set(`
   samsung-employee-rsu-stock samsung-hynix-2026-deepdive samsung-medison-salary-2026 samsung-opi-forecast-2027 samsung-opi-tai-complete-2026
   samsung-special-bonus-q3-preview-2027 samsung-vs-hynix-employee-comparison samsung-vs-sk-hynix-stock-bonus-2026 samsung-wage-negotiation-2026
   semiconductor-cycle-2026 semiconductor-entry-salary-2026 semiconductor-performance-bonus-tax severance-lump-vs-irp-2026 severance-pay-guide
-  sexual-harassment-protection-2026 side-hustle-tax-2026 side-income-tax-pipeline sign-on-bonus-tax-2026 signing-bonus-strategy
+  sexual-harassment-protection-2026 side-hustle-tax-2026 side-income-tax-pipeline sign-on-bonus-tax-2026 signing-bonus-strategy sk-ax-salary-2026
   sk-hynix-bonus-renegotiation-sept-2026 sk-hynix-employee-bonus-stock sk-hynix-ps-cash-vs-stock-scenarios-2026 sk-hynix-ps-forecast-2027
   sk-hynix-ps-history-2026-prospect sk-hynix-stock-2026 sk-hynix-wage-2026 standard-vs-special-deduction-2026 stock-investment-beginner-2026
   stock-option-exercise-timing-2026 stock-option-with-bonus-2026 stock-options-rsu-valuation subscription-account-tips tax-amnesty-self-report-2026
