@@ -178,7 +178,7 @@ describe("공제 한도표 — 2026년 귀속 현행법 수치", () => {
     expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("조세특례제한법 제30조·제58조·제76조·제91조의28·제95조의2·제126조의2");
     expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("2026년 12월 22일 공포된 개정 세법");
     expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("2027년 귀속부터 적용되므로 반영하지 않았습니다");
-    expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("기준일 2026-09-25(출산지원금·중소기업 감면 행은 2026-11-01, 국민성장펀드 행은 2026-11-13)");
+    expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("기준일 2026-12-25");
   });
 
   // 조세특례제한법 제91조의28 제2항 공제액 표(본조신설 2026. 5. 12.)·제132조의2 종합한도 2,500만원,
