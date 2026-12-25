@@ -271,6 +271,23 @@ describe("화면", () => {
   });
 });
 
+describe("직급별 세부 연봉표(LH·한국수자원공사·국민연금공단)", () => {
+  it("규정에 적힌 금액을 짧은 문장으로 적고, 확인되지 않은 직위 이름과 내부 작업 말을 쓰지 않는다", () => {
+    for (const id of ["lh", "k-water", "nps"]) {
+      const table = JSON.stringify(company(id).careerLevels);
+      expect(table, id).not.toMatch(/대리|과장|차장|교차검증|미수록|추정 금지|원문 확인|소급 시행/);
+      // 표의 첫 줄은 공시 초임, 직급 금액은 쪽 맨 아래 표(publicPay)와 같은 규정의 값
+      const steps = company(id).careerLevels!.flatMap((g) => g.steps);
+      expect(steps[0].totalManwon, id).toBe(Math.round(pay(id).years[0][1] / 10));
+      expect(steps.every((s) => (s.description?.length ?? 0) <= 110), id).toBe(true);
+    }
+    const grade = (id: string, name: string) => pay(id).scale!.grades.find((g) => g.name === name)!;
+    const step = (id: string, label: string) => company(id).careerLevels!.flatMap((g) => g.steps).find((s) => s.label === label)!;
+    for (const name of ["5급", "4급", "3급", "2급", "1급"]) expect(step("lh", name).baseManwon, name).toBe(grade("lh", name).from);
+    for (const name of ["2급", "1급"]) expect(step("nps", name).baseManwon, name).toBe(grade("nps", name).to);
+  });
+});
+
 describe("한국전력 성과급 계산기", () => {
   it("2022년도 경영평가는 D 로 발표됐다가 2024년 1월 C 로 올라 성과급이 지급됐다고 적는다", () => {
     const page = readFileSync("src/app/calc/kepco-bonus/page.tsx", "utf8");
@@ -279,5 +296,7 @@ describe("한국전력 성과급 계산기", () => {
       expect(src).not.toMatch(/2022년도[^\n]{0,60}(?:미지급|받지 못했습니다)/);
       expect(src).toMatch(/이데일리 2024-01-22/);
     }
+    // '(D에서 상향)'으로 적으면 373~377px 에서 한 줄 늘어 광고가 23px 내려간다(실측)
+    expect(page).toContain("<strong>C등급</strong>(상향) → 약 60%");
   });
 });

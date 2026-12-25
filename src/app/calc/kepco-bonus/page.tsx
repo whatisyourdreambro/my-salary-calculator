@@ -186,7 +186,7 @@ export default function KepcoBonusPage() {
                 <h3 className="font-bold mb-2 text-lg">📈 한전 등급 이력 (최근 4개년)</h3>
                 <ul className="space-y-1 text-sm leading-relaxed">
                   <li>
-                    • 2022년도 — <strong>C등급</strong>(D에서 상향) → 약 60%
+                    • 2022년도 — <strong>C등급</strong>(상향) → 약 60%
                   </li>
                   <li>
                     • 2023년도 — <strong>B등급(양호)</strong> → 150% 상당

@@ -50,7 +50,7 @@ export const companyPayPart04: CompanyPayPart = {
       },
       {
         title: "육아휴직 남녀 역전",
-        text: "2025년 사용자 1,382명 가운데 남성이 775명으로 여성 607명보다 많습니다. 2021년에는 전체 534명 중 남성이 124명이었습니다.",
+        text: "2025년 사용자 885명 가운데 남성이 568명으로 여성 317명보다 많습니다. 2023년에는 전체 724명 중 남성이 290명이었습니다.",
       },
     ],
     sources: [
@@ -58,7 +58,7 @@ export const companyPayPart04: CompanyPayPart = {
       { label: "스트레이트뉴스 2026-10-19", url: "https://www.straightnews.co.kr/news/articleView.html?idxno=313414" },
       { label: "알리오 2025년 결산 보수", url: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0247&reportFormRootNo=2060" },
       { label: "퍼블릭타임스 2026-05-30", url: "https://www.public25.com/news/articleView.html?idxno=47346" },
-      { label: "알리오 일·가정 양립 현황", url: "https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0247&reportFormRootNo=2140" },
+      { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000686" },
     ],
   },
   "k-water": {
