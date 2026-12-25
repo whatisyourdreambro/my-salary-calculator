@@ -280,6 +280,7 @@ test("a current eligible intersection mounts its owned ins and pushes exactly on
   const runtime = createRuntime();
   const fiber = runtime.mount("/a");
   const current = runtime.intersections[0];
+  assert.equal(current.options.rootMargin, "200px 0px", "an ad is requested when its slot is within 200px of the screen");
   current.deliverQueuedIntersection();
   runtime.flushUpdates();
   assert.ok(fiber.container.ins);

@@ -28,8 +28,10 @@ describe("/auto-tax-2026 전기차 경감률 안내", () => {
   });
 
   it("새 전기차 안내는 옛 두 안내보다 글자 수가 적거나 같다(폭 하한 가드)", () => {
-    const ev = [..."(전기차는 경감 없음)"].length;
-    expect(ev).toBeLessThanOrEqual([..."(3년차부터 경감 시작)"].length);
-    expect(ev).toBeLessThan([..."(매년 5%씩 차감, 최대 50%)"].length);
+    const shown = /isElectric \? "([^"]+)" : years < 3 \? "([^"]+)" : `([^`]+)`/.exec(src);
+    expect(shown).not.toBeNull();
+    const [ev, early, normal] = shown!.slice(1).map((s) => [...s].length);
+    expect(ev).toBeLessThanOrEqual(early);
+    expect(ev).toBeLessThan(normal);
   });
 });

@@ -124,7 +124,8 @@ describe("calculation result/error accessibility (offline hook and element fixtu
     change(tree, "accessible-fixtureamount", "12"); tree = render(simple); expect(announcement(tree, "simple")).toBe("최종 금액: 24원");
     for (const invalid of ["", "101"]) { change(tree, "accessible-fixtureamount", invalid); tree = render(simple); expect(announcement(tree, "simple")).toBe(""); expect(field(tree, "accessible-fixtureamount").props["aria-invalid"]).toBe(true); expect(nodes(tree).some(node => node.type === ResultSharePanel)).toBe(false); }
     change(tree, "accessible-fixtureamount", "100"); tree = render(simple); expect(announcement(tree, "simple")).toBe("최종 금액: 200원");
-    const all = nodes(tree); expect(all.findIndex(node => node.type === CalcResultAd)).toBeLessThan(all.findIndex(node => node.type === ResultSharePanel));
+    const all = nodes(tree); expect(all.filter(node => node.type === CalcResultAd)).toHaveLength(1);
+    expect(all.findIndex(node => node.type === CalcResultAd)).toBeLessThan(all.findIndex(node => node.type === ResultSharePanel));
     const panel = all.find(node => node.type === ResultSharePanel)!;
     expect(panel.props.url).toBe("https://www.moneysalary.com/calc/fixture");
     expect(panel.props.imageUrl).toBeUndefined();

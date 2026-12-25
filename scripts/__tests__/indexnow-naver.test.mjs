@@ -7,7 +7,7 @@ import {
   submitIndexNow,
 } from "../indexnow-submit.mjs";
 
-// 2026-09-26 NAVER-03a: postbuild IndexNow 는 api.indexnow.org 에 이어 네이버 IndexNow 에도 같은
+// 2026-09-26 NAVER-03a: IndexNow 전송(pages-cloud-verify.mjs·indexnow-ping.mjs 공용)은 api.indexnow.org 에 이어 네이버 IndexNow 에도 같은
 // payload 를 직접 POST 한다. 네트워크 없이 fetch 스텁으로 검증한다.
 const payload = {
   host: "www.moneysalary.com",

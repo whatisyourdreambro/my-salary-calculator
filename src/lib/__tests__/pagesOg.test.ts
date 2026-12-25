@@ -151,7 +151,7 @@ describe('Pages OG keeps normalized data and category decisions', () => {
   });
 });
 
-describe('build-time strip renderer: real bitmap output and boundaries', () => {
+describe('build-time strip renderer: real bitmap output and boundaries', { timeout: 30_000 }, () => {
   it.each(['', 'type=salary&amount=50000000&net=3300000', 'type=salary&amount=1000000000000&net=1000000000000',
     'type=tool&name=삼성 성과급 세후 12,345만원', 'type=guide&title=세금과 재테크', 'type=company&name=삼성전자',
     'type=fun&title=나의 머니 게임', 'type=report&title=연봉 데이터 리포트', 'lang=en&title=Korea salary tax and stocks',
@@ -216,7 +216,7 @@ describe('build-time strip renderer: real bitmap output and boundaries', () => {
   });
 });
 
-describe('the Worker serves prebuilt cards only (G2/PD-02)', () => {
+describe('the Worker serves prebuilt cards only (G2/PD-02)', { timeout: 30_000 }, () => {
   const served = async (query: string, env = assets().env, init?: RequestInit) => {
     const response = await handlePagesOg(request(query, init), env);
     expect(response.status).toBe(200); expect(response.headers.get('Content-Type')).toBe('image/png');

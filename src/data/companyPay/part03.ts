@@ -16,7 +16,7 @@ export const companyPayPart03: CompanyPayPart = {
       },
       {
         title: "임원을 뺀 평균 1억1,984만원",
-        text: "은행연합회에 낸 2025년 보고서의 1인당 금액으로, 5대 은행 가운데 가장 많았습니다. 사업보고서의 1억2,400만원과는 집계 방식이 다릅니다.",
+        text: "은행연합회에 낸 2025년 보고서의 1인당 금액으로, 5대 은행 가운데 가장 많았습니다. 사업보고서의 1억2,300만원과는 집계 방식이 다릅니다.",
       },
       {
         title: "만 40세부터 특별퇴직",
@@ -69,6 +69,7 @@ export const companyPayPart03: CompanyPayPart = {
   },
   "nh-bank": {
     checkedOn: "2026-12-25",
+    average: "2025년 직원 1인 평균 보수는 임원을 빼고 1억 1,692만원입니다(은행연합회 경영현황 보고서).",
     points: [
       {
         title: "성과급은 통상임금의 200%",
@@ -196,6 +197,7 @@ export const companyPayPart03: CompanyPayPart = {
   },
   kdb: {
     checkedOn: "2026-12-25",
+    average: "2025년 일반정규직 1인 평균 보수는 1억 1,790만원입니다(알리오 2025년 결산).",
     points: [
       {
         title: "신입 초임 5,483만원",
@@ -227,6 +229,7 @@ export const companyPayPart03: CompanyPayPart = {
   },
   "credit-guarantee": {
     checkedOn: "2026-12-25",
+    average: "2025년 일반정규직 1인 평균 보수는 9,981만원입니다(알리오 2025년 결산).",
     points: [
       {
         title: "신입 초임 5,405만원",
@@ -258,6 +261,7 @@ export const companyPayPart03: CompanyPayPart = {
   },
   "toss-bank": {
     checkedOn: "2026-12-25",
+    average: "2025년 직원 1인 평균 보수는 임원을 빼고 1억 931만원입니다(은행연합회 경영현황 보고서).",
     points: [
       {
         title: "직원 평균 1억931만원",

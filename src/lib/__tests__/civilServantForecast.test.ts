@@ -33,6 +33,16 @@ describe("2027 civil servant base-pay selector", () => {
     expect(getCivilServantForecast(5, 10)?.predicted2027).toBe(4225000);
   });
 
+  it("uses the promulgated table instead of the forecast for the steps it contains", () => {
+    // 가짜 금액 — 확정표를 넘기면 3.9% 예상 대신 그 칸을 쓰는지만 본다 ([호봉, 9급..5급])
+    const confirmed = [[1, 2_300_001, 2_300_002, 2_300_003, 2_300_004, 2_300_005]];
+    expect(getCivilServantForecast(9, 1, confirmed)).toEqual({
+      grade: 9, step: 1, base2026: 2_133_000, predicted2027: 2_300_001, monthlyIncrease: 167_001,
+    });
+    expect(getCivilServantForecast(5, 1, confirmed)?.predicted2027).toBe(2_300_005);
+    expect(getCivilServantForecast(9, 2, confirmed)?.predicted2027).toBe(2_231_000); // 2,147,600 × 1.039 = 2,231,356
+  });
+
   it("rejects missing, fractional or unsupported selection values", () => {
     for (const [grade, step] of [[0, 1], [4, 1], [10, 1], [9, 0], [9, 11], [9.5, 1], [9, 1.5], [NaN, 1], [9, Infinity]]) {
       expect(getCivilServantForecast(grade, step)).toBeNull();

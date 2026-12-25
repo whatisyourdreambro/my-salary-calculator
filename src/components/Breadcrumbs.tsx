@@ -34,11 +34,12 @@ export default function Breadcrumbs({
     items ?? (path ? buildBreadcrumbTrail(path, { leafName, overrides }) : []);
   if (trail.length < 2) return null;
 
+  // 휴대폰에서는 한 줄 — 제목이 길면 마지막 단계만 줄임표로 자른다(제목은 바로 아래 h1 에 그대로 있다, 2026-12-25).
   // 모듈 id breadcrumbs: 루트 InternalLinkTracker 위임 클릭 계측(속성만, 마크업·높이 무변경)
   return (
     <nav aria-label="이동 경로" data-msy-module="breadcrumbs" className={className}>
       <ol
-        className={`flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground ${
+        className={`flex items-center gap-x-1.5 gap-y-1 text-sm text-muted-foreground sm:flex-wrap ${
           align === "center" ? "justify-center" : ""
         }`}
       >
@@ -47,7 +48,7 @@ export default function Breadcrumbs({
           return (
             <li
               key={`${crumb.path}-${i}`}
-              className="flex items-center gap-x-1.5 min-w-0"
+              className={`flex items-center gap-x-1.5 ${isLast ? "min-w-0" : "shrink-0"}`}
             >
               {i > 0 && (
                 <ChevronRight
@@ -57,7 +58,7 @@ export default function Breadcrumbs({
               )}
               {isLast ? (
                 <span
-                  className="max-w-[65vw] break-words font-medium text-foreground sm:max-w-md"
+                  className="truncate font-medium text-foreground sm:max-w-md sm:whitespace-normal sm:break-words"
                   aria-current="page"
                 >
                   {crumb.name}

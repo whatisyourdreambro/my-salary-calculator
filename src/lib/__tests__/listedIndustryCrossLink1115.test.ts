@@ -20,6 +20,9 @@ describe("공시 업종 쪽 교차 링크는 layout 의 마지막 광고 아래"
   it("salary-db layout: 교차 링크는 PageFooterAds·공유 뒤, 신뢰 상자 바로 앞 — page.tsx 에는 없다(PageFooterAds 위가 된다)", () => {
     const src = code("src/app/salary-db/layout.tsx");
     const at = src.indexOf("<ListedIndustryCrossLink />");
+    // 기준 태그가 없으면 아래 순서 검사가 -1 과 비교해 늘 통과한다
+    expect(src).toContain("<PageFooterAds");
+    expect(src).toContain("<AutoShareSection");
     expect(at).toBeGreaterThan(src.indexOf("<PageFooterAds"));
     expect(at).toBeGreaterThan(src.indexOf("<AutoShareSection"));
     for (const ad of src.matchAll(AD_TAG)) expect(ad.index!, ad[0]).toBeLessThan(at);

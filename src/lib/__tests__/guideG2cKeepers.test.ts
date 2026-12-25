@@ -52,6 +52,13 @@ describe("bonus-retire-impact-severance-2026 — 평균임금·퇴직금", () =>
       const r = calculateSeverancePay(start, last, [monthly, monthly, monthly], bonus, 0);
       expect(html, `상여 ${bonus}`).toContain(`<td>${won(r.averageDailyWage)}</td><td>${man(r.estimatedSeverancePay)}</td><td>${won(r.incomeTax + r.localTax)}</td><td>${man(r.netSeverancePay)}</td>`);
     }
+    // 엔진과 무관한 손 계산값 — (1,500만 + 상여×3/12) ÷ 92일 × 30일 × 3,652/365, 세금은 소득세법 제48조·제55조(근속 10년)
+    for (const row of [
+      "<td>163,043원</td><td>4,894만원</td><td>720,012원</td><td>4,822만원</td>",
+      "<td>179,348원</td><td>5,383만원</td><td>968,033원</td><td>5,287만원</td>",
+      "<td>195,652원</td><td>5,873만원</td><td>1,291,036원</td><td>5,744만원</td>",
+      "<td>228,261원</td><td>6,852만원</td><td>1,937,042원</td><td>6,658만원</td>",
+    ]) expect(html).toContain(row);
     expect(SEVERANCE_BONUS_ROWS[0].r.totalDaysOfEmployment).toBe(3652);
     // 산정 기간 7/1~9/30 = 92일 (본문 문구)
     expect(Math.round((SEVERANCE_BONUS_EXAMPLE.monthly * 3) / SEVERANCE_BONUS_ROWS[0].r.averageDailyWage)).toBe(92);
@@ -87,9 +94,13 @@ describe("executive-severance-limit-2026 — 임원 퇴직소득 한도", () => 
   it("한도는 소득세법 제22조 제3항 산식 — 예시 6억, 국세청 사례 9.6억", () => {
     expect(EXEC_LIMIT).toBe(600_000_000);
     expect(EXEC_EXCESS).toBe(200_000_000);
-    // 국세청 사례(cntntsId=7884): 3억/10×96/12×3 + 4억/10×36/12×2
-    expect((300_000_000 / 10) * (96 / 12) * 3 + (400_000_000 / 10) * (36 / 12) * 2).toBe(960_000_000);
     const html = guide(slug).content;
+    // 국세청 사례(cntntsId=7884) — 본문에 적힌 식을 그대로 계산해 적힌 답(9.6억원)과 맞는지 본다
+    const nts = /<td>(\d+)억원 ÷ 10 × (\d+)\/12 × (\d) \+ (\d+)억원 ÷ 10 × (\d+)\/12 × (\d) = ([\d.]+)억원<\/td>/.exec(html);
+    expect(nts, "국세청 사례의 한도 식").not.toBeNull();
+    const [pay1, months1, times1, pay2, months2, times2, answer] = nts!.slice(1).map(Number);
+    expect([pay1, months1, times1, pay2, months2, times2]).toEqual([3, 96, 3, 4, 36, 2]);
+    expect((pay1 / 10) * (months1 / 12) * times1 + (pay2 / 10) * (months2 / 12) * times2).toBeCloseTo(answer, 6);
     expect(html).toContain("= 9.6억원");
     expect(html).toContain("20억원 − 9.6억원 = 10.4억원");
     expect(html).toContain(`= ${man(EXEC_LIMIT)}입니다`);
@@ -108,6 +119,13 @@ describe("executive-severance-limit-2026 — 임원 퇴직소득 한도", () => 
     expect(EXEC_LABOR_TAX).toBe(Math.round(delta) + Math.round(delta * 0.1));
     expect(EXEC_TOTAL_TAX).toBe(EXEC_WITHIN_TAX + EXEC_LABOR_TAX);
     expect(EXEC_TOTAL_TAX).toBeGreaterThan(EXEC_ALL_RETIRE_TAX);
+    // 엔진과 무관한 손 계산값. 퇴직소득세(소득세법 제48조·제55조, 근속 10년):
+    //   6억 → 환산급여 7억200만 → 과세표준 4억960만 → 환산세액 1억3,790만 ÷ 12 × 10 = 1억1,491만6,667
+    //   8억 → 환산급여 9억4,200만 → 과세표준 5억6,560만 → 환산세액 2억161만2,000 ÷ 12 × 10 = 1억6,801만
+    // 근로소득 쪽은 급여 1.5억에 2억을 더한 결정세액 차이(2026 요율, 보험료는 급여분만)
+    expect(EXEC_WITHIN_TAX).toBe(126_408_334);
+    expect(EXEC_ALL_RETIRE_TAX).toBe(184_811_000);
+    expect(EXEC_LABOR_TAX).toBe(81_374_844);
     const html = guide(slug).content;
     for (const v of [EXEC_WITHIN_TAX, EXEC_ALL_RETIRE_TAX, EXEC_LABOR_TAX, EXEC_TOTAL_TAX]) expect(html).toContain(`<td>${man(v)}</td>`);
     expect(html).toContain(`약 ${man(EXEC_TOTAL_TAX - EXEC_ALL_RETIRE_TAX)} 늘어납니다`);
@@ -128,6 +146,9 @@ describe("it-rsu-vs-cash-bonus-2026 — RSU와 현금 성과급 (엔티티 형�
     const noIns = calcBonusNet(RSU_EXAMPLE.salary, RSU_EXAMPLE.grant, 0, false, INSURANCE_RATES_2026);
     expect(RSU_CASH_NET).toEqual(cash);
     expect(RSU_NO_INSURANCE).toEqual(noIns);
+    // 엔진과 무관한 손 계산값(2026 세율·요율, 연봉 8,000만 + 3,000만). 산출세액은 원 단위 반올림 — 그러지 않으면 소득세가 1원 적다
+    expect(cash).toMatchObject({ incomeTaxDelta: 6_554_349, localTaxDelta: 655_435, pensionDelta: 0, healthDelta: 1_220_215, empInsDelta: 270_000, net: 21_300_001 });
+    expect(noIns).toMatchObject({ incomeTaxDelta: 6_912_000, localTaxDelta: 691_200, net: 22_396_800 });
     const html = guide(slug).content;
     expect(html).toContain(`약 ${man(cash.totalDeductions)}이고`);
     expect(html).toContain(`세후 ${man(cash.net)}이 남습니다`);

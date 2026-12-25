@@ -1,7 +1,7 @@
 // 세션 유입 귀속 보호 회귀 가드 (2026-09-25, 감사 승인 항목 4 — GA4 계측 수리 (a))
 //
-// 배경: GA4 28일(2026-08-27..09-23) 소스/매체 표에 add·remove·compare-page·header_badge·
-// toast_dashboard 가 '세션 소스'로 484세션 잡혔다. 전부 bookmark_click·compare_view 의
+// 배경: GA4 소스/매체 표에 add·remove·compare-page·header_badge·
+// toast_dashboard 가 '세션 소스'로 잡혔다. 전부 bookmark_click·compare_view 의
 // 이벤트 파라미터 `source` 값과 정확히 일치 — GA4 는 이벤트의 source/medium/campaign/term/content
 // 를 트래픽 소스 필드로 읽어 실제 유입 채널(네이버 등)을 덮어쓴다.
 // 사이트 내부 href 에 utm_* 를 붙이는 지점은 0건(공유 withUtm·위젯/임베드 링크는 외부 유입이라 정상).
@@ -88,7 +88,7 @@ describe("internal links do not append utm_* (would restart attribution on every
       if (/utm_(source|medium|campaign)=/.test(text)) offenders.push(rel);
     }
     expect(offenders).toEqual([]);
-  });
+  }, 60_000); // src 전체 파일을 읽는다
 });
 
 // These tests exercise payload/lifecycle behavior with a synthetic eligible visitor.

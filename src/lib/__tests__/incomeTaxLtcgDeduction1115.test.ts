@@ -19,7 +19,9 @@ describe("/income-tax-2026 1주택 장기보유특별공제 줄", () => {
 
   it("새 줄이 옛 줄보다 글자 수가 적다(폭 하한 가드)", () => {
     const before = "장기보유 부동산 우대세율: 10년 이상 보유 1주택 양도 시 80%까지 장기보유공제";
-    const after = "1주택 장기보유특별공제: 10년 보유·거주 시 양도세 공제 최대 80%";
+    // 지금 줄은 화면 소스에서 읽는다(태그만 뺀다)
+    const after = (/<li>(<strong>1주택 장기보유특별공제<\/strong>.*?)<\/li>/.exec(src)?.[1] ?? "").replace(/<[^>]+>/g, "");
+    expect(after).toContain("최대 80%");
     expect([...after].length).toBeLessThan([...before].length);
     expect(after.split(" ").length).toBeLessThan(before.split(" ").length);
   });

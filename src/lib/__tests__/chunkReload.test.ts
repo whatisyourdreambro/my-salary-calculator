@@ -46,6 +46,13 @@ describe("isChunkLoadError", () => {
 });
 
 describe("reloadOnceForChunkError", () => {
+  it("limits reloads to one per 60 seconds under a fixed storage key; imports retry after 1 second", () => {
+    // 아래 시험들은 상수로 시각을 만들므로 값 자체를 여기서 고정한다(0 이 되면 새로고침이 되풀이된다)
+    expect(CHUNK_RELOAD_KEY).toBe("msy_chunk_reload");
+    expect(CHUNK_RELOAD_WINDOW_MS).toBe(60_000);
+    expect(CHUNK_IMPORT_RETRY_DELAY_MS).toBe(1_000);
+  });
+
   it("reloads a chunk error once and stamps the time", () => {
     const storage = memoryStore();
     const reload = vi.fn();

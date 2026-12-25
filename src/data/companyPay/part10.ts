@@ -112,6 +112,7 @@ export const companyPayPart10: CompanyPayPart = {
   },
   "hd-hyundai-oilbank": {
     checkedOn: "2026-12-25",
+    average: "2025년 직원 1인 평균 급여는 1억 3,400만원입니다(사업보고서, 평균 근속 14.4년).",
     points: [
       {
         title: "성과급 기본급의 472%",
@@ -252,6 +253,7 @@ export const companyPayPart10: CompanyPayPart = {
   },
   "sk-on": {
     checkedOn: "2026-12-25",
+    average: "2025년 직원 1인 평균 급여는 9,400만원입니다(사업보고서, 평균 근속 7.3년).",
     points: [
       {
         title: "2025년 평균 급여 9,400만원",

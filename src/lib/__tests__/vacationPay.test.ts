@@ -7,7 +7,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { calcVacationPay } from "@/lib/vacationPay";
-import { calcBonusNet } from "@/lib/bonusTaxCalc";
+import { CURRENT_INSURANCE_RATES } from "@/config/currentRates";
+import { DEFAULT_BONUS_CREDIT_RATE, calcBonusNet } from "@/lib/bonusTaxCalc";
+import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import { normalizeNumberDraft, numberDraftValue } from "@/lib/numberInput";
 
 const readSrc = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
@@ -17,14 +19,20 @@ describe("연차수당 = 209시간 통상임금 × 일수, 공제는 calcBonusNe
     const r = calcVacationPay(48_000_000, 10);
     expect(Math.round(r.dailyWage)).toBe(153_110);
     expect(r.grossPay).toBe(1_531_100);
-    const b = calcBonusNet(48_000_000, 1_531_100);
+    // 인자를 모두 적는다 — calcBonusNet 의 기본값(4대보험 적용·현행 요율)이 바뀌면 화면 값도 바뀌므로 여기서 걸린다
+    const b = calcBonusNet(48_000_000, 1_531_100, DEFAULT_BONUS_CREDIT_RATE, true, CURRENT_INSURANCE_RATES);
     expect(r.tax).toBe(b.incomeTaxDelta + b.localTaxDelta);
     expect(r.insurance).toBe(b.pensionDelta + b.healthDelta + b.empInsDelta);
     expect(r.net).toBe(r.grossPay - r.tax - r.insurance);
-    // 감사 재계산값(세금 215,451·실수령 1,166,866)과 원 단위 반올림 1원 차 — 화면 세 칸이 서로 맞도록 반올림한 세금으로 실수령을 낸다
-    expect(r.tax).toBe(215_452);
-    expect(r.insurance).toBe(148_783);
-    expect(r.net).toBe(1_166_865);
+  });
+  it("같은 기본값의 공제액 — 2026년 요율을 직접 넘겨 고정한다(요율 연도를 바꿔도 이 값은 그대로)", () => {
+    const b = calcBonusNet(48_000_000, 1_531_100, DEFAULT_BONUS_CREDIT_RATE, true, INSURANCE_RATES_2026);
+    // 손계산: 보험료 = 국민연금 4.75% 72,727 + 건강 3.595% 55,043 + 장기요양(건보료의 13.14%) 7,233 + 고용 0.9% 13,780 = 148,783원.
+    // 세금 = (수당 1,531,100 − 근로소득공제 증가 5% 76,555 − 보험료 148,783) × 15% = 195,864원(근로소득세액공제는 이미 한도 66만원), 지방소득세 10% 를 더해 약 215,451원.
+    // 엔진은 항목마다 원 단위로 반올림해 1원 차이가 난다 — 화면 세 칸이 서로 맞도록 반올림한 세금으로 실수령을 낸다.
+    expect(b.pensionDelta + b.healthDelta + b.empInsDelta).toBe(148_783);
+    expect(b.incomeTaxDelta + b.localTaxDelta).toBe(215_452);
+    expect(b.net).toBe(1_166_865);
   });
   it("1일 통상임금은 어떤 연봉에서도 연봉 ÷ 313.5", () => {
     for (const s of [13_000_000, 30_000_000, 55_000_000, 90_000_000]) {

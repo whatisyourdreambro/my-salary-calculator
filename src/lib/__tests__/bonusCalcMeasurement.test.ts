@@ -1,7 +1,7 @@
 // 성과급 계산기 calc_start/calc_success v2 배선 회귀 가드 (2026-09-25, 감사 승인 항목 4 — GA4 계측 수리 (d))
 //
-// 배경: GA4 calc_type 분해에서 삼성(개인 4,587·풀 2,755 성공)과 달리 SK하이닉스(PV 1,108)·
-// 현대로템(504)·한화에어로스페이스(187) 성과급 계산기는 calc_success 0건 — 훅이 아예 없었다.
+// 배경: 삼성과 달리 SK하이닉스·현대로템·한화에어로스페이스 성과급 계산기는 calc_success 가
+// 하나도 없었다 — 훅이 아예 없었다.
 // 현대차 성과급 계산기(hyundai-bonus)와 같은 useCalculatorMeasurement 패턴으로 배선한다:
 // 입력 영역에만 inputProps, 결과 카드에만 resultRef, 고급 옵션 '토글 버튼'은 시작으로 치지 않는다.
 // 이벤트 파라미터는 calc_type·page_path·measurement_version 뿐(analyticsPrivacy CALC_KEYS) — 금액 미전송.
@@ -48,6 +48,7 @@ describe("bonus calculators use the shared v2 calculation measurement", () => {
       const toggle = src.indexOf("setShowAdvanced(!showAdvanced)");
       expect(toggle).toBeGreaterThan(-1);
       const openingSection = src.lastIndexOf("<section", toggle);
+      expect(openingSection).toBeGreaterThan(-1); // -1 이면 아래 slice 가 빈 글이 되어 늘 통과한다
       expect(src.slice(openingSection, toggle)).not.toContain("inputProps");
     });
   }
@@ -62,5 +63,5 @@ describe("bonus calculators use the shared v2 calculation measurement", () => {
       expect(html).not.toContain("inputProps");
       expect(html).not.toContain("resultRef");
     }
-  });
+  }, 60_000); // 계산기 세 개를 처음 불러오는 시간
 });

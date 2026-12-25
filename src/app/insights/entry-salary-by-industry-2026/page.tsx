@@ -3,6 +3,7 @@
 // 목적: 기자·블로거가 인용할 수 있는 1차 가공 데이터 리포트.
 // 인용 1건 = 백링크 1건 (docs/serp-strategy-2026.md 기둥 1).
 // 모든 수치는 빌드 시 자체 DB에서 집계 — 하드코딩 금지(데이터 갱신 시 자동 동기화).
+import { josa } from "@/lib/josa";
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { ArrowRight, BarChart3 } from "lucide-react";
@@ -119,8 +120,8 @@ const allEntryMedianKrw = (() => {
     : Math.round((entries[mid - 1] + entries[mid]) / 2);
 })();
 
-const heroQuote = `머니샐러리가 국내 ${data.totalCompanies}개사 연봉 데이터를 분석한 결과, 신입 초봉이 가장 높은 업종은 ${getIndustryMeta(top.id).ko}(평균 ${manwon(top.agg.avgEntry)})으로 나타났다.`;
-const gapQuote = `${getIndustryMeta(top.id).ko} 업종과 ${getIndustryMeta(bottom.id).ko} 업종의 신입 초봉 격차는 평균 ${(manwonNum(top.agg.avgEntry) - manwonNum(bottom.agg.avgEntry)).toLocaleString("ko-KR")}만원에 달했다.`;
+const heroQuote = `머니샐러리가 국내 ${data.totalCompanies}개사 연봉 데이터를 분석한 결과, 신입 초봉은 ${getIndustryMeta(top.id).ko} 업종(평균 ${manwon(top.agg.avgEntry)})이 가장 높았다.`;
+const gapQuote = `${josa(getIndustryMeta(top.id).ko, "과/와")} ${getIndustryMeta(bottom.id).ko} 업종의 신입 초봉 격차는 평균 ${(manwonNum(top.agg.avgEntry) - manwonNum(bottom.agg.avgEntry)).toLocaleString("ko-KR")}만원이었다.`;
 
 const faqs = [
   {
@@ -252,9 +253,9 @@ export default function EntrySalaryByIndustryReport() {
           <h2 className="text-xl font-black text-navy mb-4">핵심 요약</h2>
           <ul className="space-y-2 text-[15px] leading-[1.8] text-muted-blue font-medium list-disc pl-5">
             <li>
-              신입 초봉 1위 업종은{" "}
+              신입 초봉 1위는{" "}
               <strong className="text-navy">{getIndustryMeta(top.id).ko}</strong>{" "}
-              — 소속 {top.agg.count}개사 평균{" "}
+              — {top.agg.count}개사 평균{" "}
               <strong className="text-electric">{manwon(top.agg.avgEntry)}</strong>
             </li>
             <li>

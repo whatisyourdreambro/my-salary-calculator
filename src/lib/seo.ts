@@ -291,9 +291,10 @@ export function buildGuideMetadata(guide: {
  * import해서 edge 라우트 메타데이터에서 쓰기엔 번들이 무거움.
  */
 export function formatSalaryKorean(amount: number): string {
- const eok = Math.floor(amount / 100000000);
- const remaining = amount % 100000000;
- const manwon = Math.round(remaining / 10000);
+ // 만원으로 먼저 반올림한 뒤 억을 나눈다 — 199,995,000원 이상이 "1억 10,000만원" 으로 나오지 않게.
+ const totalManwon = Math.round(amount / 10000);
+ const eok = Math.floor(totalManwon / 10000);
+ const manwon = totalManwon % 10000;
 
  if (eok > 0 && manwon > 0) {
  return `${eok}억 ${manwon.toLocaleString("ko-KR")}만원`;

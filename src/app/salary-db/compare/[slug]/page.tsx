@@ -83,12 +83,12 @@ function pct(hi: number, lo: number): number {
   return Math.round(((hi - lo) / lo) * 100);
 }
 
-/** 두 금액 비교 문구: "{회사}가 약 N% 높음" 또는 "비슷한 수준". 조사는 회사명 받침으로 선택(josa). */
+/** 두 금액 비교 문구: "{회사}가 약 N% 높습니다" 또는 "두 회사가 비슷한 수준입니다"(마침표는 부르는 쪽). 조사는 회사명 받침으로 선택(josa). */
 function compareText(aName: string, aVal: number, bName: string, bVal: number): string {
   const diff = pct(Math.max(aVal, bVal), Math.min(aVal, bVal));
-  if (diff < 3) return "두 회사가 비슷한 수준";
+  if (diff < 3) return "두 회사가 비슷한 수준입니다";
   const higher = aVal >= bVal ? aName : bName;
-  return `${josa(higher, "이/가")} 약 ${diff}% 높음`;
+  return `${josa(higher, "이/가")} 약 ${diff}% 높습니다`;
 }
 
 /**
@@ -97,7 +97,7 @@ function compareText(aName: string, aVal: number, bName: string, bVal: number): 
  */
 function benefitsCompareText(aName: string, aVal: number, bName: string, bVal: number): string {
   if (pct(Math.max(aVal, bVal), Math.min(aVal, bVal)) > 300) {
-    return `${josa(aVal >= bVal ? aName : bName, "이/가")} 더 높음`;
+    return `${josa(aVal >= bVal ? aName : bName, "이/가")} 더 높습니다`;
   }
   return compareText(aName, aVal, bName, bVal);
 }
@@ -357,7 +357,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
   const seniorWinner = aSenior >= bSenior ? a : b;
   const aIndustry = industryLabelKo(a.industry);
   const bIndustry = industryLabelKo(b.industry);
-  const sameIndustry = a.industry === b.industry;
+  // 원문이 달라도('건설'·'엔지니어링') 화면 라벨이 같으면 같은 업종 — '건설·부동산과 건설·부동산 업종에 속한'이 되지 않게
+  const sameIndustry = aIndustry === bIndustry;
 
   const aBench = getIndustryBenchmark(a);
   const bBench = getIndustryBenchmark(b);
@@ -422,7 +423,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
         aEntry,
         b.name.ko,
         bEntry
-      )}입니다.`,
+      )}.`,
     },
     {
       question: `${josa(a.name.ko, "과/와")} ${b.name.ko} 시니어 연봉은 어디가 높나요?`,
@@ -433,7 +434,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
         aSenior,
         b.name.ko,
         bSenior
-      )}입니다.`,
+      )}.`,
     },
     {
       question: `${josa(a.name.ko, "과/와")} ${b.name.ko} 워라밸 비교는?`,
@@ -511,6 +512,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
           <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-3">
             직급별 영끌 연봉 비교
           </h2>
+          {/* 금액은 한 줄 — 금액 자릿수가 바뀌어도 줄이 늘어 아래 광고가 내려가지 않는다(2026-12-25) */}
           <div role="table" aria-label="직급별 영끌 연봉 비교표" className="overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
             <div role="row" className="grid grid-cols-3 bg-canvas-50 dark:bg-canvas-800 text-xs font-bold text-muted-blue dark:text-canvas-300">
               <div role="columnheader" className="px-3 py-3">직급</div>
@@ -531,7 +533,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   </div>
                   <div
                     role="cell"
-                    className={`px-3 py-3 text-center font-bold ${
+                    className={`whitespace-nowrap px-1 py-3 text-center font-bold sm:px-3 ${
                       av >= bv ? "text-electric" : "text-muted-blue dark:text-canvas-300"
                     }`}
                   >
@@ -539,7 +541,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   </div>
                   <div
                     role="cell"
-                    className={`px-3 py-3 text-center font-bold ${
+                    className={`whitespace-nowrap px-1 py-3 text-center font-bold sm:px-3 ${
                       bv >= av ? "text-electric" : "text-muted-blue dark:text-canvas-300"
                     }`}
                   >
@@ -564,12 +566,12 @@ export default async function ComparePage({ params: pendingParams }: Props) {
           <p>
             <strong>신입 비교</strong> — {a.name.ko}의 신입 영끌 연봉은{" "}
             {formatSalaryKorean(aEntry)}, {josa(b.name.ko, "은/는")} {formatSalaryKorean(bEntry)},{" "}
-            {compareText(a.name.ko, aEntry, b.name.ko, bEntry)}입니다.
+            {compareText(a.name.ko, aEntry, b.name.ko, bEntry)}.
           </p>
           <p>
             <strong>시니어 비교</strong> — 경력 6~10년 시니어급은 {a.name.ko}{" "}
             {formatSalaryKorean(aSenior)}, {b.name.ko} {formatSalaryKorean(bSenior)},{" "}
-            {compareText(a.name.ko, aSenior, b.name.ko, bSenior)}입니다. 신입 대비 시니어의 연봉
+            {compareText(a.name.ko, aSenior, b.name.ko, bSenior)}. 신입 대비 시니어의 연봉
             상승률은 {a.name.ko} 약 {pct(aSenior, aEntry)}%, {b.name.ko} 약 {pct(bSenior, bEntry)}%
             수준입니다.
           </p>
@@ -649,7 +651,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                     (주 {bHourly.weeklyRealHours}시간).{" "}
                     {hourlyReversal && hourlyWinner
                       ? `연봉은 ${josa(entryWinner.name.ko, "이/가")} 높지만, 실근무시간을 반영한 시간당 보상은 ${josa(hourlyWinner.name.ko, "이/가")} 앞서는 역전 사례입니다.`
-                      : `${compareText(a.name.ko, aHourly.hourly, b.name.ko, bHourly.hourly)}입니다.`}
+                      : `${compareText(a.name.ko, aHourly.hourly, b.name.ko, bHourly.hourly)}.`}
                   </p>
                   <p className="mt-1 text-xs text-faint-blue">
                     ※ 신입 영끌 연봉을 연간 실근무시간(주 실근무시간 × 52주)으로
@@ -677,8 +679,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                       aBenefitsValue.totalAnnualValue,
                       b.name.ko,
                       bBenefitsValue.totalAnnualValue
-                    )}
-                    입니다.
+                    )}.
                   </p>
                   <p className="mt-1 text-xs text-faint-blue">
                     ※ 금액 환산 가능한 복지 항목만 합산한 연 환산액이며, 연봉표에

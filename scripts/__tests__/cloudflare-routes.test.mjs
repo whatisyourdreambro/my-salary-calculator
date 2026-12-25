@@ -29,6 +29,7 @@ const headerRules = (() => {
       rules.get(current).push(line.trim());
     } else {
       current = line.trim();
+      assert.ok(!rules.has(current), `${current} appears twice in public/_headers: Pages applies both blocks, this map keeps one`);
       rules.set(current, []);
     }
   }
@@ -98,6 +99,13 @@ test("apple-touch-icon defaults are real 180x180 PNGs", () => {
     assert.equal(png.readUInt32BE(20), 180, `${path} height`);
     assert.deepEqual(headerRules.get(path), ["Cache-Control: public, max-age=86400"]);
   }
+});
+
+// One year and "immutable" is right only when a new content gets a new name (hashed build files) or never changes.
+test("only the hashed build files and grid.svg are cached for more than a day", () => {
+  const longer = (header) => /immutable/i.test(header) || [...header.matchAll(/max-?age=(\d+)/gi)].some(([, seconds]) => Number(seconds) > 86_400);
+  const forever = [...headerRules].filter(([, headers]) => headers.some(longer));
+  assert.deepEqual(forever, ["/_next/static/*", "/grid.svg"].map((path) => [path, ["Cache-Control: public, max-age=31536000, immutable"]]));
 });
 
 // The brand files keep their names when the picture changes (search engines ask for a stable favicon URL),

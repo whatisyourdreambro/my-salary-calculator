@@ -101,6 +101,7 @@ export const companyPayPart08: CompanyPayPart = {
   },
   "samsung-asset": {
     checkedOn: "2026-12-25",
+    average: "2025년 임직원 1인 평균 보수는 임원을 포함해 1억 5,800만원입니다(보수체계 연차보고서).",
     points: [
       {
         title: "2025년 평균 1억5,800만원",
@@ -192,6 +193,7 @@ export const companyPayPart08: CompanyPayPart = {
   },
   "shinhan-life": {
     checkedOn: "2026-12-25",
+    average: "2025년 직원 1인 평균 급여는 1억 2,700만원입니다(사업보고서, 평균 근속 15.5년).",
     points: [
       {
         title: "2025년 평균 1억2,700만원",
@@ -288,6 +290,7 @@ export const companyPayPart08: CompanyPayPart = {
   },
   kamco: {
     checkedOn: "2026-12-25",
+    average: "2025년 일반정규직 1인 평균 보수는 9,204만원입니다(알리오 2025년 결산).",
     points: [
       {
         title: "신입 초임 4,866만원",

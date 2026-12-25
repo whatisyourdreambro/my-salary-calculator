@@ -78,8 +78,11 @@ function* walk(dir: string): Generator<string> {
 
 describe("가드 — 증권사 컨센서스·임의 가정 영업이익 import 금지", () => {
   it("bonusHome 소스는 psData PROFIT_SCENARIOS·DEFAULT_PROFIT_TRILLION, samsung annualOp 를 쓰지 않는다", () => {
-    const files = SCAN_DIRS.flatMap((d) => [...walk(resolve(process.cwd(), d))]);
-    expect(files.length).toBeGreaterThan(1);
+    const files = SCAN_DIRS.flatMap((d) => {
+      const found = [...walk(resolve(process.cwd(), d))];
+      expect(found.length, `${d} 에서 검사할 파일을 찾지 못했다`).toBeGreaterThan(1);
+      return found;
+    });
     for (const f of files) {
       // 주석(설명 문장)은 빼고 코드만 본다 — 규칙 설명에 '컨센서스 250조를 쓰지 않는다'를 적을 수 있게
       const code = readFileSync(f, "utf8")

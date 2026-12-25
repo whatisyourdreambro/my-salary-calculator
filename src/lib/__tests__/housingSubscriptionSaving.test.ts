@@ -46,14 +46,19 @@ describe("문구", () => {
     expect(client).not.toContain("marginalRate");
     expect(client).toContain("원 공제 · 지방세 포함");
     const before = counts("소득공제 1,200,000원 × 한계세율 15%");
-    const after = counts("1,200,000원 공제 · 지방세 포함");
+    // 지금 부제는 화면 소스에서 읽는다(금액 자리에는 최대 공제액을 넣는다)
+    const shown = /\{fmt\(result\.deduction\)\}(원 공제[^<\r\n]*)/.exec(client)?.[1].trim();
+    expect(shown).toBeTruthy();
+    const after = counts(`1,200,000${shown}`);
     expect(after.hangul).toBeLessThanOrEqual(before.hangul);
     expect(after.other).toBeLessThanOrEqual(before.other);
   });
   it("본문 요건 목록 — 7.2만~52.8만 → 0~19.8만 (본문 광고 위, 글자 수 원문 이하)", () => {
     expect(page).toContain("<li>과세표준에 따라 절세액 0~19.8만원</li>");
     const before = counts("한계세율에 따라 절세액 7.2만~52.8만원");
-    const after = counts("과세표준에 따라 절세액 0~19.8만원");
+    const shown = /<li>(과세표준에 따라 절세액[^<]*)<\/li>/.exec(page)?.[1];
+    expect(shown).toBeTruthy();
+    const after = counts(shown!);
     expect(after.hangul).toBeLessThanOrEqual(before.hangul);
     expect(after.other).toBeLessThanOrEqual(before.other);
   });

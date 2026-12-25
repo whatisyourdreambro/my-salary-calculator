@@ -705,8 +705,11 @@ describe("배선 — 루트 layout 의 무렌더 컴포넌트", () => {
     const layout = read("src/app/layout.tsx");
     expect(layout).toContain('import AutoAdsSeenTracker from "@/components/AutoAdsSeenTracker";');
     const mount = layout.indexOf("<AutoAdsSeenTracker />");
-    expect(mount).toBeGreaterThan(layout.indexOf("</main>"));
-    expect(mount).toBeGreaterThan(layout.indexOf("<NavTypeTracker />"));
+    for (const before of ["</main>", "<NavTypeTracker />"]) {
+      const at = layout.indexOf(before);
+      expect(at, before).toBeGreaterThan(-1); // 없으면 -1 이라 아래 비교가 늘 맞는다
+      expect(mount, before).toBeGreaterThan(at);
+    }
     expect(layout.match(/<AutoAdsSeenTracker \/>/g)).toHaveLength(1);
   });
 

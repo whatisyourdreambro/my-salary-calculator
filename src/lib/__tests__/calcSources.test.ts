@@ -311,7 +311,9 @@ describe("details field (S3-1 장문 본문) — 메타 무영향 보장", () =>
   });
 
   it("details 는 1,200자 이하·HTML 없음 (현재 등록분 전수)", () => {
-    for (const calc of allCalculators) {
+    const withDetails = allCalculators.filter((calc) => calc.details);
+    expect(withDetails.length).toBeGreaterThan(100); // 본문이 하나도 안 붙어 검사가 비는 것을 막는다
+    for (const calc of withDetails) {
       if (!calc.details) continue;
       expect(calc.details.length, calc.slug).toBeLessThanOrEqual(1200);
       expect(calc.details, calc.slug).not.toContain("<");

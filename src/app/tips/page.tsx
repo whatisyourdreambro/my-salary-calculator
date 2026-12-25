@@ -82,7 +82,7 @@ const relatedLinks = [
  { label: "연봉 계산기", href: "/", desc: "내 실수령액 계산" },
  { label: "연말정산 계산기", href: "/year-end-tax", desc: "환급액 미리 보기" },
  { label: "IRP·연금 계산기", href: "/tools/finance/irp", desc: "노후 자산 시뮬레이션" },
- { label: "주택청약 가점 계산", href: "/calc/housing-subscription", desc: "청약 당첨 가능성 확인" },
+ { label: "주택청약 공제 계산", href: "/calc/housing-subscription", desc: "청약 납입 공제액 확인" },
 ];
 
 export default function TipsPage() {

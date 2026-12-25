@@ -8,21 +8,23 @@ describe("finite Korean Pages exports", () => {
   it("exports each existing glossary term exactly once and closes unknown slugs", () => {
     const slugs = glossaryParams().map(item => item.slug);
     expect(glossaryDynamic).toBe(false);
+    expect(slugs.length).toBeGreaterThan(0);
     expect(slugs).toEqual(glossaryData.map(item => toGlossarySlug(item.title)));
     expect(new Set(slugs).size).toBe(slugs.length);
-    for (const slug of slugs) {
-      expect(getGlossaryBySlug(slug)).toBeDefined();
-      expect(getGlossaryBySlug(encodeURIComponent(slug))).toBeDefined();
+    for (const [index, slug] of slugs.entries()) {
+      expect(getGlossaryBySlug(slug), slug).toBe(glossaryData[index]);
+      expect(getGlossaryBySlug(encodeURIComponent(slug)), slug).toBe(glossaryData[index]);
     }
   });
   it("exports each existing question exactly once and closes unknown slugs", () => {
     const slugs = qnaParams().map(item => item.slug);
     expect(qnaDynamic).toBe(false);
+    expect(slugs.length).toBeGreaterThan(0);
     expect(slugs).toEqual(qnaData.map(item => toQnaSlug(item.question)));
     expect(new Set(slugs).size).toBe(slugs.length);
-    for (const slug of slugs) {
-      expect(getQnaBySlug(slug)).toBeDefined();
-      expect(getQnaBySlug(encodeURIComponent(slug))).toBeDefined();
+    for (const [index, slug] of slugs.entries()) {
+      expect(getQnaBySlug(slug), slug).toBe(qnaData[index]);
+      expect(getQnaBySlug(encodeURIComponent(slug)), slug).toBe(qnaData[index]);
     }
   });
 });

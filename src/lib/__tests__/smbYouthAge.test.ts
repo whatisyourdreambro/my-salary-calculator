@@ -26,7 +26,8 @@ describe("youthAgeVerdict", () => {
     expect(youthAgeVerdict(36, 6)).toBe("ineligible");
     expect(youthAgeVerdict(42, 100)).toBe("ineligible"); // 42 − 6 = 36
   });
-  it("하한은 만 15세 — 병역을 빼고 15세에 못 미치면 미충족", () => {
+  // 시행령 제27조 제1항 제1호: 근로계약 체결일 현재 15세 이상 34세 이하. 병역 기간을 빼는 것은 34세 상한을 볼 때다
+  it("하한은 만 15세 — 14세는 미충족, 15세는 충족", () => {
     expect(youthAgeVerdict(14, 0)).toBe("ineligible");
     expect(youthAgeVerdict(15, 0)).toBe("eligible");
   });

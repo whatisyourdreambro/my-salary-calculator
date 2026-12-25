@@ -1,4 +1,5 @@
-// /fun/what-to-buy·/fun/rich-dna-test 사실 가드 (2026-11-15 감사 app-tools-fun-b02-F03·F09, N2-app-tools-fun-10)
+// /fun/what-to-buy 품목 순서 가드 (2026-11-15 감사 app-tools-fun-b02-F03, N2-app-tools-fun-10)
+// (같은 감사의 /fun/rich-dna-test 버핏 답 가드는 richDnaBuffett1115.test.ts 에 있다)
 //
 // - what-to-buy: ITEMS 가 가격순이 아니라(치킨 20000 이 커피 5000 앞) '살 수 있는 마지막 항목'을 고르는 search() 가
 //   2만~14만9,999원 예산에서 늘 커피를 골랐다(기본 10만원 포함). 설명은 '치킨부터 강남 빌딩까지'.
@@ -20,6 +21,7 @@ describe("/fun/what-to-buy item order", () => {
 
   it("parses the item list", () => {
     expect(items.length).toBeGreaterThanOrEqual(8);
+    expect(src).toContain("const affordable = ITEMS.filter(item => item.price <= budget);");
     expect(src).toContain("const item = affordable[affordable.length - 1];");
   });
 

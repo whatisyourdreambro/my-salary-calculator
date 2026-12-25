@@ -1,9 +1,9 @@
-// Next 14.2.35 보안 권고 '영향 없음' 판정의 전제 고정 (2026-09-28, docs/security-advisories-2026-09-28.md)
+// Next 보안 권고 중 '그 기능을 쓰지 않아서 영향 없음'으로 본 것의 전제 고정 (2026-09-28 시작)
 //
-// 14.2.35 는 14.x 마지막 판이라 npm audit 의 next 권고 23건은 15.5.24 이상으로 올리기 전에는
-// 코드로 고칠 수 없다(업그레이드 창 2027-02, 거버넌스 S26). 그중 다수는 "그 기능을 쓰지 않아서
-// 영향 없음"으로 판정했는데, 기능을 하나 넣는 순간 판정이 뒤집힌다. 이 테스트가 깨지면
-// 기능을 넣기 전에 업그레이드가 먼저이거나 문서의 판정을 다시 해야 한다는 뜻이다.
+// 처음에는 Next 14.2.35 의 권고 23건을 판정하며 만들었다. 지금은 15.5.x 라 그 권고들은 고쳐졌지만,
+// 아래 기능(서버 액션·beforeInteractive·이미지 최적화·rewrites·Pages Router)은 권고가 자주 나오는 자리다.
+// 쓰지 않는 동안은 이 기능들에 대한 새 권고의 영향을 받지 않는다. 이 테스트가 깨지면 기능을 넣기 전에
+// 지금 쓰는 Next 버전의 권고를 다시 확인해야 한다는 뜻이다.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -39,11 +39,16 @@ type Config = {
 };
 const cfg = nextConfig as unknown as Config;
 
-describe("Next 14.2.35 advisory preconditions", () => {
-  // 서버 액션·서버 함수 계열 7건(GHSA-h25m·q4gf·8h8q·m99w·4c39·89xv·955p). 14.2.35 의
-  // action-handler 는 서버 액션 매니페스트가 비어 있으면 본문을 읽기 전에 404 로 끝낸다.
+describe("Next advisory preconditions", () => {
+  it("scans the real app sources", () => {
+    expect(sources.length).toBeGreaterThan(500);
+    expect(sources.map((s) => s.rel.replaceAll("\\", "/"))).toContain("src/app/layout.tsx");
+  });
+
+  // 서버 액션·서버 함수 계열 7건(GHSA-h25m·q4gf·8h8q·m99w·4c39·89xv·955p).
+  // 지시문 뒤에 주석이 붙거나 함수 여는 괄호와 같은 줄에 있어도 잡는다.
   it("defines no Server Actions (no module- or function-level use-server directive)", () => {
-    const directive = /^\s*["']use server["'];?\s*$/m;
+    const directive = /(?:^|[{;])\s*["']use server["']/m;
     expect(sources.filter((s) => directive.test(s.text)).map((s) => s.rel)).toEqual([]);
     expect(cfg.experimental?.serverActions).toBeUndefined();
   });

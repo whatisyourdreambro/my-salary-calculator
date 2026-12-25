@@ -1,5 +1,5 @@
 // src/lib/__tests__/militaryBudget2027.test.ts
-// /military-pay-2026 #budget-2027 (2027 군 초급간부 처우 — 정부 예산안) 데이터·렌더·배치 가드 (2026-09-26).
+// /military-pay-2026 #budget-2027 (2027 군 초급간부 처우 — 예산은 2026-12-02 국회 통과, 봉급표는 공포 전) 데이터·렌더·배치 가드 (2026-09-26).
 // - 모든 행: status ∈ {정부안, 확정}, 공식 도메인 https 출처, 발표 부처, asOf ≥ 2026-09-01.
 // - 화면 값(value)의 금액·비율·개월 수가 원문 문장(sourceQuote)에 그대로 있는지(원문 밖 수치 차단).
 // - 2026 하사 1호봉 봉급은 civilServantPay 에서 가져오고 섹션 소스에 리터럴이 없어야 한다.
@@ -129,7 +129,7 @@ describe("militaryBudget2027 rows", () => {
     const row = MILITARY_OFFICER_STARTING_2026.find((r) => r.rank === "하사 1호봉");
     expect(row).toBeDefined();
     expect(SERGEANT_STARTING_PAY_2026).toBe(row!.pay);
-    expect(SERGEANT_STARTING_PAY_2026).toBeGreaterThan(0);
+    expect(SERGEANT_STARTING_PAY_2026).toBe(2_133_000); // 공무원보수규정 별표 13 (2026)
   });
 
   it("militaryBudget2027Row finds each key", () => {
@@ -202,6 +202,7 @@ describe("Budget2027Section source and placement", () => {
     expect(aside).toBeGreaterThan(at);
     const mainColumn = page.slice(0, aside);
     // RL-13: 세후 계산기 역링크 문단(2026-09-27) 다음 = 본문 컬럼 맨 끝
+    expect(mainColumn).toContain('href="/calc/civil-servant-net-pay#soldier"');
     expect(at).toBeGreaterThan(mainColumn.lastIndexOf('href="/calc/civil-servant-net-pay#soldier"'));
     for (const ad of ["<HomeTopAd", "<InArticleAd", "<GuideMidAd", "<CoupangBanner", "<ShareButtons"]) {
       const last = mainColumn.lastIndexOf(ad);

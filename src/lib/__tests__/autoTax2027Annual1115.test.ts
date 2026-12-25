@@ -10,7 +10,8 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const src = readFileSync(resolve(process.cwd(), "src/app/auto-tax-2026/page.tsx"), "utf8");
-const AD_TAG = /<(HomeTopAd|InArticleAd|CalcResultAd|GuideMidAd|MultiplexAd|Display2Ad|CoupangBanner|OfferSlot)\b/g;
+// 이름이 Ad·Ads 로 끝나는 컴포넌트 전부(새 광고 종류 포함)와 쿠팡·제휴 칸
+const AD_TAG = /<([A-Z]\w*Ads?|CoupangBanner|AffiliateSlot|OfferSlot)\b/g;
 
 describe("/auto-tax-2026 — 2027년 1월 연납 답 (SEASONB ideas[1])", () => {
   const faqs = src.slice(src.indexOf("const FAQS = ["), src.indexOf("];", src.indexOf("const FAQS = [")));
@@ -47,7 +48,9 @@ describe("/auto-tax-2026 — 연납 가이드 카드는 마지막 광고 아래 
     const ads = [...src.matchAll(AD_TAG)].map((m) => m.index ?? Infinity);
     expect(ads.length).toBeGreaterThanOrEqual(5);
     for (const a of ads) expect(a).toBeLessThan(at);
-    expect(src.lastIndexOf("함께 보면 좋은 계산기")).toBeLessThan(at);
+    const gridTitle = src.lastIndexOf("함께 보면 좋은 계산기");
+    expect(gridTitle).toBeGreaterThan(-1); // 제목이 없어지면 -1 이라 아래 비교가 늘 맞는다
+    expect(gridTitle).toBeLessThan(at);
     expect(src.match(/href="\/guides\/car-tax-annual-payment"/g)).toHaveLength(1);
   });
 });

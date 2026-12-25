@@ -115,6 +115,8 @@ export function calculateSalary2026(
  const localIncomeTax = floorTo10(incomeTax * rates.LOCAL_INCOME_TAX_RATIO);
 
  const totalDeductions = nationalPension + healthInsurance + longTermCare + employmentInsurance + incomeTax + localIncomeTax;
+ // 월급이 국민연금 하한 보험료(월 41만원 기준)보다도 적은 극소 입력(비과세 0원·월 약 2만원 미만)이면 음수다. 0 으로 막지 않는다 —
+ // 오퍼 비교·공공기관 급여·영문 계산기가 음수를 보고 '만원 단위로 적은 입력' 같은 잘못된 금액을 걸러 안내한다.
  const netPay = Math.floor(monthlySalary - totalDeductions);
 
  return {

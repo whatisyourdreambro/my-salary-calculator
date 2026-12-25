@@ -55,7 +55,7 @@ function fakeWindow(href: string): FakeWindow {
   return win;
 }
 
-/** layout.tsx 의 ga4-init 인라인 스크립트와 같은 동작. */
+/** src/lib/liveServices.ts installLiveServices 의 GA 시작 부분(js → config)과 같은 동작. 예전 이름이 ga4-init 이다. */
 function runGa4Init(win: FakeWindow) {
   const queue = (win.dataLayer = win.dataLayer || []);
   win.gtag = function (...commandArgs: unknown[]) {
@@ -129,7 +129,7 @@ describe("nav_type — GA4 page_view 분류(gtag set)", () => {
     const win = fakeWindow("https://www.moneysalary.com/salary-db/samsung-electronics");
     installNavTypeTracking(win); // NavTypeTracker effect (ga4-init 보다 앞 형제)
     patchLikeNextAppRouter(win); // 부모 AppRouter effect
-    runGa4Init(win); // Script(ga4-init) effect
+    runGa4Init(win); // LiveServices effect
     const hits = loadFakeGtagJs(win); // gtag.js 비동기 로드
 
     expect(hits).toEqual([

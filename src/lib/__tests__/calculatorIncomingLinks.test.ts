@@ -78,7 +78,7 @@ beforeAll(async () => {
   for (const [source, links] of outgoing) {
     for (const target of links) if (target !== source) incoming.get(target)?.add(source);
   }
-}, 30_000);
+}, 90_000); // 220여 쪽을 실제로 그린다 — 한가한 PC 에서 약 7초, 바쁠 때 대비
 
 afterAll(() => {
   vi.unstubAllGlobals();

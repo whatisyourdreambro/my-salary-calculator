@@ -1,6 +1,6 @@
 // 새 가이드 공개 보류(guideReleaseHoldback.ts) 회귀 가드 — R4, 2026-09-26.
 // 보류 중인 새 가이드는 기존 페이지의 자동 목록(관련 글·허브·메인 편집 추천)에 들어가지 않고,
-// 새 가이드 페이지끼리는 서로 추천된다. 보류 목록이 비면(운영자 승인 후 해제) 이 테스트도 그대로 통과한다.
+// 새 가이드 페이지끼리는 서로 추천된다. 아래 표본(lotto-prize-tax)의 보류를 풀면 첫 묶음의 표본을 아직 보류 중인 글로 바꾼다.
 
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -72,9 +72,12 @@ describe("기존 페이지의 자동 목록에 보류 가이드가 없다", () =
 });
 
 describe("보류 가이드 페이지 자신은 제한 없이 추천받는다", () => {
-  it("보류 가이드가 있으면 그 페이지의 후보는 전체 목록이다", () => {
-    for (const g of koGuides.filter((x) => isReleaseHeldBack(x.slug))) {
-      expect(withoutHeldBackGuides(koGuides, g.slug).length).toBe(koGuides.length);
+  it("발행된 보류 가이드가 있고, 그 페이지의 후보는 전체 목록이다", () => {
+    // 목록에는 아직 발행하지 않은 글 이름도 있다 — 실제 글이 하나도 없으면 아래 반복이 비므로 발행된 글을 고정한다
+    const published = koGuides.filter((x) => isReleaseHeldBack(x.slug)).map((x) => x.slug);
+    expect(published).toContain("samsung-ds-special-bonus-details-oct-2026");
+    for (const slug of published) {
+      expect(withoutHeldBackGuides(koGuides, slug).length, slug).toBe(koGuides.length);
     }
   });
 });

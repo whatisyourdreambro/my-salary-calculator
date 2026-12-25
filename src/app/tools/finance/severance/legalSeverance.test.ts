@@ -110,7 +110,8 @@ describe("기본값 (페이지 첫 화면·서버 렌더)", () => {
     annualBonus: 0,
     annualLeavePay: 0,
   };
-  const originalTz = process.env.TZ;
+  // process.env.TZ 가 비어 있던 PC 에서 undefined 를 다시 넣으면 "undefined" 라는 시간대(UTC)가 남는다 — 실제 이름으로 되돌린다
+  const originalTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   afterEach(() => {
     process.env.TZ = originalTz;
   });
@@ -125,10 +126,13 @@ describe("기본값 (페이지 첫 화면·서버 렌더)", () => {
   });
 
   it("빌드 서버(UTC)와 브라우저(KST·미국) 시간대에서 결과가 같다 — 하이드레이션 불일치 방지", () => {
+    const offsets: number[] = [];
     const results = ["UTC", "Asia/Seoul", "America/Los_Angeles"].map((tz) => {
       process.env.TZ = tz;
+      offsets.push(new Date("2026-01-01T00:00:00Z").getTimezoneOffset());
       return calcLegalSeveranceResult(defaults);
     });
+    expect(offsets).toEqual([0, -540, 480]); // 시간대가 실제로 바뀐 채 계산했다
     expect(results[1]).toEqual(results[0]);
     expect(results[2]).toEqual(results[0]);
   });

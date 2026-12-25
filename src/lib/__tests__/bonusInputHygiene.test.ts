@@ -4,16 +4,14 @@
 // '-5000' 이 '-2,500만원' 으로 찍혔다. 금액·비율·주식 수 칸은 모두 allowNegative={false}.
 // '추가 세액공제' 슬라이더와 직접 입력 칸은 화면 읽기 프로그램이 이름을 읽을 수 있어야 한다(id+htmlFor 또는 aria-label).
 // 속성만 바꾸는 묶음이라 첫 화면 글자·배치는 그대로다.
-// 이 묶음이 맡은 11개 파일만 본다 — 다른 성과급 계산기는 그 파일을 맡은 묶음(N2-calc-09~13·16)이 들어온 뒤 목록을 넓힌다.
+// 2026-12-25: 회사별 성과급 계산기 전체(BONUS_CALCS)로 넓혔다. 삼성전자만 뺀다 — 글자 입력칸(type="text")이라
+// 빼기 기호를 자체 함수(sanitizeDecimalInput·formatNumberInput)가 지우고 구조가 다르다.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { BONUS_CALCS } from "@/data/bonusCalcHub";
 
-const SLUGS = [
-  "celltrion-bonus", "hd-hyundai-bonus", "hyundai-bonus", "hyundai-mobis-bonus", "hyundai-rotem-bonus",
-  "kakao-bonus", "kepco-bonus", "kia-bonus", "lg-chem-bonus", "lg-display-bonus", "lg-energy-bonus", "posco-bonus",
-  "samsung-biologics-bonus",
-] as const;
+const SLUGS = BONUS_CALCS.map((c) => c.slug).filter((slug) => slug !== "samsung-bonus");
 
 const read = (slug: string) => readFileSync(resolve(process.cwd(), `src/app/calc/${slug}/Client.tsx`), "utf8");
 
@@ -37,7 +35,11 @@ function insideLabel(src: string, at: number): boolean {
   return open > close && !/^<label htmlFor=/.test(before.slice(open));
 }
 
-describe("성과급 계산기 11종 입력 위생 (N2-calc-04)", () => {
+describe("성과급 계산기 입력 위생 (N2-calc-04)", () => {
+  it("삼성전자를 뺀 22종을 본다", () => {
+    expect(SLUGS).toHaveLength(22);
+  });
+
   for (const slug of SLUGS) {
     const src = read(slug);
 

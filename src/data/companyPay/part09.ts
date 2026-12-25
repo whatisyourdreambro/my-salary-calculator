@@ -87,6 +87,7 @@ export const companyPayPart09: CompanyPayPart = {
   },
   kbs: {
     checkedOn: "2026-12-25",
+    average: "2025년 임직원 1인 평균 보수는 1억 318만원입니다(KBS가 국회에 낸 자료).",
     points: [
       {
         title: "2025년 평균 1억318만원",
@@ -141,6 +142,7 @@ export const companyPayPart09: CompanyPayPart = {
   },
   "lotte-mart": {
     checkedOn: "2026-12-25",
+    average: "2025년 할인점 직원 평균 급여는 남성 6,793만원, 여성 3,751만원입니다(롯데쇼핑 사업보고서).",
     points: [
       {
         title: "신입 기본급은 최저임금의 185%",

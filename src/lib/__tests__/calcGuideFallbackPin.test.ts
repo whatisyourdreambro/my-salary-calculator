@@ -6,7 +6,7 @@
 //   끼면 202쪽의 카드 글 길이·줄 수가 모르는 사이에 바뀌어 광고가 움직인다. 그래서 바꾸려면 먼저 가드 폭 스윕
 //   (320~1440px)을 돌리고, 그 결과를 운영자에게 보인 뒤 이 고정값을 고친다. 주제별 카드로 바꾸는 진짜 수정
 //   (Part B, CALC_TO_GUIDES 보강)은 운영자 답을 받아 2월 구조 작업 때 한다. 새 가이드는 RELEASE_HOLDBACK_SLUGS 로 막는다.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { getRelatedGuides } from "@/lib/relatedGuides";
 import { getCalcRelatedGuideSlugs } from "@/lib/crossLink";
 import { getAllSlugs } from "@/lib/simpleCalculators";
@@ -44,6 +44,11 @@ const cardsFor = (slug: string) =>
 
 describe("간이 계산기 관련 가이드 자동 보충 고정 (lens-links-F04 Part A)", () => {
   const slugs = getAllSlugs();
+  // 202쪽 × 가이드 전체 정렬이라 무겁다(혼자 돌려도 몇 초) — 한 번만 계산해 두 시험이 같이 쓴다.
+  const cards = new Map<string, ReturnType<typeof cardsFor>>();
+  beforeAll(() => {
+    for (const slug of slugs) cards.set(slug, cardsFor(slug));
+  }, 60_000);
 
   it("계산기 202개 — 늘거나 줄면 이 고정과 스윕 범위를 다시 본다", () => {
     expect(slugs.length).toBe(202);
@@ -53,10 +58,10 @@ describe("간이 계산기 관련 가이드 자동 보충 고정 (lens-links-F04
     const drift: string[] = [];
     for (const slug of slugs) {
       const explicit = getCalcRelatedGuideSlugs(slug);
-      const filled = cardsFor(slug).map((g) => g.slug).filter((s) => !explicit.includes(s));
+      const filled = cards.get(slug)!.map((g) => g.slug).filter((s) => !explicit.includes(s));
       const expected = FALLBACK_ORDER.filter((s) => !explicit.includes(s)).slice(0, filled.length);
       if (JSON.stringify(filled) !== JSON.stringify(expected)) drift.push(`${slug}: ${filled.join(",")}`);
-      expect(cardsFor(slug)).toHaveLength(3);
+      expect(cards.get(slug), slug).toHaveLength(3);
     }
     expect(drift, "보충 카드가 바뀌었다 — 가드 스윕 후에만 이 고정을 고친다").toEqual([]);
   });
@@ -65,7 +70,7 @@ describe("간이 계산기 관련 가이드 자동 보충 고정 (lens-links-F04
     const seen = new Map<string, unknown>();
     for (const slug of slugs) {
       const explicit = getCalcRelatedGuideSlugs(slug);
-      for (const card of cardsFor(slug)) if (!explicit.includes(card.slug)) seen.set(card.slug, card);
+      for (const card of cards.get(slug)!) if (!explicit.includes(card.slug)) seen.set(card.slug, card);
     }
     expect([...seen.keys()].sort()).toEqual([...FALLBACK_ORDER].sort());
     for (const slug of FALLBACK_ORDER) {

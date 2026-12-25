@@ -137,6 +137,8 @@ describe("FavoritesButton — 서버 HTML 자리 = 하이드레이션 뒤 버튼
       const on = new Set(classTokens(favoritesButtonClassName(variant, true)));
       const off = new Set(classTokens(favoritesButtonClassName(variant, false)));
       const diff = [...on].filter((t) => !off.has(t)).concat([...off].filter((t) => !on.has(t)));
+      // labeled 은 켜짐/꺼짐 색이 실제로 다르다(비교할 것이 있다). icon 은 바깥 class 가 같고 별 색만 바뀐다
+      expect(diff.length > 0, variant).toBe(variant === "labeled");
       for (const token of diff) expect(token, `${variant}:${token}`).not.toMatch(SIZE_UTILITY);
       // 높이를 정하는 class 가 양쪽에 그대로 있다: py-2.5 + text-sm(줄 20px) + border 1px*2 = 42px / icon min-h-11 = 44px
       const must = variant === "labeled" ? ["inline-flex", "py-2.5", "text-sm", "border"] : ["min-h-11", "min-w-11", "p-2"];

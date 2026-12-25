@@ -47,6 +47,13 @@ const skeleton = (html: string) =>
     });
 
 describe("공무원 실수령액 계산기 — 광고 위 고정 높이", () => {
+  it("첫 <section 은 CalcResultAd 바로 다음부터다 — aboveAd() 가 광고 위 전부를 자른다는 전제", () => {
+    const src = readFileSync(resolve(process.cwd(), CLIENT), "utf8");
+    const adAt = src.indexOf("<CalcResultAd");
+    expect(adAt).toBeGreaterThan(-1);
+    expect(src.indexOf("<section")).toBeGreaterThan(adAt);
+  });
+
   const blocks = Object.fromEntries(KINDS.map((kind) => [kind, aboveAd(render(kind))]));
 
   it("다섯 직종 모두 행 4개·칸 수·결과 행 수가 같다", () => {
@@ -121,5 +128,5 @@ describe("계측 배선", () => {
     expect(src).not.toMatch(/import[^;]*useSearchParams|useSearchParams\(/);
     const all = [...walk(resolve(process.cwd(), "src"))].map((p) => readFileSync(p, "utf8")).join("\n");
     expect(all.split('calcType: "civil_servant_net_pay"').length - 1).toBe(1);
-  });
+  }, 30_000); // src 전체를 읽는다 — PC 가 바쁠 때 기본 5초를 넘을 수 있다
 });

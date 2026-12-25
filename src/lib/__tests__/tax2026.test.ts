@@ -390,6 +390,7 @@ describe("엔진 간 합치성", () => {
     // 2026-11-18 N2-lib-08 A 부터 두 엔진 모두 10원 미만 절사(floorTo10) — 원 단위까지 같다
     expect(a.nationalPension).toBe(b.pension);
     expect(a.healthInsurance).toBe(b.health);
+    expect(a.longTermCare).toBe(b.longTermCare);
     expect(a.employmentInsurance).toBe(b.employment);
   });
 });

@@ -19,15 +19,15 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const observed = vi.hoisted(() => ({ gross: [] as number[] }));
+const observed = vi.hoisted(() => ({ gross: [] as number[], rateYear: 2026 as 2026 | 2027 }));
 // 화면은 현행 요율 포인터(currentRates.ts)로 계산한다. 여기서 보는 것은 결과 줄의 모양과 2026 요율 값이라 요율을 2026 으로 고정한다 —
 // 포인터가 2027 로 바뀌어도 이 파일은 그대로 통과한다(CODE-04).
 vi.mock("@/lib/bonusTaxCalc", async () => {
   const actual = await vi.importActual<typeof import("@/lib/bonusTaxCalc")>("@/lib/bonusTaxCalc");
-  const { INSURANCE_RATES_2026 } = await vi.importActual<typeof import("@/lib/taxConstants2026")>("@/lib/taxConstants2026");
+  const { INSURANCE_RATES_BY_YEAR } = await vi.importActual<typeof import("@/config/currentRates")>("@/config/currentRates");
   return {
     ...actual,
-    calcBonusNet: (...[salary, bonus, creditRate, applyInsurance, rates = INSURANCE_RATES_2026]: Parameters<typeof actual.calcBonusNet>) => {
+    calcBonusNet: (...[salary, bonus, creditRate, applyInsurance, rates = INSURANCE_RATES_BY_YEAR[observed.rateYear]]: Parameters<typeof actual.calcBonusNet>) => {
       observed.gross.push(bonus);
       return actual.calcBonusNet(salary, bonus, creditRate, applyInsurance, rates);
     },
@@ -43,7 +43,7 @@ const CLIENT = "src/app/calc/hyundai-mobis-bonus/Client.tsx";
 const text = (html: string) => norm(html.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&"));
 
 describe("계산기 기본값 = 2026 임단협 타결 (버튼 수 그대로)", () => {
-  beforeEach(() => { observed.gross = []; });
+  beforeEach(() => { observed.gross = []; observed.rateYear = 2026; });
 
   it("첫 화면: 2026 타결 칩이 기본 선택이고 세전 합계는 3,656만원(기본급 500만·주가 35.7만 = 11/30 지급일 종가)", () => {
     const html = renderToStaticMarkup(createElement(MobisClient));
@@ -67,6 +67,17 @@ describe("계산기 기본값 = 2026 임단협 타결 (버튼 수 그대로)", (
     expect(tight).toContain("2,409만원3,656만원 − 공제 1,246만원 (34.1%)");
     expect(tight).not.toContain("세전 3,656만원 − 공제");
     expect(tight).not.toContain("실효");
+  });
+
+  // 이 줄은 CalcResultAd 바로 위다. 위 시험을 2026 요율로 고정했으므로, 요율을 2027 로 바꿀 때 줄이 길어지는지는 여기서 본다.
+  it("2027 요율로 계산해도 세후 아래 줄이 길어지지 않는다(길어지면 광고가 내려갈 수 있다)", () => {
+    const line = () => /[\d,억 ]+만원 − 공제 [\d,억 ]+만원 \([\d.]+%\)/.exec(norm(renderToStaticMarkup(createElement(MobisClient)).replace(/<[^>]+>/g, "")))![0];
+    const now = line();
+    observed.rateYear = 2027;
+    const next = line();
+    expect(now).toContain("(34.1%)");
+    expect(next).not.toBe(now); // 요율이 실제로 바뀌어 계산됐다
+    expect(next.length, next).toBeLessThanOrEqual(now.length);
   });
 
   it("2026 칩 설명·직접 입력 초기값은 보도·공시 값(400% · 1,320만 · 8주 · 복지포인트 50만)", () => {

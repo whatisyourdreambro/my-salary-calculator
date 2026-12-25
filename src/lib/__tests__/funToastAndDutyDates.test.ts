@@ -26,9 +26,11 @@ describe("당직 추첨기 날짜 중복 제거 (components-b06-F04)", () => {
     const src = readSrc("src/components/WeekendDutyGame.tsx");
     const line = "const parseDates  = (s: string) => [...new Set(s.split(/[\\n,]/).map(d => d.trim()).filter(Boolean))];";
     expect(src).toContain(line);
-    expect(src).toContain("const parsePeople = (s: string) => s.split(/[\\n,]/).map(p => p.trim()).filter(Boolean);");
-    // 같은 식을 그대로 돌려 본다: '11/23, 11/30\n11/23' -> ['11/23', '11/30']
-    const parseDates = (s: string) => [...new Set(s.split(/[\n,]/).map(d => d.trim()).filter(Boolean))];
-    expect(parseDates("11/23, 11/30\n11/23")).toEqual(["11/23", "11/30"]);
+    const peopleLine = "const parsePeople = (s: string) => s.split(/[\\n,]/).map(p => p.trim()).filter(Boolean);";
+    expect(src).toContain(peopleLine);
+    // 컴포넌트에 있는 것으로 확인한 그 줄의 식을 꺼내 돌려 본다(복사본이 아님)
+    const run = (code: string, input: string) => new Function("s", `return ${code.slice(code.indexOf("=> ") + 3)}`)(input) as string[];
+    expect(run(line, "11/23, 11/30\n11/23")).toEqual(["11/23", "11/30"]);
+    expect(run(peopleLine, "김민수, 이영희\n김민수,")).toEqual(["김민수", "이영희", "김민수"]); // 동명이인은 남긴다
   });
 });

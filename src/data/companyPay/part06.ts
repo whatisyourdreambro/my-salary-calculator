@@ -3,6 +3,7 @@ import type { CompanyPayPart } from "./types";
 export const companyPayPart06: CompanyPayPart = {
   "sk-cc": {
     checkedOn: "2026-12-25",
+    average: "평균 급여는 SK㈜ 공시에 합쳐 실립니다. SK㈜의 2025년 1인 평균은 지주 인력까지 합쳐 1억 2,100만원입니다.",
     points: [
       {
         title: "SK㈜ 공시에 함께 잡히는 평균",
@@ -220,6 +221,7 @@ export const companyPayPart06: CompanyPayPart = {
   },
   etri: {
     checkedOn: "2026-12-25",
+    average: "일반정규직 1인 평균 보수는 2022년 1억 1,709만원입니다(알리오). 2024년 1월 공공기관 지정에서 풀렸습니다.",
     points: [
       {
         title: "알리오에 공시된 평균 보수",

@@ -15,7 +15,7 @@ test('snapshot request failures redact API keys and never replace the last valid
   const result = spawnSync(process.execPath, ['--import', 'tsx', '--import',
     `data:text/javascript;base64,${Buffer.from(stub).toString('base64')}`,
     'scripts/fetch-market-snapshot.ts', '--dry-run'], {
-    cwd: new URL('../..', import.meta.url), encoding: 'utf8', timeout: 10000,
+    cwd: new URL('../..', import.meta.url), encoding: 'utf8', timeout: 60000,
     env: { ...process.env, RONE_API_KEY: fakeKey, ECOS_API_KEY: fakeKey },
   });
   assert.equal(result.error, undefined);

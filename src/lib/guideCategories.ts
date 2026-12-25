@@ -53,7 +53,7 @@ export const GUIDE_CATEGORY_HUBS: GuideCategoryHub[] = [
     related: [
       { href: "/home-loan", label: "주택담보대출 계산기" },
       { href: "/calc/jeonse-loan", label: "전세대출 계산기" },
-      { href: "/calc/housing-subscription", label: "주택청약 가점 계산기" },
+      { href: "/calc/housing-subscription", label: "주택청약 공제 계산기" },
     ],
   },
   {

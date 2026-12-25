@@ -66,7 +66,10 @@ describe("b03-F01 (f6aa59ce9) 비상장 임원 성과급 한도 — 2026 법인�
     expect(g.description).toContain("초과 3억 법인세 6,000만 추가");
     expect(all(g.slug)).not.toContain("법인세 24%");
     expect(all(g.slug)).not.toContain("7,200만");
-    expect((300_000_000 * 20) / 100).toBe(60_000_000); // 2억 초과 200억 이하 구간 20%(법인세법 제55조, 2026년 이후 시작 사업연도)
+    // 본문의 초과액 × 20% = 본문의 추가 법인세 — 2억 초과 200억 이하 구간 20%(법인세법 제55조, 2026년 이후 시작 사업연도)
+    const line = /한도 초과 (\d+)억: 손금 불산입 → 법인세 ([\d,]+)만 추가/.exec(g.content);
+    expect(line, "초과액·추가 법인세 줄").not.toBeNull();
+    expect(Number(line![1]) * 10_000 * 0.2).toBe(Number(line![2].replace(/,/g, "")));
   });
 });
 

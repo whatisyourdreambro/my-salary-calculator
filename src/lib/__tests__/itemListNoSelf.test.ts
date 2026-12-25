@@ -33,6 +33,8 @@ describe("상장사 랭킹 ItemList — 자기참조 ListItem 0건 (RT-09)", () 
   it("대상 페이지가 실제로 존재한다 (업종 랭킹 + 지표 랭킹 3종)", () => {
     expect(industryRankings.length).toBeGreaterThan(20);
     expect(pages.length).toBe(industryRankings.length + 3);
+    // 자체 페이지가 있는 행이 없으면 아래 반복 검사가 빈 목록만 돈다 (2026-12-25 합계 420여 개)
+    expect(pages.flatMap(({ rows }) => rankingItemListItems(rows.slice(0, 50))).length).toBeGreaterThan(200);
   });
 
   it.each(pages)("$path — ListItem url 이 canonical 과 같은 경우 0", ({ path, rows }) => {

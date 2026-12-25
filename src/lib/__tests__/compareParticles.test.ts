@@ -113,10 +113,11 @@ const PLACEHOLDER = /은\(는\)|이\(가\)|과\(와\)|와\(과\)|을\(를\)|\(�
 describe("비교 페이지 413쌍 — 회사명·업종명 뒤 조사", () => {
   const pairs = getComparePairs();
 
-  it("메타 설명·본문·FAQ(JSON-LD 포함)에 받침 불일치·병기 자리표시가 0건", async () => {
+  it("메타 설명·본문·FAQ(JSON-LD 포함)에 받침 불일치·병기 자리표시·'만원로' 가 0건", async () => {
     expect(pairs.length).toBeGreaterThanOrEqual(400);
     const mismatches: string[] = [];
     const placeholders: string[] = [];
+    const amountParticles: string[] = [];
     let checkedSites = 0;
     for (const p of pairs) {
       const a = companyRepository.getById(p.aId)!;
@@ -133,12 +134,16 @@ describe("비교 페이지 413쌍 — 회사명·업종명 뒤 조사", () => {
       const found = particleMismatches(text, names);
       mismatches.push(...found.map((f) => `${p.slug}: ${f}`));
       if (PLACEHOLDER.test(text)) placeholders.push(`${p.slug}: ${text.match(new RegExp(`.{0,20}(${PLACEHOLDER.source}).{0,10}`))?.[0]}`);
+      const amount = text.match(/.{0,20}((만원|억원)로|억로(?![가-힣])).{0,10}/);
+      if (amount) amountParticles.push(`${p.slug}: ${amount[0]}`);
       checkedSites += names.reduce((n, name) => n + (text.match(new RegExp(`${escapeRe(name)}(\\([^()]*\\))?[은는이가과와을를](?=[\\s.,?!'"·)]|$)`, "g"))?.length ?? 0), 0);
     }
     // 템플릿이 실제로 이름 뒤 조사를 만들어 냈는지(검사 공회전 방지) — 쌍당 수십 곳
     expect(checkedSites).toBeGreaterThan(pairs.length * 20);
     expect(mismatches.slice(0, 20)).toEqual([]);
     expect(placeholders.slice(0, 20)).toEqual([]);
+    // 금액 뒤 조사 — '만원로' 대신 '만원으로'
+    expect(amountParticles.slice(0, 20)).toEqual([]);
   }, 120_000);
 
   it("메타 설명의 1억 이상 신입 금액은 억 단위 — '18,700만원' 같은 5자리 만원 표기 0건", async () => {
@@ -152,15 +157,5 @@ describe("비교 페이지 413쌍 — 회사명·업종명 뒤 조사", () => {
     }
     expect(bad).toEqual([]);
     expect(eokCount).toBeGreaterThan(0);
-  });
-
-  it("본문 금액 뒤 조사 — '만원로' 대신 '만원으로'", async () => {
-    const p = pairs[0];
-    const html = renderToStaticMarkup(
-      await ComparePage({
-        params: Promise.resolve({ slug: p.slug }),
-      }),
-    );
-    expect(toText(html)).not.toMatch(/만원로|억원로/);
   });
 });

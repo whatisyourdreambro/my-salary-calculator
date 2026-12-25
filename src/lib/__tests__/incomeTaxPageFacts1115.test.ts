@@ -19,7 +19,8 @@ describe("/income-tax-2026 기타소득자 신고 기준", () => {
 
   it("새 줄은 옛 줄과 한글 음절 수가 같고 가운뎃점 하나가 빠진다(폭 하한 가드)", () => {
     const before = "강연료·원고료 등 연 300만원 초과";
-    const after = "강연료 등 소득금액 300만원 초과";
+    // 지금 줄은 화면 소스에서 읽는다
+    const after = /<li><strong>기타소득자<\/strong>: (.*?)<\/li>/.exec(src)?.[1] ?? "";
     expect(hangul(after)).toBe(hangul(before));
     expect([...after].length).toBe([...before].length - 1);
     expect(after.split(" ").length).toBe(before.split(" ").length);

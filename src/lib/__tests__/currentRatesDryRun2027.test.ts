@@ -160,7 +160,7 @@ describe("1/1 전환 리허설 — 포인터 2027", () => {
     expect(html).not.toContain("국민연금 4.75%");
     const meta = await salaryMetadata({ params: Promise.resolve(params) });
     expect(titleOf(meta.title)).toBe(`연봉 5,000만원 실수령액 월 ${net}만원 (2027 세후 월급) | 머니샐러리`);
-  });
+  }, 30_000); // 보통 1.3~2.8초 — PC 가 바쁠 때 기본 5초를 넘긴 적이 있다(2026-12-25). 검사 내용은 그대로
 
   it("홈 FAQ — 2027 요율 문장과 2027 예시 금액", () => {
     const faq = JSON.stringify(HOME_FAQ_ITEMS);

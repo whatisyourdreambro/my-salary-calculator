@@ -88,6 +88,7 @@ describe("2026 police/fire table handoff", () => {
     expect(store.getItem("other")).toBe("keep");
   });
   it("expires exactly at ten minutes", () => {
+    expect(ttl).toBe(600_000);
     const store = storage();
     writeCivilPayHandoff(selection, selection.source, store, now);
     expect(consumeCivilPayHandoff(store, now + ttl - 1).status).toBe("accepted");

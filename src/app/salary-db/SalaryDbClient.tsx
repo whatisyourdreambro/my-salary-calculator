@@ -326,7 +326,7 @@ export default function SalaryDbClient({
 
  <div className="mt-5 pt-4 border-t border-border flex justify-between items-center text-sm font-bold text-primary group-hover:text-electric transition-colors">
  <span className="inline-flex items-center gap-1">
- <span className="hidden sm:inline">직급별 연봉·복지·리뷰</span>
+ <span className="hidden sm:inline">직급별 연봉·복지</span>
  <span className="sm:hidden">상세 리포트</span>
  </span>
  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

@@ -14,8 +14,11 @@
 //       주간 health-check 가 프로덕션 /table/2026/annual 의 data-season-key 를 오늘 키와 대조.
 //
 // ★ 경계(KST 자정 기준):  ~9/25 SEP(추석) | 9/26~11/30 OCT(연말정산 예열) | 12/1~ DEC(마감)
-// ★ JAN 은 자동 선택하지 않는다 — 1/2 전 사람 확인 2건(공무원 2027 봉급표 확정 여부·간소화
-//   오픈일) 후 SEASON_KEY_OVERRIDE = "JAN" 으로 수동 전환. 긴급 되돌림도 같은 상수로.
+// ★ JAN 은 자동 선택하지 않는다 — 사람 확인 2건 뒤 1/2(KST) 이후 빌드에서
+//   SEASON_KEY_OVERRIDE = "JAN" 으로 수동 전환. 긴급 되돌림도 같은 상수로.
+//   ① 간소화 개통일: 2027-01-15(금) 확인 (국세청 2026-12-16 안내,
+//      https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780)
+//   ② 공무원 2027 봉급표: 공포됐는지 전환하는 날 확인.
 // ★ scripts/season-key.mjs 에 같은 날짜표가 중복돼 있다(헬스체크는 TS 를 import 못함) —
 //   seasonKey.test.ts 의 일별 스윕이 두 파일의 일치를 강제하므로 여기 바꾸면 거기도 바꿀 것.
 

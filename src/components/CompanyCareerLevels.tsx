@@ -10,6 +10,7 @@
 // ⚠️ 안내문·출처 박스는 회사별 분기 — 삼성전자 전용 내용(CL 정의·임금협약·OPI/TAI)이
 //    다른 회사 페이지에 노출되지 않도록 company.id 로 분기한다.
 
+import { Fragment } from "react";
 import type { CompanyProfile } from "@/types/company";
 
 interface Props {
@@ -24,21 +25,19 @@ export default function CompanyCareerLevels({ company }: Props) {
   const isHynix = company.id === "sk-hynix";
 
   // 산정 기준 괴리 감지 — 상단 요약(신입 영끌: 기본급+평균 인센티브 추정)과
-  // 이 표의 신입 단계(보도·공시 초봉 기준)가 10% 넘게 다르면 기준 차이를 명시.
-  // 삼성전자·SK하이닉스는 2026-12-25 에 두 값을 맞춰 이 안내가 나오지 않는다.
+  // 이 표의 신입 단계(보도·공시 초봉 기준)가 모두 10% 넘게 다르면 기준 차이를 명시.
+  // 신입 줄이 여럿이면(삼성전자 CL1 고졸·CL2 대졸) 하나라도 맞으면 된다 — 2026-12-25 에 두 값을 맞춘
+  // 삼성전자·SK하이닉스는 이 안내가 나오지 않는다.
   // 수치는 그대로 두고 라벨만 붙인다 — 랭킹·비교에는 요약 기준값 하나만 쓰인다.
   const entryTotalWon =
     company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0);
+  const entryStepTotals = company.careerLevels
+    .flatMap((g) => g.steps)
+    .flatMap((s) => (typeof s.totalManwon === "number" && s.description?.includes("신입") ? [s.totalManwon * 10000] : []));
   const hasBasisGap =
     entryTotalWon > 0 &&
-    company.careerLevels
-      .flatMap((g) => g.steps)
-      .some(
-        (s) =>
-          typeof s.totalManwon === "number" &&
-          s.description?.includes("신입") &&
-          Math.abs(s.totalManwon * 10000 - entryTotalWon) / entryTotalWon > 0.1
-      );
+    entryStepTotals.length > 0 &&
+    entryStepTotals.every((total) => Math.abs(total - entryTotalWon) / entryTotalWon > 0.1);
 
   return (
     <section className="page-width py-12" aria-labelledby="career-levels-heading">
@@ -132,41 +131,51 @@ export default function CompanyCareerLevels({ company }: Props) {
                     <th className="py-3 pr-4 font-bold text-faint text-xs uppercase tracking-wider text-right">
                       영끌(평균)
                     </th>
-                    <th className="py-3 font-bold text-faint text-xs uppercase tracking-wider hidden sm:table-cell">
+                    <th className="py-3 font-bold text-faint text-xs uppercase tracking-wider hidden md:table-cell">
                       설명
                     </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {group.steps.map((step) => (
+                  {group.steps.map((step) => {
+                    // 아래에 설명 줄이 붙는 좁은 화면에서는 금액과 설명이 한 묶음으로 보이게 아래 여백을 줄인다
+                    const pad = step.description ? "pt-3 pb-1 md:pb-3" : "py-3";
+                    return (
+                    <Fragment key={step.label}>
                     <tr
-                      key={step.label}
-                      className="border-b border-canvas-deep/60 last:border-0 align-top"
+                      className={`border-canvas-deep/60 align-top md:border-b md:last:border-0${step.description ? "" : " border-b last:border-0"}`}
                     >
-                      <td className="py-3 pr-4 font-bold whitespace-nowrap">
+                      <td className={`${pad} pr-2 font-bold sm:pr-4 sm:whitespace-nowrap`}>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span>{step.label}</span>
+                          <span className="whitespace-nowrap">{step.label}</span>
                           {step.isCapReached && (
                             <span className="inline-flex items-center rounded-full bg-orange-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-600">
                               CAP
                             </span>
                           )}
                         </div>
-                        <div className="sm:hidden mt-1 text-xs text-faint font-normal leading-relaxed">
-                          {step.description}
-                        </div>
                       </td>
-                      <td className="py-3 pr-4 text-right tabular-nums font-semibold">
+                      <td className={`whitespace-nowrap ${pad} pr-2 text-right tabular-nums font-semibold sm:pr-4`}>
                         {typeof step.baseManwon === "number" ? fmt(step.baseManwon) : "—"}
                       </td>
-                      <td className="py-3 pr-4 text-right tabular-nums font-bold text-primary">
+                      <td className={`whitespace-nowrap ${pad} text-right tabular-nums font-bold text-primary sm:pr-4`}>
                         {step.totalManwon ? fmt(step.totalManwon) : "—"}
                       </td>
-                      <td className="py-3 text-xs text-faint hidden sm:table-cell leading-relaxed">
+                      <td className="py-3 text-xs text-faint hidden md:table-cell leading-relaxed">
                         {step.description}
                       </td>
                     </tr>
-                  ))}
+                    {/* 휴대폰·좁은 화면: 설명은 금액 줄 아래에 표 너비로 — 첫 열에 넣으면 영끌 금액이 화면 밖으로 밀리거나 표가 아주 길어진다(2026-12-25) */}
+                    {step.description && (
+                      <tr className="border-b border-canvas-deep/60 last:border-0 md:hidden">
+                        <td colSpan={3} className="pb-3 text-xs text-faint leading-relaxed">
+                          {step.description}
+                        </td>
+                      </tr>
+                    )}
+                    </Fragment>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

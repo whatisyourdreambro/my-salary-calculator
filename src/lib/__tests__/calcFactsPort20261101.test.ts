@@ -67,6 +67,7 @@ describe("STR-02-d bmi-quick 판정 — 질병관리청 비만 단계(1단계 25
   it("공식 3행 교체는 같은 자릿수 숫자만 바꾼다 (광고 위 고정폭 공식 블록)", () => {
     const before = "25~29.9 비만 / 30 이상 고도비만";
     const after = "25~34.9 비만 / 35 이상 고도비만";
+    expect(calc("bmi-quick").formula).toContain(after);
     expect([...after].length).toBe([...before].length);
     expect(after.replace(/\d/g, "0")).toBe(before.replace(/\d/g, "0"));
   });
@@ -79,7 +80,9 @@ describe("STR-02-d bmi-quick 판정 — 질병관리청 비만 단계(1단계 25
 
   it("설명 교체는 원문에서 글자만 지운다 — 새 단어마다 원문 단어의 부분열, 순서 그대로 (GuideMid 위 문단)", () => {
     const before = "25~29.9 비만, 30 이상 고도비만으로 분류됩니다.".split(" ");
-    const after = "25 이상 비만으로 분류됩니다.".split(" ");
+    const now = "25 이상 비만으로 분류됩니다.";
+    expect(calc("bmi-quick").explanation).toContain(now);
+    const after = now.split(" ");
     const isSubsequence = (short: string, long: string) => {
       let i = 0;
       for (const c of long) if (c === short[i]) i++;
@@ -129,6 +132,7 @@ describe("STR-02-f dsr-quick 해설 — 낡은 스트레스 금리 범위(1~1.5%
   it("광고(GuideMid) 위 문구라 원문보다 짧다 — 한글·그 밖의 글자 수 모두 같거나 적음", () => {
     const before = "(미래 금리 상승 가정 1~1.5%p 상향 적용)";
     const after = "(금리 상승 가정 가산금리 적용)";
+    expect(calc("dsr-quick").explanation).toContain(after);
     const [hb, ob] = glyphCounts(before);
     const [ha, oa] = glyphCounts(after);
     expect(ha).toBeLessThanOrEqual(hb);
@@ -222,11 +226,14 @@ describe("STR-02-q b5d0048b0·39cb16538 결과 안내 — 정규직 요건 삭�
   });
 
   it("두 안내 모두 원문과 글자 수가 같다 (늘지 않음)", () => {
-    const pairs: Array<[string, string]> = [
-      ["근속 1년 이상 정규직 근로자 의무 지급. IRP 이전 시 절세 가능.", "근속 1년/주 15시간 이상이면 의무 지급. IRP 이전시 절세 가능."],
-      ["50세 이상·장애인은 각 구간 +30일(최대 270일).", "50세 이상·장애인은 1년부터 +30일(최대 270일)."],
+    const severanceNote = calc("severance-pay-quick").compute({ monthly: 3500000, years: 5 }).note;
+    const unemploymentNote = calc("unemployment-benefit").compute({ avgMonthly: 3000000, workMonths: 24 }).note;
+    const pairs: Array<[string, string, string | undefined]> = [
+      ["근속 1년 이상 정규직 근로자 의무 지급. IRP 이전 시 절세 가능.", "근속 1년/주 15시간 이상이면 의무 지급. IRP 이전시 절세 가능.", severanceNote],
+      ["50세 이상·장애인은 각 구간 +30일(최대 270일).", "50세 이상·장애인은 1년부터 +30일(최대 270일).", unemploymentNote],
     ];
-    for (const [before, after] of pairs) {
+    for (const [before, after, shown] of pairs) {
+      expect(shown).toContain(after); // 견주는 글이 화면의 글이어야 한다
       expect([...after].length).toBe([...before].length);
       expect(glyphCounts(after)[0]).toBeLessThanOrEqual(glyphCounts(before)[0]);
     }

@@ -16,7 +16,6 @@ type AppLdField = { builder: string; route: string | null; value: string | null 
 
 const OWN_DATE_SOURCE: Readonly<Record<string, string>> = {
   "/calc/sk-hynix-bonus": "dateModified: LAST_UPDATED,",
-  "/calc/offer-compare": 'dateModified: "2026-11-01",',
 };
 
 const CALC = join(process.cwd(), "src", "app", "calc");

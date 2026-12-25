@@ -2,31 +2,33 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { FINANCIAL_DATA_KEY, isStoredFinancialData } from "@/lib/storedFinancialData";
+import { FINANCIAL_DATA_KEY, isStoredDashboardData } from "@/lib/storedFinancialData";
 
-describe("isStoredFinancialData", () => {
-  it("accepts an object whose sections are each undefined or an object", () => {
-    expect(isStoredFinancialData({ lastUpdated: "2026-09-25T00:00:00.000Z" })).toBe(true);
-    expect(isStoredFinancialData({
+const lastUpdated = "2026-09-25T00:00:00.000Z";
+
+describe("isStoredDashboardData", () => {
+  it("accepts an object whose sections are each undefined or complete", () => {
+    expect(isStoredDashboardData({ lastUpdated })).toBe(true);
+    expect(isStoredDashboardData({
       salary: { annualSalary: 50_000_000, monthlyNet: 3_500_000 },
-      severance: { estimatedAmount: 1 },
+      severance: { estimatedSeverancePay: 1 },
       rank: { rank: 30 },
-      futureSalary: { finalSalary: 1 },
-      homeLoan: { anything: true },
-      lastUpdated: "x",
+      futureSalary: { finalSalary: 1, years: 10 },
+      homeLoan: { monthlyPayment: 1 },
+      lastUpdated,
     })).toBe(true);
   });
 
   it("rejects non-objects, arrays and null", () => {
     for (const value of [null, undefined, 0, "text", true, [], [{ salary: {} }]]) {
-      expect(isStoredFinancialData(value), JSON.stringify(value)).toBe(false);
+      expect(isStoredDashboardData(value), JSON.stringify(value)).toBe(false);
     }
   });
 
   it("rejects a section that is not a plain object", () => {
     for (const key of ["salary", "severance", "rank", "futureSalary"]) {
       for (const bad of [null, 1, "x", [], true]) {
-        expect(isStoredFinancialData({ [key]: bad }), `${key}=${JSON.stringify(bad)}`).toBe(false);
+        expect(isStoredDashboardData({ [key]: bad, lastUpdated }), `${key}=${JSON.stringify(bad)}`).toBe(false);
       }
     }
   });

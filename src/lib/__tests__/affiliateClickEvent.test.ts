@@ -1,6 +1,6 @@
 // 제휴 오퍼 클릭·노출 계측 회귀 가드 (2026-09-25, 감사 승인 항목 4 — GA4 계측 수리 (c))
 //
-// 배경: GA4 28일 affiliate_impression 2,232건(nice-zikimi-01·allcredit-01)에 affiliate_click 1건.
+// 배경: GA4 에서 노출(affiliate_impression)에 견줘 클릭(affiliate_click)이 거의 잡히지 않았다.
 // 등록된 'position'(제휴 배치) 측정기준은 전부 (not set) 이었고, 가운데 버튼 새 탭 열기는 click 이
 // 발생하지 않아 집계에서 빠졌다. 새 탭 이동이라 GA4 배치 큐 대기 중 유실을 줄이도록 beacon 을 명시한다.
 // 오퍼 URL·rel·target 은 절대 바꾸지 않는다(LinkPrice u_id 추적) — 아래 SSR 가드.

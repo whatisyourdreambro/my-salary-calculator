@@ -23,6 +23,7 @@ describe("/earned-income-credit — 2026년 소득분 신청 시기 (SEASONB ide
     const ads = [...src.matchAll(/<(HomeTopAd|InArticleAd|CalcResultAd|GuideMidAd|MultiplexAd|CoupangBanner|OfferSlot)\b/g)].map((m) => m.index ?? Infinity);
     const faq = src.indexOf("{FAQ_LIST.map(");
     expect(faq).toBeGreaterThan(-1);
+    expect(ads.length).toBeGreaterThanOrEqual(5);
     for (const a of ads) expect(a).toBeLessThan(faq);
   });
 

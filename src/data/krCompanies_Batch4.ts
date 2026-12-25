@@ -274,7 +274,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "office", description: "스케줄 근무" } },
  benefits: [{ category: "lifestyle", title: "항공권", description: "직계가족 90% 할인 (ZED)", value: 15000000 }, { category: "financial", title: "학자금", description: "자녀 학자금", value: 10000000 }],
- culture: { score: 8.6, keywords: ["항공권", "군대", "여행"], pros: ["최강 복지: 항공권 할인 (ZED)", "해외 여행 기회", "대기업 안정성"], cons: ["군대식 문화", "승진 적체", "스케줄 근무 피로"] },
+ culture: { score: 8.6, keywords: ["항공권", "여행"], pros: ["최강 복지: 항공권 할인 (ZED)", "해외 여행 기회", "대기업 안정성"], cons: ["위계적 문화", "승진 적체", "스케줄 근무 피로"] },
  lastUpdated: "2025-11-23",
  },
  {

@@ -15,7 +15,8 @@ afterEach(() => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
-describe('bounded static export head reader', () => {
+// Writes files of 2MB and more to the temp folder: over 5 seconds on a busy Windows PC (measured 2026-12-25).
+describe('bounded static export head reader', { timeout: 30_000 }, () => {
   it('reads at most one chunk when a small head precedes megabytes of Flight/body data', () => {
     const result = readStaticExportHead(file('<html><head><meta property="og:image" content="/api/og?title=real"></head><body>' + 'x'.repeat(2 * 1024 * 1024)));
     expect(result.bytesRead).toBe(STATIC_HEAD_CHUNK_BYTES); expect(result.metaTags).toHaveLength(1);
@@ -55,7 +56,7 @@ describe('bounded static export head reader', () => {
 
 // SEC-08: JSON-LD images (Article.image) are prebuilt OG cards too, so the build reads
 // structured data from the whole exported document, head and body.
-describe('static export JSON-LD reader', () => {
+describe('static export JSON-LD reader', { timeout: 30_000 }, () => {
   const article = (title: string) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article',
     image: `https://www.moneysalary.com/api/og?type=guide&title=${encodeURIComponent(title)}` }).replace(/</g, '\\u003c');
   it('parses JsonLd blocks in the head and after megabytes of body, with any case and quoting', () => {

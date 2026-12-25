@@ -23,5 +23,11 @@ describe("(3) 위젯 CTA 다크 모드 대비", () => {
     const html = await (await (await load()).GET()).text();
     expect(html).toContain(RULE);
     expect(html).toMatch(/\.cta \{[^}]*color: #fff;/);
+    // 우선순위가 같은 규칙이라 뒤에 와야 이긴다
+    expect(html.indexOf(RULE)).toBeGreaterThan(html.search(/\.cta \{[^}]*color: #fff;/));
+    // 위 대비 계산에 쓴 강조색이 이 문서의 다크 모드 버튼 배경과 같다
+    expect(html).toMatch(/\.cta \{[^}]*background: var\(--accent\);/);
+    const dark = html.slice(html.indexOf("@media (prefers-color-scheme: dark)"));
+    expect(/--accent: (#[0-9a-f]{6});/.exec(dark)?.[1]).toBe("#5b8bff");
   });
 });

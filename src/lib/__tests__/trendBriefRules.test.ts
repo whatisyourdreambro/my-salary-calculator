@@ -8,7 +8,16 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// 이 파일은 '결정 전 값 고지' 장치를 본다. 고용보험 2027 요율이 공포돼 상태가 confirmed 로 바뀐 뒤에도 계속 검사하도록
+// 이 파일에서만 '결정 전'으로 둔다(실제 상태는 trendBriefImpacts.test.ts 가 본다). impactTable 이 결과를 캐시하고
+// 픽스처(unannounced-facts, base 2027)도 같은 상태를 쓰므로 시험 하나 안에서 바꾸면 늦다.
+vi.mock("@/lib/taxConstants2027", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/taxConstants2027")>();
+  return { ...real, INSURANCE_RATES_2027_STATUS: { ...real.INSURANCE_RATES_2027_STATUS, EMPLOYMENT_INSURANCE: "provisional" as const } };
+});
+
 import { koGuides } from "@/lib/guidesContent";
 import {
   GUIDESPEC_FORBIDDEN,
@@ -131,7 +140,7 @@ describe("critic fix 2026-09-26 — 출처 전체 유사도 · 레이더 후보 
     const noBase = { ...params };
     delete noBase.base;
     expect(impactTable("insurance-rate-change", noBase).provisional).toEqual([]);
-    // 2027 장기요양 비율은 2026-10-30 장기요양위원회 의결로 확정 — 아직 결정 전인 2027 요율은 고용보험뿐이다.
+    // 2027 장기요양 비율은 2026-10-30 장기요양위원회 의결로 확정 — 2026-12-25 에 결정 전인 2027 요율은 고용보험뿐이다.
     // 출처 요율(override)로 고용보험을 덮으면 2027 바탕이어도 결정 전 항목이 없다.
     expect(impactTable("insurance-rate-change", { ...params, base: "2027" }).provisional).toEqual([]);
     const y27 = { ...FX.good, impact: { ...FX.good.impact, table: { ...FX.good.impact.table, params: { ...params, base: "2027", override: {} } } } } as TrendBriefDraft;
@@ -311,9 +320,12 @@ describe("드리프트 가드", () => {
     const block = spec.slice(spec.indexOf("const FORBIDDEN"), spec.indexOf("const ALLOW_TAGS"));
     const ids = [...block.matchAll(/\bid:\s*"([^"]+)"/g)].map((m) => m[1]);
     expect(GUIDESPEC_FORBIDDEN.map((p) => p.id)).toEqual(ids);
-    const literals = [...block.matchAll(/\bre:\s*\/((?:\\.|[^/\\\n])+)\/g/g)].map((m) => m[1]);
-    const mine = GUIDESPEC_FORBIDDEN.map((p) => p.re.source);
-    for (const src of literals) expect(mine, src).toContain(src);
+    // id 마다 바로 뒤의 정규식을 짝지어 비교한다 — 리터럴과 new RegExp("…", "g") 둘 다 (하나라도 못 읽으면 개수가 달라 실패)
+    const specSources = [...block.matchAll(/\bre:\s*(?:\/((?:\\.|[^/\\\n])+)\/g|new RegExp\(("(?:\\.|[^"\\\n])*"), "g"\))/g)].map(
+      (m) => m[1] ?? new RegExp(JSON.parse(m[2]) as string, "g").source,
+    );
+    expect(GUIDESPEC_FORBIDDEN.map((p) => [p.id, p.re.source, p.re.flags])).toEqual(ids.map((id, i) => [id, specSources[i], "g"]));
+    expect(specSources).toHaveLength(ids.length);
   });
 
   it("daily.mjs 의 한도·달력·해시·상수 읽기가 rules.ts·types.ts 와 같은 결과를 낸다", async () => {

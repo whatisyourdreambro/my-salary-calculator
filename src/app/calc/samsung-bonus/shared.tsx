@@ -10,6 +10,7 @@ import Link from "@/components/AppLink";
 import { ArrowRight } from "lucide-react";
 import { trackEvent, trackGuideCTAClick } from "@/lib/analytics";
 import { OfferSlot } from "@/components/affiliate/AffiliateSlot";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 // ────────────────────────────────────────────────────────────
 // 고정 정책 상수·세금 로직·사업부 데이터·풀 분배 — 순수 모듈 model.ts 로 이동
@@ -39,6 +40,10 @@ export type { Division, DivisionId, DivisionPoolRow } from "./model";
 
 export function fmtManwon(n: number) {
   return Math.round(n).toLocaleString("ko-KR") + "만원";
+}
+/** 읽기 쉬운 표기 — 72,685 → "7억 2,685만원" (결과 금액용) */
+export function fmtManwonKo(n: number) {
+  return formatManwonKorean(Math.round(n));
 }
 export function fmtManwonInt(n: number) {
   return Math.round(n).toLocaleString("ko-KR");

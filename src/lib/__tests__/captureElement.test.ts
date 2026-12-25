@@ -24,4 +24,15 @@ describe("result-image export clone safety", () => {
     expect(options.ignoreElements!(node("IFRAME"))).toBe(true);
     expect(excludeFromCapture(node("SPAN"))).toBe(false);
   });
+
+  it("the ad selector names every container that can hold a loaded ad", () => {
+    // 위 node() 는 선택자를 보지 않으므로, 어떤 선택자로 묻는지는 여기서 확인한다
+    const matches = vi.fn((selector: string) => selector.length === 0);
+    expect(excludeFromCapture({ tagName: "DIV", matches } as unknown as Element)).toBe(false);
+    const asked = matches.mock.calls[0][0].split(",").map((part) => part.trim());
+    for (const part of [
+      "[data-html2canvas-ignore]", ".adsbygoogle", ".google-auto-placed", ".adsbygoogle-noablate",
+      "[id^='google_ads_iframe']", "[id^='aswift_']",
+    ]) expect(asked, part).toContain(part);
+  });
 });

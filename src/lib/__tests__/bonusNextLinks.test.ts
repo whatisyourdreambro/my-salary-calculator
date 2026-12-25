@@ -6,7 +6,7 @@
 //   2) 배치(소스 스캔, jsdom 없음 — internalLinkModules.test.ts 와 같은 방식): 22쪽 page.tsx 에서
 //      <BonusNextLinks> 가 <CalcResultAd /> **아래** 에만 있고 광고는 여전히 정확히 1회.
 //      (2026-08-16 규칙: 새 UI 는 광고 아래 — 광고 위로 올라가면 여기서 잡힌다)
-//   삼성 4파일(page·shared·Client·taiData)은 9/21 이후 배치에서만 접촉 — 여기선 미삽입을 확인만 한다.
+//   삼성전자는 결과 아래 다음 단계를 Client 의 ResultNextLinks 가 맡는다 — 여기선 page.tsx 미삽입을 확인만 한다.
 
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -156,10 +156,11 @@ describe("성과급 22쪽 배치 — CalcResultAd 아래 1회", () => {
     expect(ls).toContain(IMPORT_LINE);
   });
 
-  it("삼성 성과급 page.tsx 는 무접촉 (9/21 이후 배치 전용)", () => {
+  it("삼성 성과급 page.tsx 에는 넣지 않는다 — 다음 단계는 Client 의 ResultNextLinks", () => {
     const src = read(`src/app/calc/${SAMSUNG}/page.tsx`);
     expect(src).not.toContain(PILL_OPEN);
     expect(src).not.toContain(IMPORT_LINE);
+    expect(read(`src/app/calc/${SAMSUNG}/Client.tsx`)).toContain("<ResultNextLinks");
   });
 
   it("BONUS_CALCS 밖의 일반 상여 계산기 3종에는 삽입하지 않는다", () => {

@@ -182,7 +182,8 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-6 leading-tight break-keep">
  {guide.title}
  </h1>
- <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm text-muted-foreground">
+ {/* 휴대폰은 날짜·분량·공유·즐겨찾기를 되도록 한 줄에 — 점은 빼고, 두 단추는 한 묶음이라 따로 떨어지지 않는다(2026-12-25) */}
+ <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-muted-foreground sm:gap-6">
  <div className="flex flex-wrap items-center justify-center gap-2">
  <Calendar className="w-4 h-4" />
  <span>발행 <time dateTime={guide.publishedDate}>{formatGuideDate(guide.publishedDate)}</time></span>
@@ -190,13 +191,14 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  <span>수정 <time dateTime={getGuideModifiedDate(guide)}>{formatGuideDate(getGuideModifiedDate(guide))}</time></span>
  )}
  </div>
- <div className="w-1 h-1 rounded-full bg-slate-300" />
+ <div className="hidden w-1 h-1 rounded-full bg-slate-300 sm:block" />
  <div className="flex items-center gap-2">
  <Clock className="w-4 h-4" />
  <span>{readingTime}분 분량</span>
  </div>
- <div className="w-1 h-1 rounded-full bg-slate-300" />
+ <div className="hidden w-1 h-1 rounded-full bg-slate-300 sm:block" />
  {/* 상단 컴팩트 공유 — 본문 하단 ShareButtons(대표)와 별개 보조 UI */}
+ <div className="flex items-center gap-2 sm:contents">
  <ShareButtons
  variant="compact"
  title={guide.title}
@@ -207,6 +209,7 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  path={`/guides/${guide.slug}`}
  title={guide.title}
  />
+ </div>
  </div>
  </div>
  </div>

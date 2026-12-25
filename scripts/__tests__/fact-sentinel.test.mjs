@@ -34,7 +34,8 @@ const REPO = join(HERE, "..", "..");
 const TODAY = "2026-09-26";
 const FAKE_KEY = "FAKEKEYFORTESTS12345";
 
-const tmp = (p) => mkdtempSync(join(tmpdir(), `sentinel-${p}-`));
+const TMP = mkdtempSync(join(tmpdir(), "sentinel-test-"));
+const tmp = (p) => mkdtempSync(join(TMP, `${p}-`));
 const fx = (name) => readFileSync(join(FX, name), "utf8");
 const factsJson = () => JSON.parse(readFileSync(join(SENTINEL, "facts.json"), "utf8"));
 const slotsJson = () => JSON.parse(readFileSync(join(SENTINEL, "refresh-slots.json"), "utf8"));
@@ -464,6 +465,7 @@ test("종료 코드 1: 설정 오류·정본 파싱 오류·잘못된 옵션", (
   assert.match(b.stderr, /정본 파싱 실패: src\/config\/minimumWage\.ts/);
   const c = spawnSync(process.execPath, [RUN, "--fixtures", "--live"], { encoding: "utf8" });
   assert.equal(c.status, 1);
+  assert.match(c.stderr, /--fixtures 와 --live 는 함께 쓸 수 없음/);
 });
 
 test("보고서 스키마: JSON 필드·마크다운(한국어·file:line)", async () => {
@@ -502,9 +504,10 @@ test("담당 힌트: --owners 목록 파일(guides·oct)", async () => {
   const code = await main(["--fixtures", "--today", TODAY, "--out", out, "--owners", g, o], { stdout: () => {}, stderr: () => {} });
   assert.equal(code, 0);
   const json = JSON.parse(readFileSync(join(out, `sentinel-${TODAY}.json`), "utf8"));
-  assert.ok(json.findings.filter((f) => f.file === "src/lib/guides/fixture-guides.ts").every((f) => f.owner === "guides-workflow"));
-  assert.ok(json.findings.filter((f) => f.file === "src/app/savings-interest-2026/page.tsx").every((f) => f.owner === "oct"));
-  assert.ok(json.findings.filter((f) => f.file === "src/components/FixtureWageNote.tsx").every((f) => f.owner === null));
+  const owners = (file) => [...new Set(json.findings.filter((f) => f.file === file).map((f) => f.owner))];
+  assert.deepEqual(owners("src/lib/guides/fixture-guides.ts"), ["guides-workflow"]);
+  assert.deepEqual(owners("src/app/savings-interest-2026/page.tsx"), ["oct"]);
+  assert.deepEqual(owners("src/components/FixtureWageNote.tsx"), [null]);
 });
 
 // ── 갱신 슬롯 ──
@@ -575,7 +578,4 @@ test("저장소 오염 없음: 기본 --out 은 .gitignore 대상(.cache/)", () 
   assert.match(gi, /^\.cache\/\r?$/m);
 });
 
-test.after(() => {
-  if (fixtureRun) rmSync(fixtureRun.out, { recursive: true, force: true });
-  rmSync(dirname(FACTS_FILE), { recursive: true, force: true });
-});
+test.after(() => rmSync(TMP, { recursive: true, force: true }));

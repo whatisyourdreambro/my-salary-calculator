@@ -1,7 +1,7 @@
 // 광고·제휴 이벤트 Page path 실경로 회귀 가드 (2026-09-25, 감사 승인 항목 4 — GA4 계측 수리 (b))
 //
-// 배경: GA4 페이지별 광고 이벤트 표에 "/monthly/[amount]"(ad_request_attempt 3,811)·
-// "/salary/[amount]"(1,837) 행이 생겼다. 원인은 AdPlacement 가 아니라(usePathname 실경로를 넘김)
+// 배경: GA4 페이지별 광고 이벤트 표에 "/monthly/[amount]"·
+// "/salary/[amount]" 행이 생겼다. 원인은 AdPlacement 가 아니라(usePathname 실경로를 넘김)
 // trackEvent 의 금액 경로 비식별화 — page_location 까지 템플릿으로 바꿔 page_view·ad_impression
 // (실경로 /monthly/3000000 등)과 조인이 끊겼다. 공개 정적 격자 페이지만, 광고·제휴 이벤트에서만 실경로를 유지한다.
 

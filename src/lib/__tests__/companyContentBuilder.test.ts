@@ -24,6 +24,7 @@ const entryTotal = (c: (typeof allCompanies)[number]) =>
 
 describe("getBenefitsValue — domestic pool membership", () => {
   it("global reference values do not change the domestic industry average", () => {
+    let checked = 0;
     for (const company of globals) {
       const result = getBenefitsValue(company);
       if (!result?.industryAvg) continue;
@@ -33,7 +34,10 @@ describe("getBenefitsValue — domestic pool membership", () => {
       expect(result.industryAvg, company.id).toBe(
         Math.round(peers.reduce((sum, value) => sum + value, 0) / peers.length),
       );
+      checked++;
     }
+    // 비교할 평균이 있는 글로벌 기업이 하나도 없으면 위 확인이 한 번도 돌지 않는다
+    expect(checked).toBeGreaterThan(0);
   });
 
   it("a domestic member is excluded from its own peer average", () => {
@@ -151,6 +155,11 @@ describe("getSimilarSalaryCompanies — 비슷한 연봉대", () => {
     const samsung = allCompanies.find((c) => c.id === "samsung-electronics")!;
     const target = entryTotal(samsung);
     const similar = getSimilarSalaryCompanies(samsung, 10);
+    expect(similar).toHaveLength(10);
+    // 자기 자신은 빠지고, 연봉 차이가 작은 회사부터 나온다
+    expect(similar.map((c) => c.id)).not.toContain(samsung.id);
+    const gaps = similar.map((c) => Math.abs(entryTotal(c) - target));
+    expect(gaps).toEqual([...gaps].sort((a, b) => a - b));
     for (const c of similar) {
       expect(c.isGlobal).toBeFalsy();
       const t = entryTotal(c);

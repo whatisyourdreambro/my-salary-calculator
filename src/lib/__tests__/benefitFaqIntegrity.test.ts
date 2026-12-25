@@ -198,9 +198,16 @@ describe("benefit pages keep the verified facts that the FAQ now states", () => 
     expect(body).not.toContain("5시간 100%");
   });
 
-  it("구직급여 소정급여일수: 피보험기간 1년 미만은 연령 무관 120일", () => {
+  it("구직급여 소정급여일수: 고용보험법 별표 1 다섯 구간 전부 (1년 미만은 연령 무관 120일)", () => {
     const src = readSrc("src/app/unemployment-benefit/UnemploymentBenefitContent.tsx");
-    expect(src).toMatch(/label: "1년 미만 \(12개월 미만\)", days: \{ under50: 120, over50: 120 \}/);
-    expect(src).toMatch(/days: \{ under50: 240, over50: 270 \}/);
+    const rows = [...src.matchAll(/label: "([^"]+)", days: \{ under50: (\d+), over50: (\d+) \}/g)]
+      .map(([, label, under50, over50]) => [label, Number(under50), Number(over50)]);
+    expect(rows).toEqual([
+      ["1년 미만 (12개월 미만)", 120, 120],
+      ["1년 이상 ~ 3년 미만", 150, 180],
+      ["3년 이상 ~ 5년 미만", 180, 210],
+      ["5년 이상 ~ 10년 미만", 210, 240],
+      ["10년 이상", 240, 270],
+    ]);
   });
 });

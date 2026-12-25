@@ -1140,7 +1140,7 @@ export const jobsData: JobProfile[] = [
     relatedCalcSlugs: ["corporate-tax-quick", "income-tax-bracket-sim", "dividend-tax-quick"],
     faqs: [
       { q: "공인회계사 연봉은 얼마인가요?", a: "4대 회계법인(삼일PwC·삼정KPMG·안진Deloitte·한영EY) 신입 연봉은 5,000~7,000만원이며, 경력 5~10년 매니저·시니어는 9,000만~1억5,000만원입니다. 파트너급은 2억원 이상입니다." },
-      { q: "공인회계사 시험 난이도는 어떤가요?", a: "1차(합격률 15~20%)와 2차(합격률 20~25%)로 구성됩니다. 평균 합격까지 2~3년이 소요되며, 회계·세법·재무관리 등 광범위한 시험 범위를 커버해야 합니다." },
+      { q: "공인회계사 시험 난이도는 어떤가요?", a: "1차(2026년 합격률 23.0%)와 2차(26.3%)로 구성됩니다. 평균 합격까지 2~3년이 소요되며, 회계·세법·재무관리 등 광범위한 시험 범위를 커버해야 합니다." },
     ],
     keywords: ["공인회계사 연봉", "CPA 연봉", "회계사 연봉", "회계사 월급", "회계법인 연봉"],
     officialStats: {
@@ -1943,7 +1943,7 @@ export const jobsData: JobProfile[] = [
       overall: 4000,
     },
     description: "개인·집단 심리상담을 통해 정신건강을 돕는 전문직. 민간 자격증부터 정신건강전문요원까지 다양한 자격 체계.",
-    requirements: ["심리학·상담학 학위", "임상심리사·정신건강상담사 등 자격증"],
+    requirements: ["심리학·상담학 학위", "임상심리사·청소년상담사 등 자격증"],
     relatedCompanyIds: [],
     relatedCalcSlugs: ["earned-income-tax-quick"],
     faqs: [

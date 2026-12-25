@@ -10,6 +10,7 @@ import { getTopicNextSteps, TOPIC_NEXT_STEPS } from '@/lib/topicNextSteps';
 describe('contextual internal links', () => {
   it('keeps curated calculator tasks distinct, valid, and reachable from two peer pages', () => {
     const selected = CALCULATOR_JOURNEYS.flatMap(group => group.slugs);
+    expect(CALCULATOR_JOURNEYS.length).toBeGreaterThan(15); // 실측 26 — 목록이 비면 아래 반복이 공허해진다
     expect(new Set(selected).size).toBe(selected.length);
     for (const group of CALCULATOR_JOURNEYS) {
       expect(group.slugs.length).toBeGreaterThanOrEqual(3);
@@ -49,8 +50,10 @@ describe('contextual internal links', () => {
   });
 
   it('uses finite local destinations and useful descriptions only on reviewed pages', () => {
+    expect(Object.keys(TOPIC_NEXT_STEPS).length).toBeGreaterThan(40); // 실측 57
     for (const [source, targets] of Object.entries(TOPIC_NEXT_STEPS)) {
       const cards = getTopicNextSteps(source);
+      expect(cards.length).toBeGreaterThan(0);
       expect(cards.length).toBeLessThanOrEqual(4);
       expect(new Set(targets).size).toBe(targets.length);
       expect(targets).not.toContain(source);

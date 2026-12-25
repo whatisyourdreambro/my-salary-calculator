@@ -105,6 +105,9 @@ describe("결과 카드 폭 — 결과 광고 위 (기본값 상태)", () => {
     expect(em("—")).toBeLessThan(em("1,000,000원"));
     const client = readFileSync(resolve(process.cwd(), "src/app/calc/jeonse-loan/Client.tsx"), "utf8");
     expect(client).toContain("천만` : `${fmt(r.incomeLimit / 10_000)}만`} 초과`");
+    // 위에서 폭을 비교한 두 문구가 실제 결과 카드의 문구다
+    expect(client).toContain('{r.eligible ? `${fmt(r.limit)}원` : "대상 아님"}');
+    expect(client).toContain('{r.eligible ? `${fmt(r.monthlyInterest)}원` : "—"}');
   });
 });
 
@@ -130,6 +133,7 @@ describe("전세보증보험 FAQ — HUG 보증료 2025-03-31 개편 반영", ()
   it("펼친 FAQ 문구가 종전보다 넓지 않다 (사이트 서브셋 글꼴 14px 실측 308.8px -> 288.3px)", () => {
     const before = "보증료(보증금의 0.122~0.154%/년)를 지불해야 하지만";
     const after = "보증료(HUG 연 0.097~0.211%)를 지불해야 하지만";
+    expect(page).toContain(after);
     const hangul = (t: string) => [...t].filter((c) => /[가-힣]/.test(c)).length;
     const other = (t: string) => [...t].filter((c) => !/[가-힣]/.test(c)).length;
     // 한글 4자(약 4em) 줄고, 한글 외 글자는 3자(HUG + 공백 − /, 약 2.1em) 늘어난다 — 전체 폭은 줄어든다

@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import { guideSupplements } from "@/lib/guides/supplements";
 
 const read = (p: string) => readFileSync(p, "utf8").replace(/\r\n/g, "\n");
-const AD_TAG_RE = /<(HomeTopAd|InArticleAd|CalcResultAd|GuideMidAd|MultiplexAd|Display2Ad|CoupangBanner|PageFooterAds)\b/g;
+const AD_TAG_RE = /<(?:[A-Z][A-Za-z0-9]*Ad|PageFooterAds|CoupangBanner|AffiliateSlot|OfferSlot)\b/g;
 const urlLedger = read("scripts/url-ledger.snapshot.json");
 
 describe("/health-insurance-fee-2026 — 건강검진 카드는 마지막 광고 아래 카드 그리드에", () => {

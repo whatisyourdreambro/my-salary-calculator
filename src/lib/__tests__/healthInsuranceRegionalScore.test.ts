@@ -108,7 +108,9 @@ describe("/health-insurance-fee-2026 지역가입자 슬라이더", () => {
   it("안내문은 0~60등급 모두 운영 문단보다 짧다 (글자 수·폭 추정, 가장 긴 단어 포함)", () => {
     // 운영(5ccd079e6) 문단 — 결과 광고 위, 지역가입자 토글 상태
     const OLD = "※ 재산 점수 기준(자동차 부과는 2024년 폐지, 소득은 정률 7.19% 별도). 평균 자영업자 약 1,500~2,500점. 정확한 점수는 건보공단에서 조회.";
-    const PREFIX = "※ 재산 점수 기준(자동차 부과는 2024년 폐지, 소득은 정률 7.19% 별도). 공제 후 재산 ";
+    // 지금 문단은 화면 소스에서 읽는다 — 글자를 옮겨 적으면 문단이 길어져도 이 검사가 모른다
+    const PREFIX = /(※ 재산 점수 기준[^{<]*)\{propertyGradeRangeText\(regionalGrade\)\}/.exec(src)?.[1] ?? "";
+    expect(PREFIX).toContain("공제 후 재산 ");
     // 한글 1em, 공백 0.25em, 그 밖의 글자 0.55em
     const em = (s: string) => [...s].reduce((w, c) => w + (/[가-힣]/.test(c) ? 1 : c === " " ? 0.25 : 0.55), 0);
     const longestWord = (s: string) => Math.max(...s.split(" ").map(em));

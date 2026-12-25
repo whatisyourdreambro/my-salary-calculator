@@ -71,7 +71,7 @@ describe("next.config redirects — B8 legacy URLs", () => {
     "/salary-db/lg-energy": "/salary-db/lgensol",
   };
 
-  // 2026-08-16 GSC 노출 URL 중 현재 비교 쌍에 없는 7건
+  // 2026-08-16 GSC 노출 URL 중 현재 비교 쌍에 없는 7건 + 회사 합침(bucketplace → ohou)으로 없어진 1건
   const DEAD_COMPARE: Record<string, string> = {
     "korea-zinc-vs-posco": "/salary-db/compare/posco-vs-korea-zinc",
     "toss-viva-vs-naver-financial": "/salary-db/compare/toss-vs-naver-financial",

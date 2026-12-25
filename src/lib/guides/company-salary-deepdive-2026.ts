@@ -218,6 +218,7 @@ export const companySalaryDeepdive2026 = [
 <h2>📊 빅4 평균 보수 비교 — 판도가 흔들렸다</h2>
 <p>뉴스1이 2026년 10월 1일 사업보고서를 모아 보도한 수치입니다. 전 직급을 합친 1인당 평균 보수라는 점에 유의하세요.</p>
 <table class="w-full text-sm">
+<caption class="sr-only">회계법인 빅4의 1인당 평균 보수와 전년 대비 증감률, 회계연도 기준</caption>
 <thead>
 <tr><th>법인</th><th>회계연도</th><th>평균 보수</th><th>전년比</th></tr>
 </thead>
@@ -270,7 +271,7 @@ export const companySalaryDeepdive2026 = [
 <li><strong>초봉은 변곡점 위</strong>: 6~7천만원대가 현재 수준이지만 인하 논의가 보도된 상태 — 지원 시점의 최신 공고 기준으로 확인 필요</li>
 <li><strong>세후가 진짜</strong>: 연차별 예상 연봉의 실수령액은 <a href="/">실수령액 계산기</a>로 확인하세요</li>
 </ul>
-<p>회계사 직업 전반의 보상 곡선은 <a href="/job/cpa">공인회계사 연봉 페이지</a>에, 컨설팅·회계 업계 전체 지형은 <a href="/industry/consulting-accounting">컨설팅·회계 업계 연봉</a>에 정리돼 있습니다. 이 글의 빅4 평균 보수는 2026년 10월 1일 보도 기준이며, 새 사업보고서가 나오면 달라집니다.</p>
+<p>회계사 직업 전반의 보상 곡선은 <a href="/job/cpa">공인회계사 연봉 페이지</a>에, 컨설팅·회계 업계 전체 지형은 <a href="/industry/consulting-accounting">컨설팅·회계 업계 연봉</a>에 정리돼 있습니다.</p>
 `,
   },
 

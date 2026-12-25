@@ -10,7 +10,7 @@ describe("환율 문자열 — 1 미만은 유효숫자 6자리", () => {
   it("0.000711458… → 0.000711458 (종전 0.0007), 1 이상은 종전과 같은 소수 4자리", () => {
     expect(formatRateString(1.1734 / 1649.29)).toBe("0.000711458");
     expect(formatRateString(1344.6)).toBe("1344.6000");
-    expect(formatRateString(9.5)).toBe((9.5).toFixed(4));
+    expect(formatRateString(9.5)).toBe("9.5000");
     expect(formatRateString(1)).toBe("1.0000");
   });
   it("0·음수·NaN·Infinity 는 0", () => {

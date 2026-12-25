@@ -113,6 +113,7 @@ describe("Dataset license (A23)", () => {
       }
     };
     walk(APP);
+    walk(join(APP, "..", "components"), "../components"); // 공용 컴포넌트로 옮겨도 빠지지 않게
     expect(files.length).toBeGreaterThanOrEqual(20);
     for (const file of files) {
       const src = read(file);

@@ -33,7 +33,7 @@ import {
   DIVISIONS,
   fmtManwon,
   fmtManwonInt,
-  fmtEok,
+  fmtManwonKo,
   fmtTrillion,
   fmtEokInt,
   formatNumberInput,
@@ -123,6 +123,11 @@ export default function SamsungBonusClient() {
     setCounts(defaultDivisionCounts());
     setRatios(defaultDivisionRatios());
   }
+  const usesDefaultDivisions = useMemo(() => {
+    const defaultCounts = defaultDivisionCounts();
+    const defaultRatios = defaultDivisionRatios();
+    return DIVISION_IDS.every((id) => parseNumberInput(counts[id]) === parseNumberInput(defaultCounts[id]) && Number(ratios[id]) === Number(defaultRatios[id]));
+  }, [counts, ratios]);
 
   const profit = Math.max(0, Number(profitFmt) || 0);
   const threshold = getThreshold(year);
@@ -204,11 +209,14 @@ export default function SamsungBonusClient() {
     [result]
   );
   const deferredDivisionTotals = useDeferredValue(divisionTotals);
+  // "47%" 와 "였습니다" 사이에서 줄이 갈라지지 않게 마지막 숫자를 뒤 낱말과 묶는다
+  const latestOpi = opiRateSummary(2);
+  const lastRateAt = latestOpi.lastIndexOf(" ") + 1;
 
   return (
     <div className="space-y-4 mb-10">
       <section aria-label="계산 자료와 가정 구분" className="rounded-2xl border border-electric/20 bg-electric-5 p-4 text-sm leading-relaxed text-muted-blue dark:text-canvas-300">
-        <p><strong className="text-navy dark:text-canvas-50">지급 이력:</strong> {`${OPI_LATEST.fiscalYear}년분 OPI는 ${opiRateSummary(2)}였습니다(보도 기준).`} 개인 지급액을 확정하지 않습니다.</p>
+        <p><strong className="text-navy dark:text-canvas-50">지급 이력:</strong> {`${OPI_LATEST.fiscalYear}년분 OPI는 ${latestOpi.slice(0, lastRateAt)}`}<span className="whitespace-nowrap">{`${latestOpi.slice(lastRateAt)}였습니다`}</span>(보도 기준). 개인 지급액을 확정하지 않습니다.</p>
         <p className="mt-2"><strong className="text-navy dark:text-canvas-50">모델 가정:</strong> 최초 영업이익 {SHARE_DEFAULTS.p}조원·기준 연봉 8,000만원과 사업부 인원·가중치는 계산용 가정입니다. 실제 확정 실적이나 회사의 개인별 산정 기준이 아닙니다.</p>
         <p className="mt-2"><strong className="text-navy dark:text-canvas-50">직접 입력:</strong> 영업이익·연봉·사업부·세금 가정을 조정하면 현재 입력을 바탕으로 추정합니다. 초기 예시값을 본인 조건에 맞게 바꿔 주세요.</p>
       </section>
@@ -422,8 +430,8 @@ export default function SamsungBonusClient() {
           </div>
         </div>
 
-        {/* 고정 정책 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {/* 고정 정책 — 휴대폰에서도 나란히 */}
+        <div className="grid grid-cols-2 gap-3">
           <FixedPolicyCard
             label="성과급 재원 비율"
             value="10.5%"
@@ -467,105 +475,114 @@ export default function SamsungBonusClient() {
         aria-labelledby="division-section-title"
         {...poolMeasurement.inputProps}
       >
-        <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-          <h2
-            id="division-section-title"
-            className="text-[10px] font-black uppercase tracking-[0.2em] text-faint-blue"
-          >
-            사업부 설정
-          </h2>
-          <div className="flex items-center gap-3">
-            <p className="text-[11px] text-faint-blue">
-              가중치 합계{" "}
-              <span className="text-navy dark:text-canvas-50 font-black tabular-nums">
-                {result.ratioSum.toFixed(1)}
-              </span>{" "}
-              (상대값 — 1.0이 표준)
-            </p>
-            <button
-              type="button"
-              onClick={resetDivisions}
-              aria-label="사업부 인원·가중치 초기화"
-              className="text-[10px] font-black px-2.5 py-1.5 rounded-lg bg-canvas-50 dark:bg-canvas-800 text-muted-blue border border-canvas-200 dark:border-canvas-700 hover:border-electric hover:text-electric transition-colors inline-flex items-center gap-1"
-            >
-              <RotateCcw size={10} aria-hidden /> 초기화
-            </button>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {DIVISIONS.map((d) => (
-            <div key={d.id}>
-              <p
-                className="text-sm font-black mb-3 inline-flex items-center gap-1.5"
-                style={{ color: "hsl(var(--link))" }}
-              >
-                <span
-                  className="w-3 h-3 rounded-full inline-flex items-center justify-center text-[8px] font-black"
-                  style={{ backgroundColor: d.color, color: textColorOn(d.color) }}
-                  aria-hidden
-                >
-                  {d.shortLabel}
-                </span>
-                {d.label}
+        {/* 고급 설정이라 접어 둔다(2026-12-25). 휴대폰에서 이 칸이 880px 을 차지해 결과와 첫 광고가 네 화면 아래에 있었다.
+            기본값으로 이미 계산돼 있고, 누르면 같은 칸이 그대로 열린다. */}
+        <details className="group">
+          <summary className="grid min-h-11 cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-3 [&::-webkit-details-marker]:hidden">
+            <h2 id="division-section-title" className="text-sm font-black text-navy dark:text-canvas-50">
+              사업부 인원·가중치
+            </h2>
+            <span className="row-span-2 text-electric transition-transform group-open:rotate-180" aria-hidden>
+              ▾
+            </span>
+            <span className="text-xs text-faint-blue">
+              {!poolInputsValid ? "입력값을 확인해 주세요" : usesDefaultDivisions ? "기본값으로 계산 중 · 눌러서 바꾸기" : "직접 바꾼 값으로 계산 중"}
+            </span>
+          </summary>
+          <div className="mt-5">
+            <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
+              <p className="text-[11px] text-faint-blue">
+                가중치 합계{" "}
+                <span className="text-navy dark:text-canvas-50 font-black tabular-nums">
+                  {result.ratioSum.toFixed(1)}
+                </span>{" "}
+                (상대값 — 1.0이 표준)
               </p>
-              <div className="space-y-3">
-                <LabeledCommaInput
-                  division={d.label}
-                  label="인원"
-                  unit="명"
-                  value={counts[d.id]}
-                  onChange={(v) =>
-                    setCounts((prev) => ({ ...prev, [d.id]: v }))
-                  }
-                  color={d.color}
-                />
-                <LabeledDecimalInput
-                  division={d.label}
-                  label="사업부 가중치"
-                  unit="× 표준"
-                  value={ratios[d.id]}
-                  onChange={(v) =>
-                    setRatios((prev) => ({ ...prev, [d.id]: v }))
-                  }
-                  color={d.color}
-                />
+              <button
+                type="button"
+                onClick={resetDivisions}
+                aria-label="사업부 인원·가중치 초기화"
+                className="text-[10px] font-black px-2.5 py-1.5 rounded-lg bg-canvas-50 dark:bg-canvas-800 text-muted-blue border border-canvas-200 dark:border-canvas-700 hover:border-electric hover:text-electric transition-colors inline-flex items-center gap-1"
+              >
+                <RotateCcw size={10} aria-hidden /> 초기화
+              </button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {DIVISIONS.map((d) => (
+                <div key={d.id}>
+                  <p
+                    className="text-sm font-black mb-3 inline-flex items-center gap-1.5"
+                    style={{ color: "hsl(var(--link))" }}
+                  >
+                    <span
+                      className="w-3 h-3 rounded-full inline-flex items-center justify-center text-[8px] font-black"
+                      style={{ backgroundColor: d.color, color: textColorOn(d.color) }}
+                      aria-hidden
+                    >
+                      {d.shortLabel}
+                    </span>
+                    {d.label}
+                  </p>
+                  <div className="space-y-3">
+                    <LabeledCommaInput
+                      division={d.label}
+                      label="인원"
+                      unit="명"
+                      value={counts[d.id]}
+                      onChange={(v) =>
+                        setCounts((prev) => ({ ...prev, [d.id]: v }))
+                      }
+                      color={d.color}
+                    />
+                    <LabeledDecimalInput
+                      division={d.label}
+                      label="사업부 가중치"
+                      unit="× 표준"
+                      value={ratios[d.id]}
+                      onChange={(v) =>
+                        setRatios((prev) => ({ ...prev, [d.id]: v }))
+                      }
+                      color={d.color}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 space-y-2">
+              <p className="text-[11px] text-faint-blue leading-relaxed">
+                가중치는 절대 합이 1일 필요 없는 <strong>상대값</strong>입니다.
+                1.0이 표준, 0.7이 70% 가중, 0.0이면 사업부 분배 제외. 사업부 풀(60%)을
+                Σ(인원×가중치)로 정규화해 분배합니다.
+              </p>
+              <div
+                className="rounded-lg px-3 py-2.5 text-[11px] leading-relaxed"
+                style={{
+                  backgroundColor: "#F59E0B0F",
+                  border: "1px solid #F59E0B33",
+                }}
+              >
+                <p className="font-black text-amber-700 dark:text-amber-400 mb-1">
+                  기본 가중치 — 사이트 추정 보정
+                </p>
+                <ul className="text-muted-blue dark:text-canvas-400 space-y-0.5 list-disc pl-4">
+                  <li>
+                    메모리 <strong>1.0</strong> · 공통 <strong>0.55</strong> ·
+                    파운드리·LSI <strong>0.05</strong> → 350조 입력 시 약
+                    858/579/269% (사이트 추정값)
+                  </li>
+                  <li>
+                    보도된 합의는 <strong>1.0 / 0.7 / 0.0</strong> — 위 값으로 직접
+                    입력 가능 (기본값은 사이트 추정)
+                  </li>
+                  <li>
+                    <strong>2026년</strong>: 적자 사업부(파운드리·LSI) 가중치 0
+                    근처. <strong>2027년~</strong>: 사업부 성과에 따라 가변.
+                  </li>
+                </ul>
               </div>
             </div>
-          ))}
-        </div>
-        <div className="mt-4 space-y-2">
-          <p className="text-[11px] text-faint-blue leading-relaxed">
-            가중치는 절대 합이 1일 필요 없는 <strong>상대값</strong>입니다.
-            1.0이 표준, 0.7이 70% 가중, 0.0이면 사업부 분배 제외. 사업부 풀(60%)을
-            Σ(인원×가중치)로 정규화해 분배합니다.
-          </p>
-          <div
-            className="rounded-lg px-3 py-2.5 text-[11px] leading-relaxed"
-            style={{
-              backgroundColor: "#F59E0B0F",
-              border: "1px solid #F59E0B33",
-            }}
-          >
-            <p className="font-black text-amber-700 dark:text-amber-400 mb-1">
-              기본 가중치 — 사이트 추정 보정
-            </p>
-            <ul className="text-muted-blue dark:text-canvas-400 space-y-0.5 list-disc pl-4">
-              <li>
-                메모리 <strong>1.0</strong> · 공통 <strong>0.55</strong> ·
-                파운드리·LSI <strong>0.05</strong> → 350조 입력 시 약
-                858/579/269% (사이트 추정값)
-              </li>
-              <li>
-                보도된 합의는 <strong>1.0 / 0.7 / 0.0</strong> — 위 값으로 직접
-                입력 가능 (기본값은 사이트 추정)
-              </li>
-              <li>
-                <strong>2026년</strong>: 적자 사업부(파운드리·LSI) 가중치 0
-                근처. <strong>2027년~</strong>: 사업부 성과에 따라 가변.
-              </li>
-            </ul>
           </div>
-        </div>
+        </details>
       </section>
 
       {/* 1인당 평균 결과 */}
@@ -1150,8 +1167,8 @@ function MySalaryCalculator({
         <div className="rounded-2xl overflow-hidden border border-canvas-200 dark:border-canvas-800 bg-white dark:bg-canvas-900">
           <p className="sr-only" aria-live="polite">
             {selected.label} 사업부 현재 입력 기준 추정 — 세전 합계{" "}
-            {fmtManwon(personal.totalGrossManwon)}, 세후 실수령{" "}
-            {fmtManwon(personal.netManwon)}
+            {fmtManwonKo(personal.totalGrossManwon)}, 세후 실수령{" "}
+            {fmtManwonKo(personal.netManwon)}
           </p>
           {/* 헤더 — 사업부 라벨 (단색 액센트 바) */}
           <div
@@ -1175,28 +1192,21 @@ function MySalaryCalculator({
             </span>
           </div>
 
-          {/* 메인 결과 — 세전 합계 / 세후 실수령 */}
-          <div ref={personalMeasurement.resultRef} className="grid grid-cols-2 divide-x divide-canvas-200 dark:divide-canvas-800 border-b border-canvas-200 dark:border-canvas-800">
-            <div className="px-5 py-5">
+          {/* 메인 결과 — 세전 합계 / 세후 실수령. 휴대폰은 위아래로 쌓아 '7억 2,685만원'이 한 줄로 보이게 한다(2026-12-25: 종전에는 '만원'이 다음 줄로 떨어졌다) */}
+          <div ref={personalMeasurement.resultRef} className="grid grid-cols-1 divide-y sm:grid-cols-2 sm:divide-x sm:divide-y-0 divide-canvas-200 dark:divide-canvas-800 border-b border-canvas-200 dark:border-canvas-800">
+            <div className="px-5 py-3.5 sm:py-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint-blue mb-1.5">
                 세전 합계
               </p>
-              {/* 숫자는 줄바꿈 금지·'만원' 앞에서만 줄바꿈(N2-calc-07 calc-03-F06 — 360~375px 에서 '39,60/8만원'처럼 숫자 중간이 끊기던 것).
-                  줄 수는 종전 이하라 결과 직하 광고는 그대로이거나 위로만 간다. */}
-              <p className="text-2xl sm:text-3xl font-black tabular-nums text-navy dark:text-canvas-50">
-                <span className="whitespace-nowrap">{fmtManwonInt(animGross)}</span><wbr />만원
+              <p className="whitespace-nowrap text-2xl sm:text-3xl font-black tabular-nums text-navy dark:text-canvas-50">
+                {fmtManwonKo(animGross)}
               </p>
               <p className="text-[11px] text-faint-blue mt-1 tabular-nums">
-                {[
-                  fmtEok(personal.totalGrossManwon),
-                  `연봉의 ${personal.grossPct.toFixed(0)}%`,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
+                연봉의 {personal.grossPct.toFixed(0)}%
               </p>
             </div>
             <div
-              className="px-5 py-5"
+              className="px-5 py-3.5 sm:py-5"
               style={{ backgroundColor: `${selected.color}08` }}
             >
               <p
@@ -1205,18 +1215,15 @@ function MySalaryCalculator({
               >
                 세후 실수령
               </p>
-              {/* 세후 칸은 카드 오른쪽 끝(overflow-hidden)이라 줄바꿈 금지 숫자가 안쪽 여백(20px)을 넘으면 잘린다 —
-                  360px 미만은 한 단계 작은 글씨, 10억(100,000만원) 이상은 한 단계 더 작게(N2-calc-07, 2026-11-18 글꼴 폭 실측). */}
+              {/* 두 칸으로 놓는 넓은 화면에서 10억 이상은 한 단계 작은 글씨 — 카드 끝(overflow-hidden)에서 잘리지 않게 */}
               <p
-                className={`${personal.netManwon >= 100000 ? "text-xl min-[360px]:text-2xl" : "text-2xl min-[360px]:text-3xl"} sm:text-4xl font-black tabular-nums`}
+                className={`whitespace-nowrap text-3xl ${personal.netManwon >= 100000 ? "sm:text-3xl" : "sm:text-4xl"} font-black tabular-nums`}
                 style={{ color: "hsl(var(--link))" }}
               >
-                <span className="whitespace-nowrap">{fmtManwonInt(animNet)}</span><wbr />만원
+                {fmtManwonKo(animNet)}
               </p>
               <p className="text-[11px] text-faint-blue mt-1 tabular-nums">
-                {[fmtEok(personal.netManwon), `공제 ${personal.effRate.toFixed(1)}%`]
-                  .filter(Boolean)
-                  .join(" · ")}
+                공제 {personal.effRate.toFixed(1)}%
               </p>
             </div>
           </div>
@@ -1237,8 +1244,8 @@ function MySalaryCalculator({
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-base font-black tabular-nums text-navy dark:text-canvas-50">
-                  {fmtManwon(animOpi1)}
+                <p className="whitespace-nowrap text-base font-black tabular-nums text-navy dark:text-canvas-50">
+                  {fmtManwonKo(animOpi1)}
                 </p>
                 <p className="text-[10px] text-faint-blue tabular-nums">
                   연봉의 {opi1Rate.toFixed(1)}%
@@ -1268,8 +1275,8 @@ function MySalaryCalculator({
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="text-base font-black tabular-nums text-navy dark:text-canvas-50">
-                    {fmtManwon(animOpi2)}
+                  <p className="whitespace-nowrap text-base font-black tabular-nums text-navy dark:text-canvas-50">
+                    {fmtManwonKo(animOpi2)}
                   </p>
                   <p className="text-[10px] text-faint-blue tabular-nums">
                     연봉의 {(personal.opi2Multiplier * 100).toFixed(0)}%
@@ -1282,7 +1289,7 @@ function MySalaryCalculator({
                     부문 (균등 40%)
                   </p>
                   <p className="text-sm font-black tabular-nums text-navy dark:text-canvas-50">
-                    {fmtManwon(personal.opi2BuManwon)}
+                    {fmtManwonKo(personal.opi2BuManwon)}
                   </p>
                 </div>
                 <div
@@ -1299,7 +1306,7 @@ function MySalaryCalculator({
                     className="text-sm font-black tabular-nums"
                     style={{ color: "hsl(var(--link))" }}
                   >
-                    {fmtManwon(personal.opi2SaManwon)}
+                    {fmtManwonKo(personal.opi2SaManwon)}
                   </p>
                 </div>
               </div>
@@ -1314,7 +1321,7 @@ function MySalaryCalculator({
               {fmtManwonInt(personal.opi2BuManwon)} + 사업부{" "}
               {fmtManwonInt(personal.opi2SaManwon)}) ={" "}
               <strong className="text-navy dark:text-canvas-50">
-                세전 {fmtManwonInt(personal.totalGrossManwon)}만원
+                세전 {fmtManwonKo(personal.totalGrossManwon)}
               </strong>
             </p>
           </div>
@@ -1427,21 +1434,15 @@ function MySalaryCalculator({
               공유하기
             </p>
             <p className="text-[11px] text-faint-blue mb-3 leading-relaxed tabular-nums">
-              {selected.label} 사업부 · 세전 {fmtManwonInt(personal.totalGrossManwon)}만원
-              · 세후 {fmtManwonInt(personal.netManwon)}만원 결과를 카카오·링크로
+              {selected.label} 사업부 · 세전 {fmtManwonKo(personal.totalGrossManwon)}
+              · 세후 {fmtManwonKo(personal.netManwon)} 결과를 카카오·링크로
               공유할 수 있습니다. 승인한 문구에는 사업부와 추정 금액이 포함되며,
               링크에는 개인 입력을 넣지 않습니다.
             </p>
             <ResultSharePanel resultIsCurrent={personalInputsValid} resultKey={JSON.stringify([poolInputsValid, perDivision, salaryFmt, selectedDivId, creditRate, applyInsurance, opi1Rate, personal])}
               url={SHARE_URL}
-              title={`삼성전자 ${selected.label} 성과급 — 세전 ${fmtManwonInt(
-                personal.totalGrossManwon
-              )}만원·세후 ${fmtManwonInt(personal.netManwon)}만원 (${scenarioInputs.y}년 추정)`}
-              description={`내 연봉 기준 삼성전자 성과급 추정 결과 — OPI1+OPI2 합산 세전 ${fmtManwonInt(
-                personal.totalGrossManwon
-              )}만원, 세금 공제 후 실수령 약 ${fmtManwonInt(
-                personal.netManwon
-              )}만원. 머니샐러리 삼성 성과급 계산기로 본인 케이스를 확인하세요.`}
+              title={`삼성전자 ${selected.label} 성과급 — 세전 ${fmtManwonKo(personal.totalGrossManwon)}·세후 ${fmtManwonKo(personal.netManwon)} (${scenarioInputs.y}년 추정)`}
+              description={`내 연봉 기준 삼성전자 성과급 추정 결과 — OPI1+OPI2 합산 세전 ${fmtManwonKo(personal.totalGrossManwon)}, 세금 공제 후 실수령 약 ${fmtManwonKo(personal.netManwon)}. 머니샐러리 삼성 성과급 계산기로 본인 케이스를 확인하세요.`}
               contentType="samsung_bonus_result"
             />
           </div>
@@ -1656,20 +1657,19 @@ function ResultCard({
         <div className="flex justify-between">
           <span>부문</span>
           <span className="text-navy dark:text-canvas-50 font-bold tabular-nums">
-            {fmtManwonInt(buPart)}만원
+            {fmtManwonKo(buPart)}
           </span>
         </div>
         <div className="flex justify-between">
           <span>사업부</span>
           <span className="text-navy dark:text-canvas-50 font-bold tabular-nums">
-            {fmtManwonInt(saPart)}만원
+            {fmtManwonKo(saPart)}
           </span>
         </div>
       </div>
       <p className="text-xl font-black tabular-nums" style={{ color: "hsl(var(--link))" }}>
-        {fmtManwon(animTotal)}
+        {fmtManwonKo(animTotal)}
       </p>
-      <p className="text-[11px] text-faint-blue mt-0.5">{fmtEok(total)}</p>
       <div className="mt-2 h-1.5 rounded-full bg-canvas-100 dark:bg-canvas-800 overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-500"

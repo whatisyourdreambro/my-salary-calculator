@@ -247,7 +247,7 @@ describe.runIf(CURRENT_RATES_YEAR === 2026)("오늘 렌더 문구 불변 — 대
     expect(html).toContain("2026 REPORT");
     const meta = await salaryMetadata({ params: Promise.resolve(params) });
     expect(titleOf(meta.title)).toBe("연봉 5,000만원 실수령액 월 357만원 (2026 세후 월급) | 머니샐러리");
-  });
+  }, 30_000); // 보통 1.3~2.8초 — PC 가 바쁠 때 기본 5초를 넘긴 적이 있다(2026-12-25). 검사 내용은 그대로
 
   it("홈 — FAQ·HowTo·본문 요율 문장", () => {
     const faq = JSON.stringify(HOME_FAQ_ITEMS);

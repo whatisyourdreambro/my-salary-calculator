@@ -159,7 +159,7 @@ export default function GuidesListClient({
  </div>
 
  {/* Guides Grid — 6번째 카드 뒤 중간 광고를 위해 2블록 분할 (AnimatePresence popLayout 은 motion 자식만 허용해 그리드 안에 광고 셀을 끼울 수 없음) */}
- <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+ <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
 
  {visibleGuides.slice(0, 6).map((guide) => (
  <GuideCard key={guide.slug} guide={guide} />
@@ -172,7 +172,7 @@ export default function GuidesListClient({
  <GuideMidAd />
  </div>
  )}
- <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+ <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
 
  {visibleGuides.slice(6).map((guide) => (
  <GuideCard key={guide.slug} guide={guide} />

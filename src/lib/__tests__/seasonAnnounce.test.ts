@@ -518,6 +518,7 @@ describe("announceList", () => {
     expect(cli).not.toContain("반영 배포일");
     expect(cli).not.toMatch(/lastModified\.toISOString\(\)\.slice\(0, 10\)/);
     const { ROUTE_OVERRIDES } = await import("@/app/sitemap");
+    const { pageContentRevision } = await import("@/config/pageContentRevisions");
     const kst = (d: Date) => new Date(d.getTime() + 9 * 3_600_000).toISOString().slice(0, 10);
     const out = execFileSync(process.execPath, ["--import", "tsx", "scripts/season-announce.ts", "event", "E0"], {
       cwd: process.cwd(), encoding: "utf8", timeout: 60_000, maxBuffer: 4 * 1024 * 1024,
@@ -527,7 +528,9 @@ describe("announceList", () => {
     for (const [route, day] of shown) {
       const lm = ROUTE_OVERRIDES[route]?.lastModified;
       if (!lm) continue;
-      expect(day, route).toBe(kst(lm));
+      // 사이트맵은 손잡이 날짜와 쪽별 내용 수정일 가운데 늦은 쪽을 쓴다
+      const revised = pageContentRevision(route);
+      expect(day, route).toBe(revised && revised > lm ? kst(revised) : kst(lm));
       checked += 1;
     }
     expect(checked).toBeGreaterThan(0);
