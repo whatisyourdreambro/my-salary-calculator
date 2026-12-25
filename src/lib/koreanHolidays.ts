@@ -118,16 +118,29 @@ export const HOLIDAYS: Record<HolidayYear, KoreanHoliday[]> = {
 const FIRST_YEAR = 2026;
 const LAST_YEAR = 2027;
 
-const HOLIDAY_DATES: ReadonlySet<string> = new Set(
-  Object.values(HOLIDAYS).flatMap((list) => list.map((h) => h.date))
-);
+const DAY_MS = 86_400_000;
 
-function localKey(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+/** 1970-01-01 = 0 인 날짜 번호. 시간대·서머타임과 무관하게 날짜끼리 빼고 요일을 구한다. */
+const dayNumber = (year: number, month: number, day: number) => Date.UTC(year, month - 1, day) / DAY_MS;
+const localDayNumber = (d: Date) => dayNumber(d.getFullYear(), d.getMonth() + 1, d.getDate());
+
+/** 월~금인가 (1970-01-01 은 목요일) */
+function isWeekday(n: number): boolean {
+  const dow = (((n + 4) % 7) + 7) % 7;
+  return dow !== 0 && dow !== 6;
 }
+
+/** 월~금과 겹치는 공휴일의 날짜 번호(중복 없음) */
+const WEEKDAY_HOLIDAYS: readonly number[] = [
+  ...new Set(
+    Object.values(HOLIDAYS).flatMap((list) =>
+      list.map((h) => {
+        const [y, m, d] = h.date.split("-").map(Number);
+        return dayNumber(y, m, d);
+      })
+    )
+  ),
+].filter(isWeekday);
 
 export interface WorkdayCount {
   /** 월~금 중 공휴일(2026·2027 목록)을 뺀 날 수 — 시작일·종료일 포함 */
@@ -141,24 +154,18 @@ export interface WorkdayCount {
 /**
  * start~end(양끝 포함, 로컬 날짜 기준) 영업일 수.
  * 입력은 parseLocalDate 로 만든 로컬 자정 Date 를 가정한다. start > end 또는 잘못된 날짜면 0.
+ * 하루씩 세지 않는다 — 날짜 입력칸은 연도를 여섯 자리까지 받아(예: 2026 뒤에 숫자를 더 누름) 수천만 일을 돌며 화면이 멈췄다.
  */
 export function countWorkdays(start: Date, end: Date): WorkdayCount {
-  let workdays = 0;
-  let holidaysExcluded = 0;
-  let covered = true;
-  const cur = new Date(start.getFullYear(), start.getMonth(), start.getDate());
-  const last = new Date(end.getFullYear(), end.getMonth(), end.getDate());
-  while (cur <= last) {
-    const year = cur.getFullYear();
-    if (year < FIRST_YEAR || year > LAST_YEAR) covered = false;
-    const dow = cur.getDay();
-    if (dow !== 0 && dow !== 6) {
-      if (HOLIDAY_DATES.has(localKey(cur))) holidaysExcluded++;
-      else workdays++;
-    }
-    cur.setDate(cur.getDate() + 1);
-  }
-  return { workdays, holidaysExcluded, covered };
+  const first = localDayNumber(start);
+  const last = localDayNumber(end);
+  if (!(first <= last)) return { workdays: 0, holidaysExcluded: 0, covered: true };
+  const fullWeeks = Math.floor((last - first + 1) / 7);
+  let weekdays = fullWeeks * 5;
+  for (let n = first + fullWeeks * 7; n <= last; n++) if (isWeekday(n)) weekdays++;
+  const holidaysExcluded = WEEKDAY_HOLIDAYS.filter((n) => n >= first && n <= last).length;
+  const covered = start.getFullYear() >= FIRST_YEAR && end.getFullYear() <= LAST_YEAR;
+  return { workdays: weekdays - holidaysExcluded, holidaysExcluded, covered };
 }
 
 /**
