@@ -170,7 +170,7 @@ export default function LgChemBonusPage() {
             </div>
             <h3 className="font-bold text-lg mb-3">사업부별 PS 지급 이력 (보도 기준)</h3>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="ms-tight-table w-full text-sm">
                 <thead>
                   <tr className="border-b-2 border-canvas-deep text-left">
                     <th scope="col" className="py-2 pr-4 font-bold">시기</th>

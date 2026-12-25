@@ -69,8 +69,8 @@ const SEARCH_STRINGS = {
     ariaOpen: "검색 열기",
     ariaSearch: "사이트 검색",
     ariaClose: "닫기",
-    placeholder: "계산기·가이드·용어 검색",
-    empty: "계산기·가이드·용어를 검색해 보세요",
+    placeholder: "회사·계산기·가이드 검색",
+    empty: "회사·계산기·가이드를 검색해 보세요",
     noResults: "검색 결과가 없습니다. 다른 키워드로 검색해 보세요.",
     loadError: "검색을 불러오지 못했습니다. 닫은 뒤 다시 열어 주세요.",
     // 빌드 시점 시즌 키로 자동 선택 (S1-1) — 수동 교체 금지

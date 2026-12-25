@@ -1,10 +1,10 @@
 // 간이 계산기 설명·FAQ·유의사항의 '(/calc/…)' 경로를 링크로 바꾸는 TextWithPaths (2026-12-25)
-// 글자는 그대로여야 하고(광고 위 높이 불변), 링크가 되는 경로는 모두 실제 페이지여야 한다.
+// 화면 글자는 원문에서 "(주소)" 만 뺀 것이어야 하고(광고 위 높이가 늘지 않는다), 링크가 되는 경로는 모두 실제 페이지여야 한다.
 import { createElement } from "react";
 import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import TextWithPaths from "@/components/TextWithPaths";
+import TextWithPaths, { withoutPaths } from "@/components/TextWithPaths";
 import { allCalculators, getAllSlugs } from "@/lib/simpleCalculators";
 import { NET_WORTH_SURVEY_LABEL, netWorthForAgeGroup } from "@/data/netWorthData";
 
@@ -15,13 +15,18 @@ describe("TextWithPaths", () => {
   const texts = allCalculators.flatMap((c) => [c.explanation, c.details, ...(c.faqs ?? []).map((f) => f.a), ...(c.caveats ?? [])]
     .filter((t): t is string => Boolean(t)).map((text) => ({ slug: c.slug, text })));
 
-  it("괄호 안 경로만 링크로 바꾸고 글자는 그대로 둔다", () => {
+  it("이름에 링크를 걸고 '(주소)' 만 뺀다 — 나머지 글자는 그대로", () => {
     const html = render("자세한 값은 계산기(/tools/loan)와 (원/월) 표를 보세요.");
     expect(html).toContain('href="/tools/loan"');
+    expect(html).toContain(">계산기</a>와 (원/월) 표를");
+    expect(render("이득인지는 두 대출 통합 상환 비교 계산기(/calc/debt-consolidation-payment)로 보세요.")).toContain(">두 대출 통합 상환 비교 계산기</a>로 보세요.");
     expect(html.match(/<a /g)).toHaveLength(1);
     expect(render("경로 없음")).toBe("경로 없음");
     const plain = (s: string) => s.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
-    for (const { slug, text } of texts) expect(plain(render(text)), slug).toBe(text);
+    for (const { slug, text } of texts) {
+      expect(plain(render(text)), slug).toBe(withoutPaths(text));
+      expect(plain(render(text)), slug).not.toMatch(/\(\/[a-z]/);
+    }
   });
 
   it("링크가 되는 경로는 모두 있는 페이지다", () => {

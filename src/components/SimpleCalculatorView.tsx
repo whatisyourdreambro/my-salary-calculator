@@ -29,7 +29,7 @@ import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 import { isValidCalculationNumber } from "@/lib/calculationMeasurement";
 import { decodeSimpleCalculatorInputs, validateSimpleCalculatorInputs } from "@/lib/simpleCalculatorShare";
 import NumberInput from "@/components/NumberInput";
-import TextWithPaths from "@/components/TextWithPaths";
+import TextWithPaths, { withoutPaths } from "@/components/TextWithPaths";
 
 interface Props {
  slug: string;
@@ -462,7 +462,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, shareToken
  <>
  <JsonLd
  data={faqLd(
- calc.faqs.map((f) => ({ question: f.q, answer: f.a }))
+ calc.faqs.map((f) => ({ question: f.q, answer: withoutPaths(f.a) }))
  )}
  />
  {/* FAQ 직전 추가 광고 — 결과~FAQ 사이 viewability 최상위 */}

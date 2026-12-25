@@ -855,7 +855,7 @@ function BonusComparison({
                       <span className="text-xs font-bold tabular-nums" style={{ color: "#526176" }}>{toEok(row.bonus)}</span>
                     </div>
                     <div className="col-span-2 text-right">
-                      <span className="text-xs font-bold tabular-nums" style={{ color: "#E63B5A" }}>-{toEok(row.res.totalDeduction)}</span>
+                      <span className="whitespace-nowrap text-xs font-bold tabular-nums" style={{ color: "#E63B5A" }}>-{toEok(row.res.totalDeduction)}</span>
                     </div>
                     <div className="col-span-3 text-right">
                       <span className="text-xs font-black tabular-nums" style={{ color: "#0145F2" }}>{toEok(row.res.netBonus)}</span>

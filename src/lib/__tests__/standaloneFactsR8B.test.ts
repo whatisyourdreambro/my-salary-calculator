@@ -193,11 +193,12 @@ describe("/samsung-negotiation-2026 2026 임금협약 타결 결과(5/27 가결)
   });
 
   it("메타·히어로 배지·쟁점 카드가 협상 전 시점 문구가 아니다", () => {
-    expect(src).toContain('title: "삼성전자 2026 임금협상 타결 - 평균 6.2% 인상, 5/27 가결·특별성과급"');
+    expect(src).toContain('title: "삼성전자 2026 임금협상 타결 - 평균 6.2% 인상, 2027년 교섭 상황"');
     expect(src).not.toContain("5월 12일 본격 시작, 인상률·OPI·복지 핵심 쟁점");
     expect(src).toContain('<time dateTime="2026-05-27">2026년 5월 27일 임금협약 가결</time>');
     expect(src).not.toContain("본격 협상 시작</time>");
-    expect(src).toContain("노조 요구안 상향 가능성. 타결 인상률: 평균 6.2%.");
+    expect(src).toContain("노조는 7%, 회사는 6.2%를 냈고 평균 6.2%로 타결됐습니다. 기본 4.1%, 평가분 평균 2.1%입니다.");
+    expect(src).not.toContain("노조 요구안 상향 가능성");
     expect(src).not.toContain("합의선 추정: 5.0~6.5%");
     expect(src).toContain('modifiedTime: "2026-12-25"');
     expect(src).toContain('<PublishedMeta publishedDate="2026-05-12" updatedDate="2026-12-25"');
@@ -236,8 +237,9 @@ describe("/samsung-negotiation-2026 2026 임금협약 타결 결과(5/27 가결)
     expect([getThreshold(2028), getThreshold(2035)]).toEqual([getThreshold(2026), getThreshold(2029)]);
   });
 
-  it("FAQ 인상률: 합계 6.2%는 추정 범위 안이지만 기본인상률 4.1%는 추정보다 낮았다", () => {
-    expect(src).toContain("합계 6.2%는 그 범위 안이지만 기본인상률만 보면 4.1%로 추정보다 낮았습니다");
+  it("FAQ 인상률: 정해진 값만 적고, 이 페이지의 옛 추정 범위를 되풀이하지 않는다", () => {
+    expect(src).toContain("2026년 임금협약의 평균 인상률은 6.2%(기본인상률 4.1% + 성과인상률 평균 2.1%)입니다(보도 기준)");
+    expect(src).not.toContain("합의선을 5.0~6.5%로 추정");
     expect(src).not.toContain("실제 타결은 그 범위 안이었습니다");
   });
 
@@ -269,8 +271,9 @@ describe("/samsung-negotiation-2026 2026 임금협약 타결 결과(5/27 가결)
     expect(src).not.toContain("2024~2025년 호황기에는 기본급 기준 1,500% 수준");
   });
 
-  it("광고 위 표 주석이 협상 전 가정임과 실제 인상률·3월 소급을 밝히고 1월 1일자 소급을 적지 않는다(2026-12-25)", () => {
-    expect(src).toContain("※ 협상 전 가정표(성과급 제외). 실제는 평균 6.2% 인상, 3월 급여부터 소급.");
+  it("광고 위 표는 타결 인상률로 계산하고, 주석은 3월 소급을 밝히며 1월 1일자 소급을 적지 않는다(2026-12-25)", () => {
+    expect(src).toContain("※ 성과급 제외. 월 증가는 평균 6.2% 기준이며 3월 급여부터 소급.");
+    expect(src).not.toMatch(/협상 전 가정표|[567]% 인상</);
     expect(src).not.toContain("합의 후 1월 1일자 소급 적용");
     expect(src).toContain("평균 6.2% 인상(기본 4.1%+성과 2.1%)으로 타결.");
   });

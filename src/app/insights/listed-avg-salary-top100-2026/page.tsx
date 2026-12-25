@@ -172,7 +172,7 @@ export default function ListedAvgSalaryTop100Report() {
             상세 페이지로 이동합니다(연봉 DB 등재사).
           </p>
           <div className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
-            <table className="w-full text-sm border-collapse min-w-[560px]">
+            <table className="ms-tight-table w-full text-sm border-collapse min-w-[560px]">
               <caption className="sr-only">
                 {stats.rankYear} 공시 기준 평균연봉 상위 100개사
               </caption>
@@ -244,7 +244,7 @@ export default function ListedAvgSalaryTop100Report() {
             대형사 비중이 반영됩니다.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
-            <table className="w-full text-sm border-collapse min-w-[560px]">
+            <table className="ms-tight-table w-full text-sm border-collapse min-w-[560px]">
               <thead>
                 <tr className="border-b-2 border-canvas-200 text-left bg-canvas/50">
                   <th className="py-2.5 px-3 font-bold">업종</th>

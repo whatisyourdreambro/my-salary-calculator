@@ -286,7 +286,7 @@ describe("B28 광고 위 문구 — 2026-11-01 재확인한 공개 보도·정�
     expect(opi).not.toContain("전국삼성전자노동조합 공지(2026-01-16)와 보도로");
     for (const s of ["samsung-wage-negotiation-2026", "sk-hynix-wage-2026", "chip-rsu-stock-tax-2026"]) {
       const t = guideText(koGuides.find((g) => g.slug === s)!);
-      expect(t, s).toContain("공개된 보도자료·DART 공시 등 공개 정보 기반의 추정치입니다.");
+      expect(t, s).toContain("공개된 보도자료·DART 공시 등 공개 정보 기반의 참고값입니다.");
       expect(t, s).not.toMatch(/잡플래닛|블라인드/);
     }
   });

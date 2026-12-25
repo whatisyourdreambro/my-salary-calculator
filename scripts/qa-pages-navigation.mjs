@@ -17,7 +17,8 @@ const VALID_TOKEN = Buffer.from(JSON.stringify({ v: 1, taxYear: 2026, incomeType
 const VALID_SHARE = `/share/${VALID_TOKEN}`;
 const INVALID_SHARE = '/share/invalid-qa-fixture';
 const ENGLISH_404 = '/en/not-a-real-pages-qa-route';
-const KOREAN_404S = ['/glossary/qa-missing', '/qna/qa-missing', '/guides/qa-missing'];
+const KOREAN_404S = ['/glossary/qa-missing', '/qna/qa-missing', '/guides/qa-missing',
+  '/salary-db/qa-missing', '/salary-db/listed/qa-missing', '/salary-db/compare/qa-missing'];
 const EXPECTED_404_DOCUMENTS = new Set([ENGLISH_404, ...KOREAN_404S]);
 const normalize = text => text.replace(/\s+/g, ' ').trim();
 
@@ -208,7 +209,9 @@ export async function main() {
         else if (pathname === 'back') await page.goBack({ waitUntil: 'commit' });
         else {
           // 그 쪽에 링크가 있으면 링크를, 없으면 같은 라우터를 직접 쓴다 — 둘 다 문서를 새로 열지 않는 이동이다.
+          // 쪽 맨 아래에서 옮긴다: 새 쪽은 맨 위에서 열려야 한다(@below 블록 자리로 내려가 있으면 안 된다).
           const clicked = await page.evaluate(target => {
+            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
             const link = document.querySelector(`a[href="${target}"]`);
             if (link) link.click(); else window.next.router.push(target);
             return Boolean(link);
@@ -220,6 +223,7 @@ export async function main() {
         await page.waitForLoadState('networkidle');
         if (index > 0) assert.equal(report.documentRequests.length, documentsBefore, `No full document load: ${target}`);
         await assertBelow(target, modules);
+        if (index > 0 && pathname !== 'back') assert.equal(await page.evaluate(() => window.scrollY), 0, `New page opens at the top: ${target}`);
       }
       return visited;
     }
@@ -231,6 +235,7 @@ export async function main() {
       ['/guides/unemployment-insurance-2026', ['guide-supplement']],
       ['back', []],
       ['/guides/nurse-salary', ['guide-supplement']],
+      ['/guides/unemployment-insurance-2026', ['guide-supplement']],
     ]) }));
     await check('company blocks follow in-page navigation', async () => ({ visited: await followWithinPage([
       ['/salary-db/samsung-electronics', ['job-related', 'company-after-ads']],
@@ -239,6 +244,7 @@ export async function main() {
       ['/salary-db', []],
       ['back', ['job-related']],
       ['/salary-db/naver', ['job-related', 'company-after-ads']],
+      ['/salary-db/samsung-electronics', ['job-related', 'company-after-ads']],
       ['/salary-db/ranking', []],
       ['/salary-db/listed/top-raise', []],
       ['/salary-db/listed', []],

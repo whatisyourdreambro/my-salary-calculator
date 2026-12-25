@@ -24,7 +24,11 @@ describe("shared UI server boundary", () => {
     expect(renderToString(createElement(ShareSection, { title: "private 987654321" }))).toBe("");
     expect(renderToString(createElement(AutoShareSection))).toBe("");
     expect(renderToString(createElement(FloatingShareBar))).toBe("");
-    expect(renderToString(createElement(ResultSharePanel, { resultKey: "987654321", title: "private 987654321" }))).toBe("");
+    // 2026-12-25: 결과 공유 상자도 같은 방식 — 결과 값·제목·공유 표식 없는 보이지 않는 자리만
+    const result = renderToString(createElement(ResultSharePanel, { resultKey: "987654321", title: "private 987654321" }));
+    expect(result).toContain('data-cls-reserve="result-share"');
+    expect(result).not.toContain("987654321");
+    expect(result).not.toContain("data-share-root");
   });
 });
 

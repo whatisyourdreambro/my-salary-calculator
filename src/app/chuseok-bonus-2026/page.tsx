@@ -167,7 +167,7 @@ export default function ChuseokBonus2026Page() {
             출처: 사람인 2025년 추석 조사(기업 950개사, 2025-09 보도)
           </p>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm min-w-[320px]">
+            <table className="ms-tight-table w-full text-sm sm:min-w-[320px]">
               <thead>
                 <tr className="border-b-2 border-canvas-200 text-navy">
                   <th className="py-3 px-2 text-left font-black">기업 규모</th>
