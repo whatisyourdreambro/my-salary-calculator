@@ -38,6 +38,9 @@ function resolveImport(from: string, spec: string): string | null {
 
 const IMPORT_RE = /(?:import|export)\s+(?:type\s+)?(?:[^'"`;]*?\s+from\s+)?["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)|require\(\s*["']([^"']+)["']\s*\)/g;
 
+/** 파일을 찾지 못한 내부 import — 있으면 그 아래 그래프를 통째로 못 본 것이라 검사를 실패시킨다 */
+const unresolved = new Set<string>();
+
 /** 정적 import 그래프 (type-only import 는 번들에 들어가지 않으므로 뺀다) */
 function importGraph(entry: string): Set<string> {
   const seen = new Set<string>();
@@ -51,6 +54,7 @@ function importGraph(entry: string): Set<string> {
       if (/^(?:import|export)\s+type\s/.test(m[0])) continue;
       const spec = m[1] ?? m[2] ?? m[3];
       const target = resolveImport(file, spec);
+      if (!target && (spec.startsWith("@/") || spec.startsWith("."))) unresolved.add(`${rel(file)} → ${spec}`);
       if (target && !seen.has(target)) stack.push(target);
     }
   }
@@ -101,6 +105,7 @@ describe("트렌드 브리프 — Workers 요청 경로 격리", () => {
       [...importGraph(f)].filter(isTrend).map((t) => `${rel(f)} → ${rel(t)}`)
     );
     expect(leaks, "요청 경로가 불필요한 브리프 본문·엔진을 끌어온다").toEqual([]);
+    expect([...unresolved], "따라가지 못한 import").toEqual([]);
   });
 
   it("검사기가 공허하지 않다 — guidesContent 는 trend-briefs 를 끌어온다", () => {

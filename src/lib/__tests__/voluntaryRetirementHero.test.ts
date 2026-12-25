@@ -20,7 +20,11 @@ describe("희망퇴직 계산기 결과 금액 크기 (calc-04-F09)", () => {
   });
 
   it("휴대폰 글자 크기는 종전 48px 을 넘지 않는다(결과 카드는 줄어들기만)", () => {
-    const px = (vw: number) => Math.min(48, Math.max(28, vw * 0.095));
+    // 크기는 화면 소스의 clamp(최소rem, vw, 최대rem) 에서 읽는다 — 클래스가 바뀌면 아래 폭 계산도 그 값으로 다시 본다
+    const clamp = /text-\[length:clamp\(([\d.]+)rem,([\d.]+)vw,([\d.]+)rem\)\]/.exec(src);
+    expect(clamp).not.toBeNull();
+    const [min, slope, max] = clamp!.slice(1).map(Number);
+    const px = (vw: number) => Math.min(max * 16, Math.max(min * 16, (vw * slope) / 100));
     for (let vw = 320; vw < 640; vw++) expect(px(vw)).toBeLessThanOrEqual(48);
     expect(px(320)).toBeCloseTo(30.4, 5);
     expect(px(390)).toBeCloseTo(37.05, 5);

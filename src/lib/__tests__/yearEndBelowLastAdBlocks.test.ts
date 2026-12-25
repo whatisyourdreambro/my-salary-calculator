@@ -21,6 +21,7 @@ vi.mock("@/components/AdPlacement", () => ({
   CalcResultAd: () => createElement("div", { "data-test-ad": "result" }),
   MultiplexAd: () => createElement("div", { "data-test-ad": "multiplex" }),
 }));
+vi.mock("@/components/CoupangBanner", () => ({ default: () => createElement("div", { "data-test-ad": "coupang" }) }));
 vi.mock("@/components/affiliate/AffiliateSlot", () => ({
   OfferSlot: () => createElement("div", { "data-test-ad": "offer" }),
   default: () => null,
@@ -37,7 +38,7 @@ import { YEAR_END_HUB_DATED_FAQS } from "@/lib/yearEndDatedFaqs";
 
 const lastAdIndex = (html: string) => {
   const at = [...html.matchAll(/data-test-ad="[^"]+"/g)].map((m) => m.index ?? -1);
-  expect(at.length).toBeGreaterThanOrEqual(4);
+  expect(at.length).toBeGreaterThanOrEqual(5); // 두 쪽 모두 광고 4 + 제휴 1
   return Math.max(...at);
 };
 const visible = (html: string) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");

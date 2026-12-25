@@ -1,6 +1,6 @@
 // src/lib/__tests__/yearEndLimits2026.test.ts
 //
-// /year-end-tax '2026년 귀속 연말정산 주요 공제 한도' 표 + 한도 FAQ 5문항 회귀 가드 (2026-09-25).
+// /year-end-tax '2026년 귀속 연말정산 주요 공제 한도' 표 + 한도 FAQ 6문항 회귀 가드 (2026-09-25, 6번째 = 혼인세액공제).
 //   1) 표·FAQ 수치가 정본 상수(카드·연금·월세·의료비·교육비·기부금)와 같고, 엔진 동작과도 맞는다.
 //   2) 수치 문자열이 2026년 귀속 현행법 값 그대로다 (조문 확인 2026-09-25 — yearEndLimits2026.ts 머리말).
 //   3) FAQPage JSON-LD 는 한 개이며 모든 질문·답변이 화면 본문과 글자 그대로 같다.
@@ -170,11 +170,12 @@ describe("공제 한도표 — 2026년 귀속 현행법 수치", () => {
     ).toBe(3_000_000);
   });
 
-  it("출처 문구 — 조문·기준일·2027 개편안 미반영을 밝힌다", () => {
+  it("출처 문구 — 조문·기준일과, 공포된 개정 세법은 2027년 귀속부터라 반영하지 않았다고 밝힌다", () => {
     expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("소득세법 제12조·제59조의3·제59조의4");
     expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("같은 법 시행령 제17조의2");
     expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("조세특례제한법 제30조·제58조·제76조·제91조의28·제95조의2·제126조의2");
-    expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("2027년 귀속부터");
+    expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("2026년 12월 22일 공포된 개정 세법");
+    expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("2027년 귀속부터 적용되므로 반영하지 않았습니다");
     expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("기준일 2026-09-25(출산지원금·중소기업 감면 행은 2026-11-01, 국민성장펀드 행은 2026-11-13)");
   });
 
