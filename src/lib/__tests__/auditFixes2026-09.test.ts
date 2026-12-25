@@ -56,6 +56,9 @@ describe("엔진 정합 — TaxLogic ↔ calculator", () => {
       })
       .map((r) => r.preTax);
     expect(inverted).toEqual([]);
+    // 두 표에 같은 연봉 행이 없으면 위 비교가 늘 통과한다 — 2,400만~2억, 100만원 간격 177행 전부 짝이 있어야 한다
+    expect(t26).toHaveLength(177);
+    expect(t26.filter((r) => !by27.has(r.preTax)).map((r) => r.preTax)).toEqual([]);
   });
 });
 
@@ -65,7 +68,7 @@ describe("퇴직소득세 — 달력 기준 근속연수", () => {
     expect(serviceYearsFromDates("2023-03-01", "2025-02-28")).toBe(2);
     // 윤일이 없는 정확히 2년 — 종전에도 맞았던 케이스
     expect(serviceYearsFromDates("2021-03-01", "2023-02-28")).toBe(2);
-    // 1년 미만 端數는 1년으로 절상 (소득세법 §48①)
+    // 1년이 안 되는 나머지 기간은 1년으로 올림 (소득세법 §48①)
     expect(serviceYearsFromDates("2023-03-01", "2025-02-27")).toBe(2);
     expect(serviceYearsFromDates("2020-01-01", "2029-12-31")).toBe(10);
   });
@@ -150,11 +153,8 @@ describe("연말정산 — 장기요양보험료 소득공제", () => {
   });
 
   it("deriveAnnualHealthPremium 이 건보료 + 장기요양(13.14%)", () => {
-    const gross = 50_000_000;
-    const health = gross * INSURANCE_RATES_2026.HEALTH_INSURANCE;
-    expect(deriveAnnualHealthPremium(gross)).toBe(
-      Math.round(health + health * INSURANCE_RATES_2026.LONG_TERM_CARE_RATIO)
-    );
+    // 손계산(2026년 요율): 5,000만원 × 3.595% = 1,797,500원, 그 13.14% = 236,191.5원 → 합계 2,033,692원
+    expect(deriveAnnualHealthPremium(50_000_000)).toBe(2_033_692);
   });
 
   it("장기요양보험료를 포함하면 결정세액이 낮아진다(환급 증가)", () => {

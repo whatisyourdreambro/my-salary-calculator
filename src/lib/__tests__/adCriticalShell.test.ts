@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 // AdSense auto ads remember in-page placements as CSS paths from <body> through
 // the root shell: BODY>DIV.flex.flex-col.min-h-screen>MAIN#main-content.flex-grow.w-full>DIV.w-full.h-full>…
 // A class rename on any of these three wrappers silently orphans every learned
-// placement (2026-09-10: auto in-page impressions fell from ~9.6k to ~2.2k/day).
+// placement (template.tsx was renamed on 2026-09-10 and restored on 2026-09-24).
 // Adding classes is safe; removing or renaming the listed ones is not.
 const read = (rel: string) => readFileSync(join(process.cwd(), rel), "utf8");
 

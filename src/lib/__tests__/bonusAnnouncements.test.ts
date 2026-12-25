@@ -87,6 +87,9 @@ const SUFFIX: Record<BonusAnnouncementKey, string> = {
 const kst = (iso: string) => new Date(`${iso}+09:00`);
 const count = (s: string, sub: string) => s.split(sub).length - 1;
 
+// 계산기 page 를 처음 불러올 때 모듈 전체를 변환하느라 PC 가 바쁘면 기본 5초를 넘긴다 (2026-12-25 세 번 실패).
+vi.setConfig({ testTimeout: 60_000 });
+
 afterEach(() => {
   vi.useRealTimers();
   vi.doUnmock("@/data/bonusAnnouncements");

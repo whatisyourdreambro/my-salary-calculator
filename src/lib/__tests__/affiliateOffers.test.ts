@@ -61,13 +61,24 @@ describe("BLOCKED_PATHS — 취약 방문자 보호 (vertical:none)", () => {
   it("pages 에 차단 경로를 강제 주입해도 오퍼가 나오지 않는다 (최우선 단락)", () => {
     // matchOffers 는 offers.json 전역을 읽으므로, 차단 경로가 어떤 오퍼의
     // pages 에 있더라도 결과는 항상 빈 배열이어야 한다.
-    for (const p of blocked) {
-      expect(matchOffers(p)).toEqual([]);
+    const offer = getAllOffers().find((o) => o.id === "allcredit-01")!;
+    const pages = offer.pages;
+    offer.pages = [...blocked, "/glossary"];
+    try {
+      // 대조: 차단하지 않은 쪽은 주입한 대로 나온다 — 주입이 실제로 먹힌다는 증거
+      expect(matchOffers("/glossary").map((o) => o.id)).toEqual(["allcredit-01"]);
+      for (const p of blocked) {
+        expect(matchOffers(p), p).toEqual([]);
+        expect(matchOffers(p, "loan"), p).toEqual([]);
+      }
+    } finally {
+      offer.pages = pages;
     }
   });
 
   it("BLOCKED_PATHS 는 실업급여 [slug] 라우트를 커버한다 (실데이터 대조)", () => {
     const unemployment = allCalculators.filter((c) => c.slug.includes("unemployment"));
+    expect(unemployment.length).toBeGreaterThan(0);
     for (const c of unemployment) {
       expect(isBlockedPath(`/calc/${c.slug}`)).toBe(true);
     }
@@ -215,6 +226,18 @@ describe("matchOffers — LinkPrice 활성 2종 (nice-zikimi·allcredit) 시대"
     const all = getAllOffers();
     expect(all.some((o) => o.vertical === "savings")).toBe(true);
     expect(all.some((o) => o.vertical === "remittance")).toBe(true);
+    // 시드를 잠깐 켜 본다: 1차 버티컬(card)은 바로 나오고, 2차 버티컬은 켜도 나오지 않는다
+    const seed = (id: string) => all.find((o) => o.id === id)!;
+    const seeds = [seed("card-issue-01"), seed("savings-compare-01"), seed("remittance-wise-01")];
+    const before = seeds.map((o) => o.active);
+    try {
+      for (const o of seeds) o.active = true;
+      expect(matchOffers("/year-end-tax").map((o) => o.id)).toContain("card-issue-01");
+      expect(matchOffers("/savings-interest-2026")).toEqual([]);
+      expect(matchOffers("/global")).toEqual([]);
+    } finally {
+      seeds.forEach((o, i) => { o.active = before[i]; });
+    }
   });
 });
 
