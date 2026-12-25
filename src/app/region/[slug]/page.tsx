@@ -100,7 +100,7 @@ function OtherRegions({ currentId }: { currentId: string }) {
               {r.nameShort}
             </p>
             <p className="text-electric font-black text-lg mt-1">
-              {formatManwonKorean(r.salary.overall)}
+              {formatManwonShort(r.salary.overall)}
             </p>
           </Link>
         ))}
@@ -539,7 +539,7 @@ export default async function RegionDetailPage({
                 href={`/salary/${overallWon}`}
                 className="text-electric hover:underline font-bold"
               >
-                → {region.nameShort} 평균 연봉 {formatManwonShort(region.salary.overall)} 실수령액 계산
+                → {region.nameShort} 평균 연봉 {formatManwonKorean(region.salary.overall)} 실수령액 계산
               </Link>
             </li>
             <li>

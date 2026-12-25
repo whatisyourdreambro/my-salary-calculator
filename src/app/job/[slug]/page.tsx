@@ -13,7 +13,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { formatSalaryKorean } from "@/lib/companyContentBuilder";
-import { formatManwonKorean, formatManwonRange, formatManwonShort } from "@/lib/manwonFormat";
+import { formatManwonKorean, formatManwonShort, formatManwonShortRange } from "@/lib/manwonFormat";
 import { resolveJobMeta } from "@/lib/jobSeoOverrides";
 import { jobSalaryHref } from "@/lib/salaryStaticParams";
 
@@ -136,10 +136,10 @@ export default async function JobPage({ params: pendingParams }: Props) {
 
   const maxSalary = job.salary.senior.max;
   // 경력별 연봉 표·실수령액 버튼 금액 표기 — compactManwon 직업만 쉼표 없이(값은 그대로, jobsData 주석 참조)
-  // 1억 이상은 억으로 적는다(1억 3,000만원). 1억 미만은 종전 글자 그대로(좁은 카드용 compactManwon 은 쉼표 없이).
+  // 1억 이상은 짧은 억으로 적는다(1.3억원 — "1억 3,000만원"은 광고 위 줄을 늘린다). 1억 미만은 종전 글자 그대로(좁은 카드용 compactManwon 은 쉼표 없이).
   const manwon = (n: number) => (job.compactManwon && n < 10_000 ? `${n}만원` : formatManwonShort(n));
   const manwonRange = (min: number, max: number) =>
-    job.compactManwon && max < 10_000 ? `${min}~${max}만원` : formatManwonRange(min, max);
+    job.compactManwon && max < 10_000 ? `${min}~${max}만원` : formatManwonShortRange(min, max);
 
   const breadcrumb = autoBreadcrumbLd(`/job/${job.id}`, {
     overrides: { job: "직업별 연봉" },

@@ -114,9 +114,9 @@ describe("formatManwonRange", () => {
   });
 
   it("한쪽이라도 1억 이상이면 억으로 적는다", () => {
-    expect(formatManwonRange(8_000, 13_000)).toBe("8,000만~1.3억원");
-    expect(formatManwonRange(10_000, 18_000)).toBe("1억~1.8억원");
-    expect(formatManwonRange(15_000, 40_000)).toBe("1.5억~4억원");
+    expect(formatManwonRange(8_000, 13_000)).toBe("8,000만~1억 3,000만원");
+    expect(formatManwonRange(10_000, 18_000)).toBe("1억~1억 8,000만원");
+    expect(formatManwonRange(15_000, 40_000)).toBe("1억 5,000만~4억원");
     expect(formatManwonRange(7_000, 10_000)).toBe("7,000만~1억원");
   });
 });

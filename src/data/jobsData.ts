@@ -450,18 +450,6 @@ export const jobsData: JobProfile[] = [
       { q: "5급 공무원(사무관) 연봉은 얼마인가요?", a: "행정고시 합격 후 5급 사무관 초봉은 연 4,600~5,000만원이며 10년 경력 과장급은 6,500~8,000만원 수준입니다. 부처에 따라 추가 수당 차이가 있습니다." },
     ],
     keywords: ["5급 공무원 연봉", "사무관 연봉", "행정고시 연봉", "행시 연봉"],
-    officialStatsAfterAds: true,
-    officialStats: {
-      // 공무원 실수령 계산기 엔진(civilServantNetPay)의 5급 1호봉 1년 차 연 보수 — 봉급표는 2026-12-25 직접 확인
-      statisticKind: "starting-compensation",
-      computed: true,
-      medianAnnualManwon: 4602,
-      year: "2026",
-      source: "인사혁신처 2026년 공무원 봉급표(공무원보수규정 별표 3)와 공무원수당 등에 관한 규정",
-      sourceUrl: "https://www.mpm.go.kr/mpm/info/resultPay/bizSalary/2026/",
-      classification: "일반직공무원 5급 1호봉",
-      note: "1호봉 봉급 월 2,896,400원에 정액급식비, 직급보조비, 정근수당과 가산금, 명절휴가비, 시간외근무수당 정액분(월 10시간)을 더한 1년 차 세전 금액입니다. 인사혁신처가 발표한 9급 초임 3,428만원과 같은 방법으로 계산했고 가족수당과 성과상여금은 넣지 않았습니다.",
-    },
   },
   {
     id: "firefighter",

@@ -7,7 +7,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { faqLd, autoBreadcrumbLd, itemListLd } from "@/lib/structuredData";
 import { getIndustryAggregate } from "@/lib/salary-data/industryAggregates";
 import { formatSalaryKorean } from "@/lib/companyContentBuilder";
-import { formatManwonKorean, formatManwonRange, formatManwonShort } from "@/lib/manwonFormat";
+import { formatManwonKorean, formatManwonShort, formatManwonShortRange } from "@/lib/manwonFormat";
 import { getMonthlyNetEstimateManwon, SALARY_METADATA_ASSUMPTIONS } from "@/lib/salaryMetadataEstimate";
 import JsonLd from "@/components/JsonLd";
 import { CalcResultAd, InArticleAd, HomeTopAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
@@ -182,7 +182,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                     {formatManwonShort(data.avg)}
                   </div>
                   <div className="text-xs text-gray-400 mt-1">
-                    {formatManwonRange(data.min, data.max)}
+                    {formatManwonShortRange(data.min, data.max)}
                   </div>
                   <Link
                     href={`/salary/${data.avg * 10000}`}
@@ -356,9 +356,9 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                     <li key={link.href} className="rounded-xl border border-gray-200 dark:border-gray-600 p-4">
                       {ranking && (
                         <p className="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">
-                          <strong>{link.name}</strong> {ranking.companyCount}곳의 중앙값은 {formatManwonShort(ranking.medianManwon)},
+                          <strong>{link.name}</strong> {ranking.companyCount}곳의 중앙값은 {formatManwonKorean(ranking.medianManwon)},
                           상위 3곳은{" "}
-                          {ranking.topRows.slice(0, 3).map((row) => `${row.nameKo} ${formatManwonShort(row.avgSalaryManwon)}`).join(", ")}입니다.
+                          {ranking.topRows.slice(0, 3).map((row) => `${row.nameKo} ${formatManwonKorean(row.avgSalaryManwon)}`).join(", ")}입니다.
                         </p>
                       )}
                       <Link
@@ -380,14 +380,14 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
               <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-2">{industry.name} 공시 평균 급여</h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 mb-3 leading-relaxed">
                 등록 회사 {aggregate?.count}곳 가운데 {disclosedCompanies.count}곳은 {DART_RANKING_YEAR} 사업연도 직원 평균 급여가 공시로 확인되며,
-                중앙값은 {formatManwonShort(disclosedCompanies.medianManwon)}입니다. 높은 순으로 {disclosedCompanies.rows.length}곳입니다.
+                중앙값은 {formatManwonKorean(disclosedCompanies.medianManwon)}입니다. 높은 순으로 {disclosedCompanies.rows.length}곳입니다.
               </p>
               <ol className="divide-y divide-gray-100 dark:divide-gray-700 text-sm">
                 {disclosedCompanies.rows.map((row) => (
                   <li key={row.id}>
                     <Link href={`/salary-db/${row.id}`} className="flex min-h-11 items-center justify-between gap-4 hover:underline">
                       <span className="font-medium text-gray-800 dark:text-gray-200">{row.name}</span>
-                      <span className="font-bold text-blue-600 dark:text-blue-400 tabular-nums">{formatManwonShort(row.avgManwon)}</span>
+                      <span className="font-bold text-blue-600 dark:text-blue-400 tabular-nums">{formatManwonKorean(row.avgManwon)}</span>
                     </Link>
                   </li>
                 ))}

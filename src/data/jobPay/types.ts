@@ -19,6 +19,11 @@ export interface JobPayGuide {
   blocks: JobPayBlock[];
   /** 세전 연봉 → 세후 월급 예시. 세후 금액은 사이트 계산식이 채운다 */
   netExamples?: { label: string; annualManwon: number }[];
+  /**
+   * 국민연금 대신 공무원연금·군인연금을 내는 직업이면 적는다 — 세후 월급을 그 기여금으로 계산하고 고용보험료를 빼지 않는다.
+   * mealIncluded: netExamples 금액에 정액급식비(월 16만원, 비과세)가 들어 있는지
+   */
+  publicPension?: { fund: "civil" | "military"; mealIncluded: boolean };
   /** 사이트 안에서 이어 볼 곳 */
   links: { href: string; label: string }[];
   /** 직접 연 공식 자료 두 곳 이상 */
