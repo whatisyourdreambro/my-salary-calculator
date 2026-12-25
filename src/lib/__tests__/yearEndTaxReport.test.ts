@@ -52,6 +52,12 @@ describe("연말정산 상세 분석 리포트 — 단계별 값", () => {
     const r = calculateYearEndTax(BASE);
     expect(r.earnedIncomeDeduction).toBe(12_250_000);
     expect(r.earnedIncomeDeduction).toBe(Math.round(earnedIncomeDeduction2026(GROSS)));
+    // 손 계산: 보험료 연금 2,375,000 + 건강·장기요양 2,033,692 + 고용 450,000 = 4,858,692원, 카드 공제
+    // (1,500만 − 문턱 1,250만) × 15% + 500만 × 30% = 1,875,000원. 5,000만 − 1,225만 − 기본공제 150만 − 둘 = 29,516,308원
+    expect(r.taxBase).toBe(29_516_308);
+    expect(r.incomeDeduction).toBe(8_233_692);
+    expect(r.calculatedTax).toBe(3_167_446); // 29,516,308 × 15% − 126만원 = 3,167,446.2, 원 단위
+    expect(r.determinedTax).toBe(2_507_446);
     expect(r.calculatedTax).toBe(calcIncomeTax2026(r.taxBase));
     // 근로소득세액공제 한도(총급여 5,000만 → 66만원)가 세액공제 합계에 들어간다 — 종전 표시는 0원
     expect(r.taxCredit).toBe(660_000);
@@ -77,6 +83,9 @@ describe("연말정산 상세 분석 리포트 — 단계별 값", () => {
       expect(r.taxCredit).toBeLessThanOrEqual(r.calculatedTax);
       expect(r.finalRefund).toBe(Math.round((c.prepaidTax ?? BASE.prepaidTax) - r.determinedTax));
     }
+    // 마지막 저소득 사례: 총급여 800만 − 근로소득공제 470만 = 330만원까지만 소득공제로 반영, 세금 0원
+    const low = calculateYearEndTax({ ...BASE, ...cases[3] });
+    expect(low).toMatchObject({ earnedIncomeDeduction: 4_700_000, incomeDeduction: 3_300_000, taxBase: 0, taxCredit: 0, determinedTax: 0 });
   });
 
   it("컴포넌트는 결과에서 역산하지 않고 엔진 단계값을 표시한다", () => {
