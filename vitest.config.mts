@@ -12,5 +12,8 @@ export default defineConfig({
     // Hundreds of SSR fixtures import the full calculator/company catalog. Keep
     // memory and disk contention bounded on developer machines and CI runners.
     maxWorkers: 2,
+    // 쪽 전체를 불러오는 시험은 파일의 첫 시험이 느린 기계에서 5초를 넘긴다(2026-12-25 실측). 제한만 늘리고 검사는 그대로다.
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
   },
 });
