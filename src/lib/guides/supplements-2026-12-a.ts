@@ -34,7 +34,7 @@ const bondFundSupplement = `
 <tr><td>연금저축, IRP 안의 펀드</td><td>꺼낼 때까지 미룸</td><td>연금으로 받을 때 3.3~5.5%</td></tr>
 </tbody>
 </table>
-<p>펀드는 채권을 사고팔아 남긴 돈에도 세금이 붙고, 직접 산 채권은 이자에만 붙습니다. ISA는 3년을 채워야 하고, 계좌 안의 이자와 배당을 모두 더해 200만원(서민형 400만원)을 셉니다. 연금 계좌의 3.3~5.5%는 55세 이후에 나눠 받을 때의 세율이고, 한꺼번에 찾으면 16.5%입니다.</p>
+<p>펀드는 채권을 사고팔아 남긴 돈에도 세금이 붙고, 직접 산 채권은 이자에만 붙습니다. ISA는 3년을 채워야 하고, 계좌 안의 이자와 배당을 모두 더해 200만원(서민형 400만원)을 셉니다. 연금 계좌의 3.3~5.5%는 55세 이후에 한 해 1,500만원까지 나눠 받을 때의 세율이고, 한꺼번에 찾으면 16.5%입니다.</p>
 <h2>세금은 과표기준가로 계산합니다</h2>
 <p>펀드에는 사고파는 값인 기준가와 세금을 매기는 값인 과표기준가가 따로 있습니다. 내가 산 날보다 과표기준가가 오른 만큼만 세금을 냅니다. 그래서 결산 며칠 전에 가입해 분배금을 받아도, 가입하기 전에 쌓인 이자에는 세금이 붙지 않습니다. 받은 분배금보다 많은 금액에 세금을 매기는 일도 없습니다.</p>
 <h2>손해를 봤는데 세금을 낸 경우</h2>
@@ -49,7 +49,7 @@ const bondFundSupplement = `
 <h2>분배금과 환매 이익은 모두 금융소득입니다</h2>
 <p>예금 이자까지 합쳐 한 해 2,000만원을 넘으면 이듬해 5월에 종합소득세를 신고합니다. 가족의 건강보험에 피부양자로 올라 있다면 1,000만원부터 살펴야 합니다. 그 금액을 넘는 해에는 이자와 배당이 소득 합계에 모두 들어갑니다. 채권을 직접 사면 매매차익은 어느 쪽 합계에도 들어가지 않습니다.</p>
 <p>이자와 배당을 넣어 세금을 미리 보려면 <a href="/tools/finance/dividend-tax">배당소득세 계산기</a>를, 채권을 직접 살 때의 세금은 <a href="/guides/bond-investment-tax-2026">채권 투자 세금 글</a>을 보세요.</p>
-<p><em>출처: <a href="https://www.law.go.kr/법령/소득세법시행규칙/제13조" target="_blank" rel="noopener noreferrer">소득세법 시행규칙 제13조</a>, <a href="https://www.law.go.kr/법령/소득세법시행령/제26조의2" target="_blank" rel="noopener noreferrer">같은 법 시행령 제26조의2·제46조</a>, 소득세법 제46조·제129조, 조세특례제한법 제91조의18, <a href="https://www.law.go.kr/법령/국민건강보험법시행규칙/제44조" target="_blank" rel="noopener noreferrer">국민건강보험법 시행규칙 제44조</a> — 2026년 12월 25일 확인</em></p>
+<p><em>출처: <a href="https://www.law.go.kr/법령/소득세법시행규칙/제13조" target="_blank" rel="noopener noreferrer">소득세법 시행규칙 제13조</a>, <a href="https://www.law.go.kr/법령/소득세법시행령/제26조의2" target="_blank" rel="noopener noreferrer">같은 법 시행령 제26조의2·제46조</a>, 소득세법 제14조·제46조·제129조, 조세특례제한법 제91조의18, <a href="https://www.law.go.kr/법령/국민건강보험법시행규칙/제44조" target="_blank" rel="noopener noreferrer">국민건강보험법 시행규칙 제44조</a> — 2026년 12월 25일 확인</em></p>
 `;
 
 const dividendGrowthSupplement = `
@@ -489,9 +489,9 @@ const cryptoSupplement = `
 <h2>거래 자료는 2027년 거래분부터 국세청에 갑니다</h2>
 <p>국내 거래소는 2027년 1월 1일부터 2028년 12월 31일까지의 거래 자료를 반년마다 국세청에 내야 합니다. 과세를 준비하는 데만 쓰도록 이용자의 이름을 가려서 내고, 국세청은 2029년 6월 30일까지 모두 없애야 합니다. 이 자료로 2028년까지 번 돈에 세금을 매기지는 않습니다. 2029년 거래부터는 실제 과세에 쓰는 자료를 냅니다.</p>
 <h2>해외 거래소 잔액이 5억원을 넘은 적이 있다면</h2>
-<p>세금이 없는 동안에도 신고 의무는 있습니다. 매달 말일 가운데 하루라도 해외 거래소와 해외 은행, 증권 계좌의 잔액을 더해 5억원을 넘었다면 이듬해 6월에 신고합니다. 신고하지 않으면 그 금액의 10%, 6억원이면 6,000만원이 과태료입니다. 암호 키를 본인만 가진 개인 지갑은 신고 대상이 아닙니다.</p>
+<p>세금이 없는 동안에도 신고 의무는 있습니다. 매달 말일 가운데 하루라도 해외 거래소와 해외 은행, 증권 계좌의 잔액을 더해 5억원을 넘었다면 이듬해 6월에 신고합니다. 신고하지 않으면 그 금액의 10%, 6억원이면 6,000만원이 과태료입니다. 늦었더라도 스스로 신고하면 1개월 안은 90%, 6개월 안은 70%를 깎아 줍니다. 암호 키를 본인만 가진 개인 지갑은 신고 대상이 아닙니다.</p>
 <p>과세 방식 전체는 <a href="/guides/crypto-tax-2026">가상자산 과세 글</a>에, 증여할 때의 세금은 <a href="/tools/real-estate/gift-tax">증여세 계산기</a>에 있습니다.</p>
-<p><em>출처: <a href="https://www.law.go.kr/법령/소득세법/(22151,20261222)" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호) 제37조·제46조의3·제64조의3·제164조의4와 부칙</a>, <a href="https://www.law.go.kr/법령/상속세및증여세법시행령/제60조" target="_blank" rel="noopener noreferrer">상속세 및 증여세법 시행령 제60조</a>, <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1352026" target="_blank" rel="noopener noreferrer">국세청 「해외금융계좌 신고」(2026년 6월 4일)</a>, 국제조세조정법 제53조·제90조 — 2026년 12월 25일 확인</em></p>
+<p><em>출처: <a href="https://www.law.go.kr/법령/소득세법/(22151,20261222)" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호) 제37조·제46조의3·제64조의3·제164조의4와 부칙</a>, <a href="https://www.law.go.kr/법령/상속세및증여세법시행령/제60조" target="_blank" rel="noopener noreferrer">상속세 및 증여세법 시행령 제60조</a>, <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1352026" target="_blank" rel="noopener noreferrer">국세청 「해외금융계좌 신고」(2026년 6월 4일)</a>, 국제조세조정법 제53조·제90조, 같은 법 시행령 제147조 — 2026년 12월 25일 확인</em></p>
 `;
 
 export const guideSupplements202612A: Record<string, string> = {
