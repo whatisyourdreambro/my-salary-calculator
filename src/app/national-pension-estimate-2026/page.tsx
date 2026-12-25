@@ -182,7 +182,7 @@ export default function NationalPensionEstimate2026Page() {
             묶여 있던 고소득 가입자의 보험료가 올라갑니다.
           </p>
           <div className="overflow-x-auto my-4">
-            <table className="w-full text-sm border border-canvas-200 dark:border-canvas-700">
+            <table className="ms-tight-table w-full text-sm border border-canvas-200 dark:border-canvas-700">
               <thead className="bg-canvas-50 dark:bg-canvas-800 font-bold">
                 <tr>
                   <th scope="col" className="px-3 py-2 text-left">구분</th>

@@ -40,7 +40,7 @@ export default function ToolContentSection({
         ))}
       {section.table && (
         <div className="mt-5 overflow-x-auto rounded-xl border border-border" role="region" aria-label={`${section.heading} 표`} tabIndex={0}>
-          <table className="w-full text-sm">
+          <table className="ms-tight-table w-full text-sm">
             <thead>
               <tr>
                 {section.table.headers.map((h, i) => (

@@ -8,13 +8,14 @@
 //  공개 출처는 언론 보도·회사 발표·DART 공시만. 면책문은 글 끝 광고 위라 단어를 빼기만 했다(더 짧은 문구).)
 
 import { BASIC_RATIO, PS_HISTORY } from "@/app/calc/sk-hynix-bonus/psData";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 const DISCLAIMER_HTML = `
 <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-xl p-5 my-8 text-sm">
  <p class="font-bold text-amber-900 dark:text-amber-200 mb-2">⚠️ 본 가이드 이용 안내</p>
  <p class="text-amber-800 dark:text-amber-300 leading-relaxed">
-  본 글의 수치(연봉, 인상률, 성과급, 협상 결과 등)는 공개된 보도자료·DART 공시 등 공개 정보 기반의 추정치입니다.
-  회사 공식 입장이 아니며, 협상 결과는 노사 합의에 따라 실시간으로 변동될 수 있습니다.
+  본 글의 수치(연봉, 인상률, 성과급, 협상 결과 등)는 공개된 보도자료·DART 공시 등 공개 정보 기반의 참고값입니다.
+  회사 공식 입장이 아니며, 실제 금액은 회사 안내에 따라 달라질 수 있습니다.
   자세한 사항은 본인 회사 인사팀 또는 노조 공식 발표를 확인하시기 바랍니다.
  </p>
 </div>
@@ -24,10 +25,10 @@ const samsungWageNegotiation2026 = `
 <p class="lead">
  <time datetime="2026-05-27">2026년 5월 27일</time>, 삼성전자 2026년 임금협약이 조합원 투표 가결로 타결됐습니다.
  인상률은 평균 6.2%(기본 4.1%+성과 평균 2.1%)입니다.
- 본 가이드는 교섭 당시의 핵심 쟁점 5가지, 직급별 인상폭 계산표, 그리고 인상분을 받을 때 챙길 점을 정리합니다.
+ 이 글은 합의 결과, 연봉별 인상폭 계산표, 그리고 인상 뒤에 챙길 점을 정리합니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📅 협상 일정과 핵심 쟁점</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📅 협상 일정</h2>
 
 <div class="bg-card p-6 rounded-xl border border-border my-6">
  <p class="font-bold mb-3">📍 2026년 5월 27일 타결</p>
@@ -39,92 +40,80 @@ const samsungWageNegotiation2026 = `
  </ul>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">⚖️ 노사 핵심 쟁점 5가지</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">⚖️ 합의 결과와 TAI</h2>
 
-<h3 class="text-xl font-bold mt-8 mb-3">쟁점 1. 기본급 인상률</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">1. 기본급 인상률</h3>
 <p>
- 노조 측은 통상 7~9%대를 요구하고 사측은 3~5%대를 제시하는 흐름이 일반적입니다.
- 2025년 협상에서는 결과적으로 5%대에서 타결됐는데, 2026년은 메모리 호황으로 노조 요구안이 상향될 수 있다고 봤습니다.
- <strong>당시의 추정: 5.0~6.5%</strong>
+ 기본인상률 4.1%와 성과인상률 평균 2.1%를 더해 <strong>평균 6.2%</strong>입니다.
+ 성과인상률은 평가에 따라 다르므로 개인별 인상률은 사람마다 다릅니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">쟁점 2. OPI(초과이익성과급) 산정 방식</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">2. OPI(초과이익성과급) 유지</h3>
 <p>
- OPI는 사업부 초과이익의 20% 안에서 연봉의 최대 50%까지 지급하는 삼성전자 고유 제도입니다.
+ OPI는 사업부 초과이익의 20% 안에서 연봉의 최대 50%까지 지급하는 제도입니다.
  2025년 실적분은 DS(반도체) 부문이 연봉의 47%, MX사업부가 50%를 받았습니다.
- 2026년 쟁점은 재원을 영업이익 기준으로 바꾸고 지급 상한을 없앨지였습니다.
+ 이번 합의에서도 그대로 남았습니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">쟁점 3. TAI(목표달성장려금) 통합 여부</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">3. DS부문 특별경영성과급 신설</h3>
 <p>
- TAI는 반기 단위로 사업부별 KPI를 평가해 지급하는 제도입니다.
- 노조는 OPI와 TAI를 통합하고 산정 기준을 단순화하자는 요구를 지속해왔습니다.
- 이는 직원 입장에서 예측 가능성을 높이는 효과가 있어 협상 우선순위가 높은 항목입니다.
+ DS부문 영업이익의 10.5%를 재원으로 하고, 세후 금액 전부를 자사주로 줍니다.
+ 2026~2028년분은 그해 DS부문 영업이익이 200조원 이상이어야 받습니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">쟁점 4. 복지포인트·자녀 학자금</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">4. TAI(목표달성장려금)</h3>
 <p>
- 현행 복지포인트(약 100만원/년), 자녀 학자금(대학 등록금 전액), 사내 병원 무상 이용 등을 확대할지 여부.
- 특히 자녀가 있는 30~40대 직원의 만족도와 직결되어 임금 인상보다 체감 효과가 크다는 분석이 있습니다.
+ TAI는 반기마다 월 기본급을 기준으로 지급합니다.
+ <a href="https://zdnet.co.kr/view?no=20261222150706" target="_blank" rel="noopener noreferrer">보도된</a> 2026년 하반기 지급률은 메모리 100%, 시스템LSI·파운드리 75%, MX·VD 25%입니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">쟁점 5. 노조 가입률과 단체협약 적용 범위</h3>
-<p>
- 단체협약 조항이 비조합원에게 어디까지 자동 적용되는지가 인사팀과 노조의 신경전 영역입니다.
-</p>
-
-<h2 class="mt-12 text-2xl font-bold text-primary">📊 직급별 예상 인상폭 시뮬레이션</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📊 연봉별 인상폭 계산 예</h2>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
   <thead class="bg-secondary">
    <tr>
-    <th class="p-3 text-left">직급(2025년 연봉 가정)</th>
-    <th class="p-3 text-left">5% 인상 시</th>
-    <th class="p-3 text-left">6% 인상 시</th>
-    <th class="p-3 text-left">7% 인상 시</th>
+    <th class="p-3 text-left">2025년 연봉 (예)</th>
+    <th class="p-3 text-left">기본 4.1%만 적용</th>
+    <th class="p-3 text-left">평균 6.2% 적용</th>
    </tr>
   </thead>
   <tbody>
    <tr class="border-t border-border">
-    <td class="p-3">사원 (5,500만원)</td>
-    <td class="p-3">5,775만원</td>
-    <td class="p-3">5,830만원</td>
-    <td class="p-3 font-bold text-primary">5,885만원</td>
+    <td class="p-3">5,500만원</td>
+    <td class="p-3">5,726만원</td>
+    <td class="p-3">5,841만원</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">대리 (7,500만원)</td>
-    <td class="p-3">7,875만원</td>
-    <td class="p-3">7,950만원</td>
-    <td class="p-3 font-bold text-primary">8,025만원</td>
+    <td class="p-3">7,500만원</td>
+    <td class="p-3">7,808만원</td>
+    <td class="p-3">7,965만원</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">책임 (1억)</td>
-    <td class="p-3">1억 500만원</td>
-    <td class="p-3">1억 600만원</td>
-    <td class="p-3 font-bold text-primary">1억 700만원</td>
+    <td class="p-3">1억원</td>
+    <td class="p-3">1억 410만원</td>
+    <td class="p-3">1억 620만원</td>
    </tr>
-   <tr class="border-t border-border bg-primary/5">
-    <td class="p-3 font-bold">수석 (1억 4,000만원)</td>
-    <td class="p-3 font-bold">1억 4,700만원</td>
-    <td class="p-3 font-bold">1억 4,840만원</td>
-    <td class="p-3 font-bold text-primary">1억 4,980만원</td>
+   <tr class="border-t border-border">
+    <td class="p-3">1억 4,000만원</td>
+    <td class="p-3">1억 4,574만원</td>
+    <td class="p-3">1억 4,868만원</td>
    </tr>
   </tbody>
  </table>
 </div>
 
 <p class="text-xs text-muted-foreground mt-2">
- ※ 위 표는 기본 연봉만 반영. OPI/TAI 성과급은 별도. 실제 타결 인상률은 평균 6.2%입니다.
+ ※ 연봉에 인상률을 곱한 값입니다(만원 반올림). OPI·TAI는 넣지 않았습니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">💡 인상분을 받을 때 챙길 4가지</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">💡 인상 뒤에 챙길 4가지</h2>
 
 <ul class="space-y-3 mt-4">
- <li><strong>① 소급분 일시 입금:</strong> 인상분은 2026년 3월 급여부터 소급됩니다. 한 번에 들어온 소급분은 단기 적금이나 CMA로 분산하면 이자 손실을 줄일 수 있습니다.</li>
+ <li><strong>① 소급분 확인:</strong> 인상분은 2026년 3월 급여부터 소급됩니다. 급여명세서에서 소급 금액과 공제액을 확인하세요.</li>
  <li><strong>② 세율 구간 변동 가능:</strong> 인상분이 과세표준 1.5억·3억·5억 구간을 넘기는 직원은 구간 변동을 미리 계산해야 합니다.</li>
  <li><strong>③ 우리사주 청약 한도 재계산:</strong> 연봉의 일정 비율로 한도가 설정되는 경우, 인상분만큼 청약 가능액이 늘어납니다.</li>
- <li><strong>④ 주택대출 한도 재산정 가능:</strong> 연봉 증가는 DSR·DTI 한도 확대로 이어집니다. 대출 갈아타기·증액 계획이 있다면 협상 타결 직후가 적기.</li>
+ <li><strong>④ 주택대출 한도 재산정 가능:</strong> 연봉이 늘면 DSR 한도도 늘어납니다. 대출 계획이 있다면 바뀐 소득으로 한도를 다시 확인하세요.</li>
 </ul>
 
 ${DISCLAIMER_HTML}
@@ -141,20 +130,12 @@ ${DISCLAIMER_HTML}
 </div>
 `;
 
-// PS 5년 추이 표(2026-09-27 대조). 표는 본문 광고 GuideMidAd 와 InArticleAd 사이라 셀 폭이 바뀌면 열 너비·줄바꿈이 달라져
-// 아래 광고가 움직인다 — 아래 정정은 모두 320~1440px 1px 간격 + 1536·1920px 에서 광고 top 차이 0 을 확인한 폭 맞춤이다.
+// PS 추이 표 — 광고 사이에 있어 셀 폭이 바뀌면 줄바꿈이 달라져 아래 광고가 움직인다. 고치면 320~1442px 를 다시 잰다.
 // - 2022·2025년 행: 계산기 psData.ts PS_HISTORY 값을 그대로 끼워 넣는다(영업이익 = DART 사업보고서 감사 후 연결, PS = 보도 기준).
-//   2022년 PS 820% = 회사 사내 공지 인용 보도(이투데이 2023-02-01, https://www.etoday.co.kr/news/view/2217429), 영업이익 6.8조
-//   (rcpNo 20230321001209 — 잠정 공시 7조66억원과 다름). 2025년 47.2조(rcpNo 20260317000635)·PS 2,964%(2026-02-05 지급, 보도):
-//   옛 '30조원+'·'1,500% 안팎' 정정. PS 칸 뒤의 ' 지급'은 옛 ' 안팎'과 같은 한글 2음절 — 표 숫자는 tabular-nums 라 폭이 같다.
-// - 2021·2024년 행(12조·23조)은 psData(12.4·23.5)를 내림한 옛 표기 그대로다 — 소수점을 붙이면 셀 폭이 바뀌므로 전 폭을 다시 잰 뒤에만.
-// - 2026년 행: 5월 작성 당시 전망(연 30~35조·PS 1,000~1,500%)은 상반기 영업이익 98.2조(회사 발표, psData H1_2026_PROFIT_TRIL)와
-//   맞지 않아 철회했다. 두 숫자는 영업이익·PS 열의 최소 폭(줄바꿈 없는 가장 긴 덩어리)을 정하는 값이라 지우거나 바꾸면
-//   320~544px 에서 표 높이가 바뀐다(2026-09-27 측정) — 그래서 글자는 두고 <s> 취소선과 '(정정)'·'기존 전망 철회'
-//   (옛 '(예상)'·'삼성 경쟁 격화'와 같은 음절 구조)로 철회를 표시한다. 실제 수치·9/16 가결 내용은 레이아웃 푸터 광고 아래
-//   보강 섹션(src/lib/guides/supplements.ts)에 있다. 2026년 행은 2027년 초 연간 실적·PS 확정 뒤 글 재작성(또는 PS 이력
-//   가이드로 308 통합) 때 실제 값으로 바꾼다.
-// - 본문 '합의선 추정: 5.5~7.0%' → '당시의 추정: 5.5~7.0%'(같은 3·2음절). 실제 타결 인상률 6.3% 는 보강 섹션.
+//   2022년 PS 820% = 이투데이 2023-02-01(https://www.etoday.co.kr/news/view/2217429), 영업이익 6.8조
+//   (rcpNo 20230321001209 — 잠정 공시 7조66억원과 다름). 2025년 47.2조(rcpNo 20260317000635)·PS 2,964%(2026-02-05 지급, 보도).
+// - 2021·2024년 행(12.4조·23.5조)도 psData 와 같은 값이다(2026-12-25 에 소수점까지 적고 다시 쟀다).
+// - 2026년 행: 1~3분기 누적 181.5조(psData Q1_Q3_2026_PROFIT_TRIL, 회사 실적 발표). 연간 실적과 PS 지급률이 나오는 2027년 초에 바꾼다.
 const psGuideRow = (year: number) => {
  const row = PS_HISTORY.find((r) => r.year === year);
  if (!row || row.psRatePct == null) throw new Error(`[semiconductor-deepdive] psData PS_HISTORY 에 ${year}년 PS 가 없습니다`);
@@ -165,8 +146,9 @@ const PS_ROW_2025 = psGuideRow(2025);
 
 const skHynixWage2026 = `
 <p class="lead">
- SK하이닉스는 2024~2025년 HBM3E 슈퍼사이클로 사상 최대 PS(이익분배금)를 직원에게 지급했습니다.
- 2026년 임금협상은 9월에 타결됐습니다: <strong>기본급 6.3% 인상, 새 PS는 현금 50%, 자사주 30%, 이연 20%</strong>
+ SK하이닉스 2026년 임금협상은 9월 조합원 투표로 타결됐습니다.
+ <strong>기본급 6.3% 인상, 새 PS는 현금 50%, 자사주 30%, 이연 20%</strong>입니다.
+ 2025년분 PS(이익분배금)는 <a href="https://www.newsis.com/view/NISX20260204_0003502924" target="_blank" rel="noopener noreferrer">기본급의 2,964%</a>였습니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 SK하이닉스 보상 구조 한눈에</h2>
@@ -182,18 +164,18 @@ const skHynixWage2026 = `
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">
   <h4 class="font-bold mb-2">③ PI (생산성 격려금)</h4>
-  <p class="text-sm text-muted-foreground">반기 단위 사업부 KPI 평가. 연 2회. 최고 등급 시 기본급의 100~150%.</p>
+  <p class="text-sm text-muted-foreground">반기 영업이익률로 정함. 연 2회. 30% 이상이면 기본급의 150%.</p>
  </div>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📈 PS 5년 추이와 2026년 전망</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📈 PS 5년 추이와 2026년 실적</h2>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
   <thead class="bg-secondary">
    <tr>
     <th class="p-3 text-left">연도</th>
-    <th class="p-3 text-left">영업이익(추정)</th>
+    <th class="p-3 text-left">영업이익(공시)</th>
     <th class="p-3 text-left">PS 지급률(기본급 기준)</th>
     <th class="p-3 text-left">시장 상황</th>
    </tr>
@@ -201,7 +183,7 @@ const skHynixWage2026 = `
   <tbody>
    <tr class="border-t border-border">
     <td class="p-3">2021</td>
-    <td class="p-3">12조원</td>
+    <td class="p-3">12.4조원</td>
     <td class="p-3">1,000%</td>
     <td class="p-3">호황</td>
    </tr>
@@ -219,7 +201,7 @@ const skHynixWage2026 = `
    </tr>
    <tr class="border-t border-border bg-primary/5">
     <td class="p-3 font-bold">2024</td>
-    <td class="p-3 font-bold">23조원</td>
+    <td class="p-3 font-bold">23.5조원</td>
     <td class="p-3 font-bold text-primary">1,500%</td>
     <td class="p-3">HBM 본격 매출</td>
    </tr>
@@ -227,38 +209,37 @@ const skHynixWage2026 = `
     <td class="p-3 font-bold">2025</td>
     <td class="p-3 font-bold">${PS_ROW_2025.op}</td>
     <td class="p-3 font-bold text-primary">${PS_ROW_2025.ps} 지급</td>
-    <td class="p-3">HBM3E 양산 안정화</td>
+    <td class="p-3">PS 상한 폐지</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3 font-bold">2026 (정정)</td>
-    <td class="p-3"><s>30~35조원</s></td>
-    <td class="p-3"><s>1,000~1,500%</s></td>
-    <td class="p-3">HBM4 진입, 기존 전망 철회</td>
+    <td class="p-3 font-bold">2026</td>
+    <td class="p-3">181.5조원</td>
+    <td class="p-3">2027년 확정</td>
+    <td class="p-3">1~3분기 누적</td>
    </tr>
   </tbody>
  </table>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">🎯 2026년 임단협 핵심 변수</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">🎯 2026년 임단협 합의 결과</h2>
 
-<h3 class="text-xl font-bold mt-8 mb-3">변수 1. 기본급 인상률</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">1. 기본급 인상률</h3>
 <p>
+ 2026년 인상률은 <strong>6.3%</strong>입니다.
  2025년 임단협에서는 6.0% 인상됐습니다.
- 2026년은 사상 최대 이익으로 노조 요구안이 7~9%대로 상향될 수 있다고 봤습니다.
- <strong>당시의 추정: 5.5~7.0%</strong>
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">변수 2. PS 산정 기준 변경 가능성</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">2. PS 지급 방식</h3>
 <p>
- PS는 영업이익 일정 비율 자체에 연동되지만, '기본급'을 기준으로 환산하는 점이 직원 만족도에 영향을 줍니다.
- 노조는 산정 기준을 '통상임금' 또는 '총연봉'으로 확대 적용해달라는 요구를 반복해왔습니다.
- 이 변경이 실현되면 같은 영업이익에서도 직원 수령액이 20~30% 증가하는 효과가 있습니다.
+ 재원은 영업이익의 10%이고 상한은 없습니다. 이 기준은 그대로입니다.
+ 2026년분부터는 당해에 현금 50%와 자사주 30%를 받고, 1년 뒤와 2년 뒤에 주식으로 10%씩 더 받습니다.
+ 지급률이 기본급의 1,000%에 못 미치면 <a href="https://news.mtn.co.kr/news-detail/2026091609515468850" target="_blank" rel="noopener noreferrer">전액 현금</a>으로 받습니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">변수 3. PI 등급 분포 조정</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">3. PI 지급률 기준</h3>
 <p>
- PI는 사업부별로 'S/A/B/C/D' 5단계 등급으로 지급되며, 최고 등급(S) 비율을 현재 약 10%에서 20%로 확대해달라는 요구가 있습니다.
- 호황기에 사업부 간 격차가 작아지고 있다는 점이 노조의 근거입니다.
+ <a href="https://www.etoday.co.kr/news/view/2297461" target="_blank" rel="noopener noreferrer">보도된</a> PI 지급률은 생산량 목표를 이룬 반기의 영업이익률로 정해집니다.
+ 영업이익률 30% 이상이면 기본급의 150%, 15% 이상이면 125%, 0% 이상이면 100%입니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">💡 PS 받고 나면 해야 할 3가지</h2>
@@ -289,7 +270,7 @@ const samsungHynix2026Deepdive = `
  단순 연봉 비교를 넘어 OPI vs PS, TAI vs PI, 자사주 제도, 사이클 노출도, 그리고 직원이 실제 느끼는 '체감 보상'까지 종합 비교합니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📊 종합 보상 비교표 (2026년 기준 추정)</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📊 종합 보상 비교표 (공시·보도 기준)</h2>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
@@ -312,19 +293,19 @@ const samsungHynix2026Deepdive = `
     <td class="p-3">PS(연 1회) + PI(반기 2회)</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">2024 호황기 성과급</td>
+    <td class="p-3">2024년분 성과급</td>
     <td class="p-3">연봉의 14%</td>
     <td class="p-3 font-bold">연봉의 75%</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">2023 다운사이클 성과급</td>
+    <td class="p-3">2023년분 성과급</td>
     <td class="p-3 font-bold text-amber-600">OPI 0%</td>
     <td class="p-3 text-red-600">PS 0%</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">자사주 제도</td>
-    <td class="p-3">우리사주 + 매입대출 이자 보전</td>
-    <td class="p-3">우리사주 + 매입대출 이자 보전</td>
+    <td class="p-3">자사주 지급</td>
+    <td class="p-3">DS 특별경영성과급 전액</td>
+    <td class="p-3">2026년분 PS의 절반</td>
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">근무지</td>
@@ -334,17 +315,17 @@ const samsungHynix2026Deepdive = `
    <tr class="border-t border-border">
     <td class="p-3">사택/주거지원</td>
     <td class="p-3">기숙사·사택·주거지원금</td>
-    <td class="p-3">기숙사·사택·해피프라이데이(월 1회 휴무)</td>
+    <td class="p-3">기숙사·사택</td>
+   </tr>
+   <tr class="border-t border-border">
+    <td class="p-3">2025년분 성과급</td>
+    <td class="p-3"><a href="https://ceoscoredaily.com/page/view/2026011616174554519" target="_blank" rel="noopener noreferrer">연봉의 47%</a></td>
+    <td class="p-3 font-bold"><a href="https://www.newsis.com/view/NISX20260204_0003502924" target="_blank" rel="noopener noreferrer">연봉의 148%</a></td>
    </tr>
    <tr class="border-t border-border bg-primary/5">
-    <td class="p-3 font-bold">10년차 호황기 총보상 추정</td>
-    <td class="p-3 font-bold">1.5~1.7억원</td>
-    <td class="p-3 font-bold text-primary">1.7~2.2억원</td>
-   </tr>
-   <tr class="border-t border-border bg-amber-50 dark:bg-amber-950/20">
-    <td class="p-3 font-bold">10년차 다운사이클 총보상 추정</td>
-    <td class="p-3 font-bold text-amber-700">1.1~1.3억원</td>
-    <td class="p-3 font-bold text-amber-700">0.9~1.1억원</td>
+    <td class="p-3 font-bold">연봉 1억원의 2025년분</td>
+    <td class="p-3 font-bold">4,700만원</td>
+    <td class="p-3 font-bold">1억 4,820만원</td>
    </tr>
   </tbody>
  </table>
@@ -377,10 +358,10 @@ const samsungHynix2026Deepdive = `
  SK하이닉스는 2027년 이후 미국 인디애나 첨단 패키징 공장 가동 시 일부 인력 해외 파견 기회 확대.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">5. 자사주 매입의 장기 ROI</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">5. 자사주로 받는 성과급</h3>
 <p>
- 두 회사 모두 우리사주 매입 시 매입대출 이자 보전 제도가 있습니다.
- 다만 사이클 정점(2026~2027 추정)에 매입한 자사주는 이듬해 조정 국면에서 일시적 평가손이 발생할 수 있어 분할 매입이 안전.
+ 두 회사 모두 성과급의 일부를 자사주로 줍니다.
+ 주가가 내리면 받은 주식의 값도 줄어듭니다. 언제부터 팔 수 있는지 먼저 확인하세요.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">6. 워라밸과 라이프스타일</h3>
@@ -589,111 +570,92 @@ ${DISCLAIMER_HTML}
 </div>
 `;
 
+/** 실적 연도별 SK하이닉스 영업이익과 PS — 정본 psData PS_HISTORY. 넷째 칸은 월 기준급 400만원일 때의 세전 금액 */
+const HBM_EXAMPLE_MONTHLY = 400;
+const hbmPsRows = PS_HISTORY.map(({ year, opTril, psRatePct }) => {
+ if (psRatePct == null || opTril == null) throw new Error(`[semiconductor-deepdive] psData PS_HISTORY ${year}년 값이 비었습니다`);
+ const amount = Math.round((HBM_EXAMPLE_MONTHLY * psRatePct) / 100);
+ return `   <tr class="border-t border-border">
+    <td class="p-3">${year}년</td>
+    <td class="p-3">${opTril < 0 ? `${-opTril}조원 적자` : `${opTril}조원`}</td>
+    <td class="p-3">${psRatePct.toLocaleString("en-US")}%</td>
+    <td class="p-3 font-bold">${amount === 0 ? "0원" : formatManwonKorean(amount)}</td>
+   </tr>`;
+}).join("\n");
+
+// 2026-12-25: 근거 없이 적었던 가격 전망(10~20%·30~50% 조정)과 자산별 추천 비중 표를 빼고, 실제로 있었던 세 가지 해
+// (2024~2025 호황·2022 둔화·2023 적자)의 성과급으로 다시 썼다. 삼성전자 DS부문 OPI 0%(2023년분)·47%(2025년분)는 언론 보도,
+// SK하이닉스 값은 psData. HBM 일정: SK하이닉스 뉴스룸(2024-03-19 HBM3E 양산), 삼성전자 2025년 3분기 실적 발표(전 고객 양산 판매).
 const hbmSupercycleWorker2026 = `
 <p class="lead">
- HBM(고대역폭메모리)은 2024~2025년 AI 가속기 폭증과 함께 메모리 업계의 게임 체인저가 되었습니다.
- 직장인이 단순히 '회사 주가 오른다'를 넘어, HBM 사이클을 자신의 자산 배분에 어떻게 반영할지가 중요합니다.
- 본 가이드는 HBM 산업 구조 → 2026년 슈퍼사이클 시나리오 → 직장인 자산 전략까지 단계별로 정리합니다.
+ HBM(고대역폭메모리)은 AI 반도체에 들어가는 비싼 메모리로, 2024년부터 메모리 회사의 이익을 크게 늘렸습니다.
+ 반도체 회사의 성과급은 호황과 불황에 따라 0원이 되기도 하고 연봉을 넘기도 합니다.
+ HBM 일정과 지난 5년의 실제 성과급을 보고, 좋은 해와 나쁜 해를 함께 준비하는 방법을 정리했습니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">🔬 HBM이 왜 게임 체인저인가</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">🔬 HBM이 회사 이익을 바꾼 이유</h2>
 
 <p>
- 일반 DRAM 대비 HBM의 단위 가격은 약 5~7배.
- 같은 웨이퍼에서 HBM을 만들면 매출과 마진이 모두 점프합니다.
- 더 중요한 건 <strong>고객 다변화의 거꾸로 효과</strong>: 엔비디아·AMD·구글·메타·아마존 등 빅테크 AI 가속기 수요가 모두 HBM으로 몰리면서 메모리 업계의 수요 변동성이 일시적으로 낮아졌습니다.
+ HBM은 D램 여러 장을 쌓아 만들어 같은 용량의 일반 D램보다 훨씬 비쌉니다.
+ 엔비디아, AMD, 구글 같은 회사가 AI 반도체에 넣으려고 다음 해 물량까지 미리 계약합니다.
+ 그래서 가격이 잘 떨어지지 않지만, <strong>AI 투자가 줄거나 공급이 한꺼번에 늘면</strong> 이익도 성과급도 빠르게 줄어들 수 있습니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📅 HBM 로드맵과 사이클 단계</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📅 HBM 세대별 일정</h2>
 
 <div class="space-y-4 mt-6">
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-green-500">
-  <h4 class="font-bold mb-2">2024 — HBM3E 8단 양산 본격화</h4>
-  <p class="text-sm">SK하이닉스가 선도. 삼성도 8단 진입. 시장 규모 약 200억 달러.</p>
+  <h4 class="font-bold mb-2">2024 — HBM3E 8단 양산</h4>
+  <p class="text-sm">SK하이닉스가 3월에 먼저 양산을 시작했습니다.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-blue-500">
-  <h4 class="font-bold mb-2">2025 — HBM3E 12단 + 삼성 본격 참전</h4>
-  <p class="text-sm">12단 제품 엔비디아 퀄 통과. 점유율 재편 시작.</p>
+  <h4 class="font-bold mb-2">2025 — HBM3E 12단 확대</h4>
+  <p class="text-sm">삼성전자도 3분기에 고객사 전체로 공급을 넓혔습니다.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-primary">
-  <h4 class="font-bold mb-2">2026 — HBM4 양산 진입</h4>
-  <p class="text-sm">베이스 다이를 로직 파운드리(TSMC·삼성 파운드리)에서 제작 → 새 공급망 등장.</p>
+  <h4 class="font-bold mb-2">2026 — HBM4 양산</h4>
+  <p class="text-sm">맨 아래 칩을 파운드리 공정으로 만드는 첫 세대입니다.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-amber-500">
-  <h4 class="font-bold mb-2">2027~2028 — 캐파 증설 결과 본격 반영</h4>
-  <p class="text-sm">SK하이닉스 미국 인디애나, 청주 M15X, 삼성 평택 P4 가동. 가격 협상력 변동 가능성.</p>
+  <h4 class="font-bold mb-2">2027~2028 — 새 공장 가동</h4>
+  <p class="text-sm">청주 M15X, 평택 P4, 미국 인디애나 공장이 돌면 공급이 늘어납니다.</p>
  </div>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">🎯 직장인을 위한 3가지 자산 시나리오</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">🎯 실제로 있었던 세 가지 해</h2>
 
-<h3 class="text-xl font-bold mt-8 mb-3">시나리오 A. 강세 지속</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">호황: 2024년과 2025년</h3>
 <p>
- AI 가속기 수요가 2027년까지 두 자릿수 성장 → HBM 점유율 격차 유지 → 메모리 영업이익률 30%+ 유지.
- 직장인 대응: 자사주 보유분 그대로 유지, 적립식 매수 지속, ISA 한도 비과세 매매 확대.
+ SK하이닉스 PS는 기준급의 1,500%와 2,964%, 삼성전자 DS부문의 2025년분 OPI는 연봉의 47%였습니다.
+ 할 일: 세금을 뗀 금액으로 대출 상환과 저축을 정하고, 월급처럼 쓰지 않습니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">시나리오 B. 정점 후 완만한 조정</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">둔화: 2022년</h3>
 <p>
- 2026년 정점 → 2027년 캐파 증설 본격 반영 → 가격 10~20% 조정.
- 직장인 대응: 자사주 비중을 금융자산의 25% 이하로 점진 조정, PS 받은 자금의 30% 채권형 ETF 분산.
+ SK하이닉스 영업이익이 절반 가까이 줄었고 PS는 1,000%에서 820%가 됐습니다.
+ 할 일: 월급, 성과급, 주식이 모두 한 회사에 걸려 있지 않은지 확인합니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">시나리오 C. 급격한 다운사이클</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">적자: 2023년</h3>
 <p>
- 빅테크 AI 자본지출 둔화 + 캐파 과잉 → 2027~2028 메모리 가격 30~50% 조정.
- 직장인 대응: 고정비를 기본급 100% 기준으로 재설계, 비상금 6개월치 확보, 단기 대출 우선 상환.
+ SK하이닉스는 PS가 없었고, 삼성전자 DS부문 OPI도 0%였습니다.
+ 할 일: 성과급이 0원이어도 낼 수 있게 고정비를 잡고, 비상금 6개월치를 모아 둡니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📊 시나리오별 추천 자산 배분</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📊 5년 동안 성과급은 이렇게 움직였습니다</h2>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
   <thead class="bg-secondary">
    <tr>
-    <th class="p-3 text-left">자산</th>
-    <th class="p-3 text-left">강세 시</th>
-    <th class="p-3 text-left">정점 후 조정 시</th>
-    <th class="p-3 text-left">다운사이클 시</th>
+    <th class="p-3 text-left">실적 연도</th>
+    <th class="p-3 text-left">SK하이닉스 영업이익</th>
+    <th class="p-3 text-left">PS</th>
+    <th class="p-3 text-left">기준급 ${HBM_EXAMPLE_MONTHLY}만원이면</th>
    </tr>
   </thead>
   <tbody>
-   <tr class="border-t border-border">
-    <td class="p-3">자사주(삼성/하이닉스)</td>
-    <td class="p-3">25~30%</td>
-    <td class="p-3">15~20%</td>
-    <td class="p-3">10% 이하</td>
-   </tr>
-   <tr class="border-t border-border">
-    <td class="p-3">S&P 500·나스닥 ETF</td>
-    <td class="p-3">20%</td>
-    <td class="p-3">25%</td>
-    <td class="p-3">30%</td>
-   </tr>
-   <tr class="border-t border-border">
-    <td class="p-3">채권형 ETF·예금</td>
-    <td class="p-3">10%</td>
-    <td class="p-3">15%</td>
-    <td class="p-3">25%</td>
-   </tr>
-   <tr class="border-t border-border">
-    <td class="p-3">금·달러</td>
-    <td class="p-3">5%</td>
-    <td class="p-3">10%</td>
-    <td class="p-3">10%</td>
-   </tr>
-   <tr class="border-t border-border">
-    <td class="p-3">부동산(자가)</td>
-    <td class="p-3">30%</td>
-    <td class="p-3">25%</td>
-    <td class="p-3">20%</td>
-   </tr>
-   <tr class="border-t border-border bg-primary/5">
-    <td class="p-3 font-bold">현금성</td>
-    <td class="p-3 font-bold">10%</td>
-    <td class="p-3 font-bold">10%</td>
-    <td class="p-3 font-bold">5%</td>
-   </tr>
+${hbmPsRows}
   </tbody>
  </table>
 </div>
@@ -701,11 +663,11 @@ const hbmSupercycleWorker2026 = `
 <h2 class="mt-12 text-2xl font-bold text-primary">💡 HBM 시대의 직장인 체크리스트</h2>
 
 <ul class="space-y-3 mt-4">
- <li>☐ 분기 실적 발표에서 HBM 매출 비중 추이 모니터링 (회사 IR 페이지)</li>
- <li>☐ 엔비디아·AMD 분기 가이던스 데이터센터 비중 60%+ 유지 여부</li>
- <li>☐ DDR5 일반 메모리 가격 추이 (DRAMeXchange)</li>
- <li>☐ 본인 자사주 평가액이 금융자산의 30%를 넘는지 분기마다 점검</li>
- <li>☐ 호황기 PS의 30% 이상은 다른 자산군으로 분산</li>
+ <li>☐ 성과급을 빼고도 매달 적자가 나지 않는지</li>
+ <li>☐ 내 금융자산에서 회사 주식이 차지하는 비중</li>
+ <li>☐ 분기 실적 발표의 HBM 매출 비중 (회사 IR 페이지)</li>
+ <li>☐ 엔비디아·AMD의 데이터센터 매출 추이</li>
+ <li>☐ 일반 D램 가격 추이 (DRAMeXchange)</li>
 </ul>
 
 ${DISCLAIMER_HTML}
@@ -864,9 +826,9 @@ ${DISCLAIMER_HTML}
 
 const chipRsuStockTax2026 = `
 <p class="lead">
- 반도체 대기업 직원의 자산 구성에서 우리사주·자사주 매입 비중은 30%를 넘는 경우가 흔합니다.
+ 반도체 대기업 직원은 월급과 성과급, 자사주가 한 회사에 몰리기 쉽습니다.
  매입 시점과 매도 시점의 세금 처리를 잘못하면 같은 보유 기간에도 실효 수익률이 크게 달라집니다.
- 본 가이드는 우리사주·매입대출·임원 RSU·자사주 매도 시 세금까지 직장인 관점에서 통합 정리합니다.
+ 이 글은 우리사주·성과급 자사주·RSA와 PSU·매도 시 세금까지 직장인 관점에서 정리합니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📚 4가지 자사주 제도 한눈에</h2>
@@ -878,14 +840,14 @@ const chipRsuStockTax2026 = `
   <p class="text-xs"><strong>세무:</strong> 청약 차익은 근로소득 비과세. 매도 시점에 양도소득세 적용 가능성.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">
-  <h4 class="font-bold mb-2">② 우리사주 매입대출</h4>
-  <p class="text-sm text-muted-foreground mb-2">회사가 이자 일부 보전. 본인 부담 이자는 비용 처리 불가.</p>
-  <p class="text-xs"><strong>세무:</strong> 회사 보전 이자는 근로소득에 합산되어 과세.</p>
+  <h4 class="font-bold mb-2">② 성과급 자사주</h4>
+  <p class="text-sm text-muted-foreground mb-2">삼성전자 OPI의 0~50%, SK하이닉스 PS의 30%.</p>
+  <p class="text-xs"><strong>세무:</strong> 받을 때 시가로 근로소득 과세.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-primary">
-  <h4 class="font-bold mb-2">③ 임원 RSU (양도제한조건부주식)</h4>
-  <p class="text-sm text-muted-foreground mb-2">상무 이상 일부 직군. 베스팅 기간 후 부여. 베스팅 시점에 시가 기준 근로소득 과세.</p>
-  <p class="text-xs"><strong>세무:</strong> 베스팅 시점 가치 = 근로소득 과세. 이후 양도 차익은 별도 양도소득세.</p>
+  <h4 class="font-bold mb-2">③ RSA·PSU (조건부 주식)</h4>
+  <p class="text-sm text-muted-foreground mb-2">삼성전자 RSA는 5만 1,647명 대상. 1년(임원 2년) 매도 제한.</p>
+  <p class="text-xs"><strong>세무:</strong> 받는 시점 시가 = 근로소득 과세. 이후 장내 차익은 소액주주 비과세.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">
   <h4 class="font-bold mb-2">④ 일반 자사주 직접 매수</h4>
@@ -929,9 +891,9 @@ const chipRsuStockTax2026 = `
     <td class="p-3 font-bold text-amber-700">6,615만원</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">임원 RSU 매도</td>
-    <td class="p-3">베스팅 시 근로소득 과세 + 매도 시 양도세 가능</td>
-    <td class="p-3">6,300만원~ (개인 누진세율 의존)</td>
+    <td class="p-3">RSA·PSU 매도</td>
+    <td class="p-3">받을 때 근로소득 과세, 대주주 아니면 매도 비과세</td>
+    <td class="p-3">받을 때 세율에 따라 다름</td>
    </tr>
   </tbody>
  </table>
@@ -943,10 +905,10 @@ const chipRsuStockTax2026 = `
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 매수·매도 시점 결정 4원칙</h2>
 
-<h3 class="text-xl font-bold mt-8 mb-3">원칙 1. 우리사주 청약은 시장가 -할인폭이 본인 부담 이자보다 클 때만</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">원칙 1. 대출로 청약할 때는 할인폭이 이자보다 클 때만</h3>
 <p>
- 회사가 보전해주는 이자 외에 본인이 부담하는 이자가 시장가 대비 할인폭보다 크면, 청약 자체가 손해가 됩니다.
- 청약 직전에 본인 부담 이자율과 청약 할인율을 명확히 계산.
+ 빌린 돈으로 청약하면 1년 동안 낼 이자가 시장가 대비 할인폭보다 클 때 청약 자체가 손해가 됩니다.
+ 청약 전에 이자율과 할인율을 계산하세요.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">원칙 2. ISA 한도 우선, 그다음 일반 계좌</h3>
@@ -957,8 +919,8 @@ const chipRsuStockTax2026 = `
 
 <h3 class="text-xl font-bold mt-8 mb-3">원칙 3. 보호예수 해제일 매도 가능 시점 캘린더에 등록</h3>
 <p>
- 우리사주 1년 보호예수 해제일을 캘린더에 등록하고, 그 시점에 시장 상황을 점검해 부분 매도 여부를 결정.
- 호황기 사이클 정점에 해제일이 걸린다면 절호의 차익실현 기회.
+ 우리사주 1년 보호예수 해제일을 캘린더에 등록하고, 그 시점에 자산 비중을 점검해 부분 매도 여부를 결정.
+ 해제일의 주가는 미리 알 수 없습니다.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">원칙 4. 매도 시점과 과세 유형 확인</h3>
@@ -967,9 +929,9 @@ const chipRsuStockTax2026 = `
  단순 주식 매도 차익을 모두 종합소득세에 더하거나, 분산 매도만으로 세금이 줄어든다고 계산하지 않습니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">🧮 사례: PS + 우리사주 통합 절세 시뮬레이션</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">🧮 계산 예: PS + 우리사주 통합 절세</h2>
 
-<p>SK하이닉스 10년차(연봉 1.2억) PS 6,000만원 + 우리사주 평가차익 2,000만원 케이스:</p>
+<p>연봉 1.2억, PS 6,000만원, 우리사주 차익 2,000만원을 가정한 값입니다.</p>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
@@ -1014,8 +976,8 @@ ${DISCLAIMER_HTML}
 export const semiconductorDeepdiveGuides = [
  {
   slug: "samsung-wage-negotiation-2026",
-  title: "삼성전자 2026 임금협상 타결 — 평균 6.2% 인상, OPI·복지 핵심 쟁점",
-  description: "2026년 5월 27일 투표로 타결된 삼성전자 임금협상. 5가지 핵심 쟁점, 직급별 예상 인상폭, 소급분 가계 준비까지.",
+  title: "삼성전자 2026 임금협상 타결 — 평균 6.2% 인상, OPI 유지",
+  description: "2026년 5월 27일 투표로 타결된 삼성전자 임금협상. 핵심 합의 결과, 연봉별 실제 인상폭, 소급분 가계 준비까지.",
   category: "주식",
   tags: ["삼성전자", "임금협상", "OPI", "TAI", "2026", "노사협상"],
   level: "중급" as const,
@@ -1064,7 +1026,7 @@ export const semiconductorDeepdiveGuides = [
  {
   slug: "hbm-supercycle-worker-2026",
   title: "HBM 슈퍼사이클 2026 - 반도체 직장인 자산 시나리오 3가지 🚀",
-  description: "HBM3E·HBM4 로드맵과 2026년 정점 가능성. 강세/조정/다운사이클 시나리오별 자산 배분 가이드와 직장인 체크리스트.",
+  description: "HBM3E·HBM4 일정과 5년 동안의 실제 성과급. 호황·둔화·적자였던 해에 맞춘 저축·생활비 준비와 체크리스트.",
   category: "주식",
   tags: ["HBM", "슈퍼사이클", "자산배분", "반도체", "직장인", "2026"],
   level: "고급" as const,
@@ -1088,7 +1050,7 @@ export const semiconductorDeepdiveGuides = [
  {
   slug: "chip-rsu-stock-tax-2026",
   title: "반도체 우리사주·RSU·자사주 절세 통합 가이드 2026 💼",
-  description: "우리사주 청약, 매입대출, 임원 RSU, 일반 자사주 매도까지. 매수·매도 시점별 세금과 4가지 절세 원칙.",
+  description: "우리사주 청약, 성과급 자사주, RSA·PSU, 매도 세금까지. 매수·매도 시점별 세금과 4가지 절세 원칙.",
   category: "주식",
   tags: ["우리사주", "RSU", "자사주", "절세", "양도소득세", "반도체"],
   level: "고급" as const,

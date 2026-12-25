@@ -7,6 +7,8 @@
 //   클라이언트로 넘겨 모든 가이드 쪽이 다른 글의 보강까지 싣고 갔다. 여기에 맵을 props 로 넘기지 않는다.
 // data-msy-module: layout.tsx 의 [data-msy-module] 클릭 위임 계측(guide_cta_click, position=모듈명)에 잡힌다.
 
+import { fitPhoneTables } from "@/lib/phoneTables";
+
 // GuidePageClient.tsx 의 PROSE_CLASS 와 동일 문자열(복제). 본문 prose 스타일을 바꾸면 두 곳을 같이 갱신할 것.
 const PROSE_CLASS = `prose prose-lg max-w-none
  prose-headings:font-bold prose-headings:tracking-tight prose-headings:scroll-mt-28
@@ -36,7 +38,7 @@ export default function GuideSupplement({ html, maxWidth = "3xl" }: GuideSupplem
       aria-label="추가로 확인할 내용"
       className={`${MAX_WIDTH_CLASS[maxWidth]} mx-auto px-4 sm:px-6 lg:px-8 mt-4 mb-12`}
     >
-      <div className={PROSE_CLASS} dangerouslySetInnerHTML={{ __html: html }} />
+      <div className={PROSE_CLASS} dangerouslySetInnerHTML={{ __html: fitPhoneTables(html, 32) }} />
     </section>
   );
 }

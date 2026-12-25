@@ -100,7 +100,7 @@ export default function CompanyIndustryRank({
 
       <p className="mt-4 text-xs text-faint-blue">
         신입 영끌 연봉(기본급 + 평균 인센티브) 추정치 기준 · 페이지 갱신{" "}
-        {company.lastUpdated}
+        <span className="whitespace-nowrap">{company.lastUpdated}</span>
       </p>
 
       {/* 전체 랭킹 허브로 — 업종 순위 ↔ 전체 순위 양방향 내부링크 */}

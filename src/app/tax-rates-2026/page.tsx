@@ -129,7 +129,7 @@ export default function TaxRates2026Page() {
  과세표준 기준 8단계 누진세율. 지방소득세 10% 별도 (세액의 10%).
  </p>
  <div className="overflow-x-auto">
- <table className="w-full text-sm">
+ <table className="ms-tight-table w-full text-sm">
  <thead>
  <tr className="border-b-2 border-canvas-200">
  <th className="py-3 px-2 text-left text-navy font-bold">과세표준</th>
@@ -174,7 +174,7 @@ export default function TaxRates2026Page() {
  증여세와 상속세는 동일한 5단계 누진세율 적용. 공제 한도만 다름.
  </p>
  <div className="overflow-x-auto">
- <table className="w-full text-sm">
+ <table className="ms-tight-table w-full text-sm">
  <thead>
  <tr className="border-b-2 border-canvas-200">
  <th className="py-3 px-2 text-left text-navy font-bold">과세표준</th>
@@ -240,7 +240,7 @@ export default function TaxRates2026Page() {
  2026년 이후 개시 사업연도분(종전 9~24%).
  </p>
  <div className="overflow-x-auto">
- <table className="w-full text-sm">
+ <table className="ms-tight-table w-full text-sm">
  <thead>
  <tr className="border-b-2 border-canvas-200">
  <th className="py-3 px-2 text-left text-navy font-bold">과세표준</th>

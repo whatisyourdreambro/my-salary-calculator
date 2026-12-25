@@ -72,7 +72,15 @@ describe("삼성 임금협상 쟁점 카드 (검토 2026-12-25)", () => {
   const page = read("src/app/samsung-negotiation-2026/page.tsx");
   it("근거 없는 가입률 추정과 OPI 재원 오기가 돌아오지 않는다", () => {
     expect(page).not.toMatch(/가입률 약 25%|DS부문 영업이익 기반|노조 7~9% 요구/);
-    expect(page).toContain("초과이익 20%가 재원");
-    expect(page).toContain("노조 7% 요구 vs 사측 6.2% 제시");
+    expect(page).toContain("노조는 연봉 50% 상한을 없애자고 했지만 상한은 남았습니다.");
+    expect(page).toContain("노조는 7%, 회사는 6.2%를 냈고 평균 6.2%로 타결됐습니다.");
+  });
+  it("2027년 교섭 상황은 마지막 광고 아래에만 있고, 근거 보도 두 건을 건다", () => {
+    const at = page.indexOf("2027년 임금교섭, 어디까지 왔나");
+    expect(at).toBeGreaterThan(page.indexOf("<HomeTopAd />"));
+    expect(page.indexOf("<HomeTopAd />")).toBe(page.lastIndexOf("<HomeTopAd />"));
+    const section = page.slice(at, page.indexOf("</section>", at));
+    for (const url of ["https://zdnet.co.kr/view/?no=20261201101348", "https://www.hankyung.com/article/202612150506g"]) expect(section).toContain(url);
+    expect(section).toContain("나온 보도 기준");
   });
 });

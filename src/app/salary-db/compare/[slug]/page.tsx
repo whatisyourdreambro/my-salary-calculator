@@ -768,12 +768,12 @@ export default async function ComparePage({ params: pendingParams }: Props) {
               </div>
               <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
                 {a.salary.entry.stock && a.salary.entry.stock.amount > 0
-                  ? `${a.salary.entry.stock.type} ${formatSalaryKorean(a.salary.entry.stock.amount)} (${a.salary.entry.stock.vesting})`
+                  ? `${a.salary.entry.stock.type} ${formatSalaryKorean(a.salary.entry.stock.amount)} (${a.salary.entry.stock.vesting.replace(" years", "년")})`
                   : "—"}
               </div>
               <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
                 {b.salary.entry.stock && b.salary.entry.stock.amount > 0
-                  ? `${b.salary.entry.stock.type} ${formatSalaryKorean(b.salary.entry.stock.amount)} (${b.salary.entry.stock.vesting})`
+                  ? `${b.salary.entry.stock.type} ${formatSalaryKorean(b.salary.entry.stock.amount)} (${b.salary.entry.stock.vesting.replace(" years", "년")})`
                   : "—"}
               </div>
             </div>

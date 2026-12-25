@@ -129,7 +129,7 @@ function RegionDisclosedPaySection({ regionId, nameShort }: { regionId: string; 
         <strong className="text-electric">{formatManwonKorean(pay.medianManwon)}</strong>입니다. 이 가운데 직원이 많은{" "}
         {pay.largestEmployers.length}곳은 아래와 같습니다.
       </p>
-      <table className="mt-4 w-full text-sm">
+      <table className="ms-tight-table mt-4 w-full text-sm">
         <caption className="sr-only">{nameShort} 본사 회사의 공시 평균 급여와 직원 수</caption>
         <thead>
           <tr>

@@ -36,19 +36,20 @@ export default function ListedSalaryBandTable({
         이 연봉대(±5~8%)인 공시기업입니다. 회사가 공시한 1인 평균 급여액이나 회사 페이지 금액과 다를 수 있습니다.
       </p>
       <div className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
-        <table className="w-full text-sm min-w-[440px]">
+        {/* 휴대폰에서는 옆으로 밀지 않게 업종 칸을 빼고, 금액은 한 줄로 둔다(2026-12-25: "1억 1,997만/원"처럼 쪼개졌다) */}
+        <table className="w-full text-sm sm:min-w-[440px]">
           <thead>
             <tr className="border-b border-canvas-200 text-left text-xs text-faint-blue">
-              <th className="py-2.5 px-3 font-bold">회사</th>
-              <th className="py-2.5 px-3 font-bold">급여총액÷인원</th>
-              <th className="py-2.5 px-3 font-bold">직원 수</th>
-              <th className="py-2.5 px-3 font-bold">업종</th>
+              <th className="py-2.5 px-2 font-bold sm:px-3">회사</th>
+              <th className="whitespace-nowrap py-2.5 px-2 font-bold sm:px-3">급여총액÷인원</th>
+              <th className="whitespace-nowrap py-2.5 px-2 font-bold sm:px-3">직원 수</th>
+              <th className="hidden py-2.5 px-3 font-bold sm:table-cell">업종</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row) => (
               <tr key={row.stockCode || row.nameKo} className="border-b border-canvas-200/60">
-                <td className="py-2 px-3 font-bold text-navy">
+                <td className="py-2 px-2 font-bold text-navy sm:px-3">
                   {row.href ? (
                     <Link href={row.href} className="hover:text-electric hover:underline">
                       {row.nameKo}
@@ -57,13 +58,13 @@ export default function ListedSalaryBandTable({
                     row.nameKo
                   )}
                 </td>
-                <td className="py-2 px-3 tabular-nums font-black text-electric">
+                <td className="whitespace-nowrap py-2 px-2 tabular-nums font-black text-electric sm:px-3">
                   {formatManwonKorean(row.avgSalaryManwon)}
                 </td>
-                <td className="py-2 px-3 tabular-nums text-muted-blue">
+                <td className="whitespace-nowrap py-2 px-2 tabular-nums text-muted-blue sm:px-3">
                   {row.employeeCount.toLocaleString("ko-KR")}명
                 </td>
-                <td className="py-2 px-3 text-muted-blue">{row.industryKo}</td>
+                <td className="hidden py-2 px-3 text-muted-blue sm:table-cell">{row.industryKo}</td>
               </tr>
             ))}
           </tbody>

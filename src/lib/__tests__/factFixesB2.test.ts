@@ -20,7 +20,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BONUS_PROFILES } from "@/data/bonusData";
-import { AGREEMENT_2026, H1_2026_PROFIT_TRIL, PS_HISTORY } from "@/app/calc/sk-hynix-bonus/psData";
+import { AGREEMENT_2026, H1_2026_PROFIT_TRIL, Q1_Q3_2026_PROFIT_TRIL, PS_HISTORY } from "@/app/calc/sk-hynix-bonus/psData";
 import { koGuides } from "@/lib/guidesContent";
 import { guideSupplements } from "@/lib/guides/supplements";
 
@@ -79,13 +79,9 @@ describe("SK하이닉스 2022년 실적분 PS 820%(회사 인용 보도 기준)"
   });
 });
 
-// 4) 반도체 심층 가이드 sk-hynix-wage-2026 PS 5년 추이 표·본문(GuideMidAd 와 InArticleAd 사이) 2026-09-27 폭 맞춤 정정.
-//    - 2025년 행: psData PS_HISTORY(47.2조 DART·PS 2,964% 보도) — PS 칸 ' 지급'은 옛 ' 안팎'과 같은 한글 2음절(표 숫자는 tabular-nums).
-//    - 2026년 행: 5월 전망(30~35조·1,000~1,500%)은 상반기 98.2조와 맞지 않아 철회. 두 숫자가 영업이익·PS 열의 최소 폭을 정해서
-//      지우면 320~544px 에서 표 높이가 바뀐다 — 글자는 두고 <s> 취소선, '(예상)'→'(정정)', '삼성 경쟁 격화'→'기존 전망 철회'.
-//    - '합의선 추정' → '당시의 추정'(같은 3·2음절).
-//    측정: 320~1440px 1px 간격 + 1536·1920px 광고 top 차이 0. 다시 고칠 때도 같은 음절 구조를 지키고 전 폭을 다시 잴 것.
-describe("sk-hynix-wage-2026 PS 추이 표 2025·2026년 행과 '당시의 추정'(2026-09-27)", () => {
+// 4) 반도체 심층 가이드 sk-hynix-wage-2026 — 2026-12-25 타결 결과 기준으로 다시 썼다. 근거 없는 2026년 전망 행(취소선)·'당시의 추정'·
+//    노조 요구 문단을 빼고, 2026년 행은 1~3분기 누적 영업이익만 적는다. 320~1441px 측정에서 광고는 내려가지 않는다.
+describe("sk-hynix-wage-2026 PS 추이 표 2025·2026년 행과 합의 결과", () => {
   const g = koGuides.find((x) => x.slug === "sk-hynix-wage-2026")!;
   const c = flat(g.content);
 
@@ -100,20 +96,23 @@ describe("sk-hynix-wage-2026 PS 추이 표 2025·2026년 행과 '당시의 추�
     expect(syllables("2,964% 지급")).toEqual(syllables("1,500% 안팎"));
   });
 
-  it("2026년 전망 행은 취소선으로 철회 표시되고 음절 구조가 옛 행과 같다", () => {
+  it("2026년 행은 전망이 아니라 1~3분기 누적 영업이익이고 PS 는 아직 정해지지 않았다", () => {
     expect(c).toContain(
-      '<td class="p-3 font-bold">2026 (정정)</td> <td class="p-3"><s>30~35조원</s></td> <td class="p-3"><s>1,000~1,500%</s></td> <td class="p-3">HBM4 진입, 기존 전망 철회</td>',
+      `<td class="p-3 font-bold">2026</td> <td class="p-3">${Q1_Q3_2026_PROFIT_TRIL}조원</td> <td class="p-3">2027년 확정</td> <td class="p-3">1~3분기 누적</td>`,
     );
-    expect(c).not.toContain("2026 (예상)");
-    expect(c).not.toContain("삼성 경쟁 격화");
-    expect(syllables("(정정)")).toEqual(syllables("(예상)"));
-    expect(syllables("HBM4 진입, 기존 전망 철회")).toEqual(syllables("HBM4 진입, 삼성 경쟁 격화"));
+    expect(c).not.toMatch(/<s>|30~35조원|1,000~1,500%|\(정정\)/);
   });
 
-  it("'합의선 추정'은 '당시의 추정'으로 바뀌었다(같은 음절 구조)", () => {
-    expect(c).toContain("<strong>당시의 추정: 5.5~7.0%</strong>");
-    expect(c).not.toContain("합의선 추정");
-    expect(syllables("당시의 추정:")).toEqual(syllables("합의선 추정:"));
+  it("표의 영업이익·PS 는 psData 값이다", () => {
+    for (const r of PS_HISTORY) {
+      expect(c, String(r.year)).toContain(`${r.opTril}조원`);
+      if (r.psRatePct) expect(c, String(r.year)).toContain(`${r.psRatePct.toLocaleString("en-US")}%`);
+    }
+  });
+
+  it("합의 결과만 있고 교섭 때의 추정·노조 요구가 없다", () => {
+    expect(c).toContain("2026년 인상률은 <strong>6.3%</strong>입니다");
+    expect(c).not.toMatch(/당시의 추정|노조는|노조 요구|노조의|통상임금|S\/A\/B\/C\/D/);
   });
 
   // 5) 확정 사실(9/16 가결·6.3%·PS 새 방식·2025 PS·상반기 98.2조)은 레이아웃 푸터 광고 아래 보강 섹션(supplements.ts)에만 둔다.

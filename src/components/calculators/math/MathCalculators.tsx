@@ -44,12 +44,12 @@ export function PercentCalculator() {
  <Calculator className="text-electric" /> 퍼센트 계산기
  </h2>
  <div className="space-y-6">
- <div className="flex gap-4 p-1 bg-electric rounded-xl border border-canvas">
+ <div className="flex gap-4 p-1 bg-canvas rounded-xl border border-canvas">
  <button
  type="button"
  aria-pressed={mode === "of"}
  onClick={() => { setMode("of"); setResult(null); }}
- className={`flex-1 py-2 rounded-lg font-bold transition-colors ${mode === "of" ? "bg-primary text-white" : "text-faint-blue hover:text-white"}`}
+ className={`flex-1 py-2 rounded-lg font-bold transition-colors ${mode === "of" ? "bg-primary text-white" : "text-faint-blue hover:text-navy"}`}
  >
  비율 계산 (Y의 X%)
  </button>
@@ -57,7 +57,7 @@ export function PercentCalculator() {
  type="button"
  aria-pressed={mode === "is"}
  onClick={() => { setMode("is"); setResult(null); }}
- className={`flex-1 py-2 rounded-lg font-bold transition-colors ${mode === "is" ? "bg-primary text-white" : "text-faint-blue hover:text-white"}`}
+ className={`flex-1 py-2 rounded-lg font-bold transition-colors ${mode === "is" ? "bg-primary text-white" : "text-faint-blue hover:text-navy"}`}
  >
  비중 계산 (X는 Y의 ?%)
  </button>
@@ -68,22 +68,22 @@ export function PercentCalculator() {
  <>
  <div>
  <label htmlFor={`${inputId}-whole`} className="block text-sm font-bold text-muted-blue mb-2">전체값 (Y)</label>
- <NumberInput id={`${inputId}-whole`} type="number" inputMode="numeric" value={val2} onChange={(e) => setVal2(e.target.value)} className="w-full p-4 bg-electric border border-canvas rounded-xl text-white outline-none" />
+ <NumberInput id={`${inputId}-whole`} type="number" inputMode="numeric" value={val2} onChange={(e) => setVal2(e.target.value)} className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy outline-none" />
  </div>
  <div>
  <label htmlFor={`${inputId}-part`} className="block text-sm font-bold text-muted-blue mb-2">비율 (X%)</label>
- <NumberInput id={`${inputId}-part`} type="number" inputMode="numeric" value={val1} onChange={(e) => setVal1(e.target.value)} className="w-full p-4 bg-electric border border-canvas rounded-xl text-white outline-none" />
+ <NumberInput id={`${inputId}-part`} type="number" inputMode="numeric" value={val1} onChange={(e) => setVal1(e.target.value)} className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy outline-none" />
  </div>
  </>
  ) : (
  <>
  <div>
  <label htmlFor={`${inputId}-part`} className="block text-sm font-bold text-muted-blue mb-2">일부값 (X)</label>
- <NumberInput id={`${inputId}-part`} type="number" inputMode="numeric" value={val1} onChange={(e) => setVal1(e.target.value)} className="w-full p-4 bg-electric border border-canvas rounded-xl text-white outline-none" />
+ <NumberInput id={`${inputId}-part`} type="number" inputMode="numeric" value={val1} onChange={(e) => setVal1(e.target.value)} className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy outline-none" />
  </div>
  <div>
  <label htmlFor={`${inputId}-whole`} className="block text-sm font-bold text-muted-blue mb-2">전체값 (Y)</label>
- <NumberInput id={`${inputId}-whole`} type="number" inputMode="numeric" value={val2} onChange={(e) => setVal2(e.target.value)} className="w-full p-4 bg-electric border border-canvas rounded-xl text-white outline-none" />
+ <NumberInput id={`${inputId}-whole`} type="number" inputMode="numeric" value={val2} onChange={(e) => setVal2(e.target.value)} className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy outline-none" />
  </div>
  </>
  )}
@@ -139,15 +139,15 @@ export function NumberGenerator() {
  <div className="grid grid-cols-3 gap-4">
  <div>
  <label htmlFor={`${inputId}-min`} className="block text-sm font-bold text-muted-blue mb-2">최소값</label>
- <NumberInput id={`${inputId}-min`} type="number" inputMode="numeric" value={min} onChange={(e) => setMin(e.target.value)} className="w-full p-4 bg-electric border border-canvas rounded-xl text-white outline-none" />
+ <NumberInput id={`${inputId}-min`} type="number" inputMode="numeric" value={min} onChange={(e) => setMin(e.target.value)} className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy outline-none" />
  </div>
  <div>
  <label htmlFor={`${inputId}-max`} className="block text-sm font-bold text-muted-blue mb-2">최대값</label>
- <NumberInput id={`${inputId}-max`} type="number" inputMode="numeric" value={max} onChange={(e) => setMax(e.target.value)} className="w-full p-4 bg-electric border border-canvas rounded-xl text-white outline-none" />
+ <NumberInput id={`${inputId}-max`} type="number" inputMode="numeric" value={max} onChange={(e) => setMax(e.target.value)} className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy outline-none" />
  </div>
  <div>
  <label htmlFor={`${inputId}-count`} className="block text-sm font-bold text-muted-blue mb-2">개수</label>
- <NumberInput id={`${inputId}-count`} type="number" inputMode="numeric" value={count} onChange={(e) => setCount(e.target.value)} className="w-full p-4 bg-electric border border-canvas rounded-xl text-white outline-none" />
+ <NumberInput id={`${inputId}-count`} type="number" inputMode="numeric" value={count} onChange={(e) => setCount(e.target.value)} className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy outline-none" />
  </div>
  </div>
 

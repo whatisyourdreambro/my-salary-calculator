@@ -189,7 +189,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
             <p className="font-black text-navy text-lg leading-tight">{formatManwonKorean(c.avgSalaryManwon)}</p>
           </div>
           <div className="rounded-2xl border border-canvas-200 bg-white p-4">
-            <p className="text-xs text-faint-blue mb-1 inline-flex items-center gap-1">
+            <p className="text-xs text-faint-blue mb-1 flex items-center gap-1">
               <Users size={12} aria-hidden="true" /> 직원 수
             </p>
             <p className="font-black text-navy text-lg leading-tight">
@@ -203,7 +203,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
             </p>
           </div>
           <div className="rounded-2xl border border-canvas-200 bg-white p-4">
-            <p className="text-xs text-faint-blue mb-1 inline-flex items-center gap-1">
+            <p className="text-xs text-faint-blue mb-1 flex items-center gap-1">
               <Building2 size={12} aria-hidden="true" /> 업종
             </p>
             <p className="font-black text-navy text-lg leading-tight">{c.industryKo}</p>
@@ -302,7 +302,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
               공시 평균연봉 추이
             </h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm min-w-[420px]">
+              <table className="ms-tight-table w-full text-sm sm:min-w-[420px]">
                 <thead>
                   <tr className="border-b border-canvas-200 text-left text-xs text-faint-blue">
                     <th className="py-2 px-3 font-bold">사업연도</th>

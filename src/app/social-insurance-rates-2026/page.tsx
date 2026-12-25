@@ -179,7 +179,7 @@ export default function SocialInsuranceRates2026Page() {
  본인 부담 기준. 회사 부담은 별도.
  </p>
  <div className="overflow-x-auto">
- <table className="w-full text-xs sm:text-sm">
+ <table className="ms-tight-table w-full text-xs sm:text-sm">
  <thead>
  <tr className="border-b-2 border-canvas-200">
  <th scope="col" className="py-3 px-2 text-left text-navy font-bold">연봉</th>

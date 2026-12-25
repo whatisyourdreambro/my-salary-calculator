@@ -345,7 +345,7 @@ export default function PropertyHoldingTax2026Page() {
             시행령에서 정합니다. 2027년분은 6월 1일에 보유한 주택을 기준으로 12월에 냅니다.
           </p>
           <div className="overflow-x-auto rounded-2xl border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-900">
-            <table className="w-full text-sm">
+            <table className="ms-tight-table w-full text-sm">
               <caption className="sr-only">종합부동산세 2026년분과 2027년분 비교</caption>
               <thead>
                 <tr className="border-b border-canvas-200 dark:border-canvas-700 text-left text-navy dark:text-canvas-50">

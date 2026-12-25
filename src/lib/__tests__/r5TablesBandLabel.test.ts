@@ -17,7 +17,7 @@ describe("밴드 표 설명·머리글", () => {
     const src = fs.readFileSync(SRC, "utf8");
     expect(src).not.toContain("추정이 아닌 공식");
     expect(src).not.toContain(">공시 평균연봉</th>");
-    expect(src).toContain('<th className="py-2.5 px-3 font-bold">급여총액÷인원</th>');
+    expect(src).toContain('<th className="whitespace-nowrap py-2.5 px-2 font-bold sm:px-3">급여총액÷인원</th>');
     expect(src).toContain("{dartReportStats.rankYear} 사업연도 DART 사업보고서 직원 현황의 연간 급여총액을 인원으로 나눈 값이");
     // 공시기업 명칭은 그대로(10/4 명칭)
     expect(src).toContain("인 공시기업입니다.");

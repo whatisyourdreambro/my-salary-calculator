@@ -14,7 +14,9 @@ function encodedPath(pathname) {
     if (/[\\\u0000-\u0020\u007f?#]/.test(decoded) || decoded.split('/').some(p => p === '.' || p === '..')) return null;
     // Encoded separators may not become a different route after validation.
     if (/%(?:2f|5c)/i.test(pathname)) return null;
-    return decoded.split('/').map(encodeURIComponent).join('/');
+    // Same spelling as the packaged manifest (canonicalPathname): encodeURIComponent would turn the
+    // '@' of /_next/static/chunks/app/guides/@below/… into %40 and miss the file listed there.
+    return encodeURI(decoded);
   } catch { return null; }
 }
 

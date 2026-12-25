@@ -203,7 +203,7 @@ export default function HyundaiMobisBonusPage() {
           <section className="mt-12 rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
             <h2 className="text-2xl font-black mb-4">최근 지급 연혁</h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="ms-fit-390 w-full text-sm">
                 <thead>
                   <tr className="border-b-2 border-canvas-deep text-left">
                     <th className="py-2 pr-4 font-bold whitespace-nowrap">연도</th>
