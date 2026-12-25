@@ -74,7 +74,8 @@ function RankTable({ cfg, rows }: { cfg: MetricConfig; rows: RankingRow[] }) {
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.stockCode || row.nameKo} className="border-b border-canvas-200/60">
+            // 줄바꿈 없이 한 줄 — 순위가 바뀌어 이름이 긴 회사가 들어와도 표 높이와 아래 광고 위치가 그대로다(좁은 화면은 표 안에서 옆으로 민다)
+            <tr key={row.stockCode || row.nameKo} className="whitespace-nowrap border-b border-canvas-200/60">
               <td className="py-2 px-3 font-bold text-faint-blue tabular-nums">{row.rank}</td>
               <td className="py-2 px-3 font-bold text-navy">
                 {row.href ? (
