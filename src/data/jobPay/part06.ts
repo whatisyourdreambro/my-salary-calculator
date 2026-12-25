@@ -373,7 +373,7 @@ export const jobPayPart06: JobPayPart = {
     links: [
       { href: "/salary-db/kepco", label: "한국전력공사 연봉 보기" },
       { href: "/salary-db/hd-hyundai-electric", label: "HD현대일렉트릭 연봉 보기" },
-      { href: "/public-institutions", label: "공공기관 연봉 비교" },
+      { href: "/public-institutions", label: "공공기관 연봉 순위" },
     ],
     sources: [
       { label: "국가법령정보센터 — 전기안전관리법 시행규칙 제26조·별표 8(2026년 9월 18일 시행)", url: "https://www.law.go.kr/법령/전기안전관리법시행규칙" },

@@ -1,63 +1,79 @@
 import TopicNextSteps from '@/components/TopicNextSteps';
 import type { Metadata } from "next";
-import { ArrowDown, ArrowRight, Building2, ExternalLink, FileCheck2, Landmark } from "lucide-react";
+import { ArrowRight, Building2, ExternalLink, FileCheck2, Landmark } from "lucide-react";
 import Link from "@/components/AppLink";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import AutoShareSection from "@/components/AutoShareSection";
 import { buildPageMetadata } from "@/lib/seo";
-import { autoBreadcrumbLd, faqLd } from "@/lib/structuredData";
-import { PUBLIC_INSTITUTION_FAQ, PUBLIC_INSTITUTION_SALARY_PATH as PATH, PUBLIC_INSTITUTION_SALARY_TITLE as TITLE } from "@/lib/publicInstitutionSalary";
-import { companyRepository } from "@/lib/salary-data/CompanyRepository";
-import { officialEntryPayById } from "@/data/publicEntryPay";
-import { getPublicPay } from "@/data/publicPay";
+import { autoBreadcrumbLd, datasetLd, faqLd } from "@/lib/structuredData";
+import { PUBLIC_INSTITUTION_FAQ, PUBLIC_INSTITUTION_SALARY_PATH as PATH } from "@/lib/publicInstitutionSalary";
+import { PUBLIC_PAY_FAQ, PUBLIC_PAY_LEAD, PUBLIC_PAY_TITLE as TITLE, publicPayByKind, publicPayRows } from "@/lib/publicPayRows";
+import { PUBLIC_PAY_ALL_YEAR } from "@/data/publicPayAll";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import PublicInstitutionSalaryClient from "./PublicInstitutionSalaryClient";
+import PublicPayRanking from "./PublicPayRanking";
 
-const DESCRIPTION = "공기업·준정부기관·기타공공기관과 지방공기업의 연봉 공시를 확인하고, 내 연보수와 성과급으로 월평균 실수령액을 계산하세요. 두 기관의 급여 조건 비교와 ALIO·클린아이 공식 조회 경로를 제공합니다.";
+const local = publicPayByKind[3];
+const DESCRIPTION = `공기업·준정부기관·기타공공기관 ${publicPayRows.length - local.count}곳과 지방공기업 ${local.count}곳의 신입 초봉, 세후 월급, 평균연봉을 공시 그대로 순위로 봅니다. 이름과 지역으로 찾고 내 조건의 실수령액도 계산하세요.`;
+const FAQ = [...PUBLIC_PAY_FAQ, ...PUBLIC_INSTITUTION_FAQ];
 
 export const metadata: Metadata = buildPageMetadata({
   title: TITLE, description: DESCRIPTION, path: PATH,
-  keywords: ["공기업 연봉 계산기", "공공기관 연봉", "알리오 평균보수", "공기업 신입 초임", "지방공기업 연봉", "공기업 실수령액"],
+  keywords: ["공기업 연봉 순위", "공공기관 초봉 순위", "공기업 신입 초봉", "공공기관 연봉", "지방공기업 연봉", "공기업 실수령액"],
 });
-
-// 알리오 2025년 결산 — 신입 초임(publicEntryPay)과 직원 평균보수가 모두 확인된 기관만. 평균은 급여 공시를 옮긴 곳(publicPay)이면 그 값, 아니면 회사 자료 disclosed
-const OFFICIAL_PAY_ROWS = [...officialEntryPayById].flatMap(([id, entry]) => {
-  const company = companyRepository.getAll().find((c) => c.id === id);
-  // 기업은행의 공시 카드는 은행연합회 보고서(무기계약직·임원 포함) 평균이라 이 표의 '정규직 1인당 평균보수'와 범위가 다르다
-  if (id === "ibk") return [];
-  const pay = getPublicPay(id);
-  const avgManwon = pay ? Math.round(pay.years[0][2] / 10) : company?.disclosed?.fiscalYear === entry.fiscalYear ? company.disclosed.avgSalaryManwon : null;
-  if (!company || avgManwon === null) return [];
-  return [{
-    id, name: company.name.ko, entryManwon: Math.round(entry.totalWon / 10_000), entryHasBonus: entry.bonusWon > 0, avgManwon,
-    sourceUrl: `https://www.alio.go.kr/item/itemReportTerm.do?apbaId=${entry.apbaId}&reportFormRootNo=2060`,
-  }];
-}).sort((a, b) => b.entryManwon - a.entryManwon);
 
 export default function PublicInstitutionsPage() {
   return (
     <div className="bg-background pt-[var(--header-height)] text-foreground">
-      <JsonLd data={[autoBreadcrumbLd(PATH, { leafName: TITLE }), faqLd(PUBLIC_INSTITUTION_FAQ)]} />
+      <JsonLd data={[
+        autoBreadcrumbLd(PATH, { leafName: "공기업·공공기관 연봉 순위" }),
+        datasetLd({
+          name: `공공기관·지방공기업 신입 초봉과 평균연봉 (${PUBLIC_PAY_ALL_YEAR}년 결산)`,
+          description: `알리오 '직원 평균보수' 공시와 클린아이 공기업통계에서 옮긴 ${publicPayRows.length}개 기관의 신입사원 초임, 정규직 평균보수, 평균 근속연수입니다.`,
+          url: PATH, dateModified: "2026-12-26", keywords: ["공공기관 연봉", "공기업 신입 초봉", "지방공기업 연봉"],
+          citation: { name: "알리오 공공기관 경영정보 공개시스템", url: "https://www.alio.go.kr/" }, isBasedOn: "https://www.alio.go.kr/",
+        }),
+        faqLd(FAQ),
+      ]} />
       <div className="mx-auto max-w-6xl px-4 pb-20 pt-7 sm:px-6 sm:pt-10">
-        <Breadcrumbs path={PATH} leafName="공기업·공공기관 연봉" className="mb-8" />
-        <header className="mb-10 grid gap-7 py-3 lg:grid-cols-[1.5fr_1fr] lg:items-center">
-          <div>
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-accent-foreground"><Building2 aria-hidden="true" className="h-4 w-4" />공공기관 급여 안내</p>
-            <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">공기업·공공기관<br /><span className="text-link">연봉 계산기</span></h1>
-            <p className="mt-5 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">기관의 공시를 읽고, 내 조건으로 계산해 보세요.<br />연보수와 성과급을 나누어 입력하고 두 기관의 실수령 추정치를 비교할 수 있어요.</p>
-            <a href="#salary-calculator" className="mt-6 inline-flex min-h-12 items-center gap-3 rounded-xl bg-primary px-5 py-3 font-semibold text-primary-foreground">내 연봉 계산하기<ArrowDown aria-hidden="true" className="h-4 w-4" /></a>
-          </div>
-          <div className="rounded-2xl border border-border bg-card p-6">
-            <FileCheck2 className="mb-3 h-6 w-6 text-link" aria-hidden="true" />
-            <h2 className="text-lg font-bold">평균보수와 내 연봉을 구분해요</h2>
-            <p className="mt-3 text-sm leading-7 text-muted-foreground">공시의 직원 평균보수·신입 초임은 정해진 대상과 기준으로 작성됩니다. 실제 급여는 근속, 직급, 근무 형태와 지급 조건에 따라 달라져요.</p>
-            <p className="mt-3 text-sm leading-7 text-muted-foreground">기관별 금액은 아래 공식 공시에서 확인한 뒤 입력하세요. 공무원 봉급과는 적용 체계가 달라요.</p>
-          </div>
+        <Breadcrumbs path={PATH} leafName="공기업·공공기관 연봉 순위" className="mb-5" />
+        <header className="mb-7">
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-accent-foreground"><Building2 aria-hidden="true" className="h-4 w-4" />알리오·클린아이 {PUBLIC_PAY_ALL_YEAR}년 결산 공시</p>
+          <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">공기업 연봉 순위 {CURRENT_RATES_YEAR}<br /><span className="text-link">공공기관 {publicPayRows.length}곳 신입 초봉</span></h1>
+          <p className="speakable-summary mt-4 max-w-3xl text-base leading-7 text-muted-foreground">{PUBLIC_PAY_LEAD}</p>
         </header>
 
-        <section aria-labelledby="official-sources-heading" className="mb-12">
-          <h2 id="official-sources-heading" className="mb-4 text-xl font-bold">어디에서 확인하면 될까요?</h2>
+        <section aria-labelledby="ranking-heading" className="mb-14">
+          <h2 id="ranking-heading" className="mb-3 text-2xl font-bold">기관별 신입 초봉과 평균연봉</h2>
+          <PublicPayRanking rows={publicPayRows} />
+          <ul className="mt-5 list-disc space-y-1.5 pl-5 text-sm leading-7 text-muted-foreground">
+            <li>신입 초봉은 대졸 사무직, 군 미필, 무경력 신입이 대졸 최하위 직급에서 1년 동안 받는 세전 금액입니다. *는 성과상여금이 들어 있는 곳입니다.</li>
+            <li>평균연봉은 정규직 1인당 금액이고 성과상여금이 들어 있습니다. 1만원 미만은 반올림했습니다.</li>
+            <li>세후 월급은 신입 초봉을 12로 나누고 {CURRENT_RATES_YEAR}년 요율로 계산한 값입니다(본인 1명, 비과세 월 20만원).</li>
+            <li>지방공기업은 클린아이의 신입사원 평균임금(성과급 제외)입니다. 직원 평균의 80%를 넘거나 전년과 20% 넘게 다른 값은 잘못 신고됐을 수 있어 비웠습니다.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="kind-heading" className="mb-14">
+          <h2 id="kind-heading" className="mb-4 text-2xl font-bold">유형별 평균, 어디가 높을까요?</h2>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {publicPayByKind.map((kind) => (
+              <div key={kind.label} className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+                <h3 className="font-bold">{kind.label} <span className="text-sm font-normal text-muted-foreground">{kind.count}곳</span></h3>
+                <p className="mt-3 text-sm text-muted-foreground">신입 초봉<strong className="block text-lg text-foreground tabular-nums">{formatManwonKorean(kind.entry)}</strong>세후 월 {kind.net}만원</p>
+                <p className="mt-3 text-sm text-muted-foreground">평균연봉<strong className="block text-lg text-foreground tabular-nums">{formatManwonKorean(kind.average)}</strong></p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">기관마다 한 표씩 센 단순 평균입니다. 직원이 많은 기관에 무게를 더 두지 않았습니다.</p>
+        </section>
+
+        <PublicInstitutionSalaryClient />
+
+        <section aria-labelledby="official-sources-heading" className="mt-14">
+          <h2 id="official-sources-heading" className="mb-4 text-xl font-bold">원문은 여기에서 볼 수 있어요</h2>
           <div className="grid gap-4 md:grid-cols-3">
             <a href="https://www.alio.go.kr/" target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <Building2 aria-hidden="true" className="mb-3 h-5 w-5 text-link" /><h3 className="font-bold">공기업·준정부·기타공공기관</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">ALIO에서 기관을 찾아 ‘직원 평균보수’와 ‘신입사원 초임’을 확인하세요.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-link">ALIO 공식 조회<ExternalLink aria-hidden="true" className="h-3.5 w-3.5" /></span>
@@ -69,26 +85,6 @@ export default function PublicInstitutionsPage() {
               <FileCheck2 aria-hidden="true" className="mb-3 h-5 w-5 text-link" /><h3 className="font-bold">공무원 봉급을 찾는다면</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">공무원은 직종·급수·호봉별 봉급표와 수당을 별도로 확인하세요.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-link">2026 공무원 봉급표<ArrowRight aria-hidden="true" className="h-3.5 w-3.5" /></span>
             </Link>
           </div>
-        </section>
-
-        <PublicInstitutionSalaryClient />
-
-        <section aria-labelledby="official-pay-heading" className="mt-14 rounded-2xl border border-border bg-card p-5 sm:p-8">
-          <h2 id="official-pay-heading" className="text-2xl font-bold">주요 공공기관 {OFFICIAL_PAY_ROWS.length}곳의 공시 연봉</h2>
-          <p className="mt-3 text-sm leading-7 text-muted-foreground">ALIO에 공시된 2025년 결산 금액입니다. 기관 이름을 누르면 회사 연봉 안내로, 원문을 누르면 ALIO 공시로 이동합니다.</p>
-          <table className="ms-tight-table mt-5 w-full text-sm">
-            <caption className="sr-only">주요 공공기관의 2025년 결산 신입사원 초임과 정규직 평균보수</caption>
-            <thead><tr>
-              <th scope="col">기관</th><th scope="col" className="text-right">신입 초임</th><th scope="col" className="text-right">평균보수</th><th scope="col" className="text-right">공시</th>
-            </tr></thead>
-            <tbody>{OFFICIAL_PAY_ROWS.map((row) => <tr key={row.id}>
-              <th scope="row" className="bg-transparent font-semibold"><Link href={`/salary-db/${row.id}`} className="text-link underline underline-offset-4">{row.name}</Link>{row.entryHasBonus ? "*" : ""}</th>
-              <td className="text-right tabular-nums">{formatManwonKorean(row.entryManwon)}</td>
-              <td className="text-right tabular-nums">{formatManwonKorean(row.avgManwon)}</td>
-              <td className="text-right"><a href={row.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`${row.name} ALIO 공시 원문`} className="text-link underline underline-offset-4">원문</a></td>
-            </tr>)}</tbody>
-          </table>
-          <p className="mt-4 text-sm leading-7 text-muted-foreground">평균보수는 정규직 1인당 금액으로 성과급이 들어 있습니다. 신입 초임은 대졸 기준이고, *를 붙인 기관만 성과상여금이 들어 있으며 나머지는 성과급이 빠져 있습니다. 1만원 미만은 반올림했습니다.</p>
         </section>
 
         <section aria-labelledby="reading-disclosure-heading" className="mt-14 rounded-2xl border border-border bg-card p-5 sm:p-8">
@@ -106,7 +102,7 @@ export default function PublicInstitutionsPage() {
 
         <section aria-labelledby="public-faq-heading" className="mt-12">
           <h2 id="public-faq-heading" className="mb-5 text-2xl font-bold">자주 묻는 질문</h2>
-          <div className="space-y-3">{PUBLIC_INSTITUTION_FAQ.map((faq) => <details key={faq.question} className="rounded-2xl border border-border bg-card p-5"><summary className="cursor-pointer font-semibold leading-7">{faq.question}</summary><p className="faq-answer mt-3 text-sm leading-7 text-muted-foreground">{faq.answer}</p></details>)}</div>
+          <div className="space-y-3">{FAQ.map((faq) => <details key={faq.question} className="rounded-2xl border border-border bg-card p-5"><summary className="cursor-pointer font-semibold leading-7">{faq.question}</summary><p className="faq-answer mt-3 text-sm leading-7 text-muted-foreground">{faq.answer}</p></details>)}</div>
         </section>
 
         <section aria-labelledby="public-references-heading" className="mt-12 text-sm leading-7 text-muted-foreground">
@@ -117,7 +113,7 @@ export default function PublicInstitutionsPage() {
             <li><a href="https://www.cleaneye.go.kr/siteGuide/gongsiIntro.do" target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">클린아이 경영공시 안내</a> · 지방공기업·출자출연기관의 인건비 공시 항목</li>
             <li><Link href="/social-insurance-rates-2026" className="text-link underline underline-offset-4">2026 사회보험 요율 안내</Link> · 사이트의 일반 근로자 실수령 추정 모형 적용</li>
           </ul>
-          <p className="mt-4">안내 확인일: 2026년 9월 19일. 기관 공시는 수정될 수 있으므로 입력 시 원문 기준을 다시 확인하세요. 이 페이지는 머니샐러리의 비교 도구이며 정부·개별 기관의 공식 급여 산정 서비스가 아닙니다.</p>
+          <p className="mt-4">공시를 읽은 날: 2026년 12월 26일. 기관이 공시를 고칠 수 있으니 지원하기 전에 원문과 채용 공고를 함께 확인하세요. 이 페이지는 머니샐러리가 공시를 모아 만든 표이며 정부나 개별 기관의 공식 서비스가 아닙니다.</p>
         </section>
         <AutoShareSection contentType="tool" maxWidth="7xl" />
       </div>

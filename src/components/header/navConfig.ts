@@ -126,7 +126,7 @@ export const navConfig: NavItem[] = [
   description: "공시와 자체 추정 연봉 정보",
   items: [
    { name: "기업별 연봉 DB", href: "/salary-db", description: `${companyCountPlus}개 기업 직급별 추정 연봉` },
-   { name: "공기업·공공기관 연봉 계산기", href: "/public-institutions", description: "공시 기준 확인·내 연봉으로 계산" },
+   { name: "공기업·공공기관 연봉 순위", href: "/public-institutions", description: "521곳 신입 초봉·평균연봉 공시" },
    { name: "직업별 연봉", href: "/job", description: `${JOB_COUNT}개 직종 연봉 비교` },
    { name: "산업별 연봉", href: "/industry", description: `${INDUSTRY_COUNT}개 산업군 연봉 현황` },
    { name: "지역별 연봉", href: "/region", description: regionLabel },

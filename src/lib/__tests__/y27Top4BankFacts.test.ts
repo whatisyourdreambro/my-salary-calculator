@@ -116,11 +116,11 @@ describe("기업은행 — 국책은행이고, 신입은 알리오 공시 초임
     for (const id of ["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank"]) expect(total(id), id).toBeGreaterThan(total("ibk"));
   });
 
-  it("공공기관 연봉 쪽의 표에는 넣지 않는다 — 카드의 평균이 정규직 1인당 값이 아니다", () => {
+  it("공공기관 순위에서 회사 쪽으로 잇지 않는다 — 회사 쪽 카드의 평균은 정규직 1인당 값이 아니다", () => {
     const html = renderToStaticMarkup(createElement(PublicInstitutionsPage));
     expect(html).not.toContain("/salary-db/ibk");
-    // 급여 공시를 옮긴 40곳(publicPay.ts)
-    expect(html).toContain("주요 공공기관 40곳의 공시 연봉");
+    // 순위의 평균은 알리오 정규직 평균보수다
+    expect(html).toContain("1억 1,544만원");
   });
 });
 
