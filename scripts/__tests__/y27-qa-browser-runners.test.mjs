@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { failingTextSummary } from '../qa-interaction-states.mjs';
-import { caseFailureNotes } from '../qa-focus-input.mjs';
+import { caseFailureNotes, runFailureNotes } from '../qa-focus-input.mjs';
 import { qualityFailed, qualityFailureLines } from '../qa-page-quality.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
@@ -70,8 +70,11 @@ test('failing browser cases name their cause', () => {
   const record = (text, assessment) => ({ text, assessment });
   const ok = record('통과', { pass: true, status: 'pass' });
   const bad = n => record(`글자 ${n}`, { pass: false, status: 'unassessed', reason: 'generated-pseudo-paint' });
-  assert.equal(failingTextSummary({ records: [ok, bad(1)] }), '"글자 1" (generated-pseudo-paint)');
-  assert.match(failingTextSummary({ records: [bad(1), bad(2), bad(3), bad(4), ok] }), /글자 3.* and 1 more$/);
+  const low = record('흐린 글자', { pass: false, status: 'fail', reason: 'contrast-below-threshold' });
+  assert.equal(failingTextSummary({ records: [ok, bad(1), low] }, 'unassessed'), '"글자 1" (generated-pseudo-paint)');
+  assert.match(failingTextSummary({ records: [bad(1), bad(2), bad(3), bad(4), ok] }, 'unassessed'), /글자 3.* and 1 more$/);
+  // Unjudged texts listed first must not hide the measured failure.
+  assert.equal(failingTextSummary({ records: [bad(1), bad(2), bad(3), low] }, 'failed'), '"흐린 글자" (contrast-below-threshold)');
   assert.deepEqual(caseFailureNotes({ errors: ['boom'] }), ['boom']);
   assert.deepEqual(caseFailureNotes({
     errors: [], expectedControls: [{}], unvisited: [{ label: '저장', tag: 'button' }],
@@ -79,6 +82,17 @@ test('failing browser cases name their cause', () => {
     text: [], relationships: [{ found: false, reference: 'help' }, { found: true, reference: 'ok' }],
   }), ['not reached by Tab: "저장"', 'focus "계산": indicator-clipped-or-obscured', 'missing aria-describedby target: help']);
   assert.equal(caseFailureNotes({ errors: ['1', '2', '3', '4', '5', '6', '7'] }).at(-1), 'and 2 more');
+});
+
+test('a focus run that fails outside the page cases names the cause', () => {
+  const summary = { errors: [], forcedColors: { samples: [] }, forbiddenRequests: [], externalResponses: [] };
+  assert.deepEqual(runFailureNotes(summary), []);
+  assert.deepEqual(runFailureNotes({ errors: ['boom'],
+    forcedColors: { samples: [{ route: '/contact', width: 390, reached: false, passed: false }, { route: '/ok', width: 1280, reached: true, passed: true },
+      { route: '/table', width: 1280, reached: true, passed: false, record: { assessment: { status: 'fail', reason: 'low-contrast' } } }] },
+    forbiddenRequests: [{ route: '/a', method: 'GET', origin: 'https://example.com', path: '/x' }], externalResponses: [{ route: '/a', status: 200 }],
+  }), ['boom', 'forced colors 390 /contact: target not reached by Tab', 'forced colors 1280 /table: low-contrast',
+    'forbidden request on /a: GET https://example.com/x', 'external response on /a: HTTP 200']);
 });
 
 test('a failed quality run prints the page, the link or the sitemap cause', () => {
