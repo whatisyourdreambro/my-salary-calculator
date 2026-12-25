@@ -142,7 +142,13 @@ describe("C. 가족수당 (비자녀 부양가족 4명 이내·자녀 예외)", 
     const family = computeCivilNetPay(withInput({ spouse: true, children: 2, children8to20: 1 }));
     expect(family.items.find((item) => item.key === "family")?.amount).toBe(170_000);
     expect(family.grossMonthly - single.grossMonthly).toBe(170_000);
-    expect(family.incomeTax).toBeLessThan(single.incomeTax + 50_000);
+    // 간이세액표 2,610~2,620천원 줄(과세 월급여 2,617,490원): 1명 40,540원, 4명 15,480원.
+    // 8~20세 자녀 1명 공제 20,830원이 4명 세액보다 커서 0원이다.
+    expect(family.monthlyTaxablePay).toBe(2_617_490);
+    expect(family.incomeTax).toBe(0);
+    const noChildDeduction = computeCivilNetPay(withInput({ spouse: true, children: 2, children8to20: 0 }));
+    expect(noChildDeduction.incomeTax).toBe(15_480);
+    expect(single.incomeTax).toBe(33_660);
   });
 });
 
@@ -264,11 +270,17 @@ describe("수당 구간·시간외 기준호봉", () => {
     expect(overtimeBaseHobong("teacher", 0, 20)).toBe(21);
     expect(overtimeBaseHobong("teacher", 0, 30)).toBe(23);
     expect(overtimeBaseHobong("soldier", 3, 0)).toBeNull();
-    // 순경: 9호봉 × 60%, 경사: 10호봉 × 55%, 교원 9호봉: 18호봉 × 55%
-    expect(overtimeHourly("police", 0, 1)).toBe(Math.floor((payAt(POLICE_FIRE_PAY_FULL_2026, 9, 1) * 0.6) / 209 * 1.5));
-    expect(overtimeHourly("police", 2, 1)).toBe(Math.floor((payAt(POLICE_FIRE_PAY_FULL_2026, 10, 3) * 0.55) / 209 * 1.5));
-    expect(overtimeHourly("teacher", 0, 9)).toBe(Math.floor((payAt(TEACHER_PAY_FULL_2026, 18, 1) * 0.55) / 209 * 1.5));
-    expect(overtimeHourly("general", 2, 1)).toBe(Math.floor((payAt(GENERAL_PAY_FULL_2026, 10, 3) * 0.55) / 209 * 1.5));
+    // 손 계산: 기준호봉 봉급 × 비율 ÷ 209 × 1.5, 1원 미만 절사
+    // 순경 9호봉 2,595,100 × 60% = 11,175.07 · 경사 10호봉 3,276,600 × 55% = 12,933.95
+    // 교원 18호봉 3,241,500 × 55% = 12,795.39 · 일반직 7급 10호봉 3,133,300 × 55% = 12,368.29
+    expect(payAt(POLICE_FIRE_PAY_FULL_2026, 9, 1)).toBe(2_595_100);
+    expect(payAt(POLICE_FIRE_PAY_FULL_2026, 10, 3)).toBe(3_276_600);
+    expect(payAt(TEACHER_PAY_FULL_2026, 18, 1)).toBe(3_241_500);
+    expect(payAt(GENERAL_PAY_FULL_2026, 10, 3)).toBe(3_133_300);
+    expect(overtimeHourly("police", 0, 1)).toBe(11_175);
+    expect(overtimeHourly("police", 2, 1)).toBe(12_933);
+    expect(overtimeHourly("teacher", 0, 9)).toBe(12_795);
+    expect(overtimeHourly("general", 2, 1)).toBe(12_368);
   });
 
   it("경찰·소방 프리셋은 위험근무수당 갑종 + 가산금 8만원", () => {
@@ -281,15 +293,16 @@ describe("수당 구간·시간외 기준호봉", () => {
   });
 });
 
-describe("2027 정부안 미리보기", () => {
+describe("2027 예상 미리보기 (2027년 예산 인상률 3.9%, 봉급표 공포 전)", () => {
   it("봉급은 forecast2027(3.9% 천원 반올림), 기준소득월액은 다시 추정", () => {
     const p = previewCivilNetPay2027(withInput({ baseIncomeOverride: 5_000_000 }));
     expect(p).not.toBeNull();
-    expect(p!.pay).toBe(forecast2027(2_133_000));
+    expect(p!.pay).toBe(2_216_000); // 2,133,000 × 1.039 = 2,216,187 → 천원 반올림
+    expect(forecast2027(2_133_000)).toBe(2_216_000);
     expect(p!.baseIncomeEstimated).toBe(true);
     expect(p!.net).toBeGreaterThan(computeCivilNetPay(CIVIL_DEFAULT_INPUT).net);
   });
-  it("정부안도 재직 연수로 납부종료를 추론하지 않고 명시적 납부 상태를 유지한다", () => {
+  it("2027 예상도 재직 연수로 납부종료를 추론하지 않고 명시적 납부 상태를 유지한다", () => {
     const input = withInput({ yearsOfService: 37 });
     const paying = previewCivilNetPay2027(input)!;
     const completed = previewCivilNetPay2027({ ...input, pensionContributionStatus: "completed" })!;

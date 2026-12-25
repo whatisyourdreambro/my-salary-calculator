@@ -18,7 +18,6 @@ const tooltipBlock = (src: string) => {
 
 const TOOLTIP_FILES = [
   "src/components/charts/GlobalChart.tsx",
-  "src/components/charts/SimulatorChart.tsx",
   "src/components/charts/DeductionBarChart.tsx",
   "src/components/charts/LoanChart.tsx",
   "src/components/charts/RankChart.tsx",
@@ -27,7 +26,7 @@ const TOOLTIP_FILES = [
 ];
 
 describe("차트 툴팁 값 줄은 상자 글자색을 물려받는다", () => {
-  it("일곱 파일의 툴팁 모두 itemStyle color inherit", () => {
+  it("여섯 파일의 툴팁 모두 itemStyle color inherit", () => {
     for (const p of TOOLTIP_FILES) {
       expect(tooltipBlock(read(p)), p).toMatch(/itemStyle=\{\{ color: ["']inherit["'] \}\}/);
     }

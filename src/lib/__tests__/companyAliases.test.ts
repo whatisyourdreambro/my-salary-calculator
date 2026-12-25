@@ -196,7 +196,7 @@ const NAME_KO: Record<string, string> = {
 };
 const narrativeOf = (c: CompanyProfile) => renderToStaticMarkup(createElement(CompanyNarrative, { company: c }));
 
-describe("RL-03 재착지 목록 — W3-F 2곳 + R6-09 사명 변경 5곳 + B3 4곳 (화면 비노출)", () => {
+describe("검색 전용 별칭 목록 — RL-03 11곳 + N2-data-08 1곳 + COMPANY-26 5곳 (화면 비노출)", () => {
   it("목록이 정확히 이 17곳(RL-03 11곳 + N2-data-08 1곳 + COMPANY-26 5곳)·이 값이다 (별칭 공변량 id 집합 — docs/analytics-measurement.md L10' 절 ②)", () => {
     expect(companySearchAliases).toEqual(RELANDED);
     expect(Object.keys(companySearchAliases)).toHaveLength(17);

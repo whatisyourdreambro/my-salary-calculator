@@ -26,16 +26,22 @@ vi.mock("@/lib/bonusTaxCalc", async () => {
 import MobisClient from "@/app/calc/hyundai-mobis-bonus/Client";
 import RotemClient from "@/app/calc/hyundai-rotem-bonus/Client";
 
+/** 상태는 useState 가 불린 순서로 넣는다. 화면에 상태가 하나라도 늘거나 줄면 값이 밀리므로 개수를 확인한다. */
+function rendered(html: string) {
+  expect(observed.index, "useState 개수가 바뀌었다 — observed.states 를 화면 순서에 맞출 것").toBe(observed.states.length);
+  return html;
+}
+
 // 모비스 시나리오 칩은 2026-11-18 N2-calc-19 로 2026 타결·2025 타결 두 개다(2024 합의 칩 → 2026 타결 칩).
 function renderMobis(year: 2025 | 2026, custom: boolean) {
   observed.index = 0;
   observed.states = [`${year}-settled`, 500, 280_000, false, 450, 14_200_000, 17, custom, 0, true];
-  return renderToStaticMarkup(createElement(MobisClient));
+  return rendered(renderToStaticMarkup(createElement(MobisClient)));
 }
 function renderRotem(year: 2024 | 2025, custom: boolean) {
   observed.index = 0;
   observed.states = [`${year}-agreed`, 400, false, 450, 16_200_000, custom, 0, true, 0];
-  return renderToStaticMarkup(createElement(RotemClient));
+  return rendered(renderToStaticMarkup(createElement(RotemClient)));
 }
 
 describe("회사 성과급 직접 입력의 시나리오 독립성", () => {
