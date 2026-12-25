@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Crown, RefreshCw } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
@@ -15,9 +15,14 @@ export interface WorldcupCompany {
  cultureScore: number;
 }
 
-// Shuffle array helper
+/** Fisher-Yates 섞기 — 무작위 비교 함수로 sort 하면 회사가 고르게 섞이지 않는다. */
 const shuffle = <T,>(array: T[]): T[] => {
- return [...array].sort(() => Math.random() - 0.5);
+ const result = [...array];
+ for (let i = result.length - 1; i > 0; i--) {
+ const j = Math.floor(Math.random() * (i + 1));
+ [result[i], result[j]] = [result[j], result[i]];
+ }
+ return result;
 };
 
 export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCompany[] }) {
@@ -28,8 +33,17 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  const [winner, setWinner] = useState<WorldcupCompany | null>(null);
  const [roundName, setRoundName] = useState("16강");
  const [isTransitioning, setIsTransitioning] = useState(false);
+ const transitionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+ const confettiRun = useRef(0); // 값이 바뀌면 진행 중인 축하 효과가 멈춘다
+
+ // 다른 페이지로 옮기면 대기 중인 다음 대결과 축하 효과를 멈춘다.
+ useEffect(() => () => {
+ clearTimeout(transitionTimer.current);
+ confettiRun.current += 1;
+ }, []);
 
  const startNewGame = useCallback(() => {
+ confettiRun.current += 1;
  // Pick 16 random companies
  const selected = shuffle(companies).slice(0, 16);
  setCandidates(selected);
@@ -54,7 +68,7 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  const newNextRound = [...nextRound, selected];
  setNextRound(newNextRound);
 
- setTimeout(() => {
+ transitionTimer.current = setTimeout(() => {
  // Check if round is finished
  if (currentPairIndex + 2 >= currentRound.length) {
  // Round Finished
@@ -71,7 +85,7 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  // Set Round Name
  if (newNextRound.length === 8) setRoundName("8강");
  else if (newNextRound.length === 4) setRoundName("4강 (준결승)");
- else if (newNextRound.length === 2) setRoundName("결승전 (Final)");
+ else if (newNextRound.length === 2) setRoundName("결승전");
  }
  } else {
  // Next Pair
@@ -82,24 +96,28 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  };
 
  const fireConfetti = async () => {
+ const run = ++confettiRun.current;
  const { default: confetti } = await import("canvas-confetti");
  const duration = 3000;
  const end = Date.now() + duration;
 
  const frame = () => {
+ if (run !== confettiRun.current) return;
  confetti({
  particleCount: 2,
  angle: 60,
  spread: 55,
  origin: { x: 0 },
- colors: ["#10b981", "#3b82f6", "#f59e0b"]
+ colors: ["#10b981", "#3b82f6", "#f59e0b"],
+ disableForReducedMotion: true,
  });
  confetti({
  particleCount: 2,
  angle: 120,
  spread: 55,
  origin: { x: 1 },
- colors: ["#10b981", "#3b82f6", "#f59e0b"]
+ colors: ["#10b981", "#3b82f6", "#f59e0b"],
+ disableForReducedMotion: true,
  });
 
  if (Date.now() < end) {

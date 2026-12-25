@@ -28,6 +28,9 @@ import NumberInput from "@/components/NumberInput";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 
+// 직군·경력별 자료는 없어 자체 참고 분포 하나만 비교선으로 쓴다.
+const referenceStats = salaryData["all-all-all-all"];
+
 type CalculatorMode = "predict" | "goal";
 
 export default function FutureSalaryCalculator() {
@@ -42,18 +45,13 @@ export default function FutureSalaryCalculator() {
 
  const [targetSalary, setTargetSalary] = useState("100,000,000");
 
- const [jobCategory, setJobCategory] = useState("it_dev");
- const [experienceLevel, setExperienceLevel] = useState("3-6");
-
  const futureSalaries = useMemo(() => {
  if (mode === "predict") {
  const salary = Number(currentSalary.replace(/,/g, ""));
- const marketDataKey = `${jobCategory}-${experienceLevel}-all-all`;
- const marketData = salaryData[marketDataKey] ?? salaryData["all-all-all-all"];
- return calculateFutureSalary(salary, years, baseRate, events, marketData);
+ return calculateFutureSalary(salary, years, baseRate, events, referenceStats);
  }
  return [];
- }, [mode, currentSalary, years, baseRate, events, jobCategory, experienceLevel]);
+ }, [mode, currentSalary, years, baseRate, events]);
 
  const careerPaths = useMemo(() => {
  if (mode === "goal") {
@@ -193,25 +191,6 @@ export default function FutureSalaryCalculator() {
  {mode === "predict" && (
  <div className="p-4 border border-border rounded-lg">
  <h3 className="text-lg font-bold mb-4">예측 조건</h3>
- <div className="grid grid-cols-2 gap-4 mb-4">
- <div>
- <label htmlFor="future-job" className="text-sm font-medium text-muted-foreground">직군</label>
- <select id="future-job" value={jobCategory} onChange={(e) => setJobCategory(e.target.value)} className={inputStyle}>
- <option value="it_dev">IT/개발</option>
- <option value="marketing">마케팅/영업</option>
- <option value="professional">전문직</option>
- </select>
- </div>
- <div>
- <label htmlFor="future-exp" className="text-sm font-medium text-muted-foreground">경력</label>
- <select id="future-exp" value={experienceLevel} onChange={(e) => setExperienceLevel(e.target.value)} className={inputStyle}>
- <option value="1-2">1~2년</option>
- <option value="3-6">3~6년</option>
- <option value="7-10">7~10년</option>
- <option value="11-14">11~14년</option>
- </select>
- </div>
- </div>
  <div>
  <label htmlFor="future-rate" className="text-sm font-medium text-muted-foreground">기본 연봉 상승률 (%)</label>
  <NumberInput id="future-rate" type="number" inputMode="numeric" value={baseRate} onChange={(e) => setBaseRate(Number(e.target.value))} className={inputStyle} />

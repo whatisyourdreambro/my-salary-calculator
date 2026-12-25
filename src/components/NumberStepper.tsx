@@ -1,5 +1,7 @@
 "use client";
 
+import { useId } from "react";
+
 interface NumberStepperProps {
  label: string;
  value: number;
@@ -17,6 +19,7 @@ export default function NumberStepper({
  max,
  unit,
 }: NumberStepperProps) {
+ const labelId = useId();
  const handleDecrement = () => {
  const newValue = value - 1;
  if (newValue >= min) {
@@ -32,8 +35,8 @@ export default function NumberStepper({
  };
 
  return (
- <div>
- <label className="text-sm font-medium text-muted-foreground">{label}</label>
+ <div role="group" aria-labelledby={labelId}>
+ <span id={labelId} className="break-keep text-sm font-medium text-muted-foreground">{label}</span>
  <div className="flex items-center justify-between p-2 mt-2 bg-secondary/50 rounded-lg">
  <button
  type="button"
@@ -44,7 +47,7 @@ export default function NumberStepper({
  >
  -
  </button>
- <span className="font-bold text-lg tabular-nums">
+ <span aria-live="polite" className="font-bold text-lg tabular-nums">
  {value} {unit}
  </span>
  <button

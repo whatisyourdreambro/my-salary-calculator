@@ -72,7 +72,7 @@ export default function RelatedCompanies({
               href={`/salary-db/${c.id}`}
               className="group flex flex-col gap-2 p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 hover:border-electric hover:bg-electric-5 transition-all"
             >
-              <div className="text-2xl">{c.logo}</div>
+              <div className="text-2xl" aria-hidden="true">{c.logo}</div>
               <p className="text-sm font-bold text-navy dark:text-canvas-50 leading-tight line-clamp-1">
                 {c.name.ko}
               </p>

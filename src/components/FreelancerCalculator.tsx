@@ -19,55 +19,41 @@ import {
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 
-// recharts가 전달하는 props 타입(string | number)과 호환되도록 수정
-interface CustomBarLabelProps {
+interface ChartRow {
+ name: string;
+ value: number;
+ color: string;
+ textColor: string;
+}
+
+// 이름과 금액이 막대 안에 함께 들어가는 최소 폭(px). 이보다 좁으면 막대 오른쪽에 쓴다.
+const LABEL_INSIDE_WIDTH = 190;
+
+interface ChartRowLabelProps {
  x?: number | string;
  y?: number | string;
  width?: number | string;
- value?: number | string;
+ height?: number | string;
+ row?: ChartRow;
 }
 
-// 차트 바에 표시될 커스텀 라벨 컴포넌트
-const CustomBarLabel = (props: CustomBarLabelProps) => {
- const { x, y, width, value } = props;
-
- // props 값이 없을 경우 렌더링하지 않음
- if (
- x === undefined ||
- y === undefined ||
- width === undefined ||
- value === undefined
- ) {
- return null;
- }
-
- // props로 받은 값을 산술 연산 전에 안전하게 숫자형으로 변환
- const numX = Number(x);
- const numY = Number(y);
- const numWidth = Number(width);
- const numValue = Number(value);
-
- // 라벨 텍스트의 위치 계산
- const textX = numX + numWidth + 10;
- const textY = numY + 15;
-
- // 차트 바의 너비가 너무 좁으면 라벨을 숨김
- if (numWidth < 30) {
- return null;
- }
-
+/** 막대 이름과 금액 — 금액을 막대 끝 바깥에만 쓰면 가장 긴 막대의 숫자가 차트 밖에서 잘리고 짧은 막대는 숫자가 없다. */
+export function ChartRowLabel({ x, y, width, height, row }: ChartRowLabelProps) {
+ if (x === undefined || y === undefined || width === undefined || height === undefined || !row) return null;
+ const inside = Number(width) >= LABEL_INSIDE_WIDTH;
  return (
  <text
- x={textX}
- y={textY}
- fill="hsl(var(--muted-foreground))"
+ x={inside ? Number(x) + 10 : Number(x) + Number(width) + 8}
+ y={Number(y) + Number(height) / 2}
+ fill={inside ? row.textColor : "hsl(var(--foreground))"}
  textAnchor="start"
+ dominantBaseline="central"
  className="font-semibold text-sm"
  >
- {`${formatNumber(numValue)}원`}
+ {`${row.name} ${formatNumber(row.value)}원`}
  </text>
  );
-};
+}
 
 export default function FreelancerCalculator() {
  const [income, setIncome] = useState("3,000,000");
@@ -81,25 +67,20 @@ export default function FreelancerCalculator() {
  );
 
  const chartData = useMemo(() => {
- const data = [
- { name: "실수령액", value: result.netPay, color: "hsl(var(--primary))" },
- { name: "소득세", value: result.incomeTax, color: "hsl(var(--destructive))" },
- { name: "지방소득세", value: result.localTax, color: "hsl(var(--destructive))" },
+ const primary = { color: "hsl(var(--primary))", textColor: "hsl(var(--primary-foreground))" };
+ const tax = { color: "hsl(var(--destructive))", textColor: "hsl(var(--destructive-foreground))" };
+ const insurance = { color: "hsl(var(--secondary))", textColor: "hsl(var(--secondary-foreground))" };
+ const data: ChartRow[] = [
+ { name: "실수령액", value: result.netPay, ...primary },
+ { name: "소득세", value: result.incomeTax, ...tax },
+ { name: "지방소득세", value: result.localTax, ...tax },
  ];
  if (taxType === "part_time") {
  data.push(
- { name: "국민연금", value: result.nationalPension, color: "hsl(var(--secondary))" },
- { name: "건강보험", value: result.healthInsurance, color: "hsl(var(--secondary))" },
- {
- name: "장기요양보험",
- value: result.longTermCare,
- color: "hsl(var(--secondary))",
- },
- {
- name: "고용보험",
- value: result.employmentInsurance,
- color: "hsl(var(--secondary))",
- }
+ { name: "국민연금", value: result.nationalPension, ...insurance },
+ { name: "건강보험", value: result.healthInsurance, ...insurance },
+ { name: "장기요양보험", value: result.longTermCare, ...insurance },
+ { name: "고용보험", value: result.employmentInsurance, ...insurance }
  );
  }
  // 값이 0보다 큰 항목만 필터링하고, 값 기준으로 오름차순 정렬
@@ -163,7 +144,7 @@ export default function FreelancerCalculator() {
  <BarChart
  data={chartData}
  layout="vertical"
- margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+ margin={{ top: 20, right: 8, left: 0, bottom: 5 }}
  >
  <XAxis type="number" hide />
  <YAxis type="category" dataKey="name" hide />
@@ -174,13 +155,11 @@ export default function FreelancerCalculator() {
  cursor={{ fill: "transparent" }}
  />
  <Bar dataKey="value" barSize={25} radius={[4, 4, 4, 4]}>
- <LabelList dataKey="value" content={CustomBarLabel} />
  <LabelList
- dataKey="name"
- position="insideLeft"
- offset={10}
- className="font-semibold"
- fill="hsl(var(--foreground))"
+ dataKey="value"
+ content={({ x, y, width, height, index }) => (
+ <ChartRowLabel x={x} y={y} width={width} height={height} row={index === undefined ? undefined : chartData[index]} />
+ )}
  />
  {chartData.map((entry, index) => (
  <Cell key={`cell-${index}`} fill={entry.color} />
