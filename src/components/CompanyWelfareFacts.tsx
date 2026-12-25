@@ -13,23 +13,23 @@ export default function CompanyWelfareFacts({ companyName, welfare }: { companyN
         {companyName} 육아휴직·재택근무 사용 현황
       </h2>
       <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300">{welfareSentences(companyName, welfare).join(" ")}</p>
-      <div className="mt-3 overflow-x-auto rounded-2xl border border-canvas-200 dark:border-canvas-800 bg-white dark:bg-canvas-900 px-3 sm:px-4">
+      <div className="mt-3 overflow-x-auto rounded-2xl border border-canvas-200 dark:border-canvas-800 bg-white dark:bg-canvas-900">
         <table className="ms-tight-table w-full text-sm">
           <caption className="sr-only">{companyName} 육아휴직·유연근무 사용 현황 {welfare.years[2]}~{welfare.years[0]}년</caption>
           <thead>
             <tr className="border-b border-canvas-200 dark:border-canvas-800 text-xs text-faint-blue">
-              <th scope="col" className="py-2 pr-2 text-left font-bold">구분</th>
+              <th scope="col" className="py-2 pl-3 pr-2 text-left font-bold sm:pl-4">구분</th>
               {welfare.years.map((year) => (
-                <th key={year} scope="col" className="py-2 pl-2 text-right font-bold">{year}년</th>
+                <th key={year} scope="col" className="py-2 pl-2 text-right font-bold last:pr-3 sm:last:pr-4">{year}년</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {welfare.rows.map((row) => (
               <tr key={row.label} className="border-b border-canvas-200/60 dark:border-canvas-800/60 last:border-0">
-                <th scope="row" className="py-2 pr-2 text-left font-medium text-muted-blue dark:text-canvas-300">{row.label}</th>
+                <th scope="row" className="py-2 pl-3 pr-2 text-left font-medium text-muted-blue dark:text-canvas-300 sm:pl-4">{row.label}</th>
                 {row.values.map((value, i) => (
-                  <td key={welfare.years[i]} className={`py-2 pl-2 text-right tabular-nums ${i === 0 ? "font-bold text-navy dark:text-canvas-50" : "text-muted-blue dark:text-canvas-300"}`}>
+                  <td key={welfare.years[i]} className={`py-2 pl-2 text-right tabular-nums last:pr-3 sm:last:pr-4 ${i === 0 ? "font-bold text-navy dark:text-canvas-50" : "text-muted-blue dark:text-canvas-300"}`}>
                     {formatWelfareValue(value, row.unit)}
                   </td>
                 ))}
