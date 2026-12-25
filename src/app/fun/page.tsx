@@ -157,7 +157,7 @@ export default function FunLabPage() {
  </h2>
  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 auto-rows-fr">
  <FunCard icon={ScrollText} title="2027 신년운세" description="정미년 붉은 양의 해, 생년월일로 보는 나의 한 해 운세." href="/fun/fortune" color="text-primary" />
- <FunCard icon={Star} title="직장인 재물운·연봉운" description="출생 연도와 월로 정해진 문구를 골라보는 재미용 2026 운세." href="/fortune-2026" color="text-primary" />
+ <FunCard icon={Star} title="직장인 재물운·연봉운" description="출생 연도와 월로 정해진 문구를 골라보는 재미용 2027 운세." href="/fortune-2026" color="text-primary" />
  </div>
  </div>
  </div>

@@ -60,7 +60,7 @@ export const CATEGORY_RECOMMENDATIONS: Record<string, RelatedItem[]> = {
  { path: "/income-tax-2026", title: "종합소득세 계산기", description: "8단계 누진세율 + 지방소득세", icon: "Receipt" },
  { path: "/health-insurance-fee-2026", title: "건강보험료 계산기", description: "본인부담 3.595% + 장기요양 합산 약 4.07%", icon: "Heart" },
  { path: "/year-end-tax", title: "연말정산 계산기", description: "환급액 미리 계산", icon: "Receipt" },
- { path: "/tools/finance/bonus", title: "성과급 세금 계산기", description: "2026 연봉합산 세율", icon: "Gift" },
+ { path: "/tools/finance/bonus", title: "성과급 세금 계산기", description: "2027 연봉합산 세율", icon: "Gift" },
  { path: "/tools/finance/freelance-tax", title: "프리랜서 종합소득세", description: "사업소득 계산", icon: "Laptop" },
  { path: "/tools/finance/irp", title: "IRP·연금저축 절세", description: "최대 900만원 공제", icon: "Building2" },
  // 2026-08-31 — 8/30 신설 연금 인상 계산기 추천망 편입

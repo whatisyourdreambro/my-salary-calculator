@@ -83,7 +83,7 @@ export const navConfig: NavItem[] = [
   description: `직장인 필수 ${simpleCalcCountPlus} 계산기 모음`,
   items: [
    { name: `${SIMPLE_CALC_COUNT}가지 계산기 한눈에`, href: "/calc", description: "모든 금융 계산기 인덱스", badge: "MUST" },
-   { name: "종합 연봉 실수령액", href: "/?tab=salary", description: "2026 세후 월급·4대보험" },
+   { name: "종합 연봉 실수령액", href: "/?tab=salary", description: "2027 세후 월급·4대보험" },
    { name: "실시간 월급 시계", href: "/work-clock", description: "오늘 번 돈·휴식·월별 근무 기록", badge: "NEW" },
    { name: "퇴직금 계산기", href: "/?tab=severance", description: "30일분 평균임금 자동" },
    { name: "프리랜서·알바", href: "/?tab=freelancer", description: "2.2% 원천징수 후 수령액" },
@@ -140,9 +140,9 @@ export const navConfig: NavItem[] = [
    { name: "2027 교사 봉급표", href: "/teacher-pay-2027", description: "호봉별 월급·2026년 대비", badge: "NEW" },
    { name: "2027 경찰 봉급표", href: "/police-pay-2027", description: "계급별 월급·수당 개정안", badge: "NEW" },
    { name: "2027 소방 봉급표", href: "/firefighter-pay-2027", description: "계급별 월급·수당 개정안", badge: "NEW" },
+   { name: "2027 연봉 실수령액 표", href: "/table/2027/annual", description: "연금 5% 인상 반영", badge: "NEW" },
+   { name: "2027 월급 실수령액 표", href: "/table/2027/monthly", description: "월급 기준 조회" },
    { name: "2026 연봉 실수령액 표", href: "/table/2026/annual", description: "1천만~2억 한눈" },
-   { name: "2026 월급 실수령액 표", href: "/table/2026/monthly", description: "월급 기준 조회" },
-   { name: "2027 연봉 실수령액 표", href: "/table/2027/annual", description: "연금 5% 인상 선반영", badge: "NEW" },
    { name: "직장인 단계별 자산", href: "/career-stages-2026", description: "20~50대 연봉·자산" },
    { name: "커리어 플래너", href: "/pro/career-planner", description: "이직·승진 시뮬레이션" },
    { name: "내 연봉 리포트", href: "/report", description: "저장한 결과 시각화" },
@@ -151,7 +151,7 @@ export const navConfig: NavItem[] = [
  {
   name: "시즌",
   type: "dropdown",
-  description: "2026 월별 핫스팟 가이드·정보",
+  description: "2027 월별 핫스팟 가이드·정보",
   // 항목은 src/config/seasonLinks 단일 소스에서 파생 — 푸터와 공유 (여기 직접 추가 금지)
   items: headerSeasonItems,
  },
@@ -217,7 +217,7 @@ export const navConfig: NavItem[] = [
    { name: "월급 명세서 생성", href: "/fun/salary-slip", description: "재미용 명세서" },
    { name: "점심 룰렛", href: "/fun/lunch-roulette", description: "오늘 뭐 먹지?" },
    { name: "월드컵 토너먼트", href: "/fun/worldcup", description: "최고의 직장 뽑기" },
-   { name: "2026 재물운 사주", href: "/fortune-2026", description: "재물운 풀이" },
+   { name: "2027 재물운 사주", href: "/fortune-2026", description: "재물운 풀이" },
    { name: "로또 번호 생성", href: "/lotto", description: "조건별 무작위 번호" },
   ],
  },

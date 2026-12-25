@@ -59,7 +59,7 @@ export default function WorkClockPage() {
 
         <section className={styles.faq} aria-labelledby="work-clock-faq"><h2 id="work-clock-faq">궁금한 점을 모았어요</h2><div className={styles.faqList}>{FAQ.map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></section>
 
-        <nav className={styles.related} aria-label="함께 쓰면 좋은 계산기"><Link href="/">연봉 실수령액 계산기<span>부양가족·비과세·항목별 공제까지</span></Link><Link href="/weekly-holiday-allowance-2026">주휴수당 자세히 계산하기<span>개근 여부와 소정근로시간으로 확인</span></Link><Link href="/table/2026/hourly">시급별 월급 비교표<span>내 시급으로 월급은 어느 정도일까</span></Link></nav>
+        <nav className={styles.related} aria-label="함께 쓰면 좋은 계산기"><Link href="/">연봉 실수령액 계산기<span>부양가족·비과세·항목별 공제까지</span></Link><Link href="/weekly-holiday-allowance-2026">주휴수당 자세히 계산하기<span>개근 여부와 소정근로시간으로 확인</span></Link><Link href="/table/2027/hourly">시급별 월급 비교표<span>내 시급으로 월급은 어느 정도일까</span></Link></nav>
         <AutoShareSection contentType="tool" maxWidth="7xl" />
       </div>
     </div>

@@ -24,7 +24,7 @@ const CATEGORIES: HubCategory[] = [
   {
     title: "세금 계산기",
     items: [
-      { title: "성과급·인센티브 세금", desc: "2026 연봉합산 세율 적용", href: "/tools/finance/bonus", icon: Gift, isHot: true },
+      { title: "성과급·인센티브 세금", desc: "2027 연봉합산 세율 적용", href: "/tools/finance/bonus", icon: Gift, isHot: true },
       { title: "퇴직금 세금 계산기", desc: "환산급여 방식 퇴직소득세", href: "/tools/finance/severance", icon: Briefcase },
       { title: "프리랜서 종합소득세", desc: "사업소득·필요경비 계산", href: "/tools/finance/freelance-tax", icon: Laptop },
       { title: "주식 양도소득세", desc: "해외주식 250만원 공제 포함", href: "/tools/finance/stock-tax", icon: TrendingUp },

@@ -49,8 +49,8 @@ export const FUN_RELATED_PAGES = {
 // One additional, activity-specific next step. Keep these outside the game list:
 // a work-time tool, for example, is not represented as another arcade game.
 export const FUN_CONTEXT_LINKS: Partial<Record<FunPageSlug, { href: string; title: string; description: string }>> = {
-  fortune: { href: '/fortune-2026', title: '2026 재물운·연봉운', description: '태어난 연도와 월로 보는 직장인 운세도 재미로 살펴보세요.' },
-  reincarnation: { href: '/fortune-2026', title: '2026 재물운·연봉운', description: '가상 캐릭터와 함께 즐길 수 있는 생년월 운세입니다. 실제 미래를 예측하지 않습니다.' },
+  fortune: { href: '/fortune-2026', title: '2027 재물운·연봉운', description: '태어난 연도와 월로 보는 직장인 운세도 재미로 살펴보세요.' },
+  reincarnation: { href: '/fortune-2026', title: '2027 재물운·연봉운', description: '가상 캐릭터와 함께 즐길 수 있는 생년월 운세입니다. 실제 미래를 예측하지 않습니다.' },
   'random-draw': { href: '/lotto', title: '로또 번호 추첨', description: '번호를 무작위로 뽑아보세요. 이전 결과로 당첨을 예측하는 기능은 아닙니다.' },
   'weekend-duty': { href: '/lotto', title: '로또 번호 추첨', description: '참가자 추첨과는 별개로 무작위 번호 조합을 만들어볼 수 있습니다. 당첨 확률을 높이지 않습니다.' },
   'financial-mbti': { href: '/mbti-salary', title: '연봉 MBTI 테스트', description: '성격과 돈에 관한 질문 5개를 풀어보세요. 개인의 실제 소득을 예측하는 검사는 아닙니다.' },
@@ -66,8 +66,8 @@ export const FUN_CONTEXT_LINKS: Partial<Record<FunPageSlug, { href: string; titl
 // app-tools-fun ideas[6]). The cards render in FunRelatedPages, after the fun/layout ads and sharing (below the last ad).
 // One per activity, an existing indexable page that is not a redirect; the game list itself is unchanged.
 export const FUN_SALARY_LINKS: Partial<Record<FunPageSlug, { href: string; title: string; description: string }>> = {
-  'salary-slip': { href: '/table/2026/annual', title: '2026 연봉 실수령액 표', description: '가상 명세서 다음에는 2026년 세율·4대보험 요율로 계산한 연봉 구간별 세후 월급을 확인하세요.' },
-  reincarnation: { href: '/table/2026/annual', title: '2026 연봉 실수령액 표', description: '게임에 넣은 연봉의 세후 월급을 2026년 기준 연봉 구간 표로 확인하세요.' },
+  'salary-slip': { href: '/table/2027/annual', title: '2027 연봉 실수령액 표', description: '가상 명세서 다음에는 2027년 세율·4대보험 요율로 계산한 연봉 구간별 세후 월급을 확인하세요.' },
+  reincarnation: { href: '/table/2027/annual', title: '2027 연봉 실수령액 표', description: '게임에 넣은 연봉의 세후 월급을 2027년 기준 연봉 구간 표로 확인하세요.' },
   'salary-battle': { href: '/salary-db', title: '회사별 연봉 정보', description: '배틀에 고른 회사의 연봉·복지 자료와 공시 평균연봉을 회사별 연봉 DB에서 자세히 살펴보세요.' },
 };
 

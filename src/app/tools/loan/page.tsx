@@ -7,7 +7,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
 export const metadata: Metadata = buildPageMetadata({
- title: "2026 대출 이자 계산기 — 원리금균등·원금균등·만기일시 월 상환액",
+ title: "2027 대출 이자 계산기 — 원리금균등·원금균등·만기일시 월 상환액",
  description:
  "대출 금액·연 이자율·기간을 입력하고 원리금균등·원금균등·만기일시 방식을 바꾸어 월 상환액과 총 이자를 비교하세요. 입력한 금리가 만기까지 유지되는 예시이며 수수료·거치기간·승인 한도 심사는 포함하지 않습니다.",
  path: "/tools/loan",

@@ -26,7 +26,7 @@ export default function Footer() {
       ]
     : [
         { name: "연봉 계산기", href: "/" },
-        { name: "연봉 테이블", href: "/table/2026/annual" },
+        { name: "연봉 테이블", href: "/table/2027/annual" },
         // 월급 축 신설(2026-08-15) — /monthly/* 트리의 전역 SSR 크롤 진입로
         { name: "월급 300만원 실수령액", href: "/monthly/3000000" },
         { name: "계산기 전체", href: "/calc" },

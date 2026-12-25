@@ -232,7 +232,7 @@ export const hubs: Hub[] = [
         links: [
           { label: "연말정산 계산기", href: "/year-end-tax", desc: "환급·추가납부 종합 계산" },
           { label: "연말정산 체크리스트", href: "/year-end-tax-checklist", desc: "회사 제출 전 40+ 항목 점검" },
-          { label: "12월 연말정산 가이드", href: "/year-end-tax-settlement-2026", desc: "성과급 절세·시즌 전략" },
+          { label: "연말정산 가이드", href: "/year-end-tax-settlement-2026", desc: "성과급 절세·시즌 전략" },
           { label: "중도퇴사 연말정산", href: "/year-end-tax-mid-resign", desc: "퇴사·이직자 정산 방법" },
           { label: "신용카드 공제 계산기", href: "/credit-card-deduction-2026", desc: "결제수단별 정밀 계산" },
           { label: "의료비 세액공제 계산기", href: "/medical-tax-credit-2026", desc: "3% 문턱·한도 자동 계산" },
@@ -388,7 +388,7 @@ export const hubs: Hub[] = [
           { label: "건강보험료 계산기", href: "/health-insurance-fee-2026", desc: "직장/지역 가입자 본인 부담" },
           { label: "국민연금 예상수령액", href: "/national-pension-estimate-2026", desc: "가입기간별 월 노령연금" },
           { label: "실업급여 계산기", href: "/calc/unemployment-benefit", desc: "구직급여 일액·수급 기간" },
-          { label: "2026 건강검진 대상 확인", href: "/health-checkup-2026", desc: "출생연도별 무료 검진 항목" },
+          { label: "2027 건강검진 대상 확인", href: "/health-checkup-2026", desc: "출생연도별 무료 검진 항목" },
         ],
       },
       {

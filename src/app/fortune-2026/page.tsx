@@ -72,8 +72,8 @@ export default function FinancialFortunePage() {
  {/* Hero */}
  <div className="text-center mb-12 pb-10 border-b border-canvas">
  <Star className="w-12 h-12 text-primary mx-auto mb-4" />
- <h1 className="text-3xl font-black text-navy mb-3">2026 직장인 재물운·연봉운 사주</h1>
- <p className="text-faint-blue font-medium">태어난 연도와 월을 입력하면 2026년 재물운과 커리어운을 풀어드립니다.</p>
+ <h1 className="text-3xl font-black text-navy mb-3">2027 직장인 재물운·연봉운 사주</h1>
+ <p className="text-faint-blue font-medium">태어난 연도와 월을 입력하면 2027년 재물운과 커리어운을 풀어드립니다.</p>
  </div>
 
  {/* Input */}
@@ -108,7 +108,7 @@ export default function FinancialFortunePage() {
  disabled={!validYear}
  className="w-full py-4 bg-primary hover:bg-primary/90 disabled:opacity-50 text-white font-black rounded-xl transition-colors shadow-md flex items-center justify-center gap-2"
  >
- <Star size={18} /> 2026년 운세 보기
+ <Star size={18} /> 2027년 운세 보기
  </button>
  </div>
 
@@ -124,7 +124,7 @@ export default function FinancialFortunePage() {
  <p className="text-primary-foreground/70 text-xs font-bold uppercase tracking-widest mb-2">{result.birthYear}년생 · {result.element}</p>
  <p className="text-4xl font-black mb-1">{result.zodiac}띠</p>
  <div className="flex items-center justify-center gap-3 mt-4">
- <span className="text-primary-foreground/70 text-sm">2026 재물 지수</span>
+ <span className="text-primary-foreground/70 text-sm">2027 재물 지수</span>
  <div className="bg-white/20 rounded-full px-4 py-1">
  <span className="text-navy font-black">{result.score}점 / 100</span>
  </div>
