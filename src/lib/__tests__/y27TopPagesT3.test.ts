@@ -21,7 +21,6 @@ import ComparePage from "@/app/salary-db/compare/[slug]/page";
 import CompanyBelowAdsBlocks from "@/components/CompanyBelowAdsBlocks";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { getJobById } from "@/data/jobsData";
-import { getBenefitsValue } from "@/lib/companyContentBuilder";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
 import { buildCompanyFaq } from "@/lib/companyFaqItems";
 import { NEXT_STEPS_FISCAL_YEAR } from "@/lib/companyNextSteps";
@@ -89,7 +88,7 @@ describe("4대 회계법인·전략 컨설팅 회사 자료", () => {
   it("출처 없는 복지 금액·순위·특화 표현이 없다", () => {
     for (const id of [...BIG4, ...MBB]) {
       const c = company(id);
-      expect(getBenefitsValue(c), id).toBeNull();
+      expect(c.benefits.some((b) => b.value), id).toBe(false);
       const all = JSON.stringify([c.description, c.workLife.remoteWork.description, c.benefits, c.culture.keywords, c.culture.pros, c.culture.cons]);
       expect(all, id).not.toMatch(/파트너사|최다|1위|최고|극도|극한|특화|선두|가장|주 \d|연 \d+만원/);
     }
@@ -110,7 +109,7 @@ describe("4대 회계법인은 외국계가 아니다", () => {
     expect(foreign).toContain("mckinsey-korea");
     expect(foreign.filter((id) => BIG4.includes(id))).toEqual([]);
     const entry = readFileSync("src/app/new-employee-salary-2026/page.tsx", "utf8");
-    expect(entry).toContain('!c.isGlobal && companyDisplayTier(c) !== "big4"');
+    expect(entry).toContain('!c.isGlobal && companyDisplayTier(c) === null');
     expect(entry).toContain("외국계 신입 초봉 TOP ${foreignTop.length}");
     expect(displayTierBadge(company("pwc-korea"))).toBe("빅4");
     expect(readFileSync("src/app/salary-db/page.tsx", "utf8")).toContain("...(displayTierBadge(c) ? { badge: displayTierBadge(c)! } : {})");

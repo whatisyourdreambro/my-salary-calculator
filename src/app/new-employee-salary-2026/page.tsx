@@ -108,7 +108,7 @@ export default function NewEmployeeSalary2026Page() {
  .slice(0, 10);
  // 외국계 표: 국내 채용 외국계(tier foreign) — 글로벌 본사 기업과, 국내 회계사가 출자한 4대 회계법인은 뺀다 (companyDisplayTier 와 같은 기준)
  const foreignTop = allCompanies
- .filter((c) => c.tier === "foreign" && !c.isGlobal && companyDisplayTier(c) !== "big4")
+ .filter((c) => c.tier === "foreign" && !c.isGlobal && companyDisplayTier(c) === null)
  .sort(byTotalEntryDesc)
  .slice(0, 10);
  // 공기업 표: tier public 가운데 공기업이 아닌 방송사(MBC·YTN)는 뺀다 — companyDisplayTier 와 같은 기준

@@ -14,12 +14,10 @@ import {
   getIndustryRanking,
   getOverallRank,
   getRealHourlyWage,
-  getBenefitsValue,
   getCumulativeIncome,
 } from "@/lib/companyContentBuilder";
 import type {
   RealHourlyWage,
-  BenefitsValueSummary,
 } from "@/lib/companyContentBuilder";
 import { buildPageMetadata } from "@/lib/seo";
 import { josa, josaParticle } from "@/lib/josa";
@@ -90,17 +88,6 @@ function compareText(aName: string, aVal: number, bName: string, bVal: number): 
   if (diff < 3) return "두 회사가 비슷한 수준입니다";
   const higher = aVal >= bVal ? aName : bName;
   return `${josa(higher, "이/가")} 약 ${diff}% 높습니다`;
-}
-
-/**
- * 복지 환산액 비교 문구. 환산할 수 있는 항목 수가 회사마다 달라 차이가 3배를 넘으면
- * 실제 복지 격차가 아니라 자료 양의 차이라서 배율을 쓰지 않는다 (CompanyUniqueStats 의 300% 상한과 같은 기준).
- */
-function benefitsCompareText(aName: string, aVal: number, bName: string, bVal: number): string {
-  if (pct(Math.max(aVal, bVal), Math.min(aVal, bVal)) > 300) {
-    return `${josa(aVal >= bVal ? aName : bName, "이/가")} 더 높습니다`;
-  }
-  return compareText(aName, aVal, bName, bVal);
 }
 
 /** 직급별 격차 평균 — 단순 표 외에 "전반적으로 어느 쪽이 우세인가" 한 줄 요약. */
@@ -201,8 +188,6 @@ interface DeepStats {
   bSenior: number;
   aHourly: RealHourlyWage | null;
   bHourly: RealHourlyWage | null;
-  aBenefits: BenefitsValueSummary | null;
-  bBenefits: BenefitsValueSummary | null;
   /** 15년차 누적 세전 소득 (원). 직급 데이터 미비 시 null */
   aCum15: number | null;
   bCum15: number | null;
@@ -211,7 +196,7 @@ interface DeepStats {
 /**
  * 종합 판정문 — 회사 쌍마다 실제 데이터 조건에 따라 다른 결론이 나오도록 분기.
  * ① 연봉-실질시급 역전형 ② 초봉-시니어 교차형 ③ 신입동급-장기격차형
- * ④ 완전 동급형 ⑤ 복지 주도형 ⑥ 전 구간 우세형 ⑦ 누적 동일형 ⑧ 누적 제한형.
+ * ④ 완전 동급형 ⑥ 전 구간 우세형 ⑦ 누적 동일형 ⑧ 누적 제한형.
  * 판정 근거 데이터가 없으면 null (추정 금지).
  */
 function deepVerdictText(
@@ -262,24 +247,7 @@ function deepVerdictText(
       Math.min(s.aHourly.hourly, s.bHourly.hourly)
     );
     if (hourlyDiffPct < 3) {
-      return `${josa(a.name.ko, "과/와")} ${josa(b.name.ko, "은/는")} 신입 영끌 연봉과 실질 시급 격차가 모두 3% 미만으로 사실상 동급입니다. 이 조합에서는 연봉표보다 ${s.aBenefits && s.bBenefits ? "복지 금전가치" : "복지"}·재택 정책 같은 근무 조건이 실질적인 결정 변수가 됩니다.`;
-    }
-  }
-
-  // ⑤ 복지 주도형 — 연봉 격차는 작은데 복지 금전가치 격차가 1.5배 이상
-  if (s.aBenefits && s.bBenefits && entryDiffPct < 10) {
-    const hi = Math.max(
-      s.aBenefits.totalAnnualValue,
-      s.bBenefits.totalAnnualValue
-    );
-    const lo = Math.min(
-      s.aBenefits.totalAnnualValue,
-      s.bBenefits.totalAnnualValue
-    );
-    if (lo > 0 && hi >= lo * 1.5) {
-      const benefitsWinner =
-        s.aBenefits.totalAnnualValue >= s.bBenefits.totalAnnualValue ? a : b;
-      return `연봉 격차는 약 ${entryDiffPct}%로 크지 않은 반면, 금액 환산 가능한 복지는 ${josa(benefitsWinner.name.ko, "이/가")} 연 ${formatSalaryKorean(hi)} 상당으로 앞섭니다. 총보상 격차의 상당 부분이 연봉이 아니라 복지에서 오는 조합입니다.`;
+      return `${josa(a.name.ko, "과/와")} ${josa(b.name.ko, "은/는")} 신입 영끌 연봉과 실질 시급 격차가 모두 3% 미만으로 사실상 동급입니다. 이 조합에서는 연봉표보다 복지·재택 정책 같은 근무 조건이 실질적인 결정 변수가 됩니다.`;
     }
   }
 
@@ -373,8 +341,6 @@ export default async function ComparePage({ params: pendingParams }: Props) {
   const bRank = getOverallRank(b);
   const aHourly = getRealHourlyWage(a);
   const bHourly = getRealHourlyWage(b);
-  const aBenefitsValue = getBenefitsValue(a);
-  const bBenefitsValue = getBenefitsValue(b);
   const aCum15 =
     getCumulativeIncome(a)?.find((p) => p.years === 15) ?? null;
   const bCum15 =
@@ -400,8 +366,6 @@ export default async function ComparePage({ params: pendingParams }: Props) {
     bSenior,
     aHourly,
     bHourly,
-    aBenefits: aBenefitsValue,
-    bBenefits: bBenefitsValue,
     aCum15: aCum15?.cumulative ?? null,
     bCum15: bCum15?.cumulative ?? null,
   });
@@ -409,7 +373,6 @@ export default async function ComparePage({ params: pendingParams }: Props) {
   const hasDeepSection = !!(
     (aRank && bRank) ||
     (aHourly && bHourly) ||
-    (aBenefitsValue && bBenefitsValue) ||
     (aCum15 && bCum15)
   );
 
@@ -657,34 +620,6 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   <p className="mt-1 text-xs text-faint-blue">
                     ※ 신입 영끌 연봉을 연간 실근무시간(주 실근무시간 × 52주)으로
                     나눈 값입니다.
-                  </p>
-                </div>
-              )}
-              {aBenefitsValue && bBenefitsValue && (
-                <div className="p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
-                  <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
-                    복지 금전가치 (연 환산)
-                  </p>
-                  <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300">
-                    {a.name.ko} 연 약{" "}
-                    <strong className="text-electric">
-                      {formatSalaryKorean(aBenefitsValue.totalAnnualValue)}
-                    </strong>
-                    ({aBenefitsValue.countedItems}개 항목) vs {b.name.ko} 연 약{" "}
-                    <strong className="text-electric">
-                      {formatSalaryKorean(bBenefitsValue.totalAnnualValue)}
-                    </strong>
-                    ({bBenefitsValue.countedItems}개 항목) —{" "}
-                    {benefitsCompareText(
-                      a.name.ko,
-                      aBenefitsValue.totalAnnualValue,
-                      b.name.ko,
-                      bBenefitsValue.totalAnnualValue
-                    )}.
-                  </p>
-                  <p className="mt-1 text-xs text-faint-blue">
-                    ※ 금액 환산 가능한 복지 항목만 합산한 연 환산액이며, 연봉표에
-                    이미 반영된 성과급·주식·사인온 항목은 제외했습니다.
                   </p>
                 </div>
               )}

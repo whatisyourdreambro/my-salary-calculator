@@ -1,18 +1,18 @@
 // src/components/CompanyUniqueStats.tsx
 //
 // 회사 페이지 — 회사 고유 심층 지표 카드 (server component, SEO 텍스트).
-// 전 회사 공통 치환 템플릿이 아니라, 회사마다 실제 값이 달라지는 4개 지표
-// (전국 순위 · 실질 시급 · 복지 가치 · 누적 소득)를 기존 데이터 필드만으로
+// 전 회사 공통 치환 템플릿이 아니라, 회사마다 실제 값이 달라지는 3개 지표
+// (전국 순위 · 실질 시급 · 누적 소득)를 기존 데이터 필드만으로
 // 계산해 thin content 판정을 깨는 고유 신호를 추가한다.
 // 데이터가 없는 지표는 카드 자체를 렌더하지 않는다 (추정 문구 금지).
+// '연봉 외 복지 가치' 카드는 2026-12-25 에 지웠다 — 복지 금액 777개를 확인해 보니 출처가 있는 것이 없었다(예: 아마존 연 5,015만원).
 
-import { Trophy, Clock, Gift, TrendingUp } from "lucide-react";
+import { Trophy, Clock, TrendingUp } from "lucide-react";
 import type { CompanyProfile } from "@/types/company";
 import {
   getOverallRank,
   overallRankLabel,
   getRealHourlyWage,
-  getBenefitsValue,
   getCumulativeIncome,
   formatSalaryKorean,
   industryLabelKo,
@@ -36,7 +36,6 @@ export default function CompanyUniqueStats({
   const koName = company.name.ko;
   const overallRank = getOverallRank(company);
   const hourlyWage = getRealHourlyWage(company);
-  const benefitsValue = getBenefitsValue(company);
   const cumulativeIncome = getCumulativeIncome(company);
 
   // 렌더할 카드가 하나도 없으면 섹션 자체를 생략 (글로벌 기업은 참고 배지 카드가 있음)
@@ -44,7 +43,6 @@ export default function CompanyUniqueStats({
     !company.isGlobal &&
     !overallRank &&
     !hourlyWage &&
-    !benefitsValue &&
     !cumulativeIncome
   ) {
     return null;
@@ -53,15 +51,11 @@ export default function CompanyUniqueStats({
   const industryKo = industryLabelKo(company.industry);
   const lastPoint = cumulativeIncome?.[cumulativeIncome.length - 1];
 
-  // 복지 금액은 업종 평균과 견주지 않는다(2026-12-25). 회사마다 금액을 적은 항목 수가 1~11개로 달라, '업종 평균 대비 +68%' 같은 말은
-  // 복지 차이가 아니라 적어 둔 항목 수의 차이였다. 줄과 낱말을 빼기만 해서 아래 광고는 내려가지 않는다.
-
   return (
     <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div className="mb-6">
         <h2 className="text-2xl sm:text-3xl font-black text-navy dark:text-canvas-50 mb-2">
-          {koName}
-          {benefitsValue ? " 심층 지표 — 전국 순위·실질 시급·복지·누적 소득" : " 심층 지표 — 전국 순위·실질 시급·누적 소득"}
+          {koName} 심층 지표 — 전국 순위·실질 시급·누적 소득
         </h2>
         <p className="text-sm text-muted-blue dark:text-canvas-300">
           머니샐러리 연봉 DB 추정치로 {koName}의 위치를 계산한 참고 지표입니다.
@@ -137,26 +131,7 @@ export default function CompanyUniqueStats({
           </div>
         )}
 
-        {/* 3. 연봉 외 복지 가치 */}
-        {benefitsValue && (
-          <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5">
-            <p className="text-xs font-black uppercase tracking-widest text-electric mb-2 flex items-center gap-1.5">
-              <Gift className="w-3.5 h-3.5" />
-              연봉 외 복지 가치
-            </p>
-            <p className="text-2xl font-black text-navy dark:text-canvas-50 mb-1">
-              연 {formatSalaryKorean(benefitsValue.totalAnnualValue)} 상당
-            </p>
-            <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
-              복지 {benefitsValue.totalItems}개 항목 중, 성과급·주식보상을 빼고
-              금액 환산이 가능한{" "}
-              {benefitsValue.countedItems}개를 합산한 연간 금액입니다. 학자금처럼
-              지원 대상 조건이 있는 항목도 포함된 값입니다.
-            </p>
-          </div>
-        )}
-
-        {/* 4. 입사 15년 누적 소득 */}
+        {/* 3. 입사 15년 누적 소득 */}
         {cumulativeIncome && lastPoint && (
           <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5">
             <p className="text-xs font-black uppercase tracking-widest text-electric mb-2 flex items-center gap-1.5">
