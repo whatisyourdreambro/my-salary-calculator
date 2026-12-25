@@ -287,7 +287,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
                 공시기업 <strong className="text-navy">{c.industryTotal}곳</strong> 중{" "}
                 <strong className="text-primary">{c.industryRank}위</strong>
                 {vsIndustry != null && (
-                  <> — 업종 가중 평균({fmtManwon(c.industryWeightedAvgManwon!)}) 대비{" "}
+                  <>, 업종 가중 평균({fmtManwon(c.industryWeightedAvgManwon!)}) 대비{" "}
                     <strong className={vsIndustry >= 0 ? "text-primary" : "text-navy"}>
                       {vsIndustry >= 0 ? `+${vsIndustry}` : vsIndustry}%
                     </strong>

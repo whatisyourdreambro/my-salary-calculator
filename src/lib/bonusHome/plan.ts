@@ -200,7 +200,8 @@ export function fmtEokShort(won: number): string {
   if (!Number.isFinite(won)) return "—";
   const sign = won < 0 ? "−" : "";
   const a = Math.abs(won);
-  if (a >= 100_000_000) return `${sign}${(a / 100_000_000).toFixed(2)}억`;
+  // 백만원에서 먼저 반올림한다 — 9.075 를 바로 toFixed 하면 이진 소수 오차로 9.07 이 된다(9억 750만원 → 9.08억)
+  if (a >= 100_000_000) return `${sign}${(Math.round(a / 1_000_000) / 100).toFixed(2)}억`;
   const man = Math.round(a / 10_000);
   if (man === 0) return "0원";
   return `${sign}${man.toLocaleString("ko-KR")}만`;
