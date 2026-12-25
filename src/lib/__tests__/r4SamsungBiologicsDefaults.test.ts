@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok, fmtManwon } from "@/lib/bonusTaxCalc";
+import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 
 const client = readFileSync(resolve(process.cwd(), "src/app/calc/samsung-biologics-bonus/Client.tsx"), "utf8");
 const num = (name: string) => Number(client.match(new RegExp(`const ${name} = (\\d+)`))?.[1]);
@@ -19,11 +20,11 @@ describe("삼성바이오로직스 계산기 기본값·표기 (N2-calc-13 calc-
     expect(num("BASIC_RATIO")).toBe(20);
   });
 
-  it("기본 결과 = TAI 600만원 · 세전 4,600만원 · 세후 3,089만원 (Client 와 같은 산식)", () => {
+  it("기본 결과 = TAI 600만원 · 세전 4,600만원 · 세후 3,089만원 (Client 와 같은 산식, 2026 요율)", () => {
     const salaryWon = num("DEFAULT_SALARY_MANWON") * 10_000;
     const taiWon = (salaryWon / num("BASIC_RATIO")) * ((num("TAI_H1_CONFIRMED") + num("TAI_H2_DEFAULT")) / 100);
     const gross = salaryWon * 0.5 + taiWon;
-    const tax = calcBonusNet(salaryWon, gross, DEFAULT_BONUS_CREDIT_RATE, true);
+    const tax = calcBonusNet(salaryWon, gross, DEFAULT_BONUS_CREDIT_RATE, true, INSURANCE_RATES_2026); // 요율을 고정해 2027 전환 뒤에도 같은 값(CODE-04)
     expect(fmtManwon(taiWon)).toBe("600만원");
     expect(fmtEok(gross)).toBe("4,600만원");
     expect(fmtEok(tax.net)).toBe("3,089만원");

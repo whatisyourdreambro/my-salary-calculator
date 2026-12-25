@@ -20,13 +20,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const observed = vi.hoisted(() => ({ gross: [] as number[] }));
+// 화면은 현행 요율 포인터(currentRates.ts)로 계산한다. 여기서 보는 것은 결과 줄의 모양과 2026 요율 값이라 요율을 2026 으로 고정한다 —
+// 포인터가 2027 로 바뀌어도 이 파일은 그대로 통과한다(CODE-04).
 vi.mock("@/lib/bonusTaxCalc", async () => {
   const actual = await vi.importActual<typeof import("@/lib/bonusTaxCalc")>("@/lib/bonusTaxCalc");
+  const { INSURANCE_RATES_2026 } = await vi.importActual<typeof import("@/lib/taxConstants2026")>("@/lib/taxConstants2026");
   return {
     ...actual,
-    calcBonusNet: (...args: Parameters<typeof actual.calcBonusNet>) => {
-      observed.gross.push(args[1]);
-      return actual.calcBonusNet(...args);
+    calcBonusNet: (...[salary, bonus, creditRate, applyInsurance, rates = INSURANCE_RATES_2026]: Parameters<typeof actual.calcBonusNet>) => {
+      observed.gross.push(bonus);
+      return actual.calcBonusNet(salary, bonus, creditRate, applyInsurance, rates);
     },
   };
 });

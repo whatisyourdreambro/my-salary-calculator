@@ -29,10 +29,14 @@ describe("R4 수리 2회차 — 카드 설명 세 편(광고 위 핵심 요약·
     );
   });
   it("종합 정산: 급여 1.2억(연봉 7,000만 + 성과급 5,000만)을 넣어 합이 2억, 4,100만은 종합소득세(종소세)", () => {
-    expect(card("total-income-adjustment-bonus-2026").description).toBe(
+    const text = card("total-income-adjustment-bonus-2026").description;
+    expect(text).toBe(
       "급여 1.2억 + 임대 3,000만 + 배당 2,000만 + 사업 3,000만 = 영끌 2억. 종소세 4,100만 + 지방세 + 정산 800만 = 약 5,300만 부담.",
     );
-    expect(12_000 + 3_000 + 2_000 + 3_000).toBe(20_000); // 만원 단위: 1.2억 + 3,000만 + 2,000만 + 3,000만 = 2억
+    // 카드에 적힌 숫자를 그대로 읽어 더한다(만원 단위): 1.2억 + 3,000만 + 2,000만 + 3,000만 = 2억
+    const manwon = [...text.slice(0, text.indexOf(" = ")).matchAll(/([\d.,]+)(억|만)/g)].map((m) => Number(m[1].replace(/,/g, "")) * (m[2] === "억" ? 10_000 : 1));
+    expect(manwon).toEqual([12_000, 3_000, 2_000, 3_000]);
+    expect(manwon.reduce((sum, v) => sum + v, 0)).toBe(20_000);
   });
   it("이직 중 성과급: 새 회사 정산에서 빠진 것은 5월 종소세 신고로 합산(본문 31327daa8 과 같은 뜻)", () => {
     expect(card("moving-company-bonus-2026").description).toBe(

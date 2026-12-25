@@ -111,6 +111,7 @@ describe("/calc 목록 — 검색·분야 선택 상태의 첫 묶음 (calc-01-F
     expect(cards(first).length).toBeGreaterThan(6);
     expect(first.props.className).toBe("mb-8 scroll-mt-64");
     expect(grids(first)).toHaveLength(1);
+    expect(rest.length).toBeGreaterThan(0); // 뒤 묶음이 없으면 아래 단언이 아무것도 보지 않는다
     expect(rest.every((s) => s.props.className === "mb-12 scroll-mt-64")).toBe(true);
     search(tree, "대환대출"); tree = view();
     const few = sections(tree)[0];
