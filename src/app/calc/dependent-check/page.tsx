@@ -93,8 +93,9 @@ export default function DependentCheckPage() {
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50" style={{ letterSpacing: "-0.04em" }}>
               부양가족 인적공제 판정기
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-lg font-medium text-muted-blue dark:text-canvas-300">
-              관계·나이·소득 몇 문항으로 <strong className="text-electric">기본공제 150만원</strong> 가능 여부 즉시 판정
+              관계·나이·소득 몇 문항으로 기본공제 150만원 가능 여부 즉시 판정
             </p>
           </header>
 

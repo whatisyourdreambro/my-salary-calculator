@@ -2,6 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+/* fallback-faces:start
+   웹 글꼴이 도착하기 전에 잠깐 보이는 시스템 글꼴(맑은 고딕·Noto Sans CJK KR)을 Pretendard 폭에 맞춘다(2026-12-25).
+   폭이 달라 줄 수가 바뀌면 글꼴이 바뀌는 순간 화면 전체가 밀린다(CLS). 웹 글꼴이 도착한 뒤의 배치는 종전과 같다.
+   손으로 고치지 말 것 — src/app/fonts/build-fallback-faces.py 가 다시 쓴다. */
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothic"), local("Malgun Gothic"); font-weight: 45 599; size-adjust: 71.4%; ascent-override: 133.4%; descent-override: 33.8%; unicode-range: U+20; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothic"), local("Malgun Gothic"); font-weight: 45 599; size-adjust: 116.1%; ascent-override: 82.0%; descent-override: 20.8%; unicode-range: U+B7; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothic"), local("Malgun Gothic"); font-weight: 45 599; size-adjust: 117.4%; ascent-override: 81.1%; descent-override: 20.5%; unicode-range: U+2C,U+2E; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothic"), local("Malgun Gothic"); font-weight: 45 599; size-adjust: 105.7%; ascent-override: 90.1%; descent-override: 22.8%; unicode-range: U+30-39; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothic"), local("Malgun Gothic"); font-weight: 45 599; size-adjust: 101.0%; ascent-override: 94.3%; descent-override: 23.9%; unicode-range: U+41-5A,U+61-7A; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothic"), local("Malgun Gothic"); font-weight: 45 599; size-adjust: 100.3%; ascent-override: 94.9%; descent-override: 24.0%; unicode-range: U+21-2B,U+2D,U+2F,U+3A-40,U+5B-60,U+7B-7E; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothic"), local("Malgun Gothic"); font-weight: 45 599; size-adjust: 86.4%; ascent-override: 110.2%; descent-override: 27.9%; unicode-range: U+AC00-D7A3; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothicBold"), local("Malgun Gothic Bold"); font-weight: 600 930; size-adjust: 65.7%; ascent-override: 144.9%; descent-override: 36.7%; unicode-range: U+20; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothicBold"), local("Malgun Gothic Bold"); font-weight: 600 930; size-adjust: 107.8%; ascent-override: 88.3%; descent-override: 22.4%; unicode-range: U+B7; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothicBold"), local("Malgun Gothic Bold"); font-weight: 600 930; size-adjust: 109.2%; ascent-override: 87.2%; descent-override: 22.1%; unicode-range: U+2C,U+2E; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothicBold"), local("Malgun Gothic Bold"); font-weight: 600 930; size-adjust: 107.0%; ascent-override: 89.0%; descent-override: 22.5%; unicode-range: U+30-39; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothicBold"), local("Malgun Gothic Bold"); font-weight: 600 930; size-adjust: 100.6%; ascent-override: 94.6%; descent-override: 24.0%; unicode-range: U+41-5A,U+61-7A; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothicBold"), local("Malgun Gothic Bold"); font-weight: 600 930; size-adjust: 102.7%; ascent-override: 92.7%; descent-override: 23.5%; unicode-range: U+21-2B,U+2D,U+2F,U+3A-40,U+5B-60,U+7B-7E; }
+@font-face { font-family: "MSY Malgun"; src: local("MalgunGothicBold"), local("Malgun Gothic Bold"); font-weight: 600 930; size-adjust: 86.4%; ascent-override: 110.2%; descent-override: 27.9%; unicode-range: U+AC00-D7A3; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Regular"), local("Noto Sans CJK KR"), local("NotoSansKR-Regular"); font-weight: 45 599; size-adjust: 112.0%; ascent-override: 85.0%; descent-override: 21.5%; unicode-range: U+20; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Regular"), local("Noto Sans CJK KR"), local("NotoSansKR-Regular"); font-weight: 45 599; size-adjust: 45.3%; ascent-override: 210.2%; descent-override: 53.2%; unicode-range: U+B7; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Regular"), local("Noto Sans CJK KR"), local("NotoSansKR-Regular"); font-weight: 45 599; size-adjust: 92.4%; ascent-override: 103.0%; descent-override: 26.1%; unicode-range: U+2C,U+2E; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Regular"), local("Noto Sans CJK KR"), local("NotoSansKR-Regular"); font-weight: 45 599; size-adjust: 104.8%; ascent-override: 90.9%; descent-override: 23.0%; unicode-range: U+30-39; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Regular"), local("Noto Sans CJK KR"), local("NotoSansKR-Regular"); font-weight: 45 599; size-adjust: 96.8%; ascent-override: 98.4%; descent-override: 24.9%; unicode-range: U+41-5A,U+61-7A; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Regular"), local("Noto Sans CJK KR"), local("NotoSansKR-Regular"); font-weight: 45 599; size-adjust: 101.0%; ascent-override: 94.3%; descent-override: 23.9%; unicode-range: U+21-2B,U+2D,U+2F,U+3A-40,U+5B-60,U+7B-7E; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Regular"), local("Noto Sans CJK KR"), local("NotoSansKR-Regular"); font-weight: 45 599; size-adjust: 93.9%; ascent-override: 101.4%; descent-override: 25.7%; unicode-range: U+AC00-D7A3; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Bold"), local("Noto Sans CJK KR Bold"), local("NotoSansKR-Bold"); font-weight: 600 930; size-adjust: 101.7%; ascent-override: 93.6%; descent-override: 23.7%; unicode-range: U+20; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Bold"), local("Noto Sans CJK KR Bold"), local("NotoSansKR-Bold"); font-weight: 600 930; size-adjust: 47.7%; ascent-override: 199.6%; descent-override: 50.6%; unicode-range: U+B7; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Bold"), local("Noto Sans CJK KR Bold"), local("NotoSansKR-Bold"); font-weight: 600 930; size-adjust: 88.0%; ascent-override: 108.2%; descent-override: 27.4%; unicode-range: U+2C,U+2E; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Bold"), local("Noto Sans CJK KR Bold"), local("NotoSansKR-Bold"); font-weight: 600 930; size-adjust: 105.1%; ascent-override: 90.6%; descent-override: 23.0%; unicode-range: U+30-39; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Bold"), local("Noto Sans CJK KR Bold"), local("NotoSansKR-Bold"); font-weight: 600 930; size-adjust: 96.6%; ascent-override: 98.6%; descent-override: 25.0%; unicode-range: U+41-5A,U+61-7A; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Bold"), local("Noto Sans CJK KR Bold"), local("NotoSansKR-Bold"); font-weight: 600 930; size-adjust: 103.2%; ascent-override: 92.3%; descent-override: 23.4%; unicode-range: U+21-2B,U+2D,U+2F,U+3A-40,U+5B-60,U+7B-7E; }
+@font-face { font-family: "MSY Noto"; src: local("NotoSansCJKkr-Bold"), local("Noto Sans CJK KR Bold"), local("NotoSansKR-Bold"); font-weight: 600 930; size-adjust: 93.9%; ascent-override: 101.4%; descent-override: 25.7%; unicode-range: U+AC00-D7A3; }
+/* fallback-faces:end */
+
 /* MoneySalary foundation: theme tokens, low-specificity defaults, opt-in components.
    Numbered legacy colors and result-image palettes remain explicit. */
 @layer base {
@@ -61,7 +95,7 @@
       var(--font-pretendard-latin), var(--font-pretendard-local),
       var(--font-pretendard-extra-1), var(--font-pretendard-extra-2),
       var(--font-pretendard-extra-3), var(--font-pretendard-extra-4),
-      "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕",
+      "Apple SD Gothic Neo", "MSY Malgun", "MSY Noto", "Malgun Gothic", "맑은 고딕",
       "Noto Sans KR", -apple-system, BlinkMacSystemFont, system-ui,
       "Segoe UI", Roboto, "Helvetica Neue", "Apple Color Emoji", "Segoe UI Emoji",
       "Segoe UI Symbol", sans-serif;

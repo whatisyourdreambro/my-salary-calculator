@@ -147,13 +147,11 @@ export default function SOilBonusPage() {
               연 1회 경영성과급 · 1,500% → 800% → 250% 변동
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              S-OIL 성과급 계산기 <span className="text-primary">2026</span>
+              S-OIL 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              본인 월 기본급만 입력하면 최근 지급 실적{" "}
-              <strong>250% · 800% · 1,500%</strong> 시나리오별 세전·세후
-              실수령액이 즉시 계산됩니다. 2025년 실적분(2026년 지급)은{" "}
-              <strong>지급률 보도 없음</strong>.
+              본인 월 기본급만 입력하면 최근 지급 실적 250% · 800% · 1,500% 시나리오별 세전·세후 실수령액이 즉시 계산됩니다. 2025년 실적분(2026년 지급)은 지급률 보도 없음.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />

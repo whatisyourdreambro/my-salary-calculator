@@ -9,7 +9,7 @@ const destinations: Record<string, Omit<TopicLink, 'href'>> = {
   '/hub/career': { title: '이직·연봉 협상 가이드', description: '실수령액 차이와 직무별 정보를 함께 보고 이직 조건을 비교하세요.' },
   '/hub/fire': { title: '은퇴·경제적 자유 가이드', description: '저축률과 생활비 가정을 바꿔 장기 자산 계획을 세워보세요.' },
   '/hub/real-estate': { title: '내 집 마련 가이드', description: '자기 자금과 대출 상환 여력을 함께 확인하는 순서를 살펴보세요.' },
-  '/calc/bonus-home-plan': { title: '성과급과 내 집 마련 계획', description: '예상 성과급을 주택 자기 자금에 보탰을 때의 시나리오를 비교하세요.' },
+  '/calc/bonus-home-plan': { title: '성과급과 내 집 마련 계획', description: '예상 성과급을 주택 자기 자금에 더했을 때의 시나리오를 비교하세요.' },
   '/basic-pension-2026': { title: '2026 기초연금 안내', description: '노후 소득을 점검할 때 기초연금의 대상과 소득인정액 기준도 확인하세요.' },
   '/health-checkup-2026': { title: '2026 국가건강검진 안내', description: '건강보험과 함께 챙길 국가건강검진의 대상·예약 절차를 확인하세요.' },
   '/health-insurance-2026': { title: '2026 건강보험료 안내', description: '가계 예산에서 빠져나가는 건강보험료의 기준과 부담을 살펴보세요.' },

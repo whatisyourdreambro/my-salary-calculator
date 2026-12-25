@@ -299,6 +299,9 @@ const DIVISION_SCENARIOS = [
   },
 ];
 
+/** 머리글 두 번째 문단의 뒷문장 — 두 갈래(잠정실적 발표 전·후)가 함께 쓴다 */
+const HERO_SCOPE = "사업부 1인당 평균 + 본인 연봉별 세전·세후 + 다년도 RSU 매도 시뮬 + TAI(목표달성장려금) 미니 계산기.";
+
 const RSU_SCHEDULE_EXAMPLES = [
   {
     title: "표준 4년 균등",
@@ -370,47 +373,25 @@ export default function SamsungBonusCalculatorPage() {
               </span>
             </h1>
             <p className="text-base sm:text-lg font-medium text-muted-blue dark:text-canvas-300">
-              영업이익 → 부문 40% + 사업부 60% 분배 →{" "}
-              <strong className="text-electric">사업부별 1인당</strong>
+              {/* 머리글 두 문단: 값·굵은 글씨로 글 조각을 나누지 않는다 — 웹 글꼴이 도착할 때 조각이 줄 사이를 건너뛰면 화면 밀림(CLS)이 몇 배로 계산된다(2026-12-25) */}
+              영업이익 → 부문 40% + 사업부 60% 분배 → 사업부별 1인당
             </p>
             <p className="text-sm text-faint-blue mt-3 max-w-md mx-auto leading-relaxed">
               {/* 잠정실적(1/8) 발표 후 같은 문장을 치환 — 요소 추가 없음(광고 위 높이 불변, annualOp.ts).
                   잠정실적은 전사 연결 합계라 '전사'로 밝히고 재원은 DS부문 영업이익 기준임을 그대로 둔다(N2-calc-02·07, calc-03-F07).
                   발표 당일 이 가지가 처음 그려지므로 런북대로 그날 스윕한다. */}
               {ANNUAL_OP_2026_PRELIM.announced && ANNUAL_OP_2026_PRELIM.profitTrillion != null ? (
-                <>
-                  2026년 전사 영업이익 잠정{" "}
-                  <strong className="text-navy dark:text-canvas-50">
-                    {ANNUAL_OP_2026_PRELIM.profitTrillion}조
-                  </strong>
-                  ({ANNUAL_OP_2026_PRELIM.date} 발표) · DS부문 영업이익{" "}
-                  <strong className="text-navy dark:text-canvas-50">10.5%</strong>{" "}
-                  재원·<strong className="text-navy dark:text-canvas-50">4:6</strong>{" "}
-                  분배.
-                </>
+                `2026년 전사 영업이익 잠정 ${ANNUAL_OP_2026_PRELIM.profitTrillion}조(${ANNUAL_OP_2026_PRELIM.date} 발표) · DS부문 영업이익 10.5% 재원·4:6 분배. ${HERO_SCOPE}`
               ) : (
-                <>
-                  DS부문 영업이익{" "}
-                  <strong className="text-navy dark:text-canvas-50">10.5%</strong>{" "}
-                  재원·<strong className="text-navy dark:text-canvas-50">4:6</strong>{" "}
-                  분배 기준 (2026년 5월 노사 합의 보도).
-                </>
-              )}{" "}
-              사업부 1인당 평균
-              + 본인 연봉별 세전·세후 + 다년도 RSU 매도 시뮬 +{" "}
-              <strong className="text-navy dark:text-canvas-50">
-                TAI(목표달성장려금)
-              </strong>{" "}
-              미니 계산기.
+                `DS부문 영업이익 10.5% 재원·4:6 분배 기준 (2026년 5월 노사 합의 보도). ${HERO_SCOPE}`
+              )}
             </p>
             <p
               id="calc-hero-summary"
               className="text-sm text-faint-blue mt-3 max-w-md mx-auto leading-relaxed"
             >
               {/* 지금 가장 많이 찾는 답 — 최신 TAI. 종전 문장보다 어느 폭에서도 줄이 늘지 않게 짧게 쓴다(2026-12-25) */}
-              {`${TAI_LATEST.shortLabel} TAI는 ${taiHeadline()} 지급됐습니다(보도 기준).`}{" "}
-              세후 금액과 RSU 가치는 입력 조건에 따른 추정이며,
-              회사의 개인별 지급 확정액은 아닙니다.
+              {`${TAI_LATEST.shortLabel} TAI는 ${taiHeadline()} 지급됐습니다(보도 기준). 세후 금액과 RSU 가치는 입력 조건에 따른 추정이며, 회사의 개인별 지급 확정액은 아닙니다.`}
             </p>
             {/* 페이지 안 바로가기(9/9·9/19 추가)는 모든 광고 위에 있어 첫 광고(SamsungBonusClient 의 HomeTopAd) 아래로 옮겼다
                 (2026-10-05 운영자 승인 #6). 히어로에 바로가기 줄을 다시 넣지 말 것. */}

@@ -15,9 +15,8 @@ describe("삼성 성과급 히어로 잠정실적 가지 (calc-03-F07)", () => {
   it("문장: 2026년 전사 영업이익 잠정 N조(date 발표) · DS부문 영업이익 10.5% 재원·4:6 분배.", () => {
     const at = flat.indexOf("ANNUAL_OP_2026_PRELIM.announced && ANNUAL_OP_2026_PRELIM.profitTrillion != null ? (");
     const branch = flat.slice(at, flat.indexOf(") : (", at));
-    expect(branch).toContain("2026년 전사 영업이익 잠정{\" \"}");
-    expect(branch).toContain("({ANNUAL_OP_2026_PRELIM.date} 발표) · DS부문 영업이익{\" \"}");
-    expect(branch).toContain("10.5%</strong>{\" \"} 재원·<strong className=\"text-navy dark:text-canvas-50\">4:6</strong>{\" \"} 분배.");
+    // 2026-12-25: 굵은 글씨 조각 없이 한 덩어리 글(글꼴 교체 때의 화면 밀림) — 문장은 그대로
+    expect(branch).toContain("2026년 전사 영업이익 잠정 ${ANNUAL_OP_2026_PRELIM.profitTrillion}조(${ANNUAL_OP_2026_PRELIM.date} 발표) · DS부문 영업이익 10.5% 재원·4:6 분배.");
     expect(branch).not.toContain("연간 영업이익 잠정");
     expect(branch).not.toContain("잠정실적 발표) 기준");
   });

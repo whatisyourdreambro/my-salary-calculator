@@ -145,13 +145,11 @@ export default function SkInnovationBonusPage() {
               FY2024 총 660% 지급 · 계열사 차등 0~800%
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              SK이노베이션 성과급 계산기 <span className="text-primary">2026</span>
+              SK이노베이션 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              본인 월 기본급만 입력하면{" "}
-              <strong>PS 280% + LTI 70% + STI 190% + 하반기 120% = 총 660%</strong>{" "}
-              (FY2024 실적분) 세전·세후 실수령액이 즉시 계산됩니다. SK엔무브
-              800%·SK어스온 400%·SK온 0% 계열사 차등 시나리오 비교 제공.
+              본인 월 기본급만 입력하면 PS 280% + LTI 70% + STI 190% + 하반기 120% = 총 660% (FY2024 실적분) 세전·세후 실수령액이 즉시 계산됩니다. SK엔무브 800%·SK어스온 400%·SK온 0% 계열사 차등 시나리오 비교 제공.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />

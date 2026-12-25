@@ -126,12 +126,11 @@ export default function PoscoBonusPage() {
               흑자 때 최소 800% 보도 · 2026-11 임금협상 가결
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              포스코 성과급 계산기 <span className="text-primary">2026</span>
+              포스코 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              철강 사이클별 시나리오와 본인 기본급만 입력하면{" "}
-              <strong>세전·세후 실수령액</strong>이 즉시 계산됩니다.
-              적자(100%)부터 슈퍼사이클(1,000%)까지 4가지 시나리오 비교.
+              철강 사이클별 시나리오와 본인 기본급만 입력하면 세전·세후 실수령액이 즉시 계산됩니다. 적자(100%)부터 슈퍼사이클(1,000%)까지 4가지 시나리오 비교.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
