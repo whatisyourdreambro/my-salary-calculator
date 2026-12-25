@@ -40,6 +40,7 @@ import { DART_INJECTED_SOURCE_TAIL, displayedDisclosedSource } from "@/lib/compa
 import { buildCompanySalaryFaq } from "@/lib/companySalaryBasis";
 import { companyPageModified } from "@/lib/pageModified";
 import { COMPANY_FAQ_REVIEW_DATE, COMPANY_META_DISCLOSED_DATE } from "@/config/siteDates";
+import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import CompanyDisclosedSalary, { disclosedSourceLabel } from "@/components/CompanyDisclosedSalary";
 import { GET as rssCompaniesGET } from "@/app/rss-companies.xml/route";
@@ -381,7 +382,8 @@ describe("적용 후 description — 150자·A7'·COMP-06·NV-8", () => {
       expect(description.length, `${c.id}: ${description}`).toBeLessThanOrEqual(
         COMPANY_DESCRIPTION_MAX_CHARS
       );
-      expect(description, c.id).toContain("로그인 없이");
+      // 성과급을 확인한 회사는 '로그인 없이' 꼬리 대신 그 사실 한 줄(2026-12-26)
+      expect(description, c.id).toContain(COMPANY_BONUS_LINES[c.id]?.meta ?? "로그인 없이");
       expect(description, c.id).not.toMatch(/업데이트|최신/);
       expect(description, c.id).toContain("자체 추정치");
       // 첫 구절은 회사명 — 상호 변경 회사만 '{변경일} {회사명}에서 상호 변경.' 이 앞선다(B34)

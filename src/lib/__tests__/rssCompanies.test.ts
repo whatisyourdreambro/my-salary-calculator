@@ -5,6 +5,7 @@
 // lastmod(max(lastUpdated, 회사 FAQ 검수일))와 어긋나 있었다. 10/5 네이버 재제출 전 고정.
 // 실제 GET 핸들러 출력(XML 문자열)을 정규식으로 분해해 검증한다 — XML 파서 의존성 추가 금지.
 
+import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/rss-companies.xml/route";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
@@ -122,6 +123,8 @@ describe("companyMetadataInput — 회사 페이지 <title> 불변 이동", () =
         ...(companyMetaDisclosedFigure(c) ? { disclosedAverage: companyMetaDisclosedFigure(c) } : {}),
         // 육아휴직 사용률(2026-12-25) — 공시 서식의 방법으로 적은 회사만, description 꼬리 전용
         ...(leaveRatesOf(c.id) ? { leaveRates: leaveRatesOf(c.id) } : {}),
+        // 마지막으로 준 성과급 한 줄(2026-12-26) — description 끝 문장 전용
+        ...(COMPANY_BONUS_LINES[c.id] ? { bonusLine: COMPANY_BONUS_LINES[c.id].meta } : {}),
         // B34 승인 예외(2026-11-01) — 회사 데이터에 적힌 회사(kotra 제목 표기, lig-nex1 상호 변경)만 키가 생긴다
         ...(c.titleName ? { titleName: c.titleName } : {}),
         ...(c.titleFigures === false ? { titleFigures: false } : {}),

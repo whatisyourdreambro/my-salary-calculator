@@ -1,5 +1,6 @@
 // 회사 상세 FAQ — 모든 회사에서 똑같던 답을 없애고, 남은 답의 첫 문장에 그 회사 숫자를 적는다 (2026-12-25 coui-04).
 // 답은 닫힌 <details> 안이고 질문은 줄거나 짧아졌다. 화면 FAQ 와 FAQPage JSON-LD 는 같은 배열을 쓴다.
+import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -39,7 +40,7 @@ describe("회사 FAQ", () => {
     for (const c of companies) {
       buildCompanyFaq(c).forEach((item, i) => {
         if (i === 0 && !c.disclosed) return expect(item.answer, c.id).toMatch(/3~5년차 약 [\d억, ]+만?원/);
-        expect(item.answer.split(/(?:니다|습니다)[.(]/)[0], `${c.id} ${item.question}`).toMatch(/\d+(만|억|시간|%|명)|\d만원/);
+        expect(item.answer.split(/(?:니다|습니다)[.(]/)[0], `${c.id} ${item.question}`).toMatch(item.question.includes("성과급은 언제") ? /\d/ : /\d+(만|억|시간|%|명)|\d만원/);
       });
     }
   });
@@ -74,7 +75,7 @@ describe("회사 FAQ", () => {
       expect(entry, id).toContain(`${official.fiscalYear}년 결산 공시 기준 ${label(official.totalWon)}입니다`);
       expect(entry, id).toContain(getPublicPay(id) ? "성과급까지 받는 2년차는 약 " : "자체 추정치로 기준이 다릅니다");
       expect(answer(id, "월급 실수령액"), id).toContain(`알리오 공시 신입 초임 ${label(official.totalWon)}`);
-      expect(answer(id, "시니어 연봉은 신입 대비"), id).toContain(`알리오 공시 신입 초임 ${label(official.totalWon)}보다`);
+      if (!COMPANY_BONUS_LINES[id]) expect(answer(id, "시니어 연봉은 신입 대비"), id).toContain(`알리오 공시 신입 초임 ${label(official.totalWon)}보다`);
       expect(answer(id, "같은 업종 내"), id).toContain("공시 초임이 아닌 1~2년차 자체 추정");
     }
     expect(answer("samsung-electronics", "신입 초봉")).not.toContain("알리오");
