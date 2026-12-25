@@ -44,11 +44,17 @@ describe("반도체 가이드 본문 — 확정된 사실", () => {
     expect(c).toContain("6,615만원");
   });
 
-  it("SK하이닉스 PI 예시는 기본급 = 연봉/20 의 200%", () => {
+  it("SK하이닉스 PS·PI 예시는 2025년분 지급률 × 기본급(연봉/20)", () => {
     const c = body("sk-hynix-employee-bonus-stock");
-    expect([5406, 8500, 12000].map((s) => Math.round((s / 20) * 2))).toEqual([541, 850, 1200]);
-    expect(5406 + 5406 / 2 + 541).toBe(8650);
-    for (const v of ["5,406만원", "2,703만원", "약 541만원", "약 850만원", "약 1,200만원", "8,650만원", "1.36억원", "1.92억원"]) expect(c).toContain(v);
+    const y = PS_HISTORY.find((r) => r.year === 2025)!;
+    const eok = (man: number) => `${(man / 10_000).toFixed(2)}억원`;
+    const ko = (man: number) => (man >= 10_000 ? eok(man) : `${Math.round(man).toLocaleString("en-US")}만원`);
+    for (const pay of [5406, 8500, 12000]) {
+      const ps = (pay / 20) * (y.psRatePct! / 100);
+      const pi = (pay / 20) * (y.piTotalPct! / 100);
+      for (const v of [ko(ps), ko(pi), eok(pay + ps + pi)]) expect(c, `${pay}`).toContain(`>${v}<`);
+    }
+    expect(c).not.toMatch(/연봉의 50%|10~20%/);
   });
 
   it("근거 없는 확률·백테스트·지난 전망 문구가 없다", () => {

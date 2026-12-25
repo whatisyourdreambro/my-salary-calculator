@@ -1055,7 +1055,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "career-change-mid-level",
   "title": "5~10년차 경력자 이직: 시니어 점프와 임원급 진입의 갈림길",
-  "description": "5년차 시니어 점프 시점, 8년차 리더십 검증, 10년차 임원급 진입. 직급별 연봉 인상폭과 협상 포인트.",
+  "description": "5년차 시니어 점프 시점, 8년차 리더십 검증, 10년차 임원급 진입. 직급별 협상 포인트.",
   "category": "커리어",
   "tags": [
    "경력 이직",
@@ -1067,7 +1067,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2827
+  "contentChars": 2810
  },
  {
   "slug": "isa-vs-pension-savings",
@@ -1194,7 +1194,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "big-corp-vs-mid-2026",
   "title": "대기업 vs 중견기업 vs 스타트업: 30대 직장인 선택 가이드",
-  "description": "대기업 안정성, 중견기업 직급 점프, 스타트업 옵션 잭팟 - 3가지 회사 유형의 5년·10년 후 격차와 본인 적합성 분석.",
+  "description": "대기업 안정성, 중견기업 직급 점프, 스타트업 옵션 잭팟 - 3가지 회사 유형의 차이와 본인 적합성 분석.",
   "category": "커리어",
   "tags": [
    "대기업",
@@ -1206,12 +1206,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-22",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2628
+  "contentChars": 2517
  },
  {
   "slug": "foreign-company-korea-2026",
   "title": "외국계 한국 지사: 연봉·복지·승진 한국 대기업과 어떻게 다른가",
-  "description": "Google·Meta·Microsoft·Amazon 한국 지사 vs 삼성·네이버 비교. 연봉 격차, 복지, 승진 체계, 본사 vs 지사의 한계.",
+  "description": "Google·Meta·Microsoft·Amazon 한국 지사 vs 삼성·네이버 비교. 복지, 승진 체계, 본사 vs 지사의 한계.",
   "category": "커리어",
   "tags": [
    "외국계",
@@ -1224,12 +1224,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-18",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2340
+  "contentChars": 2190
  },
  {
   "slug": "public-sector-vs-private",
   "title": "공기업·공공기관 vs 사기업: 30대 후 진짜 격차 비교",
-  "description": "공기업 호봉제 안정성 vs 사기업 성과주의 - 5년·10년·20년 후 연봉 격차, 복지, 워라밸 솔직 비교.",
+  "description": "공기업 호봉제 안정성 vs 사기업 성과주의 - 연봉, 복지, 워라밸 솔직 비교.",
   "category": "커리어",
   "tags": [
    "공기업",
@@ -1241,7 +1241,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2132
+  "contentChars": 2158
  },
  {
   "slug": "industry-best-jobs-2026",
@@ -1329,7 +1329,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-10",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2634
+  "contentChars": 2578
  },
  {
   "slug": "rent-deposit-protection",
@@ -1714,7 +1714,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "samsung-employee-rsu-stock",
   "title": "삼성전자 직원 자사주: 주가 +30%일 때 내 자산은? 💼",
-  "description": "우리사주조합·매입대출·임원 RSU까지. 직급별 자사주 비중과 주가 변동 시 자산 시뮬레이션.",
+  "description": "우리사주조합·매입대출·임원 RSU까지. 연봉별 자사주 계산과 주가 변동 시 평가액.",
   "category": "주식",
   "tags": [
    "삼성전자",
@@ -1727,7 +1727,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4365
+  "contentChars": 4320
  },
  {
   "slug": "sk-hynix-stock-2026",
@@ -1750,7 +1750,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "sk-hynix-employee-bonus-stock",
   "title": "SK하이닉스 직원 PS·PI 보너스와 자사주 ROI 💰",
-  "description": "PS 50% 받은 다음 날의 선택지: 우리사주 vs ISA vs 대출상환. 직급별 보너스 시뮬레이션 포함.",
+  "description": "PS 받은 다음 날의 선택지: 우리사주 vs ISA vs 대출상환. 연봉별 보너스 계산 포함.",
   "category": "주식",
   "tags": [
    "SK하이닉스",
@@ -1763,7 +1763,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4315
+  "contentChars": 4504
  },
  {
   "slug": "semiconductor-cycle-2026",
@@ -1781,7 +1781,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3916
+  "contentChars": 3874
  },
  {
   "slug": "samsung-vs-hynix-employee-comparison",
@@ -1799,7 +1799,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3670
+  "contentChars": 3731
  },
  {
   "slug": "chip-stock-tax-guide",
@@ -1987,8 +1987,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "samsung-wage-negotiation-2026",
-  "title": "삼성전자 2026 임금협상 타결 — 평균 6.2% 인상, OPI·복지 핵심 쟁점",
-  "description": "2026년 5월 27일 투표로 타결된 삼성전자 임금협상. 5가지 핵심 쟁점, 직급별 예상 인상폭, 소급분 가계 준비까지.",
+  "title": "삼성전자 2026 임금협상 타결 — 평균 6.2% 인상, OPI 유지",
+  "description": "2026년 5월 27일 투표로 타결된 삼성전자 임금협상. 핵심 합의 결과, 연봉별 실제 인상폭, 소급분 가계 준비까지.",
   "category": "주식",
   "tags": [
    "삼성전자",
@@ -2002,7 +2002,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4787
+  "contentChars": 4157
  },
  {
   "slug": "sk-hynix-wage-2026",
@@ -2021,7 +2021,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5002
+  "contentChars": 5156
  },
  {
   "slug": "samsung-hynix-2026-deepdive",
@@ -2040,7 +2040,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5127
+  "contentChars": 5157
  },
  {
   "slug": "semiconductor-performance-bonus-tax",
@@ -2061,7 +2061,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6014
+  "contentChars": 6008
  },
  {
   "slug": "hbm-supercycle-worker-2026",
@@ -2080,7 +2080,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-14",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5022
+  "contentChars": 5016
  },
  {
   "slug": "semiconductor-entry-salary-2026",
@@ -2100,7 +2100,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4828
+  "contentChars": 4822
  },
  {
   "slug": "chip-rsu-stock-tax-2026",
@@ -2120,7 +2120,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5901
+  "contentChars": 5895
  },
  {
   "slug": "year-end-tax-refund-secrets-2026",
@@ -2292,7 +2292,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3294
+  "contentChars": 3273
  },
  {
   "slug": "youth-benefits-2026",
@@ -2395,7 +2395,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "retirement-planning",
   "title": "2026 노후 준비 완벽 가이드 — 국민연금부터 퇴직연금·개인연금까지 3층 전략",
-  "description": "2026년 기준 노후 준비를 위한 3층 연금 구조 완벽 가이드. 국민연금 예상 수령액, 퇴직연금 DC·DB 비교, IRP·연금저축 절세 전략까지 실전 로드맵 제공.",
+  "description": "2026년 기준 노후 준비를 위한 3층 연금 구조 완벽 가이드. 퇴직연금 DC·DB 비교, IRP·연금저축 절세 전략까지 실전 로드맵 제공.",
   "category": "투자",
   "tags": [
    "노후준비",
@@ -2411,7 +2411,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3230
+  "contentChars": 3066
  },
  {
   "slug": "earned-income-credit-2026",
@@ -2999,7 +2999,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2160
+  "contentChars": 2137
  },
  {
   "slug": "coupang-fulfillment-night-pay-2026",
