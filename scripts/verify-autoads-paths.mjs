@@ -31,7 +31,8 @@
 // 사용:
 //   node scripts/verify-autoads-paths.mjs [.next 디렉터리]            (npm run verify:autoads)
 //   node scripts/verify-autoads-paths.mjs --update [.next 디렉터리]   기준선 재생성
-//   옵션: --baseline <json> · --placements <json> · --pages </a,/b>(--update 전용, 기본 GATE_PAGES)
+//   옵션: --next-dir <.next 디렉터리>(CI 는 .pages-qa/.next) · --baseline <json> · --placements <json> ·
+//         --pages </a,/b>(--update 전용, 기본 GATE_PAGES)
 // --update 절차(기준선 갱신은 '자동광고 학습 위치를 버린다'는 결정이다):
 //   1. 게이트 FAIL 이 의도한 페이지 개편 때문인지 출력의 '바뀐 마디'로 확인한다. 루트 셸·레이아웃 래퍼 클래스를
 //      지운 것이면 갱신하지 말고 클래스를 되살린다(클래스 추가는 안전하므로 새 클래스는 더하기만).
@@ -433,12 +434,20 @@ function parseArgs(argv) {
   const args = { update: false, nextDir: null, baseline: DEFAULT_BASELINE, placements: DEFAULT_PLACEMENTS, pages: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
+    // 값이 빠지면 멈춘다 — 종전에는 '--next-dir' 뒤가 비면 말없이 기본 .next(다른 빌드)를 검사했다
+    const value = () => {
+      const v = argv[++i];
+      if (!v || v.startsWith("--")) throw new Error(`${a} 값이 없습니다`);
+      return v;
+    };
     if (a === "--update") args.update = true;
-    else if (a === "--next-dir") args.nextDir = argv[++i];
-    else if (a === "--baseline") args.baseline = argv[++i];
-    else if (a === "--placements") args.placements = argv[++i];
-    else if (a === "--pages") args.pages = argv[++i].split(",").map((s) => s.trim()).filter(Boolean);
-    else if (!a.startsWith("--") && !args.nextDir) args.nextDir = a;
+    else if (a === "--next-dir") args.nextDir = value();
+    else if (a === "--baseline") args.baseline = value();
+    else if (a === "--placements") args.placements = value();
+    else if (a === "--pages") {
+      args.pages = value().split(",").map((s) => s.trim()).filter(Boolean);
+      if (!args.pages.length) throw new Error("--pages 에 페이지가 없습니다"); // 빈 목록이면 빈 기준선을 써 버린다
+    } else if (!a.startsWith("--") && !args.nextDir) args.nextDir = a;
     else throw new Error(`알 수 없는 인자: ${a}`);
   }
   args.nextDir = path.resolve(args.nextDir ?? path.join(ROOT, ".next"));

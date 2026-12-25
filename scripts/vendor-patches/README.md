@@ -44,12 +44,22 @@ propagation, and programmatically built deep trees that bypass the parser.
 Clone/walk behavior, early termination and non-node coercion are also compared.
 No browser, server, production page, advertisement or external request is used.
 
+The backport does not include the later fix for
+[GHSA-67xj-gfww-g738](https://github.com/advisories/GHSA-67xj-gfww-g738) (published
+2026-12-22, fixed in 6.1.6 and 7.1.8). The embedded copy still has those quadratic
+parsing paths: on 2026-12-25, 8 KB test selectors took up to about 1.5 seconds. Only untrusted
+selectors make this exploitable, and none reaches this parser (see below). The
+separately installed top-level parser is 7.1.8, which has the fix. Keep selectors
+out of request input, and include this fix when the patch is next revised.
+
 This is a backport of the specified advisory fix, not a complete upgrade of every
 library embedded by Next. In particular it does not claim to patch Satori's
 separate [SVG serialization advisory](https://github.com/vercel/satori/security/advisories/GHSA-wx4j-mvgx-mqwp).
-The current OG route accepts bounded text/numbers and fixed element
-styles; its independent runtime input-isolation tests cover that application
-boundary. Its SVG brand mark has fixed element/attribute values. No user SVG,
+The published Cloudflare Pages site does not run this renderer: its Worker serves
+PNG files prepared at build time by `scripts/generate-pages-og.ts`, which uses a
+separate renderer. The Next route `src/app/api/og/route.tsx` (local server and
+OpenNext build) accepts bounded text/numbers and fixed element styles; its
+independent runtime input-isolation tests cover that application boundary. Its SVG brand mark has fixed element/attribute values. No user SVG,
 element name, attribute, `style`, `tw` or `className` enters the image renderer.
 This is a verified application boundary, not a claim that Satori was upgraded or
 all of its internal code was patched. Preserve those limits when adding future
