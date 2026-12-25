@@ -189,6 +189,8 @@ export default function WeekendDutyGame() {
     setGameState({ step: "setup", dates: [], people: [], shiftsPerDay: 2, currentDateIndex: 0, isSpinning: false, logs: [] });
     setDatesInput("");
     setPeopleInput("");
+    // 0 으로 되돌리지 않으면 다음 추첨 결과에서 저장을 누르지 않아도 미리보기가 저절로 열린다
+    setPreviewRequest(0);
   };
 
   return (
