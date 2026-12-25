@@ -223,7 +223,7 @@ export const lifecycleGuides = [
 
 <h2>💼 실업급여 받으면서 해야 할 것</h2>
 <ul>
-<li><strong>국민연금 임의가입</strong>: 가입 기간 단절 방지 (월 10만~)</li>
+<li><strong>국민연금 임의가입</strong>: 가입 단절 방지 (월 10만~)</li>
 <li><strong>건강보험 지역가입자 전환</strong>: 직장 떠나면 자동. 정산 후 환급 가능</li>
 <li><strong>자기계발</strong>: 무료 직업훈련(내일배움카드) 활용. 수강료 지원</li>
 <li><strong>이직 활동</strong>: 실업급여 기간 활용</li>

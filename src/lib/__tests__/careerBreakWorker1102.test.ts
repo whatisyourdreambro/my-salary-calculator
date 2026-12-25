@@ -67,7 +67,7 @@ describe("계산기 밖 감면 설명 — 청년 5년 90%, 60세 이상·장애�
     expect(html).toContain("<li><strong>③ 중소기업 취업자 감면</strong>: 경력단절자 3년 70~90%(지역별)</li>");
     expect(html).not.toContain("60세 이상 5년간");
     // 리드·설명도 같은 값이어야 한다.
-    expect(html).toContain("중소기업 취업 시 소득세 70~90% 감면");
+    expect(html).toContain("중소기업 소득세 70~90% 감면");
     expect(careerGap!.description).toContain("소득세 70~90% 감면");
     // H2 1개(분할 없음)·읽기 1분(히어로 'N분 분량', 광고 위)·히어로 수정 칩 없음.
     expect(html.match(/<h2[\s>]/gi)).toHaveLength(1);

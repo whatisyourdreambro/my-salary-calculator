@@ -1398,7 +1398,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-18",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2315
+  "contentChars": 2312
  },
  {
   "slug": "marriage-tax-benefits-2026",
@@ -2292,7 +2292,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3265
+  "contentChars": 3261
  },
  {
   "slug": "youth-benefits-2026",
@@ -3707,7 +3707,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "career-gap-rehire-benefit-2026",
   "title": "경력단절 후 재취업 — 정부지원 4가지 + 중소기업 감면",
-  "description": "중소기업 취업 소득세 70~90% 감면 + 직업훈련 500만원 + 새일센터 연계. 고용촉진장려금은 회사가 받음.",
+  "description": "중소기업 소득세 70~90% 감면 + 직업훈련 500만원 + 새일센터 연계. 고용촉진장려금은 회사가 받음.",
   "category": "커리어",
   "tags": [
    "경력단절",
@@ -3720,7 +3720,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 674
+  "contentChars": 662
  },
  {
   "slug": "tax-free-meal-commute-2026",

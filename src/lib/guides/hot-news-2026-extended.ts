@@ -1076,7 +1076,7 @@ const severanceLumpVsIrp = `
 `;
 
 const careerGapRehire = `
-<p class="lead">경력단절 후 재취업 시 받는 혜택: 중소기업 취업 시 소득세 70~90% 감면 + 훈련비. 고용촉진장려금 월 30~60만원은 회사가 받음.</p>
+<p class="lead">재취업하면 받는 혜택: 중소기업 소득세 70~90% 감면 + 훈련비. 고용촉진장려금 월 30~60만원은 회사가 받음.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 경력단절 우대 4가지</h2>
 <ol class="space-y-2 mt-4">
@@ -1406,7 +1406,7 @@ export const hotNewsExtended: Guide[] = [
   { slug: "bond-fund-distribution-tax-2026", title: "채권형 펀드 분배금 — 15.4% 분리, ISA 활용 시 비과세", description: "채권형 펀드 분배금 15.4% 분리과세 + 매매차익 과세. ISA 활용 시 비과세 한도 활용 가능.", category: "투자", tags: ["채권형펀드", "분배금", "ISA", "분리과세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: bondFundDistribution, lang: "ko" },
   // 직업·이직 10편
   { slug: "severance-lump-vs-irp-2026", title: "퇴직금 일시금 vs IRP — 1억 퇴직금 시 300만원 절감", description: "일시금 세금 1,000만원 vs IRP 이전 후 10년 이내 연금수령 700만원(30% 감면). 만 55세부터 수령 + 운용수익 누적까지 IRP 우위.", category: "커리어", tags: ["퇴직금", "IRP", "연금수령", "절세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: severanceLumpVsIrp, lang: "ko" },
-  { slug: "career-gap-rehire-benefit-2026", title: "경력단절 후 재취업 — 정부지원 4가지 + 중소기업 감면", description: "중소기업 취업 소득세 70~90% 감면 + 직업훈련 500만원 + 새일센터 연계. 고용촉진장려금은 회사가 받음.", category: "커리어", tags: ["경력단절", "재취업", "고용촉진", "중소기업감면", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: careerGapRehire, lang: "ko" },
+  { slug: "career-gap-rehire-benefit-2026", title: "경력단절 후 재취업 — 정부지원 4가지 + 중소기업 감면", description: "중소기업 소득세 70~90% 감면 + 직업훈련 500만원 + 새일센터 연계. 고용촉진장려금은 회사가 받음.", category: "커리어", tags: ["경력단절", "재취업", "고용촉진", "중소기업감면", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: careerGapRehire, lang: "ko" },
   { slug: "tax-free-meal-commute-2026", title: "비과세 식대 20만원 + 자가운전 — 연 360만원 세금 부담 없는 소득", description: "월 비과세 식대 20만원 + 자가운전보조금 20만원(요건 충족 시) + 일직수당. 월 30만원 비과세 시 연 360만원 → 한계세율 24%면 86만원 절감.", category: "연봉", tags: ["비과세", "식대", "통신비", "자가운전", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: taxFreeMealCommute, lang: "ko" },
   { slug: "business-trip-expense-tax-2026", title: "출장비 비과세 — 국내 2만원·해외 5만원 오해", description: "출장비의 실비변상 성격과 지급 규정·증빙으로 비과세 여부를 확인합니다.", category: "연봉", tags: ["출장비", "일비", "비과세", "해외출장", "2026"], level: "초급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: travelExpenseTax, lang: "ko" },
   { slug: "child-tuition-tax-free-2026", title: "자녀 학자금 비과세 — 사내복지기금 vs 회사 직접 지급", description: "사내복지기금 학자금 지원 비과세 + 본인 대학원 업무 관련 비과세. 회사가 직접 주면 과세. 연 500만원에 약 61만원 차이.", category: "연봉", tags: ["자녀학자금", "사내복지기금", "비과세", "주재원", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childTuitionTaxFree, lang: "ko" },
