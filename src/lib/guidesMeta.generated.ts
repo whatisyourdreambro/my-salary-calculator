@@ -4962,8 +4962,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "total-income-adjustment-bonus-2026",
-  "title": "성과급 + 임대 + 금융 + 사업 종합 정산 — 영끌 2억 시 총 5,300만",
-  "description": "급여 1.2억 + 임대 3,000만 + 배당 2,000만 + 사업 3,000만 = 영끌 2억. 종소세 4,100만 + 지방세 + 정산 800만 = 약 5,300만 부담.",
+  "title": "성과급 + 임대 + 금융 + 사업 종합 정산 — 영끌 2억 시 총 5,000만",
+  "description": "급여 1.2억 + 임대 3,000만 + 배당 2,000만 + 사업 3,000만 = 영끌 2억. 종소세 4,100만 + 지방세 + 건보 490만 = 약 5,000만 부담.",
   "category": "기초",
   "tags": [
    "종합과세",
@@ -4976,7 +4976,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 912
+  "contentChars": 910
  },
  {
   "slug": "optional-continue-after-bonus-2026",
