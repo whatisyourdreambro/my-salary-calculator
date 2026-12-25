@@ -3,9 +3,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import JobPayGuide, { jobPayMonthlyNet } from "@/components/JobPayGuide";
+import JobPayGuide from "@/components/JobPayGuide";
 import { jobPayGuides, type JobPayGuide as Guide } from "@/data/jobPay";
 import { jobsData } from "@/data/jobsData";
+import { jobPayMonthlyNet } from "@/lib/jobPayNet";
+import { CIVIL_DEFAULT_INPUT, computeCivilNetPay } from "@/lib/civilServantNetPay";
 import { getAllSlugs } from "@/lib/simpleCalculators";
 import { guideCards } from "@/lib/guidesMeta.generated";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
@@ -91,9 +93,22 @@ describe("직업별 급여 안내", () => {
       for (const example of guide.netExamples ?? []) {
         expect(example.annualManwon, id).toBeGreaterThanOrEqual(2000);
         expect(example.annualManwon, id).toBeLessThanOrEqual(50000);
-        expect(html, id).toContain(`월 약 ${jobPayMonthlyNet(example.annualManwon).toLocaleString("ko-KR")}만원`);
+        expect(html, id).toContain(`월 약 ${jobPayMonthlyNet(example.annualManwon, guide.publicPension).toLocaleString("ko-KR")}만원`);
       }
     }
+  });
+
+  it("공무원·군인은 국민연금이 아니라 공무원연금·군인연금으로 세후를 계산한다", () => {
+    const official = ["judge", "prosecutor", "civil-servant-9", "civil-servant-7", "civil-servant-5", "firefighter", "police-officer", "soldier", "military-civilian", "patent-attorney"];
+    expect(guides.filter(([, g]) => g.publicPension).map(([id]) => id).sort()).toEqual([...official].sort());
+    // 공무원 실수령 계산기에서 명절휴가비·정근수당이 없는 사람으로 놓고 견준 값과 만원 단위로 같다
+    const r = computeCivilNetPay({ ...CIVIL_DEFAULT_INPUT, rank: 2, hobong: 10, yearsOfService: 0, overtimeHours: 0, baseIncomeOverride: 3_133_300 + 180_000 });
+    expect(jobPayMonthlyNet((r.grossMonthly * 12) / 10_000, { fund: "civil", mealIncluded: true })).toBe(Math.round(r.net / 10_000));
+    // 군인연금 7%는 공무원연금 9%보다 적게 뗀다. 두 값 모두 회사원 계산식과 다르다
+    expect(jobPayMonthlyNet(5000, { fund: "military", mealIncluded: true })).toBeGreaterThan(jobPayMonthlyNet(5000, { fund: "civil", mealIncluded: true }));
+    const html = renderToStaticMarkup(createElement(JobPayGuide, { jobId: "judge", jobName: "판사" }));
+    expect(html).toContain("공무원연금 기여금 9%");
+    expect(html).not.toContain("비과세 식대 월 20만원");
   });
 
   it("마지막 광고 아래에만 그린다", () => {

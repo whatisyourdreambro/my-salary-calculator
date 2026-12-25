@@ -48,13 +48,14 @@ describe("공식 연봉 자료의 통계 종류", () => {
     expect(salary[0].median).toBe(45500000);
   });
 
-  // 2026-12-25: 공식 통계가 없던 8개 직업 중 공식 자료를 직접 확인한 6개에 넣었다.
+  // 2026-12-25: 공식 통계가 없던 8개 직업 중 공식 자료를 직접 확인한 직업에 넣었다. 5급은 연봉제라
+  // 1호봉으로 계산한 초임이 실제 보수와 달라 넣지 않는다(공무원보수규정 제36조제2항, 급여 안내에 연봉 하한액을 적음).
   // 상자는 마지막 광고(MultiplexAd) 아래에만 그린다 — 광고 위 자리는 바뀌지 않는다.
-  const AFTER_ADS = ["doctor", "civil-servant-7", "civil-servant-5", "soldier", "military-civilian", "childcare-teacher"];
+  const AFTER_ADS = ["doctor", "civil-servant-7", "soldier", "military-civilian", "childcare-teacher"];
 
-  it("새 직업 6개만 마지막 광고 아래에 그리고, 이름이 같은 공식 직업이 없는 2개는 비워 둔다", () => {
+  it("새 직업 5개만 마지막 광고 아래에 그리고, 공식 값이 없는 3개는 비워 둔다", () => {
     expect(jobsData.filter((j) => j.officialStatsAfterAds).map((j) => j.id).sort()).toEqual([...AFTER_ADS].sort());
-    expect(jobsData.filter((j) => !j.officialStats).map((j) => j.id).sort()).toEqual(["clinical-researcher", "game-designer"]);
+    expect(jobsData.filter((j) => !j.officialStats).map((j) => j.id).sort()).toEqual(["civil-servant-5", "clinical-researcher", "game-designer"]);
     for (const j of jobsData) if (j.officialStats) expect(j.officialStats.sourceUrl, j.id).toMatch(/^https:\/\/[\w.]+\.(go|re|or)\.kr\/|^https:\/\/www\.(adiga|work24|career)/);
   });
 
@@ -73,10 +74,10 @@ describe("공식 연봉 자료의 통계 종류", () => {
     expect(html.indexOf("출처 원문 보기")).toBeLessThan(html.indexOf("data-last-ad"));
   });
 
-  it("봉급표로 계산한 초임(9·7·5급 1호봉)은 공무원 실수령 계산기 엔진 값과 같다", () => {
+  it("봉급표로 계산한 초임(9·7급 1호봉)은 공무원 실수령 계산기 엔진 값과 같다", () => {
     const first = (rank: number) =>
       Math.round(computeCivilNetPay({ ...CIVIL_DEFAULT_INPUT, kind: "general", rank, hobong: 1, yearsOfService: 0, overtimeHours: 10 }).annual.annualGross / 10000);
-    for (const [id, rank] of [["civil-servant-7", 2], ["civil-servant-5", 4], ["military-civilian", 0]] as const) {
+    for (const [id, rank] of [["civil-servant-7", 2], ["military-civilian", 0]] as const) {
       const s = getJobById(id)!.officialStats!;
       expect(s.statisticKind, id).toBe("starting-compensation");
       expect(s.computed, id).toBe(true);
