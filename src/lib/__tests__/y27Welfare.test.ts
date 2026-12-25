@@ -97,6 +97,7 @@ describe("문장", () => {
       const s = welfareSentences(c.name.ko, w).join(" ");
       expect(s, c.id).not.toMatch(/undefined|null|NaN|Infinity|\(전체 직원의 약 (0|10[1-9]|1[1-9]\d|[2-9]\d\d)%\)/);
       expect(w.rows.length, c.id).toBeGreaterThanOrEqual(2);
+      expect(s, c.id).not.toMatch(/회사 \d{3}곳/); // 사이트 전체 회사 수를 세는 말이라 링크 점검(qa-crawl)이 다른 숫자를 오류로 본다
     }
   });
 });
