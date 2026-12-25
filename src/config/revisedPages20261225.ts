@@ -4,7 +4,7 @@
 // 다음에 쪽을 고치면 이 목록을 늘리지 말고 그날의 목록이나 ROUTE_OVERRIDES 를 쓴다. 서버 전용(클라이언트에서 가져오지 않는다).
 const BY_PREFIX: Readonly<Record<string, string>> = {
   '/': `
-    about auto-tax-2026 basic-pension-2026 calc car-loan career-stages-2026 chuseok-bonus-2026 civil-servant-pay-2026 civil-servant-pay-2027
+    auto-tax-2026 basic-pension-2026 calc car-loan career-stages-2026 chuseok-bonus-2026 civil-servant-pay-2026 civil-servant-pay-2027
     credit-card-deduction-2026 donation-tax-credit-2026 earned-income-credit embed en fire-calculator firefighter-pay-2026 fortune-2026 fun glossary
     guides health-checkup-2026 health-insurance-2026 health-insurance-dependent health-insurance-fee-2026 home-loan income-tax-2026 industry insights job
     lotto mbti-salary medical-tax-credit-2026 military-pay-2026 minimum-wage-2026 minimum-wage-2027 money-check national-pension-estimate-2026
