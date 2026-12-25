@@ -204,8 +204,8 @@ const youthLeapSupplement = `
 <tr><td>합계</td><td>약 2,749만원</td><td>약 4,832만원</td></tr>
 </tbody>
 </table>
-<p>3년을 채웠다면 이자에 세금이 없고, 이율도 은행별 기본금리인 3.8~4.5%를 씁니다. 받지 못하는 것은 쌓인 기여금의 40%이고 이 예에서는 약 36만원입니다. 하루라도 모자라면 비과세와 기여금이 모두 없어지니, 은행 앱에서 가입한 날부터 확인하세요.</p>
-<h2>해지하지 않고 돈을 꺼내는 방법</h2>
+<p>3년을 채웠다면 이자에 세금이 없고, 이율도 은행별 기본금리인 3.8~4.5%를 씁니다. 받지 못하는 것은 쌓인 기여금의 40%이고 이 예에서는 약 36만원입니다. 하루라도 모자라면 비과세와 기여금이 모두 없어지니, 가입한 날부터 3년이 되는 날이 지났는지 은행 앱에서 확인하세요.</p>
+<h2>3년이 되기 전에 돈이 필요할 때</h2>
 <ul>
 <li>2년 넘게 유지했다면 넣은 원금의 40%까지 한 번 꺼낼 수 있습니다. 월 70만원씩 2년을 넣은 사람은 672만원까지입니다. 꺼낸 돈의 이율과 세금, 기여금은 중도해지한 때와 똑같이 셈합니다. 3년이 되기 전에 꺼내면 그 몫에는 비과세와 기여금이 없습니다.</li>
 <li>퇴직, 폐업, 결혼, 출산, 3개월 이상 입원, 생애최초 주택 구입이 해지 전 6개월 안에 있었다면 3년이 안 되었어도 비과세와 기여금을 받습니다. 집은 본인이 살 곳이고 전용 85㎡ 이하, 기준시가 5억원 이하여야 합니다. 이때는 은행에 특별해지사유신고서를 냅니다.</li>
@@ -217,9 +217,10 @@ const youthLeapSupplement = `
 <li>계좌를 여는 기간 안에 도약계좌 은행 앱에서 '청년미래적금 가입 목적의 특별중도해지'를 신청합니다. 그때까지 쌓인 기여금과 비과세는 그대로 받습니다.</li>
 </ol>
 <p>돌려받은 돈을 미래적금에 한꺼번에 넣을 수는 없고 월 50만원씩만 넣습니다. 2026년 6월과 10월 모집에서는 이렇게 옮길 수 있었고, 도약계좌를 5년 만기까지 채운 사람은 미래적금에 들 수 없었습니다. 3차 모집은 2027년 1분기에 열릴 예정이고, 갈아타기를 또 받는지는 공고에서 확인해야 합니다. 2027년부터 미래적금은 소득 기준이 없어지고 기여금은 6%, 우대형 15%, 지방 중소기업 재직자 25%입니다.</p>
+<p>옮기면 달라지는 점도 있습니다. 도약계좌는 결혼, 출산, 첫 집 구입으로 해지해도 비과세를 지켜 줍니다. 미래적금은 2026년 12월 시행령 기준으로 퇴직, 폐업, 3개월 이상 입원 같은 사유만 있고 이 세 가지는 없습니다.</p>
 <h2>만기 돈을 옮겨 담을 수 있는 통장</h2>
 <p>청년주택드림 청약통장은 도약계좌 만기금을 5,000만원까지 한 번에 받아 줍니다. 2027년에 생기는 생산적금융 ISA에도 만기로 해지한 달의 다음 달 말일까지 연간 한도와 별도로 넣을 수 있습니다. 새로 들 수 있는 계좌를 나눠 쓰는 예는 <a href="/guides/youth-3account-combination-2026">청년 3종 조합 글</a>에 있습니다.</p>
-<p><em>출처: 금융위원회 <a href="https://www.fsc.go.kr/no010101/83729" target="_blank" rel="noopener noreferrer">청년도약계좌 기여금 확대(2024년 12월 26일)</a>·<a href="https://www.fsc.go.kr/no010101/87106" target="_blank" rel="noopener noreferrer">청년미래적금 갈아타기 절차(2026년 6월)</a>·<a href="https://www.fsc.go.kr/no010101/88309" target="_blank" rel="noopener noreferrer">2차 모집 결과와 2027년 계획(12월 3일)</a>, 정책브리핑 <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148912500" target="_blank" rel="noopener noreferrer">해마다 소득 확인</a>·<a href="https://www.korea.kr/news/policyNewsView.do?newsId=148929941" target="_blank" rel="noopener noreferrer">중도해지 이율</a>·<a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148929519" target="_blank" rel="noopener noreferrer">특별중도해지 사유</a>·<a href="https://www.korea.kr/news/reporterView.do?newsId=148945837" target="_blank" rel="noopener noreferrer">부분 인출</a>, <a href="https://www.law.go.kr/법령/조세특례제한법시행령/제93조의8" target="_blank" rel="noopener noreferrer">조세특례제한법 시행령 제93조의8</a>, <a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer">2027년 시행 조세특례제한법 제91조의25·제91조의29</a> — 2026년 12월 25일 확인</em></p>
+<p><em>출처: 금융위원회 <a href="https://www.fsc.go.kr/no010101/83729" target="_blank" rel="noopener noreferrer">청년도약계좌 기여금 확대(2024년 12월 26일)</a>·<a href="https://www.fsc.go.kr/no010101/87106" target="_blank" rel="noopener noreferrer">청년미래적금 갈아타기 절차(2026년 6월)</a>·<a href="https://www.fsc.go.kr/no010101/88309" target="_blank" rel="noopener noreferrer">2차 모집 결과와 2027년 계획(12월 3일)</a>, 정책브리핑 <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148912500" target="_blank" rel="noopener noreferrer">해마다 소득 확인</a>·<a href="https://www.korea.kr/news/policyNewsView.do?newsId=148929941" target="_blank" rel="noopener noreferrer">중도해지 이율</a>·<a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148929519" target="_blank" rel="noopener noreferrer">특별중도해지 사유</a>·<a href="https://www.korea.kr/news/reporterView.do?newsId=148945837" target="_blank" rel="noopener noreferrer">부분 인출</a>, <a href="https://www.law.go.kr/법령/조세특례제한법시행령/제93조의8" target="_blank" rel="noopener noreferrer">조세특례제한법 시행령 제93조의8</a>·제93조의11, <a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer">2027년 시행 조세특례제한법 제91조의25·제91조의29</a> — 2026년 12월 25일 확인</em></p>
 `;
 
 const youthAccountsSupplement = `
