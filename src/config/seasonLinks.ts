@@ -164,7 +164,7 @@ export const SEASON_TOP_DEC: SeasonLink[] = [
 
 // 1월 연말정산 간소화·OPI 세트 — 1/2 교체용 사전 제작 (2026-09-05, L18' 시점 앞당김).
 // 1순위 허브(간소화 순서), 2순위 삼성 OPI(발표 전 → 라벨만·수치 금지, footer 동반 승격),
-// 환급금 계산기·카드공제·2027 연봉표. 간소화 개통일 2027-01-15(금)은 국세청 2026-12-16 발표(nttSn=1356780).
+// SK하이닉스 성과급·환급금 계산기·자동차세 연납·2027 연봉표. 간소화 개통일 2027-01-15(금)은 국세청 2026-12-16 발표(nttSn=1356780).
 // ★1/2 교체 전 확인: 공무원 2027 봉급표 라벨(예산 → 공포 여부)·4대보험 2027 은 시행 중 표기.
 export const SEASON_TOP_JAN: SeasonLink[] = [
   {
@@ -178,15 +178,22 @@ export const SEASON_TOP_JAN: SeasonLink[] = [
     footer: { name: "삼성 성과급 계산기", order: 3 },
   },
   {
+    href: "/calc/sk-hynix-bonus",
+    header: { name: "SK하이닉스 성과급 계산기", description: "1월 PI·2월 PS 세후 금액", badge: "HOT" },
+    footer: { name: "SK하이닉스 성과급 계산기", order: 4 },
+  },
+  {
     href: "/year-end-tax",
     header: { name: "연말정산 환급금 계산기", description: "간소화 자료 기준 예상 환급·추가납부액", badge: "SEASON" },
   },
-  // SE-07(3) JAN 세트(2라운드 WP-10, 1/2 JAN 수동 전환 커밋과 같은 날): 1월엔 카드 사용 기간(12/31)이 끝나 '막판 점검'이
-  // 맞지 않는다 — 간소화 자료로 공제액을 확인하는 설명으로. 헤더 항목·순서·배지 불변(드롭다운은 기본 닫힘).
+  // 2026-12-26: 1월이 철인데 헤더·푸터 어디에도 없던 자동차세 연납(1/16~2/1)과 SK하이닉스 성과급(PI 1월 말·PS 2월 초)을 넣고,
+  // 계산기 메뉴에 이미 있는 신용카드 공제와 4월 일인 건보료 연말정산을 헤더에서 뺀다(12칸 상한 그대로).
   {
-    href: "/credit-card-deduction-2026",
-    header: { name: "신용카드 소득공제 계산기", description: "간소화 자료로 결제수단별 공제액 확인", badge: "SEASON" },
+    href: "/auto-tax-2026",
+    header: { name: "자동차세 연납 계산기", description: "1/16~2/1 한 번에 내면 약 4.6% 할인", badge: "SEASON" },
+    footer: { name: "자동차세 연납 계산기", order: 32 },
   },
+  { href: "/health-insurance-2026", footer: { name: "건강보험 2026", order: 10 } },
   {
     href: "/table/2027/annual",
     header: { name: "2027 연봉 실수령액 표", description: "국민연금 10%(근로자 5%) 적용 — 올해 세후 월급", badge: "NEW" },

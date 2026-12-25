@@ -55,16 +55,16 @@ export default function PublicPayRanking({ rows }: { rows: readonly PublicPayRow
       </label>
       <p className="mt-2 text-sm text-muted-foreground" aria-live="polite">{shown.length.toLocaleString("ko-KR")}곳 · {by === "entry" ? "신입 초봉" : "평균연봉"} 높은 순</p>
 
-      <table className="ms-tight-table mt-1 w-full text-sm [&_small]:block [&_small]:text-xs [&_small]:font-normal [&_small]:text-muted-foreground [&_tbody_th]:bg-transparent [&_td]:text-right [&_td]:tabular-nums">
+      <table className="ms-tight-table mt-1 w-full text-sm [&_small]:block [&_small]:text-xs [&_small]:font-normal [&_small]:text-muted-foreground [&_a]:text-link [&_a]:underline [&_a]:underline-offset-4 [&_tbody_th]:bg-transparent [&_td]:text-right [&_td]:tabular-nums">
         <caption className="sr-only">공공기관과 지방공기업의 2025년 결산 신입 초봉과 평균연봉</caption>
         <thead><tr><th scope="col" className="w-10 whitespace-nowrap sm:w-20">순위</th><th scope="col">기관</th>{sortHead("entry", "신입 초봉")}{sortHead("average", "평균연봉")}</tr></thead>
         <tbody>
           {shown.map(({ row: [name, type, place, entry, net, average, tenure, href, bonus], rank }, index) => (
             <tr key={name} hidden={index >= limit}>
               <td>{rank}</td>
-              <th scope="row">{href ? <Link href={href} className="text-link underline underline-offset-4">{name}</Link> : name}<small>{PUBLIC_PAY_KINDS[type]}{place && ` · ${place}`}</small></th>
-              <td>{entry === null ? "-" : `${formatManwonKorean(entry)}${bonus ? "*" : ""}`}{net !== null && <small>세후 월 {net}만원</small>}</td>
-              <td>{formatManwonKorean(average)}{tenure !== null && <small>근속 {tenure}년</small>}</td>
+              <th scope="row">{href ? <Link href={href}>{name}</Link> : name}<small>{`${PUBLIC_PAY_KINDS[type]}${place && ` · ${place}`}`}</small></th>
+              <td>{entry === null ? "-" : `${formatManwonKorean(entry)}${bonus ? "*" : ""}`}{net !== null && <small>{`세후 월 ${net}만원`}</small>}</td>
+              <td>{formatManwonKorean(average)}{tenure !== null && <small>{`근속 ${tenure}년`}</small>}</td>
             </tr>
           ))}
         </tbody>
