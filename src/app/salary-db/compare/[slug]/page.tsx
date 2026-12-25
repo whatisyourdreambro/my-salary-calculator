@@ -138,6 +138,8 @@ function incentiveAnalysis(c: CompanyProfile): {
 
 /** 두 회사의 인센티브 구조 비교 한 줄. */
 function incentiveCompareText(a: CompanyProfile, b: CompanyProfile): string {
+  // 지급률 보도가 없어 평균을 0 으로 비워 둔 회사(SK바이오사이언스)가 끼면 비중을 견주지 않는다 — '0%'나 '비중이 미미'는 사실이 아니다
+  if ([a, b].some((c) => c.salary.entry.incentive.target > 0 && c.salary.entry.incentive.avgAmount === 0)) return "";
   const ai = incentiveAnalysis(a);
   const bi = incentiveAnalysis(b);
   if (ai.ratio === bi.ratio) {

@@ -78,7 +78,7 @@ export default function CompanyNarrative({ company }: Props) {
     (company.salary.executive.incentive.avgAmount || 0)
   );
 
-  // 성과급 제도는 있지만 확인된 지급이 없어 신입·시니어 평균을 0 으로 둔 회사(SK온·SK바이오사이언스) — '평균 0만원 추정'이라고 쓰지 않는다
+  // 성과급 지급률 보도가 없어 신입·시니어 평균을 0 으로 비워 둔 회사(SK바이오사이언스) — '평균 0만원 추정'도, '지급이 없었다'도 사실이 아니다
   const incentiveLeftOut =
     company.salary.entry.incentive.target > 0 &&
     company.salary.entry.incentive.avgAmount === 0 &&
@@ -129,7 +129,7 @@ export default function CompanyNarrative({ company }: Props) {
             </>
           ) : incentiveLeftOut ? (
             // 종전 문장의 낱말 폭 안에 들어가는 말(line-proof SAFE) — 광고 위 줄 수가 늘지 않는다
-            <>인센티브는 확인된 지급이 없습니다.</>
+            <>인센티브는 지급률 보도가 없습니다.</>
           ) : (
             <>
               인센티브는 신입 평균{" "}
