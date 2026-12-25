@@ -25,7 +25,7 @@ Git Bash, 작업 워크트리 루트에서 실행합니다. 종료 코드는 `ec
 
 ```sh
 export MSYS_NO_PATHCONV=1
-OUT=C:/Users/ruby1/moneysalary-exports/pay-official      # 저장소 밖
+OUT="$(cygpath -m "$HOME")/moneysalary-exports/pay-official"   # 저장소 밖(사용자 폴더)
 PREV=scripts/__tests__/fixtures/pay-official/mpm-2026.html
 NEW=$OUT/mpm2027-YYYYMMDD.html                          # 2단계에서 저장한 파일
 
@@ -86,7 +86,7 @@ git grep -nE "예산안 3\.9%|봉급표 예상|2027 미리보기|봉급표 전�
 
 ## 2. 저장 (5분)
 
-1. 브라우저로 인사혁신처 2027 봉급표 페이지를 열고 **다른 이름으로 저장 → 웹 페이지, HTML만** 으로 저장소 **밖**에 둡니다. 예) `C:/Users/ruby1/moneysalary-exports/pay-official/mpm2027-YYYYMMDD.html`
+1. 브라우저로 인사혁신처 2027 봉급표 페이지를 열고 **다른 이름으로 저장 → 웹 페이지, HTML만** 으로 저장소 **밖**에 둡니다. 예) 사용자 폴더의 `moneysalary-exports/pay-official/mpm2027-YYYYMMDD.html`
 2. 저장 시각(KST)과 해시를 커밋 본문에 적습니다:
    `node -e "console.log(require('crypto').createHash('sha256').update(require('fs').readFileSync(process.argv[1])).digest('hex'))" <파일>`
 3. 표가 PDF·HWP·그림뿐이면 → **4-B 두 번 입력**.

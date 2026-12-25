@@ -70,7 +70,7 @@ const minimumWageImpactSupplement = `
 </tbody>
 </table>
 <p>본문의 자가진단(월급 ÷ 209)은 2027년 1월 급여부터 ${MW27_H}원과 비교하면 됩니다. 2027년 환산표와 결정 경과는 <a href="/minimum-wage-2027">2027 최저임금 페이지</a>, 주휴수당 요건은 <a href="/weekly-holiday-allowance-2026">주휴수당 계산기</a>에서 확인하세요.</p>
-<p><em>출처: 고용노동부 2027년 적용 최저임금 고시(2026-08-05) · 최저임금위원회. 수치는 사이트 정본 상수(config/minimumWage.ts)에서 가져옵니다.</em></p>
+<p><em>출처: 고용노동부 2027년 적용 최저임금 고시(2026-08-05) · 최저임금위원회.</em></p>
 `;
 
 // ── financial-income-tax (GB-15) — 세율 구간·적용 기한·ETF 제외 여부는 조문 원문 확인 전이라 싣지 않는다(판정 기본안) ──
