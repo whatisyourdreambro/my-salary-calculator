@@ -119,9 +119,10 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  //   2024년 377%+470만원 http://www.haesanews.com/news/articleView.html?idxno=130247 · https://www.metroseoul.co.kr/article/20241121500709
  //   2025년 638%+특별금 100%+640만원 https://www.fnnews.com/news/202512301745275677 · http://www.haesanews.com/news/articleView.html?idxno=141778
  //   2026년 일시금 200%+1,150만원·포인트 30만원 https://www.news2day.co.kr/article/20261027500331 (12월 31일 성과급은 지급률 보도가 없어 넣지 않았다) → 평균 438%+약 760만원.
- //   100% = 고정연봉의 약 1/28 — 회사 보고서의 2024년 비관리직 고정연봉(남 6,100만·여 5,600만원)과 총급여(7,300만·6,900만원)의 차이에서 377%+470만원으로 되짚었다.
+ //   100% = 고정연봉의 약 1/28 — 회사 보고서의 2024년 비관리직 고정연봉(남 6,100만·여 5,600만원)과 총급여(7,300만·6,900만원)의 차이에서 377%+470만원으로 되짚었다(남 1/32, 여 1/25 의 가운데).
  //   https://www.hd-ksoe.com/upload/files/2025/06/1e05cc09-7913-45e7-8ec6-e48df3d7fee5.pdf (148쪽). 신입 총액 6,800만원은 2025년 보도 '대졸 신입 7,000만~8,000만원 선'
- //   (https://www.nanews.co.kr/news/articleView.html?idxno=50904)보다 조금 낮다. 이 지급률은 사무직 선임 이하까지라 11~15년차(책임, 연봉제)는 그대로 둔다. base 도 그대로.
+ //   (https://www.nanews.co.kr/news/articleView.html?idxno=50904)보다 조금 낮다. 2026년 2월에 더 준 2025년분은 정확한 비율이 없어 뺐다. 이 지급률은 사무직 선임 이하까지라 11~15년차(책임, 연봉제)는 그대로 둔다. base 도 그대로.
+ //   같은 표의 2024년 관리직 평균은 고정연봉 남 8,500만·여 1억200만원, 총급여 남 1억500만·여 1억2,400만원이라 11~15년차 1억3,500만원은 높은 편일 수 있다(연봉제 성과급 보도가 없어 고치지 않았다).
  salary: {
  entry: { base: 52000000, incentive: { target: 30, max: 40, avgAmount: 16000000 } },
  junior: { base: 64000000, incentive: { target: 28, max: 40, avgAmount: 18000000 } },

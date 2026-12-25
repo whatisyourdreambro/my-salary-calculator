@@ -27,7 +27,7 @@ const TABLES: [string, number[]][] = [
   ["daewoo-enc", [5400, 6600, 8600, 10900, 25000]],
   ["gs-enc", [6400, 7200, 8500, 10100, 28000]],
   ["dl-enc", [6400, 7200, 8500, 10100, 27000]],
-  ["posco-enc", [6500, 7200, 8350, 9750, 27500]],
+  ["posco-enc", [6500, 7300, 8650, 10250, 27500]],
 ];
 
 /** 2025 사업보고서 부문별 남성 평균 급여를 인원으로 가중한 값 [만원, 근속(년)] */
@@ -38,6 +38,16 @@ function menAverage(id: string): [number, number] {
   const people = men.reduce((n, m) => n + m[0], 0);
   return [men.reduce((n, m) => n + m[0] * m[2]!, 0) / people, men.reduce((n, m) => n + m[0] * m[1]!, 0) / people];
 }
+
+// 포스코이앤씨 2023·2024 사업보고서의 부문별 남성 [인원, 근속, 평균 급여(만원)]을 인원으로 가중한 값
+const weigh = (rows: [number, number, number][]): [number, number] => {
+  const people = rows.reduce((n, r) => n + r[0], 0);
+  return [rows.reduce((n, r) => n + r[0] * r[2], 0) / people, rows.reduce((n, r) => n + r[0] * r[1], 0) / people];
+};
+const POSCO_ENC_MEN = [
+  weigh([[1778, 13.6, 9800], [1024, 14.3, 10600], [1615, 13.3, 11500], [1113, 12.9, 11500]]),
+  weigh([[1830, 13.8, 10200], [943, 14.8, 10600], [1347, 13.6, 11300], [1102, 13.2, 11200]]),
+];
 
 describe("직급별 연봉표 — 건설·자동차·조선 12개사", () => {
   it.each(TABLES)("%s: 다섯 단계 총액이 고정값이고 위로 갈수록 크며, 신입은 50만원 단위다", (id, expected) => {
@@ -98,8 +108,16 @@ describe("직급별 연봉표 — 건설·자동차·조선 12개사", () => {
     }
   });
 
+  it("포스코이앤씨는 성과금을 줄인 2025년 한 해가 아니라 2023~2025년 남성 평균의 평균을 쓴다", () => {
+    const [avg2025] = menAverage("posco-enc");
+    expect(avg2025).toBeLessThan(POSCO_ENC_MEN[0][0] * 0.95);
+    expect(mean([...POSCO_ENC_MEN.map((x) => x[0]), avg2025])).toBeCloseTo(10555, -1);
+  });
+
   it.each(["gs-enc", "dl-enc", "posco-enc"])("%s: 신입 총액과 사업보고서 남성 평균(근속 14~16년)을 이은 선 위에 있다", (id) => {
-    const [avg, tenure] = menAverage(id);
+    const latest = menAverage(id);
+    const years = id === "posco-enc" ? [...POSCO_ENC_MEN, latest] : [latest];
+    const [avg, tenure] = [mean(years.map((x) => x[0])), mean(years.map((x) => x[1]))];
     const t = totals(id);
     const at = (years: number) => t[0] + ((avg - t[0]) * (years - 1.5)) / (tenure - 1.5);
     for (const [i, years] of [[1, 4], [2, 8], [3, 13]] as const) expect(Math.abs(t[i] - at(years)), LEVELS[i]).toBeLessThan(30);
@@ -119,6 +137,9 @@ describe("직급별 연봉표 — 건설·자동차·조선 12개사", () => {
 
   it("업종·직업 문답의 현대차·기아 신입 금액(9,000만원 안팎)이 두 회사 표와 5% 안에서 맞는다", () => {
     expect(JSON.stringify(industriesData)).toContain("현대차·기아 신입 엔지니어 영끌 연봉은 약 9,000만원이며");
+    // 건설 문답은 성과급을 뺀 기본급이라고 적는다(두 회사 표의 신입 총액은 6,000만~7,000만원대)
+    expect(JSON.stringify(industriesData)).toContain("대형 건설사(현대건설·삼성물산) 신입 기본급은 5,000만원대이며");
+    for (const id of ["hyundai-enc", "samsung-cnt"]) expect(Math.floor(base(id, "entry") / 1000), id).toBe(5);
     expect(JSON.stringify(jobsData)).toContain("성과급을 더하면 9,000만원 안팎입니다");
     for (const id of ["hyundai", "kia"]) expect(Math.abs(totals(id)[0] / 9000 - 1), id).toBeLessThan(0.05);
   });

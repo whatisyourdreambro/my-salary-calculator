@@ -618,7 +618,7 @@ export const seedCompanies: CompanyProfile[] = [
  logo: "🚙",
  description: "글로벌 Top 3 완성차 업체로 도약한 대한민국 자동차 산업의 심장입니다.",
  // 2026-12-25: 신입~10년차 인센티브를 2024~2026년 노사 합의에서 지급한 성과금 평균으로 바로잡았다. 종전 신입 2,000만원은 합의의 정액과 주식만 더한 값보다도 작았다.
- //   2024년 500%+1,800만원·주식 25주·상품권 20만원 https://www.namdonews.com/news/articleView.html?idxno=779705 · 2025년 450%+1,580만원·30주·상품권 20만원 https://biz.sbs.co.kr/amp/article/20000259846
+ //   2024년 500%+1,800만원·주식 25주 https://www.namdonews.com/news/articleView.html?idxno=779705 · 2025년 450%+1,580만원·30주·상품권 20만원 https://biz.sbs.co.kr/amp/article/20000259846
  //   2026년 400%+1,270만원·15주·포인트 50만원 https://biz.heraldcorp.com/article/10850616
  //   성과금 100% = 계약연봉의 약 1/20~1/21(신입 4,865만원에 240만원, 대리 5,665만원에 270만원 — MTN 2022-07-14 https://news.mtn.co.kr/news-detail/2022071409063955897).
  //   정액 평균 1,550만 + 주식 약 500만(2024년 25주×25만2,500원 https://www.bloter.net/news/articleView.html?idxno=621846, 2026년 15주×25만5,000원의 평균) + 상품권·포인트 30만 = 2,080만원에 450%를 더해 신입 3,300만 · 3,500만 · 3,900만원.
