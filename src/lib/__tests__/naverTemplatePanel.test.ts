@@ -194,11 +194,8 @@ function routeDirs(rel: string): string[] {
 function corpus(): string[] {
   const bases = new Set<string>(EDGE.map(([p]) => p));
   for (const rel of ["", "calc", "fun", "en", "salary-db", "tools"]) {
-    try {
-      for (const p of routeDirs(rel)) bases.add(p);
-    } catch {
-      // 폴더가 없으면 건너뛴다
-    }
+    // 폴더가 없으면 여기서 실패한다 — 조용히 건너뛰면 실제 라우트를 하나도 안 보고 통과한다
+    for (const p of routeDirs(rel)) bases.add(p);
   }
   const variants = new Set<string>();
   for (const base of bases) {
@@ -1059,7 +1056,8 @@ function walk(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-describe("build isolation", () => {
+// src 전체 파일을 읽는다 — PC 가 바쁘면 기본 제한 5초에 걸릴 수 있다
+describe("build isolation", { timeout: 30_000 }, () => {
   it("is not imported anywhere under src/ (so the build output cannot change)", () => {
     const self = path.join(SRC, "lib", "naverTemplatePanel.ts");
     const importers = walk(SRC).filter((f) => f !== self && /naverTemplatePanel|naver-template-panel/.test(readFileSync(f, "utf8")));

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { compareOffers, explainOfferDifference, initialOfferComparisonState, offerComparisonReducer,
   type OfferComparisonAction, type OfferComparisonState, type OfferInput } from "@/lib/offerComparison";
 
@@ -54,6 +55,16 @@ describe("valid current offer comparisons", () => {
       expect(result.totalAnnual - result.annualDeduction).toBe(result.annualNet);
       expect(result.annualInsurance + result.annualTax + result.roundingAdjustment).toBe(result.annualDeduction);
     }
+    // roundingAdjustment 는 나머지로 계산되므로 위 등식만으로는 보험료·세금이 빠져도 통과한다. 월 1원 미만 절사 12번이 전부여야 한다.
+    for (const result of [a, b]) {
+      expect(result.roundingAdjustment).toBeGreaterThanOrEqual(0);
+      expect(result.roundingAdjustment).toBeLessThan(12);
+    }
+    // 손계산(오퍼 1): 연 54,000,001원 ÷ 12 − 비과세 20만원 = 월 430만원, 항목마다 10원 미만 절사
+    //   2026: 국민연금 4.75% 204,250 + 건강 3.595% 154,580 + 장기요양 13.14% 20,310 + 고용 0.9% 38,700 = 417,840원
+    //   2027: 국민연금 5.0% 215,000 + 건강 3.595% 154,580 + 장기요양 13.90% 21,480 + 고용 0.9% 38,700 = 429,760원
+    const monthlyInsurance = { 2026: 417_840, 2027: 429_760 }[CURRENT_RATES_YEAR];
+    expect([a, b].find(result => result.id === 1)?.annualInsurance).toBe(monthlyInsurance * 12);
     const delta = explainOfferDifference(a, b);
     expect(delta.salary + delta.bonus + delta.overtime).toBe(delta.gross);
     expect(delta.insurance + delta.tax + delta.rounding).toBe(delta.deductions);
