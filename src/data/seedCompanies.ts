@@ -258,7 +258,7 @@ export const seedCompanies: CompanyProfile[] = [
  // 2026-12-25: 인센티브를 2024~2026년에 지급된 PS·PI 평균(연봉의 약 88%)으로 다시 잡았다. 월 기본급 = 연봉의 1/20.
  //   PS 2023년분 없음(머니투데이 2024-01-25 https://www.mt.co.kr/industry/2024/01/25/2024012315000918628) · 2024년분 1,500%(헤럴드경제
  //   https://biz.heraldcorp.com/article/10405080) · 2025년분 2,964% → 평균 1,488%. PI 여섯 번(50%·150%·150%·150%·150%·150%) → 해마다 267%.
- //   (1,488 + 267) ÷ 20 = 87.7%. base 는 학사 2025년 입사자 5,406만(스트레이트뉴스 2026-10-23)과, 성과급이 거의 없던 2024년 공시 평균
+ //   (1,488 + 267) ÷ 20 = 87.7%. 복지 칸의 PS 4,000만원 = 신입 연봉 5,400만 × 1,488 ÷ 2,000. base 는 학사 2025년 입사자 5,406만(스트레이트뉴스 2026-10-23)과, 성과급이 거의 없던 2024년 공시 평균
  //   1억1,700만에서 되짚은 13년차 약 1억에 맞췄다. 종전 base(리드 1억3,500만)는 그보다 높고 신입 인센티브(2,800만)는 낮았다.
  salary: {
  entry: {
@@ -362,7 +362,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  benefits: [
  { category: "lifestyle", title: "해피프라이데이", description: "월 1회 금요일 휴무", value: 5000000 },
- { category: "financial", title: "PS (초과이익분배금)", description: "영업이익의 10% 재원 활용", value: 30000000 },
+ { category: "financial", title: "PS (초과이익분배금)", description: "영업이익의 10% 재원 활용", value: 40000000 },
  { category: "family", title: "난임 시술 지원", description: "횟수 제한 없이 지원", value: 0 },
  ],
  lastUpdated: "2026-12-25",

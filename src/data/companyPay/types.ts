@@ -14,6 +14,11 @@ export interface CompanyPayPoint {
 export interface CompanyPayNotes {
   /** 자료를 마지막으로 연 날 YYYY-MM-DD */
   checkedOn: string;
+  /**
+   * 공시 카드(CompanyProfile.disclosed)가 없는 회사의 공식 평균 — '회사 이름의 ' 뒤에 오는 문장.
+   * FAQ '평균 연봉은 얼마인가요?'의 답이 본문과 달리 '공시 자료는 없습니다'로 나가지 않게 한다.
+   */
+  average?: string;
   points: CompanyPayPoint[];
   /** 직접 연 자료 두 곳 이상 — label 은 '매체·기관, 자료, 날짜' */
   sources: { label: string; url: string }[];

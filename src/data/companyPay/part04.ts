@@ -179,6 +179,7 @@ export const companyPayPart04: CompanyPayPart = {
   },
   krc: {
     checkedOn: "2026-12-25",
+    average: "2025년 직원 1인 평균 보수는 7,419만원입니다(알리오 2025년 결산, 평균 근속 17.3년).",
     points: [
       {
         title: "채용공고의 신입 연봉",
@@ -270,6 +271,7 @@ export const companyPayPart04: CompanyPayPart = {
   },
   nhis: {
     checkedOn: "2026-12-25",
+    average: "2025년 일반정규직 1인 평균 보수는 7,041만원입니다(알리오 2025년 결산, 평균 근속 13.3년).",
     points: [
       {
         title: "공시된 신입 초임",

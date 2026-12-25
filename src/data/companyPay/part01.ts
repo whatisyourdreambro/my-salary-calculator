@@ -114,6 +114,7 @@ export const companyPayPart01: CompanyPayPart = {
   },
   "sk-ecoplant": {
     checkedOn: "2026-12-25",
+    average: "2025년 직원 1인 평균 급여는 9,300만원입니다(사업보고서, 평균 근속 7.5년).",
     points: [
       {
         title: "2025년 공시 평균 9,300만원",
@@ -224,6 +225,7 @@ export const companyPayPart01: CompanyPayPart = {
   },
   "hyundai-engineering": {
     checkedOn: "2026-12-25",
+    average: "2025년 직원 1인 평균 급여는 1억 300만원입니다(사업보고서, 평균 근속 10.8년).",
     points: [
       {
         title: "2025년 공시 평균 1억300만원",
