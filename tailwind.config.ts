@@ -24,6 +24,9 @@ const config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-site-sans)"],
+        // 기본 목록에 "Malgun Gothic" 만 끼웠다 — 윈도우에서 간이 계산기 "계산 공식" 의 한글이 굴림체 비트맵으로 나왔다.
+        // 아이폰·안드로이드에는 없는 글꼴이라 그대로다(2026-12-25).
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "\"Liberation Mono\"", "\"Courier New\"", "\"Malgun Gothic\"", "monospace"],
       },
       // Legacy pages use these heavy utilities throughout their Korean UI.
       // Keep emphasis without closing up small Hangul counters at 800–900.
