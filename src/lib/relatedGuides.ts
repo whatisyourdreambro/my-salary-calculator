@@ -10,7 +10,7 @@
 
 import { koGuides } from "@/lib/guidesContent";
 import type { Guide } from "@/lib/guidesData";
-import { rankRelatedGuides } from "@/lib/guideDiscovery";
+import { rankRelatedGuides, relationTags } from "@/lib/guideDiscovery";
 import { withoutHeldBackGuides } from "@/lib/guideReleaseHoldback";
 import { buildRelatedContentGraph } from "@/lib/relatedContentGraph";
 
@@ -50,7 +50,7 @@ let guidePageGraph: Map<string, Guide[]> | undefined;
 function guidePageRecommendations(currentSlug: string): Guide[] {
   if (!guidePageGraph) {
     const published = withoutHeldBackGuides(koGuides);
-    const meaningfulTags = (guide: Guide) => new Set(guide.tags.map((tag) => tag.toLocaleLowerCase().trim())
+    const meaningfulTags = (guide: Guide) => new Set(relationTags(guide.slug, guide.tags).map((tag) => tag.toLocaleLowerCase().trim())
       .filter((tag) => !/^\d{4}(?:년)?$/.test(tag)));
     const tagSets = new Map(published.map((guide) => [guide.slug, meaningfulTags(guide)]));
     guidePageGraph = buildRelatedContentGraph(published, {

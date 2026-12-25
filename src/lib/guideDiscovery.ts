@@ -38,6 +38,22 @@ export function filterAndSortGuides<T extends SearchableGuide>(
     : compareGuideDates(a, b));
 }
 
+/**
+ * 2027년으로 넘기며 연도 꼬리표를 바꾼 글. 관련 글 점수에서는 종전 꼬리표(2026)로 본다 —
+ * 일곱 편의 꼬리표만 바뀌어도 67편의 관련 글 카드가 다른 글로 바뀌고, 카드 글자 수가 달라져 아래 광고가 내려갔다(새해 판 측정, 2026-12-25).
+ */
+const YEAR_TAG_ROLLED: ReadonlySet<string> = new Set([
+  "coupang-fulfillment-night-pay-2026",
+  "four-major-insurance-complete",
+  "minimum-wage-2026",
+  "minimum-wage-impact-2026",
+  "national-pension-strategy-2026",
+  "salary-guide-2026",
+  "unemployment-benefits-complete",
+]);
+export const relationTags = (slug: string, tags: readonly string[]): string[] =>
+  YEAR_TAG_ROLLED.has(slug) ? tags.map((tag) => tag.replace("2027", "2026")) : [...tags];
+
 export function rankRelatedGuides<T extends SearchableGuide>(
   guides: readonly T[],
   { currentSlug, category, tags = [] }: {
@@ -46,10 +62,10 @@ export function rankRelatedGuides<T extends SearchableGuide>(
     tags?: string[];
   },
 ): T[] {
-  const currentTags = new Set(tags.map((tag) => tag.toLocaleLowerCase()));
+  const currentTags = new Set(relationTags(currentSlug, tags).map((tag) => tag.toLocaleLowerCase()));
   const score = (guide: T) =>
     (guide.category === category ? 10 : 0) +
-    guide.tags.filter((tag) => currentTags.has(tag.toLocaleLowerCase())).length * 3;
+    relationTags(guide.slug, guide.tags).filter((tag) => currentTags.has(tag.toLocaleLowerCase())).length * 3;
   return guides.filter((guide) => guide.slug !== currentSlug)
     .sort((a, b) => score(b) - score(a) || compareGuideDates(a, b));
 }
