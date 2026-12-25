@@ -1357,17 +1357,17 @@ const parentalLeave66 = `
 // 2026-09-30 이관(GA-19, 10/13 배포분): 월급 시뮬은 월 209시간 기준(209 ÷ 48 ≈ 4.354주)이다. 주휴수당은 야간가산 없는
 // 기본 시급(17,000원 ÷ 1.5 ≈ 11,333원) × 8시간 × 4.354주 ≈ 39만원 — 야간 50% 가산(근로기준법 제56조③)은 통상임금이 아니라
 // 주휴수당(제55조①, 시행령 제30조①) 산정 기초에서 빠진다. 월 총수입 ≈ 296만 + 39만 ≈ 336만원, 실수령은 사이트 엔진
-// calculateSalary2026(비과세 0~20만원) 기준 약 291~295만원(표기는 반올림해 291~296만원)이다.
+// calculateSalary2026(비과세 0~20만원, 2027년 요율) 기준 약 290~295만원이다.
 // title·description·본문 숫자는 한 벌이다 — 바꿀 때는 셋을 함께, 광고 위 1,123폭 스윕으로 줄 수를 확인할 것.
 const coupangFulfillmentPay = `
 <p class="lead">
-쿠팡 풀필먼트 센터(CFS)는 전국 30+ 거점에서 운영되며 야간·새벽 알바 수요 매우 큼. 2026년 기준 야간(22시~6시) 시급은 기본 + 야간수당 50% 가산 = 약 1만 5천~1만 8천원 수준. 주휴수당까지 포함하면 주 40시간 풀타임 월 약 310~340만원 가능.
+쿠팡 풀필먼트 센터(CFS)는 전국 30+ 거점에서 운영되며 야간·새벽 알바 수요 매우 큼. 2027년 기준 야간(22시~6시) 시급은 기본 + 야간수당 50% 가산 = 약 1만 6천~1만 8천원 수준. 주휴수당까지 포함하면 주 40시간 풀타임 월 약 310~340만원 가능.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📊 쿠팡 풀필먼트 시급 구조 (2026)</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📊 쿠팡 풀필먼트 시급 구조 (2027)</h2>
 <ul class="space-y-2 mt-4">
-<li>· <strong>기본 시급</strong>: 약 10,500~11,500원 (최저시급 이상)</li>
-<li>· <strong>야간 가산</strong>: 22~06시 근무 시 50% 추가 → 약 15,750~17,250원</li>
+<li>· <strong>기본 시급</strong>: 약 10,700~11,500원 (최저시급 이상)</li>
+<li>· <strong>야간 가산</strong>: 22~06시 근무 시 50% 추가 → 약 16,050~17,250원</li>
 <li>· <strong>휴일 가산</strong>: 일·공휴일 근무 50% 추가</li>
 <li>· <strong>주휴수당</strong>: 주 15시간+ 근무 + 개근 시 추가 (별도)</li>
 </ul>
@@ -1379,7 +1379,7 @@ const coupangFulfillmentPay = `
 <ul class="space-y-2 mt-4">
 <li>· 주휴수당 (주 8시간분 11,333원): 월 약 39만원 추가</li>
 <li>· <strong>월 총수입: 약 336만원</strong></li>
-<li>· 4대보험·소득세 공제 후 실수령 약 291~296만원</li>
+<li>· 4대보험·소득세 공제 후 실수령 약 290~295만원</li>
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 신청·근무 패턴</h2>
@@ -1402,7 +1402,7 @@ const coupangFulfillmentPay = `
 <p class="font-bold text-primary mb-2">📌 관련 도구</p>
 <ul class="space-y-1 text-sm">
 <li>· <a href="/weekly-holiday-allowance-2026" class="text-primary underline">주휴수당 계산기</a></li>
-<li>· <a href="/table/2026/hourly" class="text-primary underline">2026 시급 실수령액 표</a></li>
+<li>· <a href="/table/2027/hourly" class="text-primary underline">2027 시급 실수령액 표</a></li>
 <li>· <a href="/salary-db/coupang" class="text-primary underline">쿠팡 정직원 연봉 정보</a></li>
 </ul>
 </div>
@@ -1777,9 +1777,9 @@ export const hotNewsMay2026: Guide[] = [
     slug: "coupang-fulfillment-night-pay-2026",
     title: "쿠팡 풀필먼트 야간 알바 — 시급 17,000원 + 주휴수당 월 336만원",
     description:
-      "쿠팡 풀필먼트 야간(22~6시) 시급 약 15,750~17,250원. 주 40시간 + 주휴수당 시 월 약 336만원, 실수령 291~296만원. 산재보험 자동 가입 + 종소세 신고 없음.",
+      "쿠팡 풀필먼트 야간(22~6시) 시급 약 16,050~17,250원. 주 40시간 + 주휴수당 시 월 약 336만원, 실수령 290~295만원. 산재보험 자동 가입 + 종소세 신고 없음.",
     category: "연봉",
-    tags: ["쿠팡", "풀필먼트", "야간 알바", "주휴수당", "시급", "2026"],
+    tags: ["쿠팡", "풀필먼트", "야간 알바", "주휴수당", "시급", "2027"],
     level: "초급",
     modifiedDate: "2026-10-03",
     publishedDate: "2026-05-23",

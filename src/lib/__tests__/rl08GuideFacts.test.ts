@@ -118,14 +118,14 @@ describe("LTV 계산기 — 규제지역 무주택 LTV 40%, 서울 25구·경기
 
 describe("아동수당 — 대상·금액 줄과 지역별 금액 보강 (0864b0d3a·25bc65494·170f75eeb)", () => {
   const g = guide("child-support-100-2026");
-  it("광고 위 대상·금액 줄은 만 0~8세·월 10만~12만원 범위다", () => {
-    expect(g.content).toContain("<li>· 대상: 만 0~8세 모든 아동 (출생~만 9세 생일 전월)</li>");
+  it("광고 위 대상·금액 줄은 만 0~9세(2027년 만 10세 미만)·월 10만~12만원 범위다", () => {
+    expect(g.content).toContain("<li>· 대상: 만 0~9세 모든 아동 (출생~만 10세 생일 전월)</li>");
     expect(g.content).toContain("<li>· 금액: 월 10만~12만원</li>");
-    expect(g.title).toBe("아동수당 — 만 0~8세 월 10만원 + 부모급여 100만원 중복");
+    expect(g.title).toBe("아동수당 — 만 0~9세 월 10만원 + 부모급여 100만원 중복");
   });
   it("지역별 금액(수도권 10만원·비수도권 10만 5천원·인구감소지역 11만~12만원)은 마지막 광고 아래 보강에 있다", () => {
     const s = guideSupplements["child-support-100-2026"] ?? "";
-    expect(s).toContain("만 9세 미만(만 0~8세)");
+    expect(s).toContain("2026년 만 9세 미만, 2027년 만 10세 미만(만 0~9세)");
     expect(s).toContain("수도권 10만원, 비수도권 10만 5천원, 인구감소지역 11만~12만원");
     expect(s).toContain("2030년 13세 미만");
     expect(s).toContain("보건복지부 보도자료");

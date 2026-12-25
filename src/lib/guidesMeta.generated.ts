@@ -7,13 +7,13 @@ import type { GuideCardMeta } from "./guidesData";
 export const guideCards: GuideCardMeta[] = [
  {
   "slug": "salary-guide-2026",
-  "title": "2026년 연봉 실수령액표: 내 월급의 진실 💸",
-  "description": "연봉 1억이면 월 얼마? 2026년 최신 세율과 4대보험 요율을 완벽 반영한 구간별 실수령액 총정리!",
+  "title": "2027년 연봉 실수령액표: 연봉별 세후",
+  "description": "연봉 1억이면 월 얼마? 2027년 세율과 4대보험 요율을 반영한 구간별 실수령액 총정리!",
   "category": "연봉",
   "tags": [
    "연봉",
    "실수령액",
-   "2026년",
+   "2027년",
    "월급"
   ],
   "level": "초급",
@@ -21,7 +21,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-25",
   "views": 150234,
   "lang": "ko",
-  "contentChars": 5564
+  "contentChars": 5517
  },
  {
   "slug": "salary-negotiation-secret",
@@ -58,19 +58,19 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "minimum-wage-2026",
-  "title": "2026년 최저임금 확정! 내 월급은 얼마나 오를까? 📈",
+  "title": "2027년 최저임금 확정! 내 월급은 얼마나 오를까?",
   "description": "최저임금 인상이 내 연봉에 미치는 영향 분석. 주휴수당 포함 시급과 월급 환산액까지 한눈에 확인하세요.",
   "category": "연봉",
   "tags": [
    "최저임금",
-   "2026년",
+   "2027년",
    "급여인상"
   ],
   "level": "초급",
   "publishedDate": "2026-08-15",
   "views": 85000,
   "lang": "ko",
-  "contentChars": 5027
+  "contentChars": 4956
  },
  {
   "slug": "severance-pay-guide",
@@ -135,7 +135,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-25",
   "views": 92000,
   "lang": "ko",
-  "contentChars": 5219
+  "contentChars": 5213
  },
  {
   "slug": "nurse-salary",
@@ -172,7 +172,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-25",
   "views": 32000,
   "lang": "ko",
-  "contentChars": 5144
+  "contentChars": 5143
  },
  {
   "slug": "year-end-tax-2026",
@@ -205,7 +205,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 110000,
   "lang": "ko",
-  "contentChars": 5525
+  "contentChars": 5514
  },
  {
   "slug": "gift-tax-exemption",
@@ -1363,7 +1363,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1880
+  "contentChars": 1879
  },
  {
   "slug": "retirement-planning-30s",
@@ -1381,7 +1381,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2695
+  "contentChars": 2688
  },
  {
   "slug": "unemployment-insurance-2026",
@@ -1398,7 +1398,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-18",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2314
+  "contentChars": 2315
  },
  {
   "slug": "marriage-tax-benefits-2026",
@@ -1438,11 +1438,11 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "minimum-wage-impact-2026",
-  "title": "2026 최저임금 인상이 내 월급에 미치는 영향",
-  "description": "2026년 최저시급, 월 환산액, 주휴수당 포함 실수령액. 본인 시급이 최저 미달인지 자가진단법.",
+  "title": "2027 최저임금 인상이 내 월급에 미치는 영향",
+  "description": "2027년 최저시급, 월 환산액, 주휴수당 포함 실수령액. 본인 시급이 최저 미달인지 자가진단법.",
   "category": "연봉",
   "tags": [
-   "최저임금 2026",
+   "최저임금 2027",
    "최저시급",
    "주휴수당",
    "최저월급"
@@ -1505,7 +1505,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-28",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2524
+  "contentChars": 2526
  },
  {
   "slug": "tax-refund-mistakes-2026",
@@ -2220,8 +2220,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "unemployment-benefits-complete",
-  "title": "2026 실업급여 완벽 가이드 — 조건·금액·신청방법 총정리",
-  "description": "실업급여(구직급여) 수급 조건, 지급액 계산법, 신청 절차, 구직활동 요건까지 2026년 기준으로 완벽 정리. 자진 퇴사도 받을 수 있는 예외 조건과 조기재취업수당 활용법까지 포함.",
+  "title": "2027 실업급여 완벽 가이드 — 조건·금액·신청방법 총정리",
+  "description": "실업급여(구직급여) 수급 조건, 지급액 계산법, 신청 절차, 구직활동 요건까지 2027년 기준으로 완벽 정리. 자진 퇴사도 받을 수 있는 예외 조건과 조기재취업수당 활용법까지 포함.",
   "category": "커리어",
   "tags": [
    "실업급여",
@@ -2229,13 +2229,13 @@ export const guideCards: GuideCardMeta[] = [
    "고용보험",
    "권고사직",
    "퇴사",
-   "2026"
+   "2027"
   ],
   "level": "초급",
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3503
+  "contentChars": 3491
  },
  {
   "slug": "parental-leave-complete-guide",
@@ -2277,8 +2277,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "national-pension-strategy-2026",
-  "title": "2026 국민연금 완벽 가이드 — 내 예상 수령액과 납부 전략",
-  "description": "2026년 국민연금 보험료율, 예상 수령액 계산법, 임의가입·임의계속가입 전략, 조기 vs 연기 수령 비교, 반납·추후납부 활용법까지 완벽 정리.",
+  "title": "2027 국민연금 요율 10% — 내 예상 수령액과 납부 전략",
+  "description": "2027년 국민연금 보험료율, 예상 수령액 계산법, 임의가입·임의계속가입 전략, 조기 vs 연기 수령 비교, 반납·추후납부 활용법까지 완벽 정리.",
   "category": "기초",
   "tags": [
    "국민연금",
@@ -2286,13 +2286,13 @@ export const guideCards: GuideCardMeta[] = [
    "연금수령",
    "임의가입",
    "노령연금",
-   "2026"
+   "2027"
   ],
   "level": "중급",
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3294
+  "contentChars": 3286
  },
  {
   "slug": "youth-benefits-2026",
@@ -2311,7 +2311,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3028
+  "contentChars": 3025
  },
  {
   "slug": "etf-beginner",
@@ -2335,7 +2335,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "four-major-insurance-complete",
   "title": "4대 보험 완벽 가이드 — 직장인이 내는 건강·연금·고용·산재보험",
-  "description": "2026년 4대 보험(건강보험, 국민연금, 고용보험, 산재보험) 보험료율과 계산법, 회사·근로자 부담 비율, 퇴직 후 변화, 피부양자 조건까지 한 번에 이해.",
+  "description": "2027년 4대 보험(건강보험, 국민연금, 고용보험, 산재보험) 보험료율과 계산법, 회사·근로자 부담 비율, 퇴직 후 변화, 피부양자 조건까지 한 번에 이해.",
   "category": "기초",
   "tags": [
    "4대보험",
@@ -2343,13 +2343,13 @@ export const guideCards: GuideCardMeta[] = [
    "국민연금",
    "고용보험",
    "산재보험",
-   "2026"
+   "2027"
   ],
   "level": "초급",
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3456
+  "contentChars": 3431
  },
  {
   "slug": "year-end-tax-deductions-guide",
@@ -2426,15 +2426,15 @@ export const guideCards: GuideCardMeta[] = [
   ],
   "level": "Intermediate",
   "publishedDate": "2026-05-23",
-  "modifiedDate": "2026-09-09",
+  "modifiedDate": "2026-12-25",
   "views": 0,
   "lang": "en",
   "contentChars": 3437
  },
  {
   "slug": "four-major-insurance-complete",
-  "title": "Korea's Four Major Insurances Explained — 2026 Rates and Coverage",
-  "description": "National Pension, Health, Employment, and Industrial Accident insurance — 2026 contribution rates, coverage, and what changes when you leave employment.",
+  "title": "Korea's Four Major Insurances Explained — 2027 Rates and Coverage",
+  "description": "National Pension, Health, Employment, and Industrial Accident insurance — 2027 contribution rates, coverage, and what changes when you leave employment.",
   "category": "Tax",
   "tags": [
    "Four Major Insurances",
@@ -2447,7 +2447,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "en",
-  "contentChars": 3869
+  "contentChars": 3865
  },
  {
   "slug": "year-end-tax-deductions-guide",
@@ -2462,7 +2462,7 @@ export const guideCards: GuideCardMeta[] = [
   ],
   "level": "Intermediate",
   "publishedDate": "2026-05-23",
-  "modifiedDate": "2026-09-09",
+  "modifiedDate": "2026-12-25",
   "views": 0,
   "lang": "en",
   "contentChars": 4735
@@ -3004,7 +3004,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "coupang-fulfillment-night-pay-2026",
   "title": "쿠팡 풀필먼트 야간 알바 — 시급 17,000원 + 주휴수당 월 336만원",
-  "description": "쿠팡 풀필먼트 야간(22~6시) 시급 약 15,750~17,250원. 주 40시간 + 주휴수당 시 월 약 336만원, 실수령 291~296만원. 산재보험 자동 가입 + 종소세 신고 없음.",
+  "description": "쿠팡 풀필먼트 야간(22~6시) 시급 약 16,050~17,250원. 주 40시간 + 주휴수당 시 월 약 336만원, 실수령 290~295만원. 산재보험 자동 가입 + 종소세 신고 없음.",
   "category": "연봉",
   "tags": [
    "쿠팡",
@@ -3012,7 +3012,7 @@ export const guideCards: GuideCardMeta[] = [
    "야간 알바",
    "주휴수당",
    "시급",
-   "2026"
+   "2027"
   ],
   "level": "초급",
   "modifiedDate": "2026-10-03",
@@ -3706,8 +3706,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "career-gap-rehire-benefit-2026",
-  "title": "경력단절 후 재취업 — 정부지원 4가지 + 중소기업 감면 70%",
-  "description": "중소기업 취업 소득세 70% 감면 + 직업훈련 500만원 + 새일센터 취업 연계. 고용촉진장려금은 회사가 받음.",
+  "title": "경력단절 후 재취업 — 정부지원 4가지 + 중소기업 감면",
+  "description": "중소기업 취업 소득세 70~90% 감면 + 직업훈련 500만원 + 새일센터 취업 연계. 고용촉진장려금은 회사가 받음.",
   "category": "커리어",
   "tags": [
    "경력단절",
@@ -4509,7 +4509,7 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "child-support-100-2026",
-  "title": "아동수당 — 만 0~8세 월 10만원 + 부모급여 100만원 중복",
+  "title": "아동수당 — 만 0~9세 월 10만원 + 부모급여 100만원 중복",
   "description": "소득 무관 보편 지급. 만 0세 부모급여 100만/월 + 아동수당 10만 중복. 비수도권 가산.",
   "category": "기초",
   "tags": [
@@ -4523,7 +4523,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 708
+  "contentChars": 703
  },
  {
   "slug": "basic-pension-65-2026",
@@ -4564,7 +4564,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "childcare-support-comprehensive-2026",
   "title": "자녀 1명 0~18세 정부 지원 — 아동수당·부모급여 나이별 정리",
-  "description": "0~1세 부모급여부터 2026년 만 9세 미만 아동수당 월 10만원, 어린이집 보육료, 초등 돌봄, 자녀세액공제까지.",
+  "description": "0~1세 부모급여부터 만 10세 미만 아동수당 월 10만원, 어린이집 보육료, 초등 돌봄, 자녀세액공제까지.",
   "category": "기초",
   "tags": [
    "육아지원",
@@ -4577,7 +4577,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1047
+  "contentChars": 1048
  },
  {
   "slug": "elder-care-insurance-2026",
@@ -4617,8 +4617,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "low-income-support-4benefits-2026",
-  "title": "기초생활보장 4종 — 4인 가구 생계 207만원/월 + 의료급여",
-  "description": "생계·의료·주거·교육 4종 급여. 4인 가구 생계 207만원, 의료 0~5%. 주민센터 또는 복지로 신청.",
+  "title": "기초생활보장 4종 — 4인 가구 생계 221만원/월 + 의료급여",
+  "description": "생계·의료·주거·교육 4종 급여. 4인 가구 생계 221만원, 의료 0~5%. 주민센터 또는 복지로 신청.",
   "category": "기초",
   "tags": [
    "기초생활보장",

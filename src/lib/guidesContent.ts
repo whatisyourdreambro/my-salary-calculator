@@ -68,10 +68,10 @@ const rawGuides = [
  // --- 연봉 (Salary) : 10 items ---
  {
  slug: "salary-guide-2026",
- title: "2026년 연봉 실수령액표: 내 월급의 진실 💸",
- description: "연봉 1억이면 월 얼마? 2026년 최신 세율과 4대보험 요율을 완벽 반영한 구간별 실수령액 총정리!",
+ title: "2027년 연봉 실수령액표: 연봉별 세후",
+ description: "연봉 1억이면 월 얼마? 2027년 세율과 4대보험 요율을 반영한 구간별 실수령액 총정리!",
  category: "연봉",
- tags: ["연봉", "실수령액", "2026년", "월급"],
+ tags: ["연봉", "실수령액", "2027년", "월급"],
  level: "초급",
  // 2026-11-01은 미래 날짜 오기(誤記)였음 — JSON-LD·sitemap·화면 표시일이 전부
  // 미래로 나가 신뢰 신호를 깎아 실제 갱신일로 정정 (2026-07-06 감사)
@@ -102,10 +102,10 @@ const rawGuides = [
  },
  {
  slug: "minimum-wage-2026",
- title: "2026년 최저임금 확정! 내 월급은 얼마나 오를까? 📈",
+ title: "2027년 최저임금 확정! 내 월급은 얼마나 오를까?",
  description: "최저임금 인상이 내 연봉에 미치는 영향 분석. 주휴수당 포함 시급과 월급 환산액까지 한눈에 확인하세요.",
  category: "연봉",
- tags: ["최저임금", "2026년", "급여인상"],
+ tags: ["최저임금", "2027년", "급여인상"],
  level: "초급",
  publishedDate: "2025-11-10",
  views: 85000,
@@ -378,9 +378,9 @@ const allRawGuides = [
 // META-07 2차(2026-11-15 SEASONC) 금액이 든 검색 설명 — 정본 상수에서 만든다. 맵 값에 템플릿 리터럴을 직접 두면
 // guideSpec 의 원본 소스 탐색기가 슬러그 뒤 백틱을 본문 레코드로 오인한다(legacy-rewrite 레코드와 같은 꼴).
 const wonKo = (n: number) => n.toLocaleString("ko-KR");
-const META_MINIMUM_WAGE_2026 = `2026년 최저임금은 시급 ${wonKo(MINIMUM_WAGE_2026.hourly)}원, 주휴 포함 월 ${wonKo(MINIMUM_WAGE_2026.monthly)}원입니다. 2027년은 시급 ${wonKo(MINIMUM_WAGE_2027.hourly)}원(월 ${wonKo(MINIMUM_WAGE_2027.monthly)}원)으로 고시됐습니다. 산입범위·수습 감액·미달 시 대응을 정리했습니다.`;
-const META_MINIMUM_WAGE_IMPACT_2026 = `내 월급이 최저임금 미달인지는 월급을 209시간으로 나눠 2026년 시급 ${wonKo(MINIMUM_WAGE_2026.hourly)}원과 비교하면 됩니다. 2027년 1월부터는 ${wonKo(MINIMUM_WAGE_2027.hourly)}원이 기준이며, 미달 시 차액 청구 방법을 정리했습니다.`;
-const META_UNEMPLOYMENT_2026 = `2026년 이직자의 실업급여는 평균임금의 60%로 하루 상한 ${wonKo(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원, 하한 ${wonKo(unemploymentDailyLowerBound())}원입니다. 가입기간·나이별 120~270일 수급 기간과 자발적 퇴사 인정 사유, 고용24 신청 절차를 정리했습니다.`;
+const META_MINIMUM_WAGE_2026 = `2027년 최저임금은 시급 ${wonKo(MINIMUM_WAGE_2027.hourly)}원, 주휴 포함 월 ${wonKo(MINIMUM_WAGE_2027.monthly)}원입니다. 2026년은 시급 ${wonKo(MINIMUM_WAGE_2026.hourly)}원(월 ${wonKo(MINIMUM_WAGE_2026.monthly)}원)이었습니다. 산입범위·수습 감액·미달 시 대응을 정리했습니다.`;
+const META_MINIMUM_WAGE_IMPACT_2026 = `내 월급이 최저임금 미달인지는 월급을 209시간으로 나눠 2027년 시급 ${wonKo(MINIMUM_WAGE_2027.hourly)}원과 비교하면 됩니다. 2026년 12월까지 일한 몫은 ${wonKo(MINIMUM_WAGE_2026.hourly)}원이 기준이며, 미달 시 차액 청구 방법을 정리했습니다.`;
+const META_UNEMPLOYMENT_2026 = `2027년 이직자의 실업급여 하한은 하루 ${wonKo(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))}원(8시간)으로 상한 ${wonKo(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원보다 많습니다. 가입기간·나이별 120~270일 수급 기간과 자발적 퇴사 인정 사유, 고용24 신청 절차를 정리했습니다.`;
 
 // 검색 결과(meta description) 전용 설명 — META-07 (2026-09-25 감사).
 // 설명이 50자 미만이던 39편만 80~120자로 보강한다: 검색 구절로 시작, 구체 수치 1개, 이모지 없음.
@@ -436,7 +436,7 @@ const guideMetaDescriptions: Record<string, string> = {
  "minimum-wage-2026": META_MINIMUM_WAGE_2026,
  "minimum-wage-impact-2026": META_MINIMUM_WAGE_IMPACT_2026,
  "severance-pay-guide": "퇴직금은 1일 평균임금 × 30일 × (재직일수 ÷ 365)로 계산하고 퇴직일부터 14일 안에 받아야 합니다. DB·DC·IRP 차이와 퇴직소득세 예시, IRP 연금 수령 시 30% 감면을 정리했습니다.",
- "salary-guide-2026": "연봉 1억원의 2026년 월 실수령액은 약 653만원입니다(1인 가구, 비과세 식대 월 20만원). 연봉 구간별 실수령액표와 공제 구조, 2027년 5.0%로 오르는 국민연금 근로자 요율을 정리했습니다.",
+ "salary-guide-2026": "연봉 1억원의 2027년 월 실수령액은 약 651만원입니다(1인 가구, 비과세 식대 월 20만원). 연봉 구간별 실수령액표와 공제 구조, 2027년 5.0%로 오른 국민연금 근로자 요율을 정리했습니다.",
  "social-insurance-reduction": "4대보험료는 비과세 급여를 뺀 보수에 매겨져 식대 월 20만원, 자가운전보조금 월 20만원 같은 비과세 항목이 보험료를 줄입니다. 근로자 부담 약 9.7% 구조와 합법적 방법 7가지를 정리했습니다.",
  "unemployment-insurance-2026": META_UNEMPLOYMENT_2026,
  "tax-refund-mistakes-2026": "연말정산에서 자주 놓치는 공제는 산후조리원비(출산 1회 200만원), 안경·렌즈(1인 연 50만원), 교복비(연 50만원), 월세 세액공제 등입니다. 놓친 공제는 5년 안에 경정청구로 되찾을 수 있습니다.",
@@ -492,7 +492,7 @@ const guideKeywordMetaDescriptions: Record<string, string> = {
  //     (보건복지부 고시 제2025-135호, 기준중위소득 4인 6,494,738원의 32%) — 화면 195만원은 N2-lib-06 스윕 뒤에 고친다.
  "tax-amnesty-self-report-2026": "법정신고기한 후 1개월 내 수정신고하면 과소신고가산세 90%, 3개월 75%, 6개월 50%, 1년 30%, 1년 6개월 20%, 2년 10% 감면. 무신고 20%·부정 40%·역외 60% 가산세.",
  "wage-delayed-claim-2026": "임금체불은 노동포털 진정, 근로복지공단 대지급금, 생계비 융자가 서로 다른 절차입니다. 지연이자 20%와 최대 3배 손해배상, 임금채권 3년 시효, 신청 순서와 준비할 자료를 정리했습니다.",
- "low-income-support-4benefits-2026": "2026년 4인 가구 생계급여 선정기준은 월 2,078,316원(기준중위소득 32%)입니다. 생계·의료·주거·교육 4종 급여와 주민센터·복지로 신청 방법을 정리했습니다.",
+ "low-income-support-4benefits-2026": "2027년 4인 가구 생계급여 선정기준은 월 2,217,563원(기준중위소득 32%)입니다. 생계·의료·주거·교육 4종 급여와 주민센터·복지로 신청 방법을 정리했습니다.",
  // 2026-11-18 N2-guides-content-02(guides-content-b04-M03, 검색 설명만): 화면 TL;DR 의 '직장인 한계세율 35%+ 점프'는 10/4 본문에서 지운
  //   주장(352451886)이라 검색 설명만 법 문구로 — 금융소득 2,000만원 초과분만 다른 종합소득과 합산(소득세법 제14조·제62조 비교과세).
  //   화면 TL;DR·카드(GuideMidAd 위)는 R7 의 N2-guides-content-04 가 스윕과 함께 고친다. 수정 칩(2026.10.03)은 그대로.

@@ -649,10 +649,10 @@ const youthMonthlyRentSupport = `
 `;
 
 const childSupport100 = `
-<p class="lead">아동수당 — 만 0~8세 자녀에게 월 10만원, 매월 25일 지급. 2026년 부모 소득 무관. 자녀 1명 기준 연 120만원, 비수도권 가산.</p>
+<p class="lead">아동수당 — 만 0~9세 자녀에게 월 10만원, 매월 25일 지급. 부모 소득 무관. 자녀 1명 기준 연 120만원, 비수도권 가산.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 아동수당</h2>
 <ul class="space-y-2 mt-4">
-<li>· 대상: 만 0~8세 모든 아동 (출생~만 9세 생일 전월)</li>
+<li>· 대상: 만 0~9세 모든 아동 (출생~만 10세 생일 전월)</li>
 <li>· 금액: 월 10만~12만원</li>
 <li>· 지급일: 매월 25일</li>
 <li>· 소득 무관 보편 지급</li>
@@ -696,7 +696,7 @@ const childcareSupport = `
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 단계별 지원</h2>
 <ul class="space-y-2 mt-4">
 <li>· <strong>0~1세</strong>: 부모급여 월 100만원/50만원 + 아동수당 10만원</li>
-<li>· <strong>2~8세</strong>: 아동수당 월 10만원(2026년 만 9세 미만, 비수도권·인구감소지역은 추가 지급) + 어린이집을 다니면 0~5세반 보육료 지원(소득 무관)</li>
+<li>· <strong>2~9세</strong>: 아동수당 월 10만원(2027년 만 10세 미만, 비수도권·인구감소지역은 추가 지급) + 어린이집을 다니면 0~5세반 보육료 지원(소득 무관)</li>
 <li>· <strong>초등</strong>: 초등 돌봄교실 + 방학 돌봄</li>
 <li>· <strong>중·고등</strong>: 자녀세액공제 + 학자금</li>
 <li>· <strong>대학</strong>: 청년주택드림 + 학자금 대출</li>
@@ -735,10 +735,10 @@ const veteranBenefit = `
 `;
 
 const lowIncomeSupport = `
-<p class="lead">기초생활보장제도 — 소득 중위 50% 이하 저소득층에게 생계·의료·주거·교육 4종 급여. 2026년 4인 가구 기준 생계급여 월 207만원, 의료급여 본인부담 0~5%.</p>
+<p class="lead">기초생활보장제도 — 소득 중위 50% 이하 저소득층에게 생계·의료·주거·교육 4종 급여. 2027년 4인 가구 기준 생계급여 월 221만원, 의료급여 본인부담 0~5%.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 4종 급여</h2>
 <ul class="space-y-2 mt-4">
-<li>· <strong>생계급여</strong>: 4인 월 약 207만원</li>
+<li>· <strong>생계급여</strong>: 4인 월 약 221만원</li>
 <li>· <strong>의료급여</strong>: 본인부담 0~5%</li>
 <li>· <strong>주거급여</strong>: 임대료 일부 지원</li>
 <li>· <strong>교육급여</strong>: 입학금·학용품·교과서</li>
@@ -809,12 +809,12 @@ export const hotNewsDeepDive: Guide[] = [
   { slug: "voluntary-vs-recommended-resignation-2026", title: "권고사직 안전 절차 5단계 — \"일신상 사유\" 절대 금지", description: "권고사직 → 실업급여 가능. 단 \"일신상 사유\" 표현 거부 + \"경영상 이유\" 명시. 잘못 처리 시 약 1,000만원 손해.", category: "커리어", tags: ["권고사직", "자진퇴사", "실업급여", "사직서", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: employmentEstoppel, lang: "ko" },
   // 2026 정책 신설 10편
   { slug: "youth-monthly-rent-support-2026", title: "2026 청년 월세 지원 — 월 20만원 × 24개월 = 480만원", description: "만 19~34세 무주택 + 본인 소득 중위 60% 이하 + 보증금 5천·월세 70만 이하. 최대 24개월 지원.", category: "부동산", tags: ["청년월세", "정부지원", "무주택", "특별지원", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: youthMonthlyRentSupport, lang: "ko" },
-  { slug: "child-support-100-2026", title: "아동수당 — 만 0~8세 월 10만원 + 부모급여 100만원 중복", description: "소득 무관 보편 지급. 만 0세 부모급여 100만/월 + 아동수당 10만 중복. 비수도권 가산.", category: "기초", tags: ["아동수당", "부모급여", "출산", "보편지급", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: childSupport100, lang: "ko" },
+  { slug: "child-support-100-2026", title: "아동수당 — 만 0~9세 월 10만원 + 부모급여 100만원 중복", description: "소득 무관 보편 지급. 만 0세 부모급여 100만/월 + 아동수당 10만 중복. 비수도권 가산.", category: "기초", tags: ["아동수당", "부모급여", "출산", "보편지급", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: childSupport100, lang: "ko" },
   { slug: "basic-pension-65-2026", title: "기초연금 2026 — 단독 349,700원·부부 559,520원", description: "소득 하위 70%. 단독 최대 349,700원, 부부 동시 수령 시 각 20% 감액(합산 559,520원). 국민연금 수령자도 일부 가능.", category: "기초", tags: ["기초연금", "노후", "65세", "정부지원", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: basicPension2026, lang: "ko" },
   { slug: "digital-nomad-visa-korea-2026", title: "한국 디지털 노마드 비자 — 소득 요건과 최대 3년 체류", description: "외국 회사 원격 근무 + 연소득 GNI 1~2배 + 의료보험. 최대 3년 체류, 183일 이상이면 과세 확인.", category: "커리어", tags: ["디지털노마드", "비자", "외국인", "원격근무", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: digitalNomadVisa, lang: "ko" },
-  { slug: "childcare-support-comprehensive-2026", title: "자녀 1명 0~18세 정부 지원 — 아동수당·부모급여 나이별 정리", description: "0~1세 부모급여부터 2026년 만 9세 미만 아동수당 월 10만원, 어린이집 보육료, 초등 돌봄, 자녀세액공제까지.", category: "기초", tags: ["육아지원", "아동수당", "보육료", "학자금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childcareSupport, lang: "ko" },
+  { slug: "childcare-support-comprehensive-2026", title: "자녀 1명 0~18세 정부 지원 — 아동수당·부모급여 나이별 정리", description: "0~1세 부모급여부터 만 10세 미만 아동수당 월 10만원, 어린이집 보육료, 초등 돌봄, 자녀세액공제까지.", category: "기초", tags: ["육아지원", "아동수당", "보육료", "학자금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childcareSupport, lang: "ko" },
   { slug: "elder-care-insurance-2026", title: "장기요양보험 — 부모 등급 받으면 월 50~200만원 서비스", description: "만 65+ 또는 노인성 질환. 등급별 시설·재가 서비스 본인부담 15~20%. 의료비 공제까지.", category: "기초", tags: ["장기요양보험", "요양시설", "재가서비스", "노인", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: elderCare, lang: "ko" },
   { slug: "veteran-benefit-2026", title: "국가유공자·보훈대상자 — 보훈병원 진료 + 자녀 대학 지원", description: "상이등급별 보상금 + 보훈병원 국비 진료·60% 감면 + 자녀 대학 수업료 면제 + 대부 지원.", category: "기초", tags: ["국가유공자", "보훈", "의료지원", "대학학자금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: veteranBenefit, lang: "ko" },
-  { slug: "low-income-support-4benefits-2026", title: "기초생활보장 4종 — 4인 가구 생계 207만원/월 + 의료급여", description: "생계·의료·주거·교육 4종 급여. 4인 가구 생계 207만원, 의료 0~5%. 주민센터 또는 복지로 신청.", category: "기초", tags: ["기초생활보장", "저소득층", "생계급여", "의료급여", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: lowIncomeSupport, lang: "ko" },
+  { slug: "low-income-support-4benefits-2026", title: "기초생활보장 4종 — 4인 가구 생계 221만원/월 + 의료급여", description: "생계·의료·주거·교육 4종 급여. 4인 가구 생계 221만원, 의료 0~5%. 주민센터 또는 복지로 신청.", category: "기초", tags: ["기초생활보장", "저소득층", "생계급여", "의료급여", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: lowIncomeSupport, lang: "ko" },
   { slug: "energy-voucher-2026", title: "에너지바우처 — 4인 가구 70만원 + 여름/겨울 냉난방", description: "기초수급 7~9월·10~5월 사용. 1인 30만·2인 41만·3인 53만·4인+ 70만. 전기·가스·등유·연탄 결제.", category: "기초", tags: ["에너지바우처", "냉난방비", "저소득층", "복지", "2026"], level: "초급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: energyVoucher, lang: "ko" },
 ];

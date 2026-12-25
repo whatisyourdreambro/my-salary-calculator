@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import { koGuides } from "@/lib/guidesContent";
 import { GUIDE_CONTENT_REVISED } from "@/lib/guideContentRevisions";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
-import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 
 const guide = (slug: string) => {
   const g = koGuides.find((x) => x.slug === slug);
@@ -74,21 +74,21 @@ describe("쿠팡 야간 알바 — GA-19 (주휴수당은 야간가산 없는 �
     expect(Math.round((work + holiday) / 10_000)).toBe(336);
     expect(Math.round(17_000 / 1.5)).toBe(11_333);
   });
-  it("실수령 291~296만원은 사이트 엔진으로 월 336만원·비과세 0~20만원을 넣은 값이다", () => {
-    // 2026년 글(주소 …-2026)의 금액이라 현행 포인터가 아니라 2026 요율로 고정해 대조한다
-    const net = (nonTaxable: number) => calculateSalary2026(3_360_000 * 12, nonTaxable, 1, 0, INSURANCE_RATES_2026).netPay;
-    expect(Math.floor(net(0) / 10_000)).toBe(291);
-    expect(Math.round(net(200_000) / 10_000)).toBe(296);
+  it("실수령 290~295만원은 사이트 엔진으로 월 336만원·비과세 0~20만원을 넣은 값이다", () => {
+    // 2027년 최저시급·요율로 고친 글이라 현행 포인터가 아니라 2027 요율로 고정해 대조한다
+    const net = (nonTaxable: number) => calculateSalary2026(3_360_000 * 12, nonTaxable, 1, 0, INSURANCE_RATES_2027).netPay;
+    expect(Math.round(net(0) / 10_000)).toBe(290);
+    expect(Math.round(net(200_000) / 10_000)).toBe(295);
   });
-  it("제목·설명·본문이 같은 336만원·실수령 291~296만원을 쓰고 옛 354만원·59만원·4.345주가 남지 않는다", () => {
+  it("제목·설명·본문이 같은 336만원·실수령 290~295만원을 쓰고 옛 354만원·59만원·4.345주가 남지 않는다", () => {
     expect(g.title).toContain("월 336만원");
-    expect(g.description).toContain("월 약 336만원, 실수령 291~296만원");
+    expect(g.description).toContain("월 약 336만원, 실수령 290~295만원");
     expect(g.description).toContain("종소세 신고 없음");
     expect(g.description).not.toContain("종소세 신고 의무");
     expect(g.content).toContain("× 4.354주 = 약 296만원");
     expect(g.content).toContain("주휴수당 (주 8시간분 11,333원): 월 약 39만원 추가");
     expect(g.content).toContain("월 총수입: 약 336만원");
-    expect(g.content).toContain("실수령 약 291~296만원");
+    expect(g.content).toContain("실수령 약 290~295만원");
     expect(g.content).toContain("월 약 310~340만원");
     for (const s of ["354만원", "59만원", "4.345주", "305~315", "280~330"]) expect(`${g.title} ${g.description} ${g.content}`).not.toContain(s);
   });

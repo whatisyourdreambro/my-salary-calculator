@@ -11,7 +11,7 @@ describe("광고 아래 보강 — 2027년 1월 1일부터 바뀌는 값", () =>
   it("실업급여 하한은 2027년 최저시급에서 나온다", () => {
     expect((MINIMUM_WAGE_2027.hourly * 8 * 80) / 100).toBe(68_480);
     expect(guideSupplements["unemployment-benefits-complete"]).toContain(
-      "2027년 1월 1일 이후 퇴사자는 하한이 하루 68,480원(8시간 기준)입니다.",
+      "2027년 이직자의 1일 하한은 최저시급의 80% × 8시간 = 68,480원(8시간 기준)입니다.",
     );
   });
   it("프리랜서 원천징수·근로장려금·4대보험·임의가입 보험료", () => {
@@ -35,7 +35,7 @@ describe("검색 설명 — 2027년 날짜·한도", () => {
     expect(meta("monthly-rent-tax-credit")).toContain("2027년에 낸 월세부터 한도는 1,400만원");
     expect(meta("real-estate-tax-comprehensive")).toContain("2027년분부터 실거주 1주택은 14억원");
     expect(meta("car-tax-annual-payment")).toContain("1월 16~31일");
-    expect(meta("salary-guide-2026")).toContain("2027년 5.0%로 오르는 국민연금 근로자 요율");
+    expect(meta("salary-guide-2026")).toContain("2027년 5.0%로 오른 국민연금 근로자 요율");
   });
   it("임금체불 설명에 지난 추석 기한이 없다", () => {
     expect(meta("wage-delayed-claim-2026")).not.toContain("추석");

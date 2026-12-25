@@ -78,12 +78,15 @@ describe("2026-09-29 정정 가이드 — 광고 분할 고정", () => {
 });
 
 describe("2026-09-29 정정 가이드 — 옛 값 재발 금지", () => {
-  it("최저임금: 월급 215만원은 위반, 월 환산 216만원, 2027년 확정", () => {
+  it("최저임금: 2027년에는 월급 220만원도 위반, 월 환산 224만원", () => {
     const t = bySlug("minimum-wage-impact-2026").content;
-    expect(t).toContain("약 10,287원 (위반)");
+    expect(t).toContain("월급 220만 → 약 10,526원 (위반)");
+    expect(t).toContain("월급 225만 → 약 10,766원 (정상)");
+    expect(2_200_000 / 209).toBeLessThan(10_700);
+    expect(Math.round(2_250_000 / 209)).toBe(10_766);
     expect(t).not.toContain("(경계)");
-    expect(t).toContain("약 216만원 (주휴 포함)");
-    expect(bySlug("minimum-wage-2026").content).toContain("2027년 (확정)");
+    expect(t).toContain("약 224만원 (주휴 포함)");
+    expect(bySlug("minimum-wage-2026").content).toContain("<td><strong>2027년</strong></td><td><strong>10,700원</strong></td>");
   });
   it("근로장려금: 자녀장려금 7,000만원, 반기 3월 신청→6월·9월 신청→12월 30일", () => {
     const t = bySlug("earned-income-credit-2026").content;
@@ -157,7 +160,7 @@ describe("2026-09-29 보강 섹션 — 정본 보간·FAQ", () => {
     expect(html).toContain(`${UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER.toLocaleString("en-US")}원`);
     expect(html).toContain(`${unemploymentDailyLowerBound().toLocaleString("en-US")}원`);
     const faqs = extractGuideFaqs(bySlug("unemployment-benefits-complete").content + html);
-    expect(faqs.map((f) => f.question)).toEqual(["2026년 실업급여 하루 최대·최소 금액은?", "50세 이상이면 며칠 받나요?"]);
+    expect(faqs.map((f) => f.question)).toEqual(["2027년 실업급여 하루 금액은?", "50세 이상이면 며칠 받나요?"]);
   });
   it("방산 4사 FY2025 표는 dartInjection 값과 같다", () => {
     const html = guideSupplements["kai-salary-2026"];

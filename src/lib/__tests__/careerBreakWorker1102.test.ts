@@ -61,14 +61,14 @@ describe("계산기 밖 감면 설명 — 청년 5년 90%, 60세 이상·장애�
     expect(incomeTax).not.toContain("5년간 70~90%");
   });
 
-  it("경력단절 재취업 가이드 ③ — 경력단절자 3년 70%(청년 5년 90%), 광고 분할·읽기 시간·날짜 칩 그대로", () => {
+  it("경력단절 재취업 가이드 ③ — 2027년부터 사업장 권역별 3년 70~90%(조특법 §30①2호, 법률 제22152호 부칙 제12조), 광고 분할·읽기 시간·날짜 칩 그대로", () => {
     expect(careerGap).toBeDefined();
     const html = careerGap!.content;
-    expect(html).toContain("<li><strong>③ 중소기업 취업자 감면</strong>: 경력단절자 3년 70%(청년 5년 90%)</li>");
+    expect(html).toContain("<li><strong>③ 중소기업 취업자 감면</strong>: 경력단절자 3년 70~90%(지역별)</li>");
     expect(html).not.toContain("60세 이상 5년간");
-    expect(html).not.toContain("70~90%");
-    // 리드의 '소득세 70% 감면'과 같은 값이어야 한다.
-    expect(html).toContain("중소기업 취업 시 소득세 70% 감면");
+    // 리드·설명도 같은 값이어야 한다.
+    expect(html).toContain("중소기업 취업 시 소득세 70~90% 감면");
+    expect(careerGap!.description).toContain("소득세 70~90% 감면");
     // H2 1개(분할 없음)·읽기 1분(히어로 'N분 분량', 광고 위)·히어로 수정 칩 없음.
     expect(html.match(/<h2[\s>]/gi)).toHaveLength(1);
     expect(Math.ceil(html.length / 1000)).toBe(1);

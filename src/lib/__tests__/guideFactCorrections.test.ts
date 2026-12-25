@@ -78,7 +78,7 @@ describe("사실 정정 — 옛 오류 문구 재발 금지", () => {
     }
   });
 
-  it("난임시술비 공제율 30%, 구직급여 2026 상·하한", () => {
+  it("난임시술비 공제율 30%, 구직급여 2027 상·하한", () => {
     // 2026-09-26 GUIDES-07: 난임 20% 슬러그와 구직급여 May 두 편은 308 통합으로 빠졌다(configRedirects.test).
     // 난임 20% 문구 재발은 guideSpec 금지 사실 스캔(infertility-20)이 전편에서 막고, 구직급여 수치는 통합 목적지에서 확인한다.
     const live = new Set(koGuides.map((g) => g.slug));
@@ -89,7 +89,7 @@ describe("사실 정정 — 옛 오류 문구 재발 금지", () => {
     expect(job).not.toContain("7.4만");
     expect(job).not.toContain("6개월 보장");
     expect(job).toContain("68,100원");
-    expect(job).toContain("66,048원");
+    expect(job).toContain("68,480원");
   });
 
   it("카드 한도 1.2억 구간·종부세 공동명의 각 6억 표기 제거", () => {

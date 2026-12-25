@@ -10,6 +10,7 @@ import { koGuideCards } from "@/lib/guidesData";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 
 const SEASON_14 = [
   "minimum-wage-2026",
@@ -47,16 +48,16 @@ describe("시즌 옛 글 14편 검색 설명", () => {
   });
 
   it("금액은 정본 상수·엔진과 같다 (최저임금 고시·구직급여 상·하한·연봉 1억 실수령)", () => {
-    expect(meta("minimum-wage-2026")).toContain(`시급 ${won(MINIMUM_WAGE_2026.hourly)}원, 주휴 포함 월 ${won(MINIMUM_WAGE_2026.monthly)}원`);
-    expect(meta("minimum-wage-2026")).toContain(`시급 ${won(MINIMUM_WAGE_2027.hourly)}원(월 ${won(MINIMUM_WAGE_2027.monthly)}원)`);
+    expect(meta("minimum-wage-2026")).toContain(`시급 ${won(MINIMUM_WAGE_2027.hourly)}원, 주휴 포함 월 ${won(MINIMUM_WAGE_2027.monthly)}원`);
+    expect(meta("minimum-wage-2026")).toContain(`시급 ${won(MINIMUM_WAGE_2026.hourly)}원(월 ${won(MINIMUM_WAGE_2026.monthly)}원)`);
     expect(MINIMUM_WAGE_2026.hourly).toBe(10_320);
     expect(MINIMUM_WAGE_2027).toMatchObject({ hourly: 10_700, monthly: 2_236_300 });
-    expect(meta("minimum-wage-impact-2026")).toContain(`${won(MINIMUM_WAGE_2027.hourly)}원이 기준`);
-    expect(meta("unemployment-insurance-2026")).toContain(`하루 상한 ${won(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원, 하한 ${won(unemploymentDailyLowerBound())}원`);
-    expect(unemploymentDailyLowerBound()).toBe(66_048);
-    const net1eok = calculateSalary2026(100_000_000, 200_000, 1, 0).netPay;
-    expect(`약 ${Math.round(net1eok / 10_000)}만원`).toBe("약 653만원");
-    expect(meta("salary-guide-2026")).toContain("월 실수령액은 약 653만원");
+    expect(meta("minimum-wage-impact-2026")).toContain(`2027년 시급 ${won(MINIMUM_WAGE_2027.hourly)}원과 비교`);
+    expect(meta("unemployment-insurance-2026")).toContain(`하한은 하루 ${won(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))}원(8시간)으로 상한 ${won(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원보다 많습니다`);
+    expect(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027)).toBe(68_480);
+    const net1eok = calculateSalary2026(100_000_000, 200_000, 1, 0, INSURANCE_RATES_2027).netPay;
+    expect(`약 ${Math.round(net1eok / 10_000)}만원`).toBe("약 651만원");
+    expect(meta("salary-guide-2026")).toContain("연봉 1억원의 2027년 월 실수령액은 약 651만원");
   });
 
   it("각 글 본문(보강 포함)에 있는 수치·사실만 쓴다", () => {

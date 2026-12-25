@@ -856,8 +856,8 @@ describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(54편)·검
     expect(meta("tax-amnesty-self-report-2026")).toContain("1년 6개월 20%");
     expect(meta("tax-amnesty-self-report-2026")).toContain("2년 10%");
     expect(meta("tax-amnesty-self-report-2026")).not.toContain("2년 20%");
-    // 2026 생계급여 선정기준 4인 = 기준중위소득 6,494,738원 × 32%
-    expect(meta("low-income-support-4benefits-2026")).toContain("2,078,316원");
+    // 2027 생계급여 선정기준 4인 = 기준중위소득 6,929,885원 × 32% (보건복지부 2026-07-28)
+    expect(meta("low-income-support-4benefits-2026")).toContain("2,217,563원");
     expect(meta("low-income-support-4benefits-2026")).not.toContain("195만");
     // 청년내일채움공제는 2024년부터 신규 가입 중단(2024년에 끝난 것이 아님)
     expect(meta("youth-benefits-2026")).toContain("2024년부터");

@@ -4,15 +4,15 @@
 export const hotKeywordsGuides = [
  {
   slug: "unemployment-benefits-complete",
-  title: "2026 실업급여 완벽 가이드 — 조건·금액·신청방법 총정리",
-  description: "실업급여(구직급여) 수급 조건, 지급액 계산법, 신청 절차, 구직활동 요건까지 2026년 기준으로 완벽 정리. 자진 퇴사도 받을 수 있는 예외 조건과 조기재취업수당 활용법까지 포함.",
+  title: "2027 실업급여 완벽 가이드 — 조건·금액·신청방법 총정리",
+  description: "실업급여(구직급여) 수급 조건, 지급액 계산법, 신청 절차, 구직활동 요건까지 2027년 기준으로 완벽 정리. 자진 퇴사도 받을 수 있는 예외 조건과 조기재취업수당 활용법까지 포함.",
   category: "커리어",
-  tags: ["실업급여", "구직급여", "고용보험", "권고사직", "퇴사", "2026"],
+  tags: ["실업급여", "구직급여", "고용보험", "권고사직", "퇴사", "2027"],
   level: "초급" as const,
   publishedDate: "2026-05-16",
   views: 0,
   content: `
-<p class="lead">직장을 잃으면 가장 먼저 떠오르는 것이 <strong>실업급여(구직급여)</strong>입니다. 2026년 기준 실업급여는 퇴직 전 평균임금의 60%, 최대 일 68,100원을 최대 270일간 받을 수 있습니다. 하지만 조건과 절차를 정확히 알아야 한 푼도 놓치지 않습니다.</p>
+<p class="lead">직장을 잃으면 가장 먼저 떠오르는 것이 <strong>실업급여(구직급여)</strong>입니다. 2027년 퇴사자는 8시간 근무 기준 하루 68,480원(30일 약 205만원)을 최대 270일간 받습니다. 하지만 조건과 절차를 정확히 알아야 한 푼도 놓치지 않습니다.</p>
 
 <h2>✅ 실업급여 수급 자격 — 이 3가지를 충족해야 합니다</h2>
 <ol>
@@ -32,13 +32,13 @@ export const hotKeywordsGuides = [
 <li><strong>부양가족 간호:</strong> 가족의 질병·부상으로 30일 이상 간호가 필요한 경우</li>
 </ul>
 
-<h2>💰 실업급여 지급액 계산 (2026년 기준)</h2>
+<h2>💰 실업급여 지급액 계산 (2027년 기준)</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-4 border border-primary/10">
 <h3 class="text-lg font-bold text-primary mb-3">1일 구직급여액 계산식</h3>
 <p><strong>퇴직 전 3개월 평균임금 × 60%</strong></p>
 <ul>
-<li>상한: 일 <strong>68,100원</strong> (월 약 204만원, 2026년 이직자 기준)</li>
-<li>하한: 최저시급의 80% × 1일 소정근로시간 (8시간 기준 66,048원)</li>
+<li>상한: 일 <strong>68,100원</strong> (하한이 더 크면 하한액 지급)</li>
+<li>하한: 최저시급의 80% × 1일 소정근로시간 (8시간 기준 68,480원)</li>
 </ul>
 <h3 class="text-lg font-bold text-primary mb-3 mt-4">지급 일수 (50세 미만 기준)</h3>
 <table class="w-full text-sm border-collapse">
@@ -235,22 +235,22 @@ export const hotKeywordsGuides = [
  },
  {
   slug: "national-pension-strategy-2026",
-  title: "2026 국민연금 완벽 가이드 — 내 예상 수령액과 납부 전략",
-  description: "2026년 국민연금 보험료율, 예상 수령액 계산법, 임의가입·임의계속가입 전략, 조기 vs 연기 수령 비교, 반납·추후납부 활용법까지 완벽 정리.",
+  title: "2027 국민연금 요율 10% — 내 예상 수령액과 납부 전략",
+  description: "2027년 국민연금 보험료율, 예상 수령액 계산법, 임의가입·임의계속가입 전략, 조기 vs 연기 수령 비교, 반납·추후납부 활용법까지 완벽 정리.",
   category: "기초",
-  tags: ["국민연금", "노후준비", "연금수령", "임의가입", "노령연금", "2026"],
+  tags: ["국민연금", "노후준비", "연금수령", "임의가입", "노령연금", "2027"],
   level: "중급" as const,
   publishedDate: "2026-05-16",
   views: 0,
   content: `
-<p class="lead">국민연금은 대한민국 최강의 노후 보장 수단입니다. 2026년 현재 보험료율은 9.5%이며, 수령 나이와 가입 기간에 따라 월 수십만원에서 백만원 이상을 평생 받을 수 있습니다. 내 예상 수령액과 납부 전략을 지금 확인하세요.</p>
+<p class="lead">국민연금은 대한민국 최강의 노후 보장 수단입니다. 2027년 현재 보험료율은 10%이며, 수령 나이와 가입 기간에 따라 월 수십만원에서 백만원 이상을 평생 받을 수 있습니다. 내 예상 수령액과 납부 전략을 지금 확인하세요.</p>
 
-<h2>📊 2026년 국민연금 보험료율</h2>
+<h2>📊 2027년 국민연금 보험료율</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-4 border border-primary/10">
 <table class="w-full text-sm border-collapse">
 <tr class="bg-primary/10"><th class="p-2 text-left">구분</th><th class="p-2 text-right">근로자 부담</th><th class="p-2 text-right">사업주 부담</th><th class="p-2 text-right">합계</th></tr>
-<tr class="border-b"><td class="p-2">직장가입자</td><td class="p-2 text-right font-bold">4.75%</td><td class="p-2 text-right">4.75%</td><td class="p-2 text-right">9.5%</td></tr>
-<tr><td class="p-2">지역가입자</td><td class="p-2 text-right font-bold">9.5% (전액 본인)</td><td class="p-2 text-right">-</td><td class="p-2 text-right">9.5%</td></tr>
+<tr class="border-b"><td class="p-2">직장가입자</td><td class="p-2 text-right font-bold">5%</td><td class="p-2 text-right">5%</td><td class="p-2 text-right">10%</td></tr>
+<tr><td class="p-2">지역가입자</td><td class="p-2 text-right font-bold">10% (전액 본인)</td><td class="p-2 text-right">-</td><td class="p-2 text-right">10%</td></tr>
 </table>
 <p class="text-sm text-muted-foreground mt-2">※ 기준소득월액: 하한 41만원 ~ 상한 659만원 (2026.7~2027.6 적용). 이 범위 밖은 적용 안 됨.</p>
 </div>
@@ -286,7 +286,7 @@ export const hotKeywordsGuides = [
 <h3 class="text-lg font-bold mt-4">1. 임의가입 (전업주부·학생·무직자)</h3>
 <p>소득이 없어도 자발적으로 국민연금에 가입하여 납부할 수 있습니다.</p>
 <ul>
-<li>최소 보험료는 2026년 월 96,230원(중위수 기준소득 1,013,000원 × 9.5%, 전액 본인 부담)</li>
+<li>최소 보험료는 2027년 3월까지 월 101,300원(중위수 기준소득 1,013,000원 × 10%, 본인 부담)</li>
 <li>10년 이상 납부해야 노령연금 수령 자격 발생</li>
 </ul>
 
@@ -346,12 +346,12 @@ export const hotKeywordsGuides = [
 <li><strong>대체 제도:</strong> 2026년 6월 22일 출시된 청년미래적금(2차 모집 2026년 10월 마감)과 아래의 중소기업 취업 청년 소득세 감면을 확인하세요. 청년도약계좌 신규 가입은 끝났고, 기존 가입자가 갈아타려면 미래적금 계좌를 먼저 개설한 뒤 도약계좌를 해지해야 합니다</li>
 </ul>
 
-<h2>💸 중소기업 취업 청년 소득세 감면 — 5년간 최대 90%</h2>
+<h2>💸 중소기업 취업 청년 소득세 감면 — 5~10년간 90%</h2>
 <ul>
 <li><strong>대상:</strong> 만 15~34세 (군 복무 기간 차감, 최대 40세), 중소기업 취업자</li>
 <li><strong>감면율:</strong> 소득세의 90%, 연간 200만원 한도</li>
 <li><strong>신청:</strong> 취업한 중소기업에 '소득세 감면 신청서' 제출</li>
-<li><strong>중요:</strong> 이직 시 새 직장에 재신청 필수. 5년 한도는 누적 적용</li>
+<li><strong>중요:</strong> 이직 시 새 직장에 재신청 필수. 감면 기간은 누적</li>
 <li><strong>놓쳤다면:</strong> 5년 내 경정청구로 소급 적용 가능</li>
 </ul>
 
@@ -437,35 +437,35 @@ export const hotKeywordsGuides = [
  {
   slug: "four-major-insurance-complete",
   title: "4대 보험 완벽 가이드 — 직장인이 내는 건강·연금·고용·산재보험",
-  description: "2026년 4대 보험(건강보험, 국민연금, 고용보험, 산재보험) 보험료율과 계산법, 회사·근로자 부담 비율, 퇴직 후 변화, 피부양자 조건까지 한 번에 이해.",
+  description: "2027년 4대 보험(건강보험, 국민연금, 고용보험, 산재보험) 보험료율과 계산법, 회사·근로자 부담 비율, 퇴직 후 변화, 피부양자 조건까지 한 번에 이해.",
   category: "기초",
-  tags: ["4대보험", "건강보험", "국민연금", "고용보험", "산재보험", "2026"],
+  tags: ["4대보험", "건강보험", "국민연금", "고용보험", "산재보험", "2027"],
   level: "초급" as const,
   publishedDate: "2026-05-16",
   views: 0,
   content: `
-<p class="lead">직장인이라면 매달 급여에서 4대 보험이 빠져나갑니다. 2026년 기준 근로자 부담 총액은 월 급여의 약 <strong>9.7%</strong>입니다. 내가 정확히 얼마나, 왜 내는지 알아야 제대로 활용할 수 있습니다.</p>
+<p class="lead">직장인이라면 매달 급여에서 4대 보험이 빠져나갑니다. 2027년 기준 근로자 부담 총액은 월 급여의 약 <strong>10%</strong>입니다. 내가 정확히 얼마나, 왜 내는지 알아야 제대로 활용할 수 있습니다.</p>
 
-<h2>📊 2026년 4대 보험 보험료율 한눈에 보기</h2>
+<h2>📊 2027년 4대 보험 보험료율 한눈에 보기</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-4 border border-primary/10">
 <table class="w-full text-sm border-collapse">
 <tr class="bg-primary/10"><th class="p-2 text-left">보험 종류</th><th class="p-2 text-right">근로자 부담</th><th class="p-2 text-right">사용자 부담</th><th class="p-2 text-right">합계</th></tr>
-<tr class="border-b"><td class="p-2">국민연금</td><td class="p-2 text-right font-bold">4.75%</td><td class="p-2 text-right">4.75%</td><td class="p-2 text-right">9.5%</td></tr>
+<tr class="border-b"><td class="p-2">국민연금</td><td class="p-2 text-right font-bold">5%</td><td class="p-2 text-right">5%</td><td class="p-2 text-right">10%</td></tr>
 <tr class="border-b"><td class="p-2">건강보험</td><td class="p-2 text-right font-bold">3.595%</td><td class="p-2 text-right">3.595%</td><td class="p-2 text-right">7.19%</td></tr>
-<tr class="border-b"><td class="p-2">장기요양보험</td><td class="p-2 text-right font-bold">0.472%</td><td class="p-2 text-right">0.472%</td><td class="p-2 text-right">0.945%</td></tr>
+<tr class="border-b"><td class="p-2">장기요양보험</td><td class="p-2 text-right font-bold">0.500%</td><td class="p-2 text-right">0.500%</td><td class="p-2 text-right">0.999%</td></tr>
 <tr class="border-b"><td class="p-2">고용보험 (실업급여분)</td><td class="p-2 text-right font-bold">0.9%</td><td class="p-2 text-right">0.9%</td><td class="p-2 text-right">1.8%</td></tr>
 <tr><td class="p-2">산재보험</td><td class="p-2 text-right font-bold text-green-600">0% (없음)</td><td class="p-2 text-right">업종별 다름</td><td class="p-2 text-right">업종별</td></tr>
 </table>
-<p class="mt-3 font-bold">근로자 총 부담: 약 9.7% (국민연금 4.75% + 건강·장기요양 약 4.07% + 고용보험 0.9%)</p>
+<p class="mt-3 font-bold">근로자 총 부담: 약 10% (국민연금 5% + 건강·장기요양 약 4.09% + 고용보험 0.9%)</p>
 </div>
 
 <h2>💰 월급별 4대 보험 실제 공제액 예시</h2>
 <table class="w-full text-sm border-collapse mt-4">
 <tr class="bg-primary/10"><th class="p-2 text-left">월급 (세전)</th><th class="p-2 text-right">국민연금</th><th class="p-2 text-right">건강·장기요양</th><th class="p-2 text-right">고용보험</th><th class="p-2 text-right">합계</th></tr>
-<tr class="border-b"><td class="p-2">200만원</td><td class="p-2 text-right">9.5만원</td><td class="p-2 text-right">8.1만원</td><td class="p-2 text-right">1.8만원</td><td class="p-2 text-right font-bold">19.4만원</td></tr>
-<tr class="border-b"><td class="p-2">300만원</td><td class="p-2 text-right">14.3만원</td><td class="p-2 text-right">12.2만원</td><td class="p-2 text-right">2.7만원</td><td class="p-2 text-right font-bold">29.2만원</td></tr>
-<tr class="border-b"><td class="p-2">400만원</td><td class="p-2 text-right">19만원</td><td class="p-2 text-right">16.3만원</td><td class="p-2 text-right">3.6만원</td><td class="p-2 text-right font-bold">38.9만원</td></tr>
-<tr><td class="p-2">500만원</td><td class="p-2 text-right">23.8만원</td><td class="p-2 text-right">20.4만원</td><td class="p-2 text-right">4.5만원</td><td class="p-2 text-right font-bold">48.6만원</td></tr>
+<tr class="border-b"><td class="p-2">200만원</td><td class="p-2 text-right">10만원</td><td class="p-2 text-right">8.2만원</td><td class="p-2 text-right">1.8만원</td><td class="p-2 text-right font-bold">20만원</td></tr>
+<tr class="border-b"><td class="p-2">300만원</td><td class="p-2 text-right">15만원</td><td class="p-2 text-right">12.3만원</td><td class="p-2 text-right">2.7만원</td><td class="p-2 text-right font-bold">30만원</td></tr>
+<tr class="border-b"><td class="p-2">400만원</td><td class="p-2 text-right">20만원</td><td class="p-2 text-right">16.4만원</td><td class="p-2 text-right">3.6만원</td><td class="p-2 text-right font-bold">40만원</td></tr>
+<tr><td class="p-2">500만원</td><td class="p-2 text-right">25만원</td><td class="p-2 text-right">20.5만원</td><td class="p-2 text-right">4.5만원</td><td class="p-2 text-right font-bold">50만원</td></tr>
 </table>
 
 <h2>🏥 건강보험 피부양자 자격 조건</h2>
@@ -566,7 +566,7 @@ export const hotKeywordsGuides = [
   publishedDate: "2026-05-16", modifiedDate: "2026-10-03",
   views: 0,
   content: `
-<p class="lead">건강보험은 대한민국 국민이라면 누구나 가입해야 하는 의무 보험입니다. 2026년 건강보험료율은 7.19%이며, 직장가입자와 지역가입자의 계산 방식이 완전히 다릅니다. 나에게 유리한 가입 방식과 절세 방법을 알아보겠습니다.</p>
+<p class="lead">건강보험은 대한민국 국민이라면 누구나 가입해야 하는 의무 보험입니다. 2027년 건강보험료율은 7.19%이며, 직장가입자와 지역가입자의 계산 방식이 완전히 다릅니다. 나에게 유리한 가입 방식과 절세 방법을 알아보겠습니다.</p>
 
 <h2>📊 직장가입자 vs 지역가입자 보험료 차이</h2>
 <table class="w-full text-sm border-collapse mt-4">

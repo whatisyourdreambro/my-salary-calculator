@@ -28,22 +28,22 @@ const earnedIncomeCredit = `
 
 const fourMajorInsurance = `
 <p class="lead">Read a Korean payslip as separate lines: gross salary, social insurance, national income tax and local income tax. The four insurance systems have different coverage rules; a foreign employee should not assume that every rate applies automatically.</p>
-<h2>2026 workplace rates at a glance</h2>
+<h2>2027 workplace rates at a glance</h2>
 <div class="overflow-x-auto"><table class="w-full text-sm border border-border"><thead><tr><th scope="col" class="p-3 text-left">Insurance</th><th scope="col" class="p-3 text-left">Employee share</th><th scope="col" class="p-3 text-left">What to check</th></tr></thead><tbody>
-<tr><td class="p-3">National Pension</td><td class="p-3">4.75% of the applicable standard monthly income</td><td class="p-3">Coverage, caps and social-security agreement</td></tr>
+<tr><td class="p-3">National Pension</td><td class="p-3">5.0% of the applicable standard monthly income</td><td class="p-3">Coverage, caps and social-security agreement</td></tr>
 <tr><td class="p-3">Health Insurance</td><td class="p-3">3.595% of remuneration basis</td><td class="p-3">Registered remuneration and separate non-salary assessments</td></tr>
-<tr><td class="p-3">Long-term Care</td><td class="p-3">13.14% of health-insurance premium</td><td class="p-3">About 0.472% of remuneration for a covered employee; rounding and exemptions matter</td></tr>
+<tr><td class="p-3">Long-term Care</td><td class="p-3">13.90% of health-insurance premium</td><td class="p-3">About 0.500% of remuneration for a covered employee; rounding and exemptions matter</td></tr>
 <tr><td class="p-3">Employment Insurance</td><td class="p-3">0.9% where applicable</td><td class="p-3">Visa, coverage and benefits eligibility</td></tr>
 <tr><td class="p-3">Industrial Accident Insurance</td><td class="p-3">No employee premium</td><td class="p-3">Employer-funded; industry rates vary</td></tr>
 </tbody></table></div>
-<p>Adding the uncapped employee percentages gives roughly 9.7%, but that is not a universal payroll deduction. Each scheme has its own base, coverage and rounding. Income tax is additional and is not part of that sum.</p>
+<p>Adding the uncapped employee percentages gives roughly 10%, but that is not a universal payroll deduction. Each scheme has its own base, coverage and rounding. Income tax is additional and is not part of that sum.</p>
 <h2>Questions to ask before your first payslip</h2>
 <ul><li>Which schemes cover my employment and nationality or visa category?</li><li>Does a social-security agreement or certificate change pension coverage?</li><li>Which pay items and monthly caps are used for each premium?</li><li>Are national and local income tax shown separately from insurance?</li></ul>
 <p>National Pension provides old-age, disability and survivor benefits subject to conditions; the old-age commencement age depends on birth year. Health insurance covers eligible treatment with patient payments and exclusions. Employment insurance benefits require their own contribution and claim conditions. Industrial accident cover concerns work-related injury or illness.</p>
 <h2>When you leave a job</h2>
 <p>Ask for your workplace-coverage end date, dependent-coverage options and the first regional health-insurance bill. Qualifying former employees can compare voluntary continuation with regional premiums. The application deadline is tied to the first regional bill's payment due date plus two months, not simply the resignation date. See the detailed guide before choosing.</p>
 <h2>Official references and related help</h2>
-<ul><li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0095M0.do">NPS 2026 contribution-rate explanation (Korean)</a></li><li><a href="https://mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=379625&amp;mid=a10605040000">MOHW 2026 health rate decision (Korean)</a></li><li><a href="https://mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=379715&amp;mid=a10605040000">MOHW 2026 long-term-care rate decision (Korean)</a></li><li><a href="https://www.nps.or.kr/eng/main.do">National Pension Service (English)</a> — coverage and agreements.</li><li><a href="https://www.nhis.or.kr/english/index.do">NHIS (English)</a> — membership and premium enquiries.</li><li><a href="/en/guides/health-insurance-2026-guide">Health insurance after leaving employment</a></li><li><a href="/en/flat-tax">Compare income-tax methods separately</a></li><li><a href="/en#calculator">Korea take-home salary estimate (English; standard coverage assumptions)</a></li></ul>
+<ul><li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0095M0.do">NPS contribution-rate explanation (Korean)</a></li><li><a href="https://mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=379625&amp;mid=a10605040000">MOHW 2026 health rate decision (Korean)</a></li><li><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1492396&amp;mid=a10503010100">MOHW 2027 long-term-care rate decision (Korean)</a></li><li><a href="https://www.nps.or.kr/eng/main.do">National Pension Service (English)</a> — coverage and agreements.</li><li><a href="https://www.nhis.or.kr/english/index.do">NHIS (English)</a> — membership and premium enquiries.</li><li><a href="/en/guides/health-insurance-2026-guide">Health insurance after leaving employment</a></li><li><a href="/en/flat-tax">Compare income-tax methods separately</a></li><li><a href="/en#calculator">Korea take-home salary estimate (English; standard coverage assumptions)</a></li></ul>
 `;
 
 const yearEndTaxDeductions = `
@@ -71,7 +71,7 @@ const yearEndTaxDeductions = `
 const healthInsuranceGuide = `
 <p class="lead">A health-insurance bill is an assessment of membership and income information, not simply a fixed share of every resident's salary. Foreign residents should confirm their membership category and any exceptions with NHIS.</p>
 <h2>Workplace, regional or dependent?</h2>
-<p>For covered workplace employees in 2026, the remuneration-based health rate is 7.19% split between employee and employer: 3.595% each. Long-term care is separate, at 13.14% of health premium. Extra income and special membership conditions can affect the actual assessment.</p>
+<p>For covered workplace employees in 2027, the remuneration-based health rate is 7.19% split between employee and employer: 3.595% each. Long-term care is separate, at 13.90% of health premium. Extra income and special membership conditions can affect the actual assessment.</p>
 <p>Regional premiums use applicable income and property rules. Vehicle-based regional premiums were abolished from February 2024, so a calculation that still adds a car-value premium is outdated. A regional bill can be higher or lower than workplace contributions; compare the actual assessments.</p>
 <p>Dependent status requires relationship, income, business-income, property and sometimes residence conditions. Property tests use the prescribed tax-assessment basis, not an informal home sale price. Ask NHIS to check your documents rather than relying on a single headline income threshold.</p>
 <h2>Leaving employment: check the first bill</h2>
@@ -120,9 +120,9 @@ export const hotKeywordsGuidesEn: Guide[] = [
   },
   {
     slug: "four-major-insurance-complete",
-    title: "Korea's Four Major Insurances Explained — 2026 Rates and Coverage",
+    title: "Korea's Four Major Insurances Explained — 2027 Rates and Coverage",
     description:
-      "National Pension, Health, Employment, and Industrial Accident insurance — 2026 contribution rates, coverage, and what changes when you leave employment.",
+      "National Pension, Health, Employment, and Industrial Accident insurance — 2027 contribution rates, coverage, and what changes when you leave employment.",
     category: "Tax",
     tags: ["Four Major Insurances", "Korea Social Insurance", "Health", "Pension"],
     level: "Beginner",
