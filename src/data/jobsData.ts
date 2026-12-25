@@ -794,7 +794,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: [],
     relatedCalcSlugs: ["income-tax-bracket-sim", "earned-income-tax-quick"],
     faqs: [
-      { q: "대학교수 연봉은 얼마인가요?", a: "조교수 초봉은 연 5,500~8,000만원, 부교수는 7,000~1억원, 정교수는 9,000만~1억5,000만원 수준입니다. 국립대와 사립대, 학교 규모에 따라 편차가 큽니다." },
+      { q: "대학교수 연봉은 얼마인가요?", a: "조교수 초봉은 연 5,500~8,000만원, 부교수는 7,000만~1억, 정교수는 9,000만~1억5,000만원 수준입니다. 국립대와 사립대, 학교 규모에 따라 편차가 큽니다." },
       { q: "대학교수가 되려면 어떻게 해야 하나요?", a: "일반적으로 박사학위 취득 → 포스닥/연구원 → 조교수 공채 순서입니다. SCI 논문 실적과 연구비(과제) 수주 능력이 중요합니다." },
     ],
     keywords: ["대학교수 연봉", "교수 월급", "교수 평균 연봉", "조교수 연봉", "부교수 연봉", "정교수 연봉"],
@@ -889,7 +889,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: ["naver", "kakao", "coupang", "krafton"],
     relatedCalcSlugs: ["earned-income-tax-quick", "stock-capital-gains-quick"],
     faqs: [
-      { q: "백엔드 개발자 연봉은 얼마인가요?", a: "신입 백엔드 개발자 연봉은 4,000~5,500만원이며, 경력 5년 이상은 7,000~1억원, 아키텍처·테크리드급은 1억원 이상입니다." },
+      { q: "백엔드 개발자 연봉은 얼마인가요?", a: "신입 백엔드 개발자 연봉은 4,000~5,500만원이며, 경력 5년 이상은 7,000만~1억, 아키텍처·테크리드급은 1억원 이상입니다." },
     ],
     keywords: ["백엔드 개발자 연봉", "백엔드 연봉", "서버 개발자 연봉", "Java 개발자 연봉", "Python 개발자 연봉"],
     officialStats: {
@@ -1068,7 +1068,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: ["mirae-asset", "korea-investment", "samsung-securities"],
     relatedCalcSlugs: ["income-tax-bracket-sim", "earned-income-tax-quick", "dividend-tax-quick"],
     faqs: [
-      { q: "투자은행원 연봉은 얼마인가요?", a: "IB 신입 애널리스트 연봉은 7,000~1억원이며, 성과 보너스 포함 시 1.5억~2억원까지 가능합니다. 5년 이상 경력 VP급은 2억~5억원, 파트너(MD)급은 10억원 이상도 있습니다." },
+      { q: "투자은행원 연봉은 얼마인가요?", a: "IB 신입 애널리스트 연봉은 7,000만~1억이며, 성과 보너스 포함 시 1.5억~2억원까지 가능합니다. 5년 이상 경력 VP급은 2억~5억원, 파트너(MD)급은 10억원 이상도 있습니다." },
     ],
     keywords: ["투자은행원 연봉", "IB 연봉", "투자은행 연봉", "금융권 연봉", "증권사 IB 연봉"],
     officialStats: {
@@ -1401,7 +1401,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: ["kepco", "samsung-electronics", "lgelectronics"],
     relatedCalcSlugs: ["overtime-pay-quick"],
     faqs: [
-      { q: "전기 엔지니어 연봉은 얼마인가요?", a: "신입 전기 엔지니어 연봉은 3,800~5,200만원이며, 전기기사·전기공사기사 자격증 보유 시 우대됩니다. 경력 10년 이상은 6,500~1억원 수준입니다." },
+      { q: "전기 엔지니어 연봉은 얼마인가요?", a: "신입 전기 엔지니어 연봉은 3,800~5,200만원이며, 전기기사·전기공사기사 자격증 보유 시 우대됩니다. 경력 10년 이상은 6,500만~1억 수준입니다." },
     ],
     keywords: ["전기 엔지니어 연봉", "전기공학 연봉", "전기기사 연봉", "전기 기술자 연봉"],
     officialStats: {
@@ -1461,7 +1461,7 @@ export const jobsData: JobProfile[] = [
     relatedCompanyIds: ["lg-chem", "lotte-chemical"],
     relatedCalcSlugs: ["overtime-pay-quick"],
     faqs: [
-      { q: "화학 엔지니어 연봉은 얼마인가요?", a: "신입 화학 엔지니어 연봉은 3,800~5,200만원이며, LG화학·롯데케미칼 등 대기업은 4,500만원 이상입니다. 경력 10년 이상은 7,000~1억원 수준입니다." },
+      { q: "화학 엔지니어 연봉은 얼마인가요?", a: "신입 화학 엔지니어 연봉은 3,800~5,200만원이며, LG화학·롯데케미칼 등 대기업은 4,500만원 이상입니다. 경력 10년 이상은 7,000만~1억 수준입니다." },
     ],
     keywords: ["화학 엔지니어 연봉", "화학공학 연봉", "석유화학 연봉", "배터리 엔지니어 연봉"],
     officialStats: {

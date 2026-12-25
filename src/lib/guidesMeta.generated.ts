@@ -1067,7 +1067,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2829
+  "contentChars": 2827
  },
  {
   "slug": "isa-vs-pension-savings",
@@ -1206,7 +1206,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-22",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2630
+  "contentChars": 2628
  },
  {
   "slug": "foreign-company-korea-2026",
@@ -1241,7 +1241,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2134
+  "contentChars": 2132
  },
  {
   "slug": "industry-best-jobs-2026",
