@@ -198,6 +198,7 @@ describe("세액공제 항목 — 법정 금액만큼 결정세액이 준다 (�
 
   it("교육비: 취학 전·초중고 1명당 300만, 대학생 900만, 본인 한도 없음 (소득세법 §59의4③)", () => {
     const rate = EDUCATION_CREDIT_2026.RATE;
+    expect(rate).toBe(0.15);
     expect(drop({ educationChildSchool: 5_000_000, educationChildSchoolCount: 1 })).toBe(3_000_000 * rate);
     expect(drop({ educationChildSchool: 5_000_000, educationChildSchoolCount: 2 })).toBe(5_000_000 * rate);
     // 인원 미입력·0 이어도 지출이 있으면 1명 한도
@@ -301,7 +302,8 @@ describe("대조 — 위젯·맞벌이 계산기와 같은 입력이면 같은 �
     );
     expect(high.nationalPension).toBe(3_693_600);
     expect(high.healthInsurance).toBe(deriveAnnualHealthPremium(200_000_000));
-    expect(high.employmentInsurance).toBe(Math.round(200_000_000 * INSURANCE_RATES_2026.EMPLOYMENT_INSURANCE));
+    expect(high.healthInsurance).toBe(8_134_766); // 건강 2억 × 3.595% = 719만 + 장기요양 그 13.14% = 944,766
+    expect(high.employmentInsurance).toBe(1_800_000); // 2억 × 0.9%
   });
 
   it("/widget/year-end-tax 결정세액 그리드 = calculateYearEndTax (1,200만~2억, 10만원 간격 전 칸)", async () => {
@@ -388,6 +390,7 @@ describe("B24 엔진 — 새 입력이 전형값에서 법정 금액만큼 결�
     expect(drop({ housingSubscription: 3_000_000 }, plain(70_000_000))).toBe(180_000); // 경계 포함
     expect(drop({ housingSubscription: 3_000_000 }, plain(70_000_001))).toBe(0);
     expect(drop({ housingSubscription: 3_000_000 }, plain(80_000_000))).toBe(0);
+    expect(drop({ housingSubscription: 3_000_000 }, plain(100_000_000))).toBe(0);
     // 음수 입력은 공제 0 (종전 리터럴 식은 음수 공제로 세금을 늘렸다)
     expect(drop({ housingSubscription: -1_000_000 })).toBe(0);
   });
