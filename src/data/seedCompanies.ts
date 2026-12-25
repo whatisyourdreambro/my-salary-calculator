@@ -407,9 +407,11 @@ export const seedCompanies: CompanyProfile[] = [
  incentive: { target: 30, max: 60, avgAmount: 45000000 },
  stock: { type: "RSU", amount: 80000000, vesting: "3 years" },
  },
+ // 임원: 합계 5억3,900만원은 2025년 사업보고서 미등기임원 1인평균(DART 2026-03) — 아래 careerLevels 와 같은 값(2026-12-25, 종전 4억5,000만원은 근거 없음).
+ // 기본급 3억원은 추정이고 나머지를 성과급 칸에 둔다.
  executive: {
  base: 300000000,
- incentive: { target: 50, max: 100, avgAmount: 150000000 },
+ incentive: { target: 50, max: 100, avgAmount: 239000000 },
  },
  },
  // 직급별 연봉 — 사업보고서 공시(2025)·잡코리아 집계 초봉 보도·데이터뉴스(임원) 기반. 추정 창작 금지.
@@ -461,7 +463,7 @@ export const seedCompanies: CompanyProfile[] = [
  { category: "financial", title: "스톡그랜트", description: "자사주 지급, 2025년 종료", value: 0 },
  { category: "lifestyle", title: "커넥티드 워크", description: "원격 근무 지원금 (월 15만원)", value: 1800000 },
  ],
- lastUpdated: "2026-08-15",
+ lastUpdated: "2026-12-25",
  },
  // 4. Kakao
  {
@@ -485,7 +487,9 @@ export const seedCompanies: CompanyProfile[] = [
  junior: { base: 65000000, incentive: { target: 15, max: 30, avgAmount: 10000000 }, stock: { type: "RSU", amount: 15000000, vesting: "4 years" } },
  senior: { base: 90000000, incentive: { target: 20, max: 40, avgAmount: 18000000 }, stock: { type: "RSU", amount: 30000000, vesting: "4 years" } },
  lead: { base: 130000000, incentive: { target: 25, max: 50, avgAmount: 30000000 }, stock: { type: "RSU", amount: 50000000, vesting: "4 years" } },
- executive: { base: 250000000, incentive: { target: 50, max: 100, avgAmount: 100000000 }, stock: { type: "RSU", amount: 100000000, vesting: "4 years" } },
+ // 임원: 합계 4억3,700만원은 2025년 사업보고서 미등기임원 53명 1인평균(주식으로 받은 보수 포함) — 아래 careerLevels 와 같은 값(2026-12-25, 종전 3억5,000만원과 RSU 1억원은 근거 없음).
+ // 기본급 2억5,000만원은 추정이고 나머지를 성과급 칸에 둔다.
+ executive: { base: 250000000, incentive: { target: 50, max: 100, avgAmount: 187000000 } },
  },
  // 직급별 연봉 — 2025년 사업보고서 공시(새턴경제 2026-06)·머니투데이 2025-03 기반. 추정 창작 금지.
  // 신입 초봉은 비공시·개별 협상제이고 채용 플랫폼 추정치는 공시 평균과 괴리가 커 수치 미기재
@@ -533,7 +537,7 @@ export const seedCompanies: CompanyProfile[] = [
  pros: ["자유로운 연차 사용", "3년마다 돌아오는 안식휴가", "수평적인 소통 문화"],
  cons: ["잦은 조직 개편", "부서바부서(케바케) 심함"],
  },
- lastUpdated: "2026-08-15",
+ lastUpdated: "2026-12-25",
  },
  // 5. Coupang
  {
