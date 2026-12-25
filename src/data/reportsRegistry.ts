@@ -27,14 +27,16 @@ const laterIsoDate = (a: string, b: string) => (a >= b ? a : b);
 // dartReportStats는 이미 이 파일이 import하는 dartReport(서버 전용)에서 오므로 클라 번들 노출 증가 없음.
 // bonus 리포트는 bonusData에 검증일 필드가 없어 수동 유지 (필드 신설은 L13b와 함께).
 // 2026-09-25: 순위 제외 기준 강화(두 집계 방식 괴리 30%→10%, 승인 A19) — 순위·회사 수가 바뀐 실질 변경
-const LISTED_AVG_SALARY_MANUAL_UPDATED = "2026-09-25";
+// 2026-12-25: 직원 수가 두 배로 세어지던 공시 17곳을 바로잡아 가중 평균·업종 순위 값이 바뀌었다
+const LISTED_AVG_SALARY_MANUAL_UPDATED = "2026-12-25";
 
 // 업종별 신입 초봉 리포트의 '공시 연봉 교차 검증' 표는 회사 disclosed(수기 + DART 주입)를 그대로
 // 읽는다 → DART 주입 카드 값이 바뀌면(DART_INJECTION_DATE, COMP-13: 카드 내용 변경일) 표가 조용히
 // 바뀐다. updatedDate 를 수기값과 주입 변경일의 max()로 파생 (2026-09-25 리뷰 정정 — A19 로
 // 토스 9,400→11,400·HD한국조선해양 12,800→13,100만원 등 표 값이 바뀜). 수기 disclosed 를 고치면
 // ENTRY_SALARY_MANUAL_UPDATED 도 함께 올린다.
-const ENTRY_SALARY_MANUAL_UPDATED = "2026-08-25";
+// 2026-12-25: 회사 직급별 연봉표를 공시·보도로 바로잡아 업종 평균과 표의 회사가 바뀌었다
+const ENTRY_SALARY_MANUAL_UPDATED = "2026-12-25";
 
 export interface ReportMeta {
   /** ASCII URL 슬러그 — /insights/<slug> */
@@ -70,9 +72,8 @@ export const reportsRegistry: ReportMeta[] = [
     publishedDate: "2026-08-23",
     // 2026-11-18 R4 BONUS1(RL-16 핸드오프, N2-app-data-pages-01 6단계): 이 리포트 표의 행이 바뀐 실제 수정일(KST)로 올리고 sitemapDate 는 지웠다 —
     // 삼성SDI 전자재료 행 연도, LG엔솔 두 행 연도·note, SK하이닉스 PI note 지급일, LG화학 행 출처. 화면 '최종 갱신' 칩은 광고 위라 R4 측정 게시에서 실측.
-    updatedDate: "2026-11-18",
-    // 2026-12-25: 삼성전자·삼성디스플레이 TAI 와 카카오 행이 바뀌었다. 화면 칩은 광고 위라 그대로 두고 사이트맵·RSS 날짜만 올린다.
-    sitemapDate: "2026-12-25",
+    // 2026-12-25: 삼성전자·삼성디스플레이 TAI 와 카카오 행이 바뀌었다. 화면 칩은 광고 위라 이 게시의 폭 측정에 넣는다.
+    updatedDate: "2026-12-25",
     keywords: [
       "성과급 지급률",
       "대기업 성과급",

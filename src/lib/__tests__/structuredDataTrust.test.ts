@@ -139,9 +139,9 @@ describe("정적 페이지 JSON-LD 앱 날짜 = 사이트맵 lastmod (G3 단일 
     expect(() => staticRouteLastModified("/no-such-route")).toThrow(/사이트맵 정적 라우트가 아님/);
   });
 
-  it("홈 날짜는 사이트맵 홈 lastmod(2026-10-19 한국 자정)이고 STATIC_LAST_MODIFIED(7/16)가 아니다", () => {
-    expect(single["/"]).toBe("2026-10-18T15:00:00.000Z");
-    expect(toKstIsoDateTime(staticRouteLastModified("/"))).toBe("2026-10-19T00:00:00+09:00");
+  it("홈 날짜는 사이트맵 홈 lastmod(2026-12-25 한국 자정)이고 STATIC_LAST_MODIFIED(7/16)가 아니다", () => {
+    expect(single["/"]).toBe("2026-12-24T15:00:00.000Z");
+    expect(toKstIsoDateTime(staticRouteLastModified("/"))).toBe("2026-12-25T00:00:00+09:00");
     expect(staticRouteLastModified("/").getTime()).not.toBe(STATIC_LAST_MODIFIED.getTime());
   });
 
@@ -197,7 +197,7 @@ describe("정적 페이지 JSON-LD 앱 날짜 = 사이트맵 lastmod (G3 단일 
         }
       }
     }
-    // /calc/offer-compare 의 "2026-11-01" 같은 남은 문자열도 사이트맵과 같은 날이다(바꾸지 않은 이유: 어긋나지 않음)
-    expect(literal).toBeGreaterThanOrEqual(1);
+    // 마지막 문자열이던 /calc/offer-compare 도 staticRouteLastModified 로 바꿨다(2026-12-25) — 손으로 적은 날짜는 이제 없다
+    expect(literal).toBe(0);
   });
 });

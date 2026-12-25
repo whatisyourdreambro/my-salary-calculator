@@ -549,8 +549,9 @@ describe("대상 회사 페이지 수정일 승격 — sitemap lastmod · RSS pu
 
   it("salary·disclosed 없는 부분 객체는 대상이 아니다 (종전 규칙 그대로)", () => {
     expect(companyPageModified({}, LIVE).toISOString()).toBe(COMPANY_FAQ_REVIEW_DATE.toISOString());
-    expect(companyPageModified({ lastUpdated: "2026-09-25" }, LIVE).toISOString().slice(0, 10)).toBe(
-      "2026-09-25"
+    // 검수일(COMPANY_FAQ_REVIEW_DATE)보다 늦은 자료일이면 자료일을 쓴다
+    expect(companyPageModified({ lastUpdated: "2027-02-01" }, LIVE).toISOString().slice(0, 10)).toBe(
+      "2027-02-01"
     );
   });
 

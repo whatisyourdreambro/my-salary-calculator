@@ -14,12 +14,16 @@ import { getCalculatorBySlug } from "@/lib/simpleCalculators";
 import { LTV_NO_HOME, MORTGAGE_CAP_TIERS } from "@/lib/bonusHome/loanRules";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { GUIDE_SITEMAP_ONLY_REVISED, RL08_EDIT_DAY, getGuideSitemapDate } from "@/lib/guideSitemapDates";
+import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 
 const guide = (slug: string) => {
   const g = koGuides.find((x) => x.slug === slug);
   if (!g) throw new Error(`no guide ${slug}`);
   return g;
 };
+
+/** 2026-12-25 전체 점검에서 다시 고친 글은 사이트맵·RSS 날짜가 그날이다(guideReview20261225.ts). 화면 날짜는 바뀌지 않는다. */
+const sitemapDayOf = (slug: string, day: string) => (GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
 
 describe("상가·오피스텔 양도세 — 장기보유공제 20%, 약 1.46억 (522f2fab2·cb6845365·170f75eeb)", () => {
   const g = guide("commercial-office-capital-gains-2026");
@@ -155,7 +159,7 @@ describe("에너지바우처 2026 — 공식 금액·기간·대상 (8b46a5e36·
   it("수정 칩 숫자는 운영 값 2026-10-03 그대로이고 사이트맵 날짜만 실제 수정일이다", () => {
     expect(g.modifiedDate).toBe("2026-10-03");
     expect(getGuideContentDate(g)).toBe("2026-10-03");
-    expect(getGuideSitemapDate(g)).toBe(RL08_EDIT_DAY);
+    expect(getGuideSitemapDate(g)).toBe(sitemapDayOf("energy-voucher-2026", RL08_EDIT_DAY));
   });
 });
 
@@ -187,7 +191,7 @@ describe("RL-08 날짜 — 화면 칩은 새로 생기거나 바뀌지 않고, �
     ]) {
       const g = guide(slug);
       expect(GUIDE_SITEMAP_ONLY_REVISED[slug], slug).toBe(RL08_EDIT_DAY);
-      expect(getGuideSitemapDate(g), slug).toBe(RL08_EDIT_DAY);
+      expect(getGuideSitemapDate(g), slug).toBe(sitemapDayOf(slug, RL08_EDIT_DAY));
       expect(g.modifiedDate, slug).toBeUndefined();
       expect(getGuideContentDate(g), slug).toBe(g.publishedDate);
     }

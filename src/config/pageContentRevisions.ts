@@ -31,11 +31,9 @@ export const PAGE_LINK_REVIEW_PATHS: ReadonlySet<string> = new Set([
 // displayed dates, so those dates are not their last real revision. Removed: /chuseok-bonus-2026
 // (2026-11-03 R1 re-land ledger: its collapsed FAQ[0] source became the 2026 KEF survey, a substantive
 // revision, so the visible, OG, Article and sitemap dates are all 2026-11-03).
-export const PAGE_VISIBLE_REVISION_DATES: Readonly<Record<string, string>> = {
-  '/health-insurance-2026': '2026-10-04',
-  '/basic-pension-2026': '2026-08-15',
-  '/civil-servant-pay-2027': '2026-09-25',
-};
+// Removed 2026-12-25: /health-insurance-2026, /basic-pension-2026 and /civil-servant-pay-2027 — their text was
+// revised on that day (revisedPages20261225.ts), so all of their dates are 2026-12-25 again. The table is empty now.
+export const PAGE_VISIBLE_REVISION_DATES: Readonly<Record<string, string>> = {};
 
 // Only these pages received factual pension/tax corrections on October 23.
 // Storage, routing and measurement changes do not refresh unrelated articles.

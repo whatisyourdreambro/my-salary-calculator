@@ -36,8 +36,6 @@ const BY_PREFIX: Readonly<Record<string, string>> = {
     simulator`,
   '/en/': `
     flat-tax help season`,
-  '/en/guides/': `
-    earned-income-credit-2026 year-end-tax-deductions-guide`,
   '/en/tools/': `
     salary-raise`,
   '/fun/': `

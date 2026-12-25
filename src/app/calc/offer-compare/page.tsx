@@ -8,6 +8,7 @@
 //   FAQ 의 "2026년 3월 1일 지급분부터"와 자녀 나이 문장을 확인한다. 홈의 TaxLogic.ts 모델(소득세 = 근로소득 간이세액표,
 //   2026-09-25 A17 전환)을 공유한다.
 
+import { staticRouteLastModified } from "@/app/sitemap";
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { buildToolMetadata } from "@/lib/seo";
@@ -104,7 +105,7 @@ export default function OfferComparePage() {
             description:
               "오퍼 최대 10개를 동일 조건으로 비교하고 첫 번째 오퍼 대비 세전·공제·세후 차이와 계산 근거를 확인합니다.",
             url: "/calc/offer-compare",
-            dateModified: "2026-11-01",
+            dateModified: staticRouteLastModified("/calc/offer-compare"),
           }),
           autoBreadcrumbLd("/calc/offer-compare", { leafName: "이직 오퍼 실수령 비교" }),
           faqLd(FAQ_ITEMS),

@@ -20,7 +20,7 @@ import {
   DART_RANKING_DATE,
   DART_RANKING_PAGE_MODIFIED,
 } from "@/lib/salary-data/dartRanking";
-import { DART_LITE_DATE, DART_LITE_PAGE_MODIFIED } from "@/lib/salary-data/dartLite";
+import { DART_LITE_DATE, DART_LITE_PAGE_MODIFIED, LITE_TEXT_REVISED_DATE } from "@/lib/salary-data/dartLite";
 import { RANKING_METHOD_REVISED_DATE } from "@/lib/salary-data/dartRankingGuards";
 import { TAX_TABLE_EFFECTIVE_DATE } from "@/config/siteDates";
 
@@ -113,9 +113,10 @@ describe("상장사 lite·랭킹 페이지 수정일", () => {
     expect([DART_RANKING_DATE, RANKING_METHOD_REVISED_DATE]).toContain(DART_RANKING_PAGE_MODIFIED);
   });
 
-  it("lite 페이지 수정일 = max(수집일, 월 실수령 재계산일 TAX_TABLE_EFFECTIVE_DATE)", () => {
+  it("lite 페이지 수정일 = max(수집일, 월 실수령 재계산일 TAX_TABLE_EFFECTIVE_DATE, 본문을 고친 날)", () => {
     expect(DART_LITE_PAGE_MODIFIED >= DART_LITE_DATE).toBe(true);
     expect(DART_LITE_PAGE_MODIFIED >= TAX_TABLE_EFFECTIVE_DATE).toBe(true);
-    expect([DART_LITE_DATE, TAX_TABLE_EFFECTIVE_DATE]).toContain(DART_LITE_PAGE_MODIFIED);
+    expect(DART_LITE_PAGE_MODIFIED >= LITE_TEXT_REVISED_DATE).toBe(true);
+    expect([DART_LITE_DATE, TAX_TABLE_EFFECTIVE_DATE, LITE_TEXT_REVISED_DATE]).toContain(DART_LITE_PAGE_MODIFIED);
   });
 });

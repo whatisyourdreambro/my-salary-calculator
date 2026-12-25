@@ -19,6 +19,7 @@ import { RELAND_R1_PUSH } from "@/config/relandR1Push";
 import { GUIDE_CONTENT_REVISED_RELAND_R1 } from "@/lib/guideContentRevisions.relandR1";
 import { GUIDE_CONTENT_REVISED, getGuideContentDate } from "@/lib/guideContentRevisions";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
+import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 import { koGuides } from "@/lib/guidesContent";
 
 const readSrc = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
@@ -53,6 +54,9 @@ const LATER_BATCH_SITEMAP_DAY: Readonly<Record<string, string>> = {
   "performance-pay-complete-2026": "2026-11-18",
 };
 
+/** 2026-12-25 전체 점검에서 다시 고친 글은 사이트맵·RSS 날짜가 그날이다(guideReview20261225.ts). 화면 날짜는 바뀌지 않는다. */
+const sitemapDayOf = (slug: string, day: string) => (GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
+
 describe("R1 재착지 가이드 정정일 — 화면 날짜까지 올리는 글은 쿠팡 야간 가이드 1편", () => {
   it("표는 1편, 값은 R1 원장 기준일이고 미래가 아니다", () => {
     expect(Object.keys(GUIDE_CONTENT_REVISED_RELAND_R1).sort()).toEqual(CONTENT_REVISED_SLUGS);
@@ -71,7 +75,7 @@ describe("R1 재착지 가이드 정정일 — 화면 날짜까지 올리는 글
       expect(getGuideContentDate(guide!), slug).toBe(RELAND_R1_PUSH);
       // 사이트맵 날짜도 본문 정정일에서 온다 — 사이트맵 전용 행은 두지 않는다
       expect(slug in GUIDE_SITEMAP_ONLY_REVISED, slug).toBe(false);
-      expect(getGuideSitemapDate(guide!), slug).toBe(RELAND_R1_PUSH);
+      expect(getGuideSitemapDate(guide!), slug).toBe(sitemapDayOf(slug, RELAND_R1_PUSH));
     }
   });
 });
@@ -101,7 +105,7 @@ describe("R1 재착지 '수정 칩 있는' 10편 — 화면 날짜는 운영 값
       expect(guide, slug).toBeDefined();
       const later = LATER_BATCH_SITEMAP_DAY[slug];
       expect(GUIDE_SITEMAP_ONLY_REVISED[slug], slug).toBe(later ?? RELAND_R1_PUSH);
-      expect(getGuideSitemapDate(guide!), slug).toBe(later ?? R1_LEDGER_DAY);
+      expect(getGuideSitemapDate(guide!), slug).toBe(sitemapDayOf(slug, later ?? R1_LEDGER_DAY));
       if (later) expect(later > R1_LEDGER_DAY, slug).toBe(true);
     }
   });
@@ -109,6 +113,7 @@ describe("R1 재착지 '수정 칩 있는' 10편 — 화면 날짜는 운영 값
 
 describe("R1 원장 기준일 리터럴 동기화 — 설 상여 계산기·추석 상여 페이지", () => {
   const midnight = `new Date('${RELAND_R1_PUSH}T00:00:00+09:00')`;
+  const PAGE_REVISED_AGAIN = "2026-12-25"; // revisedPages20261225.ts
 
   it("sitemap.ts ROUTE_OVERRIDES 두 줄이 기준일이다", () => {
     const sitemap = readSrc("src/app/sitemap.ts");
@@ -118,18 +123,18 @@ describe("R1 원장 기준일 리터럴 동기화 — 설 상여 계산기·추�
     expect(sitemap).toContain(`'/chuseok-bonus-2026': { lastModified: ${midnight} }`);
   });
 
-  it("콘텐츠 검토 원장 두 항목의 contentDate 가 기준일이다", () => {
+  it("콘텐츠 검토 원장 두 항목의 contentDate 가 마지막으로 고친 날이다", () => {
     const ledger = JSON.parse(readSrc("scripts/sitemap-content-reviews.json")) as {
       routes: Record<string, { contentDate: string }>;
     };
-    expect(ledger.routes["/calc/holiday-bonus"]?.contentDate).toBe("2026-11-18"); // R4 CALCMISC 본문·FAQ 1 정정일
-    expect(ledger.routes["/chuseok-bonus-2026"]?.contentDate).toBe(RELAND_R1_PUSH);
+    expect(ledger.routes["/calc/holiday-bonus"]?.contentDate).toBe(PAGE_REVISED_AGAIN); // R4 CALCMISC(11/18) 뒤 2026-12-25 전체 점검에서 다시 고침
+    expect(ledger.routes["/chuseok-bonus-2026"]?.contentDate).toBe(PAGE_REVISED_AGAIN); // 2026-12-25 전체 점검에서 다시 고침
   });
 
-  it("추석 페이지 화면·OG·Article 수정일이 기준일이다", () => {
+  it("추석 페이지 화면·OG·Article 수정일이 마지막으로 고친 날이다", () => {
     const page = readSrc("src/app/chuseok-bonus-2026/page.tsx");
-    expect(page).toContain(`modifiedTime: "${RELAND_R1_PUSH}"`);
-    expect(page).toContain(`modifiedDate: "${RELAND_R1_PUSH}"`);
-    expect(page).toContain(`updatedDate="${RELAND_R1_PUSH}"`);
+    expect(page).toContain(`modifiedTime: "${PAGE_REVISED_AGAIN}"`);
+    expect(page).toContain(`modifiedDate: "${PAGE_REVISED_AGAIN}"`);
+    expect(page).toContain(`updatedDate="${PAGE_REVISED_AGAIN}"`);
   });
 });
