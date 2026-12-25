@@ -189,7 +189,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 200000,
   "lang": "ko",
-  "contentChars": 5430
+  "contentChars": 5427
  },
  {
   "slug": "comprehensive-income-tax",
@@ -254,7 +254,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 60000,
   "lang": "ko",
-  "contentChars": 5026
+  "contentChars": 5027
  },
  {
   "slug": "cash-receipt-guide",
@@ -2311,7 +2311,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3028
+  "contentChars": 3031
  },
  {
   "slug": "etf-beginner",
