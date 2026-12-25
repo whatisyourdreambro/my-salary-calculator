@@ -6,6 +6,7 @@ import type { CompanyPayPart } from "./types";
 export const companyPayPart07: CompanyPayPart = {
   "pwc-korea": {
     checkedOn: "2026-12-25",
+    average: "1인당 평균 보수는 2025년 7월~2026년 6월 사업연도에 1억 9,024만원입니다(파트너 포함, 사업보고서).",
     points: [
       {
         title: "1인당 평균 보수 1억9,024만원",
@@ -37,6 +38,7 @@ export const companyPayPart07: CompanyPayPart = {
   },
   "ey-hanyoung": {
     checkedOn: "2026-12-25",
+    average: "1인당 평균 연봉은 한영회계법인 기준 2025년 7월~2026년 6월 1억 2,990만원입니다(뉴스1 2026-10-01).",
     points: [
       {
         title: "1인당 인건비 1억3,500만원",
@@ -65,6 +67,7 @@ export const companyPayPart07: CompanyPayPart = {
   },
   "kpmg-korea": {
     checkedOn: "2026-12-25",
+    average: "1인당 평균 연봉은 2025년 4월~2026년 3월 사업연도에 1억 3,873만원입니다(뉴스1 2026-10-01).",
     points: [
       {
         title: "1인당 평균 연봉 1억3,873만원",
@@ -256,6 +259,7 @@ export const companyPayPart07: CompanyPayPart = {
   },
   kcomwel: {
     checkedOn: "2026-12-25",
+    average: "2025년 일반정규직 1인 평균 보수는 산재병원 의사직을 포함해 6,828만원입니다(알리오 2025년 결산).",
     points: [
       {
         title: "신입 초임 3,664만원",

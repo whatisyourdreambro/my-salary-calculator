@@ -357,7 +357,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
   const seniorWinner = aSenior >= bSenior ? a : b;
   const aIndustry = industryLabelKo(a.industry);
   const bIndustry = industryLabelKo(b.industry);
-  const sameIndustry = a.industry === b.industry;
+  // 원문이 달라도('건설'·'엔지니어링') 화면 라벨이 같으면 같은 업종 — '건설·부동산과 건설·부동산 업종에 속한'이 되지 않게
+  const sameIndustry = aIndustry === bIndustry;
 
   const aBench = getIndustryBenchmark(a);
   const bBench = getIndustryBenchmark(b);

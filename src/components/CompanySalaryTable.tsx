@@ -16,7 +16,7 @@ import { calculateSalary2026 } from "@/lib/TaxLogic";
 // 표 제목의 세법 연도 = 현행 요율 포인터 (실수령 열이 같은 포인터로 계산됨 — 2026-09-25 N3)
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { salaryReportHref } from "@/lib/salaryRedirect";
-// 행 금액 단일 소스 — 신입 행은 알리오 공시 초임이 있는 공공기관 9곳이면 그 값 (COMPANY-05)
+// 행 금액 단일 소스 — 신입 행은 알리오 공시 초임이 있는 공공기관이면 그 값 (COMPANY-05)
 import { companySalaryTableRow } from "@/data/publicEntryPay";
 
 /** 사이트 공통 기준 — /salary/[amount]·/table 과 같은 비과세 식대 월 20만원 */

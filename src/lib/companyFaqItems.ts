@@ -6,6 +6,7 @@
 // 서버 전용 — companyContentBuilder 가 전체 회사 데이터를 import 하므로 클라이언트에서 import 금지.
 
 import type { CompanyProfile } from "@/types/company";
+import { getCompanyPayNotes } from "@/data/companyPay";
 import { getOfficialEntryPay, companySalaryTableRow } from "@/data/publicEntryPay";
 import { getIndustryBenchmark, getIndustryRanking, industryLabelKo } from "@/lib/companyContentBuilder";
 import { buildCompanySalaryFaq, getCompanySalaryBasis } from "@/lib/companySalaryBasis";
@@ -37,8 +38,18 @@ export function buildCompanyFaq(company: CompanyProfile | undefined) {
   const hoursComparison =
     realHours === 40 ? "주 40시간과 같습니다" : `주 40시간보다 약 ${hoursGapPercent}% ${realHours > 40 ? "깁니다" : "짧습니다"}`;
 
+  // 공시 카드는 없지만 본문에 공식 평균을 적은 회사 — '공시 자료는 없습니다' 대신 그 값으로 답한다
+  const average = company.disclosed ? undefined : getCompanyPayNotes(company.id)?.average;
+  const [averageItem, ...salaryItems] = buildCompanySalaryFaq(company);
+
   const items = [
-    ...buildCompanySalaryFaq(company),
+    average
+      ? {
+          question: averageItem.question,
+          answer: `${koName}의 ${average} 신입 초봉이 아닌 전체 평균입니다. 자체 추정한 세전 총연봉은 3~5년차 약 ${label(juniorTotal)}, 6~10년차 약 ${label(seniorTotal)}입니다.`,
+        }
+      : averageItem,
+    ...salaryItems,
     {
       question: `${koName} 신입 월급 실수령액은 얼마인가요?`,
       answer: `${koName} 신입의 월 실수령액은 약 ${monthlyNetLabel(entryTotal)}입니다. ${entryName} ${label(entryTotal)}을 12개월로 나눈 월평균(세전 약 ${label(entryTotal / 12)})에서 세금과 4대보험을 뺀 값으로, 연봉 실수령액 계산기와 같은 ${CURRENT_RATES_YEAR}년 세법·4대보험 요율에 본인 1명·비과세 식대 월 20만원을 적용했습니다.`,
