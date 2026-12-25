@@ -39,44 +39,45 @@ export const EDITORIAL_TRUST_PAGES: Readonly<Record<string, EditorialTrustNoteCo
     checkedOn: TAX_TABLE_EFFECTIVE_DATE,
   },
   // 화면 '페이지 수정일'(page.tsx) — 2026-11-01 B28 이식 때 2026-10-07 보도 원문을 다시 확인(page.tsx 머리 주석).
+  // 2026-12-25 전체 점검: 아래 일곱 쪽(건강보험 피부양자 제외)은 법령·고시·보도·공시 원문을 다시 열어 대조하고 화면을 고친 날이다.
   // 2026-11-18 R4 SAMSUNG: 우리사주 소득공제(조특법 제88조의4)·특별경영성과급 조건·SK 9/16 가결안·2025년 사업보고서 평균 연봉을
   // 원문으로 다시 대조하고 화면을 정정한 날 = 화면 '페이지 수정일'.
   // 2026-11-20 R4 수리: 접힌 조건 FAQ 의 참고 문장을 DART 3분기보고서(2026-11-16 접수) DS부문 1~3분기 값으로 바꾼 날.
   "/calc/samsung-bonus": {
     sources: "언론 보도 원문, 사업보고서",
     official: false,
-    checkedOn: "2026-11-20",
+    checkedOn: "2026-12-25",
   },
   // psData LAST_UPDATED(화면 '마지막 갱신') — 2026-11-01 B27, 10/28 회사 발표 3분기 실적 반영.
   // 2026-11-18 R4 BONUS1 N2-calc-10: 상반기 PI 지급일(7/30)·접힌 FAQ 를 보도 원문으로 다시 대조하고 고친 날 = LAST_UPDATED.
   "/calc/sk-hynix-bonus": {
     sources: "언론 보도, 사업보고서·실적 공시",
     official: false,
-    checkedOn: "2026-11-18",
+    checkedOn: "2026-12-25",
   },
   // 공제 한도표 근거 문단의 최신 기준일(YEAR_END_LIMITS_SOURCE_NOTE)·내용 검토 원장 contentDate — B24·B43 법령 대조.
   "/year-end-tax": {
     sources: "소득세법·조세특례제한법(국가법령정보센터), 국세청 연말정산 안내",
     official: true,
-    checkedOn: "2026-11-13",
+    checkedOn: "2026-12-25",
   },
   // 내용 검토 원장 contentDate — 2026년 귀속 운영 기간(10/28~12/18)을 정책브리핑의 국세청 안내로 확인한 날(이 페이지는 화면 날짜 필드 없음).
   "/year-end-tax-preview": {
     sources: "국세청 발표(대한민국 정책브리핑)",
     official: true,
-    checkedOn: "2026-11-13",
+    checkedOn: "2026-12-25",
   },
   // PublishedMeta updatedDate — 2027 장기요양 13.90%(2026-10-30 장기요양위원회 의결) 반영.
   "/social-insurance-rates-2027": {
     sources: "연금개혁법, 건정심·장기요양위원회 의결, 고용노동부 고시",
     official: true,
-    checkedOn: "2026-11-01",
+    checkedOn: "2026-12-25",
   },
   // PublishedMeta updatedDate — 실수령 참고치에 2027 장기요양 확정 비율 반영.
   "/minimum-wage-2027": {
     sources: "고용노동부 확정 고시, 최저임금위원회 의결",
     official: true,
-    checkedOn: "2026-11-01",
+    checkedOn: "2026-12-25",
   },
   // 화면 출처·근거의 '국민건강보험공단 피부양자 자격 안내 (2026년 8월 조회 기준)' — 일자 기록이 없어 월까지만.
   // 원장 contentDate 2026-10-17 은 간이 판정 범위를 밝힌 문구 수정일이라 대조일이 아니다.
@@ -89,7 +90,7 @@ export const EDITORIAL_TRUST_PAGES: Readonly<Record<string, EditorialTrustNoteCo
   "/property-holding-tax-2026": {
     sources: "지방세법·종합부동산세법·농어촌특별세법",
     official: true,
-    checkedOn: "2026-11-01",
+    checkedOn: "2026-12-25",
   },
 };
 

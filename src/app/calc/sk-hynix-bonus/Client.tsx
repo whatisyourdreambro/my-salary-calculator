@@ -302,11 +302,19 @@ export default function SkHynixBonusClient() {
 
       {/* 4. 지급 방식 — 2026 임단협 신구 비교 */}
       <section {...measurement.inputProps} className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
-        <h2 className="text-xl font-black mb-2 flex items-center gap-2">
-          <Layers className="w-5 h-5 text-primary" />
-          4단계 · PS 지급 방식
-        </h2>
-        <p className="text-sm text-faint mb-4">
+        {/* 2026년분은 신 체계로 정해져 있어 접어 둔다(2026-12-25) — 견주어 볼 사람만 열고, 결과와 첫 광고는 그만큼 위로 온다 */}
+        <details className="group">
+        <summary className="grid min-h-11 cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-3 [&::-webkit-details-marker]:hidden">
+          <h2 className="text-xl font-black flex items-center gap-2">
+            <Layers className="w-5 h-5 text-primary" />
+            4단계 · PS 지급 방식
+          </h2>
+          <span className="row-span-2 text-primary transition-transform group-open:rotate-180" aria-hidden>▾</span>
+          <span className="mt-1 text-sm text-faint">
+            지금: <strong className="text-primary">{PAYOUT_MODES.find((m) => m.id === payoutMode)?.label}</strong> · 눌러서 다른 방식과 비교
+          </span>
+        </summary>
+        <p className="mt-4 text-sm text-faint mb-4">
           {AGREEMENT_2026.status === "rejected" ? (
             <>
               2026-08-20 잠정합의안(<strong>8/25 총투표 부결 — 재협상 중</strong>)
@@ -346,6 +354,7 @@ export default function SkHynixBonusClient() {
           하락분은 보전 없음). 본 계산기는 주식 지급분을 산정액 가치로
           평가합니다.
         </p>
+        </details>
       </section>
 
       {/* 5. 세금 가정 (고급) */}
@@ -404,7 +413,7 @@ export default function SkHynixBonusClient() {
 
         {/* 산식 줄은 '= ' 머리 없이 — 2026-11-01 B27 보수 칩 181.5조(옛 150조보다 두 글자 김)를 누르면 PS 산식 줄이
             320~323px 에서 두 줄이 돼 CalcResultAd 가 17px 내려갔다(11/1 통합 스윕 실측). 머리 두 글자를 빼면 종전보다 짧다. */}
-        <div className="grid sm:grid-cols-2 gap-3 mb-5">
+        <div className="grid grid-cols-2 gap-3 mb-5">
           <ResultCard
             label="PS 산정 총액"
             value={fmtEok(calc.psPersonalWon)}

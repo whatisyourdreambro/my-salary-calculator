@@ -74,12 +74,12 @@ function render(Page: ComponentType): { html: string; ld: Ld[] } {
 const ofType = (ld: Ld[], type: string) => ld.filter((item) => item["@type"] === type);
 
 describe("앱 JSON-LD dateModified = 사이트맵 lastmod (렌더 결과)", () => {
-  it("홈 WebApplication 은 사이트맵 홈 날짜(10/19)이고 7/16 이 아니다", () => {
+  it("홈 WebApplication 은 사이트맵 홈 날짜(12/25)이고 7/16 이 아니다", () => {
     const { ld } = render(HomePage);
     const apps = ofType(ld, "WebApplication");
     expect(apps).toHaveLength(1);
     expect(apps[0].dateModified).toBe(toKstIsoDateTime(staticRouteLastModified("/")));
-    expect(apps[0].dateModified).toBe("2026-10-19T00:00:00+09:00");
+    expect(apps[0].dateModified).toBe("2026-12-25T00:00:00+09:00");
     expect(String(apps[0].dateModified).startsWith(STATIC_LAST_MODIFIED_ISO)).toBe(false);
     expect(apps[0].datePublished).toBe("2024-12-01");
   });
