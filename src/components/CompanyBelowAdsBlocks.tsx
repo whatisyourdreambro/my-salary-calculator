@@ -1,4 +1,5 @@
-// 회사·상장사·비교 페이지의 마지막 광고 아래 블록 — 직업 연봉 링크(CompanyRelatedJobs), 비교·성과급·순위(CompanyNextSteps),
+// 회사·상장사·비교 페이지의 마지막 광고 아래 블록 — 육아휴직·유연근무 사용 현황(CompanyWelfareFacts), 직업 연봉 링크(CompanyRelatedJobs),
+// 비교·성과급·순위(CompanyNextSteps),
 // 공시 평균 표가 없는 비교 쪽의 확인한 급여·채용(ComparePayFacts), 회사 쪽의 채용 인원·임금 협약 한 문단(CompanyPayExtra).
 // 병렬 라우트 src/app/salary-db/@below 의 쪽들만 쓴다(salary-db/layout.tsx 의 {below} 자리 = PageFooterAds 뒤).
 // ★ 서버 전용: 회사 자료 전체와 DART 집계를 읽는다. 맵은 여기서 한 번만 만들고, 그 쪽의 몫만 그려 내보낸다
@@ -8,6 +9,7 @@ import ComparePayFacts, { type ComparePayCompany } from "@/components/ComparePay
 import CompanyNextSteps from "@/components/CompanyNextSteps";
 import CompanyPayExtra from "@/components/CompanyPayExtra";
 import CompanyRelatedJobs from "@/components/CompanyRelatedJobs";
+import CompanyWelfareFacts from "@/components/CompanyWelfareFacts";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { buildCompanyJobsMap } from "@/lib/companyJobsMap";
 import { resolveHub } from "@/lib/companyJobsResolve";
@@ -15,7 +17,8 @@ import { resolveCompanyNextSteps, type CompanyNextStepsContent } from "@/lib/com
 import { buildCompanyNextStepsGroups } from "@/lib/companyNextStepsMap";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { getComparePairBySlug } from "@/lib/salary-data/companyComparePairs";
-import { listedCohort } from "@/lib/salary-data/dartLite";
+import { getListedByStockCode, listedCohort } from "@/lib/salary-data/dartLite";
+import { getWelfareByCompany, getWelfareByCorp, type Welfare } from "@/lib/salary-data/welfare";
 
 const companyJobsMap = buildCompanyJobsMap(companyRepository.getAll(), listedCohort);
 const companyNextStepsGroups = buildCompanyNextStepsGroups(companyJobsMap);
@@ -45,13 +48,26 @@ function companyPayExtra(path: string) {
   return company && extra ? { name: company.name.ko, extra } : null;
 }
 
+/** 회사 쪽·상장사 쪽 — 그 회사가 사업보고서에 적은 육아휴직·유연근무 사용 현황. 없으면 null */
+function companyWelfare(path: string): { name: string; welfare: Welfare } | null {
+  const stockCode = /^\/salary-db\/listed\/([0-9A-Z]{6})$/.exec(path)?.[1];
+  const id = stockCode ? null : /^\/salary-db\/([^/]+)$/.exec(path)?.[1];
+  const listed = stockCode ? getListedByStockCode(stockCode) : null;
+  const company = id ? companyRepository.getById(id) : undefined;
+  const welfare = listed ? getWelfareByCorp(listed.corpCode) : company ? getWelfareByCompany(company.id) : null;
+  const name = listed?.nameKo ?? company?.name.ko;
+  return welfare && name ? { name: name.replace(/\s*\([^()]*\)$/, ""), welfare } : null;
+}
+
 /** path = 이 쪽의 주소. 무엇을 보일지는 주소로 정해진다(resolveHub·resolveCompanyNextSteps). */
 export default function CompanyBelowAdsBlocks({ path }: { path: string }) {
   const nextSteps = resolveCompanyNextSteps(path, companyJobsMap, companyNextStepsGroups);
   const payCompanies = comparePayCompanies(path, nextSteps);
   const payExtra = companyPayExtra(path);
+  const facts = companyWelfare(path);
   return (
     <>
+      {facts && <CompanyWelfareFacts companyName={facts.name} welfare={facts.welfare} />}
       <CompanyRelatedJobs hub={resolveHub(path, companyJobsMap)} maxWidth="5xl" />
       {payCompanies && <ComparePayFacts companies={payCompanies} />}
       {payExtra && <CompanyPayExtra {...payExtra} />}

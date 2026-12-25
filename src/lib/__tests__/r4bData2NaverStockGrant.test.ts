@@ -15,7 +15,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
-import { getBenefitsValue } from "@/lib/companyContentBuilder";
 
 const naver = () => {
   const c = companyRepository.getById("naver");
@@ -47,13 +46,6 @@ describe("N2-data-07 3번 네이버 스톡그랜트", () => {
     expect(width(NEW_DESC)).toBe(21076);
     expect(width(OLD_DESC)).toBe(24194);
     expect(width(NEW_DESC)).toBeLessThan(width(OLD_DESC));
-  });
-
-  it("복지 가치 합계는 그대로(스톡 항목은 원래 합산 제외): 연 480만원·2개 항목·전체 3개", () => {
-    const v = getBenefitsValue(naver())!;
-    expect(v.totalAnnualValue).toBe(4_800_000);
-    expect(v.countedItems).toBe(2);
-    expect(v.totalItems).toBe(3);
   });
 
   it("값 순 상위 2개(비교 페이지 '대표 복지')는 업무 기기 지원·커넥티드 워크", () => {

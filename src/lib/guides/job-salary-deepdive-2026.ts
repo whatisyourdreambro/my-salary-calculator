@@ -370,13 +370,13 @@ export const jobSalaryDeepdive2026 = [
 <tbody>
 <tr><td><strong>삼성SDS</strong></td><td>1억3,800만원</td><td>FY2025 DART 사업보고서 공시 (근속 17.2년)</td></tr>
 <tr><td><strong>LG CNS</strong></td><td>약 1억1,600만원</td><td>FY2025 사업보고서 (FETV 2026-03 보도)</td></tr>
-<tr><td><strong>SK AX</strong></td><td>공시 인용 수치 없음</td><td>취업포털 집계 1억1,500만원대 (추정치, 참고용)</td></tr>
+<tr><td><strong>SK AX</strong></td><td>1억2,100만원</td><td>SK㈜ 전체 평균 (FY2025 공시)</td></tr>
 </tbody>
 </table>
 <ul>
 <li><strong>삼성SDS의 1억3,800만원</strong>은 3사 중 압도적 1위이며 근속 17.2년이라는 긴 재직 기간이 뒷받침합니다. 삼성 계열 성과급 체계(OPI·TAI)가 평균을 끌어올리는 구조입니다.</li>
 <li><strong>LG CNS</strong>는 FY2025 기준 남성 1억2,100만원, 여성 1억~1억100만원, 직원 6,890명, 급여총액 약 7,959억원(FETV 2026-03). FY2024의 1억1,100만원(뉴스투데이 2025-01)에서 한 계단 올랐습니다.</li>
-<li><strong>SK AX</strong>는 SK㈜의 사업부문(비상장)이라 단독 공시가 없고, 잡코리아 집계 1억1,517만~1억1,627만원은 국민연금 기반 추정이 섞인 참고치입니다. 공식 수치가 없다는 것 자체가 비교 시 유의점입니다.</li>
+<li><strong>SK AX</strong>는 SK㈜의 사업부문(비상장)이라 단독 공시가 없습니다. SK㈜ 전체의 2025년 1인 평균 1억2,100만원은 지주 인력까지 합친 값이라 비교할 때 유의해야 합니다.</li>
 </ul>
 <p>각 사의 신입 연봉 구조와 상세 데이터는 <a href="/salary-db/samsung-sds">삼성SDS</a>, <a href="/salary-db/lg-cns">LG CNS</a>, <a href="/salary-db/sk-cc">SK AX</a> 페이지에서 확인하세요.</p>
 

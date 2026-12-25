@@ -31,6 +31,7 @@ import { displayTierBadge } from "@/lib/companyDisplayTier";
 import { buildCompanyFaq } from "@/lib/companyFaqItems";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { dartCompanyStatsById } from "@/lib/salary-data/dartReport";
+import { getWelfareByCompany } from "@/lib/salary-data/welfare";
 
 const EIGHT = ["hana-bank", "ibk", "nh-bank", "woori-bank", "shinhan-bank", "kb-bank", "hyundai-marine", "nh-securities"];
 const get = (id: string) => companyRepository.getById(id)!;
@@ -143,6 +144,14 @@ describe("회사 자료 문구", () => {
       expect(get(id).workLife.vacation.days, id).toBe(15);
       expect(get(id).lastUpdated >= "2026-12-25", id).toBe(true);
     }
+  });
+
+  it("근무 형태 칸의 시차출퇴근·원격근무 인원은 광고 아래의 사업보고서 표와 같은 수다", () => {
+    for (const [id, key, label] of [
+      ["woori-bank", "stagger", "시차출퇴근"], ["shinhan-bank", "stagger", "시차출퇴근"], ["kb-bank", "stagger", "시차출퇴근"],
+      ["hyundai-marine", "stagger", "시차출퇴근"], ["nh-securities", "remote", "원격근무"],
+    ] as const)
+      expect(get(id).workLife.remoteWork.description, id).toContain(`${label} ${getWelfareByCompany(id)![key]!.toLocaleString("ko-KR")}명(2025년)`);
   });
 
   it("인센티브 칸: 공시된 등급표와 보도된 지급률은 기준을, 환산한 은행은 '추정'을 적는다", () => {

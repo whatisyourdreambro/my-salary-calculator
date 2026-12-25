@@ -44,14 +44,9 @@ const toText = (html: string) =>
     .replace(/&#x27;|&#39;/g, "'")
     .replace(/&amp;/g, "&");
 
-describe("복지 value 0 — 숫자 0 이 글자로 찍히던 && 단락 평가 (R09 code31-04·code33-08·code34-04·code35-02)", () => {
-  it("value 0 복지를 가진 회사가 실제로 있고(sk-hynix 등), 렌더 조건은 불리언 비교다", () => {
-    const withZero = companies.filter((c) => c.benefits.some((b) => b.value === 0)).map((c) => c.id);
-    expect(withZero).toContain("sk-hynix");
-    expect(withZero.length).toBeGreaterThanOrEqual(20);
-    const src = readFileSync("src/app/salary-db/[id]/CompanyDetailClient.tsx", "utf8");
-    expect(src).toContain("{benefit.value != null && benefit.value > 0 && (");
-    expect(src).not.toMatch(/\{benefit\.value && /);
+describe("복지 금액 — 출처가 없어 화면에 쓰지 않는다 (2026-12-25, 종전 R09 의 '0' 잔여 글자 문제도 함께 없어졌다)", () => {
+  it("회사 쪽 코드가 복지 항목의 금액(value)을 읽지 않는다", () => {
+    expect(readFileSync("src/app/salary-db/[id]/CompanyDetailClient.tsx", "utf8")).not.toContain("benefit.value");
   });
 });
 

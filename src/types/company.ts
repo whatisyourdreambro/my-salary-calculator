@@ -35,7 +35,8 @@ export interface BenefitItem {
  category: "financial" | "health" | "family" | "growth" | "lifestyle";
  title: string;
  description: string;
- value?: number; // Estimated annual monetary value
+ /** 출처 없는 추정 금액(원). 화면에는 쓰지 않는다(2026-12-25) — 비교 쪽 '대표 복지' 순서를 정할 때만 본다 */
+ value?: number;
 }
 
 /**
