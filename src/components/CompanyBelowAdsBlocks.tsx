@@ -89,11 +89,11 @@ export default function CompanyBelowAdsBlocks({ path }: { path: string }) {
   const facts = companyWelfare(path);
   return (
     <>
+      {bonusLine && <CompanyBonusLine {...bonusLine} />}
       {publicPay && <CompanyPublicPay {...publicPay} />}
       {facts && <CompanyWelfareFacts companyName={facts.name} welfare={facts.welfare} />}
       <CompanyRelatedJobs hub={resolveHub(path, companyJobsMap)} maxWidth="5xl" />
       {payCompanies && <ComparePayFacts companies={payCompanies} />}
-      {bonusLine && <CompanyBonusLine {...bonusLine} />}
       {payExtra && <CompanyPayExtra {...payExtra} />}
       <CompanyNextSteps content={nextSteps} />
     </>

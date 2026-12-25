@@ -23,13 +23,17 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function InsightsLayout({
   children,
+  below,
 }: {
   children: React.ReactNode;
+  /** 병렬 라우트 @below — 그 리포트에서 마지막 광고 아래에 두는 표(성과급 리포트만, 나머지는 null) */
+  below?: React.ReactNode;
 }) {
   return (
     <>
       {children}
       <PageFooterAds maxWidth="3xl" />
+      {below}
       {/* 원본 데이터 CSV·JSON + 위젯(/embed) 링크 — 마지막 광고(PageFooterAds) 아래에만.
           리포트 본문(방법론 섹션)은 광고 위라 삽입 금지. 슬러그 매핑은 컴포넌트 내부 (2026-09-05) */}
       <ReportDataLinks maxWidth="3xl" className="mt-6" />

@@ -47,7 +47,7 @@ const LG_HYUNDAI_POSCO_GUIDE = {
   after: "을 참고하세요.",
 } as const;
 
-const PAYOUT_REPORT = { href: "/insights/bonus-payout-history-2026", label: "2026 대기업 성과급 실지급률 총정리" } as const;
+const PAYOUT_REPORT = { href: "/insights/bonus-payout-history-2026", label: "2027 대기업 성과급 지급일·지급률" } as const;
 
 /** 현재 경로(끝 슬래시 없음) → 링크 줄(위에서 아래 순서) */
 export const CALC_AFTER_ADS_LINKS: ReadonlyMap<string, readonly CalcAfterAdsLinkItem[]> = new Map<string, readonly CalcAfterAdsLinkItem[]>([
@@ -58,9 +58,9 @@ export const CALC_AFTER_ADS_LINKS: ReadonlyMap<string, readonly CalcAfterAdsLink
     "/calc/bonus-calculators",
     [
       {
-        before: "회사별 실제 지급률을 월 기본급·연봉·정액 기준으로 나눠 모은 표는 ",
+        before: "은행·보험·조선까지 54곳이 가장 최근에 준 날과 비율, 세후 금액은 ",
         ...PAYOUT_REPORT,
-        after: " 리포트에서 확인할 수 있습니다.",
+        after: " 표에서 확인할 수 있습니다.",
       },
     ],
   ],
@@ -409,18 +409,25 @@ export const CALC_AFTER_ADS_FACTS: ReadonlyMap<string, CalcAfterAdsFacts> = new 
   [
     "/calc/bonus-calculators",
     {
-      title: "2026년 1~2월 실제 지급일",
+      title: "2026년 1~3월에 성과급을 받은 날",
       columns: ["회사·성과급", "지급일", "지급률(2025년 실적분)"],
       rows: [
         ["삼성전자 OPI", "2026년 1월 30일", "연봉의 47%(DS)·50%(MX)"],
         ["삼성디스플레이 OPI", "2026년 1월 30일", "연봉의 36%"],
+        ["삼성바이오로직스 OPI", "2026년 1월 30일", "연봉의 50%"],
         ["SK하이닉스 하반기 PI", "2026년 1월 30일", "기본급의 150%"],
         ["SK하이닉스 PS", "2026년 2월 5일", "기본급의 2,964%"],
-        ["LG에너지솔루션 성과급", "2026년 2월 6일", "기본급의 최대 75%"],
+        ["LG에너지솔루션", "2026년 2월 6일", "기본급의 75%"],
+        ["LG이노텍", "2026년 2월 6일", "기본급의 325~523%"],
+        ["LG전자", "2026년 2월 10일", "기본급의 47~539%"],
+        ["한화에어로스페이스", "2026년 2월 13일", "월 기본급의 494.8~725%"],
+        ["LG유플러스", "2026년 2월 13일", "기본급의 429%"],
+        ["KB국민은행", "2026년 2월", "기준임금의 300%"],
+        ["대한항공", "2026년 3월 26일 주총 뒤", "월 기본급의 평균 393%"],
       ],
-      note: "언론 보도 기준입니다. 2027년 날짜는 회사별 공지가 보도되면 갱신합니다.",
+      note: "언론 보도 기준입니다. 2027년 날짜와 비율은 회사별 발표가 보도되면 갱신합니다.",
       source: {
-        label: "뉴시스 2026년 2월 4일(SK하이닉스 PS) — 나머지는 각 회사 계산기의 출처 참고",
+        label: "뉴시스 2026년 2월 4일(SK하이닉스 PS) — 나머지 기사는 아래 표의 링크",
         url: "https://www.newsis.com/view/NISX20260204_0003502924",
       },
     },

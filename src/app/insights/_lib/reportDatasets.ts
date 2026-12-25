@@ -77,8 +77,8 @@ function envelope<Row>(
   const report = getReportBySlug(slug);
   if (!report) throw new Error(`reportsRegistry 에 없는 슬러그: ${slug}`);
   return {
-    name: report.title,
-    description: report.description,
+    name: report.datasetTitle ?? report.title,
+    description: report.datasetDescription ?? report.description,
     url: `${SITE_URL}/insights/${slug}`,
     license: CITATION_POLICY_URL,
     licenseNote: "출처를 '머니샐러리'로 표기(온라인은 리포트 링크 포함 권장)하면 자유롭게 인용·재가공할 수 있습니다.",

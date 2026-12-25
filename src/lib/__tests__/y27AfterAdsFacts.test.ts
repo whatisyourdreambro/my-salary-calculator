@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { CALC_AFTER_ADS_FACTS } from "@/components/CalcAfterAdsLink";
 import { OPI_LATEST } from "@/app/calc/samsung-bonus/opiData";
+import { BONUS_SEASON_ROWS } from "@/data/bonusSeason2027";
 import { HOLIDAYS } from "@/lib/koreanHolidays";
 
 const rows = (path: string) => new Map(CALC_AFTER_ADS_FACTS.get(path)!.rows.map(([key, ...rest]) => [key, rest.join(" ")]));
@@ -12,6 +13,18 @@ describe("성과급 허브의 실제 지급일 표", () => {
     const rate = (id: string) => OPI_LATEST.rates.find((r) => r.id === id)!.rate;
     expect(opi).toContain(OPI_LATEST.payDateLabel);
     expect(opi).toContain(`${rate("ds-common")}%(DS)·${rate("mx")}%(MX)`);
+  });
+
+  it("날짜와 비율은 회사별 성과급 한 표(bonusSeason2027.ts)와 같다", () => {
+    const facts = [...rows("/calc/bonus-calculators")];
+    expect(facts).toHaveLength(12);
+    for (const [name, text] of facts) {
+      const row = BONUS_SEASON_ROWS.find((r) => name.replace("하반기 ", "") === `${r.companies[0][1]}${r.scheme ? ` ${r.scheme}` : ""}`);
+      expect(row, name).toBeDefined();
+      const day = /^(\d+)\/(\d+)/.exec(row!.paid);
+      if (day) expect(text, name).toContain(`2026년 ${day[1]}월 ${day[2]}일`);
+      for (const figure of text.replace(/\(DS\)|\(MX\)/g, "").match(/[\d,.]+(?=%)/g) ?? []) expect(row!.rate.replace(/%\(TV\)/, ""), name).toContain(figure);
+    }
   });
 });
 
