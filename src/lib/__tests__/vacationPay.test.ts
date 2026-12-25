@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { calcVacationPay } from "@/lib/vacationPay";
+import { CURRENT_INSURANCE_RATES } from "@/config/currentRates";
 import { DEFAULT_BONUS_CREDIT_RATE, calcBonusNet } from "@/lib/bonusTaxCalc";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import { normalizeNumberDraft, numberDraftValue } from "@/lib/numberInput";
@@ -18,7 +19,8 @@ describe("연차수당 = 209시간 통상임금 × 일수, 공제는 calcBonusNe
     const r = calcVacationPay(48_000_000, 10);
     expect(Math.round(r.dailyWage)).toBe(153_110);
     expect(r.grossPay).toBe(1_531_100);
-    const b = calcBonusNet(48_000_000, 1_531_100);
+    // 인자를 모두 적는다 — calcBonusNet 의 기본값(4대보험 적용·현행 요율)이 바뀌면 화면 값도 바뀌므로 여기서 걸린다
+    const b = calcBonusNet(48_000_000, 1_531_100, DEFAULT_BONUS_CREDIT_RATE, true, CURRENT_INSURANCE_RATES);
     expect(r.tax).toBe(b.incomeTaxDelta + b.localTaxDelta);
     expect(r.insurance).toBe(b.pensionDelta + b.healthDelta + b.empInsDelta);
     expect(r.net).toBe(r.grossPay - r.tax - r.insurance);

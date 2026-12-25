@@ -47,7 +47,8 @@ describe("lens-meta-F10 도구 설명 글", () => {
   });
 
   it.each(Object.entries(PAGES))("%s: 마지막 광고 뒤에서만 렌더한다", (_path, { file, adTags }) => {
-    const src = readFileSync(file, "utf8");
+    // 주석으로 막아 둔 광고 태그를 있는 것으로 세지 않는다
+    const src = readFileSync(file, "utf8").replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
     const at = src.indexOf("<ToolExplainerSection");
     expect(at, file).toBeGreaterThan(-1);
     expect(src.split("<ToolExplainerSection").length - 1, file).toBe(1);
