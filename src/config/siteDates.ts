@@ -94,4 +94,4 @@ export const TAX_TABLE_EFFECTIVE_DATE = "2026-09-25";
  * payTablesFull2027.ts PAY_2027_PAGES_MODIFIED 가 원문 대조일로 바꾼다.
  * ★ 실제 게시일이 다르면 게시 커밋에서 이 한 줄만 그날로 고친다(docs/pay-2027-dday-runbook.md 0단계).
  */
-export const PAY_2027_PAGES_PUBLISHED = "2026-12-26";
+export const PAY_2027_PAGES_PUBLISHED = "2026-12-25";

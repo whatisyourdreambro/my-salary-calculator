@@ -2693,7 +2693,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1808
+  "contentChars": 1807
  },
  {
   "slug": "us-stock-tax-saving-5strategies-2026",
@@ -2750,7 +2750,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1943
+  "contentChars": 1937
  },
  {
   "slug": "parent-support-deduction-integration-2026",
@@ -2870,7 +2870,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "youth-housing-dream-1eok-2026",
   "title": "청년주택드림 청약통장 — 만 19~34세, 5년 누적 440만원 혜택 + 3억 대출",
-  "description": "만 19~34세, 연소득 5천만원 이하. 4.5% 우대 적금 + 연 120만원 소득공제 + 청년주택드림 대출(최대 3억) 자격. 월 50만원 5년 시 총 혜택 약 440만원.",
+  "description": "만 19~34세, 연소득 7천만원 이하. 4.5% 우대 적금 + 연 120만원 소득공제 + 청년주택드림 대출(최대 3억) 자격. 월 50만원 5년 시 총 혜택 약 440만원.",
   "category": "부동산",
   "tags": [
    "청년주택드림",
@@ -3056,7 +3056,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1742
+  "contentChars": 1738
  },
  {
   "slug": "youth-subscription-60points-2026",
@@ -3075,12 +3075,12 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1102
+  "contentChars": 1100
  },
  {
   "slug": "youth-housing-dream-account-detail-2026",
   "title": "청년우대형 vs 청년주택드림 청약통장 — 최고 4.5%·전용 대출",
-  "description": "청년주택드림(만 19~34세, 연소득 5천 이하) 최고 4.5% 금리 + 연 120만원 소득공제 + 당첨 시 분양가 80% 대출 연계.",
+  "description": "청년주택드림(만 19~34세, 연소득 7천 이하) 최고 4.5% 금리 + 연 120만원 소득공제 + 당첨 시 분양가 80% 대출 연계.",
   "category": "부동산",
   "tags": [
    "청년주택드림",
@@ -3093,7 +3093,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1262
+  "contentChars": 1255
  },
  {
   "slug": "newlywed-deduction-first-year-2026",
@@ -4492,7 +4492,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "youth-monthly-rent-support-2026",
   "title": "2026 청년 월세 지원 — 월 20만원 × 24개월 = 480만원",
-  "description": "만 19~34세 무주택 + 본인 소득 중위 60% 이하 + 보증금 5천·월세 70만 이하. 최대 24개월 지원.",
+  "description": "만 19~34세 무주택 + 본인 소득 중위 60% 이하 + 부모와 따로 거주. 최대 24개월 지원.",
   "category": "부동산",
   "tags": [
    "청년월세",
@@ -4505,7 +4505,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 723
+  "contentChars": 715
  },
  {
   "slug": "child-support-100-2026",
