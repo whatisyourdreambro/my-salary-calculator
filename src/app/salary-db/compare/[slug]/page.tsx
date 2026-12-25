@@ -84,12 +84,12 @@ function pct(hi: number, lo: number): number {
   return Math.round(((hi - lo) / lo) * 100);
 }
 
-/** 두 금액 비교 문구: "{회사}가 약 N% 높습니다" 또는 "두 회사가 비슷한 수준입니다"(마침표는 부르는 쪽). 조사는 회사명 받침으로 선택(josa). */
+/** 두 금액 비교 문구: "{회사}가 N% 높습니다" 또는 "두 회사가 비슷한 수준입니다"(마침표는 부르는 쪽). 조사는 회사명 받침으로 선택(josa). */
 function compareText(aName: string, aVal: number, bName: string, bVal: number): string {
   const diff = pct(Math.max(aVal, bVal), Math.min(aVal, bVal));
   if (diff < 3) return "두 회사가 비슷한 수준입니다";
   const higher = aVal >= bVal ? aName : bName;
-  return `${josa(higher, "이/가")} 약 ${diff}% 높습니다`;
+  return `${josa(higher, "이/가")} ${diff}% 높습니다`;
 }
 
 /**
@@ -106,7 +106,7 @@ function overallGapText(a: CompanyProfile, b: CompanyProfile): string {
   // 2026-12-25: "…보상 수준."처럼 끊기던 문장을 맺었다. 모두 종전보다 짧다(광고 위)
   if (abs === 0) return "임원을 뺀 평균은 거의 같습니다";
   if (abs < 3) return `임원을 뺀 평균 격차는 ${abs}% 이내로 거의 같습니다`;
-  return `임원을 뺀 평균은 ${josa(a.name.ko, "이/가")} 약 ${abs}% ${avg > 0 ? "높습니다" : "낮습니다"}`;
+  return `임원을 뺀 평균은 ${josa(a.name.ko, "이/가")} ${abs}% ${avg > 0 ? "높습니다" : "낮습니다"}`;
 }
 
 /** 인센티브 비중 차이 분석. */
@@ -306,7 +306,7 @@ function deepVerdictText(
     const cumWinner = s.aCum15 >= s.bCum15 ? a : b;
     if (cumWinner.id === salaryWinner.id && diff >= 100000000) {
       const ahead = s.aSenior === s.bSenior ? "신입 연봉과 15년 누적에서" : "신입·시니어·15년 누적 전 구간에서";
-      return `${ahead} ${josa(cumWinner.name.ko, "이/가")} 앞서는 조합으로, 15년 재직 가정 시 세전 누적 격차가 약 ${formatSalaryKorean(diff)}까지 벌어집니다. 장기 재직을 전제한다면 격차가 구조적입니다.`;
+      return `${ahead} ${josa(cumWinner.name.ko, "이/가")} 앞서는 조합으로, 15년 재직 가정 시 세전 누적 격차가 약 ${formatSalaryKorean(diff)}까지 벌어집니다.`;
     }
     if (diff < 10000000) {
       return `15년 누적 세전 소득 격차가 1,000만원 미만으로, 장기 보상 총량은 사실상 동일한 조합입니다. 연봉 이외의 근무 조건이 결정 변수가 됩니다.`;
@@ -443,7 +443,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
       question: `${josa(a.name.ko, "과/와")} ${b.name.ko} 시니어 연봉은 어디가 높나요?`,
       answer: `시니어(6~10년) 영끌 연봉은 ${a.name.ko} 약 ${formatSalaryKorean(
         aSenior
-      )}, ${b.name.ko} 약 ${formatSalaryKorean(bSenior)} 수준으로 ${compareText(
+      )}, ${b.name.ko} 약 ${formatSalaryKorean(bSenior)}으로 ${compareText(
         a.name.ko,
         aSenior,
         b.name.ko,
@@ -590,7 +590,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             <strong>시니어 비교</strong> — 경력 6~10년 시니어급은 {a.name.ko}{" "}
             {formatSalaryKorean(aSenior)}, {b.name.ko} {formatSalaryKorean(bSenior)},{" "}
             {compareText(a.name.ko, aSenior, b.name.ko, bSenior)}. 신입 대비 시니어의 연봉
-            상승률은 {a.name.ko} 약 {pct(aSenior, aEntry)}%, {b.name.ko} 약 {pct(bSenior, bEntry)}%
+            상승률은 {a.name.ko} {pct(aSenior, aEntry)}%, {b.name.ko} {pct(bSenior, bEntry)}%
             수준입니다.
           </p>
           {/* incentiveBasis(현재 SK하이닉스만, 운영자 2026-11-22)가 없으면 세 식은 종전 글자('의 인센티브 타깃은 기본급의 '·' 타깃 '·
@@ -696,7 +696,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                     .{" "}
                     {Math.abs(aCum15.cumulative - bCum15.cumulative) < 10000000
                       ? "누적 격차가 1,000만원 미만으로 사실상 동일한 수준입니다."
-                      : `15년 재직 가정 시 ${josa((aCum15.cumulative >= bCum15.cumulative ? a : b).name.ko, "이/가")} 약 ${formatSalaryKorean(Math.abs(aCum15.cumulative - bCum15.cumulative))} 더 모으는 격차입니다.`}
+                      : `15년 재직 가정 시 ${josa((aCum15.cumulative >= bCum15.cumulative ? a : b).name.ko, "이/가")} 약 ${formatSalaryKorean(Math.abs(aCum15.cumulative - bCum15.cumulative))} 더 모읍니다.`}
                   </p>
                   <p className="mt-1 text-xs text-faint-blue">
                     ※ 직급별 평균 영끌 연봉을 연차 구간(신입 1~2년·주니어
