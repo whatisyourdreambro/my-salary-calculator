@@ -29,9 +29,9 @@ describe("hot-news-2026-extended 사실관계", () => {
 
   it("종부세 공동명의 공제는 2027년분부터 비거주면 1인당 6억원(종합부동산세법 제8조제1항제2호)", () => {
     const t = text("newlywed-joint-ownership-2026");
-    expect(t).toContain("2027년분부터 단독 거주 14억, 공동 비거주 6억씩");
+    expect(t).toContain("2027년분부터 거주 단독 14억·비거주 공동 6억씩");
     expect(t).not.toContain("(12억 공제·세액공제)");
-    expect(text("newlywed-asset-tax-saving-2026")).toContain("2026년분 종부세는 인별 9억원");
+    expect(text("newlywed-asset-tax-saving-2026")).toContain("2026년분 종부세 공제는 인별 9억원");
   });
 
   it("분배락 전 매도 비과세는 ETF로 한정하고, 농지 감면은 보유가 아니라 경작 기간이다", () => {
