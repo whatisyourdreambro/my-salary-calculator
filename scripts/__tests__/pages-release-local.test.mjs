@@ -120,7 +120,7 @@ test('wrong publication identity or skipped purge prevents document checks and n
 
 test('incomplete, stale, unpinned or rendering HTTP result never permits IndexNow', async () => {
   for (const reportOverride of [{ finished: false }, { commit: OTHER }, { deploymentId: 'wrong' }, { canonicalVerifiedBefore: false },
-    { canonicalVerifiedAfter: false }, { purgeVerified: false }, { attemptedRequests: 15 }, { results: [] },
+    { canonicalVerifiedAfter: false }, { purgeVerified: false }, { attemptedRequests: 15 }, { expectedRequests: 15 }, { results: [] },
     { results: Array.from({ length: 16 }, () => ({ contractPassed: false })) }, { executedDocumentJavaScript: true },
     { subresourceRequests: 1 }, { followedRedirects: 1 }, { automaticRetries: 1 }]) {
     const f = fixture({ reportOverride }); await assert.rejects(f.run()); assert.equal(f.calls.at(-1), 'http');
@@ -183,4 +183,6 @@ test('packaging child has no shell, never emits raw output, and rejects a failed
     assert.equal(observed.length, 1); assert.equal(observed[0].options.shell, false); assert.equal(observed[0].options.env, env);
     assert.deepEqual(observed[0].args.slice(1), ['build', '--mode', 'production']);
   }
+  for (const command of ['start', 'deploy', undefined])
+    assert.throws(() => runLocalPackagingChild('/synthetic', command, {}, () => assert.fail('No child process')), { code: 'ERR_ASSERTION' });
 });

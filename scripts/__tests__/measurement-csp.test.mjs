@@ -64,7 +64,7 @@ const REQUIRED_REQUESTS = [
   ['img-src', 'data:image/png;base64,AAAA'], ['font-src', 'https://www.moneysalary.com/fonts/subset.woff2'],
 ];
 
-// The host-allowlist policy enforced from 2026-10-17 until this change. Its 186 regional
+// The host-allowlist policy enforced from 2026-10-17 until the 2026-11-01 change. Its 186 regional
 // www.google.<TLD> image hosts are represented by two of them.
 const OCTOBER_POLICY = [
   "default-src 'self'",
@@ -142,6 +142,8 @@ test('offline matcher follows CSP3 fallback, scheme, host, port and path rules',
     ['img-src', 'https://port.example/x.png', false], ['img-src', 'https://paths.example/assets/deep/x.png', true],
     ['img-src', 'https://paths.example/other/x.png', false], ['img-src', 'https://paths.example/Exact.png', true],
     ['img-src', 'https://paths.example/exact.png', false], ['img-src', 'https://paths.example/Exact.png/more', false],
+    // An https-only host never allows cleartext, and a host source never covers data:.
+    ['img-src', 'http://a.b.cdn.example/x.png', false], ['img-src', 'data:image/png;base64,AAAA', false],
   ];
   assert.deepEqual(cases.filter(([directive, href, allowed]) => cspAllows(policy, directive, href) !== allowed), []);
   assert.ok(!cspAllows("img-src 'self'", 'img-src', 'blob:https://www.moneysalary.com/00000000-0000-0000-0000-000000000000'));
