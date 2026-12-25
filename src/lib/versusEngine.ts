@@ -8,7 +8,6 @@ export interface ComparisonResult {
  totalComp: { a: number; b: number; winner: "a" | "b" | "draw" };
  realHourlyWage: { a: number; b: number; winner: "a" | "b" | "draw" };
  workLifeScore: { a: number; b: number; winner: "a" | "b" | "draw" };
- growthScore: { a: number; b: number; winner: "a" | "b" | "draw" };
  };
  radarData: {
  subject: string;
@@ -56,11 +55,6 @@ export class CompanyComparator {
  const scoreWL_A = Math.min((companyA.workLife.vacation.usageRate + (100 - companyA.workLife.weeklyHours.real)) / 2, 100); // Rough heuristic
  const scoreWL_B = Math.min((companyB.workLife.vacation.usageRate + (100 - companyB.workLife.weeklyHours.real)) / 2, 100);
 
- // 성장 점수는 별도 데이터가 없어 문화 점수와 같은 값이다 — 레이더에 '성장' 축을 따로 그리면 문화 축과 늘 같은 값이
- // 두 번 나와 독립 지표처럼 보였다(2026-10-05 감사 code61-03). 레이더에서는 뺀다(metrics.growthScore 는 호환용으로 남김).
- const scoreGrowthA = companyA.culture.score * 10;
- const scoreGrowthB = companyB.culture.score * 10;
-
  // 3. Generate Verdict
  // 2026-10-05 감사 code61-02: B 가 연봉·시급 모두 앞설 때도 A 처럼 압승 판정(종전에는 고른 칸에 따라 중립 문구),
  // 조사 '가'·'를' 은 회사명 받침에 맞춰 josa() 로(쿠팡가 → 쿠팡이).
@@ -98,12 +92,8 @@ export class CompanyComparator {
  b: scoreWL_B,
  winner: scoreWL_A > scoreWL_B ? "a" : scoreWL_B > scoreWL_A ? "b" : "draw",
  },
- growthScore: {
- a: scoreGrowthA,
- b: scoreGrowthB,
- winner: scoreGrowthA > scoreGrowthB ? "a" : scoreGrowthB > scoreGrowthA ? "b" : "draw",
  },
- },
+ // '성장' 축은 두지 않는다 — 별도 자료가 없어 문화 축과 늘 같은 값이 두 번 나왔다(2026-10-05 감사 code61-03)
  radarData: [
  { subject: "연봉 (Money)", A: Math.round(scoreMoneyA), B: Math.round(scoreMoneyB), fullMark: 100 },
  { subject: "워라밸 (Balance)", A: Math.round(scoreWL_A), B: Math.round(scoreWL_B), fullMark: 100 },

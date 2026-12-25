@@ -26,12 +26,14 @@ const PAGES: Record<string, { file: string; adTags: string[] }> = {
   "/tools/real-estate/gift-tax": { file: "src/app/tools/layout.tsx", adTags: ["<HomeTopAd", "<InArticleAd", "<CoupangBanner"] },
   // 2026-11-18 R4 CALCMISC: 입력칸 '퇴사일'이 마지막 근무일이라는 것(고용노동부 계산기의 퇴직일자는 그다음 날)을 마지막 광고 아래에서 알린다.
   "/tools/finance/severance": { file: "src/app/tools/layout.tsx", adTags: ["<HomeTopAd", "<InArticleAd", "<CoupangBanner"] },
+  // 2026-12-25 SEARCHINTENT-17: 2027년 공휴일·월별 근무일수(값은 y27ToolExplainersMisc07.test 가 koreanHolidays.ts 로 다시 센다).
+  "/tools/date/work-days": { file: "src/app/tools/layout.tsx", adTags: ["<HomeTopAd", "<InArticleAd", "<CoupangBanner"] },
 };
 
 const visibleText = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
 
 describe("lens-meta-F10 도구 설명 글", () => {
-  it("대상은 8곳뿐이다(11/13 6곳 + 11/15 증여세 계산기 + 11/18 퇴직금 세금 계산기)", () => {
+  it("대상은 9곳뿐이다(11/13 6곳 + 11/15 증여세 계산기 + 11/18 퇴직금 세금 계산기 + 12/25 영업일 계산기)", () => {
     expect(Object.keys(TOOL_EXPLAINERS).sort()).toEqual(Object.keys(PAGES).sort());
   });
 
@@ -123,7 +125,10 @@ describe("lens-meta-F10 도구 설명 글", () => {
     const code = readFileSync("src/lib/toolExplainers.ts", "utf8")
       .split(/\r?\n/)
       .filter((line) => !/^\s*(?:\/\/|\*|\/\*)/.test(line))
-      .join("\n");
+      .join("\n")
+      // 요율 포인터와 상관없는 연도 고정 사실 두 곳만 뺀다: 2027년 공휴일·근무일수, 중소기업 감면의 2027년 개정(조특법 제30조)
+      .replace(/  "\/tools\/date\/work-days": \{[\s\S]*?\n  \},\n/, "")
+      .replace("2027년 소득부터는 사업장 지역에 따라 5~10년", "");
     expect(code, "연도 고정 사실을 새로 쓰려면 이 단언과 verify:tax switch_scan 을 함께 본다").not.toMatch(/20\d\d ?년/);
     const year = `${CURRENT_RATES_YEAR}년`;
     expect(getToolExplainer("/global")!.paragraphs[0]).toContain(`한국은 ${year} 기준으로`);

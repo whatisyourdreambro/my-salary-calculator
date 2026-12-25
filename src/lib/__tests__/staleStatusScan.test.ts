@@ -63,6 +63,7 @@ describe("parseDateStamps — 기본 날짜 형식 5종", () => {
 describe("findStatusWords", () => {
   it("상태 단어를 등장 순·중복 제거로 돌려주고 두 단어짜리는 붙여 쓴 것도 잡는다", () => {
     expect(findStatusWords("장기화로 미타결, 또 미타결 — 교섭중·심의 중")).toEqual(["장기화", "미타결", "교섭중", "심의 중"]);
+    expect(findStatusWords("시행령 공포 전(2026-12 기준)")).toEqual(["공포 전"]);
     expect(findStatusWords("발표 전·고시 전·확정 전·진행 중·예정·미정·전망")).toHaveLength(7);
   });
 });

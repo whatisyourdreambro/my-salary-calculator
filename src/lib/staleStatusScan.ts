@@ -27,6 +27,7 @@ export const STATUS_WORDS = [
   "발표 전",
   "고시 전",
   "확정 전",
+  "공포 전",
   "미정",
   "전망",
 ] as const;
