@@ -67,3 +67,26 @@ describe("R4 수리 2회차 — /guides 태그 링크 결과 수가 N 과 같다
     });
   }
 });
+
+// 2026-12-25 GUIDES-22: 연도 전환 때 제목·설명이 바뀌며 흔들리는 태그. [낱말, 운영본(6121c9485) 장수, 12/26 게시본 장수].
+// '2027' 은 세법 공포로 제목·설명에 2027년 기준이 들어간 글 때문에 6장을 넘어 이 태그 상태에서만 GuideMidAd 가 새로 생기고,
+// 'IT' 는 끝난 비자 안내를 고치며 6장으로 줄어 사라진다. '소득공제' 는 10장이 되어 '더 많은 가이드 보기' 가 생긴다.
+// 통합 단계가 이 세 상태의 광고 위치를 실측해 결정한다 — 새로 바뀌면 이 표에서 먼저 드러난다.
+const YEAR_SWITCH_COUNTS: ReadonlyArray<readonly [string, number, number]> = [
+  ["2027", 6, 9],
+  ["1월", 7, 7],
+  ["유예", 1, 1],
+  ["12월", 5, 4],
+  ["추석", 2, 1],
+  ["2026년", 48, 52],
+  ["IT", 7, 6],
+  ["소득공제", 9, 10],
+];
+
+describe("GUIDES-22 — 연도 전환 태그의 결과 수", () => {
+  for (const [query, before, now] of YEAR_SWITCH_COUNTS) {
+    it(`q=${query}: ${now}장 (운영본 ${before}장)`, () => {
+      expect(filterAndSortGuides(cards, { query }).length).toBe(now);
+    });
+  }
+});

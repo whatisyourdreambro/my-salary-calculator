@@ -63,14 +63,15 @@ const samsungTai2026 = baseRows.find(
 );
 const heroQuote = `머니샐러리가 국내 대기업 ${companyCount}개사의 성과급 지급률 기록 ${payoutCount}건을 기존 보도·공시 출처에서 집계했다. 월 기본급 대비·연봉 대비·정액 세 기준을 분리했으며, 예상·잠정합의·평가별 조건은 각 행의 비고를 확인해야 한다. 실제 지급을 새로 검증한 값은 아니다.`;
 const statQuote = samsungTai2026
-  ? `집계에 따르면 2026년 상반기 삼성전자 TAI(목표달성장려금)는 메모리사업부 기준 월 기본급의 ${samsungTai2026.percentOfBase}%였다. 같은 제도 안에서도 사업부별 지급률은 최대 4배까지 갈렸다.`
+  ? // 하반기 TAI 메모리 100%·생활가전 12.5% (2026-12-22 보도, https://zdnet.co.kr/view?no=20261222150706)
+    `집계에 따르면 2026년 하반기 삼성전자 TAI(목표달성장려금)는 메모리사업부 기준 월 기본급의 ${samsungTai2026.percentOfBase}%였다. 같은 제도 안에서도 사업부별 지급률은 최대 8배까지 갈렸다.`
   : heroQuote;
 
 const faqs = [
   {
     question: "'월 기본급 대비'와 '연봉 대비' 지급률은 어떻게 다른가요?",
     answer:
-      "예를 들어 '월 기본급의 600%'는 월 기본급 6개월치입니다. 연봉 대비 비율은 월 기본급과 기준연봉의 관계에 따라 달라집니다. '연봉의 50%'(삼성 OPI 상한 방식)와는 계산 기준이 다르므로 같은 %숫자만 비교하면 왜곡이 생깁니다. 이 리포트는 세 기준을 분리해 집계합니다.",
+      "예를 들어 '월 기본급의 600%'는 월 기본급 6개월치입니다. 연봉 대비 비율은 월 기본급과 기준연봉의 관계에 따라 달라집니다. '연봉의 50%'(삼성 OPI 상한 방식)와는 계산 기준이 다르므로 % 숫자만 비교하면 왜곡이 생깁니다. 이 리포트는 세 기준을 분리해 집계합니다.",
   },
   {
     question: "이 지급률 데이터의 출처는 무엇인가요?",
@@ -260,10 +261,10 @@ export default function BonusPayoutHistoryReport() {
           </h2>
           <p className="text-sm leading-7 text-muted-blue">
             회사마다 성과급 기준이 다릅니다. <strong className="text-navy">월 기본급 대비 %</strong>(현대차
-            500%, SK하이닉스 PS 등), <strong className="text-navy">연봉 대비 %</strong>(삼성 OPI 최대
+            400%, SK하이닉스 PS 등), <strong className="text-navy">연봉 대비 %</strong>(삼성 OPI 최대
             50% 등), <strong className="text-navy">정액</strong>(네이버 RSU 등) — 기준이 다른 숫자를
             한 표에서 순위 매기면 왜곡이 생기므로, 이 리포트는 세 기준을 분리해 집계합니다.
-            월 기본급의 600%는 기본급 6개월치이며, 연봉 대비 비율은 기준연봉과의 관계에 따라 달라집니다.
+            월 기본급의 600%는 기본급 6개월치입니다.
           </p>
         </section>
 
@@ -309,7 +310,7 @@ export default function BonusPayoutHistoryReport() {
           </h2>
           <ul className="space-y-2 text-sm leading-7 text-muted-blue">
             <li>
-              · 머니샐러리 성과급 계산기 {companyCount}종의 데이터 파일에 기록된 지급률을
+              · 머니샐러리 성과급 계산기 {companyCount}종에 기록된 지급률을
               집계 — 각 행의 연도·출처·비고 조건을 함께 확인하세요.
             </li>
             <li>
@@ -321,7 +322,6 @@ export default function BonusPayoutHistoryReport() {
               · 사업부·직군에 따라 실제 수령액은 다릅니다. 개인별 예상액은 각 회사
               계산기에서 월 기본급을 넣어 확인하세요.
             </li>
-            <li>· 전사 정확성은 원본 파일 대조 스크립트로 검증했습니다(불일치 0).</li>
           </ul>
         </section>
 
