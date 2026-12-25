@@ -18,7 +18,8 @@ export default function UpdatedBadge({ date, prefix, className }: UpdatedBadgePr
   if (Number.isNaN(parsed.getTime())) return null;
 
   const iso = parsed.toISOString().slice(0, 10);
-  const text = `${parsed.getFullYear()}년 ${parsed.getMonth() + 1}월 업데이트`;
+  // ISO 날짜는 UTC 자정으로 읽힌다 — 표시도 UTC 로 맞춰야 서쪽 시간대에서 1일 날짜가 지난달로 밀리지 않는다
+  const text = `${parsed.getUTCFullYear()}년 ${parsed.getUTCMonth() + 1}월 업데이트`;
 
   return (
     <span

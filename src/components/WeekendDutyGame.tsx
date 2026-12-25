@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Calendar, Users, Play, RotateCcw, Settings,
@@ -9,6 +9,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
+import { isImageDownloadRestricted } from "@/lib/inAppBrowser";
 
 type Preference = "HOPE" | "NEUTRAL" | "NON_HOPE" | "UNAVAILABLE";
 
@@ -55,10 +56,16 @@ export default function WeekendDutyGame() {
   });
 
   const resultRef = useRef<HTMLDivElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const [previewRequest, setPreviewRequest] = useState(0);
 
+  // 타이머는 하나만 — 앞 안내의 타이머가 뒤 안내("저장됐어요")를 일찍 지우지 않게 한다
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
   const showToast = (msg: string) => {
+    clearTimeout(toastTimer.current);
     setToast(msg);
-    setTimeout(() => setToast(null), 2800);
+    toastTimer.current = setTimeout(() => setToast(null), 2800);
   };
 
   // 같은 날짜를 두 번 넣으면 한 칸·한 key 를 나눠 같은 사람이 그날 두 번 뽑혔다 — 날짜만 중복 제거(동명이인은 id 가 달라 그대로)
@@ -156,17 +163,26 @@ export default function WeekendDutyGame() {
 
   const handleDownload = async () => {
     if (!resultRef.current) return;
+    // 네이버 앱·카카오톡 안에서는 파일 저장이 조용히 실패한다 — 아래 공유 패널의 미리보기를 열어 길게 눌러 저장하게 한다(SalaryTierCard 와 같은 방식)
+    if (isImageDownloadRestricted(navigator.userAgent) && actionsRef.current?.querySelector("[data-result-share-panel]")) {
+      setPreviewRequest((n) => n + 1);
+      return;
+    }
     showToast("📸 이미지 저장 중...");
-    const { default: html2canvas } = await import("@/lib/captureElement");
-    const canvas = await html2canvas(resultRef.current, {
-      backgroundColor: "#0D1117",
-      scale: 2,
-    });
-    const link = document.createElement("a");
-    link.download = "당직근무표.png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-    showToast("✅ 이미지가 저장됐어요!");
+    try {
+      const { default: html2canvas } = await import("@/lib/captureElement");
+      const canvas = await html2canvas(resultRef.current, {
+        backgroundColor: "#0D1117",
+        scale: 2,
+      });
+      const link = document.createElement("a");
+      link.download = "당직근무표.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("✅ 이미지가 저장됐어요!");
+    } catch {
+      showToast("이미지를 저장하지 못했어요. 다시 시도해 주세요.");
+    }
   };
 
   const resetAll = () => {
@@ -213,7 +229,7 @@ export default function WeekendDutyGame() {
               aria-describedby="weekend-duty-dates-help"
               value={datesInput}
               onChange={e => setDatesInput(e.target.value)}
-              placeholder={"11/23\n11/24\n11/30\n12/07"}
+              placeholder={"1/9 토\n1/10 일\n1/16 토\n1/17 일"}
               className="w-full h-44 bg-black/30 border border-white/10 rounded-xl p-4 text-white placeholder:text-gray-400 focus:border-emerald-500/50 outline-none resize-none font-sans tabular-nums text-sm"
             />
             <p id="weekend-duty-dates-help" className="text-xs text-gray-400 mt-2">쉼표(,)나 엔터로 구분</p>
@@ -237,18 +253,18 @@ export default function WeekendDutyGame() {
           <div className="md:col-span-2 bg-[#191d23] border border-white/10 p-8 rounded-3xl flex flex-col md:flex-row gap-8 items-center justify-between">
             <div className="flex gap-8">
               <div className="text-center">
-                <label className="block text-sm font-bold text-gray-400 mb-3">일일 근무 인원</label>
+                <span className="block text-sm font-bold text-gray-400 mb-3">일일 근무 인원</span>
                 <div className="flex items-center gap-3 bg-black/30 rounded-xl px-4 py-2 border border-white/10">
                   <button aria-label="일일 근무 인원 줄이기" onClick={() => setShiftsPerDay(Math.max(1, shiftsPerDay - 1))} className="text-gray-400 hover:text-white font-bold text-xl w-8">-</button>
-                  <span className="font-black text-2xl text-emerald-400 w-8 text-center">{shiftsPerDay}</span>
+                  <span aria-live="polite" className="font-black text-2xl text-emerald-400 w-8 text-center">{shiftsPerDay}</span>
                   <button aria-label="일일 근무 인원 늘리기" onClick={() => setShiftsPerDay(shiftsPerDay + 1)} className="text-gray-400 hover:text-white font-bold text-xl w-8">+</button>
                 </div>
               </div>
               <div className="text-center">
-                <label className="block text-sm font-bold text-gray-400 mb-3">기본 근무 제한</label>
+                <span className="block text-sm font-bold text-gray-400 mb-3">기본 근무 제한</span>
                 <div className="flex items-center gap-3 bg-black/30 rounded-xl px-4 py-2 border border-white/10">
                   <button aria-label="기본 근무 제한 줄이기" onClick={() => setDefaultMaxShifts(Math.max(1, defaultMaxShifts - 1))} className="text-gray-400 hover:text-white font-bold text-xl w-8">-</button>
-                  <span className="font-black text-2xl text-sky-400 w-8 text-center">{defaultMaxShifts}</span>
+                  <span aria-live="polite" className="font-black text-2xl text-sky-400 w-8 text-center">{defaultMaxShifts}</span>
                   <button aria-label="기본 근무 제한 늘리기" onClick={() => setDefaultMaxShifts(defaultMaxShifts + 1)} className="text-gray-400 hover:text-white font-bold text-xl w-8">+</button>
                 </div>
               </div>
@@ -420,12 +436,13 @@ export default function WeekendDutyGame() {
 
       {/* Step 4: Result */}
       {gameState.step === "result" && (
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+        // initial={false}: 이 상자 안에 광고가 있다 — 광고를 감싼 상자는 투명하거나 옮겨진 상태로 시작하지 않는다
+        <motion.div initial={false} animate={{ opacity: 1, y: 0 }}>
           <div ref={resultRef} data-share-color-scope className="text-white bg-[#0D1117] rounded-3xl border border-white/10 p-8 md:p-12 max-w-4xl mx-auto">
             <div className="text-center mb-10">
               <div className="text-4xl mb-3">🎉</div>
               <h2 className="text-3xl font-black text-white mb-2">최종 근무표</h2>
-              <p className="text-gray-500">공정한 추첨으로 확정된 결과입니다</p>
+              <p className="text-gray-400">공정한 추첨으로 확정된 결과입니다</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
@@ -442,7 +459,7 @@ export default function WeekendDutyGame() {
                           {w.preferences[date] === "NON_HOPE" && <Frown size={12} className="text-amber-400" />}
                         </div>
                       ))}
-                      {workers.length === 0 && <span className="text-gray-600 italic text-sm">배정 없음</span>}
+                      {workers.length === 0 && <span className="text-gray-400 italic text-sm">배정 없음</span>}
                     </div>
                   </div>
                 );
@@ -457,7 +474,7 @@ export default function WeekendDutyGame() {
                     <span className="font-bold text-gray-300 text-sm">{p.name}</span>
                     <span className={`font-black text-lg ${p.assignedShifts.length > p.maxShifts ? "text-red-400" : "text-emerald-400"}`}>
                       {p.assignedShifts.length}
-                      <span className="text-xs text-gray-600 font-normal">/{p.maxShifts}</span>
+                      <span className="text-xs text-gray-400 font-normal">/{p.maxShifts}</span>
                     </span>
                   </div>
                 ))}
@@ -471,7 +488,7 @@ export default function WeekendDutyGame() {
           </div>
 
           {/* Share & Actions — mt-8: 위 결과 인접 광고 아래 32px(2026-10-05 운영자 승인 #5, 광고 아래만) */}
-          <div className="max-w-4xl mx-auto mt-8">
+          <div ref={actionsRef} className="max-w-4xl mx-auto mt-8">
             <motion.button
               whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
               onClick={handleDownload}
@@ -483,6 +500,7 @@ export default function WeekendDutyGame() {
               title="주말 당직 추첨 완료! 머니샐러리 당직 추첨기로 공정하게 뽑았어요 🎲"
               description="운명의 룰렛으로 공정하게 당직을 배정하는 주말 당직 추첨기"
               getShareImage={captureResultImage}
+              openPreviewRequest={previewRequest}
               className="justify-center mt-4"
             />
           </div>
@@ -507,6 +525,7 @@ export default function WeekendDutyGame() {
             animate={{ opacity: 1, y: 0, x: "-50%" }}
             exit={{ opacity: 0, y: 30, x: "-50%" }}
             className="fixed bottom-8 left-1/2 bg-gray-900 border border-white/20 text-white px-6 py-3 rounded-full text-sm font-bold shadow-2xl z-[100] whitespace-nowrap"
+            role="status"
           >
             {toast}
           </motion.div>

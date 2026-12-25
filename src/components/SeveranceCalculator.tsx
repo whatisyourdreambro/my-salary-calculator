@@ -36,12 +36,14 @@ const Accordion = ({
  {/* 접근성 표준 패턴: 헤딩이 버튼을 감싸야 함 (button 안 heading 금지) */}
  <h3 className="text-md font-semibold">
  <button
+ type="button"
  onClick={() => setIsOpen(!isOpen)}
  aria-expanded={isOpen}
  className="w-full flex justify-between items-center p-4 bg-card hover:bg-secondary/50 transition-colors text-md font-semibold"
  >
  <span>{title}</span>
  <ChevronDown
+ aria-hidden="true"
  className={`transform transition-transform duration-200 ${ isOpen ? "rotate-180" : "rotate-0" }`}
  />
  </button>
@@ -123,7 +125,7 @@ export default function SeveranceCalculator() {
 
  const handleSaveData = () => {
  if (result.estimatedSeverancePay <= 0 && pensionType !== "dc") {
- alert("퇴직금이 계산되지 않았습니다. 정보를 먼저 입력해주세요.");
+ alert("퇴직금이 계산되지 않았습니다. 1년 이상 근무한 기간과 최근 3개월 급여를 입력해 주세요.");
  return;
  }
  if (pensionType === "dc") {
@@ -156,6 +158,8 @@ export default function SeveranceCalculator() {
  ].map((item) => (
  <button
  key={item.id}
+ type="button"
+ aria-pressed={pensionType === item.id}
  onClick={() => setPensionType(item.id as "severance" | "db" | "dc")}
  className={`w-full py-2.5 text-sm font-bold rounded-lg transition-colors ${
  pensionType === item.id
@@ -302,10 +306,11 @@ export default function SeveranceCalculator() {
  <div className="flex justify-between"><span>산출세액:</span><span className="tabular-nums">{result.details?.calculatedTax.toLocaleString('ko-KR')}원</span></div>
  </div>
  <div className="mt-4 pt-4 border-t border-dashed border-border">
+ {/* 소득세법 제129조 제1항 제5호의3(2026-01-01 시행): 실제 수령연차 10년 이하 70%, 20년 이하 60%, 20년 초과 50% 부과 */}
  <h4 className="font-bold text-sm mb-2 text-center text-foreground">💡 IRP 계좌로 이전 시 혜택</h4>
- <p className="text-xs text-center text-muted-foreground mb-2">퇴직금을 IRP 계좌로 이전하여 연금으로 수령 시, 퇴직소득세의 30%를 감면받을 수 있습니다.</p>
+ <p className="text-xs text-center text-muted-foreground mb-2">퇴직금을 IRP로 옮겨 연금으로 받으면 퇴직소득세가 10년 차까지 30%, 11~20년 차는 40%, 21년 차부터는 50% 줄어듭니다.</p>
  <div className="p-3 bg-primary/10 rounded-lg text-center">
- <p className="text-sm font-semibold">감면 후 예상 세금</p>
+ <p className="text-sm font-semibold">30% 감면 때 예상 세금</p>
  <p className="text-lg font-bold text-primary"><CountUp end={(result.incomeTax + result.localTax) * 0.7} separator="," /> 원</p>
  </div>
  </div>

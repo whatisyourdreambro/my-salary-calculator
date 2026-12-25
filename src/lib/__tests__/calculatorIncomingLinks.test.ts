@@ -104,6 +104,9 @@ describe("all registry calculators retain distinct incoming content links", () =
       const expected = new Set([
         ...(client.relatedCards ?? []).map(card => `/calc/${card.slug}`),
         ...next, ...fallback.map(item => item.path),
+        // 설명·FAQ·유의사항 글 안의 '(/calc/…)' 경로 링크 (TextWithPaths, 2026-12-25)
+        ...[calc.explanation ?? "", calc.details ?? "", ...(calc.faqs ?? []).map(faq => faq.a), ...(calc.caveats ?? [])]
+          .flatMap(text => [...text.matchAll(/\((\/calc\/[a-z0-9-]+)\)/g)].map(match => match[1])),
       ].filter(target => targetSet.has(target)));
       expect(new Set([...outgoing.get(path)!].filter(target => targetSet.has(target))), path).toEqual(expected);
       expect(client.relatedCards, path).toHaveLength((calc.relatedSlugs ?? []).filter(slug => targetSet.has(`/calc/${slug}`) && slug !== calc.slug).length);

@@ -130,7 +130,7 @@ export default function WealthChart({ monthlyNetSalary }: WealthChartProps) {
  <option value={1000000000}>10억 (국민 목표)</option>
  <option value={2000000000}>20억 (여유로운 삶)</option>
  <option value={5000000000}>50억 (부자의 상징)</option>
- <option value={10000000000}>100억 (Mung&apos;s Dream)</option>
+ <option value={10000000000}>100억 (꿈의 목표)</option>
  </select>
  </div>
  </div>
@@ -235,7 +235,7 @@ export default function WealthChart({ monthlyNetSalary }: WealthChartProps) {
  <div className="bg-primary/5 rounded-xl p-4 flex gap-3 items-start border border-primary">
  <div className="text-2xl">💡</div>
  <div>
- <h4 className="font-bold text-primary text-sm">Mung&apos;s Wealth Tip</h4>
+ <h4 className="font-bold text-primary text-sm">자산 성장 팁</h4>
  {/* 나이는 묻지 않으므로(계산은 30세 출발 가정) '{n}세에' 대신 차트 기준선과 같은 '{n}년 뒤' — 낱말마다 종전 이하
  ('{나이}세에'→'{n}년', '목표액'→'뒤', '거대해집니다!'→'커집니다!'; 낱말 수가 같아 keep-all 줄바꿈에서도 줄이 늘 수 없다.
  목표액은 위 '목표: …원' 배지가 말한다; 2026-11-15 N2-components-03, components-b05-M01) */}
