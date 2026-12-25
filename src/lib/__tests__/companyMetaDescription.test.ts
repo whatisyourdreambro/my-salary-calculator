@@ -116,7 +116,14 @@ const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   "samsung-sdi": "삼성SDI 연봉 2026 — 신입 6,800만원~시니어 9,300만원 직급별 연봉표 | 머니샐러리",
   "lg-display": "LG디스플레이 연봉 2026 — 신입 5,550만원~시니어 8,900만원 직급별 연봉표 | 머니샐러리",
   "posco-dx": "포스코DX 연봉 2026 — 신입 6,900만원~시니어 8,400만원 직급별 연봉표 | 머니샐러리",
+  // 2026-12-25 은행·보험 묶음 — 은행연합회 직급별 공시와 보도된 초봉·성과급에 맞춤(y27PayTablesB.test.ts)
+  ibk: "IBK기업은행 연봉 2026 — 신입 6,200만원~시니어 8,350만원 직급별 연봉표 | 머니샐러리",
+  "hyundai-marine": "현대해상 연봉 2026 — 신입 5,800만원~시니어 9,900만원 직급별 연봉표 | 머니샐러리",
+  "kb-insurance": "KB손해보험 연봉 2026 — 신입 5,800만원~시니어 9,850만원 직급별 연봉표 | 머니샐러리",
+  "meritz-fire": "메리츠화재 연봉 2026 — 신입 9,750만원~시니어 1억 4,700만원 직급별 연봉표 | 머니샐러리",
 };
+/** 제목의 신입·시니어 금액은 그대로이고 설명 속 책임급 금액만 바로잡은 회사(2026-12-25, 은행연합회 직급별 공시) */
+const PAY_TABLE_LEAD_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank"]);
 const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? snapshot[id];
 /** 상호 변경 회사의 적용 후 description 머리 문장 — seo.ts buildCompanyMetadata 와 같은 규칙(B34). 그 밖의 회사는 빈 문자열 */
 const nameChangeLead = (c: CompanyProfile) =>
@@ -434,7 +441,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
 
   it("description·og·twitter·RSS description 이 전 회사 bd68d860 출력과 같다", () => {
     at(BEFORE);
-    for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES))) {
+    for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES) && !PAY_TABLE_LEAD_ONLY.has(x.id))) {
       const { metadata, description } = metaOf(c);
       expect(description, c.id).toBe(pre.descriptions[c.id]);
       expect(metadata.openGraph?.description, c.id).toBe(pre.descriptions[c.id]);
