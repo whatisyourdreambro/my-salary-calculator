@@ -146,7 +146,7 @@ describe("it-rsu-vs-cash-bonus-2026 — RSU와 현금 성과급 (엔티티 형�
     const noIns = calcBonusNet(RSU_EXAMPLE.salary, RSU_EXAMPLE.grant, 0, false, INSURANCE_RATES_2026);
     expect(RSU_CASH_NET).toEqual(cash);
     expect(RSU_NO_INSURANCE).toEqual(noIns);
-    // 엔진과 무관한 손 계산값(2026 세율·요율, 연봉 8,000만 + 3,000만)
+    // 엔진과 무관한 손 계산값(2026 세율·요율, 연봉 8,000만 + 3,000만). 산출세액은 원 단위 반올림 — 그러지 않으면 소득세가 1원 적다
     expect(cash).toMatchObject({ incomeTaxDelta: 6_554_349, localTaxDelta: 655_435, pensionDelta: 0, healthDelta: 1_220_215, empInsDelta: 270_000, net: 21_300_001 });
     expect(noIns).toMatchObject({ incomeTaxDelta: 6_912_000, localTaxDelta: 691_200, net: 22_396_800 });
     const html = guide(slug).content;

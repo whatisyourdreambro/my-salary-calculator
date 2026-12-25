@@ -62,6 +62,7 @@ const SLOT_ID = "5077529791";
 const MARKER = 'data-msy-ad="company-upper"';
 const ASIDE_CLASS = "max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 my-12 min-h-[344px] lg:min-h-[324px]";
 const adTag = (name: string) => `<i data-test-ad="${name}"></i>`;
+const AD_ORDER = "CalcResultAd > CompanyTopAd > GuideMidAd > Display2Ad > InArticleAd > HomeTopAd > SidebarAd";
 const count = (s: string, sub: string) => s.split(sub).length - 1;
 // 사명 안내(company.nameChange — 현재 LIG넥스원) 래퍼. K1 아래·연봉표 위 (2026-11-01 운영자 승인 B11·P3G-04)
 const NOTICE_WRAPPER =
@@ -127,6 +128,9 @@ describe("회사 상세 K1 신규 유닛 — 전수 렌더(env 설정)", () => {
       if (count(html, adTag("MultiplexAd")) !== 0) bad.push(`${id}: Multiplex 배치됨(A4 게이트)`);
       // HomeTop 은 페이지 끝(가이드중간·디스플레이2·인아티클 뒤) 그대로
       if (!(html.indexOf(adTag("InArticleAd")) < html.indexOf(adTag("HomeTopAd")))) bad.push(`${id}: HomeTop 이 페이지 끝이 아님`);
+      // 광고 일곱 개의 순서 전체 — 가이드중간·디스플레이2·인아티클끼리 자리를 바꿔도 잡는다(2026-12-25)
+      const order = [...html.matchAll(/data-test-ad="(\w+)"/g)].map((m) => m[1]).join(" > ");
+      if (order !== AD_ORDER) bad.push(`${id}: 광고 순서 ${order}`);
     }
     expect(bad.slice(0, 20)).toEqual([]);
   });

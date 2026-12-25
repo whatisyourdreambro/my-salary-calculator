@@ -74,13 +74,14 @@ describe("DART 파생 회사 링크", () => {
   });
 
   it("랭킹 3종·업종 랭킹의 행 링크가 전부 실재 라우트", () => {
-    const hrefs = [
-      ...topRaiseRows.map((r) => r.href),
-      ...topTenureRows.map((r) => r.href),
-      ...topEmployeesRows.map((r) => r.href),
-      ...industryRankings.flatMap((ir) => ir.topRows.map((r) => r.href)),
+    // 표마다 따로 센다 — 합계로만 세면 한 표의 링크가 전부 사라져도 다른 표가 하한을 채워 통과한다
+    const lists: [string, (string | null)[], number][] = [
+      ["인상률", topRaiseRows.map((r) => r.href), 5], // 실측 11
+      ["근속", topTenureRows.map((r) => r.href), 20], // 실측 31
+      ["직원 수", topEmployeesRows.map((r) => r.href), 60], // 실측 82
+      ["업종별", industryRankings.flatMap((ir) => ir.topRows.map((r) => r.href)), 150], // 실측 219
     ];
-    expect(deadFromHrefs(hrefs, 200)).toEqual([]); // 실측 343
+    for (const [name, hrefs, min] of lists) expect(deadFromHrefs(hrefs, min), name).toEqual([]);
   });
 
   it("회사 id 키 맵(통계·업종순위)이 전부 실재 라우트", () => {
