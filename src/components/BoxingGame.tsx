@@ -30,22 +30,21 @@ export default function BoxingGame({
  const [log, setLog] = useState<string[]>([]);
  const [attacker, setAttacker] = useState<"A" | "B" | null>(null);
  const [cameraShake, setCameraShake] = useState(0);
+ const poseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
- // Determine stats based on salary data
- // The winner is PRE-DETERMINED by the comparison result to ensure accuracy
- const trueWinner = result.metrics.totalComp.winner === "a" ? "A" : "B";
- const damageA = trueWinner === "A" ? 15 : 8;
- const damageB = trueWinner === "B" ? 15 : 8;
+ // 총보상이 높은 쪽이 더 자주(65%)·더 세게 때린다. 승패는 확률이라 비교 결과와 다를 수 있다.
+ // 총보상이 같으면(draw) 두 회사의 확률과 세기를 같게 둔다.
+ const compWinner = result.metrics.totalComp.winner;
+ const damageA = compWinner === "b" ? 8 : 15;
+ const damageB = compWinner === "a" ? 8 : 15;
 
  useEffect(() => {
- let interval: NodeJS.Timeout;
+ let interval: ReturnType<typeof setInterval> | undefined;
 
  if (!winner) {
  interval = setInterval(() => {
- // Logic: The winner attacks more often and hits harder
  const roll = Math.random();
- // 65% chance for the true winner to attack
- const isATurn = trueWinner === "A" ? roll < 0.65 : roll > 0.65;
+ const isATurn = compWinner === "a" ? roll < 0.65 : compWinner === "b" ? roll > 0.65 : roll < 0.5;
 
  if (isATurn) {
  setAttacker("A");
@@ -68,7 +67,8 @@ export default function BoxingGame({
  }
 
  // Reset attacker animation after a short delay
- setTimeout(() => {
+ if (poseTimer.current) clearTimeout(poseTimer.current);
+ poseTimer.current = setTimeout(() => {
  setAttacker(null);
  setCameraShake(0);
  }, 300);
@@ -77,7 +77,10 @@ export default function BoxingGame({
  }
 
  return () => clearInterval(interval);
- }, [winner, companyA, companyB, damageA, damageB, trueWinner]);
+ }, [winner, companyA, companyB, damageA, damageB, compWinner]);
+
+ // 건너뛰기로 창을 닫으면 남은 자세 복원 타이머도 정리한다.
+ useEffect(() => () => { if (poseTimer.current) clearTimeout(poseTimer.current); }, []);
 
  return (
  <dialog

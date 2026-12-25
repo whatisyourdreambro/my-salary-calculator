@@ -1,7 +1,7 @@
 // src/components/CurrencyInput.tsx
 "use client";
 
-import { useRef, useId, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import NumberInput from "@/components/NumberInput";
 
@@ -39,7 +39,6 @@ export default function CurrencyInput({
  className,
  description,
 }: CurrencyInputProps) {
- const inputRef = useRef<HTMLInputElement>(null);
  // 14차 — 접근성(a11y) 보강: label-input·select 명시 연결 (WCAG 2.1 레벨 A)
  const inputId = useId();
  const selectId = useId();
@@ -86,13 +85,12 @@ export default function CurrencyInput({
  </option>
  ))}
  </select>
- <span className="pointer-events-none absolute right-2 text-faint-blue">▼</span>
+ <span aria-hidden="true" className="pointer-events-none absolute right-2 text-faint-blue">▼</span>
  </div>
  )}
 
  <NumberInput
  id={inputId}
- {...(!currencies ? { ref: inputRef } : {})}
  type="text"
  inputMode="numeric"
  value={value}
@@ -123,7 +121,7 @@ export default function CurrencyInput({
  key={`add-${amount}`}
  type="button"
  onClick={() => handleAmountChange(amount)}
- aria-label={`${label} ${formatNumber(amount / 10000)}만원 추가`}
+ aria-label={`${label} ${formatNumber(amount / 10000)}만${!selectedCurrency || selectedCurrency === "KRW" ? "원" : ` ${selectedCurrency}`} 추가`}
  className="ms-button ms-button-secondary text-sm"
  >
  +{formatNumber(amount / 10000)}만

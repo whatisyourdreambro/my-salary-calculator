@@ -69,16 +69,23 @@ function CalculatorTabsComponent() {
  setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
  };
 
+ // 스크롤은 아래 컨테이너의 onScroll 이 맡는다 — 여기서는 첫 상태와 창 크기 변화만 본다.
  useEffect(() => {
  checkScroll();
- const el = scrollRef.current;
- el?.addEventListener("scroll", checkScroll, { passive: true });
  window.addEventListener("resize", checkScroll);
- return () => {
- el?.removeEventListener("scroll", checkScroll);
- window.removeEventListener("resize", checkScroll);
- };
+ return () => window.removeEventListener("resize", checkScroll);
  }, []);
+
+ // /?tab=rank 처럼 뒤쪽 탭으로 바로 들어오면 고른 탭이 줄 밖에 가려진다 — 줄만 옆으로 옮긴다(페이지 스크롤 없음).
+ useEffect(() => {
+ const el = scrollRef.current;
+ const button = document.getElementById(`calc-tab-${activeTab}`);
+ if (!el || !button) return;
+ const list = el.getBoundingClientRect();
+ const tab = button.getBoundingClientRect();
+ if (tab.left < list.left) el.scrollLeft -= list.left - tab.left + 8;
+ else if (tab.right > list.right) el.scrollLeft += tab.right - list.right + 8;
+ }, [activeTab]);
 
  const scroll = (dir: "left" | "right") => {
  const el = scrollRef.current;
@@ -136,7 +143,7 @@ function CalculatorTabsComponent() {
  type="button"
  role="tab"
  aria-selected={isActive}
- aria-controls={`calc-panel-${tab}`}
+ aria-controls={isActive ? `calc-panel-${tab}` : undefined}
  id={`calc-tab-${tab}`}
  tabIndex={isActive ? 0 : -1}
  onClick={() => setActiveTab(tab)}
