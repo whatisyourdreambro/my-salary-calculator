@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { artifactHash, assertEnglishNotFoundDocument, assertPagesWorkerBundle, BUILD_MARKER, canonicalPathname, checkAssetLimits, checkWorkerBundle, cleanBuildEnvironment,
   PRODUCTION_AD_SLOTS,
-  compileRoutingConfig, copyableSource, copySources, EXCLUDED_SOURCE_PATHS, inventoryHash, packageExport,
+  compileRoutingConfig, copyableSource, createNativeReleaseAttestation, copySources, EXCLUDED_SOURCE_PATHS, inventoryHash, packageExport,
   loadPublicBuildSettings, PUBLIC_BUILD_CONFIG, QA_ASSETS_IGNORE, readPublicBuildConfiguration, resetOwnedStage,
   sha256, SOURCE_ITEMS, sourceInventory, stagePath, verifyArtifact, workerModuleInventory,
   OG_WORKER_MODULES, PAGES_WORKER_LIMIT, PAGES_WORKER_WARN_HEADROOM, PAGES_FUNCTION_EXCLUDES, workerHeadroomWarning,
@@ -242,12 +242,28 @@ test('packager refuses an export that carries private Worker modules (G2/PD-02)'
   }
 });
 
-test('packager fails closed without both 404 routes and on private cache headers', t => {
-  const missing = fixture(t); write(missing, 'out/index.html', 'x');
-  assert.throws(() => packageExport({ stage: missing, mode: 'qa', routingConfig: routing, buildId: 'x' }), /404/);
+test('packager fails closed without the home or 404 page and on private cache headers', t => {
+  for (const name of ['index.html', '404.html']) {
+    const missing = fixture(t); exportFixture(missing); rmSync(path.join(missing, 'out', name));
+    assert.throws(() => packageExport({ stage: missing, mode: 'qa', routingConfig: routing, buildId: 'x' }), /must contain index\.html and 404\.html/, name);
+  }
   const privateHeader = fixture(t); exportFixture(privateHeader);
   write(privateHeader, '.next/server/app/index.meta', JSON.stringify({ headers: { 'Set-Cookie': 'synthetic=value' } }));
   assert.throws(() => packageExport({ stage: privateHeader, mode: 'qa', routingConfig: routing, buildId: 'x' }), /Private response header/);
+});
+
+test('packager stops on an oversized page, a server-error page, a reserved or environment file, and an existing dist', t => {
+  const page = '/guides/%EC%97%B0%EB%B4%89', file = 'out/guides/연봉.html', html = bytes => '<html>'.padEnd(bytes, ' ');
+  const run = stage => packageExport({ stage, mode: 'qa', routingConfig: routing, buildId: 'x' });
+  const large = fixture(t); exportFixture(large); write(large, file, html(HTML_DOCUMENT_LIMITS.maxBytes));
+  assert.deepEqual(run(large).documentSizeWarnings, [htmlDocumentSizeIssue(page, HTML_DOCUMENT_LIMITS.maxBytes).message]);
+  assert.throws(() => run(large), /dist already exists/);
+  for (const [name, value, message] of [[file, html(HTML_DOCUMENT_LIMITS.maxBytes + 1), /over the 1950000-byte fail limit/],
+    ['.next/server/app/guides/연봉.meta', JSON.stringify({ status: 500 }), /Unexpected static document status: 500/],
+    ['out/.env.production', 'SYNTHETIC=1', /Reserved or sensitive output path/], ['out/_msy/doc/other.body', 'x', /Reserved or sensitive output path/]]) {
+    const stage = fixture(t); exportFixture(stage); write(stage, name, value);
+    assert.throws(() => run(stage), message, name);
+  }
 });
 
 test('English 404 requires a native visible document and always overrides a generated 200 status', t => {
@@ -277,7 +293,8 @@ test('English recovery validation ignores Flight, comments and inert templates',
     assert.throws(() => assertEnglishNotFoundDocument(noHeading.replace('</body>', extra + '</body>')), /English 404/);
   for (const bad of [english404Html.replace('data-page-state="not-found"', ''),
     english404Html.replace('lang="en"', 'lang="ko"'), english404Html.replace('href="/en/guides"', 'href="/guides"'),
-    english404Html.replace('noindex, nofollow', 'index, follow')]) assert.throws(() => assertEnglishNotFoundDocument(bad), /English 404/);
+    english404Html.replace('noindex, nofollow', 'index, follow'), english404Html.replace('Page not found |', 'Other |'),
+    english404Html.replace('<html lang="ko">', '<html id="__next_error__">')]) assert.throws(() => assertEnglishNotFoundDocument(bad), /English 404/);
 });
 
 test('build-time route compilation preserves regex constraints and redirect status', () => {
@@ -287,6 +304,7 @@ test('build-time route compilation preserves regex constraints and redirect stat
   assert.deepEqual(compiled.redirects[0].keys, ['id']); assert.equal(compiled.redirects[0].statusCode, 308);
   const regex = new RegExp(compiled.redirects[0].regex, 'i');
   assert.equal(regex.test('/company/example'), true); assert.equal(regex.test('/company/compare'), false);
+  for (const config of [undefined, { headers: [] }, { redirects: [] }]) assert.throws(() => compileRoutingConfig(config, pathToRegexp), /Missing Pages routing/);
 });
 
 test('file limits and symlink rejection inspect bytes before any deploy operation', t => {
@@ -382,6 +400,13 @@ test('marker verification rejects changed assets, source and mode using complete
   assert.throws(() => verifyArtifact(root, 'qa'), /stale/);
   write(stage, 'dist/_worker.js/index.js', '// synthetic');
   assert.equal(verifyArtifact(root, 'qa').workerModuleCount, 1);
+  for (const change of [{ version: 2 }, { mode: 'production' }, { adsDisabled: false }, { buildId: 'other' }, { lockHash: '0'.repeat(64) },
+    { configHash: '0'.repeat(64) }, { sourceHash: '0'.repeat(64) }, { workerHash: '0'.repeat(64) }, { workerModuleCount: 2 }]) {
+    write(stage, BUILD_MARKER, JSON.stringify({ ...marker, ...change }));
+    assert.throws(() => verifyArtifact(root, 'qa'), /stale/, JSON.stringify(change));
+  }
+  write(stage, BUILD_MARKER, JSON.stringify(marker));
+  assert.equal(verifyArtifact(root, 'qa').marker.buildId, 'synthetic');
   write(root, 'src/fixture.txt', 'changed'); assert.throws(() => verifyArtifact(root, 'qa'), /stale/);
 });
 
@@ -427,6 +452,36 @@ test('production marker tracks root public configuration without copying it; QA 
   delete marker.publicConfig;
   write(stages.production, BUILD_MARKER, JSON.stringify(marker));
   assert.throws(() => verifyArtifact(root, 'production'), /public configuration is stale/);
+});
+
+test('the release record inside a production package must describe exactly that package', t => {
+  const root = fixture(t);
+  for (const item of SOURCE_ITEMS) {
+    if (item.includes('.')) write(root, item, item === 'wrangler.pages.qa.jsonc' ? JSON.stringify(qaConfig) : '{}');
+    else write(root, `${item}/fixture.txt`, 'source');
+  }
+  write(root, PUBLIC_BUILD_CONFIG, productionConfigText());
+  const stage = resetOwnedStage(root, 'production'); copySources(root, stage); exportFixture(stage);
+  const { manifest } = packageExport({ stage, mode: 'production', routingConfig: { headers: [], redirects: [] }, buildId: 'synthetic' });
+  write(stage, 'dist/_worker.js/index.js', '// synthetic');
+  const publicConfig = readPublicBuildConfiguration(root, 'production').identity;
+  const marker = { version: 1, mode: 'production', adsDisabled: false, buildId: 'synthetic', sourceHash: inventoryHash(sourceInventory(root)),
+    lockHash: sha256(readFileSync(path.join(stage, 'package-lock.json'))), configHash: sha256(readFileSync(path.join(stage, 'wrangler.pages.qa.jsonc'))),
+    publicConfig, ...checkWorkerBundle(path.join(stage, 'dist')) };
+  const release = createNativeReleaseAttestation({ mode: 'production', buildId: 'synthetic', sourceHash: marker.sourceHash, lockHash: marker.lockHash,
+    publicConfigHash: publicConfig.effectiveHash, sitemapSha256: sha256(readFileSync(path.join(stage, 'dist/sitemap.xml'))),
+    context: { commit: 'a'.repeat(40), branch: 'codex/pages-production', ci: { runId: 1, jobId: 2 }, approval: { runId: 3, actor: 'whatisyourdreambro' } } });
+  // The output hash is recomputed each time, so only the comparison with the package can refuse a changed record.
+  const verify = (inManifest, inFile = inManifest) => {
+    write(stage, 'generated/pages-manifest.json', JSON.stringify({ ...manifest, nativeRelease: inManifest }));
+    write(stage, 'generated/native-release.json', JSON.stringify(inFile));
+    write(stage, BUILD_MARKER, JSON.stringify({ ...marker, outputHash: artifactHash(stage) }));
+    return verifyArtifact(root, 'production', {});
+  };
+  assert.equal(verify(release).manifest.nativeRelease.commit, 'a'.repeat(40));
+  for (const change of [{ buildId: 'other' }, { sourceHash: '0'.repeat(64) }, { lockHash: '0'.repeat(64) }, { publicConfigHash: '0'.repeat(64) }, { sitemapSha256: '0'.repeat(64) }])
+    assert.throws(() => verify({ ...release, ...change }), /release identity is stale/, JSON.stringify(change));
+  assert.throws(() => verify(release, { ...release, commit: 'b'.repeat(40) }), /release identity is stale/);
 });
 
 test('Function excludes keep public/_routes.json parity except reviewed Function-only paths', () => {
