@@ -20,7 +20,7 @@ const DEFAULT_SALARY_MANWON = 8000;
 const BASIC_RATIO = 20; // 기본급 = 연봉 / 20 (삼성 표준)
 
 // TAI 프리셋 근거:
-// 기본값 50% 는 상·하반기 모두 사이트 가정값이다(바꾸면 광고 위 기본 결과가 바뀌어 별도 결정).
+// 기본값 75% 는 2026년 상·하반기 대형사업부 보도값이다(종전 50% 는 근거 없는 가정이라 첫 결과가 실제보다 적었다, 2026-12-25).
 // 입력 칸 안내는 2026년 보도값 — 상반기 대형 75%·중소형 100% (뉴스핌·헤럴드경제 2026-07-06),
 // 하반기 대형 75%·중소형 100% (연합뉴스·딜사이트경제TV 2026-12-22, 출처 URL 은 page.tsx 머리 주석)
 const TAI_PRESETS = [0, 25, 50, 75, 100];
@@ -28,8 +28,8 @@ const TAI_PRESETS = [0, 25, 50, 75, 100];
 export default function SamsungDisplayBonusClient() {
   const [scenarioId, setScenarioId] = useState<(typeof OPI_SCENARIOS)[number]["id"]>("2026-paid");
   const [salaryManwon, setSalaryManwon] = useState(DEFAULT_SALARY_MANWON);
-  const [taiH1Percent, setTaiH1Percent] = useState(50);
-  const [taiH2Percent, setTaiH2Percent] = useState(50);
+  const [taiH1Percent, setTaiH1Percent] = useState(75);
+  const [taiH2Percent, setTaiH2Percent] = useState(75);
   const [customMode, setCustomMode] = useState(false);
   const [customOpiPercent, setCustomOpiPercent] = useState(36);
 

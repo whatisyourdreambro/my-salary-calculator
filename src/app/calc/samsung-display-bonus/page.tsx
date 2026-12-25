@@ -217,7 +217,7 @@ export default function SamsungDisplayBonusPage() {
             <h2 className="text-2xl font-black mb-4">OPI 36%는 실제로 얼마일까</h2>
             <p className="text-sm leading-relaxed text-faint mb-4">
               2025년 실적분 OPI 36%를 연봉 구간별로 환산하면 다음과 같습니다. TAI(상·하반기
-              각 월 기본급 50% 가정)를 더한 합산도 함께 표시합니다. 세전 기준이며, 세후
+              각 월 기본급 75% 가정)를 더한 합산도 함께 표시합니다. 세전 기준이며, 세후
               실수령액은 위 계산기에서 본인 조건으로 확인하세요.
             </p>
             <div className="overflow-x-auto">
@@ -226,41 +226,41 @@ export default function SamsungDisplayBonusPage() {
                   <tr className="border-b-2 border-canvas-deep text-left">
                     <th className="py-2 pr-4 font-bold">연봉</th>
                     <th className="py-2 pr-4 font-bold">OPI 36%</th>
-                    <th className="py-2 pr-4 font-bold">TAI (50%×2회)</th>
+                    <th className="py-2 pr-4 font-bold">TAI (75%×2회)</th>
                     <th className="py-2 font-bold">합산 (세전)</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b border-canvas-deep">
-                    <td className="py-2 pr-4">5,500만원</td>
-                    <td className="py-2 pr-4">1,980만원</td>
-                    <td className="py-2 pr-4">275만원</td>
-                    <td className="py-2 font-bold">2,255만원</td>
+                    <td className="py-2 pr-4">6,000만원</td>
+                    <td className="py-2 pr-4">2,160만원</td>
+                    <td className="py-2 pr-4">450만원</td>
+                    <td className="py-2 font-bold">2,610만원</td>
                   </tr>
                   <tr className="border-b border-canvas-deep">
                     <td className="py-2 pr-4">8,000만원</td>
                     <td className="py-2 pr-4">2,880만원</td>
-                    <td className="py-2 pr-4">400만원</td>
-                    <td className="py-2 font-bold">3,280만원</td>
+                    <td className="py-2 pr-4">600만원</td>
+                    <td className="py-2 font-bold">3,480만원</td>
                   </tr>
                   <tr className="border-b border-canvas-deep">
                     <td className="py-2 pr-4">1억원</td>
                     <td className="py-2 pr-4">3,600만원</td>
-                    <td className="py-2 pr-4">500만원</td>
-                    <td className="py-2 font-bold">4,100만원</td>
+                    <td className="py-2 pr-4">750만원</td>
+                    <td className="py-2 font-bold">4,350만원</td>
                   </tr>
                   <tr>
                     <td className="py-2 pr-4">1억 2,000만원</td>
                     <td className="py-2 pr-4">4,320만원</td>
-                    <td className="py-2 pr-4">600만원</td>
-                    <td className="py-2 font-bold">4,920만원</td>
+                    <td className="py-2 pr-4">900만원</td>
+                    <td className="py-2 font-bold">5,220만원</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p className="text-xs text-faint mt-3">
-              ※ 기본급 = 연봉 ÷ 20 가정. TAI 50%는 예시이며, 2026년 보도값은
-              대형 75%·중소형 100%입니다.
+              ※ 기본급 = 연봉 ÷ 20 가정. TAI 75%는 2026년 대형사업부
+              보도값이며, 중소형은 100%입니다.
             </p>
           </section>
 
