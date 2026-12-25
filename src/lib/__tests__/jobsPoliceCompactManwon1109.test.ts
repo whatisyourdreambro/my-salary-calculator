@@ -21,8 +21,8 @@ describe("경찰관 경력별 표·버튼 금액 표기", () => {
   it("직업 쪽 표 범위·평균·실수령액 버튼이 같은 표기 함수를 쓴다", () => {
     const src = readFileSync(join(process.cwd(), "src/app/job/[slug]/page.tsx"), "utf8");
     // 2026-12-25: 1억 이상은 억으로 적는다. 경찰관은 1억 미만이라 종전처럼 쉼표 없이 나온다
-    expect(src).toContain("const manwon = (n: number) => (job.compactManwon && n < 10_000 ? `${n}만원` : formatManwonKorean(n));");
-    expect(src).toContain("job.compactManwon && max < 10_000 ? `${min}~${max}만원` : formatManwonRange(min, max);");
+    expect(src).toContain("const manwon = (n: number) => (job.compactManwon && n < 10_000 ? `${n}만원` : formatManwonShort(n));");
+    expect(src).toContain("job.compactManwon && max < 10_000 ? `${min}~${max}만원` : formatManwonShortRange(min, max);");
     expect(src).toContain("{manwonRange(data.min, data.max)}");
     expect(src).toContain("평균 {manwon(data.avg)}");
     expect(src).toContain("연봉 {manwon(amt)} →");
