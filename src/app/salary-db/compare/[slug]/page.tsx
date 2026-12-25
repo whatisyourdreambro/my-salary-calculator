@@ -511,6 +511,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
           <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-3">
             직급별 영끌 연봉 비교
           </h2>
+          {/* 금액은 한 줄 — 금액 자릿수가 바뀌어도 줄이 늘어 아래 광고가 내려가지 않는다(2026-12-25) */}
           <div role="table" aria-label="직급별 영끌 연봉 비교표" className="overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
             <div role="row" className="grid grid-cols-3 bg-canvas-50 dark:bg-canvas-800 text-xs font-bold text-muted-blue dark:text-canvas-300">
               <div role="columnheader" className="px-3 py-3">직급</div>
@@ -531,7 +532,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   </div>
                   <div
                     role="cell"
-                    className={`px-3 py-3 text-center font-bold ${
+                    className={`whitespace-nowrap px-1 py-3 text-center font-bold sm:px-3 ${
                       av >= bv ? "text-electric" : "text-muted-blue dark:text-canvas-300"
                     }`}
                   >
@@ -539,7 +540,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   </div>
                   <div
                     role="cell"
-                    className={`px-3 py-3 text-center font-bold ${
+                    className={`whitespace-nowrap px-1 py-3 text-center font-bold sm:px-3 ${
                       bv >= av ? "text-electric" : "text-muted-blue dark:text-canvas-300"
                     }`}
                   >
