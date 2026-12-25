@@ -92,6 +92,28 @@ test('readiness requires actual focus inside this dialog plus background isolati
   assert.equal(result.final.focusInsideDialog, true); assert.equal(result.final.openerInert, true);
 }));
 
+test('a half-opened or half-closed modal is not accepted as ready or closed', async () => {
+  const faults = {
+    ready: { 'page still scrolls': s => { s.body.style.overflow = ''; }, 'dialog not visible': s => { s.dialog.visibility = 'hidden'; },
+      'two open modals': s => { s.doc.querySelectorAll = () => [s.dialog, {}]; }, 'focus still outside': s => { s.doc.activeElement = s.body; },
+      'background still usable': s => { s.opener.inert = false; } },
+    closed: { 'dialog still visible': s => { s.restore(); s.dialog.isConnected = true; s.doc.querySelectorAll = () => []; } },
+  };
+  for (const [phase, cases] of Object.entries(faults)) for (const [name, fault] of Object.entries(cases)) await fixture(async state => {
+    fault(state);
+    const pending = observeModalTransition({ ...state, phase, baselineOverflow: '' });
+    state.advance(1500);
+    assert.equal((await pending).passed, false, name);
+  });
+});
+
+test('a frame that arrives after the deadline cannot turn a late restoration into a pass', async () => fixture(async state => {
+  const pending = observeModalTransition({ ...state, phase: 'closed', baselineOverflow: '' });
+  state.restore(); state.advance(1501);
+  assert.equal((await pending).passed, false);
+  assert.throws(() => observeModalTransition({ ...state, phase: 'open', baselineOverflow: '' }), /Invalid bounded modal observation/);
+}));
+
 test('unprepared visible dialog cannot pass, and pre-lookup snapshots retain identity uncertainty', async () => fixture(async state => {
   state.opener.inert = false;
   const snapshot = observeModalTransition({ dialog: null, opener: state.opener, phase: 'snapshot', baselineOverflow: '' });

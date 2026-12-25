@@ -135,7 +135,7 @@ export default function HdHyundaiBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <HdHyundaiBonusClient />
@@ -208,7 +208,7 @@ export default function HdHyundaiBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   2025 실 지급 보도 + 2026 교섭 보도 기반 추정. 실제 지급은
                   직군·근속·평가에 따라 차이 가능. 2026년분 지급률 미반영.

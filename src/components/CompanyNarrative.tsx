@@ -20,6 +20,7 @@ import { companySalaryTableRow, getOfficialEntryPay } from "@/data/publicEntryPa
 import StaffPayTable from "@/components/StaffPayTable";
 import { getStaffPayByCompany, staffPaySentences } from "@/lib/salary-data/staffPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import { companyOwnGuide } from "@/lib/companyOwnGuide";
 
 interface Props {
   company: CompanyProfile;
@@ -92,6 +93,7 @@ export default function CompanyNarrative({ company }: Props) {
     Math.round(calculateSalary2026(companySalaryTableRow(company, rank).total, 200_000, 1, 0).netPay / 10000).toLocaleString("ko-KR");
 
   // 섹션 번호 — 조건부 섹션(업종 평균)이 빠져도 결번 없이 이어지도록 카운터
+  const ownGuide = companyOwnGuide(company);
   let sec = 0;
 
   return (
@@ -138,8 +140,8 @@ export default function CompanyNarrative({ company }: Props) {
               인센티브는 신입 평균{" "}
               {formatManwonKorean(Math.round((company.salary.entry.incentive.avgAmount || 0) / 10000))},
               시니어 평균{" "}
-              {formatManwonKorean(Math.round((company.salary.senior.incentive.avgAmount || 0) / 10000))}{" "}
-              수준이 추정됩니다.
+              {formatManwonKorean(Math.round((company.salary.senior.incentive.avgAmount || 0) / 10000))}
+              으로 추정됩니다.
             </>
           )}
         </p>
@@ -194,8 +196,8 @@ export default function CompanyNarrative({ company }: Props) {
             ? "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(추정)은"
             : "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(사원)은"}{" "}
           <strong>{formatSalaryKorean(entryTotal)}</strong>, 주니어(사원·대리,
-          3~5년차)는 <strong>{formatSalaryKorean(juniorTotal)}</strong>, 시니어(과장·
-          차장, 6~10년차)는 <strong>{formatSalaryKorean(seniorTotal)}</strong>,
+          3~5년차)는 <strong>{formatSalaryKorean(juniorTotal)}</strong>, 시니어(과장·차장,
+          6~10년차)는 <strong>{formatSalaryKorean(seniorTotal)}</strong>,
           리드(차장·부장, 11~15년차)는 <strong>{formatSalaryKorean(leadTotal)}</strong>,
           임원급은 <strong>{formatSalaryKorean(executiveTotal)}</strong> 수준에
           도달합니다.
@@ -270,8 +272,9 @@ export default function CompanyNarrative({ company }: Props) {
             </Link>
           </li>
           <li>
-            <Link href="/guides/salary-negotiation-secret" className="text-electric hover:underline">
-              연봉 협상 전에 준비할 것
+            {/* 이 회사나 같은 업종을 다룬 글이 있으면 그 글로 (없으면 협상 글) */}
+            <Link href={`/guides/${ownGuide.slug}`} className="text-electric hover:underline">
+              {ownGuide.label}
             </Link>
           </li>
           <li>

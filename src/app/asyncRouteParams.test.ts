@@ -1,5 +1,6 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
+import { isInRouteSlot } from "../../scripts/lib/app-route-slots.mjs";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
 // Source-only calls: these functions return React elements; no browser, hydration,
@@ -40,7 +41,7 @@ it("every dynamic page of the site is in the list above", () => {
   const appDir = join(process.cwd(), "src/app");
   const dynamicPages = readdirSync(appDir, { recursive: true, encoding: "utf8" })
     .map((file) => file.replaceAll("\\", "/"))
-    .filter((file) => file.endsWith("/page.tsx") && file.includes("["))
+    .filter((file) => file.endsWith("/page.tsx") && file.includes("[") && !isInRouteSlot(file))
     .map((file) => file.slice(0, -"/page.tsx".length));
   expect(dynamicPages.sort()).toEqual([...routes.map(([, directory]) => directory), ...WITHOUT_PARAMS].sort());
 });

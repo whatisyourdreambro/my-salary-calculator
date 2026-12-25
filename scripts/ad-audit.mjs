@@ -178,7 +178,8 @@ function slotUsages(files) {
 function findPages(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) findPages(p, out);
+    // 병렬 라우트(@below)는 주소가 아니다 — 광고를 두지 않는 규칙은 src/lib/__tests__/routeSlots.test.ts 가 지킨다
+    if (e.isDirectory()) { if (!e.name.startsWith("@")) findPages(p, out); }
     else if (e.name === "page.tsx") out.push(p);
   }
   return out;

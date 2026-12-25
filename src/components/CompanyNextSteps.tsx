@@ -1,20 +1,15 @@
-"use client";
-
 // 회사·비교 페이지의 마지막 광고 아래 블록 (REV-05·REV-12·COMPANY-07·COMPANY-21·COMPANY-A2, 2026-12-25).
 //  - 회사(/salary-db/[id]): 같은 업종 비교 1~2개 · 성과급 계산기 · 업종 순위
 //  - 비교(/salary-db/compare/[a]-vs-[b]): 두 회사의 공시 평균연봉 표(둘 다 있을 때만) + 같은 회사가 들어간 다른 비교
 // ★ 배치 규칙: salary-db/layout.tsx 의 PageFooterAds 뒤에만 둔다. page.tsx 끝은 그 광고 묶음 위라서 넣으면 광고가 내려간다.
-// 나머지 경로에서는 null — DOM 이 생기지 않는다. layout 에는 params 가 없어 주소로 고른다(CompanyRelatedJobs 와 같은 방식).
+// 나머지 경로에서는 null — DOM 이 생기지 않는다. 서버 컴포넌트이고, 이 쪽의 내용만 받는다(고르는 곳: CompanyBelowAdsBlocks).
 // 이름을 …Ads 로 끝내지 않는다 — 광고 인접 검사(adUnitAdjacency)가 *Ad·*Ads 태그를 광고로 센다.
 // 바깥 태그가 aside 인 이유: 형제 section·div 의 순번을 밀지 않는다(자동광고가 배운 CSS 경로 보존).
-import { useMemo } from "react";
-import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import Link from "@/components/AppLink";
-import type { CompanyJobsMap } from "@/lib/companyJobsResolve";
 import {
   NEXT_STEPS_FISCAL_YEAR,
-  resolveCompanyNextSteps,
+  type CompanyNextStepsContent,
   type NextStepsCompany,
   type DisclosureSource,
 } from "@/lib/companyNextSteps";
@@ -35,9 +30,7 @@ const DISCLOSURE_SCOPE_NOTES: Record<string, string> = {
   korail: "한국철도공사는 2026년 9월부터 SR과 통합 운영합니다. 이 페이지의 공시 초임과 평균은 통합 전 값입니다.",
 };
 
-export default function CompanyNextSteps({ jobs, groups }: { jobs: CompanyJobsMap; groups: string[] }) {
-  const pathname = usePathname();
-  const content = useMemo(() => resolveCompanyNextSteps(pathname, jobs, groups), [pathname, jobs, groups]);
+export default function CompanyNextSteps({ content }: { content: CompanyNextStepsContent | null }) {
   if (!content) return null;
 
   const linksHeading =

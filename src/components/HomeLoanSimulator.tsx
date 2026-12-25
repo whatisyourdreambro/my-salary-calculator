@@ -144,7 +144,7 @@ export default function HomeLoanSimulator() {
  setUserType(userType === "newlywed" ? "none" : "newlywed")
  }
  data-state={userType === "newlywed" ? "active" : "inactive"}
- className="ms-tab min-h-11 flex-1 rounded-lg px-3 py-3 text-sm font-semibold"
+ className="ms-tab min-h-11 flex-1 rounded-lg border-border px-3 py-3 text-sm font-semibold"
  >
  신혼부부
  </button>
@@ -157,7 +157,7 @@ export default function HomeLoanSimulator() {
  )
  }
  data-state={userType === "firstTimeBuyer" ? "active" : "inactive"}
- className="ms-tab min-h-11 flex-1 rounded-lg px-3 py-3 text-sm font-semibold"
+ className="ms-tab min-h-11 flex-1 rounded-lg border-border px-3 py-3 text-sm font-semibold"
  >
  생애최초
  </button>
@@ -168,7 +168,7 @@ export default function HomeLoanSimulator() {
  </p>
  </div>
  </div>
- <div className="ms-result space-y-6 p-5 sm:p-6 flex flex-col text-primary-foreground">
+ <div className="ms-result space-y-6 p-5 sm:p-6 flex flex-col text-primary-foreground lg:sticky lg:top-24 lg:self-start">
  <h2 className="text-xl sm:text-2xl font-bold">상환 예상 결과</h2>
  <div className="rounded-lg border border-primary-foreground/30 p-4 text-sm leading-6">
  {loanSuggestion}

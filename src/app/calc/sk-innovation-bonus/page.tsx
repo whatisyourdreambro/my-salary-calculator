@@ -156,7 +156,7 @@ export default function SkInnovationBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           {/* Calculator */}
@@ -269,7 +269,7 @@ export default function SkInnovationBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   본 계산기는 공개 언론 보도(디지털타임스·EBN·SBS Biz 2025-02,
                   뉴스핌·이데일리 2024-02)와 사업보고서 기반 추정 모델이며 회사 공식

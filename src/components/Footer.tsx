@@ -3,7 +3,7 @@
 
 import Link from "@/components/AppLink";
 import { usePathname } from "next/navigation";
-import { CheckCircle2, Shield, Lock } from "lucide-react";
+import { CheckCircle2, ChevronDown, Shield, Lock } from "lucide-react";
 import Logo from "./Logo";
 import { footerSeasonLinks } from "@/config/seasonLinks";
 import { popularCompanies } from "@/config/popularCompanies";
@@ -179,7 +179,7 @@ export default function Footer() {
             {/* Native closed details cannot reliably be expanded with a descendant display rule. */}
             <details className="group footer-accordion sm:hidden" open={idx < 2}>
               <summary className="ms-interactive hover:!translate-y-0 hover:!shadow-none flex min-h-11 cursor-pointer list-none items-center justify-between border-b border-border py-3 text-sm font-semibold text-foreground">
-                {section.title}<span className="text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true">⌄</span>
+                {section.title}<ChevronDown size={16} className="text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
               </summary>
               {renderLinks(section.items)}
             </details>

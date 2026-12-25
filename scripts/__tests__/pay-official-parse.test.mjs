@@ -102,6 +102,9 @@ test("CLI: prints the four anchors and passes with --prev (HTML or its own --jso
     assert.ok(r.stdout.includes(line), line);
   }
   assert.match(r.stdout, /\[validate\] 통과/);
+  // 인상률 요약: 9급 1호봉 2,000,900 → 2,133,000 은 6.6%, 최빈은 공통 인상률 3.5%(2026년)
+  assert.match(r.stdout, /9급 1호봉 +2,133,000원 \(이전 2,000,900원, 6\.6%\)/);
+  assert.match(r.stdout, /일반직 인상률 3\.5~6\.6% \(최빈 3\.5% \d+\/258칸\)/);
 
   const json2025 = join(tmp, "pay-2025.json");
   const w = run(fixturePath(2025), "--json", json2025);
@@ -132,6 +135,10 @@ test("validator catches single-cell defects", () => {
   check((d) => (d.teacher[4][0] = 6), /1부터 빈틈없는 오름차순이 아님/);
   check((d) => (d.policeFire[0][5] = 2600000), /< 이전 연도/);
   check(() => {}, /모든 칸이 이전 연도 표와 같음/, clone(y2026));
+  check((d) => (d.year = 2025), /연도 2025 가 이전 연도 표 2025 보다 뒤가 아님/);
+  check((d) => (d.general[10][3] = null), /빈 칸 뒤에 금액이 있음/);
+  check((d) => (d.general[0][1] = -100), /-100 은 양의 정수가 아님/);
+  check((d) => (d.general[0][1] = 2133000.5), /2133000.5 은 양의 정수가 아님/);
 });
 
 test("--compare: identical transcriptions exit 0, a single altered cell exits 1", () => {
@@ -226,6 +233,9 @@ test("tables are chosen by caption, not by position; missing or duplicate tables
   const shuffled = `<h4>2026년 직종별 공무원 봉급표</h4>${univ}${teacher}${gongan}${policeEntities}${general}`;
   assert.deepEqual(tablesOnly(parsePayPage(shuffled)), tablesOnly(y2026));
 
+  // caption 이 없는 페이지면 표 바로 앞 별표 제목으로 고른다
+  assert.deepEqual(tablesOnly(parsePayPage(html2026.replace(/<caption>[\s\S]*?<\/caption>/g, ""))), tablesOnly(y2026));
+
   assert.throws(() => parsePayPage(`${general}${police}`), /\[별표 11\] 교원 표를 찾지 못했습니다/);
   assert.throws(() => parsePayPage(`${general}${general}${police}${teacher}`), /\[별표 3\] 일반직 표가 2개/);
 
@@ -234,6 +244,33 @@ test("tables are chosen by caption, not by position; missing or duplicate tables
   const r = run(noTeacher);
   assert.equal(r.status, 1);
   assert.match(r.stderr, /교원 표를 찾지 못했습니다/);
+});
+
+test("a page the parser cannot read exactly stops with the reason instead of giving wrong numbers", () => {
+  const broken = (from, to, pattern) => {
+    assert.ok(html2026.includes(from), `픽스처에 ${from} 이 없음`);
+    assert.throws(() => parsePayPage(html2026.replace(from, () => to)), pattern);
+  };
+  // 2,133,000 은 일반직 9급 1호봉(문서의 첫 표 첫 행), 2,495,600 은 교원 9호봉
+  broken("2,133,000", "2,133.000", /금액 칸 '2,133\.000' 을 읽을 수 없습니다/);
+  broken("2,133,000", "2,13,000", /금액 칸 '2,13,000' 을 읽을 수 없습니다/);
+  broken("2,495,600", "", /호봉·봉급 중 하나만 있습니다/);
+  const table = (rows) => `<h4>2026년 봉급표</h4><table><caption>유치원ㆍ초등학교ㆍ중학교ㆍ고등학교 교원 등의 봉급표</caption>${rows}</table>`;
+  const [general, police, teacher] = [...html2026.matchAll(/<table\b[\s\S]*?<\/table>/g)].map((m) => m[0]);
+  const withTeacher = (rows) => () => parsePayPage(general + police + table(rows));
+  const head = "<tr><th>호봉</th><th>봉급</th></tr>";
+  assert.deepEqual(withTeacher(`${head}<tr><td>1</td><td>2,041,500</td></tr>`)().teacher, [[1, 2041500]]);
+  assert.throws(withTeacher(`<tr><th>봉급</th><th>호봉</th></tr><tr><td>1</td><td>2,041,500</td></tr>`), /'호봉 \| 봉급' 반복이 아닙니다/);
+  assert.throws(withTeacher(`${head}<tr><td colspan="2">1</td></tr>`), /병합 셀/);
+  assert.throws(withTeacher(`${head}<tr><td>1</td></tr>`), /칸 수 1 ≠ 머리글 2/);
+  // 계급 열이 하나 늘거나(새 계급) 행의 칸이 모자라면 열이 밀린 채 읽지 않고 멈춘다
+  const addColumn = general.replace(/<\/tr>/, '<th scope="col">새 계급</th></tr>');
+  assert.throws(() => parsePayPage(addColumn + police + teacher), /일반직 머리글 열 수 11 ≠ 10/);
+  const shortRow = general.replace(/<td\b[^>]*>\s*2,133,000\s*<\/td>/, "");
+  assert.notEqual(shortRow, general);
+  assert.throws(() => parsePayPage(shortRow + police + teacher), /일반직 본문 1행: 칸 수 9 ≠ 머리글 10/);
+  // 세 표의 연도가 다르면(다른 해 페이지가 섞임) 멈춘다
+  assert.throws(() => parsePayPage(general.replace("2026년", "2025년") + police + teacher), /연도가 다릅니다/);
 });
 
 test("--json refuses a path inside the repository", () => {

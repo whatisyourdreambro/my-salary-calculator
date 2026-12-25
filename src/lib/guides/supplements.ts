@@ -519,3 +519,9 @@ for (const [slug, html] of Object.entries(guideSupplements202611)) {
 for (const [slug, html] of Object.entries(guideSupplementsSamsungDs202610)) {
   guideSupplements[slug] = (guideSupplements[slug] ?? "") + html;
 }
+
+// ── 2026-12-25 짧은 가이드 보강 — 본문은 supplements-2026-12-a~i.ts. 이미 보강이 있는 글은 그 뒤에 이어 붙인다.
+import { guideSupplements202612 } from "./supplements-2026-12";
+for (const [slug, html] of Object.entries(guideSupplements202612)) {
+  guideSupplements[slug] = (guideSupplements[slug] ?? "") + html;
+}

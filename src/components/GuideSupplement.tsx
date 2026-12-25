@@ -1,15 +1,11 @@
-"use client";
-
 // 가이드 보강 섹션 (2026-09-12 S3-4). src/lib/guides/supplements.ts 에 슬러그 항목이 있을 때만
-// 본문과 같은 prose 스타일로 렌더한다.
+// 본문과 같은 prose 스타일로 렌더한다. 서버 컴포넌트 — 브라우저로 가는 코드가 없다.
 // ★ 배치 규칙: guides/layout.tsx 에서 PageFooterAds(레이아웃 푸터 광고 3개: HomeTopAd·InArticleAd·쿠팡) **뒤**에만.
 //   page.tsx 에 두면 그 아래 오는 레이아웃 푸터 광고를 밀어낸다(2026-08-16 "광고 위 UI 삽입" 수익 사고 규칙 —
 //   2026-09-12 첫 구현이 page.tsx 의 HomeTopAd 아래에 두었다가 로컬 빌드 HTML 순서 검사에서 잡혀 layout 으로 옮김).
-// - layout 에는 params 가 없어 usePathname 으로 현재 슬러그를 판별한다(CompanyRelatedJobs 와 같은 패턴).
-// - 데이터는 서버(layout)가 넘긴 map 만 받는다 — supplements.ts(봉급표 상수 import)는 여기서 import 금지(클라 번들 오염).
-// - SSR 에도 포함(usePathname 은 서버 렌더에서도 동작) → 크롤러가 본문·FAQ 를 본다.
+// - 글을 고르는 곳은 병렬 라우트 src/app/guides/@below/[slug]/page.tsx 다(2026-12-25 WP-08). 전에는 layout 이 보강 맵 전체(약 65KB)를
+//   클라이언트로 넘겨 모든 가이드 쪽이 다른 글의 보강까지 싣고 갔다. 여기에 맵을 props 로 넘기지 않는다.
 // data-msy-module: layout.tsx 의 [data-msy-module] 클릭 위임 계측(guide_cta_click, position=모듈명)에 잡힌다.
-import { usePathname } from "next/navigation";
 
 // GuidePageClient.tsx 의 PROSE_CLASS 와 동일 문자열(복제). 본문 prose 스타일을 바꾸면 두 곳을 같이 갱신할 것.
 const PROSE_CLASS = `prose prose-lg max-w-none
@@ -25,28 +21,13 @@ const PROSE_CLASS = `prose prose-lg max-w-none
 const MAX_WIDTH_CLASS = { "3xl": "max-w-3xl", "4xl": "max-w-4xl" } as const;
 
 interface GuideSupplementProps {
-  /** slug → HTML. 서버 layout 이 supplements.ts 에서 넘긴다. */
-  map: Record<string, string>;
+  /** 이 글의 보강 HTML(supplements.ts). 항목이 없는 글이면 아무것도 그리지 않는다. */
+  html: string | undefined;
   /** 소속 layout 의 PageFooterAds 폭과 맞춘다(guides 는 3xl) */
   maxWidth?: keyof typeof MAX_WIDTH_CLASS;
 }
 
-/** /guides/<slug> 에서 slug 를 뽑는다. /guides·/guides/category/* 는 null. */
-export function guideSlugFromPathname(pathname: string | null): string | null {
-  if (!pathname) return null;
-  const m = /^\/guides\/([^/]+)\/?$/.exec(pathname);
-  if (!m || m[1] === "category") return null;
-  try {
-    return decodeURIComponent(m[1]);
-  } catch {
-    return m[1];
-  }
-}
-
-export default function GuideSupplement({ map, maxWidth = "3xl" }: GuideSupplementProps) {
-  const pathname = usePathname();
-  const slug = guideSlugFromPathname(pathname);
-  const html = slug ? map[slug] : undefined;
+export default function GuideSupplement({ html, maxWidth = "3xl" }: GuideSupplementProps) {
   if (!html) return null;
 
   return (

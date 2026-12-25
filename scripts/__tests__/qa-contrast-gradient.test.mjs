@@ -254,6 +254,7 @@ test('malformed and oversized inputs are bounded and return explicit unassessed 
   for (const input of [undefined, null, 'invalid', [], {}, { foreground: BLACK, threshold: 4.5, layers: [] },
     { foreground: BLACK, threshold: 4.5, layers: Array(129).fill(transparent) },
     { foreground: BLACK, threshold: NaN, layers: [solid(WHITE)] },
+    { foreground: BLACK, threshold: 0.5, layers: [solid(WHITE)] }, { foreground: BLACK, threshold: 22, layers: [solid(WHITE)] },
     { foreground: BLACK, threshold: 4.5, layers: [null] },
     { foreground: BLACK, threshold: 4.5, layers: [{ backgroundImage: 'a'.repeat(16385) }] },
   ]) assert.equal(assessGradientContrast(input).status, 'unassessed');

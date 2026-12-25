@@ -84,7 +84,7 @@ export default function RelatedCalculators({
 
  return (
  <section data-msy-module="related-calc" className={`my-12 ${className}`}>
- <h2 className="text-lg font-black text-navy mb-4 px-1">
+ <h2 className="text-lg font-black text-navy mb-4">
  {title}
  </h2>
  <div className="ms-rise-list grid grid-cols-2 md:grid-cols-4 gap-3">

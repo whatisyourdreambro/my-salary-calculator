@@ -146,6 +146,63 @@ test("detects structural errors and artifact noindex without assuming an HTTP 20
   } finally { f.cleanup(); }
 });
 
+test("every release-blocking count fails qa:quality on its own; weak pages never do", () => {
+  const clean = { issuePages: 0, unresolvedLinkOccurrences: 0, sitemapDuplicatePaths: 0, sitemapQueryEntries: 0, redirectLinkOccurrences: 0, noindexLinkOccurrences: 0, weakPages: 99 };
+  assert.equal(qualityFailed({ counts: clean }), false);
+  for (const key of Object.keys(clean).filter(key => key !== "weakPages")) assert.equal(qualityFailed({ counts: { ...clean, [key]: 1 } }), true, key);
+});
+
+test("title, description and canonical problems, error documents and repeated titles are reported per page", () => {
+  const f = fixture();
+  try {
+    const html = page("/bad").replace("<title>Title /bad</title>", "").replace('content="Description /bad"', 'content=""').replace(`href="${origin}/bad"`, `href="${origin}/other"`);
+    f.write(".next/server/app/bad.html", html);
+    f.write(".next/server/app/nocanonical.html", page("/nocanonical").replace(/<link rel="canonical"[^>]*>/, ""));
+    f.write(".next/server/app/oops.html", page("/oops"));
+    f.write(".next/server/app/oops.meta", { status: 404 });
+    f.write(".next/server/app/twin.html", page("/twin").replace("Title /twin", "Title /"));
+    const ledger = buildLedger({ root: f.root });
+    const rec = (p) => ledger.records.find(item => item.path === p);
+    assert.deepEqual(rec("/bad").issues, ["title-count-or-empty", "description-count-or-empty", "canonical-not-self"]);
+    assert.equal(rec("/bad").classification, "canonical-other-or-invalid");
+    assert.deepEqual(rec("/nocanonical").issues, ["canonical-count-or-empty", "canonical-not-self"]);
+    assert.equal(rec("/oops").classification, "error-document");
+    assert.deepEqual(rec("/oops").issues, []);
+    assert.deepEqual(ledger.duplicates.titles.map(item => item.paths), [["/", "/twin"]]);
+    assert.equal(ledger.counts.issuePages, 2);
+    assert.equal(qualityFailed(ledger), true);
+  } finally { f.cleanup(); }
+});
+
+test("sitemap entries without a page are named: redirect, data file, unknown route, repeated or query URL", () => {
+  const f = fixture();
+  try {
+    f.write(".next/routes-manifest.json", { redirects: [{ source: "/gone", destination: "/", statusCode: 308, regex: "^/gone$" },
+      { source: "/host-only", destination: "/", statusCode: 308, regex: "^/host-only$", has: [{ type: "host", value: "other.test" }] }], dynamicRoutes: [] });
+    const urls = ["/", "/", "/guides?q=x", "/gone", "/insights/report/data.csv", "/nowhere", "/host-only", "/qna/known"];
+    f.write(".next/server/app/sitemap.xml.body", `<urlset>${urls.map(u => `<url><loc>${origin}${u}</loc></url>`).join("")}</urlset>`);
+    const ledger = buildLedger({ root: f.root });
+    const issues = Object.fromEntries(ledger.records.filter(item => !item.artifact).map(item => [item.path, item.issues]));
+    assert.deepEqual(issues, { "/gone": ["sitemap-redirect"], "/guides": ["sitemap-route-unresolved"], "/host-only": ["sitemap-route-unresolved"],
+      "/insights/report/data.csv": ["sitemap-non-page-handler"], "/nowhere": ["sitemap-route-unresolved"], "/qna/known": [] });
+    assert.equal(ledger.counts.sitemapDuplicatePaths, 1);
+    assert.equal(ledger.counts.sitemapQueryEntries, 1);
+  } finally { f.cleanup(); }
+});
+
+test("an empty sitemap, two origins or a build without pages stops the check", () => {
+  const f = fixture();
+  try {
+    f.write(".next/server/app/sitemap.xml.body", "<urlset></urlset>");
+    assert.throws(() => buildLedger({ root: f.root }), /No URL entries found/);
+    f.write(".next/server/app/sitemap.xml.body", `<urlset><url><loc>${origin}/</loc></url><url><loc>https://other.test/</loc></url></urlset>`);
+    assert.throws(() => buildLedger({ root: f.root }), /multiple origins/);
+    f.write(".next/server/app/sitemap.xml.body", `<urlset><url><loc>${origin}/</loc></url></urlset>`);
+    for (const name of ["index", "private", "old"]) fs.rmSync(path.join(f.root, `.next/server/app/${name}.html`));
+    assert.throws(() => buildLedger({ root: f.root }), /No generated HTML found/);
+  } finally { f.cleanup(); }
+});
+
 test("a missing build fails instead of writing an empty success ledger", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "page-quality-missing-"));
   try { assert.throws(() => buildLedger({ root }), /ENOENT/); }

@@ -36,7 +36,7 @@ export const metadata: Metadata = buildPageMetadata({
 const tableHeaders = [
   { key: "preTax", label: "연봉" },
   { key: "monthlyNet", label: "2027 예상 월 실수령" },
-  { key: "changeValue", label: "요율 비교 (2026比)" },
+  { key: "changeValue", label: "2026년 대비" },
   { key: "totalDeduction", label: "공제총액" },
   { key: "pension", label: "국민연금" },
   { key: "health", label: "건강보험·장기요양" },
@@ -48,7 +48,7 @@ const FAQ_ITEMS = [
   {
     question: "2027년에는 같은 연봉이어도 실수령액이 줄어드나요?",
     answer:
-      "이 표의 적용 조건에서는 국민연금 근로자 요율이 4.75%에서 5.0%로 올라 같은 급여의 예상 실수령액이 줄어듭니다. 연봉 5,000만원 예시의 연금 부담 증가는 월 약 1만원입니다. 요율 비교 열은 같은 계산 모형에서 요율만 비교하며 실제 급여명세 차이와 다를 수 있습니다.",
+      "이 표의 적용 조건에서는 국민연금 근로자 요율이 4.75%에서 5.0%로 올라 같은 급여의 예상 실수령액이 줄어듭니다. 연봉 5,000만원 예시의 연금 부담 증가는 월 약 1만원입니다. 2026년 대비 열은 같은 계산 모형에서 요율만 비교하며 실제 급여명세 차이와 다를 수 있습니다.",
   },
   {
     question: "이 표의 2027년 수치는 확정인가요?",
@@ -120,8 +120,7 @@ function AnnualTable2027() {
         {/* SEO 텍스트 콘텐츠 */}
         <section className="mt-12 mb-8 max-w-4xl mx-auto">
           <div
-            className="rounded-2xl p-8"
-            style={{ backgroundColor: "#FFFFFF", border: "1.5px solid #DDE4EC" }}
+            className="rounded-2xl border-[1.5px] border-canvas-200 bg-white p-8"
           >
             <h2 className="text-2xl font-black text-navy mb-4">
               2027년, 내 월급에서 무엇이 달라지나
@@ -135,8 +134,8 @@ function AnnualTable2027() {
             </p>
             <p className="text-faint-blue leading-relaxed mb-4">
               <strong className="text-navy">최저임금은 시급 10,700원(+3.7%)으로 확정</strong>돼
-              월 209시간 기준 2,236,300원입니다. 이 표는 건강보험 근로자 3.595%를 적용하고, 고용보험과 간이세액표는 2026년 기준을 준용합니다.
-              <strong className="text-navy">요율 비교(2026比)</strong>는 같은 계산 모형에서 요율만 바꾼 값입니다.
+              월 209시간 기준 2,236,300원입니다. 이 표는 건강보험 근로자 3.595%를 적용하고, 고용보험과 간이세액표는 2026년 기준을 준용합니다.{" "}
+              <strong className="text-navy">2026년 대비</strong>는 같은 계산 모형에서 요율만 바꾼 값입니다.
             </p>
           </div>
         </section>

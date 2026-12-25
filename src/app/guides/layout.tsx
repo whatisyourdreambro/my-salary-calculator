@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import PageFooterAds from "@/components/PageFooterAds";
 import AutoShareSection from "@/components/AutoShareSection";
-import GuideSupplement from "@/components/GuideSupplement";
-import { guideSupplements } from "@/lib/guides/supplements";
 import GuideIndexHubLinks, { type GuideIndexHub } from "@/components/GuideIndexHubLinks";
 import { GUIDE_CATEGORY_HUBS } from "@/lib/guideCategories";
 import { koGuideCards } from "@/lib/guidesData";
@@ -50,8 +48,11 @@ metadata.alternates = {
 
 export default function GuidesLayout({
   children,
+  below,
 }: {
   children: React.ReactNode;
+  /** 병렬 라우트 @below — 이 쪽의 보강 섹션(항목 없는 글·목록은 null) */
+  below: React.ReactNode;
 }) {
   return (
     <>
@@ -59,8 +60,8 @@ export default function GuidesLayout({
       {/* 308개 가이드 글 + 메인 = 광고 부재 시 수익 누수 큼. layout 자동 광고. */}
       <PageFooterAds maxWidth="3xl" />
       {/* 글별 보강 섹션(S3-4, 2026-09-12) — 반드시 PageFooterAds 아래(광고 위 UI 금지). layout 에는 params 가 없어
-          서버가 supplements 맵을 넘기고 클라가 pathname 으로 슬러그를 고른다(CompanyRelatedJobs 패턴). 항목 없는 글은 null. */}
-      <GuideSupplement map={guideSupplements} maxWidth="3xl" />
+          병렬 라우트 src/app/guides/@below 가 그 쪽의 GuideSupplement 하나만 그린다(2026-12-25 WP-08). 항목 없는 글은 null. */}
+      {below}
       {/* 공유 fallback은 광고 아래 — 광고 밀림 방지 (2026-08-16 수익 대응) */}
       <AutoShareSection contentType="guide" maxWidth="3xl" className="pb-16" />
       {/* /guides 인덱스 전용 주제별 허브 7곳(2026-11-18 R5 AFTERADS RL-52, 운영자 결정 질문 2) — 모든 광고(PageFooterAds)·보강·공유 뒤
