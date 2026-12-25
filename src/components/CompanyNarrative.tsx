@@ -20,6 +20,7 @@ import { companySalaryTableRow, getOfficialEntryPay } from "@/data/publicEntryPa
 import StaffPayTable from "@/components/StaffPayTable";
 import { getStaffPayByCompany, staffPaySentences } from "@/lib/salary-data/staffPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import { companyOwnGuide } from "@/lib/companyOwnGuide";
 
 interface Props {
   company: CompanyProfile;
@@ -92,6 +93,7 @@ export default function CompanyNarrative({ company }: Props) {
     Math.round(calculateSalary2026(companySalaryTableRow(company, rank).total, 200_000, 1, 0).netPay / 10000).toLocaleString("ko-KR");
 
   // 섹션 번호 — 조건부 섹션(업종 평균)이 빠져도 결번 없이 이어지도록 카운터
+  const ownGuide = companyOwnGuide(company);
   let sec = 0;
 
   return (
@@ -270,8 +272,9 @@ export default function CompanyNarrative({ company }: Props) {
             </Link>
           </li>
           <li>
-            <Link href="/guides/salary-negotiation-secret" className="text-electric hover:underline">
-              연봉 협상 전에 준비할 것
+            {/* 이 회사나 같은 업종을 다룬 글이 있으면 그 글로 (없으면 협상 글) */}
+            <Link href={`/guides/${ownGuide.slug}`} className="text-electric hover:underline">
+              {ownGuide.label}
             </Link>
           </li>
           <li>
