@@ -31,7 +31,7 @@ const TRANCHES: Tranche[] = [
 
 export default function StockScenarioSimulator() {
   const [psEok, setPsEok] = useState(8); // 내 PS 산정액 (억원) — 1인당 평균 약 8억 보도 기준(psData DEFAULT_PROFIT_TRILLION 주석)
-  const [basePrice, setBasePrice] = useState(500_000); // 기준가 (원) — 예시값, 직접 수정
+  const [basePrice, setBasePrice] = useState(1_178_000); // 기준가 (원) — 예시값: 2026-12-24 종가 117만8,000원(https://cp.news.search.daum.net/p/186052717). 종전 50만원은 주식 수를 두 배 넘게 부풀렸다
   const [chg, setChg] = useState<Record<"now" | "y1" | "y2", number>>({
     now: 0,
     y1: 20,
@@ -94,7 +94,7 @@ export default function StockScenarioSimulator() {
             className="w-full mt-1 p-2.5 rounded-lg border border-canvas-deep font-bold tabular-nums focus:outline-none focus:border-primary bg-white"
           />
           <span className="text-[10px] text-faint">
-            예시값입니다 — 실제 확정 기준가로 바꿔 입력하세요
+            12월 24일 종가 예시 — 확정 기준가로 바꿔 입력하세요
           </span>
         </label>
       </div>
