@@ -273,12 +273,12 @@ export const seedCompanies: CompanyProfile[] = [
  incentive: { target: 50, max: 150, avgAmount: 46000000 },
  },
  junior: {
- base: 61000000,
- incentive: { target: 50, max: 150, avgAmount: 53000000 },
+ base: 65000000,
+ incentive: { target: 50, max: 150, avgAmount: 57000000 },
  },
  senior: {
- base: 79000000,
- incentive: { target: 50, max: 150, avgAmount: 69000000 },
+ base: 85000000,
+ incentive: { target: 50, max: 150, avgAmount: 74500000 },
  },
  lead: {
  base: 100000000,
@@ -293,7 +293,9 @@ export const seedCompanies: CompanyProfile[] = [
  // ─────────────────────────────────────────────────────────────
  // SK하이닉스 CL 직급 체계 — 공개 자료 추정. 2026-12-25 에 총액을 base × 1.877(위 salary 의 3년 평균 성과급)로 다시 계산했다.
  // 직급 호칭은 TL(테크니컬 리더)로 통일. 기술사무직: CL2(사원)/CL3(대리)/CL4(과장·차장)/CL5(부장).
- // 종전 총액(대리 8,500만·부장 1억3,000만)은 PS 상한이 있던 때의 보도값이라 2025년 공시 평균(1억8,500만)보다 크게 낮았다.
+ // 기본 연봉은 보도된 직급별 연봉(성과급 전)이다: 사원급 6,500만 · 대리급 8,500만 · 과장·차장급 1억 · 부장급 1억3,000만원 — 조선비즈 2026-04-29 https://v.daum.net/v/20260429060236052 .
+ //   같은 기사는 2025년분 성과급까지 더한 총소득을 대리급 2억·부장급 3억원으로 추산했다. 직급 이름(CL2~CL5): 지디넷코리아 2023-08-30 https://v.daum.net/v/20230830185419461 .
+ //   공시와도 맞는다: 2025년 1인 평균 1억8,500만원 ÷ (1 + 그해 지급된 PS·PI 약 90%) = 약 9,700만원(근속 13.4년, 과장·차장급 1억원). 종전 대리 6,700만·부장 1억500만원은 이보다 20%쯤 낮았다.
  // ─────────────────────────────────────────────────────────────
  careerLevels: [
  {
@@ -308,9 +310,9 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  label: "CL2 (3~5년차)",
- description: "사원 중반 추정",
- baseManwon: 6100,
- totalManwon: 11400,
+ description: "사원급 (보도)",
+ baseManwon: 6500,
+ totalManwon: 12200,
  },
  ],
  },
@@ -320,9 +322,9 @@ export const seedCompanies: CompanyProfile[] = [
  steps: [
  {
  label: "CL3 (대리)",
- description: "대리 진급 직후",
- baseManwon: 6700,
- totalManwon: 12600,
+ description: "대리급 (보도)",
+ baseManwon: 8500,
+ totalManwon: 15950,
  },
  ],
  },
@@ -331,16 +333,10 @@ export const seedCompanies: CompanyProfile[] = [
  promotionNote: "2026년만 보면 PS 2,964%로 더 많다.",
  steps: [
  {
- label: "CL4 (과장)",
- description: "과장 진급 직후",
- baseManwon: 7900,
- totalManwon: 14800,
- },
- {
- label: "CL4 (차장)",
- description: "차장 구간 추정",
- baseManwon: 9000,
- totalManwon: 16900,
+ label: "CL4 (과장·차장)",
+ description: "과장·차장급 (보도)",
+ baseManwon: 10000,
+ totalManwon: 18750,
  },
  ],
  },
@@ -350,9 +346,9 @@ export const seedCompanies: CompanyProfile[] = [
  steps: [
  {
  label: "CL5 (부장)",
- description: "부장 진급 직후",
- baseManwon: 10500,
- totalManwon: 19700,
+ description: "부장급 (보도)",
+ baseManwon: 13000,
+ totalManwon: 24400,
  },
  ],
  },

@@ -118,7 +118,7 @@ const APPROVED_TITLE_CHANGES: Readonly<Record<string, string>> = {
 /** 직급별 연봉표를 공시·보도에 맞춰 바로잡아 제목 속 금액만 달라진 회사 — 제목 틀은 그대로다(2026-12-25, y27FlagshipPayTables.test.ts) */
 const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   "samsung-electronics": "삼성전자 연봉 2026 — 신입 7,200만원~시니어 1억 700만원 직급별 연봉표 | 머니샐러리",
-  "sk-hynix": "SK하이닉스 연봉 2026 — 신입 1억원~시니어 1억 4,800만원 직급별 연봉표 | 머니샐러리",
+  "sk-hynix": "SK하이닉스 연봉 2026 — 신입 1억원~시니어 1억 5,950만원 직급별 연봉표 | 머니샐러리",
   // 2026-12-25 첫 묶음 — 실제로 지급된 성과급과 공시 평균에 맞춤(y27PayTablesA.test.ts)
   lgensol: "LG에너지솔루션 연봉 2026 — 신입 5,750만원~시니어 1억 700만원 직급별 연봉표 | 머니샐러리",
   ncsoft: "엔씨소프트 연봉 2026 — 신입 6,500만원~시니어 1억 800만원 직급별 연봉표 | 머니샐러리",
