@@ -18,7 +18,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 15, usageRate: 70 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "본사 중심 근무, 일부 재택" },
+      remoteWork: { policy: "office", description: "시차출퇴근 262명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "사내 의류 할인", description: "LF 브랜드 최대 60% 직원 할인", value: 2000000 },
@@ -82,7 +82,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
       vacation: { days: 15, usageRate: 70 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "직무별 재택 가능" },
+      remoteWork: { policy: "office", description: "선택근무 723명·재택 122명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "가구·인테리어 임직원 할인", description: "한샘 제품 최대 40% 할인", value: 1000000 },
@@ -114,7 +114,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 48 },
       vacation: { days: 15, usageRate: 65 },
-      remoteWork: { policy: "hybrid", description: "재택근무 병행, 편의점 현장 관리 포함" },
+      remoteWork: { policy: "hybrid", description: "재택 1,608명·선택근무 25명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "CU 상품 할인", description: "편의점 상품 임직원 할인 제공", value: 600000 },
@@ -210,7 +210,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 15, usageRate: 72 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "직무별 선택적 재택" },
+      remoteWork: { policy: "office", description: "선택근무 325명·재택 35명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "자사 브랜드 할인", description: "스튜디오 톰보이 등 최대 50% 할인", value: 2000000 },
@@ -309,7 +309,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 15, usageRate: 73 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "본사 근무 중심, 일부 재택" },
+      remoteWork: { policy: "office", description: "선택근무 808명·재택 126명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "홈쇼핑 구매 할인", description: "현대홈쇼핑 방송 상품 임직원 할인", value: 800000 },
@@ -373,7 +373,7 @@ export const krCompanies_Batch20: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 15, usageRate: 72 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "R&D·영업 직군 일부 재택" },
+      remoteWork: { policy: "office", description: "시차출퇴근 11명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "건강기능식품 제공", description: "자사 건기식 제품 정기 지급", value: 600000 },

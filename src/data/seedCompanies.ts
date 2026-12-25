@@ -189,7 +189,7 @@ export const seedCompanies: CompanyProfile[] = [
  ],
  workLife: {
  weeklyHours: { contract: 40, real: 48 },
- remoteWork: { policy: "office", description: "원칙적 출근, 출퇴근 시간은 선택근무제" },
+ remoteWork: { policy: "office", description: "선택근무 105,038명·재택 830명(2025년)" },
  vacation: { days: 15, usageRate: 85 },
  },
  culture: {
@@ -450,7 +450,7 @@ export const seedCompanies: CompanyProfile[] = [
  ],
  workLife: {
  weeklyHours: { contract: 40, real: 42 },
- remoteWork: { policy: "remote", description: "Type R(Remote) / Type O(Office) 선택 가능" },
+ remoteWork: { policy: "hybrid", description: "재택·선택근무 4,887명(2025년)" },
  vacation: { days: 20, usageRate: 95 },
  },
  culture: {
@@ -530,7 +530,7 @@ export const seedCompanies: CompanyProfile[] = [
  workLife: {
  weeklyHours: { contract: 40, real: 42 },
  vacation: { days: 25, usageRate: 95 },
- remoteWork: { policy: "hybrid", description: "부서별 자율 근무제" },
+ remoteWork: { policy: "hybrid", description: "재택·선택근무 3,854명(2025년)" },
  },
  benefits: [
  { category: "health", title: "안식휴가", description: "3년 근속 시 1개월 유급 휴가", value: 5000000 },
@@ -598,7 +598,7 @@ export const seedCompanies: CompanyProfile[] = [
  workLife: {
  weeklyHours: { contract: 40, real: 50 },
  vacation: { days: 18, usageRate: 78 },
- remoteWork: { policy: "hybrid", daysPerWeek: 3, description: "주 3일 출근·2일 재택" },
+ remoteWork: { policy: "hybrid", description: "재택 1,438명·선택근무 1,411명(2025년)" },
  },
  benefits: [
  { category: "lifestyle", title: "식대/간식 무제한", description: "법인카드 식대 전액 지원", value: 6000000 },

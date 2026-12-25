@@ -19,7 +19,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 20, usageRate: 85 },
-      remoteWork: { policy: "office", description: "시차출퇴근 중심, 재택은 승인제" },
+      remoteWork: { policy: "office", description: "선택근무 359명·재택 100명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "고배당·우리사주", description: "업계 최고 수준 배당 및 우리사주 지원", value: 3000000 },
@@ -81,7 +81,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 17, usageRate: 78 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "본사 직군 주 2일 재택 허용" },
+      remoteWork: { policy: "office", description: "선택근무 141명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "위성방송 무료 이용", description: "스카이라이프 위성방송 임직원 무료 제공", value: 600000 },
@@ -174,7 +174,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
       vacation: { days: 17, usageRate: 75 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "제조·현장 직군은 오피스 근무, 사무직 일부 재택" },
+      remoteWork: { policy: "office", description: "선택근무 1,940명·재택 70명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "성과급·격려금", description: "현대차그룹 연계 성과급 및 명절 격려금", value: 4500000 },
@@ -205,7 +205,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 18, usageRate: 82 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "금융권 보안 기준 준수하며 주 2일 재택 운영" },
+      remoteWork: { policy: "office", description: "선택근무 2,092명·재택 11명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "자동차 구매·리스 할인", description: "현대·기아차 구매 및 리스 임직원 특별 할인", value: 3000000 },
@@ -298,7 +298,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 45 },
       vacation: { days: 17, usageRate: 76 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "화학 플랜트 특성상 현장 중심, 본사 일부 재택" },
+      remoteWork: { policy: "office", description: "선택근무 576명(2025년)" },
     },
     benefits: [
       { category: "growth", title: "R&D 연구비 지원", description: "반도체·정밀화학 연구개발비 및 특허 인센티브", value: 2000000 },

@@ -221,7 +221,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       // 임원 합계 4억6,200만원 = 2025년 사업보고서 미등기임원 1인평균(57명, rcpNo=20260331004244). 기본급은 추정, 나머지를 성과급 칸에 둔다
       executive: { base: 250000000, incentive: { target: 45, max: 100, avgAmount: 212000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 80 }, remoteWork: { policy: "office", description: "선택근무제 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 80 }, remoteWork: { policy: "office", description: "선택근무 4,899명(2025년)" } },
     // 복지: 삼성 채용 홈페이지 https://www.samsungcareers.com/subsid/detail/E11 안내. 근거 없던 연 환산 금액은 뺐다(2026-12-25)
     benefits: [
       { category: "financial", title: "삼성 성과급 (OPI/TAI)", description: "삼성 그룹 공통 성과인센티브" },
@@ -244,7 +244,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 128000000, incentive: { target: 25, max: 60, avgAmount: 43000000 } },
       executive: { base: 240000000, incentive: { target: 45, max: 100, avgAmount: 110000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "거점오피스 및 재택 병행, 유연근무 정착" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "office", description: "선택근무 1,845명(2025년)" } },
     benefits: [
       { category: "financial", title: "삼성 성과급 (OPI/TAI)", description: "삼성 그룹 공통 성과인센티브", value: 18000000 },
       { category: "lifestyle", title: "복지포인트 / 수수료 우대", description: "복지포인트 지급 및 임직원 카드 혜택", value: 3000000 },
@@ -266,7 +266,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 135000000, incentive: { target: 30, max: 70, avgAmount: 48000000 } },
       executive: { base: 250000000, incentive: { target: 50, max: 110, avgAmount: 120000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 75 }, remoteWork: { policy: "office", description: "여의도 본사 출근 중심, 자율좌석제 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 75 }, remoteWork: { policy: "office", description: "여의도 본사, 선택근무 2,035명·재택 122명(2025년)" } },
     benefits: [
       { category: "lifestyle", title: "라이브러리 / 사옥 인프라", description: "디자인·뮤직 라이브러리 등 사내 문화공간", value: 2000000 },
       { category: "growth", title: "디지털·데이터 역량", description: "데이터 사이언스 중심 전문성 성장 기회", value: 5000000 },
@@ -380,7 +380,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 108000000, incentive: { target: 15, max: 35, avgAmount: 22000000 } },
       executive: { base: 190000000, incentive: { target: 25, max: 55, avgAmount: 55000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "판교 본사 중심, 직무별 유연·재택 병행" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "판교 본사, 선택근무 134명(2025년)" } },
     benefits: [
       { category: "growth", title: "보안 전문성 / 교육", description: "정보보안 분야 전문 교육 및 자격 지원", value: 3000000 },
       { category: "lifestyle", title: "워라밸 / 복지포인트", description: "안정적 근무 환경 및 복지포인트 지급", value: 2000000 },
@@ -404,7 +404,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 145000000, incentive: { target: 10, max: 25, avgAmount: 18000000 } },
       executive: { base: 230000000, incentive: { target: 20, max: 50, avgAmount: 70000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "유연한 출퇴근과 자율적 재택 병행" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "office", description: "선택근무 607명(2025년)" } },
     benefits: [
       { category: "growth", title: "스톡옵션", description: "유니콘 성장 기반 스톡옵션 부여", value: 15000000 },
       { category: "lifestyle", title: "자율 근무 / 식대", description: "자율적 근무 문화 및 식대·복지 지원", value: 3000000 },

@@ -97,7 +97,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       lead: { base: 105000000, incentive: { target: 40, max: 50, avgAmount: 41000000 } },
       executive: { base: 235000000, incentive: { target: 40, max: 80, avgAmount: 95000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "직무별 재택 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "재택 6,398명·선택근무 9,648명(2025년)" } },
     benefits: [
       { category: "financial", title: "자녀 학자금", description: "대학 등록금 전액 지원", value: 10000000 },
       { category: "lifestyle", title: "차량 할인", description: "현대차그룹 임직원 할인", value: 4000000 },
@@ -119,7 +119,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       lead: { base: 115000000, incentive: { target: 20, max: 45, avgAmount: 38000000 } },
       executive: { base: 210000000, incentive: { target: 35, max: 70, avgAmount: 80000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 84 }, remoteWork: { policy: "hybrid", description: "직무별 유연근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 84 }, remoteWork: { policy: "hybrid", description: "재택 469명·선택근무 1,897명(2025년)" } },
     benefits: [
       { category: "financial", title: "자녀 학자금", description: "대학까지 학자금 지원", value: 9000000 },
       { category: "lifestyle", title: "복지포인트", description: "연간 복지포인트 지급", value: 1500000 },
@@ -148,7 +148,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       lead: { base: 112000000, incentive: { target: 20, max: 40, avgAmount: 32000000 } },
       executive: { base: 200000000, incentive: { target: 35, max: 70, avgAmount: 70000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "연구직 중심 유연근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "재택 1,124명·선택근무 1,690명(2025년)" } },
     benefits: [
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 8000000 },
       { category: "growth", title: "직무 교육", description: "자율주행 전문 교육 지원", value: 3000000 },
@@ -327,7 +327,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       lead: { base: 122000000, incentive: { target: 25, max: 50, avgAmount: 42000000 } },
       executive: { base: 225000000, incentive: { target: 40, max: 80, avgAmount: 95000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "hybrid", description: "연구직 중심 유연근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "선택근무 2,897명·재택 36명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과급", description: "방산 수출 호조 기반 성과급", value: 22000000 },
       { category: "family", title: "자녀 학자금", description: "대학까지 학자금 전액 지원", value: 10000000 },

@@ -65,7 +65,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 116000000, incentive: { target: 35, max: 50, avgAmount: 50000000 } },
       executive: { base: 210000000, incentive: { target: 45, max: 90, avgAmount: 100000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "강동 본사 + 유연 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "office", description: "강동 본사, 선택근무 118명(2025년)" } },
     benefits: [
       { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 할인" },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
@@ -142,7 +142,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 110000000, incentive: { target: 20, max: 40, avgAmount: 36000000 } },
       executive: { base: 200000000, incentive: { target: 35, max: 70, avgAmount: 72000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "서울 본사 + 부분 재택" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "office", description: "서울 본사, 시차출퇴근 319명·재택 174명(2025년)" } },
     benefits: [
       { category: "lifestyle", title: "워커힐 호텔 할인", description: "임직원 호텔·레저 할인", value: 1500000 },
       { category: "lifestyle", title: "자사 제품 할인", description: "정수기·공기청정기 임직원가", value: 1000000 },
@@ -239,7 +239,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 128000000, incentive: { target: 30, max: 60, avgAmount: 55000000 } },
       executive: { base: 230000000, incentive: { target: 45, max: 90, avgAmount: 108000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "서울 을지로 본사 + 부분 재택" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "서울 을지로 본사, 재택·선택근무 75명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "포트폴리오 가치 연동 성과급", value: 21000000 },
       { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
