@@ -164,7 +164,7 @@ export default function SkHynixBonusClient() {
             >
               <div className="text-xs font-bold opacity-70">{s.label}</div>
               <div className="text-lg font-black">{s.trillion}조</div>
-              <div className="text-[10px] opacity-60 mt-0.5">{s.hint}</div>
+              <div className="text-[10px] opacity-90 mt-0.5">{s.hint}</div>
             </button>
           ))}
         </div>
