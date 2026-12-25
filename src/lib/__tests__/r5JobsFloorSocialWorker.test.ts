@@ -12,7 +12,7 @@ const ID = "social-worker";
 /** 2027 최저임금 연 환산을 100만원 단위로 올린 만원 값 = 2,700 */
 const FLOOR_MANWON = Math.ceil(MINIMUM_WAGE_2027.yearly / 1_000_000) * 100;
 
-describe(`R5 JOBS — $social-worker 신입 하한 = 최저임금`, () => {
+describe(`R5 JOBS — ${ID} 신입 하한 = 최저임금`, () => {
   it("최저임금 연 환산 2026년 25,882,560원·2027년 26,835,600원 → 표기 하한 2,700만원", () => {
     expect(MINIMUM_WAGE_2026.hourly).toBe(10320);
     expect(MINIMUM_WAGE_2026.yearly).toBe(25_882_560);

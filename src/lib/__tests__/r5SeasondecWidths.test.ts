@@ -261,7 +261,7 @@ describe("12월 세트(DEC) — 12/1 자동 전환 때 지금 세트(OCT)보다 
       "/calc/samsung-bonus": "/year-end-tax-preview",
       "/tools/finance/irp": "/rent-tax-credit-2026",
     });
-  });
+  }, 30_000); // 모든 폭 x 모델 3개 계산(한가한 PC 2초) — PC 가 바쁘면 기본 5초를 넘긴다
   it("줄인 문구는 고치기 전 문구보다 좁고, 1월 1일을 넘겨도 맞는 말이다(12월·12/31·내년 없음)", () => {
     const changed: [Kind, string, string][] = [
       ["heading", "연말정산 12/31 마감 전 체크 — 12월 시즌 체크리스트", SEASONAL_LINKS_DEC.heading],
@@ -290,7 +290,7 @@ describe("1월 세트(JAN) — 수동 전환 때 줄인 12월 세트(DEC)보다 
   });
   it("제목·카드·상자 높이 모두 12월 세트 이하 (짝: 환급금 계산기 ← IRP 계산기)", () => {
     expectNoTallerThan(SEASONAL_LINKS_DEC, SEASONAL_LINKS_JAN, { "/year-end-tax": "/tools/finance/irp" });
-  });
+  }, 30_000);
   it("줄인 문구는 고치기 전보다 좁고, 날짜는 국세청이 발표한 간소화 개통일(2027-01-15)뿐이다", () => {
     const changed: [Kind, string, string][] = [
       ["heading", "연말정산 간소화 오픈 — 1월 시즌 체크리스트", SEASONAL_LINKS_JAN.heading],

@@ -33,6 +33,8 @@ describe("밴드 표 설명·머리글", () => {
     expect(html).not.toContain("공식");
     // 행 수 = 데이터 함수 결과 그대로 (행·링크 무변경)
     expect(html.split("<tr ").length - 1 - 1).toBe(rows.length);
-    for (const r of rows) if (r.href) expect(html).toContain(`href="${r.href}"`);
+    const linked = rows.filter((r) => r.href);
+    expect(linked.length).toBeGreaterThan(0);
+    for (const r of linked) expect(html).toContain(`href="${r.href}"`);
   });
 });
