@@ -302,7 +302,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
               공시 평균연봉 추이
             </h2>
             <div className="overflow-x-auto">
-              <table className="ms-tight-table w-full text-sm sm:min-w-[420px]">
+              <table className="ms-tight-table w-full whitespace-nowrap text-sm sm:min-w-[420px]">
                 <thead>
                   <tr className="border-b border-canvas-200 text-left text-xs text-faint-blue">
                     <th className="py-2 px-3 font-bold">사업연도</th>
