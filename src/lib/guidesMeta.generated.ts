@@ -595,7 +595,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 81000,
   "lang": "ko",
-  "contentChars": 5748
+  "contentChars": 5742
  },
  {
   "slug": "youth-housing-station",
@@ -3038,7 +3038,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1308
+  "contentChars": 1302
  },
  {
   "slug": "newlywed-didimdol-bomgijari-2026",
@@ -3205,7 +3205,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1591
+  "contentChars": 1583
  },
  {
   "slug": "gangnam-vs-gangbuk-prop-tax-2026",
@@ -5297,7 +5297,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4030
+  "contentChars": 4047
  },
  {
   "slug": "hl-mando-salary-2026",
