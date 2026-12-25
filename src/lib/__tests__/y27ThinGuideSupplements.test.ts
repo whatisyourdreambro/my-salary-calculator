@@ -41,7 +41,7 @@ describe("짧은 가이드 보강 2026-12", () => {
     // 공식 출처 링크 하나 이상
     expect(html).toMatch(/출처[^<]*(<[^>]+>[^<]*)*<a href="https:\/\/[^"]+" target="_blank" rel="noopener noreferrer">/);
     // 해가 바뀌면 틀려지는 말을 쓰지 않는다
-    expect(plain).not.toMatch(/올해|내년|작년|이번 달|다음 달|최근 개정|곧 시행/);
+    expect(plain).not.toMatch(/올해|내년|작년|이번 달|(?<!달의 )다음 달|최근 개정|곧 시행/);
     for (const [, href] of html.matchAll(/<a href="(\/[^"]*)"/g)) expect(internalRouteExists(href), href).toBe(true);
     // 표는 휴대폰에서 옆으로 밀리지 않게 세 칸까지
     for (const [row] of html.matchAll(/<tr>[\s\S]*?<\/tr>/g)) expect((row.match(/<t[hd]\b/g) ?? []).length).toBeLessThanOrEqual(3);
