@@ -26,7 +26,7 @@ const FACTS: [string, string, string][] = [
   ["samsung-engineering", "글로벌 EPC 기업", "No.1"],
   ["lg-chem", "석유화학·양극재·생명과학", "배터리"],
   ["lotte-chemical", "기초소재·첨단소재", "Greater Tomorrow"],
-  ["hitejinro", "참이슬의 압도적", "테라의 압도적"],
+  ["hitejinro", "참이슬의 높은", "테라의 압도적"],
   ["coway", "환경가전 렌탈 1위", "Best Life"],
   ["kb-bank", "평생 금융 파트너", "리브 넥스트"],
   ["shinhan-card", "업계 1위 카드사", "신한플레이"],
