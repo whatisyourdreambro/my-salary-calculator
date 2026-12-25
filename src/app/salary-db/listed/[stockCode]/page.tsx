@@ -371,7 +371,8 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
         {staff && (
           <section className="mb-6 rounded-2xl border border-canvas-200 bg-white p-5 sm:p-6" aria-labelledby="staff-heading">
             <h2 id="staff-heading" className="text-lg sm:text-xl font-black text-navy mb-2">
-              {c.nameKo} 남녀·부문별 평균 급여
+              {/* 이름이 긴 회사(8자 이상)는 좁은 화면에서 제목이 두 줄이 되어 이름을 뺀다 */}
+              {c.nameKo.length >= 8 ? "" : `${c.nameKo} `}남녀·부문별 평균 급여
             </h2>
             {/* 표는 접어 둔다 — 펴 두면 아래 광고가 내려간다(2026-12-25 실측) */}
             <div className="space-y-2 text-sm leading-7 text-muted-blue">
