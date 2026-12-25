@@ -95,9 +95,9 @@ const samsungWageNegotiation2026 = `
     <td class="p-3">1억 620만원</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">1억 4,000만원</td>
-    <td class="p-3">1억 4,574만원</td>
-    <td class="p-3">1억 4,868만원</td>
+    <td class="p-3">1억 2,000만원</td>
+    <td class="p-3">1억 2,492만원</td>
+    <td class="p-3">1억 2,744만원</td>
    </tr>
   </tbody>
  </table>
@@ -586,19 +586,28 @@ const hbmPsRows = PS_HISTORY.map(({ year, opTril, psRatePct }) => {
 // 2026-12-25: 근거 없이 적었던 가격 전망(10~20%·30~50% 조정)과 자산별 추천 비중 표를 빼고, 실제로 있었던 세 가지 해
 // (2024~2025 호황·2022 둔화·2023 적자)의 성과급으로 다시 썼다. 삼성전자 DS부문 OPI 0%(2023년분)·47%(2025년분)는 언론 보도,
 // SK하이닉스 값은 psData. HBM 일정: SK하이닉스 뉴스룸(2024-03-19 HBM3E 양산), 삼성전자 2025년 3분기 실적 발표(전 고객 양산 판매).
+// 2026-12-25 검토(보도·회사 발표를 직접 읽고 대조):
+//  - 'HBM 이 같은 용량의 일반 D램보다 훨씬 비싸다'는 2026년에 맞지 않는다. 2025년 초 4~5배이던 차이가 줄어(한국경제 2025-12-14
+//    https://www.hankyung.com/article/2025121426901) 2026년 가을에는 HBM4 가 1GB 당 약 16달러, 일반 D램이 약 24~28달러였다(이데일리 2026-11-03
+//    https://www.edaily.co.kr/News/Read?newsId=01656406645642112&mediaCodeNo=257). 같은 기사: HBM 은 한 해 단위로 값을 정하고, 2026년에는 일반 D램 이익률이 더 높았다.
+//  - HBM3E 를 '먼저' 양산했다는 말은 뺐다 — 마이크론은 2024-02-26 에 양산 시작을 발표했다.
+//  - 새 공장: 청주 M15X 는 2026년에 이미 가동(2026년 말 최대 생산, SK하이닉스 3분기 실적 발표 2026-10-28), 평택 P4 는 2026년 안 완전 가동 계획
+//    (헤럴드경제 2026-07-13), 미국 인디애나는 2029년 3분기 양산(지디넷코리아 2026-08-28). 2027~2028년은 용인 1기 팹(2027년 가동, 같은 실적 발표)과
+//    평택 5공장(2028년 가동 목표, 지디넷코리아 2026-09-28 https://zdnet.co.kr/view/?no=20260928095625)이다.
+//  - 2024년분 1,500% 는 PS 1,000% + 특별성과급 500% 의 합이다(psData 출처: 뉴스핌 2025-02-07).
 const hbmSupercycleWorker2026 = `
 <p class="lead">
- HBM(고대역폭메모리)은 AI 반도체에 들어가는 비싼 메모리로, 2024년부터 메모리 회사의 이익을 크게 늘렸습니다.
+ HBM(고대역폭메모리)은 AI 반도체에 들어가는 메모리로, 2024년부터 메모리 회사의 이익을 크게 늘렸습니다.
  반도체 회사의 성과급은 호황과 불황에 따라 0원이 되기도 하고 연봉을 넘기도 합니다.
- HBM 일정과 지난 5년의 실제 성과급을 보고, 좋은 해와 나쁜 해를 함께 준비하는 방법을 정리했습니다.
+ HBM 일정과 2021~2025년의 실제 성과급을 보고, 좋은 해와 나쁜 해를 함께 준비하는 방법을 정리했습니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🔬 HBM이 회사 이익을 바꾼 이유</h2>
 
 <p>
- HBM은 D램 여러 장을 쌓아 만들어 같은 용량의 일반 D램보다 훨씬 비쌉니다.
- 엔비디아, AMD, 구글 같은 회사가 AI 반도체에 넣으려고 다음 해 물량까지 미리 계약합니다.
- 그래서 가격이 잘 떨어지지 않지만, <strong>AI 투자가 줄거나 공급이 한꺼번에 늘면</strong> 이익도 성과급도 빠르게 줄어들 수 있습니다.
+ HBM은 D램 여러 장을 쌓아 만듭니다. 2025년 초 가격은 같은 용량 일반 D램의 4~5배였지만, 2026년에는 일반 D램이 더 비싸졌습니다.
+ 엔비디아, AMD, 구글 같은 회사가 다음 해 물량까지 미리 계약합니다.
+ <strong>AI 투자가 줄거나 공급이 한꺼번에 늘면</strong> 이익도 성과급도 빠르게 줄어들 수 있습니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📅 HBM 세대별 일정</h2>
@@ -606,7 +615,7 @@ const hbmSupercycleWorker2026 = `
 <div class="space-y-4 mt-6">
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-green-500">
   <h4 class="font-bold mb-2">2024 — HBM3E 8단 양산</h4>
-  <p class="text-sm">SK하이닉스가 3월에 먼저 양산을 시작했습니다.</p>
+  <p class="text-sm">SK하이닉스가 3월에 양산을 시작했습니다.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-blue-500">
   <h4 class="font-bold mb-2">2025 — HBM3E 12단 확대</h4>
@@ -618,7 +627,7 @@ const hbmSupercycleWorker2026 = `
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-amber-500">
   <h4 class="font-bold mb-2">2027~2028 — 새 공장 가동</h4>
-  <p class="text-sm">청주 M15X, 평택 P4, 미국 인디애나 공장이 돌면 공급이 늘어납니다.</p>
+  <p class="text-sm">SK 용인 1공장(2027년)과 삼성 평택 5공장(2028년)이 돌면 공급이 늘어납니다.</p>
  </div>
 </div>
 
@@ -626,7 +635,7 @@ const hbmSupercycleWorker2026 = `
 
 <h3 class="text-xl font-bold mt-8 mb-3">호황: 2024년과 2025년</h3>
 <p>
- SK하이닉스 PS는 기준급의 1,500%와 2,964%, 삼성전자 DS부문의 2025년분 OPI는 연봉의 47%였습니다.
+ SK하이닉스 PS는 기준급의 1,500%(특별성과급 500% 포함)와 2,964%, 삼성전자 DS부문의 2025년분 OPI는 연봉의 47%였습니다.
  할 일: 세금을 뗀 금액으로 대출 상환과 저축을 정하고, 월급처럼 쓰지 않습니다.
 </p>
 
@@ -1025,7 +1034,7 @@ export const semiconductorDeepdiveGuides = [
  },
  {
   slug: "hbm-supercycle-worker-2026",
-  title: "HBM 슈퍼사이클 2026 - 반도체 직장인 자산 시나리오 3가지 🚀",
+  title: "HBM 슈퍼사이클 2026 - 반도체 직장인 실제 성과급 5년 🚀",
   description: "HBM3E·HBM4 일정과 5년 동안의 실제 성과급. 호황·둔화·적자였던 해에 맞춘 저축·생활비 준비와 체크리스트.",
   category: "주식",
   tags: ["HBM", "슈퍼사이클", "자산배분", "반도체", "직장인", "2026"],

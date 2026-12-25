@@ -307,7 +307,7 @@ const giftVsTransfer = `
 <p>시가 10억 주택을 자녀에게 이전:</p>
 <ul class="space-y-2 mt-4">
 <li>· <strong>단순 증여</strong>: 증여세 2.25억원 (성인 자녀 5,000만원 공제 외 다른 공제·기사용액이 없다고 가정; 9.5억원 × 30% − 6,000만원, 신고세액공제 전)</li>
-<li>· <strong>부담부증여(대출 6억 포함)</strong>: 5억에 산 집이면 증여세와 양도세 약 1.4억원</li>
+<li>· <strong>부담부증여(대출 6억 포함)</strong>: 10년 전 5억에 산 집이면 증여세와 양도세 약 1.4억원</li>
 <li>· <strong>양도</strong>: 자녀가 시가 매수 + 양도세 → 약 1.5억 세금</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 자산별 추천</h2>

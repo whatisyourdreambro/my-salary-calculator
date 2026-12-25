@@ -9,7 +9,7 @@ import { formatManwonKorean, formatManwonShort, formatManwonShortRange } from "@
 const width = (s: string) => [...s].reduce((n, c) => n + (/[가-힣]/.test(c) ? 1 : /\d/.test(c) ? 0.62 : c === " " ? 0.25 : 0.3), 0);
 
 describe("formatManwonShort", () => {
-  it("1억 미만은 그대로, 1억 이상은 소수 억, 100만원 단위가 아니면 긴 표기", () => {
+  it("1억 미만은 그대로, 1억 이상은 소수 억, 10만원 단위가 아니면 긴 표기", () => {
     expect(formatManwonShort(9000)).toBe("9,000만원");
     expect(formatManwonShort(10_000)).toBe("1억원");
     expect(formatManwonShort(10_500)).toBe("1.05억원");

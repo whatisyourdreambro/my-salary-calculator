@@ -2065,7 +2065,7 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "hbm-supercycle-worker-2026",
-  "title": "HBM 슈퍼사이클 2026 - 반도체 직장인 자산 시나리오 3가지 🚀",
+  "title": "HBM 슈퍼사이클 2026 - 반도체 직장인 실제 성과급 5년 🚀",
   "description": "HBM3E·HBM4 일정과 5년 동안의 실제 성과급. 호황·둔화·적자였던 해에 맞춘 저축·생활비 준비와 체크리스트.",
   "category": "주식",
   "tags": [
@@ -2080,7 +2080,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-14",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4688
+  "contentChars": 4714
  },
  {
   "slug": "semiconductor-entry-salary-2026",
@@ -4177,7 +4177,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1058
+  "contentChars": 1064
  },
  {
   "slug": "family-trust-2026",

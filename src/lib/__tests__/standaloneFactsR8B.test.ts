@@ -250,8 +250,10 @@ describe("/samsung-negotiation-2026 2026 임금협약 타결 결과(5/27 가결)
   it("접힌 FAQ OPI·TAI: OPI 는 연봉 대비 %(상한 = 정본 OPI1_MAX_RATE), 기본급의 배수가 아니다", () => {
     expect(OPI1_MAX_RATE).toBe(50);
     expect(src).toContain(
-      `OPI는 연 1회, 연봉 대비 %(상한 ${OPI1_MAX_RATE}%)로 지급되고, TAI는 월 기본급 대비 %로 반기마다 지급됩니다. 2026년 협상 과정에서는 두 제도를 통합·단순화하자는 노조 요구가 쟁점이었습니다.`,
+      `OPI는 연 1회, 연봉 대비 %(상한 ${OPI1_MAX_RATE}%)로 지급되고, TAI는 월 기본급 대비 %로 반기마다 지급됩니다. 2026년 협상에서 노조가 요구한 것은 OPI 상한 폐지와 산정 기준 공개였고, 타결 뒤에도 두 제도는 그대로 따로 지급됩니다(보도 기준).`,
     );
+    // 2026-12-25: 두 제도를 합치자는 요구는 보도가 없다(노조는 TAI 상한을 150%로 올리자고 했다 — 지디넷코리아 2025-09-02)
+    expect(src).not.toContain("통합·단순화하자는 노조 요구");
     expect(src).not.toContain("OPI는 사업부 영업이익 기반");
     expect(src).not.toContain("기본급의 배수로 환산");
     expect(src).not.toContain("Operating Profit Incentive");
