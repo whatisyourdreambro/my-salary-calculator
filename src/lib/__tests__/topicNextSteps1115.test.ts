@@ -17,6 +17,9 @@ vi.mock("@/components/AppLink", () => ({
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 const code = (p: string) => read(p).replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/^\s*\/\/.*$/gm, "");
+/** 광고 태그 전부의 위치 — 마지막 광고까지 본다(첫 등장만 보면 상자 뒤에 더한 광고를 놓친다) */
+const adsAt = (src: string) =>
+  [...src.matchAll(/<(HomeTopAd|InArticleAd|CalcResultAd|ResultAd|GuideMidAd|SidebarAd|MultiplexAd|Display2Ad|CompanyTopAd|PageFooterAds|CoupangBanner|OfferSlot)\b/g)].map((m) => ({ ad: m[1], at: m.index }));
 const pageExists = (href: string) => existsSync(resolve(process.cwd(), "src/app", href.slice(1), "page.tsx"));
 
 /** 이 묶음이 더한 행 (calc ideas[6]) */
@@ -37,6 +40,8 @@ describe("calc/layout 의 TopicNextSteps 는 모든 광고 뒤", () => {
       expect(at(ad), ad).toBeGreaterThan(-1);
       expect(at("<TopicNextSteps />"), ad).toBeGreaterThan(at(ad));
     }
+    for (const { ad, at: adAt } of adsAt(layout)) expect(at("<TopicNextSteps />"), ad).toBeGreaterThan(adAt);
+    expect(at("<CalcNewsNote />")).toBeGreaterThan(-1);
     expect(at("<TopicNextSteps />")).toBeGreaterThan(at("<CalcNewsNote />"));
   });
 });
@@ -87,10 +92,12 @@ describe("연말정산 시즌 목적지 (SEASONA lib ideas[3])", () => {
     const src = code(file);
     const box = src.indexOf(tag);
     expect(box, tag).toBeGreaterThan(-1);
-    for (const ad of ["<InArticleAd />", "<HomeTopAd />", "<CalcResultAd />", "<GuideMidAd />", "<MultiplexAd />", "<CoupangBanner"]) {
-      const at = src.lastIndexOf(ad);
-      if (at >= 0) expect(box, `${file} ${ad}`).toBeGreaterThan(at);
-    }
+    const ads = adsAt(src);
+    // 지금 이 두 쪽에 있는 광고 6종 — 하나도 못 찾으면 아래 비교가 빈 반복이 된다
+    expect(ads.map((x) => x.ad)).toEqual(
+      expect.arrayContaining(["InArticleAd", "HomeTopAd", "CalcResultAd", "GuideMidAd", "MultiplexAd", "CoupangBanner"]),
+    );
+    for (const { ad, at } of ads) expect(box, `${file} ${ad}`).toBeGreaterThan(at);
   });
 
   it("/hub/tax-saving 행 — 허브 본문 목록에 없는 시즌 쪽 3곳", async () => {
@@ -118,7 +125,10 @@ describe("일반 성과급 세금 계산기 → 회사별 계산기 (SEASONA app
   it("tools/layout 의 상자는 모든 레이아웃 광고(InArticleAd·쿠팡·HomeTopAd) 뒤, 도구 쪽 본문 광고는 레이아웃 위", () => {
     const layout = code("src/app/tools/layout.tsx");
     const box = layout.indexOf("<TopicNextSteps />");
-    for (const ad of ["<InArticleAd />", "<CoupangBanner", "<HomeTopAd />"]) expect(box, ad).toBeGreaterThan(layout.indexOf(ad));
-    expect(layout.indexOf("{children}")).toBeLessThan(layout.indexOf("<InArticleAd />"));
+    const ads = adsAt(layout);
+    expect(ads.map((x) => x.ad)).toEqual(["InArticleAd", "CoupangBanner", "HomeTopAd"]);
+    for (const { ad, at } of ads) expect(box, ad).toBeGreaterThan(at);
+    expect(layout.indexOf("{children}")).toBeGreaterThan(-1);
+    expect(layout.indexOf("{children}")).toBeLessThan(ads[0].at);
   });
 });

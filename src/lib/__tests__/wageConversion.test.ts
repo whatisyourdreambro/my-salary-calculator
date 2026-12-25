@@ -122,8 +122,8 @@ describe("SI-08 — 최저임금·실업급여 상수 정본", () => {
     ]) {
       const src = readSrc(rel);
       expect(src, rel).toMatch(/from "@\/config\/unemploymentBenefit"/);
-      expect(src, rel).not.toMatch(/=\s*68100\b/);
-      expect(src, rel).not.toMatch(/\b10320\s*\*/);
+      // 숫자 구분 표기(68_100)도 잡는다 — 상한·하한·최저시급 어느 것도 직접 적지 않는다
+      expect(src, rel).not.toMatch(/\b(?:68_?100|66_?048|10_?320)\b/);
     }
   });
 

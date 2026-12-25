@@ -39,8 +39,8 @@ describe("/unemployment-benefit 검색 설명 (SEASONB ideas[6])", () => {
   });
 
   it("OG·Twitter 설명과 SoftwareApplication JSON-LD 설명도 같은 문장", () => {
-    const og = metadata.openGraph as { description?: string } | undefined;
-    if (og?.description !== undefined) expect(og.description).toBe(EXPECTED);
+    expect(metadata.openGraph?.description).toBe(EXPECTED);
+    expect(metadata.twitter?.description).toBe(EXPECTED);
     const html = renderToStaticMarkup(createElement(UnemploymentBenefitPage));
     const app = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
       .map((m) => JSON.parse(m[1]) as Record<string, unknown>)
