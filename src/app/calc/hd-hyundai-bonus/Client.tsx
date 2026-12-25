@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Settings, Lock } from "lucide-react";
 import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok, fmtManwon } from "@/lib/bonusTaxCalc";
 
-import { SCENARIOS, DEFAULT_BASIC_MANWON } from "./data";
+import { SCENARIOS, DEFAULT_BASIC_MANWON, ANNUAL_PER_BASIC } from "./data";
 import NumberInput from "@/components/NumberInput";
 
 export default function HdHyundaiBonusClient() {
@@ -21,7 +21,7 @@ export default function HdHyundaiBonusClient() {
 
   const calc = useMemo(() => {
     const monthlyBasicWon = monthlyBasicManwon * 10_000;
-    const estimatedAnnualSalary = monthlyBasicWon * 18; // 조선업도 상여 포함
+    const estimatedAnnualSalary = monthlyBasicWon * ANNUAL_PER_BASIC; // 상여금·수당 포함
 
     const pct = customMode ? customPercent : scenario.percent;
     const bonusWon = monthlyBasicWon * (pct / 100);
@@ -97,7 +97,7 @@ export default function HdHyundaiBonusClient() {
       <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <h2 className="text-xl font-black mb-4">2단계 · 본인 월 기본급</h2>
         <label className="block">
-          <span className="text-sm font-bold">월 기본급(통상임금) (만원)</span>
+          <span className="text-sm font-bold">월 기본급 (만원)</span>
           <NumberInput
             allowNegative={false}
             type="number"
@@ -109,7 +109,7 @@ export default function HdHyundaiBonusClient() {
           />
         </label>
         <div className="mt-3 grid grid-cols-5 gap-2">
-          {[350, 400, 450, 500, 600].map((m) => (
+          {[200, 250, 300, 350, 400].map((m) => (
             <button
               key={m}
               type="button"
@@ -121,7 +121,7 @@ export default function HdHyundaiBonusClient() {
           ))}
         </div>
         <p className="mt-2 text-xs text-faint">
-          추정 연봉(기본급 × 18) = <strong>{fmtEok(calc.estimatedAnnualSalary)}</strong>
+          추정 연봉(기본급 × {ANNUAL_PER_BASIC}) = <strong>{fmtEok(calc.estimatedAnnualSalary)}</strong>
         </p>
       </section>
 
@@ -198,7 +198,8 @@ export default function HdHyundaiBonusClient() {
           </p>
           <div className="space-y-2">
             {calc.allScenarios.map((s) => {
-              const ratio = calc.allScenarios[3].gross > 0 ? (s.gross / calc.allScenarios[3].gross) * 100 : 0;
+              const top = Math.max(...calc.allScenarios.map((x) => x.gross)); // 가장 큰 값(1,000%)이 막대 전체
+              const ratio = top > 0 ? (s.gross / top) * 100 : 0;
               return (
                 <div key={s.label} className="flex items-center gap-2 sm:gap-3 text-sm">
                   <span className="w-32 font-bold text-xs">{s.label}</span>

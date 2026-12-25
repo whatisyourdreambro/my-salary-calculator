@@ -18,6 +18,7 @@
 
 import type { CompanyProfile } from "@/types/company";
 import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
+import { getPublicPay } from "@/data/publicPay";
 
 // 빌드 시점 게이트는 잎 모듈 companyMetaGate.ts 에 있다(순환 import 방지) — 종전 import 경로 유지용 재수출
 export {
@@ -82,6 +83,10 @@ type MetaDisclosedInput = {
 export function companyMetaDisclosedFigure(
   company: MetaDisclosedInput
 ): CompanyMetaDisclosedFigure | null {
+  // 급여 공시 전체를 옮긴 공공기관(src/data/publicPay.ts) — 공시 카드가 없는 건보공단·농어촌공사도 같은 값을 싣는다. 평균 근속이 13~17년이라
+  // 평균이 시니어(6~10년차) 추정보다 높은 것이 정상이므로 4)는 보지 않는다(2026-12-25)
+  const publicPay = getPublicPay(company.id);
+  if (publicPay) return { avgSalaryManwon: Math.round(publicPay.years[0][2] / 10), fiscalYear: String(publicPay.years[0][0]) };
   const d = company.disclosed;
   const salary = company.salary;
   if (!d || !salary) return null;

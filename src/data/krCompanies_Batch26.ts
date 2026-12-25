@@ -54,7 +54,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "뉴스·PD 부서 방송 일정에 따라 상이" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.8,
@@ -84,7 +84,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "방송 특성상 대부분 현장 출근" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1300000 },
     ],
     culture: {
       score: 7.9,
@@ -114,7 +114,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "방송 특성상 현장 중심" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1300000 },
     ],
     culture: {
       score: 7.7,
@@ -146,7 +146,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "아티스트 굿즈·콘서트", description: "임직원 굿즈 할인·콘서트 우선 예매", value: 500000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 8.0,
@@ -173,7 +173,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 49 },
       vacation: { days: 18, usageRate: 73 },
-      remoteWork: { policy: "hybrid", description: "아티스트 활동 일정 연동, 부서별 상이" },
+      remoteWork: { policy: "office", description: "성수동 사옥 출근" },
     },
     benefits: [
       { category: "lifestyle", title: "음원·콘서트 혜택", description: "임직원 음원·콘서트 우대", value: 400000 },
@@ -203,7 +203,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 48 },
       vacation: { days: 18, usageRate: 72 },
-      remoteWork: { policy: "hybrid", description: "합정 사옥 기반, 부서별 재택 일부" },
+      remoteWork: { policy: "office", description: "합정 사옥, 시차출퇴근 303명·재택 32명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "음원·굿즈 혜택", description: "임직원 음원·공연 우대", value: 350000 },
@@ -233,7 +233,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
       vacation: { days: 18, usageRate: 75 },
-      remoteWork: { policy: "hybrid", description: "강동 사옥 기반" },
+      remoteWork: { policy: "office", description: "강동 사옥, 선택근무 487명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "음원·공연 혜택", description: "임직원 음원·콘서트 혜택", value: 350000 },
@@ -360,7 +360,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "현장 근무 중심, 본사 사무직 일부 재택" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
       { category: "lifestyle", title: "사택·현장 숙소", description: "해외·지방 현장 숙소 제공", value: 2000000 },
     ],
     culture: {
@@ -515,7 +515,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "SSG페이·신세계포인트", description: "신세계·이마트 임직원 쇼핑 할인", value: 1500000 },
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.9,
@@ -546,7 +546,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "SK멤버십·T포인트", description: "SK그룹 임직원 혜택 및 포인트", value: 800000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 7.7,
@@ -603,11 +603,11 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
       vacation: { days: 16, usageRate: 72 },
-      remoteWork: { policy: "hybrid", description: "잠원 본사 일부 재택, 현장 출근" },
+      remoteWork: { policy: "office", description: "잠원 본사, 시차출퇴근 263명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "롯데그룹 할인", description: "롯데백화점·마트·시네마 임직원 할인", value: 1200000 },
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.5,

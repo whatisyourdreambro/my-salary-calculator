@@ -26,7 +26,7 @@ const BONUS_FOOTERS: Array<[string, () => Promise<{ default: unknown }>, (y: num
   ["doosan-enerbility", () => import("@/app/calc/doosan-enerbility-bonus/page"), (y) => `1억원). ${y}년 세법(소득세율·4대보험 요율) 반영.`],
   ["gs-caltex", () => import("@/app/calc/gs-caltex-bonus/page"), (y) => `기준). ${y} 세법 반영.`],
   ["hanwha-aerospace", () => import("@/app/calc/hanwha-aerospace-bonus/page"), (y) => `교차 확인). ${y} 세법 반영.`],
-  ["hd-hyundai", () => import("@/app/calc/hd-hyundai-bonus/page"), (y) => `머니데이). ${y} 세법 반영.`],
+  ["hd-hyundai", () => import("@/app/calc/hd-hyundai-bonus/page"), (y) => `전자신문 2026-12-17. ${y} 세법 반영.`],
   ["hyundai-mobis", () => import("@/app/calc/hyundai-mobis-bonus/page"), (y) => `2026-03-09). ${y} 세법 반영.`],
   ["hyundai-rotem", () => import("@/app/calc/hyundai-rotem-bonus/page"), (y) => `갈등 보도). ${y} 세법 반영.`],
   ["kakao", () => import("@/app/calc/kakao-bonus/page"), (y) => `보도(서울경제). ${y} 세법 반영.`],

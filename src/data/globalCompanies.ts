@@ -184,7 +184,7 @@ export const globalCompanies: CompanyProfile[] = [
  remoteWork: { policy: "hybrid", description: "유연한 하이브리드" },
  },
  benefits: [
- { category: "lifestyle", title: "웰빙 지원금", description: "연 150만원 상당", value: 1500000 },
+ { category: "lifestyle", title: "웰빙 지원금", description: "운동·건강 비용 지원", value: 1500000 },
  { category: "growth", title: "교육비 지원", description: "도서/교육비 지원", value: 3000000 },
  ],
  culture: {

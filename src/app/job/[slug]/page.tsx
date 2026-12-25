@@ -3,6 +3,7 @@ import Link from "@/components/AppLink";
 import { comparisonNeighbors } from "@/lib/salaryComparisonNeighbors";
 import { permanentRedirect } from "next/navigation";
 import { jobsData, getJobById } from "@/data/jobsData";
+import { publicEntryWon } from "@/data/publicPay";
 import { buildPageMetadata } from "@/lib/seo";
 import { faqLd, autoBreadcrumbLd, itemListLd, occupationLd } from "@/lib/structuredData";
 import JsonLd from "@/components/JsonLd";
@@ -51,7 +52,7 @@ const CIVIL_NET_PAY_ANCHORS: Record<string, string> = {
 // 2026-12-25 INDEXING-07 — 직업 → 같은 직업의 급여 가이드 한 줄. 마지막 광고(MultiplexAd) 뒤에만 렌더.
 const JOB_GUIDE_LINKS: Record<string, { href: string; label: string }> = {
   nurse: { href: "/guides/nurse-salary", label: "간호사 신규·5년차·수간호사 월급 실수령액 표" },
-  cpa: { href: "/guides/cpa-salary-table-2026", label: "회계사 빅4·로컬·연차별 연봉 정리" },
+  cpa: { href: "/guides/cpa-salary-table-2026", label: "회계사 빅4·수습·파트너 연봉 정리" },
   banker: { href: "/guides/banker-starting-salary-2026", label: "5대 시중은행 신입 연봉 비교" },
 };
 
@@ -392,7 +393,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
                       <span>{c.name.ko}</span>
                     </span>
                     <span className="text-sm text-blue-600 dark:text-blue-400 font-semibold">
-                      신입 {formatSalaryKorean(c.salary.entry.base + (c.salary.entry.incentive.avgAmount || 0))}
+                      {publicEntryWon(c.id) ? "초임 " : "신입 "}{formatSalaryKorean(publicEntryWon(c.id) ?? c.salary.entry.base + (c.salary.entry.incentive.avgAmount || 0))}
                     </span>
                   </Link>
                 ))}

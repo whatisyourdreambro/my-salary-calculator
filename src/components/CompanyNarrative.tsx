@@ -8,6 +8,7 @@ import type { CompanyProfile } from "@/types/company";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import {
   getIndustryBenchmark,
+  getIndustryRanking,
   formatSalaryKorean,
   describeSalaryGrowth,
   describeWorkLife,
@@ -17,6 +18,9 @@ import { josa, josaParticle } from "@/lib/josa";
 import { displayTierNarrative } from "@/lib/companyDisplayTier";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { companySalaryTableRow, getOfficialEntryPay } from "@/data/publicEntryPay";
+import { getPublicPay, publicEntryWon } from "@/data/publicPay";
+import { publicBodyUse } from "@/lib/publicBodyUse";
+import { nearestStaticSalaryAmount } from "@/lib/salaryRedirect";
 import StaffPayTable from "@/components/StaffPayTable";
 import { getStaffPayByCompany, staffPaySentences } from "@/lib/salary-data/staffPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
@@ -36,8 +40,8 @@ const TIER_LABEL: Record<CompanyProfile["tier"], string> = {
 
 const REMOTE_LABEL: Record<CompanyProfile["workLife"]["remoteWork"]["policy"], string> = {
   remote: "전면 원격 가능",
-  hybrid: "하이브리드(주 일부 출근)",
-  office: "전면 사무실 근무",
+  hybrid: "하이브리드(재택 병행)",
+  office: "사무실 근무",
 };
 
 export default function CompanyNarrative({ company }: Props) {
@@ -55,6 +59,11 @@ export default function CompanyNarrative({ company }: Props) {
     (company.salary.executive.incentive.avgAmount || 0);
   // 알리오 초임이 있는 공공기관은 위 표의 신입 행이 공시 초임이라, 여기 신입 금액이 추정임을 밝힌다 (글자 수·텍스트 노드 구조는 다른 회사와 같다 — 광고 위)
   const hasOfficialEntry = getOfficialEntryPay(company) !== null;
+  // 급여 공시를 옮긴 공공기관 — 인센티브 추정과 연차 사용률 추정 대신 공시된 1인 평균 성과상여금과 육아휴직 인원을 적는다. 두 문장 모두 종전보다 짧다(광고 위)
+  const publicPay = getPublicPay(company.id);
+  // '신입' 금액은 위 연봉표 첫 줄과 같은 공시 초임으로 적는다. 순위·업종 비교에 쓰는 2년차 추정이 무엇인지는 질문 답과 쪽 맨 아래에 있다
+  const officialEntry = publicEntryWon(company.id);
+  const salaryPageWon = officialEntry ? nearestStaticSalaryAmount(officialEntry) : entryTotal;
   const notes = getCompanyPayNotes(company.id);
   // 별칭 자료에는 회사 이름과 똑같은 말도 들어 있다(현대자동차·KBS 등) — '다른 이름' 문장에서는 뺀다
   const otherNames = company.aliases?.filter((alias) => alias !== koName) ?? [];
@@ -65,6 +74,8 @@ export default function CompanyNarrative({ company }: Props) {
     noteSources.push({ label: `DART ${staff.fiscalYear} 사업보고서`, url: staff.dartUrl });
   }
   const benchmark = getIndustryBenchmark(company);
+  // 업종 안 위치는 아래 '업종 연봉 순위'와 같은 순위로 적는다 — 종전 '상위 N%'는 자기 회사를 뺀 비율이라 20곳 중 2위가 '상위 5%'로 찍혔다(2026-12-25)
+  const industryRank = getIndustryRanking(company)?.myRank;
   // 업종 평균 대비 신입 차이(%) — 반올림해 0 이면 '0% 낮은' 대신 '같은'(더 긴 말은 특정 폭에서 한 줄 늘어난다)
   const entryVsIndustryPercent = benchmark
     ? Math.round(((entryTotal - benchmark.averageEntry) / benchmark.averageEntry) * 100)
@@ -110,9 +121,9 @@ export default function CompanyNarrative({ company }: Props) {
         <p>
           <strong className="text-navy dark:text-canvas-50">{koName}</strong>{josaParticle(koName, "은/는")}{" "}
           <strong>{displayTierNarrative(company) ?? TIER_LABEL[company.tier]}</strong> 분류의{" "}
-          <strong>{industryLabelKo(company.industry)}</strong>{hasOfficialEntry ? " 기업입니다. 신입 영끌 추정 연봉은" : " 기업입니다. 신입 영끌 평균 연봉은"}{" "}
-          <strong>{formatSalaryKorean(entryTotal)}</strong> 수준이며, 시니어급은{" "}
-          <strong>{formatSalaryKorean(seniorTotal)}</strong>까지 올라갑니다.
+          <strong>{industryLabelKo(company.industry)}</strong>{officialEntry ? " 기업입니다. 신입 초임은" : " 기업입니다. 신입 영끌 추정 연봉은"}{" "}
+          <strong>{formatSalaryKorean(officialEntry ?? entryTotal)}</strong>{officialEntry ? "(알리오 공시)이며, 시니어급은" : " 수준이며, 시니어급은"}{" "}
+          <strong>{formatSalaryKorean(seniorTotal)}</strong>{officialEntry ? "으로 추정합니다." : "까지 올라갑니다."}
         </p>
 
         {otherNames.length > 0 && (
@@ -126,15 +137,19 @@ export default function CompanyNarrative({ company }: Props) {
           {++sec}. {koName} 신입 vs 시니어 연봉 격차
         </h3>
         <p>
-          {describeSalaryGrowth(company)}.{" "}
+          {describeSalaryGrowth(company, officialEntry)}.{" "}
           {noIncentive ? (
             <>
               보상 구조는 별도 인센티브 없이 전액 현금 연봉 중심으로 책정되는
               것으로 알려져 있어, 기본급 자체가 곧 영끌 연봉에 해당합니다.
             </>
+          ) : publicPay ? (
+            <>{`성과상여금은 ${publicPay.years[0][0]}년 1인 평균 ${formatManwonKorean(Math.round(publicPay.years[0][3] / 10))}입니다.`}</>
           ) : incentiveLeftOut ? (
             // 종전 문장의 낱말 폭 안에 들어가는 말(line-proof SAFE) — 광고 위 줄 수가 늘지 않는다
             <>인센티브는 지급률 보도가 없습니다.</>
+          ) : !company.salary.entry.incentive.avgAmount && !company.salary.senior.incentive.avgAmount ? (
+            <>인센티브는 신입과 시니어 모두 없는 것으로 추정합니다.</>
           ) : (
             <>
               인센티브는 신입 평균{" "}
@@ -162,8 +177,7 @@ export default function CompanyNarrative({ company }: Props) {
                     ? `+${entryVsIndustryPercent}% 높은`
                     : `${-entryVsIndustryPercent}% 낮은`}
               </strong>{" "}
-              수준이며, 업종 내 상위{" "}
-              <strong>{benchmark.topPercent}%</strong> 구간에 위치합니다.
+              수준이며, 업종 내 <strong>{industryRank}위</strong>입니다.
             </p>
           </>
         )}
@@ -180,9 +194,12 @@ export default function CompanyNarrative({ company }: Props) {
               연차는 무제한(자율) 운영으로 알려져 있어 정해진 일수 없이 팀·개인
               자율에 맡겨집니다.
             </>
+          ) : publicPay ? (
+            <>{`${publicPay.years[0][0]}년 육아휴직은 ${publicBodyUse(company.id, publicPay).leavePeople.toLocaleString("ko-KR")}명이 썼습니다.`}</>
           ) : (
             <>
-              연차는 연 {vacation.days}일 부여되고 실사용률은 약{" "}
+              {/* 회사별 부여 일수는 출처가 없어 법정 일수로 적는다(근로기준법 제60조: 1년 동안 80% 이상 출근하면 15일, 첫해는 한 달에 하루). 해외 본사 쪽에는 한국 법을 적지 않는다(2026-12-25) */}
+              {company.isGlobal ? "연차는 나라마다 다르고" : "연차는 1년 뒤 15일 이상,"} 사용률은 약{" "}
               {vacation.usageRate}%로 추정합니다.
             </>
           )}
@@ -192,10 +209,12 @@ export default function CompanyNarrative({ company }: Props) {
           {++sec}. {koName} 직급별 연봉 — 사원·대리·과장·부장·임원
         </h3>
         <p>
-          {koName}{hasOfficialEntry
-            ? "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(추정)은"
-            : "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(사원)은"}{" "}
-          <strong>{formatSalaryKorean(entryTotal)}</strong>, 주니어(사원·대리,
+          {koName}{officialEntry
+            ? "의 직급별 연봉(영끌 기준)은 다음과 같이 추정합니다. 신입(공시)은"
+            : hasOfficialEntry
+            ? "의 직급별 연봉(영끌 기준)은 다음과 같이 추정합니다. 신입(추정)은"
+            : "의 직급별 연봉(영끌 기준)은 다음과 같이 추정합니다. 신입(사원)은"}{" "}
+          <strong>{formatSalaryKorean(officialEntry ?? entryTotal)}</strong>, 주니어(사원·대리,
           3~5년차)는 <strong>{formatSalaryKorean(juniorTotal)}</strong>, 시니어(과장·차장,
           6~10년차)는 <strong>{formatSalaryKorean(seniorTotal)}</strong>,
           리드(차장·부장, 11~15년차)는 <strong>{formatSalaryKorean(leadTotal)}</strong>,
@@ -213,10 +232,10 @@ export default function CompanyNarrative({ company }: Props) {
           <strong>약 {monthlyNet("senior")}만원</strong>, 리드{" "}
           <strong>약 {monthlyNet("lead")}만원</strong> 수준입니다. 본인 조건의 금액은{" "}
           <Link
-            href={`/salary/${entryTotal}`}
+            href={`/salary/${salaryPageWon}`}
             className="text-electric font-bold underline-offset-2 hover:underline"
           >
-            연봉 {formatManwonKorean(Math.round(entryTotal / 10000))} 실수령액 페이지
+            연봉 {formatManwonKorean(Math.round(salaryPageWon / 10000))} 실수령액 페이지
           </Link>
           에서 확인할 수 있습니다.
         </p>

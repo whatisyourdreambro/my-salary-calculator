@@ -107,9 +107,10 @@ export { formatSalaryKorean };
 /**
  * 직급별 연봉 차이 텍스트 생성 (예: "신입 vs 시니어 약 3배 차이").
  */
-export function describeSalaryGrowth(company: CompanyProfile): string {
+export function describeSalaryGrowth(company: CompanyProfile, officialEntryWon: number | null = null): string {
+ // 급여 공시를 옮긴 공공기관은 연봉표 첫 줄과 같은 공시 초임으로 잰다(officialEntryWon, 2026-12-25)
  const entry =
- company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0);
+ officialEntryWon ?? company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0);
  const senior =
  company.salary.senior.base + (company.salary.senior.incentive.avgAmount || 0);
  const ratio = (senior / entry).toFixed(1);
@@ -117,7 +118,7 @@ export function describeSalaryGrowth(company: CompanyProfile): string {
 }
 
 /**
- * 워라밸 텍스트 생성.
+ * 워라밸 텍스트 생성. 근무시간은 출처 없는 DB 입력값이라 '추정'이라고 쓴다(2026-12-25, 종전 '평균'과 글자 수가 같다).
  */
 export function describeWorkLife(company: CompanyProfile): string {
  const real = company.workLife.weeklyHours.real;
@@ -125,12 +126,12 @@ export function describeWorkLife(company: CompanyProfile): string {
  const overhours = real - contract;
 
  if (overhours <= 2) {
- return `평균 주 ${real}시간 — 워라밸 양호`;
+ return `추정 주 ${real}시간 — 워라밸 양호`;
  }
  if (overhours <= 5) {
- return `평균 주 ${real}시간 (계약 대비 +${overhours}시간) — 보통`;
+ return `추정 주 ${real}시간 (계약 대비 +${overhours}시간) — 보통`;
  }
- return `평균 주 ${real}시간 (계약 대비 +${overhours}시간) — 강도 높음`;
+ return `추정 주 ${real}시간 (계약 대비 +${overhours}시간) — 강도 높음`;
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -299,99 +300,6 @@ export function getRealHourlyWage(company: CompanyProfile): RealHourlyWage | nul
     hourly: Math.round(hourly),
     weeklyRealHours: company.workLife.weeklyHours.real,
     industryAvgHourly,
-    diffPercent,
-  };
-}
-
-/**
- * "연봉 외" 합산에서 제외할 보상성 항목 필터.
- *
- * 데이터 전수 스캔(2026-08-07) 결과 상당수 회사의 benefits에
- * 성과급(OPI/TAI/PS/PI)·스톡·사인온 항목이 금액과 함께 들어 있는데, 이
- * 금액은 같은 페이지의 직급별 연봉표(incentive.avgAmount·stock·signOn)에
- * 이미 반영돼 있다. 그대로 합산하면 "연봉 외 복지 가치"가 성과급을 이중
- * 계산한 허위 수치가 되므로 제목 기준으로 제외한다. 실제 데이터에 존재하는
- * 제목 패턴(성과급·성과 인센티브·OPI 성과급·PS/PI·스톡옵션·RSU 부여·
- * 사이닝보너스·All Cash Pay 등)을 모두 커버하도록 작성.
- */
-const COMPENSATION_DUPLICATE_RE =
-  /성과급|성과 ?인센티브|성과 ?보상|성과인상|인센티브|OPI|TAI|초과이익|이익분배|격려금|스톡|RSU|사이닝|sign[- ]?on|all cash|\bPS\b|\bPI\b/i;
-
-/**
- * 금액 환산 가능한 "연봉 외" 복지 항목만 합산.
- * value 없는 항목, 그리고 연봉표에 이미 포함된 보상성 항목은 건너뛴다.
- */
-function benefitsValueOf(c: CompanyProfile): { sum: number; counted: number } {
-  let sum = 0;
-  let counted = 0;
-  for (const item of c.benefits ?? []) {
-    if (typeof item.value !== "number" || item.value <= 0) continue;
-    if (COMPENSATION_DUPLICATE_RE.test(item.title)) continue;
-    sum += item.value;
-    counted += 1;
-  }
-  return { sum, counted };
-}
-
-// 업종별 복지 가치 합계 — value 있는 회사만 표본으로 집계 (국내 풀 기준).
-const industryBenefitsSum: Map<string, { sum: number; count: number }> = (() => {
-  const acc = new Map<string, { sum: number; count: number }>();
-  for (const c of domesticCompanies) {
-    const { sum, counted } = benefitsValueOf(c);
-    if (counted === 0 || sum <= 0) continue;
-    const industryId = normalizeIndustry(c.industry);
-    const cur = acc.get(industryId) ?? { sum: 0, count: 0 };
-    cur.sum += sum;
-    cur.count += 1;
-    acc.set(industryId, cur);
-  }
-  return acc;
-})();
-
-export interface BenefitsValueSummary {
-  /** 금액 환산 가능한 복지 항목 합산 연 환산액 (원) */
-  totalAnnualValue: number;
-  /** value 가 있는 항목 수 */
-  countedItems: number;
-  /** 전체 복지 항목 수 */
-  totalItems: number;
-  /** 같은 업종 평균(자기 자신 제외). 표본 2개 미만이면 null */
-  industryAvg: number | null;
-  /** 업종 평균 대비 %. industryAvg 없으면 null */
-  diffPercent: number | null;
-}
-
-/**
- * 연봉 외 복지 가치 — benefits[].value 합산 연 환산액.
- * 금액 환산 가능한 항목이 하나도 없으면 null (추정 금지).
- */
-export function getBenefitsValue(
-  company: CompanyProfile
-): BenefitsValueSummary | null {
-  const { sum, counted } = benefitsValueOf(company);
-  if (counted === 0 || sum <= 0) return null;
-
-  const bucket = industryBenefitsSum.get(normalizeIndustry(company.industry));
-  let industryAvg: number | null = null;
-  let diffPercent: number | null = null;
-  if (bucket && bucket.count >= 3) {
-    // The industry pool contains domestic companies only. Global reference
-    // companies were never added, so their value must not be subtracted.
-    const inBucket = !company.isGlobal;
-    const peerSum = inBucket ? bucket.sum - sum : bucket.sum;
-    const peerCount = inBucket ? bucket.count - 1 : bucket.count;
-    const peerAvg = peerCount > 0 ? peerSum / peerCount : 0;
-    if (peerAvg > 0) {
-      industryAvg = Math.round(peerAvg);
-      diffPercent = Math.round(((sum - peerAvg) / peerAvg) * 100);
-    }
-  }
-
-  return {
-    totalAnnualValue: sum,
-    countedItems: counted,
-    totalItems: company.benefits?.length ?? 0,
-    industryAvg,
     diffPercent,
   };
 }

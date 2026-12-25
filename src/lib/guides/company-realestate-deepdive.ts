@@ -205,7 +205,7 @@ export const companyRealEstateGuides = [
 <tbody>
 <tr><td><a href="/salary-db/kepco">한국전력</a></td><td>9,638만</td><td>15.9년</td></tr>
 <tr><td><a href="/salary-db/korail">코레일</a></td><td>7,738만</td><td>15.9년</td></tr>
-<tr><td><a href="/salary-db/hyundai">현대자동차</a></td><td>1.31억</td><td>15.7년</td></tr>
+<tr><td><a href="/salary-db/hyundai">현대자동차</a></td><td>1.31억</td><td>15.8년</td></tr>
 <tr><td><a href="/salary-db/samsung-electronics">삼성전자</a></td><td>1.58억</td><td>13.7년</td></tr>
 </tbody>
 </table>

@@ -23,10 +23,9 @@ import FavoritesButton from "@/components/FavoritesButton";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
-import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
+import { formatManwonShort } from "@/lib/manwonFormat";
 
 // 원 → "7,200만원"·"1억 6,000만원" (다섯 자리 만원은 읽기 어렵다)
-const formatMoney = (val: number) => formatManwonKorean(val / 10000);
 
 // 히어로 배지 — 영문 enum(CONGLOMERATE 등) raw 노출 방지 한글 매핑
 // (SalaryDbClient 의 TIER_LABEL 과 동일 규칙)
@@ -81,13 +80,19 @@ function DeferredRoadmapChart({ data }: { data: SalaryRoadmapDatum[] }) {
  );
 }
 
-export default function CompanyDetailClient({ company, summary }: {
+export default function CompanyDetailClient({ company, summary, publicCards, publicEntry }: {
  company: CompanyProfile;
  summary?: ReactNode;
+ /** 급여 공시를 옮긴 공공기관(src/data/publicPay.ts)만 — 맨 위 네 칸을 신입 초임·평균보수·평균 근속·성과급 공시값으로 바꾼다. 칸 수와 구조는 같다 */
+ publicCards?: readonly { label: string; value: string; sub: string }[];
+ /** 같은 기관의 알리오 공시 초임(원) — 그래프의 신입 점. base 는 성과급을 뺀 금액(수당 포함) */
+ publicEntry?: { base: number; total: number };
 }) {
  // Prepare Chart Data
  const salaryData = [
- { level: "신입", base: company.salary.entry.base, total: company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0) },
+ publicEntry
+ ? { level: "신입", ...publicEntry }
+ : { level: "신입", base: company.salary.entry.base, total: company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0) },
  { level: "주니어", base: company.salary.junior.base, total: company.salary.junior.base + (company.salary.junior.incentive.avgAmount || 0) },
  { level: "시니어", base: company.salary.senior.base, total: company.salary.senior.base + (company.salary.senior.incentive.avgAmount || 0) },
  { level: "리드", base: company.salary.lead.base, total: company.salary.lead.base + (company.salary.lead.incentive.avgAmount || 0) },
@@ -136,6 +141,10 @@ export default function CompanyDetailClient({ company, summary }: {
  <div className="page-width relative space-y-8 pt-8">
  {/* Quick Stats Grid — 휴대폰은 2×2(2026-12-25). 한 줄에 하나씩 쌓으면 600px 을 차지해 연봉표와 첫 광고가 멀어진다 */}
  <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+ {publicCards ? publicCards.map((card, i) => (
+ <StatCard key={card.label} icon={[DollarSign, Trophy, Clock, Zap][i]} color={i === 2 ? "text-electric" : "text-primary"} {...card} />
+ )) : (
+ <>
  <StatCard
  icon={DollarSign}
  label="신입 총보상 추정"
@@ -160,10 +169,12 @@ export default function CompanyDetailClient({ company, summary }: {
  <StatCard
  icon={Zap}
  label="인센티브 범위"
- value={company.salary.entry.incentive.max > 0 ? `최대 ${company.salary.entry.incentive.max}%` : "현금 중심 보상"}
- sub={company.salary.entry.incentive.max > 0 ? "연봉 대비 비율" : "별도 인센티브 없이 연봉 중심 책정"}
+ value={company.incentiveCard?.value ?? (company.salary.entry.incentive.max > 0 ? `최대 ${company.salary.entry.incentive.max}%` : "현금 중심 보상")}
+ sub={company.incentiveCard?.sub ?? (company.salary.entry.incentive.max > 0 ? "연봉 대비 비율" : "별도 인센티브 없이 연봉 중심 책정")}
  color="text-primary"
  />
+ </>
+ )}
  </div>
 
  {/* Quick Stats 직후 첫 광고 — 회사명 검색 의도 정점 */}
@@ -186,7 +197,7 @@ export default function CompanyDetailClient({ company, summary }: {
  </h2>
  <DeferredRoadmapChart data={salaryData} />
  <p className="text-sm text-muted-foreground mt-4 text-center">
- * 기본급 + 성과급 평균 추정치입니다.
+ {publicEntry ? "* 신입·임원은 공시, 나머지는 추정치입니다." : "* 기본급 + 성과급 평균 추정치입니다."}
  </p>
  </section>
 
@@ -291,12 +302,6 @@ export default function CompanyDetailClient({ company, summary }: {
  <div>
  <p className="text-sm font-bold">{benefit.title}</p>
  <p className="text-xs text-muted-foreground">{benefit.description}</p>
- {/* value 0 은 숫자 0 이 그대로 찍히던 && 단락 평가 — 불리언으로 비교 (29쪽 '0' 잔여 글자 제거) */}
- {benefit.value != null && benefit.value > 0 && (
- <p className="text-xs text-primary font-medium mt-0.5">
- + 연 {formatMoney(benefit.value)} 가치
- </p>
- )}
  </div>
  </div>
  ))}

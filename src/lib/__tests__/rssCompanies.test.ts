@@ -14,9 +14,12 @@ import {
   companyPageTitleAndDescription,
   metadataTitleText,
 } from "@/lib/companyPageMetadata";
+import { getWelfareByCompany } from "@/lib/salary-data/welfare";
 import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import { companyMetaDisclosedFigure } from "@/lib/companyMetaDisclosed";
 import { buildCompanyMetadata } from "@/lib/seo";
+import { getOfficialEntryPay } from "@/data/publicEntryPay";
+import { getPublicPay } from "@/data/publicPay";
 import { COMPANY_FAQ_REVIEW_DATE, STATIC_LAST_MODIFIED } from "@/config/siteDates";
 
 const BASE = "https://www.moneysalary.com";
@@ -90,6 +93,11 @@ describe("companyPageModified — sitemap lastmod · RSS pubDate 공용 규칙",
   });
 });
 
+const leaveRatesOf = (id: string) => {
+  const w = getWelfareByCompany(id);
+  return w?.basis === "year" && w.rateWomen?.[0] != null && w.rateMen?.[0] != null ? { women: w.rateWomen[0], men: w.rateMen[0] } : null;
+};
+
 describe("companyMetadataInput — 회사 페이지 <title> 불변 이동", () => {
   it("page.tsx 에 있던 인자 조립과 전 회사에서 동일하다", () => {
     for (const c of companies) {
@@ -99,7 +107,9 @@ describe("companyMetadataInput — 회사 페이지 <title> 불변 이동", () =
         id: c.id,
         name: c.name.ko,
         industry: c.industry,
-        averageSalary: getCompanySalaryBasis(c).entryTotalWon,
+        // 급여 공시를 옮긴 공공기관은 신입 금액이 알리오 공시 초임이다(2026-12-25)
+        averageSalary: getPublicPay(c.id) ? getOfficialEntryPay(c)!.totalWon : getCompanySalaryBasis(c).entryTotalWon,
+        ...(getPublicPay(c.id) ? { officialEntry: true } : {}),
         seniorSalary: total("senior"),
         juniorSalary: total("junior"),
         leadSalary: total("lead"),
@@ -110,6 +120,8 @@ describe("companyMetadataInput — 회사 페이지 <title> 불변 이동", () =
         lastUpdated: c.lastUpdated,
         // L10'(2026-09-25 준비) — description 후미 전용, title 산식과 무관
         ...(companyMetaDisclosedFigure(c) ? { disclosedAverage: companyMetaDisclosedFigure(c) } : {}),
+        // 육아휴직 사용률(2026-12-25) — 공시 서식의 방법으로 적은 회사만, description 꼬리 전용
+        ...(leaveRatesOf(c.id) ? { leaveRates: leaveRatesOf(c.id) } : {}),
         // B34 승인 예외(2026-11-01) — 회사 데이터에 적힌 회사(kotra 제목 표기, lig-nex1 상호 변경)만 키가 생긴다
         ...(c.titleName ? { titleName: c.titleName } : {}),
         ...(c.titleFigures === false ? { titleFigures: false } : {}),

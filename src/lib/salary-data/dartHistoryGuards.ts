@@ -66,6 +66,18 @@ export const HISTORY_DIVERGENT_CORPS: Readonly<Record<string, ReadonlySet<string
   ]),
 };
 
+/**
+ * 회사가 적은 1인평균을 머리 숫자로 쓰는 카드(수기 disclosed)에서 '급여총액÷연말 인원'의 전년 대비가 회사 값과 다른 방향으로 가는 곳 (2026-12-25).
+ * 나누는 인원이 다르기 때문이다 — 회사는 그해 평균 인원이나 계속 다닌 사람으로, 배지는 연말 인원으로 나눈다. 한 해에 사람이 크게 줄면
+ * 두 값이 반대로 움직인다. 이런 회사는 카드에서 배지와 이력 표를 뺀다.
+ *   00190321 KT       — 배지 -3.1%, 사업보고서 1인평균은 1억1,000만 → 1억1,800만원 (직원 1만9,737 → 1만6,927 → 1만4,701명)
+ *   00401731 LG전자    — 배지 +3.3%, 사업보고서 1인평균은 두 해 모두 1억1,700만원 (직원 3만5,727 → 3만4,144명)
+ *   00126362 삼성SDI  — 배지 +4.8%, 사업보고서 1인평균(직원 수 가중)은 9,653만 → 9,498만원 (직원 1만3,341 → 1만2,826명)
+ * 고른 기준: 이력이 있는 수기 카드 가운데 두 증감률이 2.5%p 이상 벌어지면서 부호가 반대이거나 한쪽이 1% 안쪽인 곳. 매년 4월 갱신 때 다시 고른다.
+ * 자동 주입 카드(basis 있음)는 배지에 기준을 적고 같은 기준의 표를 함께 보여 주므로 넣지 않는다.
+ */
+export const CARD_YOY_CONFLICT_CORPS: ReadonlySet<string> = corpCodes(["00190321 00401731 00126362"]);
+
 /** 그 연도의 급여총액÷인원 값이 회사 공시 1인평균과 10% 이내로 맞는가 (판정 자료가 없으면 통과) */
 export function historyPassesDivergence(corpCode: string, fiscalYear: string): boolean {
   return !HISTORY_DIVERGENT_CORPS[fiscalYear]?.has(corpCode);

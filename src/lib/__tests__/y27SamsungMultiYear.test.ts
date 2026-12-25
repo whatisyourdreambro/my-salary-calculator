@@ -78,7 +78,7 @@ describe("다년도 RSU 시뮬레이터", () => {
   });
 
   it("범례의 기준 매도가는 반올림해 다른 값이 되지 않는다", () => {
-    expect(text(rsuHtml)).toContain("기준 매도가 (45만원)");
+    expect(text(rsuHtml)).toContain("기준 매도가 (18만원)"); // 처음 값 = 2026-12-24 종가 18만3,700원에 가까운 18만원
     expect(read("MultiYearRSUSimulator.tsx")).toContain("maximumFractionDigits: 1");
   });
 });

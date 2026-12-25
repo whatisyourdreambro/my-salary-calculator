@@ -27,7 +27,7 @@ import {
   RANKING_DIVERGENCE_MAX_PCT,
   RANKING_METHOD_REVISED_DATE,
 } from "./dartRankingGuards";
-import { comparableHistory } from "./dartHistoryGuards";
+import { CARD_YOY_CONFLICT_CORPS, comparableHistory } from "./dartHistoryGuards";
 
 /** corpCode → 사이트 회사 id 역매핑 (TOP 100 표의 내부 링크용) */
 const companyIdByCorp = new Map<string, string>();
@@ -149,7 +149,8 @@ export const dartIndustryRows: DartIndustryRow[] = (() => {
 
 // ── DART 증강 팩 (2026-08-30, 성장 제안 ①) — 회사 페이지 배지·그리드 밴드 표 ──
 
-// 상장 전수 (FY2025·무플래그) — 순위 컨텍스트·밴드 표 모수
+// 종목코드가 있는 공시기업 전수 (FY2025·무플래그) — 순위 컨텍스트·밴드 표 모수.
+// 상장사만은 아니다: OpenDART 의 법인구분이 '기타'인 비상장 제출사 107곳(은행·증권 자회사 등)이 옛 종목코드로 들어 있어 화면에는 '공시 N곳'이라고 쓴다(2026-12-25).
 const listedEligible = eligible.filter((d) => d.stockCode !== "");
 const listedBySalaryDesc = [...listedEligible].sort(
   (a, b) => b.avgSalaryManwonRaw - a.avgSalaryManwonRaw
@@ -170,7 +171,7 @@ export interface DartCompanyStats {
   /** 전년(FY2024) 대비 인상률 % (소수 1자리) — 직원 수 급변·전년 집계 괴리로 비교할 수 없으면 null */
   yoyPct: number | null;
   prevSalaryManwon: number | null;
-  /** 상장 전수 중 평균연봉 순위 — 비상장이면 null */
+  /** 종목코드가 있는 공시기업 중 평균연봉 순위 — 종목코드가 없으면 null */
   listedRank: number | null;
   listedTotal: number;
   /** 과년도 공시 이력 (최신 우선 — 현행 값과 비교할 수 있는 연도만) */
@@ -185,7 +186,7 @@ export const dartCompanyStatsById: Map<string, DartCompanyStats> = (() => {
     // 통째로 잃는다(중복 한글명으로 dedupe 된 15곳).
     const companyId = resolveCompanyRouteId(companyIdByCorp.get(d.corpCode), d.corpNameKo);
     if (!companyId || map.has(companyId)) continue;
-    const history = comparableHistory(d);
+    const history = CARD_YOY_CONFLICT_CORPS.has(d.corpCode) ? [] : comparableHistory(d);
     const prev = history.find((h) => h.fiscalYear === DART_PREV_FISCAL_YEAR);
     let yoyPct: number | null = null;
     let prevSalaryManwon: number | null = null;

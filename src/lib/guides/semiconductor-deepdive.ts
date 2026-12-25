@@ -855,7 +855,7 @@ const chipRsuStockTax2026 = `
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-primary">
   <h4 class="font-bold mb-2">③ RSA·PSU (조건부 주식)</h4>
-  <p class="text-sm text-muted-foreground mb-2">삼성전자 RSA는 5만 1,647명 대상. 1년(임원 2년) 매도 제한.</p>
+  <p class="text-sm text-muted-foreground mb-2">삼성전자 RSA는 5만 1,647명 대상. 1년(사장 2년) 매도 제한.</p>
   <p class="text-xs"><strong>세무:</strong> 받는 시점 시가 = 근로소득 과세. 이후 장내 차익은 소액주주 비과세.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">

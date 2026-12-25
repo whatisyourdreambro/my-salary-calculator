@@ -3,6 +3,7 @@ import type { CompanyPayPart } from "./types";
 export const companyPayPart05: CompanyPayPart = {
   hyundai: {
     checkedOn: "2026-12-25",
+    entry: "중앙일보는 2024년 7월, 그해 1월 입사한 대졸 신입의 초봉이 성과급을 더해 최고 9,400여만원(기본급 5,000만원 중반)이 될 전망이라고 보도했습니다.", // http://v.daum.net/v/20240715003211287
     points: [
       {
         title: "2026년 임금협상",
@@ -21,8 +22,8 @@ export const companyPayPart05: CompanyPayPart = {
         text: "기술직을 2027년 하반기 200명, 2028년 300명 뽑기로 했습니다.",
       },
       {
-        title: "자발적 이직률",
-        text: "회사 지속가능성보고서 기준 2022년 6.8%에서 2025년 3.2%로 낮아졌습니다.",
+        title: "국내 자발적 이직률",
+        text: "2026 지속가능성보고서에 따르면 2023년 0.81%, 2024년 0.39%, 2025년 0.42%입니다.",
       },
     ],
     sources: [
@@ -30,11 +31,12 @@ export const companyPayPart05: CompanyPayPart = {
       { label: "노컷뉴스 2026-08-26", url: "https://www.nocutnews.co.kr/news/6567938" },
       { label: "DART 자기주식처분결과 2026-11-24", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000343" },
       { label: "SBS Biz 2025-09-16", url: "https://biz.sbs.co.kr/amp/article/20000259846" },
-      { label: "서울경제 2026-07-01", url: "https://www.sedaily.com/article/20062297" },
+      { label: "현대자동차 2026 지속가능성보고서", url: "https://www.hyundai.com/content/dam/hyundai/kr/ko/data/company-report/2026/07/15/hmc-sr-kor-2026.pdf" },
     ],
   },
   kia: {
     checkedOn: "2026-12-25",
+    entry: "기아는 2026 지속가능경영보고서에서 일반직 신입 임금이 최저임금의 223.9%라고 밝혔습니다. 2025년 최저임금(월 209만6,270원)으로 계산하면 연 약 5,630만원입니다. 어떤 수당까지 넣었는지는 보고서에 없습니다.",
     points: [
       {
         title: "2026년 임단협",
@@ -42,15 +44,15 @@ export const companyPayPart05: CompanyPayPart = {
       },
       {
         title: "2025년 합의와 비교",
-        text: "2025년 9월 30일 가결된 안은 성과금과 격려금을 모두 더해 450%+1,580만원, 무상주 53주, 전통시장 상품권 20만원이었습니다. 2026년은 같은 방식으로 더하면 400%+1,270만원, 자사주 47주입니다.",
+        text: "2025년 합의는 성과금과 격려금을 모두 더해 450%+1,580만원, 무상주 53주, 전통시장 상품권 20만원이었습니다. 2026년은 같은 방식으로 더하면 400%+1,270만원, 자사주 47주입니다.",
       },
       {
         title: "자사주 지급일 주가",
         text: "2026년 11월 30일에 지급됐습니다. 그날 종가 9만9,000원으로 47주를 계산하면 465만3,000원입니다.",
       },
       {
-        title: "통상임금에 넣은 항목",
-        text: "2025년 9월 노사는 수당, 명절보조금, 하기휴가비 등을 통상임금에 산입하기로 합의했습니다.",
+        title: "관리직과 비관리직 평균",
+        text: "회사 보고서의 2025년 값입니다. 관리직은 성과급까지 남 1억6,781만·여 1억4,318만원, 비관리직 기본급은 남 8,367만·여 6,650만원입니다.",
       },
       {
         title: "근속과 원격근무",
@@ -60,14 +62,19 @@ export const companyPayPart05: CompanyPayPart = {
     sources: [
       { label: "MTN 2026-08-28", url: "https://news.mtn.co.kr/news-detail/2026082817455756278" },
       { label: "현대차그룹 뉴스룸 2025-09-25", url: "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000187959" },
-      { label: "마이데일리 2025-09-30", url: "https://www.mydaily.co.kr/page/view/2025093017520304841" },
+      { label: "기아 2026 지속가능경영보고서", url: "https://kind.krx.co.kr/external/2026/07/01/000677/20260701000003/2026%20%EA%B8%B0%EC%95%84%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C.pdf" },
       { label: "DART 자기주식처분결과 2026-12-01", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000299" },
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001224" },
     ],
   },
   kai: {
     checkedOn: "2026-12-25",
+    entry: "교육부 관계자는 2026년 8월 KAI 고졸 신입사원의 초봉이 약 7,000만원 수준이라고 설명했습니다(파이낸셜뉴스 2026-08-31).",
     points: [
+      {
+        title: "고졸 신입 초봉 약 7,000만원",
+        text: "교육부가 2026년 8월 31일 밝힌 수준입니다. 직업계고 3학년을 매년 50명 이상 뽑아 두 달 교육과 6개월 인턴을 거쳐 채용합니다.",
+      },
       {
         title: "2026년 임단협",
         text: "5월 13일 조인식을 열었습니다. 기본급이 5% 올라 평균 약 18만원 인상된다고 보도됐고, 조합원에게 조기 타결금 300만원을 줍니다. 주거안전자금 지원한도는 3,000만원 늘리기로 했습니다. 2025년 인상률도 5%였습니다.",
@@ -80,12 +87,9 @@ export const companyPayPart05: CompanyPayPart = {
         title: "선택근무 확대",
         text: "적용 직원이 2023년 3,001명에서 2025년 4,792명으로 늘었습니다. 원격근무 사용자 칸은 3년 모두 '-'로 공시됐습니다.",
       },
-      {
-        title: "육아휴직",
-        text: "새로 시작한 직원이 2023년 55명에서 2025년 118명으로 늘었고, 2025년의 100명은 남성입니다. 육아기 단축근무는 24명이 썼습니다.",
-      },
     ],
     sources: [
+      { label: "이데일리 2026-09-01", url: "https://v.daum.net/v/20260901064348951" },
       { label: "서울경제 2026-05-13", url: "https://www.sedaily.com/article/20043680" },
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001461" },
     ],
@@ -152,6 +156,7 @@ export const companyPayPart05: CompanyPayPart = {
   },
   "hd-hyundai-heavy": {
     checkedOn: "2026-12-25",
+    entry: "시사브리핑은 2025년 11월 HD현대의 대졸 신입 초봉이 7,000만~8,000만원 선으로 알려졌다고 보도했습니다.", // https://www.nanews.co.kr/news/articleView.html?idxno=50904
     points: [
       {
         title: "2026년 임단협",
@@ -163,15 +168,15 @@ export const companyPayPart05: CompanyPayPart = {
       },
       {
         title: "2026년분 성과급",
-        text: "비연봉제는 2026년 12월 31일 지급 예정이라고 12월 17일 보도됐습니다. 이 보도에 확정 지급률은 없습니다.",
+        text: "비연봉제는 2026년 12월 31일 지급 예정이라고 12월 17일 보도됐습니다. 직원들 사이에 700% 안팎 전망이 나온다고 했고, 확정 지급률은 없습니다.",
       },
       {
-        title: "퇴직금 계산 기준",
-        text: "퇴직 직전 4개월 중 본인이 고른 연속 3개월로 2026년에 통일했습니다. 합병 전에는 HD현대중공업 3개월, HD현대미포 6개월로 달랐습니다.",
+        title: "관리직과 비관리직 평균",
+        text: "모회사 보고서의 2025년 총급여는 관리직 남 1억2,400만·여 1억3,900만원, 비관리직 남 8,700만·여 8,000만원입니다.",
       },
     ],
     sources: [
-      { label: "CEO스코어데일리 2026-11-02", url: "https://www.ceoscoredaily.com/page/view/2026110215091461549" },
+      { label: "HD한국조선해양 2025 지속가능경영보고서(정정)", url: "https://kind.krx.co.kr/external/2026/08/20/000399/20260818000648/2025%20HD%ED%95%9C%EA%B5%AD%EC%A1%B0%EC%84%A0%ED%95%B4%EC%96%91%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C%28%EC%A0%95%EC%A0%95%29.pdf" },
       { label: "파이낸셜뉴스 2025-12-30", url: "https://www.fnnews.com/news/202512301745275677" },
       { label: "뉴스투데이 2026-10-27", url: "https://www.news2day.co.kr/article/20261027500331" },
       { label: "대한경제 2026-02-09", url: "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202602091543476930292" },

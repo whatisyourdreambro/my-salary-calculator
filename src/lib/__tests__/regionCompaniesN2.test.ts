@@ -25,9 +25,12 @@ describe("지역 FAQ 답 — 지금 사명으로, 다른 지역 회사 빼기", 
   });
 
   it("광주·울산·경남·충남 답이 고친 문장 그대로", () => {
-    expect(answers("gwangju")).toContain("기아 광주공장 생산직의 경우 초봉 약 3,500만원이며");
-    expect(answers("ulsan")).toContain("현대차·HD현대중공업 생산직은 수당 포함 시 6,000만원~8,000만원에 달합니다.");
-    expect(answers("ulsan")).toContain("HD현대중공업 등 조선업 기술직의 경우 경력 5년 이상 기준 5,500만원~7,500만원 수준이며");
+    // 2026-12-25: 근거 없던 금액을 사업보고서·지속가능경영보고서 값으로 바꿨다(회사 페이지와 같은 값)
+    expect(answers("gwangju")).toContain("기아의 2025년 직원 1인 평균 연봉은 1억 3,400만원입니다(사업보고서).");
+    expect(answers("gwangju")).not.toContain("3,500만원이며");
+    expect(answers("ulsan")).toContain("현대자동차 1억 3,100만원, HD현대중공업 1억 1,422만원입니다(각 회사 사업보고서).");
+    expect(answers("ulsan")).toContain("HD현대중공업 비관리직의 2025년 평균 총급여는 남성 8,700만원, 여성 8,000만원입니다.");
+    expect(answers("ulsan")).not.toMatch(/기본급 약 3,200만원|6,000만원~8,000만원|5,500만원~7,500만원/);
     expect(answers("gyeongnam")).toContain("한화오션·삼성중공업 거제 현장 기술직의 경우");
     // 한화큐셀 공장은 충북(진천·음성) — 충남 답에서 빼고, 이차전지·솔라 -> 이차전지
     expect(answers("chungnam")).toContain("삼성SDI 등 이차전지 기업 신입 연봉은 4,000만원~5,000만원 수준이며");

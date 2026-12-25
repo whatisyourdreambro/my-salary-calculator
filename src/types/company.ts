@@ -35,7 +35,8 @@ export interface BenefitItem {
  category: "financial" | "health" | "family" | "growth" | "lifestyle";
  title: string;
  description: string;
- value?: number; // Estimated annual monetary value
+ /** 출처 없는 추정 금액(원). 화면에는 쓰지 않는다(2026-12-25) — 비교 쪽 '대표 복지' 순서를 정할 때만 본다 */
+ value?: number;
 }
 
 /**
@@ -72,6 +73,8 @@ export interface CareerLevelGroup {
  salaryCapManwon?: number;
  /** 세부 단계 목록 (2년 단위 등) */
  steps: CareerLevelStep[];
+ /** 회사가 직접 공시한 직급별 평균(은행연합회 지배구조공시)이면 그 원문 주소 — 표 안내를 '추정치'가 아니라 공시값으로 적는다 */
+ sourceUrl?: string;
 }
 
 export interface CompanyProfile {
@@ -106,6 +109,13 @@ export interface CompanyProfile {
   * 회사 페이지 카드는 원래 '연봉 대비 비율'. 운영자 승인 예외만 적는다.
   */
  incentiveBasis?: "연봉";
+ /**
+  * 회사 카드 '인센티브 범위' 칸의 값·설명을 직접 적을 때 쓴다. 없으면 종전대로 '최대 {max}%'·'연봉 대비 비율'.
+  *  - 상한이 없는 회사(SK하이닉스 PS)와 실제 지급된 최고 지급률이 보도된 회사는 그 사실을 적는다(출처는 데이터 옆 주석).
+  *  - 회사가 밝힌 상한도, 지급률 보도도 없어 max 가 자체 추정인 회사는 sub 에 '연봉 대비 추정'을 적는다.
+  * 첫 광고 위 칸이라 두 글 모두 종전 글보다 넓지 않게 쓴다(넓으면 실측).
+  */
+ incentiveCard?: { value?: string; sub: string };
  /** 공식 상호 변경 안내. 기존 검색명·URL·급여 자료의 기준연도와 별도로 표시한다. */
  nameChange?: {
  currentLegalName: string;

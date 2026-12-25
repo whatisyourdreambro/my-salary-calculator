@@ -236,11 +236,38 @@ describe("reported 카드 — 배지·순위·이력 표가 헤드라인과 산�
       createElement(CompanyDisclosedSalary, { company: samsung, dartStats: stats })
     );
     expect(stats.prevSalaryManwon).not.toBeNull();
-    expect(html).toContain(`(${fmt(stats.prevSalaryManwon!)} →)`);
+    // 2026-12-25: 헤드라인 1억 5,800만원과 산정치 1억 5,363만원이 1% 넘게 달라, 전년 산정치를 헤드라인에 잇던 '(1억 2,567만원 →)' 대신 기준을 적는다
+    expect(html).toContain("(급여총액÷인원)");
+    expect(html).not.toContain(" →)");
     // 통합(2026-09-25): 순위는 산정치 기준이라 B12 가 'DART 공시 기준' → 'DART 산정 기준'(같은 폭)으로 정정
     expect(html).toContain("DART 산정 기준");
     expect(html).not.toContain("DART 공시 기준");
-    expect(html).not.toContain("(급여총액÷인원)");
+  });
+
+  it("수기 카드의 배지 — 헤드라인이 산정치와 1% 안이면 전년값을 잇고, 넘으면 기준만 적는다 (라벨이 더 짧다, 2026-12-25)", () => {
+    const badge = { linked: 0, basis: 0 };
+    for (const c of companyRepository.getAll()) {
+      const stats = dartCompanyStatsById.get(c.id);
+      if (!c.disclosed || c.disclosed.basis || stats?.yoyPct == null) continue;
+      const html = renderToStaticMarkup(createElement(CompanyDisclosedSalary, { company: c, dartStats: stats }));
+      const linked = `(${fmt(stats.prevSalaryManwon!)} →)`;
+      const near = Math.abs(stats.dartSalaryManwon - c.disclosed.avgSalaryManwon) / c.disclosed.avgSalaryManwon <= 0.01;
+      expect(html.includes(linked), c.id).toBe(near);
+      expect(html.includes("(급여총액÷인원)"), c.id).toBe(!near);
+      expect("(급여총액÷인원)".length, c.id).toBeLessThanOrEqual(linked.length);
+      badge[near ? "linked" : "basis"]++;
+    }
+    expect(badge.linked).toBeGreaterThan(10);
+    expect(badge.basis).toBeGreaterThan(10);
+  });
+
+  it("순위 문구는 '상장'이 아니라 '공시 N곳' — 모수에 비상장 제출사가 들어 있다 (2026-12-25)", () => {
+    const shinhan = companyRepository.getById("shinhan-bank")!;
+    const html = renderToStaticMarkup(
+      createElement(CompanyDisclosedSalary, { company: shinhan, dartStats: dartCompanyStatsById.get("shinhan-bank")! })
+    );
+    expect(html).toContain("공시 ");
+    expect(html).not.toContain("상장 ");
   });
 });
 

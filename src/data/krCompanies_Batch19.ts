@@ -18,7 +18,7 @@ export const krCompanies_Batch19: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 20, usageRate: 85 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "개발·기획 직군 주 2일 재택, 출시 전 크런치 기간 오피스 집중" },
+      remoteWork: { policy: "office", description: "선택근무 733명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "게임 지원금", description: "콘솔·모바일 게임 구독 및 기기 지원", value: 1000000 },
@@ -58,7 +58,7 @@ export const krCompanies_Batch19: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 90 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 3, description: "주 3일 재택 기본, 팀별 자율 조정" },
+      remoteWork: { policy: "office", description: "선택근무 886명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "스톡옵션", description: "IPO 전 주요 직군 스톡옵션 부여", value: 15000000 },
@@ -179,12 +179,12 @@ export const krCompanies_Batch19: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 20, usageRate: 87 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "개발·기획 주 2일 재택, 영업 오피스 중심" },
+      remoteWork: { policy: "office", description: "시차출퇴근 420명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "한컴오피스 라이선스 지원", description: "임직원 한컴오피스 전제품 무상 제공", value: 300000 },
       { category: "growth", title: "교육비 지원", description: "SW 개발·AI 교육비 및 자격증 지원", value: 1500000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원 복지카드 지급", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 7.8,

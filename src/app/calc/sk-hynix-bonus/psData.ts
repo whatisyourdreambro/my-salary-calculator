@@ -13,6 +13,7 @@
 //                newSplit 50/30/10/10·SOURCES·LAST_UPDATED 갱신(sync kit 2026-09-20 실행).
 // 2026-10-28 ✅: Q3 실적 발표(3분기 83조3,338억·1~3분기 누적 181.5조) → PROFIT_SCENARIOS 보수 181.5조(4분기 0 가정)·
 //                누적 연환산 242조로 갱신, 기본값 250조(컨센서스)는 유지(2026-11-01 B27 DATA-03, 운영자 승인 목록 5번).
+// 2026-12-25 ✅: 3분기 실적 뒤 증권가 전망이 약 284조로 바뀌어(2026-11-11 보도) 컨센서스·기본값을 250 → 284 로 갱신.
 // 2027-01      : 2026 하반기 PI 발표 → PI_2026.h2 확정값 반영.
 // 2027-01~02   : 2026 연간 실적·PS % 확정 → PS_HISTORY 에 2026 행 추가,
 //                신 체계 첫 적용이면 기준가 3시점 실제 종가 각주 반영.
@@ -87,11 +88,13 @@ export const PROFIT_SCENARIOS = [
   { id: "actual2025", label: "2025 실적", trillion: 47.2, hint: "PS 2,964% 근거" },
   { id: "conservative", label: "보수", trillion: 181.5, hint: "4분기 0 가정" },
   { id: "runrate", label: "누적 연환산", trillion: 242, hint: "181.5조×4/3" },
-  { id: "consensus", label: "컨센서스", trillion: 250, hint: "증권가 2026 전망" },
+  { id: "consensus", label: "컨센서스", trillion: 284, hint: "증권가 2026 전망" },
 ] as const;
 
-/** 기본 선택 시나리오 — "1인 평균 세전 약 7억" 보도 재현 */
-export const DEFAULT_PROFIT_TRILLION = 250;
+/** 기본 선택 시나리오 — 증권가의 2026년 영업이익 전망 약 284조원, PS 재원 28조원, "1인당 평균 약 8억원(세전)"
+ *  (헤럴드경제·지디넷코리아 2026-11-11, 아래 출처). 종전 250조·약 7억원은 3분기 실적 전인 2026년 8월 보도값이다.
+ *  1~3분기 181.5조 + LS증권의 4분기 전망 102조(이투데이 2026-11-16) = 283.5조로도 맞는다. */
+export const DEFAULT_PROFIT_TRILLION = 284;
 
 /** 반기 영업이익률 → PI 지급률 (보도 기준) */
 export const PI_TIERS = [
@@ -140,6 +143,15 @@ export const Q1_Q3_2026_PROFIT_TRIL = 181.5;
 //    https://biz.heraldcorp.com/article/10847006 · 8/25 부결(25표 차): 한국경제TV
 //    https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202608250545
 //    '1인 평균 세전 약 7억원'(증권가 일부의 2026년 영업이익 전망 250조원 가정): 아이뉴스24 https://www.inews24.com/view/1998206
+//  - 3분기 실적 뒤의 전망 약 284조원·PS 재원 28조원·1인당 평균 약 8억원(2026-12-25 접속): 헤럴드경제 2026-11-11
+//    https://biz.heraldcorp.com/article/10933434 · 지디넷코리아 2026-11-11 https://zdnet.co.kr/view/?no=20261111133026 ·
+//    LS증권 4분기 102조원 전망: 이투데이 2026-11-16 https://www.etoday.co.kr/news/view/2648375
+//  - 자사주를 임직원 보상에 쓰려면 개정 상법에 따라 주주총회 승인이 필요하다: 헤럴드경제 2026-08-20 (위 10847006)·
+//    매일경제 2026-08-21 https://www.mk.co.kr/news/business/12133418
+//  - 8월 첫 합의안의 2027년 초 지급분 현금 선택 예외: 헤럴드경제 https://biz.heraldcorp.com/article/10846930 · 지디넷코리아
+//    https://zdnet.co.kr/view/?no=20260820161743 (9월 수정안 보도에는 남았는지 나오지 않는다)
+//  - 2025년분까지 PS 산정에서 솔리다임 영업이익을 뺐다: SBS Biz 2026-02-04 https://biz.sbs.co.kr/amp/article/20000289652
+//  - 2026년 6월 말 직원 3만6,150명: DART 반기보고서 https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003509
 //  - 9/16 수정안 가결(찬성 57.08%·현금 50%+주식 30%+이연 10%×2·임금 6.3%·2025년분 이연 20% 조기 지급·적자 시 임금 이연):
 //    파이낸셜뉴스 https://www.fnnews.com/news/202609161826408713
 //  - PI 반기 영업이익률 구간(30%↑150%·15%↑125%·0%↑100%·-10%↑50%): 이투데이 2023-10-30 https://www.etoday.co.kr/news/view/2297461

@@ -110,7 +110,7 @@ const samsungEmployeeRsu = `
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">
   <h4 class="font-bold mb-2">② 양도제한주식</h4>
-  <p class="text-sm text-muted-foreground">RSA. OPI 일부를 주식으로 받고 1년(임원 2년) 매도 제한.</p>
+  <p class="text-sm text-muted-foreground">RSA. OPI 일부를 주식으로 받고 1년(사장 2년) 매도 제한.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">
   <h4 class="font-bold mb-2">③ 성과연동주식</h4>
@@ -180,7 +180,7 @@ const samsungEmployeeRsu = `
 
 <h3 class="text-xl font-bold mt-8 mb-3">함정 2. 매도 제한 기간의 기회비용</h3>
 <p>
- RSA는 1년(임원 2년) 동안 팔 수 없습니다.
+ RSA는 1년(사장 2년) 동안 팔 수 없습니다.
  이 기간 동안 주가가 하락해도 매도할 수 없고, 다른 종목으로 갈아탈 기회도 잃습니다.
  1년 안에 쓸 돈이라면 현금으로 받는 편이 낫습니다.
 </p>

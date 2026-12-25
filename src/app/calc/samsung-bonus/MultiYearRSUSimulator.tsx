@@ -29,14 +29,17 @@ type YearRow = {
   stockPriceFmt: string; // 주가 (원/주, 콤마)
 };
 
-// 주가는 예시값 — 2026년 증권가 목표가(40만원대 후반 보도) 언저리 시나리오.
-// 사용자가 본인 시점 실제 주가로 수정해 사용하는 것을 전제로 한다.
+// 처음 값(2026-12-25 다시 잡음)
+// - 주가: 2026-12-24 종가 18만3,700원(머니투데이 https://cp.news.search.daum.net/p/186052717)에 가까운 18만원을 해마다 같게 둔다.
+//   오르는 전망을 처음 값으로 깔지 않는다 — 종전 30만~40만원·매도가 45만원은 주가가 내려 지금의 두 배가 넘었다.
+// - 주식 비중 45%: 특별경영성과급은 49.5%와 보험료 4.967%를 떼고 남은 금액을 주식으로 준다(인더스트리뉴스 2026-10-07).
+// - 풀린 비율: 받을 때 3분의 1, 1년 뒤·2년 뒤 3분의 1씩 — 마지막 해(2030년)에서 본 누적 비율.
 const DEFAULT_YEAR_ROWS: YearRow[] = [
-  { id: "y1", year: 2026, perPersonFmt: "6,000", stockRatio: 30, vestedPct: 100, stockPriceFmt: "300,000" },
-  { id: "y2", year: 2027, perPersonFmt: "8,000", stockRatio: 30, vestedPct: 75, stockPriceFmt: "350,000" },
-  { id: "y3", year: 2028, perPersonFmt: "10,000", stockRatio: 30, vestedPct: 50, stockPriceFmt: "400,000" },
-  { id: "y4", year: 2029, perPersonFmt: "9,000", stockRatio: 30, vestedPct: 25, stockPriceFmt: "380,000" },
-  { id: "y5", year: 2030, perPersonFmt: "7,500", stockRatio: 30, vestedPct: 0, stockPriceFmt: "350,000" },
+  { id: "y1", year: 2026, perPersonFmt: "6,000", stockRatio: 45, vestedPct: 100, stockPriceFmt: "180,000" },
+  { id: "y2", year: 2027, perPersonFmt: "8,000", stockRatio: 45, vestedPct: 100, stockPriceFmt: "180,000" },
+  { id: "y3", year: 2028, perPersonFmt: "10,000", stockRatio: 45, vestedPct: 100, stockPriceFmt: "180,000" },
+  { id: "y4", year: 2029, perPersonFmt: "9,000", stockRatio: 45, vestedPct: 67, stockPriceFmt: "180,000" },
+  { id: "y5", year: 2030, perPersonFmt: "7,500", stockRatio: 45, vestedPct: 33, stockPriceFmt: "180,000" },
 ];
 
 export default function MultiYearRSUSimulator({
@@ -51,7 +54,7 @@ export default function MultiYearRSUSimulator({
   }>;
 }) {
   const [rows, setRows] = useState<YearRow[]>(DEFAULT_YEAR_ROWS);
-  const [sellPriceFmt, setSellPriceFmt] = useState("450,000");
+  const [sellPriceFmt, setSellPriceFmt] = useState("180,000");
   // '채우기'로 덮어쓰기 직전 상태 — 실수 클릭 복구용 (1회)
   const [undoRows, setUndoRows] = useState<YearRow[] | null>(null);
 
@@ -89,9 +92,9 @@ export default function MultiYearRSUSimulator({
         id: `y${Date.now()}`,
         year: newYear,
         perPersonFmt: last?.perPersonFmt ?? "6,000",
-        stockRatio: last?.stockRatio ?? 30,
+        stockRatio: last?.stockRatio ?? 45,
         vestedPct: 0,
-        stockPriceFmt: last?.stockPriceFmt ?? "100,000",
+        stockPriceFmt: last?.stockPriceFmt ?? "180,000",
       },
     ]);
   }
@@ -204,7 +207,7 @@ export default function MultiYearRSUSimulator({
       <p className="text-[11px] text-faint-blue mb-5 leading-relaxed">
         성과급 중 주식(RSU) 비중 + 매년 풀리는 매도 제한 + 연도별 주가 입력. 누적
         매도 가능 주식과 가치 합산, 처음 값은 모두 예시입니다. &apos;채우기&apos; 버튼은
-        OPI2 세전 기준이며, 전액 주식으로 보려면 비중도 조정하세요.
+        OPI2 세전 기준, 비중 45%는 세금·보험료를 뺀 몫입니다.
       </p>
 
       {/* 좌: 행 / 우: 누적 그래프 */}
@@ -293,7 +296,7 @@ export default function MultiYearRSUSimulator({
             role="group"
             aria-label="기준 매도가 빠른선택"
           >
-            {[250000, 300000, 400000, 500000, 700000].map((p) => {
+            {[150000, 180000, 200000, 250000, 300000].map((p) => {
               const active = sellPrice === p;
               return (
                 <button

@@ -38,7 +38,7 @@ const FACTS: [string, string, string][] = [
   ["ssg-dot-com", "서울 사옥", "성수"],
   ["11st", "광명 사옥", "아마존"],
   ["lotte-construction", "잠원 본사", "잠실"],
-  ["pwc-korea", "전 세계 오피스 네트워크", "157개국"],
+  ["pwc-korea", "PwC 한국 회원사", "157개국"],
   ["bae-kim-lee", "국내 대형 로펌", "최대"],
   ["lee-international", "국내 주요 대형 로펌", "700명"],
   ["ebs-korea", "공영 교육방송 공사", "교육부"],

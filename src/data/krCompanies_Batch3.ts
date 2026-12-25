@@ -26,7 +26,7 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  lead: { base: 130000000, incentive: { target: 30, max: 50, avgAmount: 60000000 } },
  executive: { base: 240000000, incentive: { target: 50, max: 100, avgAmount: 150000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "유연 근무" } },
+ workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "office", description: "선택근무 1,693명·시차출퇴근 283명(2025년)" } },
  benefits: [{ category: "financial", title: "학자금", description: "자녀 학자금 전액", value: 10000000 }, { category: "lifestyle", title: "SK 패밀리 카드", description: "주유 할인 등", value: 2000000 }],
  culture: { score: 8.8, keywords: ["성과급", "기름집", "워라밸"], pros: ["전통의 고연봉 (기름집)", "높은 성과급 기대", "SK 특유의 유연함"], cons: ["정유 업황에 따른 성과급 변동", "배터리 사업 재편 부담"] },
  lastUpdated: "2025-11-23",
@@ -53,7 +53,7 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  lead: { base: 140000000, incentive: { target: 30, max: 60, avgAmount: 70000000 } },
  executive: { base: 250000000, incentive: { target: 50, max: 100, avgAmount: 150000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 40 }, vacation: { days: 25, usageRate: 95 }, remoteWork: { policy: "hybrid", description: "PC OFF 철저" } },
+ workLife: { weeklyHours: { contract: 40, real: 40 }, vacation: { days: 25, usageRate: 95 }, remoteWork: { policy: "office", description: "PC OFF 철저" } },
  benefits: [{ category: "lifestyle", title: "여름 휴가비", description: "휴가비 별도 지급", value: 2000000 }, { category: "health", title: "의료비", description: "본인/가족 실비", value: 3000000 }],
  culture: { score: 9.3, keywords: ["장기근속", "워라밸", "고연봉"], pros: ["억대 공시 평균 연봉", "높은 기본급 + 성과급", "칼퇴 문화"], cons: ["수직적인 문화 존재", "울산 근무 가능성"] },
  lastUpdated: "2026-09-24",
@@ -72,8 +72,8 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  lead: { base: 130000000, incentive: { target: 30, max: 50, avgAmount: 60000000 } },
  executive: { base: 240000000, incentive: { target: 50, max: 100, avgAmount: 150000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "유연 근무" } },
- benefits: [{ category: "financial", title: "학자금", description: "자녀 학자금 전액", value: 10000000 }, { category: "lifestyle", title: "복지포인트", description: "연 200만원", value: 2000000 }],
+ workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "office", description: "시차출퇴근 1,412명(2025년)" } },
+ benefits: [{ category: "financial", title: "학자금", description: "자녀 학자금 전액", value: 10000000 }, { category: "lifestyle", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 2000000 }],
  culture: { score: 9.0, keywords: ["기름집", "안정", "복지"], pros: ["정유사의 탄탄한 연봉", "안정적인 고용", "좋은 복지"], cons: ["보수적인 문화", "산업 변화 대응 필요"] },
  lastUpdated: "2025-11-23",
  },
@@ -126,21 +126,26 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  industry: "Construction",
  tier: "conglomerate",
  logo: "🏗️",
- description: "We Build Tomorrow. 대한민국 건설의 역사.",
+ description: "2026년 시공능력평가 2위. 공시 평균 연봉 1억 1,200만원.",
  // 2026-12-25: 인센티브(연봉의 18~27%)를 보도된 지급률에 맞춰 낮췄다. 2026년은 기본급의 7.8%(전 직군 평균)+격려금 150만원
  //   https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=05530086645421368 · 2024년은 회사 관계자가 '예년에는 연봉의 15~18%, 올해도 비슷한 수준'이라고 했다
  //   https://www.youthdaily.co.kr/news/article.html?no=146907 · 별도 기준 적자였던 2024년 실적분(2025년 지급)은 보도를 찾지 못해 두 해를 평균했다(12.2%+75만원).
  //   base 는 그대로. 근속 13.8년 추정이 1억4,300만 → 1억2,600만원이 되어 공시 평균 1억1,200만원에 가까워졌다.
+ //   리드 1억2,400만원은 회사가 밝힌 2025년 관리직(책임매니저) 평균 남 1억2,922만·여 1억766만원 사이다(2026 지속가능경영보고서 146쪽). 임원 합계 3억4,800만원 = 2025년 사업보고서 미등기임원 1인평균(76명).
+ //   https://kind.krx.co.kr/external/2026/07/31/000534/20260729002750/2026_HDEC_Sustainability_Report_K.pdf
  salary: {
  entry: { base: 55000000, incentive: { target: 15, max: 30, avgAmount: 7500000 } },
  junior: { base: 68000000, incentive: { target: 15, max: 30, avgAmount: 9000000 } },
  senior: { base: 88000000, incentive: { target: 15, max: 30, avgAmount: 11500000 } },
  lead: { base: 110000000, incentive: { target: 15, max: 30, avgAmount: 14000000 } },
- executive: { base: 200000000, incentive: { target: 30, max: 60, avgAmount: 80000000 } },
+ executive: { base: 200000000, incentive: { target: 60, max: 80, avgAmount: 148000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 50 }, vacation: { days: 15, usageRate: 60 }, remoteWork: { policy: "office", description: "현장 근무 필수" } },
- benefits: [{ category: "financial", title: "해외수당", description: "해외 근무 시 1.5배", value: 20000000 }, { category: "health", title: "건강검진", description: "가족 포함", value: 1000000 }],
- culture: { score: 7.5, keywords: ["현장", "해외"], pros: ["시공능력 2위", "해외 근무 기회 (목돈 마련)", "높은 연봉"], cons: ["강한 위계 문화", "잦은 회식", "거친 현장 분위기"] },
+ incentiveCard: { sub: "연봉 대비 추정" }, // 회사가 밝힌 상한이 아니라 보도된 지급에서 셈한 추정이다(2026-12-25)
+ // 근무·복지: 같은 보고서 101~102쪽(본인·배우자 검진, 격주 금요일 단축근무), 차량 할인은 아시아타임즈 2026-11-01 https://cp.news.search.daum.net/p/183713037
+ //   남성 육아휴직 사용률은 2025년 값(아시아타임즈 2026-10-29 https://cp.news.search.daum.net/p/183621429). 근거 없던 '해외수당 1.5배(연 2,000만원)'와 '잦은 회식'·'거친 현장 분위기'·'강한 위계 문화'는 뺐다(2026-12-25).
+ workLife: { weeklyHours: { contract: 40, real: 50 }, vacation: { days: 15, usageRate: 60 }, remoteWork: { policy: "office", description: "본사·현장 근무" } },
+ benefits: [{ category: "lifestyle", title: "차량 할인", description: "현대차·기아 13~30%" }, { category: "health", title: "건강검진", description: "본인·배우자" }],
+ culture: { score: 7.5, keywords: ["현장", "해외"], pros: ["시공능력 2위", "해외 근무 기회", "격주 금요일 단축근무"], cons: ["지방·해외 현장 근무", "사업부별 성과급 차이", "남성 육아휴직 사용률 7.3% (2025년)"] },
  lastUpdated: "2026-12-25",
  },
  {
@@ -158,18 +163,22 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  industry: "Construction / Trade",
  tier: "conglomerate",
  logo: "🏢",
- description: "Global Business Partner & Lifestyle Innovator.",
+ description: "건설·상사·패션·리조트 4개 부문. 2025년 공시 평균 연봉 1억 2,300만원.",
  salary: {
- entry: { base: 56000000, incentive: { target: 20, max: 40, avgAmount: 15000000 } },
- junior: { base: 70000000, incentive: { target: 20, max: 40, avgAmount: 20000000 } },
- senior: { base: 92000000, incentive: { target: 20, max: 40, avgAmount: 30000000 } },
- lead: { base: 120000000, incentive: { target: 20, max: 40, avgAmount: 40000000 } },
- executive: { base: 220000000, incentive: { target: 40, max: 80, avgAmount: 100000000 } },
+ // 2026-12-25: OPI 상한은 연봉의 50%(SBS Biz 2026-11-23 https://biz.sbs.co.kr/amp/article/20000348174)라 max 를 40 에서 50 으로, target 은 위 평균 비율(27%)로 맞췄다.
+ entry: { base: 56000000, incentive: { target: 27, max: 50, avgAmount: 15000000 } },
+ junior: { base: 70000000, incentive: { target: 27, max: 50, avgAmount: 20000000 } },
+ senior: { base: 92000000, incentive: { target: 27, max: 50, avgAmount: 30000000 } },
+ lead: { base: 120000000, incentive: { target: 27, max: 50, avgAmount: 40000000 } },
+ // 임원 합계 3억6,500만원 = 2025년 사업보고서 미등기임원 1인평균(157명, 위 disclosed 와 같은 보고서). 기본급은 추정, 나머지를 성과급 칸에 둔다
+ executive: { base: 220000000, incentive: { target: 40, max: 80, avgAmount: 145000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "부문별 상이" } },
- benefits: [{ category: "lifestyle", title: "삼성 복지", description: "삼성전자 수준 복지", value: 5000000 }, { category: "financial", title: "학자금", description: "전액 지원", value: 10000000 }],
+ // 근무 형태: 같은 사업보고서의 유연근무 현황에 원격근무 사용자는 없고 선택근무 7,503명·시차출퇴근 2,036명이다. 종전 '하이브리드'는 틀렸다.
+ workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "선택근무 7,503명(2025년)" } },
+ // 복지: 삼성 채용 홈페이지의 건설 https://www.samsungcareers.com/subsid/detail/B12 · 상사 B11 · 리조트 E71 · 패션 E7A 네 쪽에 함께 있는 것만 적는다
+ benefits: [{ category: "health", title: "건강검진·의료비", description: "네 부문 모두 지원" }, { category: "family", title: "자녀 학자금", description: "네 부문 모두 지원" }],
  culture: { score: 8.3, keywords: ["엘리트", "삼성", "글로벌"], pros: ["삼성 그룹의 모태", "다양한 사업 포트폴리오", "좋은 복지"], cons: ["부문(상사/건설/패션/리조트)간 격차", "높은 업무 강도"] },
- lastUpdated: "2025-11-23",
+ lastUpdated: "2026-12-25",
  },
 
  // --- IT / SI ---
@@ -196,8 +205,8 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  lead: { base: 115000000, incentive: { target: 15, max: 30, avgAmount: 35000000 } },
  executive: { base: 210000000, incentive: { target: 30, max: 60, avgAmount: 80000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "재택 활성화" } },
- benefits: [{ category: "growth", title: "자격수당", description: "자격증 취득 시 수당", value: 3000000 }, { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 }],
+ workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "재택 7,848명·선택근무 10,999명(2025년)" } },
+ benefits: [{ category: "growth", title: "자격수당", description: "자격증 취득 시 수당", value: 3000000 }, { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 }],
  culture: { score: 8.4, keywords: ["개발자", "삼성", "SI"], pros: ["삼성의 안정성 + IT 문화", "재택 근무 활성화", "교육 기회 많음"], cons: ["SI 프로젝트 파견 스트레스", "전자 대비 낮은 성과급"] },
  lastUpdated: "2025-11-23",
  },
@@ -230,8 +239,13 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  industry: "IT Services",
  tier: "conglomerate",
  logo: "🖥️",
+ // 2026-12-25 다시 확인: SK AX 는 SK㈜의 사업부문이다. 사업 내용·유연근무·육아휴직 수치는 SK㈜ 2025년 사업보고서(지주 인력까지 합친 4,419명)
+ // https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001157 , AI 프로젝트 매출은 지디넷코리아 2026-11-16 https://zdnet.co.kr/view/?no=20261116163207 .
+ // 판교 데이터센터는 2025년 7월 SK브로드밴드에 넘겼고 판교사옥 지분도 2025년 11월 팔았다(같은 보고서). 종전의 'SK클라우드존·BPO·대전 데이터센터',
+ // 주 2일 재택, 복지 다섯 항목의 금액은 근거를 찾지 못해 뺐다. 이 표의 급여와 인센티브는 자체 추정이다(회사가 따로 공시한 값이 없다).
  description:
- "구 SK C&C. 2025년 6월 사명 변경 후 SK그룹의 AI·디지털 전환(DX) 전문 기업으로 재포지셔닝. 클라우드(SK클라우드존)·AI 솔루션·SI(시스템통합)·BPO 사업. 판교·분당·서울 사무실 + 대전 데이터센터 운영.",
+ "구 SK C&C. 2025년 6월 사명을 바꾼 SK㈜의 AI·IT서비스 사업부문. IT 컨설팅·SI(시스템통합)·운영 대행·클라우드·AI 전환 사업. 본사는 경기 성남 분당.",
+ incentiveCard: { sub: "연봉 대비 추정" },
  salary: {
  entry: { base: 54000000, incentive: { target: 20, max: 40, avgAmount: 12000000 } },
  junior: { base: 66000000, incentive: { target: 20, max: 40, avgAmount: 18000000 } },
@@ -239,30 +253,24 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  lead: { base: 115000000, incentive: { target: 20, max: 40, avgAmount: 38000000 } },
  executive: { base: 210000000, incentive: { target: 40, max: 80, avgAmount: 80000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "유연 근무, 주 2일 재택 가능" } },
+ // 재택: SK㈜ 원격근무 사용자 2,726명(2023) → 1,700명(2024) → 997명(2025) → 437명(2026년 상반기, 반기보고서 rcpNo=20260814002185)
+ workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 15, usageRate: 90 }, remoteWork: { policy: "office", description: "선택근무 4,131명(SK㈜ 2025년)" } },
  benefits: [
- { category: "lifestyle", title: "통신비", description: "SK텔레콤 통신비 지원", value: 1000000 },
- { category: "financial", title: "복지포인트", description: "연 200만원 + 명절 상여", value: 2000000 },
- { category: "financial", title: "성과급 PS·PI", description: "전사 성과 PS + 본부별 PI", value: 12000000 },
- { category: "growth", title: "AI·클라우드 자격증 지원", description: "AWS·Azure·MS 자격증 시험비·교육비", value: 1500000 },
- { category: "health", title: "사내 검진·심리 상담", description: "본인·배우자 종합검진 + 사내 EAP" },
+ { category: "lifestyle", title: "선택근무제", description: "SK㈜ 직원 4,419명 중 4,131명 사용(2025년)" },
+ { category: "family", title: "육아휴직", description: "2025년 사용률 여성 87.7%·남성 15.1%(SK㈜)" },
  ],
  culture: {
  score: 8.5,
- keywords: ["SK", "판교", "워라밸", "AI/DX", "구SK C&C", "클라우드"],
+ keywords: ["SK", "AI/DX", "구SK C&C", "클라우드"],
  pros: [
- "SK 그룹의 좋은 복지 (성과급·복지포인트·통신비)",
- "판교·분당 근무 중심 (출퇴근 편리)",
- "상대적으로 좋은 워라밸 (주 42시간 평균)",
- "AI·클라우드 전환 흐름에서 신사업 기회",
+ "평균 근속 11.6년(SK㈜ 2025년)",
+ "AI 프로젝트 매출 132% 증가(2026년 1~3분기)",
  ],
  cons: [
- "지주사(SK)와의 사업 의존도 높음",
- "데이터센터 화재(2022) 이후 분위기 변화",
- "SI 프로젝트 시 클라이언트사 상주 가능성",
- "AI 사업 정착까지 조직 변동성",
+ "재택근무 감소(2023년 2,726명→2025년 997명)",
+ "평균 급여는 SK㈜에 합쳐 공시",
  ],
  },
- lastUpdated: "2026-05-22",
+ lastUpdated: "2026-12-25",
  },
 ];

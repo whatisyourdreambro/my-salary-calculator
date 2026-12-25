@@ -16,14 +16,17 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 120000000, incentive: { target: 50, max: 50, avgAmount: 60000000 } },
       executive: { base: 220000000, incentive: { target: 50, max: 100, avgAmount: 110000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "아산·천안 공장 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "기흥·아산·천안 근무" } },
+    // 2026-12-25: '무료 카페테리아'·'30% 할인'·'전액 지원'과 항목별 금액은 근거가 없어 뺐다. 시설·학자금은 삼성 채용 홈페이지
+    //   https://www.samsungcareers.com/subsid/detail/C90 , 주택안정대출은 뉴시스 2026-10-22 https://v.daum.net/v/20261022060143135 .
+    //   본사는 용인 기흥이다(감사보고서 '일반적 사항', 채용 홈페이지 주소).
     benefits: [
-      { category: "lifestyle", title: "사내 식당", description: "3식 제공, 무료 카페테리아", value: 3000000 },
-      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 30% 할인", value: 2000000 },
-      { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
+      { category: "lifestyle", title: "사내 시설", description: "식당·병원·피트니스·어린이집" },
+      { category: "financial", title: "주택안정대출", description: "무주택 직원에게 연 1.5%로 최대 5억원" },
+      { category: "financial", title: "자녀 학자금", description: "유치원·고교·대학교 학자금 지원" },
     ],
-    culture: { score: 8.1, keywords: ["OLED", "삼성", "반도체급 처우"], pros: ["삼성전자에 준하는 높은 성과급", "OLED 패권 독점으로 안정적 실적", "첨단 기술 최전선"], cons: ["아산·천안 지역 근무 한계", "경기 사이클에 민감한 디스플레이 업황", "삼성 특유의 수직적 조직 문화"] },
-    lastUpdated: "2026-05-15",
+    culture: { score: 8.1, keywords: ["OLED", "삼성", "반도체급 처우"], pros: ["삼성전자에 준하는 높은 성과급", "OLED 매출 1위(2026년 상반기 45.6%)", "첨단 기술 최전선"], cons: ["아산·천안 지역 근무 여부", "경기 사이클에 민감한 디스플레이 업황", "삼성 특유의 수직적 조직 문화"] },
+    lastUpdated: "2026-12-25",
   },
   {
     id: "samsung-bioepis",
@@ -41,7 +44,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "인천 송도 본사 + 유연 근무" } },
     benefits: [
-      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 30% 할인", value: 2000000 },
+      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 할인" },
       { category: "growth", title: "글로벌 직무", description: "미국·유럽 법인 협업 기회", value: 4000000 },
       { category: "health", title: "종합 건강검진", description: "본인·배우자 정기 검진 지원", value: 2000000 },
     ],
@@ -62,9 +65,9 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 116000000, incentive: { target: 35, max: 50, avgAmount: 50000000 } },
       executive: { base: 210000000, incentive: { target: 45, max: 90, avgAmount: 100000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "강동 본사 + 유연 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "office", description: "강동 본사, 시차출퇴근 1,004명·선택근무 118명(2025년)" } },
     benefits: [
-      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 30% 할인", value: 2000000 },
+      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 할인" },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
       { category: "growth", title: "글로벌 직무", description: "미국·유럽·아시아 법인 근무 기회", value: 4000000 },
     ],
@@ -88,7 +91,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "서울 서초 본사 근무" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "운용 수익 연동 고성과급", value: 38000000 },
-      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 30% 할인", value: 2000000 },
+      { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 할인" },
       { category: "growth", title: "CFA·자격증 지원", description: "금융 자격증 취득 비용 지원", value: 3000000 },
     ],
     culture: { score: 8.3, keywords: ["ETF", "운용", "금융"], pros: ["국내 최대 ETF 운용사(KODEX) 브랜드", "금융권의 높은 성과급 체계", "삼성그룹 안정성 + 금융 전문성 겸비"], cons: ["금융 시장 변동성에 따른 실적 압박", "운용업 특유의 고강도 업무", "내부 성과 경쟁이 치열한 편"] },
@@ -119,7 +122,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 18, usageRate: 75 }, remoteWork: { policy: "office", description: "서울 본사·대전·서산 공장 근무" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "배터리 사업 성장 연동 성과급", value: 2500000 },
-      { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
+      { category: "lifestyle", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 2000000 },
       { category: "growth", title: "글로벌 직무", description: "미국·헝가리·중국 법인 파견 기회", value: 5000000 },
     ],
     culture: { score: 7.8, keywords: ["배터리", "고성장", "고강도"], pros: ["전기차 배터리 글로벌 탑5 수준의 기술력", "포드·현대차 등 탄탄한 고객사 기반", "고성장 산업에서의 커리어 성장 기회"], cons: ["배터리 업황 악화 시 불안정한 사업 구조", "높은 부채와 재무 리스크", "야근 잦은 고강도 업무 문화"] },
@@ -139,7 +142,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 110000000, incentive: { target: 20, max: 40, avgAmount: 36000000 } },
       executive: { base: 200000000, incentive: { target: 35, max: 70, avgAmount: 72000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "서울 본사 + 부분 재택" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "office", description: "서울 본사, 시차출퇴근 319명·재택 174명(2025년)" } },
     benefits: [
       { category: "lifestyle", title: "워커힐 호텔 할인", description: "임직원 호텔·레저 할인", value: 1500000 },
       { category: "lifestyle", title: "자사 제품 할인", description: "정수기·공기청정기 임직원가", value: 1000000 },
@@ -162,7 +165,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 122000000, incentive: { target: 25, max: 50, avgAmount: 46000000 } },
       executive: { base: 220000000, incentive: { target: 40, max: 80, avgAmount: 95000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "서울 본사·울산 터미널 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "hybrid", description: "서울 본사, 재택 347명·시차출퇴근 433명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "에너지 마진 연동 성과급", value: 17000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
@@ -217,7 +220,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "백신 사업 성과 연동 성과급", value: 0 },
       { category: "health", title: "종합 건강검진", description: "본인·배우자 정기 검진", value: 2000000 },
-      { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
+      { category: "lifestyle", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 2000000 },
     ],
     culture: { score: 8.0, keywords: ["백신", "바이오", "SK"], pros: ["국내 백신 자급화의 핵심 역할과 사회적 의미", "SK그룹 계열의 안정성 + 바이오텍 성장성", "안동 캠퍼스의 쾌적한 근무 환경"], cons: ["코로나 이후 백신 수요 감소로 인한 성장 둔화", "안동 근무지의 지역적 접근성 한계", "신규 파이프라인 확보가 중장기 과제"] },
     lastUpdated: "2026-12-25",
@@ -236,10 +239,10 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       lead: { base: 128000000, incentive: { target: 30, max: 60, avgAmount: 55000000 } },
       executive: { base: 230000000, incentive: { target: 45, max: 90, avgAmount: 108000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "서울 을지로 본사 + 부분 재택" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "서울 을지로 본사, 재택·선택근무 75명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "포트폴리오 가치 연동 성과급", value: 21000000 },
-      { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
+      { category: "lifestyle", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 2000000 },
       { category: "growth", title: "투자 전문 교육", description: "CFA·재무 자격증 취득 지원", value: 3000000 },
     ],
     culture: { score: 8.1, keywords: ["투자", "ICT", "지주사"], pros: ["SK하이닉스 등 핵심 ICT 자산 기반의 안정성", "투자·M&A 실무 경험 집중 습득 가능", "지주사 특유의 유연하고 수평적인 조직 문화"], cons: ["소수 정예 조직으로 업무 범위가 넓고 강도 높음", "포트폴리오 기업 실적에 따른 변동성", "투자 업계 특유의 치열한 성과 경쟁"] },
@@ -263,7 +266,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     benefits: [
       { category: "lifestyle", title: "임직원 차량 할인", description: "렌터카 이용료 임직원가 할인", value: 2000000 },
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 지원", value: 9000000 },
-      { category: "lifestyle", title: "복지포인트", description: "연 150만원 상당", value: 1500000 },
+      { category: "lifestyle", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1500000 },
     ],
     culture: { score: 7.5, keywords: ["모빌리티", "렌터카"], pros: ["국내 2위 렌터카 브랜드 파워", "모빌리티 전환 성장 기회", "임직원 차량 이용 할인 등 생활 밀착 복지"], cons: ["서비스업 특유의 고객 응대 부담", "전국 영업소 근무 배치 가능성", "렌터카 업황에 민감한 실적 구조"] },
     lastUpdated: "2026-05-15",

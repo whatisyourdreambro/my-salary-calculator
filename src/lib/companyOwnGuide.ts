@@ -15,7 +15,7 @@ export interface OwnGuideLink {
 const DEFAULT_LINK: OwnGuideLink = { slug: "salary-negotiation-secret", label: "연봉 협상 전에 준비할 것" };
 
 const IT_SERVICE: OwnGuideLink = { slug: "it-service-big3-salary-2026", label: "IT서비스 3사 연봉 비교" };
-const CPA: OwnGuideLink = { slug: "cpa-salary-table-2026", label: "회계사 연차별 연봉표" };
+const CPA: OwnGuideLink = { slug: "cpa-salary-table-2026", label: "회계사 연봉 테이블" };
 const BANK: OwnGuideLink = { slug: "banker-starting-salary-2026", label: "5대 은행 초봉 비교" };
 const POWER: OwnGuideLink = { slug: "power-company-salary-2026", label: "발전 공기업 연봉 비교" };
 const NURSE: OwnGuideLink = { slug: "nurse-salary", label: "간호사 연차별 월급표" };

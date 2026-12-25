@@ -11,6 +11,8 @@
 //    다른 회사 페이지에 노출되지 않도록 company.id 로 분기한다.
 
 import { formatManwonShort } from "@/lib/manwonFormat";
+import { getPublicPay } from "@/data/publicPay";
+import { josa } from "@/lib/josa";
 import { Fragment } from "react";
 import type { CompanyProfile } from "@/types/company";
 
@@ -24,6 +26,12 @@ export default function CompanyCareerLevels({ company }: Props) {
   const fmt = formatManwonShort; // "14,600만원" 대신 "1.46억원"
   const isSamsung = company.id === "samsung-electronics";
   const isHynix = company.id === "sk-hynix";
+  // LH·국민연금공단·한국수자원공사·인천국제공항공사·한국가스공사 — 보수규정과 알리오 공시를 그대로 옮긴 표라 '추정치'·'공식 발표 수치가 아님'은
+  // 사실이 아니다. 두 안내문 모두 종전보다 짧다(광고 위)
+  const officialTable = getPublicPay(company.id) !== null;
+  // 회사가 직급별 평균을 직접 공시한 표(은행연합회 지배구조공시, 하나·신한·국민·우리은행) — '추정치'나 '회사 공식 발표 수치가 아님'은 사실이 아니다.
+  // 아래 두 안내문은 종전 문장보다 짧다(광고 위).
+  const disclosureUrl = company.careerLevels.every((g) => g.sourceUrl) ? company.careerLevels[0].sourceUrl : undefined;
 
   // 산정 기준 괴리 감지 — 상단 요약(신입 영끌: 기본급+평균 인센티브 추정)과
   // 이 표의 신입 단계(보도·공시 초봉 기준)가 모두 10% 넘게 다르면 기준 차이를 명시.
@@ -36,6 +44,8 @@ export default function CompanyCareerLevels({ company }: Props) {
     .flatMap((g) => g.steps)
     .flatMap((s) => (typeof s.totalManwon === "number" && s.description?.includes("신입") ? [s.totalManwon * 10000] : []));
   const hasBasisGap =
+    // 공시를 옮긴 공공기관은 맨 위 칸도 공시 초임이라 표의 신입 줄과 같다
+    !officialTable &&
     entryTotalWon > 0 &&
     entryStepTotals.length > 0 &&
     entryStepTotals.every((total) => Math.abs(total - entryTotalWon) / entryTotalWon > 0.1);
@@ -46,6 +56,9 @@ export default function CompanyCareerLevels({ company }: Props) {
     .flatMap((g) => g.steps)
     .reduce((sum, s) => sum + (s.description?.length ?? 0), 0);
   const labelWrap = notesLength > 1000 ? "whitespace-nowrap" : "break-keep sm:whitespace-nowrap";
+
+  // 현대자동차의 사무·연구직 칸은 회사 지속가능성보고서에 실린 평균이라 '추정치·공식 수치 아님'이 틀린 말이 된다(2026-12-25)
+  const isHyundai = company.id === "hyundai";
 
   return (
     <section className="page-width py-12" aria-labelledby="career-levels-heading">
@@ -62,13 +75,16 @@ export default function CompanyCareerLevels({ company }: Props) {
               연도 대신 '(공개 자료)'. 같은 폭이라 제목 줄 수·아래 Display2Ad 위치 불변 (COMP-07, 2026-09-25 실측) */}
           {isSamsung || isHynix ? "CL 직급별 연봉 (2026)" : "직급별 세부 연봉 (공개 자료)"}
         </h2>
-        {isSamsung ? (
+        {officialTable ? (
+          <p className="text-base text-faint leading-relaxed">
+            {`${company.name.ko}의 직급별 연봉표입니다. 보수규정과 알리오 공시에 적힌 금액을 그대로 옮겼습니다. 계약연봉은 성과급과 수당을 뺀 기본급입니다.`}
+          </p>
+        ) : isSamsung ? (
           <p className="text-base text-faint leading-relaxed">
             {company.name.ko}의 Career Level(CL) 체계 — <strong>CL1(고졸·전문대졸)</strong>{" "}
             / <strong>CL2(대졸 사원·대리)</strong> / <strong>CL3(과장·차장)</strong> /{" "}
-            <strong>CL4(부장·수석)</strong> 4단계로 나뉘며, 각 CL 내에서 호봉이
-            2년 단위로 단계적으로 상승합니다. <strong>셀러리캡(Salary Cap)</strong>은
-            같은 CL에서 받을 수 있는 base(계약) 연봉 상한선으로, 진급 없이는 캡을
+            <strong>CL4(부장·수석)</strong> 4단계로 나뉩니다.{" "}
+            <strong>샐러리캡(Salary Cap)</strong>은 같은 CL에서 받을 수 있는 base(계약) 연봉 상한선으로, 진급 없이는 캡을
             넘을 수 없습니다.
           </p>
         ) : isHynix ? (
@@ -80,12 +96,16 @@ export default function CompanyCareerLevels({ company }: Props) {
             영끌(평균)은 base(계약 연봉)에 <strong>PS(초과이익분배금)</strong> 등
             성과급의 최근 3년 지급 평균을 더한 추정치로, 해마다 변동이 큽니다.
           </p>
+        ) : disclosureUrl ? (
+          <p className="text-base text-faint leading-relaxed">
+            {`${josa(company.name.ko, "이/가")} 은행연합회에 공시한 2025년 직급별 평균 보수입니다. 성과급이 들어 있고 계약 연봉은 따로 공시하지 않습니다.`}
+          </p>
         ) : (
           <p className="text-base text-faint leading-relaxed">
             {company.name.ko}의 직급별 세부 연봉표입니다. 직급 체계와 호칭,
             연차별 인상 구조는 회사마다 다르며, 아래 표는 공개 자료·보도값을
             기반으로 정리한 직급별 base(계약 연봉)와 영끌(평균 총보상)
-            추정치입니다.
+            {isHyundai ? " 금액입니다." : " 추정치입니다."}
           </p>
         )}
         {hasBasisGap && (
@@ -119,7 +139,7 @@ export default function CompanyCareerLevels({ company }: Props) {
               {typeof group.salaryCapManwon === "number" && (
                 <div className="inline-flex items-center gap-2 rounded-full bg-electric/10 px-4 py-2 text-sm font-bold text-electric self-start whitespace-nowrap">
                   <span className="text-xs uppercase tracking-wider opacity-70">
-                    셀러리캡
+                    샐러리캡
                   </span>
                   <span>base {fmt(group.salaryCapManwon)}</span>
                 </div>
@@ -201,7 +221,7 @@ export default function CompanyCareerLevels({ company }: Props) {
           </p>
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
-              <p className="font-bold mb-1 text-primary">셀러리캡 전면 상향</p>
+              <p className="font-bold mb-1 text-primary">샐러리캡 전면 상향</p>
               <ul className="space-y-0.5 text-xs">
                 <li>• CL2: <strong>0.76억 → 0.80억</strong></li>
                 <li>• CL3: <strong>1.03억 → 1.10억</strong></li>
@@ -238,30 +258,36 @@ export default function CompanyCareerLevels({ company }: Props) {
         {/* 데이터 출처·주의사항 — 회사별 보상 구조(OPI/TAI vs PS 등)에 맞춰 분기 */}
         <div className="rounded-xl border border-canvas-deep bg-canvas/20 p-5 text-xs leading-relaxed text-faint">
           <p className="font-bold text-foreground mb-2">📌 데이터 출처·주의사항</p>
-          {isSamsung ? (
+          {officialTable ? (
+            <ul className="space-y-1 list-disc list-inside">
+              <li>금액은 보수규정과 알리오 공시의 <strong>원문 값</strong>입니다.</li>
+              <li><strong>영끌(평균)</strong>은 공시된 초임·평균보수·임원연봉입니다.</li>
+              <li>실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.</li>
+            </ul>
+          ) : isSamsung ? (
             <ul className="space-y-1 list-disc list-inside">
               <li>
-                <strong>셀러리캡 수치</strong>는 아주경제 2026-05-21 보도 기준.
+                <strong>샐러리캡 수치</strong>는 아주경제 2026-05-21 보도 기준.
               </li>
               <li>
                 <strong>base(계약 연봉)</strong>는 회사와 체결한 연 단위 기본
                 급여, <strong>영끌(평균)</strong>은 base + 평균 OPI(연봉의 25~50%)
                 + TAI(월 기본급의 100% × 2회) 합산 추정치.
               </li>
-              {/* DS OPI 2023년분 0%·2024년분 14%·2025년분 47% — 뉴시스 2025-01-17 https://www.newsis.com/view/NISX20250117_0003036286 · 아시아경제 2026-01-16 https://www.asiae.co.kr/en/article/2026011615432590212 */}
+              {/* 종전 '±30% 변동'·'±15% 차이'는 근거가 없어 뺐다(2026-12-25). DS OPI 2023년분 0%·2024년분 14%·2025년분 47% — 뉴시스 2025-01-17 https://www.newsis.com/view/NISX20250117_0003036286 · 아시아경제 2026-01-16 https://www.asiae.co.kr/en/article/2026011615432590212 */}
               <li>
-                반도체 사이클·사업부 흑/적자에 따라 OPI는 ±30% 변동 — 다운사이클
+                반도체 사이클·사업부 흑/적자에 따라 OPI 변동 — 다운사이클
                 시 OPI 0% 지급 사례 있음(DS 사업부 2023년분).
               </li>
               <li>
-                실제 연봉은 사업부·직무·고과·성과·연차별 호봉에 따라 ±15% 차이
+                실제 연봉은 사업부·직무·고과·성과·연차별 호봉에 따라 차이
                 가능. 보도값(머니투데이·아주경제·잡코리아 등)으로 보강.
               </li>
             </ul>
           ) : isHynix ? (
             <ul className="space-y-1 list-disc list-inside">
               <li>
-                직급별 연봉은 채용 플랫폼·언론 <strong>보도값(2026) 기반
+                직급별 연봉은 보도된 초임과 <strong>공시 평균에 맞춘
                 추정치</strong>이며, 회사 공식 발표 수치가 아님.
               </li>
               <li>
@@ -275,22 +301,45 @@ export default function CompanyCareerLevels({ company }: Props) {
               </li>
               {/* 출처 없는 셀러리캡 추정치·CAP 표시를 지워(N2-data-07 2번, 2026-11-18) 그 설명 문장도 뺐다 — 더 짧은 항목 */}
               <li>
-                실제 연봉은 직무·고과·성과·연차별 호봉에 따라 ±15% 차이 가능.
+                실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.
+              </li>
+            </ul>
+          ) : disclosureUrl ? (
+            <ul className="space-y-1 list-disc list-inside">
+              <li>
+                직급별 금액은{" "}
+                <a href={disclosureUrl} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">
+                  은행연합회 지배구조공시
+                </a>
+                (2025년 연차보고서)의 평균입니다.
+              </li>
+              <li>
+                <strong>영끌(평균)</strong>은 성과급을 포함한 1년 보수입니다.
+              </li>
+              <li>
+                실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.
               </li>
             </ul>
           ) : (
             <ul className="space-y-1 list-disc list-inside">
-              <li>
-                직급별 연봉은 공개 자료·보도값 기반 <strong>추정치</strong>이며,
-                회사 공식 발표 수치가 아님.
-              </li>
+              {isHyundai ? (
+                <li>
+                  사무·연구직은 <strong>회사 보고서의 2025년 평균</strong>,
+                  생산직은 2023년 보도값.
+                </li>
+              ) : (
+                <li>
+                  직급별 연봉은 공개 자료·보도값 기반 <strong>추정치</strong>이며,
+                  회사 공식 발표 수치가 아님.
+                </li>
+              )}
               <li>
                 <strong>base(계약 연봉)</strong>는 회사와 체결한 연 단위 기본
                 급여, <strong>영끌(평균)</strong>은 base + 평균 성과급·수당 합산
-                추정치.
+                {isHyundai ? " 금액." : " 추정치."}
               </li>
               <li>
-                실제 연봉은 직무·고과·성과·연차별 호봉에 따라 ±15% 차이 가능.
+                실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.
               </li>
             </ul>
           )}

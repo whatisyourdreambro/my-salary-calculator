@@ -19,8 +19,19 @@ export interface CompanyPayNotes {
    * FAQ '평균 연봉은 얼마인가요?'의 답이 본문과 달리 '공시 자료는 없습니다'로 나가지 않게 한다.
    */
   average?: string;
+  /** 이 회사나 같은 회사군의 신입 연봉 보도 — 닫힌 FAQ '신입 초봉은 얼마인가요?'의 자체 추정 답 뒤에 붙는 한 문장(출처 포함) */
+  entry?: string;
   points: CompanyPayPoint[];
   /** 직접 연 자료 두 곳 이상 — label 은 '매체·기관, 자료, 날짜' */
+  sources: { label: string; url: string }[];
+  /** 마지막 광고 아래에만 그리는 한 문단(CompanyPayExtra) — 광고 사이인 본문에 넣지 않은 채용 인원·임금 협약. 낱말 규칙은 points 와 같다 */
+  below?: CompanyPayBelow;
+}
+
+export interface CompanyPayBelow {
+  /** 회사 이름 뒤에 이어 쓰는 제목 */
+  title: string;
+  text: string;
   sources: { label: string; url: string }[];
 }
 
