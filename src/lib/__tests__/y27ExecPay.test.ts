@@ -43,7 +43,7 @@ describe("공시된 임원 보수", () => {
     expect(html).toContain("합계만 공시");
     expect(html).toContain("989명 평균");
     expect(html).toContain("(미등기)");
-    expect(html).toContain("에서 임원 공시");
+    expect(html).toContain("에서 임원 <");
     expect(html).not.toContain("594,000,000원");
     // 공시가 없는 회사는 종전 표 그대로
     const other = companyRepository.getAll().find((c) => !dartExecPay[c.id] && !getPublicPay(c.id) && !c.isGlobal)!;

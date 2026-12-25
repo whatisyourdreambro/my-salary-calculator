@@ -225,9 +225,8 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
             연봉 성장 곡선
           </p>
           <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
-            {officialEntry ? <>{company.name.ko} 신입 초임 </> : <>{company.name.ko} 신입 추정 </>}<strong className="text-navy dark:text-canvas-50">{fmt(rows[0].total)}원</strong>{publicPay || rows[4].filed ? "에서 임원 공시 " : "에서 임원 추정 "}<strong className="text-navy dark:text-canvas-50">{fmt(rows[4].total)}원</strong>까지
-            {/* 공시 임원 금액은 추정보다 글자가 넓은 곳이 있어 "약"을 뺀다 — 360px 에서 한 줄 늘어 광고가 내려갔다(2026-12-26 실측) */}
-            {rows[4].filed ? null : "약 "}<strong className="text-electric">{(rows[4].total / rows[0].total).toFixed(1)}배</strong>
+            {officialEntry ? <>{company.name.ko} 신입 초임 </> : <>{company.name.ko} 신입 추정 </>}<strong className="text-navy dark:text-canvas-50">{fmt(rows[0].total)}원</strong>{publicPay ? "에서 임원 공시 " : rows[4].filed ? "에서 임원 " : "에서 임원 추정 "}<strong className="text-navy dark:text-canvas-50">{fmt(rows[4].total)}원</strong>까지
+            약 <strong className="text-electric">{(rows[4].total / rows[0].total).toFixed(1)}배</strong>
             {officialEntry
               ? " 상승. 업종 비교는 아래에서 확인하세요."
               : " 상승. 동일 업종 평균과 비교는 아래 인사이트 섹션에서 확인하세요."}
