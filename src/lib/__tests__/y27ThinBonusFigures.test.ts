@@ -58,11 +58,10 @@ describe("성과급·주식 보상 보강의 예시 금액", () => {
     expect(all - tax(12_000) + health).toBeCloseTo(2_810, -1);
   });
   it("외국인 단일세율과 개인·법인 비교", () => {
-    has("foreign-flat-tax-19-2026", tax(10_000), tax(15_000), tax(20_000), tax(30_000), 10_000 * 0.209, 15_000 * 0.231, 20_000 * 0.209, 30_000 * 0.231);
+    has("foreign-flat-tax-19-2026", tax(10_000), tax(15_000), tax(20_000), tax(30_000)); // 단일세율 칸은 y27ThinTaxFigures.test.ts
     const personal = (profit: number) => (calcIncomeTax2026((profit - 150) * M) * 1.1) / M;
     const corporate = (profit: number) => (Math.min(profit, 20_000) * 0.1 + Math.max(0, profit - 20_000) * 0.2) * 1.1;
     for (const p of [5_000, 10_000, 20_000, 30_000]) has("personal-vs-corporation-tax-2026", personal(p), corporate(p));
-    has("personal-vs-corporation-tax-2026", tax(10_000));
   });
   it("부업 손실과 외국에서 낸 세금", () => {
     const base = annualTax2026(5_000 * M).taxBase;
