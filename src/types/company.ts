@@ -13,6 +13,8 @@ export interface SalaryComponent {
  vesting: string; // e.g., "4 years"
  };
  signOn?: number; // Typical sign-on bonus
+ /** 임원 칸이 사업보고서의 미등기임원 1인 평균(합계)일 때 그 인원 — 공시에 기본급·성과급 구분이 없어 base 에 합계를 담는다 */
+ filedPeople?: number;
 }
 
 export interface WorkLifeBalance {

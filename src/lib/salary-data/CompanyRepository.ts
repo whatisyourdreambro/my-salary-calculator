@@ -2,6 +2,7 @@ import type { CompanyProfile } from "@/types/company";
 import { allCompanies } from "@/data/companies";
 import { companyAliases, companySearchAliases } from "@/data/companyAliases";
 import { normalizeIndustry } from "./industryTaxonomy";
+import { dartExecPay } from "@/data/dart/dartExecPay";
 import { dartInjection, DART_INJECTION_DATE } from "@/data/dart/dartInjection";
 import { TAX_TABLE_EFFECTIVE_DATE } from "@/config/siteDates";
 
@@ -90,6 +91,12 @@ function enrich(company: CompanyProfile): CompanyProfile {
  // (CompanyNarrative)은 aliases 만 읽는다. 빈 목록이면 키 자체를 넣지 않는다(회사 객체·출력 불변).
  const searchAliases = companySearchAliases[company.id];
  const dartDisclosed = company.disclosed ? undefined : buildDartDisclosed(company.id);
+ // 연봉표의 임원 금액 — 사업보고서에 미등기임원 1인 평균이 있으면 그 값이다. 종전에는 25곳만 손으로 옮기고 나머지는 자체 추정이라
+ // 같은 표에 두 기준이 섞였고(SK하이닉스 4.1억 ↔ 공시 9.02억), 옮긴 곳도 공시에 없는 기본급·성과급으로 나눠 적었다(2026-12-25).
+ // 공시 평균이 자체 추정한 리드 금액보다 낮은 회사는 리드 추정이 높은 것이라, 그 추정을 고칠 때까지 종전 값을 둔다(y27ExecPay.test.ts 의 목록).
+ const filed = dartExecPay[company.id];
+ const lead = company.salary.lead.base + (company.salary.lead.incentive.avgAmount || 0);
+ const executive = filed && filed[1] * 10_000 > lead ? filed : undefined;
  const lastUpdated =
  latestDate(
  company.lastUpdated,
@@ -102,6 +109,9 @@ function enrich(company: CompanyProfile): CompanyProfile {
  ...(aliases ? { aliases } : {}),
  ...(searchAliases && searchAliases.length > 0 ? { searchAliases } : {}),
  ...(dartDisclosed ? { disclosed: dartDisclosed } : {}),
+ ...(executive
+ ? { salary: { ...company.salary, executive: { base: executive[1] * 10_000, incentive: { target: 0, max: 0, avgAmount: 0 }, filedPeople: executive[0] } } }
+ : {}),
  lastUpdated,
  industryId: normalizeIndustry(company.industry),
  };

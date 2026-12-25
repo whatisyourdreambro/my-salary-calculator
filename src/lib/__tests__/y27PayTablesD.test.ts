@@ -28,10 +28,10 @@ function estimateAt(id: string, years: number): number {
 }
 
 const TABLES: [string, number[]][] = [
-  ["lg-chem", [5800, 7000, 8900, 11250, 34000]],
+  ["lg-chem", [5800, 7000, 8900, 11250, 36300]],
   ["sk-on", [6150, 7500, 10050, 13350, 34200]],
-  ["sk-bioscience", [6000, 7300, 9700, 12700, 33800]],
-  ["samsung-biologics", [8750, 10300, 13500, 17450, 30000]],
+  ["sk-bioscience", [6000, 7300, 9700, 12700, 26200]],
+  ["samsung-biologics", [8750, 10300, 13500, 17450, 52400]],
   ["hd-hyundai-oilbank", [7250, 8850, 11850, 15600, 33700]],
   ["lotte-mart", [5050, 5800, 7700, 10200, 20000]],
 ];
