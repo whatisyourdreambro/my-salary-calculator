@@ -196,7 +196,7 @@ describe("마지막 단계는 한국어 라벨만 (영문 슬러그 금지)", ()
     };
     walk(path.resolve(__dirname, "../.."));
     expect(offenders).toEqual([]);
-  });
+  }, 20_000); // src 의 .tsx 를 모두 읽는다 — PC 가 바쁠 때 기본 5초에 걸리지 않게
 });
 
 // B14 META-14 — 같은 파일의 JSON-LD 위생 검사 (Organization)
@@ -210,7 +210,10 @@ describe("Organization JSON-LD", () => {
       alternateName: ["삼전"],
     });
     const src = fs.readFileSync(path.join(APP_DIR, "salary-db/[id]/page.tsx"), "utf8");
-    const call = src.slice(src.indexOf("companyOrganizationLd({"), src.indexOf("})", src.indexOf("companyOrganizationLd({")));
+    const at = src.indexOf("companyOrganizationLd({");
+    expect(at, "회사 페이지의 companyOrganizationLd 호출").toBeGreaterThan(0); // 못 찾으면 아래 검사가 빈 글자를 본다
+    const call = src.slice(at, src.indexOf("})", at));
+    expect(call).toContain("name:");
     expect(call).not.toMatch(/\bindustry:|\bdescription:/);
   });
 

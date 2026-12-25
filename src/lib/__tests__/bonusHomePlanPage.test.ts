@@ -31,8 +31,8 @@ const aboveAd = (html: string) => {
   return html.slice(0, i);
 };
 
-// 기하(높이·줄 수)에 영향을 주는 클래스만 남긴다 — 색·테두리 색·커서는 무시
-const GEOMETRY = /^(?:(?:sm|md|lg|xl):)?(?:h-|min-h-|max-h-|mt-|mb-|my-|pt-|pb-|py-|p-|space-y-|gap-|grid|grid-cols-|flex|block|inline|truncate|line-clamp-|text-(?:xs|sm|base|lg|xl|2xl|3xl|\[)|leading-|overflow-|rounded-)/;
+// 기하(높이·줄 수)에 영향을 주는 클래스만 남긴다 — 색·테두리 색·커서는 무시. 숨김·칸 합치기도 줄 수를 바꾼다
+const GEOMETRY = /^(?:(?:sm|md|lg|xl):)?(?:hidden$|col-span-|row-span-|h-|min-h-|max-h-|mt-|mb-|my-|pt-|pb-|py-|p-|space-y-|gap-|grid|grid-cols-|flex|block|inline|truncate|line-clamp-|text-(?:xs|sm|base|lg|xl|2xl|3xl|\[)|leading-|overflow-|rounded-)/;
 function geometry(html: string): string[] {
   const out: string[] = [];
   for (const m of html.matchAll(/<(\w+)([^>]*)>/g)) {

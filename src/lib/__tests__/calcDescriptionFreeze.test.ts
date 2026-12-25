@@ -4,8 +4,8 @@
 // 155자로 잘라 meta description 으로 쓴다. 그래서 explanation 의 앞부분을 고치면 메타가 바뀐다 — 2026-10-09 까지의
 // 메타 동결 기간에는 202쪽 전부가 동결 시점(01ce9fe)의 스냅샷과 byte 단위로 같아야 한다.
 // 스냅샷(fixtures/calcDescriptions-2026-09-11.json)은 01ce9fe 의 src/ + tsconfig.json 을 격리 디렉터리에 풀어
-// 같은 두 함수(calculatorSeoTitle·calculatorSeoDescription)로 뽑은 값이다. 동결 해제 후 메타를 의도적으로 바꿀 때는
-// 스냅샷을 재생성해 함께 커밋한다(그 커밋 메시지에 바뀐 슬러그를 적을 것).
+// 같은 두 함수(calculatorSeoTitle·calculatorSeoDescription)로 뽑은 값이다. 스냅샷은 그때 빌드의 기록이라 다시 만들지 않는다 —
+// 메타를 의도적으로 바꿀 때는 corrective fixture 에 슬러그와 이유(reason)를 더하고 아래 목록에도 적는다.
 // 2026-10-03 승인된 사실·기능 정정 8개 슬러그/9개 필드만 별도 corrective fixture로 덮어쓴다.
 // 원래 202개 baseline은 유지하고 나머지 메타 동결은 그대로 검사한다.
 // 2026-11-15 RL-10: 10월에 운영자가 승인한 계산기 사실 정정(등록면허세·직원 인건비·재산세 납기·209시간)의 메타를 같은 fixture 에 더했다.
@@ -55,13 +55,13 @@ const y27CorrectiveSlugs = [
   "savings-rate-after-raise",
 ];
 
-describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", () => {
+describe("/calc 메타 — 01ce9fe 스냅샷 + 이유를 적은 정정 목록과 일치", () => {
   it("스냅샷과 레지스트리가 같은 202개 슬러그", () => {
     expect(allCalculators.length).toBe(202);
     expect(Object.keys(snapshot).sort()).toEqual(allCalculators.map((c) => c.slug).sort());
   });
 
-  it("승인된 corrective fixture는 정확히 8개 슬러그·9개 필드 + RL-10 슬러그당 description 1필드만 바꾼다", () => {
+  it("corrective fixture 는 10/3 의 8개 슬러그·9개 필드 + 그 뒤 목록(RL-10·R5·2026-12-25) 슬러그당 description 1필드만 바꾼다", () => {
     expect(Object.keys(corrective).sort()).toEqual([...correctiveSlugs, ...rl10CorrectiveSlugs, ...r5Calc2CorrectiveSlugs, ...y27CorrectiveSlugs].sort());
     let changedFields = 0;
     for (const [slug, correction] of Object.entries(corrective)) {
@@ -78,7 +78,7 @@ describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", ()
     expect(changedFields).toBe(9 + rl10CorrectiveSlugs.length + r5Calc2CorrectiveSlugs.length + y27CorrectiveSlugs.length);
   });
 
-  it("202쪽 전부 원래 baseline + 승인된 정정 메타(10/3 8개 + RL-10)와 byte 단위로 같다", () => {
+  it("202쪽 전부 원래 baseline + 정정 메타(corrective fixture)와 byte 단위로 같다", () => {
     const diffs: string[] = [];
     for (const calc of allCalculators) {
       const s = { ...snapshot[calc.slug], ...corrective[calc.slug] };

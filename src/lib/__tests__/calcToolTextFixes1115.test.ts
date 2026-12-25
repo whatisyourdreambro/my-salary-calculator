@@ -23,7 +23,10 @@ vi.mock("next/navigation", () => ({
 }));
 
 import { calcBonusNet } from "@/lib/bonusTaxCalc";
-import { INSURANCE_RATES_BY_YEAR } from "@/config/currentRates";
+import { CURRENT_RATES_YEAR, INSURANCE_RATES_BY_YEAR } from "@/config/currentRates";
+
+// 시험 안에서 계산기 페이지 전체를 처음 불러온다 — PC 가 바쁘면 기본 5초를 넘겨 실패했다(2026-12-25).
+vi.setConfig({ testTimeout: 30_000 });
 
 const read = (p: string) => readFileSync(p, "utf8");
 const html = async (load: () => Promise<{ default: () => unknown }>) =>
@@ -32,6 +35,15 @@ const insuranceMan = (rates: (typeof INSURANCE_RATES_BY_YEAR)[keyof typeof INSUR
   const r = calcBonusNet(24_000_000, 1_000_000, 0, true, rates);
   return ((r.pensionDelta + r.healthDelta + r.empInsDelta) / 10_000).toFixed(1);
 };
+
+/**
+ * 명절 상여 100만원에 붙는 4대보험(만원) 손 계산 — 2026: 47,500 + 35,950 × 1.1314 + 9,000 = 97,174원.
+ * 2027: 50,000 + 35,950 × 1.139 + 9,000 = 99,947원(고용보험 0.9%), 인상안 1.0% 가 공포되면 100,947원.
+ */
+const HAND_INSURANCE_MAN = {
+  2026: "9.7",
+  2027: INSURANCE_RATES_BY_YEAR[2027].EMPLOYMENT_INSURANCE === 0.01 ? "10.1" : "10.0",
+} as const;
 
 describe("calc-02-F13 명절 상여·인센티브 — 4대보험 정기·비정기 구분 없음", () => {
   it("/calc/holiday-bonus 본문 문단과 닫힌 FAQ 에 '국민연금 제외'·'정기 상여금으로 분류되면'이 없다", async () => {
@@ -55,20 +67,20 @@ describe("calc-02-F13 명절 상여·인센티브 — 4대보험 정기·비정�
   });
 });
 
-describe("calc-02-F16 현행 요율 포인터 표면 — 오늘은 종전 문구 그대로", () => {
-  it("명절 상여 FAQ 의 4대보험 예시는 엔진 값(오늘 약 9.7만원)", async () => {
-    expect(insuranceMan(INSURANCE_RATES_BY_YEAR[2026])).toBe("9.7");
+describe("calc-02-F16 현행 요율 포인터 표면 — 금액과 연도 문구가 포인터의 해를 따른다", () => {
+  it("명절 상여 FAQ 의 4대보험 예시는 손 계산값(2026 약 9.7만원)", async () => {
+    for (const year of [2026, 2027] as const) expect(insuranceMan(INSURANCE_RATES_BY_YEAR[year]), String(year)).toBe(HAND_INSURANCE_MAN[year]);
     const out = await html(() => import("@/app/calc/holiday-bonus/page"));
-    expect(out).toContain("소득세 약 2만원 + 지방세 약 2천원 + 4대보험 약 9.7만원으로 실수령 약 88만원, 연봉 9,000만원이면 실수령 약 71만원입니다.");
+    expect(out).toContain(`소득세 약 2만원 + 지방세 약 2천원 + 4대보험 약 ${HAND_INSURANCE_MAN[CURRENT_RATES_YEAR]}만원으로 실수령 약 88만원, 연봉 9,000만원이면 실수령 약 71만원입니다.`);
     const { metadata } = await import("@/app/calc/holiday-bonus/page");
-    expect(String(metadata.description)).toContain("2026년 세법 기준으로 계산합니다");
+    expect(String(metadata.description)).toContain(`${CURRENT_RATES_YEAR}년 세법 기준으로 계산합니다`);
   });
 
-  it("인센티브 메타·하단 안내는 2026", async () => {
+  it("인센티브 메타·하단 안내의 연도 = 현행 요율 연도", async () => {
     const { metadata } = await import("@/app/calc/incentive-tax/page");
-    expect(String(metadata.description)).toContain("한국 소득세법 2026 기준으로");
+    expect(String(metadata.description)).toContain(`한국 소득세법 ${CURRENT_RATES_YEAR} 기준으로`);
     const out = await html(() => import("@/app/calc/incentive-tax/page"));
-    expect(out).toContain("본 계산은 2026년 소득세법·조세특례제한법 기준이며 참고용입니다.");
+    expect(out).toContain(`본 계산은 ${CURRENT_RATES_YEAR}년 소득세법·조세특례제한법 기준이며 참고용입니다.`);
   });
 
   it("두 쪽 소스에 바뀐 자리의 2026 리터럴이 남지 않는다", () => {
@@ -89,10 +101,8 @@ describe("calc-02-F16 1/1 전환 리허설 — 포인터 2027 모킹", () => {
       const rates = actual.INSURANCE_RATES_BY_YEAR[2027];
       return { ...actual, CURRENT_RATES_YEAR: 2027, CURRENT_INSURANCE_RATES: rates, CURRENT_RATE_LABELS: actual.rateLabels(rates), CURRENT_RATES_AS_OF: actual.RATES_AS_OF_BY_YEAR[2027] };
     });
-    const expected = insuranceMan(INSURANCE_RATES_BY_YEAR[2027]);
-    expect(expected).not.toBe("9.7");
     const holiday = await html(() => import("@/app/calc/holiday-bonus/page"));
-    expect(holiday).toContain(`4대보험 약 ${expected}만원으로 실수령 약 88만원`);
+    expect(holiday).toContain(`4대보험 약 ${HAND_INSURANCE_MAN[2027]}만원으로 실수령 약 88만원`);
     expect(String((await import("@/app/calc/holiday-bonus/page")).metadata.description)).toContain("2027년 세법 기준으로 계산합니다");
     expect(String((await import("@/app/calc/incentive-tax/page")).metadata.description)).toContain("한국 소득세법 2027 기준으로");
     expect(await html(() => import("@/app/calc/incentive-tax/page"))).toContain("본 계산은 2027년 소득세법·조세특례제한법 기준이며 참고용입니다.");
