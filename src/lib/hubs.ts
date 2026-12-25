@@ -219,7 +219,7 @@ export const hubs: Hub[] = [
     // RL-52(10월 MI-15) — 허브에 빠져 있던 8/23 이후 페이지. 마지막 광고 뒤 블록으로만 렌더. desc 는 목적지 설명 범위 안, 새 수치 없음.
     // /year-end-tax-2027 은 같은 쪽 TopicNextSteps 상자가 이미 링크해 뺐다.
     afterAdsLinks: [
-      { label: "홈택스 연말정산 미리보기", href: "/year-end-tax-preview", desc: "미리보기 이용 절차·확인 포인트" },
+      { label: "홈택스 연말정산 간소화 안내", href: "/guides/hometax-year-end-preview-2026", desc: "1월 15일 개통일과 이용 순서" },
       { label: "맞벌이 몰아주기 계산기", href: "/calc/dual-income-year-end", desc: "자녀공제·의료비 배분 비교" },
       { label: "부양가족 인적공제 판정기", href: "/calc/dependent-check", desc: "기본공제 대상 여부 판정" },
       { label: "자녀공제 계산기", href: "/calc/child-deduction", desc: "인적공제와 자녀세액공제 합산" },
@@ -253,7 +253,7 @@ export const hubs: Hub[] = [
           { label: "건강보험료 계산기", href: "/health-insurance-fee-2026", desc: "직장/지역 가입자별 본인 부담" },
           { label: "자동차세 계산기", href: "/auto-tax-2026", desc: "6·12월 분납·연납 5% 공제" },
           { label: "2026 세율표", href: "/tax-rates-2026", desc: "소득세·4대보험 요율 정리" },
-          { label: "2026 세법 개정", href: "/tax-changes-2026", desc: "올해 바뀐 세법 핵심" },
+          { label: "2026 세법 개정", href: "/tax-changes-2026", desc: "바뀐 세법 핵심" },
         ],
       },
       {

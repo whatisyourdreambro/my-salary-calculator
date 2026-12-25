@@ -35,7 +35,7 @@ import { TOPIC_NEXT_STEPS } from "@/lib/topicNextSteps";
 
 const ROOT = process.cwd();
 const EXPECTED: Record<string, string[]> = {
-  "tax-saving": ["/year-end-tax-preview", "/calc/dual-income-year-end", "/calc/dependent-check", "/calc/child-deduction", "/donation-tax-credit-2026", "/calc/smb-income-tax-break"],
+  "tax-saving": ["/guides/hometax-year-end-preview-2026", "/calc/dual-income-year-end", "/calc/dependent-check", "/calc/child-deduction", "/donation-tax-credit-2026", "/calc/smb-income-tax-break"],
   career: ["/calc/civil-servant-net-pay", "/calc/ordinary-wage", "/calc/annual-leave-days", "/calc/offer-compare", "/calc/voluntary-retirement"],
   insurance: ["/social-insurance-rates-2027", "/calc/pension-hike-2027", "/health-insurance-dependent"],
 };
@@ -59,7 +59,9 @@ describe("주제 허브 새로 추가된 계산기·안내 (RL-52 MI-15)", () =>
       const sectionHrefs = new Set(h.sections.flatMap((s) => s.links.map((l) => l.href)));
       const boxed = new Set(TOPIC_NEXT_STEPS[`/hub/${h.id}`] ?? []);
       for (const l of h.afterAdsLinks ?? []) {
-        expect(fs.existsSync(path.join(ROOT, `src/app${l.href}/page.tsx`)), l.href).toBe(true);
+        // 가이드는 동적 라우트 하나로 만들어진다(슬러그 실재 여부는 아래 원장 사이트맵 검사가 본다)
+        const page = l.href.startsWith("/guides/") ? "src/app/guides/[slug]/page.tsx" : `src/app${l.href}/page.tsx`;
+        expect(fs.existsSync(path.join(ROOT, page)), l.href).toBe(true);
         expect(ledger.sitemap, l.href).toContain(l.href);
         expect(sectionHrefs.has(l.href), `${h.id} 섹션 ${l.href}`).toBe(false);
         expect(boxed.has(l.href), `${h.id} TopicNextSteps ${l.href}`).toBe(false);

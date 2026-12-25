@@ -7,7 +7,7 @@
 //  2026-11-01(B28 STR-04-B, 10/9 작성분 이식): 같은 원칙으로 직원 후기 플랫폼 잡플래닛도 면책문 출처 목록에서 뺐다 —
 //  공개 출처는 언론 보도·회사 발표·DART 공시만. 면책문은 글 끝 광고 위라 단어를 빼기만 했다(더 짧은 문구).)
 
-import { PS_HISTORY } from "@/app/calc/sk-hynix-bonus/psData";
+import { BASIC_RATIO, PS_HISTORY } from "@/app/calc/sk-hynix-bonus/psData";
 
 const DISCLAIMER_HTML = `
 <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-xl p-5 my-8 text-sm">
@@ -52,7 +52,7 @@ const samsungWageNegotiation2026 = `
 <p>
  OPI는 사업부 초과이익의 20% 안에서 연봉의 최대 50%까지 지급하는 삼성전자 고유 제도입니다.
  2025년 실적분은 DS(반도체) 부문이 연봉의 47%, MX사업부가 50%를 받았습니다.
- 2026년 쟁점은 산정 베이스를 '기본급' 기준에서 '통상임금' 기준으로 확대 적용할지 여부입니다.
+ 2026년 쟁점은 재원을 영업이익 기준으로 바꾸고 지급 상한을 없앨지였습니다.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">쟁점 3. TAI(목표달성장려금) 통합 여부</h3>
@@ -165,7 +165,7 @@ const PS_ROW_2025 = psGuideRow(2025);
 
 const skHynixWage2026 = `
 <p class="lead">
- SK하이닉스는 2024~2025년 HBM3E 슈퍼사이클로 분기 영업이익 7조원대를 기록하며 사상 최대 PS(이익분배금)를 직원에게 지급했습니다.
+ SK하이닉스는 2024~2025년 HBM3E 슈퍼사이클로 사상 최대 PS(이익분배금)를 직원에게 지급했습니다.
  2026년 임금협상은 9월에 타결됐습니다: <strong>기본급 6.3% 인상, 새 PS는 현금 50%, 자사주 30%, 이연 20%</strong>
 </p>
 
@@ -174,7 +174,7 @@ const skHynixWage2026 = `
 <div class="grid md:grid-cols-3 gap-4 mt-6">
  <div class="bg-card p-5 rounded-xl border border-border">
   <h4 class="font-bold mb-2">① 기본급 (연봉)</h4>
-  <p class="text-sm text-muted-foreground">2025년 신입 5,800만원 수준. 매년 임단협 인상률 적용.</p>
+  <p class="text-sm text-muted-foreground">2025년 신입 5,406만원(보도).</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-primary">
   <h4 class="font-bold mb-2">② PS (이익분배금)</h4>
@@ -302,14 +302,9 @@ const samsungHynix2026Deepdive = `
   </thead>
   <tbody>
    <tr class="border-t border-border">
-    <td class="p-3">신입 계약연봉</td>
-    <td class="p-3">5,300~5,800만원</td>
-    <td class="p-3">5,800~6,200만원</td>
-   </tr>
-   <tr class="border-t border-border">
-    <td class="p-3">사이닝 보너스</td>
-    <td class="p-3">없음 (일부 직군 예외)</td>
-    <td class="p-3">300~500만원</td>
+    <td class="p-3">학사 계약연봉</td>
+    <td class="p-3">5,300만원</td>
+    <td class="p-3">5,406만원</td>
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">주요 성과급</td>
@@ -726,14 +721,35 @@ ${DISCLAIMER_HTML}
 </div>
 `;
 
+// 학사 초봉은 언론 보도값만 쓴다: 삼성전자 DS 5,300만원(2022-11-18 인상, https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02932326632527032),
+// SK하이닉스 5,406만원(2025년 입사 학사 기술사무직, https://www.straightnews.co.kr/news/articleView.html?idxno=313834).
+// 석사·박사·직무별 초봉과 사이닝 보너스는 공개된 값이 없어 종전 추정 표를 뺐다(2026-12-25). 출처 문단은 광고 아래 보강(supplements.ts).
+const SK_HYNIX_BACHELOR_PAY = 5406;
+/** PS 는 기준급(연봉 ÷ BASIC_RATIO)의 % — 연봉에 더한 세전 예시 한 줄 */
+const entryPsRow = (year: number) => {
+ const row = PS_HISTORY.find((r) => r.year === year);
+ if (!row || row.psRatePct == null) throw new Error(`[semiconductor-deepdive] psData PS_HISTORY 에 ${year}년 PS 가 없습니다`);
+ const ps = Math.round((SK_HYNIX_BACHELOR_PAY / BASIC_RATIO) * (row.psRatePct / 100));
+ const total = SK_HYNIX_BACHELOR_PAY + ps;
+ const man = (n: number) => (n >= 10_000 ? `${Math.floor(n / 10_000)}억 ${(n % 10_000).toLocaleString("en-US")}만원` : n === 0 ? "0원" : `${n.toLocaleString("en-US")}만원`);
+ return `<tr class="border-t border-border">
+    <td class="p-3">${year}년</td>
+    <td class="p-3">${row.psRatePct.toLocaleString("en-US")}%</td>
+    <td class="p-3">${man(ps)}</td>
+    <td class="p-3 font-bold">${man(total)}</td>
+   </tr>`;
+};
+
+const ENTRY_PS_2025_OF_PAY = Math.round((PS_HISTORY.find((r) => r.year === 2025)?.psRatePct ?? 0) / BASIC_RATIO);
+
 const semiconductorEntrySalary2026 = `
 <p class="lead">
- 반도체 채용 시장에서 학사·석사·박사의 초봉 격차는 단순한 학력 차이가 아닙니다.
- 직무 배치, 사이닝 보너스, 커리어 트랙, 그리고 5년 후 누적 보상까지 모두 다릅니다.
- 2026년 채용 기준 학력별·직무별 초봉을 추정치로 정리합니다.
+ 보도된 학사 초봉은 삼성전자 DS 5,300만원, SK하이닉스 5,406만원입니다.
+ 석사·박사 초봉은 두 회사 모두 공개된 값이 없습니다.
+ 실제 차이를 만드는 성과급까지 정리합니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📊 학력별 신입 초봉 비교 (2026년 추정)</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📊 학력별 신입 초봉 (보도값)</h2>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
@@ -742,92 +758,69 @@ const semiconductorEntrySalary2026 = `
     <th class="p-3 text-left">학력</th>
     <th class="p-3 text-left">삼성전자 DS</th>
     <th class="p-3 text-left">SK하이닉스</th>
-    <th class="p-3 text-left">사이닝 보너스</th>
    </tr>
   </thead>
   <tbody>
-   <tr class="border-t border-border">
-    <td class="p-3 font-semibold">학사 (4년제)</td>
-    <td class="p-3">5,300~5,500만원</td>
-    <td class="p-3">5,800~6,000만원</td>
-    <td class="p-3">없음 / 0~300만원</td>
+   <tr class="border-t border-border bg-primary/5">
+    <td class="p-3 font-bold">학사 (4년제)</td>
+    <td class="p-3 font-bold">5,300만원</td>
+    <td class="p-3 font-bold">5,406만원</td>
    </tr>
    <tr class="border-t border-border">
     <td class="p-3 font-semibold">석사</td>
-    <td class="p-3">6,000~6,500만원</td>
-    <td class="p-3">6,500~7,000만원</td>
-    <td class="p-3">300~500만원</td>
+    <td class="p-3">비공개</td>
+    <td class="p-3">비공개</td>
    </tr>
-   <tr class="border-t border-border bg-primary/5">
-    <td class="p-3 font-bold">박사</td>
-    <td class="p-3 font-bold">8,000~9,500만원</td>
-    <td class="p-3 font-bold">8,500~1억원</td>
-    <td class="p-3 font-bold">1,000~3,000만원 (직무별)</td>
+   <tr class="border-t border-border">
+    <td class="p-3 font-semibold">박사</td>
+    <td class="p-3">비공개</td>
+    <td class="p-3">비공개</td>
    </tr>
   </tbody>
  </table>
 </div>
 
 <p class="text-xs text-muted-foreground mt-2">
- ※ 위는 계약연봉 기준. 성과급(OPI/PS)은 별도. 호황기 박사 신입 총보상은 1.5억원을 넘기는 경우도 흔합니다.
+ ※ 계약연봉 기준. 성과급은 별도. 삼성 DS는 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=02932326632527032" target="_blank" rel="nofollow noopener noreferrer">2022년 11월 인상액</a>, 하이닉스는 <a href="https://www.straightnews.co.kr/news/articleView.html?idxno=313834" target="_blank" rel="nofollow noopener noreferrer">2025년 입사자</a>.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">🔬 직무별 초봉 격차</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">🔬 직무별 초봉</h2>
 
 <div class="grid md:grid-cols-2 gap-4 mt-6">
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-primary">
-  <h4 class="font-bold mb-2">⭐ 고연봉 직무 (학사 기준 5,800만원~)</h4>
+  <h4 class="font-bold mb-2">초봉은 직무 구분 없이 보도</h4>
   <ul class="text-sm space-y-1">
-   <li>· 반도체 설계 (회로/SoC)</li>
-   <li>· 공정 기술 (포토·식각·증착)</li>
-   <li>· 패키지 (HBM·CoWoS·TSV)</li>
-   <li>· AI/SW (메모리 펌웨어)</li>
+   <li>· 삼성전자 DS 학사: 5,300만원</li>
+   <li>· SK하이닉스 학사: 5,406만원</li>
+   <li>· 직무별 금액은 비공개</li>
   </ul>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">
-  <h4 class="font-bold mb-2">일반 직무 (학사 기준 5,300만원)</h4>
+  <h4 class="font-bold mb-2">2025년분 성과급 차이</h4>
   <ul class="text-sm space-y-1">
-   <li>· 양산기술·제조·품질</li>
-   <li>· 마케팅·영업</li>
-   <li>· 경영지원·HR</li>
-   <li>· 재무·구매</li>
+   <li>· 삼성전자 MX: 연봉의 50%</li>
+   <li>· 삼성전자 DS: 연봉의 47%</li>
+   <li>· SK하이닉스: 연봉의 ${ENTRY_PS_2025_OF_PAY}%</li>
   </ul>
  </div>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">💰 5년 누적 보상 시뮬레이션</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">💰 연봉+PS 예시</h2>
 
-<p>학사·석사·박사가 같은 회사(SK하이닉스 추정)에서 5년 근무했을 때 총 누적 보상.</p>
+<p>SK하이닉스 학사 초봉 5,406만원에 PS 지급률을 넣은 세전 예시.</p>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
   <thead class="bg-secondary">
    <tr>
-    <th class="p-3 text-left">학력</th>
-    <th class="p-3 text-left">기본급 5년 누적</th>
-    <th class="p-3 text-left">PS/PI 5년 누적 (호황기)</th>
-    <th class="p-3 text-left">총 누적</th>
+    <th class="p-3 text-left">실적 연도</th>
+    <th class="p-3 text-left">PS 지급률</th>
+    <th class="p-3 text-left">세전 PS</th>
+    <th class="p-3 text-left">연봉+PS</th>
    </tr>
   </thead>
   <tbody>
-   <tr class="border-t border-border">
-    <td class="p-3">학사 (입사 ~5년차)</td>
-    <td class="p-3">3.2억원</td>
-    <td class="p-3">1.5억원</td>
-    <td class="p-3">4.7억원</td>
-   </tr>
-   <tr class="border-t border-border">
-    <td class="p-3">석사 (입사 ~5년차)</td>
-    <td class="p-3">3.7억원</td>
-    <td class="p-3">1.8억원</td>
-    <td class="p-3">5.5억원</td>
-   </tr>
-   <tr class="border-t border-border bg-primary/5">
-    <td class="p-3 font-bold">박사 (입사 ~5년차)</td>
-    <td class="p-3 font-bold">5.0억원</td>
-    <td class="p-3 font-bold">2.5억원</td>
-    <td class="p-3 font-bold text-primary">7.5억원</td>
-   </tr>
+   ${[2023, 2024, 2025].map(entryPsRow).join("\n   ")}
   </tbody>
  </table>
 </div>
@@ -837,14 +830,14 @@ const semiconductorEntrySalary2026 = `
 <h3 class="text-xl font-bold mt-8 mb-3">학사 추천 케이스</h3>
 <ul class="space-y-2 mt-3">
  <li>· 빨리 사회 진출해서 자산 적립 시작하고 싶음</li>
- <li>· 양산기술·제조 직군 적합 (학력 격차 작음)</li>
+ <li>· 양산기술·제조 직군 적합</li>
  <li>· 외부 자격증·실무 경력으로 격차 메울 자신 있음</li>
 </ul>
 
 <h3 class="text-xl font-bold mt-8 mb-3">석사 추천 케이스</h3>
 <ul class="space-y-2 mt-3">
  <li>· R&D 트랙·연구소 직무 선호</li>
- <li>· 학사 대비 +500~700만원 보상에 +2년 등록금 트레이드오프 OK</li>
+ <li>· 2년 등록금과 늦은 입사를 감수할 수 있음</li>
  <li>· 박사까지는 부담스러움</li>
 </ul>
 
@@ -1033,8 +1026,8 @@ export const semiconductorDeepdiveGuides = [
  },
  {
   slug: "sk-hynix-wage-2026",
-  title: "SK하이닉스 2026 임금협상과 PS 1,500% 시대 - HBM 슈퍼사이클 보상 분석 💰",
-  description: "2024년 PS 1,500%를 기록한 SK하이닉스. 2026년 임단협 주요 변수와 PS 받고 해야 할 3가지 행동까지.",
+  title: "SK하이닉스 2026 임금협상 타결과 PS 2,964% - 보상 분석 💰",
+  description: "2025년분 PS 2,964%와 2026년 임금 6.3% 인상. PS 받고 해야 할 3가지 행동까지.",
   category: "주식",
   tags: ["SK하이닉스", "임금협상", "PS", "PI", "이익분배금", "2026"],
   level: "중급" as const,
@@ -1082,8 +1075,8 @@ export const semiconductorDeepdiveGuides = [
  },
  {
   slug: "semiconductor-entry-salary-2026",
-  title: "반도체 신입 초봉 2026 - 학사·석사·박사 격차와 5년 누적 보상 시뮬레이션 🎓",
-  description: "삼성전자·SK하이닉스 학력별 초봉 비교(학사 5,300만원 ~ 박사 1억원), 직무별 격차, 5년 누적 보상까지.",
+  title: "반도체 신입 초봉 2026 - 삼성·하이닉스 초봉과 성과급 비교 🎓",
+  description: "학사 초봉은 삼성전자 5,300만원(2022년), 하이닉스 5,406만원(2025년) 보도.",
   category: "주식",
   tags: ["신입초봉", "반도체", "학사", "석사", "박사", "삼성전자", "SK하이닉스"],
   level: "초급" as const,
