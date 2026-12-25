@@ -1512,7 +1512,7 @@ function LabeledCommaInput({
   return (
     <div>
       <label htmlFor={inputId} className="text-[10px] font-bold uppercase tracking-widest block mb-1.5 text-faint-blue">
-        {label} <span className="opacity-70 font-medium">({unit})</span>
+        {label} <span className="font-medium">({unit})</span>
       </label>
       <div className="relative">
         <NumberInput
@@ -1555,7 +1555,7 @@ function LabeledDecimalInput({
   return (
     <div>
       <label htmlFor={inputId} className="text-[10px] font-bold uppercase tracking-widest block mb-1.5 text-faint-blue">
-        {label} <span className="opacity-70 font-medium">({unit})</span>
+        {label} <span className="font-medium">({unit})</span>
       </label>
       <div className="relative">
         <NumberInput

@@ -1215,7 +1215,7 @@ function YearProfitRowCard({
         {/* 영업이익 */}
         <div>
           <label className="text-[9px] font-bold uppercase tracking-widest block mb-1 text-faint-blue">
-            영업이익 <span className="opacity-70 font-medium">(조)</span>
+            영업이익 <span className="font-medium">(조)</span>
             <span
               className="ml-1.5 inline-block px-1.5 py-0.5 rounded text-[9px] font-black"
               style={{
@@ -1252,7 +1252,7 @@ function YearProfitRowCard({
         {salaryMode === "manual" && (
           <div className="col-span-3 sm:col-span-1 order-last sm:order-none">
             <label className="text-[9px] font-bold uppercase tracking-widest block mb-1 text-faint-blue inline-flex items-center gap-1">
-              <Pencil size={9} aria-hidden /> 연봉 <span className="opacity-70 font-medium">(만원)</span>
+              <Pencil size={9} aria-hidden /> 연봉 <span className="font-medium">(만원)</span>
             </label>
             <div className="relative">
               <NumberInput
