@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { industriesData } from "@/data/industriesData";
 import { regionsData } from "@/data/regionsData";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import { getMonthlyNetEstimateManwon } from "@/lib/salaryMetadataEstimate";
 import { generateMetadata as industryMetadata } from "@/app/industry/[slug]/page";
 import { generateMetadata as regionMetadata } from "@/app/region/[slug]/page";
@@ -30,7 +31,11 @@ describe("산업·지역 검색 설명과 연결된 연봉 계산의 정합성",
     [8_000, 537],
     [13_000, 807],
   ])("연봉 %i만원은 고정 83%% 공제율로 되돌아가지 않는다", (annualManwon, expectedMonthlyManwon) => {
-    expect(getMonthlyNetEstimateManwon(annualManwon)).toBe(expectedMonthlyManwon);
+    const net = (rates?: typeof INSURANCE_RATES_2026) =>
+      Math.round(calculateSalary2026(annualManwon * 10_000, 200_000, 1, 0, rates).netPay / 10_000);
+    // 위 표의 금액은 2026 요율 기준이다. 설명문은 현행 요율 포인터를 따르므로 연도 전환 뒤에는 그해 요율 값과 비교된다.
+    expect(net(INSURANCE_RATES_2026)).toBe(expectedMonthlyManwon);
+    expect(getMonthlyNetEstimateManwon(annualManwon)).toBe(net());
     expect(getMonthlyNetEstimateManwon(annualManwon)).not.toBe(Math.round(annualManwon / 12 * 0.83));
   });
 });

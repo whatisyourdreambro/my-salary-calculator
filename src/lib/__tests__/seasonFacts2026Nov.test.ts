@@ -87,6 +87,7 @@ describe("2026 세법 변경사항 FAQ·시즌 블록 제목 (F10, F11)", () => 
     }
     const modified = src.match(/modifiedTime: "(\d{4}-\d{2}-\d{2})"/)?.[1];
     const updated = src.match(/updatedDate="(\d{4}-\d{2}-\d{2})"/)?.[1];
+    expect(modified).toBeDefined(); // 둘 다 못 찾아 undefined 로 같아지는 일 방지
     expect(modified).toBe(updated);
   });
 
