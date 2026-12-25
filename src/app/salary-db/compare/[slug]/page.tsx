@@ -226,9 +226,6 @@ function deepVerdictText(
   );
   const salaryWinner = s.aEntry >= s.bEntry ? a : b;
   const seniorWinner = s.aSenior >= s.bSenior ? a : b;
-  /** 신입과 시니어 모두 같은 회사가 높은가(동률 없음) */
-  const sameWinner = aEntry !== bEntry && aSenior !== bSenior && entryWinner.id === seniorWinner.id;
-  const gapText = overallGapText(a, b);
 
   // ① 역전형 — 연봉 우위와 실질 시급 우위가 다른 회사
   if (s.aHourly && s.bHourly && entryDiffPct >= 3) {
@@ -358,6 +355,9 @@ export default async function ComparePage({ params: pendingParams }: Props) {
   const bSenior = levelTotal(b, "senior");
   const entryWinner = aEntry >= bEntry ? a : b;
   const seniorWinner = aSenior >= bSenior ? a : b;
+  /** 신입과 시니어 모두 같은 회사가 높은가(동률 없음) */
+  const sameWinner = aEntry !== bEntry && aSenior !== bSenior && entryWinner.id === seniorWinner.id;
+  const gapText = overallGapText(a, b);
   const aIndustry = industryLabelKo(a.industry);
   const bIndustry = industryLabelKo(b.industry);
   // 원문이 달라도('건설'·'엔지니어링') 화면 라벨이 같으면 같은 업종 — '건설·부동산과 건설·부동산 업종에 속한'이 되지 않게
