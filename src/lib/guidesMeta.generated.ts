@@ -5278,7 +5278,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3997
+  "contentChars": 4034
  },
  {
   "slug": "deloitte-anjin-salary-2026",
@@ -5340,7 +5340,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "banker-starting-salary-2026",
   "title": "은행원 초봉 2026 — 5대 시중은행 신입 연봉 비교",
-  "description": "은행원 초봉 2026 총정리. KB국민·신한·하나·우리은행과 IBK기업은행의 평균연봉 공시 수치, 신입 초봉이 비공개인 이유와 보도된 금액, 인터넷은행 비교, 2026년 채용 시장 현황까지 은행 취업 전 반드시 알아야 할 숫자.",
+  "description": "은행원 초봉 2026 총정리. KB국민·신한·하나·우리·IBK 평균연봉 공시 수치, 신입 초봉이 비공개인 이유와 보도 금액, 인터넷은행 비교, 2026년 채용 시장 현황까지 은행 취업 전 반드시 알아야 할 숫자.",
   "category": "연봉",
   "tags": [
    "은행원 초봉",
