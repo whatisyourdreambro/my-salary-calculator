@@ -172,12 +172,12 @@ export default function PoscoBonusClient() {
             {calc.allScenarios.map((s) => {
               const ratio = calc.allScenarios[3].gross > 0 ? (s.gross / calc.allScenarios[3].gross) * 100 : 0;
               return (
-                <div key={s.label} className="flex items-center gap-3 text-sm">
+                <div key={s.label} className="flex items-center gap-2 sm:gap-3 text-sm">
                   <span className="w-32 font-bold text-xs">{s.label}</span>
                   <div className="flex-1 h-2 bg-canvas/60 rounded-full overflow-hidden">
                     <div className="h-full bg-primary rounded-full transition-all" style={{ width: `${ratio}%` }} />
                   </div>
-                  <span className="w-24 text-right tabular-nums font-bold">{fmtManwon(s.gross)}</span>
+                  <span className="min-w-[4.5rem] whitespace-nowrap sm:w-24 text-right tabular-nums font-bold">{fmtManwon(s.gross)}</span>
                 </div>
               );
             })}

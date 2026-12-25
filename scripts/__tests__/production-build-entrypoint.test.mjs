@@ -51,8 +51,9 @@ process.exit(99);
         || /^npm_config_ignore[-_]scripts$/i.test(key)) delete baseEnv[key];
   }
   return { cwd, write,
-    run: (env = {}, args = []) => spawnSync(process.execPath, ['scripts/build-production-worker.mjs', ...args],
-      { cwd, env: { ...baseEnv, ...env }, encoding: 'utf8', timeout: 15000, windowsHide: true }),
+    // npm starts six Node processes here: about 2 seconds alone, over 15 seconds on a busy machine.
+    run: (env = {}, args = [], script = 'scripts/build-production-worker.mjs') => spawnSync(process.execPath, [script, ...args],
+      { cwd, env: { ...baseEnv, ...env }, encoding: 'utf8', timeout: 90000, windowsHide: true }),
     spawned: () => existsSync(path.join(cwd, 'calls.jsonl')),
     calls: () => existsSync(path.join(cwd, 'calls.jsonl')) ? readFileSync(path.join(cwd, 'calls.jsonl'), 'utf8').trim().split('\n').map(JSON.parse) : [],
     verified: () => existsSync(path.join(cwd, 'verified')),
@@ -67,6 +68,19 @@ test('publication build refuses all QA flags before spawning an adapter or publi
     assert.equal(result.status, 1); assert.match(result.stderr, /Refusing a production build with QA settings/);
     assert.equal(f.spawned(), false); assert.equal(f.verified(), false);
   }
+});
+
+test('publication build refuses a QA stage, marked by its file or by its folder name', t => {
+  const f = fixture(t);
+  for (const folder of ['.open-next-qa', '.next-qa']) {
+    f.write(`${folder}/scripts/build-production-worker.mjs`, f.read('scripts/build-production-worker.mjs'));
+    const nested = f.run({}, [], `${folder}/scripts/build-production-worker.mjs`);
+    assert.equal(nested.status, 1); assert.match(nested.stderr, /Refusing a production build with QA settings/, folder);
+  }
+  f.write('.moneysalary-qa-stage', 'fixture');
+  const marked = f.run();
+  assert.equal(marked.status, 1); assert.match(marked.stderr, /Refusing a production build with QA settings/);
+  assert.equal(f.spawned(), false); assert.equal(f.verified(), false);
 });
 
 test('publication build refuses injected adapter arguments', t => {

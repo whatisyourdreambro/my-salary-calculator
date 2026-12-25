@@ -5,7 +5,7 @@
 // - "자주 묻는 질문" H2 는 src/lib/guideFaq.ts 추출 패턴(<h2>…자주 묻는 질문…</h2><ul><li><strong>Q. …</strong> — 답변</li></ul>)을
 //   지켜 page.tsx 가 FAQPage 로 내보낸다(가시 내용과 1:1, 유효 항목 2개 이상일 때만).
 // - 수치는 정본 상수(config/unemploymentBenefit·minimumWage)에서 끼워 넣거나, 커밋 메시지에 공식 출처를 적은 값만 쓴다.
-// - GuideSupplement 는 맵 전체를 클라이언트 prop 으로 넘기므로 항목이 늘면 모든 /guides/* RSC payload 가 커진다 — 짧게 쓸 것.
+// - 항목은 그 글의 쪽에만 실린다(병렬 라우트 @below). 항목당 상한은 guidesLayoutPayload.test.ts.
 // supplements.ts 파일 끝에서 guideSupplements 에 합친다(guidesa 배치가 같은 파일의 맵·import 줄을 고치므로 줄 충돌을 피하려고 별도 모듈).
 
 import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
@@ -227,6 +227,42 @@ const taxRefundMistakes2026Supplement = `
 <p><em>출처: 소득세법 제50조·제137조, 조세특례제한법 제95조의2·제126조의2(2026-12-22 공포).</em></p>
 `;
 
+// ── 2026-12-25 광고 아래 보강 4건 — 본문은 광고 위라 한 줄로만 적은 새 규칙을 자세히 적는다. 원문 대조 끝(각 출처 줄).
+const jeonseScamPreventionSupplement = `
+<h2>2026년 10월 30일부터 달라진 전세반환보증</h2>
+<ul>
+<li><strong>이름</strong> — 전세보증금반환보증이 전세반환보증으로 바뀌었습니다.</li>
+<li><strong>이사 전 심사</strong> — 이사하기 전에 주택가격과 임대인의 보증금지 여부를 먼저 심사받고, 이사 뒤에는 대항력을 확인해 보증을 받습니다.</li>
+<li><strong>전액 보증</strong> — 보증한도 안에서 전세보증금 전부를 보증합니다. 일부만 골라 가입할 수 없습니다.</li>
+<li><strong>미성년 임대인</strong> — 보증을 신청한 날 임대인이 만 19세 미만이면 부모 등 법정대리인이 연대보증을 서야 합니다.</li>
+<li><strong>다른 기관의 미반환 임대인</strong> — 한국주택금융공사나 SGI서울보증이 대신 보증금을 돌려준 임대인도 갚기 전까지는 가입할 수 없습니다(2026년 10월 1일 이후 계약하고 신청한 경우).</li>
+</ul>
+<p><em>출처: <a href="https://www.khug.or.kr/khmb/m/cc/nn/ccnn000002.jsp?idx=38384" target="_blank" rel="noopener noreferrer">주택도시보증공사 「전세보증 제도개선 사전 안내」(2026년 9월 9일)</a></em></p>
+`;
+const subscriptionAccountTipsSupplement = `
+<h2>30세 이상 자녀를 부양가족에 넣으려면 — 2027년 11월 25일부터</h2>
+<p>청약 가점에서 30세 이상 미혼 자녀를 부양가족으로 인정받으려면 같은 주민등록표에 함께 올라 있어야 하는 기간이 최근 1년에서 3년으로 길어집니다. 해외에 90일 넘게 이어서 머문 적이 있는지도 최근 3년을 보고, 있으면 부양가족에서 뺍니다. 2027년 11월 25일 이후 입주자 모집공고부터 적용하고, 그 전에 나온 공고는 종전 기준을 그대로 씁니다.</p>
+<p><em>출처: <a href="https://www.law.go.kr/법령/주택공급에관한규칙" target="_blank" rel="noopener noreferrer">주택공급에 관한 규칙(국토교통부령 제1635호, 2026년 11월 24일 공포)</a> 별표 1, 부칙 제1조·제2조</em></p>
+`;
+const marriageTaxBenefitsSupplement = `
+<h2>2027년부터 달라지는 결혼·출산 공제</h2>
+<ul>
+<li><strong>혼인세액공제</strong> — 2026년 12월 31일까지 혼인신고한 경우만 받습니다.</li>
+<li><strong>출산·입양 세액공제</strong> — 2026년에 출산·입양한 자녀까지만 받고 2027년 귀속부터 없어집니다.</li>
+<li><strong>부양가족 소득요건</strong> — 2027년 귀속부터 소득금액 300만원(근로소득만 있으면 총급여 750만원) 이하입니다. 2026년 귀속은 100만원(총급여 500만원)입니다.</li>
+</ul>
+<p><em>출처: 2026년 12월 22일 공포된 <a href="https://www.law.go.kr/법령/소득세법/(22151,20261222)" target="_blank" rel="noopener noreferrer">소득세법(법률 제22151호)</a>·<a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer">조세특례제한법(법률 제22152호)</a></em></p>
+`;
+const realEstateTaxComprehensiveSupplement = `
+<h2>2027년분 종부세에서 달라지는 것</h2>
+<ul>
+<li><strong>1주택 기본공제</strong> — 거주하면 14억원, 거주하지 않으면 12억원입니다. 공시가격이 14억원 이하면 거주하지 않아도 종부세를 내지 않습니다. 부부 공동명의 1주택은 한 사람에 거주 시 9억원, 비거주 시 6억원입니다.</li>
+<li><strong>공정시장가액비율</strong> — 법의 범위가 60~100%에서 70~100%로 올랐고, 정확한 비율은 시행령이 정합니다.</li>
+<li><strong>장기보유 공제</strong> — 거주 기간 기준으로 바뀌고 공제 금액에 한도가 생깁니다.</li>
+</ul>
+<p><em>출처: <a href="https://www.law.go.kr/법령/종합부동산세법/(22153,20261222)" target="_blank" rel="noopener noreferrer">종합부동산세법(법률 제22153호)</a> 제8조·제9조</em></p>
+`;
+
 // 2026-10-05 재기반: individual-vs-corporate-tax(GB-01)·personal-loan-vs-debt-consolidation(GB-22)·us-treasury-bond(GB-13)·
 // samsung-special-bonus-q3-preview-2027(GB-09) 보강은 10/4 배포(352451886)가 본문에서 같은 사실을 먼저 고쳐 뺐다
 // (보강이 가리키던 본문 문장이 사라짐). retirement-planning-30s 는 국민연금 평균액 줄만 같은 이유로 뺐다.
@@ -238,15 +274,19 @@ export const guideSupplements202610: Record<string, string> = {
   "financial-income-tax": financialIncomeTaxSupplement,
   "gap-investment-risk": gapInvestmentRiskSupplement,
   "isa-account-guide": isaAccountGuideSupplement,
+  "jeonse-scam-prevention": jeonseScamPreventionSupplement,
+  "marriage-tax-benefits-2026": marriageTaxBenefitsSupplement,
   "minimum-wage-impact-2026": minimumWageImpactSupplement,
   "n-job-tax-2026": nJobTax2026Supplement,
   "p2p-investment-risk": p2pInvestmentRiskSupplement,
+  "real-estate-tax-comprehensive": realEstateTaxComprehensiveSupplement,
   "retirement-planning-30s": retirementPlanning30sSupplement,
   "samsung-bonus-treasury-stock-15-trillion-2026": securitiesTax2026Supplement,
   "samsung-vs-sk-hynix-stock-bonus-2026": securitiesTax2026Supplement,
   "sk-hynix-ps-cash-vs-stock-scenarios-2026": securitiesTax2026Supplement,
   "sk-hynix-stock-2026": skHynixStock2026Supplement,
   "social-insurance-reduction": socialInsuranceReductionSupplement,
+  "subscription-account-tips": subscriptionAccountTipsSupplement,
   "tax-refund-mistakes-2026": taxRefundMistakes2026Supplement,
   "unemployment-insurance-2026": unemploymentInsurance2026Supplement,
   "year-end-tax-2026": yearEndTax2026Supplement,

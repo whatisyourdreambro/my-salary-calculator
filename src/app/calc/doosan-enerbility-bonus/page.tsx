@@ -133,17 +133,16 @@ export default function DoosanEnerbilityBonusPage() {
               2026 임단협 교섭안 부결 · 노조 상한 폐지 요구
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              두산에너빌리티 성과급 계산기 <span className="text-primary">2026</span>
+              두산에너빌리티 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              본인 연봉·월 기본급만 입력하면{" "}
-              <strong>상한 530% · 하한 100% · 2025 지급 실적(연봉의 약 27% 재원)</strong>{" "}
-              시나리오별 세전·세후 실수령액이 즉시 계산됩니다.
+              본인 연봉·월 기본급만 입력하면 상한 530% · 하한 100% · 2025 지급 실적(연봉의 약 27% 재원) 시나리오별 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           {/* Calculator */}
@@ -271,7 +270,7 @@ export default function DoosanEnerbilityBonusPage() {
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
                 <strong className="block mb-1 text-amber-900">
-                  ⚠️ 추정 시뮬레이터입니다
+                  추정 시뮬레이터입니다
                 </strong>
                 <span className="text-amber-800">
                   본 계산기는 공개 언론 보도(서울경제 2026-05-21 상·하한, 조선일보

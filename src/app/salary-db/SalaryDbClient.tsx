@@ -6,7 +6,7 @@
 
 import { useMemo, useState, Fragment } from "react";
 import Link from "@/components/AppLink";
-import { Search, Building2, TrendingUp, Users, ArrowRight, Database, Briefcase, MapPin, Factory, Trophy, Calculator } from "lucide-react";
+import { Search, Building2, CalendarDays, TrendingUp, Users, ArrowRight, Database, Briefcase, MapPin, Factory, Trophy, Calculator } from "lucide-react";
 import { HomeTopAd, InArticleAd, CalcResultAd, Display2Ad } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import RelatedCalculators from "@/components/RelatedCalculators";
@@ -58,16 +58,16 @@ const TIER_BADGE_CLASS: Record<CompanyIndexItem["tier"], string> = {
 // 회사 DB 인덱스의 형제 허브 — 회사 검색 후 다른 차원(직업/산업/지역)으로
 // 한 번 더 분기해 트래픽 엔진 간 PageRank를 양방향으로 흘려보낸다.
 const SIBLING_HUBS: Array<{ href: string; label: string; sub: string; icon: React.ElementType }> = [
- { href: "/salary-db/ranking", label: "연봉 순위 TOP 30", sub: "총보상 기준 대기업 랭킹", icon: Trophy },
+ { href: "/salary-db/ranking", label: "연봉 순위 TOP 30", sub: "총보상 기준", icon: Trophy },
  // 상장사 공시 lite 허브 (2026-08-23 신설) — DB 미등재 상장사 공시 연봉 진입로
- { href: "/salary-db/listed", label: "공시기업 공시 연봉", sub: "DART 사업보고서 공시 기반", icon: Factory },
- { href: "/public-institutions", label: "공기업·공공기관 연봉", sub: "공시 기준 확인·실수령 계산", icon: Building2 },
+ { href: "/salary-db/listed", label: "공시기업 공시 연봉", sub: "DART 공시 기준", icon: Factory },
+ { href: "/public-institutions", label: "공기업·공공기관 연봉", sub: "공시 기준·실수령", icon: Building2 },
  { href: "/job", label: "직업별 연봉", sub: "직무 평균·신입 초봉", icon: Briefcase },
  { href: "/industry", label: "산업별 연봉", sub: "업종 순위·동종사", icon: Factory },
  { href: "/region", label: "지역별 연봉", sub: "17개 시도 분포", icon: MapPin },
- { href: "/salary-db/compare/naver-vs-kakao", label: "회사 비교", sub: "네이버 vs 카카오 정밀 비교", icon: TrendingUp },
+ { href: "/salary-db/compare/naver-vs-kakao", label: "회사 비교", sub: "네이버 vs 카카오", icon: TrendingUp },
  // 유입 #2(회사 검색) → 수익 #3(홈 계산기)로 가는 유일한 상단 동선
- { href: "/", label: "연봉 실수령액 계산기", sub: "세금·4대보험 즉시 계산", icon: Calculator },
+ { href: "/", label: "연봉 실수령액 계산기", sub: "세금·4대보험 계산", icon: Calculator },
 ];
 
 // 검색 0건 dead-end 방지 — 인기 회사 바로가기 (id는 companyRepository 실존 확인)
@@ -301,7 +301,8 @@ export default function SalaryDbClient({
  </p>
 
  <div className="space-y-2.5">
- <div className="flex justify-between items-center text-sm">
+ {/* 가장 좁은 휴대폰과 3열이 막 시작되는 폭에서는 "1억 8,000만~2억 8,000만원"이 두 줄로 접혀 아래 광고가 최대 492px 내려갔다 — 그 폭만 글자를 줄인다(전 폭 실측) */}
+ <div className="flex justify-between items-center text-sm max-[359px]:text-xs lg:max-xl:text-[13px]">
  <span className="text-muted-foreground flex items-center gap-1">
  <Users className="w-4 h-4" /> 신입 → 시니어
  </span>
@@ -318,7 +319,9 @@ export default function SalaryDbClient({
  </span>
  </div>
  <div className="flex justify-between items-center text-sm">
- <span className="text-muted-foreground">📅 주 실근무</span>
+ <span className="text-muted-foreground flex items-center gap-1">
+ <CalendarDays className="w-4 h-4" /> 주 실근무
+ </span>
  <span className="font-bold text-foreground tabular-nums">
  {company.weeklyHoursReal}h
  </span>

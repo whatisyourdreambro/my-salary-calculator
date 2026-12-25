@@ -1,8 +1,8 @@
 // 회사→직업 연봉 내부링크 블록(google-clusters-2) 회귀 테스트
-// 1) 배치 게이트: CompanyRelatedJobs 는 salary-db/layout.tsx 에서 PageFooterAds 뒤에만,
+// 1) 배치 게이트: CompanyRelatedJobs 는 salary-db/layout.tsx 의 {below}(병렬 라우트 @below) 자리 = PageFooterAds 뒤에만,
 //    page.tsx 두 곳에는 부재(광고 위 UI 삽입 금지 2026-08-16 규칙)
-// 2) 클라 번들 안전: 컴포넌트가 dartLite/dartDisclosed 를 import 하지 않음
-// 3) 직렬화 크기: props 맵 JSON 25KB 미만
+// 2) 서버 컴포넌트: 회사 맵·DART 자료가 브라우저로 가지 않는다(2026-12-25 WP-09)
+// 3) 한 쪽의 몫(직업 링크) 크기
 // 4) 매핑 정합: 직업 slug 전부 jobsData 존재, 허브당 최대 4건, pathname 해석
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -20,11 +20,15 @@ describe("CompanyRelatedJobs 배치 게이트 (광고 아래)", () => {
   it("salary-db/layout.tsx 에서 PageFooterAds 뒤에 렌더된다", () => {
     const src = read("src/app/salary-db/layout.tsx");
     const adIdx = src.indexOf("<PageFooterAds");
-    const jobsIdx = src.indexOf("<CompanyRelatedJobs");
+    const jobsIdx = src.lastIndexOf("{below}");
     expect(adIdx).toBeGreaterThan(-1);
     expect(jobsIdx).toBeGreaterThan(adIdx);
     // 광고 유닛 다음 줄들에 다른 광고가 끼어들지 않았는지(순서 유지)
     expect(src.lastIndexOf("<PageFooterAds")).toBe(adIdx);
+    // {below} 에 들어가는 두 블록의 순서: 직업 링크 → 비교·성과급
+    const blocks = read("src/components/CompanyBelowAdsBlocks.tsx");
+    expect(blocks.match(/<CompanyRelatedJobs /g)).toHaveLength(1);
+    expect(blocks.indexOf("<CompanyNextSteps ")).toBeGreaterThan(blocks.indexOf("<CompanyRelatedJobs "));
   });
 
   it("page.tsx 두 곳(회사·상장 lite)에는 부재", () => {
@@ -36,33 +40,28 @@ describe("CompanyRelatedJobs 배치 게이트 (광고 아래)", () => {
     }
   });
 
-  it("클라 컴포넌트·순수 맵 모듈은 dartLite/dartDisclosed/CompanyRepository 를 import 하지 않는다", () => {
+  it("서버 컴포넌트이고, layout 과 화면 컴포넌트는 회사 자료를 import 하지 않는다", () => {
     const comp = read("src/components/CompanyRelatedJobs.tsx");
-    expect(comp.startsWith('"use client"')).toBe(true);
     expect(comp).toContain('data-msy-module="job-related"');
-    // 컴포넌트가 companyJobsMap 을 런타임 import 하므로 두 파일 모두 서버 전용 모듈 비참조여야 한다
-    const SERVER_ONLY = [
-      /from\s+["']@\/lib\/salary-data\/dartLite["']/,
-      /from\s+["']@\/data\/dart\/dartDisclosed["']/,
-      /from\s+["']@\/lib\/salary-data\/CompanyRepository["']/,
-      /from\s+["']@\/data\/companies(\/index)?["']/,
-    ];
-    for (const src of [comp, read("src/lib/companyJobsMap.ts")]) {
-      for (const re of SERVER_ONLY) expect(src).not.toMatch(re);
+    for (const file of ["src/components/CompanyRelatedJobs.tsx", "src/components/CompanyNextSteps.tsx", "src/components/CompanyBelowAdsBlocks.tsx"]) {
+      expect(read(file), file).not.toMatch(/^["']use client["']/m);
     }
-    // 서버 입력(dartLite)은 layout(서버 컴포넌트)에서만 주입
-    const layout = read("src/app/salary-db/layout.tsx");
-    expect(layout).toMatch(/buildCompanyJobsMap\(companyRepository\.getAll\(\),\s*listedCohort\)/);
+    const DATA = /from\s+["']@\/(?:lib\/salary-data|data\/dart|data\/companies|lib\/companyNextStepsMap|lib\/companyJobsMap)/;
+    for (const file of ["src/components/CompanyRelatedJobs.tsx", "src/lib/companyJobsMap.ts", "src/app/salary-db/layout.tsx"]) {
+      expect(read(file), file).not.toMatch(DATA);
+    }
+    expect(read("src/components/CompanyBelowAdsBlocks.tsx")).toMatch(/buildCompanyJobsMap\(companyRepository\.getAll\(\),\s*listedCohort\)/);
   });
 });
 
 describe("companyJobsMap", () => {
-  // layout 과 동일 입력 — 실제 props 크기를 측정
+  // CompanyBelowAdsBlocks 와 같은 입력
   const map = buildCompanyJobsMap(companyRepository.getAll(), listedCohort);
 
-  it("직렬화 크기 25KB 미만 (클라 props 예산)", () => {
-    const bytes = Buffer.byteLength(JSON.stringify(map), "utf8");
-    expect(bytes).toBeLessThan(25_000);
+  it("한 쪽에 실리는 직업 링크는 1KB 미만", () => {
+    for (const { id, name, jobs } of map) {
+      expect(Buffer.byteLength(JSON.stringify({ id, name, jobs }), "utf8"), id).toBeLessThan(1_000);
+    }
   });
 
   it("허브 직업 링크는 jobsData 실재 slug, 허브당 최대 4건, 허브 id 는 industriesData", () => {

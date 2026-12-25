@@ -132,8 +132,9 @@ export default function CompanyRankingPage() {
       <div className="page-width max-w-3xl">
         {/* 면책·출처 고지 — 실명 기업 순위이므로 추정/참고용임을 표 이전에 명확히 */}
         <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[13px] leading-relaxed text-amber-900">
-          <strong className="font-bold">⚠️ 안내</strong> · 본 순위는 공개된 정보와 업계
-          통념을 바탕으로 한 <strong>추정치</strong>이며, 각 기업의 공식 발표 자료가
+          {/* '추정치'의 굵은 글씨를 뺐다 — 웹 글꼴이 도착할 때 그 낱말만 줄 사이를 건너뛰어 화면 밀림(CLS)이 0.29 까지 커졌다(2026-12-25) */}
+          <strong className="font-bold">⚠️ 안내</strong> · 순위는 공개된 정보와 업계
+          통념을 바탕으로 한 추정치이며, 각 기업의 공식 발표 자료가
           아닙니다. 특정 기업의 실제 연봉·처우를 보장하거나 평가하기 위한 것이 아니며,
           오로지 참고용입니다. 정정이 필요한 정보가 있다면 사이트 문의를 통해 알려주세요.
         </div>
@@ -145,8 +146,8 @@ export default function CompanyRankingPage() {
         {/* 설명 본문 — 랭킹 기준 명시 (E-E-A-T) */}
         <article className="mb-10">
           <p className="text-[15px] leading-[1.8] text-muted-blue font-medium">
-            아래 순위는 각 기업의 <strong className="text-navy">시니어(과장·차장급)</strong>
-            직급 기준 총보상을 비교한 것입니다. 총보상은 계약 기본급에 평균적으로 지급되는
+            아래 순위는 각 기업의 <strong className="text-navy">시니어(과장·차장급)</strong>{" "}
+            기준 총보상을 비교한 것입니다. 총보상은 계약 기본급에 평균적으로 지급되는
             성과급(인센티브)을 더한 추정치이며, 스톡옵션·RSU·사이닝 보너스 등 일회성 보상은
             포함하지 않았습니다. 실제 연봉은 개인 성과, 입사 연차, 협상 결과에 따라 달라질 수
             있으니 참고용으로 활용하세요.
@@ -158,10 +159,10 @@ export default function CompanyRankingPage() {
           <table className="w-full text-left">
             <thead>
               <tr className="border-b border-canvas-200 bg-canvas/60 text-xs font-bold text-faint-blue uppercase tracking-wide">
-                <th className="py-3.5 px-4 w-12 text-center">순위</th>
+                <th className="py-3.5 px-2 sm:px-4 w-12 text-center">순위</th>
                 <th className="py-3.5 px-2">회사</th>
                 <th className="py-3.5 px-2 text-right hidden sm:table-cell">기본급</th>
-                <th className="py-3.5 px-4 text-right">총보상</th>
+                <th className="py-3.5 pl-2 pr-3 sm:px-4 text-right">총보상</th>
               </tr>
             </thead>
             <tbody>
@@ -170,7 +171,7 @@ export default function CompanyRankingPage() {
                   key={c.id}
                   className="border-b border-canvas-100 last:border-0 hover:bg-canvas/50 transition-colors"
                 >
-                  <td className="py-3.5 px-4 text-center font-black text-navy tabular-nums">
+                  <td className="py-3.5 px-2 sm:px-4 text-center font-black text-navy tabular-nums">
                     {i < 3 ? (
                       <span className="text-lg">
                         {["🥇", "🥈", "🥉"][i]}
@@ -193,13 +194,13 @@ export default function CompanyRankingPage() {
                           {RANK_INDUSTRY_KO[c.industry] ?? industryLabelKo(c.industry)} · {displayTierBadge(c) ?? tierLabel[c.tier] ?? c.tier}
                         </span>
                       </span>
-                      <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <ArrowRight className="hidden sm:block w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                     </Link>
                   </td>
                   <td className="py-3.5 px-2 text-right text-muted-blue font-medium tabular-nums hidden sm:table-cell">
                     {manwon(c.base)}
                   </td>
-                  <td className="py-3.5 px-4 text-right font-black text-electric tabular-nums">
+                  <td className="whitespace-nowrap py-3.5 pl-2 pr-3 sm:px-4 text-right font-black text-electric tabular-nums">
                     {manwon(c.total)}
                   </td>
                 </tr>

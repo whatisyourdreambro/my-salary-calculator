@@ -39,11 +39,11 @@ describe("/health-insurance-fee-2026 — 건강검진 카드는 마지막 광고
 });
 
 describe("가이드 보강 2항목 (LT-05 A (h)(g)) — PageFooterAds 아래, 링크 1줄씩", () => {
-  it("guides/layout.tsx 는 GuideSupplement 를 PageFooterAds 뒤에 둔다", () => {
+  it("guides/layout.tsx 는 보강 자리({below} = @below 의 GuideSupplement)를 PageFooterAds 뒤에 둔다", () => {
     const layout = read("src/app/guides/layout.tsx");
     const ads = layout.indexOf("<PageFooterAds");
     expect(ads).toBeGreaterThan(0);
-    expect(layout.indexOf("<GuideSupplement")).toBeGreaterThan(ads);
+    expect(layout.lastIndexOf("{below}")).toBeGreaterThan(ads);
   });
 
   it.each([
@@ -53,7 +53,7 @@ describe("가이드 보강 2항목 (LT-05 A (h)(g)) — PageFooterAds 아래, �
     const html = guideSupplements[slug];
     expect(html, slug).toBeDefined();
     expect(html).toContain(`<a href="${href}">${label}</a>`);
-    // 링크 1줄 — 모든 가이드 RSC 에 실리는 맵이라 짧게(guidesLayoutPayload), 본문 FAQ·표·H2 패턴 없음
+    // 링크 1줄 — 짧게, 본문 FAQ·표·H2 패턴 없음
     expect(Buffer.byteLength(html)).toBeLessThan(400);
     expect(html).not.toMatch(/<h2|<table|<li/);
     expect(urlLedger).toContain(`"${href}"`);

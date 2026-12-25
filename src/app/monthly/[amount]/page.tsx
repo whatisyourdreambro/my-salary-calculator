@@ -241,7 +241,7 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
             큽니다. 본인 회사의 상여 비율(기본급 대비 연간 %)로 확인하세요.
           </p>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full text-sm max-sm:[&_td]:px-2 max-sm:[&_td]:text-sm max-sm:[&_th]:px-2">
               <thead>
                 <tr className="border-b border-canvas-200 text-left text-faint-blue">
                   <th className="py-2 pr-4">상여 비율</th>
@@ -260,14 +260,14 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
                       {/* (B14 2026-09-25) 이 셀의 연봉은 억 표기로 바꾸지 않는다 — 폰트 실측(320~460px 1px 간격)에서
                           연봉 1억 이상 월급대의 371~379px·450~460px 폭에서 행마다 한 줄씩 늘어
                           아래 Display2Ad 를 최대 120px 밀었다. 본문 표는 제목·설명·FAQ 게이트 대상 밖. */}
-                      <td className="py-2.5 pr-4 tabular-nums">
+                      <td className="whitespace-nowrap py-2.5 pr-4 tabular-nums">
                         약 {fmtManwon(s.annual)}만원
                       </td>
                       <td className="py-2.5">
                         {href ? (
                           <Link
                             href={href}
-                            className="inline-flex items-center gap-1 text-primary font-bold hover:underline"
+                            className="inline-flex items-center gap-1 break-keep text-primary font-bold hover:underline"
                           >
                             실수령 보기 <ChevronRight className="w-3.5 h-3.5" />
                           </Link>
@@ -295,22 +295,23 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
           <h2 className="text-xl font-black text-navy mb-4">
             시급·주급으로 환산하면?
           </h2>
-          <div className="grid grid-cols-3 gap-3 text-center mb-5">
-            <div className="p-4 bg-canvas-50 rounded-xl">
+          {/* 금액이 두 줄로 갈라지지 않게(114,83/3원) 휴대폰에서는 칸 여백·글자를 줄인다 — 종전 두 줄보다 낮다 */}
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center mb-5">
+            <div className="px-0.5 py-4 sm:px-4 bg-canvas-50 rounded-xl">
               <p className="text-xs text-faint-blue mb-1">시급 (209시간)</p>
-              <p className="font-black text-navy tabular-nums">
+              <p className="whitespace-nowrap text-xs min-[360px]:text-[13px] min-[400px]:text-sm sm:text-base font-black text-navy tabular-nums">
                 {hourly.toLocaleString("ko-KR")}원
               </p>
             </div>
-            <div className="p-4 bg-canvas-50 rounded-xl">
+            <div className="px-0.5 py-4 sm:px-4 bg-canvas-50 rounded-xl">
               <p className="text-xs text-faint-blue mb-1">일급 (8시간)</p>
-              <p className="font-black text-navy tabular-nums">
+              <p className="whitespace-nowrap text-xs min-[360px]:text-[13px] min-[400px]:text-sm sm:text-base font-black text-navy tabular-nums">
                 {daily.toLocaleString("ko-KR")}원
               </p>
             </div>
-            <div className="p-4 bg-canvas-50 rounded-xl">
+            <div className="px-0.5 py-4 sm:px-4 bg-canvas-50 rounded-xl">
               <p className="text-xs text-faint-blue mb-1">주급 (40시간)</p>
-              <p className="font-black text-navy tabular-nums">
+              <p className="whitespace-nowrap text-xs min-[360px]:text-[13px] min-[400px]:text-sm sm:text-base font-black text-navy tabular-nums">
                 {weekly.toLocaleString("ko-KR")}원
               </p>
             </div>

@@ -28,8 +28,9 @@ function withStage(change, fn) {
     writeFileSync(path.join(dir, 'wrangler.qa.jsonc'), configText);
     // Synthetic marker only; no generated production code is executed.
     const source = new URL('cloudflare/worker-entry.mjs', root);
-    writeFileSync(path.join(stage, 'moneysalary-qa-build.json'), JSON.stringify({ adsDisabled: true, configHash: digest(configText), workerHash: digest(readFileSync(source)) }));
-    return fn(dir, stage);
+    const marker = { adsDisabled: true, configHash: digest(configText), workerHash: digest(readFileSync(source)) };
+    writeFileSync(path.join(stage, 'moneysalary-qa-build.json'), JSON.stringify(marker));
+    return fn(dir, stage, marker);
   } finally {
     assert.equal(path.dirname(path.resolve(dir)), path.resolve(tmpdir()));
     assert.ok(path.basename(dir).startsWith('msy-body-smoke-test-'));
@@ -53,6 +54,29 @@ test('stage verification rejects remote bindings, vars, routes and environment f
   withStage(undefined, (dir, stage) => {
     writeFileSync(path.join(stage, 'cloudflare/request-body-limit.mjs'), '// modified');
     assert.throws(() => verifyIsolatedStage(dir), /Rebuild QA/);
+  });
+});
+
+test('stage verification rejects a build with ads, a public address, another entry or files changed after the build', () => {
+  for (const change of [config => { config.workers_dev = true; }, config => { config.preview_urls = true; }, config => { config.main = '.open-next/worker.js'; },
+    config => { config.assets.directory = 'public'; }])
+    withStage(change, dir => assert.throws(() => verifyIsolatedStage(dir), { code: 'ERR_ASSERTION' }, String(change)));
+  const rewrite = (stage, marker) => writeFileSync(path.join(stage, 'moneysalary-qa-build.json'), JSON.stringify(marker));
+  withStage(undefined, (dir, stage, marker) => {
+    rewrite(stage, { ...marker, adsDisabled: false });
+    assert.throws(() => verifyIsolatedStage(dir), /ads disabled/);
+    rewrite(stage, { ...marker, configHash: digest('other') });
+    assert.throws(() => verifyIsolatedStage(dir), /Stage config changed/);
+    rewrite(stage, { ...marker, workerHash: digest('other') });
+    assert.throws(() => verifyIsolatedStage(dir), /Stage wrapper changed/);
+    rewrite(stage, marker);
+    assert.ok(verifyIsolatedStage(dir));
+    writeFileSync(path.join(dir, 'wrangler.qa.jsonc'), '{}');
+    assert.throws(() => verifyIsolatedStage(dir), /checked QA configuration/);
+  });
+  withStage(undefined, (dir, stage) => {
+    rmSync(path.join(stage, '.moneysalary-qa-stage'));
+    assert.throws(() => verifyIsolatedStage(dir), /Missing owned QA stage/);
   });
 });
 
@@ -101,5 +125,11 @@ test('scenario validation checks private errors and stops on redirect or acciden
     } };
   assert.equal((await runBodySmoke(options)).length, smokeCases().length);
   assert.deepEqual(events.slice(0, 2), ['stage', 'server']);
+  // One fault at a time in an otherwise correct reply.
+  for (const fault of [reply => { reply.headers['cache-control'] = 'public, max-age=60'; }, reply => { delete reply.headers['x-content-type-options']; },
+    reply => { reply.body = reply.body.replace('"ok":false', '"ok":true'); }, reply => { reply.body = reply.body.replace('PAYLOAD_TOO_LARGE', 'INVALID_ORIGIN'); }])
+    await assert.rejects(runBodySmoke({ ...options, sendPost: async (port, scenario) => {
+      const reply = await options.sendPost(port, scenario); fault(reply); return reply;
+    } }), { code: 'ERR_ASSERTION' }, String(fault));
   for (const status of [200, 201, 302]) await assert.rejects(runBodySmoke({ ...options, sendPost: async () => ({ status, headers: {} }) }), /unexpected status/);
 });

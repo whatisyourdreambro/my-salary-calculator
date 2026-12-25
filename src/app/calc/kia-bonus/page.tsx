@@ -131,17 +131,16 @@ export default function KiaBonusPage() {
               2026 임단협 타결안(8/28 가결·6년 연속 무분규) + 2025 합의 비교
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              기아 성과급 계산기 <span className="text-primary">2026</span>
+              기아 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              2026 임단협 타결안 기준 본인 기본급만 입력하면{" "}
-              <strong>성과금·격려금 400% + 정액 1,270만 + 자사주 47주 + 특별 포인트 50만</strong>{" "}
-              합산 세전·세후 실수령액이 즉시 계산됩니다.
+              2026 임단협 타결안 기준 본인 기본급만 입력하면 성과금·격려금 400% + 정액 1,270만 + 자사주 47주 + 특별 포인트 50만 합산 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <KiaBonusClient />
@@ -213,7 +212,7 @@ export default function KiaBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   2026 임단협 타결안(8/28 가결)·2025 합의안 공개 보도 기반 추정.
                   실제 지급은 직군·근속·평가에 따라 차이 가능, 지급 시기·세부 배분은 회사 공지 확인.

@@ -138,17 +138,16 @@ export default function KepcoBonusPage() {
               2025년도 경영평가 A등급 · 2년 연속 A (2026-06 발표)
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              한국전력 성과급 계산기 <span className="text-primary">2026</span>
+              한국전력 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              공공기관 경영평가 등급 기준 본인 월 기본급만 입력하면{" "}
-              <strong>A등급 = 월 기본급의 200% 상당</strong> 경평 성과급의
-              세전·세후 실수령액이 즉시 계산됩니다.
+              공공기관 경영평가 등급 기준 본인 월 기본급만 입력하면 A등급 = 월 기본급의 200% 상당 경평 성과급의 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <KepcoBonusClient />
@@ -268,7 +267,7 @@ export default function KepcoBonusPage() {
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
                 <strong className="block mb-1 text-amber-900">
-                  ⚠️ 추정 시뮬레이터입니다
+                  추정 시뮬레이터입니다
                 </strong>
                 <span className="text-amber-800">
                   공개 언론 보도(경영평가 등급·등급별 지급률) 기반 추정이며 회사·정부

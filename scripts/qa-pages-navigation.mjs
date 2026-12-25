@@ -184,6 +184,65 @@ export async function main() {
       assert.equal(await page.locator('header[lang]').getAttribute('lang'), 'ko');
       return { roundTrip: ['/guides', '/en/guides', '/en', '/'], preservesDocument: true };
     });
+    // guides·salary-db 의 병렬 라우트 @below: 화면 안에서 옮겨 다녀도 광고 아래 블록이 그 쪽을 새로 연 문서와 같아야 한다.
+    // 짝이 되는 @below 쪽이 빠지면 앞 쪽의 보강·직업 링크가 그대로 남는다(여기서 잡는다).
+    const BELOW = ['guide-supplement', 'job-related', 'company-after-ads'];
+    const belowBlocks = root => page.evaluate(({ html, names }) => {
+      const doc = html === null ? document : new DOMParser().parseFromString(html, 'text/html');
+      return [...doc.querySelectorAll('[data-msy-module]')].filter(node => names.includes(node.dataset.msyModule))
+        .map(node => ({ module: node.dataset.msyModule, html: node.innerHTML.replace(/<!--[\s\S]*?-->/g, '') }));
+    }, { html: root, names: BELOW });
+    async function assertBelow(pathname, modules) {
+      const response = await fetchQaDocument(base + pathname, base, { signal: AbortSignal.timeout(15000) });
+      assert.equal(response.status, 200, pathname);
+      const expected = await belowBlocks(await response.text());
+      assert.deepEqual(expected.map(block => block.module), modules, `Blocks in the document of ${pathname}`);
+      assert.deepEqual(await belowBlocks(null), expected, `Blocks after in-page navigation to ${pathname}`);
+      await assertAdFree(page);
+    }
+    async function followWithinPage(steps) {
+      const visited = [];
+      for (const [index, [pathname, modules]] of steps.entries()) {
+        const documentsBefore = report.documentRequests.length;
+        if (index === 0) await open(page, pathname);
+        else if (pathname === 'back') await page.goBack({ waitUntil: 'commit' });
+        else {
+          // 그 쪽에 링크가 있으면 링크를, 없으면 같은 라우터를 직접 쓴다 — 둘 다 문서를 새로 열지 않는 이동이다.
+          const clicked = await page.evaluate(target => {
+            const link = document.querySelector(`a[href="${target}"]`);
+            if (link) link.click(); else window.next.router.push(target);
+            return Boolean(link);
+          }, pathname);
+          visited.push(`${clicked ? 'link' : 'router'} ${pathname}`);
+        }
+        const target = pathname === 'back' ? steps[index - 2][0] : pathname;
+        await page.waitForURL(url => url.pathname === target);
+        await page.waitForLoadState('networkidle');
+        if (index > 0) assert.equal(report.documentRequests.length, documentsBefore, `No full document load: ${target}`);
+        await assertBelow(target, modules);
+      }
+      return visited;
+    }
+    await check('guide supplements follow in-page navigation', async () => ({ visited: await followWithinPage([
+      ['/guides/nurse-salary', ['guide-supplement']],
+      ['/guides', []],
+      ['/guides/salary-negotiation-secret', []],
+      ['/guides/category/salary', []],
+      ['/guides/unemployment-insurance-2026', ['guide-supplement']],
+      ['back', []],
+      ['/guides/nurse-salary', ['guide-supplement']],
+    ]) }));
+    await check('company blocks follow in-page navigation', async () => ({ visited: await followWithinPage([
+      ['/salary-db/samsung-electronics', ['job-related', 'company-after-ads']],
+      ['/salary-db/compare/samsung-display-vs-sk-hynix', ['company-after-ads']],
+      ['/salary-db/listed/000020', ['job-related']],
+      ['/salary-db', []],
+      ['back', ['job-related']],
+      ['/salary-db/naver', ['job-related', 'company-after-ads']],
+      ['/salary-db/ranking', []],
+      ['/salary-db/listed/top-raise', []],
+      ['/salary-db/listed', []],
+    ]) }));
     await check('unknown English route is an English private 404', async () => {
       const response = await open(page, ENGLISH_404, 404);
       assert.equal(response.headers()['cache-control'], 'private, no-store');

@@ -145,17 +145,16 @@ export default function HyundaiMobisBonusPage() {
               2026 임단협 타결 반영 + 주식 11/30 지급
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              현대모비스 성과급 계산기 <span className="text-primary">2026</span>
+              현대모비스 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              임단협 타결 기준 본인 기본급만 입력하면{" "}
-              <strong>성과금 400% + 격려금 1,320만 + 주식 8주 + 포인트 50만</strong>{" "}
-              합산 세전·세후 실수령액이 즉시 계산됩니다.
+              임단협 타결 기준 본인 기본급만 입력하면 성과금 400% + 격려금 1,320만 + 주식 8주 + 포인트 50만 합산 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <HyundaiMobisBonusClient />
@@ -287,7 +286,7 @@ export default function HyundaiMobisBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   2026년 임단협 타결 보도·DART 공시 + 2025년 10월 타결 공개 보도 기반 추정.
                   실제 지급은 직군·근속·평가에 따라 차이 가능하며, 주식 평가액은 지급

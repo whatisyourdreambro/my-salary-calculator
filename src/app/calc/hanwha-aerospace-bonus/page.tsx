@@ -130,19 +130,16 @@ export default function HanwhaAerospaceBonusPage() {
               2026년 2월 지급 — 사업부 최대 725% + 정액 400만원
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              한화에어로스페이스 성과급 계산기 <span className="text-primary">2026</span>
+              한화에어로스페이스 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              소속 사업부와 본인 월 기본급만 입력하면{" "}
-              <strong>
-                사업부별 차등 지급률 (지상방산 725% ~ 항공 494.8%) + 정액 인센티브 400만원
-              </strong>{" "}
-              합산 세전·세후 실수령액이 즉시 계산됩니다.
+              소속 사업부와 본인 월 기본급만 입력하면 사업부별 차등 지급률 (지상방산 725% ~ 항공 494.8%) + 정액 인센티브 400만원 합산 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <HanwhaAerospaceBonusClient />
@@ -262,7 +259,7 @@ export default function HanwhaAerospaceBonusPage() {
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
                 <strong className="block mb-1 text-amber-900">
-                  ⚠️ 추정 시뮬레이터입니다
+                  추정 시뮬레이터입니다
                 </strong>
                 <span className="text-amber-800">
                   언론 보도(한국경제TV 단독·알파경제 2026-02-13, 뉴스1·파이낸셜뉴스

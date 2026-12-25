@@ -129,17 +129,16 @@ export default function KakaoBonusPage() {
               2026-04 자사주 237억 · 3,540명 RSU 지급
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              카카오 성과급·RSU 계산기 <span className="text-primary">2026</span>
+              카카오 성과급·RSU 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              카카오는 정기 PI(10~40%) + 자사주 RSU + 2026 격려금 300만 구조.
-              본인 연봉·평가·RSU 주식 수만 입력하면 가득 시점{" "}
-              <strong>세전·세후 실수령액</strong>이 즉시 계산됩니다.
+              카카오는 정기 PI(10~40%) + 자사주 RSU + 2026 격려금 300만 구조. 본인 연봉·평가·RSU 주식 수만 입력하면 가득 시점 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <KakaoBonusClient />
@@ -205,7 +204,7 @@ export default function KakaoBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   2026 카카오 자사주 공시 + 보도 기반 추정. RSU 부여는 직급·평가에
                   따라 편차 큼. 정확한 본인 케이스는 사내 시스템 확인.

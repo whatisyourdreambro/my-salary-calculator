@@ -204,8 +204,8 @@ export default function MinimumWage2027Page() {
             심의 초반 최초 요구안은 노동계 12,000원(16.3% 인상) vs 경영계
             동결(10,320원)로 출발한 것으로 보도됐습니다. 이후 공익위원이 심의촉진구간
             10,600~10,860원을 제시했고, 공익 권고안 10,720원은 채택되지 않은 채 노사
-            최종안 표결로 결정된 것으로 전해집니다. 한편 이번 심의에서 도급제(플랫폼·
-            특수고용 종사자) 적용 확대와 업종별 구분적용 안건은 모두 부결된 것으로
+            최종안 표결로 결정된 것으로 전해집니다. 한편 이번 심의에서 도급제(플랫폼·특수고용
+            종사자) 적용 확대와 업종별 구분적용 안건은 모두 부결된 것으로
             보도됐습니다.
           </p>
           <p className="text-sm leading-7 text-muted-blue mt-4">
@@ -233,7 +233,7 @@ export default function MinimumWage2027Page() {
         {/* 시간 단위 환산표 */}
         <section className="mb-12 p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
           <h2 className="text-xl font-black text-navy mb-6 flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-electric" />
+            <TrendingUp className="hidden sm:block w-5 h-5 text-electric" />
             시급 → 월급·연봉 환산 (209시간 기준, 주휴수당 포함)
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -270,7 +270,7 @@ export default function MinimumWage2027Page() {
         {/* 실수령액 참고표 */}
         <section className="mb-12 p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
           <h2 className="text-xl font-black text-navy mb-2 flex items-center gap-2">
-            <Calculator className="w-5 h-5 text-electric" />
+            <Calculator className="hidden sm:block w-5 h-5 text-electric" />
             월 2,236,300원 세후 실수령액 (참고치)
           </h2>
           <p className="text-sm text-muted-blue mb-6">
@@ -300,7 +300,7 @@ export default function MinimumWage2027Page() {
                 </tr>
                 <tr>
                   <td className="py-3 font-black text-navy">월 실수령액 (참고치)</td>
-                  <td className="py-3 text-right text-lg font-black text-electric">
+                  <td className="whitespace-nowrap py-3 text-right text-lg font-black text-electric">
                     {fmt(net.monthlyNet)}원
                   </td>
                 </tr>

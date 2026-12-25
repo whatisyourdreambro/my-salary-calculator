@@ -1,12 +1,11 @@
 // src/lib/companyNextSteps.ts
 //
-// 회사·비교 페이지 마지막 광고 아래 블록(CompanyNextSteps)의 클라이언트 쪽 절반 — 자료 형식과 주소 → 내용 조회만 있다.
-// 자료를 만드는 쪽은 서버 전용 companyNextStepsMap.ts. ★ 이 파일에 @/data/* 나 회사 자료를 import 하지 말 것
-// (/salary-db/* 900여 쪽의 layout 청크에 회사 자료 전체가 실린다 — companyJobsResolve.ts 와 같은 이유).
+// 회사·비교 페이지 마지막 광고 아래 블록(CompanyNextSteps)의 자료 형식과 주소 → 내용 조회.
+// 자료를 만드는 쪽은 companyNextStepsMap.ts, 고르는 쪽은 CompanyBelowAdsBlocks.tsx(둘 다 서버 전용).
+// ★ 이 파일에 @/data/* 나 회사 자료를 import 하지 말 것 — 화면 컴포넌트가 형식을 가져다 쓴다.
 //
-// 자료 형식: layout 이 넘기는 값은 하위 모든 쪽 HTML 에 한 번씩 실리므로 짧게 적는다.
-//  - 회사 id 는 다시 보내지 않는다. 같은 layout 이 CompanyRelatedJobs 에 이미 넘기는 companyJobsMap 의 회사 순서를
-//    번호로 쓴다(같은 객체를 두 번 넘기면 React 가 두 번째는 참조로만 직렬화한다).
+// 자료 형식(업종마다 짧은 문자열 하나). 2026-12-25 부터는 브라우저로 가지 않는다 — 각 쪽에는 그 쪽의 내용만 실린다.
+//  - 회사 id 는 companyJobsMap 의 회사 순서를 번호로 쓴다.
 //  - 업종마다 문자열 하나: '{공시 업종 순위 id}|{그 업종 이름}|{회사}|{회사}|…' (순위 쪽이 없는 업종은 앞 두 칸이 빈칸)
 //  - 회사 = 번호 2자리 + ('-' 또는 공시 6자리) + 이름. 공시 6자리 = 평균연봉 만원 3 + 근속 0.1년 2('__' = 없음) + 출처 1.
 //    숫자는 모두 36진수.

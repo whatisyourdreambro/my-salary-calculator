@@ -56,7 +56,7 @@ export default function GlossaryCard({ item }: { item: GlossaryItem }) {
           <p className="text-sm text-foreground/90">
             <span className="font-bold text-electric flex items-center gap-2 mb-2">
               <Sparkles className="w-4 h-4" />
-              Honey Tip
+              알아두기
             </span>
             {item.tip}
           </p>

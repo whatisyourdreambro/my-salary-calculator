@@ -130,18 +130,16 @@ export default function GsCaltexBonusPage() {
               2026년 초 지급분 반영 · 기본연봉의 25%
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              GS칼텍스 성과급 계산기 <span className="text-primary">2026</span>
+              GS칼텍스 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              본인 기본연봉만 입력하면{" "}
-              <strong>기본연봉의 25% (2025 실적분, 기본급 500% 환산)</strong>를
-              포함한 최근 4개년 지급 실적 시나리오별 세전·세후 실수령액이 즉시
-              계산됩니다. 기본급 % ↔ 연봉 % 환산(×20)도 자동입니다.
+              본인 기본연봉만 입력하면 기본연봉의 25% (2025 실적분, 기본급 500% 환산)를 포함한 최근 4개년 지급 실적 시나리오별 세전·세후 실수령액이 즉시 계산됩니다. 기본급 % ↔ 연봉 % 환산(×20)도 자동입니다.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <GsCaltexBonusClient />
@@ -230,7 +228,7 @@ export default function GsCaltexBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   공개 언론 보도(SBS Biz 2026-02-22, 디지털타임스 2025-01-21 등)
                   기반 추정 모델이며 회사 공식 자료가 아닙니다. &lsquo;기본연봉&rsquo;

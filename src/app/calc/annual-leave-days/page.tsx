@@ -81,7 +81,8 @@ export default function AnnualLeaveDaysPage() {
               연차 개수 계산기
             </h1>
             <p className="text-lg font-medium text-muted-blue dark:text-canvas-300">
-              입사일 하나로 <strong className="text-electric">입사일 기준 vs 회계연도 기준</strong> 발생 내역 비교
+              {/* 값·굵은 글씨로 글 조각을 나누지 않는다 — 웹 글꼴이 도착할 때 조각이 줄 사이를 건너뛰면 화면 밀림(CLS)이 몇 배로 계산된다(2026-12-25) */}
+              입사일 하나로 입사일 기준 vs 회계연도 기준 발생 내역 비교
             </p>
           </header>
 

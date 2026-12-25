@@ -248,7 +248,7 @@ export default function SocialInsuranceRates2027Page() {
                   <h2 className="text-lg font-black text-navy">{insurance.name}</h2>
                   <p className="text-xs text-faint-blue mt-1">{insurance.purpose}</p>
                 </div>
-                <div className="text-right">
+                <div className="ml-auto text-right">
                   <p className="text-2xl font-black text-electric">{insurance.totalRate}</p>
                   <p className="text-xs text-faint-blue">총 요율</p>
                 </div>
@@ -297,15 +297,15 @@ export default function SocialInsuranceRates2027Page() {
         </div>
 
         {/* 연봉별 시뮬 — 2027 요율 (건보 동결·장기요양 13.90% 확정, 고용은 2026 준용) */}
-        <section className="mb-12 p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
+        <section className="mb-12 p-4 sm:p-8 bg-white rounded-3xl border border-canvas-200">
           <h2 className="text-xl sm:text-2xl font-black text-navy mb-2">
             연봉별 월 4대보험료 시뮬 (2027)
           </h2>
           <p className="text-sm text-faint-blue mb-6">
             본인 부담 기준. &ldquo;2026 대비&rdquo;는 2027 요율 적용으로 늘어나는 월 부담 합계.
           </p>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs sm:text-sm">
+          <div className="overflow-x-auto -mx-2 sm:mx-0">
+            <table className="w-full text-xs sm:text-sm max-sm:whitespace-nowrap max-sm:[&_td]:px-[3px] max-sm:[&_td]:text-xs max-sm:[&_th]:px-[3px] max-sm:[&_th]:text-xs">
               <thead>
                 <tr className="border-b-2 border-canvas-200">
                   <th scope="col" className="py-3 px-2 text-left text-navy font-bold">연봉</th>
@@ -455,13 +455,13 @@ export default function SocialInsuranceRates2027Page() {
             aria-labelledby="pay-changes-2027"
             tabIndex={0}
           >
-            <table className="w-full min-w-[640px] text-xs sm:text-sm">
+            <table className="w-full text-xs sm:min-w-[640px] sm:text-sm max-sm:break-keep max-sm:[&_td]:px-2 max-sm:[&_td]:text-[13px] max-sm:[&_th]:px-2">
               <thead>
                 <tr className="border-b-2 border-canvas-200 text-left text-navy">
                   <th scope="col" className="py-3 px-3 font-bold">항목</th>
                   <th scope="col" className="py-3 px-3 font-bold">2026년</th>
                   <th scope="col" className="py-3 px-3 font-bold">2027년</th>
-                  <th scope="col" className="py-3 px-3 font-bold">적용 시점</th>
+                  <th scope="col" className="hidden py-3 px-3 font-bold sm:table-cell">적용 시점</th>
                 </tr>
               </thead>
               <tbody>
@@ -471,8 +471,12 @@ export default function SocialInsuranceRates2027Page() {
                       <Link href={row.href} className="text-electric hover:underline">{row.item}</Link>
                     </th>
                     <td className="py-3 px-3">{row.before}</td>
-                    <td className="py-3 px-3 font-bold text-navy">{row.after}</td>
-                    <td className="py-3 px-3">{row.from}</td>
+                    <td className="py-3 px-3 font-bold text-navy">
+                      {row.after}
+                      {/* 휴대폰에서는 넷째 열이 화면 밖으로 나가므로 적용 시점을 2027년 값 아래에 적는다 */}
+                      <span className="mt-1 block text-xs font-medium text-muted-blue sm:hidden">{row.from}</span>
+                    </td>
+                    <td className="hidden py-3 px-3 sm:table-cell">{row.from}</td>
                   </tr>
                 ))}
               </tbody>

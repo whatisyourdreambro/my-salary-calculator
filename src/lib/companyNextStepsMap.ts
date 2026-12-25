@@ -1,7 +1,7 @@
 // src/lib/companyNextStepsMap.ts
 //
 // CompanyNextSteps 가 쓰는 짧은 자료를 만드는 서버 전용 절반 (REV-05·REV-12·COMPANY-07·COMPANY-21, 2026-12-25).
-// salary-db/layout.tsx 모듈 스코프에서 한 번만 부른다. 형식 설명은 companyNextSteps.ts 머리 주석.
+// CompanyBelowAdsBlocks.tsx 모듈 스코프에서 한 번만 부른다. 형식 설명은 companyNextSteps.ts 머리 주석.
 // ★ 클라이언트 컴포넌트에서 import 금지 — 회사 자료 전체와 DART 집계를 읽는다.
 import type { CompanyProfile } from "@/types/company";
 import {

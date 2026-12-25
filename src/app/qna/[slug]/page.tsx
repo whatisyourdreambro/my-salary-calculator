@@ -137,7 +137,7 @@ export default async function QnaDetailPage({
  <div className="p-6 bg-canvas-100 dark:bg-canvas-800 rounded-2xl border border-canvas-200 dark:border-canvas-700 mb-8">
  <p className="font-bold text-electric flex items-center gap-2 mb-3">
  <Sparkles className="w-4 h-4" />
- Honey Tip
+ 알아두기
  </p>
  <p className="text-base leading-7 text-muted-blue dark:text-canvas-300">
  {item.answer.tip}

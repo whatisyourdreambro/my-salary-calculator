@@ -175,19 +175,19 @@ export default function IRPPage() {
             </h2>
             <ul className="space-y-1 text-muted-blue leading-relaxed">
               <li>
-                • <strong>총급여 4,000만</strong> + 공제 대상 900만 납입 = 148.5만
+                <strong>총급여 4,000만</strong> + 공제 대상 900만 납입 = 148.5만
               </li>
               <li>
-                • <strong>총급여 5,500만</strong> + 900만 = 148.5만 (16.5%)
+                <strong>총급여 5,500만</strong> + 900만 = 148.5만 (16.5%)
               </li>
               <li>
-                • <strong>총급여 7,000만</strong> + 900만 = 118.8만 (13.2%)
+                <strong>총급여 7,000만</strong> + 900만 = 118.8만 (13.2%)
               </li>
               <li>
-                • <strong>총급여 1억</strong> + 900만 = 118.8만 (13.2%)
+                <strong>총급여 1억</strong> + 900만 = 118.8만 (13.2%)
               </li>
               <li>
-                • 근로소득만 있는 경우의 예시입니다. 실제 적용액·환급액은 해당 연도의 세액과 다른 공제에 따라 달라집니다.
+                근로소득만 있는 경우의 예시입니다. 실제 적용액·환급액은 해당 연도의 세액과 다른 공제에 따라 달라집니다.
               </li>
             </ul>
 

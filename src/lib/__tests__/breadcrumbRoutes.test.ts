@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { isRouteSlotDir } from "../../../scripts/lib/app-route-slots.mjs";
 import { autoBreadcrumbLd, buildBreadcrumbTrail, companyOrganizationLd, organizationLd } from "@/lib/structuredData";
 
 const APP_DIR = path.resolve(__dirname, "../../app");
@@ -15,11 +16,11 @@ const SITE = "https://www.moneysalary.com";
 
 type RouteEntry = { route: string; dir: string };
 
-/** app 디렉터리의 page 라우트 — route group "(x)" 는 경로에서 빼고, _private·api 는 제외 */
+/** app 디렉터리의 page 라우트 — route group "(x)" 는 경로에서 빼고, _private·api·병렬 라우트(@below) 는 제외 */
 function collectRoutes(dir = APP_DIR, segs: string[] = []): RouteEntry[] {
   const out: RouteEntry[] = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (!entry.isDirectory() || entry.name.startsWith("_") || entry.name === "api") continue;
+    if (!entry.isDirectory() || entry.name.startsWith("_") || entry.name === "api" || isRouteSlotDir(entry.name)) continue;
     const next = entry.name.startsWith("(") ? segs : [...segs, entry.name];
     out.push(...collectRoutes(path.join(dir, entry.name), next));
   }

@@ -33,7 +33,7 @@ describe("secondary home calculator activation", () => {
     const activate = vi.fn();
     watchHomeCalculatorActivation(target, "home-loan-calculator", activate);
     expect(observe).toHaveBeenCalledWith(target);
-    expect(construct).toHaveBeenCalledWith({ rootMargin: "800px 0px", threshold: 0 });
+    expect(construct).toHaveBeenCalledWith({ rootMargin: "800px 0px 2800px 0px", threshold: 0 });
     notify(false);
     notify(true, {} as Element);
     expect(activate).not.toHaveBeenCalled();

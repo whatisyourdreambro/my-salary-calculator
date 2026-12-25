@@ -142,6 +142,18 @@ export const YEAR_END_MORE_TOOLS: YearEndStepEntry[] = [
   { href: "/tax-reform-2026", title: "2026 세법개정 총정리", desc: "2027년 귀속부터 달라지는 공제", kind: "guide" },
 ];
 
+/** 항목별 자세한 글 — 허브의 마지막 광고 아래 목록 전용(2026-12-25). 다른 쪽에서 거의 잇지 않던 시즌 글만 모았다. */
+export const YEAR_END_MORE_GUIDES: { href: string; title: string }[] = [
+  { href: "/guides/child-education-deduction-limit-2026", title: "자녀 교육비 — 300만·900만원 한도와 예체능 학원비" },
+  { href: "/guides/donation-tax-credit", title: "기부금 — 공제율과 한도, 못 받은 금액 이월" },
+  { href: "/guides/insurance-100man-limit-2026", title: "보장성 보험료 — 100만원 한도 12%" },
+  { href: "/guides/couple-split-bonus-year-2026", title: "맞벌이 — 성과급 받은 해 몰아주기" },
+  { href: "/guides/dependent-check-before-bonus-2026", title: "부모님 피부양자 — 소득 2,000만원 점검" },
+  { href: "/guides/newlywed-tax-benefits-2026", title: "신혼부부 — 결혼 첫해 세금 혜택" },
+  { href: "/guides/moving-company-bonus-2026", title: "이직한 해 — 전 직장 성과급 합산" },
+  { href: "/guides/isa-maturity-tax-saving-2026", title: "ISA 만기 — 비과세와 연금계좌 이전" },
+];
+
 export interface YearEndReformRow {
   item: string;
   /** 종전(2026년 귀속까지) */

@@ -11,7 +11,8 @@ const manifest = {
     '/share': htmlRoute('share'), '/404': htmlRoute('404', 404), '/en/page-unavailable': htmlRoute('en404', 404), [korean]: htmlRoute('korean') },
   publicAssets: ['/ads.txt', '/b112e39a5933ca97201c83a7c5d7d91e.txt'], notFound: { ko: '/404', en: '/en/page-unavailable' },
   headers: [{ regex: '^/.*$', headers: [{ key: 'Content-Security-Policy', value: "default-src 'self'" }, { key: 'Cache-Control', value: 'public, max-age=0, s-maxage=21600' }] }],
-  redirects: [{ regex: '^/old/([^/]+)$', keys: ['id'], destination: '/new/:id', statusCode: 308 }],
+  redirects: [{ regex: '^/old/([^/]+)$', keys: ['id'], destination: '/new/:id', statusCode: 308 },
+    { regex: '^/fixed-query$', destination: '/guides?q=fixed', permanent: true }],
 };
 
 function fixture(dependencies = {}) {
@@ -53,6 +54,9 @@ test('guide queries and every missing/404 route cannot enter a shared document c
     assert.equal(response.headers.get('Cloudflare-CDN-Cache-Control'), 'no-store', path);
     if (path.includes('q=')) assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, follow');
     else assert.equal(response.status, 404);
+    assert.equal(response.headers.get('CDN-Cache-Control'), 'no-store', path);
+    // The router answers these itself; /404 is the exported page, whose own HTML carries the robots tag.
+    if (!path.includes('q=') && path !== '/404') assert.equal(response.headers.get('X-Robots-Tag'), 'noindex, nofollow', path);
   }
   const english = await f.request('/en/not-a-page');
   assert.match(await english.text(), /en404.body/);
@@ -61,12 +65,16 @@ test('guide queries and every missing/404 route cannot enter a shared document c
 
 test('canonical, config and salary redirects preserve the query without fetching an asset', async () => {
   const f = fixture({ salaryRedirect: path => path === '/salary/123' ? '/salary/100' : null });
-  for (const [path, target] of [['/old/item?x=1', '/new/item?x=1'], ['/salary/123?x=1', '/salary/100?x=1'], ['/guides/?x=1', '/guides?x=1']]) {
+  for (const [path, target] of [['/old/item?x=1', '/new/item?x=1'], ['/salary/123?x=1', '/salary/100?x=1'], ['/guides/?x=1', '/guides?x=1'],
+    // The rule's own query wins over the visitor's value of the same key.
+    ['/fixed-query?q=visitor&x=1', '/guides?q=fixed&x=1']]) {
     const response = await f.request(path);
     assert.equal(response.status, 308); assert.equal(response.headers.get('location'), 'https://www.moneysalary.com' + target);
   }
   const apex = await f.handler.fetch(new Request('https://moneysalary.com/guides?q=x'), f.env);
   assert.equal(apex.status, 301); assert.equal(apex.headers.get('location'), 'https://www.moneysalary.com/guides?q=x');
+  const plain = await f.handler.fetch(new Request('http://moneysalary.com/guides'), f.env);
+  assert.equal(plain.headers.get('location'), 'https://www.moneysalary.com/guides', 'one hop from http apex to https www');
   assert.equal(f.reads.length, 0);
 });
 
@@ -84,7 +92,9 @@ test('private assets, malformed paths, wrong methods and denied agents fail befo
     assert.ok((await f.request(path)).status >= 400, path);
   }
   assert.equal((await f.request('/guides', { method: 'POST', body: 'x' })).status, 405);
-  assert.equal((await f.request('/guides', { headers: { 'User-Agent': 'curl/9' } })).status, 403);
+  for (const agent of ['curl/9', '', 'Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)'])
+    assert.equal((await f.request('/guides', { headers: { 'User-Agent': agent } })).status, 403, agent);
+  assert.equal((await f.request('/guides?q=' + 'x'.repeat(8192))).status, 414);
   assert.equal(f.reads.length, 0);
   assert.equal((await f.request('/guides', { headers: { 'User-Agent': 'Googlebot SemrushBot' } })).status, 200);
   // IndexNow verifiers may use library agents; the public key file stays readable (SEO-05).
@@ -103,10 +113,10 @@ test('private API response policy wins even if the underlying handler provides a
   assert.equal(f.reads.length, 0);
 });
 
-test('all participation responses override public cache policy even on success', async () => {
-  const f = fixture({ dynamic: async request => new URL(request.url).pathname.startsWith('/api/participation/')
+test('contact, feedback and participation responses override public cache policy even on success', async () => {
+  const f = fixture({ dynamic: async request => new URL(request.url).pathname.startsWith('/api/')
     ? Response.json({ ok: true }, { headers: { 'Cache-Control': 'public, max-age=3600' } }) : null });
-  for (const path of ['/api/participation/opinions', '/api/participation/reactions', '/api/participation/summary']) {
+  for (const path of ['/api/contact', '/api/feedback', '/api/participation/opinions', '/api/participation/reactions', '/api/participation/summary']) {
     const response = await f.request(path);
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
@@ -161,4 +171,54 @@ test('request-agent policy stays in sync with the reviewed Next middleware', () 
     const expression = new RegExp(`const ${name} = ([^;]+);`);
     assert.equal(expression.exec(router)?.[1], expression.exec(original)?.[1], name);
   }
+});
+
+test('a production package never answers with the QA header and names its build', async () => {
+  const handler = createPagesHandler({ ...manifest, mode: 'production' });
+  const response = await handler.fetch(new Request('https://www.moneysalary.com/guides', { headers: { 'User-Agent': 'Googlebot/2.1' } }), fixture().env);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('X-MoneySalary-QA'), null);
+  assert.equal(response.headers.get('X-MoneySalary-Build'), 'fixture-build');
+});
+
+test('a cookie response is never cached and internal Next headers are not published', async () => {
+  const f = fixture({ dynamic: async () => new Response('ok', { headers: { 'Set-Cookie': 'id=1', 'Cache-Control': 'public, max-age=3600' } }) });
+  assert.equal((await f.request('/api/other')).headers.get('Cache-Control'), 'private, no-store');
+  const handler = createPagesHandler({ ...manifest, routes: { ...manifest.routes, '/guides': { ...htmlRoute('guides'), headers: { 'x-next-cache-tags': 'internal', 'X-Page': 'kept' } } } });
+  const page = await handler.fetch(new Request('https://qa.invalid/guides', { headers: { 'User-Agent': 'MoneySalary-QA/1.0' } }), f.env);
+  assert.equal(page.headers.get('X-Page'), 'kept');
+  assert.equal(page.headers.get('x-next-cache-tags'), null);
+});
+
+test('a document the assets binding cannot serve is an uncached 503, never an empty or shared 200', async () => {
+  const handler = createPagesHandler(manifest, { share: async () => assert.fail('no template, no personal document') });
+  const env = { ASSETS: { fetch: async () => new Response('missing', { status: 404 }) } };
+  for (const path of ['/guides', '/share/opaque']) {
+    const response = await handler.fetch(new Request('https://qa.invalid' + path, { headers: { 'User-Agent': 'MoneySalary-QA/1.0' } }), env);
+    assert.equal(response.status, 503, path);
+    assert.equal(response.headers.get('Cache-Control'), 'private, no-store', path);
+  }
+});
+
+test('only the exact share-image path reaches the image renderer', async () => {
+  const f = fixture({ og: async () => new Response('PNG', { headers: { 'Content-Type': 'image/png' } }) });
+  const image = await f.request('/api/og?type=salary');
+  assert.equal(image.status, 200); assert.equal(image.headers.get('Content-Type'), 'image/png');
+  assert.equal((await f.request('/api/og/extra')).status, 404);
+  assert.equal((await f.request('/api/og', { method: 'POST', body: 'x' })).status, 405);
+});
+
+test('the public release identity belongs to exactly this production build and is never cached', async () => {
+  const hash = 'b'.repeat(64);
+  const nativeRelease = { schema: 'moneysalary-native-pages-release-v1', schemaVersion: 1, mode: 'production', adsDisabled: false, commit: 'a'.repeat(40),
+    branch: 'codex/pages-production', buildId: 'fixture-build', sourceHash: hash, lockHash: hash, publicConfigHash: hash, sitemapSha256: hash,
+    ci: { runId: 1, jobId: 2 }, approval: { runId: 3, actor: 'whatisyourdreambro' } };
+  assert.throws(() => createPagesHandler({ ...manifest, nativeRelease }), /identity does not match/, 'a QA package');
+  assert.throws(() => createPagesHandler({ ...manifest, mode: 'production', buildId: 'other', nativeRelease }), /identity does not match/, 'another build');
+  const handler = createPagesHandler({ ...manifest, mode: 'production', nativeRelease });
+  const get = path => handler.fetch(new Request('https://www.moneysalary.com' + path), fixture().env);
+  const response = await get('/.well-known/moneysalary-release.json');
+  assert.deepEqual(await response.json(), nativeRelease);
+  assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
+  assert.equal((await get('/.well-known/moneysalary-release.json?x=1')).status, 404);
 });

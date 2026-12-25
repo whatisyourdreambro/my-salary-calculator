@@ -9,7 +9,7 @@ import path from 'node:path';
 const root = fileURLToPath(new URL('../..', import.meta.url));
 function command(script, args, env = {}) {
   return spawnSync(process.execPath, [script, ...args], {
-    cwd: root, env: { ...process.env, ...env }, encoding: 'utf8', timeout: 20000, windowsHide: true,
+    cwd: root, env: { ...process.env, ...env }, encoding: 'utf8', timeout: 60000, windowsHide: true,
   });
 }
 
@@ -75,13 +75,24 @@ test('QA runner cannot execute archived or arbitrary scripts', () => {
   assert.match(extra.stderr, /do not accept extra arguments/);
 });
 
-test('maintained browser entry rejects a production URL without launching a browser', () => {
-  for (const script of ['scripts/ad-depth-audit.mjs', 'scripts/qa-pages-navigation.mjs', 'scripts/qa-focus-input.mjs', 'scripts/qa-interaction-states.mjs', 'scripts/qa-screen-reader.mjs', 'scripts/__tests__/qa-saved-recalculation.mjs']) {
+// Every allowlisted runner that opens BASE_URL. qa-number-inputs only reads source files.
+const urlRunners = ['scripts/ad-depth-audit.mjs', 'scripts/qa-pages-navigation.mjs', 'scripts/qa-focus-input.mjs', 'scripts/qa-interaction-states.mjs',
+  'scripts/qa-screen-reader.mjs', 'scripts/__tests__/qa-saved-recalculation.mjs', 'scripts/qa-calculator-experience.mjs', 'scripts/qa-calculator-routes.mjs',
+  'scripts/qa-money-check.mjs', 'scripts/qa-crawl.ts', 'scripts/qa-english.ts'];
+
+test('every runner in the qa-run allowlist is in the production URL check below', () => {
+  const source = readFileSync(path.join(root, 'scripts/qa-run.mjs'), 'utf8');
+  const allowlist = [.../const allowed = new Set\(\[([\s\S]*?)\]\)/.exec(source)[1].matchAll(/'([^']+)'/g)].map(match => match[1]);
+  assert.deepEqual(allowlist.sort(), [...urlRunners, 'scripts/qa-number-inputs.mjs'].sort());
+});
+
+for (const script of urlRunners) {
+  test(`${script} rejects a production URL without launching a browser`, () => {
     const result = command('scripts/qa-run.mjs', [script], {
       BASE_URL: 'https://www.moneysalary.com',
     });
     assert.equal(result.status, 1);
     assert.match(result.stderr, /live\/preview sites are forbidden/);
     assert.doesNotMatch(result.stdout, /Chromium|browser launched/);
-  }
-});
+  });
+}

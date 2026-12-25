@@ -11,10 +11,10 @@ export const legacyRewrite3: Record<string, string> = {
 <p>연말정산 계산은 한 줄로 요약하면 이렇습니다. <strong>총급여 → (근로소득공제·소득공제 차감) → 과세표준 → 세율 6~45% 적용 → 산출세액 → (세액공제 차감) → 결정세액</strong>. 결정세액이 1년간 원천징수된 기납부세액보다 작으면 그 차액이 환급되고, 크면 추가 납부합니다(지방소득세 10%는 별도로 같은 비율로 정산).</p>
 <table class="w-full text-sm">
 <thead>
-<tr><th>구분</th><th>작동 방식</th><th>대표 항목</th><th>효과</th></tr>
+<tr><th style="min-width:1.9em">구분</th><th>작동 방식</th><th>대표 항목</th><th>효과</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>소득공제</strong></td><td>과세표준(세율을 곱하는 금액)을 줄임</td><td>인적공제, 신용카드, 주택청약저축</td><td>내 한계세율만큼 절세 — 세율이 높을수록 유리</td></tr>
+<tr><td><strong>소득공제</strong></td><td>과세표준(세율을 곱하는 금액) 줄임</td><td>인적공제, 신용카드, 주택청약저축</td><td>내 한계세율만큼 절세 — 세율이 높을수록 유리</td></tr>
 <tr><td><strong>세액공제</strong></td><td>계산된 세금에서 직접 차감</td><td>연금계좌, 월세, 의료비, 교육비, 기부금</td><td>소득 무관하게 정해진 비율로 절세 — 체감이 직접적</td></tr>
 </tbody>
 </table>

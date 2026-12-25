@@ -264,7 +264,7 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                                   <p className="text-base">
                                     <span className="font-bold text-primary mr-2 flex items-center gap-2 mb-2">
                                       <Sparkles className="w-4 h-4" />
-                                      Honey Tip 🍯
+                                      알아두기
                                     </span>
                                     <span className="text-foreground/90 leading-relaxed block">
                                       {item.answer.tip}

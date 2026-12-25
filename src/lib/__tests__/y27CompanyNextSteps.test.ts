@@ -4,8 +4,6 @@ import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-const location = vi.hoisted(() => ({ pathname: "/" }));
-vi.mock("next/navigation", () => ({ usePathname: () => location.pathname }));
 vi.mock("@/components/AppLink", () => ({
   default: ({ children, ...props }: { children: ReactNode }) => createElement("a", props, children),
 }));
@@ -28,10 +26,7 @@ const groups = buildCompanyNextStepsGroups(jobs);
 const compareSlugs = new Set(getComparePairs().map((pair) => pair.slug));
 const at = (pathname: string) => resolveCompanyNextSteps(pathname, jobs, groups);
 
-const render = (pathname: string) => {
-  location.pathname = pathname;
-  return renderToStaticMarkup(createElement(CompanyNextSteps, { jobs, groups }));
-};
+const render = (pathname: string) => renderToStaticMarkup(createElement(CompanyNextSteps, { content: at(pathname) }));
 
 /** 링크가 가리키는 페이지가 실제로 있는지 */
 function linkExists(href: string): boolean {
@@ -43,22 +38,26 @@ function linkExists(href: string): boolean {
 }
 
 describe("위치와 자료", () => {
-  it("layout 의 PageFooterAds·직업 링크 바로 뒤에 한 번만 있고 page.tsx 에는 없다", () => {
+  it("layout 의 PageFooterAds 뒤 {below} 자리에 직업 링크 다음으로 한 번만 있고 page.tsx 에는 없다", () => {
     const layout = code("src/app/salary-db/layout.tsx");
-    const position = layout.indexOf("<CompanyNextSteps ");
-    expect(position).toBeGreaterThan(layout.indexOf("<PageFooterAds"));
-    expect(position).toBeGreaterThan(layout.indexOf("<CompanyRelatedJobs"));
-    expect(layout.match(/<CompanyNextSteps /g)).toHaveLength(1);
+    expect(layout.lastIndexOf("{below}")).toBeGreaterThan(layout.indexOf("<PageFooterAds"));
+    expect(layout.lastIndexOf("{below}")).toBeLessThan(layout.indexOf("<AutoShareSection"));
+    const blocks = code("src/components/CompanyBelowAdsBlocks.tsx");
+    expect(blocks.indexOf("<CompanyNextSteps ")).toBeGreaterThan(blocks.indexOf("<CompanyRelatedJobs "));
+    expect(blocks.match(/<CompanyNextSteps /g)).toHaveLength(1);
     for (const page of ["[id]", "compare/[slug]"]) {
       expect(code(`src/app/salary-db/${page}/page.tsx`)).not.toContain("CompanyNextSteps");
     }
   });
 
-  it("쪽마다 실리는 자료는 10KB 안팎(상한 10,500바이트)", () => {
-    expect(Buffer.byteLength(JSON.stringify(JSON.stringify(groups)), "utf8")).toBeLessThan(10_500);
+  it("한 쪽에 실리는 내용은 1.5KB 미만 — 전체 자료(약 10KB)는 서버에만 있다", () => {
+    const paths = [...companies.map((company) => company.id), ...[...compareSlugs].map((slug) => `compare/${slug}`)];
+    for (const path of paths) {
+      expect(Buffer.byteLength(JSON.stringify(at(`/salary-db/${path}`)), "utf8"), path).toBeLessThan(1_500);
+    }
   });
 
-  it("클라이언트 쪽 두 파일은 회사 자료를 import 하지 않는다", () => {
+  it("화면 컴포넌트와 형식 파일은 회사 자료를 import 하지 않는다", () => {
     for (const file of ["src/components/CompanyNextSteps.tsx", "src/lib/companyNextSteps.ts"]) {
       expect(readFileSync(file, "utf8"), file).not.toMatch(/from "@\/(?:data|lib\/salary-data|lib\/companyNextStepsMap|lib\/companyJobsMap)/);
     }

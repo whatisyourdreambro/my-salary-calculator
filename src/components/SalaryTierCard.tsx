@@ -113,10 +113,11 @@ export default function SalaryTierCard({ annualSalary }: SalaryTierCardProps) {
  </div>
 
  {/* Footer */}
- <div className="relative z-10 border-t border-white/20 pt-6 flex justify-between items-end">
+ <div className="relative z-10 border-t border-white/20 pt-6 flex justify-between items-end gap-2">
  <div>
  <div className="text-white/60 text-[10px] mb-1">세전 연봉</div>
- <div className="text-xl font-bold text-white">{formatManwonKorean(Math.round(annualSalary / 10000))}</div>
+ {/* 320~359px 에서 "1억 8,300만/원"으로 갈라지면 카드가 28px 길어져 아래 광고가 내려간다 — 한 줄 고정 */}
+ <div className="whitespace-nowrap text-lg min-[360px]:text-xl leading-7 font-bold text-white">{formatManwonKorean(Math.round(annualSalary / 10000))}</div>
  </div>
  <div className="text-right">
  <div className="text-[10px] font-bold text-white/80 leading-tight">

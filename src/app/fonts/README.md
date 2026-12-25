@@ -95,6 +95,16 @@ Apple SD Gothic Neo, 맑은 고딕, Noto Sans KR 및 시스템 sans-serif를 한
 맑은 고딕 파일을 복사하거나 재배포하지 않으며 사용자의 기기에 설치된 경우에만 대체 글꼴로 사용합니다.
 원본에 없는 희귀 한글·문자와 네트워크 오류 시에도 같은 대체 목록을 사용합니다.
 
+2026-12-25부터 맑은 고딕(Windows)과 Noto Sans CJK KR(순정 안드로이드·ChromeOS·Linux)은 폭 보정 `@font-face`
+(`globals.css`의 `fallback-faces` 묶음, `MSY Malgun`·`MSY Noto`)를 거쳐 Pretendard와 거의 같은 폭으로 먼저 보입니다.
+두 글꼴은 Pretendard보다 한글 폭이 각각 16%·6% 넓어, 웹 글꼴이 도착할 때 줄 수가 바뀌며 화면이 밀렸습니다.
+`local()`만 사용하므로 추가 다운로드가 없고, 그 글꼴이 없는 기기(삼성 전용 글꼴, 아이폰)는 종전과 같습니다.
+삼성·애플 글꼴은 폭 자료를 확인하지 못해 넣지 않았습니다. 값은 다음 명령으로 다시 만듭니다.
+
+```sh
+python src/app/fonts/build-fallback-faces.py <글꼴 폴더> <대표 화면 글자를 모은 텍스트 파일>
+```
+
 ## 가독성 기준
 
 본문은 16px, 굵기 400, 줄 높이 1.65, 자간 -0.01em을 기본으로 합니다. 가이드 본문은 줄 높이 1.8입니다.

@@ -327,21 +327,21 @@ export default function RetirementPension2026Page() {
  </h2>
  <ul className="space-y-1 text-muted-blue leading-relaxed">
  <li>
- • <strong>DC 운용 미확인</strong> — 현재 선택된 운용상품과 실제 수익률·수수료를 확인하세요.
+ <strong>DC 운용 미확인</strong> — 현재 선택된 운용상품과 실제 수익률·수수료를 확인하세요.
  </li>
  <li>
- • <strong>인출 조건 미확인</strong> — 필요한 자금의 시점·규모와 인출 조건을 확인하세요.
+ <strong>인출 조건 미확인</strong> — 필요한 자금의 시점·규모와 인출 조건을 확인하세요.
  인출 원천별 과세도 함께 확인하세요.
  </li>
  <li>
- • <strong>퇴직 시 수령 방식 단정</strong> — 일시금과 연금 수령의 세금·수수료·수령 시점을 비교하세요.
+ <strong>퇴직 시 수령 방식 단정</strong> — 일시금과 연금 수령의 세금·수수료·수령 시점을 비교하세요.
  </li>
  <li>
- • <strong>IRP 투자한도 오해</strong> — 일반 위험자산 70% 한도와 적격 TDF 예외를 구분.
+ <strong>IRP 투자한도 오해</strong> — 일반 위험자산 70% 한도와 적격 TDF 예외를 구분.
  TDF라는 이름만으로 한도에서 제외되는 것은 아님.
  </li>
  <li>
- • <strong>노후 자금 추정만으로 판단</strong> — 본인의 예상 연금액·보유 자산을 확인하고
+ <strong>노후 자금 추정만으로 판단</strong> — 본인의 예상 연금액·보유 자산을 확인하고
  예상 생활비와 비교하세요.
  </li>
  </ul>

@@ -40,7 +40,7 @@ export const metadata: Metadata = buildPageMetadata({
 const tableHeaders = [
   { key: "preTax", label: "연봉" },
   { key: "monthlyNet", label: "2026 예상 월 실수령" },
-  { key: "changeValue", label: "보험 조건 비교 (2025比)" },
+  { key: "changeValue", label: "2025년 대비" },
   { key: "totalDeduction", label: "공제총액" },
   { key: "pension", label: "국민연금" },
   { key: "health", label: "건강보험·장기요양" },
@@ -131,8 +131,7 @@ function AnnualTable() {
         {/* SEO 텍스트 콘텐츠 — 체류시간 + 검색엔진 */}
         <section className="mt-12 mb-8 max-w-4xl mx-auto">
           <div
-            className="rounded-2xl p-8"
-            style={{ backgroundColor: "#FFFFFF", border: "1.5px solid #DDE4EC" }}
+            className="rounded-2xl border-[1.5px] border-canvas-200 bg-white p-8"
           >
             <h2 className="text-2xl font-black text-navy mb-4">
               2026년 연봉 실수령액이란?

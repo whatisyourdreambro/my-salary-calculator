@@ -340,7 +340,7 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  <span className="font-bold">목록으로 돌아가기</span>
  </Link>
 
- <div className="flex items-center gap-4">
+ <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
  <span className="text-sm font-medium text-muted-foreground">유익하셨나요? 공유하기</span>
  <ShareButtons
  title={guide.title}

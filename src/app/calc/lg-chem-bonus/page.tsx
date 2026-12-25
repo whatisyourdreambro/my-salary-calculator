@@ -123,16 +123,16 @@ export default function LgChemBonusPage() {
               2022 석유화학 850% / 첨단소재·생명과학 600% 사례
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              LG화학 성과급 계산기 <span className="text-primary">2026</span>
+              LG화학 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              <strong>PS(연 1회) + PI(200% 가정)</strong> 구조. 사업부 시나리오와
-              본인 기본급만 입력하면 세전·세후 실수령액이 즉시 계산됩니다.
+              PS(연 1회) + PI(200% 가정) 구조. 사업부 시나리오와 본인 기본급만 입력하면 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <LgChemBonusClient />
@@ -229,7 +229,7 @@ export default function LgChemBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   서울경제·핀포인트뉴스 보도 기반 추정(PI는 가정값). 실제
                   지급은 사업부·평가·근속에 따라 차이 가능.

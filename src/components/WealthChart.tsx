@@ -138,7 +138,7 @@ export default function WealthChart({ monthlyNetSalary }: WealthChartProps) {
  {/* Chart */}
  <div className="h-[350px] w-full">
  <ResponsiveContainer width="100%" height="100%">
- <AreaChart data={data} margin={{ top: 20, right: 30, left: 0, bottom: 0 }}>
+ <AreaChart data={data} margin={{ top: 56, right: 30, left: 0, bottom: 14 }}>
  <defs>
  <linearGradient id="colorGrowth" x1="0" y1="0" x2="0" y2="1">
  <stop offset="5%" stopColor="#FFD700" stopOpacity={0.4} />
@@ -155,7 +155,7 @@ export default function WealthChart({ monthlyNetSalary }: WealthChartProps) {
  axisLine={false} 
  tickLine={false} 
  tick={{ fontSize: 12, fill: '#7A9AB5' }}
- label={{ value: '경과 년수', position: 'insideBottom', offset: -5, fontSize: 12 }}
+ label={{ value: '경과 연수', position: 'insideBottom', offset: -5, fontSize: 12 }}
  />
  <YAxis 
  axisLine={false} 

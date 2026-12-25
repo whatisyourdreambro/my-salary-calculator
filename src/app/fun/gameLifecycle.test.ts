@@ -51,7 +51,7 @@ type Element = ReactElement<Record<string, unknown>>;
 let tree: Element;
 let currentPage: () => Element;
 const listeners = new Map<string, (event: unknown) => void>();
-const canvas = { width: 600, height: 560 };
+const canvas = { width: 600, height: 560, style: {} };
 
 function elements(node: unknown): Element[] {
   if (Array.isArray(node)) return node.flatMap(elements);

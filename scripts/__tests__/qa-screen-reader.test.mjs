@@ -10,7 +10,7 @@ test('screen-reader controller permits only fixed local scenarios and evidence l
   for (const route of ['https://www.moneysalary.com/', '//example.invalid/', '/adgk/', '/g/collect', '/?ads=on']) {
     assert.throws(() => validateCommand({ id: 1, action: 'open', route }), /Unapproved/);
   }
-  for (const command of [{ id: 0, action: 'stop' }, { id: 1, action: 'eval', code: 'anything' },
+  for (const command of [{ id: 0, action: 'stop' }, { id: 1, action: 'eval' }, { id: 1, action: 'stop', code: 'anything' },
     { id: 1, action: 'checkpoint', label: '../escape' }, { id: 1, action: 'stop', route: '/' },
     { id: 1, action: 'open', route: '/', script: 'anything' }]) {
     assert.throws(() => validateCommand(command));

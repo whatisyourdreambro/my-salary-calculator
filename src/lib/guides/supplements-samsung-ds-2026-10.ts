@@ -4,7 +4,7 @@
 // supplements.ts 와 같은 규칙을 따른다.
 // - guides/layout.tsx 의 PageFooterAds(그 쪽의 마지막 광고) 아래에서만 렌더된다(GuideSupplement). 본문 정본은 건드리지 않는다.
 // - "자주 묻는 질문" H2 를 쓰지 않는다(FAQPage 항목 수 불변). 이모지 헤더 금지.
-// - GuideSupplement 는 맵 전체를 모든 /guides/* 의 클라이언트 prop 으로 넘긴다 — 짧게 쓰고 세부는 새 글로 보낸다
+// - 항목은 그 글의 쪽에만 실린다(병렬 라우트 @below). 그래도 짧게 쓰고 세부는 새 글로 보낸다
 //   (guidesLayoutPayload.test.ts 상한: 10/22~11/2 예정분까지 합친 여유 안에서 4편 합계 약 4.5KB).
 // - ★공개 출처만(운영자 2026-10-08): 사내 공지 표현 금지, '보도 기준'과 날짜를 적는다. 출처 URL 은
 //   semiconductor-bonus-news-2026-10.ts 머리 주석과 같다(한국경제·EBN·이투데이·아이뉴스24 2026-10-07, 삼성전자 뉴스룸 2026-10-08,

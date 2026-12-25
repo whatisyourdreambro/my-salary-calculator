@@ -237,10 +237,10 @@ export default async function SalaryAmountPage({ params: pendingParams }: Props)
  </div>
 
  <div className="speakable-summary self-center max-w-xl text-center text-sm text-muted-blue mb-6">
- 연봉 {formattedAmount}의 예상 월 실수령액은 약 {(tax.netPay / 10000).toFixed(0)}만원,
- 4대보험·세금 공제는 월 약 {(tax.totalDeductions / 10000).toFixed(0)}만원입니다.
- <p className="mt-2">{SALARY_MODEL_2026.defaultConditions} 기준입니다. {SALARY_MODEL_2026.incomeTaxMethod}{" "}
- <Link href={SALARY_CALCULATION_METHOD_HREF} className="text-link underline underline-offset-4">계산 방식과 실제 급여와의 차이</Link>를 확인하세요.</p>
+ {`연봉 ${formattedAmount}의 예상 월 실수령액은 약 ${(tax.netPay / 10000).toFixed(0)}만원, 4대보험·세금 공제는 월 약 ${(tax.totalDeductions / 10000).toFixed(0)}만원입니다.`}
+ {/* 링크를 문단 맨 앞에 둔다 — 문단 가운데에 있으면 웹 글꼴이 도착할 때 링크만 줄 사이를 건너뛰어 화면 밀림(CLS)이 0.13 까지 커졌다.
+     320px 이상 모든 폭에서 줄 수는 종전 이하(2026-12-25 실측) */}
+ <p className="mt-2"><Link href={SALARY_CALCULATION_METHOD_HREF} className="text-link underline underline-offset-4">계산 방식과 실제 급여와의 차이</Link>{`를 확인하세요. ${SALARY_MODEL_2026.defaultConditions} 기준입니다. ${SALARY_MODEL_2026.incomeTaxMethod}`}</p>
  </div>
 
  <SalaryResultCard

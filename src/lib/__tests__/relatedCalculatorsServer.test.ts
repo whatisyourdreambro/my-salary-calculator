@@ -78,7 +78,7 @@ describe("서버 HTML 구조", () => {
     const html = renderToStaticMarkup(createElement(RelatedCalculators, { currentPath: path }));
     const items = getRelatedCalculators(path, 4);
     expect(items).toHaveLength(4);
-    expect(html.startsWith('<section data-msy-module="related-calc" class="my-12 "><h2 class="text-lg font-black text-navy mb-4 px-1">이런 계산기도 함께 보세요</h2><div class="ms-rise-list grid grid-cols-2 md:grid-cols-4 gap-3">')).toBe(true);
+    expect(html.startsWith('<section data-msy-module="related-calc" class="my-12 "><h2 class="text-lg font-black text-navy mb-4">이런 계산기도 함께 보세요</h2><div class="ms-rise-list grid grid-cols-2 md:grid-cols-4 gap-3">')).toBe(true);
     expect(html.match(/data-msy-module=/g)).toHaveLength(1);
     expect([...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1])).toEqual(items.map((i) => i.path));
     expect(html.match(/class="group flex flex-col gap-2 p-4 rounded-2xl bg-white border border-canvas-200 hover:border-electric hover:bg-electric-5 transition-all"/g)).toHaveLength(4);

@@ -1,3 +1,4 @@
+import { guideCards } from '@/lib/guidesMeta.generated';
 import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { allCalculators, toClientCalculator } from '@/lib/simpleCalculators';
@@ -61,7 +62,8 @@ describe('contextual internal links', () => {
         expect(card.title?.length).toBeGreaterThan(3);
         expect(card.description?.length).toBeGreaterThan(20);
         expect(card.href).toMatch(/^\/[a-z0-9/-]+$/);
-        expect(existsSync(`src/app${card.href}/page.tsx`) || /^\/hub\/(career|fire|real-estate)$/.test(card.href), card.href).toBe(true);
+        const guide = card.href.match(/^\/guides\/([a-z0-9-]+)$/)?.[1]; // 가이드는 [slug] 한 파일이 그린다 — 실제로 있는 한국어 글이어야 한다
+        expect(existsSync(`src/app${card.href}/page.tsx`) || /^\/hub\/(career|fire|real-estate)$/.test(card.href) || guideCards.some((g) => g.lang === 'ko' && g.slug === guide), card.href).toBe(true);
       }
     }
     expect(getTopicNextSteps('/not-reviewed')).toEqual([]);

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { isInRouteSlot } from './lib/app-route-slots.mjs';
 
 const SHARE_COMPONENTS = new Set(['ShareButtons', 'ShareSection', 'AutoShareSection', 'FloatingShareBar', 'ShareableResult', 'ResultSharePanel']);
 const EXCLUDED = new Map([
@@ -54,7 +55,7 @@ export function buildShareCoverage(root) {
     }
     return [...visited].filter(file => sources.get(file).markers.length || sources.get(file).custom).map(file => ({ file: relative(file), markers: sources.get(file).markers, custom: sources.get(file).custom }));
   }
-  const records = files.filter(file => path.basename(file) === 'page.tsx').map(file => {
+  const records = files.filter(file => path.basename(file) === 'page.tsx' && !isInRouteSlot(relative(file))).map(file => {
     const pathname = relative(file).replace(/^src\/app/, '').replace(/\/page\.tsx$/, '').replace(/\/\([^/]+\)/g, '') || '/';
     const layouts = [];
     for (let folder = path.dirname(file); folder.startsWith(app); folder = path.dirname(folder)) {

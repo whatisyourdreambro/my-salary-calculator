@@ -25,7 +25,10 @@ export function watchDeferredSectionActivation(target: Element, id: string, acti
       window.addEventListener("hashchange", onHash);
       observer = new IntersectionObserver(entries => {
         if (entries.some(entry => entry.target === target && entry.isIntersecting)) enable();
-      }, { rootMargin: "800px 0px", threshold: 0 });
+      // 아래로 2,800px 앞에서 미리 연다(종전 800px, 2026-12-25). 자리표시(560px)와 실제 계산기(휴대폰 1,300~3,400px)의 높이가 달라,
+      // 화면에 들어온 뒤에 열리면 보고 있던 글·광고가 그만큼 밀렸다(느린 휴대폰 실측 홈 1.0, 삼성 계산기 0.11~0.21).
+      // 첫 화면에서는 열리지 않는 거리다(가장 가까운 자리가 y 4,391 — 화면 높이 1,500px 까지).
+      }, { rootMargin: "800px 0px 2800px 0px", threshold: 0 });
       observer.observe(target);
     }
   }

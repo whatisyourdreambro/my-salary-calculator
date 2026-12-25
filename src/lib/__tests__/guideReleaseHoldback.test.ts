@@ -66,7 +66,7 @@ describe("기존 페이지의 자동 목록에 보류 가이드가 없다", () =
     for (const p of ["src/app/guides/category/[slug]/page.tsx", "src/components/FeaturedGuides.tsx", "src/app/guides/page.tsx"]) {
       const src = read(p);
       expect(src, p).toContain("koGuideCards as allKoGuideCards");
-      expect(src, p).toContain("const koGuideCards = withoutHeldBackGuides(allKoGuideCards);");
+      expect(src, p).toContain("const koGuideCards = withoutHeldBackGuides(allKoGuideCards)"); // /guides 는 뒤에 정렬(.map·.sort)이 이어진다
     }
   });
 });

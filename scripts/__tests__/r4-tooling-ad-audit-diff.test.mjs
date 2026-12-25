@@ -72,11 +72,13 @@ test('(b) a new Prettier-style multi-line component directly above the ad is an 
 test('(c) the same paragraph on one line is still an ERROR', t => {
   const { status, out } = runCase(t, page([...keep, '      <p className="text-sm">new notice text</p>']));
   assert.equal(status, 1, out);
+  assert.match(out, /ERROR {2}src\/app\/x\/page\.tsx:\d+ 광고 <CalcResultAd>\(:\d+\) 직상단에 새 UI 삽입/);
 });
 
 test('(d) a wrapper with an inner component is still an ERROR', t => {
   const { status, out } = runCase(t, page([...keep, '      <div>', '        <Foo />', '      </div>']));
   assert.equal(status, 1, out);
+  assert.match(out, /ERROR {2}src\/app\/x\/page\.tsx:\d+ 광고 <CalcResultAd>\(:\d+\) 직상단에 새 UI 삽입/);
 });
 
 test('(e) a text-only edit inside the existing paragraph directly above the ad passes', t => {
@@ -94,6 +96,7 @@ test('(f) a block that ends three or more lines above the ad stays out of the 2-
 test('(g) a JSX comment between the block and the ad does not hide it', t => {
   const { status, out } = runCase(t, page([...keep, '      <p className="text-sm">', '        new notice text', '      </p>', '      {/* result ad */}']));
   assert.equal(status, 1, out);
+  assert.match(out, /ERROR {2}src\/app\/x\/page\.tsx:\d+ 광고 <CalcResultAd>\(:\d+\) 직상단에 새 UI 삽입/);
 });
 
 test('(h) an owner-approved allowlist entry exempts a multi-line block (any JSX line of the block may match)', t => {

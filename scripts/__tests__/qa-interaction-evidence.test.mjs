@@ -167,6 +167,19 @@ test('large-text threshold is derived from actual font evidence and cannot be we
   assert.equal(raw.records[0].threshold, 3); assert.equal(assessInteractionText(raw).passed, true);
   raw.records[0].fontSizePx = 16;
   assert.equal(assessInteractionText(raw).records[0].assessment.reason, 'invalid-direct-text-evidence');
+  // WCAG large text: 24px, or bold from 14pt (18.66px).
+  for (const [fontSize, fontWeight, threshold] of [['23px', '400', 4.5], ['18px', '700', 4.5], ['19px', '700', 3], ['19px', '600', 4.5]])
+    assert.equal(fixture(new Element('p', { text: 'Result', style: { fontSize, fontWeight } })).capture().records[0].threshold, threshold, `${fontSize} ${fontWeight}`);
+});
+
+test('text shadow, inset shadow, display contents and SVG text are never counted as measured', () => {
+  for (const [reason, options] of [['text-shadow', { style: { textShadow: 'rgb(0, 0, 0) 0px 0px 2px' } }],
+    ['inset-box-shadow', { style: { boxShadow: 'rgb(0, 0, 0) 0px 0px 9px 0px inset' } }], ['display-contents-paint', { style: { display: 'contents' } }]])
+    assert.equal(assessInteractionText(fixture(new Element('p', { text: 'Result', ...options })).capture()).records[0].assessment.reason, reason);
+  const svg = new Element('text', { text: 'Chart label' }); svg.namespaceURI = 'http://www.w3.org/2000/svg';
+  assert.equal(assessInteractionText(fixture(svg).capture()).records[0].assessment.reason, 'non-html-text-paint');
+  const raw = fixture(new Element('p', { text: 'Result' })).capture();
+  for (const rootsMatched of [0, 101]) assert.equal(assessInteractionText({ ...raw, rootsMatched }).passed, false);
 });
 
 test('focused-control collector records semantics passively and makes no focus-appearance claim', () => {

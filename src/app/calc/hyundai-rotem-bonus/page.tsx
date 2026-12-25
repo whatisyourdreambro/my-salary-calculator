@@ -135,18 +135,16 @@ export default function HyundaiRotemBonusPage() {
               2025 임단협 가결 반영 · 2026 임단협 결과 미확인
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              현대로템 성과급 계산기 <span className="text-primary">2026</span>
+              현대로템 성과급 계산기 2026
             </h1>
+            {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              임단협 타결안 기준 본인 월 기본급만 입력하면{" "}
-              <strong>기본급 450% + 정액 1,620만원 + 온누리상품권 20만원</strong>{" "}
-              합산 세전·세후 실수령액이 즉시 계산됩니다. 2024년(500% + 1,800만원)
-              시나리오 비교 제공.
+              임단협 타결안 기준 본인 월 기본급만 입력하면 기본급 450% + 정액 1,620만원 + 온누리상품권 20만원 합산 세전·세후 실수령액이 즉시 계산됩니다. 2024년(500% + 1,800만원) 시나리오 비교 제공.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           {/* 안내 상자 — 2026 임단협 결과 미확인(2026-12-25 기준). 결과가 보도되면 이 블록을 그 값으로 교체 */}
@@ -242,7 +240,7 @@ export default function HyundaiRotemBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   2025년 임단협 타결 보도 기반 추정 모델이며 회사 공식 자료가
                   아닙니다. 실제 지급은 직군·근속·기본급 정의에 따라 차이가 날 수

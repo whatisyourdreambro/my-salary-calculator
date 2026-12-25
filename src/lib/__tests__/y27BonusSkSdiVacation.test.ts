@@ -11,7 +11,7 @@ describe("SK하이닉스", () => {
   const page = calc("sk-hynix-bonus/page.tsx");
   const box = page.slice(page.indexOf("<aside"), page.indexOf("</aside>"));
   it("광고 위 안내 상자는 지급일로 시작하고 투표율·옛 안 설명이 없다", () => {
-    expect(box).toContain('PI가 <strong>1월 30일</strong>, PS가{" "} <strong>2월 5일</strong>에 지급됐습니다.');
+    expect(box).toContain("PI가 1월 30일, PS가 2월 5일에 지급됐습니다.");
     expect(box).not.toMatch(/57\.08|95\.37|8월 20일 안/);
   });
   it("지급일 질문과 1,000% 미만 전액 현금 조건이 접힌 답에 있다", () => {

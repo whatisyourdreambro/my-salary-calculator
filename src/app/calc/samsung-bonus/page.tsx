@@ -288,25 +288,28 @@ const DIVISION_SCENARIOS = [
     profitRange: "영업이익 370조 가정",
     perPersonRange: "약 5.3억원 (노조 가정 추정)",
     color: "#F59E0B",
-    note: "특정 사업부에 속하지 않는 인력. 사이트 추정 디폴트 0.55 (보도된 합의 0.7).",
+    note: "특정 사업부에 속하지 않는 인력. 사이트 추정값 0.55 (보도된 합의 0.7).",
   },
   {
     name: "파운드리·시스템LSI",
     profitRange: "영업이익 370조 가정",
     perPersonRange: "약 2.4억원 (노조 가정 추정)",
     color: "#EF4444",
-    note: "2026년 적자 → 사이트 추정 디폴트 0.05 (보도된 합의 0). 2027년~ 성과 가변.",
+    note: "2026년 적자 → 사이트 추정값 0.05 (보도된 합의 0). 2027년~ 성과 가변.",
   },
 ];
 
+/** 머리글 두 번째 문단의 뒷문장 — 두 갈래(잠정실적 발표 전·후)가 함께 쓴다 */
+const HERO_SCOPE = "사업부 1인당 평균 + 본인 연봉별 세전·세후 + 다년도 RSU 매도 시뮬 + TAI(목표달성장려금) 미니 계산기.";
+
 const RSU_SCHEDULE_EXAMPLES = [
   {
-    title: "표준 4년 균등 vest",
+    title: "표준 4년 균등",
     desc: "받은 해 0% → 1년 25% → 2년 50% → 3년 75% → 4년 100%",
   },
   {
-    title: "Cliff 1년 + 3년 균등",
-    desc: "1년차까지 0% (cliff) → 2년 33% → 3년 67% → 4년 100%",
+    title: "1년 뒤 시작 + 3년 균등",
+    desc: "1년차까지 0% → 2년 33% → 3년 67% → 4년 100%",
   },
   {
     title: "5년 균등",
@@ -370,47 +373,25 @@ export default function SamsungBonusCalculatorPage() {
               </span>
             </h1>
             <p className="text-base sm:text-lg font-medium text-muted-blue dark:text-canvas-300">
-              영업이익 → 부문 40% + 사업부 60% 분배 →{" "}
-              <strong className="text-electric">사업부별 1인당</strong>
+              {/* 머리글 두 문단: 값·굵은 글씨로 글 조각을 나누지 않는다 — 웹 글꼴이 도착할 때 조각이 줄 사이를 건너뛰면 화면 밀림(CLS)이 몇 배로 계산된다(2026-12-25) */}
+              영업이익 → 부문 40% + 사업부 60% 분배 → 사업부별 1인당
             </p>
             <p className="text-sm text-faint-blue mt-3 max-w-md mx-auto leading-relaxed">
               {/* 잠정실적(1/8) 발표 후 같은 문장을 치환 — 요소 추가 없음(광고 위 높이 불변, annualOp.ts).
                   잠정실적은 전사 연결 합계라 '전사'로 밝히고 재원은 DS부문 영업이익 기준임을 그대로 둔다(N2-calc-02·07, calc-03-F07).
                   발표 당일 이 가지가 처음 그려지므로 런북대로 그날 스윕한다. */}
               {ANNUAL_OP_2026_PRELIM.announced && ANNUAL_OP_2026_PRELIM.profitTrillion != null ? (
-                <>
-                  2026년 전사 영업이익 잠정{" "}
-                  <strong className="text-navy dark:text-canvas-50">
-                    {ANNUAL_OP_2026_PRELIM.profitTrillion}조
-                  </strong>
-                  ({ANNUAL_OP_2026_PRELIM.date} 발표) · DS부문 영업이익{" "}
-                  <strong className="text-navy dark:text-canvas-50">10.5%</strong>{" "}
-                  재원·<strong className="text-navy dark:text-canvas-50">4:6</strong>{" "}
-                  분배.
-                </>
+                `2026년 전사 영업이익 잠정 ${ANNUAL_OP_2026_PRELIM.profitTrillion}조(${ANNUAL_OP_2026_PRELIM.date} 발표) · DS부문 영업이익 10.5% 재원·4:6 분배. ${HERO_SCOPE}`
               ) : (
-                <>
-                  DS부문 영업이익{" "}
-                  <strong className="text-navy dark:text-canvas-50">10.5%</strong>{" "}
-                  재원·<strong className="text-navy dark:text-canvas-50">4:6</strong>{" "}
-                  분배 기준 (2026년 5월 노사 합의 보도).
-                </>
-              )}{" "}
-              사업부 1인당 평균
-              + 본인 연봉별 세전·세후 + 다년도 RSU 매도 시뮬 +{" "}
-              <strong className="text-navy dark:text-canvas-50">
-                TAI(목표달성장려금)
-              </strong>{" "}
-              미니 계산기.
+                `DS부문 영업이익 10.5% 재원·4:6 분배 기준 (2026년 5월 노사 합의 보도). ${HERO_SCOPE}`
+              )}
             </p>
             <p
               id="calc-hero-summary"
               className="text-sm text-faint-blue mt-3 max-w-md mx-auto leading-relaxed"
             >
               {/* 지금 가장 많이 찾는 답 — 최신 TAI. 종전 문장보다 어느 폭에서도 줄이 늘지 않게 짧게 쓴다(2026-12-25) */}
-              {`${TAI_LATEST.shortLabel} TAI는 ${taiHeadline()} 지급됐습니다(보도 기준).`}{" "}
-              세후 금액과 RSU 가치는 입력 조건에 따른 추정이며,
-              회사의 개인별 지급 확정액은 아닙니다.
+              {`${TAI_LATEST.shortLabel} TAI는 ${taiHeadline()} 지급됐습니다(보도 기준). 세후 금액과 RSU 가치는 입력 조건에 따른 추정이며, 회사의 개인별 지급 확정액은 아닙니다.`}
             </p>
             {/* 페이지 안 바로가기(9/9·9/19 추가)는 모든 광고 위에 있어 첫 광고(SamsungBonusClient 의 HomeTopAd) 아래로 옮겼다
                 (2026-10-05 운영자 승인 #6). 히어로에 바로가기 줄을 다시 넣지 말 것. */}
@@ -447,14 +428,14 @@ export default function SamsungBonusCalculatorPage() {
                 </caption>
                 <thead>
                   <tr className="border-b border-canvas-200 dark:border-canvas-800 text-left">
-                    <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-faint-blue">
+                    <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-faint-blue whitespace-nowrap">
                       부문
                     </th>
                     <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-faint-blue">
                       사업부
                     </th>
                     <th className="px-4 py-3 text-[11px] font-black uppercase tracking-widest text-faint-blue text-right">
-                      지급률 (월 기본급 대비)
+                      지급률 (월 기본급)
                     </th>
                   </tr>
                 </thead>
@@ -568,7 +549,7 @@ export default function SamsungBonusCalculatorPage() {
                   기준)입니다. 합의 보도에 따르면 특별경영성과급은 세후 전액
                   자사주로 지급(3분의 1 즉시, 나머지는 1·2년 잠금)되며 향후
                   10년 적용, 기존 OPI(연봉의 최대 50%)는 별도 유지됩니다.
-                  사업부 디폴트 인원은 회사 공식 수치가 아닌 추정값입니다.
+                  사업부 기본 인원은 회사 공식 수치가 아닌 추정값입니다.
                 </p>
               </div>
               <div>
@@ -595,7 +576,7 @@ export default function SamsungBonusCalculatorPage() {
                   <li>
                     <strong>2026년 한정</strong> — 보도상 적자
                     사업부(파운드리·LSI)는 2026년분 사업부 풀이 없고, 2027년분부터
-                    공통 지급률의 60%가 보장됩니다. UI에서 직접 입력하세요.
+                    공통 지급률의 60%가 보장됩니다. 위에서 직접 입력하세요.
                   </li>
                   <li>
                     세금은 누진세율 기준 추정. 4대보험은 회사 분담분·정산 시점
@@ -645,7 +626,7 @@ export default function SamsungBonusCalculatorPage() {
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-2">
                     <div>
-                      <p className="text-faint-blue mb-0.5">영업이익 범위</p>
+                      <p className="text-faint-blue mb-0.5">영업이익</p>
                       <p className="text-muted-blue">{s.profitRange}</p>
                     </div>
                     <div>
@@ -716,12 +697,12 @@ export default function SamsungBonusCalculatorPage() {
                 <Step
                   num="2"
                   title="RSU 비중 (%)"
-                  desc="성과급 중 주식 보상으로 받는 비중. 디폴트 30%."
+                  desc="성과급 중 주식 보상으로 받는 비중. 기본 30%."
                 />
                 <Step
                   num="3"
                   title="풀린 비율 (%, 누적)"
-                  desc="그 해 받은 RSU 중 현재 시점에 매도 가능한 누적 비율. 가장 오래된 RSU는 100%, 작년 RSU는 25% 등 자유 입력."
+                  desc="그 해 받은 RSU 중 현재 시점에 매도 가능한 누적 비율. 가장 오래된 RSU는 100%, 최근 RSU는 25% 등 자유 입력."
                   highlight
                 />
                 <Step
@@ -732,7 +713,7 @@ export default function SamsungBonusCalculatorPage() {
                 <Step
                   num="="
                   title="누적 매도 가능 × 기준 매도가"
-                  desc="모든 연도 매도 가능 주식을 합산하고, 기준 매도가 입력 시 통합 매도 시 가치 산출. 우측 그래프로 추이 비교."
+                  desc="모든 연도 매도 가능 주식을 합산하고, 기준 매도가 입력 시 통합 매도 시 가치 산출. 그래프로 추이 비교."
                 />
               </div>
             </div>
@@ -744,7 +725,7 @@ export default function SamsungBonusCalculatorPage() {
               id="vest-title"
               className="text-2xl font-black text-navy dark:text-canvas-50 mb-5"
             >
-              자주 쓰이는 Vesting 일정 예시
+              자주 쓰이는 지급 일정 예시
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {RSU_SCHEDULE_EXAMPLES.map((ex, i) => (
@@ -922,16 +903,16 @@ export default function SamsungBonusCalculatorPage() {
             </p>
             <ul className="space-y-1 text-muted-blue dark:text-canvas-300 leading-relaxed">
               <li>
-                • <strong>추가 세액공제</strong> (IRP·연금저축·기부 등) — 본
+                <strong>추가 세액공제</strong> (IRP·연금저축·기부 등) — 본
                 계산기는 0~50% 슬라이더로 직접 조정 가능
               </li>
               <li>
-                • <strong>4대보험 부과 방식</strong> — 보수정산 시 추가 부과 여부를
+                <strong>4대보험 부과 방식</strong> — 보수정산 시 추가 부과 여부를
                 토글로 ON/OFF 가능. 국민연금은 기준소득월액 상한(2026년 7월부터
                 연 환산 7,908만원) 적용
               </li>
               <li>
-                • <strong>한계세율 구간</strong> — 과세표준 8,800만원
+                <strong>한계세율 구간</strong> — 과세표준 8,800만원
                 초과분부터 35% 이상 적용
               </li>
             </ul>

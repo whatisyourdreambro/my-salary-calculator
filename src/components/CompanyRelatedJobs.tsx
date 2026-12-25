@@ -1,22 +1,13 @@
-"use client";
-
-// 회사 페이지 하단 "업계 주요 직업 연봉" 링크 블록 (google-clusters-2).
+// 회사 페이지 하단 "업계 주요 직업 연봉" 링크 블록 (google-clusters-2). 서버 컴포넌트.
 // - 회사 650곳·상장 lite 219곳 → /job/[slug] 로 가는 컨텍스트 내부링크가 0건이던 결핍 해소.
-// - 배치: salary-db/layout.tsx 에서 PageFooterAds(푸터 광고 묶음) 뒤 — 광고 위 UI 삽입 금지(2026-08-16) 준수.
+// - 배치: salary-db/layout.tsx 에서 PageFooterAds(푸터 광고 묶음) 뒤 {below} 자리 — 광고 위 UI 삽입 금지(2026-08-16) 준수.
 //   페이지(page.tsx)에는 절대 넣지 말 것 — PageFooterAds 위에 놓이게 된다.
-// - layout 에는 params 가 없어 usePathname 으로 현재 회사를 판별한다.
-// - 데이터는 서버(layout)가 계산한 경량 맵(companyJobsMap, ~15KB)만 props 로 받는다.
-//   dartLite/dartDisclosed/CompanyRepository 는 이 파일에서 import 금지(클라 번들 오염).
-//   resolveHub 는 companyJobsResolve.ts(데이터 import 0) 에서 가져온다 — companyJobsMap.ts 는 서버 전용 빌더.
-// - SSR 에도 포함(usePathname 은 서버 렌더에서도 동작) → 크롤러가 링크를 본다.
+// - 이 회사의 허브 하나만 받는다(고르는 곳: CompanyBelowAdsBlocks). 전에는 layout 이 회사 전체 맵(약 13KB)을
+//   클라이언트로 넘겨 모든 회사 쪽이 함께 싣고 갔다(2026-12-25 WP-09).
 
-import { useMemo } from "react";
-import { usePathname } from "next/navigation";
 import { Briefcase, ArrowRight } from "lucide-react";
 import Link from "@/components/AppLink";
-// 2026-09-11: companyJobsMap.ts(industriesData·jobsData 118KB 를 최상위 import)가 아니라 데이터 없는
-// companyJobsResolve.ts 를 import — /salary-db/* layout 청크에서 직업 프로필 전체(30KB br)가 빠진다.
-import { resolveHub, type CompanyJobsMap } from "@/lib/companyJobsResolve";
+import type { CompanyJobsHub } from "@/lib/companyJobsResolve";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 
 const MAX_WIDTH_CLASS = {
@@ -27,20 +18,18 @@ const MAX_WIDTH_CLASS = {
 } as const;
 
 interface CompanyRelatedJobsProps {
-  map: CompanyJobsMap;
+  /** 이 회사가 속한 업종 허브. 없으면 아무것도 그리지 않는다. */
+  hub: CompanyJobsHub | null;
   /** 소속 layout 컨테이너 폭과 맞출 것 (salary-db 는 5xl) */
   maxWidth?: keyof typeof MAX_WIDTH_CLASS;
   className?: string;
 }
 
 export default function CompanyRelatedJobs({
-  map,
+  hub,
   maxWidth = "5xl",
   className = "",
 }: CompanyRelatedJobsProps) {
-  const pathname = usePathname();
-  const hub = useMemo(() => resolveHub(pathname, map), [pathname, map]);
-
   if (!hub || hub.jobs.length === 0) return null;
 
   return (

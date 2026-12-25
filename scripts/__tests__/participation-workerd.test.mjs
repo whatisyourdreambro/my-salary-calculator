@@ -126,7 +126,8 @@ test('Pages handlers and scheduled cleanup operate together on real local D1 wit
   assert.equal((await dispatch('/api/participation/reactions', reaction, '192.0.2.10')).status, 200);
   assert.equal(await scalar("SELECT SUM(accepted) AS n FROM participation_daily_usage WHERE module='reaction'"), 10);
   // Historical private feedback is retained privately and cannot enter snapshots.
-  const now = Math.floor(Date.now() / 1000);
+  // The Worker's own clock, so the test never mixes two clocks (this process and workerd).
+  const now = await scalar('SELECT last_cleanup_at FROM participation_health');
   await db.prepare("INSERT INTO helpfulness_feedback (submission_id,payload_hash,target,page_path,vote,reason_code,consent_version,created_at,expires_at) VALUES ('synthetic-old-private','hash','samsung_bonus','/calc/samsung-bonus','helpful',NULL,'fixed-feedback-v1',?,?)").bind(now, now + 90 * 86400).run();
   assert.equal((await dispatch('/__synthetic_maintenance')).status, 200);
   const generatedAt = await scalar("SELECT generated_at FROM participation_snapshots WHERE target='samsung_bonus'");
