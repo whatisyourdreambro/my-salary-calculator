@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
 // Source-only calls: these functions return React elements; no browser, hydration,
@@ -10,28 +12,40 @@ vi.mock("@/components/AdPlacement", () => ({
 vi.mock("@/components/CoupangBanner", () => ({ default: () => null }));
 
 const routes = [
-  ["calc", () => import("@/app/calc/[slug]/page")],
-  ["company compare", () => import("@/app/company/compare/[slug]/page")],
-  ["English guides", () => import("@/app/en/guides/[slug]/page")],
-  ["English tools", () => import("@/app/en/tools/[slug]/page")],
-  ["glossary", () => import("@/app/glossary/[slug]/page")],
-  ["guide category", () => import("@/app/guides/category/[slug]/page")],
-  ["guides", () => import("@/app/guides/[slug]/page")],
-  ["hub", () => import("@/app/hub/[id]/page")],
-  ["industry", () => import("@/app/industry/[slug]/page")],
-  ["job", () => import("@/app/job/[slug]/page")],
-  ["monthly", () => import("@/app/monthly/[amount]/page")],
-  ["Q&A", () => import("@/app/qna/[slug]/page")],
-  ["region", () => import("@/app/region/[slug]/page")],
-  ["salary", () => import("@/app/salary/[amount]/page")],
-  ["salary database compare", () => import("@/app/salary-db/compare/[slug]/page")],
-  ["listed industry", () => import("@/app/salary-db/listed/industry/[industryId]/page")],
-  ["listed company", () => import("@/app/salary-db/listed/[stockCode]/page")],
-  ["company", () => import("@/app/salary-db/[id]/page")],
-  ["share", () => import("@/app/share/[data]/page")],
+  ["calc", "calc/[slug]", () => import("@/app/calc/[slug]/page")],
+  ["company compare", "company/compare/[slug]", () => import("@/app/company/compare/[slug]/page")],
+  ["English guides", "en/guides/[slug]", () => import("@/app/en/guides/[slug]/page")],
+  ["English tools", "en/tools/[slug]", () => import("@/app/en/tools/[slug]/page")],
+  ["glossary", "glossary/[slug]", () => import("@/app/glossary/[slug]/page")],
+  ["guide category", "guides/category/[slug]", () => import("@/app/guides/category/[slug]/page")],
+  ["guides", "guides/[slug]", () => import("@/app/guides/[slug]/page")],
+  ["hub", "hub/[id]", () => import("@/app/hub/[id]/page")],
+  ["industry", "industry/[slug]", () => import("@/app/industry/[slug]/page")],
+  ["job", "job/[slug]", () => import("@/app/job/[slug]/page")],
+  ["monthly", "monthly/[amount]", () => import("@/app/monthly/[amount]/page")],
+  ["Q&A", "qna/[slug]", () => import("@/app/qna/[slug]/page")],
+  ["region", "region/[slug]", () => import("@/app/region/[slug]/page")],
+  ["salary", "salary/[amount]", () => import("@/app/salary/[amount]/page")],
+  ["salary database compare", "salary-db/compare/[slug]", () => import("@/app/salary-db/compare/[slug]/page")],
+  ["listed industry", "salary-db/listed/industry/[industryId]", () => import("@/app/salary-db/listed/industry/[industryId]/page")],
+  ["listed company", "salary-db/listed/[stockCode]", () => import("@/app/salary-db/listed/[stockCode]/page")],
+  ["company", "salary-db/[id]", () => import("@/app/salary-db/[id]/page")],
+  ["share", "share/[data]", () => import("@/app/share/[data]/page")],
 ] as const;
 
-describe.each(routes)("Next 15 asynchronous route parameters: %s", (_, load) => {
+// The static English 404 takes no parameters, so there is nothing to wait for.
+const WITHOUT_PARAMS = ["en/[...missing]"];
+
+it("every dynamic page of the site is in the list above", () => {
+  const appDir = join(process.cwd(), "src/app");
+  const dynamicPages = readdirSync(appDir, { recursive: true, encoding: "utf8" })
+    .map((file) => file.replaceAll("\\", "/"))
+    .filter((file) => file.endsWith("/page.tsx") && file.includes("["))
+    .map((file) => file.slice(0, -"/page.tsx".length));
+  expect(dynamicPages.sort()).toEqual([...routes.map(([, directory]) => directory), ...WITHOUT_PARAMS].sort());
+});
+
+describe.each(routes)("Next 15 asynchronous route parameters: %s (%s)", (_, _directory, load) => {
   let route: Awaited<ReturnType<typeof load>>;
   // Importing a route can transform large company/calculator registries. Give only
   // fixture preparation a bounded longer deadline; keep the contract test at 5s.
