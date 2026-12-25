@@ -24,14 +24,21 @@ test('actual workflow validation rejects missing or malformed Workers identities
   assert.ok(source, 'execute the actual workflow validator with Node, no shell or network');
   const valid = { CF_DEPLOY_TARGET: 'workers', CF_RELEASE_TAG: 'release-2026-10-17-a', CF_EXPECTED_VERSION_ID: '12345678-1234-1234-1234-123456789abc' };
   const validate = overrides => spawnSync(process.execPath, ['--input-type=module'], {
-    input: source, encoding: 'utf8', env: { ...valid, ...overrides }, timeout: 5000,
+    input: source, encoding: 'utf8', env: { ...valid, ...overrides }, timeout: 30000,
   });
   assert.equal(validate({}).status, 0);
-  for (const overrides of [
-    { CF_RELEASE_TAG: '' }, { CF_RELEASE_TAG: '  ' }, { CF_RELEASE_TAG: 'tag/invalid' },
-    { CF_EXPECTED_VERSION_ID: '' }, { CF_EXPECTED_VERSION_ID: '12345678' },
-    { CF_EXPECTED_VERSION_ID: `${valid.CF_EXPECTED_VERSION_ID} extra` }, { CF_DEPLOY_TARGET: 'unexpected' },
-  ]) assert.notEqual(validate(overrides).status, 0, JSON.stringify(overrides));
+  // Exit 1 with the validator's own message: a killed or crashed process (status null) is not a rejection.
+  for (const [overrides, reason] of [
+    [{ CF_RELEASE_TAG: '' }, /requires the exact release_tag/], [{ CF_RELEASE_TAG: '  ' }, /requires the exact release_tag/],
+    [{ CF_RELEASE_TAG: 'tag/invalid' }, /requires the exact release_tag/],
+    [{ CF_EXPECTED_VERSION_ID: '' }, /requires expected_version_id/], [{ CF_EXPECTED_VERSION_ID: '12345678' }, /requires expected_version_id/],
+    [{ CF_EXPECTED_VERSION_ID: `${valid.CF_EXPECTED_VERSION_ID} extra` }, /requires expected_version_id/],
+    [{ CF_DEPLOY_TARGET: 'unexpected' }, /Select pages or the legacy workers target/],
+  ]) {
+    const result = validate(overrides);
+    assert.equal(result.status, 1, JSON.stringify(overrides));
+    assert.match(result.stderr, reason, JSON.stringify(overrides));
+  }
   assert.equal(validate({ CF_DEPLOY_TARGET: 'pages', CF_RELEASE_TAG: '', CF_EXPECTED_VERSION_ID: '' }).status, 0,
     'explicit Pages rollback does not require unrelated Workers identifiers');
 });
