@@ -69,6 +69,7 @@ describe("공식 연봉 자료의 통계 종류", () => {
 
   it("전부터 있던 직업의 상자는 제자리(마지막 광고 위)에 그대로다", async () => {
     const html = renderToStaticMarkup(await JobPage({ params: Promise.resolve({ slug: "nurse" }) }));
+    expect(html.indexOf("출처 원문 보기")).toBeGreaterThan(-1);
     expect(html.indexOf("출처 원문 보기")).toBeLessThan(html.indexOf("data-last-ad"));
   });
 

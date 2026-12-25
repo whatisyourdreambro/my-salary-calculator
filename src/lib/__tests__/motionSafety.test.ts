@@ -26,7 +26,9 @@ describe("움직임 효과", () => {
       expect(body, name).not.toBe("");
       expect(body.replace(/from|to|opacity|transform|translateY?|scaleX|none|px|[\s{}();:,.\d-]/g, ""), name).toBe("");
     }
-    for (const rule of css.match(/animation:[^;]+;/g) ?? []) expect(rule).not.toMatch(/\b(?:both|forwards)\b/);
+    const rules = css.match(/animation(?:-fill-mode)?:[^;}]+/g) ?? [];
+    expect(rules.length).toBeGreaterThanOrEqual(10);
+    for (const rule of rules) expect(rule).not.toMatch(/\b(?:both|forwards)\b/);
   });
 
   it("공제 비율 줄은 절대 위치라 결과 카드 높이가 그대로고, 몫의 합은 1 이다", () => {
