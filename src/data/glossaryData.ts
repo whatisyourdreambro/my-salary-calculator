@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 
 import { categoryNeighbours } from "@/lib/relatedContentGraph";
-import { UNEMPLOYMENT_BENEFIT_2026 } from "@/config/unemploymentBenefit";
 
 export interface GlossaryRelatedLink {
  label: string;
