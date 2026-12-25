@@ -100,7 +100,7 @@ const nextConfig = {
   // 빌드 시 production 소스맵 비활성 (번들 크기 감소)
   productionBrowserSourceMaps: false,
   // 중복 라우트 통합 (Phase 2):
-  // - /table/* (구버전) → /table/2026/* (2026 세법 정답)
+  // - /table/* (구버전) → 현행 요율 연도의 표 /table/2027/* (해마다 CURRENT_RATES_YEAR 와 같은 커밋에서 올린다)
   // - /fun/mbti-salary → /mbti-salary (독립 페이지가 더 풍부)
   // 위험: 일시적 GSC "Page with redirect" 카운트 증가 (정상). 시즌 직전 배포 주의.
   async redirects() {
@@ -160,22 +160,22 @@ const nextConfig = {
       { source: "/apple-icon", destination: "/icon-192.png", permanent: true },
       {
         source: "/table/annual",
-        destination: "/table/2026/annual",
+        destination: "/table/2027/annual",
         permanent: true,
       },
       {
         source: "/table/monthly",
-        destination: "/table/2026/monthly",
+        destination: "/table/2027/monthly",
         permanent: true,
       },
       {
         source: "/table/weekly",
-        destination: "/table/2026/weekly",
+        destination: "/table/2027/weekly",
         permanent: true,
       },
       {
         source: "/table/hourly",
-        destination: "/table/2026/hourly",
+        destination: "/table/2027/hourly",
         permanent: true,
       },
       // /salary·/monthly 상위 경로는 페이지가 없어 404 였다(2026-09-24 실측) — 같은 성격의
@@ -183,12 +183,12 @@ const nextConfig = {
       // (/salary/* 격자 밖 금액 정규화는 미들웨어 담당, /monthly/* 는 미들웨어 분기 없음 유지).
       {
         source: "/salary",
-        destination: "/table/2026/annual",
+        destination: "/table/2027/annual",
         permanent: true,
       },
       {
         source: "/monthly",
-        destination: "/table/2026/monthly",
+        destination: "/table/2027/monthly",
         permanent: true,
       },
       // GSC 404 표본을 2026-10-19 HEAD로 재확인. 같은 금액의 정적 페이지가 있는
@@ -743,7 +743,7 @@ const nextConfig = {
       },
       {
         source: "/guides/minimum-wage",
-        destination: "/minimum-wage-2026",
+        destination: "/minimum-wage-2027",
         permanent: true,
       },
       {

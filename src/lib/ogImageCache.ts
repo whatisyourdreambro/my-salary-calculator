@@ -2,7 +2,8 @@
 // 20260925: guide card signature no longer overlaps the subtitle (OG-08). Also the purge
 // switch for the 30-day stored copies below; bump it (or purge) when an image changes.
 // 20261225: new brand mark, tool subtitle without a year.
-const IMAGE_VERSION = "20261225";
+// 20270101: the salary card shows the 2027 rate year.
+const IMAGE_VERSION = "20270101";
 const MAX_TEXT_CHARACTERS = 120;
 const MAX_FONT_BYTES = 262_144;
 const FONT_CACHE_BYTES = 2_097_152;

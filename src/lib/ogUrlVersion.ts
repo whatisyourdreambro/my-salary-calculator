@@ -9,7 +9,8 @@
 // 연봉 카드 디자인을 바꿀 때: ogImageCache.ts 의 IMAGE_VERSION 과 함께 이 값도 올린 뒤 카카오 재스크랩.
 // 범위는 연봉 계열 주소만 — buildPageMetadata 기본값·가이드·회사 카드는 네이버 CTR 실험 판정 창
 // (/home-loan 10/5, /calc/hyundai-bonus 10/17) 뒤에 따로 적용한다. samsung-bonus 는 동결로 제외.
-export const OG_URL_VERSION = "20260924";
+// 20270101: 연봉 카드의 연도 글자와 월 실수령액이 2027년 요율로 바뀌었다.
+export const OG_URL_VERSION = "20270101";
 
 /**
  * OG 카드는 금액을 만원 단위로만 그린다(route.tsx renderSalaryOg). 주소·캐시 키도 1만원 단위로 모아
