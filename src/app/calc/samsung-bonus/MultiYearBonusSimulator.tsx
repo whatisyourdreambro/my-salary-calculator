@@ -27,7 +27,7 @@ import {
   FIXED_OPI1_RATE,
   fmtManwon,
   fmtManwonInt,
-  fmtEok,
+  fmtManwonKo,
   parseNumberInput,
   sanitizeDecimalInput,
   useCountUp,
@@ -964,22 +964,18 @@ export default function MultiYearBonusSimulator({
           </span>
         </div>
 
-        {/* 메인 결과: 누적 세전 / 세후 */}
-        <div className="grid grid-cols-2 divide-x divide-canvas-200 dark:divide-canvas-800 border-b border-canvas-200 dark:border-canvas-800">
-          <div className="px-5 py-5">
+        {/* 메인 결과: 누적 세전 / 세후 — 휴대폰은 위아래로 쌓아 금액이 한 줄로 보이게(Client.tsx 와 같은 규칙) */}
+        <div className="grid grid-cols-1 divide-y sm:grid-cols-2 sm:divide-x sm:divide-y-0 divide-canvas-200 dark:divide-canvas-800 border-b border-canvas-200 dark:border-canvas-800">
+          <div className="px-5 py-3.5 sm:py-5">
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-faint-blue mb-1.5">
               누적 세전 (합산)
             </p>
-            {/* 숫자 줄바꿈 금지·'만원' 앞에서만 줄바꿈(N2-calc-07 calc-03-F06) — 줄 수 종전 이하 */}
-            <p className="text-2xl sm:text-3xl font-black tabular-nums text-navy dark:text-canvas-50">
-              <span className="whitespace-nowrap">{fmtManwonInt(animCumGross)}</span><wbr />만원
-            </p>
-            <p className="text-[11px] text-faint-blue mt-1 tabular-nums">
-              {fmtEok(computed.cumGross)}
+            <p className="whitespace-nowrap text-2xl sm:text-3xl font-black tabular-nums text-navy dark:text-canvas-50">
+              {fmtManwonKo(animCumGross)}
             </p>
           </div>
           <div
-            className="px-5 py-5"
+            className="px-5 py-3.5 sm:py-5"
             style={{ backgroundColor: `${targetDivision.color}08` }}
           >
             <p
@@ -988,20 +984,14 @@ export default function MultiYearBonusSimulator({
             >
               누적 세후
             </p>
-            {/* 카드 오른쪽 끝(overflow-hidden) 칸 — 360px 미만·10억 이상은 작은 글씨로 잘림 방지(N2-calc-07, Client.tsx 와 같은 규칙) */}
             <p
-              className={`${computed.cumNet >= 100000 ? "text-xl min-[360px]:text-2xl" : "text-2xl min-[360px]:text-3xl"} sm:text-4xl font-black tabular-nums`}
+              className={`whitespace-nowrap text-3xl ${computed.cumNet >= 100000 ? "sm:text-3xl" : "sm:text-4xl"} font-black tabular-nums`}
               style={{ color: "hsl(var(--link))" }}
             >
-              <span className="whitespace-nowrap">{fmtManwonInt(animCumNet)}</span><wbr />만원
+              {fmtManwonKo(animCumNet)}
             </p>
             <p className="text-[11px] text-faint-blue mt-1 tabular-nums">
-              {[
-                fmtEok(computed.cumNet),
-                `공제 -${fmtManwonInt(computed.cumDeduct)}만원`,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
+              공제 -{fmtManwonKo(computed.cumDeduct)}
             </p>
           </div>
         </div>
