@@ -293,7 +293,7 @@ test('share data requests are never answered with a document, and a missing temp
   const f = fixture({ share: async () => assert.fail('no personal document for a data request') });
   assert.equal((await f.request('/share/opaque.txt')).status, 404);
   assert.equal((await f.request('/share/opaque', { headers: { rsc: '1' } })).status, 404);
-  const { '/share': _template, ...routes } = manifest.routes;
+  const routes = { ...manifest.routes }; delete routes['/share'];
   const handler = createPagesHandler({ ...manifest, routes }, { share: async () => assert.fail('no template') });
   const response = await handler.fetch(new Request('https://qa.invalid/share/opaque', { headers: { 'User-Agent': 'MoneySalary-QA/1.0' } }), f.env);
   assert.equal(response.status, 503); assert.equal(response.headers.get('Cache-Control'), 'private, no-store');

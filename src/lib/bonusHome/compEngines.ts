@@ -86,8 +86,8 @@ export function samsungTaiRatePct(division: DivisionId): number {
 }
 
 /**
- * TAI 계산용 월 기본급 기본값 = 연봉 × 60% ÷ 12 (가정).
- * 삼성 TAI 계산기 안내문의 '기본급은 통상 연봉의 60~75% 수준' 중 하한 — 급여명세서 기본급으로 고칠 수 있다.
+ * TAI 계산용 월 기본급 기본값 = 연봉 × 60% ÷ 12 = 연봉의 20분의 1.
+ * 한국경제 2026-07-06 https://www.hankyung.com/article/202607068178g 'TAI는 통상 연봉의 20분의 1 수준인 기본급을 기준으로 지급' — 급여명세서 기본급으로 고칠 수 있다.
  */
 export const TAI_BASE_SHARE_OF_SALARY = 0.6;
 export const defaultTaiBaseMonthly = (salary: number): number =>

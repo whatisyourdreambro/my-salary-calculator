@@ -190,16 +190,19 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     //   https://ceoscoredaily.com/page/view/2025122217312751907 · https://www.segye.com/newsView/20260706511349 · https://news.dealsitetv.com/articles/180394 (TAI)
     // base 는 그대로 — 공시 평균 1억1,000만원(근속 15.7년)은 생산직을 포함한 전 직원 값이라 사무·연구직 기본급을 되짚는 근거로 쓰지 않았다.
     salary: {
-      entry: { base: 57000000, incentive: { target: 18, max: 40, avgAmount: 7000000 } },
-      junior: { base: 70000000, incentive: { target: 18, max: 40, avgAmount: 8500000 } },
-      senior: { base: 93000000, incentive: { target: 18, max: 40, avgAmount: 11500000 } },
-      lead: { base: 124000000, incentive: { target: 25, max: 50, avgAmount: 15500000 } },
-      executive: { base: 225000000, incentive: { target: 40, max: 80, avgAmount: 95000000 } },
+      entry: { base: 57000000, incentive: { target: 12, max: 50, avgAmount: 7000000 } },
+      junior: { base: 70000000, incentive: { target: 12, max: 50, avgAmount: 8500000 } },
+      senior: { base: 93000000, incentive: { target: 12, max: 50, avgAmount: 11500000 } },
+      lead: { base: 124000000, incentive: { target: 12, max: 50, avgAmount: 15500000 } },
+      // 임원 합계 3억4,600만원 = 2025년 사업보고서 미등기임원 1인평균(57명, rcpNo=20260310003071). 기본급은 추정, 나머지를 성과급 칸에 둔다
+      executive: { base: 225000000, incentive: { target: 40, max: 80, avgAmount: 121000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "office", description: "수원·세종 사업장 근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "office", description: "수원·세종·부산 사업장 근무" } },
+    // OPI 개인 한도는 연봉의 50%라 max 도 50 으로 맞췄다(CEO스코어데일리 2026-07-01). 복지는 삼성 채용 홈페이지
+    // https://www.samsungcareers.com/subsid/detail/C40 안내 — '전액 지원'과 연 1,000만원은 근거가 없어 뺐다(2026-12-25).
     benefits: [
       { category: "financial", title: "OPI 성과급", description: "삼성 초과이익성과급 제도", value: 3600000 },
-      { category: "family", title: "자녀 학자금", description: "대학 등록금 전액 지원", value: 10000000 },
+      { category: "family", title: "식사·의료비·학자금", description: "세 끼 무료, 가족 의료비·자녀 교육비 지원" },
     ],
     culture: { score: 8.2, keywords: ["MLCC", "기판", "삼성"], pros: ["MLCC·패키지기판 분야 글로벌 경쟁력", "삼성 OPI 성과급 체계", "전장·서버용 부품 성장"], cons: ["전방 IT 수요 변동성", "삼성 특유의 높은 업무 강도"] },
     lastUpdated: "2026-12-25",

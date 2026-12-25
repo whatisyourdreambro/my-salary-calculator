@@ -9,7 +9,7 @@
 import { describe, expect, it } from "vitest";
 import { koGuides } from "@/lib/guidesContent";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
-import { RL08_EDIT_DAY, getGuideSitemapDate } from "@/lib/guideSitemapDates";
+import { getGuideSitemapDate } from "@/lib/guideSitemapDates";
 
 describe("child-support-100-2026 부모급여 문단", () => {
   const guide = koGuides.find((g) => g.slug === "child-support-100-2026")!;
@@ -22,6 +22,6 @@ describe("child-support-100-2026 부모급여 문단", () => {
   it("화면 '수정' 칩은 생기지 않고(수정일 없음), 사이트맵·RSS 날짜만 실제 수정일이다", () => {
     expect(guide.modifiedDate).toBeUndefined();
     expect(getGuideContentDate(guide)).toBe(guide.publishedDate);
-    expect(getGuideSitemapDate(guide)).toBe(RL08_EDIT_DAY);
+    expect(getGuideSitemapDate(guide)).toBe("2026-12-25"); // 광고 아래 보강을 받은 날(종전 RL08_EDIT_DAY)
   });
 });

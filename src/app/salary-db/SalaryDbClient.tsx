@@ -57,6 +57,23 @@ const TIER_BADGE_CLASS: Record<CompanyIndexItem["tier"], string> = {
  public: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
 };
 
+// 카드가 430장이라 아이콘을 카드마다 통째로 그리면 그림만 770KB 가 되어 HTML 이 구글이 읽는 한도(2MB)에 닿는다.
+// 그림은 목록 맨 앞에 한 번만 두고, 카드는 <use> 로 가리킨다. 보이는 모양과 자리는 같다.
+function CardIconSprite() {
+ return (
+ <svg aria-hidden="true" width="0" height="0" className="absolute">
+ <symbol id="sdb-users" viewBox="0 0 24 24"><Users /></symbol>
+ <symbol id="sdb-trend" viewBox="0 0 24 24"><TrendingUp /></symbol>
+ <symbol id="sdb-days" viewBox="0 0 24 24"><CalendarDays /></symbol>
+ <symbol id="sdb-arrow" viewBox="0 0 24 24"><ArrowRight /></symbol>
+ </svg>
+ );
+}
+
+function CardIcon({ name, className }: { name: "users" | "trend" | "days" | "arrow"; className: string }) {
+ return <svg aria-hidden="true" className={className}><use href={`#sdb-${name}`} /></svg>;
+}
+
 // 회사 DB 인덱스의 형제 허브 — 회사 검색 후 다른 차원(직업/산업/지역)으로
 // 한 번 더 분기해 트래픽 엔진 간 PageRank를 양방향으로 흘려보낸다.
 const SIBLING_HUBS: Array<{ href: string; label: string; sub: string; icon: React.ElementType }> = [
@@ -274,6 +291,7 @@ export default function SalaryDbClient({
 
  {/* Company Grid */}
  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+   <CardIconSprite />
  {filteredCompanies.map((company, idx) => (
  <Fragment key={company.id}>
  {/* motion.div(SSR opacity:0 인라인) 제거 — 수백 개 카드가 하이드레이션
@@ -306,7 +324,7 @@ export default function SalaryDbClient({
  {/* 가장 좁은 휴대폰과 3열이 막 시작되는 폭에서는 "1억 8,000만~2억 8,000만원"이 두 줄로 접혀 아래 광고가 최대 492px 내려갔다 — 그 폭만 글자를 줄인다(전 폭 실측) */}
  <div className="flex justify-between items-center text-sm max-[359px]:text-xs lg:max-xl:text-[13px]">
  <span className="text-muted-foreground flex items-center gap-1">
- <Users className="w-4 h-4" /> 신입 → 시니어
+ <CardIcon name="users" className="w-4 h-4" /> 신입 → 시니어
  </span>
  <span className="font-bold text-foreground tabular-nums">
  {formatManwonShortRange(company.entryBase / 10000, company.seniorBase / 10000)}
@@ -314,7 +332,7 @@ export default function SalaryDbClient({
  </div>
  <div className="flex justify-between items-center text-sm">
  <span className="text-muted-foreground flex items-center gap-1">
- <TrendingUp className="w-4 h-4" /> 인센티브 목표
+ <CardIcon name="trend" className="w-4 h-4" /> 인센티브 목표
  </span>
  <span className="font-bold text-electric tabular-nums">
  {company.incentiveTarget > 0 ? `${company.incentiveTarget}%` : "현금 중심"}
@@ -322,7 +340,7 @@ export default function SalaryDbClient({
  </div>
  <div className="flex justify-between items-center text-sm">
  <span className="text-muted-foreground flex items-center gap-1">
- <CalendarDays className="w-4 h-4" /> 주 실근무
+ <CardIcon name="days" className="w-4 h-4" /> 주 실근무
  </span>
  <span className="font-bold text-foreground tabular-nums">
  {company.weeklyHoursReal}h
@@ -335,7 +353,7 @@ export default function SalaryDbClient({
  <span className="hidden sm:inline">직급별 연봉·복지</span>
  <span className="sm:hidden">상세 리포트</span>
  </span>
- <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+ <CardIcon name="arrow" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
  </div>
  </div>
  </Link>

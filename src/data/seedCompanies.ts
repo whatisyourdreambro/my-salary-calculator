@@ -17,7 +17,7 @@ export const seedCompanies: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🏢",
  description:
- "글로벌 반도체·모바일·가전 리더. DS(반도체) / DX(가전·모바일) / 하만 3대 사업부 운영, 임직원 약 13만명. 2026년 임금협약 타결(2026-05-27 조합원 투표 가결, 찬성 73.7% — Base-up 4.1% + 성과인상률 평균 2.1%)로 셀러리캡 전면 상향 — CL2 0.76→0.80억, CL3 1.03→1.10억, CL4 (개발 1.22억/비개발 1.20억) → 개발·비개발 통합 1.30억. 2025년 공시 평균 연봉은 약 1억 5,800만원.",
+ "글로벌 반도체·모바일·가전 리더. DS(반도체) / DX(가전·모바일) 부문 운영, 임직원 약 13만명. 2026년 임금협약 타결(2026-05-27 조합원 투표 가결, 찬성 73.7% — Base-up 4.1% + 성과인상률 평균 2.1%)로 샐러리캡 전면 상향 — CL2 0.76→0.80억, CL3 1.03→1.10억, CL4 (개발 1.22억/비개발 1.20억) → 개발·비개발 통합 1.30억. 2025년 공시 평균 연봉은 약 1억 5,800만원.",
  salary: {
  // 2026-12-25: 네 구간을 아래 careerLevels(직급·연차별 표)의 같은 연차 평균으로 맞췄다. 종전 값(신입 5,600만 등)은 같은 쪽의
  // 직급표(CL2 1~2년차 7,200만)와 어긋났고 공시 평균(2025년 1억5,800만, 근속 13.7년)보다 크게 낮았다.
@@ -26,7 +26,7 @@ export const seedCompanies: CompanyProfile[] = [
  // 신입(1~2년차) = CL2 1~2년차
  entry: {
  base: 53000000,
- incentive: { target: 25, max: 50, avgAmount: 19000000 },
+ incentive: { target: 36, max: 50, avgAmount: 19000000 },
  },
  // 3~5년차 = CL2 3~4년차와 5년차
  junior: {
@@ -43,30 +43,29 @@ export const seedCompanies: CompanyProfile[] = [
  base: 100000000,
  incentive: { target: 40, max: 60, avgAmount: 40000000 },
  },
- // 임원 (상무·부사장·사장): base 1.5억 + 평균 성과급·RSU 5,000만 = 영끌 2억+.
- // 임원 cap 은 직무·사업부 적자/흑자별 차등 폭이 매우 큼.
+ // 임원: 합계 7억4,400만원은 2025년 사업보고서 미등기임원 1인평균(989명, 주식으로 받은 보수 포함) — 아래 careerLevels 와 같은 값.
+ // 종전 합계 2억원과 RSU 연 5,000만원은 근거가 없고 같은 쪽의 공시 값과 어긋났다(2026-12-25). 기본급 1억5,000만원은 추정, 나머지를 성과급 칸에 둔다.
  executive: {
  base: 150000000,
- incentive: { target: 50, max: 100, avgAmount: 50000000 },
- stock: { type: "RSU", amount: 50000000, vesting: "3 years" },
+ incentive: { target: 50, max: 100, avgAmount: 594000000 },
  },
  },
  // ─────────────────────────────────────────────────────────────
  // 삼성전자 CL(Career Level) 세부 직급 — 2026년 임금협약 타결 보도 기준(아주경제 2026-05-21 https://www.ajunews.com/view/20260521081655279, 2026-05-27 조합원 투표 가결로 타결).
- // ⚠️ 셀러리캡 수치는 위 타결 보도의 수치(공개 출처만 — 2026-10-08 운영자 지시):
+ // ⚠️ 샐러리캡 수치는 위 타결 보도의 수치(공개 출처만 — 2026-10-08 운영자 지시):
  //   - CL4: 개발 1.22억 / 비개발 1.20억 → 개발/비개발 통합 1.30억
  //   - CL3: 1.03억 → 1.10억
  //   - CL2: 0.76억 → 0.80억
  // 임금인상률: 기준인상률(Base-up) 4.1% + 성과인상률 평균 2.1% (CL/고과 차등).
  // CL1=고졸/전문대졸, CL2=대졸 사원·대리, CL3=과장·차장·책임, CL4=부장·수석.
- // 정규 진급: CL2 → 9년차 CL3 → 19년차 CL4 (단, 점수제로 연차 무관 진급 확대 추세).
+ // 진급 연차는 적지 않는다: 직급별 표준체류기간은 2022년에 없어졌고(아이뉴스24 2021-11-29 https://www.inews24.com/view/1427261)
+ // 2023년부터는 연차와 관계없이 점수를 채우면 신청한다(머니투데이 2023-01-19 https://v.daum.net/v/20230119151047373). 종전 '9년차·19년차'는 옛 제도다.
  // 영끌(총액)은 base + 평균 OPI(연봉의 25~50%) + TAI(월 기본급의 100% × 2회).
- // 반도체 사이클·사업부 흑/적자에 따라 OPI는 ±30% 변동.
  // ─────────────────────────────────────────────────────────────
  careerLevels: [
  {
  group: "CL1 (고졸·전문대졸 입사)",
- promotionNote: "고졸·전문대졸 신입은 CL1 시작. 평균 4~6년 이상 근무 + 점수 충족 시 CL2 진급 가능",
+ promotionNote: "고졸·전문대졸 신입은 CL1 시작. 점수 충족 시 CL2 진급 가능",
  steps: [
  {
  label: "CL1-1 (1~2년차)",
@@ -84,7 +83,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  group: "CL2 (대졸 신입 사원·대리)",
- promotionNote: "대졸 신입 입사 시작점. 정규 진급은 9년차 CL3. 2026년 셀캡 0.76억 → 0.80억 상향(보도)",
+ promotionNote: "대졸 신입 입사 시작점. 2026년 샐러리캡 0.76억 → 0.80억 상향(보도)",
  salaryCapManwon: 8000,
  steps: [
  {
@@ -107,7 +106,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  label: "CL2 (7~8년차)",
- description: "대리. CL3 진급 직전 — 2026 신규 셀러리캡 0.80억 도달",
+ description: "대리. CL3 진급 직전 — 2026 신규 샐러리캡 0.80억 도달",
  baseManwon: 8000,
  totalManwon: 10500,
  isCapReached: true,
@@ -116,7 +115,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  group: "CL3 (과장·차장·책임)",
- promotionNote: "CL2 → CL3 진급은 평균 9년차. 2026년 셀캡 1.03억 → 1.10억 상향(보도)",
+ promotionNote: "2026년 샐러리캡 1.03억 → 1.10억 상향(보도)",
  salaryCapManwon: 11000,
  steps: [
  {
@@ -139,7 +138,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  label: "CL3 (7~8년차)",
- description: "차장 후반. CL4 진급 임박 — 2026 신규 셀러리캡 1.10억 도달",
+ description: "차장 후반. CL4 진급 임박 — 2026 신규 샐러리캡 1.10억 도달",
  baseManwon: 11000,
  totalManwon: 15500,
  isCapReached: true,
@@ -148,12 +147,12 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  group: "CL4 (부장·수석)",
- promotionNote: "정규 진급은 19년차. 2026년 셀캡 (개발 1.22억/비개발 1.20억) → 개발/비개발 통합 1.30억 상향(보도)",
+ promotionNote: "2026년 샐러리캡 (개발 1.22억/비개발 1.20억) → 개발/비개발 통합 1.30억 상향(보도)",
  salaryCapManwon: 13000,
  steps: [
  {
  label: "CL4 (1~2년차)",
- description: "부장 진급 직후. 보도 부장 base 1억~1억 700만",
+ description: "부장 진급 직후",
  baseManwon: 11200,
  totalManwon: 16800,
  },
@@ -165,7 +164,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  label: "CL4 (5년차+)",
- description: "수석부장. 2026 신규 셀러리캡 1.30억 도달 — 임원 진급 대기 구간",
+ description: "수석부장. 2026 신규 샐러리캡 1.30억 도달 — 임원 진급 대기 구간",
  baseManwon: 13000,
  totalManwon: 19500,
  isCapReached: true,
@@ -177,7 +176,8 @@ export const seedCompanies: CompanyProfile[] = [
  // 2025년 사업보고서(DART 2026-03-10 제출 https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002820) '미등기임원 보수 현황':
  // 989명, 1인평균 744백만원(평균 재직 947명 기준). 종전 세 줄(상무·전무·사장)은 근거 없는 추정이었고 전무 직급은
  // 2021-11-29 인사제도 개편에서 부사장으로 합쳐졌다(아이뉴스24 https://www.inews24.com/view/1427261).
- promotionNote: "CL4 → 임원 진급률 약 1%",
+ // 임원 비율: 위 사업보고서의 미등기임원 989명 ÷ 직원 12만8,881명 = 0.77% (한국CXO연구소 2026-10-19 집계로도 2026년 6월 말 1,108명 ÷ 12만9,200명 = 0.86%)
+ promotionNote: "직원 대비 임원 비율 약 0.8%",
  steps: [
  {
  label: "미등기임원 (평균)",
@@ -189,43 +189,46 @@ export const seedCompanies: CompanyProfile[] = [
  ],
  workLife: {
  weeklyHours: { contract: 40, real: 48 },
- remoteWork: { policy: "office", description: "원칙적 출근, 사업부·직무별 재택 일부 허용" },
+ remoteWork: { policy: "office", description: "원칙적 출근, 출퇴근 시간은 선택근무제" },
  vacation: { days: 15, usageRate: 85 },
  },
  culture: {
  score: 8.0,
- keywords: ["성과주의", "체계적", "대기업", "OPI/TAI", "DS·DX사업부", "글로벌커리어", "CL셀러리캡"],
+ keywords: ["성과주의", "체계적", "대기업", "OPI/TAI", "DS·DX사업부", "글로벌커리어", "CL샐러리캡"],
  pros: [
  "2026 임금협약 — Base-up 4.1% + 성과인상률 평균 2.1%(CL·고과 차등)",
- "셀러리캡 전면 상향 — CL2 0.80억 / CL3 1.10억 / CL4 1.30억(개발·비개발 통합)",
+ "샐러리캡 전면 상향 — CL2 0.80억 / CL3 1.10억 / CL4 1.30억(개발·비개발 통합)",
  "OPI 성과급(연봉의 최대 50%) + TAI(월 기본급 최대 100% 연 2회)",
  "자녀출산경조금 대폭 상향 — 첫째 100만 / 둘째 200만 / 셋째이상 500만(2026 신규)",
  "사내 주택대부 제도 신설(2026) — 무주택 조합원 주거안정 지원",
  "사내 식당 3끼 무료 + 사내 병원/약국 + 가족 의료비 + 자녀 학자금",
  ],
  cons: [
- "직급별 연봉 셀러리캡(상한) 존재 — 동일 CL에서 base 인상폭 제한",
- "CL3·CL4 진급 누락 시 base 인상이 회사 인상률(2026년 합산 6.2%)에 수렴",
- "반도체 다운사이클·DS 사업부 적자 시 OPI 0% — 영끌 30% 감소 위험",
- "지방 근무(평택·기흥·온양·구미·천안) 비중 높음",
+ "직급별 연봉 샐러리캡(상한) 존재 — 동일 CL에서 base 인상폭 제한",
+ "상한에 걸리면 기본 연봉이 묶이고 인상분은 일시금(IT조선 2026-12-10)",
+ "반도체 다운사이클·DS 사업부 적자 시 OPI 0%(2023년분)",
+ "지방 사업장(구미·광주·온양) 근무 가능",
  "DS 사업부 강도(야간/교대 비중), 부서 바이 부서(부바부) 편차",
  ],
  },
+ // 2026-12-25: 항목마다 붙어 있던 '연 N만원 가치'(합계 8,760만원)는 근거가 없어 뺐다. 복지 내용은 삼성 채용 홈페이지(DS https://www.samsungcareers.com/subsid/detail/C10CAH ·
+ // DX https://www.samsungcareers.com/subsid/detail/C10CAA), 주택대부는 뉴시스 2026-10-22 https://v.daum.net/v/20261022060143135 · 뉴스1 2026-07-05, 자사주 선택은 한국경제 2026-01-12
+ // https://www.hankyung.com/article/2026011259097 , 육아휴직·선택근무는 2025년 사업보고서에서 확인했다. DART 주주 현황에 우리사주조합 보유분이 없어 '우리사주조합' 항목은 지웠다.
  benefits: [
- { category: "financial", title: "OPI (성과인센티브)", description: "연 1회, 사업부 영업이익 연동. 연봉의 최대 50% — 단, 사업부 적자 시 0% 지급(셀러리캡 상한 도달 시 가장 큰 변동성).", value: 12000000 },
- { category: "financial", title: "TAI (목표달성장려금)", description: "연 2회(상/하반기), 월 기본급의 최대 100%. OPI보다 변동성 낮음.", value: 6000000 },
- { category: "financial", title: "성과인상률", description: "기준 Base-up 4.1% 외 성과인상률 평균 2.1%를 CL/고과 차등 적용 — 합산 약 6.2%", value: 2000000 },
- { category: "financial", title: "사내 주택대부 (2026 신규)", description: "무주택 조합원 주거안정 지원 — 임금협약 타결 보도(아주경제 2026-05-21), 세부 금액·대상은 별도 인사규정", value: 5000000 },
- { category: "financial", title: "우리사주조합", description: "급여의 일정 비율을 자사주로 매입, 1년 보호예수 후 매도 가능", value: 3000000 },
- { category: "family", title: "자녀출산경조금 (2026 상향)", description: "첫째 30→100만 / 둘째 50→200만 / 셋째이상 100→500만으로 대폭 상향", value: 1000000 },
- { category: "family", title: "자녀 학자금", description: "유치원~대학교 학자금 지원, 2자녀 출산 시 추가 지원", value: 18000000 },
- { category: "family", title: "출산·육아 휴직", description: "육아휴직 보장 + 자녀양육수당", value: 2000000 },
- { category: "health", title: "사내 병원/약국 + 가족 의료비", description: "임직원 및 가족 의료비 지원, 평택·기흥·수원 종합검진 무료", value: 2000000 },
- { category: "lifestyle", title: "삼시세끼 무료", description: "아침·점심·저녁 사내식당 무료 제공 (전 사업장)", value: 3600000 },
- { category: "lifestyle", title: "휴양소·콘도 지원", description: "전국 휴양소 + 콘도 회원권 무상 이용", value: 500000 },
- { category: "lifestyle", title: "변형교대 휴일근무 보상 개선 (2026 신규)", description: "변형교대 지정근무일 휴일근로 시 통상시급 4시간분 추가 지급", value: 1000000 },
- { category: "growth", title: "글로벌 MBA·박사 파견", description: "선발 시 학비 전액 + 급여 지급 (해외 명문대 위주)", value: 50000000 },
- { category: "growth", title: "사내 교육·자격증 지원", description: "직무 교육 + 어학·자격증 비용 환급", value: 1500000 },
+ { category: "financial", title: "OPI (성과인센티브)", description: "연 1회(1월). 목표를 넘긴 이익의 20% 안에서 연봉의 최대 50%. DS부문은 2023년분 0%, 2025년분 47%." },
+ { category: "financial", title: "TAI (목표달성장려금)", description: "연 2회(상/하반기), 월 기본급의 최대 100%. OPI보다 변동성 낮음." },
+ { category: "financial", title: "성과인상률", description: "기준 Base-up 4.1% 외 성과인상률 평균 2.1%를 CL/고과 차등 적용 — 합산 약 6.2%" },
+ { category: "financial", title: "사내 주택대부 (2026 신규)", description: "무주택 직원에게 연 1.5%로 최대 5억원(2026년 9월 신청 시작, 뉴시스 2026-10-22). 수도권·광역시는 85㎡ 이하" },
+ { category: "financial", title: "OPI 자사주 선택", description: "OPI의 최대 50%를 자사주로 받으면 15%를 주식으로 추가(2026년)" },
+ { category: "family", title: "자녀출산경조금 (2026 상향)", description: "첫째 30→100만 / 둘째 50→200만 / 셋째이상 100→500만으로 대폭 상향" },
+ { category: "family", title: "자녀 학자금", description: "유치원~대학교 학자금 지원" },
+ { category: "family", title: "출산·육아 휴직", description: "2025년 육아휴직 사용률 여성 95.5%, 남성 14.4%" },
+ { category: "health", title: "사내 병원/약국 + 가족 의료비", description: "임직원 및 가족 의료비 지원, DX부문은 배우자까지 건강검진" },
+ { category: "lifestyle", title: "삼시세끼 무료", description: "아침·점심·저녁 사내식당 무료 제공" },
+ { category: "lifestyle", title: "휴양소 지원", description: "전국 휴양소를 법인 회원가로 이용" },
+ { category: "lifestyle", title: "변형교대 휴일근무 보상 개선 (2026 신규)", description: "변형교대 지정근무일 휴일근로 시 통상시급 4시간분 추가 지급" },
+ { category: "growth", title: "글로벌 MBA·박사 파견", description: "국내외 석·박사 과정 파견, 해외 MBA 지원(선발)" },
+ { category: "growth", title: "지역전문가", description: "최대 2년 해외에 파견해 언어와 문화를 배우는 제도(선발)" },
  ],
  lastUpdated: "2026-12-25",
  },
@@ -404,9 +407,11 @@ export const seedCompanies: CompanyProfile[] = [
  incentive: { target: 30, max: 60, avgAmount: 45000000 },
  stock: { type: "RSU", amount: 80000000, vesting: "3 years" },
  },
+ // 임원: 합계 5억3,900만원은 2025년 사업보고서 미등기임원 1인평균(DART 2026-03) — 아래 careerLevels 와 같은 값(2026-12-25, 종전 4억5,000만원은 근거 없음).
+ // 기본급 3억원은 추정이고 나머지를 성과급 칸에 둔다.
  executive: {
  base: 300000000,
- incentive: { target: 50, max: 100, avgAmount: 150000000 },
+ incentive: { target: 50, max: 100, avgAmount: 239000000 },
  },
  },
  // 직급별 연봉 — 사업보고서 공시(2025)·잡코리아 집계 초봉 보도·데이터뉴스(임원) 기반. 추정 창작 금지.
@@ -458,7 +463,7 @@ export const seedCompanies: CompanyProfile[] = [
  { category: "financial", title: "스톡그랜트", description: "자사주 지급, 2025년 종료", value: 0 },
  { category: "lifestyle", title: "커넥티드 워크", description: "원격 근무 지원금 (월 15만원)", value: 1800000 },
  ],
- lastUpdated: "2026-08-15",
+ lastUpdated: "2026-12-25",
  },
  // 4. Kakao
  {
@@ -482,7 +487,9 @@ export const seedCompanies: CompanyProfile[] = [
  junior: { base: 65000000, incentive: { target: 15, max: 30, avgAmount: 10000000 }, stock: { type: "RSU", amount: 15000000, vesting: "4 years" } },
  senior: { base: 90000000, incentive: { target: 20, max: 40, avgAmount: 18000000 }, stock: { type: "RSU", amount: 30000000, vesting: "4 years" } },
  lead: { base: 130000000, incentive: { target: 25, max: 50, avgAmount: 30000000 }, stock: { type: "RSU", amount: 50000000, vesting: "4 years" } },
- executive: { base: 250000000, incentive: { target: 50, max: 100, avgAmount: 100000000 }, stock: { type: "RSU", amount: 100000000, vesting: "4 years" } },
+ // 임원: 합계 4억3,700만원은 2025년 사업보고서 미등기임원 53명 1인평균(주식으로 받은 보수 포함) — 아래 careerLevels 와 같은 값(2026-12-25, 종전 3억5,000만원과 RSU 1억원은 근거 없음).
+ // 기본급 2억5,000만원은 추정이고 나머지를 성과급 칸에 둔다.
+ executive: { base: 250000000, incentive: { target: 50, max: 100, avgAmount: 187000000 } },
  },
  // 직급별 연봉 — 2025년 사업보고서 공시(새턴경제 2026-06)·머니투데이 2025-03 기반. 추정 창작 금지.
  // 신입 초봉은 비공시·개별 협상제이고 채용 플랫폼 추정치는 공시 평균과 괴리가 커 수치 미기재
@@ -530,7 +537,7 @@ export const seedCompanies: CompanyProfile[] = [
  pros: ["자유로운 연차 사용", "3년마다 돌아오는 안식휴가", "수평적인 소통 문화"],
  cons: ["잦은 조직 개편", "부서바부서(케바케) 심함"],
  },
- lastUpdated: "2026-08-15",
+ lastUpdated: "2026-12-25",
  },
  // 5. Coupang
  {
