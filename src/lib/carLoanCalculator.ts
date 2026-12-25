@@ -18,7 +18,7 @@ export interface CarLoanResult {
  totalPayment: number;
 }
 
-// 추천 목록의 참고 가격(원). 차종 수(84)와 첫 카드는 scripts/qa-calculator-experience.mjs 가 고정한다 — 더하거나 뺄 때 함께 고친다.
+// 추천 목록의 참고 가격(원). 기본 연봉 6,000만원에서 보이는 차 수(84)와 기아 모닝 카드는 scripts/qa-calculator-experience.mjs 가 고정한다 — 더하거나 뺄 때 함께 고친다.
 const carDatabase: Car[] = [
  // 경차 (쉐보레 더 넥스트 스파크는 2022년 단종으로 2026-11-18 삭제)
  { name: "기아 모닝", price: 13000000, category: "경차" },
