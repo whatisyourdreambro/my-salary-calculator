@@ -31,7 +31,7 @@ describe("군인 봉급표 전체", () => {
     const html = renderToStaticMarkup(createElement(MilitaryPayFullTable));
     expect(html).toContain(`${MILITARY_PAY_YEAR}년 군인 봉급표 전체`);
     if (MILITARY_PAY_YEAR === 2026) expect(html).not.toContain("올랐습니다");
-    expect(html.match(/<table/g)).toHaveLength(3);
+    expect(html.match(/<table/g)).toHaveLength(4);
   });
 
   it("표는 본문의 마지막 광고 아래에 있다", () => {

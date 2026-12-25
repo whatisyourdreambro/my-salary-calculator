@@ -6,7 +6,8 @@ import { MILITARY_PAY_FULL, MILITARY_RANKS, type MilitaryRank } from "@/lib/mili
 const GROUPS: readonly { title: string; ranks: readonly MilitaryRank[] }[] = [
   { title: "부사관", ranks: ["하사", "중사", "상사", "원사"] },
   { title: "위관장교와 준위", ranks: ["소위", "중위", "대위", "준위"] },
-  { title: "영관장교와 장성", ranks: ["소령", "중령", "대령", "준장", "소장"] },
+  { title: "영관장교", ranks: ["소령", "중령", "대령"] },
+  { title: "장성", ranks: ["준장", "소장"] },
 ];
 const won = (value: number) => value.toLocaleString("ko-KR");
 const percent = (now: number, before: number) => Math.round((now / before - 1) * 1000) / 10;

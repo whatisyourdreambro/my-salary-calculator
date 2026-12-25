@@ -20,7 +20,7 @@ export default function SecurityPayFullTable() {
   return (
     <details id="security-full-table" className="group mb-12 scroll-mt-24 rounded-3xl border border-canvas-200 bg-white">
       <summary className="flex cursor-pointer items-center justify-between gap-3 p-5 text-base font-black text-navy sm:px-8 sm:py-6">
-        공안직 봉급표 전체 보기 (교정·형사법무·출입국)
+        공안직 봉급표 전체 보기
         <ArrowRight className="h-4 w-4 shrink-0 text-electric transition-transform group-open:rotate-90" />
       </summary>
       <div className="px-5 pb-6 sm:px-8 sm:pb-8">
