@@ -398,12 +398,12 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
             </section>
           )}
 
-          {/* MI-13 (2026-11-18 R5 JOBS 재착지, 운영자 질문 2 예): 공기업 연봉 → 공기업·공공기관 연봉 계산기 — 마지막 광고(MultiplexAd) 아래 마지막 자식 */}
+          {/* MI-13 (2026-11-18 R5 JOBS 재착지, 운영자 질문 2 예): 공기업 연봉 → 공기업·공공기관 연봉 순위 — 마지막 광고(MultiplexAd) 아래 마지막 자식 */}
           {industry.id === "public-enterprise" && (
             <p data-msy-module="industry-after-ads" className="mt-8 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-              공기업·공공기관 연봉 공시(ALIO·클린아이) 확인 방법과 내 연보수 기준 월 실수령액은{" "}
+              공공기관과 지방공기업의 신입 초봉과 평균연봉(ALIO·클린아이 공시)은{" "}
               <Link href="/public-institutions" className="font-bold text-blue-600 dark:text-blue-400 hover:underline">
-                공기업·공공기관 연봉 계산기
+                공기업·공공기관 연봉 순위
               </Link>
               에서 볼 수 있습니다.
             </p>

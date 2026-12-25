@@ -45,7 +45,7 @@ describe("회사 자료", () => {
 
   it("임원 총액은 2025년 사업보고서의 미등기임원 1인평균이다", () => {
     expect(Object.fromEntries(IDS.slice(0, 6).map((id) => [id, total(id, "executive")]))).toEqual({
-      "dl-enc": 32500, hyundai: 56300, kia: 44600, "hd-hyundai-heavy": 42300, "hyundai-enc": 34800, kai: 32500,
+      "dl-enc": 32500, hyundai: 56300, kia: 44600, "hd-hyundai-heavy": 42341, "hyundai-enc": 34800, kai: 32500,
     });
   });
 

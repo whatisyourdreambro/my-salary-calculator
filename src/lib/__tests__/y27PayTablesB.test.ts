@@ -24,8 +24,8 @@ const TOTALS: Readonly<Record<string, readonly number[]>> = {
   ibk: [6000, 6800, 8350, 11700, 29100],
   "nh-bank": [6500, 8200, 11200, 15300, 22300],
   "hyundai-marine": [5800, 7350, 9900, 13350, 34600],
-  "kb-insurance": [5800, 7200, 9850, 13450, 28800],
-  "meritz-fire": [9750, 10900, 14700, 20000, 42000],
+  "kb-insurance": [5800, 7200, 9850, 13450, 28100],
+  "meritz-fire": [9750, 10900, 14700, 20000, 74835],
 };
 
 describe("은행·보험 직급별 연봉표", () => {
@@ -34,6 +34,7 @@ describe("은행·보험 직급별 연봉표", () => {
     expect(now).toEqual(totals);
     for (let i = 1; i < now.length; i++) {
       expect(now[i]).toBeGreaterThan(now[i - 1]);
+      if (RANKS[i] === "executive" && get(id).salary.executive.filedPeople) continue; // 공시된 임원 평균은 합계뿐이다
       expect(base(id, RANKS[i])).toBeGreaterThan(base(id, RANKS[i - 1]));
       expect(incentive(id, RANKS[i])).toBeGreaterThanOrEqual(incentive(id, RANKS[i - 1]));
     }

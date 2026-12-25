@@ -94,7 +94,6 @@ describe("회사 데이터 사실 정정 — 광고 위 같은 폭 이하 (R09 c
         expect(s[lv].incentive.target, `${id} ${lv}`).toBe(25);
         expect(s[lv].incentive.max, `${id} ${lv}`).toBe(42);
       }
-      expect(s.executive.incentive.max, id).toBe(50);
       const ratio = ((s.entry.incentive.avgAmount ?? 0) / s.entry.base) * 100;
       expect(ratio, id).toBeGreaterThan(s.entry.incentive.target);
       expect(ratio, id).toBeLessThan(s.entry.incentive.max);

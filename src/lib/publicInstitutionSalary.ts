@@ -1,7 +1,6 @@
 import { calculateSalary2026, type TaxResult } from "./TaxLogic";
 
 export const PUBLIC_INSTITUTION_SALARY_PATH = "/public-institutions";
-export const PUBLIC_INSTITUTION_SALARY_TITLE = "공기업·공공기관 연봉 계산기";
 
 export interface PublicInstitutionSalaryInput {
   annualPay: number;

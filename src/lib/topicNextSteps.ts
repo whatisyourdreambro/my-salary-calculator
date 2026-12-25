@@ -15,7 +15,7 @@ const destinations: Record<string, Omit<TopicLink, 'href'>> = {
   '/health-insurance-2026': { title: '2026 건강보험료 안내', description: '가계 예산에서 빠져나가는 건강보험료의 기준과 부담을 살펴보세요.' },
   '/year-end-tax-settlement-2026': { title: '2026 연말정산 준비', description: '급여·상여금과 공제 항목을 정리해 연말정산 준비에 연결하세요.' },
   '/chuseok-bonus-2026': { title: '명절 상여금의 세금과 지급 기준', description: '명절 상여금을 받았을 때 급여·세금 처리와 사용 계획을 함께 확인하세요.' },
-  '/public-institutions': { title: '공공기관 연봉 비교', description: '공무원 보수와 구분해 공공기관의 공시 연봉·채용 조건을 비교하세요.' },
+  '/public-institutions': { title: '공기업·공공기관 연봉 순위', description: '공공기관과 지방공기업 521곳의 신입 초봉과 평균연봉을 순위로 확인하세요.' },
   '/civil-servant-pay-2027': { title: '2027 공무원 봉급 전망', description: '통과된 예산 3.9%를 적용한 9급~5급 예상 월급을 확인하세요.' },
   '/civil-servant-pay-2026': { title: '2026 공무원 봉급표', description: '일반직 9급~5급의 2026년 확정 봉급을 호봉별로 확인하세요.' },
   '/teacher-pay-2026': { title: '2026 교사 호봉표', description: '유치원·초등·중등 교원의 2026년 호봉별 월급을 확인하세요.' },

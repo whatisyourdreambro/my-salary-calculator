@@ -90,7 +90,8 @@ export default function CompanyNarrative({ company }: Props) {
     (company.salary.junior.incentive.avgAmount || 0) +
     (company.salary.senior.incentive.avgAmount || 0) +
     (company.salary.lead.incentive.avgAmount || 0) +
-    (company.salary.executive.incentive.avgAmount || 0)
+    // 공시 합계만 있는 임원은 성과급이 0 으로 담겨 있다 — '인센티브 없음'으로 세지 않는다
+    (company.salary.executive.filedPeople || company.salary.executive.incentive.avgAmount || 0)
   );
 
   // 성과급 지급률 보도가 없어 신입·시니어 평균을 0 으로 비워 둔 회사(SK바이오사이언스) — '평균 0만원 추정'도, '지급이 없었다'도 사실이 아니다
@@ -218,8 +219,11 @@ export default function CompanyNarrative({ company }: Props) {
           3~5년차)는 <strong>{formatSalaryKorean(juniorTotal)}</strong>, 시니어(과장·차장,
           6~10년차)는 <strong>{formatSalaryKorean(seniorTotal)}</strong>,
           리드(차장·부장, 11~15년차)는 <strong>{formatSalaryKorean(leadTotal)}</strong>,
-          임원급은 <strong>{formatSalaryKorean(executiveTotal)}</strong> 수준에
-          도달합니다.
+          {company.salary.executive.filedPeople ? (
+            <>임원은 <strong>{formatSalaryKorean(executiveTotal)}</strong>(공시 평균)입니다.</>
+          ) : (
+            <>임원급은 <strong>{formatSalaryKorean(executiveTotal)}</strong> 수준에 도달합니다.</>
+          )}
         </p>
 
         <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">

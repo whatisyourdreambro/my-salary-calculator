@@ -327,6 +327,7 @@ function salaryTupleKey(c: CompanyProfile): string {
   return SALARY_TUPLE_LEVELS.map((level) => c.salary[level].base).join("|");
 }
 
+/** 회사 id → 같은 표를 쓰는 회사들. 자체 추정 원본(allCompanies)으로 묶는다 — 화면의 임원 금액은 공시값으로 바뀌어 있어 그대로 견주면 묶음이 풀린다 */
 const salaryGroupMap: Map<string, CompanyProfile[]> = (() => {
   const map = new Map<string, CompanyProfile[]>();
   for (const c of allCompanies) {
@@ -335,7 +336,7 @@ const salaryGroupMap: Map<string, CompanyProfile[]> = (() => {
     if (bucket) bucket.push(c);
     else map.set(key, [c]);
   }
-  return map;
+  return new Map([...map.values()].flatMap((bucket) => bucket.map((c) => [c.id, bucket] as const)));
 })();
 
 /**
@@ -343,7 +344,7 @@ const salaryGroupMap: Map<string, CompanyProfile[]> = (() => {
  * 그룹이 없으면(=이 회사만의 튜플이면) 빈 배열.
  */
 export function getSalaryGroupPeers(company: CompanyProfile): CompanyProfile[] {
-  const group = salaryGroupMap.get(salaryTupleKey(company));
+  const group = salaryGroupMap.get(company.id);
   if (!group || group.length < 2) return [];
   return group.filter((c) => c.id !== company.id);
 }

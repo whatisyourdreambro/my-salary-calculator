@@ -91,6 +91,8 @@ describe("Dataset license (A23)", () => {
     "salary-db/listed/industry/[industryId]/page.tsx",
     // G3 (2026-11-01): 한국부동산원 R-ONE 통계 — citation 이 원 출처를 가리키고 사이트 정책을 license 로 붙이지 않는다
     "calc/bonus-home-plan/page.tsx",
+    // 알리오·클린아이 공시 원자료 파생(2026-12-26)
+    "public-institutions/page.tsx",
   ])("%s (외부 기관 원자료 파생) 에는 license 를 넣지 않는다", (file) => {
     expect(read(file)).not.toMatch(/license:/);
   });
@@ -101,6 +103,7 @@ describe("Dataset license (A23)", () => {
       "salary-db/listed/MetricRankingView.tsx",
       "salary-db/listed/industry/[industryId]/page.tsx",
       "calc/bonus-home-plan/page.tsx",
+      "public-institutions/page.tsx",
     ]);
     const files: string[] = [];
     const walk = (dir: string, rel = "") => {

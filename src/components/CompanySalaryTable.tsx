@@ -66,7 +66,9 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
   const rows = ranks.map((rank) => {
     const comp = company.salary[rank];
     // 공시 초임 행: 총 연봉은 공시 합계, 성과급 칸은 공시 값, 기본급 칸은 나머지(수당 포함)
-    const years = rank === "entry" && officialEntry ? "(첫해)" : RANK_LABELS[rank].years; // 공시 초임은 첫해 금액 — 2년차부터는 성과급이 더해진다
+    // 공시 초임은 첫해 금액 — 2년차부터는 성과급이 더해진다. 임원이 공시된 미등기임원 평균이면 그렇게 적는다
+    const filedPeople = comp.filedPeople ?? 0;
+    const years = rank === "entry" && officialEntry ? "(첫해)" : filedPeople > 0 ? "(미등기)" : RANK_LABELS[rank].years;
     const { base, incentive, total } = companySalaryTableRow(company, rank);
     const stockValue = comp.stock?.amount || 0;
     const totalWithStock = total + stockValue;
@@ -86,7 +88,8 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
       label: `${RANK_LABELS[rank].ko} ${years}`,
       name: RANK_LABELS[rank].ko,
       years,
-      range: RANK_LABELS[rank].range,
+      range: filedPeople > 0 ? `${filedPeople.toLocaleString("ko-KR")}명 평균` : RANK_LABELS[rank].range,
+      filed: filedPeople > 0,
       base,
       incentive,
       stock: stockValue,
@@ -155,7 +158,7 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
                   {fmt(row.netMonthly)}원
                 </td>
                 <td className="px-2 py-3.5 text-right text-muted-blue dark:text-canvas-300 tabular-nums sm:px-4">
-                  {fmt(row.base)}원
+                  {row.filed ? "합계만 공시" : `${fmt(row.base)}원`}
                 </td>
                 <td className="px-2 py-3.5 text-right text-muted-blue dark:text-canvas-300 tabular-nums sm:px-4">
                   {row.incentive > 0 ? `${fmt(row.incentive)}원` : "—"}
@@ -222,7 +225,7 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
             연봉 성장 곡선
           </p>
           <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
-            {officialEntry ? <>{company.name.ko} 신입 초임 </> : <>{company.name.ko} 신입 추정 </>}<strong className="text-navy dark:text-canvas-50">{fmt(rows[0].total)}원</strong>{publicPay ? "에서 임원 공시 " : "에서 임원 추정 "}<strong className="text-navy dark:text-canvas-50">{fmt(rows[4].total)}원</strong>까지
+            {officialEntry ? <>{company.name.ko} 신입 초임 </> : <>{company.name.ko} 신입 추정 </>}<strong className="text-navy dark:text-canvas-50">{fmt(rows[0].total)}원</strong>{publicPay || rows[4].filed ? "에서 임원 공시 " : "에서 임원 추정 "}<strong className="text-navy dark:text-canvas-50">{fmt(rows[4].total)}원</strong>까지
             약 <strong className="text-electric">{(rows[4].total / rows[0].total).toFixed(1)}배</strong>
             {officialEntry
               ? " 상승. 업종 비교는 아래에서 확인하세요."

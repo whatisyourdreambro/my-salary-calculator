@@ -140,14 +140,13 @@ function widthDelta(after: string, before: string): number {
 }
 
 describe("SK하이닉스 incentive — 최대 150 (연봉 대비), 운영자 2026-11-22", () => {
-  it("신입·주니어·시니어·리드 max 150, target 50 그대로, 임원 행은 종전 50/50 그대로", () => {
+  it("신입·주니어·시니어·리드 max 150, target 50 그대로, 임원 행은 공시된 합계만", () => {
     const s = hynix().salary;
     for (const lv of LEVELS) {
       expect(s[lv].incentive.max, lv).toBe(150);
       expect(s[lv].incentive.target, lv).toBe(50);
     }
-    expect(s.executive.incentive.target).toBe(50);
-    expect(s.executive.incentive.max).toBe(50);
+    expect(s.executive.filedPeople).toBe(203); // 2025년 미등기임원 1인 평균 9억 200만원(기본급·성과급 구분 없음)
   });
 
   it("평균 성과급 비율(avgAmount/base)은 50 과 새 max 150 사이 — 종전 max 50 은 이 비율보다 작았다", () => {
