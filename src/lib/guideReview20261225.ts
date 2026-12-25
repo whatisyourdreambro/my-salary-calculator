@@ -31,28 +31,29 @@ export const GUIDE_FULL_REVIEW_SLUGS: ReadonlySet<string> = new Set(`
   minimum-wage-2026 minimum-wage-impact-2026 minus-loan-vs-credit-loan-2026 monthly-rent-tax-credit mortgage-refinance-guide-2026
   moving-company-bonus-2026 multi-home-heavy-tax-2026 national-pension-strategy-2026 naver-rsu-tax-strategy-2026 nekarakubae-salary-truth
   newborn-special-loan-application-2026 newlywed-asset-tax-saving-2026 newlywed-child-birth-benefit-2026 newlywed-deduction-first-year-2026
-  newlywed-joint-ownership-2026 newlywed-loan-limit-2x-2026 newlywed-tax-benefits-2026 officetel-investment one-home-capital-gains-12eok-2026
-  one-home-prop-tax-12eok-2026 optional-continue-after-bonus-2026 other-income-tax-strategy-2026 out-of-pocket-limit-2026 overseas-resident-tax-2026
-  overtime-night-holiday-pay-2026 overtime-pay-calculation overtime-proof-claim-2026 p2p-investment-risk p2p-investment-tax-2026
-  parcel-vs-occupancy-right-tax-2026 parent-support-deduction-integration-2026 parental-leave-6plus6-2026 parental-leave-complete-guide
-  pension-savings-fund performance-pay-complete-2026 personal-vs-corporation-tax-2026 postpartum-medical-deduction-200man-2026 power-company-salary-2026
-  property-downsizing-1home-2026 public-company-salary-ranking-2026 public-sector-vs-private real-estate-capital-gains-2026
-  real-estate-tax-comprehensive real-estate-vs-stock real-life-insurance-combo-2026 reconstruction-redevelopment redevelopment-tax-3-step-2026
-  reits-investment reits-tax-vs-direct-real-estate-2026 remote-work-tax-2026 remote-work-tools rent-deposit-protection
-  rental-business-prop-tax-exclusion-2026 rental-dispute-protection-2026 rental-income-2000man-tax-2026 rental-income-tax-2026
-  rental-report-obligation-2026 resume-writing-tips retention-bonus-3year-split-2026 retirement-home-strategy-2026 retirement-planning
-  reverse-mortgage-2026 rule-of-72 salary-guide-2026 salary-negotiation-real-scripts-2026 salary-negotiation-script-2026 salary-peak-system
-  samsung-bonus-treasury-stock-15-trillion-2026 samsung-ds-special-bonus-details-oct-2026 samsung-electronics-stock-2026 samsung-employee-rsu-stock
-  samsung-hynix-2026-deepdive samsung-medison-salary-2026 samsung-opi-forecast-2027 samsung-opi-tai-complete-2026 samsung-special-bonus-q3-preview-2027
-  samsung-vs-hynix-employee-comparison samsung-vs-sk-hynix-stock-bonus-2026 samsung-wage-negotiation-2026 semiconductor-cycle-2026
-  semiconductor-entry-salary-2026 semiconductor-performance-bonus-tax severance-lump-vs-irp-2026 severance-pay-guide sexual-harassment-protection-2026
-  side-hustle-tax-2026 side-income-tax-pipeline sign-on-bonus-tax-2026 signing-bonus-strategy sk-hynix-bonus-renegotiation-sept-2026
-  sk-hynix-employee-bonus-stock sk-hynix-ps-cash-vs-stock-scenarios-2026 sk-hynix-ps-forecast-2027 sk-hynix-ps-history-2026-prospect sk-hynix-stock-2026
-  sk-hynix-wage-2026 standard-vs-special-deduction-2026 stock-investment-beginner-2026 stock-option-exercise-timing-2026 stock-option-with-bonus-2026
-  stock-options-rsu-valuation subscription-account-tips tax-amnesty-self-report-2026 tax-free-meal-commute-2026 tax-reduction-disabled-2026
-  tax-refund-mistakes-2026 toss-rsu-ipo-tax-2026 total-income-adjustment-bonus-2026 unemployment-benefits-complete unemployment-insurance-2026
-  us-dividend-withholding-15-2026 us-stock-tax-saving-5strategies-2026 us-treasury-bond vat-filing-2026 vat-refund-2026 veteran-benefit-2026
-  voluntary-vs-recommended-resignation-2026 wage-delayed-claim-2026 work-contract-check-7-2026 year-end-tax-2026 year-end-tax-deductions-guide
-  year-end-tax-refund-secrets-2026 youth-3account-combination-2026 youth-benefits-2026 youth-housing-dream-1eok-2026 youth-housing-station
-  youth-investment-savings-tax-free-2026 youth-jump-account-2026 youth-k-pass-mass-transit-2026 youth-leap-account-2026 youth-monthly-rent-support-2026
+  newlywed-didimdol-bomgijari-2026 newlywed-joint-ownership-2026 newlywed-loan-limit-2x-2026 newlywed-tax-benefits-2026 officetel-investment
+  one-home-capital-gains-12eok-2026 one-home-prop-tax-12eok-2026 optional-continue-after-bonus-2026 other-income-tax-strategy-2026
+  out-of-pocket-limit-2026 overseas-resident-tax-2026 overtime-night-holiday-pay-2026 overtime-pay-calculation overtime-proof-claim-2026
+  p2p-investment-risk p2p-investment-tax-2026 parcel-vs-occupancy-right-tax-2026 parent-support-deduction-integration-2026 parental-leave-6plus6-2026
+  parental-leave-complete-guide pension-savings-fund performance-pay-complete-2026 personal-vs-corporation-tax-2026
+  postpartum-medical-deduction-200man-2026 power-company-salary-2026 property-downsizing-1home-2026 public-company-salary-ranking-2026
+  public-sector-vs-private real-estate-capital-gains-2026 real-estate-tax-comprehensive real-estate-vs-stock real-life-insurance-combo-2026
+  reconstruction-redevelopment redevelopment-tax-3-step-2026 reits-investment reits-tax-vs-direct-real-estate-2026 remote-work-tax-2026
+  remote-work-tools rent-deposit-protection rental-business-prop-tax-exclusion-2026 rental-dispute-protection-2026 rental-income-2000man-tax-2026
+  rental-income-tax-2026 rental-report-obligation-2026 resume-writing-tips retention-bonus-3year-split-2026 retirement-home-strategy-2026
+  retirement-planning reverse-mortgage-2026 rule-of-72 salary-guide-2026 salary-negotiation-real-scripts-2026 salary-negotiation-script-2026
+  salary-peak-system samsung-bonus-treasury-stock-15-trillion-2026 samsung-ds-special-bonus-details-oct-2026 samsung-electronics-stock-2026
+  samsung-employee-rsu-stock samsung-hynix-2026-deepdive samsung-medison-salary-2026 samsung-opi-forecast-2027 samsung-opi-tai-complete-2026
+  samsung-special-bonus-q3-preview-2027 samsung-vs-hynix-employee-comparison samsung-vs-sk-hynix-stock-bonus-2026 samsung-wage-negotiation-2026
+  semiconductor-cycle-2026 semiconductor-entry-salary-2026 semiconductor-performance-bonus-tax severance-lump-vs-irp-2026 severance-pay-guide
+  sexual-harassment-protection-2026 side-hustle-tax-2026 side-income-tax-pipeline sign-on-bonus-tax-2026 signing-bonus-strategy
+  sk-hynix-bonus-renegotiation-sept-2026 sk-hynix-employee-bonus-stock sk-hynix-ps-cash-vs-stock-scenarios-2026 sk-hynix-ps-forecast-2027
+  sk-hynix-ps-history-2026-prospect sk-hynix-stock-2026 sk-hynix-wage-2026 standard-vs-special-deduction-2026 stock-investment-beginner-2026
+  stock-option-exercise-timing-2026 stock-option-with-bonus-2026 stock-options-rsu-valuation subscription-account-tips tax-amnesty-self-report-2026
+  tax-free-meal-commute-2026 tax-reduction-disabled-2026 tax-refund-mistakes-2026 toss-rsu-ipo-tax-2026 total-income-adjustment-bonus-2026
+  unemployment-benefits-complete unemployment-insurance-2026 us-dividend-withholding-15-2026 us-stock-tax-saving-5strategies-2026 us-treasury-bond
+  vat-filing-2026 vat-refund-2026 veteran-benefit-2026 voluntary-vs-recommended-resignation-2026 wage-delayed-claim-2026 work-contract-check-7-2026
+  year-end-tax-2026 year-end-tax-deductions-guide year-end-tax-refund-secrets-2026 youth-3account-combination-2026 youth-benefits-2026
+  youth-housing-dream-1eok-2026 youth-housing-dream-account-detail-2026 youth-housing-station youth-investment-savings-tax-free-2026
+  youth-jump-account-2026 youth-k-pass-mass-transit-2026 youth-leap-account-2026 youth-monthly-rent-support-2026 youth-subscription-60points-2026
 `.trim().split(/\s+/));

@@ -315,6 +315,18 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "stock-option-with-bonus-2026": ["28821896a4552829", "2026-12-25"],
   "toss-rsu-ipo-tax-2026": ["340e92462539518f", "2026-12-25"],
   "total-income-adjustment-bonus-2026": ["3c79ca45f3b11b64", "2026-12-25"],
+  "credit-score-850-strategy-2026": ["06288494de8f1a8d", "2026-12-25"],
+  "internet-bank-savings-5percent-2026": ["5441e81c9a024083", "2026-12-25"],
+  "newlywed-asset-tax-saving-2026": ["bcaab5697d4254f8", "2026-12-25"],
+  "newlywed-didimdol-bomgijari-2026": ["72b8533564823ff1", "2026-12-25"],
+  "newlywed-loan-limit-2x-2026": ["56194ee4dac9db8e", "2026-12-25"],
+  "youth-3account-combination-2026": ["89f7c3975626b116", "2026-12-25"],
+  "youth-housing-dream-1eok-2026": ["0fb126974cfb611b", "2026-12-25"],
+  "youth-housing-dream-account-detail-2026": ["017f5cf495733314", "2026-12-25"],
+  "youth-investment-savings-tax-free-2026": ["a0d2da83cbdc697e", "2026-12-25"],
+  "youth-leap-account-2026": ["836055651f02d3e8", "2026-12-25"],
+  "youth-monthly-rent-support-2026": ["e50999d8bb169bc3", "2026-12-25"],
+  "youth-subscription-60points-2026": ["7e7a1f0acf1c7741", "2026-12-25"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);

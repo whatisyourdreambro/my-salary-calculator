@@ -417,7 +417,7 @@ const internetBankSavings = `
 <table class="w-full text-sm border border-border">
 <thead class="bg-secondary"><tr><th class="p-3">상품</th><th class="p-3">기본금리</th><th class="p-3">우대 후</th><th class="p-3">한도</th></tr></thead>
 <tbody>
-<tr class="border-t"><td class="p-3">카카오뱅크 26주적금</td><td class="p-3">3.5%</td><td class="p-3">최대 7.0%</td><td class="p-3">월 10만원 (26주)</td></tr>
+<tr class="border-t"><td class="p-3">카카오뱅크 26주적금</td><td class="p-3">3.5%</td><td class="p-3">최대 7.0%</td><td class="p-3">첫 1만원 (26주)</td></tr>
 <tr class="border-t"><td class="p-3">토스뱅크 자유적금</td><td class="p-3">4.0%</td><td class="p-3">최대 5.5%</td><td class="p-3">월 100만원</td></tr>
 <tr class="border-t"><td class="p-3">케이뱅크 코드K 자유적금</td><td class="p-3">3.5%</td><td class="p-3">최대 5.0%</td><td class="p-3">월 30만원</td></tr>
 <tr class="border-t"><td class="p-3">신한 쏠편한 정기적금</td><td class="p-3">3.2%</td><td class="p-3">최대 4.7%</td><td class="p-3">월 100만원</td></tr>
@@ -566,7 +566,7 @@ const creditScore850 = `
 <li>· 10만원 이상을 5영업일 넘게 연체</li>
 <li>· 마통 한도 가까이 사용</li>
 <li>· 카드론·현금서비스 빈번 이용</li>
-<li>· 짧은 기간 다수 카드 발급 신청</li>
+<li>· 할부 계속 많이 쓰기</li>
 <li>· 통신비 자동이체 해지 후 청구서 미납</li>
 </ul>
 
@@ -971,7 +971,7 @@ const youthHousingDream = `
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 가입 자격</h2>
 <ul class="space-y-2 mt-4">
 <li>· <strong>나이</strong>: 만 19~34세 (병역 기간 최대 6년 인정)</li>
-<li>· <strong>소득</strong>: 연 5,000만원 이하 (직전 연도 신고 소득)</li>
+<li>· <strong>소득</strong>: 연 7,000만원 이하 (직전 연도 신고 소득)</li>
 <li>· <strong>무주택</strong>: 본인 무주택 (세대 무주택일 필요는 없음)</li>
 </ul>
 
@@ -1003,7 +1003,7 @@ const youthHousingDream = `
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20">
 <p class="font-bold text-primary mb-2">📌 관련 도구</p>
 <ul class="space-y-1 text-sm">
-<li>· <a href="/calc/housing-subscription" class="text-primary underline">청약 시뮬레이터</a></li>
+<li>· <a href="/calc/housing-subscription" class="text-primary underline">청약 공제계산기</a></li>
 <li>· <a href="/home-loan" class="text-primary underline">주택담보대출 계산기</a></li>
 </ul>
 </div>
@@ -1682,7 +1682,7 @@ export const hotNewsMay2026: Guide[] = [
     slug: "youth-housing-dream-1eok-2026",
     title: "청년주택드림 청약통장 — 만 19~34세, 5년 누적 440만원 혜택 + 3억 대출",
     description:
-      "만 19~34세, 연소득 5천만원 이하. 4.5% 우대 적금 + 연 120만원 소득공제 + 청년주택드림 대출(최대 3억) 자격. 월 50만원 5년 시 총 혜택 약 440만원.",
+      "만 19~34세, 연소득 7천만원 이하. 4.5% 우대 적금 + 연 120만원 소득공제 + 청년주택드림 대출(최대 3억) 자격. 월 50만원 5년 시 총 혜택 약 440만원.",
     category: "부동산",
     tags: ["청년주택드림", "청약통장", "청년", "내집마련", "디딤돌", "2026"],
     level: "중급",
