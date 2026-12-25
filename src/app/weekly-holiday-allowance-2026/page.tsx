@@ -24,13 +24,13 @@ const HOLIDAY_PAY_ROWS = [15, 20, 25, 30, 35, 40].map((hours) => ({
 }));
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "2026 주휴수당 계산기 — 4주 평균시간·개근 조건 확인",
+  title: "2027 주휴수당 계산기 — 4주 평균시간·개근 조건 확인",
   description:
     "4주 평균 소정근로시간과 시급으로 주휴수당을 계산합니다. 주 5일·40시간 사업장 가정, 개근·근로관계 유지 조건과 변동 근로의 확인 사항을 안내합니다.",
   path: "/weekly-holiday-allowance-2026",
   keywords: [
     "주휴수당 계산기",
-    "2026 주휴수당",
+    "2027 주휴수당",
     "주휴수당 계산",
     "주휴수당 조건",
     "알바 주휴수당",
@@ -79,7 +79,7 @@ const FAQS = [
 const HOWTO_STEPS = [
   {
     name: "시급 입력",
-    text: "본인의 시급을 원 단위로 입력합니다. 2026년 최저시급은 10,320원입니다.",
+    text: "본인의 시급을 원 단위로 입력합니다. 2027년 최저시급은 10,700원입니다.",
   },
   {
     name: "4주 평균 소정근로시간 입력",
@@ -101,16 +101,16 @@ export default function WeeklyHolidayAllowance2026Page() {
       <JsonLd
         data={[
           autoBreadcrumbLd("/weekly-holiday-allowance-2026", {
-            leafName: "2026 주휴수당 계산기",
+            leafName: "2027 주휴수당 계산기",
           }),
           softwareApplicationLd({
-            name: "2026 주휴수당 계산기",
+            name: "2027 주휴수당 계산기",
             description: "4주 평균시간과 주 5일·40시간 사업장 가정에 따른 주휴수당 간이 계산",
             url: "/weekly-holiday-allowance-2026",
           }),
           faqLd(FAQS.map((f) => ({ question: f.q, answer: f.a }))),
           howToLd({
-            name: "2026 주휴수당 계산하는 방법",
+            name: "2027 주휴수당 계산하는 방법",
             description: "시급과 4주 평균 소정근로시간으로 주휴수당을 계산하고 지급 조건 확인",
             totalTime: "PT1M",
             steps: HOWTO_STEPS,
@@ -121,7 +121,7 @@ export default function WeeklyHolidayAllowance2026Page() {
       <div className="page-width pt-24 pb-3">
         <Breadcrumbs
           path="/weekly-holiday-allowance-2026"
-          leafName="주휴수당 계산기 2026"
+          leafName="주휴수당 계산기 2027"
         />
       </div>
 
@@ -131,12 +131,12 @@ export default function WeeklyHolidayAllowance2026Page() {
             근로기준법 제55조
           </span>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-navy dark:text-canvas-50 leading-tight mb-3">
-            2026 주휴수당 계산기
+            2027 주휴수당 계산기
           </h1>
           <p className="text-[15px] leading-7 text-muted-blue dark:text-canvas-300">
             4주 평균 소정근로시간과 시급으로 조건을 충족했을 때의 주휴수당을 계산합니다.
-            주 5일·40시간 사업장, 개근과 1주간 근로관계 유지를 가정하면 2026년 최저시급
-            10,320원 기준 주 40시간의 주휴수당은 <strong className="text-electric">82,560원</strong>입니다.
+            주 5일·40시간 사업장, 개근과 1주간 근로관계 유지를 가정하면 2027년 최저시급
+            10,700원 기준 주 40시간의 주휴수당은 <strong className="text-electric">85,600원</strong>입니다.
           </p>
         </header>
 
@@ -173,17 +173,17 @@ export default function WeeklyHolidayAllowance2026Page() {
             아래 예시는 시급과 약정 시간이 매주 일정하고 지급 요건을 충족한 경우입니다.
           </p>
           <p>
-            <strong>풀타임 (주 40시간):</strong> 10,320원 × (40 ÷ 40 × 8) = 10,320원 × 8 ={" "}
-            <strong className="text-electric">82,560원</strong>
+            <strong>풀타임 (주 40시간):</strong> 10,700원 × (40 ÷ 40 × 8) = 10,700원 × 8 ={" "}
+            <strong className="text-electric">85,600원</strong>
           </p>
           <p>
-            <strong>주 30시간 알바:</strong> 10,320원 × (30 ÷ 40 × 8) = 10,320원 × 6 = 61,920원
+            <strong>주 30시간 알바:</strong> 10,700원 × (30 ÷ 40 × 8) = 10,700원 × 6 = 64,200원
           </p>
           <p>
-            <strong>주 20시간 알바:</strong> 10,320원 × (20 ÷ 40 × 8) = 10,320원 × 4 = 41,280원
+            <strong>주 20시간 알바:</strong> 10,700원 × (20 ÷ 40 × 8) = 10,700원 × 4 = 42,800원
           </p>
           <p>
-            <strong>주 15시간 (최소 기준):</strong> 10,320원 × (15 ÷ 40 × 8) = 10,320원 × 3 = 30,960원
+            <strong>주 15시간 (최소 기준):</strong> 10,700원 × (15 ÷ 40 × 8) = 10,700원 × 3 = 32,100원
           </p>
           <p>
             <strong>4주 평균 15시간 미만:</strong> 법정 주휴일 적용 대상에서 제외됩니다.
@@ -200,19 +200,19 @@ export default function WeeklyHolidayAllowance2026Page() {
           <GuideMidAd />
 
           <h2 className="text-xl font-black text-navy dark:text-canvas-50 mt-10">
-            2026년 최저시급 기준 풀타임 월 환산
+            2027년 최저시급 기준 풀타임 월 환산
           </h2>
           <p>
-            2026년 최저시급 10,320원, 주 40시간 풀타임 근무 시 월 환산은 다음과 같습니다.
+            2027년 최저시급 10,700원, 주 40시간 풀타임 근무 시 월 환산은 다음과 같습니다.
           </p>
           <ul>
-            <li>주급 (기본): 10,320원 × 40시간 = 412,800원</li>
-            <li>주휴수당: 82,560원</li>
-            <li>주급 총액 (주휴 포함): <strong>495,360원</strong></li>
-            <li>월 최저임금 (209시간 × 10,320원): <strong className="text-electric">2,156,880원</strong></li>
+            <li>주급 (기본): 10,700원 × 40시간 = 428,000원</li>
+            <li>주휴수당: 85,600원</li>
+            <li>주급 총액 (주휴 포함): <strong>513,600원</strong></li>
+            <li>월 최저임금 (209시간 × 10,700원): <strong className="text-electric">2,236,300원</strong></li>
           </ul>
           <p>
-            법정 월 최저임금(주휴 포함)이 2,156,880원이므로, 알바·파트타임도 풀타임 시 이 금액
+            법정 월 최저임금(주휴 포함)이 2,236,300원이므로, 알바·파트타임도 풀타임 시 이 금액
             미만으로 받으면 임금체불에 해당할 수 있습니다.
           </p>
 
@@ -271,7 +271,7 @@ export default function WeeklyHolidayAllowance2026Page() {
 
         {/* 14차 — ShareButtons (공유 유입) */}
         <div className="my-8">
-          <ShareButtons title="2026 주휴수당 계산기" description="최저시급 10,320원 기준 주 40시간 = 82,560원" />
+          <ShareButtons title="2027 주휴수당 계산기" description="최저시급 10,700원 기준 주 40시간 = 85,600원" />
         </div>
 
         {/* 관련 도구 */}
@@ -292,36 +292,36 @@ export default function WeeklyHolidayAllowance2026Page() {
               </p>
             </Link>
             <Link
-              href="/table/2026/hourly"
+              href="/table/2027/hourly"
               className="block p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors"
             >
               <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
-                2026 시급 실수령액 표
+                2027 시급 실수령액 표
               </p>
               <p className="text-xs text-muted-blue dark:text-canvas-300">
                 시급별 월 환산 실수령액
               </p>
             </Link>
             <Link
-              href="/table/2026/weekly"
+              href="/table/2027/weekly"
               className="block p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors"
             >
               <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
-                2026 주급 실수령액 표
+                2027 주급 실수령액 표
               </p>
               <p className="text-xs text-muted-blue dark:text-canvas-300">
                 주급별 월 환산·공제액
               </p>
             </Link>
             <Link
-              href="/minimum-wage-2026"
+              href="/minimum-wage-2027"
               className="block p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors"
             >
               <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
-                2026 최저임금
+                2027 최저임금
               </p>
               <p className="text-xs text-muted-blue dark:text-canvas-300">
-                10,320원 인상 분석
+                10,700원 인상 분석
               </p>
             </Link>
           </div>
@@ -341,8 +341,7 @@ export default function WeeklyHolidayAllowance2026Page() {
             주당 시간별 주휴수당 — 2026년 {won(MINIMUM_WAGE_2026.hourly)}·2027년 {won(MINIMUM_WAGE_2027.hourly)}
           </h2>
           <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300 mb-4">
-            최저시급을 받을 때 한 주에 받는 주휴수당입니다. 위 계산기에서 {won(MINIMUM_WAGE_2027.hourly)} 버튼을 누르면
-            2027년 시급으로 주급과 월 환산액까지 계산합니다.
+            최저시급을 받을 때 한 주에 받는 주휴수당입니다. 위 계산기는 2027년 최저시급으로 시작합니다.
           </p>
           <table className="w-full text-sm">
             <thead>

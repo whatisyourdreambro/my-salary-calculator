@@ -159,7 +159,7 @@ const FEATURED_CALCS: Array<{ href: string; title: string; description: string; 
  },
  {
    href: "/auto-tax-2026",
-   title: "2026 자동차세 계산기",
+   title: "2027 자동차세 계산기",
    description: "배기량·차령·연납 5% 공제. 6·12월 분납 금액까지 비교",
    season: "6·12월 시즌",
  },
@@ -177,14 +177,14 @@ const FEATURED_CALCS: Array<{ href: string; title: string; description: string; 
  },
  {
    href: "/national-pension-estimate-2026",
-   title: "2026 국민연금 예상수령액",
+   title: "2027 국민연금 예상수령액",
    description: "가입기간·평균소득으로 노령연금 추정 — 만 65세 수령 가정과 개인 수령 조건을 구분",
    season: "노후 준비",
  },
  {
    href: "/weekly-holiday-allowance-2026",
-   title: "2026 주휴수당 계산기",
-   description: "최저시급 10,320원 주 40시간 → 82,560원. 근로기준법 제55조",
+   title: "2027 주휴수당 계산기",
+   description: "최저시급 10,700원 주 40시간 → 85,600원. 근로기준법 제55조",
    season: "알바·파트타임",
  },
  {

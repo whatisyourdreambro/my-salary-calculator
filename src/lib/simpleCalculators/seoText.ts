@@ -8,6 +8,7 @@
 // 대상이었다 — 같은 페이지에 140자+ 설명이 이미 있어 그것을 이어 붙인다.
 // 순수 함수 — 서버·테스트 공용. H1 은 calc.title 그대로 둔다.
 
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import type { CalculatorDef } from "./types";
 
 const CALC_TERM = /(계산기|시뮬레이터|시뮬레이션|변환기|환산기|비교기|테스트|판정|체크리스트)/;
@@ -16,11 +17,21 @@ const YEAR_SENSITIVE = new Set<CalculatorDef["category"]>(["tax", "salary", "ins
 export const SEO_DESCRIPTION_MIN = 60;
 export const SEO_DESCRIPTION_MAX = 160;
 
-/** '{제목} 계산기' 형태를 보장하고 연도 민감 카테고리(세금·급여·보험)에는 2026 을 붙인다. */
-export function calculatorSeoTitle(def: Pick<CalculatorDef, "title" | "category">): string {
+/** 2026년 기준으로 계산하는 계산기 — 2027년 값(시행령·고시)으로 compute 를 바꾸는 커밋에서 한 줄씩 뺀다. */
+const RULES_2026_SLUGS: ReadonlySet<string> = new Set([
+  "income-tax-bracket-sim", // 2026년 귀속(2027년 5월 신고)
+  "earned-income-tax-quick", // 2026년 간이세액표
+  "property-tax-quick", // 2027년 공정시장가액비율 시행령 전
+  "comprehensive-property-tax-quick", // 2027년분 공제·비율 반영 전
+  "real-estate-capital-gains-quick", // 2027년 중과 완화 대상 시행령 전
+]);
+
+/** '{제목} 계산기' 형태를 보장하고 연도 민감 카테고리(세금·급여·보험)에는 계산 기준 연도를 붙인다. */
+export function calculatorSeoTitle(def: Pick<CalculatorDef, "slug" | "title" | "category">): string {
   const t = def.title.replace(/\s+/g, " ").trim();
   const base = CALC_TERM.test(t) ? t : /계산$/.test(t) ? `${t}기` : `${t} 계산기`;
-  return YEAR_SENSITIVE.has(def.category) && !/20\d\d/.test(base) ? `${base} 2026` : base;
+  if (!YEAR_SENSITIVE.has(def.category) || /20\d\d/.test(base)) return base;
+  return `${base} ${RULES_2026_SLUGS.has(def.slug) ? 2026 : CURRENT_RATES_YEAR}`;
 }
 
 function clampText(s: string, max: number): string {
@@ -32,7 +43,7 @@ function clampText(s: string, max: number): string {
 
 /** 60자 미만 description 은 설명 본문을 이어 붙여 60~160자 스니펫으로 만든다. */
 export function calculatorSeoDescription(
-  def: Pick<CalculatorDef, "title" | "category" | "description" | "explanation">
+  def: Pick<CalculatorDef, "slug" | "title" | "category" | "description" | "explanation">
 ): string {
   const base = def.description.replace(/\s+/g, " ").trim();
   if (base.length >= SEO_DESCRIPTION_MIN) return clampText(base, SEO_DESCRIPTION_MAX);

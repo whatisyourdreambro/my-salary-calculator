@@ -26,7 +26,7 @@ import ShareButtons from "@/components/ShareButtons";
 
 export const metadata: Metadata = buildPageMetadata({
  // 2026-11-01 제목·설명 1회 교정(운영자 승인 답 6, STR-06): 6대 암·본인부담 0~10%·12/31 기한 — 본문·FAQ 와 같은 기준.
- title: "2026 국민건강검진 — 직장인 무료 검진 + 6대 암검진 본인부담 0~10%",
+ title: "2027 국민건강검진 — 직장인 무료 검진 + 6대 암검진 본인부담 0~10%",
  description:
  "직장가입자 일반검진 사무직 격년·비사무직 매년 100% 무료, 수검 기한 12월 31일. 6대 암검진 본인부담: 대장·자궁경부 0원, 위·간·유방·폐 10%(보험료 하위 50%·의료급여 0원). 대상자 조회·예약·미수검 과태료(최대 1,000만원) 정리.",
  path: "/health-checkup-2026",
@@ -34,8 +34,8 @@ export const metadata: Metadata = buildPageMetadata({
  publishedTime: "2026-05-22",
  modifiedTime: "2026-12-25T00:00:00+09:00",
  keywords: [
- "건강검진 2026",
- "2026 건강검진",
+ "건강검진 2027",
+ "2027 건강검진",
  "국민건강검진 대상",
  "직장인 건강검진",
  "암검진 대상자",
@@ -75,7 +75,7 @@ const COSTS = [
 
 const FAQ_ITEMS = [
  {
- question: "2026 건강검진 대상자 어떻게 확인하나요?",
+ question: "2027 건강검진 대상자 어떻게 확인하나요?",
  answer:
  "국민건강보험공단 홈페이지(www.nhis.or.kr) 또는 The건강보험 모바일 앱에서 '건강검진 대상자 조회'로 본인 인증 후 확인 가능. 본인 출생연도 끝자리가 짝수면 짝수년도, 홀수면 홀수년도가 검진 대상년. 대상자는 매년 1월 우편/카카오톡 알림 발송.",
  },
@@ -133,11 +133,11 @@ export default function HealthCheckup2026Page() {
  data={[
  breadcrumbLd([
  { name: "홈", path: "/" },
- { name: "건강검진 2026", path: "/health-checkup-2026" },
+ { name: "건강검진 2027", path: "/health-checkup-2026" },
  ]),
  faqLd(FAQ_ITEMS),
  articleLd({
- title: "건강검진 2026 — 대상·항목·비용·예약 종합",
+ title: "건강검진 2027 — 대상·항목·비용·예약 종합",
  description: "직장인·지역가입자 일반·암검진 대상자, 비용 자기부담금, 예약 방법, 미수검 과태료",
  slug: "health-checkup-2026",
  url: "/health-checkup-2026",
@@ -155,16 +155,16 @@ export default function HealthCheckup2026Page() {
  <div className="text-center mb-12">
  <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
  <Stethoscope className="w-4 h-4" />
- 2026 검진 마감 12월 31일
+ 2027 검진 홀수년생 대상
  </p>
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
- 건강검진 2026 <span className="text-electric">대상·비용·예약</span>
+ 건강검진 2027 <span className="text-electric">대상·비용·예약</span>
  </h1>
  <PublishedMeta publishedDate="2026-05-22" updatedDate="2026-12-25" className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
- 본인이 2026년 건강검진 대상자인지, 어떤 항목을 받고, 비용은 얼마인지,
+ 본인이 2027년 건강검진 대상자인지, 어떤 항목을 받고, 비용은 얼마인지,
  예약은 어디서 하는지 한 페이지에서 확인하세요. 직장인은 미수검 시 사업주
- 과태료(최대 1,000만원)가 부과될 수 있음. 12/31 마감 전 수검 권장.
+ 과태료(최대 1,000만원)가 부과될 수 있음. 기한은 12월 31일.
  </p>
  <p className="mt-6 inline-block text-xs text-canvas-700 px-4 py-2 bg-canvas-100 rounded-xl border border-canvas-200">
  📚 공식 출처:{" "}
@@ -189,8 +189,8 @@ export default function HealthCheckup2026Page() {
  사무직은 2년에 1회, 비사무직은 매년 실시 의무.
  </p>
  <p className="text-sm leading-7 text-muted-blue mt-4">
- 검진 대상년도는 출생연도 끝자리로 결정됩니다 — 짝수년 출생자는 짝수년도(2026),
- 홀수년 출생자는 홀수년도(2025·2027)가 대상. 매년 1월 공단에서 우편·카카오톡으로
+ 검진 대상년도는 출생연도 끝자리로 결정됩니다 — 홀수년 출생자는 홀수년도(2027),
+ 짝수년 출생자는 짝수년도(2026·2028)가 대상. 매년 1월 공단에서 우편·카카오톡으로
  대상자 알림을 발송하며, 본인이 직접 The건강보험 앱·www.nhis.or.kr에서도 조회
  가능합니다. 알림을 못 받았어도 본인이 대상이면 검진 가능.
  </p>
@@ -208,7 +208,7 @@ export default function HealthCheckup2026Page() {
  <section className="mb-12">
  <h2 className="text-xl font-black text-navy mb-6 flex items-center gap-2">
  <FileText className="w-5 h-5 text-electric" />
- 2026 건강검진 대상자
+ 2027 건강검진 대상자
  </h2>
  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
  {TARGETS.map((row) => (
@@ -305,7 +305,7 @@ export default function HealthCheckup2026Page() {
 
  <div className="mt-8 max-w-3xl mx-auto">
  <ShareButtons
- title="건강검진 2026 — 대상·항목·비용·예약 종합"
+ title="건강검진 2027 — 대상·항목·비용·예약 종합"
  description="직장인 미수검 과태료, 일반/암검진 대상, 본인 부담금 한눈에"
  />
  </div>

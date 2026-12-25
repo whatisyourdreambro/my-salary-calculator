@@ -93,12 +93,12 @@ function MonthlyTable2027() {
     <main className="w-full bg-background min-h-screen pb-20">
       <JsonLd data={monthlyJsonLd} />
       <TableHero
-        badgeText="2027 최저임금·연금 인상 선반영"
+        badgeText="2027 최저임금·연금 인상 반영"
         title={
           <>
             2027 월급 실수령액 <br className="sm:hidden" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/80 dark:from-link dark:to-link/80 whitespace-nowrap">
-              미리보기
+              표
             </span>
           </>
         }
@@ -180,7 +180,7 @@ function MonthlyTable2027() {
 
         <div className="mt-4 text-center text-faint-blue text-sm pb-8">
           * 월 비과세 20만원·본인 1명·자녀 0명 기준. 국민연금 5.0%·건강보험 3.595% 적용, 고용보험·근로소득 간이세액표는 2026년 기준 준용입니다.
-          실제 지급액은 당시 공식 기준과 급여 정산 조건에 따라 달라질 수 있습니다. 각 행의 상세 페이지는 2026년 기준입니다.
+          실제 지급액은 당시 공식 기준과 급여 정산 조건에 따라 달라질 수 있습니다. 각 행의 상세 페이지는 2027년 기준입니다.
         </div>
       </div>
     </main>

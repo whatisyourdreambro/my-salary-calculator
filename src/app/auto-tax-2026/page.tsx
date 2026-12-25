@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/auto-tax-2026",
   keywords: [
     "자동차세 계산기",
-    "2026 자동차세",
+    "2027 자동차세",
     "자동차세 조회",
     "자동차세 연납 할인",
     "자동차세 분납",
@@ -97,15 +97,15 @@ export default function AutoTax2026Page() {
     <main className="w-full min-h-screen bg-canvas dark:bg-canvas-950 pb-20">
       <JsonLd
         data={[
-          autoBreadcrumbLd("/auto-tax-2026", { leafName: "2026 자동차세 계산기" }),
+          autoBreadcrumbLd("/auto-tax-2026", { leafName: "2027 자동차세 계산기" }),
           softwareApplicationLd({
-            name: "2026 자동차세 계산기",
+            name: "2027 자동차세 계산기",
             description: "배기량·차령·연납 여부로 예상 자동차세 산출",
             url: "/auto-tax-2026",
           }),
           faqLd(FAQS.map((f) => ({ question: f.q, answer: f.a }))),
           howToLd({
-            name: "2026 자동차세 계산하는 방법",
+            name: "2027 자동차세 계산하는 방법",
             description: "배기량·차령을 입력해 비영업용 승용차 자동차세를 1분 안에 계산",
             totalTime: "PT1M",
             steps: HOWTO_STEPS,
@@ -114,21 +114,21 @@ export default function AutoTax2026Page() {
       />
 
       <div className="page-width pt-24 pb-3">
-        <Breadcrumbs path="/auto-tax-2026" leafName="자동차세 계산기 2026" />
+        <Breadcrumbs path="/auto-tax-2026" leafName="자동차세 계산기 2027" />
       </div>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <header className="mb-8">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-10 text-electric font-bold text-xs uppercase tracking-wider mb-3">
-            2026 시즌 페이지
+            2027 시즌 페이지
           </span>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-navy dark:text-canvas-50 leading-tight mb-3">
-            2026 자동차세 계산기
+            2027 자동차세 계산기
           </h1>
           <p className="text-[15px] leading-7 text-muted-blue dark:text-canvas-300">
             배기량(cc)과 차령을 입력하면 비영업용 승용차의 예상 자동차세를 즉시 계산합니다. 1월
             연납 시 2~12월분 5% 공제(실질 약 4.6%)를 자동 반영하고, 6월·12월 분납 금액까지 비교할
-            수 있습니다. 2026년 기준 비영업용 승용차 cc당 세율과 차령별 경감(3년차부터 매년 5%,
+            수 있습니다. 2027년 기준 비영업용 승용차 cc당 세율과 차령별 경감(3년차부터 매년 5%,
             최대 50%)이 적용됩니다.
           </p>
         </header>
@@ -264,7 +264,7 @@ export default function AutoTax2026Page() {
 
         {/* 14차 — ShareButtons 추가 (공유 유입) */}
         <div className="my-8">
-          <ShareButtons title="2026 자동차세 계산기" description="배기량·차령별 예상 자동차세 1분 안에 계산" />
+          <ShareButtons title="2027 자동차세 계산기" description="배기량·차령별 예상 자동차세 1분 안에 계산" />
         </div>
 
         {/* 관련 도구 */}

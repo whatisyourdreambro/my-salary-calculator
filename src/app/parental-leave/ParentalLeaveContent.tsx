@@ -412,6 +412,16 @@ export default function ParentalLeaveContent() {
    {/* 마지막 광고 아래 관련 계산기 — 본문 내 내부 링크 0건인 dead-end 해소 (2026-09-11) */}
    <RelatedCalculators currentPath="/parental-leave" />
 
+   {/* 2027년 상한 — 마지막 광고 아래. 고용보험법 시행령 연혁(lsId=002249) 최신본 대통령령 제36588호, 2027년 시행본 없음(2026-12-25 확인).
+     ★ 개정령이 공포되면 이 문단과 계산기 상한을 함께 고친다 */}
+   <div className="mt-8 bg-card rounded-2xl border border-border p-6">
+    <h2 className="text-lg font-bold mb-3">2027년에 상한이 바뀌나요?</h2>
+    <p className="text-sm leading-7 text-muted-foreground">
+     2026년 12월 25일에 확인한 고용보험법 시행령 제95조의 상한은 월 250만원(1~3개월)·200만원(4~6개월)·160만원(7개월부터)이고,
+     그날까지 이 금액을 바꾸는 개정령은 공포되지 않았습니다. 신청하기 전에 고용24에서 한 번 더 확인하세요.
+    </p>
+   </div>
+
    {/* 한부모 특례 — 마지막 광고 아래. 계산기 '일반'은 상한 250만원이라 한부모 첫 3개월이 적게 나온다.
      근거: 고용보험법 시행령 제95조의3 제3항 (대통령령 제36588호, 2026-12-25 확인)
      https://www.law.go.kr/법령/고용보험법시행령/제95조의3

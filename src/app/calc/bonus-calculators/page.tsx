@@ -26,7 +26,7 @@ import FavoritesButton from "@/components/FavoritesButton";
 import {
   BONUS_CALCS,
   BONUS_SECTORS,
-  BONUS_CALENDAR_2026,
+  BONUS_CALENDAR,
   BONUS_NEWS_2026,
 } from "@/data/bonusCalcHub";
 import { Sparkles, CalendarDays, Newspaper, ArrowRight, Calculator } from "lucide-react";
@@ -37,9 +37,9 @@ export const dynamic = "force-static";
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
 const PAGE_PATH = "/calc/bonus-calculators";
-const PAGE_TITLE = `성과급 계산기 2026 — 삼성전자·SK하이닉스 등 ${BONUS_CALC_COUNT}개 기업`;
+const PAGE_TITLE = `성과급 계산기 2027 — 삼성전자·SK하이닉스 등 ${BONUS_CALC_COUNT}개 기업`;
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
-const PAGE_DESC = `삼성전자 OPI·TAI, SK하이닉스 PS·PI, 현대차·기아 임단협 성과급까지 ${BONUS_CALC_COUNT}개 기업 전용 성과급 계산기 모음. 최신 지급률 반영 세후 실수령 시뮬레이션과 2026 성과급 지급 캘린더·FAQ까지 한 페이지에서.`;
+const PAGE_DESC = `삼성전자 OPI·TAI, SK하이닉스 PS·PI, 현대차·기아 임단협 성과급까지 ${BONUS_CALC_COUNT}개 기업 전용 성과급 계산기 모음. 최신 지급률 반영 세후 실수령 시뮬레이션과 2027 성과급 지급 캘린더·FAQ까지 한 페이지에서.`;
 
 const FAQ_ITEMS = [
   {
@@ -50,7 +50,7 @@ const FAQ_ITEMS = [
   {
     question: "대기업 성과급은 보통 언제 지급되나요?",
     answer:
-      "회사마다 다르지만 큰 흐름은 1~2월에 몰립니다. 삼성전자 OPI는 1월 말, SK하이닉스 PS는 2월 초, 셀트리온은 1월 선지급 + 3월 잔여가 관례입니다. 반기 성과급(삼성 TAI, SK하이닉스 PI)은 7월과 12월~1월에 지급되고, 현대차·기아 등 임단협 성과급은 타결 직후 지급되며, 2026년에는 기아(8월 28일)·현대차(8월 31일)가 8월 말 찬반투표로 타결했습니다. 아래 2026 시즌 캘린더에서 월별로 확인하세요.",
+      "회사마다 다르지만 큰 흐름은 1~2월에 몰립니다. 삼성전자 OPI는 1월 말, SK하이닉스 PS는 2월 초, 셀트리온은 1월 선지급 + 3월 잔여가 관례입니다. 반기 성과급(삼성 TAI, SK하이닉스 PI)은 7월과 12월~1월에 지급되고, 현대차·기아 등 임단협 성과급은 타결 직후 지급되며, 2026년에는 기아(8월 28일)·현대차(8월 31일)가 8월 말 찬반투표로 타결했습니다. 아래 2027 시즌 캘린더에서 월별로 확인하세요.",
   },
   {
     question: "OPI·PS·PI·TAI는 뭐가 다른가요?",
@@ -154,7 +154,7 @@ export default function BonusCalculatorsHubPage() {
               대기업 성과급 계산기 {bonusCalcCountKo} · 최신 지급률 반영
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              성과급 계산기 <span className="text-primary">2026</span> —
+              성과급 계산기 <span className="text-primary">2027</span> —
               삼성전자·SK하이닉스 등 {BONUS_CALC_COUNT}개 기업
             </h1>
             <p
@@ -261,12 +261,12 @@ export default function BonusCalculatorsHubPage() {
           <section data-msy-module="bonus-hub-calendar" className="mb-12 rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8" aria-labelledby="calendar-heading">
             <h2 id="calendar-heading" className="text-2xl font-black mb-4 flex items-center gap-2">
               <CalendarDays className="w-6 h-6 text-primary" />
-              2026 성과급 시즌 캘린더
+              2027 성과급 시즌 캘린더
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse min-w-[480px]">
                 <caption className="sr-only">
-                  2026년 월별 주요 성과급 지급 일정
+                  2027년 월별 주요 성과급 지급 일정
                 </caption>
                 <thead>
                   <tr className="border-b-2 border-canvas-deep text-left">
@@ -275,7 +275,7 @@ export default function BonusCalculatorsHubPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {BONUS_CALENDAR_2026.map((row) => (
+                  {BONUS_CALENDAR.map((row) => (
                     <tr key={row.month} className="border-b border-canvas-deep/60">
                       <td className="py-2.5 pr-3 font-black text-primary">
                         {row.month}

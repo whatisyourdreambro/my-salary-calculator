@@ -201,7 +201,7 @@ describe('Fun recommendations preserve the advertising and sharing sequence', ()
       expect(links(rendered.get(`/fun/${slug}`)!)).toContain(link.href);
     }
     for (const slug of Object.keys(FUN_PAGES).filter(slug => !Object.hasOwn(FUN_SALARY_LINKS, slug))) {
-      expect(getFunRelatedPages(`/fun/${slug}`).map(item => item.href), slug).not.toContain('/table/2026/annual');
+      expect(getFunRelatedPages(`/fun/${slug}`).map(item => item.href), slug).not.toContain('/table/2027/annual');
     }
   });
   it.each(['/fun', '/fun/unknown', '/fun/flappy/nested', '/en/fun', null])('does not create a catch-all recommendation for %s', pathname => {

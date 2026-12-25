@@ -20,7 +20,7 @@ import SalaryTable from "@/components/SalaryTable";
 const fmtWon = (n: number) => n.toLocaleString("ko-KR");
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "2027 주급 실수령액 표 — 주급별 월 환산 세후 금액 미리보기",
+  title: "2027 주급 실수령액 표 — 주급별 월 환산 세후 금액",
   description:
     "2027년 국민연금 5.0% 인상을 반영한 주급 20만~300만원 구간별 월 환산 실수령액 표. 주급제 알바·계약직의 2027년 세후 수령액을 4대보험·소득세 공제까지 확인하세요.",
   path: "/table/2027/weekly",
@@ -86,12 +86,12 @@ function WeeklyTable2027() {
       <JsonLd data={structuredData} />
       <main className="w-full bg-background">
         <TableHero
-          badgeText="2027 연금 인상 선반영"
+          badgeText="2027 연금 인상 반영"
           title={
             <>
               2027 주급 실수령액 <br className="sm:hidden" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
-                미리보기
+                표
               </span>
             </>
           }

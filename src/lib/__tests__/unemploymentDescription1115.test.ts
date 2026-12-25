@@ -25,16 +25,17 @@ vi.mock("@/components/RelatedCalculators", () => ({ default: () => null }));
 vi.mock("@/components/ShareSection", () => ({ default: () => null }));
 
 import UnemploymentBenefitPage, { metadata } from "@/app/unemployment-benefit/page";
-import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
+import { UNEMPLOYMENT_BENEFIT_2027, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 
 const EXPECTED =
-  "2026년 실업급여(구직급여) 수령액을 즉시 계산. 1일 상한 68,100원·하한 66,048원(8시간 기준) 반영. 월급·가입기간 입력 → 예상 지급액과 지급 일수 자동 계산. 자진 퇴사 예외 조건, 신청 방법까지 정리.";
+  "2027년 실업급여(구직급여) 수령액을 즉시 계산. 2027년 퇴사자는 8시간 근무 기준 1일 68,480원(하한액) 반영. 월급·가입기간 입력 → 예상 지급액과 지급 일수 자동 계산. 자진 퇴사 예외 조건, 신청 방법까지 정리.";
 
 describe("/unemployment-benefit 검색 설명 (SEASONB ideas[6])", () => {
-  it("메타 설명은 상·하한을 담고, 금액은 정본 상수와 같다", () => {
+  it("메타 설명은 2027년 하한액을 담고, 금액은 정본 상수와 같다(하한이 상한보다 커서 하한액이 지급액)", () => {
     expect(metadata.description).toBe(EXPECTED);
-    expect(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER).toBe(68_100);
-    expect(Math.round(unemploymentDailyLowerBound())).toBe(66_048);
+    expect(Math.round(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))).toBe(68_480);
+    expect(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER).toBeLessThan(68_480);
     expect(EXPECTED.length).toBeLessThanOrEqual(130);
   });
 
@@ -48,8 +49,8 @@ describe("/unemployment-benefit 검색 설명 (SEASONB ideas[6])", () => {
     expect(app?.description).toBe(EXPECTED);
   });
 
-  it("제목은 그대로", () => {
+  it("제목은 연도만 2027", () => {
     const title = typeof metadata.title === "string" ? metadata.title : (metadata.title as { absolute?: string })?.absolute;
-    expect(String(title)).toContain("실업급여 계산기 2026 — 수령액·기간·신청 조건 즉시 계산");
+    expect(String(title)).toContain("실업급여 계산기 2027 — 수령액·기간·신청 조건 즉시 계산");
   });
 });

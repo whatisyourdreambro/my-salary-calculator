@@ -17,15 +17,15 @@ import RelatedCalculators from "@/components/RelatedCalculators";
 import { InArticleAd, HomeTopAd, CalcResultAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 
-/** "2027 연말정산 성과급 절세 가이드(2026년 귀속) — 12월 전략" (SEASON-06) — <title>·Article headline 공용 */
-const SETTLEMENT_TITLE = yearEndLeadTitle("성과급 절세 가이드", "12월 전략");
+/** "2027 연말정산 성과급 절세 가이드(2026년 귀속) — 공제 6가지" (SEASON-06) — <title>·Article headline 공용 */
+const SETTLEMENT_TITLE = yearEndLeadTitle("성과급 절세 가이드", "공제 6가지");
 
 export const metadata: Metadata = buildPageMetadata({
  // 의도: 근로자 12월 시즌 가이드 (전략·읽는 콘텐츠). 체크리스트는 별도 페이지(/year-end-tax-checklist), 계산기는 /year-end-tax.
  // SEASON-06 (2026-09-26): 종전 '2026 근로자 연말정산 + 성과급 절세 가이드 — 12월 IRP 만기 납입까지'
  title: SETTLEMENT_TITLE,
  description:
- `성과급 1천만원 받으면 한계세율 35%→38%로 점프할 수 있음. 12월까지 IRP·연금저축 합산 900만원 세액공제 대상 한도와 공제율 확인. ${YEAR_END_ATTRIBUTION_LABEL} 근로자 연말정산 + 성과급 절세 6가지 핵심 전략.`,
+ `성과급 1천만원 받으면 한계세율 35%→38%로 점프할 수 있음. IRP·연금저축 합산 900만원 세액공제 대상 한도와 공제율 확인. ${YEAR_END_ATTRIBUTION_LABEL} 근로자 연말정산 + 성과급 절세 6가지 핵심 전략.`,
  path: "/year-end-tax-settlement-2026",
  ogType: "article",
  publishedTime: "2026-01-15",
@@ -56,22 +56,12 @@ const TIPS = [
 
 /**
  * 할 일 날짜표 (2026-11-15 SEASONB, app-pages ideas[4]) — 마지막 광고(MultiplexAd) 아래, TopicNextSteps 앞에만 렌더.
- * 2026-12-25: 끝난 미리보기 줄을 빼고 2027년 1~4월 일정을 넣었다. 날짜는 국세청 보도자료 2026-12-16(nttSn=1356780)
+ * 2026-12-25: 끝난 미리보기 줄을 빼고 2027년 1~4월 일정을 넣었다. 2027-01: 지난 12월 31일 두 줄을 뺐다. 날짜는 국세청 보도자료 2026-12-16(nttSn=1356780)
  * '연말정산 주요 일정'(명단 1.14·개통 1.15·의료비 신고센터 1.15~17·동의 1.19·회사 제공 1.20·지급명세서 3.10·환급금 지급 법정 기한 4.9)과
- * 소득세법 제59조의3(연금계좌 600·900만원)·제140조 제1항(2월분 급여 받기 전 제출)·제137조 제1항(2월분 지급 때 정산).
- * 2026-12-31 목요일, 2027-01-15 금요일, 2027-01-19 화요일, 2027-04-09 금요일.
+ * 소득세법 제140조 제1항(2월분 급여 받기 전 제출)·제137조 제1항(2월분 지급 때 정산).
+ * 2027-01-15 금요일, 2027-01-19 화요일, 2027-04-09 금요일.
  */
 const SEASON_TODO: { when: string; what: string; href?: string; link?: string }[] = [
- {
- when: "2026년 12월 31일(목)까지",
- what: "연금저축·IRP 납입분까지 2026년 귀속 세액공제 대상 — 연금저축 600만원, IRP 합산 900만원 한도(소득세법 제59조의3). 금융회사마다 연말 입금 마감 시각이 다르니 미리 확인",
- href: "/tools/finance/irp",
- link: "IRP·연금저축 세액공제 계산",
- },
- {
- when: "2026년 12월 31일(목)까지",
- what: "신용카드 사용액·의료비·기부금도 이날까지 쓰고 낸 금액이 2026년 귀속분",
- },
  {
  when: "2027년 1월 15일(금)",
  what: "연말정산 간소화 서비스 개통. 조회되지 않는 의료비는 1월 15~17일 신고센터에 신고",
@@ -131,7 +121,7 @@ export default function YearEndTaxSettlement2026Page() {
  faqLd(FAQ_ITEMS),
  articleLd({
  title: SETTLEMENT_TITLE,
- description: "12월 연말정산 공제 항목 + 성과급 세금 전략",
+ description: "연말정산 공제 항목 + 성과급 세금 전략",
  slug: "year-end-tax-settlement-2026",
  url: "/year-end-tax-settlement-2026",
  publishedDate: "2026-01-15",

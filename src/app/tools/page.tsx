@@ -9,7 +9,7 @@ import {
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
- title: "금융·생활 계산기 모음 2026 | 세금·재테크·실시간 월급 - 머니샐러리",
+ title: "금융·생활 계산기 모음 2027 | 세금·재테크·실시간 월급 - 머니샐러리",
  description: "실시간 월급 시계부터 성과급 세금, 퇴직금, 증여세, 취득세, 연봉 실수령액까지. 금융 계산과 일상 기록에 필요한 도구를 무료로 이용하세요.",
  path: "/tools",
 });
@@ -20,7 +20,7 @@ const CATEGORIES: HubCategory[] = [
  items: [
  { title: "연봉 실수령액 계산기", desc: "4대보험·소득세와 예상 월급", href: "/", icon: DollarSign, isHot: true },
  { title: "공기업·공공기관 연봉 계산기", desc: "공시 기준 확인·내 연봉으로 계산", href: "/public-institutions", icon: Building2, isNew: true },
- { title: "성과급·인센티브 세금", desc: "2026 연봉합산 세율 적용", href: "/tools/finance/bonus", icon: Gift, isNew: true, isHot: true },
+ { title: "성과급·인센티브 세금", desc: "2027 연봉합산 세율 적용", href: "/tools/finance/bonus", icon: Gift, isNew: true, isHot: true },
  { title: "퇴직금 세금 계산기", desc: "환산급여 방식 퇴직소득세", href: "/tools/finance/severance", icon: Briefcase, isNew: true },
  { title: "프리랜서 종합소득세", desc: "사업소득·필요경비 계산", href: "/tools/finance/freelance-tax", icon: Laptop, isNew: true },
  { title: "주식 양도소득세", desc: "해외주식·대주주 세금 계산", href: "/tools/finance/stock-tax", icon: TrendingUp, isNew: true },
@@ -83,7 +83,7 @@ export default function ToolsHubPage() {
   badge="금융·생활 도구"
   badgeIcon={Calculator}
   headingPrefix="금융 계산기 모음"
-  headingAccent="2026"
+  headingAccent="2027"
   headingSuffix={`${totalCount}종`}
   lead={`급여, 세금, 대출부터 일상 계산까지 ${totalCount}가지 도구를 제공합니다. 주제를 선택하고 내 조건에 맞게 계산해 보세요.`}
   stats={[]}

@@ -19,7 +19,7 @@ import ShareButtons from "@/components/ShareButtons";
 import NationalPensionClient from "./NationalPensionClient";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "2026 국민연금 예상수령액 계산기 — 가입기간·평균소득별 월 연금액",
+  title: "2027 국민연금 예상수령액 계산기 — 가입기간·평균소득별 월 연금액",
   description:
     "가입 30년 평균소득 400만원이면 월 약 129만원, 40년 가입 시 월 약 172만원 수령 예상(40년 전 기간 소득대체율 43% 가정 단순화). 7월부터 기준소득월액 상한 659만원 — 7월 월급 국민연금 공제액이 늘어난 이유까지 확인.",
   path: "/national-pension-estimate-2026",
@@ -27,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: [
     "국민연금 계산기",
     "국민연금 예상수령액",
-    "2026 국민연금",
+    "2027 국민연금",
     "노령연금 수령액",
     "국민연금 가입기간",
     "국민연금 소득대체율",
@@ -62,7 +62,7 @@ const FAQS = [
   },
   {
     q: "국민연금 소득대체율 43%는 무엇인가요?",
-    a: "40년 가입 시 가입 중 평균소득의 약 43%(2026년 적용, 연금개혁 반영)를 연금으로 받게 된다는 의미입니다. 단순화 가정 시 평균소득 400만원이라면 월 약 172만원 수준입니다 — 실제 산식은 전체 가입자 평균소득(A값)과 본인 소득(B값)의 평균을 쓰므로 평균보다 소득이 높으면 실제 대체율은 43%보다 낮아집니다. 가입기간이 짧을수록 비례 감소하며, 30년이면 약 32.25%, 20년이면 약 21.5% 수준입니다.",
+    a: "40년 가입 시 가입 중 평균소득의 약 43%(2027년 적용, 연금개혁 반영)를 연금으로 받게 된다는 의미입니다. 단순화 가정 시 평균소득 400만원이라면 월 약 172만원 수준입니다 — 실제 산식은 전체 가입자 평균소득(A값)과 본인 소득(B값)의 평균을 쓰므로 평균보다 소득이 높으면 실제 대체율은 43%보다 낮아집니다. 가입기간이 짧을수록 비례 감소하며, 30년이면 약 32.25%, 20년이면 약 21.5% 수준입니다.",
   },
   {
     q: "국민연금 보험료는 얼마를 내나요?",
@@ -78,14 +78,14 @@ const FAQS = [
   },
   {
     q: "주부·전업주부도 국민연금을 받을 수 있나요?",
-    a: "임의가입(만 18~60세, 본인 신청)으로 국민연금에 가입할 수 있습니다. 보험료는 본인이 선택한 기준소득월액에 요율(2026년 9.5%, 2027년 10%)을 곱한 금액입니다. 2026년 요율로는 최소 약 9만 5천원(지역가입자 중위수 기준소득월액 100만원 기준)부터 최대 약 62만 6천원(상한 659만원 기준)까지이며, 10년 이상 납입하면 노령연금 수급 자격이 생깁니다.",
+    a: "임의가입(만 18~60세, 본인 신청)으로 국민연금에 가입할 수 있습니다. 보험료는 본인이 선택한 기준소득월액에 요율(2026년 9.5%, 2027년 10%)을 곱한 금액입니다. 2027년 요율로는 최소 약 10만원(지역가입자 중위수 기준소득월액 100만원 기준)부터 최대 약 65만 9천원(상한 659만원 기준)까지이며, 10년 이상 납입하면 노령연금 수급 자격이 생깁니다.",
   },
 ];
 
 const HOWTO_STEPS = [
   { name: "가입기간 입력", text: "현재까지 또는 예상되는 총 가입기간(년)을 입력합니다." },
   { name: "평균 월소득 입력", text: "가입기간 중 평균 월소득(현재 가치 기준)을 입력합니다." },
-  { name: "결과 확인", text: "소득대체율 43%(2026년 적용) 기반 예상 월 노령연금액이 표시됩니다." },
+  { name: "결과 확인", text: "소득대체율 43%(2027년 적용) 기반 예상 월 노령연금액이 표시됩니다." },
 ];
 
 export default function NationalPensionEstimate2026Page() {
@@ -94,16 +94,16 @@ export default function NationalPensionEstimate2026Page() {
       <JsonLd
         data={[
           autoBreadcrumbLd("/national-pension-estimate-2026", {
-            leafName: "2026 국민연금 예상수령액 계산기",
+            leafName: "2027 국민연금 예상수령액 계산기",
           }),
           softwareApplicationLd({
-            name: "2026 국민연금 예상수령액 계산기",
+            name: "2027 국민연금 예상수령액 계산기",
             description: "가입기간·평균소득별 월 노령연금 예상액 산출",
             url: "/national-pension-estimate-2026",
           }),
           faqLd(FAQS.map((f) => ({ question: f.q, answer: f.a }))),
           howToLd({
-            name: "2026 국민연금 예상수령액 계산법",
+            name: "2027 국민연금 예상수령액 계산법",
             description: "가입기간과 평균 월소득으로 월 노령연금 예상액 1분 산출",
             totalTime: "PT1M",
             steps: HOWTO_STEPS,
@@ -116,7 +116,7 @@ export default function NationalPensionEstimate2026Page() {
       />
 
       <div className="page-width pt-24 pb-3">
-        <Breadcrumbs path="/national-pension-estimate-2026" leafName="국민연금 예상수령액 2026" />
+        <Breadcrumbs path="/national-pension-estimate-2026" leafName="국민연금 예상수령액 2027" />
       </div>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
@@ -125,11 +125,11 @@ export default function NationalPensionEstimate2026Page() {
             노후 준비 핵심 도구
           </span>
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-navy dark:text-canvas-50 leading-tight mb-3">
-            2026 국민연금 예상수령액 계산기
+            2027 국민연금 예상수령액 계산기
           </h1>
           <p className="text-[15px] leading-7 text-muted-blue dark:text-canvas-300">
             가입기간과 평균 월소득을 입력하면 만 65세부터 받게 될 월 노령연금 예상액을 즉시
-            계산합니다. 40년 가입 기준 소득대체율 43%(2026년 적용), 30년 약 32% 비례 적용 —
+            계산합니다. 40년 가입 기준 소득대체율 43%(2027년 적용), 30년 약 32% 비례 적용 —
             40년 전 기간에 43%를 가정한 단순화 추정입니다. 임의가입·조기노령연금
             검토에도 활용하세요. 정확한 금액은 NPS(국민연금공단) 모의계산을 참고하세요.
           </p>
@@ -178,7 +178,7 @@ export default function NationalPensionEstimate2026Page() {
             보건복지부 고시에 따라 2026년 7월 1일부터 상한이 월 637만원에서{" "}
             <strong>659만원</strong>으로, 하한이 월 40만원에서 <strong>41만원</strong>으로
             인상됐습니다(적용기간 2026년 7월~2027년 6월). 국민연금 보험료는 실제 월급 그대로가
-            아니라 이 기준소득월액에 보험료율 9.5%를 곱해 계산하므로, 상한이 오르면 그동안 상한에
+            아니라 이 기준소득월액에 요율을 곱해 계산하므로, 상한이 오르면 그동안 상한에
             묶여 있던 고소득 가입자의 보험료가 올라갑니다.
           </p>
           <div className="overflow-x-auto my-4">
@@ -187,7 +187,7 @@ export default function NationalPensionEstimate2026Page() {
                 <tr>
                   <th scope="col" className="px-3 py-2 text-left">구분</th>
                   <th scope="col" className="px-3 py-2 text-right">2026년 6월까지</th>
-                  <th scope="col" className="px-3 py-2 text-right">2026년 7월부터</th>
+                  <th scope="col" className="px-3 py-2 text-right">2026년 하반기</th>
                 </tr>
               </thead>
               <tbody>
@@ -248,7 +248,7 @@ export default function NationalPensionEstimate2026Page() {
             때문에, 상한 인상으로 보험료 산정 기준이 오르면 노후에 받을 연금액 산정에도
             반영됩니다. 위 계산기에서 평균 월소득을 조정해 직접 확인해 보세요. 참고로 이번 7월
             변화와 별개로, 보험료율 자체도 2026년부터 매년 0.5%p씩 인상되어 2033년 13%에 도달하는
-            법정 일정이 진행 중입니다(2026년 적용 9.5%).
+            법정 일정이 진행 중입니다(2027년 적용 10%).
           </p>
 
           {/* 7월 상한 인상 섹션·연금 기본 섹션 경계 광고 — 전면 최적화 (운영자 지시 2026-09-02) */}
@@ -263,7 +263,7 @@ export default function NationalPensionEstimate2026Page() {
           </p>
 
           <h2 className="text-xl font-black text-navy dark:text-canvas-50 mt-10">
-            가입기간별 소득대체율 (40년 기준 43%, 2026년 적용)
+            가입기간별 소득대체율 (40년 기준 43%, 2027년 적용)
           </h2>
           <ul>
             <li><strong>40년 가입</strong>: 평균소득의 약 43% (예: 평균 400만원 → 월 172만원)</li>
@@ -273,7 +273,7 @@ export default function NationalPensionEstimate2026Page() {
             <li><strong>10년 미만</strong>: 반환일시금 (납입금 + 이자)으로 종결</li>
           </ul>
           <p className="text-sm">
-            ※ 연도별 소득대체율은 단계적으로 조정되지만, 본 페이지는 40년 전 기간에 2026년
+            ※ 연도별 소득대체율은 단계적으로 조정되지만, 본 페이지는 40년 전 기간에 2027년
             소득대체율 43%를 동일 적용한 단순화 추정입니다.
           </p>
 
@@ -327,7 +327,7 @@ export default function NationalPensionEstimate2026Page() {
 
         {/* 14차 — ShareButtons (공유 유입) */}
         <div className="my-8">
-          <ShareButtons title="2026 국민연금 예상수령액" description="가입기간·소득별 월 노령연금 추정" />
+          <ShareButtons title="2027 국민연금 예상수령액" description="가입기간·소득별 월 노령연금 추정" />
         </div>
 
         <section className="my-10">
@@ -361,12 +361,12 @@ export default function NationalPensionEstimate2026Page() {
             근거: 국민연금법 부칙 <법률 제20903호, 2025. 4. 2.> 제4조 — 사업장가입자 기여금·부담금 2027년 각각 1만분의 500,
             지역·임의·임의계속가입자 1천분의 100 (국가법령정보센터 현행 조문 2026-11-15 확인). */}
         <p className="my-8 text-sm leading-7 text-muted-blue dark:text-canvas-300">
-          2027년 1월부터 국민연금 보험료율은 9.5%에서 10%(직장가입자 본인 4.75% → 5%)로 오릅니다(국민연금법
+          2027년 1월부터 국민연금 보험료율은 9.5%에서 10%(직장가입자 본인 4.75% → 5%)로 올랐습니다(국민연금법
           부칙 제4조, 법률 제20903호). 월급별 공제액은{" "}
           <Link href="/social-insurance-rates-2027" className="font-bold text-electric hover:underline">
             2027 4대보험 요율표
           </Link>
-          에서 확인하세요. 상한 659만원 기준 본인부담 최고액은 월 313,025원에서 329,500원으로 늘어나며, 내 월급의 인상액은{" "}
+          에서 확인하세요. 상한 659만원 기준 본인부담 최고액은 월 313,025원에서 329,500원으로 늘었으며, 내 월급의 인상액은{" "}
           <Link href="/calc/pension-hike-2027" className="font-bold text-electric hover:underline">
             국민연금 인상 계산기
           </Link>

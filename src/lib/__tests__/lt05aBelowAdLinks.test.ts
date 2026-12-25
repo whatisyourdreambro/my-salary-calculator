@@ -31,9 +31,9 @@ describe("/health-insurance-fee-2026 — 건강검진 카드는 마지막 광고
     expect(grid).toBeGreaterThan(lastAd);
     expect(card).toBeGreaterThan(grid);
     const cardBlock = page.slice(card, page.indexOf("</Link>", card));
-    expect(cardBlock).toContain("건강검진 2026");
+    expect(cardBlock).toContain("건강검진 2027");
     expect(cardBlock).toContain("대상·항목·비용·예약");
-    expect(read("src/app/health-checkup-2026/page.tsx")).toContain("건강검진 2026 — 대상·항목·비용·예약 종합");
+    expect(read("src/app/health-checkup-2026/page.tsx")).toContain("건강검진 2027 — 대상·항목·비용·예약 종합");
     expect(urlLedger).toContain('"/health-checkup-2026"');
   });
 });

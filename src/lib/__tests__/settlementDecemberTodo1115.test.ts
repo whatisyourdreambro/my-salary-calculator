@@ -54,15 +54,10 @@ describe("/year-end-tax-settlement-2026 — 날짜순 할 일 표 (SEASONB ideas
     expect(block).toBeLessThan(html.indexOf('data-test="topic-next-steps"'));
   });
 
-  it("여섯 줄 — 발표·조문으로 확인한 날짜만, 기준일 표기", () => {
+  it("네 줄 — 발표·조문으로 확인한 날짜만, 기준일 표기", () => {
     expect(html).toContain('<time dateTime="2026-12-25">2026년 12월 25일</time>');
     for (const t of [
       "국세청 2026년 12월 16일 안내",
-      "2026년 12월 31일(목)까지",
-      "연금저축 600만원, IRP 합산 900만원 한도(소득세법 제59조의3)",
-      // 리뷰 2026-11-15: 법정 기준은 12월 31일 납입분이지만 금융회사 입금 마감 시각은 회사마다 다르다
-      "금융회사마다 연말 입금 마감 시각이 다르니 미리 확인",
-      "신용카드 사용액·의료비·기부금도 이날까지 쓰고 낸 금액이 2026년 귀속분",
       "2027년 1월 15일(금)",
       "연말정산 간소화 서비스 개통. 조회되지 않는 의료비는 1월 15~17일 신고센터에 신고",
       "2027년 1월 19일(화)까지",
@@ -74,22 +69,22 @@ describe("/year-end-tax-settlement-2026 — 날짜순 할 일 표 (SEASONB ideas
       expect(text).toContain(t);
     }
     const block = src.slice(src.indexOf("const SEASON_TODO"), src.indexOf("const FAQ_ITEMS"));
-    // 끝난 미리보기 줄·해가 바뀌면 틀리는 말이 없다
-    expect(block).not.toMatch(/12월 18일|올해|내년|지금/);
+    // 끝난 미리보기·12월 31일 줄, 해가 바뀌면 틀리는 말이 없다
+    expect(block).not.toMatch(/12월 18일|12월 31일|올해|내년|지금/);
   });
 
-  it("링크는 있는 페이지 4곳", () => {
+  it("링크는 있는 페이지 3곳", () => {
     const block = src.slice(src.indexOf("const SEASON_TODO"), src.indexOf("const FAQ_ITEMS"));
     const hrefs = [...block.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
-    expect(hrefs).toEqual(["/tools/finance/irp", "/year-end-tax-checklist", "/year-end-tax-2027", "/year-end-tax"]);
+    expect(hrefs).toEqual(["/year-end-tax-checklist", "/year-end-tax-2027", "/year-end-tax"]);
   });
 
-  it("날짜와 요일이 맞는다 (2026-12-31 목, 2027-01-15 금, 01-19 화, 04-09 금)", () => {
+  it("날짜와 요일이 맞는다 (2027-01-15 금, 01-19 화, 04-09 금)", () => {
     // 표에 적힌 '연·월·일(요일)' 을 그대로 읽어 달력과 비교한다
     const block = src.slice(src.indexOf("const SEASON_TODO"), src.indexOf("const FAQ_ITEMS"));
     const dates = [...block.matchAll(/(\d{4})년 (\d{1,2})월 (\d{1,2})일\(([일월화수목금토])\)/g)];
     expect(new Set(dates.map((m) => m[0]))).toEqual(
-      new Set(["2026년 12월 31일(목)", "2027년 1월 15일(금)", "2027년 1월 19일(화)", "2027년 4월 9일(금)"]),
+      new Set(["2027년 1월 15일(금)", "2027년 1월 19일(화)", "2027년 4월 9일(금)"]),
     );
     for (const [text, y, m, d, day] of dates) {
       expect("일월화수목금토"[new Date(Date.UTC(Number(y), Number(m) - 1, Number(d))).getUTCDay()], text).toBe(day);

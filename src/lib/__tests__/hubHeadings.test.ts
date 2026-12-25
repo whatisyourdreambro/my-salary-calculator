@@ -42,10 +42,10 @@ describe("허브 H1 — 키워드 선행, 슬로건은 부제 (S3-5)", () => {
     }
   });
 
-  it("/tools 는 ToolHubPage props 로 H1 을 만든다 — 접두 '금융 계산기 모음' · 강조 2026 · 접미 N종, 슬로건은 lead 첫 문장", () => {
+  it("/tools 는 ToolHubPage props 로 H1 을 만든다 — 접두 '금융 계산기 모음' · 강조 2027 · 접미 N종, 슬로건은 lead 첫 문장", () => {
     const src = read("src/app/tools/page.tsx");
     expect(src).toMatch(/headingPrefix="금융 계산기 모음"/);
-    expect(src).toMatch(/headingAccent="2026"/);
+    expect(src).toMatch(/headingAccent="2027"/);
     expect(src).toMatch(/headingSuffix=\{`\$\{totalCount\}종`\}/);
     // 슬로건을 lead 앞에 붙이면 데스크톱에서 한 줄이 늘어 광고가 32px 밀렸다(9/12 실측) → lead 는 원문 유지.
     expect(src).not.toMatch(/lead=\{`필요한 계산을 한곳에서/);
@@ -99,7 +99,7 @@ describe("허브 H1 — 키워드 선행, 슬로건은 부제 (S3-5)", () => {
     const heads = [
       "연봉·세금 자주 묻는 질문 Q&A",
       "금융·세금 용어 사전",
-      "금융 계산기 모음 2026",
+      "금융 계산기 모음 2027",
       "연봉·성과급 데이터 리포트",
       "2026 연봉 실수령액 표",
       "내 돈 체크 직장인 돈 체크리스트",
@@ -107,7 +107,7 @@ describe("허브 H1 — 키워드 선행, 슬로건은 부제 (S3-5)", () => {
       ...Object.values(ENGLISH_HUBS).map((h) => (h as { heading?: string; title: string }).heading ?? h.title),
     ];
     expect(new Set(heads).size).toBe(heads.length);
-    // /tools/finance 의 H1('금융 계산기 13종 모음')과 /tools 의 H1('금융 계산기 모음 2026 31종')이 같은 문자열이 되지 않는다
+    // /tools/finance 의 H1('금융 계산기 13종 모음')과 /tools 의 H1('금융 계산기 모음 2027 31종')이 같은 문자열이 되지 않는다
     expect(read("src/app/tools/finance/page.tsx")).not.toMatch(/headingPrefix="금융 계산기 모음"/);
   });
 });

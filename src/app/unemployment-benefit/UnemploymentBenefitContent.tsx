@@ -100,7 +100,7 @@ export default function UnemploymentBenefitContent() {
    <div className="text-center mb-8">
     <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-4">
      <Banknote className="w-4 h-4" />
-     2026년 기준
+     2027년 기준
     </div>
     <h1 className="text-3xl font-bold text-foreground mb-3">
      실업급여 계산기
@@ -262,9 +262,8 @@ export default function UnemploymentBenefitContent() {
      <div className="bg-background/70 rounded-xl p-4 text-sm text-muted-foreground">
       <p className="flex items-start gap-2">
        <Info className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
-       2026년 이직자 기준: 상한액은 일 68,100원(월 약 204만원), 하한액은
-       최저시급(10,320원)의 80% × 1일 소정근로시간으로 8시간 기준 66,048원(월 약
-       198만원)입니다. 신청 후 7일 대기기간이 있어 첫 지급은 약 3주 후 시작됩니다.
+       2027년 이직자 기준: 하한액은 최저시급(10,700원)의 80% × 1일 소정근로시간으로
+       8시간 기준 68,480원(월 약 205만원)이며, 상한액(68,100원)보다 우선합니다. 신청 후 7일 대기기간이 있어 첫 지급은 약 3주 후 시작됩니다.
       </p>
      </div>
     </section>
@@ -509,7 +508,8 @@ export default function UnemploymentBenefitContent() {
      </tbody>
     </table>
     <p className="mt-4 text-xs leading-6 text-muted-foreground">
-     위 계산기는 2026년 이직자 기준입니다. 근거: 고용보험법 제45조·제46조, 같은 법 시행령 제68조. 상한액을
+     위 계산기는 2027년 이직자 기준입니다. 2026년에 퇴사했다면 상한액은 {formatNumber(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원이고,
+     하한액은 표의 2026년 칸을 보세요. 근거: 고용보험법 제45조·제46조, 같은 법 시행령 제68조. 상한액을
      올리는 시행령 개정은 2026년 12월 25일 확인 때 공포 전이었으므로, 2027년에 퇴사했다면 고용24에서 상한액을
      다시 확인하세요.
     </p>

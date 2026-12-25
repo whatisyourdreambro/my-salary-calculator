@@ -230,8 +230,8 @@ export const BONUS_SECTORS: BonusCalcSector[] = [
   "IT·바이오·공기업",
 ];
 
-/** 2026 성과급 시즌 캘린더 — 각 행은 보도·타결 이력이 확인된 항목만 */
-export const BONUS_CALENDAR_2026: Array<{
+/** 성과급 시즌 캘린더 — 각 행은 최근 연도 보도·타결 이력이 확인된 항목만(달은 관례). 2027년 추석 안내가 나오면 9월 행 이름을 바꾼다 */
+export const BONUS_CALENDAR: Array<{
   month: string;
   events: Array<{ label: string; href: string }>;
 }> = [
@@ -260,7 +260,7 @@ export const BONUS_CALENDAR_2026: Array<{
   },
   {
     month: "9월",
-    events: [{ label: "추석 상여금 시즌", href: "/chuseok-bonus-2026" }],
+    events: [{ label: "추석 상여금(2026년)", href: "/chuseok-bonus-2026" }],
   },
   {
     month: "12월",

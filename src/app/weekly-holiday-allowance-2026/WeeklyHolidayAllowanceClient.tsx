@@ -78,7 +78,7 @@ export default function WeeklyHolidayAllowanceClient() {
             ))}
           </div>
           <p className="mt-2 text-xs text-faint-blue">
-            2026년 최저시급: 10,320원 (2025년 대비 2.9% 인상)
+            2027년 최저시급: 10,700원 (2026년 대비 3.7% 인상)
           </p>
         </div>
 

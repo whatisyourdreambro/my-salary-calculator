@@ -55,6 +55,14 @@ const y27CorrectiveSlugs = [
   "savings-rate-after-raise",
 ];
 
+// 2027-01-01 요율 전환 — 제목 끝 연도가 2027 로 바뀐다(설명 앞에 붙는 같은 제목도 함께). 2026년 규정으로 계산하는 5종만 2026 유지.
+const STAY_2026 = ["income-tax-bracket-sim", "earned-income-tax-quick", "property-tax-quick", "comprehensive-property-tax-quick", "real-estate-capital-gains-quick"];
+function withSwitchedYear(slug: string, meta: { title: string; description: string }) {
+  if (!meta.title.endsWith(" 2026") || STAY_2026.includes(slug)) return meta;
+  const title = meta.title.replace(/ 2026$/, " 2027");
+  return { title, description: meta.description.replace(`${meta.title} — `, `${title} — `) };
+}
+
 describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", () => {
   it("스냅샷과 레지스트리가 같은 202개 슬러그", () => {
     expect(allCalculators.length).toBe(202);
@@ -81,7 +89,7 @@ describe("/calc 메타 동결 — 01ce9fe 스냅샷과 일치 (~2026-10-09)", ()
   it("202쪽 전부 원래 baseline + 승인된 정정 메타(10/3 8개 + RL-10)와 byte 단위로 같다", () => {
     const diffs: string[] = [];
     for (const calc of allCalculators) {
-      const s = { ...snapshot[calc.slug], ...corrective[calc.slug] };
+      const s = withSwitchedYear(calc.slug, { ...snapshot[calc.slug], ...corrective[calc.slug] });
       if (calculatorSeoTitle(calc) !== s.title) diffs.push(`${calc.slug} title`);
       if (calculatorSeoDescription(calc) !== s.description) {
         diffs.push(`${calc.slug} description: ${calculatorSeoDescription(calc)} !== ${s.description}`);

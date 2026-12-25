@@ -46,7 +46,7 @@ export default function TableTabsNav() {
  href={to2027}
  className="ms-button ms-button-ghost text-sm"
  >
- 2027 미리보기
+ 2027 표
  </Link>
  </div>
  </nav>
