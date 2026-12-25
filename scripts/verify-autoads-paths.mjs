@@ -24,6 +24,7 @@
 //   FAIL — 어떤 페이지든 기준선 경로 중 현재 빌드에서 맞지 않는 비율이 20% 초과. 바뀐 마디(몇 번째 마디가 무엇에서
 //          무엇으로)를 경로 수와 함께 출력한다.
 //   FAIL — 기준선 페이지의 프리렌더 HTML 이 없음(엣지 전환 등 — 검사 불가를 통과로 오인하지 않게), 기준선 파일 없음.
+//   FAIL — 커밋된 기준선에 GATE_PAGES 의 페이지가 빠져 있음(--update --pages 로 일부만 쓴 기준선이 통과하지 않게).
 //   INFO — 소실 20% 이하 페이지의 소실 수·바뀐 마디, 새로 생긴 경로 수.
 //   INFO — scripts/autoads-placements.snapshot.json(9/24 캡처한 Google 저장 배치 선택자)이 지금 몇 개 맞는지.
 //          Google 은 경로를 다시 학습하므로 실패 사유가 아니다. 저장 선택자는 하이드레이션 뒤 DOM 에서 학습된 것이라
@@ -334,6 +335,9 @@ export function pageFile(nextDir, route) {
   return path.join(nextDir, "server", "app", ...rel.split("/"));
 }
 
+/** 기준선에 경로가 없는 게이트 페이지 — 있으면 그 페이지는 검사되지 않은 것이다. */
+export const uncoveredGatePages = (baseline, pages = GATE_PAGES) => pages.filter((route) => !baseline.pages?.[route]?.paths?.length);
+
 /** 게이트 페이지들의 현재 경로를 모은다. */
 export function buildBaseline(nextDir, pages = GATE_PAGES, meta = {}) {
   const missing = [];
@@ -529,7 +533,7 @@ export function main(argv = process.argv.slice(2), log = console.log, error = co
   log(
     `[autoads-paths] 기준선 ${baseline.generatedAt ?? "?"} (커밋 ${baseline.commit ?? "?"}) · 페이지 ${baselinePages.length} · 허용 소실 ${pct(limit)}`,
   );
-  const failed = { shell: 0, lost: 0, missing: 0 };
+  const failed = { shell: 0, lost: 0, missing: 0, uncovered: 0 };
   const doms = new Map();
   for (const [route, pageBaseline] of baselinePages) {
     const file = pageFile(args.nextDir, route);
@@ -553,8 +557,11 @@ export function main(argv = process.argv.slice(2), log = console.log, error = co
     for (const c of r.changes.slice(0, fail ? 6 : 3)) log(`        ${String(c.count).padStart(4)}경로  ${describeChange(c)}`);
     if (r.changes.length > (fail ? 6 : 3)) log(`        … 바뀐 마디 ${r.changes.length - (fail ? 6 : 3)}곳 더`);
   }
-  for (const route of GATE_PAGES) {
-    if (!(route in (baseline.pages ?? {}))) log(`WARN  ${route} — GATE_PAGES 에 있으나 기준선에 없음 (--update 필요)`);
+  // 커밋된 기준선은 대표 페이지를 모두 담아야 한다. --baseline 으로 따로 준 비교용 기준선은 일부만 있어도 알리기만 한다.
+  const committed = path.resolve(args.baseline) === path.resolve(DEFAULT_BASELINE);
+  for (const route of uncoveredGatePages(baseline)) {
+    if (committed) failed.uncovered++;
+    log(`${committed ? "FAIL" : "WARN"}  ${route} — GATE_PAGES 에 있으나 기준선에 없음 (--update 필요)`);
   }
 
   if (existsSync(args.placements) && doms.size) {
@@ -582,12 +589,12 @@ export function main(argv = process.argv.slice(2), log = console.log, error = co
     }
   }
 
-  const failures = failed.shell + failed.lost + failed.missing;
+  const failures = failed.shell + failed.lost + failed.missing + failed.uncovered;
   if (!failures) {
     log(`\n결과: 통과 — 루트 셸 유지, 모든 페이지 소실 ${pct(limit)} 이하`);
     return 0;
   }
-  log(`\n결과: FAIL ${failures}쪽 (루트 셸 깨짐 ${failed.shell} · 소실 ${pct(limit)} 초과 ${failed.lost} · HTML 없음 ${failed.missing})`);
+  log(`\n결과: FAIL ${failures}쪽 (루트 셸 깨짐 ${failed.shell} · 소실 ${pct(limit)} 초과 ${failed.lost} · HTML 없음 ${failed.missing}${failed.uncovered ? ` · 기준선 없음 ${failed.uncovered}` : ""})`);
   if (failed.shell || failed.lost) {
     log(
       "  자동광고가 저장한 배치 경로가 깨집니다 — 위 '바뀐 마디'에서 빠진 클래스를 되살리세요(루트 셸·레이아웃 래퍼는 개명·삭제 금지, 클래스 추가는 안전). " +

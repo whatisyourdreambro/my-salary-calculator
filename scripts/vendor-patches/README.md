@@ -45,8 +45,8 @@ Clone/walk behavior, early termination and non-node coercion are also compared.
 No browser, server, production page, advertisement or external request is used.
 
 The backport does not include the later fix for
-[GHSA-67xj-gfww-g738](https://github.com/advisories/GHSA-67xj-gfww-g738) (published
-2026-12-22, fixed in 6.1.6 and 7.1.8). The embedded copy still has those quadratic
+[GHSA-67xj-gfww-g738](https://github.com/advisories/GHSA-67xj-gfww-g738) (added to the
+GitHub Advisory Database on 2026-12-22, fixed in 6.1.6 and 7.1.8). The embedded copy still has those quadratic
 parsing paths: on 2026-12-25, 8 KB test selectors took up to about 1.5 seconds. Only untrusted
 selectors make this exploitable, and none reaches this parser (see below). The
 separately installed top-level parser is 7.1.8, which has the fix. Keep selectors
