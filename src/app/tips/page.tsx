@@ -17,7 +17,7 @@ export const metadata: Metadata = buildPageMetadata({
  path: "/tips",
  ogType: "article",
  publishedTime: "2026-05-23",
- modifiedTime: "2026-11-15T00:00:00+09:00",
+ modifiedTime: "2026-12-25T00:00:00+09:00",
  keywords: [
  "직장인 꿀팁",
  "연봉 협상 전략",
