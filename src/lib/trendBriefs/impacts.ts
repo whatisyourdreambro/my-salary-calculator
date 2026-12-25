@@ -154,16 +154,17 @@ export const IMPACT_KINDS: Readonly<Record<string, ImpactKind>> = {
   },
   "insurance-rate-change": {
     id: "insurance-rate-change",
-    label: "4대보험 요율 변경 전후 근로자 월 부담 (현행 → 다음 해 요율 또는 출처 요율)",
+    label: "4대보험 요율 변경 전후 근로자 월 부담 (2026년 요율 → 2027년 요율 또는 출처 요율)",
     clusters: ["social-insurance-rates", "national-pension"],
-    columns: ["월 보수(가정)", "국민연금(현행 → 변경 후)", "건강·장기요양(현행 → 변경 후)", "고용보험(현행 → 변경 후)", "월 부담 차이"],
+    // 왼쪽 값은 언제나 2026 요율이다 — '현행' 이라 쓰면 2027-01-01 부터 틀린 말이 되므로 연도를 적는다
+    columns: ["월 보수(가정)", "국민연금(2026년 → 변경 후)", "건강·장기요양(2026년 → 변경 후)", "고용보험(2026년 → 변경 후)", "월 부담 차이"],
     paramsSchema: {
       monthlyPays: { type: "number[]", required: true, label: "월 보수 시나리오(원)", min: 1_000_000, max: 10_000_000, minItems: 3, maxItems: 6 },
       base: {
         type: "enum",
         required: false,
         label:
-          "변경 후 요율의 바탕 — 2026(기본): 현행 요율에 override 만 반영 · 2027: taxConstants2027 요율(결정 전 항목은 provisional — 렌더가 표 설명에 '아직 결정 전' 고지를 자동으로 붙인다). 2027 은 명시적으로 고를 때만",
+          "변경 후 요율의 바탕 — 2026(기본): 2026년 요율에 override 만 반영 · 2027: taxConstants2027 요율(결정 전 항목은 provisional — 렌더가 표 설명에 '아직 결정 전' 고지를 자동으로 붙인다). 2027 은 명시적으로 고를 때만",
         values: ["2026", "2027"],
         default: "2026",
       },
@@ -177,7 +178,7 @@ export const IMPACT_KINDS: Readonly<Record<string, ImpactKind>> = {
     },
     build(p) {
       const override = (p.override && typeof p.override === "object" ? p.override : {}) as Partial<Record<RateKey, number>>;
-      // 기본은 2026(현행) — 결정 전 값이 섞이는 2027 은 writer 가 명시적으로 고를 때만 (critic fix 2026-09-26)
+      // 기본은 2026 — 결정 전 값이 섞이는 2027 은 writer 가 명시적으로 고를 때만 (critic fix 2026-09-26)
       const base2026 = str(p, "base", "2026") === "2026";
       const after: InsuranceRates = { ...(base2026 ? INSURANCE_RATES_2026 : INSURANCE_RATES_2027), ...override };
       const provisional = base2026
@@ -215,9 +216,10 @@ export const IMPACT_KINDS: Readonly<Record<string, ImpactKind>> = {
   },
   "civil-servant-pay": {
     id: "civil-servant-pay",
-    label: "공무원 일반직 봉급 현행 대비 정부안 단순 적용 예상",
+    label: "공무원 일반직 봉급 — 2026년 봉급표에 2027년 예산 인상률을 일률 적용한 예상",
     clusters: ["civil-servant-pay"],
-    columns: ["직급·호봉", "현행 봉급(확정표)", "정부안 단순 적용 예상", "차이"],
+    // 열 이름에 '확정' 을 쓰지 않는다 — 규칙 unannounced-facts 가 예고 단계 글의 본문 전체(표 포함)에서 그 낱말을 막는다
+    columns: ["직급·호봉", "2026년 봉급", "2027년 예상(예산 인상률 적용)", "차이"],
     paramsSchema: {
       grades: { type: "enum[]", required: true, label: "직급", values: ["9급", "8급", "7급", "6급", "5급"], minItems: 1, maxItems: 3 },
       steps: { type: "number[]", required: true, label: "호봉(1~10)", min: 1, max: 10, integer: true, minItems: 1, maxItems: 3 },
@@ -325,7 +327,8 @@ export const IMPACT_KINDS: Readonly<Record<string, ImpactKind>> = {
     id: "loan-repayment",
     label: "대출 금리 가정별 월 상환액·총이자 (원리금균등·원금균등)",
     clusters: ["bok-base-rate", "household-loan-policy"],
-    columns: ["금리(가정)", "월 상환액", "총 이자"],
+    // 원금균등은 매달 상환액이 줄어들고, 엔진의 monthlyPayment 는 첫 달 값이다
+    columns: ["금리(가정)", "월 상환액(원금균등은 첫 달)", "총 이자"],
     paramsSchema: {
       principal: { type: "number", required: true, label: "대출 원금(원)", min: 10_000_000, max: 1_000_000_000 },
       years: { type: "number", required: true, label: "상환 기간(년)", min: 1, max: 50, integer: true },
@@ -362,8 +365,6 @@ export const IMPACT_KINDS: Readonly<Record<string, ImpactKind>> = {
     },
   },
 };
-
-export type ImpactKindId = keyof typeof IMPACT_KINDS;
 
 /** 파라미터 검증 — 위반 목록(빈 배열이면 통과) */
 export function validateImpactParams(kindId: string, params: unknown): string[] {
@@ -448,7 +449,7 @@ export const PROVISIONAL_RATE_LABELS: Readonly<Record<string, string>> = {
 };
 /** 그 밖의 provisional 표식 → 고지 문장 */
 export const PROVISIONAL_SENTENCES: Readonly<Record<string, string>> = {
-  RAISE_2027_BUDGET: "표의 정부안 단순 적용 예상은 정부 예산안의 보수 인상률을 현행 봉급에 일률 적용한 값이라, 직급·호봉별 최종 봉급표와 다를 수 있습니다.",
+  RAISE_2027_BUDGET: "표의 2027년 예상은 2027년 예산의 보수 인상률을 2026년 봉급에 일률 적용한 값이라, 직급·호봉별 최종 봉급표와 다를 수 있습니다.",
   UNEMPLOYMENT_BENEFIT_2027: "표의 2027년 값은 현행 산정 방식에 2027년 최저임금을 넣어 계산한 값이라, 제도 개편 등으로 산정 방식이 바뀌면 달라질 수 있습니다.",
 };
 const PROVISIONAL_FALLBACK = "표의 일부 값은 아직 결정 전인 값으로 계산했습니다.";
