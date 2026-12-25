@@ -27,14 +27,12 @@ export interface CompanyIndexItem {
  /** 분류 배지 보정(src/lib/companyDisplayTier.ts) — 없으면 tier 라벨 */
  badge?: string;
  logo: string;
- /** 원 단위 — 신입 base 연봉 */
- entryBase: number;
  /** 원 단위 — 신입 영끌(기본급+평균 인센티브). 정렬 기준 — 상세 페이지와 통일 */
  entryTotal: number;
  /** 글로벌 본사 기업 — 영끌 정렬 시 국내 기업 뒤로 배치 */
  isGlobal: boolean;
- /** 원 단위 — 시니어 base 연봉 */
- seniorBase: number;
+ /** 원 단위 — 시니어 영끌. 카드의 금액은 회사 쪽 제목·정렬과 같은 기준(성과급 포함)이다 — 기본급만 보이면 같은 회사의 두 숫자가 달라 보인다(2026-12-25) */
+ seniorTotal: number;
  /** 신입 인센티브 타깃 (%) */
  incentiveTarget: number;
  /** 주 실근무 시간 */
@@ -327,7 +325,7 @@ export default function SalaryDbClient({
  <CardIcon name="users" className="w-4 h-4" /> 신입 → 시니어
  </span>
  <span className="font-bold text-foreground tabular-nums">
- {formatManwonShortRange(company.entryBase / 10000, company.seniorBase / 10000)}
+ {formatManwonShortRange(company.entryTotal / 10000, company.seniorTotal / 10000)}
  </span>
  </div>
  <div className="flex justify-between items-center text-sm">
