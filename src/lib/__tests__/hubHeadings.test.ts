@@ -5,8 +5,8 @@
 // 소스 스캔(jsdom 없음)으로 고정하는 것:
 //  (1) 각 파일의 H1 이 새 키워드 문자열을 담고, 옛 슬로건은 H1 밖(<p>/lead)에만 남는다
 //  (2) 영문 허브는 title(= <title>·OG, 동결 창) 을 건드리지 않고 heading 필드로만 H1 을 바꾼다
-//  (3) 홈(/)·/calc 의 H1 은 M01 판정 게이트(9/20) 안이라 이번 커밋에서 무접촉
-//  (4) 변경된 H1 문자열은 서로 겹치지 않는다 (qa-page-quality 중복 H1 리뷰 플래그 예방)
+//  (3) 홈(/)·/calc 의 H1 은 검색어('연봉 계산기'·'계산기 모음')를 담은 한 개다
+//  (4) 허브·홈·표의 H1 문자열은 서로 겹치지 않는다 (qa-page-quality 중복 H1 리뷰 플래그 예방) — 소스에서 읽어 비교한다
 
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -18,6 +18,16 @@ const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 
 /** 파일 안의 <h1 ...>…</h1> 블록(들) — 소스 그대로(JSX 포함) */
 const h1Blocks = (src: string) => [...src.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => m[1]);
+
+/** H1 원문에서 화면 글자만 — 주석·태그를 빼고 {식}은 # 하나로 */
+const headingText = (jsx: string) =>
+  jsx.replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/<[^>]+>/g, " ").replace(/\{[^}]*\}/g, "#").replace(/\s+/g, " ").trim();
+/** 페이지의 유일한 H1 글자 */
+const h1Text = (file: string) => {
+  const blocks = h1Blocks(read(file));
+  expect(blocks, `${file}: <h1> 은 정확히 1개`).toHaveLength(1);
+  return headingText(blocks[0]);
+};
 
 type Case = { file: string; h1Parts: string[]; oldSlogan: string; sloganNowInBody?: boolean };
 
@@ -89,21 +99,26 @@ describe("허브 H1 — 키워드 선행, 슬로건은 부제 (S3-5)", () => {
     expect(shell).toMatch(/breadcrumbs=\{\[\{ name: hub\.title, href: hub\.path \}\]\}/);
   });
 
-  it("홈(/)·/calc H1 은 M01 판정 게이트(9/20) 안 — 무접촉", () => {
-    expect(read("src/app/HomeClient.tsx")).toContain("2026 연봉 계산기");
-    const calc = h1Blocks(read("src/app/calc/page.tsx"));
-    expect(calc.length).toBeGreaterThanOrEqual(1);
+  it("홈(/)·/calc H1 은 한 개이고 검색어를 담는다", () => {
+    expect(h1Text("src/app/HomeClient.tsx")).toContain("2026 연봉 계산기");
+    expect(h1Text("src/app/calc/page.tsx")).toContain("계산기 모음");
   });
 
-  it("변경된 H1 문자열은 서로 다르다 (색인 페이지 간 중복 H1 0)", () => {
+  it("허브·홈·표의 H1 문자열은 서로 다르다 (색인 페이지 간 중복 H1 0)", () => {
+    const toolHub = (file: string) => {
+      const src = read(file);
+      const prefix = /headingPrefix="([^"]+)"/.exec(src)?.[1];
+      expect(prefix, file).toBeTruthy();
+      return `${prefix} ${/headingAccent="([^"]+)"/.exec(src)?.[1] ?? "#"}`;
+    };
+    const annualTitle = /title=\{\s*<>([\s\S]*?)<\/>\s*\}/.exec(read("src/app/table/2026/annual/page.tsx"))?.[1] ?? "";
+    expect(headingText(annualTitle)).toContain("연봉 실수령액");
     const heads = [
-      "연봉·세금 자주 묻는 질문 Q&A",
-      "금융·세금 용어 사전",
-      "금융 계산기 모음 2026",
-      "연봉·성과급 데이터 리포트",
-      "2026 연봉 실수령액 표",
-      "내 돈 체크 직장인 돈 체크리스트",
-      "재테크·절세 주제별 가이드",
+      ...KO_CASES.map(({ file }) => h1Text(file)),
+      h1Text("src/app/HomeClient.tsx"),
+      h1Text("src/app/calc/page.tsx"),
+      headingText(annualTitle),
+      ...["", "/finance", "/real-estate", "/life"].map((dir) => toolHub(`src/app/tools${dir}/page.tsx`)),
       ...Object.values(ENGLISH_HUBS).map((h) => (h as { heading?: string; title: string }).heading ?? h.title),
     ];
     expect(new Set(heads).size).toBe(heads.length);

@@ -6,7 +6,7 @@
 // 으로 보낸다. 모듈 속성이 빠지거나 새 이벤트명이 생기면(9/7 'position' 측정기준 밖) 계측이 끊기므로
 // 소스를 스캔한다 (adFillEvents.test.ts 와 같은 방식 — jsdom 없음).
 
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -200,7 +200,7 @@ describe("내부 링크 모듈 계측", () => {
     }
   });
 
-  it("모듈 id 총 종류가 60개 이하이고 파일 간에 겹치지 않는다", () => {
+  it("등재한 파일의 모듈 id 종류가 60개 이하이고 파일 간에 겹치지 않는다", () => {
     const fileOf = new Map<string, string>();
     for (const file of Object.keys(MODULES)) {
       for (const m of read(file).matchAll(ATTR_RE)) {
@@ -214,6 +214,22 @@ describe("내부 링크 모듈 계측", () => {
     // 선언된 기대값과 실제 스캔값이 일치 (누락·초과 없음)
     expect([...fileOf.keys()].sort()).toEqual(Object.values(MODULES).flat().sort());
   });
+
+  it("src 전체에서도 한 모듈 id 는 한 파일에만 있다 — 여러 쪽이 함께 쓰는 봉급표 두 모듈만 예외", () => {
+    // 위 검사는 MODULES 에 적은 파일만 읽는다. 등재하지 않은 파일이 같은 id 를 쓰면 클릭 집계가 섞여도 몰랐다.
+    const filesOf = new Map<string, Set<string>>();
+    for (const entry of readdirSync(resolve(process.cwd(), "src"), { recursive: true }) as string[]) {
+      const file = `src/${entry.replace(/\\/g, "/")}`;
+      if (!file.endsWith(".tsx") || file.includes("/__tests__/")) continue;
+      for (const m of read(file).matchAll(ATTR_RE)) filesOf.set(m[1], (filesOf.get(m[1]) ?? new Set()).add(file));
+    }
+    expect(filesOf.size).toBeGreaterThanOrEqual(Object.values(MODULES).flat().length);
+    const shared = Object.fromEntries([...filesOf].filter(([, files]) => files.size > 1).map(([id, files]) => [id, [...files].sort()]));
+    expect(shared).toEqual({
+      "pay-full-next": Object.keys(PAY_FULL_NEXT_FILES).sort(),
+      "pay-2027-next": Object.keys(PAY_2027_NEXT_FILES).sort(),
+    });
+  }, 20_000);
 
   it("리포트 P1 3개 화면의 후속 링크 파일은 위임 또는 직접 계측 중 정확히 하나로 잡힌다", () => {
     for (const [route, files] of Object.entries(P1_FOLLOW_UP_FILES)) {
@@ -329,8 +345,11 @@ describe("봉급표 공유 모듈 pay-full-next (RL-12 T14f)", () => {
   });
 
   it("속성은 있는 내부 라우트로 가는 <Link> 에만 붙고, 그 안에 광고·쿠팡 컴포넌트가 없다", () => {
-    for (const file of [...Object.keys(PAY_FULL_NEXT_FILES), ...Object.keys(PAY_2027_NEXT_FILES).slice(1)]) {
-      for (const element of taggedElementSources(read(file))) {
+    for (const [file, count] of [...Object.entries(PAY_FULL_NEXT_FILES), ...Object.entries(PAY_2027_NEXT_FILES)]) {
+      // 2027 일반직 쪽의 pay-net-calc 는 문단에 단 속성이라 뺀다 — 봉급표끼리 링크 두 모듈만 본다
+      const links = taggedElementSources(read(file)).filter((element) => /^<[^>]*data-msy-module="pay-(?:full|2027)-next"/.test(element));
+      expect(links, file).toHaveLength(count);
+      for (const element of links) {
         expect(element.startsWith("<Link"), `${file}: ${element.slice(0, 60)}`).toBe(true);
         expect(element, file).not.toMatch(AD_COMPONENT_RE);
         const href = /href=(?:"|\{[^"}]*")(\/[^"#]*)/.exec(element)?.[1];

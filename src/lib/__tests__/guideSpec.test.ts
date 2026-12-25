@@ -1,6 +1,6 @@
 // 가이드 재작성 사양·금지 사실 게이트 (2026-09-26 W1-E / GUIDES-02 — 테스트 전용, 런타임 파일 무변경)
 //
-// 다섯 부분으로 나뉜다.
+// 일곱 부분으로 나뉜다.
 //  (1) 금지 사실 스캔 — 한국어 가이드 전편(334)의 제목·설명·검색 설명·본문·보강 섹션을 FORBIDDEN 정규식으로 훑는다.
 //      이미 있는 적중은 fixtures/guideSpecAllow.json 의 forbiddenHits 에 {slug, patternId, snippet, tag} 로 올려 두었다.
 //      tag 는 둘 중 하나다 — 'GUIDES-08'(고칠 대상) / 'dated-historical'(날짜를 박은 과거 사실·폐지·부정 문맥이라 둔다).
@@ -15,6 +15,8 @@
 //  (5) 엔진 수치 규칙 — 키퍼 본문 표(<table>, 클래스 무관)의 원본 소스에 verify:tax 가 감시하는 2026 요율·상한
 //      리터럴을 쓰지 않는다. 정본 상수(src/config·taxConstants2026·엔진)를 import 해 ${…} 로 끼워 넣을 것
 //      (hot-news-2026-deep-dive.ts 의 UNEMPLOYMENT_BENEFIT_2026 패턴). 패턴 목록은 verify-tax-constants.mjs 에서 읽어 온다.
+//  (6) 검색 전용 설명(metaDescription)이 있는 글 — META-07 맵·검색어 복원 맵·KEEPERS 밖에는 없다.
+//  (7) 2026-11-01 사실 정정 묶음(일시적 2주택·표준세액공제)의 문장 고정.
 //
 // 픽스처 재생성 — GUIDE_SPEC_REGEN 에 쉼표로 고른다 (이때 검사 블록은 건너뛴다):
 //   allow    : forbiddenHits 를 현재 적중으로 다시 쓴다. 기존 항목의 tag·note 는 유지, 새 적중은 tag "TODO"
@@ -118,7 +120,13 @@ const FORBIDDEN: readonly ForbiddenPattern[] = [
   {
     id: "base-rate-2.75",
     re: /연 2\.75%/g,
-    why: "기준금리 현재값은 3.00%(2026-08-27). 2.75% 는 2026-07-16~08-26 값 (bok.or.kr 기준금리 추이)",
+    why: "2.75% 는 2026-07-16~08-26 값. 2026-11-26 부터 3.25% (bok.or.kr 기준금리 추이)",
+  },
+  {
+    // 2026-11-26 인상으로 옛 값이 된 3.00% (스트레스 금리 하한 3.0%·보수 +3.0% 는 다른 숫자라 '기준금리' 뒤만 본다)
+    id: "base-rate-3.00",
+    re: /기준금리[^.]{0,20}3\.00\s?%/g,
+    why: "3.00% 는 2026-08-27~11-25 값. 2026-11-26 부터 3.25% (bok.or.kr 기준금리 추이) — 지난 값을 날짜와 함께 적은 문장은 dated-historical 로 등록",
   },
   {
     id: "card-over-1.2eok-200",
@@ -128,7 +136,7 @@ const FORBIDDEN: readonly ForbiddenPattern[] = [
   {
     id: "jongbu-joint-each-6eok",
     re: /각 6억/g,
-    why: "종부세 주택분 인별 기본공제는 2023년부터 9억(1세대1주택 12억) — korea.kr 148910697",
+    why: "종부세 주택분 인별 기본공제는 2023년부터 9억(1세대1주택 12억, 2027년분부터 실거주 14억·비거주 12억 — 법률 제22153호) — korea.kr 148910697",
   },
   { id: "infertility-20", re: /난임.{0,12}20\s?%/g, why: "난임시술비 의료비 세액공제율은 2022년 지출분부터 30% (taxConstants2026 MEDICAL_CREDIT_2026)" },
   {
@@ -140,7 +148,13 @@ const FORBIDDEN: readonly ForbiddenPattern[] = [
   {
     id: "crypto-5y-carry",
     re: /가상자산.{0,10}5년 이월/g,
-    why: "가상자산소득은 분리과세 기타소득(2027-01-01 양도분부터 20%·250만 공제) — 결손금 이월공제 규정 없음 (nts.go.kr 가상자산소득 과세 개요)",
+    why: "가상자산소득은 분리과세 기타소득(2029-01-01 시행, 20%·250만 공제) — 결손금 이월공제 규정 없음 (nts.go.kr 가상자산소득 과세 개요)",
+  },
+  {
+    // 2026-12-22 공포로 2년 미뤄졌다. '2027년 1월에서 2029년 1월로 미뤄졌습니다' 같은 옳은 문장은 걸리지 않는다
+    id: "crypto-tax-2027-start",
+    re: /(?:가상자산|암호화폐|코인)[^.]{0,30}2027년(?:\s?1월)?(?:\s?1일)?\s?(?:부터|시행|양도분)/g,
+    why: "가상자산 과세 시행일은 2029-01-01 (소득세법 법률 제22151호, 2026-12-22 공포로 2년 유예)",
   },
   { id: "stock-10y-carry", re: /주식의 10년/g, why: "주식 양도차손 10년 이월 규정은 없다 (소득세법 §102, 같은 해 통산만)" },
   {
@@ -168,9 +182,13 @@ const FORBIDDEN: readonly ForbiddenPattern[] = [
     re: new RegExp("월세.{0,40}(?<!종합소득(?:금액)?[이은]?\\s?)(?:7,000만|7천만)", "g"),
     why: "월세 세액공제 총급여 요건은 2024년 귀속부터 8,000만 이하 — 종합소득금액 요건은 7,000만 이하 (nts.go.kr 월세액 세액공제)",
   },
-  // 한도 1,200만은 금지하지 않는다 — 2026년 세제개편안(korea.kr 정책뉴스 148969870, 2026-08-13)이 1,000만 → 1,200만 확대와
-  // 15~34세 청년 17% 를 제안했고 국회 심의 중이라 적용 귀속연도가 미확정이다. 12월 국회 의결 뒤 이 줄과 rent-cap-750 을 다시 볼 것.
   { id: "rent-cap-750", re: /월세.{0,40}750만/g, why: "월세 세액공제 한도는 2024년 귀속부터 연 1,000만 (nts.go.kr 월세액 세액공제)" },
+  {
+    // 1,200만은 2026년 세제개편안(정부안)의 숫자다. 공포된 법은 1,400만이라 2026-12-25 부터 옛 값으로 막는다.
+    id: "rent-cap-1200",
+    re: /월세[^.]{0,40}1,200만/g,
+    why: "월세 세액공제 한도는 2026년 지급분까지 연 1,000만, 2027-01-01 이후 지급분부터 연 1,400만 (조세특례제한법 제95조의2, 법률 제22152호 부칙 제55조)",
+  },
   {
     id: "postpartum-70-7",
     re: /산후조리[^.]{0,30}?[^\d,.](?:70|7)만/g,
@@ -594,6 +612,37 @@ describe.skipIf(REGEN.size > 0)("(1) 금지 사실 스캔 — 한국어 가이�
     expect(probe("자녀세액공제 1명 15만원, 2명 35만원")).toContain("child-credit-old");
     expect(probe("고향사랑기부 10만원 초과분 16.5%")).toContain("hometown-15");
     expect(probe("청년도약계좌 지금 가입하세요")).toContain("youth-leap-invite");
+    // 패턴마다 잡아야 할 문장 하나씩 — 정규식을 고치다가 아무것도 잡지 못하게 되면 여기서 실패한다
+    const mustCatch: Record<string, string> = {
+      "health-settle-july": "7월에 건보료 정산",
+      "nps-rate-4.5": "국민연금 4.5%",
+      "nps-cap-590": "기준소득월액 상한 590만원",
+      "other-income-expense-80": "강연료는 필요경비 80%",
+      "youth-leap-invite": "청년도약계좌 가입하세요",
+      "base-rate-2.75": "기준금리 연 2.75%",
+      "base-rate-3.00": "한국은행 기준금리는 연 3.00%입니다",
+      "card-over-1.2eok-200": "총급여 1.2억 초과: 200만원",
+      "jongbu-joint-each-6eok": "부부 공동명의는 각 6억 공제",
+      "infertility-20": "난임시술비 20%",
+      "transfer-loss-carry": "양도차손은 다음 해로 이월",
+      "crypto-5y-carry": "가상자산 손실 5년 이월",
+      "crypto-tax-2027-start": "가상자산 과세는 2027년 1월 1일부터 시작됩니다",
+      "stock-10y-carry": "주식의 10년 이월공제",
+      "stock-loss-carry": "해외주식 손실은 이월 가능",
+      "card-tier-1.2eok": "7,000만원 초과 ~ 1.2억",
+      "card-extra-each-100": "전통시장·대중교통 각 100만원 추가",
+      "rent-salary-7000": "월세 세액공제는 총급여 7,000만원 이하",
+      "rent-cap-750": "월세 세액공제 한도 750만원",
+      "rent-cap-1200": "2027년부터 월세 세액공제 한도가 연 1,200만원",
+      "postpartum-70-7": "산후조리원비 공제 70만원",
+      "child-credit-old": "자녀세액공제 1명 15만원",
+      "child-credit-30-70": "자녀세액공제 30~70만원",
+      "transit-80": "대중교통 공제율 80%",
+      "hometown-15": "고향사랑기부 10만원 초과분은 16.5%",
+      "crypto-loss-carry-5y": "5년 이월결손금",
+    };
+    expect(Object.keys(mustCatch).sort()).toEqual(FORBIDDEN.map((p) => p.id).sort());
+    for (const [id, text] of Object.entries(mustCatch)) expect(probe(text), text).toContain(id);
     // 뒤보기가 뒤쪽 옳은 값에서 막혀도 앞쪽 옛 값은 되짚어 잡는다
     expect(probe("월세 세액공제 — 총급여 7천만 이하(종합소득금액 7,000만원 이하)")).toContain("rent-salary-7000");
     expect(probe("RSU 단기 보유: 차익 발생 시 250만원 공제 후 22%. 손실 시 이월 가능.")).toContain("stock-loss-carry");
@@ -607,7 +656,10 @@ describe.skipIf(REGEN.size > 0)("(1) 금지 사실 스캔 — 한국어 가이�
     expect(probe("산후조리원 200만원 한도 × 15% = 최대 30만원")).toEqual([]);
     expect(probe("월세 세액공제 총급여 8,000만원 이하, 연 1,000만원 한도")).toEqual([]);
     expect(probe("월세 세액공제 총급여 8,000만원 이하(종합소득금액 7,000만원 이하)")).toEqual([]);
-    expect(probe("월세 세액공제 한도를 연 1,200만원으로 늘리는 2026년 세제개편안")).toEqual([]);
+    // 2026-12-22 공포된 법의 문장 — 월세 1,400만, 가상자산 2029년, 기준금리 3.25%
+    expect(probe("월세 세액공제 한도는 2027년 1월 1일 이후 지급분부터 연 1,400만원")).toEqual([]);
+    expect(probe("가상자산 양도세 22%의 시행일이 2027년 1월에서 2029년 1월로 미뤄졌습니다")).toEqual([]);
+    expect(probe("기준금리 연 3.25%, 수도권 스트레스 금리 하한 3.0%")).toEqual([]);
     expect(probe("사업소득 결손금은 15년간 이월공제 가능(양도차손은 같은 해 통산만, 이월 불가)")).toEqual([]);
     expect(probe("자녀세액공제 연 25~40만원 + 출산·입양 세액공제(일회성) 30~70만원")).toEqual([]);
   });
@@ -808,9 +860,9 @@ describe.skipIf(REGEN.size > 0)("(5) 키퍼 표 — 2026 요율·상한은 정�
 
 // ═════════════════════════════════════════════════════════════
 // (6) 검색 전용 설명(metaDescription)의 출처 — guidesContent 의 META-07 맵(39편 + W3-A 기둥 글 year-end-tax-2026
-//     메타 개명 1편 = 40편)과 KEEPERS 뿐이다. guideFactCorrections 의 META-07 은 키퍼가 늘 때마다 개수가 바뀌어
+//     메타 개명 1편 + 2026-11-15 시즌 14편 = 54편), 검색어 복원 맵(20편), KEEPERS 뿐이다. guideFactCorrections 의 META-07 은 키퍼가 늘 때마다 개수가 바뀌어
 //     '39편 이상'만 본다. 키퍼가 아닌 글에 metaDescription 이 새로 붙는 실수는 KEEPERS 를 가진 이 파일에서 정확히 막는다.
-describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(54편)·검색어 복원 맵(19편)과 KEEPERS 에만", () => {
+describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(54편)·검색어 복원 맵(20편)과 KEEPERS 에만", () => {
   it("META-07 맵은 54편(39 + year-end-tax-2026 + 2026-11-15 시즌 14편)이고, 맵 밖에서 metaDescription 을 가진 글은 모두 키퍼다", () => {
     const src = read("src/lib/guidesContent.ts");
     const start = src.indexOf("const guideMetaDescriptions");
