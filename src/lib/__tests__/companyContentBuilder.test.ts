@@ -14,7 +14,6 @@ import {
   getSimilarSalaryCompanies,
   overallRankLabel,
 } from "@/lib/companyContentBuilder";
-import { normalizeIndustry } from "@/lib/salary-data/industryTaxonomy";
 
 const domestic = allCompanies.filter((c) => !c.isGlobal);
 const globals = allCompanies.filter((c) => c.isGlobal);

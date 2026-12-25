@@ -13,7 +13,6 @@ vi.mock("@/components/AppLink", () => ({
 
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 
-const companies = companyRepository.getAll();
 
 /** 사이트 글꼴 서브셋 6종의 unicode-range 합집합 — 새 문구에 서브셋 밖 글자가 없어야 한다 */
 function siteFontCodepoints(): Set<number> {

@@ -143,7 +143,7 @@ export function welfareSentences(companyName: string, w: Welfare): string[] {
   if (women && men !== null) {
     rates.push(`${companyName} 사업보고서의 ${w.years[0]}년 육아휴직 사용률은 여성 ${pct(women)}, 남성 ${pct(men)}입니다.`);
     if (w.basis === "year") {
-      rates.push(`같은 방법으로 센 회사 ${WELFARE_MEDIAN.companies}곳의 중간값은 여성 ${WELFARE_MEDIAN.women}%, 남성 ${WELFARE_MEDIAN.men}%입니다.`);
+      rates.push(`같은 방법으로 센 ${WELFARE_MEDIAN.companies}개사의 중간값은 여성 ${WELFARE_MEDIAN.women}%, 남성 ${WELFARE_MEDIAN.men}%입니다.`);
     } else if (w.basis === "wide") {
       rates.push("이 회사는 육아휴직을 쓸 수 있는 직원 전체를 분모로 세어 다른 회사와 바로 견줄 수 없습니다.");
     } else if (w.basis === "other") {
