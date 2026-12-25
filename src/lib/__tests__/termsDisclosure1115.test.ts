@@ -33,9 +33,10 @@ describe("/terms 제7조 제휴 고지", () => {
 
 describe("/terms 최종 업데이트 날짜", () => {
   it("연·월·일 형식이고 미래 날짜가 아니다", () => {
-    const m = src.match(/최종 업데이트: 2026년 (\d+)월 (\d+)일/);
+    // 연도도 화면에서 읽는다 — 2027년에 약관을 고쳐 날짜를 바꿔도 이 시험을 고칠 필요가 없다
+    const m = src.match(/최종 업데이트: (20\d\d)년 (\d+)월 (\d+)일/);
     expect(m).not.toBeNull();
-    const shown = new Date(Date.UTC(2026, Number(m![1]) - 1, Number(m![2])));
+    const shown = new Date(Date.UTC(Number(m![1]), Number(m![2]) - 1, Number(m![3])));
     expect(shown.getTime()).toBeLessThanOrEqual(todayKst().getTime());
     // 마지막 실질 수정(2026-10-04 제5조)보다 앞설 수 없다
     expect(shown.getTime()).toBeGreaterThanOrEqual(Date.UTC(2026, 9, 4));

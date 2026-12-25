@@ -59,8 +59,12 @@ describe("SK하이닉스 주가 시뮬레이터 버튼 줄 (calc-04-F02)", () =>
 });
 
 describe("2026 상반기 PI 옛 날짜(7/28)가 코드·데이터에 남지 않는다 (calc-04-F01)", () => {
-  /** // 주석은 빼고 본다(옛 날짜를 설명하는 주석은 허용) */
-  const code = (p: string) => read(p).replace(/\/\/[^\n]*/g, "");
+  /** // 주석은 빼고 본다(옛 날짜를 설명하는 주석은 허용). 'https://' 의 // 는 주석이 아니라서 그 뒤 글자도 검사한다 */
+  const strip = (s: string) => s.replace(/(^|[^:])\/\/[^\n]*/gm, "$1");
+  const code = (p: string) => strip(read(p));
+  it("주석만 빼고 URL 뒤의 글자는 남긴다", () => {
+    expect(strip('a("https://x.kr/1", "7/28"); // 옛 7/28')).toBe('a("https://x.kr/1", "7/28"); ');
+  });
   for (const p of [
     "src/app/calc/sk-hynix-bonus/page.tsx",
     "src/app/calc/sk-hynix-bonus/Client.tsx",

@@ -1,5 +1,5 @@
 // 도구·재미 페이지 맨 아래 설명 글 (2026-11-13 lens-meta-F10, 운영자 질문 2 승인).
-// - 대상은 검증 의견이 고른 6곳뿐(재미용 /fun 17쪽 제외), 쪽마다 보이는 글자 300~600자.
+// - 대상은 아래 PAGES 8곳뿐(처음 6곳 + 증여세·퇴직금 계산기, 재미용 /fun 17쪽 제외), 쪽마다 보이는 글자 300~600자.
 // - 렌더 위치는 그 쪽의 마지막 광고 뒤 — 광고 위 높이 불변.
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
@@ -51,7 +51,10 @@ describe("lens-meta-F10 도구 설명 글", () => {
     const at = src.indexOf("<ToolExplainerSection");
     expect(at, file).toBeGreaterThan(-1);
     expect(src.split("<ToolExplainerSection").length - 1, file).toBe(1);
-    for (const tag of adTags) expect(src.lastIndexOf(tag), `${file} ${tag}`).toBeLessThan(at);
+    for (const tag of adTags) {
+      expect(src.lastIndexOf(tag), `${file} ${tag} 가 있어야 한다`).toBeGreaterThan(-1);
+      expect(src.lastIndexOf(tag), `${file} ${tag}`).toBeLessThan(at);
+    }
     expect(src.lastIndexOf("Ad "), file).toBeLessThan(at);
     expect(src.lastIndexOf("Ads "), file).toBeLessThan(at);
   });

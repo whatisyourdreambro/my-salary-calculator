@@ -61,6 +61,8 @@ describe("/share/[data] generateMetadata", () => {
     const src = readFileSync(resolve(process.cwd(), "src/app/share/[data]/page.tsx"), "utf8").replace(/\r\n/g, "\n");
     expect(src).toContain(" {decoded && (\n <div className=\"w-full mt-8\">\n <CalcResultAd />\n </div>\n )}");
     expect(src).toContain("<CoupangBanner\n responsive={{ mobile: \"mobile-banner\", desktop: \"leaderboard\" }}\n category=\"salary\"\n />");
+    // 태그가 사라지면 indexOf 가 -1 이라 순서 비교만으로는 통과한다 — 있는지부터 본다
+    expect(src.indexOf("<ShareableResult")).toBeGreaterThan(-1);
     expect(src.indexOf("<ShareableResult")).toBeLessThan(src.indexOf("<CalcResultAd />"));
     expect(src.indexOf("<CalcResultAd />")).toBeLessThan(src.indexOf("<CoupangBanner"));
     expect(src.indexOf("<CoupangBanner")).toBeLessThan(src.indexOf("<ResultSharePanel"));

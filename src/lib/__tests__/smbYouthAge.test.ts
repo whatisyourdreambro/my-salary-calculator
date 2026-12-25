@@ -26,6 +26,10 @@ describe("youthAgeVerdict", () => {
     expect(youthAgeVerdict(36, 6)).toBe("ineligible");
     expect(youthAgeVerdict(42, 100)).toBe("ineligible"); // 42 − 6 = 36
   });
+  it("하한은 만 15세 — 병역을 빼고 15세에 못 미치면 미충족", () => {
+    expect(youthAgeVerdict(14, 0)).toBe("ineligible");
+    expect(youthAgeVerdict(15, 0)).toBe("eligible");
+  });
   it("화면은 판정 함수를 쓰고 구간 문구를 따로 보여준다", () => {
     const src = readFileSync(resolve(process.cwd(), "src/app/calc/smb-income-tax-break/Client.tsx"), "utf8");
     expect(src).toContain("youthAgeVerdict(parseInput(age), parseInput(militaryMonths))");
