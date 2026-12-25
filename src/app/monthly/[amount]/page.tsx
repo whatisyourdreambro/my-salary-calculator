@@ -241,7 +241,7 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
             큽니다. 본인 회사의 상여 비율(기본급 대비 연간 %)로 확인하세요.
           </p>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm max-sm:[&_td]:px-2 max-sm:[&_td]:text-sm max-sm:[&_th]:px-2">
+            <table className="ms-tight-table w-full text-sm max-sm:[&_td]:px-2 max-sm:[&_td]:text-sm max-sm:[&_th]:px-2">
               <thead>
                 <tr className="border-b border-canvas-200 text-left text-faint-blue">
                   <th className="py-2 pr-4">상여 비율</th>

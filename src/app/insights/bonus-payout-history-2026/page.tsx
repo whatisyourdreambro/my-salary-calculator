@@ -125,7 +125,7 @@ function PayoutTable({
       </h2>
       <p className="text-sm text-muted-blue mb-4 leading-relaxed">{subtitle}</p>
       <div className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
-        <table className="w-full text-sm min-w-[640px]">
+        <table className="ms-tight-table w-full text-sm min-w-[640px]">
           <thead>
             <tr className="border-b border-canvas-200 text-left text-xs text-faint-blue">
               <th className="py-2.5 px-3 font-bold">기록 연도·비고 참조</th>

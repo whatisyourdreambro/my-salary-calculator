@@ -8,6 +8,7 @@
 //  공개 출처는 언론 보도·회사 발표·DART 공시만. 면책문은 글 끝 광고 위라 단어를 빼기만 했다(더 짧은 문구).)
 
 import { BASIC_RATIO, PS_HISTORY } from "@/app/calc/sk-hynix-bonus/psData";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 const DISCLAIMER_HTML = `
 <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-xl p-5 my-8 text-sm">
@@ -569,111 +570,92 @@ ${DISCLAIMER_HTML}
 </div>
 `;
 
+/** 실적 연도별 SK하이닉스 영업이익과 PS — 정본 psData PS_HISTORY. 넷째 칸은 월 기준급 400만원일 때의 세전 금액 */
+const HBM_EXAMPLE_MONTHLY = 400;
+const hbmPsRows = PS_HISTORY.map(({ year, opTril, psRatePct }) => {
+ if (psRatePct == null || opTril == null) throw new Error(`[semiconductor-deepdive] psData PS_HISTORY ${year}년 값이 비었습니다`);
+ const amount = Math.round((HBM_EXAMPLE_MONTHLY * psRatePct) / 100);
+ return `   <tr class="border-t border-border">
+    <td class="p-3">${year}년</td>
+    <td class="p-3">${opTril < 0 ? `${-opTril}조원 적자` : `${opTril}조원`}</td>
+    <td class="p-3">${psRatePct.toLocaleString("en-US")}%</td>
+    <td class="p-3 font-bold">${amount === 0 ? "0원" : formatManwonKorean(amount)}</td>
+   </tr>`;
+}).join("\n");
+
+// 2026-12-25: 근거 없이 적었던 가격 전망(10~20%·30~50% 조정)과 자산별 추천 비중 표를 빼고, 실제로 있었던 세 가지 해
+// (2024~2025 호황·2022 둔화·2023 적자)의 성과급으로 다시 썼다. 삼성전자 DS부문 OPI 0%(2023년분)·47%(2025년분)는 언론 보도,
+// SK하이닉스 값은 psData. HBM 일정: SK하이닉스 뉴스룸(2024-03-19 HBM3E 양산), 삼성전자 2025년 3분기 실적 발표(전 고객 양산 판매).
 const hbmSupercycleWorker2026 = `
 <p class="lead">
- HBM(고대역폭메모리)은 2024~2025년 AI 가속기 폭증과 함께 메모리 업계의 게임 체인저가 되었습니다.
- 직장인이 단순히 '회사 주가 오른다'를 넘어, HBM 사이클을 자신의 자산 배분에 어떻게 반영할지가 중요합니다.
- 본 가이드는 HBM 산업 구조 → 2026년 슈퍼사이클 시나리오 → 직장인 자산 전략까지 단계별로 정리합니다.
+ HBM(고대역폭메모리)은 AI 반도체에 들어가는 비싼 메모리로, 2024년부터 메모리 회사의 이익을 크게 늘렸습니다.
+ 반도체 회사의 성과급은 호황과 불황에 따라 0원이 되기도 하고 연봉을 넘기도 합니다.
+ HBM 일정과 지난 5년의 실제 성과급을 보고, 좋은 해와 나쁜 해를 함께 준비하는 방법을 정리했습니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">🔬 HBM이 왜 게임 체인저인가</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">🔬 HBM이 회사 이익을 바꾼 이유</h2>
 
 <p>
- 일반 DRAM 대비 HBM의 단위 가격은 약 5~7배.
- 같은 웨이퍼에서 HBM을 만들면 매출과 마진이 모두 점프합니다.
- 더 중요한 건 <strong>고객 다변화의 거꾸로 효과</strong>: 엔비디아·AMD·구글·메타·아마존 등 빅테크 AI 가속기 수요가 모두 HBM으로 몰리면서 메모리 업계의 수요 변동성이 일시적으로 낮아졌습니다.
+ HBM은 D램 여러 장을 쌓아 만들어 같은 용량의 일반 D램보다 훨씬 비쌉니다.
+ 엔비디아, AMD, 구글 같은 회사가 AI 반도체에 넣으려고 다음 해 물량까지 미리 계약합니다.
+ 그래서 가격이 잘 떨어지지 않지만, <strong>AI 투자가 줄거나 공급이 한꺼번에 늘면</strong> 이익도 성과급도 빠르게 줄어들 수 있습니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📅 HBM 로드맵과 사이클 단계</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📅 HBM 세대별 일정</h2>
 
 <div class="space-y-4 mt-6">
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-green-500">
-  <h4 class="font-bold mb-2">2024 — HBM3E 8단 양산 본격화</h4>
-  <p class="text-sm">SK하이닉스가 선도. 삼성도 8단 진입. 시장 규모 약 200억 달러.</p>
+  <h4 class="font-bold mb-2">2024 — HBM3E 8단 양산</h4>
+  <p class="text-sm">SK하이닉스가 3월에 먼저 양산을 시작했습니다.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-blue-500">
-  <h4 class="font-bold mb-2">2025 — HBM3E 12단 + 삼성 본격 참전</h4>
-  <p class="text-sm">12단 제품 엔비디아 퀄 통과. 점유율 재편 시작.</p>
+  <h4 class="font-bold mb-2">2025 — HBM3E 12단 확대</h4>
+  <p class="text-sm">삼성전자도 3분기에 고객사 전체로 공급을 넓혔습니다.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-primary">
-  <h4 class="font-bold mb-2">2026 — HBM4 양산 진입</h4>
-  <p class="text-sm">베이스 다이를 로직 파운드리(TSMC·삼성 파운드리)에서 제작 → 새 공급망 등장.</p>
+  <h4 class="font-bold mb-2">2026 — HBM4 양산</h4>
+  <p class="text-sm">맨 아래 칩을 파운드리 공정으로 만드는 첫 세대입니다.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-amber-500">
-  <h4 class="font-bold mb-2">2027~2028 — 캐파 증설 결과 본격 반영</h4>
-  <p class="text-sm">SK하이닉스 미국 인디애나, 청주 M15X, 삼성 평택 P4 가동. 가격 협상력 변동 가능성.</p>
+  <h4 class="font-bold mb-2">2027~2028 — 새 공장 가동</h4>
+  <p class="text-sm">청주 M15X, 평택 P4, 미국 인디애나 공장이 돌면 공급이 늘어납니다.</p>
  </div>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">🎯 직장인을 위한 3가지 자산 시나리오</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">🎯 실제로 있었던 세 가지 해</h2>
 
-<h3 class="text-xl font-bold mt-8 mb-3">시나리오 A. 강세 지속</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">호황: 2024년과 2025년</h3>
 <p>
- AI 가속기 수요가 2027년까지 두 자릿수 성장 → HBM 점유율 격차 유지 → 메모리 영업이익률 30%+ 유지.
- 직장인 대응: 자사주 보유분 그대로 유지, 적립식 매수 지속, ISA 한도 비과세 매매 확대.
+ SK하이닉스 PS는 기준급의 1,500%와 2,964%, 삼성전자 DS부문의 2025년분 OPI는 연봉의 47%였습니다.
+ 할 일: 세금을 뗀 금액으로 대출 상환과 저축을 정하고, 월급처럼 쓰지 않습니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">시나리오 B. 정점 후 완만한 조정</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">둔화: 2022년</h3>
 <p>
- 2026년 정점 → 2027년 캐파 증설 본격 반영 → 가격 10~20% 조정.
- 직장인 대응: 자사주 비중을 금융자산의 25% 이하로 점진 조정, PS 받은 자금의 30% 채권형 ETF 분산.
+ SK하이닉스 영업이익이 절반 가까이 줄었고 PS는 1,000%에서 820%가 됐습니다.
+ 할 일: 월급, 성과급, 주식이 모두 한 회사에 걸려 있지 않은지 확인합니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">시나리오 C. 급격한 다운사이클</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">적자: 2023년</h3>
 <p>
- 빅테크 AI 자본지출 둔화 + 캐파 과잉 → 2027~2028 메모리 가격 30~50% 조정.
- 직장인 대응: 고정비를 기본급 100% 기준으로 재설계, 비상금 6개월치 확보, 단기 대출 우선 상환.
+ SK하이닉스는 PS가 없었고, 삼성전자 DS부문 OPI도 0%였습니다.
+ 할 일: 성과급이 0원이어도 낼 수 있게 고정비를 잡고, 비상금 6개월치를 모아 둡니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📊 시나리오별 추천 자산 배분</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📊 5년 동안 성과급은 이렇게 움직였습니다</h2>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
   <thead class="bg-secondary">
    <tr>
-    <th class="p-3 text-left">자산</th>
-    <th class="p-3 text-left">강세 시</th>
-    <th class="p-3 text-left">정점 후 조정 시</th>
-    <th class="p-3 text-left">다운사이클 시</th>
+    <th class="p-3 text-left">실적 연도</th>
+    <th class="p-3 text-left">SK하이닉스 영업이익</th>
+    <th class="p-3 text-left">PS</th>
+    <th class="p-3 text-left">기준급 ${HBM_EXAMPLE_MONTHLY}만원이면</th>
    </tr>
   </thead>
   <tbody>
-   <tr class="border-t border-border">
-    <td class="p-3">자사주(삼성/하이닉스)</td>
-    <td class="p-3">25~30%</td>
-    <td class="p-3">15~20%</td>
-    <td class="p-3">10% 이하</td>
-   </tr>
-   <tr class="border-t border-border">
-    <td class="p-3">S&P 500·나스닥 ETF</td>
-    <td class="p-3">20%</td>
-    <td class="p-3">25%</td>
-    <td class="p-3">30%</td>
-   </tr>
-   <tr class="border-t border-border">
-    <td class="p-3">채권형 ETF·예금</td>
-    <td class="p-3">10%</td>
-    <td class="p-3">15%</td>
-    <td class="p-3">25%</td>
-   </tr>
-   <tr class="border-t border-border">
-    <td class="p-3">금·달러</td>
-    <td class="p-3">5%</td>
-    <td class="p-3">10%</td>
-    <td class="p-3">10%</td>
-   </tr>
-   <tr class="border-t border-border">
-    <td class="p-3">부동산(자가)</td>
-    <td class="p-3">30%</td>
-    <td class="p-3">25%</td>
-    <td class="p-3">20%</td>
-   </tr>
-   <tr class="border-t border-border bg-primary/5">
-    <td class="p-3 font-bold">현금성</td>
-    <td class="p-3 font-bold">10%</td>
-    <td class="p-3 font-bold">10%</td>
-    <td class="p-3 font-bold">5%</td>
-   </tr>
+${hbmPsRows}
   </tbody>
  </table>
 </div>
@@ -681,11 +663,11 @@ const hbmSupercycleWorker2026 = `
 <h2 class="mt-12 text-2xl font-bold text-primary">💡 HBM 시대의 직장인 체크리스트</h2>
 
 <ul class="space-y-3 mt-4">
- <li>☐ 분기 실적 발표에서 HBM 매출 비중 추이 모니터링 (회사 IR 페이지)</li>
- <li>☐ 엔비디아·AMD 분기 가이던스 데이터센터 비중 60%+ 유지 여부</li>
- <li>☐ DDR5 일반 메모리 가격 추이 (DRAMeXchange)</li>
- <li>☐ 본인 자사주 평가액이 금융자산의 30%를 넘는지 분기마다 점검</li>
- <li>☐ 호황기 PS의 30% 이상은 다른 자산군으로 분산</li>
+ <li>☐ 성과급을 빼고도 매달 적자가 나지 않는지</li>
+ <li>☐ 내 금융자산에서 회사 주식이 차지하는 비중</li>
+ <li>☐ 분기 실적 발표의 HBM 매출 비중 (회사 IR 페이지)</li>
+ <li>☐ 엔비디아·AMD의 데이터센터 매출 추이</li>
+ <li>☐ 일반 D램 가격 추이 (DRAMeXchange)</li>
 </ul>
 
 ${DISCLAIMER_HTML}
@@ -1044,7 +1026,7 @@ export const semiconductorDeepdiveGuides = [
  {
   slug: "hbm-supercycle-worker-2026",
   title: "HBM 슈퍼사이클 2026 - 반도체 직장인 자산 시나리오 3가지 🚀",
-  description: "HBM3E·HBM4 로드맵과 2026년 정점 가능성. 강세/조정/다운사이클 시나리오별 자산 배분 가이드와 직장인 체크리스트.",
+  description: "HBM3E·HBM4 일정과 5년 동안의 실제 성과급. 호황·둔화·적자였던 해에 맞춘 저축·생활비 준비와 체크리스트.",
   category: "주식",
   tags: ["HBM", "슈퍼사이클", "자산배분", "반도체", "직장인", "2026"],
   level: "고급" as const,

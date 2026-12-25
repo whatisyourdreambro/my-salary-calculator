@@ -260,7 +260,7 @@ export default function BonusCalculatorsHubPage() {
               2026 성과급 시즌 캘린더
             </h2>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm border-collapse min-w-[480px]">
+              <table className="ms-tight-table w-full text-sm border-collapse min-w-[480px]">
                 <caption className="sr-only">
                   2026년 월별 주요 성과급 지급 일정
                 </caption>

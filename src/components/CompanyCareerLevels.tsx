@@ -126,7 +126,7 @@ export default function CompanyCareerLevels({ company }: Props) {
             </header>
 
             <div className="overflow-x-auto -mx-6 sm:-mx-8 px-6 sm:px-8">
-              <table className="w-full text-sm border-collapse">
+              <table className="ms-tight-table w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-canvas-deep text-left">
                     <th className="whitespace-nowrap py-3 pl-2 pr-2 font-bold text-faint text-xs uppercase tracking-wider sm:px-4">

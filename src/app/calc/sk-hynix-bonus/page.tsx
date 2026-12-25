@@ -352,7 +352,7 @@ export default function SkHynixBonusPage() {
 
             {/* 연도별 PS·PI 이력 표 — psData.PS_HISTORY 서버 렌더 */}
             <div className="mt-6 overflow-x-auto">
-              <table className="w-full text-sm border-collapse min-w-[560px]">
+              <table className="ms-tight-table w-full text-sm border-collapse min-w-[560px]">
                 <caption className="text-left text-base font-black mb-3">
                   연도별 PS·PI 실지급 이력 (보도 기준)
                 </caption>
@@ -423,7 +423,7 @@ export default function SkHynixBonusPage() {
 
             {/* 지급 스케줄 타임라인 */}
             <div className="mt-5 overflow-x-auto">
-              <table className="w-full text-sm border-collapse min-w-[560px]">
+              <table className="ms-tight-table w-full text-sm border-collapse min-w-[560px]">
                 <caption className="text-left font-bold mb-2 text-base">
                   신 체계 지급 스케줄 (2026년 성과급 기준)
                 </caption>

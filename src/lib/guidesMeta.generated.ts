@@ -2066,7 +2066,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "hbm-supercycle-worker-2026",
   "title": "HBM 슈퍼사이클 2026 - 반도체 직장인 자산 시나리오 3가지 🚀",
-  "description": "HBM3E·HBM4 로드맵과 2026년 정점 가능성. 강세/조정/다운사이클 시나리오별 자산 배분 가이드와 직장인 체크리스트.",
+  "description": "HBM3E·HBM4 일정과 5년 동안의 실제 성과급. 호황·둔화·적자였던 해에 맞춘 저축·생활비 준비와 체크리스트.",
   "category": "주식",
   "tags": [
    "HBM",
@@ -2080,7 +2080,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-14",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5016
+  "contentChars": 4688
  },
  {
   "slug": "semiconductor-entry-salary-2026",
@@ -3762,7 +3762,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "child-tuition-tax-free-2026",
   "title": "자녀 학자금 비과세 — 사내복지기금 vs 회사 직접 지급",
-  "description": "사내복지기금 학자금 지원 비과세 + 본인 대학원 업무 관련 비과세. 회사가 직접 주면 과세. 연 500만원 = 175만원 절감.",
+  "description": "사내복지기금 학자금 지원 비과세 + 본인 대학원 업무 관련 비과세. 회사가 직접 주면 과세. 연 500만원에 약 79만원 차이.",
   "category": "연봉",
   "tags": [
    "자녀학자금",
@@ -3775,7 +3775,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 814
+  "contentChars": 808
  },
  {
   "slug": "bonus-payout-timing-2026",
@@ -4177,7 +4177,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1068
+  "contentChars": 1058
  },
  {
   "slug": "family-trust-2026",
@@ -4377,7 +4377,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 893
+  "contentChars": 894
  },
  {
   "slug": "wage-delayed-claim-2026",

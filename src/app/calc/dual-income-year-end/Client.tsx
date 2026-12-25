@@ -285,7 +285,7 @@ export default function DualIncomeYearEndClient() {
 
           {/* 시나리오 비교표 */}
           <div className="overflow-x-auto">
-            <table className="w-full text-sm min-w-[480px]">
+            <table className="ms-tight-table w-full text-sm min-w-[480px]">
               <thead>
                 <tr className="text-left text-[11px] uppercase tracking-wider text-faint-blue border-b border-canvas-200 dark:border-canvas-700">
                   <th className="py-2 pr-3 font-bold">시나리오</th>
