@@ -60,6 +60,7 @@ FAQ_ITEMS.push({
 
 export const metadata: Metadata = buildToolMetadata({
   name: "이직 오퍼 실수령 비교 계산기",
+  title: "이직 오퍼 실수령 비교 계산기 2027 — 오퍼 최대 10개, 같은 조건의 세후 차이와 계산 근거",
   tagline: "오퍼 최대 10개, 같은 조건의 세후 차이와 계산 근거",
   description:
     `이직 오퍼 최대 10개를 같은 비과세·가족 조건으로 비교합니다. 첫 오퍼 대비 세전·보험료·세금·세후 차이와 계산 근거를 확인하고, 입력을 가져오거나 익명 표시 결과 이미지를 저장하세요. ${CURRENT_RATES_YEAR}년 요율·근로소득 간이세액표 기준.`,

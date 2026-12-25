@@ -44,7 +44,7 @@ describe("/calc/severance-vs-pension 검색 설명", () => {
 
 describe("제목은 그대로, 바뀐 설명은 gsc-sniping-log 에 기록", () => {
   it("title 은 buildToolMetadata 의 이름·태그라인 그대로", () => {
-    expect(String((vacationMeta.title as { absolute?: string })?.absolute ?? vacationMeta.title)).toContain("연차수당 계산기 2026 — 미사용 연차 수당 — 통상임금·세금 자동 계산");
+    expect(String((vacationMeta.title as { absolute?: string })?.absolute ?? vacationMeta.title)).toContain("연차수당 계산기 2027 — 미사용 연차 수당 — 통상임금·세금 자동 계산");
     expect(String((severanceMeta.title as { absolute?: string })?.absolute ?? severanceMeta.title)).toContain("퇴직금 vs 퇴직연금 비교 2026 — DB·DC·IRP — 어느 방식이 가장 많이 받나?");
   });
 

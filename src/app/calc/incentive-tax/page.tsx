@@ -49,6 +49,7 @@ const FAQ_ITEMS = [
 
 export const metadata: Metadata = buildToolMetadata({
   name: "인센티브 분리과세 계산기",
+  title: "인센티브 분리과세 계산기 2027 — 인센티브·스톡옵션 세금 — 합산과세 vs 분리과세 비교",
   tagline: "인센티브·스톡옵션 세금 — 합산과세 vs 분리과세 비교",
   description:
     `인센티브와 성과급의 세금 차이, 스톡옵션 비과세 한도, 절세 전략까지. 한국 소득세법 ${CURRENT_RATES_YEAR} 기준으로 합산과세와 분리과세를 비교해 실수령액을 계산합니다.`,

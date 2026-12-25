@@ -57,6 +57,7 @@ const FAQ_ITEMS = [
 
 export const metadata: Metadata = buildToolMetadata({
   name: "연말 보너스 세금 계산기",
+  title: "연말 보너스 세금 계산기 2027 — 12월 vs 1월 보너스 — 수령 시점별 세금 비교",
   tagline: "12월 vs 1월 보너스 — 수령 시점별 세금 비교",
   description:
     "연말 보너스가 올해 소득일 때와 다음해 소득일 때의 세금·4대보험·실수령액을 비교합니다. 지급일이 아니라 귀속연도가 기준입니다. 2027년 누진세율 기준.",

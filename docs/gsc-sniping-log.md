@@ -585,3 +585,4 @@ R4 전체 측정 뒤 수리 단계가 2026-11-20 에 다시 쓴 글(광고 위 �
 | 2027-01-01 | /calc/vacation-pay | 검색 설명: 연봉 4,800만원·미사용 연차 10일이면 연차수당은 세전 약 153만원, 세후 약 116만원입니다. 연봉과 남은 연차 일수로 통상임금 기반 연차수당과 세후 실수령액을 계산합니다. 2027년 요율 적용. |
 | 2027-01-01 | /calc/year-end-bonus-tax | 설명 끝 2026년 누진세율 기준 → 2027년 누진세율 기준 (세율 구간 동일) |
 | 2027-01-01 | /tools/finance/bonus · /tools · /tools/loan · /fortune-2026 · /fire-calculator | 제목·설명의 연도 2026 → 2027 |
+| 2027-01-01 | /calc/offer-compare · /calc/incentive-tax · /calc/year-end-bonus · /calc/year-end-bonus-tax · /calc/vacation-pay | 제목의 연도 2026 → 2027 (계산이 2027년 요율로 바뀐 다섯 쪽) |

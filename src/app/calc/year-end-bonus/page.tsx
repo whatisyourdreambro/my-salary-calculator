@@ -62,6 +62,7 @@ const SCENARIOS = [
 
 export const metadata: Metadata = buildToolMetadata({
   name: "성과급 세금 계산기",
+  title: "성과급 세금 계산기 2027 — 성과급 실수령액 추정 — 연봉별 예시·공제 조건 비교",
   tagline: "성과급 실수령액 추정 — 연봉별 예시·공제 조건 비교",
   description:
     "성과급(보너스)의 예상 세후 금액을 가상 연봉·성과급 조합으로 비교합니다. 과세표준과 총급여, 지급 시 원천징수와 연말정산, 연금계좌 세액공제 조건을 구분해 확인하세요.",
