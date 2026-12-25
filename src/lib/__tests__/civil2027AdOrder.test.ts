@@ -17,8 +17,8 @@ const src = readFileSync(resolve(process.cwd(), "src/app/civil-servant-pay-2027/
   .replace(/^\s*\/\/.*$/gm, "");
 
 const body = src.slice(src.indexOf("export default function"));
-/** 본문 JSX 의 최상위 줄 순서 — 광고·선택기·폼·섹션 여는 태그만 */
-const order = [...body.matchAll(/<(HomeTopAd|CalcResultAd|InArticleAd|GuideMidAd|MultiplexAd|CivilPayForecastSelector|PrivateFeedback)\b/g)].map((m) => m[1]);
+/** 본문 JSX 에 나오는 순서 — 이름이 Ad 로 끝나는 모든 컴포넌트(새 광고 종류 포함)·선택기·폼 */
+const order = [...body.matchAll(/<(\w*Ad|CivilPayForecastSelector|PrivateFeedback)\b/g)].map((m) => m[1]);
 
 describe("/civil-servant-pay-2027 — 선택기·의견 폼은 광고 아래", () => {
   it("광고 컴포넌트 순서는 그대로", () => {
@@ -33,6 +33,6 @@ describe("/civil-servant-pay-2027 — 선택기·의견 폼은 광고 아래", (
   });
 
   it("어느 광고 바로 위에도 선택기·의견 폼이 오지 않는다", () => {
-    expect(body).not.toMatch(/<(CivilPayForecastSelector|PrivateFeedback)\b[^>]*\/>\s*<[A-Za-z]*Ad \/>/);
+    expect(body).not.toMatch(/<(CivilPayForecastSelector|PrivateFeedback)\b[^>]*\/>\s*<\w*Ad\b/);
   });
 });

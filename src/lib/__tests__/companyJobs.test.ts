@@ -119,9 +119,11 @@ describe("companyJobsMap", () => {
     }
   });
 
-  it("한글 슬러그는 인코딩된 pathname 도 매칭 (있는 경우)", () => {
-    const ko = map.flatMap((h) => h.companies).find((id) => /[가-힣]/.test(id));
-    if (!ko) return; // 한글 id 가 없으면 스킵
-    expect(resolveHub(`/salary-db/${encodeURIComponent(ko)}`, map)).not.toBeNull();
+  it("한글 슬러그는 인코딩된 pathname 도 매칭하고, 잘못된 인코딩은 오류 없이 null", () => {
+    // 지금 회사 id 는 모두 영문이라 실제 맵으로는 확인할 수 없다 — 한글 id 를 넣은 맵으로 본다
+    const koMap = [{ ...map[0], companies: [...map[0].companies, "한글회사"] }];
+    expect(resolveHub(`/salary-db/${encodeURIComponent("한글회사")}`, koMap)?.id).toBe(map[0].id);
+    expect(resolveHub("/salary-db/한글회사", koMap)?.id).toBe(map[0].id);
+    expect(resolveHub("/salary-db/%E0%A4%A", koMap)).toBeNull();
   });
 });
