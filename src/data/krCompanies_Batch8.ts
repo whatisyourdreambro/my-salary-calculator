@@ -9,11 +9,15 @@ export const krCompanies_Batch8: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🏗️",
     description: "자이(Xi). 사람과 자연을 생각하는 건설 명가.",
+    // 2026-12-25: 11~15년차 1억4,700만원이 공시 평균(1억500만원, 근속 15.4년)의 1.48배라 사업보고서에 맞춰 다시 계산했다. 직원 대부분이 기술·사무직이다.
+    //   2025년 남성 4,380명의 부문별 평균 급여를 인원으로 가중하면 1억1,100만원, 근속 16.0년(성과급 포함) https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260701000624
+    //   신입 6,400만원(1.5년)과 이 값을 직선으로 이으면 한 해 약 324만원 → 4년 7,200만 · 8년 8,500만 · 13년 1억100만원. 성과급 비중은 신입과 같게 두었다.
+    //   성과급은 2024년 미지급(https://mbiz.heraldcorp.com/article/3370347), 2025년에 다시 지급했지만 지급률 보도가 없다. 신입 초봉도 회사 이름이 있는 보도가 없어 그대로.
     salary: {
       entry: { base: 54000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
-      junior: { base: 66000000, incentive: { target: 15, max: 30, avgAmount: 14000000 } },
-      senior: { base: 87000000, incentive: { target: 15, max: 30, avgAmount: 24000000 } },
-      lead: { base: 112000000, incentive: { target: 15, max: 30, avgAmount: 35000000 } },
+      junior: { base: 61000000, incentive: { target: 15, max: 30, avgAmount: 11000000 } },
+      senior: { base: 71500000, incentive: { target: 15, max: 30, avgAmount: 13500000 } },
+      lead: { base: 85000000, incentive: { target: 15, max: 30, avgAmount: 16000000 } },
       executive: { base: 205000000, incentive: { target: 30, max: 60, avgAmount: 75000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 15, usageRate: 70 }, remoteWork: { policy: "office", description: "현장 중심 근무" } },
@@ -22,7 +26,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       { category: "family", title: "자녀 학자금", description: "중·고·대학 전액 지원", value: 10000000 },
     ],
     culture: { score: 7.5, keywords: ["자이", "현장", "전통"], pros: ["자이 브랜드 파워와 주택 사업 경쟁력", "건설업계 상위권 연봉", "GS그룹 계열의 안정성"], cons: ["검단 사고 이후 다소 위축된 분위기", "현장 근무의 높은 강도"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "hdc-hyundai",
@@ -31,11 +35,14 @@ export const krCompanies_Batch8: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🏢",
     description: "2026년 아이파크현대산업개발로 개명.",
+    // 2026-12-25: 인센티브(연봉의 17~30%)를 실제 지급에 맞춰 낮췄다. 2023~2025년에는 성과급이 없었고 2026년 7월에 4년 만에 기본급·인정근로수당·직책급을 더한 금액의 50% 로 합의했다
+    //   https://newsway.co.kr/news/view?ud=2026071615412155609 · https://www.sisajournal-e.com/news/articleView.html?idxno=403072 (2024년 미지급)
+    //   → 한 달 치의 50% ÷ 12 = 연봉의 약 4.2%, 세 해 평균 1.4%. base 는 그대로 — 근속 10.9년 추정이 공시 평균 9,000만원의 1.40배 → 1.11배가 됐다.
     salary: {
-      entry: { base: 53000000, incentive: { target: 15, max: 30, avgAmount: 9000000 } },
-      junior: { base: 65000000, incentive: { target: 15, max: 30, avgAmount: 13000000 } },
-      senior: { base: 85000000, incentive: { target: 15, max: 30, avgAmount: 22000000 } },
-      lead: { base: 108000000, incentive: { target: 15, max: 30, avgAmount: 32000000 } },
+      entry: { base: 53000000, incentive: { target: 15, max: 30, avgAmount: 500000 } },
+      junior: { base: 65000000, incentive: { target: 15, max: 30, avgAmount: 1000000 } },
+      senior: { base: 85000000, incentive: { target: 15, max: 30, avgAmount: 1000000 } },
+      lead: { base: 108000000, incentive: { target: 15, max: 30, avgAmount: 1500000 } },
       executive: { base: 195000000, incentive: { target: 30, max: 60, avgAmount: 65000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 15, usageRate: 68 }, remoteWork: { policy: "office", description: "현장 중심 근무" } },
@@ -44,7 +51,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       { category: "lifestyle", title: "복지포인트", description: "연간 복지포인트 지급", value: 1500000 },
     ],
     culture: { score: 7.0, keywords: ["디벨로퍼", "아이파크", "현장"], pros: ["디벨로퍼 사업 모델의 높은 수익성", "아이파크 브랜드", "용산 등 굵직한 개발 사업 경험"], cons: ["광주 붕괴 사고 이후 신뢰 회복 과제", "보수적이고 경직된 조직 문화"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "samsung-engineering",
