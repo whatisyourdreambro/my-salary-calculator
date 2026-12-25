@@ -28,6 +28,7 @@ import { InArticleAd, HomeTopAd, CalcResultAd, GuideMidAd, SidebarAd } from "@/c
 import CoupangBanner from "@/components/CoupangBanner";
 import ShareButtons from "@/components/ShareButtons";
 import PayForecastTable from "@/components/PayForecastTable";
+import PaySiblingLinks from "@/components/PaySiblingLinks";
 import PayStepTable from "@/components/PayStepTable";
 import { RAISE_2027_BUDGET, RAISE_2027_RECOMMENDED } from "@/lib/civilServantPay";
 import {
@@ -513,6 +514,7 @@ export default function TeacherPay2027Page() {
 
           <aside className="hidden lg:block lg:sticky lg:top-24 space-y-6 self-start" aria-label="추천·광고">
             <SidebarAd />
+            <PaySiblingLinks current="/teacher-pay-2027" />
             <CoupangBanner size="skyscraper" showDisclosure={false} />
           </aside>
         </div>

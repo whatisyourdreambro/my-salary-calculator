@@ -48,7 +48,6 @@ const isPair = (a: string, b: string) =>
 
 /**
  * 2cab06bc 에 이미 있던 쌍(운영 배치) — 줄 번호 없는 키, 정렬.
- * /teacher-pay-2027·/police-pay-2027·/firefighter-pay-2027 세 줄은 같은 직렬 2026 쪽과 같은 배치(데스크톱 사이드바)라서 있다.
  */
 const BASELINE = [
   "src/app/HomeClient.tsx: GuideMidAd > MultiplexAd",
@@ -58,7 +57,6 @@ const BASELINE = [
   "src/app/calc/layout.tsx: InArticleAd > CoupangBanner",
   "src/app/civil-servant-pay-2026/page.tsx: SidebarAd > CoupangBanner",
   "src/app/firefighter-pay-2026/page.tsx: SidebarAd > CoupangBanner",
-  "src/app/firefighter-pay-2027/page.tsx: SidebarAd > CoupangBanner",
   "src/app/fun/layout.tsx: CalcResultAd > CoupangBanner",
   "src/app/fun/layout.tsx: CoupangBanner > HomeTopAd",
   "src/app/glossary/page.tsx: GuideMidAd > CoupangBanner",
@@ -70,7 +68,6 @@ const BASELINE = [
   "src/app/minimum-wage-2026/page.tsx: SidebarAd > CoupangBanner",
   "src/app/monthly/[amount]/page.tsx: CoupangBanner > HomeTopAd",
   "src/app/police-pay-2026/page.tsx: SidebarAd > CoupangBanner",
-  "src/app/police-pay-2027/page.tsx: SidebarAd > CoupangBanner",
   "src/app/qna/QnaPageClient.tsx: InArticleAd > CoupangBanner",
   "src/app/salary-db/SalaryDbClient.tsx: InArticleAd > CoupangBanner",
   "src/app/salary-db/[id]/page.tsx: CoupangBanner > HomeTopAd",
@@ -78,7 +75,6 @@ const BASELINE = [
   "src/app/salary-db/[id]/page.tsx: SidebarAd > CoupangBanner",
   "src/app/salary/[amount]/page.tsx: SidebarAd > CoupangBanner",
   "src/app/teacher-pay-2026/page.tsx: SidebarAd > CoupangBanner",
-  "src/app/teacher-pay-2027/page.tsx: SidebarAd > CoupangBanner",
   "src/app/tools/layout.tsx: CoupangBanner > HomeTopAd",
   "src/app/year-end-tax-checklist/page.tsx: SidebarAd > CoupangBanner",
   "src/components/PageFooterAds.tsx: HomeTopAd > InArticleAd",
