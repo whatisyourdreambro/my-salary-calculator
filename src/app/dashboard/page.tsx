@@ -120,6 +120,9 @@ export default function DashboardPage() {
  <DashboardFavoritesSection />
  {/* 대시보드 본문 끝 광고 — 데이터 있는 상태에서만 노출 */}
  <PageFooterAds maxWidth="5xl" />
+ {dashboardData.homeLoan && Number.isFinite(dashboardData.homeLoan.monthlyPayment) && (
+ <p className="text-center text-sm text-muted-foreground">저장한 주택담보대출 월 상환액: <strong className="text-foreground">{Math.round(dashboardData.homeLoan.monthlyPayment).toLocaleString("ko-KR")}원</strong> (원금 균등은 첫 달) · <Link href="/home-loan" className="font-semibold text-primary underline">다시 계산하기</Link></p>
+ )}
  </div>
  ) : (
  <div className="space-y-12">

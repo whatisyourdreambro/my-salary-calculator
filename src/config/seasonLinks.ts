@@ -164,8 +164,8 @@ export const SEASON_TOP_DEC: SeasonLink[] = [
 
 // 1월 연말정산 간소화·OPI 세트 — 1/2 교체용 사전 제작 (2026-09-05, L18' 시점 앞당김).
 // 1순위 허브(간소화 순서), 2순위 삼성 OPI(발표 전 → 라벨만·수치 금지, footer 동반 승격),
-// 환급금 계산기·카드공제·2027 연봉표. ★간소화 오픈일 미확인 → 날짜 카피 금지.
-// ★1/2 교체 전 확인: 공무원 2027 봉급표 라벨(예산안 → 확정 여부)·4대보험 2027 은 시행 중 표기.
+// 환급금 계산기·카드공제·2027 연봉표. 간소화 개통일 2027-01-15(금)은 국세청 2026-12-16 발표(nttSn=1356780).
+// ★1/2 교체 전 확인: 공무원 2027 봉급표 라벨(예산 → 공포 여부)·4대보험 2027 은 시행 중 표기.
 export const SEASON_TOP_JAN: SeasonLink[] = [
   {
     href: "/year-end-tax-2027",
@@ -245,7 +245,7 @@ export const SEASON_REST: SeasonLink[] = [
   {
     href: "/tax-reform-2026",
     header: { name: "2026 세법개정 (12·22 공포)", description: "2027년부터 바뀌는 세금 정리", badge: "HOT" },
-    footer: { name: "2026 세법개정안", order: 19 },
+    footer: { name: "2026 세법개정", order: 19 },
   },
   {
     href: "/health-insurance-2026",
