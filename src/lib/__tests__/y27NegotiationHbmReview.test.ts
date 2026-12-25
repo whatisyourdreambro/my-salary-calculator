@@ -40,12 +40,12 @@ describe("삼성 임금협상 쪽 — 보도에 있는 것만", () => {
   });
 
   it("직급별 표와 임금협상 글의 계산표가 같은 값이다(7,500만원의 4.1% 인상은 7,807만원이 아니라 7,808만원)", () => {
-    expect(page).toContain("Math.round(salary + salary * BASE_RAISE)");
-    expect(page).toContain("Math.round(salary + salary * AVERAGE_RAISE)");
+    expect(page).toContain("Math.round((salary * (1000 + BASE_RAISE)) / 1000)");
+    expect(page).toContain("Math.round((salary * (1000 + AVERAGE_RAISE)) / 1000)");
     const table = guide("samsung-wage-negotiation-2026").content;
     for (const [, salary] of page.matchAll(/\{ rank: "\S+ \([^)]+\)", salary: ([\d_]+) \}/g)) {
       const n = Number(salary.replace(/_/g, ""));
-      const row = [n, Math.round(n + n * 0.041), Math.round(n + n * 0.062)].map((v) => `<td class="p-3">${formatManwonKorean(v)}</td>`);
+      const row = [n, Math.round((n * 1041) / 1000), Math.round((n * 1062) / 1000)].map((v) => `<td class="p-3">${formatManwonKorean(v)}</td>`);
       expect(table.replace(/>\s+</g, "><"), salary).toContain(row.join(""));
     }
   });

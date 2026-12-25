@@ -90,7 +90,7 @@ const Report = () => {
  </p>
  <Link
  href="/"
- className="inline-block mt-8 py-3 px-8 bg-primary text-white font-bold rounded-lg hover:bg-primary-hover transition"
+ className="inline-block mt-8 py-3 px-8 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition"
  >
  홈에서 연봉 계산하러 가기 →
  </Link>
@@ -138,7 +138,7 @@ const Report = () => {
  <main className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
  <div
  ref={reportRef}
- className="bg-light-card p-8 rounded-2xl shadow-lg border"
+ className="bg-card p-8 rounded-2xl shadow-lg border"
  >
  <div className="text-center border-b pb-4 mb-6">
  <h1 className="text-4xl font-bold text-primary">종합 금융 리포트</h1>
@@ -192,7 +192,7 @@ const Report = () => {
  <p className="text-sm font-semibold text-muted-blue ">
  월 상환액
  </p>
- <p className="text-2xl font-bold text-danger">
+ <p className="text-2xl font-bold text-destructive">
  <CountUp end={homeLoan.monthlyPayment} separator="," />원
  </p>
  </div>
@@ -221,7 +221,7 @@ const Report = () => {
  {homeLoan && (
  <div className="flex justify-between p-2 bg-canvas/50 rounded">
  <span>연간 상환액 / 세전 연봉:</span>
- <strong className="text-danger">
+ <strong className="text-destructive">
  {financialRatios.debtToIncomeRatio}%
  </strong>
  </div>
@@ -259,7 +259,7 @@ const Report = () => {
  <div className="mt-8 flex flex-col sm:flex-row gap-4">
  <button
  onClick={handleDownload}
- className="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary-hover transition"
+ className="w-full py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition"
  >
  리포트 이미지로 저장하기
  </button>

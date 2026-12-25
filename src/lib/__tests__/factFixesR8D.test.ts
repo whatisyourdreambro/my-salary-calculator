@@ -162,8 +162,8 @@ describe("samsung-wage-negotiation-2026 — 타결 결과 보강 섹션과 본�
     const hub = readFileSync(resolve(process.cwd(), "src/app/samsung-negotiation-2026/page.tsx"), "utf8");
     expect(hub).toContain("2026 임금협약 타결 결과");
     expect(hub).toContain("2027년 임금교섭, 어디까지 왔나");
-    expect(hub).toContain("const BASE_RAISE = 0.041;");
-    expect(hub).toContain("const AVERAGE_RAISE = 0.062;");
+    expect(hub).toContain("const BASE_RAISE = 41;");
+    expect(hub).toContain("const AVERAGE_RAISE = 62;");
     expect(hub).not.toContain("협상 전 시나리오");
   });
 

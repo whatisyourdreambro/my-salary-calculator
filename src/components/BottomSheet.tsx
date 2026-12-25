@@ -66,7 +66,7 @@ export default function BottomSheet({ isOpen, onClose, children, title }: Bottom
  exit={{ opacity: 0 }}
  onClick={onClose}
  aria-hidden="true"
- className="fixed inset-0 z-50 bg-electric/60 backdrop-blur-sm"
+ className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
  />
 
  {/* Sheet */}
@@ -100,7 +100,7 @@ export default function BottomSheet({ isOpen, onClose, children, title }: Bottom
  </div>
 
  {/* Content */}
- <div className="p-6 min-h-0 overflow-y-auto overscroll-contain pb-safe">
+ <div className="p-6 min-h-0 overflow-y-auto overscroll-contain pb-[calc(1.5rem_+_env(safe-area-inset-bottom))]">
  {children}
  </div>
  </motion.div>

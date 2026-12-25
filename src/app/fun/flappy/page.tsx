@@ -224,7 +224,7 @@ export default function FlappyGamePage() {
 
  {/* Score Overlay */}
  {gameState === "playing" && (
- <div className="absolute top-8 left-1/2 -translate-x-1/2 text-6xl font-black text-navy/20 pointer-events-none select-none">
+ <div className="absolute top-8 left-1/2 -translate-x-1/2 text-6xl font-black text-white/80 pointer-events-none select-none">
  {score}
  </div>
  )}

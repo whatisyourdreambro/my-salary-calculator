@@ -31,7 +31,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ChevronRight, ArrowRight } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
-import { formatManwonKorean } from "@/lib/manwonFormat";
+import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
 import { breadcrumbLd, faqLd, speakableLd } from "@/lib/structuredData";
 import { salaryReportHrefOrNearest } from "@/lib/salaryRedirect";
 import { getStaticMonthlyAmounts, MIN_MONTHLY, MAX_MONTHLY } from "@/lib/monthlyStaticParams";
@@ -79,7 +79,8 @@ const fmtManwon = (won: number) =>
 
 /** 연봉(원) → "9,600만원" / "1억 2,000만원" — 1억 미만은 `${fmtManwon(won)}만원` 과 같은 문자열
  *  (2026-09-25 B14 META-06: "12,000만원" 다섯 자리 만원 표기 정리). FAQ(JSON-LD 원천) 전용 —
- *  월급 금액과 화면 본문 표·크로스링크에는 쓰지 않는다(광고 위 높이 실측 사유는 각 블록 주석). */
+ *  월급 금액에는 쓰지 않는다. 화면 본문 표·크로스링크의 연봉은 formatManwonShort("1.2억원") — "12,000만원"보다 넓지 않아 광고 위 줄 수가
+ *  늘지 않는다(2026-12-25). */
 const fmtAnnualKo = (won: number) => formatManwonKorean(Math.round(won / 10_000));
 
 type Props = { params: Promise<{ amount: string }> };
@@ -261,7 +262,7 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
                           연봉 1억 이상 월급대의 371~379px·450~460px 폭에서 행마다 한 줄씩 늘어
                           아래 Display2Ad 를 최대 120px 밀었다. 본문 표는 제목·설명·FAQ 게이트 대상 밖. */}
                       <td className="whitespace-nowrap py-2.5 pr-4 tabular-nums">
-                        약 {fmtManwon(s.annual)}만원
+                        약 {formatManwonShort(Math.round(s.annual / 10_000))}
                       </td>
                       <td className="py-2.5">
                         {href ? (
@@ -371,7 +372,7 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
             연봉 기준으로도 확인해 보세요
           </h2>
           <p className="text-sm text-muted-blue mb-4">
-            월급 {m}만원 × 12개월 = 연봉 약 {fmtManwon(annual)}만원의 상세
+            월급 {m}만원 × 12개월 = 연봉 약 {formatManwonShort(Math.round(annual / 10_000))}의 상세
             리포트 (자산 시뮬레이션·연봉 티어 포함)
           </p>
           {salaryHref && (
@@ -379,7 +380,7 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
               href={salaryHref}
               className="inline-flex items-center gap-2 px-5 py-3 bg-primary text-white font-bold rounded-xl hover:opacity-90 transition"
             >
-              연봉 {fmtManwon(annual)}만원 리포트 보기
+              연봉 {formatManwonShort(Math.round(annual / 10_000))} 리포트 보기
               <ArrowRight className="w-4 h-4" />
             </Link>
           )}

@@ -260,13 +260,13 @@ describe("/salary·/monthly FAQ (FAQPage JSON-LD 원천)", () => {
     }
   });
 
-  it("/monthly 상여금 환산표 셀은 종전 '약 N,NNN만원' 그대로 — 억 표기는 Display2Ad 위 표 높이를 늘린다", async () => {
+  it("/monthly 상여금 환산표 셀은 1억 이상을 짧은 표기('약 1.2억원')로만 — 긴 억 표기는 Display2Ad 위 표 높이를 늘린다", async () => {
     // 월 750만원: 상여 400% → 연봉 1억 2,000만원. 폰트 실측(320~460px)에서 억 표기 셀이
-    // 371~379px·450~460px 폭에서 행마다 한 줄씩 늘어 아래 Display2Ad 를 최대 120px 밀었다.
+    // 371~379px·450~460px 폭에서 행마다 한 줄씩 늘어 아래 Display2Ad 를 최대 120px 밀었다. "1.2억원"은 "12,000만원"보다 좁다(2026-12-25).
     const html = renderToStaticMarkup(await MonthlyPage({ params: Promise.resolve({ amount: "7500000" }) }));
     const table = html.slice(html.indexOf("<table"), html.indexOf("</table>"));
-    expect(table).toContain("약 12,000만원");
+    expect(table).toContain("약 1.2억원");
     expect(table).toContain("약 9,000만원");
-    expect(table).not.toContain("억");
+    expect(table).not.toMatch(/억 [\d,]+만원|\d{2},\d{3}만원/);
   });
 });

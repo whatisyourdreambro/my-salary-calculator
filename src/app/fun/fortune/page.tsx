@@ -161,7 +161,7 @@ export default function FortunePage() {
  value={name}
  onChange={(e) => setName(e.target.value)}
  placeholder="이름을 입력하세요"
- className="w-full bg-electric/30 border border-canvas rounded-xl px-4 py-3 text-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+ className="w-full bg-secondary/60 border border-canvas rounded-xl px-4 py-3 text-lg focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
  />
  </div>
 
@@ -169,7 +169,7 @@ export default function FortunePage() {
  <div className="grid grid-cols-2 gap-4">
  <div className="space-y-2">
  <label className="text-sm font-medium text-faint-blue">성별</label>
- <div role="group" aria-label="성별" className="flex bg-electric/30 rounded-xl p-1 border border-canvas">
+ <div role="group" aria-label="성별" className="flex bg-secondary/60 rounded-xl p-1 border border-canvas">
  {(["male", "female"] as const).map((g) => (
  <button
  key={g}
@@ -185,7 +185,7 @@ export default function FortunePage() {
  </div>
  <div className="space-y-2">
  <label className="text-sm font-medium text-faint-blue">양력/음력</label>
- <div role="group" aria-label="양력/음력" className="flex bg-electric/30 rounded-xl p-1 border border-canvas">
+ <div role="group" aria-label="양력/음력" className="flex bg-secondary/60 rounded-xl p-1 border border-canvas">
  {(["solar", "lunar"] as const).map((c) => (
  <button
  key={c}
@@ -211,7 +211,7 @@ export default function FortunePage() {
  aria-label="생년"
  value={year}
  onChange={(e) => setYear(Number(e.target.value))}
- className="bg-electric/30 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
+ className="bg-secondary/60 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
  >
  {YEARS.map(y => <option key={y} value={y}>{y}년</option>)}
  </select>
@@ -219,7 +219,7 @@ export default function FortunePage() {
  aria-label="생월"
  value={month}
  onChange={(e) => setMonth(Number(e.target.value))}
- className="bg-electric/30 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
+ className="bg-secondary/60 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
  >
  {MONTHS.map(m => <option key={m} value={m}>{m}월</option>)}
  </select>
@@ -227,7 +227,7 @@ export default function FortunePage() {
  aria-label="생일"
  value={day}
  onChange={(e) => setDay(Number(e.target.value))}
- className="bg-electric/30 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
+ className="bg-secondary/60 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
  >
  {Array.from({ length: maxDay }, (_, i) => i + 1).map(d => <option key={d} value={d}>{d}일</option>)}
  </select>
@@ -243,7 +243,7 @@ export default function FortunePage() {
  id="fortune-birth-time"
  value={time}
  onChange={(e) => setTime(e.target.value)}
- className="w-full bg-electric/30 border border-canvas rounded-xl px-4 py-3 outline-none focus:border-primary"
+ className="w-full bg-secondary/60 border border-canvas rounded-xl px-4 py-3 outline-none focus:border-primary"
  >
  {TIMES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
  </select>

@@ -62,7 +62,7 @@ export default function JobOfficialStats({ jobName, dbOverallManwon, stats }: Pr
         <div className="mb-5">
           <div className="relative w-full h-2.5 rounded-full bg-gradient-to-r from-gray-200 via-emerald-200 to-emerald-400 dark:from-gray-600 dark:via-emerald-800 dark:to-emerald-500">
             <div
-              className="absolute -top-1 w-1.5 h-4.5 rounded bg-emerald-700 dark:bg-emerald-300"
+              className="absolute -top-1 w-1.5 rounded bg-emerald-700 dark:bg-emerald-300"
               style={{ left: `${medianPct}%`, height: "1.15rem" }}
               aria-hidden
             />
