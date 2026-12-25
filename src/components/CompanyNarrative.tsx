@@ -138,8 +138,8 @@ export default function CompanyNarrative({ company }: Props) {
               인센티브는 신입 평균{" "}
               {formatManwonKorean(Math.round((company.salary.entry.incentive.avgAmount || 0) / 10000))},
               시니어 평균{" "}
-              {formatManwonKorean(Math.round((company.salary.senior.incentive.avgAmount || 0) / 10000))}{" "}
-              수준이 추정됩니다.
+              {formatManwonKorean(Math.round((company.salary.senior.incentive.avgAmount || 0) / 10000))}
+              으로 추정됩니다.
             </>
           )}
         </p>
@@ -194,8 +194,8 @@ export default function CompanyNarrative({ company }: Props) {
             ? "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(추정)은"
             : "의 직급별 연봉(영끌 기준)은 다음과 같이 분포합니다. 신입(사원)은"}{" "}
           <strong>{formatSalaryKorean(entryTotal)}</strong>, 주니어(사원·대리,
-          3~5년차)는 <strong>{formatSalaryKorean(juniorTotal)}</strong>, 시니어(과장·
-          차장, 6~10년차)는 <strong>{formatSalaryKorean(seniorTotal)}</strong>,
+          3~5년차)는 <strong>{formatSalaryKorean(juniorTotal)}</strong>, 시니어(과장·차장,
+          6~10년차)는 <strong>{formatSalaryKorean(seniorTotal)}</strong>,
           리드(차장·부장, 11~15년차)는 <strong>{formatSalaryKorean(leadTotal)}</strong>,
           임원급은 <strong>{formatSalaryKorean(executiveTotal)}</strong> 수준에
           도달합니다.

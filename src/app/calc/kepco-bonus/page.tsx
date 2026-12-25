@@ -148,7 +148,7 @@ export default function KepcoBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <KepcoBonusClient />
@@ -268,7 +268,7 @@ export default function KepcoBonusPage() {
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
                 <strong className="block mb-1 text-amber-900">
-                  ⚠️ 추정 시뮬레이터입니다
+                  추정 시뮬레이터입니다
                 </strong>
                 <span className="text-amber-800">
                   공개 언론 보도(경영평가 등급·등급별 지급률) 기반 추정이며 회사·정부

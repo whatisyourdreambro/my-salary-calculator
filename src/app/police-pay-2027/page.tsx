@@ -311,7 +311,7 @@ export default function PolicePay2027Page() {
             {/* 대표 지점 비교표 — 확정 뒤 전체표는 페이지 맨 끝 */}
             <section className="mt-10 mb-12 p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
               <h2 className="text-xl font-black text-navy mb-2 flex items-center gap-2">
-                <Shield className="w-5 h-5 text-electric" />
+                <Shield className="hidden sm:block w-5 h-5 text-electric" />
                 2026 → 2027 경찰 월 봉급 비교 (계급별 예시, {CONFIRMED ? "확정" : "예상"})
               </h2>
               {CONFIRMED ? (

@@ -24,7 +24,7 @@ export default function PublishedMeta({
  const showUpdated = updatedDate && updatedDate !== publishedDate;
  return (
  <p
- className={`text-xs text-canvas-600 dark:text-canvas-400 ${className}`}
+ className={`text-xs text-muted-blue dark:text-canvas-400 ${className}`}
  >
  <time dateTime={publishedDate}>발행 {formatKoDate(publishedDate)}</time>
  {showUpdated && (

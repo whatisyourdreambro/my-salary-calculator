@@ -869,7 +869,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   </p>
                   {c.culture.pros.length > 0 && (
                     <p className="text-xs text-muted-blue dark:text-canvas-300 leading-6 mb-1">
-                      <strong className="text-emerald-600 dark:text-emerald-400">장점</strong>:{" "}
+                      <strong className="text-emerald-700 dark:text-emerald-400">장점</strong>:{" "}
                       {c.culture.pros.slice(0, 2).join(" · ")}
                     </p>
                   )}

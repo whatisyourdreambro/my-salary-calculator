@@ -63,6 +63,26 @@ const config = {
             "--tw-prose-td-borders": "hsl(var(--border))",
           },
         },
+        // prose-slate 는 슬레이트 고정색(#0f172a 등)을 넣어 어두운 화면에서 굵은 글자·링크가 배경에 묻혔다.
+        // 위 DEFAULT 와 같은 테마 색을 쓰게 한다(색만, 크기·간격 없음).
+        slate: {
+          css: {
+            "--tw-prose-body": "hsl(var(--content-muted, var(--muted-foreground)))",
+            "--tw-prose-headings": "hsl(var(--content-foreground, var(--foreground)))",
+            "--tw-prose-lead": "hsl(var(--content-muted, var(--muted-foreground)))",
+            "--tw-prose-links": "hsl(var(--content-link, var(--link)))",
+            "--tw-prose-bold": "hsl(var(--content-foreground, var(--foreground)))",
+            "--tw-prose-counters": "hsl(var(--content-muted, var(--muted-foreground)))",
+            "--tw-prose-bullets": "hsl(var(--content-link, var(--link)))",
+            "--tw-prose-hr": "hsl(var(--border))",
+            "--tw-prose-quotes": "hsl(var(--content-foreground, var(--foreground)))",
+            "--tw-prose-quote-borders": "hsl(var(--border))",
+            "--tw-prose-captions": "hsl(var(--content-muted, var(--muted-foreground)))",
+            "--tw-prose-code": "hsl(var(--content-foreground, var(--foreground)))",
+            "--tw-prose-th-borders": "hsl(var(--border))",
+            "--tw-prose-td-borders": "hsl(var(--border))",
+          },
+        },
       },
       colors: {
         // ── Semantic tokens → CSS variables ──────────────────────────

@@ -161,7 +161,7 @@ export default function HomeSeoSection() {
               { label: "보험 점검 허브", href: "/hub/insurance" },
               { label: "사장님·프리랜서 허브", href: "/hub/business" },
               { label: "생활·건강·가족 허브", href: "/hub/daily-life" },
-              { label: "계산기 전체 보기 →", href: "/calc" },
+              { label: "계산기 전체 보기", href: "/calc" },
             ]
               .filter((chip, i, all) => all.findIndex((c) => c.href === chip.href) === i)
               .map(({ label, href }) => (

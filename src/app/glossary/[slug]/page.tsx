@@ -185,7 +185,7 @@ export default async function GlossaryDetailPage({
  <div className="bg-electric-5 border border-electric-20 p-6 rounded-2xl !mt-4 not-prose">
  <h3 className="font-bold text-electric mb-3 flex items-center gap-2">
  <Sparkles className="w-4 h-4" />
- Honey Tip
+ 알아두기
  </h3>
  <p className="text-base leading-7 text-muted-blue dark:text-canvas-300">
  {item.tip}

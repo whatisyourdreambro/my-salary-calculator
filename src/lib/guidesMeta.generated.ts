@@ -189,7 +189,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 200000,
   "lang": "ko",
-  "contentChars": 5427
+  "contentChars": 5450
  },
  {
   "slug": "comprehensive-income-tax",
