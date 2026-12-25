@@ -217,7 +217,7 @@ export const navConfig: NavItem[] = [
    { name: "월급 명세서 생성", href: "/fun/salary-slip", description: "재미용 명세서" },
    { name: "점심 룰렛", href: "/fun/lunch-roulette", description: "오늘 뭐 먹지?" },
    { name: "월드컵 토너먼트", href: "/fun/worldcup", description: "최고의 직장 뽑기" },
-   { name: "2026 재물운 사주", href: "/fortune-2026", description: "올해 재물운" },
+   { name: "2026 재물운 사주", href: "/fortune-2026", description: "재물운 풀이" },
    { name: "로또 번호 생성", href: "/lotto", description: "조건별 무작위 번호" },
   ],
  },
