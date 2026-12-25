@@ -17,7 +17,7 @@ const employeeStockOwnership = `
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 우리사주 세금 구조</h2>
 <ul class="space-y-2 mt-4">
 <li>· 시가 대비 30% 할인 매수 가능 (예: 시가 10만원 → 7만원)</li>
-<li>· 할인분: 연 400만원까지 비과세</li>
+<li>· 할인분: 비과세</li>
 <li>· 1년 의무 보유 (보호예수)</li>
 <li>· 매도 시 양도세: 일반 상장주식이면 비과세, 비상장이면 과세</li>
 </ul>

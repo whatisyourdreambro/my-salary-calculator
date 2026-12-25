@@ -54,7 +54,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 120000,
   "lang": "ko",
-  "contentChars": 5020
+  "contentChars": 4999
  },
  {
   "slug": "minimum-wage-2026",
@@ -135,7 +135,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-25",
   "views": 92000,
   "lang": "ko",
-  "contentChars": 5219
+  "contentChars": 5213
  },
  {
   "slug": "nurse-salary",
@@ -1031,7 +1031,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-05",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2676
+  "contentChars": 2670
  },
  {
   "slug": "first-job-salary-negotiation",
@@ -3831,7 +3831,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 896
+  "contentChars": 881
  },
  {
   "slug": "incentive-split-payout-2026",
@@ -3886,7 +3886,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 899
+  "contentChars": 889
  },
  {
   "slug": "overseas-resident-tax-2026",
@@ -4807,7 +4807,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1194
+  "contentChars": 1165
  },
  {
   "slug": "executive-bonus-corporate-limit-2026",

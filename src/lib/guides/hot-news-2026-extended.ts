@@ -1282,7 +1282,7 @@ const stockOptionExercise = `
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 일반 vs 적격 스톡옵션</h2>
 <ul class="space-y-3 mt-4">
-<li><strong>일반 스톡옵션</strong>: 행사 시 차익 근로소득세(누진 35~45%) + 매도 시 양도세 22%</li>
+<li><strong>일반 스톡옵션</strong>: 행사 시 차익 근로소득세 + 매도 시 양도세</li>
 <li><strong>적격 스톡옵션</strong>: 매도 시점 양도세 22%만 적용</li>
 <li><strong>적격 요건</strong>: 부여 후 2년 + 행사 후 1년 보유 + 한도 등 조건 충족</li>
 </ul>
