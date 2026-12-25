@@ -216,6 +216,23 @@ describe("다음 링크 중복 제거 (S2-3) — 표본 페이지", () => {
     expect(before.length).toBeGreaterThan(0);
   });
 
+  // 위 표본은 페이지가 넘기는 인자를 테스트 안에서 다시 만든 것이라, 페이지가 exclude 를 빠뜨려도 통과한다 — 실제 호출을 소스로 고정한다.
+  it.each([
+    ["src/components/SalaryCalculator.tsx", '<RelatedCalculators currentPath="/"', 'exclude={nextActionHrefs("salary", undefined, incomeType)}'],
+    ["src/components/StaticSharePage.tsx", '<RelatedCalculators currentPath="/"', 'exclude={nextActionHrefs("salary")}'],
+    ["src/app/share/[data]/page.tsx", '<RelatedCalculators currentPath="/"', 'exclude={nextActionHrefs("salary")}'],
+    ["src/app/salary/[amount]/page.tsx", '<RelatedCalculators currentPath="/"', 'exclude={nextActionHrefs("salary")}'],
+    ["src/app/monthly/[amount]/page.tsx", "<RelatedCalculators currentPath={`/monthly/${monthly}`}", 'exclude={nextActionHrefs("salary")}'],
+    ["src/app/calc/[slug]/page.tsx", "<RelatedCalculators currentPath={`/calc/${calc.slug}`}", "exclude={relatedExclude}"],
+  ])("%s 는 표본과 같은 currentPath·exclude 로 RelatedCalculators 를 부른다", (file, open, exclude) => {
+    const src = readFileSync(resolve(process.cwd(), file), "utf8").replace(/\s+/g, " ");
+    const at = src.indexOf(open);
+    expect(at, `${file} ${open}`).toBeGreaterThan(-1);
+    const tag = src.slice(at, src.indexOf("/>", at));
+    expect(tag).toContain(exclude);
+    expect(src.split("<RelatedCalculators ")).toHaveLength(2);
+  });
+
   it("/share: 수정 전에는 /year-end-tax 가 NextActions 와 RelatedCalculators 에 겹쳤고, exclude 후 0 (2026-09-12 리뷰)", () => {
     const s = sharePage();
     expect(s.blocks.nextActions).toContain("/year-end-tax");

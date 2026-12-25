@@ -11,12 +11,14 @@ const raw = readFileSync(resolve(process.cwd(), "src/app/new-employee-salary-202
 const src = raw.split(/\r?\n/).filter((line) => !/^\s*\/\//.test(line)).join("\n");
 /** JSX 텍스트처럼 줄바꿈·들여쓰기를 공백 하나로 접는다 */
 const collapse = (s: string) => s.replace(/\s+/g, " ");
+/** 첫 문단에 실제로 쓰인 문구 — 아래 글자 수 비교도 이 문구로 한다 */
+const AFTER = "경총 분석(2023년 기준) 국내 대졸 정규직 초임은 약 3,675만원이지만,";
 const hangul = (s: string) => [...s].filter((c) => /[가-힣]/.test(c)).length;
 
 describe("신입 초봉 2026 첫 문단 — 경총 2023년 기준 대졸 정규직 초임", () => {
   it("경총 분석(2023년 기준) 3,675만원과 약 2배를 쓰고 통계청 4,200만원은 없다", () => {
     const text = collapse(src);
-    expect(text).toContain("경총 분석(2023년 기준) 국내 대졸 정규직 초임은 약 3,675만원이지만,");
+    expect(text).toContain(AFTER);
     expect(text).toContain("시장 평균의 약 2배 수준입니다.");
     expect(src).not.toContain("통계청 발표(2025)");
     expect(src).not.toContain("4,200만원");
@@ -25,7 +27,7 @@ describe("신입 초봉 2026 첫 문단 — 경총 2023년 기준 대졸 정규�
 
   it("바꾼 구간은 옛 문구보다 한글 음절·빈칸이 적고 그 밖의 글자는 같다", () => {
     const before = "통계청 발표(2025) 기준 국내 대졸 신입 평균 연봉은 약 4,200만원이지만,";
-    const after = "경총 분석(2023년 기준) 국내 대졸 정규직 초임은 약 3,675만원이지만,";
+    const after = AFTER;
     expect(hangul(after)).toBeLessThan(hangul(before));
     const spaces = (s: string) => s.split(" ").length - 1;
     expect(spaces(after)).toBeLessThan(spaces(before));
