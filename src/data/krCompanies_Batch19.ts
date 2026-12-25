@@ -184,7 +184,7 @@ export const krCompanies_Batch19: CompanyProfile[] = [
     benefits: [
       { category: "lifestyle", title: "한컴오피스 라이선스 지원", description: "임직원 한컴오피스 전제품 무상 제공", value: 300000 },
       { category: "growth", title: "교육비 지원", description: "SW 개발·AI 교육비 및 자격증 지원", value: 1500000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원 복지카드 지급", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 7.8,

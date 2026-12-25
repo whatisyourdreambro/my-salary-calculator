@@ -23,7 +23,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "고배당·우리사주", description: "업계 최고 수준 배당 및 우리사주 지원", value: 3000000 },
-      { category: "financial", title: "복지포인트", description: "연 150만원", value: 1500000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1500000 },
     ],
     culture: {
       score: 8.3,
@@ -54,7 +54,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "IT 교육·자격증 지원", description: "클라우드·보안·AI 자격증 취득 비용 전액 지원", value: 1200000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.6,
@@ -85,7 +85,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "위성방송 무료 이용", description: "스카이라이프 위성방송 임직원 무료 제공", value: 600000 },
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
     ],
     culture: {
       score: 7.5,
@@ -116,7 +116,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "클라우드 자격증 지원", description: "AWS·Azure·GCP 자격증 취득 비용 전액 지원", value: 2000000 },
-      { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1300000 },
     ],
     culture: {
       score: 8.1,
@@ -147,7 +147,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "성과급·생산격려금", description: "현대차그룹 수준 성과급 및 생산 격려금 지급", value: 5000000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 7.7,
@@ -178,7 +178,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "성과급·격려금", description: "현대차그룹 연계 성과급 및 명절 격려금", value: 4500000 },
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.6,
@@ -209,7 +209,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "자동차 구매·리스 할인", description: "현대·기아차 구매 및 리스 임직원 특별 할인", value: 3000000 },
-      { category: "financial", title: "복지포인트", description: "연 140만원", value: 1400000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1400000 },
     ],
     culture: {
       score: 8.2,
@@ -240,7 +240,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "해외 파견 기회", description: "글로벌 해저케이블 프로젝트 해외 파견 지원", value: 3000000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.7,
@@ -271,7 +271,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "해외 사업 파견", description: "북미·유럽 트랙터 사업 해외 파견 기회", value: 2500000 },
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
     ],
     culture: {
       score: 7.4,
@@ -302,7 +302,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "R&D 연구비 지원", description: "반도체·정밀화학 연구개발비 및 특허 인센티브", value: 2000000 },
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.5,
@@ -333,7 +333,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "택배 이용 할인", description: "한진택배 임직원 배송 요금 할인", value: 500000 },
-      { category: "financial", title: "복지포인트", description: "연 80만원", value: 800000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 800000 },
     ],
     culture: {
       score: 7.1,
@@ -364,7 +364,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "방산 자격·교육 지원", description: "방산 기술 및 자동차 부품 자격증 취득 비용 지원", value: 1500000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.7,

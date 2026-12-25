@@ -54,7 +54,7 @@ export const krCompanies_Batch28: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "주 2일 재택" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 150만원", value: 1500000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1500000 },
       { category: "financial", title: "직원 대출 우대", description: "주택·생활자금 우대금리", value: 2000000 },
     ],
     culture: {
@@ -85,7 +85,7 @@ export const krCompanies_Batch28: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "주 2일 재택" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1300000 },
     ],
     culture: {
       score: 8.0,
@@ -271,7 +271,7 @@ export const krCompanies_Batch28: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "브랜드 의류 할인", description: "LF 전 브랜드 임직원 구매 할인", value: 1000000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 7.7,
@@ -333,7 +333,7 @@ export const krCompanies_Batch28: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "라면 정기 제공", description: "신라면 등 자사 제품 정기 지급", value: 400000 },
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.7,
@@ -364,7 +364,7 @@ export const krCompanies_Batch28: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "자사 제품 지급", description: "초코파이·과자류 정기 제공", value: 350000 },
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.7,
@@ -425,7 +425,7 @@ export const krCompanies_Batch28: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "자사 제품 지급", description: "참이슬·테라 임직원 정기 제공", value: 400000 },
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.6,

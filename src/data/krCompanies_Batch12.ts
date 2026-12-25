@@ -132,7 +132,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "항공권 할인 혜택", description: "본인 및 가족 국내외 항공권 특별 할인", value: 4000000 },
-      { category: "financial", title: "성과급 및 복지포인트", description: "업계 최고 수준 성과급 + 연 200만원 복지포인트", value: 2000000 },
+      { category: "financial", title: "성과급 및 복지포인트", description: "성과급과 복지포인트 지급", value: 2000000 },
     ],
     culture: {
       score: 9.0,
@@ -164,7 +164,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "항공권 할인", description: "국내외 항공사 제휴 항공권 최대 50% 할인", value: 3000000 },
-      { category: "financial", title: "복지포인트", description: "연 150만원 복지카드 지급", value: 1500000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1500000 },
     ],
     culture: {
       score: 8.5,
@@ -389,7 +389,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "고속도로 통행료 면제", description: "본인 차량 고속도로 통행료 전액 면제", value: 2000000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원 복지카드 지급", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 8.0,
@@ -456,7 +456,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "우편·택배 서비스 할인", description: "본인 우편·소포 이용 할인 혜택", value: 500000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원 복지카드 지급", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.5,
@@ -535,7 +535,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "환경 자격증 취득 지원", description: "환경 관련 자격증 응시료·교육비 전액 지원", value: 800000 },
-      { category: "financial", title: "복지포인트", description: "연 110만원 복지카드 지급", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.8,
@@ -567,7 +567,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "해외 지사 파견 기회", description: "뉴욕·도쿄·파리 등 주요 도시 해외 근무 기회", value: 5000000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원 복지카드 지급", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 8.3,
@@ -610,7 +610,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "해외 무역관 파견 수당", description: "해외 파견 시 주거비·자녀교육비 등 풍부한 파견 지원", value: 15000000 },
-      { category: "financial", title: "복지포인트", description: "연 150만원 복지카드 지급", value: 1500000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1500000 },
     ],
     culture: {
       score: 8.5,

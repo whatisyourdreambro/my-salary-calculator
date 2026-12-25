@@ -55,7 +55,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     },
     benefits: [
       { category: "lifestyle", title: "해외 파견 지원", description: "해외 사무소 파견 시 주거비·교육비 전액 지원", value: 15000000 },
-      { category: "financial", title: "복지포인트 및 학자금 지원", description: "연 150만원 복지포인트 + 자녀 학자금 지원", value: 3000000 },
+      { category: "financial", title: "복지포인트 및 학자금 지원", description: "복지포인트 + 자녀 학자금 지원", value: 3000000 },
     ],
     culture: {
       score: 8.3,
@@ -245,7 +245,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "본사(대구) 및 전국 영업점 근무" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 130만원 복지카드 지급", value: 1300000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1300000 },
       { category: "growth", title: "신용분석 전문 교육", description: "기업신용분석·심사 역량 강화 전문 연수 지원", value: 1000000 },
     ],
     culture: {
@@ -277,7 +277,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "본사(부산) 및 전국 영업점 근무" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 120만원 복지카드 지급", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
       { category: "growth", title: "기술평가 전문 연수", description: "IP·기술가치평가 전문 자격 취득 지원", value: 1000000 },
     ],
     culture: {
@@ -343,7 +343,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "연구비 및 학회 참가비 지원", description: "국내외 학술대회 참가비 및 논문게재료 전액 지원", value: 2000000 },
-      { category: "growth", title: "도서구입비 지원", description: "연간 50만원 학술도서·전문서적 구입비 지원", value: 500000 },
+      { category: "growth", title: "도서구입비 지원", description: "학술도서·전문서적 구입비 지원", value: 500000 },
     ],
     culture: {
       score: 8.5,

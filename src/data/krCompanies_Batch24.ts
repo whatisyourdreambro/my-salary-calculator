@@ -24,7 +24,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
     },
     benefits: [
       { category: "health", title: "직원 의료비 지원", description: "임직원·가족 진료비 80% 지원", value: 3000000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
       { category: "financial", title: "퇴직연금", description: "DB형 퇴직연금 100% 가입", value: 2500000 },
     ],
     culture: {
@@ -56,7 +56,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
     },
     benefits: [
       { category: "health", title: "임직원 의료비 지원", description: "본인·가족 진료비 대폭 감면", value: 3500000 },
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 8.0,
@@ -123,7 +123,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
     },
     benefits: [
       { category: "health", title: "임직원 의료비 지원", description: "본인·직계가족 진료비 80% 감면", value: 3200000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.9,
@@ -184,7 +184,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
     },
     benefits: [
       { category: "health", title: "의료비 지원", description: "본인·가족 진료비 감면", value: 2500000 },
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
     ],
     culture: {
       score: 7.7,
@@ -276,7 +276,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "연구·사무직 주 2일 재택" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1300000 },
       { category: "lifestyle", title: "유연근무제", description: "출퇴근 탄력 운영", value: 500000 },
     ],
     culture: {
@@ -369,7 +369,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "사무직 주 1~2일 재택" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
       score: 7.9,
@@ -399,7 +399,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "사무직 주 1~2일 재택" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
       { category: "lifestyle", title: "사내 피트니스", description: "사내 헬스장 무료 이용", value: 400000 },
     ],
     culture: {
@@ -460,7 +460,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "사무직 주 1일 재택" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.6,
@@ -490,7 +490,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "사무직 주 1일 재택" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.7,
@@ -520,7 +520,7 @@ export const krCompanies_Batch24: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "세종 공장·서울 사무소" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
     ],
     culture: {
       score: 7.4,

@@ -40,7 +40,7 @@ const TIER_LABEL: Record<CompanyProfile["tier"], string> = {
 
 const REMOTE_LABEL: Record<CompanyProfile["workLife"]["remoteWork"]["policy"], string> = {
   remote: "전면 원격 가능",
-  hybrid: "하이브리드(주 일부 출근)",
+  hybrid: "하이브리드(재택 병행)",
   office: "사무실 근무",
 };
 
@@ -148,6 +148,8 @@ export default function CompanyNarrative({ company }: Props) {
           ) : incentiveLeftOut ? (
             // 종전 문장의 낱말 폭 안에 들어가는 말(line-proof SAFE) — 광고 위 줄 수가 늘지 않는다
             <>인센티브는 지급률 보도가 없습니다.</>
+          ) : !company.salary.entry.incentive.avgAmount && !company.salary.senior.incentive.avgAmount ? (
+            <>인센티브는 신입과 시니어 모두 없는 것으로 추정합니다.</>
           ) : (
             <>
               인센티브는 신입 평균{" "}
@@ -196,8 +198,8 @@ export default function CompanyNarrative({ company }: Props) {
             <>{`${publicPay.years[0][0]}년 육아휴직은 ${publicBodyUse(company.id, publicPay).leavePeople.toLocaleString("ko-KR")}명이 썼습니다.`}</>
           ) : (
             <>
-              {/* 회사별 부여 일수는 출처가 없어 법정 일수(근로기준법 제60조: 1년 이상 근무하면 15일 이상)로 적는다(2026-12-25) */}
-              연차는 연 15일 이상이고 사용률은 약{" "}
+              {/* 회사별 부여 일수는 출처가 없어 법정 일수로 적는다(근로기준법 제60조: 1년 동안 80% 이상 출근하면 15일, 첫해는 한 달에 하루). 해외 본사 쪽에는 한국 법을 적지 않는다(2026-12-25) */}
+              {company.isGlobal ? "연차는 나라마다 다르고" : "연차는 1년 뒤 15일 이상,"} 사용률은 약{" "}
               {vacation.usageRate}%로 추정합니다.
             </>
           )}

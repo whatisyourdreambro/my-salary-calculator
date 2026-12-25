@@ -17,7 +17,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  executive: { base: 220000000, incentive: { target: 40, max: 80, avgAmount: 100000000 } },
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "보수적" } },
- benefits: [{ category: "financial", title: "복지포인트", description: "연 200만원", value: 2000000 }, { category: "health", title: "건강검진", description: "가족 포함", value: 1000000 }],
+ benefits: [{ category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 2000000 }, { category: "health", title: "건강검진", description: "가족 포함", value: 1000000 }],
  culture: { score: 8.0, keywords: ["전통", "영업", "안정"], pros: ["높은 연봉", "금융권 안정성", "서울 근무"], cons: ["보수적인 조직 문화", "관치 금융 이슈"] },
  lastUpdated: "2025-11-23",
  },
@@ -303,7 +303,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "본사 부산" } },
  benefits: [
- { category: "financial", title: "복지포인트", description: "연 200만원 + 명절 상여", value: 2000000 },
+ { category: "financial", title: "복지포인트", description: "복지포인트와 명절 상여", value: 2000000 },
  { category: "lifestyle", title: "건강검진", description: "본인·배우자 종합검진", value: 500000 },
  { category: "financial", title: "성과급 PS", description: "2021년 기본급 650% 합의 (보도 기준)", value: 25000000 },
  { category: "growth", title: "해외 지사 파견", description: "북미·유럽·중동 70개 항만 지사 파견 기회" },

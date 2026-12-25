@@ -23,7 +23,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "주택자금 대출 우대", description: "임직원 주택담보·전세 대출 금리 우대", value: 1500000 },
-      { category: "financial", title: "복지포인트", description: "연 80만원", value: 800000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 800000 },
     ],
     culture: {
       score: 7.3,
@@ -54,7 +54,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "금융 상품 우대", description: "예금·대출·신용카드 임직원 우대 조건 적용", value: 1200000 },
-      { category: "financial", title: "복지포인트", description: "연 80만원", value: 800000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 800000 },
     ],
     culture: {
       score: 7.2,
@@ -85,7 +85,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "주택자금 지원", description: "임직원 전세·주택 대출 금리 우대", value: 1000000 },
-      { category: "financial", title: "복지포인트", description: "연 70만원", value: 700000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 700000 },
     ],
     culture: {
       score: 7.0,
@@ -118,7 +118,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "증권 거래 수수료 면제", description: "임직원 주식·채권 거래 수수료 무료", value: 500000 },
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.4,
@@ -149,7 +149,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "iM금융 계열사 우대", description: "은행 예금·대출 우대 금리 연계", value: 800000 },
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
     ],
     culture: {
       score: 7.2,
@@ -179,7 +179,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
       remoteWork: { policy: "office", description: "여의도 본사 중심, 딜 기간 집중 근무" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.5,
@@ -210,7 +210,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     },
     benefits: [
       { category: "financial", title: "임직원 거래 혜택", description: "주식·펀드 거래 수수료 우대", value: 400000 },
-      { category: "financial", title: "복지포인트", description: "연 70만원", value: 700000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 700000 },
     ],
     culture: {
       score: 7.0,
@@ -365,7 +365,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     },
     benefits: [
       { category: "growth", title: "전문 자격증 지원", description: "CFA·FRM·공인회계사 응시료·학원비 지원", value: 2000000 },
-      { category: "financial", title: "복지포인트", description: "연 90만원", value: 900000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 900000 },
     ],
     culture: {
       score: 8.0,

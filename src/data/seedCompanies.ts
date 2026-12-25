@@ -467,7 +467,7 @@ export const seedCompanies: CompanyProfile[] = [
  // 지금 받는 복지가 아니므로 value 0(연 가치 줄 숨김) — N2-data-07 3번, 운영자 승인 2026-11-18. 패키지 문구 2021~23년은
  // 2024년 지급 보도와 어긋나 쓰지 않고, 종전보다 좁은 문구로 바꿨다.
  { category: "financial", title: "스톡그랜트", description: "자사주 지급, 2025년 종료", value: 0 },
- { category: "lifestyle", title: "커넥티드 워크", description: "원격 근무 지원금 (월 15만원)", value: 1800000 },
+ { category: "lifestyle", title: "커넥티드 워크", description: "원격 근무 지원금", value: 1800000 },
  ],
  lastUpdated: "2026-12-25",
  },
@@ -566,7 +566,7 @@ export const seedCompanies: CompanyProfile[] = [
  remoteWork: { policy: "hybrid", description: "주 1~2회 재택 (직군별 상이)" },
  },
  benefits: [
- { category: "lifestyle", title: "쿠팡캐시", description: "연 100만원 상당 지급", value: 1000000 },
+ { category: "lifestyle", title: "쿠팡캐시", description: "쿠팡캐시 지급", value: 1000000 },
  { category: "financial", title: "단체상해보험", description: "본인 및 가족 의료비 지원", value: 1000000 },
  ],
  culture: {
@@ -603,7 +603,7 @@ export const seedCompanies: CompanyProfile[] = [
  benefits: [
  { category: "lifestyle", title: "식대/간식 무제한", description: "법인카드 식대 전액 지원", value: 6000000 },
  { category: "financial", title: "주택자금 대출", description: "1억 무이자 대출", value: 5000000 },
- { category: "lifestyle", title: "통신비 지원", description: "월 10만원 지원", value: 1200000 },
+ { category: "lifestyle", title: "통신비 지원", description: "매달 통신비 지원", value: 1200000 },
  ],
  culture: {
  score: 8.2,

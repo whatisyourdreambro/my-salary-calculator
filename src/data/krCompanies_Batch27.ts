@@ -280,7 +280,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "딜·소송 일정 연동" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
     ],
     culture: {
       score: 7.8,
@@ -310,7 +310,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "소송·딜 중심 근무" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.7,
@@ -340,7 +340,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "세무·소송 일정 기반" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
     ],
     culture: {
       score: 7.8,
@@ -370,7 +370,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "클라이언트 현장+재택 혼합" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 130만원", value: 1300000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1300000 },
       { category: "lifestyle", title: "교육 지원", description: "클라우드·AI 자격증 취득 비용 전액 지원", value: 1000000 },
     ],
     culture: {
@@ -401,7 +401,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "콘텐츠 제작팀 주 2일 재택" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1000000 },
       { category: "lifestyle", title: "교육 강의 무료", description: "메가스터디 전 강의 임직원 무료", value: 500000 },
     ],
     culture: {
@@ -432,7 +432,7 @@ export const krCompanies_Batch27: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", description: "방송 제작 특성상 부서별 상이" },
     },
     benefits: [
-      { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
+      { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1100000 },
       { category: "lifestyle", title: "EBS 콘텐츠 무료", description: "EBS 전 강의·콘텐츠 임직원 무료", value: 300000 },
     ],
     culture: {

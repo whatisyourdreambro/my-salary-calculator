@@ -7,6 +7,7 @@
 // layout이 아니라 각 페이지가 주입 — 2026-08-07)
 
 import { getPublicPay } from "@/data/publicPay";
+import { companySalaryTableRow } from "@/data/publicEntryPay";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
@@ -34,8 +35,8 @@ export default function SalaryDBPage() {
  // 카드 배지 보정(금융기관·빅4 등) — 회사 상세 배지와 같은 말. 보정이 없는 회사는 키도 없다
  ...(displayTierBadge(c) ? { badge: displayTierBadge(c)! } : {}),
  logo: c.logo,
- // 신입 영끌(기본급+평균 인센티브) — 상세·랭킹 페이지와 동일 정렬 기준
- entryTotal: c.salary.entry.base + (c.salary.entry.incentive.avgAmount || 0),
+ // 신입 영끌(기본급+평균 인센티브). 알리오 초임이 있는 공공기관은 회사 쪽 표의 첫 줄과 같은 공시 초임이다(2026-12-25)
+ entryTotal: companySalaryTableRow(c, "entry").total,
  // 글로벌 본사 기업 — 정렬 시 국내 기업 뒤로 (순위성 노출 방지, 2026-08 점검)
  isGlobal: c.isGlobal ?? false,
  seniorTotal: c.salary.senior.base + (c.salary.senior.incentive.avgAmount || 0),
@@ -58,7 +59,7 @@ export default function SalaryDBPage() {
  .map((c) => ({
  id: c.id,
  nameKo: c.name.ko,
- entryTotal: c.salary.entry.base + (c.salary.entry.incentive.avgAmount || 0),
+ entryTotal: companySalaryTableRow(c, "entry").total,
  }))
  .sort((a, b) => b.entryTotal - a.entryTotal)
  .slice(0, 30)

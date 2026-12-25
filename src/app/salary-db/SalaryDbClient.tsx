@@ -324,7 +324,7 @@ export default function SalaryDbClient({
  {/* 가장 좁은 휴대폰과 3열이 막 시작되는 폭에서는 "1억 8,000만~2억 8,000만원"이 두 줄로 접혀 아래 광고가 최대 492px 내려갔다 — 그 폭만 글자를 줄인다(전 폭 실측) */}
  <div className="flex justify-between items-center text-sm max-[359px]:text-xs lg:max-xl:text-[13px]">
  <span className="text-muted-foreground flex items-center gap-1">
- <CardIcon name="users" className="w-4 h-4" />{company.official ? " 초임 → 시니어" : " 신입 → 시니어"}
+ <CardIcon name="users" className="w-4 h-4" />{company.official ? " 초임 → 시니어" : " 신입 → 시니어 총액"}
  </span>
  <span className="font-bold text-foreground tabular-nums">
  {formatManwonShortRange(company.official?.entry ?? company.entryTotal / 10000, company.seniorTotal / 10000)}
