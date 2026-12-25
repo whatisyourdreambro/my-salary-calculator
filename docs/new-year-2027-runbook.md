@@ -7,6 +7,13 @@
 2027년이 되면 월급에서 떼는 돈이 바뀝니다. 사이트의 모든 계산기를 2027년 기준으로 한 번에 바꾸는 게시입니다.
 1월 1일 전에 게시하면 틀린 금액이 나가므로, 꼭 **2027년 1월 1일 오전 9시가 지난 뒤**에 합니다.
 
+## 1월 1일 전에 정해 주실 것 하나
+
+세금 가이드 묶음(파일 `src/lib/guides/tax-deepdive.ts`, 부동산 양도세·4대보험료 줄이기·연말정산 글 등)에는 2026년 요율과 '국회 통과 전'이라는 옛 설명이 남아 있습니다.
+고칠 글은 준비돼 있지만 운영자 답을 기다리는 중이라 넣지 않았습니다.
+**이 답이 없으면 자동 점검이 여기서 멈춰 1월 1일에 게시할 수 없습니다.** Claude 에게 "세금 가이드 묶음 고쳐도 돼" 또는 "고치지 마"라고 말해 주세요.
+"고치지 마"라면 자동 점검을 어떻게 할지 Claude 와 함께 정해야 합니다.
+
 ## 하루 순서
 
 | 때 | 누가 | 할 일 |
@@ -14,6 +21,7 @@
 | 1월 1일 아침 | 운영자나 Claude | 아래 1번: 고용보험 요율이 바뀌었는지 확인 |
 | 오전 9시 뒤 | Claude | 맞는 판을 올리고 자동 점검을 시작 (약 40분) |
 | 자동 점검이 초록이 된 뒤 | 운영자 | 아래 3번: 게시 버튼 |
+| 자동 점검이 빨간색이면 | Claude | 까닭을 고치고 다시 점검합니다. 운영자는 버튼을 누르지 않고 기다립니다 |
 | 7~20분 뒤 | Claude | 새 화면이 나갔는지 확인하고 알림 |
 
 1월 1일에 못 하면 1월 2일에 해도 됩니다. 그때는 Claude 에게 "2일에 게시할게"라고 말해 주세요. 쪽에 적힌 날짜를 2일로 바꿔야 합니다.
@@ -90,12 +98,13 @@ Claude 가 12월 26일 판의 내용으로 새 판을 만들고, 자동 점검(�
 
 ## Claude 가 볼 것
 
-- 기본 판은 가지 `claude/y27-p2` 다. 1.0% 판은 그 끝에 커밋 하나를 더한 가지 `claude/y27-p2-ei10-v2` 다. 두 판의 차이는 그 커밋 하나뿐이다.
+- 기본 판은 가지 `claude/y27-p2` 다. 1.0% 판은 그 끝에 커밋 하나를 더한 가지 `claude/y27-p2-ei10-v3` 다. 두 판의 차이는 그 커밋 하나뿐이다.
 - 1.0% 판을 쓸 때는 `src/lib/taxConstants2027.ts` 주석에 대통령령 번호와 공포일을 적고, `npx tsx scripts/trend-publish/gate.ts --self-test` 의 고정 사례도 확인한다.
-- 0.9% 판을 쓸 때는 '2026년 12월 25일까지 공포되지 않았습니다'라고 적은 곳(`/social-insurance-rates-2027`, `/social-insurance-rates-2026`, `/minimum-wage-2027`)이 여전히 맞는지 그날 다시 확인한다.
+- 0.9% 판을 쓸 때는 고용보험 인상안이 '공포 전'이라고 적은 곳(`/social-insurance-rates-2027`, `/social-insurance-rates-2026`, `/minimum-wage-2027`, `/table/2027/*` 위쪽 안내)이 여전히 맞는지 그날 다시 확인한다.
+- 산재보험료율 고시(보통 12월 말)도 그날 고용노동부에서 본다. 나왔으면 `/social-insurance-rates-2027` 산재 칸과 자주 묻는 질문에 고시 번호와 평균 요율을 적는다. 지금 글은 '고용노동부 고시 확인'이라고만 적었다.
 - 날짜는 모두 2027-01-01 이다. 다른 날 게시하면 함께 바꾼다: `src/app/sitemap.ts` 의 `/`, `/about`, `SALARY_METHOD_REVIEW_DATE`, `BONUS_ENGINE_REVIEW_DATE` · `src/config/siteDates.ts` `TAX_TABLE_EFFECTIVE_DATE` · `src/config/pageContentRevisions.ts` `RATE_SWITCH_DATE` · `src/lib/guideReview20270101.ts` · 쪽에 적힌 수정일(`git grep -n 2027-01-01 -- src/app src/lib/guides`) · `scripts/sitemap-content-reviews.json`. 그 뒤 `npm run verify:sitemap`.
 - `TAX_TABLE_EFFECTIVE_DATE` 는 한국 시각 09:00 으로 읽힌다. 자동 점검(CI)은 그날 09:00 뒤에 시작한다.
-- `npm run verify:tax` 는 `src/lib/guides/tax-deepdive.ts` 의 2026년 요율 문장 때문에 멈춘다. 이 파일은 운영자 답을 기다리는 중이라 고치지 않았다. 답이 없으면 CI 도 같은 곳에서 멈추므로, 게시 전에 먼저 정해야 한다.
+- `npm run verify:tax` 는 `src/lib/guides/tax-deepdive.ts` 의 2026년 요율 문장 때문에 멈춘다(CI 도 같은 곳에서 멈춘다). 맨 위 '1월 1일 전에 정해 주실 것'의 답을 받은 뒤에만 고친다.
 - 같은 날 고용보험법 시행령(lsId=002249)도 본다. 실업급여 상한이 바뀌었으면 `/unemployment-benefit`, `/calc/unemployment-benefit`, 용어 사전 두 개, Q&A 두 개, 가이드 두 편을 고친다.
 - 두 가지 모두 12월 26일 게시본이 확정된 뒤 `claude/y27-1225` 를 한 번 더 합쳐야 한다. 합친 뒤에는 검토 장부, 보강 글 고정값, 전체 시험, 1월 시계 빌드를 다시 한다.
 - 1월 1일이 지나 다시 볼 회사 소식: HD현대중공업 2026년분 성과급(12월 31일 지급 보도), 한국전력 12월 지급분. 지금 글은 보도 날짜를 밝혀 적어 틀린 말은 아니다.
