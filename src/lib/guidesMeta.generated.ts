@@ -70,7 +70,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 85000,
   "lang": "ko",
-  "contentChars": 5027
+  "contentChars": 5022
  },
  {
   "slug": "severance-pay-guide",
@@ -189,7 +189,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 200000,
   "lang": "ko",
-  "contentChars": 5430
+  "contentChars": 5450
  },
  {
   "slug": "comprehensive-income-tax",
@@ -254,7 +254,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 60000,
   "lang": "ko",
-  "contentChars": 5026
+  "contentChars": 5027
  },
  {
   "slug": "cash-receipt-guide",
@@ -2311,7 +2311,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3028
+  "contentChars": 3031
  },
  {
   "slug": "etf-beginner",
@@ -5297,7 +5297,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4037
+  "contentChars": 4026
  },
  {
   "slug": "hl-mando-salary-2026",
@@ -5593,6 +5593,6 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 12008
+  "contentChars": 11995
  }
 ];

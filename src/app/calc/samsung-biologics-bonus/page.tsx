@@ -32,7 +32,7 @@ const PAGE_PATH = "/calc/samsung-biologics-bonus";
 const PAGE_TITLE = "삼성바이오로직스 성과급 계산기 2026";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
-  "삼성바이오로직스 성과급 계산기. OPI(2024·2025 실적분 2년 연속 연봉의 50% 상한) + TAI(월 기본급 최대 100% × 연 2회) 합산. 본인 연봉만 입력하면 세전·세후 실수령액이 즉시 계산됩니다.";
+  "삼성바이오로직스 성과급 계산기. OPI(2023~2025년 실적분 3년 연속 연봉의 50% 상한) + TAI(월 기본급 최대 100% × 연 2회) 합산. 본인 연봉만 입력하면 세전·세후 실수령액이 즉시 계산됩니다.";
 
 const FAQ_ITEMS = [
   {
@@ -122,19 +122,19 @@ export default function SamsungBiologicsBonusPage() {
           <header className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <FlaskConical className="w-3.5 h-3.5" />
-              OPI 2년 연속 연봉 50% 상한 + TAI 상반기 100%
+              OPI 연봉 50% 상한 + TAI 상반기 100%
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
               삼성바이오로직스 성과급 계산기 2026
             </h1>
             {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
-              삼성 계열 공통 OPI + TAI 구조. OPI는 2024·2025 실적분 2년 연속 연봉의 50%(상한) — 본인 연봉만 입력하면 세전·세후 실수령액이 즉시 계산됩니다.
+              삼성 계열 공통 OPI + TAI 구조. OPI는 2024·2025 실적분 연속 연봉의 50%(상한) — 본인 연봉만 입력하면 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <SamsungBiologicsBonusClient />
@@ -158,7 +158,7 @@ export default function SamsungBiologicsBonusPage() {
                 <ul className="space-y-1 text-sm leading-relaxed">
                   <li>• 직전년도 초과이익의 <strong>20% 한도</strong> 재원</li>
                   <li>• <strong>연봉의 최대 50%</strong>, 매년 1월 지급</li>
-                  <li>• 2024·2025 실적분 <strong>2년 연속 상한 50%</strong> 도달</li>
+                  <li>• 2024·2025 실적분 <strong>연속 상한 50%</strong> 도달</li>
                 </ul>
               </article>
               <article className="rounded-xl border border-canvas-deep p-5 bg-canvas/30">
@@ -241,7 +241,7 @@ export default function SamsungBiologicsBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   아시아경제·산경투데이·컨슈머타임스·한국경제·데일리안·뉴데일리경제
                   공개 보도 기반 추정. 향후 연도 지급률은

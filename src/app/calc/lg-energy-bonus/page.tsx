@@ -129,7 +129,7 @@ export default function LgEnergyBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <LgEnergyBonusClient />
@@ -207,7 +207,7 @@ export default function LgEnergyBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   본 계산기는 공개 보도(뉴스웨이·디일렉·다올투자증권) + 분기 실적
                   기반 추정 모델로, 회사 공식 자료가 아닙니다. 실제 지급은

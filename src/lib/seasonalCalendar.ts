@@ -171,7 +171,7 @@ export const SEASONAL_CALENDAR: SeasonalContent[] = [
   {
     month: [11, 12, 1],
     title: "2027 연말정산(2026년 귀속) 총정리",
-    subtitle: "일정·계산기·단계별 로드맵 — 13월의 월급 극대화하는 점검 항목 한눈에",
+    subtitle: "일정·계산기·단계별 로드맵 — 점검 항목 한눈에",
     href: "/year-end-tax-2027",
     cta: "연말정산 허브 보기",
     deadline: { month: 12, day: 31 },

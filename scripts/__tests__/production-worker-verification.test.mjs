@@ -87,6 +87,9 @@ test('AST requires a live guard connected to the loader module', () => {
   assert.throws(() => inspect(chunk(`/* ${guard} */ function can(){return false;}`)), /no executable/);
   assert.throws(() => inspect(chunk(guard, 99)), /not connected/);
   assert.throws(() => inspect('const decoy=' + JSON.stringify(chunk()) + ';'), /no executable/);
+  assert.throws(() => inspect(chunk(guard.replace('return false;}}', 'return true;}}'))), /no executable/, 'an error must not allow ads');
+  assert.throws(() => inspect(chunk().replace('U4:()=>can', 'U4:()=>other')), /no executable/, 'the checked function must be the exported one');
+  assert.throws(() => inspect(chunk().replace("function install(){if(!a.U4())return false;", 'function install(){')), /not connected/, 'both loaders need the guard');
   assert.throws(() => inspect(chunk(guard.replace('return context({', 'return false&&context({'))), /no executable/);
 });
 test('the called context policy must retain every required predicate and truth value', () => {
@@ -149,6 +152,16 @@ for (const [label, mutate, expected] of [
   ['QA-only CSP', f => f.write('.next/routes-manifest.json', json({ headers: [{ headers: [{ key: 'Content-Security-Policy', value: "default-src 'self'; frame-src 'none'" }] }] })), /CSP is absent/],
   ['wrong Worker', f => { const value = f.read('wrangler.jsonc'); value.name = 'preview'; f.write('wrangler.jsonc', json(value)); }, /Worker identity/],
   ['wrong assets root', f => { const value = f.read('wrangler.jsonc'); value.assets.directory = '.open-next-qa/.open-next/assets'; f.write('wrangler.jsonc', json(value)); }, /entry\/assets/],
+  ['workers.dev address', f => { const value = f.read('wrangler.jsonc'); value.workers_dev = true; f.write('wrangler.jsonc', json(value)); }, /preview or environment-specific/],
+  ['preview addresses', f => { const value = f.read('wrangler.jsonc'); value.preview_urls = true; f.write('wrangler.jsonc', json(value)); }, /preview or environment-specific/],
+  ['named environments', f => { const value = f.read('wrangler.jsonc'); value.env = { staging: {} }; f.write('wrangler.jsonc', json(value)); }, /preview or environment-specific/],
+  ['ads switched off in the Worker config', f => { const value = f.read('wrangler.jsonc'); value.vars = { NEXT_PUBLIC_ADS_DISABLED: 1 }; f.write('wrangler.jsonc', json(value)); }, /QA variable in deployment config/],
+  ['ads switched off in the Next build', f => { const value = f.read('.next/required-server-files.json'); value.config.env.NEXT_PUBLIC_ADS_DISABLED = '1'; f.write('.next/required-server-files.json', json(value)); }, /QA env in Next artifact/],
+  ['a build that skipped the type check', f => { const value = f.read('.next/required-server-files.json'); value.config.typescript.ignoreBuildErrors = true; f.write('.next/required-server-files.json', json(value)); }, /build validation was disabled/],
+  ['a build that skipped lint', f => { const value = f.read('.next/required-server-files.json'); value.config.eslint.ignoreDuringBuilds = true; f.write('.next/required-server-files.json', json(value)); }, /build validation was disabled/],
+  ['an entry without the request size limit', f => f.write('cloudflare/worker-entry.mjs', `import generated from '../.open-next/worker.js'; import {withRequestBodyLimits} from './request-body-limit.mjs'; export * from '../.open-next/worker.js'; export default generated;`), /guard is not applied/],
+  ['an entry that drops the generated exports', f => f.write('cloudflare/worker-entry.mjs', `import generated from '../.open-next/worker.js'; import {withRequestBodyLimits} from './request-body-limit.mjs'; export default withRequestBodyLimits(generated);`), /named exports are not preserved/],
+  ['a Worker without the server handler', f => f.write('.open-next/worker.js', 'export default {async fetch(){return new Response()}};'), /not linked to the server handler/],
   ['attached canonical routes', f => { const value = f.read('wrangler.jsonc'); value.routes = [{ pattern: 'www.moneysalary.com/*', zone_name: 'moneysalary.com' }]; f.write('wrangler.jsonc', json(value)); }, /routes must stay detached/],
   ['different build ID', f => f.write('.open-next/assets/BUILD_ID', 'other'), /BUILD_ID mismatch/],
   ['changed deployed JS', f => f.write('.open-next/assets/_next/static/chunks/app/layout.js', chunk() + '\n// drift'), /client chunk differs/],

@@ -140,7 +140,7 @@ export default function KiaBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <KiaBonusClient />
@@ -172,7 +172,7 @@ export default function KiaBonusPage() {
                 <ul className="space-y-1 text-sm leading-relaxed">
                   <li>• 기본급 월 10만원 인상 (호봉승급 포함)</li>
                   <li>• 경영성과금 <strong>350% + 700만원</strong></li>
-                  <li>• 생산판매 격려금 <strong>100% + 400만원</strong></li>
+                  <li>• 생산판매 격려금 <strong>100% + 380만원</strong></li>
                   <li>• World Car 격려금 <strong>500만원</strong></li>
                   <li>• 무상주 <strong>53주</strong></li>
                   <li>• 전통시장 상품권 <strong>20만원</strong></li>
@@ -212,7 +212,7 @@ export default function KiaBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   2026 임단협 타결안(8/28 가결)·2025 합의안 공개 보도 기반 추정.
                   실제 지급은 직군·근속·평가에 따라 차이 가능, 지급 시기·세부 배분은 회사 공지 확인.

@@ -134,7 +134,7 @@ export default function SamsungSdiBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <SamsungSdiBonusClient />
@@ -189,9 +189,10 @@ export default function SamsungSdiBonusPage() {
                     <td className="py-2">연봉의 28%</td>
                   </tr>
                   <tr>
-                    <td className="py-2 pr-4">2025년 (2024 실적 · 캐즘)</td>
+                    {/* 두 해를 한 줄에 — 줄을 더하면 아래 광고가 내려간다. 2026년 1월 지급분은 전 사업부 0% (뉴스핌·CEO스코어데일리 2026-01-28) */}
+                    <td className="py-2 pr-4">2025·2026년 초 (캐즘)</td>
                     <td className="py-2 pr-4">0%</td>
-                    <td className="py-2 pr-4">3~5%</td>
+                    <td className="py-2 pr-4">3~5%, 0%</td>
                     <td className="py-2">0%</td>
                   </tr>
                 </tbody>
@@ -229,7 +230,7 @@ export default function SamsungSdiBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   CEOSCOREDAILY·파이낸셜포스트·전자신문 보도 + 분기 실적 기반 추정.
                   실제 지급은 사업부·평가·근속에 따라 차이 가능.

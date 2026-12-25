@@ -48,8 +48,8 @@ export default function CompanyInsights({ company }: CompanyInsightsProps) {
  <p
  className={`text-xs font-bold ${
  entryTotal > benchmark.averageEntry
- ? "text-green-600"
- : "text-red-500"
+ ? "text-green-700"
+ : "text-red-600"
  }`}
  >
  {koName}: {formatSalaryKorean(entryTotal)} (

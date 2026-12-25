@@ -62,7 +62,7 @@ const SPLIT_PINS: Record<string, SplitPin> = {
   "sk-hynix-ps-cash-vs-stock-scenarios-2026": { segs: 3, splitH2: [3, 5], side: "over", readingMinutes: 12 }, // 2026-12-25 본문이 짧아짐(아래 두 편도)
   "samsung-bonus-treasury-stock-15-trillion-2026": { segs: 3, splitH2: [3, 6], side: "over", readingMinutes: 12 },
   "samsung-vs-sk-hynix-stock-bonus-2026": { segs: 3, splitH2: [3, 6], side: "over", readingMinutes: 14 },
-  "samsung-special-bonus-q3-preview-2027": { segs: 3, splitH2: [2, 5], side: "over", readingMinutes: 13 },
+  "samsung-special-bonus-q3-preview-2027": { segs: 3, splitH2: [2, 5], side: "over", readingMinutes: 12 },
   "sk-hynix-wage-2026": { segs: 3, splitH2: [1, 3], side: "over", readingMinutes: 6 },
   "semiconductor-performance-bonus-tax": { segs: 3, splitH2: [1, 3], side: "over", readingMinutes: 7 },
   "samsung-employee-rsu-stock": { segs: 3, splitH2: [1, 3], side: "over", readingMinutes: 5 },

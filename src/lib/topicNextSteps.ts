@@ -49,6 +49,9 @@ const destinations: Record<string, Omit<TopicLink, 'href'>> = {
   // 2026-11-15 SEASONA(감사 app-tools-fun ideas[3]) — 일반 성과급 세금 계산기에서 회사별 계산기로.
   '/calc/samsung-bonus': { title: '삼성전자 성과급 계산기', description: 'OPI·TAI 지급률을 넣어 삼성전자 성과급의 세전·세후 예상액을 계산하세요.' },
   '/calc/sk-hynix-bonus': { title: 'SK하이닉스 성과급 계산기', description: '영업이익과 연봉을 넣어 PS·PI 성과급의 세전·세후 예상액을 계산하세요.' },
+  // 2026-12-25 — 퇴직금 계산을 마친 사람이 이어 볼 글 두 편.
+  '/retirement-pension-2026': { title: '퇴직연금 DB·DC·IRP 비교', description: '회사 제도별로 퇴직금이 어떻게 쌓이고 받을 때 무엇이 다른지 확인하세요.' },
+  '/guides/severance-pay-guide': { title: '퇴직금·퇴직연금 받는 순서', description: '퇴직금 계산법과 IRP로 옮기는 절차, 세금을 미루는 방법을 정리했습니다.' },
 };
 
 // 회사 성과급 계산기 공통 다음 단계 (2026-12-25 REV-10) — 회사 연봉·같은 업종 성과급은 BonusNextLinks 가 이미 링크하므로 겹치지 않는 곳만.
@@ -111,7 +114,7 @@ export const TOPIC_NEXT_STEPS: Record<string, readonly string[]> = {
   // 2026-11-15 SEASONA(감사 app-tools-fun ideas[3]): tools/layout 의 HomeTopAd 뒤 상자 — 회사별 성과급 계산기로. 상한 4장이라
   // 상위 허브 /tools/finance 카드는 뺐다(같은 허브는 다른 도구 행 3곳(복리·퇴직금·퍼센트)이 계속 링크한다).
   '/tools/finance/bonus': ['/calc/bonus-calculators', '/calc/samsung-bonus', '/calc/sk-hynix-bonus', '/calc/bonus-home-plan'],
-  '/tools/finance/severance': ['/tools/finance', '/hub/career'],
+  '/tools/finance/severance': ['/retirement-pension-2026', '/guides/severance-pay-guide', '/tools/finance', '/hub/career'],
   '/tools/life/dutch-pay': ['/tools/life', '/tips'],
   '/tools/life/fuel-cost': ['/tools/life', '/tips'],
   '/tools/life/subscription': ['/tools/life', '/money-check'],

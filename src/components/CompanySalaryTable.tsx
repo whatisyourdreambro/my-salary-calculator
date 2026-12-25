@@ -171,7 +171,7 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
                     )}
                   </td>
                 )}
-                <td className="px-2 py-3.5 text-right text-rose-500 tabular-nums sm:px-4">
+                <td className="px-2 py-3.5 text-right text-rose-600 tabular-nums sm:px-4">
                   -{fmt(row.totalDeduction)}원
                 </td>
                 <td className="px-2 py-3.5 text-right font-bold text-muted-blue dark:text-canvas-300 tabular-nums sm:px-4">

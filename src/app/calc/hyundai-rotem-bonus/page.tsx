@@ -73,7 +73,7 @@ const FAQ_ITEMS = [
   {
     question: "현대차·기아 성과급과 비교하면 어떤가요?",
     answer:
-      "2025년 기준 현대차는 성과금 450% + 정액 1,580만원 + 무상주 30주, 기아는 450% + 1,600만원 + 무상주 53주였습니다. 현대로템은 450% + 1,620만원으로 정액 부분은 그룹 완성차 2사보다 오히려 많지만 무상주가 없다는 차이가 있습니다. 정률 450%는 그룹 관행에 맞춰진 수치입니다.",
+      "2025년 기준 현대차는 성과금 450% + 정액 1,580만원 + 무상주 30주, 기아는 450% + 1,580만원 + 무상주 53주였습니다. 현대로템은 450% + 1,620만원으로 정액 부분은 그룹 완성차 2사보다 오히려 많지만 무상주가 없다는 차이가 있습니다. 정률 450%는 그룹 관행에 맞춰진 수치입니다.",
   },
   {
     question: "성과금 세금은 어떻게 계산되나요?",
@@ -144,7 +144,7 @@ export default function HyundaiRotemBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           {/* 안내 상자 — 2026 임단협 결과 미확인(2026-12-25 기준). 결과가 보도되면 이 블록을 그 값으로 교체 */}
@@ -240,7 +240,7 @@ export default function HyundaiRotemBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   2025년 임단협 타결 보도 기반 추정 모델이며 회사 공식 자료가
                   아닙니다. 실제 지급은 직군·근속·기본급 정의에 따라 차이가 날 수

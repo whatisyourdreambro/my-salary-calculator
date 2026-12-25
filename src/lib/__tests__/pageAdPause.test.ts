@@ -11,10 +11,12 @@ function runtime(initial: string | null = null) {
   let callback = () => {};
   const disconnect = vi.fn();
   const queue: unknown[] & { pauseAdRequests?: number } = [];
+  const observed: unknown[][] = [];
   const win: { adsbygoogle?: unknown } = { adsbygoogle: queue };
   vi.stubGlobal("window", win);
+  const documentElement = {};
   vi.stubGlobal("document", {
-    documentElement: {},
+    documentElement,
     querySelector: (selector: string) => {
       expect(selector).not.toContain("main[");
       expect(selector).toContain('[data-page-state="error"]');
@@ -23,12 +25,12 @@ function runtime(initial: string | null = null) {
   });
   vi.stubGlobal("MutationObserver", class {
     constructor(refresh: () => void) { callback = refresh; }
-    observe() {}
+    observe(...args: unknown[]) { observed.push(args); }
     disconnect = disconnect;
   });
   const cleanup = observePageAdPause();
   return {
-    queue, disconnect, cleanup,
+    queue, disconnect, cleanup, observed, documentElement,
     change(next: string | null) { marker = next; callback(); },
     /** adsbygoogle.js 로드 후처럼 pauseAdRequests 가 쓰기 전용(setter)인 SDK 객체로 교체하고 쓰기 기록을 돌려준다. */
     loadSdk() {
@@ -50,6 +52,14 @@ describe("page state advertising pause", () => {
     const app = runtime();
     app.change("error"); expect(app.queue.pauseAdRequests).toBe(1);
     app.change(null); expect(app.queue.pauseAdRequests).toBe(0); app.cleanup();
+  });
+  // 위 시험들은 콜백을 직접 부른다 — 실제 화면에서 콜백이 불리려면 문서 전체의 요소 교체와 표시 변경을 지켜봐야 한다.
+  it("watches the whole document for replaced elements and for the page-state marker", () => {
+    const app = runtime();
+    expect(app.observed).toHaveLength(1);
+    expect(app.observed[0][0]).toBe(app.documentElement);
+    expect(app.observed[0][1]).toEqual({ childList: true, subtree: true, attributes: true, attributeFilter: ["data-page-state"] });
+    app.cleanup();
   });
   it("never resumes a QA or ineligible document when an error is cleared", () => {
     eligibility.allowed = false;

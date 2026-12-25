@@ -139,7 +139,7 @@ export default function HanwhaAerospaceBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <HanwhaAerospaceBonusClient />
@@ -259,7 +259,7 @@ export default function HanwhaAerospaceBonusPage() {
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
                 <strong className="block mb-1 text-amber-900">
-                  ⚠️ 추정 시뮬레이터입니다
+                  추정 시뮬레이터입니다
                 </strong>
                 <span className="text-amber-800">
                   언론 보도(한국경제TV 단독·알파경제 2026-02-13, 뉴스1·파이낸셜뉴스

@@ -568,7 +568,7 @@ export default function SamsungBonusClient() {
                   <li>
                     메모리 <strong>1.0</strong> · 공통 <strong>0.55</strong> ·
                     파운드리·LSI <strong>0.05</strong> → 350조 입력 시 약
-                    858/579/269% (사이트 추정값)
+                    859/579/269% (사이트 추정값)
                   </li>
                   <li>
                     보도된 합의는 <strong>1.0 / 0.7 / 0.0</strong> — 위 값으로 직접

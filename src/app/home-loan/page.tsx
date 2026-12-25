@@ -196,7 +196,7 @@ const CHECKLIST = [
 
 export default function HomeLoanPage() {
   return (
-    <main className="w-full max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 pt-24">
+    <main className="w-full max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 pt-24 sm:pt-[86px] lg:pt-[94px]">
       <JsonLd
         data={[
           breadcrumbLd([
@@ -220,8 +220,10 @@ export default function HomeLoanPage() {
         ]}
       />
 
-      <header className="text-center mb-10">
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-5 bg-electric-10 text-electric border border-electric-30">
+      {/* sm 이상에서는 sm:p-6·lg:p-8 이 pt-24 를 덮어 맨 위 배지가 고정 머리글 뒤에 숨고 제목이 머리글에 붙었다.
+          안 보이던 배지(55px)를 빼고 그만큼 제목을 내렸다 — 계산기·광고 위치는 그대로다(2026-12-25). */}
+      <header className="text-center mb-10 sm:mb-8">
+        <div className="inline-flex sm:hidden items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-5 bg-electric-10 text-electric border border-electric-30">
           <Home size={12} aria-hidden /> 입력한 대출금리로 상환액 비교 · 2026
         </div>
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-navy mb-4">
@@ -263,10 +265,10 @@ export default function HomeLoanPage() {
       {/* 최신 발표와 사용자가 입력할 대출금리를 구분 */}
       <section className="mt-12 mb-12">
         <h2 className="text-2xl font-black text-navy mb-5 flex items-center gap-2">
-          <TrendingUp className="w-6 h-6 text-electric" aria-hidden />
+          <TrendingUp className="hidden sm:block w-6 h-6 text-electric" aria-hidden />
           기준금리 3.25%와 내 대출금리는 어떻게 다를까요?
         </h2>
-        <div className="rounded-2xl bg-white border border-canvas-200 p-6">
+        <div className="rounded-2xl bg-white border border-canvas-200 p-4 sm:p-6">
           <p className="text-sm text-muted-blue leading-relaxed mb-4">
             한국은행은 2026년 11월 26일 기준금리를 연{" "}
             <strong className="text-navy">3.25%로 조정</strong>했습니다.{" "}
@@ -278,8 +280,8 @@ export default function HomeLoanPage() {
             원리금균등 기준, 금리가 0.25%p 오를 때(예: 연 4.00%→4.25% 가정)의
             변화입니다.
           </p>
-          <div className="overflow-x-auto mt-4">
-            <table className="w-full text-xs sm:text-sm">
+          <div className="overflow-x-auto mt-4 -mx-2 sm:mx-0">
+            <table className="w-full text-xs sm:text-sm break-keep max-sm:[&_td]:whitespace-nowrap max-sm:[&_td]:px-1 max-sm:[&_td]:text-xs max-sm:[&_th]:px-1 max-sm:[&_th]:text-xs">
               <thead>
                 <tr className="border-b-2 border-canvas-200">
                   <th className="py-3 px-2 text-left text-navy font-bold">
@@ -458,14 +460,14 @@ export default function HomeLoanPage() {
         </p>
         <ul className="space-y-1 text-muted-blue leading-relaxed">
           <li>
-            • <strong>원리금균등</strong>: 매월 약 238.7만원 · 총 이자 약 3.59억원
+            <strong>원리금균등</strong>: 매월 약 238.7만원 · 총 이자 약 3.59억원
           </li>
           <li>
-            • <strong>원금균등</strong>: 첫 달 약 305.6만원 → 마지막 달 약 139.4만원 · 총
+            <strong>원금균등</strong>: 첫 달 약 305.6만원 → 마지막 달 약 139.4만원 · 총
             이자 약 3.01억원
           </li>
           <li>
-            • <strong>총 이자 차이 약 5,851만원</strong> · 전 기간 금리 동일, 수수료·중도상환 없음
+            <strong>총 이자 차이 약 5,851만원</strong> · 전 기간 금리 동일, 수수료·중도상환 없음
           </li>
         </ul>
         <p className="text-muted-blue leading-relaxed">
@@ -493,16 +495,16 @@ export default function HomeLoanPage() {
         </p>
         <ul className="space-y-1 text-muted-blue leading-relaxed">
           <li>
-            • <strong>상품 자격</strong>: 소득·자산·보유 주택·주택 가격 등 전체 요건을 확인하세요.
+            <strong>상품 자격</strong>: 소득·자산·보유 주택·주택 가격 등 전체 요건을 확인하세요.
           </li>
           <li>
-            • <strong>한도</strong>: 일반 은행 대출과 정책 상품의 LTV·DTI·금액 한도는 구분하세요.
+            <strong>한도</strong>: 일반 은행 대출과 정책 상품의 LTV·DTI·금액 한도는 구분하세요.
           </li>
           <li>
-            • <strong>금리</strong>: 우대 적용 가능 여부와 중복 제한, 실제 안내받은 적용 금리를 확인하세요.
+            <strong>금리</strong>: 우대 적용 가능 여부와 중복 제한, 실제 안내받은 적용 금리를 확인하세요.
           </li>
           <li>
-            • <a href="https://www.hf.go.kr/ko/sub01/sub01_01_01.do" target="_blank" rel="noopener noreferrer">한국주택금융공사 보금자리론 공식 상품 안내</a>
+            <a href="https://www.hf.go.kr/ko/sub01/sub01_01_01.do" target="_blank" rel="noopener noreferrer">한국주택금융공사 보금자리론 공식 상품 안내</a>
           </li>
         </ul>
         <p className="mt-4">

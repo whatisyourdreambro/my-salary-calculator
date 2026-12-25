@@ -139,7 +139,7 @@ export default function CelltrionBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <CelltrionBonusClient />
@@ -205,7 +205,7 @@ export default function CelltrionBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   언론 보도 기반 추정 모델이며 회사 공식 자료가 아닙니다. 보도
                   수치는 인사평가 최고 등급 상한이므로 본인 등급·기본급 연봉

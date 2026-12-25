@@ -351,7 +351,7 @@ export const hotKeywordsGuides = [
 <li><strong>대상:</strong> 만 15~34세 (군 복무 기간 차감, 최대 40세), 중소기업 취업자</li>
 <li><strong>감면율:</strong> 소득세의 90%, 연간 200만원 한도</li>
 <li><strong>신청:</strong> 취업한 중소기업에 '소득세 감면 신청서' 제출</li>
-<li><strong>중요:</strong> 이직 시 새 직장에 재신청 필수. 5년 한도는 누적 적용</li>
+<li><strong>중요:</strong> 이직 시 재신청 필수. 2027년 소득부터는 지역별 5~10년</li>
 <li><strong>놓쳤다면:</strong> 5년 내 경정청구로 소급 적용 가능</li>
 </ul>
 

@@ -139,7 +139,7 @@ export default function GsCaltexBonusPage() {
             <div className="mt-5">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
             </div>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
+            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <GsCaltexBonusClient />
@@ -228,7 +228,7 @@ export default function GsCaltexBonusPage() {
             <p className="flex items-start gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <span>
-                <strong className="block mb-1 text-amber-900">⚠️ 추정 시뮬레이터입니다</strong>
+                <strong className="block mb-1 text-amber-900">추정 시뮬레이터입니다</strong>
                 <span className="text-amber-800">
                   공개 언론 보도(SBS Biz 2026-02-22, 디지털타임스 2025-01-21 등)
                   기반 추정 모델이며 회사 공식 자료가 아닙니다. &lsquo;기본연봉&rsquo;

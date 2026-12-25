@@ -30,6 +30,7 @@ import {
   YEAR_END_CALENDAR,
   YEAR_END_NEWS,
   YEAR_END_REFORM_2027,
+  YEAR_END_MORE_GUIDES,
   YEAR_END_MORE_TOOLS,
 } from "@/data/yearEndTaxHub";
 import { CalendarDays, Newspaper, ArrowRight, Calculator, ClipboardCheck, BookOpen } from "lucide-react";
@@ -338,6 +339,16 @@ export default function YearEndTax2027HubPage() {
                 );
               })}
             </div>
+            <h3 className="mt-6 mb-2 text-base font-bold text-navy">항목별로 더 읽기</h3>
+            <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+              {YEAR_END_MORE_GUIDES.map((g) => (
+                <li key={g.href}>
+                  <Link href={g.href} className="inline-flex min-h-11 items-center text-sm leading-6 text-electric hover:underline">
+                    {g.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
 
           {/* 질문형 FAQ 3문항(환급 반영 시기·분납·간소화 개통) — 페이지 맨 끝, 마지막 광고(MultiplexAd) 아래

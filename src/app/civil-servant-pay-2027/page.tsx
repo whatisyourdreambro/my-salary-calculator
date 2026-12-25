@@ -379,7 +379,7 @@ export default function CivilServantPay2027Page() {
         {/* 전망 봉급표 */}
         <section id="civil-forecast-table" aria-labelledby="civil-forecast-table-title" className="scroll-mt-24 mb-12 p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
           <h2 id="civil-forecast-table-title" className="text-xl font-black text-navy mb-2 flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-electric" />
+            <TrendingUp className="hidden sm:block w-5 h-5 text-electric" />
             {CONFIRMED ? "2027 확정 봉급표 (9급~5급, 1~10호봉)" : `2027 예상 봉급표 (9급~5급, 1~10호봉) — 예산 인상률 ${pct}% 적용`}
           </h2>
           {CONFIRMED ? (

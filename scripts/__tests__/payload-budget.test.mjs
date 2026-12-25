@@ -157,6 +157,9 @@ test("rule 1: over budget → WARN in report mode (exit 0), FAIL only for enforc
   assert.equal(report[0].over[0].what, "htmlBr");
   assert.equal(report[0].enforced, false);
   assert.equal(report[1].over.length, 0);
+  const [rsc, unknown] = budgetVerdicts([{ page: "index", family: "home", htmlBr: 10, rscBr: BUDGETS.index.rscBr + 1 }, { page: "no-budget", family: "home", htmlBr: 1, rscBr: 1 }]);
+  assert.deepEqual(rsc.over.map((o) => o.what), ["rscBr"]);
+  assert.deepEqual(unknown.over.map((o) => o.what), ["budget"], "상한이 없는 표본은 통과가 아니라 지적한다");
   assert.equal(budgetVerdicts(rows, { enforce: { families: ["guides"], duplicateProps: false } })[0].enforced, true);
 });
 
