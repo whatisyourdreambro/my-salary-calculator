@@ -37,8 +37,8 @@ describe("신입 초봉 2026 첫 문단 — 경총 2023년 기준 대졸 정규�
     expect([..."약 2배"].length).toBeLessThan([..."1.5~2배"].length);
   });
 
-  it("광고 위 날짜는 그대로(2026-05-22) — 날짜 없는 정정", () => {
-    expect(src).toContain('<PublishedMeta publishedDate="2026-05-22" updatedDate="2026-05-22" className="mb-2" />');
-    expect(src).toContain('modifiedTime: "2026-05-22"');
+  it("쪽 날짜는 마지막 내용 정정일(2026-12-25)", () => {
+    expect(src).toContain('<PublishedMeta publishedDate="2026-05-22" updatedDate="2026-12-25" className="mb-2" />');
+    expect(src).toContain('modifiedTime: "2026-12-25"');
   });
 });

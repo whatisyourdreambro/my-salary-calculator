@@ -28,8 +28,8 @@ describe("/national-pension-estimate-2026 — 2027 보험료율 한 줄 (SEASONB
     );
   });
 
-  it("광고 위 7월 상자와 쪽 날짜는 그대로", () => {
+  it("광고 위 7월 상자는 그대로, 쪽 날짜는 마지막 내용 정정일(2026-12-25)", () => {
     expect(src).toContain("7월 급여명세서 체크");
-    expect(src).toContain('modifiedTime: "2026-07-16"');
+    expect(src).toContain('modifiedTime: "2026-12-25"');
   });
 });

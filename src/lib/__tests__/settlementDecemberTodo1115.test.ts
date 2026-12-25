@@ -3,7 +3,7 @@
 // 그 뒤에는 TopicNextSteps 뿐이다 — 표는 MultiplexAd 와 TopicNextSteps 사이에만 둔다.
 // 날짜는 발표·조문으로 확인한 것만(2026-12-25): 간소화 1/15·의료비 신고센터 1/15~17·일괄제공 동의 1/19·회사 제공 1/20·
 // 환급금 지급 법정 기한 4/9(국세청 보도자료 2026-12-16 nttSn=1356780), 연금계좌 600·900만원(소득세법 제59조의3 제1항),
-// 회사 제출·정산(소득세법 제140조 제1항·제137조 제1항). 쪽 날짜 필드(PublishedMeta 2026-10-19, 광고 위)는 건드리지 않는다.
+// 회사 제출·정산(소득세법 제140조 제1항·제137조 제1항). 쪽 날짜 필드는 이 표를 새해 일정으로 바꾼 2026-12-25 다.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement, type AnchorHTMLAttributes } from "react";
@@ -98,9 +98,9 @@ describe("/year-end-tax-settlement-2026 — 날짜순 할 일 표 (SEASONB ideas
 
   // 2026-11-18 R5 PAGES(dates-01 b): 이 표를 넣은 11/15 SEASONB 뒤 쪽 날짜 세 필드를 마지막 내용 정정일 2026-11-15
   // (617c404c6·875a585ae·54b8dc095·e2ee8787b)로 함께 옮겼다 — 이 표 커밋 자체는 날짜를 건드리지 않았다.
-  it("광고 위 쪽 날짜 필드는 마지막 내용 정정일 2026-11-15", () => {
-    expect(src).toContain('modifiedTime: "2026-11-15T00:00:00+09:00"');
-    expect(src).toContain('modifiedDate: "2026-11-15T00:00:00+09:00"');
-    expect(src).toContain('updatedDate="2026-11-15"');
+  it("광고 위 쪽 날짜 필드는 마지막 내용 정정일 2026-12-25", () => {
+    expect(src).toContain('modifiedTime: "2026-12-25T00:00:00+09:00"');
+    expect(src).toContain('modifiedDate: "2026-12-25T00:00:00+09:00"');
+    expect(src).toContain('updatedDate="2026-12-25"');
   });
 });

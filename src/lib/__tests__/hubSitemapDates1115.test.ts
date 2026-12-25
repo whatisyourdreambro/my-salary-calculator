@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
+import { isRevisedOn20261225 } from '../../config/revisedPages20261225';
 
 // N2-infra-02 (infra-b03-F01, 2026-11-15 감사): 허브 6곳의 사이트맵 lastmod 는 화면 문구를 마지막으로 바꾼
 // 운영 커밋의 날(ROUTE_OVERRIDES 행 + 콘텐츠 검토 원장)을 낸다 — 전역 기준일 7/16·DART 기준일 8/23 에 묶이지 않는다.
@@ -19,10 +20,13 @@ describe('hub sitemap dates (N2-infra-02)', () => {
     const priorities: Record<string, number> = {
       '/salary-db': 0.9, '/salary-db/ranking': 0.8, '/salary-db/listed': 0.7, '/job': 0.9, '/industry': 0.9, '/region': 0.9,
     };
+    // ROUTE_OVERRIDES 의 날짜(사람이 적는 손잡이)
     const days: Record<string, string> = {
       '/salary-db': '2026-10-16T15:00:00.000Z', '/salary-db/ranking': '2026-10-16T15:00:00.000Z', '/salary-db/listed': '2026-11-17T15:00:00.000Z',
       '/job': '2026-10-04T15:00:00.000Z', '/industry': '2026-10-04T15:00:00.000Z', '/region': '2026-10-16T15:00:00.000Z',
     };
+    // 2026-12-25 전체 점검에서 글이 달라진 허브는 사이트맵이 더 늦은 그날을 쓴다(revisedPages20261225.ts)
+    const revisedDay = '2026-12-24T15:00:00.000Z';
     const now = Date.now();
     expect(result.rows).toHaveLength(6);
     for (const row of result.rows) {
@@ -30,8 +34,8 @@ describe('hub sitemap dates (N2-infra-02)', () => {
       expect(row.overridePriority, `${row.path} override has lastModified only`).toBeNull();
       expect(row.matches, row.path).toHaveLength(1);
       const [entry] = row.matches;
-      const expected = row.path === '/salary-db/listed' && result.dartLite > row.override! ? result.dartLite : row.override;
-      expect(entry.date, row.path).toBe(expected);
+      const own = row.path === '/salary-db/listed' && result.dartLite > row.override! ? result.dartLite : row.override!;
+      expect(entry.date, row.path).toBe(isRevisedOn20261225(row.path) && revisedDay > own ? revisedDay : own);
       expect(new Date(entry.date).getTime(), row.path).toBeLessThanOrEqual(now);
       expect(entry.priority, row.path).toBe(priorities[row.path]);
     }
