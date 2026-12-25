@@ -342,23 +342,23 @@ const annuityRetirement = `
 <p class="lead">노후 자산 인출 순서가 절세 핵심. ISA → 예적금 → 연금저축·IRP → 국민연금 순서로 인출하면 세금 최소화. 연금소득세는 만 80세부터 3.3%.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 노후 인출 순서</h2>
 <ol class="space-y-2 mt-4">
-<li><strong>1순위: 비과세 자산(ISA·청년도약 만기)</strong> — 즉시 세금 0</li>
+<li><strong>1순위: 비과세 자산(ISA·청년도약 만기)</strong> — 대개 세금 0</li>
 <li><strong>2순위: 일반 펀드·예적금</strong> — 매도 시점 분산</li>
 <li><strong>3순위: IRP·연금저축 (만 55세+)</strong> — 5.5~3.3% 분할 수령</li>
-<li><strong>4순위: 국민연금 (만 65세+)</strong> — 평생 지급</li>
+<li><strong>4순위: 국민연금</strong> — 평생 지급</li>
 <li><strong>5순위: 주택연금(역모기지)</strong> — 주택 담보 평생 연금</li>
 </ol>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/national-pension-estimate-2026" class="text-primary underline">국민연금 예상수령액</a></li><li>· <a href="/tools/finance/irp" class="text-primary underline">IRP 계산기</a></li></ul></div>
 `;
 
 const reverseMortgage = `
-<p class="lead">주택연금(역모기지)은 만 55세+ 1주택자가 주택을 담보로 평생 연금 받는 제도. 사망 시 주택 처분으로 정산. 주택 공시가격 12억원 이하 + 부부 모두 가입 가능.</p>
+<p class="lead">주택연금(역모기지)은 만 55세+ 집주인이 주택을 담보로 평생 연금 받는 제도. 사망 시 주택 처분으로 정산. 주택 공시가격 12억원 이하 + 부부 모두 가입 가능.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 주택연금 조건</h2>
 <ul class="space-y-2 mt-4">
-<li>· 만 55세+ 1주택자</li>
+<li>· 만 55세+ 집주인</li>
 <li>· 주택 공시가격 12억원 이하(2023-10-12~)</li>
 <li>· 부부 모두 신청 가능 (한 명만 만 55세 이상이면 OK)</li>
-<li>· 사망 시 주택 처분 → 연금 합계 차감 후 잔액 자녀 상속</li>
+<li>· 사망 시 주택 처분 → 대출 합계 차감 후 잔액 자녀 상속</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 시뮬 — 만 70세, 시가 6억 주택</h2>
 <ul class="space-y-2 mt-4">
@@ -388,7 +388,7 @@ const lifeExpectancyPlanning = `
 <ul class="space-y-2 mt-4">
 <li>· 단순 합계: 250 × 12 × 30 = 9억</li>
 <li>· 인플레이션 3% 적용 시: 약 14억</li>
-<li>· 국민연금 월 130만원 차감: 약 6.9억</li>
+<li>· 조기연금 월 130만원 차감: 약 6.9억</li>
 <li>· 주택연금 월 50만원 추가 시: 약 5억</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 안전인출률 4%</h2>
@@ -460,7 +460,7 @@ const rentalDispute = `
 <ul class="space-y-2 mt-4">
 <li>· 대항력 — 전입신고 + 실거주</li>
 <li>· 우선변제권 — 확정일자 추가</li>
-<li>· 임대차 분쟁조정위원회 — 무료 조정</li>
+<li>· 임대차 분쟁조정위원회 — 조정</li>
 </ul>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/calc/jeonse-loan" class="text-primary underline">전세대출 계산</a></li></ul></div>
 `;
@@ -790,14 +790,14 @@ export const hotNewsDeepDive: Guide[] = [
   { slug: "gift-vs-transfer-asset-2026", title: "증여 vs 양도 — 자산별 최적 이전 방법", description: "10억 자산 이전의 전제와 세금을 비교합니다. 성인 자녀 단순 증여 예시는 2.25억(신고공제 전).", category: "부동산", tags: ["증여", "양도", "부담부증여", "자녀이전", "2026"], level: "고급", publishedDate: "2026-05-23", modifiedDate: "2026-10-03", views: 0, content: giftVsTransfer, lang: "ko" },
   { slug: "family-trust-2026", title: "가족 신탁 — 상속분쟁 예방 + 치매 대비 자산 관리", description: "본인 사후 자산 관리 의사 반영 + 상속분쟁 예방 + 치매 시 본인 보호. 수수료 연 0.5~1%.", category: "부동산", tags: ["가족신탁", "상속", "치매", "자산관리", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: familyTrust, lang: "ko" },
   { slug: "annuity-retirement-order-2026", title: "노후 자산 인출 순서 — ISA → IRP → 국민연금 → 주택연금", description: "1) ISA·청년도약 만기 비과세 → 2) 일반 펀드 → 3) IRP·연금저축 → 4) 국민연금 → 5) 주택연금. 세금 최소화.", category: "투자", tags: ["노후", "인출순서", "은퇴", "절세", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: annuityRetirement, lang: "ko" },
-  { slug: "reverse-mortgage-2026", title: "주택연금 — 만 70세 6억 주택 시 평생 월 185만원", description: "만 55세+ 1주택자 공시가 12억 이하. 부부 가입 시 평생 연금 + 사망 시 주택 처분으로 정산. 만 70세 6억 시 약 185만원/월.", category: "부동산", tags: ["주택연금", "역모기지", "노후", "1주택자", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: reverseMortgage, lang: "ko" },
+  { slug: "reverse-mortgage-2026", title: "주택연금 — 만 70세 6억 주택 시 평생 월 185만원", description: "만 55세+ 집주인 공시가 12억 이하. 부부 가입 시 평생 연금 + 사망 시 주택 처분으로 정산. 만 70세 6억 시 약 185만원/월.", category: "부동산", tags: ["주택연금", "역모기지", "노후", "1주택자", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: reverseMortgage, lang: "ko" },
   { slug: "retirement-home-strategy-2026", title: "은퇴 후 주거 4가지 전략 — 다운사이징 vs 지방 vs 시니어 vs 주택연금", description: "다운사이징 차액 4~6억, 지방 이전 8~10억, 시니어 타운 월 100~300만원, 주택연금 평생 연금.", category: "부동산", tags: ["은퇴주거", "다운사이징", "시니어타운", "노후", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: retirementHomePurchase, lang: "ko" },
   { slug: "life-expectancy-asset-2026", title: "60세 은퇴 30년 자산 — 월 250만원 시 5~9억 필요", description: "남자 84·여자 88세. 60세 은퇴 시 24~28년. 월 250만원 + 인플레 3% + 국민연금 차감 시 약 7억 필요.", category: "투자", tags: ["은퇴자산", "안전인출률", "노후준비", "FIRE", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: lifeExpectancyPlanning, lang: "ko" },
   { slug: "health-insurance-continue-after-retire-2026", title: "퇴직 후 임의계속가입 — 직장 보험료로 36개월 유지", description: "최초 지역보험료 납부기한에서 2개월이 지나기 전 신청. 보험료와 가입 조건을 비교합니다.", category: "기초", tags: ["임의계속가입", "퇴직", "건강보험", "지역가입자", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-10-03", views: 0, content: healthInsuranceContinue, lang: "ko" },
   { slug: "child-lifecycle-savings-2026", title: "자녀 0~30세 저축 로드맵 — 누적 1.5~2억 자녀 자산", description: "0세 2천 증여, 5세 펀드, 14세 청약, 19세 청년주택드림. 30년 누적 1.5~2억 자녀 자산 + 부모 자산 효율적 이전.", category: "투자", tags: ["자녀저축", "증여", "청약", "청년주택드림", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childLifecycleSavings, lang: "ko" },
   { slug: "property-downsizing-1home-2026", title: "다운사이징 1주택 비과세 — 15억 → 7억 차액 8억 노후자금", description: "강남 1주택 15억 매도(비과세 12억 + 80% 공제) → 강북 7억 매수. 차액 8억 노후 자금 + 양도세 200만원.", category: "부동산", tags: ["다운사이징", "1주택비과세", "양도세", "노후", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: propertyDownsizing, lang: "ko" },
   // 법률·실용 10편
-  { slug: "rental-dispute-protection-2026", title: "임대차 분쟁 5가지 — 보증금 반환·묵시적 갱신·차임 인상", description: "보증금은 퇴거와 동시 반환 + 5% 인상 상한 + 묵시적 갱신. 대항력·우선변제권 확보 + 분쟁조정위원회 무료.", category: "기초", tags: ["임대차", "보증금", "임차인권리", "분쟁조정", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: rentalDispute, lang: "ko" },
+  { slug: "rental-dispute-protection-2026", title: "임대차 분쟁 5가지 — 보증금 반환·묵시적 갱신·차임 인상", description: "보증금은 퇴거와 동시 반환 + 5% 인상 상한 + 묵시적 갱신. 대항력·우선변제권 확보 + 분쟁조정위원회 조정.", category: "기초", tags: ["임대차", "보증금", "임차인권리", "분쟁조정", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: rentalDispute, lang: "ko" },
   { slug: "work-contract-check-7-2026", title: "근로계약서 필수 7항목 — 미체결 시 사업주 500만원 벌금", description: "임금구성·근무시간·휴일·4대보험·시용기간·해고절차·비밀유지. 미체결 시 사업주 500만원 이하 벌금.", category: "커리어", tags: ["근로계약서", "근로기준법", "임금", "해고", "2026"], level: "중급", publishedDate: "2026-05-23",
     modifiedDate: "2026-10-03", views: 0, content: workContractCheck, lang: "ko" },
   { slug: "dismissal-procedure-2026", title: "부당해고 — 3개월 이내 노동위원회 구제신청 + 복직 + 임금", description: "정당 사유 + 30일 전 통지 필수. 부당해고 시 노동위원회 구제신청 → 복직 + 그동안 임금 보상.", category: "커리어", tags: ["해고", "부당해고", "노동위원회", "예고수당", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: dismissalProcedure, lang: "ko" },

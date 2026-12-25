@@ -2789,7 +2789,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1746
+  "contentChars": 1738
  },
  {
   "slug": "rental-income-2000man-tax-2026",
@@ -2966,7 +2966,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "rental-business-prop-tax-exclusion-2026",
   "title": "부동산 임대업 등록 종부세 합산 배제 — 다주택자 연 수백만 원 절세",
-  "description": "임대 10년 장기(6년 단기) 등록 + 임대료 5% 상한 + 공시가 6억 이하. 3주택자 종부세 318만원 → 본채만 0원으로 절감. 조정지역 신규 취득은 제외.",
+  "description": "임대 10년 장기 등록 + 임대료 5% 상한 + 공시가 6억 이하. 3주택자 종부세 318만원 → 본채만 0원으로 절감. 조정지역 신규 취득은 제외.",
   "category": "부동산",
   "tags": [
    "임대사업자",
@@ -2980,7 +2980,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1765
+  "contentChars": 1743
  },
  {
   "slug": "parental-leave-6plus6-2026",
@@ -3278,7 +3278,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1019
+  "contentChars": 1017
  },
  {
   "slug": "lease-right-transfer-tax-2026",
@@ -3315,7 +3315,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 798
+  "contentChars": 794
  },
  {
   "slug": "commercial-office-capital-gains-2026",
@@ -3762,7 +3762,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "child-tuition-tax-free-2026",
   "title": "자녀 학자금 비과세 — 사내복지기금 vs 회사 직접 지급",
-  "description": "사내복지기금 학자금 지원 비과세 + 본인 대학원 업무 관련 비과세. 회사가 직접 주면 과세. 연 500만원에 약 79만원 차이.",
+  "description": "사내복지기금 학자금 지원 비과세 + 본인 대학원 업무 관련 비과세. 회사가 직접 주면 과세. 연 500만원에 약 61만원 차이.",
   "category": "연봉",
   "tags": [
    "자녀학자금",
@@ -4213,12 +4213,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 838
+  "contentChars": 829
  },
  {
   "slug": "reverse-mortgage-2026",
   "title": "주택연금 — 만 70세 6억 주택 시 평생 월 185만원",
-  "description": "만 55세+ 1주택자 공시가 12억 이하. 부부 가입 시 평생 연금 + 사망 시 주택 처분으로 정산. 만 70세 6억 시 약 185만원/월.",
+  "description": "만 55세+ 집주인 공시가 12억 이하. 부부 가입 시 평생 연금 + 사망 시 주택 처분으로 정산. 만 70세 6억 시 약 185만원/월.",
   "category": "부동산",
   "tags": [
    "주택연금",
@@ -4231,7 +4231,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 890
+  "contentChars": 888
  },
  {
   "slug": "retirement-home-strategy-2026",
@@ -4327,7 +4327,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "rental-dispute-protection-2026",
   "title": "임대차 분쟁 5가지 — 보증금 반환·묵시적 갱신·차임 인상",
-  "description": "보증금은 퇴거와 동시 반환 + 5% 인상 상한 + 묵시적 갱신. 대항력·우선변제권 확보 + 분쟁조정위원회 무료.",
+  "description": "보증금은 퇴거와 동시 반환 + 5% 인상 상한 + 묵시적 갱신. 대항력·우선변제권 확보 + 분쟁조정위원회 조정.",
   "category": "기초",
   "tags": [
    "임대차",
@@ -4340,7 +4340,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 918
+  "contentChars": 915
  },
  {
   "slug": "work-contract-check-7-2026",
@@ -4994,7 +4994,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1140
+  "contentChars": 1137
  },
  {
   "slug": "gift-children-with-bonus-2026",

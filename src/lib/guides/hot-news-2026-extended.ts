@@ -319,7 +319,7 @@ const tempTwoHomeRule = `
 `;
 
 const redevelopmentTax = `
-<p class="lead">재건축·재개발 입주권 양도 시 토지·건물 분리 과세 + 청산금 추가 정산. 일반 주택 양도와 다른 복잡한 세금 구조라 사전 시뮬레이션 필수.</p>
+<p class="lead">재건축·재개발 입주권 양도 시 차익을 나눠 과세 + 청산금 추가 정산. 일반 주택 양도와 다른 복잡한 세금 구조라 사전 시뮬레이션 필수.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 재건축·재개발 양도세 3단계</h2>
 <ol class="space-y-2 mt-4">
@@ -368,7 +368,7 @@ const farmlandForestTax = `
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 임야 양도 — 일반 양도세</h2>
-<p>임야는 농지가 아니라 일반 토지 양도세 적용. 비사업용 토지는 양도세 + 10%p 가산. 사업용 토지(임업·축산업 등록)는 일반 양도세.</p>
+<p>임야는 농지가 아니라 일반 토지 양도세 적용. 비사업용 토지는 양도세 + 10%p 가산. 사업용 토지(근처 거주)는 일반 양도세.</p>
 
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/calc/real-estate-capital-gains-quick" class="text-primary underline">양도세 계산</a></li></ul></div>
 `;
@@ -1139,7 +1139,7 @@ const childTuitionTaxFree = `
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 활용 — 사내복지기금 등록 회사</h2>
-<p>사내복지기금으로 학자금을 주는 회사가 있음. 입사 전 회사 복지 항목 확인. 연봉 8,000만원이면 학자금 연 500만원에 세금·보험료 약 79만원 차이.</p>
+<p>사내복지기금으로 학자금을 주는 회사가 있음. 입사 전 회사 복지 항목 확인. 연봉 8,000만원이면 학자금 연 500만원에 세금·보험료 약 61만원 차이.</p>
 
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/salary-db" class="text-primary underline">회사별 연봉·복지</a></li></ul></div>
 `;
@@ -1409,7 +1409,7 @@ export const hotNewsExtended: Guide[] = [
   { slug: "career-gap-rehire-benefit-2026", title: "경력단절 후 재취업 — 정부지원 4가지 + 중소기업 감면 70%", description: "중소기업 취업 소득세 70% 감면 + 직업훈련 500만원 + 새일센터 취업 연계. 고용촉진장려금은 회사가 받음.", category: "커리어", tags: ["경력단절", "재취업", "고용촉진", "중소기업감면", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: careerGapRehire, lang: "ko" },
   { slug: "tax-free-meal-commute-2026", title: "비과세 식대 20만원 + 자가운전 — 연 360만원 세금 부담 없는 소득", description: "월 비과세 식대 20만원 + 자가운전보조금 20만원(요건 충족 시) + 일직수당. 월 30만원 비과세 시 연 360만원 → 한계세율 24%면 86만원 절감.", category: "연봉", tags: ["비과세", "식대", "통신비", "자가운전", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: taxFreeMealCommute, lang: "ko" },
   { slug: "business-trip-expense-tax-2026", title: "출장비 비과세 — 국내 2만원·해외 5만원 오해", description: "출장비의 실비변상 성격과 지급 규정·증빙으로 비과세 여부를 확인합니다.", category: "연봉", tags: ["출장비", "일비", "비과세", "해외출장", "2026"], level: "초급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: travelExpenseTax, lang: "ko" },
-  { slug: "child-tuition-tax-free-2026", title: "자녀 학자금 비과세 — 사내복지기금 vs 회사 직접 지급", description: "사내복지기금 학자금 지원 비과세 + 본인 대학원 업무 관련 비과세. 회사가 직접 주면 과세. 연 500만원에 약 79만원 차이.", category: "연봉", tags: ["자녀학자금", "사내복지기금", "비과세", "주재원", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childTuitionTaxFree, lang: "ko" },
+  { slug: "child-tuition-tax-free-2026", title: "자녀 학자금 비과세 — 사내복지기금 vs 회사 직접 지급", description: "사내복지기금 학자금 지원 비과세 + 본인 대학원 업무 관련 비과세. 회사가 직접 주면 과세. 연 500만원에 약 61만원 차이.", category: "연봉", tags: ["자녀학자금", "사내복지기금", "비과세", "주재원", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childTuitionTaxFree, lang: "ko" },
   { slug: "bonus-payout-timing-2026", title: "성과급 12월·1월 지급 차이 — 귀속연도와 원천징수 확인", description: "성과급 지급일과 소득 귀속연도는 다를 수 있습니다. 국세청 2026년 답변으로 분할 지급, 최종 세금과 원천징수, IRP 세액공제를 구분합니다.", category: "세금", tags: ["성과급", "귀속연도", "원천징수", "IRP", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-09", views: 0, content: bonusTiming, lang: "ko" },
   { slug: "executive-severance-limit-2026", title: "임원 퇴직금 한도 계산 2026 — 초과분은 근로소득", description: "임원 퇴직금은 소득세법 한도(2012~2019분 3배·2020년 이후 2배)까지만 퇴직소득이고, 넘는 금액은 근로소득으로 과세합니다.", metaDescription: "임원 퇴직금 한도는 2012~2019년 근무분 3배, 2020년 이후 2배로 계산하고 넘는 금액은 근로소득으로 과세합니다. 국세청 계산 사례와 퇴직금 8억원 예시로 세금 차이를 정리했습니다.", category: "커리어", tags: ["임원", "퇴직금", "퇴직소득 한도", "근로소득", "2026"], level: "고급", publishedDate: "2026-05-23", modifiedDate: "2026-09-26", views: 0, content: executiveSeveranceLimit, lang: "ko" },
   { slug: "stock-option-exercise-timing-2026", title: "스톡옵션 행사 시점 — 일반 vs 적격 2,035만원 차이", description: "일반 스톡옵션: 행사 시 근로소득세 + 매도 양도세 22%. 적격: 매도 시 양도세만. 1억 차익 시 2,035만원 절감.", category: "주식", tags: ["스톡옵션", "행사", "적격스톡옵션", "양도세", "2026"], level: "고급", publishedDate: "2026-05-23", views: 0, content: stockOptionExercise, lang: "ko" },

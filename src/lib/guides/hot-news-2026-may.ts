@@ -691,7 +691,7 @@ IRP·연금저축은 만 55세 이상부터 수령 가능. 일시금 수령 시 
 <ol class="space-y-3 mt-4">
 <li><strong>① 10년 이상 분할</strong>: 최소 10년 분할 수령 → 연 1,500만원 이하 유지로 3.3~5.5%</li>
 <li><strong>② 만 70세 이후 본격 수령</strong>: 만 55~69세는 일부, 만 70세 이후 본격 → 4.4% 적용</li>
-<li><strong>③ 종합과세 한도 관리</strong>: 연 1,500만원 초과 시 종합과세 전환. 다른 연금소득과 합산 주의</li>
+<li><strong>③ 종합과세 한도 관리</strong>: 연 1,500만원 초과 시 종합과세 또는 분리과세 선택</li>
 <li><strong>④ ISA 만기 자금 추가 적립</strong>: ISA 만기 자금 전환액의 10%(최대 300만원) 추가 공제</li>
 </ol>
 
@@ -1263,8 +1263,8 @@ const rentalBusinessPropTax = `
 <li>· <strong>임대 기간</strong>: 10년 장기 또는 6년 단기 등록 (6년 단기는 아파트 제외)</li>
 <li>· <strong>임대료 상한</strong>: 연 5% 이내 인상</li>
 <li>· <strong>면적</strong>: 건설임대는 149㎡ 이하</li>
-<li>· <strong>공시가</strong>: 6억 이하 (수도권 외 3억)</li>
-<li>· <strong>등록</strong>: 렌트홈(rent.go.kr) 또는 시청 임대등록</li>
+<li>· <strong>공시가</strong>: 6억(6년 4억), 지방 절반</li>
+<li>· <strong>등록</strong>: 렌트홈 또는 시청 임대등록</li>
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 합산 배제 효과</h2>
@@ -1280,7 +1280,7 @@ const rentalBusinessPropTax = `
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 추가 혜택</h2>
 <ol class="space-y-3 mt-4">
 <li><strong>① 양도세 우대</strong>: 2027년까지 등록한 건설임대는 10년 뒤 장기보유공제 70%</li>
-<li><strong>② 재산세 감면</strong>: 신축 임대주택 25~75% 재산세 감면</li>
+<li><strong>② 재산세 감면</strong>: 두 채부터 절반 이상</li>
 <li><strong>③ 임대소득세 분리과세 우대</strong>: 등록 임대는 필요경비율 60% (비등록 50%) + 기본공제 400만원 (비등록 200만원)</li>
 </ol>
 
@@ -1751,7 +1751,7 @@ export const hotNewsMay2026: Guide[] = [
     slug: "rental-business-prop-tax-exclusion-2026",
     title: "부동산 임대업 등록 종부세 합산 배제 — 다주택자 연 수백만 원 절세",
     description:
-      "임대 10년 장기(6년 단기) 등록 + 임대료 5% 상한 + 공시가 6억 이하. 3주택자 종부세 318만원 → 본채만 0원으로 절감. 조정지역 신규 취득은 제외.",
+      "임대 10년 장기 등록 + 임대료 5% 상한 + 공시가 6억 이하. 3주택자 종부세 318만원 → 본채만 0원으로 절감. 조정지역 신규 취득은 제외.",
     category: "부동산",
     tags: ["임대사업자", "종합부동산세", "다주택자", "장기임대", "절세", "2026"],
     level: "고급",

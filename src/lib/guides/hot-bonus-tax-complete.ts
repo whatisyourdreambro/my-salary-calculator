@@ -935,7 +935,7 @@ const incomeAdjustmentTotal = `
 `;
 
 const optionalContinueAfterBonus = `
-<p class="lead">성과급 큰 직원이 퇴직하면 임의계속가입이 유리한 경우가 많습니다. 지역가입자 보험료는 소득과 재산으로 다시 매겨지지만, 임의계속가입은 퇴직 전 최근 12개월 평균 보수월액 기준 보험료를 최대 36개월 유지합니다.</p>
+<p class="lead">성과급 큰 직원이 퇴직하면 임의계속가입이 유리할 수 있습니다. 지역가입자 보험료는 소득과 재산으로 다시 매겨지지만, 임의계속가입은 퇴직 전 최근 12개월 평균 보수월액 기준 보험료를 최대 36개월 유지합니다.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 임의계속가입 신청</h2>
 <ul class="space-y-2 mt-4">
@@ -948,7 +948,7 @@ const optionalContinueAfterBonus = `
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 시뮬 — 성과급 큰 임원 퇴직</h2>
 <p>연봉 1.5억 + 성과급 5,000만 임원 퇴직 후:</p>
 <ul class="space-y-2 mt-4">
-<li>· <strong>지역가입자</strong>: 전년도 소득과 주택 등 재산으로 보험료 산정 — 소득·재산이 크면 직장 시절 본인 부담보다 커질 수 있음 (월 상한 4,591,740원)</li>
+<li>· <strong>지역가입자</strong>: 지난 소득과 주택 등 재산으로 보험료 산정 — 소득·재산이 크면 직장 시절 본인 부담보다 커질 수 있음 (월 상한 4,591,740원)</li>
 <li>· <strong>임의계속가입</strong>: 퇴직 전 12개월 평균 보수월액 기준 보험료를 최대 36개월</li>
 <li>· <strong>절감액은 사람마다 다름</strong> — 건강보험공단에서 지역보험료 예상액을 확인해 두 금액을 비교</li>
 </ul>

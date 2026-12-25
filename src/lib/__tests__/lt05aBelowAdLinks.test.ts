@@ -47,15 +47,18 @@ describe("가이드 보강 2항목 (LT-05 A (h)(g)) — PageFooterAds 아래, �
   });
 
   it.each([
-    ["public-company-salary-ranking-2026", "/guides/power-company-salary-2026", "발전 공기업 5사 연봉 비교"],
-    ["basic-pension-65-2026", "/basic-pension-2026", "기초연금 계산기 2026"],
-  ])("%s → %s", (slug, href, label) => {
+    ["public-company-salary-ranking-2026", "/guides/power-company-salary-2026", "발전 공기업 5사 연봉 비교", true],
+    // 2026-12-25: 짧은 글 보강(supplements-2026-12-d)이 이어져 한 줄이 아니다 — 링크가 맨 앞에 남아 있는지만 본다
+    ["basic-pension-65-2026", "/basic-pension-2026", "기초연금 계산기 2026", false],
+  ] as const)("%s → %s", (slug, href, label, oneLine) => {
     const html = guideSupplements[slug];
     expect(html, slug).toBeDefined();
     expect(html).toContain(`<a href="${href}">${label}</a>`);
     // 링크 1줄 — 짧게, 본문 FAQ·표·H2 패턴 없음
-    expect(Buffer.byteLength(html)).toBeLessThan(400);
-    expect(html).not.toMatch(/<h2|<table|<li/);
+    const first = oneLine ? html : html.slice(0, html.indexOf("</p>") + 4);
+    expect(first).toContain(`<a href="${href}">${label}</a>`);
+    expect(Buffer.byteLength(first)).toBeLessThan(400);
+    expect(first).not.toMatch(/<h2|<table|<li/);
     expect(urlLedger).toContain(`"${href}"`);
     expect(urlLedger).toContain(`"/guides/${slug}"`);
   });
