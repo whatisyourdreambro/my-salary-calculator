@@ -417,7 +417,7 @@ test("publisher stops after the push: no production publish is dispatched, the n
   } finally { cleanup(g.home, g.wt); }
 });
 
-test("publisher re-checks right before the push: a HALT or a moved main during the build stops it, and a refused push is never forced", async () => {
+test("publisher re-checks right before the push: a HALT, a moved main or a new Korean day during the build stops it, and a refused push is never forced", async () => {
   const pushes = f => f.calls.filter(call => / push /.test(call));
   // (1) 검사하는 동안 운영자가 HALT 를 걸었다
   const halted = publisherFixture();
@@ -444,7 +444,21 @@ test("publisher re-checks right before the push: a HALT or a moved main during t
     assert.deepEqual(pushes(moved), []);
     assert.ok(moved.messages.join("\n").includes("검사 중 main 또는 CI 변경"));
   } finally { cleanup(moved.home, moved.wt); }
-  // (3) 원격이 거절했다 — 한 번만 시도하고, 강제로 밀지 않고, 반영했다고 알리지 않는다
+  // (3) 검사하는 동안 한국 날짜가 바뀌었다 — 승인 기간을 다시 봐야 한다
+  const nextDay = publisherFixture();
+  try {
+    const run = nextDay.deps.run;
+    let committed = false;
+    nextDay.deps.now = () => new Date(committed ? "2026-10-13T15:00:01Z" : "2026-10-13T14:59:00Z");
+    nextDay.deps.run = async (cmd, args, options) => {
+      if (cmd === "git" && args.includes("commit")) committed = true;
+      return run(cmd, args, options);
+    };
+    assert.equal(await publishMain(nextDay.args, nextDay.deps), 2, nextDay.messages.join("\n"));
+    assert.deepEqual(pushes(nextDay), []);
+    assert.ok(nextDay.messages.join("\n").includes("검사 중 KST 날짜 변경"));
+  } finally { cleanup(nextDay.home, nextDay.wt); }
+  // (4) 원격이 거절했다 — 한 번만 시도하고, 강제로 밀지 않고, 반영했다고 알리지 않고, 검증한 main 으로 되돌린다
   const refused = publisherFixture();
   try {
     const run = refused.deps.run;
@@ -455,6 +469,7 @@ test("publisher re-checks right before the push: a HALT or a moved main during t
     assert.equal(await publishMain(refused.args, refused.deps), 1, refused.messages.join("\n"));
     assert.equal(pushes(refused).length, 1);
     assert.ok(pushes(refused)[0].endsWith("push origin HEAD:main"));
+    assert.ok(refused.calls.at(-1).endsWith(`reset --hard ${PUB_MAIN}`), refused.calls.at(-1));
     assert.ok(!refused.messages.some(line => line.includes("[publish] main 반영 ")));
   } finally { cleanup(refused.home, refused.wt); }
 });
