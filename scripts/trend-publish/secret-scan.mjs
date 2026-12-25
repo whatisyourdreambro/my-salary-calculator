@@ -18,10 +18,10 @@ export const PATTERNS = [
   { id: "hex40", re: /\b[0-9a-f]{40}\b/g, keyed: false },
   { id: "hex32", re: /\b[0-9a-f]{32}\b/g, keyed: false },
   // 앞 글자가 영숫자·'.'·'$' 이면 제외 — 압축된 번들의 속성 대입(w.auth=[u.username…])은 키가 아니다(.next 실측 오탐)
-  { id: "keyed-param", re: /(?<![\w.$])(?:crtfc_key|auth)=[^&\s"'<>]{8,}/gi, keyed: true },
-  // &amp; · \u0026 은 HTML·JSON 안에서 바뀐 '&' 다
+  // &amp; · \u0026 은 HTML·JSON 안에서 바뀐 '&' 다 — \u0026 은 숫자로 끝나서 위 제외에 걸리므로 따로 허용한다
+  { id: "keyed-param", re: /(?:(?<![\w.$])|(?<=\\u0026))(?:crtfc_key|auth)=[^&\s"'<>]{8,}/gi, keyed: true },
   { id: "law-oc", re: /(?:[?&]|&amp;|\\u0026)OC=[^&\s"'<>#]{2,}/g, keyed: true },
-  { id: "service-key", re: /(?<![\w.$])serviceKey=[^&\s"'<>]{8,}/gi, keyed: true },
+  { id: "service-key", re: /(?:(?<![\w.$])|(?<=\\u0026))serviceKey=[^&\s"'<>]{8,}/gi, keyed: true },
   { id: "naver-header", re: /X-Naver-Client-(?:Id|Secret)\s*[:=]\s*['"][^'"]+/gi, keyed: true },
 ];
 /** IndexNow 키 파일 — 공개 키라 32자리 hex 예외 */

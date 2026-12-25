@@ -427,6 +427,16 @@ export function caseFailureNotes(item, limit = 5) {
   return notes.length > limit ? [...notes.slice(0, limit), `and ${notes.length - limit} more`] : notes;
 }
 
+/** Causes outside the page cases: forced-colors samples and requests that left the local server. Without them CI named no cause. */
+export function runFailureNotes(summary, limit = 5) {
+  const notes = [...summary.errors,
+    ...summary.forcedColors.samples.filter(sample => !sample.passed).map(sample => `forced colors ${sample.width} ${sample.route}: ${sample.reached
+      ? sample.record?.assessment.reason || sample.record?.assessment.status || 'not measured' : 'target not reached by Tab'}`),
+    ...summary.forbiddenRequests.map(request => `forbidden request on ${request.route}: ${request.method} ${request.origin}${request.path}`),
+    ...summary.externalResponses.map(response => `external response on ${response.route}: HTTP ${response.status}`)];
+  return notes.length > limit ? [...notes.slice(0, limit), `and ${notes.length - limit} more`] : notes;
+}
+
 async function measureFocusedEvidence(page, active) {
   const parsed = focusIndicatorBands(active.before?.style, active.after?.style);
   const measured = await page.evaluate(args => window.__msyFocusAudit.measure(args), {
@@ -680,7 +690,7 @@ export async function main() {
     summary.finishedAt = new Date().toISOString();
     await fs.writeFile(path.join(output, 'summary.json'), JSON.stringify(summary));
   }
-  for (const message of summary.errors) console.error(message);
+  for (const note of runFailureNotes(summary)) console.error(note);
   if (!summary.passed) throw new Error('Focus/input inspection did not prove every scoped case; complete evidence saved before failing.');
   console.log(`PASS: ${summary.report.length} local keyboard/input cases within the recorded model and coverage; not a sitewide accessibility certification.`);
 }
