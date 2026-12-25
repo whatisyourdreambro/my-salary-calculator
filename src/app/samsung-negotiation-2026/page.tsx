@@ -155,7 +155,11 @@ const RELATED_GUIDES = [
  {
  slug: "hbm-supercycle-worker-2026",
  title: "HBM 슈퍼사이클과 직장인 성과급",
+<<<<<<< HEAD
  description: "HBM 일정과 5년 동안의 실제 성과급 기록.",
+=======
+ description: "호황·둔화·적자였던 해의 성과급과 준비법.",
+>>>>>>> claude/y27-l1
  emoji: "🚀",
  },
  {

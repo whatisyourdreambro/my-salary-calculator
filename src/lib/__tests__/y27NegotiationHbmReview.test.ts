@@ -45,7 +45,7 @@ describe("삼성 임금협상 쪽 — 보도에 있는 것만", () => {
     const table = guide("samsung-wage-negotiation-2026").content;
     for (const [, salary] of page.matchAll(/\{ rank: "\S+ \([^)]+\)", salary: ([\d_]+) \}/g)) {
       const n = Number(salary.replace(/_/g, ""));
-      const row = [n, Math.round(n + n * 0.041), Math.round(n + n * 0.062)].map((v) => `<td class="p-3">${formatManwonKorean(v)}</td>`);
+      const row = [n, Math.round((n * 1041) / 1000), Math.round((n * 1062) / 1000)].map((v) => `<td class="p-3">${formatManwonKorean(v)}</td>`);
       expect(table.replace(/>\s+</g, "><"), salary).toContain(row.join(""));
     }
   });

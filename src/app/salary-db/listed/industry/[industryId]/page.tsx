@@ -198,11 +198,11 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
         <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8" aria-label="업종 핵심 지표">
           <div className="rounded-2xl border border-canvas-200 bg-white p-4">
             <p className="text-xs text-faint-blue mb-1">가중 평균연봉</p>
-            <p className="font-black text-navy text-lg leading-tight">{formatManwonKorean(r.weightedAvgManwon)}</p>
+            <p className="whitespace-nowrap font-black text-navy text-lg leading-tight">{formatManwonKorean(r.weightedAvgManwon)}</p>
           </div>
           <div className="rounded-2xl border border-canvas-200 bg-white p-4">
             <p className="text-xs text-faint-blue mb-1">중위 연봉</p>
-            <p className="font-black text-navy text-lg leading-tight">{formatManwonKorean(r.medianManwon)}</p>
+            <p className="whitespace-nowrap font-black text-navy text-lg leading-tight">{formatManwonKorean(r.medianManwon)}</p>
           </div>
           <div className="rounded-2xl border border-canvas-200 bg-white p-4">
             <p className="text-xs text-faint-blue mb-1">공시기업 수</p>
