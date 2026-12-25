@@ -15,6 +15,7 @@ import { listedCohort, DART_LITE_DATE } from "@/lib/salary-data/dartLite";
 import { industryButtons } from "@/lib/salary-data/dartRanking";
 import { ShieldCheck, TrendingUp } from "lucide-react";
 import { GuideMidAd } from "@/components/AdPlacement";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 export const dynamic = "force-static";
 
@@ -136,7 +137,7 @@ export default function ListedIndexPage() {
                 >
                   <span className="font-bold text-navy text-sm truncate">{c.nameKo}</span>
                   <span className="text-xs font-bold text-muted-blue tabular-nums shrink-0">
-                    {c.avgSalaryManwon.toLocaleString("ko-KR")}만원
+                    {formatManwonKorean(c.avgSalaryManwon)}
                   </span>
                 </Link>
               ))}

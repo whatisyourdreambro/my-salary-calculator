@@ -31,6 +31,7 @@ import { ShieldCheck, ExternalLink, TrendingUp, Building2, Users } from "lucide-
 import { CalcResultAd, GuideMidAd } from "@/components/AdPlacement";
 import StaffPayTable from "@/components/StaffPayTable";
 import { getStaffPayByCorp } from "@/lib/salary-data/staffPay";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -40,15 +41,6 @@ export function generateStaticParams(): { stockCode: string }[] {
 }
 
 type Props = { params: Promise<{ stockCode: string }> };
-
-/** 만원 → "1억 5,800만원" */
-function fmtManwon(manwon: number): string {
-  const eok = Math.floor(manwon / 10000);
-  const rest = manwon % 10000;
-  if (eok > 0 && rest > 0) return `${eok}억 ${rest.toLocaleString("ko-KR")}만원`;
-  if (eok > 0) return `${eok}억원`;
-  return `${rest.toLocaleString("ko-KR")}만원`;
-}
 
 /** 공시 평균연봉(만원) → /salary 격자 실존값 (원). 격자 밖이면 null — 내부 404 금지 */
 function toSalaryGridAmount(manwon: number): number | null {
@@ -64,8 +56,8 @@ export async function generateMetadata({ params: pendingParams }: Props): Promis
   const c = getListedByStockCode(params.stockCode);
   if (!c) return { title: "페이지를 찾을 수 없습니다", robots: { index: false, follow: false } };
   return buildPageMetadata({
-    title: `${c.nameKo} 평균연봉 ${fmtManwon(c.avgSalaryManwon)} — ${c.fiscalYear} 사업보고서 공시`,
-    description: `${c.nameKo}의 ${c.fiscalYear} 사업연도 공시 평균연봉은 ${fmtManwon(
+    title: `${c.nameKo} 평균연봉 ${formatManwonKorean(c.avgSalaryManwon)} — ${c.fiscalYear} 사업보고서 공시`,
+    description: `${c.nameKo}의 ${c.fiscalYear} 사업연도 공시 평균연봉은 ${formatManwonKorean(
       c.avgSalaryManwon
     )}(직원 ${c.employeeCount.toLocaleString("ko-KR")}명)입니다. 월 실수령액 환산, 공시기업 ${c.listedTotal.toLocaleString(
       "ko-KR"
@@ -102,13 +94,13 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
   const faqItems = [
     {
       question: `${c.nameKo} 평균연봉은 얼마인가요?`,
-      answer: `${c.nameKo}의 ${c.fiscalYear} 사업연도 사업보고서 공시 기준 평균연봉(연간 급여총액÷직원 수)은 ${fmtManwon(
+      answer: `${c.nameKo}의 ${c.fiscalYear} 사업연도 사업보고서 공시 기준 평균연봉(연간 급여총액÷직원 수)은 ${formatManwonKorean(
         c.avgSalaryManwon
       )}입니다. 등기임원을 제외한 직원 ${c.employeeCount.toLocaleString("ko-KR")}명 기준이며, 신입 초봉이 아니라 전 직급·전 연차 평균입니다.`,
     },
     {
       question: `${c.nameKo} 평균연봉의 월 실수령액은 얼마인가요?`,
-      answer: `평균연봉 ${fmtManwon(c.avgSalaryManwon)}을 ${CURRENT_RATES_YEAR}년 세법(4대보험·소득세, 비과세 식대 20만원·본인 1인 공제)으로 환산하면 월 실수령액은 약 ${monthlyNetManwon.toLocaleString(
+      answer: `평균연봉 ${formatManwonKorean(c.avgSalaryManwon)}을 ${CURRENT_RATES_YEAR}년 세법(4대보험·소득세, 비과세 식대 20만원·본인 1인 공제)으로 환산하면 월 실수령액은 약 ${monthlyNetManwon.toLocaleString(
         "ko-KR"
       )}만원입니다.`,
     },
@@ -122,7 +114,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
               c.industryRank
             }위입니다.${
               vsIndustry != null
-                ? ` 업종 가중 평균(${fmtManwon(c.industryWeightedAvgManwon!)}) 대비 ${
+                ? ` 업종 가중 평균(${formatManwonKorean(c.industryWeightedAvgManwon!)}) 대비 ${
                     vsIndustry >= 0 ? `+${vsIndustry}` : vsIndustry
                   }% 수준입니다.`
                 : ""
@@ -180,12 +172,12 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
             금융감독원 전자공시(DART) 사업보고서 — 급여총액÷인원 산정치
           </p>
           <h1 className="text-2xl sm:text-4xl font-black text-navy leading-tight mb-3">
-            {c.nameKo} 평균연봉 <span className="text-primary">{fmtManwon(c.avgSalaryManwon)}</span>
+            {c.nameKo} 평균연봉 <span className="text-primary">{formatManwonKorean(c.avgSalaryManwon)}</span>
             <br className="hidden sm:block" /> — {c.fiscalYear} 사업보고서 공시
           </h1>
           <p className="speakable-summary text-sm sm:text-[15px] leading-7 text-muted-blue max-w-3xl">
             {c.nameKo}(종목코드 {c.stockCode})의 {c.fiscalYear} 사업연도 공시 평균연봉은{" "}
-            {fmtManwon(c.avgSalaryManwon)}, 월 실수령액으로 환산하면 약{" "}
+            {formatManwonKorean(c.avgSalaryManwon)}, 월 실수령액으로 환산하면 약{" "}
             {monthlyNetManwon.toLocaleString("ko-KR")}만원입니다. 급여총액을 직원 수(등기임원
             제외 {c.employeeCount.toLocaleString("ko-KR")}명)로 나눈 값으로, 신입 초봉이 아니라
             전 직급 평균입니다.
@@ -196,7 +188,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
         <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8" aria-label="핵심 지표">
           <div className="rounded-2xl border border-canvas-200 bg-white p-4">
             <p className="text-xs text-faint-blue mb-1">공시 평균연봉</p>
-            <p className="font-black text-navy text-lg leading-tight">{fmtManwon(c.avgSalaryManwon)}</p>
+            <p className="font-black text-navy text-lg leading-tight">{formatManwonKorean(c.avgSalaryManwon)}</p>
           </div>
           <div className="rounded-2xl border border-canvas-200 bg-white p-4">
             <p className="text-xs text-faint-blue mb-1 inline-flex items-center gap-1">
@@ -223,7 +215,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
         {/* 월 실수령 환산 — 계산기 사이트 고유 차별화 */}
         <section className="mb-8 rounded-2xl border border-canvas-200 bg-white p-5 sm:p-6" aria-labelledby="net-heading">
           <h2 id="net-heading" className="text-lg sm:text-xl font-black text-navy mb-4">
-            평균연봉 {fmtManwon(c.avgSalaryManwon)}, 월 실수령액으로 환산하면?
+            평균연봉 {formatManwonKorean(c.avgSalaryManwon)}, 월 실수령액으로 환산하면?
           </h2>
           <div className="flex items-baseline gap-2 mb-4">
             <p className="text-3xl font-black text-primary tabular-nums">
@@ -252,7 +244,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
               href={`/salary/${gridAmount}`}
               className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white hover:opacity-90 transition"
             >
-              연봉 {fmtManwon(Math.round(gridAmount / 10000))} 상세 실수령 리포트 보기 →
+              연봉 {formatManwonKorean(Math.round(gridAmount / 10000))} 상세 실수령 리포트 보기 →
             </Link>
           )}
         </section>
@@ -287,7 +279,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
                 공시기업 <strong className="text-navy">{c.industryTotal}곳</strong> 중{" "}
                 <strong className="text-primary">{c.industryRank}위</strong>
                 {vsIndustry != null && (
-                  <>, 업종 가중 평균({fmtManwon(c.industryWeightedAvgManwon!)}) 대비{" "}
+                  <>, 업종 가중 평균({formatManwonKorean(c.industryWeightedAvgManwon!)}) 대비{" "}
                     <strong className={vsIndustry >= 0 ? "text-primary" : "text-navy"}>
                       {vsIndustry >= 0 ? `+${vsIndustry}` : vsIndustry}%
                     </strong>
@@ -338,7 +330,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
                           {i === 0 && <span className="ml-1 text-[10px] font-normal text-faint-blue">최신</span>}
                         </td>
                         <td className="py-2 px-3 tabular-nums font-black text-electric">
-                          {fmtManwon(row.avgSalaryManwonRaw)}
+                          {formatManwonKorean(row.avgSalaryManwonRaw)}
                         </td>
                         <td className="py-2 px-3 tabular-nums text-muted-blue">
                           {row.employeeCount.toLocaleString("ko-KR")}명
@@ -399,7 +391,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
                   href={`/salary-db/listed/${n.stockCode}`}
                   className="rounded-full border border-canvas-200 bg-white px-4 py-2 text-sm font-bold text-navy hover:border-primary transition"
                 >
-                  {n.nameKo} <span className="font-normal text-muted-blue">{fmtManwon(n.avgSalaryManwon)}</span>
+                  {n.nameKo} <span className="font-normal text-muted-blue">{formatManwonKorean(n.avgSalaryManwon)}</span>
                 </Link>
               ))}
             </div>

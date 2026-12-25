@@ -24,16 +24,9 @@ import {
   type RankingRow,
 } from "@/lib/salary-data/dartRanking";
 import { ShieldCheck, TrendingUp } from "lucide-react";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
-export function fmtManwon(manwon: number): string {
-  const eok = Math.floor(manwon / 10000);
-  const rest = manwon % 10000;
-  if (eok > 0 && rest > 0) return `${eok}억 ${rest.toLocaleString("ko-KR")}만원`;
-  if (eok > 0) return `${eok}억원`;
-  return `${rest.toLocaleString("ko-KR")}만원`;
-}
-
-interface MetricConfig {
+export interface MetricConfig {
   path: string;
   h1: string;
   heroLead: React.ReactNode;
@@ -90,7 +83,7 @@ function RankTable({ cfg, rows }: { cfg: MetricConfig; rows: RankingRow[] }) {
                 {cfg.renderValue(row)}
               </td>
               <td className="py-2 px-3 tabular-nums text-muted-blue">
-                {fmtManwon(row.avgSalaryManwon)}
+                {formatManwonKorean(row.avgSalaryManwon)}
               </td>
               <td className="py-2 px-3 text-muted-blue">{row.industryKo}</td>
             </tr>

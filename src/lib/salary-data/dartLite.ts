@@ -24,6 +24,7 @@ import { companyRepository } from "./CompanyRepository";
 import { TAX_TABLE_EFFECTIVE_DATE } from "@/config/siteDates";
 import { DART_FISCAL_YEAR, decodeDartName } from "./dartRankingGuards";
 import { comparableHistory } from "./dartHistoryGuards";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 /** DART 공시 수집 기준일 — 페이지에 보이는 '데이터 기준일' */
 export const DART_LITE_DATE = DART_DATA_DATE;
@@ -208,15 +209,6 @@ export function getSameIndustryExisting(
     .map((co) => ({ id: co.id, nameKo: co.name.ko }));
 }
 
-/** 만원 → "1억 5,800만원" (lite 페이지 표기와 동일) */
-function fmtManwonKo(manwon: number): string {
-  const eok = Math.floor(manwon / 10000);
-  const rest = manwon % 10000;
-  if (eok > 0 && rest > 0) return `${eok}억 ${rest.toLocaleString("ko-KR")}만원`;
-  if (eok > 0) return `${eok}억원`;
-  return `${rest.toLocaleString("ko-KR")}만원`;
-}
-
 /**
  * lite 페이지 Dataset JSON-LD description — 회사 고유 수치로 80자 이상
  * (META-11, 2026-09-25: 종전 템플릿 39~48자는 Google Dataset 설명 최소 50자 미달).
@@ -225,7 +217,7 @@ function fmtManwonKo(manwon: number): string {
 export function listedDatasetDescription(c: DartLiteCompany): string {
   const tenure =
     c.avgTenureYears != null ? `·평균 근속 ${Math.round(c.avgTenureYears * 10) / 10}년` : "";
-  return `${c.nameKo} ${c.fiscalYear} 사업연도 공시 평균연봉 ${fmtManwonKo(c.avgSalaryManwon)}·직원 ${c.employeeCount.toLocaleString(
+  return `${c.nameKo} ${c.fiscalYear} 사업연도 공시 평균연봉 ${formatManwonKorean(c.avgSalaryManwon)}·직원 ${c.employeeCount.toLocaleString(
     "ko-KR"
   )}명${tenure} — DART 사업보고서 '직원 등의 현황' 기준(연간 급여총액÷직원 수, 등기임원 제외)`;
 }

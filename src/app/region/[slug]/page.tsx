@@ -100,7 +100,7 @@ function OtherRegions({ currentId }: { currentId: string }) {
               {r.nameShort}
             </p>
             <p className="text-electric font-black text-lg mt-1">
-              {r.salary.overall.toLocaleString("ko-KR")}만원
+              {formatManwonKorean(r.salary.overall)}
             </p>
           </Link>
         ))}
@@ -272,13 +272,13 @@ export default async function RegionDetailPage({
                 <div className="flex justify-between">
                   <span>최소</span>
                   <span className="font-bold text-foreground dark:text-canvas-200">
-                    {region.salary.entry.min.toLocaleString("ko-KR")}만원
+                    {formatManwonKorean(region.salary.entry.min)}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>최대</span>
                   <span className="font-bold text-foreground dark:text-canvas-200">
-                    {region.salary.entry.max.toLocaleString("ko-KR")}만원
+                    {formatManwonKorean(region.salary.entry.max)}
                   </span>
                 </div>
               </div>
@@ -305,13 +305,13 @@ export default async function RegionDetailPage({
                 <div className="flex justify-between">
                   <span>최소</span>
                   <span className="font-bold text-foreground dark:text-canvas-200">
-                    {region.salary.junior.min.toLocaleString("ko-KR")}만원
+                    {formatManwonKorean(region.salary.junior.min)}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>최대</span>
                   <span className="font-bold text-foreground dark:text-canvas-200">
-                    {region.salary.junior.max.toLocaleString("ko-KR")}만원
+                    {formatManwonKorean(region.salary.junior.max)}
                   </span>
                 </div>
               </div>
@@ -338,13 +338,13 @@ export default async function RegionDetailPage({
                 <div className="flex justify-between">
                   <span>최소</span>
                   <span className="font-bold text-foreground dark:text-canvas-200">
-                    {region.salary.senior.min.toLocaleString("ko-KR")}만원
+                    {formatManwonKorean(region.salary.senior.min)}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>최대</span>
                   <span className="font-bold text-foreground dark:text-canvas-200">
-                    {region.salary.senior.max.toLocaleString("ko-KR")}만원
+                    {formatManwonKorean(region.salary.senior.max)}
                   </span>
                 </div>
               </div>
@@ -384,7 +384,7 @@ export default async function RegionDetailPage({
                   <span className="font-bold text-navy dark:text-canvas-100 flex-1">{industry}</span>
                   {matched && (
                     <span className="text-electric text-sm font-bold">
-                      평균 {matched.salary.overall.toLocaleString("ko-KR")}만원 →
+                      평균 {formatManwonKorean(matched.salary.overall)} →
                     </span>
                   )}
                 </>
@@ -539,7 +539,7 @@ export default async function RegionDetailPage({
                 href={`/salary/${overallWon}`}
                 className="text-electric hover:underline font-bold"
               >
-                → {region.nameShort} 평균 연봉 {region.salary.overall}만원 실수령액 계산
+                → {region.nameShort} 평균 연봉 {formatManwonKorean(region.salary.overall)} 실수령액 계산
               </Link>
             </li>
             <li>

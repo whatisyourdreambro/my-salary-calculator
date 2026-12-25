@@ -166,11 +166,15 @@ const escapeHtml = (text: string) =>
     .replace(/'/g, "&#x27;");
 
 /** 2026-12-25 카드 첫 문단을 짧게 고쳤다(모든 회사에 같은 안내문) — 고정본과 견줄 때만 종전 문장으로 되돌린다. 숫자·괄호 병기는 그대로 옮긴다 */
+/** 첫 문단 금액은 2026-12-25 부터 1억 이상을 억으로 적는다("은 1억 2,500만원입니다") — 고정본의 "12,500만원" 표기로 되돌려 견준다 */
+const fiveDigits = (text: string) =>
+  text.replace(/(\d+)억(?: ([\d,]+)만)?원/g, (_, eok: string, rest = "0") =>
+    `${(Number(eok) * 10_000 + Number(rest.replace(/,/g, ""))).toLocaleString("ko-KR")}만원`);
 const withFixtureIntro = (html: string) => {
-  const now = /만원(\(DART 급여총액÷인원 산정치 [\d,]+만원\))?입니다\. 모든 직급과 연차를 합친 평균이라 위 직급별 연봉표\(머니샐러리 추정치\)와 차이가 날 수 있습니다\. 임원·성과급을 포함하는 범위는 출처마다 다릅니다\./;
+  const now = /은 ([\d억만, ]+원)(\(DART 급여총액÷인원 산정치 [\d억만, ]+원\))?입니다\. 모든 직급과 연차를 합친 평균이라 위 직급별 연봉표\(머니샐러리 추정치\)와 차이가 날 수 있습니다\. 임원·성과급을 포함하는 범위는 출처마다 다릅니다\./;
   expect(html).toMatch(now);
-  return html.replace(now, (_, gap = "") =>
-    `만원입니다. 금융감독원 전자공시(DART) 사업보고서·공공기관 알리오 등 공식 공시(또는 이를 인용한 언론 보도)에 기반한 값으로, 임원 제외 여부·성과급 포함 범위 등 산정 기준은 출처에 따라 다를 수 있습니다${gap}. 위 직급별 연봉표는 신입~임원 직급 구조로 나눈 머니샐러리 DB 추정치라, 전 직급·전 연차를 한 번에 평균 낸 공시 수치와는 차이가 날 수 있습니다 — 두 수치를 함께 보면 실제 수준을 더 정확히 가늠할 수 있습니다.`);
+  return html.replace(now, (_, amount: string, gap = "") =>
+    `은 ${fiveDigits(amount)}입니다. 금융감독원 전자공시(DART) 사업보고서·공공기관 알리오 등 공식 공시(또는 이를 인용한 언론 보도)에 기반한 값으로, 임원 제외 여부·성과급 포함 범위 등 산정 기준은 출처에 따라 다를 수 있습니다${fiveDigits(gap)}. 위 직급별 연봉표는 신입~임원 직급 구조로 나눈 머니샐러리 DB 추정치라, 전 직급·전 연차를 한 번에 평균 낸 공시 수치와는 차이가 날 수 있습니다 — 두 수치를 함께 보면 실제 수준을 더 정확히 가늠할 수 있습니다.`);
 };
 const renderCard = (c: CompanyProfile) =>
   renderToStaticMarkup(createElement(CompanyDisclosedSalary, { company: c }));
