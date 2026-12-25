@@ -169,13 +169,13 @@ export default function LottoPage() {
  ))}
  </div>
 
- <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
- {/* Header */}
- <div className="text-center mb-12">
- <div className="inline-block p-4 rounded-2xl bg-secondary mb-6 border border-border">
+ <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-[84px] pb-12 sm:pt-[88px] sm:pb-16">
+ {/* Header — 맨 위 그림이 고정 머리글 뒤에 숨던 것을 아래 여백에서 옮겨 와 보이게 했다(높이 합은 그대로) */}
+ <div className="text-center mb-6">
+ <div className="inline-block p-4 rounded-2xl bg-secondary mb-3 border border-border">
  <Clover className="w-10 h-10 text-primary" />
  </div>
- <h1 className="ms-title mb-4 text-foreground">
+ <h1 className="ms-title mx-auto mb-4 text-foreground">
  행운의 로또 생성기
  </h1>
  <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -285,7 +285,7 @@ export default function LottoPage() {
  {/* 추천 조합 예시 (고정 샘플 — 실제 당첨 번호 아님) */}
  <div className="bg-card/50 backdrop-blur-xl p-6 rounded-3xl border border-border shadow-lg">
  <h3 className="text-sm font-bold text-muted-foreground mb-4 uppercase tracking-wider">조합 예시</h3>
- <div className="flex flex-wrap gap-2 justify-center">
+ <div className="flex flex-wrap gap-1.5 justify-center">
  {[3, 11, 16, 24, 32, 45].map((num) => (
  <div key={num} className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${getNumberColorClass(num)}`}>
  {num}
@@ -378,9 +378,9 @@ export default function LottoPage() {
  
  </div>
  ) : (
- <div className="h-full flex flex-col items-center justify-center text-muted-foreground opacity-50">
- <Clover className="w-24 h-24 mb-4" />
- <p className="text-xl font-medium">왼쪽에서 옵션을 선택하고<br />번호를 생성해보세요!</p>
+ <div className="h-full flex flex-col items-center justify-center text-center text-muted-foreground">
+ <Clover className="w-24 h-24 mb-4 opacity-50" />
+ <p className="text-xl font-medium">옵션을 선택하고<br />번호를 생성해보세요!</p>
  </div>
  )}
  </div>

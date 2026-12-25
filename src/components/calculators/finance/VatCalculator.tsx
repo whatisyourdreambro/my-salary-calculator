@@ -53,7 +53,7 @@ export default function VatCalculator() {
  type="button"
  aria-pressed={type === "total"}
  onClick={() => setType("total")}
- className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${type === "total"
+ className={`flex-1 break-keep py-2 text-sm font-bold rounded-md transition-all ${type === "total"
  ? "bg-primary text-white shadow-sm"
  : "text-faint-blue hover:text-muted-blue"
  }`}
@@ -64,7 +64,7 @@ export default function VatCalculator() {
  type="button"
  aria-pressed={type === "supply"}
  onClick={() => setType("supply")}
- className={`flex-1 py-2 text-sm font-bold rounded-md transition-all ${type === "supply"
+ className={`flex-1 break-keep py-2 text-sm font-bold rounded-md transition-all ${type === "supply"
  ? "bg-primary text-white shadow-sm"
  : "text-faint-blue hover:text-muted-blue"
  }`}

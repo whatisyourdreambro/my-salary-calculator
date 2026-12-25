@@ -171,7 +171,7 @@ export default function SamsungDisplayBonusPage() {
             </div>
             <h3 className="font-bold text-lg mb-3">최근 지급 이력 (보도 기준)</h3>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="ms-tight-table w-full text-sm">
                 <thead>
                   <tr className="border-b-2 border-canvas-deep text-left">
                     <th className="py-2 pr-4 font-bold">항목</th>
@@ -221,7 +221,7 @@ export default function SamsungDisplayBonusPage() {
               실수령액은 위 계산기에서 본인 조건으로 확인하세요.
             </p>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="ms-tight-table w-full text-sm">
                 <thead>
                   <tr className="border-b-2 border-canvas-deep text-left">
                     <th className="py-2 pr-4 font-bold">연봉</th>

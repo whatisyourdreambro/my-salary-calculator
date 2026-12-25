@@ -93,7 +93,7 @@ function PercentCalculator() {
  value={ratioPercent}
  onChange={(e) => setRatioPercent(toNum(e.target.value))}
  />
- <span className="text-muted-blue">% 는?</span>
+ <span className="whitespace-nowrap text-muted-blue">% 는?</span>
  </div>
  <div role="status" className="mt-4 p-3 bg-primary/10 border border-electric/30 rounded-xl text-center">
  <span className="text-2xl font-black text-link">{res1.toLocaleString('ko-KR')}</span>
@@ -127,7 +127,7 @@ function PercentCalculator() {
  value={shareWhole}
  onChange={(e) => setShareWhole(toNum(e.target.value))}
  />
- <span className="text-muted-blue">의 몇 %?</span>
+ <span className="whitespace-nowrap text-muted-blue">의 몇 %?</span>
  </div>
  <div role="status" className="mt-4 p-3 bg-primary/10 border border-electric/30 rounded-xl text-center">
  <span className="text-2xl font-black text-link">{res2.toFixed(2)}%</span>

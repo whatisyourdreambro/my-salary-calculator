@@ -356,15 +356,16 @@ export default function CarLoanPage() {
 
  <div className="relative z-10">
  <h3 className="text-lg font-medium opacity-90 mb-1">차량 구매 적정 예산</h3>
- <div className="flex items-baseline gap-2">
- <span className="text-4xl font-bold">
- <CountUp end={salaryNum * 0.4} separator="," />
+ {/* 원 단위 두 값은 휴대폰에서 뒷값이 잘렸다(24,000,000 원 ~ 42,00…) — 만원 단위로 한 줄에 */}
+ <div className="flex flex-wrap items-baseline gap-x-1.5 sm:gap-x-2">
+ <span className="text-2xl min-[380px]:text-3xl sm:text-4xl font-bold">
+ <CountUp end={Math.round(salaryNum * 0.4 / 10000)} separator="," />
  </span>
- <span className="text-xl">원 ~</span>
- <span className="text-4xl font-bold">
- <CountUp end={salaryNum * 0.7} separator="," />
+ <span className="whitespace-nowrap text-base sm:text-xl">만원 ~</span>
+ <span className="text-2xl min-[380px]:text-3xl sm:text-4xl font-bold">
+ <CountUp end={Math.round(salaryNum * 0.7 / 10000)} separator="," />
  </span>
- <span className="text-xl">원</span>
+ <span className="whitespace-nowrap text-base sm:text-xl">만원</span>
  </div>
  <p className="mt-4 text-sm opacity-80 bg-white/10 inline-block px-3 py-1 rounded-full">
  💡 연봉의 40~70% 구간입니다.

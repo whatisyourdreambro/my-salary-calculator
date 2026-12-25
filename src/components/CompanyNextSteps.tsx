@@ -87,7 +87,7 @@ function DisclosedTable({ companies }: { companies: [NextStepsCompany, NextSteps
     <div>
       <h2 className={HEADING_CLASS}>{companies.map((company) => company.name).join("·")} 공시 평균연봉</h2>
       <div className="overflow-hidden rounded-2xl border border-canvas-200 bg-white dark:border-canvas-800 dark:bg-canvas-900">
-        <table className="w-full text-sm">
+        <table className="w-full break-keep text-sm max-sm:[&_td]:px-2 max-sm:[&_th]:px-2">
           <caption className="sr-only">
             {NEXT_STEPS_FISCAL_YEAR} 사업연도 공시 기준 두 회사의 직원 평균연봉 비교
           </caption>
@@ -107,7 +107,7 @@ function DisclosedTable({ companies }: { companies: [NextStepsCompany, NextSteps
                     {company.name}
                   </Link>
                 </th>
-                <td className="px-3 py-3 font-bold tabular-nums text-electric">
+                <td className="whitespace-nowrap px-3 py-3 font-bold tabular-nums text-electric">
                   {formatManwonKorean(company.disclosed!.avgSalaryManwon)}
                 </td>
                 {hasTenure && (
