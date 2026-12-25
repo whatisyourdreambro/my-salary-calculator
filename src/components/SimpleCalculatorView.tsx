@@ -29,6 +29,7 @@ import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 import { isValidCalculationNumber } from "@/lib/calculationMeasurement";
 import { decodeSimpleCalculatorInputs, validateSimpleCalculatorInputs } from "@/lib/simpleCalculatorShare";
 import NumberInput from "@/components/NumberInput";
+import TextWithPaths from "@/components/TextWithPaths";
 
 interface Props {
  slug: string;
@@ -430,12 +431,12 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, shareToken
  <h2 className="mb-4 text-xl font-bold text-foreground">계산 방식</h2>
  {/* calc-explanation: page.tsx speakable 셀렉터가 가리키는 클래스 (DOM 에 없던 문제, 2026-09-11) */}
  <p className="calc-explanation whitespace-pre-line text-base leading-7 text-muted-foreground">
- {calc.explanation}
+ <TextWithPaths text={calc.explanation} />
  </p>
  {/* details: S3-1 장문 본문 — explanation(메타 스니펫에 쓰임)은 두고 그 아래에 이어 붙인다. 새 섹션·광고 이동 없음. */}
  {calc.details && (
  <p className="calc-details mt-4 whitespace-pre-line text-base leading-7 text-muted-foreground">
- {calc.details}
+ <TextWithPaths text={calc.details} />
  </p>
  )}
  </section>
@@ -482,7 +483,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, shareToken
  <ArrowRight className="w-4 h-4 text-electric flex-shrink-0 mt-0.5 transition-transform group-open:rotate-90" />
  </summary>
  <p className="faq-answer whitespace-pre-line border-t border-border py-4 text-base leading-7 text-muted-foreground">
- {item.a}
+ <TextWithPaths text={item.a} />
  </p>
  </details>
  ))}
@@ -501,7 +502,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, shareToken
  {calc.caveats.map((item, idx) => (
  <li key={idx} className="flex gap-2">
  <span className="font-bold" aria-hidden="true">·</span>
- <span>{item}</span>
+ <span><TextWithPaths text={item} /></span>
  </li>
  ))}
  </ul>

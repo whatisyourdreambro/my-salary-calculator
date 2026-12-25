@@ -6,6 +6,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import NextActions from "@/components/NextActions";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import ResultSharePanel from "@/components/ResultSharePanel";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { nextActionHrefs } from "@/lib/nextActionLinks";
 import {
   getPagesShareModel, PAGES_SHARE_BOOTSTRAP_ID, pagesShareTokenFromPath,
@@ -55,7 +56,7 @@ export default function StaticSharePage() {
       <div className="w-full mt-8"><ResultSharePanel
         resultKey={model.token}
         pageUrl="https://www.moneysalary.com/"
-        pageTitle="2026 연봉 실수령액 계산기 | 머니샐러리"
+        pageTitle={`${CURRENT_RATES_YEAR} 연봉 실수령액 계산기 | 머니샐러리`}
         pageDescription="소득 조건을 입력해 월 수령액을 계산해 보세요."
         previewDescription={model.previewDescription}
         url={model.canonicalUrl!}

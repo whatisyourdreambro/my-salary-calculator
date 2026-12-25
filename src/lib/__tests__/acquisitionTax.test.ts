@@ -24,6 +24,16 @@ describe("calcAcquisitionTax — 1주택·아파트·85㎡ 이하 고정값", ()
     expect(r.total).toBe(16_500_000);
   });
 
+  it("7억: 세율은 소수점 넷째 자리까지 — 0.0167(1.67%) → 1,169만 + 116.9만 (지방세법 §11①8 나목)", () => {
+    const r = calcAcquisitionTax(700_000_000, true, "apt", false);
+    expect(r.taxRate).toBeCloseTo(1.67, 10);
+    expect(r.tax).toBe(11_690_000);
+    expect(r.localEdu).toBe(1_169_000);
+    // 구간 양 끝은 1%·3% 와 이어진다
+    expect(calcAcquisitionTax(600_000_001, true, "apt", false).taxRate).toBeCloseTo(1, 10);
+    expect(calcAcquisitionTax(900_000_000, true, "apt", false).taxRate).toBeCloseTo(3, 10);
+  });
+
   it("10억: 3% → 3,000만 + 300만", () => {
     const r = calcAcquisitionTax(1_000_000_000, true, "apt", false);
     expect(r.tax).toBe(30_000_000);

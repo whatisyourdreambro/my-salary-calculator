@@ -1,0 +1,67 @@
+// 간이 계산기 설명·FAQ·유의사항의 '(/calc/…)' 경로를 링크로 바꾸는 TextWithPaths (2026-12-25)
+// 글자는 그대로여야 하고(광고 위 높이 불변), 링크가 되는 경로는 모두 실제 페이지여야 한다.
+import { createElement } from "react";
+import { existsSync, readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import TextWithPaths from "@/components/TextWithPaths";
+import { allCalculators, getAllSlugs } from "@/lib/simpleCalculators";
+import { NET_WORTH_SURVEY_LABEL, netWorthForAgeGroup } from "@/data/netWorthData";
+
+const render = (text: string) => renderToStaticMarkup(createElement(TextWithPaths, { text }));
+const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+
+describe("TextWithPaths", () => {
+  const texts = allCalculators.flatMap((c) => [c.explanation, c.details, ...(c.faqs ?? []).map((f) => f.a), ...(c.caveats ?? [])]
+    .filter((t): t is string => Boolean(t)).map((text) => ({ slug: c.slug, text })));
+
+  it("괄호 안 경로만 링크로 바꾸고 글자는 그대로 둔다", () => {
+    const html = render("자세한 값은 계산기(/tools/loan)와 (원/월) 표를 보세요.");
+    expect(html).toContain('href="/tools/loan"');
+    expect(html.match(/<a /g)).toHaveLength(1);
+    expect(render("경로 없음")).toBe("경로 없음");
+    const plain = (s: string) => s.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&");
+    for (const { slug, text } of texts) expect(plain(render(text)), slug).toBe(text);
+  });
+
+  it("링크가 되는 경로는 모두 있는 페이지다", () => {
+    const calcSlugs = new Set(getAllSlugs());
+    const missing: string[] = [];
+    const self: string[] = [];
+    let links = 0;
+    for (const { slug, text } of texts) {
+      for (const [, href] of render(text).matchAll(/href="([^"]+)"/g)) {
+        links += 1;
+        const isCalc = href.startsWith("/calc/") && calcSlugs.has(href.slice("/calc/".length));
+        if (href === `/calc/${slug}`) self.push(slug);
+        if (!isCalc && !existsSync(`src/app${href}/page.tsx`)) missing.push(`${slug}: ${href}`);
+      }
+    }
+    expect(links).toBeGreaterThan(100);
+    expect(missing).toEqual([]);
+    expect(self).toEqual([]);
+  });
+});
+
+describe("2026-12-25 화면 문구·값", () => {
+  it("연령대 순자산은 2026년 가계금융복지조사 값이다", () => {
+    expect(NET_WORTH_SURVEY_LABEL).toContain("2026년 가계금융복지조사");
+    expect(netWorthForAgeGroup("30s_late")?.avgManwon).toBe(22793);
+    expect(netWorthForAgeGroup("40s_early")?.avgManwon).toBe(52020);
+    expect(netWorthForAgeGroup("50s")?.avgManwon).toBe(58848);
+    expect(netWorthForAgeGroup("없는 연령대")).toBeNull();
+  });
+
+  it("퇴직금 화면의 IRP 감면 문구는 수령 연차별 30·40·50% 를 모두 말한다", () => {
+    expect(read("src/components/SeveranceCalculator.tsx")).toContain("10년 차까지 30%, 11~20년 차는 40%, 21년 차부터는 50% 줄어듭니다.");
+  });
+
+  it("당직 추첨기: 광고를 감싼 결과 상자는 투명·이동 상태로 시작하지 않고, 인앱 브라우저에서는 저장 대신 미리보기를 연다", () => {
+    const src = read("src/components/WeekendDutyGame.tsx");
+    const result = src.slice(src.indexOf("{/* Step 4: Result */}"));
+    expect(result.indexOf("<motion.div initial={false} animate={{ opacity: 1, y: 0 }}>")).toBeGreaterThan(0);
+    expect(result.indexOf("<motion.div initial={false}")).toBeLessThan(result.indexOf("<InArticleAd />"));
+    expect(src).toContain("isImageDownloadRestricted(navigator.userAgent)");
+    expect(src).toContain("openPreviewRequest={previewRequest}");
+  });
+});

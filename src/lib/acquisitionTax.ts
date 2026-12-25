@@ -15,8 +15,9 @@ export function calcAcquisitionTax(price: number, isFirst: boolean, type: "apt" 
  if (price <= 600_000_000) {
  taxRate = 0.01; // 6억 이하 1%
  } else if (price <= 900_000_000) {
- // 6억 초과 ~ 9억 이하: 점증 공식 (가액 × 2/3억 − 3) ÷ 100 (소수점 넷째 자리 반올림)
- taxRate = Math.round(((price * 2) / 300_000_000 - 3) * 10000) / 10000 / 100;
+ // 6억 초과 ~ 9억 이하: 점증 공식 (가액 × 2/3억 − 3) × 1/100, 세율을 소수점 다섯째 자리에서 반올림해 넷째 자리까지
+ // (지방세법 제11조 제1항 제8호 나목 — 7억이면 0.0167 = 1.67%, 취득세 1,169만원)
+ taxRate = Math.round(((price * 2) / 300_000_000 - 3) * 100) / 10000;
  } else {
  taxRate = 0.03; // 9억 초과 3%
  }

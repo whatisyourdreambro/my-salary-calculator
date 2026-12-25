@@ -1,14 +1,12 @@
 // src/data/netWorthData.ts
 //
-// 가구주 연령대별 "평균 순자산" — 통계청 2024년 가계금융복지조사 결과 (2024.3.31 기준).
-// 출처: 통계청·한국은행·금융감독원 공동 「2024년 가계금융복지조사 결과」(2024.12 발표)
-//   - 정책브리핑: https://www.korea.kr/briefing/policyBriefingView.do?newsId=156664637
-//   - 한국은행 보도자료: https://www.bok.or.kr/portal/bbs/B0000501/view.do?nttId=10088484
+// 가구주 연령대별 "평균 순자산" — 2026년 가계금융복지조사 결과 (2026.3.31 기준).
+// 출처: 국가데이터처(옛 통계청)·한국은행·금융감독원 공동 「2026년 가계금융복지조사 결과」(2026-12-03 발표)
+//   - 보도자료 PDF·연령별 자산·부채·순자산 표(네 구간 모두): https://kpia.re.kr/posts/PvtrbVj
+//   - 보도(40대·50대·60세 이상): https://biz.heraldcorp.com/article/10974921
+//   - 보도(39세 이하 2억 2,793만원): https://www.diarypoint.com/news/articleView.html?idxno=7866
 // 순자산 = 자산 − 부채. 개인이 아닌 "가구(가구주 연령)" 기준 평균값.
-//
-// ⚠️ 정확성 메모: 2025년 조사 수치는 발표 매체별로 상충하는 인용이 많아
-//   (틀린 정보 방지) 단일 공식 출처에서 일관되게 확인된 2024년 확정치를 사용한다.
-//   갱신 시 반드시 통계청 원자료로 교차 검증할 것.
+// 조사는 해마다 12월 초에 발표된다 — 갱신할 때 '39세 이하'(29세 이하·30대가 아님) 칸을 쓴다.
 
 export interface NetWorthBracket {
   /** 매칭 키 */
@@ -20,14 +18,14 @@ export interface NetWorthBracket {
 }
 
 // 단위: 만원
-export const NET_WORTH_BY_AGE: NetWorthBracket[] = [
-  { key: "under40", label: "39세 이하", avgManwon: 22158 },
-  { key: "40s", label: "40대", avgManwon: 45064 },
-  { key: "50s", label: "50대", avgManwon: 51131 },
-  { key: "60plus", label: "60세 이상", avgManwon: 51922 },
+const NET_WORTH_BY_AGE: NetWorthBracket[] = [
+  { key: "under40", label: "39세 이하", avgManwon: 22793 },
+  { key: "40s", label: "40대", avgManwon: 52020 },
+  { key: "50s", label: "50대", avgManwon: 58848 },
+  { key: "60plus", label: "60세 이상", avgManwon: 55833 },
 ];
 
-export const NET_WORTH_SURVEY_LABEL = "통계청 2024년 가계금융복지조사 (가구 기준)";
+export const NET_WORTH_SURVEY_LABEL = "2026년 가계금융복지조사 (가구 기준)";
 
 // salaryRankData.ts의 세분 연령대 키 → 순자산 연령 브래킷 매핑.
 // 순자산 조사는 4개 구간(39세이하/40대/50대/60세이상)으로만 공표되므로
