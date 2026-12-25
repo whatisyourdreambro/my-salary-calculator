@@ -80,17 +80,21 @@ describe("b12-F01 (628da0d00, R4 수리 2026-11-20) 삼성 DS 특별성과급 �
 describe("b12-F03 (f85f4cdd9·3261dcd03) SK하이닉스 가이드 2편 — 계산기 시나리오 버튼 값", () => {
   const values = PROFIT_SCENARIOS.filter((s) => s.id !== "actual2025").map((s) => s.trillion);
   it("가이드가 가리키는 값은 지금 계산기 버튼 값(보수·누적 연환산·컨센서스)이다", () => {
-    expect(values).toEqual([181.5, 242, 250]);
+    expect(values).toEqual([181.5, 242, 284]);
   });
   it("재협상 글", () => {
     const c = guide("sk-hynix-bonus-renegotiation-sept-2026").content;
-    expect(c).toContain("(보수 181.5조·연환산 242조·컨센서스 250조)");
+    expect(c).toContain("(보수 181.5조·연환산 242조·컨센서스 284조)");
+    // 8월 첫 합의안에는 첫해(2027년 초) 지급분의 현금 선택 예외가 있었다(아이뉴스24 2026-08-25·헤럴드경제 2026-08-20)
+    expect(c).toContain("<strong>현금을 최대 80%까지</strong> 받을 수 있게 했습니다");
+    expect(c).not.toContain("현금 100%를 고르는 선택권은 없다");
     expect(c).not.toContain("196.4조");
     expect(c).not.toContain("150조·");
   });
   it("현금·주식 시나리오 글", () => {
     const c = guide("sk-hynix-ps-cash-vs-stock-scenarios-2026").content;
-    expect(c).toContain("(181.5조·242조·250조)");
+    expect(c).toContain("(181.5조·242조·284조)");
+    expect(c).toContain("11월 보도의 전망은 영업이익 약 284조원, 1인 평균 약 8억원으로 올랐습니다(헤럴드경제)");
     expect(c).not.toContain("196.4조");
     expect(c).not.toContain("150조·");
   });

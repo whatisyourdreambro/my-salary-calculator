@@ -41,7 +41,8 @@ describe("getBenefitsValue — domestic pool membership", () => {
   });
 
   it("a domestic member is excluded from its own peer average", () => {
-    const company = domestic.find((item) => item.id === "sk-hynix")!; // 삼성전자는 2026-12-25 부터 복지 금액을 적지 않는다
+    // 복지 금액이 있고 같은 업종 표본도 있는 첫 회사 — 근거 없는 금액을 하나씩 빼는 중이라 회사 이름을 박아 두지 않는다(2026-12-25)
+    const company = domestic.find((item) => getBenefitsValue(item)?.industryAvg != null)!;
     const peers = domestic.filter(
       (peer) => peer.id !== company.id && normalizeIndustry(peer.industry) === normalizeIndustry(company.industry),
     ).map((peer) => getBenefitsValue(peer)?.totalAnnualValue ?? 0).filter((value) => value > 0);

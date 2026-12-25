@@ -428,9 +428,11 @@ export function buildCompanyMetadata(company: {
  company.disclosedAverage && entryFigure && seniorFigureTitle
  ? ` 공시 평균연봉 ${formatManwonKorean(company.disclosedAverage.avgSalaryManwon)}(${company.disclosedAverage.fiscalYear} 사업연도).`
  : "";
+ // 'CL'은 삼성전자·SK하이닉스의 직급 이름이다 — 직급표가 있는 다른 회사(SK텔레콤·LG전자·네이버·은행 등)는 '직급별'(2026-12-25)
+ const liveTableLabel = company.id === "samsung-electronics" || company.id === "sk-hynix" ? tableLabel : "직급별 추정 연봉표";
  const shorterTails = [
- `${tableLabel}와 세후 실수령액을 로그인 없이 확인하세요.`,
- `${tableLabel}·실수령액을 로그인 없이 확인하세요.`,
+ `${liveTableLabel}와 세후 실수령액을 로그인 없이 확인하세요.`,
+ `${liveTableLabel}·실수령액을 로그인 없이 확인하세요.`,
  "로그인 없이 확인하세요.",
  ];
  //  - 상호 변경 회사(B34 OPP-17, 2026-11-01 승인): 맨 앞에 '{변경일} {name}에서 상호 변경.' 한 문장. 이 문장이
@@ -445,13 +447,13 @@ export function buildCompanyMetadata(company: {
  entryFigure && seniorFigureTitle && juniorFigure && leadFigure
  ? fitCompanyDescription(
  `${estimateSubject} 자체 추정치: 신입 ${entryFigure}, 주니어 ${juniorFigure}, 시니어 ${seniorFigureTitle}, 리드 ${leadFigure} (성과급 포함).`,
- [`${tableLabel}와 세후 실수령액, 성과급·복지를 로그인 없이 확인하세요.`, ...shorterTails],
+ [`${liveTableLabel}와 세후 실수령액, 성과급·복지를 로그인 없이 확인하세요.`, ...shorterTails],
  disclosedSuffix
  )
  : entryFigure && seniorFigureTitle
  ? fitCompanyDescription(
  `${estimateSubject} 자체 추정치: 신입 초봉 약 ${entryFigure}, 시니어 약 ${seniorFigureTitle}.`,
- [`${tableLabel}와 세후 실수령액, 인센티브·복지를 로그인 없이 확인하세요.`, ...shorterTails],
+ [`${liveTableLabel}와 세후 실수령액, 인센티브·복지를 로그인 없이 확인하세요.`, ...shorterTails],
  disclosedSuffix
  )
  : `${nameChangeLead || `${company.name}의 `}신입 초봉부터 직급별 연봉 자체 추정치와 세후 실수령액을 2026년 기준으로 안내합니다. 동종업계 비교·연봉 협상 팁을 로그인 없이 확인하세요.`;

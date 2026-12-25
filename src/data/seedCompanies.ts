@@ -258,6 +258,8 @@ export const seedCompanies: CompanyProfile[] = [
  // 2025년분 PS 는 2,964%로 책정돼 연봉 1억원 직원이 1억4,820만원(연봉의 약 148%)을 받았다(뉴시스 2026-02-04
  // https://www.newsis.com/view/NISX20260204_0003502924). 그래서 신입~리드 max 150 (운영자 결정 2026-11-22 '예, 허용',
  // 질문 1 한 줄 규칙). target 50·임원 행은 그대로. 출처 2026-11-22 다시 읽음.
+ // 2026-12-25: 상한이 없으니 회사 카드와 비교 3쪽은 '최대 150%' 대신 '상한 없음'으로 적는다(카드 아래 줄 '2025년분 연봉의 148%').
+ incentiveCard: { value: "상한 없음", sub: "2025년분 연봉의 148%" },
  // 2026-12-25: 인센티브를 2024~2026년에 지급된 PS·PI 평균(연봉의 약 88%)으로 다시 잡았다. 월 기본급 = 연봉의 1/20.
  //   PS 2023년분 없음(머니투데이 2024-01-25 https://www.mt.co.kr/industry/2024/01/25/2024012315000918628) · 2024년분 1,500%(헤럴드경제
  //   https://biz.heraldcorp.com/article/10405080) · 2025년분 2,964% → 평균 1,488%. PI 여섯 번(50%·150%·150%·150%·150%·150%) → 해마다 267%.
@@ -293,7 +295,7 @@ export const seedCompanies: CompanyProfile[] = [
  careerLevels: [
  {
  group: "CL2 (사원·신입)",
- promotionNote: "대졸 기술사무직 신입 시작점(호칭 TL 통일). 평균 5~6년차 CL3 진급. PS·성과급에 따라 영끌 변동 큼.",
+ promotionNote: "대졸 기술사무직 신입 시작점(호칭 TL 통일). PS·성과급에 따라 영끌 변동 큼.",
  steps: [
  {
  label: "CL2 (1~2년차)",
@@ -303,7 +305,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  label: "CL2 (3~5년차)",
- description: "사원 중반. 호봉 상승 + PS 비중 증가",
+ description: "사원 중반 추정",
  baseManwon: 6100,
  totalManwon: 11400,
  },
@@ -323,7 +325,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  group: "CL4 (과장·차장)",
- promotionNote: "핵심 실무·리더 구간. 2026년만 보면 PS 2,964%로 더 많다.",
+ promotionNote: "2026년만 보면 PS 2,964%로 더 많다.",
  steps: [
  {
  label: "CL4 (과장)",
@@ -333,7 +335,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  label: "CL4 (차장)",
- description: "차장. 사업부 핵심 인력",
+ description: "차장 구간 추정",
  baseManwon: 9000,
  totalManwon: 16900,
  },
@@ -341,7 +343,7 @@ export const seedCompanies: CompanyProfile[] = [
  },
  {
  group: "CL5 (부장·수석)",
- promotionNote: "임원 진급 대기 구간. 적자였던 2023년분 PS는 없었다.",
+ promotionNote: "적자였던 2023년분 PS는 없었다.",
  steps: [
  {
  label: "CL5 (부장)",
@@ -354,19 +356,23 @@ export const seedCompanies: CompanyProfile[] = [
  ],
  workLife: {
  weeklyHours: { contract: 40, real: 46 },
- remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "거점 오피스 활용 가능" },
+ // 2025년 사업보고서 유연근무 현황: 직원 3만4,549명 중 선택근무 20,923명, 원격근무 53명(https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635).
+ // 종전 '혼합형·주 1일'은 근거가 없었다(2026-12-25).
+ remoteWork: { policy: "office", description: "선택근무 2만923명(2025년)" },
  vacation: { days: 15, usageRate: 90 },
  },
  culture: {
  score: 8.5,
- keywords: ["수평적 지향", "성과공유", "해피프라이데이"],
- pros: ["해피프라이데이(월 1회 휴무)", "높은 성과급", "자유로운 연차 사용"],
+ keywords: ["선택근무", "성과공유", "해피프라이데이"],
+ pros: ["해피프라이데이(월 1회 휴무)", "높은 성과급", "평균 근속 13.4년"],
  cons: ["이천/청주 근무", "반도체 사이클에 따른 성과급 변동"],
  },
  benefits: [
- { category: "lifestyle", title: "해피프라이데이", description: "월 1회 금요일 휴무", value: 5000000 },
- { category: "financial", title: "PS (초과이익분배금)", description: "영업이익의 10% 재원 활용", value: 40000000 },
- { category: "family", title: "난임 시술 지원", description: "횟수 제한 없이 지원", value: 0 },
+ // 해피프라이데이에 붙어 있던 '연 500만원'은 근거가 없어 뺐다. PS 금액은 위 salary 주석의 3년 평균 계산이다. 난임 시술 회당 50만원: 이데일리 2024-04-26
+ // https://www.edaily.co.kr/News/Read?newsId=02555126638860056&mediaCodeNo=257
+ { category: "lifestyle", title: "해피프라이데이", description: "월 1회 금요일 휴무" },
+ { category: "financial", title: "PS (초과이익분배금)", description: "영업이익의 10% 재원, 상한 없음", value: 40000000 },
+ { category: "family", title: "난임 시술 지원", description: "회당 50만원, 횟수 제한 없이", value: 0 },
  ],
  lastUpdated: "2026-12-25",
  },
@@ -732,40 +738,42 @@ export const seedCompanies: CompanyProfile[] = [
  //   초임이 같던 LG화학의 2023년 책임(9년차 이상) 초임이 7,250만원이라 6~10년차 기본급을 1억원 가까이로 올릴 근거가 없다.
  //   공시 평균 1억1,200만원(근속 8.2년)은 생산직과 경력 입사자를 포함한 전 직원 값이라 이 표의 근거로 쓰지 않았다. 6~10년차 추정(8,850만원)은 그보다 낮다
  //   (https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312000217).
+ // 최고 지급률: 2022년분(2023년 2월 지급)이 평균 870%, 조직에 따라 최대 900% = 연봉의 45%다. 기본급은 연봉의 20분의 1이라고 같은 기사가 적는다
+ //   (매일경제 2023-02-01 https://www.mk.co.kr/news/business/10626745). 종전 max 40 은 실제 지급보다 낮았다(2026-12-25).
+ incentiveCard: { sub: "2022년분 지급 기준" },
  salary: {
- entry: { base: 53000000, incentive: { target: 20, max: 40, avgAmount: 4500000 }, signOn: 0 },
- junior: { base: 62000000, incentive: { target: 20, max: 40, avgAmount: 5000000 } },
- senior: { base: 82000000, incentive: { target: 20, max: 40, avgAmount: 6500000 } },
- lead: { base: 105000000, incentive: { target: 20, max: 40, avgAmount: 8500000 } },
+ entry: { base: 53000000, incentive: { target: 20, max: 45, avgAmount: 4500000 }, signOn: 0 },
+ junior: { base: 62000000, incentive: { target: 20, max: 45, avgAmount: 5000000 } },
+ senior: { base: 82000000, incentive: { target: 20, max: 45, avgAmount: 6500000 } },
+ lead: { base: 105000000, incentive: { target: 20, max: 45, avgAmount: 8500000 } },
  executive: { base: 190000000, incentive: { target: 40, max: 80, avgAmount: 80000000 } },
  },
  workLife: {
  weeklyHours: { contract: 40, real: 42 },
- vacation: { days: 20, usageRate: 90 },
- remoteWork: { policy: "hybrid", description: "원격 근무 활성화" },
+ vacation: { days: 15, usageRate: 90 }, // 근로기준법 제60조의 15일(근속에 따라 최대 25일)
+ // 원격근무 사용자 8,341명(2023) → 7,623명(2024) → 5,448명(2025) → 2,998명(2026년 상반기), 선택근무 9,836명(2025) — 2025 사업보고서·2026 반기보고서(rcpNo=20260813000255)
+ remoteWork: { policy: "hybrid", description: "재택 5,448명·선택근무 9,836명(2025년)" },
  },
+ // 복지: 회사 복리후생 안내 https://www.lgensol.com/kr/career/system-welfare-benefits . 금액(연 200만원·100만원·1,200만원)은 근거가 없어 뺐다(2026-12-25).
  benefits: [
- { category: "financial", title: "복지 포인트", description: "연 200만원 지급", value: 2000000 },
- { category: "health", title: "의료비 지원", description: "본인/가족 실비 지원, 종합검진 연 1회", value: 1000000 },
+ { category: "financial", title: "복지 포인트", description: "네 가지 항목 중 골라 사용" },
+ { category: "health", title: "의료비 지원", description: "본인·배우자·자녀·부모" },
  { category: "financial", title: "성과급 PS", description: "전년 실적 연동, 호황기 기본급 870% 사례", value: 6600000 },
- { category: "family", title: "사택·기숙사", description: "오창·대전 근무자 사택 + 자녀 학자금", value: 12000000 },
- { category: "growth", title: "해외 법인 파견", description: "미국·폴란드·인도네시아 공장 파견 기회", value: 0 },
+ { category: "family", title: "사택·기숙사", description: "공장 근무자 사택·기숙사, 오창·대전 신규 입사자 월세" },
+ { category: "family", title: "학자금", description: "중·고·대학생 자녀" },
  ],
  culture: {
  score: 8.3,
- keywords: ["성장", "글로벌", "인화", "전기차배터리", "GM합작", "ESS"],
+ keywords: ["글로벌", "전기차배터리", "GM합작", "ESS"],
  pros: [
- "산업 성장성 (EV 시장 확대)",
- "LG 특유의 인화 문화 + 워라밸 비교적 양호",
- "높은 성과급 기대감 (호황기 기본급 870%)",
- "글로벌 합작 공장 다수로 해외 파견 기회",
- "코스피 상위주",
+ "재택·선택근무 병행",
+ "리프레시 휴가 5일",
+ "미국·폴란드·인도네시아 등 해외 공장",
  ],
  cons: [
  "오창·대전 등 지방 근무 가능성",
- "급격한 성장에 따른 성장통·조직 변화 잦음",
- "전기차 캐즘(수요 둔화) 시 성과급 변동성",
- "공장 근무 시 교대 근무 비중",
+ "성과급 변동 (기본급 870%→50%)",
+ "평균 급여 2년 연속 감소",
  ],
  },
  lastUpdated: "2026-12-25",

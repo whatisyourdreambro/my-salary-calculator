@@ -137,6 +137,11 @@ function incentiveAnalysis(c: CompanyProfile): {
   return { ratio, text };
 }
 
+/** 인센티브 상한 — 상한이 없는 회사는 회사 카드와 같은 말로 적는다(incentiveCard.value, 현재 SK하이닉스 '상한 없음'. 종전 '최대 150%', 2026-12-25) */
+function incentiveMaxText(c: CompanyProfile): string {
+  return c.incentiveCard?.value ?? `최대 ${c.salary.entry.incentive.max}%`;
+}
+
 /** 두 회사의 인센티브 구조 비교 한 줄. */
 function incentiveCompareText(a: CompanyProfile, b: CompanyProfile): string {
   // 지급률 보도가 없어 평균을 0 으로 비워 둔 회사(SK바이오사이언스)가 끼면 비중을 견주지 않는다 — '0%'나 '비중이 미미'는 사실이 아니다
@@ -173,13 +178,6 @@ function workLifeText(a: CompanyProfile, b: CompanyProfile): string {
  *  '… 방식입니다'로 끝내 문단 폭을 늘리지 않는다(광고 위 높이 증가 금지, 2026-09-25 실측). */
 function remoteSentenceTail(label: string): string {
   return josaParticle(label, "으로/로") === "로" ? `${label}로 운영됩니다.` : `${label} 방식입니다.`;
-}
-
-/** 연차 표기 — 300일 이상은 무제한(자율) 센티널(넷플릭스 999 등). 숫자 그대로 노출 금지. */
-function vacationDaysText(c: CompanyProfile): string {
-  return c.workLife.vacation.days >= 300
-    ? "무제한(자율 운영)"
-    : `${c.workLife.vacation.days}일`;
 }
 
 /** 가장 가치 있는 복지 1~2개 추출 (value 기준). */
@@ -441,7 +439,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
     },
     {
       question: `${josa(a.name.ko, "과/와")} ${b.name.ko} 워라밸 비교는?`,
-      answer: `추정 주당 실근무시간은 ${a.name.ko} ${a.workLife.weeklyHours.real}시간, ${b.name.ko} ${b.workLife.weeklyHours.real}시간입니다. 연차는 각각 ${vacationDaysText(a)}·${vacationDaysText(b)}이며, 추정 사용률은 ${a.workLife.vacation.usageRate}% vs ${b.workLife.vacation.usageRate}%입니다.`,
+      answer: `추정 주당 실근무시간은 ${a.name.ko} ${a.workLife.weeklyHours.real}시간, ${b.name.ko} ${b.workLife.weeklyHours.real}시간입니다. 추정 연차 사용률은 ${a.workLife.vacation.usageRate}% vs ${b.workLife.vacation.usageRate}%입니다.`,
     },
   ];
 
@@ -581,19 +579,18 @@ export default async function ComparePage({ params: pendingParams }: Props) {
           </p>
           {/* incentiveBasis(현재 SK하이닉스만, 운영자 2026-11-22)가 없으면 세 식은 종전 글자('의 인센티브 타깃은 기본급의 '·' 타깃 '·
               '% 수준으로 봅니다.' — 회사가 밝힌 값이 아닌 추정이라 2026-12-25 '책정되어 있습니다'에서 줄였다)를 돌려준다.
-              있으면 그 회사 숫자 앞에 '연봉'을 쓰고, 뒤 회사 꼬리는 '%로'로 줄여 광고 위 폭이 종전보다 좁다. */}
+              있으면 그 회사 숫자 앞에 '연봉'을 쓴다. 상한이 없는 회사는 '최대 N%' 대신 '상한 없음'이고 꼬리는 '으로 봅니다.'라 광고 위 폭이 종전보다 좁다. */}
           <p>
             <strong>인센티브 구조</strong> — {incentiveCompareText(a, b)} {a.name.ko}
             {a.incentiveBasis ? `의 인센티브 타깃은 ${a.incentiveBasis} ` : "의 인센티브 타깃은 기본급의 "}
-            {a.salary.entry.incentive.target}%·최대{" "}
-            {a.salary.entry.incentive.max}%이며, {josa(b.name.ko, "은/는")}
+            {a.salary.entry.incentive.target}%·{incentiveMaxText(a)}이며, {josa(b.name.ko, "은/는")}
             {b.incentiveBasis ? ` ${b.incentiveBasis} ` : " 타깃 "}
-            {b.salary.entry.incentive.target}%·최대 {b.salary.entry.incentive.max}
-            {b.incentiveBasis ? "%로 책정되어 있습니다." : "% 수준으로 봅니다."}
+            {b.salary.entry.incentive.target}%·{incentiveMaxText(b)}
+            {b.incentiveCard?.value ? "으로 봅니다." : " 수준으로 봅니다."}
           </p>
           <p>
-            <strong>워라밸·근무 환경</strong> — {workLifeText(a, b)} 연차는 각각{" "}
-            {vacationDaysText(a)}·{vacationDaysText(b)}이며, 추정 사용률은{" "}
+            {/* 연차 일수는 견주지 않는다(2026-12-25) — 회사가 밝힌 값이 아니라 DB 입력값이고, 법정 15일은 모든 회사에 같다 */}
+            <strong>워라밸·근무 환경</strong> — {workLifeText(a, b)} 추정 연차 사용률은{" "}
             {a.workLife.vacation.usageRate}% vs {b.workLife.vacation.usageRate}%입니다.
             재택근무 정책은 {josa(a.name.ko, "이/가")} {REMOTE_LABEL[a.workLife.remoteWork.policy]}, {josa(b.name.ko, "은/는")}{" "}
             {remoteSentenceTail(REMOTE_LABEL[b.workLife.remoteWork.policy])}
@@ -747,10 +744,10 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                 인센티브 타깃·최대
               </div>
               <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
-                {a.salary.entry.incentive.target}% / {a.salary.entry.incentive.max}%
+                {a.incentiveCard?.value ?? `${a.salary.entry.incentive.target}% / ${a.salary.entry.incentive.max}%`}
               </div>
               <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
-                {b.salary.entry.incentive.target}% / {b.salary.entry.incentive.max}%
+                {b.incentiveCard?.value ?? `${b.salary.entry.incentive.target}% / ${b.salary.entry.incentive.max}%`}
               </div>
             </div>
             <div role="row" className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">

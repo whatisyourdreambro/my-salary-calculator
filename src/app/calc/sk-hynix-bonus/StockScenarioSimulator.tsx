@@ -30,7 +30,7 @@ const TRANCHES: Tranche[] = [
 ];
 
 export default function StockScenarioSimulator() {
-  const [psEok, setPsEok] = useState(7); // 내 PS 산정액 (억원) — 평균 7억 보도 기준
+  const [psEok, setPsEok] = useState(8); // 내 PS 산정액 (억원) — 1인당 평균 약 8억 보도 기준(psData DEFAULT_PROFIT_TRILLION 주석)
   const [basePrice, setBasePrice] = useState(500_000); // 기준가 (원) — 예시값, 직접 수정
   const [chg, setChg] = useState<Record<"now" | "y1" | "y2", number>>({
     now: 0,
