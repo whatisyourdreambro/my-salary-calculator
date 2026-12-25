@@ -26,7 +26,7 @@ import {
   POSITION_ALLOWANCE_2026,
   TEACHER_PAY_ROWS_2026,
 } from "@/lib/civilServantPay";
-import { AGREEMENT_2026, H1_2026_PROFIT_TRIL, PS_HISTORY, Q1_Q3_2026_PROFIT_TRIL } from "@/app/calc/sk-hynix-bonus/psData";
+import { AGREEMENT_2026, BASIC_RATIO, H1_2026_PROFIT_TRIL, PS_HISTORY, Q1_Q3_2026_PROFIT_TRIL } from "@/app/calc/sk-hynix-bonus/psData";
 import { FIXED_BU_RATIO, FIXED_RERATE, FIXED_SA_RATIO, getThreshold } from "@/app/calc/samsung-bonus/model";
 import { SAMSUNG_OPI2_TRANCHES, SAMSUNG_WAGE_2026 } from "@/lib/bonusHome/compEngines";
 import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
@@ -207,6 +207,21 @@ const SKH_PS_2025_RATE = won(SKH_PS_2025.psRatePct);
 const SKH_SPLIT = AGREEMENT_2026.newSplit;
 const SKH_POOL_PCT = Math.round(AGREEMENT_2026.poolRate * 100);
 
+// 반도체 신입 초봉 글의 광고 아래 설명(2026-12-25, 출처 링크는 본문 표 아래) — 학사 초봉은 보도값만 쓰고, PS 실제 지급률은 계산기 정본 PS_HISTORY 에서 끼운다.
+const skPs = (year: number) => {
+  const pct = PS_HISTORY.find((r) => r.year === year)?.psRatePct;
+  if (pct == null) throw new Error(`[guideSupplements] psData PS_HISTORY 에 ${year}년 PS 가 없습니다`);
+  return `${year}년분 기본급의 ${won(pct)}%(연봉의 ${Math.round(pct / BASIC_RATIO)}%)`;
+};
+const semisEntryPaySupplement = `
+<h2>초봉과 PS, 숫자의 기준</h2>
+<ul>
+<li>삼성전자 DS 5,300만원은 2022년 11월 5,150만원에서 오른 금액입니다. 그 뒤 바뀐 금액은 확인하지 못했습니다.</li>
+<li>SK하이닉스 학사 초임은 2023년 5,300만원, 2024년 5,348만원, 2025년 5,406만원으로 보도됐습니다.</li>
+<li>PS는 ${skPs(2024)}, ${skPs(2025)}입니다. 입사한 해에는 근무 기간에 따라 적을 수 있습니다. 2026년분은 <a href="/calc/sk-hynix-bonus">SK하이닉스 성과급 계산기</a>에서 가늠해 보세요.</li>
+</ul>
+`;
+
 const skHynixWage2026Supplement = `
 <h2>2026년 9월 27일 기준 확인 사항</h2>
 <p>이 글은 2026년 5월 임금협상 초기에 쓴 분석입니다. 그 뒤 확정된 내용을 날짜와 출처를 붙여 정리합니다. 본문 PS 추이 표의 2026년 행은 작성 당시의 전망으로, 상반기 실적과 맞지 않아 취소선으로 철회했습니다.</p>
@@ -215,7 +230,7 @@ const skHynixWage2026Supplement = `
 <li><strong>2025년 임금교섭</strong> — 2025년 9월 임금 6.0% 인상으로 타결됐습니다(파이낸셜뉴스 2025-09-01 보도 기준).</li>
 <li><strong>성과급(PS) 지급 방식</strong> — 재원은 영업이익의 ${SKH_POOL_PCT}%(상한 없음)입니다. ${AGREEMENT_2026.appliesFrom} 당해 ${SKH_SPLIT.cashNowPct + SKH_SPLIT.stockNowPct}%(현금 ${SKH_SPLIT.cashNowPct}% + 자사주 ${SKH_SPLIT.stockNowPct}%)를 지급하고, 나머지 ${SKH_SPLIT.stockYear1Pct + SKH_SPLIT.stockYear2Pct}%는 1년 뒤·2년 뒤 주식으로 ${SKH_SPLIT.stockYear1Pct}%씩 나눠 지급합니다(보도 기준).</li>
 <li><strong>2025년 실적분 PS</strong> — 기본급 대비 ${SKH_PS_2025_RATE}%(2026년 2월 5일 지급, 보도 기준). 같은 해 연결 영업이익은 ${SKH_PS_2025.opTril}조원(DART 사업보고서)입니다.</li>
-<li><strong>2026년 실적</strong> — 상반기 영업이익 약 ${H1_2026_PROFIT_TRIL}조원(회사 실적 발표). 2026년분 PS 지급률은 2027년 초 연간 실적 발표 뒤 확정됩니다.</li>
+<li><strong>2026년 실적</strong> — 상반기 영업이익 약 ${H1_2026_PROFIT_TRIL}조원(회사 실적 발표), 1~3분기 누적은 약 ${Q1_Q3_2026_PROFIT_TRIL}조원입니다. 2026년분 PS 지급률은 2027년 초 연간 실적 발표 뒤 확정됩니다.</li>
 </ul>
 <p>연도별 PS·PI 이력은 <a href="/guides/sk-hynix-ps-history-2026-prospect">SK하이닉스 PS 연도별 지급률과 2026 지급 방식</a>에, 새 지급 방식의 세후 금액은 <a href="/calc/sk-hynix-bonus">SK하이닉스 성과급 계산기</a>에 정리돼 있습니다. 계산기 결과는 입력한 영업이익을 가정한 시나리오이며 전망이 아닙니다.</p>
 `;
@@ -437,6 +452,7 @@ export const guideSupplements: Record<string, string> = {
   "retirement-planning": retirementPlanningSupplement,
   "samsung-medison-salary-2026": samsungMedisonSupplement,
   "samsung-opi-forecast-2027": samsungOpiForecastSupplement,
+  "semiconductor-entry-salary-2026": semisEntryPaySupplement,
   "side-hustle-tax-2026": sideHustleSupplement,
   "sk-hynix-ps-forecast-2027": skHynixPsForecastSupplement,
   "sk-hynix-wage-2026": skHynixWage2026Supplement,

@@ -135,8 +135,8 @@ const RELATED_GUIDES = [
  },
  {
  slug: "semiconductor-entry-salary-2026",
- title: "반도체 신입 학사·석사·박사 초봉",
- description: "5,300만원 ~ 1억원의 학력별 격차와 5년 누적 보상.",
+ title: "반도체 신입 학사 초봉",
+ description: "두 회사 초봉 보도값과 성과급 차이.",
  emoji: "🎓",
  },
  {

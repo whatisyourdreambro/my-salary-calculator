@@ -189,7 +189,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 200000,
   "lang": "ko",
-  "contentChars": 5431
+  "contentChars": 5430
  },
  {
   "slug": "comprehensive-income-tax",
@@ -1763,7 +1763,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4324
+  "contentChars": 4315
  },
  {
   "slug": "semiconductor-cycle-2026",
@@ -1786,7 +1786,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "samsung-vs-hynix-employee-comparison",
   "title": "삼성전자 vs SK하이닉스: 신입 보상·복지·주식 완전 비교 ⚖️",
-  "description": "초봉, 사이닝 보너스, OPI/TAI vs PS/PI, 자사주 제도, 사택까지. 6가지 판단 기준으로 정리.",
+  "description": "초봉, OPI/TAI vs PS/PI, 자사주 제도, 사택까지. 6가지 판단 기준으로 정리.",
   "category": "주식",
   "tags": [
    "삼성전자",
@@ -1799,7 +1799,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-06",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3850
+  "contentChars": 3670
  },
  {
   "slug": "chip-stock-tax-guide",
@@ -2002,12 +2002,12 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4799
+  "contentChars": 4787
  },
  {
   "slug": "sk-hynix-wage-2026",
-  "title": "SK하이닉스 2026 임금협상과 PS 1,500% 시대 - HBM 슈퍼사이클 보상 분석 💰",
-  "description": "2024년 PS 1,500%를 기록한 SK하이닉스. 2026년 임단협 주요 변수와 PS 받고 해야 할 3가지 행동까지.",
+  "title": "SK하이닉스 2026 임금협상 타결과 PS 2,964% - 보상 분석 💰",
+  "description": "2025년분 PS 2,964%와 2026년 임금 6.3% 인상. PS 받고 해야 할 3가지 행동까지.",
   "category": "주식",
   "tags": [
    "SK하이닉스",
@@ -2021,7 +2021,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5035
+  "contentChars": 5002
  },
  {
   "slug": "samsung-hynix-2026-deepdive",
@@ -2040,7 +2040,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5294
+  "contentChars": 5127
  },
  {
   "slug": "semiconductor-performance-bonus-tax",
@@ -2084,8 +2084,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "semiconductor-entry-salary-2026",
-  "title": "반도체 신입 초봉 2026 - 학사·석사·박사 격차와 5년 누적 보상 시뮬레이션 🎓",
-  "description": "삼성전자·SK하이닉스 학력별 초봉 비교(학사 5,300만원 ~ 박사 1억원), 직무별 격차, 5년 누적 보상까지.",
+  "title": "반도체 신입 초봉 2026 - 삼성·하이닉스 초봉과 성과급 비교 🎓",
+  "description": "학사 초봉은 삼성전자 5,300만원(2022년), 하이닉스 5,406만원(2025년) 보도.",
   "category": "주식",
   "tags": [
    "신입초봉",
@@ -2100,7 +2100,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4964
+  "contentChars": 4828
  },
  {
   "slug": "chip-rsu-stock-tax-2026",
@@ -5278,7 +5278,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4054
+  "contentChars": 4044
  },
  {
   "slug": "deloitte-anjin-salary-2026",
@@ -5297,7 +5297,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4040
+  "contentChars": 4037
  },
  {
   "slug": "hl-mando-salary-2026",
@@ -5335,7 +5335,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5087
+  "contentChars": 5071
  },
  {
   "slug": "banker-starting-salary-2026",
@@ -5512,7 +5512,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11395
+  "contentChars": 11389
  },
  {
   "slug": "sk-hynix-ps-cash-vs-stock-scenarios-2026",
@@ -5532,7 +5532,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11449
+  "contentChars": 11443
  },
  {
   "slug": "samsung-bonus-treasury-stock-15-trillion-2026",
@@ -5552,7 +5552,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11665
+  "contentChars": 11656
  },
  {
   "slug": "samsung-vs-sk-hynix-stock-bonus-2026",
@@ -5572,7 +5572,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-09-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 13222
+  "contentChars": 13216
  },
  {
   "slug": "samsung-special-bonus-q3-preview-2027",
@@ -5593,6 +5593,6 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 12050
+  "contentChars": 12008
  }
 ];
