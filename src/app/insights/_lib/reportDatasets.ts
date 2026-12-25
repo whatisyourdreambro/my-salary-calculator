@@ -238,7 +238,7 @@ const BONUS_COLUMNS: Record<string, string> = {
   percentOfBase: "월 기본급 대비 % (해당 시)",
   percentOfSalary: "연봉 대비 % (해당 시)",
   fixedAmountManwon: "정액 (만원, 해당 시)",
-  status: "지급 상태 — 원문 note 기준 paid·tentative·not_paid 분류. 실제 지급을 재검증한 값이 아니며 note의 예상·잠정·귀속 연도 조건을 확인",
+  status: "지급 상태 — 원문 기준 paid·tentative·not_paid 분류. 실제 지급을 재검증한 값이 아니며 note의 예상·잠정·귀속 연도 조건을 확인",
   grade: "데이터 등급 — 원문 source 표기 기준 공시 또는 보도. 출처 원문 재검증 여부를 뜻하지 않음",
   source: "출처 (매체·공시)",
   note: "특이사항 원문 (실적 귀속 연도·부결·재협상 등)",

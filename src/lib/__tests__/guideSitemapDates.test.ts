@@ -13,9 +13,12 @@ import { koGuides } from "@/lib/guidesContent";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
+import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 
 const TODAY_KST = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 const bySlug = new Map(koGuides.map((g) => [g.slug, g]));
+/** 2026-12-25 전체 점검에서 고친 글은 사이트맵 날짜가 그날보다 이르지 않다 */
+const withReview = (slug: string, day: string) => (GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
 // 링크 한 줄만 받은 보강 — 날짜를 올리지 않는다(lens-meta-F01 검증).
 const LINK_ONLY = new Set([
   "etf-beginner", "basic-pension-65-2026", "health-insurance-2026-guide", "retirement-planning", "public-company-salary-ranking-2026",
@@ -104,22 +107,36 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
     for (const slug of Object.keys(GUIDE_SITEMAP_ONLY_REVISED)) {
       const guide = bySlug.get(slug)!;
       const content = getGuideContentDate(guide);
-      expect(getGuideSitemapDate(guide), slug).toBe(GUIDE_SITEMAP_ONLY_REVISED[slug]);
+      expect(getGuideSitemapDate(guide), slug).toBe(withReview(slug, GUIDE_SITEMAP_ONLY_REVISED[slug]));
       expect(GUIDE_SITEMAP_ONLY_REVISED[slug] > content, `${slug}: 효과 없는 행`).toBe(true);
       // 칩은 내용 수정일 ≠ 발행일일 때만 붙는다(GuidePageClient). modifiedDate 가 없는 글은 계속 칩이 없다.
       if (!guide.modifiedDate) expect(content, slug).toBe(guide.publishedDate);
     }
-    // 표에 없는 글은 종전과 같다
+    // 표에 없는 글은 종전과 같다(전체 점검에서 고친 글만 그날로)
     for (const guide of koGuides.filter((g) => !(g.slug in GUIDE_SITEMAP_ONLY_REVISED))) {
-      expect(getGuideSitemapDate(guide), guide.slug).toBe(getGuideContentDate(guide));
+      expect(getGuideSitemapDate(guide), guide.slug).toBe(withReview(guide.slug, getGuideContentDate(guide)));
     }
+  });
+
+  it("전체 점검 목록 — 실제 글이고, 겹치지 않으며, 화면 날짜는 바꾸지 않고, 날짜는 오늘(KST) 이전이다", () => {
+    expect(GUIDE_FULL_REVIEW_DAY).toBe("2026-12-25");
+    expect(GUIDE_FULL_REVIEW_DAY <= TODAY_KST).toBe(true);
+    expect(GUIDE_FULL_REVIEW_SLUGS.size).toBeGreaterThan(150);
+    for (const slug of GUIDE_FULL_REVIEW_SLUGS) {
+      const guide = bySlug.get(slug);
+      expect(guide, slug).toBeDefined();
+      expect(getGuideContentDate(guide!) < GUIDE_FULL_REVIEW_DAY, slug).toBe(true);
+      expect(getGuideSitemapDate(guide!), slug).toBe(GUIDE_FULL_REVIEW_DAY);
+    }
+    // 기준 글(자동 광고 확인용)은 이번에도 손대지 않았다
+    expect(GUIDE_FULL_REVIEW_SLUGS.has("nurse-salary")).toBe(false);
   });
 
   it("보강이 있는 칩 없는 글은 모두 행이 있거나 링크 한 줄 보강이다 — 보강을 더하고 날짜를 잊지 않게", () => {
     const missing = Object.keys(guideSupplements).filter((slug) => {
       const guide = bySlug.get(slug);
       if (!guide) return false;
-      return getGuideContentDate(guide) === guide.publishedDate && !(slug in GUIDE_SITEMAP_ONLY_REVISED) && !LINK_ONLY.has(slug);
+      return getGuideContentDate(guide) === guide.publishedDate && !(slug in GUIDE_SITEMAP_ONLY_REVISED) && !GUIDE_FULL_REVIEW_SLUGS.has(slug) && !LINK_ONLY.has(slug);
     });
     expect(missing).toEqual([]);
   });
@@ -136,7 +153,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
     expect(rows).toHaveLength(Object.keys(GUIDE_SITEMAP_ONLY_REVISED).length);
     for (const { url, date } of rows) {
       const slug = url.slice("https://www.moneysalary.com/guides/".length);
-      expect(date, slug).toBe(GUIDE_SITEMAP_ONLY_REVISED[slug]);
+      expect(date, slug).toBe(withReview(slug, GUIDE_SITEMAP_ONLY_REVISED[slug]));
     }
   }, 35_000);
 });
@@ -162,22 +179,22 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "energy-voucher-2026": ["aa1bdae2ca987167", "2026-11-15"],
   "etf-beginner": ["02d83e22676c9dea", "2026-05-16"],
   "financial-income-tax": ["944a9b785ee6d62d", "2026-11-03"],
-  "first-home-2026-strategy": ["637e764bf9660f8b", "2026-11-03"],
+  "first-home-2026-strategy": ["30fac7642e3eae7b", "2026-12-25"],
   "four-major-insurance-complete": ["a749e0f2aeaff996", "2026-11-03"],
   "gap-investment-risk": ["d65abbf98c3a3bfc", "2026-11-03"],
   "health-insurance-2026-guide": ["4e29f8373682e474", "2026-10-03"],
-  "hl-mando-salary-2026": ["2009f28dd7f15a68", "2026-11-03"],
+  "hl-mando-salary-2026": ["9b6fc0e1fe90c437", "2026-12-25"],
   "isa-account-guide": ["e2d7d468d84cc321", "2026-11-03"],
   "kai-salary-2026": ["691e4ded995b694d", "2026-11-03"],
   "minimum-wage-impact-2026": ["85d5f0028af37646", "2026-11-03"],
   "n-job-tax-2026": ["2546c08b4dc0201d", "2026-11-03"],
-  "national-pension-strategy-2026": ["0dfe7f35413281d9", "2026-11-03"],
+  "national-pension-strategy-2026": ["1cd901d5acebd066", "2026-12-25"],
   "newlywed-tax-benefits-2026": ["16bb6961a12c90ec", "2026-11-03"],
   "nurse-salary": ["1851d4e7104374c5", "2026-09-25"],
   "one-home-capital-gains-12eok-2026": ["5a35e5d313cce9db", "2026-10-06"],
-  "p2p-investment-risk": ["ff033d846b67b199", "2026-11-03"],
+  "p2p-investment-risk": ["9dfe06cd777e4a0f", "2026-12-25"],
   "parental-leave-6plus6-2026": ["28490840138b395c", "2026-11-03"],
-  "parental-leave-complete-guide": ["01b428520bdfd21c", "2026-11-03"],
+  "parental-leave-complete-guide": ["52a529ac8f180523", "2026-12-25"],
   "performance-pay-complete-2026": ["23180f7860fc6d5a", "2026-11-03"],
   "property-downsizing-1home-2026": ["7d3ed133915d5197", "2026-11-01"],
   "public-company-salary-ranking-2026": ["b1f052703c1893b4", "2026-10-03"],
@@ -187,23 +204,24 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "retirement-planning-30s": ["c8f0117f1e097b74", "2026-11-03"],
   "samsung-bonus-treasury-stock-15-trillion-2026": ["6eb9160a28aca510", "2026-11-20"],
   "samsung-medison-salary-2026": ["ecd2a15f74d1abae", "2026-11-03"],
-  "samsung-opi-forecast-2027": ["219ef096c55f1e9d", "2026-11-18"],
+  "samsung-opi-forecast-2027": ["bc810ece1d035c34", "2026-12-25"],
   "samsung-opi-tai-complete-2026": ["995857fcfc051ca8", "2026-10-08"],
   "samsung-special-bonus-q3-preview-2027": ["7e7096d32bb41c17", "2026-11-20"],
   "samsung-vs-sk-hynix-stock-bonus-2026": ["8ee92a1823af7b1f", "2026-11-18"],
-  "samsung-wage-negotiation-2026": ["99837c3b3d2c45b5", "2026-11-01"],
-  "side-hustle-tax-2026": ["1ef59ab5d22ff447", "2026-11-03"],
+  "samsung-wage-negotiation-2026": ["753366178df2a2cf", "2026-12-25"],
+  "side-hustle-tax-2026": ["a5f033007286c39d", "2026-12-25"],
   "sk-hynix-ps-cash-vs-stock-scenarios-2026": ["ea8424f216eae7f4", "2026-11-18"],
-  "sk-hynix-ps-forecast-2027": ["ddfc1050118f2634", "2026-11-18"],
+  "sk-hynix-ps-forecast-2027": ["a785d39bc522e068", "2026-12-25"],
   "sk-hynix-stock-2026": ["e11ce6ebce990a3b", "2026-11-03"],
-  "sk-hynix-wage-2026": ["a286d5922ca6a845", "2026-11-18"],
+  "sk-hynix-wage-2026": ["6dcba45b7574ec20", "2026-12-25"],
   "social-insurance-reduction": ["f664265068b59501", "2026-11-03"],
-  "tax-refund-mistakes-2026": ["47a9348456de53bb", "2026-11-03"],
+  "tax-refund-mistakes-2026": ["bd9f82a311755844", "2026-12-25"],
   "temp-two-home-3year-rule-2026": ["a9bf9822802e740a", "2026-11-01"],
-  "unemployment-benefits-complete": ["75ce4bb76c1c50c6", "2026-11-18"],
+  "unemployment-benefits-complete": ["82240ea83172ac08", "2026-12-25"],
   "unemployment-insurance-2026": ["8c97bf0cc9cb523e", "2026-11-03"],
   "vat-filing-2026": ["b88455d06fb69eff", "2026-11-03"],
   "year-end-tax-2026": ["0e6877c204c8d3a0", "2026-11-03"],
+  "multi-home-heavy-tax-2026": ["39f17af8a50dba60", "2026-12-25"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);

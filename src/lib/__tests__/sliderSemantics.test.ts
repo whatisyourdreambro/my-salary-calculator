@@ -17,6 +17,8 @@ describe("single-value slider semantics", () => {
     expect(thumb).toContain('aria-valuetext="15,000원"');
     expect(thumb).toContain('aria-valuemin="10000"');
     expect(thumb).toContain('aria-valuemax="50000"');
+    // Control for the disabled case below: an enabled thumb is in the tab order.
+    expect(thumb).toContain('tabindex="0"');
     expect(html.match(/id="salary"/g)).toHaveLength(1);
   });
 

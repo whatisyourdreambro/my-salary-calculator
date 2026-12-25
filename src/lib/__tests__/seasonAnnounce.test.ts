@@ -686,6 +686,17 @@ describe("validateRegistry", () => {
     ]);
   });
 
+  // 위아래 시험은 등록부에서 뽑은 목록을 다시 등록부와 대조한다. 실제 사이트맵과의 대조는 사람이 돌리는 CLI(check)에만 있어
+  // live 행의 주소가 사이트맵에서 빠지거나 오타가 나도 npm test 는 통과했다 — 그 check 를 여기서 돌린다(2026-12-25).
+  // sitemap() 은 require("@/…") 를 써서 vitest 안에서는 부를 수 없다. 오류가 있으면 check 가 exit 1 → execFileSync 가 던진다.
+  it("실제 사이트맵·ROUTE_OVERRIDES 와 대조해도 오류 0건 (season-announce.ts check)", () => {
+    const out = execFileSync(process.execPath, ["--import", "tsx", "scripts/season-announce.ts", "check"], {
+      cwd: process.cwd(), encoding: "utf8", timeout: 60_000, maxBuffer: 4 * 1024 * 1024,
+    });
+    expect(out).toContain(`등록부 ${REG.rows.length}행 (live ${liveUrls(REG).length} `);
+    expect(out).toMatch(/오류 0 · 경고 \d+/);
+  }, 65_000);
+
   it("사이트맵에 없는 live URL 을 잡는다", () => {
     const sm = sitemapOk().filter((u) => u !== "/home-loan");
     expect(validateRegistry(REG, sm, overridesOk())).toEqual(["/home-loan: live 인데 사이트맵에 없음"]);
@@ -831,11 +842,14 @@ describe("런타임 격리", () => {
 
   it("src 의 어떤 모듈도 seasonAnnounce·시즌 등록부를 import 하지 않는다", () => {
     const hits: string[] = [];
+    let scanned = 0;
     for (const f of walk(resolve(ROOT, "src"))) {
+      scanned += 1;
       if (f.endsWith(join("lib", "seasonAnnounce.ts"))) continue;
       const text = readFileSync(f, "utf8");
       if (/seasonAnnounce|season-urls-2026-27/.test(text)) hits.push(f);
     }
     expect(hits).toEqual([]);
-  });
+    expect(scanned).toBeGreaterThan(500); // 폴더를 못 읽어 빈 검사가 되는 일 방지
+  }, 30_000); // src 전체 파일을 읽는다 — PC 가 바쁘면 기본 5초를 넘긴다
 });

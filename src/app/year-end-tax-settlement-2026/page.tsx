@@ -29,7 +29,7 @@ export const metadata: Metadata = buildPageMetadata({
  path: "/year-end-tax-settlement-2026",
  ogType: "article",
  publishedTime: "2026-01-15",
- modifiedTime: "2026-11-15T00:00:00+09:00",
+ modifiedTime: "2026-12-25T00:00:00+09:00",
  keywords: [
  "근로자 연말정산 2026",
  "2026 연말정산",
@@ -135,7 +135,7 @@ export default function YearEndTaxSettlement2026Page() {
  slug: "year-end-tax-settlement-2026",
  url: "/year-end-tax-settlement-2026",
  publishedDate: "2026-01-15",
- modifiedDate: "2026-11-15T00:00:00+09:00",
+ modifiedDate: "2026-12-25T00:00:00+09:00",
  }),
  speakableLd({
  url: "/year-end-tax-settlement-2026",
@@ -153,7 +153,7 @@ export default function YearEndTaxSettlement2026Page() {
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  13월의 월급, <span className="text-electric">제대로 받기</span>
  </h1>
- <PublishedMeta publishedDate="2026-01-15" updatedDate="2026-11-15" className="mb-2" />
+ <PublishedMeta publishedDate="2026-01-15" updatedDate="2026-12-25" className="mb-2" />
  <YearEndTaxCluster />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
  성과급 세금과 6대 공제를 점검하고, 1월 15일(금) 열리는

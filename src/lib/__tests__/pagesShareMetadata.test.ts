@@ -64,5 +64,5 @@ describe('Pages share metadata ownership', () => {
     expect(result.robots.googleBot).toBeNull();
     expect(result.alternates.canonical).toBeNull();
     expect(result.alternates.types['application/rss+xml']).toEqual([{ url: 'https://metadata-fixture.invalid/rss.xml' }]);
-  });
+  }, 20_000); // The child process alone may take up to its own 10-second limit.
 });

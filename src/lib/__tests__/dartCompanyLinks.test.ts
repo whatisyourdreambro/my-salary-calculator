@@ -35,21 +35,30 @@ import { resolveCompanyRouteId } from "@/lib/salary-data/dartLite";
 
 const validIds = new Set(companyRepository.getAll().map((c) => c.id));
 
-/** "/salary-db/{id}" 형태만 검사 — lite(/salary-db/listed/…)·null 은 대상 아님 */
-function deadFromHrefs(hrefs: (string | null | undefined)[]): string[] {
+/** "/salary-db/{id}" 형태만 검사 — lite(/salary-db/listed/…)·null 은 대상 아님.
+ *  minChecked: 링크가 통째로 사라져 검사할 것이 없는데 통과하는 일을 막는 하한(2026-12-25 실측보다 낮게 잡음) */
+function deadFromHrefs(hrefs: (string | null | undefined)[], minChecked: number): string[] {
   const dead: string[] = [];
+  let checked = 0;
   for (const href of hrefs) {
     if (!href) continue;
-    const m = /^\/salary-db\/([a-z0-9-]+)$/.exec(href);
-    if (m && !validIds.has(m[1])) dead.push(href);
+    const m = /^\/salary-db\/([^/]+)$/.exec(href);
+    if (!m) {
+      expect(href).toMatch(/^\/salary-db\/listed\/[0-9A-Z]{6}$/);
+      continue;
+    }
+    checked++;
+    if (!validIds.has(m[1])) dead.push(href);
   }
+  expect(checked).toBeGreaterThanOrEqual(minChecked);
   return dead;
 }
 
 describe("DART 파생 회사 링크", () => {
   it("TOP100 표의 companyId 가 전부 실재 라우트", () => {
     const dead = deadFromHrefs(
-      dartTop100.map((r) => (r.companyId ? `/salary-db/${r.companyId}` : null))
+      dartTop100.map((r) => (r.companyId ? `/salary-db/${r.companyId}` : null)),
+      30, // 실측 49
     );
     expect(dead).toEqual([]);
   });
@@ -58,22 +67,27 @@ describe("DART 파생 회사 링크", () => {
     const dead = deadFromHrefs(
       dartIndustryRows.map((r) =>
         r.topCompany.companyId ? `/salary-db/${r.topCompany.companyId}` : null
-      )
+      ),
+      10, // 실측 17
     );
     expect(dead).toEqual([]);
   });
 
   it("랭킹 3종·업종 랭킹의 행 링크가 전부 실재 라우트", () => {
-    const hrefs = [
-      ...topRaiseRows.map((r) => r.href),
-      ...topTenureRows.map((r) => r.href),
-      ...topEmployeesRows.map((r) => r.href),
-      ...industryRankings.flatMap((ir) => ir.topRows.map((r) => r.href)),
+    // 표마다 따로 센다 — 합계로만 세면 한 표의 링크가 전부 사라져도 다른 표가 하한을 채워 통과한다
+    const lists: [string, (string | null)[], number][] = [
+      ["인상률", topRaiseRows.map((r) => r.href), 5], // 실측 11
+      ["근속", topTenureRows.map((r) => r.href), 20], // 실측 31
+      ["직원 수", topEmployeesRows.map((r) => r.href), 60], // 실측 82
+      ["업종별", industryRankings.flatMap((ir) => ir.topRows.map((r) => r.href)), 150], // 실측 219
     ];
-    expect(deadFromHrefs(hrefs)).toEqual([]);
+    for (const [name, hrefs, min] of lists) expect(deadFromHrefs(hrefs, min), name).toEqual([]);
   });
 
   it("회사 id 키 맵(통계·업종순위)이 전부 실재 라우트", () => {
+    // 실측 276·241 — 맵이 비면 아래 검사가 공허해진다
+    expect(dartCompanyStatsById.size).toBeGreaterThan(200);
+    expect(industryRankingByCompanyId.size).toBeGreaterThan(180);
     const deadStats = [...dartCompanyStatsById.keys()].filter((k) => !validIds.has(k));
     const deadRank = [...industryRankingByCompanyId.keys()].filter((k) => !validIds.has(k));
     expect({ deadStats, deadRank }).toEqual({ deadStats: [], deadRank: [] });

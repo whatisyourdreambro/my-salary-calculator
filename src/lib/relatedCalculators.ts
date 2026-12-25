@@ -50,7 +50,7 @@ export const CATEGORY_RECOMMENDATIONS: Record<string, RelatedItem[]> = {
  { path: "/tools/finance/bonus", title: "성과급 세금 계산기", description: "회사 무관 일반 성과급 세후", icon: "Gift" },
  ],
  loan: [
- { path: "/tools/real-estate/dsr", title: "DSR 한도 계산기", description: "총부채원리금상환비율", icon: "Percent" },
+ { path: "/tools/real-estate/dsr", title: "DSR 계산기", description: "총부채원리금상환비율", icon: "Percent" },
  { path: "/tools/real-estate/ltv", title: "LTV 담보인정비율", description: "주택담보대출 한도", icon: "Scale" },
  { path: "/savings-interest-2026", title: "적금·예금 이자 계산기", description: "정기적금/예금 만기 원리금", icon: "PiggyBank" },
  { path: "/tools/finance/installment", title: "할부 이자 계산기", description: "신용카드 할부·카드론", icon: "CreditCard" },
@@ -92,7 +92,7 @@ export const CATEGORY_RECOMMENDATIONS: Record<string, RelatedItem[]> = {
  { path: "/auto-tax-2026", title: "자동차세 계산기", description: "배기량·차령·연납 5% 공제", icon: "Calculator" },
  { path: "/tools/real-estate/gift-tax", title: "증여세 계산기", description: "가족 간 증여 한도", icon: "Heart" },
  { path: "/home-loan", title: "주택담보대출", description: "모기지 시뮬레이션", icon: "Home" },
- { path: "/tools/real-estate/dsr", title: "DSR 한도", description: "총부채원리금상환비율", icon: "Percent" },
+ { path: "/tools/real-estate/dsr", title: "DSR", description: "총부채원리금상환비율", icon: "Percent" },
  ],
  life: [
  { path: "/hub/daily-life", title: "생활·건강·가족 허브", description: "생활비·건강·육아 계산기 모음", icon: "Users" },

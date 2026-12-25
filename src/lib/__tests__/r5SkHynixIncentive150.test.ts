@@ -3,12 +3,13 @@
 //
 // 종전 max 50 은 PS 옛 상한(월 기본급의 1,000% = 연봉의 최대 50% 가량, 이투데이 2023-02-01)이다. 노사가 2025년 9월 상한을 폐지했고
 // (파이낸셜뉴스 2025-09-01, 한국경제 2025-09-04), 2025년분 PS 는 2,964%로 연봉 1억원 직원이 1억4,820만원(연봉의 약 148%)을 받았다
-// (뉴시스 2026-02-04). 회사 기록의 base(신입 5,300만)는 PS·PI 를 뺀 연 고정급(연봉)이고 incentive % 도 그 대비다 — 회사 카드도
+// (뉴시스 2026-02-04). 회사 기록의 base(신입 5,400만)는 PS·PI 를 뺀 연 고정급(연봉)이고 incentive % 도 그 대비다 — 회사 카드도
 // '연봉 대비 비율'로 적는다. 그런데 비교 문단은 숫자 앞에 '기본급의'를 하드코딩했고, 이 사이트에서 '기본급의 N%'는 월 기본급
 // 기준으로 읽힌다(/calc/sk-hynix-bonus '기본급의 2,964%'). 그래서 CompanyProfile.incentiveBasis '연봉'을 SK하이닉스에만 두고,
 // 비교 문단은 그 회사 숫자 앞에 '연봉'을 쓴다. 뒤 회사일 때 꼬리 '% 수준으로'는 '%로'로 줄였다(더 짧게 쓸 수 있으면 줄인다).
 // SK하이닉스가 없는 쌍의 문단은 종전 글자 그대로이고, 바뀐 세 문장은 모두 종전보다 좁다(InArticleAd 위).
-// 회사 기록 lastUpdated 는 바꾸지 않는다(제자리 사실 정정 선례 fb07ae042·companyFactFixesN2a).
+// 이 정정 때 회사 기록 lastUpdated 는 바꾸지 않았다(제자리 사실 정정 선례 fb07ae042·companyFactFixesN2a). 지금 값 2026-12-25 는
+// 뒤에 직급별 연봉표를 공시 평균과 실제 지급된 성과급에 다시 맞춘 날이다(dc834c40b).
 import { readFileSync } from "node:fs";
 import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";

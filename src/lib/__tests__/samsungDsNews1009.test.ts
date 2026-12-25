@@ -135,6 +135,8 @@ describe("③④ /calc/samsung-bonus", () => {
     // 주석을 뺀 소스로 본다 — 형제 사이의 JSX 주석이 아래 '맨 끝' 판정을 흐리지 않게
     const layout = code("src/app/calc/layout.tsx");
     const at = (s: string) => layout.indexOf(s);
+    // 비교할 자리가 실제로 있어야 한다 — 못 찾으면 -1 이라 아래 비교가 늘 참이 된다
+    for (const tag of ["<InArticleAd />", "<CoupangBanner", "<HomeTopAd />", "<FloatingShareBar />"]) expect(at(tag), tag).toBeGreaterThan(-1);
     expect(at("<CalcNewsNote />")).toBeGreaterThan(at("<HomeTopAd />"));
     expect(at("<CalcNewsNote />")).toBeGreaterThan(at("<FloatingShareBar />"));
     // 맨 끝: CalcNewsNote 뒤에는 광고 아래 링크 상자(TopicNextSteps — B12, 2026-11-01), '만든 사람과 확인 방법' 상자

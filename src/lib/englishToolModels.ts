@@ -195,9 +195,12 @@ export function calculateEnglishTool(slug: EnglishToolSlug, values: EnglishToolV
       break;
     }
     case 'fire': {
-      const target = v.spending * 100 / v.withdrawal; let assets = v.current; let years = 0;
-      while (assets < target && years < 80) { assets = assets * (1 + v.annualRate / 100) + v.contribution; years += 1; }
-      metrics = [metric('target', 'Investment target under your ratio', target), metric('gap', 'Current gap to target', Math.max(0, target - v.current)), metric('progress', 'Current assets as a share of target', v.current / target * 100, 'percent'), metric('years', 'Whole years under these assumptions', assets >= target ? years : 'Not reached within 80 years', 'number')];
+      // Whole cents over hundredths of a percent give the closest number to the exact target. The tiny allowance keeps
+      // repeated addition (0.10 ten times is 0.9999…) from adding a year when the assets land exactly on the target.
+      const target = Math.round(v.spending * 100) * 100 / Math.round(v.withdrawal * 100); let assets = v.current; let years = 0;
+      const reached = () => assets >= target * (1 - 1e-12);
+      while (!reached() && years < 80) { assets = assets * (1 + v.annualRate / 100) + v.contribution; years += 1; }
+      metrics = [metric('target', 'Investment target under your ratio', target), metric('gap', 'Current gap to target', years === 0 ? 0 : target - v.current), metric('progress', 'Current assets as a share of target', v.current / target * 100, 'percent'), metric('years', 'Whole years under these assumptions', reached() ? years : 'Not reached within 80 years', 'number')];
       explanations.push(years === 0 ? 'Current assets already meet the selected target; this does not establish that retiring is safe.' : 'The years estimate assumes constant returns and end-of-year contributions. It does not model uncertain market paths or withdrawals.');
       break;
     }

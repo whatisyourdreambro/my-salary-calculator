@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
  path: "/career-stages-2026",
  ogType: "article",
  publishedTime: "2026-02-15",
- modifiedTime: "2026-05-12",
+ modifiedTime: "2026-12-25",
  keywords: [
  "20대 평균 연봉",
  "30대 평균 자산",
@@ -149,7 +149,7 @@ export default function CareerStages2026Page() {
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  단계별 <span className="text-electric">커리어·자산</span> 가이드
  </h1>
- <PublishedMeta publishedDate="2026-02-15" updatedDate="2026-05-12" className="mb-2" />
+ <PublishedMeta publishedDate="2026-02-15" updatedDate="2026-12-25" className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
  20대부터 50대까지 2024년 통계로 본 평균 연봉과 재테크 로드맵.
  </p>

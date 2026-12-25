@@ -143,23 +143,24 @@ export default function CompanyCareerLevels({ company }: Props) {
                       key={step.label}
                       className="border-b border-canvas-deep/60 last:border-0 align-top"
                     >
-                      <td className="py-3 pr-4 font-bold whitespace-nowrap">
+                      <td className="py-3 pr-2 font-bold sm:pr-4 sm:whitespace-nowrap">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span>{step.label}</span>
+                          <span className="whitespace-nowrap">{step.label}</span>
                           {step.isCapReached && (
                             <span className="inline-flex items-center rounded-full bg-orange-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-600">
                               CAP
                             </span>
                           )}
                         </div>
+                        {/* 설명은 줄바꿈한다 — 한 줄로 두면 이 열이 넓어져 영끌 금액이 휴대폰 화면 밖으로 밀린다(2026-12-25) */}
                         <div className="sm:hidden mt-1 text-xs text-faint font-normal leading-relaxed">
                           {step.description}
                         </div>
                       </td>
-                      <td className="py-3 pr-4 text-right tabular-nums font-semibold">
+                      <td className="whitespace-nowrap py-3 pr-2 text-right tabular-nums font-semibold sm:pr-4">
                         {typeof step.baseManwon === "number" ? fmt(step.baseManwon) : "—"}
                       </td>
-                      <td className="py-3 pr-4 text-right tabular-nums font-bold text-primary">
+                      <td className="whitespace-nowrap py-3 text-right tabular-nums font-bold text-primary sm:pr-4">
                         {step.totalManwon ? fmt(step.totalManwon) : "—"}
                       </td>
                       <td className="py-3 text-xs text-faint hidden sm:table-cell leading-relaxed">

@@ -38,6 +38,7 @@ import {
 import { contentEncoded } from "../../src/lib/rssFullText";
 import { visibleText, utf8Bytes } from "../../src/lib/trendBriefs/text";
 import { CLUSTER_HUBS, RSS_ITEM_OVERHEAD, RSS_PROJECTION_LIMIT, SIMILARITY, validateDraft, type TrendBriefDraft } from "../../src/lib/trendBriefs/types";
+import { pilotVerdictOf, readJsonl } from "./daily.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_DEFAULT = resolve(HERE, "..", "..");
@@ -218,8 +219,8 @@ export async function main(): Promise<number> {
   const calendar = readJson<CalendarConfig>(join(repo, "scripts/trend-publish/calendar.json"), null as unknown as CalendarConfig);
   const localCalendar = trendHome ? readJson<LocalCalendar>(join(trendHome, "calendar.local.json"), {}) : {};
   const ledger = readJson<LedgerEntry[]>(join(repo, "scripts/trend-publish/ledger.json"), []);
-  const decisions = trendHome && existsSync(join(trendHome, "decisions.jsonl")) ? readFileSync(join(trendHome, "decisions.jsonl"), "utf8") : "";
-  const pilotVerdict = /"decision":\s*"pilot-verdict"[^\n]*"value":\s*"continue"/.test(decisions);
+  // 마지막 파일럿 판정만 본다 — daily.mjs 와 같은 함수(글자 찾기는 칸 순서가 다른 줄의 'halt' 를 놓친다)
+  const pilotVerdict = trendHome ? pilotVerdictOf(readJsonl(join(trendHome, "decisions.jsonl"))) : false;
 
   const v = validateDraft(JSON.parse(readFileSync(draftPath, "utf8")));
   if (!v.ok) {

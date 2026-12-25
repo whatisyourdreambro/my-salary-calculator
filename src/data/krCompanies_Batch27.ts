@@ -36,12 +36,14 @@ export const krCompanies_Batch27: CompanyProfile[] = [
   {
     id: "deloitte-anjin",
     disclosed: {
-      avgSalaryManwon: 11711,
-      fiscalYear: "2024/25 회계연도(2025년 5월 결산)",
+      avgSalaryManwon: 11510,
+      fiscalYear: "2025/26 회계연도(2026년 5월 결산)",
       source:
-        "뉴시스 2025-10-02 '회계법인 연봉 판도 흔들렸다' — 회계법인 사업보고서(금감원 제출) 기반 1인당 평균 보수",
-      sourceUrl: "https://www.newsis.com/view/NISX20251002_0003353751",
-      note: "상장기업식 DART '직원 등 현황' 공시가 아닌 보도 기반 수치로 참고용. 유한회사지만 공인회계사법상 금감원 제출 사업보고서를 기반으로 한 보도값(빅4 중 최저). 직전 연도(2024년 5월 결산)는 1억1,473만원.",
+        "뉴스1 2026-10-01 — 회계법인 사업보고서(금감원 제출) 기반 1인당 평균 보수",
+      sourceUrl: "https://www.news1.kr/finance/general-stock/6306563",
+      // 안진 2026 사업보고서(급여 295,234,807,650원 ÷ 2,565명)로도 같은 값이다:
+      // https://www.deloitte.com/content/dam/assets-zone1/kr/ko/docs/about/2026/kr-about-deloitte-business-report-2026.pdf
+      note: "상장기업식 DART '직원 등 현황' 공시가 아닌 보도 기반 수치로 참고용(빅4 중 최저). 안진의 2026 사업보고서로 계산한 값과 같다. 직전 연도(2025년 5월 결산)는 1억1,711만원.",
     },
     name: { ko: "딜로이트안진", en: "Deloitte Anjin" },
     industry: "Accounting / Consulting",

@@ -40,9 +40,10 @@ export function main(argv = process.argv, now = new Date()) {
   mkdirSync(home, { recursive: true });
   const today = get("--today") ?? kstToday(now);
   const halt = get("--halt");
-  if (halt !== undefined) {
-    if (!halt.trim()) {
-      console.error("[review-ack] --halt 에 사유를 적을 것");
+  // 사유 없이 --halt 만 적어도 '중지' 요청이다 — 점검 기록 쪽으로 넘어가지 않게 여기서 멈춘다
+  if (argv.includes("--halt")) {
+    if (!halt?.trim() || halt.startsWith("--")) {
+      console.error("[review-ack] --halt 에 사유를 적을 것 — HALT 도 점검 기록도 쓰지 않았다");
       return 2;
     }
     writeFileSync(join(home, "HALT"), `${now.toISOString()} 운영자 중지: ${halt}\n`, "utf8");

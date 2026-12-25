@@ -30,7 +30,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/home-loan",
   ogType: "article",
   publishedTime: "2026-05-23",
-  modifiedTime: "2026-09-19",
+  modifiedTime: "2026-12-25",
   keywords: [
     "주택담보대출 계산기",
     "주담대 계산기",

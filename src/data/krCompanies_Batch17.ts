@@ -8,6 +8,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🌿",
     description: "담배공사 민영화로 탄생한 국내 1위 담배·건기식 기업. 홍삼·건강기능식품으로 바이오 사업 확장 중.",
+    // 2026-12-25 검토: 초임·성과급 지급률 보도가 없어 연봉표는 그대로 둔다. 공시 평균 1억1,500만원(근속 18.2년)은 제조·영업·사무가 '담배사업' 하나로 묶인 전 직원 값이다. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001422
     salary: {
       entry: { base: 55000000, incentive: { target: 20, max: 40, avgAmount: 14000000 } },
       junior: { base: 67000000, incentive: { target: 20, max: 40, avgAmount: 17000000 } },

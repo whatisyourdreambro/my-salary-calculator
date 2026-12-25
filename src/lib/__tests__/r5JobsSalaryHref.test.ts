@@ -76,12 +76,17 @@ describe("R5 JOBS — jobSalaryHref", () => {
   });
 
   it("값이 그대로인 칸은 href 가 기준과 바이트 단위로 같다(전 직업)", () => {
+    let unchanged = 0;
     for (const job of jobsData) {
       const base = BASE[job.id];
       linkAmounts(job).forEach((v, i) => {
-        if (v === base[i]) expect(jobSalaryHref(v), `${job.id}[${i}]`).toBe(`/salary/${base[i] * 10000}`);
+        if (v !== base[i]) return;
+        unchanged++;
+        expect(jobSalaryHref(v), `${job.id}[${i}]`).toBe(`/salary/${base[i] * 10000}`);
       });
     }
+    // 2026-12-25 실측 248칸 가운데 234칸 — 비교한 칸이 크게 줄면 이 검사는 빈 검사가 된다
+    expect(unchanged).toBeGreaterThan(200);
   });
 
   it("모든 직업 링크는 실재하는 정적 /salary 페이지를 가리키고, 정적 페이지가 없는 금액만 격자의 가장 가까운 값으로 간다", () => {

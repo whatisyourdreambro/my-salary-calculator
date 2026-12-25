@@ -61,6 +61,21 @@ describe("공식 기준표 (RL-30)", () => {
     expect(c({ base: 300_000_000_000 }).primary.value).toBe(300_000_000_000 * 0.22 - 420_000_000);
   });
 
+  it("중소기업 취업자 감면표는 조세특례제한법 제30조 제1항(법률 제22152호, 2026-12-22 공포) 제1호·제2호의 권역별 기간·율과 같다", () => {
+    const facts = CALC_AFTER_ADS_FACTS.get("/calc/smb-income-tax-break")!;
+    expect(facts.title).toBe("2027년 소득부터 적용되는 권역별 감면"); // 부칙 제12조 — 2026년 소득에는 이 표를 쓰지 않는다
+    expect(facts.columns).toEqual(["사업장 권역", "청년", "60세 이상·장애인·경력단절"]);
+    expect(facts.rows).toEqual([
+      ["1권역", "90%, 5년", "70%, 3년"], // 각 호 가목
+      ["2권역", "90%, 6년", "75%, 3년"], // 나목
+      ["3권역", "90%, 7년", "80%, 3년"], // 다목
+      ["4권역", "90%, 10년", "90%, 3년"], // 라목
+    ]);
+    expect(facts.note).toContain("과세기간당 200만원");
+    expect(facts.note).toContain("2029년 12월 31일까지 취업한 사람");
+    expect(facts.note).toContain("권역에 들어가는 지역은 시행령에서 정합니다"); // 시행령이 공포되면 문장과 이 줄을 함께 고친다
+  });
+
   it("기준표는 서버 HTML 에 table 로 들어가고 법인세 쪽은 표 다음에 링크 한 줄", () => {
     const html = render("/calc/electricity-bill");
     expect(html).toContain('data-msy-module="calc-after-ads-facts"');
@@ -90,7 +105,8 @@ describe("세금·급여 간이 계산기 상시 링크 줄 (RL-30)", () => {
     }
   });
 
-  it("표결 전 정부안 줄(월세 한도·종부세·중소기업 감면)과 스트레스 DSR 줄은 이 묶음에 없다", () => {
+  // 처음에는 표결 전 정부안이라 뺐다. 2026-12-22 공포 뒤 중소기업 감면은 링크 줄이 아니라 기준표(CALC_AFTER_ADS_FACTS)로 넣었다.
+  it("월세 한도·종부세·중소기업 감면·스트레스 DSR 쪽에는 상시 링크 줄이 없다", () => {
     for (const from of ["/calc/monthly-rent-tax-credit-quick", "/calc/comprehensive-property-tax-quick", "/calc/smb-income-tax-break", "/calc/dsr-quick"]) {
       expect(CALC_AFTER_ADS_LINKS.has(from), from).toBe(false);
     }

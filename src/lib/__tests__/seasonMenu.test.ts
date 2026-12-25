@@ -280,7 +280,9 @@ describe("푸터 시즌 섹션", () => {
 
   it.each(KEYS)("%s: 푸터에 삼성 성과급 계산기·종합소득세 2026·신설 10건이 남아 있다", (key) => {
     const footer = footerOf(buildSeasonLinks(key));
-    for (const h of ["/calc/samsung-bonus", "/year-end-tax-2026", "/tax-reform-2026", "/health-insurance-dependent"]) {
+    const added = SEASON_REST.filter((l) => l.footer && l.footer.order >= 19).map((l) => l.href);
+    expect(added).toHaveLength(10);
+    for (const h of ["/calc/samsung-bonus", "/year-end-tax-2026", ...added]) {
       expect(footer, `${key} ${h}`).toContain(h);
     }
   });

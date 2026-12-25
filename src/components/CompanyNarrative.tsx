@@ -51,7 +51,7 @@ export default function CompanyNarrative({ company }: Props) {
   const executiveTotal =
     company.salary.executive.base +
     (company.salary.executive.incentive.avgAmount || 0);
-  // 공공기관 7곳은 위 표의 신입 행이 공시 초임이라, 여기 신입 금액이 추정임을 밝힌다 (글자 수·텍스트 노드 구조는 다른 회사와 같다 — 광고 위)
+  // 공공기관 9곳은 위 표의 신입 행이 공시 초임이라, 여기 신입 금액이 추정임을 밝힌다 (글자 수·텍스트 노드 구조는 다른 회사와 같다 — 광고 위)
   const hasOfficialEntry = getOfficialEntryPay(company) !== null;
   const notes = getCompanyPayNotes(company.id);
   // 사업보고서의 남녀·부문별 값 — 아래 확인한 사실에 이미 적은 회사는 되풀이하지 않는다
@@ -77,6 +77,12 @@ export default function CompanyNarrative({ company }: Props) {
     (company.salary.lead.incentive.avgAmount || 0) +
     (company.salary.executive.incentive.avgAmount || 0)
   );
+
+  // 성과급 지급률 보도가 없어 신입·시니어 평균을 0 으로 비워 둔 회사(SK바이오사이언스) — '평균 0만원 추정'도, '지급이 없었다'도 사실이 아니다
+  const incentiveLeftOut =
+    company.salary.entry.incentive.target > 0 &&
+    company.salary.entry.incentive.avgAmount === 0 &&
+    company.salary.senior.incentive.avgAmount === 0;
 
   // 직급별 세후 월급(만원) — 위 연봉표의 월 실수령 열과 같은 행·같은 엔진·같은 기준(본인 1명, 비과세 식대 월 20만원)
   const monthlyNet = (rank: "entry" | "junior" | "senior" | "lead") =>
@@ -121,6 +127,9 @@ export default function CompanyNarrative({ company }: Props) {
               보상 구조는 별도 인센티브 없이 전액 현금 연봉 중심으로 책정되는
               것으로 알려져 있어, 기본급 자체가 곧 영끌 연봉에 해당합니다.
             </>
+          ) : incentiveLeftOut ? (
+            // 종전 문장의 낱말 폭 안에 들어가는 말(line-proof SAFE) — 광고 위 줄 수가 늘지 않는다
+            <>인센티브는 지급률 보도가 없습니다.</>
           ) : (
             <>
               인센티브는 신입 평균{" "}

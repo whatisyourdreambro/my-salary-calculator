@@ -1,6 +1,6 @@
 // 시세 스냅숏(src/data/marketSnapshot.json) 모양·범위·분류명 가드 (2026-09-27)
-// 첫 커밋 값은 2026-09-27 R-ONE 공식 엔드포인트(표본 모드, CLS_ID 1행)·ECOS(공개 sample 키)에서 받은 값이며,
-// 설계 단계에서 같은 호출로 옮겨 적은 표(천원)와 같아야 한다. 월 갱신 뒤에는 '2026-08 고정값' 블록을 새 기준월로 바꾼다.
+// 값은 R-ONE 공식 엔드포인트(표본 모드, CLS_ID 1행)·ECOS(공개 sample 키)에서 받고, 같은 호출로 따로 옮겨 적은 표(천원)와
+// 같아야 한다. 시세를 갱신하면 아래 고정값 블록을 새 기준월 값으로 바꾼다(안 바꾸면 기준월 검사가 실패해 알려 준다).
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -42,43 +42,6 @@ describe("marketSnapshot.json — 모양·범위", () => {
   });
 });
 
-describe("2026-08 고정값 — 옮겨 적은 표(천원)와 같다", () => {
-  const MEDIAN_2026_08_THOUSAND: Record<string, number> = {
-    "suwon-yeongtong": 683_000,
-    "hwaseong-dongtan": 852_500,
-    "hwaseong-byeongjeom": 389_500,
-    "yongin-giheung": 627_000,
-    "yongin-cheoin": 340_500,
-    pyeongtaek: 242_000,
-    icheon: 176_000,
-    cheongju: 185_000,
-    cheonan: 196_500,
-    asan: 192_000,
-    "seongnam-bundang": 1_729_500,
-  };
-  const MEAN_2026_08_THOUSAND_1DP: Record<string, number> = {
-    "suwon-yeongtong": 854_015.6,
-    "hwaseong-dongtan": 930_951.2,
-    "hwaseong-byeongjeom": 444_618.6,
-    "yongin-giheung": 660_823.2,
-    "yongin-cheoin": 343_168.7,
-    pyeongtaek: 273_860.7,
-    icheon: 212_767.1,
-    cheongju: 242_281.7,
-    cheonan: 238_175.9,
-    asan: 202_950.9,
-    "seongnam-bundang": 1_759_079.9,
-  };
-  it.runIf(snapshot.rone.month === "202608")("중위·평균·전국·ECOS 2026년 7월 4.48%", () => {
-    for (const [id, v] of Object.entries(MEDIAN_2026_08_THOUSAND)) expect(snapshot.rone.regions[id].median, id).toBe(v * 1000);
-    for (const [id, v] of Object.entries(MEAN_2026_08_THOUSAND_1DP)) {
-      expect(Math.round(snapshot.rone.regions[id].mean / 100) / 10, id).toBeCloseTo(v, 1);
-    }
-    expect(snapshot.rone.nationalMedian).toBe(329_000_000);
-    expect(snapshot.ecos).toMatchObject({ month: "202607", ratePct: 4.48 });
-  });
-});
-
 // 2026-11-15 N2-calc-14 갱신분: R-ONE 2026년 9월(중위·평균, 천원) + ECOS 2026년 9월 주담대 신규취급 4.88%.
 // 2026-11-15 공개 표본 모드로 조회(R-ONE 10월분은 그날 아직 없음). 스크립트 출력과 대조해 옮겨 적었다.
 describe("2026-09 고정값 — 옮겨 적은 표(천원)와 같다", () => {
@@ -108,7 +71,12 @@ describe("2026-09 고정값 — 옮겨 적은 표(천원)와 같다", () => {
     asan: 202_963.0,
     "seongnam-bundang": 1_785_204.1,
   };
-  it.runIf(snapshot.rone.month === "202609")("중위·평균·전국·ECOS 2026년 9월 4.88%", () => {
+  it("고정값 표의 기준월이 스냅숏 기준월과 같다", () => {
+    expect(snapshot.rone.month, "시세를 갱신했으면 이 블록의 중위·평균·전국·금리 값을 새 기준월 원자료로 바꾼다").toBe("202609");
+  });
+  it("중위·평균·전국·ECOS 2026년 9월 4.88%", () => {
+    expect(Object.keys(MEDIAN_2026_09_THOUSAND).sort()).toEqual(HOME_REGIONS.map((r) => r.id).sort());
+    expect(Object.keys(MEAN_2026_09_THOUSAND_1DP).sort()).toEqual(HOME_REGIONS.map((r) => r.id).sort());
     for (const [id, v] of Object.entries(MEDIAN_2026_09_THOUSAND)) expect(snapshot.rone.regions[id].median, id).toBe(v * 1000);
     for (const [id, v] of Object.entries(MEAN_2026_09_THOUSAND_1DP)) {
       expect(Math.round(snapshot.rone.regions[id].mean / 100) / 10, id).toBeCloseTo(v, 1);

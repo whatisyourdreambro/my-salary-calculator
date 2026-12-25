@@ -1,0 +1,37 @@
+// 구직급여: 평균임금이 통상임금보다 적으면 통상임금이 기초일액이다(고용보험법 제45조 제2항). 화면 설명과 용어 사전 예시의 숫자를 고정한다(2026-12-25).
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { glossaryData } from "@/data/glossaryData";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/unemployment-benefit" }));
+
+describe("통상임금 기준 구직급여", () => {
+  it("월급 300만원이 모두 통상임금이면 60%가 상한을 넘는다", () => {
+    const daily = (3_000_000 / 209) * 8;
+    expect(Math.round(daily)).toBe(114_833);
+    expect(daily * 0.6).toBeGreaterThan(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER);
+    // 평균임금(3개월 900만원 ÷ 92일)만 보면 하한액이다
+    expect((9_000_000 / 92) * 0.6).toBeLessThan(unemploymentDailyLowerBound());
+  });
+
+  it("계산기 쪽 맨 아래에 이 규칙과 근거를 적는다", async () => {
+    const { default: Page } = await import("@/app/unemployment-benefit/UnemploymentBenefitContent");
+    const text = renderToStaticMarkup(createElement(Page)).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    expect(text).toContain("월급 ÷ 209시간 × 8시간 = 114,833원입니다. 그 60%는 68,900원이라 2026년 퇴사자는 상한액인 하루 68,100원을 받습니다.");
+    expect(text).toContain("고용보험법 제45조 제2항");
+  });
+
+  it("용어 사전의 월급 300만원 예시도 두 경우를 함께 말한다", () => {
+    const examples = glossaryData.map((g) => g.example300 ?? "").filter((t) => t.includes("66,048원"));
+    expect(examples).toHaveLength(2);
+    for (const t of examples) {
+      expect(t).toContain("약 198만원");
+      expect(t).toContain("월급이 모두 통상임금이면 상한액");
+      expect(t).toContain("약 204만원");
+    }
+    expect(Math.round((66_048 * 30) / 10_000)).toBe(198);
+    expect(Math.round((68_100 * 30) / 10_000)).toBe(204);
+  });
+});

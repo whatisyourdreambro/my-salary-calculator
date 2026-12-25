@@ -29,8 +29,9 @@ describe("회사 별칭 검색 (SEASONA lib ideas[6])", () => {
     const hynix = companies.find((e) => e.href === "/salary-db/sk-hynix")!;
     expect(hynix.title).toBe("SK하이닉스");
     for (const alias of companyAliases["sk-hynix"]) expect(hynix.keywords).toContain(alias);
-    const kotra = companies.find((e) => e.href === "/salary-db/kotra");
-    if (kotra) for (const alias of companySearchAliases["kotra"]) expect(kotra.keywords).toContain(alias);
+    const kotra = companies.find((e) => e.href === "/salary-db/kotra")!;
+    expect(companySearchAliases["kotra"].length).toBeGreaterThan(0);
+    for (const alias of companySearchAliases["kotra"]) expect(kotra.keywords).toContain(alias);
   });
 
   it("제목 매칭은 별칭 매칭보다 항상 앞이다 (기존 결과 순서 보존)", () => {

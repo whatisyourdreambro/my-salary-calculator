@@ -856,7 +856,7 @@ function CompactCommaInput({
   return (
     <div>
       <label htmlFor={inputId} className="text-[10px] font-bold uppercase tracking-widest block mb-1 text-faint-blue">
-        {label} <span className="opacity-70 font-medium">({unit})</span>
+        {label} <span className="font-medium">({unit})</span>
       </label>
       <div className="relative">
         <NumberInput
@@ -895,7 +895,7 @@ function CompactPercentInput({
   return (
     <div>
       <label htmlFor={inputId} className="text-[10px] font-bold uppercase tracking-widest block mb-1 text-faint-blue">
-        {label} <span className="opacity-70 font-medium">(%)</span>
+        {label} <span className="font-medium">(%)</span>
       </label>
       <div className="relative">
         <NumberInput

@@ -4,7 +4,13 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { latestContentDate, STATIC_LAST_MODIFIED } from '@/config/siteDates';
 import { PAGE_VISIBLE_REVISION_DATES } from '@/config/pageContentRevisions';
+import { isRevisedOn20261225 } from '@/config/revisedPages20261225';
 import { koreanDay, pageRevisionFields } from '../../../scripts/lib/sitemap-freshness.mjs';
+
+// 2026-12-25 전체 점검에서 글이 실제로 달라진 쪽은 그날이 사이트맵 날짜다(revisedPages20261225.ts). 목록에 없는 쪽의 날짜는 종전 규칙 그대로다.
+const FULL_REVIEW = '2026-12-24T15:00:00.000Z';
+const reviewed = (path: string, date: string) => (isRevisedOn20261225(path) && date < FULL_REVIEW ? FULL_REVIEW : date);
+const reviewedDay = (path: string, day: string) => (isRevisedOn20261225(path) && day < '2026-12-25' ? '2026-12-25' : day);
 
 describe('sitemap editorial date integrity', () => {
   it('dates the pension, IRP and civil-pay factual corrections without refreshing the home or insurance article', () => {
@@ -22,7 +28,7 @@ describe('sitemap editorial date integrity', () => {
       ['/', '2026-10-19'], ['/calc/civil-servant-net-pay', '2026-10-23'],
       // 2026-11-01: 2027 장기요양 13.90% 확정 반영(PKG-10 DATA-01) — 요율표만 앞당긴다(홈·공무원 계산기는 그대로).
       ['/social-insurance-rates-2027', '2026-11-01'],
-    ]);
+    ].map(([path, date]) => [path, reviewedDay(path, date)]));
   }, 35_000);
 
   it('shared engine reviews set a lower bound and cannot erase newer page revisions', () => {
@@ -46,7 +52,7 @@ describe('sitemap editorial date integrity', () => {
       cwd: process.cwd(), encoding: 'utf8', timeout: 30_000, maxBuffer: 1024 * 1024,
     })) as Array<{ path: string; frequency: string; expected: string; actual: string[] }>;
     expect(rows).toHaveLength(5);
-    for (const row of rows) expect(row.actual, row.path).toEqual([row.expected]);
+    for (const row of rows) expect(row.actual, row.path).toEqual([reviewed(row.path, row.expected)]);
     expect(rows.find(row => row.path === '/calc/bonus-home-plan')?.frequency).toBe('monthly');
   }, 35_000);
 
@@ -59,15 +65,15 @@ describe('sitemap editorial date integrity', () => {
       const region=require('./src/data/regionsData.ts').regionsData[0].id;
       const changed=[...PAGE_LINK_REVIEW_PATHS,'/industry/'+industry];
       const regionPath='/region/'+region;
-      console.log(JSON.stringify({changed:changed.map(path=>({path,date:pageContentRevision(path)?.toISOString(),override:ROUTE_OVERRIDES[path]?.lastModified?.toISOString(),matches:sitemap.filter(row=>new URL(row.url).pathname===path).map(row=>row.lastModified.toISOString())})),region:{path:regionPath,date:pageContentRevision(regionPath)?.toISOString(),matches:sitemap.filter(row=>new URL(row.url).pathname===regionPath).map(row=>row.lastModified.toISOString())},untouched:['/job/nurse','/calc/loan-balance-after-payments','/en/calculators','/en/salary-converter','/fun','/guides/tax-guide','/en/guides/tax-deduction','/region'].map(path=>[path,!!pageContentRevision(path)])}));`;
+      console.log(JSON.stringify({changed:changed.map(path=>({path,date:pageContentRevision(path)?.toISOString(),override:ROUTE_OVERRIDES[path]?.lastModified?.toISOString(),matches:sitemap.filter(row=>new URL(row.url).pathname===path).map(row=>row.lastModified.toISOString())})),region:{path:regionPath,date:pageContentRevision(regionPath)?.toISOString(),matches:sitemap.filter(row=>new URL(row.url).pathname===regionPath).map(row=>row.lastModified.toISOString())},untouched:['/calc/loan-affordability','/calc/area-conversion','/en/calculators','/en/salary-converter','/tools','/guides/tax-guide','/en/guides/tax-deduction','/region'].map(path=>[path,!!pageContentRevision(path)])}));`;
     const result = JSON.parse(execFileSync(process.execPath, ['--import', 'tsx', '-e', fixture], {
       cwd: process.cwd(), encoding: 'utf8', timeout: 30_000, maxBuffer: 1024 * 1024,
     })) as { changed: Array<{path: string; date: string; override?: string; matches: string[]}>; region: {path: string; date: string; matches: string[]}; untouched: Array<[string, boolean]> };
     // 2026-11-15 (DATAB fd8c50245): 지역 상세 히어로 라벨 전체 -> 추정 정정 — 지역 상세는 10/19 대신 그 날짜.
-    expect(result.region.date, result.region.path).toBe('2026-11-14T15:00:00.000Z');
-    expect(result.region.matches, result.region.path).toEqual(['2026-11-14T15:00:00.000Z']);
+    expect(result.region.date, result.region.path).toBe(reviewed(result.region.path, '2026-11-14T15:00:00.000Z'));
+    expect(result.region.matches, result.region.path).toEqual([reviewed(result.region.path, '2026-11-14T15:00:00.000Z')]);
     for (const row of result.changed) {
-      expect(row.date, row.path).toBe('2026-10-18T15:00:00.000Z');
+      expect(row.date, row.path).toBe(reviewed(row.path, '2026-10-18T15:00:00.000Z'));
       // A later page revision recorded in ROUTE_OVERRIDES wins (latestContentDate); verify:sitemap
       // checks that date against the content-review ledger. Nothing may fall below the review date.
       const expected = row.override && row.override > row.date ? row.override : row.date;
@@ -83,7 +89,8 @@ describe('sitemap editorial date integrity', () => {
   // (collapsed FAQ[0] source = 2026 KEF survey, RL-05); all of its dates are 2026-11-03.
   it('link boxes keep the sitemap link-review date without advancing visible, OG or Article dates', () => {
     const routes = Object.keys(PAGE_VISIBLE_REVISION_DATES).sort();
-    expect(routes).toEqual(['/basic-pension-2026', '/civil-servant-pay-2027', '/health-insurance-2026']);
+    // 2026-12-25: 세 쪽 모두 본문을 다시 고쳐 예외에서 뺐다. 새 예외가 생기면 아래 검사가 다시 쓰인다.
+    expect(routes).toEqual([]);
     const fixture = `globalThis.fetch=()=>{throw new Error('Network forbidden')};
       const rows=require('./src/app/sitemap.ts').default();
       const paths=${JSON.stringify(routes)};
@@ -120,9 +127,9 @@ describe('sitemap editorial date integrity', () => {
     expect(rows.slice(0, 6)).toEqual([
       ['/calc/ordinary-wage', aug30], ['/calc/annual-leave-days', aug30],
       ['/tools/finance', sep1], ['/tools/real-estate', sep1], ['/tools/life', sep1], ['/tools/finance/dividend-tax', sep1],
-    ]);
+    ].map(([path, date]) => [path, reviewed(path, date)]));
     const hubs = rows.slice(6);
     expect(hubs).toHaveLength(7);
-    for (const [path, date] of hubs) expect(date, path).toBe(aug23);
+    for (const [path, date] of hubs) expect(date, path).toBe(reviewed(path, aug23));
   }, 35_000);
 });

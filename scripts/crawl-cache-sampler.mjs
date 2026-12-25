@@ -15,13 +15,13 @@
 // ★앞선 실행과 4시간 안에 다시 돌릴 때(예: 9/28 C01 전·후) — 시드만 바꾸는 것으로는 부족하다.
 //   앞선 실행이 모든 pass 에서 데운 캐시(HTML 엣지 캐시 1h, /salary/* 4h)가 남아 있으면 pass 1 이 오염된다.
 //   시드를 바꾸면 company·lite·calc·guides·salary 는 모집단이 몫보다 훨씬 커서 거의 안 겹치지만(운영 사이트맵
-//   실측 0~4/20·0~2/10·0/5), pay-table 은 모집단 6·몫 5 라 어떤 두 시드도 5개 중 4~5개를 공유하고, 피드 5개는
-//   매 실행 같은 URL 이다 — 이 둘은 재시드로 피할 수 없다.
+//   실측 0~4/20·0~2/10·0/5), pay-table 은 모집단(2026-12 기준 9)이 몫 5 의 두 배가 안 돼 어떤 두 시드도 1개 이상
+//   (평균 약 3개)을 공유하고, 피드 5개는 매 실행 같은 URL 이다 — 이 둘은 재시드로 피할 수 없다.
 //   그래서 두 번째 실행은 --seed 를 바꾸고 --prev 로 첫 실행의 --out JSON 을 넘긴다. 도구는 그 파일에서
 //   4시간(OVERLAP_WINDOW_MS) 안에 요청한 URL 을 '앞선 실행과 겹침'으로 보고 pass-1 분자·분모에서 빼며
 //   (집계 줄에 'carried k'), 계열 표본의 과반이 겹치면 그 계열 pass-1 HIT 를 'n/a (overlaps earlier run)' 로 찍는다.
 //   --prev 없이 --seed 가 실행일과 다르면 같은 날 기본 시드(= 실행일) 실행이 앞서 있었다고 보고 그 표본·피드와
-//   겹치는 URL 을 같은 방식으로 뺀다(이때 pay-table 은 항상 n/a). --prev 가 있으면 시드 추정 대신 실제 요청
+//   겹치는 URL 을 같은 방식으로 뺀다(이때 pay-table 은 과반이 겹쳐 n/a 가 되기 쉽다). --prev 가 있으면 시드 추정 대신 실제 요청
 //   시각으로만 판정한다(예: D+1 에 어제 시드를 다시 쓸 때 어제 --out 을 주면 4시간이 지나 아무것도 빼지 않는다).
 //   같은 시드(기본)로 --prev 없이 4시간 안에 다시 돌리면 도구가 겹침을 알 수 없다 — 그 경우 pass 1 은 믿지 말 것.
 //
@@ -94,7 +94,7 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 export const USAGE = [
   "사용법: node scripts/crawl-cache-sampler.mjs [--passes 3] [--interval 600] [--seed YYYY-MM-DD]",
   "        [--sitemap-file <path>] [--limit N] [--out <저장소 밖 json>] [--prev <앞선 --out json>]",
-  "        [--label D0] [--dry-run]",
+  "        [--label D0] [--og] [--dry-run]",
   "  --passes N       같은 표본을 N 번 잰다(1~10, 기본 3). 대표 지표는 pass-1 HIT",
   "  --interval S     pass 사이 대기 초(0~86400, 기본 600)",
   "  --seed D         표본 시드(기본 오늘 KST 날짜). 같은 시드 = 같은 표본",
@@ -111,9 +111,9 @@ export const USAGE = [
   "  UA 는 scripts/health-check.mjs 와 같은 브라우저 UA 로 고정(바꾸는 옵션 없음).",
   "",
   "  같은 날(4시간 안) 두 번째 실행: --seed <다른 날짜> --prev <첫 실행 --out>",
-  "    재시드는 company·lite·calc·guides·salary 만 겹침을 줄인다. pay-table(모집단 6·몫 5)은 어떤 시드로도",
-  "    5개 중 4~5개가 겹치고 피드 5개는 늘 같아서 재시드로 못 피한다 — 도구가 n/a 로 표시한다.",
-  "    --prev 없이 시드만 바꾸면 같은 날 기본 시드 실행과 겹친 것으로 추정해 뺀다(pay-table 은 항상 n/a).",
+  "    재시드는 company·lite·calc·guides·salary 만 겹침을 줄인다. pay-table(모집단이 몫 5 의 두 배가 안 됨)은 어떤",
+  "    시드로도 일부가 겹치고 피드 5개는 늘 같아서 재시드로 못 피한다 — 과반이 겹치면 도구가 n/a 로 표시한다.",
+  "    --prev 없이 시드만 바꾸면 같은 날 기본 시드 실행과 겹친 것으로 추정해 뺀다.",
 ].join("\n");
 
 // ── 계열 분류 ──────────────────────────────────────────────────────────────
@@ -610,7 +610,7 @@ export function overlapNote(overlap, { seed, runDate }) {
         `그 표본·피드와 ${counts}를 pass-1 지표에서 뺀다. 앞선 --out JSON 을 --prev 로 주면 실제 요청 시각으로 판정한다.`;
   return [
     head,
-    "  계열 표본의 과반이 겹치면 pass1 HIT 를 'n/a (overlaps earlier run)' 로 둔다 — pay-table(모집단 6·몫 5)과 피드는 시드를 바꿔도 거의 전부 겹친다.",
+    "  계열 표본의 과반이 겹치면 pass1 HIT 를 'n/a (overlaps earlier run)' 로 둔다 — 모집단이 작은 pay-table 은 시드를 바꿔도 일부가, 피드는 늘 전부 겹친다.",
   ];
 }
 

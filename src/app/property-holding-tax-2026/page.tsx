@@ -65,7 +65,7 @@ export const metadata: Metadata = buildPageMetadata({
   ogType: "article",
   publishedTime: "2026-05-22",
   // 2026-11-01 R2-HOLD: 결과 합계에 농어촌특별세·1세대 1주택 세액공제 반영 — sitemap override·내용 검토 원장과 같은 날
-  modifiedTime: "2026-11-01",
+  modifiedTime: "2026-12-25",
 });
 
 const FAQS = [
@@ -315,7 +315,7 @@ export default function PropertyHoldingTax2026Page() {
               <p className="text-xs text-muted-blue dark:text-canvas-300">원리금·총 이자 시뮬</p>
             </Link>
             <Link href="/tools/real-estate/dsr" className="block p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors">
-              <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">DSR 한도 계산기</p>
+              <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">DSR 계산기</p>
               <p className="text-xs text-muted-blue dark:text-canvas-300">총부채원리금상환비율</p>
             </Link>
             <Link href="/tools/real-estate/gift-tax" className="block p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors">

@@ -69,7 +69,7 @@ export function parseArgs(argv) {
     const a = argv[i];
     const val = () => {
       const v = argv[i + 1];
-      if (v === undefined || v.startsWith("--")) throw new UsageError(`${a} 값이 없습니다`);
+      if (!v || v.startsWith("--")) throw new UsageError(`${a} 값이 없습니다`);
       i += 1;
       return v;
     };
@@ -79,7 +79,9 @@ export function parseArgs(argv) {
       o.mode = m;
     } else if (a === "--today") {
       const v = val();
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(`${v}T00:00:00Z`))) throw new UsageError(`--today 형식 오류: ${v}`);
+      const t = /^\d{4}-\d{2}-\d{2}$/.test(v) ? Date.parse(`${v}T00:00:00Z`) : NaN;
+      // 2026-02-31 처럼 없는 날짜는 JS 가 3월 3일로 넘겨 버리므로 되돌려 비교한다
+      if (Number.isNaN(t) || new Date(t).toISOString().slice(0, 10) !== v) throw new UsageError(`--today 형식 오류: ${v}`);
       o.today = v;
     } else if (a === "--out") o.out = resolve(val());
     else if (a === "--max-requests") {

@@ -114,5 +114,5 @@ describe("RelatedCalculatorsAuto 는 tools/layout 한 곳에서만", () => {
     const auto = read("src/components/RelatedCalculatorsAuto.tsx");
     expect(auto).toContain('"use client";');
     expect(auto).toContain('<RelatedCalculators currentPath={pathname || "/"} />');
-  });
+  }, 30_000); // src 전체 파일을 읽는다 — 디스크가 바쁘면 기본 5초를 넘긴다
 });

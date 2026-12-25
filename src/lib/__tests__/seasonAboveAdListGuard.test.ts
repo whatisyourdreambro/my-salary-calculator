@@ -36,13 +36,16 @@ describe("연말정산 허브 맨 끝 질문형 FAQ (SE-04)", () => {
     const ads = [...src.matchAll(AD_TAG)].map((m) => m.index ?? Infinity);
     expect(ads.length).toBeGreaterThanOrEqual(4);
     for (const a of ads) expect(a).toBeLessThan(at);
-    expect(src.indexOf("YEAR_END_MORE_TOOLS.map")).toBeLessThan(at);
+    const moreTools = src.indexOf("YEAR_END_MORE_TOOLS.map");
+    expect(moreTools).toBeGreaterThan(-1); // 못 찾으면 -1 이라 아래 비교가 늘 참이 된다
+    expect(moreTools).toBeLessThan(at);
   });
 
   it("FAQPage 는 하나 — 기존 FAQS 와 합치고, 광고 위 FAQS 와 질문이 겹치지 않는다", () => {
     expect(src.match(/faqLd\(/g)).toHaveLength(1);
     expect(src).toContain("faqLd([...FAQS, ...YEAR_END_HUB_DATED_FAQS])");
     const faqsBlock = src.slice(src.indexOf("const FAQS = ["), src.indexOf("];", src.indexOf("const FAQS = [")));
+    expect(faqsBlock).toContain("question:"); // 비교할 FAQS 구간을 실제로 잘랐는지
     for (const f of YEAR_END_HUB_DATED_FAQS) expect(faqsBlock).not.toContain(f.question);
   });
 

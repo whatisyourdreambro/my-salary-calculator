@@ -409,7 +409,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
       pros: ["공기업 중 우수한 워라밸과 정시 퇴근", "건강보험 관련 탁월한 복지 혜택", "전국 지사 네트워크로 거주지 인근 근무 가능"],
       cons: ["대민 서비스 직군 민원 스트레스", "연봉 수준이 타 공기업 대비 낮은 편", "업무 다양성이 제한적"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "korea-post",

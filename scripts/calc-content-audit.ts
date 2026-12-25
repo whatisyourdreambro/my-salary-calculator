@@ -425,7 +425,7 @@ function renderMarkdown(rows: Row[], groups: BoilerplateGroup[], candidates: Row
     return a.slug.localeCompare(b.slug);
   });
 
-  // 5줄 헤더
+  // 머리글
   lines.push("# 간이 계산기 본문 실측표 (S3-1 선행)");
   lines.push("");
   lines.push(`- 생성일: ${kstToday()} (KST) · 스크립트 재실행으로 재생성 가능`);
@@ -435,9 +435,6 @@ function renderMarkdown(rows: Row[], groups: BoilerplateGroup[], candidates: Row
   );
   lines.push(
     "- 수치 의미: 설명자 = explanation 공백 정규화 글자 수(제목·description·공식·FAQ 제외) · FAQ답변자 = faqs[].a 합계 · 출처 = sources[] URL 수, 국내공식 = *.go.kr/*.or.kr 호스트 수, 해외공공 = .gov/.edu 등 · 보일러 = 다른 슬러그와 글자 단위 동일한 설명(E)/FAQ 답변(F)/유의사항(C) 그룹 ID · 색인 = explanation 있음 && FAQ ≥ 3 이면 index, 아니면 noindex · 숫자 = 설명에 숫자(예시 계산) 포함 여부"
-  );
-  lines.push(
-    "- ★ 동결: `<title>`·description(`seoText.ts` 생성분 포함)은 2026-10-09 판정 창까지 무접촉 — S3-1 은 explanation·formula·faqs·caveats·sources 본문 문자열만 수정한다(필드·컴포넌트·라우트 무접촉)."
   );
   lines.push("");
 
@@ -594,7 +591,9 @@ function renderMarkdown(rows: Row[], groups: BoilerplateGroup[], candidates: Row
   // 데이터 모델 메모
   lines.push("## 4. 데이터 모델 메모 (스크립트 자동 판정)");
   lines.push("");
-  lines.push("- `sources` 는 2026-09-12(S3-1 기반)부터 `index.ts` 병합 대상이다 — `calc.sources ?? enrichment.sources`(batch 우선). 출처 0건인 170종은 enrichment 파일(`enrichments.ts`·`enrichments-ext-{a,b,c}.ts`)에 sources 를 넣으면 '공식 계산방법 참고' 블록에 나온다. batch sources 가 있는 32종(`expandedFinance.ts`·`expandedPractical.ts`)은 enrichment sources 가 무시되므로 batch 의 SOURCES 표에서 고친다. 게이트 `src/lib/__tests__/calcSources.test.ts`(enrichment sources = 정확히 2건·https·`sourcePolicy.OFFICIAL_SOURCE_HOSTS`) · 규칙 `docs/calc-content-writing-guide-2026-09-12.md`.");
+  const withoutSources = rows.filter((r) => r.sourcesCount === 0).length;
+  const withBatchSources = [...rawBySlug.values()].filter((c) => c.sources !== undefined).length;
+  lines.push(`- \`sources\` 는 2026-09-12(S3-1 기반)부터 \`index.ts\` 병합 대상이다 — \`calc.sources ?? enrichment.sources\`(batch 우선). 출처 0건인 ${withoutSources}종은 enrichment 파일(\`enrichments.ts\`·\`enrichments-ext-{a,b,c}.ts\`)에 sources 를 넣으면 '공식 계산방법 참고' 블록에 나온다. batch sources 가 있는 ${withBatchSources}종(\`expandedFinance.ts\`·\`expandedPractical.ts\`·\`batch2.ts\`)은 enrichment sources 가 무시되므로 batch 의 SOURCES 표에서 고친다. 게이트 \`src/lib/__tests__/calcSources.test.ts\`(enrichment sources = 정확히 2건·https·\`sourcePolicy.OFFICIAL_SOURCE_HOSTS\`) · 규칙 \`docs/calc-content-writing-guide-2026-09-12.md\`.`);
   lines.push("- `notes` 필드는 없다. 유의사항은 `caveats: string[]`, 결과 해석은 compute 가 돌려주는 `CalculatorResult.note`(본문 아님) 뿐이다.");
   lines.push("- `index.ts` 병합은 `calc.x ?? enrichment.x` — batch 에 값이 있으면 enrichment 는 무시된다(설명 본문 파일 열 참고).");
   const orphanEnrichments = ENRICHMENT_FILES.flatMap(([file, map]) => Object.keys(map).filter((k) => !rawBySlug.has(k)).map((k) => `${k}(${file})`));
@@ -602,7 +601,7 @@ function renderMarkdown(rows: Row[], groups: BoilerplateGroup[], candidates: Row
   const enrichmentOverlap = [...rawBySlug.keys()].filter((slug) => ENRICHMENT_FILES.filter(([, map]) => slug in map).length > 1);
   lines.push(`- 두 enrichment 파일에 중복 등록된 슬러그(뒤 파일이 이김): ${enrichmentOverlap.length ? enrichmentOverlap.join(", ") : "없음"}`);
   lines.push(`- batch 배열 내 중복 슬러그: ${duplicateRawSlugs.length ? duplicateRawSlugs.join(", ") : "없음"}`);
-  lines.push(`- allCalculators 길이 ${allCalculators.length} = getAllSlugs ${total}`);
+  lines.push(`- allCalculators 길이 ${allCalculators.length} · 이 표의 행 ${total}${allCalculators.length === total ? "" : " — 다름, 중복 슬러그를 확인할 것"}`);
   lines.push("");
 
   return lines.join("\n");

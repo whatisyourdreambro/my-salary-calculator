@@ -50,6 +50,11 @@ describe("일시 수령 퇴직소득세는 정본 calculateSeveranceTax (8구간
     const amount = 3_000_000_000;
     const ref = calculateSeveranceTax(amount, 20 * 365, 20);
     expect(retirementIncomeTaxWithLocal(amount, 20)).toBe(ref.incomeTax + ref.localTax);
+    // 손 계산(소득세법 제48조·제55조 제2항): 근속연수공제 4,000만 → 환산급여 (30억 − 4,000만) × 12 ÷ 20 = 17억 7,600만
+    // → 환산급여공제 1억 5,170만 + (17억 7,600만 − 3억) × 35% = 6억 6,830만 → 과세표준 11억 770만
+    // → 45% − 누진공제 6,594만 = 4억 3,252만 5,000 → ÷ 12 × 20 = 7억 2,087만 5,000 (38% 에서 멈추면 이보다 적다)
+    expect(ref.incomeTax).toBe(720_875_000);
+    expect(ref.localTax).toBe(72_087_500);
   });
   it("근속 1년 미만 끝수는 1년으로 절상(소득세법 제48조)", () => {
     expect(retirementIncomeTaxWithLocal(50_000_000, 2.5)).toBe(retirementIncomeTaxWithLocal(50_000_000, 3));

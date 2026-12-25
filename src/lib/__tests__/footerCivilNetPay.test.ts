@@ -10,7 +10,9 @@ describe("푸터 계산기 목록 (MI-20)", () => {
   it("KR 계산기 목록 끝에 공무원 월급 실수령액 계산기 (EN 목록 무접촉)", () => {
     const src = readFileSync("src/components/Footer.tsx", "utf8");
     const kr = src.slice(src.indexOf('{ name: "연봉 계산기", href: "/" }'), src.indexOf("const seasonLinks"));
-    expect(kr).toContain('{ name: "공무원 월급 실수령액", href: "/calc/civil-servant-net-pay" }');
+    const list = kr.slice(0, kr.indexOf("];"));
+    // 목록의 마지막 글자까지 본다 — 모양이 다른 항목({ name, href, rel } 등)이 뒤에 붙어도 잡힌다
+    expect(list.trimEnd().endsWith('{ name: "공무원 월급 실수령액", href: "/calc/civil-servant-net-pay" },'), list.slice(-200)).toBe(true);
     expect(src.match(/civil-servant-net-pay/g)).toHaveLength(1);
   });
 });

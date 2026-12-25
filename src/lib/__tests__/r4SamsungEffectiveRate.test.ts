@@ -20,6 +20,7 @@ describe("삼성 성과급 본문 실효세율 범위 (N2-calc-07 calc-04-F14)",
   it("기본값 세 사업부의 실효세율이 40% 를 넘고 50% 안이다", () => {
     const pool = computeDivisionPool(350, defaultDivisionCounts(), defaultDivisionRatios(), true);
     const rates = pool.perDivision.map((d) => computePersonalBonus(80_000_000, d, FIXED_OPI1_RATE, DEFAULT_BONUS_CREDIT_RATE, true).effRate);
+    expect(rates).toHaveLength(3); // 메모리·공통·파운드리
     for (const r of rates) {
       expect(r).toBeGreaterThan(40);
       expect(r).toBeLessThan(50);

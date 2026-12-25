@@ -5,7 +5,13 @@
 // 입력칸 라벨(12px 굵게·글자 간격 0.1em)은 236.3px -> 228.7px, 안내 문장도 더 짧다(CalcResultAd 위).
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("@/components/AdPlacement", () => ({ CalcResultAd: () => null }));
+
+import JanuaryBonusClient from "@/app/calc/january-bonus/Client";
 import { YEAR_END_SEASON } from "@/lib/yearEndSeason";
 
 const client = readFileSync(resolve(process.cwd(), "src/app/calc/january-bonus/Client.tsx"), "utf8");
@@ -19,8 +25,12 @@ describe("january-bonus 원천징수세액 입력칸 귀속연도 (calc-02-F12)"
     expect(client).not.toContain("작년 한 해");
   });
 
-  it("라벨은 귀속연도 숫자 + '년'으로 시작한다(시즌 전환 때 자동으로 따라감)", () => {
+  it("화면에 그린 라벨·입력 이름·안내 문장이 모두 귀속연도다(시즌 전환 때 자동으로 따라감)", () => {
+    const html = renderToStaticMarkup(createElement(JanuaryBonusClient)).replaceAll("<!-- -->", "");
     const label = `${YEAR_END_SEASON.attributionYear}년 원천징수세액 (그해 미리 낸 세금)`;
-    expect(label).toMatch(/^20\d\d년 원천징수세액 \(그해 미리 낸 세금\)$/);
+    expect(html).toContain(`>${label}</label>`);
+    expect(html).toContain(`aria-label="${label}"`);
+    expect(html).toContain(`원천징수세액은 ${YEAR_END_SEASON.attributionYear}년 급여에서 미리 떼인`);
+    expect(html.match(/20\d\d년 원천징수세액 \(그해 미리 낸 세금\)<\/label>/g)).toHaveLength(1);
   });
 });

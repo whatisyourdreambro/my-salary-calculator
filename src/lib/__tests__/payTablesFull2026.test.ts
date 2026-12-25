@@ -335,7 +335,7 @@ describe("전체표 상자 배치 — 본문 칼럼 마지막 광고 아래, 기
     }
   });
 
-  it.each(PAGE_CASES)("$name: 첫 광고 위 영역에 전체표·행 머리글이 없다", ({ Page, id }) => {
+  it.each(PAGE_CASES)("$name: 본문 칼럼 마지막 광고까지의 영역에 전체표·행 머리글이 없다", ({ Page, id }) => {
     const { html, ads } = render(Page);
     const lastColumnAdIndex = ads.filter((a) => a.index < html.indexOf("<aside")).slice(-1)[0].index;
     expect(html.slice(0, lastColumnAdIndex)).not.toContain(`id="${id}"`);

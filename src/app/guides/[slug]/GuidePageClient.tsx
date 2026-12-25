@@ -15,6 +15,7 @@ import TableOfContents from "@/components/guides/TableOfContents";
 import CoupangBanner from "@/components/CoupangBanner";
 import { GuideMidAd, InArticleAd, MultiplexAd, SidebarAd } from "@/components/AdPlacement";
 import { OfferSlot } from "@/components/affiliate/AffiliateSlot";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 // 부활 팩 ④ (운영자 승인 2026-08-31) — 신용·대출 인텐트 가이드에만 CPA 오퍼 슬롯 배치.
 // 오퍼가 전부 inactive면 무렌더(외관 불변). 인텐트 비정합 주제(노동법·병사 등) 미배치 원칙.
@@ -33,7 +34,6 @@ const OFFER_GUIDE_SLUGS = new Set([
   "jeonse-scam-prevention",
   "jeonse-vs-monthly-rent-2026",
 ]);
-import Breadcrumbs from "@/components/Breadcrumbs";
 
 /** 관련 글 카드에 실제로 쓰는 필드만 — 본문(content)이 RSC payload 에 실리지 않게 (PERF-08) */
 export type RelatedGuideCard = Pick<Guide, "slug" | "title" | "description" | "category">;
@@ -90,9 +90,10 @@ const PROSE_CLASS = `prose prose-lg max-w-none
  prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:bg-secondary/30 prose-blockquote:px-6 prose-blockquote:py-4 prose-blockquote:rounded-r-lg prose-blockquote:not-italic prose-blockquote:text-foreground
  prose-ul:list-disc prose-ul:pl-6 prose-li:marker:text-link prose-table:text-sm`;
 
-export default function GuidePageClient({ guide, relatedGuides, relatedCalculator }: GuidePageClientProps) {
- // 읽기 진행 바 — framer-motion(useScroll/useSpring, 청크 40KB br)을 passive scroll + rAF 로 대체 (2026-09-11 번들 감사).
- // 가이드 341쪽이 3px 바 하나 때문에 framer 청크를 첫 로드에 실었다. CSS transition 이 스프링 감쇠를 대신한다.
+// 읽기 진행 바 — framer-motion(useScroll/useSpring, 청크 40KB br)을 passive scroll + rAF 로 대체 (2026-09-11 번들 감사).
+// 가이드 341쪽이 3px 바 하나 때문에 framer 청크를 첫 로드에 실었다. CSS transition 이 스프링 감쇠를 대신한다.
+// 마운트 상태를 이 부품 안에 둔다 — 글 전체(본문 분할·목차 관찰자·광고 부품)가 화면이 뜬 직후 한 번 더 그려지지 않게 (2026-12-25).
+function ReadingProgressBar() {
  const progressRef = useRef<HTMLDivElement | null>(null);
 
  const [mounted, setMounted] = useState(false);
@@ -125,6 +126,18 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  };
  }, [mounted]);
 
+ if (!mounted) return null;
+ return (
+ <div
+ ref={progressRef}
+ aria-hidden="true"
+ className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-500 via-[#0145F2] to-primary/80 z-50 origin-left transition-transform duration-150 ease-out"
+ style={{ transform: "scaleX(0)" }}
+ />
+ );
+}
+
+export default function GuidePageClient({ guide, relatedGuides, relatedCalculator }: GuidePageClientProps) {
  // Calculate reading time
  const readingTime = Math.ceil(guide.content.length / 1000);
 
@@ -134,16 +147,8 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
 
  return (
  <main className="min-h-screen bg-canvas relative selection:bg-primary/20">
- {/* Reading Progress Bar — 클라이언트 전용(useScroll). mounted 게이트는 이 요소에만 적용,
- 본문은 정적 HTML에 즉시 렌더되어 SEO 색인에 포함된다. */}
- {mounted && (
- <div
- ref={progressRef}
- aria-hidden="true"
- className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-500 via-[#0145F2] to-primary/80 z-50 origin-left transition-transform duration-150 ease-out"
- style={{ transform: "scaleX(0)" }}
- />
- )}
+ {/* 읽기 진행 바 — 마운트 뒤에만 그린다. 본문은 정적 HTML에 즉시 렌더되어 SEO 색인에 포함된다. */}
+ <ReadingProgressBar />
 
  {/* Hero Section */}
  <div className="relative border-b border-border bg-card pt-24 pb-10 sm:pb-12 text-center">
@@ -177,7 +182,8 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-6 leading-tight break-keep">
  {guide.title}
  </h1>
- <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm text-muted-foreground">
+ {/* 휴대폰은 날짜·분량·공유·즐겨찾기를 되도록 한 줄에 — 점은 빼고, 두 단추는 한 묶음이라 따로 떨어지지 않는다(2026-12-25) */}
+ <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm text-muted-foreground sm:gap-6">
  <div className="flex flex-wrap items-center justify-center gap-2">
  <Calendar className="w-4 h-4" />
  <span>발행 <time dateTime={guide.publishedDate}>{formatGuideDate(guide.publishedDate)}</time></span>
@@ -185,13 +191,14 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  <span>수정 <time dateTime={getGuideModifiedDate(guide)}>{formatGuideDate(getGuideModifiedDate(guide))}</time></span>
  )}
  </div>
- <div className="w-1 h-1 rounded-full bg-slate-300" />
+ <div className="hidden w-1 h-1 rounded-full bg-slate-300 sm:block" />
  <div className="flex items-center gap-2">
  <Clock className="w-4 h-4" />
  <span>{readingTime}분 분량</span>
  </div>
- <div className="w-1 h-1 rounded-full bg-slate-300" />
+ <div className="hidden w-1 h-1 rounded-full bg-slate-300 sm:block" />
  {/* 상단 컴팩트 공유 — 본문 하단 ShareButtons(대표)와 별개 보조 UI */}
+ <div className="flex items-center gap-2 sm:contents">
  <ShareButtons
  variant="compact"
  title={guide.title}
@@ -202,6 +209,7 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  path={`/guides/${guide.slug}`}
  title={guide.title}
  />
+ </div>
  </div>
  </div>
  </div>

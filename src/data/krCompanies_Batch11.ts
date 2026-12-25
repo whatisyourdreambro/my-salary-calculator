@@ -75,6 +75,8 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "⚙️",
     description: "초고압 변압기 글로벌 강자. 전력 인프라의 핵심.",
+    // 2026-12-25 검토: 초임 보도가 없고 성과급도 2026년 2월 지급분(전력 부문 월 급여의 약 300%)만 보도돼 연봉표는 그대로 둔다. 공시 평균 8,700만원(근속 13.1년)은 공장 생산직을 포함한 값이지만,
+    //   전력·기전·건설 남성 평균도 9,200만~9,700만원이라 이 표는 높은 추정이다. 새 보도가 나오면 먼저 볼 회사. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323001004 · https://zdnet.co.kr/view/?no=20260919120318
     salary: {
       entry: { base: 53000000, incentive: { target: 20, max: 45, avgAmount: 12000000 } },
       junior: { base: 66000000, incentive: { target: 20, max: 45, avgAmount: 16000000 } },
@@ -282,8 +284,11 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🛒",
     description: "당신의 라이프스타일 마켓. 롯데의 대형마트.",
+    // 2026-12-25: 신입 base 를 회사가 공개한 2025년 마트 정규직 신입 기본급(최저임금의 185%)으로 맞췄다. 209만6,270원 × 1.85 × 12 = 4,654만원.
+    //   종전 4,300만원은 2023년 값(178%)이다. https://www.lotte.co.kr/upload/report/shopping/lotteshopping_SR_kor_2025.pdf
+    // 나머지 직급은 그대로 — 할인점 공시 평균(남 6,793만·여 3,751만원, https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001405)은 점포 직원이 대부분인 값이라 본사 사무직의 근거가 아니다.
     salary: {
-      entry: { base: 43000000, incentive: { target: 10, max: 20, avgAmount: 4000000 } },
+      entry: { base: 46500000, incentive: { target: 10, max: 20, avgAmount: 4000000 } },
       junior: { base: 52000000, incentive: { target: 10, max: 20, avgAmount: 6000000 } },
       senior: { base: 68000000, incentive: { target: 10, max: 20, avgAmount: 9000000 } },
       lead: { base: 88000000, incentive: { target: 10, max: 20, avgAmount: 14000000 } },
@@ -292,7 +297,7 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 16, usageRate: 70 }, remoteWork: { policy: "office", description: "점포·본사 근무" } },
     benefits: [{ category: "lifestyle", title: "임직원 할인", description: "롯데 계열 쇼핑 할인", value: 2000000 }, { category: "family", title: "경조 지원", description: "경조사 휴가·지원금", value: 1000000 }],
     culture: { score: 6.7, keywords: ["유통", "점포근무", "보수적"], pros: ["롯데그룹 계열 안정성", "임직원 쇼핑 할인 혜택", "전국 점포 네트워크"], cons: ["대형마트 업황 정체와 낮은 연봉", "주말 근무와 점포 교대 근무"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
 
   // --- CONSTRUCTION ---
@@ -303,16 +308,19 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🏗️",
     description: "플랜트에서 주택까지. 현대차그룹의 종합 엔지니어링사.",
+    // 2026-12-25: 인센티브(연봉의 20~29%)를 실제 지급에 맞춰 낮췄다. 1조원대 적자를 낸 2024년 실적분은 지급이 없었고, 2026년 2월에 기본연봉의 5.5~9.7%(네 본부 단순 평균 7.9%)와
+    //   150만원을 줬다 https://biz.sbs.co.kr/amp/article/20000291744 → 두 해 평균 약 4%+75만원. 2024년 지급률은 보도를 찾지 못했다.
+    //   base 는 그대로. 2025년 공시 평균 1억300만원(근속 10.8년, https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331003081)에 견준 추정이 1.27배 → 1.03배가 됐다.
     salary: {
-      entry: { base: 55000000, incentive: { target: 15, max: 35, avgAmount: 11000000 } },
-      junior: { base: 67000000, incentive: { target: 15, max: 35, avgAmount: 15000000 } },
-      senior: { base: 88000000, incentive: { target: 15, max: 35, avgAmount: 23000000 } },
-      lead: { base: 113000000, incentive: { target: 15, max: 35, avgAmount: 33000000 } },
+      entry: { base: 55000000, incentive: { target: 15, max: 35, avgAmount: 3000000 } },
+      junior: { base: 67000000, incentive: { target: 15, max: 35, avgAmount: 3500000 } },
+      senior: { base: 88000000, incentive: { target: 15, max: 35, avgAmount: 4000000 } },
+      lead: { base: 113000000, incentive: { target: 15, max: 35, avgAmount: 5000000 } },
       executive: { base: 205000000, incentive: { target: 32, max: 65, avgAmount: 70000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 16, usageRate: 70 }, remoteWork: { policy: "office", description: "본사·국내외 현장 근무" } },
     benefits: [{ category: "financial", title: "해외 근무 수당", description: "해외 현장 근무 시 가산", value: 15000000 }, { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 11000000 }],
     culture: { score: 7.6, keywords: ["플랜트", "현대차그룹", "현장"], pros: ["현대차그룹 계열의 높은 안정성", "플랜트·주택 균형 잡힌 사업 포트폴리오", "건설업계 상위권 연봉"], cons: ["해외 현장 근무의 부담", "수주 산업 특유의 야근과 보수적 문화"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
 ];

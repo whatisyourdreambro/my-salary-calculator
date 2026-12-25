@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { shiftWorkCalendarMonth, type WorkCalendarDay } from "@/lib/workClockCalendar";
+import { shiftWorkCalendarMonth, workCalendarKeyTarget, type WorkCalendarDay } from "@/lib/workClockCalendar";
 import styles from "./work-clock.module.css";
 
 type Props = {
@@ -47,13 +47,10 @@ export default function WorkCalendar({ month, days, firstWeekday, today, selecte
           aria-label={`${day.key}, ${day.hasRecords ? `세전 ${Math.round(day.totals.gross).toLocaleString("ko-KR")}원` : "기록 없음"}${day.ongoing ? ", 근무 중" : ""}`}
           onClick={() => onSelectDay(day.key)}
           onKeyDown={(event) => {
-            const offsets: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -index, End: 6 - index };
-            const offset = offsets[event.key];
-            if (offset === undefined) return;
+            const target = workCalendarKeyTarget(event.key, day.day - 1, index, days.length);
+            if (target === null) return;
             event.preventDefault();
-            // Home·End 는 그 주에서 이 달에 있는 첫날·끝날까지만 간다
-            const target = day.day - 1 + offset;
-            const next = days[event.key === "Home" || event.key === "End" ? Math.min(days.length - 1, Math.max(0, target)) : target];
+            const next = days[target];
             if (next) { onSelectDay(next.key); buttons.current.get(next.key)?.focus(); }
           }}>
           <span className={`${styles.calendarDate} ${index === 0 ? styles.sunday : index === 6 ? styles.saturday : ""}`}>{day.day}<span className={styles.calendarMarker} aria-hidden="true">{day.ongoing ? "●" : day.key === today ? "오늘" : ""}</span></span>

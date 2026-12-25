@@ -18,17 +18,24 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🧬",
  description: "세계 최대 바이오 의약품 위탁생산(CMO) 기업.",
+ // 2026-12-25: OPI 가 2024·2025·2026년에 모두 상한인 연봉의 50%였는데 표는 27~36%, '최대 40%'로 적혀 있어 바로잡았다. 인센티브 = 연봉의 약 59%.
+ //   OPI 50%: https://biz.newdaily.co.kr/site/data/html/2024/01/31/2024013100202.amp.html · https://www.hankyung.com/article/2025070838617 ·
+ //   https://www.dailymedi.com/news/news_view.php?wr_id=933534
+ //   TAI(월 기본급 = 연봉의 1/20): 2024년 두 번과 2025년 상반기 100%('2023년부터 최고 수준', https://www.insight.co.kr/news/513220 · https://v.daum.net/v/20260211154826025),
+ //   2025년 하반기 50%(https://www.kukinews.com/article/view/kuk202606110023) → 평균 87.5% × 2회 = 연봉의 8.75%. 2026년 지급분은 보도를 찾지 못했다(낮을 것이라는 전망만 있다).
+ //   최대 60% = OPI 상한 50% + TAI 상한 100% × 2회(연봉의 10%). base 는 보도된 초임이 없어 그대로.
+ //   근속 5.3년 추정이 9,475만 → 약 1억1,340만원이 되어 공시 평균 1억1,400만원과 맞는다.
  salary: {
- entry: { base: 55000000, incentive: { target: 20, max: 40, avgAmount: 15000000 } },
- junior: { base: 65000000, incentive: { target: 20, max: 40, avgAmount: 20000000 } },
- senior: { base: 85000000, incentive: { target: 20, max: 40, avgAmount: 30000000 } },
- lead: { base: 110000000, incentive: { target: 20, max: 40, avgAmount: 40000000 } },
+ entry: { base: 55000000, incentive: { target: 50, max: 60, avgAmount: 32500000 } },
+ junior: { base: 65000000, incentive: { target: 50, max: 60, avgAmount: 38000000 } },
+ senior: { base: 85000000, incentive: { target: 50, max: 60, avgAmount: 50000000 } },
+ lead: { base: 110000000, incentive: { target: 50, max: 60, avgAmount: 64500000 } },
  executive: { base: 200000000, incentive: { target: 50, max: 100, avgAmount: 100000000 } },
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "송도 본사 근무 필수" } },
  benefits: [{ category: "health", title: "기숙사 지원", description: "송도 기숙사 제공", value: 6000000 }, { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 }],
  culture: { score: 8.0, keywords: ["성장", "글로벌", "송도"], pros: ["압도적인 성장세", "높은 성과급", "깨끗한 근무 환경"], cons: ["송도 근무의 고립감", "보수적인 생산직 문화 혼재"] },
- lastUpdated: "2025-11-23",
+ lastUpdated: "2026-12-25",
  },
  {
  id: "celltrion",
@@ -151,17 +158,22 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "⚔️",
  description: "현 엔씨. '리니지' 중심의 게임사.",
+ // 2026-12-25: 다른 두 회사와 똑같던 기본급 추정치를 이 회사 보도로 바꿨다.
+ //   신입 5,500만원 = 개발직 시작 연봉(뉴시스 2021-03-11 https://mobile.newsis.com/view/NISX20210311_0001367624), 2025년 공채도 5,500만원 보장(헤럴드경제 2025-10-03 https://biz.heraldcorp.com/article/10589089).
+ //   6~10년차 8,300만원 = 직원 1인당 평균 기본급. 2026년 기본급 재원을 3.77%, 1인 평균 300만원 올리기로 했으므로 인상 전 약 7,960만원,
+ //   인상 뒤 약 8,260만원이다(머니투데이방송 2026-04-23 https://news.mtn.co.kr/news-detail/2026042315424183816). 평균 근속은 7.5년이다.
+ //   3~5년차와 11~15년차 기본급은 이 두 값의 한 해 증가폭(약 430만원)으로 이었다. 인센티브는 지급률 보도가 없어 그대로 둔다.
  salary: {
  entry: { base: 55000000, incentive: { target: 10, max: 30, avgAmount: 10000000 } },
- junior: { base: 70000000, incentive: { target: 10, max: 30, avgAmount: 15000000 } },
- senior: { base: 100000000, incentive: { target: 10, max: 30, avgAmount: 25000000 } },
- lead: { base: 140000000, incentive: { target: 15, max: 50, avgAmount: 40000000 } },
+ junior: { base: 66000000, incentive: { target: 10, max: 30, avgAmount: 15000000 } },
+ senior: { base: 83000000, incentive: { target: 10, max: 30, avgAmount: 25000000 } },
+ lead: { base: 105000000, incentive: { target: 15, max: 50, avgAmount: 40000000 } },
  executive: { base: 250000000, incentive: { target: 30, max: 100, avgAmount: 100000000 } },
  },
  workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 25, usageRate: 90 }, remoteWork: { policy: "office", description: "판교 출근" } },
  benefits: [{ category: "financial", title: "복지카드", description: "연 250만원", value: 2500000 }, { category: "health", title: "메디컬센터", description: "사내 병원", value: 1000000 }],
  culture: { score: 8.2, keywords: ["기술", "안정", "대기업"], pros: ["게임업계의 삼성 (안정성)", "좋은 복지", "판교의 랜드마크"], cons: ["보수적인 문화", "최근 실적 부진"] },
- lastUpdated: "2025-11-23",
+ lastUpdated: "2026-12-25",
  },
 
  // --- TELCO ---
@@ -308,11 +320,17 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "📺",
  description: "가전은 LG. 글로벌 가전 및 전장 기업.",
+ // 2026-12-25: 신입 base 를 2025년 노사 합의 대졸 초임 5,300만원(아래 careerLevels 와 같은 값)으로, 인센티브를 2024~2026년에 지급된
+ // 경영성과급 평균(연봉의 약 17%)으로 맞췄다. 기본급은 연봉의 1/20 이다(아주경제 2024-01-26).
+ //   2024년: H&A 445~665% · VS 455% · HE 200~300% · BS 135~185% https://www.ajunews.com/view/20240126173813580
+ //   2025년: VS 510% · H&A 170~470% · HE 80~140% · BS 50% https://www.inews24.com/view/1808067
+ //   2026년: VS 539% · HS 200~320% · ES 215~445% · MS 47% https://biz.sbs.co.kr/amp/article/20000288706
+ //   사업본부 네 곳의 인원(2025 사업보고서)으로 가중하면 약 450% · 300% · 255%, 평균 335% ÷ 20 = 16.8%. 본사 소속 1만2,382명의 지급률은 보도가 없어 뺐다.
  salary: {
- entry: { base: 52000000, incentive: { target: 20, max: 40, avgAmount: 12000000 } },
- junior: { base: 65000000, incentive: { target: 20, max: 40, avgAmount: 18000000 } },
- senior: { base: 88000000, incentive: { target: 20, max: 40, avgAmount: 25000000 } },
- lead: { base: 115000000, incentive: { target: 20, max: 40, avgAmount: 35000000 } },
+ entry: { base: 53000000, incentive: { target: 20, max: 40, avgAmount: 9000000 } },
+ junior: { base: 65000000, incentive: { target: 20, max: 40, avgAmount: 11000000 } },
+ senior: { base: 88000000, incentive: { target: 20, max: 40, avgAmount: 15000000 } },
+ lead: { base: 115000000, incentive: { target: 20, max: 40, avgAmount: 20000000 } },
  executive: { base: 220000000, incentive: { target: 40, max: 80, avgAmount: 80000000 } },
  },
  // 직급별 초임 — 2025년 노사 합의 보도(조세금융신문·뉴스핌·아시아경제 2025-03-12) 기반. 추정 창작 금지.
@@ -346,7 +364,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "팀바팀" } },
  benefits: [{ category: "lifestyle", title: "가전 할인", description: "임직원몰 할인", value: 3000000 }, { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 }],
  culture: { score: 8.1, keywords: ["인화", "가전", "안정"], pros: ["대기업의 안정성", "가전 제품 할인", "무난한 분위기"], cons: ["보수적인 문화", "모바일 사업 철수 후 활력 저하"] },
- lastUpdated: "2026-08-15",
+ lastUpdated: "2026-12-25",
  },
  // 2026-08-30 중복 정본화: krCompanies_Batch15의 posco-holdings(동일 회사)를 이 항목으로
  // 병합·제거 — 급여·워라밸·복지는 posco-holdings의 최신값(2026-05-18), 격주 4일제는 유지.

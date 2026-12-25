@@ -85,10 +85,15 @@ describe("/year-end-tax-settlement-2026 — 날짜순 할 일 표 (SEASONB ideas
   });
 
   it("날짜와 요일이 맞는다 (2026-12-31 목, 2027-01-15 금, 01-19 화, 04-09 금)", () => {
-    expect(new Date(Date.UTC(2026, 11, 31)).getUTCDay()).toBe(4);
-    expect(new Date(Date.UTC(2027, 0, 15)).getUTCDay()).toBe(5);
-    expect(new Date(Date.UTC(2027, 0, 19)).getUTCDay()).toBe(2);
-    expect(new Date(Date.UTC(2027, 3, 9)).getUTCDay()).toBe(5);
+    // 표에 적힌 '연·월·일(요일)' 을 그대로 읽어 달력과 비교한다
+    const block = src.slice(src.indexOf("const SEASON_TODO"), src.indexOf("const FAQ_ITEMS"));
+    const dates = [...block.matchAll(/(\d{4})년 (\d{1,2})월 (\d{1,2})일\(([일월화수목금토])\)/g)];
+    expect(new Set(dates.map((m) => m[0]))).toEqual(
+      new Set(["2026년 12월 31일(목)", "2027년 1월 15일(금)", "2027년 1월 19일(화)", "2027년 4월 9일(금)"]),
+    );
+    for (const [text, y, m, d, day] of dates) {
+      expect("일월화수목금토"[new Date(Date.UTC(Number(y), Number(m) - 1, Number(d))).getUTCDay()], text).toBe(day);
+    }
   });
 
   // 2026-11-18 R5 PAGES(dates-01 b): 이 표를 넣은 11/15 SEASONB 뒤 쪽 날짜 세 필드를 마지막 내용 정정일 2026-11-15

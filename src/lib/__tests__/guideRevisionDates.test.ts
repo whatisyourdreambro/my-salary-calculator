@@ -21,6 +21,7 @@ import { getGuideModifiedDate } from "@/lib/guideDates";
 import { filterAndSortGuides, rankRelatedGuides } from "@/lib/guideDiscovery";
 import { GUIDE_CONTENT_REVISED } from "@/lib/guideContentRevisions";
 import { getGuideSitemapDate } from "@/lib/guideSitemapDates";
+import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 
 // 대상: 본문 정정일 표 전체(guideContentRevisions.ts 가 합친 표 — 일시적 2주택 4편 + 2026-11-01 사실 정정 묶음 +
 // R1 재착지 1편(쿠팡 야간 가이드)).
@@ -51,8 +52,11 @@ const R1_LEDGER_DAY = "2026-11-03";
 // RL-08(2026-11-15): first-home-2026-strategy 광고 위 매수 가능액 공식 두 줄 같은 폭 이하 정정.
 const R1_LATER_SITEMAP_DAY: Readonly<Record<string, string>> = { "first-home-2026-strategy": "2026-11-15", "performance-pay-complete-2026": "2026-11-18" };
 
+/** 2026-12-25 전체 점검에서 다시 고친 글은 사이트맵·RSS 날짜가 그날이다(guideReview20261225.ts). 화면 날짜는 바뀌지 않는다. */
+const sitemapDayOf = (slug: string, day: string) => (GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
+
 describe("검증된 가이드 보강일의 상세 화면·검색 메타 정합성", () => {
-  it("실제 sitemap 함수도 정정일 표의 글마다 같은 내용 수정일을 출력한다", () => {
+  it("실제 sitemap 함수도 정정일 표의 글마다 같은 내용 수정일(전체 점검에서 다시 고친 글은 그날)을 출력한다", () => {
     // sitemap의 지연 require(@/...)를 앱과 같은 tsx 경로 해석으로 실행한다.
     // 생성 함수만 호출하며 서버·브라우저를 시작하거나 HTTP를 요청하지 않는다.
     const source = `globalThis.fetch = () => { throw new Error('Network forbidden in sitemap fixture'); };
@@ -66,7 +70,7 @@ describe("검증된 가이드 보강일의 상세 화면·검색 메타 정합�
     expect(rows).toHaveLength(Object.keys(GUIDE_CONTENT_REVISED).length);
     for (const { url, date } of rows) {
       const guide = koGuides.find((item) => url.endsWith(`/guides/${item.slug}`))!;
-      expect(date).toBe(expectedContentDate(guide));
+      expect(date).toBe(sitemapDayOf(guide.slug, expectedContentDate(guide)));
     }
   }, 20_000);
 
@@ -122,7 +126,7 @@ describe("R1 사이트맵 전용 10편 — 상세 화면·OG·Article 날짜는 
       .flatMap((match) => JSON.parse(match[1])).find((schema) => schema["@type"] === "Article");
     expect(article).toMatchObject({ datePublished: `${guide.publishedDate}T00:00:00.000Z`, dateModified: `${R1_PRODUCTION_SCREEN_DATE}T00:00:00.000Z` });
     // R1 원장일(뒤 묶음이 다시 고친 글은 그 묶음의 수정일)은 사이트맵 lastmod·rss.xml pubDate 에만 쓴다
-    const sitemapDay = R1_LATER_SITEMAP_DAY[slug] ?? R1_LEDGER_DAY;
+    const sitemapDay = sitemapDayOf(slug, R1_LATER_SITEMAP_DAY[slug] ?? R1_LEDGER_DAY);
     expect(visibleDates).not.toContain(sitemapDay);
     expect(getGuideSitemapDate(guide)).toBe(sitemapDay);
   });

@@ -103,6 +103,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "⚡",
     description: "양극재·음극재 세계 1위 도전. 포스코그룹의 2차전지 소재 핵심 계열사.",
+    // 2026-12-25 검토: 초임·성과금 지급률 보도가 없어 연봉표는 그대로 둔다. 공시 평균 8,700만원(근속 8.7년)은 공장 생산직을 포함한 전 직원 값이다.
     salary: {
       entry: { base: 62000000, incentive: { target: 30, max: 60, avgAmount: 23000000 } },
       junior: { base: 76000000, incentive: { target: 30, max: 60, avgAmount: 30000000 } },
@@ -126,11 +127,17 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🏗️",
     description: "더샵(THE SHARP) 브랜드의 프리미엄 주거와 산업 플랜트. 포스코그룹 건설 계열사.",
+    // 2026-12-25: 11~15년차 1억4,700만원이 공시 평균(9,700만원, 근속 13.9년)의 1.55배라 사업보고서에 맞춰 다시 계산했다. 직원 대부분이 기술·사무직이다.
+    //   부문별 남성 평균 급여를 인원으로 가중하면 2023년 1억790만 · 2024년 1억770만 · 2025년 1억110만원(근속 13.5 · 13.8 · 14.3년, 성과급 포함)
+    //   https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240329000806 · rcpNo=20250320001007 · rcpNo=20260318001089
+    //   2025년은 영업적자로 성과금을 줄인 해라 한 해만 쓰지 않고 세 해 평균 1억560만원(13.9년)에 맞췄다. 기간제(2025년 2,277명)가 섞인 평균이라 정규직만 보면 더 높을 수 있다.
+    //   신입 6,500만원(1.5년)과 이 값을 직선으로 이으면 한 해 약 327만원 → 4년 7,300만 · 8년 8,650만 · 13년 1억250만원. 성과급 비중은 신입과 같게 두었다.
+    //   적자였던 2025년 실적분도 줄여서 지급했다는 보도(https://biz.sbs.co.kr/amp/article/20000342150)뿐이고 지급률은 없다. 신입 초봉도 보도가 없어 그대로 둔다.
     salary: {
       entry: { base: 53000000, incentive: { target: 18, max: 38, avgAmount: 12000000 } },
-      junior: { base: 65000000, incentive: { target: 18, max: 38, avgAmount: 16000000 } },
-      senior: { base: 86000000, incentive: { target: 18, max: 38, avgAmount: 24000000 } },
-      lead: { base: 113000000, incentive: { target: 18, max: 38, avgAmount: 34000000 } },
+      junior: { base: 59500000, incentive: { target: 18, max: 38, avgAmount: 13500000 } },
+      senior: { base: 70500000, incentive: { target: 18, max: 38, avgAmount: 16000000 } },
+      lead: { base: 83500000, incentive: { target: 18, max: 38, avgAmount: 19000000 } },
       executive: { base: 205000000, incentive: { target: 32, max: 65, avgAmount: 70000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 16, usageRate: 72 }, remoteWork: { policy: "office", description: "인천 송도 본사·국내외 현장 근무" } },
@@ -140,7 +147,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       { category: "lifestyle", title: "복지포인트", description: "연 150만원 상당", value: 1500000 },
     ],
     culture: { score: 7.6, keywords: ["더샵", "플랜트", "포스코"], pros: ["더샵 프리미엄 브랜드 인지도와 주택 사업 강점", "포스코그룹 계열 안정성", "플랜트·주택 균형 잡힌 사업 포트폴리오"], cons: ["건설업 특유의 야근과 현장 근무 부담", "해외 플랜트 현장 파견의 워라밸 영향", "부동산 경기 의존도"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "posco-dx",
@@ -149,11 +156,15 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "💻",
     description: "포스코그룹 디지털전환(DX) 전담 IT 계열사. 스마트팩토리·AI·빅데이터 솔루션 제공.",
+    // 2026-12-25: 11~15년차 1억5,400만원이 공시 평균 1억원(근속 15년)과 어긋나 총액을 다시 맞췄다. 직원이 IT·엔지니어링 부문에 모여 있다.
+    //   2025 사업보고서 1인 평균: IT 남 1억700만(17.3년)·여 8,700만(11.8년), Eng 남 1억100만(15.3년)·여 7,900만(9.3년), 기타 남 1억500만(15.3년)·여 8,500만(11.8년)
+    //   https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260417000431
+    // 신입은 보도된 초임이 없어 그대로 두고, 신입과 근속 15년 평균 1억원 사이를 연차로 고르게 이었다. 성과급 지급률 보도가 없어 비중은 신입과 같은 25%로 뒀다.
     salary: {
       entry: { base: 55000000, incentive: { target: 20, max: 40, avgAmount: 14000000 } },
-      junior: { base: 67000000, incentive: { target: 20, max: 40, avgAmount: 18000000 } },
-      senior: { base: 89000000, incentive: { target: 20, max: 40, avgAmount: 27000000 } },
-      lead: { base: 116000000, incentive: { target: 20, max: 40, avgAmount: 38000000 } },
+      junior: { base: 60000000, incentive: { target: 20, max: 40, avgAmount: 15000000 } },
+      senior: { base: 67000000, incentive: { target: 20, max: 40, avgAmount: 17000000 } },
+      lead: { base: 76500000, incentive: { target: 20, max: 40, avgAmount: 19000000 } },
       executive: { base: 208000000, incentive: { target: 35, max: 70, avgAmount: 75000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "판교 본사 + 포항·광양 현장" } },
@@ -163,7 +174,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
     ],
     culture: { score: 7.8, keywords: ["DX", "스마트팩토리", "포스코"], pros: ["포스코그룹 DX 독점 사업으로 안정적 매출 기반", "제조업+IT 융합 커리어의 독특한 경험", "스마트팩토리·AI 분야 선도적 실무 역량 축적"], cons: ["그룹사 SI 계열사 특유의 낮은 연봉 상한", "포스코그룹 의존도에 따른 사업 다각화 한계", "보수적인 제조업 계열 조직 문화"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   // 2026-08-30 중복 정본화: posco-holdings → krCompanies_Batch2의 posco로 병합·제거 (308 redirect)
 
@@ -198,11 +209,15 @@ export const krCompanies_Batch15: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🛢️",
     description: "국내 4위 정유사. 충남 대산 정유 복합 기지 운영.",
+    // 2026-12-25: 인센티브를 2024~2026년에 지급된 성과급 평균(연봉의 약 21%)으로 바로잡았다. 종전 33~44%는 2022년 호황기(기본급 1,000%) 수준이었다.
+    //   기본급의 664.37%(2024, 연봉의 약 30%) · 265%(2025, 연봉의 약 12%) — 디지털타임스 2025-02-17 https://www.dt.co.kr/article/11645951
+    //   472%(2026) — SBS Biz 2026-02-22 https://biz.sbs.co.kr/amp/article/20000292681. 같은 비율로 연봉의 약 21% → 평균 21%.
+    // base 는 보도된 초임이 없어 그대로. 근속 14.4년 추정이 1억9,200만 → 1억6,100만원으로 2025년 공시 평균 1억3,400만원(교대 생산직 포함, https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260330000992)에 가까워졌다.
     salary: {
-      entry: { base: 60000000, incentive: { target: 28, max: 55, avgAmount: 20000000 } },
-      junior: { base: 73000000, incentive: { target: 28, max: 55, avgAmount: 27000000 } },
-      senior: { base: 98000000, incentive: { target: 28, max: 55, avgAmount: 42000000 } },
-      lead: { base: 129000000, incentive: { target: 28, max: 55, avgAmount: 57000000 } },
+      entry: { base: 60000000, incentive: { target: 28, max: 55, avgAmount: 12500000 } },
+      junior: { base: 73000000, incentive: { target: 28, max: 55, avgAmount: 15500000 } },
+      senior: { base: 98000000, incentive: { target: 28, max: 55, avgAmount: 20500000 } },
+      lead: { base: 129000000, incentive: { target: 28, max: 55, avgAmount: 27000000 } },
       executive: { base: 232000000, incentive: { target: 42, max: 85, avgAmount: 105000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "서울 본사·대산 정유 사업장 교대 근무" } },
@@ -212,7 +227,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       { category: "lifestyle", title: "사내 기숙사", description: "대산 사업장 제공", value: 4000000 },
     ],
     culture: { score: 7.9, keywords: ["정유", "에너지", "HD현대"], pros: ["정유업계 상위권 연봉과 안정적인 성과급 체계", "에너지 사업 다각화(블루수소 등) 참여 기회", "HD현대그룹 계열의 든든한 안정성"], cons: ["대산 정유 사업장의 지역적 한계", "교대 근무와 정유 공정 특유의 업무 환경", "국제 유가·정제 마진 변동에 따른 실적 등락"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "hd-ksoe",

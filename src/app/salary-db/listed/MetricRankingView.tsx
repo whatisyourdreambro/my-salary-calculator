@@ -19,7 +19,7 @@ import {
   DART_RANKING_DATE,
   DART_RANKING_PAGE_MODIFIED,
   LISTED_ALL_TOTAL,
-  industryRankings,
+  industryButtons,
   rankingItemListItems,
   type RankingRow,
 } from "@/lib/salary-data/dartRanking";
@@ -74,7 +74,8 @@ function RankTable({ cfg, rows }: { cfg: MetricConfig; rows: RankingRow[] }) {
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={row.stockCode || row.nameKo} className="border-b border-canvas-200/60">
+            // 줄바꿈 없이 한 줄 — 순위가 바뀌어 이름이 긴 회사가 들어와도 표 높이와 아래 광고 위치가 그대로다(좁은 화면은 표 안에서 옆으로 민다)
+            <tr key={row.stockCode || row.nameKo} className="whitespace-nowrap border-b border-canvas-200/60">
               <td className="py-2 px-3 font-bold text-faint-blue tabular-nums">{row.rank}</td>
               <td className="py-2 px-3 font-bold text-navy">
                 {row.href ? (
@@ -185,7 +186,7 @@ export default function MetricRankingView({ cfg }: { cfg: MetricConfig }) {
         <section className="mb-8" aria-labelledby="industry-heading">
           <h2 id="industry-heading" className="text-lg font-black text-navy mb-4">업종별 연봉 순위</h2>
           <div className="flex flex-wrap gap-2">
-            {industryRankings.map((o) => (
+            {industryButtons.map((o) => (
               <Link
                 key={o.industryId}
                 href={`/salary-db/listed/industry/${o.industryId}`}

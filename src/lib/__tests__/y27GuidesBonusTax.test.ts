@@ -31,7 +31,9 @@ describe("삼성전자 TAI 는 계산기의 최신 반기를 따른다", () => {
     const rates = TAI_LATEST.rates.map((r) => r.rate);
     expect(g.content).toContain(`<h2>${TAI_LATEST.periodLabel} TAI 사업부별 지급률</h2>`);
     expect(g.content).toContain(`<p>${TAI_LATEST.announcedDate} 언론 보도`);
-    expect(g.content).toContain(`${TAI_LATEST.shortLabel} ${Math.min(...rates)}~${Math.max(...rates)}%`);
+    // 표 칸은 좁아 최고값만 적는다(범위를 적으면 324px 등에서 아래 광고가 내려간다). 최저값은 바로 아래 사업부별 표에 있다
+    expect(g.content).toContain(`${TAI_LATEST.shortLabel} 최대 ${Math.max(...rates)}%`);
+    expect(g.content).toContain(`${Math.min(...rates)}%`);
   });
 
   it("하반기 지급률이 아직 없다는 옛 문장이 없다", () => {

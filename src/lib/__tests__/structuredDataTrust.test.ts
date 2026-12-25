@@ -139,14 +139,15 @@ describe("정적 페이지 JSON-LD 앱 날짜 = 사이트맵 lastmod (G3 단일 
     expect(() => staticRouteLastModified("/no-such-route")).toThrow(/사이트맵 정적 라우트가 아님/);
   });
 
-  it("홈 날짜는 사이트맵 홈 lastmod(2026-10-19 한국 자정)이고 STATIC_LAST_MODIFIED(7/16)가 아니다", () => {
-    expect(single["/"]).toBe("2026-10-18T15:00:00.000Z");
-    expect(toKstIsoDateTime(staticRouteLastModified("/"))).toBe("2026-10-19T00:00:00+09:00");
+  it("홈 날짜는 사이트맵 홈 lastmod(2026-12-25 한국 자정)이고 STATIC_LAST_MODIFIED(7/16)가 아니다", () => {
+    expect(single["/"]).toBe("2026-12-24T15:00:00.000Z");
+    expect(toKstIsoDateTime(staticRouteLastModified("/"))).toBe("2026-12-25T00:00:00+09:00");
     expect(staticRouteLastModified("/").getTime()).not.toBe(STATIC_LAST_MODIFIED.getTime());
   });
 
   it("sitemap 모듈(사이트맵 데이터 import)은 클라이언트 파일에서 import 하지 않는다", () => {
     const offenders: string[] = [];
+    let clientFiles = 0;
     const walk = (dir: string) => {
       for (const name of readdirSync(dir)) {
         const abs = join(dir, name);
@@ -154,11 +155,15 @@ describe("정적 페이지 JSON-LD 앱 날짜 = 사이트맵 lastmod (G3 단일 
           if (name !== "__tests__" && name !== "node_modules") walk(abs);
         } else if (/\.tsx?$/.test(name)) {
           const src = readFileSync(abs, "utf8");
-          if (/^\s*["']use client["']/m.test(src.slice(0, 400)) && /from ["'](?:@\/app\/sitemap|\.{1,2}\/(?:\.\.\/)*sitemap)["']/.test(src)) offenders.push(abs);
+          // 머리 주석이 길어 400자 뒤에 "use client" 가 오는 파일(SeasonalBanner 등)도 있어 파일 전체에서 찾는다
+          if (!/^\s*["']use client["']/m.test(src)) continue;
+          clientFiles++;
+          if (/(?:from\s+|import\s*\(\s*|require\s*\(\s*)["'](?:@\/app\/sitemap|\.{1,2}\/(?:\.\.\/)*(?:app\/)?sitemap)["']/.test(src)) offenders.push(abs);
         }
       }
     };
     walk(join(ROOT, "src"));
+    expect(clientFiles, "클라이언트 파일을 실제로 찾았는지").toBeGreaterThan(100);
     expect(offenders).toEqual([]);
   });
 
@@ -197,7 +202,7 @@ describe("정적 페이지 JSON-LD 앱 날짜 = 사이트맵 lastmod (G3 단일 
         }
       }
     }
-    // /calc/offer-compare 의 "2026-11-01" 같은 남은 문자열도 사이트맵과 같은 날이다(바꾸지 않은 이유: 어긋나지 않음)
-    expect(literal).toBeGreaterThanOrEqual(1);
+    // 마지막 문자열이던 /calc/offer-compare 도 staticRouteLastModified 로 바꿨다(2026-12-25) — 손으로 적은 날짜는 이제 없다
+    expect(literal).toBe(0);
   });
 });

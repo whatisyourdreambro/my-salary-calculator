@@ -202,7 +202,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                 {industry.name} 회사별 연봉 순위
               </h2>
               <p className="text-sm text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
-                머니샐러리 DB에 등록된 <strong>{industry.name}</strong> 업계{" "}
+                머니샐러리 DB의 <strong>{industry.name}</strong> 업계{" "}
                 <strong className="text-gray-800 dark:text-gray-200">{aggregate.count}개사</strong>의 신입 영끌 연봉
                 평균은 <strong className="text-blue-600 dark:text-blue-400">{formatSalaryKorean(aggregate.avgEntry)}</strong>,
                 중앙값은 {formatSalaryKorean(aggregate.medianEntry)}, 시니어 평균은{" "}

@@ -110,7 +110,9 @@ describe("CS-21 직원 인건비 — 2026년 회사부담 약 11.44% (국민연�
     const all = [c.explanation, c.formula, ...(c.faqs ?? []).flatMap((f) => [f.q, f.a]), ...(c.caveats ?? [])].join("\n");
     expect(all).not.toContain("10.5%");
     expect(all).not.toContain("약 18%");
-    notWider("즉 같은 급여라도 회사 입장에서는 약 20% 더 드는 셈이며", "즉 같은 급여라도 회사 입장에서는 약 18% 더 드는 셈이며");
+    const costNow = "즉 같은 급여라도 회사 입장에서는 약 20% 더 드는 셈이며";
+    expect(c.explanation).toContain(costNow);
+    notWider(costNow, "즉 같은 급여라도 회사 입장에서는 약 18% 더 드는 셈이며");
     // 공식 1행: 고정폭 블록에서 글자 수가 같다(× 뒤 공백 대신 숫자 한 자리)
     const line1 = (c.formula ?? "").split("\n")[0];
     expect(line1).toBe("4대보험 회사부담 = 월 급여 ×11.44%");
@@ -167,6 +169,7 @@ describe("CS-23 연봉→시급·주급 설명문(meta 스니펫) — compute �
   it("광고(GuideMidAd) 위 바뀐 문장이 종전보다 좁다 — 한글이 늘어도 숫자·괄호·나눗셈 기호가 더 많이 빠진다", () => {
     const yWas = "월급을 4.345주(연 52주 ÷ 12개월)로 나눠 주급을,";
     const yNow = "월급을 4.354주(월 209시간 ÷ 48)로 나눠 주급을,";
+    expect(calc("yearly-to-hourly").explanation).toContain(yNow);
     const a = kinds(yNow);
     const b = kinds(yWas);
     // 한글 1자(약 1em)가 빠지고 숫자 1자(약 0.6em)가 늘었다
@@ -175,6 +178,7 @@ describe("CS-23 연봉→시급·주급 설명문(meta 스니펫) — compute �
     expect(a.space + a.other).toBe(b.space + b.other);
     const wWas = "한 달은 평균 4.345주(연 52주 ÷ 12개월)이므로 월급을 4.345로 나눕니다.";
     const wNow = "월 209시간을 주휴 포함 48시간으로 나눈 약 4.354로 월급을 나눕니다.";
+    expect(calc("weekly-pay").explanation).toContain(wNow);
     const c = kinds(wNow);
     const d = kinds(wWas);
     // 한글 +2(약 2em) 대신 숫자 -3·괄호 2·나눗셈 기호·마침표 1 이 빠진다(약 -3em)

@@ -29,7 +29,7 @@ describe("광고 채움 계측", () => {
   it("AdSlot 의 data-ad-status 관찰자가 trackAdFillStatus 를 호출한다", () => {
     const observerIdx = AD_PLACEMENT.indexOf('attributeFilter: ["data-ad-status"]');
     expect(observerIdx).toBeGreaterThan(-1);
-    // 관찰자 등록 직전 400자 안에 채움 계측 호출이 있어야 한다(같은 effect 안).
+    // 관찰자 등록 직전 900자 안에 채움 계측 호출이 있어야 한다(같은 effect 안).
     const window = AD_PLACEMENT.slice(Math.max(0, observerIdx - 900), observerIdx);
     expect(window).toContain("trackAdFillStatus(");
     expect(window).toContain('status === "filled"');

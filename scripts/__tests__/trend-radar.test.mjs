@@ -232,8 +232,8 @@ test("점수: 구성요소 합, 일정 창 ±7일, 연도 추출", () => {
 
 test("공식 일정: 모두 근거·https 출처·검증일, 확인 못 한 것은 dropped", () => {
   for (const e of cfg.calendar.events) {
-    assert.match(e.sourceUrl, /^https:\/\/www\.(law\.go\.kr|bok\.or\.kr\/portal\/)/, e.id);
-    assert.ok(e.basis && e.verifiedAt === "2026-09-26", e.id);
+    assert.match(e.sourceUrl, /^https:\/\/www\.(law\.go\.kr|bok\.or\.kr\/portal\/|nts\.go\.kr\/nts\/na\/ntt\/selectNttInfo)/, e.id);
+    assert.ok(e.basis && ["2026-09-26", "2026-12-25"].includes(e.verifiedAt), e.id);
   }
   assert.ok(cfg.calendar.dropped.some((d) => d.name.includes("간소화")));
 });

@@ -167,7 +167,7 @@ export default function BasicPension2026Page() {
           </h1>
           <PublishedMeta
             publishedDate="2026-08-15"
-            updatedDate="2026-08-15"
+            updatedDate="2026-12-25"
             className="mb-2"
           />
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">

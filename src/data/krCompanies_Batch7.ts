@@ -17,11 +17,19 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🏦",
     description: "함께 성장하며 행복을 나누는 금융. 손님의 기쁨, 그 하나를 위해.",
+    // 2026-12-25: 11~15년차 1억6,500만원이 같은 쪽에 있는 책임자 평균 1억4,500만원(2025년, 성과급 포함)보다 높아 그 평균으로 맞췄다.
+    //   은행연합회 지배구조공시 2026-04-14 https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6151 — 관리자 2억400만 · 책임자 1억4,500만 · 사원 8,900만원.
+    // 3~5년차 8,600만원은 사원 평균, 6~10년차 1억2,000만원은 사원과 책임자 평균의 가운데(1억1,700만원)와 가까워 총액을 그대로 둔다.
+    // 신입 총액도 그대로 — 주요 시중은행 신입 초봉은 6,500만~7,000만원(뉴스토마토 2026-09-15 https://newstomato.com/ReadNews.aspx?no=1313705).
+    // 인센티브 = 경영성과급(PS)과 특별보로금. 1인당 평균 2024년 1,019만+100만, 2025년 1,055만+383만원으로 직원 평균 보수의 10.8%다
+    //   (은행연합회 2025년 하나은행 경영현황 보고서 26쪽 https://www.kfb.or.kr/publicdata/business_open_report.php). 정기상여는 개인별 책정연봉에 들어 있어 기본급에 둔다.
+    //   책임자급이면 약 1,550만원이다. 3~5년차는 신입(1,300만원)보다 작지 않게 두었다. 2026년 지급분도 280%+현금 200만원으로 2025년과 같다.
+    //   https://www.hankyung.com/article/2025011332541 · https://www.hankyung.com/article/2026020164191
     salary: {
       entry: { base: 54000000, incentive: { target: 20, max: 45, avgAmount: 13000000 } },
-      junior: { base: 68000000, incentive: { target: 20, max: 45, avgAmount: 18000000 } },
-      senior: { base: 92000000, incentive: { target: 20, max: 45, avgAmount: 28000000 } },
-      lead: { base: 125000000, incentive: { target: 25, max: 50, avgAmount: 40000000 } },
+      junior: { base: 73000000, incentive: { target: 20, max: 45, avgAmount: 13000000 } },
+      senior: { base: 107000000, incentive: { target: 20, max: 45, avgAmount: 13000000 } },
+      lead: { base: 129500000, incentive: { target: 25, max: 50, avgAmount: 15500000 } },
       executive: { base: 230000000, incentive: { target: 40, max: 90, avgAmount: 100000000 } },
     },
     // 직급별 연봉 — 보수체계 연차보고서 공시(뉴스1 2026-03)·금감원 국감자료(이데일리 2023-10)·
@@ -73,11 +81,11 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     ],
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 80 }, remoteWork: { policy: "office", description: "영업점 중심 근무, 본부 일부 유연근무" } },
     benefits: [
-      { category: "financial", title: "우리사주 / 성과급", description: "사상 최대 실적 기반 고액 성과급", value: 20000000 },
+      { category: "financial", title: "우리사주 / 성과급", description: "사상 최대 실적 기반 고액 성과급", value: 13000000 },
       { category: "family", title: "자녀 학자금", description: "중·고·대학 학자금 전액 지원", value: 12000000 },
     ],
     culture: { score: 8.3, keywords: ["안정", "성과급", "보수적"], pros: ["은행권 최상위 수준 연봉과 성과급", "압도적인 고용 안정성", "탄탄한 복지 제도"], cons: ["영업점 실적 압박과 KPI", "보수적이고 위계적인 조직 문화"] },
-    lastUpdated: "2026-08-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "ibk",
@@ -95,11 +103,18 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🏛️",
     description: "기업과 함께 성장하는 국책은행. 참 좋은 은행.",
+    // 2026-12-25: 11~15년차 1억4,700만원이 공시된 책임자(4급~팀장) 평균 1억1,700만원(2025년, 성과급 포함)보다 높아 그 평균으로 맞췄다. 다른 은행의 11~15년차와 같은 기준이다.
+    //   은행연합회 지배구조공시 2026-03-03 https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6008 — 관리자 1억7,400만 · 책임자 1억1,700만 · 행원 등 6,900만원.
+    // 3~5년차와 6~10년차는 추정이다. 공시 초임 5,820만원과 일반정규직 평균 1억1,544만원(근속 16.3년)을 직선으로 이으면 4년 6,790만, 8년 8,340만원이다.
+    //   행원 등 평균에는 무기계약직이 섞여 있어 6~10년차의 근거로 쓰지 않았다. 알리오 2025년 결산(2026-04-09 제출) https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0127&reportFormRootNo=2060
+    // 인센티브 = 책임자는 성과보수 비중 15.5%(2024) · 14.0%(2025)의 평균(은행연합회 지배구조공시 2026-02-26 idx=5982), 6~10년차는 알리오 성과상여금 비중(초임 9%, 평균 15%)을
+    //   연차로 이은 값. 3~5년차는 신입보다 작지 않게 두었다.
+    // 신입은 공시 초임과 약 6% 차이(2026년 예산 6,022만원과는 3%)라 그대로 둔다.
     salary: {
       entry: { base: 52000000, incentive: { target: 15, max: 35, avgAmount: 10000000 } },
-      junior: { base: 64000000, incentive: { target: 15, max: 35, avgAmount: 14000000 } },
-      senior: { base: 86000000, incentive: { target: 15, max: 35, avgAmount: 22000000 } },
-      lead: { base: 115000000, incentive: { target: 20, max: 40, avgAmount: 32000000 } },
+      junior: { base: 58000000, incentive: { target: 15, max: 35, avgAmount: 10000000 } },
+      senior: { base: 73000000, incentive: { target: 15, max: 35, avgAmount: 10500000 } },
+      lead: { base: 100000000, incentive: { target: 20, max: 40, avgAmount: 17000000 } },
       executive: { base: 200000000, incentive: { target: 30, max: 60, avgAmount: 70000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "office", description: "영업점 중심 근무, 정시 퇴근 문화 정착" } },
@@ -107,8 +122,8 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       { category: "financial", title: "공공기관 안정성", description: "준공무원 수준의 고용 안정", value: 0 },
       { category: "family", title: "자녀 학자금", description: "대학 학자금까지 지원", value: 10000000 },
     ],
-    culture: { score: 8.1, keywords: ["국책은행", "안정", "워라밸"], pros: ["국책은행 특유의 압도적 안정성", "시중은행 대비 양호한 워라밸", "정년 보장"], cons: ["시중은행 대비 다소 낮은 성과급", "공공기관 특유의 경직된 문화"] },
-    lastUpdated: "2026-05-15",
+    culture: { score: 8.1, keywords: ["국책은행", "안정", "워라밸"], pros: ["국책은행 특유의 압도적 안정성", "시중은행 대비 양호한 워라밸", "정년 보장"], cons: ["시중은행 대비 다소 낮은 연봉", "공공기관 특유의 경직된 문화"] },
+    lastUpdated: "2026-12-25",
   },
   {
     id: "nh-bank",
@@ -117,11 +132,15 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🌾",
     description: "농업인과 국민 모두의 행복한 금융 파트너.",
+    // 2026-12-25: 총액은 그대로다. 공시된 책임자 평균 1억5,200만원이 11~15년차 1억5,300만원과, 행원(비정규직 포함) 7,700만원과 책임자 평균의 가운데 1억1,450만원이
+    //   6~10년차 1억1,200만원과 맞는다. 은행연합회 지배구조공시 2026-03-06 https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6034 (2025년, 180~181쪽).
+    // 인센티브 = 같은 공시의 성과보수 비중: 책임자 9.0%(2024) · 9.2%(2025), 행원 7.1% · 7.3%. 종전 18~23%는 2월과 8월 변동성과급까지 더한 상여 비중(24%)에 가까워
+    //   다른 은행(경영성과급만)과 기준이 달랐다. 3~10년차는 신입(1,200만원)보다 작지 않게 두었다.
     salary: {
       entry: { base: 53000000, incentive: { target: 18, max: 40, avgAmount: 12000000 } },
-      junior: { base: 66000000, incentive: { target: 18, max: 40, avgAmount: 16000000 } },
-      senior: { base: 88000000, incentive: { target: 18, max: 40, avgAmount: 24000000 } },
-      lead: { base: 118000000, incentive: { target: 22, max: 45, avgAmount: 35000000 } },
+      junior: { base: 70000000, incentive: { target: 18, max: 40, avgAmount: 12000000 } },
+      senior: { base: 99500000, incentive: { target: 18, max: 40, avgAmount: 12500000 } },
+      lead: { base: 139000000, incentive: { target: 22, max: 45, avgAmount: 14000000 } },
       executive: { base: 210000000, incentive: { target: 35, max: 70, avgAmount: 80000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 80 }, remoteWork: { policy: "office", description: "전국 단위 영업점 근무, 순환근무 존재" } },
@@ -130,7 +149,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       { category: "lifestyle", title: "전국 인프라 / 휴양소", description: "전국 단위 연수원·휴양시설 이용", value: 2000000 },
     ],
     culture: { score: 8.0, keywords: ["안정", "전국망", "보수적"], pros: ["은행권 최상위 수준의 안정성", "전국 단위 탄탄한 영업 기반", "넉넉한 복지와 휴양 인프라"], cons: ["전국 순환근무에 따른 잦은 이동", "보수적이고 위계적인 조직 문화"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
 
   // --- SECURITIES ---

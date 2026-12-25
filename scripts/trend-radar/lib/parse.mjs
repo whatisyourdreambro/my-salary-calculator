@@ -54,7 +54,7 @@ function safeCodePoint(n) {
   }
 }
 
-/** 공식 기관 호스트(.go.kr·.or.kr·.re.kr)의 http 링크를 https 로. */
+/** 공식 기관 호스트(.go.kr·.or.kr)의 http 링크를 https 로. */
 export function isOfficialHost(host) {
   return /(^|\.)(go\.kr|or\.kr)$/i.test(String(host || ""));
 }
@@ -148,6 +148,7 @@ export function stripBodies(xml) {
 
 /**
  * RSS 2.0 → [{title, link, publishedAt}] (제목·링크·날짜만)
+ * https 절대 주소가 아닌 항목은 버린다 — 한 건만 섞여도 validateRadar 가 그날 결과 전체를 버리기 때문이다.
  * @param {string} xml
  * @returns {{title: string, link: string, publishedAt: string|null}[]}
  */
@@ -159,7 +160,7 @@ export function parseRss(xml) {
     const title = decodeText(tagText(block, "title"));
     const link = normalizeLink(tagText(block, "link"));
     const date = tagText(block, "pubDate") || tagText(block, "dc:date");
-    if (!title || !link) continue;
+    if (!title || !link.startsWith("https://")) continue;
     put(out, { title, link, publishedAt: parseDate(date) });
   }
   return out;

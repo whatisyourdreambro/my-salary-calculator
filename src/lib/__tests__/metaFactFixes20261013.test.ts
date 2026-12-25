@@ -5,11 +5,12 @@
 // 72110d7c0663(카카오 CB-02 단언 삭제)·f20a7b90ec80(⑤ 30대 노후를 10/4 문구로)의 끝판에서 가이드 블록만 옮겼다. 같은 파일의 계산기·카카오·
 // 미리보기·Q&A 블록(CS-08, CS-23, CB-02, TS-28, MI-09)은 다른 묶음 몫이라 넣지 않는다.
 // 새로 더한 것: 수정일이 없는 4편에 날짜 칩이 생기지 않는지(새 칩은 GuideMidAd 위 UI — guideContentRevisions.factFix1101.ts 머리 주석),
-// 쿠팡 실수령 291~296만원이 지금 엔진(calculateSalary2026) 값과 같은지.
+// 쿠팡 실수령 291~296만원이 엔진(calculateSalary2026, 2026 요율) 값과 같은지.
 import { describe, expect, it } from "vitest";
 import { koGuides } from "@/lib/guidesContent";
 import { GUIDE_CONTENT_REVISED } from "@/lib/guideContentRevisions";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 
 const guide = (slug: string) => {
   const g = koGuides.find((x) => x.slug === slug);
@@ -73,8 +74,9 @@ describe("쿠팡 야간 알바 — GA-19 (주휴수당은 야간가산 없는 �
     expect(Math.round((work + holiday) / 10_000)).toBe(336);
     expect(Math.round(17_000 / 1.5)).toBe(11_333);
   });
-  it("실수령 291~296만원은 사이트 엔진으로 월 336만원·비과세 0~20만원을 넣은 값이다", () => {
-    const net = (nonTaxable: number) => calculateSalary2026(3_360_000 * 12, nonTaxable, 1, 0).netPay;
+  it("실수령 291~296만원은 사이트 엔진(2026 요율)으로 월 336만원·비과세 0~20만원을 넣은 값이다", () => {
+    // 글이 2026년 급여를 다루므로 요율도 2026 으로 고정한다(현행 요율 포인터가 2027 이 되면 290~295만원)
+    const net = (nonTaxable: number) => calculateSalary2026(3_360_000 * 12, nonTaxable, 1, 0, INSURANCE_RATES_2026).netPay;
     expect(Math.floor(net(0) / 10_000)).toBe(291);
     expect(Math.round(net(200_000) / 10_000)).toBe(296);
   });

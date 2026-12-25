@@ -59,6 +59,7 @@ describe("loan copy matches the implemented calculators", () => {
     expect(content).toContain(`약 ${Math.round((after - before) * 360 / 10_000).toLocaleString("ko-KR")}만원`);
     expect(content).toContain("금리 전망이 아닙니다");
     expect(content.match(/data-test-ad="result"/g)).toHaveLength(1);
+    expect(content).toContain('data-calculator="loan"');
     expect(content.indexOf('data-test-ad="result"')).toBeGreaterThan(content.indexOf('data-calculator="loan"'));
   });
 

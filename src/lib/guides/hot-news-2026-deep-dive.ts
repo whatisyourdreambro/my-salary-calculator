@@ -13,11 +13,11 @@ import type { Guide } from "@/lib/guidesData";
 // ═══════════════════════════════════════════════════════════════
 
 const employeeStockOwnership = `
-<p class="lead">우리사주조합은 회사가 직원에게 자사주를 우대 가격에 부여하는 제도. 시가보다 싸게 매수 + 1년 의무 보유 + 매도 시 일반 양도세 적용. 연 400만원까지 출자금 소득공제.</p>
+<p class="lead">우리사주조합은 회사가 직원에게 자사주를 우대 가격에 부여하는 제도. 시가보다 싸게 매수 + 1년 의무 보유 + 매도 시 일반 양도세 적용. 출자금은 연 400만원까지 공제.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 우리사주 세금 구조</h2>
 <ul class="space-y-2 mt-4">
 <li>· 시가 대비 30% 할인 매수 가능 (예: 시가 10만원 → 7만원)</li>
-<li>· 할인분: 출자 연 400만원까지 비과세</li>
+<li>· 할인분: 연 400만원까지 비과세</li>
 <li>· 1년 의무 보유 (보호예수)</li>
 <li>· 매도 시 양도세: 일반 상장주식이면 비과세, 비상장이면 과세</li>
 </ul>
@@ -687,7 +687,7 @@ const digitalNomadVisa = `
 <li>· 1년씩 연장, 최대 3년</li>
 </ul>
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 한국 세금 — 183일 기준</h2>
-<p>한국에 183일 이상 머물면 거주자로 볼 수 있습니다. 비거주자도 한국 내 소득(임대료·예금이자)은 과세.</p>
+<p>183일 이상 머물면 거주자로 볼 수 있습니다. 비거주자도 한국 내 소득(임대료·예금이자)은 과세.</p>
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/global" class="text-primary underline">국가별 연봉 비교</a></li></ul></div>
 `;
 
@@ -735,7 +735,7 @@ const veteranBenefit = `
 `;
 
 const lowIncomeSupport = `
-<p class="lead">기초생활보장제도 — 소득 중위 50% 이하 저소득층에게 생계·의료·주거·교육 4종 급여. 2026년 4인 가구 기준 생계급여 월 약 207만원, 의료급여 본인부담 0~5%.</p>
+<p class="lead">기초생활보장제도 — 소득 중위 50% 이하 저소득층에게 생계·의료·주거·교육 4종 급여. 2026년 4인 가구 기준 생계급여 월 207만원, 의료급여 본인부담 0~5%.</p>
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 4종 급여</h2>
 <ul class="space-y-2 mt-4">
 <li>· <strong>생계급여</strong>: 4인 월 약 207만원</li>
@@ -815,6 +815,6 @@ export const hotNewsDeepDive: Guide[] = [
   { slug: "childcare-support-comprehensive-2026", title: "자녀 1명 0~18세 정부 지원 — 아동수당·부모급여 나이별 정리", description: "0~1세 부모급여부터 2026년 만 9세 미만 아동수당 월 10만원, 어린이집 보육료, 초등 돌봄, 자녀세액공제까지.", category: "기초", tags: ["육아지원", "아동수당", "보육료", "학자금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: childcareSupport, lang: "ko" },
   { slug: "elder-care-insurance-2026", title: "장기요양보험 — 부모 등급 받으면 월 50~200만원 서비스", description: "만 65+ 또는 노인성 질환. 등급별 시설·재가 서비스 본인부담 15~20%. 의료비 공제까지.", category: "기초", tags: ["장기요양보험", "요양시설", "재가서비스", "노인", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: elderCare, lang: "ko" },
   { slug: "veteran-benefit-2026", title: "국가유공자·보훈대상자 — 보훈병원 진료 + 자녀 대학 지원", description: "상이등급별 보상금 + 보훈병원 국비 진료·60% 감면 + 자녀 대학 수업료 면제 + 대부 지원.", category: "기초", tags: ["국가유공자", "보훈", "의료지원", "대학학자금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: veteranBenefit, lang: "ko" },
-  { slug: "low-income-support-4benefits-2026", title: "기초생활보장 4종 — 4인 가구 생계 207만원/월 + 의료급여", description: "생계·의료·주거·교육 4종 급여. 4인 가구 생계 207만원, 의료 부담 0~5%. 주민센터 또는 복지로 신청.", category: "기초", tags: ["기초생활보장", "저소득층", "생계급여", "의료급여", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: lowIncomeSupport, lang: "ko" },
+  { slug: "low-income-support-4benefits-2026", title: "기초생활보장 4종 — 4인 가구 생계 207만원/월 + 의료급여", description: "생계·의료·주거·교육 4종 급여. 4인 가구 생계 207만원, 의료 0~5%. 주민센터 또는 복지로 신청.", category: "기초", tags: ["기초생활보장", "저소득층", "생계급여", "의료급여", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: lowIncomeSupport, lang: "ko" },
   { slug: "energy-voucher-2026", title: "에너지바우처 — 4인 가구 70만원 + 여름/겨울 냉난방", description: "기초수급 7~9월·10~5월 사용. 1인 30만·2인 41만·3인 53만·4인+ 70만. 전기·가스·등유·연탄 결제.", category: "기초", tags: ["에너지바우처", "냉난방비", "저소득층", "복지", "2026"], level: "초급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: energyVoucher, lang: "ko" },
 ];

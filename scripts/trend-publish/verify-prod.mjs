@@ -2,7 +2,9 @@
 //
 // 사용: node scripts/trend-publish/verify-prod.mjs --slug <slug> --marker <제목> [--origin https://www.moneysalary.com]
 //        [--trend-home <dir>] [--timeout-min 45] [--interval-sec 60]
-// 1) /guides/<slug> 를 60초마다(최대 45분) 받아 200 + 제목 표식이 보일 때까지 기다린다(CF Pages 빌드 10~25분).
+//   철회 확인: node scripts/trend-publish/verify-prod.mjs --slug <slug> --retire --to <허브 경로>  (HEAD 1회 — 308 과 도착지만)
+// 운영자가 'Pages · 승인 후 게시'를 실행한 뒤에 쓴다 — main 반영만으로는 운영이 바뀌지 않는다.
+// 1) /guides/<slug> 를 60초마다(최대 45분) 받아 200 + 제목 표식이 보일 때까지 기다린다(게시 실행이 끝나야 보인다).
 // 2) /rss.xml · /sitemap.xml 에 새 URL 이 있는지 확인.
 // 3) 낡은 청크 감지: /, /calc/samsung-bonus, /guides/nurse-salary HTML 이 가리키는 /_next/static 자산을 최대 40건 HEAD —
 //    404 가 하나라도 있으면 'Purge 필요'. TREND_HOME/CF_PURGE_OK(자동 Purge 설정 확인됨)가 있으면 15분 뒤 한 번 더 확인.
@@ -20,6 +22,15 @@ export function assertRetirementTarget(slug, target) {
     throw new Error("Retirement requires a distinct local target path.");
   return target;
 }
+
+/** 문서에 제목 표식이 있는가 — 따옴표·& 는 HTML 에서 엔티티로 바뀌어 나온다 */
+export function hasMarker(html, marker) {
+  const escaped = marker.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+  return html.includes(marker) || html.includes(escaped);
+}
+
+/** 피드·사이트맵에 그 글 주소가 있는가 — /guides/a 가 /guides/a-2026 에 걸리지 않게 끝까지 본다(slug 는 [a-z0-9-] 만) */
+export const hasGuideUrl = (text, slug) => new RegExp(`/guides/${slug}(?![a-z0-9-])`).test(text);
 
 /** HTML 이 가리키는 /_next/static 자산 경로 (중복 제거, 문서 순서) */
 export function extractAssets(html) {
@@ -53,7 +64,7 @@ export async function pollPage({ fetchFn, sleep, url, marker, timeoutMs, interva
   for (;;) {
     tries++;
     last = await get(fetchFn, url);
-    if (last.status === 200 && last.text.includes(marker)) return { ok: true, tries, status: 200 };
+    if (last.status === 200 && hasMarker(last.text, marker)) return { ok: true, tries, status: 200 };
     if (now() - start + intervalMs > timeoutMs) return { ok: false, tries, status: last.status };
     await sleep(intervalMs);
   }
@@ -101,18 +112,18 @@ export async function run(opts, deps = {}) {
   const lines = [];
   const url = `${origin}/guides/${opts.slug}`;
   const page = await pollPage({ fetchFn, sleep, url, marker: opts.marker, timeoutMs: (opts.timeoutMin ?? 45) * 60_000, intervalMs: (opts.intervalSec ?? 60) * 1000, now: deps.now });
-  lines.splice(lines.length, 0, page.ok ? `✔ 새 글 응답 200 + 제목 확인 (${page.tries}회째)` : `✖ ${opts.timeoutMin ?? 45}분 안에 새 글이 보이지 않음 (마지막 HTTP ${page.status}) — CF Pages 빌드 로그 확인`);
+  lines.splice(lines.length, 0, page.ok ? `✔ 새 글 응답 200 + 제목 확인 (${page.tries}회째)` : `✖ ${opts.timeoutMin ?? 45}분 안에 새 글이 보이지 않음 (마지막 HTTP ${page.status}) — 'Pages · 승인 후 게시' 실행 결과 확인`);
   let ok = page.ok;
   for (const feed of ["/rss.xml", "/sitemap.xml"]) {
     const r = await get(fetchFn, `${origin}${feed}`);
-    const has = r.status === 200 && r.text.includes(`/guides/${opts.slug}`);
+    const has = r.status === 200 && hasGuideUrl(r.text, opts.slug);
     lines.splice(lines.length, 0, has ? `✔ ${feed} 에 새 URL 있음` : `✖ ${feed} 에 새 URL 없음 (HTTP ${r.status}) — 캐시 만료(최대 1시간) 뒤 다시 확인`);
     ok = ok && has;
   }
   const pages = opts.pages ?? ["/", "/calc/samsung-bonus", "/guides/nurse-salary"];
   let stale = await staleChunkCheck({ fetchFn, origin, pages, maxGets: opts.maxGets ?? 40 });
   if (stale.missing.length && opts.purgeAuto) {
-    lines.splice(lines.length, 0, `… 자산 404 ${stale.missing.length}건 — 자동 Purge(A35) 설정 확인됨, ${opts.purgeRecheckMin ?? 15}분 뒤 재확인`);
+    lines.splice(lines.length, 0, `… 자산 응답 이상 ${stale.missing.length}건 — 자동 Purge(A35) 설정 확인됨, ${opts.purgeRecheckMin ?? 15}분 뒤 재확인`);
     await sleep((opts.purgeRecheckMin ?? 15) * 60_000);
     stale = await staleChunkCheck({ fetchFn, origin, pages, maxGets: opts.maxGets ?? 40 });
   }
@@ -135,7 +146,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const slug = arg(argv, "--slug");
   const marker = arg(argv, "--marker");
   if (!slug || (!marker && !argv.includes("--retire"))) {
-    console.error("사용: verify-prod.mjs --slug <slug> --marker <제목> [--origin …] [--trend-home …]");
+    console.error("사용: verify-prod.mjs --slug <slug> --marker <제목> [--origin …] [--trend-home …]  |  --slug <slug> --retire --to <허브 경로>");
     process.exit(2);
   }
   const trendHome = arg(argv, "--trend-home") ?? process.env.TREND_HOME;

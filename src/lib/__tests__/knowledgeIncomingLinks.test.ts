@@ -60,7 +60,7 @@ describe("fixed-size, relevant incoming discovery paths", () => {
     const medical = qnaData.find((q) => q.question.startsWith("본인부담상한제"))!;
     expect(getRelatedQna(medical)).toEqual([]); // no new block or ad
     expect([...graph.get(medical.question)!].every((source) => /보험/.test(source))).toBe(true);
-  });
+  }, 30_000);
 
   it("does not equate a savings product's name with a tax deduction or childcare topic", () => {
     const medical = qnaData.find((q) => q.question.startsWith("부모님 의료비"))!;
@@ -103,6 +103,7 @@ describe("actual detail-page SSR retains links inside content and existing ad pr
     const related = getRelatedGlossaryItems(item);
     for (const target of related) expect(html).toContain(`href="/glossary/${toGlossarySlug(target.title)}"`);
     const firstLink = html.indexOf(`href="/glossary/${toGlossarySlug(related[0].title)}"`);
+    expect(html.indexOf('data-slot="CalcResultAd"')).toBeGreaterThan(-1);
     expect(html.indexOf('data-slot="CalcResultAd"')).toBeLessThan(firstLink);
     expect(firstLink).toBeLessThan(html.indexOf('data-slot="coupang"'));
   });

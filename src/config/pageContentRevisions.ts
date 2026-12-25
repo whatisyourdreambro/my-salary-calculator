@@ -1,6 +1,7 @@
 import { TOPIC_NEXT_STEPS } from '@/lib/topicNextSteps';
 import { FUN_PAGES } from '@/lib/funRelatedPages';
 import { ENGLISH_TOOL_READING } from '@/lib/englishContentLinks';
+import { isRevisedOn20261225 } from './revisedPages20261225';
 
 // Explicit scope of the 2026-10-19 editorial release: new explanatory next-step
 // sections and comparison choices. Incoming links alone do not change a page's
@@ -30,11 +31,9 @@ export const PAGE_LINK_REVIEW_PATHS: ReadonlySet<string> = new Set([
 // displayed dates, so those dates are not their last real revision. Removed: /chuseok-bonus-2026
 // (2026-11-03 R1 re-land ledger: its collapsed FAQ[0] source became the 2026 KEF survey, a substantive
 // revision, so the visible, OG, Article and sitemap dates are all 2026-11-03).
-export const PAGE_VISIBLE_REVISION_DATES: Readonly<Record<string, string>> = {
-  '/health-insurance-2026': '2026-10-04',
-  '/basic-pension-2026': '2026-08-15',
-  '/civil-servant-pay-2027': '2026-09-25',
-};
+// Removed 2026-12-25: /health-insurance-2026, /basic-pension-2026 and /civil-servant-pay-2027 — their text was
+// revised on that day (revisedPages20261225.ts), so all of their dates are 2026-12-25 again. The table is empty now.
+export const PAGE_VISIBLE_REVISION_DATES: Readonly<Record<string, string>> = {};
 
 // Only these pages received factual pension/tax corrections on October 23.
 // Storage, routing and measurement changes do not refresh unrelated articles.
@@ -49,7 +48,11 @@ export const PAGE_ACCURACY_REVIEW_PATHS: ReadonlySet<string> = new Set([
 // If the sweep reverts fd8c50245, remove this date with it.
 export const REGION_ESTIMATE_LABEL_DATE = new Date('2026-11-15T00:00:00+09:00');
 
+/** 2026-12-25 전체 점검 — 글이 실제로 달라진 쪽만(revisedPages20261225.ts). 아래의 앞선 날짜들보다 늦다. */
+export const FULL_REVIEW_DATE = new Date('2026-12-25T00:00:00+09:00');
+
 export function pageContentRevision(path: string): Date | undefined {
+  if (isRevisedOn20261225(path)) return FULL_REVIEW_DATE;
   if (PAGE_ACCURACY_REVIEW_PATHS.has(path)) return PAGE_ACCURACY_REVIEW_DATE;
   if (PAGE_LINK_REVIEW_PATHS.has(path)) return PAGE_LINK_REVIEW_DATE;
   if (/^\/region\/[^/]+$/.test(path)) return REGION_ESTIMATE_LABEL_DATE;

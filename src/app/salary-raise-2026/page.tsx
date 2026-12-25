@@ -451,7 +451,7 @@ export default function SalaryRaisePage() {
                 협상 스크립트 가이드
               </p>
               <p className="text-xs text-muted-blue mb-3">
-                실제 사례 +18% 인상 스크립트
+                상황별 협상 예시 문장
               </p>
               <span className="text-xs font-bold text-electric inline-flex items-center gap-1">
                 스크립트 보기{" "}

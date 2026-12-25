@@ -168,7 +168,7 @@ const samsungOpiTai = `
 <tr><td>지급 횟수·시기</td><td>연 1회, 통상 1월 말~2월 초</td><td>연 2회, 통상 7월 초·12월 말</td></tr>
 <tr><td>계산 기준</td><td>연봉 대비 %, 상한 ${OPI1_MAX_RATE}%</td><td>월 기본급(상여기초금액) 대비 %</td></tr>
 <tr><td>결정 방식(판결문)</td><td>사업부 경제적 부가가치(EVA)의 20%를 재원으로 배분</td><td>반기마다 사업부문·사업부 성과를 A~D 네 등급으로 평가해 0~100%</td></tr>
-<tr><td>최근 지급률</td><td>2025년 실적분 ${SS_LOW.rate}~${SS_MX.rate}%</td><td>${TAI_LATEST.shortLabel} ${SS_TAI_LOW.rate}~${SS_TAI_TOP.rate}%</td></tr>
+<tr><td>최근 지급률</td><td>2025년 실적분 ${SS_LOW.rate}~${SS_MX.rate}%</td><td>${TAI_LATEST.shortLabel} 최대 ${SS_TAI_TOP.rate}%</td></tr>
 <tr><td>퇴직금(평균임금)</td><td>들어가지 않음</td><td>들어감</td></tr>
 </tbody>
 </table></div>
@@ -335,7 +335,7 @@ const genNetRow = (bonus: number) => {
 };
 
 const lgPoscoBonus = `
-<p class="lead">2026년 확정 성과급을 보면 현대차(8월 31일 가결)와 기아(8월 28일 가결)는 모두 <strong>월 기본급 ${HY26_PCT}% + 정액 ${pct(HY26_FIX)}만원 + 주식</strong>이고, LG에너지솔루션은 2025년 실적분으로 기본급의 최대 ${LGES_25}%, LG디스플레이는 ${LGD_25}%를 지급했습니다. LG전자는 사업본부별로 따로 정해 전사 공통 지급률이 알려져 있지 않고, 포스코는 사업회사 포스코와 지주사 POSCO홀딩스를 나눠 봐야 합니다. 보도·공시 기준이며 기준일은 2026년 12월 25일입니다.</p>
+<p class="lead">2026년 확정분을 보면 현대차(8월 31일 가결)와 기아(8월 28일 가결)는 모두 <strong>월 기본급 ${HY26_PCT}% + 정액 ${pct(HY26_FIX)}만원 + 주식</strong>이고, LG에너지솔루션은 2025년 실적분으로 기본급의 최대 ${LGES_25}%, LG디스플레이는 ${LGD_25}%를 지급했습니다. LG전자는 사업본부별로 따로 정해 전사 공통 지급률이 알려져 있지 않고, 포스코는 사업회사 포스코와 지주사 POSCO홀딩스를 나눠 봐야 합니다. 보도·공시 기준이며 2026년 12월 25일 기준입니다.</p>
 
 <h2>회사별 최근 확정 성과급 한눈에</h2>
 <p>성과급 정률(%)은 회사마다 기준이 다를 수 있지만, 아래 표의 정률은 모두 월 기본급 대비입니다. 그래서 같은 ${HY26_PCT}%라도 기본급이 높은 사람이 더 받습니다. 평균 급여는 각 회사 2025년 사업보고서 기준으로 사이트 회사 페이지에 표시된 값입니다.</p>
@@ -347,7 +347,7 @@ const lgPoscoBonus = `
 <tr><td>LG에너지솔루션</td><td>2025년 실적분 최대 ${LGES_25}% (2026년 2월 6일 지급)</td><td>1억 1,200만원</td><td><a href="/calc/lg-energy-bonus">계산기</a> · <a href="/salary-db/lgensol">연봉</a></td></tr>
 <tr><td>LG디스플레이</td><td>2025년 실적분 ${LGD_25}% (2026년 2월 지급)</td><td>8,600만원</td><td><a href="/calc/lg-display-bonus">계산기</a></td></tr>
 <tr><td>LG전자</td><td>사업본부·고과별 상이 (전사 공통값 미공개)</td><td>1억 1,700만원</td><td><a href="/salary-db/lgelectronics">연봉</a></td></tr>
-<tr><td>포스코</td><td>2026 임금협상: 일시금 620만원 + 특별조정분 60만원</td><td>POSCO홀딩스 1억 4,700만원</td><td><a href="/calc/posco-bonus">계산기</a> · <a href="/salary-db/posco">연봉</a></td></tr>
+<tr><td>포스코</td><td>2026년 11월 타결: 일시금 620만원 + 특별조정분 60만원 (11월 보도)</td><td>POSCO홀딩스 1억 4,700만원</td><td><a href="/calc/posco-bonus">계산기</a> · <a href="/salary-db/posco">연봉</a></td></tr>
 </tbody>
 </table></div>
 

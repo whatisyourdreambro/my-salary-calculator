@@ -34,7 +34,9 @@ describe("삼성 성과급 개인 결과 광고 아래 32px", () => {
 
   it("두 요소의 부모는 space-y-4 — 부모가 바뀌면 margin 병합 계산을 다시 하고 이 가드를 고친다", () => {
     const parentOpen = src.lastIndexOf('<div className="space-y-4">', ad);
-    expect(parentOpen).toBeGreaterThan(src.indexOf("function MySalaryCalculator("));
+    const personal = src.indexOf("function MySalaryCalculator(");
+    expect(personal).toBeGreaterThan(-1);
+    expect(parentOpen).toBeGreaterThan(personal);
   });
 
   it("평균 결과(HomeTopAd) 아래 줄은 부모에 space-y 가 없어 mt-8 그대로 32px — 패딩을 더하지 않는다", () => {

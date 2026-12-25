@@ -75,6 +75,7 @@ describe("/api/salary-table — 응답 계약 유지", () => {
       expect(JSON.stringify(await (await get(`?type=annual&page=${p}`)).json()), p).toBe(first);
     }
     const p2 = JSON.stringify(await (await get("?type=annual&page=2")).json());
+    expect(p2).not.toBe(first); // page 를 무시하면 아래 비교가 늘 참이 된다
     expect(JSON.stringify(await (await get("?type=annual&page=2.9")).json())).toBe(p2);
   });
 

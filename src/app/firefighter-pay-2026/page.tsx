@@ -70,7 +70,7 @@ const SENIOR_FIREFIGHTER_STEP_4_PAY = POLICE_RANK_ROWS_2026[3][2];
 // 2026-11 (CTR-4): title·description 에 검색어 '소방관 월급'을 넣음 — 접두 '2026 소방공무원 봉급표'·H1·리드는 그대로.
 const PAGE_TITLE = `2026 소방공무원 봉급표 — 소방관 월급, 소방사 ${Math.floor(ENTRY_PAY / 10000)}만원부터`;
 const PAGE_DESCRIPTION = `2026년 소방관 월급을 소방사부터 소방정감까지 계급과 호봉별로 확인하세요. 소방사 1호봉 기본급은 월 ${fmt(ENTRY_PAY)}원이며, 위험근무수당과 출동가산금의 지급 기준도 볼 수 있습니다.`;
-const MODIFIED = "2026-12-07";
+const MODIFIED = "2026-12-25";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,

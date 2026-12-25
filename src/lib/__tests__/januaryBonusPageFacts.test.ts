@@ -10,7 +10,7 @@
 //    (taxConstants2026 MEDICAL_CREDIT_2026.DEPENDENT_CAP 연 700만원과 같은 값).
 // 3) 광고 사이 H2 연말정산 일정표 연도 2026년 -> 2027년(2026년 귀속 정산이 2027년 1~3월에 열린다).
 // 4) 면책 문단 링크 목적지 /year-end-tax-2026 -> /year-end-tax-2027(2026년 귀속 연말정산 허브). 라벨도 2026-12-25 에 목적지와 같은 '2027 가이드'로.
-// 6aeadf49b 의 엔진 산식 테스트(januaryBonus2026.ts)는 그 모듈이 main 에 없어 옮기지 않았다.
+// 계산값은 이 파일이 아니라 januaryBonus2026.test.ts 가 고정한다.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";

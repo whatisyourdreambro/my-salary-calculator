@@ -26,6 +26,11 @@ describe("youthAgeVerdict", () => {
     expect(youthAgeVerdict(36, 6)).toBe("ineligible");
     expect(youthAgeVerdict(42, 100)).toBe("ineligible"); // 42 − 6 = 36
   });
+  // 시행령 제27조 제1항 제1호: 근로계약 체결일 현재 15세 이상 34세 이하. 병역 기간을 빼는 것은 34세 상한을 볼 때다
+  it("하한은 만 15세 — 14세는 미충족, 15세는 충족", () => {
+    expect(youthAgeVerdict(14, 0)).toBe("ineligible");
+    expect(youthAgeVerdict(15, 0)).toBe("eligible");
+  });
   it("화면은 판정 함수를 쓰고 구간 문구를 따로 보여준다", () => {
     const src = readFileSync(resolve(process.cwd(), "src/app/calc/smb-income-tax-break/Client.tsx"), "utf8");
     expect(src).toContain("youthAgeVerdict(parseInput(age), parseInput(militaryMonths))");

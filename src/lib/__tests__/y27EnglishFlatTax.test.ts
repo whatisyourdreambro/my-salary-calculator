@@ -40,6 +40,11 @@ describe("foreign-employee flat tax, 2026 and 2027 pay", () => {
     expect(html).not.toMatch(/[가-힣]/);
   });
 
+  it("keeps the limits of the comparison on the page after the result line was shortened", () => {
+    const source = readFileSync("src/app/en/flat-tax/page.tsx", "utf8");
+    expect(source).toContain("not take-home pay, a refund estimate or a recommendation to elect a method");
+  });
+
   it("no longer states the superseded 31 December 2026 start limit", () => {
     for (const file of ["src/app/en/flat-tax/page.tsx", "src/app/en/help/page.tsx"]) {
       const source = readFileSync(file, "utf8");

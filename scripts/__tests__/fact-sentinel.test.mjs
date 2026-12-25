@@ -39,13 +39,30 @@ const fx = (name) => readFileSync(join(FX, name), "utf8");
 const factsJson = () => JSON.parse(readFileSync(join(SENTINEL, "facts.json"), "utf8"));
 const slotsJson = () => JSON.parse(readFileSync(join(SENTINEL, "refresh-slots.json"), "utf8"));
 
+/**
+ * 가짜 응답(한국은행 표·ECOS)과 가상 저장소는 2026-09-26 것이다. 공식값 사실도 그날 값으로 되돌려 대조한다 —
+ * 금리가 바뀌어 facts.json 을 갱신해도 이 시험의 기대값은 그대로다.
+ */
+function factsAsOf(day) {
+  const json = factsJson();
+  for (const f of json.facts) {
+    if (f.kind !== "official" || f.since <= day) continue;
+    const i = f.history.findIndex((h) => h.from <= day && day <= h.to);
+    assert.ok(i >= 0, `${f.id}: ${day} 의 값이 history 에 없음`);
+    Object.assign(f, { current: f.history[i].value, since: f.history[i].from, history: f.history.slice(i + 1) });
+  }
+  return json;
+}
+const FACTS_FILE = join(tmp("facts"), "facts.json");
+writeFileSync(FACTS_FILE, JSON.stringify(factsAsOf(TODAY)));
+
 /** 픽스처 모드 한 번 실행 → 보고서 JSON(모듈 수준 캐시). */
 let fixtureRun = null;
 async function runFixtures() {
   if (fixtureRun) return fixtureRun;
   const out = tmp("fx");
   const lines = [];
-  const code = await main(["--fixtures", "--today", TODAY, "--out", out], { stdout: (s) => lines.splice(lines.length, 0, s), stderr: (s) => lines.splice(lines.length, 0, s) });
+  const code = await main(["--fixtures", "--today", TODAY, "--facts", FACTS_FILE, "--out", out], { stdout: (s) => lines.splice(lines.length, 0, s), stderr: (s) => lines.splice(lines.length, 0, s) });
   const json = JSON.parse(readFileSync(join(out, `sentinel-${TODAY}.json`), "utf8"));
   const md = readFileSync(join(out, `sentinel-${TODAY}.md`), "utf8");
   fixtureRun = { code, json, md, lines, out };
@@ -307,7 +324,7 @@ test("키 가림(끝단): --live + 가짜 ECOS — 보고서·로그 어디에�
     if (url === "https://www.bok.or.kr/robots.txt") return new Response(fx("bok-robots.txt"), { status: 200 });
     return new Response("x", { status: 404 });
   };
-  const code = await main(["--live", "--today", TODAY, "--out", out], {
+  const code = await main(["--live", "--today", TODAY, "--facts", FACTS_FILE, "--out", out], {
     env: { ECOS_API_KEY: FAKE_KEY },
     stdout: (s) => logs.splice(logs.length, 0, s),
     stderr: (s) => logs.splice(logs.length, 0, s),
@@ -343,7 +360,7 @@ const isEcos = (u) => u.startsWith("https://ecos.bok.or.kr/");
 const isRobots = (u) => u === "https://www.bok.or.kr/robots.txt";
 const isPortal = (u) => u === BOK_PORTAL_URL;
 const bokFact = () => {
-  const f = factsJson().facts.find((x) => x.id === "bok-base-rate");
+  const f = factsAsOf(TODAY).facts.find((x) => x.id === "bok-base-rate");
   return { current: f.current, since: f.since, ecos: f.ecos };
 };
 const ecosOk = [isEcos, { body: readFileSync(join(FX, "ecos-daily-change-synthetic.json")) }];
@@ -414,7 +431,7 @@ test("폴백: 공식값이 facts.json 과 다르면 보고서 맨 위 'FACTS 갱
   const html = fx("bok-baserate.html").replace("<td>3.00</td>", "<td>3.25</td>").replace("08월 27일", "10월 22일");
   const fetchImpl = async (url) => (url === BOK_PORTAL_URL ? new Response(html, { status: 200 }) : url.endsWith("/robots.txt") ? new Response(fx("bok-robots.txt"), { status: 200 }) : new Response("nf", { status: 404 }));
   const lines = [];
-  const code = await main(["--live", "--today", TODAY, "--out", out], { env: {}, stdout: (s) => lines.splice(lines.length, 0, s), stderr: () => {}, fetchImpl });
+  const code = await main(["--live", "--today", TODAY, "--facts", FACTS_FILE, "--out", out], { env: {}, stdout: (s) => lines.splice(lines.length, 0, s), stderr: () => {}, fetchImpl });
   assert.equal(code, 0);
   const json = JSON.parse(readFileSync(join(out, `sentinel-${TODAY}.json`), "utf8"));
   assert.match(json.topLines[0], /^FACTS 갱신 필요/);
@@ -560,4 +577,5 @@ test("저장소 오염 없음: 기본 --out 은 .gitignore 대상(.cache/)", () 
 
 test.after(() => {
   if (fixtureRun) rmSync(fixtureRun.out, { recursive: true, force: true });
+  rmSync(dirname(FACTS_FILE), { recursive: true, force: true });
 });

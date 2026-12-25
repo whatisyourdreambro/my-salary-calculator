@@ -28,14 +28,16 @@ import { comparableHistory } from "./dartHistoryGuards";
 /** DART 공시 수집 기준일 — 페이지에 보이는 '데이터 기준일' */
 export const DART_LITE_DATE = DART_DATA_DATE;
 
+/** 두 배로 세던 직원 수를 바로잡고 남녀·부문별 급여 표를 넣은 날(전 쪽) */
+export const LITE_TEXT_REVISED_DATE = "2026-12-25";
+
 /**
  * lite 페이지 수정일 — sitemap lastmod·Dataset dateModified 용 (보이는 '데이터 기준일'은 DART_LITE_DATE).
  * 공시 데이터가 그대로여도 페이지 값이 바뀌면 올린다: 2026-09-25 A17 로 월 실수령(calculateSalary2026)이
  * 간이세액표 기준으로 재계산되고 A19 로 '공식 수치'→'산정치' 라벨이 바뀌었다.
  * max(수집일, 실수령액 재계산일) — ISO 날짜 문자열 비교, today() 승격 없음.
  */
-export const DART_LITE_PAGE_MODIFIED =
-  DART_LITE_DATE >= TAX_TABLE_EFFECTIVE_DATE ? DART_LITE_DATE : TAX_TABLE_EFFECTIVE_DATE;
+export const DART_LITE_PAGE_MODIFIED = [DART_LITE_DATE, TAX_TABLE_EFFECTIVE_DATE, LITE_TEXT_REVISED_DATE].sort().at(-1)!;
 
 /** 회사명 정규화 — corp 중복(지주 전환 구법인 등) 카니발 2차 가드용 */
 function normName(s: string): string {

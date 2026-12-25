@@ -32,7 +32,7 @@ export const metadata: Metadata = buildPageMetadata({
  path: "/health-checkup-2026",
  ogType: "article",
  publishedTime: "2026-05-22",
- modifiedTime: "2026-11-01T00:00:00+09:00",
+ modifiedTime: "2026-12-25T00:00:00+09:00",
  keywords: [
  "건강검진 2026",
  "2026 건강검진",
@@ -142,7 +142,7 @@ export default function HealthCheckup2026Page() {
  slug: "health-checkup-2026",
  url: "/health-checkup-2026",
  publishedDate: "2026-05-22",
- modifiedDate: "2026-11-01T00:00:00+09:00",
+ modifiedDate: "2026-12-25T00:00:00+09:00",
  }),
  speakableLd({
  url: "/health-checkup-2026",
@@ -160,7 +160,7 @@ export default function HealthCheckup2026Page() {
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  건강검진 2026 <span className="text-electric">대상·비용·예약</span>
  </h1>
- <PublishedMeta publishedDate="2026-05-22" updatedDate="2026-11-01" className="mb-2" />
+ <PublishedMeta publishedDate="2026-05-22" updatedDate="2026-12-25" className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
  본인이 2026년 건강검진 대상자인지, 어떤 항목을 받고, 비용은 얼마인지,
  예약은 어디서 하는지 한 페이지에서 확인하세요. 직장인은 미수검 시 사업주

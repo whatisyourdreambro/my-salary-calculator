@@ -12,14 +12,15 @@ import {
   estimateAnnualIncomeTaxBreakdown2026,
 } from "@/lib/bonusTaxCalc";
 import { CURRENT_INSURANCE_RATES } from "@/config/currentRates";
-import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
+import { INSURANCE_RATES_2026, type InsuranceRates } from "@/lib/taxConstants2026";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 
-/** page.tsx calculate() 의 성과급 소득세+지방세 부분과 같은 식 */
-function toolBonusTax(salary: number, bonus: number, personal = 1_500_000) {
-  const before = estimateAnnualIncomeTaxBreakdown2026(salary, CURRENT_INSURANCE_RATES, salary, personal);
-  const after = estimateAnnualIncomeTaxBreakdown2026(salary + bonus, CURRENT_INSURANCE_RATES, salary + bonus, personal);
+/** page.tsx calculate() 의 성과급 소득세+지방세 부분과 같은 식 — 아래 소스 검사가 페이지의 식을 고정한다. 요율은 페이지처럼 현행 포인터가 기본 */
+function toolBonusTax(salary: number, bonus: number, personal = 1_500_000, rates: InsuranceRates = CURRENT_INSURANCE_RATES) {
+  const before = estimateAnnualIncomeTaxBreakdown2026(salary, rates, salary, personal);
+  const after = estimateAnnualIncomeTaxBreakdown2026(salary + bonus, rates, salary + bonus, personal);
   const delta = Math.max(0, after.determinedTax - before.determinedTax);
-  return Math.round(delta) + Math.round(delta * CURRENT_INSURANCE_RATES.LOCAL_INCOME_TAX_RATIO);
+  return Math.round(delta) + Math.round(delta * rates.LOCAL_INCOME_TAX_RATIO);
 }
 
 describe("estimateAnnualIncomeTaxBreakdown2026", () => {
@@ -53,8 +54,18 @@ describe("/tools/finance/bonus = 회사별 성과급 계산기 (1인)", () => {
     expect(toolBonusTax(salary, bonus)).toBe(c.incomeTaxDelta + c.localTaxDelta);
   });
 
-  it("고정값: 연봉 6,000만 + 성과급 1,000만 → 1,407,163원 (종전 2,087,250원)", () => {
-    expect(toolBonusTax(60_000_000, 10_000_000)).toBe(1_407_163);
+  // 요율을 직접 넘긴다 — 1/1 에 현행 포인터가 2027 로 바뀌어도 2026 손 검산값은 그대로다.
+  it("고정값(2026 요율): 연봉 6,000만 + 성과급 1,000만 → 1,407,163원 (종전 2,087,250원)", () => {
+    // 6,000만: 공제 1,275만·150만·연금 285만·건강+요양 2,440,430·고용 54만 → 과표 39,919,570 → 15% − 126만 − 세액공제 66만 = 4,067,935.5
+    // 7,000만: 공제 1,325만·150만·332.5만·2,847,168·63만 → 과표 48,447,832 → 5,347,174.8. 차이 1,279,239 + 지방세 127,924
+    expect(toolBonusTax(60_000_000, 10_000_000, 1_500_000, INSURANCE_RATES_2026)).toBe(1_407_163);
+  });
+
+  it("고정값(2027 연금 5.0%·장기요양 13.90%, 고용보험 0.9%): 같은 입력 → 1,402,587원", () => {
+    // 6,000만: 연금 300만·건강+요양 2,456,823·고용 54만 → 과표 39,753,177 → 4,042,976.6
+    // 7,000만: 350만·2,866,293.5·63만 → 과표 48,253,706.5 → 5,318,056.0. 차이 1,275,079 + 지방세 127,508
+    // 고용보험 인상안(1.0%)은 공포 전이라 0.9% 를 직접 적는다 — 확정값이 바뀌어도 이 손 검산은 그대로다.
+    expect(toolBonusTax(60_000_000, 10_000_000, 1_500_000, { ...INSURANCE_RATES_2027, EMPLOYMENT_INSURANCE: 0.009 })).toBe(1_402_587);
   });
 
   it("부양가족이 늘면 성과급 세금이 같거나 줄어든다", () => {
@@ -64,6 +75,11 @@ describe("/tools/finance/bonus = 회사별 성과급 계산기 (1인)", () => {
   it("페이지는 자체 세율표·근로소득공제 재구현 없이 정본을 부른다 (소스 검사)", () => {
     const src = readFileSync(resolve(process.cwd(), "src/app/tools/finance/bonus/page.tsx"), "utf8");
     expect(src).toContain("estimateAnnualIncomeTaxBreakdown2026(annualSalary, CURRENT_INSURANCE_RATES, annualSalary, basicDeduct)");
+    // 위 toolBonusTax 가 베낀 나머지 식 — 페이지 식이 바뀌면 여기서 걸린다
+    expect(src).toContain("estimateAnnualIncomeTaxBreakdown2026(totalIncome, CURRENT_INSURANCE_RATES, totalIncome, basicDeduct)");
+    expect(src).toContain("const incomeTaxDelta = Math.max(0, after.determinedTax - before.determinedTax);");
+    expect(src).toMatch(/const bonusIncomeTax = Math\.round\(incomeTaxDelta\);/);
+    expect(src).toMatch(/const localTax\s+= Math\.round\(incomeTaxDelta \* CURRENT_INSURANCE_RATES\.LOCAL_INCOME_TAX_RATIO\);/);
     expect(src).not.toMatch(/function calcEmpDeduction|function calcProgressiveTax|const calcTaxCredit/);
     expect(src).not.toContain("보험료의 소득공제, 추가 소득·세액공제");
   });
@@ -80,6 +96,7 @@ describe("/tools/finance/bonus = 회사별 성과급 계산기 (1인)", () => {
     const before = "근로소득공제·기본 인적공제·근로소득세액공제를 적용한 연간 세액의 전후 차이입니다.";
     const after = "근로소득공제·인적·보험료공제·근로소득세액공제를 적용한 연간 세액의 전후 차이입니다.";
     expect(src).toContain(after);
+    expect(src).not.toContain(before);
     const hangul = (s: string) => [...s].filter((ch) => /[가-힣]/.test(ch)).length;
     expect(hangul(after) - hangul(before)).toBe(1);
     expect([...after].length - hangul(after)).toBe([...before].length - hangul(before));

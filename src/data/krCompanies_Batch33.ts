@@ -81,6 +81,7 @@ export const krCompanies_Batch33: CompanyProfile[] = [
     logo: "💿",
     description:
       "국내 유일 반도체 웨이퍼 제조사. 세계 5위 실리콘 웨이퍼 공급사. 300mm 웨이퍼 중심.",
+    // 2026-12-25 검토: 초임·성과급 지급률 보도가 없어 연봉표는 그대로 둔다. 공시 평균 9,300만원(근속 13년)은 웨이퍼 생산직을 포함한 전 직원 값이다.
     salary: {
       entry: { base: 54000000, incentive: { target: 20, max: 40, avgAmount: 13000000 } },
       junior: { base: 68000000, incentive: { target: 20, max: 40, avgAmount: 16000000 } },

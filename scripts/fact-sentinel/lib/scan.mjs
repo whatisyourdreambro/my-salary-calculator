@@ -8,7 +8,7 @@
 //     그 밖(src/components 등)은 '(공용)'.
 //   · 담당 힌트: --owners 로 받은 목록 파일(guides-files.txt → guides-workflow, oct-files.txt → oct).
 
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative, sep } from "node:path";
 
 export const SCAN_ROOTS = ["src/app", "src/components", "src/lib"];
@@ -56,13 +56,6 @@ export function createFileSource(root, { fixture = false } = {}) {
         throw err;
       }
       return readFileSync(full, "utf8");
-    },
-    size: (rel) => {
-      try {
-        return statSync(map.get(rel)).size;
-      } catch {
-        return 0;
-      }
     },
   };
 }
@@ -358,7 +351,7 @@ const near = (a, b) => Math.abs(a - b) < 1e-6;
  * @param {object} p
  * @param {string} p.text 원문(CRLF 허용)
  * @param {Array} p.facts resolveFacts() 결과
- * @returns {Array<{factId, value, found, offset, line, inComment, visibleContext, maskedContext, meta}>}
+ * @returns {{mentions: Array<{factId, value, found, offset, line, inComment, meta, maskedContext, display}>, lines: string[]}}
  */
 export function findMentions({ text, facts, includeComments = false }) {
   const src = text.replace(/\r\n/g, "\n");
@@ -403,8 +396,6 @@ export function findMentions({ text, facts, includeComments = false }) {
             inComment: inComment(tok.offset),
             meta: meta.has(line),
             maskedContext: masked.slice(cA, cB),
-            before: masked.slice(cA, tok.offset),
-            after: masked.slice(tok.offset + tok.length, cB),
             display: shortContext(src, tok.offset, tok.length),
           };
         }

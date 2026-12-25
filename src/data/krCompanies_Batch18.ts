@@ -447,6 +447,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     tier: "startup",
     logo: "🦷",
     description: "치과 임플란트 수출 강자. 중국·중동·동남아 고성장으로 수출 비중 70% 이상, 오스템과 양강 구도.",
+    // 2026-12-25 검토: 초임·성과급 지급률 보도가 없어 연봉표는 그대로 둔다. 공시 평균 5,700만원(근속 4.1년)은 제조·영업을 나누지 않은 전 직원 값이다. https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260401003696
     salary: {
       entry: { base: 52000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
       junior: { base: 63000000, incentive: { target: 15, max: 30, avgAmount: 12500000 } },

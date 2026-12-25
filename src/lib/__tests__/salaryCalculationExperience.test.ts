@@ -147,7 +147,9 @@ describe("salary result user action lifecycle (offline hook/element fixture)", (
     const cardTree = SalaryResultCard(resultCard.props as unknown as Parameters<typeof SalaryResultCard>[0]);
     const cardNodes = nodes(cardTree);
     expect(cardNodes.filter((node) => node.type === InArticleAd)).toHaveLength(1);
-    expect(cardNodes.findIndex((node) => node.props["data-salary-result-summary"] !== undefined)).toBeLessThan(cardNodes.findIndex((node) => node.type === InArticleAd));
+    const summaryIndex = cardNodes.findIndex((node) => node.props["data-salary-result-summary"] !== undefined);
+    expect(summaryIndex).toBeGreaterThan(-1);
+    expect(summaryIndex).toBeLessThan(cardNodes.findIndex((node) => node.type === InArticleAd));
   });
 
   // 2026-10-05 운영자 승인 #6(A04·ADS-02, 11/1 재승인 B05): 비교기 가져오기 블록은 결과 광고(ResultAd) 아래.

@@ -138,6 +138,8 @@ function incentiveAnalysis(c: CompanyProfile): {
 
 /** 두 회사의 인센티브 구조 비교 한 줄. */
 function incentiveCompareText(a: CompanyProfile, b: CompanyProfile): string {
+  // 지급률 보도가 없어 평균을 0 으로 비워 둔 회사(SK바이오사이언스)가 끼면 비중을 견주지 않는다 — '0%'나 '비중이 미미'는 사실이 아니다
+  if ([a, b].some((c) => c.salary.entry.incentive.target > 0 && c.salary.entry.incentive.avgAmount === 0)) return "";
   const ai = incentiveAnalysis(a);
   const bi = incentiveAnalysis(b);
   if (ai.ratio === bi.ratio) {
@@ -509,6 +511,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
           <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-3">
             직급별 영끌 연봉 비교
           </h2>
+          {/* 금액은 한 줄 — 금액 자릿수가 바뀌어도 줄이 늘어 아래 광고가 내려가지 않는다(2026-12-25) */}
           <div role="table" aria-label="직급별 영끌 연봉 비교표" className="overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
             <div role="row" className="grid grid-cols-3 bg-canvas-50 dark:bg-canvas-800 text-xs font-bold text-muted-blue dark:text-canvas-300">
               <div role="columnheader" className="px-3 py-3">직급</div>
@@ -529,7 +532,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   </div>
                   <div
                     role="cell"
-                    className={`px-3 py-3 text-center font-bold ${
+                    className={`whitespace-nowrap px-1 py-3 text-center font-bold sm:px-3 ${
                       av >= bv ? "text-electric" : "text-muted-blue dark:text-canvas-300"
                     }`}
                   >
@@ -537,7 +540,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   </div>
                   <div
                     role="cell"
-                    className={`px-3 py-3 text-center font-bold ${
+                    className={`whitespace-nowrap px-1 py-3 text-center font-bold sm:px-3 ${
                       bv >= av ? "text-electric" : "text-muted-blue dark:text-canvas-300"
                     }`}
                   >

@@ -414,6 +414,29 @@ function assessmentCounts(records) {
     unassessed: records.filter(x => !x.assessment.pass && x.assessment.status !== 'fail').length };
 }
 
+/** Short reasons for a case that did not pass, so the CI log shows the cause without the uploaded summary. */
+export function caseFailureNotes(item, limit = 5) {
+  const failing = (records, kind) => (records || []).filter(record => !record.assessment.pass)
+    .map(record => `${kind} "${String(record.label || record.text || record.tag).slice(0, 40)}": ${record.assessment.reason || record.assessment.status}`);
+  const notes = [...(item.errors || []),
+    ...(item.reachedTabCap ? ['Tab limit reached'] : []),
+    ...(item.expectedControls && !item.expectedControls.length ? ['no keyboard controls found in main'] : []),
+    ...(item.unvisited || []).map(control => `not reached by Tab: "${String(control.label || control.tag).slice(0, 40)}"`),
+    ...failing(item.focus, 'focus'), ...failing(item.text, 'text'),
+    ...(item.relationships || []).filter(relation => !relation.found).map(relation => `missing aria-describedby target: ${relation.reference}`)];
+  return notes.length > limit ? [...notes.slice(0, limit), `and ${notes.length - limit} more`] : notes;
+}
+
+/** Causes outside the page cases: forced-colors samples and requests that left the local server. Without them CI named no cause. */
+export function runFailureNotes(summary, limit = 5) {
+  const notes = [...summary.errors,
+    ...summary.forcedColors.samples.filter(sample => !sample.passed).map(sample => `forced colors ${sample.width} ${sample.route}: ${sample.reached
+      ? sample.record?.assessment.reason || sample.record?.assessment.status || 'not measured' : 'target not reached by Tab'}`),
+    ...summary.forbiddenRequests.map(request => `forbidden request on ${request.route}: ${request.method} ${request.origin}${request.path}`),
+    ...summary.externalResponses.map(response => `external response on ${response.route}: HTTP ${response.status}`)];
+  return notes.length > limit ? [...notes.slice(0, limit), `and ${notes.length - limit} more`] : notes;
+}
+
 async function measureFocusedEvidence(page, active) {
   const parsed = focusIndicatorBands(active.before?.style, active.after?.style);
   const measured = await page.evaluate(args => window.__msyFocusAudit.measure(args), {
@@ -656,6 +679,7 @@ export async function main() {
       finally { await context.close(); }
       await fs.writeFile(path.join(output, 'summary.json'), JSON.stringify(summary));
       console.log(`${theme} ${width} ${route}: ${item.coverage?.visited || 0} keyboard controls, ${item.coverage?.unvisited ?? 'unknown'} unvisited; ${item.passed ? 'PASS' : 'needs review'}`);
+      if (!item.passed) for (const note of caseFailureNotes(item)) console.log(`  - ${note}`);
     }
     summary.passed = summary.report.length === routes.length * 4 && summary.report.every(item => item.passed) &&
       (!forcedColorsRequested || summary.forcedColors.samples.length === Number(routes.includes('/contact')) + Number(routes.includes('/table/2026/monthly')) && summary.forcedColors.samples.every(sample => sample.passed)) &&
@@ -666,6 +690,7 @@ export async function main() {
     summary.finishedAt = new Date().toISOString();
     await fs.writeFile(path.join(output, 'summary.json'), JSON.stringify(summary));
   }
+  for (const note of runFailureNotes(summary)) console.error(note);
   if (!summary.passed) throw new Error('Focus/input inspection did not prove every scoped case; complete evidence saved before failing.');
   console.log(`PASS: ${summary.report.length} local keyboard/input cases within the recorded model and coverage; not a sitewide accessibility certification.`);
 }

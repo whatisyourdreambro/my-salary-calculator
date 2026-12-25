@@ -82,6 +82,22 @@ describe("파랑 위 파랑 결과값 제거 (code26-01)", () => {
       }
     }
   });
+  // 위 검사는 'mt-6 p-6' 상자만 본다 — 만 나이 상자 두 개와 퍼센트·난수 계산기까지 파랑 상자 전부를 센다.
+  // text-electric·text-navy·text-muted-blue 는 bg-electric 안에서 밝은 색으로 바뀌지만(globals.css --content-*) text-primary 는 그대로 파랑이다.
+  it.each([
+    ["src/components/calculators/date/DateCalculators.tsx", 4],
+    ["src/components/calculators/life/LifeCalculators.tsx", 3],
+    ["src/components/calculators/math/MathCalculators.tsx", 2],
+  ])("%s 의 파랑 결과 상자 %i개 어디에도 text-primary 가 없다", (file, count) => {
+    const src = readSrc(file).replace(/\r\n/g, "\n");
+    const starts = [...src.matchAll(/<div className="[^"]*\bp-6 bg-electric\b[^"]*">/g)].map((m) => m.index);
+    expect(starts).toHaveLength(count);
+    // 상자 끝 = 조건부 렌더가 닫히는 줄( ' )}' ) — 안쪽 div 가 있어도 결과값까지 본다
+    for (const at of starts) expect(src.slice(at, src.indexOf("\n )}\n", at)), file).not.toMatch(/\btext-primary\b/);
+    const css = readSrc("src/app/globals.css").replace(/\r\n/g, "\n");
+    expect(css).toMatch(/:where\(\.bg-primary, \.bg-electric\) \{[^}]*--content-foreground: var\(--primary-foreground\);[^}]*--content-link: var\(--primary-foreground\);/);
+    expect(css).toMatch(/\.text-electric[^{]*\{ color: hsl\(var\(--content-link,/);
+  });
   it("연봉 티어 카드(bg-electric) 결과 문장의 강조 두 칸", () => {
     const src = readSrc("src/components/calculators/SalaryRankCalculator.tsx");
     expect(src).toContain('<span className="text-white font-bold">{calculatedLabel}</span>');

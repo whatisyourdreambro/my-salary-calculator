@@ -12,7 +12,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbLd, itemListLd } from "@/lib/structuredData";
 import { listedCohort, DART_LITE_DATE } from "@/lib/salary-data/dartLite";
-import { industryRankings } from "@/lib/salary-data/dartRanking";
+import { industryButtons } from "@/lib/salary-data/dartRanking";
 import { ShieldCheck, TrendingUp } from "lucide-react";
 import { GuideMidAd } from "@/components/AdPlacement";
 
@@ -96,7 +96,7 @@ export default function ListedIndexPage() {
             업종별 공시 평균연봉 전수 순위와 인상률·근속·규모 TOP 100.
           </p>
           <div className="flex flex-wrap gap-2 mb-3">
-            {industryRankings.map((r) => (
+            {industryButtons.map((r) => (
               <Link
                 key={r.industryId}
                 href={`/salary-db/listed/industry/${r.industryId}`}

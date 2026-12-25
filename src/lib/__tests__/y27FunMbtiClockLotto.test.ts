@@ -2,8 +2,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { FUN_CONTEXT_LINKS } from "@/lib/funRelatedPages";
-import { generateLottoSets } from "@/lib/lottoGenerator";
+import { generateLottoSets, type GenerationStrategy } from "@/lib/lottoGenerator";
 import { questions } from "@/lib/salaryMBTI";
+import { workCalendarKeyTarget } from "@/lib/workClockCalendar";
 
 const read = (path: string) => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
 const mbti = read("src/app/mbti-salary/page.tsx");
@@ -50,6 +51,19 @@ describe("lotto balance conditions", () => {
     expect(generateLottoSets(3, [], evens, "random")).toHaveLength(3);
   });
 
+  it.each(["dream", "zodiac"])("another strategy value ('%s') means random and never asks for a balance", (strategy) => {
+    const set = generateLottoSets(1, [41, 42, 43, 44, 45], [], strategy as GenerationStrategy)[0];
+    expect(set).toHaveLength(6);
+    expect(set).toEqual(expect.arrayContaining([41, 42, 43, 44, 45]));
+  });
+
+  it("finds the balanced set even when only one pair of even numbers is left", () => {
+    const evensButTwo = Array.from({ length: 22 }, (_, i) => (i + 1) * 2).filter((n) => n !== 8 && n !== 30);
+    for (const set of generateLottoSets(30, [1, 3, 5, 7], evensButTwo, "balancedOddEven")) {
+      expect(set).toEqual([1, 3, 5, 7, 8, 30]);
+    }
+  });
+
   it.each([[[]], [[1, 3, 5, 7]], [[2, 4]]])("possible conditions keep 2 to 4 odd numbers (included %j)", (include) => {
     for (const set of generateLottoSets(20, include, [], "balancedOddEven")) {
       expect(new Set(set).size).toBe(6);
@@ -62,9 +76,18 @@ describe("lotto balance conditions", () => {
 });
 
 describe("/work-clock", () => {
-  it("announces the state of the focus timer and keeps Home/End inside the month", () => {
+  it("keeps Home and End inside the week and the month", () => {
+    // 2026-12 은 화요일(2)에 시작해 목요일(4)에 끝난다
+    expect(workCalendarKeyTarget("Home", 2, 4, 31)).toBe(0);
+    expect(workCalendarKeyTarget("End", 2, 4, 31)).toBe(4);
+    expect(workCalendarKeyTarget("Home", 9, 4, 31)).toBe(5);
+    expect(workCalendarKeyTarget("End", 28, 2, 31)).toBe(30);
+    expect(workCalendarKeyTarget("ArrowDown", 2, 4, 31)).toBe(9);
+    expect(workCalendarKeyTarget("Enter", 2, 4, 31)).toBeNull();
+  });
+
+  it("announces the state of the focus timer", () => {
     expect(read("src/app/work-clock/WorkClockClient.tsx")).toContain('<p className={styles.focusStatus} role="status">');
-    expect(read("src/app/work-clock/WorkCalendar.tsx")).toContain("Math.min(days.length - 1, Math.max(0, target))");
   });
 
   it("has no unused class in the stylesheet", () => {

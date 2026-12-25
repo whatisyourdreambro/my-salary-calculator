@@ -1,6 +1,6 @@
 // src/lib/__tests__/yearEndLimits2026.test.ts
 //
-// /year-end-tax '2026년 귀속 연말정산 주요 공제 한도' 표 + 한도 FAQ 5문항 회귀 가드 (2026-09-25).
+// /year-end-tax '2026년 귀속 연말정산 주요 공제 한도' 표 + 한도 FAQ 6문항 회귀 가드 (2026-09-25, 6번째 = 혼인세액공제).
 //   1) 표·FAQ 수치가 정본 상수(카드·연금·월세·의료비·교육비·기부금)와 같고, 엔진 동작과도 맞는다.
 //   2) 수치 문자열이 2026년 귀속 현행법 값 그대로다 (조문 확인 2026-09-25 — yearEndLimits2026.ts 머리말).
 //   3) FAQPage JSON-LD 는 한 개이며 모든 질문·답변이 화면 본문과 글자 그대로 같다.
@@ -26,7 +26,9 @@ vi.mock("@/components/AdPlacement", () => ({
 vi.mock("@/components/CoupangBanner", () => ({
   default: () => createElement("div", { "data-test-ad": "coupang" }),
 }));
-vi.mock("@/components/affiliate/AffiliateSlot", () => ({ OfferSlot: () => null }));
+vi.mock("@/components/affiliate/AffiliateSlot", () => ({
+  OfferSlot: () => createElement("div", { "data-test-ad": "offer" }),
+}));
 vi.mock("@/components/YearEndTaxCalculator", () => ({ default: () => null }));
 vi.mock("@/components/YearEndTaxCluster", () => ({ default: () => null }));
 vi.mock("@/components/RelatedCalculators", () => ({ default: () => null }));
@@ -170,12 +172,13 @@ describe("공제 한도표 — 2026년 귀속 현행법 수치", () => {
     ).toBe(3_000_000);
   });
 
-  it("출처 문구 — 조문·기준일·2027 개편안 미반영을 밝힌다", () => {
+  it("출처 문구 — 조문·기준일과, 공포된 개정 세법은 2027년 귀속부터라 반영하지 않았다고 밝힌다", () => {
     expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("소득세법 제12조·제59조의3·제59조의4");
     expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("같은 법 시행령 제17조의2");
     expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("조세특례제한법 제30조·제58조·제76조·제91조의28·제95조의2·제126조의2");
-    expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("2027년 귀속부터");
-    expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("기준일 2026-09-25(출산지원금·중소기업 감면 행은 2026-11-01, 국민성장펀드 행은 2026-11-13)");
+    expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("2026년 12월 22일 공포된 개정 세법");
+    expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("2027년 귀속부터 적용되므로 반영하지 않았습니다");
+    expect(YEAR_END_LIMITS_SOURCE_NOTE).toContain("기준일 2026-12-25");
   });
 
   // 조세특례제한법 제91조의28 제2항 공제액 표(본조신설 2026. 5. 12.)·제132조의2 종합한도 2,500만원,
@@ -322,7 +325,7 @@ describe("/year-end-tax 페이지 — 한도표·FAQ 배치와 FAQPage JSON-LD",
     const sectionAt = html.indexOf('id="year-end-limits-heading"');
     expect(sectionAt).toBeGreaterThan(-1);
     const adPositions = [...html.matchAll(/data-test-ad="([^"]+)"/g)].map((m) => m.index ?? -1);
-    expect(adPositions.length).toBeGreaterThanOrEqual(5);
+    expect(adPositions.length).toBeGreaterThanOrEqual(6); // 광고 4 + 제휴 1 + 쿠팡 1
     expect(Math.max(...adPositions)).toBeLessThan(sectionAt);
     expect(html.indexOf('data-test-ad="coupang"')).toBeLessThan(sectionAt);
     // 공유 섹션 뒤(컨테이너 맨 끝) — 기존 형제 요소 순서 불변

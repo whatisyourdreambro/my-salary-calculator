@@ -103,21 +103,27 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "🔋",
     description: "포드·현대에 공급하는 EV 배터리 전문사. SK이노베이션에서 분사한 고성장 고위험 사업부.",
+    // 2026-12-25: 표에는 성과급이 연봉의 37~42%로 들어 있었지만 실적 성과급(PS)은 2024·2025·2026년에 모두 0%였다. 신입~리드 인센티브를 보도된 지급률의 3년 평균(연봉의 약 2.7%)으로 바로잡았다.
+    //   PS 0%: 2023년 실적분(전기신문 2024-02-22 https://www.electimes.com/news/articleView.html?idxno=333069) · 2024년 실적분(SBS Biz 2025-02-06
+    //   https://biz.sbs.co.kr/amp/article/20000216528) · 2025년 실적분(SBS Biz 2026-02-22 https://biz.sbs.co.kr/amp/article/20000292681).
+    //   단기성과급(STI): 2025년 7월에 연봉의 8%를 주기로 했다는 보도 하나뿐이다(딜사이트 https://dealsite.co.kr/articles/136358). 2024·2026년 STI 는 보도를 찾지 못해 0 으로 놓았다 → (0 + 8 + 0) ÷ 3.
+    //   대신 받은 가상주식은 상장해야 주식이 되고 상장 계획이 없어 연봉에 넣지 않는다.
+    // base 는 보도된 초임이 없어 그대로 — 근속 7.3년 추정이 약 9,610만원으로 2025년 공시 평균 9,400만원(3,822명, https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316001423)과 맞는다.
     salary: {
-      entry: { base: 60000000, incentive: { target: 30, max: 60, avgAmount: 22000000 } },
-      junior: { base: 73000000, incentive: { target: 30, max: 60, avgAmount: 28000000 } },
-      senior: { base: 98000000, incentive: { target: 30, max: 60, avgAmount: 40000000 } },
-      lead: { base: 130000000, incentive: { target: 30, max: 60, avgAmount: 54000000 } },
+      entry: { base: 60000000, incentive: { target: 30, max: 60, avgAmount: 1500000 } },
+      junior: { base: 73000000, incentive: { target: 30, max: 60, avgAmount: 2000000 } },
+      senior: { base: 98000000, incentive: { target: 30, max: 60, avgAmount: 2500000 } },
+      lead: { base: 130000000, incentive: { target: 30, max: 60, avgAmount: 3500000 } },
       executive: { base: 235000000, incentive: { target: 45, max: 90, avgAmount: 107000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 18, usageRate: 75 }, remoteWork: { policy: "office", description: "서울 본사·대전·서산 공장 근무" } },
     benefits: [
-      { category: "financial", title: "성과 인센티브", description: "배터리 사업 성장 연동 성과급", value: 22000000 },
+      { category: "financial", title: "성과 인센티브", description: "배터리 사업 성장 연동 성과급", value: 2500000 },
       { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
       { category: "growth", title: "글로벌 직무", description: "미국·헝가리·중국 법인 파견 기회", value: 5000000 },
     ],
     culture: { score: 7.8, keywords: ["배터리", "고성장", "고강도"], pros: ["전기차 배터리 글로벌 탑5 수준의 기술력", "포드·현대차 등 탄탄한 고객사 기반", "고성장 산업에서의 커리어 성장 기회"], cons: ["배터리 업황 악화 시 불안정한 사업 구조", "높은 부채와 재무 리스크", "야근 잦은 고강도 업무 문화"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "sk-networks",
@@ -195,21 +201,26 @@ export const krCompanies_Batch14: CompanyProfile[] = [
     tier: "conglomerate",
     logo: "💉",
     description: "코로나19 백신을 만든 한국 백신의 자존심. 안동 바이오캠퍼스 기반의 백신 전문 기업.",
+    // 2026-12-25: 신입 8,200만원이 임원까지 넣은 2025년 공시 평균 6,800만원(1,129명, 근속 4.5년)보다 높아, 근거를 찾지 못한 인센티브(연봉의 37~43%)를 뺐다. 성과급이 없었다는 뜻이 아니다 —
+    //   지급률 보도가 없어 금액을 적지 못할 뿐이고, 공시 평균에는 실제로 받은 성과급이 들어 있다. 화면에도 '지급률 보도가 없습니다'라고 적는다(CompanyNarrative).
+    //   base 만으로도 근속 4.5년에서 약 7,600만원이라 최근 3년 공시 평균(2023년 8,600만·2024년 8,000만·2025년 6,800만 → 7,800만원)과 맞는다.
+    //   https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313000936 · 생산·기술직은 2024년 991명 중 382명뿐이다(https://esg.skbioscience.com/2025/en/facts-and-figures-social.html).
+    //   회사는 2024년 실적이 나빠 직원 보수에 영향이 있었다고 했다(https://v.daum.net/v/20250324142125162). 지급률이 보도되면 다시 넣는다.
     salary: {
-      entry: { base: 60000000, incentive: { target: 30, max: 60, avgAmount: 22000000 } },
-      junior: { base: 73000000, incentive: { target: 30, max: 60, avgAmount: 28000000 } },
-      senior: { base: 97000000, incentive: { target: 30, max: 60, avgAmount: 41000000 } },
-      lead: { base: 127000000, incentive: { target: 30, max: 60, avgAmount: 55000000 } },
+      entry: { base: 60000000, incentive: { target: 30, max: 60, avgAmount: 0 } },
+      junior: { base: 73000000, incentive: { target: 30, max: 60, avgAmount: 0 } },
+      senior: { base: 97000000, incentive: { target: 30, max: 60, avgAmount: 0 } },
+      lead: { base: 127000000, incentive: { target: 30, max: 60, avgAmount: 0 } },
       executive: { base: 228000000, incentive: { target: 45, max: 90, avgAmount: 110000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "안동 바이오캠퍼스·송도 본사 근무" } },
     benefits: [
-      { category: "financial", title: "성과 인센티브", description: "백신 사업 성과 연동 성과급", value: 22000000 },
+      { category: "financial", title: "성과 인센티브", description: "백신 사업 성과 연동 성과급", value: 0 },
       { category: "health", title: "종합 건강검진", description: "본인·배우자 정기 검진", value: 2000000 },
       { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
     ],
     culture: { score: 8.0, keywords: ["백신", "바이오", "SK"], pros: ["국내 백신 자급화의 핵심 역할과 사회적 의미", "SK그룹 계열의 안정성 + 바이오텍 성장성", "안동 캠퍼스의 쾌적한 근무 환경"], cons: ["코로나 이후 백신 수요 감소로 인한 성장 둔화", "안동 근무지의 지역적 접근성 한계", "신규 파이프라인 확보가 중장기 과제"] },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "sk-square",

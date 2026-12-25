@@ -25,7 +25,7 @@
       "window": { "from": "11-01", "to": "01-31" },
       "files": [],
       "pages": ["/year-end-tax-2027", "/year-end-tax-preview", "/year-end-tax"],
-      "docRefs": [{ "ref": "docs/next-upgrade-plan-2026-09-11.md:115", "anchor": "2026 귀속 한도·요율 재확인" }]
+      "docRefs": [{ "ref": "docs/next-upgrade-plan-2026-09-11.md:119", "anchor": "2026 귀속 한도·요율 재확인" }]
     },
     {
       "id": "season-set-dec",
@@ -33,15 +33,16 @@
       "date": "12-01",
       "files": ["src/lib/seasonalCalendar.ts"],
       "pages": [],
-      "docRefs": [{ "ref": "docs/next-upgrade-plan-2026-09-11.md:114", "anchor": "12/1 OCT→DEC" }]
+      "docRefs": [{ "ref": "docs/next-upgrade-plan-2026-09-11.md:118", "anchor": "12/1 OCT→DEC" }]
     },
     {
       "id": "samsung-tai-h2",
       "title": "삼성 TAI 하반기 지급률 → taiData.ts 3필드",
-      "window": { "from": "12-01", "to": "12-10" },
+      "window": { "from": "12-01", "to": "12-31" },
       "files": ["src/app/calc/samsung-bonus/taiData.ts"],
       "pages": ["/calc/samsung-bonus", "/calc/bonus-calculators"],
-      "docRefs": [{ "ref": "docs/growth-playbook-2026.md:49", "anchor": "삼성 TAI 하반기 지급률 발표" }]
+      "docRefs": [{ "ref": "docs/growth-playbook-2026.md:49", "anchor": "삼성 TAI 하반기 지급률 발표" }],
+      "note": "문서는 12월 초로 적었지만 2026년 하반기분은 12월 22일에 보도됐다(https://zdnet.co.kr/view?no=20261222150706) — 창을 12월 말까지 둔다."
     },
     {
       "id": "civil-servant-pay-final",
@@ -51,7 +52,7 @@
       "pages": ["/civil-servant-pay-2027", "/teacher-pay-2027", "/police-pay-2027", "/firefighter-pay-2027"],
       "docRefs": [
         { "ref": "docs/growth-masterplan-2026-09-20.md:228", "anchor": "공무원 2027 확정표 교체" },
-        { "ref": "docs/next-upgrade-plan-2026-09-11.md:117", "anchor": "공무원 2027 확정 봉급표(12월 말)" }
+        { "ref": "docs/next-upgrade-plan-2026-09-11.md:121", "anchor": "공무원 2027 확정 봉급표(12월 말)" }
       ],
       "note": "기준은 공포다. 최근 공포일이 1월 2~6일이라 창을 1월 10일까지 둔다. 절차는 docs/pay-2027-dday-runbook.md."
     },
@@ -61,7 +62,7 @@
       "date": "01-01",
       "files": ["src/config/currentRates.ts", "src/lib/taxConstants2027.ts"],
       "pages": [],
-      "docRefs": [{ "ref": "docs/next-upgrade-plan-2026-09-11.md:122", "anchor": "2027-01-01 4대보험 요율 전환 런북" }],
+      "docRefs": [{ "ref": "docs/next-upgrade-plan-2026-09-11.md:127", "anchor": "2027-01-01 4대보험 요율 전환 런북" }],
       "note": "INSURANCE_RATES_2027_STATUS 의 provisional 항목을 먼저 확인."
     },
     {
@@ -72,7 +73,7 @@
       "pages": [],
       "docRefs": [
         { "ref": "docs/growth-masterplan-2026-09-20.md:229", "anchor": "최저임금 포인터 2027" },
-        { "ref": "docs/next-upgrade-plan-2026-09-11.md:118", "anchor": "2027 최저임금(1/1" }
+        { "ref": "docs/next-upgrade-plan-2026-09-11.md:122", "anchor": "2027 최저임금(1/1" }
       ]
     },
     {
@@ -96,13 +97,39 @@
     {
       "id": "samsung-opi",
       "title": "삼성 OPI 발표 24h 런북 → opiAnnouncement.ts 4필드 + 배너 게이트(opiData.ts 단일 소스)",
-      "window": { "from": "01-20", "to": "01-31" },
+      "window": { "from": "12-28", "to": "01-31" },
       "files": ["src/data/opiAnnouncement.ts", "src/app/calc/samsung-bonus/opiData.ts"],
       "pages": ["/calc/samsung-bonus", "/calc/bonus-calculators"],
       "docRefs": [
-        { "ref": "docs/next-upgrade-plan-2026-09-11.md:116", "anchor": "OPI(1월 말)" },
+        { "ref": "docs/next-upgrade-plan-2026-09-11.md:120", "anchor": "OPI(1월 말)" },
         { "ref": "docs/revenue-100x-plan-2026-09.md:127", "anchor": "opiData.ts 단일 소스" }
-      ]
+      ],
+      "note": "2025년 실적분은 예상 2025-12-30, 확정 2026-01-16, 지급 2026-01-30 순으로 보도됐다 — 창을 12월 28일부터 연다. 예상 지급률은 opiAnnouncement.ts 에 넣지 않는다(확정 전용)."
+    },
+    {
+      "id": "hometax-simplified",
+      "title": "연말정산 간소화 서비스 개통 → 허브·계산기 날짜 문구 확인",
+      "window": { "from": "01-10", "to": "01-20" },
+      "files": [],
+      "pages": ["/year-end-tax-2027", "/year-end-tax"],
+      "docRefs": [{ "ref": "docs/growth-playbook-2026.md:80", "anchor": "연말정산 간소화 서비스 오픈" }]
+    },
+    {
+      "id": "sk-hynix-ps",
+      "title": "SK하이닉스 PS 지급 규모 → psData.ts + 성과급 허브",
+      "window": { "from": "01-20", "to": "02-10" },
+      "files": ["src/app/calc/sk-hynix-bonus/psData.ts"],
+      "pages": ["/calc/sk-hynix-bonus", "/calc/bonus-calculators"],
+      "docRefs": [{ "ref": "docs/growth-playbook-2026.md:82", "anchor": "SK하이닉스 PS 지급 규모" }],
+      "note": "절차는 docs/drafts/sk-ps-sync-kit-2027.md."
+    },
+    {
+      "id": "samsung-tai-h1",
+      "title": "삼성 TAI 상반기 지급률 → taiData.ts",
+      "window": { "from": "07-01", "to": "07-10" },
+      "files": ["src/app/calc/samsung-bonus/taiData.ts"],
+      "pages": ["/calc/samsung-bonus", "/calc/bonus-calculators"],
+      "docRefs": [{ "ref": "docs/growth-playbook-2026.md:83", "anchor": "삼성전자 TAI 상반기 지급률" }]
     },
     {
       "id": "pension-cap-0701",
@@ -121,7 +148,7 @@
       "window": { "from": "07-10", "to": "08-05" },
       "files": ["src/config/minimumWage.ts"],
       "pages": ["/minimum-wage-2027"],
-      "docRefs": [{ "ref": "docs/growth-playbook-2026.md:83", "anchor": "8월 5일까지 고용노동부 고시" }]
+      "docRefs": [{ "ref": "docs/growth-playbook-2026.md:84", "anchor": "8월 5일까지 고용노동부 고시" }]
     },
     {
       "id": "civil-servant-budget",

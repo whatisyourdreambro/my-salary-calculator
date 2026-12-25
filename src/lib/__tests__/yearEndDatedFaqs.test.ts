@@ -53,7 +53,7 @@ describe("날짜 박힌 FAQ 배치 (SEASON-15)", () => {
 
 describe("날짜 박힌 FAQ 수치 (2026년 귀속 vs 2026-12-22 공포된 2027년분)", () => {
   const all = [...CARD_DATED_FAQS, ...RENT_DATED_FAQS, ...DONATION_DATED_FAQS, ...MEDICAL_DATED_FAQS]
-    .map((f) => f.answer)
+    .map((f) => `${f.question}\n${f.answer}`) // 질문에 적힌 한도도 함께 본다
     .join("\n");
 
   it("월세 — 2026년 귀속 1,000만원, 1,400만원·청년 17% 는 2027년 지급분부터(공포된 개정법)", () => {

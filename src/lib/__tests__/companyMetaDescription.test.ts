@@ -92,8 +92,11 @@ const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", 
  *  meritz-fire: 세계일보 인용 -> DART 2025 사업보고서 원문 합계 행, 값 1억4,397만원 동일, 출처·note 교체(운영자 승인 15번, 2026-11-02).
  *  hyosung-heavy·hyosung-tnc·st-pharm: 부문 줄과 합계 줄을 모두 더해 두 배로 나오던 직원 수를 바로잡음
  *  (7,134 -> 3,567명 · 2,532 -> 1,266명 · 1,560 -> 780명, 2026-12-25 — scripts/__tests__/dart-rows.test.mjs).
- *  gs-enc·hmm: 성별 행 가중 평균 대신 원문 합계 행의 1인평균(1억500만 · 1억3,000만원, 2026-12-25). */
-const DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "hyosung-heavy", "hyosung-tnc", "st-pharm", "gs-enc", "hmm"];
+ *  gs-enc·hmm: 성별 행 가중 평균 대신 원문 합계 행의 1인평균(1억500만 · 1억3,000만원, 2026-12-25).
+ *  deloitte-anjin: 2026년 5월 결산 값 1억1,510만원으로 갱신(직전 1억1,711만원, 2026-12-25). */
+const DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "hyosung-heavy", "hyosung-tnc", "st-pharm", "gs-enc", "hmm", "deloitte-anjin"];
+/** 위 목록 가운데 출처 문구까지 바뀐 회사 — FAQ 출처 대조는 이 세 곳만 뺀다(나머지 다섯 곳은 숫자만 바뀌었다) */
+const DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "deloitte-anjin"];
 /** 고정본(58b8876d 출력) 뒤 운영자 승인으로 <title> 을 바꾼 회사 — 이 회사만 새 제목을 기대하고, 나머지 전 회사는
  *  고정본과 바이트 동일해야 한다. 2026-11-01 승인 목록 8번(B34):
  *  - kotra: 검색 표기 '코트라' + 자체 추정 수치 생략(titleName·titleFigures — 신입 추정이 알리오 2025 결산 초임보다 높다)
@@ -106,7 +109,43 @@ const APPROVED_TITLE_CHANGES: Readonly<Record<string, string>> = {
 const PAY_TABLE_CORRECTED_TITLES: Readonly<Record<string, string>> = {
   "samsung-electronics": "삼성전자 연봉 2026 — 신입 7,200만원~시니어 1억 700만원 직급별 연봉표 | 머니샐러리",
   "sk-hynix": "SK하이닉스 연봉 2026 — 신입 1억원~시니어 1억 4,800만원 직급별 연봉표 | 머니샐러리",
+  // 2026-12-25 첫 묶음 — 실제로 지급된 성과급과 공시 평균에 맞춤(y27PayTablesA.test.ts)
+  lgensol: "LG에너지솔루션 연봉 2026 — 신입 5,750만원~시니어 8,850만원 직급별 연봉표 | 머니샐러리",
+  ncsoft: "엔씨소프트 연봉 2026 — 신입 6,500만원~시니어 1억 800만원 직급별 연봉표 | 머니샐러리",
+  lgelectronics: "LG전자 연봉 2026 — 신입 6,200만원~시니어 1억 300만원 직급별 연봉표 | 머니샐러리",
+  "lg-cns": "LG CNS 연봉 2026 — 신입 5,750만원~시니어 9,500만원 직급별 연봉표 | 머니샐러리",
+  "samsung-electro-mechanics": "삼성전기 연봉 2026 — 신입 6,400만원~시니어 1억 450만원 직급별 연봉표 | 머니샐러리",
+  "samsung-sdi": "삼성SDI 연봉 2026 — 신입 6,800만원~시니어 9,300만원 직급별 연봉표 | 머니샐러리",
+  "lg-display": "LG디스플레이 연봉 2026 — 신입 5,550만원~시니어 8,900만원 직급별 연봉표 | 머니샐러리",
+  "posco-dx": "포스코DX 연봉 2026 — 신입 6,900만원~시니어 8,400만원 직급별 연봉표 | 머니샐러리",
+  // 2026-12-25 은행·보험 묶음 — 은행연합회 직급별 공시와 보도된 초봉·성과급에 맞춤(y27PayTablesB.test.ts)
+  ibk: "IBK기업은행 연봉 2026 — 신입 6,200만원~시니어 8,350만원 직급별 연봉표 | 머니샐러리",
+  "hyundai-marine": "현대해상 연봉 2026 — 신입 5,800만원~시니어 9,900만원 직급별 연봉표 | 머니샐러리",
+  "kb-insurance": "KB손해보험 연봉 2026 — 신입 5,800만원~시니어 9,850만원 직급별 연봉표 | 머니샐러리",
+  "meritz-fire": "메리츠화재 연봉 2026 — 신입 9,750만원~시니어 1억 4,700만원 직급별 연봉표 | 머니샐러리",
+  // 2026-12-25 화학·바이오·정유·유통 묶음 — 실제로 지급된 성과급과 공시 평균에 맞춤(y27PayTablesD.test.ts)
+  "lg-chem": "LG화학 연봉 2026 — 신입 5,800만원~시니어 8,900만원 직급별 연봉표 | 머니샐러리",
+  "sk-on": "SK온 연봉 2026 — 신입 6,150만원~시니어 1억 50만원 직급별 연봉표 | 머니샐러리",
+  "sk-bioscience": "SK바이오사이언스 연봉 2026 — 신입 6,000만원~시니어 9,700만원 직급별 연봉표 | 머니샐러리",
+  "samsung-biologics": "삼성바이오로직스 연봉 2026 — 신입 8,750만원~시니어 1억 3,500만원 직급별 연봉표 | 머니샐러리",
+  "hd-hyundai-oilbank": "HD현대오일뱅크 연봉 2026 — 신입 7,250만원~시니어 1억 1,850만원 직급별 연봉표 | 머니샐러리",
+  "lotte-mart": "롯데마트 연봉 2026 — 신입 5,050만원~시니어 7,700만원 직급별 연봉표 | 머니샐러리",
+  // 2026-12-25 자동차·조선·건설 묶음 — 실제로 지급된 성과급과 회사가 밝힌 평균에 맞춤(y27PayTablesC.test.ts)
+  kia: "기아 연봉 2026 — 신입 9,400만원~시니어 1억 2,400만원 직급별 연봉표 | 머니샐러리",
+  "hyundai-mobis": "현대모비스 연봉 2026 — 신입 8,900만원~시니어 1억 2,200만원 직급별 연봉표 | 머니샐러리",
+  "hd-hyundai-heavy": "HD현대중공업 연봉 2026 — 신입 6,800만원~시니어 1억 600만원 직급별 연봉표 | 머니샐러리",
+  "samsung-heavy": "삼성중공업 연봉 2026 — 신입 6,800만원~시니어 1억 750만원 직급별 연봉표 | 머니샐러리",
+  "hyundai-enc": "현대건설 연봉 2026 — 신입 6,250만원~시니어 9,950만원 직급별 연봉표 | 머니샐러리",
+  "hyundai-engineering": "현대엔지니어링 연봉 2026 — 신입 5,800만원~시니어 9,200만원 직급별 연봉표 | 머니샐러리",
+  "hdc-hyundai": "HDC현대산업개발 연봉 2026 — 신입 5,350만원~시니어 8,600만원 직급별 연봉표 | 머니샐러리",
+  "daewoo-enc": "대우건설 연봉 2026 — 신입 5,400만원~시니어 8,600만원 직급별 연봉표 | 머니샐러리",
+  "gs-enc": "GS건설 연봉 2026 — 신입 6,400만원~시니어 8,500만원 직급별 연봉표 | 머니샐러리",
+  "dl-enc": "DL이앤씨 연봉 2026 — 신입 6,400만원~시니어 8,500만원 직급별 연봉표 | 머니샐러리",
+  "posco-enc": "포스코이앤씨 연봉 2026 — 신입 6,500만원~시니어 8,650만원 직급별 연봉표 | 머니샐러리",
+  hyundai: "현대자동차 연봉 2026 — 신입 8,800만원~시니어 1억 2,400만원 직급별 연봉표 | 머니샐러리",
 };
+/** 제목 금액은 그대로이고 설명 속 금액만 바로잡은 회사(2026-12-25) — 은행 다섯 곳은 책임급(은행연합회 직급별 공시), 산업은행·국민건강보험공단은 신입(알리오 공시 초임) */
+const PAY_TABLE_DESCRIPTION_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank", "kdb", "nhis"]);
 const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? snapshot[id];
 /** 상호 변경 회사의 적용 후 description 머리 문장 — seo.ts buildCompanyMetadata 와 같은 규칙(B34). 그 밖의 회사는 빈 문자열 */
 const nameChangeLead = (c: CompanyProfile) =>
@@ -295,10 +334,18 @@ describe("적용 후 description — 150자·A7'·COMP-06·NV-8", () => {
     }
   });
 
-  it("rss-companies.xml 은 페이지 description 을 그대로 쓴다 (적용 후 문구 포함)", () => {
+  it("rss-companies.xml 은 페이지 title·description 을 그대로 쓴다 (적용 후 문구 포함)", async () => {
     at(LIVE);
+    const xml = await (await rssCompaniesGET()).text();
+    const items = xml.split("<item>").slice(1);
+    expect(items).toHaveLength(companies.length);
+    const escapeXml = (text: string) => escapeHtml(text).replace(/&#x27;/g, "&apos;");
     for (const c of companies) {
-      expect(companyPageTitleAndDescription(c).description, c.id).toBe(metaOf(c).description);
+      const { title, description } = metaOf(c);
+      expect(companyPageTitleAndDescription(c), c.id).toEqual({ title, description });
+      const item = items.find((text) => text.includes(`<link>https://www.moneysalary.com/salary-db/${c.id}</link>`));
+      expect(item, c.id).toContain(`<title>${escapeXml(title)}</title>`);
+      expect(item, c.id).toContain(`<description>${escapeXml(description)}</description>`);
     }
   });
 });
@@ -422,9 +469,25 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
     expect(Object.keys(pre.cardSha256).sort()).toEqual(disclosedIds);
   });
 
+  // 대조에서 뺀 회사 목록이 실제로 달라진 회사와 정확히 같아야 한다 — 필요 없는 예외가 남으면 그 회사의 뜻밖의 변경을 놓친다
+  it("고정본 대조에서 뺀 회사는 값이 실제로 달라진 회사뿐이다", () => {
+    at(BEFORE);
+    const disclosed = historicalCompanies.filter((c) => c.disclosed);
+    const ids = (list: CompanyProfile[]) => list.map((c) => c.id).sort();
+    expect(ids(historicalCompanies.filter((c) => metaOf(c).description !== pre.descriptions[c.id]))).toEqual(
+      [...Object.keys(PAY_TABLE_CORRECTED_TITLES), ...PAY_TABLE_DESCRIPTION_ONLY].sort()
+    );
+    expect(ids(disclosed.filter((c) => sha256(withFixtureIntro(renderCard(c))) !== pre.cardSha256[c.id]))).toEqual(
+      [...CARD_NOTE_CHANGED_AFTER_FIXTURE, ...DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE, ...Object.keys(CM04_HOLDING_NOTE_CHANGE)].sort()
+    );
+    expect(ids(disclosed.filter((c) => c.disclosed!.source !== pre.disclosedSources[c.id]))).toEqual(
+      [...DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE].sort()
+    );
+  });
+
   it("description·og·twitter·RSS description 이 전 회사 bd68d860 출력과 같다", () => {
     at(BEFORE);
-    for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES))) {
+    for (const c of historicalCompanies.filter((x) => !(x.id in PAY_TABLE_CORRECTED_TITLES) && !PAY_TABLE_DESCRIPTION_ONLY.has(x.id))) {
       const { metadata, description } = metaOf(c);
       expect(description, c.id).toBe(pre.descriptions[c.id]);
       expect(metadata.openGraph?.description, c.id).toBe(pre.descriptions[c.id]);
@@ -474,7 +537,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
   it("A4' 게이트 — 적용 전 회사 연봉 FAQ 가 고정본의 출처 문구를 그대로 인용한다", () => {
     // 답 문장은 2026-12-25 에 짧게 고쳐 쓰였다(y27CompanyFaqNumbers.test.ts) — 여기서는 출처 표시 규칙만 본다.
     at(BEFORE);
-    for (const c of historicalCompanies.filter((x) => !DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE.includes(x.id))) {
+    for (const c of historicalCompanies.filter((x) => !DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE.includes(x.id))) {
       const faq = buildCompanySalaryFaq(c);
       if (c.disclosed) {
         expect(faq[0].answer, c.id).toContain(`공시 인용 출처: ${pre.disclosedSources[c.id]}. `);
@@ -512,8 +575,9 @@ describe("대상 회사 페이지 수정일 승격 — sitemap lastmod · RSS pu
 
   it("salary·disclosed 없는 부분 객체는 대상이 아니다 (종전 규칙 그대로)", () => {
     expect(companyPageModified({}, LIVE).toISOString()).toBe(COMPANY_FAQ_REVIEW_DATE.toISOString());
-    expect(companyPageModified({ lastUpdated: "2026-09-25" }, LIVE).toISOString().slice(0, 10)).toBe(
-      "2026-09-25"
+    // 검수일(COMPANY_FAQ_REVIEW_DATE)보다 늦은 자료일이면 자료일을 쓴다
+    expect(companyPageModified({ lastUpdated: "2027-02-01" }, LIVE).toISOString().slice(0, 10)).toBe(
+      "2027-02-01"
     );
   });
 

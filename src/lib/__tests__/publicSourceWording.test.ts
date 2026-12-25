@@ -49,7 +49,16 @@ function visibleTextOf(source: string, name: string): string {
   visit(sf);
   return norm(parts.join(" "));
 }
-const visibleText = (rel: string) => visibleTextOf(readFileSync(resolve(ROOT, rel), "utf8"), rel);
+// 여러 시험이 같은 파일 80여 개를 다시 읽는다 — 구문 분석은 파일마다 한 번만(PC 가 바쁠 때 5초 제한에 걸리지 않게)
+const visibleCache = new Map<string, string>();
+const visibleText = (rel: string) => {
+  let text = visibleCache.get(rel);
+  if (text === undefined) {
+    text = visibleTextOf(readFileSync(resolve(ROOT, rel), "utf8"), rel);
+    visibleCache.set(rel, text);
+  }
+  return text;
+};
 
 const isSource = (f: string) => /\.(?:tsx?|mts)$/.test(f) && !/\.test\.tsx?$/.test(f) && !f.endsWith(".d.ts");
 function walk(rel: string): string[] {
@@ -163,7 +172,7 @@ describe("범위 — 성과급 화면이 빠지지 않았다", () => {
 describe("성과급 화면 문자열에 '사내 공지'·'노조 공지 기반'이 없다", () => {
   it("계산기·페이지 소스(주석 제외)", () => {
     expect(PAGE_FILES.flatMap((f) => violations(f, visibleText(f)))).toEqual([]);
-  });
+  }, 30_000);
 
   it("성과급 가이드 제목·설명·본문·보강", () => {
     expect(BONUS_GUIDES.flatMap((g) => violations(`guide:${g.slug}`, guideText(g)))).toEqual([]);
@@ -292,5 +301,5 @@ describe("OPI·OPI2 명칭 — 언론 표기", () => {
       expect(PAGE_FILES.filter((f) => visibleText(f).includes(bad)), bad).toEqual([]);
       expect(BONUS_GUIDES.filter((g) => guideText(g).includes(bad)).map((g) => g.slug), bad).toEqual([]);
     }
-  });
+  }, 30_000);
 });

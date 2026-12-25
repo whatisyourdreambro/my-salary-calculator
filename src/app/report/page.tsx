@@ -7,7 +7,6 @@ import dynamic from "next/dynamic";
 import PageFooterAds from "@/components/PageFooterAds";
 import { GuideMidAd } from "@/components/AdPlacement";
 import type { StoredFinancialData } from "@/app/types";
-// [수정] findSalaryRank -> calculateRank 로 변경
 import { calculateRank } from "@/lib/salaryData";
 import { isStoredReportData } from "@/lib/reportStoredData";
 import Link from "@/components/AppLink";
@@ -46,7 +45,6 @@ const Report = () => {
  }
  setData(parsedData);
  if (parsedData.salary) {
- // [수정] findSalaryRank -> calculateRank 로 변경
  const { rank: calculatedRank } = calculateRank(
  parsedData.salary.annualSalary,
  "all-all-all-all"
@@ -61,17 +59,20 @@ const Report = () => {
  }, []);
 
  const handleDownload = async () => {
- if (reportRef.current) {
+ if (!reportRef.current) return;
+ try {
  const { default: html2canvas } = await import("@/lib/captureElement");
- html2canvas(reportRef.current, {
+ const canvas = await html2canvas(reportRef.current, {
  backgroundColor: null,
  scale: 2,
- }).then((canvas) => {
+ });
  const link = document.createElement("a");
- link.download = `Moneysalary_종합금융리포트.png`;
+ link.download = "Moneysalary_종합금융리포트.png";
  link.href = canvas.toDataURL("image/png");
  link.click();
- });
+ } catch (e) {
+ console.error("Failed to save the report image", e);
+ window.alert("이미지를 만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
  }
  };
 
@@ -225,17 +226,19 @@ const Report = () => {
  </strong>
  </div>
  )}
+ {homeLoan && (
  <p className="text-xs text-faint-blue p-2">
  저장한 월 상환액 × 12를 세전 연봉으로 나눈 참고 비율입니다.
  다른 부채·인정 소득을 심사하는 DTI·DSR이나 대출 승인 한도를 계산하지 않습니다.
  </p>
+ )}
  </div>
  </div>
  </section>
  )}
 
  {/* Section 3: Future Projection */}
- {futureSalary && (
+ {futureSalary && futureProjectionData.length > 0 && (
  <section>
  <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
  <TrendingUp className="text-primary" />
@@ -276,7 +279,7 @@ const Report = () => {
 
 export default function ReportPage() {
  return (
- <Suspense fallback={<div>Loading Report...</div>}>
+ <Suspense fallback={<div>리포트를 불러오는 중입니다.</div>}>
  <Report />
  </Suspense>
  );

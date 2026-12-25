@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
  path: "/new-employee-2026",
  ogType: "article",
  publishedTime: "2026-02-15",
- modifiedTime: "2026-05-12",
+ modifiedTime: "2026-12-25",
  keywords: [
  "2026 신입 연봉",
  "신입 연봉 협상",
@@ -94,7 +94,7 @@ export default function NewEmployee2026Page() {
  slug: "new-employee-2026",
  url: "/new-employee-2026",
  publishedDate: "2026-02-15",
- modifiedDate: "2026-05-12",
+ modifiedDate: "2026-12-25",
  }),
  speakableLd({
  url: "/new-employee-2026",
@@ -112,7 +112,7 @@ export default function NewEmployee2026Page() {
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
  2026 신입 연봉 <span className="text-electric">협상 가이드</span>
  </h1>
- <PublishedMeta publishedDate="2026-02-15" updatedDate="2026-05-12" className="mb-2" />
+ <PublishedMeta publishedDate="2026-02-15" updatedDate="2026-12-25" className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
  직군별 평균 초봉, 협상 멘트, 패키지 협상까지.
  첫 연봉 차이는 이후에도 영향을 줍니다. 동일한 인상률이면 10% 차이는 5년 뒤에도 10%입니다.

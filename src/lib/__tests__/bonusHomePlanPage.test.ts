@@ -31,8 +31,8 @@ const aboveAd = (html: string) => {
   return html.slice(0, i);
 };
 
-// 기하(높이·줄 수)에 영향을 주는 클래스만 남긴다 — 색·테두리 색·커서는 무시
-const GEOMETRY = /^(?:(?:sm|md|lg|xl):)?(?:h-|min-h-|max-h-|mt-|mb-|my-|pt-|pb-|py-|p-|space-y-|gap-|grid|grid-cols-|flex|block|inline|truncate|line-clamp-|text-(?:xs|sm|base|lg|xl|2xl|3xl|\[)|leading-|overflow-|rounded-)/;
+// 기하(높이·줄 수)에 영향을 주는 클래스만 남긴다 — 색·테두리 색·커서는 무시. 숨김·칸 합치기도 줄 수를 바꾼다
+const GEOMETRY = /^(?:(?:sm|md|lg|xl):)?(?:hidden$|col-span-|row-span-|h-|min-h-|max-h-|mt-|mb-|my-|pt-|pb-|py-|p-|space-y-|gap-|grid|grid-cols-|flex|block|inline|truncate|line-clamp-|text-(?:xs|sm|base|lg|xl|2xl|3xl|\[)|leading-|overflow-|rounded-)/;
 function geometry(html: string): string[] {
   const out: string[] = [];
   for (const m of html.matchAll(/<(\w+)([^>]*)>/g)) {
@@ -123,8 +123,8 @@ describe("SSR 기본값과 결과 문구", () => {
     expect(html).toContain('<option value="memory" selected="">메모리</option>');
     expect(html).toContain('<option value="hwaseong-dongtan" selected="">화성시 동탄구</option>');
     expect(html).toContain('value="80,000,000"');
-    // 2026-11-15 N2-calc-14: 시세 스냅숏 R-ONE 2026년 9월 동탄구 중위 8억 7,000만원(2026-11-15 조회) — 종전 8.53억(8월)
-    expect(html).toContain("화성시 동탄구 아파트 중위가격 8.70억 (2026년 9월, 한국부동산원)");
+    // 2026-12-25: 시세 스냅숏 R-ONE 2026년 11월 동탄구 중위 9억 750만원(2026-12-25 조회) — 종전 8.70억(9월)
+    expect(html).toContain("화성시 동탄구 아파트 중위가격 9.08억 (2026년 11월, 한국부동산원)");
     expect(html).toContain("기본 시나리오(가정) 기준 구매 가능 시점");
     expect(html).toContain("2029년 말");
     expect(html).toContain('aria-pressed="true"');

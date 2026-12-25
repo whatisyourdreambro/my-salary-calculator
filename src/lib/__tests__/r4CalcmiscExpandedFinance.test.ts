@@ -64,7 +64,7 @@ describe("simple-calc-b05a-F01 입력 범위 안내 — 조사·상한 표기", 
 });
 
 // simple-calc-b05a-F02: /calc/variable-rate-stress 의 낡은 스트레스 금리 수치(1.50%, 지방 0.75% 2025년 12월 말까지)를 지우기만 한다.
-// 2025-10-16 부터 수도권·규제지역 주담대 3%, 지방 0.75% 는 2026-12-31 까지 연장(사이트 loanRules.ts 와 같은 사실).
+// 2025-10-16 부터 수도권·규제지역 주담대 3%, 지방 0.75% 는 2027-06-30 까지 유지(금융위원회 2026-12-10).
 describe("simple-calc-b05a-F02 /calc/variable-rate-stress — 낡은 스트레스 금리 문장 삭제(지우기만)", () => {
   const calc = expandedFinanceCalculators.find((c) => c.slug === "variable-rate-stress")!;
   const OLD_DETAIL_SNIPPET = "DSR 산정 시 스트레스 금리 1.50%를 가산하되 실제 대출금리에는 부과하지 않는 한도 산정 제도";

@@ -1,4 +1,4 @@
-// 계산기 '마지막 광고 아래' 보도 요약 상자 — 2026-11-15 SEASONA 로 더한 경로 고정 (감사 calc ideas[4])
+// 계산기 '마지막 광고 아래' 보도 요약 상자 — 2026-11-15 SEASONA 로 더한 경로 고정 (감사 calc ideas[4]) + 모든 항목 공통 규칙
 // - 공개 출처만: 문장 안에 매체·날짜('… 보도에 따르면')를 적고 URL 은 CalcNewsNote.tsx 주석에 둔다(운영자 규칙 2026-10-08).
 // - 시즌 문장은 날짜를 박는다('2026년 11월 15일 기준'). 결과 예측·약속 문장 금지.
 // - 상자는 calc/layout 맨 끝(모든 광고 아래)에만 렌더된다 — 위치는 samsungDsNews1009.test.ts 가 이미 고정한다.
@@ -13,7 +13,7 @@ const text = (route: string) => {
   return [item.title, ...item.points, item.label, item.source].join(" ");
 };
 
-describe("S-OIL 보도 요약 (SBS Biz 2026-11-02)", () => {
+describe("S-OIL 보도 요약 (SBS Biz 2026-11-02 · 아주경제 2026-12-02)", () => {
   const route = "/calc/s-oil-bonus";
   it("3분기 실적은 매체·날짜를 붙인 보도 문장이고 숫자는 보도값 그대로", () => {
     const item = calcNewsNoteFor(`${route}/`)!;
@@ -94,7 +94,23 @@ describe("SK하이닉스 보도·발표 요약 (머니투데이·MTN 2026-09-16,
   });
 });
 
-describe("새 항목 공통", () => {
+describe("모든 항목 공통", () => {
+  it.each(Object.keys(CALC_NEWS_NOTES))("%s: 사내 자료 표현이 없고, 출처가 공개 자료이며, 링크가 실제 페이지다", async (route) => {
+    const item = CALC_NEWS_NOTES[route];
+    expect(text(route)).not.toMatch(INTERNAL);
+    expect(item.points.length).toBeGreaterThan(0);
+    expect(item.source).toMatch(/^출처: .*20\d\d년 \d{1,2}월.*(?:보도|공시|발표)\. (?:회사 공식 발표 자료가|노사 합의 원문이) 아닙니다\.$/);
+    const [, kind, id] = /^\/(salary-db|guides)\/([a-z0-9-]+)$/.exec(item.href) ?? [];
+    expect(id, item.href).toBeTruthy();
+    if (kind === "salary-db") expect(companyRepository.getById(id), id).toBeDefined();
+    else {
+      const { guideCards } = await import("@/lib/guidesMeta.generated");
+      expect(guideCards.some((g) => g.slug === id), id).toBe(true);
+    }
+  });
+});
+
+describe("2026-11-15 에 더한 두 항목", () => {
   const added = ["/calc/s-oil-bonus", "/calc/samsung-biologics-bonus"];
   it.each(added)("%s: 공개 출처 표현, 회사 공식 발표가 아님을 밝히고, 링크는 실제 회사 연봉 페이지", (route) => {
     const item = CALC_NEWS_NOTES[route];

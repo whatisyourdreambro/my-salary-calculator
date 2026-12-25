@@ -69,7 +69,7 @@ for (const c of allCompanies) {
   }
   if (perPage > MAX_PER_PAGE) errors.push(`${c.id}: 쪽당 링크 ${perPage}건 > ${MAX_PER_PAGE}`);
   if (perPage === 0) {
-    const entry = c.salary.entry.base + (c.salary.entry.incentive.avgAmount || 0);
+    const entry = companySalaryTableRow(c, "entry").total;
     errors.push(
       `${c.id}: 링크 0건 — 신입 총보상 ${entry.toLocaleString()}원이 정적 집합에 없음 (salaryStaticParams.companyEntryAmounts 확인)`,
     );

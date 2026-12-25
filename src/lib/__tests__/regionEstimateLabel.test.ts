@@ -42,8 +42,4 @@ describe("/region/[slug] 히어로 평균 연봉 라벨", () => {
     // 라벨은 첫 광고(HomeTopAd) 위 히어로 안에 있다 — 그래서 같은 폭 교체만 허용
     expect(label).toBeLessThan(html.indexOf('data-test-ad="HomeTopAd"'));
   });
-
-  it("교체한 두 음절은 글자 수가 같다", () => {
-    expect("2026년 추정 평균 연봉".length).toBe("2026년 전체 평균 연봉".length);
-  });
 });

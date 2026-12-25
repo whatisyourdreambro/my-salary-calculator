@@ -41,7 +41,7 @@ import {
 } from "@/lib/generateData";
 import { calculateYearEndTax, type TaxInputs } from "@/lib/yearEndTaxCalculator";
 import { calculatePartTimeSalary } from "@/lib/freelancerCalculator";
-import { calcBonusNet } from "@/lib/bonusTaxCalc";
+import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE } from "@/lib/bonusTaxCalc";
 import { isStaticSalaryAmount } from "@/lib/salaryStaticParams";
 
 const adv = { isSmeYouth: false, disabledDependents: 0, seniorDependents: 0 };
@@ -63,6 +63,11 @@ describe("누진세율표 (소득세법 §55)", () => {
     expect(calcIncomeTax2026(50_000_000)).toBe(6_240_000);
     expect(calcIncomeTax2026(88_000_000)).toBe(15_360_000);
     expect(calcIncomeTax2026(150_000_000)).toBe(37_060_000);
+    // §55 표의 상위 구간: 3,706만 + 1.5억×38%, 9,406만 + 2억×40%, 1억7,406만 + 5억×42%, 3억8,406만 + 초과분×45%
+    expect(calcIncomeTax2026(300_000_000)).toBe(94_060_000);
+    expect(calcIncomeTax2026(500_000_000)).toBe(174_060_000);
+    expect(calcIncomeTax2026(1_000_000_000)).toBe(384_060_000);
+    expect(calcIncomeTax2026(1_100_000_000)).toBe(429_060_000);
     expect(calcIncomeTax2026(0)).toBe(0);
     expect(calcIncomeTax2026(-1)).toBe(0);
   });
@@ -174,7 +179,9 @@ describe("실수령액 엔진 (calculator.ts 단일 코어)", () => {
       floorTo10(
         PENSION_BASE_2026.MAX_MONTHLY * CURRENT_INSURANCE_RATES.NATIONAL_PENSION
       )
-    ); // 2026 요율: 6,590,000 × 4.75% = 313,025 → 10원 미만 절사 313,020 (2026-11-18 N2-lib-08 A)
+    );
+    // 손계산(2026 요율 고정): 6,590,000 × 4.75% = 313,025 → 10원 미만 절사 313,020 (2026-11-18 N2-lib-08 A)
+    expect(calculateNetSalary2026(200_000_000, 0, 1, 0, adv).pension).toBe(313_020);
   });
 
   it("국민연금 기준소득월액 하한(월 41만)이 적용된다", () => {
@@ -184,7 +191,9 @@ describe("실수령액 엔진 (calculator.ts 단일 코어)", () => {
       floorTo10(
         PENSION_BASE_2026.MIN_MONTHLY * CURRENT_INSURANCE_RATES.NATIONAL_PENSION
       )
-    ); // 2026 요율: 410,000 × 4.75% = 19,475 → 10원 미만 절사 19,470
+    );
+    // 손계산(2026 요율 고정): 410,000 × 4.75% = 19,475 → 10원 미만 절사 19,470
+    expect(calculateNetSalary2026(3_000_000, 0, 1, 0, adv).pension).toBe(19_470);
   });
 
   it("하한 경계(월 41만 정확히)에서는 실소득 기준과 하한 기준이 일치한다", () => {
@@ -320,13 +329,14 @@ describe("연말정산 엔진 (yearEndTaxCalculator)", () => {
       }).determinedTax;
       return without - withRent;
     };
-    expect(rent(55_000_000)).toBeCloseTo(
-      RENT_CREDIT_2026.CAP * RENT_CREDIT_2026.RATE_HIGH, 0 // 170만
-    );
-    expect(rent(60_000_000)).toBeCloseTo(
-      RENT_CREDIT_2026.CAP * RENT_CREDIT_2026.RATE_LOW, 0 // 150만
-    );
-    expect(rent(90_000_000)).toBe(0); // 총급여 8,000만 초과 — 대상 아님
+    // 조특법 제95조의2, 2026년 귀속: 한도 1,000만 × 17%(총급여 5,500만 이하) = 170만, × 15%(8,000만 이하) = 150만
+    expect(RENT_CREDIT_2026.CAP).toBe(10_000_000);
+    expect(rent(55_000_000)).toBeCloseTo(1_700_000, 0);
+    expect(rent(55_000_001)).toBeCloseTo(1_500_000, 0);
+    expect(rent(60_000_000)).toBeCloseTo(1_500_000, 0);
+    expect(rent(80_000_000)).toBeCloseTo(1_500_000, 0); // 8,000만원까지는 대상
+    expect(rent(80_000_001)).toBe(0); // 총급여 8,000만 초과 — 대상 아님
+    expect(rent(90_000_000)).toBe(0);
   });
 });
 
@@ -366,6 +376,8 @@ describe("성과급 세후 계산 (bonusTaxCalc)", () => {
     expect(r.pensionDelta).toBe(
       Math.round(room * CURRENT_INSURANCE_RATES.NATIONAL_PENSION)
     );
+    // 손계산(2026 요율 명시): (7,908만 − 7,000만) × 4.75% = 431,300원
+    expect(calcBonusNet(salary, bonus, DEFAULT_BONUS_CREDIT_RATE, true, INSURANCE_RATES_2026).pensionDelta).toBe(431_300);
   });
 });
 
@@ -375,9 +387,10 @@ describe("엔진 간 합치성", () => {
     const salary = 60_000_000;
     const a = calculateSalary2026(salary, 0, 1, 0);
     const b = calculateNetSalary(salary, 0, 1, 0, adv);
-    // TaxLogic 은 10원 절사, calculator 는 반올림 — 10원 이내 일치 허용
-    expect(Math.abs(a.nationalPension - b.pension)).toBeLessThanOrEqual(10);
-    expect(Math.abs(a.healthInsurance - b.health)).toBeLessThanOrEqual(10);
-    expect(Math.abs(a.employmentInsurance - b.employment)).toBeLessThanOrEqual(10);
+    // 2026-11-18 N2-lib-08 A 부터 두 엔진 모두 10원 미만 절사(floorTo10) — 원 단위까지 같다
+    expect(a.nationalPension).toBe(b.pension);
+    expect(a.healthInsurance).toBe(b.health);
+    expect(a.longTermCare).toBe(b.longTermCare);
+    expect(a.employmentInsurance).toBe(b.employment);
   });
 });

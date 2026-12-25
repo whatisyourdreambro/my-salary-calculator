@@ -3,7 +3,8 @@
 //   · 한국어 가이드 카드: src/lib/guidesMeta.generated.ts 의 'guideCards: GuideCardMeta[] = ' 뒤 배열을
 //     그대로 JSON.parse(코드젠 산출물이라 순수 JSON). lang === "ko" 만.
 //   · 정적 라우트: src/app 아래 page.tsx. [동적]·(그룹)·_비공개·api·en 폴더는 건너뛴다.
-//   · 정적 제목: page.tsx → 같은 폴더 layout.tsx 순으로 title 리터럴을 정규식으로 best-effort 추출.
+//   · 정적 제목: page.tsx → 같은 폴더 layout.tsx 순으로 metadata 선언의 title(없으면 buildToolMetadata 의 name)을 읽는다.
+//     상수·도우미 함수 인자의 글자까지 따라가고 ${계산값} 은 비운다. 본문 카드의 title 은 절대 쓰지 않는다(없으면 빈 제목).
 //   · 유사도: 한글·영숫자만 남긴 문자 바이그램 Jaccard. 후보마다 가이드 상위 3·페이지 상위 3.
 //   · statuteMentions(법령명): page.tsx 와 같은 폴더(하위 폴더 제외) 파일에 법령명이 나오는 라우트 목록.
 
@@ -18,7 +19,8 @@ const put = (arr, ...vals) => {
 
 const GUIDE_MARK = "guideCards: GuideCardMeta[] = ";
 const SKIP_DIR = /^(\[|\(|_|api$|en$|node_modules$)/;
-const TITLE_RE = /\b(?:title|absolute|default)\s*:\s*(["'`])((?:(?!\1)[^\\\n]|\\.){4,200})\1/g;
+const META_RE = /^export\s+(?:const|(?:async\s+)?function)\s+(?:metadata|generateMetadata)\b/m;
+const LITERAL_RE = /"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
 
 /** 가이드 카드 배열(한국어만). 형식이 바뀌면 예외 — 조용히 빈 목록을 돌려주지 않는다. */
 export function loadGuideCards(repoRoot) {
@@ -35,13 +37,67 @@ export function loadGuideCards(repoRoot) {
     .map((g) => ({ slug: g.slug, title: g.title, category: g.category || "", url: `/guides/${g.slug}` }));
 }
 
-function firstTitle(text) {
-  TITLE_RE.lastIndex = 0;
-  for (const m of text.matchAll(TITLE_RE)) {
-    const v = m[2];
-    if (v.includes("${")) continue;
-    if (!/[가-힣]/.test(v)) continue;
-    return v.replace(/\\(.)/g, "$1").trim();
+/** from 부터 식 하나(따옴표·괄호 밖의 쉼표·세미콜론·닫는 괄호 앞까지) */
+function expressionAt(src, from) {
+  let depth = 0;
+  for (let i = from; i < src.length; i += 1) {
+    const ch = src[i];
+    if (ch === '"' || ch === "'" || ch === "`") {
+      const quoted = new RegExp(LITERAL_RE.source, "y"); // 이 자리에서 시작하는 문자열 하나
+      quoted.lastIndex = i;
+      const m = quoted.exec(src);
+      if (!m) return src.slice(from, i);
+      i += m[0].length - 1;
+    } else if ("([{".includes(ch)) depth += 1;
+    else if (")]}".includes(ch)) {
+      if (depth === 0) return src.slice(from, i);
+      depth -= 1;
+    } else if (depth === 0 && (ch === "," || ch === ";")) return src.slice(from, i);
+  }
+  return src.slice(from);
+}
+
+/** 식 안의 첫 한글 문자열(조건식이면 두 갈래에 다 있는 낱말만 — '확정'·'예상' 처럼 갈리는 말은 뺀다). 이름만 있으면 같은 파일의 const 를 따라가고, 풀 수 없는 ${…} 는 비운다. */
+function koreanText(expr, src, depth = 0) {
+  if (depth > 3) return "";
+  const constant = (name) => {
+    const m = new RegExp(`^(?:export\\s+)?const\\s+${name}\\b[^=\\n]*=\\s*`, "m").exec(src);
+    return m ? koreanText(expressionAt(src, m.index + m[0].length), src, depth + 1) : "";
+  };
+  const id = /^\s*([A-Za-z_]\w*)\s*$/.exec(expr);
+  if (id) return constant(id[1]);
+  const found = [];
+  for (const [lit] of expr.matchAll(LITERAL_RE)) {
+    let v = lit.slice(1, -1);
+    if (lit[0] === "`") v = v.replace(/\$\{([^{}]*)\}/g, (_, inner) => (/^\w+$/.test(inner) ? constant(inner) : ""));
+    v = v.replace(/\\(.)/g, "$1").replace(/\s+/g, " ").trim();
+    if (!/[가-힣]/.test(v) || v.includes("%s")) continue; // '%s | 사이트 이름' 은 제목 틀이라 뺀다
+    put(found, v);
+  }
+  if (!found.length) return "";
+  if (found.length > 1 && /^[^"'`,()[\]{}?]*\?(?![.?])/.test(expr)) {
+    const other = new Set(found[1].split(" "));
+    const common = found[0].split(" ").filter((w) => other.has(w)).join(" ");
+    if (/[가-힣]/.test(common)) return common;
+  }
+  // yearEndLeadTitle("체크리스트") 는 화면 제목 앞에 '연말정산' 을 붙이는 도우미다(src/lib/yearEndSeason.ts)
+  return /^\s*yearEndLeadTitle\(/.test(expr) ? `연말정산 ${found[0]}` : found[0];
+}
+
+/** 파일의 metadata 제목. 선언이 없거나 글자를 알 수 없으면 "" */
+export function metadataTitle(text) {
+  const src = text.replace(/\r\n/g, "\n").replace(/^\s*\/\/.*$/gm, "");
+  const m = META_RE.exec(src);
+  if (!m) return "";
+  const rest = src.slice(m.index);
+  // 'export const metadata = 이름;' 처럼 한 줄로 끝난 선언은 그 줄까지만 본다(뒤따르는 화면 코드의 카드 제목을 읽지 않게)
+  const line = /^export\s+const[^\n]*;[ \t]*(?=\n|$)/.exec(rest);
+  const end = line ? line[0].length : rest.search(/\n[})][^\n]*(?:\n|$)/);
+  const block = end < 0 ? rest : rest.slice(0, end);
+  for (const key of /buildToolMetadata\(/.test(block) ? ["title", "name"] : ["title"]) {
+    const k = new RegExp(`\\b${key}\\s*:\\s*`).exec(block);
+    const title = k ? koreanText(expressionAt(block, k.index + k[0].length), src) : "";
+    if (title) return title;
   }
   return "";
 }
@@ -62,8 +118,11 @@ export function walkRoutes(repoRoot) {
       let title = "";
       for (const f of ["page.tsx", "layout.tsx"]) {
         const p = join(dir, f);
-        if (!title && existsSync(p)) title = firstTitle(readFileSync(p, "utf8"));
+        if (!title && existsSync(p)) title = metadataTitle(readFileSync(p, "utf8"));
       }
+      // 연도를 상수로 넣은 제목은 연도가 비므로 주소의 연도를 붙인다('같은 연도의 기존 페이지' 판정에 쓴다)
+      const year = /-(20\d{2})$/.exec(route)?.[1];
+      if (title && year && !/20\d{2}/.test(title)) title += ` ${year}`;
       put(out, { route, title, dir });
     }
     for (const e of entries) {

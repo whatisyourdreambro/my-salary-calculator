@@ -617,10 +617,18 @@ export const seedCompanies: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🚙",
  description: "글로벌 Top 3 완성차 업체로 도약한 대한민국 자동차 산업의 심장입니다.",
+ // 2026-12-25: 신입~10년차 인센티브를 2024~2026년 노사 합의에서 지급한 성과금 평균으로 바로잡았다. 종전 신입 2,000만원은 합의의 정액과 주식만 더한 값보다도 작았다.
+ //   2024년 500%+1,800만원·주식 25주 https://www.namdonews.com/news/articleView.html?idxno=779705 · 2025년 450%+1,580만원·30주·상품권 20만원 https://biz.sbs.co.kr/amp/article/20000259846
+ //   2026년 400%+1,270만원·15주·포인트 50만원 https://biz.heraldcorp.com/article/10850616
+ //   성과금 100% = 계약연봉의 약 1/20~1/21(신입 4,865만원에 240만원, 대리 5,665만원에 270만원 — MTN 2022-07-14 https://news.mtn.co.kr/news-detail/2022071409063955897).
+ //   정액 평균 1,550만 + 주식 약 500만(2024년 25주×25만2,500원 https://www.bloter.net/news/articleView.html?idxno=621846, 2026년 15주×25만5,000원의 평균) + 상품권·포인트 30만 = 2,080만원에 450%를 더해 신입 3,300만 · 3,500만 · 3,900만원.
+ //   신입 총액 8,800만원은 2024년에 보도된 '대졸 신입 최고 9,400여만원'(위 남도일보)보다 낮고, 회사는 1억원에 육박한다는 말은 부풀려졌다고 했다(https://www.fnnews.com/news/202407150901515786).
+ // base 와 11~15년차는 그대로 — 회사 지속가능성보고서의 2025년 일반·연구직 평균 기본급은 매니저급 남 6,135만·여 6,409만원, 책임급 남 1억428만·여 9,597만원이고,
+ //   책임급 평균 총급여(남 1억6,255만·여 1억4,252만원)가 1억5,500만원을 사이에 둔다. https://www.hyundai.com/content/dam/hyundai/kr/ko/data/company-report/2026/07/15/hmc-sr-kor-2026.pdf
  salary: {
- entry: { base: 55000000, incentive: { target: 30, max: 50, avgAmount: 20000000 }, signOn: 0 },
- junior: { base: 65000000, incentive: { target: 30, max: 50, avgAmount: 25000000 } },
- senior: { base: 85000000, incentive: { target: 30, max: 50, avgAmount: 35000000 } },
+ entry: { base: 55000000, incentive: { target: 60, max: 70, avgAmount: 33000000 }, signOn: 0 },
+ junior: { base: 65000000, incentive: { target: 55, max: 70, avgAmount: 35000000 } },
+ senior: { base: 85000000, incentive: { target: 45, max: 60, avgAmount: 39000000 } },
  lead: { base: 110000000, incentive: { target: 30, max: 50, avgAmount: 45000000 } },
  executive: { base: 200000000, incentive: { target: 50, max: 100, avgAmount: 100000000 } },
  },
@@ -690,7 +698,7 @@ export const seedCompanies: CompanyProfile[] = [
  pros: ["강력한 노조와 고용 안정성", "높은 성과급", "차량 할인 혜택"],
  cons: ["수직적 조직 문화(부서별 편차)", "보수적인 의사결정"],
  },
- lastUpdated: "2026-08-15",
+ lastUpdated: "2026-12-25",
  },
  // 8. LG Energy Solution
  {
@@ -709,12 +717,19 @@ export const seedCompanies: CompanyProfile[] = [
  tier: "conglomerate",
  logo: "🔋",
  description:
- "글로벌 배터리 시장을 선도하는 2차전지 분야의 세계적 기업. LG화학에서 분사한 후 코스피 시가총액 상위권. 전기차(EV) 배터리·ESS·소형 배터리 사업 + GM·혼다 등 글로벌 합작 공장 운영. 신입 영끌 6,800만원, 시니어 1억원 수준.",
+ "글로벌 배터리 시장을 선도하는 2차전지 분야의 세계적 기업. LG화학에서 분사한 후 코스피 시가총액 상위권. 전기차(EV) 배터리·ESS·소형 배터리 사업 + GM·혼다 등 글로벌 합작 공장 운영.",
+ // 2026-12-25: 인센티브를 2024~2026년에 지급된 성과급 평균(연봉의 약 8%)으로 바로잡았다. 종전 28~33%는 호황기 값이었다.
+ //   평균 362%(2024) · 50%(2025) · 75%(2026) → 162% ÷ 20 = 8.1%. 월 기본급은 LG전자 보도처럼 연봉의 1/20 로 봤다(이 회사 보도는 % 만 적는다).
+ //   https://m.seoul.co.kr/news/2024/02/08/20240208500180 · https://tv.edaily.co.kr/News/NewsRead?NewsId=03922886645347240&Kind=257
+ // base 는 네 구간 모두 종전 추정 그대로다. 보도된 대졸 초임은 2023년 5,100만원(핀포인트뉴스 https://www.pinpointnews.co.kr/news/articleView.html?idxno=186059)이고,
+ //   초임이 같던 LG화학의 2023년 책임(9년차 이상) 초임이 7,250만원이라 6~10년차 기본급을 1억원 가까이로 올릴 근거가 없다.
+ //   공시 평균 1억1,200만원(근속 8.2년)은 생산직과 경력 입사자를 포함한 전 직원 값이라 이 표의 근거로 쓰지 않았다. 6~10년차 추정(8,850만원)은 그보다 낮다
+ //   (https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312000217).
  salary: {
- entry: { base: 53000000, incentive: { target: 20, max: 40, avgAmount: 15000000 }, signOn: 0 },
- junior: { base: 62000000, incentive: { target: 20, max: 40, avgAmount: 18000000 } },
- senior: { base: 82000000, incentive: { target: 20, max: 40, avgAmount: 25000000 } },
- lead: { base: 105000000, incentive: { target: 20, max: 40, avgAmount: 35000000 } },
+ entry: { base: 53000000, incentive: { target: 20, max: 40, avgAmount: 4500000 }, signOn: 0 },
+ junior: { base: 62000000, incentive: { target: 20, max: 40, avgAmount: 5000000 } },
+ senior: { base: 82000000, incentive: { target: 20, max: 40, avgAmount: 6500000 } },
+ lead: { base: 105000000, incentive: { target: 20, max: 40, avgAmount: 8500000 } },
  executive: { base: 190000000, incentive: { target: 40, max: 80, avgAmount: 80000000 } },
  },
  workLife: {
@@ -725,7 +740,7 @@ export const seedCompanies: CompanyProfile[] = [
  benefits: [
  { category: "financial", title: "복지 포인트", description: "연 200만원 지급", value: 2000000 },
  { category: "health", title: "의료비 지원", description: "본인/가족 실비 지원, 종합검진 연 1회", value: 1000000 },
- { category: "financial", title: "성과급 PS", description: "전년 실적 연동, 호황기 기본급 870% 사례", value: 18000000 },
+ { category: "financial", title: "성과급 PS", description: "전년 실적 연동, 호황기 기본급 870% 사례", value: 6600000 },
  { category: "family", title: "사택·기숙사", description: "오창·대전 근무자 사택 + 자녀 학자금", value: 12000000 },
  { category: "growth", title: "해외 법인 파견", description: "미국·폴란드·인도네시아 공장 파견 기회", value: 0 },
  ],
@@ -746,6 +761,6 @@ export const seedCompanies: CompanyProfile[] = [
  "공장 근무 시 교대 근무 비중",
  ],
  },
- lastUpdated: "2026-05-22",
+ lastUpdated: "2026-12-25",
  },
 ];

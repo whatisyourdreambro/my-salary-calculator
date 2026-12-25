@@ -19,7 +19,7 @@ export interface ComparisonResult {
 }
 
 const calculateTotalComp = (salary: SalaryComponent): number => {
- const incentiveAmount = salary.incentive.avgAmount || (salary.base * (salary.incentive.target / 100));
+ const incentiveAmount = salary.incentive.avgAmount ?? (salary.base * (salary.incentive.target / 100));
  const stockAmount = salary.stock ? salary.stock.amount : 0;
  return salary.base + incentiveAmount + stockAmount + (salary.signOn || 0); // Sign-on is one-time, maybe amortize? For now, include raw.
 };

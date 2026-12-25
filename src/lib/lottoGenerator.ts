@@ -33,14 +33,17 @@ const generateSingleSet = (
  throw new Error("반드시 포함할 숫자는 6개까지만 지정할 수 있습니다.");
  }
 
- // 포함·제외 번호 때문에 균형(한쪽 2~4개)이 아예 불가능하면 알려 준다.
- // 종전에는 100번 헛돈 뒤 무작위 조합을 '균형' 결과인 것처럼 돌려줬다.
- if (strategy !== "random") {
+ // 균형 조건은 두 전략에만 건다. 화면이 다른 값(예: 꿈 해몽 "dream"·띠별 운세 "zodiac")을 넘기면 무작위로 뽑는다.
+ const balance = strategy === "balancedOddEven" ? "홀짝" : strategy === "balancedHighLow" ? "고저" : null;
  const inGroup = (n: number) => (strategy === "balancedOddEven" ? n % 2 !== 0 : n > 22);
  const included = Array.from(preInclude);
  const available = Array.from({ length: 45 }, (_, i) => i + 1).filter(
  (n) => !preExclude.has(n) && !preInclude.has(n)
  );
+
+ // 포함·제외 번호 때문에 균형(한쪽 2~4개)이 아예 불가능하면 알려 준다.
+ // 종전에는 100번 헛돈 뒤 무작위 조합을 '균형' 결과인 것처럼 돌려줬다.
+ if (balance) {
  const mostOf = (side: boolean) =>
  Math.min(
  6 - included.filter((n) => inGroup(n) !== side).length,
@@ -48,7 +51,7 @@ const generateSingleSet = (
  );
  if (mostOf(true) < 2 || mostOf(false) < 2) {
  throw new Error(
- `지금 포함·제외한 숫자로는 ${strategy === "balancedOddEven" ? "홀짝" : "고저"} 균형을 맞출 수 없습니다. 숫자를 바꾸거나 무작위로 만들어 주세요.`
+ `지금 포함·제외한 숫자로는 ${balance} 균형을 맞출 수 없습니다. 숫자를 바꾸거나 무작위로 만들어 주세요.`
  );
  }
  }
@@ -77,7 +80,7 @@ const generateSingleSet = (
  continue;
  }
 
- if (strategy === "random") {
+ if (!balance) {
  return finalSet;
  }
 
@@ -100,19 +103,22 @@ const generateSingleSet = (
  attempts++;
  }
 
- // 재시도 횟수 초과 시 랜덤 전략으로 1회만 폴백한다.
- // 종전에는 조건 없이 자기 자신을 재호출해, 제외 숫자가 40개 이상이면
- // ("random" 도 6개를 못 채우므로) 종료 조건 없이 무한 재귀 → 탭이 수 초
- // 멈춘 뒤 스택오버플로로 죽었다 (2026-09-06 전수검사).
- // 실현 불가능한 입력은 위 선검사에서 이미 걸러지므로, 여기서는 전략만 낮춘다.
- if (strategy === "random") {
- // 이미 최하위 전략인데도 실패 — 더 낮출 전략이 없으므로 쓸 수 있는 앞 번호 6개를 돌려준다.
- return Array.from({ length: 45 }, (_, i) => i + 1)
- .filter((n) => !new Set(excludeNumbers).has(n))
- .slice(0, 6)
- .sort((a, b) => a - b);
+ // 균형이 되는 조합이 드물어(예: 홀수 4개 포함 + 짝수 2개만 남김) 재시도로 못 찾은 경우:
+ // 양쪽을 2개씩 먼저 채우고 나머지를 무작위로 채운다. 한쪽이 2개 이상이면 다른 쪽은 4개 이하다.
+ // 불가능한 입력은 위 선검사에서 이미 걸러졌다.
+ const picked = [...included];
+ const drawFrom = (pool: number[]) => {
+ const n = pool[Math.floor(Math.random() * pool.length)];
+ available.splice(available.indexOf(n), 1);
+ picked.push(n);
+ };
+ for (const side of [true, false]) {
+ while (picked.filter((n) => inGroup(n) === side).length < 2) {
+ drawFrom(available.filter((n) => inGroup(n) === side));
  }
- return generateSingleSet(includeNumbers, excludeNumbers, "random");
+ }
+ while (picked.length < 6) drawFrom(available);
+ return picked.sort((a, b) => a - b);
 };
 
 /**
