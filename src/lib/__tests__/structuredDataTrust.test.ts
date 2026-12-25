@@ -139,9 +139,9 @@ describe("정적 페이지 JSON-LD 앱 날짜 = 사이트맵 lastmod (G3 단일 
     expect(() => staticRouteLastModified("/no-such-route")).toThrow(/사이트맵 정적 라우트가 아님/);
   });
 
-  it("홈 날짜는 사이트맵 홈 lastmod(2026-12-25 한국 자정)이고 STATIC_LAST_MODIFIED(7/16)가 아니다", () => {
-    expect(single["/"]).toBe("2026-12-24T15:00:00.000Z");
-    expect(toKstIsoDateTime(staticRouteLastModified("/"))).toBe("2026-12-25T00:00:00+09:00");
+  it("홈 날짜는 사이트맵 홈 lastmod(2027-01-01 한국 자정)이고 STATIC_LAST_MODIFIED(7/16)가 아니다", () => {
+    expect(single["/"]).toBe("2026-12-31T15:00:00.000Z");
+    expect(toKstIsoDateTime(staticRouteLastModified("/"))).toBe("2027-01-01T00:00:00+09:00");
     expect(staticRouteLastModified("/").getTime()).not.toBe(STATIC_LAST_MODIFIED.getTime());
   });
 

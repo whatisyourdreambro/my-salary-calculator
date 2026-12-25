@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import CompanyNarrative from "@/components/CompanyNarrative";
 import { companySalaryTableRow, getOfficialEntryPay } from "@/data/publicEntryPay";
 import { getSalaryGroupPeers } from "@/lib/companyContentBuilder";
+import { allCompanies } from "@/data/companies";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { getStaffPayByCompany } from "@/lib/salary-data/staffPay";
 import { CompanyComparator } from "@/lib/versusEngine";
@@ -42,7 +43,7 @@ describe("직급별 연봉표 — 바이오·소재·에너지·유통 6개사",
     expect(t).toEqual(expected);
     for (let i = 1; i < t.length; i++) expect(t[i], LEVELS[i]).toBeGreaterThan(t[i - 1]);
     expect(t[0] % 50).toBe(0);
-    expect(get(id).lastUpdated).toBe("2026-12-25");
+    expect(allCompanies.find((c) => c.id === id)!.lastUpdated).toBe("2026-12-25"); // 데이터 날짜(화면 날짜는 요율 전환일이 하한)
   });
 
   // LG화학 부문 인원(2025 사업보고서): 석유화학 5,800 · 첨단소재 3,462 · 생명과학 1,834

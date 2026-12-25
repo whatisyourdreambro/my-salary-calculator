@@ -191,7 +191,7 @@ describe("내용: 작성자·확인 방법·대조일·링크", () => {
         '<dl class="mt-3 space-y-2 text-sm leading-6 text-muted-foreground">' +
         '<div class="sm:flex sm:gap-4"><dt class="shrink-0 font-semibold text-foreground sm:w-32">작성</dt><dd>머니샐러리 편집팀(현직 직장인 1인 운영)</dd></div>' +
         '<div class="sm:flex sm:gap-4"><dt class="shrink-0 font-semibold text-foreground sm:w-32">확인 방법</dt><dd>공식 자료와 대조: 국세청 근로소득 간이세액표, 4대보험 공단 요율 안내</dd></div>' +
-        '<div class="sm:flex sm:gap-4"><dt class="shrink-0 font-semibold text-foreground sm:w-32">공식 자료 대조일</dt><dd><time dateTime="2026-09-25">2026.09.25</time></dd></div>' +
+        '<div class="sm:flex sm:gap-4"><dt class="shrink-0 font-semibold text-foreground sm:w-32">공식 자료 대조일</dt><dd><time dateTime="2027-01-01">2027.01.01</time></dd></div>' +
         "</dl>" +
         '<p class="mt-2 flex flex-wrap gap-x-5 text-sm">' +
         '<a href="/about#editorial-method" class="inline-flex min-h-11 items-center font-medium text-link underline underline-offset-4">운영 원칙과 수정 기준</a>' +
@@ -359,9 +359,10 @@ describe("대조일: 이미 있는 출처 값과 같다 (새 날짜를 만들지
       .map((field) => field.value);
   const datasetModified = (file: string) => [...read(file).matchAll(/dateModified: "(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]);
 
-  it("홈·2026 표 = A17 간이세액표 재산출일(TAX_TABLE_EFFECTIVE_DATE) = 2026 표 4종 Dataset dateModified", () => {
+  it("홈 = 현행 요율 재산출일(TAX_TABLE_EFFECTIVE_DATE), 2026 표 = A17 간이세액표 재산출일 = 2026 표 4종 Dataset dateModified", () => {
     expect(page("/")).toBe(TAX_TABLE_EFFECTIVE_DATE);
-    expect(EDITORIAL_TRUST_TABLE_2026.checkedOn).toBe(TAX_TABLE_EFFECTIVE_DATE);
+    // 2026 표는 요율 전환 때 값이 바뀌지 않는다 — 날짜도 그대로
+    expect(EDITORIAL_TRUST_TABLE_2026.checkedOn).toBe("2026-09-25");
     for (const path of TABLE_PATHS.filter((p) => p.startsWith("/table/2026/"))) {
       expect(datasetModified(`src/app${path}/page.tsx`), path).toEqual([EDITORIAL_TRUST_TABLE_2026.checkedOn]);
     }

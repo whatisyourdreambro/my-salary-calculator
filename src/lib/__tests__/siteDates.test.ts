@@ -26,9 +26,9 @@ describe("siteDates 단일 소스", () => {
     expect(ld.datePublished).toBe("2024-12-01");
   });
 
-  it("TAX_TABLE_EFFECTIVE_DATE 는 YYYY-MM-DD 문자열이며 실제 반영 커밋일(A17 간이세액표 엔진 2026-09-25)이다", () => {
+  it("TAX_TABLE_EFFECTIVE_DATE 는 YYYY-MM-DD 문자열이며 실제로 다시 계산된 날(2027년 요율 전환 2027-01-01)이다", () => {
     expect(TAX_TABLE_EFFECTIVE_DATE).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(TAX_TABLE_EFFECTIVE_DATE).toBe("2026-09-25");
+    expect(TAX_TABLE_EFFECTIVE_DATE).toBe("2027-01-01");
     expect(Number.isNaN(new Date(TAX_TABLE_EFFECTIVE_DATE).getTime())).toBe(false);
   });
 });

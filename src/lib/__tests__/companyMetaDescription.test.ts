@@ -39,7 +39,7 @@ import {
 import { DART_INJECTED_SOURCE_TAIL, displayedDisclosedSource } from "@/lib/companyMetaGate";
 import { buildCompanySalaryFaq } from "@/lib/companySalaryBasis";
 import { companyPageModified } from "@/lib/pageModified";
-import { COMPANY_FAQ_REVIEW_DATE, COMPANY_META_DISCLOSED_DATE } from "@/config/siteDates";
+import { COMPANY_FAQ_REVIEW_DATE, COMPANY_META_DISCLOSED_DATE, TAX_TABLE_EFFECTIVE_DATE } from "@/config/siteDates";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import CompanyDisclosedSalary, { disclosedSourceLabel } from "@/components/CompanyDisclosedSalary";
 import { GET as rssCompaniesGET } from "@/app/rss-companies.xml/route";
@@ -69,7 +69,8 @@ const companies = companyRepository.getAll();
 // Do not rewrite the bd68d860 output fixture when current company data changes.
 const historicalCompanies = companies.map((company): CompanyProfile => company.id === "korea-highway"
   ? { ...company, disclosed: undefined, lastUpdated: "2026-09-25" }
-  : company);
+  // 2027-01-01 요율 전환으로 전 회사의 하한 날짜가 올라갔다 — 고정본은 그때의 하한(2026-09-25)으로 견준다
+  : company.lastUpdated === TAX_TABLE_EFFECTIVE_DATE ? { ...company, lastUpdated: "2026-09-25" } : company);
 const snapshot = titleSnapshot as Record<string, string>;
 const pre = preGateSnapshot as {
   descriptions: Record<string, string>;
@@ -298,7 +299,7 @@ describe("B34 승인 예외(2026-11-01 승인 목록 8번) — 코트라 제목�
 
     at(BEFORE);
     expect(metaOf(lig).title).toBe(expected);
-    expect(metaOf(lig).description).toBe(pre.descriptions["lig-nex1"]);
+    expect(metaOf(historicalCompanies.find((c) => c.id === "lig-nex1")!).description).toBe(pre.descriptions["lig-nex1"]);
   });
 });
 

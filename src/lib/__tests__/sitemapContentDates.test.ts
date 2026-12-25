@@ -13,7 +13,7 @@ const reviewed = (path: string, date: string) => (isRevisedOn20261225(path) && d
 const reviewedDay = (path: string, day: string) => (isRevisedOn20261225(path) && day < '2026-12-25' ? '2026-12-25' : day);
 
 describe('sitemap editorial date integrity', () => {
-  it('dates the pension, IRP and civil-pay factual corrections without refreshing the home or insurance article', () => {
+  it('dates the pension, IRP and civil-pay factual corrections without refreshing the insurance article; the home carries the 2027 rate switch', () => {
     const fixture = `globalThis.fetch=()=>{throw new Error('Network forbidden')};
       const rows=require('./src/app/sitemap.ts').default();
       const paths=['/calc/pension-hike-2027','/tools/finance/irp','/','/calc/civil-servant-net-pay','/social-insurance-rates-2027'];
@@ -25,7 +25,8 @@ describe('sitemap editorial date integrity', () => {
     expect(rows.map(row => [row.path, day(row.date)])).toEqual([
       // 2026-11-15: 접힌 FAQ 첫 두 답에 2026~2033 연도별 요율·월 보험료 예시(SEASONA calc ideas[1]) — ROUTE_OVERRIDES 행이 10/23 정확도 검토일보다 늦다.
       ['/calc/pension-hike-2027', '2026-11-15'], ['/tools/finance/irp', '2026-10-23'],
-      ['/', '2026-10-19'], ['/calc/civil-servant-net-pay', '2026-10-23'],
+      // 2027-01-01: 홈은 현행 요율이 2027년으로 바뀌어 제목·예시 금액·요율 문장이 달라진 날
+      ['/', '2027-01-01'], ['/calc/civil-servant-net-pay', '2026-10-23'],
       // 2026-11-01: 2027 장기요양 13.90% 확정 반영(PKG-10 DATA-01) — 요율표만 앞당긴다(홈·공무원 계산기는 그대로).
       ['/social-insurance-rates-2027', '2026-11-01'],
     ].map(([path, date]) => [path, reviewedDay(path, date)]));

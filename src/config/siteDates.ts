@@ -85,8 +85,11 @@ export const COMPANY_META_DISCLOSED_DATE = "2026-10-01";
  * 실수령액 열에 영향 없는 배포는 포함 금지).
  * 2026-09-25: A17(c95c183e) — TaxLogic.calculateSalary2026 월 소득세를 근로소득 간이세액표
  *   원천징수액으로 전환해 전 회사 실수령액 열(CompanySalaryTable·CompanyNarrative)이 다시 계산됐다.
+ * 2027-01-01: 현행 요율을 2027년으로 전환(국민연금 5.0%·장기요양 13.90%)해 전 회사 실수령액 열이 다시 계산됐다.
+ *   날짜 문자열이라 UTC 자정(09:00 KST)으로 읽힌다 — 이 커밋의 CI 는 2027-01-01 09:00 KST 뒤에 시작한다.
+ *   게시일이 다르면 이 값과 sitemap.ts 의 2027-01-01 세 곳을 실제 전환 게시일로 함께 바꾼다.
  */
-export const TAX_TABLE_EFFECTIVE_DATE = "2026-09-25";
+export const TAX_TABLE_EFFECTIVE_DATE = "2027-01-01";
 
 /**
  * 2027 교사·경찰·소방 봉급표 3쪽(/teacher-pay-2027·/police-pay-2027·/firefighter-pay-2027)의 첫 공개일(KST).

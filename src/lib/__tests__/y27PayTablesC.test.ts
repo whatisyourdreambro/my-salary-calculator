@@ -1,6 +1,7 @@
 // 건설·자동차·조선 12개사의 직급별 연봉표 — 보도된 성과급 지급, 회사 보고서의 관리직 평균, 2025 사업보고서 부문별 평균에 맞춘 값을 고정한다(2026-12-25).
 // 근거 URL 은 각 회사 레코드의 salary 위 주석에 있다.
 import { describe, expect, it } from "vitest";
+import { allCompanies } from "@/data/companies";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { getSalaryGroupPeers } from "@/lib/companyContentBuilder";
 import { dartStaff } from "@/data/dart/dartStaff";
@@ -55,7 +56,7 @@ describe("직급별 연봉표 — 건설·자동차·조선 12개사", () => {
     expect(t).toEqual(expected);
     for (let i = 1; i < t.length; i++) expect(t[i], LEVELS[i]).toBeGreaterThan(t[i - 1]);
     expect(t[0] % 50).toBe(0);
-    expect(get(id).lastUpdated).toBe("2026-12-25");
+    expect(allCompanies.find((c) => c.id === id)!.lastUpdated).toBe("2026-12-25"); // 데이터 날짜(화면 날짜는 요율 전환일이 하한)
   });
 
   // [회사, 정액 평균, 주식 평균, 상품권·포인트 평균] (만원) — 정률은 세 회사 모두 500·450·400%

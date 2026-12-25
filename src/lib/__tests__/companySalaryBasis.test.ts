@@ -23,7 +23,7 @@ describe("회사 평균과 신입 연봉의 자료 기준", () => {
     expect(lig.name).toEqual({ ko: "LIG넥스원", en: "LIG Nex1" });
     expect(lig.id).toBe("lig-nex1");
     expect(rawById.get(lig.id)!.lastUpdated).toBe("2026-05-15");
-    expect(lig.lastUpdated).toBe("2026-09-25");
+    expect(lig.lastUpdated).toBe("2027-01-01"); // 실수령액 표를 2027 요율로 다시 계산한 날(TAX_TABLE_EFFECTIVE_DATE)
     expect(basis.disclosed?.fiscalYear).toBe("2025");
     expect(basis.disclosed?.avgSalaryManwon).toBe(11000);
     expect(basis.disclosed?.sourceUrl).toContain("20260323001211");

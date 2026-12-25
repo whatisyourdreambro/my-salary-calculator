@@ -54,9 +54,9 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  '/work-clock': { lastModified: new Date('2026-09-19'), priority: 0.8, changeFrequency: 'monthly' },
  '/calc': { lastModified: new Date('2026-11-18T00:00:00+09:00'), changeFrequency: 'monthly' }, // 2026-11-18 R4: 현대로템 카드 시즌 '하반기 임단협 시즌'(BONUS1 CB-07)·이직 오퍼 카드 '첫 오퍼와 차액'(CALCMISC calc-03-F14)
  '/money-check': { lastModified: new Date('2026-10-19T00:00:00+09:00'), changeFrequency: 'monthly' },
- '/': { lastModified: new Date('2026-10-19T00:00:00+09:00') },
+ '/': { lastModified: new Date('2027-01-01T00:00:00+09:00') }, // 2027년 요율로 전환(제목·예시 금액·요율 문장)
  '/home-loan': { lastModified: new Date('2026-09-19') },
- '/about': { lastModified: new Date('2026-09-27') }, // 연봉 계산 기준을 간이세액표로 갱신 (A17)
+ '/about': { lastModified: new Date('2027-01-01T00:00:00+09:00') }, // 계산 기준 설명을 2027년 요율로 갱신
  '/tools/loan': { lastModified: new Date('2026-09-10') },
  '/tools/real-estate/dsr': { lastModified: new Date('2026-10-19T00:00:00+09:00') },
  '/table/2026/annual': { lastModified: new Date('2026-10-19T00:00:00+09:00') }, // A17 간이세액표 엔진 재산출
@@ -219,7 +219,8 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
 // 2026-09-10: 연봉 상세의 계산 방법과 회사 상세 FAQ를 실질적으로 수정한 날.
 // 2026-09-25: 월 소득세를 근로소득 간이세액표 기준으로 바꿔 /salary 실수령액·제목·계산 방법이 바뀐 날(A17).
 // 이후 일반 배포 때 자동 갱신하지 않는다.
-const SALARY_METHOD_REVIEW_DATE = new Date('2026-09-25');
+// 2027-01-01: 4대보험이 2027년 요율(국민연금 5.0%·장기요양 13.90%)로 바뀌어 금액·제목이 다시 계산된 날. 한국 자정으로 적는다(UTC 자정은 09:00 KST).
+const SALARY_METHOD_REVIEW_DATE = new Date('2027-01-01T00:00:00+09:00');
 // (회사 FAQ 검수일 COMPANY_FAQ_REVIEW_DATE 는 2026-09-25 siteDates.ts 로 이동 —
 //  rss-companies.xml pubDate 와 같은 규칙을 쓰도록 src/lib/pageModified.ts 가 소비한다.)
 // 같은 A17 엔진 교체로 FAQ 실수령 수치가 바뀐 직업 상세 (jobsData 의 nurse·care-worker FAQ).

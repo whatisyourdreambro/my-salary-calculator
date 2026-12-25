@@ -31,8 +31,7 @@ export const EDITORIAL_TRUST_AUTHOR = "머니샐러리 편집팀(현직 직장�
 
 /** 단일 페이지 — 키는 끝 슬래시 없는 경로 */
 export const EDITORIAL_TRUST_PAGES: Readonly<Record<string, EditorialTrustNoteContent>> = {
-  // A17(c95c183e, 2026-09-25): 홈 계산기가 쓰는 TaxLogic.calculateSalary2026 의 월 소득세를 간이세액표로 바꿔 다시 계산한 날.
-  // 10/19 사이트맵 날짜는 링크 검토일이라 대조일이 아니다.
+  // 홈 계산기가 쓰는 TaxLogic.calculateSalary2026 을 마지막으로 다시 계산한 날 — 2027-01-01 4대보험 2027년 요율 전환.
   "/": {
     sources: "국세청 근로소득 간이세액표, 4대보험 공단 요율 안내",
     official: true,
@@ -97,7 +96,8 @@ export const EDITORIAL_TRUST_PAGES: Readonly<Record<string, EditorialTrustNoteCo
 export const EDITORIAL_TRUST_TABLE_2026: EditorialTrustNoteContent = {
   sources: "국세청 근로소득 간이세액표, 2026년 4대보험 요율",
   official: true,
-  checkedOn: TAX_TABLE_EFFECTIVE_DATE,
+  // 2026 표는 2026 요율 고정이라 현행 요율 전환(TAX_TABLE_EFFECTIVE_DATE)을 따라가지 않는다
+  checkedOn: "2026-09-25",
 };
 
 /** /table/2027/{annual,monthly,weekly,hourly} — 4개 표 Dataset dateModified(2027 장기요양 확정 반영 재산출일)와 같은 날 */
