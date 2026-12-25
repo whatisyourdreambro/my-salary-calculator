@@ -5593,6 +5593,6 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 12008
+  "contentChars": 11995
  }
 ];
