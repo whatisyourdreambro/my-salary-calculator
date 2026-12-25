@@ -24,6 +24,8 @@ export interface CompanyIndexItem {
  searchAliases?: string[];
  industry: string;
  tier: "conglomerate" | "unicorn" | "startup" | "foreign" | "public";
+ /** 분류 배지 보정(src/lib/companyDisplayTier.ts) — 없으면 tier 라벨 */
+ badge?: string;
  logo: string;
  /** 원 단위 — 신입 base 연봉 */
  entryBase: number;
@@ -307,7 +309,7 @@ export default function SalaryDbClient({
  {company.logo}
  </div>
  <span className={`px-2 py-1 rounded text-xs font-bold ${TIER_BADGE_CLASS[company.tier]}`}>
- {TIER_LABEL[company.tier]}
+ {company.badge ?? TIER_LABEL[company.tier]}
  </span>
  </div>
 

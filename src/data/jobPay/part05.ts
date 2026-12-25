@@ -219,7 +219,7 @@ export const jobPayPart05: JobPayPart = {
     links: [
       { href: "/salary-db/pwc-korea", label: "삼일회계법인 연봉 보기" },
       { href: "/salary-db/kpmg-korea", label: "삼정회계법인 연봉 보기" },
-      { href: "/guides/cpa-salary-table-2026", label: "회계사 연차별 연봉 읽기" },
+      { href: "/guides/cpa-salary-table-2026", label: "회계사 연봉 자료 읽기" },
     ],
     sources: [
       { label: "금융위원회 — 2026년도 제61회 공인회계사시험 최종 합격자 발표(2026년 9월 1일)", url: "https://www.fsc.go.kr/no010101/87628" },

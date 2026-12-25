@@ -111,7 +111,7 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
         <p className="text-sm text-muted-blue dark:text-canvas-300">
           {officialEntry
             ? `신입은 알리오 공시 초임(${officialEntry.fiscalYear}년 결산, 경영평가 성과급 제외), 나머지는 추정치입니다.`
-            : "신입부터 임원까지 직급별 평균 연봉, 세금 공제 후 실수령액, 월 실수령까지 한눈에 비교하세요."}
+            : "신입부터 임원까지 직급별 추정 연봉, 세금 공제 후 실수령액, 월 실수령까지 한눈에 비교하세요."}
         </p>
       </div>
 
@@ -216,8 +216,8 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
             연봉 성장 곡선
           </p>
           <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
-            {officialEntry ? <>{company.name.ko} 신입 초임 </> : <>{company.name.ko} 신입 평균 </>}<strong className="text-navy dark:text-canvas-50">{fmt(rows[0].total)}원</strong>에서
-            임원 평균 <strong className="text-navy dark:text-canvas-50">{fmt(rows[4].total)}원</strong>까지
+            {officialEntry ? <>{company.name.ko} 신입 초임 </> : <>{company.name.ko} 신입 추정 </>}<strong className="text-navy dark:text-canvas-50">{fmt(rows[0].total)}원</strong>에서
+            임원 추정 <strong className="text-navy dark:text-canvas-50">{fmt(rows[4].total)}원</strong>까지
             약 <strong className="text-electric">{(rows[4].total / rows[0].total).toFixed(1)}배</strong>
             {officialEntry
               ? " 상승. 업종 비교는 아래에서 확인하세요."
