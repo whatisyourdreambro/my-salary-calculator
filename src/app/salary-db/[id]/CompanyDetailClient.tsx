@@ -26,7 +26,6 @@ import { displayTierBadge } from "@/lib/companyDisplayTier";
 import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
 
 // 원 → "7,200만원"·"1억 6,000만원" (다섯 자리 만원은 읽기 어렵다)
-const formatMoney = (val: number) => formatManwonKorean(val / 10000);
 
 // 히어로 배지 — 영문 enum(CONGLOMERATE 등) raw 노출 방지 한글 매핑
 // (SalaryDbClient 의 TIER_LABEL 과 동일 규칙)
@@ -291,12 +290,6 @@ export default function CompanyDetailClient({ company, summary }: {
  <div>
  <p className="text-sm font-bold">{benefit.title}</p>
  <p className="text-xs text-muted-foreground">{benefit.description}</p>
- {/* value 0 은 숫자 0 이 그대로 찍히던 && 단락 평가 — 불리언으로 비교 (29쪽 '0' 잔여 글자 제거) */}
- {benefit.value != null && benefit.value > 0 && (
- <p className="text-xs text-primary font-medium mt-0.5">
- + 연 {formatMoney(benefit.value)} 추정
- </p>
- )}
  </div>
  </div>
  ))}

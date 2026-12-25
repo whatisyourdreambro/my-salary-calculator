@@ -5413,7 +5413,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4724
+  "contentChars": 4697
  },
  {
   "slug": "mortgage-refinance-guide-2026",
