@@ -55,6 +55,16 @@ test("secret-scan: '++' 로 시작하는 추가 줄과 바뀐 & 뒤의 OC 도 �
   }
 });
 
+test("secret-scan: JSON 에서 바뀐 & 뒤의 DART·공공데이터 키도 잡고, 압축 번들의 속성 대입은 그대로 넘긴다", () => {
+  const value = "Zz9".repeat(5);
+  for (const [name, rule] of [["crtfc_" + "key", "keyed-param"], ["au" + "th", "keyed-param"], ["service" + "Key", "service-key"]]) {
+    for (const amp of ["?", "&", "&amp;", "\\u0026"]) {
+      assert.deepEqual(scan.scanText(`https://a.go.kr/x${amp}${name}=${value}`, { file: "a.json", keyedOnly: true }).map((h) => h.rule), [rule], `${amp}${name}`);
+    }
+  }
+  assert.deepEqual(scan.scanText(`w.${"au" + "th"}=[u.username,u.password]`, { file: "a.js", keyedOnly: true }), []);
+});
+
 test("secret-scan: 한글 이름의 새 파일도 건너뛰지 않는다", () => {
   const repo = tmp("y27-scan-");
   try {
@@ -107,6 +117,30 @@ test("법령 감시: 보험료징수법·종부세법도 보고, 100건을 넘�
     runLawDrf({ http: { get: async () => ({ status: 200, text: `<LawSearch><totalCnt>${total}</totalCnt></LawSearch>`, ms: 1 }) }, env: { LAW_OC: "test" }, today: "2026-12-25", siteIndex: null });
   assert.match((await run(260)).note, /전체 260건 중 최근 100건만 확인/);
   assert.doesNotMatch((await run(100)).note, /전체/);
+});
+
+test("출처 스냅숏: RSS 도 다른 호스트나 robots 가 막은 곳으로 옮겨지면 쓰지 않는다", () => {
+  const code = `
+    import * as mod from "./scripts/trend-publish/source-snapshot.ts";
+    const { snapshotSource } = mod.default ?? mod;
+    import { mkdtempSync, rmSync } from "node:fs";
+    import { tmpdir } from "node:os";
+    import { join } from "node:path";
+    const home = mkdtempSync(join(tmpdir(), "y27-rss-"));
+    const url = "https://www.mohw.go.kr/board.es?mid=a10503000000&bid=0027&act=view&list_no=1";
+    const fromRss = "https://www.mohw.go.kr/rss/board.es?mid=a10503000000&bid=0027";
+    const body = "<rss><item><title>가</title><link>" + url + "</link><description>나</description></item></rss>";
+    const go = (finalUrl) => snapshotSource({ url, fromRss, outDir: join(home, "s"), trendHome: home },
+      { robotsAllowed: async (u) => !u.includes("/blocked"), fetchText: async () => ({ status: 200, finalUrl, body }) }).then((r) => r.text, (e) => e.constructor.name + " " + e.message);
+    const out = [await go(fromRss), await go("https://example.com/rss"), await go("https://www.mohw.go.kr/blocked/rss")];
+    rmSync(home, { recursive: true, force: true });
+    console.log(JSON.stringify(out));`;
+  const r = spawnSync(process.execPath, ["--import", "tsx", "--input-type=module", "-e", code], { cwd: ROOT, encoding: "utf8", timeout: 60_000 });
+  assert.equal(r.status, 0, r.stderr);
+  const [ok, other, blocked] = JSON.parse(r.stdout);
+  assert.equal(ok, "가\n나");
+  assert.match(other, /^PolicyError .*다른 호스트/);
+  assert.match(blocked, /^PolicyError .*robots/);
 });
 
 test("출처 스냅숏: 리디렉트 도착지도 robots 를 지키고, 잘못된 문자 번호로 멈추지 않는다", () => {

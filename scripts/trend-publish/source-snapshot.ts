@@ -134,6 +134,11 @@ export async function snapshotSource(
     if (!(await net.robotsAllowed(opts.fromRss))) throw new PolicyError(`robots 가 RSS 도 막음: ${redactUrl(opts.fromRss)}`);
     const res = await net.fetchText(opts.fromRss);
     if (res.status !== 200) throw new PolicyError(`RSS HTTP ${res.status}: ${redactUrl(opts.fromRss)}`);
+    if (res.finalUrl !== opts.fromRss) {
+      const landed = new URL(res.finalUrl);
+      if (landed.protocol !== "https:" || landed.hostname.replace(/^www\./, "") !== rss.hostname.replace(/^www\./, "")) throw new PolicyError(`RSS 리디렉트 도착지가 다른 호스트: ${redactUrl(res.finalUrl)}`);
+      if (!(await net.robotsAllowed(res.finalUrl))) throw new PolicyError(`robots 가 RSS 리디렉트 도착지를 막음: ${redactUrl(res.finalUrl)}`);
+    }
     const norm = (u: string) => decodeEntities(u.trim()).replace(/^http:/, "https:");
     const items = [...res.body.matchAll(/<item\b[\s\S]*?<\/item>/gi)].map((m) => m[0]);
     const item = items.find((it) => norm(/<link>([\s\S]*?)<\/link>/i.exec(it)?.[1] ?? "") === norm(opts.url));
