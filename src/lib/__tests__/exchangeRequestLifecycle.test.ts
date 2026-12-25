@@ -11,7 +11,7 @@ const source = ts.transpileModule(readFileSync("src/components/ExchangeRateDispl
 }).outputText;
 
 function runtime() {
-  const hooks: any[] = [], requests: any[] = [], updatesAfterUnmount: unknown[] = [];
+  const hooks: any[] = [], requests: any[] = [], updatesAfterUnmount: unknown[] = [], intervals: (() => void)[] = [];
   let cursor = 0, effects: any[] = [], tree: any, mounted = true;
   const jsx = (type: unknown, props: unknown) => ({ type, props });
   const memo = (factory: () => unknown, dependencies: unknown[]) => {
@@ -45,7 +45,7 @@ function runtime() {
     fetch(url: string, options: RequestInit = {}) {
       return new Promise((resolve) => requests.push({ url, signal: options.signal, resolve }));
     },
-    setInterval: () => 1, clearInterval: () => {},
+    setInterval: (callback: () => void) => { intervals.push(callback); return 1; }, clearInterval: () => {},
     require(name: string) {
       if (name === "react") return react;
       if (name === "react/jsx-runtime") return { jsx, jsxs: jsx };
@@ -81,6 +81,7 @@ function runtime() {
   render();
   return {
     requests, nodes, text, render, respond, updatesAfterUnmount,
+    tick: () => intervals.forEach((callback) => callback()),
     pairRequests: () => requests.filter((request) => request.url.includes("frankfurter")),
     rates: () => nodes().filter((node) => node.type === "@/components/NumberInput").map((node) => node.props.value),
     unmount() { for (const hook of hooks) hook?.cleanup?.(); mounted = false; },
@@ -107,6 +108,45 @@ describe("exchange historical request lifecycle (offline)", () => {
     inputs[0].props.onChange({ target: { value: "1234" } }); app.render();
     await app.respond(pending, 999);
     expect(app.rates()[0]).toBe("1234"); expect(pending.signal.aborted).toBe(true); app.unmount();
+  });
+  it("shows the manual result again after a failed lookup", async () => {
+    const app = runtime();
+    await app.respond(app.pairRequests()[0], Number.NaN);
+    const alerts = () => app.nodes().filter((node) => node.props?.role === "alert").length;
+    expect(alerts()).toBe(1);
+    app.nodes().find((node) => node.type === "button" && app.text(node).includes("수동 입력")).props.onClick();
+    app.render(); app.render();
+    expect(alerts()).toBe(0); app.unmount();
+  });
+  it("keeps the looked-up rates when reset changes neither currency nor date", async () => {
+    const app = runtime();
+    await app.respond(app.pairRequests()[0], 1300);
+    app.nodes().find((node) => node.type === "button" && app.text(node).includes("초기화")).props.onClick();
+    app.render(); app.render();
+    expect(app.rates()[0]).toBe("1300.0000"); expect(app.rates()[1]).not.toBe(""); app.unmount();
+  });
+  it("replaces typed rates with looked-up rates when reset leaves manual input", async () => {
+    const app = runtime();
+    app.nodes().find((node) => node.type === "button" && app.text(node).includes("수동 입력")).props.onClick(); app.render();
+    app.nodes().filter((node) => node.type === "@/components/NumberInput")[0].props.onChange({ target: { value: "1234" } }); app.render();
+    app.nodes().find((node) => node.type === "button" && app.text(node).includes("초기화")).props.onClick(); app.render();
+    await app.respond(app.pairRequests().at(-1), 1300);
+    expect(app.rates()[0]).toBe("1300.0000"); app.unmount();
+  });
+  it("asks the live provider again only after its next announced update", async () => {
+    const app = runtime(), live = app.requests.filter((request) => !request.url.includes("frankfurter"));
+    const liveCount = () => app.requests.filter((request) => !request.url.includes("frankfurter")).length;
+    live[0].resolve({ ok: true, json: async () => ({
+      result: "success", rates: { KRW: 1338, USD: 1, JPY: 160, EUR: 0.9, CNY: 6.7, GBP: 0.78 },
+      time_last_update_unix: Date.now() / 1000, time_next_update_unix: Date.now() / 1000 + 3600,
+    }) });
+    await new Promise<void>((resolve) => setImmediate(resolve)); app.render();
+    app.tick(); expect(liveCount()).toBe(1); app.unmount();
+    const failed = runtime();
+    failed.requests.find((request) => !request.url.includes("frankfurter")).resolve({ ok: false });
+    await new Promise<void>((resolve) => setImmediate(resolve));
+    failed.tick();
+    expect(failed.requests.filter((request) => !request.url.includes("frankfurter"))).toHaveLength(2); failed.unmount();
   });
   it("aborts both providers on unmount and ignores queued responses", async () => {
     const app = runtime(), pending = app.pairRequests()[0]; app.unmount();

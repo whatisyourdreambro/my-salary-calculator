@@ -251,7 +251,8 @@ export default function ExchangeRateImpactCalculator() {
   // ── Fetch past + current rates for selected pair ─────────────
   const fetchRates = useCallback(async () => {
     pairRequestRef.current?.abort();
-    if (isManual) { setIsLoading(false); return; }
+    // 수동 입력으로 바꾸면 앞선 조회 실패 안내를 지운다 — 남겨 두면 직접 넣은 환율의 결과가 가려진다
+    if (isManual) { setError(null); setIsLoading(false); return; }
     const controller = new AbortController();
     pairRequestRef.current = controller;
     const from = comparisonCurrency;
@@ -410,10 +411,8 @@ export default function ExchangeRateImpactCalculator() {
     setAssetCurrency("KRW");
     setComparisonCurrency("USD");
     setPastDate(initialPastDate);
+    // 환율 칸은 비우지 않는다 — 통화·날짜가 이미 기본값이면 다시 조회하지 않아 빈칸과 0% 결과로 남는다
     setIsManual(false);
-    setManualPastRateStr("");
-    setManualCurrentRateStr("");
-    setError(null);
   };
 
   const inputStyle =

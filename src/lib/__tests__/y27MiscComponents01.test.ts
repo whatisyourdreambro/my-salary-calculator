@@ -29,7 +29,7 @@ describe("환율 영향 계산기 (misc-01, 2026-12-25)", () => {
       .toContain('aria-label="자산 10,000만 USD 추가"');
   });
 
-  it("입력 칸에 이름이 있고, 홈 h1 아래라 제목은 h2 이며, 하루 한 번 바뀌는 고시를 되풀이해 받지 않는다", () => {
+  it("입력 칸에 이름이 있고, 홈 h1 아래라 제목은 h2 이다", () => {
     const src = read("src/components/ExchangeRateDisplay.tsx");
     expect(src).not.toContain("<h1");
     for (const id of ["exchange-comparison-currency", "exchange-past-date"]) {
@@ -38,7 +38,6 @@ describe("환율 영향 계산기 (misc-01, 2026-12-25)", () => {
     }
     expect(src).toContain("aria-label={`과거 환율 (");
     expect(src).toContain("aria-label={`현재 환율 (");
-    expect(src).toContain("if (Date.now() < nextUpdateAt) return;");
     // 안내 두 줄(32px)과 간격(16px)을 더한 만큼 아래 여백을 줄여 Display2Ad 를 밀지 않는다
     expect(src).toContain('className="page-width pt-12 pb-8"');
   });
