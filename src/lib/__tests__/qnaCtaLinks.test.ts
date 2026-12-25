@@ -44,7 +44,7 @@ describe("Q&A CTA 목적지 (MI-06)", () => {
   });
 });
 
-describe("Q&A 사실 정정 (MI-08)", () => {
+describe("Q&A 사실 정정 (MI-08·MI-10)", () => {
   it("중소기업 취업 청년 감면 연령 상한은 만 40세", () => {
     const item = qnaData.find((i) => i.question.startsWith("중소기업 취업 청년 소득세 감면"))!;
     const text = item.answer.details.join(" ");
@@ -57,8 +57,8 @@ describe("Q&A 사실 정정 (MI-08)", () => {
     const dividend = texts[qnaData.findIndex((i) => i.question.startsWith("배당소득세가 뭔가요?"))];
     expect(dividend).toContain("ISA 계좌 내 배당소득은 200~400만원 비과세");
     expect(dividend).toContain("ISA 계좌의 납입 한도와 비과세 소득 한도를 구분하세요");
-    const WRONG = /비과세(?: 소득)? ?(?:한도)?[^.]{0,8}2,000만|2,000만원(?:까지)? ?비과세/;
-    for (const bad of ["ISA 비과세 한도(2,000만원)", "비과세 한도 2,000만원", "2,000만원까지 비과세"]) expect(bad).toMatch(WRONG);
+    const WRONG = /비과세(?: 소득)? ?(?:한도)?[^.]{0,8}(?:2,?000|2천)만|(?:2,?000|2천)만원?(?:까지)? ?비과세/;
+    for (const bad of ["ISA 비과세 한도(2,000만원)", "비과세 한도 2,000만원", "2,000만원까지 비과세", "비과세 한도 2000만원", "2천만원까지 비과세"]) expect(bad).toMatch(WRONG);
     for (const text of texts.filter((t) => t.includes("ISA"))) expect(text).not.toMatch(WRONG);
   });
 });
