@@ -44,7 +44,7 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "office", description: "온산 제련소 근무" } },
     benefits: [{ category: "financial", title: "성과 인센티브", description: "업계 최고 수준 성과급", value: 16000000 }, { category: "lifestyle", title: "사택 지원", description: "울산 온산 사택 제공", value: 4000000 }],
-    culture: { score: 7.9, keywords: ["알짜", "제련", "고연봉"], pros: ["비철금속 세계 1위 기술력", "업계 최상위 연봉과 성과급", "탄탄한 재무 구조"], cons: ["경영권 분쟁 불확실성", "보수적인 제련업 문화"] },
+    culture: { score: 7.9, keywords: ["알짜", "제련", "고연봉"], pros: ["비철금속 세계 1위 기술력", "높은 연봉과 성과급", "탄탄한 재무 구조"], cons: ["경영권 분쟁 불확실성", "보수적인 제련업 문화"] },
     lastUpdated: "2026-09-24",
   },
   {
@@ -63,7 +63,7 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "판교 테크노플렉스 본사" } },
     benefits: [{ category: "financial", title: "자녀 학자금", description: "중·고·대학 지원", value: 10000000 }, { category: "lifestyle", title: "테크노플렉스", description: "판교 신사옥 근무 환경", value: 2000000 }],
-    culture: { score: 7.4, keywords: ["타이어", "글로벌", "보수적"], pros: ["글로벌 타이어 시장 톱티어", "쾌적한 판교 본사", "안정적인 사업 기반"], cons: ["오너 리스크와 잦은 노사 갈등", "보수적인 제조업 문화"] },
+    culture: { score: 7.4, keywords: ["타이어", "글로벌", "보수적"], pros: ["글로벌 타이어 기업", "쾌적한 판교 본사", "안정적인 사업 기반"], cons: ["오너 리스크와 잦은 노사 갈등", "보수적인 제조업 문화"] },
     lastUpdated: "2026-05-15",
   },
 
@@ -105,7 +105,7 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "울산 공장 근무" } },
     benefits: [{ category: "financial", title: "성과 인센티브", description: "역대급 실적 기반 성과급", value: 15000000 }, { category: "lifestyle", title: "사택 지원", description: "울산 사택 제공", value: 4000000 }],
-    culture: { score: 8.0, keywords: ["전력기기", "실적호황", "고성과급"], pros: ["전력기기 슈퍼사이클 최대 수혜", "역대 최대 실적 기반 두둑한 성과급", "HD현대그룹 안정성"], cons: ["울산 근무지 선호도 한계", "수주 산업 특유의 업무 강도"] },
+    culture: { score: 8.0, keywords: ["전력기기", "실적호황", "고성과급"], pros: ["전력기기 호황 수혜", "좋은 실적에 따른 성과급", "HD현대그룹 안정성"], cons: ["울산 근무지 선호도 한계", "수주 산업 특유의 업무 강도"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -211,7 +211,7 @@ export const krCompanies_Batch11: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "용인 본사 + 유연 근무" } },
     benefits: [{ category: "growth", title: "학위 지원", description: "석·박사 학비 지원", value: 5000000 }, { category: "health", title: "종합 건강검진", description: "본인·배우자 검진 지원", value: 1500000 }],
-    culture: { score: 8.0, keywords: ["바이오", "안정", "백신"], pros: ["혈액제제·백신 분야 독보적 입지", "안정적인 고용과 우수한 복지", "준수한 워라밸"], cons: ["보수적인 바이오 제약 문화", "신약 R&D 성과의 불확실성"] },
+    culture: { score: 8.0, keywords: ["바이오", "안정", "백신"], pros: ["혈액제제·백신 분야의 입지", "안정적인 고용과 우수한 복지", "준수한 워라밸"], cons: ["보수적인 바이오 제약 문화", "신약 R&D 성과의 불확실성"] },
     lastUpdated: "2026-05-15",
   },
   {

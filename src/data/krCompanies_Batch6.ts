@@ -290,7 +290,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       { category: "financial", title: "성과급", description: "사업 실적 연동 성과급", value: 18000000 },
       { category: "family", title: "자녀 학자금", description: "대학 등록금 지원", value: 10000000 },
     ],
-    culture: { score: 8.0, keywords: ["카메라모듈", "고연봉", "성장"], pros: ["광학솔루션 분야 글로벌 1위권 경쟁력", "LG 부품 계열 중 최고 수준 처우", "전장·반도체기판 사업 확대"], cons: ["특정 고객사 의존도가 높음", "전방 수요 계절성에 따른 변동성"] },
+    culture: { score: 8.0, keywords: ["카메라모듈", "고연봉", "성장"], pros: ["광학솔루션 분야의 경쟁력", "LG 부품 계열 중 높은 처우", "전장·반도체기판 사업 확대"], cons: ["특정 고객사 의존도가 높음", "전방 수요 계절성에 따른 변동성"] },
     lastUpdated: "2026-05-15",
   },
 
@@ -323,7 +323,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       { category: "financial", title: "성과급", description: "방산 수출 호조 기반 성과급", value: 22000000 },
       { category: "family", title: "자녀 학자금", description: "대학까지 학자금 전액 지원", value: 10000000 },
     ],
-    culture: { score: 8.4, keywords: ["방산", "수출", "성장"], pros: ["K-방산 수출 호황의 최대 수혜 기업", "항공엔진·우주 사업 미래 성장성", "역대급 실적에 따른 보상 확대"], cons: ["방산 특유의 보안·보수적 문화", "프로젝트 단위 업무 강도"] },
+    culture: { score: 8.4, keywords: ["방산", "수출", "성장"], pros: ["K-방산 수출 호황 수혜", "항공엔진·우주 사업 미래 성장성", "역대급 실적에 따른 보상 확대"], cons: ["방산 특유의 보안·보수적 문화", "프로젝트 단위 업무 강도"] },
     lastUpdated: "2026-05-15",
   },
   {

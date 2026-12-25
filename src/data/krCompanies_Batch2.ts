@@ -34,7 +34,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "송도 본사 근무 필수" } },
  benefits: [{ category: "health", title: "기숙사 지원", description: "송도 기숙사 제공", value: 6000000 }, { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 }],
- culture: { score: 8.0, keywords: ["성장", "글로벌", "송도"], pros: ["압도적인 성장세", "높은 성과급", "깨끗한 근무 환경"], cons: ["송도 근무의 고립감", "보수적인 생산직 문화 혼재"] },
+ culture: { score: 8.0, keywords: ["성장", "글로벌", "송도"], pros: ["빠른 성장세", "높은 성과급", "깨끗한 근무 환경"], cons: ["송도 근무의 고립감", "보수적인 생산직 문화 혼재"] },
  lastUpdated: "2026-12-25",
  },
  {
@@ -60,7 +60,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 15, usageRate: 70 }, remoteWork: { policy: "office", description: "현장 중심" } },
  benefits: [{ category: "financial", title: "스톡옵션", description: "성과 우수자 대상 부여", value: 10000000 }, { category: "lifestyle", title: "구내식당", description: "삼시세끼 무료", value: 3000000 }],
- culture: { score: 7.5, keywords: ["열정", "도전", "야근"], pros: ["바이오 업계 탑티어", "스톡옵션 기회", "고속 성장"], cons: ["높은 업무 강도", "회장 카리스마 중심"] },
+ culture: { score: 7.5, keywords: ["열정", "도전", "야근"], pros: ["바이오 대표 기업", "스톡옵션 기회", "고속 성장"], cons: ["높은 업무 강도", "회장 카리스마 중심"] },
  lastUpdated: "2026-09-24",
  },
 
@@ -81,7 +81,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 25, usageRate: 90 }, remoteWork: { policy: "office", description: "보수적, PC OFF제" } },
  benefits: [{ category: "financial", title: "복지연금", description: "개인연금 지원", value: 3000000 }, { category: "lifestyle", title: "PC OFF", description: "정시 퇴근 유도", value: 0 }],
- culture: { score: 8.7, keywords: ["안정", "최고연봉", "보수적"], pros: ["금융권 최고 수준 연봉", "고용 안정성", "높은 사회적 지위"], cons: ["보수적인 문화", "영업 압박"] },
+ culture: { score: 8.7, keywords: ["안정", "최고연봉", "보수적"], pros: ["금융권의 높은 연봉", "고용 안정성", "높은 사회적 지위"], cons: ["보수적인 문화", "영업 압박"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -148,7 +148,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "자율 출근" } },
  benefits: [{ category: "lifestyle", title: "키친", description: "최고급 사내 식당/카페", value: 4000000 }, { category: "lifestyle", title: "게임비", description: "게임 구매비 지원", value: 1000000 }],
- culture: { score: 8.6, keywords: ["개발자중심", "성과주의", "배그"], pros: ["업계 탑티어 연봉", "최고의 사옥 시설", "개발자 대우"], cons: ["프로젝트별 고용 불안", "배그 의존도 높음"] },
+ culture: { score: 8.6, keywords: ["개발자중심", "성과주의", "배그"], pros: ["높은 연봉", "좋은 사옥 시설", "개발자 대우"], cons: ["프로젝트별 고용 불안", "배그 의존도 높음"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -231,7 +231,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  ],
  workLife: { weeklyHours: { contract: 40, real: 40 }, vacation: { days: 25, usageRate: 95 }, remoteWork: { policy: "hybrid", description: "거점 오피스 (Sphere)" } },
  benefits: [{ category: "lifestyle", title: "통신비", description: "전액 지원", value: 1200000 }, { category: "financial", title: "복지포인트", description: "연 300만원", value: 3000000 }],
- culture: { score: 9.2, keywords: ["신의직장", "워라밸", "복지"], pros: ["최고의 워라밸", "높은 연봉과 성과급", "수평적 호칭"], cons: ["성장성 정체", "통신업의 한계"] },
+ culture: { score: 9.2, keywords: ["신의직장", "워라밸", "복지"], pros: ["좋은 워라밸", "높은 연봉과 성과급", "수평적 호칭"], cons: ["성장성 정체", "통신업의 한계"] },
  lastUpdated: "2026-08-15",
  },
  {
@@ -280,7 +280,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 32, real: 35 }, vacation: { days: 20, usageRate: 95 }, remoteWork: { policy: "hybrid", description: "출근·재택 병행" } },
  benefits: [{ category: "lifestyle", title: "주 32시간", description: "월요일 오후 1시 출근", value: 5000000 }, { category: "lifestyle", title: "배민 포인트", description: "연 200만원", value: 2000000 }],
- culture: { score: 9.0, keywords: ["재택", "주32시간", "잡담"], pros: ["주 32시간 근무 (워라밸 최강)", "재택 병행 근무", "유머러스한 문화"], cons: ["독일 모기업(DH) 인수 후 변화", "성장 둔화"] },
+ culture: { score: 9.0, keywords: ["재택", "주32시간", "잡담"], pros: ["주 32시간 근무", "재택 병행 근무", "유머러스한 문화"], cons: ["독일 모기업(DH) 인수 후 변화", "성장 둔화"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -385,7 +385,7 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "서울 대치동 포스코센터 + 포항, 주 1~2일 재택 (격주 4일제 시행)" } },
  benefits: [{ category: "lifestyle", title: "격주 4일제", description: "2주 단위 금요일 휴무", value: 3000000 }, { category: "financial", title: "성과 인센티브(PI/PS)", description: "그룹 실적 연동 성과급", value: 16000000 }, { category: "family", title: "자녀 학자금", description: "고교·대학 등록금 전액 지원", value: 13000000 }, { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당 복지카드", value: 2000000 }],
- culture: { score: 8.4, keywords: ["제철보국", "지주사", "변화"], pros: ["격주 4일제 도입 등 변화 시도", "철강·이차전지소재 미래 사업을 함께 경험", "업계 최고 수준의 자녀 학자금·복지 제도"], cons: ["전통 제조업 그룹 특유의 보수적 조직 문화", "철강 경기 변동에 따른 실적 사이클", "서울·포항 순환 근무 가능성"] },
+ culture: { score: 8.4, keywords: ["제철보국", "지주사", "변화"], pros: ["격주 4일제 도입 등 변화 시도", "철강·이차전지소재 미래 사업을 함께 경험", "자녀 학자금·복지 제도"], cons: ["전통 제조업 그룹 특유의 보수적 조직 문화", "철강 경기 변동에 따른 실적 사이클", "서울·포항 순환 근무 가능성"] },
  lastUpdated: "2026-05-18",
  },
  {

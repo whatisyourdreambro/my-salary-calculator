@@ -29,7 +29,7 @@ export const globalCompanies: CompanyProfile[] = [
  culture: {
  score: 9.2,
  keywords: ["혁신", "데이터", "심리적안전감"],
- pros: ["업계 최고의 대우와 복지", "똑똑한 동료들", "심리적 안전감이 보장되는 문화"],
+ pros: ["높은 대우와 복지", "똑똑한 동료들", "심리적 안전감이 보장되는 문화"],
  cons: ["대기업병 (느린 의사결정)", "승진 경쟁 치열", "잦은 조직 개편"],
  },
  lastUpdated: "2026-05-23",
@@ -61,7 +61,7 @@ export const globalCompanies: CompanyProfile[] = [
  culture: {
  score: 8.8,
  keywords: ["비밀주의", "완벽주의", "디테일"],
- pros: ["세상을 바꾸는 제품을 만든다는 자부심", "최고의 인재 밀도", "높은 보상"],
+ pros: ["세상을 바꾸는 제품을 만든다는 자부심", "높은 인재 밀도", "높은 보상"],
  cons: ["극도의 비밀주의", "부서 간 조율 부담", "높은 업무 강도"],
  },
  lastUpdated: "2026-05-23",
@@ -126,7 +126,7 @@ export const globalCompanies: CompanyProfile[] = [
  culture: {
  score: 8.0,
  keywords: ["자율과책임", "솔직함", "퍼포먼스"],
- pros: ["업계 압도적 1위 연봉 (All Cash)", "최고의 동료들", "규칙 없는 규칙"],
+ pros: ["높은 현금 연봉 (All Cash)", "뛰어난 동료들", "규칙 없는 규칙"],
  cons: ["Keeper Test (성과 못내면 해고)", "극도의 솔직함이 주는 스트레스"],
  },
  lastUpdated: "2026-05-23",
@@ -190,7 +190,7 @@ export const globalCompanies: CompanyProfile[] = [
  culture: {
  score: 9.0,
  keywords: ["워라밸", "성장", "포용성"],
- pros: ["업계 최고의 워라밸", "안정적인 성장", "다양성과 포용성 존중"],
+ pros: ["좋은 워라밸", "안정적인 성장", "다양성과 포용성 존중"],
  cons: ["다소 보수적인 분위기", "복잡한 내부 프로세스"],
  },
  lastUpdated: "2026-05-23",

@@ -37,7 +37,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "영업 중심" } },
  benefits: [{ category: "lifestyle", title: "하나머니", description: "포인트 혜택", value: 1000000 }, { category: "financial", title: "학자금", description: "전액 지원", value: 10000000 }],
- culture: { score: 8.2, keywords: ["글로벌", "영업", "성과"], pros: ["금융권 탑티어 연봉", "글로벌 진출 활발", "성과주의"], cons: ["실적 압박", "수직적 문화"] },
+ culture: { score: 8.2, keywords: ["글로벌", "영업", "성과"], pros: ["높은 연봉", "글로벌 진출 활발", "성과주의"], cons: ["실적 압박", "수직적 문화"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -64,7 +64,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 50 }, vacation: { days: 15, usageRate: 60 }, remoteWork: { policy: "office", description: "현장/영업 필수" } },
  benefits: [{ category: "financial", title: "성과급", description: "업계 최고 수준 인센티브", value: 30000000 }, { category: "lifestyle", title: "호텔 할인", description: "계열 호텔 할인", value: 2000000 }],
- culture: { score: 8.5, keywords: ["야성", "투자", "성과"], pros: ["압도적인 성과급 포텐셜", "투자 전문가 성장 기회", "박현주 회장의 리더십"], cons: ["철저한 성과주의 (못하면 도태)", "높은 업무 강도"] },
+ culture: { score: 8.5, keywords: ["야성", "투자", "성과"], pros: ["실적에 따른 성과급", "투자 전문가 성장 기회", "박현주 회장의 리더십"], cons: ["철저한 성과주의 (못하면 도태)", "높은 업무 강도"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -193,7 +193,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 50 }, vacation: { days: 20, usageRate: 70 }, remoteWork: { policy: "office", description: "용산 사옥" } },
  benefits: [{ category: "lifestyle", title: "용산 사옥", description: "최고급 사옥 시설", value: 3000000 }, { category: "lifestyle", title: "구내식당", description: "2천원 고퀄리티", value: 2000000 }],
- culture: { score: 8.2, keywords: ["엔터", "열정", "용산"], pros: ["국내 1위 엔터사 자부심", "최고급 사옥과 구내식당", "젊은 분위기"], cons: ["매우 높은 업무 강도 (엔터 특성)", "잦은 야근", "박한 연봉"] },
+ culture: { score: 8.2, keywords: ["엔터", "열정", "용산"], pros: ["국내 대표 엔터사", "사옥과 구내식당", "젊은 분위기"], cons: ["매우 높은 업무 강도 (엔터 특성)", "잦은 야근", "박한 연봉"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -274,7 +274,7 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "office", description: "스케줄 근무" } },
  benefits: [{ category: "lifestyle", title: "항공권", description: "직계가족 90% 할인 (ZED)", value: 15000000 }, { category: "financial", title: "학자금", description: "자녀 학자금", value: 10000000 }],
- culture: { score: 8.6, keywords: ["항공권", "여행"], pros: ["최강 복지: 항공권 할인 (ZED)", "해외 여행 기회", "대기업 안정성"], cons: ["위계적 문화", "승진 적체", "스케줄 근무 피로"] },
+ culture: { score: 8.6, keywords: ["항공권", "여행"], pros: ["항공권 할인 (ZED)", "해외 여행 기회", "대기업 안정성"], cons: ["위계적 문화", "승진 적체", "스케줄 근무 피로"] },
  lastUpdated: "2025-11-23",
  },
  {

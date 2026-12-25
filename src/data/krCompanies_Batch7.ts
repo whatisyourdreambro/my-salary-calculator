@@ -84,7 +84,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       { category: "financial", title: "우리사주 / 성과급", description: "사상 최대 실적 기반 고액 성과급", value: 13000000 },
       { category: "family", title: "자녀 학자금", description: "중·고·대학 학자금 전액 지원", value: 12000000 },
     ],
-    culture: { score: 8.3, keywords: ["안정", "성과급", "보수적"], pros: ["은행권 최상위 수준 연봉과 성과급", "압도적인 고용 안정성", "탄탄한 복지 제도"], cons: ["영업점 실적 압박과 KPI", "보수적이고 위계적인 조직 문화"] },
+    culture: { score: 8.3, keywords: ["안정", "성과급", "보수적"], pros: ["은행권의 높은 연봉과 성과급", "높은 고용 안정성", "탄탄한 복지 제도"], cons: ["영업점 실적 압박과 KPI", "보수적이고 위계적인 조직 문화"] },
     lastUpdated: "2026-12-25",
   },
   {
@@ -122,7 +122,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       { category: "financial", title: "공공기관 안정성", description: "준공무원 수준의 고용 안정", value: 0 },
       { category: "family", title: "자녀 학자금", description: "대학 학자금까지 지원", value: 10000000 },
     ],
-    culture: { score: 8.1, keywords: ["국책은행", "안정", "워라밸"], pros: ["국책은행 특유의 압도적 안정성", "시중은행 대비 양호한 워라밸", "정년 보장"], cons: ["시중은행 대비 다소 낮은 연봉", "공공기관 특유의 경직된 문화"] },
+    culture: { score: 8.1, keywords: ["국책은행", "안정", "워라밸"], pros: ["국책은행 특유의 안정성", "시중은행 대비 양호한 워라밸", "정년 보장"], cons: ["시중은행 대비 다소 낮은 연봉", "공공기관 특유의 경직된 문화"] },
     lastUpdated: "2026-12-25",
   },
   {
@@ -148,7 +148,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       { category: "financial", title: "성과급 / 복지", description: "안정적 실적 기반 성과급 지급", value: 15000000 },
       { category: "lifestyle", title: "전국 인프라 / 휴양소", description: "전국 단위 연수원·휴양시설 이용", value: 2000000 },
     ],
-    culture: { score: 8.0, keywords: ["안정", "전국망", "보수적"], pros: ["은행권 최상위 수준의 안정성", "전국 단위 탄탄한 영업 기반", "넉넉한 복지와 휴양 인프라"], cons: ["전국 순환근무에 따른 잦은 이동", "보수적이고 위계적인 조직 문화"] },
+    culture: { score: 8.0, keywords: ["안정", "전국망", "보수적"], pros: ["은행권의 높은 안정성", "전국 단위 탄탄한 영업 기반", "넉넉한 복지와 휴양 인프라"], cons: ["전국 순환근무에 따른 잦은 이동", "보수적이고 위계적인 조직 문화"] },
     lastUpdated: "2026-12-25",
   },
 
@@ -204,7 +204,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       { category: "financial", title: "성과급", description: "리테일 실적 기반 고액 성과급", value: 25000000 },
       { category: "lifestyle", title: "수수료 / 복지", description: "임직원 거래 수수료 우대 및 복지포인트", value: 2000000 },
     ],
-    culture: { score: 8.0, keywords: ["효율", "온라인1등", "성과급"], pros: ["온라인 리테일 압도적 1위의 수익성", "효율 중심의 슬림한 조직 운영", "준수한 성과급 수준"], cons: ["오프라인 영업·IB 비중이 낮음", "효율 중시 문화로 인력 여유 부족"] },
+    culture: { score: 8.0, keywords: ["효율", "온라인1등", "성과급"], pros: ["온라인 리테일 1위의 수익성", "효율 중심의 슬림한 조직 운영", "준수한 성과급 수준"], cons: ["오프라인 영업·IB 비중이 낮음", "효율 중시 문화로 인력 여유 부족"] },
     lastUpdated: "2026-05-15",
   },
 
@@ -228,7 +228,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       { category: "financial", title: "삼성 성과급 (OPI/TAI)", description: "삼성 그룹 공통 성과인센티브", value: 20000000 },
       { category: "health", title: "임직원 보험 / 검진", description: "본인·가족 보험 및 종합건강검진 지원", value: 3000000 },
     ],
-    culture: { score: 8.3, keywords: ["삼성", "안정", "1등"], pros: ["삼성 브랜드의 안정성과 복지", "생보업계 압도적 1위 지위", "체계적인 시스템과 교육"], cons: ["보수적이고 위계적인 조직 문화", "보험업 성장 둔화에 따른 부담"] },
+    culture: { score: 8.3, keywords: ["삼성", "안정", "1등"], pros: ["삼성 브랜드의 안정성과 복지", "생보업계 1위 지위", "체계적인 시스템과 교육"], cons: ["보수적이고 위계적인 조직 문화", "보험업 성장 둔화에 따른 부담"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -410,7 +410,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       { category: "growth", title: "스톡옵션", description: "유니콘 성장 기반 스톡옵션 부여", value: 15000000 },
       { category: "lifestyle", title: "자율 근무 / 식대", description: "자율적 근무 문화 및 식대·복지 지원", value: 3000000 },
     ],
-    culture: { score: 8.6, keywords: ["수평", "자율", "성장"], pros: ["수평적이고 자율적인 조직 문화", "압도적 1위 지역 커뮤니티 플랫폼", "흑자 전환으로 입증된 성장성"], cons: ["수익화 모델 확장에 대한 과제", "빠른 성장에 따른 잦은 조직 변화"] },
+    culture: { score: 8.6, keywords: ["수평", "자율", "성장"], pros: ["수평적이고 자율적인 조직 문화", "1위 지역 커뮤니티 플랫폼", "흑자 전환으로 입증된 성장성"], cons: ["수익화 모델 확장에 대한 과제", "빠른 성장에 따른 잦은 조직 변화"] },
     lastUpdated: "2026-05-15",
   },
   {

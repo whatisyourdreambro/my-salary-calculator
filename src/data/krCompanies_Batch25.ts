@@ -462,7 +462,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     culture: {
       score: 7.8,
       keywords: ["워라밸최고", "준정부기관", "의료심사"],
-      pros: ["공공기관 최상위 워라밸", "안정적 고용", "의료·데이터 분야 전문성"],
+      pros: ["공공기관의 좋은 워라밸", "안정적 고용", "의료·데이터 분야 전문성"],
       cons: ["원주 본원 근무지 불편", "급여 공기업 하위권"],
     },
     lastUpdated: "2026-05-15",
@@ -643,7 +643,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     culture: {
       score: 8.5,
       keywords: ["국부펀드", "글로벌금융최상위", "고성과급"],
-      pros: ["공공기관 중 최상위 급여", "글로벌 자산운용 경험", "해외 파견 기회"],
+      pros: ["공공기관 중 높은 급여", "글로벌 자산운용 경험", "해외 파견 기회"],
       cons: ["고강도 투자 업무", "성과 압박 강함", "소수 정예 채용으로 입사 난이도 높음"],
     },
     lastUpdated: "2026-05-15",
