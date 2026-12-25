@@ -47,7 +47,7 @@ export function DDayCalculator() {
  type="date"
  value={targetDate}
  onChange={(e) => setTargetDate(e.target.value)}
- className="w-full p-4 bg-electric border border-canvas rounded-xl text-white focus:border-primary outline-none"
+ className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
  />
  </div>
  <button
@@ -112,7 +112,7 @@ export function AgeCalculator() {
  type="date"
  value={birthDate}
  onChange={(e) => setBirthDate(e.target.value)}
- className="w-full p-4 bg-electric border border-canvas rounded-xl text-white focus:border-electric outline-none"
+ className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-electric outline-none"
  />
  </div>
  <button
@@ -183,7 +183,7 @@ export function WorkDayCalculator() {
  type="date"
  value={startDate}
  onChange={(e) => setStartDate(e.target.value)}
- className="w-full p-4 bg-electric border border-canvas rounded-xl text-white focus:border-primary outline-none"
+ className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
  />
  </div>
  <div>
@@ -193,7 +193,7 @@ export function WorkDayCalculator() {
  type="date"
  value={endDate}
  onChange={(e) => setEndDate(e.target.value)}
- className="w-full p-4 bg-electric border border-canvas rounded-xl text-white focus:border-primary outline-none"
+ className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
  />
  </div>
  </div>

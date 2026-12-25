@@ -293,7 +293,7 @@ export default function YearEndTaxMidResignPage() {
 
           {/* 일정표 */}
           <div className="mt-6 overflow-x-auto">
-            <table className="w-full text-sm bg-white rounded-2xl border border-canvas-200 overflow-hidden">
+            <table className="ms-tight-table w-full text-sm bg-white rounded-2xl border border-canvas-200 overflow-hidden">
               <thead>
                 <tr className="bg-canvas-100 text-navy">
                   <th className="px-4 py-3 text-left font-black">시점</th>

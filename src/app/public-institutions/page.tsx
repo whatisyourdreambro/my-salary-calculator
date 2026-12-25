@@ -71,7 +71,7 @@ export default function PublicInstitutionsPage() {
         <section aria-labelledby="official-pay-heading" className="mt-14 rounded-2xl border border-border bg-card p-5 sm:p-8">
           <h2 id="official-pay-heading" className="text-2xl font-bold">주요 공공기관 {OFFICIAL_PAY_ROWS.length}곳의 공시 연봉</h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">ALIO에 공시된 2025년 결산 금액입니다. 기관 이름을 누르면 회사 연봉 안내로, 원문을 누르면 ALIO 공시로 이동합니다.</p>
-          <table className="mt-5 w-full text-sm">
+          <table className="ms-tight-table mt-5 w-full text-sm">
             <caption className="sr-only">주요 공공기관의 2025년 결산 신입사원 초임과 정규직 평균보수</caption>
             <thead><tr>
               <th scope="col">기관</th><th scope="col" className="text-right">신입 초임</th><th scope="col" className="text-right">평균보수</th><th scope="col" className="text-right">공시</th>

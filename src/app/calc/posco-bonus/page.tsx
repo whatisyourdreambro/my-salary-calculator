@@ -178,7 +178,7 @@ export default function PoscoBonusPage() {
             </div>
             <h3 className="font-bold text-lg mb-3">철강 사이클별 성과급 시나리오 (기본급 기준)</h3>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="ms-tight-table w-full text-sm">
                 <thead>
                   <tr className="border-b-2 border-canvas-deep text-left">
                     <th scope="col" className="py-2 pr-4 font-bold">사이클</th>

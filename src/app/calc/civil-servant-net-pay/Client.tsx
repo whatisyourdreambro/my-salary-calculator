@@ -449,7 +449,7 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
       <section className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5 sm:p-6">
         <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-3">수당 상세 (일반 달, 월)</h2>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[480px] text-sm">
+          <table className="ms-tight-table w-full min-w-[480px] text-sm">
             <thead>
               <tr className="border-b border-canvas-200 dark:border-canvas-700 text-left text-xs text-faint-blue">
                 <th scope="col" className="py-2 pr-2 font-bold">항목</th>

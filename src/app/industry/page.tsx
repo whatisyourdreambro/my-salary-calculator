@@ -31,8 +31,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const TREND_COLOR = {
-  rising: "text-green-600 dark:text-green-400",
-  stable: "text-yellow-600 dark:text-yellow-400",
+  rising: "text-green-700 dark:text-green-400",
+  stable: "text-yellow-700 dark:text-yellow-400",
   declining: "text-red-500 dark:text-red-400",
 };
 const TREND_LABEL = { rising: "↑ 상승", stable: "→ 보합", declining: "↓ 하락" };
@@ -105,7 +105,7 @@ export default function IndustryIndexPage() {
                     </span>
                   </div>
                 </div>
-                <p className="mt-3 text-xs text-gray-400 dark:text-gray-500 line-clamp-2">
+                <p className="mt-3 text-xs text-gray-600 dark:text-gray-400 line-clamp-2">
                   {industry.trendNote}
                 </p>
               </Link>

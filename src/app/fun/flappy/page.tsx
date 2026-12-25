@@ -203,13 +203,14 @@ export default function FlappyGamePage() {
  return (
  // 캔버스 아래 끝에서 fun/layout 공통 광고 라벨까지 152px 이상 — Google 권장 150px(OF4 A2, 운영자 결정).
  // 세로 가운데 정렬이라 남는 높이는 거리만 늘린다. 최소 = pb-32(128px)+광고 여백 24px. 줄이지 말 것.
- <main className="w-full min-h-screen bg-electric flex flex-col items-center justify-center p-4 pb-32 overflow-hidden">
- <div className="max-w-md w-full space-y-6">
+ <main className="w-full min-h-screen bg-electric flex flex-col items-center justify-center px-4 pt-20 pb-32 overflow-hidden">
+ {/* 제목이 고정 머리글 뒤에 숨어 위 여백을 64px 늘렸다. 늘린 만큼 제목을 한 줄로 줄이고 안내 글은 시작 화면 안으로 옮겨
+     캔버스·광고 위치와 캔버스 ↔ 광고 거리(pb-32)는 그대로다 */}
+ <div className="max-w-md w-full space-y-1">
  <div className="text-center">
- <h1 className="text-4xl font-black text-navy mb-2 tracking-tight">
+ <h1 className="text-xl leading-7 font-black text-navy tracking-tight">
  FLAPPY <span className="text-electric">SALARYMAN</span>
  </h1>
- <p className="text-faint-blue">세금과 물가를 피해 월급을 지켜라!</p>
  </div>
 
  <div className="relative bg-electric rounded-2xl overflow-hidden shadow-2xl border-4 border-canvas">
@@ -233,6 +234,7 @@ export default function FlappyGamePage() {
  <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center text-white p-8 text-center">
  <Trophy className="w-16 h-16 text-yellow-300 mb-4" />
  <h2 className="text-2xl font-bold mb-2">준비되셨나요?</h2>
+ <p className="text-faint-blue mb-2">세금과 물가를 피해 월급을 지켜라!</p>
  <p className="text-faint-blue mb-8">화면을 터치하거나 스페이스바를 눌러 점프하세요.</p>
  <button
  onClick={startGame}

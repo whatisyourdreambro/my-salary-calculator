@@ -189,7 +189,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
             <p className="font-black text-navy text-lg leading-tight">{formatManwonKorean(c.avgSalaryManwon)}</p>
           </div>
           <div className="rounded-2xl border border-canvas-200 bg-white p-4">
-            <p className="text-xs text-faint-blue mb-1 inline-flex items-center gap-1">
+            <p className="text-xs text-faint-blue mb-1 flex items-center gap-1">
               <Users size={12} aria-hidden="true" /> 직원 수
             </p>
             <p className="font-black text-navy text-lg leading-tight">
@@ -203,7 +203,7 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
             </p>
           </div>
           <div className="rounded-2xl border border-canvas-200 bg-white p-4">
-            <p className="text-xs text-faint-blue mb-1 inline-flex items-center gap-1">
+            <p className="text-xs text-faint-blue mb-1 flex items-center gap-1">
               <Building2 size={12} aria-hidden="true" /> 업종
             </p>
             <p className="font-black text-navy text-lg leading-tight">{c.industryKo}</p>

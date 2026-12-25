@@ -250,7 +250,7 @@ export default function SamsungNegotiation2026Page() {
  <section className="mb-12">
  <h2 className="text-xl font-black text-navy mb-6">직급별 인상 가정표</h2>
  <div className="overflow-x-auto rounded-2xl border border-canvas-200">
- <table className="w-full text-sm bg-white">
+ <table className="ms-tight-table w-full text-sm bg-white">
  <thead className="bg-canvas">
  <tr>
  <th className="p-4 text-left font-bold text-navy">직급(2025 연봉)</th>
