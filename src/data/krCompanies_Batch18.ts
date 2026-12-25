@@ -18,7 +18,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 85 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "영업·R&D 직군별 상이" },
+      remoteWork: { policy: "office", description: "선택근무 15명·재택 4명(2025년)" },
     },
     benefits: [
       { category: "health", title: "미용시술 지원", description: "임직원 보툴리눔 시술 할인", value: 1500000 },
@@ -57,7 +57,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 45 },
       vacation: { days: 20, usageRate: 80 },
-      remoteWork: { policy: "office", description: "영업·R&D·제조 현장 중심, 일부 하이브리드" },
+      remoteWork: { policy: "office", description: "선택근무 1,644명(2025년)" },
     },
     benefits: [
       { category: "health", title: "의료비 지원", description: "본인·가족 치과 치료 및 임플란트 시술 할인", value: 2000000 },
@@ -97,7 +97,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 82 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "연구소·영업 직군별 상이, 제조 현장은 오피스" },
+      remoteWork: { policy: "office", description: "시차출퇴근 383명·재택 15명(2025년)" },
     },
     benefits: [
       { category: "health", title: "화장품 샘플 지원", description: "브랜드사 제품 및 ODM 샘플 임직원 지급", value: 1200000 },
@@ -137,7 +137,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 80 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "R&D·영업 일부 재택, 제조는 오피스 근무" },
+      remoteWork: { policy: "office", description: "선택근무 92명(2025년)" },
     },
     benefits: [
       { category: "health", title: "의료비·건강검진 지원", description: "본인·가족 건강검진 및 의료비 일부 지원", value: 1000000 },
@@ -177,7 +177,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 20, usageRate: 83 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "영업 직군 제외 연구·관리 직군 일부 재택" },
+      remoteWork: { policy: "office", description: "시차출퇴근 217명(2025년)" },
     },
     benefits: [
       { category: "health", title: "의료비 지원", description: "본인·가족 의료비 연 한도 내 지원", value: 1200000 },
@@ -217,7 +217,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 85 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "연구·관리 직군 하이브리드, 영업 직군 필드 근무" },
+      remoteWork: { policy: "office", description: "선택근무 346명·재택 3명(2025년)" },
     },
     benefits: [
       { category: "health", title: "의료비 지원", description: "본인·가족 의료비 연간 한도 내 지원", value: 1500000 },
@@ -257,7 +257,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 82 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "R&D·관리 직군 하이브리드, 영업 필드 근무" },
+      remoteWork: { policy: "office", description: "시차출퇴근 471명·재택 15명(2025년)" },
     },
     benefits: [
       { category: "health", title: "미용시술 할인", description: "보툴리눔 자사 제품 임직원 할인 시술", value: 1000000 },
@@ -337,7 +337,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 20, usageRate: 83 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "영업 직군 제외 연구·관리 일부 재택" },
+      remoteWork: { policy: "office", description: "선택근무 37명·재택 120명(2025년)" },
     },
     benefits: [
       { category: "health", title: "의료비 지원", description: "본인·가족 의료비 연간 한도 지원", value: 1000000 },
@@ -377,7 +377,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 20, usageRate: 82 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "영업 제외 연구·관리 직군 일부 재택" },
+      remoteWork: { policy: "office", description: "선택근무 4명(2025년)" },
     },
     benefits: [
       { category: "health", title: "의료비 지원", description: "본인·가족 의료비 연간 한도 지원", value: 1000000 },
@@ -417,7 +417,7 @@ export const krCompanies_Batch18: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 84 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "연구·관리 하이브리드, 영업 필드 근무" },
+      remoteWork: { policy: "office", description: "선택근무 348명·재택 116명(2025년)" },
     },
     benefits: [
       { category: "health", title: "의료비 지원", description: "본인·가족 의료비 연간 한도 지원", value: 1300000 },

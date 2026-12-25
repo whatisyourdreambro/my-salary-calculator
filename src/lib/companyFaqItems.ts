@@ -8,11 +8,12 @@
 import type { CompanyProfile } from "@/types/company";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { getOfficialEntryPay, companySalaryTableRow } from "@/data/publicEntryPay";
-import { flexText, getPublicPay, publicPayGradeText, tenureYears } from "@/data/publicPay";
+import { getPublicPay, publicPayGradeText, tenureYears } from "@/data/publicPay";
 import { getIndustryBenchmark, getIndustryRanking, industryLabelKo } from "@/lib/companyContentBuilder";
 import { buildCompanySalaryFaq, getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import { josa } from "@/lib/josa";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import { publicBodyUse } from "@/lib/publicBodyUse";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 
@@ -72,7 +73,7 @@ export function buildCompanyFaq(company: CompanyProfile | undefined) {
       question: `${koName} 워라밸은 어떤가요?`,
       // 근무시간은 출처 없는 DB 입력값 — 공식 통계·공시처럼 단정하지 않는다 (COMP-09, 2026-09-25)
       answer: publicPay
-        ? `${josa(koName, "이/가")} 알리오에 공시한 2025년 유연근무 사용자는 ${flexText(publicPay)}. 육아휴직은 ${(publicPay.leave[0] + publicPay.leave[1]).toLocaleString("ko-KR")}명(남성 ${publicPay.leave[0].toLocaleString("ko-KR")}명, 여성 ${publicPay.leave[1].toLocaleString("ko-KR")}명)이 썼습니다. 실제 근무시간은 공시되지 않습니다. 이 페이지의 주당 근무시간은 머니샐러리 DB 입력 참고값 기준 약 ${realHours}시간(공식 통계·회사 공시 아님)입니다.`
+        ? `${josa(koName, "이/가")} ${publicBodyUse(company.id, publicPay).answer} 실제 근무시간은 공시되지 않습니다. 이 페이지의 주당 근무시간은 머니샐러리 DB 입력 참고값 기준 약 ${realHours}시간(공식 통계·회사 공시 아님)입니다.`
         : `${koName}의 주당 근무시간은 머니샐러리 DB 입력 참고값 기준 약 ${realHours}시간(공식 통계·회사 공시 아님)으로, ${hoursComparison}.`,
     },
   ];

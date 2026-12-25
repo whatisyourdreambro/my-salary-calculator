@@ -16,7 +16,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 117000000, incentive: { target: 20, max: 40, avgAmount: 38000000 } },
       executive: { base: 213000000, incentive: { target: 35, max: 70, avgAmount: 77000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "hybrid", description: "서울 본사 + 부분 재택" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "서울 본사, 시차출퇴근 2,481명(2025년)" } },
     benefits: [
       { category: "lifestyle", title: "임직원 제품 할인", description: "화장품·생활용품 50% 할인", value: 2000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
@@ -39,7 +39,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 126000000, incentive: { target: 30, max: 60, avgAmount: 55000000 } },
       executive: { base: 228000000, incentive: { target: 45, max: 90, avgAmount: 110000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "대전 본사 + 부분 재택" } },
+    workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "대전 본사, 재택 982명·선택근무 1,417명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "DDI 실적 연동 고성과급", value: 21000000 },
       { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
@@ -62,7 +62,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 93000000, incentive: { target: 12, max: 25, avgAmount: 22000000 } },
       executive: { base: 170000000, incentive: { target: 25, max: 50, avgAmount: 48000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "고양 삼송 본사 + 전국 지역 센터" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "office", description: "고양 삼송 본사, 시차출퇴근 924명(2025년)" } },
     benefits: [
       { category: "lifestyle", title: "케이블TV·인터넷 무료", description: "임직원 서비스 무상 제공", value: 1200000 },
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 지원", value: 8000000 },
@@ -193,7 +193,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       lead: { base: 126000000, incentive: { target: 25, max: 50, avgAmount: 52000000 } },
       executive: { base: 228000000, incentive: { target: 40, max: 80, avgAmount: 100000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "판교 본사 + 부분 재택" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "hybrid", description: "판교 본사, 재택 18명·선택근무 36명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "조선 슈퍼사이클 연동 고성과급", value: 18000000 },
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },

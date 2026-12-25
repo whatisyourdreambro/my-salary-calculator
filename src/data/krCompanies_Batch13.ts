@@ -51,7 +51,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 22, usageRate: 86 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "본사(서울 여의도) 및 해외 사무소 근무" },
+      remoteWork: { policy: "office", description: "여의도 본점, 시차출퇴근 223명·재택 90명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "해외 파견 지원", description: "해외 사무소 파견 시 주거비·교육비 전액 지원", value: 15000000 },
@@ -178,7 +178,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 15, usageRate: 90 },
-      remoteWork: { policy: "office", description: "재택 354명·선택근무 2,122명" },
+      remoteWork: { policy: "office", description: "선택근무 2,122명·재택 354명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "기금운용직 성과급", description: "2025년도분 1인 평균 1억1,103만원" },
@@ -210,7 +210,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 21, usageRate: 89 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "본사(부산) 및 전국 지사 근무" },
+      remoteWork: { policy: "office", description: "부산 본사, 시차출퇴근 762명·재택 106명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "직원 주택금융 우대", description: "보금자리론 등 자사 주택금융 상품 금리 우대 혜택", value: 3000000 },
@@ -306,7 +306,7 @@ export const krCompanies_Batch13: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 21, usageRate: 90 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "본사(성남) 및 해외 사무소 파견" },
+      remoteWork: { policy: "hybrid", description: "성남 본사, 재택 136명·시차출퇴근 107명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "해외 파견 수당 및 지원", description: "개발도상국 파견 시 위험수당·주거비·교육비 전액 지원", value: 12000000 },

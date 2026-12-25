@@ -351,6 +351,12 @@ export function getPublicPay(id: string | undefined): PublicPay | null {
   return (id && Object.hasOwn(publicPayById, id) && publicPayById[id]) || null;
 }
 
+/** 알리오 공시 신입 초임(원) — 회사 이름 옆에 '신입'·'초임'으로 적는 금액. 급여 공시를 옮긴 곳이 아니면 null */
+export function publicEntryWon(id: string | undefined): number | null {
+  const pay = getPublicPay(id);
+  return pay && pay.years[0][1] * 1000;
+}
+
 const manwon = (thousand: number) => Math.round(thousand / 10);
 /** 개월 → '15.9' (회사 자료 disclosed.avgTenureYears 와 같은 반올림) */
 export const tenureYears = (months: number) => Math.round((months / 12) * 10) / 10;
@@ -402,13 +408,19 @@ export function publicPayEstimate(p: PublicPay): Record<EstimatedRank | "executi
 }
 
 /** 회사 쪽 맨 위 네 칸 — 신입 초임·평균보수·평균 근속·성과상여금. 네 칸 모두 공시값이다(첫 광고 위라 종전 글보다 넓지 않게) */
+/** 맨 위 칸의 금액 — '1억 1,444만원'처럼 억 뒤가 네 자리면 768~816px 네 칸 배열에서 두 줄이 되어 아래 광고가 28px 내려간다(실측). 그때만 '1.14억원' */
+const cardAmount = (thousand: number) => {
+  const m = manwon(thousand);
+  return m > 10_000 && m % 10_000 >= 1_000 ? `${(m / 10_000).toFixed(2)}억원` : formatManwonShort(m);
+};
+
 export function publicPayCards(p: PublicPay): readonly { label: string; value: string; sub: string }[] {
   const [year, entry, average, bonus] = p.years[0];
   return [
-    { label: "신입 초임 공시", value: formatManwonShort(manwon(entry)), sub: `${year}년 결산 · 성과급 ${p.entryBonus > 0 ? "일부 포함" : "제외"}` },
-    { label: "직원 평균보수", value: formatManwonShort(manwon(average)), sub: `${year}년 정규직 · 성과급 포함` },
+    { label: "신입 초임 공시", value: cardAmount(entry), sub: `${year}년 결산 · 성과급 ${p.entryBonus > 0 ? "일부 포함" : "제외"}` },
+    { label: "직원 평균보수", value: cardAmount(average), sub: `${year}년 정규직 · 성과급 포함` },
     { label: "평균 근속", value: `${tenureYears(p.tenureMonths)}년`, sub: `${year}년 정규직` },
-    { label: "성과급 평균", value: formatManwonShort(manwon(bonus)), sub: `${year}년 1인당` },
+    { label: "성과급 평균", value: cardAmount(bonus), sub: `${year}년 1인당` },
   ];
 }
 

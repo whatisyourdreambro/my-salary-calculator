@@ -73,6 +73,8 @@ export interface CareerLevelGroup {
  salaryCapManwon?: number;
  /** 세부 단계 목록 (2년 단위 등) */
  steps: CareerLevelStep[];
+ /** 회사가 직접 공시한 직급별 평균(은행연합회 지배구조공시)이면 그 원문 주소 — 표 안내를 '추정치'가 아니라 공시값으로 적는다 */
+ sourceUrl?: string;
 }
 
 export interface CompanyProfile {

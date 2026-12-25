@@ -343,6 +343,8 @@ export function buildCompanyMetadata(company: {
  * companyMetaDisclosedFigure). title 에는 쓰지 않는다.
  */
  disclosedAverage?: { avgSalaryManwon: number; fiscalYear: string };
+ /** 사업보고서의 올해 육아휴직 사용률(%) — 같은 쪽 마지막 광고 아래 표의 값. 공시 서식의 방법으로 센 회사만. description 에만 쓴다 */
+ leaveRates?: { women: number; men: number };
  /**
  * <title> 회사명 자리 전용 검색 표기(CompanyProfile.titleName — 운영자 승인 예외만). 회사명과 다르면
  * '{titleName} 연봉 2026 ({name}) — …'. keywords 에 '{titleName} 연봉' 을 더한다. description 은 그대로.
@@ -451,7 +453,16 @@ export function buildCompanyMetadata(company: {
  company.officialEntry
  ? `${estimateSubject}: 신입 초임 ${entryFigure}(알리오 공시), 자체 추정치 주니어 ${juniorFigure}, 시니어 ${seniorFigureTitle}, 리드 ${leadFigure}(성과급 포함).`
  : `${estimateSubject} 자체 추정치: 신입 ${entryFigure}, 주니어 ${juniorFigure}, 시니어 ${seniorFigureTitle}, 리드 ${leadFigure} (성과급 포함).`,
- [`${liveTableLabel}와 세후 실수령액, 성과급·복지를 로그인 없이 확인하세요.`, ...shorterTails],
+ [
+ ...(company.leaveRates
+ ? [
+ `${liveTableLabel}와 실수령액, 육아휴직 사용률(여성 ${company.leaveRates.women}%·남성 ${company.leaveRates.men}%)을 로그인 없이 확인하세요.`,
+ `직급별 연봉표와 육아휴직 사용률(여성 ${company.leaveRates.women}%·남성 ${company.leaveRates.men}%)을 로그인 없이 확인하세요.`,
+ ]
+ : []),
+ `${liveTableLabel}와 세후 실수령액, 성과급·복지를 로그인 없이 확인하세요.`,
+ ...shorterTails,
+ ],
  disclosedSuffix
  )
  : entryFigure && seniorFigureTitle

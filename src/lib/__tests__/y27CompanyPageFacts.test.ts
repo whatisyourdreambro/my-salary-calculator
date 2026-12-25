@@ -36,8 +36,8 @@ const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ")
 const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
 describe("공공기관 신입 행 — 알리오 2025년 결산 초임", () => {
-  it("대상은 급여 공시를 옮긴 곳과 산업은행이고, 공시 메모나 확인한 사실에 적은 초임이 있으면 같은 값이다", () => {
-    expect([...officialEntryPayById.keys()].sort()).toEqual([...PUBLIC_PAY_IDS, "kdb"].sort());
+  it("대상은 급여 공시를 옮긴 곳과 국책은행 두 곳이고, 공시 메모나 확인한 사실에 적은 초임이 있으면 같은 값이다", () => {
+    expect([...officialEntryPayById.keys()].sort()).toEqual([...PUBLIC_PAY_IDS, "ibk", "kdb"].sort());
     let written = 0;
     for (const [id, pay] of officialEntryPayById) {
       const facts = `${company(id).disclosed?.note ?? ""} ${JSON.stringify(getCompanyPayNotes(id) ?? "")}`;
@@ -58,10 +58,12 @@ describe("공공기관 신입 행 — 알리오 2025년 결산 초임", () => {
       const body = text(renderToStaticMarkup(createElement(CompanySalaryTable, { company: c })));
       expect(body, id).toContain(won(pay.totalWon));
       expect(body, id).toContain(won(pay.baseWon));
+      // 국책은행 두 곳은 경영평가로 정하는 성과급이 '성과상여금' 칸에 들어 있어 '제외'라고 쓰지 않는다(더 짧은 말)
+      const scope = id === "kdb" || id === "ibk" ? "성과상여금 포함" : "경영평가 성과급 제외";
       expect(body, id).toContain(
         getPublicPay(id)
           ? "신입·임원은 알리오 공시 금액, 3~15년차는 공시 초임과 평균을 이은 추정입니다."
-          : "신입은 알리오 공시 초임(2025년 결산, 경영평가 성과급 제외), 나머지는 추정치입니다.",
+          : `신입은 알리오 공시 초임(2025년 결산, ${scope}), 나머지는 추정치입니다.`,
       );
       expect(body, id).toContain(`신입 초임 ${won(pay.totalWon)}에서`);
       expect(body, id).toContain("상승. 업종 비교는 아래에서 확인하세요.");
@@ -95,14 +97,19 @@ describe("회사 본문", () => {
     }
   });
 
-  it("본문의 신입 금액은 모든 회사에서 추정이라고 적고, 공시 초임이 표에 있는 공공기관은 직급별 문장에서도 밝힌다", () => {
+  it("본문의 신입 금액은 추정이라고 적고, 급여 공시를 옮긴 공공기관은 표 첫 줄과 같은 공시 초임을 적는다", () => {
     for (const c of companies) {
       const body = text(renderToStaticMarkup(createElement(CompanyNarrative, { company: c })));
       const official = officialEntryPayById.has(c.id);
-      expect(body, c.id).toContain("신입 영끌 추정 연봉은");
+      const publicPay = getPublicPay(c.id);
+      expect(body, c.id).toContain(
+        publicPay ? `신입 초임은 ${formatManwonKorean(Math.round(publicPay.years[0][1] / 10))}(알리오 공시)이며` : "신입 영끌 추정 연봉은",
+      );
       expect(body, c.id).not.toContain("신입 영끌 평균 연봉은");
       expect(body, c.id).toContain("다음과 같이 추정합니다.");
-      expect(body.includes("신입(추정)은"), c.id).toBe(official);
+      // 산업은행·기업은행은 제목이 자체 추정이라 '추정', 급여 공시를 옮긴 곳은 '공시'
+      expect(body.includes("신입(추정)은"), c.id).toBe(official && !publicPay);
+      expect(body.includes("신입(공시)은"), c.id).toBe(publicPay !== null);
     }
   });
 

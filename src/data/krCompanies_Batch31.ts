@@ -114,7 +114,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       lead: { base: 112000000, incentive: { target: 27, max: 72, avgAmount: 22500000 } },
       executive: { base: 200000000, incentive: { target: 42, max: 100, avgAmount: 88000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 21, usageRate: 80 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "본사 일부 유연근무, 영업·심사 직군 출근" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 21, usageRate: 80 }, remoteWork: { policy: "office", description: "시차출퇴근 14명·재택 2명(2025년)" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "KB금융그룹 성과 보상 체계", value: 14000000 },
       { category: "family", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 12000000 },
@@ -180,7 +180,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       lead: { base: 106000000, incentive: { target: 25, max: 66, avgAmount: 31000000 } },
       executive: { base: 188000000, incentive: { target: 39, max: 92, avgAmount: 78000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 78 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "본사 일부 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 78 }, remoteWork: { policy: "office", description: "선택근무 545명(2025년)" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "미래에셋그룹 성과 보상 체계", value: 11000000 },
       { category: "family", title: "복지 지원", description: "경조·의료비 등 복지" },
@@ -226,7 +226,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       lead: { base: 115000000, incentive: { target: 28, max: 75, avgAmount: 40000000 } },
       executive: { base: 200000000, incentive: { target: 42, max: 100, avgAmount: 90000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 21, usageRate: 81 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "본사 일부 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 21, usageRate: 81 }, remoteWork: { policy: "office", description: "시차출퇴근 546명(2025년)" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "하나금융그룹 성과 보상 체계", value: 14000000 },
       { category: "family", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 11000000 },
@@ -248,7 +248,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       lead: { base: 112000000, incentive: { target: 27, max: 72, avgAmount: 38000000 } },
       executive: { base: 195000000, incentive: { target: 40, max: 96, avgAmount: 86000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 21, usageRate: 80 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "본사 일부 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 21, usageRate: 80 }, remoteWork: { policy: "office", description: "시차출퇴근 539명(2025년)" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "우리금융그룹 성과 보상 체계", value: 13000000 },
       { category: "family", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 11000000 },
@@ -339,7 +339,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       lead: { base: 110000000, incentive: { target: 23, max: 62, avgAmount: 30000000 } },
       executive: { base: 178000000, incentive: { target: 36, max: 88, avgAmount: 70000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 19, usageRate: 80 }, remoteWork: { policy: "office", description: "원격근무제 2025년 11월 폐지, 선택근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 19, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "재택 4,208명·선택근무 5,760명(2025년)" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "현대차그룹 성과 보상 체계", value: 13000000 },
       { category: "family", title: "자녀 학자금·복지", description: "그룹 계열 가족 복지", value: 10000000 },
@@ -361,7 +361,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       lead: { base: 99000000, incentive: { target: 21, max: 58, avgAmount: 23000000 } },
       executive: { base: 158000000, incentive: { target: 33, max: 82, avgAmount: 56000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 18, usageRate: 78 }, remoteWork: { policy: "hybrid", daysPerWeek: 4, description: "본사 일부 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 18, usageRate: 78 }, remoteWork: { policy: "hybrid", description: "재택 871명·선택근무 1,184명(2025년)" } },
     benefits: [
       { category: "financial", title: "그룹 성과급", description: "신세계그룹 성과 보상 체계", value: 9000000 },
       { category: "family", title: "복지 지원", description: "그룹 계열 가족 복지" },
@@ -471,7 +471,7 @@ export const krCompanies_Batch31: CompanyProfile[] = [
       lead: { base: 96000000, incentive: { target: 19, max: 56, avgAmount: 19000000 } },
       executive: { base: 150000000, incentive: { target: 31, max: 80, avgAmount: 46000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", daysPerWeek: 3, description: "서울 근무, 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "재택 365명·시차출퇴근 365명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과급", description: "글로벌 IP 사업 성과 보상", value: 6000000 },
       { category: "lifestyle", title: "콘텐츠 제작 환경", description: "창작 친화적 근무 환경" },

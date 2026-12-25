@@ -107,49 +107,57 @@ export const krCompanies_Batch4: CompanyProfile[] = [
  source:
  "DART HD현대중공업 사업보고서(2025.12) 직원 등 현황, 2026-03-20 제출 (딜사이트 2026-04-03 보도 교차 확인)",
  sourceUrl: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000859",
- note: "공시 1인 평균 114,217천원(약 1억1,422만원). 직원 1만8,880명(기간제 3,527명 포함). 평균 근속 4.0년은 2025-12-01 HD현대미포 흡수합병·법인 재산정 기준의 공시값(피합병법인 1~11월 급여는 총액에서 제외). 조선업 성과급 호조로 전년 대비 급등.",
+ // 2019년 6월 1일 물적분할로 설립(같은 사업보고서 '회사의 개요'). 종전 '법인 재산정 기준'·'전년 대비 급등'은 보고서에 없는 말이라 뺐다(2026-12-25)
+ note: "공시 1인 평균 114,217천원(약 1억1,422만원). 직원 1만8,880명(기간제 3,527명 포함). 평균 근속 4.0년은 2019년 6월 분할 설립된 법인의 공시값. 2025년 12월 합병한 HD현대미포의 1~11월 급여는 총액에서 제외.",
  },
  name: { ko: "HD현대중공업", en: "HD Hyundai Heavy" },
  industry: "Heavy Industry",
  tier: "conglomerate",
  logo: "🚢",
  description:
- "바다에서 미래를 개척한다. 세계 1위 조선소(LNG·VLCC·컨테이너선). HD현대(지주) 산하 핵심 자회사. 2025년 12월 HD현대미포 합병. 울산 동구 메가 야드 중심. 조선 호황으로 성과급 상승.",
+ // 세계 최대 단일 조선소: EBN 2026-11-10 http://v.daum.net/v/20261110140002292
+ "세계 최대 단일 조선소(울산)를 둔 HD현대의 조선 회사. 2025년 12월 HD현대미포 합병. 2025년 공시 평균 연봉 1억 1,422만원.",
  // 2026-12-25: 신입~10년차 인센티브를 2024~2026년에 지급된 성과급과 타결 일시금의 평균으로 바로잡았다. 종전 신입 800만원은 2025년 일시금 640만원과 638%에 크게 못 미쳤다.
  //   2024년 377%+470만원 http://www.haesanews.com/news/articleView.html?idxno=130247 · https://www.metroseoul.co.kr/article/20241121500709
  //   2025년 638%+특별금 100%+640만원 https://www.fnnews.com/news/202512301745275677 · http://www.haesanews.com/news/articleView.html?idxno=141778
  //   2026년 일시금 200%+1,150만원·포인트 30만원 https://www.news2day.co.kr/article/20261027500331 (12월 31일 성과급은 지급률 보도가 없어 넣지 않았다) → 평균 438%+약 760만원.
  //   100% = 고정연봉의 약 1/28 — 회사 보고서의 2024년 비관리직 고정연봉(남 6,100만·여 5,600만원)과 총급여(7,300만·6,900만원)의 차이에서 377%+470만원으로 되짚었다(남 1/32, 여 1/25 의 가운데).
- //   https://www.hd-ksoe.com/upload/files/2025/06/1e05cc09-7913-45e7-8ec6-e48df3d7fee5.pdf (148쪽). 신입 총액 6,800만원은 2025년 보도 '대졸 신입 7,000만~8,000만원 선'
- //   (https://www.nanews.co.kr/news/articleView.html?idxno=50904)보다 조금 낮다. 2026년 2월에 더 준 2025년분은 정확한 비율이 없어 뺐다. 이 지급률은 사무직 선임 이하까지라 11~15년차(책임, 연봉제)는 그대로 둔다. base 도 그대로.
- //   같은 표의 2024년 관리직 평균은 고정연봉 남 8,500만·여 1억200만원, 총급여 남 1억500만·여 1억2,400만원이라 11~15년차 1억3,500만원은 높은 편일 수 있다(연봉제 성과급 보도가 없어 고치지 않았다).
+ //   https://www.hd-ksoe.com/upload/files/2025/06/1e05cc09-7913-45e7-8ec6-e48df3d7fee5.pdf (148쪽). 종전 신입 총액 6,800만원은 2025년 보도 '대졸 신입 7,000만~8,000만원 선'
+ //   (https://www.nanews.co.kr/news/articleView.html?idxno=50904)보다 조금 낮다. 2026년 2월에 더 준 2025년분은 정확한 비율이 없어 뺐다. 이 지급률은 사무직 선임 이하까지다.
+ // 2026-12-25 다시: 회사가 2026년에 낸 보고서(정정) 167쪽의 2025년 값에 맞췄다 — 관리직 고정연봉 남 8,900만·여 1억, 총급여 남 1억2,400만·여 1억3,900만원 · 비관리직 고정 남 6,300만·여 5,600만, 총 남 8,700만·여 8,000만원.
+ //   리드(책임, 연봉제) 1억3,500만 → 1억2,400만원. 신입은 위 보도 범위의 아래 끝 7,000만원, 사이 두 구간의 고정연봉은 신입 5,400만과 관리직 8,900만원을 연차로 이었다(종전 6~10년차 기본급 8,500만원은 관리직 평균과 거의 같았다).
+ //   임원 합계 4억2,300만원 = 2025년 사업보고서 미등기임원 1인평균(148명). 기본급은 추정, 나머지를 성과급 칸에 둔다.
+ //   https://kind.krx.co.kr/external/2026/08/20/000399/20260818000648/2025%20HD%ED%95%9C%EA%B5%AD%EC%A1%B0%EC%84%A0%ED%95%B4%EC%96%91%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C%28%EC%A0%95%EC%A0%95%29.pdf
  salary: {
- entry: { base: 52000000, incentive: { target: 30, max: 40, avgAmount: 16000000 } },
- junior: { base: 64000000, incentive: { target: 28, max: 40, avgAmount: 18000000 } },
- senior: { base: 85000000, incentive: { target: 25, max: 35, avgAmount: 21000000 } },
- lead: { base: 110000000, incentive: { target: 10, max: 20, avgAmount: 25000000 } },
- executive: { base: 200000000, incentive: { target: 20, max: 40, avgAmount: 50000000 } },
+ entry: { base: 54000000, incentive: { target: 30, max: 40, avgAmount: 16000000 } },
+ junior: { base: 62000000, incentive: { target: 28, max: 40, avgAmount: 17500000 } },
+ senior: { base: 74000000, incentive: { target: 25, max: 35, avgAmount: 19000000 } },
+ lead: { base: 89000000, incentive: { target: 35, max: 45, avgAmount: 35000000 } },
+ executive: { base: 200000000, incentive: { target: 100, max: 120, avgAmount: 223000000 } },
  },
- workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "울산 동구 야드 근무 중심" } },
+ incentiveCard: { sub: "연봉 대비 추정" }, // 회사가 밝힌 상한이 아니라 보도된 지급에서 셈한 추정이다(2026-12-25)
+ // 연차 15일은 같은 보고서 82쪽의 '최소 15일의 연·월차 유급휴가'
+ workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 15, usageRate: 80 }, remoteWork: { policy: "office", description: "울산 동구 야드 근무 중심" } },
+ // 복지는 위 보고서 81쪽에 있는 것만 적는다. 종전 '유치원~대학원 전액(조선 빅3 최상위)'은 틀렸고(고등학교·대학교 등록금), '사내 병원·노조 진료비'·'기술 자격증 수당'과 연 환산액은 근거를 찾지 못해 뺐다(2026-12-25).
  benefits: [
- { category: "financial", title: "자녀 학자금", description: "유치원~대학원 전액 지원 (조선 빅3 최상위)", value: 15000000 },
- { category: "lifestyle", title: "사택 지원", description: "울산 사택 + 기숙사 + 통근버스", value: 5000000 },
- { category: "financial", title: "조선 호황 성과급", description: "2025년분 638%, 옛 미포 559% (보도)", value: 18000000 },
- { category: "health", title: "사내 병원·노조 진료비", description: "노조 협상 의료비 지원", value: 1500000 },
- { category: "growth", title: "기술 자격증 수당", description: "용접·기관·전기 자격증 인센티브" },
+ { category: "financial", title: "자녀 학자금", description: "고등학교·대학교 등록금 전액 지원" },
+ { category: "lifestyle", title: "주거·통근", description: "기숙사, 통근버스, 주택자금 이자" },
+ { category: "financial", title: "성과급", description: "2025년분 638%, 옛 미포 559% (보도)" },
+ { category: "health", title: "의료비·종합검진", description: "의료비와 종합검진 지원" },
  ],
  culture: {
  score: 8.0,
- keywords: ["울산", "HD현대", "남초", "조선1위", "수주호황", "강성노조"],
+ keywords: ["울산", "HD현대", "조선", "수주호황"],
+ // 직원 1만8,880명 중 여성 971명(2025년 사업보고서, 부문별 여성 행의 합)
  pros: [
- "조선업 부활로 인한 성과급 기대 (수주 잔량 약 3년치)",
- "울산 정주 여건 (사택·통근버스)",
- "강력한 노조 → 임단협 임금 인상 안정적",
- "기술 엔지니어 전문성 + 자격증 인센티브",
+ "수주 잔량 약 3년치",
+ "기숙사·통근버스 운영",
+ "2026년 기본급 월 12만원 인상",
+ "자녀 등록금 전액 지원",
  ],
  cons: [
  "지방 근무 (울산 동구 야드 중심)",
- "매우 남성적인 문화 (현장직 비중 높음)",
+ "직원의 95%가 남성 (2025년 말)",
  "경기 민감형 (조선 시황 변동성)",
  "현장 안전사고 리스크",
  ],

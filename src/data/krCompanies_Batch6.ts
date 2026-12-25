@@ -46,7 +46,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     industry: "Automotive",
     tier: "conglomerate",
     logo: "🚗",
-    description: "Movement that inspires. 글로벌 모빌리티 브랜드.",
+    description: "2025년 공시 평균 연봉 1억 3,400만원의 완성차 회사.",
     // 2026-12-25: 인센티브를 2024~2026년 노사 합의에서 지급한 성과금 평균으로, 3년차부터의 기본급을 회사가 밝힌 관리직 평균으로 바로잡았다.
     //   2024년 500%+1,780만원·주식 57주·상품권 20만원 https://www.metroseoul.co.kr/article/20240910500005 · 2025년 450%+1,580만원·53주·상품권 20만원 https://www.hyundaimotorgroup.com/ko/news/CONT0000000000187959
     //   2026년 400%+1,270만원·47주·포인트 50만원 https://news.mtn.co.kr/news-detail/2026082817455756278 (47주 = 지급일 종가 9만9,000원으로 465만원, 다른 해 주식도 이 금액으로 봤다)
@@ -54,20 +54,26 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     //   리드 = 관리직 평균. 2023년 남성 기본급 1억33만·총액 1억5,119만원(차이 5,087만), 여성 8,506만·1억2,825만원 — 기아 지속가능경영보고서 2024 119쪽
     //   https://kind.krx.co.kr/external/2024/07/01/000501/20240701001059/2024%20%EA%B8%B0%EC%95%84%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C%20MOVE_KOR_R.pdf
     //   2024년 총액은 남 1억6,600만·여 1억4,100만원(뉴시스 2025-07-03 https://v.daum.net/v/20250703144424040). 2023년 기본급에 2024~2026년 인상분(월 11만2,000·10만·10만원)만 더해도 1억400만원이라 기본급은 1억500만원으로 두었다.
-    //   종전 리드 기본급 1억3,500만원·총액 1억8,700만원은 이 평균보다 크게 높았다. 신입 기본급은 보도된 초임이 없어 그대로, 사이 두 구간은 연차로 고르게 이었다.
+    //   종전 리드 기본급 1억3,500만원·총액 1억8,700만원은 이 평균보다 크게 높았다. 2025년 관리직 평균은 기본급 남 1억942만·여 9,177만원, 총액 남 1억6,781만·여 1억4,318만원이다(아래 2026년 보고서 138쪽).
+    //   신입 기본급 5,700만원: 같은 보고서 154쪽 '최저 임금 대비 표준 입사 수준 임금 비율 223.9%(일반직 신입 기준)'에 2025년 최저임금 월 209만6,270원을 곱하면 연 5,632만원이다. 근거 없던 종전 6,000만원을 낮췄고 사이 두 구간은 연차로 고르게 이었다.
+    //   임원 합계 4억4,600만원 = 2025년 사업보고서 미등기임원 1인평균(162명). 기본급은 보고서의 임원 평균(남 4억23만·여 3억550만원) 안에서 정한 추정이다.
+    //   https://kind.krx.co.kr/external/2026/07/01/000677/20260701000003/2026%20%EA%B8%B0%EC%95%84%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C.pdf
     salary: {
-      entry: { base: 60000000, incentive: { target: 55, max: 65, avgAmount: 34000000 } },
-      junior: { base: 70000000, incentive: { target: 50, max: 65, avgAmount: 35000000 } },
-      senior: { base: 85000000, incentive: { target: 45, max: 60, avgAmount: 39000000 } },
+      entry: { base: 57000000, incentive: { target: 55, max: 65, avgAmount: 33000000 } },
+      junior: { base: 67000000, incentive: { target: 50, max: 65, avgAmount: 35000000 } },
+      senior: { base: 84000000, incentive: { target: 45, max: 60, avgAmount: 39000000 } },
       lead: { base: 105000000, incentive: { target: 45, max: 55, avgAmount: 50000000 } },
-      executive: { base: 250000000, incentive: { target: 45, max: 90, avgAmount: 110000000 } },
+      executive: { base: 310000000, incentive: { target: 45, max: 90, avgAmount: 136000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 88 }, remoteWork: { policy: "hybrid", description: "주 1~2회 재택 가능" } },
+    incentiveCard: { sub: "연봉 대비 추정" }, // 회사가 밝힌 상한이 아니라 보도된 지급에서 셈한 추정이다(2026-12-25)
+    // 복지·근무: 같은 보고서 74쪽(주택대출 연 1%·근속 2년 이상 무주택), 이직률 137쪽. 차량 할인은 근속연수에 따라 최대 30%(더드라이브 2026-10-22 https://cp.news.search.daum.net/p/183322327).
+    //   근속·원격근무 이용자(3만6,566명 중 1,840명이라 '출근'으로 둔다)는 2025년 사업보고서. 근거 없던 '주 1~2회 재택'과 연 500만·3,000만원 환산액은 뺐다(2026-12-25).
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 15, usageRate: 88 }, remoteWork: { policy: "office", description: "원격근무 1,840명 (2025년)" } },
     benefits: [
-      { category: "lifestyle", title: "차량 구입 할인", description: "임직원 신차 할인 구매", value: 5000000 },
-      { category: "financial", title: "성과급", description: "노사 합의로 정하는 성과급", value: 30000000 },
+      { category: "lifestyle", title: "차량 구입 할인", description: "근속연수에 따라 최대 30%" },
+      { category: "financial", title: "주택대출", description: "근속 2년 이상 무주택자 연 1%" },
     ],
-    culture: { score: 8.6, keywords: ["고연봉", "성과급", "안정"], pros: ["노사 합의에 따른 높은 성과급", "현대차그룹의 강력한 고용 안정성", "디자인 중심의 브랜드 성장세"], cons: ["거대 조직 특유의 보수성", "노사 관계 이슈"] },
+    culture: { score: 8.6, keywords: ["고연봉", "성과급", "장기근속"], pros: ["노사 합의에 따른 높은 성과급", "국내 자발적 이직률 0.39% (2025년)", "남성 평균 근속 21.1년 (2025년)"], cons: ["성과금은 해마다 노사 합의로 결정", "원격근무 이용자 감소"] },
     lastUpdated: "2026-12-25",
   },
   {
@@ -91,7 +97,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       lead: { base: 105000000, incentive: { target: 40, max: 50, avgAmount: 41000000 } },
       executive: { base: 235000000, incentive: { target: 40, max: 80, avgAmount: 95000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "직무별 재택 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "재택 6,398명·선택근무 9,648명(2025년)" } },
     benefits: [
       { category: "financial", title: "자녀 학자금", description: "대학 등록금 전액 지원", value: 10000000 },
       { category: "lifestyle", title: "차량 할인", description: "현대차그룹 임직원 할인", value: 4000000 },
@@ -113,7 +119,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       lead: { base: 115000000, incentive: { target: 20, max: 45, avgAmount: 38000000 } },
       executive: { base: 210000000, incentive: { target: 35, max: 70, avgAmount: 80000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 84 }, remoteWork: { policy: "hybrid", description: "직무별 유연근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 84 }, remoteWork: { policy: "hybrid", description: "재택 469명·선택근무 1,897명(2025년)" } },
     benefits: [
       { category: "financial", title: "자녀 학자금", description: "대학까지 학자금 지원", value: 9000000 },
       { category: "lifestyle", title: "복지포인트", description: "연간 복지포인트 지급", value: 1500000 },
@@ -142,7 +148,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       lead: { base: 112000000, incentive: { target: 20, max: 40, avgAmount: 32000000 } },
       executive: { base: 200000000, incentive: { target: 35, max: 70, avgAmount: 70000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "연구직 중심 유연근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 18, usageRate: 80 }, remoteWork: { policy: "hybrid", description: "재택 1,124명·선택근무 1,690명(2025년)" } },
     benefits: [
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 8000000 },
       { category: "growth", title: "직무 교육", description: "자율주행 전문 교육 지원", value: 3000000 },
@@ -321,7 +327,7 @@ export const krCompanies_Batch6: CompanyProfile[] = [
       lead: { base: 122000000, incentive: { target: 25, max: 50, avgAmount: 42000000 } },
       executive: { base: 225000000, incentive: { target: 40, max: 80, avgAmount: 95000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "hybrid", description: "연구직 중심 유연근무" } },
+    workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "선택근무 2,897명·재택 36명(2025년)" } },
     benefits: [
       { category: "financial", title: "성과급", description: "방산 수출 호조 기반 성과급", value: 22000000 },
       { category: "family", title: "자녀 학자금", description: "대학까지 학자금 전액 지원", value: 10000000 },
@@ -342,21 +348,28 @@ export const krCompanies_Batch6: CompanyProfile[] = [
     industry: "Aerospace",
     tier: "conglomerate",
     logo: "✈️",
-    description: "대한민국 항공우주산업을 이끄는 유일한 종합 항공기 제조사.",
+    // 국내 유일 완제기 제조업체: 아시아경제 2026-11-22 http://v.daum.net/v/20261122120203053
+    description: "국내 유일 완제기 제조사. 공시 평균 연봉 1억 2,000만원.",
+    // 2026-12-25: 신입 총액을 교육부가 밝힌 '고졸 신입 초봉 약 7,000만원'에 맞췄다(종전 6,200만원) — 파이낸셜뉴스 2026-08-31 http://v.daum.net/v/20260831120223202 · 이데일리 2026-09-01 http://v.daum.net/v/20260901064348951
+    //   3~15년차 총액은 신입과 2025년 사업보고서 사무직 남성 평균(근속 12.2년, 1억2,300만원)을 이은 선 위에 둔다. 종전 리드 1억3,800만원은 근속 19.5년인 생산직 남성 평균 1억2,500만원보다도 높았다.
+    //   기본급과 성과급의 비율은 공개된 자료가 없는 추정이다. 임원 합계 3억2,500만원 = 같은 사업보고서의 미등기임원 1인평균(29명).
     salary: {
-      entry: { base: 53000000, incentive: { target: 12, max: 25, avgAmount: 9000000 } },
-      junior: { base: 65000000, incentive: { target: 12, max: 25, avgAmount: 12000000 } },
-      senior: { base: 85000000, incentive: { target: 12, max: 25, avgAmount: 18000000 } },
-      lead: { base: 110000000, incentive: { target: 18, max: 35, avgAmount: 28000000 } },
-      executive: { base: 195000000, incentive: { target: 30, max: 60, avgAmount: 62000000 } },
+      entry: { base: 61000000, incentive: { target: 12, max: 25, avgAmount: 9000000 } },
+      junior: { base: 70500000, incentive: { target: 12, max: 25, avgAmount: 12000000 } },
+      senior: { base: 84000000, incentive: { target: 12, max: 25, avgAmount: 18000000 } },
+      lead: { base: 103000000, incentive: { target: 18, max: 35, avgAmount: 24000000 } },
+      executive: { base: 195000000, incentive: { target: 60, max: 80, avgAmount: 130000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 88 }, remoteWork: { policy: "office", description: "사천 본사 현장 근무" } },
+    incentiveCard: { sub: "연봉 대비 추정" }, // 회사가 밝힌 상한이나 지급률 보도를 찾지 못했다(2026-12-25)
+    // 복지는 2026 지속가능경영보고서 38·40쪽, 선택근무 인원은 2025년 사업보고서. 근거 없던 '사원 아파트'·'공기업에 준하는 안정성'·연 환산액은 뺐다. 민영화 논란: 한겨레 2026-12-25 http://v.daum.net/v/20261225152204137
+    //   https://kind.krx.co.kr/external/2026/06/29/000556/20260629001128/2026%20KAI%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C.pdf
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 15, usageRate: 88 }, remoteWork: { policy: "office", description: "사천 본사 중심 근무" } },
     benefits: [
-      { category: "family", title: "사택 지원", description: "사천 지역 사원 아파트 제공", value: 10000000 },
-      { category: "financial", title: "자녀 학자금", description: "대학까지 학자금 지원", value: 9000000 },
+      { category: "family", title: "기숙사·주거 지원", description: "1인 1실 기숙사, 주거자금 이자" },
+      { category: "financial", title: "자녀 학자금", description: "유치원부터 대학까지" },
     ],
-    culture: { score: 8.0, keywords: ["항공우주", "공기업성", "안정"], pros: ["국내 유일 완제기 제조사로서의 위상", "공기업에 준하는 높은 고용 안정성", "우수한 워라밸과 정시 퇴근 문화"], cons: ["사천 지역 근무의 정주 한계", "느린 의사결정과 보수적 조직"] },
-    lastUpdated: "2026-09-24",
+    culture: { score: 8.0, keywords: ["항공우주", "방산", "사천"], pros: ["국내 유일 완제기 제조사", "출산장려금 첫째·둘째 1,000만원", "선택근무 4,792명 (2025년)"], cons: ["본사와 공장이 경남 사천", "민영화 논란 (2026년 12월 보도)"] },
+    lastUpdated: "2026-12-25",
   },
   {
     id: "hyundai-rotem",

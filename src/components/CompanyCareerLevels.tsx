@@ -12,6 +12,7 @@
 
 import { formatManwonShort } from "@/lib/manwonFormat";
 import { getPublicPay } from "@/data/publicPay";
+import { josa } from "@/lib/josa";
 import { Fragment } from "react";
 import type { CompanyProfile } from "@/types/company";
 
@@ -28,6 +29,9 @@ export default function CompanyCareerLevels({ company }: Props) {
   // LH·국민연금공단·한국수자원공사·인천국제공항공사·한국가스공사 — 보수규정과 알리오 공시를 그대로 옮긴 표라 '추정치'·'공식 발표 수치가 아님'은
   // 사실이 아니다. 두 안내문 모두 종전보다 짧다(광고 위)
   const officialTable = getPublicPay(company.id) !== null;
+  // 회사가 직급별 평균을 직접 공시한 표(은행연합회 지배구조공시, 하나·신한·국민·우리은행) — '추정치'나 '회사 공식 발표 수치가 아님'은 사실이 아니다.
+  // 아래 두 안내문은 종전 문장보다 짧다(광고 위).
+  const disclosureUrl = company.careerLevels.every((g) => g.sourceUrl) ? company.careerLevels[0].sourceUrl : undefined;
 
   // 산정 기준 괴리 감지 — 상단 요약(신입 영끌: 기본급+평균 인센티브 추정)과
   // 이 표의 신입 단계(보도·공시 초봉 기준)가 모두 10% 넘게 다르면 기준 차이를 명시.
@@ -52,6 +56,9 @@ export default function CompanyCareerLevels({ company }: Props) {
     .flatMap((g) => g.steps)
     .reduce((sum, s) => sum + (s.description?.length ?? 0), 0);
   const labelWrap = notesLength > 1000 ? "whitespace-nowrap" : "break-keep sm:whitespace-nowrap";
+
+  // 현대자동차의 사무·연구직 칸은 회사 지속가능성보고서에 실린 평균이라 '추정치·공식 수치 아님'이 틀린 말이 된다(2026-12-25)
+  const isHyundai = company.id === "hyundai";
 
   return (
     <section className="page-width py-12" aria-labelledby="career-levels-heading">
@@ -89,12 +96,16 @@ export default function CompanyCareerLevels({ company }: Props) {
             영끌(평균)은 base(계약 연봉)에 <strong>PS(초과이익분배금)</strong> 등
             성과급의 최근 3년 지급 평균을 더한 추정치로, 해마다 변동이 큽니다.
           </p>
+        ) : disclosureUrl ? (
+          <p className="text-base text-faint leading-relaxed">
+            {`${josa(company.name.ko, "이/가")} 은행연합회에 공시한 2025년 직급별 평균 보수입니다. 성과급이 들어 있고 계약 연봉은 따로 공시하지 않습니다.`}
+          </p>
         ) : (
           <p className="text-base text-faint leading-relaxed">
             {company.name.ko}의 직급별 세부 연봉표입니다. 직급 체계와 호칭,
             연차별 인상 구조는 회사마다 다르며, 아래 표는 공개 자료·보도값을
             기반으로 정리한 직급별 base(계약 연봉)와 영끌(평균 총보상)
-            추정치입니다.
+            {isHyundai ? " 금액입니다." : " 추정치입니다."}
           </p>
         )}
         {hasBasisGap && (
@@ -293,16 +304,39 @@ export default function CompanyCareerLevels({ company }: Props) {
                 실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.
               </li>
             </ul>
-          ) : (
+          ) : disclosureUrl ? (
             <ul className="space-y-1 list-disc list-inside">
               <li>
-                직급별 연봉은 공개 자료·보도값 기반 <strong>추정치</strong>이며,
-                회사 공식 발표 수치가 아님.
+                직급별 금액은{" "}
+                <a href={disclosureUrl} target="_blank" rel="nofollow noopener noreferrer" className="underline underline-offset-2">
+                  은행연합회 지배구조공시
+                </a>
+                (2025년 연차보고서)의 평균입니다.
               </li>
+              <li>
+                <strong>영끌(평균)</strong>은 성과급을 포함한 1년 보수입니다.
+              </li>
+              <li>
+                실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.
+              </li>
+            </ul>
+          ) : (
+            <ul className="space-y-1 list-disc list-inside">
+              {isHyundai ? (
+                <li>
+                  사무·연구직은 <strong>회사 보고서의 2025년 평균</strong>,
+                  생산직은 2023년 보도값.
+                </li>
+              ) : (
+                <li>
+                  직급별 연봉은 공개 자료·보도값 기반 <strong>추정치</strong>이며,
+                  회사 공식 발표 수치가 아님.
+                </li>
+              )}
               <li>
                 <strong>base(계약 연봉)</strong>는 회사와 체결한 연 단위 기본
                 급여, <strong>영끌(평균)</strong>은 base + 평균 성과급·수당 합산
-                추정치.
+                {isHyundai ? " 금액." : " 추정치."}
               </li>
               <li>
                 실제 연봉은 직무·고과·성과·연차별 호봉에 따라 차이 가능.

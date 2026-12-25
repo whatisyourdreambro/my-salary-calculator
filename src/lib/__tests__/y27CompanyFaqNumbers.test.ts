@@ -67,8 +67,8 @@ describe("회사 FAQ", () => {
   });
 
   it("공공기관의 신입 답은 알리오 공시 초임이고, 자체 추정이 따로 있으면 무엇인지 적는다", () => {
-    expect([...officialEntryPayById.keys()].filter((id) => !getPublicPay(id)).sort()).toEqual(["kdb"]);
-    expect(officialEntryPayById.size).toBe(PUBLIC_PAY_IDS.length + 1);
+    expect([...officialEntryPayById.keys()].filter((id) => !getPublicPay(id)).sort()).toEqual(["ibk", "kdb"]);
+    expect(officialEntryPayById.size).toBe(PUBLIC_PAY_IDS.length + 2);
     for (const [id, official] of officialEntryPayById) {
       const entry = answer(id, "신입 초봉");
       expect(entry, id).toContain(`${official.fiscalYear}년 결산 공시 기준 ${label(official.totalWon)}입니다`);

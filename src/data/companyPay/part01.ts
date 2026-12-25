@@ -4,7 +4,12 @@ import type { CompanyPayPart } from "./types";
 export const companyPayPart01: CompanyPayPart = {
   "dl-enc": {
     checkedOn: "2026-12-25",
+    entry: "한국금융신문은 2026년 4월 DL이앤씨 등 주요 상장 건설사의 신입 초봉이 대체로 5,000만~5,800만원이라고 보도했습니다.", // http://v.daum.net/v/20260413050116251
     points: [
+      {
+        title: "부장·차장과 대리·사원 평균",
+        text: "2026 지속가능경영보고서의 2025년 값입니다. 부장·차장은 성과급까지 남 1억2,200만·여 1억500만원, 대리·사원의 기본급은 남 6,700만·여 6,300만원입니다.",
+      },
       {
         title: "사업부문별 2025년 평균 급여",
         text: "남성 기준 토목 1억1,100만원, 플랜트 1억700만원, 주택 9,700만원입니다. 여성은 플랜트 6,700만원, 주택 6,000만원입니다.",
@@ -17,17 +22,13 @@ export const companyPayPart01: CompanyPayPart = {
         title: "신입 채용 공백",
         text: "파이낸셜뉴스는 2026년 9월, 이 회사가 2023년 이후 신입 공채를 하지 않았고 채용 여부를 검토 중이라고 보도했습니다.",
       },
-      {
-        title: "단체협약은 맺지 못했다",
-        text: "노조는 2020년 9월 생겼지만 2026년 12월 3일 보도 때까지 단체협약이 한 번도 체결되지 않았습니다.",
-      },
     ],
     sources: [
       { label: "DART 2025 사업보고서(정정)", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003447" },
       { label: "DART 2026 반기보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003712" },
       { label: "CEO스코어데일리 2026-04-16", url: "https://m.ceoscoredaily.com/page/view/2026041614431692886" },
       { label: "파이낸셜뉴스 2026-09-14", url: "https://www.fnnews.com/news/202609140943447037" },
-      { label: "일요신문 2026-12-03", url: "https://www.ilyo.co.kr/?ac=article_view&entry_id=513903" },
+      { label: "DL이앤씨 2026 지속가능경영보고서", url: "https://www.dlenc.co.kr/sustainability/manage/Report01.do" },
     ],
   },
   "samsung-engineering": {
@@ -88,6 +89,7 @@ export const companyPayPart01: CompanyPayPart = {
   },
   "hyundai-enc": {
     checkedOn: "2026-12-25",
+    entry: "한국금융신문은 2026년 4월 현대건설 등 주요 상장 건설사의 신입 초봉이 대체로 5,000만~5,800만원이라고 보도했습니다.", // http://v.daum.net/v/20260413050116251
     points: [
       {
         title: "2026년 연봉 평균 4.5% 인상",
@@ -102,14 +104,14 @@ export const companyPayPart01: CompanyPayPart = {
         text: "남성 기준 토목 1억3,200만원, 플랜트·뉴에너지 1억2,800만원, 건축 1억1,900만원, 주택 1억1,000만원입니다. 토목 남성은 평균 근속이 18.3년으로 가장 깁니다.",
       },
       {
-        title: "정년 60세와 임금피크제",
-        text: "2014년 노사는 2015년부터 정년을 만 58세에서 60세로 늘리고 임금피크제를 함께 시행하기로 합의했습니다.",
+        title: "책임매니저와 매니저 평균",
+        text: "2026 지속가능경영보고서의 2025년 임금총액은 책임매니저 남 1억2,922만·여 1억766만원, 매니저(계약직 포함) 남 6,317만·여 5,023만원입니다.",
       },
     ],
     sources: [
       { label: "이데일리 2026-04-30", url: "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=05530086645421368" },
       { label: "DART 2025 사업보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001395" },
-      { label: "브라보마이라이프 2014-06-17", url: "https://bravo.etoday.co.kr/view/atc_view/3200" },
+      { label: "현대건설 2026 지속가능경영보고서", url: "https://kind.krx.co.kr/external/2026/07/31/000534/20260729002750/2026_HDEC_Sustainability_Report_K.pdf" },
     ],
   },
   "sk-ecoplant": {

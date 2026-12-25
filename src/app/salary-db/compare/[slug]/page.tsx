@@ -22,7 +22,7 @@ import type {
 import { buildPageMetadata } from "@/lib/seo";
 import { josa, josaParticle } from "@/lib/josa";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
-import { getPublicPay } from "@/data/publicPay";
+import { getPublicPay, publicEntryWon } from "@/data/publicPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { breadcrumbLd, faqLd } from "@/lib/structuredData";
 import JsonLd from "@/components/JsonLd";
@@ -137,6 +137,15 @@ function officialBonus(c: CompanyProfile): string | null {
   return pay && formatManwonKorean(Math.round(pay.years[0][3] / 10));
 }
 
+/** 표의 성과급 칸 — 공공기관은 '1인 평균 1,056만원', 상대 회사는 '타깃 10%·최대 20%'. 공공기관이 없는 짝은 종전 글자 그대로 */
+function bonusCell(c: CompanyProfile, other: CompanyProfile): string {
+  const own = officialBonus(c);
+  if (own) return `1인 평균 ${own}`;
+  if (c.incentiveCard?.value) return c.incentiveCard.value;
+  const { target, max } = c.salary.entry.incentive;
+  return officialBonus(other) ? `타깃 ${target}%·최대 ${max}%` : `${target}% / ${max}%`;
+}
+
 /** 앞이나 뒤가 급여 공시를 옮긴 공공기관인 짝의 '인센티브 구조' 뒤 문장 — 그 기관은 공시된 1인 평균 성과상여금, 상대 회사는 종전 식 그대로 */
 function officialBonusText(a: CompanyProfile, b: CompanyProfile): string {
   const target = (c: CompanyProfile) => `${c.salary.entry.incentive.target}%·${incentiveMaxText(c)}`;
@@ -147,6 +156,15 @@ function officialBonusText(a: CompanyProfile, b: CompanyProfile): string {
     ? `성과급이 2025년 1인 평균 ${officialBonus(b)}입니다.`
     : `${b.incentiveBasis ?? "인센티브 타깃"} ${target(b)}${b.incentiveCard?.value ? "으로 봅니다." : " 수준으로 봅니다."}`;
   return `${first} ${josa(b.name.ko, "은/는")} ${second}`;
+}
+
+/** 공공기관이 낀 짝 — 표의 '신입'은 성과급까지 받는 2년차 추정이라, 회사 쪽 제목에 있는 첫해 초임(알리오 공시)을 함께 적는다('한국철도공사 3,917만원'). 없으면 빈 문자열 */
+function officialEntryPairs(a: CompanyProfile, b: CompanyProfile): string {
+  const parts = [a, b].flatMap((c) => {
+    const won = publicEntryWon(c.id);
+    return won ? [`${c.name.ko} ${formatManwonKorean(Math.round(won / 10_000))}`] : [];
+  });
+  return parts.join(", ");
 }
 
 /** 두 회사의 인센티브 구조 비교 한 줄. */
@@ -396,6 +414,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
     (aCum15 && bCum15)
   );
 
+  const officialEntries = officialEntryPairs(a, b);
   // 2026-12-25: 위 표·본문과 같은 값을 다시 묻던 다섯 문항(인센티브·재택·문화·업종 평균·전국 순위)을 뺐다.
   const faqItems = [
     {
@@ -407,7 +426,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
         aEntry,
         b.name.ko,
         bEntry
-      )}.`,
+      )}.${officialEntries && ` 알리오에 공시된 첫해 초임은 ${officialEntries}입니다.`}`,
     },
     {
       question: `${josa(a.name.ko, "과/와")} ${b.name.ko} 시니어 연봉은 어디가 높나요?`,
@@ -537,7 +556,10 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             })}
           </div>
           <p className="mt-3 text-xs text-faint-blue">
-            ※ 영끌 연봉 = 기본급 + 평균 인센티브. 자체 추정치이며 부서·성과에 따라 다를 수 있습니다.
+            {/* 공공기관 짝의 문구는 52쪽 모두 320~1442px 전 폭에서 종전 문장보다 줄이 늘지 않는다(실측, 2026-12-25) — 길게 쓰면 GuideMidAd 가 16px 내려간다 */}
+            {officialEntries
+              ? `※ 성과급 포함 추정치. 알리오 공시 초임: ${officialEntries}`
+              : "※ 영끌 연봉 = 기본급 + 평균 인센티브. 자체 추정치이며 부서·성과에 따라 다를 수 있습니다."}
           </p>
         </section>
 
@@ -700,13 +722,13 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             </div>
             <div role="row" className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">
               <div role="rowheader" className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
-                인센티브 타깃·최대
+                {officialBonus(a) || officialBonus(b) ? "성과급 수준" : "인센티브 타깃·최대"}
               </div>
               <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
-                {officialBonus(a) ?? a.incentiveCard?.value ?? `${a.salary.entry.incentive.target}% / ${a.salary.entry.incentive.max}%`}
+                {bonusCell(a, b)}
               </div>
               <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
-                {officialBonus(b) ?? b.incentiveCard?.value ?? `${b.salary.entry.incentive.target}% / ${b.salary.entry.incentive.max}%`}
+                {bonusCell(b, a)}
               </div>
             </div>
             <div role="row" className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">

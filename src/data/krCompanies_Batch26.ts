@@ -203,7 +203,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 48 },
       vacation: { days: 18, usageRate: 72 },
-      remoteWork: { policy: "hybrid", description: "합정 사옥 기반, 부서별 재택 일부" },
+      remoteWork: { policy: "office", description: "합정 사옥, 시차출퇴근 303명·재택 32명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "음원·굿즈 혜택", description: "임직원 음원·공연 우대", value: 350000 },
@@ -233,7 +233,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
       vacation: { days: 18, usageRate: 75 },
-      remoteWork: { policy: "hybrid", description: "강동 사옥 기반" },
+      remoteWork: { policy: "office", description: "강동 사옥, 선택근무 487명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "음원·공연 혜택", description: "임직원 음원·콘서트 혜택", value: 350000 },
@@ -603,7 +603,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
       vacation: { days: 16, usageRate: 72 },
-      remoteWork: { policy: "hybrid", description: "잠원 본사 일부 재택, 현장 출근" },
+      remoteWork: { policy: "office", description: "잠원 본사, 시차출퇴근 263명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "롯데그룹 할인", description: "롯데백화점·마트·시네마 임직원 할인", value: 1200000 },

@@ -72,18 +72,19 @@ describe("salary-db/@below 가 그리는 것", () => {
     renderToStaticMarkup(createElement("div", null, await page({ params: Promise.resolve(params) })));
   const modules = (markup: string) => [...markup.matchAll(/data-msy-module="([^"]+)"/g)].map((match) => match[1]);
 
-  it("회사 쪽은 직업 링크와 비교·성과급 블록, 그 회사 이름으로", async () => {
-    expect(modules(await html(CompanyBelow, { id: "samsung-electronics" }))).toEqual(["job-related", "company-after-ads"]);
+  it("회사 쪽은 육아휴직·유연근무 현황, 직업 링크, 비교·성과급 블록, 그 회사 이름으로", async () => {
+    expect(modules(await html(CompanyBelow, { id: "samsung-electronics" }))).toEqual(["company-welfare", "job-related", "company-after-ads"]);
+    expect(modules(await html(CompanyBelow, { id: "kb-bank" }))).toEqual(["company-welfare", "job-related", "company-pay-extra", "company-after-ads"]);
     expect(await html(CompanyBelow, { id: "naver" })).toContain('href="/calc/naver-bonus"');
     for (const { id } of companyRepository.getAll()) expect(modules(await html(CompanyBelow, { id })), id).toContain("company-after-ads");
   }, 20_000);
 
-  it("상장사 쪽은 직업 링크만, 비교 쪽은 비교 블록과 확인한 급여만", async () => {
+  it("상장사 쪽은 육아휴직·유연근무 현황과 직업 링크만, 비교 쪽은 비교 블록과 확인한 급여만", async () => {
     let withJobs = 0;
     for (const { stockCode } of listedCohort) {
       const found = modules(await html(ListedBelow, { stockCode }));
-      if (found.length) withJobs += 1;
-      expect(found.filter((name) => name !== "job-related"), stockCode).toEqual([]);
+      if (found.includes("job-related")) withJobs += 1;
+      expect(found.filter((name) => !["job-related", "company-welfare"].includes(name)), stockCode).toEqual([]);
     }
     expect(withJobs).toBeGreaterThan(100);
     for (const { slug } of getComparePairs()) {

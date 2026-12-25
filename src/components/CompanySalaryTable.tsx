@@ -115,7 +115,7 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
           {publicPay
             ? "신입·임원은 알리오 공시 금액, 3~15년차는 공시 초임과 평균을 이은 추정입니다."
             : officialEntry
-            ? `신입은 알리오 공시 초임(${officialEntry.fiscalYear}년 결산, 경영평가 성과급 제외), 나머지는 추정치입니다.`
+            ? `신입은 알리오 공시 초임(${officialEntry.fiscalYear}년 결산, ${officialEntry.bonusCoversAppraisal ? "성과상여금 포함" : "경영평가 성과급 제외"}), 나머지는 추정치입니다.`
             : "신입부터 임원까지 직급별 추정 연봉, 세금 공제 후 실수령액, 월 실수령까지 한눈에 비교하세요."}
         </p>
       </div>

@@ -391,7 +391,7 @@ export const krCompanies_Batch28: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 18, usageRate: 82 },
-      remoteWork: { policy: "hybrid", description: "사무직 주 1일 재택" },
+      remoteWork: { policy: "office", description: "선택근무 513명·재택 5명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "자사 식품 지급", description: "두부·건강식품 임직원 정기 제공", value: 400000 },
@@ -514,7 +514,7 @@ export const krCompanies_Batch28: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 18, usageRate: 81 },
-      remoteWork: { policy: "hybrid", description: "사무직 주 1일 재택" },
+      remoteWork: { policy: "office", description: "시차출퇴근 93명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "자사 유제품 지급", description: "우유·분유 등 임직원 정기 제공", value: 350000 },

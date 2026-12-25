@@ -306,7 +306,7 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
           </p>
           {/* 인용 복사 — R2 B4 (운영자 승인 2026-08-31): 데이터 변수 기반 빌드타임 생성 */}
           <CitationCopyButton
-            quote={`${DART_RANKING_YEAR} 사업연도 DART 공시 기준 ${r.industryKo} 공시기업 ${r.companyCount}곳의 평균연봉은 직원 수 가중 평균 ${formatManwonKorean(r.weightedAvgManwon)}, 중위 ${formatManwonKorean(r.medianManwon)}이며, 1위는 ${top1.nameKo}(${formatManwonKorean(top1.avgSalaryManwon)})다.`}
+            quote={`${DART_RANKING_YEAR} 사업연도 DART 공시 ${r.industryKo} 기업 ${r.companyCount}곳의 평균연봉은 직원 수 가중 평균 ${formatManwonKorean(r.weightedAvgManwon)}, 중위 ${formatManwonKorean(r.medianManwon)}이며, 1위는 ${top1.nameKo}(${formatManwonKorean(top1.avgSalaryManwon)})다.`}
             path={path}
             quoteId={`industry-${r.industryId}`}
             sourceLabel="공시기업 공시 연봉 DB"

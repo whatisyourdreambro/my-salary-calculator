@@ -28,7 +28,7 @@ const FACTS: [string, string, string][] = [
   ["lotte-chemical", "기초소재·첨단소재", "Greater Tomorrow"],
   ["hitejinro", "참이슬의 높은", "테라의 압도적"],
   ["coway", "환경가전 렌탈 1위", "Best Life"],
-  ["kb-bank", "평생 금융 파트너", "리브 넥스트"],
+  ["kb-bank", "2025년 평균 연봉 1억 2,300만원", "리브 넥스트"],
   ["shinhan-card", "업계 1위 카드사", "신한플레이"],
   ["samsung-securities", "자산관리에 강한 증권사", "자산관리 1위"],
   ["kyobo-life", "고객 보장 중심", "사람이 미래다"],

@@ -49,7 +49,8 @@ import {
 import { CITATION_POLICY_URL } from "@/lib/citationPolicy";
 // Dataset temporalCoverage·variableMeasured (2026-11-15 SEASONC — JSON-LD 만, 화면 불변)
 import { companyDatasetCoverage, companyDatasetVariables } from "@/lib/companyDatasetMeta";
-import { getPublicPay, publicPayCards } from "@/data/publicPay";
+import { getPublicPay, publicEntryWon, publicPayCards } from "@/data/publicPay";
+import { nearestStaticSalaryAmount } from "@/lib/salaryRedirect";
 
 export const dynamic = "force-static";
 
@@ -113,6 +114,7 @@ export default async function CompanyDetailPage({
  // dartStats 의 10% 게이트와 별개로 항상 전달 — 게이트로 걸러진 회사일수록 병기가 필요하다.
  const dartSalaryManwon = dartCompanyStatsById.get(company.id)?.dartSalaryManwon ?? null;
  const publicPay = getPublicPay(company.id);
+ const officialEntryWon = publicEntryWon(company.id);
 
  return (
  <>
@@ -160,6 +162,7 @@ export default async function CompanyDetailPage({
  company={company}
  summary={company.id === "samsung-electronics" ? <SamsungCompanySummary company={company} dartSalaryManwon={dartSalaryManwon} /> : undefined}
  publicCards={publicPay ? publicPayCards(publicPay) : undefined}
+ publicEntry={publicPay && officialEntryWon ? { base: officialEntryWon - publicPay.entryBonus * 1000, total: officialEntryWon } : undefined}
  />
 
  {/* 회사 상단 광고 K1 — 신규 유닛 머니샐러리_회사상단(2026-09-27 운영자 승인·발급, docs/ad-experiments.md 실험 #3).
@@ -259,7 +262,9 @@ export default async function CompanyDetailPage({
  <CompanyBonusCalculatorLink
    companyId={company.id}
    entryTotalWon={
-     company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0)
+     officialEntryWon
+       ? nearestStaticSalaryAmount(officialEntryWon)
+       : company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0)
    }
  />
 

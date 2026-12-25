@@ -4,14 +4,13 @@
 // '2. 신입사원 초임' 표 원문 값(천원 단위 그대로 원으로). 추정 금지 — 공시 원문 값만 적는다.
 //
 // 쓰는 곳(COMPANY-05): 직급별 연봉표(CompanySalaryTable) 신입 행과 회사 연봉 FAQ 의 신입 금액.
-// 회사 <title>·meta·요약 카드(신입 총보상 추정)·순위·비교는 salary.entry 자체 추정 그대로 둔다
-// (회사 제목 불변 원칙 — 제목은 2027년 2월 결정 묶음에서 정한다).
-// 대상: 같은 레코드의 추정 신입(기본급+평균 인센티브)이 이 초임보다 23~53% 높던 9곳과, 본문에 초임을 적은 근로복지공단(13%).
+// 산업은행·기업은행의 <title>·meta·요약 카드(신입 총보상 추정)와 모든 회사의 순위·비교는 salary.entry 자체 추정 그대로 둔다.
+// publicPay.ts 에 급여 공시 전체를 옮긴 39곳은 제목·설명·요약 카드의 신입 금액도 이 초임을 쓴다(2026-12-25).
+// 처음 대상: 같은 레코드의 추정 신입(기본급+평균 인센티브)이 이 초임보다 23~53% 높던 9곳과, 본문에 초임을 적은 근로복지공단(13%)·기업은행(3%).
 //
 // 원문 확인: 2026-10-06 각 기관 itemReportTerm.do?apbaId=…&reportFormRootNo=2060 의 2026년 1분기 공시
-// (기준일 2025-12-31) doc.html 표를 직접 읽었다(산업은행·국민건강보험공단은 2026-12-25). 회사 레코드 disclosed.note·careerLevels 나
+// (기준일 2025-12-31) doc.html 표를 직접 읽었다(산업은행·국민건강보험공단·기업은행은 2026-12-25). 회사 레코드 disclosed.note·careerLevels 나
 // companyPay 사실에 적힌 초임 값과 같다.
-// publicPay.ts 에 급여 공시 전체를 옮긴 곳은 제목과 요약의 신입 금액도 이 초임을 쓴다(2026-12-25).
 // 갱신: 매년 4월 알리오 결산 공시 뒤 — 표의 '2025년 결산'·'2026년 예산' 열이 한 해씩 밀린다.
 // ⚠️ 회사 데이터·DART 배열을 여기서 import 하지 않는다(타입만) — sitemap·RSS·메타 경로에도 실릴 수 있다.
 
@@ -34,6 +33,8 @@ export interface OfficialEntryPay {
   /** 다음 연도 예산 기준 초임 합계(원)와 그 연도 */
   budgetYear: string;
   budgetWon: number;
+  /** 국책은행 세 곳과 한국투자공사 — '경영평가 성과급' 칸을 해마다 비우고 성과급을 모두 '성과상여금' 칸에 적는다. '경영평가 성과급 제외'라고 쓰지 않는다 */
+  bonusCoversAppraisal?: boolean;
 }
 
 const entry = (
@@ -62,7 +63,9 @@ export const officialEntryPayById: ReadonlyMap<string, OfficialEntryPay> = new M
   // 한국도로공사: 기본급 35,868 + 고정수당 358 + 실적수당 145 + 급여성 복리후생비 16 + 성과상여금 5,982 = 42,369천원, 경영평가 성과급 없음
   ["korea-highway", entry("C0183", "2026-04-08", 42_369_000, 35_868_000, 5_982_000, 43_850_000)],
   // 한국산업은행: 기본급 30,451 + 고정수당 6,259 + 실적수당 1,294 + 급여성 복리후생비 600 + 성과상여금 16,219 + 기타 5 = 54,828천원, 경영평가 성과급 칸은 '-'
-  ["kdb", entry("C0210", "2026-04-13", 54_828_000, 30_451_000, 16_219_000, 56_745_000)],
+  ["kdb", { ...entry("C0210", "2026-04-13", 54_828_000, 30_451_000, 16_219_000, 56_745_000), bonusCoversAppraisal: true }],
+  // 기업은행: 기본급 31,722 + 고정수당 15,861 + 실적수당 4,916 + 급여성 복리후생비 402 + 성과상여금 5,291 + 기타 10 = 58,202천원, 경영평가 성과급 칸은 '-'
+  ["ibk", { ...entry("C0127", "2026-04-09", 58_202_000, 31_722_000, 5_291_000, 60_224_000), bonusCoversAppraisal: true }],
   // 국민건강보험공단: 기본급 29,928 + 고정수당 9,083 + 실적수당 3,648 + 급여성 복리후생비 550 = 43,209천원, 성과급 없음
   ["nhis", entry("C0026", "2026-04-14", 43_209_000, 29_928_000, 0, 44_451_000)],
   // 근로복지공단(2026-12-25 원문 확인): 기본급 26,200 + 고정수당 6,712 + 실적수당 3,176 + 급여성 복리후생비 550 = 36,638천원, 성과급 없음
@@ -70,7 +73,8 @@ export const officialEntryPayById: ReadonlyMap<string, OfficialEntryPay> = new M
   // 급여 공시 전체를 옮긴 39곳(publicPay.ts, 2026-12-25) — 같은 표에서 온 초임이라 여기 다시 적지 않는다. 위에 이미 있는 곳과는 값이 같다(시험이 견준다)
   ...PUBLIC_PAY_IDS.map((id): [string, OfficialEntryPay] => {
     const pay = getPublicPay(id)!;
-    return [id, entry(pay.apbaId, pay.submittedOn, pay.years[0][1] * 1000, pay.entryBase * 1000, pay.entryBonus * 1000, pay.entryBudget * 1000)];
+    const row = entry(pay.apbaId, pay.submittedOn, pay.years[0][1] * 1000, pay.entryBase * 1000, pay.entryBonus * 1000, pay.entryBudget * 1000);
+    return [id, id === "exim-bank" || id === "kic" ? { ...row, bonusCoversAppraisal: true } : row];
   }),
 ]);
 

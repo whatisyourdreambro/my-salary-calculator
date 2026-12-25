@@ -188,7 +188,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 45 },
       vacation: { days: 18, usageRate: 80 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "R&D·기획 직군 재택 가능" },
+      remoteWork: { policy: "office", description: "선택근무 140명·재택 46명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },
@@ -285,7 +285,7 @@ export const krCompanies_Batch21: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 18, usageRate: 82 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "데이터·IT 직군 재택 적극 활용" },
+      remoteWork: { policy: "office", description: "시차출퇴근 16명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "연 120만원", value: 1200000 },

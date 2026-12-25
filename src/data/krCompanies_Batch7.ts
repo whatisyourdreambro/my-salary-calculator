@@ -7,16 +7,18 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     disclosed: {
       avgSalaryManwon: 12300,
       fiscalYear: "2025",
-      avgTenureYears: 15.5,
-      source: "이데일리 2026-03-19 — 2025년 사업보고서 공시 인용 (근속 15년6개월)",
-      sourceUrl: "https://v.daum.net/v/20260319111404479",
+      // 합계 행 근속은 15.6(년)이다. 종전 15.5년은 보도가 이 숫자를 '15년 6개월'로 읽은 값이었다.
+      avgTenureYears: 15.6,
+      source: "DART 2025 사업보고서 직원 현황 합계(근속 15.6년)",
+      sourceUrl: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260316000962",
       note: "4대 은행(신한·KB국민·하나 1억2,300만, 우리 1억2,200만원) 중 동률 최고 수준.",
     },
     name: { ko: "하나은행", en: "Hana Bank" },
     industry: "Banking",
     tier: "conglomerate",
     logo: "🏦",
-    description: "함께 성장하며 행복을 나누는 금융. 손님의 기쁨, 그 하나를 위해.",
+    // 상반기 = 1~6월 여섯 달 합계 7,100만원(2026년 반기보고서 직원 현황 합계, rcpNo=20260814003723)
+    description: "2025년 평균 연봉 1억 2,300만원, 2026년은 6월까지 7,100만원(공시).",
     // 2026-12-25: 11~15년차 1억6,500만원이 같은 쪽에 있는 책임자 평균 1억4,500만원(2025년, 성과급 포함)보다 높아 그 평균으로 맞췄다.
     //   은행연합회 지배구조공시 2026-04-14 https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6151 — 관리자 2억400만 · 책임자 1억4,500만 · 사원 8,900만원.
     // 3~5년차 8,600만원은 사원 평균, 6~10년차 1억2,000만원은 사원과 책임자 평균의 가운데(1억1,700만원)와 가까워 총액을 그대로 둔다.
@@ -25,66 +27,41 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     //   (은행연합회 2025년 하나은행 경영현황 보고서 26쪽 https://www.kfb.or.kr/publicdata/business_open_report.php). 정기상여는 개인별 책정연봉에 들어 있어 기본급에 둔다.
     //   책임자급이면 약 1,550만원이다. 3~5년차는 신입(1,300만원)보다 작지 않게 두었다. 2026년 지급분도 280%+현금 200만원으로 2025년과 같다.
     //   https://www.hankyung.com/article/2025011332541 · https://www.hankyung.com/article/2026020164191
+    // 최대 비율 = 2022년분 350%(연합뉴스 2024-01-28 https://v.daum.net/v/20240128060116983)를 위 평균(280%+200만원)에 비례로 대 본 값 — 신입은 기본급의 25%다. 종전 45%는 근거가 없었다.
+    // 임원 합계 4억1,500만원 = 2025년 사업보고서 미등기임원 1인평균(27명, rcpNo=20260316000962). 기본급은 추정, 나머지를 성과급 칸에 둔다.
+    incentiveCard: { sub: "연봉 대비 추정" },
     salary: {
-      entry: { base: 54000000, incentive: { target: 20, max: 45, avgAmount: 13000000 } },
-      junior: { base: 73000000, incentive: { target: 20, max: 45, avgAmount: 13000000 } },
-      senior: { base: 107000000, incentive: { target: 20, max: 45, avgAmount: 13000000 } },
-      lead: { base: 129500000, incentive: { target: 25, max: 50, avgAmount: 15500000 } },
-      executive: { base: 230000000, incentive: { target: 40, max: 90, avgAmount: 100000000 } },
+      entry: { base: 54000000, incentive: { target: 24, max: 25, avgAmount: 13000000 } },
+      junior: { base: 73000000, incentive: { target: 18, max: 19, avgAmount: 13000000 } },
+      senior: { base: 107000000, incentive: { target: 12, max: 13, avgAmount: 13000000 } },
+      lead: { base: 129500000, incentive: { target: 12, max: 13, avgAmount: 15500000 } },
+      executive: { base: 230000000, incentive: { target: 80, max: 80, avgAmount: 185000000 } },
     },
-    // 직급별 연봉 — 보수체계 연차보고서 공시(뉴스1 2026-03)·금감원 국감자료(이데일리 2023-10)·
-    // KPI뉴스 2023-08(신입 초봉)·뉴스투데이 2020-08(대리, 참고용) 기반. 추정 창작 금지.
+    // 직급별 평균 — 은행연합회 지배구조공시 2026-04-14(2025년 확정분). 공시가 '전체' 평균을 따로 적으므로 남녀 값의 중간값을 쓰지 않는다.
+    //   종전 표는 2024년 값에 2020·2022·2023년 보도를 섞었고, 계약직이 든 평균이라고 적었으나 공시는 계약직(평균 6,500만원)을 따로 센다.
+    // 신입 초봉은 은행이 공시하지 않는다 — 주요 시중은행 6,500만~7,000만원(머니투데이 2026-05-05 https://v.daum.net/v/20260505152332802).
     careerLevels: [
       {
-        group: "행원 → 책임자 → 관리자 (공시·보도 기준)",
+        group: "사원 → 책임자 → 관리자 (2025년 공시 기준)",
+        sourceUrl: "https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6151",
         promotionNote:
-          "직급 사다리는 행원(계장·대리) → 책임자(과장·차장) → 관리자(부장·지점장) 순. 행원·책임자·관리자급 수치는 보수체계 연차보고서 공시 기반 평균 총급여(2024년)로, 계약 연봉이 아닌 성과급 포함 총액이며 계약직 포함 집계라 정규 행원 실제값과 차이가 있을 수 있음.",
+          "무기·기간제 계약직(평균 6,500만원)은 따로 집계합니다. 신입 초봉은 공시하지 않습니다. 주요 시중은행의 신입 첫해 보수는 성과급과 복지성 급여를 더해 6,500만~7,000만원 안팎으로 2026년 5월 보도됐습니다.",
         steps: [
-          {
-            label: "신입 행원 (초봉)",
-            description:
-              "1년차. 대졸 신입 기본연봉 4,520만원(KPI뉴스 2023-08, 금감원·채용플랫폼 집계). 기본급 기준으론 5대 은행 중 낮게 집계되나 성과급 포함 시 5,000만원대로 보도됨",
-            baseManwon: 4520,
-          },
-          {
-            label: "대리 (행원급)",
-            description:
-              "4~7년차. 총연봉 6,024만원 — 뉴스투데이 2020-08 보도값(크레딧잡·금감원 기반)으로 시점이 오래돼 참고용. 같은 기사에서 부장 1억552만원",
-            totalManwon: 6024,
-          },
-          {
-            label: "행원급 평균 (계장·대리)",
-            description:
-              "1~8년차 안팎. 2024년 기준 남 9,400·여 8,500만원(표기값은 중간값) — 보수체계 연차보고서 공시, 뉴스1 2026-03 보도",
-            totalManwon: 8950,
-          },
-          {
-            label: "책임자급 (과장·차장)",
-            description:
-              "8~15년차 안팎. 2024년 기준 남 1억4,100·여 1억4,200만원(표기값은 중간값) — 보수체계 연차보고서 공시, 뉴스1 2026-03 보도",
-            totalManwon: 14150,
-          },
-          {
-            label: "관리자급 (부장·지점장 등)",
-            description:
-              "20년차 이상. 2024년 기준 남녀 동일 1억9,900만원 — 보수체계 연차보고서 공시, 뉴스1 2026-03 보도",
-            totalManwon: 19900,
-          },
-          {
-            label: "지점장급 (상위 10% 평균)",
-            description:
-              "지점장·본부 부서장. 2022년 기준 상위 10% 평균 2억884만원 — 금감원 국정감사 제출자료, 이데일리·비즈니스포스트 2023-10 보도. 전체 평균연봉은 1억1,935만원(동일 자료)",
-            totalManwon: 20884,
-          },
+          { label: "사원 (행원·계장·대리)", description: "4,315명. 남 9,400만원, 여 8,800만원", totalManwon: 8900 },
+          { label: "책임자 (과장·차장)", description: "4,624명. 남 1억4,300만원, 여 1억4,600만원", totalManwon: 14500 },
+          { label: "관리자 (부장·지점장 등)", description: "1,432명. 남 2억400만원, 여 2억500만원", totalManwon: 20400 },
         ],
       },
     ],
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 80 }, remoteWork: { policy: "office", description: "영업점 중심 근무, 본부 일부 유연근무" } },
+    // 근무지: 하나은행은 일부 부서가 인천 청라로 옮겼다(뉴스저널리즘 2026-12-23 https://www.ngetnews.com/news/articleView.html?idxno=557336)
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 15, usageRate: 80 }, remoteWork: { policy: "office", description: "영업점 중심, 본부 일부 부서는 인천 청라" } },
+    // 복지: 우리사주 지원금(아시아투데이 2026-01-18 https://www.asiatoday.co.kr/kn/view.php?key=20260116010008065), 출산 경조금(연합뉴스 2025-01-13
+    //   https://v.daum.net/v/20250113060306929), 결혼 경조금(연합뉴스 2026-02-01). '학자금 전액 지원'과 항목별 금액은 근거가 없어 뺐다.
     benefits: [
-      { category: "financial", title: "우리사주 / 성과급", description: "사상 최대 실적 기반 고액 성과급", value: 13000000 },
-      { category: "family", title: "자녀 학자금", description: "중·고·대학 학자금 전액 지원", value: 12000000 },
+      { category: "financial", title: "우리사주 취득 지원금", description: "연 최대 120만원(2026년 신설)" },
+      { category: "family", title: "출산·결혼 경조금", description: "첫째 500만원~넷째 2,000만원, 결혼 200만원" },
     ],
-    culture: { score: 8.3, keywords: ["안정", "성과급", "보수적"], pros: ["은행권의 높은 연봉과 성과급", "높은 고용 안정성", "탄탄한 복지 제도"], cons: ["영업점 실적 압박과 KPI", "보수적이고 위계적인 조직 문화"] },
+    culture: { score: 8.3, keywords: ["안정", "성과급", "보수적"], pros: ["직원 평균 보수 5대 은행 1위(2025년)", "높은 고용 안정성", "자녀 학자금·의료비 지원"], cons: ["영업점 실적 압박과 KPI", "보수적이고 위계적인 조직 문화"] },
     lastUpdated: "2026-12-25",
   },
   {
@@ -92,9 +69,10 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     disclosed: {
       avgSalaryManwon: 9426,
       fiscalYear: "2025",
-      avgTenureYears: 16.3,
+      // 근속은 이 평균과 같은 전 직원 기준(DART 2025 사업보고서 합계 15년 6개월). 종전 16.3년은 알리오의 일반정규직만의 값이라 위 금액과 범위가 달랐다.
+      avgTenureYears: 15.5,
       source:
-        "토요경제 2026-06-02 — 은행연합회 경영현황공개보고서 기준 2025년 임직원 1인당 근로소득 9,426만원(전년 8,897만원). 근속 16.3년은 머니투데이 2026-05-05 보도 기준",
+        "토요경제 2026-06-02 — 은행연합회 경영현황공개보고서 기준 2025년 임직원 1인당 근로소득 9,426만원(전년 8,897만원). 근속 15.5년은 2025년 사업보고서 기준",
       sourceUrl: "http://sateconomy.co.kr/news/view/1065575366612263",
       note: "은행연합회 경영현황 공개보고서의 임직원 1인당 근로소득(무기계약직·임원 포함). 알리오에 공시된 일반정규직만의 2025년 평균은 1억1,544만원.",
     },
@@ -102,27 +80,37 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     industry: "Banking",
     tier: "conglomerate",
     logo: "🏛️",
-    description: "기업과 함께 성장하는 국책은행. 참 좋은 은행.",
+    description: "국책은행. 공시 신입 초임 5,820만원(2025년 결산), 6,022만원(2026년 예산).",
     // 2026-12-25: 11~15년차 1억4,700만원이 공시된 책임자(4급~팀장) 평균 1억1,700만원(2025년, 성과급 포함)보다 높아 그 평균으로 맞췄다. 다른 은행의 11~15년차와 같은 기준이다.
     //   은행연합회 지배구조공시 2026-03-03 https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6008 — 관리자 1억7,400만 · 책임자 1억1,700만 · 행원 등 6,900만원.
     // 3~5년차와 6~10년차는 추정이다. 공시 초임 5,820만원과 일반정규직 평균 1억1,544만원(근속 16.3년)을 직선으로 이으면 4년 6,790만, 8년 8,340만원이다.
     //   행원 등 평균에는 무기계약직이 섞여 있어 6~10년차의 근거로 쓰지 않았다. 알리오 2025년 결산(2026-04-09 제출) https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0127&reportFormRootNo=2060
     // 인센티브 = 책임자는 성과보수 비중 15.5%(2024) · 14.0%(2025)의 평균(은행연합회 지배구조공시 2026-02-26 idx=5982), 6~10년차는 알리오 성과상여금 비중(초임 9%, 평균 15%)을
     //   연차로 이은 값. 3~5년차는 신입보다 작지 않게 두었다.
-    // 신입은 공시 초임과 약 6% 차이(2026년 예산 6,022만원과는 3%)라 그대로 둔다.
+    // 신입(1~2년차) 6,000만원은 알리오 공시 초임(2025년 결산 5,820만 · 2026년 예산 6,022만원)에 맞췄다. 종전 6,200만원은 두 값보다 높아 비교 쪽에서 기업은행 초봉이
+    //   우리은행보다 높다고 나갔다 — 보도는 시중은행과 첫해부터 1,000만원 가까이 벌어진다고 전한다(머니투데이 2026-05-05 https://v.daum.net/v/20260505152332802).
+    //   직급별 연봉표의 신입 행은 공시 초임 그대로다(publicEntryPay).
+    // 신입·3~5년차 성과급은 알리오 성과상여금 비중(초임 9%, 4년차 약 10%)에 맞췄다. 종전 1,000만원은 공시 초임의 성과상여금 529만원의 두 배였다.
+    // 최대 10% — 업적성과급은 S등급이라도 월 기본급의 200%다(은행연합회 2025년 경영현황 보고서 30쪽). 신입은 기본급 3,172만원의 6분의 1인 529만원이고 나머지 보수의 10%다.
+    // 임원 합계 2억9,100만원 = 2025년 사업보고서 미등기임원 1인평균(15명, rcpNo=20260318000761). 기본급은 추정, 나머지를 성과급 칸에 둔다.
+    incentiveCard: { sub: "S등급 지급 기준" },
     salary: {
-      entry: { base: 52000000, incentive: { target: 15, max: 35, avgAmount: 10000000 } },
-      junior: { base: 58000000, incentive: { target: 15, max: 35, avgAmount: 10000000 } },
-      senior: { base: 73000000, incentive: { target: 15, max: 35, avgAmount: 10500000 } },
-      lead: { base: 100000000, incentive: { target: 20, max: 40, avgAmount: 17000000 } },
-      executive: { base: 200000000, incentive: { target: 30, max: 60, avgAmount: 70000000 } },
+      entry: { base: 54500000, incentive: { target: 10, max: 10, avgAmount: 5500000 } },
+      junior: { base: 61000000, incentive: { target: 11, max: 14, avgAmount: 7000000 } },
+      senior: { base: 73000000, incentive: { target: 14, max: 17, avgAmount: 10500000 } },
+      lead: { base: 100000000, incentive: { target: 17, max: 21, avgAmount: 17000000 } },
+      executive: { base: 200000000, incentive: { target: 46, max: 46, avgAmount: 91000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "office", description: "영업점 중심 근무, 정시 퇴근 문화 정착" } },
+    // 근무지: 2026-12-23 2차 공공기관 이전 계획에서 서울에 남는 기관으로 정해졌다(연합뉴스 https://www.yna.co.kr/view/AKR20261223061451003).
+    //   '정시 퇴근 문화 정착'은 밀린 시간외수당 830억원을 2026년 5월에 준 사실과 맞지 않아 뺐다(딜사이트 2026-12-22).
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 15, usageRate: 85 }, remoteWork: { policy: "office", description: "영업점 중심 근무, 본점은 지방 이전 대상에서 제외" } },
+    // 복지: 알리오 2025년 결산 복리후생비(기관코드 C0127, 2026-04-13 공시 https://www.alio.go.kr/item/itemReportTerm.do?apbaId=C0127&reportFormRootNo=2080).
+    //   대학 학자금은 지원금이 아니라 갚는 무이자 대출이다(등록금 100%, 학기당 721만1천원까지, 5년 뒤 일시 상환). 종전 '연 1,000만원 지원'은 틀렸다.
     benefits: [
-      { category: "financial", title: "공공기관 안정성", description: "준공무원 수준의 고용 안정", value: 0 },
-      { category: "family", title: "자녀 학자금", description: "대학 학자금까지 지원", value: 10000000 },
+      { category: "family", title: "대학 등록금 무이자 대출", description: "자녀 학기당 최대 721만원, 5년 뒤 상환" },
+      { category: "health", title: "건강검진비·사택", description: "검진비 최대 30만원, 격지 근무자 사택" },
     ],
-    culture: { score: 8.1, keywords: ["국책은행", "안정", "워라밸"], pros: ["국책은행 특유의 안정성", "시중은행 대비 양호한 워라밸", "정년 보장"], cons: ["시중은행 대비 다소 낮은 연봉", "공공기관 특유의 경직된 문화"] },
+    culture: { score: 8.1, keywords: ["국책은행", "안정", "공공기관"], pros: ["국책은행 특유의 안정성", "초임과 성과급 기준을 공시", "본점 서울 잔류"], cons: ["5대 은행 평균의 80% 수준인 연봉", "총인건비 한도에 묶인 임금 인상"] },
     lastUpdated: "2026-12-25",
   },
   {
@@ -131,24 +119,30 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     industry: "Banking",
     tier: "conglomerate",
     logo: "🌾",
-    description: "농업인과 국민 모두의 행복한 금융 파트너.",
+    description: "2025년 직원 평균 연봉 1억 1,692만원, 책임자 평균 1억 5,200만원(공시).",
     // 2026-12-25: 총액은 그대로다. 공시된 책임자 평균 1억5,200만원이 11~15년차 1억5,300만원과, 행원(비정규직 포함) 7,700만원과 책임자 평균의 가운데 1억1,450만원이
     //   6~10년차 1억1,200만원과 맞는다. 은행연합회 지배구조공시 2026-03-06 https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6034 (2025년, 180~181쪽).
     // 인센티브 = 같은 공시의 성과보수 비중: 책임자 9.0%(2024) · 9.2%(2025), 행원 7.1% · 7.3%. 종전 18~23%는 2월과 8월 변동성과급까지 더한 상여 비중(24%)에 가까워
     //   다른 은행(경영성과급만)과 기준이 달랐다. 3~10년차는 신입(1,200만원)보다 작지 않게 두었다.
+    // 최대 비율 = 2022년분 통상임금의 400%+200만원(연합뉴스 2024-01-28 https://v.daum.net/v/20240128060116983)을 최근 두 해 평균(200%+150만원)에 비례로 대 본 값 — 신입은 기본급의 43%다.
+    // 임원 합계 2억2,300만원 = 은행연합회 2025년 경영현황 보고서의 임원 1인당 평균(급여 1억3,965만 + 상여 8,302만원, 20쪽). 이 은행은 사업보고서를 내지 않는다.
+    incentiveCard: { sub: "연봉 대비 추정" },
     salary: {
-      entry: { base: 53000000, incentive: { target: 18, max: 40, avgAmount: 12000000 } },
-      junior: { base: 70000000, incentive: { target: 18, max: 40, avgAmount: 12000000 } },
-      senior: { base: 99500000, incentive: { target: 18, max: 40, avgAmount: 12500000 } },
-      lead: { base: 139000000, incentive: { target: 22, max: 45, avgAmount: 14000000 } },
-      executive: { base: 210000000, incentive: { target: 35, max: 70, avgAmount: 80000000 } },
+      entry: { base: 53000000, incentive: { target: 23, max: 43, avgAmount: 12000000 } },
+      junior: { base: 70000000, incentive: { target: 17, max: 33, avgAmount: 12000000 } },
+      senior: { base: 99500000, incentive: { target: 13, max: 24, avgAmount: 12500000 } },
+      lead: { base: 139000000, incentive: { target: 10, max: 19, avgAmount: 14000000 } },
+      executive: { base: 140000000, incentive: { target: 59, max: 59, avgAmount: 83000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 80 }, remoteWork: { policy: "office", description: "전국 단위 영업점 근무, 순환근무 존재" } },
+    // 근무지: 전북 이전 대상은 농협중앙회이고 농협은행은 빠졌다(2026-12-23 정부 발표, https://v.daum.net/v/20261225000112471)
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 15, usageRate: 80 }, remoteWork: { policy: "office", description: "전국 영업점 근무, 전북 이전 대상에서 제외" } },
+    // 복지: 출산 축하금(서울경제 2025-07-03 https://v.daum.net/v/20250703124432696 · 농협은행 2025-02-19 발표 https://v.daum.net/v/20250219091716240),
+    //   부모 검진·안식 휴가(연합뉴스 2024-01-28 https://v.daum.net/v/20240128060116983). 근거 없던 '연수원·휴양시설 연 200만원'과 성과급 1,500만원은 뺐다.
     benefits: [
-      { category: "financial", title: "성과급 / 복지", description: "안정적 실적 기반 성과급 지급", value: 15000000 },
-      { category: "lifestyle", title: "전국 인프라 / 휴양소", description: "전국 단위 연수원·휴양시설 이용", value: 2000000 },
+      { category: "family", title: "출산 축하금", description: "첫째 500만원, 둘째 800만원, 셋째 1,000만원" },
+      { category: "health", title: "부모 건강검진·안식 휴가", description: "본인 부모도 검진, 장기근속 안식 휴가" },
     ],
-    culture: { score: 8.0, keywords: ["안정", "전국망", "보수적"], pros: ["은행권의 높은 안정성", "전국 단위 탄탄한 영업 기반", "넉넉한 복지와 휴양 인프라"], cons: ["전국 순환근무에 따른 잦은 이동", "보수적이고 위계적인 조직 문화"] },
+    culture: { score: 8.0, keywords: ["안정", "전국망", "보수적"], pros: ["은행권의 높은 안정성", "국내 점포 1,063곳(2025년 말)", "2월·8월 변동성과급"], cons: ["전국 순환근무에 따른 잦은 이동", "보수적이고 위계적인 조직 문화"] },
     lastUpdated: "2026-12-25",
   },
 
@@ -227,7 +221,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       // 임원 합계 4억6,200만원 = 2025년 사업보고서 미등기임원 1인평균(57명, rcpNo=20260331004244). 기본급은 추정, 나머지를 성과급 칸에 둔다
       executive: { base: 250000000, incentive: { target: 45, max: 100, avgAmount: 212000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 80 }, remoteWork: { policy: "office", description: "선택근무제 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 22, usageRate: 80 }, remoteWork: { policy: "office", description: "선택근무 4,899명(2025년)" } },
     // 복지: 삼성 채용 홈페이지 https://www.samsungcareers.com/subsid/detail/E11 안내. 근거 없던 연 환산 금액은 뺐다(2026-12-25)
     benefits: [
       { category: "financial", title: "삼성 성과급 (OPI/TAI)", description: "삼성 그룹 공통 성과인센티브" },
@@ -250,7 +244,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 128000000, incentive: { target: 25, max: 60, avgAmount: 43000000 } },
       executive: { base: 240000000, incentive: { target: 45, max: 100, avgAmount: 110000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "거점오피스 및 재택 병행, 유연근무 정착" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 22, usageRate: 85 }, remoteWork: { policy: "office", description: "선택근무 1,845명(2025년)" } },
     benefits: [
       { category: "financial", title: "삼성 성과급 (OPI/TAI)", description: "삼성 그룹 공통 성과인센티브", value: 18000000 },
       { category: "lifestyle", title: "복지포인트 / 수수료 우대", description: "복지포인트 지급 및 임직원 카드 혜택", value: 3000000 },
@@ -272,7 +266,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 135000000, incentive: { target: 30, max: 70, avgAmount: 48000000 } },
       executive: { base: 250000000, incentive: { target: 50, max: 110, avgAmount: 120000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 75 }, remoteWork: { policy: "office", description: "여의도 본사 출근 중심, 자율좌석제 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 75 }, remoteWork: { policy: "office", description: "여의도 본사, 선택근무 2,035명·재택 122명(2025년)" } },
     benefits: [
       { category: "lifestyle", title: "라이브러리 / 사옥 인프라", description: "디자인·뮤직 라이브러리 등 사내 문화공간", value: 2000000 },
       { category: "growth", title: "디지털·데이터 역량", description: "데이터 사이언스 중심 전문성 성장 기회", value: 5000000 },
@@ -386,7 +380,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 108000000, incentive: { target: 15, max: 35, avgAmount: 22000000 } },
       executive: { base: 190000000, incentive: { target: 25, max: 55, avgAmount: 55000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "판교 본사 중심, 직무별 유연·재택 병행" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "판교 본사, 선택근무 134명(2025년)" } },
     benefits: [
       { category: "growth", title: "보안 전문성 / 교육", description: "정보보안 분야 전문 교육 및 자격 지원", value: 3000000 },
       { category: "lifestyle", title: "워라밸 / 복지포인트", description: "안정적 근무 환경 및 복지포인트 지급", value: 2000000 },
@@ -410,7 +404,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 145000000, incentive: { target: 10, max: 25, avgAmount: 18000000 } },
       executive: { base: 230000000, incentive: { target: 20, max: 50, avgAmount: 70000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "hybrid", description: "유연한 출퇴근과 자율적 재택 병행" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 90 }, remoteWork: { policy: "office", description: "선택근무 607명(2025년)" } },
     benefits: [
       { category: "growth", title: "스톡옵션", description: "유니콘 성장 기반 스톡옵션 부여", value: 15000000 },
       { category: "lifestyle", title: "자율 근무 / 식대", description: "자율적 근무 문화 및 식대·복지 지원", value: 3000000 },

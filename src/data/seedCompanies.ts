@@ -189,7 +189,7 @@ export const seedCompanies: CompanyProfile[] = [
  ],
  workLife: {
  weeklyHours: { contract: 40, real: 48 },
- remoteWork: { policy: "office", description: "원칙적 출근, 출퇴근 시간은 선택근무제" },
+ remoteWork: { policy: "office", description: "선택근무 105,038명·재택 830명(2025년)" },
  vacation: { days: 15, usageRate: 85 },
  },
  culture: {
@@ -450,7 +450,7 @@ export const seedCompanies: CompanyProfile[] = [
  ],
  workLife: {
  weeklyHours: { contract: 40, real: 42 },
- remoteWork: { policy: "remote", description: "Type R(Remote) / Type O(Office) 선택 가능" },
+ remoteWork: { policy: "hybrid", description: "재택·선택근무 4,887명(2025년)" },
  vacation: { days: 20, usageRate: 95 },
  },
  culture: {
@@ -530,7 +530,7 @@ export const seedCompanies: CompanyProfile[] = [
  workLife: {
  weeklyHours: { contract: 40, real: 42 },
  vacation: { days: 25, usageRate: 95 },
- remoteWork: { policy: "hybrid", description: "부서별 자율 근무제" },
+ remoteWork: { policy: "hybrid", description: "재택·선택근무 3,854명(2025년)" },
  },
  benefits: [
  { category: "health", title: "안식휴가", description: "3년 근속 시 1개월 유급 휴가", value: 5000000 },
@@ -598,7 +598,7 @@ export const seedCompanies: CompanyProfile[] = [
  workLife: {
  weeklyHours: { contract: 40, real: 50 },
  vacation: { days: 18, usageRate: 78 },
- remoteWork: { policy: "hybrid", daysPerWeek: 3, description: "주 3일 출근·2일 재택" },
+ remoteWork: { policy: "hybrid", description: "재택 1,438명·선택근무 1,411명(2025년)" },
  },
  benefits: [
  { category: "lifestyle", title: "식대/간식 무제한", description: "법인카드 식대 전액 지원", value: 6000000 },
@@ -619,17 +619,19 @@ export const seedCompanies: CompanyProfile[] = [
  disclosed: {
  avgSalaryManwon: 13100,
  fiscalYear: "2025",
- avgTenureYears: 15.7,
- source:
- "뉴시스 2026-03-18 '현대차, 작년 직원 평균 급여 1억3100만원…전년比 5.6%↑' — 2025년 사업보고서 인용",
- sourceUrl: "https://www.newsis.com/view/NISX20260318_0003553411",
- note: "남 1억3,200만/여 1억1,800만원(공시). 평균 근속 15년 8개월(약 15.7년)도 같은 사업보고서 인용 보도에서 확인.",
+ // 원문 합계 행의 평균 근속연수는 15.8(년)이다. 종전 15.7은 '15.8'을 15년 8개월로 읽은 보도를 다시 나눈 값이라 바로잡았다(2026-12-25).
+ // 출처도 보도 인용(뉴시스, '5.6%↑')에서 원문으로 바꿨다 — 같은 카드의 전년 대비 +5.9%(급여총액÷인원)와 숫자가 달라 보였다.
+ avgTenureYears: 15.8,
+ source: "DART 현대자동차 사업보고서(2025.12) 직원 등 현황, 2026-03-18 제출",
+ sourceUrl: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318001394",
+ note: "남 1억3,200만/여 1억1,800만원(공시). 평균 근속은 남성 16.2년, 여성 11.3년입니다.",
  },
  name: { ko: "현대자동차", en: "Hyundai Motor" },
  industry: "Automotive",
  tier: "conglomerate",
  logo: "🚙",
- description: "글로벌 Top 3 완성차 업체로 도약한 대한민국 자동차 산업의 심장입니다.",
+ // 세계 3위는 현대차 한 곳이 아니라 현대차그룹의 판매 순위다(2022~2025년 4년 연속, CBC뉴스 2026-12-10 https://cp.news.search.daum.net/p/185412753 · 이투데이 2026-10-09 http://v.daum.net/v/20261009050105599)
+ description: "2025년 세계 판매 3위 현대차그룹의 완성차 회사. 공시 평균 연봉 1억 3,100만원.",
  // 2026-12-25: 신입~10년차 인센티브를 2024~2026년 노사 합의에서 지급한 성과금 평균으로 바로잡았다. 종전 신입 2,000만원은 합의의 정액과 주식만 더한 값보다도 작았다.
  //   2024년 500%+1,800만원·주식 25주 https://www.namdonews.com/news/articleView.html?idxno=779705 · 2025년 450%+1,580만원·30주·상품권 20만원 https://biz.sbs.co.kr/amp/article/20000259846
  //   2026년 400%+1,270만원·15주·포인트 50만원 https://biz.heraldcorp.com/article/10850616
@@ -642,38 +644,24 @@ export const seedCompanies: CompanyProfile[] = [
  entry: { base: 55000000, incentive: { target: 60, max: 70, avgAmount: 33000000 }, signOn: 0 },
  junior: { base: 65000000, incentive: { target: 55, max: 70, avgAmount: 35000000 } },
  senior: { base: 85000000, incentive: { target: 45, max: 60, avgAmount: 39000000 } },
- lead: { base: 110000000, incentive: { target: 30, max: 50, avgAmount: 45000000 } },
- executive: { base: 200000000, incentive: { target: 50, max: 100, avgAmount: 100000000 } },
+ // 리드: 기본급은 같은 보고서의 책임급 평균(남 1억428만·여 9,597만원)에 맞춰 1억1,000만 → 1억400만원으로 고치고, 총액(남녀 평균 사이)은 그대로 두었다(2026-12-25).
+ lead: { base: 104000000, incentive: { target: 50, max: 60, avgAmount: 51000000 } },
+ // 임원 합계 5억6,300만원 = 2025년 사업보고서 미등기임원 1인평균(386명, 위 disclosed 와 같은 보고서). 기본급은 지속가능성보고서의 경영진 평균 기본급(남 3억5,217만원)에 맞췄다
+ executive: { base: 350000000, incentive: { target: 50, max: 100, avgAmount: 213000000 } },
  },
- // 직급별 연봉 — 2024-07 온라인 확산 연봉표 보도(오토데일리·세계일보, ★사측 부인 참고치)·
- // 생산직 채용 보도(스마트에프엔·한국경제 2023) 기반. 추정 창작 금지.
+ incentiveCard: { sub: "연봉 대비 추정" }, // 회사가 밝힌 상한이 아니라 보도된 지급에서 셈한 추정이다(2026-12-25)
+ // 직급별 연봉 — 사무·연구직은 회사의 2026 지속가능성보고서 146쪽 '성별 임금 현황(2025년)', 생산직은 2023년 채용 보도(스마트에프엔·한국경제).
+ // 2026-12-25: 회사가 '정확하지 않은 내용'이라고 부인한 2024년 온라인 연봉표(사원 9,451만원 등)를 빼고 회사가 밝힌 평균으로 바꿨다. 추정 창작 금지.
  careerLevels: [
  {
- group: "사무·연구직 — 매니저·책임매니저 (2019년 직급 개편)",
+ group: "사무·연구직 — 매니저·책임매니저",
  promotionNote:
- "2019년 직급 개편으로 사원·대리는 '매니저', 과장~부장은 '책임매니저'로 통합. 아래 수치는 2024-07 온라인 확산 연봉표 보도 기준(오토데일리·세계일보)으로, ★사측이 '정확하지 않은 내용'이라고 부인한 참고치. 전 직원 평균연봉 1억2,400만원(2024 사업보고서 공시)과는 교차 확인됨. 책임매니저부터 연봉제(개인 성과 차등).",
+ "2019년부터 사원·대리는 '매니저', 과장~부장은 '책임매니저'입니다. 책임매니저부터 연봉제입니다. 아래는 회사의 2026 지속가능성보고서에 실린 2025년 평균입니다.",
  steps: [
- {
- label: "매니저 G1 (옛 사원)",
- description:
- "1~4년차. 사원 1년차 계약연봉 5,040만~5,251만 + 성과급 3,800만 + 복지포인트·명절휴가비 400만 = 총 약 9,451만원 (2024-07 확산 연봉표 보도, 사측 부인 참고치)",
- baseManwon: 5040,
- totalManwon: 9451,
- },
- {
- label: "매니저 G2 (옛 대리)",
- description:
- "5~8년차. 대리 1년차 계약연봉 6,051만 + 성과급 4,000만 + 복지 포함 총 약 1억400만원 (동일 연봉표, 사측 부인 참고치)",
- baseManwon: 6051,
- totalManwon: 10400,
- },
- {
- label: "책임매니저 G3~G4 (옛 과장~부장)",
- description:
- "9년차 이상. 책임(옛 과장) 진입 1년차 계약연봉 8,446만 + 성과급 5,200만 = 총 약 1억4,046만원 (동일 연봉표, 사측 부인 참고치). 책임매니저부터 연봉제",
- baseManwon: 8446,
- totalManwon: 14046,
- },
+ { label: "매니저 남성", description: "기본급은 급여와 상여를 더한 값. 성과급을 더한 평균은 보고서에 없습니다", baseManwon: 6135 },
+ { label: "매니저 여성", description: "", baseManwon: 6409 },
+ { label: "책임매니저 남성", description: "영끌은 성과급까지 더한 연간 총급여", baseManwon: 10428, totalManwon: 16255 },
+ { label: "책임매니저 여성", description: "", baseManwon: 9597, totalManwon: 14252 },
  ],
  },
  {
@@ -698,18 +686,22 @@ export const seedCompanies: CompanyProfile[] = [
  ],
  workLife: {
  weeklyHours: { contract: 40, real: 40 },
- vacation: { days: 20, usageRate: 95 },
- remoteWork: { policy: "hybrid", description: "주 1~2회 재택 권장" },
+ vacation: { days: 15, usageRate: 95 },
+ // 근무 형태: 2025년 사업보고서의 유연근무 현황 — 원격근무 1만8,168명(직원 7만2,598명), 선택근무 3만673명. 종전 '주 1~2회 재택 권장'은 근거를 찾지 못했다
+ remoteWork: { policy: "hybrid", description: "원격근무 1만8,168명 (2025년)" },
  },
+ // 차량 할인: 근속 5년 미만 10%·26년 이상 30%(한경비즈니스 2023-03-10), 2026년 교섭에서 20% 통일안이 무산돼 그대로(서울경제 2026-09-06 http://v.daum.net/v/20260906063149263).
+ // 자녀 지원은 2026 지속가능성보고서 100·103쪽. 근거 없던 '연 1,000만원·300만원'과 '삼시세끼'는 뺐다(2026-12-25).
  benefits: [
- { category: "lifestyle", title: "차량 할인", description: "최대 30% 자사 차량 할인 (근속별 상이)", value: 10000000 },
- { category: "lifestyle", title: "삼시세끼 제공", description: "사내 식당 무료", value: 3000000 },
+ { category: "lifestyle", title: "차량 할인", description: "최대 30% 자사 차량 할인 (근속별 상이)" },
+ { category: "family", title: "자녀 지원", description: "학자금·유아교육비, 사내 어린이집 6곳" },
  ],
  culture: {
  score: 8.8,
- keywords: ["안정", "변화", "워라밸"],
- pros: ["강력한 노조와 고용 안정성", "높은 성과급", "차량 할인 혜택"],
- cons: ["수직적 조직 문화(부서별 편차)", "보수적인 의사결정"],
+ keywords: ["완성차", "선택근무", "임금협상"],
+ // 이직률은 2026 지속가능성보고서 143쪽(국내 자발적 0.42%), 선택근무 인원은 2025년 사업보고서, 임금피크는 노컷뉴스 2026-08-26
+ pros: ["국내 자발적 이직률 0.42% (2025년)", "2026년 성과금 400%+1,270만원", "선택근무 3만673명 (2025년)"],
+ cons: ["임금피크(59세 동결·60세 10% 감액)", "성과금은 해마다 노사 합의로 결정"],
  },
  lastUpdated: "2026-12-25",
  },

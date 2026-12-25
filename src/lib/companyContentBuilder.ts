@@ -107,9 +107,10 @@ export { formatSalaryKorean };
 /**
  * 직급별 연봉 차이 텍스트 생성 (예: "신입 vs 시니어 약 3배 차이").
  */
-export function describeSalaryGrowth(company: CompanyProfile): string {
+export function describeSalaryGrowth(company: CompanyProfile, officialEntryWon: number | null = null): string {
+ // 급여 공시를 옮긴 공공기관은 연봉표 첫 줄과 같은 공시 초임으로 잰다(officialEntryWon, 2026-12-25)
  const entry =
- company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0);
+ officialEntryWon ?? company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0);
  const senior =
  company.salary.senior.base + (company.salary.senior.incentive.avgAmount || 0);
  const ratio = (senior / entry).toFixed(1);

@@ -3,6 +3,7 @@ import Link from "@/components/AppLink";
 import { comparisonNeighbors } from "@/lib/salaryComparisonNeighbors";
 import { permanentRedirect } from "next/navigation";
 import { jobsData, getJobById } from "@/data/jobsData";
+import { publicEntryWon } from "@/data/publicPay";
 import { buildPageMetadata } from "@/lib/seo";
 import { faqLd, autoBreadcrumbLd, itemListLd, occupationLd } from "@/lib/structuredData";
 import JsonLd from "@/components/JsonLd";
@@ -392,7 +393,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
                       <span>{c.name.ko}</span>
                     </span>
                     <span className="text-sm text-blue-600 dark:text-blue-400 font-semibold">
-                      신입 {formatSalaryKorean(c.salary.entry.base + (c.salary.entry.incentive.avgAmount || 0))}
+                      {publicEntryWon(c.id) ? "초임 " : "신입 "}{formatSalaryKorean(publicEntryWon(c.id) ?? c.salary.entry.base + (c.salary.entry.incentive.avgAmount || 0))}
                     </span>
                   </Link>
                 ))}

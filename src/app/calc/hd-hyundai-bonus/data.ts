@@ -14,12 +14,16 @@
 //     https://www.fnnews.com/news/202512301745275677
 //   2026년 2월 추가분 뒤: HD현대중공업 600~800%, HD현대삼호 상한 1,000% — 대한경제 2026-02-09
 //     https://www.dnews.co.kr/uhtml/view.jsp?idxno=202602091543476930292
+//   2024년 연말 377%(2023년 251%): 해사신문 http://www.haesanews.com/news/articleView.html?idxno=130247 — 출처 없던 '평년 400%·사이클 평균' 자리(2026-12-25)
 //   2026년분은 12월 31일 지급 예정(전자신문 2026-12-17). 지급률이 보도되면 current 를 그 값으로 바꾼다.
 export const SCENARIOS = [
-  { id: "average", label: "평년 (400%)", percent: 400, hint: "사이클 평균" },
+  { id: "average", label: "2024 연말 (377%)", percent: 377, hint: "합병 전 지급률" },
   { id: "current", label: "2025 연말 (638%)", percent: 638, hint: "HD현대중공업 소속" },
   { id: "samho", label: "HD현대삼호 (1,000%)", percent: 1000, hint: "추가분 포함 상한" },
   { id: "extra", label: "추가분 포함 (800%)", percent: 800, hint: "600~800% 보도" },
 ] as const;
 
-export const DEFAULT_BASIC_MANWON = 450;
+// 월 기본급과 연봉 — 상여금과 수당이 기본급 밖에 있어 고정연봉은 기본급의 약 28배다(회사 페이지 표와 같은 비율, src/data/krCompanies_Batch4.ts).
+//   회사 보고서의 2025년 비관리직 고정연봉 6,300만원·총급여 8,700만원에서 되짚은 월 기본급은 약 240만원이다. 종전 기본값 450만원·18배는 근거가 없었다(2026-12-25).
+export const DEFAULT_BASIC_MANWON = 250;
+export const ANNUAL_PER_BASIC = 28;

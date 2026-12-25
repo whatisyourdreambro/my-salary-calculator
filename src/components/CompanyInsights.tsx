@@ -6,6 +6,7 @@
 import Link from "@/components/AppLink";
 import { TrendingUp, Award, ArrowRight, Building2 } from "lucide-react";
 import type { CompanyProfile } from "@/types/company";
+import { publicEntryWon } from "@/data/publicPay";
 import {
  getIndustryBenchmark,
  getIndustryRanking,
@@ -23,6 +24,8 @@ export default function CompanyInsights({ company }: CompanyInsightsProps) {
  const benchmark = getIndustryBenchmark(company);
  const similarCompanies = getSimilarSalaryCompanies(company, 5);
  const koName = company.name.ko;
+ // 급여 공시를 옮긴 공공기관의 '신입' 금액은 알리오 공시 초임 — 업종 비교의 '신입 영끌'만 2년차 추정이다
+ const officialEntry = publicEntryWon(company.id);
  const entryTotal =
  company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0);
 
@@ -82,7 +85,7 @@ export default function CompanyInsights({ company }: CompanyInsightsProps) {
  비슷한 연봉대 회사 {similarCompanies.length}개
  </h2>
  <p className="text-sm text-faint-blue mb-6">
- {josa(koName, "과/와")} 신입 연봉이 ±15% 범위 내인 회사
+ {josa(koName, "과/와")}{officialEntry ? " 신입 영끌이" : " 신입 연봉이"} ±15% 범위 내인 회사
  </p>
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
  {similarCompanies.map((peer) => {
@@ -125,7 +128,7 @@ export default function CompanyInsights({ company }: CompanyInsightsProps) {
  이 연봉으로 받을 수 있는 대출
  </p>
  <p className="text-sm opacity-90">
- 신입 {formatSalaryKorean(entryTotal)} 기준 DSR 40% 한도 시뮬
+ 신입 {formatSalaryKorean(officialEntry ?? entryTotal)} 기준 DSR 40% 한도 시뮬
  </p>
  </Link>
  <Link

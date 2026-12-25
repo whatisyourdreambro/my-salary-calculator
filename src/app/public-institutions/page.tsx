@@ -24,6 +24,8 @@ export const metadata: Metadata = buildPageMetadata({
 // 알리오 2025년 결산 — 신입 초임(publicEntryPay)과 직원 평균보수가 모두 확인된 기관만. 평균은 급여 공시를 옮긴 곳(publicPay)이면 그 값, 아니면 회사 자료 disclosed
 const OFFICIAL_PAY_ROWS = [...officialEntryPayById].flatMap(([id, entry]) => {
   const company = companyRepository.getAll().find((c) => c.id === id);
+  // 기업은행의 공시 카드는 은행연합회 보고서(무기계약직·임원 포함) 평균이라 이 표의 '정규직 1인당 평균보수'와 범위가 다르다
+  if (id === "ibk") return [];
   const pay = getPublicPay(id);
   const avgManwon = pay ? Math.round(pay.years[0][2] / 10) : company?.disclosed?.fiscalYear === entry.fiscalYear ? company.disclosed.avgSalaryManwon : null;
   if (!company || avgManwon === null) return [];

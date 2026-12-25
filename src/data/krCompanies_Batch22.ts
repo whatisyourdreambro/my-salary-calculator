@@ -114,7 +114,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 48 },
       vacation: { days: 20, usageRate: 77 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "서울 한남동 사옥 + 재택 혼합, PT 기간 중 전사 출근" },
+      remoteWork: { policy: "office", description: "서울 한남동 사옥, 선택근무 1,390명(2025년)" },
     },
     benefits: [
       { category: "growth", title: "글로벌 연수", description: "해외 법인 파견·크리에이티브 연수 기회", value: 3000000 },
@@ -145,7 +145,7 @@ export const krCompanies_Batch22: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 47 },
       vacation: { days: 20, usageRate: 76 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "역삼동 사옥 중심, 글로벌 캠페인 기간 출근 집중" },
+      remoteWork: { policy: "office", description: "역삼동 사옥, 선택근무 1,001명·재택 46명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "현대기아차 임직원 구매 혜택", description: "현대·기아·제네시스 차량 임직원가 구매", value: 2000000 },

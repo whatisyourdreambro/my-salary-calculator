@@ -18,7 +18,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 45 },
       vacation: { days: 18, usageRate: 78 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "방산 보안상 일부 재택 제한" },
+      remoteWork: { policy: "office", description: "선택근무 3,574명·재택 741명(2025년)" },
     },
     benefits: [
       { category: "growth", title: "자격증 지원", description: "방산·IT 자격증 취득 비용 전액 지원", value: 1500000 },
@@ -80,7 +80,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 17, usageRate: 74 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "제조·현장 직무는 사무직 대비 재택 제한" },
+      remoteWork: { policy: "hybrid", description: "재택·선택근무 603명(2025년)" },
     },
     benefits: [
       { category: "growth", title: "기술연구 지원", description: "로봇·자동화 연구개발비 지원 및 특허 인센티브", value: 2000000 },
@@ -204,7 +204,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 16, usageRate: 73 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "본사 직군 일부 재택 허용, 영업직은 현장 중심" },
+      remoteWork: { policy: "office", description: "선택근무 869명·재택 464명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "음료·주류 임직원 제공", description: "칠성사이다·처음처럼 등 자사 제품 무상 제공", value: 600000 },
@@ -235,7 +235,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 45 },
       vacation: { days: 17, usageRate: 76 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "IT 직군 주 2일 재택 운영" },
+      remoteWork: { policy: "office", description: "선택근무 2,592명(2025년)" },
     },
     benefits: [
       { category: "growth", title: "IT 자격증·교육 지원", description: "클라우드·보안 자격증 취득 비용 지원", value: 1200000 },
@@ -266,7 +266,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 17, usageRate: 80 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 2, description: "금융권 보안 기준 내 재택 운영" },
+      remoteWork: { policy: "hybrid", description: "재택 610명·시차출퇴근 1,337명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "카드 포인트 지원", description: "롯데카드 임직원 포인트 적립 혜택", value: 1000000 },
@@ -297,7 +297,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 16, usageRate: 70 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "식품 제조 특성상 현장 중심, 본사 일부 재택" },
+      remoteWork: { policy: "office", description: "시차출퇴근 940명·재택 216명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "자사 제품 무상 지급", description: "빼빼로·초콜릿 등 자사 제과 제품 제공", value: 500000 },
@@ -328,7 +328,7 @@ export const krCompanies_Batch16: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 46 },
       vacation: { days: 16, usageRate: 72 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "영업·운영 직군은 현장 위주, 본사 일부 재택" },
+      remoteWork: { policy: "hybrid", description: "재택 934명·시차출퇴근 494명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "임직원 차량 렌트 할인", description: "롯데렌탈 임직원 차량 대여 특별 할인", value: 1500000 },

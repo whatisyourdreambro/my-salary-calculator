@@ -107,12 +107,12 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       executive: { base: 138340000, incentive: { target: 62, max: 62, avgAmount: 86070000 } },
     },
     // 2026-12-25 근무 형태·복지·장단점은 확인한 값만 — 연차는 법정 15일, 사용률·실근무시간은 출처가 없는 참고값이라 화면에 추정이라고 쓴다.
-    // 유연근무 2025년: 알리오 2140(C0247). 학자금 대부(이자 없음)와 상환금 지원(학기 최대 200만원)·사택·합숙소: 2080.
+    // 유연근무·육아휴직 2025년: 사업보고서(2026-03-17 제출 — 쪽 맨 아래 표와 같은 값, 알리오 2140 은 세는 범위가 달라 선택근무 10,569명). 학자금 대부(이자 없음)와 상환금 지원(학기 최대 200만원)·사택·합숙소: 2080.
     // 경영평가 성과급 1인 평균 2023년 271만원 · 2025년 1,195만원: 경북매일 2026-09-30. 평가 등급 A(2024·2025년도): 재정경제부 2026-06-19
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 15, usageRate: 88 },
-      remoteWork: { policy: "office", description: "재택 94명·선택근무 10,569명" },
+      remoteWork: { policy: "office", description: "선택근무 12,590명·재택 152명(2025년)" },
     },
     benefits: [
       { category: "family", title: "사택 및 기숙사", description: "전국 사업소 사택·합숙소 운영" },
@@ -121,7 +121,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
     culture: {
       score: 7.8,
       keywords: ["공기업", "안정", "복지"],
-      pros: ["평균 근속 15.9년", "2년 연속 경영평가 우수(A)", "선택근무 10,569명(2025년)"],
+      pros: ["평균 근속 15.9년", "2년 연속 경영평가 우수(A)", "육아휴직 885명(2025년)"],
       cons: ["본사 전남 나주", "성과급 변동 큼(271만~1,195만원)"],
     },
     lastUpdated: "2026-12-25",
@@ -189,7 +189,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       lead: { base: 77600000, incentive: { target: 33, max: 33, avgAmount: 16400000 } },
       executive: { base: 126640000, incentive: { target: 47, max: 47, avgAmount: 59190000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 21, usageRate: 87 }, remoteWork: { policy: "hybrid", description: "유연근무제 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 21, usageRate: 87 }, remoteWork: { policy: "office", description: "선택근무 2,200명(2025년)" } },
     benefits: [
       { category: "family", title: "사택 제공", description: "대구 본사 및 생산기지 사택 지원", value: 6000000 },
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 전액 지원", value: 9000000 },
@@ -259,7 +259,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
         ],
       },
     ],
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "직무별 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "선택근무 7,563명·재택 1,932명(2025년)" } },
     benefits: [
       { category: "financial", title: "자녀 학자금", description: "대학 등록금 전액 지원", value: 12000000 },
       { category: "health", title: "종합건강검진", description: "본인 및 배우자 검진 지원", value: 1500000 },
@@ -281,7 +281,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       lead: { base: 120000000, incentive: { target: 20, max: 40, avgAmount: 40000000 } },
       executive: { base: 220000000, incentive: { target: 38, max: 75, avgAmount: 85000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "hybrid", description: "부서별 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "office", description: "선택근무 20명(2025년)" } },
     benefits: [
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 10000000 },
       { category: "lifestyle", title: "휴양 시설", description: "한화리조트 임직원 할인", value: 2000000 },
@@ -442,7 +442,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       lead: { base: 105000000, incentive: { target: 15, max: 30, avgAmount: 26000000 } },
       executive: { base: 190000000, incentive: { target: 30, max: 55, avgAmount: 55000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "직무별 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "시차출퇴근 687명·재택 44명(2025년)" } },
     benefits: [
       { category: "lifestyle", title: "제품 무상 렌탈", description: "정수기·공기청정기 임직원 무상 제공", value: 1500000 },
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 8000000 },
@@ -464,7 +464,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       lead: { base: 110000000, incentive: { target: 15, max: 35, avgAmount: 30000000 } },
       executive: { base: 195000000, incentive: { target: 30, max: 60, avgAmount: 60000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 78 }, remoteWork: { policy: "hybrid", description: "직무별 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 47 }, vacation: { days: 20, usageRate: 78 }, remoteWork: { policy: "office", description: "선택근무 1,150명·재택 13명(2025년)" } },
     benefits: [
       { category: "lifestyle", title: "CJ 계열 할인", description: "CJ ONE 포인트 및 계열사 할인", value: 1500000 },
       { category: "growth", title: "콘텐츠 역량 교육", description: "직무별 전문 교육 프로그램", value: 2000000 },

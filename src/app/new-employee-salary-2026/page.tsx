@@ -13,8 +13,10 @@ import ShareButtons from "@/components/ShareButtons";
 import { InArticleAd, HomeTopAd, GuideMidAd, CalcResultAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import { allCompanies } from "@/data/companies";
+import { officialEntryPayById } from "@/data/publicEntryPay";
 import { companyCountKo } from "@/config/site";
 import { formatSalaryKorean } from "@/lib/companyContentBuilder";
+import { formatManwonRange } from "@/lib/manwonFormat";
 import { companyDisplayTier, displayTierBadge } from "@/lib/companyDisplayTier";
 import type { CompanyProfile } from "@/types/company";
 
@@ -60,6 +62,11 @@ const TIER_LABEL_KO: Record<CompanyProfile["tier"], string> = {
  public: "공기업",
 };
 
+/** 공공기관의 알리오 공시 초임(원) — 없으면 자체 추정 */
+const entryShown = (c: CompanyProfile) => officialEntryPayById.get(c.id)?.totalWon ?? totalEntry(c);
+
+const officialEntries = [...officialEntryPayById.values()].map((e) => Math.round(e.totalWon / 10_000)).sort((a, b) => a - b);
+
 const byTotalEntryDesc = (a: CompanyProfile, b: CompanyProfile) => totalEntry(b) - totalEntry(a);
 
 // 신입 영끌 TOP 50 자동 집계 — 국내 기업 기준 (글로벌 기업은 순위 왜곡 방지 위해 제외)
@@ -85,7 +92,7 @@ const FAQ_ITEMS = [
  {
  question: "대기업·중견·스타트업 신입 초봉 격차는?",
  answer:
- "통상 5대 그룹 신입 영끌 6,500~8,500만원, 중견기업 4,500~5,500만원, 시리즈B+ 스타트업 4,800~6,500만원(+스톡옵션), 공기업 4,000~4,800만원 수준입니다. 다만 성과급 비중이 큰 대기업은 다운사이클에 영끌이 30% 이상 감소할 수 있어 기본급 비중도 함께 확인해야 합니다.",
+ `통상 5대 그룹 신입 영끌 6,500~8,500만원, 중견기업 4,500~5,500만원, 시리즈B+ 스타트업 4,800~6,500만원(+스톡옵션) 수준입니다. 공공기관은 알리오에 공시된 2025년 초임이 ${formatManwonRange(officialEntries[0], officialEntries[officialEntries.length - 1])}입니다(머니샐러리에 실린 ${officialEntries.length}곳). 다만 성과급 비중이 큰 대기업은 다운사이클에 영끌이 30% 이상 감소할 수 있어 기본급 비중도 함께 확인해야 합니다.`,
  },
  {
  question: "신입 초봉은 연차에 따라 얼마나 오르나요?",
@@ -111,10 +118,10 @@ export default function NewEmployeeSalary2026Page() {
  .filter((c) => c.tier === "foreign" && !c.isGlobal && companyDisplayTier(c) === null)
  .sort(byTotalEntryDesc)
  .slice(0, 10);
- // 공기업 표: tier public 가운데 공기업이 아닌 방송사(MBC·YTN)는 뺀다 — companyDisplayTier 와 같은 기준
+ // 공공기관 표: 알리오에 신입 초임이 공시된 곳만 그 금액 순으로(2026-12-25). 종전에는 성과급을 더한 자체 추정이라 각 회사 쪽 제목의 초임과 달랐다
  const publicTop = allCompanies
- .filter((c) => c.tier === "public" && companyDisplayTier(c) !== "broadcaster")
- .sort(byTotalEntryDesc)
+ .filter((c) => officialEntryPayById.has(c.id))
+ .sort((a, b) => entryShown(b) - entryShown(a))
  .slice(0, 10);
 
  return (
@@ -241,7 +248,7 @@ export default function NewEmployeeSalary2026Page() {
  { label: "대기업 신입 초봉 TOP 10", list: conglomerateTop, anchor: "conglomerate" },
  { label: "IT 유니콘 신입 초봉 TOP 10", list: unicornTop, anchor: "unicorn" },
  { label: `외국계 신입 초봉 TOP ${foreignTop.length}`, list: foreignTop, anchor: "foreign" },
- { label: "공기업 신입 초봉 TOP 10", list: publicTop, anchor: "public" },
+ { label: "공공기관 신입 초임 TOP 10", list: publicTop, anchor: "public" },
  ].map((cat) =>
  cat.list.length > 0 ? (
  <section key={cat.anchor} id={cat.anchor} className="mb-12">
@@ -265,7 +272,7 @@ export default function NewEmployeeSalary2026Page() {
  <p className="text-[11px] text-faint-blue truncate">{c.industry}</p>
  </div>
  <p className="text-sm font-black text-electric flex-shrink-0">
- {formatSalaryKorean(totalEntry(c))}
+ {formatSalaryKorean(cat.anchor === "public" ? entryShown(c) : totalEntry(c))}
  </p>
  </Link>
  ))}

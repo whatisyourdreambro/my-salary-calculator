@@ -19,6 +19,8 @@ vi.mock("@/components/AppLink", () => ({
   default: ({ children, ...props }: { children: ReactNode }) => createElement("a", props, children),
 }));
 
+import NewEmployeeSalaryPage from "@/app/new-employee-salary-2026/page";
+import SalaryDBPage from "@/app/salary-db/page";
 import CompanyDetailClient from "@/app/salary-db/[id]/CompanyDetailClient";
 import CompanyBelowAdsBlocks from "@/components/CompanyBelowAdsBlocks";
 import CompanyNarrative from "@/components/CompanyNarrative";
@@ -29,8 +31,10 @@ import {
 } from "@/data/publicPay";
 import { buildCompanyFaq } from "@/lib/companyFaqItems";
 import { companyPageTitleAndDescription } from "@/lib/companyPageMetadata";
-import { formatManwonKorean } from "@/lib/manwonFormat";
+import { formatManwonKorean, formatManwonShortRange } from "@/lib/manwonFormat";
+import { publicBodyUse } from "@/lib/publicBodyUse";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { getWelfareByCompany } from "@/lib/salary-data/welfare";
 import { getStaticSalaryAmounts } from "@/lib/salaryStaticParams";
 import type { JobLevel } from "@/types/company";
 
@@ -116,7 +120,7 @@ describe("회사 자료는 공시 값과 같다", () => {
 
   it.each<[string, string[], string[]]>([
     ["korail", ["전 직원 연 80만원", "입사 뒤 10년은 같은 권역 근무", "시차출퇴근 5,029명"], ["120만원", "워라밸", "순환근무", "낮은 성과급 상한선"]],
-    ["kepco", ["송배전과 전기 판매를 맡는 공기업", "재택 94명·선택근무 10,569명", "대학생 자녀 무이자 대부"], ["국민 생활의 빛", "중·고·대학", "워라밸", "순환 보직"]],
+    ["kepco", ["송배전과 전기 판매를 맡는 공기업", "선택근무 12,590명·재택 152명(2025년)", "대학생 자녀 무이자 대부"], ["국민 생활의 빛", "중·고·대학", "워라밸", "순환 보직"]],
     ["k-water", ["본인 검진비 연 26만원", "1인 평균 약 80만원", "고른 유역에서 10년 근무 원칙"], ["가족 의료비", "130만원", "워라밸", "경쟁력 약화"]],
     ["nhis", ["무이자 최대 8,000만원 대여", "기본 연 52만원", "육아휴직 2,083명"], ["전액 지원", "110만원", "워라밸", "탁월한", "정시 퇴근"]],
     ["lh", ["1년 이상 재직 연 최대 60만원", "재택 2,789명·선택근무 3,473명", "LH 주택·토지 취득 제한"], ["130만원", "국내 최대", "보수적인"]],
@@ -148,7 +152,10 @@ describe("화면", () => {
       expect(description, id).toContain(`신입 초임 ${manwon(entry)}(알리오 공시), 자체 추정치 주니어 `);
       expect(description.length, id).toBeLessThanOrEqual(150);
       const cards = publicPayCards(p);
-      expect(cards.map((card) => card.value), id).toEqual([manwon(entry), manwon(average), `${tenureYears(p.tenureMonths)}년`, manwon(bonus)].map((v, i) => (i === 1 && average >= 100_000 && Math.round(average / 10) % 10 === 0 ? cards[1].value : v)));
+      // '1억 1,444만원'은 768~816px 에서 두 줄이 되어 광고를 민다 — 그런 평균은 '1.14억원'
+      const averageCard = average >= 110_000 ? `${(average / 100_000).toFixed(2)}억원` : manwon(average);
+      expect(cards.map((card) => card.value), id).toEqual([manwon(entry), averageCard, `${tenureYears(p.tenureMonths)}년`, manwon(bonus)]);
+      expect(Math.max(...cards.map((card) => card.value.length)), id).toBeLessThanOrEqual("1억 847만원".length);
       const client = text(renderToStaticMarkup(createElement(CompanyDetailClient, { company: c, publicCards: cards })));
       expect(client, id).toContain(`신입 초임 공시 ${cards[0].value} 2025년 결산`);
       expect(client, id).not.toMatch(/문화 참고 지표|인센티브 범위|신입 총보상 추정/);
@@ -164,8 +171,63 @@ describe("화면", () => {
     for (const id of PUBLIC_PAY_IDS) {
       const body = text(renderToStaticMarkup(createElement(CompanyNarrative, { company: company(id) })));
       expect(body, id).toContain(`성과상여금은 2025년 1인 평균 ${manwon(pay(id).years[0][3])}입니다.`);
-      expect(body, id).toContain(`2025년 육아휴직은 ${(pay(id).leave[0] + pay(id).leave[1]).toLocaleString("ko-KR")}명이 썼습니다.`);
+      expect(body, id).toContain(`2025년 육아휴직은 ${publicBodyUse(id, pay(id)).leavePeople.toLocaleString("ko-KR")}명이 썼습니다.`);
       expect(body, id).not.toMatch(/인센티브는 신입 평균|실사용률은/);
+    }
+  });
+
+  it("회사 목록 카드와 비교 쪽도 제목과 같은 공시 초임을 적는다", () => {
+    const hub = text(renderToStaticMarkup(createElement(SalaryDBPage)));
+    for (const id of PUBLIC_PAY_IDS) {
+      const senior = publicPayEstimate(pay(id)).senior.total;
+      const entry = Math.round(pay(id).years[0][1] / 10);
+      expect(hub, id).toContain(`초임 → 시니어 ${formatManwonShortRange(entry, senior)} 성과급 평균 ${manwon(pay(id).years[0][3])}`);
+    }
+    expect(hub.match(/초임 → 시니어/g)).toHaveLength(PUBLIC_PAY_IDS.length);
+    // 신입 초봉 쪽의 공공기관 표: 공시 초임이 높은 순서
+    const newHire = text(renderToStaticMarkup(createElement(NewEmployeeSalaryPage)));
+    const list = newHire.slice(newHire.indexOf("공공기관 신입 초임 TOP 10"));
+    const top = [...officialEntryPayById].sort((a, b) => b[1].totalWon - a[1].totalWon).slice(0, 10);
+    let at = 0;
+    for (const [id, entry] of top) {
+      const next = list.indexOf(formatManwonKorean(Math.round(entry.totalWon / 10_000)), at);
+      expect(next, id).toBeGreaterThan(at);
+      at = next;
+    }
+    expect(newHire).toContain("2025년 초임이 3,262~5,820만원입니다(머니샐러리에 실린 41곳)");
+    const page = readFileSync("src/app/salary-db/compare/[slug]/page.tsx", "utf8");
+    expect(page).toContain("알리오에 공시된 첫해 초임은");
+    expect(page).toContain('officialBonus(a) || officialBonus(b) ? "성과급 수준" : "인센티브 타깃·최대"');
+  });
+
+  it("육아휴직·유연근무 인원은 한 쪽에서 한 값이다 — 사업보고서 표가 있는 열두 곳은 그 표의 값, 나머지는 알리오 값", () => {
+    const withDart = PUBLIC_PAY_IDS.filter((id) => getWelfareByCompany(id));
+    expect(withDart).toHaveLength(12);
+    for (const id of PUBLIC_PAY_IDS) {
+      const use = publicBodyUse(id, pay(id));
+      const answer = buildCompanyFaq(company(id)).find((item) => item.question.includes("워라밸"))!.answer;
+      expect(answer, id).toContain(use.answer);
+      const dart = getWelfareByCompany(id);
+      const shown = dart ? [dart.select, dart.stagger, dart.remote] : [pay(id).flex[1], pay(id).flex[0], pay(id).flex[2]];
+      expect(use.leavePeople, id).toBe(dart ? dart.rows.find((row) => row.label === "육아휴직 사용자")!.values[0] : pay(id).leave[0] + pay(id).leave[1]);
+      expect(use.answer.startsWith(dart ? "사업보고서에 적은" : "알리오에 공시한"), id).toBe(true);
+      // 회사 자료의 근무 형태 문구에 적힌 인원도 같은 자료의 값이다
+      const { description = "", policy } = company(id).workLife.remoteWork;
+      for (const [label, n] of [["선택근무", shown[0]], ["시차출퇴근", shown[1]], ["재택", shown[2]]] as const) {
+        const written = description.match(new RegExp(`${label} ([\\d,]+)명`))?.[1];
+        if (written) expect(Number(written.replace(/,/g, "")), `${id} ${label}`).toBe(n);
+      }
+      expect(description, id).not.toMatch(/일부 재택/);
+      expect(company(id).workLife.remoteWork.daysPerWeek, id).toBeUndefined();
+      expect(["office", "hybrid"], id).toContain(policy);
+    }
+    expect(JSON.stringify(company("kepco"))).not.toContain("10,569");
+  });
+
+  it("국책은행 수출입은행과 한국투자공사는 '경영평가 성과급 미포함'이라고 쓰지 않는다", () => {
+    for (const id of ["exim-bank", "kic"]) {
+      expect(getOfficialEntryPay({ id })!.bonusCoversAppraisal, id).toBe(true);
+      expect(buildCompanyFaq(company(id)).find((item) => item.question.includes("신입 초봉"))!.answer, id).not.toContain("경영평가 성과급 미포함");
     }
   });
 
@@ -194,7 +256,7 @@ describe("화면", () => {
 
   it("비교 쪽은 공공기관의 성과급을 목표·상한 %가 아니라 공시 금액으로 적는다", () => {
     const page = readFileSync("src/app/salary-db/compare/[slug]/page.tsx", "utf8");
-    expect(page).toContain("officialBonus(a) ?? a.incentiveCard?.value ??");
+    expect(page).toContain("if (own) return `1인 평균 ${own}`;");
     expect(page).toContain("officialBonus(a) || officialBonus(b) ? officialBonusText(a, b) : (");
   });
 

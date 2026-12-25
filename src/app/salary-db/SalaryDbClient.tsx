@@ -11,7 +11,7 @@ import { HomeTopAd, InArticleAd, CalcResultAd, Display2Ad } from "@/components/A
 import CoupangBanner from "@/components/CoupangBanner";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import { matchesSearch } from "@/lib/searchMatch";
-import { formatManwonShortRange } from "@/lib/manwonFormat";
+import { formatManwonKorean, formatManwonShortRange } from "@/lib/manwonFormat";
 
 /** 목록 카드·검색에 필요한 필드만 담은 경량 인덱스 항목 (서버에서 생성). */
 export interface CompanyIndexItem {
@@ -27,18 +27,18 @@ export interface CompanyIndexItem {
  /** 분류 배지 보정(src/lib/companyDisplayTier.ts) — 없으면 tier 라벨 */
  badge?: string;
  logo: string;
- /** 원 단위 — 신입 base 연봉 */
- entryBase: number;
  /** 원 단위 — 신입 영끌(기본급+평균 인센티브). 정렬 기준 — 상세 페이지와 통일 */
  entryTotal: number;
  /** 글로벌 본사 기업 — 영끌 정렬 시 국내 기업 뒤로 배치 */
  isGlobal: boolean;
- /** 원 단위 — 시니어 base 연봉 */
- seniorBase: number;
+ /** 원 단위 — 시니어 영끌. 카드의 금액은 회사 쪽 제목·정렬과 같은 기준(성과급 포함)이다 — 기본급만 보이면 같은 회사의 두 숫자가 달라 보인다(2026-12-25) */
+ seniorTotal: number;
  /** 신입 인센티브 타깃 (%) */
  incentiveTarget: number;
  /** 주 실근무 시간 */
  weeklyHoursReal: number;
+ /** 급여 공시를 옮긴 공공기관만(만원) — 알리오 신입 초임과 2025년 1인 평균 성과급. 카드에 추정 대신 이 값을 쓴다. 정렬은 그대로 entryTotal(성과급까지 받는 2년차 추정) */
+ official?: { entry: number; bonus: number };
 }
 
 const TIER_LABEL: Record<CompanyIndexItem["tier"], string> = {
@@ -324,18 +324,18 @@ export default function SalaryDbClient({
  {/* 가장 좁은 휴대폰과 3열이 막 시작되는 폭에서는 "1억 8,000만~2억 8,000만원"이 두 줄로 접혀 아래 광고가 최대 492px 내려갔다 — 그 폭만 글자를 줄인다(전 폭 실측) */}
  <div className="flex justify-between items-center text-sm max-[359px]:text-xs lg:max-xl:text-[13px]">
  <span className="text-muted-foreground flex items-center gap-1">
- <CardIcon name="users" className="w-4 h-4" /> 신입 → 시니어
+ <CardIcon name="users" className="w-4 h-4" />{company.official ? " 초임 → 시니어" : " 신입 → 시니어"}
  </span>
  <span className="font-bold text-foreground tabular-nums">
- {formatManwonShortRange(company.entryBase / 10000, company.seniorBase / 10000)}
+ {formatManwonShortRange(company.official?.entry ?? company.entryTotal / 10000, company.seniorTotal / 10000)}
  </span>
  </div>
  <div className="flex justify-between items-center text-sm">
  <span className="text-muted-foreground flex items-center gap-1">
- <CardIcon name="trend" className="w-4 h-4" /> 인센티브 목표
+ <CardIcon name="trend" className="w-4 h-4" />{company.official ? " 성과급 평균" : " 인센티브 목표"}
  </span>
  <span className="font-bold text-electric tabular-nums">
- {company.incentiveTarget > 0 ? `${company.incentiveTarget}%` : "현금 중심"}
+ {company.official ? formatManwonKorean(company.official.bonus) : company.incentiveTarget > 0 ? `${company.incentiveTarget}%` : "현금 중심"}
  </span>
  </div>
  <div className="flex justify-between items-center text-sm">

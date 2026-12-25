@@ -267,7 +267,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 50 },
       vacation: { days: 20, usageRate: 70 },
-      remoteWork: { policy: "office", description: "선택근무·시차출퇴근 운영" },
+      remoteWork: { policy: "office", description: "선택근무 1,816명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "성과 인센티브", description: "탑 영업직 연 수억원 인센티브 지급 구조", value: 30000000 },
@@ -298,7 +298,7 @@ export const krCompanies_Batch23: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 78 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "여의도 본사 + 일부 재택, 고객 서비스 부서 현장 중심" },
+      remoteWork: { policy: "office", description: "여의도 본사, 시차출퇴근 1,363명·재택 634명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "한화그룹 통합 복지", description: "한화호텔·리조트 임직원 가 이용, 골프장 예약 우선", value: 2000000 },

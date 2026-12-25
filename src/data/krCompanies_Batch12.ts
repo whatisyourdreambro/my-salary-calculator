@@ -38,7 +38,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 15, usageRate: 90 },
-      remoteWork: { policy: "office", description: "재택 없음, 시차출퇴근 5,029명" },
+      remoteWork: { policy: "office", description: "시차출퇴근 5,029명·재택 없음(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "철도 이용 지원", description: "출퇴근 무임·가족 반값(2018 보도)" },
@@ -256,7 +256,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 15, usageRate: 88 },
-      remoteWork: { policy: "hybrid", description: "재택 2,789명·선택근무 3,473명" },
+      remoteWork: { policy: "hybrid", description: "재택 2,789명·선택근무 3,473명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "1년 이상 재직 연 최대 60만원" },
@@ -339,7 +339,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 15, usageRate: 89 },
-      remoteWork: { policy: "office", description: "재택 126명·선택근무 4,316명" },
+      remoteWork: { policy: "office", description: "선택근무 4,316명·재택 126명(2025년)" },
     },
     benefits: [
       { category: "health", title: "건강검진", description: "본인 검진비 연 26만원" },
@@ -421,7 +421,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 41 },
       vacation: { days: 15, usageRate: 92 },
-      remoteWork: { policy: "office", description: "재택 없음, 시차출퇴근 655명" },
+      remoteWork: { policy: "office", description: "시차출퇴근 655명·재택 없음(2025년)" },
     },
     benefits: [
       { category: "financial", title: "비연고지 거주자금", description: "무이자 최대 8,000만원 대여" },
@@ -493,13 +493,13 @@ export const krCompanies_Batch12: CompanyProfile[] = [
       executive: { base: 125530000, incentive: { target: 70, max: 70, avgAmount: 88000000 } },
     },
     // 2026-12-25 근무 형태·복지·장단점은 확인한 값만 — 연차는 법정 15일, 사용률·실근무시간은 출처가 없는 참고값이라 화면에 추정이라고 쓴다.
-    // 학자금 대부·상환액 60% 지원, 출산축하금(첫째 100만원, 둘째 200만원, 셋째 300만원): 알리오 2080(C0220). 의료비 지원은 없고 건강검진비는 1인 9만원이다. 유연근무 2025년: 2140.
+    // 학자금 대부·상환액 60% 지원, 출산축하금(첫째 100만원, 둘째 200만원, 셋째 300만원): 알리오 2080(C0220). 의료비 지원은 없고 건강검진비는 1인 9만원이다. 유연근무 2025년: 사업보고서(2026-03-31 제출 — 쪽 맨 아래 표와 같은 값).
     // 방사선 작업 수당은 보수규정·시행세칙(2026-11 개정)에 없어 뺐다. 교대근무: 보수규정시행세칙 통합직무급. 평균보수 순위: 매일경제 2026-05-06(전력 공기업 7곳)
     // 한전이 사들인 전력 가운데 한수원 31.6%(2025년): 이투데이 2026-06-16 https://www.etoday.co.kr/news/view/2594010
     workLife: {
       weeklyHours: { contract: 40, real: 43 },
       vacation: { days: 15, usageRate: 87 },
-      remoteWork: { policy: "office", description: "재택 13명·선택근무 5,736명" },
+      remoteWork: { policy: "office", description: "선택근무 5,685명·재택 13명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "대학생 자녀 학자금", description: "무이자 대부, 상환액 60% 지원" },
@@ -563,7 +563,7 @@ export const krCompanies_Batch12: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 21, usageRate: 91 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "본사(원주) 및 해외 지사 근무 가능" },
+      remoteWork: { policy: "office", description: "원주 본사, 선택근무 709명·재택 91명(2025년)" },
     },
     benefits: [
       { category: "lifestyle", title: "해외 지사 파견 기회", description: "뉴욕·도쿄·파리 등 주요 도시 해외 근무 기회", value: 5000000 },

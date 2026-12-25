@@ -5,6 +5,7 @@
 import Link from "@/components/AppLink";
 import { ArrowRight, Building2 } from "lucide-react";
 import { allCompanies } from "@/data/companies";
+import { publicEntryWon } from "@/data/publicPay";
 import type { CompanyProfile } from "@/types/company";
 import { formatSalaryKorean, industryLabelKo } from "@/lib/companyContentBuilder";
 import { normalizeIndustry } from "@/lib/salary-data/industryTaxonomy";
@@ -65,7 +66,8 @@ export default function RelatedCompanies({
       </div>
       <div className="ms-rise-list grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {candidates.map((c) => {
-          const entry = totalEntry(c);
+          // 급여 공시를 옮긴 공공기관은 회사 쪽 제목과 같은 공시 초임을 적는다 — 고르는 기준(비슷한 연봉대)은 그대로 성과급을 더한 금액이다(2026-12-25)
+          const official = publicEntryWon(c.id);
           return (
             <Link
               key={c.id}
@@ -78,7 +80,7 @@ export default function RelatedCompanies({
               </p>
               <p className="text-[11px] text-faint-blue line-clamp-1">{industryLabelKo(c.industry)}</p>
               <p className="text-xs font-black text-electric mt-1">
-                신입 {formatSalaryKorean(entry)}
+                {official ? "초임 " : "신입 "}{formatSalaryKorean(official ?? totalEntry(c))}
               </p>
               <div className="flex items-center gap-1 text-xs font-bold text-electric mt-auto pt-1">
                 자세히

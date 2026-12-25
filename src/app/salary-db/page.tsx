@@ -6,6 +6,7 @@
 // (메타데이터는 layout.tsx 담당. breadcrumb JSON-LD는 이중 주입 방지를 위해
 // layout이 아니라 각 페이지가 주입 — 2026-08-07)
 
+import { getPublicPay } from "@/data/publicPay";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
@@ -33,14 +34,15 @@ export default function SalaryDBPage() {
  // 카드 배지 보정(금융기관·빅4 등) — 회사 상세 배지와 같은 말. 보정이 없는 회사는 키도 없다
  ...(displayTierBadge(c) ? { badge: displayTierBadge(c)! } : {}),
  logo: c.logo,
- entryBase: c.salary.entry.base,
  // 신입 영끌(기본급+평균 인센티브) — 상세·랭킹 페이지와 동일 정렬 기준
  entryTotal: c.salary.entry.base + (c.salary.entry.incentive.avgAmount || 0),
  // 글로벌 본사 기업 — 정렬 시 국내 기업 뒤로 (순위성 노출 방지, 2026-08 점검)
  isGlobal: c.isGlobal ?? false,
- seniorBase: c.salary.senior.base,
+ seniorTotal: c.salary.senior.base + (c.salary.senior.incentive.avgAmount || 0),
  incentiveTarget: c.salary.entry.incentive.target,
  weeklyHoursReal: c.workLife.weeklyHours.real,
+ // 급여 공시를 옮긴 공공기관 39곳만 키가 생긴다 — 회사 쪽 제목·맨 위 칸과 같은 공시 초임과 1인 평균 성과급
+ ...((pay) => (pay ? { official: { entry: Math.round(pay.years[0][1] / 10), bonus: Math.round(pay.years[0][3] / 10) } } : {}))(getPublicPay(c.id)),
  }));
 
  // 업종 원문(영문) → 한국어 라벨. 회사마다 넣지 않고 서로 다른 원문만 한 번씩 넘긴다(HTML 크기).

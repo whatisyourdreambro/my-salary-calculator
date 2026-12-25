@@ -455,7 +455,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 41 },
       vacation: { days: 20, usageRate: 92 },
-      remoteWork: { policy: "hybrid", description: "원주 본원·서울사무소 일부 재택" },
+      remoteWork: { policy: "hybrid", description: "원주 본원, 재택 3,396명·시차출퇴근 2,137명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "연 110만원", value: 1100000 },
@@ -486,7 +486,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 41 },
       vacation: { days: 20, usageRate: 90 },
-      remoteWork: { policy: "hybrid", description: "울산 본부·전국 지사 일부 재택" },
+      remoteWork: { policy: "hybrid", description: "울산 본부, 재택 4,452명·시차출퇴근 2,846명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "연 100만원", value: 1000000 },
@@ -592,7 +592,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 42 },
       vacation: { days: 15, usageRate: 85 },
-      remoteWork: { policy: "office", description: "재택 673명·선택근무 1,021명" },
+      remoteWork: { policy: "office", description: "시차출퇴근 1,078명·재택 673명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "1인 약 65만원" },
@@ -623,7 +623,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 44 },
       vacation: { days: 20, usageRate: 85 },
-      remoteWork: { policy: "hybrid", description: "서울 본사 일부 재택" },
+      remoteWork: { policy: "hybrid", description: "서울 본사, 재택 316명·시차출퇴근 784명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "복지포인트", description: "연 150만원", value: 1500000 },
@@ -654,7 +654,7 @@ export const krCompanies_Batch25: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 50 },
       vacation: { days: 20, usageRate: 75 },
-      remoteWork: { policy: "hybrid", description: "서울 본사·해외 사무소 일부 재택" },
+      remoteWork: { policy: "office", description: "서울 본사, 시차출퇴근 171명·재택 13명(2025년)" },
     },
     benefits: [
       { category: "financial", title: "성과급", description: "운용 실적 연동 고성과급", value: 18000000 },

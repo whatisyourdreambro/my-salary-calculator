@@ -41,7 +41,7 @@ const wonLabel = (won: number) => formatManwonKorean(Math.round(won / 10000));
 function officialEntryAnswer(name: string, official: OfficialEntryPay, estimateLabel: string, publicPay: PublicPay | null) {
   const parts =
     official.bonusWon > 0
-      ? `기본급 ${wonLabel(official.baseWon)}·성과상여금 ${wonLabel(official.bonusWon)}과 수당, 경영평가 성과급 미포함`
+      ? `기본급 ${wonLabel(official.baseWon)}·성과상여금 ${wonLabel(official.bonusWon)}과 수당${official.bonusCoversAppraisal ? " 포함" : ", 경영평가 성과급 미포함"}`
       : `기본급 ${wonLabel(official.baseWon)}과 수당, 성과급 미포함`;
   const estimateNote = publicPay
     ? `성과급까지 받는 2년차는 약 ${estimateLabel}으로 추정합니다. ${entryHasFullBonus(publicPay) ? "초임에 이미 직원 평균보다 많은 성과급이 들어 있어 같은 금액으로 보았고" : `성과급을 직원 평균 비율(기본급의 ${bonusPercentOfBase(publicPay)}%)만큼 받는다고 본 금액이고`}, 업종 순위와 회사 비교에도 씁니다.`
