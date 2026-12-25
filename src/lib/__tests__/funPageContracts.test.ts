@@ -44,8 +44,9 @@ describe("/fun structured data names", () => {
     expect(name).toMatch(/^[가-힣0-9]/);
     expect(name).toMatch(/[가-힣]/);
     const title = /title: ["']([^"']+)["']/.exec(source)?.[1];
-    if (title && /^(?:SoftwareApplication|VideoGame)$/.test(/"@type": "(\w+)"/.exec(source)?.[1] ?? "")) {
-      expect(title.split(" - ")[0]).toBe(name);
+    if (/^(?:SoftwareApplication|VideoGame)$/.test(/"@type": "(\w+)"/.exec(source)?.[1] ?? "")) {
+      expect(title, "title 을 읽지 못하면 이름 비교가 조용히 빠진다").toBeDefined();
+      expect(title!.split(" - ")[0]).toBe(name);
     }
   });
 });

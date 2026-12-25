@@ -10,6 +10,7 @@ import { koGuideCards } from "@/lib/guidesData";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 
 const SEASON_14 = [
   "minimum-wage-2026",
@@ -54,9 +55,10 @@ describe("시즌 옛 글 14편 검색 설명", () => {
     expect(meta("minimum-wage-impact-2026")).toContain(`${won(MINIMUM_WAGE_2027.hourly)}원이 기준`);
     expect(meta("unemployment-insurance-2026")).toContain(`하루 상한 ${won(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원, 하한 ${won(unemploymentDailyLowerBound())}원`);
     expect(unemploymentDailyLowerBound()).toBe(66_048);
-    const net1eok = calculateSalary2026(100_000_000, 200_000, 1, 0).netPay;
+    // 설명문이 '2026년 월 실수령액'이라고 밝히므로 현행 포인터가 아니라 2026 요율로 고정해 대조한다
+    const net1eok = calculateSalary2026(100_000_000, 200_000, 1, 0, INSURANCE_RATES_2026).netPay;
     expect(`약 ${Math.round(net1eok / 10_000)}만원`).toBe("약 653만원");
-    expect(meta("salary-guide-2026")).toContain("월 실수령액은 약 653만원");
+    expect(meta("salary-guide-2026")).toContain("연봉 1억원의 2026년 월 실수령액은 약 653만원");
   });
 
   it("각 글 본문(보강 포함)에 있는 수치·사실만 쓴다", () => {

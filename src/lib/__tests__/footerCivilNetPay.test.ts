@@ -10,7 +10,8 @@ describe("푸터 계산기 목록 (MI-20)", () => {
   it("KR 계산기 목록 끝에 공무원 월급 실수령액 계산기 (EN 목록 무접촉)", () => {
     const src = readFileSync("src/components/Footer.tsx", "utf8");
     const kr = src.slice(src.indexOf('{ name: "연봉 계산기", href: "/" }'), src.indexOf("const seasonLinks"));
-    expect(kr).toContain('{ name: "공무원 월급 실수령액", href: "/calc/civil-servant-net-pay" }');
+    const list = kr.slice(0, kr.indexOf("];"));
+    expect([...list.matchAll(/\{ name: "([^"]+)", href: "([^"]+)" \}/g)].at(-1)?.slice(1)).toEqual(["공무원 월급 실수령액", "/calc/civil-servant-net-pay"]);
     expect(src.match(/civil-servant-net-pay/g)).toHaveLength(1);
   });
 });
