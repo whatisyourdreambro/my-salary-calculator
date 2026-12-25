@@ -36,6 +36,7 @@ import { InArticleAd, HomeTopAd, CalcResultAd, GuideMidAd, SidebarAd, MultiplexA
 import CoupangBanner from "@/components/CoupangBanner";
 import ShareButtons from "@/components/ShareButtons";
 import PayStepTable from "@/components/PayStepTable";
+import SecurityPayFullTable from "@/components/SecurityPayFullTable";
 import {
   GENERAL_GRADES_FULL,
   GENERAL_PAY_FULL_2026,
@@ -549,6 +550,9 @@ export default function CivilServantPay2026Page() {
             </p>
           </div>
         </details>
+
+        {/* 공안직 전체 호봉표 — 일반직 전체표 다음(마지막 광고 아래), 기본 접힘 (2026-12-26) */}
+        <SecurityPayFullTable />
           </div>
 
           {/* Desktop sticky sidebar — 광고 + 쿠팡 (salary/[amount] 동일 조합) */}

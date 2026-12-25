@@ -50,6 +50,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import ShareButtons from "@/components/ShareButtons";
 import CivilPayForecastSelector from "./CivilPayForecastSelector";
 import PrivateFeedback from "@/components/PrivateFeedback";
+import SecurityPayFullTable, { SECURITY_PAY_YEAR } from "@/components/SecurityPayFullTable";
 import PayStepTable from "@/components/PayStepTable";
 import {
   GENERAL_PAY_ROWS_2026,
@@ -640,6 +641,9 @@ export default function CivilServantPay2027Page() {
             </p>
           </section>
         )}
+
+        {/* 공안직 전체 호봉표 — 2027년 별표 4 가 공포되어 자료에 들어온 뒤에만 (2026-12-26) */}
+        {SECURITY_PAY_YEAR === 2027 && <div className="mt-10 max-w-3xl mx-auto"><SecurityPayFullTable /></div>}
 
         {/* 정근수당·명절휴가비 예시 — 마지막 광고(MultiplexAd) 아래. 봉급표(확정 전 2026, 확정 뒤 2027)와 수당규정 정본에서
             렌더 때 계산한다. */}

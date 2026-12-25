@@ -1,4 +1,4 @@
-// src/lib/militaryPayFull.ts — scripts/military_pay_table.py 가 만든다. 손으로 고치지 않는다.
+// src/lib/militaryPayFull.ts — scripts/law_pay_tables.py 가 만든다. 손으로 고치지 않는다.
 //
 // 군인의 봉급표 전체(월 봉급, 원) — 공무원보수규정 별표 13, 국가법령정보센터의 별표 PDF 를 읽은 값.
 // 줄은 1호봉부터, 칸은 MILITARY_RANKS 순서. 그 계급에 없는 호봉은 null.
