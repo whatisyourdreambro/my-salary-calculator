@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareOffers, type OfferInput } from "@/lib/offerComparison";
+import { compareOffers, initialOfferComparisonState, type OfferInput } from "@/lib/offerComparison";
 import { formatSalaryKorean } from "@/lib/seo";
 
 describe("이직 오퍼 비교 — 원 단위가 아닌 금액", () => {
@@ -11,6 +11,17 @@ describe("이직 오퍼 비교 — 원 단위가 아닌 금액", () => {
     expect(outcome.ok).toBe(false);
     if (outcome.ok) return;
     expect(outcome.error).toContain("2번째 오퍼");
+    expect(outcome.error).toContain("원 단위");
+  });
+
+  // 화면의 기본값은 월 비과세 200,000원이라, 만원 단위로 잘못 적으면 보험료가 아니라 비과세 검사에서 먼저 걸린다.
+  it("기본 비과세액(월 20만원)에서도 원 단위 안내를 준다", () => {
+    const { settings: defaults } = initialOfferComparisonState;
+    const outcome = compareOffers([offer(1, "5,000"), offer(2, "50,000,000")], defaults);
+    expect(outcome.ok).toBe(false);
+    if (outcome.ok) return;
+    expect(outcome.error).toContain("1번째 오퍼");
+    expect(outcome.error).toContain("비과세액");
     expect(outcome.error).toContain("원 단위");
   });
 

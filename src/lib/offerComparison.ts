@@ -39,7 +39,7 @@ export function compareOffers(offers: OfferInput[], settings: OfferSettings):
     }
     const totalAnnual = salary + bonus + overtime;
     if (monthlyNonTaxable * 12 > totalAnnual) {
-      return { ok: false, error: `${index + 1}번째 오퍼의 연간 총액보다 연간 비과세액이 큽니다. 비과세액은 입력한 총액에 포함된 금액으로 입력해 주세요.` };
+      return { ok: false, error: `${index + 1}번째 오퍼의 연간 총액이 비과세액보다 적습니다. 연봉과 월 비과세액을 원 단위로 입력했는지 확인해 주세요.` };
     }
     // Same monthly non-taxable input and rounding model as the regular-salary home result.
     const net = calculateSalary2026(totalAnnual, monthlyNonTaxable, settings.dependents, settings.children);
