@@ -3,7 +3,6 @@ import { buildPageMetadata } from "@/lib/seo";
 import { glossaryData } from "@/data/glossaryData";
 import PageFooterAds from "@/components/PageFooterAds";
 import AutoShareSection from "@/components/AutoShareSection";
-import KeyFigures2027 from "@/components/KeyFigures2027";
 
 export const metadata: Metadata = buildPageMetadata({
  title: `금융 용어 사전 - 4대보험·세금·재테크 핵심 용어 ${glossaryData.length}개`,
@@ -13,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
  keywords: ["금융 용어", "세금 용어", "4대보험 용어", "재테크 용어", "용어 사전"],
 });
 
-export default function GlossaryLayout({ children }: { children: React.ReactNode }) {
+export default function GlossaryLayout({ children, below }: { children: React.ReactNode; below: React.ReactNode }) {
  return (
  <>
  {/* BreadcrumbList 는 페이지 단위(index·[slug])가 담당 — layout 이중 주입 시 잎 이름이 다른 목록 2개가
@@ -22,8 +21,8 @@ export default function GlossaryLayout({ children }: { children: React.ReactNode
  {children}
  {/* 목록과 용어별 페이지 공통 하단 광고 */}
  <PageFooterAds maxWidth="3xl" />
- {/* 마지막 광고 아래 — 용어 설명의 2026년 숫자가 2027년에 어떻게 바뀌는지 */}
- <KeyFigures2027 />
+ {/* 마지막 광고 아래 — 용어 설명의 2026년 숫자가 2027년에 어떻게 바뀌는지. 병렬 라우트 @below 가 그 쪽과 상관있는 줄만 그린다 */}
+ {below}
  {/* 공유 fallback은 광고 아래 — 광고 밀림 방지 (2026-08-16 수익 대응) */}
  <AutoShareSection contentType="page" maxWidth="3xl" className="pb-16" />
  </>
