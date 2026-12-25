@@ -106,13 +106,13 @@ const RELATED_GUIDES = [
  {
  slug: "samsung-wage-negotiation-2026",
  title: "삼성전자 2026 임금협상 심층 분석",
- description: "5가지 핵심 쟁점, 직급별 예상 인상폭, 소급분 가계 준비.",
+ description: "핵심 결과, 연봉별 인상폭, 소급분 준비.",
  emoji: "📊",
  },
  {
  slug: "sk-hynix-wage-2026",
  title: "SK하이닉스 2026 PS·임금 분석",
- description: "PS 1,500% 시대의 임단협 변수와 받고 나면 할 3가지.",
+ description: "임단협 결과와 받고 나면 할 3가지.",
  emoji: "💰",
  },
  {

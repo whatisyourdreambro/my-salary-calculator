@@ -99,7 +99,7 @@ const samsungEmployeeRsu = `
 <p class="lead">
  삼성전자 직원에게 주가는 단순한 관심사가 아닌 본인 자산의 큰 축입니다.
  우리사주조합, 자사주 매입제도(ESPP 형식), 그리고 임원/특정 직군에 부여되는 양도제한조건부주식(RSU) 모두 주가 변동에 직접 연동되기 때문입니다.
- 본 가이드는 직급별로 자산 구성에서 자사주가 차지하는 비중과, 주가 시나리오별로 자산이 어떻게 움직이는지를 시뮬레이션합니다.
+ 이 글은 연봉 예시 세 가지로, 주가가 오르거나 내릴 때 자사주 평가액이 얼마가 되는지 계산합니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🏢 삼성전자 자사주 제도 한눈에 보기</h2>
@@ -118,10 +118,10 @@ const samsungEmployeeRsu = `
  </div>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📈 직급별 자산 시뮬레이션</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📈 연봉별 자산 계산 예</h2>
 <p>
- 다음은 가정에 기반한 자산 시뮬레이션입니다 (실제 부여 규모는 개인별로 상이).
- 우리사주 청약을 5년간 매년 일정 금액(연봉의 5%)씩 했다고 가정합니다.
+ 자사주를 5년 동안 해마다 연봉의 5%씩 산 경우의 계산 예입니다.
+ 연봉과 주가 변동률은 임의로 정한 값이며 전망이 아닙니다.
 </p>
 
 <div class="overflow-x-auto my-6">
@@ -129,20 +129,20 @@ const samsungEmployeeRsu = `
   <thead class="bg-secondary">
    <tr>
     <th class="p-3 text-left">구분</th>
-    <th class="p-3 text-left">5년차 사원</th>
-    <th class="p-3 text-left">10년차 책임</th>
-    <th class="p-3 text-left">15년차 수석</th>
+    <th class="p-3 text-left">예시 1</th>
+    <th class="p-3 text-left">예시 2</th>
+    <th class="p-3 text-left">예시 3</th>
    </tr>
   </thead>
   <tbody>
    <tr class="border-t border-border">
-    <td class="p-3">연봉(가정)</td>
+    <td class="p-3">연봉</td>
     <td class="p-3">7,500만원</td>
     <td class="p-3">1억 1,000만원</td>
     <td class="p-3">1억 5,000만원</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">연 우리사주 매입</td>
+    <td class="p-3">한 해 매입액</td>
     <td class="p-3">375만원</td>
     <td class="p-3">550만원</td>
     <td class="p-3">750만원</td>
@@ -155,7 +155,7 @@ const samsungEmployeeRsu = `
    </tr>
    <tr class="border-t border-border bg-primary/5">
     <td class="p-3 font-bold">주가 +30% 시 평가액</td>
-    <td class="p-3 font-bold">2,437만원</td>
+    <td class="p-3 font-bold">2,438만원</td>
     <td class="p-3 font-bold">3,575만원</td>
     <td class="p-3 font-bold">4,875만원</td>
    </tr>
@@ -299,8 +299,8 @@ ${DISCLAIMER_HTML}
 const skHynixEmployeeBonus = `
 <p class="lead">
  SK하이닉스는 PS(Profit Sharing)와 PI(Productivity Incentive)라는 두 종류의 성과급 제도로 유명합니다.
- 2024~2025년 메모리 호황기 PS는 연봉의 50%를 넘는 수준까지 올라가면서 'PS 부자' 라는 신조어까지 만들어냈습니다.
- 본 가이드는 PS/PI의 실제 구조, 자사주 매수 방식, 그리고 보너스+자사주 결합 시 ROI를 분석합니다.
+ 보도된 PS는 2024년분이 <a href="https://www.newspim.com/news/view/20250207000985" target="_blank" rel="noopener noreferrer">기본급의 1,500%</a>(연봉의 75%), 2025년분이 <a href="https://www.newsis.com/view/NISX20260204_0003502924" target="_blank" rel="noopener noreferrer">2,964%</a>(연봉의 148%)입니다.
+ 이 글은 연봉별 금액과 받은 뒤의 선택지를 정리합니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 PS·PI 제도 한눈에</h2>
@@ -310,24 +310,24 @@ const skHynixEmployeeBonus = `
   <h4 class="font-bold mb-2">PS (Profit Sharing)</h4>
   <p class="text-sm text-muted-foreground mb-2">회사 영업이익 기반. 연 1회(보통 1~2월) 지급.</p>
   <ul class="text-xs space-y-1">
-   <li>· 호황기: 연봉의 50%+</li>
-   <li>· 평균: 연봉의 10~20%</li>
-   <li>· 불황기: 0~5% 또는 미지급</li>
+   <li>· 2025년분: 연봉의 148%</li>
+   <li>· 2024년분: 연봉의 75%</li>
+   <li>· 2023년분: 미지급 (영업적자)</li>
   </ul>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">
   <h4 class="font-bold mb-2">PI (Productivity Incentive)</h4>
-  <p class="text-sm text-muted-foreground mb-2">반기 단위 사업부 KPI 평가. 연 2회 지급.</p>
+  <p class="text-sm text-muted-foreground mb-2"><a href="https://www.etoday.co.kr/news/view/2297461" target="_blank" rel="noopener noreferrer">반기 영업이익률</a>로 정함. 연 2회 지급.</p>
   <ul class="text-xs space-y-1">
-   <li>· 최고 등급: 월 기본급의 100~150%</li>
-   <li>· 평균 등급: 월 기본급의 50~100%</li>
-   <li>· 사업부별 차등</li>
+   <li>· 30% 이상: 월 기본급의 150%</li>
+   <li>· 15% 이상: 월 기본급의 125%</li>
+   <li>· 0% 이상: 100%</li>
   </ul>
  </div>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📈 직급별 PS/PI 시뮬레이션</h2>
-<p>호황기 가정 (연봉의 50% PS, PI 연 200%).</p>
+<h2 class="mt-12 text-2xl font-bold text-primary">📈 연봉별 PS/PI 계산 예</h2>
+<p>2025년분 지급률(PS 2,964%, PI 300%)로 계산했습니다(기본급 = 연봉 ÷ 20).</p>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
@@ -335,8 +335,8 @@ const skHynixEmployeeBonus = `
    <tr>
     <th class="p-3 text-left">구분</th>
     <th class="p-3 text-left">신입</th>
-    <th class="p-3 text-left">5년차</th>
-    <th class="p-3 text-left">10년차</th>
+    <th class="p-3 text-left">예시 1</th>
+    <th class="p-3 text-left">예시 2</th>
    </tr>
   </thead>
   <tbody>
@@ -347,22 +347,22 @@ const skHynixEmployeeBonus = `
     <td class="p-3">1억 2,000만원</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">PS (연봉의 50%)</td>
-    <td class="p-3">2,703만원</td>
-    <td class="p-3">4,250만원</td>
-    <td class="p-3">6,000만원</td>
+    <td class="p-3">PS (2,964%)</td>
+    <td class="p-3">8,012만원</td>
+    <td class="p-3">1.26억원</td>
+    <td class="p-3">1.78억원</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">PI (월 기본급 200%)</td>
-    <td class="p-3">약 541만원</td>
-    <td class="p-3">약 850만원</td>
-    <td class="p-3">약 1,200만원</td>
+    <td class="p-3">PI (300%)</td>
+    <td class="p-3">811만원</td>
+    <td class="p-3">1,275만원</td>
+    <td class="p-3">1,800만원</td>
    </tr>
    <tr class="border-t border-border bg-primary/5">
-    <td class="p-3 font-bold">총 보상</td>
-    <td class="p-3 font-bold">8,650만원</td>
-    <td class="p-3 font-bold">1.36억원</td>
-    <td class="p-3 font-bold">1.92억원</td>
+    <td class="p-3 font-bold">합계 (세전)</td>
+    <td class="p-3 font-bold">1.42억원</td>
+    <td class="p-3 font-bold">2.24억원</td>
+    <td class="p-3 font-bold">3.16억원</td>
    </tr>
   </tbody>
  </table>
@@ -372,16 +372,14 @@ const skHynixEmployeeBonus = `
 
 <h3 class="text-xl font-bold mt-8 mb-3">선택지 1. 우리사주 매입</h3>
 <p>
- SK하이닉스 우리사주 매입가는 시장가 대비 일정 할인이 적용됩니다(시기별 변동).
- 호황기 PS를 우리사주로 재투자한 직원이 다음 호황기에 자산 점프를 경험한 사례가 다수입니다.
- 다만 회사 자산 집중 리스크는 동일하게 존재합니다.
+ 2026년분 PS부터는 현금 50%, 자사주 30%, 이연 주식 20%로 받습니다.
+ 우리사주를 더 사면 월급과 자산이 한 회사에 몰립니다.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">선택지 2. ISA + S&P500/KOSPI 분산</h3>
 <p>
  ISA 계좌의 납입액 한도(연 2,000만원, 누적 1억) 내에서 SP500 ETF·KOSPI ETF로 분산하면
  회사 외 다른 산업·국가에 베팅하면서 매매차익을 절세하며 가져갈 수 있습니다.
- PS를 받은 1월~3월에 한 번에 ISA 한도를 채우는 직원이 많습니다.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">선택지 3. 주택 청약/대출 상환</h3>
@@ -394,7 +392,7 @@ const skHynixEmployeeBonus = `
 <div class="bg-amber-50 dark:bg-amber-950/20 p-6 rounded-xl border border-amber-200 dark:border-amber-800 my-6">
  <p class="font-bold text-amber-900 dark:text-amber-200 mb-3">PS는 변동성이 큰 보너스입니다.</p>
  <ul class="space-y-2 text-sm text-amber-800 dark:text-amber-300">
-  <li>· 2018년 메모리 호황 PS 50%+ → 2019년 PS 거의 미지급</li>
+  <li>· 2022년분 PS 820% → 2023년분 PS 미지급</li>
   <li>· 매년 PS 50%를 가정한 자산계획은 위험</li>
   <li>· 고정비(주택대출 원리금)는 기본급 기준으로 설계해야 함</li>
  </ul>
@@ -415,8 +413,8 @@ ${DISCLAIMER_HTML}
 const semiconductorCycle2026 = `
 <p class="lead">
  메모리 반도체 산업은 약 3~4년 주기의 사이클을 그립니다.
- 2022~2023년 다운사이클을 거쳐 2024년부터 시작된 반등은 2026년에 정점에 도달할 것이라는 전망이 많습니다.
- 본 가이드는 사이클 단계별 직장인 자산 전략을 정리합니다.
+ 2022~2023년 다운사이클을 거쳐 2024년부터 실적이 다시 올랐습니다. 언제가 정점인지는 지나야 알 수 있습니다.
+ 이 글은 사이클 단계별 직장인 자산 전략을 정리합니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🔄 메모리 사이클 4단계</h2>
@@ -431,12 +429,12 @@ const semiconductorCycle2026 = `
   <p class="text-sm">수요 회복 + 가격 인상. 영업이익 급증. 회사 PS·PI 풍년.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-amber-500">
-  <h4 class="font-bold mb-2">③ 정점 (Peak) — 2026 예상</h4>
-  <p class="text-sm">증설 효과 본격화, 가격 상승률 둔화. 시장 컨센서스 정점.</p>
+  <h4 class="font-bold mb-2">③ 정점 (Peak)</h4>
+  <p class="text-sm">증설 효과 본격화, 가격 상승률 둔화.</p>
  </div>
  <div class="bg-card p-5 rounded-xl border border-border border-l-4 border-l-red-500">
-  <h4 class="font-bold mb-2">④ 조정 (Correction) — 2027~2028 가능성</h4>
-  <p class="text-sm">캐파 과잉, 가격 하락. 주가는 정점에서 30~50% 조정 사례 다수.</p>
+  <h4 class="font-bold mb-2">④ 조정 (Correction)</h4>
+  <p class="text-sm">공급 과잉, 가격 하락. 2023년 SK하이닉스는 7.7조원 적자.</p>
  </div>
 </div>
 
@@ -457,41 +455,41 @@ const semiconductorCycle2026 = `
  <li><strong>③ 글로벌 분산:</strong> 한국 메모리 외 미국 빅테크·소비재 ETF로 분산하면 사이클 충격 완화.</li>
 </ul>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📊 사이클별 주가/PS 패턴 (예시)</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📊 SK하이닉스 실적과 PS 이력</h2>
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
   <thead class="bg-secondary">
    <tr>
-    <th class="p-3 text-left">단계</th>
-    <th class="p-3 text-left">주가 변동</th>
-    <th class="p-3 text-left">PS 수준</th>
-    <th class="p-3 text-left">권장 행동</th>
+    <th class="p-3 text-left">연도</th>
+    <th class="p-3 text-left">영업이익</th>
+    <th class="p-3 text-left">PS (<a href="/guides/sk-hynix-ps-history-2026-prospect">보도</a>)</th>
+    <th class="p-3 text-left">시장 상황</th>
    </tr>
   </thead>
   <tbody>
    <tr class="border-t border-border">
-    <td class="p-3">회복</td>
-    <td class="p-3">+30~50%</td>
-    <td class="p-3">10~20%</td>
-    <td class="p-3">적립식 매수</td>
+    <td class="p-3">2022</td>
+    <td class="p-3">6.8조원</td>
+    <td class="p-3">820%</td>
+    <td class="p-3">하반기 둔화</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">확장</td>
-    <td class="p-3">+50~80%</td>
-    <td class="p-3">30~50%</td>
-    <td class="p-3">분산 시작</td>
-   </tr>
-   <tr class="border-t border-border bg-primary/5">
-    <td class="p-3 font-bold">정점</td>
-    <td class="p-3 font-bold">횡보</td>
-    <td class="p-3 font-bold">40~60%</td>
-    <td class="p-3 font-bold">일부 차익실현</td>
+    <td class="p-3">2023</td>
+    <td class="p-3">-7.7조원</td>
+    <td class="p-3">미지급</td>
+    <td class="p-3">적자</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">조정</td>
-    <td class="p-3">-30~50%</td>
-    <td class="p-3">0~10%</td>
-    <td class="p-3">현금 보유 + 적립</td>
+    <td class="p-3">2024</td>
+    <td class="p-3">23.5조원</td>
+    <td class="p-3">1,500%</td>
+    <td class="p-3">HBM 호황</td>
+   </tr>
+   <tr class="border-t border-border">
+    <td class="p-3">2025</td>
+    <td class="p-3">47.2조원</td>
+    <td class="p-3">2,964%</td>
+    <td class="p-3">PS 상한 폐지</td>
    </tr>
   </tbody>
  </table>
@@ -514,7 +512,7 @@ const samsungVsHynix = `
  표면적인 연봉만으로는 답이 안 나옵니다. 보너스 구조, 자사주 제도, 복지, 그리고 회사 사이클 위치까지 종합 비교해야 합니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📊 핵심 항목 비교표 (2026년 기준 추정)</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📊 핵심 항목 비교표 (공시·보도 기준)</h2>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
@@ -538,28 +536,23 @@ const samsungVsHynix = `
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">2025년분 성과급</td>
-    <td class="p-3">OPI 연봉의 47%</td>
-    <td class="p-3">PS 연봉의 148%</td>
+    <td class="p-3"><a href="https://ceoscoredaily.com/page/view/2026011616174554519" target="_blank" rel="noopener noreferrer">OPI 연봉의 47%</a></td>
+    <td class="p-3"><a href="https://www.newsis.com/view/NISX20260204_0003502924" target="_blank" rel="noopener noreferrer">PS 연봉의 148%</a></td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">자사주 제도</td>
-    <td class="p-3">우리사주 + 매입대출 보전</td>
-    <td class="p-3">우리사주 + 매입대출 보전</td>
+    <td class="p-3">자사주 지급</td>
+    <td class="p-3">DS 특별경영성과급 전액</td>
+    <td class="p-3">2026년분 PS의 절반</td>
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">사택/주거</td>
     <td class="p-3">기숙사, 사택, 주거지원금</td>
     <td class="p-3">기숙사, 사택, 주거지원금</td>
    </tr>
-   <tr class="border-t border-border">
-    <td class="p-3">의료/복지</td>
-    <td class="p-3">삼성서울병원 우대</td>
-    <td class="p-3">SK 계열사 의료비 지원</td>
-   </tr>
    <tr class="border-t border-border bg-primary/5">
-    <td class="p-3 font-bold">호황기 종합 보상 (10년차 가정)</td>
-    <td class="p-3 font-bold">1.5~1.7억</td>
-    <td class="p-3 font-bold">1.7~2.2억</td>
+    <td class="p-3 font-bold">연봉 1억원의 2025년분</td>
+    <td class="p-3 font-bold">4,700만원</td>
+    <td class="p-3 font-bold">1억 4,820만원</td>
    </tr>
   </tbody>
  </table>
@@ -569,8 +562,8 @@ const samsungVsHynix = `
 
 <h3 class="text-xl font-bold mt-8 mb-3">1. 보상 변동성 선호도</h3>
 <p>
- 보너스 변동성이 큰 SK하이닉스는 호황기에 폭발적이지만 불황기에는 0에 가깝습니다.
- 변동성을 즐긴다면 SK, 안정을 선호한다면 삼성이 상대적으로 유리합니다.
+ SK하이닉스 PS는 2025년분이 연봉의 148%, 2023년분이 0%였습니다.
+ 삼성전자 DS의 OPI는 같은 해 47%와 0%였고, 상한은 연봉의 50%입니다.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">2. 직무 다양성</h3>
@@ -812,7 +805,7 @@ export const stockDeepdiveGuides = [
  {
   slug: "samsung-employee-rsu-stock",
   title: "삼성전자 직원 자사주: 주가 +30%일 때 내 자산은? 💼",
-  description: "우리사주조합·매입대출·임원 RSU까지. 직급별 자사주 비중과 주가 변동 시 자산 시뮬레이션.",
+  description: "우리사주조합·매입대출·임원 RSU까지. 연봉별 자사주 계산과 주가 변동 시 평가액.",
   category: "주식",
   tags: ["삼성전자", "우리사주", "RSU", "직원", "자산관리"],
   level: "중급" as const,
@@ -836,7 +829,7 @@ export const stockDeepdiveGuides = [
  {
   slug: "sk-hynix-employee-bonus-stock",
   title: "SK하이닉스 직원 PS·PI 보너스와 자사주 ROI 💰",
-  description: "PS 50% 받은 다음 날의 선택지: 우리사주 vs ISA vs 대출상환. 직급별 보너스 시뮬레이션 포함.",
+  description: "PS 받은 다음 날의 선택지: 우리사주 vs ISA vs 대출상환. 연봉별 보너스 계산 포함.",
   category: "주식",
   tags: ["SK하이닉스", "PS", "PI", "보너스", "자사주"],
   level: "중급" as const,

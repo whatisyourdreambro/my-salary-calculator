@@ -13,8 +13,8 @@ const DISCLAIMER_HTML = `
 <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 rounded-xl p-5 my-8 text-sm">
  <p class="font-bold text-amber-900 dark:text-amber-200 mb-2">⚠️ 본 가이드 이용 안내</p>
  <p class="text-amber-800 dark:text-amber-300 leading-relaxed">
-  본 글의 수치(연봉, 인상률, 성과급, 협상 결과 등)는 공개된 보도자료·DART 공시 등 공개 정보 기반의 추정치입니다.
-  회사 공식 입장이 아니며, 협상 결과는 노사 합의에 따라 실시간으로 변동될 수 있습니다.
+  본 글의 수치(연봉, 인상률, 성과급, 협상 결과 등)는 공개된 보도자료·DART 공시 등 공개 정보 기반의 값입니다.
+  회사 공식 입장이 아니며, 실제 금액은 회사 안내에 따라 달라질 수 있습니다.
   자세한 사항은 본인 회사 인사팀 또는 노조 공식 발표를 확인하시기 바랍니다.
  </p>
 </div>
@@ -24,10 +24,10 @@ const samsungWageNegotiation2026 = `
 <p class="lead">
  <time datetime="2026-05-27">2026년 5월 27일</time>, 삼성전자 2026년 임금협약이 조합원 투표 가결로 타결됐습니다.
  인상률은 평균 6.2%(기본 4.1%+성과 평균 2.1%)입니다.
- 본 가이드는 교섭 당시의 핵심 쟁점 5가지, 직급별 인상폭 계산표, 그리고 인상분을 받을 때 챙길 점을 정리합니다.
+ 이 글은 합의 결과, 연봉별 인상폭 계산표, 그리고 인상 뒤에 챙길 점을 정리합니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📅 협상 일정과 핵심 쟁점</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📅 협상 일정</h2>
 
 <div class="bg-card p-6 rounded-xl border border-border my-6">
  <p class="font-bold mb-3">📍 2026년 5월 27일 타결</p>
@@ -39,92 +39,80 @@ const samsungWageNegotiation2026 = `
  </ul>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">⚖️ 노사 핵심 쟁점 5가지</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">⚖️ 합의 결과 4가지</h2>
 
-<h3 class="text-xl font-bold mt-8 mb-3">쟁점 1. 기본급 인상률</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">1. 기본급 인상률</h3>
 <p>
- 노조 측은 통상 7~9%대를 요구하고 사측은 3~5%대를 제시하는 흐름이 일반적입니다.
- 2025년 협상에서는 결과적으로 5%대에서 타결됐는데, 2026년은 메모리 호황으로 노조 요구안이 상향될 수 있다고 봤습니다.
- <strong>당시의 추정: 5.0~6.5%</strong>
+ 기본인상률 4.1%와 성과인상률 평균 2.1%를 더해 <strong>평균 6.2%</strong>입니다.
+ 성과인상률은 평가에 따라 다르므로 개인별 인상률은 사람마다 다릅니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">쟁점 2. OPI(초과이익성과급) 산정 방식</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">2. OPI(초과이익성과급) 유지</h3>
 <p>
- OPI는 사업부 초과이익의 20% 안에서 연봉의 최대 50%까지 지급하는 삼성전자 고유 제도입니다.
+ OPI는 사업부 초과이익의 20% 안에서 연봉의 최대 50%까지 지급하는 제도입니다.
  2025년 실적분은 DS(반도체) 부문이 연봉의 47%, MX사업부가 50%를 받았습니다.
- 2026년 쟁점은 재원을 영업이익 기준으로 바꾸고 지급 상한을 없앨지였습니다.
+ 이번 합의에서도 그대로 남았습니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">쟁점 3. TAI(목표달성장려금) 통합 여부</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">3. DS부문 특별경영성과급 신설</h3>
 <p>
- TAI는 반기 단위로 사업부별 KPI를 평가해 지급하는 제도입니다.
- 노조는 OPI와 TAI를 통합하고 산정 기준을 단순화하자는 요구를 지속해왔습니다.
- 이는 직원 입장에서 예측 가능성을 높이는 효과가 있어 협상 우선순위가 높은 항목입니다.
+ DS부문 영업이익의 10.5%를 재원으로 하고, 세후 금액 전부를 자사주로 줍니다.
+ 2026~2028년분은 그해 DS부문 영업이익이 200조원 이상이어야 받습니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">쟁점 4. 복지포인트·자녀 학자금</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">4. TAI(목표달성장려금)</h3>
 <p>
- 현행 복지포인트(약 100만원/년), 자녀 학자금(대학 등록금 전액), 사내 병원 무상 이용 등을 확대할지 여부.
- 특히 자녀가 있는 30~40대 직원의 만족도와 직결되어 임금 인상보다 체감 효과가 크다는 분석이 있습니다.
+ TAI는 반기마다 월 기본급을 기준으로 지급합니다.
+ <a href="https://zdnet.co.kr/view?no=20261222150706" target="_blank" rel="noopener noreferrer">보도된</a> 2026년 하반기 지급률은 메모리 100%, 시스템LSI·파운드리 75%, MX·VD 25%입니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">쟁점 5. 노조 가입률과 단체협약 적용 범위</h3>
-<p>
- 단체협약 조항이 비조합원에게 어디까지 자동 적용되는지가 인사팀과 노조의 신경전 영역입니다.
-</p>
-
-<h2 class="mt-12 text-2xl font-bold text-primary">📊 직급별 예상 인상폭 시뮬레이션</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📊 연봉별 인상폭 계산 예</h2>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
   <thead class="bg-secondary">
    <tr>
-    <th class="p-3 text-left">직급(2025년 연봉 가정)</th>
-    <th class="p-3 text-left">5% 인상 시</th>
-    <th class="p-3 text-left">6% 인상 시</th>
-    <th class="p-3 text-left">7% 인상 시</th>
+    <th class="p-3 text-left">2025년 연봉 (예)</th>
+    <th class="p-3 text-left">기본 4.1%만 적용</th>
+    <th class="p-3 text-left">평균 6.2% 적용</th>
    </tr>
   </thead>
   <tbody>
    <tr class="border-t border-border">
-    <td class="p-3">사원 (5,500만원)</td>
-    <td class="p-3">5,775만원</td>
-    <td class="p-3">5,830만원</td>
-    <td class="p-3 font-bold text-primary">5,885만원</td>
+    <td class="p-3">5,500만원</td>
+    <td class="p-3">5,726만원</td>
+    <td class="p-3">5,841만원</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">대리 (7,500만원)</td>
-    <td class="p-3">7,875만원</td>
-    <td class="p-3">7,950만원</td>
-    <td class="p-3 font-bold text-primary">8,025만원</td>
+    <td class="p-3">7,500만원</td>
+    <td class="p-3">7,808만원</td>
+    <td class="p-3">7,965만원</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">책임 (1억)</td>
-    <td class="p-3">1억 500만원</td>
-    <td class="p-3">1억 600만원</td>
-    <td class="p-3 font-bold text-primary">1억 700만원</td>
+    <td class="p-3">1억원</td>
+    <td class="p-3">1억 410만원</td>
+    <td class="p-3">1억 620만원</td>
    </tr>
-   <tr class="border-t border-border bg-primary/5">
-    <td class="p-3 font-bold">수석 (1억 4,000만원)</td>
-    <td class="p-3 font-bold">1억 4,700만원</td>
-    <td class="p-3 font-bold">1억 4,840만원</td>
-    <td class="p-3 font-bold text-primary">1억 4,980만원</td>
+   <tr class="border-t border-border">
+    <td class="p-3">1억 4,000만원</td>
+    <td class="p-3">1억 4,574만원</td>
+    <td class="p-3">1억 4,868만원</td>
    </tr>
   </tbody>
  </table>
 </div>
 
 <p class="text-xs text-muted-foreground mt-2">
- ※ 위 표는 기본 연봉만 반영. OPI/TAI 성과급은 별도. 실제 타결 인상률은 평균 6.2%입니다.
+ ※ 연봉에 인상률을 곱한 값입니다(만원 반올림). OPI·TAI는 넣지 않았습니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">💡 인상분을 받을 때 챙길 4가지</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">💡 인상 뒤에 챙길 4가지</h2>
 
 <ul class="space-y-3 mt-4">
- <li><strong>① 소급분 일시 입금:</strong> 인상분은 2026년 3월 급여부터 소급됩니다. 한 번에 들어온 소급분은 단기 적금이나 CMA로 분산하면 이자 손실을 줄일 수 있습니다.</li>
+ <li><strong>① 소급분 확인:</strong> 인상분은 2026년 3월 급여부터 소급됩니다. 급여명세서에서 소급 금액과 공제액을 확인하세요.</li>
  <li><strong>② 세율 구간 변동 가능:</strong> 인상분이 과세표준 1.5억·3억·5억 구간을 넘기는 직원은 구간 변동을 미리 계산해야 합니다.</li>
  <li><strong>③ 우리사주 청약 한도 재계산:</strong> 연봉의 일정 비율로 한도가 설정되는 경우, 인상분만큼 청약 가능액이 늘어납니다.</li>
- <li><strong>④ 주택대출 한도 재산정 가능:</strong> 연봉 증가는 DSR·DTI 한도 확대로 이어집니다. 대출 갈아타기·증액 계획이 있다면 협상 타결 직후가 적기.</li>
+ <li><strong>④ 주택대출 한도 재산정 가능:</strong> 연봉이 늘면 DSR 한도도 늘어납니다. 대출 계획이 있다면 바뀐 소득으로 한도를 다시 확인하세요.</li>
 </ul>
 
 ${DISCLAIMER_HTML}
@@ -165,8 +153,9 @@ const PS_ROW_2025 = psGuideRow(2025);
 
 const skHynixWage2026 = `
 <p class="lead">
- SK하이닉스는 2024~2025년 HBM3E 슈퍼사이클로 사상 최대 PS(이익분배금)를 직원에게 지급했습니다.
- 2026년 임금협상은 9월에 타결됐습니다: <strong>기본급 6.3% 인상, 새 PS는 현금 50%, 자사주 30%, 이연 20%</strong>
+ SK하이닉스 2026년 임금협상은 9월 조합원 투표로 타결됐습니다.
+ <strong>기본급 6.3% 인상, 새 PS는 현금 50%, 자사주 30%, 이연 20%</strong>입니다.
+ 2025년분 PS(이익분배금)는 <a href="https://www.newsis.com/view/NISX20260204_0003502924" target="_blank" rel="noopener noreferrer">기본급의 2,964%</a>였습니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">💰 SK하이닉스 보상 구조 한눈에</h2>
@@ -182,18 +171,18 @@ const skHynixWage2026 = `
  </div>
  <div class="bg-card p-5 rounded-xl border border-border">
   <h4 class="font-bold mb-2">③ PI (생산성 격려금)</h4>
-  <p class="text-sm text-muted-foreground">반기 단위 사업부 KPI 평가. 연 2회. 최고 등급 시 기본급의 100~150%.</p>
+  <p class="text-sm text-muted-foreground">반기 영업이익률로 정함. 연 2회. 30% 이상이면 기본급의 150%.</p>
  </div>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📈 PS 5년 추이와 2026년 전망</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📈 PS 5년 추이와 2026년 실적</h2>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
   <thead class="bg-secondary">
    <tr>
     <th class="p-3 text-left">연도</th>
-    <th class="p-3 text-left">영업이익(추정)</th>
+    <th class="p-3 text-left">영업이익(공시)</th>
     <th class="p-3 text-left">PS 지급률(기본급 기준)</th>
     <th class="p-3 text-left">시장 상황</th>
    </tr>
@@ -201,7 +190,7 @@ const skHynixWage2026 = `
   <tbody>
    <tr class="border-t border-border">
     <td class="p-3">2021</td>
-    <td class="p-3">12조원</td>
+    <td class="p-3">12.4조원</td>
     <td class="p-3">1,000%</td>
     <td class="p-3">호황</td>
    </tr>
@@ -219,7 +208,7 @@ const skHynixWage2026 = `
    </tr>
    <tr class="border-t border-border bg-primary/5">
     <td class="p-3 font-bold">2024</td>
-    <td class="p-3 font-bold">23조원</td>
+    <td class="p-3 font-bold">23.5조원</td>
     <td class="p-3 font-bold text-primary">1,500%</td>
     <td class="p-3">HBM 본격 매출</td>
    </tr>
@@ -227,38 +216,37 @@ const skHynixWage2026 = `
     <td class="p-3 font-bold">2025</td>
     <td class="p-3 font-bold">${PS_ROW_2025.op}</td>
     <td class="p-3 font-bold text-primary">${PS_ROW_2025.ps} 지급</td>
-    <td class="p-3">HBM3E 양산 안정화</td>
+    <td class="p-3">PS 상한 폐지</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3 font-bold">2026 (정정)</td>
-    <td class="p-3"><s>30~35조원</s></td>
-    <td class="p-3"><s>1,000~1,500%</s></td>
-    <td class="p-3">HBM4 진입, 기존 전망 철회</td>
+    <td class="p-3 font-bold">2026</td>
+    <td class="p-3">181.5조원</td>
+    <td class="p-3">2027년 확정</td>
+    <td class="p-3">1~3분기 누적</td>
    </tr>
   </tbody>
  </table>
 </div>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">🎯 2026년 임단협 핵심 변수</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">🎯 2026년 임단협 합의 결과</h2>
 
-<h3 class="text-xl font-bold mt-8 mb-3">변수 1. 기본급 인상률</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">1. 기본급 인상률</h3>
 <p>
+ 2026년 인상률은 <strong>6.3%</strong>입니다.
  2025년 임단협에서는 6.0% 인상됐습니다.
- 2026년은 사상 최대 이익으로 노조 요구안이 7~9%대로 상향될 수 있다고 봤습니다.
- <strong>당시의 추정: 5.5~7.0%</strong>
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">변수 2. PS 산정 기준 변경 가능성</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">2. PS 지급 방식</h3>
 <p>
- PS는 영업이익 일정 비율 자체에 연동되지만, '기본급'을 기준으로 환산하는 점이 직원 만족도에 영향을 줍니다.
- 노조는 산정 기준을 '통상임금' 또는 '총연봉'으로 확대 적용해달라는 요구를 반복해왔습니다.
- 이 변경이 실현되면 같은 영업이익에서도 직원 수령액이 20~30% 증가하는 효과가 있습니다.
+ 재원은 영업이익의 10%이고 상한은 없습니다. 이 기준은 그대로입니다.
+ 2026년분부터는 당해에 현금 50%와 자사주 30%를 받고, 1년 뒤와 2년 뒤에 주식으로 10%씩 더 받습니다.
+ 지급률이 기본급의 1,000%에 못 미치면 <a href="https://news.mtn.co.kr/news-detail/2026091609515468850" target="_blank" rel="noopener noreferrer">전액 현금</a>으로 받습니다.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">변수 3. PI 등급 분포 조정</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">3. PI 지급률 기준</h3>
 <p>
- PI는 사업부별로 'S/A/B/C/D' 5단계 등급으로 지급되며, 최고 등급(S) 비율을 현재 약 10%에서 20%로 확대해달라는 요구가 있습니다.
- 호황기에 사업부 간 격차가 작아지고 있다는 점이 노조의 근거입니다.
+ <a href="https://www.etoday.co.kr/news/view/2297461" target="_blank" rel="noopener noreferrer">보도된</a> PI 지급률은 반기 영업이익률에 따라 정해집니다.
+ 영업이익률 30% 이상이면 기본급의 150%, 15% 이상이면 125%, 0% 이상이면 100%입니다.
 </p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">💡 PS 받고 나면 해야 할 3가지</h2>
@@ -289,7 +277,7 @@ const samsungHynix2026Deepdive = `
  단순 연봉 비교를 넘어 OPI vs PS, TAI vs PI, 자사주 제도, 사이클 노출도, 그리고 직원이 실제 느끼는 '체감 보상'까지 종합 비교합니다.
 </p>
 
-<h2 class="mt-12 text-2xl font-bold text-primary">📊 종합 보상 비교표 (2026년 기준 추정)</h2>
+<h2 class="mt-12 text-2xl font-bold text-primary">📊 종합 보상 비교표 (공시·보도 기준)</h2>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
@@ -312,19 +300,19 @@ const samsungHynix2026Deepdive = `
     <td class="p-3">PS(연 1회) + PI(반기 2회)</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">2024 호황기 성과급</td>
+    <td class="p-3">2024년분 성과급</td>
     <td class="p-3">연봉의 14%</td>
     <td class="p-3 font-bold">연봉의 75%</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">2023 다운사이클 성과급</td>
+    <td class="p-3">2023년분 성과급</td>
     <td class="p-3 font-bold text-amber-600">OPI 0%</td>
     <td class="p-3 text-red-600">PS 0%</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">자사주 제도</td>
-    <td class="p-3">우리사주 + 매입대출 이자 보전</td>
-    <td class="p-3">우리사주 + 매입대출 이자 보전</td>
+    <td class="p-3">자사주 지급</td>
+    <td class="p-3">DS 특별경영성과급 전액</td>
+    <td class="p-3">2026년분 PS의 절반</td>
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">근무지</td>
@@ -334,17 +322,17 @@ const samsungHynix2026Deepdive = `
    <tr class="border-t border-border">
     <td class="p-3">사택/주거지원</td>
     <td class="p-3">기숙사·사택·주거지원금</td>
-    <td class="p-3">기숙사·사택·해피프라이데이(월 1회 휴무)</td>
+    <td class="p-3">기숙사·사택</td>
+   </tr>
+   <tr class="border-t border-border">
+    <td class="p-3">2025년분 성과급</td>
+    <td class="p-3"><a href="https://ceoscoredaily.com/page/view/2026011616174554519" target="_blank" rel="noopener noreferrer">연봉의 47%</a></td>
+    <td class="p-3 font-bold"><a href="https://www.newsis.com/view/NISX20260204_0003502924" target="_blank" rel="noopener noreferrer">연봉의 148%</a></td>
    </tr>
    <tr class="border-t border-border bg-primary/5">
-    <td class="p-3 font-bold">10년차 호황기 총보상 추정</td>
-    <td class="p-3 font-bold">1.5~1.7억원</td>
-    <td class="p-3 font-bold text-primary">1.7~2.2억원</td>
-   </tr>
-   <tr class="border-t border-border bg-amber-50 dark:bg-amber-950/20">
-    <td class="p-3 font-bold">10년차 다운사이클 총보상 추정</td>
-    <td class="p-3 font-bold text-amber-700">1.1~1.3억원</td>
-    <td class="p-3 font-bold text-amber-700">0.9~1.1억원</td>
+    <td class="p-3 font-bold">연봉 1억원의 2025년분</td>
+    <td class="p-3 font-bold">4,700만원</td>
+    <td class="p-3 font-bold">1억 4,820만원</td>
    </tr>
   </tbody>
  </table>
@@ -377,10 +365,10 @@ const samsungHynix2026Deepdive = `
  SK하이닉스는 2027년 이후 미국 인디애나 첨단 패키징 공장 가동 시 일부 인력 해외 파견 기회 확대.
 </p>
 
-<h3 class="text-xl font-bold mt-8 mb-3">5. 자사주 매입의 장기 ROI</h3>
+<h3 class="text-xl font-bold mt-8 mb-3">5. 자사주로 받는 성과급</h3>
 <p>
- 두 회사 모두 우리사주 매입 시 매입대출 이자 보전 제도가 있습니다.
- 다만 사이클 정점(2026~2027 추정)에 매입한 자사주는 이듬해 조정 국면에서 일시적 평가손이 발생할 수 있어 분할 매입이 안전.
+ 두 회사 모두 성과급의 일부를 자사주로 줍니다.
+ 주가가 내리면 받은 주식의 값도 줄어듭니다. 언제부터 팔 수 있는지 먼저 확인하세요.
 </p>
 
 <h3 class="text-xl font-bold mt-8 mb-3">6. 워라밸과 라이프스타일</h3>
@@ -1014,8 +1002,8 @@ ${DISCLAIMER_HTML}
 export const semiconductorDeepdiveGuides = [
  {
   slug: "samsung-wage-negotiation-2026",
-  title: "삼성전자 2026 임금협상 타결 — 평균 6.2% 인상, OPI·복지 핵심 쟁점",
-  description: "2026년 5월 27일 투표로 타결된 삼성전자 임금협상. 5가지 핵심 쟁점, 직급별 예상 인상폭, 소급분 가계 준비까지.",
+  title: "삼성전자 2026 임금협상 타결 — 평균 6.2% 인상, OPI 유지",
+  description: "2026년 5월 27일 투표로 타결된 삼성전자 임금협상. 핵심 합의 결과, 연봉별 실제 인상폭, 소급분 가계 준비까지.",
   category: "주식",
   tags: ["삼성전자", "임금협상", "OPI", "TAI", "2026", "노사협상"],
   level: "중급" as const,

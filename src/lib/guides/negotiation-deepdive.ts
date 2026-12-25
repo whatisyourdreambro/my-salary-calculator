@@ -421,7 +421,7 @@ export const negotiationGuides = [
  {
  slug: "career-change-mid-level",
  title: "5~10년차 경력자 이직: 시니어 점프와 임원급 진입의 갈림길",
- description: "5년차 시니어 점프 시점, 8년차 리더십 검증, 10년차 임원급 진입. 직급별 연봉 인상폭과 협상 포인트.",
+ description: "5년차 시니어 점프 시점, 8년차 리더십 검증, 10년차 임원급 진입. 직급별 협상 포인트.",
  category: "커리어",
  tags: ["경력 이직", "시니어", "리더십", "임원"],
  level: "고급" as const,
@@ -430,25 +430,24 @@ export const negotiationGuides = [
  content: `
 <p class="lead">5~10년차 경력자의 이직은 단순 연봉 점프가 아닌 <strong>커리어 트랙의 분기점</strong>입니다. 시니어 → 리드 → 임원급으로 가는 길에서 잘못된 이직 한 번에 5년을 잃을 수 있습니다.</p>
 
-<h2>📊 직급별 추정 연봉 (IT 대기업 기준)</h2>
+<h2>📊 IT 회사 평균 급여 (2025년)</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
 <table class="w-full text-sm">
-<thead><tr><th>직급</th><th>경력 (년차)</th><th>연봉 범위 (영끌)</th></tr></thead>
+<thead><tr><th>회사</th><th>평균 근속</th><th>1인 평균 급여</th></tr></thead>
 <tbody>
-<tr><td>주니어</td><td>1~3</td><td>5,500~7,500만</td></tr>
-<tr><td>시니어</td><td>4~7</td><td>0.8~1.2억</td></tr>
-<tr><td>리드 (Tech Lead/PM)</td><td>7~10</td><td>1.2~1.8억</td></tr>
-<tr><td>스태프/프린시플</td><td>10~13</td><td>1.5~2.5억</td></tr>
-<tr><td>VP/Director</td><td>13~</td><td>2~5억+</td></tr>
+<tr><td><a href="/salary-db/naver">네이버</a></td><td>7.7년</td><td>1.46억</td></tr>
+<tr><td><a href="/salary-db/samsung-sds">삼성SDS</a></td><td>17.2년</td><td>1.38억</td></tr>
+<tr><td><a href="/salary-db/kakao">카카오</a></td><td>6.3년</td><td>1.09억</td></tr>
 </tbody>
 </table>
+<p class="mt-3 text-sm">각 회사 2025년 사업보고서의 전 직원 평균입니다. 직급별 연봉은 공시되지 않습니다.</p>
 </div>
 
 <h2>🎯 5년차 — 시니어 점프 시점</h2>
 <p>주니어에서 시니어로 가는 골든타임. 회사 내 승진과 외부 이직 중 선택.</p>
 <ul>
-<li><strong>회사 내 승진</strong>: 안정적이지만 +10~15% 인상이 일반적</li>
-<li><strong>외부 이직</strong>: +25~35% 가능, 대신 적응 비용</li>
+<li><strong>회사 내 승진</strong>: 안정적이지만 인상 폭이 작은 편</li>
+<li><strong>외부 이직</strong>: 연봉 협상 가능, 대신 적응 비용</li>
 </ul>
 <p><strong>외부 이직이 유리한 경우:</strong> 본인 회사가 업계 평균보다 낮은 인상률, 직급 정체, 커리어 패스 한계.</p>
 
@@ -458,7 +457,6 @@ export const negotiationGuides = [
 <p><strong>리더십 트랙 (People Manager):</strong></p>
 <ul>
 <li>팀원 N명 관리, 평가·채용·해고 권한</li>
-<li>연봉 인상폭 +20~30%</li>
 <li>임원급(Director, VP)으로 이어지는 길</li>
 <li>실무는 줄고 회의·의사결정 중심</li>
 </ul>
@@ -485,7 +483,7 @@ export const negotiationGuides = [
 <p>현재 시니어 → 새 회사에서 리드급으로 점프 협상. 회사가 직급을 맞춰주지 않으면 연봉만 올려도 장기적으로 손해.</p>
 
 <h3>2. 사이닝 보너스 적극 협상</h3>
-<p>시니어 이상은 이전 회사 RSU 손실이 큼. 사이닝 보너스로 보상 요구. 외국계는 5,000만 이상도 가능.</p>
+<p>시니어 이상은 이전 회사 RSU 손실이 큼. 사이닝 보너스로 보상 요구.</p>
 
 <h3>3. 책임 범위 명확화</h3>
 <p>"시니어 백엔드 개발자"인데 실제로 PM 역할까지 하라고 하면 직급·연봉 재협상.</p>

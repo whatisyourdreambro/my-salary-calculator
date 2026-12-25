@@ -258,11 +258,11 @@ export const hotKeywordsGuides = [
 <h2>💰 예상 수령액 계산 기준</h2>
 <p>국민연금 수령액은 <strong>A값(전체 가입자 평균 소득)과 B값(본인 평균 소득), 가입 기간</strong>으로 결정됩니다.</p>
 <div class="bg-secondary/30 p-4 rounded-xl mt-4">
-<p><strong>어림 계산 예시:</strong></p>
+<p><strong>계산 예 (40년 가입 43% 기준):</strong></p>
 <ul>
-<li>월 소득 300만원 × 20년 가입 → 예상 수령 약 55~65만원/월</li>
-<li>월 소득 300만원 × 30년 가입 → 예상 수령 약 75~90만원/월</li>
-<li>월 소득 400만원 × 30년 가입 → 예상 수령 약 90~110만원/월</li>
+<li>월 소득 300만원 × 10년 가입 → 월 약 32만원</li>
+<li>월 소득 300만원 × 20년 가입 → 월 약 65만원</li>
+<li>월 소득 300만원 × 30년 가입 → 월 약 97만원</li>
 </ul>
 </div>
 
@@ -277,10 +277,10 @@ export const hotKeywordsGuides = [
 <table class="w-full text-sm border-collapse mt-4">
 <tr class="bg-primary/10"><th class="p-2 text-left">구분</th><th class="p-2">수령 시작 나이</th><th class="p-2">지급액 변화</th><th class="p-2">적합한 경우</th></tr>
 <tr class="border-b"><td class="p-2 font-bold">조기수령</td><td class="p-2">58~62세</td><td class="p-2 text-red-500">1년당 6% 감액</td><td class="p-2">건강 우려, 당장 필요</td></tr>
-<tr class="border-b"><td class="p-2 font-bold">정상수령</td><td class="p-2">63세 (→65세)</td><td class="p-2">기준 100%</td><td class="p-2">일반적인 선택</td></tr>
+<tr class="border-b"><td class="p-2 font-bold">정상수령</td><td class="p-2">63세</td><td class="p-2">기준 100%</td><td class="p-2">일반적인 선택</td></tr>
 <tr><td class="p-2 font-bold">연기수령</td><td class="p-2">최대 68세까지</td><td class="p-2 text-green-500">1년당 7.2% 증액</td><td class="p-2">건강·장수, 다른 소득 있음</td></tr>
 </table>
-<p class="text-sm text-muted-foreground mt-2">※ 2033년까지 단계적으로 정상수령 나이가 65세로 상향됩니다.</p>
+<p class="text-sm text-muted-foreground mt-2">※ 1961~1964년생 기준입니다. 1969년생부터는 65세입니다.</p>
 
 <h2>💡 가입 기간 늘리는 전략</h2>
 <h3 class="text-lg font-bold mt-4">1. 임의가입 (전업주부·학생·무직자)</h3>
@@ -640,12 +640,12 @@ export const hotKeywordsGuides = [
 <h2>🏗️ 3층 연금 구조</h2>
 <div class="bg-secondary/30 p-6 rounded-xl mt-4 border border-primary/10">
 <table class="w-full text-sm border-collapse">
-<tr class="bg-primary/10"><th class="p-2 text-left">층</th><th class="p-2">구분</th><th class="p-2">특징</th><th class="p-2 text-right">예상 월 수령액</th></tr>
-<tr class="border-b"><td class="p-2 font-bold text-blue-600">1층</td><td class="p-2">국민연금</td><td class="p-2">의무 가입, 국가 보장</td><td class="p-2 text-right">70~120만원</td></tr>
-<tr class="border-b"><td class="p-2 font-bold text-green-600">2층</td><td class="p-2">퇴직연금 (DC/DB)</td><td class="p-2">회사 의무 제공</td><td class="p-2 text-right">30~80만원</td></tr>
-<tr><td class="p-2 font-bold text-orange-600">3층</td><td class="p-2">개인연금 (IRP/연금저축)</td><td class="p-2">자발적, 세액공제 혜택</td><td class="p-2 text-right">30~100만원+</td></tr>
+<tr class="bg-primary/10"><th class="p-2 text-left">층</th><th class="p-2">구분</th><th class="p-2">특징</th></tr>
+<tr class="border-b"><td class="p-2 font-bold text-blue-600">1층</td><td class="p-2">국민연금</td><td class="p-2">의무 가입, 국가 보장</td></tr>
+<tr class="border-b"><td class="p-2 font-bold text-green-600">2층</td><td class="p-2">퇴직연금 (DC/DB)</td><td class="p-2">회사 의무 제공</td></tr>
+<tr><td class="p-2 font-bold text-orange-600">3층</td><td class="p-2">개인연금 (IRP/연금저축)</td><td class="p-2">자발적, 세액공제 혜택</td></tr>
 </table>
-<p class="mt-3 font-bold text-primary">목표: 3층 합산 월 200~300만원 이상 확보</p>
+<p class="mt-3 font-bold text-primary">월 예상액은 층별로 따로 계산해 더하세요.</p>
 </div>
 
 <h2>🏦 퇴직연금 DC형 vs DB형 — 어떤 게 유리한가요?</h2>
