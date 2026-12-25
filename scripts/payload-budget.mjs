@@ -10,19 +10,16 @@
 //   layout 이 모듈 스코프 맵 전체를 클라이언트 컴포넌트 props 로 넘겨 하위 모든 쪽이 같은 맵을 한 번씩 싣는 구조라,
 //   쪽당 합산이 조용히 커졌다. 이 스크립트는 고정 표본 9쪽의 HTML·RSC 를 직접 재서 두 규칙으로 본다.
 //
-// 규칙 ① 표본별 HTML·RSC brotli(품질 11) 상한 = seo-int 167d6faa 빌드 값 +10%(BUDGETS). main 이 아니라 seo-int 기준인 이유:
-//   main 기준이면 10/13 SEO 푸시(가이드 HTML br +40%)가 즉시 실패한다. 정당한 증가는 BUDGETS 를 커밋 본문에 사유와 함께 올린다.
+// 규칙 ① 표본별 HTML·RSC brotli(품질 11) 상한 = 실측 +10%(BUDGETS). 정당한 증가는 BUDGETS 를 커밋 본문에 사유와 함께 올린다.
 // 규칙 ② 같은 클라이언트 참조(모듈 id + export)의 props(children 제외, 참조 행 풀어서) 직렬화가 2KB 이상이고 params 가 다른
 //   표본 2쪽 이상에서 바이트 동일하면 경고 — layout 맵 직렬화(쪽마다 같은 맵 전체)를 정확히 잡는다. 크기만 보는 규칙(3KB)은
 //   정상 쪽별 데이터(회사 요약 등)까지 잡아서 쓰지 않는다. Next 의 layout-router(공통 오류 화면)만 세지 않는다 —
 //   어느 쪽에나 있고 우리가 줄일 수 없다. next/script 같은 다른 외부 컴포넌트의 props 는 우리가 넣은 값이라 그대로 센다.
 //
-// 도입 모드: 보고 모드(ENFORCE 비어 있음 → 경고만, exit 0). 2026-12-25 에 잰 빌드에서도 GuideSupplement·CompanyRelatedJobs 의
-//   맵 전체가 쪽마다 실려 있다 — 아래 두 배포가 아직이라 강제로 바꾸지 않았다.
-//   - WP-08(가이드 슬롯 PC-02) 배포일: ENFORCE.families 에 "guides" 를 넣고 guides BUDGETS 를 새 값 +10% 로 다시 잡는다.
-//   - WP-09(회사 PC-01) 배포일: ENFORCE.families 에 "salary-db", ENFORCE.duplicateProps = true.
-//   --enforce 는 그 전환을 미리 돌려 보는 용도(커밋 없이). 종료 코드는 파이프 없이 직접 읽는다.
-// 종료 코드: 0 통과(보고 모드 경고 포함) · 1 강제 규칙 위반, 인자 오류, .next·표본 파일 없음.
+// 강제(2026-12-25~): guides·salary-db 의 상한과 규칙 ②. layout 이 넘기던 맵 셋(GuideSupplement 64,735B · CompanyRelatedJobs 13,348B ·
+//   CompanyNextSteps 10,015B)을 병렬 라우트 @below 가 그 쪽의 몫만 그리게 바꾼 뒤 켰다(WP-08·WP-09). 나머지 템플릿은 경고만.
+//   --enforce 는 다른 조합을 돌려 보는 용도(ENFORCE 를 대신한다). 종료 코드는 파이프 없이 직접 읽는다.
+// 종료 코드: 0 통과(강제하지 않는 경고 포함) · 1 강제 규칙 위반, 인자 오류, .next·표본 파일 없음.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -44,25 +41,26 @@ export const SAMPLES = [
 ];
 
 /**
- * 규칙 ① 상한(바이트, brotli 품질 11, Node 22.19) = seo-int 167d6faa 빌드(2026-09-29 14:20, BUILD_ID r3WJHZIARe6__4Mw3N7Oj)
- * 실측 × 1.1 올림. 주석 = 실측 HTML br / RSC br. 바꿀 때는 커밋 본문에 두 빌드의 표를 붙인다.
+ * 규칙 ① 상한(바이트, brotli 품질 11, Node 22.19) = 실측 × 1.1 올림. 주석 = 실측 HTML br / RSC br. 바꿀 때는 커밋 본문에 두 빌드의 표를 붙인다.
+ * salary-db·guides = 2026-12-25 광고 없는 빌드(병렬 라우트 @below 도입 뒤). calc·salary·홈 = seo-int 167d6faa(2026-09-29).
+ * 2026-12-25 도입 직전 빌드(17cb05dfd): salary-db 49,810/29,133 · 30,361/16,919 · 31,971/18,098, guides 43,529/27,568 · 43,385/26,774.
  * 참고 main 4ef59a4b(3301 빌드): salary-db 47,073/24,439 · 27,519/11,863 · 29,191/12,994, guides 30,996/13,169 · 30,836/12,347,
  *   calc 23,961/6,852 · 41,138/17,008, salary 27,691/9,851, 홈 29,756/11,949.
  */
 export const BUDGETS = {
-  "salary-db/samsung-electronics": { htmlBr: 61_741, rscBr: 35_716 }, // 56,128 / 32,469
-  "salary-db/listed/000020": { htmlBr: 39_715, rscBr: 21_897 }, // 36,104 / 19,906
-  "salary-db/compare/11st-vs-musinsa": { htmlBr: 41_195, rscBr: 23_063 }, // 37,450 / 20,966
-  "guides/annual-leave-allowance": { htmlBr: 46_758, rscBr: 26_981 }, // 42,507 / 24,528
-  "guides/nurse-salary": { htmlBr: 46_693, rscBr: 26_069 }, // 42,448 / 23,699
+  "salary-db/samsung-electronics": { htmlBr: 45_428, rscBr: 22_883 }, // 41,298 / 20,802
+  "salary-db/listed/000020": { htmlBr: 23_885, rscBr: 9_289 }, // 21,713 / 8,444
+  "salary-db/compare/11st-vs-musinsa": { htmlBr: 25_568, rscBr: 10_444 }, // 23,243 / 9,494
+  "guides/annual-leave-allowance": { htmlBr: 29_152, rscBr: 11_795 }, // 26,501 / 10,722
+  "guides/nurse-salary": { htmlBr: 32_089, rscBr: 14_337 }, // 29,171 / 13,033
   "calc/bmi-quick": { htmlBr: 26_916, rscBr: 7_544 }, // 24,469 / 6,858
   "calc/samsung-bonus": { htmlBr: 44_985, rscBr: 18_403 }, // 40,895 / 16,730
   "salary/50000000": { htmlBr: 31_706, rscBr: 11_788 }, // 28,823 / 10,716
   index: { htmlBr: 32_830, rscBr: 13_218 }, // 29,845 / 12,016
 };
 
-/** 강제 전환 — 보고 모드에서는 비워 둔다(위 도입 모드 참조). */
-export const ENFORCE = { families: [], duplicateProps: false };
+/** 넘으면 실패시키는 것(위 '강제' 참조). 나머지 표본은 경고만 낸다. */
+export const ENFORCE = { families: ["guides", "salary-db"], duplicateProps: true };
 
 export const DUP_MIN_BYTES = 2048;
 const LAYOUT_ROUTER_RE = /^node_modules\/next\/dist\/(?:esm\/)?client\/components\/layout-router\.js$/;
@@ -71,7 +69,7 @@ export const BROTLI_QUALITY = 11;
 export const USAGE = [
   "사용법: node scripts/payload-budget.mjs --next <.next 경로> [--next <다른 .next>] [--enforce guides,salary-db,dup]",
   "  --next P     next build 산출물 폴더(.next). 여러 번 주면 빌드별 표 + 표본별 차이 표",
-  "  --enforce L  보고 모드 대신 강제할 것(쉼표): 표본 family(salary-db·guides·calc·salary·home) 또는 dup(규칙 ②)",
+  "  --enforce L  기본값 대신 강제할 것(쉼표): 표본 family(salary-db·guides·calc·salary·home) 또는 dup(규칙 ②)",
 ].join("\n");
 
 const br = (buf) => brotliCompressSync(buf, { params: { [constants.BROTLI_PARAM_QUALITY]: BROTLI_QUALITY } }).length;
@@ -260,7 +258,7 @@ export function report(build, { budgets = BUDGETS, enforce = ENFORCE } = {}) {
   const verdicts = budgetVerdicts(build.rows, { budgets, enforce });
   let failures = 0;
   let warnings = 0;
-  lines.push("규칙 ① 표본별 brotli(품질 11) 상한 = seo-int 167d6faa 빌드 +10%");
+  lines.push("규칙 ① 표본별 brotli(품질 11) 상한 = 실측 +10%");
   lines.push("");
   lines.push("| 표본 | 템플릿 | HTML | HTML br | 상한 | RSC | RSC br | 상한 | 판정 |");
   lines.push("|---|---|---:|---:|---:|---:|---:|---:|---|");
