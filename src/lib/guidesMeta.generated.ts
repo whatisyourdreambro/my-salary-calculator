@@ -3038,7 +3038,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1316
+  "contentChars": 1308
  },
  {
   "slug": "newlywed-didimdol-bomgijari-2026",
@@ -3205,7 +3205,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1583
+  "contentChars": 1591
  },
  {
   "slug": "gangnam-vs-gangbuk-prop-tax-2026",
@@ -3561,7 +3561,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "fund-sell-timing-tax-2026",
   "title": "펀드 매도 시점 — 분배락 전후 세금 차이",
-  "description": "국내 주식형 비과세, 해외 주식형 15.4%, 채권형 15.4%. 국내 주식형은 분배락 직전 매도 시 분배금 세금 없음.",
+  "description": "국내 주식형 비과세, 해외 주식형 15.4%, 채권형 15.4%. 국내 주식형 ETF는 분배락 전에 팔면 분배금 세금 없음.",
   "category": "투자",
   "tags": [
    "펀드",

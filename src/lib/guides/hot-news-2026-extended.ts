@@ -17,9 +17,9 @@ import { formatManwonKorean } from "@/lib/manwonFormat";
 const newlywedAssetTax = `
 <p class="lead">혼인했다고 모든 세금의 공제 한도가 두 배가 되지는 않습니다. 부부 각자의 소득, 자산 명의와 지분, 실제 지출자를 나누어 확인해야 합니다.</p>
 <h2>부부 자산·공제를 비교하는 다섯 가지 질문</h2>
-<ol><li><strong>주식은 누가 소유하고 매도했나요?</strong> 국내 상장 장내 소액주주와 국외주식의 과세는 다릅니다. 상대 배우자의 사용하지 않은 공제를 자신의 매도에 합산할 수 있다고 가정하지 마세요.</li><li><strong>명의를 바꾸나요?</strong> 배우자 증여는 기존 10년간 증여 내역, 재산 평가와 이후 처분 과세를 함께 확인해야 합니다. 공동명의 전환 자체의 비용도 별개입니다.</li><li><strong>주택 지분은 얼마인가요?</strong> 종부세는 인별 9억원 공제가 기본이며 1세대 1주택자는 12억원, 2027년분부터 거주 주택은 14억원입니다. 50:50 공동명의는 고령·장기보유 공제까지 비교해야 합니다.</li><li><strong>부양가족 소득 요건을 충족하나요?</strong> 같은 가족을 부부가 중복 공제할 수 없습니다. 배우자 본인의 소득과 실제 부양 관계를 확인합니다.</li><li><strong>누가 지출했나요?</strong> 신용카드·의료비·교육비는 각각 소득·연령·지출자 조건이 다릅니다. 맞벌이 배우자의 지출을 한쪽에 자유롭게 합산할 수 있는 것은 아닙니다.</li></ol>
+<ol><li><strong>주식은 누가 소유하고 매도했나요?</strong> 국내 상장 장내 소액주주와 국외주식의 과세는 다릅니다. 상대 배우자의 사용하지 않은 공제를 자신의 매도에 합산할 수 있다고 가정하지 마세요.</li><li><strong>명의를 바꾸나요?</strong> 배우자 증여는 기존 10년간 증여 내역, 재산 평가와 이후 처분 과세를 함께 확인해야 합니다. 공동명의 전환 자체의 비용도 별개입니다.</li><li><strong>주택 지분은 얼마인가요?</strong> 2026년분 종부세는 인별 9억원, 1세대 1주택자는 12억원을 공제하고 2027년분부터 거주 여부로 달라집니다. 50:50 공동명의는 고령·장기보유 공제까지 비교해야 합니다.</li><li><strong>부양가족 소득 요건을 충족하나요?</strong> 같은 가족을 부부가 중복 공제할 수 없습니다. 배우자 본인의 소득과 실제 부양 관계를 확인합니다.</li><li><strong>누가 지출했나요?</strong> 신용카드·의료비·교육비는 각각 소득·연령·지출자 조건이 다릅니다. 맞벌이 배우자의 지출을 한쪽에 자유롭게 합산할 수 있는 것은 아닙니다.</li></ol>
 <h2>같은 가격의 집도 결과가 달라지는 이유</h2>
-<p>공시가격 18억원인 주택 한 채를 부부가 50:50으로 소유하고 각자의 다른 주택이 없다면, 지분별 9억원에서 일반 공제 9억원을 빼는 구조를 먼저 비교합니다. 단독명의의 1주택 공제와 결과가 다르며, 취득·증여·처분세까지 포함해 항상 공동명의가 유리하다는 뜻은 아닙니다.</p>
+<p>공시가격 18억원인 주택 한 채만 부부가 50:50으로 소유하면, 2026년분은 지분별 9억원에서 공제 9억원을 빼는 구조를 먼저 비교합니다. 단독명의의 1주택 공제와 결과가 다르며, 취득·증여·처분세까지 포함해 항상 공동명의가 유리하다는 뜻은 아닙니다.</p>
 <p>근거: <a href="https://i.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7735&amp;mi=2353">국세청 종합부동산세 흐름도</a> · <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&amp;nttSn=1348384">국세청 주식 과세 대상 안내</a>.</p>
 <p><a href="/guides/one-home-prop-tax-12eok-2026">주택 공제와 과세표준 예시</a> · <a href="/guides/marriage-tax-benefits-2026">혼인 세액공제 조건</a> · <a href="/calc/child-deduction">자녀공제액 확인</a></p>
 `;
@@ -238,7 +238,7 @@ const newlywedLoanLimit = `
 `;
 
 const newlywedJointOwnership = `
-<p class="lead">신혼부부 주택 공동명의 vs 단독명의 — 종부세·양도세·증여세가 다름. 종부세 공제는 단독 1주택 12억(2027년분부터 거주 14억), 공동 9억씩 18억. 12억~14억 초과부터 공동명의가 유리하기 쉬움.</p>
+<p class="lead">신혼부부 주택 공동명의 vs 단독명의 — 종부세·양도세·증여세가 다름. 종부세 공제는 단독 12억, 공동 9억씩 18억(2027년분부터 단독 거주 14억, 공동 비거주 6억씩). 2026년 12억 초과는 공동명의가 유리하기 쉬움.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📊 1주택 시 비교</h2>
 <div class="overflow-x-auto my-6"><table class="w-full text-sm border border-border"><thead class="bg-secondary"><tr><th class="p-3">공시가 (종부세, 재산세 공제 전)</th><th class="p-3">단독명의</th><th class="p-3">공동명의(50:50)</th></tr></thead><tbody>
@@ -253,7 +253,7 @@ const newlywedJointOwnership = `
 <li>· 공시가 12억 이하: <strong>단독·공동 모두 종부세 0원</strong></li>
 <li>· 12~18억: <strong>공동명의 유리</strong> (각 9억 = 18억 공제 → 0원)</li>
 <li>· 18억+: <strong>공동명의가 대체로 유리</strong> — 단 단독 1세대1주택은 고령자·장기보유 세액공제(최대 80%) 비교</li>
-<li>· 공동명의 1주택 특례: 9월 16~30일 신청하면 1세대1주택자(12억 공제·세액공제)로 계산 가능 — 유리한 쪽 선택</li>
+<li>· 공동명의 1주택 특례: 9월 16~30일 신청하면 1세대1주택자(기본·세액공제)로 계산 가능 — 유리한 쪽 선택</li>
 </ul>
 
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련 도구</p><ul class="space-y-1 text-sm"><li>· <a href="/property-holding-tax-2026" class="text-primary underline">부동산 보유세 계산기</a></li></ul></div>
@@ -357,7 +357,7 @@ const leaseRightTax = `
 `;
 
 const farmlandForestTax = `
-<p class="lead">농지·임야 양도세는 일반 주택과 다른 특례 적용. 자경 농지 8년 이상 보유 시 양도세 100% 감면(연 1억 한도). 임야는 아래의 일반 토지 양도세 설명과 적용 조건을 따로 확인해야 합니다.</p>
+<p class="lead">농지·임야 양도세는 일반 주택과 다른 특례 적용. 자경 농지 8년 이상 경작 시 양도세 100% 감면(연 1억 한도). 임야는 아래의 일반 토지 양도세 설명과 적용 조건을 따로 확인해야 합니다.</p>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 자경 농지 8년 감면 요건</h2>
 <ul class="space-y-2 mt-4">
@@ -936,7 +936,7 @@ const fundSellTiming = `
 </ul>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">🎯 매도 타이밍 — 분배락 직전 vs 직후</h2>
-<p>국내 주식형은 분배락 직전 매도 시 차익만 남아 비과세. 분배락 후에는 받은 분배금에 15.4%. 해외·채권형은 언제든 이익에 과세.</p>
+<p>국내 주식형 ETF는 분배락 전에 팔면 차익 비과세. 분배락 후에는 받은 분배금에 15.4%. 해외·채권형은 언제든 이익에 과세.</p>
 
 <div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/tools/finance/stock-tax" class="text-primary underline">주식·펀드 세금 계산</a></li></ul></div>
 `;
@@ -1397,7 +1397,7 @@ export const hotNewsExtended: Guide[] = [
   { slug: "domestic-vs-overseas-etf-tax-2026", title: "국내상장 vs 해외 ETF 세금 — 5천 → 7천 매도 시 77만원 차이", description: "같은 S&P500이라도 TIGER(국내상장) 배당소득 15.4% vs SPY(미국) 22% 양도세. 2,000만원 차익 시 308만 vs 385만원, 약 77만원 차이.", category: "투자", tags: ["ETF", "양도세", "S&P500", "TIGER", "SPY", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: domesticVsOverseasEtf, lang: "ko" },
   { slug: "bond-investment-tax-2026", title: "채권 투자 세금 — 이자 15.4% 분리, 매매차익 비과세", description: "1억 국채 10년 5% 보유 시 연 이자 500만원 × 15.4% = 77만원 세금, 10년 누적 770만원. 매매차익은 일반인 비과세.", category: "투자", tags: ["채권", "국채", "이자소득세", "분리과세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: bondTax, lang: "ko" },
   { slug: "reits-tax-vs-direct-real-estate-2026", title: "리츠 vs 직접 부동산 — 5천 투자 연 6% 배당 시 46만원 세금만", description: "리츠 매매차익 비과세 + 배당 15.4% 분리 + 보유세 0원 + 취득세 0원. 직접 부동산 임대소득 종합과세 대비 40~60% 절세.", category: "투자", tags: ["REITs", "리츠", "부동산", "배당세", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: reitsTax, lang: "ko" },
-  { slug: "fund-sell-timing-tax-2026", title: "펀드 매도 시점 — 분배락 전후 세금 차이", description: "국내 주식형 비과세, 해외 주식형 15.4%, 채권형 15.4%. 국내 주식형은 분배락 직전 매도 시 분배금 세금 없음.", category: "투자", tags: ["펀드", "매도", "분배락", "분배금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: fundSellTiming, lang: "ko" },
+  { slug: "fund-sell-timing-tax-2026", title: "펀드 매도 시점 — 분배락 전후 세금 차이", description: "국내 주식형 비과세, 해외 주식형 15.4%, 채권형 15.4%. 국내 주식형 ETF는 분배락 전에 팔면 분배금 세금 없음.", category: "투자", tags: ["펀드", "매도", "분배락", "분배금", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: fundSellTiming, lang: "ko" },
   { slug: "child-fund-gift-strategy-2026", title: "자녀 명의 펀드 — 18세 6,760만원 만들기", description: "2,000만원을 연 7%로 18년 운용하면 세금·수수료 전 약 6,760만원. 가정 수익률은 보장되지 않습니다.", category: "투자", tags: ["자녀", "펀드", "증여세", "10년룰", "2026"], level: "중급", modifiedDate: "2026-10-03", publishedDate: "2026-05-23", views: 0, content: childFundGift, lang: "ko" },
   { slug: "dividend-vs-growth-tax-2026", title: "배당주 vs 성장주 세금 — 10년 누적 600만원 차이", description: "1억 + 7% 운용 10년 시 배당주 누적 세금 600만원 vs 성장주 0원(국내). 배당주는 ISA·연금계좌로 운용 시 절세.", category: "투자", tags: ["배당주", "성장주", "세금", "ISA", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: dividendVsGrowth, lang: "ko" },
   { slug: "us-dividend-withholding-15-2026", title: "미국 주식 배당 15% 원천징수 — 한국 추가 과세 0원", description: "한미조세조약으로 미국 15% 원천징수 후 한국 추가 과세 없음. 미국 배당주 5천만원 연 3% 시 22.5만원만 세금.", category: "투자", tags: ["미국주식", "배당", "원천징수", "조세조약", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: usDividendWithholding, lang: "ko" },
