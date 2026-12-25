@@ -43,7 +43,7 @@ export interface SearchEntry {
 const seasonPages: SearchEntry[] = [
  // 2026-07-16 — 7월 시즌: 2027 최저임금 의결·세법개정안 선점 + 기존 미등록 갭(최저임금 2026) 해소
  { title: "2027 최저임금 10,700원 확정", href: "/minimum-wage-2027", category: "시즌", description: "+3.7% 인상, 월 2,236,300원 환산", priority: 1 },
- { title: "2026 최저임금 (현행)", href: "/minimum-wage-2026", category: "시즌", description: "시급 10,320원·월 2,156,880원", priority: 2 },
+ { title: "2026 최저임금", href: "/minimum-wage-2026", category: "시즌", description: "시급 10,320원·월 2,156,880원", priority: 2 },
  { title: "2026 세법개정안 국회 통과", href: "/tax-reform-2026", category: "시즌", description: "2027년 적용·과표 유지, 공제 변경", priority: 2 },
  { title: "2026 종합소득세 신고 가이드", href: "/year-end-tax-2026", category: "시즌", description: "5월 프리랜서·N잡러" },
  { title: "2026 건강보험료 정산", href: "/health-insurance-2026", category: "시즌", description: "4월 정산·분납·환급" },
@@ -66,7 +66,7 @@ const seasonPages: SearchEntry[] = [
  { title: "카카오 성과급·RSU 계산기", href: "/calc/kakao-bonus", category: "계산기", description: "PI + RSU + 격려금", priority: 2 },
  { title: "포스코 성과급 계산기", href: "/calc/posco-bonus", category: "계산기", description: "철강 사이클 PI + PS 시나리오", priority: 2 },
  { title: "삼성SDI 성과급 계산기", href: "/calc/samsung-sdi-bonus", category: "계산기", description: "OPI 0~48% + TAI", priority: 2 },
- { title: "LG화학 성과급 계산기", href: "/calc/lg-chem-bonus", category: "계산기", description: "PS(0~850%) + PI(고정 200%)", priority: 2 },
+ { title: "LG화학 성과급 계산기", href: "/calc/lg-chem-bonus", category: "계산기", description: "PS(0~850%) + PI(가정 200%)", priority: 2 },
  { title: "셀트리온 성과급 계산기", href: "/calc/celltrion-bonus", category: "계산기", description: "연봉의 최대 50~53% 등급별 — 1월 선지급+3월 잔여 반영", priority: 1 },
  { title: "현대로템 성과급 계산기", href: "/calc/hyundai-rotem-bonus", category: "계산기", description: "2025 타결안 450%+1,620만·2024년 500%+1,800만 시나리오", priority: 1 },
  { title: "직장인 단계별 자산", href: "/career-stages-2026", category: "시즌", description: "20~50대" },
@@ -138,6 +138,14 @@ const toolPages: SearchEntry[] = [
  { title: "FIRE 은퇴 계산기", href: "/fire-calculator", category: "도구" },
  { title: "연말정산 환급금 계산", href: "/year-end-tax", category: "도구", priority: 1 },
  { title: "MBTI 연봉 분석", href: "/mbti-salary", category: "도구" },
+ // 2026-12-25 — 메뉴 Fun 묶음은 검색에 하나도 없어 "로또"·"운세"가 0건이었다. 제목은 각 쪽 제목과 같은 말만 쓴다.
+ { title: "로또 번호 생성기", href: "/lotto", category: "도구", description: "조건별 무작위 번호" },
+ { title: "2027년 신년운세", href: "/fun/fortune", category: "도구", description: "재미로 보는 운세" },
+ { title: "2026 재물운 사주", href: "/fortune-2026", category: "도구", description: "재물운 풀이" },
+ { title: "직장인 테스트·게임 모음", href: "/fun", category: "도구", description: "심심풀이 테스트와 게임 20여 종" },
+ { title: "금융 MBTI 테스트", href: "/fun/financial-mbti", category: "도구", description: "돈을 대하는 성향 돌아보기" },
+ { title: "직장인 IQ 테스트", href: "/fun/iq-test", category: "도구", description: "재미로 푸는 문제" },
+ { title: "점심 메뉴 룰렛", href: "/fun/lunch-roulette", category: "도구", description: "점심 후보 뽑기" },
  { title: "해외 연봉 비교", href: "/global", category: "도구" },
  { title: "커리어 플래너", href: "/pro/career-planner", category: "도구" },
  { title: "기업별 연봉 DB", href: "/salary-db", category: "도구", description: `${companyCountKo} 기업`, priority: 1 },
@@ -271,7 +279,11 @@ const companyEntries: SearchEntry[] = companyRepository.getAll().map((c) => ({
 
 // 회사 별칭을 그 회사의 성과급 계산기에도 붙인다 — "삼전 성과급"·"하닉 성과급"이 계산기로 간다
 const companyKeywordsById = new Map(companyRepository.getAll().map((c) => [c.id, `${c.name.ko}|${companyKeywords(c)}`]));
-const bonusKeywordsByHref = new Map(BONUS_CALCS.map((c) => [`/calc/${c.slug}`, companyKeywordsById.get(c.companyId)]));
+// 성과급 이름만 친 "OPI"·"TAI"·"PS"·"PI" 는 그 이름을 대표하는 회사의 계산기가 먼저다(12·1월 검색 칩에도 TAI·OPI 가 있다).
+const BONUS_NAMES: Readonly<Record<string, string>> = { "samsung-bonus": "|OPI|TAI", "sk-hynix-bonus": "|PS|PI" };
+const bonusKeywordsByHref = new Map(
+ BONUS_CALCS.map((c) => [`/calc/${c.slug}`, `${companyKeywordsById.get(c.companyId) ?? ""}${BONUS_NAMES[c.slug] ?? ""}`]),
+);
 const withBonusKeywords = (entry: SearchEntry): SearchEntry => {
  const keywords = bonusKeywordsByHref.get(entry.href);
  return keywords ? { ...entry, keywords } : entry;
@@ -327,10 +339,11 @@ function amountEntries(query: string): SearchEntry[] {
  return [{ title: `연봉 ${label} 실수령액`, href: `/salary/${annual * 10_000}`, category: "연봉", description: "세후 월급과 4대보험·소득세 내역" }];
 }
 
-let prepared: { entry: SearchEntry; doc: SearchDoc }[] | null = null;
+let prepared: { entry: SearchEntry; doc: SearchDoc; plain: string }[] | null = null;
 const preparedIndex = () =>
  (prepared ??= searchIndex.map((entry) => ({
  entry,
+ plain: [entry.title, entry.description, entry.keywords].join("|").toLowerCase(),
  doc: {
  title: normalizeSearch(entry.title),
  description: normalizeSearch(entry.description ?? ""),
@@ -347,8 +360,11 @@ export function searchEntries(query: string, limit = 8): SearchEntry[] {
  const whole = normalizeSearch(query);
  if (!whole) return [];
  const tokens = searchTokens(query);
+ // 영문 2~3자("TAI"·"PS")는 낱말의 첫 글자부터 맞아야 한다 — 띄어쓰기를 빼면 "KT AI Lab"·"원익IPS" 안에도 그 글자가 있다.
+ const wordStart = /^[a-z]{2,3}$/.test(whole) ? new RegExp(`(^|[^a-z])${whole}`) : null;
  const rank = (score: (doc: SearchDoc) => number): SearchEntry[] =>
  preparedIndex()
+ .filter(({ plain }) => !wordStart || wordStart.test(plain))
  .map(({ entry, doc }) => ({ entry, score: score(doc) }))
  .filter((m) => m.score > 0)
  // 점수가 같으면 priority(1 이 가장 먼저), 그다음 짧은 제목

@@ -202,7 +202,7 @@ export const CALC_AFTER_ADS_LINKS: ReadonlyMap<string, readonly CalcAfterAdsLink
           "2026년 1월 1일 이후 받은 고배당기업 배당은 다음 해 5월 종합소득세 신고 때 분리과세(14~30%)를 신청할 수 있습니다(국세청 안내). 2026년부터 시행 중인 세제 변경은 ",
         href: "/tax-reform-2026",
         label: "2026 세법개정안 총정리",
-        after: "의 '이미 2026년에 시행 중인 것들'에서 확인하세요.",
+        after: "의 '2026년에 이미 시행된 것들'에서 확인하세요.",
       },
     ],
   ],
