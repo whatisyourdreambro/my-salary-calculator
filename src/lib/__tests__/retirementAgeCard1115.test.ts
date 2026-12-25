@@ -18,12 +18,16 @@ describe("/retirement-pension-2026 50대 연령 카드", () => {
     expect(src).toContain("DC→DB는 불가");
   });
 
-  it("새 문구가 옛 문구보다 글자 수가 적다(폭 하한 가드)", () => {
-    expect([..."DC 안정 강화 + IRP 안전"].length).toBeLessThan([..."DC→DB 전환 검토 + IRP 안전"].length);
-    // 설명 구간: 한글 1음절이 늘지만 'DB'와 빈칸 하나가 빠진다(글꼴 폭 −8.0px). 글자 수는 줄어든다.
+  it("화면의 50대 카드 문구가 옛 문구보다 글자 수가 적다(광고 위 폭 하한 가드)", () => {
+    const card = /age: "50대",\s*strategy: "([^"]+)",\s*detail:\s*"([^"]+)"/.exec(src);
+    expect(card, "50대 카드").not.toBeNull();
+    const [, strategy, detail] = card!;
+    expect([...strategy].length).toBeLessThan([..."DC→DB 전환 검토 + IRP 안전"].length);
+    // 설명: 한글 1음절이 늘지만 'DB'와 빈칸 하나가 빠진다(글꼴 폭 −8.0px). 한글은 그 1음절보다 더 늘지 않는다.
+    const OLD_DETAIL = "위험자산 30%+. DB 옵션 있다면 전환 검토. IRP는 안정성 우선 TDF로 일임도 옵션.";
     const hangul = (s: string) => [...s].filter((c) => /[가-힣]/.test(c)).length;
-    expect(hangul("안전자산 비중 점진 확대.")).toBe(hangul("DB 옵션 있다면 전환 검토.") + 1);
-    expect([..."안전자산 비중 점진 확대."].length).toBeLessThan([..."DB 옵션 있다면 전환 검토."].length);
+    expect(hangul(detail)).toBeLessThanOrEqual(hangul(OLD_DETAIL) + 1);
+    expect([...detail].length).toBeLessThan([...OLD_DETAIL].length);
   });
 
   it("화면·OG 날짜는 그대로(2026-10-26)", () => {

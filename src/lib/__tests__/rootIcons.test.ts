@@ -59,6 +59,8 @@ describe("root metadata.icons — 네이버 파비콘 규칙", () => {
 
   it("파일 경로는 favicon.ico·favicon.svg·apple-touch-icon.png(모서리가 투명하지 않은 180px) — 파일도 public/ 에 있다", () => {
     expect(icons.icon?.map((e) => pathOf(e.url))).toEqual(["/favicon.ico", "/favicon.svg"]);
+    // favicon.ico 는 네이버가 쓰는 주소 — ?v= 같은 꼬리표도 붙이지 않는다
+    expect(icons.icon?.[0].url).toBe(`${ORIGIN}/favicon.ico`);
     expect(icons.apple?.map((e) => pathOf(e.url))).toEqual(["/apple-touch-icon.png"]);
     expect(icons.icon?.[0]).toMatchObject({ sizes: "any" });
     expect(icons.icon?.[1]).toMatchObject({ type: "image/svg+xml" });
@@ -66,6 +68,14 @@ describe("root metadata.icons — 네이버 파비콘 규칙", () => {
     for (const p of new Set(all().map((e) => pathOf(e.url)))) {
       expect(existsSync(join(process.cwd(), "public", p)), `public${p}`).toBe(true);
     }
+  });
+
+  it("apple-touch-icon.png 는 180×180 이고 투명 채널이 없다 (아이폰은 투명한 곳을 검게 칠한다)", () => {
+    const png = readFileSync(join(process.cwd(), "public/apple-touch-icon.png"));
+    expect(png.subarray(1, 4).toString("latin1")).toBe("PNG");
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]); // IHDR 너비·높이
+    expect(png[25]).toBe(2); // IHDR 색 형식 2 = RGB (6 이면 투명 채널이 있다)
+    expect(png.includes("tRNS")).toBe(false);
   });
 
   it("구 /icon·/apple-icon 308 → /icon-192.png 는 유지한다", async () => {
