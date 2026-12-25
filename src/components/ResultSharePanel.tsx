@@ -31,7 +31,7 @@ export default function ResultSharePanel({
   url, title, description, imageUrl, getShareImage, contentType = "result",
   className = "", locale: explicitLocale, register, openPreviewRequest = 0,
 }: ResultSharePanelProps) {
-  const { pathname, context } = useSharePageContext();
+  const { pathname, context, pending } = useSharePageContext();
   const locale = resolveShareLocale(pathname, explicitLocale);
   const en = locale === "en";
   const key = JSON.stringify([pathname, resultKey, resultIsCurrent, url, title, description, imageUrl]);
@@ -102,8 +102,20 @@ export default function ResultSharePanel({
   // exists (after a tap), so this client-only UA check never reaches server HTML.
   const saveByLongPress = !!active?.objectUrl && isImageDownloadRestricted(typeof navigator === "undefined" ? "" : navigator.userAgent);
 
-  if (!context) return null;
-  return <section className={`rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 ${className}`} data-result-share-panel>
+  const panelClassName = `rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 ${className}`;
+  // 서버 HTML·하이드레이션 첫 렌더에서만: 아래 상자와 같은 크기의 보이지 않는 자리(즐겨찾기·공유 줄과 같은 방식, 2026-12-25).
+  // 종전에는 하이드레이션 뒤 0 → 110~250px 로 나타나 아래 글·광고를 밀었다. 하이드레이션 뒤의 상자·광고 위치는 그대로.
+  if (!context) return pending ? <section aria-hidden="true" data-cls-reserve="result-share" className={`${panelClassName} invisible`}>
+    {showPageShare && <>
+      <p className="mb-2 text-sm font-bold">{en ? "Share the page link" : "페이지 링크 공유"}</p>
+      <p className="mb-3 text-xs">{en ? "Your inputs and results are not included." : "입력값과 결과는 포함하지 않습니다."}</p>
+      <ShareButtons title="" locale={locale} />
+    </>}
+    {resultIsCurrent
+      ? <button type="button" disabled tabIndex={-1} className="mt-4 min-h-11 rounded-xl border px-4 py-2 text-sm font-semibold">{en ? (getShareImage ? "Preview result and image" : "Preview this result") : (getShareImage ? "결과·이미지 미리보기" : "현재 결과 미리보기")}</button>
+      : <p className="mt-3 text-sm">{en ? "Recalculate with your current inputs before sharing a result." : "현재 입력으로 다시 계산하면 결과를 공유할 수 있습니다."}</p>}
+  </section> : null;
+  return <section className={panelClassName} data-result-share-panel>
     {showPageShare && <>
       <p className="mb-2 text-sm font-bold">{en ? "Share the page link" : "페이지 링크 공유"}</p>
       <p className="mb-3 text-xs text-slate-600 dark:text-slate-300">{en ? "Your inputs and results are not included." : "입력값과 결과는 포함하지 않습니다."}</p>

@@ -8,7 +8,8 @@ import dynamic from "next/dynamic";
 const WealthChartLazy = dynamic(() => import("@/components/WealthChart"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[400px] bg-white rounded-3xl border border-canvas-200 animate-pulse" />
+    // 실제 차트 상자 높이(휴대폰 892~951px, 768px 부터 694px, 2026-12-25 실측)에 맞춘 자리 — 종전 400px 는 차트가 들어올 때 아래를 밀었다.
+    <div className="w-full h-[931px] min-[412px]:h-[892px] md:h-[694px] bg-white rounded-3xl border border-canvas-200 animate-pulse" />
   ),
 });
 
