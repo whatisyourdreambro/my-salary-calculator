@@ -13,15 +13,15 @@ import { CURRENT_RATES_YEAR, CURRENT_RATE_LABELS } from "@/config/currentRates";
 import { staticRouteLastModified } from "@/app/sitemap";
 
 export const metadata: Metadata = buildPageMetadata({
- title: "2026 연봉 계산기 PRO - 최신 세법·티어 카드·자산 시뮬",
+ title: "2027 연봉 계산기 PRO - 최신 세법·티어 카드·자산 시뮬",
  description:
- "2026년 변경 국민연금/건강보험 요율 자동 적용. 실수령액 + 연봉 티어 카드 + 미래 자산 시뮬레이션까지 한 페이지에서 무료로 확인하세요.",
+ "2027년 변경 국민연금/건강보험 요율 자동 적용. 실수령액 + 연봉 티어 카드 + 미래 자산 시뮬레이션까지 한 페이지에서 무료로 확인하세요.",
  path: "/calc/2026-year",
  keywords: [
- "2026 연봉계산기",
- "2026 실수령액",
+ "2027 연봉계산기",
+ "2027 실수령액",
  "연봉 1억 실수령액",
- "2026년 세법",
+ "2027년 세법",
  "자산 시뮬레이션",
  ],
 });
@@ -32,23 +32,23 @@ export default function Calc2026Page() {
  <JsonLd
  data={[
  softwareApplicationLd({
- name: "2026 연봉 계산기 PRO",
+ name: "2027 연봉 계산기 PRO",
  description:
- "2026년 변경 국민연금/건강보험 요율 자동 적용. 실수령액 + 연봉 티어 카드 + 미래 자산 시뮬레이션까지 한 페이지에서 무료로 확인하세요.",
+ "2027년 변경 국민연금/건강보험 요율 자동 적용. 실수령액 + 연봉 티어 카드 + 미래 자산 시뮬레이션까지 한 페이지에서 무료로 확인하세요.",
  url: "/calc/2026-year",
  dateModified: staticRouteLastModified("/calc/2026-year"),
  }),
- autoBreadcrumbLd("/calc/2026-year", { leafName: "2026 연봉 계산기 PRO" }),
+ autoBreadcrumbLd("/calc/2026-year", { leafName: "2027 연봉 계산기 PRO" }),
  ]}
  />
  {/* Header Banner */}
  <div className="bg-[#0F4C81] py-12 text-white">
  <div className="max-w-4xl mx-auto px-4 text-center">
  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold mb-4">
- <Sparkles size={14} className="text-[#FFD700]" /> 2026년형 업그레이드 완료
+ <Sparkles size={14} className="text-[#FFD700]" /> 2027년형 업그레이드 완료
  </div>
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-4">
- 2026년 연봉계산기 <span className="text-[#FFD700]">PRO</span>
+ 2027년 연봉계산기 <span className="text-[#FFD700]">PRO</span>
  </h1>
  <p className="text-[rgba(255,255,255,0.7)] text-lg">
  단순한 계산을 넘어, 당신의 미래 가치를 시뮬레이션합니다.
