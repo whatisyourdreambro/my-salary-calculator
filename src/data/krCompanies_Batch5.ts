@@ -52,46 +52,53 @@ export const krCompanies_Batch5: CompanyProfile[] = [
  // --- CONSTRUCTION ---
  {
  // 2026-12-25 확인 — 마곡 사옥: https://news.tf.co.kr/read/economy/2258758.htm · 2026년 시공능력평가 6위: https://mobile.newsis.com/view/NISX20260730_0003729283
+ //   2021년 분할: 아래 사업보고서(정정) '회사의 개요' · 부채비율 79.0%(2026년 3분기 말 연결): 한국금융신문 2026-11-11 http://v.daum.net/v/20261111080031584
+ //   복지: DL이앤씨 2026 지속가능경영보고서 100~102쪽(https://www.dlenc.co.kr/sustainability/manage/Report01.do)에 있는 것만 적는다. 종전 '해외수당 1.4배'·'1억 클럽 PS'와
+ //   항목마다 붙은 금액은 근거를 찾지 못해 뺐다. 성과급 금액은 같은 보고서 153쪽의 부장·차장 평균(기본급+성과급)에서 기본급을 뺀 값이다.
  id: "dl-enc",
  name: { ko: "DL이앤씨", en: "DL E&C" },
  industry: "Construction",
  tier: "conglomerate",
  logo: "🏗️",
  description:
- "e편한세상. 건설의 명가 대림(구 대림산업)에서 분할된 건설 사업 부문. 주택(e편한세상·아크로)·플랜트·토목 사업. 시공능력평가 국내 6위, 해외 화공·정유 플랜트 강자. 마곡 본사 + 전국 현장 + 해외(사우디·인도네시아) 프로젝트.",
+ "대림산업에서 2021년 분할된 건설사. 주택(e편한세상·아크로)·플랜트·토목 사업. 2026년 시공능력평가 국내 6위, 마곡 본사. 2025년 공시 평균 연봉 9,800만원.",
  // 2026-12-25: 11~15년차 1억4,500만원이 공시 평균(9,800만원, 근속 13.5년)의 1.50배라 사업보고서에 맞춰 다시 계산했다. 직원 대부분이 기술·사무직이다.
  //   2025년 남성 3,978명의 부문별 평균 급여를 인원으로 가중하면 1억460만원, 근속 14.2년(성과급 포함, 기간제 1,554명도 섞여 있다) https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003447
  //   신입 6,400만원(1.5년)과 이 값을 직선으로 이으면 한 해 약 320만원 → 4년 7,200만 · 8년 8,500만 · 13년 1억100만원. 성과급 비중은 신입과 같게 두었다.
- //   성과급 지급률과 신입 초봉은 회사 이름이 있는 보도를 찾지 못해 신입 행은 그대로 둔다.
+ //   성과급 지급률과 신입 초봉은 회사 이름이 있는 보도를 찾지 못해 신입 행은 그대로 둔다. 상장 건설사 신입 초봉은 대체로 5,000만~5,800만원으로 보도됐고
+ //   (한국금융신문 2026-04-13 http://v.daum.net/v/20260413050116251) 성과급 비중 18.5%는 부장·차장 남성 평균(기본급 1억300만·성과급까지 1억2,200만원)과 같다.
+ //   임원 합계 3억2,500만원 = 같은 사업보고서의 미등기임원 1인평균(35명). 기본급은 추정, 나머지를 성과급 칸에 둔다.
  salary: {
  entry: { base: 54000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
  junior: { base: 61000000, incentive: { target: 15, max: 30, avgAmount: 11000000 } },
  senior: { base: 71500000, incentive: { target: 15, max: 30, avgAmount: 13500000 } },
  lead: { base: 85000000, incentive: { target: 15, max: 30, avgAmount: 16000000 } },
- executive: { base: 200000000, incentive: { target: 30, max: 60, avgAmount: 70000000 } },
+ executive: { base: 200000000, incentive: { target: 60, max: 80, avgAmount: 125000000 } },
  },
+ incentiveCard: { sub: "연봉 대비 추정" }, // 회사가 밝힌 상한이나 지급률 보도를 찾지 못했다(2026-12-25)
  workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 15, usageRate: 70 }, remoteWork: { policy: "office", description: "본사·현장 사무실 근무 중심" } },
  benefits: [
- { category: "financial", title: "해외수당", description: "해외 근무 시 1.4배 + 거주비 별도", value: 15000000 },
- { category: "lifestyle", title: "대림미술관·디뮤지엄", description: "DL 운영 미술관 임직원·가족 무료", value: 100000 },
- { category: "family", title: "자녀 학자금", description: "초·중·고 + 대학 학자금 지원", value: 10000000 },
- { category: "financial", title: "성과급 PS", description: "수주·매출 연동 PS, 1억 클럽 가능", value: 12000000 },
- { category: "growth", title: "기술사·건축사 자격 수당", description: "기술사·건축사 합격 시 인센티브" },
+ { category: "financial", title: "성과급", description: "2025년 부장·차장 평균 남 1,900만·여 900만원" },
+ { category: "family", title: "자녀 학자금", description: "유치원부터 대학교까지 지원" },
+ { category: "financial", title: "사내대출", description: "주택 구입·임차, 생활자금 저리 대출" },
+ { category: "health", title: "종합검진·실손보험", description: "본인·배우자 검진, 가족 실손보험" },
+ { category: "financial", title: "복지포인트", description: "연 100만 포인트" },
+ { category: "growth", title: "기술사 취득 지원", description: "교육비와 지정 자격증 수당" },
  ],
  culture: {
  score: 7.8,
- keywords: ["보수적", "안정", "전통", "e편한세상", "아크로", "해외플랜트"],
+ keywords: ["e편한세상", "아크로", "주택", "플랜트", "토목"],
+ // 직원 수는 2024년 말 5,589명 → 2026년 6월 말 4,344명(반기보고서 https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003712)
  pros: [
- "높은 연봉 (시공능력평가 6위)",
- "탄탄한 재무 구조 (오너 일가 우호 지분)",
- "브랜드 파워 (e편한세상·아크로 주택)",
+ "시공능력평가 6위",
+ "부채비율 79% (2026년 9월 말)",
+ "e편한세상·아크로 주택",
  "해외 플랜트 사업으로 해외 경력 기회",
- "지주사 DL 산하 안정성",
  ],
  cons: [
- "매우 보수적인 문화 (의사결정 느림)",
- "현장 근무의 어려움 (지방 순환·해외 장기 파견)",
- "주 48시간 평균 — 워라밸 보통",
+ "직원 22% 감소 (2024년 말~2026년 6월)",
+ "현장 근무 (지방 순환·해외 파견)",
+ "2023년 이후 신입 공채 없음",
  "주택 경기 침체기 수주 감소 리스크",
  ],
  },

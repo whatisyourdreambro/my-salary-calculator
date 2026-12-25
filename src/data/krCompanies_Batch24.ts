@@ -72,7 +72,10 @@ export const krCompanies_Batch24: CompanyProfile[] = [
     industry: "Healthcare / General Hospital",
     tier: "conglomerate",
     logo: "🏥",
-    description: "삼성그룹 운영 최상위 사립병원. 암·심장·뇌 분야 탁월, 디지털헬스·AI 의료 선도.",
+    // 2026-12-25 확인 — 운영 법인·직원 수·채용·이직: 삼성서울병원 ESG 보고서 2026 4·31쪽 https://www.samsunghospital.com/_newmweb/info/guide/esgReport_2026_2.pdf
+    //   복지: https://www.samsunghospital.com/home/recruit/HRpolicy/welfareGeneral.do (종전 '삼성복지카드 연 150만원'·'의료비 400만원'·'계열사 할인 100만원'은 이 안내에 없어 뺐다)
+    //   직급별 금액은 공개된 급여 자료가 없는 추정이다.
+    description: "삼성생명공익재단이 운영하는 서울 강남구 병원. 2025년 말 직원 7,247명.",
     salary: {
       entry: { base: 45000000, incentive: { target: 15, max: 25, avgAmount: 7000000 } },
       junior: { base: 58000000, incentive: { target: 15, max: 25, avgAmount: 9000000 } },
@@ -80,23 +83,24 @@ export const krCompanies_Batch24: CompanyProfile[] = [
       lead: { base: 100000000, incentive: { target: 18, max: 28, avgAmount: 18000000 } },
       executive: { base: 190000000, incentive: { target: 20, max: 35, avgAmount: 40000000 } },
     },
+    incentiveCard: { sub: "연봉 대비 추정" }, // 회사가 밝힌 상한이나 지급률 보도를 찾지 못했다(2026-12-25)
     workLife: {
       weeklyHours: { contract: 40, real: 49 },
       vacation: { days: 15, usageRate: 70 },
       remoteWork: { policy: "office", description: "의료기관 전면 출근" },
     },
     benefits: [
-      { category: "health", title: "의료비 지원", description: "삼성그룹 수준의 의료비 지원", value: 4000000 },
-      { category: "financial", title: "삼성복지카드", description: "연 150만원", value: 1500000 },
-      { category: "lifestyle", title: "삼성 계열사 할인", description: "가전·보험·금융 임직원 할인", value: 1000000 },
+      { category: "health", title: "진료비 감면", description: "본인과 직계가족의 본원 진료" },
+      { category: "family", title: "자녀 학자금", description: "중학교~대학교" },
+      { category: "financial", title: "주택자금 대출", description: "낮은 금리, 개인연금도 지원" },
     ],
     culture: {
       score: 8.2,
-      keywords: ["삼성병원", "디지털헬스", "AI의료"],
-      pros: ["삼성그룹 수준의 복지", "디지털·AI 의료 선도 환경", "높은 대외 인지도"],
-      cons: ["강도 높은 업무", "삼성 특유의 성과 압박", "강남 지역 높은 생활비"],
+      keywords: ["삼성병원", "일원동", "간호사"],
+      pros: ["교대 근무 형태 4가지 중 선택", "통근버스 (출근 37개 노선)", "직장 어린이집"],
+      cons: ["교대·야간 근무", "직급별 연봉 비공개", "2025년 이직 173명"],
     },
-    lastUpdated: "2026-05-15",
+    lastUpdated: "2026-12-25",
   },
   {
     id: "severance-hospital",

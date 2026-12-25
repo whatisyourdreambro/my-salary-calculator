@@ -4,18 +4,22 @@
 // 새 지급률 보도로 data.ts 를 갱신할 때는 이 파일의 동결값도 같은 커밋에서 갱신한다
 // (bonusData.ts 프로필·verify-bonus-data.mjs 와 3중 정합). jsdom 없음 — 순수 데이터만 검증.
 import { describe, expect, it } from "vitest";
-import { DEFAULT_BASIC_MANWON, SCENARIOS } from "./data";
+import { ANNUAL_PER_BASIC, DEFAULT_BASIC_MANWON, SCENARIOS } from "./data";
 
 describe("hd-hyundai-bonus/data 동결값", () => {
   it("SCENARIOS — 보도된 지급률(2026-12-25 갱신)", () => {
     expect(SCENARIOS).toEqual([
-      { id: "average", label: "평년 (400%)", percent: 400, hint: "사이클 평균" },
+      { id: "average", label: "2024 연말 (377%)", percent: 377, hint: "합병 전 지급률" },
       { id: "current", label: "2025 연말 (638%)", percent: 638, hint: "HD현대중공업 소속" },
       { id: "samho", label: "HD현대삼호 (1,000%)", percent: 1000, hint: "추가분 포함 상한" },
       { id: "extra", label: "추가분 포함 (800%)", percent: 800, hint: "600~800% 보도" },
     ]);
   });
   it("기본값", () => {
-    expect(DEFAULT_BASIC_MANWON).toBe(450);
+    expect(DEFAULT_BASIC_MANWON).toBe(250);
+    expect(ANNUAL_PER_BASIC).toBe(28);
+    // 기본값의 추정 연봉 7,000만원 = 회사가 밝힌 2025년 고정연봉 비관리직 6,300만 ~ 관리직 8,900만원(남) 사이
+    expect(DEFAULT_BASIC_MANWON * ANNUAL_PER_BASIC).toBeGreaterThan(6300);
+    expect(DEFAULT_BASIC_MANWON * ANNUAL_PER_BASIC).toBeLessThan(8900);
   });
 });

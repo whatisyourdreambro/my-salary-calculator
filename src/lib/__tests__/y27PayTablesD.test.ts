@@ -97,11 +97,11 @@ describe("직급별 연봉표 — 바이오·소재·에너지·유통 6개사",
     expect(Math.abs(2_096_270 * 1.85 * 12 - get("lotte-mart").salary.entry.base)).toBeLessThan(100_000);
   });
 
-  it("기본급 다섯 개가 같은 회사 안내는 종전과 같다 — 새로 생긴 짝이 없다", () => {
-    for (const id of ["lg-chem", "sk-on", "sk-bioscience", "hd-hyundai-oilbank", "lotte-mart"]) {
+  it("기본급 다섯 개가 다른 회사와 똑같은 곳은 없다", () => {
+    // 삼성바이오로직스와 같던 현대차는 책임급 평균 기본급에 맞춰 갈라졌다(2026-12-25)
+    for (const id of ["lg-chem", "sk-on", "sk-bioscience", "samsung-biologics", "hd-hyundai-oilbank", "lotte-mart"]) {
       expect(getSalaryGroupPeers(get(id)), id).toEqual([]);
     }
-    expect(getSalaryGroupPeers(get("samsung-biologics")).map((c) => c.id)).toEqual(["hyundai"]);
   });
 });
 

@@ -208,6 +208,7 @@ export const companyPayPart07: CompanyPayPart = {
   },
   "samsung-seoul-hospital": {
     checkedOn: "2026-12-25",
+    entry: "뉴스투데이는 2017년 5월 삼성·아산·세브란스 등 서울 대형병원 간호사 초임을 4,000만~4,400만원으로 보도했습니다. 그 뒤 이 병원의 초봉을 밝힌 보도는 찾지 못했습니다.", // https://cp.news.search.daum.net/p/56488486
     points: [
       {
         title: "2026년 연말 특별 격려금",
