@@ -146,6 +146,26 @@ describe("확장 금융 계산기 51종", () => {
     expect(run("savings-tax-rate-compare", { p: 10000000, months: 12, a: 4, ta: 15.4, b: 5, tb: 15.4 }).primary.value).toBe(84600);
   });
 
+  // 위 표는 이 여섯 계산기를 이율 0%로만 본다 — 이자·물가 식이 틀려도 통과하므로 월 1%(연 12%) 장부 값을 따로 둔다
+  it.each([
+    // 1,010,000 + 1,020,000 − 200만원의 월 1%·2개월 납입 1,015,024.88
+    ["debt-consolidation-payment", { p1: 1000000, r1: 12, n1: 1, p2: 1000000, r2: 24, n2: 1, r: 12, n: 2, fee: 0 }, 1014975],
+    // 100만원 × 1.01^3 = 1,030,301, 매달 100만원 3번 = 3,030,100 → 합계 4,060,401 이 목표
+    ["savings-required-monthly", { goal: 4060401, p: 1000000, months: 3, rate: 12 }, 1000000],
+    // 3번 내면 3,030,100, 한 달 늦어 2번 내면 2,010,000
+    ["savings-start-delay", { save: 1000000, months: 3, delay: 1, rate: 12 }, 1020100],
+    // 첫해 매달 10만원, 둘째 해 11만원을 월말에 넣은 24개월 장부 2,824,171.52
+    ["savings-contribution-stepup", { p: 0, save: 100000, step: 10, years: 2, rate: 12 }, 2824172],
+    // 300만원 × (1 + 3% × 84.6%) + 300만원 × (1 + 6% × 84.6%), 12개월 예금은 아직 만기 전
+    ["savings-ladder-cashflow", { rate: 12, tax: 15.4 }, 6228420],
+    // 목표 110만 + 121만 = 231만원 ÷ 12개월 적립 계수 12.682503
+    ["education-savings-gap", { cost: 1000000, until: 1, duration: 2, inflation: 10, p: 0, rate: 12 }, 182141],
+  ] as [string, Record<string, number>, number][])("이율이 0이 아닐 때도 손으로 계산한 금액이다: %s", (slug, inputs, expected) => {
+    const output = run(slug, inputs);
+    expect(output.status).not.toBe("invalid");
+    expect(output.primary.value).toBe(expected);
+  });
+
   it("선취 수수료 유효금리는 동일 현금흐름으로 알려진 월 1%를 역산한다", () => {
     // One month: 1,000,000 received and 1,010,000 repaid -> monthly 1%; (1.01^12-1)*100 = 12.6825%.
     const output = run("loan-cashflow-effective-rate", { p: 1100000, fee: 100000, pay: 1010000, months: 1 });

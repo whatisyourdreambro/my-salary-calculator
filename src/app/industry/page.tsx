@@ -10,7 +10,7 @@ import ShareSection from "@/components/ShareSection";
 import JsonLd from "@/components/JsonLd";
 import { autoBreadcrumbLd } from "@/lib/structuredData";
 import SiblingHubsNav from "@/components/SiblingHubsNav";
-import { formatManwonKorean } from "@/lib/manwonFormat";
+import { formatManwonShort } from "@/lib/manwonFormat";
 
 export const dynamic = "force-static";
 
@@ -89,19 +89,19 @@ export default function IndustryIndexPage() {
                   <div className="flex justify-between">
                     <span className="text-gray-500 dark:text-gray-400">추정 평균</span>
                     <span className="font-bold text-blue-600 dark:text-blue-400">
-                      {formatManwonKorean(industry.salary.overall)}
+                      {formatManwonShort(industry.salary.overall)}
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-500 dark:text-gray-400">신입</span>
                     <span className="text-gray-700 dark:text-gray-300">
-                      {formatManwonKorean(industry.salary.entry.avg)}~
+                      {formatManwonShort(industry.salary.entry.avg)}~
                     </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-500 dark:text-gray-400">시니어</span>
                     <span className="text-gray-700 dark:text-gray-300">
-                      {formatManwonKorean(industry.salary.senior.avg)}~
+                      {formatManwonShort(industry.salary.senior.avg)}~
                     </span>
                   </div>
                 </div>

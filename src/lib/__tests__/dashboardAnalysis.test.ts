@@ -60,6 +60,21 @@ describe("dashboard unknown inputs", () => {
     expect(calculateDTI(tight)).toBe(30);
     expect(calculateHealthScore(tight)).toEqual({ score: 25, rating: "참고 점수 낮음", missing: [] });
   });
+  it("scores the middle bands as worked out by hand: 20 + 24.5 + 15 + 15 = 74.5, then 15 + 3.5 + 0 + 0 = 18.5", () => {
+    const middle: StoredFinancialData = { ...complete,
+      salary: { ...complete.salary!, monthlyExpenses: 2_600_000 }, // 140만 ÷ 400만 = 35% → 35 × 0.7
+      homeLoan: { monthlyPayment: 1_250_000, loanSuggestion: "" }, // 125만 ÷ 500만 = 25% → 25 × 0.6
+      rank: { ...complete.rank!, rank: 10 },
+      futureSalary: { years: 5, finalSalary: 90_000_000, totalIncrease: 30_000_000 }, // 연 10%
+    };
+    expect(calculateHealthScore(middle)).toEqual({ score: 75, rating: "참고 점수 중상", missing: [] });
+    const low: StoredFinancialData = { ...complete,
+      salary: { ...complete.salary!, monthlyExpenses: 3_800_000 }, // 20만 ÷ 400만 = 5% → 35 × 0.1
+      homeLoan: { monthlyPayment: 2_000_000, loanSuggestion: "" }, // 200만 ÷ 500만 = 40% → 0점
+      futureSalary: { years: 5, finalSalary: 66_000_000, totalIncrease: 6_000_000 }, // 연 2% → 0점
+    };
+    expect(calculateHealthScore(low)).toEqual({ score: 19, rating: "참고 점수 낮음", missing: [] });
+  });
   it("accepts a finite zero percentile rather than treating it as missing", () => {
     const outcome = calculateHealthScore({ ...complete, rank: { ...complete.rank!, rank: 0 } });
     expect(outcome.missing).toEqual([]);

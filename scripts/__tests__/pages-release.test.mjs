@@ -51,12 +51,14 @@ test('only first main push with explicit enablement and clean exact checkout can
     {MSY_QA_MODE:'1'},{MSY_QA_PAGES_STAGE:'1'},{GITHUB_ACTIONS:'false'}])
     assert.throws(()=>assertReleaseContext({...environment(),...change},{commit:COMMIT,status:''}));
   assert.throws(()=>assertReleaseContext(environment(),{commit:COMMIT,status:' M file'}));
+  const short=COMMIT.slice(0,12);assert.throws(()=>assertReleaseContext({...environment(),GITHUB_SHA:short},{commit:short,status:''}));
 });
 
 test('QA packages, missing ordinary-ad config and changed module limit are refused',()=>{
   assert.doesNotThrow(()=>assertProductionPackage(marker));
   // G2/PD-02: one Worker module; the former 44-module OG strip package must be reviewed, never auto-published.
-  for(const change of [{mode:'qa'},{adsDisabled:true},{workerModuleCount:6},{workerModuleCount:44},{workerBytes:26*1024*1024},{publicConfig:{}},{sourceHash:''}])
+  for(const change of [{mode:'qa'},{adsDisabled:true},{workerModuleCount:6},{workerModuleCount:44},{workerBytes:26*1024*1024},{publicConfig:{}},{sourceHash:''},
+    {buildId:'../other'},{workerBytes:0},{compatibilityDate:'2025-09-09'},{publicConfig:{...marker.publicConfig,path:'.env.local'}},{publicConfig:{path:'.env.production'}}])
     assert.throws(()=>assertProductionPackage({...marker,...change}));
 });
 
@@ -65,21 +67,28 @@ test('project must preserve frozen Git publisher, current compatibility and feed
   for(const mutate of [p=>p.production_branch='other',p=>p.source.config.deployments_enabled=true,
     p=>p.source.config.production_deployments_enabled=true,p=>p.source.config.preview_deployment_setting='all',
     p=>delete p.deployment_configs.production.d1_databases.FEEDBACK_DB,p=>p.deployment_configs.preview.compatibility_flags=[],
-    p=>p.deployment_configs.production.env_vars.FEEDBACK_RATE_LIMIT_SECRET.type='plain_text']){
+    p=>p.deployment_configs.production.env_vars.FEEDBACK_RATE_LIMIT_SECRET.type='plain_text',p=>p.name='other',p=>p.source.type='gitlab',
+    p=>p.deployment_configs.production.compatibility_date='2025-09-09',p=>p.canonical_deployment.id='other']){
     const p=project();mutate(p);assert.throws(()=>assertPagesProject(p,marker));
   }
   const a=project(),b=project(ID);assert.equal(configurationHash(a),configurationHash(b));
   b.deployment_configs.production.env_vars.FEEDBACK_RATE_LIMIT_SECRET.value='changed';
   assert.notEqual(configurationHash(a),configurationHash(b));
+  // The API may list the same settings in another key order.
+  const reversed=value=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.entries(value).reverse().map(([k,v])=>[k,reversed(v)])):value;
+  assert.notEqual(JSON.stringify(reversed(a)),JSON.stringify(a));assert.equal(configurationHash(reversed(a)),configurationHash(a));
 });
 
 test('deployment validation requires exact successful production commit and immutable project URL',()=>{
   assert.doesNotThrow(()=>assertProductionDeployment(deployment(),COMMIT,ID));
   for(const mutate of [d=>d.environment='preview',d=>d.is_skipped=true,d=>d.latest_stage.status='failure',
     d=>d.deployment_trigger.metadata.commit_hash=COMMIT.slice(0,12),d=>d.deployment_trigger.metadata.commit_dirty=true,
-    d=>d.deployment_trigger.metadata.branch='other',d=>d.url='https://www.moneysalary.com']){
+    d=>d.deployment_trigger.metadata.branch='other',d=>d.url='https://www.moneysalary.com',
+    d=>d.id=OLD_ID,d=>d.project_name='other',d=>d.latest_stage.name='build',d=>d.short_id='99999999',
+    d=>d.url=d.url.replace('.my-salary-calculator.','.other-project.')]){
     const d=deployment();mutate(d);assert.throws(()=>assertProductionDeployment(d,COMMIT,ID));
   }
+  const short=COMMIT.slice(0,12);assert.throws(()=>assertProductionDeployment(deployment(ID,short),short,ID));
 });
 
 test('upload arguments are Pages production only and cannot select QA, Workers config or a shell command',()=>{
@@ -87,6 +96,8 @@ test('upload arguments are Pages production only and cannot select QA, Workers c
   assert.deepEqual(pagesUploadArgs(cli,dist,COMMIT),[cli,'pages','deploy',dist,'--project-name','my-salary-calculator','--branch','main',
     '--commit-hash',COMMIT,'--commit-dirty=false','--commit-message','Verified automatic static Pages release','--no-bundle']);
   assert.throws(()=>pagesUploadArgs(cli,path.resolve('.pages-qa/dist'),COMMIT));
+  assert.throws(()=>pagesUploadArgs(cli,path.resolve('.pages-build/out'),COMMIT));assert.throws(()=>pagesUploadArgs(cli,'.pages-build/dist',COMMIT));
+  assert.throws(()=>pagesUploadArgs(cli,dist,COMMIT.slice(0,12)));
 });
 
 test('upload environment excludes QA/config injection, GitHub token, unrelated secrets and ambient OAuth home',()=>{
@@ -96,6 +107,9 @@ test('upload environment excludes QA/config injection, GitHub token, unrelated s
   assert.equal(result.HOME,cwd);assert.equal(result.CLOUDFLARE_API_TOKEN,'synthetic'.repeat(8));
   for(const key of ['GITHUB_TOKEN','NODE_OPTIONS','WRANGLER_CONFIG','NEXT_PUBLIC_ADS_DISABLED'])assert.equal(result[key],undefined);
   assert.equal(result.WRANGLER_SEND_METRICS,'false');
+  const good={CF_ACCOUNT_ID:'a'.repeat(32),CF_API_TOKEN:'synthetic'.repeat(8),PATH:'safe-path'};assert.doesNotThrow(()=>publicationEnvironment(good,cwd));
+  for(const change of [{CF_ACCOUNT_ID:'short'},{CF_API_TOKEN:undefined},{CF_API_TOKEN:'x'.repeat(30)},{CF_API_TOKEN:'synthetic '.repeat(8)},{Path:'other-path'}])
+    assert.throws(()=>publicationEnvironment({...good,...change},cwd));
 });
 
 test('Pages upload and zone purge credentials are separate and missing purge credential fails before publication',()=>{
@@ -106,7 +120,9 @@ test('Pages upload and zone purge credentials are separate and missing purge cre
   assert.ok(!Object.values(upload).includes(env.CF_PURGE_API_TOKEN));
   assert.equal(purge.CF_API_TOKEN,env.CF_PURGE_API_TOKEN);assert.ok(!Object.values(purge).includes(env.CF_API_TOKEN));
   assert.equal(purge.CF_PAGES_COMMIT_SHA,COMMIT);assert.equal(purge.CF_DEPLOY_TARGET,'pages');
-  for(const token of [undefined,'','short','a token with whitespace'])assert.throws(()=>pagesPurgeEnvironment({...env,CF_PURGE_API_TOKEN:token},COMMIT));
+  for(const token of [undefined,'','short','a token with whitespace '.repeat(4)])assert.throws(()=>pagesPurgeEnvironment({...env,CF_PURGE_API_TOKEN:token},COMMIT));
+  for(const change of [{CF_ACCOUNT_ID:'short'},{CF_ZONE_ID:'short'}])assert.throws(()=>pagesPurgeEnvironment({...env,...change},COMMIT));
+  assert.throws(()=>pagesPurgeEnvironment(env,COMMIT.slice(0,12)));
 });
 
 test('configless cwd rejects ancestor Wrangler config before upload',()=>{
@@ -121,14 +137,21 @@ test('successful release uploads once, pins canonical identity, requires actual 
   assert.equal(f.counts().uploads,1);assert.equal(f.counts().posts,1);assert.equal(f.pins.length,1);
   assert.equal(f.states.at(-1).phase,'purged-awaiting-http');
   assert.doesNotMatch(JSON.stringify(f.states),/synthetic-private-config|secret_text/);
+  // An earlier preview, or a deployment of the same commit on another branch, is not an attempt to publish it.
+  const other=fixture(),list=other.deps.listDeployments,preview=deployment('22222222-2222-3333-4444-555555555555'),branch=deployment('33333333-2222-3333-4444-555555555555');
+  preview.environment='preview';branch.deployment_trigger.metadata.branch='other';
+  other.deps.listDeployments=async()=>[...await list(),preview,branch];
+  assert.equal((await other.run()).deploymentId,ID);assert.equal(other.counts().uploads,1);
 });
 
 test('superseded main, changed local package or canonical race stops before upload',async()=>{
-  for(const mode of ['main','local','canonical','config']){
+  for(const mode of ['main','main-later','local','canonical','config']){
     const f=fixture();if(mode==='main')f.deps.readMain=async()=>OLD;
+    if(mode==='main-later'){let reads=0;f.deps.readMain=async()=>++reads===1?COMMIT:OLD;}
     if(mode==='local')f.deps.verifyLocal=async()=>{throw Error('changed');};
     if(mode==='canonical'||mode==='config'){let n=0;f.deps.readProject=async()=>{const p=project(++n>1&&mode==='canonical'?ID:OLD_ID);if(n>1&&mode==='config')p.build_config.build_command='changed';return p;};}
     await assert.rejects(f.run());assert.equal(f.counts().uploads,0);assert.equal(f.pins.length,0);
+    if(mode==='main')assert.equal(f.counts().projectReads,0,'a superseded commit stops before the project is read');
   }
 });
 
@@ -137,17 +160,31 @@ test('existing attempt, ambiguous CLI failure and duplicate candidates cannot re
     const f=fixture();if(mode==='existing')f.deps.listDeployments=async()=>[deployment()];
     if(mode==='failure'||mode==='throw'){const upload=f.deps.upload;f.deps.upload=async()=>{await upload();if(mode==='throw')throw Error('secret');return{code:1};};}
     if(mode==='duplicate'){const list=f.deps.listDeployments;f.deps.listDeployments=async()=>{const rows=await list();return rows.length>1?[...rows,deployment('22222222-2222-3333-4444-555555555555')]:rows;};}
-    await assert.rejects(f.run());assert.ok(f.counts().uploads<=1);assert.equal(f.counts().posts,0);assert.equal(f.pins.length,0);
+    await assert.rejects(f.run());assert.equal(f.counts().uploads,mode==='existing'?0:1);assert.equal(f.counts().posts,0);assert.equal(f.pins.length,0);
     if(mode!=='existing')assert.equal(f.states.at(-1).phase,'reconciliation-required');
   }
 });
 
 test('purge skipped/failed or canonical/config change during purge never produces successful pins',async()=>{
-  for(const mode of ['skip','fail','race']){
-    const f=fixture();f.deps.purge=async hooks=>{if(mode==='skip')return 0;if(mode==='fail')return 1;
-      f.deps.readProject=async()=>project(OLD_ID);await hooks.beforePagesPurge();return 0;};
+  // publishPages takes its dependencies once, so a later change has to happen behind the same readProject function.
+  // Each case breaks one thing only: the purge itself reports success in the race cases and its callback runs in 'fail'.
+  const changed=async()=>{const p=project(ID);p.build_config.build_command='changed';return p;};
+  for(const mode of ['skip','fail','race','race-config','after','after-config']){
+    const f=fixture();let recheckRefused=false;const read=f.deps.readProject;let next=read;
+    f.deps.readProject=async()=>next();
+    f.deps.purge=async hooks=>{if(mode==='skip')return 0;
+      if(mode==='race')next=async()=>project(OLD_ID);if(mode==='race-config')next=changed;
+      try{await hooks.beforePagesPurge();}catch(error){recheckRefused=true;throw error;}
+      await hooks.onPagesPurge();
+      if(mode==='after')next=async()=>project(OLD_ID);if(mode==='after-config')next=changed;
+      return mode==='fail'?1:0;};
     await assert.rejects(f.run());assert.equal(f.pins.length,0);
+    assert.equal(recheckRefused,mode.startsWith('race'),mode);
   }
+  // The settings changed while the upload ran: no purge.
+  const f=fixture(),upload=f.deps.upload;let read=f.deps.readProject;f.deps.readProject=async()=>read();
+  f.deps.upload=async()=>{const result=await upload();read=changed;return result;};
+  await assert.rejects(f.run());assert.equal(f.counts().posts,0);assert.equal(f.pins.length,0);
 });
 
 test('control API calls are GET-only fixed origins, bounded and not publisher traffic',async()=>{
@@ -189,6 +226,8 @@ test('control-plane 403, malformed JSON and transport failures retain safe phase
     assert.equal(f.counts().uploads,0);assert.equal(f.pins.length,0);assert.doesNotMatch(JSON.stringify(f.states),/PRIVATE_TOKEN|private\.invalid/);
   }
   assert.deepEqual(releaseFailureDetails(Error('PRIVATE_TOKEN')),{kind:'unclassified'});
+  for(const releaseDiagnostic of [{phase:'read-project',kind:'PRIVATE_TOKEN'},{phase:'PRIVATE_TOKEN',kind:'transport'}])
+    assert.deepEqual(releaseFailureDetails({releaseDiagnostic}),{kind:'unclassified'});
 });
 
 test('upload failure diagnostics survive reconciliation without enabling a retry or purge',async()=>{
@@ -227,7 +266,7 @@ test('CI is verification only and never receives a new Pages upload credential',
 test('local context requires exact clean approved commit and rejects Actions, foreign origin and every QA mode',()=>{
   const local={commit:COMMIT,head:COMMIT,status:'',origin:'https://github.com/whatisyourdreambro/my-salary-calculator.git'};
   assert.equal(assertLocalReleaseContext({},local),COMMIT);
-  for(const change of [{head:OLD},{status:' M app'},{commit:'../outside'},{origin:'https://example.invalid/repo'}])assert.throws(()=>assertLocalReleaseContext({}, {...local,...change}));
+  for(const change of [{head:OLD},{status:' M app'},{commit:'../outside'},{commit:COMMIT.slice(0,12),head:COMMIT.slice(0,12)},{origin:'https://example.invalid/repo'}])assert.throws(()=>assertLocalReleaseContext({}, {...local,...change}));
   for(const key of ['GITHUB_ACTIONS','MSY_QA_MODE','NEXT_PUBLIC_ADS_DISABLED','MSY_QA_PAGES_STAGE','MSY_QA_WORKER_STAGE','MSY_PAGES_LOCAL_CHILD','MSY_QA_SERVER'])
     assert.throws(()=>assertLocalReleaseContext({[key]:key==='GITHUB_ACTIONS'?'true':'1'},local));
 });

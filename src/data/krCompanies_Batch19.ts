@@ -69,7 +69,7 @@ export const krCompanies_Batch19: CompanyProfile[] = [
       score: 8.3,
       keywords: ["스타트업", "자율", "모빌리티", "IPO"],
       pros: [
-        "국내 모빌리티 플랫폼 압도적 1위의 성장 경험",
+        "국내 모빌리티 플랫폼 1위의 성장 경험",
         "IPO 전 스톡옵션으로 자산 형성 기회",
         "카카오 생태계 연계 다양한 사업 확장",
       ],
@@ -270,7 +270,7 @@ export const krCompanies_Batch19: CompanyProfile[] = [
       score: 8.0,
       keywords: ["K뷰티", "리테일", "성장", "자율"],
       pros: [
-        "H&B 압도적 1위로 K뷰티 붐 최대 수혜",
+        "H&B 1위로 K뷰티 붐 수혜",
         "온라인·오프라인 옴니채널 전략 경험",
         "CJ그룹 계열의 안정적 지원과 브랜드",
       ],

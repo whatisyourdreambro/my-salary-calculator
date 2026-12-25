@@ -7,7 +7,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { faqLd, autoBreadcrumbLd, itemListLd } from "@/lib/structuredData";
 import { getIndustryAggregate } from "@/lib/salary-data/industryAggregates";
 import { formatSalaryKorean } from "@/lib/companyContentBuilder";
-import { formatManwonKorean, formatManwonRange } from "@/lib/manwonFormat";
+import { formatManwonKorean, formatManwonShort, formatManwonShortRange } from "@/lib/manwonFormat";
 import { getMonthlyNetEstimateManwon, SALARY_METADATA_ASSUMPTIONS } from "@/lib/salaryMetadataEstimate";
 import JsonLd from "@/components/JsonLd";
 import { CalcResultAd, InArticleAd, HomeTopAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
@@ -155,7 +155,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
               <div className="sm:text-right flex-shrink-0">
                 <div className="text-sm text-gray-500 dark:text-gray-400">업계 추정 평균</div>
                 <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
-                  {formatManwonKorean(industry.salary.overall)}
+                  {formatManwonShort(industry.salary.overall)}
                 </div>
                 <Link
                   href={`/salary/${industry.salary.overall * 10000}`}
@@ -179,10 +179,10 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                 <div key={label} className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4 text-center">
                   <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">{label}</div>
                   <div className="text-xl font-bold text-blue-600 dark:text-blue-400">
-                    {formatManwonKorean(data.avg)}
+                    {formatManwonShort(data.avg)}
                   </div>
                   <div className="text-xs text-gray-400 mt-1">
-                    {formatManwonRange(data.min, data.max)}
+                    {formatManwonShortRange(data.min, data.max)}
                   </div>
                   <Link
                     href={`/salary/${data.avg * 10000}`}
@@ -266,10 +266,10 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                     </div>
                     <div className="text-right">
                       <span className="text-sm font-bold text-blue-600 dark:text-blue-400">
-                        평균 {formatManwonKorean(job.salary.overall)}
+                        평균 {formatManwonShort(job.salary.overall)}
                       </span>
                       <div className="text-xs text-gray-400">
-                        신입 {formatManwonKorean(job.salary.entry.avg)}~
+                        신입 {formatManwonShort(job.salary.entry.avg)}~
                       </div>
                     </div>
                   </Link>
@@ -314,7 +314,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
                     <span>{ind.name}</span>
                   </span>
                   <span className="text-sm text-blue-600 dark:text-blue-400 font-semibold">
-                    {formatManwonKorean(ind.salary.overall)}
+                    {formatManwonShort(ind.salary.overall)}
                   </span>
                 </Link>
               ))}

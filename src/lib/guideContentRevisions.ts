@@ -2,7 +2,7 @@
 //
 // 검증된 가이드 본문·보강 정정일. 상세 화면, OG, Article, 사이트맵에 같은 날짜를 쓴다.
 // 상세 렌더에만 파생 날짜를 전달하고 정본 guide.modifiedDate는 변경하지 않는다.
-// 목록·관련 글 정렬(guideDiscovery)만 getGuideModifiedDate를 그대로 사용한다. rss.xml 은 사이트맵 lastmod 와 같은
+// /guides 목록은 이 날짜를 카드에 실어 정렬한다(2026-12-25, guides/page.tsx). 관련 글·주제별 허브 정렬만 getGuideModifiedDate를 그대로 쓴다. rss.xml 은 사이트맵 lastmod 와 같은
 // getGuideSitemapDate(이 날짜 + 광고 아래 보강의 사이트맵 전용 날짜, guideSitemapDates.ts)를 쓴다(lens-crawl-F02, 2026-11-13).
 // 표: 일시적 2주택 처분 기한 개정 4편(guideContentRevisions.twoHomeLaw.ts) + 2026-11-01 사실 정정 묶음
 //   (guideContentRevisions.factFix1101.ts) + R1 재착지 1편(guideContentRevisions.relandR1.ts — 쿠팡 야간 가이드. R1 원장이 함께 넣었던
@@ -18,6 +18,7 @@
 import { getGuideModifiedDate } from "./guideDates";
 import { GUIDE_CONTENT_REVISED_FACT_FIX_1101 } from "./guideContentRevisions.factFix1101";
 import { GUIDE_CONTENT_REVISED_RELAND_R1 } from "./guideContentRevisions.relandR1";
+import { GUIDE_CONTENT_REVISED_REVIEW_1225 } from "./guideContentRevisions.review1225";
 import { GUIDE_CONTENT_REVISED_TWO_HOME_LAW } from "./guideContentRevisions.twoHomeLaw";
 
 /** 여러 정정일 표를 합친다 — 같은 글이 둘 이상에 있으면 늦은 날짜 */
@@ -35,6 +36,7 @@ export const GUIDE_CONTENT_REVISED: Readonly<Record<string, string>> = mergeLate
   GUIDE_CONTENT_REVISED_TWO_HOME_LAW,
   GUIDE_CONTENT_REVISED_FACT_FIX_1101,
   GUIDE_CONTENT_REVISED_RELAND_R1,
+  GUIDE_CONTENT_REVISED_REVIEW_1225,
 );
 
 /** 가이드의 마지막 내용 수정일 = max(modifiedDate ?? publishedDate, 본문 정정일) */

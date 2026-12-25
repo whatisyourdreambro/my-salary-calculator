@@ -113,7 +113,7 @@ export const krCompanies_Batch29: CompanyProfile[] = [
       { category: "financial", title: "고배당·성과급", description: "안정적 수익성 기반 성과급", value: 9000000 },
       { category: "lifestyle", title: "부산 근무", description: "수도권 대비 낮은 생활비 부담" },
     ],
-    culture: { score: 7.7, keywords: ["강소기업", "수익성", "안정"], pros: ["압도적 영업이익률과 재무 안정성", "비교적 양호한 워라밸"], cons: ["부산 소재로 수도권 인재 유입 한계", "보수적 조직 운영"] },
+    culture: { score: 7.7, keywords: ["강소기업", "수익성", "안정"], pros: ["높은 영업이익률과 재무 안정성", "비교적 양호한 워라밸"], cons: ["부산 소재로 수도권 인재 유입 한계", "보수적 조직 운영"] },
     lastUpdated: "2026-05-18",
   },
   {

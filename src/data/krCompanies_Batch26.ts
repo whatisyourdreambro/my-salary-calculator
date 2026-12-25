@@ -181,7 +181,7 @@ export const krCompanies_Batch26: CompanyProfile[] = [
     culture: {
       score: 7.8,
       keywords: ["K-pop원조", "글로벌", "엔터경쟁"],
-      pros: ["K-pop 글로벌 비즈니스 경험", "다양한 아티스트 IP 자산", "한류 분야 최고 브랜드"],
+      pros: ["K-pop 글로벌 비즈니스 경험", "다양한 아티스트 IP 자산", "한류 대표 브랜드"],
       cons: ["아티스트 이슈에 따른 조직 변동", "극도로 바쁜 컴백 시즌"],
     },
     lastUpdated: "2026-05-15",

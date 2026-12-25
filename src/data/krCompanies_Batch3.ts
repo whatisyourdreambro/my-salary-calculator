@@ -168,7 +168,7 @@ export const krCompanies_Batch3: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", description: "부문별 상이" } },
  benefits: [{ category: "lifestyle", title: "삼성 복지", description: "삼성전자 수준 복지", value: 5000000 }, { category: "financial", title: "학자금", description: "전액 지원", value: 10000000 }],
- culture: { score: 8.3, keywords: ["엘리트", "삼성", "글로벌"], pros: ["삼성 그룹의 모태", "다양한 사업 포트폴리오", "최고 수준 복지"], cons: ["부문(상사/건설/패션/리조트)간 격차", "높은 업무 강도"] },
+ culture: { score: 8.3, keywords: ["엘리트", "삼성", "글로벌"], pros: ["삼성 그룹의 모태", "다양한 사업 포트폴리오", "좋은 복지"], cons: ["부문(상사/건설/패션/리조트)간 격차", "높은 업무 강도"] },
  lastUpdated: "2025-11-23",
  },
 

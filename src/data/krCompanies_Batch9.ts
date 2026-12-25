@@ -75,7 +75,7 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     ],
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "영업점 중심 근무" } },
     benefits: [{ category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 }, { category: "financial", title: "사내대출", description: "저금리 주택자금 대출", value: 5000000 }],
-    culture: { score: 8.3, keywords: ["리딩뱅크", "안정", "성과급"], pros: ["국내 최고 수준의 은행 연봉과 성과급", "높은 고용 안정성", "탄탄한 복지 제도"], cons: ["영업점 실적 압박", "보수적인 조직 문화"] },
+    culture: { score: 8.3, keywords: ["리딩뱅크", "안정", "성과급"], pros: ["은행권의 높은 연봉과 성과급", "높은 고용 안정성", "탄탄한 복지 제도"], cons: ["영업점 실적 압박", "보수적인 조직 문화"] },
     lastUpdated: "2026-12-25",
   },
   {
@@ -150,7 +150,7 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     ],
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 78 }, remoteWork: { policy: "office", description: "영업점 중심 근무" } },
     benefits: [{ category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 }, { category: "health", title: "종합건강검진", description: "본인·배우자 검진 지원", value: 1500000 }],
-    culture: { score: 8.2, keywords: ["1등은행", "안정", "복지"], pros: ["국내 1위 은행의 압도적 규모와 안정성", "업계 최상위 복지 수준", "다양한 직무 경험 기회"], cons: ["조직 규모가 커 의사결정이 느림", "영업 실적 부담"] },
+    culture: { score: 8.2, keywords: ["1등은행", "안정", "복지"], pros: ["대형 은행의 규모와 안정성", "좋은 복지 수준", "다양한 직무 경험 기회"], cons: ["조직 규모가 커 의사결정이 느림", "영업 실적 부담"] },
     lastUpdated: "2026-12-25",
   },
   {
@@ -332,7 +332,7 @@ export const krCompanies_Batch9: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 46 }, vacation: { days: 20, usageRate: 75 }, remoteWork: { policy: "office", description: "본사·지점 근무" } },
     benefits: [{ category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 }, { category: "health", title: "종합건강검진", description: "삼성서울병원 검진 지원", value: 2000000 }],
-    culture: { score: 8.3, keywords: ["삼성", "자산관리", "성과주의"], pros: ["삼성 브랜드의 자산관리 위상", "업계 최상위 수준의 보상", "체계적인 교육과 시스템"], cons: ["강한 성과주의와 실적 압박", "삼성 특유의 엄격한 조직 문화"] },
+    culture: { score: 8.3, keywords: ["삼성", "자산관리", "성과주의"], pros: ["삼성 브랜드의 자산관리 위상", "업계에서 높은 보상", "체계적인 교육과 시스템"], cons: ["강한 성과주의와 실적 압박", "삼성 특유의 엄격한 조직 문화"] },
     lastUpdated: "2026-05-15",
   },
   {

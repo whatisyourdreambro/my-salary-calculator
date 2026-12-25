@@ -105,7 +105,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       { category: "family", title: "사택 및 기숙사", description: "전국 사업소 사택·기숙사 제공", value: 6000000 },
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 8000000 },
     ],
-    culture: { score: 7.8, keywords: ["공기업", "안정", "복지"], pros: ["최고 수준의 고용 안정성", "체계적인 복지와 연금", "공기업 특유의 워라밸"], cons: ["순환 보직과 지방 발령 가능성"] },
+    culture: { score: 7.8, keywords: ["공기업", "안정", "복지"], pros: ["높은 고용 안정성", "체계적인 복지와 연금", "공기업 특유의 워라밸"], cons: ["순환 보직과 지방 발령 가능성"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -360,7 +360,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       { category: "family", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 8000000 },
       { category: "lifestyle", title: "휴양소", description: "법인 콘도·휴양시설 이용", value: 1500000 },
     ],
-    culture: { score: 7.4, keywords: ["주류", "참이슬", "안정"], pros: ["참이슬의 압도적 시장 점유율", "주류 산업의 안정적 수요", "준수한 워라밸"], cons: ["영업 부문의 실적 압박", "보수적인 주류업계 문화"] },
+    culture: { score: 7.4, keywords: ["주류", "참이슬", "안정"], pros: ["참이슬의 높은 시장 점유율", "주류 산업의 안정적 수요", "준수한 워라밸"], cons: ["영업 부문의 실적 압박", "보수적인 주류업계 문화"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -428,7 +428,7 @@ export const krCompanies_Batch8: CompanyProfile[] = [
       { category: "lifestyle", title: "제품 무상 렌탈", description: "정수기·공기청정기 임직원 무상 제공", value: 1500000 },
       { category: "financial", title: "자녀 학자금", description: "중·고·대학 학자금 지원", value: 8000000 },
     ],
-    culture: { score: 7.8, keywords: ["렌탈", "구독", "안정"], pros: ["환경가전 렌탈 시장 압도적 1위", "구독 모델 기반의 안정적 매출", "넷마블 인수 후 처우 개선"], cons: ["방문판매(코디) 조직 관리 이슈", "정체된 국내 렌탈 시장"] },
+    culture: { score: 7.8, keywords: ["렌탈", "구독", "안정"], pros: ["환경가전 렌탈 시장 1위", "구독 모델 기반의 안정적 매출", "넷마블 인수 후 처우 개선"], cons: ["방문판매(코디) 조직 관리 이슈", "정체된 국내 렌탈 시장"] },
     lastUpdated: "2026-05-15",
   },
   {

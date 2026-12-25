@@ -4,12 +4,16 @@
 import Link from "@/components/AppLink";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { getJobPayGuide } from "@/data/jobPay";
-import { calculateSalary2026 } from "@/lib/TaxLogic";
+import type { JobPayGuide as Guide } from "@/data/jobPay";
+import { jobPayMonthlyNet } from "@/lib/jobPayNet";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 
-/** 세전 연봉(만원) → 세후 월급(만원). 본인 1명, 비과세 식대 월 20만원 */
-export function jobPayMonthlyNet(annualManwon: number): number {
-  return Math.round(calculateSalary2026(annualManwon * 10_000, 200_000, 1, 0).netPay / 10_000);
+/** 세후 월급 아래 계산 기준 한 줄 */
+function netBasis(pension: Guide["publicPension"]): string {
+  if (!pension) return `${CURRENT_RATES_YEAR}년 요율, 본인 1명, 비과세 식대 월 20만원 기준으로 연봉을 12로 나눈 값입니다.`;
+  const contribution = pension.fund === "military" ? "군인연금 기여금 7%" : "공무원연금 기여금 9%";
+  const meal = pension.mealIncluded ? "급식비 월 16만원은 비과세로 계산했습니다." : "따로 받는 급식비와 직급보조비는 넣지 않았습니다.";
+  return `본인 1명 기준으로 연봉을 12로 나눠 ${contribution}, ${CURRENT_RATES_YEAR}년 건강보험료와 소득세를 뺀 값입니다. 국민연금과 고용보험료는 내지 않습니다. ${meal}`;
 }
 
 export default function JobPayGuide({ jobId, jobName }: { jobId: string; jobName: string }) {
@@ -59,14 +63,12 @@ export default function JobPayGuide({ jobId, jobName }: { jobId: string; jobName
                   {example.label} · 세전 {formatManwonKorean(example.annualManwon)}
                 </dt>
                 <dd className="font-semibold text-gray-900 dark:text-white">
-                  월 약 {jobPayMonthlyNet(example.annualManwon).toLocaleString("ko-KR")}만원
+                  월 약 {jobPayMonthlyNet(example.annualManwon, guide.publicPension).toLocaleString("ko-KR")}만원
                 </dd>
               </div>
             ))}
           </dl>
-          <p className="mt-2 text-xs leading-6 text-gray-500 dark:text-gray-400">
-            {CURRENT_RATES_YEAR}년 요율, 본인 1명, 비과세 식대 월 20만원 기준으로 연봉을 12로 나눈 값입니다.
-          </p>
+          <p className="mt-2 text-xs leading-6 text-gray-500 dark:text-gray-400">{netBasis(guide.publicPension)}</p>
         </div>
       )}
 

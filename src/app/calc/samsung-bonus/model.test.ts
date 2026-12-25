@@ -3,7 +3,9 @@
 // 동결값은 분리 직전 Client.tsx useMemo·shared.tsx calcSamsungBonusNet 이 내던 값을 그대로
 // 스냅샷한 것이다. 세율(taxConstants2026)·가중치·인원 기본값이 바뀌면 이 파일도 같은 커밋에서
 // 갱신한다. jsdom 없음 — 순수 함수만 검증. 세후 동결값은 2026-09-25 A18 에서 공통 엔진 기준으로
-// 재산출했다(손 검산 주석 포함). 풀 분배(791/553/252% 매칭) 값은 세금과 무관해 그대로다.
+// 재산출했다(손 검산 주석 포함). 풀 분배 값은 세금과 무관해 그대로다.
+// 791/553/252% 는 가중치를 처음 정할 때 맞춘 값인데 공개 기사로 확인되지 않는다(2026-10-08 점검, model.ts 주석) —
+// 그래서 여기서도 '보도값'이라 부르지 않고, 사이트가 정한 추정 가중치가 몰래 바뀌는 것만 막는다.
 // 2026-11-01 B17(런북 §5-1 P-3): 요율 인자 rates(기본 = 현행 요율 포인터)가 생겼다. 세후 동결값은
 // '2026 요율 명시 호출'에 고정하고, 기본 호출은 '현행 포인터 명시 호출'과 같음을 본다(taxRatesParam.test.ts
 // 와 같은 방식) — 지금(포인터 = 2026)은 기본 호출도 동결값과 같고, 1/1 포인터 전환 뒤에도 수정 없이 통과한다.
@@ -31,7 +33,7 @@ const R26 = INSURANCE_RATES_2026;
 
 const pct = (manwon: number) => (manwon * 10_000) / REFERENCE_SALARY * 100;
 
-describe("samsung-bonus/model 풀 분배 — 보도값 매칭 회귀", () => {
+describe("samsung-bonus/model 풀 분배 — 추정 가중치 회귀", () => {
   it("고정 정책 상수", () => {
     expect(FIXED_RERATE).toBe(10.5);
     expect(FIXED_BU_RATIO + FIXED_SA_RATIO).toBe(10);
@@ -41,7 +43,7 @@ describe("samsung-bonus/model 풀 분배 — 보도값 매칭 회귀", () => {
     expect(getThreshold(2036)).toBe(0);
   });
 
-  it("기본 가중치 = 보도값(791/553/252%) 매칭 역산값 1.0 / 0.55 / 0.05", () => {
+  it("기본 가중치 = 사이트 추정 보정값 1.0 / 0.55 / 0.05", () => {
     expect(DIVISIONS.map((d) => [d.id, d.defaultRatio])).toEqual([
       ["memory", 1.0],
       ["common", 0.55],
@@ -50,7 +52,7 @@ describe("samsung-bonus/model 풀 분배 — 보도값 매칭 회귀", () => {
     expect(DIVISIONS.map((d) => d.defaultCount)).toEqual([27400, 29000, 20900]);
   });
 
-  it("영업이익 350조 기본 입력 → 메모리 858.6% · 공통 579.2% · 파운드리 268.8% (page.tsx 안내문 858/579/269%)", () => {
+  it("영업이익 350조 기본 입력 → 메모리 858.6% · 공통 579.2% · 파운드리 268.8% (화면은 정수로 반올림: 859/579/269%)", () => {
     const pool = computeDivisionPool(350, defaultDivisionCounts(), defaultDivisionRatios(), true);
     expect(pool.totalFundManwon).toBe(3_675_000_000); // 350조 × 10.5% = 36.75조 (만원)
     expect(pool.ratioSum).toBeCloseTo(1.6, 10);
@@ -65,7 +67,7 @@ describe("samsung-bonus/model 풀 분배 — 보도값 매칭 회귀", () => {
     expect(new Set(pool.perDivision.map((d) => d.buPart.toFixed(2))).size).toBe(1);
   });
 
-  it("보도값 791/553/252% 의 사업부 간 비율을 ±3%p 안에서 재현한다", () => {
+  it("가중치를 정할 때 맞춘 791/553/252 의 사업부 간 비율을 ±3%p 안에서 재현한다", () => {
     const pool = computeDivisionPool(350, defaultDivisionCounts(), defaultDivisionRatios(), true);
     const [memory, common, foundry] = pool.perDivision;
     expect(common.total / memory.total).toBeCloseTo(553 / 791, 1);
@@ -148,12 +150,15 @@ describe("samsung-bonus/model calcSamsungBonusNet — 세후 동결값", () => {
     // 연봉 5,000만은 국민연금 연 상한(7,908만) 미달 → 성과급 500만 전액에 연금 부과
     const t26 = calcSamsungBonusNet(50_000_000, 5_000_000, 0, true, INSURANCE_RATES_2026);
     const t27 = calcSamsungBonusNet(50_000_000, 5_000_000, 0, true, INSURANCE_RATES_2027);
-    expect(t26.breakdown.nationalPension).toBeCloseTo(5_000_000 * INSURANCE_RATES_2026.NATIONAL_PENSION, 6);
-    expect(t27.breakdown.nationalPension).toBeCloseTo(5_000_000 * INSURANCE_RATES_2027.NATIONAL_PENSION, 6);
-    expect(t27.breakdown.longTermCare).toBeCloseTo(
-      5_000_000 * INSURANCE_RATES_2027.HEALTH_INSURANCE * INSURANCE_RATES_2027.LONG_TERM_CARE_RATIO,
-      6
-    );
+    // 손 계산: 500만 × 4.75% = 237,500 · 500만 × 5.0% = 250,000
+    expect(t26.breakdown.nationalPension).toBeCloseTo(237_500, 6);
+    expect(t27.breakdown.nationalPension).toBeCloseTo(250_000, 6);
+    // 건강보험 500만 × 3.595% = 179,750 (두 해 같음) → 장기요양 × 13.14% = 23,619.15 · × 13.90% = 24,985.25
+    expect(t26.breakdown.healthIns).toBeCloseTo(179_750, 6);
+    expect(t27.breakdown.healthIns).toBeCloseTo(179_750, 6);
+    expect(t26.breakdown.longTermCare).toBeCloseTo(23_619.15, 6);
+    expect(t27.breakdown.longTermCare).toBeCloseTo(24_985.25, 6);
+    // 2027 고용보험은 개정 공포 전이라 금액을 고정하지 않고 요율 파일과 같은지만 본다
     expect(t27.breakdown.employment).toBeCloseTo(5_000_000 * INSURANCE_RATES_2027.EMPLOYMENT_INSURANCE, 6);
   });
   it("성과급 0 이면 전부 0", () => {

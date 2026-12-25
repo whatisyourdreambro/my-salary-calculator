@@ -58,6 +58,8 @@ export default function GuidesListClient({
  }), [guides, selectedCategoryId, searchQuery, sortBy]);
 
  const visibleGuides = filteredGuides.slice(0, visibleCount);
+ // PC 는 맨 위 큰 카드가 첫 글이다 — 바로 아래에 같은 글이 또 나오지 않게, PC 에서만 첫 카드를 빼고 일곱째 글로 여섯 칸을 채운다
+ const showHero = selectedCategoryId === 'all' && !searchQuery.trim() && sortBy === 'latest' && !!featuredGuide;
  const hasMore = visibleCount < filteredGuides.length;
 
  const handleLoadMore = () => setVisibleCount(prev => prev + ITEMS_PER_PAGE);
@@ -142,7 +144,7 @@ export default function GuidesListClient({
 
  {/* Featured Hero */}
 
- {selectedCategoryId === 'all' && !searchQuery.trim() && sortBy === 'latest' && featuredGuide && (
+ {showHero && (
  <section
  className="hidden md:block"
  >
@@ -161,9 +163,16 @@ export default function GuidesListClient({
  {/* Guides Grid — 6번째 카드 뒤 중간 광고를 위해 2블록 분할 (AnimatePresence popLayout 은 motion 자식만 허용해 그리드 안에 광고 셀을 끼울 수 없음) */}
  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
 
- {visibleGuides.slice(0, 6).map((guide) => (
- <GuideCard key={guide.slug} guide={guide} />
+ {visibleGuides.slice(0, 6).map((guide, i) => (
+ <div key={guide.slug} className={showHero && i === 0 ? "contents md:hidden" : "contents"}>
+ <GuideCard guide={guide} />
+ </div>
  ))}
+ {showHero && visibleGuides[6] && (
+ <div className="hidden md:contents">
+ <GuideCard guide={visibleGuides[6]} />
+ </div>
+ )}
 
  </div>
  {/* 목록 중간 광고(6번째 카드 뒤) — GUIDE_MID 는 이 페이지·guides/layout(PageFooterAds) 미사용 슬롯 — 전면 최적화 (운영자 지시 2026-09-02) */}
@@ -174,8 +183,10 @@ export default function GuidesListClient({
  )}
  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
 
- {visibleGuides.slice(6).map((guide) => (
- <GuideCard key={guide.slug} guide={guide} />
+ {visibleGuides.slice(6).map((guide, i) => (
+ <div key={guide.slug} className={showHero && i === 0 ? "contents md:hidden" : "contents"}>
+ <GuideCard guide={guide} />
+ </div>
  ))}
 
  </div>

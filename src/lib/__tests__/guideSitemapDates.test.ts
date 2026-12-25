@@ -12,11 +12,14 @@ import { describe, expect, it } from "vitest";
 import { koGuides } from "@/lib/guidesContent";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
+import { GUIDE_CONTENT_REVISED_REVIEW_1225, GUIDE_REVIEW_1225_DAY } from "@/lib/guideContentRevisions.review1225";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 
 const TODAY_KST = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 const bySlug = new Map(koGuides.map((g) => [g.slug, g]));
+/** 2026-12-25 에 크게 다시 써서 화면 날짜까지 그날로 올린 글 — 아래 사이트맵 전용 규칙의 대상이 아니다 */
+const screenRaised = (slug: string) => slug in GUIDE_CONTENT_REVISED_REVIEW_1225;
 /** 2026-12-25 전체 점검에서 고친 글은 사이트맵 날짜가 그날보다 이르지 않다 */
 const withReview = (slug: string, day: string) => (GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
 // 링크 한 줄만 받은 보강 — 날짜를 올리지 않는다(lens-meta-F01 검증).
@@ -98,13 +101,13 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
       const guide = bySlug.get(slug)!;
       // 칩이 없는 글이고(화면 날짜 = 발행일), 행은 그 화면을 바꾸지 않는다 — 사이트맵 날짜만 발행일보다 늦다
       expect(guide.modifiedDate, slug).toBeUndefined();
-      expect(getGuideContentDate(guide), slug).toBe(guide.publishedDate);
       expect(GUIDE_SITEMAP_ONLY_REVISED[slug] > guide.publishedDate, slug).toBe(true);
+      if (!screenRaised(slug)) expect(getGuideContentDate(guide), slug).toBe(guide.publishedDate);
     }
   });
 
   it("행은 사이트맵 날짜만 올린다 — 화면·OG·Article 날짜(getGuideContentDate)보다 늦고, 칩 없는 글은 칩이 생기지 않는다", () => {
-    for (const slug of Object.keys(GUIDE_SITEMAP_ONLY_REVISED)) {
+    for (const slug of Object.keys(GUIDE_SITEMAP_ONLY_REVISED).filter((slug) => !screenRaised(slug))) {
       const guide = bySlug.get(slug)!;
       const content = getGuideContentDate(guide);
       expect(getGuideSitemapDate(guide), slug).toBe(withReview(slug, GUIDE_SITEMAP_ONLY_REVISED[slug]));
@@ -118,6 +121,16 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
     }
   });
 
+  it("화면 날짜까지 올린 글 — 실제 글이고, 화면·사이트맵 날짜가 모두 그날이다", () => {
+    expect(Object.keys(GUIDE_CONTENT_REVISED_REVIEW_1225).length).toBeGreaterThan(5);
+    for (const slug of Object.keys(GUIDE_CONTENT_REVISED_REVIEW_1225)) {
+      const guide = bySlug.get(slug);
+      expect(guide, slug).toBeDefined();
+      expect(getGuideContentDate(guide!), slug).toBe(GUIDE_REVIEW_1225_DAY);
+      expect(getGuideSitemapDate(guide!), slug).toBe(GUIDE_REVIEW_1225_DAY);
+    }
+  });
+
   it("전체 점검 목록 — 실제 글이고, 겹치지 않으며, 화면 날짜는 바꾸지 않고, 날짜는 오늘(KST) 이전이다", () => {
     expect(GUIDE_FULL_REVIEW_DAY).toBe("2026-12-25");
     expect(GUIDE_FULL_REVIEW_DAY <= TODAY_KST).toBe(true);
@@ -125,7 +138,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
     for (const slug of GUIDE_FULL_REVIEW_SLUGS) {
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
-      expect(getGuideContentDate(guide!) < GUIDE_FULL_REVIEW_DAY, slug).toBe(true);
+      expect(screenRaised(slug) || getGuideContentDate(guide!) < GUIDE_FULL_REVIEW_DAY, slug).toBe(true);
       expect(getGuideSitemapDate(guide!), slug).toBe(GUIDE_FULL_REVIEW_DAY);
     }
     // 기준 글(자동 광고 확인용)은 이번에도 손대지 않았다
@@ -182,7 +195,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "first-home-2026-strategy": ["30fac7642e3eae7b", "2026-12-25"],
   "four-major-insurance-complete": ["a749e0f2aeaff996", "2026-11-03"],
   "gap-investment-risk": ["d65abbf98c3a3bfc", "2026-11-03"],
-  "health-insurance-2026-guide": ["4e29f8373682e474", "2026-10-03"],
+  "health-insurance-2026-guide": ["4e29f8373682e474", "2026-12-25"],
   "hl-mando-salary-2026": ["9b6fc0e1fe90c437", "2026-12-25"],
   "isa-account-guide": ["e2d7d468d84cc321", "2026-11-03"],
   "kai-salary-2026": ["691e4ded995b694d", "2026-11-03"],
@@ -209,11 +222,12 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "samsung-special-bonus-q3-preview-2027": ["7e7096d32bb41c17", "2026-11-20"],
   "samsung-vs-sk-hynix-stock-bonus-2026": ["8ee92a1823af7b1f", "2026-11-18"],
   "samsung-wage-negotiation-2026": ["753366178df2a2cf", "2026-12-25"],
+  "semiconductor-entry-salary-2026": ["a1fcadedf198dcb7", "2026-12-25"],
   "side-hustle-tax-2026": ["a5f033007286c39d", "2026-12-25"],
   "sk-hynix-ps-cash-vs-stock-scenarios-2026": ["ea8424f216eae7f4", "2026-11-18"],
   "sk-hynix-ps-forecast-2027": ["a785d39bc522e068", "2026-12-25"],
   "sk-hynix-stock-2026": ["e11ce6ebce990a3b", "2026-11-03"],
-  "sk-hynix-wage-2026": ["6dcba45b7574ec20", "2026-12-25"],
+  "sk-hynix-wage-2026": ["02cb968f4885bdcb", "2026-12-25"],
   "social-insurance-reduction": ["f664265068b59501", "2026-11-03"],
   "tax-refund-mistakes-2026": ["bd9f82a311755844", "2026-12-25"],
   "temp-two-home-3year-rule-2026": ["a9bf9822802e740a", "2026-11-01"],

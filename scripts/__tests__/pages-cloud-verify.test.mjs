@@ -54,6 +54,14 @@ test('native context requires exact owner approval, commit, first run, no CF cre
   }
   assert.throws(() => assertCloudVerificationContext(COMMIT, env, 'b'.repeat(40), event));
   assert.throws(() => assertCloudVerificationContext(COMMIT, env, COMMIT, { ...event, inputs: { approved_commit: 'b'.repeat(40) } }));
+  for (const change of [{ MSY_QA_SERVER: '1' }, { GITHUB_TOKEN: 'line\nbreak' }])
+    assert.throws(() => assertCloudVerificationContext(COMMIT, { ...env, ...change }, COMMIT, event));
+  // A complete, well-formed article is accepted only when the approval form named the same one.
+  const article = { PAGES_ARTICLE_SLUG: 'approved-article', PAGES_ARTICLE_MARKER: 'Title' };
+  const approved = { ...event, inputs: { approved_commit: COMMIT, article_slug: 'approved-article', article_marker: 'Title' } };
+  assert.deepEqual(assertCloudVerificationContext(COMMIT, { ...env, ...article }, COMMIT, approved), { slug: 'approved-article', retire: false, marker: 'Title' });
+  assert.throws(() => assertCloudVerificationContext(COMMIT, { ...env, ...article }, COMMIT, event));
+  assert.throws(() => assertCloudVerificationContext(COMMIT, env, COMMIT, approved));
 });
 
 test('attestation strict allowlist refuses extra secrets, wrong production state or unbound CI/approval IDs', () => {
@@ -69,6 +77,10 @@ test('attestation strict allowlist refuses extra secrets, wrong production state
   assert.doesNotThrow(() => assertPromotion(promotion(), COMMIT, '31'));
   assert.throws(() => assertPromotion({ ...promotion(), promoted: false }, COMMIT, '31'));
   assert.throws(() => assertPromotion(promotion(), COMMIT, '32'));
+  for (const change of [p => p.schemaVersion = 2, p => p.commit = 'b'.repeat(40), p => p.branch = 'main', p => p.runAttempt = 2,
+    p => p.previousCommit = 'f'.repeat(12), p => p.ci.runId = '21', p => p.ci.jobId = 0, p => p.promotedAt = 'yesterday', p => p.promotedAt = 1]) {
+    const value = promotion(); change(value); assert.throws(() => assertPromotion(value, COMMIT, '31'), { code: 'ERR_ASSERTION' });
+  }
 });
 
 test('manifest GET is fixed, bounded, credential-free and never executes document URLs', async () => {
@@ -86,11 +98,14 @@ test('manifest rejects redirect, cached or QA headers, oversized JSON and incorr
     o => o.headers.set('cf-cache-status', 'HIT'), o => o.headers.set('age', '0'),
     o => o.headers.set('x-moneysalary-qa', 'ads-disabled'), o => o.headers.set('x-moneysalary-build', 'old'),
     o => o.headers.set('cloudflare-cdn-cache-control', 'public'), o => o.headers.set('content-length', '16385'),
-    o => o.body = 'x'.repeat(16385), o => o.body = '{invalid'] ) {
+    o => o.headers.set('content-type', 'text/html'), o => o.headers.delete('x-robots-tag'),
+    // Valid JSON one byte over the limit: only the size limit can refuse it.
+    o => o.body = o.body.padEnd(16385), o => o.body = '{invalid'] ) {
     let calls = 0;
     await assert.rejects(readNativeAttestation({ fetchFn: async () => { calls++; return attestationResponse(attestation(), change); } }));
     assert.equal(calls, 1);
   }
+  assert.deepEqual(await readNativeAttestation({ fetchFn: async () => attestationResponse(attestation(), o => { o.body = o.body.padEnd(16384); }) }), attestation());
 });
 
 test('bounded readiness polls only absent/old manifests and matches exact approval before returning', async () => {
@@ -114,7 +129,12 @@ test('readiness stops at its request budget or wrong expected approval without r
   await assert.rejects(waitForNativeAttestation(promotion(), { fetchFn: async () => {
     count++; return attestationResponse({ ...attestation(), approval: { runId: 999, actor: 'whatisyourdreambro' } });
   } })); assert.equal(count, 1);
-  await assert.rejects(waitForNativeAttestation(promotion(), { attempts: 62 }));
+  count = 0;
+  for (const budget of [{ attempts: 62 }, { attempts: 0 }, { attempts: 1.5 }, { intervalMs: 999 }, { intervalMs: 60001 }, { intervalMs: 1000.5 },
+    { timeoutMs: 0 }, { timeoutMs: 1200001 }, { timeoutMs: 1000.5 }])
+    await assert.rejects(waitForNativeAttestation(promotion(), { attempts: 1, ...budget, sleep: async () => {},
+      fetchFn: async () => { count++; return new Response('Absent', { status: 404 }); } }), { code: 'ERR_ASSERTION' });
+  assert.equal(count, 0);
 });
 
 function chunk(type, data) { const bytes = Buffer.alloc(data.length + 12); bytes.writeUInt32BE(data.length, 0); bytes.write(type, 4); data.copy(bytes, 8);
@@ -189,6 +209,11 @@ test('pre-promotion sitemap capture parses a bounded public document without req
   assert.equal(count, 1); assert.equal(capture.snapshot.entries.length, 2); assert.equal(capture.snapshot.sha256, sha(sitemap));
   for (const body of ['<html>error code: 1102</html>', '<urlset>truncated', '<urlset></urlset>'])
     await assert.rejects(captureCloudSitemap(COMMIT, { fetchFn: async () => new Response(body, { headers: { 'content-type': 'application/xml' } }) }));
+  // The valid sitemap is refused as well when the answer is an error or comes from the QA build, or the commit is not a full SHA.
+  const answer = (status = 200, headers = {}) => async () => new Response(sitemap, { status, headers: { 'content-type': 'application/xml', ...headers } });
+  await assert.doesNotReject(captureCloudSitemap(COMMIT, { fetchFn: answer() }));
+  for (const fetchFn of [answer(503), answer(200, { 'x-moneysalary-qa': 'ads-disabled' })]) await assert.rejects(captureCloudSitemap(COMMIT, { fetchFn }));
+  await assert.rejects(captureCloudSitemap(COMMIT.slice(0, 7), { fetchFn: answer() }));
 });
 
 test('IndexNow computes only added/changed/removed URLs and refuses incomplete or mismatched gates', async () => {
@@ -199,9 +224,22 @@ test('IndexNow computes only added/changed/removed URLs and refuses incomplete o
   assert.deepEqual(manifest.plan.urls, [ORIGIN + '/guides/approved-article', ORIGIN + '/guides/removed']);
   assert.equal(manifest.plan.urls.includes(ORIGIN + '/'), false);
   for (const mutate of [v => v.finished = false, v => v.attestationVerifiedAfter = false, v => v.attestation.commit = 'f'.repeat(40),
-    v => v.results.pop(), v => v.sitemap.sha256 = 'e'.repeat(64), v => v.executedDocumentJavaScript = true]) {
+    v => v.results.pop(), v => v.sitemap.sha256 = 'e'.repeat(64), v => v.executedDocumentJavaScript = true,
+    v => v.commit = 'f'.repeat(40), v => v.attestationHash = '0'.repeat(64), v => v.attestationVerifiedBefore = false,
+    v => v.expectedRequests = 15, v => v.attemptedRequests = 15, v => v.results[3].contractPassed = false, v => v.followedRedirects = 1,
+    v => v.subresourceRequests = 1, v => v.automaticRetries = 1, v => v.article = { slug: 'unapproved', contractPassed: true },
+    v => v.sitemap.entries.push(v.sitemap.entries[0]), v => v.sitemap.entries = []]) {
     const v = structuredClone(verification); mutate(v); assert.throws(() => cloudIndexNowPlan(capture, v, promotion()));
   }
+  for (const change of [{ schemaVersion: 2 }, { commit: 'f'.repeat(40) }])
+    assert.throws(() => cloudIndexNowPlan({ ...capture, ...change }, verification, promotion()));
+  // An approved article must have passed its own check under the same slug and marker.
+  const article = { slug: 'approved-article', retire: false, marker: 'Title' };
+  const checked = { ...verification, article: { ...article, contractPassed: true } };
+  assert.doesNotThrow(() => cloudIndexNowPlan(capture, checked, promotion(), article));
+  for (const change of [{ contractPassed: false }, { marker: 'Other' }, { slug: 'other' }])
+    assert.throws(() => cloudIndexNowPlan(capture, { ...checked, article: { ...checked.article, ...change } }, promotion(), article));
+  assert.throws(() => cloudIndexNowPlan(capture, verification, promotion(), article));
   assert.throws(() => cloudIndexNowPlan({ ...capture, capturedAt: '2999-01-01' }, verification, promotion()));
 });
 
@@ -210,6 +248,9 @@ test('IndexNow sends at most two fixed POSTs, retains ambiguous failure and refu
   try {
     const file = path.join(dir, 'receipt.json'), requests = [], key = 'e'.repeat(32);
     const manifest = { commit: COMMIT, sha256: 'b'.repeat(64), plan: { submit: true, urls: [ORIGIN + '/guides/new'] } };
+    for (const badKey of [undefined, 'e'.repeat(31), 'E'.repeat(32)])
+      await assert.rejects(submitCloudIndexNowOnce(manifest, { receiptFile: file, key: badKey, fetchFn: async () => { requests.push('bad key'); return new Response(''); } }));
+    assert.equal(existsSync(file), false); assert.deepEqual(requests, []);
     await assert.rejects(submitCloudIndexNowOnce(manifest, { receiptFile: file, key, fetchFn: async (url, init) => {
       requests.push(url); assert.equal(init.method, 'POST'); assert.equal(init.redirect, 'error');
       assert.match(init.headers['user-agent'], /MoneySalary-QA/); assert.equal(init.headers.authorization, undefined);
@@ -306,7 +347,9 @@ test('article inputs are one approved slug with either a bounded marker or a dis
   assert.deepEqual(articleContract({ PAGES_ARTICLE_SLUG: 'approved-article', PAGES_ARTICLE_MARKER: 'Title & salary' }), { slug: 'approved-article', retire: false, marker: 'Title & salary' });
   for (const env of [{ PAGES_ARTICLE_SLUG: '../escape', PAGES_ARTICLE_MARKER: 'x' }, { PAGES_ARTICLE_MARKER: 'x' },
     { PAGES_ARTICLE_SLUG: 'approved-article' }, { PAGES_ARTICLE_SLUG: 'a', PAGES_ARTICLE_MARKER: 'x', PAGES_RETIREMENT_TO: '/' },
-    { PAGES_ARTICLE_SLUG: 'a', PAGES_RETIREMENT_TO: '//evil.invalid' }, { PAGES_ARTICLE_SLUG: 'a', PAGES_RETIREMENT_TO: '/guides/a/' }]) assert.throws(() => articleContract(env));
+    { PAGES_ARTICLE_SLUG: 'a', PAGES_RETIREMENT_TO: '//evil.invalid' }, { PAGES_ARTICLE_SLUG: 'a', PAGES_RETIREMENT_TO: '/guides/a/' },
+    { PAGES_RETIREMENT_TO: '/guides' }, { PAGES_ARTICLE_SLUG: 'a'.repeat(161), PAGES_ARTICLE_MARKER: 'x' }, { PAGES_ARTICLE_SLUG: 'a', PAGES_ARTICLE_MARKER: ' x' },
+    { PAGES_ARTICLE_SLUG: 'a', PAGES_ARTICLE_MARKER: 'x'.repeat(501) }, { PAGES_ARTICLE_SLUG: 'a', PAGES_ARTICLE_MARKER: 'x\ny' }]) assert.throws(() => articleContract(env));
 });
 
 test('article acceptance checks title and sitemap; retirement checks one HEAD 308 without redirect following', async () => {
@@ -316,12 +359,26 @@ test('article acceptance checks title and sitemap; retirement checks one HEAD 30
     assert.equal(guarded(raw, init), '/guides/approved-article'); assert.equal(init.method, 'GET'); requests++;
     return new Response('<html><head><title>Title &amp; &quot;salary&quot; | MoneySalary</title></head></html>', { headers: { 'content-type': 'text/html', 'x-moneysalary-build': attestation().buildId } });
   } }); assert.equal(good.contractPassed, true); assert.equal(requests, 1);
-  await assert.rejects(verifyCloudArticle(article, attestation(), snapshot, { fetchFn: async () => new Response('<html><script>Title & salary</script></html>', { headers: { 'content-type': 'text/html', 'x-moneysalary-build': attestation().buildId } }) }));
+  const page = (title, { body = '', status = 200, headers = {} } = {}) => async () => new Response(`<html><head><title>${title}</title></head><body>${body}</body></html>`,
+    { status, headers: { 'content-type': 'text/html', 'x-moneysalary-build': attestation().buildId, ...headers } });
+  await assert.doesNotReject(verifyCloudArticle(article, attestation(), snapshot, { fetchFn: page('Title & "salary"') }));
+  // The exact marker outside the title is not enough; neither is the right title from an old or QA build, an error answer or an error text.
+  for (const fetchFn of [page('Other', { body: '<script>Title & "salary"</script><h1>Title &amp; &quot;salary&quot;</h1>' }),
+    page('Title & "salary"', { headers: { 'x-moneysalary-build': 'old' } }), page('Title & "salary"', { headers: { 'x-moneysalary-qa': 'ads-disabled' } }),
+    page('Title & "salary"', { status: 404 }), page('Title & "salary"', { body: 'error code: 1102' })])
+    await assert.rejects(verifyCloudArticle(article, attestation(), snapshot, { fetchFn }));
+  await assert.rejects(verifyCloudArticle({ ...article, slug: 'not-in-sitemap' }, attestation(), snapshot, { fetchFn: page('Title & "salary"') }));
+  assert.equal(await verifyCloudArticle(null, attestation(), snapshot, { fetchFn: () => assert.fail('No request without an article') }), null);
   const retired = { slug: 'removed', retire: true, to: '/guides' };
   const result = await verifyCloudArticle(retired, attestation(), snapshot, { fetchFn: async (raw, init) => {
     assert.equal(guarded(raw, init), '/guides/removed'); assert.equal(init.method, 'HEAD'); requests++;
     return new Response(null, { status: 308, headers: { location: ORIGIN + '/guides', 'x-moneysalary-build': attestation().buildId } });
   } }); assert.equal(result.status, 308); assert.equal(requests, 2);
+  const redirect = (status, location) => async () => new Response(null, { status, headers: { location, 'x-moneysalary-build': attestation().buildId } });
+  for (const fetchFn of [redirect(307, '/guides'), redirect(308, '/'), redirect(308, 'https://other.invalid/guides')])
+    await assert.rejects(verifyCloudArticle(retired, attestation(), snapshot, { fetchFn }));
+  // A withdrawn article that the new sitemap still lists is refused.
+  await assert.rejects(verifyCloudArticle({ ...retired, slug: 'approved-article' }, attestation(), snapshot, { fetchFn: redirect(308, '/guides') }));
 });
 
 test('public acceptance rechecks main and production branch through read-only injected GitHub API', async () => {

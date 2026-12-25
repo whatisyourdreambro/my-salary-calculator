@@ -123,13 +123,15 @@ describe("연말정산 FAQ·출처 문구 — 공포된 개정법과 국세청 �
   it("4월 9일은 국세청이 회사에 지급하는 기한이고, 근로자가 받는 날로 쓰지 않는다", () => {
     const when = YEAR_END_HUB_DATED_FAQS[0].answer;
     expect(when).toContain("국세청이 회사에 환급금을 지급하는 법정 기한은 2027년 4월 9일입니다");
+    expect(when).not.toContain("회사가 환급금을 지급해야 하는");
+    expect(when.match(/4월 9일/g)).toHaveLength(1);
     expect(when).toContain("회사마다 다르니");
   });
 
   it("허브 FAQ — 일괄제공 동의·부양가족 동의 기한과 제외 기준", () => {
     const text = YEAR_END_HUB_DATED_FAQS.map((f) => f.answer).join("\n");
     expect(text).toContain("2027년 1월 19일까지 홈택스나 모바일 홈택스에서 합니다");
-    expect(text).toContain("1월 20일부터 22일 사이");
+    expect(text).toContain("1월 20일부터 자료를 회사에 제공");
     expect(text).toContain("소득금액이 100만원(근로소득만 있으면 총급여 500만원)을 넘는 부양가족의 자료는 제공되지 않습니다");
     expect(new Set(YEAR_END_HUB_DATED_FAQS.map((f) => f.question)).size).toBe(YEAR_END_HUB_DATED_FAQS.length);
   });

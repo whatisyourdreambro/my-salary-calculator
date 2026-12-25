@@ -118,7 +118,7 @@ export const krCompanies_Batch10: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "hybrid", daysPerWeek: 3, description: "유연한 하이브리드 근무" } },
     benefits: [{ category: "financial", title: "성과 인센티브", description: "거래소 실적 연동 파격 보상", value: 20000000 }, { category: "lifestyle", title: "복지포인트", description: "연 300만원 상당", value: 3000000 }],
-    culture: { score: 8.6, keywords: ["고연봉", "성과주의", "변동성"], pros: ["국내 최고 수준의 보상과 성과급", "압도적인 거래소 시장 점유율", "젊고 빠른 의사결정"], cons: ["가상자산 시황에 따른 실적 변동성", "강한 성과주의 압박"] },
+    culture: { score: 8.6, keywords: ["고연봉", "성과주의", "변동성"], pros: ["높은 보상과 성과급", "높은 거래소 시장 점유율", "젊고 빠른 의사결정"], cons: ["가상자산 시황에 따른 실적 변동성", "강한 성과주의 압박"] },
     lastUpdated: "2026-05-15",
   },
   {

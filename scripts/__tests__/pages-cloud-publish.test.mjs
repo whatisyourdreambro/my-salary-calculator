@@ -40,7 +40,7 @@ function fixture(changes = {}) {
 test('CLI accepts only an explicit promotion and full lowercase approved SHA', () => {
   assert.equal(parseCloudPublishArgs(['--promote', '--commit', COMMIT]), COMMIT);
   for (const args of [[], ['--publish', '--commit', COMMIT], ['--promote', '--commit', COMMIT.slice(0, 7)],
-    ['--promote', '--commit', COMMIT.toUpperCase()], ['--promote', '--commit', COMMIT, '--force']])
+    ['--promote', '--commit', COMMIT.toUpperCase()], ['--promote', '--sha', COMMIT], ['--promote', '--commit', COMMIT, '--force']])
     assert.throws(() => parseCloudPublishArgs(args));
 });
 
@@ -50,7 +50,7 @@ test('approval pins owner, event, selected main, input SHA and first run attempt
   for (const change of [{ GITHUB_ACTIONS: 'false' }, { PAGES_CLOUD_PUBLISH_ENABLED: 'false' },
     { GITHUB_EVENT_NAME: 'push' }, { GITHUB_REF: 'refs/tags/main' }, { GITHUB_REF: 'refs/heads/other' },
     { GITHUB_REPOSITORY: 'other/repo' }, { GITHUB_REPOSITORY_OWNER: 'other' }, { GITHUB_SHA: OLD },
-    { GITHUB_ACTOR: 'other' }, { GITHUB_TRIGGERING_ACTOR: 'other' }, { GITHUB_RUN_ATTEMPT: '2' }, { GITHUB_RUN_ID: 'NaN' },
+    { GITHUB_ACTOR: 'other' }, { GITHUB_TRIGGERING_ACTOR: 'other' }, { GITHUB_RUN_ATTEMPT: '2' }, { GITHUB_RUN_ID: 'NaN' }, { GITHUB_RUN_ID: '0' }, { GITHUB_RUN_ID: '1.5' },
     { NEXT_PUBLIC_ADS_DISABLED: '1' }, { MSY_QA_MODE: '1' }, { MSY_QA_PAGES_STAGE: '1' }, { MSY_QA_WORKER_STAGE: '1' },
     { CF_API_TOKEN: 'synthetic-must-not-be-used' }, { CF_PAGES_API_TOKEN: 'synthetic-must-not-be-used' },
     { CLOUDFLARE_API_TOKEN: 'synthetic-must-not-be-used' }, { PAGES_DEPLOY_HOOK_URL: 'https://invalid.test' }])
@@ -59,6 +59,9 @@ test('approval pins owner, event, selected main, input SHA and first run attempt
     e => e.sender.login = 'other', e => e.ref = 'other', e => e.inputs.approved_commit = OLD]) {
     const e = event(); change(e); assert.throws(() => assertCloudPublishContext(COMMIT, env(), e));
   }
+  // A short SHA is refused even when the workflow and the form agree on it.
+  const short = COMMIT.slice(0, 7), shortEvent = event(); shortEvent.inputs.approved_commit = short;
+  assert.throws(() => assertCloudPublishContext(short, { ...env(), GITHUB_SHA: short }, shortEvent));
 });
 
 test('invalid dispatch cannot begin CI reads or mutate the deployment branch', async () => {
@@ -83,6 +86,23 @@ test('GitHub client has one fixed non-forced mutation and no Cloudflare or redir
   assert(calls.every(c => c.options.signal instanceof AbortSignal));
 });
 
+test('a reference answer for another branch, a tag, a short SHA or an empty body is refused', async () => {
+  const good = { ref: 'refs/heads/main', object: { type: 'commit', sha: COMMIT } };
+  const api = answer => createCloudGithubClient('synthetic', async () => Response.json(answer));
+  assert.equal(await api(good).readMain(), COMMIT);
+  await assert.rejects(api(good).readProduction()); await assert.rejects(api(good).promote(COMMIT));
+  for (const answer of [{ ...good, ref: 'refs/heads/main-old' }, { ...good, object: { type: 'tag', sha: COMMIT } },
+    { ...good, object: { type: 'commit', sha: COMMIT.slice(0, 7) } }, { ref: good.ref }, { sha: COMMIT }, {}])
+    await assert.rejects(api(answer).readMain(), { code: 'ERR_ASSERTION' });
+  await assert.rejects(createCloudGithubClient('synthetic', async () => new Response(null)).readMain(), /GitHub response body is missing/);
+  // Nothing is sent for a missing or malformed token, a short commit or an invalid workflow or run id.
+  for (const token of [undefined, '', 'line\nbreak']) assert.throws(() => createCloudGithubClient(token, () => assert.fail('No request')));
+  let requests = 0; const strict = createCloudGithubClient('synthetic', async () => { requests++; return Response.json(good); });
+  for (const send of [() => strict.promote(COMMIT.slice(0, 7)), () => strict.listRuns(0, COMMIT), () => strict.listRuns(7, 'main'), () => strict.readJobs(-1)])
+    await assert.rejects(async () => send(), { code: 'ERR_ASSERTION' });
+  assert.equal(requests, 0);
+});
+
 test('GitHub redirects, transport, invalid JSON and excessive bodies fail without raw response disclosure', async () => {
   for (const reply of [() => new Response('synthetic-private-body', { status: 302, headers: { location: 'https://invalid.test' } }),
     () => new Response('synthetic-private-body'), () => { throw new Error('synthetic-private-transport'); },
@@ -104,11 +124,17 @@ test('pending CI waits within its budget and rechecks main on every poll', async
   assert.deepEqual(await waitForCloudReleaseCi(COMMIT, f.api, { attempts: 2, intervalMs: 1000,
     sleep: async ms => { assert.equal(ms, 1000); sleeps++; } }), { runId: 123, jobId: 456 });
   assert.equal(sleeps, 1); assert.equal(f.calls.filter(c => c === 'main').length, 3);
+  for (const budget of [{ attempts: 0 }, { attempts: 62 }, { attempts: 1.5 }, { intervalMs: 999 }, { intervalMs: 30_001 }, { intervalMs: Number.NaN }])
+    await assert.rejects(waitForCloudReleaseCi(COMMIT, fixture().api, { attempts: 1, ...budget }), /Invalid CI wait/);
 });
 
 test('latest failed CI cannot be replaced with an older success; skipped and ambiguous jobs fail', async () => {
+  // The jobs answer belongs to the latest run, so only the conclusion of that run can refuse the release.
+  const latest = (older, newer) => ({ listRuns: async () => ({ total_count: 2, workflow_runs: [run({ id: 1, ...older }), run({ id: 2, ...newer })] }),
+    readJobs: async id => ({ total_count: 1, jobs: [job({ run_id: id })] }) });
+  assert.deepEqual(await waitForCloudReleaseCi(COMMIT, fixture(latest({ conclusion: 'failure' }, {})).api, { attempts: 1 }), { runId: 2, jobId: 456 });
+  await assert.rejects(waitForCloudReleaseCi(COMMIT, fixture(latest({}, { conclusion: 'failure' })).api, { attempts: 1 }), /CI workflow did not succeed/);
   const variants = [
-    { listRuns: async () => ({ total_count: 2, workflow_runs: [run({ id: 1 }), run({ id: 2, conclusion: 'failure' })] }) },
     ...['failure', 'skipped', 'cancelled', 'neutral'].map(conclusion => ({ readJobs: async () => ({ total_count: 1, jobs: [job({ conclusion })] }) })),
     { readJobs: async () => ({ total_count: 2, jobs: [job(), job({ id: 457 })] }) },
     { readJobs: async () => ({ total_count: 0, jobs: [] }) },
@@ -116,7 +142,11 @@ test('latest failed CI cannot be replaced with an older success; skipped and amb
     { readJobs: async () => ({ total_count: 1, jobs: [job({ head_sha: OLD })] }) },
     { readJobs: async () => ({ total_count: 101, jobs: [job()] }) },
     { listRuns: async () => ({ total_count: 101, workflow_runs: [run()] }) },
+    { listRuns: async () => ({ workflow_runs: [run()] }) },
+    { readJobs: async () => ({ jobs: [job()] }) },
+    { readJobs: async () => ({ total_count: 1, jobs: [job({ id: 0 })] }) },
     { readWorkflow: async () => ({ id: 7, path: '.github/workflows/other.yml', state: 'active' }) },
+    { readWorkflow: async () => ({ id: 7, path: '.github/workflows/ci.yml', state: 'disabled_manually' }) },
   ];
   for (const change of variants) await assert.rejects(waitForCloudReleaseCi(COMMIT, fixture(change).api, { attempts: 1 }));
 });
@@ -150,7 +180,8 @@ test('promotion writes one exact SHA, reads it back, and records identities with
 test('missing, already promoted, diverged or moving deployment branches cannot be forced or created', async () => {
   const variants = [
     { readProduction: async () => { throw new Error('missing'); } },
-    { readProduction: async () => COMMIT },
+    // Already on the deployment branch: refused by that check itself, not by a comparison that happens to differ.
+    { readProduction: async () => COMMIT, compare: async () => ({ status: 'ahead', base_commit: { sha: COMMIT }, merge_base_commit: { sha: COMMIT } }) },
     ...['behind', 'diverged', 'identical'].map(status => ({ compare: async () => ({ status, base_commit: { sha: OLD }, merge_base_commit: { sha: OLD } }) })),
     { compare: async () => ({ status: 'ahead', base_commit: { sha: OTHER }, merge_base_commit: { sha: OLD } }) },
     { compare: async () => ({ status: 'ahead', base_commit: { sha: OLD }, merge_base_commit: { sha: OTHER } }) },

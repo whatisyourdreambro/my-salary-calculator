@@ -83,3 +83,11 @@ export function temporalCoverageOfYears(years: number[]): string {
   const max = Math.max(...years);
   return min === max ? String(min) : `${min}/${max}`;
 }
+
+/**
+ * 성과급 자료의 출처 글에서 자료 정리용 메모(코드 파일 이름)를 뺀 것 — 방문자가 보는 표와 CSV·JSON 에 쓴다.
+ * "… 보도 (page.tsx 출처)" → "… 보도", "(국민일보·부산일보 — page.tsx 출처)" → "(국민일보·부산일보)"
+ */
+export function visibleBonusSource(source: string): string {
+  return source.replace(/(?: —)? ?\(?(?:page|Client|psData)\.tsx?[^)]*\)/g, (memo) => (memo.includes("(") ? "" : ")"));
+}

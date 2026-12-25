@@ -16,7 +16,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 export const metadata: Metadata = buildPageMetadata({
  title: "2026 세법 변경사항 — 자녀공제·보육수당·적용연도",
  description:
- "2026년 귀속 자녀·혼인 공제와 보육수당, 카드 공제 변경을 확인합니다. 계속 적용되는 제도와 새 변경사항, 향후 개편안을 구분하고 공식 출처를 연결합니다.",
+ "2026년 귀속 자녀·혼인 공제와 보육수당, 카드 공제 변경을 확인합니다. 계속 적용되는 제도와 새 변경사항, 2027년부터 바뀌는 항목을 구분하고 공식 출처를 연결합니다.",
  path: "/tax-changes-2026",
  ogType: "article",
  publishedTime: "2026-01-01",

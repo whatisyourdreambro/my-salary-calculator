@@ -128,9 +128,9 @@ function buildSalaryFaq(amount: number, monthlyNet: number, totalDeduction: numb
  },
  {
  // 2026-12-25: 국세청 통계로 답한다(src/data/officialWageStats.ts). 이 쪽 계산은 연봉에 비과세 월 20만원이 들어 있다고
- // 보므로 총급여 = 연봉 - 240만원으로 견준다. 티어 카드는 자체 참고표라 공식 위치와 다르다고 밝힌다.
+ // 보므로 총급여 = 연봉 - 240만원으로 견준다. 연봉 카드(SalaryTierCard)도 같은 통계와 같은 기준을 쓴다.
  question: questions[2],
- answer: `국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속 통계와 견주면 ${officialWageStanding(grossManwon)}입니다(비과세 연 240만원을 뺀 총급여 ${formatManwonKorean(grossManwon)} 기준). 그해 근로소득을 신고한 ${OFFICIAL_WAGE_STATS.filersManPeople.toLocaleString("ko-KR")}만 명의 1인당 평균 총급여는 ${OFFICIAL_WAGE_STATS.meanManwon.toLocaleString("ko-KR")}만원, 한가운데인 중위는 ${OFFICIAL_WAGE_STATS.medianManwon.toLocaleString("ko-KR")}만원이고, 1억원을 넘은 사람은 ${OFFICIAL_WAGE_STATS.over100m.manPeople}만 명(${OFFICIAL_WAGE_STATS.over100m.sharePercent}%)입니다. 이 페이지의 티어 카드는 자체 참고표라 이 위치와 다를 수 있습니다.`,
+ answer: `국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속 통계와 견주면 ${officialWageStanding(grossManwon)}입니다(비과세 연 240만원을 뺀 총급여 ${formatManwonKorean(grossManwon)} 기준). 그해 근로소득을 신고한 ${OFFICIAL_WAGE_STATS.filersManPeople.toLocaleString("ko-KR")}만 명의 1인당 평균 총급여는 ${OFFICIAL_WAGE_STATS.meanManwon.toLocaleString("ko-KR")}만원, 한가운데인 중위는 ${OFFICIAL_WAGE_STATS.medianManwon.toLocaleString("ko-KR")}만원이고, 1억원을 넘은 사람은 ${OFFICIAL_WAGE_STATS.over100m.manPeople}만 명(${OFFICIAL_WAGE_STATS.over100m.sharePercent}%)입니다. 나이·직업을 나누지 않은 전체 근로자 통계입니다.`,
  },
  {
  question: "실수령액이 더 늘어나는 방법이 있나요?",

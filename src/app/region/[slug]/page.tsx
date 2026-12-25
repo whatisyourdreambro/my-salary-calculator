@@ -8,7 +8,7 @@ import { regionsData, getRegionById } from "@/data/regionsData";
 import { industriesData } from "@/data/industriesData";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { buildPageMetadata } from "@/lib/seo";
-import { formatManwonKorean } from "@/lib/manwonFormat";
+import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
 import { getMonthlyNetEstimateManwon, SALARY_METADATA_ASSUMPTIONS } from "@/lib/salaryMetadataEstimate";
 import { faqLd, autoBreadcrumbLd, itemListLd } from "@/lib/structuredData";
 import { CalcResultAd, InArticleAd, HomeTopAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
@@ -100,7 +100,7 @@ function OtherRegions({ currentId }: { currentId: string }) {
               {r.nameShort}
             </p>
             <p className="text-electric font-black text-lg mt-1">
-              {formatManwonKorean(r.salary.overall)}
+              {formatManwonShort(r.salary.overall)}
             </p>
           </Link>
         ))}
@@ -272,13 +272,13 @@ export default async function RegionDetailPage({
                 <div className="flex justify-between">
                   <span>최소</span>
                   <span className="font-bold text-foreground dark:text-canvas-200">
-                    {formatManwonKorean(region.salary.entry.min)}
+                    {formatManwonShort(region.salary.entry.min)}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>최대</span>
                   <span className="font-bold text-foreground dark:text-canvas-200">
-                    {formatManwonKorean(region.salary.entry.max)}
+                    {formatManwonShort(region.salary.entry.max)}
                   </span>
                 </div>
               </div>
@@ -305,13 +305,13 @@ export default async function RegionDetailPage({
                 <div className="flex justify-between">
                   <span>최소</span>
                   <span className="font-bold text-foreground dark:text-canvas-200">
-                    {formatManwonKorean(region.salary.junior.min)}
+                    {formatManwonShort(region.salary.junior.min)}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>최대</span>
                   <span className="font-bold text-foreground dark:text-canvas-200">
-                    {formatManwonKorean(region.salary.junior.max)}
+                    {formatManwonShort(region.salary.junior.max)}
                   </span>
                 </div>
               </div>
@@ -338,13 +338,13 @@ export default async function RegionDetailPage({
                 <div className="flex justify-between">
                   <span>최소</span>
                   <span className="font-bold text-foreground dark:text-canvas-200">
-                    {formatManwonKorean(region.salary.senior.min)}
+                    {formatManwonShort(region.salary.senior.min)}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>최대</span>
                   <span className="font-bold text-foreground dark:text-canvas-200">
-                    {formatManwonKorean(region.salary.senior.max)}
+                    {formatManwonShort(region.salary.senior.max)}
                   </span>
                 </div>
               </div>
@@ -384,7 +384,7 @@ export default async function RegionDetailPage({
                   <span className="font-bold text-navy dark:text-canvas-100 flex-1">{industry}</span>
                   {matched && (
                     <span className="text-electric text-sm font-bold">
-                      평균 {formatManwonKorean(matched.salary.overall)} →
+                      평균 {formatManwonShort(matched.salary.overall)} →
                     </span>
                   )}
                 </>

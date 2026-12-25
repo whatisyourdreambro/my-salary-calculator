@@ -45,7 +45,7 @@ export const krCompanies_Batch5: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 80 }, remoteWork: { policy: "office", description: "현장 중심" } },
  benefits: [{ category: "growth", title: "교육비", description: "석박사 지원", value: 5000000 }, { category: "financial", title: "스톡옵션", description: "R&D 인력 중심", value: 10000000 }],
- culture: { score: 8.2, keywords: ["R&D", "성과", "도전"], pros: ["국내 최고 수준의 R&D 투자", "성과에 따른 보상", "전문성 성장"], cons: ["높은 업무 강도", "성과 압박"] },
+ culture: { score: 8.2, keywords: ["R&D", "성과", "도전"], pros: ["꾸준한 R&D 투자", "성과에 따른 보상", "전문성 성장"], cons: ["높은 업무 강도", "성과 압박"] },
  lastUpdated: "2025-11-23",
  },
 
@@ -82,7 +82,7 @@ export const krCompanies_Batch5: CompanyProfile[] = [
  score: 7.8,
  keywords: ["보수적", "안정", "전통", "e편한세상", "아크로", "해외플랜트"],
  pros: [
- "건설업계 탑티어 연봉 (시공능력평가 6위)",
+ "높은 연봉 (시공능력평가 6위)",
  "탄탄한 재무 구조 (오너 일가 우호 지분)",
  "브랜드 파워 (e편한세상·아크로 주택)",
  "해외 플랜트 사업으로 해외 경력 기회",
@@ -139,7 +139,7 @@ export const krCompanies_Batch5: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "과천 사옥 출근" } },
  benefits: [{ category: "lifestyle", title: "가사청소", description: "월 2회 가사도우미", value: 2000000 }, { category: "family", title: "자녀 양육비", description: "자녀 1인당 월 50만원", value: 6000000 }],
- culture: { score: 8.4, keywords: ["복지", "기술", "과천"], pros: ["업계 최고 수준 복지 (가사도우미 등)", "자체 엔진 기술력", "쾌적한 과천 사옥"], cons: ["높은 업무 강도", "검은사막 의존도"] },
+ culture: { score: 8.4, keywords: ["복지", "기술", "과천"], pros: ["다양한 복지 (가사도우미 등)", "자체 엔진 기술력", "쾌적한 과천 사옥"], cons: ["높은 업무 강도", "검은사막 의존도"] },
  lastUpdated: "2025-11-23",
  },
  {
@@ -237,7 +237,7 @@ export const krCompanies_Batch5: CompanyProfile[] = [
  },
  workLife: { weeklyHours: { contract: 40, real: 42 }, vacation: { days: 20, usageRate: 85 }, remoteWork: { policy: "office", description: "본사 근무" } },
  benefits: [{ category: "financial", title: "학자금", description: "전액 지원", value: 10000000 }, { category: "lifestyle", title: "휴양소", description: "금호리조트", value: 2000000 }],
- culture: { score: 8.5, keywords: ["알짜", "화학", "성과급"], pros: ["업계 최고 수준 연봉 (알짜 기업)", "높은 성과급", "탄탄한 재무"], cons: ["보수적인 문화", "경기 민감형"] },
+ culture: { score: 8.5, keywords: ["알짜", "화학", "성과급"], pros: ["높은 연봉 (알짜 기업)", "높은 성과급", "탄탄한 재무"], cons: ["보수적인 문화", "경기 민감형"] },
  lastUpdated: "2025-11-23",
  },
 ];

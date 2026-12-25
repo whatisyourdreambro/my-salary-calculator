@@ -45,7 +45,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       { category: "lifestyle", title: "복지포인트", description: "연 200만원 상당", value: 2000000 },
       { category: "growth", title: "반도체 설계 교육", description: "IP·EDA 전문 역량 개발 지원", value: 3000000 },
     ],
-    culture: { score: 8.2, keywords: ["반도체설계", "DDI", "팹리스"], pros: ["DDI 설계 분야 국내 독보적 1위 기술력", "팹리스 특유의 수평적이고 기술 중심 문화", "대전 본사의 쾌적한 근무 환경과 유연 근무"], cons: ["디스플레이 수요 사이클에 민감한 실적", "중화권 경쟁사 추격에 따른 시장 경쟁 심화", "LX그룹 독립 초기의 브랜드 인지도 한계"] },
+    culture: { score: 8.2, keywords: ["반도체설계", "DDI", "팹리스"], pros: ["DDI 설계 분야 국내 1위 기술력", "팹리스 특유의 수평적이고 기술 중심 문화", "대전 본사의 쾌적한 근무 환경과 유연 근무"], cons: ["디스플레이 수요 사이클에 민감한 실적", "중화권 경쟁사 추격에 따른 시장 경쟁 심화", "LX그룹 독립 초기의 브랜드 인지도 한계"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -199,7 +199,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
       { category: "growth", title: "그룹사 순환 근무", description: "조선·에너지·기계 계열사 경험 기회", value: 3000000 },
     ],
-    culture: { score: 8.0, keywords: ["조선", "에너지", "지주사"], pros: ["조선업 슈퍼사이클 최대 수혜 그룹의 탄탄한 성과급", "지주사 특유의 전략·투자 실무 경험", "판교 신사옥과 유연 근무"], cons: ["지주사 소수 정예 조직으로 업무 범위 광범위", "조선 사이클에 의존한 실적 변동성", "전통 중공업 그룹의 보수적 문화 잔재"] },
+    culture: { score: 8.0, keywords: ["조선", "에너지", "지주사"], pros: ["조선업 호황에 따른 성과급", "지주사 특유의 전략·투자 실무 경험", "판교 신사옥과 유연 근무"], cons: ["지주사 소수 정예 조직으로 업무 범위 광범위", "조선 사이클에 의존한 실적 변동성", "전통 중공업 그룹의 보수적 문화 잔재"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -249,7 +249,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
       { category: "lifestyle", title: "사내 기숙사", description: "울산 조선소 기숙사 제공", value: 5000000 },
     ],
-    culture: { score: 7.8, keywords: ["조선", "글로벌수주", "슈퍼사이클"], pros: ["조선 슈퍼사이클에서 역대 최대 수주 달성", "세계 최대 조선 그룹의 기술 우위와 브랜드", "LNG선·암모니아 운반선 등 미래선박 선도"], cons: ["울산 조선소 근무의 지역적 한계", "조선업 특유의 현장 야근과 높은 업무 강도", "수주 후 인도까지의 긴 수익 인식 사이클"] },
+    culture: { score: 7.8, keywords: ["조선", "글로벌수주", "슈퍼사이클"], pros: ["조선업 호황에 따른 수주 증가", "세계 최대 조선 그룹의 기술 우위와 브랜드", "LNG선·암모니아 운반선 등 미래선박 선도"], cons: ["울산 조선소 근무의 지역적 한계", "조선업 특유의 현장 야근과 높은 업무 강도", "수주 후 인도까지의 긴 수익 인식 사이클"] },
     lastUpdated: "2026-05-15",
   },
   {
@@ -272,7 +272,7 @@ export const krCompanies_Batch15: CompanyProfile[] = [
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
       { category: "lifestyle", title: "사내 기숙사", description: "울산 조선소 기숙사 제공", value: 5000000 },
     ],
-    culture: { score: 7.7, keywords: ["중소형선박", "조선", "울산"], pros: ["중소형 선박 분야 세계 1위의 확고한 시장 지위", "조선 수주 호황으로 안정적 일감과 성과급", "HD현대그룹 계열의 강한 고용 안정성"], cons: ["울산 미포 조선소 근무지 집중", "조선업 특유의 현장 교대 근무와 야근", "수주 물량에 따른 인력 운영 불규칙성"] },
+    culture: { score: 7.7, keywords: ["중소형선박", "조선", "울산"], pros: ["중소형 선박 분야의 시장 지위", "조선 수주 호황으로 안정적 일감과 성과급", "HD현대그룹 계열의 강한 고용 안정성"], cons: ["울산 미포 조선소 근무지 집중", "조선업 특유의 현장 교대 근무와 야근", "수주 물량에 따른 인력 운영 불규칙성"] },
     lastUpdated: "2026-05-15",
   },
   {

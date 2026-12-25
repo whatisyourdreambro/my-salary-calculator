@@ -15,7 +15,7 @@ import { displayTierBadge } from "@/lib/companyDisplayTier";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, itemListLd } from "@/lib/structuredData";
 import { HomeTopAd, InArticleAd, GuideMidAd, CalcResultAd } from "@/components/AdPlacement";
-import { formatManwonKorean } from "@/lib/manwonFormat";
+import { formatManwonShort } from "@/lib/manwonFormat";
 
 const TOP_N = 30;
 
@@ -57,9 +57,9 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-// 원 → "9,600만원"·"1억 2,345만원"
+// 원 → "9,600만원"·"1.25억원"(좁은 표라 짧게)
 function manwon(krw: number): string {
-  return formatManwonKorean(Math.round(krw / 10000));
+  return formatManwonShort(Math.round(krw / 10000));
 }
 
 const tierLabel: Record<string, string> = {

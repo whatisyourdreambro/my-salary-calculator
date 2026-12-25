@@ -327,7 +327,7 @@ const skHynixEmployeeBonus = `
 </div>
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📈 직급별 PS/PI 시뮬레이션</h2>
-<p>2024년 호황기 기준 가정 (연봉의 50% PS, PI 연 200%).</p>
+<p>호황기 가정 (연봉의 50% PS, PI 연 200%).</p>
 
 <div class="overflow-x-auto my-6">
  <table class="w-full text-sm border border-border">
@@ -342,25 +342,25 @@ const skHynixEmployeeBonus = `
   <tbody>
    <tr class="border-t border-border">
     <td class="p-3">기본 연봉</td>
-    <td class="p-3">5,800만원</td>
+    <td class="p-3">5,406만원</td>
     <td class="p-3">8,500만원</td>
     <td class="p-3">1억 2,000만원</td>
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">PS (연봉의 50%)</td>
-    <td class="p-3">2,900만원</td>
+    <td class="p-3">2,703만원</td>
     <td class="p-3">4,250만원</td>
     <td class="p-3">6,000만원</td>
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">PI (월 기본급 200%)</td>
-    <td class="p-3">약 580만원</td>
+    <td class="p-3">약 541만원</td>
     <td class="p-3">약 850만원</td>
     <td class="p-3">약 1,200만원</td>
    </tr>
    <tr class="border-t border-border bg-primary/5">
     <td class="p-3 font-bold">총 보상</td>
-    <td class="p-3 font-bold">9,280만원</td>
+    <td class="p-3 font-bold">8,650만원</td>
     <td class="p-3 font-bold">1.36억원</td>
     <td class="p-3 font-bold">1.92억원</td>
    </tr>
@@ -527,14 +527,9 @@ const samsungVsHynix = `
   </thead>
   <tbody>
    <tr class="border-t border-border">
-    <td class="p-3">신입 초봉 (계약연봉)</td>
-    <td class="p-3">5,300~5,800만원</td>
-    <td class="p-3">5,800~6,200만원</td>
-   </tr>
-   <tr class="border-t border-border">
-    <td class="p-3">사이닝 보너스</td>
-    <td class="p-3">없음 (일부 직군 예외)</td>
-    <td class="p-3">300~500만원</td>
+    <td class="p-3">학사 초봉 (보도)</td>
+    <td class="p-3">5,300만원</td>
+    <td class="p-3">5,406만원</td>
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">주요 보너스</td>
@@ -542,9 +537,9 @@ const samsungVsHynix = `
     <td class="p-3">PS(연 1회) + PI(반기)</td>
    </tr>
    <tr class="border-t border-border">
-    <td class="p-3">호황기 보너스 합계</td>
-    <td class="p-3">기본급의 50%~연봉의 50%</td>
-    <td class="p-3">연봉의 50%+ (PS만으로도)</td>
+    <td class="p-3">2025년분 성과급</td>
+    <td class="p-3">OPI 연봉의 47%</td>
+    <td class="p-3">PS 연봉의 148%</td>
    </tr>
    <tr class="border-t border-border">
     <td class="p-3">자사주 제도</td>
@@ -563,8 +558,8 @@ const samsungVsHynix = `
    </tr>
    <tr class="border-t border-border bg-primary/5">
     <td class="p-3 font-bold">호황기 종합 보상 (10년차 가정)</td>
-    <td class="p-3 font-bold">1.5~1.8억</td>
-    <td class="p-3 font-bold">1.8~2.2억</td>
+    <td class="p-3 font-bold">1.5~1.7억</td>
+    <td class="p-3 font-bold">1.7~2.2억</td>
    </tr>
   </tbody>
  </table>
@@ -865,7 +860,7 @@ export const stockDeepdiveGuides = [
  {
   slug: "samsung-vs-hynix-employee-comparison",
   title: "삼성전자 vs SK하이닉스: 신입 보상·복지·주식 완전 비교 ⚖️",
-  description: "초봉, 사이닝 보너스, OPI/TAI vs PS/PI, 자사주 제도, 사택까지. 6가지 판단 기준으로 정리.",
+  description: "초봉, OPI/TAI vs PS/PI, 자사주 제도, 사택까지. 6가지 판단 기준으로 정리.",
   category: "주식",
   tags: ["삼성전자", "SK하이닉스", "신입연봉", "비교", "취업"],
   level: "초급" as const,

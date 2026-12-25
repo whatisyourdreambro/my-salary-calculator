@@ -91,7 +91,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       { category: "financial", title: "삼성 계열 할인", description: "삼성전자 제품 30% 할인", value: 2000000 },
       { category: "growth", title: "CFA·자격증 지원", description: "금융 자격증 취득 비용 지원", value: 3000000 },
     ],
-    culture: { score: 8.3, keywords: ["ETF", "운용", "금융"], pros: ["국내 최대 ETF 운용사(KODEX)의 독보적 브랜드", "금융권 최상위 수준 성과급 체계", "삼성그룹 안정성 + 금융 전문성 겸비"], cons: ["금융 시장 변동성에 따른 실적 압박", "운용업 특유의 고강도 업무", "내부 성과 경쟁이 치열한 편"] },
+    culture: { score: 8.3, keywords: ["ETF", "운용", "금융"], pros: ["국내 최대 ETF 운용사(KODEX) 브랜드", "금융권의 높은 성과급 체계", "삼성그룹 안정성 + 금융 전문성 겸비"], cons: ["금융 시장 변동성에 따른 실적 압박", "운용업 특유의 고강도 업무", "내부 성과 경쟁이 치열한 편"] },
     lastUpdated: "2026-05-15",
   },
 
@@ -168,7 +168,7 @@ export const krCompanies_Batch14: CompanyProfile[] = [
       { category: "financial", title: "자녀 학자금", description: "대학까지 전액 지원", value: 12000000 },
       { category: "lifestyle", title: "사내 식당", description: "구내식당 무료 제공", value: 2500000 },
     ],
-    culture: { score: 7.9, keywords: ["에너지", "LPG", "안정"], pros: ["국내 LPG 1위의 독점적 사업 구조", "에너지 업계 높은 수준의 복지와 성과급", "안정적인 실적과 강한 고용 안정성"], cons: ["친환경 에너지 전환에 따른 LPG 수요 장기 위협", "전통 에너지 산업 특유의 보수적 문화", "울산 근무지의 지역적 한계"] },
+    culture: { score: 7.9, keywords: ["에너지", "LPG", "안정"], pros: ["국내 LPG 1위 사업자", "에너지 업계 높은 수준의 복지와 성과급", "안정적인 실적과 강한 고용 안정성"], cons: ["친환경 에너지 전환에 따른 LPG 수요 장기 위협", "전통 에너지 산업 특유의 보수적 문화", "울산 근무지의 지역적 한계"] },
     lastUpdated: "2026-05-15",
   },
   {

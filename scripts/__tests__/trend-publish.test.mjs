@@ -417,6 +417,63 @@ test("publisher stops after the push: no production publish is dispatched, the n
   } finally { cleanup(g.home, g.wt); }
 });
 
+test("publisher re-checks right before the push: a HALT, a moved main or a new Korean day during the build stops it, and a refused push is never forced", async () => {
+  const pushes = f => f.calls.filter(call => / push /.test(call));
+  // (1) 검사하는 동안 운영자가 HALT 를 걸었다
+  const halted = publisherFixture();
+  try {
+    const run = halted.deps.run;
+    halted.deps.run = async (cmd, args, options) => {
+      if (args.some(value => String(value).includes("heavy.mjs"))) writeFileSync(join(halted.home, "HALT"), "운영자 중지");
+      return run(cmd, args, options);
+    };
+    assert.equal(await publishMain(halted.args, halted.deps), 2, halted.messages.join("\n"));
+    assert.ok(halted.calls.some(call => call.includes(" commit ")), "커밋까지 간 뒤에 멈춘 경우여야 한다");
+    assert.deepEqual(pushes(halted), []);
+    assert.ok(halted.messages.join("\n").includes("중지 플래그 변경"));
+  } finally { cleanup(halted.home, halted.wt); }
+  // (2) 검사하는 동안 다른 커밋이 main 에 올라갔다
+  const moved = publisherFixture();
+  try {
+    const run = moved.deps.run;
+    moved.deps.run = async (cmd, args, options) => {
+      if (cmd === "git" && args.includes("commit")) moved.api.state.pushed = true; // 원격 main 이 다른 SHA 로 바뀐다
+      return run(cmd, args, options);
+    };
+    assert.equal(await publishMain(moved.args, moved.deps), 2, moved.messages.join("\n"));
+    assert.deepEqual(pushes(moved), []);
+    assert.ok(moved.messages.join("\n").includes("검사 중 main 또는 CI 변경"));
+  } finally { cleanup(moved.home, moved.wt); }
+  // (3) 검사하는 동안 한국 날짜가 바뀌었다 — 승인 기간을 다시 봐야 한다
+  const nextDay = publisherFixture();
+  try {
+    const run = nextDay.deps.run;
+    let committed = false;
+    nextDay.deps.now = () => new Date(committed ? "2026-10-13T15:00:01Z" : "2026-10-13T14:59:00Z");
+    nextDay.deps.run = async (cmd, args, options) => {
+      if (cmd === "git" && args.includes("commit")) committed = true;
+      return run(cmd, args, options);
+    };
+    assert.equal(await publishMain(nextDay.args, nextDay.deps), 2, nextDay.messages.join("\n"));
+    assert.deepEqual(pushes(nextDay), []);
+    assert.ok(nextDay.messages.join("\n").includes("검사 중 KST 날짜 변경"));
+  } finally { cleanup(nextDay.home, nextDay.wt); }
+  // (4) 원격이 거절했다 — 한 번만 시도하고, 강제로 밀지 않고, 반영했다고 알리지 않고, 검증한 main 으로 되돌린다
+  const refused = publisherFixture();
+  try {
+    const run = refused.deps.run;
+    refused.deps.run = async (cmd, args, options) => {
+      const result = await run(cmd, args, options);
+      return cmd === "git" && args.includes("push") ? { ...result, code: 1, stderr: "rejected" } : result;
+    };
+    assert.equal(await publishMain(refused.args, refused.deps), 1, refused.messages.join("\n"));
+    assert.equal(pushes(refused).length, 1);
+    assert.ok(pushes(refused)[0].endsWith("push origin HEAD:main"));
+    assert.ok(refused.calls.at(-1).endsWith(`reset --hard ${PUB_MAIN}`), refused.calls.at(-1));
+    assert.ok(!refused.messages.some(line => line.includes("[publish] main 반영 ")));
+  } finally { cleanup(refused.home, refused.wt); }
+});
+
 test("retirement verification: one HEAD, exact same-origin 308 destination, no follow or body execution", async () => {
   for (const [status, location, expected] of [[308, "/guides", true], [308, "https://www.moneysalary.com/guides", true], [200, "/guides", false], [308, "https://example.invalid/", false]]) {
     const calls = [];
@@ -1087,11 +1144,16 @@ test("decide: D+28 좀비 비율 ≥ 50% · 30일 수치 오류 2건 → HALT", 
     assert.match(z.stdout, /좀비/);
     assert.ok(existsSync(join(home, "HALT")), "1편 코호트 전부 좀비 → HALT");
     rmSync(join(home, "HALT"));
-    spawnSync(process.execPath, args(["--decision", "update", "--number-error"]), { encoding: "utf8" });
-    assert.ok(!existsSync(join(home, "HALT")) || readFileSync(join(home, "HALT"), "utf8").includes("좀비"));
-    if (existsSync(join(home, "HALT"))) rmSync(join(home, "HALT"));
-    spawnSync(process.execPath, args(["--decision", "update", "--number-error"]), { encoding: "utf8" });
-    assert.match(readFileSync(join(home, "HALT"), "utf8"), /수치 오류|좀비/);
+    // 수치 오류 1건: HALT 사유는 아직 좀비 비율뿐이다
+    const first = spawnSync(process.execPath, args(["--decision", "update", "--number-error"]), { encoding: "utf8" });
+    assert.equal(first.status, 0, first.stderr);
+    assert.match(first.stdout, /24시간 안에/);
+    assert.match(readFileSync(join(home, "HALT"), "utf8"), /좀비 1\/1/);
+    rmSync(join(home, "HALT"));
+    // 30일 안 2건: 수치 오류가 HALT 사유로 적힌다
+    const second = spawnSync(process.execPath, args(["--decision", "update", "--number-error"]), { encoding: "utf8" });
+    assert.equal(second.status, 0, second.stderr);
+    assert.match(readFileSync(join(home, "HALT"), "utf8"), /최근 30일 수치 오류 2건/);
     const lines = readFileSync(join(home, "decisions.jsonl"), "utf8").trim().split("\n");
     assert.equal(lines.length, 3);
     const pv = spawnSync(process.execPath, [join(TP, "decide.mjs"), "--pilot-verdict", "continue", "--trend-home", home], { encoding: "utf8" });

@@ -59,6 +59,11 @@ describe("FIRE page input boundaries", () => {
     const fallback = fire().result!;
     expect(zero.coastFireTarget).toBeGreaterThan(fallback.coastFireTarget);
     expect(zero.coastFireTarget).toBe(Math.round(900_000_000 * 1.02 ** 35));
+    // 기본 입력: 목표 = 300만 × 12 ÷ 4% = 9억. 자산은 해마다 ×1.07 + 그해 저축(150만 × 12, 연 5% 증가), 목표는 ×1.02
+    // → 20년차 말에는 모자라고 21년차 말(약 14.26억 ≥ 13.64억)에 닿는다. 코스트 = 9억 × 1.02^35 ÷ 1.07^35 = 168,583,980
+    expect(fallback.yearsToFire).toBe(21);
+    expect(fallback.finalTargetAmount).toBe(Math.round(900_000_000 * 1.02 ** 21));
+    expect(Math.round(fallback.coastFireTarget)).toBe(168_583_980);
   });
 });
 
@@ -68,6 +73,12 @@ describe("installment page rounding and invalid inputs", () => {
   });
   it("keeps final totals independent of rounding the displayed monthly estimate", () => {
     const result = installment(2_000_000, 12, 15.9).result!;
+    // 원리금균등: 월 이율 1.325% 로 12번 갚으면 잔액이 0 이 돼야 한다(공식과 따로 도는 상환표 검산)
+    let balance = 2_000_000;
+    for (let month = 0; month < 12; month++) balance = balance * 1.01325 - result.monthly;
+    expect(Math.abs(balance)).toBeLessThan(0.01);
+    expect(Math.round(result.monthly)).toBe(181_367);
+    expect(result.totalPayment).toBe(2_176_405);
     expect(result.totalPayment).toBe(Math.round(result.monthly * 12));
     expect(result.totalPayment).not.toBe(Math.round(result.monthly) * 12);
     expect(result.totalInterest).toBe(result.totalPayment - 2_000_000);
