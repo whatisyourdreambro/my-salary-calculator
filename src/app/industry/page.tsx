@@ -127,6 +127,11 @@ export default function IndustryIndexPage() {
           <CoupangBanner responsive={{ mobile: "mobile-banner", desktop: "leaderboard" }} />
 
           <ShareSection contentType="page" className="mt-8" />
+
+          {/* 2026-12-26: 마지막 광고 아래 한 줄 — 다른 나라와 비교하려는 사람에게 */}
+          <p className="mt-8 text-center text-sm text-gray-600 dark:text-gray-300">
+            다른 나라 월급이 궁금하다면 <Link href="/global" className="font-semibold text-blue-600 underline underline-offset-4 dark:text-blue-400">나라별 평균 연봉 순위</Link>를 보세요.
+          </p>
         </div>
       </div>
     </>
