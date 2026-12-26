@@ -17,6 +17,7 @@ import { guideCards } from "@/lib/guidesMeta.generated";
 import { LEAVE_PAY_DAYS, LEAVE_PAY_EXAMPLE, LEAVE_PAY_MONTHLY, leavePay2027, manCheon } from "@/lib/guides/leavePayFigures2027";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { SETTLED_RESPONDENTS_2024, SETTLED_SITES_2024 } from "@/lib/guides/supplements-words-2027";
+import { searchIndex } from "@/lib/searchIndex";
 import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 import urlLedger from "../../../scripts/url-ledger.snapshot.json";
 
@@ -235,6 +236,12 @@ describe("4) 제목·설명·카드·링크·출처", () => {
       for (const url of urls) expect(new URL(url).hostname, url).toMatch(/^(www\.law\.go\.kr|www\.nts\.go\.kr|taxlaw\.nts\.go\.kr|labor\.moel\.go\.kr|www\.moel\.go\.kr|kosis\.kr|www\.lawtimes\.co\.kr)$/);
       expect(plain(guideSupplements[slug])).toContain("2026년 12월 27일 확인");
     }
+  });
+
+  it("사이트 검색에서 카드 제목에 없는 말로도 찾는다", () => {
+    const words = (slug: string) => searchIndex.find((e) => e.href === `/guides/${slug}`)!.keywords!.split("|");
+    for (const w of ["처우협의 메일 답장", "오퍼레터 수락 메일", "입사 포기 메일", "연봉 인상 요청 메일"]) expect(words(MAIL), w).toContain(w);
+    for (const w of ["퇴사 연차수당", "연차수당 지급 시기", "연차촉진제도"]) expect(words(LEAVE), w).toContain(w);
   });
 
   it("자주 묻는 질문이 검색용 자료(FAQPage)로도 읽힌다", () => {
