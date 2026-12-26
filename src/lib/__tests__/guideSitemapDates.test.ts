@@ -295,7 +295,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "sexual-harassment-protection-2026": ["ca30b029cf779ad3", "2026-12-25"],
   "tax-free-meal-commute-2026": ["95bd41cd78a5e065", "2026-12-25"],
   "voluntary-vs-recommended-resignation-2026": ["f8ca401d3674744d", "2026-12-25"],
-  "work-contract-check-7-2026": ["b9fe9663c62cd19b", "2026-12-26"],
+  "work-contract-check-7-2026": ["ad4d8478cf3fac47", "2026-12-26"],
   "carryover-loss-15year-2026": ["81f6e5a6422a2497", "2026-12-25"],
   "consumption-tax-simple-vs-general-2026": ["b92aa0c0c4072f0c", "2026-12-25"],
   "digital-nomad-visa-korea-2026": ["602f7c6730fe8b15", "2026-12-25"],
@@ -333,8 +333,8 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "cpa-salary-table-2026": ["ee44d499c5a3174d", "2026-12-25"],
   "lg-hyundai-posco-bonus-2026": ["1518aed7b3766b5d", "2026-12-26"],
   "hometax-year-end-preview-2026": ["181fb4deb580cba0", "2026-12-26"],
-  "job-change-salary-jump-2026": ["adeaad4970cd4840", "2026-12-26"],
-  "salary-negotiation-real-scripts-2026": ["48ebd9e8b63071f9", "2026-12-26"],
+  "job-change-salary-jump-2026": ["468b2d76bc5b3c3f", "2026-12-26"],
+  "salary-negotiation-real-scripts-2026": ["52d559683aa00836", "2026-12-26"],
   "salary-negotiation-secret": ["e737f57a63cf1d8b", "2026-12-26"],
 };
 

@@ -37,7 +37,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 98500,
   "lang": "ko",
-  "contentChars": 4397
+  "contentChars": 4396
  },
  {
   "slug": "nekarakubae-salary-truth",
@@ -997,7 +997,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-15",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4165
+  "contentChars": 4167
  },
  {
   "slug": "stock-options-rsu-valuation",

@@ -225,7 +225,7 @@ export default function RaiseTables() {
           }))}
         />
         <p className={P}>
-          2026년부터 업종을 나누는 기준이 바뀌어, 2026년 값은 2025년과 견주지 않고 싣지 않았습니다. 회사마다의 인상률은{" "}
+          2026년부터 업종을 나누는 기준이 바뀌었습니다. 2025년과 견줄 수 없어 2026년 값은 넣지 않았습니다. 회사마다의 인상률은{" "}
           <Link href="/salary-db/listed/top-raise" className={LINK}>
             상장사 연봉 인상률 순위
           </Link>

@@ -76,7 +76,7 @@ const FAQ_ITEMS = [
   {
     question: "2027년 연봉은 몇 % 오르나요?",
     answer:
-      `정해진 평균은 없습니다. 확정된 것은 최저임금 ${pct(FIXED_2027.minimumWage)}와 공공기관 총인건비 한도 ${pct(FIXED_2027.publicInstitutions)}입니다. 공무원 보수는 예산에 ${pct(FIXED_2027.civilServants)}로 잡혔습니다. 평균 임금은 정부가 예산을 짤 때 ${pct(FORECAST_2027.government)}, 국회예산정책처가 ${pct(FORECAST_2027.assemblyBudgetOffice)} 오른다고 봤습니다. ${pct(FORECAST_2027.assemblyBudgetOffice)}는 반도체 회사의 성과급까지 넣은 전망입니다.`,
+      `정해진 평균은 없습니다. 확정된 것은 최저임금 ${pct(FIXED_2027.minimumWage)}와 공공기관 총인건비 한도 ${pct(FIXED_2027.publicInstitutions)}입니다. 공무원 보수는 예산에 ${pct(FIXED_2027.civilServants)}로 잡혔습니다. 평균 임금은 정부가 예산을 만들 때 ${pct(FORECAST_2027.government)}, 국회예산정책처가 ${pct(FORECAST_2027.assemblyBudgetOffice)} 오른다고 봤습니다. ${pct(FORECAST_2027.assemblyBudgetOffice)}는 반도체 회사의 성과급까지 넣은 전망입니다.`,
   },
   {
     question: "연봉 10% 오르면 월급은 얼마 느나요?",
