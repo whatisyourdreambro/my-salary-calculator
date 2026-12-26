@@ -1,4 +1,4 @@
-// 화물차 기사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 66d2cefabc83
+// 화물차 기사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 ebd714902763
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -10,7 +10,7 @@ export const facts: OccupationFacts = {
     {
       "title": "2027년에 차주가 받는 안전운임(고시안, 부가세 제외)",
       "text": [
-        "2026년과 비교해 컨테이너 차주 운임은 2.7%, 시멘트는 2.3% 오릅니다. 2026년 12월 말 기름값을 반영해 확정 고시에서 조금 달라질 수 있습니다.",
+        "2026년과 비교해 컨테이너 차주 운임은 2.7%, 시멘트는 2.3% 오릅니다. 확정 운임은 2026년 12월 말 기름값을 반영하므로 이 표와 조금 다를 수 있습니다.",
         "기름값, 통행료, 차 할부금, 보험료를 뺀 나머지가 차주의 소득이므로 운임을 월급과 바로 견주면 안 됩니다."
       ],
       "rows": [
@@ -60,7 +60,7 @@ export const facts: OccupationFacts = {
   "faq": [
     {
       "q": "화물차 기사 연봉 4,500만원은 기름값을 뺀 금액인가요?",
-      "a": "알 수 없습니다. 2025년 재직자 조사의 가운데 값인데, 고용된 기사와 차주를 나누지 않았고 차주가 기름값 같은 비용을 빼고 적었는지도 나와 있지 않습니다. 상위 25%는 6,000만원부터였습니다."
+      "a": "조사표대로 답했다면 뺀 금액입니다. 이 조사의 2021년 조사표는 자기 사업을 하는 사람에게 비용을 뺀 순수입을 적게 했습니다. 4,500만원은 고용된 기사와 차주에게 함께 물은 가운데 값이고, 상위 25%는 6,000만원부터였습니다(2025년 재직자 조사)."
     },
     {
       "q": "화물차 기사 월급과 지입차주 수입은 어떻게 다른가요?",
@@ -113,6 +113,10 @@ export const facts: OccupationFacts = {
     {
       "label": "한국고용정보원 워크피디아 — 화물차 및 특수차 운전원 임금(2025년 재직자 조사)",
       "url": "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000001164"
+    },
+    {
+      "label": "한국고용정보원 — 2021 한국의 직업정보(재직자 조사 조사표의 소득 문항)",
+      "url": "https://www.work.go.kr/consltJobCarpa/jobData/retrieveReseReportDtl.do?boardNo=11&writeNo=2306"
     }
   ]
 };

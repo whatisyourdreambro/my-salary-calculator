@@ -1,4 +1,4 @@
-// 반도체 생산직 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 99547ee8837a
+// 반도체 생산직 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 dd4ac3ac9366
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -39,7 +39,7 @@ export const facts: OccupationFacts = {
       "rows": [
         [
           "SK하이닉스",
-          "임금 6.3% 인상, 영업이익 10%를 성과급 재원으로"
+          "임금 6.3% 인상, 성과급 재원은 영업이익 10% 유지"
         ],
         [
           "삼성전자 반도체(DS) 부문",
@@ -103,6 +103,10 @@ export const facts: OccupationFacts = {
     {
       "label": "비즈워치 — SK하이닉스 2026년 임단협 가결(2026년 9월 16일)",
       "url": "https://news.bizwatch.co.kr/article/industry/2026/09/16/0010"
+    },
+    {
+      "label": "헤럴드경제 — SK하이닉스 성과급 재원 영업이익 10%와 2025년 합의(2026년 8월 20일)",
+      "url": "https://biz.heraldcorp.com/article/10847006"
     },
     {
       "label": "파이낸셜뉴스 — 삼성전자 2026년 임금협약 가결(2026년 5월 27일)",

@@ -1,4 +1,4 @@
-// 용접사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 3cdaaede5b99
+// 용접사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 39ea84d78cc2
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -10,7 +10,7 @@ export const facts: OccupationFacts = {
     {
       "title": "용접 난이도별 하루 임금(2026년 9월)",
       "text": [
-        "플랜트특수용접공은 조사한 현장이 다섯 곳이 안 돼 참고용입니다. 여수산단 플랜트 노사는 2026년 8월 기능공 임금을 6,800원 올리면서 방사선 검사(RT)를 받는 용접의 수당을 3,400원 따로 올렸습니다."
+        "플랜트특수용접공은 조사한 현장이 다섯 곳이 안 돼 참고용입니다. 여수산단 플랜트 노사는 2026년 8월 기능공 수당을 6,800원 올리면서 방사선 검사(RT)를 받는 용접의 수당은 3,400원 따로 올렸습니다."
       ],
       "rows": [
         [

@@ -1,4 +1,4 @@
-// 번역가 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 667a0ff21d03
+// 번역가 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 8d59463caf92
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -141,6 +141,10 @@ export const facts: OccupationFacts = {
     {
       "label": "국가법령정보센터 — 2025년 귀속 경비율 고시(업종코드 940100 작가)",
       "url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000276582"
+    },
+    {
+      "label": "국가법령정보센터 — 소득세법 시행규칙 별지 제24호의4서식(업종코드 940100에 학술·문예 번역 포함)",
+      "url": "https://www.law.go.kr/flDownload.do?gubun=&flSeq=160177079&bylClsCd=110202"
     },
     {
       "label": "한국고전번역원 고전번역교육원",

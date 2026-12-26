@@ -1,4 +1,4 @@
-// 시나리오 작가 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 acfcfdc76f7b
+// 시나리오 작가 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 0c88e96de802
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -58,7 +58,7 @@ export const facts: OccupationFacts = {
     {
       "title": "공공기관이 정해 둔 대본료",
       "text": [
-        "KTV는 방송작가 경력 2년부터 등급을 주고 6년을 넘기면 가장 높은 단가를 적용합니다."
+        "KTV는 방송작가 경력 2년부터 등급을 주고 6년부터 가장 높은 단가를 적용합니다."
       ],
       "rows": [
         [

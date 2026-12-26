@@ -1,4 +1,4 @@
-// 노무사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 6594ef1a9a7d
+// 노무사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 9af3c84b604f
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -72,7 +72,7 @@ export const facts: OccupationFacts = {
         ],
         [
           "채용형 수습",
-          "최저임금 이상(1년 넘게 계약하면 첫 3개월은 90%까지)"
+          "최저임금 이상(1년 이상 계약하면 첫 3개월은 90%까지)"
         ],
         [
           "교육형 수습",

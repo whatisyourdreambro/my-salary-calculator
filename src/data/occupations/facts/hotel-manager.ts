@@ -1,4 +1,4 @@
-// 호텔 지배인 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 ae6432215599
+// 호텔 지배인 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 7272f7e0ce95
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -10,7 +10,7 @@ export const facts: OccupationFacts = {
     {
       "title": "지배인 자리에 권고되는 국가자격",
       "text": [
-        "관광진흥법 시행령이 정한 기준인데, 반드시 지켜야 하는 의무가 아니라 권고입니다. 자격이 없어도 지배인이 될 수 있고, 있으면 승진이나 이직에서 증빙이 됩니다."
+        "관광진흥법 시행령이 정한 기준인데, 반드시 지켜야 하는 의무가 아니라 권고입니다. 자격이 없어도 지배인이 될 수 있습니다."
       ],
       "rows": [
         [

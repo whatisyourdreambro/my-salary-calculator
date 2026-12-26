@@ -253,6 +253,10 @@ describe("새 직업 쪽 112개", () => {
       expect(text, page.slug).toContain(`고용보험 ‘${group.name}’ 월평균 보수, 2년 새 ${moved} ${rows[1].values.map((v) => count(v!)).join(" ")}`);
       expect(text, page.slug).toContain(`채용 공고 ‘${group.name}’ 제시임금 ${rows[2].values.map((v) => count(v!)).join(" ")}`);
       expect(text, page.slug).toContain(`${page.searchName}만 따로 나오지 않아 ‘${group.name}’ 전체의 값`);
+      // 쪽마다 이름이나 숫자만 다른 정보는 문장이 아니라 이름표로 적는다
+      const mates = occupations.filter((o) => o.payGroup === page.payGroup && o.code !== page.code).length;
+      expect(text.includes("(같은 묶음: "), page.slug).toBe(mates > 0);
+      expect(text, page.slug).not.toMatch(/같은 묶음입니다|전공은 [가-힣]+계열/);
     }
   });
 
@@ -412,6 +416,8 @@ describe("/job 직업별 연봉 순위", () => {
 
   it("461개 전체 순위는 마지막 광고 아래에 분야별로 접혀 있고, 순위·금액·링크가 맞다", () => {
     expect(hub.indexOf('id="ranking"')).toBeGreaterThan(hub.lastIndexOf("data-test-ad="));
+    // 직업마다 30명쯤에게 물은 값이라 순위의 한계를 함께 적는다(워크피디아 안내: 직업간 비교를 위한 참고 자료)
+    expect(textOf(hub.slice(hub.indexOf('id="ranking"')))).toContain("몇 계단 차이는 큰 뜻이 없고, 조사한 곳도 직업을 견주는 참고 자료로만 쓰라고 안내합니다.");
     const seen = new Set<string>();
     const linked = new Set<string>();
     for (const group of rankingByField) {

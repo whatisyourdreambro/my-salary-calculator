@@ -199,10 +199,11 @@ export function sourceNotes({ page, group }: OccupationView): string[] {
     .sort((a, b) => Number(!!b.slug) - Number(!!a.slug))
     .map((o) => o.searchName ?? o.name);
   const shown = mates.slice(0, 3);
-  const same = shown.length ? ` ${shown.join(", ")}${mates.length > 3 ? " 등이" : josaParticle(shown.at(-1)!, "이/가")} 같은 묶음입니다.` : "";
+  // 쪽마다 이름만 다른 정보라 문장이 아니라 이름표로 적는다
+  const same = shown.length ? `(같은 묶음: ${shown.join(", ")}${mates.length > 3 ? " 등" : ""})` : "";
   const notes = [
     "재직자 조사는 일하는 사람이 스스로 답한 값, 고용보험은 회사가 신고한 보수, 채용 공고는 새로 뽑을 사람에게 적어 낸 월급이라 서로 다릅니다.",
-    `고용보험과 채용 공고 값은 ${name}만 따로 나오지 않아 ‘${group.name}’ 전체의 값을 적었습니다.${same}`,
+    `고용보험과 채용 공고 값은 ${name}만 따로 나오지 않아 ‘${group.name}’ 전체의 값을 적었습니다${same}.`,
   ];
   // 고용보험법 제10조 제1항 제3호·제4호 — 그래서 묶음의 고용보험 값은 공무원·교원·군인의 급여가 아니다
   if (page.slug in OCCUPATION_PENSIONS) notes.push("공무원과 군인, 사립학교 교직원은 고용보험 대상이 아니라서, 고용보험 값은 이 묶음에서 고용보험에 든 사람만의 보수입니다.");
@@ -218,7 +219,7 @@ export function educationRows({ page }: OccupationView): { label: string; percen
   return (page.education ?? []).flatMap((value, i) => (value > 0 ? [{ label: EDUCATION_LABELS[i], percent: value }] : []));
 }
 
-/** 전공 한 문장 — 전문대졸 이상이 절반을 넘는 직업만 */
+/** 전공 이름표 — 전문대졸 이상이 절반을 넘는 직업만. 쪽마다 숫자만 다르므로 문장으로 쓰지 않는다 */
 export function majorText({ page }: OccupationView): string | null {
   const college = (page.education ?? []).slice(2).reduce((sum, n) => sum + n, 0);
   if (!page.majors || college <= 50) return null;
@@ -228,7 +229,7 @@ export function majorText({ page }: OccupationView): string | null {
     .sort((a, b) => b.value - a.value)
     .slice(0, 3)
     .map((m) => `${m.label} ${m.value}%`);
-  return top.length ? `전공은 ${top.join(", ")}${top.length > 1 ? " 순으로 많습니다" : "입니다"}.` : null;
+  return top.length ? `전공: ${top.join(", ")}` : null;
 }
 
 /** 워크피디아가 정한 다섯 등급의 뜻 */

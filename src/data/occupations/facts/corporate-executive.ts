@@ -1,4 +1,4 @@
-// 대기업 임원 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 f7d34a87e429
+// 대기업 임원 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 f1d06180673d
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -97,7 +97,7 @@ export const facts: OccupationFacts = {
   "faq": [
     {
       "q": "대기업 임원 연봉 순위는 어떻게 되나요?",
-      "a": "이 사이트가 모은 472개 회사의 2025년 사업보고서에서 미등기임원 평균이 가장 높은 곳은 크래프톤으로 22억원(9명)입니다. 임원이 20명 넘는 회사로 좁히면 메리츠증권이 13억2,665만원(41명), 100명 넘는 회사로 좁히면 SK하이닉스가 9억200만원(203명)으로 1위입니다."
+      "a": "2025년 사업보고서에서 미등기임원 평균을 확인한 979개 회사 가운데 임원이 20명 넘는 264곳을 견주면, 메리츠증권이 13억2,665만원(41명)으로 가장 높고 두산 10억600만원(34명), SK하이닉스 9억200만원(203명) 순입니다. 임원이 몇 명뿐인 회사는 한 사람의 보수가 평균을 크게 움직여 뺐습니다."
     },
     {
       "q": "대기업 임원 연봉은 어디에 공개되나요?",
@@ -156,8 +156,8 @@ export const facts: OccupationFacts = {
       "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260312001224"
     },
     {
-      "label": "금융감독원 전자공시 — 크래프톤 2025년 사업보고서(임원의 보수 등)",
-      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515002689"
+      "label": "금융감독원 전자공시 — 두산 2025년 사업보고서(임원의 보수 등)",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260323000945"
     },
     {
       "label": "금융감독원 전자공시 — 메리츠증권 2025년 사업보고서(임원의 보수 등)",

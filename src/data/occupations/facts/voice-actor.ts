@@ -1,4 +1,4 @@
-// 성우 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 3dc24146484e
+// 성우 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 960be29dc5d2
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -15,7 +15,7 @@ export const facts: OccupationFacts = {
       ],
       "rows": [
         [
-          "10분 넘는 방송, 10분마다",
+          "10분 이상 방송, 10분마다",
           "7만·12만·15만원"
         ],
         [

@@ -1,4 +1,4 @@
-// 감정평가사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 1d0987f5cd9c
+// 감정평가사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 6a8d0cc66a73
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -38,7 +38,7 @@ export const facts: OccupationFacts = {
     {
       "title": "법인과 개인 사무소의 매출 차이",
       "text": [
-        "국세청에 낸 부가세와 종합소득세 신고를 바탕으로 한 값입니다. 개업한 사람의 평균 소득이 재직자 조사의 가운데 값 1억원보다 훨씬 낮은 것은, 개업 쪽이 비용을 빼고 남은 돈이고 법인에서 월급이나 배당을 받는 사람은 들어 있지 않기 때문입니다."
+        "국세청에 낸 부가세와 종합소득세 신고를 바탕으로 한 값입니다. 사업소득은 매출에서 비용을 빼고 남은 돈입니다. 법인에서 월급이나 배당을 받는 감정평가사는 들어 있지 않아, 재직자 조사의 가운데 값 1억원과 바로 견줄 수는 없습니다."
       ],
       "rows": [
         [

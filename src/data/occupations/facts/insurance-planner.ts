@@ -1,4 +1,4 @@
-// 보험설계사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 d1d474009bc8
+// 보험설계사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 88e4de3a7f0c
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -38,7 +38,7 @@ export const facts: OccupationFacts = {
     {
       "title": "2027년부터 달라지는 수수료 지급 시기",
       "text": [
-        "계약이 살아 있는 동안에만 나오는 유지관리 수수료가 새로 생깁니다. 첫해에 몰리던 돈이 뒤로 나뉘고, 계약이 오래 유지될수록 받는 금액이 늘어납니다."
+        "2027년 1월부터는 계약이 살아 있는 동안에만 주는 유지관리 수수료를 따로 둡니다. 첫해에 몰리던 돈이 뒤로 나뉘고, 계약이 오래 유지될수록 받는 금액이 늘어납니다."
       ],
       "rows": [
         [

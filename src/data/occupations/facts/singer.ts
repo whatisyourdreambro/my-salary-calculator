@@ -1,4 +1,4 @@
-// 가수 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 97d83bceff28
+// 가수 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 ba015cbb3a23
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -64,7 +64,7 @@ export const facts: OccupationFacts = {
     },
     {
       "q": "무명 가수 월급은 얼마인가요?",
-      "a": "월급을 받는 경우는 드뭅니다. 2025년 한국콘텐츠진흥원 조사에서 가수 183명 가운데 절반은 2024년에 노래로 번 돈이 한 달 20만원 이하였고, 14.8%는 아예 없었습니다. 노래로 번 돈의 22.9%는 행사와 업소 무대에서 나왔습니다."
+      "a": "정부 표준전속계약서는 월급이 아니라 번 돈을 회사와 나누는 방식입니다. 2025년 한국콘텐츠진흥원 조사에서 가수 183명 가운데 절반은 2024년에 노래로 번 돈이 한 달 20만원 이하였고, 14.8%는 아예 없었습니다. 노래로 번 돈의 22.9%는 행사와 업소 무대에서 나왔습니다."
     },
     {
       "q": "트로트 가수는 행사 한 번에 얼마를 받나요?",

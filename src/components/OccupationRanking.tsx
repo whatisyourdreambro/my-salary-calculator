@@ -37,7 +37,7 @@ export default function OccupationRanking() {
         직업 {occupations.length}개 연봉 순위
       </h2>
       <p className="mt-2 text-sm leading-7 text-gray-600 dark:text-gray-300">
-        한국고용정보원이 {year}년에 직업마다 평균 30명에게 물은 세전 연봉입니다. 중위가 높은 순이고, 중위가 같으면 상위 25%가 높은 순입니다. 밑줄이 있는 직업은 세후 월급과 되는 길까지 볼 수 있습니다.
+        한국고용정보원이 {year}년에 직업마다 평균 30명에게 물은 세전 연봉입니다. 중위가 높은 순이고, 중위가 같으면 상위 25%가 높은 순입니다. 물은 사람이 적어 몇 계단 차이는 큰 뜻이 없고, 조사한 곳도 직업을 견주는 참고 자료로만 쓰라고 안내합니다. 밑줄이 있는 직업은 세후 월급과 되는 길까지 볼 수 있습니다.
       </p>
 
       <h3 className="mt-6 text-lg font-bold text-gray-900 dark:text-white">분야별 전체 순위</h3>

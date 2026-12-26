@@ -1,4 +1,4 @@
-// 법무사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 8a0f40475489
+// 법무사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 3798844b5196
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -10,7 +10,7 @@ export const facts: OccupationFacts = {
     {
       "title": "일 한 건에 받을 수 있는 기본보수(2026년 8월 20일부터)",
       "text": [
-        "부가가치세는 따로 붙습니다. 취득세 신고나 서류 발급을 대신하면 건당 4만~5만원을 더 받고, 의료·건설 손해배상처럼 어려운 10가지 사건은 의뢰인과 협의해 기본보수의 250%까지 더할 수 있습니다."
+        "부가가치세는 따로 붙습니다. 취득세 신고나 서류 제출을 대신하면 건당 4만~5만원을 더 받고, 의료·건설 손해배상처럼 어려운 10가지 사건은 의뢰인과 협의해 기본보수의 250%까지 더할 수 있습니다."
       ],
       "rows": [
         [

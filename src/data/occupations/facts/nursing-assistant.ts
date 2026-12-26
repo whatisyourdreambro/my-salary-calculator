@@ -1,4 +1,4 @@
-// 간호조무사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 429e441d9ae8
+// 간호조무사 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 6347d3e2c9e5
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -100,7 +100,7 @@ export const facts: OccupationFacts = {
   "faq": [
     {
       "q": "대학병원 간호조무사 연봉은 얼마인가요?",
-      "a": "2023년 상급종합병원 간호조무사의 평균 임금은 5,421만원, 병상 500개가 넘는 종합병원은 4,459만원입니다. 2026년 협회 조사에서 상급종합병원에 다닌다고 답한 사람의 월평균 임금은 333만5,000원이었습니다."
+      "a": "2023년 상급종합병원 간호조무사의 평균 임금은 5,421만원, 병상 500개 이상인 종합병원은 4,459만원입니다. 2026년 협회 조사에서 상급종합병원에 다닌다고 답한 사람의 월평균 임금은 333만5,000원이었습니다."
     },
     {
       "q": "3교대 간호조무사 연봉은 얼마나 더 많나요?",

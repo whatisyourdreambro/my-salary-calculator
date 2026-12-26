@@ -1,4 +1,4 @@
-// 배관공 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 5bd37d3c9d53
+// 배관공 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 034ff47ff2ed
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -47,7 +47,7 @@ export const facts: OccupationFacts = {
         ],
         [
           "여수산단(8월)",
-          "기능공 6,800원 인상"
+          "기능공 수당 6,800원 인상"
         ]
       ]
     },
