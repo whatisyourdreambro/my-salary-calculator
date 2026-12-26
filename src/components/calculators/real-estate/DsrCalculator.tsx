@@ -4,7 +4,6 @@ import { useId, useState } from "react";
 import { Building2, Calculator, Info } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
 import { readWon } from "@/lib/parseMoney";
-import Meter from "@/components/motion/Meter";
 export default function DsrCalculator() {
  const fieldId = useId();
  const [income, setIncome] = useState("");
@@ -89,7 +88,7 @@ export default function DsrCalculator() {
  {dsr.toFixed(2)}%
  </p>
  {/* 막대 자리는 상자 여백을 줄여 냈다 — 결과 높이는 종전 그대로 */}
- <Meter value={dsr / 100} color="var(--pay-tax)" className="mt-3 h-3" />
+ <div className="mt-3 h-3 overflow-hidden rounded-full bg-secondary"><div data-ms-bar="" className="h-full rounded-full" style={{ width: `${Math.min(100, dsr)}%`, background: "var(--pay-tax)" }} /></div>
  <div className="mt-2 text-xs text-faint-blue text-left bg-white/20 p-3 rounded-lg">
  <p className="font-bold mb-1 flex items-center gap-1"><Info className="w-3 h-3" /> 참고</p>
  <p>입력한 연간 원금·이자의 합계를 연소득으로 나눈 비율입니다. 대출별 산입 기준·규제 상한·승인 한도는 자동 판정하지 않습니다.</p>

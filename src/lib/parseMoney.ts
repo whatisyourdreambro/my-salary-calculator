@@ -6,29 +6,21 @@
 //  - 연봉·월급을 적는 칸이라 "5천"은 5천만원, "1억 2,500"은 1억 2,500만원으로 읽는다.
 //  - 뜻이 갈리는 글("5천 3억", "만")은 읽지 않는다.
 
-const EOK = 100_000_000;
 const MAN = 10_000;
-
-/** "4천5백" · "4,500" · "4500" · "0.5천" → 만원 단위 수. 못 읽으면 null */
-function readManwon(text: string): number | null {
-  if (text === "") return 0;
-  if (/^\d+(?:\.\d+)?$/.test(text)) return Number(text);
-  const match = /^(?:(\d+(?:\.\d+)?)천)?(?:(\d)백)?(\d{1,3})?$/.exec(text);
-  if (!match || (!match[1] && !match[2])) return null;
-  return Number(match[1] ?? 0) * 1000 + Number(match[2] ?? 0) * 100 + Number(match[3] ?? 0);
-}
+/** 억 · 천 · 백 · 나머지(만원 단위). "4천5백" "4천500" "4,500만" "1억 2,500" */
+const SHAPE = /^(?:([\d.]+)억)?(?:([\d.]+)천)?(?:(\d)백)?([\d.]*)만?$/;
 
 /** 단위가 있는 금액 글을 원으로. 단위가 없거나 읽을 수 없으면 null */
 export function readMoney(input: string): number | null {
-  const text = input.normalize("NFKC").replace(/[\s,]/g, "").replace(/원$/, "");
-  if (!/[억천백만]/.test(text)) return null;
-  const parts = /^(?:(\d+(?:\.\d+)?)억)?(.*)$/.exec(text)!;
-  const manwon = readManwon(parts[2].replace(/만$/, ""));
-  if (manwon === null || (parts[1] === undefined && manwon === 0)) return null;
-  // "1억 20000" 처럼 뒤가 1억을 넘으면 잘못 적은 글로 본다
-  if (parts[1] !== undefined && manwon >= 10_000) return null;
-  const won = Math.round(Number(parts[1] ?? 0) * EOK + manwon * MAN);
-  return Number.isSafeInteger(won) && won > 0 ? won : null;
+  const text = input.normalize("NFKC").replace(/[\s,]|원$/g, "");
+  const match = /[억천백만]/.test(text) && SHAPE.exec(text);
+  if (!match) return null;
+  const [eok, thousand, hundred, rest] = match.slice(1).map((part) => Number(part || 0));
+  const manwon = thousand * 1000 + hundred * 100 + rest;
+  // "4천 5000" 이나 "1억 20000" 처럼 뒤가 앞자리를 넘으면 잘못 적은 글로 본다
+  if ((thousand || hundred) && rest >= 1000 || eok && manwon >= MAN) return null;
+  const won = Math.round((eok * MAN + manwon) * MAN);
+  return won > 0 && Number.isSafeInteger(won) ? won : null;
 }
 
 /**

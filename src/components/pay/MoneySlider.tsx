@@ -25,7 +25,8 @@ export default function MoneySlider({ scale, index, label, valueText, tip, onInd
   const last = scale.amounts.length - 1;
   return (
     <div className={`ms-slide ${className}`} data-ms-hint={hint ? "" : undefined} style={{ "--v": (index / last).toFixed(4), ...(!scale.ticks.length && { "--y": "1.375rem" }) } as CSSProperties}>
-      <input type="range" min={0} max={last} step={1} aria-label={label} aria-valuetext={valueText}
+      {/* autoComplete off: 뒤로 왔을 때 브라우저가 막대 값만 되살려 옆의 금액과 어긋나지 않게 */}
+      <input type="range" autoComplete="off" min={0} max={last} step={1} aria-label={label} aria-valuetext={valueText}
         {...(onIndex ? { value: index, onChange: (event: React.ChangeEvent<HTMLInputElement>) => onIndex(Number(event.target.value)) } : { defaultValue: index })} />
       <span aria-hidden="true" className="ms-slide-line"><i /></span>
       <span aria-hidden="true" className="ms-slide-run"><b>{tip}</b><i /></span>

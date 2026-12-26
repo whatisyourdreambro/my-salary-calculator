@@ -104,28 +104,23 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
   const commit = (text: string, event: SyntheticEvent<HTMLInputElement>, caret = event.currentTarget.selectionStart ?? text.length, end = event.currentTarget.selectionEnd ?? caret) => {
     const written = readText && /[^\d.,\s-]/.test(text) ? readText(text) : undefined;
     if (readText) setWords(written === undefined ? null : text);
-    if (written) {
-      currentDraft.current = written;
-      lastEmitted.current = written;
-      setDraft(written);
-      onValueChange?.(written);
-      onChange?.(numericEvent(event, written) as ChangeEvent<HTMLInputElement>);
-    }
-    if (written !== undefined) return;
-    const cleaned = normalizeNumberDraft(text, { allowDecimal, allowNegative });
+    if (written === null) return; // 아직 다 적지 않은 글("5백ㅁ")
+    const cleaned = written ?? normalizeNumberDraft(text, { allowDecimal, allowNegative });
     if (cleaned === null || (maxLength !== undefined && cleaned.length > maxLength)) {
       event.currentTarget.value = formatNumberDraft(currentDraft.current);
       setDraft(currentDraft.current);
       return;
     }
-    const formatted = formatNumberDraft(cleaned);
-    selection.current = { start: numberCaretPosition(text, caret, formatted), end: numberCaretPosition(text, end, formatted) };
     lastEmitted.current = cleaned;
     currentDraft.current = cleaned;
     setDraft(cleaned);
-    // React may bail out for the same draft (e.g. deleting an inserted comma).
-    event.currentTarget.value = formatted;
-    event.currentTarget.setSelectionRange(selection.current.start, selection.current.end);
+    if (!written) {
+      const formatted = formatNumberDraft(cleaned);
+      selection.current = { start: numberCaretPosition(text, caret, formatted), end: numberCaretPosition(text, end, formatted) };
+      // React may bail out for the same draft (e.g. deleting an inserted comma).
+      event.currentTarget.value = formatted;
+      event.currentTarget.setSelectionRange(selection.current.start, selection.current.end);
+    }
     onValueChange?.(numberDraftValue(cleaned));
     onChange?.(numericEvent(event, cleaned) as ChangeEvent<HTMLInputElement>);
   };

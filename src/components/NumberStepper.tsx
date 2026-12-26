@@ -1,7 +1,6 @@
 "use client";
 
 import { useId } from "react";
-import Reels from "@/components/motion/Reels";
 
 interface NumberStepperProps {
  label: string;
@@ -50,7 +49,7 @@ export default function NumberStepper({
  −
  </button>
  <span aria-live="polite" className="flex items-baseline gap-1 font-bold text-lg tabular-nums">
- <Reels text={String(value)} /> {unit}
+ <b key={value} data-ms-enter="pop">{value}</b> {unit}
  </span>
  <button
  type="button"

@@ -88,7 +88,7 @@ describe("IslandBoundary placement on the home page (ad-safe)", () => {
     // 대체 화면은 min-h 560(로딩 자리는 실제 계산기 높이, 2026-12-25) · 새로고침 버튼(사용자 조작) · 단독 링크 없음
     expect(blocks[0]).toContain('reloadLabel="새로고침"');
     expect(blocks[0]).toContain("min-h-[560px] w-full");
-    expect(src).toMatch(/const DynamicCalculatorTabs = dynamic\([\s\S]*?loading: \(\) => <div className="flex min-h-\[1033px\] w-full/);
+    expect(src).toMatch(/const DynamicCalculatorTabs = dynamic\([\s\S]*?loading: \(\) => <div className="flex min-h-\[1032px\] w-full/);
     // 본문 JSX 는 그대로: <CalculatorTabs /> 줄 바로 다음이 경계 밖 Display2Ad
     expect(home).toMatch(/\n\s*<CalculatorTabs \/>\r?\n\s*<div className="mx-auto mt-10 max-w-3xl"><Display2Ad \/><\/div>/);
   });

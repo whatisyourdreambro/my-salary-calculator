@@ -40,7 +40,7 @@ export default function PayQuick() {
     <SlideBox label="연봉으로 한 달 실수령액 보기" texts={{ annual, net }} cuts={cuts} say={["연봉 ", "annual", ", 한 달에 약 ", "net", "만원"]}
       style={{ "--ms-after": 4 } as CSSProperties}
       className="grid gap-x-8 gap-y-2 border-t border-border pt-5 sm:grid-cols-3 sm:items-center lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-      <div data-ms-enter="" className="whitespace-nowrap">
+      <div data-ms-enter="" className="relative whitespace-nowrap">
         <p className="text-sm leading-5 text-muted-foreground sm:leading-4 lg:leading-5">연봉 <b data-q="annual" className="font-bold text-foreground">{annual[START]}</b>이면 한 달에 약</p>
         <p className="mt-1 flex items-baseline gap-1 text-foreground sm:mt-0 sm:h-7 lg:mt-1 lg:h-auto">
           <span data-q="net"><Reels text={net[START]} className="text-4xl font-extrabold tracking-tight text-link sm:text-[1.375rem] sm:leading-7 lg:text-4xl" /></span>

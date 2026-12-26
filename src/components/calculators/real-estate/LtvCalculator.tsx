@@ -4,7 +4,6 @@ import { useId, useState } from "react";
 import { Home, Calculator, Info } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
 import { readWon } from "@/lib/parseMoney";
-import Meter from "@/components/motion/Meter";
 export default function LtvCalculator() {
  const fieldId = useId();
  const [price, setPrice] = useState("");
@@ -72,7 +71,7 @@ export default function LtvCalculator() {
  {ltv.toFixed(2)}%
  </p>
  {/* 막대 자리는 상자 여백을 줄여 냈다 — 결과 높이는 종전 그대로 */}
- <Meter value={ltv / 100} color="var(--pay-net)" className="mt-3 h-3" />
+ <div className="mt-3 h-3 overflow-hidden rounded-full bg-secondary"><div data-ms-bar="" className="h-full rounded-full" style={{ width: `${Math.min(100, ltv)}%`, background: "var(--pay-net)" }} /></div>
  <div className="mt-2 text-xs text-faint-blue text-left bg-white/20 p-3 rounded-lg">
  <p className="font-bold mb-1 flex items-center gap-1"><Info className="w-3 h-3" /> 참고</p>
  <p>입력 금액의 비율이며 지역 규정·자격·대출 상한·DSR을 자동 판정하지 않습니다. 실제 승인 조건은 금융기관에 확인하세요.</p>

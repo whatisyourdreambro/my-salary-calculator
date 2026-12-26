@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { PieChart, Calculator } from "lucide-react";
 import SegmentedControl from "@/components/ui/SegmentedControl";
 import NumberInput from "@/components/NumberInput";
-import { readWon } from "@/lib/parseMoney";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import { SplitBar } from "@/components/motion/Meter";
 
@@ -147,7 +146,6 @@ export default function LoanCalculator() {
  </label>
  <div className="relative">
  <NumberInput
- readText={readWon}
  id="loan-amount"
  aria-invalid={!Number.isFinite(amount) || amount < 0}
  aria-describedby={!validInputs || calculationFailed ? "loan-input-error" : undefined}
@@ -251,7 +249,7 @@ export default function LoanCalculator() {
 
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
  <div className="p-4 bg-secondary/50 rounded-xl border border-border">
- <div className="mb-1 flex items-center gap-2 text-sm text-muted-foreground"><i aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: "var(--pay-tax)" }} />총 이자</div>
+ <div className="mb-1 flex items-center gap-2 text-sm text-muted-foreground"><i aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full" style={{ background: "var(--pay-tax)" }} />총 이자</div>
  <div className="text-lg sm:text-xl font-bold text-link tracking-tight tabular-nums break-words">
  {results ? <AnimatedNumber value={results.totalInterest} format={formatMoney} /> : "-"}
  </div>

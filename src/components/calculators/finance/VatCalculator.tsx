@@ -99,9 +99,9 @@ export default function VatCalculator() {
  <span className="text-muted-blue">부가세 (10%)</span>
  <span className="text-xl font-bold text-navy">+{formatMoney(vatValue)}</span>
  </div>
- {/* 종전 구분선(17px) 자리: 합계 가운데 공급가액과 부가세 */}
- <div aria-hidden="true" className="flex h-[17px] items-center">
- <SplitBar pour className="h-2.5 w-full" parts={[{ label: "공급가액", value: supplyValue, color: "var(--pay-net)" }, { label: "부가세", value: vatValue, color: "var(--pay-tax)" }]} />
+ {/* 종전 구분선(1px) 자리에 겹쳐 그린다 — 바로 아래가 광고라 높이는 그대로 */}
+ <div aria-hidden="true" className="relative h-px">
+ <SplitBar pour className="absolute inset-x-0 -top-1 h-2.5" parts={[{ label: "공급가액", value: supplyValue, color: "var(--pay-net)" }, { label: "부가세", value: vatValue, color: "var(--pay-tax)" }]} />
  </div>
  <div className="flex justify-between items-center">
  <span className="text-muted-blue font-medium">합계금액</span>

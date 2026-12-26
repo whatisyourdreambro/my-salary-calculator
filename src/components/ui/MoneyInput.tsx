@@ -116,7 +116,7 @@ export default function MoneyInput({
  value={value}
  onChange={handleChange}
  readText={readWon}
- className="ms-field w-full pr-12 text-[clamp(1.75rem,6vw,3.25rem)] font-bold tabular-nums max-[343px]:text-2xl"
+ className="ms-field w-full pr-12 text-[clamp(1.75rem,6vw,3.25rem)] font-bold tabular-nums max-[343px]:text-2xl max-[343px]:leading-[2.625rem]"
  placeholder="0"
  inputMode="numeric"
  enterKeyHint="done"

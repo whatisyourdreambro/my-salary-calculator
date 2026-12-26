@@ -591,6 +591,7 @@ footer .ms-logo-bar { animation: none; }
 /* A slider for money (src/components/pay/MoneySlider.tsx). The native range on top paints nothing: it gives keyboard, screen readers
    and vertical scrolling. Line, knob and bubble are drawn behind it and glide when a button or the keyboard changes the value. */
 .ms-slide { --w: 2.5rem; --y: 0.9375rem; position: relative; height: 2.75rem; overflow-x: clip; }
+@supports not (overflow: clip) { .ms-slide { overflow: hidden; } }
 .ms-slide > input { appearance: none; position: relative; z-index: 1; display: block; width: 100%; height: 100%; margin: 0; border-radius: 0.625rem; background: none; cursor: pointer; touch-action: pan-y; }
 .ms-slide > input::-webkit-slider-runnable-track { height: 100%; background: none; }
 .ms-slide > input::-webkit-slider-thumb { appearance: none; width: var(--w); height: 100%; border: 0; background: none; box-shadow: none; }
@@ -602,8 +603,8 @@ footer .ms-logo-bar { animation: none; }
 .ms-slide-line > i { display: block; height: 100%; background: hsl(var(--foreground)); clip-path: inset(0 calc(100% - var(--w) / 2 - var(--v, 0) * (100% - var(--w))) 0 0 round 999px); transition: clip-path 420ms var(--motion-ease); }
 .ms-slide-run { inset: 0 var(--w) 0 0; translate: calc(var(--v, 0) * 100%); transition: translate 420ms var(--motion-ease); }
 .ms-slide-run > i { position: absolute; left: calc(var(--w) / 2 - 0.875rem); top: calc(var(--y) - 0.875rem); width: 1.75rem; height: 1.75rem; border: 2px solid hsl(var(--card)); border-radius: 999px; background: hsl(var(--foreground)); box-shadow: 0 2px 8px hsl(215 40% 12% / 0.22); transition: scale 220ms var(--motion-spring); }
-.ms-slide-run > b { position: absolute; left: calc(var(--w) / 2); bottom: calc(100% - var(--y) + 1.375rem); padding: 0.1875rem 0.625rem; border-radius: 0.625rem; background: hsl(var(--foreground)); color: hsl(var(--background)); font-size: 0.875rem; line-height: 1.375rem; font-weight: 700; white-space: nowrap; opacity: 0; scale: 0.6; translate: calc(-50% + (0.5 - var(--v, 0)) * var(--w)) 8px; transform-origin: 50% 100%; transition: opacity 120ms, scale 220ms var(--motion-spring), translate 220ms var(--motion-spring); }
-.ms-slide > input:active ~ .ms-slide-run > b, .ms-slide > input:focus-visible ~ .ms-slide-run > b { opacity: 1; scale: none; translate: calc(-50% + (0.5 - var(--v, 0)) * var(--w)) 0; }
+.ms-slide-run > b { position: absolute; left: calc(var(--w) / 2); bottom: calc(100% - var(--y) + 1.375rem); padding: 0.1875rem 0.625rem; border-radius: 0.625rem; background: hsl(var(--foreground)); color: hsl(var(--background)); font-size: 0.875rem; line-height: 1.375rem; font-weight: 700; white-space: nowrap; opacity: 0; visibility: hidden; scale: 0.6; translate: calc(-50% + (0.5 - var(--v, 0)) * var(--w)) 8px; transform-origin: 50% 100%; transition: opacity 120ms, scale 220ms var(--motion-spring), translate 220ms var(--motion-spring), visibility 160ms; }
+.ms-slide > input:active ~ .ms-slide-run > b, .ms-slide > input:focus-visible ~ .ms-slide-run > b { opacity: 1; visibility: visible; scale: none; translate: calc(-50% + (0.5 - var(--v, 0)) * var(--w)) 0; }
 .ms-slide > input:active ~ .ms-slide-run > i { scale: 1.2; }
 /* Under the finger nothing lags behind. */
 .ms-slide > input:active ~ .ms-slide-run, .ms-slide > input:active ~ .ms-slide-line > i { transition-duration: 0s; }

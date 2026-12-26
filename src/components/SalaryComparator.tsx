@@ -197,7 +197,7 @@ export default function SalaryComparator() {
                 ["실수령액 차이 (연환산)", difference.net], ["월 예상 실수령액 차이", difference.monthlyNet],
               ];
               return (
-                <section key={result.id} className={`min-w-0 rounded-lg border-2 p-4 space-y-3 ${highest ? "border-primary bg-primary/5" : "border-border"}`}>
+                <section key={result.id} className={`min-w-0 rounded-lg border-2 px-4 py-2.5 space-y-3 ${highest ? "border-primary bg-primary/5" : "border-border"}`}>
                   <div className="flex flex-col sm:flex-row sm:justify-between gap-3">
                     <div className="min-w-0">
                       <h3 className="text-lg font-bold break-words">{displayName(result.id, result.companyName)}</h3>
@@ -205,11 +205,12 @@ export default function SalaryComparator() {
                     </div>
                     <p className="text-xl font-bold text-primary break-words">월 <AnimatedNumber value={result.monthlyNet} suffix="원" /></p>
                   </div>
-                  {/* 가장 많이 받는 오퍼를 끝까지 찬 것으로 본 막대. 이 상자는 이미지로 저장하므로(html2canvas) 너비로 그린다 */}
-                  <div aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-secondary">
+                  {/* 가장 많이 받는 오퍼를 끝까지 찬 것으로 본 막대. 이 상자는 이미지로 저장하므로(html2canvas) 너비로 그린다.
+                      막대 자리 24px 는 상자 위아래와 줄 사이에서 냈다 — 카드 높이는 종전 그대로(아래에 광고가 있다) */}
+                  <div aria-hidden="true" className="!mt-2 h-2 overflow-hidden rounded-full bg-secondary">
                     <div data-ms-bar="" className="h-full rounded-full" style={{ width: `${highestMonthlyNet ? (result.monthlyNet / highestMonthlyNet) * 100 : 0}%`, background: highest ? "var(--pay-net)" : "hsl(var(--input))" }} />
                   </div>
-                  <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                  <dl className="!mt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
                     <div><dt className="text-muted-foreground">연 세전 총액</dt><dd className="font-semibold break-words">{formatNumber(result.totalAnnual)}원</dd></div>
                     <div><dt className="text-muted-foreground">공제액 연환산</dt><dd className="font-semibold break-words">{formatNumber(result.annualDeduction)}원</dd></div>
                     <div><dt className="text-muted-foreground">실수령액 연환산</dt><dd className="font-semibold break-words">{formatNumber(result.annualNet)}원</dd></div>

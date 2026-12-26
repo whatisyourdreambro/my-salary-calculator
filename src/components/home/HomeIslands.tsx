@@ -10,9 +10,9 @@ import { retryChunkImport } from "@/lib/chunkReload";
 // 청크 로드 실패는 1초 뒤 1회 재시도(A14) — 그래도 실패하면 아래 CalculatorTabs 경계가 이 자리에서만 대체.
 const DynamicCalculatorTabs = dynamic(() => retryChunkImport(() => import("@/components/CalculatorTabs")), {
   ssr: false,
-  // 자리 높이 = 연봉 계산기 탭의 실제 높이(2026-12-27 실측: 320~467px 1,033 · 그 위로 입력 글자와 함께 1,069 까지 · lg 769).
+  // 자리 높이 = 연봉 계산기 탭의 실제 높이(2026-12-27 실측: 320~467px 1,032 · 그 위로 입력 글자와 함께 1,068 까지 · lg 768).
   // 종전(1,085 / 1,034 / 769)보다 크지 않다 — 준비되기 전에도 그 아래 광고가 내려가지 않는다.
-  loading: () => <div className="flex min-h-[1033px] w-full items-start justify-center pt-[17rem] lg:min-h-[769px]" role="status">
+  loading: () => <div className="flex min-h-[1032px] w-full items-start justify-center pt-[17rem] lg:min-h-[768px]" role="status">
     <span className="text-sm text-muted-foreground">계산기를 준비하고 있습니다.</span>
   </div>,
 });

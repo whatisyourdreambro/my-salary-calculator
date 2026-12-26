@@ -83,7 +83,7 @@ export default function BmiCalculator() {
  </div>
 
  {/* 상자 높이는 종전(162px) 이하 — 바로 아래가 광고다. 막대 자리는 안쪽 여백에서 냈다 */}
- <div role="status" className="mt-6 p-4 bg-canvas rounded-xl border border-canvas text-center">
+ <div role="status" className="mt-6 overflow-hidden p-4 bg-canvas rounded-xl border border-canvas text-center">
  <div className="text-muted-blue mb-1">나의 BMI 지수</div>
  <div className="text-4xl font-black text-navy mb-1">
  {bmi ? bmi.toFixed(1) : "0.0"}
