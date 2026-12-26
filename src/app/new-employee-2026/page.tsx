@@ -1,5 +1,11 @@
 // src/app/new-employee-2026/page.tsx
-// 신입 연봉 협상 가이드 페이지 (시즌 중립)
+//
+// '중소기업 초봉'·'중견기업 초봉'·'대기업 초봉'·'대졸 초봉'·'초대졸 초봉'·'고졸 초봉'을 찾는 사람에게 통계로 답하는 쪽 (2026-12-26).
+// 종전에는 출처 없는 직군별 초봉 범위와 연봉 협상 안내였다. 협상 안내에서 쓸 만한 것은 마지막 광고 아래(EntryMore.tsx)에 고쳐 두었다.
+//  - 숫자는 src/data/payStats2026.ts, 세후 월급은 현행 요율에서 나온다. 표마다 세는 사람과 해가 달라 한 표에 섞지 않는다.
+//  - 회사 하나하나의 초봉은 /new-employee-salary-2026 이 맡는다. 여기서는 평균만 다룬다.
+//  - 제목의 해는 현행 요율 연도를 따라 1월 1일에 함께 바뀐다. 금액의 해는 글과 표에 적힌 그대로다.
+// 광고: 규모별·중견기업 표 → GuideMid → 학력별·20대 후반 표 → InArticle → 카드·질문 → 쿠팡 → HomeTop → 나머지. 광고 위의 높이는 어느 폭에서도 종전보다 커지면 안 된다.
 
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -12,68 +18,54 @@ import { breadcrumbLd, faqLd, articleLd, speakableLd } from "@/lib/structuredDat
 import RelatedCalculators from "@/components/RelatedCalculators";
 import { InArticleAd, HomeTopAd, GuideMidAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
+import { COLLEGE_ENTRY_2023, COLLEGE_ENTRY_ALL_2023, COLLEGE_ENTRY_UNDER_300_2023, FIRST_YEAR_PAY_2025, LATE_TWENTIES_PAY_2025, MIDSIZE_ENTRY } from "@/data/payStats2026";
+import { NET_BASIS, netMonth, won } from "@/lib/payStatsText";
+import EntryMore from "./EntryMore";
+import EntryTable, { PayWithNet } from "./EntryTable";
+
+const PATH = "/new-employee-2026";
+const PUBLISHED = "2026-02-15";
+const UPDATED = "2026-12-26";
+const TITLE = `중소기업·중견기업·대기업 초봉 ${CURRENT_RATES_YEAR} — 대졸·초대졸·고졸`;
+const [bigEntry, middleEntry, smallEntry, tinyEntry] = COLLEGE_ENTRY_2023.map(([, pay]) => pay);
+const [midYear, midCollege, midJunior, midHigh] = MIDSIZE_ENTRY[0];
+const DESCRIPTION = `대졸 초봉 평균은 직원 300명 이상 ${won(bigEntry)}, 300명 미만 ${won(COLLEGE_ENTRY_UNDER_300_2023)}입니다(2023년). 중견기업은 ${midYear}년 대졸 ${won(midCollege)}, 전문대졸 ${won(midJunior)}, 고졸 ${won(midHigh)}입니다. 세후 월급도 있습니다.`;
 
 export const metadata: Metadata = buildPageMetadata({
- title: "2026 신입 연봉 협상 가이드 - 직군별 평균 초봉·협상 멘트",
- description:
- "2026 신입 연봉 협상 완벽 가이드. IT 대기업 5,500~7,500만·5대 그룹 4,800~5,500만·금융 5,000~6,500만·공기업 3,800~4,500만원 등 직군별 평균 초봉, 신입도 ±10% 협상 여지·협상 멘트·오퍼 답변 타이밍, 사이닝 보너스 협상법까지.",
- path: "/new-employee-2026",
+ title: TITLE,
+ description: DESCRIPTION,
+ path: PATH,
  ogType: "article",
- publishedTime: "2026-02-15",
- modifiedTime: "2026-12-25",
+ publishedTime: PUBLISHED,
+ modifiedTime: UPDATED,
  keywords: [
- "2026 신입 연봉",
+ "중소기업 초봉",
+ "중견기업 초봉",
+ "대기업 초봉",
+ "대졸 초봉",
+ "초대졸 초봉",
+ "고졸 초봉",
+ "신입 초봉 평균",
  "신입 연봉 협상",
- "직군별 초봉",
- "신입 협상 멘트",
- "대기업 신입 연봉",
- "IT 신입 연봉",
  ],
 });
 
-const INDUSTRY_RANGES = [
- { name: "IT 대기업 (네카라쿠배)", range: "5,500~7,500만원", note: "사이닝 보너스 별도" },
- { name: "5대 그룹 (삼성·SK·현대 등)", range: "4,800~5,500만원", note: "성과급 별도" },
- { name: "은행·증권", range: "5,000~6,500만원", note: "성과급 변동 큼" },
- { name: "공기업·공공기관", range: "3,800~4,500만원", note: "안정성 + 복지" },
- { name: "스타트업 (시리즈 B+)", range: "4,500~6,000만원", note: "스톡옵션 별도" },
- { name: "외국계", range: "5,000~8,000만원", note: "본사·지사별 격차 큼" },
-];
-
-const NEGOTIATION_TIPS = [
- {
- title: "Step 1. 시장 가격 조사",
- body: "잡플래닛·블라인드·머니샐러리 회사별 페이지에서 동일 직군·연차의 평균 연봉 확인. 최소 5개 회사 비교.",
- },
- {
- title: "Step 2. 본인 가치 산정",
- body: "보유 기술 스택, 자격증, 인턴 경력, 학점 등 정량적 근거 정리. 이공계는 GPA 3.5+, 영어 점수 자료화.",
- },
- {
- title: "Step 3. 협상 멘트 준비",
- body: "'제안해주신 금액에 감사드립니다. 다만 시장 평균과 제 가치를 고려할 때 X만원 정도가 적정하다고 판단됩니다.'",
- },
- {
- title: "Step 4. 패키지 전체 협상",
- body: "연봉뿐 아니라 사이닝 보너스, 스톡옵션, 휴가일수, 재택근무, 복지비, 학자금 지원도 협상 대상.",
- },
-];
-
 const FAQ_ITEMS = [
  {
- question: "신입도 연봉 협상이 가능한가요?",
+ question: "중소기업 초봉 평균은 얼마인가요?",
  answer:
- "네, 일정 부분 가능합니다. 특히 IT·금융·외국계는 시장 가격 변동이 커서 신입도 ±10% 협상 여지가 있습니다. 다만 공채는 등급 고정이라 어렵고, 수시채용은 가능성이 큽니다.",
+ `직원 300명 미만 일터의 대졸 정규직 초봉은 2023년 평균 ${won(COLLEGE_ENTRY_UNDER_300_2023)}입니다(경총). 30~299명은 ${won(middleEntry)}, 5~29명은 ${won(smallEntry)}, 5명 미만은 ${won(tinyEntry)}입니다. 상여금은 들어 있고 초과수당은 빠져 있습니다. 300명 미만 평균의 세후 월급은 약 ${netMonth(COLLEGE_ENTRY_UNDER_300_2023)}입니다(${NET_BASIS}).`,
  },
  {
- question: "오퍼 받고 얼마 안에 답해야 하나요?",
+ question: "초대졸·고졸 초봉은 얼마인가요?",
  answer:
- "보통 1주일 이내 답변을 요구합니다. 다른 회사 결과를 기다려야 하면 솔직히 말하고 1~2주 연장 요청하세요. 무리한 지연은 오퍼 철회 가능성 있음.",
+ `중견기업의 ${midYear}년 신입 초봉은 전문대졸 ${won(midJunior)}, 고졸 ${won(midHigh)}입니다. 회사 크기를 가리지 않으면, 경력이 1년이 안 된 25~29세의 2025년 월급에 12를 곱해 전문대졸 ${won(FIRST_YEAR_PAY_2025.junior)}, 고졸 ${won(FIRST_YEAR_PAY_2025.high)}입니다. 뒤의 두 금액에는 상여금이 들어 있지 않습니다.`,
  },
  {
- question: "연봉이 계약서와 다른 경우는?",
+ question: "신입도 연봉 협상이 되나요?",
  answer:
- "회사는 임금의 구성항목·계산방법·지급방법을 서면으로 적어 줘야 하고(근로기준법 제17조), 다툼이 생기면 근로계약서에 적힌 금액이 가장 중요한 근거가 됩니다. 구두로 들은 금액과 다르면 서명하기 전에 인사팀에 고쳐 달라고 요청하고, 연봉·성과급·복지 항목을 모두 다시 확인하세요.",
+ "함께 뽑힌 사람에게 같은 금액을 주는 공개채용에서는 바꾸기 어렵습니다. 한 자리를 따로 뽑는 채용이라면 물어볼 수 있습니다. 금액이 정해져 있으면 입사일, 수습 기간의 급여, 식대 같은 조건을 확인하세요. 말하는 방법은 이 쪽 아래의 '제안을 받았을 때 할 일'에 있습니다.",
  },
 ];
 
@@ -84,104 +76,97 @@ export default function NewEmployee2026Page() {
  data={[
  breadcrumbLd([
  { name: "홈", path: "/" },
- { name: "2026 신입 연봉 협상", path: "/new-employee-2026" },
+ { name: "신입 초봉 평균", path: PATH },
  ]),
  faqLd(FAQ_ITEMS),
  articleLd({
- title: "2026 신입 연봉 협상 가이드",
- description: "직군별 평균 초봉, 협상 멘트, 패키지 협상법",
+ title: TITLE,
+ description: DESCRIPTION,
  slug: "new-employee-2026",
- url: "/new-employee-2026",
- publishedDate: "2026-02-15",
- modifiedDate: "2026-12-25",
+ url: PATH,
+ publishedDate: PUBLISHED,
+ modifiedDate: UPDATED,
  }),
  speakableLd({
- url: "/new-employee-2026",
+ url: PATH,
  cssSelectors: [".faq-answer"],
  }),
  ]}
  />
 
  <div className="page-width">
- <div className="text-center mb-12">
+ <div className="text-center mb-8">
  <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
  <TrendingUp className="w-4 h-4" />
- 2026 신입 연봉 가이드
+ 회사 크기와 학력별 평균
  </p>
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
- 2026 신입 연봉 <span className="text-electric">협상 가이드</span>
+ 신입 초봉 평균 <span className="text-electric">{CURRENT_RATES_YEAR}</span>
  </h1>
- <PublishedMeta publishedDate="2026-02-15" updatedDate="2026-12-25" className="mb-2" />
+ <PublishedMeta publishedDate={PUBLISHED} updatedDate={UPDATED} className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
- 직군별 평균 초봉, 협상 멘트, 패키지 협상까지.
- 첫 연봉 차이는 이후에도 영향을 줍니다. 동일한 인상률이면 10% 차이는 5년 뒤에도 10%입니다.
+ {/* 한 덩어리 글로 둔다 — 값마다 글 조각이 나뉘면 웹 글꼴이 도착할 때 화면 밀림이 커진다(2026-12-25) */}
+ {`대졸 초봉은 평균 ${won(COLLEGE_ENTRY_ALL_2023)}입니다(2023년, 경총). 직원 300명 이상 일터는 ${won(bigEntry)}, 300명 미만은 ${won(COLLEGE_ENTRY_UNDER_300_2023)}이고, 중견기업은 ${midYear}년 대졸 ${won(midCollege)}, 고졸 ${won(midHigh)}입니다.`}
  </p>
  </div>
 
- {/* Industry Ranges */}
- <section className="mb-12">
- <h2 className="text-xl font-black text-navy mb-6 flex items-center gap-2">
- <Building2 className="w-5 h-5 text-electric" />
- 직군별 신입 연봉 범위
- </h2>
- <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
- {INDUSTRY_RANGES.map((row) => (
- <div
- key={row.name}
- className="p-5 bg-white rounded-2xl border border-canvas-200"
- >
- <p className="font-bold text-navy text-sm mb-1">{row.name}</p>
- <p className="text-lg font-black text-electric mb-1">{row.range}</p>
- <p className="text-xs text-muted-blue">{row.note}</p>
+ {/* 회사 크기별 · 중견기업 학력별 */}
+ <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+ <EntryTable
+ id="entry-size"
+ title="대기업·중소기업 대졸 초봉"
+ head={["일터의 직원 수", "평균 초봉", "세후 월급"]}
+ rows={[["전체", COLLEGE_ENTRY_ALL_2023] as const, COLLEGE_ENTRY_2023[0], ["300명 미만", COLLEGE_ENTRY_UNDER_300_2023] as const, ...COLLEGE_ENTRY_2023.slice(1)].map(([size, pay]) => [size, won(pay), netMonth(pay)])}
+ note="경총이 정부 조사로 셈한 2023년 금액입니다. 34세 이하 정규직, 상여금 포함, 초과수당 제외."
+ />
+ <EntryTable
+ id="entry-midsize"
+ title="중견기업 초봉"
+ head={["학력", "평균 초봉", "세후 월급"]}
+ rows={[["대졸", won(midCollege), netMonth(midCollege)], ["전문대졸(초대졸)", won(midJunior), netMonth(midJunior)], ["고졸", won(midHigh), netMonth(midHigh)]]}
+ note={`산업통상부가 중견기업 1,800곳에 물은 ${midYear}년 신입 초임입니다. 직원 50명이 안 되는 회사도 37% 들어 있습니다.`}
+ />
  </div>
- ))}
- </div>
- </section>
 
  <GuideMidAd />
 
- {/* Negotiation Steps */}
- <section className="mb-12">
- <h2 className="text-xl font-black text-navy mb-6">협상 4단계</h2>
- <div className="space-y-3">
- {NEGOTIATION_TIPS.map((tip, idx) => (
- <div
- key={tip.title}
- className="p-5 bg-white rounded-2xl border border-canvas-200"
- >
- <div className="flex items-start gap-3">
- <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-electric-10 flex items-center justify-center font-black text-electric text-sm">
- {idx + 1}
+ {/* 학력별 첫해 · 20대 후반 */}
+ <div className="mt-10 mb-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+ <EntryTable
+ id="entry-schooling"
+ title="대졸·초대졸·고졸 첫해 연봉"
+ head={["25~29세", "월급 × 12", "세후 월급"]}
+ rows={([["대졸", FIRST_YEAR_PAY_2025.college], ["전문대졸(초대졸)", FIRST_YEAR_PAY_2025.junior], ["고졸", FIRST_YEAR_PAY_2025.high]] as const).map(([schooling, pay]) => [schooling, won(pay), netMonth(pay)])}
+ note="경력이 1년이 안 된 상용직의 2025년 6월 월급입니다(고용노동부). 초과수당은 들어 있고 상여금은 빠져 있습니다."
+ />
+ <EntryTable
+ id="entry-late-twenties"
+ title="20대 후반이 받는 연봉"
+ head={["일터의 직원 수", "대졸", "초대졸", "고졸"]}
+ rows={[0, 3, 5].map((i) => LATE_TWENTIES_PAY_2025[i]).map(([size, ...pays]) => [size, ...pays.map((pay) => <PayWithNet key={pay} manwon={pay} />)])}
+ note="25~29세 상용직의 2025년 평균 연봉과 세후 월급입니다(고용노동부). 신입만이 아니라 경력자도, 상여금과 초과수당도 들어 있습니다."
+ />
  </div>
- <div>
- <p className="font-bold text-navy text-sm mb-2">{tip.title}</p>
- <p className="text-xs text-muted-blue leading-relaxed">{tip.body}</p>
- </div>
- </div>
- </div>
- ))}
- </div>
- </section>
 
  <InArticleAd />
 
  {/* CTAs — mt-8: 위 광고 바깥 여백(24px)과 병합돼 광고 아래 32px(2026-10-05 운영자 승인 #5, 광고 아래만) */}
  <section className="mt-8 mb-12 grid grid-cols-1 md:grid-cols-3 gap-4">
  <Link
- href="/salary-db"
+ href="/new-employee-salary-2026"
  className="block p-6 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors"
  >
  <Building2 className="w-8 h-8 opacity-70 mb-3" />
- <h3 className="text-lg font-black mb-2">회사별 평균 연봉</h3>
- <p className="text-sm opacity-90">동일 직군 회사 비교</p>
+ <h3 className="text-lg font-black mb-2">회사별 신입 초봉</h3>
+ <p className="text-sm opacity-90">대기업과 공공기관 순위</p>
  </Link>
  <Link
- href="/new-employee-salary-2026"
+ href="/guides/career-change-mid-level"
  className="block p-6 bg-white border border-canvas-200 rounded-3xl text-navy hover:border-electric transition-colors"
  >
  <TrendingUp className="w-8 h-8 text-electric mb-3" />
- <h3 className="text-lg font-black mb-2">신입 초봉 순위</h3>
- <p className="text-sm text-muted-blue">회사가 직접 밝힌 금액</p>
+ <h3 className="text-lg font-black mb-2">직급별 연봉</h3>
+ <p className="text-sm text-muted-blue">사원부터 임원까지</p>
  </Link>
  <Link
  href="/"
@@ -189,7 +174,7 @@ export default function NewEmployee2026Page() {
  >
  <Calculator className="w-8 h-8 text-electric mb-3" />
  <h3 className="text-lg font-black mb-2">실수령액 계산</h3>
- <p className="text-sm text-muted-blue">제안 받은 연봉의 세후 월급</p>
+ <p className="text-sm text-muted-blue">제안받은 연봉의 세후 월급</p>
  </Link>
  </section>
 
@@ -218,11 +203,14 @@ export default function NewEmployee2026Page() {
  responsive={{ mobile: "mobile-banner", desktop: "leaderboard" }}
  />
 
- <RelatedCalculators currentPath="/new-employee-2026" />
+ <RelatedCalculators currentPath={PATH} />
 
  <div className="mt-8">
  <HomeTopAd />
  </div>
+
+ {/* 마지막 광고 아래 — 제안 금액 견주기, 협상, 나머지 표와 출처 */}
+ <EntryMore />
 
  <ShareSection heading="도움이 됐다면 공유해 주세요" contentType="page" className="mt-10" />
  </div>

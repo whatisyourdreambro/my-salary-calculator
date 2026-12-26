@@ -145,6 +145,28 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
     expected: (y) => [`<span class="text-electric">${y}</span></h1>`, `${y} 세법 기준 5초 계산`, `열두 달로 나눠 ${y}년 요율로 셈했습니다.`],
   },
   {
+    // 2026-12-26 초봉 통계 쪽 — 금액의 해는 글과 표에 따로 적혀 있고, 제목의 해와 세후 월급만 포인터를 따른다
+    id: "/new-employee-2026 제목·h1·세후 월급의 요율",
+    load: async () => {
+      const page = await import("@/app/new-employee-2026/page");
+      return `${JSON.stringify(page.metadata.title)}${render(page.default)}`;
+    },
+    expected: (y) => [`중소기업·중견기업·대기업 초봉 ${y} — 대졸·초대졸·고졸`, `신입 초봉 평균 <span class="text-electric">${y}</span></h1>`, `세후 월급은 ${y}년 요율, 본인 1명, 비과세 식대 월 20만원으로 셈한 머니샐러리의 계산입니다.`],
+  },
+  {
+    id: "연봉 통계 가이드 세 편의 세후 월급(본문과 광고 아래 보강)",
+    load: async () => {
+      const [{ koGuides }, { guideSupplements }] = await Promise.all([import("@/lib/guidesContent"), import("@/lib/guides/supplements")]);
+      return ["big-corp-vs-mid-2026", "career-change-mid-level", "industry-best-jobs-2026"]
+        .map((slug) => `[${slug}]${koGuides.find((g) => g.slug === slug)!.content}[${slug} 보강]${guideSupplements[slug]}`)
+        .join("");
+    },
+    expected: (y) => [
+      `표의 세후는 모두 월급이고, ${y}년 요율, 본인 1명, 비과세 식대 월 20만원으로 셈했습니다.`,
+      `세후 월급은 ${y}년 요율, 본인 1명, 비과세 식대 월 20만원으로 셈한 머니샐러리의 계산입니다.`,
+    ],
+  },
+  {
     id: "/tools/finance/bonus 배지",
     load: async () => render((await import("@/app/tools/finance/bonus/page")).default),
     expected: (y) => [` ${y} 기준 · 성과급 연간 간이 추정`],

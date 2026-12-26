@@ -49,7 +49,8 @@ const seasonPages: SearchEntry[] = [
  { title: "2026 종합소득세 신고 가이드", href: "/year-end-tax-2026", category: "시즌", description: "5월 프리랜서·N잡러" },
  { title: "2026 건강보험료 정산", href: "/health-insurance-2026", category: "시즌", description: "4월 정산·분납·환급" },
  { title: "2026 연말정산 + 성과급", href: "/year-end-tax-settlement-2026", category: "시즌", description: "12월 근로자 절세" },
- { title: "2026 신입 연봉 협상", href: "/new-employee-2026", category: "시즌", description: "3월 첫 협상" },
+ // 2026-12-26 — 협상 안내에서 초봉 통계 쪽으로 바뀜
+ { title: "신입 초봉 평균 — 대졸·초대졸·고졸", href: "/new-employee-2026", category: "연봉", description: "중소·중견·대기업 초봉과 세후 월급", keywords: "중소기업 초봉|중견기업 초봉|대기업 초봉|대졸 초봉|대졸 신입 초봉|초대졸 초봉|전문대졸 초봉|고졸 초봉|중소기업 신입 연봉|중견기업 신입 연봉|대기업 신입 연봉" },
  { title: "연말정산 체크리스트", href: "/year-end-tax-checklist", category: "시즌", description: "회사 제출 전 40+ 항목" },
  { title: "2026 세율표", href: "/tax-rates-2026", category: "시즌", description: "소득세 구간" },
  { title: "2026 4대보험 요율", href: "/social-insurance-rates-2026", category: "시즌" },
@@ -244,11 +245,17 @@ const calculatorEntries: SearchEntry[] = allCalculators.map((c) => ({
  description: c.description,
 }));
 
+/** 제목에 다 담지 못한 검색어 — 회사 크기별·직급별 연봉 글(2026-12-26) */
+const GUIDE_KEYWORDS: Readonly<Record<string, string>> = {
+ "big-corp-vs-mid-2026": "중소기업 연봉|중견기업 연봉|중소기업 평균 연봉|중견기업 평균 연봉|대기업 평균 연봉|연차별 연봉|중소기업 3년차 연봉|중소기업 5년차 연봉|중소기업 10년차 연봉",
+ "career-change-mid-level": ["중소기업", "중견기업", "대기업"].flatMap((size) => ["대리", "과장", "차장", "부장", "임원"].map((grade) => `${size} ${grade} 연봉`)).join("|"),
+};
 const guideEntries: SearchEntry[] = koGuideCards.map((g) => ({
  title: g.title,
  href: `/guides/${g.slug}`,
  category: "가이드" as const,
  description: g.description,
+ ...(GUIDE_KEYWORDS[g.slug] ? { keywords: GUIDE_KEYWORDS[g.slug] } : {}),
 }));
 
 const glossaryEntries: SearchEntry[] = glossaryData.map((g) => ({

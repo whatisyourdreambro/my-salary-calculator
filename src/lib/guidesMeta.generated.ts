@@ -1054,8 +1054,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "career-change-mid-level",
-  "title": "5~10년차 경력자 이직: 시니어 점프와 임원급 진입의 갈림길",
-  "description": "5년차 시니어 점프 시점, 8년차 리더십 검증, 10년차 임원급 진입. 직급별 협상 포인트.",
+  "title": "직급별 연봉 2026 — 사원, 대리·과장·차장·부장, 임원",
+  "description": "사무직 사원급 4,135만·대리 5,404만·과장 7,546만·부장 9,255만원(2024년 추정).",
   "category": "커리어",
   "tags": [
    "경력 이직",
@@ -1067,7 +1067,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2810
+  "contentChars": 5038
  },
  {
   "slug": "isa-vs-pension-savings",
@@ -1193,8 +1193,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "big-corp-vs-mid-2026",
-  "title": "대기업 vs 중견기업 vs 스타트업: 30대 직장인 선택 가이드",
-  "description": "대기업 안정성, 중견기업 직급 점프, 스타트업 옵션 잭팟 - 3가지 회사 유형의 차이와 본인 적합성 분석.",
+  "title": "대기업·중견기업·중소기업 평균 연봉 2026: 나이·경력별",
+  "description": "2024년 말 월평균은 대기업 613만원, 중소기업 307만원. 중견기업 연봉은 5,135만원(잡코리아).",
   "category": "커리어",
   "tags": [
    "대기업",
@@ -1206,7 +1206,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-22",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2517
+  "contentChars": 5111
  },
  {
   "slug": "foreign-company-korea-2026",
@@ -1245,8 +1245,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "industry-best-jobs-2026",
-  "title": "2026 직군별 연봉 순위: AI·반도체·바이오 vs 전통 산업",
-  "description": "AI 엔지니어 1.5억 vs 사무직 5,000만 - 2026년 가장 연봉 높은 직군 TOP 10과 진입 경로.",
+  "title": "생산직·사무직 연봉 평균 2026 — 고졸 생산직, 경력별",
+  "description": "2025년 평균 연봉은 사무직 5,930만원, 생산직 5,058만원(고졸 4,888만원)입니다.",
   "category": "커리어",
   "tags": [
    "연봉 순위",
@@ -1258,7 +1258,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-08",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3152
+  "contentChars": 6391
  },
  {
   "slug": "first-home-2026-strategy",
@@ -2100,7 +2100,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4822
+  "contentChars": 4820
  },
  {
   "slug": "chip-rsu-stock-tax-2026",

@@ -1,5 +1,5 @@
 // R5 AFTERADS (2026-11-18, RL-52 재착지 — 10월 03c4cf6e0 MI-15) — 주제 허브 3곳의 '새로 추가된 계산기·안내' 블록.
-// - /hub/tax-saving(6)·career(5)·insurance(3) 에만, 마지막 광고(MultiplexAd)·공유 뒤, TopicNextSteps 앞.
+// - /hub/tax-saving(6)·career(8, 2026-12-26 연봉 통계 가이드 세 편을 앞에 더함)·insurance(3) 에만, 마지막 광고(MultiplexAd)·공유 뒤, TopicNextSteps 앞.
 // - 목적지는 실재 라우트·URL 원장 사이트맵, 같은 허브의 섹션 링크·TopicNextSteps 상자와 겹치지 않는다(10월 real-estate 항목은 뺐다).
 import fs from "node:fs";
 import path from "node:path";
@@ -36,7 +36,7 @@ import { TOPIC_NEXT_STEPS } from "@/lib/topicNextSteps";
 const ROOT = process.cwd();
 const EXPECTED: Record<string, string[]> = {
   "tax-saving": ["/guides/hometax-year-end-preview-2026", "/calc/dual-income-year-end", "/calc/dependent-check", "/calc/child-deduction", "/donation-tax-credit-2026", "/calc/smb-income-tax-break"],
-  career: ["/calc/civil-servant-net-pay", "/calc/ordinary-wage", "/calc/annual-leave-days", "/calc/offer-compare", "/calc/voluntary-retirement"],
+  career: ["/guides/big-corp-vs-mid-2026", "/guides/career-change-mid-level", "/guides/industry-best-jobs-2026", "/calc/civil-servant-net-pay", "/calc/ordinary-wage", "/calc/annual-leave-days", "/calc/offer-compare", "/calc/voluntary-retirement"],
   insurance: ["/social-insurance-rates-2027", "/calc/pension-hike-2027", "/health-insurance-dependent"],
 };
 
@@ -47,7 +47,7 @@ async function renderHub(id: string): Promise<string> {
 }
 
 describe("주제 허브 새로 추가된 계산기·안내 (RL-52 MI-15)", () => {
-  it("대상 3곳에 6·5·3개, 나머지 허브에는 없다", () => {
+  it("대상 3곳에 6·8·3개, 나머지 허브에는 없다", () => {
     for (const h of hubs) {
       expect((h.afterAdsLinks ?? []).map((l) => l.href), h.id).toEqual(EXPECTED[h.id] ?? []);
     }
