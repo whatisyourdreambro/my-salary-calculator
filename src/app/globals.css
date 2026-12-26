@@ -587,7 +587,7 @@ footer .ms-logo-bar { animation: none; }
 /* While a slider is held the drums keep up with the finger, so the answer can be read. */
 :has(> .ms-slide > input:active) .ms-reels > i::before, [data-ms-live]:has(.ms-slide > input:active) .ms-reels > i::before { transition-duration: 160ms; }
 /* What is off the screen changes without moving (src/hooks/useRest.ts), so never more than a handful of things run at once. */
-[data-rest] :is(.ms-reels > i, .ms-slide-line > i, .ms-slide-run, .ms-ring > circle, .ms-split > span, .ms-fill), [data-rest] .ms-reels > i::before { transition: none; animation: none; }
+[data-rest] :is(.ms-reels > i, .ms-slide-line > i, .ms-slide-run, .ms-slide-run > b, .ms-ring > circle, .ms-split > span, .ms-fill), [data-rest] .ms-reels > i::before { transition: none; animation: none; }
 /* A slider for money (src/components/pay/MoneySlider.tsx). The native range on top paints nothing: it gives keyboard, screen readers
    and vertical scrolling. Line, knob and bubble are drawn behind it and glide when a button or the keyboard changes the value. */
 .ms-slide { --w: 2.5rem; --y: 0.9375rem; position: relative; height: 2.75rem; overflow-x: clip; }

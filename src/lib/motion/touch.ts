@@ -14,11 +14,9 @@ export function press(target: Element) {
 /** 단추(+100만·예시 금액)가 입력 칸의 값을 바꾸면 그 칸이 살짝 튄다 — 어디가 바뀌었는지 보인다 */
 export function answer(target: Element) {
   if (!target.closest("button")) return;
-  // 막대(range)는 제 손잡이가 미끄러지므로 뺀다
-  const fields = () => document.querySelectorAll<HTMLInputElement>("input:not([type=range])");
-  const before = Array.from(fields(), (el) => el.value);
+  const before = Array.from(document.querySelectorAll("input"), (el) => el.value);
   requestAnimationFrame(() => {
-    fields().forEach((el, i) => {
+    document.querySelectorAll("input").forEach((el, i) => {
       if (before[i] && el.value !== before[i]) move(el, { scale: ["0.97", "none"] }, MS.press, { easing: SPRING });
     });
   });
