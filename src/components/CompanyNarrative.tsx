@@ -218,7 +218,7 @@ export default function CompanyNarrative({ company }: Props) {
           <strong>{formatSalaryKorean(officialEntry ?? entryTotal)}</strong>, 주니어(사원·대리,
           3~5년차)는 <strong>{formatSalaryKorean(juniorTotal)}</strong>, 시니어(과장·차장,
           6~10년차)는 <strong>{formatSalaryKorean(seniorTotal)}</strong>,
-          리드(차장·부장, 11~15년차)는 <strong>{formatSalaryKorean(leadTotal)}</strong>,
+          리드(차장·부장, 11~15년차)는 <strong>{formatSalaryKorean(leadTotal)}</strong>,{" "}
           {company.salary.executive.filedPeople ? (
             <>임원은 <strong>{formatSalaryKorean(executiveTotal)}</strong> 수준입니다.</>
           ) : (
