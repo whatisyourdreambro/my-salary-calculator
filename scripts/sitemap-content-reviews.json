@@ -1092,8 +1092,8 @@
     },
     "/global": {
       "contentDate": "2026-12-26",
-      "reviewedAtCommit": "482dcb3dd572cec47ab8274747c12029884452c7",
-      "reason": "First ledger entry 2026-11-14 for the n1 publish branch claude/next-1117 (package META, lens-meta-F10): a new explainer section (what the page calculates and on which basis) is rendered by page.tsx, below the last ad slot; nothing above an ad changes and the page has no revision date field, so the sitemap day is the edit day 2026-11-13. The explainer text module and section component are dependencies. Rehashed 2026-11-15 for the 11/20 publish branch claude/next-1120 (TOOLSA N2-app-tools-fun-06: the dependency src/lib/toolExplainers.ts gains the /tools/real-estate/gift-tax entry only; this page text is unchanged.) The 2026-11-13 date is retained. Rehashed 2026-11-18 in the R4 integration of claude/next-1127: the shared src/lib/toolExplainers.ts gained the /tools/finance/severance entry (CALCMISC 01a65d606); this page's explainer text is unchanged, so the content date is retained. Full review 2026-12-25 (e405cb403, release of 2026-12-26): source files or shared dependencies changed, but the page's own rendered text did not (compared with the published version 6121c9485), so the content date is retained. Review 2026-12-26 (482dcb3dd): the page was rewritten from a four-country net pay tool into the ranking of average pay by country (OECD 2025, 33 countries), official averages and medians of 20 countries, minimum wages in force on 1 January 2027 and net pay under the 2026 rules of the USA, Japan and Singapore. Sources stand next to every number in src/data/countryPay.ts. The date moves to 2026-12-26.",
+      "reviewedAtCommit": "d8524de02f207cd096340add1b61f74da135d487",
+      "reason": "First ledger entry 2026-11-14 for the n1 publish branch claude/next-1117 (package META, lens-meta-F10): a new explainer section (what the page calculates and on which basis) is rendered by page.tsx, below the last ad slot; nothing above an ad changes and the page has no revision date field, so the sitemap day is the edit day 2026-11-13. The explainer text module and section component are dependencies. Rehashed 2026-11-15 for the 11/20 publish branch claude/next-1120 (TOOLSA N2-app-tools-fun-06: the dependency src/lib/toolExplainers.ts gains the /tools/real-estate/gift-tax entry only; this page text is unchanged.) The 2026-11-13 date is retained. Rehashed 2026-11-18 in the R4 integration of claude/next-1127: the shared src/lib/toolExplainers.ts gained the /tools/finance/severance entry (CALCMISC 01a65d606); this page's explainer text is unchanged, so the content date is retained. Full review 2026-12-25 (e405cb403, release of 2026-12-26): source files or shared dependencies changed, but the page's own rendered text did not (compared with the published version 6121c9485), so the content date is retained. Review 2026-12-26 (d8524de02): the page was rewritten from a four-country net pay tool into the ranking of average pay by country (OECD 2025, 33 countries), official averages and medians of 20 countries, minimum wages in force on 1 January 2027 and net pay under the 2026 rules of the USA, Japan and Singapore. Sources stand next to every number in src/data/countryPay.ts. The date moves to 2026-12-26.",
       "dependencies": [
         "src/data/countryPay.ts",
         "src/lib/global/countryPayView.ts",
@@ -1110,7 +1110,7 @@
         "src/lib/global/localAmount.ts",
         "src/lib/global/taxEngine.ts"
       ],
-      "sha256": "1431e232ca20b444e34d63050d0c2552c04e709a3d02e891511bf1686420fc66"
+      "sha256": "798ff757c7771b9eddae2580265712f0010c83783ce1910f7e848d7a58e1d516"
     },
     "/mbti-salary": {
       "contentDate": "2026-12-25",
