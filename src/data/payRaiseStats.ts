@@ -40,6 +40,10 @@ export const PAY_RAISE_SOURCES = {
     label: "국가데이터처 2024년 임금근로일자리 소득(2026년 2월 23일 발표)",
     url: "https://mods.go.kr/board.es?act=view&bid=11113&list_no=443648&mid=a10301030500",
   },
+  nts: {
+    label: "국세청 국세통계 4.2.12(2025년 귀속, 2026년 12월 23일 공개)",
+    url: "https://tasis.nts.go.kr",
+  },
   cpi2025: {
     label: "국가데이터처 2025년 연간 소비자물가",
     url: "https://mods.go.kr/board.es?mid=a10301010000&bid=213&act=view&list_no=442792",
@@ -134,6 +138,9 @@ export const JOB_PAY_2024_12 = {
   large: { monthManwon: 613, changePercent: 3.3 },
   smallMid: { monthManwon: 307, changePercent: 3.0 },
 } as const;
+
+/** 국세청에 연말정산을 한 사람의 1인당 평균 총급여(만원) — 몇 달만 일한 사람의 금액도 그대로 들어 있어 인상률로 앞세우지 않고 둘째 줄에만 쓴다 */
+export const NTS_AVERAGE_PAY = { y2024: 4475, y2025: 4634, changePercent: 3.6 } as const;
 
 /** 노사가 정한 인상률(협약임금, 임금총액 기준 최종치, %) — 상용근로자 100명 이상 사업체 */
 export const AGREED_RISE_BY_YEAR: readonly (readonly [number, number])[] = [

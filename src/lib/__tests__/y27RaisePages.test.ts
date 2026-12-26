@@ -84,6 +84,7 @@ describe("1) 자료 — 비율이 금액·사람 수와 맞는다", () => {
   it("2027년 최저임금 인상률이 정본 상수와 맞고, 계산기 안내 글의 평균이 자료와 같다", () => {
     expect(grow(MINIMUM_WAGE_2027.hourly, MINIMUM_WAGE_2026.hourly)).toBe(S.FIXED_2027.minimumWage);
     expect(RECENT_AVERAGE).toEqual({ total: S.PAY_GROWTH[0].totalYtd, base: S.PAY_GROWTH[0].baseYtd });
+    expect(grow(S.NTS_AVERAGE_PAY.y2025, S.NTS_AVERAGE_PAY.y2024)).toBe(S.NTS_AVERAGE_PAY.changePercent);
   });
   it("임금협약 회사는 모두 회사 연봉 쪽이 있고, 비율마다 기준과 출처가 있다", () => {
     const ids = new Set(companyRepository.getAll().map((c) => c.id));
@@ -130,6 +131,9 @@ describe("2) /salary-raise-2026", () => {
     expect(pageText).toContain("2027년 평균 연봉 인상률은 아직 없습니다");
     expect(pageText).toContain("6.5%에는 반도체 회사의 성과급이 들어 있어서, 기본급이 그만큼 오른다는 뜻이 아닙니다");
     expect(pageText).toContain("기관이 쓸 수 있는 인건비의 한도이고 한 사람의 인상률이 아님");
+    // 국세청 평균은 까닭과 함께 마지막 광고 아래에만 쓴다
+    expect(plain(header)).not.toContain("국세청");
+    expect(plain(tail)).toContain("2024년 4,475만원에서 2025년 4,634만원으로 3.6% 늘었습니다. 몇 달만 일한 사람의 금액도 그대로 들어 있어");
     // 300명 미만을 중소기업이라고 바꿔 부르지 않는다
     expect(pageText).toContain("회사를 매출액으로 나눈 중소기업 일자리");
     expect(pageText).not.toMatch(/중소기업\(300명 미만\)|300명 미만 중소기업/);

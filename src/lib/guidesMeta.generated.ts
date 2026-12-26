@@ -37,7 +37,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 98500,
   "lang": "ko",
-  "contentChars": 4307
+  "contentChars": 4397
  },
  {
   "slug": "nekarakubae-salary-truth",
@@ -2178,7 +2178,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4531
+  "contentChars": 4673
  },
  {
   "slug": "newlywed-tax-benefits-2026",

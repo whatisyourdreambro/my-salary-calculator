@@ -16,6 +16,7 @@ import {
   FIXED_2027,
   FORECAST_2027,
   JOB_PAY_2024_12,
+  NTS_AVERAGE_PAY,
   PAY_GROWTH,
   PAY_GROWTH_BY_HEADCOUNT_2025,
   PAY_GROWTH_BY_INDUSTRY_2025,
@@ -312,6 +313,12 @@ export default function RaiseTables() {
           <li>
             평균이 변한 것이라 한 사람의 연봉 인상률과 다릅니다. 새로 들어오고 그만둔 사람, 성과급을 준 달이 함께
             움직입니다. 2026년부터 사회보장보험·연금업이 조사에서 빠져 그 변화도 섞여 있습니다.
+          </li>
+          <li>
+            국세청에 연말정산을 한 사람의 평균 총급여(비과세를 뺀 한 해 급여)는 2024년{" "}
+            {NTS_AVERAGE_PAY.y2024.toLocaleString("ko-KR")}만원에서 2025년 {NTS_AVERAGE_PAY.y2025.toLocaleString("ko-KR")}만원으로{" "}
+            {pct(NTS_AVERAGE_PAY.changePercent)} 늘었습니다. 몇 달만 일한 사람의 금액도 그대로 들어 있어, 국세청은 이 값을
+            급여 수준을 재는 지표로 쓰기 어렵다고 적었습니다.
           </li>
           <li>
             물가는 2025년에 {pct(CPI.y2025)}, 2026년 1~9월에 {pct(CPI.janSep2026)} 올랐습니다. 2026년 1~9월에 기본급은{" "}

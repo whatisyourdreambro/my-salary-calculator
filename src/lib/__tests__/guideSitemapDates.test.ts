@@ -295,7 +295,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "sexual-harassment-protection-2026": ["ca30b029cf779ad3", "2026-12-25"],
   "tax-free-meal-commute-2026": ["95bd41cd78a5e065", "2026-12-25"],
   "voluntary-vs-recommended-resignation-2026": ["f8ca401d3674744d", "2026-12-25"],
-  "work-contract-check-7-2026": ["4b5e7202dd80607f", "2026-12-26"],
+  "work-contract-check-7-2026": ["b9fe9663c62cd19b", "2026-12-26"],
   "carryover-loss-15year-2026": ["81f6e5a6422a2497", "2026-12-25"],
   "consumption-tax-simple-vs-general-2026": ["b92aa0c0c4072f0c", "2026-12-25"],
   "digital-nomad-visa-korea-2026": ["602f7c6730fe8b15", "2026-12-25"],
