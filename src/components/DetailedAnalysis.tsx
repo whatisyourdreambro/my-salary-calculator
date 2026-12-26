@@ -195,7 +195,7 @@ export default function DetailedAnalysis({
  {deductionDetails.map((item, index) => (
  <div
  key={item.name}
- className="flex justify-between items-center gap-2 p-3 bg-canvas rounded-lg"
+ className="flex justify-between items-center p-3 bg-canvas rounded-lg"
  >
  <div className="flex min-w-0 items-center">
  <span

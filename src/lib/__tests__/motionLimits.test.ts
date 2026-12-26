@@ -174,13 +174,11 @@ describe("코드의 한계", () => {
       }
       expect(source, file).not.toMatch(/\b(?:width|height|top|left|margin\w*|padding\w*|fontSize): \[/);
       expect(source, file).not.toMatch(/iterations|Infinity/);
-      // 끝 모습을 붙들어 두는 것은 닫히는 칸뿐이고, 그것은 닫는 순간 지운다
-      if (!file.endsWith("fold.ts")) expect(source, file).not.toMatch(/fill: "(?:both|forwards)"/);
+      // 끝난 뒤 모습을 붙들어 두지 않는다
+      expect(source, file).not.toMatch(/fill: "(?:both|forwards)"/);
     }
-    // 접힌 칸은 움직일 속성을 이름으로 넘긴다
-    const fold = read("src/lib/motion/fold.ts");
-    expect([...fold.matchAll(/\bgo\(el, "(\w+)"/g)].map((m) => m[1])).toEqual(["clipPath", "translate", "opacity"]);
-    expect(fold).toContain("animations.forEach((animation) => animation.cancel());");
+    // 접힌 칸은 브라우저가 여닫는다 — 열린 상태가 움직임을 기다리지 않는다
+    expect(read("src/lib/motion/fold.ts")).not.toMatch(/preventDefault|\.open = /);
   });
 
   it("DOM 과 클래스를 바꾸지 않는다 — body 끝에 붙였다 지우는 진행 줄과 불꽃만 예외", () => {

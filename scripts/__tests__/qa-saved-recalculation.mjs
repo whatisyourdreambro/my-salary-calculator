@@ -125,8 +125,10 @@ async function applyAndCalculate(page, confirmation) {
   const result = page.locator('[data-salary-result-summary]');
   await result.waitFor();
   await page.waitForFunction(() => document.activeElement?.matches('[data-salary-result-summary]'));
-  const monthlyNet = Number((await result.innerText()).replaceAll(',', ''));
+  // 화면의 금액은 0.5초 동안 굴러 마지막 값에 선다. 낭독되는 이름은 처음부터 마지막 값이다 — 둘이 같아지는지까지 본다
+  const monthlyNet = Number((await result.getAttribute('aria-label')).replace(/\D/g, ''));
   assert(Number.isFinite(monthlyNet) && monthlyNet > 0);
+  await page.waitForFunction(net => Number(document.querySelector('[data-salary-result-summary]').innerText.replace(/\D/g, '')) === net, monthlyNet);
   assert.notEqual(monthlyNet, legacy.salary.monthlyNet, 'the visible result is a fresh calculation');
   await unchanged(page);
   return monthlyNet;
