@@ -358,7 +358,7 @@ export const krCompanies_Batch7: CompanyProfile[] = [
       lead: { base: 105000000, incentive: { target: 15, max: 35, avgAmount: 22000000 } },
       executive: { base: 185000000, incentive: { target: 25, max: 55, avgAmount: 55000000 } },
     },
-    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 75 }, remoteWork: { policy: "office", description: "강촌·서울 사옥 근무, 일부 유연근무 운영" } },
+    workLife: { weeklyHours: { contract: 40, real: 44 }, vacation: { days: 20, usageRate: 75 }, remoteWork: { policy: "office", description: "강촌·서울 사옥 근무" } }, // 유연근무제 미활용(2026 반기보고서, 2024~2026년)
     benefits: [
       { category: "lifestyle", title: "강촌캠퍼스 인프라", description: "자연 친화적 강촌 사옥 및 복지 시설", value: 2000000 },
       { category: "growth", title: "ERP·클라우드 전문성", description: "기업용 SW·클라우드 직무 역량 성장", value: 3000000 },

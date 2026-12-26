@@ -10,6 +10,7 @@
 // companyMetaDescription.test.ts 가 전 회사 <title> 을 고정 스냅샷과 대조한다.
 // 운영자 승인 예외(2026-11-01 승인 목록 8번, B34): titleName·titleFigures(kotra)와 nameChange 의
 // 현재 상장명·변경일(lig-nex1)만 제목·description 을 바꾼다 — 해당 회사에만 키가 생겨 다른 회사 입력은 그대로.
+// 제목에 '성과급'이 들어가는 회사(2026-12-27)는 src/config/companyBonusTitles.ts 한 목록이고 seo.ts 가 만든다 — 여기 입력은 그대로다.
 // searchAliases(검색 전용 별칭, NAVER-05)는 keywords 꼬리에만 쓰인다 — 제목·description 과 무관(companySearchAliases.test).
 
 import type { Metadata } from "next";
@@ -18,6 +19,7 @@ import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import { companyMetaDisclosedFigure } from "@/lib/companyMetaDisclosed";
 import { buildCompanyMetadata } from "@/lib/seo";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
+import { getCompanyPayBelowNotes } from "@/data/companyPay/below";
 import { getOfficialEntryPay } from "@/data/publicEntryPay";
 import { getPublicPay } from "@/data/publicPay";
 import { getWelfareByCompany } from "@/lib/salary-data/welfare";
@@ -38,6 +40,7 @@ export function companyMetadataInput(company: CompanyProfile): CompanyMetadataIn
   const officialEntry = getPublicPay(company.id) ? getOfficialEntryPay(company) : null;
   const welfare = getWelfareByCompany(company.id);
   const [women, men] = [welfare?.rateWomen?.[0], welfare?.rateMen?.[0]];
+  const bonusLine = COMPANY_BONUS_LINES[company.id]?.meta ?? getCompanyPayBelowNotes(company.id)?.meta;
 
   return {
     id: company.id,
@@ -58,7 +61,7 @@ export function companyMetadataInput(company: CompanyProfile): CompanyMetadataIn
     // 육아휴직 사용률을 공시 서식의 방법(태어난 지 1년 안)으로 적은 회사만(2026-12-25) — 다른 방법이면 숫자만으로는 오해를 준다. 제목과 무관하고 description 꼬리에만 쓴다
     ...(welfare?.basis === "year" && women != null && men != null ? { leaveRates: { women, men } } : {}),
     // 마지막으로 준 성과급 한 줄(2026-12-26) — 확인한 회사만. description 의 끝 문장에만 쓴다
-    ...(COMPANY_BONUS_LINES[company.id] ? { bonusLine: COMPANY_BONUS_LINES[company.id].meta } : {}),
+    ...(bonusLine ? { bonusLine } : {}),
     // 제목 승인 예외(B34 CTR-6) — 회사 데이터에 적힌 회사만 키가 생긴다
     ...(company.titleName ? { titleName: company.titleName } : {}),
     ...(company.titleFigures === false ? { titleFigures: false } : {}),

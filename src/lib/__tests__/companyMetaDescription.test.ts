@@ -39,8 +39,10 @@ import {
 import { DART_INJECTED_SOURCE_TAIL, displayedDisclosedSource } from "@/lib/companyMetaGate";
 import { buildCompanySalaryFaq } from "@/lib/companySalaryBasis";
 import { companyPageModified } from "@/lib/pageModified";
-import { COMPANY_FAQ_REVIEW_DATE, COMPANY_META_DISCLOSED_DATE } from "@/config/siteDates";
+import { COMPANY_FAQ_REVIEW_DATE, COMPANY_META_DISCLOSED_DATE, COMPANY_PAY_FACTS_DATE } from "@/config/siteDates";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
+import { companyPayBelowNotes } from "@/data/companyPay/below";
+import { COMPANY_BONUS_TITLE_IDS, COMPANY_BONUS_TITLES_APPROVED } from "@/config/companyBonusTitles";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import CompanyDisclosedSalary, { disclosedSourceLabel } from "@/components/CompanyDisclosedSalary";
 import { GET as rssCompaniesGET } from "@/app/rss-companies.xml/route";
@@ -204,10 +206,37 @@ const PUBLIC_PAY_TITLES: Readonly<Record<string, string>> = {
   kdb: "한국산업은행 연봉 2026 — 신입 5,483만원~시니어 8,550만원 직급별 연봉표 | 머니샐러리",
   kspo: "국민체육진흥공단 연봉 2026 — 신입 4,533만원~시니어 6,000만원 직급별 연봉표 | 머니샐러리",
 };
+/** '{회사} 성과급'을 많이 찾고 쪽에 그 사실이 있는 회사 — '연봉 2026' 자리만 '연봉·성과급 2026'으로 바뀌었다(2026-12-27, src/config/companyBonusTitles.ts).
+ *  금액은 위 목록과 같고, 사이트 이름까지 60자를 넘으면 끝의 '직급별 연봉표'가 '연봉표'다. 규칙은 y27CompanyBonusTitles.test.ts. */
+const BONUS_TITLES: Readonly<Record<string, string>> = !COMPANY_BONUS_TITLES_APPROVED ? {} /* 운영자 허락 전 */ : {
+  "hyundai-steel": "현대제철 연봉·성과급 2026 — 신입 6,800만원~시니어 1억 1,600만원 직급별 연봉표 | 머니샐러리",
+  "hanwha-ocean": "한화오션 연봉·성과급 2026 — 신입 5,500만원~시니어 9,700만원 직급별 연봉표 | 머니샐러리",
+  korail: "한국철도공사 연봉·성과급 2026 — 신입 3,917만원~시니어 5,900만원 직급별 연봉표 | 머니샐러리",
+  "samsung-electro-mechanics": "삼성전기 연봉·성과급 2026 — 신입 6,400만원~시니어 1억 450만원 직급별 연봉표 | 머니샐러리",
+  "samsung-cnt": "삼성물산 연봉·성과급 2026 — 신입 7,100만원~시니어 1억 2,200만원 직급별 연봉표 | 머니샐러리",
+  "lg-innotek": "LG이노텍 연봉·성과급 2026 — 신입 7,000만원~시니어 1억 2,100만원 연봉표 | 머니샐러리",
+  kt: "KT 연봉·성과급 2026 — 신입 7,000만원~시니어 1억 500만원 직급별 연봉표 | 머니샐러리",
+  lgelectronics: "LG전자 연봉·성과급 2026 — 신입 6,200만원~시니어 1억 300만원 직급별 연봉표 | 머니샐러리",
+  kakao: "카카오 연봉·성과급 2026 — 신입 6,300만원~시니어 1억 800만원 직급별 연봉표 | 머니샐러리",
+  posco: "포스코홀딩스 연봉·성과급 2026 — 신입 7,200만원~시니어 1억 2,500만원 연봉표 | 머니샐러리",
+  nexon: "넥슨 연봉·성과급 2026 — 신입 7,200만원~시니어 1억 2,800만원 직급별 연봉표 | 머니샐러리",
+  "samsung-sds": "삼성SDS 연봉·성과급 2026 — 신입 6,300만원~시니어 1억 1,300만원 연봉표 | 머니샐러리",
+  "korean-air": "대한항공 연봉·성과급 2026 — 신입 6,500만원~시니어 1억 1,500만원 직급별 연봉표 | 머니샐러리",
+  "hyundai-marine": "현대해상 연봉·성과급 2026 — 신입 5,800만원~시니어 9,900만원 직급별 연봉표 | 머니샐러리",
+  "hanwha-systems": "한화시스템 연봉·성과급 2026 — 신입 7,100만원~시니어 1억 1,800만원 연봉표 | 머니샐러리",
+  semes: "세메스 연봉·성과급 2026 — 신입 8,000만원~시니어 1억 3,700만원 직급별 연봉표 | 머니샐러리",
+  "samsung-heavy": "삼성중공업 연봉·성과급 2026 — 신입 6,800만원~시니어 1억 750만원 직급별 연봉표 | 머니샐러리",
+  hmm: "HMM 연봉·성과급 2026 — 신입 7,000만원~시니어 1억 2,000만원 직급별 연봉표 | 머니샐러리",
+  "hanwha-solutions": "한화솔루션 연봉·성과급 2026 — 신입 6,800만원~시니어 1억 1,800만원 연봉표 | 머니샐러리",
+  "korea-zinc": "고려아연 연봉·성과급 2026 — 신입 7,200만원~시니어 1억 2,500만원 직급별 연봉표 | 머니샐러리",
+  lh: "한국토지주택공사 연봉·성과급 2026 — 신입 4,118만원~시니어 6,500만원 연봉표 | 머니샐러리",
+  "lg-cns": "LG CNS 연봉·성과급 2026 — 신입 5,750만원~시니어 9,500만원 직급별 연봉표 | 머니샐러리",
+  "db-hitek": "DB하이텍 연봉·성과급 2026 — 신입 5,100만원~시니어 8,800만원 직급별 연봉표 | 머니샐러리",
+};
 /** 제목 금액은 그대로이고 설명 속 금액만 바로잡은 회사(2026-12-25) — 은행 다섯 곳은 책임급(은행연합회 직급별 공시), 산업은행·국민건강보험공단은 신입(알리오 공시 초임) */
 // 삼성 네 곳은 금액은 그대로이고 데이터 날짜(설명 꼬리 '2026년 12월 업데이트')만 달라졌다 — y27Top1SamsungFacts.test.ts
 const PAY_TABLE_DESCRIPTION_ONLY: ReadonlySet<string> = new Set(["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank", "samsung-cnt", "samsung-display", "samsung-engineering", "samsung-life", "naver", "kakao"]);
-const expectedTitle = (id: string) => APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? PUBLIC_PAY_TITLES[id] ?? snapshot[id];
+const expectedTitle = (id: string) => BONUS_TITLES[id] ?? APPROVED_TITLE_CHANGES[id] ?? PAY_TABLE_CORRECTED_TITLES[id] ?? PUBLIC_PAY_TITLES[id] ?? snapshot[id];
 /** 상호 변경 회사의 적용 후 description 머리 문장 — seo.ts buildCompanyMetadata 와 같은 규칙(B34). 그 밖의 회사는 빈 문자열 */
 const nameChangeLead = (c: CompanyProfile) =>
   c.nameChange ? `${c.nameChange.changedAt} ${c.name.ko}에서 상호 변경. ` : "";
@@ -298,8 +327,14 @@ describe("회사 <title> 불변 — 전 회사 고정 스냅샷", () => {
       expect(companyPageTitleAndDescription(c).title, c.id).toBe(expectedTitle(c.id));
       if (title !== snapshot[c.id]) changed.push(c.id);
     }
-    // 고정본과 다른 회사 = 위 세 목록 그대로 — 다른 회사 제목은 한 글자도 바뀌지 않았다
-    expect(changed.sort()).toEqual([...Object.keys(APPROVED_TITLE_CHANGES), ...Object.keys(PAY_TABLE_CORRECTED_TITLES), ...Object.keys(PUBLIC_PAY_TITLES)].sort());
+    // 고정본과 다른 회사 = 위 네 목록 그대로 — 다른 회사 제목은 한 글자도 바뀌지 않았다
+    expect(changed.sort()).toEqual([...new Set([...Object.keys(APPROVED_TITLE_CHANGES), ...Object.keys(PAY_TABLE_CORRECTED_TITLES), ...Object.keys(PUBLIC_PAY_TITLES), ...Object.keys(BONUS_TITLES)])].sort());
+    expect(Object.keys(BONUS_TITLES).sort()).toEqual([...COMPANY_BONUS_TITLE_IDS].sort());
+    // 성과급이 든 제목은 금액을 그대로 둔다 — 종전 제목에서 두 낱말만 다르다
+    for (const [id, bonusTitle] of Object.entries(BONUS_TITLES)) {
+      const before = PAY_TABLE_CORRECTED_TITLES[id] ?? PUBLIC_PAY_TITLES[id] ?? snapshot[id];
+      expect(bonusTitle.replace("·성과급", "").replace("만원 연봉표", "만원 직급별 연봉표"), id).toBe(before);
+    }
     expect(Object.keys(PUBLIC_PAY_TITLES).sort()).toEqual([...PUBLIC_PAY_IDS].sort());
   });
 });
@@ -382,8 +417,8 @@ describe("적용 후 description — 150자·A7'·COMP-06·NV-8", () => {
       expect(description.length, `${c.id}: ${description}`).toBeLessThanOrEqual(
         COMPANY_DESCRIPTION_MAX_CHARS
       );
-      // 성과급을 확인한 회사는 '로그인 없이' 꼬리 대신 그 사실 한 줄(2026-12-26)
-      expect(description, c.id).toContain(COMPANY_BONUS_LINES[c.id]?.meta ?? "로그인 없이");
+      // 성과급을 확인한 회사는 '로그인 없이' 꼬리 대신 그 사실 한 줄(2026-12-26, 제목에 성과급이 든 회사는 companyPay/below 의 meta 도 — 12-27)
+      expect(description, c.id).toContain(COMPANY_BONUS_LINES[c.id]?.meta ?? companyPayBelowNotes.get(c.id)?.meta ?? "로그인 없이");
       expect(description, c.id).not.toMatch(/업데이트|최신/);
       expect(description, c.id).toContain("자체 추정치");
       // 첫 구절은 회사명 — 상호 변경 회사만 '{변경일} {회사명}에서 상호 변경.' 이 앞선다(B34)
@@ -624,10 +659,11 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
     }
   });
 
-  it("페이지 수정일은 전 회사 max(데이터일, FAQ 검수일) 그대로 — 적용일로 오르지 않는다", () => {
+  it("페이지 수정일은 전 회사 max(데이터일, FAQ 검수일, 급여 사실·제목이 바뀐 회사는 그날) 그대로 — 적용일로 오르지 않는다", () => {
     at(BEFORE);
     for (const c of historicalCompanies) {
-      const expected = Math.max(new Date(c.lastUpdated).getTime(), COMPANY_FAQ_REVIEW_DATE.getTime());
+      const changed = companyPayBelowNotes.has(c.id) || COMPANY_BONUS_TITLE_IDS.has(c.id);
+      const expected = Math.max(new Date(c.lastUpdated).getTime(), COMPANY_FAQ_REVIEW_DATE.getTime(), changed ? COMPANY_PAY_FACTS_DATE.getTime() : 0);
       expect(companyPageModified(c).getTime(), c.id).toBe(expected);
     }
   });

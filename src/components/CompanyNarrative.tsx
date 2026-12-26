@@ -94,6 +94,9 @@ export default function CompanyNarrative({ company }: Props) {
     (company.salary.executive.filedPeople || company.salary.executive.incentive.avgAmount || 0)
   );
 
+  // 그 가운데 주식을 주는 회사(쿠팡·테슬라·아마존 — 감사보고서와 주주총회 자료, companyPay/below04.ts)에는 '전액 현금'이라고 쓰지 않는다. 맨 위 칸(CompanyDetailClient)과 같은 판정(2026-12-27)
+  const paysStock = company.salary.entry.stock?.type === "RSU";
+
   // 성과급 지급률 보도가 없어 신입·시니어 평균을 0 으로 비워 둔 회사(SK바이오사이언스) — '평균 0만원 추정'도, '지급이 없었다'도 사실이 아니다
   const incentiveLeftOut =
     company.salary.entry.incentive.target > 0 &&
@@ -139,7 +142,10 @@ export default function CompanyNarrative({ company }: Props) {
         </h3>
         <p>
           {describeSalaryGrowth(company, officialEntry)}.{" "}
-          {noIncentive ? (
+          {noIncentive && paysStock ? (
+            // 종전 문장보다 짧다 — 아래가 광고다
+            <>주식과 성과급은 이 추정에 넣지 않아, 기본급이 곧 영끌 연봉입니다.</>
+          ) : noIncentive ? (
             <>
               보상 구조는 별도 인센티브 없이 전액 현금 연봉 중심으로 책정되는
               것으로 알려져 있어, 기본급 자체가 곧 영끌 연봉에 해당합니다.

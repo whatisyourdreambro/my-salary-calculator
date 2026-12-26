@@ -88,7 +88,7 @@ export const krCompanies_Batch19: CompanyProfile[] = [
     tier: "unicorn",
     logo: "☁️",
     description:
-      "NAVER CLOUD PLATFORM(NCP) 운영. 공공클라우드 1위, 하이퍼클로바X 기반 AI·HPC 클라우드 서비스로 글로벌 확장 중. 네이버 그룹 RSU(4년 베스팅) 별도 부여, 주 3일 재택. 신입 영끌 약 7,700만원 수준.",
+      "NAVER CLOUD PLATFORM(NCP) 운영. 공공클라우드 1위, 하이퍼클로바X 기반 AI·HPC 클라우드 서비스로 글로벌 확장 중. 네이버 그룹 RSU(3년 분할) 별도 부여, 재택 가능. 신입 영끌 약 7,700만원 수준.",
     salary: {
       entry: { base: 65000000, incentive: { target: 15, max: 30, avgAmount: 12000000 } },
       junior: { base: 80000000, incentive: { target: 15, max: 30, avgAmount: 15000000 } },
@@ -99,11 +99,11 @@ export const krCompanies_Batch19: CompanyProfile[] = [
     workLife: {
       weeklyHours: { contract: 40, real: 45 },
       vacation: { days: 20, usageRate: 88 },
-      remoteWork: { policy: "hybrid", daysPerWeek: 3, description: "주 3일 재택, 팀장 재량 추가 조정 가능" },
+      remoteWork: { policy: "hybrid", description: "주 3일 이상 출근과 원격 중 선택" }, // 채용 누리집 Connected Work 의 Type_O·Type_R(2026-12-27)
     },
     benefits: [
-      { category: "financial", title: "스톡옵션/RSU", description: "네이버 그룹 RSU 연간 부여 (4년 베스팅)", value: 20000000 },
-      { category: "lifestyle", title: "최신 맥북 지급", description: "M 시리즈 맥북 및 주변 기기 전액 지원", value: 3000000 },
+      { category: "financial", title: "스톡옵션/RSU", description: "네이버 그룹 RSU 부여 (3년 분할)", value: 20000000 }, // 2025 감사보고서: 2026·2027·2028년 3월 31일에 나눠 준다(companyPay/below04.ts)
+      { category: "lifestyle", title: "업무기기 예산", description: "입사 때 주는 예산으로 직접 선택", value: 3000000 }, // 채용 누리집: 권장 모델을 살 수 있는 예산과 매월 추가 예산
       { category: "growth", title: "교육비 지원", description: "클라우드 자격증·기술 컨퍼런스 참가비 전액 지원", value: 3000000 },
     ],
     culture: {

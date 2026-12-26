@@ -35,8 +35,9 @@ export const krCompanies_Batch29: CompanyProfile[] = [
     logo: "🔌",
     description: "아날로그·전력 반도체 중심의 파운드리 기업. DB그룹 계열 반도체 제조사.",
     salary: {
-      entry: { base: 44000000, incentive: { target: 15, max: 45, avgAmount: 7000000 } },
-      junior: { base: 54000000, incentive: { target: 15, max: 45, avgAmount: 9000000 } },
+      // max 는 보도된 최고 지급률 — 2023년 1월 PI 연봉의 50%(companyPay/below01.ts). 금액과 target 은 종전 자체 추정(2026-12-27)
+      entry: { base: 44000000, incentive: { target: 15, max: 50, avgAmount: 7000000 } },
+      junior: { base: 54000000, incentive: { target: 15, max: 50, avgAmount: 9000000 } },
       senior: { base: 74000000, incentive: { target: 18, max: 50, avgAmount: 14000000 } },
       lead: { base: 100000000, incentive: { target: 22, max: 60, avgAmount: 24000000 } },
       executive: { base: 165000000, incentive: { target: 35, max: 90, avgAmount: 60000000 } },

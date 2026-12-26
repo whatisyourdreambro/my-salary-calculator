@@ -52,10 +52,11 @@ export const krCompanies_Batch2: CompanyProfile[] = [
  logo: "💊",
  description: "대한민국 바이오 시밀러의 신화.",
  salary: {
- entry: { base: 50000000, incentive: { target: 15, max: 30, avgAmount: 10000000 } },
- junior: { base: 60000000, incentive: { target: 15, max: 30, avgAmount: 15000000 } },
- senior: { base: 80000000, incentive: { target: 15, max: 30, avgAmount: 25000000 } },
- lead: { base: 100000000, incentive: { target: 15, max: 30, avgAmount: 35000000 } },
+ // max 는 보도된 최고 지급률 — 2024년분 최대 53%(2025-01-08), 2025년분 43%에 최대 50% 검토(companyPay/below05.ts). 금액과 target 은 종전 자체 추정(2026-12-27)
+ entry: { base: 50000000, incentive: { target: 15, max: 53, avgAmount: 10000000 } },
+ junior: { base: 60000000, incentive: { target: 15, max: 53, avgAmount: 15000000 } },
+ senior: { base: 80000000, incentive: { target: 15, max: 53, avgAmount: 25000000 } },
+ lead: { base: 100000000, incentive: { target: 15, max: 53, avgAmount: 35000000 } },
  executive: { base: 180000000, incentive: { target: 30, max: 60, avgAmount: 80000000 } },
  },
  workLife: { weeklyHours: { contract: 40, real: 48 }, vacation: { days: 15, usageRate: 70 }, remoteWork: { policy: "office", description: "현장 중심" } },
