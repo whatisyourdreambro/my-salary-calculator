@@ -115,7 +115,7 @@ export default function FloatingShareBar() {
   if (dismissed || !visible || !context) return null;
   return (
     <div role="region" aria-label={en ? "Quick sharing" : "빠른 공유"}
-      className="md:hidden fixed left-1/2 -translate-x-1/2 z-40 max-w-[calc(100vw-1rem)] share-bar-in"
+      className="md:hidden fixed left-1/2 -translate-x-1/2 z-40 w-max max-w-[calc(100vw-1rem)] share-bar-in"
       style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom))" }}>
       <div className="flex items-start gap-2 rounded-2xl border border-slate-300 bg-white p-2 shadow-xl dark:border-slate-600 dark:bg-slate-900">
         {/* 빠른 공유는 언제나 공용 페이지 링크. 개인 결과는 명시적인 미리보기에서만 승인한다. */}
