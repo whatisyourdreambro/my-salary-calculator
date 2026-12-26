@@ -5170,7 +5170,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "hometax-year-end-preview-2026",
   "title": "연말정산 간소화 1월 15일, 내가 할 일",
-  "description": "이직, 퇴사, 부모님 자료처럼 경우별로 할 일과 동의 순서를 정리했습니다.",
+  "description": "경우별로 할 일과 부모님 자료 동의 순서를 정리했습니다.",
   "category": "세금",
   "tags": [
    "연말정산",

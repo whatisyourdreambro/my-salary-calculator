@@ -16,6 +16,7 @@ import { cardBaseLimit, CARD_EXTRA_LIMIT_2026, CARD_RATES_2026 } from "@/lib/car
 import { ageInTaxYear, BASIC_DEDUCTION, EXTRA_DISABLED, EXTRA_SENIOR_70, judgeDependent, type DependentInput } from "@/lib/dependentEligibility";
 import { DONATION_CREDIT_2026 } from "@/lib/donationCredit";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
+import { filterAndSortGuides } from "@/lib/guideDiscovery";
 import { GUIDE_SEASON_2027_DAY } from "@/lib/guideContentRevisions.season2027";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { koGuides } from "@/lib/guidesContent";
@@ -73,9 +74,9 @@ describe("제목·설명·날짜", () => {
       expect(getGuideContentDate(g), g.slug).toBe(GUIDE_SEASON_2027_DAY);
     }
     for (const fact of ["연금계좌 900만원", "월세 1,000만원", "카드 300만원", "2027년 1월 15일"]) expect(LIMITS.metaDescription).toContain(fact);
-    // 간소화 글의 화면 요약(카드에도 나온다)은 검색 설명의 뒤 문장이다
-    expect(SIMPLE.description).toBe("이직, 퇴사, 부모님 자료처럼 경우별로 할 일과 동의 순서를 정리했습니다.");
-    expect(SIMPLE.metaDescription!.endsWith(` ${SIMPLE.description}`)).toBe(true);
+    // 간소화 글의 화면 요약은 카드에도 나온다 — 이직·퇴사를 적으면 그 태그 목록에 한 장이 늘어 아래 광고가 내려간다
+    expect(SIMPLE.description).toBe("경우별로 할 일과 부모님 자료 동의 순서를 정리했습니다.");
+    for (const tag of ["이직", "퇴사"]) expect(filterAndSortGuides(guideCards, { query: tag }).map((g) => g.slug)).not.toContain(SIMPLE.slug);
     for (const fact of ["2027년 1월 15일(금)", "19일(화)까지", "이직, 퇴사, 부모님 자료"]) expect(SIMPLE.metaDescription).toContain(fact);
   });
 

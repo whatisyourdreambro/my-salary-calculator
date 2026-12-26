@@ -880,7 +880,7 @@ describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(55편)·검
     const block = src.slice(start, src.indexOf("\n};", start));
     const meta07 = new Set([...block.matchAll(/^\s*"([a-z0-9-]+)"\s*:/gm)].map((m) => m[1]));
     // 2026-11-15 SEASONC(lib ideas[2]): 설명이 70자 미만이던 옛 시즌 글 14편 추가 = 54편 (guideMetaSeason1115.test.ts 가 목록 고정)
-    // 2026-12-26: hometax-year-end-preview-2026 — 화면 요약은 카드 폭 때문에 뒤 문장만, 검색 설명은 두 문장 = 55편
+    // 2026-12-26: hometax-year-end-preview-2026 — 화면 요약은 카드 폭과 태그 목록 때문에 한 문장으로 줄이고, 검색 설명은 두 문장 = 55편
     expect(meta07.size).toBe(55);
     expect(meta07.has("year-end-tax-2026"), "W3-A 연말정산 기둥 글 메타 개명").toBe(true);
     expect([...meta07].filter((s) => !bySlug.get(s)?.metaDescription)).toEqual([]);
