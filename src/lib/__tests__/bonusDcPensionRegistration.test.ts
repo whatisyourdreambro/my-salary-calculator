@@ -34,14 +34,14 @@ function staticRoutes(dir = "src/app", segments: string[] = []): string[] {
 describe("헤더 검색", () => {
   it("한 번만 싣고, 사람들이 치는 말로 첫 결과가 된다", () => {
     expect(searchIndex.filter((entry) => entry.href === HREF)).toHaveLength(1);
-    for (const query of ["성과급 dc", "성과급 퇴직연금", "경영성과급 dc", "성과급 DC형", "퇴직연금 성과급"]) {
+    for (const query of ["성과급 dc", "성과급dc", "성과급dc형", "경영성과급dc", "성과급 퇴직연금", "성과급퇴직연금", "경영성과급 dc", "성과급 DC형", "퇴직연금 성과급"]) {
       expect(searchEntries(query)[0]?.href, query).toBe(HREF);
     }
     // 다른 뜻으로 찾는 말은 원래 쪽이 먼저다
     expect(searchEntries("하이닉스 성과급")[0].href).toBe("/calc/sk-hynix-bonus");
     expect(searchEntries("현대차 성과급")[0].href).toBe("/calc/hyundai-bonus");
     expect(searchEntries("성과급 퇴직금")[0].href).toBe("/guides/bonus-retire-impact-severance-2026");
-    expect(searchEntries("퇴직연금")[0].href).not.toBe(HREF);
+    for (const query of ["퇴직연금", "DC형 퇴직연금", "dc형"]) expect(searchEntries(query)[0].href, query).not.toBe(HREF);
   });
 
   it("/calc 목록에는 넣지 않는다 — 카드가 늘면 그 쪽 광고가 내려간다", () => {

@@ -2,7 +2,7 @@
 
 // /calc/bonus-dc-pension — 성과급 퇴직연금(DC) 계산기의 입력과 결과 (2026-12-26 신설). 계산은 src/lib/bonusDcPension.ts.
 // - 금액 칸은 휴대폰에서 치기 쉽게 만원 단위다(기본값은 다른 성과급 계산기처럼 숫자만 적는다).
-// - 친 글자는 그대로 두고, 셈은 범위에 맞춘 값(result.input)으로 한다. 칸을 벗어나면 칸의 글자도 그 값으로 맞춘다.
+// - 친 글자는 그대로 두고, 셈은 범위에 맞춘 값(result.input)으로 한다. 칸을 벗어나면 그 칸의 글자만 그 값으로 맞춘다.
 // - 결과 상자는 어떤 입력에서도 줄 구성이 같다 — 값만 바뀌어 아래 광고가 오르내리지 않게 한다.
 // - 광고 자리는 /calc/severance-vs-pension 과 같다: 입력 → 결과 → CalcResultAd 하나.
 import { useMemo, useState, type ReactNode } from "react";
@@ -152,16 +152,9 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
   );
   const { input } = result;
 
-  // 칸을 벗어나면 범위가 있는 칸의 글자를 셈에 쓴 값으로 맞춘다(근속보다 큰 '넣는 해' 등)
-  const settle = () =>
-    setRaw((prev) => ({
-      ...prev,
-      ratio: String(input.ratio),
-      tenure: String(input.tenure),
-      times: String(input.times),
-      yearsLeft: String(input.yearsLeft),
-      returnRate: String(input.returnRate),
-    }));
+  // 벗어난 그 칸의 글자만 셈에 쓴 값으로 맞춘다. 근속에 걸려 줄여 셈한 다른 칸은 붉은 안내로만 알린다 —
+  // 함께 고치면 근속을 잘못 쳤다가 바로잡아도 '몇 해 넣나요'가 말없이 줄어든 채로 남는다.
+  const settle = (key: "ratio" | "tenure" | "times" | "yearsLeft" | "returnRate") => () => set(key, String(input[key]));
 
   const maxTenure = BONUS_DC_LIMITS.tenure[1];
   const maxTimes = Math.min(BONUS_DC_LIMITS.times[1], input.tenure);
@@ -266,7 +259,7 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
                 placeholder="0"
                 value={raw.ratio}
                 onValueChange={(value) => set("ratio", value)}
-                onBlur={settle}
+                onBlur={settle("ratio")}
                 aria-describedby="bdc-ratio-help"
                 className={`${INPUT} !py-2 pr-8`}
               />
@@ -295,7 +288,7 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
               placeholder="1"
               value={raw.tenure}
               onValueChange={(value) => set("tenure", value)}
-              onBlur={settle}
+              onBlur={settle("tenure")}
               aria-describedby="bdc-tenure-hint"
               className={`${INPUT} pr-8`}
             />
@@ -316,7 +309,7 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
               placeholder="1"
               value={raw.times}
               onValueChange={(value) => set("times", value)}
-              onBlur={settle}
+              onBlur={settle("times")}
               aria-describedby="bdc-times-hint"
               className={`${INPUT} pr-8`}
             />
@@ -391,7 +384,7 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
                 placeholder="0"
                 value={raw.yearsLeft}
                 onValueChange={(value) => set("yearsLeft", value)}
-                onBlur={settle}
+                onBlur={settle("yearsLeft")}
                 aria-describedby="bdc-years-left-hint"
                 className={`${INPUT} pr-8`}
               />
@@ -407,7 +400,7 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
                   placeholder="0"
                   value={raw.returnRate}
                   onValueChange={(value) => set("returnRate", value)}
-                  onBlur={settle}
+                  onBlur={settle("returnRate")}
                   aria-describedby="bdc-return-help"
                   className={`${INPUT} pr-8`}
                 />
@@ -449,9 +442,9 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
             {headSide} <span className="block md:inline">{headAmount}</span>
           </p>
           <p className="mt-3 min-h-10 text-balance break-keep text-sm font-medium leading-5 text-white/90 sm:min-h-5">
-            {ready
-              ? `${formatWonKorean(result.deposit)}을 ${putText} 넣고 근속 ${input.tenure}년에 퇴직해 ${receiveText}`
-              : "금액은 만원 단위로 적습니다. 1억원이면 10,000입니다."}
+            {ready ? `${formatWonKorean(result.deposit)}을 ${putText} 넣고 ` : "금액은 만원 단위로 적습니다. "}
+            <span className="whitespace-nowrap">{ready ? `근속 ${input.tenure}년에` : "1억원이면 10,000입니다."}</span>
+            {ready && ` 퇴직해 ${receiveText}`}
           </p>
         </div>
 
@@ -480,7 +473,11 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
           <ResultRow label="지금 통장에 덜 들어오는 돈" note="한 해, 세금과 보험료를 뗀 뒤" value={show(formatWonKorean(result.lessNow))} />
           <ResultRow
             label="늘어나는 퇴직소득세"
-            note={`적립금의 ${result.extraTaxPct.toFixed(1)}%${receive.taxFactor === 1 ? "" : `, 연금이면 그 ${taxShare}인 ${formatWonKorean(result.taxPaid)}만`}`}
+            note={
+              ready
+                ? `적립금의 ${result.extraTaxPct.toFixed(1)}%${receive.taxFactor === 1 ? "" : `, 연금이면 그 ${taxShare}인 ${formatWonKorean(result.taxPaid)}만`}`
+                : "적립금 때문에 더 내는 세금"
+            }
             value={show(formatWonKorean(result.extraTax))}
           />
           <ResultRow
@@ -493,7 +490,7 @@ export default function BonusDcPensionClient({ initial }: { initial?: Partial<Ra
         <ul className="space-y-1.5 bg-canvas-50 px-4 py-4 text-xs leading-5 text-muted-blue dark:bg-canvas-800 dark:text-canvas-300 min-[380px]:px-5 sm:px-8">
           {[
             "비율은 회사 규약이 정하고 해마다 바꿀 수 없습니다.",
-            "연봉과 성과급이 해마다 같고 2027년 세율이 그대로라고 본 어림값입니다.",
+            "연봉과 성과급이 해마다 같고 2027년 세율이 그대로라고 본 어림값입니다. 만원 아래는 반올림해서, 더하거나 뺀 값이 1만원쯤 다를 수 있습니다.",
             "건강·요양보험료는 적립한 돈에 붙지 않는 것으로 셈했습니다. 성과급 적립을 직접 다룬 공단 안내는 찾지 못했습니다.",
           ].map((note) => (
             <li key={note} className="relative break-keep pl-3 before:absolute before:left-0 before:content-['·']">

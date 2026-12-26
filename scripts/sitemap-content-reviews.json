@@ -315,8 +315,8 @@
     },
     "/calc/bonus-dc-pension": {
       "contentDate": "2026-12-26",
-      "reviewedAtCommit": "c23db39010ab70e67804e95f02ade9e41f427334",
-      "reason": "First ledger entry 2026-12-26: new calculator page comparing a bonus paid in cash with the same bonus put into a DC retirement pension (inputs, result, article, five questions, sources read on 2026-12-26). Every amount in the article and the questions is computed at build time by src/lib/bonusDcPension.ts with the 2027 insurance rates, so a change in that engine is a content change of this page. The box below the last ad reads src/lib/topicNextSteps.ts.",
+      "reviewedAtCommit": "149d8f4b8464ab1c8e711c2d10da99202b040d62",
+      "reason": "First ledger entry 2026-12-26: new calculator page comparing a bonus paid in cash with the same bonus put into a DC retirement pension (inputs, result, article, five questions, sources read on 2026-12-26). Every amount in the article and the questions is computed at build time by src/lib/bonusDcPension.ts with the 2027 insurance rates, so a change in that engine is a content change of this page. The box below the last ad reads src/lib/topicNextSteps.ts. Rehashed 2026-12-26 after an independent check before publishing: leaving one field no longer rewrites the others, an empty field shows no leftover percentage, and the text states the rounding, the number of deposits and return of each example, the 39.2% break-even as the calculator shows it, and the national pension share for a salary below the cap. No amount changed and the page was not published before, so the date stays.",
       "dependencies": [
         "src/lib/bonusDcPension.ts",
         "src/lib/topicNextSteps.ts"
@@ -328,7 +328,7 @@
         "src/lib/bonusDcPension.ts",
         "src/lib/topicNextSteps.ts"
       ],
-      "sha256": "d2f886352ece357d8dd01914b5ff3964d0910e05a7fae64c64c2be0f36b9edd8"
+      "sha256": "b2df70a2694f629a758e94084c0f5660ac2aba956c694523f72249972885fbbb"
     },
     "/calc/hyundai-bonus": {
       "contentDate": "2026-12-25",

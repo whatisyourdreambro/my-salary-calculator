@@ -10,6 +10,7 @@
 import { calculateBonusDcPension, formatWonKorean as won, type BonusDcPensionInput } from "@/lib/bonusDcPension";
 import { fitPhoneTables } from "@/lib/phoneTables";
 import { PENSION_BASE_2026 } from "@/lib/taxConstants2026";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 
 /** 화면 폭에서 글이 놓이는 칸 폭을 뺀 값 — main 의 px-4 두 쪽 */
 const PAGE_INSET_PX = 32;
@@ -67,14 +68,14 @@ const SALARIES = [60_000_000, 80_000_000, 100_000_000, 150_000_000].map((salary)
 );
 
 /** 첫 문단(제목 아래 답) */
-export const LEAD = `성과급을 퇴직연금(DC)에 넣으면 그해의 소득세와 보험료를 떼지 않고, 퇴직할 때 퇴직소득세를 냅니다. 연봉 1억원인 사람이 성과급 1억원의 20%인 ${won(base.deposit)}을 현금으로 받으면 약 ${won(base.lessNow)}이 남고, 넣어 두면 근속 25년에 퇴직할 때 약 ${won(base.atRetirement)}을 받습니다(2027년 요율, 수익률 0%). 대신 그 돈은 퇴직할 때까지 거의 꺼낼 수 없습니다.`;
+const LEAD = `성과급을 퇴직연금(DC)에 넣으면 그해의 소득세와 보험료를 떼지 않고, 퇴직할 때 퇴직소득세를 냅니다. 연봉 1억원인 사람이 성과급 1억원의 20%인 ${won(base.deposit)}을 현금으로 받으면 약 ${won(base.lessNow)}이 남고, 넣어 두면 근속 25년에 퇴직할 때 약 ${won(base.atRetirement)}을 받습니다(2027년 요율, 수익률 0%). 대신 그 돈은 퇴직할 때까지 거의 꺼낼 수 없습니다.`;
 
 /** 본문 중간 광고 위 — 금액 비교 */
 const beforeMidAd = `
 <p>${LEAD}</p>
 
 <h2>같은 ${won(base.deposit)}을 현금과 퇴직연금으로 견주면</h2>
-<p>연봉 1억원, 성과급 1억원인 사람이 20%를 한 번 넣고 근속 25년에 퇴직하는 경우입니다. 수익률은 0%로 두었습니다.</p>
+<p>연봉 1억원, 성과급 1억원인 사람이 20%를 한 번 넣고 근속 25년에 퇴직하는 경우입니다. 수익률은 0%로 두었습니다. 이 글의 금액은 만원으로 반올림한 값이라, 더하면 1만원쯤 다를 수 있습니다.</p>
 ${table(
   ["항목", "현금으로 받으면", "퇴직연금에 넣으면"],
   [
@@ -86,7 +87,7 @@ ${table(
     ["쓸 수 있는 때", "받은 날", "퇴직한 뒤"],
   ],
 )}
-<p>이 사람의 성과급 끝부분에는 소득세율 35~38%가 붙지만, 퇴직소득세는 받는 돈을 근속연수로 나눠 셈하므로 훨씬 낮습니다. 그래도 적립금이 ${Math.floor(base.breakEvenLossPct!)}% 넘게 줄면 현금으로 받은 것보다 적게 남습니다.</p>
+<p>이 사람의 성과급 끝부분에는 소득세율 35~38%가 붙지만, 퇴직소득세는 받는 돈을 근속연수로 나눠 셈하므로 훨씬 낮습니다. 그래도 적립금이 ${pct(base.breakEvenLossPct!)}보다 더 줄면 현금으로 받은 것보다 적게 남습니다.</p>
 
 <h2>해마다 넣거나 근속이 짧으면</h2>
 <p>퇴직소득세는 퇴직할 때 받는 돈을 합쳐 셈합니다. 넣은 해가 쌓이거나 근속이 짧을수록 적립금에서 빠지는 비율이 올라갑니다.</p>
@@ -96,6 +97,7 @@ ${table(
     caseRow("연봉", ({ input }) => won(input.salary)),
     caseRow("한 해 성과급", ({ input }) => won(input.bonus)),
     caseRow("적립 비율", ({ input }) => `${input.ratio}%`),
+    caseRow("넣는 해", ({ input }) => `${input.times}해`),
     caseRow("근속", ({ input }) => `${input.tenure}년`),
     caseRow("넣은 돈", ({ result }) => won(result.depositTotal)),
     caseRow("현금이면 세후", ({ result }) => won(result.cashKept)),
@@ -104,7 +106,7 @@ ${table(
   ],
   true,
 )}
-<p>가운데 칸은 적립금이 ${won(fiveYears.accumulated)}으로 불어난 뒤의 값이고, 현금도 세금 15.4%를 뗀 같은 수익률로 굴렸다고 보았습니다. 다른 퇴직금은 연봉을 12로 나눠 근속연수를 곱했습니다.</p>
+<p>수익률은 가운데 칸만 연 ${FIVE_YEARS.returnRate}%이고 나머지는 0%입니다. 가운데 칸은 적립금이 ${won(fiveYears.accumulated)}으로 불어난 뒤의 값이고, 현금도 세금 15.4%를 뗀 같은 수익률로 굴렸다고 보았습니다. 다른 퇴직금은 연봉을 12로 나눠 근속연수를 곱했습니다.</p>
 
 <h2>연봉이 달라지면</h2>
 <p>성과급 1,000만원 가운데 500만원을 한 번 넣고 근속 20년에 퇴직하는 경우입니다. 연봉이 높을수록 현금에서 빠지는 비율도, 퇴직소득세 비율도 커집니다. 현대차는 직원 안내에서 퇴직소득세를 약 3~7%로 설명했다고 보도됐습니다(SBS Biz 2026년 8월 27일).</p>
@@ -112,6 +114,7 @@ ${table(
   ["연봉", "현금이면 세후", "현금에서 빠지는 비율", "퇴직할 때 한 번에", "퇴직소득세 비율"],
   SALARIES.map((r) => [won(r.input.salary), won(r.lessNow), pct(r.cashDeductedPct), won(r.atRetirement), pct(r.extraTaxPct)]),
 )}
+<p>연봉 ${won(SALARIES[0].input.salary)}은 국민연금 상한(연 ${won(PENSION_BASE_2026.MAX_ANNUAL)})보다 낮아, 현금에서 빠지는 비율에 국민연금 보험료 ${pct(INSURANCE_RATES_2027.NATIONAL_PENSION * 100)}(2027년 본인 몫)가 들어 있습니다. 적립하면 이 보험료를 덜 내는 대신 나중에 받을 국민연금도 조금 줄어듭니다.</p>
 `;
 
 /** 본문 중간 광고 아래 — 명세서와 규칙 */

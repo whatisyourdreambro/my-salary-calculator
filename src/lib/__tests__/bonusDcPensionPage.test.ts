@@ -21,6 +21,7 @@ import {
   LAW_SOURCES,
   NEWS_SOURCES,
 } from "@/app/calc/bonus-dc-pension/article";
+import { calculateBonusDcPension } from "@/lib/bonusDcPension";
 import { fitPhoneTables, phoneTableMinWidth } from "@/lib/phoneTables";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
@@ -84,7 +85,7 @@ describe("결과 — 첫 문장이 답이다", () => {
       "늘어나는 퇴직소득세 149만원 적립금의 7.4%",
       "적립금이 이만큼 줄면 현금과 같아집니다 39.2%",
       "비율은 회사 규약이 정하고 해마다 바꿀 수 없습니다.",
-      "연봉과 성과급이 해마다 같고 2027년 세율이 그대로라고 본 어림값입니다.",
+      "연봉과 성과급이 해마다 같고 2027년 세율이 그대로라고 본 어림값입니다. 만원 아래는 반올림해서, 더하거나 뺀 값이 1만원쯤 다를 수 있습니다.",
       "건강·요양보험료는 적립한 돈에 붙지 않는 것으로 셈했습니다. 성과급 적립을 직접 다룬 공단 안내는 찾지 못했습니다.",
     ]) expect(t, line).toContain(line);
   });
@@ -101,6 +102,12 @@ describe("결과 — 첫 문장이 답이다", () => {
       expect(t).toContain("연봉과 성과급을 넣으면 차이가 나옵니다");
       expect(t).toContain("퇴직할 때 받는 돈 –");
     }
+    // 값이 모두 '–' 일 때 셈하다 만 비율이나 세금이 남지 않는다
+    for (const blank of [{ salary: "0", bonus: "500000", ratio: "100" }, { salary: "", receive: "annuity10" }] as State[]) {
+      const t = text(resultOf(render(blank)));
+      expect(t).toContain("늘어나는 퇴직소득세 – 적립금 때문에 더 내는 세금");
+      expect(t).not.toMatch(/적립금의 \d|연금이면/);
+    }
   });
 
   it("근속보다 많은 해와 남은 해는 근속에 맞춘 값으로 셈하고 그렇게 했다고 알린다", () => {
@@ -109,6 +116,18 @@ describe("결과 — 첫 문장이 답이다", () => {
     expect(over).toContain("25해로 셈합니다");
     expect(over).toContain("근속연수에 맞춰 0년으로 셈합니다");
     expect(text(defaults)).toContain("근속 안에서 25해까지");
+  });
+
+  it("칸을 벗어나면 그 칸의 글자만 맞춘다 — 근속을 잘못 쳤다가 고쳐도 친 '넣는 해'가 남아 있다", () => {
+    const source = read(CLIENT);
+    const settled = [...source.matchAll(/onValueChange=\{\(value\) => set\("(\w+)", value\)\}\s*onBlur=\{settle\("(\w+)"\)\}/g)].map((m) => [m[1], m[2]]);
+    expect(settled).toEqual(["ratio", "tenure", "times", "yearsLeft", "returnRate"].map((key) => [key, key]));
+    expect(source).toMatch(/const settle = \(key: [^)]+\) => \(\) => set\(key, String\(input\[key\]\)\);/);
+    // 근속이 3년인 동안 셈과 안내는 3해, 칸에는 친 10 이 그대로
+    const html = render({ times: "10", tenure: "3" });
+    expect(html).toMatch(/<input (?=[^>]*id="bdc-times")(?=[^>]*value="10")[^>]*>/);
+    expect(text(html)).toContain("3해로 셈합니다");
+    expect(text(html)).toContain("해마다 3번 넣고 근속 3년에");
   });
 
   it("연금으로 받으면 세금의 몫을 적는다", () => {
@@ -186,21 +205,33 @@ describe("글 — 숫자는 계산기 함수에서 나온다", () => {
       "손에 남는 돈 1,125만원 1,852만원",
       "연금으로 나눠 받으면 (10년째까지) - 1,896만원",
     ]) expect(before, row).toContain(row);
-    expect(before).toContain("적립금이 39% 넘게 줄면 현금으로 받은 것보다 적게 남습니다");
+    // 계산기가 보여 주는 39.2% 와 같은 값 — 39% 라고 쓰면 39.1% 줄었을 때 틀린 말이 된다
+    expect(before).toContain("적립금이 39.2%보다 더 줄면 현금으로 받은 것보다 적게 남습니다");
+    // 2,000 − 149 = 1,851 인데 표는 1,852만원이다(1,851만 5,000원의 반올림)
+    expect(before).toContain("이 글의 금액은 만원으로 반올림한 값이라, 더하면 1만원쯤 다를 수 있습니다");
   });
 
   it("여러 해·짧은 근속과 연봉별 표", () => {
     for (const row of [
+      "넣는 해 10해 5해 1해",
       "넣은 돈 2억원 3,750만원 7,410만원",
       "현금이면 세후 1억 1,252만원 2,775만원 4,180만원",
       "늘어나는 퇴직소득세 2,272만원 (11.4%) 273만원 (6.9%) 1,474만원 (19.9%)",
       "퇴직할 때 한 번에 1억 7,728만원 3,709만원 5,936만원",
-      "적립금이 3,982만원으로 불어난 뒤의 값",
+      "수익률은 가운데 칸만 연 3%이고 나머지는 0%입니다",
+      "가운데 칸은 적립금이 3,982만원으로 불어난 뒤의 값",
       "6,000만원 380만원 24% 487만원 2.6%",
       "8,000만원 356만원 28.8% 467만원 6.6%",
       "1억원 352만원 29.5% 463만원 7.4%",
       "1억 5,000만원 296만원 40.8% 427만원 14.5%",
+      "연봉 6,000만원은 국민연금 상한(연 7,908만원)보다 낮아, 현금에서 빠지는 비율에 국민연금 보험료 5%(2027년 본인 몫)가 들어 있습니다.",
     ]) expect(before, row).toContain(row);
+    // 위 문장의 근거: 네 연봉 가운데 6,000만원에서만 적립한 500만원에 국민연금 5% 가 붙는다
+    const pension = [60_000_000, 80_000_000, 100_000_000, 150_000_000].map((salary) => {
+      const r = calculateBonusDcPension({ salary, bonus: 10_000_000, ratio: 50, times: 1, tenure: 20 });
+      return r.allCash.pensionDelta - r.afterDeposit.pensionDelta;
+    });
+    expect(pension).toEqual([250_000, 0, 0, 0]);
   });
 
   it("명세서 표와 질문의 답", () => {
