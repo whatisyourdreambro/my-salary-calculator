@@ -205,7 +205,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "retirement-planning-30s": ["c8f0117f1e097b74", "2026-11-03"],
   "samsung-bonus-treasury-stock-15-trillion-2026": ["6eb9160a28aca510", "2026-11-20"],
   "samsung-medison-salary-2026": ["ecd2a15f74d1abae", "2026-11-03"],
-  "samsung-opi-forecast-2027": ["50d93eab67dbed93", "2026-12-26"],
+  "samsung-opi-forecast-2027": ["47df4f2e6c958c8a", "2026-12-26"],
   "samsung-opi-tai-complete-2026": ["995857fcfc051ca8", "2026-10-08"],
   "samsung-special-bonus-q3-preview-2027": ["7e7096d32bb41c17", "2026-11-20"],
   "samsung-vs-sk-hynix-stock-bonus-2026": ["8ee92a1823af7b1f", "2026-11-18"],
@@ -331,7 +331,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "youth-monthly-rent-support-2026": ["e50999d8bb169bc3", "2026-12-25"],
   "youth-subscription-60points-2026": ["7e7a1f0acf1c7741", "2026-12-25"],
   "cpa-salary-table-2026": ["ee44d499c5a3174d", "2026-12-25"],
-  "lg-hyundai-posco-bonus-2026": ["ed55bb364b7f8628", "2026-12-26"],
+  "lg-hyundai-posco-bonus-2026": ["1518aed7b3766b5d", "2026-12-26"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);

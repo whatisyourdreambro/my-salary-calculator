@@ -40,7 +40,7 @@ const SPLIT_PINS: Record<string, [number, number[], number]> = {
   "samsung-ds-special-bonus-details-oct-2026": [9, [3, 8], 8],
   "sk-hynix-bonus-renegotiation-sept-2026": [9, [2, 6], 12], // 2026-12-25 재협상 전망 삭제로 짧아짐(14→12분), 분할 위치는 그대로
   "sk-hynix-ps-cash-vs-stock-scenarios-2026": [9, [3, 5], 12], // 2026-12-25 가결안 기준으로 정리(13→12분)
-  "samsung-opi-forecast-2027": [5, [2, 3], 5], // 2026-12-26 다시 씀
+  "samsung-opi-forecast-2027": [5, [2, 3], 6], // 2026-12-26 다시 씀
   "samsung-electronics-stock-2026": [3, [2], 4],
   "semiconductor-performance-bonus-tax": [4, [1, 3], 7],
   "chip-rsu-stock-tax-2026": [4, [1, 3], 6],

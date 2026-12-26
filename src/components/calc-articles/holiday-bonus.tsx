@@ -9,6 +9,8 @@
 // 국가법령정보센터 시행 2026-12-08 https://www.law.go.kr/법령/기간제및단시간근로자보호등에관한법률
 // 대법원 2020다247190 전원합의체 판결 2024-12-19 https://www.law.go.kr/LSW/precInfoP.do?precSeq=600537
 // 고용노동부 임금근로시간과-743 2020-03-30 https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16834&mode=2&ofiClsCd=350101
+// 고용노동부 빠른인터넷상담 2025-04 https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202504161100500020947
+// 고용노동부 빠른인터넷상담 2023-01 https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202301031721448021000
 // 고용노동부 고객상담센터 https://1350.moel.go.kr/rtmview.do?id=1000111373
 // 법제처 법령해석 22-0145 2022 https://www.law.go.kr/expcInfoP.do?expcSeq=333539
 import ArticleBody from "./ArticleBody";
@@ -28,7 +30,7 @@ export const html = `
 <li><strong>연장수당을 받는 사람</strong> — 정기적으로 나오는 명절 상여금은 재직 조건이 붙었다는 이유만으로 통상임금에서 빠지지 않습니다(대법원 2024년 12월 19일). 시급이 달라지는지는 <a href="/calc/ordinary-wage">통상임금 계산기</a>에서 볼 수 있습니다.</li>
 </ul>
 <h2>다른 회사는 얼마나 주나</h2>
-<p>한국경영자총협회가 2026년 2월 5인 이상 기업 447곳에 물었을 때 58.7%가 설 상여금을 준다고 답했습니다. 2025년에는 61.5%였습니다. 이 가운데 66.3%는 정기상여금만, 28.6%는 따로 정한 상여금만 준다고 했습니다.</p>
+<p>한국경영자총협회가 2026년 2월 5인 이상 기업 447곳에 물었을 때 58.7%가 설 상여금을 준다고 답했습니다. 2025년에는 61.5%였습니다. 이 가운데 66.3%는 정기상여금만, 28.6%는 사업주 재량으로 주는 별도 상여금만 준다고 했습니다.</p>
 <p>중소기업중앙회 조사(819곳, 2026년 2월)에서는 준다 46.8%, 안 준다 40.2%, 못 정했다 13.0%였습니다. 금액은 정액이면 한 사람에 평균 59만3,000원, 비율이면 기본급의 평균 50.0%입니다. 59만3,000원은 연봉 4,000만원이면 세후 약 46만원입니다.</p>
 <p>기본급의 50%를 받는다면 세후는 이렇습니다.</p>
 <table class="ms-tight-table w-full text-sm">
@@ -52,9 +54,9 @@ export const html = `
 <tr><td>2월 6일(토), 원래 쉬는 날(무급)인 회사</td><td>128,400원</td><td>128,400원</td><td>85,600원</td></tr>
 </tbody>
 </table>
-<p>214,000원은 쉬어도 받는 하루치(85,600원)에 일한 몫과 휴일 가산 50%(128,400원)를 더한 금액입니다. 월급제는 하루치가 월급에 이미 들어 있습니다. 토요일을 무급으로 쉬는 회사는 그날이 공휴일이어도 유급으로 쳐 줄 의무가 없다는 것이 고용노동부의 해석입니다.</p>
-<p>5인 미만 사업장은 공휴일 유급과 휴일 가산이 적용되지 않습니다. 8시간을 넘긴 시간은 가산이 100%로 오릅니다. 내 시급으로는 <a href="/calc/weekend-pay-quick">휴일근로수당 계산기</a>에서, 공무원의 명절휴가비(월봉급액의 60%)는 <a href="/calc/civil-servant-net-pay">공무원 실수령 계산기</a>에서 볼 수 있습니다.</p>
-<p><em>출처: <a href="https://v.daum.net/v/20260208120143762" target="_blank" rel="noopener noreferrer">연합뉴스 2026-02-08</a> · <a href="https://v.daum.net/v/20260210092924406" target="_blank" rel="noopener noreferrer">아시아경제 2026-02-10</a> · <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202009011343334621000" target="_blank" rel="noopener noreferrer">고용노동부 빠른인터넷상담</a> · <a href="https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16834&amp;mode=2&amp;ofiClsCd=350101" target="_blank" rel="noopener noreferrer">고용노동부 임금근로시간과-743</a></em></p>
+<p>214,000원은 쉬어도 받는 하루치(85,600원)에 일한 몫과 휴일 가산 50%(128,400원)를 더한 금액입니다. 월급제는 하루치가 월급에 이미 들어 있습니다. 토요일을 무급으로 쉬는 회사는 그날이 공휴일이어도 유급으로 쳐 줄 의무가 없다는 것이 고용노동부의 해석입니다. 그날 나와 일하면 일한 몫에 휴일 가산 50%를 더해 준다고 2025년 4월에 답했습니다. 다만 2023년 1월에는 회사가 휴일로 정하지 않은 토요일이면 주 40시간을 넘긴 시간에만 가산이 붙는다고 답한 적도 있으니, 취업규칙에 토요일이 무엇으로 적혀 있는지 먼저 보세요.</p>
+<p>5인 이상 사업장에서 8시간을 넘겨 일한 시간은 가산이 100%로 오릅니다. 5인 미만 사업장은 공휴일 유급과 휴일 가산이 적용되지 않습니다. 다만 2월 7일이 주휴일이면 5인 미만이라도 주휴수당은 따로 받습니다(주 15시간 이상 일하기로 하고 그 주를 개근했을 때). 내 시급으로는 <a href="/calc/weekend-pay-quick">휴일근로수당 계산기</a>에서, 공무원의 명절휴가비(월봉급액의 60%)는 <a href="/calc/civil-servant-net-pay">공무원 실수령 계산기</a>에서 볼 수 있습니다.</p>
+<p><em>출처: <a href="https://v.daum.net/v/20260208120143762" target="_blank" rel="noopener noreferrer">연합뉴스 2026-02-08</a> · <a href="https://v.daum.net/v/20260210092924406" target="_blank" rel="noopener noreferrer">아시아경제 2026-02-10</a> · <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202009011343334621000" target="_blank" rel="noopener noreferrer">고용노동부 빠른인터넷상담</a> · <a href="https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16834&amp;mode=2&amp;ofiClsCd=350101" target="_blank" rel="noopener noreferrer">고용노동부 임금근로시간과-743</a> · 고용노동부 빠른인터넷상담 <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202504161100500020947" target="_blank" rel="noopener noreferrer">2025년 4월</a>, <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202301031721448021000" target="_blank" rel="noopener noreferrer">2023년 1월</a></em></p>
 `;
 
 export default function Article() {

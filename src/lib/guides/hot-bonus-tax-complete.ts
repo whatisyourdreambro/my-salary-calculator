@@ -315,25 +315,7 @@ ${[60_000_000, 80_000_000, 100_000_000, 120_000_000].map(skNetRow).join("\n")}
 <p class="text-sm">기준일: 2026-09-26. 연간 영업이익은 <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260317000635">DART SK하이닉스 사업보고서</a>(연결, 감사 후 확정치), 2026년 분기 실적은 회사 실적 발표, PS·PI 지급률과 가결 조건은 회사 인용 보도·복수 보도(2025년 실적분 이연분 선지급: 서울신문·이투데이·머니투데이 2026-09-16, 상반기 PI 지급 예정일: 파이낸셜뉴스 2026-07-26) 기준입니다. PS 지급률은 공시 항목이 아니어서 보도 수치를 따랐으며 그중 2022년분은 공지 인용입니다. 본인 몫 계산은 <a href="/calc/sk-hynix-bonus">SK하이닉스 성과급 계산기</a>를 쓰면 됩니다. 판결은 <a href="https://scourt.go.kr/portal/news/NewsViewAction.work?gubun=6&searchOption=&searchWord=&seqnum=2931">대법원 2021다219994 보도자료</a>, 평균임금 정의는 <a href="https://www.law.go.kr/법령/근로기준법/제2조">근로기준법 제2조</a>, 과세 구조는 <a href="https://www.law.go.kr/법령/소득세법/제20조">소득세법 제20조</a>와 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&cntntsId=7667">국세청 종합소득세 세율</a>을 따랐습니다. 다른 회사는 <a href="/calc/bonus-calculators">회사별 성과급 계산기 모음</a>에서 볼 수 있습니다.</p>
 `;
 
-// 2차 키퍼(2026-09-26 G2B) — 회사별 성과급은 계산기와 같은 bonusData, 세후는 성과급 엔진(2026 요율).
-// 평균 급여는 각 /salary-db 회사 페이지 헤드라인(2025년 사업보고서, 수기 공시 우선·없으면 DART 주입값)과 같다.
-const HY26_PCT = basePct("hyundai", 2026);
-const HY26_FIX = fixedManwon("hyundai", 2026);
-const KIA26_PCT = basePct("kia", 2026);
-const KIA26_FIX = fixedManwon("kia", 2026);
-const LGES_25 = basePct("lgensol", 2026); // 2025년 실적분(2026-02 지급) — bonusData year 는 지급 연도(2026-11-18 R4 RL-16 CB-05)
-const LGD_25 = basePct("lg-display", 2026); // bonusData 는 지급 연도(2026) — 2025년 실적분
-const POSCO_S_MIN = basePct("posco", 2025); // 직고용(S직군) 흑자 시 최소 경영성과급 — 2026-04 보도
-// 포스코 2026 임금협상(11월 28일 가결, 찬성 65.01%): 목표달성 격려금 350만 + 장려금 220만 + 지역상품권 50만 = 일시금 620만원, 특별조정분 60만원
-// https://www.fnnews.com/news/202611282044100922 · https://m.ddaily.co.kr/page/view/2026112817342101993
-const HY_CASH = 5_000_000 * (HY26_PCT / 100) + HY26_FIX * 10_000;
-const HY_NET = bonusNet2026(5_000_000 * 18, HY_CASH);
-const GEN_5000 = bonusNet2026(80_000_000, 50_000_000);
-const genNetRow = (bonus: number) => {
-  const r = bonusNet2026(80_000_000, bonus);
-  return `<tr><td>${manKo(bonus)}</td><td>${manKo(r.totalDeductions)}</td><td>${manKo(r.net)}</td><td>${r.effectiveRate}%</td></tr>`;
-};
-
+// LG전자 성과급(2026-12-26 다시 씀) — 본부별 지급률은 2026년 1월 30일 보도, 세후는 y27SeasonBonusArticles.test.ts 가 계산기와 견준다.
 const lgPoscoBonus = `
 <p class="lead">LG전자의 2026년분 성과급 지급률은 2026년 12월 26일까지 보도되지 않았습니다. 바로 앞 2025년분은 2026년 1월 30일에 정해져 2월 10일에 들어왔고, 사업본부에 따라 기본급의 47%(TV)에서 539%(전장)까지였습니다. 기본급은 연봉의 20분의 1이라, 연봉 8,000만원인 전장 직원이면 세전 2,156만원, 세후 약 1,535만원입니다.</p>
 

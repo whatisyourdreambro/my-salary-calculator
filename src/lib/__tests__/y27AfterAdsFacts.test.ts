@@ -24,7 +24,7 @@ describe("성과급 허브의 실제 지급일 표", () => {
       expect(row, name).toBeDefined();
       const day = /^(\d+)\/(\d+)/.exec(row!.paid);
       if (day) expect(text, name).toContain(`2026년 ${day[1]}월 ${day[2]}일`);
-      for (const figure of text.replace(/\(DS\)|\(MX\)/g, "").match(/[\d,.]+(?=%)/g) ?? []) expect(row!.rate.replace(/%\(TV\)/, ""), name).toContain(figure);
+      for (const figure of text.replace(/\(DS\)|\(MX\)| 가운데 80%/g, "").match(/[\d,.]+(?=%)/g) ?? []) expect(row!.rate.replace(/%\(TV\)/, ""), name).toContain(figure);
     }
   });
 });

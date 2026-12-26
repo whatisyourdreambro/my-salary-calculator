@@ -41,8 +41,6 @@ import { hotBonusTaxComplete } from "@/lib/guides/hot-bonus-tax-complete";
 
 /** 재작성 완료 키퍼 — W3-A 가 재작성 커밋마다 슬러그를 추가한다 (2026-10-13 1차부터). */
 const KEEPERS: readonly string[] = [
-  // 2026-12-26 삼성 OPI 2027 — 사업부·계열사 표로 다시 씀
-  "samsung-opi-forecast-2027",
   // 1차(연말정산) — G1A
   "credit-card-deduction-30-40-strategy-2026",
   "parent-support-deduction-integration-2026",
@@ -872,7 +870,7 @@ describe.skipIf(REGEN.size > 0)("(5) 키퍼 표 — 2026 요율·상한은 정�
 // (6) 검색 전용 설명(metaDescription)의 출처 — guidesContent 의 META-07 맵(39편 + W3-A 기둥 글 year-end-tax-2026
 //     메타 개명 1편 + 2026-11-15 시즌 14편 = 54편), 검색어 복원 맵(20편), KEEPERS 뿐이다. guideFactCorrections 의 META-07 은 키퍼가 늘 때마다 개수가 바뀌어
 //     '39편 이상'만 본다. 키퍼가 아닌 글에 metaDescription 이 새로 붙는 실수는 KEEPERS 를 가진 이 파일에서 정확히 막는다.
-describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(54편)·검색어 복원 맵(20편)과 KEEPERS 에만", () => {
+describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(54편)·검색어 복원 맵(21편)과 KEEPERS 에만", () => {
   it("META-07 맵은 54편(39 + year-end-tax-2026 + 2026-11-15 시즌 14편)이고, 맵 밖에서 metaDescription 을 가진 글은 모두 키퍼다", () => {
     const src = read("src/lib/guidesContent.ts");
     const start = src.indexOf("const guideMetaDescriptions");
@@ -896,7 +894,8 @@ describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(54편)·검
     expect(kwStart, "guidesContent.ts 의 검색어 복원 맵을 찾지 못함").toBeGreaterThan(-1);
     const kwBlock = src.slice(kwStart, src.indexOf("\n};", kwStart));
     const keywordMeta = new Set([...kwBlock.matchAll(/^\s*"([a-z0-9-]+)"\s*:/gm)].map((m) => m[1]));
-    expect(keywordMeta.size).toBe(20);
+    // + 2026-12-26: samsung-opi-forecast-2027(사업부·계열사 표로 다시 씀) = 21편.
+    expect(keywordMeta.size).toBe(21);
     expect([...keywordMeta].filter((s) => meta07.has(s) || keeperSet.has(s)), "META-07·키퍼와 겹치지 않는다").toEqual([]);
     expect([...keywordMeta].filter((s) => !bySlug.get(s)?.metaDescription)).toEqual([]);
     expect(

@@ -5201,10 +5201,9 @@ export const guideCards: GuideCardMeta[] = [
   ],
   "level": "중급",
   "publishedDate": "2026-08-09",
-  "modifiedDate": "2026-12-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4896
+  "contentChars": 5094
  },
  {
   "slug": "sk-hynix-ps-forecast-2027",

@@ -463,6 +463,8 @@ const guideMetaDescriptions: Record<string, string> = {
 //   광고 아래 보강(supplements-two-home-law.ts)에 있다.
 //   검색 설명은 T2 문구 + 적용 시점 한 문장(META-07 규칙 80~120자, guideFactCorrections.test).
 const guideKeywordMetaDescriptions: Record<string, string> = {
+ // 2026-12-26 사업부·계열사 표로 다시 쓴 글
+ "samsung-opi-forecast-2027": "삼성 OPI 2026년분은 2027년 1월 말 지급 예정으로 보도됐습니다. 삼성전자 사업부별 예상·확정 지급률 2년치와 디스플레이·전기·SDI·생명·중공업 등 계열사 표, 연봉별 세후 금액을 모았습니다.",
  "child-fund-gift-strategy-2026": "자녀 0세에 2,000만원 비과세 증여 → 연 7% 운용 가정 → 18세 6,760만원. 부모 종합소득과 분리, 세대 간 자산 이전. 세금·수수료 전 금액이며 수익률은 보장되지 않습니다.",
  "credit-score-850-strategy-2026": "카드 사용액 한도 30% 이하·통신비·건보료 납부 실적 제출·카뱅/토스 신용관리·마통 자제·카드론 즉시 정리. 750점 → 900점 시 이자 절감액은 금융사·상품별 상이.",
  "business-trip-expense-tax-2026": "실비 영수증 출장비 비과세. 일비 국내 2만원·해외 5만원 한도 오해. 정액 일비는 근로소득 과세. 출장비의 실비변상 성격과 지급 규정·증빙으로 비과세 여부를 확인합니다.",

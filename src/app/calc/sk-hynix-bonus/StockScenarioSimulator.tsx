@@ -24,7 +24,7 @@ type Tranche = {
 };
 
 const TRANCHES: Tranche[] = [
-  { label: "당해 4월 자사주", pct: AGREEMENT_2026.newSplit.stockNowPct, key: "now" },
+  { label: "당해 자사주", pct: AGREEMENT_2026.newSplit.stockNowPct, key: "now" },
   { label: "1년 후 자사주", pct: AGREEMENT_2026.newSplit.stockYear1Pct, key: "y1" },
   { label: "2년 후 자사주", pct: AGREEMENT_2026.newSplit.stockYear2Pct, key: "y2" },
 ];
