@@ -33,7 +33,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ShareButtons from "@/components/ShareButtons";
 import RelatedCalculators from "@/components/RelatedCalculators";
-import { Duel, vars } from "@/components/motion/RowBar";
+import { Duel, PairLines, vars } from "@/components/motion/RowBar";
 import { Crown } from "lucide-react";
 
 export const dynamic = "force-static";
@@ -838,7 +838,9 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {aBench && (
-                <div className="p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                <div data-ms-scene="" className="relative p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                  {/* 파란 줄이 이 회사, 회색 줄이 같은 업종의 다른 회사 평균 */}
+                  <PairLines own={aEntry} average={aBench.averageEntry} className="inset-x-4 bottom-[4px]" />
                   <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
                     {a.name.ko}
                   </p>
@@ -852,7 +854,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                 </div>
               )}
               {bBench && (
-                <div className="p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                <div data-ms-scene="" className="relative p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                  <PairLines own={bEntry} average={bBench.averageEntry} className="inset-x-4 bottom-[4px]" />
                   <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
                     {b.name.ko}
                   </p>

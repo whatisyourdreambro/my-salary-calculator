@@ -3,6 +3,7 @@
 // 상장사 쪽(/salary-db/listed/[stockCode])의 마지막 광고 아래 — 어림하는 법과 오차, 평균연봉의 공제 내역, 회사 실적과 임원 보수, 질문답 (2026-12-26).
 // 값: 사업보고서(dartLite·dartListedFacts)와 그것으로 어림한 연차별 연봉(careerEstimate). 질문답은 본 쪽의 구조화 데이터와 같은 함수(listedFaq)에서 나온다.
 // 병렬 라우트 @below 로만 들어간다 — 광고 위로 옮기지 말 것. ★ 서버 전용.
+import { ChevronDown } from "lucide-react";
 import { CURRENT_RATE_LABELS, CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { DART_LISTED_FACTS_YEAR, dartListedFacts, type ListedTriple } from "@/data/dart/dartListedFacts";
 import { josa } from "@/lib/josa";
@@ -132,7 +133,10 @@ export default function ListedCompanyMore({ view }: { view: ListedView }) {
         <div className="divide-y divide-canvas-200">
           {listedFaq(view).map((item) => (
             <details key={item.question} className="group py-3">
-              <summary className="cursor-pointer text-sm font-bold text-navy">{item.question}</summary>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-navy [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <ChevronDown className="h-4 w-4 shrink-0 text-electric transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
               <p className="faq-answer mt-2 text-sm leading-7 text-muted-blue">{item.answer}</p>
             </details>
           ))}

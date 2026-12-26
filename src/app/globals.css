@@ -631,7 +631,7 @@ footer .ms-logo-bar { animation: none; }
 .ms-under-bar > i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 100%); border-radius: 999px; background: linear-gradient(90deg, hsl(var(--link) / 0.35), hsl(var(--link))); }
 .ms-under-bar.ms-cut > i { background: linear-gradient(110deg, hsl(var(--link) / 0.35), hsl(var(--link) / 0.85) 72%, transparent 72% 80%, hsl(var(--link)) 80%); }
 /* There is more to the right: a soft shadow that disappears at the end of the way (no element, no script). */
-.ms-more-right { background-image: linear-gradient(to left, hsl(var(--card)) 35%, hsl(var(--card) / 0)), linear-gradient(to left, rgb(20 30 60 / 0.2), rgb(20 30 60 / 0)); background-position: 100% 0; background-repeat: no-repeat; background-size: 3rem 100%, 1.25rem 100%; background-attachment: local, scroll; }
+.ms-more-right { background-image: linear-gradient(to left, hsl(var(--card)) 35%, hsl(var(--card) / 0)), linear-gradient(to left, rgb(20 30 60 / 0.14), rgb(20 30 60 / 0)); background-position: 100% 0; background-repeat: no-repeat; background-size: 3rem 100%, 1rem 100%; background-attachment: local, scroll; }
 /* The table leans to the left once and comes back, so the reader sees that it can be pushed; the first column stays where it is. */
 @keyframes ms-peek { from { translate: none; } 45% { translate: -40px 0; } to { translate: none; } }
 @keyframes ms-peek-stay { from { translate: none; } 45% { translate: 40px 0; } to { translate: none; } }

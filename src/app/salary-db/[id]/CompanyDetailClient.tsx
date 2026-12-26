@@ -4,6 +4,7 @@
 import type { ReactNode } from "react";
 import type { CompanyProfile, JobLevel } from "@/types/company";
 import Link from "@/components/AppLink";
+import { vars } from "@/components/motion/RowBar";
 import SalaryLadder, { type LadderStep } from "./SalaryLadder";
 import {
  Briefcase,
@@ -195,7 +196,17 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  </section>
 
  {/* Life Simulator — data-msy-module: /car-loan 후속 링크 위임 클릭 계측(속성만) */}
- <section data-msy-module="company-savings-goal" className="ms-surface ms-panel">
+ <section data-msy-module="company-savings-goal" data-ms-scene="" className="ms-surface ms-panel relative">
+ {/* 아래 여백에 놓인 해 막대 — 한 칸이 한 해이고 앞에서부터 찬다. 높이는 그대로다 */}
+ {monthsToGoal !== null && (
+ <span className="absolute inset-x-[var(--panel-space)] bottom-[6px] flex h-1.5 gap-1">
+ {Array.from({ length: Math.min(12, Math.ceil(monthsToGoal / 12)) }, (_, year) => (
+ <span key={year} className="relative flex-1 overflow-hidden rounded-full bg-primary/10">
+ <span className="absolute inset-y-0 left-0 overflow-hidden rounded-full" style={{ ...vars(Math.min(1, monthsToGoal / 12 - year), year * 3), width: "calc(var(--v) * 100%)" }}><i data-ms-run="" className="absolute inset-0 rounded-full bg-primary" /></span>
+ </span>
+ ))}
+ </span>
+ )}
  <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-foreground">
  <Car className="w-5 h-5" />
  목표 금액 모으기
