@@ -5,7 +5,8 @@
 // 질문답은 본 쪽의 구조화 데이터와 같은 함수(industryFaq)에서 나온다.
 // 병렬 라우트 @below 로만 들어간다 — 광고 위로 옮기지 말 것. ★ 서버 전용.
 import Link from "@/components/AppLink";
-import ConfirmedEntryTable from "@/components/ConfirmedEntryTable";
+import ConfirmedEntryTable, { CONFIRMED_ENTRY_NOTE } from "@/components/ConfirmedEntryTable";
+import SoftBreak from "@/components/SoftBreak";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { josa } from "@/lib/josa";
 import { formatManwonKorean } from "@/lib/manwonFormat";
@@ -34,7 +35,7 @@ function EntryRows({ title, rows }: { title?: string; rows: readonly EntryRow[] 
         return (
           <tr key={row.stockCode} className="border-b border-canvas-200/60 last:border-0">
             <th scope="row" className="bg-transparent py-2 pl-0 pr-2 text-left text-sm font-bold text-navy">
-              {row.href ? <Link href={row.href} className="hover:text-electric hover:underline">{rowName(row)}</Link> : rowName(row)}
+              {row.href ? <Link href={row.href} className="hover:text-electric hover:underline"><SoftBreak>{rowName(row)}</SoftBreak></Link> : <SoftBreak>{rowName(row)}</SoftBreak>}
             </th>
             <td className="whitespace-nowrap px-2 py-2 text-right text-sm font-black tabular-nums text-navy">약 {formatManwonKorean(manwon)}</td>
             <td className="whitespace-nowrap py-2 pl-2 pr-0 text-right text-sm font-bold tabular-nums text-navy">
@@ -86,11 +87,11 @@ export default function IndustryRankingMore({ view }: { view: IndustryView }) {
 
       {confirmed.length > 0 && (
         <section className={box} aria-labelledby="industry-confirmed">
-          <h2 id="industry-confirmed" className={heading}>{`초봉이 확인된 ${word}`}</h2>
+          <h2 id="industry-confirmed" className={heading}>초봉이 확인된 회사</h2>
           <p className="text-sm leading-7 text-muted-blue">
-            보도, 지속가능경영보고서, 모집요강, 공공기관 공시로 확인한 첫해 금액입니다. 위의 어림과 다르면 이 금액을 보세요.
+            {`보도, 지속가능경영보고서, 모집요강, 공공기관 공시로 초봉을 확인한 곳입니다. ${CONFIRMED_ENTRY_NOTE} 위의 어림과 다르면 이 금액을 보세요.`}
           </p>
-          <ConfirmedEntryTable entries={confirmed} caption={`초봉이 확인된 ${word}와 출처`} />
+          <ConfirmedEntryTable entries={confirmed} caption={`${word}: 초봉이 확인된 회사와 출처`} />
         </section>
       )}
 
@@ -100,7 +101,7 @@ export default function IndustryRankingMore({ view }: { view: IndustryView }) {
           <p>{ENTRY_METHOD_SENTENCE}</p>
           {gaps.length > 0 && (
             <p>
-              {`자세한 회사 쪽이 있는 곳은 기본급과 성과급을 따로 셈해 이 어림과 다를 수 있습니다. 그 쪽에는 ${gaps
+              {`회사별 연봉 페이지가 있는 곳은 기본급과 성과급을 따로 셈해 이 어림과 다를 수 있습니다. 그 페이지에는 ${gaps
                 .map((gap) => `${josa(gap.name, "은/는")} 약 ${formatManwonKorean(gap.manwon)}`)
                 .join(", ")}으로 적었습니다.`}
             </p>

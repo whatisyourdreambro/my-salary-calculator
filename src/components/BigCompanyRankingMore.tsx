@@ -5,7 +5,7 @@
 // 병렬 라우트 @below 로만 들어간다 — 광고 위로 옮기지 말 것. ★ 서버 전용.
 import Link from "@/components/AppLink";
 import BigCompanyTable from "@/components/BigCompanyTable";
-import ConfirmedEntryTable from "@/components/ConfirmedEntryTable";
+import ConfirmedEntryTable, { CONFIRMED_ENTRY_NOTE } from "@/components/ConfirmedEntryTable";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { josaParticle } from "@/lib/josa";
 import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
@@ -51,7 +51,7 @@ export default function BigCompanyRankingMore() {
       <section className={box} aria-labelledby="big-confirmed">
         <h2 id="big-confirmed" className={heading}>신입 초봉을 확인한 회사</h2>
         <p className="text-sm leading-7 text-muted-blue">
-          {`${BIG_RANK_ROWS}위 안에서 보도, 회사 보고서, 공공기관 공시로 첫해 금액을 확인한 곳입니다. 나머지는 '약'을 붙인 추정입니다.`}
+          {`${BIG_RANK_ROWS}위 안에서 보도, 회사 보고서, 공공기관 공시로 초봉을 확인한 곳입니다. ${CONFIRMED_ENTRY_NOTE} 나머지는 '약'을 붙인 추정입니다.`}
         </p>
         <ConfirmedEntryTable entries={confirmed} caption="신입 초봉을 확인한 대기업과 출처" />
       </section>
@@ -69,7 +69,7 @@ export default function BigCompanyRankingMore() {
             </Link>
           </p>
           <p>
-            {`신입은 성과급을 더한 첫해 총액입니다. 자세한 회사 쪽이 있는 곳은 그 쪽에 적은 추정과 같은 값이고, 없는 ${fitted}곳은 공시 평균연봉으로 어림했습니다. 이 어림은 초봉이 확인된 ${ENTRY_FIT.companies}개 회사에서 평균 ${ENTRY_FIT.meanErrorPct}% 빗나갔습니다.`}
+            {`신입은 성과급을 더한 첫해 총액입니다. 회사별 연봉 페이지가 있는 곳은 그 페이지에 적은 추정과 같은 값이고, 없는 ${fitted}곳은 공시 평균연봉으로 어림했습니다. 이 어림은 초봉이 확인된 ${ENTRY_FIT.companies}개 회사에서 평균 ${ENTRY_FIT.meanErrorPct}% 빗나갔습니다.`}
           </p>
           <p>{`세후 월급은 평균연봉을 열두 달로 나눠 ${CURRENT_RATES_YEAR}년 요율로 셈했습니다. 본인 1명, 비과세 식대 월 20만원 기준입니다.`}</p>
         </div>

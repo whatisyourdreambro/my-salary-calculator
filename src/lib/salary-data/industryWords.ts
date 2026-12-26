@@ -12,12 +12,20 @@
 export interface IndustryWord {
   /** 제목·h1·첫 문단의 업종 이름 */
   word: string;
-  /** 목록의 범위 — 첫 문단의 마지막 문장. 광고 위라 짧게 */
-  scope: string;
+  /** 첫 문장의 주어 — 치는 말로 쓰면 틀린 말이 되는 업종만. SK하이닉스도 제조업이라 '제조업 1위는 브이엠'은 틀린다 */
+  subject?: string;
+  /** 목록의 범위 — 첫 문단의 마지막 문장. 광고 위라 짧게(320~1442px 에서 재어 확인) */
+  scope?: string;
   /** 1위가 치는 말과 성격이 다른 업종: 이 이름의 회사 가운데 1위를 따로 답한다. ksic 은 업종 코드의 앞자리 */
   focus?: { label: string; ksic: string };
+  /** 치는 말이 focus 의 회사만 뜻할 때 — focus 의 1위를 먼저 답하고, 이 말 뒤에 표의 1위를 적는다 */
+  focusFirst?: string;
+  /** 두 집계가 달라 뺐지만 들어 있으면 1위였을 회사(화면 이름) — 검색 설명과 인용문에 '제외'라고 적는다 */
+  without?: string;
   /** 이 말로 찾을 만한데 순위에 없는 회사(공시 이름). 까닭은 자료에서 읽는다: 다른 업종 · 두 집계의 차이 · 비상장 */
   elsewhere: readonly string[];
+  /** 가장 먼저 찾을 만한데 공시 자료에 없는 회사 — 까닭을 손으로 적은 한 문장 */
+  missing?: string;
 }
 
 export const INDUSTRY_WORDS: Readonly<Record<string, IndustryWord>> = {
@@ -38,18 +46,19 @@ export const INDUSTRY_WORDS: Readonly<Record<string, IndustryWord>> = {
   },
   "pharma-bio": {
     word: "제약회사",
-    scope: "바이오도 들어 있습니다.",
+    subject: "제약·바이오",
+    scope: "의료기기도 있습니다.",
     elsewhere: ["녹십자홀딩스", "동아쏘시오홀딩스", "삼성메디슨"],
   },
   construction: {
     word: "건설사",
-    scope: "설계와 발전소 정비, 부동산 회사도 들어 있습니다.",
+    scope: "설계와 정비, 부동산 회사도 들어 있습니다.",
     elsewhere: ["삼성물산", "포스코이앤씨", "롯데건설"],
   },
   automotive: {
     word: "자동차 부품사",
-    scope: "완성차도 들어 있습니다.",
     focus: { label: "부품사", ksic: "303" },
+    focusFirst: "완성차까지 넣으면",
     elsewhere: ["한온시스템", "한국타이어앤테크놀로지", "서연이화", "현대트랜시스"],
   },
   semiconductor: {
@@ -59,7 +68,8 @@ export const INDUSTRY_WORDS: Readonly<Record<string, IndustryWord>> = {
   },
   game: {
     word: "게임회사",
-    scope: "엔씨소프트와 넥슨게임즈는 IT 기업 순위에 있습니다.",
+    scope: "크래프톤은 공시 값이 서로 달라 뺐고, 엔씨소프트는 IT 기업 순위에 있습니다.",
+    without: "크래프톤",
     elsewhere: ["NC", "넥슨게임즈", "크래프톤"],
   },
   "food-beverage": {
@@ -84,8 +94,9 @@ export const INDUSTRY_WORDS: Readonly<Record<string, IndustryWord>> = {
   },
   steel: {
     word: "철강회사",
-    scope: "구리와 아연, 알루미늄 회사도 들어 있습니다.",
+    scope: "비철금속도 들어 있습니다.",
     elsewhere: ["포스코인터내셔널", "포스코퓨처엠", "포스코DX"],
+    missing: "포스코는 상장사가 아니라서, 지주회사인 포스코홀딩스만 순위에 있습니다.",
   },
   "heavy-industry": {
     word: "조선·중공업 회사",
@@ -106,7 +117,7 @@ export const INDUSTRY_WORDS: Readonly<Record<string, IndustryWord>> = {
   },
   "retail-commerce": {
     word: "유통회사",
-    scope: "종합상사도 들어 있습니다.",
+    scope: "LPG 회사와 종합상사도 들어 있습니다.",
     focus: { label: "백화점과 마트", ksic: "471" },
     elsewhere: ["GS리테일", "BGF리테일", "신세계인터내셔날", "무신사", "컬리"],
   },
@@ -153,12 +164,12 @@ export const INDUSTRY_WORDS: Readonly<Record<string, IndustryWord>> = {
   },
   manufacturing: {
     word: "제조업",
-    scope: "기계 회사가 많습니다.",
+    subject: "전자·자동차 등을 뺀 제조업",
     elsewhere: ["삼성전자", "현대자동차", "LG화학"],
   },
   consulting: {
     word: "광고·서비스 회사",
-    scope: "시험기관도 들어 있습니다.",
+    scope: "시험기관도 있습니다.",
     focus: { label: "광고회사", ksic: "713" },
     elsewhere: ["한전기술", "도화엔지니어링"],
   },

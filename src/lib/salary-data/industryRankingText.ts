@@ -7,7 +7,7 @@ import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { dartDisclosed, type DartDisclosedEntry } from "@/data/dart/dartDisclosed";
 import { josa, josaParticle } from "@/lib/josa";
 import { formatManwonKorean, formatManwonRange } from "@/lib/manwonFormat";
-import { ENTRY_FIT } from "./careerEstimate";
+import { ENTRY_FIT, isHoldingCompany } from "./careerEstimate";
 import {
   dartCompanyId,
   DART_RANKING_YEAR,
@@ -44,8 +44,15 @@ export interface IndustryView {
   ranking: IndustryRanking;
   info: IndustryWord;
   path: string;
+  /** 표의 1위 */
   top: RankingRow;
-  /** 1위와 따로 답할 회사 — 치는 말에 맞는 회사(focus) 또는 직원 500명 이상 가운데 1위. 1위와 같으면 null */
+  /** 첫 문장에서 1위라고 답할 회사 — 표의 1위. 치는 말이 focus 의 회사만 뜻하면(자동차 부품사) 그 1위 */
+  first: RankingRow;
+  /** 첫 문장에 이어 적는 또 하나의 1위 — 완성차까지 넣은 1위(자동차 부품사), 지주회사를 뺀 1위(철강회사) */
+  also: { phrase: string; row: RankingRow } | null;
+  /** 1위가 본사만 있는 지주회사인데 업종 이름에는 지주회사가 없다 — 이름 앞에 '지주회사'라고 적는다 */
+  holdingFirst: boolean;
+  /** 1위와 따로 답할 회사 — 치는 말에 맞는 회사(focus) 또는 직원 500명 이상 가운데 1위. 1위와 같거나 also 가 있으면 null */
   second: { label: string; row: RankingRow } | null;
   /** 신입을 어림할 수 있는 모든 회사 — 어림이 높은 순서 */
   entries: readonly EntryRow[];
@@ -55,9 +62,18 @@ export interface IndustryView {
 export function industryView(ranking: IndustryRanking): IndustryView {
   const info = INDUSTRY_WORDS[ranking.industryId];
   const [top] = ranking.allRows;
-  const secondRow = info.focus
-    ? ranking.allRows.find((row) => row.ksicCode?.startsWith(info.focus!.ksic))
-    : ranking.allRows.find((row) => row.employeeCount >= BIG_EMPLOYEES);
+  const focusRow = info.focus && ranking.allRows.find((row) => row.ksicCode?.startsWith(info.focus!.ksic));
+  const holdingTop = isHoldingCompany(top) && !info.word.includes("지주회사");
+  const operating = holdingTop ? ranking.allRows.find((row) => !isHoldingCompany(row)) : undefined;
+  let first = top;
+  let also: IndustryView["also"] = null;
+  if (info.focusFirst && focusRow && focusRow !== top) {
+    first = focusRow;
+    also = { phrase: info.focusFirst, row: top };
+  } else if (operating && operating.employeeCount >= BIG_EMPLOYEES) {
+    also = { phrase: "지주회사를 빼면", row: operating };
+  }
+  const secondRow = info.focus ? focusRow : ranking.allRows.find((row) => row.employeeCount >= BIG_EMPLOYEES);
   const entries = ranking.allRows.flatMap((row) => {
     const manwon = entryEstimate(row);
     return manwon === null ? [] : [{ row, manwon }];
@@ -69,8 +85,11 @@ export function industryView(ranking: IndustryRanking): IndustryView {
     info,
     path: `/salary-db/listed/industry/${ranking.industryId}`,
     top,
+    first,
+    also,
+    holdingFirst: holdingTop && !also,
     second:
-      secondRow && secondRow !== top
+      !also && secondRow && secondRow !== top
         ? { label: info.focus ? josa(info.focus.label, "은/는") : `직원 ${BIG_EMPLOYEES}명 이상은`, row: secondRow }
         : null,
     entries,
@@ -80,22 +99,37 @@ export function industryView(ranking: IndustryRanking): IndustryView {
 
 const entryRange = ({ entries }: IndustryView) => formatManwonRange(entries[entries.length - 1].manwon, entries[0].manwon);
 
+const priced = (row: RankingRow) => `${rowName(row)}(${won(row.avgSalaryManwon)})`;
+/** '현대모비스(1억 3,312만원), 완성차까지 넣으면 기아(1억 3,372만원)' — 첫 문장과 인용문이 함께 쓴다 */
+export const firstPlace = ({ first, also, holdingFirst }: IndustryView) =>
+  `${holdingFirst ? "지주회사 " : ""}${priced(first)}${also ? `, ${also.phrase} ${priced(also.row)}` : ""}`;
+/** 목록을 부르는 말 — 인용문에서 '자동차 부품사 105곳의 1위는 기아'처럼 틀린 말이 되지 않게 한다 */
+export const listName = ({ info, ranking }: IndustryView) =>
+  `${info.subject ?? info.word} ${ranking.companyCount}곳${info.without ? `(${info.without} 제외)` : ""}`;
+
 export const industryTitle = ({ info, ranking }: IndustryView) =>
   `${info.word} 연봉 순위 ${CURRENT_RATES_YEAR} — ${ranking.companyCount}곳 평균연봉과 신입 어림`;
 
 export function industryDescription(view: IndustryView): string {
-  const { info, ranking, top } = view;
+  const { info, ranking, first, also } = view;
+  const place = [
+    info.subject && `${info.subject} `,
+    `1위 ${rowName(first)} ${won(first.avgSalaryManwon)}`,
+    also && `(${also.phrase} ${rowName(also.row)} ${won(also.row.avgSalaryManwon)})`,
+    info.without && `(${info.without} 제외)`,
+  ]
+    .filter(Boolean)
+    .join("");
   // 검색어 '상장사'는 검색 설명 전용 — 화면 글은 '공시기업'과 상장 여부 단서를 쓴다 (591d437de/SEO-04)
-  return `${DART_RANKING_YEAR}년 사업보고서로 본 ${info.word} 연봉 순위입니다. 1위 ${rowName(top)} ${won(top.avgSalaryManwon)}, 중간값 ${won(ranking.medianManwon)}, 신입은 약 ${entryRange(view)}으로 어림됩니다. 상장사 ${ranking.companyCount}곳의 평균연봉과 신입 초봉 어림, 직원 수, 평균 근속을 견줬습니다.`;
+  return `${DART_RANKING_YEAR}년 사업보고서로 본 ${info.word} 연봉 순위입니다. ${place}, 중간값 ${won(ranking.medianManwon)}, 신입은 약 ${entryRange(view)}으로 어림됩니다. 상장사 ${ranking.companyCount}곳의 평균연봉과 ${also ? "신입 어림을" : "신입 초봉 어림, 직원 수, 평균 근속을"} 견줬습니다.`;
 }
 
 /** 첫 문단 — 첫 광고 위라 종전 문단보다 줄이 늘면 안 된다(320~1442px 에서 재어 확인) */
 export function industryLead(view: IndustryView): string {
-  const { info, ranking, top, second } = view;
-  const secondName = second && rowName(second.row);
+  const { info, ranking, also, second } = view;
   return [
-    `${DART_RANKING_YEAR}년 ${info.word} 평균연봉 1위는 ${rowName(top)}(${won(top.avgSalaryManwon)})이고 ${ranking.companyCount}곳의 중간값은 ${won(ranking.medianManwon)}, 신입 어림은 약 ${entryRange(view)}입니다.`,
-    second && `${second.label} ${secondName}(${won(second.row.avgSalaryManwon)})${josaParticle(secondName!, "이/가")} 1위입니다.`,
+    `${DART_RANKING_YEAR}년 ${info.subject ?? info.word} 평균연봉 1위는 ${firstPlace(view)}${also ? "입니다." : "이고"} ${ranking.companyCount}곳의 중간값은 ${won(ranking.medianManwon)}, 신입 어림은 약 ${entryRange(view)}입니다.`,
+    second && `${second.label} ${priced(second.row)}${josaParticle(rowName(second.row), "이/가")} 1위입니다.`,
     info.scope,
   ]
     .filter(Boolean)
@@ -137,18 +171,19 @@ function elsewhereSentences(info: IndustryWord): string[] {
   const places = info.elsewhere.map(elsewhereOf).filter((place): place is Elsewhere => place !== null);
   const of = (kind: Elsewhere["kind"]) => places.filter((place) => place.kind === kind);
   const named = (list: Elsewhere[]) => josa(list.map((place) => place.name).join("·"), "은/는");
-  const priced = (list: Elsewhere[]) =>
+  const pricedList = (list: Elsewhere[]) =>
     `${list.map((place) => `${place.name}(${won(place.manwon)})`).join("·")}${josaParticle(list[list.length - 1].name, "은/는")}`;
   const groups = [...new Set(of("ranked").map((place) => place.industryId!))].map(
     (id) => `${named(of("ranked").filter((place) => place.industryId === id))} ${INDUSTRY_WORDS[id].word}`,
   );
   return [
+    ...(info.missing ? [info.missing] : []),
     ...(groups.length ? [`${groups.join(", ")} 순위에 있습니다.`] : []),
-    ...(of("none").length ? [`${priced(of("none"))} 순위를 따로 만들지 않은 업종입니다.`] : []),
+    ...(of("none").length ? [`${pricedList(of("none"))} 순위를 따로 만들지 않은 업종에 있습니다.`] : []),
     ...(of("diverged").length
-      ? [`${priced(of("diverged"))} 회사가 적은 1인 평균 급여(괄호 안)와 급여총액을 직원 수로 나눈 값이 ${RANKING_DIVERGENCE_MAX_PCT}% 넘게 달라 뺐습니다.`]
+      ? [`${pricedList(of("diverged"))} 회사가 적은 1인 평균 급여(괄호 안)와 급여총액을 직원 수로 나눈 값이 ${RANKING_DIVERGENCE_MAX_PCT}% 넘게 달라 뺐습니다.`]
       : []),
-    ...(of("unlisted").length ? [`${priced(of("unlisted"))} 상장사가 아니라서 뺐습니다(괄호 안은 ${DART_RANKING_YEAR}년 평균 급여).`] : []),
+    ...(of("unlisted").length ? [`${pricedList(of("unlisted"))} 상장사가 아니라서 뺐습니다(괄호 안은 ${DART_RANKING_YEAR}년 평균 급여).`] : []),
   ];
 }
 
@@ -162,7 +197,7 @@ export function industryFaq(view: IndustryView): Faq[] {
         `공시 평균연봉으로 어림하면 첫해 약 ${entryRange(view)}이고 중간값은 약 ${won(view.entryMedian)}입니다(성과급 포함, ${DART_RANKING_YEAR}년 사업보고서).`,
         `사업보고서에는 신입 초봉이 없어 어림한 값이고, 평균 ${ENTRY_FIT.meanErrorPct}% 빗나갑니다.`,
         confirmed.length > 0 &&
-          `초봉이 확인된 곳은 ${confirmed.slice(0, 5).map((entry) => `${entry.name} ${won(entry.manwon)}(${entry.year}년)`).join(", ")}입니다.`,
+          `초봉이 확인된 곳의 첫해 금액은 ${confirmed.slice(0, 5).map((entry) => `${entry.name} ${won(entry.manwon)}(${entry.year}년)`).join(", ")}입니다.`,
         "실제 금액은 채용 공고와 근로계약서로 확인하세요.",
       ]
         .filter(Boolean)

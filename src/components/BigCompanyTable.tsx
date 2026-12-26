@@ -5,6 +5,7 @@
 // 줄 높이는 이름 한 줄에 53px, 두 줄에 71px — 종전 표의 72px 를 넘지 않는다(본 쪽 표 아래에 광고가 있다).
 // 글자 크기는 칸마다 적는다: globals.css 의 td 기본값이 table 에 적은 크기를 덮는다. 서버 컴포넌트.
 import Link from "@/components/AppLink";
+import SoftBreak from "@/components/SoftBreak";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import type { BigCompanyRow } from "@/lib/salary-data/bigCompanyRanking";
 
@@ -32,7 +33,7 @@ export default function BigCompanyTable({ rows, caption }: { rows: readonly BigC
             <td className="py-[9px] pl-2.5 pr-1 text-center text-sm font-black tabular-nums text-navy sm:px-4 sm:text-base">{row.rank}</td>
             <td className="w-full px-1.5 py-[9px] sm:w-auto sm:px-3">
               <span className="block text-[13px] font-bold leading-[18px] text-navy min-[360px]:text-sm min-[360px]:leading-[18px] sm:text-base sm:leading-5">
-                {row.href ? <Link href={row.href} className="hover:text-electric hover:underline">{row.name}</Link> : row.name}
+                {row.href ? <Link href={row.href} className="hover:text-electric hover:underline"><SoftBreak>{row.name}</SoftBreak></Link> : <SoftBreak>{row.name}</SoftBreak>}
               </span>
               <span className="block text-[11px] font-medium leading-4 text-faint-blue">{row.industry}</span>
             </td>

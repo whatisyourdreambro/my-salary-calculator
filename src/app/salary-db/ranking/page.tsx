@@ -42,7 +42,8 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const NOTICE = "평균연봉은 사업보고서의 급여총액을 직원 수로 나눈 값입니다. 신입은 초봉이 확인된 회사만 그대로 적었고, '약'이 붙은 값은 어림입니다. 회사가 발표한 순위가 아니며 실제 급여를 보장하지 않습니다. 틀린 곳이 있다면 사이트 문의로 알려주세요.";
+// 확인된 초봉도 자료의 금액 그대로가 아니다(성과급이 빠져 있으면 더했다) — '그대로 적었다'고 쓰지 않는다
+const NOTICE = "평균연봉은 사업보고서의 급여총액을 직원 수로 나눈 값입니다. 신입은 확인된 초봉에 성과급을 더한 값이고, '약'이 붙은 값은 어림입니다. 회사가 발표한 순위가 아니며 실제 급여를 보장하지 않습니다. 틀린 곳은 사이트 문의로 알려주세요.";
 
 const EXPLANATION = `평균연봉은 신입부터 부장까지 모든 직원의 평균이고 성과급이 들어 있습니다(등기임원 제외). 그래서 성과급을 많이 준 해에는 순위가 오릅니다. 신입은 성과급을 더한 첫해 금액입니다. ${BIG_OPEN_ROWS + 1}~${BIG_RANK_ROWS}위와 셈한 방법, 초봉을 확인한 자료는 아래에 있습니다.`;
 
@@ -86,7 +87,7 @@ export default function CompanyRankingPage() {
 
       <div className="page-width max-w-3xl">
         {/* 값의 성격 — 평균연봉은 공시, 신입은 확인된 초봉이거나 추정이라는 것을 표보다 먼저 밝힌다 */}
-        <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[13px] leading-relaxed text-amber-900">
+        <div className="mb-8 break-keep rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[13px] leading-relaxed text-amber-900">
           {/* 굵은 글씨는 '안내' 하나만 — 웹 글꼴이 도착할 때 낱말이 줄 사이를 건너뛰어 화면 밀림(CLS)이 커진다(2026-12-25) */}
           <strong className="font-bold">⚠️ 안내</strong>{` · ${NOTICE}`}
         </div>

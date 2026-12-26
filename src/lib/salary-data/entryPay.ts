@@ -3,7 +3,9 @@
 // 순위 쪽(업종 28쪽·대기업 순위)이 쓰는 신입 연봉과 회사 이름 (2026-12-26). ★ 서버 전용 — 회사 자료와 공시 자료를 읽는다.
 //
 // 신입 연봉은 세 갈래다. 모두 성과급을 더한 첫해 총액(만원)이다.
-//   1) 확인된 초봉: 보도·지속가능경영보고서·모집요강(entryPayReported) 또는 공공기관의 알리오 공시 초임(publicEntryPay)
+//   1) 확인된 초봉: 보도·지속가능경영보고서·모집요강(entryPayReported) 또는 공공기관의 알리오 공시 초임(publicEntryPay).
+//      ★ entryPayReported 의 금액은 자료에 적힌 초봉 그대로가 아니다 — 자료에 성과급이 없으면 더한 첫해 총액이다(44곳 가운데 22곳이 자료보다 크다.
+//      현대글로비스는 자료로 약 3,950만원, 총액 7,200만원). 그래서 화면에는 '초봉을 확인한 곳의 첫해 금액'이라고 적고, 자료에 그 금액이 있다고 하지 않는다.
 //   2) 회사 쪽의 추정: 자세한 회사 쪽(/salary-db/[id])의 제목과 연봉표에 적힌 신입 금액
 //   3) 어림: 상장사 쪽과 같은 식 careerEstimate — 공시 평균연봉으로 셈한다
 // 업종 순위의 표는 모두 3) 하나로 셈해 같은 잣대로 견주고, 1)은 마지막 광고 아래에 출처와 함께 따로 싣는다.
@@ -22,10 +24,10 @@ import { DART_FISCAL_YEAR } from "./dartRankingGuards";
 /** 회사 쪽 이름에서 끝의 병기 괄호('삼성E&A (삼성엔지니어링)')를 뺀다 — 비교 쪽·광고 아래 블록과 같은 표기 */
 const shortName = (name: string) => name.replace(/\s*\([^()]*\)$/, "");
 
-/** 화면에 쓰는 회사 이름 — 자세한 회사 쪽이 있으면 그 쪽의 이름, 없으면 공시 이름 */
+/** 화면에 쓰는 회사 이름 — 자세한 회사 쪽이 있으면 그 쪽의 이름, 없으면 공시 이름. 그 쪽이 바뀐 이름을 괄호에 둔 곳('아프리카TV (SOOP)')은 공시 이름 */
 export function rowName(row: Pick<RankingRow, "companyId" | "nameKo">): string {
   const company = row.companyId ? companyRepository.getById(row.companyId) : undefined;
-  return company ? shortName(company.name.ko) : row.nameKo;
+  return !company || company.name.ko.endsWith(`(${row.nameKo})`) ? row.nameKo : shortName(company.name.ko);
 }
 
 /** 신입 연봉 어림(만원) — 상장사 쪽과 같은 식. 어림할 수 없는 회사(직원 50명 미만, 직원이 적은 지주회사, 외국 회사)는 null */
@@ -40,6 +42,7 @@ export function companyPageEntry(companyId: string): number | null {
 export interface ConfirmedEntry {
   companyId: string;
   name: string;
+  /** 첫해 금액(만원) — 자료의 초봉에 성과급이 없으면 더한 값이라 자료에 적힌 금액보다 클 수 있다 */
   manwon: number;
   url: string;
   publisher: string;

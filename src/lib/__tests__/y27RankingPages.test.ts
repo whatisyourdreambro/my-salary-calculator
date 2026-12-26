@@ -2,6 +2,7 @@
 // - 제목·h1 은 '증권사 연봉 순위 2026' 꼴이고 서로 다르다. 첫 문장이 답이다(1위와 금액, 중간값, 신입 어림의 범위).
 // - 업종 표의 신입은 모두 상장사 쪽과 같은 식(careerEstimate)이고, 확인된 초봉은 마지막 광고 아래에 출처와 함께 따로 있다.
 // - 대기업 순위는 직원 1,000명 이상 공시기업의 평균연봉이다. 확인된 초봉에는 '약'이 없고 나머지에는 있다.
+// - 첫 문장은 목록에 실제로 든 회사와 맞아야 한다: 부품사 1위로 완성차를, 철강회사 1위로 지주회사만을 말하지 않는다(2026-12-26 두 번째 확인).
 // - 광고의 종류·순서·자리는 종전과 같다. 광고 위 높이는 브라우저로 잰다(시험은 표가 화면보다 넓어질 폭 지정이 없는지만 본다).
 import { readFileSync } from "node:fs";
 import { createElement, type ReactNode } from "react";
@@ -31,6 +32,8 @@ import IndustryBelow from "@/app/salary-db/@below/listed/industry/[industryId]/p
 import RankingBelow from "@/app/salary-db/@below/ranking/page";
 import IndustryPage, { generateMetadata, generateStaticParams } from "@/app/salary-db/listed/industry/[industryId]/page";
 import RankingPage, { metadata as rankingMetadata } from "@/app/salary-db/ranking/page";
+import { CONFIRMED_ENTRY_NOTE } from "@/components/ConfirmedEntryTable";
+import SoftBreak from "@/components/SoftBreak";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { josaParticle } from "@/lib/josa";
 import { formatManwonKorean } from "@/lib/manwonFormat";
@@ -43,7 +46,7 @@ import {
   divergedBigCompanies,
   unlistedBigCompanies,
 } from "@/lib/salary-data/bigCompanyRanking";
-import { careerEstimate, ENTRY_FIT } from "@/lib/salary-data/careerEstimate";
+import { careerEstimate, ENTRY_FIT, isHoldingCompany, MIN_HOLDING_EMPLOYEES } from "@/lib/salary-data/careerEstimate";
 import {
   DART_INDUSTRY_PAGE_MODIFIED,
   DART_RANKING_PAGE_MODIFIED,
@@ -51,16 +54,28 @@ import {
   industryRankings,
   INDUSTRY_TEXT_REVISED_DATE,
   rankedRows,
+  type RankingRow,
 } from "@/lib/salary-data/dartRanking";
 import { companyPageEntry, confirmedByIndustry, confirmedEntries, entryEstimate, rowName } from "@/lib/salary-data/entryPay";
-import { elsewhereOf, industryFaq, industryLead, industryTitle, industryView, pageEntryGaps } from "@/lib/salary-data/industryRankingText";
+import {
+  elsewhereOf,
+  firstPlace,
+  industryDescription,
+  industryFaq,
+  industryLead,
+  industryTitle,
+  industryView,
+  listName,
+  pageEntryGaps,
+} from "@/lib/salary-data/industryRankingText";
 import { INDUSTRY_WORDS } from "@/lib/salary-data/industryWords";
 import { seniorRankingRows } from "@/lib/salary-data/seniorRanking";
 import { searchIndex } from "@/lib/searchIndex";
 
 const won = formatManwonKorean;
+/** 태그를 뺀 글. <wbr> 는 줄을 나눌 자리일 뿐이라 빈칸 없이 잇는다 */
 const plain = (html: string) =>
-  html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ");
+  html.replace(/<wbr\/?>/g, "").replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ");
 const jsonLd = (html: string) =>
   [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]) as Record<string, unknown>);
 const visible = (html: string) => html.replace(/<script\b[\s\S]*?<\/script>/g, "");
@@ -76,6 +91,8 @@ const industryHtml = async (industryId: string) => renderToStaticMarkup(await In
 const industryBelowHtml = async (industryId: string) =>
   renderToStaticMarkup(createElement("div", null, await IndustryBelow({ params: Promise.resolve({ industryId }) })));
 const views = industryRankings.map(industryView);
+const viewOf = (industryId: string) => views.find((view) => view.ranking.industryId === industryId)!;
+const priced = (row: RankingRow) => `${rowName(row)}(${won(row.avgSalaryManwon)})`;
 
 describe("업종 순위 28쪽 — 말과 제목", () => {
   it("모든 업종에 말이 있고, 남는 말도 없다", () => {
@@ -110,7 +127,12 @@ describe("업종 순위 28쪽 — 말과 제목", () => {
     expect(INDUSTRY_WORDS["travel-leisure"].word).not.toContain("여행");
     expect(INDUSTRY_WORDS.consulting.word).not.toContain("컨설팅");
     expect(ksic("automotive").filter((code) => code.startsWith("301")).length).toBeGreaterThan(1);
-    expect(INDUSTRY_WORDS.automotive.scope).toContain("완성차");
+    expect(industryLead(viewOf("automotive"))).toContain("완성차까지 넣으면");
+    expect(ksic("pharma-bio").filter((code) => code.startsWith("271")).length).toBeGreaterThan(30);
+    expect(industryLead(viewOf("pharma-bio"))).toContain("의료기기");
+    // 유통회사 1위 E1 은 LPG 회사다 — 까닭을 적지 않으면 틀린 말로 읽힌다
+    expect(ksic("retail-commerce")[0]).toBe("46713");
+    expect(industryLead(viewOf("retail-commerce"))).toContain("LPG");
     expect(ksic("finance").filter((code) => code.startsWith("6499")).length).toBeGreaterThan(30);
     expect(INDUSTRY_WORDS.finance.word + INDUSTRY_WORDS.finance.scope).toContain("지주회사");
     expect(ksic("consumer-goods").filter((code) => !code.startsWith("32"))).toEqual(["12000"]); // 담배 회사 하나, 나머지는 가구
@@ -119,15 +141,47 @@ describe("업종 순위 28쪽 — 말과 제목", () => {
     }
   });
 
+  it("첫 문장의 1위가 틀린 말이 되지 않는다 — 부품사에 완성차, 철강회사에 지주회사, 제조업에 전자를 뺀 것을 함께 적는다", () => {
+    for (const view of views) {
+      const { ranking, top, info } = view;
+      const texts = [industryLead(view), `${listName(view)}의 1위는 ${firstPlace(view)}다`];
+      // 본사만 있는 지주회사가 1위면 지주회사라고 적는다(업종 이름에 지주회사가 있는 곳은 이미 적혀 있다)
+      if (isHoldingCompany(top)) for (const text of texts) expect(text, info.word).toContain("지주회사");
+      expect(industryDescription(view).length, industryDescription(view)).toBeLessThanOrEqual(155);
+      expect(listName(view), info.word).toContain(`${ranking.companyCount}곳`);
+    }
+    const [mobis, kia] = ["현대모비스", "기아"].map((name) => viewOf("automotive").ranking.allRows.find((row) => row.nameKo === name)!);
+    expect(industryLead(viewOf("automotive"))).toContain(`자동차 부품사 평균연봉 1위는 ${priced(mobis)}, 완성차까지 넣으면 ${priced(kia)}입니다.`);
+    expect(industryDescription(viewOf("automotive"))).toContain("1위 현대모비스 1억 3,312만원(완성차까지 넣으면 기아 1억 3,372만원)");
+    expect(firstPlace(viewOf("steel"))).toBe("포스코홀딩스(1억 5,162만원), 지주회사를 빼면 고려아연(1억 2,140만원)");
+    expect(firstPlace(viewOf("fashion-beauty"))).toMatch(/^지주회사 한세예스24홀딩스\(/);
+    // SK하이닉스도 제조업이고 이 목록의 1위보다 높다
+    const [first] = viewOf("manufacturing").ranking.allRows;
+    expect(rankedRows.find((row) => row.nameKo === "SK하이닉스")!.avgSalaryManwon).toBeGreaterThan(first.avgSalaryManwon);
+    expect(industryLead(viewOf("manufacturing"))).toContain("전자·자동차 등을 뺀 제조업 평균연봉 1위는");
+    expect(listName(viewOf("manufacturing"))).toBe("전자·자동차 등을 뺀 제조업 412곳");
+    // 크래프톤은 어느 값으로 보아도 게임회사 1위인데 두 값이 달라 빠졌다
+    expect(elsewhereOf("크래프톤")!.manwon).toBeGreaterThan(viewOf("game").top.avgSalaryManwon);
+    expect(industryLead(viewOf("game"))).toContain("크래프톤은 공시 값이 서로 달라 뺐고");
+    expect(industryDescription(viewOf("game"))).toContain("(크래프톤 제외)");
+    expect(listName(viewOf("game"))).toBe("게임회사 23곳(크래프톤 제외)");
+    expect(industryFaq(viewOf("steel"))[2].answer).toContain("포스코는 상장사가 아니라서, 지주회사인 포스코홀딩스만 순위에 있습니다.");
+  });
+
   it("첫 문장이 답이다 — 1위와 금액, 중간값, 신입 어림의 범위. 직원이 적은 회사가 1위면 큰 회사의 1위도 적는다", () => {
     for (const view of views) {
-      const { ranking, top, second, entries, info } = view;
+      const { ranking, top, first: answer, also, second, entries, info } = view;
       const lead = industryLead(view);
-      const [first] = lead.split(/(?<=다\.) /);
-      expect(first, info.word).toBe(
-        `${DART_RANKING_YEAR}년 ${info.word} 평균연봉 1위는 ${rowName(top)}(${won(top.avgSalaryManwon)})이고 ${ranking.companyCount}곳의 중간값은 ${won(ranking.medianManwon)}, 신입 어림은 약 ${entries.at(-1)!.manwon.toLocaleString("ko-KR")}~${won(entries[0].manwon)}입니다.`,
+      const rest = `${ranking.companyCount}곳의 중간값은 ${won(ranking.medianManwon)}, 신입 어림은 약 ${entries.at(-1)!.manwon.toLocaleString("ko-KR")}~${won(entries[0].manwon)}입니다.`;
+      const holding = isHoldingCompany(top) && !also && !info.word.includes("지주회사") ? "지주회사 " : "";
+      expect(lead, info.word).toMatch(new RegExp(`^${DART_RANKING_YEAR}년 `));
+      expect(lead, info.word).toContain(
+        also
+          ? `${info.word} 평균연봉 1위는 ${priced(answer)}, ${also.phrase} ${priced(also.row)}입니다. ${rest}`
+          : `${info.subject ?? info.word} 평균연봉 1위는 ${holding}${priced(top)}이고 ${rest}`,
       );
-      if (top.employeeCount < 500) expect(second, info.word).not.toBeNull();
+      expect([answer, also?.row], info.word).toContain(top);
+      if (top.employeeCount < 500) expect(second ?? also, info.word).not.toBeNull();
       if (second) {
         const name = rowName(second.row);
         expect(lead, info.word).toContain(`${name}(${won(second.row.avgSalaryManwon)})${josaParticle(name, "이/가")} 1위입니다.`);
@@ -151,6 +205,9 @@ describe("업종 순위 28쪽 — 표와 광고", () => {
       expect(tables[0].index).toBeGreaterThan(firstAd);
       expect(tables[0].index).toBeLessThan(secondAd);
       expect(html.slice(tables[0].index, secondAd)).toContain(`신입은 공시 평균으로 어림한 값입니다(평균 오차 ${ENTRY_FIT.meanErrorPct}%).`);
+      // 앞 표에 빈칸이 여럿이면 까닭을 바로 아래에 적는다
+      const blanks = ranking.topRows.slice(0, 20).filter((row) => careerEstimate(row) === null).length;
+      expect(plain(html.slice(tables[0].index, secondAd)).includes("'—'는 작은 회사와 지주회사, 외국 회사입니다."), info.word).toBe(blanks > 1);
       if (tables[1]) expect(tables[1].index).toBeGreaterThan(secondAd);
       expect(html.lastIndexOf('aria-label="업종 핵심 지표"')).toBeLessThan(firstAd);
 
@@ -170,6 +227,23 @@ describe("업종 순위 28쪽 — 표와 광고", () => {
       });
     }
   }, 40_000);
+
+  it("작은 지주회사 본사는 신입을 어림하지 않는다 — 업종 코드가 지주회사가 아니어도(세아홀딩스는 철강, NICE 는 회사 본부)", async () => {
+    let checked = 0;
+    for (const { ranking } of views) {
+      for (const row of ranking.allRows) {
+        if (!/홀딩스$|지주$/.test(row.nameKo) && !row.ksicCode?.startsWith("6499") && !row.ksicCode?.startsWith("715")) continue;
+        if (row.employeeCount >= MIN_HOLDING_EMPLOYEES) continue;
+        checked += 1;
+        expect(entryEstimate(row), row.nameKo).toBeNull();
+      }
+    }
+    expect(checked).toBeGreaterThan(60);
+    const names = viewOf("steel").entries.map(({ row }) => row.nameKo);
+    expect(names).not.toContain("세아홀딩스");
+    expect(names).toContain("POSCO홀딩스"); // 524명
+    expect(plain(await industryBelowHtml("steel"))).toContain(`직원이 ${MIN_HOLDING_EMPLOYEES}명보다 적은 지주회사`);
+  });
 
   it("휴대폰에서 옆으로 밀지 않는다 — 폭을 못박지 않고, 직원 수와 근속은 640px 부터", async () => {
     const html = visible(await industryHtml("securities"));
@@ -230,6 +304,10 @@ describe("업종 순위 28쪽 — 마지막 광고 아래", () => {
       expect(html, entry.name).toContain(`href="${entry.url.replace(/&/g, "&amp;")}"`);
       expect(plain(html)).toContain(`${won(entry.manwon)} ${entry.publisher} (${entry.year}년)`);
     }
+    // 금액은 자료의 초봉에 성과급을 더한 첫해 금액이다 — 자료에 그 금액이 적혀 있는 것처럼 쓰지 않는다
+    expect(plain(html)).toContain(CONFIRMED_ENTRY_NOTE);
+    expect(html).toContain(">첫해 금액</th>");
+    expect(industryFaq(viewOf("pharma-bio"))[0].answer).toContain("초봉이 확인된 곳의 첫해 금액은 ");
     // 공공기관은 알리오 공시 초임 — 어림이 아니라 공시 값
     expect(confirmedByIndustry.get("energy")!.find((entry) => entry.companyId === "kepco")).toMatchObject({ official: true, year: DART_RANKING_YEAR });
     for (const entry of confirmedEntries.values()) {
@@ -254,6 +332,24 @@ describe("업종 순위 28쪽 — 마지막 광고 아래", () => {
     expect(elsewhereOf("크래프톤")).toMatchObject({ kind: "diverged" });
     expect(elsewhereOf("한국투자증권")).toMatchObject({ kind: "unlisted" });
     expect(elsewhereOf("하나투어")).toMatchObject({ kind: "none" });
+  });
+
+  it("이름은 낱말 앞에서만 나뉘고 글자는 그대로다. 바뀐 이름이 괄호에 있는 회사는 공시 이름을 쓴다", () => {
+    const render = (name: string) => renderToStaticMarkup(createElement(SoftBreak, null, name));
+    expect(render("LG에너지솔루션")).toContain("LG<wbr/>에너지<wbr/>솔루션");
+    expect(render("한화에어로스페이스")).toContain("한화<wbr/>에어로<wbr/>스페이스");
+    expect(render("미래에셋생명")).toContain("미래에셋<wbr/>생명");
+    expect(render("기아")).toBe("기아");
+    for (const row of rankedRows) {
+      const name = rowName(row);
+      expect(plain(render(name)).trim(), name).toBe(name);
+    }
+    expect(rowName(rankedRows.find((row) => row.nameKo === "SOOP")!)).toBe("SOOP");
+  });
+
+  it("방문자 글에서 페이지를 '회사 쪽'이라고 하지 않는다 — '회사 측'으로 읽힌다", async () => {
+    for (const { info, ranking } of views) expect(plain(await industryBelowHtml(ranking.industryId)), info.word).not.toMatch(/회사 쪽|그 쪽/);
+    expect(plain(renderToStaticMarkup(createElement(RankingBelow)))).not.toMatch(/회사 쪽|그 쪽/);
   });
 
   it("회사 쪽의 신입 금액이 어림과 크게 다르면 그 금액을 알린다", async () => {
@@ -329,7 +425,8 @@ describe("대기업 연봉 순위 (/salary-db/ranking)", () => {
       }
     }
     expect(confirmed).toBeGreaterThanOrEqual(8);
-    expect(plain(html)).toContain("'약'이 붙은 값은 어림입니다");
+    expect(plain(html)).toContain("신입은 확인된 초봉에 성과급을 더한 값이고, '약'이 붙은 값은 어림입니다");
+    expect(plain(below)).toContain(CONFIRMED_ENTRY_NOTE);
     expect(plain(html)).not.toContain("공식 순위");
   });
 

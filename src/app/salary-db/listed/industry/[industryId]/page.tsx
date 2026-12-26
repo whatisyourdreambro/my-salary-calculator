@@ -18,6 +18,7 @@ import { notFound } from "next/navigation";
 import Link from "@/components/AppLink";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import SoftBreak from "@/components/SoftBreak";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbLd, faqLd, itemListLd, datasetLd } from "@/lib/structuredData";
 import {
@@ -34,11 +35,13 @@ import {
 import { ENTRY_FIT } from "@/lib/salary-data/careerEstimate";
 import { entryEstimate, rowName } from "@/lib/salary-data/entryPay";
 import {
+  firstPlace,
   industryDescription,
   industryFaq,
   industryLead,
   industryTitle,
   industryView,
+  listName,
 } from "@/lib/salary-data/industryRankingText";
 import { INDUSTRY_WORDS } from "@/lib/salary-data/industryWords";
 import { averageTenure, getStaffPayByCorp } from "@/lib/salary-data/staffPay";
@@ -88,10 +91,10 @@ function IndustryRankTable({ rows, caption }: { rows: RankingRow[]; caption: str
                 <td className={`${text} w-full p-0 font-bold text-navy sm:w-auto`}>
                   {row.href ? (
                     <Link href={row.href} className={`${name} hover:text-electric hover:underline`}>
-                      {rowName(row)}
+                      <SoftBreak>{rowName(row)}</SoftBreak>
                     </Link>
                   ) : (
-                    <span className={name}>{rowName(row)}</span>
+                    <span className={name}><SoftBreak>{rowName(row)}</SoftBreak></span>
                   )}
                 </td>
                 <td className={`${text} whitespace-nowrap px-1.5 py-[7px] text-right font-black tabular-nums text-electric sm:px-3`}>
@@ -135,9 +138,11 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
   if (!r) notFound();
 
   const view = industryView(r);
-  const { path, top } = view;
-  const { word } = view.info;
+  const { path } = view;
+  const { word, subject = word } = view.info;
   const capped = r.companyCount > r.topRows.length;
+  // 앞 표에 '—'가 여럿이면 까닭을 덧붙인다(한 곳뿐인 업종은 표가 짧아 광고 위에 자리가 없다)
+  const blanks = r.topRows.slice(0, 20).filter((row) => entryEstimate(row) === null).length > 1;
   const listItems = rankingItemListItems(r.topRows.slice(0, 50), (row) => `${rowName(row)} 평균연봉`);
 
   const crumbs = [
@@ -159,7 +164,7 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
           datasetLd({
             name: `${word} 평균연봉 순위 (${DART_RANKING_YEAR}년 사업보고서)`,
             // META-11 — Google Dataset description 50자 이상: 사업연도·가중 평균까지 업종 고유 값으로
-            description: `DART 사업보고서 ${DART_RANKING_YEAR} 사업연도 기준 ${word} 공시기업 ${r.companyCount}곳의 평균연봉·직원 수·근속연수 순위 데이터 (직원 수 가중 평균 ${formatManwonKorean(r.weightedAvgManwon)})`,
+            description: `DART 사업보고서 ${DART_RANKING_YEAR} 사업연도 기준 ${subject} 공시기업 ${r.companyCount}곳의 평균연봉·직원 수·근속연수 순위 데이터 (직원 수 가중 평균 ${formatManwonKorean(r.weightedAvgManwon)})`,
             url: path,
             // 페이지 수정일(글과 표를 바꾼 날) — 보이는 '데이터 기준일'은 DART_RANKING_DATE 그대로
             dateModified: DART_INDUSTRY_PAGE_MODIFIED,
@@ -221,9 +226,9 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
             </p>
           )}
           <IndustryRankTable rows={r.topRows.slice(0, 20)} caption={`${word} 평균연봉 순위와 신입 연봉 어림`} />
-          {/* 한 줄이어야 한다(320px 에서도) — 셈법은 마지막 광고 아래에 있다 */}
+          {/* 320px 에서도 한 줄, 까닭을 붙이면 두 줄 — 표의 줄을 낮춰 만든 자리(20줄에 26px) 안이다. 셈법은 마지막 광고 아래에 있다 */}
           <p className="mt-1.5 text-xs leading-4 text-muted-blue">
-            {`신입은 공시 평균으로 어림한 값입니다(평균 오차 ${ENTRY_FIT.meanErrorPct}%).`}
+            {`신입은 공시 평균으로 어림한 값입니다(평균 오차 ${ENTRY_FIT.meanErrorPct}%).${blanks ? " '—'는 작은 회사와 지주회사, 외국 회사입니다." : ""}`}
           </p>
           {/* 20위 경계(20곳 이하 업종은 표 직후) 본문 광고 — R2 A1 (운영자 승인 2026-08-31) */}
           <GuideMidAd />
@@ -290,7 +295,7 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
           </p>
           {/* 인용 복사 — R2 B4 (운영자 승인 2026-08-31): 데이터 변수 기반 빌드타임 생성 */}
           <CitationCopyButton
-            quote={`${DART_RANKING_YEAR} 사업연도 DART 공시 ${word} ${r.companyCount}곳의 평균연봉은 직원 수 가중 평균 ${formatManwonKorean(r.weightedAvgManwon)}, 중위 ${formatManwonKorean(r.medianManwon)}이며, 1위는 ${rowName(top)}(${formatManwonKorean(top.avgSalaryManwon)})다.`}
+            quote={`${DART_RANKING_YEAR} 사업연도 DART 공시 ${listName(view)}의 평균연봉은 직원 수 가중 평균 ${formatManwonKorean(r.weightedAvgManwon)}, 중위 ${formatManwonKorean(r.medianManwon)}이며, 1위는 ${firstPlace(view)}다.`}
             path={path}
             quoteId={`industry-${r.industryId}`}
             sourceLabel="공시기업 공시 연봉 DB"
