@@ -600,3 +600,10 @@ import { guideSupplements202612 } from "./supplements-2026-12";
 for (const [slug, html] of Object.entries(guideSupplements202612)) {
   guideSupplements[slug] = (guideSupplements[slug] ?? "") + html;
 }
+
+// ── 2026-12-26 대기업·중견기업·중소기업 / 직급별 / 생산직·사무직 연봉 세 편의 긴 표·질문·출처 — 본문은 supplements-pay-stats.ts.
+import { guideSupplementsPayStats } from "./supplements-pay-stats";
+for (const [slug, html] of Object.entries(guideSupplementsPayStats)) {
+  if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
+  guideSupplements[slug] = html;
+}

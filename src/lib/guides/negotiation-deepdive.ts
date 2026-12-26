@@ -1,5 +1,20 @@
 // src/lib/guides/negotiation-deepdive.ts
 // 연봉 협상 카테고리 6편 unique 본문
+//
+// career-change-mid-level(직급별 연봉)은 2026-12-26 통계로 새로 썼다. 표의 숫자는 src/data/payStats2026.ts, 세후 월급은 현행 요율에서 나온다.
+// 광고 두 자리는 글 길이와 제목 위치로 정해진다 — 고치면 y27GuideAdSplits.test.ts 를 보고 모든 폭에서 다시 잰다.
+import {
+  BANK_GRADE_MIDDLE_2025,
+  BIG_COMPANY_GRADE_ESTIMATE_2022,
+  EXEC_PAY_1000_PLUS_2025,
+  EXEC_PAY_BY_EMPLOYEES_2025,
+  GRADE_PAY_2024,
+  PAY_BY_CAREER_2025,
+  SME_GRADE_SURVEY_2022,
+} from "@/data/payStats2026";
+import { GRADE_NAMES, NET_BASIS, annualCell, netMonth, row, strong, won } from "@/lib/payStatsText";
+
+const OFFICE = GRADE_PAY_2024.office;
 
 export const negotiationGuides = [
  {
@@ -420,92 +435,71 @@ export const negotiationGuides = [
 
  {
  slug: "career-change-mid-level",
- title: "5~10년차 경력자 이직: 시니어 점프와 임원급 진입의 갈림길",
- description: "5년차 시니어 점프 시점, 8년차 리더십 검증, 10년차 임원급 진입. 직급별 협상 포인트.",
+ title: "직급별 연봉 2026 — 사원, 대리·과장·차장·부장, 임원",
+ description: "사무직 사원급 4,135만·대리급 5,404만·과장급 7,546만·부장급 9,255만원(2024년 추정).",
  category: "커리어",
  tags: ["경력 이직", "시니어", "리더십", "임원"],
  level: "고급" as const,
  publishedDate: "2026-03-25",
  views: 0,
  content: `
-<p class="lead">5~10년차 경력자의 이직은 단순 연봉 점프가 아닌 <strong>커리어 트랙의 분기점</strong>입니다. 시니어 → 리드 → 임원급으로 가는 길에서 잘못된 이직 한 번에 5년을 잃을 수 있습니다.</p>
+<p class="lead">사무직의 평균 연봉은 <strong>사원급 ${won(OFFICE[0][0])}, 대리급 ${won(OFFICE[1][0])}, 과장·차장급 ${won(OFFICE[2][0])}, 부장급 ${won(OFFICE[3][0])}</strong>으로 추정됩니다(고용노동부, 2024년). 대기업 임원은 2025년 평균 보수의 가운데 값이 <strong>${won(EXEC_PAY_1000_PLUS_2025.median)}</strong>입니다.</p>
 
-<h2>📊 IT 회사 평균 급여 (2025년)</h2>
-<div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
+<h2>사원·대리·과장·부장 평균 연봉</h2>
 <table class="w-full text-sm">
-<thead><tr><th>회사</th><th>평균 근속</th><th>1인 평균 급여</th></tr></thead>
+<thead><tr><th>직급</th><th>평균 연봉</th><th>가운데 값</th><th>세후 월급</th></tr></thead>
 <tbody>
-<tr><td><a href="/salary-db/naver">네이버</a></td><td>7.7년</td><td>1.46억</td></tr>
-<tr><td><a href="/salary-db/samsung-sds">삼성SDS</a></td><td>17.2년</td><td>1.38억</td></tr>
-<tr><td><a href="/salary-db/kakao">카카오</a></td><td>6.3년</td><td>1.09억</td></tr>
+${OFFICE.map(([mean, , median], i) => row(GRADE_NAMES[i], strong(won(mean)), won(median), netMonth(mean))).join("\n")}
 </tbody>
 </table>
-<p class="mt-3 text-sm">각 회사 2025년 사업보고서의 전 직원 평균입니다. 직급별 연봉은 공시되지 않습니다.</p>
-</div>
+<p>직원 100명 이상인 일터의 전일제 사무관리직을 추정한 값입니다. 상여금은 들어 있고 야근·휴일수당은 빠져 있습니다. 세후 월급은 ${NET_BASIS}으로 셈했습니다.</p>
+<p>직급 이름은 저희가 붙였습니다. 고용노동부 임금직업포털은 실무 지원자, 실무 담당자, 실무 전문가, 팀·부서관리자의 네 단계로만 나눕니다.</p>
 
-<h2>🎯 5년차 — 시니어 점프 시점</h2>
-<p>주니어에서 시니어로 가는 골든타임. 회사 내 승진과 외부 이직 중 선택.</p>
-<ul>
-<li><strong>회사 내 승진</strong>: 안정적이지만 인상 폭이 작은 편</li>
-<li><strong>외부 이직</strong>: 연봉 협상 가능, 대신 적응 비용</li>
-</ul>
-<p><strong>외부 이직이 유리한 경우:</strong> 본인 회사가 업계 평균보다 낮은 인상률, 직급 정체, 커리어 패스 한계.</p>
+<h2>큰 회사 과장·부장은 얼마나 더 받나</h2>
+<table class="w-full text-sm">
+<thead><tr><th>직급</th><th>100~299명</th><th>300명 이상</th></tr></thead>
+<tbody>
+${OFFICE.map(([, , , , small, big], i) => row(GRADE_NAMES[i], annualCell(small), annualCell(big))).join("\n")}
+</tbody>
+</table>
+<p>같은 추정치를 일터 한 곳의 직원 수로 나눈 평균입니다. 과장·차장급은 300명 이상인 곳이 1,919만원, 부장급은 2,190만원 많습니다. 100명이 안 되는 일터는 이 자료에 없습니다.</p>
 
-<h2>🎯 8년차 — 리더십 검증의 시기</h2>
-<p>리드/팀장 직무로 점프하느냐, 시니어로 머무르느냐의 갈림길. 두 가지 패스의 차이:</p>
-<div class="bg-card p-6 rounded-xl border border-border shadow-sm">
-<p><strong>리더십 트랙 (People Manager):</strong></p>
-<ul>
-<li>팀원 N명 관리, 평가·채용·해고 권한</li>
-<li>임원급(Director, VP)으로 이어지는 길</li>
-<li>실무는 줄고 회의·의사결정 중심</li>
-</ul>
-<p class="mt-3"><strong>전문가 트랙 (Individual Contributor):</strong></p>
-<ul>
-<li>스태프·프린시플 엔지니어 등 전문가 직급</li>
-<li>실무 중심, 깊이 있는 기술 의사결정</li>
-<li>대기업·외국계는 IC 트랙 연봉도 매우 높음</li>
-<li>본인 적성에 맞다면 IC가 더 행복</li>
-</ul>
-</div>
+<h2>중소기업 대리·과장·부장 연봉</h2>
+<table class="w-full text-sm">
+<thead><tr><th>직급</th><th>평균 연봉</th><th>세후 월급</th></tr></thead>
+<tbody>
+${SME_GRADE_SURVEY_2022.map(([grade, pay]) => row(grade, strong(won(pay)), netMonth(pay))).join("\n")}
+</tbody>
+</table>
+<p>잡코리아가 2022년 4월 중소기업에 다니는 4년제 대졸 직장인 969명에게 물은 평균입니다. 저희가 찾은 중소기업 직급별 조사 가운데 가장 새것이지만 2022년 금액입니다.</p>
 
-<h2>🎯 10년차 — 임원급 진입</h2>
-<p>10년차 이상은 일반 직원이 아니라 <strong>회사 운영의 한 축</strong>으로 평가됩니다. 협상 포인트가 달라짐:</p>
-<ul>
-<li>직급·직책의 의미가 연봉보다 큼</li>
-<li>스톡옵션·RSU 대규모 부여</li>
-<li>임원 보수 + 퇴직금 별도 처리</li>
-<li>회사 비전·전략에 미치는 영향력</li>
-</ul>
+<h2>대기업 대리·과장·부장 연봉</h2>
+<table class="w-full text-sm">
+<thead><tr><th>직급</th><th>평균 연봉</th><th>세후 월급</th></tr></thead>
+<tbody>
+${BIG_COMPANY_GRADE_ESTIMATE_2022.map(([grade, pay]) => row(grade, strong(won(pay)), netMonth(pay))).join("\n")}
+</tbody>
+</table>
+<p>사람인이 2022년 1월에 낸 매출 100대 기업의 추정치입니다. 94곳의 사업보고서와 국민연금 자료로 셈했고, 회사에 물은 값이 아닙니다. 은행은 연차보고서에 직급별 평균을 공시합니다. 2025년 은행 12곳의 가운데 값은 책임자(흔히 과장·차장)가 약 ${won(BANK_GRADE_MIDDLE_2025.manager)}이고 성과급이 들어 있습니다.</p>
 
-<h2>🚀 경력자 이직 협상 5가지 포인트</h2>
-<h3>1. 직급 매칭 — 한 단계 위로</h3>
-<p>현재 시니어 → 새 회사에서 리드급으로 점프 협상. 회사가 직급을 맞춰주지 않으면 연봉만 올려도 장기적으로 손해.</p>
+<h2>대기업 임원 연봉</h2>
+<table class="w-full text-sm">
+<thead><tr><th>회사 직원 수</th><th>임원 1인 평균</th><th>세후 월급</th></tr></thead>
+<tbody>
+${EXEC_PAY_BY_EMPLOYEES_2025.map(([size, , pay]) => row(size, strong(won(pay)), netMonth(pay))).join("\n")}
+</tbody>
+</table>
+<p>2025년 사업보고서에 적힌 미등기임원(상무, 전무처럼 이사회에 들지 않은 임원)의 1인 평균 보수를 회사끼리 줄 세운 가운데 값입니다. 대표이사 같은 등기임원은 빠졌습니다. 직원 1,000명 이상인 287곳을 합치면 ${won(EXEC_PAY_1000_PLUS_2025.median)}으로 직원 평균의 3.2배입니다.</p>
 
-<h3>2. 사이닝 보너스 적극 협상</h3>
-<p>시니어 이상은 이전 회사 RSU 손실이 큼. 사이닝 보너스로 보상 요구.</p>
-
-<h3>3. 책임 범위 명확화</h3>
-<p>"시니어 백엔드 개발자"인데 실제로 PM 역할까지 하라고 하면 직급·연봉 재협상.</p>
-
-<h3>4. 보고 라인 확인</h3>
-<p>누구한테 보고하는지가 본인 영향력을 결정. CEO 직속 vs 팀장 산하 vs 매니저 산하.</p>
-
-<h3>5. 1년차 평가 기준</h3>
-<p>"1년 후 어떤 성과를 내야 좋은 평가를 받는지" 명확히 합의. 모호한 KPI는 위험.</p>
-
-<h2>⚠️ 흔한 실수</h2>
-<ul>
-<li><strong>연봉만 보고 직급 무시</strong>: 시니어 → 시니어 이직은 5년 후 또 같은 자리</li>
-<li><strong>회사 규모만 비교</strong>: 본인이 받을 책임·영향력이 더 중요</li>
-<li><strong>스타트업 옵션의 환상</strong>: 비상장 옵션은 IPO/M&A 전까지 가치 0</li>
-<li><strong>"한 곳만 면접" 협상</strong>: 시니어급도 평행 면접 필수. 카드 없으면 협상 못 함</li>
-<li><strong>인맥에 너무 의존</strong>: 인맥 채용은 처우 협상이 어려운 경우 많음</li>
-</ul>
-
-<h2>📝 결론</h2>
-<p>5~10년차는 인생에서 커리어가 가장 빠르게 가속하는 시기입니다. <strong>시니어 점프 → 리더십 검증 → 임원급 진입</strong>의 3단계를 5년 단위로 의식적으로 설계해야 합니다. 1번의 잘못된 이직에 5년을 잃을 수 있고, 1번의 좋은 이직이 5년을 앞당길 수 있습니다.</p>
-<p>본인의 시장 가치 비교는 <a href="/salary-db">회사별 연봉 데이터베이스</a>에서, 향후 커리어 시뮬레이션은 <a href="/pro/career-planner">커리어 플래너</a>에서 가능합니다.</p>
+<h2>직급 대신 경력으로 본 연봉</h2>
+<table class="w-full text-sm">
+<thead><tr><th>경력</th><th>전체</th><th>대졸 이상</th></tr></thead>
+<tbody>
+${PAY_BY_CAREER_2025.map(([years, all, college]) => row(years, annualCell(all), annualCell(college))).join("\n")}
+</tbody>
+</table>
+<p>고용노동부가 2025년 6월에 조사한 상용직의 평균이고, 초과수당과 상여금이 들어 있습니다. 중견기업의 대리·과장 연봉만 따로 낸 자료는 찾지 못했습니다. 중견기업의 연차별 평균은 <a href="/guides/big-corp-vs-mid-2026">대기업·중견기업·중소기업 평균 연봉</a>에 있습니다.</p>
+<p class="text-sm">기준일: 2026-12-26. 은행·회사별 직급 표와 출처는 이 글 맨 아래에 있습니다.</p>
 `.trim(),
  },
 ];

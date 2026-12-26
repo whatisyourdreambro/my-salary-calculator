@@ -13,7 +13,7 @@ const years = (n: number) => `${(Math.round(n * 10 + 1e-6) / 10).toFixed(1)}년`
 
 describe("1인 평균 급여·근속 표는 회사 페이지의 공시 값과 같다", () => {
   it.each([
-    ["career-change-mid-level", ["naver", "samsung-sds", "kakao"]],
+    // career-change-mid-level 은 2026-12-26 직급별 연봉 통계로 새로 써 이 표가 없다(y27PayStats.test.ts 가 숫자를 지킨다)
     ["foreign-company-korea-2026", ["samsung-electronics", "naver", "kakao"]],
     ["public-sector-vs-private", ["kepco", "korail", "hyundai", "samsung-electronics"]],
   ] as const)("%s", (slug, ids) => {

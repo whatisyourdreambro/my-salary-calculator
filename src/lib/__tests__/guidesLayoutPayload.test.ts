@@ -7,6 +7,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
+import { GUIDE_CONTENT_REVISED_PAY_STATS } from "@/lib/guideContentRevisions.payStats";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { koGuideCards } from "@/lib/guidesData";
 import { fitPhoneTables } from "@/lib/phoneTables";
@@ -14,6 +15,12 @@ import GuideBelow from "@/app/guides/@below/[slug]/page";
 
 /** 항목 하나의 상한 (2026-12-25 최대 nurse-salary) */
 const ITEM_LIMIT = 12_000;
+/**
+ * 회사·은행·업종 표가 곧 답인 연봉 통계 세 편(2026-12-26)의 상한. 본문은 광고 높이 때문에 늘릴 수 없어 긴 표가 모두 여기 있다.
+ * 같은 태그가 되풀이되어 압축하면 한 편에 2.8~4.1KB 다.
+ */
+const TABLE_ITEM_LIMIT = 18_000;
+const limitOf = (slug: string) => (slug in GUIDE_CONTENT_REVISED_PAY_STATS ? TABLE_ITEM_LIMIT : ITEM_LIMIT);
 
 const render = async (slug: string) =>
   renderToStaticMarkup(createElement("div", null, await GuideBelow({ params: Promise.resolve({ slug }) })));
@@ -29,8 +36,8 @@ describe("가이드 보강 — 쪽마다 자기 항목만", () => {
     expect(readFileSync("src/components/GuideSupplement.tsx", "utf8")).not.toMatch(/^["']use client["']/m);
   });
 
-  it.each(Object.entries(guideSupplements))(`%s: ${ITEM_LIMIT.toLocaleString("en-US")}B 이하`, (_slug, html) => {
-    expect(Buffer.byteLength(html)).toBeLessThanOrEqual(ITEM_LIMIT);
+  it.each(Object.entries(guideSupplements))(`%s: ${ITEM_LIMIT.toLocaleString("en-US")}B(표가 답인 글은 ${TABLE_ITEM_LIMIT.toLocaleString("en-US")}B) 이하`, (slug, html) => {
+    expect(Buffer.byteLength(html)).toBeLessThanOrEqual(limitOf(slug));
   });
 
   it("항목이 있는 글은 그 항목 하나만, 없는 글은 아무것도 그리지 않는다", async () => {

@@ -341,7 +341,7 @@ export const hubs: Hub[] = [
           { label: "삼성 연봉협상 가이드", href: "/samsung-negotiation-2026", desc: "대기업 연봉협상 전략" },
           { label: `성과급 계산기 ${bonusCalcCountKo} 모음`, href: "/calc/bonus-calculators", desc: "회사별 지급률·시즌 캘린더" },
           { label: "삼성전자 성과급 계산기", href: "/calc/samsung-bonus", desc: "OPI·TAI 세후 실수령" },
-          { label: "2026 신입사원 가이드", href: "/new-employee-2026", desc: "사회초년생 필수 금융 세팅" },
+          { label: "신입 초봉 평균", href: "/new-employee-2026", desc: "회사 크기·학력별 초봉" },
           { label: "성과급 세금 계산기", href: "/tools/finance/bonus", desc: "성과급·인센티브 세금 계산" },
           { label: "실업급여 계산기", href: "/calc/unemployment-benefit", desc: "평균임금·근무기간별 구직급여" },
         ],

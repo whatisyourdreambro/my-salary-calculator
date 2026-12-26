@@ -47,6 +47,8 @@ import { trendBriefGuides } from "@/lib/guides/trend-briefs";
 // 검색 전용 설명(META-07 2차)의 최저임금·구직급여 금액은 정본 상수에서 (verify:tax 감시 리터럴을 이 파일에 쓰지 않는다)
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { GRADE_PAY_2024, JOBKOREA_COMPANY_PAY, OCCUPATION_PAY_2025 } from "@/data/payStats2026";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 // 레거시 rawGuides 50편의 고유 본문 (2026-08-15 재작성 — 전편 출처 검증).
 // (구 generateExpertContent 템플릿 본문을 대체 — 템플릿은 2026-08 점검에서 제거됨)
@@ -381,6 +383,11 @@ const wonKo = (n: number) => n.toLocaleString("ko-KR");
 const META_MINIMUM_WAGE_2026 = `2026년 최저임금은 시급 ${wonKo(MINIMUM_WAGE_2026.hourly)}원, 주휴 포함 월 ${wonKo(MINIMUM_WAGE_2026.monthly)}원입니다. 2027년은 시급 ${wonKo(MINIMUM_WAGE_2027.hourly)}원(월 ${wonKo(MINIMUM_WAGE_2027.monthly)}원)으로 고시됐습니다. 산입범위·수습 감액·미달 시 대응을 정리했습니다.`;
 const META_MINIMUM_WAGE_IMPACT_2026 = `내 월급이 최저임금 미달인지는 월급을 209시간으로 나눠 2026년 시급 ${wonKo(MINIMUM_WAGE_2026.hourly)}원과 비교하면 됩니다. 2027년 1월부터는 ${wonKo(MINIMUM_WAGE_2027.hourly)}원이 기준이며, 미달 시 차액 청구 방법을 정리했습니다.`;
 const META_UNEMPLOYMENT_2026 = `2026년 이직자의 실업급여는 평균임금의 60%로 하루 상한 ${wonKo(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원, 하한 ${wonKo(unemploymentDailyLowerBound())}원입니다. 가입기간·나이별 120~270일 수급 기간과 자발적 퇴사 인정 사유, 고용24 신청 절차를 정리했습니다.`;
+// 2026-12-26 연봉 통계 세 편 — 금액은 표와 같은 정본(src/data/payStats2026.ts)에서 온다. 화면 요약(description)은 카드 줄 수 때문에 더 짧다.
+const [GRADE_1, GRADE_2, GRADE_3, GRADE_4] = GRADE_PAY_2024.office.map(([mean]) => formatManwonKorean(mean));
+const META_PAY_BY_SIZE = `대기업 평균 연봉은 ${formatManwonKorean(JOBKOREA_COMPANY_PAY.big.mean)}, 중견기업 ${formatManwonKorean(JOBKOREA_COMPANY_PAY.mid.mean)}, 중소기업 ${formatManwonKorean(JOBKOREA_COMPANY_PAY.small.mean)}입니다(잡코리아 2026년 11월). 정부 통계의 월급을 나이별, 근속별, 직원 수별로 나누고 세후 월급을 함께 적었습니다.`;
+const META_PAY_BY_GRADE = `사무직 평균 연봉은 사원급 ${GRADE_1}, 대리급 ${GRADE_2}, 과장·차장급 ${GRADE_3}, 부장급 ${GRADE_4}으로 추정됩니다(고용노동부 2024년). 대기업·중소기업·은행의 직급별 연봉과 임원 보수도 있습니다.`;
+const META_PAY_BY_WORK = `2025년 평균 연봉은 사무직 ${formatManwonKorean(OCCUPATION_PAY_2025[1][1])}, 생산직 ${formatManwonKorean(OCCUPATION_PAY_2025[2][1])}입니다(고용노동부). 고졸·전문대졸 생산직과 사무직 비교, 경력별 연봉, 대기업 생산직 공시 금액과 초봉, 세후 월급을 정리했습니다.`;
 
 // 검색 결과(meta description) 전용 설명 — META-07 (2026-09-25 감사).
 // 설명이 50자 미만이던 39편만 80~120자로 보강한다: 검색 구절로 시작, 구체 수치 1개, 이모지 없음.
@@ -465,6 +472,10 @@ const guideMetaDescriptions: Record<string, string> = {
 //   광고 아래 보강(supplements-two-home-law.ts)에 있다.
 //   검색 설명은 T2 문구 + 적용 시점 한 문장(META-07 규칙 80~120자, guideFactCorrections.test).
 const guideKeywordMetaDescriptions: Record<string, string> = {
+ // 2026-12-26 출처 없는 옛 글을 통계로 새로 쓴 세 편 — 화면 요약은 옛 요약보다 길어지지 않게 줄이고 나머지 금액은 여기에
+ "big-corp-vs-mid-2026": META_PAY_BY_SIZE,
+ "career-change-mid-level": META_PAY_BY_GRADE,
+ "industry-best-jobs-2026": META_PAY_BY_WORK,
  // 2026-12-26 사업부·계열사 표로 다시 쓴 글
  "samsung-opi-forecast-2027": "삼성 OPI 2026년분은 2027년 1월 말 지급 예정으로 보도됐습니다. 삼성전자 사업부별 예상·확정 지급률 2년치와 디스플레이·전기·SDI·생명·중공업 등 계열사 표, 연봉별 세후 금액을 모았습니다.",
  "child-fund-gift-strategy-2026": "자녀 0세에 2,000만원 비과세 증여 → 연 7% 운용 가정 → 18세 6,760만원. 부모 종합소득과 분리, 세대 간 자산 이전. 세금·수수료 전 금액이며 수익률은 보장되지 않습니다.",

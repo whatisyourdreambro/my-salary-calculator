@@ -1,5 +1,27 @@
 // src/lib/guides/company-realestate-deepdive.ts
 // 회사 비교 4편 + 부동산/대출 5편 unique 본문
+//
+// big-corp-vs-mid-2026(대기업·중견기업·중소기업 평균 연봉)과 industry-best-jobs-2026(생산직·사무직 연봉)은 2026-12-26 통계로 새로 썼다.
+// 표의 숫자는 src/data/payStats2026.ts, 세후 월급은 현행 요율에서 나온다. 문장 속 숫자와 자료가 어긋나면 y27PayStatPages.test.ts 가 실패한다.
+// 광고 두 자리는 글 길이와 제목 위치로 정해진다 — 고치면 y27GuideAdSplits.test.ts 를 보고 모든 폭에서 다시 잰다. 긴 표는 광고 아래 보강(supplements-pay-stats.ts)에 둔다.
+import {
+  COMPANY_MONTHLY_2024 as SIZE,
+  COMPANY_MONTHLY_BY_AGE_2024,
+  GRADE_PAY_2024,
+  HIGH_SCHOOL_PAY_2025,
+  JOBKOREA_COMPANY_PAY,
+  JOBKOREA_PAY_BY_YEARS,
+  LATE_TWENTIES_BY_WORK_2025,
+  OCCUPATION_PAY_2025,
+  OCCUPATION_PAY_BY_CAREER_2025,
+  PAY_STAT_LINKS as LINK,
+  PRODUCTION_PAY_COMPANIES_2025,
+} from "@/data/payStats2026";
+import { NET_BASIS, PRODUCTION_ROWS, annualCell, annualCellStacked, companyLink, monthCell, netMonth, oneLine, row, strong, won } from "@/lib/payStatsText";
+
+const WORK = Object.fromEntries(OCCUPATION_PAY_2025.map(([work, pay]) => [work, pay])) as Record<(typeof OCCUPATION_PAY_2025)[number][0], number>;
+/** 정부 추정의 생산기능직 세 단계 — 포털의 이름 그대로 */
+const PRODUCTION_STEPS = ["1단계 (실무 지원자)", "2단계 (실무 담당자)", "3단계 (실무 전문가)"];
 
 export const companyRealEstateGuides = [
  // ─────────────────────────────────────────────────
@@ -7,100 +29,64 @@ export const companyRealEstateGuides = [
  // ─────────────────────────────────────────────────
  {
  slug: "big-corp-vs-mid-2026",
- title: "대기업 vs 중견기업 vs 스타트업: 30대 직장인 선택 가이드",
- description: "대기업 안정성, 중견기업 직급 점프, 스타트업 옵션 잭팟 - 3가지 회사 유형의 차이와 본인 적합성 분석.",
+ title: "대기업·중견기업·중소기업 평균 연봉 2026: 나이·경력별",
+ description: "2024년 말 월평균은 대기업 613만원, 중소기업 307만원입니다. 중견기업 평균 연봉은 5,135만원입니다.",
  category: "커리어",
  tags: ["대기업", "중견기업", "스타트업", "이직"],
  level: "중급" as const,
  publishedDate: "2026-04-22",
  views: 0,
  content: `
-<p class="lead">"대기업 가야 안정적이지" vs "스타트업 옵션 잭팟" — 답은 본인 라이프 스테이지·위험 성향에 달렸습니다. <strong>대기업 vs 중견 vs 스타트업의 차이</strong>를 솔직히 비교합니다.</p>
+<p class="lead">대기업에서 일한 사람은 2024년 12월에 평균 <strong>${won(SIZE.big.mean)}</strong>, 중소기업은 <strong>${won(SIZE.small.mean)}</strong>을 받았습니다(세전, 국가데이터처). 중견기업의 평균 연봉은 <strong>${won(JOBKOREA_COMPANY_PAY.mid.mean)}</strong>입니다(잡코리아, 2026년 11월 발표).</p>
 
-<h2>📊 3가지 회사 유형 핵심 비교</h2>
-<div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
+<h2>대기업·중소기업 평균 월급과 연봉</h2>
 <table class="w-full text-sm">
-<thead><tr><th>구분</th><th>대기업</th><th>중견기업</th><th>스타트업 B+</th></tr></thead>
+<thead><tr><th>회사</th><th>월평균</th><th>열두 달이면</th><th>세후 월급</th></tr></thead>
 <tbody>
-<tr><td>승진 속도</td><td>느림</td><td>빠름</td><td>매우 빠름</td></tr>
-<tr><td>안정성</td><td>매우 높음</td><td>중간</td><td>낮음</td></tr>
-<tr><td>학습 속도</td><td>느림</td><td>중간</td><td>매우 빠름</td></tr>
-<tr><td>워라밸</td><td>중간</td><td>회사별</td><td>회사별</td></tr>
-<tr><td>옵션·RSU</td><td>대기업 RSU 일부</td><td>거의 없음</td><td>옵션 잭팟 가능</td></tr>
+${row("대기업", strong(won(SIZE.big.mean)), won(SIZE.big.mean * 12), netMonth(SIZE.big.mean * 12))}
+${row("중소기업", strong(won(SIZE.small.mean)), won(SIZE.small.mean * 12), netMonth(SIZE.small.mean * 12))}
 </tbody>
 </table>
-<p class="mt-3 text-sm">대졸 초임 평균은 300인 이상 5,001만원, 30~299인 3,595만원입니다(<a href="https://www.hankyung.com/article/202501120596Y" target="_blank" rel="noopener noreferrer">경총, 2023년 기준</a>).</p>
-</div>
+<p>월급 순서로 줄을 세웠을 때 한가운데 사람은 대기업 ${won(SIZE.big.median)}, 중소기업 ${won(SIZE.small.median)}으로 평균보다 적습니다. 국가데이터처는 중견기업을 대기업에 넣어 세고, 시간제 일자리도 함께 셉니다. 세후 월급은 ${NET_BASIS}으로 셈했고 아래 표도 같습니다.</p>
 
-<h2>🏢 대기업 (삼성·SK·현대·LG·네이버·카카오 등)</h2>
-<h3>장점</h3>
+<h2>중견기업 평균 연봉</h2>
+<table class="w-full text-sm">
+<thead><tr><th>회사</th><th>평균 연봉</th><th>세후 월급</th></tr></thead>
+<tbody>
+${row("대기업", strong(won(JOBKOREA_COMPANY_PAY.big.mean)), netMonth(JOBKOREA_COMPANY_PAY.big.mean))}
+${row("중견기업", strong(won(JOBKOREA_COMPANY_PAY.mid.mean)), netMonth(JOBKOREA_COMPANY_PAY.mid.mean))}
+${row("중소기업", strong(won(JOBKOREA_COMPANY_PAY.small.mean)), netMonth(JOBKOREA_COMPANY_PAY.small.mean))}
+</tbody>
+</table>
+<p>잡코리아에 모인 회사별 연봉 자료의 평균입니다. 중견기업의 가운데 절반은 ${won(JOBKOREA_COMPANY_PAY.mid.p25)}에서 ${won(JOBKOREA_COMPANY_PAY.mid.p75)} 사이입니다. 정부 통계에서는 중견기업만 따로 낸 평균 연봉을 찾지 못했습니다. 위의 월급 표와는 세는 사람이 달라 두 표의 금액을 서로 빼면 안 됩니다.</p>
+
+<h2>나이별 월급: 20대부터 60대까지</h2>
+<table class="w-full text-sm">
+<thead><tr><th>나이</th><th>대기업</th><th>중소기업</th></tr></thead>
+<tbody>
+${COMPANY_MONTHLY_BY_AGE_2024.map(([age, big, , small]) => row(age, monthCell(big), monthCell(small))).join("\n")}
+</tbody>
+</table>
+<p>2024년 12월의 월평균입니다(국가데이터처). 대기업은 50대까지 오르고, 중소기업은 40대의 355만원이 가장 높습니다. 대기업 월급은 20대에 중소기업의 1.5배, 40대에 2.1배, 50대에 2.3배입니다. 회사 크기를 가리지 않은 평균은 <a href="/career-stages-2026">연령별 평균 연봉</a>에 있습니다.</p>
+
+<h2>연차별 연봉: 3년차, 5년차, 10년차</h2>
+<table class="w-full text-sm">
+<thead><tr><th>연차</th><th>대기업</th><th>중견기업</th><th>중소기업</th></tr></thead>
+<tbody>
+${JOBKOREA_PAY_BY_YEARS.map(([years, big, mid, small]) => row(years, annualCellStacked(big), annualCellStacked(mid), annualCellStacked(small))).join("\n")}
+</tbody>
+</table>
+<p>최근 3년 동안 잡코리아에 올라온 이력서의 평균입니다(2026년 11월 발표). 중소기업은 2~3년차가 3,504만원, 4~6년차가 3,828만원이고 10년차부터 5,000만원을 넘습니다. 대기업과 중소기업의 차이는 1년차까지 544만원이지만 10년차 이상에서는 2,726만원입니다.</p>
+
+<h2>평균이 감추는 것</h2>
 <ul>
-<li>안정성 — 폐업·구조조정 위험 낮음</li>
-<li>체계적 교육·복지 (어린이집·자녀학자금·해외연수)</li>
-<li>커리어 brand 효과 (대기업 → 중견·스타트업 이직 시 우대)</li>
-<li>대출·금융 우대 (주담대 금리·신용대출 한도)</li>
+<li><strong>일하는 형태</strong>: 임시·일용직을 빼면 더 높습니다. 상용직의 2025년 평균 연봉은 직원 300명 미만 일터가 4,783만원, 300명 이상이 7,957만원입니다(<a href="${LINK.workplace}" target="_blank" rel="noopener noreferrer">고용노동부</a>, 초과수당과 상여금 포함).</li>
+<li><strong>연차</strong>: 중소기업에서 3~5년 일한 사람의 2025년 월급은 평균 333만원으로, 대기업에 들어간 지 1년이 안 된 사람(345만원)보다 적었습니다(<a href="${LINK.kosi}" target="_blank" rel="noopener noreferrer">중소벤처기업연구원</a>).</li>
+<li><strong>업종</strong>: 2025년 제조업은 300명 미만 일터의 연봉이 300명 이상의 50%였고, 금융·보험업은 79%였습니다(고용노동부).</li>
+<li><strong>중소기업에 80%가 다닌다는 말</strong>: 혼자 일하는 사장 약 667만 명까지 센 2024년 숫자입니다. 이들을 빼면 73%입니다.</li>
 </ul>
-<h3>단점</h3>
-<ul>
-<li>승진 속도 느림</li>
-<li>관료주의·정치 (특히 임원급)</li>
-<li>큰 폭 연봉 점프 어려움 (시스템 통일)</li>
-</ul>
-
-<h3>적합한 사람</h3>
-<p>안정성 우선, 결혼·자녀 계획, 장기 근무 의지, 보수적 성향.</p>
-
-<h2>🏢 중견기업 (300~3,000명 규모)</h2>
-<h3>장점</h3>
-<ul>
-<li>대기업 대비 직급 점프 빠름</li>
-<li>한 사람이 여러 영역 담당 → 학습 속도 빠름</li>
-<li>의사결정 빠름 (CEO와 거리 가까움)</li>
-<li>업종별로 워라밸 좋은 회사 多</li>
-</ul>
-<h3>단점</h3>
-<ul>
-<li>회사별 편차 큼 — '좋은 중견' 찾기가 핵심</li>
-<li>복지 대기업 대비 부족</li>
-<li>연봉 평균이 대기업보다 낮음</li>
-<li>인지도 낮은 회사는 이직 시 brand 효과 약함</li>
-</ul>
-
-<h3>적합한 사람</h3>
-<p>대기업 안정성보다 빠른 성장 원함, 30대 이전 적극 학습, 본인 영역 만들기.</p>
-
-<h2>🚀 스타트업 (시리즈 B+)</h2>
-<h3>장점</h3>
-<ul>
-<li>매우 빠른 승진</li>
-<li>옵션·RSU 큰 부여 (회사 IPO/매각 시 잭팟)</li>
-<li>의사결정 매우 빠름 — CEO와 직접 소통</li>
-<li>새 기술·트렌드 학습 매우 빠름</li>
-</ul>
-<h3>단점</h3>
-<ul>
-<li>회사 폐업 리스크</li>
-<li>급여 변동성 — 펀딩 어려우면 동결·삭감</li>
-<li>워라밸 단계별 — 초기엔 매우 나쁨</li>
-<li>옵션 잭팟은 IPO/M&A 성공 시만</li>
-</ul>
-
-<h3>적합한 사람</h3>
-<p>20~30대 초반, 위험 감수 가능, 빠른 학습 원함, 옵션 잭팟에 관심.</p>
-
-<h2>💼 라이프 스테이지별 추천</h2>
-<h3>20대 후반 ~ 30대 초 (미혼)</h3>
-<p><strong>스타트업 또는 중견기업</strong>. 학습·성장 우선. 1~2년 후 더 좋은 회사 이직 발판.</p>
-
-<h3>30대 중반 (결혼·내집 계획)</h3>
-<p><strong>대기업 또는 안정 중견</strong>. 주택담보대출, 자녀 어린이집, 안정적 소득 필요.</p>
-
-<h3>40대 (자산 안정화)</h3>
-<p><strong>본인 강점 따라</strong>. 임원급 진입 가능한 곳, 또는 부수입·창업 발판.</p>
-
-<h2>📝 결론</h2>
-<p>"어떤 회사가 좋은가"는 절대 답 없습니다. <strong>본인의 라이프 스테이지·위험 성향·목표에 맞는 선택</strong>이 정답. 대기업 = 안정, 중견 = 점프, 스타트업 = 잭팟의 본질을 이해하고 결정하세요.</p>
-<p>회사별 평균 연봉 비교는 <a href="/salary-db">회사별 연봉 데이터베이스</a>에서 시작하세요.</p>
+<p>신입은 <a href="/new-employee-2026">중소기업·중견기업·대기업 초봉</a>, 사원부터 임원까지는 <a href="/guides/career-change-mid-level">직급별 연봉</a>, 일의 종류는 <a href="/guides/industry-best-jobs-2026">생산직·사무직 연봉</a>에 있습니다.</p>
+<p class="text-sm">기준일: 2026-12-26. 직원 수·업종·근속으로 나눈 표와 출처는 이 글 맨 아래에 있습니다.</p>
 `.trim(),
  },
 
@@ -271,109 +257,69 @@ export const companyRealEstateGuides = [
 
  {
  slug: "industry-best-jobs-2026",
- title: "2026 직군별 연봉 순위: AI·반도체·바이오 vs 전통 산업",
- description: "AI 엔지니어 1.5억 vs 사무직 5,000만 - 2026년 가장 연봉 높은 직군 TOP 10과 진입 경로.",
+ title: "생산직·사무직 연봉 평균 2026 — 고졸 생산직, 경력별",
+ description: "2025년 평균 연봉은 사무직 5,930만원, 생산직 5,058만원입니다. 고졸 생산직은 4,888만원입니다.",
  category: "커리어",
  tags: ["연봉 순위", "AI 엔지니어", "반도체 연봉", "고연봉 직군"],
  level: "중급" as const,
  publishedDate: "2026-04-08",
  views: 0,
  content: `
-<p class="lead">2026년 직군별 연봉 격차는 더 벌어졌습니다. <strong>AI·반도체·바이오 = 사무직의 2~3배</strong>. 본인 직군이 어디 위치한지 파악하고, 점프 경로를 설계하세요.</p>
+<p class="lead">2025년 상용직의 평균 연봉은 <strong>사무직 ${won(WORK["사무직"])}, 생산직 ${won(WORK["생산직"])}</strong>입니다(고용노동부). 고졸만 보면 생산직 <strong>${won(HIGH_SCHOOL_PAY_2025.production)}</strong>, 사무직 ${won(HIGH_SCHOOL_PAY_2025.office)}으로 비슷합니다.</p>
 
-<h2>📊 2026 직군별 연봉 TOP 10 (5년차 시니어 기준)</h2>
-<div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
+<h2>생산직·사무직 평균 연봉과 세후 월급</h2>
 <table class="w-full text-sm">
-<thead><tr><th>순위</th><th>직군</th><th>5년차 추정</th></tr></thead>
+<thead><tr><th>하는 일</th><th>평균 연봉</th><th>세후 월급</th><th>한 달 근무</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>의료직 (대학병원 전문의)</td><td>1.5~3억</td></tr>
-<tr><td>2</td><td>AI/머신러닝 엔지니어 (외국계)</td><td>1.5~2억</td></tr>
-<tr><td>3</td><td>반도체 설계 엔지니어 (삼성·하이닉스)</td><td>1.3~1.7억</td></tr>
-<tr><td>4</td><td>증권사 IB·리서치</td><td>1.2~1.8억</td></tr>
-<tr><td>5</td><td>외국계 IT 시니어 개발자</td><td>1.3~1.7억</td></tr>
-<tr><td>6</td><td>바이오·제약 R&D 박사급</td><td>1.0~1.5억</td></tr>
-<tr><td>7</td><td>네카라쿠배 시니어 백엔드/프론트</td><td>1.0~1.5억</td></tr>
-<tr><td>8</td><td>법률·세무 (변호사·회계사 5년차)</td><td>1.0~1.5억</td></tr>
-<tr><td>9</td><td>퍼포먼스 마케팅 시니어</td><td>8,000만~1.2억</td></tr>
-<tr><td>10</td><td>UX·프로덕트 디자이너 (시니어)</td><td>8,000만~1.2억</td></tr>
+${OCCUPATION_PAY_2025.filter(([work]) => work !== "전문가").map(([work, pay, hours]) => row(work, strong(won(pay)), netMonth(pay), `${Math.round(hours)}시간`)).join("\n")}
 </tbody>
 </table>
-</div>
+<p>직원 5명 이상인 일터의 상용직을 조사한 값이고, 초과수당과 상여금이 들어 있습니다. 통계에는 생산직이라는 이름이 없습니다. 여기서는 기계를 돌리거나 조립하는 사람을 생산직(버스·화물차 기사 포함), 용접이나 정비처럼 손기술로 일하는 사람을 기능원이라고 적었습니다. 세후 월급은 ${NET_BASIS}으로 셈했습니다.</p>
 
-<h2>🚀 직군별 진입 경로</h2>
+<h2>고졸 생산직 연봉, 사무직보다 많을까</h2>
+<table class="w-full text-sm">
+<thead><tr><th>25~29세</th><th>생산직</th><th>사무직</th></tr></thead>
+<tbody>
+${LATE_TWENTIES_BY_WORK_2025.map(([schooling, production, office]) => row(schooling, annualCell(production), annualCell(office))).join("\n")}
+</tbody>
+</table>
+<p>25~29세는 고졸, 전문대졸, 대졸 모두 생산직이 더 받았습니다(2025년). 차이는 대부분 초과수당입니다. 고졸 생산직은 한 달에 183시간, 고졸 사무직은 158시간을 일했고, 초과수당과 상여금을 뺀 월급은 생산직 249만원, 사무직 271만원으로 오히려 사무직이 많았습니다.</p>
 
-<h3>1. AI/머신러닝 엔지니어</h3>
+<h2>경력별 생산직 연봉</h2>
+<table class="w-full text-sm">
+<thead><tr><th>경력</th><th>생산직</th><th>기능원</th><th>사무직</th></tr></thead>
+<tbody>
+${OCCUPATION_PAY_BY_CAREER_2025.map(([years, production, craft, office]) => row(years, annualCellStacked(production), annualCellStacked(craft), annualCellStacked(office))).join("\n")}
+</tbody>
+</table>
+<p>지금 하는 일의 경력으로 나눈 2025년 평균입니다. 첫해에는 셋이 비슷하지만 10년이 넘으면 사무직이 생산직보다 1,216만원 많습니다. 1년 미만은 전년도 상여금이 거의 잡히지 않아 실제보다 낮습니다.</p>
+
+<h2>큰 공장과 작은 공장의 생산직 연봉</h2>
+<table class="w-full text-sm">
+<thead><tr><th>단계</th><th>100~299명</th><th>300명 이상</th></tr></thead>
+<tbody>
+${GRADE_PAY_2024.production.map(([, , , , small, big], i) => row(PRODUCTION_STEPS[i], annualCell(small), annualCell(big))).join("\n")}
+</tbody>
+</table>
+<p>고용노동부 임금직업포털의 2024년 추정치이고, 초과수당이 빠져 있어 위의 표와 바로 견줄 수 없습니다. 중소제조업 생산직의 평균 일급은 2026년 8월 12만 1,126원으로, 월 209시간이면 세전 약 316만원입니다(중소기업중앙회).</p>
+
+<h2>생산직 연봉을 따로 공시한 회사</h2>
+<table class="ms-fit-360 w-full text-sm">
+<thead><tr><th>회사</th><th>생산직 평균</th><th class="min-[360px]:whitespace-nowrap">세후 월급</th></tr></thead>
+<tbody>
+${PRODUCTION_PAY_COMPANIES_2025.slice(0, PRODUCTION_ROWS).map(([name, href, , , pay]) => row(companyLink(name, href), oneLine(won(pay)), netMonth(pay))).join("\n")}
+</tbody>
+</table>
+<p>2025년 <a href="${LINK.dart}" target="_blank" rel="noopener noreferrer">사업보고서</a>에 생산직 평균 급여를 따로 적었고 생산직이 300명 넘는 회사입니다. 모든 회사의 순위는 아닙니다. 현대자동차, 기아, 삼성전자, SK하이닉스는 따로 적지 않아 전 직원 평균만 알 수 있습니다(맨 아래 표).</p>
+
+<h2>대기업 생산직 초봉</h2>
 <ul>
-<li><strong>학력</strong>: 컴공·통계 학사 + 머신러닝 석사 또는 부트캠프 1년+</li>
-<li><strong>필수 기술</strong>: Python, PyTorch/TensorFlow, MLOps</li>
-<li><strong>전환 경로</strong>: 일반 개발자 → AI 부트캠프 → 회사 내 AI 프로젝트 참여 → 이직</li>
-<li><strong>도달 시간</strong>: 1~3년</li>
+<li><strong>한국항공우주산업(KAI)</strong>: 고졸 신입 약 7,000만원(<a href="${LINK.kaiHighSchool}" target="_blank" rel="noopener noreferrer">교육부 관계자</a>, 2026년 8월)</li>
+<li><strong>현대자동차</strong>: 5,000만원 이상(세후 월 ${netMonth(5000)}부터)</li>
+<li><strong>삼성전자, LG전자, LG에너지솔루션, 동국제강</strong>: 5,000만원대</li>
 </ul>
-
-<h3>2. 반도체 설계 엔지니어</h3>
-<ul>
-<li><strong>학력</strong>: 전자공학 학사 + 반도체 회사 신입 입사</li>
-<li><strong>경력</strong>: 5년 이상 회로 설계 경험 필수</li>
-<li><strong>전환 경로</strong>: 신입부터 반도체 회사 → 5년차 시니어 → 외국계 이직</li>
-</ul>
-
-<h3>3. 외국계 IT 시니어</h3>
-<ul>
-<li><strong>전환 경로</strong>: 국내 IT 5년차 + 영어 + Referral → Google/Meta/Microsoft 면접</li>
-<li><strong>핵심</strong>: System Design + Coding Test + Behavioral 인터뷰 영어로</li>
-<li><strong>도달 시간</strong>: 6개월~1년 준비</li>
-</ul>
-
-<h3>4. 퍼포먼스 마케팅 시니어</h3>
-<ul>
-<li><strong>전환 경로</strong>: 디지털 마케팅 → 그로스 → 퍼포먼스 → 시니어</li>
-<li><strong>핵심 도구</strong>: GA4, Meta Ads, Google Ads, Mixpanel, Amplitude, SQL</li>
-<li><strong>도달 시간</strong>: 3~5년</li>
-</ul>
-
-<h3>5. 의료직 (특수)</h3>
-<ul>
-<li>의대 6년 + 인턴 1년 + 레지던트 4년 + 전문의</li>
-<li>총 11년 후 진짜 시작</li>
-<li>특정 과목(피부·성형·정형) 개원 시 매우 높음</li>
-</ul>
-
-<h2>📈 연봉 정체 직군 — 다른 카테고리 검토</h2>
-<ul>
-<li>일반 사무직 (총무·인사 일반)</li>
-<li>전통 영업 (외근·내근)</li>
-<li>전통 제조 생산직</li>
-<li>일반 행정직</li>
-</ul>
-<p>이 직군 5년차도 5,000~6,500만 수준 정체. <strong>커리어 전환 검토</strong>가 답입니다.</p>
-
-<h2>🎯 직군 전환 5단계</h2>
-<h3>Step 1. 본인 강점·관심 분석</h3>
-<p>현재 직군에서 잘하는 것 + 관심 있는 산업 교집합 찾기.</p>
-
-<h3>Step 2. 새 직군 필수 기술 파악</h3>
-<p>채용공고 10개 분석 → 공통 요구 기술·경험 정리.</p>
-
-<h3>Step 3. 6개월 학습 계획</h3>
-<p>온라인 코스(Coursera, Udemy, 인프런) + 사이드 프로젝트로 포트폴리오 만들기.</p>
-
-<h3>Step 4. 회사 내 전환 시도</h3>
-<p>현재 회사에서 새 직군 부서로 내부 이동. 가장 안전한 전환.</p>
-
-<h3>Step 5. 외부 이직</h3>
-<p>1~2년 새 직군 경력 쌓은 후 외부 이직으로 점프.</p>
-
-<h2>⚠️ 직군 전환 흔한 함정</h2>
-<ul>
-<li><strong>"부트캠프 6개월이면 개발자"</strong>: 실제로 시니어 도달까지 5~7년</li>
-<li><strong>나이 제약</strong>: 35세 이후 직군 전환은 매우 어려움</li>
-<li><strong>이직 시 연봉 일시 하락</strong>: 새 직군은 신입 대우. 1~2년 정체 후 점프</li>
-<li><strong>학습 시간 과소평가</strong>: 직장 다니면서 새 기술 익히는 건 1년+</li>
-</ul>
-
-<h2>📝 결론</h2>
-<p>2026년 연봉 격차는 직군에 따라 결정됩니다. <strong>본인이 정체 직군에 있다면 35세 전 전환이 답</strong>. 학습 → 사이드 프로젝트 → 회사 내 전환 → 외부 이직의 단계로 진행하세요.</p>
-<p>직군별 회사 평균 연봉은 <a href="/salary-db">회사별 연봉 데이터베이스</a>에서 확인하세요.</p>
+<p>KAI 말고는 <a href="${LINK.productionEntry}" target="_blank" rel="noopener noreferrer">중앙일보</a>가 2025년 1월에 견준 값이고 성과급은 빠져 있습니다. 학력별 초봉은 <a href="/new-employee-2026">중소기업·중견기업·대기업 초봉</a>, 직급별 금액은 <a href="/guides/career-change-mid-level">직급별 연봉</a>에 있습니다.</p>
+<p class="text-sm">기준일: 2026-12-26. 회사별 표와 출처는 맨 아래에 있습니다.</p>
 `.trim(),
  },
 

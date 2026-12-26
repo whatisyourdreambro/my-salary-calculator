@@ -12,6 +12,7 @@ import { describe, expect, it } from "vitest";
 import { koGuides } from "@/lib/guidesContent";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
+import { GUIDE_CONTENT_REVISED_PAY_STATS } from "@/lib/guideContentRevisions.payStats";
 import { GUIDE_CONTENT_REVISED_REVIEW_1225, GUIDE_REVIEW_1225_DAY } from "@/lib/guideContentRevisions.review1225";
 import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_SEASON_2027_DAY } from "@/lib/guideContentRevisions.season2027";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
@@ -19,8 +20,8 @@ import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideRevie
 
 const TODAY_KST = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 const bySlug = new Map(koGuides.map((g) => [g.slug, g]));
-/** 2026-12-25 와 그 뒤(2027년 철 글)에 크게 다시 써서 화면 날짜까지 그날로 올린 글 — 아래 사이트맵 전용 규칙의 대상이 아니다 */
-const SCREEN_RAISED = { ...GUIDE_CONTENT_REVISED_REVIEW_1225, ...GUIDE_CONTENT_REVISED_SEASON_2027 };
+/** 2026-12-25 와 그 뒤(2027년 철 글, 연봉 통계 세 편)에 크게 다시 써서 화면 날짜까지 그날로 올린 글 — 아래 사이트맵 전용 규칙의 대상이 아니다 */
+const SCREEN_RAISED = { ...GUIDE_CONTENT_REVISED_REVIEW_1225, ...GUIDE_CONTENT_REVISED_SEASON_2027, ...GUIDE_CONTENT_REVISED_PAY_STATS };
 const screenRaised = (slug: string) => slug in SCREEN_RAISED;
 /** 2026-12-25 전체 점검에서 고친 글은 사이트맵 날짜가 그날보다 이르지 않다 */
 const withReview = (slug: string, day: string) => (GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
@@ -169,6 +170,8 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
 // 핀의 날짜 = 그 내용의 보강이 사이트맵에 알려진 날. getGuideSitemapDate 가 그보다 이르면 실패한다(행을 지우거나 되돌린 경우).
 // 보강 HTML 이 읽는 데이터 상수(최저임금·실업급여·PS 이력·DART 평균 등)가 바뀌어도 화면 보강이 바뀐 것이라 같은 절차다.
 // 해시 = sha256(보강 HTML, utf8) 앞 16자. 템플릿 리터럴은 줄바꿈을 LF 로 읽으므로 체크아웃 줄바꿈과 무관하다.
+// 연봉 통계 세 편(guideContentRevisions.payStats.ts)은 표의 칸과 요율 연도를 뺀 글로 센다 — 세후 월급이 현행 요율을 따라 1월 1일에 저절로 바뀌고,
+//   표의 숫자는 y27PayStats.test.ts 가 지킨다. 글이나 표의 제목을 고치면 다른 글과 똑같이 여기서 걸린다.
 const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: string]>> = {
   "basic-pension-65-2026": ["806dc8c96575dc39", "2026-12-25"],
   "career-break-financial-plan": ["10b01da9f9811251", "2026-11-03"],
@@ -333,13 +336,21 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "cpa-salary-table-2026": ["ee44d499c5a3174d", "2026-12-25"],
   "lg-hyundai-posco-bonus-2026": ["1518aed7b3766b5d", "2026-12-26"],
   "hometax-year-end-preview-2026": ["181fb4deb580cba0", "2026-12-26"],
+  "big-corp-vs-mid-2026": ["b25c53f4d32ab4e9", "2026-12-26"],
+  "career-change-mid-level": ["05c7bbc033e8c94f", "2026-12-26"],
+  "industry-best-jobs-2026": ["e65190f58024a0c1", "2026-12-26"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);
+/** 핀으로 세는 글 — 현행 요율을 따라 바뀌는 표를 가진 글은 칸과 요율 연도를 뺀다 */
+const pinned = (slug: string) => {
+  const html = guideSupplements[slug] ?? "";
+  return slug in GUIDE_CONTENT_REVISED_PAY_STATS ? html.replace(/<td>[\s\S]*?<\/td>/g, "<td></td>").replace(/\d{4}년 요율/g, "현행 요율") : html;
+};
 const pinLine = (slug: string) => {
   const guide = bySlug.get(slug);
   const day = guide ? getGuideSitemapDate(guide) : "가이드 없음";
-  return `"${slug}": ["${supplementHash(guideSupplements[slug] ?? "")}", "${day}"],`;
+  return `"${slug}": ["${supplementHash(pinned(slug))}", "${day}"],`;
 };
 
 describe("guideSitemapDates — 보강 고정 핀: 보강이 바뀌면 사이트맵 날짜를 잊지 않게 (rf-04, 칩 있는 글 포함)", () => {
@@ -351,7 +362,7 @@ describe("guideSitemapDates — 보강 고정 핀: 보강이 바뀌면 사이트
 
   it("보강 내용이 핀과 같다 — 바뀌었으면 행을 고친 날(KST)로 올린 뒤 찍힌 줄로 핀을 바꾼다", () => {
     const changed = Object.entries(SUPPLEMENT_PINS)
-      .filter(([slug, [hash]]) => slug in guideSupplements && supplementHash(guideSupplements[slug]) !== hash)
+      .filter(([slug, [hash]]) => slug in guideSupplements && supplementHash(pinned(slug)) !== hash)
       .map(([slug]) => pinLine(slug));
     expect(changed, "보강이 바뀐 글: 행 날짜를 먼저 올리고 다시 돌린 뒤 이 줄로 핀 교체").toEqual([]);
   });

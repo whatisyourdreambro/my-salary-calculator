@@ -75,7 +75,8 @@ describe("y27 가이드 03 — 회사 연봉", () => {
     expect(body("hl-mando-salary-2026")).not.toMatch(/18\.1년|부품 1위/);
   });
 
-  it("직군 순위표는 추정치 상단이 높은 전문의가 맨 위다", () => {
-    expect(body("industry-best-jobs-2026")).toMatch(/<td>1<\/td><td>의료직[^\n]*1\.5~3억/);
+  // 2026-12-26 그 글은 생산직·사무직 연봉 통계로 새로 썼다(y27PayStatPages.test.ts)
+  it("출처 없는 직군별 추정 순위표로 돌아가지 않는다", () => {
+    expect(body("industry-best-jobs-2026")).not.toMatch(/의료직|1\.5~3억|TOP 10/);
   });
 });

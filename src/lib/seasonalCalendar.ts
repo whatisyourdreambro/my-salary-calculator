@@ -178,10 +178,10 @@ export const SEASONAL_CALENDAR: SeasonalContent[] = [
   },
   {
     month: [2, 3],
-    title: "3월 신입 연봉 협상",
-    subtitle: "직군별 평균 초봉과 ±10% 협상법",
+    title: "신입 초봉 평균 비교",
+    subtitle: "회사 크기와 학력별 초봉, 세후",
     href: "/new-employee-2026",
-    cta: "협상 가이드 보기",
+    cta: "초봉 표 보기",
   },
 ];
 
