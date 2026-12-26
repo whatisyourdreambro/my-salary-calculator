@@ -15,7 +15,7 @@
 // ★ 순수 함수만 — 회사 자료를 import 하지 않는다.
 
 /** 초봉이 확인된 회사로 맞춘 식의 상수와, 한 곳씩 빼고 본 오차 */
-export const ENTRY_FIT = { a: 3.2665, b: 0.5853, companies: 44, meanErrorPct: 9, within15: 38 } as const;
+export const ENTRY_FIT = { a: 3.2679, b: 0.5852, companies: 44, meanErrorPct: 9, within15: 38 } as const;
 
 /** 연차 → 신입 대비 배수 */
 const SHAPE: readonly (readonly [years: number, times: number])[] = [

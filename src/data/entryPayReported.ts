@@ -24,7 +24,7 @@ export const entryPayReported: readonly (readonly [id: string, entryManwon: numb
   ["hkinon", 4400, 8500, "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260630001446", "HK이노엔 지속가능경영보고서", "2026-06-30"],
   ["hyundai-dept", 5750, 7700, "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260630000647", "현대백화점 지속가능경영보고서", "2026-06-30"],
   ["hyundai-glovis", 7200, 11500, "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260630000492", "현대글로비스 지속가능경영보고서", "2026-06-30"],
-  ["hyundai-homeshopping", 5300, 7700, "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20240628000116", "현대홈쇼핑 지속가능경영보고서", "2024-06-28"],
+  ["hyundai-homeshopping", 5350, 7700, "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20250630000178", "현대홈쇼핑 지속가능경영보고서", "2025-06-30"],
   ["hyundai-wia", 7500, 13200, "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260630000489", "현대위아 지속가능경영보고서", "2026-06-30"],
   ["il-dong-pharma", 4750, 8000, "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260604000391", "일동제약 지속가능경영보고서", "2026-06-04"],
   ["jwpharm", 4250, 6400, "https://www.bufs.ac.kr/bbs/board.php?bo_table=notice_emp&wr_id=5515", "부산외국어대학교 취업공지(JW그룹 모집요강)", "2023-10-04"],
