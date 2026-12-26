@@ -8,7 +8,7 @@
 //  - 쪽을 열 때 벌써 보이는 것은 건드리지 않는다. 첫 화면에 걸치는 장면은 HTML 에 "load" 로 적어 CSS 가 첫 그림부터 움직인다.
 //  - 광고를 품었거나 40px 안쪽이면 그대로 둔다. 동작 줄이기면 아무것도 하지 않는다.
 //  - 한꺼번에 움직이는 것은 엔진의 것까지 합쳐 12개다(core.ts 의 같은 셈에 넣고, 조각이 정말 끝날 때 뺀다).
-//    조각이 셋을 넘는 큰 장면(직급 계단·연봉표)은 다가올 때 자리를 맡아 두고, 앞의 카드들이 자리 잡을 때까지 잠깐 기다렸다 시작한다.
+//    조각이 셋 이상인 큰 장면(직급 계단·연봉표)은 다가올 때 자리를 맡아 두고, 앞의 카드들이 자리 잡을 때까지 잠깐 기다렸다 시작한다.
 //    작은 것(표의 한 줄)은 자리가 모자라면 끝난 모습 그대로다.
 //  - data-ms-peek 을 단 상자는 옆으로 더 있으면 한 번 40px 밀렸다 돌아온다 — 손으로 미는 것과 같은 스크롤이라 붙어 있는 칸도 휴대폰의 스크롤 막대도 제대로 보인다.
 import { AD_GAP, adBoxes, calm, hold, holdsAd, MAX_RUNNING, nearAd, rect, runningCount } from "./core";
@@ -108,7 +108,7 @@ export function watchScenes(root: ParentNode): () => void {
       const r = rect(target);
       if (r.top < innerHeight || holdsAd(target) || nearAd(r, ads, AD_GAP)) return near.unobserve(target);
       const pieces = count(target);
-      const held = pieces > BIG ? pieces : 0;
+      const held = pieces >= BIG ? pieces : 0;
       put(target, "wait");
       waiting.set(target, held);
       reserve(held);

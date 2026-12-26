@@ -184,13 +184,13 @@ describe("장면", () => {
     const { make } = stage();
     const { watchScenes } = await import("@/lib/motion/scene");
     const { hold, runningCount } = await import("@/lib/motion/core");
-    hold(10); // 엔진의 카드 열
-    const [three, two] = [make(900, 3), make(950, 2)];
-    watchScenes(root([three, two]));
+    hold(11); // 엔진의 카드 열하나
+    const [two, one] = [make(900, 2), make(950, 1)];
+    watchScenes(root([two, one]));
     const [enough, near] = FakeObserver.all;
-    near.see(three, two);
-    enough.see(three, two);
-    expect([three.state, two.state, runningCount()]).toEqual(["", "go", 12]);
+    near.see(two, one);
+    enough.see(two, one);
+    expect([two.state, one.state, runningCount()]).toEqual(["", "go", 12]);
     // 첫 그림부터 움직이는 장면(load)도 끝날 때까지 자리를 차지한다
     const load = make(300, 11, 200, "load");
     hold(-12);
@@ -261,6 +261,20 @@ describe("막대와 메달", () => {
     expect([1, 2, 3, 4, 100].map((rank) => html(createElement(Medal, { rank })).replace(/<[^>]+>/g, ""))).toEqual(["1", "2", "3", "4", "100"]);
     expect(html(createElement(Medal, { rank: 2 }))).toContain('class="ms-medal ms-medal-2"');
     expect(html(createElement(Medal, { rank: 4 }))).toBe("<div>4</div>");
+  });
+
+  it("메달은 숫자 한 글자의 자리만 차지하고, 글자와 바탕의 명암비가 4.5 를 넘고, 기다리는 동안에도 숫자가 보인다", () => {
+    // 너비 1.5rem + 양쪽 (0.5ch − 0.75rem) = 1ch, 높이 1.5rem − 0.5rem = 1rem
+    expect(css).toContain(".ms-medal { display: inline-block; width: 1.5rem; height: 1.5rem; margin: -0.25rem calc(0.5ch - 0.75rem);");
+    expect(css).toContain('[data-ms-scene="wait"] .ms-medal { opacity: 1; scale: 0.4; }');
+    expect(css).toContain("@keyframes ms-medal { from { scale: 0.4; } to { scale: none; } }");
+    const light = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+    const medals = [...css.matchAll(/\n\.ms-medal(?:-[23])? \{[^}]*?background: (#[0-9a-f]{6});[^}]*\}/g)];
+    expect(medals).toHaveLength(3);
+    for (const [rule, ground] of medals) {
+      const ink = /[ ;]color: (#[0-9a-f]{6})/.exec(rule)![1];
+      expect((light(ground) + 0.05) / (light(ink) + 0.05), rule.slice(0, 20)).toBeGreaterThan(4.5);
+    }
   });
 
   it("맞대결은 큰 쪽이 가득이고 작은 쪽이 회색, 같으면 둘 다 가득이다", () => {

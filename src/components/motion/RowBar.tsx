@@ -23,9 +23,9 @@ export function RowBar({ value, quiet }: { value: number; quiet?: boolean }) {
   );
 }
 
-/** 1~3위는 메달, 4위부터는 숫자 그대로. 원은 숫자 뒤에 얹혀 칸 너비와 줄 높이를 바꾸지 않는다(넓어지면 이름이 일찍 꺾여 아래 광고가 내려간다) */
+/** 1~3위는 메달, 4위부터는 숫자 그대로. 원은 숫자 한 글자의 자리만 차지한다(넓어지면 이름이 일찍 꺾여 아래 광고가 내려간다) */
 export function Medal({ rank }: { rank: number }) {
-  return rank > 3 ? <>{rank}</> : <span className={`ms-medal ms-medal-${rank}`} data-ms-late=""><i />{rank}</span>;
+  return rank > 3 ? <>{rank}</> : <span className={`ms-medal ms-medal-${rank}`} data-ms-late="">{rank}</span>;
 }
 
 /** 두 값이 가운데에서 바깥으로 달리는 가는 막대. 큰 쪽이 파랗다. 카드의 아래 여백(16px)에 놓여 높이가 늘지 않는다 — 카드는 relative */

@@ -598,13 +598,14 @@ footer .ms-logo-bar { animation: none; }
 .ms-line-bar > i { position: absolute; inset: 0; border-radius: 0 999px 999px 0; background: linear-gradient(90deg, hsl(var(--link) / 0.75) var(--part, 100%), hsl(var(--link) / 0.3) 0); }
 /* A thin bar on the lower edge of a small card. */
 .ms-edge-bar { position: absolute; left: 0; bottom: 0; width: calc(var(--v, 0) * 100%); height: 3px; border-radius: 0 999px 999px 0; background: linear-gradient(90deg, hsl(var(--link) / 0.25), hsl(var(--link) / 0.8)); }
-/* First, second, third: the disc lies behind the figure and takes no room. */
-.ms-medal { position: relative; isolation: isolate; display: inline-block; font-weight: 700; color: #3f2c00; }
-.ms-medal > i { position: absolute; z-index: -1; left: 50%; top: 50%; width: 1.5rem; height: 1.5rem; margin: -0.75rem 0 0 -0.75rem; border-radius: 999px; background: radial-gradient(circle at 32% 26%, #fff0bd, #f4c13d 58%, #dfa21a); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55), 0 1px 3px rgb(20 30 50 / 0.28); }
-.ms-medal-2 { color: #262d38; }
-.ms-medal-2 > i { background: radial-gradient(circle at 32% 26%, #ffffff, #ccd4de 58%, #a9b5c3); }
-.ms-medal-3 { color: #3a1d05; }
-.ms-medal-3 > i { background: radial-gradient(circle at 32% 26%, #ffe0c4, #e3a06a 58%, #cd8347); }
+/* First, second, third. The figure sits in its disc (so a contrast check sees what lies behind it), and the disc takes only the room of the
+   figure: 1ch wide and 1rem high, the rest is taken back by negative margins. While it waits it is small, never invisible: a rank is main text. */
+@keyframes ms-medal { from { scale: 0.4; } to { scale: none; } }
+.ms-medal { display: inline-block; width: 1.5rem; height: 1.5rem; margin: -0.25rem calc(0.5ch - 0.75rem); border-radius: 999px; background: #f4c13d; box-shadow: inset 2px 3px 4px rgb(255 255 255 / 0.6), inset -2px -3px 4px rgb(140 90 0 / 0.28), 0 1px 3px rgb(20 30 50 / 0.28); color: #3f2c00; line-height: 1.5rem; text-align: center; }
+.ms-medal-2 { background: #ccd4de; color: #262d38; box-shadow: inset 2px 3px 4px rgb(255 255 255 / 0.75), inset -2px -3px 4px rgb(60 75 100 / 0.26), 0 1px 3px rgb(20 30 50 / 0.28); }
+.ms-medal-3 { background: #e3a06a; color: #3a1d05; box-shadow: inset 2px 3px 4px rgb(255 255 255 / 0.5), inset -2px -3px 4px rgb(110 50 5 / 0.3), 0 1px 3px rgb(20 30 50 / 0.28); }
+[data-ms-scene="wait"] .ms-medal { opacity: 1; scale: 0.4; }
+:is([data-ms-scene="go"], [data-ms-scene="load"]) .ms-medal[data-ms-late] { animation-name: ms-medal; }
 /* Two bars that run from the middle outwards. .ms-race lies behind an amount in a cell, .ms-duel in the lower padding of a card. */
 .ms-race { position: absolute; z-index: -1; inset-block: 3px; width: calc(var(--v, 0) * (100% - 3px)); overflow: hidden; pointer-events: none; }
 .ms-race > i { position: absolute; inset: 0; border-radius: 0 0.5rem 0.5rem 0; background: linear-gradient(90deg, hsl(var(--link) / 0.1), hsl(var(--link) / 0.22)); }
@@ -630,8 +631,9 @@ footer .ms-logo-bar { animation: none; }
 .ms-under-bar { position: absolute; left: 0.5rem; right: 0.5rem; bottom: calc(50% - 1.35rem); height: 4px; overflow: hidden; pointer-events: none; }
 .ms-under-bar > i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 100%); border-radius: 999px; background: linear-gradient(90deg, hsl(var(--link) / 0.35), hsl(var(--link))); }
 .ms-under-bar.ms-cut > i { background: linear-gradient(110deg, hsl(var(--link) / 0.35), hsl(var(--link) / 0.85) 72%, transparent 72% 80%, hsl(var(--link)) 80%); }
-/* There is more to the right: a soft shadow that disappears at the end of the way (no element, no script). */
-.ms-more-right { background-image: linear-gradient(to left, hsl(var(--card)) 35%, hsl(var(--card) / 0)), linear-gradient(to left, rgb(20 30 60 / 0.14), rgb(20 30 60 / 0)); background-position: 100% 0; background-repeat: no-repeat; background-size: 3rem 100%, 1rem 100%; background-attachment: local, scroll; }
+/* There is more to the right: a soft inner shadow on phones, where these tables are pushed sideways. Not a gradient behind the text,
+   a contrast check cannot judge that. */
+@media (max-width: 767.98px) { .ms-more-right { box-shadow: inset -14px 0 12px -12px rgb(20 30 60 / 0.35); } }
 /* The pay ladder of a company (SalaryLadder.tsx): columns rise out of the ground, the picked one steps up, the others step back. */
 .ms-ladder-plot { clip-path: inset(-3rem -1rem 0); }
 .ms-ladder-lift { transition: translate 340ms var(--motion-spring); }
