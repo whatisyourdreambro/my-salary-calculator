@@ -10,11 +10,14 @@
 //    siteDates.ts 와 같이 가벼운 모듈로 유지해 어느 라우트에서 import 해도 번들이 불지 않게 한다.
 
 import type { CompanyProfile } from "@/types/company";
+import { COMPANY_BONUS_TITLE_IDS } from "@/config/companyBonusTitles";
 import {
   COMPANY_FAQ_REVIEW_DATE,
   COMPANY_META_DISCLOSED_DATE,
+  COMPANY_PAY_FACTS_DATE,
   STATIC_LAST_MODIFIED,
 } from "@/config/siteDates";
+import { COMPANY_PAY_BELOW_IDS } from "@/data/companyPay/belowIds";
 import {
   companyMetaDisclosedFigure,
   isCompanyMetaDisclosedLive,
@@ -25,7 +28,7 @@ const COMPANY_META_DISCLOSED_MODIFIED_MS = new Date(COMPANY_META_DISCLOSED_DATE)
 
 /**
  * 회사 상세(/salary-db/[id]) 페이지 수정일 = max(회사 데이터 lastUpdated, COMPANY_FAQ_REVIEW_DATE,
- * L10' 적용일(대상 회사만)).
+ * L10' 적용일(대상 회사만), COMPANY_PAY_FACTS_DATE(광고 아래 급여 사실이나 제목이 바뀐 회사만)).
  * lastUpdated 가 없거나 날짜로 읽히지 않으면 데이터일은 STATIC_LAST_MODIFIED 로 본다.
  * Dataset·데이터 배지의 lastUpdated 는 원본 데이터 날짜 그대로 두고, 이 값은 "페이지"
  * 수정일(sitemap lastmod·RSS pubDate)에만 쓴다. 날짜를 새로 올리지 않는다 — 입력의 최댓값뿐.
@@ -47,7 +50,11 @@ export function companyPageModified(
     isCompanyMetaDisclosedLive(now) && companyMetaDisclosedFigure(company)
       ? COMPANY_META_DISCLOSED_MODIFIED_MS
       : Number.NEGATIVE_INFINITY;
+  const payFactsModified =
+    company.id && (COMPANY_PAY_BELOW_IDS.has(company.id) || COMPANY_BONUS_TITLE_IDS.has(company.id))
+      ? COMPANY_PAY_FACTS_DATE.getTime()
+      : Number.NEGATIVE_INFINITY;
   return new Date(
-    Math.max(dataModified.getTime(), COMPANY_FAQ_REVIEW_DATE.getTime(), metaModified)
+    Math.max(dataModified.getTime(), COMPANY_FAQ_REVIEW_DATE.getTime(), metaModified, payFactsModified)
   );
 }

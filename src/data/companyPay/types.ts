@@ -36,3 +36,19 @@ export interface CompanyPayBelow {
 }
 
 export type CompanyPayPart = Readonly<Record<string, CompanyPayNotes>>;
+
+/** 마지막 광고 아래 블록(CompanyPayFacts)의 제목에 적는 말 */
+export type CompanyPayTopic = "초봉" | "성과급" | "임금협상" | "연봉 인상" | "평균 급여" | "급여" | "시급" | "주식 보상" | "스톡옵션" | "복지" | "채용";
+
+/**
+ * 마지막 광고 아래에만 그리는 회사별 급여 사실(below.ts) — 글 규칙은 위와 같고, 광고 아래라 글 전체 900자까지 쓴다.
+ * companyPayNotes 의 회사와 겹치지 않는다(그 글은 광고 사이 본문에 있어 새 회사를 넣으면 아래 광고가 내려간다).
+ */
+export interface CompanyPayBelowNotes extends Pick<CompanyPayNotes, "checkedOn" | "points" | "sources"> {
+  /** 제목에 적을 것 세 가지까지 — 글에 실제로 있는 것만 */
+  topics: readonly CompanyPayTopic[];
+  /** 제목에 '성과급'이 들어가는 회사(seo.ts COMPANY_BONUS_TITLE_IDS)의 검색 설명 끝 문장. 성과급 한 줄(companyBonusLines.ts)이 있으면 그 줄을 쓴다 */
+  meta?: string;
+}
+
+export type CompanyPayBelowPart = Readonly<Record<string, CompanyPayBelowNotes>>;

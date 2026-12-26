@@ -34,6 +34,8 @@ const MODULES: Record<string, string[]> = {
   // 2026-12-26 계산기별 글(CalcArticle, 광고 아래)과 회사 쪽의 성과급 한 문단
   "src/components/calc-articles/ArticleBody.tsx": ["calc-article"],
   "src/components/CompanyBonusLine.tsx": ["company-bonus-line"],
+  // 2026-12-27 회사 84곳의 급여 사실 — 성과급 한 줄이 있는 회사는 그 링크가 이 안에 있다
+  "src/components/CompanyPayFacts.tsx": ["company-pay-facts"],
   "src/components/CompareBonusFacts.tsx": ["compare-bonus-facts"],
   // 2026-12-26 상장사 쪽의 연차별 표와 광고 아래 블록
   "src/components/CareerPayTable.tsx": ["listed-career-net"],
@@ -171,7 +173,8 @@ const SELF_TRACKED = [
 // 수십 종은 (other) 로 묶이지 않는다. 운영 중인 id 를 합치면 클릭 집계가 끊기므로 상한만 올린다.
 // 2026-12-25: 50 → 60. 마지막 광고 아래 새 표·링크(회사·지역·업종·직업 가이드·2027 봉급표)로 51종 — 근거는 위와 같다.
 // 2026-12-26: 60 → 70. 국세청 통계 표 여섯과 직업·업계의 한 줄(모두 마지막 광고 아래) — 근거는 위와 같다.
-const MAX_MODULE_IDS = 70;
+// 2026-12-27: 70 → 75. 회사 84곳의 급여 사실(마지막 광고 아래)로 71종 — 근거는 위와 같다.
+const MAX_MODULE_IDS = 75;
 const ATTR_RE = /data-msy-module="([a-z0-9-]+)"/g;
 
 /** 광고·쿠팡 컴포넌트 — 모듈 속성을 단 요소 안에 있으면 안 된다(광고 클릭은 ad_unit_click 몫, 속성은 링크 목록만 감싼다) */
@@ -225,7 +228,7 @@ describe("내부 링크 모듈 계측", () => {
     }
   });
 
-  it("등재한 파일의 모듈 id 종류가 70개 이하이고 파일 간에 겹치지 않는다", () => {
+  it(`등재한 파일의 모듈 id 종류가 ${MAX_MODULE_IDS}개 이하이고 파일 간에 겹치지 않는다`, () => {
     const fileOf = new Map<string, string>();
     for (const file of Object.keys(MODULES)) {
       for (const m of read(file).matchAll(ATTR_RE)) {

@@ -20,6 +20,7 @@ vi.mock("@/components/AppLink", () => ({
 import ComparePage from "@/app/salary-db/compare/[slug]/page";
 import CompanyBelowAdsBlocks from "@/components/CompanyBelowAdsBlocks";
 import { getCompanyPayNotes } from "@/data/companyPay";
+import { getCompanyPayBelowNotes } from "@/data/companyPay/below";
 import { getJobById } from "@/data/jobsData";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
 import { buildCompanyFaq } from "@/lib/companyFaqItems";
@@ -144,7 +145,8 @@ describe("비교 쪽", () => {
     let shown = 0;
     for (const pair of getComparePairs()) {
       const [a, b] = [company(pair.aId), company(pair.bId)];
-      const notes = [getCompanyPayNotes(a.id), getCompanyPayNotes(b.id)];
+      // 본문용 자료가 없으면 마지막 광고 아래용(84곳, 2026-12-27)
+      const notes = [a, b].map((c) => getCompanyPayNotes(c.id) ?? getCompanyPayBelowNotes(c.id));
       const hasTable = [a, b].every((c) => c.disclosed?.fiscalYear === NEXT_STEPS_FISCAL_YEAR);
       const html = renderToStaticMarkup(createElement(CompanyBelowAdsBlocks, { path: `/salary-db/compare/${pair.slug}` }));
       const expected = !hasTable && notes.every(Boolean);
@@ -156,7 +158,7 @@ describe("비교 쪽", () => {
       expect(html, pair.slug).toContain(`href="/salary-db/${a.id}"`);
       expect(html, pair.slug).not.toMatch(/adsbygoogle|data-ad-/);
     }
-    expect(shown).toBeGreaterThanOrEqual(20);
+    expect(shown).toBeGreaterThanOrEqual(40);
   });
 
   it("회사 쪽에는 이 블록이 없다", () => {
