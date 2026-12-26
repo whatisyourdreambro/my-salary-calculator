@@ -42,13 +42,21 @@ function stage({ reduce = false, ads = [] as { top: number; bottom: number }[] }
   vi.stubGlobal("innerHeight", 800);
   vi.stubGlobal("window", globalThis);
   vi.stubGlobal("Text", class {});
+  vi.stubGlobal("Element", class { getAnimations() { return []; } });
   vi.stubGlobal("document", { querySelectorAll: () => adEls });
   vi.stubGlobal("addEventListener", (type: string, run: () => void) => listeners.set(type, run));
   vi.stubGlobal("removeEventListener", (type: string) => listeners.delete(type));
-  const make = (top: number, pieces = 1, height = 50) => {
+  const make = (top: number, pieces = 1, height = 50, state = "") => {
+    let finish = () => {};
+    const finished = new Promise<void>((done) => { finish = done; });
     const el = {
-      state: "",
+      state,
+      /** 조각이 모두 끝났다 */
+      finish,
+      getAnimations: () => [{ finished }],
       setAttribute: (_name: string, value: string) => { el.state = value; },
+      getAttribute: () => el.state,
+      hasAttribute: () => false,
       getBoundingClientRect: () => ({ top, bottom: top + height, left: 0, right: 358, width: 358, height }),
       closest: () => null,
       querySelector: () => null,
@@ -122,13 +130,56 @@ describe("장면", () => {
     near.see(...list);
     enough.see(...list);
     expect(list.map((el) => el.state)).toEqual(["go", "go", "", "go"]);
-    vi.advanceTimersByTime(3_000);
-    const later = make(900, 12);
-    watchScenes(root([later]));
+    const { runningCount } = await import("@/lib/motion/core");
+    expect(runningCount()).toBe(12);
+    // 조각이 정말 끝나야 자리가 난다 — 하나만 끝나면 다섯 자리
+    const later = [make(900, 6), make(940, 5)];
+    watchScenes(root(later));
     const [enough2, near2] = FakeObserver.all.slice(2);
-    near2.see(later);
-    enough2.see(later);
-    expect(later.state).toBe("go");
+    near2.see(...later);
+    list[0].finish();
+    await vi.waitFor(() => expect(runningCount()).toBe(7));
+    enough2.see(...later);
+    expect(later.map((el) => el.state)).toEqual(["", "go"]);
+  });
+
+  it("엔진이 움직이는 것과 같은 셈이다 — 둘을 합쳐 12개를 넘지 않는다", async () => {
+    const { make } = stage();
+    const { watchScenes } = await import("@/lib/motion/scene");
+    const { hold, runningCount } = await import("@/lib/motion/core");
+    hold(9); // 엔진의 카드 아홉
+    const [four, three] = [make(900, 4), make(950, 3)];
+    watchScenes(root([four, three]));
+    const [enough, near] = FakeObserver.all;
+    near.see(four, three);
+    enough.see(four, three);
+    expect([four.state, three.state, runningCount()]).toEqual(["", "go", 12]);
+    // 첫 그림부터 움직이는 장면(load)도 끝날 때까지 자리를 차지한다
+    const load = make(300, 11, 200, "load");
+    hold(-12);
+    watchScenes(root([load]));
+    expect([load.state, runningCount()]).toEqual(["load", 11]);
+    load.finish();
+    await vi.waitFor(() => expect(runningCount()).toBe(0));
+  });
+
+  it("옆으로 더 있는 표는 막대가 달린 뒤 한 번 40px 밀렸다 돌아온다. 손으로 밀었거나 더 없으면 그대로다", async () => {
+    const { make } = stage();
+    const { watchScenes } = await import("@/lib/motion/scene");
+    const box = (scrollWidth: number, scrollLeft = 0) => {
+      const el = Object.assign(make(900), { hasAttribute: () => true, scrollWidth, clientWidth: 358, scrollLeft, moves: [] as number[], scrollTo: ({ left }: { left: number }) => { el.moves.push(left); el.scrollLeft = left; } });
+      return el;
+    };
+    const [more, fits, pushed, grabbed] = [box(700), box(380), box(700, 120), box(700)];
+    watchScenes(root([more, fits, pushed, grabbed]));
+    const [enough, near] = FakeObserver.all;
+    near.see(more, fits, pushed, grabbed);
+    enough.see(more, fits, pushed, grabbed);
+    vi.advanceTimersByTime(1_250);
+    expect([more, fits, pushed, grabbed].map((el) => el.moves)).toEqual([[40], [], [], [40]]);
+    grabbed.scrollLeft = 200; // 그사이 손으로 밀었다
+    vi.advanceTimersByTime(1_000);
+    expect([more.scrollLeft, grabbed.scrollLeft]).toEqual([0, 200]);
   });
 
   it("인쇄하거나 쪽을 떠나면 기다리던 것이 끝난 모습으로 돌아온다", async () => {

@@ -65,6 +65,8 @@ export const calm = () => (query = query || matchMedia("(prefers-reduced-motion:
 let running = 0;
 /** 지금 움직이는 개수 */
 export const runningCount = () => running;
+/** CSS 로 움직이는 것(scene.ts)도 같은 12개 안에서 센다 — 시작할 때 더하고 끝나면 뺀다 */
+export const hold = (count: number) => { running += count; };
 
 /** 하나를 움직인다. 이미 12개가 움직이거나 동작 줄이기면 null 을 돌려주고 그대로 둔다. */
 export function move(el: Element, frames: PropertyIndexedKeyframes, ms: number, options?: KeyframeAnimationOptions): Animation | null {

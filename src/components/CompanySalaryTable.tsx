@@ -127,11 +127,11 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
         </p>
       </div>
 
-      {/* 휴대폰: 오른쪽에 칸이 더 있다는 그림자(ms-more-right), 옆으로 밀어도 직급은 왼쪽에 붙어 있다(sticky). 표가 보이면 한 번 살짝 밀렸다 돌아온다(data-ms-peek) */}
-      <div data-ms-scene="" className="ms-more-right overflow-x-auto rounded-2xl border border-canvas-200 dark:border-canvas-800 bg-white dark:bg-canvas-900">
+      {/* 휴대폰: 오른쪽에 칸이 더 있다는 그림자(ms-more-right), 옆으로 밀어도 직급은 왼쪽에 붙어 있다(sticky). 표가 보이면 한 번 옆으로 살짝 밀렸다 돌아온다(data-ms-peek) */}
+      <div data-ms-scene="" data-ms-peek="" className="ms-more-right overflow-x-auto rounded-2xl border border-canvas-200 dark:border-canvas-800 bg-white dark:bg-canvas-900">
         {/* 총 연봉·월 실수령을 앞에 둔다 — 휴대폰에서는 앞의 세 열만 보이는데, 종전 순서로는 찾는 금액 둘이 화면 밖에 있었다(2026-12-25).
             금액은 줄바꿈하지 않는다('원'만 다음 줄로 떨어지던 것). 나머지 열은 옆으로 밀어 본다. */}
-        <table data-ms-still="" data-ms-peek="" className="w-full whitespace-nowrap text-[13px] sm:text-sm">
+        <table data-ms-still="" className="w-full whitespace-nowrap text-[13px] sm:text-sm">
           <thead className="bg-electric text-white">
             <tr>
               <th className="sticky left-0 z-[1] bg-secondary py-3 pl-3 pr-2 text-left font-black sm:px-4">직급</th>

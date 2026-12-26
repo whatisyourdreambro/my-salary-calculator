@@ -632,13 +632,6 @@ footer .ms-logo-bar { animation: none; }
 .ms-under-bar.ms-cut > i { background: linear-gradient(110deg, hsl(var(--link) / 0.35), hsl(var(--link) / 0.85) 72%, transparent 72% 80%, hsl(var(--link)) 80%); }
 /* There is more to the right: a soft shadow that disappears at the end of the way (no element, no script). */
 .ms-more-right { background-image: linear-gradient(to left, hsl(var(--card)) 35%, hsl(var(--card) / 0)), linear-gradient(to left, rgb(20 30 60 / 0.14), rgb(20 30 60 / 0)); background-position: 100% 0; background-repeat: no-repeat; background-size: 3rem 100%, 1rem 100%; background-attachment: local, scroll; }
-/* The table leans to the left once and comes back, so the reader sees that it can be pushed; the first column stays where it is. */
-@keyframes ms-peek { from { translate: none; } 45% { translate: -40px 0; } to { translate: none; } }
-@keyframes ms-peek-stay { from { translate: none; } 45% { translate: 40px 0; } to { translate: none; } }
-@media (max-width: 767.98px) {
-  [data-ms-scene="go"] [data-ms-peek] { animation: ms-peek 1100ms var(--motion-ease) 1000ms backwards; }
-  [data-ms-scene="go"] [data-ms-peek] tr > :first-child { animation: ms-peek-stay 1100ms var(--motion-ease) 1000ms backwards; }
-}
 /* The pay ladder of a company (SalaryLadder.tsx): columns rise out of the ground, the picked one steps up, the others step back. */
 .ms-ladder-plot { clip-path: inset(-3rem -1rem 0); }
 .ms-ladder-lift { transition: translate 340ms var(--motion-spring); }
