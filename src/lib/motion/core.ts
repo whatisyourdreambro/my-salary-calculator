@@ -1,7 +1,7 @@
 // 움직임의 말투(길이·속도 곡선·거리)와 광고 안전장치 — 움직이는 코드는 모두 여기 것을 쓴다 (2026-12-26).
 //
 // 지키는 것
-//  - 광고(자리·제휴 상자·자동광고가 끼워 넣은 것)와 그 조상, 그리고 32px 안쪽 이웃은 움직이지 않는다.
+//  - 광고(자리·제휴 상자·자동광고가 끼워 넣은 것)와 그 조상, 그리고 40px 안쪽 이웃은 움직이지 않는다.
 //  - 옮기는 것은 translate·scale·opacity·clip-path·선 그리기·배경 자리·색뿐이다. 높이와 자리는 바뀌지 않는다.
 //  - 끝난 자리는 언제나 CSS 가 정한 원래 모습이다(fill 은 backwards, 끝 값은 none).
 //  - 한꺼번에 12개까지. 넘치면 움직이지 않고 그대로 보인다.
@@ -41,8 +41,8 @@ export const MAX_RUNNING = 12;
 /** 광고로 보는 것 — 우리가 둔 자리, 제휴 상자, 애드센스가 끼워 넣은 것. iframe 은 모두 광고로 친다 */
 export const AD =
   ".ad-container,ins.adsbygoogle,.adsbygoogle-noablate,.google-auto-placed,[data-affiliate-offer],[data-msy-ad],.coupang-banner-wrapper,iframe";
-/** 광고에서 이만큼 안쪽에 있는 것은 이웃으로 보고 움직이지 않는다 */
-export const AD_GAP = 32;
+/** 광고에서 이만큼 안쪽에 있는 것은 이웃으로 보고 움직이지 않는다(올라오는 24px 을 빼도 16px 넘게 떨어져 있다) */
+export const AD_GAP = 40;
 
 export type Box = Pick<DOMRect, "top" | "bottom" | "left" | "right">;
 

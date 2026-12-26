@@ -492,6 +492,9 @@
 /* A small round thing that pops up (a face, a badge, a tick). */
 @keyframes ms-pop { from { opacity: 0; scale: 0.4; } to { opacity: 1; scale: none; } }
 [data-ms-enter="pop"] { animation-name: ms-pop; animation-duration: 420ms; animation-timing-function: var(--motion-spring); }
+/* An error message shakes once; a new key mounts it again after every wrong attempt. */
+@keyframes ms-shake { from { translate: -6px 0; } 30% { translate: 5px 0; } 65% { translate: -3px 0; } to { translate: none; } }
+[data-ms-enter="shake"] { animation-name: ms-shake; animation-duration: 320ms; }
 /* The main button of the first screen catches the light once, a second after the page opens. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes ms-sheen { from { background-position: 160% 0; } to { background-position: -60% 0; } }

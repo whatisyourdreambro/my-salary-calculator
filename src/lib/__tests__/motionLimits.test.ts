@@ -39,13 +39,13 @@ describe("광고", () => {
   const box = (left: number, top: number, width: number, height: number) => ({ left, top, right: left + width, bottom: top + height });
   const ad = box(16, 1000, 358, 270);
 
-  it("32px 안쪽 이웃은 움직이지 않는다 — 위아래와 옆 모두", () => {
+  it("40px 안쪽 이웃은 움직이지 않는다 — 위아래와 옆 모두", () => {
     expect(nearAd(box(16, 860, 358, 120), [ad], AD_GAP)).toBe(true); // 20px 위
     expect(nearAd(box(16, 1290, 358, 80), [ad], AD_GAP)).toBe(true); // 20px 아래
     expect(nearAd(box(390, 1100, 200, 80), [ad], AD_GAP)).toBe(true); // 16px 옆
     expect(nearAd(box(16, 840, 358, 120), [ad], AD_GAP)).toBe(false); // 40px 위
-    expect(nearAd(box(410, 1100, 200, 80), [ad], AD_GAP)).toBe(false); // 36px 옆
-    expect(AD_GAP).toBeGreaterThan(RISE); // 올라오는 거리보다 넓어 움직이는 동안에도 광고에 닿지 않는다
+    expect(nearAd(box(416, 1100, 200, 80), [ad], AD_GAP)).toBe(false); // 42px 옆
+    expect(AD_GAP - RISE).toBeGreaterThanOrEqual(16); // 올라오는 동안에도 광고에서 16px 넘게 떨어져 있다
   });
 
   it("우리 광고 자리·제휴 상자·자동광고·iframe 을 모두 광고로 본다", () => {

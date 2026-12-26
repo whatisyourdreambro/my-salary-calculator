@@ -47,9 +47,9 @@ const walk = (page, speed) => page.evaluate(async ([AD, speed]) => {
       const kind = Object.keys(a.effect.getKeyframes()[0]).filter(key => !/offset|easing|composite/i.test(key)).sort().join('+');
       out.kinds[kind] = (out.kinds[kind] || 0) + 1;
       if (el.closest(AD) || el.querySelector(AD)) out.onAd.push(name(el));
-      // 엔진은 32px 안쪽을 고르지 않고, 올라오는 거리는 24px 이다 → 움직이는 동안에도 7px 보다 가까워지지 않는다
+      // 엔진은 40px 안쪽을 고르지 않고, 올라오는 거리는 24px 이다 → 움직이는 동안에도 15px 보다 가까워지지 않는다
       const r = el.getBoundingClientRect();
-      if (ads.some(ad => r.bottom > ad.top - 7 && r.top < ad.bottom + 7 && r.right > ad.left - 7 && r.left < ad.right + 7)) out.nearAd.push(name(el));
+      if (ads.some(ad => r.bottom > ad.top - 15 && r.top < ad.bottom + 15 && r.right > ad.left - 15 && r.left < ad.right + 15)) out.nearAd.push(name(el));
     }
   };
   let last = performance.now(), y = 0;

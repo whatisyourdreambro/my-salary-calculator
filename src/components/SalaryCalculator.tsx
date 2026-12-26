@@ -484,7 +484,7 @@ export default function SalaryCalculator() {
  <span className="text-white">결과 확인하기</span>
  </button>
  {invalidAttempt && !inputsValid && (
- <p key={invalidSubmission} id="salary-invalid-hint" role="alert" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-300">{invalidReason}</p>
+ <p key={invalidSubmission} id="salary-invalid-hint" role="alert" data-ms-enter="shake" className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-300">{invalidReason}</p>
  )}
  </div>
 
