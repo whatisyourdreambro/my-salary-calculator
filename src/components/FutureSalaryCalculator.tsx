@@ -28,7 +28,7 @@ import NumberInput from "@/components/NumberInput";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 
-// 직군·경력별 자료는 없어 국세청 전체 근로자 통계 하나만 비교선으로 쓴다.
+// 직군·경력별 자료는 없어 국세청 전체 근로자 통계 하나만 비교선으로 쓴다. 앞으로의 값은 입력한 상승률로 똑같이 올린 것이라 이름에 밝힌다.
 const referenceStats = salaryData["all-all-all-all"];
 
 type CalculatorMode = "predict" | "goal";
@@ -249,8 +249,8 @@ export default function FutureSalaryCalculator() {
  <Tooltip formatter={(value: number, name: string) => [`${formatNumber(value)} 원`, name]} />
  <Legend />
  <Line type="monotone" dataKey="salary" name="나의 예상 연봉" stroke="hsl(var(--primary))" strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 8 }} />
- <Line type="monotone" dataKey="marketAverage" name="국세청 평균" stroke="hsl(var(--accent-foreground))" strokeWidth={2} strokeDasharray="5 5" dot={false} />
- <Line type="monotone" dataKey="marketTop10" name="국세청 상위 10%" stroke="hsl(var(--primary))" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="5 5" dot={false} />
+ <Line type="monotone" dataKey="marketAverage" name="국세청 평균(같은 상승률)" stroke="hsl(var(--accent-foreground))" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+ <Line type="monotone" dataKey="marketTop10" name="국세청 상위 10%(같은 상승률)" stroke="hsl(var(--primary))" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="5 5" dot={false} />
  </LineChart>
  </ResponsiveContainer>
  <div className="max-h-[25vh] overflow-y-auto mt-6">

@@ -233,7 +233,7 @@ export default function SalaryRank() {
  </ResponsiveContainer>
  </div>
  <p className="text-xs text-muted-foreground text-center mt-2">
- * 국세청 {OFFICIAL_WAGE_STATS.year}년 귀속 통계로 셈했습니다(비과세 식대 월 20만원 포함).
+ * 금액은 국세청 {OFFICIAL_WAGE_STATS.year}년 귀속 총급여에 식대 연 240만원을 더한 연봉입니다.
  </p>
  </div>
  </div>
