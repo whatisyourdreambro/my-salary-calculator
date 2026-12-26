@@ -222,7 +222,7 @@ export default function CompanyNarrative({ company }: Props) {
           {/* 쉼표부터 한 덩어리 글로 둔다 — 글 조각이 나뉘면 글자 사이 간격의 반올림이 달라져 한 폭에서 줄이 늘었다(2026-12-26 실측) */}
           {company.salary.executive.filedPeople ? ", 임원은 " : ", 임원급은 "}
           <strong>{formatSalaryKorean(executiveTotal)}</strong>
-          {company.salary.executive.filedPeople ? " 수준입니다." : " 수준에 도달합니다."}
+          {company.salary.executive.filedPeople ? "입니다." : " 수준에 도달합니다."}
         </p>
 
         <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
