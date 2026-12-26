@@ -94,6 +94,7 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  '/calc/holiday-bonus': { lastModified: new Date('2026-11-18T00:00:00+09:00') },
  '/minimum-wage-2027': { lastModified: new Date('2026-11-01T00:00:00+09:00') }, // 2027 장기요양 13.90% 확정 반영 실수령 참고치·FAQ (PKG-10)
  '/minimum-wage-2026': { lastModified: new Date('2026-09-12') },
+ '/new-employee-salary-2026': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 12/26 본 표가 추정 TOP 50 에서 회사가 보고서·모집요강에 직접 적은 신입 초봉(67곳)으로 바뀜
  // 2026-11-13: 마지막 광고 아래 한도표 국민성장펀드 행·접힌 FAQ 월세 100㎡·성장펀드 문장(n1 SEASON lens-season-F08·F09) — 신뢰 노트 확인일도 같은 날
  '/year-end-tax': { lastModified: new Date('2026-11-13T00:00:00+09:00') }, // 표준세액공제 13만원 비교 엔진(PKG-10)·2027 연말정산 제목과 접힌 FAQ 사실 정정(PKG-20)·접힌 아코디언 추가 입력과 엔진 한도(B24)·마지막 광고 아래 한도표 계산기 링크와 혼인 FAQ(B30)·출산지원금 비과세·중소기업 감면 행(B43)
  '/calc/january-bonus': { lastModified: new Date('2026-11-15T00:00:00+09:00') }, // 2026-11-15 결과 카드 환급 시기 2~3월·접힌 FAQ·원천징수 입력칸 귀속연도 표기(N2-calc-06). 11/1 연말정산 정본 엔진 (B23 CALC-01)

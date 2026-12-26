@@ -2,7 +2,6 @@
 // 최저임금 2026 시즌 페이지 — 매년 8월 공표·10월 확정 시즌 검색 폭증
 
 import type { Metadata } from "next";
-import { companyCountKo } from "@/config/site";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import Link from "@/components/AppLink";
 import { TrendingUp, ArrowRight, Calculator, FileText, Calendar } from "lucide-react";
@@ -260,8 +259,8 @@ export default function MinimumWage2026Page() {
  className="block p-6 bg-white border border-canvas-200 rounded-3xl text-navy hover:border-electric transition-colors"
  >
  <FileText className="w-8 h-8 text-electric mb-3" />
- <h3 className="text-lg font-black mb-2">신입 초봉 TOP 50</h3>
- <p className="text-sm text-muted-blue">회사 {companyCountKo} 영끌 순위</p>
+ <h3 className="text-lg font-black mb-2">신입 초봉 순위</h3>
+ <p className="text-sm text-muted-blue">회사가 직접 밝힌 금액</p>
  </Link>
  <Link
  href="/social-insurance-rates-2026"
