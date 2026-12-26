@@ -59,7 +59,7 @@ export default function SmbTaxBreakClient() {
     {
       label: "근로소득세액공제 (연동 축소)",
       value: `−${fmt(r.creditAfter)}원`,
-      sub: `${fmt(r.creditBefore)}원 → 감면 비율만큼 축소 (소득세법 59조 3항)`,
+      sub: `${fmt(r.creditBefore)}원 → 감면 비율만큼 축소 (조특령 27조 9항)`,
     },
     {
       label: "감면 적용 결정세액 (근사)",

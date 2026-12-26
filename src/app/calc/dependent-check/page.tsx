@@ -8,21 +8,23 @@
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { buildToolMetadata } from "@/lib/seo";
-import { yearEndToolTitle } from "@/lib/yearEndSeason";
 import { softwareApplicationLd, autoBreadcrumbLd, faqLd } from "@/lib/structuredData";
 import JsonLd from "@/components/JsonLd";
 import RelatedCalculators from "@/components/RelatedCalculators";
+import CalcTextTable from "@/components/CalcTextTable";
 import YearEndTaxCluster from "@/components/YearEndTaxCluster";
 import { GuideMidAd, InArticleAd } from "@/components/AdPlacement";
 import { Users, Info } from "lucide-react";
 import DependentCheckClient from "./Client";
 import { staticRouteLastModified } from "@/app/sitemap";
 
+// 소득 종류별 기준: 소득세법 제12조·제14조·제47조·제47조의2·제50조, 국세청 2026년 귀속 세법 문답과 계산사례(출처 목록은 calc-articles/dependent-check.tsx).
+// 만 20세 넘은 자녀의 의료비·교육비에 소득 제한이 없는 것: 국세청 2026-12-16 안내 '자주 실수하는 사례'(nttSn=1356780).
 const FAQ_ITEMS = [
   {
     question: "부양가족의 '연간 소득금액 100만원'은 무엇을 기준으로 하나요?",
     answer:
-      "총수입이 아니라 소득금액(수입에서 필요경비·법정공제를 뺀 금액)입니다. 근로소득만 있는 가족은 특례로 총급여 500만원 이하면 충족합니다. 일용근로소득(분리과세)·기초연금 등 비과세·분리과세 소득은 소득금액에 넣지 않지만, 사업·연금·금융소득은 물론 그 해의 양도소득·퇴직소득까지 합산해 100만원을 넘으면 공제 대상이 아닙니다. 2026년 귀속분(2027년 1~2월 정산) 기준입니다.",
+      "2026년 1~12월에 번 돈에서 경비나 법정 공제를 뺀 금액입니다. 근로소득만 있으면 특례로 총급여 500만원까지 되지만, 다른 소득이 조금이라도 있으면 특례가 없어집니다. 이때 근로소득금액은 총급여의 30%로 셈해, 총급여가 333만3,333원을 넘으면 그것만으로 100만원을 넘습니다. 비과세되는 돈과 분리과세로 끝나는 돈은 넣지 않습니다.",
   },
   {
     question: "따로 사는 부모님도 기본공제를 받을 수 있나요?",
@@ -32,12 +34,12 @@ const FAQ_ITEMS = [
   {
     question: "국민연금을 받는 부모님도 인적공제 대상이 되나요?",
     answer:
-      "과세대상 연금액에 달려 있습니다. 공적연금은 연금소득공제를 빼고 남는 연금소득금액이 100만원 이하여야 하는데, 연금소득공제 구조상 과세대상 연금액이 연 약 516만원 이하면 충족합니다. 2001년 이전 가입기간에 해당하는 국민연금 수령분과 기초연금은 과세 제외라 계산에 넣지 않습니다. 연금 외 다른 소득이 있으면 합산해 판단합니다.",
+      "과세되는 연금이 한 해 516만6,667원 이하면 됩니다. 이 금액에서 연금소득공제 416만6,667원을 빼면 소득금액이 꼭 100만원이 되기 때문입니다. 2001년까지 낸 보험료에서 나오는 몫은 과세하지 않으므로, 통장에 들어온 금액이 이보다 많아도 될 수 있습니다. 과세되는 금액은 국민연금공단(1355)이나 공무원연금공단(1588-4321)에서 알려 줍니다. 상가 월세 같은 다른 소득이 있으면 더해서 봅니다.",
   },
   {
     question: "만 20세가 넘은 자녀는 아무 공제도 못 받나요?",
     answer:
-      "기본공제(150만원)는 만 20세 이하(2026년 귀속은 2006년 이후 출생)까지만 가능하고, 장애인인 자녀는 나이와 무관하게 가능합니다. 다만 나이 요건을 초과한 자녀라도 소득금액 100만원 이하라면 그 자녀를 위해 지출한 교육비·의료비·신용카드 사용액 등 일부 항목은 공제받을 수 있습니다(나이 요건은 기본공제에만 적용).",
+      "기본공제(150만원)는 만 20세 이하(2026년 귀속은 2006년 이후 출생)까지만 가능하고, 장애인인 자녀는 나이와 무관하게 가능합니다. 다만 나이가 넘은 자녀에게 2026년에 쓴 의료비와 교육비는 자녀 소득과 상관없이 공제되고, 신용카드는 자녀 소득금액이 100만원 이하일 때만 공제됩니다(국세청 2026-12-16 안내).",
   },
   {
     question: "장인·장모, 시부모님도 공제 대상인가요? 며느리·사위는요?",
@@ -53,13 +55,16 @@ const FAQ_ITEMS = [
 
 export const metadata: Metadata = buildToolMetadata({
   name: "부양가족 인적공제 판정기",
-  // SEASON-06 (2026-09-26): 제목만 '… — 2026년 귀속·2027 연말정산' — 설명·OG(name)·주소 불변
-  title: yearEndToolTitle("부양가족 인적공제 판정기"),
+  // 2026-12-26: 많이 묻는 '소득 기준'을 제목 앞에 — 공유 이미지(name)와 H1 은 그대로다.
+  title: "연말정산 부양가족 소득 기준표 — 연금·알바·실업급여",
   tagline: "관계·나이·소득으로 기본공제 150만원 즉시 판정",
   description:
-    "부모님·배우자·자녀·형제자매가 연말정산 기본공제(150만원) 대상인지 관계·출생연도·소득·동거 여부로 즉시 판정합니다. 경로우대·장애인 추가공제와 미충족 사유까지 소득세법 50~53조 기준으로 안내.",
+    "기초연금, 실업급여, 육아휴직급여는 부양가족 소득에 넣지 않습니다. 국민연금은 과세되는 몫 516만6,667원, 알바만 했으면 총급여 500만원까지(2026년 귀속). 소득 종류별 기준과 '소득기준 초과' 표시의 뜻.",
   path: "/calc/dependent-check",
   keywords: [
+    "부양가족 소득기준",
+    "실업급여 연말정산",
+    "부모님 국민연금 공제",
     "부양가족 인적공제",
     "인적공제 기준",
     "부양가족 기준",
@@ -102,25 +107,24 @@ export default function DependentCheckPage() {
           <DependentCheckClient />
 
           <article className="prose prose-sm sm:prose-base dark:prose-invert max-w-none mb-10 mt-10">
-            <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">기본공제 요건 한눈에 (소득세법 50·53조)</h2>
+            <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">
+              연금·알바·실업급여, 소득에 넣나
+            </h2>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              부양가족 1명이 기본공제 대상이 되면 <strong>과세표준에서 150만원이 차감</strong>됩니다.
-              요건은 세 가지 — ① 나이, ② 소득, ③ 생계를 같이 할 것 — 이며 셋 중 하나라도
-              어긋나면 공제받을 수 없습니다. 관계별 나이 기준(2026년 귀속)은 다음과 같습니다.
+              기초연금, 실업급여, 육아휴직급여는 세지 않으니, 그것만 받은 가족은 부양가족 소득 기준을 넘지 않습니다. 국민연금은 과세되는 몫이
+              2026년에 <strong>516만6,667원</strong>까지, 알바는 총급여 <strong>500만원</strong>까지입니다.
             </p>
-            <ul className="space-y-2 text-muted-blue dark:text-canvas-300">
-              <li><strong>직계존속</strong>(부모·조부모, 배우자의 직계존속 포함): 만 60세 이상 — 1966년 12월 31일 이전 출생</li>
-              <li><strong>배우자</strong>: 나이 요건 없음</li>
-              <li><strong>직계비속·입양자</strong>(자녀·손자녀): 만 20세 이하 — 2006년 1월 1일 이후 출생</li>
-              <li><strong>형제자매</strong>: 만 20세 이하 또는 만 60세 이상</li>
-              <li><strong>장애인</strong>: 관계 요건만 맞으면 나이 요건 면제 (소득 요건은 동일하게 적용)</li>
-            </ul>
-            <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              소득 요건은 <strong>연간 소득금액 100만원 이하</strong>(근로소득만 있으면 총급여
-              500만원 이하)입니다. 생계 요건은 관계마다 달라서, 배우자·직계비속은 따로 살아도
-              무방하고, 직계존속은 주거 형편상 별거 시 실제 부양하면 인정되며, 형제자매만
-              동거(취학·요양·근무·사업상 일시 퇴거는 허용)가 필요합니다(소득세법 53조).
-            </p>
+            <CalcTextTable
+              head={["가족이 받은 돈", "그 돈만 받았을 때 (2026년 귀속)"]}
+              rows={[
+                ["기초연금, 유족연금, 실업급여, 육아휴직급여", "세지 않음"],
+                ["일용직 일당", "금액과 상관없이 세지 않음"],
+                ["국민연금, 공무원연금", "과세되는 몫 516만6,667원까지"],
+                ["알바·직장 월급", "총급여 500만원까지"],
+                ["사업, 3.3% 프리랜서", "경비를 뺀 100만원까지"],
+                ["퇴직금", "100만원까지"],
+              ]}
+            />
 
             {/* 본문 중간 광고 — 기본공제 요건/추가공제 섹션 경계 — 전면 최적화 (운영자 지시 2026-09-02) */}
             <GuideMidAd />
