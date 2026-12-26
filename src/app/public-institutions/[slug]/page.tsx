@@ -181,7 +181,7 @@ export default async function PublicInstitutionPage({ params }: Props) {
           <section aria-labelledby="faq-heading" className="mt-8">
             <h2 id="faq-heading" className={`${heading} mb-4`}>자주 묻는 질문</h2>
             <div className="space-y-3">{text.faq.map((faq) => (
-              <details key={faq.question} className="rounded-2xl border border-border bg-card p-5"><summary className="cursor-pointer font-semibold leading-7">{faq.question}</summary><p className="faq-answer mt-3 text-sm leading-7 text-muted-foreground">{faq.answer}</p></details>
+              <details key={faq.question} className="rounded-2xl border border-border bg-card p-5"><summary className="cursor-pointer break-keep font-semibold leading-7">{faq.question}</summary><p className="faq-answer mt-3 text-sm leading-7 text-muted-foreground">{faq.answer}</p></details>
             ))}</div>
           </section>
         )}
@@ -189,7 +189,7 @@ export default async function PublicInstitutionPage({ params }: Props) {
         <section aria-labelledby="fact-heading" className={card}>
           <h2 id="fact-heading" className={heading}>{josa(text.name, "은/는")} 어떤 곳인가요?</h2>
           <dl className="mt-4 grid gap-x-4 gap-y-3 text-sm leading-7 [grid-template-columns:5rem_1fr]">
-            {facts.map(([label, value]) => <div key={label} className="contents"><dt className="text-muted-foreground">{label}</dt><dd>{value}</dd></div>)}
+            {facts.map(([label, value]) => <div key={label} className="contents"><dt className="text-muted-foreground">{label}</dt><dd className="break-keep">{value}</dd></div>)}
           </dl>
         </section>
 
