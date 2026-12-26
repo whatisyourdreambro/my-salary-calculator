@@ -1378,8 +1378,8 @@
     },
     "/hub/tax-saving": {
       "contentDate": "2026-12-25",
-      "reviewedAtCommit": "1195d5aa0345fc6f9ea8bbf7207806ff62724ff2",
-      "reason": "First ledger entry 2026-11-15 in the second integration step of the 11/20 publish branch claude/next-1120 (SEASONA lib ideas[3] (b5019ee14): a new 이어서 확인할 내용 box (연말정산 2027, 2027 4대보험 요율표, 2027 월급 실수령액 표) after the last hub ad; the same day CALCMETA RL-10 (386707f2f) corrected the registration-tax card description on this hub. The route is the dynamic /hub/[id] template, so its page, the hub data and the box are explicit dependencies. The sitemap day is the real KST edit day 2026-11-15 of the unit commits, not the integration or publish day; the page has no visible, OG or Article revision date field.) Full review 2026-12-25 (e405cb403, release of 2026-12-26): the visible text of this page changed. The rendered text of the published version (6121c9485) and of this version was compared page by page; wrong or outdated facts were corrected and texts for the year change were made true before and after 1 January 2027 (docs/ad-experiments.md, 2026-12-25). The date moves to 2026-12-25. Review 2026-12-26 (9ef0c74dd): source files or shared dependencies changed, but the page's own rendered text did not (compared with the previous version 94a3dbf84; only link labels of other pages may differ), so the content date is retained. Review 2026-12-26 (1195d5aa0): src/lib/hubs.ts changed only in the career hub (the card of /new-employee-2026). This page's own text did not change, so the content date is retained.",
+      "reviewedAtCommit": "190e93792d5b35454938dd00eb2f5b7d1c2cb4a2",
+      "reason": "First ledger entry 2026-11-15 in the second integration step of the 11/20 publish branch claude/next-1120 (SEASONA lib ideas[3] (b5019ee14): a new 이어서 확인할 내용 box (연말정산 2027, 2027 4대보험 요율표, 2027 월급 실수령액 표) after the last hub ad; the same day CALCMETA RL-10 (386707f2f) corrected the registration-tax card description on this hub. The route is the dynamic /hub/[id] template, so its page, the hub data and the box are explicit dependencies. The sitemap day is the real KST edit day 2026-11-15 of the unit commits, not the integration or publish day; the page has no visible, OG or Article revision date field.) Full review 2026-12-25 (e405cb403, release of 2026-12-26): the visible text of this page changed. The rendered text of the published version (6121c9485) and of this version was compared page by page; wrong or outdated facts were corrected and texts for the year change were made true before and after 1 January 2027 (docs/ad-experiments.md, 2026-12-25). The date moves to 2026-12-25. Review 2026-12-26 (9ef0c74dd): source files or shared dependencies changed, but the page's own rendered text did not (compared with the previous version 94a3dbf84; only link labels of other pages may differ), so the content date is retained. Review 2026-12-26 (1195d5aa0): src/lib/hubs.ts changed only in the career hub (the card of /new-employee-2026). This page's own text did not change, so the content date is retained. Review 2026-12-26 (190e93792): src/lib/hubs.ts changed again only in the career hub (three links below its last ad). This page's own text did not change, so the content date is retained.",
       "dependencies": [
         "src/app/hub/[id]/page.tsx",
         "src/lib/hubs.ts",
@@ -1392,7 +1392,7 @@
         "src/lib/hubs.ts",
         "src/lib/topicNextSteps.ts"
       ],
-      "sha256": "c041c8975ad58bb322451302a633d939a3ac02a60713947c1088d54674754962"
+      "sha256": "6cb4f70c4b55fa042e091d9e08ed057a0e5043d107331f62ec3674a8a5462439"
     },
     "/fun/fortune": {
       "contentDate": "2026-12-25",
