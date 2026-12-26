@@ -70,7 +70,7 @@ describe("연차별 표", () => {
       const i = Math.max(1, points.findIndex((p) => p >= tenureYears));
       const at = amounts[i - 1] + ((amounts[i] - amounts[i - 1]) * (tenureYears - points[i - 1])) / (points[i] - points[i - 1]);
       const gap = at / c.avgSalaryManwon - 1;
-      expect(gap, `${c.nameKo} ${Math.round(at)} / ${c.avgSalaryManwon}`).toBeLessThan(0.1);
+      expect(gap, `${c.nameKo} ${Math.round(at)} / ${c.avgSalaryManwon}`).toBeLessThan(0.09);
       expect(gap, `${c.nameKo} ${Math.round(at)} / ${c.avgSalaryManwon}`).toBeGreaterThan(-0.25);
       if (Math.abs(gap) < 0.06) close += 1;
       checked += 1;
