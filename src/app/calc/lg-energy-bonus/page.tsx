@@ -31,7 +31,7 @@ import { staticRouteLastModified } from "@/app/sitemap";
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
 const PAGE_PATH = "/calc/lg-energy-bonus";
-const PAGE_TITLE = "LG에너지솔루션 성과급 계산기 2026";
+const PAGE_TITLE = "LG에너지솔루션 성과급 계산기 2027";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
   "LG에너지솔루션 성과급 계산기. 배터리 사이클별(적자/평년/호황) 시나리오와 본인 기본급만 입력하면 세전·세후 실수령액을 바로 계산합니다. 실적연도별 2022 870%·2023 340%·2024 50%·2025 75% 실제 지급 이력을 담았습니다.";
@@ -120,7 +120,7 @@ export default function LgEnergyBonusPage() {
               2022 870% · 2023 340% · 2024 50% · 2025 75% 실 지급 이력
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              LG에너지솔루션 성과급 계산기 2026
+              LG에너지솔루션 성과급 계산기 2027
             </h1>
             {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">

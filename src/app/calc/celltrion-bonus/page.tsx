@@ -34,7 +34,7 @@ import { staticRouteLastModified } from "@/app/sitemap";
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
 const PAGE_PATH = "/calc/celltrion-bonus";
-const PAGE_TITLE = "셀트리온 성과급 계산기 2026";
+const PAGE_TITLE = "셀트리온 성과급 계산기 2027";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
   "셀트리온 경영성과급 계산기. 기본급 연봉만 입력하면 2025년 실적분 최대 50% / 2024년 실적분 최대 53%(역대 최대) / 2023년 실적분 42% 시나리오별 세전·세후 실수령액이 즉시 계산됩니다. 1월 약 43% 선지급 + 3월 평가 확정 후 잔여 지급 구조 반영.";
@@ -130,7 +130,7 @@ export default function CelltrionBonusPage() {
               2025년 실적분 최대 50% · 2024년 실적분 역대 최대 53%
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              셀트리온 성과급 계산기 2026
+              셀트리온 성과급 계산기 2027
             </h1>
             {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
