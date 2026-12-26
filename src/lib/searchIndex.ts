@@ -196,7 +196,7 @@ const toolPages: SearchEntry[] = [
  { title: "만 나이 계산기", href: "/tools/date/age", category: "계산기", description: "생년월일로 오늘 기준 만 나이 확인" },
  { title: "D-Day 계산기", href: "/tools/date/d-day", category: "계산기", description: "기준 날짜까지 남은 날과 지난 날" },
  { title: "근무일수 계산기", href: "/tools/date/work-days", category: "계산기", description: "시작일·종료일 사이의 근무일 수" },
- { title: "2026 대기업 연봉 순위 TOP 30", href: "/salary-db/ranking", category: "도구", description: "시니어 기준 총보상 랭킹", priority: 2 },
+ { title: "대기업 연봉 순위 TOP 100", href: "/salary-db/ranking", category: "도구", description: "공시 평균연봉과 신입 초봉", priority: 2 },
  { title: "머니샐러리 데이터 리포트", href: "/insights", category: "도구", description: "연봉·성과급 데이터 분석" },
  { title: "내 블로그에 계산기 위젯 달기", href: "/embed", category: "도구", description: "무료 임베드 위젯" },
  { title: "주제별 종합 가이드", href: "/hub", category: "도구", description: "FIRE·투자·부동산·절세·커리어" },

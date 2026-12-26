@@ -1,5 +1,7 @@
 // N2-app-data-pages-04 (2026-11-15) — 광고를 움직이지 않는 조사·숫자 표기 네 가지.
 //  (a) app-data-pages-b03-F08: 공시 업종 순위 FAQ '한국씨티은행로'·'SK텔레콤로'·'HMM로' → 받침에 맞는 '으로/로' (접힌 FAQ·FAQPage JSON-LD).
+//      2026-12-26: 1위 회사가 접힌 FAQ 에서 첫 문단으로 옮겨 가며 '으로/로' 문장이 없어졌다. 지금 회사 이름 뒤에 조사가 붙는 곳은 첫 문단의
+//      '직원 500명 이상은 메리츠증권(…)이 1위입니다'와 '우리 회사가 없는 까닭' 답이라 그 두 곳을 본다.
 //  (b) app-data-pages-b03-F10: 회사 로드맵 차트 Y축 '15천만'·'22.5천만' → '1.5억'·'2.25억' (높이 고정 300px 상자 안 눈금 글자).
 //  (c) app-data-pages-b04-F05: /salary FAQ 의 '약 1133만원' → 제목·설명과 같은 '약 1,133만원' (접힌 FAQ·JSON-LD).
 //  (d) app-data-pages-b04-F06: /salary '다른 연봉 리포트' 링크 '연봉 14,000만원' → '연봉 1억 4,000만원' (마지막 본문 광고 GuideMidAd 아래).
@@ -44,7 +46,7 @@ vi.mock("@/app/table/2026/SeasonalLinks", () => ({ default: () => null }));
 vi.mock("@/lib/relatedGuides", () => ({ getRelatedGuides: () => [] }));
 
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
-import { DART_RANKING_YEAR, industryRankings } from "@/lib/salary-data/dartRanking";
+import { industryRankings } from "@/lib/salary-data/dartRanking";
 import IndustryRankingPage from "@/app/salary-db/listed/industry/[industryId]/page";
 import { formatRoadmapTick } from "@/app/salary-db/[id]/SalaryRoadmapChart";
 import SalaryPage from "@/app/salary/[amount]/page";
@@ -61,27 +63,40 @@ const faqAnswers = (html: string) =>
     .mainEntity!.map((q) => q.acceptedAnswer.text);
 const stripComments = (html: string) => html.replaceAll("<!-- -->", "");
 
-describe("(a) 공시 업종 순위 FAQ — 1위 회사 조사 '으로/로'", () => {
-  // 받침 있는 1위 회사(으로) — 검증자 재현 8곳: 부국증권·SK텔레콤·한국씨티은행·SK이노베이션·현대로템·HMM·롯데정밀화학·브이엠
-  // retail-commerce: 1위 E1 은 이원으로 읽어 E1으로 (2026-11-18 R4 COMPANY — josa.ts WHOLE_WORD_FINAL, 종전 기대값 E1로 는 틀린 값)
-  const CONSONANT_FINAL = ["securities", "telecom", "bank", "energy", "heavy-industry", "logistics", "chemical", "manufacturing", "retail-commerce"];
+describe("(a) 공시 업종 순위 — 회사 이름 뒤 조사", () => {
+  const render = async (industryId: string) =>
+    stripComments(renderToStaticMarkup(await IndustryRankingPage({ params: Promise.resolve({ industryId }) })));
 
-  it.each(industryRankings.map((r) => [r.industryId, r.topRows[0].nameKo] as const))(
-    "%s: %s 뒤 조사가 받침에 맞다",
-    async (industryId, top1) => {
-      const html = renderToStaticMarkup(await IndustryRankingPage({ params: Promise.resolve({ industryId }) }));
-      const answer = faqAnswers(html).find((a) => a.includes(`, ${DART_RANKING_YEAR} 공시 평균연봉 `))!;
-      const particle = CONSONANT_FINAL.includes(industryId) ? "으로" : "로";
-      expect(answer.startsWith(`${top1}${particle}, ${DART_RANKING_YEAR} 공시 평균연봉 `)).toBe(true);
-      // 화면 FAQ(접힌 details)도 같은 문장
-      expect(stripComments(html)).toContain(`${top1}${particle}, ${DART_RANKING_YEAR} 공시 평균연봉 `);
-    },
-  );
-
-  it("검증자가 찾은 8개 업종이 모두 데이터에 있다", () => {
-    const ids = industryRankings.map((r) => r.industryId);
-    for (const id of CONSONANT_FINAL) expect(ids).toContain(id);
+  // 받침 있는 이름은 '이', 없는 이름은 '가' — 괄호 안 금액이 아니라 이름의 끝 글자를 따른다. 영문은 글자 이름으로 읽는다(LF 엘에프)
+  it.each([
+    ["securities", "메리츠증권", "이"],
+    ["insurance", "삼성생명", "이"],
+    ["heavy-industry", "삼성중공업", "이"],
+    ["logistics", "대한항공", "이"],
+    ["manufacturing", "LIG넥스원", "이"],
+    ["consulting", "제일기획", "이"],
+    ["electronics", "삼성전자", "가"],
+    ["automotive", "현대모비스", "가"],
+    ["finance", "삼성카드", "가"],
+    ["battery", "에코프로머티", "가"],
+    ["consumer-goods", "지누스", "가"],
+    ["pharma-bio", "삼성바이오로직스", "가"],
+    ["retail-commerce", "신세계", "가"],
+    ["fashion-beauty", "LF", "가"],
+  ])("%s 첫 문단: %s 뒤 조사 '%s'", async (industryId, name, particle) => {
+    expect(await render(industryId)).toMatch(new RegExp(`(?:은|는) ${name}\\([^)]*만원\\)${particle} 1위입니다\\.`));
   });
+
+  it("'우리 회사가 없는 까닭' 답의 은/는 — 여러 회사를 이을 때는 마지막 이름을 따른다", async () => {
+    expect(faqAnswers(await render("securities"))[2]).toMatch(/하나증권\([^)]*\)은 상장사가 아니라서 뺐습니다/);
+    expect(faqAnswers(await render("semiconductor"))[2]).toContain("삼성전자는 전자회사, HPSP·원익IPS·한미반도체는 제조업 순위에 있습니다.");
+    expect(faqAnswers(await render("telecom"))[2]).toContain("LG헬로비전은 방송·엔터 회사");
+  });
+
+  it("판정할 수 없는 이름의 병기 조사('은(는)')가 28쪽 어디에도 없다", async () => {
+    expect(industryRankings.length).toBeGreaterThanOrEqual(28);
+    for (const { industryId } of industryRankings) expect(await render(industryId), industryId).not.toMatch(/은\(는\)|이\(가\)|\(으\)로/);
+  }, 20_000);
 });
 
 describe("(b) 회사 로드맵 차트 Y축 눈금", () => {

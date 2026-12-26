@@ -1,100 +1,56 @@
-// /salary-db/ranking — 대기업 연봉 순위 허브 (서버 컴포넌트).
+// /salary-db/ranking — 대기업 연봉 순위 (서버 컴포넌트).
 //
-// 목적: "대기업 연봉 순위", "삼성전자 연봉", "연봉 높은 회사" 등 고검색량 쿼리를
-// 흡수하는 에디토리얼 허브. 전체 회사(dedupe 후 allCompanies 전수)를 시니어 기준 총보상(base + 평균 인센티브)으로
-// 랭킹해 상위 30개사를 표로 보여주고, 각 행을 /salary-db/[id] 회사 페이지로 연결해
-// 회사 상세 페이지에 내부 링크 주스를 전달한다.
+// 목적: "대기업 연봉 순위"·"대기업 초봉 순위"를 찾는 사람에게 회사가 공시한 평균연봉 순위로 답한다.
+// 2026-12-26: 종전 표는 회사 자료의 시니어 총보상 추정이라 1~3위가 외국계 컨설팅 회사였다. 이제 직원 1,000명 이상 공시기업의 평균연봉
+//   100위이고(본 쪽 30곳, 31~100위는 마지막 광고 아래), 신입 칸은 확인된 초봉이거나 '약'을 붙인 추정이다. 순위와 금액은
+//   src/lib/salary-data/bigCompanyRanking.ts 한 곳에서 나온다 — 표·첫 문장·검색 설명·구조화 데이터가 같은 순위를 쓴다.
+//   셈법·확인한 자료·종전 시니어 추정 순위(접힘)는 마지막 광고 아래 BigCompanyRankingMore.tsx 에 있다.
+// 광고: HomeTop → 표 → InArticle → 성과급 링크 → CalcResult → 다음 링크 → GuideMid. 광고 위의 높이는 종전보다 커지면 안 된다.
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { ArrowRight, Trophy } from "lucide-react";
+import BigCompanyTable from "@/components/BigCompanyTable";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { BIG_MIN_EMPLOYEES, BIG_OPEN_ROWS, BIG_RANK_ROWS, bigCompanyCount, bigCompanyRows } from "@/lib/salary-data/bigCompanyRanking";
+import { DART_RANKING_YEAR } from "@/lib/salary-data/dartRanking";
 import { buildPageMetadata } from "@/lib/seo";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
-import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
-import { displayTierBadge } from "@/lib/companyDisplayTier";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, itemListLd } from "@/lib/structuredData";
 import { HomeTopAd, InArticleAd, GuideMidAd, CalcResultAd } from "@/components/AdPlacement";
-import { formatManwonShort } from "@/lib/manwonFormat";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
-const TOP_N = 30;
-
-// 시니어 기준 총보상 = base + 평균 인센티브(avgAmount, 없거나 0이면 0 —
-// 전 소비처(CompanySalaryTable·CompanyNarrative 등)와 동일 표준: target% 추정 합산 금지)
-// 국내 기업만 — 글로벌 기업(isGlobal)은 국내 순위 왜곡 방지 위해 제외.
-// 모듈 스코프 1회 계산 — 표와 검색 설명(metadata.description)이 같은 순위를 쓴다
-// (2026-11-15 app-data-pages-b04-F01: 설명이 표 밖 회사 삼성전자 264위·네이버 53위·카카오 163위를 들고 있었다).
-const RANKED = companyRepository
-  .getAll()
-  .filter((c) => !c.isGlobal)
-  .map((c) => {
-    const senior = c.salary.senior;
-    const incentive = senior.incentive.avgAmount || 0;
-    return {
-      id: c.id,
-      nameKo: c.name.ko,
-      industry: c.industry,
-      tier: c.tier,
-      logo: c.logo,
-      base: senior.base,
-      total: senior.base + incentive,
-    };
-  })
-  .sort((a, b) => b.total - a.total)
-  .slice(0, TOP_N);
+const TITLE = `대기업 연봉 순위 ${CURRENT_RATES_YEAR} — 평균연봉 공시 TOP ${BIG_RANK_ROWS}과 신입 초봉`;
+const minEmployees = BIG_MIN_EMPLOYEES.toLocaleString("ko-KR");
+const topThree = bigCompanyRows.slice(0, 3);
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "2026 대기업 연봉 순위 TOP 30 — 시니어 기준 총보상 랭킹",
-  description: `${RANKED.slice(0, 3).map((c) => c.nameKo).join("·")} 등 국내 주요 기업 ${TOP_N}곳의 시니어 직급 총보상(기본급+평균 인센티브)을 2026년 기준으로 비교한 연봉 순위표. 회사별 상세 연봉 페이지로 바로 이동하세요.`,
+  title: TITLE,
+  // 검색어 '상장사'는 검색 설명 전용 — 화면 글은 '공시기업'과 상장 여부 단서를 쓴다 (591d437de/SEO-04)
+  description: `${DART_RANKING_YEAR}년 대기업 평균연봉은 ${topThree
+    .map((row) => `${row.name} ${formatManwonKorean(row.avgSalaryManwon)}`)
+    .join(", ")} 순입니다. 직원 ${minEmployees}명 이상 상장사의 사업보고서 평균연봉 ${BIG_RANK_ROWS}위까지와 신입 초봉, 평균 근속, 세후 월급을 한 표로 견줬습니다.`,
   path: "/salary-db/ranking",
   keywords: [
     "대기업 연봉 순위",
+    `대기업 연봉 순위 ${CURRENT_RATES_YEAR}`,
+    "대기업 평균연봉 순위",
+    "대기업 초봉 순위",
+    "대기업 신입 초봉",
     "연봉 높은 회사",
-    "회사별 연봉 비교",
-    "2026 연봉 순위",
-    "기업 연봉 랭킹",
     "SK하이닉스 연봉",
   ],
 });
 
-// 원 → "9,600만원"·"1.25억원"(좁은 표라 짧게)
-function manwon(krw: number): string {
-  return formatManwonShort(Math.round(krw / 10000));
-}
+const NOTICE = "평균연봉은 사업보고서의 급여총액을 직원 수로 나눈 값입니다. 신입은 초봉이 확인된 회사만 그대로 적었고, '약'이 붙은 값은 어림입니다. 회사가 발표한 순위가 아니며 실제 급여를 보장하지 않습니다. 틀린 곳이 있다면 사이트 문의로 알려주세요.";
 
-const tierLabel: Record<string, string> = {
-  conglomerate: "대기업",
-  unicorn: "유니콘",
-  startup: "스타트업",
-  foreign: "외국계",
-  public: "공기업",
-};
-
-// 회사 이름 아래 업종 — 데이터의 영문 원문 대신 한국어로 보인다. 표가 광고 위라 원문보다 좁은 말만 쓴다.
-const RANK_INDUSTRY_KO: Record<string, string> = {
-  "Management Consulting": "컨설팅",
-  "Asset Management": "자산운용",
-  Securities: "증권",
-  "Insurance (Non-Life)": "손해보험",
-  "AI / Robotics / AR": "AI·로봇",
-  "AI Research / Consumer Electronics": "AI 연구",
-  "AI Research / LLM": "AI 연구",
-  "IT Consulting": "IT 컨설팅",
-  Semiconductor: "반도체",
-  "Battery Materials": "배터리 소재",
-  AdTech: "광고기술",
-  Energy: "에너지",
-  "Energy / Chemical": "에너지·화학",
-};
+const EXPLANATION = `평균연봉은 신입부터 부장까지 모든 직원의 평균이고 성과급이 들어 있습니다(등기임원 제외). 그래서 성과급을 많이 준 해에는 순위가 오릅니다. 신입은 성과급을 더한 첫해 금액입니다. ${BIG_OPEN_ROWS + 1}~${BIG_RANK_ROWS}위와 셈한 방법, 초봉을 확인한 자료는 아래에 있습니다.`;
 
 export default function CompanyRankingPage() {
+  // 100위까지 모두 이 쪽에 있다(31위부터는 마지막 광고 아래). 자체 페이지가 있는 회사만 — 자기 자신을 가리키는 항목 금지(RT-09)
   const listLd = itemListLd({
-    name: "2026 대기업 연봉 순위 TOP 30",
-    items: RANKED.map((c, i) => ({
-      name: c.nameKo,
-      url: `/salary-db/${c.id}`,
-      position: i + 1,
-    })),
+    name: `대기업 평균연봉 순위 TOP ${BIG_RANK_ROWS} (${DART_RANKING_YEAR}년 사업보고서)`,
+    items: bigCompanyRows.flatMap((row) => (row.href ? [{ name: row.name, url: row.href, position: row.rank }] : [])),
   });
 
   return (
@@ -116,27 +72,23 @@ export default function CompanyRankingPage() {
         <div className="max-w-3xl mx-auto px-4">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-electric/20 text-electric font-bold text-sm mb-6">
             <Trophy className="w-4 h-4" />
-            <span>2026 연봉 랭킹</span>
+            <span>{`${DART_RANKING_YEAR}년 사업보고서 기준`}</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-navy mb-5 leading-[1.15]">
-            대기업 연봉 순위 <span className="text-electric">TOP 30</span>
+            대기업 연봉 순위 <span className="text-electric">{CURRENT_RATES_YEAR}</span>
           </h1>
-          <p className="text-lg text-faint-blue leading-relaxed font-medium">
-            국내 주요 기업의 <strong>시니어 직급 총보상</strong>(기본급 + 평균
-            인센티브)을 2026년 기준으로 비교했습니다. 회사명을 누르면 직급별 연봉·복지
-            상세 페이지로 이동합니다.
+          <p className="text-base leading-relaxed sm:text-lg sm:leading-relaxed text-faint-blue font-medium">
+            {/* 한 덩어리 글로 둔다 — 값마다 글 조각이 나뉘면 웹 글꼴이 도착할 때 화면 밀림(CLS)이 커진다(2026-12-25) */}
+            {`${DART_RANKING_YEAR}년 평균연봉 1위는 ${topThree[0].name}(${formatManwonKorean(topThree[0].avgSalaryManwon)}), 2위 ${topThree[1].name}(${formatManwonKorean(topThree[1].avgSalaryManwon)}), 3위 ${topThree[2].name}(${formatManwonKorean(topThree[2].avgSalaryManwon)})입니다. 직원 ${minEmployees}명 이상 ${bigCompanyCount}곳을 견줬습니다.`}
           </p>
         </div>
       </section>
 
       <div className="page-width max-w-3xl">
-        {/* 면책·출처 고지 — 실명 기업 순위이므로 추정/참고용임을 표 이전에 명확히 */}
+        {/* 값의 성격 — 평균연봉은 공시, 신입은 확인된 초봉이거나 추정이라는 것을 표보다 먼저 밝힌다 */}
         <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[13px] leading-relaxed text-amber-900">
-          {/* '추정치'의 굵은 글씨를 뺐다 — 웹 글꼴이 도착할 때 그 낱말만 줄 사이를 건너뛰어 화면 밀림(CLS)이 0.29 까지 커졌다(2026-12-25) */}
-          <strong className="font-bold">⚠️ 안내</strong> · 순위는 공개된 정보와 업계
-          통념을 바탕으로 한 추정치이며, 각 기업의 공식 발표 자료가
-          아닙니다. 특정 기업의 실제 연봉·처우를 보장하거나 평가하기 위한 것이 아니며,
-          오로지 참고용입니다. 정정이 필요한 정보가 있다면 사이트 문의를 통해 알려주세요.
+          {/* 굵은 글씨는 '안내' 하나만 — 웹 글꼴이 도착할 때 낱말이 줄 사이를 건너뛰어 화면 밀림(CLS)이 커진다(2026-12-25) */}
+          <strong className="font-bold">⚠️ 안내</strong>{` · ${NOTICE}`}
         </div>
 
         <div className="mb-8">
@@ -145,68 +97,12 @@ export default function CompanyRankingPage() {
 
         {/* 설명 본문 — 랭킹 기준 명시 (E-E-A-T) */}
         <article className="mb-10">
-          <p className="text-[15px] leading-[1.8] text-muted-blue font-medium">
-            아래 순위는 각 기업의 <strong className="text-navy">시니어(과장·차장급)</strong>{" "}
-            기준 총보상을 비교한 것입니다. 총보상은 계약 기본급에 평균적으로 지급되는
-            성과급(인센티브)을 더한 추정치이며, 스톡옵션·RSU·사이닝 보너스 등 일회성 보상은
-            포함하지 않았습니다. 실제 연봉은 개인 성과, 입사 연차, 협상 결과에 따라 달라질 수
-            있으니 참고용으로 활용하세요.
-          </p>
+          <p className="text-[15px] leading-[1.8] text-muted-blue font-medium">{EXPLANATION}</p>
         </article>
 
-        {/* 순위표 — 모듈 id ranking-list: InternalLinkTracker 위임 클릭 계측(속성만, 높이·마크업 무변경) */}
+        {/* 순위표 — 모듈 id ranking-list: InternalLinkTracker 위임 클릭 계측(속성만) */}
         <div data-msy-module="ranking-list" className="overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b border-canvas-200 bg-canvas/60 text-xs font-bold text-faint-blue uppercase tracking-wide">
-                <th className="py-3.5 px-2 sm:px-4 w-12 text-center">순위</th>
-                <th className="py-3.5 px-2">회사</th>
-                <th className="py-3.5 px-2 text-right hidden sm:table-cell">기본급</th>
-                <th className="py-3.5 pl-2 pr-3 sm:px-4 text-right">총보상</th>
-              </tr>
-            </thead>
-            <tbody>
-              {RANKED.map((c, i) => (
-                <tr
-                  key={c.id}
-                  className="border-b border-canvas-100 last:border-0 hover:bg-canvas/50 transition-colors"
-                >
-                  <td className="py-3.5 px-2 sm:px-4 text-center font-black text-navy tabular-nums">
-                    {i < 3 ? (
-                      <span className="text-lg">
-                        {["🥇", "🥈", "🥉"][i]}
-                      </span>
-                    ) : (
-                      i + 1
-                    )}
-                  </td>
-                  <td className="py-3.5 px-2">
-                    <Link
-                      href={`/salary-db/${c.id}`}
-                      className="group inline-flex items-center gap-2 font-bold text-navy hover:text-electric transition-colors"
-                    >
-                      <span className="text-xl" aria-hidden="true">
-                        {c.logo}
-                      </span>
-                      <span>
-                        {c.nameKo}
-                        <span className="block text-[11px] font-medium text-faint-blue">
-                          {RANK_INDUSTRY_KO[c.industry] ?? industryLabelKo(c.industry)} · {displayTierBadge(c) ?? tierLabel[c.tier] ?? c.tier}
-                        </span>
-                      </span>
-                      <ArrowRight className="hidden sm:block w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </Link>
-                  </td>
-                  <td className="py-3.5 px-2 text-right text-muted-blue font-medium tabular-nums hidden sm:table-cell">
-                    {manwon(c.base)}
-                  </td>
-                  <td className="whitespace-nowrap py-3.5 pl-2 pr-3 sm:px-4 text-right font-black text-electric tabular-nums">
-                    {manwon(c.total)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <BigCompanyTable rows={bigCompanyRows.slice(0, BIG_OPEN_ROWS)} caption={`대기업 평균연봉 순위 1위부터 ${BIG_OPEN_ROWS}위`} />
         </div>
 
         <div className="mt-10">
@@ -332,9 +228,9 @@ export default function CompanyRankingPage() {
             className="flex items-center justify-between p-5 rounded-2xl border border-canvas-200 bg-white hover:border-electric transition-colors"
           >
             <span className="font-bold text-navy">
-              대기업 연봉 순위
+              4대 그룹 연봉 비교
               <span className="block text-xs font-medium text-faint-blue">
-                4대 그룹·주요 대기업 비교
+                주요 대기업의 직급별 추정 연봉
               </span>
             </span>
             <ArrowRight className="w-5 h-5 text-electric" />

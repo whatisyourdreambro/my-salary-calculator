@@ -22,6 +22,7 @@ import CompanyInsights from "@/components/CompanyInsights";
 import CompanyNarrative from "@/components/CompanyNarrative";
 import CompanySalaryTable from "@/components/CompanySalaryTable";
 import SalaryDBPage from "@/app/salary-db/page";
+import RankingBelow from "@/app/salary-db/@below/ranking/page";
 import RankingPage from "@/app/salary-db/ranking/page";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { companySalaryTableRow, officialEntryPayById } from "@/data/publicEntryPay";
@@ -153,10 +154,15 @@ describe("회사 목록·순위의 업종 이름", () => {
       expect(label).not.toBe("기타");
     }
     expect(labels.filter((label) => label === "지주회사").length).toBeGreaterThan(0);
+    // 2026-12-26 순위 표가 공시 평균연봉으로 바뀌어 이름 아래는 업종 한 마디다. '업종 · 분류' 꼴은 광고 아래에 접힌 종전 시니어 추정 표에 남았다
     const ranking = renderToStaticMarkup(createElement(RankingPage));
-    const rankLabels = [...ranking.matchAll(/text-\[11px\] font-medium text-faint-blue">([^<]*)</g)].map((m) => m[1]);
+    const rankLabels = [...ranking.matchAll(/text-\[11px\] font-medium leading-4 text-faint-blue">([^<]*)</g)].map((m) => m[1]);
     expect(rankLabels).toHaveLength(30);
-    for (const label of rankLabels) expect(label).toMatch(/^(?:AI |AI·|IT )?[가-힣·\s]+ · [가-힣]+$/);
+    for (const label of rankLabels) expect(label).toMatch(/^(?:IT|2차)?[가-힣·]+$/);
+    const below = renderToStaticMarkup(createElement(RankingBelow));
+    const seniorLabels = [...below.matchAll(/text-\[11px\] font-medium text-faint-blue">([^<]*)</g)].map((m) => m[1]);
+    expect(seniorLabels).toHaveLength(30);
+    for (const label of seniorLabels) expect(label).toMatch(/^(?:AI |AI·|IT )?[가-힣·\s]+ · [가-힣]+$/);
   });
 
   it("검색은 한국어 업종 이름과 띄어쓰기를 무시한 회사 이름도 찾는다 (소스)", () => {

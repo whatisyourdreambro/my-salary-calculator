@@ -1,6 +1,6 @@
 // src/lib/salary-data/careerEstimate.ts
 //
-// 공시 평균연봉과 평균 근속으로 어림한 연차별 연봉 — 상장사 쪽(/salary-db/listed/[stockCode]) 전용 (2026-12-26).
+// 공시 평균연봉과 평균 근속으로 어림한 연차별 연봉 — 상장사 쪽(/salary-db/listed/[stockCode])과 업종 순위 표의 신입 칸 (2026-12-26).
 //
 // 왜: 상장사 쪽에는 전 직원 평균만 있었다. 회사 이름으로 찾아온 사람이 먼저 묻는 것은 신입과 연차별 금액인데,
 //     사업보고서에는 그 값이 없다. 그래서 공시 값 둘로 어림하고, 화면에 어림이라고 적는다.
@@ -61,8 +61,10 @@ export interface CareerInput {
 }
 
 export const ASSUMED_TENURE = 10;
-const MIN_EMPLOYEES = 50;
-const MIN_HOLDING_EMPLOYEES = 300;
+/** 이보다 직원이 적은 회사는 어림하지 않는다 */
+export const MIN_EMPLOYEES = 50;
+/** 지주회사(6499*)는 이보다 직원이 적으면 어림하지 않는다 */
+export const MIN_HOLDING_EMPLOYEES = 300;
 const round100 = (manwon: number) => Math.round(manwon / 100) * 100;
 
 /** 어림할 수 없는 회사(직원 50명 미만, 직원이 적은 지주회사, 외국 회사, 신입이 평균과 구분되지 않는 곳)는 null */
