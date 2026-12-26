@@ -96,8 +96,8 @@ const seasonPages: SearchEntry[] = [
  { title: "2027 공무원 봉급표 — 인상률과 호봉별 월급", href: "/civil-servant-pay-2027", category: "시즌", description: "총보수 3.9% 인상·9급~5급 호봉별 월급·확정 일정", priority: 1 },
  // 2027 직렬별 봉급표 3종 (2026-12-26 공개) — 설명은 봉급표 공포 전후 모두 맞는 말만 쓴다
  { title: "2027 교사 봉급표", href: "/teacher-pay-2027", category: "시즌", description: "9호봉~40호봉 2027년 월급·2026년 대비 차이·교원 수당", priority: 1 },
- { title: "2027 경찰 봉급표", href: "/police-pay-2027", category: "시즌", description: "순경~경정 2027년 월급·위험근무수당 개정안", priority: 2 },
- { title: "2027 소방공무원 봉급표", href: "/firefighter-pay-2027", category: "시즌", description: "소방사~소방령 2027년 월급·화재진화수당 개정안", priority: 2 },
+ { title: "2027 경찰 봉급표", href: "/police-pay-2027", category: "시즌", description: "순경~경정 2027년 월급·위험근무수당 개정", priority: 2 },
+ { title: "2027 소방공무원 봉급표", href: "/firefighter-pay-2027", category: "시즌", description: "소방사~소방령 2027년 월급·화재진화수당 개정", priority: 2 },
  // 2026-08-31 — R2 신규 8건 (연말정산 시즌 패키지·뉴스 트리거·이직)
  { title: "맞벌이 연말정산 몰아주기 계산기", href: "/calc/dual-income-year-end", category: "계산기", description: "자녀공제·의료비 귀속 시나리오별 부부 합산 세액 비교", priority: 1 },
  { title: "기부금 세액공제 계산기", href: "/donation-tax-credit-2026", category: "계산기", description: "정치자금·고향사랑 전액공제·종교 10% 한도·10년 이월", priority: 1 },

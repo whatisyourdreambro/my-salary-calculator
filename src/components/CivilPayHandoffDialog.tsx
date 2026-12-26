@@ -4,8 +4,10 @@ import { useEffect, useId, useRef, type MouseEvent } from "react";
 import { closeDialog, openDialog } from "@/hooks/useModalDialog";
 
 /** Modal confirmation does not move the calculator's result or advertising blocks. */
-export default function CivilPayHandoffDialog({ open, selectionLabel, assumptions, onConfirm, onEdit }: {
+export default function CivilPayHandoffDialog({ open, payYear = 2026, selectionLabel, assumptions, onConfirm, onEdit }: {
   open: boolean;
+  /** 계산에 쓰는 봉급표의 해 */
+  payYear?: 2026 | 2027;
   selectionLabel: string;
   assumptions: readonly string[];
   onConfirm: (event: MouseEvent<HTMLButtonElement>) => void;
@@ -30,7 +32,7 @@ export default function CivilPayHandoffDialog({ open, selectionLabel, assumption
     <ul className="my-4 list-disc space-y-2 pl-5 text-sm">
       {assumptions.map(assumption => <li key={assumption}>{assumption}</li>)}
     </ul>
-    <p className="mb-4 text-xs leading-relaxed text-muted-blue dark:text-canvas-300">2026년 봉급·수당·보험요율로 계산한 일반 달의 예상액입니다. 2027년 미리보기와 다르며, 실제 급여는 수당과 공단 통보 기준소득월액에 따라 달라집니다.</p>
+    <p className="mb-4 text-xs leading-relaxed text-muted-blue dark:text-canvas-300">{payYear}년 봉급·수당·보험요율로 계산한 일반 달의 예상액입니다. {payYear === 2026 && "2027년 미리보기와 다르며, "}실제 급여는 수당과 공단 통보 기준소득월액에 따라 달라집니다.</p>
     <div className="flex flex-col gap-2 sm:flex-row">
       <button type="button" onClick={event => { close(); onConfirm(event); }} className="min-h-11 rounded-xl bg-electric px-4 py-3 text-sm font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric">이 가정으로 결과 확인</button>
       <button type="button" onClick={() => { close(); onEdit(); }} className="min-h-11 rounded-xl border border-canvas-200 px-4 py-3 text-sm font-bold dark:border-canvas-700">조건 수정</button>

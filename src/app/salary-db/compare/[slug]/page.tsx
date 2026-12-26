@@ -443,7 +443,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
       question: `${josa(a.name.ko, "과/와")} ${b.name.ko} 시니어 연봉은 어디가 높나요?`,
       answer: `시니어(6~10년) 영끌 연봉은 ${a.name.ko} 약 ${formatSalaryKorean(
         aSenior
-      )}, ${b.name.ko} 약 ${formatSalaryKorean(bSenior)}으로 ${compareText(
+      )}, ${b.name.ko} 약 ${formatSalaryKorean(bSenior)} 수준으로 ${compareText(
         a.name.ko,
         aSenior,
         b.name.ko,

@@ -240,7 +240,7 @@ export interface ToolMeta {
  /**
  * 제목 통째 지정 — 주면 `${name} 2026 — ${tagline}` 대신 이 문자열을 쓴다(OG 카드는 name 그대로).
  * 헬퍼 문자열은 21쪽 공용이라 통째로 바꾸지 않고 쪽별로 넘긴다(next-upgrade P-6 메모).
- * 연말정산 시즌 /calc 4쪽은 yearEndToolTitle(name) (SEASON-06, 2026-09-26).
+ * 연말정산 시즌 /calc 2쪽(맞벌이·자녀)은 yearEndToolTitle(name) (SEASON-06, 2026-09-26).
  */
  title?: string;
 }

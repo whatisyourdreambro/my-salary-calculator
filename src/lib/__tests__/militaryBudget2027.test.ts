@@ -2,7 +2,8 @@
 // /military-pay-2026 #budget-2027 (2027 군 초급간부 처우 — 예산은 2026-12-02 국회 통과, 봉급표는 공포 전) 데이터·렌더·배치 가드 (2026-09-26).
 // - 모든 행: status ∈ {정부안, 확정}, 공식 도메인 https 출처, 발표 부처, asOf ≥ 2026-09-01.
 // - 화면 값(value)의 금액·비율·개월 수가 원문 문장(sourceQuote)에 그대로 있는지(원문 밖 수치 차단).
-// - 2026 하사 1호봉 봉급은 civilServantPay 에서 가져오고 섹션 소스에 리터럴이 없어야 한다.
+// - 상태 줄과 병 봉급 줄은 2027년 별표 13(militaryPayFull.ts)이 들어오면 저절로 확정 문장이 된다.
+// - '월 300만원'이 봉급이 아니라 수당을 포함한 금액이라는 설명은 바로 위 #raise 글(OfficerPaySections)이 맡는다(2026-12-26).
 // - 섹션은 본문 컬럼의 모든 광고 아래(ShareButtons 뒤), aside 앞에 한 번만 — 광고 위 삽입 금지(2026-08-16 규칙).
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -15,11 +16,10 @@ import {
   MILITARY_BUDGET_2027_SOURCE,
   MILITARY_BUDGET_2027_STATUS_LINE,
   ENLISTED_PAY_2027_LINE,
-  SERGEANT_STARTING_PAY_2026,
-  militaryBudget2027Row,
 } from "@/lib/militaryBudget2027";
-import { MILITARY_OFFICER_STARTING_2026 } from "@/lib/civilServantPay";
+import { MILITARY_PAY_FULL } from "@/lib/militaryPayFull";
 import Budget2027Section from "@/app/military-pay-2026/Budget2027Section";
+import OfficerPaySections from "@/app/military-pay-2026/OfficerPaySections";
 
 const OFFICIAL_HOSTS = [
   "korea.kr",
@@ -117,23 +117,16 @@ describe("militaryBudget2027 rows", () => {
   });
 
   it("status and enlisted-pay lines stay true before and after the 2027 pay decree (예산은 2026-12-02 국회 통과)", () => {
+    const table = MILITARY_PAY_FULL[2027];
     expect(MILITARY_BUDGET_2027_STATUS_LINE).toBe(
-      "2027년 국방예산은 2026-12-02 국회 통과 · 보도에 따르면 아래 네 항목은 정부 예산안대로 반영 · 호봉별 봉급은 공무원보수규정 공포로 확정",
+      `2027년 국방예산은 2026-12-02 국회 통과 · 보도에 따르면 아래 네 항목은 정부 예산안대로 반영 · 호봉별 봉급은 ${
+        table ? `${table.amended} 공포된 공무원보수규정으로 확정` : "공무원보수규정 공포로 확정"
+      }`,
     );
     // 지난 국회 심의 상태와, 봉급표 공포 뒤 틀려지는 '개정 전' 표현이 없다
     expect(MILITARY_BUDGET_2027_STATUS_LINE + ENLISTED_PAY_2027_LINE).not.toMatch(/심의 중|의결 전|개정 전|확정 전/);
-    expect(ENLISTED_PAY_2027_LINE).toBe("2027년 병 봉급은 공무원보수규정(별표 13) 개정 공포로 확정됩니다.");
-  });
-
-  it("2026 하사 1호봉 봉급 comes from civilServantPay (별표 13)", () => {
-    const row = MILITARY_OFFICER_STARTING_2026.find((r) => r.rank === "하사 1호봉");
-    expect(row).toBeDefined();
-    expect(SERGEANT_STARTING_PAY_2026).toBe(row!.pay);
-    expect(SERGEANT_STARTING_PAY_2026).toBe(2_133_000); // 공무원보수규정 별표 13 (2026)
-  });
-
-  it("militaryBudget2027Row finds each key", () => {
-    for (const row of MILITARY_BUDGET_2027_ROWS) expect(militaryBudget2027Row(row.key)).toBe(row);
+    if (table) expect(ENLISTED_PAY_2027_LINE).toContain(`병장 ${table.extra.병장.toLocaleString("ko-KR")}원으로 확정됐습니다.`);
+    else expect(ENLISTED_PAY_2027_LINE).toBe("2027년 병 봉급은 공무원보수규정(별표 13) 개정 공포로 확정됩니다.");
   });
 });
 
@@ -163,10 +156,11 @@ describe("Budget2027Section render", () => {
     expect(text).toContain(ENLISTED_PAY_2027_LINE);
   });
 
-  it("contrasts the target with the 2026 하사 1호봉 봉급 and says it includes 수당", () => {
-    expect(text).toContain(`${SERGEANT_STARTING_PAY_2026.toLocaleString("ko-KR")}원`);
-    expect(text).toContain("수당을 포함한 목표");
-    expect(text).toContain("총보수");
+  it("the section above it says 월 300만원 is a gross figure with 수당, not the 봉급", () => {
+    const sections = renderToStaticMarkup(createElement(OfficerPaySections));
+    const raise = sections.slice(sections.indexOf('id="raise"')).split("</section>")[0].replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'");
+    expect(raise).toMatch(/'월 300만원'도 봉급이 아니라 (?:이렇게 )?수당까지 더한 세전 금액입니다/);
+    expect(raise).toMatch(/직급보조비 .+급식비 16만원, 정근수당 가산금 3만원, 시간외 10시간/);
   });
 
   it("links only to the official sources in new tabs", () => {
@@ -189,8 +183,8 @@ describe("Budget2027Section source and placement", () => {
   );
   const page = readFileSync(resolve(__dirname, "../../app/military-pay-2026/page.tsx"), "utf8");
 
-  it("has no literal 2026 pay figure (imported from civilServantPay)", () => {
-    expect(section).not.toMatch(/2,?133,?000/);
+  it("has no literal pay figure (amounts come from militaryBudget2027.ts)", () => {
+    expect(section).not.toMatch(/\d,\d{3},\d{3}|2133000/);
     expect(section).not.toMatch(/JsonLd|faqLd|FAQ_ITEMS/);
   });
 

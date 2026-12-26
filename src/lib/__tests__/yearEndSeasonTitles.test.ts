@@ -3,6 +3,7 @@
 // SEASON-06 (운영자 승인 2026-09-26 10번) — 연말정산 시즌 쪽 제목 '2027 연말정산(2026년 귀속)' 프레임.
 // 제목 문자열은 전부 yearEndSeason.ts 헬퍼에서 만든다(12/15 값 교체 슬롯 폐기 — 전환은 2027-03-11 부터만).
 // 허브 /year-end-tax-2027(이미 두 연도 병기)과 미리보기 <title>(B1 기각)은 헬퍼를 쓰지 않고 그대로다.
+// 2026-12-26: /calc/january-bonus·/calc/dependent-check 는 1~3월에 묻는 말('환급금 언제'·'소득 기준')로 제목을 직접 준다 — 아래 OWN.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -29,10 +30,14 @@ const TOOL: Array<[string, string]> = [
   ["src/app/medical-tax-credit-2026/page.tsx", "의료비 세액공제 계산기"],
   ["src/app/rent-tax-credit-2026/page.tsx", "월세 세액공제 계산기"],
   ["src/app/donation-tax-credit-2026/page.tsx", "기부금 세액공제 계산기"],
-  ["src/app/calc/january-bonus/page.tsx", "13월의 월급 시뮬레이터"],
   ["src/app/calc/dual-income-year-end/page.tsx", "맞벌이 연말정산 몰아주기 계산기"],
-  ["src/app/calc/dependent-check/page.tsx", "부양가족 인적공제 판정기"],
   ["src/app/calc/child-deduction/page.tsx", "자녀 인적공제·세액공제 계산기"],
+];
+
+/** 제목을 직접 주는 쪽 — [파일, 계산기 이름(OG 카드), 검색 제목] */
+const OWN: Array<[string, string, string]> = [
+  ["src/app/calc/january-bonus/page.tsx", "13월의 월급 시뮬레이터", "연말정산 환급금 언제 들어오나 2027 — 금액·조회"],
+  ["src/app/calc/dependent-check/page.tsx", "부양가족 인적공제 판정기", "연말정산 부양가족 소득 기준표 — 연금·알바·실업급여"],
 ];
 
 const SWITCH_AT_KST = Date.parse("2027-03-11T00:00:00+09:00");
@@ -49,7 +54,7 @@ describe("연말정산 시즌 제목 (SEASON-06)", () => {
     }
   });
 
-  it("정밀 계산기 4쪽·/calc 4쪽은 계산기 이름(검색어)을 앞에, 귀속·신고 꼬리를 뒤에 — 40자 이내", () => {
+  it("정밀 계산기 4쪽·/calc 2쪽은 계산기 이름(검색어)을 앞에, 귀속·신고 꼬리를 뒤에 — 40자 이내", () => {
     for (const [file, name] of TOOL) {
       const src = read(file);
       expect(src, file).toContain(`title: yearEndToolTitle("${name}")`);
@@ -61,8 +66,18 @@ describe("연말정산 시즌 제목 (SEASON-06)", () => {
     if (Date.now() < SWITCH_AT_KST) expect(YEAR_END_TITLE_TAIL).toBe("2026년 귀속·2027 연말정산");
   });
 
-  it("/calc 4쪽은 이름(OG 카드)·설명을 그대로 두고 제목만 지정한다", () => {
-    for (const [file, name] of TOOL.filter(([f]) => f.includes("/calc/"))) {
+  it("제목을 직접 주는 2쪽도 '연말정산'으로 시작하고 34자 이내다 — 헬퍼는 쓰지 않는다", () => {
+    for (const [file, , title] of OWN) {
+      const src = read(file);
+      expect(src, file).toContain(`title: "${title}",`);
+      expect(src, file).not.toContain("yearEndToolTitle");
+      expect(title.startsWith("연말정산 "), title).toBe(true);
+      expect(title.length, title).toBeLessThanOrEqual(34);
+    }
+  });
+
+  it("/calc 4쪽은 이름(OG 카드)을 그대로 두고 제목만 지정한다", () => {
+    for (const [file, name] of [...TOOL.filter(([f]) => f.includes("/calc/")), ...OWN]) {
       const src = read(file);
       expect(src, file).toContain(`name: "${name}",`);
       expect(src, file).toMatch(/buildToolMetadata\(\{/);

@@ -704,7 +704,9 @@ async function auditCivilPayHandoff(page, sourceRoute, theme) {
   await dialog.waitFor({ state: 'visible' });
   assert.equal(new URL(page.url()).pathname, '/calc/civil-servant-net-pay');
   assert.equal(new URL(page.url()).search + new URL(page.url()).hash, '', 'selection is not in the URL');
-  assert((await dialog.innerText()).includes(`2026년 ${label} 3호봉`));
+  // The calculator moves to the 2027 pay table on the day it is promulgated (PAY_FULL_2027); the 2026 table page keeps its year.
+  const payYear = new RegExp(`(202[67])년 ${label} 3호봉`).exec(await dialog.innerText())?.[1];
+  assert(payYear, 'the dialog names the pay year, rank and step');
   assert((await dialog.innerText()).includes('재직연수는 호봉으로 추정하지 않습니다'));
   assert.equal(await page.locator('#civ-rank').inputValue(), '1');
   assert.equal(await page.locator('#civ-hobong').inputValue(), '3');
@@ -724,7 +726,9 @@ async function auditCivilPayHandoff(page, sourceRoute, theme) {
   await dialog.waitFor({ state: 'hidden' });
   assert.equal(await reopen.count(), 0);
   assert.equal(await page.locator('[data-civ-block="result"]').evaluate(element => element.getBoundingClientRect().height), pendingHeight);
-  assert((await page.locator('[data-civ-block="result"]').innerText()).includes('2,290,400원'));
+  const pay = await page.locator('[data-civ-block="result"] [data-civ-result-row]').filter({ has: page.getByText('봉급', { exact: true }) }).locator('dd').innerText();
+  if (payYear === '2026') assert.equal(pay, '2,290,400원');
+  else assert(Number(pay.replace(/\D/g, '')) > 2290400, 'the 2027 pay is higher than the 2026 pay');
   for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);

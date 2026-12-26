@@ -65,17 +65,6 @@ export const CALC_AFTER_ADS_LINKS: ReadonlyMap<string, readonly CalcAfterAdsLink
     ],
   ],
   [
-    "/calc/civil-servant-net-pay",
-    [
-      {
-        before: "급수·호봉별 정근수당과 명절휴가비 1회분 예시는 ",
-        href: "/civil-servant-pay-2027",
-        label: "2027 공무원 봉급표",
-        after: " 맨 아래 표에 있습니다.",
-      },
-    ],
-  ],
-  [
     "/calc/pension-hike-2027",
     [
       {

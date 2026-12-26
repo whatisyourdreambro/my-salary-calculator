@@ -59,8 +59,8 @@ describe("연말정산 허브 맨 끝 질문형 FAQ (SE-04)", () => {
         basis: YEAR_END_HUB_DATED_FAQ_BASIS,
       }),
     );
-    expect(html).toContain('dateTime="2026-12-25"');
-    expect(html).toContain("2026년 12월 25일</time> 국가법령정보센터 조문과 국세청 발표로 확인한 내용입니다.");
+    expect(html).toContain('dateTime="2026-12-26"'); // 부양가족 자료 답을 고치고 여섯 답을 국세청 안내와 다시 견준 날
+    expect(html).toContain("2026년 12월 26일</time> 국가법령정보센터 조문과 국세청 발표로 확인한 내용입니다.");
     for (const f of YEAR_END_HUB_DATED_FAQS) {
       expect(html).toContain(f.question);
       expect(html).toContain(f.answer);

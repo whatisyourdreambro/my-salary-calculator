@@ -111,7 +111,7 @@ export interface WithholdingOptions {
   /**
    * 중소기업 취업자 소득세 감면(조특법 §30, 청년 90%·과세기간 200만 한도) 적용.
    * 표 산식의 산출세액에 감면을 적용하고 근로소득세액공제를 (1 − 감면/산출세액)으로 줄인다
-   * (소득세법 §59③) — /calc/smb-income-tax-break 와 같은 헬퍼(applySmeYouthReduction).
+   * (조특령 §27⑨) — /calc/smb-income-tax-break 와 같은 헬퍼(applySmeYouthReduction).
    * 한도에 걸리지 않으면 결과는 간이세액 × 10% 와 같다(원천징수 시 감면율 적용).
    */
   smeYouth?: boolean;

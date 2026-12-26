@@ -386,11 +386,23 @@ export default function PolicePay2026Page() {
               <Link href="/calc/civil-servant-net-pay#police" className="font-bold text-electric hover:underline">
                 경찰 실수령액 계산기
               </Link>
-              에서 호봉별로 바로 계산할 수 있습니다. 2027년 예산은 공무원 총보수 3.9% 인상으로 2026년 12월 2일
-              국회를 통과했으며, 2027년 순경 봉급은 개정된 공무원보수규정이 공포되면 확정됩니다. 일반직 기준 금액은{" "}
-              <Link href="/civil-servant-pay-2027" className="font-bold text-electric hover:underline">
-                2027 공무원 봉급표
-              </Link>
+              에서 호봉별로 바로 계산할 수 있습니다.{" "}
+              {PAY_2027_CONFIRMED ? (
+                <>
+                  2027년 경찰 봉급은 개정된 공무원보수규정이 공포돼 확정됐습니다. 계급·호봉별 금액은{" "}
+                  <Link href="/police-pay-2027" className="font-bold text-electric hover:underline">
+                    2027 경찰 봉급표
+                  </Link>
+                </>
+              ) : (
+                <>
+                  2027년 예산은 공무원 총보수 3.9% 인상으로 2026년 12월 2일 국회를 통과했으며, 2027년 순경 봉급은 개정된
+                  공무원보수규정이 공포되면 확정됩니다. 일반직 기준 금액은{" "}
+                  <Link href="/civil-servant-pay-2027" className="font-bold text-electric hover:underline">
+                    2027 공무원 봉급표
+                  </Link>
+                </>
+              )}
               에서 볼 수 있습니다.
             </p>
 

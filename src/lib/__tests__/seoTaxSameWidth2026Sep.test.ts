@@ -73,7 +73,7 @@ describe("사실 정정 고정 — 10/2~3 묶음", () => {
   it("연말정산 허브 — 미리보기 운영 종료 안내·가이드 제목", () => {
     const preview = YEAR_END_STEPS.find((s) => s.id === "preview")!;
     expect(preview.desc).toContain("12월 18일에 끝났습니다");
-    expect(preview.entries.map((e) => e.title)).toContain("미리보기·간소화 가이드");
+    expect(preview.entries.map((e) => e.title)).toContain("간소화 경우별 할 일"); // 2026-12-26 글이 미리보기 대신 간소화를 다룬다. 종전 '미리보기·간소화 가이드' 보다 좁다
   });
   it("최저임금 2027 — 건강보험 2027 동결 확정(접힌 FAQ)·요율 CTA 는 2027 요율표", () => {
     const src = readSrc("src/app/minimum-wage-2027/page.tsx");

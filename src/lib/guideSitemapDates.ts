@@ -77,7 +77,8 @@ export const GUIDE_SITEMAP_ONLY_REVISED: Readonly<Record<string, string>> = {
   // R1 원장(d48f17877)은 이 10편을 본문 정정일 표(guideContentRevisions.relandR1.ts)에 넣어 칩을 2026.11.03 으로 바꿨고, 그 숫자
   // 변화가 화면 폭 440~445px 에서 제목 아래 광고를 24px 내렸다(머리 주석 ★). 운영자 상시 규칙(광고를 내리지 않는다)에 따라
   // 화면·OG·Article 날짜는 운영 값 2026-10-03 으로 두고, 사이트맵 lastmod·rss.xml pubDate 만 R1 내용을 실제로 고친 날로 유지한다.
-  // 8편: 바뀐 것은 마지막 광고 아래 보강뿐이다 — lens-meta-F01(운영자 결정 2026-11-13) 그대로.
+  // 7편: 바뀐 것은 마지막 광고 아래 보강뿐이다 — lens-meta-F01(운영자 결정 2026-11-13) 그대로.
+  // (여덟째 year-end-tax-2026 은 2026-12-26 본문을 새로 쓰면서 화면 날짜도 그날로 올려 guideContentRevisions.season2027.ts 로 옮겼다.)
   "career-break-financial-plan": RELAND_R1_PUSH, // 휴직·퇴사 4대보험 차이(자동차 보험료 폐지 2024-02, 납입고지 유예)
   "comprehensive-income-tax-2026": RELAND_R1_PUSH, // 분납 기한·납부지연 가산세 하루 0.022%
   // first-home 은 R1 보강(디딤돌·보금자리론 조건표, 규제지역 LTV 40%) 뒤 RL-08(2026-11-15)에 광고 위 매수 가능액 공식 두 줄을
@@ -87,7 +88,6 @@ export const GUIDE_SITEMAP_ONLY_REVISED: Readonly<Record<string, string>> = {
   "minimum-wage-impact-2026": RELAND_R1_PUSH, // 2027 최저임금 10,700원 확정 표
   "performance-pay-complete-2026": R4_GUIDES_EDIT_DAY, // R1 보강(SK하이닉스 PS 지급 방식 등) 뒤 R4 RL-18 광고 위 우리사주 공제 정정(같은 폭)
   "retirement-planning-30s": RELAND_R1_PUSH, // 10억 목표 월 적립액 재계산
-  "year-end-tax-2026": RELAND_R1_PUSH, // 2026년 귀속 연말정산 FAQ 4문항
   // 2편: 광고 위 같은 폭 사실 정정(R1 RL-02)도 받았다. 이 2편도 화면 날짜는 2026.10.03 그대로다 — 광고를 내린 것은 정정 문장이
   // 아니라 날짜 숫자였고, 날짜 숫자 때문에 광고가 내려가도 되는지는 운영자에게 물은 적이 없다(질문 1 은 광고 위 틀린 사실 문장을
   // 제자리에서 고치는 경우이고, 수정 날짜는 그런 정정이 아니다). 화면 날짜를 올리려면 운영자 결정과 머리 주석 ★ ② 의 스윕이 먼저다.
@@ -115,9 +115,7 @@ export const GUIDE_SITEMAP_ONLY_REVISED: Readonly<Record<string, string>> = {
   "child-gift-10year-rule-2026": RL08_EDIT_DAY, // c11f56d41 신고기한 증여월 말일부터 3개월
   "rental-business-prop-tax-exclusion-2026": RL08_EDIT_DAY, // ffcfbd57b 10년 장기·6년 단기, 종부세 산출 318만원
   "minimum-wage-2026": RL08_EDIT_DAY, // 3406a00b1 월급제 유급 시간 연 2,508시간(주휴 포함)
-  // 홈택스 연말정산 미리보기 활용법: 46d56278d(2026-11-13 08:10 KST) 개통 미정 문장 → 국세청 운영 기간 10월 28일~12월 18일(같은 길이 이하).
-  // 칩 없는 글이라 그날 정정이 검색엔진에 알려지지 않았다(n1 게시 뒤 네이버 수동 요청 목록에만 있었다).
-  "hometax-year-end-preview-2026": "2026-11-13",
+  // 홈택스 연말정산 간소화 글(hometax-year-end-preview-2026)은 2026-12-26 본문을 새로 쓰면서 guideContentRevisions.season2027.ts 로 옮겼다.
   // ── R4 GUIDES(2026-11-18): 보강 없는 글의 광고 위 같은 폭 이하 정정 — 칩 있는 글은 ①(NO_SUPPLEMENT_ROWS), 칩 없는 글은 ③(CHIPLESS_BODY_ROWS) ──
   "samsung-ds-special-bonus-details-oct-2026": "2026-11-20", // ③ b12-F01 10/29 발표 결과(11/18), R4 수리 2026-11-20 두 문단을 N 보다 짧게 다시 씀·2회차 출처 표시 '1~3분기 누적 실적'
   "sk-hynix-bonus-renegotiation-sept-2026": R4_GUIDES_EDIT_DAY, // ③ b12-F03 계산기 버튼 값

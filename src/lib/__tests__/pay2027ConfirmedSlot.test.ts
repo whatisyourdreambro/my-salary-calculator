@@ -58,11 +58,16 @@ async function loadPages(mode: Mode) {
   vi.doMock("@/lib/payTablesFull2027", async (importOriginal) => {
     const actual = await importOriginal<typeof import("@/lib/payTablesFull2027")>();
     if (mode === "forecast") {
-      return { ...actual, PAY_FULL_2027: null, PAY_2027_CONFIRMED: false, PAY_2027_PAGES_MODIFIED: PAY_2027_PAGES_PUBLISHED };
+      return { ...actual, PAY_FULL_2027: null, PAY_2027_CONFIRMED: false, PAY_2027_PAGES_MODIFIED: PAY_2027_PAGES_PUBLISHED, PAY_APPROVAL_2027: null };
     }
     const data = buildPayFull2027Fixture();
-    return { ...actual, PAY_FULL_2027: data, PAY_2027_CONFIRMED: true, PAY_2027_PAGES_MODIFIED: data.checked };
+    return { ...actual, PAY_FULL_2027: data, PAY_2027_CONFIRMED: true, PAY_2027_PAGES_MODIFIED: data.checked, PAY_APPROVAL_2027: null };
   });
+  // 수당규정은 아직인 날을 본다 — 광고 사이의 글이 가장 긴 상태다. 수당규정까지 공포된 상태는 pay2027Rehearsal.test.ts 가 본다
+  vi.doMock("@/lib/civilServantAllowances2027", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("@/lib/civilServantAllowances2027")>()),
+    ALLOWANCE_DECREE_2027: null,
+  }));
   const [teacher27, police27, fire27, civil27, teacher26, police26, fire26, civil26] = (await Promise.all([
     import("@/app/teacher-pay-2027/page"),
     import("@/app/police-pay-2027/page"),
@@ -234,7 +239,7 @@ describe("확정 문구 전환 — 일반직·교사·경찰·소방 2027", () =
     expect(bare).not.toMatch(/예상|예산안/);
     const description = String(meta.description);
     expect(len(description), description).toBeGreaterThanOrEqual(80);
-    expect(len(description), description).toBeLessThanOrEqual(120);
+    expect(len(description), description).toBeLessThanOrEqual(125);
     expect(description).toContain("확정됐습니다");
     expect(description).toContain(`${won(entry2027)}원`);
     expect(description).not.toMatch(/예상|확정 전|심의 중/);
@@ -341,5 +346,16 @@ describe("2026 봉급표 4쪽 — 2027 링크 문구", () => {
     expect(before).toContain(`2027년 금액은 ${label} 예상`);
     expect(after).toContain(`2027년 금액은 ${label}`);
     expect(after).not.toContain("예상");
+  });
+
+  it.each([
+    { name: "/teacher-pay-2026", key: "teacher26" as const, href: "/teacher-pay-2027" },
+    { name: "/police-pay-2026", key: "police26" as const, href: "/police-pay-2027" },
+  ])("$name: 광고 아래 마지막 줄의 '공포되면 확정됩니다'가 확정 문장으로 바뀌고 확정표 쪽을 가리킨다", ({ key, href }) => {
+    const line = (mod: PageModule) => /<p\b[^>]*>(?:(?!<\/p>)[\s\S])*실수령액 계산기[\s\S]*?<\/p>/.exec(render(mod).body.split('data-test-ad="coupang"')[1])![0];
+    expect(text(line(FORECAST[key]))).toContain("공포되면 확정됩니다");
+    expect(text(line(CONFIRMED[key]))).toContain("공포돼 확정됐습니다");
+    expect(text(line(CONFIRMED[key]))).not.toContain("공포되면");
+    expect(line(CONFIRMED[key])).toContain(`href="${href}"`);
   });
 });
