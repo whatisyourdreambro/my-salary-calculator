@@ -98,7 +98,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: PATH,
   ogType: "article",
   publishedTime: "2025-11-20",
-  modifiedTime: "2026-12-26",
+  modifiedTime: "2026-12-27",
   keywords: [
     "나라별 평균 연봉",
     "나라별 평균 연봉 순위",
@@ -238,7 +238,7 @@ export default function GlobalPayPage() {
             name: `OECD ${PLACES}개국 평균 연봉과 원화 금액 (2025년)`,
             description: `OECD 평균 임금 통계의 2025년 값 ${PLACES}개국을 2025년 평균 환율로 바꾼 원화 연봉·월급과, 원화 순위, 구매력 달러 순위입니다. 전일제로 바꿔 계산한 세전 금액입니다.`,
             url: PATH,
-            datePublished: "2026-12-26",
+            datePublished: "2026-12-27",
             dateModified: COUNTRY_PAY_CHECKED_ON,
             keywords: ["나라별 평균 연봉", "OECD 평균 임금", "국가별 임금 비교"],
             citation: { name: "OECD Average annual wages", url: "https://www.oecd.org/en/data/indicators/average-annual-wages.html" },

@@ -165,7 +165,7 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  // 2026-11-13: 근로장려금 기한 후 신청 6월 2일 ~ 12월 1일·FAQ 마감 정정(n1 SEASON lens-season-F07, 첫 원장 항목). 화면 날짜 필드 없음
  // 2026-11-15: 반기·정기 신청 FAQ 답에 2026년 소득분 신청 시기 2027년 3월 1~15일·5월 1~31일(SEASONB ideas[2])
  '/earned-income-credit': { lastModified: new Date('2026-11-15T00:00:00+09:00') },
- '/global': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 12/26 네 나라 세후 비교에서 OECD 33개국 평균 연봉 순위와 나라별 공식 통계·최저임금 쪽으로 새로 씀
+ '/global': { lastModified: new Date('2026-12-27T00:00:00+09:00') }, // 12/26 네 나라 세후 비교에서 OECD 33개국 평균 연봉 순위와 나라별 공식 통계·최저임금 쪽으로 새로 씀
  // 2026-11-13: 마지막 광고 아래 계산 기준 설명 글(n1 META lens-meta-F10, 첫 원장 항목). 화면 날짜 필드 없음
  '/mbti-salary': { lastModified: new Date('2026-11-13T00:00:00+09:00') },
  '/lotto': { lastModified: new Date('2026-11-13T00:00:00+09:00') },
@@ -213,7 +213,7 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  '/salary-db': { lastModified: new Date('2026-10-17T00:00:00+09:00') }, // 10/17 2e0a99484(126f5d3fd) 형제 허브 카드 '공시기업 공시 연봉', 10/04 352451886 회사 카드 '인센티브 목표'
  '/salary-db/ranking': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 12/26 시니어 총보상 추정 순위 → 직원 1,000명 이상 공시기업의 평균연봉 100위와 신입 초봉
  '/salary-db/listed': { lastModified: new Date('2026-11-18T00:00:00+09:00') }, // 11/18 소개 문단 '산정한 평균연봉'(COMPANY CL-04, b45dffdf8) — H1·빵부스러기·본문 '공시기업'(2e0a99484), 10/06 83b4634e5 상장 여부 문장, 11/01 fd6521d12 head 메타만이라 날짜 미반영
- '/job': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 상단을 정부 조사 461개 직업의 연봉 순위로, 마지막 광고 아래에 분야별 전체 표. 10/05 475512fe4 히어로 리드·메타
+ '/job': { lastModified: new Date('2026-12-27T00:00:00+09:00') }, // 상단을 정부 조사 461개 직업의 연봉 순위로, 마지막 광고 아래에 분야별 전체 표. 10/05 475512fe4 히어로 리드·메타
  '/industry': { lastModified: new Date('2026-10-05T00:00:00+09:00') }, // 475512fe4 히어로 리드·메타
  '/region': { lastModified: new Date('2026-10-17T00:00:00+09:00') }, // 2e0a99484 히어로 리드, 10/04 352451886 '비교 기준 가정' 통계 라벨·분석 문단
 };

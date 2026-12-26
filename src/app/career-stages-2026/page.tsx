@@ -26,7 +26,7 @@ import { formatManwonKorean as won } from "@/lib/manwonFormat";
 import { getMonthlyNetEstimateManwon } from "@/lib/salaryMetadataEstimate";
 
 const PATH = "/career-stages-2026";
-const UPDATED = "2026-12-26";
+const UPDATED = "2026-12-27";
 const { year, filersManPeople, meanManwon, medianManwon } = OFFICIAL_WAGE_STATS;
 const age = new Map(AGES_2025.map((row) => [row[0], row]));
 const monthly = new Map(MONTHLY_AGES_2024.map((row) => [row[0], row]));

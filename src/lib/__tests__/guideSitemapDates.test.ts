@@ -12,9 +12,9 @@ import { describe, expect, it } from "vitest";
 import { koGuides } from "@/lib/guidesContent";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
-import { GUIDE_CONTENT_REVISED_PAY_STATS } from "@/lib/guideContentRevisions.payStats";
+import { GUIDE_CONTENT_REVISED_PAY_STATS, GUIDE_PAY_STATS_DAY } from "@/lib/guideContentRevisions.payStats";
 import { GUIDE_CONTENT_REVISED_REVIEW_1225, GUIDE_REVIEW_1225_DAY } from "@/lib/guideContentRevisions.review1225";
-import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_SEASON_2027_DAY } from "@/lib/guideContentRevisions.season2027";
+import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_RAISE_SEASON_DAY, GUIDE_SEASON_2027_DAY } from "@/lib/guideContentRevisions.season2027";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 
@@ -128,7 +128,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
       expect(screenRaised(slug) || getGuideContentDate(guide!) < GUIDE_FULL_REVIEW_DAY, slug).toBe(true);
-      expect([GUIDE_FULL_REVIEW_DAY, GUIDE_SEASON_2027_DAY], slug).toContain(getGuideSitemapDate(guide!));
+      expect([GUIDE_FULL_REVIEW_DAY, GUIDE_SEASON_2027_DAY, GUIDE_RAISE_SEASON_DAY, GUIDE_PAY_STATS_DAY], slug).toContain(getGuideSitemapDate(guide!));
     }
     // 기준 글(자동 광고 확인용)은 이번에도 손대지 않았다
     expect(GUIDE_FULL_REVIEW_SLUGS.has("nurse-salary")).toBe(false);
@@ -298,7 +298,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "sexual-harassment-protection-2026": ["ca30b029cf779ad3", "2026-12-25"],
   "tax-free-meal-commute-2026": ["95bd41cd78a5e065", "2026-12-25"],
   "voluntary-vs-recommended-resignation-2026": ["f8ca401d3674744d", "2026-12-25"],
-  "work-contract-check-7-2026": ["2fe03f6cfa7134cc", "2026-12-26"],
+  "work-contract-check-7-2026": ["2fe03f6cfa7134cc", "2026-12-27"],
   "carryover-loss-15year-2026": ["81f6e5a6422a2497", "2026-12-25"],
   "consumption-tax-simple-vs-general-2026": ["b92aa0c0c4072f0c", "2026-12-25"],
   "digital-nomad-visa-korea-2026": ["602f7c6730fe8b15", "2026-12-25"],
@@ -336,13 +336,13 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "cpa-salary-table-2026": ["ee44d499c5a3174d", "2026-12-25"],
   "lg-hyundai-posco-bonus-2026": ["1518aed7b3766b5d", "2026-12-26"],
   "hometax-year-end-preview-2026": ["181fb4deb580cba0", "2026-12-26"],
-  "big-corp-vs-mid-2026": ["e49b573b4aca08b2", "2026-12-26"],
-  "career-change-mid-level": ["38321672df93b6f7", "2026-12-26"],
-  "industry-best-jobs-2026": ["dde84fca57a6be1f", "2026-12-26"],
-  "bonus-1eok-net-payment-2026": ["f2774dcbda1e1844", "2026-12-26"],
-  "job-change-salary-jump-2026": ["468b2d76bc5b3c3f", "2026-12-26"],
-  "salary-negotiation-real-scripts-2026": ["bf2f1b2e17ab9f3d", "2026-12-26"],
-  "salary-negotiation-secret": ["34e90b10005192b5", "2026-12-26"],
+  "big-corp-vs-mid-2026": ["e49b573b4aca08b2", "2026-12-27"],
+  "career-change-mid-level": ["38321672df93b6f7", "2026-12-27"],
+  "industry-best-jobs-2026": ["dde84fca57a6be1f", "2026-12-27"],
+  "bonus-1eok-net-payment-2026": ["f2774dcbda1e1844", "2026-12-27"],
+  "job-change-salary-jump-2026": ["468b2d76bc5b3c3f", "2026-12-27"],
+  "salary-negotiation-real-scripts-2026": ["bf2f1b2e17ab9f3d", "2026-12-27"],
+  "salary-negotiation-secret": ["34e90b10005192b5", "2026-12-27"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);

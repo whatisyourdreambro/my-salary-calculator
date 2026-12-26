@@ -26,7 +26,7 @@ import EntryTable, { PayWithNet } from "./EntryTable";
 
 const PATH = "/new-employee-2026";
 const PUBLISHED = "2026-02-15";
-const UPDATED = "2026-12-26";
+const UPDATED = "2026-12-27";
 const TITLE = `중소기업·중견기업·대기업 초봉 ${CURRENT_RATES_YEAR} — 대졸·초대졸·고졸`;
 const [bigEntry, middleEntry, smallEntry, tinyEntry] = COLLEGE_ENTRY_2023.map(([, pay]) => pay);
 const [midYear, midCollege, midJunior, midHigh] = MIDSIZE_ENTRY[0];
