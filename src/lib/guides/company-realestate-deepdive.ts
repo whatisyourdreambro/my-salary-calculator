@@ -47,7 +47,7 @@ ${row("대기업", strong(won(SIZE.big.mean)), won(SIZE.big.mean * 12), netMonth
 ${row("중소기업", strong(won(SIZE.small.mean)), won(SIZE.small.mean * 12), netMonth(SIZE.small.mean * 12))}
 </tbody>
 </table>
-<p>월급 순서로 줄을 세웠을 때 한가운데 사람은 대기업 ${won(SIZE.big.median)}, 중소기업 ${won(SIZE.small.median)}으로 평균보다 적습니다. 국가데이터처는 중견기업을 대기업에 넣어 세고, 시간제 일자리도 함께 셉니다. 세후 월급은 ${NET_BASIS}으로 셈했고 아래 표도 같습니다.</p>
+<p>월급 순서로 줄을 세웠을 때 한가운데 사람은 대기업 ${won(SIZE.big.median)}, 중소기업 ${won(SIZE.small.median)}으로 평균보다 적습니다. 국가데이터처는 중견기업을 대기업에 넣어 세고, 시간제 일자리도 함께 셉니다. 표의 세후는 모두 월급이고, ${NET_BASIS}으로 셈했습니다.</p>
 
 <h2>중견기업 평균 연봉</h2>
 <table class="w-full text-sm">
@@ -274,7 +274,7 @@ ${JOBKOREA_PAY_BY_YEARS.map(([years, big, mid, small]) => row(years, annualCellS
 ${OCCUPATION_PAY_2025.filter(([work]) => work !== "전문가").map(([work, pay, hours]) => row(work, strong(won(pay)), netMonth(pay), `${Math.round(hours)}시간`)).join("\n")}
 </tbody>
 </table>
-<p>직원 5명 이상인 일터의 상용직을 조사한 값이고, 초과수당과 상여금이 들어 있습니다. 통계에는 생산직이라는 이름이 없습니다. 여기서는 기계를 돌리거나 조립하는 사람을 생산직(버스·화물차 기사 포함), 용접이나 정비처럼 손기술로 일하는 사람을 기능원이라고 적었습니다. 세후 월급은 ${NET_BASIS}으로 셈했습니다.</p>
+<p>직원 5명 이상인 일터의 상용직을 조사한 값이고, 초과수당과 상여금이 들어 있습니다. 통계에는 생산직이라는 이름이 없어, 기계를 돌리거나 조립하는 사람을 생산직(버스·화물차 기사 포함), 용접이나 정비처럼 손기술로 일하는 사람을 기능원으로 적었습니다. 표의 세후는 모두 월급이고, ${NET_BASIS}으로 셈했습니다.</p>
 
 <h2>고졸 생산직 연봉, 사무직보다 많을까</h2>
 <table class="w-full text-sm">

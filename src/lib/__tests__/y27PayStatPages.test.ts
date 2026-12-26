@@ -32,6 +32,7 @@ import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { koGuides } from "@/lib/guidesContent";
 import { extractGuideFaqs } from "@/lib/guideFaq";
+import { hubs } from "@/lib/hubs";
 import { getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { formatManwonKorean as won } from "@/lib/manwonFormat";
 import { listedCohort } from "@/lib/salary-data/dartLite";
@@ -298,6 +299,12 @@ describe("링크", () => {
       expect(wanted.filter((href) => !links.has(href)), key).toEqual([]);
     }
     for (const slug of [SIZE, WORK]) expect(linksOf(guideSupplements[slug]).filter((href) => href.startsWith("/salary-db/listed/industry/")).length, slug).toBeGreaterThanOrEqual(5);
+  });
+
+  it("커리어 허브가 네 쪽을 모두 가리킨다 — 가이드 세 편은 광고 사이 목록이 아니라 마지막 광고 아래 블록에서", () => {
+    const career = hubs.find((h) => h.id === "career")!;
+    expect(career.sections.flatMap((s) => s.links.map((l) => l.href))).toContain("/new-employee-2026");
+    expect(career.afterAdsLinks!.map((l) => l.href)).toEqual(expect.arrayContaining(SLUGS.map((slug) => `/guides/${slug}`)));
   });
 
   it("사이트 검색이 사람들이 치는 말에 네 쪽을 먼저 보여 준다", () => {

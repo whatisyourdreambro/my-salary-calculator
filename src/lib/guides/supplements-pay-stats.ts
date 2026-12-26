@@ -148,7 +148,7 @@ const gradeSupplement = `
 <table class="w-full text-sm">
 <thead><tr><th>직급</th><th>하위 25%</th><th>가운데 값</th><th>상위 25%</th></tr></thead>
 <tbody>
-${OFFICE.map(([, low, middle, high], i) => row(GRADE_NAMES[i], won(low), strong(won(middle)), won(high))).join("\n")}
+${OFFICE.map(([, low, middle, high], i) => row(GRADE_NAMES[i], annualCell(low), annualCell(middle), annualCell(high))).join("\n")}
 </tbody>
 </table>
 <p>본문 첫 표와 같은 추정치를 줄 세운 금액입니다(사무관리직, 2024년). 대리급 5,000만원은 가운데 값(4,891만원)보다 조금 위이고, 과장·차장급 7,000만원은 가운데 값(7,072만원)과 거의 같습니다. 부장급 1억원은 가운데 값(8,590만원)보다 높지만 상위 25%의 기준(1억 1,061만원)에는 못 미칩니다.</p>

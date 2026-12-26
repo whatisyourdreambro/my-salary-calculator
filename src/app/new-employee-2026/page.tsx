@@ -144,7 +144,7 @@ export default function NewEmployee2026Page() {
  title="20대 후반이 받는 연봉"
  head={["일터의 직원 수", "대졸", "초대졸", "고졸"]}
  rows={[0, 3, 5].map((i) => LATE_TWENTIES_PAY_2025[i]).map(([size, ...pays]) => [size, ...pays.map((pay) => <PayWithNet key={pay} manwon={pay} />)])}
- note="25~29세 상용직의 2025년 평균입니다(고용노동부). 신입만이 아니라 경력자도, 상여금과 초과수당도 들어 있습니다."
+ note="25~29세 상용직의 2025년 평균 연봉과 세후 월급입니다(고용노동부). 신입만이 아니라 경력자도, 상여금과 초과수당도 들어 있습니다."
  />
  </div>
 

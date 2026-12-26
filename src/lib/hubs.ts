@@ -294,6 +294,10 @@ export const hubs: Hub[] = [
     keywords: ["연봉 실수령액", "연봉협상", "이직", "퇴직금", "근로수당", "커리어"],
     // RL-52(10월 MI-15) — 허브에 빠져 있던 8/23 이후 페이지. 마지막 광고 뒤 블록으로만 렌더. desc 는 목적지 설명 범위 안, 새 수치 없음.
     afterAdsLinks: [
+      // 2026-12-26 통계로 새로 쓴 연봉 세 편(초봉은 아래 '이직·신입 준비'에 카드가 있다)
+      { label: "중소·중견·대기업 평균 연봉", href: "/guides/big-corp-vs-mid-2026", desc: "나이·연차·직원 수별 평균" },
+      { label: "직급별 연봉", href: "/guides/career-change-mid-level", desc: "사원부터 임원까지" },
+      { label: "생산직·사무직 연봉", href: "/guides/industry-best-jobs-2026", desc: "경력별 평균과 공시한 회사" },
       { label: "공무원 월급 실수령액 계산기", href: "/calc/civil-servant-net-pay", desc: "기여금·건보·소득세 뺀 세후 월급" },
       { label: "통상임금 계산기", href: "/calc/ordinary-wage", desc: "통상임금과 수당 파급액 계산" },
       { label: "연차 개수 계산기", href: "/calc/annual-leave-days", desc: "입사일 기준 연도별 연차 발생" },

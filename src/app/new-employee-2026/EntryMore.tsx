@@ -85,7 +85,7 @@ export default function EntryMore() {
         title="20대 후반 연봉: 회사 크기와 학력별"
         head={["일터의 직원 수", "대졸", "초대졸", "고졸"]}
         rows={LATE_TWENTIES_PAY_2025.map(([size, ...pays]) => [size, ...pays.map((pay) => <PayWithNet key={pay} manwon={pay} />)])}
-        note="25~29세 상용직의 2025년 평균입니다(고용노동부). 신입과 경력자가 함께 들어 있고 상여금과 초과수당을 더한 금액입니다."
+        note="25~29세 상용직의 2025년 평균 연봉과 세후 월급입니다(고용노동부). 신입과 경력자가 함께 들어 있고 상여금과 초과수당을 더한 금액입니다."
       />
 
       <section aria-labelledby="entry-schooling-examples">

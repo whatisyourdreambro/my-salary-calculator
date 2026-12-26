@@ -632,5 +632,5 @@ T0 = 운영자가 이 묶음이 든 게시를 마친 시각(게시 뒤 기입: `
 - 검색 설명도 네 쪽 모두 새로 썼다(가이드 세 편은 검색 전용 설명 맵 guideKeywordMetaDescriptions, 21 → 24편). 화면 요약(TL;DR·카드)은 옛 요약보다 길지 않게 써서 관련 글 카드의 줄 수가 늘지 않는다.
 - 날짜: 가이드 세 편은 화면·OG·Article·사이트맵 모두 2026-12-26(guideContentRevisions.payStats.ts), /new-employee-2026 은 화면·OG·Article 2026-12-26 과 사이트맵 revisedPages20261226.ts. 게시 때 IndexNow 가 네 쪽을 알린다.
 - 가이드 태그는 바꾸지 않았다(다른 가이드의 관련 글과 광고 자리가 움직인다). 세 편의 태그 일부(스타트업·이직, 시니어·리더십, AI 엔지니어·반도체 연봉)는 새 글과 맞지 않는다.
-- 이 네 쪽을 가리키던 말도 고쳤다: 사이트 검색 항목과 숨은 검색어, /hub/career 카드, 홈의 2~3월 배너, 푸터 이름, /calc/smb-income-tax-break 의 링크 카드, /guides/semiconductor-entry-salary-2026 의 링크 글자.
+- 이 네 쪽을 가리키던 말도 고쳤다: 사이트 검색 항목과 숨은 검색어, /hub/career 카드(마지막 광고 아래에 세 편의 링크도 더함), 홈의 2~3월 배너, 푸터 이름, /calc/smb-income-tax-break 의 링크 카드, /guides/semiconductor-entry-salary-2026 의 링크 글자.
 - 다음 갱신: 2026-12-30 무렵 중견기업 기본통계(2025년 초임), 2027년 1~2월 경총 초임 분석, 2~4월 국가데이터처·은행 연차보고서·사업보고서·고용형태별 조사(정본 파일 머리 주석에 적음).

@@ -1067,7 +1067,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5029
+  "contentChars": 5038
  },
  {
   "slug": "isa-vs-pension-savings",
@@ -1258,7 +1258,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-08",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6375
+  "contentChars": 6376
  },
  {
   "slug": "first-home-2026-strategy",

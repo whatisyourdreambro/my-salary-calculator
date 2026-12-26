@@ -452,7 +452,7 @@ export const negotiationGuides = [
 ${OFFICE.map(([mean, , median], i) => row(GRADE_NAMES[i], strong(won(mean)), won(median), netMonth(mean))).join("\n")}
 </tbody>
 </table>
-<p>직원 100명 이상인 일터의 전일제 사무관리직을 추정한 값입니다. 상여금은 들어 있고 야근·휴일수당은 빠져 있습니다. 세후 월급은 ${NET_BASIS}으로 셈했습니다.</p>
+<p>직원 100명 이상인 일터의 전일제 사무관리직을 추정한 값입니다. 상여금은 들어 있고 야근·휴일수당은 빠져 있습니다. 표의 세후는 모두 월급이고, ${NET_BASIS}으로 셈했습니다.</p>
 <p>직급 이름은 저희가 붙였습니다. 고용노동부 임금직업포털은 실무 지원자, 실무 담당자, 실무 전문가, 팀·부서관리자의 네 단계로만 나눕니다.</p>
 
 <h2>큰 회사 과장·부장은 얼마나 더 받나</h2>
