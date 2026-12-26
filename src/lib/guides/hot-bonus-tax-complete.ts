@@ -576,7 +576,10 @@ const bonus1euk = `
 ${EOK_LADDER.map(({ eok, r }) => `<tr><td>${eok}억</td><td>${manOnly(r.incomeTaxDelta + r.localTaxDelta)}</td><td>${manOnly(r.pensionDelta + r.healthDelta + r.empInsDelta)}</td><td><strong>${manOnly(r.net)}</strong></td></tr>`).join("\n")}
 </tbody>
 </table></div>
-<p>성과급이 커질수록 세금 비율이 올라갑니다. 1억원에서는 ${ratio(eokNet(1).incomeTaxDelta + eokNet(1).localTaxDelta, eokNet(1).gross)}, 5억원에서는 ${ratio(eokNet(5).incomeTaxDelta + eokNet(5).localTaxDelta, eokNet(5).gross)}, 10억원에서는 ${ratio(eokNet(10).incomeTaxDelta + eokNet(10).localTaxDelta, eokNet(10).gross)}입니다. 성과급은 따로 떼어 과세하지 않고, 그해 연봉에 더한 뒤 6~45% 기본세율로 1년치 세금을 다시 계산합니다(소득세법 제20조·제55조).</p>
+<p>성과급이 커질수록 세금 비율이 올라갑니다. 1억원에서는 ${ratio(eokNet(1).incomeTaxDelta + eokNet(1).localTaxDelta, eokNet(1).gross)}, 5억원에서는 ${ratio(eokNet(5).incomeTaxDelta + eokNet(5).localTaxDelta, eokNet(5).gross)}, 10억원에서는 ${ratio(eokNet(10).incomeTaxDelta + eokNet(10).localTaxDelta, eokNet(10).gross)}입니다. 성과급은 그해 연봉에 더해 1년치 세금을 다시 계산합니다(소득세법 제20조·제55조).</p>
+
+<h2>세금 비율이 40%를 넘는 까닭</h2>
+<p>소득세는 과세표준 1억5,000만원을 넘는 부분에 38%, 3억원을 넘으면 40%, 5억원을 넘으면 42%, 10억원을 넘으면 45%가 붙고, 그 세금의 10%가 지방소득세로 더해집니다. 넘는 부분에만 높은 세율이 붙어 전체 비율은 이보다 낮습니다.</p>
 
 <h2>연봉이 다르면 얼마나 달라지나</h2>
 <p>같은 성과급을 받았을 때의 실수령액입니다.</p>
@@ -588,7 +591,7 @@ ${EOK_GRID.map(({ salary, nets }) => `<tr><td>${manOnly(salary)}</td>${nets.map(
 </table></div>
 <p>성과급 1억원에서 연봉 5,000만원은 약 ${manwon(EOK_BY_SALARY[0].r.net)}, 1억5,000만원은 약 ${manwon(EOK_BY_SALARY[3].r.net)}이 남습니다. 원래 연봉이 높을수록 성과급이 더 높은 세율 구간에서 시작하기 때문입니다.</p>
 
-<h2>연봉 7,000만원 + 성과급 1억, 무엇이 얼마나 빠지나</h2>
+<h3>연봉 7,000만원 + 성과급 1억, 무엇이 얼마나 빠지나</h3>
 <p>성과급 1억원에서 약 ${manwon(EOK_MAIN.totalDeductions)}이 빠지고 세후 약 ${manwon(EOK_MAIN.net)}(${ratio(EOK_MAIN.net, EOK_MAIN.gross)})이 남습니다. 소득세는 '연봉만 받았을 때의 연간 결정세액'과 '성과급까지 합친 연간 결정세액'의 차이로 계산합니다. 연말정산에서 실제로 확정되는 방식과 같습니다.</p>
 <div class="overflow-x-auto"><table class="w-full text-sm">
 <thead><tr><th>항목</th><th>금액</th><th>계산 근거</th></tr></thead>
@@ -1258,7 +1261,7 @@ export const hotBonusTaxComplete: Guide[] = [
   {
     slug: "bonus-1eok-net-payment-2026",
     title: "성과급 1억, 5억, 6억, 10억 세금과 실수령액 표",
-    description: `연봉 1억원에 성과급 5억이면 세금·4대보험 약 ${manwon(eokNet(5).totalDeductions)}을 빼고 약 ${manwon(eokNet(5).net)}이 남습니다.`,
+    description: `성과급 5억이면 세금·보험 약 ${manwon(eokNet(5).totalDeductions)}을 빼고 약 ${manwon(eokNet(5).net)}이 남습니다(연봉 1억).`,
     metaDescription: `성과급 1억원은 세후 약 ${manwon(eokNet(1).net)}, 5억원은 약 ${manwon(eokNet(5).net)}, 6억원은 약 ${manwon(eokNet(6).net)}, 10억원은 약 ${manwon(eokNet(10).net)}입니다(연봉 1억원 기준). 13억까지 세금·4대보험 표를 실었습니다.`,
     category: "세금",
     tags: ["성과급", "실수령액", "1억", "성과급세금", "2026"],

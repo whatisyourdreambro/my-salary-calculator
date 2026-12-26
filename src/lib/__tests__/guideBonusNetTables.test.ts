@@ -118,7 +118,7 @@ describe("bonus-1eok-net-payment-2026 — 성과급 1억~13억 표와 연봉 7,0
     const g = guide("bonus-1eok-net-payment-2026");
     // 2026-12-26: '성과급 5억 세금', '6억 세후'처럼 금액을 붙여 찾는 말에 표로 답한다
     expect(g.title).toBe("성과급 1억, 5억, 6억, 10억 세금과 실수령액 표");
-    expect(g.description).toBe("연봉 1억원에 성과급 5억이면 세금·4대보험 약 2억2,392만원을 빼고 약 2억7,608만원이 남습니다.");
+    expect(g.description).toBe("성과급 5억이면 세금·보험 약 2억2,392만원을 빼고 약 2억7,608만원이 남습니다(연봉 1억).");
     for (const v of ["약 5,986만원", "약 2억7,608만원", "약 3억2,720만원", "약 5억3,105만원"]) expect(g.metaDescription).toContain(v);
     expect(g.metaDescription!.length).toBeLessThanOrEqual(120);
     const t = all("bonus-1eok-net-payment-2026");

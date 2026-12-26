@@ -4830,7 +4830,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "bonus-1eok-net-payment-2026",
   "title": "성과급 1억, 5억, 6억, 10억 세금과 실수령액 표",
-  "description": "연봉 1억원에 성과급 5억이면 세금·4대보험 약 2억2,392만원을 빼고 약 2억7,608만원이 남습니다.",
+  "description": "성과급 5억이면 세금·보험 약 2억2,392만원을 빼고 약 2억7,608만원이 남습니다(연봉 1억).",
   "category": "세금",
   "tags": [
    "성과급",
@@ -4844,7 +4844,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6856
+  "contentChars": 7002
  },
  {
   "slug": "bonus-5000-net-payment-2026",
