@@ -52,7 +52,8 @@ export default function PayQuick() {
         <MoneySlider hint scale={ANNUAL_SCALE} index={START} label="연봉 막대" valueText={`연봉 ${annual[START]}, 한 달에 약 ${net[START]}만원`} />
       </div>
       <div>
-        <SplitBar pour className="h-2.5" parts={parts} />
+        {/* 읽어 주는 글은 바로 아래 줄에 있고, 그 글은 미는 대로 바뀐다 */}
+        <div aria-hidden="true"><SplitBar pour className="h-2.5" parts={parts} /></div>
         <p className="mt-1.5 flex items-center gap-x-4 text-xs leading-4 text-muted-foreground sm:gap-x-2 lg:gap-x-3">
           {parts.map((part) => (
             <span key={part.label} className="flex items-center gap-1 whitespace-nowrap">
