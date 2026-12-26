@@ -236,7 +236,7 @@ export const companyPayBelow04: CompanyPayBelowPart = {
     ],
   },
   "krafton": {
-    checkedOn: "2026-12-26",
+    checkedOn: "2026-12-27",
     topics: ["초봉", "평균 급여", "채용"],
     points: [
       {
@@ -253,7 +253,7 @@ export const companyPayBelow04: CompanyPayBelowPart = {
       },
       {
         title: "아이 한 명에 1억원까지 지원",
-        text: "2025년 1월 1일 뒤에 아이가 태어난 직원에게 출산장려금 6,000만원을 주고, 만 8세까지 해마다 500만원씩 더 줍니다. 그 전에 태어난 만 8세 이하 아이도 나이에 따라 육아지원금을 받습니다.",
+        text: "2025년 1월 1일부터 아이를 낳은 직원에게 출산장려금 6,000만원을 주고, 만 8세까지 해마다 500만원씩 더 줍니다. 그 전에 태어난 만 8세 이하 아이도 나이에 따라 육아지원금을 받습니다.",
       },
       {
         title: "퇴사 선택하면 6~36개월치",
@@ -264,7 +264,7 @@ export const companyPayBelow04: CompanyPayBelowPart = {
       { label: "스포츠경향 2021-02-25", url: "https://sports.khan.co.kr/article/202102251039003" },
       { label: "DART 2026·2025 반기보고서", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260814003894" },
       { label: "MTN 2026-10-13", url: "https://news.mtn.co.kr/article/2026101312433186539" },
-      { label: "SBS Biz 2025-02-27", url: "https://biz.sbs.co.kr/amp/article/20000220331" },
+      { label: "아이뉴스24 2025-02-27", url: "https://www.inews24.com/view/1818533" },
       { label: "비즈워치 2025-11-12", url: "https://news.bizwatch.co.kr/article/mobile/2025/11/12/0031" },
     ],
   },
@@ -357,7 +357,7 @@ export const companyPayBelow04: CompanyPayBelowPart = {
     ],
   },
   "amazon": {
-    checkedOn: "2026-12-26",
+    checkedOn: "2026-12-27",
     topics: ["초봉", "시급", "채용"],
     points: [
       {
@@ -374,7 +374,7 @@ export const companyPayBelow04: CompanyPayBelowPart = {
       },
       {
         title: "한국 공고 81건에 급여 없음",
-        text: "2026년 12월 26일 아마존 채용 누리집에 올라온 한국 일자리 수입니다. 서울과 울산에 몰려 있고 35건은 제목에 데이터센터가 들어 있습니다. 81건 가운데 연봉이나 주식 금액을 적은 공고는 없습니다.",
+        text: "2026년 12월 27일 아마존 채용 누리집에 올라온 한국 일자리 수입니다. 서울과 울산에 몰려 있고 36건은 제목에 데이터센터가 들어 있습니다. 81건 가운데 연봉이나 주식 금액을 적은 공고는 없습니다.",
       },
       {
         title: "6주 교육 뒤 정규직 평가",

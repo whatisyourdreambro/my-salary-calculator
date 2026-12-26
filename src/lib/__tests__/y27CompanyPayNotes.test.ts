@@ -159,14 +159,14 @@ describe("마지막 광고 아래의 급여 사실(CompanyPayFacts)", () => {
     }
   }, 30_000);
 
-  it("광고 위(page.tsx)에는 두지 않고, 두 곳에서만 읽는다", () => {
+  it("광고 위(page.tsx)에는 두지 않고, 세 곳에서만 읽는다", () => {
     expect(readFileSync("src/app/salary-db/[id]/page.tsx", "utf8")).not.toMatch(/CompanyPayFacts|companyPay\/below/);
     const users = readdirSync("src", { recursive: true, encoding: "utf8" })
       .map((file) => file.replaceAll("\\", "/"))
       .filter((file) => /\.tsx?$/.test(file) && !file.includes("__tests__") && !file.startsWith("data/companyPay/"))
       .filter((file) => /from "@\/data\/companyPay\/below"/.test(readFileSync(`src/${file}`, "utf8")));
-    // 글이 통째로 실리는 자료라 서버에서만 읽는다
-    expect(users.sort()).toEqual(["components/CompanyBelowAdsBlocks.tsx", "lib/companyPageMetadata.ts"]);
+    // 글이 통째로 실리는 자료라 서버에서만 읽는다. companyFaqItems 는 닫힌 질문의 공식 평균(average)만 쓴다
+    expect(users.sort()).toEqual(["components/CompanyBelowAdsBlocks.tsx", "lib/companyFaqItems.ts", "lib/companyPageMetadata.ts"]);
     for (const file of [...users, "components/CompanyPayFacts.tsx"]) expect(readFileSync(`src/${file}`, "utf8"), file).not.toMatch(/^["']use client["']/m);
   });
 

@@ -5,6 +5,7 @@ import type { CompanyPayBelowPart } from "./types";
 export const companyPayBelow06: CompanyPayBelowPart = {
   "kaia-space": {
     checkedOn: "2026-12-26",
+    average: "2025년 일반정규직 1인 평균 급여는 약 8,050만원입니다(연구원 경영공시의 급여 총액을 연말 인원으로 나눈 값).",
     topics: ["초봉", "평균 급여", "채용"],
     points: [
       {
@@ -169,6 +170,7 @@ export const companyPayBelow06: CompanyPayBelowPart = {
   },
   "kotra": {
     checkedOn: "2026-12-26",
+    average: "2025년 일반정규직 1인 평균 보수는 1억 940만원입니다(알리오 2025년 결산, 평균 근속 13.2년).",
     topics: ["초봉", "성과급", "평균 급여"],
     points: [
       {
@@ -326,6 +328,7 @@ export const companyPayBelow06: CompanyPayBelowPart = {
   },
   "fnh": {
     checkedOn: "2026-12-26",
+    average: "2025년 직원 1인 평균 급여는 9,600만원입니다(사업보고서, 평균 근속 7년).",
     topics: ["임금협상", "평균 급여"],
     points: [
       {
