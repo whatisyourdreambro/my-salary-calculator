@@ -121,12 +121,14 @@ export default function CompareSelectionPage() {
  <span>{both ? `${nameOf(selectedA)} vs ${nameOf(selectedB)} 비교` : "비교"}</span>
  <ArrowRight className="w-6 h-6" />
  </button>
- <div className="ms-chip-row mt-3 !mx-0 !px-0 md:justify-center" role="group" aria-label="바로 견주기">
+ <div className="mt-3">
+ <div className="ms-chip-row !mx-0 !px-0 md:justify-center" role="group" aria-label="바로 견주기">
  {PAIRS.map(([a, b]) => (
  <Link key={a} href={`/company/compare/${a}-vs-${b}`} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-border px-4 text-sm font-semibold text-link transition-colors hover:border-link">
  {`${nameOf(a)} vs ${nameOf(b)}`}
  </Link>
  ))}
+ </div>
  </div>
  </div>
  </div>

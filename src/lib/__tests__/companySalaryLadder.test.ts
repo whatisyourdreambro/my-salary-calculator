@@ -12,7 +12,7 @@ vi.mock("@/components/AppLink", () => ({
   default: ({ children, ...props }: { children: ReactNode }) => createElement("a", props, children),
 }));
 import { ladderSteps } from "@/app/salary-db/[id]/CompanyDetailClient";
-import SalaryLadder, { ladderHeights, ladderLabel } from "@/app/salary-db/[id]/SalaryLadder";
+import SalaryLadder, { ladderHeights, ladderLabel, ladderPlace, readManwon } from "@/app/salary-db/[id]/SalaryLadder";
 import { companySalaryTableRow, officialEntryPayById } from "@/data/publicEntryPay";
 import { getPublicPay, publicEntryWon } from "@/data/publicPay";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
@@ -109,7 +109,7 @@ describe("서버가 그린 계단", () => {
     for (const text of ["5,500만", "7,000만", "9,700만", "1.25억", "2.12억", ">389<", "기본급 5,000만", "성과급 500만"]) expect(html).toContain(text);
     expect(html).toContain('aria-label="시니어 6~10년차 세전 9,700만원, 세후 월 635만원"');
     expect(html.match(/aria-pressed="true"/g)).toHaveLength(1);
-    expect(html.match(/<button type="button"/g)).toHaveLength(5);
+    expect(html.match(/<button type="button"/g)).toHaveLength(6); // 다섯 단 + 나와 비교
     expect(html).toContain('href="/salary/55000000"');
     expect(html).toContain('data-ms-scene=""'); // 움직임을 기다리지 않는 끝난 모습
   });
@@ -118,7 +118,31 @@ describe("서버가 그린 계단", () => {
     const samsung = stepsOf("samsung-electronics");
     expect(samsung[4]).toMatchObject({ filed: true, bonus: 0 });
     expect(samsung[4].years).toMatch(/^미등기 \d+명 평균$/);
-    expect(ladder).toContain("회사가 합계만 공시");
+    expect(ladder).toContain("합계만 공시");
     expect(ladder).toContain("막대는 줄여 그림");
+  });
+});
+
+describe("나와 비교", () => {
+  const names = ["신입", "주니어", "시니어", "리드", "임원"];
+  const totals = [5_500, 7_000, 9_700, 12_500, 21_200];
+
+  it.each([
+    [4_000, "신입보다 1,500만원 적어요"],
+    [5_500, "신입과 같아요"],
+    [6_300, "신입보다 800만원 많아요"],
+    [9_800, "시니어보다 100만원 많아요"],
+    [35_000, "임원보다 1억 3,800만원 많아요"],
+  ])("연봉 %i만원 → %s", (mine, text) => {
+    expect(ladderPlace(mine, names, totals)).toBe(text);
+  });
+
+  it("사람들이 치는 대로 읽는다 — 원 단위로 친 큰 수도, 쉼표와 '만원'도. 말이 안 되는 값은 받지 않는다", () => {
+    expect(["5000", "5,000만원", "50000000", "50,000,000원", "12500"].map(readManwon)).toEqual([5_000, 5_000, 5_000, 5_000, 12_500]);
+    expect(["", "연봉", "3", "99999999999999"].map(readManwon)).toEqual([null, null, null, null]);
+  });
+
+  it("넣은 연봉은 이 화면에만 있다 — 저장하거나 보내지 않는다", () => {
+    expect(ladder).not.toMatch(/localStorage|sessionStorage|fetch\(|analytics|track[A-Z]|gtag/);
   });
 });

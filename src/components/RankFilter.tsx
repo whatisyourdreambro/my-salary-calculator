@@ -68,7 +68,8 @@ export default function RankFilter({ target, groups }: Props) {
           </button>
         )}
       </div>
-      <div className="ms-chip-row mt-2" role="group" aria-label="업종으로 고르기">
+      <div className="mt-2.5">
+      <div className="ms-chip-row" role="group" aria-label="업종으로 고르기">
         {[{ name: "", count: 0 }, ...groups].map((item) => (
           <button
             key={item.name}
@@ -82,6 +83,7 @@ export default function RankFilter({ target, groups }: Props) {
             {item.name ? `${item.name} ${item.count}` : "전체"}
           </button>
         ))}
+      </div>
       </div>
       {count === 0 && <p className="mt-2 text-sm text-muted-foreground">100위 안에는 없습니다. 이름을 줄여 보거나 전체를 눌러 보세요.</p>}
     </div>

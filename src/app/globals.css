@@ -591,7 +591,7 @@ footer .ms-logo-bar { animation: none; }
    width of the box, so it also fits a table that scrolls sideways. Browsers without container units show no bar. */
 .ms-bars { container-type: inline-size; isolation: isolate; }
 .ms-row-bar { position: absolute; z-index: -1; inset-block: 0; left: 0; width: calc(var(--v, 0) * 100cqi); overflow: hidden; pointer-events: none; }
-.ms-row-bar > i { position: absolute; inset: 0; border-bottom: 3px solid hsl(var(--link) / 0.75); border-radius: 0 0.375rem 0.375rem 0; background: linear-gradient(90deg, hsl(var(--link) / 0.02), hsl(var(--link) / 0.13)); }
+.ms-row-bar > i { position: absolute; inset: 0; border-bottom: 2px solid hsl(var(--link) / 0.6); border-radius: 0 0.375rem 0.375rem 0; background: linear-gradient(90deg, hsl(var(--link) / 0.02), hsl(var(--link) / 0.13)); }
 .ms-row-bar.ms-quiet > i { border-color: hsl(var(--link) / 0.28); background: linear-gradient(90deg, hsl(var(--link) / 0.01), hsl(var(--link) / 0.06)); }
 /* A thin bar in the lower padding of a row: the whole length is the total, the strong part (--part) the contract pay. */
 .ms-line-bar { position: absolute; left: 0; bottom: 0; width: calc(var(--v, 0) * 100cqi); height: 3px; overflow: hidden; pointer-events: none; }
@@ -648,6 +648,12 @@ footer .ms-logo-bar { animation: none; }
 :root [aria-pressed="true"] > .ms-ladder-plot .ms-ladder-bar { opacity: 1; }
 .ms-ladder-tip { position: absolute; left: 0; bottom: -7px; width: 20%; height: 8px; translate: calc(var(--at, 0) * 100%) 0; transition: translate 460ms var(--motion-spring); pointer-events: none; }
 .ms-ladder-tip::after { content: ""; position: absolute; left: 50%; top: 0; width: 18px; height: 8px; margin-left: -9px; background: hsl(var(--accent)); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+/* The reader's own pay: a dashed line that climbs from the ground of the ladder to its height (--v of the plot). */
+@keyframes ms-to-place { from { opacity: 0; translate: 0 calc(var(--v, 0) * 100%); } to { opacity: 1; translate: none; } }
+.ms-ladder-me { position: absolute; inset: 0 0 1.5rem; pointer-events: none; animation: ms-to-place 720ms var(--motion-spring) backwards; }
+.ms-ladder-me > i { position: absolute; inset-inline: 0; bottom: calc(var(--v, 0) * 100%); border-bottom: 2px dashed #d97706; }
+.ms-ladder-me > span { position: absolute; right: 0; bottom: calc(var(--v, 0) * 100% + 5px); padding: 1px 7px; border-radius: 999px; background: #b45309; color: #fff; font-size: 0.75rem; line-height: 1rem; font-weight: 700; white-space: nowrap; }
+.ms-ladder-me.ms-under > span { bottom: auto; top: calc((1 - var(--v, 0)) * 100% + 4px); }
 /* From starting pay to senior pay on the rule of a card in the company list; the right end is 200 million won. */
 .ms-range { position: absolute; top: -2px; left: calc(var(--a, 0) * 100%); width: calc((var(--b, 0) - var(--a, 0)) * 100%); min-width: 6px; height: 3px; border-radius: 999px; background: linear-gradient(90deg, hsl(var(--link) / 0.45), hsl(var(--link))); }
 /* One row of chips that scrolls sideways, fading at the edges. */

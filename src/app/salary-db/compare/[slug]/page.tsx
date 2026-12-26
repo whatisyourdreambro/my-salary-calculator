@@ -594,7 +594,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                   style={{ "--ms-i": i + 1, "--ms-late": "760ms" } as CSSProperties}
                   className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm"
                 >
-                  <div role="rowheader" className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
+                  {/* 좁은 화면에서 '(3~5/년)'처럼 갈라지지 않게 — 줄 수는 그대로다 */}
+                  <div role="rowheader" className="break-keep px-3 py-3 font-medium text-navy dark:text-canvas-100">
                     {label}
                   </div>
                   <RaceCell own={av} other={bv} left />
