@@ -34,7 +34,7 @@ export default function HubIndexPage() {
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
         <Breadcrumbs path="/hub" leafName="주제별 종합 가이드" className="mb-6" />
-        <header className="mb-10">
+        <header data-ms-enter="each" className="mb-10">
           <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-navy dark:text-canvas-50 mb-3">
             재테크·절세 주제별 가이드
           </h1>

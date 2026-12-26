@@ -269,7 +269,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, shareToken
  <div className="min-h-screen bg-background pb-16 pt-24 text-foreground sm:pt-28">
  <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
  <Breadcrumbs path={`/calc/${slug}`} leafName={calc.title} className="mb-6" />
- <header className="mb-8 border-b border-border pb-7">
+ <header data-ms-enter="each" className="mb-8 border-b border-border pb-7">
  <p className="ms-eyebrow mb-3">
  {calc.categoryLabel}
  </p>

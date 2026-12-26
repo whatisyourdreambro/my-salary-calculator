@@ -228,7 +228,7 @@ export default async function SalaryAmountPage({ params: pendingParams }: Props)
  <Sparkles size={14} className="text-[#FFD700]" />
  </div>
 
- <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-navy text-center mb-6 self-center leading-tight">
+ <h1 data-ms-enter="" className="text-3xl sm:text-4xl lg:text-5xl font-black text-navy text-center mb-6 self-center leading-tight">
  연봉 <span className="text-primary">{formattedAmount}</span>의<br />월
  실수령액 분석
  </h1>

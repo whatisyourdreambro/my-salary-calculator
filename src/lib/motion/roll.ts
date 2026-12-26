@@ -4,7 +4,7 @@
 //  - 구르는 도중에 새 값이 오면 지금 보이는 값에서 이어 구른다.
 //  - 리액트가 그 사이 글을 바꾸면 곧바로 손을 뗀다(리액트가 쓴 글이 이긴다).
 //  - 여러 숫자가 함께 굴러도 rAF 는 하나다.
-import { MS } from "./core";
+import { calm, MS } from "./core";
 
 const digits = (text: string) => text.replace(/\D/g, "");
 const shape = (text: string) => text.replace(/\d/g, "0");
@@ -68,9 +68,11 @@ export function settleRolls() {
 
 /** node 의 글을 to 까지 굴린다. from 은 앞 글(없으면 아래에서 올라온다). 구르는 중이면 보이는 값에서 잇는다. */
 export function roll(node: Text, to: string, from: string | null = null, ms: number = MS.roll, down = false, done?: () => void) {
+  if (calm() || !canRoll(to)) return done?.();
   const live = rolls.get(node);
+  live?.done?.();
   const start = startDigits(live ? live.shown : from, to, down);
-  if (start === Number(digits(to))) { node.nodeValue = to; rolls.delete(node); done?.(); return; }
+  if (start === Number(digits(to))) { node.nodeValue = to; rolls.delete(node); return done?.(); }
   const shown = blend(start, to, 0);
   node.nodeValue = shown;
   rolls.set(node, { start, to, from: performance.now(), ms, shown, done });

@@ -1,5 +1,5 @@
 import html2canvas, { type Options } from "html2canvas";
-import { settleRolls } from "@/lib/motion/roll";
+import { engine } from "@/lib/motion/engine";
 
 /** Exclude before cloning: onclone runs after iframe src requests can start. */
 export function excludeFromCapture(element: Element): boolean {
@@ -11,7 +11,7 @@ export function excludeFromCapture(element: Element): boolean {
 export default function captureElement(element: HTMLElement, options: Partial<Options> = {}): Promise<HTMLCanvasElement> {
   const callerIgnore = options.ignoreElements;
   // 구르는 중인 숫자가 그림에 찍히지 않게 마지막 값으로 끝낸다
-  settleRolls();
+  engine.settle?.();
   return html2canvas(element, {
     ...options,
     // A caller's options may add exclusions but cannot restore advertising frames.

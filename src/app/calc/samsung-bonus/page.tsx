@@ -348,7 +348,7 @@ export default function SamsungBonusCalculatorPage() {
             align="center"
             className="mb-4"
           />
-          <header className="text-center mb-8">
+          <header data-ms-enter="each" className="text-center mb-8">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-5 bg-electric-10 text-electric border border-electric-30">
               <Sparkles size={12} aria-hidden /> Samsung 성과급 시뮬레이터
             </div>

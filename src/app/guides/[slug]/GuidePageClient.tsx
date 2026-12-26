@@ -157,6 +157,7 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
 
  {/* 제목과 본문은 hydration이나 등장 애니메이션을 기다리지 않고 표시한다. */}
  <div
+ data-ms-enter="each"
  className="relative max-w-4xl mx-auto px-4 mt-4"
  >
  <Breadcrumbs

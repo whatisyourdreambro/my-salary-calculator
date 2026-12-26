@@ -127,7 +127,7 @@ export default function DoosanEnerbilityBonusPage() {
       <main className="w-full min-h-screen bg-canvas pt-24 pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           {/* Hero */}
-          <header className="mb-8">
+          <header data-ms-enter="each" className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Zap className="w-3.5 h-3.5" />
               2026 임단협 교섭안 부결 · 노조 상한 폐지 요구

@@ -148,7 +148,7 @@ export default function BonusCalculatorsHubPage() {
           />
 
           {/* Hero */}
-          <header className="mb-10">
+          <header data-ms-enter="each" className="mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold mb-3">
               <Sparkles className="w-3.5 h-3.5" />
               대기업 성과급 계산기 {bonusCalcCountKo} · 최신 지급률 반영

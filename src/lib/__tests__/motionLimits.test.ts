@@ -197,13 +197,15 @@ describe("코드의 한계", () => {
     expect(starter).toContain("requestIdleCallback");
     expect(read("src/app/layout.tsx").match(/<MotionRuntime \/>/g)).toHaveLength(1);
     const sources = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !f.includes("__tests__")).map((f) => `src/${f.replace(/\\/g, "/")}`);
-    for (const file of sources) if (!file.startsWith("src/lib/motion/")) expect(read(file), file).not.toMatch(/^import (?!type).*from "@\/lib\/motion\/(?:runtime|reveal|fold|touch)"/m);
+    // 화면 코드가 바로 불러와도 되는 것은 빈 자리(engine)와, 쓰는 쪽에서만 싣는 flip·burst 뿐이다
+    for (const file of sources) if (!file.startsWith("src/lib/motion/")) expect(read(file), file).not.toMatch(/^import (?!type).*from "@\/lib\/motion\/(?!engine"|flip"|burst")/m);
+    expect(read("src/lib/motion/engine.ts")).not.toMatch(/^import (?!type)/m);
     for (const file of [...engine, "src/components/motion/MotionRuntime.tsx", "src/components/motion/Meter.tsx", "src/components/AnimatedNumber.tsx"]) expect(read(file), file).not.toMatch(/from "(?:framer-motion|react-countup)"/);
   });
 
   it("모든 쪽에 더해지는 스크립트는 gzip 6KB 를 넘지 않는다", async () => {
     const result = await build({
-      stdin: { contents: 'export * from "@/components/motion/MotionRuntime"; export { startMotion } from "@/lib/motion/runtime"; export { spreadTheme } from "@/lib/motion/theme"; export { default } from "@/components/AnimatedNumber";', resolveDir: process.cwd(), loader: "ts" },
+      stdin: { contents: 'export * from "@/components/motion/MotionRuntime"; export { startMotion } from "@/lib/motion/runtime"; export { default } from "@/components/AnimatedNumber";', resolveDir: process.cwd(), loader: "ts" },
       bundle: true, minify: true, write: false, format: "esm", target: "es2022", jsx: "automatic", logLevel: "silent",
       external: ["react", "react-dom", "react/jsx-runtime", "next/*"], alias: { "@": path.resolve("src") },
     });

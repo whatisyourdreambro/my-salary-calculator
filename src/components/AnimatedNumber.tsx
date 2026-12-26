@@ -11,8 +11,7 @@
 //  - 화면 읽기 도구: 낭독 구역(aria-live·role=status·alert·output) 안에서는 구르지 않고 마지막 값만 넣는다.
 //    따로 낭독하려면 SimpleCalculatorView 처럼 sr-only 구역에 마지막 값을 한 번 적는다.
 import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
-import { calm } from "@/lib/motion/core";
-import { canRoll, roll } from "@/lib/motion/roll";
+import { engine } from "@/lib/motion/engine";
 
 const LIVE = "[aria-live]:not([aria-live=off]),[role=status],[role=alert],[role=log],output";
 const subscribe = () => () => {};
@@ -45,8 +44,7 @@ export default function AnimatedNumber(props: AnimatedNumberProps) {
     last.current = { text, value };
     const node = box.current?.firstChild;
     if (!(node instanceof Text) || before?.text === text || (!before && adopted)) return;
-    if (calm() || !canRoll(text) || box.current?.closest(LIVE)) return;
-    roll(node, text, before?.text ?? null, ms, before !== null && value < before.value);
+    if (!box.current?.closest(LIVE)) engine.roll?.(node, text, before?.text ?? null, ms, before !== null && value < before.value);
     // adopted 는 첫 그리기에서만 뜻이 있다
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, value, ms]);

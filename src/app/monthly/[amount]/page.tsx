@@ -192,7 +192,7 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={breadcrumbItems} className="mb-6" />
 
-        <h1 className="text-3xl sm:text-4xl font-black text-navy text-center mb-4 leading-tight">
+        <h1 data-ms-enter="" className="text-3xl sm:text-4xl font-black text-navy text-center mb-4 leading-tight">
           월급 <span className="text-primary">{m}만원</span>의
           <br />
           실수령액 분석

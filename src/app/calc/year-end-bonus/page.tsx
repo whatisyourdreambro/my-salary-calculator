@@ -100,7 +100,7 @@ export default function YearEndBonusPage() {
       <main className="min-h-screen pb-32 pt-24 px-4 font-sans bg-canvas dark:bg-canvas-950">
         <div className="max-w-3xl mx-auto">
           {/* Hero */}
-          <header className="text-center mb-10">
+          <header data-ms-enter="each" className="text-center mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-5 bg-electric-10 text-electric border border-electric-30">
               <Sparkles size={12} /> {CURRENT_RATES_YEAR} 기본세율 · 간이 추정
             </div>

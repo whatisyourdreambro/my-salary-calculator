@@ -126,7 +126,7 @@ export default function YearEndTaxPreviewPage() {
 
           <div className="max-w-3xl mx-auto">
             {/* 히어로 */}
-            <header className="mb-8">
+            <header data-ms-enter="each" className="mb-8">
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-navy leading-tight mb-3">
                 홈택스 연말정산 미리보기
                 <span className="block text-lg sm:text-xl mt-2 text-electric">

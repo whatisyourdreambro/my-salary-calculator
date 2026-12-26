@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ArrowRight, Calculator, BookOpen } from "lucide-react";
 import Link from "@/components/AppLink";
 import HeroBadge from "@/components/HeroBadge";
@@ -56,13 +56,13 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
     <section className="border-b border-border bg-background pb-10 pt-28 sm:pb-14 sm:pt-36" aria-labelledby="home-title">
       <div className="page-width">
         <div className="relative isolate grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
-          <div className="min-w-0 max-w-3xl">
+          <div data-ms-enter="each" className="min-w-0 max-w-3xl">
             <p className="ms-eyebrow mb-5"><HeroBadge /></p>
-            <h1 id="home-title" data-ms-enter="" className="text-[clamp(2.125rem,5.4vw,4rem)] font-bold leading-[1.15] tracking-[-0.045em]">
+            <h1 id="home-title" className="text-[clamp(2.125rem,5.4vw,4rem)] font-bold leading-[1.15] tracking-[-0.045em]">
               2026 연봉 계산기<br /><span className="text-link">세후 월급을 한눈에.</span>
             </h1>
-            <p data-ms-enter="" style={{ "--ms-i": 1 } as CSSProperties} className="ms-description mt-5 max-w-xl">연봉과 가족 조건을 입력해 공제액과 예상 실수령액을 확인하세요. 이직과 저축 계획의 출발점을 만들어 보세요.</p>
-            <nav aria-label="계산 시작" data-ms-enter="" style={{ "--ms-i": 2 } as CSSProperties} className="mt-7 flex flex-col flex-wrap gap-3 min-[420px]:flex-row">
+            <p className="ms-description mt-5 max-w-xl">연봉과 가족 조건을 입력해 공제액과 예상 실수령액을 확인하세요. 이직과 저축 계획의 출발점을 만들어 보세요.</p>
+            <nav aria-label="계산 시작" className="mt-7 flex flex-col flex-wrap gap-3 min-[420px]:flex-row">
               <a href="#calculator-section" className="ms-button ms-button-primary justify-center"><Calculator className="h-[18px] w-[18px]" aria-hidden="true" />내 연봉 실수령액 계산</a>
               <Link href="/salary-db" className="ms-button ms-button-secondary justify-center">회사별 연봉 비교<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </nav>

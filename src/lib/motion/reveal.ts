@@ -28,6 +28,10 @@ const REST_MS = 160;
 /** 한 번에 지켜보는 개수 — 카드가 430장인 쪽에서도 스크롤마다 드는 일이 같다 */
 const WINDOW = 48;
 
+/** 옮기는 동안 기준이 바뀌어 안의 것이 튈 수 있다 — 바깥을 기준으로 놓인 absolute, 화면에 고정된 fixed */
+const loose = (el: Element) =>
+  !!el.querySelector(".fixed") || Array.from(el.querySelectorAll<HTMLElement>(".absolute")).some((child) => child.offsetParent && !el.contains(child.offsetParent));
+
 type Ready = { top: number; left: number; go: (delay: number) => void; off: () => void };
 
 export function startReveal() {
@@ -86,7 +90,7 @@ export function startReveal() {
     if (whole) {
       if (r.height > window.innerHeight * 0.8 || el.contains(document.activeElement)) return null;
       for (let p = el.parentElement; p && p.id !== MAIN; p = p.parentElement) if (live.has(p) || ready.has(p)) return null;
-      if (/fixed|sticky/.test(getComputedStyle(el).position) || el.getAnimations?.().length) return null;
+      if (loose(el) || /fixed|sticky/.test(getComputedStyle(el).position) || el.getAnimations?.().length) return null;
       // 두 줄짜리 카드 묶음의 아랫줄이 광고 이웃이면 윗줄도 함께 가만히 둔다 — 아랫줄만 먼저 또렷한 어색한 순간이 없게
       const group = el.parentElement!;
       const g = group.getBoundingClientRect();
@@ -174,7 +178,7 @@ export function startReveal() {
     for (const el of document.getElementById(MAIN)?.querySelectorAll(`h1,${CARD}`) ?? []) {
       const r = el.getBoundingClientRect();
       if (r.top >= window.innerHeight || first.length > 3) break;
-      if (r.height && r.top >= 0 && r.height < window.innerHeight * 0.8 && !first.some((up) => up.contains(el)) && !holdsAd(el) && !nearAd(r, ads)) first.push(el);
+      if (r.height && r.top >= 0 && r.height < window.innerHeight * 0.8 && !el.closest("[data-ms-enter]") && !first.some((up) => up.contains(el)) && !loose(el) && !holdsAd(el) && !nearAd(r, ads)) first.push(el);
     }
     first.forEach((el, i) => move(el, { translate: [`0 ${RISE}px`, "none"] }, MS.enter, { delay: i * STAGGER }));
     scan();

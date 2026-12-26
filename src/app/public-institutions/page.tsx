@@ -39,7 +39,7 @@ export default function PublicInstitutionsPage() {
       ]} />
       <div className="mx-auto max-w-6xl px-4 pb-20 pt-7 sm:px-6 sm:pt-10">
         <Breadcrumbs path={PATH} leafName="공기업·공공기관 연봉 순위" className="mb-5" />
-        <header className="mb-7">
+        <header data-ms-enter="each" className="mb-7">
           <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-accent-foreground"><Building2 aria-hidden="true" className="h-4 w-4" />알리오·클린아이 {PUBLIC_PAY_ALL_YEAR}년 결산 공시</p>
           <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl">공기업 연봉 순위 {CURRENT_RATES_YEAR}<br /><span className="text-link">공공기관 {publicPayRows.length}곳 신입 초봉</span></h1>
           <p className="speakable-summary mt-4 max-w-3xl text-base leading-7 text-muted-foreground">{PUBLIC_PAY_LEAD}</p>
