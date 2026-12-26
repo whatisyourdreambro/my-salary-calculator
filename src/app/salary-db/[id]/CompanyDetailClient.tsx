@@ -1,11 +1,13 @@
-// 회사 상세의 첫 화면부터 복지까지 — 서버 컴포넌트 (2026-12-27, 파일 이름은 종전 그대로).
-// 종전에는 통째로 클라이언트 컴포넌트라 세액표·분류 보정표까지 방문자가 받았다. 이제 누르는 것만 작은 조각이다:
-// 공유 단추, 즐겨찾기, 직급 계단(SalaryLadder), 광고 자리.
+"use client";
+
+// 회사 상세의 첫 화면부터 복지까지. 세후 금액·분류 배지·직급 계단은 서버(companyBody.ts)가 셈해 numbers 로 넘긴다 —
+// 세액표와 분류 보정표를 방문자에게 보내지 않는다(2026-12-27). 누르는 것은 공유 단추, 즐겨찾기, 직급 계단(SalaryLadder)이다.
 import type { ReactNode } from "react";
-import type { CompanyProfile, JobLevel } from "@/types/company";
+import type { CompanyProfile } from "@/types/company";
 import Link from "@/components/AppLink";
 import { vars } from "@/components/motion/RowBar";
-import SalaryLadder, { type LadderStep } from "./SalaryLadder";
+import type { BodyCompany, BodyNumbers } from "./companyBody";
+import SalaryLadder from "./SalaryLadder";
 import {
  Briefcase,
  Clock,
@@ -20,22 +22,7 @@ import {
 import ShareButtons from "@/components/ShareButtons";
 import FavoritesButton from "@/components/FavoritesButton";
 import { CalcResultAd } from "@/components/AdPlacement";
-import { calculateSalary2026 } from "@/lib/TaxLogic";
-import { salaryReportHref } from "@/lib/salaryRedirect";
-import { displayTierBadge } from "@/lib/companyDisplayTier";
 import { formatManwonShort } from "@/lib/manwonFormat";
-
-// 원 → "7,200만원"·"1억 6,000만원" (다섯 자리 만원은 읽기 어렵다)
-
-// 히어로 배지 — 영문 enum(CONGLOMERATE 등) raw 노출 방지 한글 매핑
-// (SalaryDbClient 의 TIER_LABEL 과 동일 규칙)
-const TIER_LABEL_KO: Record<string, string> = {
- conglomerate: "대기업",
- unicorn: "유니콘",
- startup: "스타트업",
- foreign: "외국계",
- public: "공기업",
-};
 
 // 근무 형태 — 영문 enum(OFFICE 등) raw 노출 방지. 세 라벨 모두 종전 영문 대문자보다 좁다(광고 위).
 const REMOTE_LABEL_KO: Record<CompanyProfile["workLife"]["remoteWork"]["policy"], string> = {
@@ -48,46 +35,19 @@ const REMOTE_LABEL_KO: Record<CompanyProfile["workLife"]["remoteWork"]["policy"]
 const STAR_ONLY =
  "min-[360px]:max-[447px]:h-11 min-[360px]:max-[447px]:w-11 min-[360px]:max-[447px]:justify-center min-[360px]:max-[447px]:gap-0 min-[360px]:max-[447px]:rounded-full min-[360px]:max-[447px]:p-0 min-[360px]:max-[447px]:text-[0px]";
 
-const LADDER_LEVELS: readonly { key: JobLevel; name: string; years: string }[] = [
- { key: "entry", name: "신입", years: "1~2년차" },
- { key: "junior", name: "주니어", years: "3~5년차" },
- { key: "senior", name: "시니어", years: "6~10년차" },
- { key: "lead", name: "리드", years: "11~15년차" },
- { key: "executive", name: "임원", years: "15년차 이상" },
-];
-
-/** 직급 계단의 다섯 단 — 금액은 종전 그래프와 같은 식(기본급 + 성과급 평균), 세후는 아래 연봉표의 월 실수령과 같은 엔진·같은 조건이다 */
-export function ladderSteps(company: CompanyProfile, publicEntry?: { base: number; total: number }): LadderStep[] {
- return LADDER_LEVELS.map(({ key, name, years }) => {
- const pay = company.salary[key];
- const { base, total } = key === "entry" && publicEntry ? publicEntry : { base: pay.base, total: pay.base + (pay.incentive.avgAmount || 0) };
- const filed = (pay.filedPeople ?? 0) > 0;
- return {
- name,
- years: key === "entry" && publicEntry ? "첫해" : filed ? `미등기 ${pay.filedPeople!.toLocaleString("ko-KR")}명 평균` : years,
- base: Math.round(base / 10_000),
- bonus: Math.round(total / 10_000) - Math.round(base / 10_000),
- net: Math.round(calculateSalary2026(total, 200_000, 1, 0).netPay / 10_000),
- href: salaryReportHref(total),
- ...(filed ? { filed } : {}),
- };
- });
-}
-
-export default function CompanyDetailClient({ company, summary, publicCards, publicEntry, entryHref, bonusHref }: {
- company: CompanyProfile;
+export default function CompanyDetailClient({ company, numbers, summary, publicCards, entryHref, bonusHref }: {
+ company: BodyCompany;
+ numbers: BodyNumbers;
  summary?: ReactNode;
  /** 급여 공시를 옮긴 공공기관(src/data/publicPay.ts)만 — 맨 위 네 칸을 신입 초임·평균보수·평균 근속·성과급 공시값으로 바꾼다. 칸 수와 구조는 같다 */
  publicCards?: readonly { label: string; value: string; sub: string }[];
- /** 같은 기관의 알리오 공시 초임(원) — 그래프의 신입 점. base 는 성과급을 뺀 금액(수당 포함) */
- publicEntry?: { base: number; total: number };
  /** 첫 칸(신입 총보상)과 인센티브 칸이 이어 주는 쪽 — 같은 금액의 세후 쪽, 그 회사 성과급 계산기. 없으면 링크 없이 그린다.
      칸의 크기는 그대로다(2026-12-26): 회사 쪽 방문자 가운데 다음 쪽으로 가는 사람이 4~5%뿐이었고, 첫 화면에는 누를 것이 없었다. */
  entryHref?: string;
  bonusHref?: string;
 }) {
  // The same withholding-table take-home engine as the salary comparison; this is a fixed savings scenario.
- const monthlyNetIncome = calculateSalary2026(company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0), 200_000, 1, 0).netPay;
+ const monthlyNetIncome = numbers.monthlyNet;
  const monthsToGoal = monthlyNetIncome > 0 ? Math.ceil(60_000_000 / (monthlyNetIncome * 0.5)) : null;
 
  return (
@@ -105,8 +65,7 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  <div data-ms-enter="each" className="mb-4 flex flex-wrap items-center gap-3">
  <h1 className="ms-title">{`${company.name.ko} 연봉 2026`}</h1>
  <span className="absolute left-[4.25rem] top-[-3.9375rem] whitespace-nowrap md:static rounded-lg border border-border bg-secondary px-2.5 py-1 text-sm font-medium text-foreground">
- {/* 분류 보정(금융기관·상장사 등)은 원래 라벨과 같은 음절 수 — src/lib/companyDisplayTier.ts */}
- {displayTierBadge(company) ?? TIER_LABEL_KO[company.tier] ?? company.tier}
+ {numbers.tier}
  </span>
  </div>
  <p className="ms-description max-w-3xl">{company.description}</p>
@@ -188,25 +147,15 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  </h2>
  {/* 상자 높이 300px 은 종전 그래프와 같다(아래에 광고가 있다) */}
  <div className="h-[300px] w-full">
- <SalaryLadder steps={ladderSteps(company, publicEntry)} />
+ <SalaryLadder steps={numbers.ladder} />
  </div>
  <p className="text-sm text-muted-foreground mt-4 text-center">
- {publicEntry ? "* 신입·임원은 공시, 나머지는 추정치입니다." : "* 기본급 + 성과급 평균 추정치입니다."}
+ {publicCards ? "* 신입·임원은 공시, 나머지는 추정치입니다." : "* 기본급 + 성과급 평균 추정치입니다."}
  </p>
  </section>
 
  {/* Life Simulator — data-msy-module: /car-loan 후속 링크 위임 클릭 계측(속성만) */}
- <section data-msy-module="company-savings-goal" data-ms-scene="" className="ms-surface ms-panel relative">
- {/* 아래 여백에 놓인 해 막대 — 한 칸이 한 해이고 앞에서부터 찬다. 높이는 그대로다 */}
- {monthsToGoal !== null && (
- <span className="absolute inset-x-[var(--panel-space)] bottom-[6px] flex h-1.5 gap-1">
- {Array.from({ length: Math.min(12, Math.ceil(monthsToGoal / 12)) }, (_, year) => (
- <span key={year} className="relative flex-1 overflow-hidden rounded-full bg-primary/10">
- <span className="absolute inset-y-0 left-0 overflow-hidden rounded-full" style={{ ...vars(Math.min(1, monthsToGoal / 12 - year), year * 3), width: "calc(var(--v) * 100%)" }}><i data-ms-run="" className="absolute inset-0 rounded-full bg-primary" /></span>
- </span>
- ))}
- </span>
- )}
+ <section data-msy-module="company-savings-goal" data-ms-scene="" className="ms-surface ms-panel">
  <h2 className="mb-4 flex items-center gap-2 text-xl font-bold text-foreground">
  <Car className="w-5 h-5" />
  목표 금액 모으기
@@ -221,6 +170,7 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  {monthsToGoal === null ? "—" : monthsToGoal.toLocaleString("ko-KR")}
  </span>
  <span className="text-xl font-bold">개월</span>
+ {monthsToGoal !== null && <YearBar months={monthsToGoal} />}
  </div>
  <p className="mt-3 text-sm text-muted-foreground">
  {monthsToGoal === null ? "급여 자료를 확인해 주세요." : `(약 ${Math.max(1, Math.round(monthsToGoal / 12))}년 · 현재 저축액 0원, 이자·물가 변화 제외)`}
@@ -315,6 +265,23 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  </div>
  </div>
  </main>
+ );
+}
+
+/** 한 칸이 한 해이고 앞에서부터 찬다. 개월 수 오른쪽 빈자리, 그 줄의 높이(40px) 안에 있다 */
+function YearBar({ months }: { months: number }) {
+ const years = Math.min(12, Math.ceil(months / 12));
+ return (
+ <span aria-hidden="true" className="ml-auto flex w-[46%] max-w-60 gap-1 self-center">
+ {Array.from({ length: years }, (_, year) => (
+ <span key={year} className="relative flex-1">
+ <span className="relative block h-2 overflow-hidden rounded-full bg-primary/15">
+ <span className="absolute inset-y-0 left-0 overflow-hidden rounded-full" style={{ ...vars(months / 12 - year, year * 3), width: "calc(var(--v) * 100%)" }}><i data-ms-run="" className="absolute inset-0 rounded-full bg-primary" /></span>
+ </span>
+ {years <= 5 && <span className="absolute inset-x-0 top-full whitespace-nowrap pt-0.5 text-center text-[11px] leading-4 text-muted-foreground">{`${year + 1}년`}</span>}
+ </span>
+ ))}
+ </span>
  );
 }
 

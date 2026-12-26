@@ -11,7 +11,8 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@/components/AppLink", () => ({
   default: ({ children, ...props }: { children: ReactNode }) => createElement("a", props, children),
 }));
-import { ladderSteps } from "@/app/salary-db/[id]/CompanyDetailClient";
+import CompanyDetailClient from "@/app/salary-db/[id]/CompanyDetailClient";
+import { bodyCompany, bodyNumbers, ladderSteps } from "@/app/salary-db/[id]/companyBody";
 import SalaryLadder, { ladderHeights, ladderLabel, ladderPlace, readManwon } from "@/app/salary-db/[id]/SalaryLadder";
 import { companySalaryTableRow, officialEntryPayById } from "@/data/publicEntryPay";
 import { getPublicPay, publicEntryWon } from "@/data/publicPay";
@@ -39,16 +40,30 @@ describe("직급 계단이 놓인 자리", () => {
     expect(ad).toBeGreaterThan(0);
     expect(at).toBeGreaterThan(ad);
     expect(page.match(/<CalcResultAd \/>/g)).toHaveLength(1);
-    expect(page).toMatch(/<div className="h-\[300px\] w-full">\s*<SalaryLadder steps=\{ladderSteps\(company, publicEntry\)\} \/>\s*<\/div>/);
+    expect(page).toMatch(/<div className="h-\[300px\] w-full">\s*<SalaryLadder steps=\{numbers\.ladder\} \/>\s*<\/div>/);
   });
 
   it("회사 쪽은 무거운 차트와 세액표를 방문자에게 보내지 않는다", () => {
     expect(existsSync("src/app/salary-db/[id]/SalaryRoadmapChart.tsx")).toBe(false);
     for (const source of [page, ladder]) expect(source).not.toMatch(/from "(?:recharts|framer-motion|next\/dynamic)"/);
-    // 본문은 서버에서 그린다 — 누르는 조각만 클라이언트 컴포넌트다
-    expect(page.startsWith('"use client"')).toBe(false);
-    expect(ladder.startsWith('"use client"')).toBe(true);
-    expect(ladder).not.toMatch(/TaxLogic|salaryRedirect|data\/companies/);
+    // 셈은 서버(companyBody.ts)가 끝낸다 — 클라이언트 조각은 그 파일에서 타입만 가져간다
+    for (const source of [page, ladder]) {
+      expect(source.startsWith('"use client"')).toBe(true);
+      expect(source).not.toMatch(/from "@\/(?:lib\/(?:TaxLogic|salaryRedirect|companyDisplayTier)|data\/)/);
+      expect(source).not.toMatch(/^import (?!type )[^;]*from "\.\/companyBody"/m);
+    }
+  });
+
+  it("본문에 넘기는 자료에는 직급별 급여·공시·연혁이 없고, 화면의 글은 회사 자료 전체를 넘길 때와 같다", () => {
+    for (const id of ["samsung-electronics", "hanwha-ocean", "kepco", "coupang", "toss"]) {
+      const company = companyRepository.getById(id)!;
+      const numbers = bodyNumbers(company, publicEntry(id));
+      const slim = bodyCompany(company);
+      expect(Object.keys(slim.salary), id).toEqual(["entry"]);
+      expect(JSON.stringify(slim).length, id).toBeLessThan(JSON.stringify(company).length * 0.6);
+      const draw = (body: Parameters<typeof CompanyDetailClient>[0]["company"]) => renderToStaticMarkup(createElement(CompanyDetailClient, { company: body, numbers }));
+      expect(draw(slim), id).toBe(draw(company));
+    }
   });
 });
 
@@ -67,6 +82,13 @@ describe("계단의 금액", () => {
         expect(step.bonus, `${c.id} ${step.name}`).toBeGreaterThanOrEqual(0);
       });
     }
+  });
+
+  it("공시 초임을 쓰는 기관은 네 칸도 공시값인 기관과 같다 — 계단 아래의 '공시' 문장이 그 조건으로 갈린다", () => {
+    const filed = companies.filter((c) => publicEntry(c.id)).map((c) => c.id);
+    expect(filed.length).toBeGreaterThan(10);
+    expect(companies.filter((c) => getPublicPay(c.id)).map((c) => c.id)).toEqual(filed);
+    expect(page).toContain('{publicCards ? "* 신입·임원은 공시, 나머지는 추정치입니다."');
   });
 
   it("자세히 링크는 실제로 있는 /salary 쪽으로만 간다", () => {
