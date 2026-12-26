@@ -45,6 +45,8 @@ function rowsOf(family: RankFamily): Row[] {
 export default function RankPayLinks({ family, current, className = "" }: { family: RankFamily; current?: string; className?: string }) {
   const year = rankYear(family);
   const { groupLabel, hub } = RANK_FAMILIES[family];
+  // 봉급표 쪽(current 없음)에 놓일 때는 그 쪽 자신을 잇지 않는다 — /teacher-pay-2027 의 '교사 30호봉' 줄
+  const here = current ?? hub.path;
   const headingId = `rank-links-${family}`;
   const step = family === "teacher" ? "" : "1호봉 ";
   return (
@@ -59,6 +61,8 @@ export default function RankPayLinks({ family, current, className = "" }: { fami
       </h2>
       <p className="mt-2 text-sm leading-7 text-muted-foreground">
         이름을 누르면 모든 호봉의 세후와 수당, 승진까지 걸리는 기간을 볼 수 있습니다. 세후는 부양가족 없이 셈한 어림값이고, 시간외근무수당을 받는 사람은 10시간을 넣었습니다.
+        {/* 군인사법 제26조의 최저 기간과 군인보수법 별표 2 — 상사 3호봉, 원사 2호봉, 소령 6호봉, 중령·준장·소장 9호봉, 대령 11호봉 */}
+        {family === "military" && " 상사·원사와 소령 이상은 최저 기간에 진급해도 1호봉보다 높은 호봉에서 시작합니다."}
       </p>
       <table className="ms-tight-table mt-4 w-full text-sm tabular-nums [&_tbody_th]:bg-transparent [&_td]:text-right [&_thead_th:not(:first-child)]:text-right">
         <caption className="sr-only">
@@ -75,7 +79,7 @@ export default function RankPayLinks({ family, current, className = "" }: { fami
           {rowsOf(family).map((item) => (
             <tr key={item.name} className={item.href === current ? "bg-accent/50" : undefined}>
               <th scope="row">
-                {item.href && item.href !== current ? (
+                {item.href && item.href !== here ? (
                   <Link href={item.href} className="inline-flex min-h-8 items-center text-link underline underline-offset-4">
                     {item.name}
                   </Link>

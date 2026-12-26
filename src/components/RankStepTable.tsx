@@ -142,8 +142,8 @@ export function RankAssumption({ family, ranks }: { family: RankFamily; ranks: r
   if (isAnnualGrade(name)) {
     return (
       <p className={note}>
-        부양가족 없이 본인 1명으로 셈한 어림값입니다. 연봉은 봉급 열두 달에 정근수당, 명절휴가비{overtimeHour(name) ? "" : ", 관리업무수당 9%"}를 더해 업무지침의 방법대로 셈했습니다. 월
-        세전은 연봉을 12로 나누고 직급보조비, 급식비{hours ? ", 시간외근무 10시간을" : "를"} 더한 금액이고, 세후는 {pension}와 건강·장기요양보험료, 소득세를 뺐습니다. 성과연봉은
+        부양가족 없이 본인 1명으로 셈한 어림값입니다. 연봉은 봉급 열두 달에 정근수당과 그 가산금, 명절휴가비{overtimeHour(name) ? "" : ", 관리업무수당 9%"}를 더해 업무지침의 방법대로
+        셈했습니다. 다음 승급까지 남은 달에 맞춰 봉급에 조금 더하는 금액은 사람마다 달라 뺐습니다. 월 세전은 연봉을 12로 나누고 직급보조비, 급식비{hours ? ", 시간외근무 10시간을" : "를"} 더한 금액이고, 세후는 {pension}, 건강보험료와 장기요양보험료, 소득세를 뺐습니다. 성과연봉은
         넣지 않았습니다.
       </p>
     );
@@ -161,7 +161,7 @@ export function RankAssumption({ family, ranks }: { family: RankFamily; ranks: r
   return (
     <>
       <p className={note}>
-        부양가족 없이 본인 1명으로 셈한 어림값입니다. 세전에는 {allowances}이 들어 있고, 세후는 여기서 {pension}와 건강·장기요양보험료, 소득세를 뺀 금액입니다. 한 해 세전에는 정근수당과 명절휴가비를
+        부양가족 없이 본인 1명으로 셈한 어림값입니다. 세전에는 {allowances}이 들어 있고, 세후는 여기서 {pension}, 건강보험료와 장기요양보험료, 소득세를 뺀 금액입니다. 한 해 세전에는 정근수당과 명절휴가비를
         두 번씩 더하고 성과상여금은 뺐습니다.{service}
         {left.length > 0 && ` ${left.join("과 ")}은 넣지 않았습니다.`}
       </p>

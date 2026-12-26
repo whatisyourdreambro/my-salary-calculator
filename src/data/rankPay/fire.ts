@@ -4,7 +4,7 @@ import { CIVIL_PAY_YEAR as Y } from "@/lib/civilServantNetPay";
 import { allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
 import { HAZARD_2027, RULES_IN_FORCE_2027 } from "@/lib/publicPay2027";
 import {
-  allowance, allowanceTable, bonusRows, card, fieldRow, isConfirmed, law, link, net, netGap, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, rule, stepTitle, table, won,
+  LOW_GRADE_RAISE, allowance, allowanceTable, bonusRows, card, fieldRow, isConfirmed, law, link, net, netGap, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -44,7 +44,7 @@ export function sobangsa(): RankContent {
       title: "불을 끄고 구조하는 소방사의 수당",
       facts: [
         { text: "화재 출동은 출동한 날마다 4,000원, 구조·구급 출동은 하루 3회를 넘는 출동마다 4,000원이 붙습니다. 합쳐서 하루 40,000원까지입니다(2026년).", source: allowanceTable("11") },
-        { text: `소방차 운전원과 소방작업에 종사하는 사람은 위험근무수당 월 60,000원에 가산금 ${won(HAZARD - 60_000)}을 더 받을 수 있습니다(${DECREE ? 2027 : 2026}년).`, source: allowanceTable("9") },
+        { text: `소방차 운전원과 소방작업에 종사하는 사람은 위험근무수당 월 60,000원에 가산금 ${won(HAZARD - 60_000)}을 더 받을 수 있습니다(${DECREE ? 2027 : 2026}년).`, source: [allowanceTable("8"), allowanceTable("9")] },
       ],
       rows: [
         station("소방사", 1),
@@ -81,7 +81,8 @@ export function sobangsa(): RankContent {
     next: {
       intro: CONFIRMED
         ? `소방사 봉급은 2027년 1호봉 ${payWon("소방사", 1)}, 10호봉 ${payWon("소방사", 10)}으로 정해졌습니다.`
-        : "봉급 예상은 공무원 전체 인상률 3.9%를 넣은 값입니다. 7~9급 저연차에게 준다는 추가 인상이 소방사 1호봉에도 적용되는지는 공식 발표에서 찾지 못했습니다.",
+        : "봉급 예상은 공무원 전체 인상률 3.9%를 넣은 값입니다. 7~9급 저연차에게 준다는 추가 인상이 소방사 1호봉에도 적용되는지는 2026년 12월 26일까지 나온 공식 발표에서 찾지 못했습니다.",
+      sources: [LOW_GRADE_RAISE],
       steps: [["소방사", 1], ["소방사", 3], ["소방사", 10]],
       items: [
         { kind: "allowance", draft: "화재진화·인명구조 업무를 하는 소방공무원의 특수직무수당 상한이 월 80,000원에서 120,000원으로 오르는 개정안이 나와 있습니다.", done: "화재진화와 인명구조를 맡으면 받는 특수직무수당의 상한이 2027년에 월 80,000원에서 120,000원으로 올랐습니다." },
@@ -165,7 +166,7 @@ export function sobanggyo(): RankContent {
     faq: [
       { question: "소방교 승진시험에는 무엇이 나오나요?", answer: "2026년 기준 소방법령Ⅰ, 소방법령Ⅱ, 소방전술 세 과목입니다. 소방사로 1년 이상 재직하면 볼 수 있고, 승진 예정 인원의 40%를 시험으로 뽑습니다." },
       { question: "소방장이 되기까지 소방교로 얼마나 있어야 하나요?", answer: "소방교 1년이 지나면 심사나 시험으로 소방장이 될 수 있고, 승진 예정 인원의 40%는 시험으로 뽑습니다. 5년이 지나면 근속승진 대상이 됩니다(2026년 기준)." },
-      { question: "소방교 10호봉이면 월급이 얼마나 되나요?", answer: `${Y}년 봉급은 ${payWon("소방교", 10)}이고, 직급보조비와 정액급식비, 시간외근무 10시간을 더한 세후는 ${net("소방교", 10)}입니다. 같은 호봉의 소방사는 봉급 ${payWon("소방사", 10)}입니다.` },
+      { question: "소방교 10호봉이면 월급이 얼마나 되나요?", answer: `${Y}년 봉급은 ${payWon("소방교", 10)}이고, 직급보조비와 정액급식비, 정근수당 가산금, 시간외근무 10시간을 더한 세후는 ${net("소방교", 10)}입니다. 같은 호봉의 소방사는 봉급 ${payWon("소방사", 10)}입니다.` },
     ],
   };
 }
@@ -249,9 +250,9 @@ export function sobangjang(): RankContent {
 export function sobangwi(): RankContent {
   return {
     title: stepTitle("소방위", 1),
-    description: `소방간부후보생이 소방위로 임용되면 ${Y}년 1호봉 봉급 ${payWon("소방위", 1)}, 세후 ${net("소방위", 1)}입니다. 소방사에서 올라온 13호봉은 ${net("소방위", 13)}. 호봉별 세후와 소방경 승진 조건을 정리했습니다.`,
+    description: `소방위 1호봉은 ${Y}년 봉급 ${payWon("소방위", 1)}, 세후 ${net("소방위", 1)}입니다. 소방사에서 근속승진으로 올라온 13호봉은 ${net("소방위", 13)}. 호봉별 세후, 간부후보생의 첫 호봉, 소방경 승진 조건을 정리했습니다.`,
     lead: [
-      `경력이 없는 소방간부후보생이 소방위로 임용되면 1호봉입니다. ${Y}년 봉급 ${payWon("소방위", 1)}, 세후 ${net("소방위", 1)}을 받습니다.`,
+      `소방위 1호봉 봉급은 ${Y}년 ${payWon("소방위", 1)}이고, 수당을 더한 세후는 ${net("소방위", 1)}입니다. 임용 전 교육 기간도 호봉에 들어가므로, 교육을 1년 채운 소방간부후보생은 2호봉(봉급 ${payWon("소방위", 2)})에서 시작합니다.`,
       `소방사에서 근속승진만으로 올라온 소방위는 13호봉으로, 봉급 ${payWon("소방위", 13)}에 세후 ${net("소방위", 13)}입니다.`,
     ],
     cards: [card("1호봉 세후", "소방위", 1), card("13호봉 세후", "소방위", 13, "소방사에서 15년 6개월"), card("31호봉 세후", "소방위", 31)],
@@ -276,8 +277,9 @@ export function sobangwi(): RankContent {
       facts: [
         { text: "2026년 1월 1일부터 소방위는 관리역량교육을 마쳐야 소방경으로 승진할 수 있습니다. 소방위 임용 직전이나 소방위로서 신임교육을 받은 사람은 마친 것으로 봅니다.", source: law(PROMOTE, "제6조") },
         { text: "소방위는 공개경쟁시험에 합격한 소방간부후보생이 정해진 교육을 마치면 새로 임용됩니다. 18세 이상 40세 이하이고 1종 대형이나 1종 보통 운전면허가 있어야 합니다.", source: [law(FIRE, "제7조"), law(HIRE, "제43조")] },
+        { text: "소방간부후보생으로 교육받은 기간은 100% 호봉에 들어갑니다. 교육을 마치고 소방위로 임용된 때만 셉니다.", source: [payTable("16"), rule("공무원보수 등의 업무지침", "제1장 별표 1")] },
         { text: "2027년 4월 14일부터 법에서 소방간부후보생이라는 이름이 소방위공개경쟁채용시험합격자로 바뀝니다.", source: link("소방공무원법 제7조(2027. 4. 14. 시행)", "https://www.law.go.kr/법령/소방공무원법/(20270414,22069,20261013)/제7조") },
-        { text: "소방경 근속승진은 8년이 됐다고 모두 오르지는 않습니다. 한 해에 기관별 대상자의 절반(50%)까지만 임용합니다.", source: law(FIRE, "제15조") },
+        { text: "소방경 근속승진은 8년이 됐다고 모두 오르지는 않습니다. 한 해에 기관별 대상자의 절반(50%)까지만 임용합니다.", source: [law(FIRE, "제15조"), law(PROMOTE, "제6조의2")] },
         { text: "소방위의 시보 기간은 1년입니다. 임용 전에 소방공무원 교육훈련기관에서 교육받은 기간도 여기에 넣습니다.", source: law(FIRE, "제10조") },
       ],
       rows: [
@@ -290,7 +292,7 @@ export function sobangwi(): RankContent {
       title: "같은 호봉의 소방장·소방경과 견주면",
       text: [
         `16호봉이면 소방위는 소방장보다 봉급이 ${payGap(["소방장", 16], ["소방위", 16])} 많고 소방경보다 ${payGap(["소방위", 16], ["소방경", 16])} 적습니다.`,
-        `신임 소방위 1호봉과 소방장 1호봉의 차이는 ${payGap(["소방장", 1], ["소방위", 1])}뿐이라, 간부후보생으로 들어와도 첫 봉급은 소방장과 비슷합니다.`,
+        `1호봉끼리는 ${payGap(["소방장", 1], ["소방위", 1])} 차이뿐이라, 간부후보생으로 들어와도 처음 봉급은 호봉이 같은 소방장과 비슷합니다.`,
       ],
       compare: { label: "같은 16호봉", columns: [["소방장", 16], ["소방위", 16], ["소방경", 16]] },
     },
@@ -298,7 +300,7 @@ export function sobangwi(): RankContent {
       intro: CONFIRMED
         ? `새로 임용되는 소방위의 1호봉 봉급은 2027년 ${payWon("소방위", 1)}입니다.`
         : "간부후보생이 2027년에 받을 첫 봉급은 공포된 봉급표로 정해집니다. 공통 인상률 3.9%를 넣은 예상으로 미리 볼 수 있습니다.",
-      steps: [["소방위", 1], ["소방위", 13], ["소방위", 31]],
+      steps: [["소방위", 1], ["소방위", 2], ["소방위", 13], ["소방위", 31]],
       items: [
         {
           kind: "allowance",
@@ -309,7 +311,7 @@ export function sobangwi(): RankContent {
     },
     faq: [
       { question: "소방위 시험에서 새로 보는 과목은 무엇인가요?", answer: "행정법입니다. 2026년 기준 소방위 시험은 행정법, 소방법령Ⅳ, 소방전술이고, 소방교와 소방장 시험에는 행정법이 없습니다." },
-      { question: "소방위로 처음 임용되면 월급이 얼마인가요?", answer: `경력이 없으면 1호봉이고 ${Y}년 봉급은 ${payWon("소방위", 1)}, 세후 ${net("소방위", 1)}입니다. 임용 전 교육을 받는 소방간부후보생은 봉급의 80%인 ${won(Math.round(stepPay("소방위", 1).pay * 0.8))}을 받습니다.` },
+      { question: "소방위로 처음 임용되면 월급이 얼마인가요?", answer: `1호봉이면 ${Y}년 봉급 ${payWon("소방위", 1)}, 세후 ${net("소방위", 1)}입니다. 간부후보생 교육과 군 복무를 더해 1년이면 2호봉, 2년이면 3호봉에서 시작합니다. 교육을 받는 동안에는 1호봉 봉급의 80%인 ${won(Math.round(stepPay("소방위", 1).pay * 0.8))}을 받습니다.` },
       { question: "소방경 승진은 시험과 근속승진 가운데 무엇이 빠른가요?", answer: "시험이나 심사가 빠릅니다. 소방위 1년 뒤부터 볼 수 있고, 근속승진은 8년을 채워야 합니다(2026년 기준). 어느 쪽이든 관리역량교육을 마쳐야 하고, 소방위로서 신임교육을 받은 사람은 마친 것으로 봅니다." },
     ],
   };
@@ -352,7 +354,7 @@ export function sobanggyeong(): RankContent {
         { text: "소방령으로 승진한 해에는 계속 호봉제로 받습니다. 연봉제는 이듬해부터이고, 1월 1일에 승진하면 바로 연봉제입니다.", source: payRule("제33조") },
       ],
       rows: [
-        { label: "소방경 근속승진", value: "소방위로 8년 이상, 한 해에 대상자의 50%까지", source: law(FIRE, "제15조") },
+        { label: "소방경 근속승진", value: "소방위로 8년 이상, 한 해에 대상자의 50%까지", source: [law(FIRE, "제15조"), law(PROMOTE, "제6조의2")] },
         { label: "소방령 승진", value: "소방경으로 2년 이상 재직하고 관리역량교육을 마친 뒤. 시험 몫은 40%", source: [law(PROMOTE, "제5조"), law(PROMOTE, "제6조"), law(PROMOTE, "제4조")] },
         { label: "정년", value: "60세. 소방령에서 강등된 소방경은 소방령의 14년 계급정년을 따름", source: law(FIRE, "제25조") },
       ],

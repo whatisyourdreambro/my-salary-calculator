@@ -5,12 +5,11 @@ import { MILITARY_YEAR as Y } from "@/lib/militaryNetPay";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
 import {
-  about, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netGap, netRange, overtimeRow, payGap, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
+  BUDGET_PASSED, JUNIOR_RAISE, about, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netGap, netRange, overtimeRow, payGap, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
 const MPA = "군인사법";
-const MPA_RULE = "군인사법 시행규칙";
 const MPA_DECREE = "군인사법 시행령";
 const OLD_RULE = link("군인사법 부칙(1993. 12. 31.) 제4조", "https://www.law.go.kr/법령/군인사법");
 const STEP_LAW = table("군인보수법", "2");
@@ -23,17 +22,19 @@ const hour = (name: Parameters<typeof overtimeHour>[0]) => ({ before: won(overti
 const HOUSING: FactRow = { label: "주택수당", value: "월 160,000원 (관사에 무료로 살면 없음)", source: allowanceTable("6의2") };
 
 export function sowi(): RankContent {
+  // 사관학교 졸업자는 의무복무가 10년이라 단기복무 장교에게 없는 정근수당 가산금(5년 미만 월 30,000원)을 받는다
+  const academy = stepPay("소위", 3, { longTerm: true });
   return {
     title: stepTitle("소위", 1),
-    description: `${Y}년 소위 1호봉은 봉급 ${payWon("소위", 1)}, 세후 ${net("소위", 1)}입니다. 사관학교를 졸업하면 3호봉(${net("소위", 3)})에서 시작합니다. 수당, 의무복무기간, 중위 진급을 정리했습니다.`,
+    description: `${Y}년 소위 1호봉은 봉급 ${payWon("소위", 1)}, 세후 ${net("소위", 1)}입니다. 사관학교를 졸업하면 3호봉(${about(academy.net)})에서 시작합니다. 수당, 의무복무기간, 중위 진급을 정리했습니다.`,
     lead: [
       `소위 1호봉은 ${Y}년 봉급 ${payWon("소위", 1)}에 세후 ${net("소위", 1)}입니다.`,
-      `사관학교 4년을 졸업하면 3호봉에서 시작해 봉급 ${payWon("소위", 3)}, 세후 ${net("소위", 3)}을 받습니다.`,
+      `사관학교 4년을 졸업하면 3호봉에서 시작합니다. 봉급은 ${payWon("소위", 3)}이고, 단기복무 장교에게 없는 정근수당 가산금까지 넣으면 세후 ${about(academy.net)}입니다.`,
     ],
-    cards: [card("1호봉 세후", "소위", 1), card("2호봉 세후", "소위", 2), card("3호봉 세후", "소위", 3)],
+    cards: [card("1호봉 세후", "소위", 1), card("2호봉 세후", "소위", 2), ["3호봉 세후", `${(academy.net / 10_000).toFixed(1)}만원`, "사관학교 졸업, 가산금 포함"]],
     tableNotes: [
       `소위 봉급표는 세 칸이 전부입니다.${evenStep("소위", 1, 3) ? ` 한 칸에 ${evenStep("소위", 1, 3)}씩 오릅니다.` : ""}`,
-      "의무복무기간이 3년 이하인 단기복무 장교는 매월 주는 정근수당 가산금을 받지 않아 표에서도 뺐습니다.",
+      "의무복무기간이 3년 이하인 단기복무 장교는 매월 주는 정근수당 가산금을 받지 않아 표에서도 뺐습니다. 사관학교 졸업자처럼 의무복무가 3년을 넘는 장교는 표보다 세전 30,000원이 많습니다.",
     ],
     extras: {
       title: "소위가 봉급 말고 받는 돈",
@@ -75,7 +76,8 @@ export function sowi(): RankContent {
     next: {
       intro: CONFIRMED
         ? `소위 1호봉은 2027년 봉급표에서 ${raised("소위", 1)} 오른 ${payWon("소위", 1)}입니다. 사관학교를 졸업한 3호봉은 ${payWon("소위", 3)}을 받습니다.`
-        : "2027년 예산에는 소위·중위와 하사·중사의 기본급 5.9% 인상이 반영됐습니다. 그런데 호봉마다 몇 %씩 오르는지는 나오지 않았습니다. 그래서 아래 예상에는 공무원 전체 인상률인 3.9%만 넣었습니다. 실제 금액은 이보다 높을 수 있습니다.",
+        : "2027년 예산에는 소위·중위와 하사·중사의 기본급 5.9% 인상이 반영됐습니다. 그런데 호봉마다 몇 %씩 오르는지는 2026년 12월 26일까지 나오지 않았습니다. 그래서 아래 예상에는 공무원 전체 인상률인 3.9%만 넣었습니다. 실제 금액은 이보다 높을 수 있습니다.",
+      sources: [JUNIOR_RAISE, BUDGET_PASSED],
       steps: [["소위", 1], ["소위", 2], ["소위", 3]],
       items: [
         {
@@ -143,7 +145,8 @@ export function jungwi(): RankContent {
     next: {
       intro: CONFIRMED
         ? `중위 봉급은 2027년 1호봉에서 ${raised("중위", 1)}, 마지막 7호봉에서 ${raised("중위", 7)} 올랐습니다.`
-        : "중위도 초급간부 인상(최대 5.9%)에 들어 있습니다. 2026년에는 1호봉이 6.6% 올랐지만 5호봉부터는 3.5%였습니다. 2027년에 어떻게 나뉠지 알 수 없어, 모든 호봉에 3.9%를 똑같이 넣은 예상만 싣습니다.",
+        : "중위도 초급간부 인상(최대 5.9%)에 들어 있습니다. 2026년에는 1호봉이 6.6% 올랐지만 5호봉부터는 3.5%였습니다. 2027년에 어떻게 나뉠지는 공고에 없어, 모든 호봉에 3.9%를 똑같이 넣은 예상만 싣습니다.",
+      sources: [JUNIOR_RAISE],
       steps: [["중위", 1], ["중위", 2], ["중위", 7]],
       items: [
         {
@@ -220,6 +223,7 @@ export function daewi(): RankContent {
       intro: CONFIRMED
         ? `대위 1호봉은 ${raised("대위", 1)} 올라 2027년 ${payWon("대위", 1)}이 됐고, 12호봉은 ${payWon("대위", 12)}입니다.`
         : "대위는 5.9% 인상 대상인 초급간부(소위·중위, 하사·중사)에 들어 있지 않습니다. 2026년에도 모든 호봉이 똑같이 3.5% 올랐습니다. 2027년 예산의 3.9%를 넣은 예상은 다음과 같습니다.",
+      sources: [JUNIOR_RAISE],
       steps: [["대위", 1], ["대위", 3], ["대위", 7], ["대위", 12]],
       items: [
         {
@@ -318,7 +322,7 @@ export function jungryeong(): RankContent {
     extras: {
       title: "중령까지만 받는 주택수당",
       facts: [
-        { text: "군인 주택수당은 하사부터 중령까지만 받습니다. 월 160,000원이고 정부 관사에 무료로 살면 나오지 않습니다(2026년). 표의 세후에는 넣지 않았습니다.", source: allowance("제11조의2") },
+        { text: "군인 주택수당은 하사부터 중령까지만 받습니다. 월 160,000원이고 정부 관사에 무료로 살면 나오지 않습니다(2026년). 표의 세후에는 넣지 않았습니다.", source: [allowance("제11조의2"), allowanceTable("6의2")] },
         { text: "전용 승용차를 제공받는 중령은 직급보조비에서 140,000원을 빼고 받습니다(2026년).", source: allowanceTable("15") },
         { text: "시간외근무수당은 없고, 관리업무수당은 공개된 비율이 없어 계산에서 뺐습니다.", source: [OVERTIME_SCOPE, allowanceTable("13")] },
       ],

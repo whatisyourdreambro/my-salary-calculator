@@ -29,8 +29,9 @@ const GRADES: Readonly<Record<string, { grade: JobGrade; text: () => string[]; n
     grade: "5급",
     text: () => {
       const limit = annualLimit("5급");
+      const first = stepPay("5급", 1).salary!;
       return [
-        `봉급표 1호봉으로 정한 5급의 ${yearOfRank("5급")}년 연봉은 ${won(stepPay("5급", 1).salary!)}이고, 열두 달로 나눈 세후 월급은 ${net("5급", 1)}입니다.`,
+        `봉급표 1호봉으로 정한 5급의 ${yearOfRank("5급")}년 연봉은 ${first === limit.min ? "하한액인 " : ""}${won(first)}이고, 열두 달로 나눈 세후 월급은 ${net("5급", 1)}입니다.`,
         `표의 봉급은 연봉을 처음 정할 때 쓰는 기준입니다. 이미 5급인 사람의 연봉은 해마다 인상률과 성과연봉에 따라 달라지고, 하한 ${won(limit.min)}과 상한 ${won(limit.max)} 사이입니다(${limit.year}년).`,
       ];
     },

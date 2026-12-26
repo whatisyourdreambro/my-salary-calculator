@@ -3,7 +3,7 @@ import { MILITARY_PAY_FULL } from "@/lib/militaryPayFull";
 import { ENLISTED_PAY, MILITARY_YEAR as Y } from "@/lib/militaryNetPay";
 import { allowancesConfirmed, overtimeHour, stepPay, tablePay } from "@/lib/rankPay";
 import {
-  about, afterTop, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netRange, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
+  BUDGET_PASSED, JUNIOR_RAISE, about, afterTop, allowance, allowanceTable, bonusRows, card, evenStep, isConfirmed, law, link, net, netRange, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -52,7 +52,7 @@ export function enlisted(): RankContent {
       ],
       rows: [
         { label: "적금 550,000원을 넣고 남는 돈", value: `병장 ${won(top - 550_000)}, 상병 ${won(third - 550_000)}, 일병 ${won(second - 550_000)}, 이병 ${won(first - 550_000)}`, source: payTable("13"), year: Y },
-        { label: "특수지근무수당", value: "비무장지대·서해 5개 섬·울릉도·독도 월 25,000원, 비무장지대와 접한 초소·해안초소·고지대 월 20,000원. 서해 5개 섬은 40,000원을 더함", source: allowanceTable("7") },
+        { label: "특수지근무수당", value: "비무장지대·서해 5개 섬·울릉도·독도 월 25,000원, 비무장지대와 접한 초소·해안초소·고지대 월 20,000원. 가산금은 서해 5개 섬 40,000원, 비무장지대 20,000원, 비무장지대와 접한 초소·해안초소 10,000원", source: allowanceTable("7") },
         { label: "함정근무수당", value: "전투함 월 32,700원", source: NCO_BONUS },
       ],
     },
@@ -77,8 +77,8 @@ export function enlisted(): RankContent {
     gap: {
       title: "하사가 되면 얼마나 늘어나나요?",
       text: [
-        `병장이 하사로 임관하면 봉급이 ${won(tablePay("하사", 1) - top)} 늘어납니다. 하사부터는 수당이 붙는 대신 기여금과 세금을 떼며, 세후로는 ${about(stepPay("하사", 1).net - top)} 많아집니다.`,
-        "병으로 복무한 기간은 하사 호봉에 모두 들어갑니다. 18개월을 복무했다면 2호봉에서 시작합니다.",
+        "병으로 복무한 기간은 하사 호봉에 모두 들어갑니다. 18개월에서 21개월을 복무하고 하사가 되면 2호봉에서 시작합니다.",
+        `하사 2호봉 봉급은 병장보다 ${won(tablePay("하사", 2) - top)} 많습니다. 하사부터는 수당이 붙는 대신 기여금과 세금을 떼며, 세후로는 ${about(stepPay("하사", 2).net - top)} 많아집니다.`,
       ],
       compare: { label: "간부의 첫 호봉", columns: [["하사", 1], ["하사", 2], ["소위", 1]] },
     },
@@ -87,7 +87,7 @@ export function enlisted(): RankContent {
         ? same
           ? "2027년 병 봉급은 2026년과 같습니다."
           : `2027년 병장 봉급은 ${won(top)}으로 2026년 ${won(before.병장)}보다 ${won(top - before.병장)} 많습니다. 이병은 ${won(before.이등병)}에서 ${won(first)}이 됐습니다.`
-        : "2027년 병 봉급은 정해지지 않았습니다. 2026년 12월 22일 공고된 개정안에는 봉급표를 바꾼다는 문장만 있고 병 계급별 금액이 없습니다. 2026년에는 2025년 금액 그대로였기 때문에 여기서는 예상 금액을 적지 않습니다.",
+        : "2027년 병 봉급은 2026년 12월 26일 현재 정해지지 않았습니다. 2026년 12월 22일 공고된 개정안에는 봉급표를 바꾼다는 문장만 있고 병 계급별 금액이 없습니다. 2026년에는 2025년 금액 그대로였기 때문에 여기서는 예상 금액을 적지 않습니다.",
       steps: [],
       items: [
         {
@@ -126,7 +126,7 @@ export function hasa(): RankContent {
         overtimeRow("하사", "10호봉 봉급에 근속가봉 5번을 더해 계산"),
         ...bonusRows("하사", 3, "3호봉, 근무 2년"),
         HOUSING,
-        { label: "부사관 장려수당", value: "월 150,000원, 전방은 월 200,000원 (3년을 넘긴 사람)", source: NCO_BONUS },
+        { label: "부사관 장려수당", value: "월 150,000원, 전방은 월 200,000원 (장교나 부사관으로 3년을 넘긴 사람)", source: NCO_BONUS },
         { label: "함정근무수당", value: "잠수함 월 600,000원, 전투함 월 169,100원", source: NCO_BONUS },
         { label: "위험근무수당", value: "특수전 임무 월 223,400원, 낙하산 강하 임무 월 90,000원", source: table(SPECIAL, "1") },
         performanceRow(2_021_500),
@@ -160,6 +160,7 @@ export function hasa(): RankContent {
       intro: CONFIRMED
         ? `하사 1호봉 봉급은 2026년보다 ${raised("하사", 1)} 많은 ${payWon("하사", 1)}으로 정해졌습니다. 10호봉은 ${raised("하사", 10)} 올랐습니다.`
         : "표의 예상은 공무원 전체 인상률 3.9%만 넣은 값입니다. 하사는 이보다 더 오를 수 있습니다. 국방부가 하사·중사와 소위·중위의 기본급을 5.9% 올리는 예산을 잡았기 때문입니다. 호봉마다 얼마인지는 봉급표가 공포되어야 나옵니다.",
+      sources: [JUNIOR_RAISE],
       steps: [["하사", 1], ["하사", 3], ["하사", 5], ["하사", 10]],
       items: [
         {
@@ -186,7 +187,7 @@ export function jungsa(): RankContent {
     lead: [
       `중사 월급은 ${Y}년 1호봉 봉급 ${payWon("중사", 1)}, 세후 ${net("중사", 1)}에서 시작합니다.`,
       `하사 5년을 채워 근속진급하면 4호봉이 되고, 봉급은 ${payWon("중사", 4)}, 세후는 ${net("중사", 4)}입니다.`,
-      "복무 3년을 넘기면 여기에 장려수당 월 150,000원이 더 붙습니다(2026년).",
+      "부사관 복무 3년을 넘기면 여기에 장려수당 월 150,000원이 더 붙습니다(2026년).",
     ],
     cards: [card("1호봉 세후", "중사", 1), card("11호봉 세후", "중사", 11), card("22호봉 세후", "중사", 22)],
     tableNotes: [
@@ -235,6 +236,7 @@ export function jungsa(): RankContent {
       intro: CONFIRMED
         ? `2027년 봉급표에서 중사는 1호봉이 ${raised("중사", 1)}, 22호봉이 ${raised("중사", 22)} 올랐습니다.`
         : "예산에는 중사 기본급을 최대 5.9% 올리는 돈이 들어 있습니다. 다만 2026년에도 가장 많이 오른 것은 1호봉이었고 7호봉부터는 공통 인상률과 같은 3.5%였습니다. 아래는 공통 인상률 3.9%만 넣은 예상입니다.",
+      sources: [JUNIOR_RAISE, BUDGET_PASSED],
       steps: [["중사", 1], ["중사", 4], ["중사", 10], ["중사", 22]],
       items: [
         {
@@ -311,6 +313,7 @@ export function sangsa(): RankContent {
       intro: CONFIRMED
         ? `상사의 2027년 봉급은 1호봉 ${payWon("상사", 1)}, 19호봉 ${payWon("상사", 19)}입니다.`
         : "상사는 초급간부 추가 인상(최대 5.9%)의 대상이 아닙니다. 예산에 잡힌 공통 인상률 3.9%를 2026년 봉급에 넣으면 아래와 같습니다. 공포된 봉급표가 아니라 예상입니다.",
+      sources: [JUNIOR_RAISE],
       steps: [["상사", 3], ["상사", 10], ["상사", 19]],
       items: [
         {
@@ -377,6 +380,7 @@ export function wonsa(): RankContent {
       intro: CONFIRMED
         ? `2027년 원사 봉급은 1호봉 ${payWon("원사", 1)}에서 15호봉 ${payWon("원사", 15)}까지입니다.`
         : "공무원 보수를 3.9% 올리는 예산이 2026년 12월 2일 국회를 통과했습니다. 이 비율을 원사 봉급에 똑같이 넣은 예상입니다. 확정 금액은 공포된 봉급표에서 나옵니다.",
+      sources: [BUDGET_PASSED],
       steps: [["원사", 2], ["원사", 8], ["원사", 15]],
       items: [
         {

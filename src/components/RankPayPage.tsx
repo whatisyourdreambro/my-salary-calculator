@@ -29,7 +29,8 @@ const card = "mt-8 rounded-2xl border border-border bg-card p-5 sm:p-7";
 const heading = "break-keep text-xl font-bold sm:text-2xl";
 const note = "mt-3 break-keep text-sm leading-7 text-muted-foreground";
 const table = "ms-tight-table mt-4 w-full text-sm [&_tbody_th]:bg-transparent";
-const numbers = `${table} tabular-nums [&_td]:text-right [&_thead_th:not(:first-child)]:text-right`;
+/** 숫자 표 — 360px 보다 좁은 휴대폰에서는 칸 여백과 글자를 줄여 카드 밖으로 나가지 않게 한다 */
+const numbers = `${table} tabular-nums [&_td]:text-right [&_thead_th:not(:first-child)]:text-right max-[359px]:[&_:is(td,th)]:!px-0.5 max-[359px]:[&_:is(td,th)]:!text-xs`;
 const won = (n: number) => n.toLocaleString("ko-KR");
 const man = (n: number) => (n / 10_000).toFixed(1);
 
@@ -164,14 +165,14 @@ function NextTable({ steps, confirmed }: { steps: RankContent["next"]["steps"]; 
       <caption className="sr-only">{confirmed ? `2026년과 2027년 ${word} 비교` : `2027년 ${word} 예상`}</caption>
       <thead>
         <tr>
-          <th scope="col">호봉</th><th scope="col">2026년 {word}</th><th scope="col">2027년 {confirmed ? word : "예상"}</th><th scope="col">{confirmed ? "세후 차이" : "예상 세후"}</th>
+          <th scope="col">호봉</th><th scope="col">2026년 {word}</th><th scope="col">2027년 {confirmed ? word : "예상"}</th><th scope="col">{confirmed ? "세후 차이" : "예상 세후"}(만원)</th>
         </tr>
       </thead>
       <tbody>
         {rows.map((row) => (
           <tr key={row.label}>
             <th scope="row">{row.label}</th><td>{won(row.before)}</td><td className="font-bold">{won(row.after)}</td>
-            <td>{confirmed ? `${row.netAfter >= row.netBefore ? "+" : "−"}${man(Math.abs(row.netAfter - row.netBefore))}만원` : `${man(row.netAfter)}만원`}</td>
+            <td>{confirmed ? `${row.netAfter >= row.netBefore ? "+" : "−"}${man(Math.abs(row.netAfter - row.netBefore))}` : man(row.netAfter)}</td>
           </tr>
         ))}
       </tbody>
@@ -306,6 +307,7 @@ export async function RankPayPage({ family, params }: RankPageProps & { family: 
             </ul>
           )}
           <Sources facts={notices.map((item) => ({ source: item }))} label={noticeLabel} />
+          {!confirmed && next.sources && <Sources facts={[{ source: next.sources }]} label="인상률을 알린 발표와 보도:" />}
         </section>
 
         <section aria-labelledby="faq-heading" className="mt-8">
@@ -318,7 +320,8 @@ export async function RankPayPage({ family, params }: RankPageProps & { family: 
         <section aria-labelledby="source-heading" className="mt-8 break-keep text-sm leading-7 text-muted-foreground">
           <h2 id="source-heading" className="text-base font-bold text-foreground">자료의 출처</h2>
           <p className="mt-2">
-            봉급은 공무원보수규정 별표 {PAY_TABLE_NO[family]}의 {year}년 표이고, {entry.ranks.length > 0 ? "승진·정년·수당은" : "진급과 수당은"} 2026년 12월 26일에 시행 중인 법령을 국가법령정보센터에서 확인했습니다.
+            봉급은 공무원보수규정 별표 {PAY_TABLE_NO[family]}의 {year}년 표이고, {entry.ranks.length > 0 ? "승진과 정년, 수당은" : "진급과 수당은"} 2026년 12월 26일에 시행 중인 법령을 국가법령정보센터에서 확인했습니다.
+            {decree && " 2027년에 바뀐 수당은 공포된 개정 규정을 따랐습니다."}
             {entry.ranks.length > 0 && " 세후는 이 사이트가 셈한 값입니다. 명세서의 기여금은 지난해 소득으로 정한 기준소득월액에 매기고, 부양가족과 초과근무 시간도 사람마다 달라 실제 입금액과 차이가 납니다."}
           </p>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">

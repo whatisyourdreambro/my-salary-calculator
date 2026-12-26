@@ -5,7 +5,7 @@ import { formatManwonKorean } from "@/lib/manwonFormat";
 import { allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
 import { PROMOTION_RAISE_2026, annualGradePay, performancePay, promotedSalary } from "@/lib/annualGradePay";
 import {
-  about, aboutRange, allowance, allowanceTable, annualLimit, annualTitle, bonusRows, card, isConfirmed, law, link, net, netGap, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, table, won,
+  BUDGET_PASSED, LOW_GRADE_RAISE, POSITION_TABLE, about, aboutRange, allowance, allowanceTable, annualLimit, annualTitle, bonusRows, card, isConfirmed, law, link, net, netGap, overtimeRow, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -69,7 +69,8 @@ export function grade8(): RankContent {
     next: {
       intro: CONFIRMED
         ? `8급 1호봉 봉급은 ${raised("8급", 1)} 오른 ${payWon("8급", 1)}이고, 9급에서 올라온 5호봉은 ${raised("8급", 5)} 올랐습니다(2027년).`
-        : "2027년 예산안 보도에 따르면 7~9급 저연차에게는 공통 인상률 3.9%에 추가 인상률이 더 붙습니다. 추가분이 몇 %인지 나오지 않아 여기서는 3.9%만 넣었습니다. 낮은 호봉은 예상보다 더 오를 수 있습니다.",
+        : "2027년 예산안 보도에 따르면 7~9급 저연차에게는 공통 인상률 3.9%에 추가 인상률이 더 붙습니다. 추가분이 몇 %인지 2026년 12월 26일까지 나오지 않아 여기서는 3.9%만 넣었습니다. 낮은 호봉은 예상보다 더 오를 수 있습니다.",
+      sources: [LOW_GRADE_RAISE],
       steps: [["8급", 1], ["8급", 5], ["8급", 12]],
       items: [
         {
@@ -121,7 +122,7 @@ export function grade6(): RankContent {
         { text: "5급으로 승진해도 그해에는 호봉제가 이어지고 연봉제는 다음 해에 시작합니다. 새해 첫날 승진한 사람만 바로 연봉제가 됩니다.", source: payRule("제33조") },
       ],
       rows: [
-        { label: "6급이 되려면", value: "승진 심사는 7급 1년 이상, 근속승진은 11년 이상", source: [law(HIRE, "제31조"), law(HIRE, "제35조의5")] },
+        { label: "6급이 되려면", value: "승진 심사는 7급 1년 이상, 근속승진은 11년 이상이고 한 해에 대상자의 50%까지", source: [law(HIRE, "제31조"), law(HIRE, "제35조의5")] },
         { label: "5급 승진", value: "6급으로 2년 이상 재직한 뒤 승진시험이나 심사", source: [law(HIRE, "제31조"), law(HIRE, "제34조")] },
         { label: "정년", value: "60세", source: law(STATE, "제74조") },
       ],
@@ -138,6 +139,7 @@ export function grade6(): RankContent {
       intro: CONFIRMED
         ? `6급 10호봉의 2027년 봉급은 ${payWon("6급", 10)}으로, 오른 금액은 ${raised("6급", 10)}입니다.`
         : "국회를 통과한 2027년 예산의 총보수 인상률은 3.9%입니다. 6급 봉급표에 이 비율을 넣은 예상입니다. 보도에 나온 추가 인상은 7~9급 저연차가 대상이라 6급에는 넣지 않았습니다.",
+      sources: [BUDGET_PASSED, LOW_GRADE_RAISE],
       steps: [["6급", 1], ["6급", 10], ["6급", 21], ["6급", 32]],
       items: [
         {
@@ -183,7 +185,9 @@ export function grade4(): RankContent {
       : [10, 19, 28].map((step) => card(`${step}호봉 세후`, "4급", step, `연봉 ${won(stepPay("4급", step).salary!)}`)),
     tableNotes: [
       "4급은 5급에서 승진해 오는 자리라 실제 연봉은 승진 전 기본연봉에서 이어집니다. 이 표는 봉급표로 연봉을 새로 정할 때의 금액입니다.",
-      ...(limit.year === Y ? [`계산한 금액이 하한액 ${won(limit.min)}보다 적은 낮은 호봉은 하한액이 연봉이 됩니다.`] : []),
+      limit.year === Y
+        ? `계산한 금액이 하한액 ${won(limit.min)}보다 적은 낮은 호봉은 하한액이 연봉이 됩니다.`
+        : `계산한 금액이 2026년 하한액 ${won(limit.min)}보다 적은 낮은 호봉에는 그 하한액을 적었습니다. ${Y}년 하한액은 더 오를 수 있습니다.`,
     ],
     extras: {
       title: "시간외수당 대신 받는 돈",
@@ -195,7 +199,7 @@ export function grade4(): RankContent {
       rows: [
         { label: "연봉 한계액", value: `하한 ${won(limit.min)}, 상한 ${won(limit.max)}. 4·5급 복수직 4급의 하한은 57,125,000원(2026년)`, source: payTable("33"), year: limit.year },
         { label: "성과연봉", value: `S등급 ${won(performancePay("4급", 0.08))}, A등급 ${won(performancePay("4급", 0.06))}, B등급 ${won(performancePay("4급", 0.04))} (과장급이 아닌 복수직 4급은 기준액이 더 낮음)`, source: payTable("34의2"), year: 2026 },
-        positionRow("4급", "지방의 4급 부단체장은 450,000원"),
+        { ...positionRow("4급", "지방의 4급 부단체장은 450,000원"), source: [POSITION_TABLE, table("지방공무원 수당 등에 관한 규정", "14")] },
         acting(184_400, "4급 7년 이상, 3급 대우"),
       ],
     },

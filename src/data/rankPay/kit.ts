@@ -30,6 +30,11 @@ export const link = (label: string, href: string): Source => ({ label, href });
 export const PAY_NOTICE = link("인사혁신처 공고 제2026-670호(공무원보수규정 개정안)", PAY_DRAFT_NOTICE_URL);
 export const ALLOWANCE_NOTICE = link("인사혁신처 공고 제2026-671호(수당규정 개정안)", ALLOWANCE_DRAFT_NOTICE_URL);
 
+/** 2027년 예산과 추가 인상 — 공포되기 전의 글(next.intro)에만 쓰는 발표와 보도. 2026-12-26 에 열어 확인했다 */
+export const JUNIOR_RAISE = link("정책브리핑 2027년 국방예산안(초급간부 기본급 5.9%)", "https://www.korea.kr/news/policyNewsView.do?newsId=148971153");
+export const BUDGET_PASSED = link("시대 2026년 12월 3일 보도(2027년 예산 국회 통과)", "https://www.sidae.com/article/2026120222091230857");
+export const LOW_GRADE_RAISE = link("한국경제 2026년 9월 1일 보도(7~9급 저연차 추가 인상)", "https://www.hankyung.com/article/202609017426v");
+
 const ALLOWANCE_LAW = "공무원수당 등에 관한 규정";
 export const POSITION_TABLE = table(ALLOWANCE_LAW, "15");
 export const OVERTIME_GUIDE = rule("공무원보수 등의 업무지침", "제7장 별표 2");
@@ -74,7 +79,8 @@ export interface RankContent {
   extras: { title: string; facts: readonly Fact[]; rows: readonly FactRow[] };
   career: { title: string; facts: readonly Fact[]; rows: readonly FactRow[] };
   gap: { title: string; text: readonly string[]; compare: Compare };
-  next: { intro: string; steps: readonly (readonly [SteppedRank, number])[]; items: readonly NextItem[] };
+  /** sources 는 공포되기 전의 intro 에 쓴 발표와 보도 — 봉급표가 공포되면 보이지 않는다 */
+  next: { intro: string; sources?: readonly Source[]; steps: readonly (readonly [SteppedRank, number])[]; items: readonly NextItem[] };
   faq: readonly { question: string; answer: string }[];
 }
 
@@ -141,7 +147,7 @@ export const positionRow = (name: SteppedRank, note = ""): FactRow => ({
 export const fieldRow = (label: string, name: SteppedRank, step: number, note: string): FactRow => ({
   label,
   value: `${step}호봉 ${about(stepPay(name, step, { field: true, hours: 40 }).net)} (${note})`,
-  source: [allowanceTable("9"), OVERTIME_GUIDE],
+  source: [allowanceTable("8"), allowanceTable("9"), OVERTIME_GUIDE],
   year: yearOfRank(name),
 });
 /** 연봉 한계액 — 화면의 해의 표가 자료에 없으면 2026년 값과 그 해를 준다 */

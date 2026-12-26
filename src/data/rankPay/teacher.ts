@@ -34,7 +34,7 @@ export function principal(): RankContent {
       title: "교장과 교감, 수당이 어떻게 다른가요?",
       facts: [
         { text: "교장은 월 봉급의 7.8%를 관리업무수당으로 받고 시간외근무수당은 받지 않습니다. 교감은 그 반대입니다.", source: allowance("제17조의2") },
-        { text: "교육경력 30년에 55세가 넘으면 받는 월 50,000원의 가산금은 교사와 수석교사만 대상이고 교감과 교장은 받지 않습니다(2026년).", source: allowanceTable("11") },
+        { text: "교육경력 30년 이상이고 55세 이상이면 받는 월 50,000원의 가산금은 교사와 수석교사만 대상이고 교감과 교장은 받지 않습니다(2026년).", source: allowanceTable("11") },
       ],
       rows: [
         { label: "직급보조비", value: "교장 월 450,000원, 교감 월 300,000원", source: allowanceTable("15") },

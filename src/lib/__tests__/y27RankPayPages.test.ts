@@ -289,6 +289,35 @@ describe("2027년 봉급표의 상태", () => {
     for (const shot of drafts) expect(shot.text, shot.path).toContain("봉급표는 공포된 규정, 수당은 2026년 12월 22일 공고된 개정안");
   });
 
+  it("추가 인상과 예산 통과를 말하는 글에는 발표나 보도를 달고, 공포된 뒤에는 그 줄이 사라진다", () => {
+    const label = "인상률을 알린 발표와 보도:";
+    let cited = 0;
+    for (const shot of of("예상")) {
+      const { intro, sources = [] } = shot.content.next;
+      if (/5\.9%|추가 인상|국회를 통과/.test(intro)) expect(sources.length, `${shot.path} ${intro}`).toBeGreaterThan(0);
+      expect(shot.text.includes(label), shot.path).toBe(sources.length > 0);
+      for (const { href } of sources) expect(shot.body, shot.path).toContain(`href="${href}"`);
+      cited += sources.length;
+    }
+    expect(cited).toBeGreaterThan(10);
+    for (const shot of of("모두 공포")) expect(shot.text, shot.path).not.toContain(label);
+  });
+
+  it("아직 정해지거나 나오지 않았다는 말에는 확인한 날이 있다 — 국무회의에서 의결되어도 틀린 문장이 되지 않는다", () => {
+    for (const { path, content } of of("예상"))
+      for (const sentence of content.next.intro.split(/(?<=\.)\s+/))
+        if (/나오지 않|정해지지 않|발표가 없|찾지 못/.test(sentence)) expect(sentence, path).toMatch(/2026년 12월 2\d일/);
+  });
+
+  it("2027년 연봉 한계액을 넣기 전에도 낮은 호봉이 2026년 하한액보다 적지 않고, 그렇게 적었다고 밝힌다", () => {
+    for (const [path, low] of [["/police-pay/chonggyeong", 63_274_000], ["/civil-servant-pay/grade-4", 60_991_000]] as const) {
+      const shot = of("모두 공포").find((item) => item.path === path)!;
+      expect(shot.text, path).toContain(`2026년 하한액 ${low.toLocaleString("ko-KR")}원`);
+      const first = /data-rank-steps="[^"]+"[\s\S]*?<tr><th scope="row">1<\/th>([\s\S]*?)<\/tr>/.exec(shot.body)![1];
+      expect(first, path).toContain(`>${Math.round(low / 10_000).toLocaleString("ko-KR")}</td>`);
+    }
+  });
+
   it("군인 봉급표가 늦으면 군인 쪽만 2026년에 남는다", () => {
     for (const shot of of("봉급표 공포, 별표 13 은 아직")) expect(shot.year, shot.path).toBe(shot.family === "military" ? 2026 : 2027);
   });
@@ -376,7 +405,10 @@ describe("있는 쪽에 더한 것", () => {
       const column = family === "military" ? html.slice(0, html.indexOf("<aside")) : html;
       const at = column.indexOf('data-msy-module="rank-pay-links"');
       expect(at, family).toBeGreaterThan(column.lastIndexOf("data-test-ad="));
-      for (const nav of ranksOf(family)) expect(column.slice(at), rankPath(nav)).toContain(`href="${rankPath(nav)}"`);
+      const table = column.slice(at, column.indexOf("</section>", at));
+      for (const nav of ranksOf(family)) expect(table, rankPath(nav)).toContain(`href="${rankPath(nav)}"`);
+      // 자기 자신으로 가는 링크는 없다
+      expect(table, family).not.toContain(`href="${RANK_FAMILIES[family].hub.path}"`);
     }
   }, 60_000);
 

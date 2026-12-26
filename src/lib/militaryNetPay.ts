@@ -5,7 +5,7 @@
 // 군인만 다른 것:
 //   - 기여금 7%, 상한은 공무원 평균 기준소득월액의 180% (군인연금법 제42조)
 //   - 직급보조비 별표 15 의 군인 칸, 정근수당 가산금 별표 2 제2호의 군인 칸(5년 이상 7년 미만 40,000원). 의무복무가 3년 이하인
-//     군인은 가산금이 없다(별표 2 비고 나). 소위와 중위는 단기복무 장교로 본다
+//     군인은 가산금이 없다(별표 2 비고 나). 소위와 중위는 단기복무 장교로 본다. 의무복무가 10년인 사관학교 졸업자는 longTerm 으로 셈한다
 //   - 시간외 단가의 기준호봉 별표 12. 소위와 하사는 기준호봉이 마지막 호봉이라 근속가봉(보수규정 제30조의2 제3항) 3회·5회를 더해야
 //     업무지침(예규 제226호) 별표 2 의 단가 11,198원·10,883원과 같아진다
 //   - 소령부터는 시간외근무수당이 없다(업무지침 제7장 별표 1). 대신 받는 관리업무수당은 국방부장관이 정하고 비율이 공개돼 있지 않아
@@ -69,8 +69,8 @@ export const officerPosition = (rank: OfficerRank | SeniorRank, rules: CivilAllo
   rank === "하사" ? rules.sergeantPosition : POSITION[rank];
 
 /** 정근수당 가산금 월액 */
-function officerAddon(rank: OfficerRank | SeniorRank, years: number): number {
-  if (SHORT_SERVICE.includes(rank)) return 0;
+function officerAddon(rank: OfficerRank | SeniorRank, years: number, longTerm = false): number {
+  if (!longTerm && SHORT_SERVICE.includes(rank)) return 0;
   const base = ADDON.find(([under]) => years < under)![1];
   return base + (years >= 25 ? 30_000 : years >= 20 ? 10_000 : 0);
 }
@@ -89,6 +89,8 @@ export interface OfficerPayCase {
   years: number;
   /** 한 달 시간외근무 시간 */
   hours?: number;
+  /** 의무복무기간이 3년을 넘는 장교 — 소위와 중위도 정근수당 가산금을 받는다 */
+  longTerm?: boolean;
 }
 
 export interface OfficerPay {
@@ -118,7 +120,7 @@ export function officerPay(
   const month = options.month ?? "regular";
   const pay = options.pay ?? militaryPayOf(c.rank, c.hobong, year);
   const overtime = hasOvertime(c.rank) ? officerUnitPrices(c.rank, year, rules).hour * (c.hours ?? 0) : 0;
-  const taxable = pay + officerPosition(c.rank, rules) + officerAddon(c.rank, c.years) + overtime;
+  const taxable = pay + officerPosition(c.rank, rules) + officerAddon(c.rank, c.years, c.longTerm) + overtime;
   const holidayBonusEach = Math.floor(Math.round(pay * CIVIL_HOLIDAY_BONUS_RATE_2026 * 100) / 100);
   const jeonggeunEach = Math.floor((pay * jeonggeunPct(c.years)) / 100);
   const bonuses = (holidayBonusEach + jeonggeunEach) * 2;

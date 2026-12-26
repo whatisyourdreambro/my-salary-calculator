@@ -36,7 +36,7 @@ const hasManagement = (grade: AnnualGrade) => grade === "4급" || grade === "총
 const isPolice = (grade: AnnualGrade) => grade === "경정" || grade === "총경";
 
 /**
- * 연봉한계액(별표 33, 원) — [하한, 상한]. 2027년 표가 공포되면 2027 칸을 더한다. 칸이 없는 해에는 하한액을 적용하지 않는다.
+ * 연봉한계액(별표 33, 원) — [하한, 상한]. 2027년 표가 공포되면 2027 칸을 더한다. 칸이 없으면 2026년 하한액을 쓰고, 쪽의 글도 그렇게 적는다.
  * 4·5급 복수직 자리의 4급은 하한이 57,125,000원이다(비고 4).
  */
 export const ANNUAL_LIMITS: Readonly<Partial<Record<PayYear, Readonly<Record<AnnualGrade, readonly [number, number]>>>>> = {
@@ -75,7 +75,7 @@ const ceil1000 = (n: number) => Math.ceil(n / 1000) * 1000;
 /** 그 호봉에서 처음 정해지는 연봉. raise 는 봉급에 미리 더하는 승급액 */
 export function startingSalary(grade: AnnualGrade, step: number, year: PayYear, raise = 0, years = countedYears(step)): number {
   const salary = ceil1000(yearlyPay(grade, annualGradeTablePay(grade, step, year) + raise, years));
-  return Math.max(salary, ANNUAL_LIMITS[year]?.[grade][0] ?? 0);
+  return Math.max(salary, (ANNUAL_LIMITS[year] ?? ANNUAL_LIMITS[2026]!)[grade][0]);
 }
 
 /** 시간외근무수당 1시간 단가 — 4급·총경은 0 */

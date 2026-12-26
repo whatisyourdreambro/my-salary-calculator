@@ -17,7 +17,6 @@ import {
   civilHobongOptions,
   civilPayOf,
   computeCivilNetPay,
-  floor10,
   overtimePricesOf,
   type CivilNetPayResult,
 } from "./civilServantNetPay";
@@ -122,8 +121,9 @@ export const SCHOOL_HEAD = {
 /** 교감 시간외근무 1시간 — 25호봉 봉급으로 셈한다(수당규정 별표 12) */
 export const viceOvertime = (year: PayYear, rules: CivilAllowanceRules = rulesOf(year)): number =>
   overtimePricesOf(civilPayOf("teacher", 0, 25, year) * rules.overtimeRateBase).hour;
-/** 교장 관리업무수당 월액 — 10원 미만은 버린다 */
-export const principalManagement = (step: number, year: PayYear): number => floor10(civilPayOf("teacher", 0, step, year) * SCHOOL_HEAD.교장.managementRate);
+/** 교장 관리업무수당 월액 — 10원 미만은 버린다. 원으로 반올림한 뒤 버리면 36호봉(444,529.8원)이 10원 많아지므로 정수로 셈한다 */
+export const principalManagement = (step: number, year: PayYear): number =>
+  Math.floor(Math.round(civilPayOf("teacher", 0, step, year) * SCHOOL_HEAD.교장.managementRate * 1000) / 10_000) * 10;
 
 export interface PayOptions {
   year?: PayYear;
@@ -132,6 +132,8 @@ export interface PayOptions {
   hours?: number;
   month?: "regular" | "january" | "february";
   years?: number;
+  /** 의무복무기간이 3년을 넘는 장교(사관학교 졸업자) — 소위·중위의 정근수당 가산금을 넣는다 */
+  longTerm?: boolean;
 }
 
 const fromCivil = (step: number, years: number, r: CivilNetPayResult): StepPay => ({
@@ -154,7 +156,7 @@ export function stepPay(name: SteppedRank, step: number, options: PayOptions = {
   const month = options.month ?? "regular";
   if (isMilitary(name)) {
     // 2027년 예상은 시행 중인 수당 값(2026년)으로, 공포된 뒤에는 그해의 값으로 셈한다
-    const r = officerPay({ rank: name, hobong: step, years, hours }, { year, rules: rulesOf(year), month });
+    const r = officerPay({ rank: name, hobong: step, years, hours, longTerm: options.longTerm }, { year, rules: rulesOf(year), month });
     return { step, years, pay: r.pay, gross: r.gross, net: r.net, contribution: r.contribution, health: r.health, tax: r.tax, annual: r.annualGross };
   }
   if (isAnnualGrade(name)) {

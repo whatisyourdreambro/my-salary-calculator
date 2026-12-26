@@ -74,6 +74,8 @@ describe("군인의 호봉과 복무기간 (군인보수법 별표 2)", () => {
     // [계급, 복무 연수, 호봉] — 군인사법 제26조의 최저 기간
     for (const [name, years, step] of [["중사", 2, 1], ["상사", 7, 3], ["원사", 14, 2], ["중위", 1, 1], ["대위", 3, 1], ["소령", 11, 6], ["중령", 17, 9], ["대령", 22, 11], ["준장", 26, 9], ["소장", 28, 9]] as const)
       expect(stepAtService(name, years), name).toBe(step);
+    // 링크 표(RankPayLinks)의 '상사·원사와 소령 이상은 1호봉보다 높은 호봉에서 시작한다'
+    for (const [name, years] of [["상사", 7], ["원사", 14], ["소령", 11], ["중령", 17], ["대령", 22], ["준장", 26], ["소장", 28]] as const) expect(stepAtService(name, years), name).toBeGreaterThan(1);
   });
 });
 
@@ -94,6 +96,9 @@ describe("연봉제 (업무지침 제4장)", () => {
     expect([0.08, 0.06, 0.04].map((rate) => performancePay("4급", rate))).toEqual([9_732_000, 7_299_000, 4_866_000]);
     expect([startingSalary("5급", 1, 2026), startingSalary("4급", 1, 2026), startingSalary("총경", 1, 2026)]).toEqual([42_099_000, 60_991_000, 63_274_000]);
     expect(startingSalary("경정", 1, 2026)).toBeGreaterThan(43_492_000);
+    // 2027년 별표 33 을 아직 넣지 않았어도 낮은 호봉이 2026년 하한액 아래로 내려가지 않는다
+    expect(startingSalary("총경", 1, 2027)).toBeGreaterThanOrEqual(63_274_000);
+    expect(startingSalary("4급", 1, 2027)).toBeGreaterThanOrEqual(60_991_000);
   });
 
   it("월 세전은 연봉 ÷ 12 에 연봉 밖 급여를 더한 값이고, 한 해는 그 열두 배와 이어진다", () => {
@@ -116,6 +121,14 @@ describe("표의 숫자는 이미 있는 엔진과 같다", () => {
     }
   });
 
+  it("의무복무가 3년을 넘는 소위(사관학교 졸업자)는 정근수당 가산금 30,000원을 더 받는다 — 별표 2 비고", () => {
+    const [short, long] = [stepPay("소위", 3, Y26), stepPay("소위", 3, { ...Y26, longTerm: true })];
+    expect(long.gross - short.gross).toBe(30_000);
+    expect([short.net, long.net]).toEqual([2_408_740, 2_432_590]);
+    // 다른 계급은 이미 가산금이 들어 있어 달라지지 않는다
+    expect(stepPay("대위", 3, { ...Y26, longTerm: true })).toEqual(stepPay("대위", 3, Y26));
+  });
+
   it("경찰·소방·일반직 — publicPay2027·civilServantNetPay", () => {
     for (const [name, step] of [["순경", 3], ["소방위", 13], ["경감", 32], ["9급", 1], ["6급", 21]] as const) {
       const engine = payCase({ name, hobong: step, years: step - 1, hours: 10 }, { year: 2026 });
@@ -133,8 +146,10 @@ describe("표의 숫자는 이미 있는 엔진과 같다", () => {
 
   it("교장은 봉급의 7.8%, 교감은 시간외근무 10시간 — 한 해 1억원은 37호봉부터", () => {
     expect(principalManagement(40, 2026)).toBe(484_040);
+    // 5,699,100원의 7.8%는 444,529.8원 — 원으로 올린 뒤 버리면 444,530원이 되어 버린다
+    expect(principalManagement(36, 2026)).toBe(444_520);
     expect(stepPay("교장", 40, Y26).pay).toBe(civilPayOf("teacher", 0, 40, 2026));
-    expect([40, 35, 37, 36].map((step) => stepPay("교장", step, Y26).annual)).toEqual([106_649_420, 96_779_280, 100_897_740, 98_981_580]);
+    expect([40, 35, 37, 36].map((step) => stepPay("교장", step, Y26).annual)).toEqual([106_649_420, 96_779_280, 100_897_740, 98_981_460]);
     expect(stepPay("교감", 40, Y26).pay).toBe(stepPay("교장", 40, Y26).pay);
     expect(stepPay("교감", 40, Y26).net).toBeLessThan(stepPay("교장", 40, Y26).net);
   });

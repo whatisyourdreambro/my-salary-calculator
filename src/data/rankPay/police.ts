@@ -7,7 +7,7 @@ import { allowancesConfirmed, overtimeHour, stepPay } from "@/lib/rankPay";
 import { PROMOTION_RAISE_2026, annualGradePay, performancePay, promotedSalary } from "@/lib/annualGradePay";
 import { HAZARD_2027 } from "@/lib/publicPay2027";
 import {
-  aboutRange, about, allowance, allowanceTable, annualLimit, annualTitle, bonusRows, card, fieldRow, isConfirmed, law, net, netGap, netRange, overtimeRow, pay, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
+  BUDGET_PASSED, LOW_GRADE_RAISE, aboutRange, about, allowance, allowanceTable, annualLimit, annualTitle, bonusRows, card, fieldRow, isConfirmed, law, net, netGap, netRange, overtimeRow, pay, payGap, payRule, payTable, payWon, performanceRow, positionRow, raised, rule, stepTitle, table, won,
   type FactRow, type RankContent,
 } from "./kit";
 
@@ -38,7 +38,7 @@ export function sungyeong(): RankContent {
       title: "파출소에서 일하면 얼마나 더 받나요?",
       facts: [
         { text: "112 신고를 받고 긴급 출동하면 한 건에 4,000원, 하루 40,000원까지 출동수당이 붙습니다(2026년). 낮에는 긴급성이 높은 범죄사건, 밤 10시부터 아침 6시까지는 주요 범죄사건 등이 대상입니다.", source: allowanceTable("11") },
-        { text: "위험근무수당은 2026년 월 60,000원이고 파출소·기동대·검문소 소속과 수사·교통 외근 등은 가산금을 더 받을 수 있습니다.", source: allowanceTable("9") },
+        { text: "위험근무수당은 2026년 월 60,000원이고 파출소·기동대·검문소 소속과 수사·교통 외근 등은 가산금을 더 받을 수 있습니다.", source: [allowanceTable("8"), allowanceTable("9")] },
       ],
       rows: [
         patrol("순경", 1),
@@ -55,7 +55,7 @@ export function sungyeong(): RankContent {
       facts: [
         { text: "순경에서 경장으로 오르는 승진시험은 없습니다. 심사승진, 근속승진, 특별승진으로만 오릅니다.", source: law(PROMOTE, "제4조") },
         { text: "이 시험은 2023년 8월 개정으로 없어졌고, 2025년까지는 경과 규정으로 시험 몫이 남아 있었습니다.", source: { label: `${PROMOTE} 부칙 제2조`, href: "https://www.law.go.kr/법령/경찰공무원승진임용규정" } },
-        { text: "순경 공채는 18세부터 40세까지 볼 수 있습니다. 1종 대형이나 1종 보통 운전면허가 있어야 합니다.", source: [law(POLICE, "제10조"), law(HIRE, "제39조")] },
+        { text: "순경 공채는 18세부터 40세까지 볼 수 있습니다. 1종 대형이나 1종 보통 운전면허가 있어야 합니다.", source: [law(POLICE, "제10조"), law(HIRE, "제39조"), table(HIRE, "1의3")] },
         { text: "임용되면 1년 동안 시보로 일합니다. 9급 공무원의 시보 6개월보다 깁니다.", source: law(POLICE, "제13조") },
         { text: "근속승진 기간 4년은 경찰 계급 가운데 가장 짧습니다. 경장은 5년, 경사는 6년 6개월, 경위는 8년입니다.", source: law(POLICE, "제16조") },
       ],
@@ -77,7 +77,8 @@ export function sungyeong(): RankContent {
     next: {
       intro: CONFIRMED
         ? `순경 1호봉 봉급은 2027년에 ${raised("순경", 1)} 올라 월 ${payWon("순경", 1)}입니다. 5호봉에서는 ${raised("순경", 5)} 늘었습니다.`
-        : "2026년 봉급에 예산의 공통 인상률 3.9%를 넣은 예상입니다. 9급에게는 추가 인상이 예고돼 있지만 순경도 같은 비율인지는 확인된 발표가 없어 넣지 않았습니다.",
+        : "2026년 봉급에 예산의 공통 인상률 3.9%를 넣은 예상입니다. 9급에게는 추가 인상이 예고돼 있지만 순경도 같은 비율인지는 2026년 12월 26일까지 확인된 발표가 없어 넣지 않았습니다.",
+      sources: [LOW_GRADE_RAISE],
       steps: [["순경", 1], ["순경", 3], ["순경", 5], ["순경", 10]],
       items: [
         {
@@ -126,7 +127,7 @@ export function gyeongjang(): RankContent {
     career: {
       title: "경사로 오를 때 승진시험을 처음 봅니다",
       facts: [
-        { text: "경사 이상으로 오를 때는 특별승진 몫을 뺀 인원의 70%를 심사로, 30%를 시험으로 뽑습니다. 경찰청장이 따로 정하는 특수분야는 비율이 다를 수 있습니다.", source: law(PROMOTE, "제4조") },
+        { text: "경사부터 경정까지의 승진은 특별승진 몫을 뺀 인원의 70%를 심사로, 30%를 시험으로 뽑습니다. 경찰청장이 따로 정하는 특수분야는 비율이 다를 수 있습니다.", source: law(PROMOTE, "제4조") },
         { text: "경사 승진시험은 형법 35%, 형사소송법 35%, 실무종합 30%입니다(일반 분야).", source: table(PROMOTE_RULE, "7") },
         { text: "경장은 경력경쟁채용으로도 뽑습니다. 20세부터 40세까지 응시할 수 있습니다.", source: table(HIRE, "1의3") },
         { text: "경장·경사·경위 근속승진은 매월 1일에 임용합니다.", source: rule(SENIORITY, "제6조") },
@@ -149,6 +150,7 @@ export function gyeongjang(): RankContent {
       intro: CONFIRMED
         ? `경장 봉급은 2027년 1호봉 ${payWon("경장", 1)}에서 31호봉 ${payWon("경장", 31)}까지입니다.`
         : "2026년 12월 국회를 통과한 예산에는 공무원 보수 3.9% 인상이 들어 있습니다. 경장 봉급표에 이 비율을 그대로 넣으면 아래 금액이 됩니다. 새 봉급표가 공포되기 전의 예상입니다.",
+      sources: [BUDGET_PASSED],
       steps: [["경장", 1], ["경장", 4], ["경장", 10]],
       items: [
         {
@@ -200,7 +202,7 @@ export function gyeongsa(): RankContent {
       ],
     },
     career: {
-      title: "경위까지 6년 6개월, 근속승진에서 가장 긴 구간",
+      title: "경위까지 근속승진은 6년\u00a06개월, 시험은 1년부터",
       facts: [
         { text: "근속승진만으로 순경에서 경위까지 가려면 15년 6개월입니다. 순경 4년, 경장 5년에 경사 6년 6개월을 더한 기간입니다.", source: law(POLICE, "제16조") },
         { text: "경위로 근속승진하려면 최근 3년 근무성적평정 평균이 37.5점 이상이어야 합니다.", source: rule(SENIORITY, "제6조") },
@@ -236,7 +238,7 @@ export function gyeongsa(): RankContent {
     },
     faq: [
       { question: "경위로 승진하는 데 걸리는 기간은 얼마인가요?", answer: "승진시험이나 심사에 뽑히면 경사 1년 만에도 됩니다. 근속승진은 6년 6개월이 걸리고, 최근 3년 근무성적평정 평균이 37.5점 이상이어야 합니다(2026년 기준)." },
-      { question: "경사 10호봉 월급은 얼마인가요?", answer: `${Y}년 봉급 ${payWon("경사", 10)}에 직급보조비 180,000원, 정액급식비 160,000원, 시간외근무 10시간을 더하고 기여금과 세금을 빼면 ${net("경사", 10)}입니다. 부양가족이 없고 근무 9년인 사람을 놓은 계산입니다.` },
+      { question: "경사 10호봉 월급은 얼마인가요?", answer: `${Y}년 봉급 ${payWon("경사", 10)}에 직급보조비 180,000원, 정액급식비 160,000원, 정근수당 가산금 50,000원, 시간외근무 10시간을 더하고 기여금과 보험료, 세금을 빼면 ${net("경사", 10)}입니다. 부양가족이 없고 근무 9년인 사람을 놓은 계산입니다.` },
       { question: "경사 승진시험은 어떻게 보나요?", answer: "경장이 경사로 오르는 시험입니다. 2026년 기준 형법 35%, 형사소송법 35%, 실무종합 30%이고, 시험으로 뽑는 인원은 승진 예정 인원의 30%입니다." },
     ],
   };
@@ -247,7 +249,7 @@ export function gyeongwi(): RankContent {
     title: stepTitle("경위", 1),
     description: `${Y}년 경위 1호봉은 봉급 ${payWon("경위", 1)}, 세후 ${net("경위", 1)}입니다. 경찰대를 졸업하면 3호봉, 순경에서 근속승진하면 13호봉(${net("경위", 13)})입니다. 호봉별 세후와 경감 승진 8년을 정리했습니다.`,
     lead: [
-      `경력 없이 경위 공채로 들어온 1호봉은 ${Y}년 봉급이 ${payWon("경위", 1)}이고 세후로 ${net("경위", 1)}을 받습니다.`,
+      `경위 1호봉은 ${Y}년 봉급이 ${payWon("경위", 1)}이고 세후로 ${net("경위", 1)}을 받습니다. 호봉에 들어갈 경력이 1년이 안 되는 사람의 금액입니다.`,
       `경찰대학을 졸업한 경위는 3호봉에서 시작해 봉급 ${payWon("경위", 3)}, 세후 ${net("경위", 3)}입니다.`,
       `순경에서 근속승진만으로 올라온 경위는 13호봉이고 세후 ${net("경위", 13)}입니다.`,
     ],
@@ -275,8 +277,8 @@ export function gyeongwi(): RankContent {
         { text: "경위는 순경을 거치지 않고 들어올 수 있습니다. 경찰대학 졸업자와, 경위 공개경쟁채용시험에 합격해 교육을 마친 사람입니다.", source: law(POLICE, "제10조") },
         { text: "이 두 경로로 들어온 사람은 1년 시보를 거치지 않고 바로 경위가 됩니다.", source: law(POLICE, "제13조") },
         { text: "경위 공채는 21세 이상 40세 이하가 볼 수 있고 1종 대형이나 1종 보통 운전면허가 필요합니다.", source: [table(HIRE, "1의3"), law(HIRE, "제39조")] },
-        { text: "경감 근속승진은 한 해에 대상자의 50%까지만 하고, 임용일은 1월 1일과 7월 1일입니다.", source: [law(POLICE, "제16조"), rule(SENIORITY, "제6조")] },
-        { text: "2026년 9월 8일부터는 재난이나 민원 업무를 2년 이상 하면 근속승진 기간을 1년 줄일 수 있습니다. 그날 이후 일한 기간부터 셉니다.", source: law(PROMOTE, "제26조") },
+        { text: "경감 근속승진은 한 해에 대상자의 50%까지만 하고, 임용일은 1월 1일과 7월 1일입니다.", source: [law(PROMOTE, "제26조"), rule(SENIORITY, "제6조")] },
+        { text: "2026년 9월 8일부터는 재난이나 민원 업무를 2년 이상 하면 근속승진 기간을 1년 줄일 수 있습니다. 그날 이후 일한 기간부터 셉니다. 이렇게 줄인 사람은 50% 제한을 넘겨서도 임용할 수 있습니다.", source: law(PROMOTE, "제26조") },
       ],
       rows: [
         { label: "경사에서 경위로", value: "심사와 시험은 경사 1년 이상, 근속승진은 6년 6개월 이상", source: [law(PROMOTE, "제5조"), law(POLICE, "제16조")] },
@@ -351,7 +353,7 @@ export function gyeonggam(): RankContent {
         { text: "경감에게는 계급정년이 없습니다. 다만 경정에서 강등된 경감은 경정의 계급정년을 따릅니다.", source: law(POLICE, "제30조") },
       ],
       rows: [
-        { label: "경감 근속승진", value: "경위로 8년 이상, 한 해에 대상자의 50%까지", source: law(POLICE, "제16조") },
+        { label: "경감 근속승진", value: "경위로 8년 이상, 한 해에 대상자의 50%까지", source: [law(POLICE, "제16조"), law(PROMOTE, "제26조")] },
         { label: "경정 승진", value: "경감으로 2년 이상 재직한 뒤 심사나 시험", source: law(PROMOTE, "제5조") },
         { label: "정년", value: "60세", source: law(POLICE, "제30조") },
       ],
@@ -499,7 +501,9 @@ export function chonggyeong(): RankContent {
     ],
     tableNotes: [
       "총경은 대부분 연봉제인 경정에서 승진하므로 실제 연봉은 이 표가 아니라 승진 전 기본연봉에 정해진 금액을 더해 나옵니다. 표는 봉급표로 연봉을 새로 정할 때의 금액입니다.",
-      ...(limit.year === Y ? ["낮은 호봉은 계산한 금액이 하한액보다 적어 하한액이 연봉이 됩니다."] : []),
+      limit.year === Y
+        ? "낮은 호봉은 계산한 금액이 하한액보다 적어 하한액이 연봉이 됩니다."
+        : `낮은 호봉은 계산한 금액이 하한액보다 적습니다. 표에는 2026년 하한액 ${won(limit.min)}을 적었고, ${Y}년 하한액은 이보다 높을 수 있습니다.`,
     ],
     extras: {
       title: "총경 연봉에는 관리업무수당이 들어 있습니다",
@@ -519,7 +523,7 @@ export function chonggyeong(): RankContent {
       facts: [
         { text: "승진시험은 경정으로 오를 때까지만 있습니다. 총경부터는 승진심사로 오릅니다.", source: law(POLICE, "제15조") },
         { text: "한 해 승진 예정 인원은 총경 정원의 20%를 넘을 수 없습니다. 그 인원이 실제 결원과 예상 결원을 합한 것보다 적으면 부족한 만큼 더할 수 있습니다.", source: law(PROMOTE, "제4조") },
-        { text: "2026년 11월 10일부터 현저한 공적을 세운 경정을 총경으로 특별승진시킬 수 있습니다. 인원은 승진 예정 인원의 3% 이내입니다.", source: law(PROMOTE, "제38조") },
+        { text: "2026년 11월 10일부터 현저한 공적을 세운 경정을 총경으로 특별승진시킬 수 있습니다. 인원은 원칙적으로 승진 예정 인원의 3% 이내입니다.", source: [law(PROMOTE, "제38조"), law(PROMOTE, "제4조")] },
         { text: "특수 부문에서 지정을 받은 총경은 계급정년을 4년까지 늘릴 수 있지만 경무관으로 승진할 수 없습니다.", source: law(POLICE, "제30조") },
       ],
       rows: [
