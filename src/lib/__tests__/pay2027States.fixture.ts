@@ -43,14 +43,17 @@ export function buildMilitary2027Fixture(enlisted = false): NonNullable<(typeof 
   };
 }
 
-/** 모듈을 비우고 네 자료를 이 상태로 바꾼다 — 부른 뒤에 import() 한 모듈부터 적용된다 */
-export function mockPayState(state: PayState): void {
+/**
+ * 모듈을 비우고 네 자료를 이 상태로 바꾼다 — 부른 뒤에 import() 한 모듈부터 적용된다.
+ * 다른 봉급표로 시험하려면 table 로 넘긴다. 부른 뒤에 같은 모듈을 vi.doMock 으로 한 번 더 바꾸면 어느 쪽이 먼저 적용되는지가 기계마다 달라진다(2026-12-26 CI 실패).
+ */
+export function mockPayState(state: PayState, table: PayFull2027 = PAY_FIXTURE): void {
   vi.resetModules();
   vi.doMock("@/lib/payTablesFull2027", async (importOriginal) => ({
     ...(await importOriginal<typeof import("@/lib/payTablesFull2027")>()),
-    PAY_FULL_2027: state.pay ? PAY_FIXTURE : null,
+    PAY_FULL_2027: state.pay ? table : null,
     PAY_2027_CONFIRMED: Boolean(state.pay),
-    PAY_2027_PAGES_MODIFIED: state.pay ? PAY_FIXTURE.checked : PAY_2027_PAGES_PUBLISHED,
+    PAY_2027_PAGES_MODIFIED: state.pay ? table.checked : PAY_2027_PAGES_PUBLISHED,
     PAY_APPROVAL_2027: state.approval ? APPROVAL_FIXTURE : null,
   }));
   vi.doMock("@/lib/militaryPayFull", async (importOriginal) => ({
