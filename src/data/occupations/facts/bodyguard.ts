@@ -1,4 +1,4 @@
-// 경호원 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 ea6e762a2a8c
+// 경호원 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 0993b309f119
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -79,16 +79,16 @@ export const facts: OccupationFacts = {
   ],
   "links": [
     {
-      "href": "/civil-servant-pay-2026",
-      "label": "2026년 공무원 봉급표 보기"
-    },
-    {
       "href": "/minimum-wage-2027",
       "label": "2027년 최저임금 월급 보기"
     },
     {
       "href": "/job/police-officer",
       "label": "경찰관 급여와 비교"
+    },
+    {
+      "href": "/civil-servant-pay-2026#security-full-table",
+      "label": "경호처가 쓰는 공안직 봉급표 전체 보기"
     }
   ],
   "sources": [

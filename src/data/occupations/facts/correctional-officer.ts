@@ -1,4 +1,4 @@
-// 교도관 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 37079bc44654
+// 교도관 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 ec5909899491
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -93,16 +93,16 @@ export const facts: OccupationFacts = {
   ],
   "links": [
     {
-      "href": "/civil-servant-pay-2026",
-      "label": "2026년 공무원 봉급표 보기"
-    },
-    {
       "href": "/job/police-officer",
       "label": "경찰관 급여와 비교"
     },
     {
       "href": "/calc/civil-servant-net-pay",
       "label": "일반직 9급의 실수령액과 견줘 보기"
+    },
+    {
+      "href": "/civil-servant-pay-2026#security-full-table",
+      "label": "교정직이 쓰는 공안직 봉급표 전체 보기"
     }
   ],
   "sources": [

@@ -1,4 +1,4 @@
-// 작곡가 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 df2509d5cb1d
+// 작곡가 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 69898a43bad5
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -10,7 +10,7 @@ export const facts: OccupationFacts = {
     {
       "title": "음악 서비스에서 곡을 쓴 사람에게 오는 몫(2026년 11월 1일부터)",
       "text": [
-        "이 돈은 작곡가 혼자 갖지 않고 작사가, 편곡자와 지분대로 나눕니다. 한 번에 1.4원인 서비스에서 100만 번 재생되면 140만원이 모이고, 내 지분이 절반이면 70만원입니다."
+        "이 돈은 작곡가 혼자 갖지 않습니다. 따로 정하지 않으면 작사가와 절반씩, 편곡자까지 있으면 작곡 5, 작사 5, 편곡 2의 비율로 나눕니다(한국음악저작권협회 분배규정 제14조). 한 번에 1.4원인 서비스에서 100만 번 재생되면 140만원이 모이고, 셋이 나눌 때 작곡가 몫은 58만원쯤입니다(협회 수수료를 떼기 전)."
       ],
       "rows": [
         [
@@ -72,7 +72,7 @@ export const facts: OccupationFacts = {
       ]
     }
   ],
-  "path": "곡을 쓰고 파는 데 면허나 시험은 없습니다. 대신 저작권료를 받으려면 한국음악저작권협회나 함께하는음악저작권협회 가운데 한 곳에 곡의 권리를 맡겨야, 방송사와 음악 서비스에서 걷은 돈이 나뉘어 들어옵니다.",
+  "path": "곡을 쓰고 파는 데 면허나 시험은 없습니다. 대신 저작권료를 받으려면 한국음악저작권협회나 함께하는음악저작권협회 가운데 한 곳에 곡의 권리를 맡겨야, 방송사와 음악 서비스에서 걷은 돈이 나뉘어 들어옵니다. 한국음악저작권협회는 2027년 1월 4일부터 AI를 쓴 곡이면 사람이 만든 영역만 등록받습니다.",
   "faq": [
     {
       "q": "작곡가 평균 연봉에 저작권료도 들어 있나요?",
@@ -133,6 +133,14 @@ export const facts: OccupationFacts = {
     {
       "label": "한국고용정보원 워크피디아 — 작곡가 임금(2025년 재직자 조사)",
       "url": "https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=K000007583"
+    },
+    {
+      "label": "한국음악저작권협회 — 음악저작물 사용료 분배규정 제14조(2024년 7월 29일 변경, 한국저작권위원회 게시본)",
+      "url": "https://www.copyright.or.kr/master/file/displayPdf.do?fileNo=39519"
+    },
+    {
+      "label": "뉴시스 — 한국음악저작권협회의 AI 활용 음악 등록 기준 의결(2026년 12월 23일)",
+      "url": "https://www.newsis.com/view/NISX20261223_0003920644"
     }
   ]
 };

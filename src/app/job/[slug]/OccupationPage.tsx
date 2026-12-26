@@ -42,6 +42,8 @@ const heading = "text-lg font-bold text-gray-900 dark:text-white";
 const body = "text-sm leading-7 text-gray-600 dark:text-gray-300";
 const small = "text-xs leading-6 text-gray-500 dark:text-gray-400";
 // 휴대폰에서 넘치지 않게 칸 여백과 글자를 줄이는 표(globals.css). 줄 머리의 회색 바탕은 뺀다
+// 두 칸 목록 — globals.css 의 낱말 단위 줄바꿈은 p·li·h1~h6 에만 걸려 있어 dl 과 질문(summary)에는 여기서 건다
+const list = "divide-y divide-gray-100 rounded-xl border border-gray-100 text-sm break-keep [overflow-wrap:anywhere] dark:divide-gray-700 dark:border-gray-700";
 const table = "ms-tight-table w-full [&_:is(td,th)]:text-sm [&_tbody_th]:bg-transparent [&_tbody_th]:text-left [&_td]:text-right [&_td]:tabular-nums [&_thead_th:not(:first-child)]:text-right";
 
 const wagepedia = (code: string) => `https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=${code}`;
@@ -142,7 +144,7 @@ function PayFacts({ name, facts }: { name: string; facts: OccupationFacts }) {
             <p key={paragraph} className={`mt-2 ${body}`}>{paragraph}</p>
           ))}
           {block.rows && (
-            <dl className="mt-3 divide-y divide-gray-100 rounded-xl border border-gray-100 text-sm dark:divide-gray-700 dark:border-gray-700">
+            <dl className={`mt-3 ${list}`}>
               {block.rows.map(([item, value]) => (
                 <div key={item} className="flex flex-wrap justify-between gap-x-4 gap-y-1 px-4 py-3">
                   <dt className="text-gray-600 dark:text-gray-300">{item}</dt>
@@ -220,7 +222,7 @@ function PathAndOutlook({ view }: { view: OccupationView }) {
       {licences.length > 0 && (
         <div className="mt-5">
           <h3 className="text-base font-bold text-gray-900 dark:text-white">관련 자격</h3>
-          <ul className="mt-2 divide-y divide-gray-100 rounded-xl border border-gray-100 text-sm dark:divide-gray-700 dark:border-gray-700">
+          <ul className={`mt-2 ${list}`}>
             {licences.map(({ name, kind }) => (
               <li key={name + kind} className="flex flex-wrap justify-between gap-x-4 gap-y-1 px-4 py-3 text-gray-900 dark:text-white">
                 {name}
@@ -234,9 +236,11 @@ function PathAndOutlook({ view }: { view: OccupationView }) {
       {outlook && (
         <div className="mt-5">
           <h3 className="text-base font-bold text-gray-900 dark:text-white">10년 일자리 전망</h3>
-          <dl className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 rounded-xl border border-gray-100 px-4 py-3 text-sm dark:border-gray-700">
-            <dt className="text-gray-600 dark:text-gray-300">일하는 사람 수</dt>
-            <dd className="font-semibold text-gray-900 dark:text-white">{outlook.change}</dd>
+          <dl className={`mt-2 ${list}`}>
+            <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 px-4 py-3">
+              <dt className="text-gray-600 dark:text-gray-300">일하는 사람 수</dt>
+              <dd className="font-semibold text-gray-900 dark:text-white">{outlook.change}</dd>
+            </div>
           </dl>
           <p className={`mt-2 ${small}`}>{outlook.basis}</p>
         </div>
@@ -341,7 +345,7 @@ export default function OccupationPage({ page }: { page: Page }) {
             <div className="mt-2 divide-y divide-gray-100 dark:divide-gray-700">
               {faq.map((item) => (
                 <details key={item.question} className="py-3">
-                  <summary className="cursor-pointer text-sm font-semibold leading-7 text-gray-900 sm:text-base dark:text-white">{item.question}</summary>
+                  <summary className="cursor-pointer break-keep text-sm font-semibold leading-7 text-gray-900 [overflow-wrap:anywhere] sm:text-base dark:text-white">{item.question}</summary>
                   <p className={`faq-answer mt-1 ${body}`}>{item.answer}</p>
                 </details>
               ))}
