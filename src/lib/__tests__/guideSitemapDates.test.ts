@@ -351,7 +351,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "cpa-salary-table-2026": ["ee44d499c5a3174d", "2026-12-25"],
   "lg-hyundai-posco-bonus-2026": ["1518aed7b3766b5d", "2026-12-26"],
   "hometax-year-end-preview-2026": ["181fb4deb580cba0", "2026-12-26"],
-  "big-corp-vs-mid-2026": ["87cf169916a63bc7", "2026-12-26"],
+  "big-corp-vs-mid-2026": ["7a6c4084a819fef6", "2026-12-26"],
   "career-change-mid-level": ["38321672df93b6f7", "2026-12-26"],
   "industry-best-jobs-2026": ["1aec5af5383ffdfa", "2026-12-26"],
   "bonus-1eok-net-payment-2026": ["f2774dcbda1e1844", "2026-12-26"],

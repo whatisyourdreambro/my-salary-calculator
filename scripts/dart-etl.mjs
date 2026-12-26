@@ -621,8 +621,6 @@ function emit() {
     const coFile = join(COMPANY_CACHE, `${e.corpCode}.json`);
     if (existsSync(coFile)) ksic = JSON.parse(readFileSync(coFile, "utf8")).induty_code || undefined;
 
-    const flags = [];
-    if (agg.divergence != null && agg.divergence > 0.3) flags.push("V4-divergence");
     // 회사 공시 1인평균 기준값 (A19) — 산정치와 같은 V3 범위(1,200~30,000만원) 통과분만.
     // 범위 밖(월평균을 연평균 칸에 적은 공시 등)은 싣지 않는다 — 추정·보정 금지.
     const filingTotal = FILING_TOTAL_AVG_MANWON[e.corpCode];
@@ -640,9 +638,13 @@ function emit() {
     if (reportedOk) reportedCount++;
     // 만원으로 반올림한 값을 100만원 단위로 또 반올림하면 9,049.6 이 9,100 이 된다(넥슨게임즈) — 합계 줄 값은 반올림 전을 쓴다
     if (reportedOk && filingTotal && filingTotal.rceptNo === list[0].rcept_no) exactTotals.set(e.corpCode, filingTotal.manwon);
-    // 줄별 1인평균이 비어 두 계산의 차이를 잴 수 없던 회사(HD현대중공업 — 합병 전 급여가 총액에 없다)는 합계 줄로 잰다.
-    // 차이가 크면 급여총액÷인원으로 줄 세우는 순위에서 다른 회사처럼 빠진다(dartRankingGuards.ts).
-    const divergence = agg.divergence ?? (reportedOk ? Math.abs(manwonRaw - reportedManwon) / manwonRaw : null);
+    // 급여총액÷인원과의 차이는 줄별 1인평균으로 잰다. 줄별 값이 비었거나(HD현대중공업 — 합병 전 급여가 총액에 없다), 줄별로는 10% 안인데
+    // 합계 줄과는 10% 넘게 다른 회사(키움증권 8.6% → 26%)만 합계 줄로 잰다. 그러면 급여총액÷인원으로 줄 세우는 순위에서 빠진다(dartRankingGuards.ts).
+    // 이미 걸러진 회사는 그대로 둔다 — 과년도와 견주는 기준(dartHistoryGuards.ts)이 줄별 값이다.
+    const byTotal = reportedOk && filingTotal?.rceptNo === list[0].rcept_no ? Math.abs(manwonRaw - reportedManwon) / manwonRaw : null;
+    const divergence = agg.divergence == null || (agg.divergence <= 0.1 && byTotal > 0.1) ? byTotal ?? agg.divergence : agg.divergence;
+    const flags = [];
+    if (divergence != null && divergence > 0.3) flags.push("V4-divergence");
 
     results.push({
       corpCode: e.corpCode,

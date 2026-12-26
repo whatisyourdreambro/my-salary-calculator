@@ -78,3 +78,14 @@ describe("사업보고서 합계 줄", () => {
     expect(isCompanyAverageCorrected("samsung-electronics")).toBe(false);
   });
 });
+
+describe("순위에서 빼는 기준", () => {
+  it("줄별로는 10% 안인데 합계 줄과는 10% 넘게 다른 회사는 순위에 넣지 않고, 업종 순위 아래에 회사가 적은 평균을 보여 준다", async () => {
+    const kiwoom = byCorp.get(corpCodeMap["kiwoom"].corpCode)!;
+    expect(kiwoom.divergencePct!).toBeGreaterThan(20);
+    const { industryLeftOut, rankedRows } = await import("@/lib/salary-data/dartRanking");
+    expect(rankedRows.some((row) => row.stockCode === kiwoom.stockCode)).toBe(false);
+    expect(industryLeftOut("securities").find((row) => row.stockCode === kiwoom.stockCode)?.avgSalaryManwon).toBe(16603);
+    expect(industryLeftOut("heavy-industry")[0]).toMatchObject({ avgSalaryManwon: 11422 });
+  });
+});
