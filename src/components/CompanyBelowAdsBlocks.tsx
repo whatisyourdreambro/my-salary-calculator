@@ -5,6 +5,7 @@
 // ★ 서버 전용: 회사 자료 전체와 DART 집계를 읽는다. 맵은 여기서 한 번만 만들고, 그 쪽의 몫만 그려 내보낸다
 //   (2026-12-25 WP-09 — 전에는 layout 이 맵 전체 약 23KB 를 클라이언트로 넘겨 회사 쪽마다 함께 실렸다).
 // 이름을 …Ads 로 끝내지 않는다 — 광고 인접 검사(adUnitAdjacency)가 *Ad·*Ads 태그를 광고로 센다.
+import CompareBonusFacts, { type CompareBonusFact } from "@/components/CompareBonusFacts";
 import ComparePayFacts, { type ComparePayCompany } from "@/components/ComparePayFacts";
 import CompanyBonusLine from "@/components/CompanyBonusLine";
 import CompanyNextSteps from "@/components/CompanyNextSteps";
@@ -70,6 +71,18 @@ function companyBonusLine(path: string) {
   return company && line ? { name: company.name.ko, line } : null;
 }
 
+/** 비교 쪽 — 두 회사 가운데 마지막으로 준 성과급을 확인한 곳의 한 줄 */
+function compareBonusFacts(path: string): CompareBonusFact[] {
+  const slug = /^\/salary-db\/compare\/([^/]+)$/.exec(path)?.[1];
+  const pair = slug ? getComparePairBySlug(slug) : null;
+  if (!pair) return [];
+  return [pair.aId, pair.bId].flatMap((id) => {
+    const company = companyRepository.getById(id);
+    const line = COMPANY_BONUS_LINES[id];
+    return company && line ? [{ name: company.name.ko.replace(/\s*\([^()]*\)$/, ""), line }] : [];
+  });
+}
+
 /** 회사 쪽·상장사 쪽 — 그 회사가 사업보고서에 적은 육아휴직·유연근무 사용 현황. 없으면 null */
 function companyWelfare(path: string): { name: string; welfare: Welfare } | null {
   const stockCode = /^\/salary-db\/listed\/([0-9A-Z]{6})$/.exec(path)?.[1];
@@ -106,6 +119,7 @@ export default function CompanyBelowAdsBlocks({ path }: { path: string }) {
       <CompanyRelatedJobs hub={resolveHub(path, companyJobsMap)} maxWidth="5xl" />
       {payCompanies && <ComparePayFacts companies={payCompanies} />}
       {payExtra && <CompanyPayExtra {...payExtra} />}
+      <CompareBonusFacts facts={compareBonusFacts(path)} />
       <CompanyNextSteps content={nextSteps} />
     </>
   );

@@ -90,7 +90,7 @@ describe("salary-db/@below 가 그리는 것", () => {
     expect(withJobs).toBeGreaterThan(100);
     for (const { slug } of getComparePairs()) {
       // compare-pay-facts 는 공시 평균 표를 만들 수 없는 쌍에만(어느 쌍인지는 y27TopPagesT3.test.ts)
-      expect(modules(await html(CompareBelow, { slug })).filter((name) => !["company-after-ads", "compare-pay-facts"].includes(name)), slug).toEqual([]);
+      expect(modules(await html(CompareBelow, { slug })).filter((name) => !["company-after-ads", "compare-pay-facts", "compare-bonus-facts"].includes(name)), slug).toEqual([]);
     }
   }, 20_000);
 });
