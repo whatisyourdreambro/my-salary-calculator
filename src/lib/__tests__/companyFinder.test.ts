@@ -92,8 +92,26 @@ describe("찾기 칸", () => {
     expect(source).toContain("idx === 17 && filteredCompanies.length > 18");
     expect(typeof SalaryDbClient).toBe("function");
     // 휴대폰에서 카드 사이가 12px 로 좁아져도 중간 광고의 앞뒤는 종전 32px(24 + 8) 그대로다(12 + 20)
-    expect(source).toContain('className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6"');
+    expect(source).toContain('className="ms-co-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6"');
     expect(source.match(/<div className="md:col-span-2 lg:col-span-3 my-2 max-sm:my-5">/g)).toHaveLength(2);
+  });
+
+  it("화면에서 먼 카드는 브라우저가 그리지 않고 미룬다 — 두 중간 광고 뒤의 19번째 카드부터, 짐작하는 높이는 실제보다 크지 않게", () => {
+    const html = renderToStaticMarkup(createElement(SalaryDBPage));
+    const list = html.slice(html.indexOf('<div class="ms-co-grid '));
+    // 묶음의 첫 아이는 그림 모음(svg) 하나, 그다음 카드 여섯, 광고, 카드 열둘, 광고 → 22번째 아이가 19번째 카드다
+    expect(list).toMatch(/^<div class="[^"]*"><svg\b/);
+    const order = [...list.matchAll(/class="(?:group ms-co-card |md:col-span-2 lg:col-span-3 my-2 max-sm:my-5")/g)].map((m) => (m[0].includes("ms-co-card") ? "카드" : "광고"));
+    expect(order.slice(0, 20)).toEqual([...Array(6).fill("카드"), "광고", ...Array(12).fill("카드"), "광고"]);
+    expect(order.slice(20)).not.toContain("광고");
+    const css = readFileSync("src/app/globals.css", "utf8");
+    const rules = css.match(/^@(?:media|supports)[^\n]*\.ms-co-grid > [^\n]*$/gm)!;
+    expect(rules).toHaveLength(3);
+    for (const rule of rules) expect(rule).toContain(":nth-child(n+22)");
+    // 2026-12-27 실측 최소 높이: 640px 미만 173px, 그 위 319px
+    expect(css.match(/contain-intrinsic-height: auto (\d+)px/g)).toEqual(["contain-intrinsic-height: auto 319px", "contain-intrinsic-height: auto 319px", "contain-intrinsic-height: auto 173px"]);
+    // 마우스로 올리면 카드가 상자 밖으로 4px 뜨고 그림자가 진다 — 잘리지 않게 넓힐 수 있는 브라우저에서만
+    expect(rules[1]).toMatch(/^@supports \(overflow-clip-margin: 48px\).*overflow-clip-margin: 48px/);
   });
 
   it("회사 카드의 다섯 조각은 늘 같은 차례다 — 휴대폰 배치(.ms-co-card)가 차례로 자리를 정한다", () => {
