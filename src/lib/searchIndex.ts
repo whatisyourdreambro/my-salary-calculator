@@ -75,7 +75,7 @@ const seasonPages: SearchEntry[] = [
  { title: "연령별 평균 연봉", href: "/career-stages-2026", category: "연봉", description: "20대~60대 평균·중위·세후 월급", priority: 1, keywords: "나이별 평균 연봉|직장인 평균 연봉|대한민국 평균 연봉|20대 평균 연봉|30대 평균 연봉|40대 평균 연봉|50대 평균 연봉|60대 평균 연봉" },
  { title: "연봉 상위 퍼센트 계산기", href: "/fun/salary-rank", category: "연봉", description: "내 연봉 순위, 상위 몇 %인지", priority: 1, keywords: "연봉 순위 계산기|연봉 상위 몇 프로|연봉 등수" },
  { title: "연봉 백분위표", href: "/fun/rank", category: "연봉", description: "상위 1%~100% 연봉은 얼마", priority: 2 },
- { title: "연봉 인상 협상 시뮬레이터", href: "/salary-raise-2026", category: "계산기", description: "인상률·5년 누적 효과", priority: 1 },
+ { title: "연봉 인상률 2027", href: "/salary-raise-2026", category: "계산기", description: "평균·중소기업·대기업·업종별 임금 인상률, 세후 월급 계산", priority: 1 },
  // 7차 신설 7개 정적 계산기 (8차 점검에서 추가) — 사이트 내부 검색 노출
  { title: "2026 자동차세 계산기", href: "/auto-tax-2026", category: "계산기", description: "배기량·차령·연납 5% 공제", priority: 2 },
  { title: "2026 주휴수당 계산기", href: "/weekly-holiday-allowance-2026", category: "계산기", description: "최저시급 10,320원 주 40h 82,560원", priority: 2 },

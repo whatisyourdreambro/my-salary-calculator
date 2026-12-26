@@ -607,3 +607,11 @@ for (const [slug, html] of Object.entries(guideSupplementsPayStats)) {
   if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
   guideSupplements[slug] = html;
 }
+
+// ── 2026-12-26 연봉협상 철 가이드 네 편(이직 인상률·협상 결렬·동결과 삭감·연봉 계약서) 보강 — 본문은 supplements-raise-2027.ts.
+//    근로계약서 글의 앞선 보강(supplements-2026-12-f.ts)은 새 글에 옮겨 담고 뺐다. 같은 슬러그가 두 번 등록되면 로드 시 바로 실패한다.
+import { guideSupplementsRaise2027 } from "./supplements-raise-2027";
+for (const [slug, html] of Object.entries(guideSupplementsRaise2027)) {
+  if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
+  guideSupplements[slug] = html;
+}

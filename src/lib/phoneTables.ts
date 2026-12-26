@@ -43,9 +43,8 @@ function widestWordPx(cellHtml: string): number {
   return widest * FONT_PX;
 }
 
-/** 낱말을 지키면 줄이 늘어 아래 광고가 4~30px 내려가는 표(2026-12-25 실측, 187편 가운데 4편) — 첫 줄 글자로 가리킨다 */
+/** 낱말을 지키면 줄이 늘어 아래 광고가 4~30px 내려가는 표(2026-12-25 실측, 187편 가운데 4편. 하나는 12-26 글을 새로 써서 사라짐) — 첫 줄 글자로 가리킨다 */
 const AS_IS = new Set([
-  "상대의질문피해야할답모범답안", // salary-negotiation-secret
   "총급여공제율최대공제액(한도연1,000만원)", // monthly-rent-tax-credit
   "구분세율(과세표준기준)", // individual-vs-corporate-tax
   "상황A가공제B가공제부부소득세차이", // couple-split-bonus-year-2026

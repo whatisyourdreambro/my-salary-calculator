@@ -230,7 +230,7 @@ export async function main() {
     await check('guide supplements follow in-page navigation', async () => ({ visited: await followWithinPage([
       ['/guides/nurse-salary', ['guide-supplement']],
       ['/guides', []],
-      ['/guides/salary-negotiation-secret', []],
+      ['/guides/salary-negotiation-script-2026', []],
       ['/guides/category/salary', []],
       ['/guides/unemployment-insurance-2026', ['guide-supplement']],
       ['back', []],

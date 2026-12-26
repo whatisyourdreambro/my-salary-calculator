@@ -38,7 +38,8 @@ export async function generateMetadata({ params: pendingParams }: Props): Promis
  // 표준 헬퍼로 키워드·robots·동적 OG 이미지·Article 타입을 일관 적용.
  const base = buildGuideMetadata({
  slug: guide.slug,
- title: guide.title,
+ // 검색 전용 제목이 있으면 그것을 쓴다(화면 h1·카드는 guide.title)
+ title: guide.metaTitle ?? guide.title,
  // 검색 전용 보강 설명(META-07)이 있으면 그것을, 없으면 화면 TL;DR 과 같은 description 을 쓴다.
  description: guide.metaDescription ?? guide.description,
  publishedDate: guide.publishedDate,

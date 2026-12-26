@@ -25,8 +25,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "salary-negotiation-secret",
-  "title": "연봉협상 필승 전략: '얼마 원하세요?'에 대한 모범 답안 🗣️",
-  "description": "협상 테이블에서 절대 쫄지 않는 법! 내 몸값을 20% 이상 점프시키는 구체적인 대화 스크립트와 타이밍.",
+  "title": "연봉 동결·삭감, 어디까지 되고 언제 안 되나",
+  "description": "동결은 불법이 아닙니다. 계약한 연봉을 깎으려면 본인 동의가 있어야 하는 것이 원칙입니다.",
   "category": "연봉",
   "tags": [
    "연봉협상",
@@ -37,7 +37,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 98500,
   "lang": "ko",
-  "contentChars": 5227
+  "contentChars": 4431
  },
  {
   "slug": "nekarakubae-salary-truth",
@@ -984,8 +984,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "job-change-salary-jump-2026",
-  "title": "이직으로 연봉 30% 점프하는 법: 이직 타이밍과 직군별 인상률",
-  "description": "이직 시 연봉 인상률 15~30%, 직군별 인상폭, 3년차·5년차 골든타임. 카운터오퍼 vs 새 회사 결정법.",
+  "title": "이직 연봉 인상률 평균: 열에 여섯은 올랐다",
+  "description": "공식 평균은 없습니다. 2024년 이직자의 57.8%는 더, 41.3%는 덜 받았습니다.",
   "category": "커리어",
   "tags": [
    "이직",
@@ -997,7 +997,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-15",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2639
+  "contentChars": 4166
  },
  {
   "slug": "stock-options-rsu-valuation",
@@ -2164,8 +2164,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "salary-negotiation-real-scripts-2026",
-  "title": "2026 직장인 연봉 협상 실전 시나리오 7가지",
-  "description": "2026년 연봉 협상 실전 시나리오 7가지와 스크립트. 첫 협상·이직 협상·인상 거부 대응·역제안 받기까지 대화 흐름 정리.",
+  "title": "연봉협상 결렬, 연봉과 계약은 어떻게 되나",
+  "description": "새로 합의할 때까지 작년 연봉이 이어지는 것이 원칙입니다. 그만둘 때의 기준은 정규직과 계약직이 다릅니다.",
   "category": "커리어",
   "tags": [
    "연봉협상",
@@ -2178,7 +2178,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4152
+  "contentChars": 4789
  },
  {
   "slug": "newlywed-tax-benefits-2026",
@@ -4344,8 +4344,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "work-contract-check-7-2026",
-  "title": "근로계약서 필수 7항목 — 미체결 시 사업주 500만원 벌금",
-  "description": "임금구성·근무시간·휴일·4대보험·시용기간·해고절차·비밀유지. 미체결 시 사업주 500만원 이하 벌금.",
+  "title": "연봉 계약서와 근로계약서 차이, 사인 안 하면?",
+  "description": "연봉계약서는 임금만 따로 적은 문서입니다. 서명하지 않아도 저절로 해고되지 않습니다.",
   "category": "커리어",
   "tags": [
    "근로계약서",
@@ -4359,7 +4359,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 963
+  "contentChars": 903
  },
  {
   "slug": "dismissal-procedure-2026",
