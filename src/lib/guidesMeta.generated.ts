@@ -176,8 +176,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "year-end-tax-2026",
-  "title": "2026년 귀속 연말정산(2027년 1월) 공제 총정리 — 한도표·달라진 점",
-  "description": "2026년 귀속 소득공제·세액공제 한도와 적용 조건, 실제 환급액을 확인할 자료를 정리했습니다.",
+  "title": "2026년 귀속 연말정산 공제 한도표와 1월에 할 일",
+  "description": "항목별 공제 한도와 공제율, 1월에 할 일, 간소화에 빠진 서류를 정리했습니다.",
   "category": "세금",
   "tags": [
    "연말정산",
@@ -189,7 +189,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 200000,
   "lang": "ko",
-  "contentChars": 5414
+  "contentChars": 4908
  },
  {
   "slug": "comprehensive-income-tax",
@@ -5169,13 +5169,13 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "hometax-year-end-preview-2026",
-  "title": "홈택스 연말정산 간소화 1월 15일 개통",
-  "description": "홈택스 연말정산 간소화 서비스는 1월 15일에 열립니다(국세청 안내). 회사 제출 일정과 빠진 자료 챙기는 법, 미리보기 예상세액이 실제와 다른 이유까지 단계별 정리.",
+  "title": "연말정산 간소화 1월 15일, 내가 할 일",
+  "description": "경우별로 할 일과 부모님 자료 동의 순서를 정리했습니다.",
   "category": "세금",
   "tags": [
    "연말정산",
    "홈택스",
-   "미리보기",
+   "간소화",
    "세액공제",
    "신용카드",
    "2026"
@@ -5184,7 +5184,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5501
+  "contentChars": 5499
  },
  {
   "slug": "samsung-opi-forecast-2027",

@@ -104,11 +104,13 @@ export const MEDICAL_DATED_FAQS: readonly YearEndDatedFaqItem[] = [
 //   반영 시기·분납 = 소득세법 제137조 제1항·제4항(국가법령정보센터, 법률 제22151호 — 두 항은 개정되지 않음)
 //   2027년 일정(1.14 명단·1.15 개통·1.20 회사 제공·3.10 지급명세서·4.9 환급금) = 국세청 2026-12-16 보도자료(nttSn=1356780)
 //   일괄제공 동의(근로자·부양가족 1.19 까지, 회사 제공 1.20~1.22) = 국세청 2026-12-02 보도자료(nttSn=1356610)
+//   소득 기준을 넘은 부양가족도 의료비·교육비·보험료 자료는 나온다(2026-12-26 정정) = 국세청 2026년 귀속 간소화·일괄제공 문답,
+//     소득세법 제59조의4 제2항·제5항. 2026-12-16 안내도 이 경우 의료비·교육비는 공제된다고 적었다(nttSn=1356780)
 //   4월 9일은 국세청이 '회사에' 환급금을 주는 법정 기한이다(국세청 2026-03-06 nttSn=1349564 — 2026년은 3월 18일 지급 예정,
 //     근로자가 받는 날은 회사마다 다름). 회사가 근로자에게 줘야 하는 기한으로 쓰지 않는다.
 //   지난 개통일 = 국세청 발표(정책브리핑 newsId=148924777·148938629·148958025)
-export const YEAR_END_HUB_DATED_FAQ_CHECKED_ON = "2026-12-25";
-export const YEAR_END_HUB_DATED_FAQ_CHECKED_LABEL = "2026년 12월 25일";
+export const YEAR_END_HUB_DATED_FAQ_CHECKED_ON = "2026-12-26";
+export const YEAR_END_HUB_DATED_FAQ_CHECKED_LABEL = "2026년 12월 26일";
 export const YEAR_END_HUB_DATED_FAQ_BASIS = "국가법령정보센터 조문과 국세청 발표로";
 export const YEAR_END_HUB_DATED_FAQS: readonly YearEndDatedFaqItem[] = [
   {
@@ -133,6 +135,6 @@ export const YEAR_END_HUB_DATED_FAQS: readonly YearEndDatedFaqItem[] = [
   },
   {
     question: "부양가족 자료도 회사에 같이 제공되나요?",
-    answer: "부양가족이 2027년 1월 19일까지 자료 제공에 동의하면 함께 제공됩니다. 다만 2026년 소득금액이 100만원(근로소득만 있으면 총급여 500만원)을 넘는 부양가족의 자료는 제공되지 않습니다(국세청 2026년 12월 2일 안내).",
+    answer: "부양가족이 2027년 1월 19일까지 자료 제공에 동의하면 함께 제공됩니다. 다만 2026년 소득금액이 100만원(근로소득만 있으면 총급여 500만원)을 넘는 부양가족은 의료비·교육비·보험료 자료만 나오고, 카드와 기부금 자료는 빠집니다(국세청 2026년 귀속 간소화 문답).",
   },
 ];

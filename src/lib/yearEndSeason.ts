@@ -5,8 +5,8 @@
 //   filingYear      = 신고·정산연도(회사 제출·환급이 이뤄지는 해) — "2027년 1~2월 신고"
 // 사용처: /year-end-tax · /year-end-tax-checklist · /year-end-tax-settlement-2026 ·
 //         /year-end-tax-2027 의 title/description (year-end-tax-preview 는 연도 리터럴 없음),
-//         정밀 계산기 4쪽(credit-card·medical·rent·donation)과 /calc 4쪽(january-bonus·dual-income-year-end·
-//         dependent-check·child-deduction)의 title (아래 제목 라벨, 2026-09-26 SEASON-06).
+//         정밀 계산기 4쪽(credit-card·medical·rent·donation)과 /calc 2쪽(dual-income-year-end·child-deduction)의
+//         title (아래 제목 라벨, 2026-09-26 SEASON-06). january-bonus·dependent-check 는 2026-12-26 부터 제목을 직접 준다.
 // ★귀속연도는 2027-03-10 까지 2026 으로 고정한다 — 2027년 귀속 프레임 전환은 2027-03-11 부터만.
 //   2026년 귀속 정산은 2027년 1~2월 회사 연말정산과 근로소득 지급명세서 제출 기한(다음 연도 3월 10일,
 //   소득세법 §164①)까지 이어진다. 종전 M07 의 '12월 중순 값 교체 슬롯'은 폐기(2026-09-26 W1-A) — 12월에 바꾸면

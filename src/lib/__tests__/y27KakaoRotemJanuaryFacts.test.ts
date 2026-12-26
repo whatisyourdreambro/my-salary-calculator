@@ -5,6 +5,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import KakaoClient from "@/app/calc/kakao-bonus/Client";
+import { koGuides } from "@/lib/guidesContent";
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8").replace(/\s+/g, " ");
 
@@ -37,12 +38,16 @@ describe("현대로템 — 2026 임단협 결과를 짐작하지 않는다", () 
 
 describe("13월의 월급 — 새해 앞뒤 모두 맞는 답", () => {
   const page = read("src/app/calc/january-bonus/page.tsx");
-  it("기준일·간소화 개통일·월세 한도 구분·회사 지급 법정 기한", () => {
-    expect(page).toContain("2026년 귀속 연말정산은 2026년 12월 31일까지 낸 금액이 기준입니다");
-    expect(page).toContain("2027년 1월 15일(금)");
-    expect(page).toContain("2026년에 낸 월세는 연 1,000만원 한도, 2027년 1월 1일 이후 낸 월세부터 1,400만원 한도");
+  it("회사 지급 법정 기한과 2026년 조기 지급일은 회사가 받는 날이라고 밝힌다", () => {
     expect(page).toContain("국세청이 회사에 환급금을 지급하는 법정 기한은 2027년 4월 9일");
+    expect(page).toContain("이 날짜는 회사가 받는 날이지 직원이 받는 날이 아닙니다");
+    expect(page).not.toMatch(/2027년에는? 3월 18일/); // 2027년 조기 지급일은 발표 전이다
     expect(page).not.toContain("12월 31일 이전에 다음 항목을 챙기면");
     expect(page).not.toContain("5월에 환급받습니다");
+  });
+  it("간소화 개통일과 월세 한도 구분은 공제 한도표 글이 맡는다(2026-12-26)", () => {
+    const guide = koGuides.find((g) => g.slug === "year-end-tax-2026")!.content;
+    expect(guide).toContain("2027년 1월 15일(금)");
+    expect(guide).toContain("월세 한도 1,400만원과 부양가족 소득 300만원은 2027년 귀속부터입니다. 2027년 1~2월 정산은 1,000만원과 100만원으로 합니다");
   });
 });

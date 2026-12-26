@@ -289,7 +289,7 @@ export default function YearEndTaxPreviewPage() {
                   href="/guides/hometax-year-end-preview-2026"
                   className="font-bold text-electric hover:underline"
                 >
-                  홈택스 연말정산 미리보기·간소화 가이드 →
+                  연말정산 간소화 1월 15일, 내가 할 일 →
                 </Link>
               </p>
             </section>

@@ -29,6 +29,8 @@ const TODAY_KST = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10
 const CONTENT_REVISED_SLUGS = ["coupang-fulfillment-night-pay-2026"];
 
 // 화면 날짜는 운영 값 그대로, 사이트맵·RSS 날짜만 R1 기준일인 글 (2026-11-15, ads-01)
+// 원래 10편. year-end-tax-2026 은 2026-12-26 본문을 새로 쓰고 모든 폭에서 광고가 위로 가는 것을 잰 뒤 화면 날짜도 올려 뺐다
+// (guideContentRevisions.season2027.ts).
 const SITEMAP_ONLY_SLUGS = [
   "career-break-financial-plan",
   "comprehensive-income-tax-2026",
@@ -39,9 +41,8 @@ const SITEMAP_ONLY_SLUGS = [
   "performance-pay-complete-2026",
   "retirement-planning-30s",
   "us-treasury-bond",
-  "year-end-tax-2026",
 ];
-// 운영(326b54383, 내용 d2fcc8720)이 지금 이 10편에 보여 주는 날짜 — 히어로 '수정' 칩·하단 '마지막 내용 수정'·OG modified_time·
+// 운영(326b54383, 내용 d2fcc8720)이 지금 이 9편에 보여 주는 날짜 — 히어로 '수정' 칩·하단 '마지막 내용 수정'·OG modified_time·
 // Article dateModified 모두. 정본 modifiedDate 와 같은 값이다.
 const PRODUCTION_SCREEN_DATE = "2026-10-03";
 // R1 이 이 글들의 내용을 실제로 고친 날(원장일). 사이트맵 lastmod·rss.xml pubDate 는 이 날이다 — 더 늦은 날이나 게시일로 옮기지 않는다.
@@ -80,13 +81,13 @@ describe("R1 재착지 가이드 정정일 — 화면 날짜까지 올리는 글
   });
 });
 
-describe("R1 재착지 '수정 칩 있는' 10편 — 화면 날짜는 운영 값, 사이트맵·RSS 날짜만 R1 원장일 (ads-01)", () => {
-  it("두 목록은 겹치지 않고, 합치면 R1 원장이 날짜를 올린 가이드 11편이다", () => {
-    expect(SITEMAP_ONLY_SLUGS).toHaveLength(10);
-    expect(new Set([...CONTENT_REVISED_SLUGS, ...SITEMAP_ONLY_SLUGS]).size).toBe(11);
+describe("R1 재착지 '수정 칩 있는' 9편 — 화면 날짜는 운영 값, 사이트맵·RSS 날짜만 R1 원장일 (ads-01)", () => {
+  it("두 목록은 겹치지 않고, 합치면 R1 원장이 날짜를 올린 11편에서 다시 쓴 1편을 뺀 10편이다", () => {
+    expect(SITEMAP_ONLY_SLUGS).toHaveLength(9);
+    expect(new Set([...CONTENT_REVISED_SLUGS, ...SITEMAP_ONLY_SLUGS]).size).toBe(10);
   });
 
-  it("10편은 R1 본문 정정일 행이 없고, 화면 날짜(getGuideContentDate)가 운영 값 2026-10-03 그대로다", () => {
+  it("9편은 R1 본문 정정일 행이 없고, 화면 날짜(getGuideContentDate)가 운영 값 2026-10-03 그대로다", () => {
     for (const slug of SITEMAP_ONLY_SLUGS) {
       const guide = koGuides.find((g) => g.slug === slug);
       expect(guide, slug).toBeDefined();
@@ -99,7 +100,7 @@ describe("R1 재착지 '수정 칩 있는' 10편 — 화면 날짜는 운영 값
     }
   });
 
-  it("10편은 사이트맵 전용 행이 R1 기준일이고, 사이트맵·RSS 날짜(getGuideSitemapDate)는 2026-11-03 이다 — 뒤 묶음이 다시 고친 글은 그날", () => {
+  it("9편은 사이트맵 전용 행이 R1 기준일이고, 사이트맵·RSS 날짜(getGuideSitemapDate)는 2026-11-03 이다 — 뒤 묶음이 다시 고친 글은 그날", () => {
     for (const slug of SITEMAP_ONLY_SLUGS) {
       const guide = koGuides.find((g) => g.slug === slug);
       expect(guide, slug).toBeDefined();

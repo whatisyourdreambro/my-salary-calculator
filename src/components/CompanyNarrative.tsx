@@ -301,7 +301,7 @@ export default function CompanyNarrative({ company }: Props) {
           </li>
           <li>
             <Link href="/guides/year-end-tax-2026" className="text-electric hover:underline">
-              연말정산 환급액 가이드 — 본인 케이스 예시
+              연말정산 가이드
             </Link>
           </li>
           <li>
