@@ -53,5 +53,5 @@ export function officialAverageAnswer(nameShort: string): string {
   const gap = manwon - meanManwon;
   const { rows, units } = regionDistricts({ id: "", nameShort });
   const top = rows.slice(0, 3).map(([name, value]) => `${name} ${formatManwonKorean(value)}`);
-  return `국세청 ${year}년 귀속 통계로 ${formatManwonKorean(manwon)}입니다. ${nameShort}에 사는 근로자 ${Math.round(people / 10_000).toLocaleString("ko-KR")}만 명의 총급여 평균이고, 전국 평균 ${formatManwonKorean(meanManwon)}보다 ${formatManwonKorean(Math.abs(gap))} ${gap > 0 ? "많습니다" : "적습니다"}. 총급여가 1억원을 넘는 사람은 ${over100m}%입니다. 회사가 있는 곳이 아니라 사는 곳으로 나눈 통계입니다.${top.length === 3 ? ` ${units}별로는 ${top.join(", ")} 순으로 높습니다.` : ""}`;
+  return `국세청 ${year}년 귀속 통계로 ${formatManwonKorean(manwon)}입니다. ${nameShort}에 사는 근로자 ${Math.round(people / 10_000).toLocaleString("ko-KR")}만 명의 총급여 평균이고, 전국 평균 ${formatManwonKorean(meanManwon)}보다 ${formatManwonKorean(Math.abs(gap))} ${gap > 0 ? "많습니다" : "적습니다"}. 총급여가 1억원을 넘는 사람은 ${over100m}%입니다.${top.length === 3 ? ` ${units}별로는 ${top.join(", ")} 순으로 높습니다.` : ""}`;
 }

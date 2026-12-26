@@ -34,6 +34,9 @@ export default function RegionDistrictPay({ region }: { region: RegionProfile })
           strongRow={home ? rows.findIndex(([name]) => name === home) : undefined}
         />
       )}
+      {province === "제주" && (
+        <p className="mt-3 text-xs leading-6 text-muted-blue">제주시와 서귀포시는 발표된 표에 이름이 서로 바뀌어 있어, 2024년 귀속 표의 인원에 맞춰 바로잡았습니다.</p>
+      )}
       <p className="mt-3 text-sm leading-7"><Link href="/region" className={link}>전국 시·도 순위</Link>{" · "}<Link href="/fun/salary-rank" className={link}>내 연봉은 상위 몇 %</Link>{" · "}<Link href="/career-stages-2026" className={link}>나이별 평균 연봉</Link></p>
       <WageSource className="mt-2" />
     </section>

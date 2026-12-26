@@ -171,7 +171,7 @@ describe("나이대 안의 위치(국가데이터처 2024년 12월)", () => {
     const thirty = PEER_AGES.find(([, band]) => band === "30~34세")![6];
     expect([300, 400, 500, 600].map((monthly) => Number(topPercentInBrackets(thirty, monthly).toFixed(1)))).toEqual([60.1, 33.5, 17.7, 10.1]);
     // 월 1,000만원부터는 칸이 하나라 그 안의 자리를 지어내지 않는다
-    expect([0, 300, 400, 999, 1_000, 5_000].map((monthly) => peerPositionText(thirty, monthly))).toEqual(["상위 약 99%", "상위 약 60%", "상위 약 34%", "상위 약 2%", "상위 2% 안", "상위 2% 안"]);
+    expect([0, 300, 400, 999, 1_000, 5_000].map((monthly) => peerPositionText(thirty, monthly))).toEqual(["상위 약 99%", "상위 약 60%", "상위 약 33%", "상위 약 1%", "상위 2% 안", "상위 2% 안"]);
   });
 });
 
@@ -266,6 +266,14 @@ describe("화면", () => {
       expect(afterLastAd(html), id).toContain('data-msy-module="region-district-pay"');
       expect(html, id).not.toMatch(/NaN|undefined|Infinity/);
     }
+  });
+
+  it("제주시와 서귀포시는 발표된 표의 이름이 서로 바뀌어 있어 바로잡고, 쪽에 그렇게 적는다", async () => {
+    // 2024년 귀속은 제주시 185,520명·서귀포시 59,507명. 다음 해 표가 바로잡혀 나오면 생성기의 SWAPPED_NAMES 도 지운다
+    expect(nts2025.districts["제주"].map(([name, people]) => [name, people])).toEqual([["제주시", 60_641], ["서귀포시", 188_642]]);
+    expect(DISTRICTS_2025["제주"]).toEqual([["제주시", 3_841], ["서귀포시", 3_726]]);
+    expect(await region("jeju")).toContain("이름이 서로 바뀌어 있어");
+    expect(await region("busan")).not.toContain("이름이 서로 바뀌어 있어");
   });
 
   it("지역 목록은 공식 평균이 높은 곳부터이고 추정인 두 곳은 맨 뒤에 밝혀 둔다", () => {

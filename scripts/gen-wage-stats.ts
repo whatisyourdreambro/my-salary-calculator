@@ -47,6 +47,13 @@ interface Inputs {
 export const inputs: Inputs = JSON.parse(readFileSync(join(ROOT, "scripts/data/official-wage-inputs.json"), "utf8"));
 const { nts2025, nts2024, mods2024 } = inputs;
 
+/**
+ * 국세청의 2025년 귀속 시·군·구 표에는 제주시와 서귀포시의 이름이 서로 바뀌어 있다: 서귀포시가 188,642명으로 주민 수보다 많고,
+ * 2024년 귀속 표(KOSIS 133/DT_133001N_4215)에서는 제주시 185,520명·서귀포시 59,507명이다(2023년 귀속 표도 이번처럼 바뀌어 있다).
+ * 입력 파일에는 발표된 그대로 두고 쪽에 쓸 때 바로잡는다. 다른 226곳은 인원이 모두 2024년의 0.98~1.18배라 이름이 맞다(2026-12-26 대조).
+ */
+const SWAPPED_NAMES: Readonly<Record<string, string>> = { 제주시: "서귀포시", 서귀포시: "제주시" };
+
 /** 발표된 백만원·억원을 만원으로 */
 const MANWON = { nts2025: 100, nts2024: 10_000 } as const;
 const sum = (values: readonly number[]) => values.reduce((total, value) => total + value, 0);
@@ -261,7 +268,7 @@ export function renderFiles(): Record<string, string> {
     "export const DISTRICTS_2025: Readonly<Record<string, readonly (readonly [name: string, meanManwon: number])[]>> = {",
     ...Object.entries(nts2025.districts).flatMap(([province, rows]) => [
       `  ${province}: [`,
-      ...wrap(rows.map(([name, n, p]): [string, number] => [name, mean(p, n)]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko")).map(row), "    "),
+      ...wrap(rows.map(([name, n, p]): [string, number] => [SWAPPED_NAMES[name] ?? name, mean(p, n)]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko")).map(row), "    "),
       "  ],",
     ]),
     "};",

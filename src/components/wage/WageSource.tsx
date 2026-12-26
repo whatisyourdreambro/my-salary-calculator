@@ -17,7 +17,7 @@ export function SourceLink({ href, children }: { href: string; children: ReactNo
 export default function WageSource({ children, className = "" }: { children?: ReactNode; className?: string }) {
   return (
     <div className={`text-xs leading-6 text-muted-blue ${className}`}>
-      <p>{`${year}년 귀속 연말정산을 회사가 신고한 ${filers.toLocaleString("ko-KR")}명의 통계입니다. 그해 몇 달만 일한 사람도 들어 있고 일용근로자는 빠집니다. 총급여는 세금을 떼기 전 한 해 급여에서 식대 같은 비과세를 뺀 금액이고, 평균과 비율은 발표된 합계를 나눠 셈했습니다.`}</p>
+      <p>{`${year}년 귀속 연말정산을 회사가 신고한 ${filers.toLocaleString("ko-KR")}명의 통계입니다. 그해 몇 달만 일한 사람도 들어 있고, 두 회사의 급여를 합쳐 신고하지 않은 사람은 두 번 셀 수 있습니다. 일용근로자는 빠집니다. 총급여는 세금을 떼기 전 한 해 급여에서 식대 같은 비과세를 뺀 금액이고, 평균과 비율은 발표된 합계를 나눠 셈했습니다.`}</p>
       {children}
       <p>출처: <SourceLink href={sourceHref}>{source}</SourceLink></p>
     </div>
