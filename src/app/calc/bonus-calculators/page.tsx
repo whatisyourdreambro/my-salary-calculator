@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     "성과급 절세",
   ].join(", "),
   other: {
-    "article:modified_time": "2026-12-25",
+    "article:modified_time": "2026-12-26",
   },
 };
 

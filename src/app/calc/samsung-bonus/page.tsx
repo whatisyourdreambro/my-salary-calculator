@@ -251,7 +251,7 @@ export const metadata: Metadata = {
     "삼성 임금협상 2026",
   ].join(", "),
   other: {
-    "article:modified_time": "2026-12-25",
+    "article:modified_time": "2026-12-26",
   },
 };
 

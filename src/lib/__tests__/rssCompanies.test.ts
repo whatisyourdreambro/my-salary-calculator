@@ -92,7 +92,7 @@ describe("companyPageModified — sitemap lastmod · RSS pubDate 공용 규칙",
   it("공유 상수를 돌려주지 않는다 (호출부가 결과를 바꿔도 기준일 불변)", () => {
     const d = companyPageModified({});
     d.setUTCFullYear(2000);
-    expect(COMPANY_FAQ_REVIEW_DATE.toISOString().slice(0, 10)).toBe("2026-12-25");
+    expect(COMPANY_FAQ_REVIEW_DATE.toISOString().slice(0, 10)).toBe("2026-12-26");
   });
 });
 
