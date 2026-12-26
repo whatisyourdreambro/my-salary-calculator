@@ -1,9 +1,10 @@
 "use client";
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { Laptop, Info } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import NumberInput from "@/components/NumberInput";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import { fitFigure } from "@/lib/fitFigure";
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
 // 2026 프리랜서/사업소득 종합소득세
@@ -70,11 +71,10 @@ export default function FreelanceTaxPage() {
  </div>
  </div>
 
- <motion.div key={r.totalTax} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
- className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
+ <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
  <div className="bg-primary p-8 text-center">
  <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">실수령 순이익 (세후)</p>
- <p className="text-5xl font-black text-navy tracking-tight">{fmt(r.netIncome2)}<span className="text-2xl ml-1">원</span></p>
+ <p className="whitespace-nowrap text-[length:var(--fit)] leading-[3rem] sm:text-5xl font-black text-navy tracking-tight" style={fitFigure(fmt(r.netIncome2), 8)}><AnimatedNumber value={r.netIncome2} /><span className="text-2xl ml-1">원</span></p>
  <div className="flex justify-center gap-6 mt-5 pt-5 border-t border-white/20">
  <div className="text-center"><p className="text-muted-blue text-xs mb-1">순이익(세전)</p><p className="text-navy font-black">{fmt(r.netIncome)}원</p></div>
  <div className="w-px bg-white/20" />
@@ -100,7 +100,7 @@ export default function FreelanceTaxPage() {
  </div>
  ))}
  </div>
- </motion.div>
+ </div>
 
  {/* 결과 직후 광고 */}
  <CalcResultAd />

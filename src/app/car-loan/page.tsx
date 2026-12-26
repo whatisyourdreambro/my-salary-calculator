@@ -25,7 +25,6 @@ import {
  Fuel,
  ShieldCheck
 } from "lucide-react";
-import { motion } from "framer-motion";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import {
  calculateCarLoan,
@@ -218,12 +217,8 @@ export default function CarLoanPage() {
  <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
 
  <div className="relative z-10 max-w-7xl mx-auto px-4 text-center">
- {/* H1(LCP) 포함 hero — initial={false}로 SSR에서 바로 보이게 (opacity:0 전송 금지) */}
- <motion.div
- initial={false}
- animate={{ opacity: 1, y: 0 }}
- transition={{ duration: 0.6 }}
- >
+ {/* H1(LCP) 포함 hero — 글은 처음부터 보이고 자리만 잡는다 */}
+ <div data-ms-enter="each">
  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-primary-foreground font-medium text-sm mb-6">
  <CarIcon className="w-4 h-4" />
  <span>연봉 기반 차량 비교</span>
@@ -238,7 +233,7 @@ export default function CarLoanPage() {
  할부금뿐만 아니라 유지비, 기회비용까지 고려한 <br className="hidden sm:block" />
  가장 현실적이고 현명한 차량 구매 가이드를 제공합니다.
  </p>
- </motion.div>
+ </div>
  </div>
  </section>
 
@@ -246,9 +241,7 @@ export default function CarLoanPage() {
  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
  {/* Left Panel: Inputs */}
  <div className="lg:col-span-4 space-y-6">
- <motion.div
- initial={{ opacity: 0, x: -20 }}
- animate={{ opacity: 1, x: 0 }}
+ <div
  className="bg-card rounded-2xl shadow-xl border border-border p-6 sticky top-24"
  >
  <div className="flex items-center gap-2 mb-6">
@@ -336,7 +329,7 @@ export default function CarLoanPage() {
  </div>
  </div>
  </div>
- </motion.div>
+ </div>
 
  {/* Sidebar Ad — 데스크톱 전용 (모바일은 인피드 광고로 충분) */}
  <div className="hidden lg:flex justify-center">
@@ -347,16 +340,13 @@ export default function CarLoanPage() {
  {/* Right Panel: Results */}
  <div className="lg:col-span-8 space-y-8">
  {/* Analysis Card */}
- <motion.div
- initial={{ opacity: 0, y: 20 }}
- animate={{ opacity: 1, y: 0 }}
- transition={{ delay: 0.2 }}
+ <div
  className="bg-gradient-to-br from-[#0145F2] to-primary/80 rounded-2xl shadow-xl p-6 text-white relative overflow-hidden"
  >
  <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
 
  <div className="relative z-10">
- <h3 className="text-lg font-medium opacity-90 mb-1">차량 구매 적정 예산</h3>
+ <h3 className="text-lg font-medium opacity-90">차량 구매 적정 예산</h3>
  {/* 원 단위 두 값은 휴대폰에서 뒷값이 잘렸다(24,000,000 원 ~ 42,00…) — 만원 단위로 한 줄에 */}
  <div className="flex flex-wrap items-baseline gap-x-1.5 sm:gap-x-2">
  <span className="text-2xl min-[380px]:text-3xl sm:text-4xl font-bold">
@@ -368,11 +358,11 @@ export default function CarLoanPage() {
  </span>
  <span className="whitespace-nowrap text-base sm:text-xl">만원</span>
  </div>
- <p className="mt-4 text-sm opacity-80 bg-white/10 inline-block px-3 py-1 rounded-full">
+ <p className="mt-2 text-sm opacity-80 bg-white/10 inline-block px-3 py-1 rounded-full">
  💡 연봉의 40~70% 구간입니다.
  </p>
  </div>
- </motion.div>
+ </div>
 
  {/* Results Grid */}
  <div className="space-y-8">
@@ -380,11 +370,7 @@ export default function CarLoanPage() {
  const Icon = categoryIcons[category] || CarIcon;
  return (
  <Fragment key={category}>
- <motion.div
- initial={{ opacity: 0, y: 20 }}
- animate={{ opacity: 1, y: 0 }}
- transition={{ delay: 0.3 + idx * 0.1 }}
- >
+ <div>
  <div className="flex items-center gap-3 mb-4">
  <div className="p-2 bg-secondary rounded-lg">
  <Icon className="w-6 h-6 text-foreground" />
@@ -471,7 +457,7 @@ export default function CarLoanPage() {
  );
  })}
  </div>
- </motion.div>
+ </div>
 
  {/* 카테고리 그룹 2~3개마다 인피드 광고 — InArticleAd 는 동일 슬롯 dedup 이라
  두 번째 위치는 GuideMidAd 사용 (페이지당 슬롯 1회 정책 준수) */}

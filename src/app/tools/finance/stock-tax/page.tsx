@@ -1,9 +1,10 @@
 "use client";
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { TrendingUp, Info } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import NumberInput from "@/components/NumberInput";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import { fitFigure } from "@/lib/fitFigure";
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
 // 2026 주식 양도소득세 (국내 대주주 & 해외주식)
@@ -82,11 +83,10 @@ export default function StockTaxPage() {
  )}
  </div>
 
- <motion.div key={r.total} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
- className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
+ <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
  <div className="bg-primary p-8 text-center">
  <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">납부 세금 합계</p>
- <p className="text-5xl font-black text-navy tracking-tight">{fmt(r.total)}<span className="text-2xl ml-1">원</span></p>
+ <p className="whitespace-nowrap text-[length:var(--fit)] leading-[3rem] sm:text-5xl font-black text-navy tracking-tight" style={fitFigure(fmt(r.total), 8)}><AnimatedNumber value={r.total} /><span className="text-2xl ml-1">원</span></p>
  <p className="text-muted-blue text-sm mt-2">실효세율: {r.effectiveRate.toFixed(1)}%</p>
  <p className="text-navy font-bold mt-1">순수익: {fmt(profit - loss - r.total)}원</p>
  </div>
@@ -106,7 +106,7 @@ export default function StockTaxPage() {
  </div>
  ))}
  </div>
- </motion.div>
+ </div>
 
  {/* 결과 직하 광고 */}
  <CalcResultAd />

@@ -1,10 +1,10 @@
 "use client";
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { TrendingUp } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { compoundDisplayRatios } from "@/lib/compoundDisplay";
 import NumberInput from "@/components/NumberInput";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import { fill } from "@/components/motion/Meter";
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
@@ -69,11 +69,10 @@ export default function CompoundCalculatorPage() {
  </div>
  </div>
 
- <motion.div key={r.finalBalance} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
- className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
+ <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
  <div className="bg-primary px-4 py-8 sm:px-8 text-center">
  <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">{years}년 후 최종 자산</p>
- <p className="text-3xl min-[360px]:text-4xl sm:text-5xl font-black text-navy tracking-tight">{fmt(r.finalBalance)}<span className="text-2xl ml-1">원</span></p>
+ <p className="text-3xl min-[360px]:text-4xl sm:text-5xl font-black text-navy tracking-tight"><AnimatedNumber value={r.finalBalance} /><span className="text-2xl ml-1">원</span></p>
  <div className="flex justify-center gap-2 min-[360px]:gap-3 sm:gap-8 mt-5 pt-5 border-t border-white/20">
  <div className="text-center"><p className="text-muted-blue text-xs mb-1">총 납입원금</p><p className="text-xs min-[380px]:text-sm sm:text-base text-navy font-black">{fmt(r.totalPrincipal)}원</p></div>
  <div className="w-px bg-white/20" />
@@ -92,7 +91,7 @@ export default function CompoundCalculatorPage() {
  </div>
  {r.totalPrincipal === 0 && <p className="mt-3 text-sm text-faint-blue">투자금이 0원이므로 수익 배율은 계산하지 않습니다. 초기 투자금이나 월 적립금을 입력해보세요.</p>}
  </div>
- </motion.div>
+ </div>
 
  {/* 결과 직후 광고 */}
  <CalcResultAd />

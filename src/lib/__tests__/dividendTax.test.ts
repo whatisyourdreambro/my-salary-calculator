@@ -196,7 +196,7 @@ describe("calcDividendTax — 금융소득 몫 (화면 머리 금액)", () => {
     const { readFileSync } = await import("node:fs");
     const { resolve } = await import("node:path");
     const page = readFileSync(resolve(process.cwd(), "src/app/tools/finance/dividend-tax/page.tsx"), "utf8");
-    expect(page).toContain("{fmt(r.financialTotal)}");
+    expect(page).toContain("<AnimatedNumber value={r.financialTotal} />");
     expect(page).toContain('{ label: "세금 합계", value: r.financialTotal, main: true }');
     expect(page).not.toContain("{fmt(r.total)}");
   });

@@ -1,9 +1,10 @@
 "use client";
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { CreditCard } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import NumberInput from "@/components/NumberInput";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import { fitFigure } from "@/lib/fitFigure";
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
 export default function InstallmentPage() {
@@ -75,11 +76,10 @@ export default function InstallmentPage() {
  </div>
  </div>
 
- {r ? <motion.div key={r.monthly} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
- className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-8">
+ {r ? <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-8">
  <div className="bg-primary p-8 text-center">
  <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">월 납부액</p>
- <p className="text-5xl font-black text-navy tracking-tight">{fmt(r.monthly)}<span className="text-2xl ml-1">원</span></p>
+ <p className="whitespace-nowrap text-[length:var(--fit)] leading-[3rem] sm:text-5xl font-black text-navy tracking-tight" style={fitFigure(fmt(r.monthly), 8)}><AnimatedNumber value={r.monthly} /><span className="text-2xl ml-1">원</span></p>
  <div className="flex justify-center gap-8 mt-5 pt-5 border-t border-white/20">
  <div className="text-center"><p className="text-muted-blue text-xs mb-1">총 납부액</p><p className="text-navy font-black">{fmt(r.totalPayment)}원</p></div>
  <div className="w-px bg-white/20" />
@@ -88,7 +88,7 @@ export default function InstallmentPage() {
  <div className="text-center"><p className="text-muted-blue text-xs mb-1">이자 비율</p><p className="text-navy font-black">{r.totalPayment > 0 ? (r.totalInterest / r.totalPayment * 100).toFixed(1) : 0}%</p></div>
  </div>
  </div>
- </motion.div> : <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">원금과 이자율을 0 이상인 유효한 숫자로 입력해 주세요.</p>}
+ </div> : <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">원금과 이자율을 0 이상인 유효한 숫자로 입력해 주세요.</p>}
 
  </div>
  </main>

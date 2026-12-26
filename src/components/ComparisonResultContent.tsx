@@ -3,7 +3,6 @@
 import { companies, type CompanyProfile } from "@/lib/companyData";
 import { ArrowLeft, Trophy } from "lucide-react";
 import Link from "@/components/AppLink";
-import { motion } from "framer-motion";
 import {
  Radar,
  RadarChart,
@@ -168,10 +167,7 @@ export default function ComparisonResultContent({ slug }: ComparisonResultConten
  </div>
 
  {/* Winner Badge */}
- <motion.div
- initial={{ scale: 0.8, opacity: 0 }}
- animate={{ scale: 1, opacity: 1 }}
- transition={{ delay: 0.5, type: "spring" }}
+ <div
  className="bg-gradient-to-br from-primary/20 to-primary/30 border border-primary/50 rounded-3xl p-6 text-center relative overflow-hidden"
  >
  <div className="absolute inset-0 bg-primary/10 blur-xl" />
@@ -181,7 +177,7 @@ export default function ComparisonResultContent({ slug }: ComparisonResultConten
  <p className="text-sm text-muted-foreground mt-2">
  평균 연봉이 더 높습니다.
  </p>
- </motion.div>
+ </div>
  </div>
 
  {/* Right: Company B */}

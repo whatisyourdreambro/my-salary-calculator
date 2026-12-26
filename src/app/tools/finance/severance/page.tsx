@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { Briefcase, Info } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import NumberInput from "@/components/NumberInput";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import { fitFigure } from "@/lib/fitFigure";
 import { calcLegalSeveranceResult, DEFAULT_END_DATE, DEFAULT_START_DATE } from "./legalSeverance";
 // 2026 퇴직소득세 계산 (환산급여 방식) — '퇴직금 직접 입력' 모드 전용
 // ('법정 퇴직금 자동계산' 모드는 정본 calculateSeverancePay 의 세액을 그대로 쓴다 — legalSeverance.ts)
@@ -167,11 +168,10 @@ export default function SeveranceCalculatorPage() {
  </div>
 
  {/* Result */}
- <motion.div key={r.netPay} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
- className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
+ <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
  <div className="bg-primary p-8 text-center">
  <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">실수령 퇴직금 (세후)</p>
- <p className="text-5xl font-black text-navy tracking-tight">{fmt(r.netPay)}<span className="text-2xl ml-1">원</span></p>
+ <p className="whitespace-nowrap text-[length:var(--fit)] leading-[3rem] sm:text-5xl font-black text-navy tracking-tight" style={fitFigure(fmt(r.netPay), 8)}><AnimatedNumber value={r.netPay} /><span className="text-2xl ml-1">원</span></p>
  <div className="flex justify-center gap-6 mt-5 pt-5 border-t border-white/20">
  <div className="text-center"><p className="text-muted-blue text-xs mb-1">세금 합계</p><p className="text-navy font-black">{fmt(r.totalTax)}원</p></div>
  <div className="w-px bg-white/20" />
@@ -193,7 +193,7 @@ export default function SeveranceCalculatorPage() {
  </div>
  ))}
  </div>
- </motion.div>
+ </div>
 
  {/* 결과 직후 광고 */}
  <CalcResultAd />

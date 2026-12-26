@@ -3,10 +3,10 @@
 // 계산기 폼 + 결과만 담당하는 클라이언트 컴포넌트.
 // 제목·FAQ·JSON-LD·가이드 본문은 서버 컴포넌트인 page.tsx가 보유한다 (이중 H1/FAQ 방지).
 import { useId, useState, useMemo } from "react";
-import { motion } from "framer-motion";
 import { Info } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import NumberInput from "@/components/NumberInput";
+import AnimatedNumber from "@/components/AnimatedNumber";
 
 export default function IRPCalculatorClient() {
  const fieldId = useId();
@@ -68,20 +68,17 @@ export default function IRPCalculatorClient() {
  </div>
 
  {/* Result */}
- <motion.div
- key={result.taxCredit}
- initial={{ opacity: 0, y: 10 }}
- animate={{ opacity: 1, y: 0 }}
+ <div
  className="mt-8 px-4 py-8 sm:px-8 bg-primary rounded-xl text-center"
  >
  <p className="text-primary-foreground/70 text-sm font-bold uppercase tracking-widest mb-2">예상 세액공제액</p>
  <p className="text-3xl min-[380px]:text-4xl sm:text-5xl font-black text-navy tracking-tight">
- {result.taxCredit.toLocaleString('ko-KR')}원
+ <AnimatedNumber value={result.taxCredit} suffix="원" />
  </p>
  <p className="text-primary-foreground/70 text-sm mt-2">
  공제 대상 납입액: {result.deductibleBase.toLocaleString('ko-KR')}원 × {(result.rate * 100).toFixed(1)}%
  </p>
- </motion.div>
+ </div>
 
  {/* 결과 직하 광고 */}
  <CalcResultAd />
