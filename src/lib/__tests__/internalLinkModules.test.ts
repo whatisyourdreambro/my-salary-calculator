@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
 
-/** 모듈 파일 → 기대 data-msy-module id (≤60종 — GA4 position 측정기준 카디널리티, 아래 MAX_MODULE_IDS 주석) */
+/** 모듈 파일 → 기대 data-msy-module id (≤70종 — GA4 position 측정기준 카디널리티, 아래 MAX_MODULE_IDS 주석) */
 const MODULES: Record<string, string[]> = {
   "src/app/guides/[slug]/GuidePageClient.tsx": ["guide-primary-calculator"],
   "src/components/CompanyIndustryRank.tsx": ["industry-rank"],
@@ -159,7 +159,8 @@ const SELF_TRACKED = [
 // industry-after-ads) — 을 더하면 45종이다. GA4 이벤트 범위 맞춤 측정기준의 절삭은 일 고유값 500개에서 일어나므로
 // 수십 종은 (other) 로 묶이지 않는다. 운영 중인 id 를 합치면 클릭 집계가 끊기므로 상한만 올린다.
 // 2026-12-25: 50 → 60. 마지막 광고 아래 새 표·링크(회사·지역·업종·직업 가이드·2027 봉급표)로 51종 — 근거는 위와 같다.
-const MAX_MODULE_IDS = 60;
+// 2026-12-26: 60 → 70. 새 주소 묶음(기관·계급·직업 쪽)의 서로 이동 링크까지 — 근거는 위와 같다(하루 행 수가 아니라 종류 수라 넉넉하다).
+const MAX_MODULE_IDS = 70;
 const ATTR_RE = /data-msy-module="([a-z0-9-]+)"/g;
 
 /** 광고·쿠팡 컴포넌트 — 모듈 속성을 단 요소 안에 있으면 안 된다(광고 클릭은 ad_unit_click 몫, 속성은 링크 목록만 감싼다) */
@@ -213,7 +214,7 @@ describe("내부 링크 모듈 계측", () => {
     }
   });
 
-  it("등재한 파일의 모듈 id 종류가 60개 이하이고 파일 간에 겹치지 않는다", () => {
+  it("등재한 파일의 모듈 id 종류가 70개 이하이고 파일 간에 겹치지 않는다", () => {
     const fileOf = new Map<string, string>();
     for (const file of Object.keys(MODULES)) {
       for (const m of read(file).matchAll(ATTR_RE)) {
