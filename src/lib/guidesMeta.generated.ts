@@ -1055,7 +1055,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "career-change-mid-level",
   "title": "직급별 연봉 2026 — 사원, 대리·과장·차장·부장, 임원",
-  "description": "사무직 사원급 4,135만·대리급 5,404만·과장급 7,546만·부장급 9,255만원(2024년 추정).",
+  "description": "사무직 사원급 4,135만·대리 5,404만·과장 7,546만·부장 9,255만원(2024년 추정).",
   "category": "커리어",
   "tags": [
    "경력 이직",
@@ -1194,7 +1194,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "big-corp-vs-mid-2026",
   "title": "대기업·중견기업·중소기업 평균 연봉 2026: 나이·경력별",
-  "description": "2024년 말 월평균은 대기업 613만원, 중소기업 307만원입니다. 중견기업 평균 연봉은 5,135만원입니다.",
+  "description": "2024년 말 월평균은 대기업 613만원, 중소기업 307만원. 중견기업 연봉은 5,135만원(잡코리아).",
   "category": "커리어",
   "tags": [
    "대기업",
@@ -1206,7 +1206,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-22",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5085
+  "contentChars": 5111
  },
  {
   "slug": "foreign-company-korea-2026",
@@ -1246,7 +1246,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "industry-best-jobs-2026",
   "title": "생산직·사무직 연봉 평균 2026 — 고졸 생산직, 경력별",
-  "description": "2025년 평균 연봉은 사무직 5,930만원, 생산직 5,058만원입니다. 고졸 생산직은 4,888만원입니다.",
+  "description": "2025년 평균 연봉은 사무직 5,930만원, 생산직 5,058만원(고졸 4,888만원)입니다.",
   "category": "커리어",
   "tags": [
    "연봉 순위",
@@ -1258,7 +1258,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-08",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6376
+  "contentChars": 6391
  },
  {
   "slug": "first-home-2026-strategy",

@@ -436,7 +436,7 @@ export const negotiationGuides = [
  {
  slug: "career-change-mid-level",
  title: "직급별 연봉 2026 — 사원, 대리·과장·차장·부장, 임원",
- description: "사무직 사원급 4,135만·대리급 5,404만·과장급 7,546만·부장급 9,255만원(2024년 추정).",
+ description: "사무직 사원급 4,135만·대리 5,404만·과장 7,546만·부장 9,255만원(2024년 추정).",
  category: "커리어",
  tags: ["경력 이직", "시니어", "리더십", "임원"],
  level: "고급" as const,
@@ -462,7 +462,7 @@ ${OFFICE.map(([mean, , median], i) => row(GRADE_NAMES[i], strong(won(mean)), won
 ${OFFICE.map(([, , , , small, big], i) => row(GRADE_NAMES[i], annualCell(small), annualCell(big))).join("\n")}
 </tbody>
 </table>
-<p>같은 추정치를 일터 한 곳의 직원 수로 나눈 평균입니다. 과장·차장급은 300명 이상인 곳이 1,919만원, 부장급은 2,190만원 많습니다. 100명이 안 되는 일터는 이 자료에 없습니다.</p>
+<p>같은 추정치를 일터 한 곳의 직원 수로 나눈 평균입니다. 과장·차장급은 300명 이상인 곳이 1,919만원, 부장급은 2,190만원 많습니다.</p>
 
 <h2>중소기업 대리·과장·부장 연봉</h2>
 <table class="w-full text-sm">
@@ -471,7 +471,7 @@ ${OFFICE.map(([, , , , small, big], i) => row(GRADE_NAMES[i], annualCell(small),
 ${SME_GRADE_SURVEY_2022.map(([grade, pay]) => row(grade, strong(won(pay)), netMonth(pay))).join("\n")}
 </tbody>
 </table>
-<p>잡코리아가 2022년 4월 중소기업에 다니는 4년제 대졸 직장인 969명에게 물은 평균입니다. 저희가 찾은 중소기업 직급별 조사 가운데 가장 새것이지만 2022년 금액입니다.</p>
+<p>잡코리아가 2022년 4월 중소기업에 다니는 4년제 대졸 직장인 969명에게 물은 평균입니다. 업종을 가리지 않은 조사로는 저희가 찾은 가장 새것이지만 2022년 금액입니다.</p>
 
 <h2>대기업 대리·과장·부장 연봉</h2>
 <table class="w-full text-sm">
@@ -480,7 +480,7 @@ ${SME_GRADE_SURVEY_2022.map(([grade, pay]) => row(grade, strong(won(pay)), netMo
 ${BIG_COMPANY_GRADE_ESTIMATE_2022.map(([grade, pay]) => row(grade, strong(won(pay)), netMonth(pay))).join("\n")}
 </tbody>
 </table>
-<p>사람인이 2022년 1월에 낸 매출 100대 기업의 추정치입니다. 94곳의 사업보고서와 국민연금 자료로 셈했고, 회사에 물은 값이 아닙니다. 은행은 연차보고서에 직급별 평균을 공시합니다. 2025년 은행 12곳의 가운데 값은 책임자(흔히 과장·차장)가 약 ${won(BANK_GRADE_MIDDLE_2025.manager)}이고 성과급이 들어 있습니다.</p>
+<p>사람인이 2022년 1월에 낸 매출 100대 기업의 추정치입니다. 94곳의 사업보고서와 국민연금 자료로 셈했고, 회사에 물은 값이 아닙니다. 위의 표들과는 해나 회사가 달라 서로 빼면 안 됩니다. 은행 12곳이 공시한 2025년 책임자(흔히 과장·차장) 평균은 가운데 값이 약 ${won(BANK_GRADE_MIDDLE_2025.manager)}이고 성과급이 들어 있습니다.</p>
 
 <h2>대기업 임원 연봉</h2>
 <table class="w-full text-sm">
@@ -498,7 +498,7 @@ ${EXEC_PAY_BY_EMPLOYEES_2025.map(([size, , pay]) => row(size, strong(won(pay)), 
 ${PAY_BY_CAREER_2025.map(([years, all, college]) => row(years, annualCell(all), annualCell(college))).join("\n")}
 </tbody>
 </table>
-<p>고용노동부가 2025년 6월에 조사한 상용직의 평균이고, 초과수당과 상여금이 들어 있습니다. 중견기업의 대리·과장 연봉만 따로 낸 자료는 찾지 못했습니다. 중견기업의 연차별 평균은 <a href="/guides/big-corp-vs-mid-2026">대기업·중견기업·중소기업 평균 연봉</a>에 있습니다.</p>
+<p>고용노동부가 2025년 6월에 조사한 상용직의 평균이고, 초과수당과 상여금이 들어 있습니다. 경력은 지금 하는 일을 한 햇수입니다. 중견기업의 대리·과장 연봉만 따로 낸 자료는 찾지 못했지만, 연차별 평균은 <a href="/guides/big-corp-vs-mid-2026">대기업·중견기업·중소기업 평균 연봉</a>에 있습니다.</p>
 <p class="text-sm">기준일: 2026-12-26. 은행·회사별 직급 표와 출처는 이 글 맨 아래에 있습니다.</p>
 `.trim(),
  },

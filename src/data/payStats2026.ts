@@ -72,7 +72,7 @@ export const WORKPLACE_SIZE_PAY_2025 = [
 ] as const;
 export const WORKPLACE_UNDER_300_PAY_2025 = 4783;
 
-/** 같은 조사의 산업별 [업종, 300명 미만, 300명 이상, 300명 미만 ÷ 300명 이상(%)] — 300명 이상 값이 없는 업종은 뺐다 */
+/** 같은 조사의 산업별 [업종, 300명 미만, 300명 이상, 300명 미만 ÷ 300명 이상(%)] — 300명 이상 값이 없는 광업·수도업과 부동산, 예술·스포츠, 협회·수리는 싣지 않았다 */
 export const INDUSTRY_SIZE_PAY_2025 = [
   ["금융·보험", 8963, 11298, 79.3],
   ["제조", 5000, 9960, 50.2],
@@ -138,7 +138,7 @@ export const LATE_TWENTIES_PAY_2025 = [
   ["5~9명", 3384, 3402, 3086],
 ] as const;
 
-/** 교육부 2024년 졸업자 취업통계 — 졸업한 해 직장에 다닌 사람의 월평균 소득(만원/월) */
+/** 교육부 2024년 졸업자 취업통계 — 2023년 8월과 2024년 2월 졸업자 가운데 2024년 말 직장(건강보험 직장가입)에 다닌 사람의 월평균 소득(만원/월) */
 export const GRADUATE_MONTHLY_2024 = { junior: 269.3, college: 314.6 } as const;
 
 /** 공공기관·지방공기업 491곳의 2025년 신입 초임 가운데 값. 성과상여금을 넣은 곳(144)과 넣지 않은 곳(347)이 섞여 있다 */
@@ -158,9 +158,9 @@ export const FIRST_JOB_MONTHLY_2026 = [
 
 /** 고졸·전문대졸 신입의 금액을 밝힌 곳 [회사, 쪽 주소, 누구, 해, 금액, 자료 이름, 자료 주소] — 뜻과 해가 달라 순위로 만들지 않는다 */
 export const SCHOOLING_ENTRY_EXAMPLES = [
-  ["한국항공우주산업(KAI)", "/salary-db/kai", "직업계고 졸업 신입, 교육과 인턴 뒤 정규직", 2026, "약 7,000만원", "교육부 관계자의 설명, 파이낸셜뉴스 2026-08-31", "https://v.daum.net/v/20260831120223202"],
-  ["한국전력공사", "/salary-db/kepco", "고졸 4직급 신입", 2026, "약 4,200만원", "2026년 6월 채용 공고, 퍼블릭타임스 2026-05-30", "https://www.public25.com/news/articleView.html?idxno=47346"],
-  ["한국수자원공사", "/salary-db/k-water", "고졸 시설운영직 신입, 성과급 제외", 2026, "약 3,200만원", "2026년 4월 채용 공고", "https://m.kwater.or.kr/web/download/recr/2026/04/2026_2st_recruit_info_faci02_final.pdf"],
+  ["한국항공우주산업(KAI)", "/salary-db/kai", "직업계고 졸업 신입, 교육과 인턴 뒤 정규직. 성과급이 들었는지는 기사에 없음", 2026, "약 7,000만원", "교육부 관계자의 설명, 파이낸셜뉴스 2026-08-31", "https://v.daum.net/v/20260831120223202"],
+  ["한국전력공사", "/salary-db/kepco", "고졸 4직급 신입", 2026, "약 4,200만원", "6월 채용 공고, 퍼블릭타임스 2026-05-30", "https://www.public25.com/news/articleView.html?idxno=47346"],
+  ["한국수자원공사", "/salary-db/k-water", "고졸 시설운영직 신입, 성과급 제외", 2026, "약 3,200만원", "4월 채용 공고", "https://m.kwater.or.kr/web/download/recr/2026/04/2026_2st_recruit_info_faci02_final.pdf"],
   ["농심", "/salary-db/nongshim", "2~3년제 졸업 공무직 신입, 2교대", 2026, "3,900만원+α", "채용 공고", "https://recruit.nongshim.com/recruit/notice/view?companyCd=01&useYear=2026&useSeq=31"],
   ["오뚜기", "/salary-db/ottogi", "국내 공장 생산 직군 신입", 2025, "3,599만원", "보고서의 최저임금 대비 비율(124.6%)로 셈함", "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260804000480"],
 ] as const;
@@ -403,7 +403,7 @@ export const PRODUCTION_PAY_COMPANIES_2025 = [
 
 /**
  * 생산직이 많지만 사업보고서에 따로 적지 않는 회사의 전 직원 평균(2025년) [회사, 쪽 주소, 평균 급여, 근속(년)] — 생산직만의 평균이 아니다.
- * 회사가 적은 1인 평균 급여다. HD현대중공업은 전자공시 API 에 1인 평균이 비어 있어 급여총액을 인원으로 나누면 9,470만원이 되지만, 2025년 12월에 합친
+ * 회사가 남녀와 부문으로 나눠 적은 1인 평균을 연말 인원으로 묶은 값이다(급여총액을 인원으로 나눈 /salary-db/ranking 의 금액과 조금 다르다). HD현대중공업은 전자공시 API 에 1인 평균이 비어 있어 급여총액을 인원으로 나누면 9,470만원이 되지만, 2025년 12월에 합친
  * HD현대미포의 1~11월 급여가 총액에서 빠져 있어 틀린 값이다. 사업보고서 합계 줄의 1억 1,422만원을 쓴다(접수번호 20260320000859, 2026-12-26 원문 확인).
  */
 export const MAKER_WHOLE_STAFF_PAY_2025 = [
@@ -447,6 +447,8 @@ export const PAY_STAT_LINKS = {
   smeDaily: "https://kosis.kr/statHtml/statHtml.do?orgId=340&tblId=DT_D8001_C",
   productionEntry: "https://v.daum.net/v/20250108050112321",
   kaiHighSchool: "https://v.daum.net/v/20260831120223202",
+  kiaReport: "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260701000677",
+  hhiReport: "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260820000399",
   graduates: "https://eiec.kdi.re.kr/policy/materialView.do?num=275490",
   firstJob: "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1DE9080S",
   saraminEntry: "https://magazine.hankyung.com/business/article/202508112368b",

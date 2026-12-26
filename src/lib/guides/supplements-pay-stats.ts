@@ -35,7 +35,7 @@ import {
   WORKPLACE_SIZE_PAY_2025,
   WORKPLACE_UNDER_300_PAY_2025,
 } from "@/data/payStats2026";
-import { GRADE_NAMES, NET_BASIS, PRODUCTION_ROWS, annualCell, bareCell, companyLink, monthCell, netMonth, row, strong, won, wonShort } from "@/lib/payStatsText";
+import { GRADE_NAMES, NET_BASIS, PRODUCTION_ROWS, annualCell, annualCellOneLine, bareCell, companyLink, monthCell, netMonth, row, strong, won, wonShort } from "@/lib/payStatsText";
 
 const out = (href: string, text: string) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 const pct = (value: number) => `${value.toFixed(1)}%`;
@@ -68,7 +68,7 @@ ${WORKPLACE_SIZE_PAY_2025.map(([size, pay]) => row(size, strong(won(pay)), netMo
 ${INDUSTRY_SIZE_PAY_2025.map(([industry, small, big, ratio]) => row(industry, annualCell(small), annualCell(big), `${Math.round(ratio)}%`)).join("\n")}
 </tbody>
 </table>
-<p>같은 조사를 업종으로 나눈 값입니다. 비율은 300명 이상인 일터의 연봉을 100%로 놓았을 때 300명 미만 일터의 연봉입니다. 전기·가스업은 거의 같고, 제조업과 병원·복지는 절반쯤입니다. 시설관리·파견은 작은 일터가 더 높습니다.</p>
+<p>같은 2025년 조사를 업종으로 나눈 값입니다. 비율은 300명 이상인 일터의 연봉을 100%로 놓았을 때 300명 미만 일터의 연봉입니다. 전기·가스업은 거의 같고, 제조업과 병원·복지는 절반쯤입니다. 시설관리·파견은 작은 일터가 더 높습니다.</p>
 
 <h2>같은 회사에 오래 다닐수록</h2>
 <table class="w-full text-sm">
@@ -119,7 +119,7 @@ ${FILING_PAY_BY_EMPLOYEES_2025.map(([size, companies, pay]) => row(size, `${comp
 <ul>
 <li>국가데이터처 ${out(LINK.mods, "2024년 임금근로일자리 소득 결과")}(2026-02-23 발표, 2024년 12월 기준). 다음 발표는 2027년 2월 예정입니다</li>
 <li>고용노동부 ${out(LINK.workplace, "사업체노동력조사")}(2025년 1~12월 평균)</li>
-<li>잡코리아 ${out(LINK.jobkorea, "2027 연봉 벤치마크 리포트")}(2026-11-05 공개). 회사 수와 회사 크기를 나눈 기준은 리포트에 적혀 있지 않습니다</li>
+<li>잡코리아 ${out(LINK.jobkorea, "2027 연봉 벤치마크 리포트")}(2026-11-05 공개). 어느 해 연봉인지, 회사가 몇 곳인지, 크기를 어떻게 나눴는지는 리포트에 적혀 있지 않습니다</li>
 <li>중소벤처기업연구원의 임금 격차 분석(${out(LINK.kosi, "베이비뉴스 2026-06-09")}) · 중소벤처기업부 ${out(LINK.sme, "중소기업기본통계")}(2024년)</li>
 <li>${out(LINK.dart, "금융감독원 전자공시")}의 2025년 사업보고서. 가운데 값은 머니샐러리가 셈했습니다</li>
 </ul>
@@ -169,7 +169,7 @@ ${GRADE_NAMES.map((_, i) => row(`${i + 1}단계`, annualCell(GRADE_PAY_2024.rese
 ${OFFICE_GRADE_BY_SERVICE_2024.map(([years, ...pays]) => row(years, ...pays.map(bareCell))).join("\n")}
 </tbody>
 </table>
-<p>같은 추정치의 사무관리직을 지금 회사에서 일한 햇수로 나눈 연봉 평균입니다. 단위는 만원이고 아래 줄은 세후 월급입니다.</p>
+<p>같은 추정치의 사무관리직을 지금 회사에서 일한 햇수로 나눈 연봉 평균입니다. 단위는 만원이고 작은 글씨는 세후 월급입니다.</p>
 
 <h2>은행 행원·책임자·관리자 연봉 (2025년)</h2>
 <table class="w-full text-sm">
@@ -180,13 +180,13 @@ ${row(strong("가운데 값"), strong(wonShort(BANK_GRADE_MIDDLE_2025.staff)), s
 ${row("세후 월급", netMonth(BANK_GRADE_MIDDLE_2025.staff), netMonth(BANK_GRADE_MIDDLE_2025.manager), netMonth(BANK_GRADE_MIDDLE_2025.head))}
 </tbody>
 </table>
-<p>은행이 해마다 내는 연차보고서의 1인 평균 보수로, 성과급과 수당이 모두 들어 있습니다. 흔히 책임자는 과장·차장, 관리자는 부지점장·부장을 뜻하지만 나누는 선은 은행마다 조금 다릅니다. 절반쯤은 1,000만원 단위로만 적었습니다. 세후는 가운데 값으로 셈했습니다.</p>
+<p>은행이 해마다 내는 연차보고서의 1인 평균 보수로, 성과급과 수당이 모두 들어 있습니다. 흔히 책임자는 과장·차장, 관리자는 부지점장·부장을 뜻하지만 나누는 선은 은행마다 조금 다릅니다. 다섯 곳은 1,000만원 단위로만 적었습니다. 세후는 가운데 값으로 셈했습니다.</p>
 
 <h2>회사가 보고서에 적은 직급별 급여 (2025년)</h2>
 <table class="w-full text-sm">
 <thead><tr><th>회사와 직급</th><th>남자</th><th>여자</th></tr></thead>
 <tbody>
-${COMPANY_GRADE_REPORTS_2025.map(([company, grade, men, women, what]) => row(`${company} ${grade}<br><span class="text-xs">${what}</span>`, annualCell(men), annualCell(women))).join("\n")}
+${COMPANY_GRADE_REPORTS_2025.map(([company, grade, men, women, what]) => row(`${company} ${grade}<br><span class="text-xs">${what}</span>`, annualCellOneLine(men), annualCellOneLine(women))).join("\n")}
 </tbody>
 </table>
 <p>2026년에 낸 지속가능경영보고서의 평균입니다. 현대자동차는 사무·연구직만입니다. 성과급이 들었는지와 직급을 묶는 방법이 회사마다 달라 회사끼리 견주기는 어렵습니다.</p>
@@ -198,7 +198,7 @@ ${COMPANY_GRADE_REPORTS_2025.map(([company, grade, men, women, what]) => row(`${
 ${EXEC_PAY_TOP_2025.map(([name, id, people, pay]) => row(companyLink(name, `/salary-db/${id}`), strong(won(pay)), netMonth(pay), `${people}명`)).join("\n")}
 </tbody>
 </table>
-<p>직원 5,000명 이상 회사의 사업보고서에 적힌 미등기임원 1인 평균 보수입니다. 성과급이 들어 있어 해마다 크게 바뀝니다. 퇴직금이 섞였다고 적은 회사는 뺐습니다.</p>
+<p>직원 5,000명 이상 회사의 사업보고서에 적힌 미등기임원 1인 평균 보수입니다. 성과급이 들어 있어 해마다 크게 바뀔 수 있습니다. 퇴직금이 섞였다고 적은 회사는 뺐습니다.</p>
 
 <h2>회사별 직급 연봉표</h2>
 <p>${GRADE_TABLE_COMPANIES.map(([name, id]) => `<a href="/salary-db/${id}">${name} 직급별 연봉</a>`).join(" · ")}</p>
@@ -218,18 +218,18 @@ ${EXEC_PAY_TOP_2025.map(([name, id, people, pay]) => row(companyLink(name, `/sal
 <li><strong>Q. 과장 평균 연봉은 얼마인가요?</strong> — 고용노동부의 2024년 추정에서 과장·차장급(실무 전문가) 사무직은 ${won(OFFICE[2][0])}입니다. 중소기업 과장은 2022년 잡코리아 조사에서 ${won(SME_GRADE_SURVEY_2022[2][1])}이었습니다.</li>
 <li><strong>Q. 부장 연봉 1억원은 높은 편인가요?</strong> — 2024년 추정으로 직원 300명 이상 일터에서는 평균(${won(OFFICE[3][5])})과 비슷하고, 100~299명 일터에서는 평균(${won(OFFICE[3][4])})보다 높습니다.</li>
 <li><strong>Q. 대기업 임원 연봉은 얼마인가요?</strong> — 2025년 직원 1,000명 이상 회사 ${EXEC_PAY_1000_PLUS_2025.companies}곳의 미등기임원 평균 보수는 가운데 값이 ${won(EXEC_PAY_1000_PLUS_2025.median)}입니다. 직원 5,000명 이상 회사는 ${won(EXEC_PAY_BY_EMPLOYEES_2025[2][2])}입니다.</li>
-<li><strong>Q. 중소기업 과장·부장 연봉은 왜 2022년 금액인가요?</strong> — 정부 추정에는 직원 100명 미만인 일터가 없고, 그 뒤에 직급 이름으로 낸 조사를 찾지 못했습니다. 한국노동연구원이 조사한 자동차부품 회사 81곳(직원 30명 이상)의 2023년 사무직은 과장·차장 5,034만원, 부장·팀장 6,509만원이 가운데 값입니다.</li>
+<li><strong>Q. 중소기업 과장·부장 연봉은 왜 2022년 금액인가요?</strong> — 정부 추정에는 직원 100명 미만인 일터가 없고, 그 뒤에 업종을 가리지 않고 직급별로 물은 조사를 찾지 못했습니다. 한 업종만 보면, 한국노동연구원이 조사한 자동차부품 회사 81곳(직원 30명 이상)의 2023년 사무직은 과장·차장 5,034만원, 부장·팀장 6,509만원이 가운데 값입니다.</li>
 </ul>
 
 <h2>출처</h2>
 <ul>
-<li>고용노동부·한국고용정보원 ${out(LINK.grade, "임금직업포털 직급별 임금정보")}. 고용형태별 조사 세 해치를 2024년에 맞춘 추정치이고, 직급은 이 조사의 시범 항목입니다</li>
+<li>고용노동부·한국고용정보원 ${out(LINK.grade, "임금직업포털 직급별 임금정보")}. 고용형태별 조사 3년치를 2024년에 맞춘 추정치이고 임원은 빠져 있습니다. 직급은 이 조사의 시범 항목입니다</li>
 <li>잡코리아 2022년 연봉과 경력 연차 조사(${out(LINK.smeGrade, "jobsN 2022-04-28")}) · 사람인 100대 기업 연봉 추정(${out(LINK.bigGrade, "이투데이 2022-01-10")})</li>
 <li>${out(LINK.banks, "은행연합회 지배구조공시")}의 은행별 2025년 연차보고서</li>
-<li>회사별 2026년 지속가능경영보고서(${out(LINK.hyundaiReport, "현대자동차 146쪽")} 등) · ${out(LINK.dart, "금융감독원 전자공시")}의 2025년 사업보고서. 임원 보수의 가운데 값은 머니샐러리가 셈했습니다</li>
+<li>회사별 2026년 지속가능경영보고서(${out(LINK.hyundaiReport, "현대자동차 146쪽")} 등) · ${out(LINK.dart, "금융감독원 전자공시")}의 2025년 사업보고서. 임원 보수의 가운데 값은 미등기임원이 3명 이상인 회사로 머니샐러리가 셈했습니다</li>
 <li>고용노동부 ${out(LINK.career, "고용형태별근로실태조사")}(2025년 6월) · 한국노동연구원 ${out(LINK.kliParts, "임금정보브리프 88호")}</li>
 </ul>
-<p>모두 2026년 12월 26일에 확인했습니다. 세후 월급은 ${NET_BASIS}으로 셈한 머니샐러리의 계산입니다.</p>
+<p>모두 2026년 12월 26일에 확인했습니다. 세후 월급은 ${NET_BASIS}으로 셈한 머니샐러리의 계산입니다. 표마다 세는 사람과 해가 달라 서로 빼면 안 됩니다.</p>
 `;
 
 // ── 생산직·사무직 연봉 ────────────────────────────────────────
@@ -241,7 +241,7 @@ const workSupplement = `
 ${PRODUCTION_PAY_COMPANIES_2025.slice(PRODUCTION_ROWS).map(([name, href, people, , pay]) => row(companyLink(name, href), strong(won(pay)), netMonth(pay), `${people.toLocaleString("ko-KR")}명`)).join("\n")}
 </tbody>
 </table>
-<p>2025년 사업보고서에 생산직 평균 급여를 따로 적었고 생산직이 300명 넘는 회사 29곳 가운데 본문의 여섯 곳 다음입니다. 성과급이 들어 있습니다. 배에서 일하는 선원까지 생산부문으로 적은 회사는 뺐고, 동원모빌리티는 2025년 3월에 끝난 한 해의 값입니다.</p>
+<p>2025년 사업보고서에 생산직 평균 급여를 따로 적었고 생산직이 300명 넘는 회사 29곳 가운데 본문의 여섯 곳 다음입니다. 성과급이 들어 있고, 남녀를 따로 적은 회사는 저희가 인원으로 묶어 평균을 냈습니다. 배에서 일하는 선원까지 생산부문으로 적은 회사는 뺐고, 동원모빌리티는 2025년 3월에 끝난 한 해의 값입니다.</p>
 
 <h2>현대차, 기아, 삼성전자는 전 직원 평균만 공시합니다</h2>
 <table class="ms-tight-table w-full text-sm">
@@ -250,7 +250,7 @@ ${PRODUCTION_PAY_COMPANIES_2025.slice(PRODUCTION_ROWS).map(([name, href, people,
 ${MAKER_WHOLE_STAFF_PAY_2025.map(([name, href, pay]) => row(companyLink(name, href), strong(won(pay)), netMonth(pay))).join("\n")}
 </tbody>
 </table>
-<p>생산직이 많지만 사업보고서에 생산직 평균을 따로 적지 않는 회사입니다. 사무·연구직까지 합친 2025년 평균이라 생산직 연봉으로 읽으면 안 됩니다.</p>
+<p>생산직이 많지만 사업보고서에 생산직 평균을 따로 적지 않는 회사입니다. 사무·연구직까지 합친 2025년 평균이라 생산직 연봉으로 읽으면 안 됩니다. 셈하는 방법이 달라 <a href="/salary-db/ranking">대기업 연봉 순위</a>의 금액과는 조금 차이가 날 수 있습니다.</p>
 <p>지속가능경영보고서에 비관리직의 2025년 평균을 적은 곳은 있습니다. <a href="/salary-db/kia">기아</a>는 기본급이 남자 8,367만원, 여자 6,650만원이고, <a href="/salary-db/hd-hyundai-heavy">HD현대중공업</a>은 수당을 빼고 남자 8,700만원, 여자 8,000만원입니다. 비관리직에는 생산직이 아닌 직원도 들어 있을 수 있습니다.</p>
 
 <h2>한 회사 안에서 생산직과 사무직</h2>
@@ -313,7 +313,7 @@ ${PRODUCTION_GRADE_BY_SCHOOLING_2024.map(([schooling, ...pays]) => row(schooling
 <li><strong>Q. 사무직 평균 연봉은 얼마인가요?</strong> — 2025년 상용직 평균은 ${won(PAY["사무직"])}입니다(고용노동부). 경력 1~3년은 ${won(OCCUPATION_PAY_BY_CAREER_2025[1][3])}, 10년 이상은 ${won(OCCUPATION_PAY_BY_CAREER_2025[4][3])}입니다.</li>
 <li><strong>Q. 현대자동차 생산직 연봉은 얼마인가요?</strong> — 회사가 생산직 평균을 따로 공시하지 않습니다. 사무·연구직까지 합친 전 직원 평균이 2025년 ${won(wholeStaff("현대자동차"))}입니다.</li>
 <li><strong>Q. SK하이닉스 생산직 초봉은 얼마인가요?</strong> — 회사가 밝힌 금액이 없습니다. 사업보고서에도 생산직을 따로 적지 않아 전 직원 평균(2025년 ${won(wholeStaff("SK하이닉스"))})만 알 수 있습니다.</li>
-<li><strong>Q. 포스코·SK이노베이션·GS칼텍스 생산직 초봉은 얼마인가요?</strong> — 중앙일보가 2025년 1월에 견준 금액으로 포스코는 성과급까지 넣어 7,400만원입니다. SK이노베이션은 4,000만원 후반대, GS칼텍스는 4,000만원대, HD현대인프라코어는 5,500만원대이고 모두 성과급을 뺀 값입니다.</li>
+<li><strong>Q. 포스코·SK이노베이션·GS칼텍스 생산직 초봉은 얼마인가요?</strong> — 중앙일보가 2025년 1월에 견준 금액으로 포스코는 성과급까지 넣어 7,400만원입니다. SK이노베이션은 4,000만원 후반대, GS칼텍스는 4,000만원대, HD현대인프라코어는 5,500만원대이고 이 세 곳은 성과급을 뺀 값입니다.</li>
 <li><strong>Q. 생산직과 사무직 가운데 누가 더 오래 일하나요?</strong> — 2025년 6월 한 달 평균으로 생산직이 176시간, 사무직이 157시간입니다.</li>
 </ul>
 
@@ -323,9 +323,10 @@ ${PRODUCTION_GRADE_BY_SCHOOLING_2024.map(([schooling, ...pays]) => row(schooling
 <li>고용노동부·한국고용정보원 ${out(LINK.grade, "임금직업포털 직급별 임금정보")}(2024년 기준 추정)</li>
 <li>${out(LINK.dart, "금융감독원 전자공시")}의 2025년 사업보고서. 가운데 값은 머니샐러리가 셈했습니다</li>
 <li>국가데이터처 ${out(LINK.bands, "지역별고용조사")}(2026년 상반기) · 중소기업중앙회 ${out(LINK.smeDaily, "중소제조업 직종별 임금조사")}(2026년 8월)</li>
+<li>비관리직 평균: ${out(LINK.kiaReport, "기아")}와 ${out(LINK.hhiReport, "HD현대중공업")}이 2026년에 공시한 지속가능경영보고서</li>
 <li>초봉: ${out(LINK.productionEntry, "중앙일보 2025-01-08")} · ${out(LINK.kaiHighSchool, "파이낸셜뉴스 2026-08-31")}</li>
 </ul>
-<p>모두 2026년 12월 26일에 확인했습니다. 세후 월급은 ${NET_BASIS}으로 셈한 머니샐러리의 계산입니다.</p>
+<p>모두 2026년 12월 26일에 확인했습니다. 세후 월급은 ${NET_BASIS}으로 셈한 머니샐러리의 계산입니다. 표마다 세는 사람과 해가 달라 서로 빼면 안 됩니다.</p>
 `;
 
 export const guideSupplementsPayStats: Record<string, string> = {

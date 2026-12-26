@@ -36,7 +36,7 @@ const STEPS = [
   },
   {
     title: "견줄 금액 찾기",
-    body: "위 표에서 회사 크기와 학력이 맞는 줄을 봅니다. 그 회사가 초봉을 밝혔는지는 회사별 신입 초봉 순위에서 찾습니다.",
+    body: "이 쪽 맨 위의 표에서 회사 크기와 학력이 맞는 줄을 봅니다. 그 회사가 초봉을 밝혔는지는 회사별 신입 초봉 순위에서 찾습니다.",
   },
   {
     title: "근거를 붙여 말하기",
@@ -108,7 +108,7 @@ export default function EntryMore() {
           <Link href="/public-institutions" className={link}>기관별 초임 보기</Link>
         </p>
         <p className={text}>
-          {`직원 1,000명 이상 회사 가운데 2025년 신입 초임을 보고서에 적은 ${COMPANY_STATED_ENTRY_2025.companies}곳은 ${won(COMPANY_STATED_ENTRY_2025.lowest)}에서 ${won(COMPANY_STATED_ENTRY_2025.highest)} 사이이고, 가운데 값은 약 ${won(Math.round(COMPANY_STATED_ENTRY_2025.median / 10) * 10)}입니다. 초봉을 밝힌 회사만이라 대기업 평균은 아닙니다.`}{" "}
+          {`직원 1,000명 이상 회사 가운데 2025년 신입 초임을 보고서에 적은 곳을 ${COMPANY_STATED_ENTRY_2025.companies}곳 찾았습니다. ${won(COMPANY_STATED_ENTRY_2025.lowest)}에서 ${won(COMPANY_STATED_ENTRY_2025.highest)} 사이이고, 가운데 값은 약 ${won(Math.round(COMPANY_STATED_ENTRY_2025.median / 10) * 10)}입니다. 초봉을 밝힌 회사만이라 대기업 평균은 아닙니다.`}{" "}
           <Link href="/new-employee-salary-2026" className={link}>회사별 신입 초봉 보기</Link>
         </p>
       </section>
@@ -128,7 +128,7 @@ export default function EntryMore() {
           2년차부터의 금액은 <Link href="/guides/big-corp-vs-mid-2026" className={link}>대기업·중견기업·중소기업 평균 연봉</Link>에 있습니다.
         </p>
         <p className={text}>
-          {`사람인이 2025년 8월 기업 371곳의 하반기 채용 계획을 물었을 때 신입 평균 초봉은 ${won(SARAMIN_ENTRY_2025)}이었습니다. 신입을 뽑는 곳은 그 가운데 약 40%입니다. 2024년에 졸업해 그해 직장에 다닌 사람의 월평균 소득은 전문대 ${GRADUATE_MONTHLY_2024.junior}만원, 4년제 대학 ${GRADUATE_MONTHLY_2024.college}만원이었습니다(교육부).`}
+          {`사람인이 2025년 8월 기업 371곳의 하반기 채용 계획을 물었을 때 신입 평균 초봉은 ${won(SARAMIN_ENTRY_2025)}이었습니다. 신입을 뽑는 곳은 그 가운데 약 40%입니다. 2023년 8월과 2024년 2월에 졸업해 2024년 말 직장에 다니던 사람의 월평균 소득은 전문대 ${GRADUATE_MONTHLY_2024.junior}만원, 4년제 대학 ${GRADUATE_MONTHLY_2024.college}만원이었습니다(교육부).`}
         </p>
         <p className={text}>
           입사한 뒤의 연봉은 <Link href="/career-stages-2026" className={link}>연령별 평균 연봉</Link>과{" "}
@@ -142,7 +142,7 @@ export default function EntryMore() {
         title="첫 직장에서 받은 월급"
         head={["첫 직장의 월급", "15~29세 비율"]}
         rows={FIRST_JOB_MONTHLY_2026.map(([band, share]) => [band, `${share.toFixed(1)}%`])}
-        note="2026년 5월 조사에서 첫 일자리에 들어갈 때의 세전 월급입니다(국가데이터처). 들어간 해가 사람마다 다르고 짧게 일하는 일자리도 들어 있습니다."
+        note="2026년 5월 조사에서 첫 일자리에 들어갈 때의 월급입니다(국가데이터처). 들어간 해가 사람마다 다르고 짧게 일하는 일자리도 들어 있습니다."
       />
 
       <section aria-labelledby="entry-sources">

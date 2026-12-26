@@ -336,9 +336,9 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "cpa-salary-table-2026": ["ee44d499c5a3174d", "2026-12-25"],
   "lg-hyundai-posco-bonus-2026": ["1518aed7b3766b5d", "2026-12-26"],
   "hometax-year-end-preview-2026": ["181fb4deb580cba0", "2026-12-26"],
-  "big-corp-vs-mid-2026": ["b25c53f4d32ab4e9", "2026-12-26"],
-  "career-change-mid-level": ["05c7bbc033e8c94f", "2026-12-26"],
-  "industry-best-jobs-2026": ["e65190f58024a0c1", "2026-12-26"],
+  "big-corp-vs-mid-2026": ["e49b573b4aca08b2", "2026-12-26"],
+  "career-change-mid-level": ["38321672df93b6f7", "2026-12-26"],
+  "industry-best-jobs-2026": ["dde84fca57a6be1f", "2026-12-26"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);

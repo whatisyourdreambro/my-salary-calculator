@@ -174,7 +174,7 @@ export default function NewEmployee2026Page() {
  >
  <Calculator className="w-8 h-8 text-electric mb-3" />
  <h3 className="text-lg font-black mb-2">실수령액 계산</h3>
- <p className="text-sm text-muted-blue">제안 받은 연봉의 세후 월급</p>
+ <p className="text-sm text-muted-blue">제안받은 연봉의 세후 월급</p>
  </Link>
  </section>
 

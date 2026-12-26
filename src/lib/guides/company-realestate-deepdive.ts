@@ -30,7 +30,7 @@ export const companyRealEstateGuides = [
  {
  slug: "big-corp-vs-mid-2026",
  title: "대기업·중견기업·중소기업 평균 연봉 2026: 나이·경력별",
- description: "2024년 말 월평균은 대기업 613만원, 중소기업 307만원입니다. 중견기업 평균 연봉은 5,135만원입니다.",
+ description: "2024년 말 월평균은 대기업 613만원, 중소기업 307만원. 중견기업 연봉은 5,135만원(잡코리아).",
  category: "커리어",
  tags: ["대기업", "중견기업", "스타트업", "이직"],
  level: "중급" as const,
@@ -47,7 +47,7 @@ ${row("대기업", strong(won(SIZE.big.mean)), won(SIZE.big.mean * 12), netMonth
 ${row("중소기업", strong(won(SIZE.small.mean)), won(SIZE.small.mean * 12), netMonth(SIZE.small.mean * 12))}
 </tbody>
 </table>
-<p>월급 순서로 줄을 세웠을 때 한가운데 사람은 대기업 ${won(SIZE.big.median)}, 중소기업 ${won(SIZE.small.median)}으로 평균보다 적습니다. 국가데이터처는 중견기업을 대기업에 넣어 세고, 시간제 일자리도 함께 셉니다. 표의 세후는 모두 월급이고, ${NET_BASIS}으로 셈했습니다.</p>
+<p>2024년 12월 월급으로 줄을 세웠을 때 한가운데 사람은 대기업 ${won(SIZE.big.median)}, 중소기업 ${won(SIZE.small.median)}으로 평균보다 적습니다. 국가데이터처는 중견기업을 대기업에 넣어 세고, 시간제 일자리도 함께 셉니다. 표의 세후는 모두 월급이고, ${NET_BASIS}으로 셈했습니다.</p>
 
 <h2>중견기업 평균 연봉</h2>
 <table class="w-full text-sm">
@@ -58,7 +58,7 @@ ${row("중견기업", strong(won(JOBKOREA_COMPANY_PAY.mid.mean)), netMonth(JOBKO
 ${row("중소기업", strong(won(JOBKOREA_COMPANY_PAY.small.mean)), netMonth(JOBKOREA_COMPANY_PAY.small.mean))}
 </tbody>
 </table>
-<p>잡코리아에 모인 회사별 연봉 자료의 평균입니다. 중견기업의 가운데 절반은 ${won(JOBKOREA_COMPANY_PAY.mid.p25)}에서 ${won(JOBKOREA_COMPANY_PAY.mid.p75)} 사이입니다. 정부 통계에서는 중견기업만 따로 낸 평균 연봉을 찾지 못했습니다. 위의 월급 표와는 세는 사람이 달라 두 표의 금액을 서로 빼면 안 됩니다.</p>
+<p>잡코리아가 2026년 11월에 낸 회사별 연봉 자료의 평균입니다. 중견기업의 가운데 절반은 ${won(JOBKOREA_COMPANY_PAY.mid.p25)}에서 ${won(JOBKOREA_COMPANY_PAY.mid.p75)} 사이입니다. 정부 통계에서는 중견기업만 따로 낸 평균 연봉을 찾지 못했습니다. 위의 월급 표와는 세는 사람이 달라 두 표의 금액을 서로 빼면 안 됩니다.</p>
 
 <h2>나이별 월급: 20대부터 60대까지</h2>
 <table class="w-full text-sm">
@@ -83,7 +83,7 @@ ${JOBKOREA_PAY_BY_YEARS.map(([years, big, mid, small]) => row(years, annualCellS
 <li><strong>일하는 형태</strong>: 임시·일용직을 빼면 더 높습니다. 상용직의 2025년 평균 연봉은 직원 300명 미만 일터가 4,783만원, 300명 이상이 7,957만원입니다(<a href="${LINK.workplace}" target="_blank" rel="noopener noreferrer">고용노동부</a>, 초과수당과 상여금 포함).</li>
 <li><strong>연차</strong>: 중소기업에서 3~5년 일한 사람의 2025년 월급은 평균 333만원으로, 대기업에 들어간 지 1년이 안 된 사람(345만원)보다 적었습니다(<a href="${LINK.kosi}" target="_blank" rel="noopener noreferrer">중소벤처기업연구원</a>).</li>
 <li><strong>업종</strong>: 2025년 제조업은 300명 미만 일터의 연봉이 300명 이상의 50%였고, 금융·보험업은 79%였습니다(고용노동부).</li>
-<li><strong>중소기업에 80%가 다닌다는 말</strong>: 혼자 일하는 사장 약 667만 명까지 센 2024년 숫자입니다. 이들을 빼면 73%입니다.</li>
+<li><strong>중소기업에 80%가 다닌다는 말</strong>: 혼자 일하는 사장 약 667만 명까지 센 2024년 숫자입니다. 저희가 이들을 빼고 셈하면 73%입니다.</li>
 </ul>
 <p>신입은 <a href="/new-employee-2026">중소기업·중견기업·대기업 초봉</a>, 사원부터 임원까지는 <a href="/guides/career-change-mid-level">직급별 연봉</a>, 일의 종류는 <a href="/guides/industry-best-jobs-2026">생산직·사무직 연봉</a>에 있습니다.</p>
 <p class="text-sm">기준일: 2026-12-26. 직원 수·업종·근속으로 나눈 표와 출처는 이 글 맨 아래에 있습니다.</p>
@@ -258,7 +258,7 @@ ${JOBKOREA_PAY_BY_YEARS.map(([years, big, mid, small]) => row(years, annualCellS
  {
  slug: "industry-best-jobs-2026",
  title: "생산직·사무직 연봉 평균 2026 — 고졸 생산직, 경력별",
- description: "2025년 평균 연봉은 사무직 5,930만원, 생산직 5,058만원입니다. 고졸 생산직은 4,888만원입니다.",
+ description: "2025년 평균 연봉은 사무직 5,930만원, 생산직 5,058만원(고졸 4,888만원)입니다.",
  category: "커리어",
  tags: ["연봉 순위", "AI 엔지니어", "반도체 연봉", "고연봉 직군"],
  level: "중급" as const,
@@ -310,7 +310,7 @@ ${GRADE_PAY_2024.production.map(([, , , , small, big], i) => row(PRODUCTION_STEP
 ${PRODUCTION_PAY_COMPANIES_2025.slice(0, PRODUCTION_ROWS).map(([name, href, , , pay]) => row(companyLink(name, href), oneLine(won(pay)), netMonth(pay))).join("\n")}
 </tbody>
 </table>
-<p>2025년 <a href="${LINK.dart}" target="_blank" rel="noopener noreferrer">사업보고서</a>에 생산직 평균 급여를 따로 적었고 생산직이 300명 넘는 회사입니다. 모든 회사의 순위는 아닙니다. 현대자동차, 기아, 삼성전자, SK하이닉스는 따로 적지 않아 전 직원 평균만 알 수 있습니다(맨 아래 표).</p>
+<p>2025년 <a href="${LINK.dart}" target="_blank" rel="noopener noreferrer">사업보고서</a>에 성과급을 넣은 생산직 평균을 따로 적었고 생산직이 300명 넘는 회사입니다. 모든 회사의 순위는 아닙니다. 현대자동차, 기아, 삼성전자, SK하이닉스는 따로 적지 않아 전 직원 평균만 알 수 있습니다.</p>
 
 <h2>대기업 생산직 초봉</h2>
 <ul>
@@ -318,7 +318,7 @@ ${PRODUCTION_PAY_COMPANIES_2025.slice(0, PRODUCTION_ROWS).map(([name, href, , , 
 <li><strong>현대자동차</strong>: 5,000만원 이상(세후 월 ${netMonth(5000)}부터)</li>
 <li><strong>삼성전자, LG전자, LG에너지솔루션, 동국제강</strong>: 5,000만원대</li>
 </ul>
-<p>KAI 말고는 <a href="${LINK.productionEntry}" target="_blank" rel="noopener noreferrer">중앙일보</a>가 2025년 1월에 견준 값이고 성과급은 빠져 있습니다. 학력별 초봉은 <a href="/new-employee-2026">중소기업·중견기업·대기업 초봉</a>, 직급별 금액은 <a href="/guides/career-change-mid-level">직급별 연봉</a>에 있습니다.</p>
+<p>KAI는 성과급이 들었는지 기사에 없습니다. 나머지는 <a href="${LINK.productionEntry}" target="_blank" rel="noopener noreferrer">중앙일보</a>가 2025년 1월에 성과급을 빼고 견준 값입니다. 학력별 초봉은 <a href="/new-employee-2026">중소기업·중견기업·대기업 초봉</a>, 직급별 금액은 <a href="/guides/career-change-mid-level">직급별 연봉</a>에 있습니다.</p>
 <p class="text-sm">기준일: 2026-12-26. 회사별 표와 출처는 맨 아래에 있습니다.</p>
 `.trim(),
  },

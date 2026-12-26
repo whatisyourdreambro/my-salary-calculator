@@ -33,6 +33,9 @@ const withNet = (amount: string, annualManwon: number, br = '<br class="sm:hidde
 /** 연봉 칸 — "3,504만원 · 세후 260만" */
 export const annualCell = (manwon: number) => withNet(won(manwon), manwon);
 
+/** 이름이 긴 표의 연봉 칸 — 360px 부터 "1억 / 6,255만원"으로 나뉘지 않게 */
+export const annualCellOneLine = (manwon: number) => annualCell(manwon).replace(strong(won(manwon)), oneLine(won(manwon)));
+
 /** 금액이 세 칸인 본문 표의 연봉 칸 — 어느 폭에서나 두 줄. 1024px 부터 글 양옆에 단이 생겨, 한 줄이면 "세후 280 / 만"으로 갈라진다 */
 export const annualCellStacked = (manwon: number) => withNet(won(manwon), manwon, "<br>");
 

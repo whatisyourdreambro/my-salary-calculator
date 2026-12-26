@@ -98,6 +98,20 @@ describe("제목·설명·날짜", () => {
     }
   });
 
+  it("카드 요약은 옛 요약보다 넓지 않다 — 한 줄이던 카드가 두 줄이 되면 그 카드를 보여 주는 다른 글의 마지막 광고가 내려간다", () => {
+    // 글자 수가 아니라 폭이 기준이다. 12px 카드 글꼴로 잰 폭 [옛 요약, 지금]: [462, 444], [389, 388], [415, 389].
+    // 2026-12-26 첫 문구(480·419·461px)에서는 관련 글 카드가 보이는 글의 마지막 광고가 455~484px 같은 폭에서 19px 내려갔다. 바꾸면 그 글들을 모든 폭에서 다시 잰다.
+    expect(Object.fromEntries(SLUGS.map((slug) => [slug, guide(slug).description]))).toEqual({
+      [SIZE]: "2024년 말 월평균은 대기업 613만원, 중소기업 307만원. 중견기업 연봉은 5,135만원(잡코리아).",
+      [GRADE]: "사무직 사원급 4,135만·대리 5,404만·과장 7,546만·부장 9,255만원(2024년 추정).",
+      [WORK]: "2025년 평균 연봉은 사무직 5,930만원, 생산직 5,058만원(고졸 4,888만원)입니다.",
+    });
+    const { big, small } = stats.COMPANY_MONTHLY_2024;
+    for (const amount of [`${big.mean}만원`, `${small.mean}만원`, won(stats.JOBKOREA_COMPANY_PAY.mid.mean)]) expect(guide(SIZE).description).toContain(amount);
+    for (const [mean] of stats.GRADE_PAY_2024.office) expect(guide(GRADE).description).toContain(`${mean.toLocaleString("ko-KR")}만`);
+    for (const amount of [stats.OCCUPATION_PAY_2025[1][1], stats.OCCUPATION_PAY_2025[2][1], stats.HIGH_SCHOOL_PAY_2025.production]) expect(guide(WORK).description).toContain(won(amount));
+  });
+
   it("화면·검색 날짜는 글을 고친 날이다", () => {
     for (const slug of SLUGS) {
       expect(getGuideContentDate(guide(slug)), slug).toBe(DAY);
@@ -147,7 +161,7 @@ describe("첫 문장과 글 속의 셈", () => {
       `평균 ${Math.round(stats.KOSI_MONTHLY_2025.small3to5y)}만원으로, 대기업에 들어간 지 1년이 안 된 사람(${Math.round(stats.KOSI_MONTHLY_2025.bigUnder1y)}만원)보다 적었습니다`,
       `300명 이상의 ${industry["제조"]}%였고, 금융·보험업은 ${industry["금융·보험"]}%였습니다`,
       `약 ${stats.SME_WORKERS_2024.soloOwnersMan}만 명`,
-      `이들을 빼면 ${Math.round(stats.SME_WORKERS_2024.ownersExcluded)}%입니다`,
+      `저희가 이들을 빼고 셈하면 ${Math.round(stats.SME_WORKERS_2024.ownersExcluded)}%입니다`,
       `${won(stats.JOBKOREA_COMPANY_PAY.mid.p25)}에서 ${won(stats.JOBKOREA_COMPANY_PAY.mid.p75)} 사이입니다`,
     );
     expect(years["10년차 이상"].small).toBeGreaterThan(5_000);
@@ -160,8 +174,8 @@ describe("첫 문장과 글 속의 셈", () => {
       `/guides/${GRADE}`,
       `과장·차장급은 300명 이상인 곳이 ${won(office[2][5] - office[2][4])}, 부장급은 ${won(office[3][5] - office[3][4])} 많습니다`,
       `직원 1,000명 이상인 ${stats.EXEC_PAY_1000_PLUS_2025.companies}곳을 합치면 ${won(stats.EXEC_PAY_1000_PLUS_2025.median)}으로 직원 평균의 ${stats.EXEC_PAY_1000_PLUS_2025.times}배입니다`,
-      `2025년 은행 ${stats.BANK_GRADE_PAY_2025.length}곳의 가운데 값은 책임자`,
-      `약 ${won(stats.BANK_GRADE_MIDDLE_2025.manager)}`,
+      `은행 ${stats.BANK_GRADE_PAY_2025.length}곳이 공시한 2025년 책임자(흔히 과장·차장) 평균은 가운데 값이 약 ${won(stats.BANK_GRADE_MIDDLE_2025.manager)}이고 성과급이 들어 있습니다`,
+      "위의 표들과는 해나 회사가 달라 서로 빼면 안 됩니다",
       `대리급 5,000만원은 가운데 값(${won(office[1][2])})보다 조금 위`,
       `과장·차장급 7,000만원은 가운데 값(${won(office[2][2])})과 거의 같습니다`,
       `부장급 1억원은 가운데 값(${won(office[3][2])})보다 높지만 상위 25%의 기준(${won(office[3][3])})에는 못 미칩니다`,
