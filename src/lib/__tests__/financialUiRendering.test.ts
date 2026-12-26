@@ -61,8 +61,9 @@ describe("financial reading and input semantics", () => {
       monthlyNet: 3521236, totalDeduction: 645431,
       breakdown: { pension: 197917, health: 152778, longTermCare: 19859, employment: 37500, incomeTax: 215797, localTax: 21580 },
     };
-    const iconBox = "w-10 h-10 rounded-[14px] flex items-center justify-center transition-colors bg-secondary";
-    expect(cn("w-10 h-10 rounded-[14px] flex items-center justify-center transition-colors", "bg-secondary")).toBe(iconBox);
+    // 2026-12-27: 다섯 줄에 똑같던 영수증 그림 대신 몫(%)을 적은 칸. cn() 이 지울 겹치는 이름이 없다는 뜻은 그대로다
+    const shareBox = "flex items-center justify-center transition-colors bg-secondary h-8 w-11 shrink-0 rounded-lg text-[13px] font-bold tabular-nums text-secondary-foreground";
+    expect(cn(shareBox)).toBe(shareBox);
     const cases: [boolean | undefined, string][] = [
       [undefined, "text-sm font-semibold text-muted-foreground"],
       [false, "text-sm font-semibold text-muted-foreground"],
@@ -71,7 +72,7 @@ describe("financial reading and input semantics", () => {
     for (const [stale, statusClass] of cases) {
       expect(cn("text-sm font-semibold", stale ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground")).toBe(statusClass);
       const html = renderToStaticMarkup(createElement(SalaryResultCard, { ...props, stale }));
-      expect(html.split(`class="${iconBox}"`).length - 1, `stale=${stale}`).toBe(5);
+      expect(html.split(`class="${shareBox}"`).length - 1, `stale=${stale}`).toBe(5);
       expect(html, `stale=${stale}`).toContain(`class="${statusClass}"`);
       expect(html.match(/class="text-sm font-semibold[^"]*"/g), `stale=${stale}`).toEqual([`class="${statusClass}"`]);
     }
