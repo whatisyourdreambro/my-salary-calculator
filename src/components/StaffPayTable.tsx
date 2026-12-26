@@ -2,14 +2,17 @@
 //
 // 남녀·부문별 1인 평균 급여 — 사업보고서 '직원 등의 현황' 그대로(서버 컴포넌트). 값이 없는 회사는 부르는 쪽이 그리지 않는다.
 // 줄이 많은 회사는 직원이 많은 부문 openRows 곳만 펴 두고 나머지는 접는다(아래 광고 자리를 밀지 않으려고).
+// 칸마다 아래 여백(8px)에 가는 막대 — 이 회사에서 가장 높은 칸이 가득이다. 칸 높이는 그대로다(2026-12-27).
 import type { StaffCell, StaffSegment } from "@/data/dart/dartStaff";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { staffPaySentences, type StaffPay } from "@/lib/salary-data/staffPay";
+import { vars } from "@/components/motion/RowBar";
 
-function Cell({ cell }: { cell: StaffCell | null }) {
+function Cell({ cell, top }: { cell: StaffCell | null; top: number }) {
   if (!cell) return <td className="py-2 px-2 text-faint-blue">—</td>;
   return (
-    <td className="py-2 px-2 align-top">
+    <td className="relative py-2 px-2 align-top">
+      {cell[2] ? <span className="absolute inset-x-2 bottom-[2px] h-[3px]"><span data-ms-bar="" className="ms-edge-bar" style={vars(cell[2] / top)} /></span> : null}
       <span className="font-bold text-navy tabular-nums">{cell[2] ? formatManwonKorean(cell[2]) : "—"}</span>
       <span className="block text-xs leading-5 text-faint-blue tabular-nums">
         {cell[0].toLocaleString("ko-KR")}명{cell[1] === null ? "" : ` · ${cell[1]}년`}
@@ -18,7 +21,7 @@ function Cell({ cell }: { cell: StaffCell | null }) {
   );
 }
 
-function Rows({ segments, caption }: { segments: readonly StaffSegment[]; caption: string }) {
+function Rows({ segments, caption, top }: { segments: readonly StaffSegment[]; caption: string; top: number }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
@@ -34,8 +37,8 @@ function Rows({ segments, caption }: { segments: readonly StaffSegment[]; captio
           {segments.map(([name, men, women]) => (
             <tr key={name} className="border-b border-canvas-200/60 last:border-0">
               <th scope="row" className="py-2 pr-2 align-top font-bold text-muted-blue">{name}</th>
-              <Cell cell={men} />
-              <Cell cell={women} />
+              <Cell cell={men} top={top} />
+              <Cell cell={women} top={top} />
             </tr>
           ))}
         </tbody>
@@ -58,16 +61,17 @@ interface Props {
 export default function StaffPayTable({ companyName, staff, openRows, footnote }: Props) {
   const open = staff.segments.slice(0, openRows);
   const rest = staff.segments.slice(openRows);
+  const top = Math.max(1, ...staff.segments.flatMap(([, men, women]) => [men?.[2] ?? 0, women?.[2] ?? 0]));
   return (
     <>
       <p>{staffPaySentences(companyName, staff).join(" ")}</p>
-      {open.length > 0 && <Rows segments={open} caption={`${companyName} 부문·성별 1인 평균 급여`} />}
+      {open.length > 0 && <Rows segments={open} caption={`${companyName} 부문·성별 1인 평균 급여`} top={top} />}
       {rest.length > 0 && (
         <details>
           <summary className="min-h-11 cursor-pointer py-3 text-sm font-bold text-electric">
             {open.length > 0 ? `나머지 부문 ${rest.length}곳` : `부문별 급여 표 보기(${rest.length}곳)`}
           </summary>
-          <Rows segments={rest} caption={`${companyName} ${open.length > 0 ? "나머지 부문의" : "부문·성별"} 1인 평균 급여`} />
+          <Rows segments={rest} caption={`${companyName} ${open.length > 0 ? "나머지 부문의" : "부문·성별"} 1인 평균 급여`} top={top} />
           {open.length === 0 && <p className="mt-2 text-xs leading-6 text-faint-blue">{LEGEND}</p>}
         </details>
       )}
