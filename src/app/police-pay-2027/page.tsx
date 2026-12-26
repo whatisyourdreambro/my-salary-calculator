@@ -4,6 +4,8 @@
 // 전환: src/lib/payTablesFull2027.ts 의 PAY_FULL_2027 에 원문 숫자를 넣으면 이 쪽의 title·description·배지·첫 문장·출처·
 //   비교표·일정·FAQ·공유 문구가 확정 문구로 바뀌고 Dataset JSON-LD 와 전 호봉 전체표(#police-full-table, 마지막 광고 아래)가
 //   나온다. 이 파일은 고치지 않는다. 광고 순서는 같고 마지막 광고 위의 글은 확정 쪽이 더 짧다(pay2027ConfirmedSlot.test.ts).
+//   맨 아래의 계급별 세후·시간외 단가·1월 입금액 글(PaySections.tsx)도 같은 값에서 셈해 함께 바뀐다.
+//   국무회의 의결일부터 공포일까지는 PAY_APPROVAL_2027(보도자료 숫자)이 일정과 첫 질문을 바꾼다.
 // 광고: /police-pay-2026 와 같은 배치 — HomeTop → CalcResult → InArticle → GuideMid → 쿠팡 → 사이드바(Sidebar·쿠팡).
 // 전 계급·전 호봉 '예상표'는 싣지 않는다(총보수 인상률과 호봉별 인상률이 다를 수 있어 확정표처럼 읽힌다).
 // 소방 2027 쪽과 같은 별표 10 을 쓰지만 수당·근무 문단은 따로 쓴다(비슷한 문서가 되지 않게).
@@ -47,17 +49,18 @@ import {
 import { POLICE_FIRE_RANKS_FULL, pickPayColumns } from "@/lib/payTablesFull2026";
 import {
   PAY_2027_PAGES_MODIFIED,
+  PAY_APPROVAL_2027,
   PAY_FULL_2027,
   pay2027SourceLabel,
   policeFireRaiseRange,
   raisePct,
   ratePct,
 } from "@/lib/payTablesFull2027";
+import { ALLOWANCE_2027_CONFIRMED, RULES_DRAFT_2027, man, payCase, unitPrices, won } from "@/lib/publicPay2027";
 import { PAY_2027_PAGES_PUBLISHED } from "@/config/siteDates";
+import PaySections from "./PaySections";
 
-const fmt = (n: number) => n.toLocaleString("ko-KR");
-/** 제목용 만원 표기 — 소수 첫째 자리(2,216,000 → 221.6) */
-const man = (n: number) => (n / 10000).toFixed(1);
+const fmt = won;
 const pct = ratePct(RAISE_2027_BUDGET);
 const pctMin = ratePct(RAISE_2027_RECOMMENDED.min);
 const pctMax = ratePct(RAISE_2027_RECOMMENDED.max);
@@ -69,6 +72,8 @@ const CONFIRMED = PAY_FULL_2027;
 const finalPct = CONFIRMED ? ratePct(CONFIRMED.commonRate) : "";
 const SOURCE_LABEL = CONFIRMED ? pay2027SourceLabel(CONFIRMED.sourceUrl) : "";
 const RANGE = CONFIRMED ? policeFireRaiseRange(CONFIRMED) : null;
+// 국무회의 의결일부터 공포일까지 — 인사혁신처 보도자료의 숫자가 들어온 며칠
+const APPROVED = CONFIRMED ? null : PAY_APPROVAL_2027;
 // 확정 뒤 맨 끝 전체표 — 하위 5계급·상위 5계급 두 표
 const POLICE_LABELS = POLICE_FIRE_RANKS_FULL.map((r) => r.police);
 const FULL_2027_LOWER = CONFIRMED ? pickPayColumns(CONFIRMED.policeFire, 0, 5) : [];
@@ -77,13 +82,12 @@ const FULL_2027_UPPER = CONFIRMED ? pickPayColumns(CONFIRMED.policeFire, 5, 10) 
 const ROWS = policeFireForecastRows("police", CONFIRMED);
 // 신임(1호봉) — 메타·첫 문장·FAQ 공용
 const ENTRY = ROWS[0];
-const rowOf = (label: string) => {
-  const row = ROWS.find((r) => r.label === label);
-  if (!row) throw new Error(`[police-pay-2027] 대표 행 '${label}' 이 없습니다`);
-  return row;
-};
-const SERGEANT = rowOf("경사 10호봉");
-const LIEUTENANT = rowOf("경위 15호봉");
+/** 파출소에서 일하는 순경 1호봉(위험근무수당 포함)의 평달 세후 — 시간외근무가 없을 때와 40시간일 때 */
+const ENTRY_NET = payCase({ name: "순경", hobong: 1, years: 0, field: true }).net;
+const ENTRY_NET_40H = payCase({ name: "순경", hobong: 1, years: 0, field: true, hours: 40 }).net;
+/** 초과근무수당 단가 — 2026년, 그리고 2027년(수당규정이 공포되기 전에는 개정안대로) */
+const price26 = (rank: string) => unitPrices(rank, 2026);
+const price27 = (rank: string) => unitPrices(rank, 2027, RULES_DRAFT_2027);
 // 대표 행 마지막(경정 25호봉) — 확정 본문
 const LAST = ROWS[ROWS.length - 1];
 /** 위험근무수당 가산금 — 2026년 2만원, 개정안(공고 제2026-671호) 별표 9 비고 3만원 */
@@ -93,12 +97,10 @@ const manInt = (n: number) => `${n / 10000}만원`;
 
 const PUBLISHED = PAY_2027_PAGES_PUBLISHED;
 const MODIFIED = PAY_2027_PAGES_MODIFIED;
-const PAGE_TITLE = CONFIRMED
-  ? `2027 경찰 봉급표 확정 — 순경 1호봉 ${man(ENTRY.pay2027)}만원(+${raisePct(ENTRY.base2026, ENTRY.pay2027)}%)`
-  : `2027 경찰 봉급표 예상 — 순경 1호봉 약 ${man(ENTRY.pay2027)}만원(+${pct}%)`;
+const PAGE_TITLE = `2027 경찰 봉급표 ${CONFIRMED ? "확정" : "예상"} — 계급·호봉별 월급과 세후`;
 const PAGE_DESCRIPTION = CONFIRMED
-  ? `2027년 경찰 봉급표가 확정됐습니다(공무원 보수 인상률 ${finalPct}%). 순경 1호봉 월 ${fmt(ENTRY.pay2027)}원부터 순경~치안정감 전 호봉 월급과 대표 호봉의 2026년 대비 인상액을 정리했습니다.`
-  : `2027년 경찰 봉급 예상액입니다. 국회 통과 예산의 보수 인상률 ${pct}%를 2026년 봉급에 적용하면 순경 1호봉 약 ${fmt(ENTRY.pay2027)}원이며, 확정 금액은 보수규정이 공포되면 정해집니다. 계급별 금액을 확인하세요.`;
+  ? `2027년 경찰 봉급표가 확정됐습니다. 순경 1호봉 월 ${fmt(ENTRY.pay2027)}원, 파출소 근무면 세후 약 ${man(ENTRY_NET)}만원. 순경~치안정감 전 호봉과 계급별 세후, 시간외 단가까지 담았습니다.`
+  : `2027년 경찰 봉급표는 보수규정이 공포되면 확정됩니다. 인상률 ${pct}%를 넣은 순경~경감 호봉별 세후, 위험근무수당과 시간외 40시간을 더한 월급, 시간외 단가 개정안과 1월 입금액 보기를 담았습니다.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -124,19 +126,23 @@ const KEYWORDS_DATASET = ["2027 경찰 봉급표", "2027 경찰공무원 봉급�
 const FAQ_FORECAST = [
   {
     question: "2027년 경찰 봉급은 몇 % 오르고, 확정됐나요?",
-    answer: `공무원 총보수를 ${pct}% 올리는 2027년 예산이 2026년 12월 2일 국회를 통과했습니다. 경찰의 계급·호봉별 금액은 공무원보수규정 별표 10(경찰·소방 봉급표)이 국무회의 의결을 거쳐 공포되면 확정됩니다. 이 페이지는 2026년 봉급에 ${FACTOR}를 곱한 예상치를 보여 줍니다. 총보수 인상률과 각 호봉의 인상률은 다를 수 있습니다.`,
+    answer: `${
+      APPROVED
+        ? `경찰 봉급표가 담긴 공무원보수규정 개정안이 ${APPROVED.date} 국무회의에서 의결됐고, 공통 인상률은 ${ratePct(APPROVED.commonRate)}%입니다.`
+        : `공무원 총보수를 ${pct}% 올리는 2027년 예산이 2026년 12월 2일 국회를 통과했습니다.`
+    } 경찰의 계급·호봉별 금액은 공무원보수규정 별표 10(경찰·소방 봉급표)이 ${APPROVED ? "" : "국무회의 의결을 거쳐 "}공포되면 확정됩니다. 이 페이지는 2026년 봉급에 ${FACTOR}를 곱한 예상치를 보여 줍니다. 총보수 인상률과 각 호봉의 인상률은 다를 수 있습니다.`,
   },
   {
     question: "2027년 순경 1호봉 월급은 얼마로 예상되나요?",
-    answer: `2026년 순경 1호봉 월 봉급 ${fmt(ENTRY.base2026)}원에 ${FACTOR}를 곱하면 약 ${fmt(ENTRY.pay2027)}원으로 월 ${fmt(ENTRY.monthlyIncrease)}원가량 늘어납니다(천원 단위 반올림, 확정 봉급표 아님). 순경 1호봉은 2025년과 2026년에 일반직 9급 1호봉과 같은 금액이었고 2026년에는 둘 다 6.6% 올랐습니다. 2027년에도 저연차 추가 인상이 더해지면 확정액은 이보다 클 수 있습니다.`,
+    answer: `봉급은 2026년 ${fmt(ENTRY.base2026)}원에서 약 ${fmt(ENTRY.pay2027)}원이 됩니다. 파출소나 외근 부서라면 직급보조비, 급식비, 위험근무수당을 더하고 기여금과 보험료, 세금을 뺀 평달 세후가 약 ${man(ENTRY_NET)}만원이고, 시간외근무를 40시간 하면 약 ${man(ENTRY_NET_40H)}만원입니다. 2026년에는 순경 1호봉이 공통 인상률 3.5%보다 많은 6.6% 올랐으므로 확정 금액은 이보다 클 수 있습니다.`,
   },
   {
     question: `위험근무수당·112 출동수당도 ${pct}% 오르나요?`,
     answer: `아닙니다. 위험근무수당(2026년 월 ${fmt(HAZARD_ALLOWANCE_2026)}원)과 112 신고 출동수당(2026년 1일 상한 ${manInt(CIVIL_DISPATCH_DAILY_CAP_2026)})은 공무원수당규정에서 금액을 따로 정합니다. 인사혁신처가 2026년 12월 22일 예고한 수당규정 개정안은 위험근무수당 가산금을 월 2만원에서 3만원으로 올리는 내용을 담았습니다. 그대로 공포되면 가산금을 받는 갑종 대상자는 월 ${manInt(HAZARD_ALLOWANCE_2026)}에서 ${manInt(HAZARD_DRAFT)}이 됩니다. 최종 금액은 공포된 규정으로 확인하세요.`,
   },
   {
-    question: "경사·경위가 되면 2027년에는 얼마를 받나요?",
-    answer: `같은 방식으로 계산하면 경사 10호봉은 2026년 ${fmt(SERGEANT.base2026)}원에서 2027년 약 ${fmt(SERGEANT.pay2027)}원, 경위 15호봉은 ${fmt(LIEUTENANT.base2026)}원에서 약 ${fmt(LIEUTENANT.pay2027)}원이 됩니다(예상). 승진 시점과 호봉은 사람마다 다릅니다. 본인 계급·호봉의 2026년 금액을 2026 경찰 봉급표 전체표에서 찾아 ${FACTOR}를 곱해 보세요.`,
+    question: "초과근무는 2027년에 얼마를 받나요?",
+    answer: `2026년 시간외근무 1시간 단가는 순경 ${fmt(price26("순경").hour)}원, 경장 ${fmt(price26("경장").hour)}원, 경사 ${fmt(price26("경사").hour)}원, 경위 ${fmt(price26("경위").hour)}원, 경감 ${fmt(price26("경감").hour)}원입니다. 교대근무자가 밤 10시부터 아침 6시까지 일하면 야간근무수당이 따로 붙고(순경 1시간 ${fmt(price26("순경").night)}원), 휴일에 아침 9시부터 저녁 6시까지 일하면 휴일근무수당이 하루 ${fmt(price26("순경").holiday)}원입니다(순경 기준). 2026년 12월 22일 예고된 개정안대로면 2027년 시간외 단가는 순경 약 ${fmt(price27("순경").hour)}원, 경사 약 ${fmt(price27("경사").hour)}원입니다.`,
   },
   {
     question: "2027 경찰 봉급표는 언제 확정되고, 소방과 같나요?",
@@ -155,16 +161,21 @@ const FAQ_CONFIRMED =
         },
         {
           question: "2027년 순경 1호봉 월급은 얼마인가요?",
-          answer: `2027년 순경 1호봉 월 봉급은 ${fmt(ENTRY.pay2027)}원으로 2026년 ${fmt(ENTRY.base2026)}원보다 ${fmt(ENTRY.monthlyIncrease)}원(${raisePct(ENTRY.base2026, ENTRY.pay2027)}%) 올랐습니다. 위험근무수당·초과근무수당 등 수당은 봉급과 별도입니다.`,
+          answer: `2027년 순경 1호봉 봉급은 월 ${fmt(ENTRY.pay2027)}원으로 2026년보다 ${fmt(ENTRY.monthlyIncrease)}원(${raisePct(ENTRY.base2026, ENTRY.pay2027)}%) 올랐습니다. 파출소나 외근 부서라면 위험근무수당을 더한 평달 세후가 약 ${man(ENTRY_NET)}만원, 시간외근무를 40시간 하면 약 ${man(ENTRY_NET_40H)}만원입니다.`,
         },
         {
           question: "위험근무수당·112 출동수당도 함께 오르나요?",
-          answer: `봉급처럼 자동으로 오르지는 않습니다. 위험근무수당(2026년 월 ${fmt(HAZARD_ALLOWANCE_2026)}원)과 112 신고 출동수당(2026년 1일 상한 ${manInt(CIVIL_DISPATCH_DAILY_CAP_2026)})은 공무원수당규정에서 금액을 따로 정합니다. 인사혁신처가 2026년 12월 22일 예고한 수당규정 개정안은 위험근무수당 가산금을 월 2만원에서 3만원으로 올리는 내용을 담았습니다. 최종 금액은 공포된 규정으로 확인하세요.`,
+          answer: ALLOWANCE_2027_CONFIRMED
+            ? `봉급처럼 자동으로 오르지는 않고, 공무원수당규정에서 금액을 따로 정합니다. 2027년에는 위험근무수당 가산금이 월 2만원에서 ${manInt(HAZARD_SURCHARGE_DRAFT)}으로 올라 가산금을 받는 갑종 대상자는 월 ${manInt(HAZARD_DRAFT)}입니다. 112 신고 출동수당의 1일 상한은 ${manInt(CIVIL_DISPATCH_DAILY_CAP_2026)}으로 2026년과 같습니다.`
+            : `봉급처럼 자동으로 오르지는 않습니다. 위험근무수당(2026년 월 ${fmt(HAZARD_ALLOWANCE_2026)}원)과 112 신고 출동수당(2026년 1일 상한 ${manInt(CIVIL_DISPATCH_DAILY_CAP_2026)})은 공무원수당규정에서 금액을 따로 정합니다. 인사혁신처가 2026년 12월 22일 예고한 수당규정 개정안은 위험근무수당 가산금을 월 2만원에서 3만원으로 올리는 내용을 담았습니다. 최종 금액은 공포된 규정으로 확인하세요.`,
         },
-        {
-          question: "경사·경위는 2027년에 얼마를 받나요?",
-          answer: `2027년 확정 봉급표 기준으로 경사 10호봉은 2026년 ${fmt(SERGEANT.base2026)}원에서 ${fmt(SERGEANT.pay2027)}원, 경위 15호봉은 ${fmt(LIEUTENANT.base2026)}원에서 ${fmt(LIEUTENANT.pay2027)}원이 됐습니다. 본인 계급·호봉 금액은 맨 아래 전체표에서 찾아보세요.`,
-        },
+        // 수당규정이 아직 공포되지 않았으면 2026년 단가와 개정안을 말하는 답을 그대로 쓴다
+        ALLOWANCE_2027_CONFIRMED
+          ? {
+              question: "초과근무는 2027년에 얼마를 받나요?",
+              answer: `2027년 시간외근무 1시간 단가는 순경 ${fmt(price27("순경").hour)}원, 경장 ${fmt(price27("경장").hour)}원, 경사 ${fmt(price27("경사").hour)}원, 경위 ${fmt(price27("경위").hour)}원, 경감 ${fmt(price27("경감").hour)}원입니다. 교대근무자가 밤 10시부터 아침 6시까지 일하면 야간근무수당이 따로 붙고(순경 1시간 ${fmt(price27("순경").night)}원), 휴일에 아침 9시부터 저녁 6시까지 일하면 휴일근무수당이 하루 ${fmt(price27("순경").holiday)}원입니다(순경 기준).`,
+            }
+          : FAQ_FORECAST[3],
       ]
     : null;
 
@@ -198,7 +209,7 @@ const SCHEDULE = [
       }
     : {
         step: "4",
-        title: "국무회의 의결·별표 10 공포 — 연말~1월 초",
+        title: APPROVED ? "국무회의 의결 완료 — 공포 전" : "국무회의 의결·별표 10 공포 — 연말~1월 초",
         desc: "개정 공무원보수규정이 공포되면 순경~치안정감의 호봉별 금액이 확정됩니다. 2026년 표는 2025년 12월 30일 의결돼 2026년 1월 2일 공포됐습니다.",
         done: false,
       },
@@ -411,9 +422,18 @@ export default function PolicePay2027Page() {
               <h2 className="text-lg font-black text-navy mt-10 mb-3">경찰 수당은 봉급과 따로 정해진다</h2>
               <ul className="text-sm leading-7 text-muted-blue list-disc pl-5">
                 <li>
-                  <strong>위험근무수당</strong> — 2026년 월 {fmt(HAZARD_ALLOWANCE_2026)}원(갑종{" "}
-                  {manInt(CIVIL_HAZARD_ALLOWANCE_2026.gap)} + 현장 가산금{" "}
-                  {manInt(CIVIL_HAZARD_ALLOWANCE_2026.surcharge)}). 봉급 인상률이 자동으로 붙지 않습니다.
+                  <strong>위험근무수당</strong> —{" "}
+                  {ALLOWANCE_2027_CONFIRMED ? (
+                    <>
+                      2027년 월 {manInt(HAZARD_DRAFT)}(갑종 {manInt(CIVIL_HAZARD_ALLOWANCE_2026.gap)} + 현장 가산금{" "}
+                      {manInt(HAZARD_SURCHARGE_DRAFT)}). 2026년보다 {manInt(HAZARD_DRAFT - HAZARD_ALLOWANCE_2026)} 올랐습니다.
+                    </>
+                  ) : (
+                    <>
+                      2026년 월 {fmt(HAZARD_ALLOWANCE_2026)}원(갑종 {manInt(CIVIL_HAZARD_ALLOWANCE_2026.gap)} + 현장 가산금{" "}
+                      {manInt(CIVIL_HAZARD_ALLOWANCE_2026.surcharge)}). 봉급 인상률이 자동으로 붙지 않습니다.
+                    </>
+                  )}
                 </li>
                 <li>
                   <strong>112 신고 출동수당</strong> — 2026년 1일 상한 {manInt(CIVIL_DISPATCH_DAILY_CAP_2026)}. 인파 사고
@@ -425,16 +445,23 @@ export default function PolicePay2027Page() {
                   10~50%)은 봉급이 오르면 함께 늘어납니다.
                 </li>
               </ul>
-              <p className="text-sm leading-7 text-muted-blue mt-4">
-                인사혁신처가 2026년 12월 22일 예고한{" "}
-                <a href={ALLOWANCE_DRAFT_NOTICE_URL} className="font-bold text-electric hover:underline" target="_blank" rel="noopener noreferrer">
-                  수당규정 개정안
-                </a>
-                에는 2027년 1월 1일 이후 지급분부터 위험근무수당 가산금을 월 2만원에서{" "}
-                {manInt(HAZARD_SURCHARGE_DRAFT)}으로 올리고, 책임수사관에게 월 5만원 가산금을 새로 주며, 5~7급 상당의
-                시간외근무수당 단가를 올리는(감액조정률 55%→60%) 내용이 담겼습니다. 최종 금액은 공포된 규정으로
-                확인하세요.
-              </p>
+              {ALLOWANCE_2027_CONFIRMED ? (
+                <p className="text-sm leading-7 text-muted-blue mt-4">
+                  개정된 수당규정에 따라 2027년 1월 1일 이후 지급분부터 책임수사관은 월 5만원 가산금을 새로 받고, 5~7급
+                  상당의 시간외근무수당 단가도 올랐습니다(감액조정률 55%→60%).
+                </p>
+              ) : (
+                <p className="text-sm leading-7 text-muted-blue mt-4">
+                  인사혁신처가 2026년 12월 22일 예고한{" "}
+                  <a href={ALLOWANCE_DRAFT_NOTICE_URL} className="font-bold text-electric hover:underline" target="_blank" rel="noopener noreferrer">
+                    수당규정 개정안
+                  </a>
+                  에는 2027년 1월 1일 이후 지급분부터 위험근무수당 가산금을 월 2만원에서{" "}
+                  {manInt(HAZARD_SURCHARGE_DRAFT)}으로 올리고, 책임수사관에게 월 5만원 가산금을 새로 주며, 5~7급 상당의
+                  시간외근무수당 단가를 올리는(감액조정률 55%→60%) 내용이 담겼습니다. 최종 금액은 공포된 규정으로
+                  확인하세요.
+                </p>
+              )}
             </section>
 
             <InArticleAd />
@@ -478,7 +505,7 @@ export default function PolicePay2027Page() {
               <div className="space-y-3">
                 {FAQ_ITEMS.map((item) => (
                   <details key={item.question} className="group p-5 bg-white rounded-2xl border border-canvas-200">
-                    <summary className="flex items-center justify-between cursor-pointer text-sm font-bold text-navy">
+                    <summary className="flex items-center justify-between cursor-pointer break-keep text-sm font-bold text-navy">
                       {item.question}
                       <ArrowRight className="w-4 h-4 text-electric transition-transform group-open:rotate-90" />
                     </summary>
@@ -564,6 +591,9 @@ export default function PolicePay2027Page() {
             </p>
           </section>
         )}
+
+        {/* 계급별 세후·시간외 단가·수사 부서 수당·1월 입금액 (2026-12-26) — 모든 광고 아래 페이지 맨 끝 */}
+        <PaySections />
       </div>
     </main>
   );
