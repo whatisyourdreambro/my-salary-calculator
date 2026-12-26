@@ -3,7 +3,7 @@
 // 말의 규칙: '평균'과 '중위'를 섞지 않는다. 재직자 조사는 그 직업의 값, 고용보험·채용공고는 소분류 묶음의 값이라 묶음 이름을 함께 적는다.
 // 모든 쪽에 똑같이 나오는 글은 셈한 법과 자료의 뜻뿐이다. 숫자만 다른 정보(보수의 변화·전망·순위)는 문장으로 되풀이하지 않고 표와 짧은 이름표로 적는다.
 // 해가 바뀌어도 맞게 연도를 쓴다(올해·내년 금지). ★ 서버 전용.
-import { CURRENT_RATES_YEAR } from "@/config/currentRates";
+import { CURRENT_RATES_YEAR, type RateYear } from "@/config/currentRates";
 import { MINIMUM_WAGE_2025, MINIMUM_WAGE_2026, MONTHLY_HOURS } from "@/config/minimumWage";
 import {
   getOccupationFacts,
@@ -15,6 +15,7 @@ import {
   type OutlookGrade,
   type YearPay,
 } from "@/data/occupations";
+import { CIVIL_MEAL_ALLOWANCE_2026 } from "@/lib/civilServantAllowances2026";
 import { jobPayMonthlyNet } from "@/lib/jobPayNet";
 import { josaParticle } from "@/lib/josa";
 import { formatManwonKorean } from "@/lib/manwonFormat";
@@ -45,10 +46,18 @@ const PENSION_TEXT = {
   military: "군인연금 기여금 7%",
 } as const;
 
+/**
+ * 부대 밖에 사는 군 간부의 급식비(월, 원) — 공무원 정액급식비(16만원)와 2026년 금액이 다르다.
+ * 국방부 2027년 국방예산 확정 보도자료(2026-12-03): 영외 거주간부 급식비 2026년 월 13.7만원 → 2027년 16만원
+ */
+export const MILITARY_MEAL: Readonly<Record<RateYear, number>> = { 2026: 137_000, 2027: 160_000 };
+/** 세후를 셈할 때 비과세로 빼는 급식비(월, 원) */
+const mealOf = (pension: "civil" | "teacher" | "military"): number => (pension === "military" ? MILITARY_MEAL[CURRENT_RATES_YEAR] : CIVIL_MEAL_ALLOWANCE_2026);
+
 /** 세전 연봉(만원) → 월 실수령액(만원) */
 export function occupationNet(slug: string, manwon: number): number {
   const pension = OCCUPATION_PENSIONS[slug];
-  return pension ? jobPayMonthlyNet(manwon, { fund: pension === "military" ? "military" : "civil", mealIncluded: true }) : netMonthlyManwon(manwon);
+  return pension ? jobPayMonthlyNet(manwon, { fund: pension === "military" ? "military" : "civil", mealIncluded: true }, mealOf(pension)) : netMonthlyManwon(manwon);
 }
 
 /** 세전 연봉(만원) → 시급(원). 월 209시간(주 40시간 + 주휴) */
@@ -139,8 +148,9 @@ export function surveyNote({ page }: OccupationView): string {
 /** 표 아래 — 세후와 시급을 셈한 법 */
 export function quartileNote({ page, rows: [low] }: OccupationView): string {
   const pension = OCCUPATION_PENSIONS[page.slug];
+  const meal = pension ? mealOf(pension) : 0;
   const net = pension
-    ? `세후 월급은 ${PENSION_TEXT[pension]}, ${CURRENT_RATES_YEAR}년 건강보험료와 소득세를 뺀 값입니다(본인 1명, 비과세 급식비 월 16만원).`
+    ? `세후 월급은 ${PENSION_TEXT[pension]}, ${CURRENT_RATES_YEAR}년 건강보험료와 소득세를 뺀 값입니다(본인 1명, 비과세 급식비 월 ${Math.floor(meal / 10_000)}만${meal % 10_000 ? count(meal % 10_000) : ""}원).`
     : `세후 월급은 4대보험에 든 직장인으로 보고 ${CURRENT_RATES_YEAR}년 요율로 셈했습니다(본인 1명, 비과세 식대 월 20만원).`;
   const minimum = { 2025: MINIMUM_WAGE_2025, 2026: MINIMUM_WAGE_2026 }[page.surveyYear];
   const short =

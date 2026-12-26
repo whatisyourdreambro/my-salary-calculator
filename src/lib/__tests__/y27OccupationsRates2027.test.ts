@@ -41,6 +41,8 @@ describe("요율 연도 2027", () => {
       expect(text, page.slug).not.toMatch(/NaN|undefined|Infinity/);
       expect(text, page.slug).toMatch(OCCUPATION_PENSIONS[page.slug] ? /기여금 [79]%, 2027년 건강보험료와 소득세/ : /직장인으로 보고 2027년 요율로 셈했습니다/);
       expect(text, page.slug).not.toMatch(/2026년 (?:요율|건강보험료)/);
+      // 군 간부 급식비도 2027년 금액(16만원)으로 넘어가 공무원과 같아진다
+      expect(text.includes("비과세 급식비 월 16만원"), page.slug).toBe(page.slug in OCCUPATION_PENSIONS);
       // 조사한 해는 요율 연도를 따라가지 않는다
       expect(text, page.slug).toContain("한국고용정보원이 2025년에 직업마다 평균 30명에게 물은");
       if (OCCUPATION_PENSIONS[page.slug]) continue;

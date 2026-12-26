@@ -14,11 +14,11 @@ function employeeNet(annualWon: number): number {
   return calculateSalary2026(annualWon, 200_000, 1, 0).netPay;
 }
 
-/** 공무원연금·군인연금 가입자 — 본인 1명, 고용보험 없음. 급식비 16만원이 금액에 들어 있으면 비과세로 뺀다 */
-function publicOfficerNet(annualWon: number, pension: NonNullable<JobPayGuide["publicPension"]>): number {
+/** 공무원연금·군인연금 가입자 — 본인 1명, 고용보험 없음. 급식비(meal)가 금액에 들어 있으면 비과세로 뺀다 */
+function publicOfficerNet(annualWon: number, pension: NonNullable<JobPayGuide["publicPension"]>, meal: number): number {
   const rates = CURRENT_INSURANCE_RATES;
   const monthly = annualWon / 12;
-  const base = Math.max(0, monthly - (pension.mealIncluded ? CIVIL_MEAL_ALLOWANCE_2026 : 0));
+  const base = Math.max(0, monthly - (pension.mealIncluded ? meal : 0));
   const military = pension.fund === "military";
   const cap = military ? CIVIL_PENSION_2026.avgBaseIncome * MILITARY_PENSION.capMultiplier : CIVIL_PENSION_2026.cap;
   const contribution = floorTo10(Math.min(base, cap) * (military ? MILITARY_PENSION.rate : CIVIL_PENSION_2026.rate));
@@ -29,8 +29,8 @@ function publicOfficerNet(annualWon: number, pension: NonNullable<JobPayGuide["p
   return monthly - contribution - health - longTermCare - incomeTax - localIncomeTax;
 }
 
-/** 세전 연봉(만원) → 세후 월급(만원) */
-export function jobPayMonthlyNet(annualManwon: number, publicPension?: JobPayGuide["publicPension"]): number {
+/** 세전 연봉(만원) → 세후 월급(만원). meal 은 비과세 급식비(월, 원)로, 공무원 정액급식비와 다를 때만 넘긴다 */
+export function jobPayMonthlyNet(annualManwon: number, publicPension?: JobPayGuide["publicPension"], meal: number = CIVIL_MEAL_ALLOWANCE_2026): number {
   const won = annualManwon * 10_000;
-  return Math.round((publicPension ? publicOfficerNet(won, publicPension) : employeeNet(won)) / 10_000);
+  return Math.round((publicPension ? publicOfficerNet(won, publicPension, meal) : employeeNet(won)) / 10_000);
 }

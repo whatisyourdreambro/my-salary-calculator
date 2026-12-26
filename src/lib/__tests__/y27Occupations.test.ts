@@ -24,6 +24,7 @@ vi.mock("@/components/ShareSection", () => ({ default: () => createElement("div"
 import type { Metadata } from "next";
 import JobPage, { generateMetadata, generateStaticParams } from "@/app/job/[slug]/page";
 import JobIndexPage, { metadata as jobIndexMetadata } from "@/app/job/page";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { MINIMUM_WAGE_2025 } from "@/config/minimumWage";
 import { glossaryData, toGlossarySlug } from "@/data/glossaryData";
 import { industriesData } from "@/data/industriesData";
@@ -43,6 +44,7 @@ import {
   occupationFaq,
   occupationLead,
   OCCUPATION_DESCRIPTION_MAX,
+  MILITARY_MEAL,
   OCCUPATION_PENSIONS,
   OCCUPATION_TITLE_MAX,
   occupationTitle,
@@ -209,7 +211,7 @@ describe("새 직업 쪽 112개", () => {
         page.pay.map((annual, i) => {
           const employee = Math.round(calculateSalary2026(annual * 10_000, 200_000, 1, 0).netPay / 10_000);
           expect(netMonthlyManwon(annual)).toBe(employee);
-          const net = pension ? jobPayMonthlyNet(annual, { fund: pension === "military" ? "military" : "civil", mealIncluded: true }) : employee;
+          const net = pension ? jobPayMonthlyNet(annual, { fund: pension === "military" ? "military" : "civil", mealIncluded: true }, pension === "military" ? MILITARY_MEAL[CURRENT_RATES_YEAR] : 160_000) : employee;
           return [["하위 25%", "가운데(중위)", "상위 25%"][i], formatManwonShort(annual), `${count(net)}만원`, `${count(Math.round((annual * 10_000) / 12 / 209))}원`];
         }),
       );
@@ -226,6 +228,9 @@ describe("새 직업 쪽 112개", () => {
       expect(text.includes("4대보험에 든 직장인으로 보고"), page.slug).toBe(!OCCUPATION_PENSIONS[page.slug]);
       expect(text.includes("고용보험에 든 사람만의 보수"), page.slug).toBe(page.slug in OCCUPATION_PENSIONS);
       expect(/연금 기여금 [79]%/.test(text), page.slug).toBe(page.slug in OCCUPATION_PENSIONS);
+      // 군 간부의 급식비는 2026년에 공무원과 다르다(13만7,000원 → 2027년 16만원). 같은 쪽의 급여 글과 어긋나지 않게 같은 값을 쓴다
+      const meal = text.match(/비과세 급식비 월 (\d+만(?:[\d,]+)?원)/)?.[1];
+      expect(meal, page.slug).toBe(!OCCUPATION_PENSIONS[page.slug] ? undefined : OCCUPATION_PENSIONS[page.slug] === "military" && CURRENT_RATES_YEAR === 2026 ? "13만7,000원" : "16만원");
     }
     // 국민연금 대신 9%를 내면 손에 쥐는 돈이 적다. 군인은 7%라 공무원보다 조금 많다
     expect(jobPayMonthlyNet(4_100, { fund: "civil", mealIncluded: true })).toBeLessThan(netMonthlyManwon(4_100));
