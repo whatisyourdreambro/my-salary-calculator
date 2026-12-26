@@ -51,7 +51,7 @@ export const DART_RANKING_DATE = DART_DATA_DATE;
 export const DART_RANKING_PAGE_MODIFIED =
   DART_RANKING_DATE >= RANKING_METHOD_REVISED_DATE ? DART_RANKING_DATE : RANKING_METHOD_REVISED_DATE;
 /** 업종 순위 28쪽의 제목·첫 문단·표를 '{치는 말} 연봉 순위'와 신입 어림으로 바꾼 날 (2026-12-26) */
-export const INDUSTRY_TEXT_REVISED_DATE = "2026-12-26";
+export const INDUSTRY_TEXT_REVISED_DATE = "2026-12-27";
 /** 업종 순위 쪽의 수정일 — 지표 순위(top-*) 세 쪽은 글이 그대로라 DART_RANKING_PAGE_MODIFIED 를 쓴다 */
 export const DART_INDUSTRY_PAGE_MODIFIED = [DART_RANKING_PAGE_MODIFIED, INDUSTRY_TEXT_REVISED_DATE].sort().at(-1)!;
 /** 인상률 비교 기준(전년) 사업연도 */
@@ -249,6 +249,24 @@ const buttonPlace = (id: string) => {
 export const industryButtons: readonly IndustryRanking[] = [...industryRankings].sort(
   (a, b) => buttonPlace(a.industryId) - buttonPlace(b.industryId),
 );
+
+/** 업종 순위에서 뺀 상장사 가운데 직원이 300명 이상인 곳 — avgSalaryManwon 은 회사가 사업보고서에 적은 1인 평균 급여다.
+ *  급여총액 ÷ 직원 수가 그 값과 10% 넘게 달라 줄 세우지 않은 곳이다(합병 전 급여가 빠진 HD현대중공업, 시간제가 많은 CJ CGV 등). 광고 아래에만 쓴다. */
+const INDUSTRY_LEFT_OUT_MIN_EMPLOYEES = 300;
+export function industryLeftOut(industryId: string): RankingRow[] {
+  return dartDisclosed
+    .filter(
+      (d) =>
+        d.fiscalYear === DART_RANKING_YEAR &&
+        d.stockCode !== "" &&
+        d.reportedAvgManwonRaw != null &&
+        d.employeeCount >= INDUSTRY_LEFT_OUT_MIN_EMPLOYEES &&
+        (Boolean(d.flags?.length) || !passesRankingDivergence(d))
+    )
+    .map((d) => ({ ...toRow(d, 0), avgSalaryManwon: d.reportedAvgManwonRaw! }))
+    .filter((row) => row.industryId === industryId)
+    .sort((a, b) => b.avgSalaryManwon - a.avgSalaryManwon);
+}
 
 export function getIndustryRanking(industryId: string): IndustryRanking | null {
   return industryRankingById.get(industryId) ?? null;
