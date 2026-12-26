@@ -131,7 +131,7 @@ export default function HolidayBonusPage() {
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">
               설 상여금 세후 금액표
             </h2>
-            {/* 표 높이는 종전 목록(다섯 줄) 이하 — 줄 간격을 줄여 바로 아래 광고가 내려가지 않게 한다 */}
+            {/* 표 높이는 종전 목록(다섯 줄) 이하 — 줄 간격을 줄이고 세 줄만 둔다. 30만원 줄은 마지막 광고 아래 글에 있다 */}
             <table className="ms-tight-table my-4 w-full text-sm tabular-nums [&_td]:py-1 [&_th]:pb-1">
               <thead>
                 <tr>
@@ -143,7 +143,6 @@ export default function HolidayBonusPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr><td>30만원</td><td>25.3만</td><td>23.0만</td><td>22.8만</td><td>22.8만</td></tr>
                 <tr><td>50만원</td><td>42.2만</td><td>38.4만</td><td>38.0만</td><td>38.0만</td></tr>
                 <tr><td>100만원</td><td>84.4만</td><td>76.7만</td><td>76.0만</td><td>76.0만</td></tr>
                 <tr><td>200만원</td><td>168.1만</td><td>153.5만</td><td>152.0만</td><td>152.0만</td></tr>
