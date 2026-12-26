@@ -129,15 +129,6 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
     expected: (y) => [`이 비교기는 ${y}년 4대보험 요율과 근로소득 간이세액표(2026년 3월 1일 지급분부터)로 월 실수령을 계산하는 비교용 모델입니다.`],
   },
   {
-    // 2026-12-26 제목의 해만 요율 연도를 따른다 — 금액의 해는 자료(officialEntryPay)에서 나온다
-    id: "/new-employee-salary-2026 제목·h1",
-    load: async () => {
-      const page = await import("@/app/new-employee-salary-2026/page");
-      return `${(page.metadata.title as { absolute: string }).absolute} ${render(page.default)}`;
-    },
-    expected: (y) => [`대기업 신입 초봉 순위 ${y} — 회사가 직접 밝힌 `, `신입 초봉 순위 <span class="text-electric">${y}</span></h1>`],
-  },
-  {
     id: "/salary-db/ranking 홈 계산기 카드",
     load: async () => render((await import("@/app/salary-db/ranking/page")).default),
     expected: (y) => [`${y} 세법 기준 5초 계산`],
@@ -156,6 +147,15 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
       y === 2026
         ? ["국민연금 (4.75% · 기준소득월액 상한 적용)", "장기요양 (건강보험의 13.14%)"]
         : ["국민연금 (5.0% · 기준소득월액 상한 적용)", "장기요양 (건강보험의 13.9%)"],
+  },
+  {
+    // 2026-12-26 제목의 해만 요율 연도를 따른다 — 금액의 해는 자료(officialEntryPay)에서 나온다
+    id: "/new-employee-salary-2026 제목·h1",
+    load: async () => {
+      const page = await import("@/app/new-employee-salary-2026/page");
+      return `${(page.metadata.title as { absolute: string }).absolute} ${render(page.default)}`;
+    },
+    expected: (y) => [`대기업 신입 초봉 순위 ${y} — 회사가 직접 밝힌 `, `신입 초봉 순위 <span class="text-electric">${y}</span></h1>`],
   },
   {
     id: "/pro/career-planner FAQ",

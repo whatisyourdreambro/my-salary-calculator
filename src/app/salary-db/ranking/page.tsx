@@ -283,9 +283,9 @@ export default function CompanyRankingPage() {
             className="flex items-center justify-between p-5 rounded-2xl border border-canvas-200 bg-white hover:border-electric transition-colors"
           >
             <span className="font-bold text-navy">
-              신입 초봉 TOP 50
+              신입 초봉 순위
               <span className="block text-xs font-medium text-faint-blue">
-                2026 신입 영끌 연봉 순위
+                회사가 직접 밝힌 금액
               </span>
             </span>
             <ArrowRight className="w-5 h-5 text-electric" />
