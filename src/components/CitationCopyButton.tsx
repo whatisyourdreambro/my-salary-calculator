@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Quote, Copy, Check } from "lucide-react";
+import { usePresence } from "@/hooks/usePresence";
 import { trackEvent } from "@/lib/analytics";
 
 const SITE_URL = "https://www.moneysalary.com";
@@ -36,6 +37,7 @@ export default function CitationCopyButton({
 }: CitationCopyButtonProps) {
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const { shown, leaving } = usePresence(toast);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -90,13 +92,14 @@ export default function CitationCopyButton({
           {copied ? "복사 완료" : "출처와 함께 인용문 복사"}
         </button>
       </figcaption>
-      {toast && (
+      {shown && (
         <div
           role="status"
           aria-live="polite"
+          data-leaving={leaving ? "" : undefined}
           className="share-toast fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 bg-navy text-white px-6 py-3 rounded-full text-sm font-bold shadow-xl z-[100] whitespace-nowrap"
         >
-          {toast}
+          {shown}
         </div>
       )}
     </figure>

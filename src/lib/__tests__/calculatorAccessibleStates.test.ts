@@ -8,6 +8,7 @@ import YearEndTaxCalculator from "@/components/YearEndTaxCalculator";
 import MoneyInput from "@/components/ui/MoneyInput";
 import NumberInput from "@/components/NumberInput";
 import CurrencyInput from "@/components/CurrencyInput";
+import AnimatedNumber, { numberText } from "@/components/AnimatedNumber";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { CalcResultAd } from "@/components/AdPlacement";
 import type { CalculatorDef, ClientCalculatorDef } from "@/lib/simpleCalculators/types";
@@ -47,6 +48,8 @@ function nodes(value: unknown): Element[] {
 }
 function text(value: unknown): string {
   if (Array.isArray(value)) return value.map(text).join("");
+  // 구르는 숫자는 마지막 글로 읽는다
+  if (value && typeof value === "object" && "type" in value && value.type === AnimatedNumber) return numberText((value as Element).props as unknown as Parameters<typeof numberText>[0]);
   if (value && typeof value === "object" && "props" in value) return text((value as Element).props.children);
   return typeof value === "string" || typeof value === "number" ? String(value) : "";
 }

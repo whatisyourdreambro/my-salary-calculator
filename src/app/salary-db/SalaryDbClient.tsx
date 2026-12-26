@@ -152,9 +152,8 @@ export default function SalaryDbClient({
  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/15 rounded-full blur-[120px] -z-10" />
 
  <div className="relative z-10 max-w-4xl mx-auto px-4">
- {/* framer-motion initial opacity:0 은 SSR HTML에 인라인으로 박혀
- 하이드레이션 전까지 히어로(LCP)가 투명해지므로 CSS 애니메이션으로 대체 */}
- <div style={{ animation: "fadeIn 0.5s ease both" }}>
+ {/* 첫 화면 글은 처음부터 보인다 — 투명에서 나타나는 효과(fadeIn)는 가장 큰 글자가 그려지는 때를 0.5초 늦췄다(2026-12-26). 자리만 잡는다 */}
+ <div data-ms-enter="">
  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-electric/20 text-electric font-bold text-sm mb-6">
  <Database className="w-4 h-4" />
  Corporate Salary Database
@@ -294,14 +293,8 @@ export default function SalaryDbClient({
    <CardIconSprite />
  {filteredCompanies.map((company, idx) => (
  <Fragment key={company.id}>
- {/* motion.div(SSR opacity:0 인라인) 제거 — 수백 개 카드가 하이드레이션
- 전까지 투명해지는 LCP 저해 해소. 첫 8개만 CSS 계단식 페이드 */}
- <div
- style={{
- animation: "fadeIn 0.4s ease both",
- animationDelay: `${Math.min(idx, 8) * 0.05}s`,
- }}
- >
+ {/* 카드 430장이 처음부터 보인다. 스크롤로 들어올 때의 움직임은 사이트 공통 엔진(src/lib/motion/reveal.ts)이 맡는다 */}
+ <div>
  <Link href={`/salary-db/${company.id}`} data-msy-module="salary-db-hub" className="block h-full">
  <div className="group h-full duotone-card p-6 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-200 relative overflow-hidden">
  <div className="flex justify-between items-start mb-4">

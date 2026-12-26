@@ -9,6 +9,7 @@
 import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
 import { trackBookmarkClick } from "@/lib/analytics";
+import { usePresence } from "@/hooks/usePresence";
 import { useSharePageContext } from "@/hooks/useSharePageContext";
 import { isSharePageReady, type SharePageContext } from "@/lib/sharePolicy";
 
@@ -123,6 +124,7 @@ export default function FavoritesButton({
   const [active, setActive] = useState(false);
   const [toast, setToast] = useState(false);
   const [storageError, setStorageError] = useState(false);
+  const { shown: toastShown, leaving: toastLeaving } = usePresence(toast);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -191,10 +193,11 @@ export default function FavoritesButton({
 
   // fixed 오버레이 — 문서 흐름·광고 위치를 밀지 않음. 탭 대상 없음: 하단 앵커 광고 구역(bottom-20)에
   // 링크·버튼을 두지 않는다(IVT-09). 위치는 종전 bottom-20 그대로.
-  const toastNode = toast && (
+  const toastNode = toastShown && (
     <div
       role="status"
       aria-live="polite"
+      data-leaving={toastLeaving ? "" : undefined}
       className="share-toast fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] bg-navy text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-xl whitespace-nowrap"
     >
       {isEnglish ? "⭐ Saved to favorites" : "⭐ 즐겨찾기에 추가됨"}

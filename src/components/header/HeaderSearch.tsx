@@ -12,6 +12,7 @@ import Link from "@/components/AppLink";
 import { Search, X, ArrowRight } from "lucide-react";
 import type { SearchEntry } from "@/lib/searchIndex";
 import { useModalDialog } from "@/hooks/useModalDialog";
+import { usePresence } from "@/hooks/usePresence";
 import { hasOtherOpenModal } from "@/lib/modalFocus";
 import { SEASON_KEY } from "@/config/seasonKey.generated";
 
@@ -100,6 +101,8 @@ export default function HeaderSearch() {
   const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(false);
   useModalDialog(isOpen, dialogRef);
+  // 닫힌 뒤 나가는 동안(0.2초)만 그려 둔다 — 그동안 앞서 찾은 결과도 그대로 보인다
+  const { shown } = usePresence(isOpen);
   const router = useRouter();
   const pathname = usePathname();
   const isEn = pathname === "/en" || pathname?.startsWith("/en/");
@@ -162,12 +165,12 @@ export default function HeaderSearch() {
 
   // Native dialog focuses the labelled input and restores the opener on close.
   useEffect(() => {
-    if (!isOpen) {
+    if (!shown) {
       setQuery("");
       setResults([]);
       pendingEnterRef.current = false;
     }
-  }, [isOpen]);
+  }, [shown]);
 
   // 화살표 ↑↓ + Enter 키 네비게이션
   const handleInputKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -210,7 +213,7 @@ export default function HeaderSearch() {
           transform 이 fixed 자손의 containing block 이 되어 inset-0 이 헤더 박스로
           축소되는 문제를 원천 차단 (2026-08-26 framer 제거 리뷰에서 발견).
           isOpen 은 사용자 상호작용 이후에만 true — SSR 에서 document 미참조. */}
-      {isOpen &&
+      {shown &&
         createPortal(
           <>
             {/* 검색 패널
@@ -219,6 +222,7 @@ export default function HeaderSearch() {
                 min-w-0 + overflow-hidden 으로 child overflow 방지. */}
             <dialog
               ref={dialogRef}
+              data-ms-dialog="screen"
               onCancel={(event) => { event.preventDefault(); setIsOpen(false); }}
               onClick={(event) => {
                 if (event.target !== event.currentTarget) return;

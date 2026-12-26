@@ -190,7 +190,7 @@ export default function Header() {
  <dialog
  ref={mobileDialog}
  id="mobile-nav-menu"
- data-ms-dialog="side"
+ data-ms-dialog="full"
  lang={isEn ? "en" : "ko"}
  onClick={(event) => {
  // A current-language link keeps the pathname, so the route-change effect cannot close it.
@@ -236,6 +236,7 @@ export default function Header() {
  <nav
  aria-label={isEn ? "Main menu" : "주 메뉴"}
  data-msy-module="header-nav"
+ data-ms-cascade=""
  className="overflow-hidden rounded-2xl border border-border bg-background"
  >
  {activeNavConfig.map((item) =>

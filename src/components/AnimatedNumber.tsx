@@ -28,8 +28,13 @@ interface AnimatedNumberProps {
   ms?: number;
 }
 
-export default function AnimatedNumber({ value, format, prefix = "", suffix = "", className, ms }: AnimatedNumberProps) {
-  const text = `${prefix}${format ? format(value) : Math.round(value).toLocaleString("ko-KR")}${suffix}`;
+/** 화면에 남는 마지막 글 */
+export const numberText = ({ value, format, prefix = "", suffix = "" }: AnimatedNumberProps) =>
+  `${prefix}${format ? format(value) : Math.round(value).toLocaleString("ko-KR")}${suffix}`;
+
+export default function AnimatedNumber(props: AnimatedNumberProps) {
+  const { value, className, ms } = props;
+  const text = numberText(props);
   const box = useRef<HTMLSpanElement>(null);
   const last = useRef<{ text: string; value: number } | null>(null);
   // 서버가 그린 화면을 이어받는 첫 그리기인가 — 그때는 이미 보인 숫자다

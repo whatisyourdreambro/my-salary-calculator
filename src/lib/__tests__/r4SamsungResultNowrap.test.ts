@@ -12,7 +12,8 @@ const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
 const client = read("src/app/calc/samsung-bonus/Client.tsx");
 const multi = read("src/app/calc/samsung-bonus/MultiYearBonusSimulator.tsx");
 const amountClass = (source: string, value: string) => {
-  const at = source.indexOf(`{fmtManwonKo(${value})}`);
+  // 값이 바뀌면 구르는 숫자(AnimatedNumber) — 글은 그대로 fmtManwonKo 가 만든다(2026-12-26)
+  const at = source.indexOf(`<AnimatedNumber value={${value}} format={fmtManwonKo} />`);
   expect(at, value).toBeGreaterThan(0);
   return source.slice(source.lastIndexOf("<p", at), at);
 };
@@ -26,8 +27,8 @@ describe("삼성 성과급 결과 금액 — 한 줄로, 억 단위로", () => {
   });
 
   it.each([
-    ["개인 결과", client, "animGross", "animNet", "personal.netManwon"],
-    ["다년도 누적", multi, "animCumGross", "animCumNet", "computed.cumNet"],
+    ["개인 결과", client, "personal.totalGrossManwon", "personal.netManwon", "personal.netManwon"],
+    ["다년도 누적", multi, "computed.cumGross", "computed.cumNet", "computed.cumNet"],
   ])("%s: 세전·세후 금액은 줄바꿈하지 않고, 휴대폰에서는 위아래로 쌓는다", (_, source, gross, net, value) => {
     expect(amountClass(source, gross)).toContain("whitespace-nowrap");
     expect(amountClass(source, net)).toContain("whitespace-nowrap");

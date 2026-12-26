@@ -14,10 +14,6 @@ vi.mock("react", async (original) => ({
   useEffect: () => undefined,
 }));
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
-vi.mock("@/app/calc/samsung-bonus/shared", async (original) => ({
-  ...(await original<typeof import("@/app/calc/samsung-bonus/shared")>()),
-  useCountUp: (value: number) => value,
-}));
 
 import MultiYearBonusSimulator from "@/app/calc/samsung-bonus/MultiYearBonusSimulator";
 import { defaultDivisionCounts, defaultDivisionRatios } from "@/app/calc/samsung-bonus/model";
