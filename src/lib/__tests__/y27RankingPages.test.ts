@@ -204,10 +204,13 @@ describe("업종 순위 28쪽 — 표와 광고", () => {
       expect(tables, info.word).toHaveLength(ranking.topRows.length > 20 ? 2 : 1);
       expect(tables[0].index).toBeGreaterThan(firstAd);
       expect(tables[0].index).toBeLessThan(secondAd);
-      expect(html.slice(tables[0].index, secondAd)).toContain(`신입은 공시 평균으로 어림한 값입니다(평균 오차 ${ENTRY_FIT.meanErrorPct}%).`);
-      // 앞 표에 빈칸이 여럿이면 까닭을 바로 아래에 적는다
+      // 신입 칸 설명은 광고 바로 아래 — 광고 바로 위에는 새 글을 넣지 않는다(2026-08-16 규칙)
+      expect(html.slice(tables[0].index, secondAd)).not.toContain("어림한 값입니다");
+      const note = html.slice(secondAd, tables[1]?.index ?? undefined);
+      expect(note).toContain(`신입은 공시 평균으로 어림한 값입니다(평균 오차 ${ENTRY_FIT.meanErrorPct}%).`);
+      // 앞 표에 빈칸이 여럿이면 까닭을 함께 적는다
       const blanks = ranking.topRows.slice(0, 20).filter((row) => careerEstimate(row) === null).length;
-      expect(plain(html.slice(tables[0].index, secondAd)).includes("'—'는 작은 회사와 지주회사, 외국 회사입니다."), info.word).toBe(blanks > 1);
+      expect(plain(note).includes("'—'는 작은 회사와 지주회사, 외국 회사입니다."), info.word).toBe(blanks > 1);
       if (tables[1]) expect(tables[1].index).toBeGreaterThan(secondAd);
       expect(html.lastIndexOf('aria-label="업종 핵심 지표"')).toBeLessThan(firstAd);
 

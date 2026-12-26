@@ -64,7 +64,7 @@ type Props = { params: Promise<{ industryId: string }> };
  * 휴대폰에서는 네 칸이 한 화면에 들어간다. 줄 높이는 35px — 이름이 길어 두 줄이 되어도 같다(15px 두 줄 + 위아래 2px).
  * 글자 크기는 칸마다 적는다: globals.css 의 td 기본값(15px)이 table 에 적은 크기를 덮는다.
  */
-function IndustryRankTable({ rows, caption }: { rows: RankingRow[]; caption: string }) {
+function IndustryRankTable({ rows, caption = "평균연봉 순위와 신입 연봉 어림" }: { rows: RankingRow[]; caption?: string }) {
   const text = "text-xs leading-5 min-[360px]:text-[13px] min-[390px]:text-sm sm:text-[15px]";
   const name = "flex min-h-[34px] items-center px-1.5 py-0.5 leading-[15px] sm:px-3";
   return (
@@ -225,13 +225,13 @@ export default async function IndustryRankingPage({ params: pendingParams }: Pro
               전체 {r.companyCount}곳 중 상위 {r.topRows.length}곳을 표시합니다.
             </p>
           )}
-          <IndustryRankTable rows={r.topRows.slice(0, 20)} caption={`${word} 평균연봉 순위와 신입 연봉 어림`} />
-          {/* 320px 에서도 한 줄, 까닭을 붙이면 두 줄 — 표의 줄을 낮춰 만든 자리(20줄에 26px) 안이다. 셈법은 마지막 광고 아래에 있다 */}
+          <IndustryRankTable rows={r.topRows.slice(0, 20)} />
+          {/* 20위 경계(20곳 이하 업종은 표 직후) 본문 광고 — R2 A1 (운영자 승인 2026-08-31) */}
+          <GuideMidAd />
+          {/* 신입 칸 설명 — 광고 바로 위에는 새 글을 넣지 않는다(2026-08-16 규칙). 셈법은 마지막 광고 아래에 있다 */}
           <p className="mt-1.5 text-xs leading-4 text-muted-blue">
             {`신입은 공시 평균으로 어림한 값입니다(평균 오차 ${ENTRY_FIT.meanErrorPct}%).${blanks ? " '—'는 작은 회사와 지주회사, 외국 회사입니다." : ""}`}
           </p>
-          {/* 20위 경계(20곳 이하 업종은 표 직후) 본문 광고 — R2 A1 (운영자 승인 2026-08-31) */}
-          <GuideMidAd />
           {r.topRows.length > 20 && (
             <>
               <h3 className="text-base font-black text-navy mt-2 mb-3">
