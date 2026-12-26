@@ -105,6 +105,8 @@ export const TOPIC_NEXT_STEPS: Record<string, readonly string[]> = {
   '/calc/voluntary-retirement': ['/unemployment-benefit', '/tools/finance/irp', '/calc/severance-vs-pension'],
   '/calc/vacation-pay': ['/calc/annual-leave-days', '/calc/ordinary-wage', '/tools/finance/severance'],
   '/calc/severance-vs-pension': ['/tools/finance/severance', '/tools/finance/irp', '/calc/voluntary-retirement'],
+  // 2026-12-26 — 위 '이런 계산기도 함께 보세요' 카드(회사별 성과급·퇴직연금 비교·퇴직금·IRP)와 겹치지 않는 곳만.
+  '/calc/bonus-dc-pension': ['/retirement-pension-2026', '/calc/sk-hynix-bonus', '/year-end-tax-2027'],
   '/calc/smb-income-tax-break': ['/year-end-tax-2027', '/year-end-tax', '/calc/dependent-check'],
   '/civil-servant-pay-2027': ['/civil-servant-pay-2026', '/teacher-pay-2026', '/police-pay-2026', '/firefighter-pay-2026'],
   // 2026-11-15 SEASONA(감사 lib ideas[3]): 절세 허브 — hub/[id] 쪽의 마지막 광고(MultiplexAd) 뒤 상자. 허브 본문 목록에 없는 시즌 쪽만.

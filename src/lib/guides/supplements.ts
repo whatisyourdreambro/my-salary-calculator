@@ -512,7 +512,12 @@ const multiHomeHeavyTaxSupplement = `
 <h2>2027~2028년 다주택 중과 완화</h2>
 <p>시행령으로 정하는 주택을 팔 때 기본세율에 더하는 세율은 2027년에 2주택 5%p·3주택 이상 10%p, 2028년에 10%p·15%p입니다(원래 20%p·30%p). 2026년 5월 10일부터 12월 31일까지 판 주택도 양도세 신고를 2027년 1월 1일 이후에 하면 2027년 세율 대상이 될 수 있습니다(<a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="nofollow noopener noreferrer">소득세법</a> 부칙 제14조). 신고하기 전에 세무서나 세무사에게 대상인지 확인하세요.</p>
 `;
+// 본문의 '성과급의 퇴직연금(DC) 적립' 항목에서 이어지는 계산기 한 줄(2026-12-26)
+const bonusTaxRateSupplement = `
+<p>성과급을 현금으로 받을 때와 퇴직연금에 넣을 때 남는 돈은 <a href="/calc/bonus-dc-pension">성과급 퇴직연금(DC) 계산기</a>에서 비교할 수 있습니다.</p>
+`;
 const guideSupplementsLt05a: Record<string, string> = {
+  "bonus-tax-rate": bonusTaxRateSupplement,
   "multi-home-heavy-tax-2026": multiHomeHeavyTaxSupplement,
   "public-company-salary-ranking-2026": publicCompanyRankingSupplement,
   "basic-pension-65-2026": basicPension65Supplement,

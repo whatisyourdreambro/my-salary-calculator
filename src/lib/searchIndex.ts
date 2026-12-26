@@ -217,10 +217,12 @@ const bonusCalcEntries: SearchEntry[] = BONUS_CALCS.filter((c) => !explicitBonus
 // 헤더 검색에만 싣는 전용 계산기 — getDedicatedCalculatorEntries(/calc 디렉터리 카드)에는 넣지 않는다.
 // /calc 디렉터리에 카드를 더하면 MultiplexAd·레이아웃 쿠팡 위 높이가 늘어난다(광고 위 UI 규칙) — 등재는 운영자 결정.
 // 2026-09-27 공무원 월급 실수령액 계산기 (운영자 승인 동결 예외) · 성과급 내 집 마련 계산기 (2026-09-27 신설)
+// 2026-12-26 성과급 퇴직연금(DC) 계산기
 const searchOnlyCalcPages: SearchEntry[] = [
  { title: "연봉 실수령액 계산기", href: "/", category: "계산기", description: "연봉·월급을 넣으면 4대보험과 세금을 뺀 세후 월급", priority: 1, keywords: "연봉 계산기|월급 계산기|급여 계산기|실수령액 계산기|세후 계산기|4대보험 계산기|월급 실수령액" },
  { title: "공무원 월급 실수령액 계산기", href: "/calc/civil-servant-net-pay", category: "계산기", description: "공무원 실수령액 — 9급·교사·경찰·소방 호봉별 세후 월급, 기여금 9% 반영", priority: 1 },
  { title: "성과급 내 집 마련 계산기", href: "/calc/bonus-home-plan", category: "계산기", description: "삼성·SK 성과급 5년 누적 + 동탄·평택·이천 집값·DSR", priority: 1 },
+ { title: "성과급 퇴직연금(DC) 계산기", href: "/calc/bonus-dc-pension", category: "계산기", description: "경영성과급 DC형 적립과 현금 수령, 남는 돈과 세금 비교", priority: 1 },
 ];
 
 /** Dedicated calculator discovery reuses the same labels as header search. */
