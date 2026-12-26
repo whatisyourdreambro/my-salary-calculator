@@ -12,6 +12,7 @@ import { CURRENT_RATES_AS_OF, CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { homePay, toAnnualPay, toMonthlyPay, type HomePay, type HomePayInput, type IncomeType, type PayBasis } from "@/lib/homePay";
 import { ANNUAL_SCALE, MONTHLY_SCALE } from "@/lib/payScale";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import { likelyManwon } from "@/lib/parseMoney";
 import MoneyInput from "./ui/MoneyInput"; // New UI Component
 import SalaryResultCard from "./SalaryResultCard"; // New UI Component
 import Reels from "@/components/motion/Reels";
@@ -230,6 +231,7 @@ export default function SalaryCalculator() {
  return { incomeType, annualSalary: annual, monthlyIncome: amount, nonTaxableMonthly: parseNumber(nonTaxableAmount), dependents, children };
  };
  const amount = parseNumber(salaryInput);
+ const annualBasis = incomeType === "regular" && payBasis === "annual";
  const payInput = payInputFor(amount);
  const { annualSalary } = payInput;
  // 치는 동안 고리와 제목 옆 금액이 따라온다. 결과 카드는 "결과 확인하기"를 눌러야 바뀐다
@@ -274,8 +276,14 @@ export default function SalaryCalculator() {
  ? { v: 1, taxYear: 2026, incomeType, annualSalary, nonTaxableAmount: 0, dependents: 1, children: 0 }
  : { v: 1, taxYear: 2026, incomeType, monthlyIncome: parseNumber(salaryInput) });
  const nonTaxableInvalid = incomeType === "regular" && (!isValidCalculationNumber(nonTaxableAmount, 0) || parseNumber(nonTaxableAmount) > annualSalary / 12);
+ /** 이보다 적은 연봉·월급은 만원 단위로 적은 것으로 보고 되묻는다 */
+ const leastLikely = annualBasis ? 10_000_000 : 500_000;
+ const meantAmount = likelyManwon(amount, leastLikely);
  const invalidReason = salaryAmountInvalid
  ? "소득 금액을 0보다 크게 입력해 주세요 (연 환산 1조 원 이하)."
+ // "5000" 이라고 적으면 5,000원이 된다 — 비과세 이야기를 꺼내기 전에 단위부터 짚어 준다
+ : meantAmount
+ ? `지금은 ${formatNumber(amount)}원으로 적혀 있습니다. ${formatManwonKorean(meantAmount / 10_000)}이라면 금액 칸 위의 ‘바꾸기’를 눌러 주세요.`
  : incomeType === "regular" && parseNumber(nonTaxableAmount) > annualSalary / 12
  ? "월 비과세액이 세전 월급보다 클 수 없습니다. 비과세액을 줄여 주세요."
  : incomeType === "regular" && children > dependents - 1
@@ -297,7 +305,6 @@ export default function SalaryCalculator() {
  };
  // "연봉 100만원 오르면" — 한 단계 올린 값을 넣는다. 지금 결과가 떠 있으면 그 결과도 같은 순간에 새 값이 된다
  // (한 번에 바꿔야 결과 아래 칸이 사라졌다 나타나지 않는다).
- const annualBasis = incomeType === "regular" && payBasis === "annual";
  const raiseWon = annualBasis ? 1_000_000 : 100_000;
  const raisedInput = payInputFor(amount + raiseWon);
  const raisedPay = homePay(raisedInput);
@@ -424,7 +431,7 @@ export default function SalaryCalculator() {
  {inputsValid && (
  <p aria-hidden="true" className="shrink-0 whitespace-nowrap text-right lg:hidden">
  <span className="block text-xs font-medium text-faint-blue">한 달에 약</span>
- <Reels text={netInWords} className={cn("font-black tracking-tight text-link", netInWords.length > 7 ? "text-base" : "text-xl min-[360px]:text-2xl")} />
+ <Reels text={netInWords} className={cn("font-black tracking-tight text-link", netInWords.length > 7 ? "text-sm min-[344px]:text-base" : netInWords.length > 5 ? "text-base min-[360px]:text-xl min-[390px]:text-2xl" : "text-base min-[344px]:text-xl min-[360px]:text-2xl")} />
  </p>
  )}
  </div>
@@ -437,7 +444,7 @@ export default function SalaryCalculator() {
  steps={annualBasis ? undefined : MONTHLY_STEPS}
  sliderHint={inputsValid ? `한 달에 약 ${netInWords}` : undefined}
  note={inputOrigin === "saved_input" ? "지난번 입력" : undefined}
- leastLikely={annualBasis ? 10_000_000 : 500_000}
+ leastLikely={leastLikely}
  onEnter={handleCalculateClick}
  aria-invalid={invalidAttempt && salaryAmountInvalid}
  aria-describedby={invalidAttempt && salaryAmountInvalid ? "salary-invalid-hint" : undefined}
@@ -511,8 +518,8 @@ export default function SalaryCalculator() {
  )}
  </div>
 
- {/* 오른쪽: 실수령액 결과 */}
- <div>
+ {/* 오른쪽: 실수령액 결과. 누르기 전 고리 칸은 데스크톱에서 왼쪽 상자 높이만큼 채운다 */}
+ <div className={showResult ? undefined : "lg:self-stretch"}>
  {!showResult ? (
  <PayPreview pay={pay} raiseLabel={raiseLabel} monthlyGain={raisedPay.monthlyNet - pay.monthlyNet} onRaise={handleRaise}
  invalidReason={inputsValid ? undefined : amount > 0 ? invalidReason : "금액을 넣으면 한 달에 얼마를 받는지 바로 보여 드려요."} />
