@@ -1,13 +1,24 @@
 # 2027 봉급표 D-Day 런북 (R6-03)
 
-작성 2026-09-27 · 고침 2026-12-25 · 도구: `scripts/pay-official-parse.mjs` · 데이터 자리: `src/lib/payTablesFull2027.ts`
+작성 2026-09-27 · 고침 2026-12-26 · 도구: `scripts/pay-official-parse.mjs`(별표 3·10·11), `scripts/law_pay_tables.py`(별표 13·4) · 데이터 자리: 아래 '자료 네 칸'
 
 개정 공무원보수규정이 **공포**되고 봉급표 원문을 볼 수 있게 되면, **24시간 안에** 확정 숫자를 사이트에 올리는 절차입니다.
 숫자는 손으로 옮기지 않습니다. 원문 HTML 표를 파서로 읽고, 파서를 쓸 수 없으면(PDF·HWP·그림뿐) 두 번 따로 입력해 차이 0을 확인합니다.
 
 - 누가: Claude 가 1~7단계와 게이트를 합니다. 운영자는 CI 초록 뒤 **'Pages · 승인 후 게시'** 버튼과 수집 요청만 합니다.
-- 바꾸는 것: 데이터 한 곳(`PAY_FULL_2027`)과 `/civil-servant-pay-2027` 의 수정일 네 줄. 새 URL·새 컴포넌트·광고 변경은 없습니다.
+- 바꾸는 것: 아래 '자료 네 칸'과 `/civil-servant-pay-2027` 의 수정일 네 줄. 글은 고치지 않습니다. 새 URL·새 컴포넌트·광고 변경은 없습니다.
 - 확정의 기준은 **공포**입니다. 국무회의 의결 기사나 보도 수치로는 넣지 않습니다(점검 함수가 근거에 '공포'가 없으면 막습니다).
+
+## 자료 네 칸 — 채우면 글과 표가 저절로 바뀝니다
+
+| 언제 | 어디에 무엇을 | 저절로 바뀌는 것 |
+|---|---|---|
+| 국무회의 의결일 | `src/lib/payTablesFull2027.ts` `PAY_APPROVAL_2027` ← 인사혁신처 보도자료 숫자(0-b) | 봉급표 네 쪽의 일정 4단계와 첫 질문, 일반직 쪽의 제목과 '월 300만원' 문단. 표는 계속 예상입니다 |
+| 봉급표 공포 | 같은 파일 `PAY_FULL_2027` ← 별표 3·10·11(5-1) | 봉급표 네 쪽의 제목·설명·첫 문장·표·질문·세후 표·초임 내역·1월과 2월 입금액, `/calc/civil-servant-net-pay` 의 첫 화면(2027년 봉급과 보험료율, '미리보기'는 '2026년보다 얼마 늘었나'로)과 맨 아래 글 |
+| 같은 날 | `src/lib/militaryPayFull.ts`·`securityPayFull.ts` ← `python scripts/law_pay_tables.py 2027`(5-3) | `/military-pay-2026` 의 제목·설명·배지·첫 문장·병 봉급 네 칸·하사와 소위 첫 월급·간부 세후·정근수당·오른 비율·예산 상태 줄, 계산기의 병사, 공안직 표 |
+| 수당규정 공포 | `src/lib/civilServantAllowances2027.ts` `ALLOWANCE_DECREE_2027` ← 원문과 대조한 뒤 근거 한 줄(8-b) | '개정안' 문구가 확정 문구로, 시간외 단가·위험근무수당·화재진화수당·하사 직급보조비와 세후 금액이 새 수당으로, 계산기의 수당과 각주도 함께 |
+
+네 칸은 서로 다른 날 채워도 됩니다. 수당규정이 늦으면 세후 금액은 2026년 수당으로 셈하고 '개정안대로면'이라고 적습니다. 수당규정 칸은 `PAY_FULL_2027` 보다 먼저 채우지 않습니다(테스트가 막습니다). 상태마다 화면이 어떻게 나오는지는 `src/lib/__tests__/pay2027Rehearsal.test.ts` 가 가짜 표로 매번 확인합니다.
 
 ## 지금 상태 (2026-12-25)
 
@@ -34,8 +45,9 @@ node scripts/pay-official-parse.mjs $PREV --against-module; echo "exit=$?"
 node scripts/pay-official-parse.mjs $NEW --prev $PREV --json $OUT/pay-2027.json; echo "exit=$?"
 node scripts/pay-official-parse.mjs $NEW --prev $PREV --emit-ts > $OUT/pay-2027-fragment.txt; echo "exit=$?"
 
-# 5단계 — src/lib/payTablesFull2027.ts 에 조각을 붙이고, /civil-servant-pay-2027 수정일 네 줄을 고친 뒤
-npx vitest run src/lib/__tests__/payTablesFull2027.test.ts src/lib/__tests__/pay2027ConfirmedSlot.test.ts src/lib/__tests__/payForecast2027.test.ts src/lib/__tests__/payTableSnippets.test.ts src/lib/__tests__/y27CivilExtraPay.test.ts; echo "exit=$?"
+# 5단계 — src/lib/payTablesFull2027.ts 에 조각을 붙이고, 군인·공안직 표를 읽고, /civil-servant-pay-2027 수정일 네 줄을 고친 뒤
+python scripts/law_pay_tables.py 2027; echo "exit=$?"      # 국가법령정보센터의 별표 13·4 (pypdf 필요)
+npx vitest run payTablesFull2027 pay2027ConfirmedSlot pay2027Rehearsal payForecast2027 payTableSnippets y27CivilExtraPay y27MilitaryPayFull militaryBudget2027 militaryNetPay civilServantAllowances2027 civilServantNetPay civilNetPayClient calcArticles sitemapContentDates; echo "exit=$?"
 
 # 7단계 — 게이트
 npx tsc --noEmit -p .; echo "exit=$?"
@@ -48,7 +60,7 @@ node --test scripts/__tests__/*.test.mjs; echo "exit=$?"
 npm run qa:build; echo "exit=$?"                        # 이어서 광고 위치 스윕(7단계)
 
 # 6단계 — 나머지 표면 찾기
-git grep -nE "예산안 3\.9%|봉급표 예상|2027 미리보기|봉급표 전망|봉급 전망" -- src/config src/lib src/app/calc/civil-servant-net-pay src/app/table
+git grep -nE "예산안 3\.9%|봉급표 예상|봉급표 전망|봉급 전망" -- src/config src/lib src/app/table
 ```
 
 ---
@@ -67,13 +79,24 @@ git grep -nE "예산안 3\.9%|봉급표 예상|2027 미리보기|봉급표 전�
 
 의결일에 인사혁신처가 보도자료를 냅니다. 2025-12-30 보도자료(https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&mode=view&cntId=4187)를 열어 확인한 결과, **전체 봉급표는 붙어 있지 않고** 공통 인상률, 7~9급 1호봉 추가 인상률(3.5% + 3.1% = 6.6%), 9급 초임 보수(봉급+수당, 연 3,428만원·월 286만원), 수당 개정 내용만 있었습니다. 표는 공포(2026-01-02) 뒤에 나왔습니다.
 
-그래서 의결일에는 `PAY_FULL_2027` 을 채우지 않고, 네 쪽의 글만 그 보도자료로 고쳐 바로 게시합니다(검색이 가장 많은 날이다).
+그래서 의결일에는 `PAY_FULL_2027` 을 채우지 않고, `src/lib/payTablesFull2027.ts` 의 `PAY_APPROVAL_2027` 만 채워 바로 게시합니다(검색이 가장 많은 날입니다). 글은 고치지 않습니다.
 
-1. 일정 4단계: 제목 '국무회의 의결·봉급표 공포 — 연말~1월 초' → '국무회의 의결 — 12월 ○일 완료, 공포 예정'. 설명에 공통 인상률과 저연차 추가 인상률을 적습니다. `done` 은 false 그대로 둡니다.
-2. 첫 FAQ 답: '○월 ○일 국무회의를 통과했습니다. 공통 ○%, 7~9급 1호봉은 ○% 오릅니다. 호봉별 표는 공포와 함께 나옵니다.'
-3. `/civil-servant-pay-2027`: 9급 1호봉 금액을 말하는 문장에 '추가 인상률을 넣으면 약 ○원'을 더합니다(2026년 봉급 × (1 + 저연차 인상률), 천원 단위 반올림, '확정 봉급표 전 계산'이라고 밝힘). 표의 다른 칸은 추가 인상률을 모르므로 그대로 둡니다.
-4. 9급 초임 보수(봉급+수당)는 보도자료 숫자를 그대로 옮기고 '수당 포함'이라고 적습니다.
-5. 광고 위 문장은 지금 문장보다 길어지지 않게 하고(글자 수·폭), 7단계 게이트와 스윕을 그대로 합니다.
+```ts
+export const PAY_APPROVAL_2027 = {
+  date: "2026년 12월 ○일", // 의결일
+  commonRate: 0.039, // 공통(총보수) 인상률
+  entryRate: 0.0○○, // 7~9급 1호봉 봉급 인상률(공통 + 추가). 2026년분은 0.066
+  entryRateCoversPoliceFire: true, // 보도자료가 순경·소방사 1호봉도 같다고 밝혔을 때만. 아니면 줄을 지움
+  entryYearly: 3○○○, // 9급 초임 보수(봉급+수당) 연, 만원. 2026년분은 3428
+  entryMonthly: 3○○, // 같은 보수의 월평균, 만원. 2026년분은 286
+  sourceUrl: "https://www.mpm.go.kr/…", // 그 보도자료
+} as PayApproval2027 | null;
+```
+
+- 바뀌는 곳: 네 쪽의 일정 4단계('국무회의 의결 완료 — 공포 전')와 첫 질문의 답, 일반직 쪽의 제목('3.9% 인상 의결')과 '월 300만원' 문단(2026년 9급 1호봉 봉급 × (1 + 저연차 인상률), 백원 단위). 표는 계속 3.9% 예상이고 제목에 '확정'은 쓰지 않습니다.
+- 보도자료에 없는 숫자가 있으면 채우지 말고 7단계로 넘어가지 않습니다. 네 숫자가 모두 있어야 문장이 맞습니다.
+- 봉급표가 공포되면 이 칸은 지우지 않습니다. 확정 글이 앞서고, 9급 초임 보수만 '인사혁신처가 밝힌'이라고 계속 씁니다.
+- 7단계 게이트와 스윕은 그대로 합니다.
 
 ## 1. 감시 (매일 09:00·18:00 KST)
 
@@ -122,7 +145,7 @@ node scripts/pay-official-parse.mjs --compare $OUT/typed-a.json $OUT/typed-b.jso
 
 ## 5. 붙여넣기 (15분)
 
-### 5-1. `src/lib/payTablesFull2027.ts` — 이 데이터만으로 4쪽의 글과 표가 바뀝니다
+### 5-1. `src/lib/payTablesFull2027.ts` — 이 데이터만으로 4쪽과 실수령액 계산기의 글과 표가 바뀝니다
 
 `export const PAY_FULL_2027 = null as PayFull2027 | null;` 한 줄을 아래로 바꿉니다.
 
@@ -136,10 +159,13 @@ export const PAY_FULL_2027 = {
   teacher: [ … ],
   policeFire: [ … ],
   general: [ … ],
+  longServiceAdd: 84200, // 제30조의2 근속가봉 1회 금액 — 원문에서 확인했을 때만(교사 전체표 각주)
 } as PayFull2027 | null;
 ```
 
-자동으로 바뀌는 것: `/civil-servant-pay-2027`·`/teacher-pay-2027`·`/police-pay-2027`·`/firefighter-pay-2027` 의 제목·설명·배지·첫 문장·출처·표·일정·FAQ·공유 문구, 일반직 선택기와 정근수당·명절휴가비 예시, Dataset, 마지막 광고 아래 전 호봉 표, 2026 봉급표 4쪽의 '… 예상' 링크 문구, 교사·경찰·소방 세 쪽의 수정일과 사이트맵 날짜.
+자동으로 바뀌는 것: `/civil-servant-pay-2027`·`/teacher-pay-2027`·`/police-pay-2027`·`/firefighter-pay-2027` 의 제목·설명·배지·첫 문장·출처·표·일정·FAQ·공유 문구, 일반직 선택기와 정근수당·명절휴가비 예시, Dataset, 마지막 광고 아래 전 호봉 표와 세후·시간외·초임·1월 입금액 글, 2026 봉급표 4쪽의 '… 예상' 링크 문구, 교사·경찰·소방 세 쪽의 수정일과 사이트맵 날짜, `/calc/civil-servant-net-pay` 의 첫 화면·질문·맨 아래 글. 글 속의 '공포일'은 `basis` 에서 읽습니다.
+
+손 확인: 일반직 쪽 '9급 1호봉 한 달 보수' 글의 합계(제목의 ○○○만원)가 보도자료의 월평균과 1만원 안에서 같은지 봅니다. 다르면 수당규정에서 빠뜨린 수당이 있는 것이니 8-b 를 먼저 봅니다.
 
 - `as PayFull2027 | null` 는 그대로 둡니다. 조각의 숫자는 고쳐 쓰지 않습니다.
 - `payTablesFull2026.ts` 와 `civilServantPay.ts` 는 건드리지 않습니다. 광고 위 문구도 손으로 고치지 않습니다.
@@ -153,14 +179,30 @@ export const PAY_FULL_2027 = {
 3. `src/config/pageContentRevisions.ts` `PAGE_VISIBLE_REVISION_DATES` 에 이 경로 줄이 남아 있으면 삭제(같은 목록을 적은 `sitemapContentDates.test.ts` 기대값도 함께)
 4. `scripts/sitemap-content-reviews.json` 의 `/civil-servant-pay-2027` 항목: 날짜·사유·해시. 2026 봉급표 4쪽은 링크 문구만 바뀌므로 날짜를 올리지 않습니다.
 
+금액이 함께 바뀌는 두 쪽도 같은 날로 올립니다(테스트가 묻지 않으므로 잊기 쉽습니다):
+
+- `/military-pay-2026`(5-3 을 한 날): `page.tsx` 의 수정일(메타·Article·화면의 '최종 갱신'), `sitemap.ts` 의 날짜, 검토 원장
+- `/calc/civil-servant-net-pay`: `sitemap.ts` 의 날짜, 검토 원장
+
+### 5-3. 군인·공안직 봉급표 (별표 13·4)
+
+`python scripts/law_pay_tables.py 2027` 이 국가법령정보센터의 별표 PDF 를 읽어 `militaryPayFull.ts`·`securityPayFull.ts` 에 2027년 칸을 넣습니다. 새 별표가 아직 올라오지 않았으면 멈추므로 나중에 다시 돌립니다(그동안 군인 쪽은 2026년 금액을 '2026년'이라고 밝히고 보여 줍니다).
+
+손 확인:
+
+1. 병 봉급 네 값(`extra` 의 이등병·일등병·상등병·병장)을 별표 13 비고와 눈으로 대조합니다. 화면의 네 칸과 첫 문장의 '월 ○○○만원 구조'는 이 값에서 셈합니다.
+2. 장병내일준비적금 매칭 한도(월 55만원, `civilServantPay.ts` `MILITARY_SAVINGS_2026`)가 2027년에도 같은지 국방부 자료로 봅니다. 바뀌었으면 군인 쪽의 '55만원' 문장을 함께 고칩니다.
+3. `militaryBudget2027.ts` 의 네 항목 배지는 '정부안' 그대로입니다. 의결 원문을 확인했을 때만 '확정'으로 바꿉니다.
+
 ## 6. 나머지 표면 (같은 커밋이면 좋고, 늦으면 다음 게시)
 
 데이터만으로 바뀌지 않는 곳입니다. '당일 명령'의 `git grep` 으로 찾습니다.
 
-- `/calc/civil-servant-net-pay`: 2027 미리보기(제목·설명·FAQ·안내 상자)와 `src/lib/civilServantNetPay.ts` `previewCivilNetPay2027`. 확정 봉급표와 공포된 수당규정으로 계산을 바꾼 뒤에만 '확정'이라고 씁니다. 광고 위 글이 바뀌므로 7단계 스윕에 넣습니다.
 - 시즌 메뉴 `src/config/seasonLinks.ts` 의 '2027 공무원 봉급표 — …' 문구와 `src/app/table/2026/SeasonalLinks.tsx`
 - `src/lib/trendBriefs/impacts.ts` 의 공무원 봉급 예상표
 - `src/lib/topicNextSteps.ts` 의 '2027 공무원 봉급 전망' 카드(`/hub/career`·`/public-institutions` 등 하단) 제목과 설명
+- 카드와 메뉴의 '월급·수당 개정안' 설명 네 줄: `src/lib/relatedCalculators.ts`(경찰·소방), `src/components/header/navConfig.ts`(경찰·소방) — 수당규정까지 공포되면 '개정안'을 뺍니다
+- `/firefighter-pay-2026` 의 수당 문단(개정안을 말하는 문장)
 
 검색 색인과 관련 카드의 2027 봉급표 설명은 공포 전후 모두 맞는 말이라 고치지 않습니다. RSS 표 피드(`rssTablesFeed.ts`)는 만들어지지 않았으므로 맞출 것이 없습니다.
 
@@ -168,8 +210,8 @@ export const PAY_FULL_2027 = {
 
 - 병렬 작업이 있으면 무거운 명령은 잠금 도구로 하나씩 돌립니다.
 - **광고 위치 스윕:** 운영 커밋 빌드와 후보 빌드를 로컬 QA 서버로 띄우고, 폭 320~1442 에서 모든 광고의 위치와 개수를 비교합니다. localhost 밖 요청은 모두 막습니다(AGENTS.md). 운영 사이트나 미리보기를 브라우저로 열지 않습니다.
-  - 대상: `/civil-servant-pay-2027`, `/teacher-pay-2027`, `/police-pay-2027`, `/firefighter-pay-2027`, `/civil-servant-pay-2026`, `/teacher-pay-2026`, `/police-pay-2026`, `/firefighter-pay-2026`. 6단계에서 고쳤으면 `/calc/civil-servant-net-pay` 도 넣습니다.
-  - 기대: **내려간 광고 0.** 2026 4쪽은 차이 0이고, 2027 4쪽은 확정 문구가 더 짧아 광고가 올라갈 수 있습니다. 전 호봉 표는 마지막 광고 아래에 붙습니다.
+  - 대상: `/civil-servant-pay-2027`, `/teacher-pay-2027`, `/police-pay-2027`, `/firefighter-pay-2027`, `/civil-servant-pay-2026`, `/teacher-pay-2026`, `/police-pay-2026`, `/firefighter-pay-2026`, `/calc/civil-servant-net-pay`, `/military-pay-2026`.
+  - 기대: **내려간 광고 0.** 2026 4쪽은 차이 0이고, 2027 4쪽과 계산기·군인 쪽은 확정 문구가 더 짧아 광고가 올라갈 수 있습니다. 전 호봉 표와 세후 글은 마지막 광고 아래에 붙습니다.
   - 내려간 곳이 하나라도 있으면 푸시하지 않고 그 문장을 줄입니다.
 
 ## 8. 게시 (70분 — CI·게시 대기 포함)
@@ -185,6 +227,9 @@ export const PAY_FULL_2027 = {
    grep -c 'id="police-full-table"' $OUT/live-police.html
    grep -c 'id="fire-full-table"' $OUT/live-firefighter.html
    grep -o '<title>[^<]*' $OUT/live-*.html                        # '확정' 있음, '예상' 없음
+   for p in calc/civil-servant-net-pay military-pay-2026; do curl -sS -A "Mozilla/5.0 MoneySalary-QA/1.0" --max-redirs 0 "https://www.moneysalary.com/$p" -o "$OUT/live-$(basename $p).html"; done
+   grep -c '2026년보다 얼마 늘었나' $OUT/live-civil-servant-net-pay.html   # 1 이상
+   grep -c '2027년 군인 봉급표 전체' $OUT/live-military-pay-2026.html      # 1 이상 (별표 13 을 넣었을 때)
    curl -sS -A "Mozilla/5.0 MoneySalary-QA/1.0" https://www.moneysalary.com/.well-known/moneysalary-release.json
    ```
 5. `node scripts/health-check.mjs`
@@ -192,7 +237,22 @@ export const PAY_FULL_2027 = {
 
 ### 8-b. 수당규정이 공포되면 (봉급표와 다른 날일 수 있음)
 
-네 쪽과 `/firefighter-pay-2026` 의 수당 문단은 '2026년 12월 22일 예고한 개정안 … 최종 금액은 공포된 규정으로 확인하세요'로 되어 있어 공포 뒤에도 틀린 말은 아닙니다. 공포되면 별표 8·9·11·15 와 제15조를 원문으로 대조하고 확정 금액으로 바꿉니다. 대조할 값(개정안): 위험근무수당 가산금 월 20,000 → 30,000원, 인명구조·화재진화수당 월 80,000 → 120,000원, 시간외근무수당 기준 55% → 60%, 책임수사관 가산금 월 50,000원, 업무대행수당 월 200,000 → 300,000원.
+공포 전의 글은 '개정안'이라고 밝히고 있어 공포 뒤에도 틀린 말은 아니지만, 세후 금액이 2026년 수당으로 계산되므로 빨리 바꾸는 편이 좋습니다.
+
+1. **원문 대조** — 국가법령정보센터의 공무원수당 등에 관한 규정 현행본에서 아래를 한 줄씩 봅니다. 왼쪽은 `civilServantAllowances2027.ts` `CIVIL_RULES_2027` 의 값(개정안, 인사혁신처 공고 제2026-671호)입니다.
+
+   | 값 | 조문 | 2026 → 2027(개정안) |
+   |---|---|---|
+   | `overtimeRateBase` | 제15조 제2항 | 55% → 60% (8급 상당 이하는 60% 그대로) |
+   | `policeFireEntryBaseHobong` | 별표 12 | 순경·소방사 9호봉 → 10호봉 |
+   | `hazardSurcharge` | 별표 9 비고 | 20,000 → 30,000원 |
+   | `rescueFire` | 별표 11 제3호 바목 | 80,000 → 120,000원 |
+   | `sergeantPosition` | 별표 15 | 하사 165,000 → 175,000원 |
+
+   글에만 있는 값도 함께 봅니다: 책임수사관 가산금 월 50,000원, 범죄수사수당 대상과 월 60,000원 이하, 업무대행수당 월 200,000 → 300,000원, 비무장지대 수색·매복(월 4회 이상)의 위험근무수당 갑종 편입, 6~9급 직급보조비는 그대로. 정액급식비·교직수당·담임수당·가족수당도 그대로인지 봅니다(바뀌었으면 `civilServantAllowances2026.ts` 와 해당 글을 먼저 고칩니다).
+2. **다른 값이 있으면** `CIVIL_RULES_2027` 과 그 값을 말하는 문장(네 쪽의 '수당은 봉급과 따로 정해진다' 목록, `PaySections.tsx`, 군인 쪽 `OfficerPaySections.tsx` 의 `Allowances`)을 고칩니다.
+3. **칸 채우기** — `ALLOWANCE_DECREE_2027 = { basis: "대통령령 제○○○○○호, 2027년 1월 ○일 공포", checked: "2027-01-○○" } as AllowanceDecree2027 | null;`
+4. 5단계 vitest 와 7단계 게이트·스윕. 새로 나오는 확정 문장(목록의 위험근무수당·화재진화수당 줄, '개정된 수당규정에 따라 …', 직급보조비가 들어가지 않았다는 문장)을 한 번 읽습니다.
 
 ## 9. 알리기·기록 (15분)
 
@@ -237,6 +297,12 @@ export const PAY_FULL_2027 = {
 
 ---
 
+2026-12-26, 네 칸을 가짜 자료(1호봉 4.5%, 그 밖 3.9%, 군 초급간부 5.9%)로 채워 날마다의 상태를 연습했습니다.
+
+- 상태 여섯 가지(예상, 국무회의 의결, 봉급표만 공포, 모두 공포, 병 봉급 인상, 별표 13 지연)에서 봉급표 네 쪽·군인·계산기와 그 글에 빈칸, NaN, undefined 가 없고, 공포 뒤에는 '예상'이 남지 않음(`pay2027Rehearsal.test.ts`). 공포 전 숫자 1,200여 개는 확인을 마친 초안과, 공포 뒤 숫자는 초안을 쓴 계산 도구의 결과와 끝자리까지 같음.
+- 실제 파일에 가짜 자료를 넣고 관련 테스트 67개 파일을 돌리면 수정일(5-2)을 묻는 하나만 실패함 — 의도한 동작.
+- 로컬 QA 서버에서 여섯 쪽의 광고 자리를 320~1442px 사이 125개 폭에서 비교한 결과 예상 상태와 모두 공포된 상태 모두 내려간 광고 0. 당일에는 실제 숫자로 7단계 스윕을 다시 합니다.
+
 ## English summary
 
-Goal: publish the official 2027 pay tables within 24 hours of promulgation. Final means the decree (공무원보수규정) is promulgated; cabinet approval or news figures never go in. Status on 2026-12-25: budget passed on 2 December, both draft decrees announced on 22 December, no pay table published, the teacher, police and firefighter 2027 pages go live for the first time with the 26 December publish, as forecasts. On the day: save the MPM 2027 page outside the repository, run the three parser commands, hand-check the four anchors, replace the one `PAY_FULL_2027` line with the fragment plus `commonRate`, `basis` (must contain 공포), `sourceUrl` and `checked`, raise the four `/civil-servant-pay-2027` date entries (5-2), run the gates and the ad-position sweep on localhost builds only, merge, wait for green CI, and the owner runs 'Pages · 승인 후 게시'. Verify with plain HTTP GET only. The net-pay calculator, season menu and trend brief are separate (section 6); allowance amounts follow their own decree (8-b). Rollback is a revert of the day's commit.
+Goal: publish the official 2027 pay tables within 24 hours of promulgation. Final means the decree (공무원보수규정) is promulgated; cabinet approval or news figures never go in. Status on 2026-12-25: budget passed on 2 December, both draft decrees announced on 22 December, no pay table published, the teacher, police and firefighter 2027 pages go live for the first time with the 26 December publish, as forecasts. Four data slots drive every text and number: `PAY_APPROVAL_2027` (cabinet day, from the press release), `PAY_FULL_2027` (pay tables 3, 10 and 11), the 2027 rows of `militaryPayFull.ts` and `securityPayFull.ts` (written by `python scripts/law_pay_tables.py 2027`) and `ALLOWANCE_DECREE_2027` (filled only after comparing the allowance decree with `CIVIL_RULES_2027`, section 8-b). They may be filled on different days. On the day: save the MPM 2027 page outside the repository, run the three parser commands, hand-check the four anchors, replace the one `PAY_FULL_2027` line with the fragment plus `commonRate`, `basis` (must contain 공포), `sourceUrl` and `checked`, run the military script and check the four enlisted amounts by eye, raise the four `/civil-servant-pay-2027` date entries (5-2), run the gates and the ad-position sweep on localhost builds only, merge, wait for green CI, and the owner runs 'Pages · 승인 후 게시'. Verify with plain HTTP GET only. The four pay pages, the military page, the net-pay calculator and its article switch by themselves; the season menu, topic cards and trend brief are still by hand (section 6). Rollback is a revert of the day's commit.
