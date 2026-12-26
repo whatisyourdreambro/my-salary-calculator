@@ -77,6 +77,9 @@ describe("찾기 칸", () => {
     const html = renderToStaticMarkup(createElement(CompanySearch, { value: "", onChange: () => {}, hits: [], total: 430 }));
     expect(html).toContain('aria-label="기업명·산업군 검색"');
     expect(html).toContain('role="status"');
+    // 스크립트가 오기 전에 Enter 를 눌러도 같은 말로 이어진다(?q=)
+    expect(html).toMatch(/<form role="search"[^>]* action="\/salary-db"[^>]*><input [^>]*name="q"/);
+    expect(readFileSync("src/app/salary-db/SalaryDbClient.tsx", "utf8")).toContain('new URLSearchParams(window.location.search).get("q")');
     expect(html).not.toContain("<button");
     expect(html).not.toContain("company-suggest\" class");
   });
@@ -88,5 +91,23 @@ describe("찾기 칸", () => {
     expect(source).toContain("idx === 5 && filteredCompanies.length > 6");
     expect(source).toContain("idx === 17 && filteredCompanies.length > 18");
     expect(typeof SalaryDbClient).toBe("function");
+    // 휴대폰에서 카드 사이가 12px 로 좁아져도 중간 광고의 앞뒤는 종전 32px(24 + 8) 그대로다(12 + 20)
+    expect(source).toContain('className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6"');
+    expect(source.match(/<div className="md:col-span-2 lg:col-span-3 my-2 max-sm:my-5">/g)).toHaveLength(2);
+  });
+
+  it("회사 카드의 다섯 조각은 늘 같은 차례다 — 휴대폰 배치(.ms-co-card)가 차례로 자리를 정한다", () => {
+    const html = renderToStaticMarkup(createElement(SalaryDBPage));
+    const cards = html.split('<div class="group ms-co-card ').slice(1);
+    expect(cards.length).toBe(props.companies.length);
+    for (const [i, card] of cards.entries()) {
+      // 그림과 배지 | 이름 | 업종 | 세 줄의 값 | 막대와 '상세 리포트'
+      expect(card, props.companies[i].nameKo).toMatch(
+        /^[^>]*><div class="flex justify-between[^"]*"><div [^>]*>[^<]*<\/div><span [^>]*>[^<]+<\/span><\/div><h3 [^>]*>[^<]+<\/h3><p [^>]*>[^<]+<\/p><div class="grid gap-2\.5">(?:<div [^>]*><span [^>]*>.*?<\/span><span [^>]*>[^<]+<\/span><\/div>){3}<\/div><div class="relative mt-5[^"]*"><i class="ms-range"/,
+      );
+    }
+    const css = readFileSync("src/app/globals.css", "utf8");
+    for (const part of [":first-child { display: contents; }", "h3 { grid-area: 1 / 2;", "p { grid-area: 2 / 2 /", ":nth-child(4) { grid-column: 1 / -1;", ":last-child { grid-column: 1 / -1;"])
+      expect(css).toContain(`.ms-co-card > ${part}`);
   });
 });

@@ -4,7 +4,8 @@
 // 종전에는 결과가 1,300px 아래의 카드 목록에만 나타나, 휴대폰에서는 글자를 쳐도 화면이 그대로였다.
 //
 //  - 목록은 칸 아래에 겹쳐 뜬다(absolute). 아래 것들은 1px 도 움직이지 않고, 첫 광고(500px 넘게 아래)에는 닿지 않는다 — 다섯 줄까지만.
-//  - ↑↓ 로 고르고 Enter 로 연다. Esc 로 닫는다. 결과 수는 화면 읽기 도구에도 한 번 알린다.
+//  - ↑↓ 로 고르고 Enter(휴대폰 자판의 찾기)로 연다. Esc 로 닫는다. 결과 수는 화면 읽기 도구에도 한 번 알린다.
+//    Enter 는 form 이 받는다 — 한글을 조합하는 중에 누른 찾기 단추도 놓치지 않고, 스크립트가 오기 전에 누르면 /salary-db?q= 로 이어진다.
 //  - 상세 쪽이 없는 상장사는 공시 평균연봉 쪽으로 잇는다 — "검색 결과가 없습니다"로 끝나던 회사 200여 곳.
 import { useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
@@ -44,16 +45,19 @@ export default function CompanySearch({ value, onChange, hits, total }: Props) {
   const shown = open && word !== "";
 
   const onKeyDown = (event: React.KeyboardEvent) => {
-    // 한글 조합을 끝내는 Enter 는 이동이 아니다
     if (event.nativeEvent.isComposing || !word) return;
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       setOpen(true);
       setActive((now) => (event.key === "ArrowDown" ? Math.min(now + 1, hits.length - 1) : Math.max(now - 1, -1)));
-    } else if (event.key === "Enter") {
-      // 목록의 링크를 누른 것과 같다 — 클릭 계측과 진행 줄이 그대로 따라온다
-      list.current?.querySelectorAll("a")[Math.max(0, active)]?.click();
     } else if (event.key === "Escape") setOpen(false);
+  };
+
+  const onSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    // 목록의 링크를 누른 것과 같다 — 클릭 계측과 진행 줄이 그대로 따라온다
+    if (shown) list.current?.querySelectorAll("a")[Math.max(0, active)]?.click();
+    else setOpen(true);
   };
 
   return (
@@ -63,19 +67,22 @@ export default function CompanySearch({ value, onChange, hits, total }: Props) {
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
     >
       <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-link" aria-hidden="true" />
-      <input
-        ref={input}
-        type="text"
-        value={value}
-        onChange={(event) => { onChange(event.target.value); setActive(-1); setOpen(true); }}
-        onKeyDown={onKeyDown}
-        placeholder="기업명, 산업군 검색 (예: 삼성전자, IT)"
-        aria-label="기업명·산업군 검색"
-        aria-controls="company-suggest"
-        autoComplete="off"
-        enterKeyHint="search"
-        className="toss-input !pl-14 !pr-14"
-      />
+      <form role="search" action="/salary-db" onSubmit={onSubmit} className="contents">
+        <input
+          ref={input}
+          type="text"
+          name="q"
+          value={value}
+          onChange={(event) => { onChange(event.target.value); setActive(-1); setOpen(true); }}
+          onKeyDown={onKeyDown}
+          placeholder="기업명, 산업군 검색 (예: 삼성전자, IT)"
+          aria-label="기업명·산업군 검색"
+          aria-controls={shown ? "company-suggest" : undefined}
+          autoComplete="off"
+          enterKeyHint="search"
+          className="toss-input !pl-14 !pr-14"
+        />
+      </form>
       {word && (
         <button
           type="button"

@@ -210,7 +210,7 @@ const CompanyCard = memo(function CompanyCard({ company, industry }: { company: 
 
  {/* 신입에서 시니어까지의 폭 — 가르는 줄 위에 얹은 막대라 높이는 그대로다. 오른쪽 끝이 2억원 */}
  <div className="relative mt-5 pt-4 border-t border-border flex justify-between items-center text-sm font-bold text-primary group-hover:text-electric transition-colors">
- <i className="ms-range" data-ms-bar="" style={{ "--a": entry.toFixed(3), "--b": Math.min(1, senior).toFixed(3) } as CSSProperties} />
+ <i className="ms-range" data-ms-bar="" style={{ "--a": +entry.toFixed(2), "--b": +Math.min(1, senior).toFixed(2) } as CSSProperties} />
  <span className="inline-flex items-center gap-1">
  <span className="hidden sm:inline">직급별 연봉·복지</span>
  <span className="sm:hidden">상세 리포트</span>
@@ -271,7 +271,7 @@ export default function SalaryDbClient({
  return (
  <main className="w-full min-h-screen bg-canvas pb-20">
  {/* Hero Section */}
- {/* 찾기 칸의 목록이 이 상자 아래로 내려온다 — 자르는 일은 배경 그림만(overflow-visible) */}
+ {/* 찾기 칸의 목록이 이 상자 아래로 내려온다 — 자르는 일은 배경 그림만. overflow-hidden 은 자동 광고가 기억하는 경로라 지우지 않고 뒤의 overflow-visible 이 이긴다 */}
  <section className="relative pt-28 pb-14 overflow-hidden overflow-visible text-center">
  <div className="absolute inset-0 overflow-hidden -z-10">
  <div className="absolute inset-0 bg-gradient-to-br from-canvas via-white to-indigo-50" />
@@ -342,6 +342,8 @@ export default function SalaryDbClient({
  value={searchTerm}
  onChange={(e) => setSearchTerm(e.target.value)}
  placeholder={`${companies.length.toLocaleString("ko-KR")}개 기업 검색`}
+ // 결과는 치는 대로 바뀐다 — 찾기 단추는 자판을 내린다
+ onKeyDown={(event) => { if (event.key === "Enter") event.currentTarget.blur(); }}
  className="w-full pl-9 pr-24 py-2.5 rounded-xl border border-canvas-200 bg-white text-sm font-medium text-navy placeholder:text-faint-blue focus:outline-none focus:border-electric"
  aria-label="기업 검색"
  autoComplete="off"
