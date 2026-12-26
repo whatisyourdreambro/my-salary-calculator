@@ -6,7 +6,7 @@ import { PieChart, Calculator } from "lucide-react";
 import SegmentedControl from "@/components/ui/SegmentedControl";
 import NumberInput from "@/components/NumberInput";
 import AnimatedNumber from "@/components/AnimatedNumber";
-import { SplitBar } from "@/components/motion/Meter";
+import { fill } from "@/components/motion/Meter";
 
 // 잔액 추이 차트(recharts)는 지연 로드 — recharts가 무거워 First Load 에서 제외.
 const LoanChart = dynamic(() => import("@/components/charts/LoanChart"), {
@@ -118,13 +118,10 @@ export default function LoanCalculator() {
  } };
  }, [amount, rate, term, method, validInputs]);
 
- const formatMoney = (val: number) => {
- return new Intl.NumberFormat("ko-KR", {
- style: "currency",
- currency: "KRW",
- maximumFractionDigits: 0,
- }).format(val);
- };
+ /** 총 상환 금액 가운데 원금의 몫 */
+ const kept = results && results.totalPayment > 0 ? amount / results.totalPayment : 1;
+
+ const formatMoney = (val: number) => `₩${Math.round(val).toLocaleString("ko-KR")}`;
 
  return (
  <div className="w-full max-w-4xl mx-auto space-y-8">
@@ -243,8 +240,10 @@ export default function LoanCalculator() {
  <div className="text-2xl sm:text-3xl font-black text-foreground tracking-tight tabular-nums break-words">
  {results ? <AnimatedNumber value={results.totalPayment} format={formatMoney} /> : "-"}
  </div>
- {/* 갚는 돈 가운데 원금과 이자. 늘어난 높이만큼 아래 그래프 위 여백을 줄였다 */}
- <SplitBar pour className="mt-3 h-2.5" parts={[{ label: "원금", value: results ? amount : 0, color: "var(--pay-net)" }, { label: "이자", value: results?.totalInterest ?? 0, color: "var(--pay-tax)" }]} />
+ {/* 갚는 돈 가운데 원금(파랑)과 이자(주황). 늘어난 높이만큼 아래 그래프 위 여백을 줄였다. SplitBar 대신 두 겹으로 그린다(스크립트 한도) */}
+ <span role="img" aria-label={`원금 ${Math.round(kept * 100)}%, 이자 ${Math.round((1 - kept) * 100)}%`} className="ms-meter mt-3 h-2.5" style={{ background: "var(--pay-tax)" }}>
+ <span className="ms-fill" data-ms-bar="" style={fill(kept, { background: "var(--pay-net)" })} />
+ </span>
  </div>
 
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

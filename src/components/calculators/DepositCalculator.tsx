@@ -5,7 +5,7 @@ import { PiggyBank } from "lucide-react";
 import SegmentedControl from "@/components/ui/SegmentedControl";
 import NumberInput from "@/components/NumberInput";
 import AnimatedNumber from "@/components/AnimatedNumber";
-import { SplitBar } from "@/components/motion/Meter";
+import { fill } from "@/components/motion/Meter";
 
 type SavingsType = "deposit" | "savings"; // 예금(Lump sum) vs 적금(Monthly)
 type TaxType = "normal" | "preferential" | "none"; // 일반(15.4), 우대(9.5), 비과세(0)
@@ -58,13 +58,9 @@ export default function DepositCalculator() {
  } };
  }, [type, amount, rate, term, taxType, validInputs]);
 
- const formatMoney = (val: number) => {
- return new Intl.NumberFormat("ko-KR", {
- style: "currency",
- currency: "KRW",
- maximumFractionDigits: 0,
- }).format(val);
- };
+ const gross = results ? results.principal + results.interest || 1 : 1;
+
+ const formatMoney = (val: number) => `₩${Math.round(val).toLocaleString("ko-KR")}`;
 
  return (
  <div className="w-full max-w-4xl mx-auto space-y-8">
@@ -165,12 +161,11 @@ export default function DepositCalculator() {
  {results ? <AnimatedNumber value={results.total} format={formatMoney} /> : "-"}
  </div>
  </div>
- {/* 세전 만기 금액 가운데 원금 · 받는 이자 · 세금 — 종전 32px 여백 자리 */}
- <SplitBar pour className="mb-2.5 mt-3 h-2.5" parts={[
- { label: "원금", value: results?.principal ?? 0, color: "var(--pay-net)" },
- { label: "세후 이자", value: results?.afterTaxInterest ?? 0, color: "var(--pay-pension)" },
- { label: "세금", value: results?.taxAmount ?? 0, color: "var(--pay-tax)" },
- ]} />
+ {/* 세전 만기 금액 가운데 원금 · 받는 이자 · 세금(맨 아래 겹). SplitBar 대신 겹쳐 그린다(스크립트 한도) */}
+ <span aria-hidden="true" className="ms-meter mb-2.5 mt-3 h-2.5" style={{ background: "var(--pay-tax)" }}>
+ <span className="ms-fill absolute inset-0" style={fill(results ? results.total / gross : 1, { background: "var(--pay-pension)" })} />
+ <span className="ms-fill relative" data-ms-bar="" style={fill(results ? results.principal / gross : 1, { background: "var(--pay-net)" })} />
+ </span>
 
  <div className="space-y-4">
  {([

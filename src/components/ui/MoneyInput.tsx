@@ -15,6 +15,7 @@ import NumberInput from "@/components/NumberInput";
 import MoneySlider from "@/components/pay/MoneySlider";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { likelyManwon, readWon } from "@/lib/parseMoney";
+import { useRest } from "@/hooks/useRest";
 import { nearestIndex, type PayScale } from "@/lib/payScale";
 
 interface MoneyInputProps {
@@ -73,6 +74,8 @@ export default function MoneyInput({
 }: MoneyInputProps) {
  const inputId = useId();
  const field = useRef<HTMLInputElement>(null);
+ const box = useRef<HTMLDivElement>(null);
+ useRest(box);
  // 누른 단추 위로 날아가는 글 — 누를 때마다 새로 그린다
  const [fly, setFly] = useState<{ step: number; run: number } | null>(null);
  const won = parseNumber(value);
@@ -90,7 +93,7 @@ export default function MoneyInput({
  };
 
  return (
- <div className={cn("w-full", className)}>
+ <div ref={box} className={cn("w-full", className)}>
  <div className="flex h-5 items-center justify-between gap-2 whitespace-nowrap">
  <label htmlFor={inputId} className="text-sm font-semibold text-foreground">
  {label}

@@ -48,9 +48,9 @@ export default function PayQuick() {
         </p>
       </div>
       <div data-ms-enter="" style={{ "--ms-i": 1 } as CSSProperties}>
-        <MoneySlider hint scale={ANNUAL_SCALE} index={START} label="연봉 막대" tip={<span data-q="annual">{annual[START]}</span>} valueText={`연봉 ${annual[START]}, 한 달에 약 ${net[START]}만원`} />
+        <MoneySlider hint scale={ANNUAL_SCALE} index={START} label="연봉 막대" valueText={`연봉 ${annual[START]}, 한 달에 약 ${net[START]}만원`} />
       </div>
-      <div data-ms-enter="" style={{ "--ms-i": 2 } as CSSProperties}>
+      <div>
         <SplitBar pour className="h-2.5" parts={parts} />
         <p className="mt-1.5 flex items-center gap-x-4 text-xs leading-4 text-muted-foreground sm:gap-x-2 lg:gap-x-3">
           {parts.map((part) => (

@@ -32,7 +32,7 @@ function Slide({ label, unit, scale, value, onChange }: { label: string; unit: s
  <span className="text-sm font-bold text-muted-blue">{label}</span>
  <span className="text-sm font-bold tabular-nums text-link">{value}{unit}</span>
  </div>
- <MoneySlider scale={scale} index={Math.max(0, scale.amounts.indexOf(value))} label={`${label} 막대`} tip={`${value}${unit}`} valueText={`${label} ${value}${unit}`} onIndex={(index) => onChange(scale.amounts[index])} />
+ <MoneySlider scale={scale} index={Math.max(0, scale.amounts.indexOf(value))} label={`${label} 막대`} valueText={`${label} ${value}${unit}`} onIndex={(index) => onChange(scale.amounts[index])} />
  </div>
  );
 }

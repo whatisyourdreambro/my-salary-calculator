@@ -45,7 +45,7 @@ export default function TableFinder({ word, rows, ticks, note }: TableFinderProp
         <a data-q="card" href={card[start]} className={`inline-flex md:hidden ${jump}`}>표에서 보기</a>
         <a data-q="line" href={line[start]} className={`hidden md:inline-flex ${jump}`}>표에서 보기</a>
       </p>
-      <MoneySlider scale={scale} index={start} label={`${word} 막대`} tip={<span data-q="amount">{amount[start]}</span>} valueText={`${word} ${amount[start]}, 월 실수령 약 ${net[start]}만원`} />
+      <MoneySlider scale={scale} index={start} label={`${word} 막대`} valueText={`${word} ${amount[start]}, 월 실수령 약 ${net[start]}만원`} />
     </SlideBox>
     {note && <p className="-mt-1 text-sm leading-5 min-[509px]:mb-2 min-[509px]:mt-0">{note}</p>}
   </>;

@@ -27,7 +27,6 @@ const NON_TAXABLE = range(0, 1_000_000, 100_000);
 function SlideRow({ label, amounts, value, unit, spoken, onChange }: {
  label: React.ReactNode; amounts: number[]; value: number; unit: string; spoken: string; onChange: (value: number) => void;
 }) {
- const shown = `${value.toLocaleString("ko-KR")}${unit}`;
  return (
  <div>
  <div className="flex h-8 items-baseline justify-between">
@@ -37,7 +36,7 @@ function SlideRow({ label, amounts, value, unit, spoken, onChange }: {
  <span className="text-base text-muted-foreground font-semibold ml-1">{unit}</span>
  </span>
  </div>
- <MoneySlider scale={{ amounts, ticks: [] }} index={Math.max(0, amounts.indexOf(value))} label={`${spoken} 막대`} tip={shown} valueText={`${spoken} ${shown}`} onIndex={(index) => onChange(amounts[index])} />
+ <MoneySlider scale={{ amounts, ticks: [] }} index={Math.max(0, amounts.indexOf(value))} label={`${spoken} 막대`} valueText={`${spoken} ${value.toLocaleString("ko-KR")}${unit}`} onIndex={(index) => onChange(amounts[index])} />
  </div>
  );
 }

@@ -26,15 +26,18 @@ interface DeductionItemProps {
 }
 
 /** 왼쪽 칸의 %와 줄 아래 막대가 같은 몫을 말한다. 막대는 줄의 구분선 자리라 높이를 차지하지 않는다 */
+// 태그와 앞쪽 이름(flex flex-wrap …, dt 안의 div, dd.ml-auto 안의 div)은 자동광고가 기억하는 경로라 남겨 둔다(scripts/verify-autoads-paths.mjs)
 const DeductionItem = ({ name, label, value, share, color }: DeductionItemProps) => (
- <div data-pay={name} className="relative flex h-[--row] items-center justify-between gap-3 pb-1">
+ <div data-pay={name} className="flex flex-wrap items-center justify-between gap-3 relative h-[--row] !flex-nowrap pb-1">
  <dt className="flex min-w-0 items-center gap-3">
- <span data-pay-share="" className="flex h-8 w-11 shrink-0 items-center justify-center rounded-lg bg-secondary text-[13px] font-bold tabular-nums text-secondary-foreground">{`${Math.round(share * 100)}%`}</span>
+ <div data-pay-share="" className="flex items-center justify-center transition-colors bg-secondary h-8 w-11 shrink-0 rounded-lg text-[13px] font-bold tabular-nums text-secondary-foreground">{`${Math.round(share * 100)}%`}</div>
  <span className="break-keep text-[15px] font-medium leading-5 text-muted-foreground">{label}</span>
  </dt>
- <dd className="whitespace-nowrap text-[15px] font-semibold text-foreground font-mono-tabular">
+ <dd className="ml-auto">
+ <div className="font-semibold text-foreground font-mono-tabular whitespace-nowrap text-[15px]">
  <AnimatedNumber value={value} />
  <span className="text-sm font-medium ml-0.5 text-muted-foreground">원</span>
+ </div>
  </dd>
  <dd aria-hidden="true" className="absolute inset-x-0 bottom-0"><Meter value={share} color={payColor(color)} className="h-1" /></dd>
  </div>
