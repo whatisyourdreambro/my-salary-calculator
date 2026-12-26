@@ -8,7 +8,7 @@ import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { careerEstimate, ASSUMED_TENURE, ENTRY_FIT, type CareerEstimate } from "@/lib/salary-data/careerEstimate";
 import type { DartLiteCompany } from "@/lib/salary-data/dartLite";
-import { getStaffPayByCorp, type StaffPay } from "@/lib/salary-data/staffPay";
+import { averageTenure, getStaffPayByCorp, type StaffPay } from "@/lib/salary-data/staffPay";
 
 const won = formatManwonKorean;
 const count = (n: number) => n.toLocaleString("ko-KR");
@@ -16,15 +16,6 @@ const count = (n: number) => n.toLocaleString("ko-KR");
 /** 연봉(만원) → 월 실수령액(만원). 본인 1명, 비과세 월 20만원 */
 export const netMonthlyManwon = (manwon: number): number =>
   Math.round(calculateSalary2026(manwon * 10_000, 200_000, 1, 0).netPay / 10_000);
-
-/** 평균 근속 — 회사 전체 값이 없으면 남녀 근속을 직원 수로 평균한다 */
-function tenureOf(c: DartLiteCompany, staff: StaffPay | null): number | undefined {
-  if (c.avgTenureYears != null) return Math.round(c.avgTenureYears * 10) / 10;
-  const cells = [staff?.men, staff?.women].filter((cell) => cell != null);
-  const people = cells.reduce((n, cell) => n + cell[0], 0);
-  if (!people || cells.some((cell) => cell[1] === null) || people < c.employeeCount * 0.8) return undefined;
-  return Math.round((cells.reduce((n, cell) => n + cell[0] * cell[1]!, 0) / people) * 10) / 10;
-}
 
 export interface ListedView {
   company: DartLiteCompany;
@@ -38,7 +29,7 @@ export interface ListedView {
 
 export function listedView(company: DartLiteCompany): ListedView {
   const staff = getStaffPayByCorp(company.corpCode);
-  const tenureYears = tenureOf(company, staff);
+  const tenureYears = averageTenure(company, staff);
   return {
     company,
     staff,
@@ -119,11 +110,14 @@ export function listedFaq(view: ListedView): Faq[] {
   return items;
 }
 
+/** 신입 연봉을 어림한 법과 오차 — 상장사 쪽과 순위 쪽이 같은 문장을 쓴다 */
+export const ENTRY_METHOD_SENTENCE = `신입 연봉은 초봉이 언론 보도, 지속가능경영보고서, 모집요강으로 확인된 ${ENTRY_FIT.companies}개 회사의 초봉과 공시 평균연봉을 견주어 만든 식으로 셈했습니다. 한 곳씩 빼고 맞춰 보면 평균 ${ENTRY_FIT.meanErrorPct}% 빗나갔고, ${ENTRY_FIT.companies}곳 가운데 ${ENTRY_FIT.within15}곳이 15% 안에 들었습니다.`;
+
 /** 어림하는 법을 적은 문장 — 화면 '이렇게 셈했습니다' */
 export function estimateMethod(view: ListedView): string[] {
   const { company: c, tenureYears } = view;
   return [
-    `신입 연봉은 초봉이 언론 보도, 지속가능경영보고서, 모집요강으로 확인된 ${ENTRY_FIT.companies}개 회사의 초봉과 공시 평균연봉을 견주어 만든 식으로 셈했습니다. 한 곳씩 빼고 맞춰 보면 평균 ${ENTRY_FIT.meanErrorPct}% 빗나갔고, ${ENTRY_FIT.companies}곳 가운데 ${ENTRY_FIT.within15}곳이 15% 안에 들었습니다.`,
+    ENTRY_METHOD_SENTENCE,
     tenureYears
       ? `3년 차부터는 신입 연봉에서 공시 평균연봉까지, 평균 근속 ${tenureYears}년에 닿도록 이은 선에서 읽었습니다.`
       : `3년 차부터는 신입 연봉에서 공시 평균연봉까지 이은 선에서 읽었습니다. ${c.nameKo}의 평균 근속은 공시에서 읽을 수 없어 ${ASSUMED_TENURE}년으로 봤습니다.`,

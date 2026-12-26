@@ -50,6 +50,10 @@ export const DART_RANKING_DATE = DART_DATA_DATE;
  */
 export const DART_RANKING_PAGE_MODIFIED =
   DART_RANKING_DATE >= RANKING_METHOD_REVISED_DATE ? DART_RANKING_DATE : RANKING_METHOD_REVISED_DATE;
+/** 업종 순위 28쪽의 제목·첫 문단·표를 '{치는 말} 연봉 순위'와 신입 어림으로 바꾼 날 (2026-12-26) */
+export const INDUSTRY_TEXT_REVISED_DATE = "2026-12-26";
+/** 업종 순위 쪽의 수정일 — 지표 순위(top-*) 세 쪽은 글이 그대로라 DART_RANKING_PAGE_MODIFIED 를 쓴다 */
+export const DART_INDUSTRY_PAGE_MODIFIED = [DART_RANKING_PAGE_MODIFIED, INDUSTRY_TEXT_REVISED_DATE].sort().at(-1)!;
 /** 인상률 비교 기준(전년) 사업연도 */
 export const RAISE_PREV_YEAR = DART_PREV_FISCAL_YEAR;
 
@@ -85,6 +89,11 @@ export interface RankingRow {
   rank: number;
   nameKo: string;
   stockCode: string;
+  corpCode: string;
+  /** DART 업종 코드 원문 — 신입 어림(careerEstimate)이 지주회사를 가려낼 때 쓴다 */
+  ksicCode?: string;
+  /** 자세한 회사 쪽(/salary-db/{id})이 있으면 그 id */
+  companyId: string | null;
   /** 내부 링크 — 상세 프로필 > lite > 없음(null) 순 */
   href: string | null;
   avgSalaryManwon: number;
@@ -119,10 +128,12 @@ export const LISTED_ALL_TOTAL = listedLinkPool.length;
 /** 연봉 순위 모수에서 괴리 10% 초과로 뺀 상장사 수 — 방법론 표기용 */
 export const LISTED_DIVERGENCE_EXCLUDED = LISTED_ALL_TOTAL - LISTED_TOTAL;
 
-function linkFor(d: DartDisclosedEntry): string | null {
-  // corpCodeMap 의 id 를 그대로 쓰면 dedupe 로 사라진 회사(15곳)에 대해
-  // 존재하지 않는 /salary-db/{id} 링크가 나간다 — 실재 라우트로 해석한다.
-  const id = resolveCompanyRouteId(companyIdByCorp.get(d.corpCode), d.corpNameKo);
+/** 공시 회사의 자세한 회사 쪽 id. corpCodeMap 의 id 를 그대로 쓰면 dedupe 로 사라진 회사(15곳)에 대해
+ *  존재하지 않는 /salary-db/{id} 링크가 나간다 — 실재 라우트로 해석한다. */
+export const dartCompanyId = (d: Pick<DartDisclosedEntry, "corpCode" | "corpNameKo">): string | null =>
+  resolveCompanyRouteId(companyIdByCorp.get(d.corpCode), d.corpNameKo);
+
+function linkFor(d: DartDisclosedEntry, id: string | null): string | null {
   if (id) return `/salary-db/${id}`;
   if (listedCohortStockCodes.has(d.stockCode)) return `/salary-db/listed/${d.stockCode}`;
   return null;
@@ -145,11 +156,15 @@ export function rankingItemListItems(
 
 function toRow(d: DartDisclosedEntry, rank: number): RankingRow {
   const industryId = mapKsicToIndustry(d.ksicCode);
+  const companyId = dartCompanyId(d);
   return {
     rank,
     nameKo: decodeDartName(d.corpNameKo),
     stockCode: d.stockCode,
-    href: linkFor(d),
+    corpCode: d.corpCode,
+    ...(d.ksicCode ? { ksicCode: d.ksicCode } : {}),
+    companyId,
+    href: linkFor(d, companyId),
     avgSalaryManwon: d.avgSalaryManwonRaw,
     employeeCount: d.employeeCount,
     avgTenureYears: d.avgTenureYears,
@@ -167,7 +182,14 @@ export interface IndustryRanking {
   weightedAvgManwon: number;
   medianManwon: number;
   topRows: RankingRow[]; // 평균연봉 내림차순, RANK_ROWS_CAP 캡
+  /** 업종의 모든 회사(캡 없음) — 신입 어림의 범위·중간값·낮은 다섯 곳 */
+  allRows: RankingRow[];
 }
+
+const bySalary = (a: DartDisclosedEntry, b: DartDisclosedEntry) => b.avgSalaryManwonRaw - a.avgSalaryManwonRaw;
+
+/** 연봉 순위 모수 전체 — 평균연봉 내림차순, rank 는 전체 순위. 대기업 순위(bigCompanyRanking)가 직원 수로 거른다 */
+export const rankedRows: readonly RankingRow[] = [...listedEligible].sort(bySalary).map((d, i) => toRow(d, i + 1));
 
 export const industryRankings: IndustryRanking[] = (() => {
   const groups = new Map<string, DartDisclosedEntry[]>();
@@ -180,7 +202,8 @@ export const industryRankings: IndustryRanking[] = (() => {
   const out: IndustryRanking[] = [];
   for (const [industryId, list] of groups) {
     if (list.length < INDUSTRY_MIN_LISTED) continue;
-    const sorted = [...list].sort((a, b) => b.avgSalaryManwonRaw - a.avgSalaryManwonRaw);
+    const sorted = [...list].sort(bySalary);
+    const allRows = sorted.map((d, i) => toRow(d, i + 1));
     const totalEmployees = list.reduce((s, d) => s + d.employeeCount, 0);
     const weighted =
       totalEmployees > 0
@@ -200,7 +223,8 @@ export const industryRankings: IndustryRanking[] = (() => {
       totalEmployees,
       weightedAvgManwon: weighted,
       medianManwon: median,
-      topRows: sorted.slice(0, RANK_ROWS_CAP).map((d, i) => toRow(d, i + 1)),
+      topRows: allRows.slice(0, RANK_ROWS_CAP),
+      allRows,
     });
   }
   return out.sort((a, b) => b.weightedAvgManwon - a.weightedAvgManwon);
@@ -241,7 +265,7 @@ export const industryRankingByCompanyId: ReadonlyMap<
 > = (() => {
   const m = new Map<string, { industryId: string; industryKo: string }>();
   for (const d of listedLinkPool) {
-    const id = resolveCompanyRouteId(companyIdByCorp.get(d.corpCode), d.corpNameKo);
+    const id = dartCompanyId(d);
     if (!id || m.has(id)) continue;
     const industryId = mapKsicToIndustry(d.ksicCode);
     if (industryId === "etc" || !industryRankingById.has(industryId)) continue;

@@ -21,7 +21,9 @@ describe("눈으로 본 화면 수리 (y27)", () => {
 
   it("월급·순위·최저임금 표의 금액은 한 줄로 둔다", () => {
     expect(read("src/app/monthly/[amount]/page.tsx").match(/whitespace-nowrap text-xs min-\[360px\]:text-\[13px\]/g)).toHaveLength(3);
-    expect(read("src/app/salary-db/ranking/page.tsx")).toContain("whitespace-nowrap py-3.5 pl-2 pr-3 sm:px-4 text-right font-black text-electric");
+    // 2026-12-26 대기업 순위 표가 BigCompanyTable 로 옮겨 갔다 — 금액 칸(평균연봉·신입·세후 월급)의 줄바꿈 금지는 그대로
+    expect(read("src/components/BigCompanyTable.tsx")).toContain('const amount = "whitespace-nowrap py-[9px] text-right ');
+    expect(read("src/components/BigCompanyTable.tsx").match(/className=\{`\$\{amount\} /g)).toHaveLength(4);
     expect(read("src/app/minimum-wage-2027/page.tsx")).toContain("whitespace-nowrap py-3 text-right text-lg font-black text-electric");
   });
 

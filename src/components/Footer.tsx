@@ -66,7 +66,7 @@ export default function Footer() {
         { name: "직업별 연봉", href: "/job" },
         { name: "업종별 연봉", href: "/industry" },
         { name: "지역별 연봉", href: "/region" },
-        { name: "대기업 연봉 순위 TOP 30", href: "/salary-db/ranking" },
+        { name: "대기업 연봉 순위 TOP 100", href: "/salary-db/ranking" },
         // 데이터 리포트 섹션 전역 진입로 — 내부링크 준고아 해소 (2026-08-17 감사)
         { name: "데이터 리포트", href: "/insights" },
         // 임베드 위젯 전역 진입로 — 인바운드 0건이던 백링크 생산 페이지 (G1, 2026-08-23)

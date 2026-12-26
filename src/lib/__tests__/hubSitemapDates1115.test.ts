@@ -6,6 +6,7 @@ import { isRevisedOn20261225 } from '../../config/revisedPages20261225';
 // 운영 커밋의 날(ROUTE_OVERRIDES 행 + 콘텐츠 검토 원장)을 낸다 — 전역 기준일 7/16·DART 기준일 8/23 에 묶이지 않는다.
 // /salary-db/listed 는 DART 기준일과 행 날짜 중 늦은 날(나중 DART 갱신이 이긴다). 자식 행과 priority 는 그대로.
 // 2026-11-18 R4: /salary-db/listed 소개 문단 '산정한 평균연봉'(COMPANY CL-04 b45dffdf8) — 행 날짜 2026-10-17 -> 2026-11-18.
+// 2026-12-26: /salary-db/ranking 의 표가 시니어 추정에서 공시 평균연봉 100위로 바뀜 — 행 날짜 2026-10-17 -> 2026-12-26.
 describe('hub sitemap dates (N2-infra-02)', () => {
   it('six hubs carry their ROUTE_OVERRIDES day, never a future day, with unchanged priorities', () => {
     const fixture = `globalThis.fetch=()=>{throw new Error('Network forbidden')};
@@ -22,7 +23,7 @@ describe('hub sitemap dates (N2-infra-02)', () => {
     };
     // ROUTE_OVERRIDES 의 날짜(사람이 적는 손잡이)
     const days: Record<string, string> = {
-      '/salary-db': '2026-10-16T15:00:00.000Z', '/salary-db/ranking': '2026-10-16T15:00:00.000Z', '/salary-db/listed': '2026-11-17T15:00:00.000Z',
+      '/salary-db': '2026-10-16T15:00:00.000Z', '/salary-db/ranking': '2026-12-25T15:00:00.000Z', '/salary-db/listed': '2026-11-17T15:00:00.000Z',
       '/job': '2026-10-04T15:00:00.000Z', '/industry': '2026-10-04T15:00:00.000Z', '/region': '2026-10-16T15:00:00.000Z',
     };
     // 2026-12-25 전체 점검에서 글이 달라진 허브는 사이트맵이 더 늦은 그날을 쓴다(revisedPages20261225.ts)

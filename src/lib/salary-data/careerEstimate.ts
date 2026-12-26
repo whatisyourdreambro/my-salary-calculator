@@ -1,6 +1,6 @@
 // src/lib/salary-data/careerEstimate.ts
 //
-// 공시 평균연봉과 평균 근속으로 어림한 연차별 연봉 — 상장사 쪽(/salary-db/listed/[stockCode]) 전용 (2026-12-26).
+// 공시 평균연봉과 평균 근속으로 어림한 연차별 연봉 — 상장사 쪽(/salary-db/listed/[stockCode])과 업종 순위 표의 신입 칸 (2026-12-26).
 //
 // 왜: 상장사 쪽에는 전 직원 평균만 있었다. 회사 이름으로 찾아온 사람이 먼저 묻는 것은 신입과 연차별 금액인데,
 //     사업보고서에는 그 값이 없다. 그래서 공시 값 둘로 어림하고, 화면에 어림이라고 적는다.
@@ -54,20 +54,30 @@ export interface CareerInput {
   avgSalaryManwon: number;
   avgTenureYears?: number;
   employeeCount: number;
-  /** DART 업종 코드 — 지주회사(6499*)이고 직원이 300명보다 적으면 본사 경력직 평균이라 어림하지 않는다 */
+  /** DART 업종 코드와 공시 이름 — 지주회사이고 직원이 300명보다 적으면 본사 경력직 평균이라 어림하지 않는다 */
   ksicCode?: string;
+  nameKo?: string;
   /** 종목코드 — 9로 시작하면 외국 회사의 지주회사라 국내 초봉 식을 쓸 수 없다 */
   stockCode?: string;
 }
 
 export const ASSUMED_TENURE = 10;
-const MIN_EMPLOYEES = 50;
-const MIN_HOLDING_EMPLOYEES = 300;
+/** 이보다 직원이 적은 회사는 어림하지 않는다 */
+export const MIN_EMPLOYEES = 50;
+/** 지주회사는 이보다 직원이 적으면 어림하지 않는다 */
+export const MIN_HOLDING_EMPLOYEES = 300;
+
+/**
+ * 지주회사인지 — 업종 코드가 지주회사(6499*)나 회사 본부(715*)이거나 이름이 '홀딩스'·'지주'로 끝난다.
+ * 업종 코드만 보면 놓친다: 세아홀딩스(63명)는 철강, NICE(50명)는 회사 본부로 적혀 있어 본사 평균이 '신입이 가장 높은 회사'로 나왔다(2026-12-26).
+ */
+export const isHoldingCompany = (c: Pick<CareerInput, "ksicCode" | "nameKo">): boolean =>
+  /^(?:6499|715)/.test(c.ksicCode ?? "") || /(?:홀딩스|지주)$/.test(c.nameKo ?? "");
 const round100 = (manwon: number) => Math.round(manwon / 100) * 100;
 
 /** 어림할 수 없는 회사(직원 50명 미만, 직원이 적은 지주회사, 외국 회사, 신입이 평균과 구분되지 않는 곳)는 null */
 export function careerEstimate(c: CareerInput): CareerEstimate | null {
-  if (c.employeeCount < (c.ksicCode?.startsWith("6499") ? MIN_HOLDING_EMPLOYEES : MIN_EMPLOYEES)) return null;
+  if (c.employeeCount < (isHoldingCompany(c) ? MIN_HOLDING_EMPLOYEES : MIN_EMPLOYEES)) return null;
   if (c.stockCode?.startsWith("9")) return null;
   const tenure = c.avgTenureYears || ASSUMED_TENURE;
   const avg = c.avgSalaryManwon;

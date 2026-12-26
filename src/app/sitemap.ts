@@ -209,7 +209,7 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  '/tools/deposit': { lastModified: new Date('2026-11-18T00:00:00+09:00') }, // 접힌 FAQ 조합예탁금 2026 과세 규칙(CONTENT2 N2-lib-13 03295b5a9)
  // 허브 6곳(N2-infra-02, infra-b03-F01) — 화면 문구를 마지막으로 바꾼 운영 커밋의 날. sitemap() 의 허브 행이 이 키를 읽는다(자식 행은 그대로).
  '/salary-db': { lastModified: new Date('2026-10-17T00:00:00+09:00') }, // 10/17 2e0a99484(126f5d3fd) 형제 허브 카드 '공시기업 공시 연봉', 10/04 352451886 회사 카드 '인센티브 목표'
- '/salary-db/ranking': { lastModified: new Date('2026-10-17T00:00:00+09:00') }, // '공시기업 업종 28종'(10/17), 9/25 659e1b438 '급여총액÷인원 산정' — 11/15 DATAB 는 검색 설명만
+ '/salary-db/ranking': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 12/26 시니어 총보상 추정 순위 → 직원 1,000명 이상 공시기업의 평균연봉 100위와 신입 초봉
  '/salary-db/listed': { lastModified: new Date('2026-11-18T00:00:00+09:00') }, // 11/18 소개 문단 '산정한 평균연봉'(COMPANY CL-04, b45dffdf8) — H1·빵부스러기·본문 '공시기업'(2e0a99484), 10/06 83b4634e5 상장 여부 문장, 11/01 fd6521d12 head 메타만이라 날짜 미반영
  '/job': { lastModified: new Date('2026-10-05T00:00:00+09:00') }, // 475512fe4 히어로 리드·메타
  '/industry': { lastModified: new Date('2026-10-05T00:00:00+09:00') }, // 475512fe4 히어로 리드·메타
@@ -777,12 +777,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
  // 상장사 랭킹 페이지군 (2026-08-30) — 업종별 순위 + 지표 TOP 100 3종.
  // 코호트는 dartRanking.ts 단일 소스 (generateStaticParams와 동일 집합 — 밖은 404).
  // eslint-disable-next-line @typescript-eslint/no-require-imports -- 대용량 데이터(공시 1.3MB) 지연 로드
- const { industryRankings, DART_RANKING_PAGE_MODIFIED } = require('@/lib/salary-data/dartRanking');
+ const { industryRankings, DART_RANKING_PAGE_MODIFIED, DART_INDUSTRY_PAGE_MODIFIED } = require('@/lib/salary-data/dartRanking');
  const dartRankingPageDate = new Date(DART_RANKING_PAGE_MODIFIED);
+ const dartIndustryPageDate = new Date(DART_INDUSTRY_PAGE_MODIFIED);
  (industryRankings as Array<{ industryId: string }>).forEach((r) => {
  companyUrls.push({
  url: `${baseUrl}/salary-db/listed/industry/${r.industryId}`,
- lastModified: dartRankingPageDate,
+ lastModified: dartIndustryPageDate,
  changeFrequency: 'monthly',
  priority: 0.65,
  });
