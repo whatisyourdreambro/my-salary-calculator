@@ -89,7 +89,8 @@ describe("회사 페이지", () => {
   });
 
   it("비교 페이지가 있는 회사는 빠짐없이 비교 링크를 받는다", () => {
-    for (const id of new Set(getComparePairs().flatMap((pair) => [pair.aId, pair.bId]))) {
+    // 업종 짝 기준 — 많이 찾는 짝(업종이 달라도 됨)의 링크는 CompanyBelowAdsBlocks 가 더한다(y27DemandPairs.test.ts)
+    for (const id of new Set(getComparePairs().filter((pair) => !pair.demand).flatMap((pair) => [pair.aId, pair.bId]))) {
       expect(at(`/salary-db/${id}`)!.links[0].href, id).toContain("/salary-db/compare/");
     }
   });
