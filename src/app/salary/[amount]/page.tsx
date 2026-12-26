@@ -7,8 +7,9 @@ import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { SALARY_CALCULATION_METHOD_HREF, SALARY_MODEL_2026 } from "@/lib/salaryModelContent";
 // 요율 문구·연도 표기는 현행 요율 포인터 — 1/1 전환 시 계산(calculateSalary2026 기본 요율)과 함께 바뀐다 (2026-09-25 N3)
 import { CURRENT_RATES_YEAR, CURRENT_RATE_LABELS } from "@/config/currentRates";
-import { OFFICIAL_WAGE_STATS, officialWageStanding } from "@/data/officialWageStats";
+import { NON_TAXABLE_MEAL_MANWON, OFFICIAL_WAGE_STATS, grossOfSalary, salaryTopPercent, topPercentLabel } from "@/data/officialWageStats";
 import SalaryTierCard from "@/components/SalaryTierCard";
+import SalaryPercentileBlock from "@/components/wage/SalaryPercentileBlock";
 import SalaryResultCard from "@/components/SalaryResultCard";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import RelatedGuides from "@/components/RelatedGuides";
@@ -78,7 +79,7 @@ export async function generateMetadata({ params: pendingParams }: Props): Promis
  // SNS 공유 CTR — 월 실수령액 숫자를 OG 이미지에 직접 박기.
  const tax = calculateSalary2026(amount, 200000, 1, 0);
  const metadata = buildSalaryAmountMetadata(amount, tax.netPay);
- const description = `연봉 ${formatSalaryKorean(amount)}의 예상 월 실수령액은 약 ${Math.round(tax.netPay / 10000).toLocaleString("ko-KR")}만원입니다 (${SALARY_MODEL_2026.defaultConditions} 기준). 소득세는 근로소득 간이세액표 기준이며, 실제 급여와 다를 수 있습니다.`;
+ const description = `연봉 ${formatSalaryKorean(amount)}의 월 실수령액은 약 ${Math.round(tax.netPay / 10000).toLocaleString("ko-KR")}만원이고, 근로자 가운데 상위 ${topPercentLabel(salaryTopPercent(Math.round(amount / 10_000)))}입니다(국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속). ${SALARY_MODEL_2026.defaultConditions} 기준입니다.`;
  return {
   ...metadata,
   description,
@@ -100,7 +101,7 @@ function buildSalaryFaq(amount: number, monthlyNet: number, totalDeduction: numb
  const netManwon = Math.round(monthlyNet / 10000).toLocaleString("ko-KR");
  const deductionManwon = Math.round(totalDeduction / 10000).toLocaleString("ko-KR");
  const repaymentReference = formatManwonKorean(Math.round((amount * 0.4) / 10000));
- const grossManwon = Math.max(0, Math.round(amount / 10000) - 240);
+ const annualManwon = Math.round(amount / 10000);
  // 질문은 접힌 FAQ 의 <summary> 로 화면에 보인다 — 억 표기는 "12,000만원" 보다 한 글자쯤 길어
  // 356~378px·426~440px 폭에서 질문이 한 줄 늘고 아래 GuideMidAd 가 20px 밀렸다(폰트 실측).
  // 1억 이상은 질문을 조금 줄여 전 폭(320~1920px, 정적 1억+ 135쪽)에서 줄 수 증가 0 을 확인했다.
@@ -127,10 +128,10 @@ function buildSalaryFaq(amount: number, monthlyNet: number, totalDeduction: numb
  answer: `세전 연봉의 40%를 상환 부담 비교용으로 가정하면 연 ${repaymentReference}입니다. 이는 단순 비율 예시이며 대출 가능 금액이나 DSR 심사 결과가 아닙니다. 기존 대출의 원리금, 금리·만기와 금융기관의 인정 소득·심사 조건을 함께 확인해야 합니다.`,
  },
  {
- // 2026-12-25: 국세청 통계로 답한다(src/data/officialWageStats.ts). 이 쪽 계산은 연봉에 비과세 월 20만원이 들어 있다고
- // 보므로 총급여 = 연봉 - 240만원으로 견준다. 연봉 카드(SalaryTierCard)도 같은 통계와 같은 기준을 쓴다.
+ // 2026-12-26: 국세청 2025년 귀속 통계로 답한다(src/data/officialWageStats.ts). 이 쪽 계산은 연봉에 비과세 월 20만원이 들어 있다고
+ // 보므로 총급여 = 연봉 - 240만원으로 견준다. 연봉 카드(SalaryTierCard)와 마지막 광고 아래 블록(SalaryPercentileBlock)도 같은 기준을 쓴다.
  question: questions[2],
- answer: `국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속 통계와 견주면 ${officialWageStanding(grossManwon)}입니다(비과세 연 240만원을 뺀 총급여 ${formatManwonKorean(grossManwon)} 기준). 그해 근로소득을 신고한 ${OFFICIAL_WAGE_STATS.filersManPeople.toLocaleString("ko-KR")}만 명의 1인당 평균 총급여는 ${OFFICIAL_WAGE_STATS.meanManwon.toLocaleString("ko-KR")}만원, 한가운데인 중위는 ${OFFICIAL_WAGE_STATS.medianManwon.toLocaleString("ko-KR")}만원이고, 1억원을 넘은 사람은 ${OFFICIAL_WAGE_STATS.over100m.manPeople}만 명(${OFFICIAL_WAGE_STATS.over100m.sharePercent}%)입니다. 나이·직업을 나누지 않은 전체 근로자 통계입니다.`,
+ answer: `국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속 통계로 셈하면 상위 ${topPercentLabel(salaryTopPercent(annualManwon))}입니다(비과세 연 ${NON_TAXABLE_MEAL_MANWON}만원을 뺀 총급여 ${formatManwonKorean(grossOfSalary(annualManwon))} 기준). 그해 연말정산을 신고한 ${OFFICIAL_WAGE_STATS.filersManPeople.toLocaleString("ko-KR")}만 명의 1인당 평균 총급여는 ${formatManwonKorean(OFFICIAL_WAGE_STATS.meanManwon)}, 한가운데인 중위는 약 ${formatManwonKorean(OFFICIAL_WAGE_STATS.medianManwon)}(셈한 값)이고, 1억원을 넘은 사람은 ${OFFICIAL_WAGE_STATS.over100m.manPeople}만 명(${OFFICIAL_WAGE_STATS.over100m.sharePercent}%)입니다. 나이·직업을 나누지 않은 전체 근로자 통계입니다.`,
  },
  {
  question: "실수령액이 더 늘어나는 방법이 있나요?",
@@ -317,6 +318,9 @@ export default async function SalaryAmountPage({ params: pendingParams }: Props)
  페이지당 2개 캡을 선점해 데스크톱 사이드바 skyscraper(아래 aside)가
  무음 차단되고 있었다 — 415개 URL의 데스크톱 쿠팡 인벤토리가 0이던
  문제. 본문 1개 + 사이드바 1개 구성으로 정리 (docs/ad-experiments.md) */}
+
+ {/* 상위 몇 % 인지 — 마지막 본문 광고(GuideMidAd) 아래. 광고 위로 올리지 않는다 */}
+ <SalaryPercentileBlock amount={amount} />
 
  {/* 인근 연봉 리포트 — 마지막 본문 광고(GuideMidAd) 아래. 1억 이상은 제목·H1 과 같은 억 표기
  (2026-11-15 app-data-pages-b04-F06: 종전 '연봉 14,000만원'), 1억 미만 라벨은 바이트 단위로 같다 */}

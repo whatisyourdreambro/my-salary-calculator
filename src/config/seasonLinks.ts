@@ -18,7 +18,7 @@
 //    키별 ≤ HEADER_SEASON_MAX(12) — 종전 38(SEP)·성과급 메뉴 중복 10·비시즌 2. SEASON_REST 의
 //    header 는 상시 5종만 남기고, 내려온 항목은 푸터(order 19+)나 다른 메뉴로 도달한다.
 //    게이트: src/lib/__tests__/seasonMenu.test.ts (4키 전부 — S1-1 자동 전환이 구 구조를 되살리지 않도록).
-import { bonusCalcCountKo, companyCountKo } from "./site";
+import { bonusCalcCountKo } from "./site";
 import type { SeasonKey } from "@/lib/seasonKey";
 import { SEASON_KEY } from "@/config/seasonKey.generated";
 
@@ -263,8 +263,9 @@ export const SEASON_REST: SeasonLink[] = [
   },
   {
     href: "/new-employee-salary-2026",
-    header: { name: "신입 초봉 TOP 50", description: `회사 ${companyCountKo} 영끌 인덱스` },
-    footer: { name: "신입 초봉 TOP 50", order: 7 },
+    // 2026-12-26: 본 표가 추정 TOP 50 에서 회사가 밝힌 초봉 순위로 바뀌었다
+    header: { name: "신입 초봉 순위", description: "회사가 직접 밝힌 금액" },
+    footer: { name: "신입 초봉 순위", order: 7 },
   },
   // R2 W3 (2026-08-31) — pension-hike는 2027-01 시행 확정 이벤트(12~1월 뉴스 피크) — 헤더+푸터.
   {
@@ -296,7 +297,7 @@ export const SEASON_REST: SeasonLink[] = [
   // S3-5 (2026-09-12) 헤더에서 내려온 항목 — 다른 진입로가 없어 푸터 신설 (order 19+)
   { href: "/year-end-tax-settlement-2026", footer: { name: "연말정산·성과급 절세 2026", order: 20 } },
   { href: "/year-end-tax-checklist", footer: { name: "연말정산 체크리스트", order: 21 } },
-  { href: "/new-employee-2026", footer: { name: "신입 연봉 협상 2026", order: 22 } },
+  { href: "/new-employee-2026", footer: { name: "신입 초봉 평균", order: 22 } },
   { href: "/health-insurance-dependent", footer: { name: "건보 피부양자 판정기", order: 23 } },
   { href: "/donation-tax-credit-2026", footer: { name: "기부금 세액공제 계산기", order: 24 } },
   { href: "/calc/dual-income-year-end", footer: { name: "맞벌이 연말정산 몰아주기", order: 25 } },

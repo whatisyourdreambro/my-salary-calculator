@@ -868,9 +868,9 @@ describe.skipIf(REGEN.size > 0)("(5) 키퍼 표 — 2026 요율·상한은 정�
 
 // ═════════════════════════════════════════════════════════════
 // (6) 검색 전용 설명(metaDescription)의 출처 — guidesContent 의 META-07 맵(39편 + W3-A 기둥 글 year-end-tax-2026
-//     메타 개명 1편 + 2026-11-15 시즌 14편 + 2026-12-26 연말정산 간소화 1편 = 55편), 검색어 복원 맵(20편), KEEPERS 뿐이다. guideFactCorrections 의 META-07 은 키퍼가 늘 때마다 개수가 바뀌어
+//     메타 개명 1편 + 2026-11-15 시즌 14편 + 2026-12-26 연말정산 간소화 1편 = 55편), 검색어 복원 맵(24편), KEEPERS 뿐이다. guideFactCorrections 의 META-07 은 키퍼가 늘 때마다 개수가 바뀌어
 //     '39편 이상'만 본다. 키퍼가 아닌 글에 metaDescription 이 새로 붙는 실수는 KEEPERS 를 가진 이 파일에서 정확히 막는다.
-describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(55편)·검색어 복원 맵(21편)과 KEEPERS 에만", () => {
+describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(55편)·검색어 복원 맵(24편)과 KEEPERS 에만", () => {
   it("META-07 맵은 55편(39 + year-end-tax-2026 + 2026-11-15 시즌 14편 + 2026-12-26 연말정산 간소화)이고, 맵 밖에서 metaDescription 을 가진 글은 모두 키퍼다", () => {
     const src = read("src/lib/guidesContent.ts");
     const start = src.indexOf("const guideMetaDescriptions");
@@ -896,7 +896,9 @@ describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(55편)·검
     const kwBlock = src.slice(kwStart, src.indexOf("\n};", kwStart));
     const keywordMeta = new Set([...kwBlock.matchAll(/^\s*"([a-z0-9-]+)"\s*:/gm)].map((m) => m[1]));
     // + 2026-12-26: samsung-opi-forecast-2027(사업부·계열사 표로 다시 씀) = 21편.
-    expect(keywordMeta.size).toBe(21);
+    // + 2026-12-26: 연봉 통계로 새로 쓴 big-corp-vs-mid-2026·career-change-mid-level·industry-best-jobs-2026 = 24편.
+    //   화면 요약은 옛 요약보다 길지 않게 줄였고(카드 줄 수), 나머지 금액은 검색 설명에 있다.
+    expect(keywordMeta.size).toBe(24);
     expect([...keywordMeta].filter((s) => meta07.has(s) || keeperSet.has(s)), "META-07·키퍼와 겹치지 않는다").toEqual([]);
     expect([...keywordMeta].filter((s) => !bySlug.get(s)?.metaDescription)).toEqual([]);
     expect(

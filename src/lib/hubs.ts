@@ -294,6 +294,10 @@ export const hubs: Hub[] = [
     keywords: ["연봉 실수령액", "연봉협상", "이직", "퇴직금", "근로수당", "커리어"],
     // RL-52(10월 MI-15) — 허브에 빠져 있던 8/23 이후 페이지. 마지막 광고 뒤 블록으로만 렌더. desc 는 목적지 설명 범위 안, 새 수치 없음.
     afterAdsLinks: [
+      // 2026-12-26 통계로 새로 쓴 연봉 세 편(초봉은 아래 '이직·신입 준비'에 카드가 있다)
+      { label: "중소·중견·대기업 평균 연봉", href: "/guides/big-corp-vs-mid-2026", desc: "나이·연차·직원 수별 평균" },
+      { label: "직급별 연봉", href: "/guides/career-change-mid-level", desc: "사원부터 임원까지" },
+      { label: "생산직·사무직 연봉", href: "/guides/industry-best-jobs-2026", desc: "경력별 평균과 공시한 회사" },
       { label: "공무원 월급 실수령액 계산기", href: "/calc/civil-servant-net-pay", desc: "기여금·건보·소득세 뺀 세후 월급" },
       { label: "통상임금 계산기", href: "/calc/ordinary-wage", desc: "통상임금과 수당 파급액 계산" },
       { label: "연차 개수 계산기", href: "/calc/annual-leave-days", desc: "입사일 기준 연도별 연차 발생" },
@@ -332,7 +336,7 @@ export const hubs: Hub[] = [
           { label: "업종별 연봉", href: "/industry", desc: "업계별 평균·회사 연봉 순위" },
           { label: "회사 비교", href: "/salary-db", desc: "동종업계 회사 연봉 비교" },
           { label: "커리어 패스 시뮬레이터", href: "/pro/career-planner", desc: "이직·승진 시나리오별 연봉 성장" },
-          { label: "연차별 커리어 단계", href: "/career-stages-2026", desc: "연차별 연봉·역량 로드맵" },
+          { label: "연령별 평균 연봉", href: "/career-stages-2026", desc: "나이별 평균·세후 월급" },
         ],
       },
       {
@@ -341,7 +345,7 @@ export const hubs: Hub[] = [
           { label: "삼성 연봉협상 가이드", href: "/samsung-negotiation-2026", desc: "대기업 연봉협상 전략" },
           { label: `성과급 계산기 ${bonusCalcCountKo} 모음`, href: "/calc/bonus-calculators", desc: "회사별 지급률·시즌 캘린더" },
           { label: "삼성전자 성과급 계산기", href: "/calc/samsung-bonus", desc: "OPI·TAI 세후 실수령" },
-          { label: "2026 신입사원 가이드", href: "/new-employee-2026", desc: "사회초년생 필수 금융 세팅" },
+          { label: "신입 초봉 평균", href: "/new-employee-2026", desc: "회사 크기·학력별 초봉" },
           { label: "성과급 세금 계산기", href: "/tools/finance/bonus", desc: "성과급·인센티브 세금 계산" },
           { label: "실업급여 계산기", href: "/calc/unemployment-benefit", desc: "평균임금·근무기간별 구직급여" },
         ],

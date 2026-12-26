@@ -13,6 +13,7 @@ import {
   type NextStepsCompany,
   type DisclosureSource,
 } from "@/lib/companyNextSteps";
+import PayRankLine from "@/components/wage/PayRankLine";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 
 const SOURCE_LABEL: Record<DisclosureSource, string> = {
@@ -69,6 +70,9 @@ export default function CompanyNextSteps({ content }: { content: CompanyNextStep
             ))}
           </div>
         </div>
+      )}
+      {content.kind === "company" && content.company.disclosed && (
+        <PayRankLine label={`${content.company.name} 직원 평균 급여`} manwon={content.company.disclosed.avgSalaryManwon} basis="gross" />
       )}
     </aside>
   );

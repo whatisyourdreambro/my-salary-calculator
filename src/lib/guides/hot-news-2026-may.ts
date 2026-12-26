@@ -212,7 +212,7 @@ const youthLeapAccount = `
 <p class="font-bold text-primary mb-2">📌 관련 도구</p>
 <ul class="space-y-1 text-sm">
 <li>· <a href="/savings-interest-2026" class="text-primary underline">적금 이자 계산기</a></li>
-<li>· <a href="/career-stages-2026" class="text-primary underline">20대 자산 형성 가이드</a></li>
+<li>· <a href="/career-stages-2026" class="text-primary underline">나이별 평균 연봉</a></li>
 </ul>
 </div>
 `;

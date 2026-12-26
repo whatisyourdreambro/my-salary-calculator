@@ -9,6 +9,7 @@ import { faqLd, autoBreadcrumbLd, itemListLd, occupationLd } from "@/lib/structu
 import JsonLd from "@/components/JsonLd";
 import JobOfficialStats from "@/components/JobOfficialStats";
 import JobPayGuide from "@/components/JobPayGuide";
+import JobNearbyOccupations from "@/components/JobNearbyOccupations";
 import { CalcResultAd, InArticleAd, HomeTopAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
@@ -17,6 +18,9 @@ import { formatSalaryKorean } from "@/lib/companyContentBuilder";
 import { formatManwonKorean, formatManwonShort, formatManwonShortRange } from "@/lib/manwonFormat";
 import { resolveJobMeta } from "@/lib/jobSeoOverrides";
 import { jobSalaryHref } from "@/lib/salaryStaticParams";
+import PayRankLine from "@/components/wage/PayRankLine";
+import { getOccupationPage, occupationPages } from "@/data/occupations";
+import OccupationPage, { occupationMetadata } from "./OccupationPage";
 
 export const dynamic = "force-static";
 
@@ -60,12 +64,15 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+// 2026-12-26 — 주소가 정부 조사로 만든 직업(src/data/occupations 의 112개)이면 화면과 제목을 OccupationPage.tsx 가 맡는다.
 export async function generateStaticParams() {
-  return jobsData.map((job) => ({ slug: job.id }));
+  return [...jobsData.map((job) => ({ slug: job.id })), ...occupationPages.map((page) => ({ slug: page.slug }))];
 }
 
 export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
   const params = await pendingParams;
+  const occupation = getOccupationPage(params.slug);
+  if (occupation) return occupationMetadata(occupation);
   const job = getJobById(params.slug);
   if (!job) return { title: "직업 정보를 찾을 수 없습니다" };
 
@@ -131,6 +138,8 @@ function SalaryBar({ value, max }: { value: number; max: number }) {
 
 export default async function JobPage({ params: pendingParams }: Props) {
   const params = await pendingParams;
+  const occupation = getOccupationPage(params.slug);
+  if (occupation) return <OccupationPage page={occupation} />;
   const job = getJobById(params.slug);
   // GSC 404 출혈 차단(7차): 옛 직업 슬러그 → /job 메인 308
   if (!job) permanentRedirect("/job");
@@ -494,6 +503,10 @@ export default async function JobPage({ params: pendingParams }: Props) {
             </p>
           )}
 
+          {/* 이 연봉은 상위 몇 % 인지 한 줄 — 마지막 광고(MultiplexAd) 아래 (2026-12-26) */}
+          <div data-msy-module="job-pay-rank" className="mt-8">
+            <PayRankLine label={`${job.name} 평균 연봉(자체 참고값)`} manwon={job.salary.overall} basis="salary" />
+          </div>
           {/* INDEXING-07: 같은 직업의 급여 가이드 한 줄 — 마지막 광고(MultiplexAd) 아래 */}
           {guideLink && (
             <p data-msy-module="job-guide" className="mt-8 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
@@ -503,6 +516,9 @@ export default async function JobPage({ params: pendingParams }: Props) {
               </Link>
             </p>
           )}
+
+          {/* 정부 조사로 만든 새 직업 쪽으로 가는 링크 — 마지막 광고(MultiplexAd) 아래 (2026-12-26) */}
+          <JobNearbyOccupations jobId={job.id} />
         </div>
       </div>
     </>

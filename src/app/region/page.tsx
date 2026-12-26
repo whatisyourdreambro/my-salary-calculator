@@ -13,13 +13,22 @@ import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
 import JsonLd from "@/components/JsonLd";
 import SiblingHubsNav from "@/components/SiblingHubsNav";
-import { formatManwonShort } from "@/lib/manwonFormat";
+import RegionRankTables from "@/components/wage/RegionRankTables";
+import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
+import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
+import { regionAverage, sortByAverage } from "@/lib/regionAverage";
+import { nearestSitemapGridAmount } from "@/lib/salaryStaticParams";
 
 export const dynamic = "force-static";
 
+/** 지역의 평균 연봉 — 시·도는 국세청 통계, 판교·여의도는 자체 추정(src/lib/regionAverage.ts) */
+function averageOf(id: string): string {
+  return formatManwonKorean(regionAverage(regionsData.find((region) => region.id === id)!).manwon);
+}
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "지역별 평균 연봉 2026 — 서울·경기·부산·판교 연봉 비교",
-  description: `서울, 경기, 부산, 판교, 여의도 등 전국 ${REGION_COUNT}개 지역 평균 연봉을 한눈에 비교하세요. 신입부터 시니어까지 경력별 참고 연봉(자체 자료)과 2027년 실수령액 정보를 제공합니다.`,
+  title: "지역별 평균 연봉 2026 — 시·도와 시·군·구 순위",
+  description: `서울에 사는 근로자의 평균 연봉은 ${averageOf("seoul")}으로 가장 높고 세종 ${averageOf("sejong")}, 울산 ${averageOf("ulsan")} 순입니다(국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속). 17개 시·도와 평균이 높은 시·군·구 20곳을 실었습니다.`,
   path: "/region",
   keywords: [
     "지역별 평균 연봉",
@@ -27,7 +36,7 @@ export const metadata: Metadata = buildPageMetadata({
     "부산 연봉",
     "판교 연봉",
     "지역 연봉 비교",
-    "전국 연봉 지도",
+    "시군구 평균 연봉",
   ],
 });
 
@@ -50,13 +59,11 @@ export default function RegionIndexPage() {
     overrides: { region: "지역별 연봉" },
   });
 
-  // 연봉 순서로 정렬
-  const sorted = [...regionsData].sort((a, b) => b.salary.overall - a.salary.overall);
-  // 요약·본문·링크의 금액은 지역 자료에서 가져온다 — 자료를 고치면 문장도 함께 바뀐다
-  const highest = sorted[0];
-  const lowest = sorted[sorted.length - 1];
-  const manwon = (id: string) =>
-    (regionsData.find((region) => region.id === id)?.salary.overall ?? 0).toLocaleString("ko-KR");
+  // 국세청 평균이 높은 시·도부터, 공식 통계가 없는 판교·여의도는 맨 뒤에
+  const sorted = sortByAverage(regionsData);
+  const provinces = sorted.filter((region) => regionAverage(region).official);
+  const [highest, lowest] = [provinces[0], provinces[provinces.length - 1]].map((region) => ({ name: region.nameShort, manwon: regionAverage(region).manwon }));
+  const salaryHref = (id: string) => `/salary/${nearestSitemapGridAmount(regionAverage(regionsData.find((region) => region.id === id)!).manwon * 10_000)}`;
 
   return (
     <main className="w-full min-h-screen bg-canvas pb-20">
@@ -76,8 +83,8 @@ export default function RegionIndexPage() {
             <span className="text-electric">평균 연봉 비교</span>
           </h1>
           <p className="text-lg sm:text-xl text-muted-blue dark:text-canvas-300 mb-6 max-w-2xl mx-auto font-medium">
-            서울·판교·여의도부터 지방 광역시까지
-            <br className="sm:hidden" /> 자체 자료의 {REGION_COUNT}개 지역 참고 연봉을 비교하세요.
+            서울부터 제주까지 17개 시·도의
+            <br className="sm:hidden" /> 국세청 {OFFICIAL_WAGE_STATS.year}년 평균 연봉을 비교하세요.
           </p>
 
           {/* 요약 통계 */}
@@ -87,12 +94,12 @@ export default function RegionIndexPage() {
               <span className="ml-1">개 지역</span>
             </div>
             <div>
-              <span className="text-electric text-2xl font-black">{highest.salary.overall.toLocaleString("ko-KR")}</span>
-              <span className="ml-1">만원 최고 ({highest.nameShort})</span>
+              <span className="text-electric text-2xl font-black">{highest.manwon.toLocaleString("ko-KR")}</span>
+              <span className="ml-1">만원 최고 ({highest.name})</span>
             </div>
             <div>
-              <span className="text-electric text-2xl font-black">{lowest.salary.overall.toLocaleString("ko-KR")}</span>
-              <span className="ml-1">만원 최저 참고값</span>
+              <span className="text-electric text-2xl font-black">{lowest.manwon.toLocaleString("ko-KR")}</span>
+              <span className="ml-1">만원 최저 ({lowest.name})</span>
             </div>
           </div>
         </div>
@@ -143,10 +150,10 @@ export default function RegionIndexPage() {
                   {/* 평균 연봉 */}
                   <div className="bg-canvas-50 dark:bg-canvas-800 rounded-xl p-4 mb-4">
                     <p className="text-xs text-muted-blue dark:text-canvas-400 mb-1">
-                      추정 평균 연봉
+                      {regionAverage(region).official ? `${OFFICIAL_WAGE_STATS.year}년 평균 연봉` : "추정 평균 연봉"}
                     </p>
                     <p className="text-3xl font-black text-electric">
-                      {region.salary.overall.toLocaleString("ko-KR")}
+                      {regionAverage(region).manwon.toLocaleString("ko-KR")}
                       <span className="text-base font-bold text-muted-blue dark:text-canvas-400 ml-1">
                         만원
                       </span>
@@ -156,19 +163,19 @@ export default function RegionIndexPage() {
                   {/* 경력별 연봉 */}
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between items-center">
-                      <span className="text-muted-blue dark:text-canvas-400">신입</span>
+                      <span className="text-muted-blue dark:text-canvas-400">신입 추정</span>
                       <span className="font-bold text-foreground dark:text-canvas-200">
                         {formatManwonShort(region.salary.entry.avg)}
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-muted-blue dark:text-canvas-400">3~5년차</span>
+                      <span className="text-muted-blue dark:text-canvas-400">3~5년 추정</span>
                       <span className="font-bold text-foreground dark:text-canvas-200">
                         {formatManwonShort(region.salary.junior.avg)}
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-muted-blue dark:text-canvas-400">시니어(10년+)</span>
+                      <span className="text-muted-blue dark:text-canvas-400">10년+ 추정</span>
                       <span className="font-bold text-foreground dark:text-canvas-200">
                         {formatManwonShort(region.salary.senior.avg)}
                       </span>
@@ -219,28 +226,24 @@ export default function RegionIndexPage() {
           </h2>
           <div className="prose prose-slate dark:prose-invert max-w-none text-sm leading-7 text-muted-blue dark:text-canvas-300">
             <p>
-              이 페이지의 자체 참고 자료에서 여의도({manwon("yeouido")}만원)는 최저 참고값({lowest.salary.overall.toLocaleString("ko-KR")}만원)의 두 배를 넘습니다.
-              판교({manwon("pangyo")}만원)와 인천({manwon("incheon")}만원)도 자료 내 차이가 있지만,
-              지역만으로 개인 연봉이 정해지는 것은 아닙니다.
+              {`국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속 통계에서 ${highest.name}(${formatManwonKorean(highest.manwon)})의 평균은 ${lowest.name}(${formatManwonKorean(lowest.manwon)})의 ${(highest.manwon / lowest.manwon).toFixed(1)}배입니다. 세종(${averageOf("sejong")})과 울산(${averageOf("ulsan")})이 서울 다음으로 높고, 경기(${averageOf("gyeonggi")})가 뒤를 잇습니다.`}
             </p>
             <p>
-              울산({manwon("ulsan")}만원)과 세종({manwon("sejong")}만원) 역시 자체 자료의 참고값입니다.
-              산업 구성·직종·경력·수당과 생활비를 함께 확인하고,
-              지역 이사 전에 실제 제안 연봉과 개인 조건으로 실수령액을 비교해보세요.
+              사는 곳으로 나눈 통계이고, 판교·여의도와 경력별 금액은 자체 추정입니다. 실제 제안 연봉으로 실수령액을 비교해보세요.
             </p>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href={`/salary/${(regionsData.find((r) => r.id === "seoul")?.salary.overall ?? 4800) * 10000}`}
+              href={salaryHref("seoul")}
               className="inline-flex items-center gap-1 text-sm font-bold text-electric hover:underline"
             >
-              서울 평균({manwon("seoul")}만원) 실수령액 계산 →
+              서울 평균({averageOf("seoul")}) 실수령액 계산 →
             </Link>
             <Link
-              href={`/salary/${(regionsData.find((r) => r.id === "pangyo")?.salary.overall ?? 6200) * 10000}`}
+              href={salaryHref("sejong")}
               className="inline-flex items-center gap-1 text-sm font-bold text-electric hover:underline"
             >
-              판교 평균({manwon("pangyo")}만원) 실수령액 계산 →
+              세종 평균({averageOf("sejong")}) 실수령액 계산 →
             </Link>
           </div>
         </section>
@@ -249,6 +252,9 @@ export default function RegionIndexPage() {
         <div className="mt-10 max-w-3xl mx-auto">
           <MultiplexAd />
         </div>
+
+        {/* 시·도 순위와 평균이 높은 시·군·구 — 마지막 광고(MultiplexAd) 아래 */}
+        <RegionRankTables />
 
         <ShareSection contentType="page" className="mt-10" />
       </div>

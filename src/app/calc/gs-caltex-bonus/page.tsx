@@ -34,7 +34,7 @@ import { staticRouteLastModified } from "@/app/sitemap";
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
 const PAGE_PATH = "/calc/gs-caltex-bonus";
-const PAGE_TITLE = "GS칼텍스 성과급 계산기 2026";
+const PAGE_TITLE = "GS칼텍스 성과급 계산기 2027";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
   "GS칼텍스 경영성과급 계산기. 본인 기본연봉만 입력하면 2026년 초 지급된 기본연봉의 25%(기본급 500% 환산)를 포함해 최근 4개년 지급 실적(50%·40%·12.5%·25%) 시나리오별 세전·세후 실수령액이 즉시 계산됩니다. 기본급 % ↔ 연봉 % 환산(×20) 자동.";
@@ -130,7 +130,7 @@ export default function GsCaltexBonusPage() {
               2026년 초 지급분 반영 · 기본연봉의 25%
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              GS칼텍스 성과급 계산기 2026
+              GS칼텍스 성과급 계산기 2027
             </h1>
             {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">

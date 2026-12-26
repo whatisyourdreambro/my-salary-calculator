@@ -34,7 +34,7 @@ import { staticRouteLastModified } from "@/app/sitemap";
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
 const PAGE_PATH = "/calc/hanwha-aerospace-bonus";
-const PAGE_TITLE = "한화에어로스페이스 성과급 계산기 2026";
+const PAGE_TITLE = "한화에어로스페이스 성과급 계산기 2027";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
   "한화에어로스페이스 성과급(BPI·VEI) 계산기. 사업부와 월 기본급만 입력하면 지상방산 725%·유도무기 702.8%·MRO 510.6%·항공 494.8% 차등 지급률 + 정액 400만원 합산 세전·세후 실수령액 즉시 계산. 2026년 2월 지급과 2025년 2월 지급(710%+500만원) 비교.";
@@ -130,7 +130,7 @@ export default function HanwhaAerospaceBonusPage() {
               2026년 2월 지급 — 사업부 최대 725% + 정액 400만원
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              한화에어로스페이스 성과급 계산기 2026
+              한화에어로스페이스 성과급 계산기 2027
             </h1>
             {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">

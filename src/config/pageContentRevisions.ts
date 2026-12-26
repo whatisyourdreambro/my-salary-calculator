@@ -53,7 +53,7 @@ export const REGION_ESTIMATE_LABEL_DATE = new Date('2026-11-15T00:00:00+09:00');
 /** 2026-12-25 전체 점검 — 글이 실제로 달라진 쪽만(revisedPages20261225.ts). 아래의 앞선 날짜들보다 늦다. */
 export const FULL_REVIEW_DATE = new Date('2026-12-25T00:00:00+09:00');
 
-/** 2026-12-26 판 — 봉급·연말정산·성과급·순위 글을 새로 쓰거나 고친 쪽만(revisedPages20261226.ts) */
+/** 2026-12-26 판 — 봉급·연말정산·성과급·순위 글을 새로 쓰거나 고친 쪽(revisedPages20261226.ts)과, '상위 몇 %' 답·카드·표가 국세청 2025년 귀속 통계로 바뀐 /salary/N */
 export const GROWTH_REVIEW_DATE = new Date('2026-12-26T00:00:00+09:00');
 
 /** 2027년 요율 전환 게시일 — 금액이나 글이 실제로 달라진 쪽만(revisedPages20270101.ts) */
@@ -61,7 +61,7 @@ export const RATE_SWITCH_DATE = new Date('2027-01-01T00:00:00+09:00');
 
 export function pageContentRevision(path: string): Date | undefined {
   if (isRevisedOn20270101(path)) return RATE_SWITCH_DATE;
-  if (isRevisedOn20261226(path)) return GROWTH_REVIEW_DATE;
+  if (isRevisedOn20261226(path) || /^\/salary\/\d+$/.test(path)) return GROWTH_REVIEW_DATE;
   if (isRevisedOn20261225(path)) return FULL_REVIEW_DATE;
   if (PAGE_ACCURACY_REVIEW_PATHS.has(path)) return PAGE_ACCURACY_REVIEW_DATE;
   if (PAGE_LINK_REVIEW_PATHS.has(path)) return PAGE_LINK_REVIEW_DATE;

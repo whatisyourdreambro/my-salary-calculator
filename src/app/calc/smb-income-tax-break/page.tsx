@@ -211,8 +211,8 @@ export default function SmbIncomeTaxBreakPage() {
                 },
                 {
                   href: "/new-employee-2026",
-                  title: "2026 신입 연봉 협상 가이드",
-                  desc: "첫 입사 전 초봉 시세와 협상 준비",
+                  title: "신입 초봉 평균",
+                  desc: "중소·중견·대기업, 학력별 초봉",
                 },
                 {
                   href: "/year-end-tax",

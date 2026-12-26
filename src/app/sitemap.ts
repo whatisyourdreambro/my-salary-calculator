@@ -7,6 +7,7 @@ import { koGuides, enGuides } from '@/lib/guidesContent';
 import { glossaryData, toGlossarySlug } from '@/data/glossaryData';
 import { qnaData, toQnaSlug } from '@/data/qnaData';
 import { jobsData } from '@/data/jobsData';
+import { occupationPages } from '@/data/occupations';
 import { getStaticMonthlyAmounts } from '@/lib/monthlyStaticParams';
 import { industriesData } from '@/data/industriesData';
 import { regionsData } from '@/data/regionsData';
@@ -94,6 +95,7 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  '/calc/holiday-bonus': { lastModified: new Date('2026-11-18T00:00:00+09:00') },
  '/minimum-wage-2027': { lastModified: new Date('2026-11-01T00:00:00+09:00') }, // 2027 장기요양 13.90% 확정 반영 실수령 참고치·FAQ (PKG-10)
  '/minimum-wage-2026': { lastModified: new Date('2026-09-12') },
+ '/new-employee-salary-2026': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 12/26 본 표가 추정 TOP 50 에서 회사가 보고서·모집요강에 직접 적은 신입 초봉(67곳)으로 바뀜
  // 2026-11-13: 마지막 광고 아래 한도표 국민성장펀드 행·접힌 FAQ 월세 100㎡·성장펀드 문장(n1 SEASON lens-season-F08·F09) — 신뢰 노트 확인일도 같은 날
  '/year-end-tax': { lastModified: new Date('2026-11-13T00:00:00+09:00') }, // 표준세액공제 13만원 비교 엔진(PKG-10)·2027 연말정산 제목과 접힌 FAQ 사실 정정(PKG-20)·접힌 아코디언 추가 입력과 엔진 한도(B24)·마지막 광고 아래 한도표 계산기 링크와 혼인 FAQ(B30)·출산지원금 비과세·중소기업 감면 행(B43)
  '/calc/january-bonus': { lastModified: new Date('2026-11-15T00:00:00+09:00') }, // 2026-11-15 결과 카드 환급 시기 2~3월·접힌 FAQ·원천징수 입력칸 귀속연도 표기(N2-calc-06). 11/1 연말정산 정본 엔진 (B23 CALC-01)
@@ -163,8 +165,8 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  // 2026-11-13: 근로장려금 기한 후 신청 6월 2일 ~ 12월 1일·FAQ 마감 정정(n1 SEASON lens-season-F07, 첫 원장 항목). 화면 날짜 필드 없음
  // 2026-11-15: 반기·정기 신청 FAQ 답에 2026년 소득분 신청 시기 2027년 3월 1~15일·5월 1~31일(SEASONB ideas[2])
  '/earned-income-credit': { lastModified: new Date('2026-11-15T00:00:00+09:00') },
+ '/global': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 12/26 네 나라 세후 비교에서 OECD 33개국 평균 연봉 순위와 나라별 공식 통계·최저임금 쪽으로 새로 씀
  // 2026-11-13: 마지막 광고 아래 계산 기준 설명 글(n1 META lens-meta-F10, 첫 원장 항목). 화면 날짜 필드 없음
- '/global': { lastModified: new Date('2026-11-13T00:00:00+09:00') },
  '/mbti-salary': { lastModified: new Date('2026-11-13T00:00:00+09:00') },
  '/lotto': { lastModified: new Date('2026-11-13T00:00:00+09:00') },
  '/fortune-2026': { lastModified: new Date('2026-11-13T00:00:00+09:00') },
@@ -211,7 +213,7 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  '/salary-db': { lastModified: new Date('2026-10-17T00:00:00+09:00') }, // 10/17 2e0a99484(126f5d3fd) 형제 허브 카드 '공시기업 공시 연봉', 10/04 352451886 회사 카드 '인센티브 목표'
  '/salary-db/ranking': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 12/26 시니어 총보상 추정 순위 → 직원 1,000명 이상 공시기업의 평균연봉 100위와 신입 초봉
  '/salary-db/listed': { lastModified: new Date('2026-11-18T00:00:00+09:00') }, // 11/18 소개 문단 '산정한 평균연봉'(COMPANY CL-04, b45dffdf8) — H1·빵부스러기·본문 '공시기업'(2e0a99484), 10/06 83b4634e5 상장 여부 문장, 11/01 fd6521d12 head 메타만이라 날짜 미반영
- '/job': { lastModified: new Date('2026-10-05T00:00:00+09:00') }, // 475512fe4 히어로 리드·메타
+ '/job': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 상단을 정부 조사 461개 직업의 연봉 순위로, 마지막 광고 아래에 분야별 전체 표. 10/05 475512fe4 히어로 리드·메타
  '/industry': { lastModified: new Date('2026-10-05T00:00:00+09:00') }, // 475512fe4 히어로 리드·메타
  '/region': { lastModified: new Date('2026-10-17T00:00:00+09:00') }, // 2e0a99484 히어로 리드, 10/04 352451886 '비교 기준 가정' 통계 라벨·분석 문단
 };
@@ -226,6 +228,8 @@ const SALARY_METHOD_REVIEW_DATE = new Date('2027-01-01T00:00:00+09:00');
 // 같은 A17 엔진 교체로 FAQ 실수령 수치가 바뀐 직업 상세 (jobsData 의 nurse·care-worker FAQ).
 // 다른 직업 상세는 엔진을 쓰지 않아 STATIC_LAST_MODIFIED 그대로.
 const JOB_NET_PAY_FAQ_IDS = new Set(['nurse', 'care-worker']);
+// 정부 조사(워크피디아)로 만든 직업 쪽 112개를 낸 날. 조사 값이나 급여 사실을 다시 실은 날에만 올린다.
+const OCCUPATION_PAGES_DATE = new Date('2026-12-26T00:00:00+09:00');
 // 2026-09-25 A18: 성과급 소득세를 연간 결정세액 차이로 바꾸고 세액공제 30% 기본 가정을 없애
 // 결과·기본값이 바뀐 계산기. ROUTE_OVERRIDES 에 있는 5곳도 같은 날짜로 맞춰 두었다.
 const BONUS_ENGINE_REVIEW_DATE = new Date('2027-01-01T00:00:00+09:00');
@@ -832,6 +836,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
  ...jobsData.map((job) => ({
  url: `${baseUrl}/job/${job.id}`,
  lastModified: JOB_NET_PAY_FAQ_IDS.has(job.id) ? SALARY_METHOD_REVIEW_DATE : STATIC_LAST_MODIFIED,
+ changeFrequency: 'monthly' as ChangeFrequency,
+ priority: 0.8,
+ })),
+ ...occupationPages.map((page) => ({
+ url: `${baseUrl}/job/${page.slug}`,
+ lastModified: OCCUPATION_PAGES_DATE,
  changeFrequency: 'monthly' as ChangeFrequency,
  priority: 0.8,
  })),

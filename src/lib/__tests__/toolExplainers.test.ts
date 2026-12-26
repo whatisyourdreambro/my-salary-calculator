@@ -1,5 +1,5 @@
 // 도구·재미 페이지 맨 아래 설명 글 (2026-11-13 lens-meta-F10, 운영자 질문 2 승인).
-// - 대상은 아래 PAGES 8곳뿐(처음 6곳 + 증여세·퇴직금 계산기, 재미용 /fun 17쪽 제외), 쪽마다 보이는 글자 300~600자.
+// - 대상은 아래 PAGES 8곳뿐(재미용 /fun 17쪽 제외), 쪽마다 보이는 글자 300~600자. /global 은 2026-12-26 에 빠졌다(globalPay 시험).
 // - 렌더 위치는 그 쪽의 마지막 광고 뒤 — 광고 위 높이 불변.
 import { readFileSync } from "node:fs";
 import { createElement } from "react";
@@ -12,11 +12,8 @@ vi.mock("next/navigation", () => ({ usePathname: () => currentPath }));
 import ToolExplainerSection from "@/components/ToolExplainerSection";
 import { TOOL_EXPLAINERS, getToolExplainer } from "@/lib/toolExplainers";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
-import { GlobalTaxEngine } from "@/lib/global/taxEngine";
-import { calculateSalary2026 } from "@/lib/TaxLogic";
 
 const PAGES: Record<string, { file: string; adTags: string[] }> = {
-  "/global": { file: "src/app/global/page.tsx", adTags: ["<PageFooterAds", "<GuideMidAd"] },
   "/mbti-salary": { file: "src/app/mbti-salary/page.tsx", adTags: ["<PageFooterAds", "<GuideMidAd"] },
   "/lotto": { file: "src/app/lotto/page.tsx", adTags: ["<PageFooterAds", "<CalcResultAd"] },
   "/fortune-2026": { file: "src/app/fortune-2026/page.tsx", adTags: ["<PageFooterAds", "<GuideMidAd"] },
@@ -33,7 +30,7 @@ const PAGES: Record<string, { file: string; adTags: string[] }> = {
 const visibleText = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
 
 describe("lens-meta-F10 도구 설명 글", () => {
-  it("대상은 9곳뿐이다(11/13 6곳 + 11/15 증여세 계산기 + 11/18 퇴직금 세금 계산기 + 12/25 영업일 계산기)", () => {
+  it("대상은 8곳뿐이다(11/13 6곳 + 11/15 증여세 계산기 + 11/18 퇴직금 세금 계산기 + 12/25 영업일 계산기 - 12/26 나라별 평균 연봉)", () => {
     expect(Object.keys(TOOL_EXPLAINERS).sort()).toEqual(Object.keys(PAGES).sort());
   });
 
@@ -135,23 +132,7 @@ describe("lens-meta-F10 도구 설명 글", () => {
       .replace("2027년 소득부터는 사업장 지역에 따라 5~10년", "");
     expect(code, "연도 고정 사실을 새로 쓰려면 이 단언과 verify:tax switch_scan 을 함께 본다").not.toMatch(/20\d\d ?년/);
     const year = `${CURRENT_RATES_YEAR}년`;
-    expect(getToolExplainer("/global")!.paragraphs[0]).toContain(`한국은 ${year} 기준으로`);
     expect(getToolExplainer("/mbti-salary")!.paragraphs[1]).toContain(`${year} 기준 세후 월급`);
     expect(getToolExplainer("/company/simulator")!.paragraphs[0]).toContain(`연봉 계산기와 같은 ${year} 세법(`);
-  });
-
-  // /global 의 한국 계산은 연말정산식 연간 추정(estimateAnnualIncomeTax2026)이고, 연봉 계산기는 월별 간이세액표와
-  // 비과세 식대 20만원을 쓴다. 두 금액이 다르므로 설명 글은 '연봉 계산기와 같다'고 쓰지 않는다.
-  // 엔진을 연봉 계산기로 맞추면 첫 단언이 실패한다 — 그때 문장도 함께 고친다.
-  it("/global 한국 설명은 엔진 그대로다 — 연간 추정이라 연봉 계산기 금액과 다르다고 적는다", () => {
-    for (const gross of [30_000_000, 60_000_000]) {
-      const engine = Math.round(GlobalTaxEngine.calculate(gross, "KR").net);
-      const calculator = calculateSalary2026(gross, 200_000, 1, 0).netPay * 12;
-      expect(Math.abs(engine - calculator), `연봉 ${gross}`).toBeGreaterThan(100_000);
-    }
-    const text = getToolExplainer("/global")!.paragraphs[0];
-    expect(text).toContain("연간 소득세를 추정");
-    expect(text).toContain("연봉 계산기 결과와는 조금 다를 수 있습니다");
-    expect(text).not.toContain("연봉 계산기와 같은");
   });
 });

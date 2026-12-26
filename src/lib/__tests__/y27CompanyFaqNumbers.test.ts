@@ -110,12 +110,8 @@ describe("지역·업계 자료의 회사 이름", () => {
   });
 
   it("지역 답에 적은 자체 추정 숫자는 자료와 같다", () => {
-    const provinces = regionsData.filter((r) => r.id !== "pangyo" && r.id !== "yeouido");
-    expect(provinces).toHaveLength(17);
-    const mean = provinces.reduce((sum, r) => sum + r.salary.overall, 0) / provinces.length;
-    expect(Math.round(mean / 100) * 100).toBe(3700);
-    expect(Math.round((4800 / mean - 1) * 10)).toBe(3);
-    expect(getRegionById("seoul")!.salary.overall).toBe(4800);
+    // 시·도 17곳의 평균은 국세청 통계(y27OfficialWage2025.test.ts)라 자료에 추정 평균을 두지 않는다 — 판교·여의도에만 있다
+    expect(regionsData.filter((r) => r.salary.overall !== undefined).map((r) => r.id)).toEqual(["pangyo", "yeouido"]);
     const { entry } = companyRepository.getById("sk-hynix")!.salary;
     expect(label(entry.base + entry.incentive.avgAmount!)).toBe("1억원");
     expect(label(entry.base)).toBe("5,400만원");

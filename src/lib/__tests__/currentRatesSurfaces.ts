@@ -83,6 +83,12 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
     expected: (y) => [`증권사 연봉 순위 ${y}</h1>`, `${y}년 요율로 셈한 세후 월급입니다.`],
   },
   {
+    // 2026-12-26 — 직업별 연봉 순위. 문이 열려야 생기는 직업 쪽 112개의 요율은 y27OccupationsRates2027.test.ts 가 본다
+    id: "/job 직업별 연봉 순위 제목의 해",
+    load: async () => render((await import("@/app/job/page")).default),
+    expected: (y) => [`직업별 연봉 순위 ${y}</h1>`],
+  },
+  {
     id: "/widget/bonus",
     load: async () => (await (await import("@/app/widget/bonus/route")).GET()).text(),
     expected: (y) => [
@@ -145,6 +151,33 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
     expected: (y) => [`<span class="text-electric">${y}</span></h1>`, `${y} 세법 기준 5초 계산`, `열두 달로 나눠 ${y}년 요율로 셈했습니다.`],
   },
   {
+    // 2026-12-26 초봉 통계 쪽 — 금액의 해는 글과 표에 따로 적혀 있고, 제목의 해와 세후 월급만 포인터를 따른다
+    id: "/new-employee-2026 제목·h1·세후 월급의 요율",
+    load: async () => {
+      const page = await import("@/app/new-employee-2026/page");
+      return `${JSON.stringify(page.metadata.title)}${render(page.default)}`;
+    },
+    expected: (y) => [`중소기업·중견기업·대기업 초봉 ${y} — 대졸·초대졸·고졸`, `신입 초봉 평균 <span class="text-electric">${y}</span></h1>`, `세후 월급은 ${y}년 요율, 본인 1명, 비과세 식대 월 20만원으로 셈한 머니샐러리의 계산입니다.`],
+  },
+  {
+    id: "연봉 통계 가이드 세 편의 세후 월급(본문과 광고 아래 보강)",
+    load: async () => {
+      const [{ koGuides }, { guideSupplements }] = await Promise.all([import("@/lib/guidesContent"), import("@/lib/guides/supplements")]);
+      return ["big-corp-vs-mid-2026", "career-change-mid-level", "industry-best-jobs-2026"]
+        .map((slug) => `[${slug}]${koGuides.find((g) => g.slug === slug)!.content}[${slug} 보강]${guideSupplements[slug]}`)
+        .join("");
+    },
+    expected: (y) => [
+      `표의 세후는 모두 월급이고, ${y}년 요율, 본인 1명, 비과세 식대 월 20만원으로 셈했습니다.`,
+      `세후 월급은 ${y}년 요율, 본인 1명, 비과세 식대 월 20만원으로 셈한 머니샐러리의 계산입니다.`,
+    ],
+  },
+  {
+    id: "/career-stages-2026 세후 월급 조건(표 아래·질문답변)",
+    load: async () => render((await import("@/app/career-stages-2026/page")).default),
+    expected: (y) => [`세후 월급은 연봉이 그 금액일 때의 실수령액입니다(비과세 식대 월 20만원 포함, 부양가족 본인 1명, ${y}년 요율).`],
+  },
+  {
     id: "/tools/finance/bonus 배지",
     load: async () => render((await import("@/app/tools/finance/bonus/page")).default),
     expected: (y) => [` ${y} 기준 · 성과급 연간 간이 추정`],
@@ -158,6 +191,15 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
       y === 2026
         ? ["국민연금 (4.75% · 기준소득월액 상한 적용)", "장기요양 (건강보험의 13.14%)"]
         : ["국민연금 (5.0% · 기준소득월액 상한 적용)", "장기요양 (건강보험의 13.9%)"],
+  },
+  {
+    // 2026-12-26 제목의 해만 요율 연도를 따른다 — 금액의 해는 자료(officialEntryPay)에서 나온다
+    id: "/new-employee-salary-2026 제목·h1",
+    load: async () => {
+      const page = await import("@/app/new-employee-salary-2026/page");
+      return `${(page.metadata.title as { absolute: string }).absolute} ${render(page.default)}`;
+    },
+    expected: (y) => [`대기업 신입 초봉 순위 ${y} — 회사가 직접 밝힌 `, `신입 초봉 순위 <span class="text-electric">${y}</span></h1>`],
   },
   {
     id: "/pro/career-planner FAQ",

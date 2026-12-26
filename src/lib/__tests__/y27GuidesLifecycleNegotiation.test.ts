@@ -63,8 +63,9 @@ describe("y27 가이드 12 — 이직·협상 숫자", () => {
 
   it("출처 없는 '평균'으로 쓰지 않는다", () => {
     expect(body("job-change-salary-jump-2026")).not.toContain("평균 인상률");
-    // 근거 없는 직급별 범위 대신 사업보고서 평균과 근속
-    expect(body("career-change-mid-level")).toContain("직급별 연봉은 공시되지 않습니다");
+    // 근거 없는 직급별 범위 대신 정부의 2024년 직급별 추정 — 추정이라는 말과 직급 이름이 우리 풀이라는 것을 밝힌다(2026-12-26 새로 씀)
+    expect(body("career-change-mid-level")).toContain("부장급 9,255만원</strong>으로 추정됩니다(고용노동부, 2024년)");
+    expect(body("career-change-mid-level")).toContain("직급 이름은 저희가 붙였습니다");
     expect(body("career-change-mid-level")).not.toMatch(/추정 연봉|영끌|\+25~35%/);
   });
 });
