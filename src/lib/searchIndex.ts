@@ -316,6 +316,7 @@ const payTopicEntries: SearchEntry[] = [
 ];
 
 // 계급·급수별 월급 (2026-12-26) — "대위 월급"·"순경 실수령액"·"8급 공무원 월급"이 그 계급의 쪽으로 간다
+// '중위 연봉' 은 계급이 아니라 한가운데 값을 찾는 말이라, 계급 이름으로 먼저 잡히지 않게 이름표를 뺀다('중위 월급' 은 제목으로 찾는다)
 const rankPayEntries: SearchEntry[] = RANK_NAV.map((rank) => ({
  title: `${rank.name} 월급`,
  href: rankPath(rank),
@@ -323,7 +324,7 @@ const rankPayEntries: SearchEntry[] = RANK_NAV.map((rank) => ({
  description: "세후 실수령액·수당·승진 기간",
  priority: 1,
  ...(rank.aliases ? { keywords: rank.aliases.join("|") } : {}),
- name: rank.name,
+ ...(rank.name === "중위" ? {} : { name: rank.name }),
 }));
 
 export const searchIndex: SearchEntry[] = [
