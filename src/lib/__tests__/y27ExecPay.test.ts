@@ -61,7 +61,7 @@ describe("공시된 임원 보수", () => {
     expect(plain(CompanySalaryTable, other)).toMatch(/에서 임원 추정 [\d,]+원까지 약 [\d.]+배 상승/);
     for (const id of ["samsung-electronics", other]) {
       const text = plain(CompanyNarrative, id);
-      expect(text, id).toMatch(/원, 임원(급)?은 [\d억,만 ]+원 수준/);
+      expect(text, id).toMatch(/원, (임원은 [\d억,만 ]+원입니다|임원급은 [\d억,만 ]+원 수준에)/);
       expect(text.replace(/<[^>]+>/g, " "), id).not.toMatch(/[가-힣)][,.][가-힣]/);
     }
   });
