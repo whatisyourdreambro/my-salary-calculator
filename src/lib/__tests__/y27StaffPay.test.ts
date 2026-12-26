@@ -12,9 +12,9 @@ import { buildStaff, tenureYears } from "../../../scripts/gen-dart-staff";
 const disclosed = new Map(dartDisclosed.filter((d) => d.fiscalYear === DART_STAFF_FISCAL_YEAR).map((d) => [d.corpCode, d]));
 
 describe("상장사 공시 연봉 쪽 주소", () => {
-  it("고정한 219곳과 더한 523곳이 모두 열리고, 회사 상세 쪽이 있는 법인과 겹치지 않는다", () => {
+  it("고정한 219곳과 더한 522곳이 모두 열리고, 회사 상세 쪽이 있는 법인과 겹치지 않는다", () => {
     expect(LISTED_STOCK_CODES).toHaveLength(219);
-    expect(LISTED_MORE_CODES).toHaveLength(523);
+    expect(LISTED_MORE_CODES).toHaveLength(522);
     expect(listedCohort.map((c) => c.stockCode).sort()).toEqual([...LISTED_STOCK_CODES, ...LISTED_MORE_CODES].sort());
     const detailed = new Set(Object.values(corpCodeMap).map((e) => e.corpCode));
     expect(listedCohort.filter((c) => detailed.has(c.corpCode)).map((c) => c.nameKo)).toEqual([]);
