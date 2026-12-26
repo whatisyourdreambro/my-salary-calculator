@@ -5,7 +5,8 @@
 //   https://www.sidae.com/article/2026120222091230857). 행별 금액은 의결 결과 원문을 확인하지 못해 '정부안' 배지를 두고,
 //   안내 문장에서 예산안 원문 기준임을 밝힌다. 호봉별 봉급은 보수규정 개정 공포로 확정된다.
 // 규칙: FAQ 항목·JSON-LD·title 변경 없음(FAQ 는 Coupang 위라 추가 금지), 2027 호봉표·예상표 없음(2026-09-25 결정),
-//   수치는 src/lib/militaryBudget2027.ts(기획예산처·국방부 원문)와 civilServantPay.ts(별표 13)에서만 가져온다.
+//   수치는 src/lib/militaryBudget2027.ts(기획예산처·국방부 원문)에서만 가져온다.
+// '월 300만원'이 수당을 포함한 금액이라는 설명은 바로 위 글(OfficerPaySections #raise)이 맡는다(2026-12-26).
 // id="budget-2027" 은 향후 앵커 링크용(외부·내부 링크가 걸릴 수 있으니 바꾸지 말 것).
 
 import { Landmark, AlertTriangle } from "lucide-react";
@@ -15,16 +16,9 @@ import {
   MILITARY_BUDGET_2027_MND_SOURCE,
   MILITARY_BUDGET_2027_STATUS_LINE,
   ENLISTED_PAY_2027_LINE,
-  SERGEANT_STARTING_PAY_2026,
-  militaryBudget2027Row,
 } from "@/lib/militaryBudget2027";
 
-const fmt = (n: number) => n.toLocaleString("ko-KR");
-
 export default function Budget2027Section() {
-  const raise = militaryBudget2027Row("raise");
-  const target = militaryBudget2027Row("target");
-
   return (
     <section
       id="budget-2027"
@@ -62,18 +56,6 @@ export default function Budget2027Section() {
       </ul>
 
       <div className="mt-5 space-y-3 text-sm text-muted-blue leading-relaxed">
-        <p>
-          <strong className="text-navy">&lsquo;{target.value}&rsquo;은 수당을 포함한 목표</strong>
-          입니다. 기획예산처 자료는 이를 초급 간부 &lsquo;총보수&rsquo; 인상으로, 국방부 발표는
-          &lsquo;하사 1호봉 기준 보수&rsquo; 인상으로 적었습니다. 참고로 2026년 하사 1호봉 월
-          봉급(기본급)은{" "}
-          <strong className="text-navy tabular-nums">{fmt(SERGEANT_STARTING_PAY_2026)}원</strong>
-          (공무원보수규정 별표 13)입니다. 목표 금액은 이 봉급에 각종 수당을 더한 총보수 기준이라
-          봉급표 금액과 그대로 비교하면 안 됩니다.
-        </p>
-        <p>
-          처우개선율({raise.value})은 국방부 발표 기준 중·소위 및 중·하사 기본급에 반영됩니다.
-        </p>
         <p className="font-bold text-navy">{ENLISTED_PAY_2027_LINE}</p>
       </div>
 

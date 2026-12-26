@@ -3,11 +3,13 @@
 // 데이터: src/lib/civilServantPay.ts (공무원보수규정 별표 13 원문, 3중 교차검증).
 // 광고: civil-servant-pay-2026 표준 배치 복제 (운영자 승인 2026-08-30).
 //
-// ★ 갱신 체크포인트: 매년 12월 말 국무회의 의결 시 병·간부 봉급 갱신 (civilServantPay
-//   기존 슬롯에 편입). 장병내일준비적금 매칭 구조는 예산사업이라 연중 1회 추가 확인.
+// ★ 2027 전환: 별표 13 이 공포된 날 `python scripts/law_pay_tables.py 2027` 이 militaryPayFull.ts 에 2027 칸을 만들면 title·description·
+//   배지·H1·첫 문장·병 네 칸·간부 두 칸·FAQ·공유 문구와 마지막 광고 아래 글(OfficerPaySections)이 모두 2027년 금액으로 바뀐다
+//   (militaryNetPay.ts MILITARY_YEAR). 광고 위의 글은 어느 폭에서도 줄이 늘지 않게 지금 글보다 짧게 적었다.
+//   손으로 볼 것: 장병내일준비적금 매칭 한도 55만원이 2027년에도 같은지(국방부 자료), 병 봉급 네 값을 원문과 눈으로 대조.
 // ★ 2027 초급간부 처우 섹션(Budget2027Section, #budget-2027 · 데이터 src/lib/militaryBudget2027.ts, RL-13 2026-11-15):
-//   본문 컬럼 맨 끝(역링크 뒤, 마지막 광고 아래). 예산은 2026-12-02 국회 통과. 보수규정 개정 공포 뒤
-//   각 행 status '정부안'→'확정'·출처 재대조, 병 봉급 2027 확정 시 '보수규정 개정 전' 줄 교체.
+//   본문 컬럼 맨 끝(역링크 뒤, 마지막 광고 아래). 예산은 2026-12-02 국회 통과. 상태 줄과 병 봉급 줄은 2027 별표 13 이 들어오면
+//   저절로 확정 문장이 된다. 각 행 status '정부안'→'확정'은 의결 결과 원문을 대조한 뒤 손으로 바꾼다.
 
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
@@ -21,27 +23,48 @@ import RelatedCalculators from "@/components/RelatedCalculators";
 import { InArticleAd, HomeTopAd, GuideMidAd, SidebarAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import ShareButtons from "@/components/ShareButtons";
-import {
-  MILITARY_PAY_2026,
-  MILITARY_OFFICER_STARTING_2026,
-  MILITARY_SAVINGS_2026,
-} from "@/lib/civilServantPay";
+import { MILITARY_SAVINGS_2026 } from "@/lib/civilServantPay";
+import { MILITARY_PAY_FULL } from "@/lib/militaryPayFull";
+import { ENLISTED_PAY, MILITARY_2027_CONFIRMED, MILITARY_YEAR, militaryPayOf, officerPay } from "@/lib/militaryNetPay";
+import { RULES_IN_FORCE_2027, man } from "@/lib/publicPay2027";
 import CitationCopyButton from "@/components/CitationCopyButton";
 import MilitaryPayFullTable from "@/components/MilitaryPayFullTable";
 import SavingsCalc from "./SavingsCalc";
 import Budget2027Section from "./Budget2027Section";
+import OfficerPaySections from "./OfficerPaySections";
 
 const fmt = (n: number) => n.toLocaleString("ko-KR");
+/** 만원 표기 — 1,500,000 → 150, 1,558,500 → 155.85 */
+const manwon = (n: number) => Number((n / 10000).toFixed(2)).toLocaleString("ko-KR");
+
+// 별표 13 의 금액 — 2027년 표가 들어오면 2027년
+const { amended } = MILITARY_PAY_FULL[MILITARY_YEAR]!;
+const [AMENDED_YEAR, AMENDED_MONTH, AMENDED_DAY] = amended.split("-").map(Number);
+const SERGEANT = militaryPayOf("하사", 1, MILITARY_YEAR);
+const SECOND_LIEUTENANT = militaryPayOf("소위", 1, MILITARY_YEAR);
+/** 병장 봉급에 적금 매칭 한도를 더한 월 금액 — 2026년 205만원 */
+const WITH_SAVINGS = ENLISTED_PAY.병장 + MILITARY_SAVINGS_2026.monthlyCap;
+const before2026 = MILITARY_PAY_FULL[2026]!.extra;
+/** 2027년 병 봉급이 2026년과 같은가 */
+const SAME_AS_2026 = MILITARY_2027_CONFIRMED && (["이등병", "일등병", "상등병", "병장"] as const).every((name) => MILITARY_PAY_FULL[2027]!.extra[name] === before2026[name]);
+const netPayOf = (rank: "하사" | "소위") =>
+  man(officerPay({ rank, hobong: 1, years: 0, hours: 10 }, { year: MILITARY_YEAR, rules: MILITARY_2027_CONFIRMED ? RULES_IN_FORCE_2027 : undefined }).net);
+
+const PAGE_TITLE = MILITARY_2027_CONFIRMED ? "2027 군인 월급표 — 병장부터 대령까지, 간부 세후" : "2027 군인 월급(확정 전) — 병장·하사 봉급과 월급날";
+const PAGE_DESCRIPTION = MILITARY_2027_CONFIRMED
+  ? `2027년 군인 봉급표가 확정됐습니다. 병장 월 ${fmt(ENLISTED_PAY.병장)}원, 하사 1호봉 ${fmt(SERGEANT)}원. 이병부터 대령까지 모든 호봉과 간부 세후, 1월 8일 월급날과 정근수당을 한 페이지에 담았습니다.`
+  : "2027년 병장·하사·소위 월급은 공무원보수규정 별표 13이 공포되면 확정됩니다. 그때까지 볼 2026년 전체 봉급표와 간부 세후, 1월 8일 월급날과 정근수당, 초급간부 5.9% 인상 읽는 법을 정리했습니다.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "2026 군인 월급 — 병장 150만원·장병내일준비적금 매칭까지 총정리",
-  description:
-    "2026년 병사 월급표(이병 75만·일병 90만·상병 120만·병장 150만원)와 장병내일준비적금 정부 매칭(납입 100%, 월 한도 55만원) 구조, 하사·소위 초임 봉급까지. 전역 시 예상 수령액 계산기 포함 — 공무원보수규정 별표 13 원문 수치.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   path: "/military-pay-2026",
   ogType: "article",
   publishedTime: "2026-08-30",
   modifiedTime: "2026-12-25",
   keywords: [
+    "2027 군인 월급",
+    "군인 월급날",
     "군인 월급 2026",
     "병장 월급",
     "이병 월급",
@@ -54,7 +77,12 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const FAQ_ITEMS = [
-  {
+  MILITARY_2027_CONFIRMED
+    ? {
+        question: "2027년 병장 월급은 얼마인가요?",
+        answer: `2027년 병장 월 봉급은 ${fmt(ENLISTED_PAY.병장)}원입니다(이병 ${manwon(ENLISTED_PAY.이병)}만·일병 ${manwon(ENLISTED_PAY.일병)}만·상병 ${manwon(ENLISTED_PAY.상병)}만원${SAME_AS_2026 ? ", 2026년과 같음" : ""}). 여기에 장병내일준비적금에 월 최대 55만원을 납입하면 정부가 납입 원금의 100%를 매칭해 전역할 때 한꺼번에 주므로, 둘을 더하면 월 ${manwon(WITH_SAVINGS)}만원 구조입니다. 매칭 지원금은 월급으로 받는 것이 아니라 전역할 때 받습니다.`,
+      }
+    : {
     question: "2026년 병장 월급은 얼마인가요?",
     answer:
       "2026년 병장 월 봉급은 1,500,000원입니다(이병 75만·일병 90만·상병 120만원, 2025년과 동일). 여기에 장병내일준비적금에 월 최대 55만원을 납입하면 정부가 납입 원금의 100%를 매칭해 전역 시 일괄 지급하므로, 보도에서 말하는 '병장 205만원'은 봉급 150만원 + 적금 매칭 최대 55만원을 합한 개념입니다. 매칭 지원금은 월급으로 받는 것이 아니라 전역할 때 받습니다.",
@@ -66,8 +94,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "하사·소위 첫 월급은 얼마인가요?",
-    answer:
-      "2026년 하사 1호봉 월 봉급은 2,133,000원, 소위 1호봉은 2,150,400원입니다(공무원보수규정 별표 13). 봉급 외에 정액급식비·직급보조비 등 공통 수당과 군인 특수근무 수당이 더해지므로 실제 보수는 이보다 높습니다. 하사 1호봉은 저연차 추가 인상(6.6%)이 적용된 금액으로 순경 1호봉과 같습니다.",
+    answer: `${MILITARY_YEAR}년 봉급은 하사 1호봉 ${fmt(SERGEANT)}원, 소위 1호봉 ${fmt(SECOND_LIEUTENANT)}원입니다. 직급보조비, 정액급식비, 시간외근무 10시간을 더하고 기여금과 보험료, 세금을 빼면 평달에 하사 약 ${netPayOf("하사")}만원, 소위 약 ${netPayOf("소위")}만원이 들어옵니다. 관사에 살지 않으면 주택수당 16만원이 더 나옵니다.${MILITARY_2027_CONFIRMED ? "" : " 2027년 금액은 공무원보수규정 별표 13이 공포되면 확정됩니다."}`,
   },
   {
     question: "병사 월급에서 세금이나 4대보험을 떼나요?",
@@ -75,9 +102,12 @@ const FAQ_ITEMS = [
       "의무복무 병사의 봉급은 소득세 비과세이고 4대보험료 공제도 없어 표의 금액을 그대로 받습니다. 다만 장병내일준비적금 납입액 등 본인이 신청한 항목은 급여에서 빠져나갈 수 있습니다. 간부(하사·소위 이상)는 일반 공무원처럼 소득세·기여금 공제가 적용됩니다.",
   },
   {
-    question: "병사 월급은 언제 오르나요?",
-    answer:
-      "병 봉급은 국방예산과 공무원보수규정 개정(매년 12월 말 국무회의 의결)으로 정해집니다. 2026년 병 봉급은 2025년과 동일하게 유지됐고, 정부는 '봉급+자산형성(적금 매칭)'을 합쳐 병장 기준 월 205만원 수준을 유지하는 구조입니다. 2027년 예산은 2026년 12월 2일 국회를 통과했고, 계급별 2027년 병 봉급은 개정된 공무원보수규정이 공포되면 확정됩니다.",
+    question: "병사 월급은 언제 나오나요?",
+    answer: `매달 10일입니다. 토요일이나 공휴일이면 그 전날 나오므로 2027년 1월 월급은 1월 8일(금)에, 2월 월급은 2월 10일(수)에 들어옵니다. ${
+      MILITARY_2027_CONFIRMED
+        ? `2027년 봉급은 이병 ${fmt(ENLISTED_PAY.이병)}원, 일병 ${fmt(ENLISTED_PAY.일병)}원, 상병 ${fmt(ENLISTED_PAY.상병)}원, 병장 ${fmt(ENLISTED_PAY.병장)}원입니다.`
+        : "계급별 금액은 공무원보수규정 별표 13으로 정해지며, 2027년 금액은 이 규정이 공포되면 확정됩니다. 2026년 병 봉급은 2025년과 같았습니다."
+    }`,
   },
 ];
 
@@ -92,21 +122,19 @@ export default function MilitaryPay2026Page() {
           ]),
           faqLd(FAQ_ITEMS),
           articleLd({
-            title: "2026 군인 월급 — 병사 봉급표·장병내일준비적금·간부 초임 총정리",
-            description:
-              "병사 월급표(이병~병장)와 장병내일준비적금 정부 매칭 구조, 하사·소위 초임 봉급, 전역 시 수령액 계산기",
+            title: PAGE_TITLE,
+            description: PAGE_DESCRIPTION,
             slug: "military-pay-2026",
             url: "/military-pay-2026",
             publishedDate: "2026-08-30",
             modifiedDate: "2026-12-25",
           }),
           datasetLd({
-            name: "2026년 군인 봉급표 데이터 (병·초임 간부)",
-            description:
-              "공무원보수규정 별표 13 기준 2026년 병(이병~병장) 봉급과 하사·소위 1호봉 봉급 데이터셋.",
+            name: `${MILITARY_YEAR}년 군인 봉급표 데이터 (병·간부 전 호봉)`,
+            description: `공무원보수규정 별표 13 기준 ${MILITARY_YEAR}년 병(이병~병장) 봉급과 하사~소장 계급별 전 호봉 봉급 데이터셋.`,
             url: "/military-pay-2026",
             datePublished: "2026-08-30",
-            dateModified: "2026-08-30",
+            dateModified: MILITARY_2027_CONFIRMED ? amended : "2026-12-26",
             keywords: ["군인 월급", "병장 월급", "군인 봉급표", "하사 월급"],
             // 사이트 인용 정책 URL — 페이지 인용 복사 상자('출처 표기 시 자유 인용')와 같은 정책 (G3, 2026-11-01)
             license: CITATION_POLICY_URL,
@@ -120,26 +148,27 @@ export default function MilitaryPay2026Page() {
         <div className="text-center mb-10">
           <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
             <Calendar className="w-4 h-4" />
-            공무원보수규정 별표 13 · 2026-01-01 시행
+            {/* 날짜를 점으로 적어 2026년 글('2026-01-01 시행')보다 좁다 — 좁은 화면에서 줄이 늘지 않게 */}
+            {MILITARY_2027_CONFIRMED
+              ? `공무원보수규정 별표 13 · ${AMENDED_YEAR}.${AMENDED_MONTH}.${AMENDED_DAY} 공포`
+              : "공무원보수규정 별표 13 · 2026-01-01 시행"}
           </p>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
-            2026 군인 월급 <span className="text-electric">병사·간부 봉급표</span>
+            {MILITARY_YEAR} 군인 월급 <span className="text-electric">병사·간부 봉급표</span>
           </h1>
           <PublishedMeta publishedDate="2026-08-30" updatedDate="2026-12-25" className="mb-2" />
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
-            병장 월 봉급 150만원에 장병내일준비적금 매칭(월 최대 55만원, 전역 시 일괄)을 더하면
-            월 205만원 구조입니다. 병사 봉급표부터 적금 만기 계산, 하사·소위 초임까지 한 페이지에
-            정리했습니다.
+            {`병장 월 봉급 ${manwon(ENLISTED_PAY.병장)}만원에 장병내일준비적금 매칭(월 최대 55만원, 전역 시 일괄)을 더하면 월 ${manwon(WITH_SAVINGS)}만원 구조입니다. 병사 봉급표와 간부 세후 월급, 1월 월급날을 한 페이지에 정리했습니다.`}
           </p>
           <p className="mt-6 inline-block text-xs text-canvas-700 px-4 py-2 bg-canvas-100 rounded-xl border border-canvas-200">
             📚 공식 출처:{" "}
             <a
-              href="https://www.mpm.go.kr/mpm/info/resultPay/bizSalary/2026/"
+              href={MILITARY_2027_CONFIRMED ? "https://www.law.go.kr/법령별표서식/(공무원보수규정,별표13)" : "https://www.mpm.go.kr/mpm/info/resultPay/bizSalary/2026/"}
               target="_blank"
               rel="noopener noreferrer"
               className="text-electric font-bold hover:underline"
             >
-              인사혁신처 2026년 공무원 봉급표
+              {MILITARY_2027_CONFIRMED ? "보수규정 별표 13" : "인사혁신처 2026년 공무원 봉급표"}
             </a>{" "}
             · 국방부 장병내일준비적금 안내 (기준일 2026-08-30)
           </p>
@@ -154,23 +183,25 @@ export default function MilitaryPay2026Page() {
             <section className="mt-10 mb-12 p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
               <h2 className="text-xl font-black text-navy mb-2 flex items-center gap-2">
                 <Shield className="w-5 h-5 text-electric" />
-                2026 병사 월급표 (이병~병장)
+                {MILITARY_YEAR} 병사 월급표 (이병~병장)
               </h2>
               <p className="text-xs text-faint-blue mb-5">
-                단위: 원(월 봉급액) · 출처: 공무원보수규정 별표 13 — 2025년과 동일(동결)
+                단위: 원(월 봉급액) · 출처: 공무원보수규정 별표 13
+                {MILITARY_2027_CONFIRMED ? (SAME_AS_2026 ? " — 2026년과 같음" : "") : " — 2025년과 동일(동결)"}
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {MILITARY_PAY_2026.map((row) => (
-                  <div key={row.rank} className="p-4 bg-canvas rounded-2xl text-center">
-                    <p className="text-sm font-bold text-faint-blue mb-1">{row.rank}</p>
-                    <p className="text-lg font-black text-navy tabular-nums">{fmt(row.pay)}원</p>
+                {Object.entries(ENLISTED_PAY).map(([rank, pay]) => (
+                  <div key={rank} className="px-2 py-4 sm:px-4 bg-canvas rounded-2xl text-center">
+                    <p className="text-sm font-bold text-faint-blue mb-1">{rank}</p>
+                    <p className="text-lg font-black text-navy tabular-nums whitespace-nowrap">{fmt(pay)}원</p>
                   </div>
                 ))}
               </div>
               <p className="text-xs text-faint-blue mt-4">
                 ※ 병 봉급은 소득세 비과세·4대보험 공제 없음 — 표의 금액을 그대로 수령합니다.
-                &ldquo;병장 205만원&rdquo; 보도는 봉급 150만원 + 장병내일준비적금 매칭 최대
-                55만원(전역 시 일괄 수령)을 합한 구조입니다.
+                {MILITARY_2027_CONFIRMED && !SAME_AS_2026
+                  ? ` 병장은 장병내일준비적금 매칭 최대 55만원(전역 시 일괄 수령)을 합하면 월 ${manwon(WITH_SAVINGS)}만원 구조입니다.`
+                  : " “병장 205만원” 보도는 봉급 150만원 + 장병내일준비적금 매칭 최대 55만원(전역 시 일괄 수령)을 합한 구조입니다."}
               </p>
             </section>
 
@@ -190,13 +221,13 @@ export default function MilitaryPay2026Page() {
 
             {/* 간부 초임 */}
             <section className="mb-12 p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
-              <h2 className="text-xl font-black text-navy mb-2">부사관·장교 첫 월급 (2026)</h2>
+              <h2 className="text-xl font-black text-navy mb-2">부사관·장교 첫 월급 ({MILITARY_YEAR})</h2>
               <p className="text-xs text-faint-blue mb-5">단위: 원(월 봉급액) · 별표 13</p>
               <div className="grid grid-cols-2 gap-3">
-                {MILITARY_OFFICER_STARTING_2026.map((row) => (
-                  <div key={row.rank} className="p-4 bg-canvas rounded-2xl text-center">
-                    <p className="text-sm font-bold text-faint-blue mb-1">{row.rank}</p>
-                    <p className="text-lg font-black text-navy tabular-nums">{fmt(row.pay)}원</p>
+                {([["하사 1호봉", SERGEANT], ["소위 1호봉", SECOND_LIEUTENANT]] as const).map(([rank, pay]) => (
+                  <div key={rank} className="px-2 py-4 sm:px-4 bg-canvas rounded-2xl text-center">
+                    <p className="text-sm font-bold text-faint-blue mb-1">{rank}</p>
+                    <p className="text-lg font-black text-navy tabular-nums whitespace-nowrap">{fmt(pay)}원</p>
                   </div>
                 ))}
               </div>
@@ -218,9 +249,11 @@ export default function MilitaryPay2026Page() {
                 병사 월급, 어떻게 확인하고 어떻게 굴리나
               </h2>
               <p className="text-sm leading-7 text-muted-blue">
-                병 봉급은 공무원보수규정 별표 13으로 정해지는 법정 금액입니다. 2026년 병 봉급은
-                동결됐지만, 장병내일준비적금 매칭(월 한도 55만원의 100%)을 합치면 병장 기준 월
-                205만원 구조가 유지됩니다. 적금은 은행별 한도가 월 30만원이라{" "}
+                병 봉급은 공무원보수규정 별표 13으로 정해지는 법정 금액입니다.{" "}
+                {MILITARY_2027_CONFIRMED
+                  ? `2027년 병장 봉급에 장병내일준비적금 매칭(월 한도 55만원의 100%)을 합치면 월 ${manwon(WITH_SAVINGS)}만원 구조입니다.`
+                  : "2026년 병 봉급은 동결됐지만, 장병내일준비적금 매칭(월 한도 55만원의 100%)을 합치면 병장 기준 월 205만원 구조가 유지됩니다."}{" "}
+                적금은 은행별 한도가 월 30만원이라{" "}
                 <strong>2개 은행에 나눠 가입해야 55만원을 채울 수 있고</strong>, 이자소득
                 비과세는 2029-12-31 가입분까지입니다.
               </p>
@@ -303,7 +336,7 @@ export default function MilitaryPay2026Page() {
             {/* 인용 복사 — R2 B4 (운영자 승인 2026-08-31): 데이터 변수 기반 빌드타임 생성 */}
             <div className="mt-8">
               <CitationCopyButton
-                quote={`2026년 병장 월 봉급은 ${MILITARY_PAY_2026[MILITARY_PAY_2026.length - 1].pay.toLocaleString("ko-KR")}원이며, 장병내일준비적금 정부 매칭(월 최대 ${MILITARY_SAVINGS_2026.monthlyCap.toLocaleString("ko-KR")}원, 전역 시 일괄 수령)을 더하면 월 ${(MILITARY_PAY_2026[MILITARY_PAY_2026.length - 1].pay + MILITARY_SAVINGS_2026.monthlyCap).toLocaleString("ko-KR")}원 구조다 — 공무원보수규정 별표 13 기준.`}
+                quote={`${MILITARY_YEAR}년 병장 월 봉급은 ${fmt(ENLISTED_PAY.병장)}원이며, 장병내일준비적금 정부 매칭(월 최대 ${fmt(MILITARY_SAVINGS_2026.monthlyCap)}원, 전역 시 일괄 수령)을 더하면 월 ${fmt(WITH_SAVINGS)}원 구조다 — 공무원보수규정 별표 13 기준.`}
                 path="/military-pay-2026"
                 quoteId="military-sergeant-pay"
                 sourceLabel="군인 월급 봉급표"
@@ -312,7 +345,7 @@ export default function MilitaryPay2026Page() {
 
             <div className="mt-8">
               <ShareButtons
-                title="2026 군인 월급 — 병장 150만원·적금 매칭 총정리"
+                title={`${MILITARY_YEAR} 군인 월급 — 병장 ${manwon(ENLISTED_PAY.병장)}만원·적금 매칭 총정리`}
                 description="병사 봉급표와 장병내일준비적금 전역 시 수령액 계산까지"
               />
             </div>
@@ -326,6 +359,9 @@ export default function MilitaryPay2026Page() {
             </p>
 
             <MilitaryPayFullTable />
+
+            {/* 간부 세후·월급날·인상률·수당 개정 (2026-12-26) — 마지막 광고 아래. 금액은 별표 13 에서 셈한다 */}
+            <OfficerPaySections />
 
             <Budget2027Section />
           </div>
