@@ -78,7 +78,7 @@ const LINKS: { topics: readonly KeyFigureTopic[]; href: string; label: string }[
 /** 표 아래 설명 — 그 줄이 있을 때만 */
 const NOTES: { topic: KeyFigureTopic; text: string }[] = [
   { topic: "unemployment", text: "실업급여는 퇴사한 날이 기준입니다." },
-  { topic: "freelance", text: "원천징수는 지급한 날이 기준이고, 의료보건 용역, 보험모집, 방문판매, 음료품 배달 소득은 2027년에도 3.3%를 뗍니다." },
+  { topic: "freelance", text: "원천징수는 지급한 날이 기준이고, 의료보건 용역, 보험모집, 방문판매, 음료품 배달 소득은 2027년에도 3.3%를 뺍니다." },
   { topic: "rent", text: "월세 한도는 월세를 지급한 날이 기준입니다." },
 ];
 

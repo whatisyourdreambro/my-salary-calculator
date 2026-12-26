@@ -148,7 +148,7 @@ export default function EntryMore() {
       <section aria-labelledby="entry-sources">
         <h2 id="entry-sources" className={h2}>출처</h2>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-muted-blue">
-          <li><Out href={LINK.kefEntry}>경총 우리나라 대졸 초임 분석</Out>(경향신문 2025-01-12, 2023년 기준). 2024년 기준 자료는 구매력평가 달러로만 나와 싣지 않았습니다</li>
+          <li><Out href={LINK.kefEntry}>경총 우리나라 대졸 초임 분석</Out>(경향신문 2025-01-12, 2023년 기준). 2024년 기준 자료는 구매력평가 달러로만 나와 넣지 않았습니다</li>
           <li><Out href={LINK.midsize}>산업통상부 중견기업 기본통계</Out>(2025-12-30, 2024년 기준). 직원 수와 상관없이 회사마다 한 번씩 센 평균입니다</li>
           <li>고용노동부 고용형태별근로실태조사(2025년 6월): <Out href={LINK.career}>경력별</Out>, <Out href={LINK.sizeSchoolingAge}>회사 크기·학력·나이별</Out> 임금</li>
           <li><Out href={LINK.jobkorea}>잡코리아 2027 연봉 벤치마크 리포트</Out> · 사람인 조사(<Out href={LINK.saraminEntry}>한경매거진 2025-08-11</Out>)</li>

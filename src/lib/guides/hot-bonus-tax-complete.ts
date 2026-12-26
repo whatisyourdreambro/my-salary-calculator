@@ -578,7 +578,7 @@ ${EOK_LADDER.map(({ eok, r }) => `<tr><td>${eok}억</td><td>${manOnly(r.incomeTa
 </table></div>
 <p>성과급이 커질수록 세금 비율이 올라갑니다. 1억원에서는 ${ratio(eokNet(1).incomeTaxDelta + eokNet(1).localTaxDelta, eokNet(1).gross)}, 5억원에서는 ${ratio(eokNet(5).incomeTaxDelta + eokNet(5).localTaxDelta, eokNet(5).gross)}, 10억원에서는 ${ratio(eokNet(10).incomeTaxDelta + eokNet(10).localTaxDelta, eokNet(10).gross)}입니다. 성과급은 그해 연봉에 더해 1년치 세금을 다시 계산합니다(소득세법 제20조·제55조).</p>
 
-<h2>세금 비율이 40%를 넘는 까닭</h2>
+<h2>세금 비율이 40%를 넘는 이유</h2>
 <p>소득세는 과세표준 1억5,000만원을 넘는 부분에 38%, 3억원을 넘으면 40%, 5억원을 넘으면 42%, 10억원을 넘으면 45%가 붙고, 그 세금의 10%가 지방소득세로 더해집니다. 넘는 부분에만 높은 세율이 붙어 전체 비율은 이보다 낮습니다.</p>
 
 <h2>연봉이 다르면 얼마나 달라지나</h2>

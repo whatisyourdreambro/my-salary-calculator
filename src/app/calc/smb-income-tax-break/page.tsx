@@ -168,7 +168,7 @@ export default function SmbIncomeTaxBreakPage() {
               </li>
               <li>
                 ② <strong>회사가 세무서에 대상 명세서를 냅니다.</strong> 신청받은 다음 달 10일까지이고, 그달 월급부터 세금을 덜
-                뗍니다
+                뺍니다
               </li>
               <li>
                 ③ <strong>2026년분은 2027년 2월 연말정산에 넣어 달라고 합니다.</strong>
