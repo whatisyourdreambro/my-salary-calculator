@@ -16,7 +16,8 @@ import { bonusCalcCountKo, companyCountKo } from "@/config/site";
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
 import { nearestStaticMonthlyAmount } from "@/lib/monthlyStaticParams";
 import { normalizeSearch, parseSearchAmount, scoreLoose, scoreSearch, searchTokens, type SearchDoc } from "@/lib/searchMatch";
-import { SEARCH_INDUSTRIES, SEARCH_JOBS, SEARCH_REGIONS, type SearchTopic } from "@/lib/searchTopics";
+import { SEARCH_INDUSTRIES, SEARCH_JOBS, SEARCH_OCCUPATIONS, SEARCH_REGIONS, type SearchTopic } from "@/lib/searchTopics";
+import { OCCUPATION_PAGES_LIVE } from "@/config/newPages";
 
 export type SearchCategory =
  | "계산기"
@@ -311,10 +312,11 @@ const topicEntries = (topics: readonly SearchTopic[], path: string, title: (name
  name,
  }));
 const payTopicEntries: SearchEntry[] = [
- { title: "직업별 연봉", href: "/job", category: "연봉", description: "직업별 신입·경력 연봉 비교" },
+ { title: "직업별 연봉 순위", href: "/job", category: "연봉", description: "461개 직업의 하위·중위·상위 연봉", keywords: "연봉 높은 직업|고연봉 직업|중위 연봉|문과 직업|전문직" },
  { title: "업종별 연봉", href: "/industry", category: "연봉", description: "업종별 평균 연봉과 회사 순위" },
  { title: "지역별 연봉", href: "/region", category: "연봉", description: "시·도별 평균 연봉" },
  ...topicEntries(SEARCH_JOBS, "/job", (name) => `${name} 연봉`, "신입·경력 연봉과 세후 월급"),
+ ...(OCCUPATION_PAGES_LIVE ? topicEntries(SEARCH_OCCUPATIONS, "/job", (name) => `${name} 연봉`, "하위·중위·상위 연봉과 세후 월급") : []),
  ...topicEntries(SEARCH_INDUSTRIES, "/industry", (name) => (/(기업|스타트업|기관)$/.test(name) ? `${name} 연봉` : `${name} 업계 연봉`), "회사별 연봉 순위와 초봉"),
  ...topicEntries(SEARCH_REGIONS, "/region", (name) => `${name} 평균 연봉`, "지역 평균 연봉과 주요 회사"),
 ];

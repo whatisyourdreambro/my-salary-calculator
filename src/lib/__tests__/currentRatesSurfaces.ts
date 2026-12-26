@@ -83,6 +83,12 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
     expected: (y) => [`증권사 연봉 순위 ${y}</h1>`, `${y}년 요율로 셈한 세후 월급입니다.`],
   },
   {
+    // 2026-12-26 — 직업별 연봉 순위. 문이 열려야 생기는 직업 쪽 112개의 요율은 y27OccupationsRates2027.test.ts 가 본다
+    id: "/job 직업별 연봉 순위 제목의 해",
+    load: async () => render((await import("@/app/job/page")).default),
+    expected: (y) => [`직업별 연봉 순위 ${y}</h1>`],
+  },
+  {
     id: "/widget/bonus",
     load: async () => (await (await import("@/app/widget/bonus/route")).GET()).text(),
     expected: (y) => [
