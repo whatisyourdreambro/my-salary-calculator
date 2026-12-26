@@ -110,8 +110,8 @@ describe("/salary-raise-2026 — 2027년 비교 인상률", () => {
     }
     const text = tail.replace(/<[^>]+>/g, "");
     expect(text).toContain("2027년 시급 10,700원");
-    if (CURRENT_RATES_YEAR === 2026) expect(text).toContain("요율이 4.75%에서 5.0%로 올라");
-    else expect(text).not.toContain("5.0%로 올라");
+    if (CURRENT_RATES_YEAR === 2026) expect(text).toContain("요율이 4.75%에서 5.0%로 오르고 장기요양보험료도 올라, 실제로 늘어나는 금액은 이보다 적습니다");
+    else expect(text).not.toMatch(/5\.0%로 오르고|장기요양보험료도 올라/);
   });
 
   it("근거 없는 상황별 인상률과 이직·승진 비교 계산은 남기지 않는다 (2026-12-26 공식 통계로 바꿈)", () => {

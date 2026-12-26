@@ -997,7 +997,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-15",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4174
+  "contentChars": 4166
  },
  {
   "slug": "stock-options-rsu-valuation",
