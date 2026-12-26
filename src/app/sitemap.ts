@@ -83,6 +83,7 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  // 2026-11-15: SK하이닉스 2025년분 PS 이연 20% 이중 합산 정정(9/16 가결)·접힌 FAQ, 시세 스냅숏 R-ONE·ECOS 2026년 9월 갱신(N2-calc-14)
  // 2026-11-18: 시나리오 기준을 2026년 1~3분기 누적으로(DART 3분기보고서 11/16, 삼성 DS부문 기준) — 운영자 승인 N2-calc-21(CALCMISC)
  '/calc/bonus-home-plan': { lastModified: new Date('2026-11-18T00:00:00+09:00'), changeFrequency: 'monthly' },
+ '/calc/bonus-dc-pension': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 2026-12-26 신설. 글의 숫자는 bonusDcPension.ts 가 셈한다 — 요율·비율 보도로 글이 바뀐 날에만 올린다
  // priority 0.85 는 sitemap() 내 성과급 클러스터 루프와 같은 값 — override 가 있으면
  // 루프가 건너뛰므로 명시 (누락 시 기본 0.8 로 강등됨).
  '/calc/hyundai-bonus': { lastModified: new Date('2026-09-25'), priority: 0.85 },
@@ -321,6 +322,8 @@ const STATIC_ROUTES: readonly string[] = [
  '/calc/civil-servant-net-pay',
  // 성과급 내 집 마련 계산기 (2026-09-27 신설) — 삼성·SK 성과급 5년 누적 + 한국부동산원 시·구 중위가격
  '/calc/bonus-home-plan',
+ // 성과급 퇴직연금(DC) 계산기 (2026-12-26 신설) — 현금으로 받을 때와 DC 계좌에 넣을 때 남는 돈 비교
+ '/calc/bonus-dc-pension',
  // R2 신규 계산기 5종 (2026-08-31 승인 배치) — 연말정산 시즌·뉴스 트리거·이직
  '/calc/dual-income-year-end',
  '/calc/voluntary-retirement',
