@@ -358,6 +358,44 @@ describe("다섯 쪽 모두", () => {
   });
 });
 
+describe("넓은 화면의 표(640px 부터) — 낱말이 '초/과'처럼 갈라지지 않는다", () => {
+  it("가이드 본문의 새 표 둘과 환급·부양가족 글의 표에 sm:break-keep — 640px 아래는 휴대폰 규칙(phoneTables)이 맡는다", () => {
+    // 모든 폭에서 광고가 운영본보다 내려가지 않는 것을 잰 뒤 달았다(2026-12-26). sm: 을 빼면 320~359px 에서 표가 옆으로 넘친다
+    const open = (table: string) => /^<table[^>]*>/.exec(table)![0];
+    const tables = [tablesOf(LIMITS.content)[0], tablesOf(SIMPLE.content)[1], ...tablesOf(refundBelow), ...tablesOf(dependentBelow)];
+    expect(tables).toHaveLength(8);
+    for (const table of tables) expect(open(table), plain(table).slice(0, 30)).toMatch(/[" ]sm:break-keep[" ]/);
+    for (const table of [...tablesOf(LIMITS.content), ...tablesOf(SIMPLE.content)]) expect(open(table)).not.toMatch(/[" ]break-keep[" ]/);
+  });
+});
+
+describe("두 번째 확인의 정정(2026-12-26) — 국세청 문답과 공포된 법에 맞춤", () => {
+  it("올릴 수 없는 가족 — 100만원 옆에 월급만 받은 가족의 총급여 500만원을 함께 적는다", () => {
+    expect(LIMITS.content).toContain("소득금액 100만원(월급뿐이면 총급여 500만원)을 넘거나");
+    expect(plain(LIMITS.content)).not.toContain("소득이 100만원을 넘거나");
+  });
+
+  it("자녀세액공제 — 나이가 넘은 장애인 자녀도 되므로 '자녀만'이라고 하지 않고, 2017년생이 빠지는 까닭을 적는다", () => {
+    // 국세청 2026년 귀속 세법 문답 자녀세액공제 2번(장애인은 나이와 관계없음), 2026-12-16 안내 참고2(2017년생)
+    expect(LIMITS.content).toContain("2006~2016년에 태어난 자녀를 셉니다");
+    expect(LIMITS_BELOW).toContain("2017년생은 아동수당을 계속 받아 빠집니다. 장애인 자녀는 20세가 넘어도 소득 기준이 맞으면 셉니다.");
+  });
+
+  it("혼인 공제는 신고한 해의 정산에서 받는다(조세특례제한법 제92조 제1항)", () => {
+    expect(row(tableAfter(LIMITS_BELOW, "표에 없는 항목의 한도"), "혼인")[2]).toBe("세액공제, 평생 한 번. 2024~2026년 혼인신고가 대상이고, 신고한 해의 정산에서 공제합니다");
+  });
+
+  it("중소기업 감면 — 2026년에 5년이 끝난 보기의 사람도 2~4권역이면 2027년 소득부터 다시 감면된다(부칙 제12조 제2항)", () => {
+    const answer = plain(calc["smb-income-tax-break"].html);
+    expect(answer).toContain("5년째인 2026년 4월까지입니다");
+    expect(answer).toContain("보기처럼 2026년에 5년이 끝났어도 2~4권역이면 2027년 소득부터 늘어난 기간까지 다시 감면됩니다(법률 제22152호 부칙 제12조).");
+  });
+
+  it("간소화에 새로 나오는 자료는 사람들이 아는 이름을 먼저 적는다", () => {
+    expect(SIMPLE_BELOW).toContain("국민성장펀드(국민참여형 국민성장집합투자증권저축) 납입액");
+  });
+});
+
 describe("이웃 문장 셋 — 국세청 안내에 맞춘 정정", () => {
   it("만 20세 넘은 자녀의 의료비·교육비에는 소득 제한이 없고 신용카드에는 있다", () => {
     const answer = calc["dependent-check"].html;

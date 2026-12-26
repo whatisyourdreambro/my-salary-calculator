@@ -13,7 +13,7 @@ export const legacyRewrite3: Record<string, string> = {
 <p class="lead">2026년에 번 소득의 연말정산은 <strong>2027년 1월 15일(금)</strong> 간소화 자료가 열리면서 시작합니다. 연금계좌 <strong>900만원</strong>, 월세 <strong>1,000만원</strong>처럼 항목마다 한도와 공제율이 다르니 아래 표에서 내 항목부터 확인하세요. 무주택이나 나이 같은 조건은 표 다음에 이어집니다.</p>
 
 <h2>💰 2026년 귀속 공제 한도 한눈에</h2>
-<table class="w-full text-sm">
+<table class="w-full text-sm sm:break-keep">
 <thead>
 <tr><th scope="col">항목</th><th scope="col">1년 한도</th><th scope="col">공제율 (괄호는 총급여)</th></tr>
 </thead>
@@ -39,7 +39,7 @@ export const legacyRewrite3: Record<string, string> = {
 <li><strong>교육비</strong>: 취학 전부터 고등학생까지 한 사람에 300만원, 대학생은 900만원입니다. 본인 학비는 한도가 없고, 2026년에 낸 돈부터는 자녀에게 소득이 있어도 공제됩니다</li>
 <li><strong>연금계좌</strong>: 연금저축은 600만원까지입니다. 900만원은 IRP 같은 퇴직연금 계좌에 넣은 돈까지 합친 한도입니다</li>
 <li><strong>청약저축</strong>: 총급여 7,000만원 이하 무주택 세대주와 배우자입니다</li>
-<li><strong>자녀</strong>: 2006~2016년에 태어난 자녀만 셉니다</li>
+<li><strong>자녀</strong>: 2006~2016년에 태어난 자녀를 셉니다</li>
 <li><strong>고향사랑기부금</strong>: 10만원을 넘으면 20만원까지 40%, 그 위는 15%입니다</li>
 </ul>
 <p>공제율은 소득세 기준입니다. 지방소득세까지 치면 15%는 16.5%가 됩니다.</p>
@@ -77,7 +77,7 @@ export const legacyRewrite3: Record<string, string> = {
 
 <h2>🚫 자주 하는 실수</h2>
 <ul>
-<li><strong>올릴 수 없는 가족</strong>: 소득이 100만원을 넘거나, 배우자나 형제가 이미 올렸거나, 2025년 12월 31일 이전에 돌아가신 가족은 안 됩니다. 연금, 알바, 실업급여는 <a href="/calc/dependent-check">부양가족 소득 기준표</a>에서 확인하세요</li>
+<li><strong>올릴 수 없는 가족</strong>: 소득금액 100만원(월급뿐이면 총급여 500만원)을 넘거나, 배우자나 형제가 올렸거나, 2025년까지 돌아가신 가족은 안 됩니다. 연금, 실업급여는 <a href="/calc/dependent-check">소득 기준표</a>에서 보세요</li>
 <li><strong>집이 있는데 월세 공제</strong>: 12월 31일에 무주택 세대여야 월세와 전세대출 공제를 받습니다</li>
 <li><strong>돌려받은 의료비</strong>: 실손보험금과 건강보험공단의 본인부담상한액 환급금은 뺍니다</li>
 <li><strong>지원받은 학비</strong>: 장학금과 회사 복지기금 학자금은 빼고, 자녀 대학원비는 넣지 않습니다</li>

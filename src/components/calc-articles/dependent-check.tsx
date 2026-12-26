@@ -14,7 +14,7 @@ import ArticleBody from "./ArticleBody";
 
 export const html = `
 <h2>보기로 확인하기 (2026년 귀속)</h2>
-<table class="ms-tight-table w-full text-sm">
+<table class="ms-tight-table w-full text-sm sm:break-keep">
 <thead><tr><th>가족이 2026년에 받은 돈</th><th>셈</th><th>소득 기준</th></tr></thead>
 <tbody>
 <tr><td>배우자: 1~2월 월급 480만원, 그 뒤 실업급여</td><td>총급여 480만원만 봅니다</td><td>맞음</td></tr>
@@ -28,7 +28,7 @@ export const html = `
 </table>
 <p>실업급여를 받은 배우자는 퇴직금을 함께 보세요. 실업급여는 세지 않아도 퇴직금이 100만원을 넘으면 올릴 수 없습니다.</p>
 <h2>그 밖의 소득은 이렇게 봅니다 (2026년 귀속)</h2>
-<table class="ms-tight-table w-full text-sm">
+<table class="ms-tight-table w-full text-sm sm:break-keep">
 <thead><tr><th>가족이 받은 돈</th><th>소득에 넣나</th></tr></thead>
 <tbody>
 <tr><td>예금 이자, 배당</td><td>세금을 떼고 받은 이자와 배당은 합쳐서 한 해 2,000만원까지 넣지 않습니다. 넘으면 전액을 넣습니다</td></tr>
@@ -56,7 +56,7 @@ export const html = `
 <li><strong>프리랜서 가족을 미리 올림</strong>: 사업소득금액은 2027년 5월 신고 때 정해집니다. 연말정산에서는 빼고, 100만원 이하로 나오면 내가 5월에 신고하면서 넣습니다</li>
 </ul>
 <h2>나이와 함께 사는 조건 (2026년 귀속)</h2>
-<table class="ms-tight-table w-full text-sm">
+<table class="ms-tight-table w-full text-sm sm:break-keep">
 <thead><tr><th>관계</th><th>나이</th><th>따로 살면</th></tr></thead>
 <tbody>
 <tr><td>부모·조부모, 배우자의 부모</td><td>만 60세 이상 (1966년 이전 출생)</td><td>생활비를 대며 부양하면 됩니다</td></tr>

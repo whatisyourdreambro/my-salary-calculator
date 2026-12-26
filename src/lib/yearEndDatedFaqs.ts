@@ -109,8 +109,8 @@ export const MEDICAL_DATED_FAQS: readonly YearEndDatedFaqItem[] = [
 //   4월 9일은 국세청이 '회사에' 환급금을 주는 법정 기한이다(국세청 2026-03-06 nttSn=1349564 — 2026년은 3월 18일 지급 예정,
 //     근로자가 받는 날은 회사마다 다름). 회사가 근로자에게 줘야 하는 기한으로 쓰지 않는다.
 //   지난 개통일 = 국세청 발표(정책브리핑 newsId=148924777·148938629·148958025)
-export const YEAR_END_HUB_DATED_FAQ_CHECKED_ON = "2026-12-25";
-export const YEAR_END_HUB_DATED_FAQ_CHECKED_LABEL = "2026년 12월 25일";
+export const YEAR_END_HUB_DATED_FAQ_CHECKED_ON = "2026-12-26";
+export const YEAR_END_HUB_DATED_FAQ_CHECKED_LABEL = "2026년 12월 26일";
 export const YEAR_END_HUB_DATED_FAQ_BASIS = "국가법령정보센터 조문과 국세청 발표로";
 export const YEAR_END_HUB_DATED_FAQS: readonly YearEndDatedFaqItem[] = [
   {

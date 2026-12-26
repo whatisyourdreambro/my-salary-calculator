@@ -15,7 +15,7 @@ import ArticleBody from "./ArticleBody";
 
 export const html = `
 <h2>국세청 보기로 영수증 읽기</h2>
-<table class="ms-tight-table w-full text-sm">
+<table class="ms-tight-table w-full text-sm sm:break-keep">
 <thead><tr><th>세액명세 칸</th><th>소득세</th><th>지방소득세</th></tr></thead>
 <tbody>
 <tr><td>결정세액 (1년 세금)</td><td>200,000원</td><td>20,000원</td></tr>
@@ -25,7 +25,7 @@ export const html = `
 </table>
 <p>국세청이 2026년 귀속 안내문에 실은 보기입니다. 두 칸을 더한 37,660원을 돌려받습니다. 지방소득세는 끝자리 때문에 소득세의 10%와 몇 원 다를 수 있습니다.</p>
 <h2>회사마다 날짜가 다른 까닭</h2>
-<table class="ms-tight-table w-full text-sm">
+<table class="ms-tight-table w-full text-sm sm:break-keep">
 <thead><tr><th>회사가 주는 방식</th><th>들어오는 때</th></tr></thead>
 <tbody>
 <tr><td>회사 돈으로 먼저 줌</td><td>2월분 월급날</td></tr>
@@ -34,7 +34,7 @@ export const html = `
 </tbody>
 </table>
 <h2>다른 직장인은 얼마를 돌려받았나 (2024년 귀속)</h2>
-<table class="ms-tight-table w-full text-sm">
+<table class="ms-tight-table w-full text-sm sm:break-keep">
 <thead><tr><th>결과</th><th>비율</th><th>한 사람 평균</th></tr></thead>
 <tbody>
 <tr><td>돌려받음</td><td>70.5% (약 1,485만명)</td><td>84만7,000원</td></tr>

@@ -164,7 +164,7 @@ export const autumn2026Guides = [
 <p>동의한 근로자의 자료는 1월 20일에 회사로 갑니다. 조회되지 않는 의료비는 1월 15~17일에 신고할 수 있습니다. 가을 미리보기는 <strong>2026년 10월 28일~12월 18일</strong>에 운영하고 끝났습니다(국세청 안내, 정책브리핑 2026-10-23).</p>
 
 <h2>🔍 내 경우엔 무엇을 하나</h2>
-<table class="w-full text-sm">
+<table class="w-full text-sm sm:break-keep">
 <thead>
 <tr><th>내 경우</th><th>할 일</th><th>언제까지</th></tr>
 </thead>

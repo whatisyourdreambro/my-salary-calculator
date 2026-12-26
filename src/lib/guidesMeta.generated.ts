@@ -189,7 +189,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 200000,
   "lang": "ko",
-  "contentChars": 4900
+  "contentChars": 4908
  },
  {
   "slug": "comprehensive-income-tax",
@@ -5184,7 +5184,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5485
+  "contentChars": 5499
  },
  {
   "slug": "samsung-opi-forecast-2027",
