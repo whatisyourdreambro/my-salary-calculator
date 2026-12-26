@@ -31,15 +31,15 @@ describe("병렬 라우트 폴더 판별", () => {
     expect(isInRouteSlot("guides/[slug]/page.tsx")).toBe(false);
   });
 
-  it("쓰는 곳은 guides·salary-db·glossary·qna 의 @below 넷뿐이다", () => {
+  it("쓰는 곳은 guides·salary-db·glossary·qna·insights 의 @below 다섯뿐이다", () => {
     const slots = readdirSync(APP, { recursive: true, encoding: "utf8" })
       .map((dir) => dir.replaceAll("\\", "/"))
       .filter((dir) => isRouteSlotDir(dir.split("/").at(-1)!));
-    expect(slots.sort()).toEqual(["glossary/@below", "guides/@below", "qna/@below", "salary-db/@below"]);
+    expect(slots.sort()).toEqual(["glossary/@below", "guides/@below", "insights/@below", "qna/@below", "salary-db/@below"]);
   });
 });
 
-describe.each(["guides", "salary-db", "glossary", "qna"])("%s/@below", (section) => {
+describe.each(["guides", "salary-db", "glossary", "qna", "insights"])("%s/@below", (section) => {
   const slotFiles = readdirSync(path.join(APP, section, "@below"), { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".tsx"));
   const source = (file: string) => readFileSync(path.join(APP, section, "@below", file), "utf8").replace(/^\s*\/\/.*$/gm, "");
 
@@ -73,23 +73,24 @@ describe("salary-db/@below 가 그리는 것", () => {
   const modules = (markup: string) => [...markup.matchAll(/data-msy-module="([^"]+)"/g)].map((match) => match[1]);
 
   it("회사 쪽은 육아휴직·유연근무 현황, 직업 링크, 비교·성과급 블록, 그 회사 이름으로", async () => {
-    expect(modules(await html(CompanyBelow, { id: "samsung-electronics" }))).toEqual(["company-welfare", "job-related", "company-after-ads"]);
-    expect(modules(await html(CompanyBelow, { id: "kb-bank" }))).toEqual(["company-welfare", "job-related", "company-pay-extra", "company-after-ads"]);
+    expect(modules(await html(CompanyBelow, { id: "samsung-electronics" }))).toEqual(["company-bonus-line", "company-welfare", "job-related", "company-after-ads"]);
+    expect(modules(await html(CompanyBelow, { id: "kb-bank" }))).toEqual(["company-bonus-line", "company-welfare", "job-related", "company-pay-extra", "company-after-ads"]);
     expect(await html(CompanyBelow, { id: "naver" })).toContain('href="/calc/naver-bonus"');
     for (const { id } of companyRepository.getAll()) expect(modules(await html(CompanyBelow, { id })), id).toContain("company-after-ads");
   }, 20_000);
 
-  it("상장사 쪽은 육아휴직·유연근무 현황과 직업 링크만, 비교 쪽은 비교 블록과 확인한 급여만", async () => {
+  it("상장사 쪽은 셈한 법·실적·질문답과 육아휴직·유연근무 현황, 직업 링크만, 비교 쪽은 비교 블록과 확인한 급여만", async () => {
     let withJobs = 0;
     for (const { stockCode } of listedCohort) {
       const found = modules(await html(ListedBelow, { stockCode }));
       if (found.includes("job-related")) withJobs += 1;
-      expect(found.filter((name) => !["job-related", "company-welfare"].includes(name)), stockCode).toEqual([]);
+      expect(found[0], stockCode).toBe("listed-more");
+      expect(found.slice(1).filter((name) => !["job-related", "company-welfare"].includes(name)), stockCode).toEqual([]);
     }
     expect(withJobs).toBeGreaterThan(100);
     for (const { slug } of getComparePairs()) {
       // compare-pay-facts 는 공시 평균 표를 만들 수 없는 쌍에만(어느 쌍인지는 y27TopPagesT3.test.ts)
-      expect(modules(await html(CompareBelow, { slug })).filter((name) => !["company-after-ads", "compare-pay-facts"].includes(name)), slug).toEqual([]);
+      expect(modules(await html(CompareBelow, { slug })).filter((name) => !["company-after-ads", "compare-pay-facts", "compare-bonus-facts"].includes(name)), slug).toEqual([]);
     }
   }, 20_000);
 });

@@ -206,47 +206,18 @@ describe("LG에너지솔루션 키퍼 (엔티티 형식)", () => {
   });
 });
 
-describe("LG·현대차·기아·포스코 키퍼", () => {
+describe("LG전자 성과급 키퍼 (2026-12-26 새 글)", () => {
   const slug = "lg-hyundai-posco-bonus-2026";
 
-  it("회사별 성과급은 bonusData, 평균 급여는 회사 페이지 헤드라인과 같다", () => {
-    const c = content(slug);
-    expect(c).toContain(`2026 임금협상: ${basePct("hyundai", 2026)}% + ${pct(fixedManwon("hyundai", 2026))}만원`);
-    expect(c).toContain(`2026 임단협: ${basePct("kia", 2026)}% + ${pct(fixedManwon("kia", 2026))}만원`);
-    expect(c).toContain(`${basePct("hyundai", 2025)}% + ${pct(fixedManwon("hyundai", 2025))}만원 + 30주`);
-    expect(c).toContain(`${basePct("kia", 2025)}% + ${pct(fixedManwon("kia", 2025))}만원 + 53주`);
-    expect(c).toContain(`2025년 실적분 ${basePct("lg-display", 2026)}%`);
-    expect(c).toContain(`2025년 실적분 최대 ${basePct("lgensol", 2026)}%`);
-    expect(text(slug)).not.toMatch(new RegExp(`(LG엔솔|LG에너지솔루션|기본급의) ${basePct("lgensol", 2026)}%`));
-    for (const id of ["hyundai", "kia", "lgensol", "lg-display", "lgelectronics", "posco"]) {
-      const h = headline(id);
-      expect(h.fiscalYear, id).toBe("2025");
-      expect(c, id).toContain(h.text);
-    }
-  });
-
-  it("세후 표는 성과급 엔진(2026 요율) 출력과 같다", () => {
-    const c = content(slug);
-    for (const bonus of [10_000_000, 20_000_000, 30_000_000, 50_000_000]) {
-      const r = bonusNet2026(80_000_000, bonus);
-      expect(c).toContain(`<tr><td>${manKo(bonus)}</td><td>${manKo(r.totalDeductions)}</td><td>${manKo(r.net)}</td><td>${r.effectiveRate}%</td></tr>`);
-    }
-  });
-
-  it("세후 표의 금액은 손 계산과 같다 (연봉 8,000만원)", () => {
-    const c = content(slug);
-    for (const row of [
-      "<td>1,000만원</td><td>287만원</td><td>713만원</td><td>28.7%</td>",
-      "<td>2,000만원</td><td>575만원</td><td>1,425만원</td><td>28.7%</td>",
-      "<td>3,000만원</td><td>870만원</td><td>2,130만원</td><td>29%</td>",
-      "<td>5,000만원</td><td>1,674만원</td><td>3,326만원</td><td>33.5%</td>",
-    ]) expect(c, row).toContain(row);
-  });
-
-  it("근거 없는 사업부 격차·주기 문구가 없고 포스코 협력사 직고용 처우는 2026년 4월 보도라고 밝힌다", () => {
+  it("계열사 지급률은 bonusData 와 같고, 근거 없는 문구가 없다", () => {
     const t = text(slug);
-    for (const bad of ["±50%", "600~1,200%", "분기 + 연말", "7,300만원"]) expect(t, bad).not.toContain(bad);
-    expect(t).toContain("2026년 4월 보도된 협력사 직고용(S직군) 처우 기준");
+    for (const id of ["lg-display", "lgensol"]) expect(content(slug), id).toContain(`<td>${basePct(id, 2026)}</td>`);
+    for (const bad of ["±50%", "600~1,200%", "분기 + 연말", "7,300만원", "사내 공지"]) expect(t, bad).not.toContain(bad);
+  });
+
+  it("현대차·기아 2026년 성과급은 bonusData 와 같다", () => {
+    expect(basePct("hyundai", 2026)).toBe(basePct("kia", 2026));
+    expect(text(slug)).toContain(`월 기본급의 ${basePct("hyundai", 2026)}%에 ${pct(fixedManwon("hyundai", 2026))}만원과 주식`);
   });
 });
 

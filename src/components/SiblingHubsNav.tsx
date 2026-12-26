@@ -21,7 +21,7 @@ const HUBS: Array<{
   { href: "/industry", label: "산업별 연봉", sub: `${INDUSTRY_COUNT}개 업종 순위`, icon: Factory },
   { href: "/region", label: "지역별 연봉", sub: `${REGION_COUNT - 2}개 시도 분포`, icon: MapPin },
   // /company/compare는 noindex라 크롤 자산 낭비 — 색인되는 랭킹 페이지로 교체 (2026-08-07)
-  { href: "/salary-db/ranking", label: "연봉 랭킹", sub: "대기업 TOP 30", icon: Trophy },
+  { href: "/salary-db/ranking", label: "연봉 랭킹", sub: "대기업 TOP 100", icon: Trophy },
 ];
 
 interface Props {

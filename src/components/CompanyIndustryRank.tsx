@@ -109,7 +109,7 @@ export default function CompanyIndustryRank({
         className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-electric hover:gap-2.5 transition-all"
       >
         <Trophy className="w-4 h-4" />
-        전체 대기업 연봉 순위 TOP 30 보기 →
+        전체 대기업 연봉 순위 보기 →
       </Link>
     </section>
   );

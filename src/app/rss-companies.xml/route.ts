@@ -17,10 +17,14 @@
 //    순서가 흔들리면 수집기가 '변경'으로 오인).
 //  - item title·description = 회사 페이지 <title>·meta description 문자열 그대로
 //    (src/lib/companyPageMetadata.ts — page.tsx generateMetadata 와 같은 입력). 회사 <title> 불변.
+//  - 상장사 쪽(/salary-db/listed/[stockCode])도 싣는다(2026-12-26) — 들어오는 곳이 거의 모두 네이버인데 피드에 없어서,
+//    글이 바뀌어도 수집기가 알 길이 사이트맵뿐이었다. 날짜는 사이트맵과 같은 DART_LITE_PAGE_MODIFIED.
 //  - 정적 프리렌더 유지(요청 객체·동적 API 미사용) — Worker CPU 를 쓰지 않는다.
 
 import { NextResponse } from "next/server";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { DART_LITE_PAGE_MODIFIED, listedCohort } from "@/lib/salary-data/dartLite";
+import { listedDescription, listedTitle, listedView } from "@/lib/salary-data/listedCompanyText";
 import { companyCountPlus } from "@/config/site";
 import { companyPageModified } from "@/lib/pageModified";
 import { companyPageTitleAndDescription } from "@/lib/companyPageMetadata";
@@ -52,19 +56,30 @@ function generateFeed() {
   const description =
     `삼성전자, SK하이닉스, 네이버, 카카오 등 기업 ${companyCountPlus}곳의 공시 평균과 직급별 추정 연봉·복지·워라밸 참고 자료. 갱신순 피드.`;
 
-  const companies = companyRepository
-    .getAll()
-    .map((company) => ({ company, modified: companyPageModified(company) }))
-    .sort(
-      (a, b) =>
-        b.modified.getTime() - a.modified.getTime() ||
-        (a.company.id < b.company.id ? -1 : a.company.id > b.company.id ? 1 : 0)
-    );
+  const listedModified = new Date(DART_LITE_PAGE_MODIFIED);
+  const items = [
+    ...companyRepository.getAll().map((company) => ({
+      key: company.id,
+      modified: companyPageModified(company),
+      ...companyPageTitleAndDescription(company),
+    })),
+    ...listedCohort.map((company) => {
+      const view = listedView(company);
+      return {
+        key: `listed/${company.stockCode}`,
+        modified: listedModified,
+        title: `${listedTitle(view)} | 머니샐러리`,
+        description: listedDescription(view),
+      };
+    }),
+  ].sort(
+    (a, b) => b.modified.getTime() - a.modified.getTime() || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)
+  );
 
   const lastBuildDate = new Date().toUTCString();
   // 채널 pubDate = 첫 item(가장 최근 페이지 수정일) — rss.xml 과 같은 규칙
-  const latestPubDate = companies[0]
-    ? companies[0].modified.toUTCString()
+  const latestPubDate = items[0]
+    ? items[0].modified.toUTCString()
     : lastBuildDate;
   let rss = `<?xml version="1.0" encoding="UTF-8" ?>`;
   rss += `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">`;
@@ -78,9 +93,8 @@ function generateFeed() {
   rss += `<ttl>1440</ttl>`;
   rss += `<atom:link href="${baseUrl}/rss-companies.xml" rel="self" type="application/rss+xml" />`;
 
-  companies.forEach(({ company, modified }) => {
-    const itemUrl = `${baseUrl}/salary-db/${company.id}`;
-    const page = companyPageTitleAndDescription(company);
+  items.forEach(({ key, modified, ...page }) => {
+    const itemUrl = `${baseUrl}/salary-db/${key}`;
     rss += `<item>`;
     rss += `<title>${escapeXml(page.title)}</title>`;
     rss += `<link>${itemUrl}</link>`;

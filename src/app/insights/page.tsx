@@ -161,7 +161,7 @@ export default function InsightsIndexPage() {
               <span className="font-bold text-navy">
                 대기업 연봉 순위
                 <span className="block text-xs font-medium text-faint-blue">
-                  시니어 총보상 TOP 30
+                  공시 평균 TOP 100
                 </span>
               </span>
               <ArrowRight className="w-5 h-5 text-electric" />

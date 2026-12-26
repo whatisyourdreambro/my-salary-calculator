@@ -3,6 +3,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import AutoShareSection from "@/components/AutoShareSection";
 import FloatingShareBar from "@/components/FloatingShareBar";
 import CalcNewsNote from "@/components/CalcNewsNote";
+import CalcArticle from "@/components/CalcArticle";
 import CalcAfterAdsLink from "@/components/CalcAfterAdsLink";
 import TopicNextSteps from "@/components/TopicNextSteps";
 import EditorialTrustNoteFromPath from "@/components/EditorialTrustNoteFromPath";
@@ -26,6 +27,8 @@ export default function CalcLayout({ children }: { children: React.ReactNode }) 
       {/* 계산기별 보도 요약(2026-10-09 삼성 DS 특별성과급 세부안) — 반드시 맨 끝(모든 광고 아래 + 기존 형제의 자동광고 CSS 경로 불변).
           맵에 없는 경로는 null (CalcNewsNote.tsx) */}
       <CalcNewsNote />
+      {/* 계산기별 글(2026-12-26) — 보도 요약 상자를 대신하는 쪽에서만. 맵에 없는 경로는 null (CalcArticle.tsx) */}
+      <CalcArticle />
       {/* 계산기별 링크 줄·공식 기준표·간이 계산기 장문 본문(2026-11-18 R5 AFTERADS — RL-29, 운영자 결정 G7·질문 2) — 모든 광고 아래,
           보도 요약 뒤·'이어서 확인할 내용' 앞. 맵에 없는 경로는 null (CalcAfterAdsLink.tsx, r5AfterAdsBodies.test.ts) */}
       <CalcAfterAdsLink />

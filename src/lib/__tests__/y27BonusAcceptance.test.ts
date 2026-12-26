@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { computeDivisionPool, defaultDivisionCounts, defaultDivisionRatios } from "@/app/calc/samsung-bonus/model";
 import { calcAfterAdsLinkFor } from "@/components/CalcAfterAdsLink";
-import { calcNewsNoteFor } from "@/components/CalcNewsNote";
+import { html as hdArticle } from "@/components/calc-articles/hd-hyundai-bonus";
 import { BONUS_PROFILES } from "@/data/bonusData";
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
@@ -31,8 +31,7 @@ describe("회사별 계산기", () => {
   });
 
   it("HD현대중공업은 2026년분 지급일과 2025년분 추가 지급을 함께 적는다", () => {
-    const note = calcNewsNoteFor("/calc/hd-hyundai-bonus")!.points.join(" ");
-    for (const s of ["2026년 12월 31일", "638%", "상한인 1,000%", "600~800%"]) expect(note).toContain(s);
+    for (const s of ["2026년 12월 31일", "638%", "상한인 1,000%", "600~800%"]) expect(hdArticle).toContain(s);
   });
 
   it("한전 1인당 평균은 국회 제출 자료 보도값(회사 쪽과 같은 1,195만원)이다", () => {

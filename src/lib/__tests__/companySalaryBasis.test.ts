@@ -182,7 +182,10 @@ describe("회사 평균과 신입 연봉의 자료 기준", () => {
         eokCompanies++;
         const seniorLabel = formatManwonKorean(Math.round(senior / 10000));
         expect(seniorLabel, company.id).toContain("억");
-        expect(items.find((i) => i.question.includes("시니어 연봉은 신입 대비"))!.answer, company.id).toContain(`약 ${seniorLabel}으로`);
+        // 성과급 답으로 바뀐 회사(2026-12-26)는 시니어 금액을 대리·과장 답에서 본다
+        const raise = items.find((i) => i.question.includes("시니어 연봉은 신입 대비"));
+        if (raise) expect(raise.answer, company.id).toContain(`약 ${seniorLabel}으로`);
+        expect(items.find((i) => i.question.includes("대리·과장"))!.answer, company.id).toContain(`약 ${seniorLabel}`);
       }
     }
     expect(eokCompanies).toBeGreaterThan(0);

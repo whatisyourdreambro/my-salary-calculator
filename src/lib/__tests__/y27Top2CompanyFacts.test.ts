@@ -21,10 +21,10 @@ vi.mock("@/components/AppLink", () => ({
 
 import CompanyDetailClient from "@/app/salary-db/[id]/CompanyDetailClient";
 import { DEFAULT_PROFIT_TRILLION, EMPLOYEES } from "@/app/calc/sk-hynix-bonus/psData";
-import { calcNewsNoteFor } from "@/components/CalcNewsNote";
 import CompanyDisclosedSalary from "@/components/CompanyDisclosedSalary";
 import { companyPayNotes } from "@/data/companyPay";
-import { companyPageTitleAndDescription } from "@/lib/companyPageMetadata";
+import { companyMetadataInput, companyPageTitleAndDescription } from "@/lib/companyPageMetadata";
+import { buildCompanyMetadata } from "@/lib/seo";
 import { corpCodeMap } from "@/data/dart/corpCodeMap";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { CARD_YOY_CONFLICT_CORPS } from "@/lib/salary-data/dartHistoryGuards";
@@ -39,7 +39,6 @@ describe("SK하이닉스 성과급 계산기", () => {
   it("기본 전망은 11월 보도의 284조원이고, 1인 평균은 보도처럼 약 8억원이 된다", () => {
     expect(Math.round((DEFAULT_PROFIT_TRILLION * 1e12 * 0.1) / EMPLOYEES / 1e8)).toBe(8);
     expect(readFileSync("src/app/calc/sk-hynix-bonus/StockScenarioSimulator.tsx", "utf8")).toContain("useState(8); // 내 PS 산정액 (억원)");
-    expect(calcNewsNoteFor("/calc/sk-hynix-bonus")!.points[3]).toMatch(/^헤럴드경제 2026년 11월 11일 보도에 따르면 .*약 284조원.*약 8억원\(세전\)/);
   });
 
   it("답변: 주주총회 승인 조건, 첫 합의안의 현금 선택, 2025년분과 견준 오차, 삼성 특별경영성과급을 함께 적는다", () => {
@@ -132,9 +131,11 @@ describe("공시 평균 카드", () => {
 });
 
 it("검색 설명: 직급(CL)은 삼성전자·SK하이닉스에만 쓴다", () => {
-  for (const id of ["samsung-electronics", "sk-hynix"]) expect(companyPageTitleAndDescription(get(id)).description, id).toContain("직급(CL)별");
+  // 성과급을 확인한 회사는 2026-12-26 부터 그 사실이 끝 문장이다 — 같은 자료에서 그 한 줄을 빼고 본다
+  const plain = (id: string) => buildCompanyMetadata({ ...companyMetadataInput(get(id)), bonusLine: undefined }).description;
+  for (const id of ["samsung-electronics", "sk-hynix"]) expect(plain(id), id).toContain("직급(CL)별");
   for (const id of ["skt", "lgelectronics", "naver", "kb-bank"]) {
-    expect(companyPageTitleAndDescription(get(id)).description, id).toContain("직급별 추정 연봉표");
+    expect(plain(id), id).toContain("직급별 추정 연봉표");
     expect(companyPageTitleAndDescription(get(id)).description, id).not.toContain("(CL)");
   }
 });

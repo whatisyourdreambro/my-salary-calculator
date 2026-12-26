@@ -40,7 +40,7 @@ const SPLIT_PINS: Record<string, [number, number[], number]> = {
   "samsung-ds-special-bonus-details-oct-2026": [9, [3, 8], 8],
   "sk-hynix-bonus-renegotiation-sept-2026": [9, [2, 6], 12], // 2026-12-25 재협상 전망 삭제로 짧아짐(14→12분), 분할 위치는 그대로
   "sk-hynix-ps-cash-vs-stock-scenarios-2026": [9, [3, 5], 12], // 2026-12-25 가결안 기준으로 정리(13→12분)
-  "samsung-opi-forecast-2027": [9, [3, 6], 7],
+  "samsung-opi-forecast-2027": [5, [2, 3], 6], // 2026-12-26 다시 씀
   "samsung-electronics-stock-2026": [3, [2], 4],
   "semiconductor-performance-bonus-tax": [4, [1, 3], 7],
   "chip-rsu-stock-tax-2026": [4, [1, 3], 6],
@@ -97,16 +97,6 @@ describe("b12-F03 (f85f4cdd9·3261dcd03) SK하이닉스 가이드 2편 — 계�
     expect(c).toContain("11월 보도의 전망은 영업이익 약 284조원, 1인 평균 약 8억원으로 올랐습니다(헤럴드경제)");
     expect(c).not.toContain("196.4조");
     expect(c).not.toContain("150조·");
-  });
-});
-
-describe("b01-M01 (18c874d61) 삼성 OPI 2027 전망 — DS부문 항목은 DS부문 이익", () => {
-  it("2025년 DS 영업이익 24.9조원, 회사 전체 43.6조원을 DS로 적지 않는다", () => {
-    const c = guide("samsung-opi-forecast-2027").content;
-    expect(c).toContain("2025년 DS 이익 24.9조원으로 47%였는데");
-    expect(c).not.toContain("2025년 영업이익 43.6조원으로");
-    // 표의 '2025년 연간(비교용)' 회사 전체 43.6조원은 그대로
-    expect(c).toContain("<td>43.6조원</td>");
   });
 });
 

@@ -3,12 +3,13 @@
 // 고정하는 것:
 //  (1) 대표 호봉 예상치 = 2026 원문 × 1.039, 천원 반올림 — 손계산 기대값과 대조
 //  (2) 3.9% 는 국회를 통과한 예산의 총보수 인상률로만 말하고, 호봉별 금액은 '예상'으로만 쓴다. 상대 시점 표현이 없다
-//  (3) 2027 전체 호봉표를 싣지 않는다 — 예상 표는 대표 7행뿐, Dataset JSON-LD 없음
+//  (3) 2027 전체 호봉표를 싣지 않는다 — 광고 사이 예상 표는 대표 7행뿐, Dataset JSON-LD 없음. 마지막 광고 아래의 세후 표도 대표 호봉만
 //  (4) 광고 컴포넌트 순서 = 대응하는 2026 페이지와 1:1
 //  (5) 본문의 '2026년 호봉별 인상률'은 인사혁신처 2025 봉급표 원문 앵커로 재계산한 값과 같다
 //  (6) 제목은 검색어 형태('2027 교사 봉급표' 등)로 시작, 사이트명 제외 40자 이내 · 2026 페이지와 제목이 겹치지 않는다
 //  (7) 등록: 검색 인덱스, 2026 페이지·/civil-servant-pay-2027 에서 링크(마지막 광고 아래)
 //  (8) 확정표가 없는(PAY_FULL_2027 = null) 상태에서는 2027 전체표 섹션·Dataset 이 그려지지 않는다
+//  (9) 마지막 광고 아래에는 세후·수당 글만 있고, 그 표들은 모두 '예상'이나 '2026년'이라고 밝힌다(2026-12-26)
 // 이 파일은 '확정 전' 상태를 고정한다 — PAY_FULL_2027 에 원문 숫자를 넣어도 여기서는 null 로 강제해
 // 예상 체제 가드가 계속 돌게 한다. 확정 체제는 pay2027ConfirmedSlot.test.ts(가짜 확정 데이터)가 본다.
 import { createElement, type AnchorHTMLAttributes } from "react";
@@ -47,8 +48,12 @@ vi.mock("@/app/civil-servant-pay-2027/CivilPayForecastSelector", () => ({ defaul
 vi.mock("@/lib/payTablesFull2027", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/payTablesFull2027")>();
   const { PAY_2027_PAGES_PUBLISHED } = await import("@/config/siteDates");
-  return { ...actual, PAY_FULL_2027: null, PAY_2027_CONFIRMED: false, PAY_2027_PAGES_MODIFIED: PAY_2027_PAGES_PUBLISHED };
+  return { ...actual, PAY_FULL_2027: null, PAY_2027_CONFIRMED: false, PAY_2027_PAGES_MODIFIED: PAY_2027_PAGES_PUBLISHED, PAY_APPROVAL_2027: null };
 });
+vi.mock("@/lib/civilServantAllowances2027", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/civilServantAllowances2027")>()),
+  ALLOWANCE_DECREE_2027: null,
+}));
 
 import Teacher2027, { metadata as teacherMeta } from "@/app/teacher-pay-2027/page";
 import Police2027, { metadata as policeMeta } from "@/app/police-pay-2027/page";
@@ -192,6 +197,7 @@ const CASES = [
     entry: teacherForecastRows()[0],
     full2026: "/teacher-pay-2026#teacher-full-table",
     fullId: "teacher-full-table",
+    below: ["net-table", "jan-feb", "first-pay", "contract-teacher"],
   },
   {
     name: "/police-pay-2027",
@@ -204,6 +210,7 @@ const CASES = [
     entry: policeFireForecastRows("police")[0],
     full2026: "/police-pay-2026#police-full-table",
     fullId: "police-full-table",
+    below: ["police-net", "police-overtime", "police-investigation", "police-january"],
   },
   {
     name: "/firefighter-pay-2027",
@@ -216,28 +223,30 @@ const CASES = [
     entry: policeFireForecastRows("fire")[0],
     full2026: "/firefighter-pay-2026#fire-full-table",
     fullId: "fire-full-table",
+    below: ["fire-net", "fire-shift", "fire-january"],
   },
 ];
 
 describe("2027 직렬별 예상 페이지 — 메타", () => {
-  it.each(CASES)("$name: title 은 검색어로 시작, 사이트명 빼고 40자 이내, 예상 금액 표기", ({ meta, query, entry }) => {
+  it.each(CASES)("$name: title 은 검색어로 시작, 사이트명 빼고 40자 이내, '예상'과 세후를 밝힌다", ({ meta, query }) => {
     const m = metaStrings(meta);
     expect(m.title.startsWith(query), m.title).toBe(true);
     const bare = m.title.replace(/ \| 머니샐러리$/, "");
     expect(len(bare), bare).toBeLessThanOrEqual(40);
     expect(bare).toContain("예상");
-    expect(bare).toContain(`약 ${(entry.pay2027 / 10000).toFixed(1)}만원`);
+    expect(bare).toContain("세후");
     expect(m.ogTitle).toBe(m.title);
   });
 
-  it.each(CASES)("$name: description 80~120자, 국회 통과 예산·공포로 확정·대표 예상액", ({ meta, entry }) => {
+  it.each(CASES)("$name: description 80~125자, 공포되면 확정된다고 먼저 말하고 금액이 예상임을 밝힌다", ({ meta }) => {
     const m = metaStrings(meta);
     expect(len(m.description), m.description).toBeGreaterThanOrEqual(80);
-    expect(len(m.description), m.description).toBeLessThanOrEqual(120);
-    expect(m.description).toContain("국회 통과 예산");
-    expect(m.description).toContain(pct);
-    expect(m.description).toMatch(/공포로 확정|공포되면 정해집니다/);
-    expect(m.description).toContain(`약 ${won(entry.pay2027)}`);
+    expect(len(m.description), m.description).toBeLessThanOrEqual(125);
+    expect(m.description).toMatch(/^2027년 \S+ 봉급표는 보수규정이 공포되면 확정됩니다\./);
+    expect(m.description).toContain("세후");
+    // 세후 금액의 바탕이 예상 봉급이라고 적는다
+    expect(m.description.includes("예상") || m.description.includes(`인상률 ${pct}를 넣은`), m.description).toBe(true);
+    expect(m.description).not.toMatch(/확정됐|봉급표 확정/);
     expect(m.twDescription).toBe(m.description);
   });
 
@@ -273,22 +282,27 @@ describe("2027 직렬별 예상 페이지 — 본문·구조", () => {
 
   it.each(CASES)("$name: 2027 전체 호봉표 없음 — 예상 표는 대표 7행, Dataset JSON-LD 없음", ({ Page }) => {
     const { body, jsonLd } = render(Page);
-    const tables = body.match(/<table\b/g) ?? [];
-    expect(tables).toHaveLength(1);
+    // 광고 위와 광고 사이의 표는 하나뿐이다
+    const upper = body.slice(0, body.lastIndexOf("data-test-ad="));
+    expect(upper.match(/<table\b/g) ?? []).toHaveLength(1);
     const table = body.slice(body.indexOf("<table"), body.indexOf("</table>"));
     expect(table.match(/<tr\b/g)?.length).toBe(1 + 7);
     expect(table).toContain("2027 예상");
+    // 마지막 광고 아래의 세후 표도 대표 호봉만 — 확정표처럼 전 호봉을 싣지 않는다
+    for (const [t] of body.matchAll(/<table\b[\s\S]*?<\/table>/g)) expect(t.match(/<tr\b/g)!.length).toBeLessThanOrEqual(1 + 8);
     expect(jsonLd.some((d) => d["@type"] === "Dataset")).toBe(false);
     expect(jsonLd.some((d) => d["@type"] === "FAQPage")).toBe(true);
   });
 
-  it.each(CASES)("$name: 확정표 빈칸(null) — 2027 전체표 섹션이 그려지지 않는다", ({ Page, fullId }) => {
+  it.each(CASES)("$name: 확정표 빈칸(null) — 2027 전체표 섹션이 그려지지 않고, 마지막 광고 아래에는 세후·수당 글만 있다", ({ Page, fullId, below }) => {
     const { body } = render(Page);
     expect(body).not.toContain(`id="${fullId}"`);
     expect(body).not.toContain(`id="${fullId}-title"`);
-    // 마지막 광고(사이드바 쿠팡) 뒤에는 그리드 닫는 태그만 — 새 섹션 없음
     const tail = body.slice(body.lastIndexOf("data-test-ad="));
-    expect(tail).not.toContain("<section");
+    expect([...tail.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1])).toEqual(below);
+    expect(tail.match(/<section\b/g)).toHaveLength(below.length);
+    // 그 글들은 광고 위에 다시 나오지 않는다
+    for (const id of below) expect(body.indexOf(`id="${id}"`), id).toBeGreaterThan(body.lastIndexOf("data-test-ad="));
   });
 
   it.each(CASES)("$name: 발행일·수정일 = 봉급표 묶음 배포일 상수(siteDates.ts)", ({ Page, meta }) => {

@@ -122,7 +122,7 @@ export default function SkHynixBonusClient() {
     const d = payoutMode === "new" ? calc.neo : calc.stock100;
     const rows = [
       { when: "2027년 2월 (당해)", what: "현금", amount: d.cashNow },
-      { when: "2027년 4월 (당해)", what: "자사주 — 즉시 매도 가능", amount: d.stockNow },
+      { when: "2027년 중 (당해)", what: "자사주 — 즉시 매도 가능", amount: d.stockNow },
       { when: "2028년", what: "자사주 10% — 수령 즉시 처분 가능", amount: d.stockY1 },
       { when: "2029년", what: "자사주 10% — 수령 즉시 처분 가능", amount: d.stockY2 },
     ];
@@ -348,7 +348,7 @@ export default function SkHynixBonusClient() {
           ))}
         </div>
         <p className="mt-3 text-[11px] text-faint leading-relaxed">
-          자사주는 3개 시점(1월 실적 발표일·2월 현금 지급일·4월 주식 지급일)
+          자사주는 3개 시점(1월 실적 발표일·2월 현금 지급일·주식 지급일)
           종가 중 <strong>최저가</strong>로 주식 수를 산정하고, 지급 첫날 종가
           기준 가치가 산정액에 못 미치면 부족분을 현금으로 보전합니다(지급 후
           하락분은 보전 없음). 본 계산기는 주식 지급분을 산정액 가치로

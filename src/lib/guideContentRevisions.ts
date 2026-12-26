@@ -19,6 +19,7 @@ import { getGuideModifiedDate } from "./guideDates";
 import { GUIDE_CONTENT_REVISED_FACT_FIX_1101 } from "./guideContentRevisions.factFix1101";
 import { GUIDE_CONTENT_REVISED_RELAND_R1 } from "./guideContentRevisions.relandR1";
 import { GUIDE_CONTENT_REVISED_REVIEW_1225 } from "./guideContentRevisions.review1225";
+import { GUIDE_CONTENT_REVISED_SEASON_2027 } from "./guideContentRevisions.season2027";
 import { GUIDE_CONTENT_REVISED_TWO_HOME_LAW } from "./guideContentRevisions.twoHomeLaw";
 
 /** 여러 정정일 표를 합친다 — 같은 글이 둘 이상에 있으면 늦은 날짜 */
@@ -37,6 +38,7 @@ export const GUIDE_CONTENT_REVISED: Readonly<Record<string, string>> = mergeLate
   GUIDE_CONTENT_REVISED_FACT_FIX_1101,
   GUIDE_CONTENT_REVISED_RELAND_R1,
   GUIDE_CONTENT_REVISED_REVIEW_1225,
+  GUIDE_CONTENT_REVISED_SEASON_2027,
 );
 
 /** 가이드의 마지막 내용 수정일 = max(modifiedDate ?? publishedDate, 본문 정정일) */

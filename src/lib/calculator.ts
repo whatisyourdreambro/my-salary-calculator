@@ -109,7 +109,7 @@ export function calculateNetSalaryWithRates(
  // 2026-09-25(A17 CALC-01) 전에는 연간 세액을 추정해 12로 나눴고 건강·고용보험료 공제(§52)와
  // 특별공제가 빠져 급여명세서보다 소득세가 컸다. 표의 '특별소득공제 등'이 이를 반영한다.
  // - 장애인(200만)·경로우대(100만) 추가공제는 표에 없는 항목이라 같은 표 산식에 공제를 더해 추정.
- // - 중소기업 청년 감면은 표 산식의 산출세액에 조특법 §30 감면과 소득세법 §59③ 공제 축소를
+ // - 중소기업 청년 감면은 표 산식의 산출세액에 조특법 §30 감면과 조특령 §27⑨ 공제 축소를
  //   적용한다(/calc/smb-income-tax-break 와 같은 applySmeYouthReduction 헬퍼).
  const extraAnnualDeduction =
  advancedSettings.disabledDependents * 2000000 +

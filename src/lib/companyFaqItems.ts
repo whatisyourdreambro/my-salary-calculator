@@ -6,6 +6,7 @@
 // 서버 전용 — companyContentBuilder 가 전체 회사 데이터를 import 하므로 클라이언트에서 import 금지.
 
 import type { CompanyProfile } from "@/types/company";
+import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { getOfficialEntryPay, companySalaryTableRow } from "@/data/publicEntryPay";
 import { getPublicPay, publicPayGradeText, tenureYears } from "@/data/publicPay";
@@ -47,6 +48,7 @@ export function buildCompanyFaq(company: CompanyProfile | undefined) {
   const notes = getCompanyPayNotes(company.id);
   const average = company.disclosed ? undefined : notes?.average;
   const [averageItem, entryItem] = buildCompanySalaryFaq(company);
+  const bonusLine = COMPANY_BONUS_LINES[company.id];
 
   const items = [
     average
@@ -61,10 +63,13 @@ export function buildCompanyFaq(company: CompanyProfile | undefined) {
       question: `${koName} 신입 월급 실수령액은 얼마인가요?`,
       answer: `${koName} 신입의 월 실수령액은 약 ${monthlyNetLabel(entryTotal)}입니다. ${entryName} ${label(entryTotal)}을 12개월로 나눈 월평균(세전 약 ${label(entryTotal / 12)})에서 세금과 4대보험을 뺀 값으로, 연봉 실수령액 계산기와 같은 ${CURRENT_RATES_YEAR}년 세법·4대보험 요율에 본인 1명·비과세 식대 월 20만원을 적용했습니다.`,
     },
-    {
-      question: `${koName} 시니어 연봉은 신입 대비 얼마나 오르나요?`,
-      answer: `${koName} 시니어(6~10년차)의 세전 총연봉 추정은 약 ${label(seniorTotal)}으로, ${entryName} ${label(entryTotal)}보다 약 ${seniorGapPercent}% 높습니다.${publicPay ? ` 시니어는 공시 초임과 정규직 평균보수(평균 근속 ${tenureYears(publicPay.tenureMonths)}년, 성과급 포함) 사이를 근속으로 이은 자체 추정입니다.` : officialEntry ? " 신입은 공시 초임, 시니어는 자체 추정이라 기준이 다릅니다." : ""}`,
-    },
+    // 성과급을 확인한 회사는 그 답으로 바꾼다(2026-12-26) — 시니어 금액은 다음 질문에도 있다. 질문이 더 짧아 광고 위 줄이 늘지 않는다
+    bonusLine
+      ? { question: `${koName} 2027년 성과급은 언제 나오나요?`, answer: bonusLine.answer }
+      : {
+          question: `${koName} 시니어 연봉은 신입 대비 얼마나 오르나요?`,
+          answer: `${koName} 시니어(6~10년차)의 세전 총연봉 추정은 약 ${label(seniorTotal)}으로, ${entryName} ${label(entryTotal)}보다 약 ${seniorGapPercent}% 높습니다.${publicPay ? ` 시니어는 공시 초임과 정규직 평균보수(평균 근속 ${tenureYears(publicPay.tenureMonths)}년, 성과급 포함) 사이를 근속으로 이은 자체 추정입니다.` : officialEntry ? " 신입은 공시 초임, 시니어는 자체 추정이라 기준이 다릅니다." : ""}`,
+        },
     {
       question: `${koName} 대리·과장 직급 연봉은 얼마인가요?`,
       answer: `${koName} 대리급(주니어, 3~5년차)의 세전 총연봉 추정은 약 ${label(juniorTotal)}, 과장급(시니어, 6~10년차)은 약 ${label(seniorTotal)}입니다. 월 실수령액으로는 각각 약 ${monthlyNetLabel(juniorTotal)}, 약 ${monthlyNetLabel(seniorTotal)}입니다.${scale ? ` 규정에 적힌 직급별 ${scale.head}은 ${publicPayGradeText(scale)}입니다(${scale.rule.name}, ${scale.rule.revised} 개정). 수당과 성과급은 따로 붙습니다.` : ""}`,

@@ -18,9 +18,9 @@ describe("calc/layout — CalcAfterAdsLink 자리 (RL-29)", () => {
     }
     expect(at("<CalcAfterAdsLink />")).toBeLessThan(at("<TopicNextSteps />"));
     expect(at("<TopicNextSteps />")).toBeLessThan(at("<EditorialTrustNoteFromPath"));
-    // CalcNewsNote 바로 다음 형제가 CalcAfterAdsLink, 그 다음이 TopicNextSteps
+    // CalcNewsNote 다음은 그 상자를 대신하는 글(CalcArticle, 2026-12-26 — 없는 경로는 null), 그 다음이 CalcAfterAdsLink·TopicNextSteps
     expect(code.slice(at("<CalcNewsNote />")).replace(/\s+/g, "")).toMatch(
-      /^<CalcNewsNote\/><CalcAfterAdsLink\/><TopicNextSteps\/><EditorialTrustNoteFromPath[^>]*\/><\/>/,
+      /^<CalcNewsNote\/><CalcArticle\/><CalcAfterAdsLink\/><TopicNextSteps\/><EditorialTrustNoteFromPath[^>]*\/><\/>/,
     );
   });
 

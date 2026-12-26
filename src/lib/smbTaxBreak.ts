@@ -29,7 +29,7 @@
 //   2025-12-31 현재 종전 감면기간이 끝나지 않은 사람도 시행 이후 소득에는 새 규정을 적용한다.
 //   여기 계산값(청년 5년·90%, 그 외 3년·70%)은 2026년 규정이고 2027년 1권역 값과 같다. 권역 범위는 시행령 몫이다.
 //   // 갱신 슬롯: 조특법 시행령 공포(권역 범위) — 확정되면 권역 선택을 넣을지 정한다
-// - 소득세법 §59③: 조특법 §30 감면을 받는 경우 근로소득세액공제액은
+// - 조특령 §27⑨: 조특법 §30 감면을 받는 경우 근로소득세액공제액은
 //   공제액 × (1 − 감면세액/산출세액) 으로 축소된다(연동 규정).
 //   ★이 축소를 반영하지 않으면 홈택스·연말정산 결과와 불일치한다.
 //
@@ -125,7 +125,7 @@ export interface SmbTaxBreakResult {
   reductionCapped: boolean;
   /** 근로소득세액공제 — 감면 미적용 시 (소득세법 §59①②) */
   creditBefore: number;
-  /** 근로소득세액공제 — 연동 축소 후 (소득세법 §59③) */
+  /** 근로소득세액공제 — 연동 축소 후 (조특령 §27⑨) */
   creditAfter: number;
   /** 결정세액(근사) — 감면 미적용 시 */
   finalTaxWithout: number;
@@ -157,14 +157,14 @@ export interface SmeYouthReductionInput {
 export interface SmeYouthReductionResult {
   /** 감면세액 = min(반올림(산출세액 × 감면율), 한도) */
   reduction: number;
-  /** 연동 축소 후 근로소득세액공제 = 공제액 × (1 − 감면세액/산출세액) (소득세법 §59③) */
+  /** 연동 축소 후 근로소득세액공제 = 공제액 × (1 − 감면세액/산출세액) (조특령 §27⑨) */
   creditAfter: number;
   /** 한도(200만원)에 걸렸는지 여부 */
   capped: boolean;
 }
 
 /**
- * 조특법 §30 감면 + 소득세법 §59③ 근로소득세액공제 연동 축소 — 순수 헬퍼.
+ * 조특법 §30 감면 + 조특령 §27⑨ 근로소득세액공제 연동 축소 — 순수 헬퍼.
  * /calc/smb-income-tax-break(computeSmbTaxBreak)와 calculator.ts 의 '중소기업 청년'
  * 스위치가 같은 산식을 쓰도록 추출했다 (2026-09-25 CALC-09 — 종전 calculator.ts 는
  * 세액공제 뒤 금액에 90%·200만 한도를 적용해 한도가 걸리는 구간에서 절감액을 최대
@@ -179,7 +179,7 @@ export function applySmeYouthReduction({
   // 조특법 §30: 감면세액 = 산출세액 × 감면율 (급여 전액 감면대상 가정), 한도 200만
   const rawReduction = calculatedTax * rate;
   const reduction = Math.min(Math.round(rawReduction), cap);
-  // 소득세법 §59③ 연동: 근로소득세액공제 × (1 − 감면세액/산출세액)
+  // 조특령 §27⑨ 연동: 근로소득세액공제 × (1 − 감면세액/산출세액)
   const creditAfter =
     calculatedTax > 0 ? earnedIncomeCredit * (1 - reduction / calculatedTax) : 0;
   return { reduction, creditAfter, capped: rawReduction > cap };
@@ -219,7 +219,7 @@ export function computeSmbTaxBreak(input: SmbTaxBreakInput): SmbTaxBreakResult {
   );
   const calculatedTax = calcIncomeTax2026(taxBase);
 
-  // ── 조특법 §30 감면(산출세액 × 감면율, 한도 200만) + 소득세법 §59③ 공제 연동 축소
+  // ── 조특법 §30 감면(산출세액 × 감면율, 한도 200만) + 조특령 §27⑨ 공제 연동 축소
   //    — calculator.ts '중소기업 청년' 스위치와 같은 헬퍼 (applySmeYouthReduction)
   const creditBefore = earnedIncomeTaxCredit2026(calculatedTax, annual);
   const {

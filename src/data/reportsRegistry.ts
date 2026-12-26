@@ -13,10 +13,13 @@ import {
 import { dartReportStats } from "@/lib/salary-data/dartReport";
 import { DART_INJECTION_DATE } from "@/data/dart/dartInjection";
 import { BONUS_PROFILES } from "@/data/bonusData";
+import { BONUS_SEASON_ROWS, BONUS_SEASON_UPDATED } from "@/data/bonusSeason2027";
 
 // 성과급 리포트(serp 전략 2호 과제) 카운트 — bonusData 단일 소스에서 파생 (하드코딩 금지 원칙)
 const bonusCompanyCount = new Set(BONUS_PROFILES.map((p) => p.calcSlug)).size;
 const bonusPayoutCount = BONUS_PROFILES.reduce((s, p) => s + p.payouts.length, 0);
+// 회사별 한 표(2026-12-26)의 회사 수
+const bonusSeasonCount = new Set(BONUS_SEASON_ROWS.flatMap((row) => row.companies.map(([id]) => id))).size;
 
 /** ISO YYYY-MM-DD 문자열 중 늦은 날짜 (사전순 = 시간순) */
 const laterIsoDate = (a: string, b: string) => (a >= b ? a : b);
@@ -59,29 +62,36 @@ export interface ReportMeta {
    * /insights 카드·RSS 는 title 그대로 — 카드 제목이 길어지면 목록 광고가 내려가는 폭이 생긴다(code51-01, 2026-10-06).
    */
   seoTitle?: string;
+  /** 내려받는 자료(CSV·JSON·Dataset JSON-LD)의 이름과 설명 — 쪽 제목·설명과 자료의 내용이 다를 때만 */
+  datasetTitle?: string;
+  datasetDescription?: string;
 }
 
 export const reportsRegistry: ReportMeta[] = [
   {
     slug: "bonus-payout-history-2026",
-    // 회사·건수는 bonusData 단일 소스에서 파생 — 하드코딩 금지
-    title: `2026 대기업 성과급 지급률 기록 — ${bonusCompanyCount}개사 ${bonusPayoutCount}건`,
-    // 검색어 '총정리·전수' 는 검색 제목에만 (code51-01) — /insights 카드 제목은 10/4 문구 유지
-    seoTitle: `2026 대기업 성과급 지급률 총정리 — ${bonusCompanyCount}개사 ${bonusPayoutCount}건 전수`,
-    description: `삼성전자 TAI·OPI, SK하이닉스 PS, 현대차 임단협 성과급 등 국내 대기업 ${bonusCompanyCount}개사의 성과급 지급률 기록 ${bonusPayoutCount}건을 기존 보도·공시 출처에서 집계. 지급 상태는 원문 기준 분류이며 실제 지급을 재검증한 값이 아닙니다. 월 기본급 대비·연봉 대비·정액 세 기준을 분리해 왜곡 없이 비교. 출처 표기 시 자유 인용.`,
+    // 회사 수는 bonusSeason2027 에서 파생 — 하드코딩 금지
+    title: `2027 대기업 성과급 지급일·지급률 — 회사 ${bonusSeasonCount}곳`,
+    seoTitle: "2027년 대기업 성과급 지급일·지급률 표 — 회사별 세후",
+    description: `회사 ${bonusSeasonCount}곳이 가장 최근에 성과급을 준 날과 비율, 연봉 6,000만원일 때 세후 금액을 출처 기사와 함께 한 표에 모았습니다. 삼성·SK하이닉스·LG·은행·보험·조선·자동차, 2027년 발표도 같은 줄에 적습니다.`,
+    // 내려받는 자료(CSV·JSON)는 종전의 지급률 기록 세 표 — 자료 설명은 그 표에 맞춘다
+    datasetTitle: `2026 대기업 성과급 지급률 기록 — ${bonusCompanyCount}개사 ${bonusPayoutCount}건`,
+    datasetDescription: `삼성전자 TAI·OPI, SK하이닉스 PS, 현대차 임단협 성과급 등 국내 대기업 ${bonusCompanyCount}개사의 성과급 지급률 기록 ${bonusPayoutCount}건을 기존 보도·공시 출처에서 집계. 지급 상태는 원문 기준 분류이며 실제 지급을 재검증한 값이 아닙니다. 월 기본급 대비·연봉 대비·정액 세 기준을 분리해 왜곡 없이 비교. 출처 표기 시 자유 인용.`,
     publishedDate: "2026-08-23",
-    // 2026-11-18 R4 BONUS1(RL-16 핸드오프, N2-app-data-pages-01 6단계): 이 리포트 표의 행이 바뀐 실제 수정일(KST)로 올리고 sitemapDate 는 지웠다 —
-    // 삼성SDI 전자재료 행 연도, LG엔솔 두 행 연도·note, SK하이닉스 PI note 지급일, LG화학 행 출처. 화면 '최종 갱신' 칩은 광고 위라 R4 측정 게시에서 실측.
-    // 2026-12-25: 삼성전자·삼성디스플레이 TAI 와 카카오 행이 바뀌었다. 화면 칩은 광고 위라 이 게시의 폭 측정에 넣는다.
-    updatedDate: "2026-12-25",
+    // 회사별 한 표의 '마지막으로 바뀐 날'과 같다 — 발표가 나서 표를 고치면 그 날짜가 여기(사이트맵·RSS·화면 칩)까지 온다
+    updatedDate: BONUS_SEASON_UPDATED,
     keywords: [
-      "성과급 지급률",
       "대기업 성과급",
+      "성과급 지급일",
+      "2027년 성과급",
+      "성과급 지급률",
+      "성과급 세후",
+      "OPI",
+      "PS",
+      "공공기관 성과급",
       "삼성전자 성과급",
       "SK하이닉스 PS",
-      "OPI 지급률",
       "성과급 순위",
-      "머니샐러리 데이터 리포트",
     ],
   },
   {

@@ -61,6 +61,15 @@ export function getStaffPayByCorp(corpCode: string | undefined): StaffPay | null
   };
 }
 
+/** 평균 근속(년) — 회사 전체 값이 공시에 없으면 남녀 근속을 직원 수로 평균한다. 직원의 80%를 덮지 못하면 undefined */
+export function averageTenure(c: { avgTenureYears?: number; employeeCount: number }, staff: StaffPay | null): number | undefined {
+  if (c.avgTenureYears != null) return Math.round(c.avgTenureYears * 10) / 10;
+  const cells = [staff?.men, staff?.women].filter((cell) => cell != null);
+  const people = cells.reduce((n, cell) => n + cell[0], 0);
+  if (!people || cells.some((cell) => cell[1] === null) || people < c.employeeCount * 0.8) return undefined;
+  return Math.round((cells.reduce((n, cell) => n + cell[0] * cell[1]!, 0) / people) * 10) / 10;
+}
+
 export const getStaffPayByCompany = (companyId: string): StaffPay | null => getStaffPayByCorp(corpCodeMap[companyId]?.corpCode);
 
 const won = (manwon: number) => formatManwonKorean(manwon);

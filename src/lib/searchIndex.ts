@@ -96,8 +96,8 @@ const seasonPages: SearchEntry[] = [
  { title: "2027 공무원 봉급표 — 인상률과 호봉별 월급", href: "/civil-servant-pay-2027", category: "시즌", description: "총보수 3.9% 인상·9급~5급 호봉별 월급·확정 일정", priority: 1 },
  // 2027 직렬별 봉급표 3종 (2026-12-26 공개) — 설명은 봉급표 공포 전후 모두 맞는 말만 쓴다
  { title: "2027 교사 봉급표", href: "/teacher-pay-2027", category: "시즌", description: "9호봉~40호봉 2027년 월급·2026년 대비 차이·교원 수당", priority: 1 },
- { title: "2027 경찰 봉급표", href: "/police-pay-2027", category: "시즌", description: "순경~경정 2027년 월급·위험근무수당 개정안", priority: 2 },
- { title: "2027 소방공무원 봉급표", href: "/firefighter-pay-2027", category: "시즌", description: "소방사~소방령 2027년 월급·화재진화수당 개정안", priority: 2 },
+ { title: "2027 경찰 봉급표", href: "/police-pay-2027", category: "시즌", description: "순경~경정 2027년 월급·위험근무수당 개정", priority: 2 },
+ { title: "2027 소방공무원 봉급표", href: "/firefighter-pay-2027", category: "시즌", description: "소방사~소방령 2027년 월급·화재진화수당 개정", priority: 2 },
  // 2026-08-31 — R2 신규 8건 (연말정산 시즌 패키지·뉴스 트리거·이직)
  { title: "맞벌이 연말정산 몰아주기 계산기", href: "/calc/dual-income-year-end", category: "계산기", description: "자녀공제·의료비 귀속 시나리오별 부부 합산 세액 비교", priority: 1 },
  { title: "기부금 세액공제 계산기", href: "/donation-tax-credit-2026", category: "계산기", description: "정치자금·고향사랑 전액공제·종교 10% 한도·10년 이월", priority: 1 },
@@ -161,7 +161,7 @@ const toolPages: SearchEntry[] = [
  { title: "2027 연봉 실수령액 표", href: "/table/2027/annual", category: "도구", description: "최저임금 223.6만·연금 5% 반영", priority: 1 },
  { title: "2027 월급 실수령액 표", href: "/table/2027/monthly", category: "도구" },
  { title: "공시기업 공시 연봉 DB", href: "/salary-db/listed", category: "도구", description: "DART 사업보고서 기준 — 추정 0" },
- { title: "공기업·공공기관 연봉 순위 (신입 초봉)", href: "/public-institutions", category: "계산기", description: "공기업·준정부기관·지방공기업 521곳의 신입 초봉·평균연봉 공시와 실수령액 계산", priority: 1 },
+ { title: "공기업·공공기관 연봉 순위", href: "/public-institutions", category: "계산기", description: "공공기관·지방공기업 521곳의 신입 초봉·평균연봉과 실수령액 계산", priority: 1 },
  { title: "연봉 인상률 TOP 100 (공시기업)", href: "/salary-db/listed/top-raise", category: "도구", description: "공시 기준 전년비 인상률 순위" },
  // 2026-09-02 전면 최적화 (운영자 지시) — /tools 트리(리프 29종)·허브·전역 진입로가 헤더 검색 0건이던 갭 해소 (제목은 각 페이지 메타 기준)
  { title: `성과급 계산기 ${bonusCalcCountKo} 허브`, href: "/calc/bonus-calculators", category: "도구", description: "회사별 지급률·시즌 캘린더", priority: 1 },
@@ -196,7 +196,7 @@ const toolPages: SearchEntry[] = [
  { title: "만 나이 계산기", href: "/tools/date/age", category: "계산기", description: "생년월일로 오늘 기준 만 나이 확인" },
  { title: "D-Day 계산기", href: "/tools/date/d-day", category: "계산기", description: "기준 날짜까지 남은 날과 지난 날" },
  { title: "근무일수 계산기", href: "/tools/date/work-days", category: "계산기", description: "시작일·종료일 사이의 근무일 수" },
- { title: "2026 대기업 연봉 순위 TOP 30", href: "/salary-db/ranking", category: "도구", description: "시니어 기준 총보상 랭킹", priority: 2 },
+ { title: "대기업 연봉 순위 TOP 100", href: "/salary-db/ranking", category: "도구", description: "공시 평균연봉과 신입 초봉", priority: 2 },
  { title: "머니샐러리 데이터 리포트", href: "/insights", category: "도구", description: "연봉·성과급 데이터 분석" },
  { title: "내 블로그에 계산기 위젯 달기", href: "/embed", category: "도구", description: "무료 임베드 위젯" },
  { title: "주제별 종합 가이드", href: "/hub", category: "도구", description: "FIRE·투자·부동산·절세·커리어" },

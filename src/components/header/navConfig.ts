@@ -60,6 +60,7 @@ export const navConfig: NavItem[] = [
   description: `삼성·SK하이닉스 등 회사별 성과급 계산기 ${bonusCalcCountKo}`,
   items: [
    { name: `성과급 계산기 전체 보기 (${bonusCalcCountKo})`, href: "/calc/bonus-calculators", description: "회사별 지급률·시즌 캘린더 허브" },
+   { name: "회사별 성과급 지급일·지급률 표", href: "/insights/bonus-payout-history-2026", description: "54곳의 최근 지급일과 세후 금액, 2027년 발표" },
    { name: "삼성전자 성과급 시뮬레이터", href: "/calc/samsung-bonus", description: "OPI + TAI 사업부별 분배 + 다년도 RSU", badge: "HOT" },
    { name: "SK하이닉스 PS·PI 계산기", href: "/calc/sk-hynix-bonus", description: "PS(영업이익 10%) + PI(반기 150%)", badge: "HOT" },
    // 현대차·기아 2026 임협 타결 반영 (운영자 승인 2026-09-03) — 매년 8~9월 타결 시 갱신
@@ -138,8 +139,8 @@ export const navConfig: NavItem[] = [
    { name: "소방 봉급표 2026", href: "/firefighter-pay-2026", description: "소방사~소방경 계급×호봉" },
    // 2027 직렬별 봉급표 (2026-12-26 공개) — 일반직 2027 은 시즌 메뉴에 있다. 설명은 봉급표 공포 전후 모두 맞는 말만.
    { name: "2027 교사 봉급표", href: "/teacher-pay-2027", description: "호봉별 월급·2026년 대비", badge: "NEW" },
-   { name: "2027 경찰 봉급표", href: "/police-pay-2027", description: "계급별 월급·수당 개정안", badge: "NEW" },
-   { name: "2027 소방 봉급표", href: "/firefighter-pay-2027", description: "계급별 월급·수당 개정안", badge: "NEW" },
+   { name: "2027 경찰 봉급표", href: "/police-pay-2027", description: "계급별 월급·수당 개정", badge: "NEW" },
+   { name: "2027 소방 봉급표", href: "/firefighter-pay-2027", description: "계급별 월급·수당 개정", badge: "NEW" },
    { name: "2027 연봉 실수령액 표", href: "/table/2027/annual", description: "연금 5% 인상 반영", badge: "SEASON" },
    { name: "2027 월급 실수령액 표", href: "/table/2027/monthly", description: "월급 기준 조회" },
    { name: "2026 연봉 실수령액 표", href: "/table/2026/annual", description: "2,400만~2억 한눈" },

@@ -50,7 +50,8 @@ import { CITATION_POLICY_URL } from "@/lib/citationPolicy";
 // Dataset temporalCoverage·variableMeasured (2026-11-15 SEASONC — JSON-LD 만, 화면 불변)
 import { companyDatasetCoverage, companyDatasetVariables } from "@/lib/companyDatasetMeta";
 import { getPublicPay, publicEntryWon, publicPayCards } from "@/data/publicPay";
-import { nearestStaticSalaryAmount } from "@/lib/salaryRedirect";
+import { nearestStaticSalaryAmount, salaryReportHref } from "@/lib/salaryRedirect";
+import { COMPANY_BONUS_SLUG } from "@/lib/companyNextSteps";
 
 export const dynamic = "force-static";
 
@@ -162,6 +163,8 @@ export default async function CompanyDetailPage({
  company={company}
  summary={company.id === "samsung-electronics" ? <SamsungCompanySummary company={company} dartSalaryManwon={dartSalaryManwon} /> : undefined}
  publicCards={publicPay ? publicPayCards(publicPay) : undefined}
+ entryHref={salaryReportHref(company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0)) ?? undefined}
+ bonusHref={COMPANY_BONUS_SLUG[company.id] ? `/calc/${COMPANY_BONUS_SLUG[company.id]}` : undefined}
  publicEntry={publicPay && officialEntryWon ? { base: officialEntryWon - publicPay.entryBonus * 1000, total: officialEntryWon } : undefined}
  />
 

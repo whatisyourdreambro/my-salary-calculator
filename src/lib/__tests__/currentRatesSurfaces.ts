@@ -69,7 +69,18 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
   {
     id: `상장사 lite /salary-db/listed/${listed.stockCode} 요약·산출 기준`,
     load: async () => strip(renderToStaticMarkup(await (await import("@/app/salary-db/listed/[stockCode]/page")).default({ params: Promise.resolve({ stockCode: listed.stockCode }) }))),
-    expected: (y) => [`${y}년 세법 기준(국민연금 `],
+    // 2026-12-26 첫 표가 연차별 연봉과 세후 월급으로 바뀌었다 — 제목의 해와 세후의 요율 연도가 함께 넘어간다
+    expected: (y) => [`${listed.nameKo} 연봉 ${y}`, `세후는 ${y}년 요율, 본인 1명, 비과세 월 20만원으로 셈했습니다.`],
+  },
+  {
+    id: "업종 순위 /salary-db/listed/industry/securities h1·광고 아래 세후 월급",
+    load: async () => {
+      const params = () => ({ params: Promise.resolve({ industryId: "securities" }) });
+      const page = await (await import("@/app/salary-db/listed/industry/[industryId]/page")).default(params());
+      const below = await (await import("@/app/salary-db/@below/listed/industry/[industryId]/page")).default(params());
+      return strip(renderToStaticMarkup(page) + renderToStaticMarkup(createElement("div", null, below)));
+    },
+    expected: (y) => [`증권사 연봉 순위 ${y}</h1>`, `${y}년 요율로 셈한 세후 월급입니다.`],
   },
   {
     id: "/widget/bonus",
@@ -128,9 +139,10 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
     expected: (y) => [`이 비교기는 ${y}년 4대보험 요율과 근로소득 간이세액표(2026년 3월 1일 지급분부터)로 월 실수령을 계산하는 비교용 모델입니다.`],
   },
   {
-    id: "/salary-db/ranking 홈 계산기 카드",
-    load: async () => render((await import("@/app/salary-db/ranking/page")).default),
-    expected: (y) => [`${y} 세법 기준 5초 계산`],
+    id: "/salary-db/ranking h1·홈 계산기 카드·광고 아래 세후 월급",
+    load: async () =>
+      render((await import("@/app/salary-db/ranking/page")).default) + render((await import("@/app/salary-db/@below/ranking/page")).default),
+    expected: (y) => [`<span class="text-electric">${y}</span></h1>`, `${y} 세법 기준 5초 계산`, `열두 달로 나눠 ${y}년 요율로 셈했습니다.`],
   },
   {
     id: "/tools/finance/bonus 배지",

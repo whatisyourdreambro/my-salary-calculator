@@ -353,9 +353,9 @@ export default function ListedAvgSalaryTop100Report() {
             <p className="text-xs font-black uppercase tracking-widest text-electric mb-2">
               함께 보기 · 랭킹
             </p>
-            <p className="font-bold text-navy text-sm mb-1">대기업 연봉 순위 TOP 30</p>
+            <p className="font-bold text-navy text-sm mb-1">대기업 연봉 순위</p>
             <p className="text-xs text-muted-blue mb-2">
-              시니어 총보상 기준 순위 — 본 리포트의 공시 평균과 다른 각도
+              신입 초봉과 세후 월급 — 큰 회사끼리 공시 평균을 견준 순위
             </p>
             <span className="text-xs font-bold text-electric inline-flex items-center gap-1">
               보러 가기 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" aria-hidden />

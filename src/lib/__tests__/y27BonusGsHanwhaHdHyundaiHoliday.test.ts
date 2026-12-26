@@ -64,13 +64,11 @@ describe("입력과 화면 읽기", () => {
 });
 
 describe("명절 상여금", () => {
-  it("제목은 '설 상여금'으로 시작하고 연도가 없으며, 설명은 2027년 설 날짜로 시작한다", () => {
-    const title = JSON.stringify(holidayMeta.title);
-    expect(title).toContain("설 상여금·명절 보너스 세금 계산기");
-    expect(title).toContain("휴가비");
-    expect(title).not.toMatch(/20\d\d/);
-    expect(String(holidayMeta.description)).toMatch(/^2027년 설은 2월 7일\(일\)입니다\./);
-    expect(new Date(Date.UTC(2027, 1, 7)).getUTCDay()).toBe(0);
+  it("제목은 '2027 설 상여금'으로 시작하고, 설명은 표의 범위와 연휴 날짜를 적는다", () => {
+    expect(JSON.stringify(holidayMeta.title)).toContain("2027 설 상여금 세후 금액표");
+    expect(String(holidayMeta.description)).toMatch(/^설 상여금 30만~200만원을 연봉 3,000만~6,000만원에서/);
+    expect(String(holidayMeta.description)).toContain("2027년 2월 6~9일");
+    expect(new Date(Date.UTC(2027, 1, 7)).getUTCDay()).toBe(0); // 설날은 일요일 — 9일이 대체공휴일
   });
   it("빈 값·0 은 0원이다", () => {
     expect(calcBonusNet(0, 0).net).toBe(0);

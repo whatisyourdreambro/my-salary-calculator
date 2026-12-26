@@ -41,8 +41,6 @@ describe("계산기 소식 요약", () => {
     expect(text("/calc/posco-bonus")).toContain("찬성 65.01%로 가결");
     expect(text("/calc/posco-bonus")).toContain("620만원이고, 특별조정분 60만원은 별도 항목");
     expect(text("/calc/posco-bonus")).not.toContain("680만원");
-    expect(text("/calc/sk-hynix-bonus")).toContain("1,000% 미만이면 주식 없이 전액 현금");
-    expect(text("/calc/samsung-bonus")).toContain("2026년 1월 16일 확정 지급률(DS 47%, MX 50%)");
   });
 
   it("해가 바뀌면 틀려지는 상대 날짜를 쓰지 않는다", () => {

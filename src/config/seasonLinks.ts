@@ -218,6 +218,8 @@ export const SEASON_TOP_JAN: SeasonLink[] = [
   },
   // 2026-11-15 SEASONA(감사 lib ideas[4]): 성과급 내 집 마련 계산기 푸터 전용 — DEC 와 같은 이름·order.
   { href: "/calc/bonus-home-plan", footer: { name: "성과급 내 집 마련 계산기", order: 31 } },
+  // 2026-12-26: 1~2월에 가장 많이 묻는 '회사별 성과급 언제·몇 %' 한 표
+  { href: "/insights/bonus-payout-history-2026", footer: { name: "회사별 성과급 지급일 표", order: 33 } },
 ];
 
 // ── 활성 세트 선택 (S1-1, 2026-09-11) — 사람이 한 줄 바꾸지 않는다 ─────────────

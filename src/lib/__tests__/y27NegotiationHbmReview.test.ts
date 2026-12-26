@@ -55,7 +55,7 @@ describe("삼성 임금협상 쪽 — 보도에 있는 것만", () => {
     expect(page).toContain("지급 여부나 시기가 달라질 수 있으니");
     expect(page).not.toContain("시기나 금액이 달라질 수");
     expect(page).toContain("법원에 신청(가처분)할");
-    expect(shown("src/app/calc/samsung-bonus/page.tsx")).toContain("주주총회와 법원 결정에 따라 지급 여부나 시기가 달라질 수 있습니다.");
+    expect(shown("src/app/calc/samsung-bonus/page.tsx")).toContain("3월 정기 주주총회 의결이 조건이며, 한 주주단체 대표가 2026년 12월 14일 이 조항을 두고 소송을 냈습니다");
   });
 
   it("HBM 글 카드가 그 글에서 뺀 자산 배분을 약속하지 않는다", () => {

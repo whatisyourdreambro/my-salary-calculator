@@ -51,8 +51,7 @@ describe("회사 소식과 작은 정정", () => {
 
   it("포스코는 2026년 임금협상 타결 내용을 적는다", () => {
     const c = guide("lg-hyundai-posco-bonus-2026").content;
-    expect(c).toContain("일시금 620만원 + 특별조정분 60만원");
-    expect(c).toContain("11월 28일 타결");
+    expect(c).toContain("2026년 11월 28일에 타결돼 일시금 620만원과 특별조정분 60만원");
   });
 
   it("서로 어긋나거나 틀린 설명이 없다", () => {
