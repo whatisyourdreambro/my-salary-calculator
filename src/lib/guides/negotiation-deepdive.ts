@@ -28,7 +28,7 @@ export const negotiationGuides = [
  publishedDate: "2026-04-20",
  views: 0,
  content: `
-<p class="lead">처우협의 메일에는 <strong>금액의 기준(계약연봉인지 원천징수 총급여인지), 입사할 수 있는 날, 언제까지 답할지</strong>를 적습니다. 회사가 정한 기한이 있으면 답이 그날까지 도착해야 합니다(민법 제528조).</p>
+<p class="lead">처우협의 메일에 답할 때는 <strong>금액의 기준(계약연봉인지 원천징수 총급여인지), 입사할 수 있는 날, 언제까지 답할지</strong>를 적습니다. 회사가 정한 기한이 있으면 답이 그날까지 도착해야 합니다(민법 제528조).</p>
 
 <h2>상황별로 보낼 메일</h2>
 <table class="w-full text-sm sm:break-keep">

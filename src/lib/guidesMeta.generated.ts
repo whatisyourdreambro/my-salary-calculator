@@ -980,7 +980,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-20",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3437
+  "contentChars": 3442
  },
  {
   "slug": "job-change-salary-jump-2026",

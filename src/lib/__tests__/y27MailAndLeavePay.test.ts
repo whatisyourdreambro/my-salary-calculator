@@ -245,7 +245,7 @@ describe("4) 제목·설명·카드·링크·출처", () => {
   });
 
   it("자주 묻는 질문이 검색용 자료(FAQPage)로도 읽힌다", () => {
-    expect(extractGuideFaqs(full(MAIL))).toHaveLength(4);
+    expect(extractGuideFaqs(full(MAIL))).toHaveLength(5);
     expect(extractGuideFaqs(full(LEAVE))).toHaveLength(3);
   });
 });
