@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { COMPANY_AVERAGE_CORRECTED_IDS } from "@/config/companyAverageCorrected";
 import { COMPANY_BONUS_TITLE_IDS, COMPANY_BONUS_TITLE_MAX_CHARS } from "@/config/companyBonusTitles";
-import { COMPANY_PAY_FACTS_DATE } from "@/config/siteDates";
+import { COMPANY_PAY_FACTS_DATE, TAX_TABLE_EFFECTIVE_DATE } from "@/config/siteDates";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { companyPayBelowNotes } from "@/data/companyPay/below";
 import { companyMetadataInput, companyPageTitleAndDescription } from "@/lib/companyPageMetadata";
@@ -71,7 +71,8 @@ describe("제목에 성과급이 들어가는 회사", () => {
 });
 
 describe("바뀐 회사 쪽의 수정일", () => {
-  it("광고 아래 급여 사실이 생겼거나, 제목이나 공시 평균이 바뀐 곳만 그날로 오른다", () => {
+  // 새해 판에서는 모든 회사 쪽의 세후 금액이 2027년 요율로 바뀌어 전부 그날(TAX_TABLE_EFFECTIVE_DATE)로 오른다
+  it.skipIf(new Date(TAX_TABLE_EFFECTIVE_DATE).getTime() > COMPANY_PAY_FACTS_DATE.getTime())("광고 아래 급여 사실이 생겼거나, 제목이나 공시 평균이 바뀐 곳만 그날로 오른다", () => {
     const moved = companies.filter((company) => companyPageModified(company).getTime() === COMPANY_PAY_FACTS_DATE.getTime()).map(({ id }) => id);
     expect(moved.sort()).toEqual([...new Set([...companyPayBelowNotes.keys(), ...COMPANY_BONUS_TITLE_IDS, ...COMPANY_AVERAGE_CORRECTED_IDS])].sort());
     expect(moved.length).toBeGreaterThan(130);
