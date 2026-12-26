@@ -428,7 +428,7 @@ export const negotiationGuides = [
 
  {
  slug: "career-change-mid-level",
- title: "직급별 연봉 2026 — 사원, 대리·과장·차장·부장, 임원",
+ title: "직급별 연봉 2027 — 사원, 대리·과장·차장·부장, 임원",
  description: "사무직 사원급 4,135만·대리 5,404만·과장 7,546만·부장 9,255만원(2024년 추정).",
  category: "커리어",
  tags: ["경력 이직", "시니어", "리더십", "임원"],

@@ -29,7 +29,7 @@ export const companyRealEstateGuides = [
  // ─────────────────────────────────────────────────
  {
  slug: "big-corp-vs-mid-2026",
- title: "대기업·중견기업·중소기업 평균 연봉 2026: 나이·경력별",
+ title: "대기업·중견기업·중소기업 평균 연봉 2027: 나이·경력별",
  description: "2024년 말 월평균은 대기업 613만원, 중소기업 307만원. 중견기업 연봉은 5,135만원(잡코리아).",
  category: "커리어",
  tags: ["대기업", "중견기업", "스타트업", "이직"],
@@ -257,7 +257,7 @@ ${JOBKOREA_PAY_BY_YEARS.map(([years, big, mid, small]) => row(years, annualCellS
 
  {
  slug: "industry-best-jobs-2026",
- title: "생산직·사무직 연봉 평균 2026 — 고졸 생산직, 경력별",
+ title: "생산직·사무직 연봉 평균 2027 — 고졸 생산직, 경력별",
  description: "2025년 평균 연봉은 사무직 5,930만원, 생산직 5,058만원(고졸 4,888만원)입니다.",
  category: "커리어",
  tags: ["연봉 순위", "AI 엔지니어", "반도체 연봉", "고연봉 직군"],

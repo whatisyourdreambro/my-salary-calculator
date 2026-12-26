@@ -1054,7 +1054,7 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "career-change-mid-level",
-  "title": "직급별 연봉 2026 — 사원, 대리·과장·차장·부장, 임원",
+  "title": "직급별 연봉 2027 — 사원, 대리·과장·차장·부장, 임원",
   "description": "사무직 사원급 4,135만·대리 5,404만·과장 7,546만·부장 9,255만원(2024년 추정).",
   "category": "커리어",
   "tags": [
@@ -1193,7 +1193,7 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "big-corp-vs-mid-2026",
-  "title": "대기업·중견기업·중소기업 평균 연봉 2026: 나이·경력별",
+  "title": "대기업·중견기업·중소기업 평균 연봉 2027: 나이·경력별",
   "description": "2024년 말 월평균은 대기업 613만원, 중소기업 307만원. 중견기업 연봉은 5,135만원(잡코리아).",
   "category": "커리어",
   "tags": [
@@ -1245,7 +1245,7 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "industry-best-jobs-2026",
-  "title": "생산직·사무직 연봉 평균 2026 — 고졸 생산직, 경력별",
+  "title": "생산직·사무직 연봉 평균 2027 — 고졸 생산직, 경력별",
   "description": "2025년 평균 연봉은 사무직 5,930만원, 생산직 5,058만원(고졸 4,888만원)입니다.",
   "category": "커리어",
   "tags": [

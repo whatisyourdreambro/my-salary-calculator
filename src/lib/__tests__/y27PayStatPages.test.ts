@@ -28,6 +28,7 @@ import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { pageContentRevision } from "@/config/pageContentRevisions";
 import { allCompanies } from "@/data/companies";
 import * as stats from "@/data/payStats2026";
+import { GUIDE_RATE_SWITCH_DAY } from "@/lib/guideReview20270101";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { koGuides } from "@/lib/guidesContent";
@@ -75,9 +76,9 @@ const HTML: Record<string, string> = {
 describe("제목·설명·날짜", () => {
   it("제목은 찾는 말로 시작하고 34자를 넘지 않는다", () => {
     const starts: Record<string, [title: string, start: string]> = {
-      [SIZE]: [guide(SIZE).title, "대기업·중견기업·중소기업 평균 연봉 2026"],
-      [GRADE]: [guide(GRADE).title, "직급별 연봉 2026"],
-      [WORK]: [guide(WORK).title, "생산직·사무직 연봉 평균 2026"],
+      [SIZE]: [guide(SIZE).title, "대기업·중견기업·중소기업 평균 연봉 2027"],
+      [GRADE]: [guide(GRADE).title, "직급별 연봉 2027"],
+      [WORK]: [guide(WORK).title, "생산직·사무직 연봉 평균 2027"],
       page: [pageTitle, `중소기업·중견기업·대기업 초봉 ${CURRENT_RATES_YEAR}`],
     };
     for (const [key, [title, start]] of Object.entries(starts)) {
@@ -115,7 +116,7 @@ describe("제목·설명·날짜", () => {
   it("화면·검색 날짜는 글을 고친 날이다", () => {
     for (const slug of SLUGS) {
       expect(getGuideContentDate(guide(slug)), slug).toBe(DAY);
-      expect(getGuideSitemapDate(guide(slug)), slug).toBe(DAY);
+      expect(getGuideSitemapDate(guide(slug)), slug).toBe(GUIDE_RATE_SWITCH_DAY); // 새해 판에서 제목의 해가 2027 로 바뀐 날
     }
     expect(pageContentRevision("/new-employee-2026")?.toISOString()).toBe(new Date(`${DAY}T00:00:00+09:00`).toISOString());
     expect(page).toContain("최종 갱신 2026.12.27");
