@@ -40,7 +40,7 @@ const SCENARIOS = [
   },
 ] as const;
 
-const DEFAULT_SALARY_MANWON = 10_000; // 1억 (평균 공시 1억 6,575만원보다 보수적 디폴트)
+const DEFAULT_SALARY_MANWON = 10_000; // 1억 (공시 평균 1억 2,752만원보다 보수적 디폴트)
 const BASIC_RATIO = 20; // 월 기본급 = 연봉 / 20 → 기본급 % = 연봉 % × 20
 
 export default function GsCaltexBonusClient() {
@@ -174,8 +174,8 @@ export default function GsCaltexBonusClient() {
         <p className="mt-3 text-xs text-faint leading-relaxed">
           월 기본급 환산 = 연봉 ÷ 20 ={" "}
           <strong className="text-primary">{fmtManwon(calc.monthlyBasicWon)}</strong>.
-          참고: GS칼텍스 평균 연봉은 2023년 사업보고서 기준{" "}
-          <strong>1억 6,575만원</strong> (디지털타임스 2025-03-19 보도).
+          참고: GS칼텍스 평균 연봉은 2025년 사업보고서 기준{" "}
+          <strong>1억 2,752만원</strong> (DART 2026-03-31 공시).
         </p>
       </section>
 

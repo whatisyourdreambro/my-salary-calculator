@@ -162,7 +162,7 @@ export const BONUS_CALCS: BonusCalcEntry[] = [
     companyId: "doosan-enerbility",
     sector: "자동차·중공업·철강",
     hook: "연봉 27% 재원 평가 차등 — 상한 기본급 530%",
-    seasonLabel: "연초 지급",
+    seasonLabel: "3월 지급",
   },
   {
     slug: "hanwha-aerospace-bonus",
