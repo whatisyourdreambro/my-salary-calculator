@@ -2134,7 +2134,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "rceptNo": "20260312000907",
   "ksicCode": "108",
   "reportedAvgManwonRaw": 6000,
-  "divergencePct": 9.6,
+  "divergencePct": 10.9,
   "history": [
    {
     "fiscalYear": "2024",
@@ -5065,7 +5065,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "rceptNo": "20260317000838",
   "ksicCode": "66121",
   "reportedAvgManwonRaw": 16603,
-  "divergencePct": 8.6,
+  "divergencePct": 26.4,
   "history": [
    {
     "fiscalYear": "2024",
@@ -20796,7 +20796,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "rceptNo": "20260331003309",
   "ksicCode": "582",
   "reportedAvgManwonRaw": 7800,
-  "divergencePct": 0,
+  "divergencePct": 13.9,
   "history": [
    {
     "fiscalYear": "2024",
