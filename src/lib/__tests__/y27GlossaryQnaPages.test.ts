@@ -51,7 +51,7 @@ describe("2026년·2027년 숫자 표", () => {
     expect(wage).toContain("/minimum-wage-2027");
     for (const other of ["국민연금", "건강보험", "실업급여", "원천징수", "월세", "/social-insurance-rates-2027"]) expect(wage, other).not.toContain(other);
     const freelance = of("freelance");
-    expect(freelance).toContain("2027년에도 3.3%를 뗍니다");
+    expect(freelance).toContain("2027년에도 3.3%를 뺍니다");
     expect(freelance).not.toContain("<ul");
     expect(of("unemployment")).toContain("퇴사한 날이 기준");
   });

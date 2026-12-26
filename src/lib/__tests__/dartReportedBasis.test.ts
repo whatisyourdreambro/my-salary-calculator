@@ -16,7 +16,7 @@ import { allCompanies } from "@/data/companies";
 import { dartDisclosed, DART_DATA_DATE } from "@/data/dart/dartDisclosed";
 import { dartInjection, DART_INJECTION_DATE } from "@/data/dart/dartInjection";
 import { corpCodeMap } from "@/data/dart/corpCodeMap";
-import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { companyRepository, WEIGHTED_AVERAGE_IDS } from "@/lib/salary-data/CompanyRepository";
 import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import {
   dartTop100,
@@ -105,7 +105,7 @@ describe("회사 카드 — 산정 기준 라벨 (A19)", () => {
       expect(c.disclosed!.basis).toBe(inj.b === "c" ? "computed" : "reported");
       expect(c.disclosed!.avgSalaryManwon).toBe(inj.a);
       expect(c.disclosed!.note).toContain(
-        inj.b === "c" ? "연간급여총액÷인원" : "1인평균급여액을 인원 가중 평균"
+        inj.b === "c" ? "연간급여총액÷인원" : WEIGHTED_AVERAGE_IDS.has(c.id) ? "1인평균급여액을 인원 가중 평균" : "1인평균급여액을 회사 측이 계산"
       );
     }
     for (const c of companyRepository.getAll()) {

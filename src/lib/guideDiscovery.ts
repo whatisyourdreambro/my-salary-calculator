@@ -13,6 +13,20 @@ type SearchableGuide = DatedGuide & {
   tags: string[];
 };
 
+/** 같은 날 고친 글이 여럿일 때 먼저 보일 순서 — 지금 철에 찾는 글부터(연말정산 간소화, 성과급, 연봉협상). 나머지는 주소 순서다.
+ *  /guides 첫 여섯 장은 첫 광고 위라, 순서를 바꾸면 320~1442px 모든 폭에서 광고 자리를 다시 잰다(docs/ad-experiments.md 2026-12-27). */
+const SAME_DAY_FIRST: readonly string[] = [
+  "hometax-year-end-preview-2026", "lg-hyundai-posco-bonus-2026", "samsung-opi-forecast-2027", "year-end-tax-2026",
+  "salary-negotiation-secret", "salary-negotiation-real-scripts-2026",
+];
+const sameDayOrder = (slug: string) => (SAME_DAY_FIRST.indexOf(slug) + 1 || SAME_DAY_FIRST.length + 1);
+
+/** /guides 목록의 순서 — 최신순이고, 같은 날이면 위 순서가 먼저다 */
+export function compareGuideListOrder(a: DatedGuide, b: DatedGuide): number {
+  return getGuideModifiedDate(b).localeCompare(getGuideModifiedDate(a)) || sameDayOrder(a.slug) - sameDayOrder(b.slug) || a.slug.localeCompare(b.slug);
+}
+
+/** 관련 글·계산기 보충 카드의 순서 — 여기에는 철 순서를 넣지 않는다(카드가 바뀌면 그 쪽들의 광고 자리가 움직인다 — calcGuideFallbackPin.test.ts) */
 export function compareGuideDates(a: DatedGuide, b: DatedGuide): number {
   return getGuideModifiedDate(b).localeCompare(getGuideModifiedDate(a)) || a.slug.localeCompare(b.slug);
 }
@@ -35,7 +49,7 @@ export function filterAndSortGuides<T extends SearchableGuide>(
     matchesSearch(query, [guide.title, guide.description, ...guide.tags]))
   ).sort((a, b) => order === "oldest"
     ? getGuideModifiedDate(a).localeCompare(getGuideModifiedDate(b)) || a.slug.localeCompare(b.slug)
-    : compareGuideDates(a, b));
+    : compareGuideListOrder(a, b));
 }
 
 /**

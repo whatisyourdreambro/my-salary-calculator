@@ -623,10 +623,13 @@ function emit() {
 
     const flags = [];
     if (agg.divergence != null && agg.divergence > 0.3) flags.push("V4-divergence");
-    const tenureOk = agg.tenure != null && agg.tenure >= 0 && agg.tenure <= 40;
     // 회사 공시 1인평균 기준값 (A19) — 산정치와 같은 V3 범위(1,200~30,000만원) 통과분만.
     // 범위 밖(월평균을 연평균 칸에 적은 공시 등)은 싣지 않는다 — 추정·보정 금지.
     const filingTotal = FILING_TOTAL_AVG_MANWON[e.corpCode];
+    // 평균 근속도 합계 줄이 줄별 가중 평균과 반년 넘게 다른 회사는 회사가 적은 값을 쓴다(dart-filing-totals.py 가 그런 곳만 적는다).
+    // 근속을 싣지 않던 회사에는 새로 넣지 않는다 — 광고 위 카드에 줄이 하나 늘어난다
+    const tenure = agg.tenure == null ? null : ((filingTotal?.rceptNo === list[0].rcept_no ? filingTotal.tenure : null) ?? agg.tenure);
+    const tenureOk = tenure != null && tenure >= 0 && tenure <= 40;
     const reportedManwon =
       filingTotal && filingTotal.rceptNo === list[0].rcept_no
         ? filingTotal.manwon
@@ -650,7 +653,7 @@ function emit() {
       avgSalaryManwon: Math.round(manwonRaw / 100) * 100,
       avgSalaryManwonRaw: Math.round(manwonRaw),
       employeeCount: agg.totalHead,
-      avgTenureYears: tenureOk ? Math.round(agg.tenure * 10) / 10 : undefined,
+      avgTenureYears: tenureOk ? Math.round(tenure * 10) / 10 : undefined,
       rceptNo: list[0].rcept_no,
       ksicCode: ksic,
       ...(reportedOk ? { reportedAvgManwonRaw: Math.round(reportedManwon) } : {}),

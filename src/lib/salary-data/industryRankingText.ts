@@ -208,7 +208,7 @@ export function industryFaq(view: IndustryView): Faq[] {
       answer: `금융감독원 전자공시(DART)에 올라온 ${DART_RANKING_YEAR} 사업연도 사업보고서의 「직원 등의 현황」에서 연간 급여총액을 직원 수로 나눴습니다(등기임원 제외). 신입 초봉이 아니라 모든 직원의 평균입니다. 직원 ${count(ranking.totalEmployees)}명의 1인 평균은 ${won(ranking.weightedAvgManwon)}, 회사 ${ranking.companyCount}곳의 중간값은 ${won(ranking.medianManwon)}입니다. 회사가 적은 1인 평균 급여와 ${RANKING_DIVERGENCE_MAX_PCT}% 넘게 다른 회사는 뺐습니다(${RANKING_METHOD_REVISED_DATE} 정정, 종전 30%).`,
     },
     {
-      question: `우리 회사가 ${info.word} 순위에 없는 까닭은 무엇인가요?`,
+      question: `우리 회사가 ${info.word} 순위에 없는 이유는 무엇인가요?`,
       answer: [
         "업종은 사업보고서의 업종 코드로 나눴습니다.",
         ...elsewhereSentences(info),

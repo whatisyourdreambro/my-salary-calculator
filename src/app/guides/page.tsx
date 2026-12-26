@@ -4,7 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import { autoBreadcrumbLd, itemListLd } from "@/lib/structuredData";
 import { MultiplexAd } from "@/components/AdPlacement";
 import GuidesListClient from "./GuidesListClient";
-import { compareGuideDates } from "@/lib/guideDiscovery";
+import { compareGuideListOrder } from "@/lib/guideDiscovery";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
 
 // 공개 보류 중인 새 가이드는 목록에 넣지 않는다 — 최신순 첫 6장이 GuideMidAd 위라 새 가이드(가장 최신)가
@@ -22,7 +22,7 @@ export default function GuidesPage() {
   // 목록 기본 정렬과 같은 최신 발행일 순서의 30개 가이드.
   // (salary-db/page.tsx 패턴. breadcrumb 없음 — layout 도 미주입이라 중복 없음)
   const topGuides = [...koGuideCards]
-    .sort(compareGuideDates)
+    .sort(compareGuideListOrder)
     .slice(0, 30)
     .map((g) => ({
       name: g.title,

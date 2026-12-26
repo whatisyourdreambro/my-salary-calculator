@@ -267,13 +267,21 @@ const fiveDigits = (text: string) =>
   text.replace(/(\d+)억(?: ([\d,]+)만)?원/g, (_, eok: string, rest = "0") =>
     `${(Number(eok) * 10_000 + Number(rest.replace(/,/g, ""))).toLocaleString("ko-KR")}만원`);
 const withFixtureIntro = (html: string) => {
-  const now = /은 ([\d억만, ]+원)(\(DART 급여총액÷인원 산정치 [\d억만, ]+원\))?입니다\. 모든 직급과 연차를 합친 평균이라 위 직급별 연봉표\(머니샐러리 추정치\)와 차이가 날 수 있습니다\. 임원·성과급을 포함하는 범위는 출처마다 다릅니다\./;
+  const now = /은 ([\d억만, ]+원)(\(DART 급여총액÷인원 산정치 [\d억만, ]+원\))?입니다\. 직급과 연차를 합친 평균이라 위 직급별 연봉표\(추정치\)와 다를 수 있습니다\. 임원·성과급을 넣는 범위는 출처마다 다릅니다\./;
   expect(html).toMatch(now);
   return html.replace(now, (_, amount: string, gap = "") =>
     `은 ${fiveDigits(amount)}입니다. 금융감독원 전자공시(DART) 사업보고서·공공기관 알리오 등 공식 공시(또는 이를 인용한 언론 보도)에 기반한 값으로, 임원 제외 여부·성과급 포함 범위 등 산정 기준은 출처에 따라 다를 수 있습니다${fiveDigits(gap)}. 위 직급별 연봉표는 신입~임원 직급 구조로 나눈 머니샐러리 DB 추정치라, 전 직급·전 연차를 한 번에 평균 낸 공시 수치와는 차이가 날 수 있습니다 — 두 수치를 함께 보면 실제 수준을 더 정확히 가늠할 수 있습니다.`);
 };
+/** 2026-12-27 — 평균을 누가 셈했는지 적은 말만 바뀌었다(회사가 보고서 합계 줄에 적은 값). 낱말마다 글자 수가 같아 줄바꿈이 같다. 고정본과는 종전 말로 견준다 */
+const withFixtureBasisNote = (html: string) =>
+  html
+    // 근속 숫자가 넓어져도 한 줄에 들도록 '사업연도 2025 기준'에서 '기준'을 뺐다(2026-12-27)
+    .replace(/사업연도 (\d{4})(?=<\/p>)/, "사업연도 $1 기준")
+    .replace("사업부문·성별을 합쳐서 1인평균급여액을 회사 측이 계산한 값", "사업부문·성별로 공시된 1인평균급여액을 인원 가중 평균한 값")
+    .replace("1인평균급여액을 회사 측이 계산한 값", "1인평균급여액을 인원 가중 평균한 값")
+    .replace("1인평균급여액을 회사 측이 계산(", "1인평균급여액을 인원 가중 평균(");
 const renderCard = (c: CompanyProfile) =>
-  renderToStaticMarkup(createElement(CompanyDisclosedSalary, { company: c }));
+  withFixtureBasisNote(renderToStaticMarkup(createElement(CompanyDisclosedSalary, { company: c })));
 
 /** CM-04(2026-09-29) 의도된 공시 카드 변경 — 지주회사 본사 공시의 note 문구(같은 폭 교체)만.
  *  2026-10-30 A8: HD한국조선해양(중간지주 본사 1,543명) 추가. */

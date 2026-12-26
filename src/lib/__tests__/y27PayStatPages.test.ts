@@ -45,7 +45,9 @@ const SIZE = "big-corp-vs-mid-2026";
 const GRADE = "career-change-mid-level";
 const WORK = "industry-best-jobs-2026";
 const SLUGS = [SIZE, GRADE, WORK] as const;
-const DAY = "2026-12-27";
+const DAY = "2026-12-26";
+/** /new-employee-2026 — 그 판을 올린 날 */
+const PAGE_DAY = "2026-12-27";
 
 const guide = (slug: string) => koGuides.find((g) => g.slug === slug)!;
 /** 태그를 뺀 글. <wbr> 는 줄을 나눌 자리일 뿐이라 빈칸 없이 잇는다 */
@@ -118,7 +120,7 @@ describe("제목·설명·날짜", () => {
       expect(getGuideContentDate(guide(slug)), slug).toBe(DAY);
       expect(getGuideSitemapDate(guide(slug)), slug).toBe(GUIDE_RATE_SWITCH_DAY); // 새해 판에서 제목의 해가 2027 로 바뀐 날
     }
-    expect(pageContentRevision("/new-employee-2026")?.toISOString()).toBe(new Date(`${DAY}T00:00:00+09:00`).toISOString());
+    expect(pageContentRevision("/new-employee-2026")?.toISOString()).toBe(new Date(`${PAGE_DAY}T00:00:00+09:00`).toISOString());
     expect(page).toContain("최종 갱신 2026.12.27");
   });
 

@@ -7,7 +7,7 @@
 export const GUIDE_SEASON_2027_DAY = "2026-12-26";
 
 /** 연봉협상 철 네 편과 성과급 금액별 세금표를 새로 쓴 날 */
-export const GUIDE_RAISE_SEASON_DAY = "2026-12-27";
+export const GUIDE_RAISE_SEASON_DAY = "2026-12-26";
 
 const RAISE_SEASON = ["bonus-1eok-net-payment-2026", "job-change-salary-jump-2026", "salary-negotiation-real-scripts-2026", "salary-negotiation-secret", "work-contract-check-7-2026"];
 

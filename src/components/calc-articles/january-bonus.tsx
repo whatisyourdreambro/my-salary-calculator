@@ -24,7 +24,7 @@ export const html = `
 </tbody>
 </table>
 <p>국세청이 2026년 귀속 안내문에 실은 보기입니다. 두 칸을 더한 37,660원을 돌려받습니다. 지방소득세는 끝자리 때문에 소득세의 10%와 몇 원 다를 수 있습니다.</p>
-<h2>회사마다 날짜가 다른 까닭</h2>
+<h2>회사마다 날짜가 다른 이유</h2>
 <table class="ms-tight-table w-full text-sm sm:break-keep">
 <thead><tr><th>회사가 주는 방식</th><th>들어오는 때</th></tr></thead>
 <tbody>
