@@ -77,9 +77,10 @@ describe("/new-employee-salary-2026", () => {
     expect(section.match(/href="\/salary-db\//g)).toHaveLength(10);
   });
 
+  // 2026-12-26: 본 표가 추정 TOP 50 카드에서 회사가 밝힌 초봉 표로 바뀌었다 — 표의 줄 머리(<th scope="row">)와 새 질문의 답을 견준다
   it("초봉이 가장 높은 회사 답은 표의 1~3위와 같다", () => {
-    const names = [...html.matchAll(/font-bold text-navy text-sm truncate">([^<]+)</g)].slice(0, 3).map((m) => m[1]);
-    const answer = html.slice(html.indexOf("머니샐러리 자체 참고값으로는"));
+    const names = [...html.matchAll(/<th scope="row">([\s\S]*?)<\/th>/g)].slice(0, 3).map((m) => m[1].replace(/<small>[\s\S]*/, "").replace(/<[^>]+>/g, "").trim());
+    const answer = html.slice(html.lastIndexOf("초봉이 가장 높은 회사는 어디인가요?"));
     expect(names).toHaveLength(3);
     const positions = names.map((name) => answer.indexOf(name));
     expect(positions.every((p) => p >= 0 && p < 200)).toBe(true);

@@ -228,12 +228,7 @@ describe("봉급표가 공포된 뒤", () => {
 
   it("6급 1호봉과 10호봉이 똑같이 올랐으면 같은 숫자를 두 번 읽히지 않는다", async () => {
     const grade6 = PAY_FIXTURE.general.map((row) => (row[0] === 1 ? row.map((pay, column) => (column === 4 ? 2_482_700 : pay)) : row)); // 2,389,500 × 1.039
-    mockPayState({ pay: true });
-    vi.doMock("@/lib/payTablesFull2027", async (importOriginal) => ({
-      ...(await importOriginal<typeof import("@/lib/payTablesFull2027")>()),
-      PAY_FULL_2027: { ...PAY_FIXTURE, general: grade6 },
-      PAY_2027_CONFIRMED: true,
-    }));
+    mockPayState({ pay: true }, { ...PAY_FIXTURE, general: grade6 });
     const { default: PaySections } = await import("@/app/civil-servant-pay-2027/PaySections");
     const text = plain(renderToStaticMarkup(createElement(PaySections as never)));
     expect(text).toContain("6급은 1호봉과 10호봉 모두 3.9% 올랐습니다");
