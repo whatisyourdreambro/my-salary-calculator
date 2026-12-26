@@ -66,7 +66,7 @@ export default function CompanySearch({ value, onChange, hits, total }: Props) {
       onFocus={() => setOpen(true)}
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
     >
-      <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-link" aria-hidden="true" />
+      <span className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-link"><Search className="h-5 w-5" aria-hidden="true" /></span>
       <form role="search" action="/salary-db" onSubmit={onSubmit} className="contents">
         <input
           ref={input}

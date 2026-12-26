@@ -48,7 +48,7 @@ export default function SimulatorPage() {
  </Link>
 
  <div className="text-center mb-12">
- <h1 className="text-3xl md:text-5xl font-black mb-2 bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-600">
+ <h1 className="text-3xl md:text-5xl font-black mb-2 text-link">
  중소기업 vs 대기업 실수령액 비교
  </h1>
  <p className="text-sm font-bold text-faint-blue tracking-wide mb-4">
