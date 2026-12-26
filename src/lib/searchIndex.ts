@@ -255,7 +255,8 @@ const calculatorEntries: SearchEntry[] = allCalculators.map((c) => ({
 /** 제목에 다 담지 못한 검색어 — 회사 크기별·직급별 연봉 글(2026-12-26) */
 const GUIDE_KEYWORDS: Readonly<Record<string, string>> = {
  "big-corp-vs-mid-2026": "중소기업 연봉|중견기업 연봉|중소기업 평균 연봉|중견기업 평균 연봉|대기업 평균 연봉|연차별 연봉|중소기업 3년차 연봉|중소기업 5년차 연봉|중소기업 10년차 연봉",
- "career-change-mid-level": ["중소기업", "중견기업", "대기업"].flatMap((size) => ["대리", "과장", "차장", "부장", "임원"].map((grade) => `${size} ${grade} 연봉`)).join("|"),
+ "career-change-mid-level": ["중소기업", "중견기업", "대기업"].flatMap((size) => ["대리", "과장", "차장", "부장", "임원"].map((grade) => `${size} ${grade} 연봉`)).join("|") + "|사원 연봉|사원급 연봉", // '영업사원 연봉' 쪽보다 먼저
+  "industry-best-jobs-2026": "생산직 연봉|사무직 연봉|고졸 생산직 연봉|생산직 평균 연봉", // 자동차 조립원 같은 직업 쪽보다 먼저
 };
 const guideEntries: SearchEntry[] = koGuideCards.map((g) => ({
  title: g.title,
