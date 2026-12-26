@@ -535,14 +535,14 @@
     },
     "/calc/offer-compare": {
       "contentDate": "2026-12-25",
-      "reviewedAtCommit": "cc0145a51573cb82cf96af830206fccccb525b85",
-      "reason": "Reviewed 2026-11-01 for the integration release (origin/main 5ccd079e plus PKG-21 STR-03): the FAQ separates the withholding-table child deduction (ages 8-20) from the 2026 year-end child credit rule (9+, 2017 births excluded) and the comparator summary reads 8~20세 자녀. The visible revision note and the JSON-LD dateModified are 2026-11-01, so the content date advances from 2026-09-25 to 2026-11-01. Full review 2026-12-25 (e405cb403, release of 2026-12-26): the visible text of this page changed. The rendered text of the published version (6121c9485) and of this version was compared page by page; wrong or outdated facts were corrected and texts for the year change were made true before and after 1 January 2027 (docs/ad-experiments.md, 2026-12-25). The date moves to 2026-12-25. Review 2026-12-27 (cc0145a51): source files or shared dependencies changed, but the page's own rendered text did not (compared with the previous version eeb7e9bd6; only link labels of other pages may differ), so the content date is retained.",
+      "reviewedAtCommit": "0cf65e14470bc62b1bda84c8a2c01a7713cc6bcb",
+      "reason": "Reviewed 2026-11-01 for the integration release (origin/main 5ccd079e plus PKG-21 STR-03): the FAQ separates the withholding-table child deduction (ages 8-20) from the 2026 year-end child credit rule (9+, 2017 births excluded) and the comparator summary reads 8~20세 자녀. The visible revision note and the JSON-LD dateModified are 2026-11-01, so the content date advances from 2026-09-25 to 2026-11-01. Full review 2026-12-25 (e405cb403, release of 2026-12-26): the visible text of this page changed. The rendered text of the published version (6121c9485) and of this version was compared page by page; wrong or outdated facts were corrected and texts for the year change were made true before and after 1 January 2027 (docs/ad-experiments.md, 2026-12-25). The date moves to 2026-12-25. Review 2026-12-27 (0cf65e144): only the label of one related-guide card below the ads changed (the linked guide was rewritten as mail examples); the calculator, its text and its results did not, so the content date is retained.",
       "dependencies": [],
       "files": [
         "src/app/calc/offer-compare/Client.tsx",
         "src/app/calc/offer-compare/page.tsx"
       ],
-      "sha256": "6a8bab7fad8131778af9d0d4547a46f6c53bbfeee2a6ddead8869948b4a4d7ea"
+      "sha256": "4dfffd8d7f5787ad17fa8b48a6da85d1001f55251aac86772714f0227926e49b"
     },
     "/calc/child-deduction": {
       "contentDate": "2026-12-25",

@@ -20,8 +20,8 @@ const OFFICE = GRADE_PAY_2024.office;
 export const negotiationGuides = [
  {
  slug: "salary-negotiation-script-2026",
- title: "처우협의 메일 답장, 연봉협상 메일 예시",
- description: "괄호만 채워 보내는 메일 8가지. 희망연봉 답장부터 조정 요청, 수락, 거절까지 있습니다.",
+ title: "처우 협의·연봉 협상 메일 예시",
+ description: "답장, 조정 요청, 수락, 거절까지 괄호만 채워 보내세요.",
  category: "커리어",
  tags: ["연봉협상", "이직", "오퍼", "협상 멘트"],
  level: "중급" as const,

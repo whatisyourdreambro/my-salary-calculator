@@ -35,8 +35,8 @@ describe("1) 메일 — 그대로 복사해 괄호만 채운다", () => {
   const mails = boxes.filter((b) => b.includes("제목: "));
 
   it("여덟 통이고 제목이 서로 다르며, 줄마다 <div> 다", () => {
-    expect(mails).toHaveLength(8); // 카드 글의 '메일 8가지'
-    expect(guide(MAIL).description).toContain("메일 8가지");
+    expect(mails).toHaveLength(8);
+    expect(guide(MAIL).metaDescription).toContain("예시 8가지입니다");
     const subjects = mails.map((m) => plain(m.match(/<div><strong>제목: ([\s\S]*?)<\/strong><\/div>/)![1]));
     expect(new Set(subjects).size).toBe(8);
     for (const s of subjects) expect(s, s).toMatch(/\((직무, )?이름\)$/);
@@ -201,7 +201,6 @@ describe("4) 제목·설명·카드·링크·출처", () => {
     for (const [slug, starts] of [[MAIL, "처우협의 메일 답장 예시"], [LEAVE, "연차수당 세금"]] as const) {
       const g = guide(slug);
       expect(g.metaTitle!.startsWith(starts), g.metaTitle).toBe(true);
-      expect(g.title.startsWith(starts.slice(0, 7)), g.title).toBe(true);
       expect(chars(g.metaTitle!)).toBeLessThanOrEqual(34);
       expect(chars(g.title)).toBeLessThanOrEqual(34);
       expect(chars(g.metaDescription!)).toBeGreaterThanOrEqual(80);
@@ -213,10 +212,11 @@ describe("4) 제목·설명·카드·링크·출처", () => {
 
   it("카드 글 — /guides 첫 쪽의 다른 카드보다 넓지 않게 줄인 문구다. 바꾸면 목록과 관련 글 쪽의 광고 자리를 다시 잰다", () => {
     const card = (slug: string) => guideCards.find((c) => c.slug === slug)!;
-    expect([card(MAIL).title, card(MAIL).description]).toEqual(["처우협의 메일 답장, 연봉협상 메일 예시", "괄호만 채워 보내는 메일 8가지. 희망연봉 답장부터 조정 요청, 수락, 거절까지 있습니다."]);
+    expect([card(MAIL).title, card(MAIL).description]).toEqual(["처우 협의·연봉 협상 메일 예시", "답장, 조정 요청, 수락, 거절까지 괄호만 채워 보내세요."]);
     expect([card(LEAVE).title, card(LEAVE).description]).toEqual(["연차수당 세금, 얼마 떼고 언제 받나", "10일치 약 115만원을 받으면 88만원쯤 남습니다(월 300만원 기준)."]);
-    // 카드 글에 넣으면 /guides 태그 목록(?q=…)에 한 장이 늘어 아래 광고가 내려가는 낱말 — 검색 제목·설명에만 쓴다
-    for (const slug of [MAIL, LEAVE]) expect(`${card(slug).title} ${card(slug).description}`).not.toMatch(/월급|퇴사|입사|4대보험|실업급여/);
+    // 카드 글에 넣으면 /guides 태그 목록(?q=…)에 한 장이 늘어 아래 광고가 내려가는 낱말 — 검색 제목·설명에만 쓴다.
+    // '처우협의'는 붙여 쓰면 그 태그 목록이 한 장에서 두 장이 된다(휴대폰에서 광고가 203~231px 아래로). 카드와 h1 은 띄어 쓴다
+    for (const slug of [MAIL, LEAVE]) expect(`${card(slug).title} ${card(slug).description}`).not.toMatch(/월급|퇴사|입사|4대보험|실업급여|처우협의/);
   });
 
   it("이어지는 주소가 모두 있고, 함께 볼 쪽으로 이어진다", () => {
