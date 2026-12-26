@@ -5,6 +5,7 @@ import { allCalculators, toClientCalculator } from '@/lib/simpleCalculators';
 import { CALCULATOR_JOURNEYS, calculatorJourneyNeighbors } from '@/lib/calculatorJourneys';
 import { comparisonNeighbors } from '@/lib/salaryComparisonNeighbors';
 import { regionsData } from '@/data/regionsData';
+import { regionAverage } from '@/lib/regionAverage';
 import { jobsData } from '@/data/jobsData';
 import { getTopicNextSteps, TOPIC_NEXT_STEPS } from '@/lib/topicNextSteps';
 
@@ -33,7 +34,7 @@ describe('contextual internal links', () => {
 
   it('preserves region/job card budgets while covering the edges of each comparison set', () => {
     const groups: { items: { id: string }[]; limit: number }[] = [
-      { items: [...regionsData].sort((a,b) => b.salary.overall-a.salary.overall || a.id.localeCompare(b.id)), limit: 5 },
+      { items: [...regionsData].sort((a,b) => regionAverage(b).manwon-regionAverage(a).manwon || a.id.localeCompare(b.id)), limit: 5 },
       ...[...new Set(jobsData.map(job => job.category))].map(category => ({ items: jobsData.filter(job => job.category === category), limit: 6 })),
     ];
     for (const { items, limit } of groups) {

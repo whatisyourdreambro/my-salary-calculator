@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { allCompanies } from "@/data/companies";
 import { dartInjection } from "@/data/dart/dartInjection";
-import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { companyRepository, WEIGHTED_AVERAGE_IDS } from "@/lib/salary-data/CompanyRepository";
 import { buildCompanySalaryFaq, getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import { buildCompanyFaq } from "@/lib/companyFaqItems";
 import { formatManwonKorean } from "@/lib/manwonFormat";
@@ -166,7 +166,7 @@ describe("회사 평균과 신입 연봉의 자료 기준", () => {
       expect(disclosed.sourceUrl).toContain(dartInjection[company.id].r);
       // A19(2026-09-25): 헤드라인 산정 기준별 note — 공시 1인평균 기준 / 급여총액÷인원 산정치
       expect(disclosed.note).toContain(
-        dartInjection[company.id].b === "c" ? "연간급여총액÷인원" : "1인평균급여액을 인원 가중 평균"
+        dartInjection[company.id].b === "c" ? "연간급여총액÷인원" : WEIGHTED_AVERAGE_IDS.has(company.id) ? "1인평균급여액을 인원 가중 평균" : "1인평균급여액을 회사 측이 계산"
       );
     }
   });

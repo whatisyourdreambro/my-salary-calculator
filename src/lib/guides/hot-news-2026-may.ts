@@ -41,7 +41,7 @@ const lgensolWage2026 = `
 <h2>2026년 임금협상, 확인된 것과 안 된 것</h2>
 <ul>
 <li><strong>가장 최근에 확인된 인상률</strong> — 2024년도 임금은 평균 6% 인상으로 정해졌고(2024년 3월 회사 발표), 이를 담은 임단협 잠정합의안이 2025년 1월 조합원 투표에서 64% 찬성으로 가결됐습니다(보도).</li>
-<li><strong>2025·2026년 인상률</strong> — 2026년 9월 26일 현재 회사·노조의 공식 발표나 복수 보도로 확인된 숫자가 없습니다. 이 글은 확인되지 않은 인상률 전망을 싣지 않습니다.</li>
+<li><strong>2025·2026년 인상률</strong> — 2026년 9월 26일 현재 회사·노조의 공식 발표나 복수 보도로 확인된 숫자가 없습니다. 이 글은 확인되지 않은 인상률 전망을 넣지 않습니다.</li>
 <li><strong>성과급의 바탕이 된 실적</strong> — 회사가 발표한 2025년 연간 실적은 매출 23조 6,718억원, 영업이익 1조 3,461억원입니다. 2026년 2월에 지급된 최대 ${LGES_Y25}%는 이 실적에 대한 성과급입니다.</li>
 </ul>
 <p>2026년 실적 성과급은 2027년 초 회사 발표로 정해집니다. 그 전에 나오는 지급률 숫자는 전망이므로, 가늠이 필요하면 아래 계산기에서 지급률을 바꿔 보는 편이 안전합니다.</p>
@@ -212,7 +212,7 @@ const youthLeapAccount = `
 <p class="font-bold text-primary mb-2">📌 관련 도구</p>
 <ul class="space-y-1 text-sm">
 <li>· <a href="/savings-interest-2026" class="text-primary underline">적금 이자 계산기</a></li>
-<li>· <a href="/career-stages-2026" class="text-primary underline">20대 자산 형성 가이드</a></li>
+<li>· <a href="/career-stages-2026" class="text-primary underline">나이별 평균 연봉</a></li>
 </ul>
 </div>
 `;

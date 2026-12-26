@@ -17,6 +17,7 @@
 // modifiedDate 보다 이르면 무시된다(max). 서버 전용(클라이언트 번들에 싣지 않는다).
 import { getGuideModifiedDate } from "./guideDates";
 import { GUIDE_CONTENT_REVISED_FACT_FIX_1101 } from "./guideContentRevisions.factFix1101";
+import { GUIDE_CONTENT_REVISED_PAY_STATS } from "./guideContentRevisions.payStats";
 import { GUIDE_CONTENT_REVISED_RELAND_R1 } from "./guideContentRevisions.relandR1";
 import { GUIDE_CONTENT_REVISED_REVIEW_1225 } from "./guideContentRevisions.review1225";
 import { GUIDE_CONTENT_REVISED_SEASON_2027 } from "./guideContentRevisions.season2027";
@@ -39,6 +40,7 @@ export const GUIDE_CONTENT_REVISED: Readonly<Record<string, string>> = mergeLate
   GUIDE_CONTENT_REVISED_RELAND_R1,
   GUIDE_CONTENT_REVISED_REVIEW_1225,
   GUIDE_CONTENT_REVISED_SEASON_2027,
+  GUIDE_CONTENT_REVISED_PAY_STATS,
 );
 
 /** 가이드의 마지막 내용 수정일 = max(modifiedDate ?? publishedDate, 본문 정정일) */

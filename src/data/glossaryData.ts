@@ -444,7 +444,7 @@ export const glossaryData: GlossaryItem[] = [
  relatedNote: "물가를 이기는 자산 증식 계획은 복리 계산기로 세워보세요.",
  relatedLinks: [
  { label: "복리 계산기", href: "/tools/finance/compound" },
- { label: "2026 연봉 인상률 가이드", href: "/salary-raise-2026" },
+ { label: "2027년 연봉 인상률", href: "/salary-raise-2026" },
  ]
  },
  {
@@ -473,9 +473,9 @@ export const glossaryData: GlossaryItem[] = [
  tip: "1인당 GDP는 국민 개개인의 평균적인 생활 수준을 가늠하는 지표로 쓰입니다.",
  stat2026: "GDP는 분기·연간 단위로 한국은행이 발표하며, 경제성장률(실질 GDP 증가율)은 금리·세수·고용 정책의 기초 자료가 됩니다. 1인당 GDP는 국민 평균 생활 수준을 국가 간 비교하는 대표 지표입니다.",
  example300: "월급 300만원 직장인의 연봉 3,600만원도 GDP를 구성하는 부가가치의 일부입니다. 경제성장률이 높아지면 기업 매출과 채용·연봉 인상 여력이 커지고, 반대로 성장이 둔화되면 연봉 협상도 보수적으로 흘러가는 경향이 있습니다. 내 연봉의 거시적 배경을 읽는 지표로 활용하세요.",
- relatedNote: "내 연봉이 전체에서 어느 위치인지 연봉 분포 시뮬레이터에서 확인해볼 수 있습니다.",
+ relatedNote: "내 연봉이 상위 몇 %인지 연봉 상위 퍼센트 계산기에서 확인할 수 있습니다.",
  relatedLinks: [
- { label: "내 연봉 상위 몇 %인지 확인", href: "/fun/rank" },
+ { label: "내 연봉 상위 몇 %인지 확인", href: "/fun/salary-rank" },
  { label: "연봉 실수령액 계산기", href: "/" },
  ]
  },

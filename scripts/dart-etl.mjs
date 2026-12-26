@@ -570,7 +570,11 @@ function aggregate(sourceRows) {
 // 합계 행을 주지 않아, 회사가 평균 재직자 기준으로 산출한 공식 합계와 성별 행(백만원 반올림) 인원 가중값이 다를 수 있다.
 // 원문을 직접 확인한 회사만 적고, 같은 접수번호일 때만 공시 1인평균 기준값(reportedAvgManwonRaw)으로 쓴다
 // (다음 해 사업보고서는 접수번호가 달라 자동으로 빠진다 — 그때 원문을 다시 보고 갱신). 추정·보정 금지.
+// 회사 쪽이 있는 회사 전부의 합계 줄은 scripts/dart-filing-totals.py 가 원문에서 읽어 dart-filing-totals.json 에 적는다(2026-12-27).
+// 아래에 사람이 적은 값이 있으면 그것이 이긴다.
+const FILING_TOTALS_FILE = join(__dirname, "dart-filing-totals.json");
 const FILING_TOTAL_AVG_MANWON = {
+  ...(existsSync(FILING_TOTALS_FILE) ? JSON.parse(readFileSync(FILING_TOTALS_FILE, "utf8")) : {}),
   // 삼성전자 2025 사업보고서 VIII-1 바. 직원 등의 현황 합 계: 128,881명·연간급여 총액 19,799,762백만원·1인평균 158백만원
   // (※ 평균 재직자 125,516명 기준 산출). 성별합계 행 167·130 의 인원 가중은 157.06 -> 15,706 이었다. (2026-10-05 원문 확인)
   "00126380": { rceptNo: "20260310002820", manwon: 15800 },
@@ -594,6 +598,7 @@ function emit() {
   // 수집일 판정용 — 이번 집계가 읽은 캐시 파일(emp/·emp-hist/)의 최신 수정 시각 (COMP-13)
   let latestCacheMs = 0;
   let reportedCount = 0;
+  const exactTotals = new Map();
 
   for (const e of entries) {
     const empFile = join(EMP_CACHE, `${e.corpCode}.json`);
@@ -616,12 +621,13 @@ function emit() {
     const coFile = join(COMPANY_CACHE, `${e.corpCode}.json`);
     if (existsSync(coFile)) ksic = JSON.parse(readFileSync(coFile, "utf8")).induty_code || undefined;
 
-    const flags = [];
-    if (agg.divergence != null && agg.divergence > 0.3) flags.push("V4-divergence");
-    const tenureOk = agg.tenure != null && agg.tenure >= 0 && agg.tenure <= 40;
     // 회사 공시 1인평균 기준값 (A19) — 산정치와 같은 V3 범위(1,200~30,000만원) 통과분만.
     // 범위 밖(월평균을 연평균 칸에 적은 공시 등)은 싣지 않는다 — 추정·보정 금지.
     const filingTotal = FILING_TOTAL_AVG_MANWON[e.corpCode];
+    // 평균 근속도 합계 줄이 줄별 가중 평균과 반년 넘게 다른 회사는 회사가 적은 값을 쓴다(dart-filing-totals.py 가 그런 곳만 적는다).
+    // 근속을 싣지 않던 회사에는 새로 넣지 않는다 — 광고 위 카드에 줄이 하나 늘어난다
+    const tenure = agg.tenure == null ? null : ((filingTotal?.rceptNo === list[0].rcept_no ? filingTotal.tenure : null) ?? agg.tenure);
+    const tenureOk = tenure != null && tenure >= 0 && tenure <= 40;
     const reportedManwon =
       filingTotal && filingTotal.rceptNo === list[0].rcept_no
         ? filingTotal.manwon
@@ -630,6 +636,15 @@ function emit() {
           : null;
     const reportedOk = reportedManwon != null && reportedManwon >= 1200 && reportedManwon <= 30000;
     if (reportedOk) reportedCount++;
+    // 만원으로 반올림한 값을 100만원 단위로 또 반올림하면 9,049.6 이 9,100 이 된다(넥슨게임즈) — 합계 줄 값은 반올림 전을 쓴다
+    if (reportedOk && filingTotal && filingTotal.rceptNo === list[0].rcept_no) exactTotals.set(e.corpCode, filingTotal.manwon);
+    // 급여총액÷인원과의 차이는 줄별 1인평균으로 잰다. 줄별 값이 비었거나(HD현대중공업 — 합병 전 급여가 총액에 없다), 줄별로는 10% 안인데
+    // 합계 줄과는 10% 넘게 다른 회사(키움증권 8.6% → 26%)만 합계 줄로 잰다. 그러면 급여총액÷인원으로 줄 세우는 순위에서 빠진다(dartRankingGuards.ts).
+    // 이미 걸러진 회사는 그대로 둔다 — 과년도와 견주는 기준(dartHistoryGuards.ts)이 줄별 값이다.
+    const byTotal = reportedOk && filingTotal?.rceptNo === list[0].rcept_no ? Math.abs(manwonRaw - reportedManwon) / manwonRaw : null;
+    const divergence = agg.divergence == null || (agg.divergence <= 0.1 && byTotal > 0.1) ? byTotal ?? agg.divergence : agg.divergence;
+    const flags = [];
+    if (divergence != null && divergence > 0.3) flags.push("V4-divergence");
 
     results.push({
       corpCode: e.corpCode,
@@ -640,11 +655,11 @@ function emit() {
       avgSalaryManwon: Math.round(manwonRaw / 100) * 100,
       avgSalaryManwonRaw: Math.round(manwonRaw),
       employeeCount: agg.totalHead,
-      avgTenureYears: tenureOk ? Math.round(agg.tenure * 10) / 10 : undefined,
+      avgTenureYears: tenureOk ? Math.round(tenure * 10) / 10 : undefined,
       rceptNo: list[0].rcept_no,
       ksicCode: ksic,
       ...(reportedOk ? { reportedAvgManwonRaw: Math.round(reportedManwon) } : {}),
-      ...(agg.divergence != null ? { divergencePct: Math.round(agg.divergence * 1000) / 10 } : {}),
+      ...(divergence != null ? { divergencePct: Math.round(divergence * 1000) / 10 } : {}),
       ...(flags.length ? { flags } : {}),
     });
   }
@@ -768,7 +783,7 @@ export const dartDisclosed: DartDisclosedEntry[] = ${JSON.stringify(results, nul
     for (const [id, corp] of Object.entries(idToCorp)) {
       const d = byCorp.get(corp);
       if (!d) continue;
-      const reported = d.reportedAvgManwonRaw;
+      const reported = exactTotals.get(d.corpCode) ?? d.reportedAvgManwonRaw;
       // COMP-02 (2026-09-25): V4 플래그(두 집계 방식 괴리 >30%) 항목의 급여총액÷인원 산정치는
       // 회사 카드에 싣지 않는다 — 랭킹에서 이미 빠진 값이 카드에서만 '공식 수치'로 나가던 모순.
       // 회사 공시 1인평균 기준값(A19)이 있으면 그 값으로만 주입한다(현대카드·GS리테일 등 —

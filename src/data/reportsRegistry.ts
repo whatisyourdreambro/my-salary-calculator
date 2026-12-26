@@ -31,7 +31,8 @@ const laterIsoDate = (a: string, b: string) => (a >= b ? a : b);
 // bonus 리포트는 bonusData에 검증일 필드가 없어 수동 유지 (필드 신설은 L13b와 함께).
 // 2026-09-25: 순위 제외 기준 강화(두 집계 방식 괴리 30%→10%, 승인 A19) — 순위·회사 수가 바뀐 실질 변경
 // 2026-12-25: 직원 수가 두 배로 세어지던 공시 17곳을 바로잡아 가중 평균·업종 순위 값이 바뀌었다
-const LISTED_AVG_SALARY_MANUAL_UPDATED = "2026-12-25";
+// 2026-12-27: HD현대중공업처럼 급여총액에 합병 전 급여가 빠진 회사를 보고서 합계 줄로 걸러 순위·회사 수가 바뀌었다
+const LISTED_AVG_SALARY_MANUAL_UPDATED = "2026-12-27";
 
 // 업종별 신입 초봉 리포트의 '공시 연봉 교차 검증' 표는 회사 disclosed(수기 + DART 주입)를 그대로
 // 읽는다 → DART 주입 카드 값이 바뀌면(DART_INJECTION_DATE, COMP-13: 카드 내용 변경일) 표가 조용히
@@ -39,7 +40,8 @@ const LISTED_AVG_SALARY_MANUAL_UPDATED = "2026-12-25";
 // 토스 9,400→11,400·HD한국조선해양 12,800→13,100만원 등 표 값이 바뀜). 수기 disclosed 를 고치면
 // ENTRY_SALARY_MANUAL_UPDATED 도 함께 올린다.
 // 2026-12-25: 회사 직급별 연봉표를 공시·보도로 바로잡아 업종 평균과 표의 회사가 바뀌었다
-const ENTRY_SALARY_MANUAL_UPDATED = "2026-12-25";
+// 2026-12-27: 공시 평균을 보고서 합계 줄로 바로잡아(companyAverageCorrected.ts) 교차 검증 표의 값이 바뀌었다
+const ENTRY_SALARY_MANUAL_UPDATED = "2026-12-27";
 
 export interface ReportMeta {
   /** ASCII URL 슬러그 — /insights/<slug> */

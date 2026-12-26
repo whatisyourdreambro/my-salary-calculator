@@ -1,4 +1,4 @@
-// fun·도구 페이지 소소한 표시 오류 회귀 가드 (2026-10-05 감사 code61-02·code61-03·code22-08·code18-08·code27-02)
+// fun·도구 페이지 소소한 표시 오류 회귀 가드 (2026-10-05 감사 code61-02·code61-03·code22-08·code18-08)
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -46,21 +46,5 @@ describe("밝은 배경 위 흰 글자·다크 테마 흰 배경 (code22-08·cod
     const src = readSrc("src/app/salary-raise-2026/Client.tsx");
     expect(src).toContain('highlight ? "" : " bg-white dark:bg-canvas-900"');
     expect(src).not.toContain(': "#fff"');
-  });
-});
-
-describe("/fun/rank 분포 차트 ME 선 (code27-02)", () => {
-  it("숫자 X축(연봉)과 범위 안으로 붙인 ME 위치", () => {
-    const src = readSrc("src/components/charts/RankChart.tsx");
-    expect(src).toContain('<XAxis dataKey="salary" type="number" domain={[minX, maxX]} hide />');
-    expect(src).toContain("<ReferenceLine x={markerX} ");
-  });
-  it("ME 선은 흰 카드에서도 보이는 글자색, 위쪽 라벨은 SVG 안에 들어갈 여백 (P4 검토 보정)", () => {
-    const src = readSrc("src/components/charts/RankChart.tsx");
-    // 흰 선(#fff)은 라이트 테마 흰 카드(duotone-card) 위에서 안 보였다
-    expect(src).not.toMatch(/<ReferenceLine[^>]*stroke="#fff"/);
-    expect(src).toContain('<ReferenceLine x={markerX} stroke="currentColor"');
-    // 기본 위 여백 5px 이면 position top 라벨의 기준선이 y=0 에 놓여 SVG 밖으로 잘린다
-    expect(src).toContain("<AreaChart data={data} margin={{ top: 24, right: 16, bottom: 5, left: 16 }}>");
   });
 });

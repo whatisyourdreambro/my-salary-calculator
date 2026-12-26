@@ -11,6 +11,7 @@ vi.mock("@/components/AppLink", () => ({
 import CompanyCareerLevels from "@/components/CompanyCareerLevels";
 import CompanyNarrative from "@/components/CompanyNarrative";
 import { companyPayNotes } from "@/data/companyPay";
+import { companyPayBelowNotes } from "@/data/companyPay/below";
 import { buildCompanyFaq } from "@/lib/companyFaqItems";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 
@@ -19,10 +20,12 @@ const text = (html: string) => html.replace(/<!--.*?-->|<[^>]+>/g, "");
 const won = (value: string) => value.replace(/[\s,]/g, "");
 
 describe("회사 평균 연봉 답", () => {
-  const withAverage = [...companyPayNotes].filter(([, notes]) => notes.average);
+  // 본문용 21곳과 마지막 광고 아래용 3곳(한국항공우주연구원·KOTRA·푸본현대생명, 2026-12-27)
+  const withAverage = [...companyPayNotes, ...companyPayBelowNotes].filter(([, notes]) => notes.average);
 
   it("공식 평균을 본문에 적은 회사는 FAQ 에서 '공시 자료는 없습니다'라고 하지 않는다", () => {
-    expect(withAverage.length).toBe(21);
+    expect(withAverage.length).toBe(24);
+    expect([...companyPayBelowNotes].filter(([, notes]) => notes.average).map(([id]) => id)).toEqual(["kaia-space", "kotra", "fnh"]);
     for (const [id, notes] of withAverage) {
       const company = get(id);
       expect(company.disclosed, `${id}: 공시 카드가 생기면 average 를 지운다`).toBeUndefined();

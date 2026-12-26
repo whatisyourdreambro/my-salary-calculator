@@ -8,6 +8,7 @@
 import type { CompanyProfile } from "@/types/company";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { getCompanyPayNotes } from "@/data/companyPay";
+import { getCompanyPayBelowNotes } from "@/data/companyPay/below";
 import { getOfficialEntryPay, companySalaryTableRow } from "@/data/publicEntryPay";
 import { getPublicPay, publicPayGradeText, tenureYears } from "@/data/publicPay";
 import { getIndustryBenchmark, getIndustryRanking, industryLabelKo } from "@/lib/companyContentBuilder";
@@ -44,9 +45,9 @@ export function buildCompanyFaq(company: CompanyProfile | undefined) {
   const hoursComparison =
     realHours === 40 ? "주 40시간과 같습니다" : `주 40시간보다 약 ${hoursGapPercent}% ${realHours > 40 ? "깁니다" : "짧습니다"}`;
 
-  // 공시 카드는 없지만 본문에 공식 평균을 적은 회사 — '공시 자료는 없습니다' 대신 그 값으로 답한다
+  // 공시 카드는 없지만 공식 평균을 적은 회사(본문 또는 마지막 광고 아래) — '공시 자료는 없습니다' 대신 그 값으로 답한다
   const notes = getCompanyPayNotes(company.id);
-  const average = company.disclosed ? undefined : notes?.average;
+  const average = company.disclosed ? undefined : (notes ?? getCompanyPayBelowNotes(company.id))?.average;
   const [averageItem, entryItem] = buildCompanySalaryFaq(company);
   const bonusLine = COMPANY_BONUS_LINES[company.id];
 

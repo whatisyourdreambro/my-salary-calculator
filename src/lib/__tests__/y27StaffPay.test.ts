@@ -1,4 +1,5 @@
 // 사업보고서 '직원 등의 현황'(부문·성별)이 회사·상장사 쪽에 그대로 실리는지 고정한다(2026-12-25).
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { corpCodeMap } from "@/data/dart/corpCodeMap";
 import { dartDisclosed } from "@/data/dart/dartDisclosed";
@@ -24,6 +25,8 @@ describe("상장사 공시 연봉 쪽 주소", () => {
   });
 });
 
+const filingTotals: Record<string, { rceptNo: string }> = JSON.parse(readFileSync("scripts/dart-filing-totals.json", "utf8"));
+
 describe("부문·성별 직원 자료", () => {
   it("400곳이 넘는 쪽에 실리고, 모두 회사 쪽이나 상장사 쪽에 연결된 법인이다", () => {
     const linked = new Set([...Object.values(corpCodeMap).map((e) => e.corpCode), ...listedCohort.map((c) => c.corpCode)]);
@@ -43,7 +46,9 @@ describe("부문·성별 직원 자료", () => {
       // 메리츠화재는 합계 행(1억 4,397만원)이 남녀 행을 직원 수로 가중한 값과 다르게 적혀 있다(companyFixes1102.test.ts)
       if (corp !== "00117744" && !staff.executivesApart && known.reportedAvgManwonRaw && staff.men?.[2] && staff.women?.[2]) {
         const mean = (staff.men[0] * staff.men[2] + staff.women[0] * staff.women[2]) / staff.people;
-        expect(Math.abs(mean / known.reportedAvgManwonRaw - 1), `${known.corpNameKo} ${mean} ${known.reportedAvgManwonRaw}`).toBeLessThan(0.06);
+        // 합계 줄은 회사가 따로 셈한 값이라 남녀 가중 평균과 다를 수 있다(시간제를 뺀 GS리테일 12.6%, 키움증권 13.6% — scripts/dart-filing-totals.py 가 줄별 범위 안인지 본다)
+        const limit = filingTotals[corp]?.rceptNo === known.rceptNo ? 0.2 : 0.06;
+        expect(Math.abs(mean / known.reportedAvgManwonRaw - 1), `${known.corpNameKo} ${mean} ${known.reportedAvgManwonRaw}`).toBeLessThan(limit);
         compared++;
       }
     }

@@ -47,6 +47,8 @@ import { trendBriefGuides } from "@/lib/guides/trend-briefs";
 // 검색 전용 설명(META-07 2차)의 최저임금·구직급여 금액은 정본 상수에서 (verify:tax 감시 리터럴을 이 파일에 쓰지 않는다)
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { GRADE_PAY_2024, JOBKOREA_COMPANY_PAY, OCCUPATION_PAY_2025 } from "@/data/payStats2026";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 
 // 레거시 rawGuides 50편의 고유 본문 (2026-08-15 재작성 — 전편 출처 검증).
 // (구 generateExpertContent 템플릿 본문을 대체 — 템플릿은 2026-08 점검에서 제거됨)
@@ -82,8 +84,8 @@ const rawGuides = [
  },
  {
  slug: "salary-negotiation-secret",
- title: "연봉협상 필승 전략: '얼마 원하세요?'에 대한 모범 답안 🗣️",
- description: "협상 테이블에서 절대 쫄지 않는 법! 내 몸값을 20% 이상 점프시키는 구체적인 대화 스크립트와 타이밍.",
+ title: "연봉 동결·삭감, 어디까지 되고 언제 안 되나",
+ description: "동결은 불법이 아닙니다. 계약한 연봉을 깎으려면 본인 동의가 있어야 하는 것이 원칙입니다.",
  category: "연봉",
  tags: ["연봉협상", "커리어", "처우협의"],
  level: "중급",
@@ -381,6 +383,11 @@ const wonKo = (n: number) => n.toLocaleString("ko-KR");
 const META_MINIMUM_WAGE_2026 = `2026년 최저임금은 시급 ${wonKo(MINIMUM_WAGE_2026.hourly)}원, 주휴 포함 월 ${wonKo(MINIMUM_WAGE_2026.monthly)}원입니다. 2027년은 시급 ${wonKo(MINIMUM_WAGE_2027.hourly)}원(월 ${wonKo(MINIMUM_WAGE_2027.monthly)}원)으로 고시됐습니다. 산입범위·수습 감액·미달 시 대응을 정리했습니다.`;
 const META_MINIMUM_WAGE_IMPACT_2026 = `내 월급이 최저임금 미달인지는 월급을 209시간으로 나눠 2026년 시급 ${wonKo(MINIMUM_WAGE_2026.hourly)}원과 비교하면 됩니다. 2027년 1월부터는 ${wonKo(MINIMUM_WAGE_2027.hourly)}원이 기준이며, 미달 시 차액 청구 방법을 정리했습니다.`;
 const META_UNEMPLOYMENT_2026 = `2026년 이직자의 실업급여는 평균임금의 60%로 하루 상한 ${wonKo(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원, 하한 ${wonKo(unemploymentDailyLowerBound())}원입니다. 가입기간·나이별 120~270일 수급 기간과 자발적 퇴사 인정 사유, 고용24 신청 절차를 정리했습니다.`;
+// 2026-12-26 연봉 통계 세 편 — 금액은 표와 같은 정본(src/data/payStats2026.ts)에서 온다. 화면 요약(description)은 카드 줄 수 때문에 더 짧다.
+const [GRADE_1, GRADE_2, GRADE_3, GRADE_4] = GRADE_PAY_2024.office.map(([mean]) => formatManwonKorean(mean));
+const META_PAY_BY_SIZE = `대기업 평균 연봉은 ${formatManwonKorean(JOBKOREA_COMPANY_PAY.big.mean)}, 중견기업 ${formatManwonKorean(JOBKOREA_COMPANY_PAY.mid.mean)}, 중소기업 ${formatManwonKorean(JOBKOREA_COMPANY_PAY.small.mean)}입니다(잡코리아 2026년 11월). 정부 통계의 월급을 나이별, 근속별, 직원 수별로 나누고 세후 월급을 함께 적었습니다.`;
+const META_PAY_BY_GRADE = `사무직 평균 연봉은 사원급 ${GRADE_1}, 대리급 ${GRADE_2}, 과장·차장급 ${GRADE_3}, 부장급 ${GRADE_4}으로 추정됩니다(고용노동부 2024년). 대기업·중소기업·은행의 직급별 연봉과 임원 보수도 있습니다.`;
+const META_PAY_BY_WORK = `2025년 평균 연봉은 사무직 ${formatManwonKorean(OCCUPATION_PAY_2025[1][1])}, 생산직 ${formatManwonKorean(OCCUPATION_PAY_2025[2][1])}입니다(고용노동부). 고졸·전문대졸 생산직과 사무직 비교, 경력별 연봉, 대기업 생산직 공시 금액과 초봉, 세후 월급을 정리했습니다.`;
 
 // 검색 결과(meta description) 전용 설명 — META-07 (2026-09-25 감사).
 // 설명이 50자 미만이던 39편만 80~120자로 보강한다: 검색 구절로 시작, 구체 수치 1개, 이모지 없음.
@@ -431,6 +438,12 @@ const guideMetaDescriptions: Record<string, string> = {
  "year-end-tax-2026": "2026년 귀속 연말정산 공제 한도를 표 하나로 봅니다. 연금계좌 900만원, 월세 1,000만원, 카드 300만원과 공제율, 2027년 1월 15일 간소화가 열린 뒤 할 일과 따로 챙길 서류까지 정리했습니다.",
  // 연말정산 간소화 글(2026-12-26) — 화면 요약은 뒤 문장을 줄여 쓴다(autumn-2026-season.ts 주석). 날짜는 제목과 리드에 있다
  "hometax-year-end-preview-2026": "연말정산 간소화는 2027년 1월 15일(금)에 열리고 일괄제공 동의는 19일(화)까지입니다. 이직, 퇴사, 부모님 자료처럼 경우별로 할 일과 동의 순서를 정리했습니다.",
+ // 연봉협상 철 글 네 편(2026-12-26) — 화면 요약은 카드 폭과 태그 목록 때문에 짧게 두고, 퇴사·실업급여 같은 찾는 말은 검색 설명에만 쓴다.
+ // 숫자는 본문·src/data/payRaiseStats.ts 와 같다(y27RaisePages.test.ts)
+ "job-change-salary-jump-2026": "이직 연봉 인상률의 공식 평균은 없습니다. 2024년에 회사를 옮긴 직장인의 57.8%는 월급이 올랐고 41.3%는 줄었습니다. 나이, 금액, 옮기기 전 월급별 표와 처우를 정할 때 확인할 것을 정리했습니다.",
+ "salary-negotiation-real-scripts-2026": "연봉협상이 결렬돼도 새로 합의할 때까지 작년 연봉이 이어지는 것이 원칙입니다. 결렬만으로는 실업급여를 받을 수 없고 계약직은 기준이 다릅니다. 퇴사 전에 볼 표와 다시 협상할 때 쓸 말을 정리했습니다.",
+ "salary-negotiation-secret": "연봉 동결은 불법이 아니지만, 계약한 연봉을 깎으려면 본인 동의가 있어야 하는 것이 원칙입니다. 서명 없이 깎이는 예외 세 가지, 통보를 받았을 때 할 일, 퇴사와 실업급여의 20% 기준을 정리했습니다.",
+ "work-contract-check-7-2026": "연봉 계약서와 근로계약서의 차이를 표로 정리했습니다. 연봉계약서는 임금만 따로 적은 문서입니다. 사인하지 않아도 정규직은 저절로 해고되지 않습니다. 서명 전에 볼 다섯 줄과 계약서를 못 받았을 때 할 일도 있습니다.",
  // META-07 2차 (2026-11-15 SEASONC, lib ideas[2]) — 설명이 70자 미만이던 옛 글 중 시즌 글 14편(최저임금·퇴직금·4대보험·
  // 연말정산·성과급 순). 답으로 시작, 수치는 오늘 본문(보강 포함)에 있는 값만 쓰고 공식 출처로 재확인(최저임금 고시 2026-08-05,
  // 구직급여 상한 고용노동부 2025-12-16, 소득세법 제59조의3·제59조의4, 근로기준법 제56조, 근로자퇴직급여 보장법 제8·9조).
@@ -465,6 +478,10 @@ const guideMetaDescriptions: Record<string, string> = {
 //   광고 아래 보강(supplements-two-home-law.ts)에 있다.
 //   검색 설명은 T2 문구 + 적용 시점 한 문장(META-07 규칙 80~120자, guideFactCorrections.test).
 const guideKeywordMetaDescriptions: Record<string, string> = {
+ // 2026-12-26 출처 없는 옛 글을 통계로 새로 쓴 세 편 — 화면 요약은 옛 요약보다 길어지지 않게 줄이고 나머지 금액은 여기에
+ "big-corp-vs-mid-2026": META_PAY_BY_SIZE,
+ "career-change-mid-level": META_PAY_BY_GRADE,
+ "industry-best-jobs-2026": META_PAY_BY_WORK,
  // 2026-12-26 사업부·계열사 표로 다시 쓴 글
  "samsung-opi-forecast-2027": "삼성 OPI 2026년분은 2027년 1월 말 지급 예정으로 보도됐습니다. 삼성전자 사업부별 예상·확정 지급률 2년치와 디스플레이·전기·SDI·생명·중공업 등 계열사 표, 연봉별 세후 금액을 모았습니다.",
  "child-fund-gift-strategy-2026": "자녀 0세에 2,000만원 비과세 증여 → 연 7% 운용 가정 → 18세 6,760만원. 부모 종합소득과 분리, 세대 간 자산 이전. 세금·수수료 전 금액이며 수익률은 보장되지 않습니다.",
@@ -503,6 +520,14 @@ const guideKeywordMetaDescriptions: Record<string, string> = {
  "comprehensive-financial-income-2000-2026": "이자·배당 금융소득이 연 2,000만원을 넘으면 초과분만 근로소득 등과 합산해 6~45% 누진세율로 과세합니다(소득세법 제14조·제62조). 부부 분산, ISA, 연금계좌로 줄이는 방법을 정리했습니다.",
 };
 
+// 검색 결과 제목(<title>·OG) 전용 — 화면 제목·카드·RSS 는 title 그대로(guidesData.ts metaTitle 주석).
+// 한글 34자까지, 찾는 말로 시작한다. 여기에 없는 글은 title 을 쓴다.
+const guideMetaTitles: Record<string, string> = {
+ "job-change-salary-jump-2026": "이직 연봉 인상률 평균: 열에 여섯은 오르고 넷은 줄었다",
+ "salary-negotiation-real-scripts-2026": "연봉협상 결렬: 퇴사하면 실업급여 받을 수 있나",
+ "salary-negotiation-secret": "연봉 동결·삭감: 불법인 경우, 거부, 퇴사, 실업급여",
+};
+
 // Generate the final guides array with content
 // — guide.content가 명시되어 있으면 그걸 우선 사용 (unique 콘텐츠)
 // — 없으면 legacyRewriteContent(2026-08-15 재작성 본문) 사용
@@ -531,6 +556,7 @@ export const guides: Guide[] = (allRawGuides as RawGuide[]).map(guide => {
  ...((guide.lang ?? 'ko') === 'ko' && (guideMetaDescriptions[guide.slug] ?? guideKeywordMetaDescriptions[guide.slug])
  ? { metaDescription: guideMetaDescriptions[guide.slug] ?? guideKeywordMetaDescriptions[guide.slug] }
  : {}),
+ ...((guide.lang ?? 'ko') === 'ko' && guideMetaTitles[guide.slug] ? { metaTitle: guideMetaTitles[guide.slug] } : {}),
  };
 });
 

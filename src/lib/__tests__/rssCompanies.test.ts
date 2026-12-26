@@ -8,6 +8,7 @@
 import { DART_LITE_PAGE_MODIFIED, listedCohort } from "@/lib/salary-data/dartLite";
 import { listedDescription, listedTitle, listedView } from "@/lib/salary-data/listedCompanyText";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
+import { companyPayBelowNotes } from "@/data/companyPay/below";
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/rss-companies.xml/route";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
@@ -101,6 +102,8 @@ const leaveRatesOf = (id: string) => {
   return w?.basis === "year" && w.rateWomen?.[0] != null && w.rateMen?.[0] != null ? { women: w.rateWomen[0], men: w.rateMen[0] } : null;
 };
 
+const bonusFactOf = (id: string) => COMPANY_BONUS_LINES[id]?.meta ?? companyPayBelowNotes.get(id)?.meta;
+
 describe("companyMetadataInput — 회사 페이지 <title> 불변 이동", () => {
   it("page.tsx 에 있던 인자 조립과 전 회사에서 동일하다", () => {
     for (const c of companies) {
@@ -125,8 +128,8 @@ describe("companyMetadataInput — 회사 페이지 <title> 불변 이동", () =
         ...(companyMetaDisclosedFigure(c) ? { disclosedAverage: companyMetaDisclosedFigure(c) } : {}),
         // 육아휴직 사용률(2026-12-25) — 공시 서식의 방법으로 적은 회사만, description 꼬리 전용
         ...(leaveRatesOf(c.id) ? { leaveRates: leaveRatesOf(c.id) } : {}),
-        // 마지막으로 준 성과급 한 줄(2026-12-26) — description 끝 문장 전용
-        ...(COMPANY_BONUS_LINES[c.id] ? { bonusLine: COMPANY_BONUS_LINES[c.id].meta } : {}),
+        // 마지막으로 준 성과급 한 줄(2026-12-26, 광고 아래 급여 사실의 meta 는 12-27) — description 끝 문장 전용
+        ...(bonusFactOf(c.id) ? { bonusLine: bonusFactOf(c.id) } : {}),
         // B34 승인 예외(2026-11-01) — 회사 데이터에 적힌 회사(kotra 제목 표기, lig-nex1 상호 변경)만 키가 생긴다
         ...(c.titleName ? { titleName: c.titleName } : {}),
         ...(c.titleFigures === false ? { titleFigures: false } : {}),

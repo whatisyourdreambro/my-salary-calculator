@@ -342,7 +342,7 @@ const taxFreePaySupplement = `
 </tbody>
 </table>
 <p>보육수당은 그해 1월 1일에 여섯 번째 생일이 이미 지났는지를 봅니다. 그래서 2019년에 태어난 자녀의 수당에는 2026년 급여부터 세금이 붙습니다. 출산지원금은 2027년 1월 1일 이후에 받는 돈부터 임신 중에 받은 것도 비과세입니다.</p>
-<h2>같은 연봉이라도 식대가 따로 있으면 덜 뗍니다</h2>
+<h2>같은 연봉이라도 식대가 따로 있으면 덜 냅니다</h2>
 <p>연봉 4,000만원 안에 식대 월 20만원이 들어 있는 사람과 전부 기본급인 사람을 견주면, 식대가 있는 쪽이 해마다 약 55만원을 덜 냅니다. 소득세와 지방소득세가 약 32만원, 4대보험료가 약 23만원 줄어듭니다. 본인 공제만 넣고 2026년 요율로 계산한 값입니다.</p>
 <p>보험료가 줄면 국민연금 기준 소득도 조금 낮아져 나중에 받을 연금이 그만큼 줄어듭니다.</p>
 <h2>명세서에서 확인할 것</h2>
@@ -387,35 +387,6 @@ const resignationSupplement = `
 <p><em>출처: <a href="https://www.law.go.kr/법령/고용보험법/제58조" target="_blank" rel="noopener noreferrer">고용보험법 제40조~제46조·제50조·제58조</a>, <a href="https://www.law.go.kr/법령/고용보험법시행규칙/제82조의2" target="_blank" rel="noopener noreferrer">같은 법 시행규칙 제82조의2</a>, 찾기쉬운 생활법령정보 <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=722&amp;csmfldClsfSeq=12&amp;itrfldNo=2&amp;itritmNo=1&amp;itrrlNo=1" target="_blank" rel="noopener noreferrer">구직급여 수급자격</a>, 근로기준법 제23조·제26조·제27조 — 2026년 12월 25일 확인</em></p>
 `;
 
-const workContractSupplement = `
-<h2>문서로 받아야 하는 내용</h2>
-<table>
-<thead><tr><th>적혀 있어야 할 것</th><th>정규직</th><th>계약직, 시간제</th></tr></thead>
-<tbody>
-<tr><td>임금의 항목, 계산 방법, 지급 방법</td><td>예</td><td>예</td></tr>
-<tr><td>일하는 시간</td><td>예</td><td>예, 쉬는 시간까지</td></tr>
-<tr><td>휴일과 연차</td><td>예</td><td>예</td></tr>
-<tr><td>일하는 장소와 업무</td><td>알려 주면 됨</td><td>예</td></tr>
-<tr><td>계약 기간</td><td>해당 없음</td><td>예</td></tr>
-<tr><td>일하는 요일과 요일별 시간</td><td>해당 없음</td><td>시간제만 예</td></tr>
-</tbody>
-</table>
-<p>일을 시작하기 전, 계약할 때 받는 것이 원칙입니다. 이메일이나 앱으로 보낸 전자문서도 되니 내려받아 두세요. 계약을 바꿔 임금이나 시간이 달라지면 바뀐 내용도 문서로 받습니다. 취업규칙이나 단체협약이 바뀌어 달라진 때에는 직원이 요구해야 내줍니다. 직원이 다섯 명보다 적은 회사는 연차 규정이 적용되지 않아 그 칸이 없을 수 있습니다.</p>
-<h2>서명했어도 효력이 없는 문장</h2>
-<ul>
-<li>"1년 안에 그만두면 300만원을 물어낸다." 일을 그만둘 때 낼 돈을 미리 정하는 약속은 법이 금지합니다. 다만 회사가 교육비를 내주고 정해진 기간을 일하면 갚지 않아도 되게 한 약속은 여기에 들지 않습니다.</li>
-<li>"퇴직금은 월급에 포함한다." 1년 이상 일했다면 그만둘 때 퇴직금을 따로 받을 수 있습니다. 다만 퇴직금 몫이 월급과 나뉘어 적혀 있었다면 이미 받은 그 금액은 돌려줘야 할 수 있습니다.</li>
-<li>"수습 석 달은 최저임금의 80%." 1년 이상 계약한 수습 직원에게만 석 달 동안 90%까지 줄일 수 있습니다. 2026년은 시간당 9,288원, 2027년은 9,630원이 가장 낮은 금액입니다. 단순 노무직은 줄일 수 없습니다.</li>
-</ul>
-<h2>적힌 조건과 실제가 다르면</h2>
-<p>계약서에 적힌 임금이나 시간이 실제와 다르면 바로 계약을 끝낼 수 있고 손해배상도 청구할 수 있습니다. 직원이 다섯 명 이상인 회사라면 손해배상을 노동위원회에 신청할 수 있고, 취업하려고 이사한 사람에게는 돌아갈 여비도 줘야 합니다.</p>
-<h2>4시간만 일하는 날의 쉬는 시간</h2>
-<p>4시간을 일하면 30분, 8시간이면 1시간을 쉬게 해야 합니다. 2026년 12월 10일부터는 4시간 일하는 직원이 쉬지 않고 일찍 끝내겠다고 분명히 요청하면 30분을 주지 않아도 됩니다. 회사가 먼저 없앨 수는 없습니다.</p>
-<h2>계약서를 못 받았다면</h2>
-<p>채용 공고, 합격 문자, 급여 입금 내역을 모아 두면 약속한 조건을 보여 줄 수 있습니다. 회사에 문자로 "계약서 사본을 보내 주세요"라고 요청한 기록도 도움이 됩니다. 월급이 약속과 맞는지는 <a href="/calc/2026-year">연봉 실수령액 계산기</a>로 확인하세요.</p>
-<p><em>출처: <a href="https://www.law.go.kr/법령/근로기준법/제17조" target="_blank" rel="noopener noreferrer">근로기준법 제17조·제19조·제20조·제54조</a>, 같은 법 시행령 별표 1, <a href="https://www.law.go.kr/법령/기간제및단시간근로자보호등에관한법률/제17조" target="_blank" rel="noopener noreferrer">기간제법 제17조</a>, <a href="https://www.law.go.kr/법령/최저임금법/제5조" target="_blank" rel="noopener noreferrer">최저임금법 제5조</a>, 고용노동부 질의회시 <a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=20729" target="_blank" rel="noopener noreferrer">계약서를 주는 때</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15431" target="_blank" rel="noopener noreferrer">교육비 약속</a>, 찾기쉬운 생활법령정보 <a href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldSeq=999&amp;csmfldClsfSeq=12&amp;itrfldNo=3&amp;itritmNo=2&amp;itrrlNo=1" target="_blank" rel="noopener noreferrer">월급에 넣은 퇴직금</a> — 2026년 12월 25일 확인</em></p>
-`;
-
 export const guideSupplements202612F: Record<string, string> = {
   "annual-leave-refund-2026": annualLeaveRefundSupplement,
   "business-trip-expense-tax-2026": businessTripSupplement,
@@ -429,5 +400,4 @@ export const guideSupplements202612F: Record<string, string> = {
   "sexual-harassment-protection-2026": harassmentSupplement,
   "tax-free-meal-commute-2026": taxFreePaySupplement,
   "voluntary-vs-recommended-resignation-2026": resignationSupplement,
-  "work-contract-check-7-2026": workContractSupplement,
 };

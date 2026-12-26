@@ -19,6 +19,7 @@ import { formatSalaryKorean } from "@/lib/companyContentBuilder";
 import { formatManwonKorean, formatManwonShort, formatManwonShortRange } from "@/lib/manwonFormat";
 import { resolveJobMeta } from "@/lib/jobSeoOverrides";
 import { jobSalaryHref } from "@/lib/salaryStaticParams";
+import PayRankLine from "@/components/wage/PayRankLine";
 import { getOccupationPage, occupationPages } from "@/data/occupations";
 import OccupationPage, { occupationMetadata } from "./OccupationPage";
 
@@ -506,6 +507,10 @@ export default async function JobPage({ params: pendingParams }: Props) {
             </p>
           )}
 
+          {/* 이 연봉은 상위 몇 % 인지 한 줄 — 마지막 광고(MultiplexAd) 아래 (2026-12-26) */}
+          <div data-msy-module="job-pay-rank" className="mt-8">
+            <PayRankLine label={`${job.name} 평균 연봉(자체 참고값)`} manwon={job.salary.overall} basis="salary" />
+          </div>
           {/* INDEXING-07: 같은 직업의 급여 가이드 한 줄 — 마지막 광고(MultiplexAd) 아래 */}
           {guideLink && (
             <p data-msy-module="job-guide" className="mt-8 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">

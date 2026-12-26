@@ -71,7 +71,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15.8,
   "rceptNo": "20260318001394",
   "ksicCode": "30121",
-  "reportedAvgManwonRaw": 13086,
+  "reportedAvgManwonRaw": 13100,
   "divergencePct": 0.2,
   "history": [
    {
@@ -125,7 +125,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 20.8,
   "rceptNo": "20260312001224",
   "ksicCode": "30121",
-  "reportedAvgManwonRaw": 13401,
+  "reportedAvgManwonRaw": 13400,
   "divergencePct": 0.2,
   "history": [
    {
@@ -152,7 +152,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.7,
   "rceptNo": "20260706000276",
   "ksicCode": "264",
-  "reportedAvgManwonRaw": 11759,
+  "reportedAvgManwonRaw": 11700,
   "divergencePct": 2.9,
   "history": [
    {
@@ -179,7 +179,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 18.4,
   "rceptNo": "20260318001125",
   "ksicCode": "511",
-  "reportedAvgManwonRaw": 12332,
+  "reportedAvgManwonRaw": 12300,
   "divergencePct": 3.9,
   "history": [
    {
@@ -206,7 +206,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 14.9,
   "rceptNo": "20260311003822",
   "ksicCode": "2621",
-  "reportedAvgManwonRaw": 8586,
+  "reportedAvgManwonRaw": 8600,
   "divergencePct": 1.9,
   "history": [
    {
@@ -233,7 +233,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15,
   "rceptNo": "20260317000686",
   "ksicCode": "35120",
-  "reportedAvgManwonRaw": 9453,
+  "reportedAvgManwonRaw": 9455,
   "divergencePct": 1.5,
   "history": [
    {
@@ -259,7 +259,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 15389,
   "rceptNo": "20260814002787",
   "ksicCode": "64121",
-  "reportedAvgManwonRaw": 12333,
+  "reportedAvgManwonRaw": 12300,
   "divergencePct": 2.3,
   "history": [
    {
@@ -286,6 +286,8 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 4,
   "rceptNo": "20260320000859",
   "ksicCode": "31113",
+  "reportedAvgManwonRaw": 11422,
+  "divergencePct": 20.6,
   "history": [
    {
     "fiscalYear": "2024",
@@ -311,7 +313,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 16.3,
   "rceptNo": "20260313000815",
   "ksicCode": "64121",
-  "reportedAvgManwonRaw": 12173,
+  "reportedAvgManwonRaw": 12200,
   "divergencePct": 0.6,
   "history": [
    {
@@ -338,7 +340,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.1,
   "rceptNo": "20260309001878",
   "ksicCode": "303",
-  "reportedAvgManwonRaw": 13696,
+  "reportedAvgManwonRaw": 13700,
   "divergencePct": 2.9,
   "history": [
    {
@@ -365,7 +367,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 19.3,
   "rceptNo": "20260323001553",
   "ksicCode": "612",
-  "reportedAvgManwonRaw": 11860,
+  "reportedAvgManwonRaw": 11800,
   "divergencePct": 7.5,
   "history": [
    {
@@ -392,7 +394,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 17.2,
   "rceptNo": "20260310002989",
   "ksicCode": "62021",
-  "reportedAvgManwonRaw": 13829,
+  "reportedAvgManwonRaw": 13800,
   "divergencePct": 1.9,
   "history": [
    {
@@ -418,7 +420,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 12781,
   "rceptNo": "20260318001285",
   "ksicCode": "64121",
-  "reportedAvgManwonRaw": 12294,
+  "reportedAvgManwonRaw": 12300,
   "divergencePct": 0.7,
   "history": [
    {
@@ -445,7 +447,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15.6,
   "rceptNo": "20260316000962",
   "ksicCode": "64121",
-  "reportedAvgManwonRaw": 12368,
+  "reportedAvgManwonRaw": 12300,
   "divergencePct": 0.5,
   "history": [
    {
@@ -471,7 +473,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 12922,
   "rceptNo": "20260312000217",
   "ksicCode": "28202",
-  "reportedAvgManwonRaw": 11171,
+  "reportedAvgManwonRaw": 11200,
   "divergencePct": 0,
   "history": [
    {
@@ -497,7 +499,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 12869,
   "rceptNo": "20260313001195",
   "ksicCode": "20111",
-  "reportedAvgManwonRaw": 10702,
+  "reportedAvgManwonRaw": 10700,
   "divergencePct": 3,
   "history": [
    {
@@ -550,7 +552,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15.7,
   "rceptNo": "20260310003071",
   "ksicCode": "2622",
-  "reportedAvgManwonRaw": 10953,
+  "reportedAvgManwonRaw": 11000,
   "divergencePct": 0.5,
   "history": [
    {
@@ -576,7 +578,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 11694,
   "rceptNo": "20260318001506",
   "ksicCode": "2411",
-  "reportedAvgManwonRaw": 11288,
+  "reportedAvgManwonRaw": 11300,
   "divergencePct": 0,
   "history": [
    {
@@ -602,7 +604,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 13507,
   "rceptNo": "20260318000761",
   "ksicCode": "64121",
-  "reportedAvgManwonRaw": 9396,
+  "reportedAvgManwonRaw": 9400,
   "divergencePct": 0.3,
   "history": [
    {
@@ -629,7 +631,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 12.6,
   "rceptNo": "20260310002954",
   "ksicCode": "28202",
-  "reportedAvgManwonRaw": 9498,
+  "reportedAvgManwonRaw": 9500,
   "divergencePct": 0.8,
   "history": [
    {
@@ -656,7 +658,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 11.3,
   "rceptNo": "20260313000442",
   "ksicCode": "61220",
-  "reportedAvgManwonRaw": 11652,
+  "reportedAvgManwonRaw": 11700,
   "divergencePct": 5.5,
   "history": [
    {
@@ -683,7 +685,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.9,
   "rceptNo": "20260318001024",
   "ksicCode": "471",
-  "reportedAvgManwonRaw": 5173,
+  "reportedAvgManwonRaw": 5200,
   "divergencePct": 0.6,
   "history": [
    {
@@ -710,7 +712,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.4,
   "rceptNo": "20260312001270",
   "ksicCode": "262",
-  "reportedAvgManwonRaw": 9263,
+  "reportedAvgManwonRaw": 9200,
   "divergencePct": 4.5,
   "history": [
    {
@@ -737,7 +739,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15,
   "rceptNo": "20260312000856",
   "ksicCode": "467",
-  "reportedAvgManwonRaw": 12301,
+  "reportedAvgManwonRaw": 12300,
   "divergencePct": 0,
   "history": [
    {
@@ -764,7 +766,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 17.2,
   "rceptNo": "20260312001037",
   "ksicCode": "3111",
-  "reportedAvgManwonRaw": 10642,
+  "reportedAvgManwonRaw": 10700,
   "divergencePct": 1,
   "history": [
    {
@@ -791,7 +793,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.1,
   "rceptNo": "20260316001112",
   "ksicCode": "31321",
-  "reportedAvgManwonRaw": 12413,
+  "reportedAvgManwonRaw": 12400,
   "divergencePct": 0.2,
   "history": [
    {
@@ -818,7 +820,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15.9,
   "rceptNo": "20260317000644",
   "ksicCode": "3111",
-  "reportedAvgManwonRaw": 9705,
+  "reportedAvgManwonRaw": 9700,
   "divergencePct": 6.9,
   "history": [
    {
@@ -845,7 +847,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 12.5,
   "rceptNo": "20260312001405",
   "ksicCode": "47111",
-  "reportedAvgManwonRaw": 5394,
+  "reportedAvgManwonRaw": 5476,
   "divergencePct": 5.4,
   "history": [
    {
@@ -872,7 +874,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.7,
   "rceptNo": "20260318000532",
   "ksicCode": "61220",
-  "reportedAvgManwonRaw": 16296,
+  "reportedAvgManwonRaw": 16300,
   "divergencePct": 0.2,
   "history": [
    {
@@ -899,7 +901,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15.9,
   "rceptNo": "20260312001399",
   "ksicCode": "65121",
-  "reportedAvgManwonRaw": 15851,
+  "reportedAvgManwonRaw": 15869,
   "divergencePct": 1.8,
   "history": [
    {
@@ -926,7 +928,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.8,
   "rceptNo": "20260318001395",
   "ksicCode": "41221",
-  "reportedAvgManwonRaw": 11210,
+  "reportedAvgManwonRaw": 11200,
   "divergencePct": 4.6,
   "history": [
    {
@@ -953,7 +955,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 17.4,
   "rceptNo": "20260331004244",
   "ksicCode": "65110",
-  "reportedAvgManwonRaw": 15473,
+  "reportedAvgManwonRaw": 15500,
   "divergencePct": 1.6,
   "history": [
    {
@@ -980,7 +982,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 12.9,
   "rceptNo": "20260316000832",
   "ksicCode": "62021",
-  "reportedAvgManwonRaw": 11575,
+  "reportedAvgManwonRaw": 11600,
   "divergencePct": 0.2,
   "history": [
    {
@@ -1007,7 +1009,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.7,
   "rceptNo": "20260313001021",
   "ksicCode": "63120",
-  "reportedAvgManwonRaw": 14552,
+  "reportedAvgManwonRaw": 14600,
   "divergencePct": 3.2,
   "history": [
    {
@@ -1034,7 +1036,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 11.9,
   "rceptNo": "20260311003927",
   "ksicCode": "72129",
-  "reportedAvgManwonRaw": 13284,
+  "reportedAvgManwonRaw": 13300,
   "divergencePct": 1.1,
   "history": [
    {
@@ -1058,10 +1060,10 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgSalaryManwon": 8400,
   "avgSalaryManwonRaw": 8434,
   "employeeCount": 8232,
-  "avgTenureYears": 9.3,
+  "avgTenureYears": 7.7,
   "rceptNo": "20260316001116",
   "ksicCode": "108",
-  "reportedAvgManwonRaw": 8411,
+  "reportedAvgManwonRaw": 8400,
   "divergencePct": 0.3,
   "history": [
    {
@@ -1088,7 +1090,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.4,
   "rceptNo": "20260320001246",
   "ksicCode": "29119",
-  "reportedAvgManwonRaw": 10049,
+  "reportedAvgManwonRaw": 10000,
   "divergencePct": 6.3,
   "history": [
    {
@@ -1115,7 +1117,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 16.3,
   "rceptNo": "20260318001045",
   "ksicCode": "511",
-  "reportedAvgManwonRaw": 9074,
+  "reportedAvgManwonRaw": 9263,
   "divergencePct": 2.7,
   "history": [
    {
@@ -1142,7 +1144,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 11.1,
   "rceptNo": "20260318000959",
   "ksicCode": "221",
-  "reportedAvgManwonRaw": 9933,
+  "reportedAvgManwonRaw": 9900,
   "divergencePct": 0.1,
   "history": [
    {
@@ -1169,7 +1171,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.7,
   "rceptNo": "20260318001461",
   "ksicCode": "31311",
-  "reportedAvgManwonRaw": 12028,
+  "reportedAvgManwonRaw": 12000,
   "divergencePct": 0.1,
   "history": [
    {
@@ -1196,7 +1198,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5.1,
   "rceptNo": "20260515001658",
   "ksicCode": "211",
-  "reportedAvgManwonRaw": 11432,
+  "reportedAvgManwonRaw": 11400,
   "divergencePct": 2.3,
   "history": [
    {
@@ -1223,7 +1225,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.4,
   "rceptNo": "20260323001211",
   "ksicCode": "25200",
-  "reportedAvgManwonRaw": 10982,
+  "reportedAvgManwonRaw": 11000,
   "divergencePct": 0.2,
   "history": [
    {
@@ -1250,7 +1252,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.7,
   "rceptNo": "20260313000771",
   "ksicCode": "66121",
-  "reportedAvgManwonRaw": 18483,
+  "reportedAvgManwonRaw": 18400,
   "divergencePct": 1,
   "history": [
    {
@@ -1277,7 +1279,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.9,
   "rceptNo": "20260318001324",
   "ksicCode": "582",
-  "reportedAvgManwonRaw": 9918,
+  "reportedAvgManwonRaw": 9900,
   "divergencePct": 0.2,
   "history": [
    {
@@ -1330,7 +1332,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.9,
   "rceptNo": "20260318001089",
   "ksicCode": "41229",
-  "reportedAvgManwonRaw": 9708,
+  "reportedAvgManwonRaw": 9700,
   "divergencePct": 0.2,
   "history": [
    {
@@ -1357,7 +1359,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 11.3,
   "rceptNo": "20260319001275",
   "ksicCode": "31910",
-  "reportedAvgManwonRaw": 12031,
+  "reportedAvgManwonRaw": 12000,
   "divergencePct": 0.2,
   "history": [
    {
@@ -1411,7 +1413,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15.7,
   "rceptNo": "20260515002972",
   "ksicCode": "66121",
-  "reportedAvgManwonRaw": 15741,
+  "reportedAvgManwonRaw": 15700,
   "divergencePct": 4.1,
   "history": [
    {
@@ -1438,7 +1440,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.9,
   "rceptNo": "20260323000091",
   "ksicCode": "42311",
-  "reportedAvgManwonRaw": 8319,
+  "reportedAvgManwonRaw": 8324,
   "divergencePct": 0.9,
   "history": [
    {
@@ -1465,7 +1467,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 16.5,
   "rceptNo": "20260318001029",
   "ksicCode": "41112",
-  "reportedAvgManwonRaw": 9876,
+  "reportedAvgManwonRaw": 9900,
   "divergencePct": 3.1,
   "history": [
    {
@@ -1492,7 +1494,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.6,
   "rceptNo": "20260513000644",
   "ksicCode": "26299",
-  "reportedAvgManwonRaw": 10759,
+  "reportedAvgManwonRaw": 10800,
   "divergencePct": 0,
   "history": [
    {
@@ -1519,7 +1521,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.9,
   "rceptNo": "20260316001417",
   "ksicCode": "493",
-  "reportedAvgManwonRaw": 7517,
+  "reportedAvgManwonRaw": 7500,
   "divergencePct": 0.1,
   "history": [
    {
@@ -1545,7 +1547,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 12.1,
   "rceptNo": "20260515000880",
   "ksicCode": "66121",
-  "reportedAvgManwonRaw": 19226,
+  "reportedAvgManwonRaw": 19322,
   "divergencePct": 4.5,
   "history": [
    {
@@ -1599,7 +1601,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.5,
   "rceptNo": "20260814003447",
   "ksicCode": "412",
-  "reportedAvgManwonRaw": 9834,
+  "reportedAvgManwonRaw": 9800,
   "divergencePct": 7.5,
   "history": [
    {
@@ -1626,7 +1628,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 18.2,
   "rceptNo": "20260318001422",
   "ksicCode": "12000",
-  "reportedAvgManwonRaw": 11474,
+  "reportedAvgManwonRaw": 11500,
   "divergencePct": 0.6,
   "history": [
    {
@@ -1680,7 +1682,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 17.4,
   "rceptNo": "20260320000559",
   "ksicCode": "19210",
-  "reportedAvgManwonRaw": 13864,
+  "reportedAvgManwonRaw": 13865,
   "divergencePct": 0.4,
   "history": [
    {
@@ -1704,10 +1706,10 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgSalaryManwon": 16600,
   "avgSalaryManwonRaw": 16566,
   "employeeCount": 2970,
-  "avgTenureYears": 15.7,
+  "avgTenureYears": 16.6,
   "rceptNo": "20260324000784",
   "ksicCode": "66121",
-  "reportedAvgManwonRaw": 16658,
+  "reportedAvgManwonRaw": 16700,
   "divergencePct": 0.6,
   "history": [
    {
@@ -1733,7 +1735,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 4716,
   "rceptNo": "20260331003904",
   "ksicCode": "65121",
-  "reportedAvgManwonRaw": 10371,
+  "reportedAvgManwonRaw": 10370,
   "divergencePct": 0,
   "history": [
    {
@@ -1760,7 +1762,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.3,
   "rceptNo": "20260325001401",
   "ksicCode": "20111",
-  "reportedAvgManwonRaw": 8840,
+  "reportedAvgManwonRaw": 8800,
   "divergencePct": 0.4,
   "history": [
    {
@@ -1787,7 +1789,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 14.6,
   "rceptNo": "20260312001296",
   "ksicCode": "20111",
-  "reportedAvgManwonRaw": 9861,
+  "reportedAvgManwonRaw": 9900,
   "divergencePct": 4.4,
   "history": [
    {
@@ -1813,7 +1815,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.1,
   "rceptNo": "20260331003163",
   "ksicCode": "30",
-  "reportedAvgManwonRaw": 10980,
+  "reportedAvgManwonRaw": 11000,
   "divergencePct": 0.2,
   "history": [
    {
@@ -1839,7 +1841,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 3922,
   "rceptNo": "20260318001423",
   "ksicCode": "63120",
-  "reportedAvgManwonRaw": 10872,
+  "reportedAvgManwonRaw": 10900,
   "divergencePct": 3,
   "history": [
    {
@@ -1866,7 +1868,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.7,
   "rceptNo": "20260318000785",
   "ksicCode": "20423",
-  "reportedAvgManwonRaw": 10226,
+  "reportedAvgManwonRaw": 10300,
   "divergencePct": 10.8,
   "history": [
    {
@@ -1893,7 +1895,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.1,
   "rceptNo": "20260312001379",
   "ksicCode": "66121",
-  "reportedAvgManwonRaw": 16796,
+  "reportedAvgManwonRaw": 16800,
   "divergencePct": 1.6,
   "history": [
    {
@@ -1920,7 +1922,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.3,
   "rceptNo": "20260323000924",
   "ksicCode": "969",
-  "reportedAvgManwonRaw": 6820,
+  "reportedAvgManwonRaw": 6811,
   "divergencePct": 0.8,
   "history": [
    {
@@ -1947,7 +1949,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 16.5,
   "rceptNo": "20260323001058",
   "ksicCode": "35200",
-  "reportedAvgManwonRaw": 10208,
+  "reportedAvgManwonRaw": 10210,
   "divergencePct": 2.3,
   "history": [
    {
@@ -2000,7 +2002,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 18.4,
   "rceptNo": "20260318000883",
   "ksicCode": "303",
-  "reportedAvgManwonRaw": 10837,
+  "reportedAvgManwonRaw": 10800,
   "divergencePct": 0.2,
   "history": [
    {
@@ -2026,7 +2028,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 3987,
   "rceptNo": "20260312001448",
   "ksicCode": "65121",
-  "reportedAvgManwonRaw": 10236,
+  "reportedAvgManwonRaw": 10200,
   "divergencePct": 1.7,
   "history": [
    {
@@ -2051,7 +2053,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 3537,
   "rceptNo": "20260813001068",
   "ksicCode": "65110",
-  "reportedAvgManwonRaw": 11431,
+  "reportedAvgManwonRaw": 11400,
   "divergencePct": 0.2,
   "history": [
    {
@@ -2078,7 +2080,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 25.3,
   "rceptNo": "20260318000964",
   "ksicCode": "301",
-  "reportedAvgManwonRaw": 9725,
+  "reportedAvgManwonRaw": 9800,
   "divergencePct": 0.4,
   "history": [
    {
@@ -2104,7 +2106,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 16,
   "rceptNo": "20260331004120",
   "ksicCode": "19210",
-  "reportedAvgManwonRaw": 12757,
+  "reportedAvgManwonRaw": 12752,
   "divergencePct": 0.7,
   "history": [
    {
@@ -2131,8 +2133,8 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 14.3,
   "rceptNo": "20260312000907",
   "ksicCode": "108",
-  "reportedAvgManwonRaw": 6088,
-  "divergencePct": 9.6,
+  "reportedAvgManwonRaw": 6000,
+  "divergencePct": 10.9,
   "history": [
    {
     "fiscalYear": "2024",
@@ -2185,7 +2187,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15,
   "rceptNo": "20260311004566",
   "ksicCode": "11209",
-  "reportedAvgManwonRaw": 7344,
+  "reportedAvgManwonRaw": 7300,
   "divergencePct": 0.2,
   "history": [
    {
@@ -2212,7 +2214,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 12.9,
   "rceptNo": "20260325000632",
   "ksicCode": "66121",
-  "reportedAvgManwonRaw": 14648,
+  "reportedAvgManwonRaw": 14800,
   "divergencePct": 1,
   "history": [
    {
@@ -2238,7 +2240,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 2440,
   "rceptNo": "20260318001276",
   "ksicCode": "64913",
-  "reportedAvgManwonRaw": 13697,
+  "reportedAvgManwonRaw": 13700,
   "divergencePct": 11.2,
   "history": [
    {
@@ -2265,7 +2267,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 12.3,
   "rceptNo": "20260317000785",
   "ksicCode": "303",
-  "reportedAvgManwonRaw": 13245,
+  "reportedAvgManwonRaw": 13200,
   "divergencePct": 0.1,
   "history": [
    {
@@ -2345,7 +2347,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 11.8,
   "rceptNo": "20260331004727",
   "ksicCode": "41112",
-  "reportedAvgManwonRaw": 9516,
+  "reportedAvgManwonRaw": 9600,
   "divergencePct": 5.5,
   "history": [
    {
@@ -2372,7 +2374,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.7,
   "rceptNo": "20260311004487",
   "ksicCode": "47122",
-  "reportedAvgManwonRaw": 6732,
+  "reportedAvgManwonRaw": 7700,
   "divergencePct": 34.8,
   "flags": [
    "V4-divergence"
@@ -2401,7 +2403,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 2935,
   "rceptNo": "20260318000752",
   "ksicCode": "11122",
-  "reportedAvgManwonRaw": 12399,
+  "reportedAvgManwonRaw": 12419,
   "divergencePct": 0.2,
   "history": [
    {
@@ -2427,7 +2429,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 18.5,
   "rceptNo": "20260316001108",
   "ksicCode": "19210",
-  "reportedAvgManwonRaw": 14951,
+  "reportedAvgManwonRaw": 15000,
   "divergencePct": 1.6,
   "history": [
    {
@@ -2453,7 +2455,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 5106,
   "rceptNo": "20260327000936",
   "ksicCode": "108",
-  "reportedAvgManwonRaw": 6823,
+  "reportedAvgManwonRaw": 6700,
   "divergencePct": 3.5,
   "history": [
    {
@@ -2480,7 +2482,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 11.1,
   "rceptNo": "20260311003892",
   "ksicCode": "108",
-  "reportedAvgManwonRaw": 6560,
+  "reportedAvgManwonRaw": 6600,
   "divergencePct": 0.8,
   "history": [
    {
@@ -2507,7 +2509,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.5,
   "rceptNo": "20260318001448",
   "ksicCode": "582",
-  "reportedAvgManwonRaw": 11687,
+  "reportedAvgManwonRaw": 11700,
   "divergencePct": 7.2,
   "history": [
    {
@@ -2534,7 +2536,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.4,
   "rceptNo": "20260323000707",
   "ksicCode": "63991",
-  "reportedAvgManwonRaw": 2264,
+  "reportedAvgManwonRaw": 3800,
   "divergencePct": 39.7,
   "flags": [
    "V4-divergence"
@@ -2591,7 +2593,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 14.9,
   "rceptNo": "20250711000373",
   "ksicCode": "3111",
-  "reportedAvgManwonRaw": 9231,
+  "reportedAvgManwonRaw": 9240,
   "divergencePct": 5.2,
   "history": [
    {
@@ -2613,7 +2615,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 12.3,
   "rceptNo": "20260323000917",
   "ksicCode": "91249",
-  "reportedAvgManwonRaw": 7476,
+  "reportedAvgManwonRaw": 7414,
   "divergencePct": 5.6,
   "history": [
    {
@@ -2640,7 +2642,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.5,
   "rceptNo": "20260331000594",
   "ksicCode": "65121",
-  "reportedAvgManwonRaw": 10582,
+  "reportedAvgManwonRaw": 11000,
   "divergencePct": 13.4,
   "history": [
    {
@@ -2667,7 +2669,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15.1,
   "rceptNo": "20260316000985",
   "ksicCode": "20422",
-  "reportedAvgManwonRaw": 8757,
+  "reportedAvgManwonRaw": 8700,
   "divergencePct": 1.4,
   "history": [
    {
@@ -2721,7 +2723,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15.5,
   "rceptNo": "20260331003209",
   "ksicCode": "65121",
-  "reportedAvgManwonRaw": 11531,
+  "reportedAvgManwonRaw": 11500,
   "divergencePct": 0.1,
   "history": [
    {
@@ -2748,7 +2750,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 16.1,
   "rceptNo": "20260331003304",
   "ksicCode": "61210",
-  "reportedAvgManwonRaw": 12914,
+  "reportedAvgManwonRaw": 12900,
   "divergencePct": 5.9,
   "history": [
    {
@@ -2774,7 +2776,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13,
   "rceptNo": "20260331003949",
   "ksicCode": "2612",
-  "reportedAvgManwonRaw": 9308,
+  "reportedAvgManwonRaw": 9300,
   "divergencePct": 0.1,
   "history": [
    {
@@ -2798,10 +2800,10 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgSalaryManwon": 7800,
   "avgSalaryManwonRaw": 7793,
   "employeeCount": 4260,
-  "avgTenureYears": 11.7,
+  "avgTenureYears": 10.2,
   "rceptNo": "20260331001900",
   "ksicCode": "205",
-  "reportedAvgManwonRaw": 7815,
+  "reportedAvgManwonRaw": 7811,
   "divergencePct": 0.3,
   "history": [
    {
@@ -2828,7 +2830,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 16,
   "rceptNo": "20260318001243",
   "ksicCode": "28121",
-  "reportedAvgManwonRaw": 9528,
+  "reportedAvgManwonRaw": 9500,
   "divergencePct": 0.2,
   "history": [
    {
@@ -2855,7 +2857,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 16.8,
   "rceptNo": "20260331003585",
   "ksicCode": "65110",
-  "reportedAvgManwonRaw": 11715,
+  "reportedAvgManwonRaw": 11700,
   "divergencePct": 0.5,
   "history": [
    {
@@ -2909,7 +2911,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.2,
   "rceptNo": "20260316001415",
   "ksicCode": "21100",
-  "reportedAvgManwonRaw": 10816,
+  "reportedAvgManwonRaw": 10700,
   "divergencePct": 6,
   "history": [
    {
@@ -2962,7 +2964,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.1,
   "rceptNo": "20260323001004",
   "ksicCode": "281",
-  "reportedAvgManwonRaw": 8672,
+  "reportedAvgManwonRaw": 8700,
   "divergencePct": 0.2,
   "history": [
    {
@@ -3015,7 +3017,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15,
   "rceptNo": "20260309001896",
   "ksicCode": "20411",
-  "reportedAvgManwonRaw": 8398,
+  "reportedAvgManwonRaw": 8402,
   "divergencePct": 0.7,
   "history": [
    {
@@ -3042,7 +3044,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.3,
   "rceptNo": "20260331003871",
   "ksicCode": "20494",
-  "reportedAvgManwonRaw": 9304,
+  "reportedAvgManwonRaw": 9300,
   "divergencePct": 0.2,
   "history": [
    {
@@ -3096,7 +3098,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.9,
   "rceptNo": "20260316000827",
   "ksicCode": "192",
-  "reportedAvgManwonRaw": 14609,
+  "reportedAvgManwonRaw": 14600,
   "divergencePct": 0.1,
   "history": [
    {
@@ -3123,7 +3125,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3.8,
   "rceptNo": "20260319000895",
   "ksicCode": "4632",
-  "reportedAvgManwonRaw": 3690,
+  "reportedAvgManwonRaw": 3700,
   "divergencePct": 1,
   "history": [
    {
@@ -3150,7 +3152,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 16,
   "rceptNo": "20260311004049",
   "ksicCode": "64913",
-  "reportedAvgManwonRaw": 14639,
+  "reportedAvgManwonRaw": 14700,
   "divergencePct": 0.7,
   "history": [
    {
@@ -3233,7 +3235,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.4,
   "rceptNo": "20260316000940",
   "ksicCode": "281",
-  "reportedAvgManwonRaw": 13109,
+  "reportedAvgManwonRaw": 13100,
   "divergencePct": 2.4,
   "history": [
    {
@@ -3259,7 +3261,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15.3,
   "rceptNo": "20260331003093",
   "ksicCode": "3511",
-  "reportedAvgManwonRaw": 9466,
+  "reportedAvgManwonRaw": 9470,
   "divergencePct": 2.2,
   "history": [
    {
@@ -3285,7 +3287,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 2497,
   "rceptNo": "20250418000372",
   "ksicCode": "29241",
-  "reportedAvgManwonRaw": 10152,
+  "reportedAvgManwonRaw": 11000,
   "divergencePct": 8.7,
   "history": [
    {
@@ -3359,7 +3361,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.3,
   "rceptNo": "20260330000716",
   "ksicCode": "3511",
-  "reportedAvgManwonRaw": 8685,
+  "reportedAvgManwonRaw": 8600,
   "divergencePct": 0.5,
   "history": [
    {
@@ -3412,7 +3414,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 14.8,
   "rceptNo": "20260331003348",
   "ksicCode": "3511",
-  "reportedAvgManwonRaw": 9487,
+  "reportedAvgManwonRaw": 9477,
   "divergencePct": 1.6,
   "history": [
    {
@@ -3439,7 +3441,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7,
   "rceptNo": "20260318001205",
   "ksicCode": "5299",
-  "reportedAvgManwonRaw": 11499,
+  "reportedAvgManwonRaw": 11500,
   "divergencePct": 0.6,
   "history": [
    {
@@ -3466,7 +3468,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8.7,
   "rceptNo": "20260312000826",
   "ksicCode": "282",
-  "reportedAvgManwonRaw": 8701,
+  "reportedAvgManwonRaw": 8700,
   "divergencePct": 0.8,
   "history": [
    {
@@ -3492,7 +3494,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 3105,
   "rceptNo": "20260318001469",
   "ksicCode": "602",
-  "reportedAvgManwonRaw": 8376,
+  "reportedAvgManwonRaw": 8400,
   "divergencePct": 0.1,
   "history": [
    {
@@ -3518,7 +3520,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 11.3,
   "rceptNo": "20260318001032",
   "ksicCode": "64913",
-  "reportedAvgManwonRaw": 12535,
+  "reportedAvgManwonRaw": 12500,
   "divergencePct": 2.6,
   "history": [
    {
@@ -3543,7 +3545,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1746,
   "rceptNo": "20260316001131",
   "ksicCode": "66121",
-  "reportedAvgManwonRaw": 14704,
+  "reportedAvgManwonRaw": 14700,
   "divergencePct": 0,
   "history": [
    {
@@ -3569,7 +3571,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 2054,
   "rceptNo": "20260813001726",
   "ksicCode": "24213",
-  "reportedAvgManwonRaw": 12159,
+  "reportedAvgManwonRaw": 12100,
   "divergencePct": 0.2,
   "history": [
    {
@@ -3595,7 +3597,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 16.1,
   "rceptNo": "20260331004279",
   "ksicCode": "3511",
-  "reportedAvgManwonRaw": 9689,
+  "reportedAvgManwonRaw": 9700,
   "divergencePct": 4.7,
   "history": [
    {
@@ -3622,7 +3624,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.6,
   "rceptNo": "20260318001314",
   "ksicCode": "47111",
-  "reportedAvgManwonRaw": 7721,
+  "reportedAvgManwonRaw": 7700,
   "divergencePct": 0.3,
   "history": [
    {
@@ -3675,7 +3677,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 2118,
   "rceptNo": "20260515002689",
   "ksicCode": "5821",
-  "reportedAvgManwonRaw": 12893,
+  "reportedAvgManwonRaw": 12900,
   "divergencePct": 13.7,
   "history": [
    {
@@ -3729,7 +3731,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.5,
   "rceptNo": "20260316001039",
   "ksicCode": "47111",
-  "reportedAvgManwonRaw": 8781,
+  "reportedAvgManwonRaw": 8800,
   "divergencePct": 2.1,
   "history": [
    {
@@ -3836,7 +3838,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.7,
   "rceptNo": "20260323000945",
   "ksicCode": "26221",
-  "reportedAvgManwonRaw": 13463,
+  "reportedAvgManwonRaw": 13400,
   "divergencePct": 1,
   "history": [
    {
@@ -3890,7 +3892,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.5,
   "rceptNo": "20260313000002",
   "ksicCode": "62021",
-  "reportedAvgManwonRaw": 8230,
+  "reportedAvgManwonRaw": 8200,
   "divergencePct": 2.9,
   "history": [
    {
@@ -3917,7 +3919,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15.4,
   "rceptNo": "20260318001494",
   "ksicCode": "461",
-  "reportedAvgManwonRaw": 14037,
+  "reportedAvgManwonRaw": 14000,
   "divergencePct": 6.4,
   "history": [
    {
@@ -3944,7 +3946,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.4,
   "rceptNo": "20260318001439",
   "ksicCode": "511",
-  "reportedAvgManwonRaw": 7280,
+  "reportedAvgManwonRaw": 7100,
   "divergencePct": 4.7,
   "history": [
    {
@@ -4050,7 +4052,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1806,
   "rceptNo": "20260318000884",
   "ksicCode": "64121",
-  "reportedAvgManwonRaw": 12498,
+  "reportedAvgManwonRaw": 12500,
   "divergencePct": 4.1,
   "history": [
    {
@@ -4077,7 +4079,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13,
   "rceptNo": "20260326001003",
   "ksicCode": "72129",
-  "reportedAvgManwonRaw": 9205,
+  "reportedAvgManwonRaw": 9200,
   "divergencePct": 5.4,
   "history": [
    {
@@ -4103,7 +4105,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 3776,
   "rceptNo": "20260311004061",
   "ksicCode": "47320",
-  "reportedAvgManwonRaw": 5867,
+  "reportedAvgManwonRaw": 5853,
   "divergencePct": 3.7,
   "history": [
    {
@@ -4156,7 +4158,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.3,
   "rceptNo": "20260601001661",
   "ksicCode": "2611",
-  "reportedAvgManwonRaw": 9322,
+  "reportedAvgManwonRaw": 9300,
   "divergencePct": 0.2,
   "history": [
    {
@@ -4182,7 +4184,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 2382,
   "rceptNo": "20260320001130",
   "ksicCode": "21212",
-  "reportedAvgManwonRaw": 8640,
+  "reportedAvgManwonRaw": 8600,
   "divergencePct": 0.1,
   "history": [
    {
@@ -4209,7 +4211,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15,
   "rceptNo": "20260417000431",
   "ksicCode": "72129",
-  "reportedAvgManwonRaw": 9986,
+  "reportedAvgManwonRaw": 10000,
   "divergencePct": 2.2,
   "history": [
    {
@@ -4262,7 +4264,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8.7,
   "rceptNo": "20260318001407",
   "ksicCode": "64913",
-  "reportedAvgManwonRaw": 13015,
+  "reportedAvgManwonRaw": 13300,
   "divergencePct": 44.2,
   "flags": [
    "V4-divergence"
@@ -4292,7 +4294,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 4.3,
   "rceptNo": "20260320001032",
   "ksicCode": "64992",
-  "reportedAvgManwonRaw": 13065,
+  "reportedAvgManwonRaw": 13057,
   "divergencePct": 2.1,
   "history": [
    {
@@ -4394,7 +4396,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.9,
   "rceptNo": "20260317000719",
   "ksicCode": "2830",
-  "reportedAvgManwonRaw": 8625,
+  "reportedAvgManwonRaw": 8600,
   "divergencePct": 0.2,
   "history": [
    {
@@ -4421,7 +4423,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.1,
   "rceptNo": "20260318000946",
   "ksicCode": "511",
-  "reportedAvgManwonRaw": 8168,
+  "reportedAvgManwonRaw": 8200,
   "divergencePct": 2.4,
   "history": [
    {
@@ -4446,7 +4448,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1986,
   "rceptNo": "20260331003713",
   "ksicCode": "63120",
-  "reportedAvgManwonRaw": 11447,
+  "reportedAvgManwonRaw": 11400,
   "divergencePct": 21.6,
   "history": [
    {
@@ -4472,7 +4474,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1432,
   "rceptNo": "20260319000718",
   "ksicCode": "66121",
-  "reportedAvgManwonRaw": 13016,
+  "reportedAvgManwonRaw": 13000,
   "divergencePct": 0,
   "history": [
    {
@@ -4498,7 +4500,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 2304,
   "rceptNo": "20260318001376",
   "ksicCode": "212",
-  "reportedAvgManwonRaw": 7958,
+  "reportedAvgManwonRaw": 8000,
   "divergencePct": 1.2,
   "history": [
    {
@@ -4525,7 +4527,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5.6,
   "rceptNo": "20260318000829",
   "ksicCode": "47122",
-  "reportedAvgManwonRaw": 7047,
+  "reportedAvgManwonRaw": 7000,
   "divergencePct": 18.9,
   "history": [
    {
@@ -4551,7 +4553,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 2981,
   "rceptNo": "20260331003297",
   "ksicCode": "27191",
-  "reportedAvgManwonRaw": 6456,
+  "reportedAvgManwonRaw": 6500,
   "divergencePct": 4.8,
   "history": [
    {
@@ -4578,7 +4580,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.4,
   "rceptNo": "20260310002959",
   "ksicCode": "71310",
-  "reportedAvgManwonRaw": 12724,
+  "reportedAvgManwonRaw": 12800,
   "divergencePct": 5.2,
   "history": [
    {
@@ -4605,7 +4607,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15,
   "rceptNo": "20260313000652",
   "ksicCode": "35300",
-  "reportedAvgManwonRaw": 8693,
+  "reportedAvgManwonRaw": 8710,
   "divergencePct": 5.6,
   "history": [
    {
@@ -4632,7 +4634,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.5,
   "rceptNo": "20260313000519",
   "ksicCode": "241",
-  "reportedAvgManwonRaw": 8765,
+  "reportedAvgManwonRaw": 8700,
   "divergencePct": 0.5,
   "history": [
    {
@@ -4659,7 +4661,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.6,
   "rceptNo": "20260318000621",
   "ksicCode": "108",
-  "reportedAvgManwonRaw": 5202,
+  "reportedAvgManwonRaw": 5200,
   "divergencePct": 0.6,
   "history": [
    {
@@ -4739,7 +4741,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.9,
   "rceptNo": "20260318001316",
   "ksicCode": "212",
-  "reportedAvgManwonRaw": 7308,
+  "reportedAvgManwonRaw": 7300,
   "divergencePct": 0.2,
   "history": [
    {
@@ -4791,7 +4793,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 4,
   "rceptNo": "20260330001631",
   "ksicCode": "63",
-  "reportedAvgManwonRaw": 25411,
+  "reportedAvgManwonRaw": 25396,
   "divergencePct": 4.2,
   "history": [
    {
@@ -4872,7 +4874,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8,
   "rceptNo": "20260318000936",
   "ksicCode": "561",
-  "reportedAvgManwonRaw": 5059,
+  "reportedAvgManwonRaw": 5000,
   "divergencePct": 33.2,
   "flags": [
    "V4-divergence"
@@ -4902,7 +4904,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.1,
   "rceptNo": "20260318001268",
   "ksicCode": "201",
-  "reportedAvgManwonRaw": 10351,
+  "reportedAvgManwonRaw": 10400,
   "divergencePct": 0.1,
   "history": [
    {
@@ -4929,7 +4931,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.9,
   "rceptNo": "20260319001065",
   "ksicCode": "104",
-  "reportedAvgManwonRaw": 8376,
+  "reportedAvgManwonRaw": 8380,
   "divergencePct": 1.4,
   "history": [
    {
@@ -4983,7 +4985,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 14.5,
   "rceptNo": "20260313000943",
   "ksicCode": "20129",
-  "reportedAvgManwonRaw": 9834,
+  "reportedAvgManwonRaw": 9900,
   "divergencePct": 3.1,
   "history": [
    {
@@ -5010,7 +5012,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.9,
   "rceptNo": "20260318001249",
   "ksicCode": "411",
-  "reportedAvgManwonRaw": 8958,
+  "reportedAvgManwonRaw": 9000,
   "divergencePct": 0.7,
   "history": [
    {
@@ -5036,7 +5038,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.3,
   "rceptNo": "20260327001072",
   "ksicCode": "64913",
-  "reportedAvgManwonRaw": 11553,
+  "reportedAvgManwonRaw": 11800,
   "divergencePct": 28.9,
   "history": [
    {
@@ -5062,8 +5064,8 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1190,
   "rceptNo": "20260317000838",
   "ksicCode": "66121",
-  "reportedAvgManwonRaw": 14267,
-  "divergencePct": 8.6,
+  "reportedAvgManwonRaw": 16603,
+  "divergencePct": 26.4,
   "history": [
    {
     "fiscalYear": "2024",
@@ -5086,10 +5088,10 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgSalaryManwon": 9400,
   "avgSalaryManwonRaw": 9365,
   "employeeCount": 1665,
-  "avgTenureYears": 10,
+  "avgTenureYears": 11,
   "rceptNo": "20250314001622",
   "ksicCode": "411",
-  "reportedAvgManwonRaw": 8427,
+  "reportedAvgManwonRaw": 8424,
   "divergencePct": 10,
   "history": [
    {
@@ -5244,7 +5246,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1714,
   "rceptNo": "20260319000472",
   "ksicCode": "582",
-  "reportedAvgManwonRaw": 9032,
+  "reportedAvgManwonRaw": 9050,
   "divergencePct": 5.4,
   "history": [
    {
@@ -5325,7 +5327,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9,
   "rceptNo": "20260318000705",
   "ksicCode": "212",
-  "reportedAvgManwonRaw": 8458,
+  "reportedAvgManwonRaw": 8500,
   "divergencePct": 2.1,
   "history": [
    {
@@ -5405,7 +5407,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.8,
   "rceptNo": "20260318001528",
   "ksicCode": "212",
-  "reportedAvgManwonRaw": 7720,
+  "reportedAvgManwonRaw": 7800,
   "divergencePct": 0.5,
   "history": [
    {
@@ -5457,7 +5459,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1870,
   "rceptNo": "20260331003116",
   "ksicCode": "4791",
-  "reportedAvgManwonRaw": 7437,
+  "reportedAvgManwonRaw": 7400,
   "divergencePct": 0,
   "history": [
    {
@@ -5479,7 +5481,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.5,
   "rceptNo": "20260318001308",
   "ksicCode": "2612",
-  "reportedAvgManwonRaw": 9769,
+  "reportedAvgManwonRaw": 9800,
   "divergencePct": 0.4,
   "history": [
    {
@@ -5505,7 +5507,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 2.4,
   "rceptNo": "20260327000997",
   "ksicCode": "4791",
-  "reportedAvgManwonRaw": 4766,
+  "reportedAvgManwonRaw": 4767,
   "divergencePct": 0,
   "history": [
    {
@@ -5612,7 +5614,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.6,
   "rceptNo": "20260318001526",
   "ksicCode": "104",
-  "reportedAvgManwonRaw": 6831,
+  "reportedAvgManwonRaw": 6809,
   "divergencePct": 1.7,
   "history": [
    {
@@ -5638,7 +5640,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1685,
   "rceptNo": "20260318001313",
   "ksicCode": "212",
-  "reportedAvgManwonRaw": 7886,
+  "reportedAvgManwonRaw": 7900,
   "divergencePct": 0.4,
   "history": [
    {
@@ -5680,7 +5682,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.6,
   "rceptNo": "20260316001453",
   "ksicCode": "292",
-  "reportedAvgManwonRaw": 8562,
+  "reportedAvgManwonRaw": 8554,
   "divergencePct": 0.2,
   "history": [
    {
@@ -5748,7 +5750,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1505,
   "rceptNo": "20260320001410",
   "ksicCode": "5821",
-  "reportedAvgManwonRaw": 8138,
+  "reportedAvgManwonRaw": 8200,
   "divergencePct": 1.5,
   "history": [
    {
@@ -5775,7 +5777,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.5,
   "rceptNo": "20260318001320",
   "ksicCode": "108",
-  "reportedAvgManwonRaw": 8031,
+  "reportedAvgManwonRaw": 8100,
   "divergencePct": 5.2,
   "history": [
    {
@@ -5802,7 +5804,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.8,
   "rceptNo": "20260319001167",
   "ksicCode": "46431",
-  "reportedAvgManwonRaw": 5565,
+  "reportedAvgManwonRaw": 5600,
   "divergencePct": 0.2,
   "history": [
    {
@@ -5827,7 +5829,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1177,
   "rceptNo": "20260331001760",
   "ksicCode": "27199",
-  "reportedAvgManwonRaw": 10777,
+  "reportedAvgManwonRaw": 10800,
   "divergencePct": 3.3,
   "history": [
    {
@@ -5853,7 +5855,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1565,
   "rceptNo": "20260318000694",
   "ksicCode": "20423",
-  "reportedAvgManwonRaw": 8341,
+  "reportedAvgManwonRaw": 8322,
   "divergencePct": 7,
   "history": [
    {
@@ -5879,7 +5881,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1563,
   "rceptNo": "20260313001074",
   "ksicCode": "14112",
-  "reportedAvgManwonRaw": 7715,
+  "reportedAvgManwonRaw": 7720,
   "divergencePct": 1,
   "history": [
    {
@@ -5986,7 +5988,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.7,
   "rceptNo": "20260318001398",
   "ksicCode": "212",
-  "reportedAvgManwonRaw": 7731,
+  "reportedAvgManwonRaw": 7700,
   "divergencePct": 10.6,
   "history": [
    {
@@ -6013,7 +6015,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8.9,
   "rceptNo": "20260311004398",
   "ksicCode": "47859",
-  "reportedAvgManwonRaw": 5936,
+  "reportedAvgManwonRaw": 5900,
   "divergencePct": 2.8,
   "history": [
    {
@@ -6065,7 +6067,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8.9,
   "rceptNo": "20260312000533",
   "ksicCode": "64913",
-  "reportedAvgManwonRaw": 10956,
+  "reportedAvgManwonRaw": 10900,
   "divergencePct": 0.1,
   "history": [
    {
@@ -6306,7 +6308,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1282,
   "rceptNo": "20260312001366",
   "ksicCode": "66199",
-  "reportedAvgManwonRaw": 9317,
+  "reportedAvgManwonRaw": 9300,
   "divergencePct": 8.6,
   "history": [
    {
@@ -6360,7 +6362,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.1,
   "rceptNo": "20260318001198",
   "ksicCode": "62022",
-  "reportedAvgManwonRaw": 6103,
+  "reportedAvgManwonRaw": 6000,
   "divergencePct": 1.6,
   "history": [
    {
@@ -6386,7 +6388,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1027,
   "rceptNo": "20260310002967",
   "ksicCode": "66121",
-  "reportedAvgManwonRaw": 11113,
+  "reportedAvgManwonRaw": 11200,
   "divergencePct": 5.1,
   "history": [
    {
@@ -6519,7 +6521,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.4,
   "rceptNo": "20260318001432",
   "ksicCode": "66121",
-  "reportedAvgManwonRaw": 11946,
+  "reportedAvgManwonRaw": 11900,
   "divergencePct": 0.1,
   "history": [
    {
@@ -6543,10 +6545,10 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgSalaryManwon": 9300,
   "avgSalaryManwonRaw": 9346,
   "employeeCount": 1133,
-  "avgTenureYears": 9.7,
+  "avgTenureYears": 8.5,
   "rceptNo": "20260316001567",
   "ksicCode": "204",
-  "reportedAvgManwonRaw": 9344,
+  "reportedAvgManwonRaw": 9300,
   "divergencePct": 0,
   "history": [
    {
@@ -6573,7 +6575,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.7,
   "rceptNo": "20260319001235",
   "ksicCode": "104",
-  "reportedAvgManwonRaw": 6427,
+  "reportedAvgManwonRaw": 6400,
   "divergencePct": 0.2,
   "history": [
    {
@@ -6761,7 +6763,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.2,
   "rceptNo": "20260316001238",
   "ksicCode": "62021",
-  "reportedAvgManwonRaw": 7849,
+  "reportedAvgManwonRaw": 7900,
   "divergencePct": 0.3,
   "history": [
    {
@@ -6815,7 +6817,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.4,
   "rceptNo": "20260316000884",
   "ksicCode": "76110",
-  "reportedAvgManwonRaw": 7747,
+  "reportedAvgManwonRaw": 7700,
   "divergencePct": 0.5,
   "history": [
    {
@@ -6869,7 +6871,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6,
   "rceptNo": "20260318001196",
   "ksicCode": "20423",
-  "reportedAvgManwonRaw": 7349,
+  "reportedAvgManwonRaw": 7400,
   "divergencePct": 15.2,
   "history": [
    {
@@ -6896,7 +6898,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 14.4,
   "rceptNo": "20260311004548",
   "ksicCode": "2050",
-  "reportedAvgManwonRaw": 7761,
+  "reportedAvgManwonRaw": 7700,
   "divergencePct": 0.3,
   "history": [
    {
@@ -6950,7 +6952,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 15.1,
   "rceptNo": "20260331004234",
   "ksicCode": "65110",
-  "reportedAvgManwonRaw": 10726,
+  "reportedAvgManwonRaw": 10700,
   "divergencePct": 0,
   "history": [
    {
@@ -7030,7 +7032,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8.3,
   "rceptNo": "20260331004266",
   "ksicCode": "65121",
-  "reportedAvgManwonRaw": 7655,
+  "reportedAvgManwonRaw": 7644,
   "divergencePct": 1,
   "history": [
    {
@@ -7110,7 +7112,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5.6,
   "rceptNo": "20260310003051",
   "ksicCode": "71310",
-  "reportedAvgManwonRaw": 10112,
+  "reportedAvgManwonRaw": 10100,
   "divergencePct": 5.9,
   "history": [
    {
@@ -7162,7 +7164,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 838,
   "rceptNo": "20260316000883",
   "ksicCode": "66121",
-  "reportedAvgManwonRaw": 11298,
+  "reportedAvgManwonRaw": 11300,
   "divergencePct": 0.1,
   "history": [
    {
@@ -7296,7 +7298,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8,
   "rceptNo": "20260320000868",
   "ksicCode": "58221",
-  "reportedAvgManwonRaw": 7386,
+  "reportedAvgManwonRaw": 7390,
   "divergencePct": 0.6,
   "history": [
    {
@@ -7322,7 +7324,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 832,
   "rceptNo": "20260319001224",
   "ksicCode": "60210",
-  "reportedAvgManwonRaw": 11770,
+  "reportedAvgManwonRaw": 11900,
   "divergencePct": 7.3,
   "history": [
    {
@@ -7375,7 +7377,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.1,
   "rceptNo": "20260312001256",
   "ksicCode": "212",
-  "reportedAvgManwonRaw": 6763,
+  "reportedAvgManwonRaw": 6800,
   "divergencePct": 0.4,
   "history": [
    {
@@ -7453,7 +7455,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 727,
   "rceptNo": "20260814002150",
   "ksicCode": "64913",
-  "reportedAvgManwonRaw": 11951,
+  "reportedAvgManwonRaw": 12000,
   "divergencePct": 0,
   "history": [
    {
@@ -7480,7 +7482,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.3,
   "rceptNo": "20260317000736",
   "ksicCode": "511",
-  "reportedAvgManwonRaw": 6474,
+  "reportedAvgManwonRaw": 6700,
   "divergencePct": 11.1,
   "history": [
    {
@@ -7507,7 +7509,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 11,
   "rceptNo": "20260318000787",
   "ksicCode": "212",
-  "reportedAvgManwonRaw": 7969,
+  "reportedAvgManwonRaw": 8000,
   "divergencePct": 2,
   "history": [
    {
@@ -7533,7 +7535,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 4.2,
   "rceptNo": "20260331003637",
   "ksicCode": "63999",
-  "reportedAvgManwonRaw": 9440,
+  "reportedAvgManwonRaw": 9450,
   "divergencePct": 3,
   "history": [
    {
@@ -7560,7 +7562,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.3,
   "rceptNo": "20260313001207",
   "ksicCode": "63991",
-  "reportedAvgManwonRaw": 9293,
+  "reportedAvgManwonRaw": 9200,
   "divergencePct": 16.7,
   "history": [
    {
@@ -7614,7 +7616,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 2.2,
   "rceptNo": "20260323001257",
   "ksicCode": "20423",
-  "reportedAvgManwonRaw": 9546,
+  "reportedAvgManwonRaw": 9200,
   "divergencePct": 26.3,
   "history": [
    {
@@ -7641,7 +7643,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.4,
   "rceptNo": "20260316001380",
   "ksicCode": "4741",
-  "reportedAvgManwonRaw": 6992,
+  "reportedAvgManwonRaw": 7000,
   "divergencePct": 10.5,
   "history": [
    {
@@ -7695,7 +7697,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 17.5,
   "rceptNo": "20260721001043",
   "ksicCode": "65110",
-  "reportedAvgManwonRaw": 10939,
+  "reportedAvgManwonRaw": 11000,
   "divergencePct": 3.2,
   "history": [
    {
@@ -7803,7 +7805,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.2,
   "rceptNo": "20260319001047",
   "ksicCode": "65121",
-  "reportedAvgManwonRaw": 9074,
+  "reportedAvgManwonRaw": 9345,
   "divergencePct": 18.3,
   "history": [
    {
@@ -7830,7 +7832,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5.5,
   "rceptNo": "20260318000849",
   "ksicCode": "85503",
-  "reportedAvgManwonRaw": 5113,
+  "reportedAvgManwonRaw": 5128,
   "divergencePct": 22.7,
   "history": [
    {
@@ -7884,7 +7886,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 14.8,
   "rceptNo": "20260316000756",
   "ksicCode": "60222",
-  "reportedAvgManwonRaw": 8483,
+  "reportedAvgManwonRaw": 8500,
   "divergencePct": 4.9,
   "history": [
    {
@@ -8073,7 +8075,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.7,
   "rceptNo": "20260813001480",
   "ksicCode": "46713",
-  "reportedAvgManwonRaw": 12279,
+  "reportedAvgManwonRaw": 12300,
   "divergencePct": 0.1,
   "history": [
    {
@@ -8100,7 +8102,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 4.7,
   "rceptNo": "20260319001284",
   "ksicCode": "5821",
-  "reportedAvgManwonRaw": 8809,
+  "reportedAvgManwonRaw": 8800,
   "divergencePct": 1.7,
   "history": [
    {
@@ -8181,7 +8183,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.9,
   "rceptNo": "20260318001573",
   "ksicCode": "21220",
-  "reportedAvgManwonRaw": 7837,
+  "reportedAvgManwonRaw": 7800,
   "divergencePct": 0,
   "history": [
    {
@@ -8235,7 +8237,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3,
   "rceptNo": "20260320000802",
   "ksicCode": "592",
-  "reportedAvgManwonRaw": 9331,
+  "reportedAvgManwonRaw": 9300,
   "divergencePct": 4.6,
   "history": [
    {
@@ -8262,7 +8264,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8.8,
   "rceptNo": "20260316000819",
   "ksicCode": "47919",
-  "reportedAvgManwonRaw": 7688,
+  "reportedAvgManwonRaw": 7700,
   "divergencePct": 0.2,
   "history": [
    {
@@ -8289,7 +8291,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 12.5,
   "rceptNo": "20260311004517",
   "ksicCode": "2411",
-  "reportedAvgManwonRaw": 14739,
+  "reportedAvgManwonRaw": 14700,
   "divergencePct": 2.8,
   "history": [
    {
@@ -8342,7 +8344,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 822,
   "rceptNo": "20260319000422",
   "ksicCode": "2130",
-  "reportedAvgManwonRaw": 9501,
+  "reportedAvgManwonRaw": 9400,
   "divergencePct": 1.6,
   "history": [
    {
@@ -8450,7 +8452,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 12.7,
   "rceptNo": "20260323001584",
   "ksicCode": "20501",
-  "reportedAvgManwonRaw": 8741,
+  "reportedAvgManwonRaw": 8800,
   "divergencePct": 8.4,
   "history": [
    {
@@ -8476,7 +8478,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 904,
   "rceptNo": "20260318001525",
   "ksicCode": "5821",
-  "reportedAvgManwonRaw": 8915,
+  "reportedAvgManwonRaw": 8800,
   "divergencePct": 2.9,
   "history": [
    {
@@ -8502,7 +8504,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 677,
   "rceptNo": "20260318000182",
   "ksicCode": "2629",
-  "reportedAvgManwonRaw": 11701,
+  "reportedAvgManwonRaw": 11707,
   "divergencePct": 1.2,
   "history": [
    {
@@ -8556,7 +8558,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.3,
   "rceptNo": "20260316001332",
   "ksicCode": "212",
-  "reportedAvgManwonRaw": 7720,
+  "reportedAvgManwonRaw": 7700,
   "divergencePct": 0.3,
   "history": [
    {
@@ -8661,7 +8663,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1129,
   "rceptNo": "20260313000936",
   "ksicCode": "211",
-  "reportedAvgManwonRaw": 6784,
+  "reportedAvgManwonRaw": 6800,
   "divergencePct": 0.4,
   "history": [
    {
@@ -8688,7 +8690,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.9,
   "rceptNo": "20260319001024",
   "ksicCode": "41112",
-  "reportedAvgManwonRaw": 9176,
+  "reportedAvgManwonRaw": 9302,
   "divergencePct": 27.8,
   "history": [
    {
@@ -8769,7 +8771,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 4.7,
   "rceptNo": "20260318001622",
   "ksicCode": "28202",
-  "reportedAvgManwonRaw": 6144,
+  "reportedAvgManwonRaw": 6100,
   "divergencePct": 1.1,
   "history": [
    {
@@ -8821,7 +8823,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 733,
   "rceptNo": "20260319001336",
   "ksicCode": "58211",
-  "reportedAvgManwonRaw": 10361,
+  "reportedAvgManwonRaw": 10341,
   "divergencePct": 2.9,
   "history": [
    {
@@ -8848,7 +8850,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6,
   "rceptNo": "20260601001924",
   "ksicCode": "14111",
-  "reportedAvgManwonRaw": 8441,
+  "reportedAvgManwonRaw": 8500,
   "divergencePct": 4.1,
   "history": [
    {
@@ -8929,7 +8931,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3,
   "rceptNo": "20260318001626",
   "ksicCode": "62021",
-  "reportedAvgManwonRaw": 6605,
+  "reportedAvgManwonRaw": 6621,
   "divergencePct": 7.7,
   "history": [
    {
@@ -8956,7 +8958,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 14.4,
   "rceptNo": "20260312000989",
   "ksicCode": "2413",
-  "reportedAvgManwonRaw": 8983,
+  "reportedAvgManwonRaw": 9000,
   "divergencePct": 0.4,
   "history": [
    {
@@ -9064,7 +9066,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8.8,
   "rceptNo": "20260318001544",
   "ksicCode": "212",
-  "reportedAvgManwonRaw": 6420,
+  "reportedAvgManwonRaw": 6400,
   "divergencePct": 1,
   "history": [
    {
@@ -9225,7 +9227,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.2,
   "rceptNo": "20260318001606",
   "ksicCode": "631",
-  "reportedAvgManwonRaw": 8990,
+  "reportedAvgManwonRaw": 9000,
   "divergencePct": 0.8,
   "history": [
    {
@@ -9252,7 +9254,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5.9,
   "rceptNo": "20260318001170",
   "ksicCode": "5821",
-  "reportedAvgManwonRaw": 8742,
+  "reportedAvgManwonRaw": 8700,
   "divergencePct": 3.4,
   "history": [
    {
@@ -9487,7 +9489,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 635,
   "rceptNo": "20260323001560",
   "ksicCode": "64121",
-  "reportedAvgManwonRaw": 10339,
+  "reportedAvgManwonRaw": 10400,
   "divergencePct": 1.6,
   "history": [
    {
@@ -9754,6 +9756,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1618,
   "rceptNo": "20260323001667",
   "ksicCode": "423",
+  "reportedAvgManwonRaw": 3900,
   "divergencePct": 0.1,
   "history": [
    {
@@ -9832,7 +9835,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 638,
   "rceptNo": "20260331004333",
   "ksicCode": "4791",
-  "reportedAvgManwonRaw": 9869,
+  "reportedAvgManwonRaw": 9900,
   "divergencePct": 0.1,
   "history": [
    {
@@ -9886,7 +9889,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 16.4,
   "rceptNo": "20260317000863",
   "ksicCode": "23311",
-  "reportedAvgManwonRaw": 8456,
+  "reportedAvgManwonRaw": 8433,
   "divergencePct": 32.2,
   "flags": [
    "V4-divergence"
@@ -10124,7 +10127,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 813,
   "rceptNo": "20260319001348",
   "ksicCode": "582",
-  "reportedAvgManwonRaw": 7853,
+  "reportedAvgManwonRaw": 7900,
   "divergencePct": 4.5,
   "history": [
    {
@@ -10205,7 +10208,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.3,
   "rceptNo": "20260319001196",
   "ksicCode": "212",
-  "reportedAvgManwonRaw": 6699,
+  "reportedAvgManwonRaw": 6700,
   "divergencePct": 0.4,
   "history": [
    {
@@ -10283,7 +10286,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.7,
   "rceptNo": "20260318000691",
   "ksicCode": "29299",
-  "reportedAvgManwonRaw": 9487,
+  "reportedAvgManwonRaw": 9500,
   "divergencePct": 0.1,
   "history": [
    {
@@ -10679,7 +10682,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 733,
   "rceptNo": "20260319001233",
   "ksicCode": "591",
-  "reportedAvgManwonRaw": 7589,
+  "reportedAvgManwonRaw": 7600,
   "divergencePct": 0.3,
   "history": [
    {
@@ -10733,7 +10736,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 11.2,
   "rceptNo": "20260331004398",
   "ksicCode": "76110",
-  "reportedAvgManwonRaw": 8588,
+  "reportedAvgManwonRaw": 8600,
   "divergencePct": 2.5,
   "history": [
    {
@@ -10814,7 +10817,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.3,
   "rceptNo": "20260318001421",
   "ksicCode": "85120",
-  "reportedAvgManwonRaw": 4274,
+  "reportedAvgManwonRaw": 4300,
   "divergencePct": 19.9,
   "history": [
    {
@@ -10867,7 +10870,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 786,
   "rceptNo": "20260323001118",
   "ksicCode": "739",
-  "reportedAvgManwonRaw": 5739,
+  "reportedAvgManwonRaw": 5700,
   "divergencePct": 17.1,
   "history": [
    {
@@ -10920,7 +10923,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5.8,
   "rceptNo": "20260318001080",
   "ksicCode": "102",
-  "reportedAvgManwonRaw": 4745,
+  "reportedAvgManwonRaw": 4700,
   "divergencePct": 26.4,
   "history": [
    {
@@ -10945,7 +10948,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 609,
   "rceptNo": "20260327000262",
   "ksicCode": "58222",
-  "reportedAvgManwonRaw": 9512,
+  "reportedAvgManwonRaw": 9600,
   "divergencePct": 8.4,
   "history": [
    {
@@ -10966,7 +10969,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 765,
   "rceptNo": "20260317000781",
   "ksicCode": "59201",
-  "reportedAvgManwonRaw": 7013,
+  "reportedAvgManwonRaw": 6928,
   "divergencePct": 0.6,
   "history": [
    {
@@ -10992,7 +10995,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1056,
   "rceptNo": "20260625000299",
   "ksicCode": "5811",
-  "reportedAvgManwonRaw": 5045,
+  "reportedAvgManwonRaw": 5148,
   "divergencePct": 0,
   "history": [
    {
@@ -11046,7 +11049,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.3,
   "rceptNo": "20260602000343",
   "ksicCode": "212",
-  "reportedAvgManwonRaw": 6792,
+  "reportedAvgManwonRaw": 6800,
   "divergencePct": 0,
   "history": [
    {
@@ -11207,7 +11210,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 709,
   "rceptNo": "20260318001264",
   "ksicCode": "28111",
-  "reportedAvgManwonRaw": 7858,
+  "reportedAvgManwonRaw": 7900,
   "divergencePct": 7.5,
   "history": [
    {
@@ -11233,7 +11236,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 646,
   "rceptNo": "20260318001512",
   "ksicCode": "14111",
-  "reportedAvgManwonRaw": 7980,
+  "reportedAvgManwonRaw": 8000,
   "divergencePct": 0.2,
   "history": [
    {
@@ -11260,7 +11263,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.8,
   "rceptNo": "20260318001114",
   "ksicCode": "59141",
-  "reportedAvgManwonRaw": 5658,
+  "reportedAvgManwonRaw": 5600,
   "divergencePct": 349.7,
   "flags": [
    "V4-divergence"
@@ -11342,7 +11345,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 1081,
   "rceptNo": "20260319000832",
   "ksicCode": "75210",
-  "reportedAvgManwonRaw": 4728,
+  "reportedAvgManwonRaw": 4700,
   "divergencePct": 0.4,
   "history": [
    {
@@ -11393,7 +11396,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgSalaryManwon": 6200,
   "avgSalaryManwonRaw": 6186,
   "employeeCount": 825,
-  "avgTenureYears": 4.3,
+  "avgTenureYears": 5.2,
   "rceptNo": "20260814002718",
   "ksicCode": "14112",
   "reportedAvgManwonRaw": 6186,
@@ -11422,7 +11425,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 737,
   "rceptNo": "20260312001230",
   "ksicCode": "29271",
-  "reportedAvgManwonRaw": 6531,
+  "reportedAvgManwonRaw": 6481,
   "divergencePct": 5.6,
   "history": [
    {
@@ -11633,7 +11636,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 876,
   "rceptNo": "20260401003696",
   "ksicCode": "27191",
-  "reportedAvgManwonRaw": 5681,
+  "reportedAvgManwonRaw": 5700,
   "divergencePct": 0.5,
   "history": [
    {
@@ -11687,7 +11690,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3.4,
   "rceptNo": "20260311004607",
   "ksicCode": "855",
-  "reportedAvgManwonRaw": 5074,
+  "reportedAvgManwonRaw": 5200,
   "divergencePct": 21.9,
   "history": [
    {
@@ -11714,7 +11717,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 17.8,
   "rceptNo": "20260318001221",
   "ksicCode": "47111",
-  "reportedAvgManwonRaw": 6476,
+  "reportedAvgManwonRaw": 6500,
   "divergencePct": 0.2,
   "history": [
    {
@@ -11795,7 +11798,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.8,
   "rceptNo": "20260319000032",
   "ksicCode": "2611",
-  "reportedAvgManwonRaw": 6294,
+  "reportedAvgManwonRaw": 6300,
   "divergencePct": 0.3,
   "history": [
    {
@@ -11849,7 +11852,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5.3,
   "rceptNo": "20260319001223",
   "ksicCode": "211",
-  "reportedAvgManwonRaw": 6442,
+  "reportedAvgManwonRaw": 6443,
   "divergencePct": 0,
   "history": [
    {
@@ -11916,7 +11919,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 412,
   "rceptNo": "20260318000623",
   "ksicCode": "4610",
-  "reportedAvgManwonRaw": 11720,
+  "reportedAvgManwonRaw": 11800,
   "divergencePct": 0.2,
   "history": [
    {
@@ -12023,7 +12026,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10,
   "rceptNo": "20260323000996",
   "ksicCode": "30399",
-  "reportedAvgManwonRaw": 6358,
+  "reportedAvgManwonRaw": 6366,
   "divergencePct": 8.4,
   "history": [
    {
@@ -12263,6 +12266,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 410,
   "rceptNo": "20260316001520",
   "ksicCode": "411",
+  "reportedAvgManwonRaw": 10000,
   "divergencePct": 24.8,
   "history": [
    {
@@ -12311,7 +12315,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 13.8,
   "rceptNo": "20260310002974",
   "ksicCode": "2629",
-  "reportedAvgManwonRaw": 7180,
+  "reportedAvgManwonRaw": 7200,
   "divergencePct": 8.3,
   "history": [
    {
@@ -12364,7 +12368,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 22.2,
   "rceptNo": "20260219002256",
   "ksicCode": "303",
-  "reportedAvgManwonRaw": 8801,
+  "reportedAvgManwonRaw": 8500,
   "divergencePct": 2.2,
   "history": [
    {
@@ -12633,7 +12637,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8.1,
   "rceptNo": "20260318000323",
   "ksicCode": "29229",
-  "reportedAvgManwonRaw": 9266,
+  "reportedAvgManwonRaw": 9300,
   "divergencePct": 0.3,
   "history": [
    {
@@ -12740,7 +12744,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3,
   "rceptNo": "20260319000853",
   "ksicCode": "5821",
-  "reportedAvgManwonRaw": 8872,
+  "reportedAvgManwonRaw": 8900,
   "divergencePct": 5.4,
   "history": [
    {
@@ -12927,7 +12931,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5.3,
   "rceptNo": "20260318001659",
   "ksicCode": "5821",
-  "reportedAvgManwonRaw": 9023,
+  "reportedAvgManwonRaw": 9000,
   "divergencePct": 1.1,
   "history": [
    {
@@ -12980,7 +12984,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 496,
   "rceptNo": "20260318001519",
   "ksicCode": "59201",
-  "reportedAvgManwonRaw": 9634,
+  "reportedAvgManwonRaw": 9656,
   "divergencePct": 11.1,
   "history": [
    {
@@ -13060,6 +13064,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 723,
   "rceptNo": "20260630000845",
   "ksicCode": "423",
+  "reportedAvgManwonRaw": 5900,
   "divergencePct": 0,
   "history": [
    {
@@ -13287,7 +13292,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.2,
   "rceptNo": "20260323001001",
   "ksicCode": "2611",
-  "reportedAvgManwonRaw": 7411,
+  "reportedAvgManwonRaw": 7364,
   "divergencePct": 12.9,
   "history": [
    {
@@ -13557,7 +13562,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 4,
   "rceptNo": "20260318001064",
   "ksicCode": "27112",
-  "reportedAvgManwonRaw": 6713,
+  "reportedAvgManwonRaw": 6240,
   "divergencePct": 8.5,
   "history": [
    {
@@ -13664,7 +13669,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.1,
   "rceptNo": "20260316001149",
   "ksicCode": "282",
-  "reportedAvgManwonRaw": 11408,
+  "reportedAvgManwonRaw": 11400,
   "divergencePct": 9.5,
   "history": [
    {
@@ -13953,7 +13958,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.3,
   "rceptNo": "20260323001005",
   "ksicCode": "303",
-  "reportedAvgManwonRaw": 6234,
+  "reportedAvgManwonRaw": 6233,
   "divergencePct": 9.9,
   "history": [
    {
@@ -14086,7 +14091,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 526,
   "rceptNo": "20260319001288",
   "ksicCode": "29141",
-  "reportedAvgManwonRaw": 5993,
+  "reportedAvgManwonRaw": 6000,
   "divergencePct": 17.7,
   "history": [
    {
@@ -14220,7 +14225,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 383,
   "rceptNo": "20260724000595",
   "ksicCode": "5821",
-  "reportedAvgManwonRaw": 9864,
+  "reportedAvgManwonRaw": 9900,
   "divergencePct": 0.1,
   "history": [
    {
@@ -14247,7 +14252,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.9,
   "rceptNo": "20260318000593",
   "ksicCode": "5821",
-  "reportedAvgManwonRaw": 7972,
+  "reportedAvgManwonRaw": 7900,
   "divergencePct": 0.3,
   "history": [
    {
@@ -14408,7 +14413,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8.3,
   "rceptNo": "20260318001305",
   "ksicCode": "582",
-  "reportedAvgManwonRaw": 8774,
+  "reportedAvgManwonRaw": 8800,
   "divergencePct": 0.2,
   "history": [
    {
@@ -14461,7 +14466,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 373,
   "rceptNo": "20260318001593",
   "ksicCode": "60229",
-  "reportedAvgManwonRaw": 10172,
+  "reportedAvgManwonRaw": 10132,
   "divergencePct": 3.2,
   "history": [
    {
@@ -14541,7 +14546,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3.3,
   "rceptNo": "20260319001417",
   "ksicCode": "213",
-  "reportedAvgManwonRaw": 6855,
+  "reportedAvgManwonRaw": 6900,
   "divergencePct": 1,
   "history": [
    {
@@ -14775,7 +14780,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3.9,
   "rceptNo": "20260323001610",
   "ksicCode": "59201",
-  "reportedAvgManwonRaw": 6096,
+  "reportedAvgManwonRaw": 5800,
   "divergencePct": 24.7,
   "history": [
    {
@@ -15042,7 +15047,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.7,
   "rceptNo": "20260317000470",
   "ksicCode": "303",
-  "reportedAvgManwonRaw": 6912,
+  "reportedAvgManwonRaw": 7000,
   "divergencePct": 15.9,
   "history": [
    {
@@ -15095,7 +15100,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3.3,
   "rceptNo": "20260323001541",
   "ksicCode": "271",
-  "reportedAvgManwonRaw": 6513,
+  "reportedAvgManwonRaw": 6500,
   "divergencePct": 0.5,
   "history": [
    {
@@ -15389,7 +15394,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8.2,
   "rceptNo": "20260323000826",
   "ksicCode": "2611",
-  "reportedAvgManwonRaw": 5786,
+  "reportedAvgManwonRaw": 5800,
   "divergencePct": 0.1,
   "history": [
    {
@@ -15896,7 +15901,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 321,
   "rceptNo": "20260814002240",
   "ksicCode": "424",
-  "reportedAvgManwonRaw": 10052,
+  "reportedAvgManwonRaw": 10100,
   "divergencePct": 0.3,
   "history": [
    {
@@ -15923,7 +15928,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.2,
   "rceptNo": "20260318001569",
   "ksicCode": "31322",
-  "reportedAvgManwonRaw": 4194,
+  "reportedAvgManwonRaw": 4192,
   "divergencePct": 24.3,
   "history": [
    {
@@ -15977,7 +15982,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.4,
   "rceptNo": "20260318000465",
   "ksicCode": "2629",
-  "reportedAvgManwonRaw": 5611,
+  "reportedAvgManwonRaw": 5600,
   "divergencePct": 29.9,
   "history": [
    {
@@ -16001,10 +16006,10 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgSalaryManwon": 6100,
   "avgSalaryManwonRaw": 6109,
   "employeeCount": 527,
-  "avgTenureYears": 5.8,
+  "avgTenureYears": 6.9,
   "rceptNo": "20260319000717",
   "ksicCode": "303",
-  "reportedAvgManwonRaw": 4579,
+  "reportedAvgManwonRaw": 4500,
   "divergencePct": 25,
   "history": [
    {
@@ -16058,7 +16063,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.9,
   "rceptNo": "20260323001413",
   "ksicCode": "46800",
-  "reportedAvgManwonRaw": 11729,
+  "reportedAvgManwonRaw": 11700,
   "divergencePct": 0.1,
   "history": [
    {
@@ -16218,7 +16223,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 357,
   "rceptNo": "20260318001565",
   "ksicCode": "2332",
-  "reportedAvgManwonRaw": 7757,
+  "reportedAvgManwonRaw": 7900,
   "divergencePct": 12.1,
   "history": [
    {
@@ -16500,7 +16505,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 468,
   "rceptNo": "20260317000761",
   "ksicCode": "211",
-  "reportedAvgManwonRaw": 6609,
+  "reportedAvgManwonRaw": 6400,
   "divergencePct": 0.1,
   "history": [
    {
@@ -16715,7 +16720,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3.8,
   "rceptNo": "20260318000788",
   "ksicCode": "76110",
-  "reportedAvgManwonRaw": 6730,
+  "reportedAvgManwonRaw": 6800,
   "divergencePct": 3.2,
   "history": [
    {
@@ -16822,7 +16827,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5,
   "rceptNo": "20260317000869",
   "ksicCode": "64992",
-  "reportedAvgManwonRaw": 9932,
+  "reportedAvgManwonRaw": 9994,
   "divergencePct": 12.6,
   "history": [
    {
@@ -17469,7 +17474,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 431,
   "rceptNo": "20260316001364",
   "ksicCode": "58212",
-  "reportedAvgManwonRaw": 6710,
+  "reportedAvgManwonRaw": 6700,
   "divergencePct": 0.5,
   "history": [
    {
@@ -17709,7 +17714,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.6,
   "rceptNo": "20260317000713",
   "ksicCode": "468",
-  "reportedAvgManwonRaw": 10477,
+  "reportedAvgManwonRaw": 10500,
   "divergencePct": 0.2,
   "history": [
    {
@@ -17789,7 +17794,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 180,
   "rceptNo": "20260323001538",
   "ksicCode": "70113",
-  "reportedAvgManwonRaw": 15713,
+  "reportedAvgManwonRaw": 15700,
   "divergencePct": 0.2,
   "history": [
    {
@@ -17869,7 +17874,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 144,
   "rceptNo": "20260619000667",
   "ksicCode": "64992",
-  "reportedAvgManwonRaw": 19795,
+  "reportedAvgManwonRaw": 19700,
   "divergencePct": 1.4,
   "history": [
    {
@@ -18216,7 +18221,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 12.7,
   "rceptNo": "20260323001662",
   "ksicCode": "31114",
-  "reportedAvgManwonRaw": 6070,
+  "reportedAvgManwonRaw": 6000,
   "divergencePct": 11.7,
   "history": [
    {
@@ -18494,7 +18499,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 8.7,
   "rceptNo": "20260319000299",
   "ksicCode": "25991",
-  "reportedAvgManwonRaw": 4975,
+  "reportedAvgManwonRaw": 4900,
   "divergencePct": 18.9,
   "history": [
    {
@@ -18548,6 +18553,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.5,
   "rceptNo": "20260312000712",
   "ksicCode": "292",
+  "reportedAvgManwonRaw": 7483,
   "divergencePct": 37.7,
   "flags": [
    "V4-divergence"
@@ -18630,7 +18636,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5.5,
   "rceptNo": "20260318001215",
   "ksicCode": "2629",
-  "reportedAvgManwonRaw": 5619,
+  "reportedAvgManwonRaw": 5775,
   "divergencePct": 13.5,
   "history": [
    {
@@ -19327,7 +19333,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5.1,
   "rceptNo": "20260318001295",
   "ksicCode": "5821",
-  "reportedAvgManwonRaw": 6972,
+  "reportedAvgManwonRaw": 7000,
   "divergencePct": 0.5,
   "history": [
    {
@@ -19432,10 +19438,10 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgSalaryManwon": 4500,
   "avgSalaryManwonRaw": 4475,
   "employeeCount": 556,
-  "avgTenureYears": 4.3,
+  "avgTenureYears": 5,
   "rceptNo": "20260323001736",
   "ksicCode": "7291",
-  "reportedAvgManwonRaw": 6200,
+  "reportedAvgManwonRaw": 6100,
   "divergencePct": 38.5,
   "flags": [
    "V4-divergence"
@@ -19652,6 +19658,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 366,
   "rceptNo": "20260319001077",
   "ksicCode": "582",
+  "reportedAvgManwonRaw": 6700,
   "divergencePct": 0.4,
   "history": [
    {
@@ -19754,7 +19761,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.7,
   "rceptNo": "20260318001204",
   "ksicCode": "13101",
-  "reportedAvgManwonRaw": 4605,
+  "reportedAvgManwonRaw": 4615,
   "divergencePct": 8.4,
   "history": [
    {
@@ -20468,7 +20475,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3.6,
   "rceptNo": "20260330001300",
   "ksicCode": "75991",
-  "reportedAvgManwonRaw": 3237,
+  "reportedAvgManwonRaw": 3343,
   "divergencePct": 31.7,
   "flags": [
    "V4-divergence"
@@ -20525,7 +20532,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 4.7,
   "rceptNo": "20260602000219",
   "ksicCode": "201",
-  "reportedAvgManwonRaw": 5998,
+  "reportedAvgManwonRaw": 6156,
   "divergencePct": 13.3,
   "history": [
    {
@@ -20735,7 +20742,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3.4,
   "rceptNo": "20260317000830",
   "ksicCode": "64992",
-  "reportedAvgManwonRaw": 26625,
+  "reportedAvgManwonRaw": 26500,
   "divergencePct": 1.7,
   "history": [
    {
@@ -20788,7 +20795,8 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 251,
   "rceptNo": "20260331003309",
   "ksicCode": "582",
-  "divergencePct": 0,
+  "reportedAvgManwonRaw": 7800,
+  "divergencePct": 13.9,
   "history": [
    {
     "fiscalYear": "2024",
@@ -20995,7 +21003,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 333,
   "rceptNo": "20260324000935",
   "ksicCode": "2642",
-  "reportedAvgManwonRaw": 7686,
+  "reportedAvgManwonRaw": 7700,
   "divergencePct": 13.8,
   "history": [
    {
@@ -21398,7 +21406,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.4,
   "rceptNo": "20260316001438",
   "ksicCode": "262",
-  "reportedAvgManwonRaw": 5905,
+  "reportedAvgManwonRaw": 5922,
   "divergencePct": 10.9,
   "history": [
    {
@@ -21905,7 +21913,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5,
   "rceptNo": "20260318001612",
   "ksicCode": "64992",
-  "reportedAvgManwonRaw": 11717,
+  "reportedAvgManwonRaw": 11700,
   "divergencePct": 2.4,
   "history": [
    {
@@ -22012,7 +22020,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.3,
   "rceptNo": "20260323001443",
   "ksicCode": "108",
-  "reportedAvgManwonRaw": 4371,
+  "reportedAvgManwonRaw": 4200,
   "divergencePct": 25.4,
   "history": [
    {
@@ -22374,7 +22382,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 2.8,
   "rceptNo": "20260331003687",
   "ksicCode": "63991",
-  "reportedAvgManwonRaw": 9634,
+  "reportedAvgManwonRaw": 9600,
   "divergencePct": 4.1,
   "history": [
    {
@@ -22449,7 +22457,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 121,
   "rceptNo": "20260318001147",
   "ksicCode": "64992",
-  "reportedAvgManwonRaw": 17031,
+  "reportedAvgManwonRaw": 16900,
   "divergencePct": 0.7,
   "history": [
    {
@@ -22915,7 +22923,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 153,
   "rceptNo": "20260319001265",
   "ksicCode": "29241",
-  "reportedAvgManwonRaw": 14014,
+  "reportedAvgManwonRaw": 14100,
   "divergencePct": 7.7,
   "history": [
    {
@@ -23445,7 +23453,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 108,
   "rceptNo": "20260318001225",
   "ksicCode": "64992",
-  "reportedAvgManwonRaw": 17522,
+  "reportedAvgManwonRaw": 17700,
   "divergencePct": 2.3,
   "history": [
    {
@@ -23917,7 +23925,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 198,
   "rceptNo": "20260319000659",
   "ksicCode": "26299",
-  "reportedAvgManwonRaw": 9462,
+  "reportedAvgManwonRaw": 9500,
   "divergencePct": 0,
   "history": [
    {
@@ -24076,7 +24084,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3.8,
   "rceptNo": "20260318001562",
   "ksicCode": "2928",
-  "reportedAvgManwonRaw": 7233,
+  "reportedAvgManwonRaw": 6800,
   "divergencePct": 0.2,
   "history": [
    {
@@ -24182,7 +24190,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 9.3,
   "rceptNo": "20260610000521",
   "ksicCode": "204",
-  "reportedAvgManwonRaw": 10642,
+  "reportedAvgManwonRaw": 10600,
   "divergencePct": 0,
   "history": [
    {
@@ -24235,7 +24243,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 12.2,
   "rceptNo": "20260319000536",
   "ksicCode": "953",
-  "reportedAvgManwonRaw": 5184,
+  "reportedAvgManwonRaw": 5128,
   "divergencePct": 10.3,
   "history": [
    {
@@ -24262,7 +24270,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 4.8,
   "rceptNo": "20260323000936",
   "ksicCode": "591",
-  "reportedAvgManwonRaw": 5204,
+  "reportedAvgManwonRaw": 5400,
   "divergencePct": 2.9,
   "history": [
    {
@@ -24556,7 +24564,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 4.8,
   "rceptNo": "20260318001576",
   "ksicCode": "213",
-  "reportedAvgManwonRaw": 4917,
+  "reportedAvgManwonRaw": 4900,
   "divergencePct": 8.6,
   "history": [
    {
@@ -24583,7 +24591,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 7.5,
   "rceptNo": "20250320001605",
   "ksicCode": "22299",
-  "reportedAvgManwonRaw": 6486,
+  "reportedAvgManwonRaw": 6400,
   "divergencePct": 0.8,
   "history": [
    {
@@ -25832,7 +25840,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 395,
   "rceptNo": "20260319000027",
   "ksicCode": "2612",
-  "reportedAvgManwonRaw": 4791,
+  "reportedAvgManwonRaw": 4800,
   "divergencePct": 11.5,
   "history": [
    {
@@ -25883,10 +25891,10 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgSalaryManwon": 4800,
   "avgSalaryManwonRaw": 4828,
   "employeeCount": 350,
-  "avgTenureYears": 5.1,
+  "avgTenureYears": 6,
   "rceptNo": "20260320001026",
   "ksicCode": "2049",
-  "reportedAvgManwonRaw": 5161,
+  "reportedAvgManwonRaw": 4900,
   "divergencePct": 6.9,
   "history": [
    {
@@ -26645,7 +26653,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 316,
   "rceptNo": "20260319000680",
   "ksicCode": "303",
-  "reportedAvgManwonRaw": 3683,
+  "reportedAvgManwonRaw": 5134,
   "divergencePct": 28.3,
   "history": [
    {
@@ -27819,7 +27827,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3.5,
   "rceptNo": "20260323000799",
   "ksicCode": "59112",
-  "reportedAvgManwonRaw": 4784,
+  "reportedAvgManwonRaw": 4400,
   "divergencePct": 9.6,
   "history": [
    {
@@ -28967,7 +28975,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 151,
   "rceptNo": "20260316000737",
   "ksicCode": "60210",
-  "reportedAvgManwonRaw": 9640,
+  "reportedAvgManwonRaw": 9700,
   "divergencePct": 0.3,
   "history": [
    {
@@ -30638,7 +30646,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 108,
   "rceptNo": "20260312000744",
   "ksicCode": "211",
-  "reportedAvgManwonRaw": 12542,
+  "reportedAvgManwonRaw": 12500,
   "divergencePct": 1.1,
   "history": [
    {
@@ -37250,6 +37258,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 167,
   "rceptNo": "20260318001521",
   "ksicCode": "46800",
+  "reportedAvgManwonRaw": 5900,
   "divergencePct": 0.7,
   "history": [
    {
@@ -38087,7 +38096,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 2.7,
   "rceptNo": "20260320000872",
   "ksicCode": "64992",
-  "reportedAvgManwonRaw": 20466,
+  "reportedAvgManwonRaw": 20379,
   "divergencePct": 4.1,
   "history": [
    {
@@ -43103,6 +43112,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 2.1,
   "rceptNo": "20260319001132",
   "ksicCode": "582",
+  "reportedAvgManwonRaw": 5046,
   "divergencePct": 0,
   "history": [
    {
@@ -46471,7 +46481,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5.9,
   "rceptNo": "20260316001353",
   "ksicCode": "649",
-  "reportedAvgManwonRaw": 7859,
+  "reportedAvgManwonRaw": 7800,
   "divergencePct": 0.2,
   "history": [
    {
@@ -48531,6 +48541,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 10.5,
   "rceptNo": "20260319000427",
   "ksicCode": "29242",
+  "reportedAvgManwonRaw": 6099,
   "divergencePct": 0,
   "history": [
    {
@@ -49912,6 +49923,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 108,
   "rceptNo": "20260323001194",
   "ksicCode": "264",
+  "reportedAvgManwonRaw": 5162,
   "divergencePct": 0,
   "history": [
    {
@@ -49937,6 +49949,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "employeeCount": 100,
   "rceptNo": "20260331003468",
   "ksicCode": "271",
+  "reportedAvgManwonRaw": 5600,
   "divergencePct": 0,
   "history": [
    {
@@ -51720,7 +51733,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5.2,
   "rceptNo": "20260320001058",
   "ksicCode": "461",
-  "reportedAvgManwonRaw": 4863,
+  "reportedAvgManwonRaw": 4888,
   "divergencePct": 0,
   "history": [
    {
@@ -52719,9 +52732,10 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgSalaryManwon": 5200,
   "avgSalaryManwonRaw": 5233,
   "employeeCount": 92,
-  "avgTenureYears": 8.1,
+  "avgTenureYears": 9.2,
   "rceptNo": "20260320001380",
   "ksicCode": "27215",
+  "reportedAvgManwonRaw": 5233,
   "divergencePct": 0,
   "history": [
    {
@@ -53611,7 +53625,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 5,
   "rceptNo": "20260323000638",
   "ksicCode": "4610",
-  "reportedAvgManwonRaw": 4944,
+  "reportedAvgManwonRaw": 4900,
   "divergencePct": 4.8,
   "history": [
    {
@@ -56252,6 +56266,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 2.1,
   "rceptNo": "20260323001528",
   "ksicCode": "2512",
+  "reportedAvgManwonRaw": 4220,
   "divergencePct": 19.8,
   "history": [
    {
@@ -57168,6 +57183,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 6.9,
   "rceptNo": "20260702000206",
   "ksicCode": "22214",
+  "reportedAvgManwonRaw": 4480,
   "divergencePct": 14.5,
   "history": [
    {
@@ -57456,10 +57472,10 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgSalaryManwon": 1200,
   "avgSalaryManwonRaw": 1246,
   "employeeCount": 301,
-  "avgTenureYears": 2.7,
+  "avgTenureYears": 3.5,
   "rceptNo": "20260319001145",
   "ksicCode": "339",
-  "reportedAvgManwonRaw": 3894,
+  "reportedAvgManwonRaw": 3700,
   "divergencePct": 212.5,
   "flags": [
    "V4-divergence"
@@ -59876,9 +59892,10 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgSalaryManwon": 7900,
   "avgSalaryManwonRaw": 7881,
   "employeeCount": 41,
-  "avgTenureYears": 3.2,
+  "avgTenureYears": 2,
   "rceptNo": "20260323001691",
   "ksicCode": "424",
+  "reportedAvgManwonRaw": 7881,
   "divergencePct": 3.8,
   "history": [
    {
@@ -63448,6 +63465,7 @@ export const dartDisclosed: DartDisclosedEntry[] = [
   "avgTenureYears": 3.3,
   "rceptNo": "20260323000926",
   "ksicCode": "59114",
+  "reportedAvgManwonRaw": 5820,
   "divergencePct": 0,
   "history": [
    {

@@ -1,4 +1,4 @@
-// 회사·상장사·비교 페이지의 마지막 광고 아래 블록 — 공공기관의 직급별 기본급·초임 추이(CompanyPublicPay),
+// 회사·상장사·비교 페이지의 마지막 광고 아래 블록 — 회사마다 확인한 초봉·성과급·임금협상(CompanyPayFacts), 공공기관의 직급별 기본급·초임 추이(CompanyPublicPay),
 // 육아휴직·유연근무 사용 현황(CompanyWelfareFacts), 직업 연봉 링크(CompanyRelatedJobs), 비교·성과급·순위(CompanyNextSteps),
 // 공시 평균 표가 없는 비교 쪽의 확인한 급여·채용(ComparePayFacts), 회사 쪽의 성과급 한 문단(CompanyBonusLine), 채용 인원·임금 협약 한 문단(CompanyPayExtra).
 // 병렬 라우트 src/app/salary-db/@below 의 쪽들만 쓴다(salary-db/layout.tsx 의 {below} 자리 = PageFooterAds 뒤).
@@ -10,12 +10,14 @@ import ComparePayFacts, { type ComparePayCompany } from "@/components/ComparePay
 import CompanyBonusLine from "@/components/CompanyBonusLine";
 import CompanyNextSteps from "@/components/CompanyNextSteps";
 import CompanyPayExtra from "@/components/CompanyPayExtra";
+import CompanyPayFacts from "@/components/CompanyPayFacts";
 import CompanyPublicPay from "@/components/CompanyPublicPay";
 import CompanyRelatedJobs from "@/components/CompanyRelatedJobs";
 import CompanyWelfareFacts from "@/components/CompanyWelfareFacts";
 import ListedCompanyMore from "@/components/ListedCompanyMore";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { getCompanyPayNotes } from "@/data/companyPay";
+import { getCompanyPayBelowNotes } from "@/data/companyPay/below";
 import { getPublicPay } from "@/data/publicPay";
 import { buildCompanyJobsMap } from "@/lib/companyJobsMap";
 import { resolveHub } from "@/lib/companyJobsResolve";
@@ -49,7 +51,7 @@ function withDemandPairs(path: string, content: CompanyNextStepsContent | null):
   return { ...content, links: [...links, ...(content.kind === "company" ? rest.filter((l) => !l.href.includes("/compare/")) : rest)].slice(0, 6) };
 }
 
-/** 비교 쪽에서 공시 평균 표를 만들 수 없지만 두 회사 모두 확인한 자료(companyPay)가 있는 쌍 — 그 자료. 아니면 null */
+/** 비교 쪽에서 공시 평균 표를 만들 수 없지만 두 회사 모두 확인한 자료(companyPay 의 본문용이나 광고 아래용)가 있는 쌍 — 그 자료. 아니면 null */
 function comparePayCompanies(
   path: string,
   nextSteps: CompanyNextStepsContent | null,
@@ -59,7 +61,7 @@ function comparePayCompanies(
   if (!pair || (nextSteps?.kind === "compare" && nextSteps.table)) return null;
   const [a, b] = [pair.aId, pair.bId].map((id): ComparePayCompany | null => {
     const company = companyRepository.getById(id);
-    const notes = getCompanyPayNotes(id);
+    const notes = getCompanyPayNotes(id) ?? getCompanyPayBelowNotes(id);
     // 이름 끝의 병기 괄호('삼성E&A (삼성엔지니어링)')는 뺀다 — 같은 자리의 다른 블록(companyNextStepsMap)과 같은 표기
     return company && notes ? { id, name: company.name.ko.replace(/\s*\([^()]*\)$/, ""), notes } : null;
   });
@@ -80,6 +82,14 @@ function companyPayExtra(path: string) {
   const company = id ? companyRepository.getById(id) : undefined;
   const extra = company ? getCompanyPayNotes(company.id)?.below : undefined;
   return company && extra ? { name: company.name.ko, extra } : null;
+}
+
+/** 회사 쪽(/salary-db/[id])이고 광고 아래에 싣는 급여 사실(below.ts)이 있으면 그 자료 — 성과급 한 줄도 있는 회사는 그 줄을 이 블록에 넣는다 */
+function companyPayFacts(path: string) {
+  const id = /^\/salary-db\/([^/]+)$/.exec(path)?.[1];
+  const company = id ? companyRepository.getById(id) : undefined;
+  const notes = company ? getCompanyPayBelowNotes(company.id) : null;
+  return company && notes ? { name: company.name.ko.replace(/\s*\([^()]*\)$/, ""), notes, bonusLine: COMPANY_BONUS_LINES[company.id] } : null;
 }
 
 /** 회사 쪽(/salary-db/[id])이고 마지막으로 준 성과급을 확인한 회사면 그 자료 */
@@ -125,14 +135,16 @@ export default function CompanyBelowAdsBlocks({ path }: { path: string }) {
   const nextSteps = withDemandPairs(path, resolveCompanyNextSteps(path, companyJobsMap, companyNextStepsGroups));
   const payCompanies = comparePayCompanies(path, nextSteps);
   const publicPay = companyPublicPay(path);
+  const payFacts = companyPayFacts(path);
   const payExtra = companyPayExtra(path);
   const bonusLine = companyBonusLine(path);
   const facts = companyWelfare(path);
   const listed = listedCompany(path);
   return (
     <>
+      {payFacts && <CompanyPayFacts {...payFacts} />}
       {listed && <ListedCompanyMore view={listed} />}
-      {bonusLine && <CompanyBonusLine {...bonusLine} />}
+      {bonusLine && !payFacts && <CompanyBonusLine {...bonusLine} />}
       {publicPay && <CompanyPublicPay {...publicPay} />}
       {facts && <CompanyWelfareFacts companyName={facts.name} welfare={facts.welfare} />}
       <CompanyRelatedJobs hub={resolveHub(path, companyJobsMap)} maxWidth="5xl" />

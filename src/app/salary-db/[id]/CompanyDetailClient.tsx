@@ -106,6 +106,8 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  // The same withholding-table take-home engine as the salary comparison; this is a fixed savings scenario.
  const monthlyNetIncome = calculateSalary2026(company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0), 200_000, 1, 0).netPay;
  const monthsToGoal = monthlyNetIncome > 0 ? Math.ceil(60_000_000 / (monthlyNetIncome * 0.5)) : null;
+ // 인센티브가 없는 것으로 추정한 회사 가운데 주식(RSU)을 주는 곳(쿠팡·테슬라·아마존 — companyPay/below04.ts)은 '현금 중심'이 아니다(2026-12-27). 두 글 모두 종전보다 넓지 않다
+ const paysStock = company.salary.entry.stock?.type === "RSU";
 
  return (
  <main className="w-full min-h-screen bg-background pb-20">
@@ -174,8 +176,8 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  <StatCard
  icon={Zap}
  label="인센티브 범위"
- value={company.incentiveCard?.value ?? (company.salary.entry.incentive.max > 0 ? `최대 ${company.salary.entry.incentive.max}%` : "현금 중심 보상")}
- sub={company.incentiveCard?.sub ?? (company.salary.entry.incentive.max > 0 ? "연봉 대비 비율" : "별도 인센티브 없이 연봉 중심 책정")}
+ value={company.incentiveCard?.value ?? (company.salary.entry.incentive.max > 0 ? `최대 ${company.salary.entry.incentive.max}%` : paysStock ? "주식 보상 별도" : "현금 중심 보상")}
+ sub={company.incentiveCard?.sub ?? (company.salary.entry.incentive.max > 0 ? "연봉 대비 비율" : paysStock ? "추정 연봉에는 넣지 않음" : "별도 인센티브 없이 연봉 중심 책정")}
  color="text-primary"
  href={bonusHref}
  arrow

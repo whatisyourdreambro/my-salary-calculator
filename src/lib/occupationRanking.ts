@@ -1,5 +1,6 @@
 // 직업 461개의 연봉 순위 — /job 의 상위 10개·분야별 전체 표·짧은 순위 셋, 직업 쪽의 '몇 위'·'비슷한 직업' (2026-12-26).
 // 순서: 중위 연봉 → 상위 25% → 하위 25% 가 높은 순. 셋이 모두 같으면 같은 순위다. ★ 서버 전용 — 직업 자료를 읽는다.
+import { OCCUPATION_PAGES_LIVE } from "@/config/newPages";
 import { occupations, OCCUPATION_FIELDS, occupationPages, type Occupation, type OccupationPage } from "@/data/occupations";
 import { EXISTING_JOB_CODES, EXISTING_JOB_NEAR, EXISTING_JOB_ROW_LINKS } from "@/data/occupations/existingJobs";
 import { getJobById } from "@/data/jobsData";
@@ -19,7 +20,7 @@ const order = (a: Occupation, b: Occupation): number =>
   b.pay[1] - a.pay[1] || (b.pay[2] ?? 0) - (a.pay[2] ?? 0) || (b.pay[0] ?? 0) - (a.pay[0] ?? 0);
 
 function hrefOf(o: Occupation): string | null {
-  if (o.slug) return `/job/${o.slug}`;
+  if (o.slug && OCCUPATION_PAGES_LIVE) return `/job/${o.slug}`;
   const existing = existingByCode.get(o.code) ?? EXISTING_JOB_ROW_LINKS[o.code];
   return existing ? `/job/${existing}` : null;
 }

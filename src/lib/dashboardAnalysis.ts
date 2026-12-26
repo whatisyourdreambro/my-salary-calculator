@@ -154,7 +154,7 @@ export const getFinancialAdvice = (
  title: "몸값 올리기",
  message:
  "저장된 순위는 특정 연봉 분포와 비교한 값입니다. 경력·직무·근무시간과 실제 제안 조건도 함께 비교해 보세요.",
- link: "/guides/salary-negotiation-secret",
+ link: "/guides/salary-negotiation-script-2026",
  linkText: "연봉 협상 전략 가이드 보기",
  });
  }

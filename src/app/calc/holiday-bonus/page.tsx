@@ -159,7 +159,7 @@ export default function HolidayBonusPage() {
                 (국민연금법 시행령 제3조 — 소득세법 제20조 근로소득 − 비과세, 국민건강보험법 제70조·시행령 제33조 — 보수에 상여 포함).
                 비정기 격려금이면 연금이 빠질 수 있다던 종전 문장은 틀렸다. InArticleAd 위 — 종전 문단보다 모든 폭에서 줄 수가 같거나 적다. */}
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              2027년 요율, 본인 1명 기준입니다. 상여금은 연봉에 더해 소득세를 매기고 국민연금(연봉 7,908만원까지)·건강보험·고용보험료를 뗍니다. <strong>정기 상여금</strong>이든 <strong>비정기 격려금</strong>이든 같습니다.
+              2027년 요율, 본인 1명 기준입니다. 상여금은 연봉에 더해 소득세를 매기고 국민연금(연봉 7,908만원까지)·건강보험·고용보험료를 뺍니다. <strong>정기 상여금</strong>이든 <strong>비정기 격려금</strong>이든 같습니다.
             </p>
           </article>
 

@@ -121,7 +121,7 @@ describe("CM-04 지주회사 본사 공시 4곳 — 공시 카드 note 를 같�
     for (const [id, n] of [["posco", "524"], ["ecopro", "185"], ["cuckoo", "82"], ["hd-ksoe", "1,543"]] as const) {
       const note = company(id).disclosed?.note ?? "";
       expect(note, id).toBe(
-        `본사 ${n}명 기준. 계열사·자회사를 제외한 1인평균급여액을 인원 가중 평균한 값(등기임원 제외).`
+        `본사 ${n}명 기준. 계열사·자회사를 제외한 1인평균급여액을 회사 측이 계산한 값(등기임원 제외).`
       );
       expect(widthSignature(note)).toBe(
         widthSignature(`직원 ${n}명 기준. 사업부문·성별로 공시된 1인평균급여액을 인원 가중 평균한 값(등기임원 제외).`)
@@ -132,7 +132,7 @@ describe("CM-04 지주회사 본사 공시 4곳 — 공시 카드 note 를 같�
 
   it("다른 DART 주입 회사·기존 지주회사 목록 문구는 그대로", () => {
     expect(company("hmm").disclosed?.note).toBe(
-      "직원 1,933명 기준. 사업부문·성별로 공시된 1인평균급여액을 인원 가중 평균한 값(등기임원 제외)."
+      "직원 1,933명 기준. 사업부문·성별을 합쳐서 1인평균급여액을 회사 측이 계산한 값(등기임원 제외)."
     );
     expect(company("kb-financial").disclosed?.note?.startsWith("지주회사 본사 직원 144명 기준(계열사 미포함).")).toBe(true);
   });

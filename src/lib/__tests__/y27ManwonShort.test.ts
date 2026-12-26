@@ -23,7 +23,7 @@ describe("formatManwonShort", () => {
 
   it("쓰는 자료의 모든 금액이 종전 글자보다 넓지 않다", () => {
     for (const { id, salary } of [...jobsData, ...industriesData, ...regionsData]) {
-      for (const n of [salary.overall, salary.entry.avg, salary.junior.avg, salary.senior.avg])
+      for (const n of [salary.overall ?? 0, salary.entry.avg, salary.junior.avg, salary.senior.avg])
         expect(width(formatManwonShort(n)), `${id} ${n}`).toBeLessThanOrEqual(width(`${n.toLocaleString("ko-KR")}만원`) + 1e-9);
       for (const { min, max } of [salary.entry, salary.junior, salary.senior])
         expect(width(formatManwonShortRange(min, max)), `${id} ${min}~${max}`).toBeLessThanOrEqual(width(`${min.toLocaleString("ko-KR")}~${max.toLocaleString("ko-KR")}만원`) + 1e-9);

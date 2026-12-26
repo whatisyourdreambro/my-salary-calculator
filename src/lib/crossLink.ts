@@ -30,7 +30,7 @@ export const CALC_TO_GUIDES: Record<string, string[]> = {
   // ───── 시즌성 — 11~3월 트래픽 핫스팟
   "year-end-bonus": ["year-end-tax-2026", "bonus-tax-rate"],
   "year-end-bonus-tax": ["year-end-tax-2026", "bonus-tax-rate"],
-  "incentive-tax": ["bonus-tax-rate", "salary-negotiation-secret"],
+  "incentive-tax": ["bonus-tax-rate"],
   "january-bonus": ["year-end-tax-2026", "bonus-tax-rate"],
   // ───── 퇴직·연금
   "severance": ["severance-pay-guide", "isa-vs-pension-savings"],
@@ -121,7 +121,7 @@ export const CALC_TO_GUIDES: Record<string, string[]> = {
   // ───── 비즈니스·프리랜서
   "freelancer-yearly-quick": ["freelancer-tax-essentials", "individual-vs-corporate-tax"],
   "side-business-net": ["freelancer-tax-essentials", "individual-vs-corporate-tax"],
-  "hourly-billing-rate": ["freelancer-tax-essentials", "salary-negotiation-secret"],
+  "hourly-billing-rate": ["freelancer-tax-essentials", "salary-guide-2026"],
   "business-margin-quick": ["individual-vs-corporate-tax", "freelancer-tax-essentials"],
   "corporate-tax-quick": ["individual-vs-corporate-tax", "freelancer-tax-essentials"],
   "simple-vs-general-vat": ["freelancer-tax-essentials", "individual-vs-corporate-tax"],
@@ -146,7 +146,7 @@ export const CALC_TO_GUIDES: Record<string, string[]> = {
 export const SALARY_PAGE_GUIDES: string[] = [
   "salary-guide-2026",
   "year-end-tax-2026",
-  "salary-negotiation-secret",
+  "job-change-salary-jump-2026",
   "fire-movement-realistic-2026",
 ];
 

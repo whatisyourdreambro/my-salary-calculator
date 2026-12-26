@@ -36,7 +36,8 @@ const GUIDE_REDIRECTS: Record<string, string> = {
   "hyundai-production-salary": "/salary-db/hyundai",
   "salary-guide-2025": "/guides/salary-guide-2026",
   "public-servant-salary": "/job/civil-servant-9",
-  "salary-negotiation-strategy": "/guides/salary-negotiation-secret",
+  // 2026-12-26: 종전 목적지(salary-negotiation-secret)가 '연봉 동결·삭감' 글로 바뀌어, 협상 요령을 다루는 글로 옮겼다
+  "salary-negotiation-strategy": "/guides/salary-negotiation-script-2026",
   "developer-roadmap-2026": "/job/software-engineer",
   "compound-interest-magic": "/calc/compound-interest-quick",
   "linkedin-power-up": "/guides/linkedin-networking",
@@ -48,7 +49,7 @@ const INTENTIONAL_GONE: Record<string, string> = {
   "pm-career-path": "PM(프로덕트 매니저) 커리어를 다루는 현행 가이드·직업 페이지가 없다",
   "parking-account-comparison": "파킹통장 상품 비교를 다루는 현행 페이지가 없다(금리는 상품별로 수시 변동)",
   "majority-union-benefits": "과반수 노조 혜택을 다루는 현행 페이지가 없다",
-  "startup-vs-large-corp": "1:1 후속 글이 없다 — big-corp-vs-mid-2026 은 세 회사 유형 선택 글이라 부분 일치에 그친다",
+  "startup-vs-large-corp": "1:1 후속 글이 없다 — big-corp-vs-mid-2026 은 회사 크기별 평균 연봉 글(2026-12-26)이고 스타트업을 다루지 않는다",
 };
 
 describe("deleted guide slugs — config 308 targets", () => {

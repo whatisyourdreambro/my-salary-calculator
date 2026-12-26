@@ -293,7 +293,7 @@ const housingDreamAccountSupplement = `
 <p>월 25만원씩 3년을 넣으면 세금을 떼기 전 이자가 일반 통장은 약 43만원, 청년 통장은 약 62만 4천원입니다. 2년이 안 되었어도 당첨되어 해지하면 1년 미만 3.7%, 2년 미만 4.2%를 줍니다. 4.5%는 원금 5,000만원까지, 집이 없는 동안에만 붙습니다. 금리는 정부 고시로 바뀔 수 있습니다.</p>
 <h2>쓰던 청약통장을 바꿀 때</h2>
 <ol>
-<li>홈택스에서 '소득확인증명서(청년우대형 주택청약종합저축 가입 및 과세특례 신청용)'를 뗍니다. 병역 기간을 빼려면 병적증명서도 준비합니다.</li>
+<li>홈택스에서 '소득확인증명서(청년우대형 주택청약종합저축 가입 및 과세특례 신청용)'를 받습니다. 병역 기간을 빼려면 병적증명서도 준비합니다.</li>
 <li>그달 치를 먼저 넣습니다. 바꾼 달에는 더 넣을 수 없어서 순서를 바꾸면 한 회를 놓칩니다.</li>
 <li>은행에서 전환을 신청합니다. 가입 기간과 인정 회차, 납입 원금은 이어집니다.</li>
 </ol>
@@ -481,7 +481,7 @@ const internetBankSavingsSupplement = `
 <li>26주를 모두 성공하면 5%로 약 3만 1,500원입니다.</li>
 </ul>
 <p>통장 잔액이 모자라 한 주를 놓치면 나중에 '빈자리 채우기'로 메워도 성공으로 치지 않습니다. 마지막 8주 동안에만 180만원이 나가니 잔액을 미리 챙기세요.</p>
-<h2>여러 은행에 나눠도 되는 까닭</h2>
+<h2>여러 은행에 나눠도 되는 이유</h2>
 <p>은행이 문을 닫아도 원금과 이자를 합쳐 한 은행에 한 사람 1억원까지는 예금보험공사가 돌려줍니다. 은행마다 따로 셉니다.</p>
 <p>만 19~34세라면 이자에 세금이 없고 정부가 돈을 보태는 <a href="/guides/youth-3account-combination-2026">청년미래적금</a>을 먼저 보세요. 2026년 모집에서는 기본금리만 3년 고정 연 5%였고 우대금리가 최대 2~3%p 더 붙었습니다. 세 번째 모집이 2027년 1분기로 예정되어 있습니다. 금액과 기간을 바꾼 이자는 <a href="/savings-interest-2026">적금·예금 이자 계산기</a>로 확인할 수 있습니다.</p>
 <p><em>출처: 금융감독원 <a href="https://finlife.fss.or.kr/finlife/svings/fdrmEnty/list.do?menuNo=700003" target="_blank" rel="noopener noreferrer">금융상품한눈에 적금 비교공시(2026년 12월 21일)</a>, <a href="https://www.law.go.kr/법령/예금자보호법시행령/제18조" target="_blank" rel="noopener noreferrer">예금자보호법 시행령 제18조</a>, 금융위원회 <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148972819" target="_blank" rel="noopener noreferrer">청년미래적금 2차 모집 금리(9월 30일)</a>·<a href="https://www.fsc.go.kr/no010101/88309" target="_blank" rel="noopener noreferrer">2027년 모집 계획</a> — 2026년 12월 25일 확인</em></p>

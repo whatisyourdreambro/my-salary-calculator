@@ -119,8 +119,8 @@ export default function FunLabPage() {
  <FunCard icon={Wallet} title="금융 MBTI (F-MBTI)" description="나의 금융 성격 유형은? 16가지 유형으로 분석." href="/fun/financial-mbti" color="text-primary" />
  <FunCard icon={TrendingUp} title="MBTI 연봉 분석" description="5가지 질문으로 고르는 16가지 가상 연봉 그래프. 실제 연봉 예측은 아닙니다." href="/mbti-salary" color="text-primary" />
  <FunCard icon={Ghost} title="환생 테스트" description="연봉에 따라 추첨 가중치가 달라지는 재미용 환생 캐릭터 게임." href="/fun/reincarnation" color="text-primary" />
- <FunCard icon={BarChart3} title="연봉 분포 시뮬레이터" description="내 연봉은 분포 곡선 어디쯤? 간단 버전 백분위 시뮬레이션." href="/fun/rank" color="text-primary" />
- <FunCard icon={Trophy} title="내 연봉 순위 계산기" description="연봉과 나이대를 자체 참고표와 비교하고 참고 티어 카드를 만들어보세요." href="/fun/salary-rank" color="text-primary" />
+ <FunCard icon={BarChart3} title="연봉 백분위표" description="상위 1%부터 100%까지 연봉이 얼마인지 국세청 통계로 봅니다." href="/fun/rank" color="text-primary" />
+ <FunCard icon={Trophy} title="연봉 순위 계산기" description="내 연봉이 상위 몇 %인지 국세청 통계로 바로 봅니다." href="/fun/salary-rank" color="text-primary" />
  <FunCard icon={Receipt} title="가상 급여명세서" description="꿈의 연봉을 입력하면 급여명세서로 만들어드립니다." href="/fun/salary-slip" color="text-primary" />
  <FunCard icon={DoorOpen} title="노비 탈출 계산기" description="경제적 자유(FIRE)까지 남은 시간은? 회사 탈출 계획 세우기." href="/fun/escape-plan" color="text-primary" />
  <FunCard icon={ShoppingBag} title="플렉스 계산기" description="이 예산으로 뭘 살 수 있을까? 치킨부터 빌딩까지." href="/fun/what-to-buy" color="text-primary" />

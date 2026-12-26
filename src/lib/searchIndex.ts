@@ -19,6 +19,7 @@ import { normalizeSearch, parseSearchAmount, scoreLoose, scoreSearch, searchToke
 import { SEARCH_INDUSTRIES, SEARCH_JOBS, SEARCH_OCCUPATIONS, SEARCH_REGIONS, type SearchTopic } from "@/lib/searchTopics";
 // 계급·급수별 월급 29쪽의 이름표(순수 데이터, 봉급표와 계산 엔진은 싣지 않는다)
 import { RANK_NAV, rankPath } from "@/data/rankPay/nav";
+import { OCCUPATION_PAGES_LIVE } from "@/config/newPages";
 
 export type SearchCategory =
  | "계산기"
@@ -51,7 +52,8 @@ const seasonPages: SearchEntry[] = [
  { title: "2026 종합소득세 신고 가이드", href: "/year-end-tax-2026", category: "시즌", description: "5월 프리랜서·N잡러" },
  { title: "2026 건강보험료 정산", href: "/health-insurance-2026", category: "시즌", description: "4월 정산·분납·환급" },
  { title: "2026 연말정산 + 성과급", href: "/year-end-tax-settlement-2026", category: "시즌", description: "12월 근로자 절세" },
- { title: "2026 신입 연봉 협상", href: "/new-employee-2026", category: "시즌", description: "3월 첫 협상" },
+ // 2026-12-26 — 협상 안내에서 초봉 통계 쪽으로 바뀜
+ { title: "신입 초봉 평균 — 대졸·초대졸·고졸", href: "/new-employee-2026", category: "연봉", description: "중소·중견·대기업 초봉과 세후 월급", keywords: "중소기업 초봉|중견기업 초봉|대기업 초봉|대졸 초봉|대졸 신입 초봉|초대졸 초봉|전문대졸 초봉|고졸 초봉|중소기업 신입 연봉|중견기업 신입 연봉|대기업 신입 연봉" },
  { title: "연말정산 체크리스트", href: "/year-end-tax-checklist", category: "시즌", description: "회사 제출 전 40+ 항목" },
  { title: "2026 세율표", href: "/tax-rates-2026", category: "시즌", description: "소득세 구간" },
  { title: "2026 4대보험 요율", href: "/social-insurance-rates-2026", category: "시즌" },
@@ -72,8 +74,10 @@ const seasonPages: SearchEntry[] = [
  { title: "LG화학 성과급 계산기", href: "/calc/lg-chem-bonus", category: "계산기", description: "PS(0~850%) + PI(가정 200%)", priority: 2 },
  { title: "셀트리온 성과급 계산기", href: "/calc/celltrion-bonus", category: "계산기", description: "연봉의 최대 50~53% 등급별 — 1월 선지급+3월 잔여 반영", priority: 1 },
  { title: "현대로템 성과급 계산기", href: "/calc/hyundai-rotem-bonus", category: "계산기", description: "2025 타결안 450%+1,620만·2024년 500%+1,800만 시나리오", priority: 1 },
- { title: "직장인 단계별 자산", href: "/career-stages-2026", category: "시즌", description: "20~50대" },
- { title: "연봉 인상 협상 시뮬레이터", href: "/salary-raise-2026", category: "계산기", description: "인상률·5년 누적 효과", priority: 1 },
+ { title: "연령별 평균 연봉", href: "/career-stages-2026", category: "연봉", description: "20대~60대 평균·중위·세후 월급", priority: 1, keywords: "나이별 평균 연봉|직장인 평균 연봉|대한민국 평균 연봉|20대 평균 연봉|30대 평균 연봉|40대 평균 연봉|50대 평균 연봉|60대 평균 연봉" },
+ { title: "연봉 상위 퍼센트 계산기", href: "/fun/salary-rank", category: "연봉", description: "내 연봉 순위, 상위 몇 %인지", priority: 1, keywords: "연봉 순위 계산기|연봉 상위 몇 프로|연봉 등수" },
+ { title: "연봉 백분위표", href: "/fun/rank", category: "연봉", description: "상위 1%~100% 연봉은 얼마", priority: 2 },
+ { title: "연봉 인상률 2027", href: "/salary-raise-2026", category: "계산기", description: "임금 인상률, 세후 월급", priority: 1 },
  // 7차 신설 7개 정적 계산기 (8차 점검에서 추가) — 사이트 내부 검색 노출
  { title: "2026 자동차세 계산기", href: "/auto-tax-2026", category: "계산기", description: "배기량·차령·연납 5% 공제", priority: 2 },
  { title: "2026 주휴수당 계산기", href: "/weekly-holiday-allowance-2026", category: "계산기", description: "최저시급 10,320원 주 40h 82,560원", priority: 2 },
@@ -248,11 +252,17 @@ const calculatorEntries: SearchEntry[] = allCalculators.map((c) => ({
  description: c.description,
 }));
 
+/** 제목에 다 담지 못한 검색어 — 회사 크기별·직급별 연봉 글(2026-12-26) */
+const GUIDE_KEYWORDS: Readonly<Record<string, string>> = {
+ "big-corp-vs-mid-2026": "중소기업 연봉|중견기업 연봉|중소기업 평균 연봉|중견기업 평균 연봉|대기업 평균 연봉|연차별 연봉|중소기업 3년차 연봉|중소기업 5년차 연봉|중소기업 10년차 연봉",
+ "career-change-mid-level": ["중소기업", "중견기업", "대기업"].flatMap((size) => ["대리", "과장", "차장", "부장", "임원"].map((grade) => `${size} ${grade} 연봉`)).join("|"),
+};
 const guideEntries: SearchEntry[] = koGuideCards.map((g) => ({
  title: g.title,
  href: `/guides/${g.slug}`,
  category: "가이드" as const,
  description: g.description,
+ ...(GUIDE_KEYWORDS[g.slug] ? { keywords: GUIDE_KEYWORDS[g.slug] } : {}),
 }));
 
 const glossaryEntries: SearchEntry[] = glossaryData.map((g) => ({
@@ -310,7 +320,7 @@ const payTopicEntries: SearchEntry[] = [
  { title: "업종별 연봉", href: "/industry", category: "연봉", description: "업종별 평균 연봉과 회사 순위" },
  { title: "지역별 연봉", href: "/region", category: "연봉", description: "시·도별 평균 연봉" },
  ...topicEntries(SEARCH_JOBS, "/job", (name) => `${name} 연봉`, "신입·경력 연봉과 세후 월급"),
- ...topicEntries(SEARCH_OCCUPATIONS, "/job", (name) => `${name} 연봉`, "하위·중위·상위 연봉과 세후 월급"),
+ ...(OCCUPATION_PAGES_LIVE ? topicEntries(SEARCH_OCCUPATIONS, "/job", (name) => `${name} 연봉`, "하위·중위·상위 연봉과 세후 월급") : []),
  ...topicEntries(SEARCH_INDUSTRIES, "/industry", (name) => (/(기업|스타트업|기관)$/.test(name) ? `${name} 연봉` : `${name} 업계 연봉`), "회사별 연봉 순위와 초봉"),
  ...topicEntries(SEARCH_REGIONS, "/region", (name) => `${name} 평균 연봉`, "지역 평균 연봉과 주요 회사"),
 ];

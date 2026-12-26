@@ -46,7 +46,7 @@ import {
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
 const PAGE_PATH = "/calc/sk-hynix-bonus";
-const PAGE_TITLE = "SK하이닉스 성과급 2027 — PI·PS 지급일과 세후 계산";
+const PAGE_TITLE = "SK하이닉스 성과급 계산기 2027 — PS·PI 지급일과 세후";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 
 // 잠정합의 상태별 문구 (psData.AGREEMENT_2026.status 로 일괄 분기)
@@ -57,7 +57,7 @@ const STATUS = AGREEMENT_2026.status;
 const PAGE_DESC = withBonusAnnouncement(
   "sk-hynix-bonus",
   STATUS === "ratified"
-    ? "SK하이닉스 하반기 PI와 2026년분 PS의 지급률은 2026년 12월 26일까지 보도되지 않았습니다. PI, 현금 50%, 자사주 30%·10%·10%가 들어오는 순서와 연봉별 세후 금액을 계산합니다."
+    ? "연봉과 영업이익 예상치를 넣으면 SK하이닉스 PS·PI가 현금 50%와 자사주 50%로 얼마씩인지, 세금을 빼면 얼마인지 나옵니다. 지난 PS는 2026년 2월 5일에 기본급의 2,964%였고, 2026년분 지급률은 아직 발표 전입니다."
     : STATUS === "rejected"
       ? "SK하이닉스 PS·PI 성과급 계산기. 잠정합의안(현금 40%+자사주 60%) 8/25 총투표 부결·재협상 중 — 신·구 체계 모두 영업이익·연봉만 입력하면 주식 지급분·세후 실수령까지 무료 시뮬레이션. 2026 상반기 PI 150% 확정."
       : "SK하이닉스 PS·PI 성과급 계산기. 2026 임단협 잠정합의(현금 40%+자사주 60%) 반영 — 영업이익·연봉만 입력하면 주식 지급분·하방 보전·세후 실수령까지 무료 시뮬레이션. 2026 상반기 PI 150% 확정."

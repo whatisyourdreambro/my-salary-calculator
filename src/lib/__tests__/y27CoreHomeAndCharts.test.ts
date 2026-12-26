@@ -22,14 +22,13 @@ describe("홈 바로가기", () => {
 
 describe("연봉 순위 카드", () => {
   const src = read("src/components/calculators/SalaryRankCalculator.tsx");
-  it("광고를 감싼 결과 칸은 처음부터 투명도·회전 없이 나타난다", () => {
-    const wrapper = src.slice(src.indexOf('key="result"'), src.indexOf("{/* 결과 카드 */}"));
-    expect(wrapper).toContain("initial={false}");
-    expect(wrapper).not.toMatch(/opacity|rotateY|scale:|animate=/);
+  it("광고를 감싼 결과 칸에 움직임이 없고, 결과는 단추를 누른 뒤에만 기다림 없이 나온다", () => {
+    expect(src).not.toMatch(/framer-motion|setTimeout|animate-|opacity-0/);
+    expect(src).toContain("if (annual > 0) setResult({ annual, meal });");
+    expect(src.indexOf("{result && (")).toBeLessThan(src.indexOf("<InArticleAd />"));
   });
-  it("빈칸은 0 으로 바꾸지 않고, 연봉이 없으면 단추를 누를 수 없다", () => {
-    expect(src).toContain('setSalary(val ? Number(val).toLocaleString("ko-KR") : "")');
-    expect(src).toContain("disabled={isCalculating || !salaryVal}");
+  it("연봉이 없으면 단추를 누를 수 없다", () => {
+    expect(src).toContain('type="submit" disabled={annual <= 0}');
   });
 });
 

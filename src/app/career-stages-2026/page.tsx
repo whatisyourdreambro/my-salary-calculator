@@ -1,131 +1,102 @@
 // src/app/career-stages-2026/page.tsx
-// 직장인 커리어 단계별 평균 연봉·자산 가이드
+// 연령별 평균 연봉 — 나이를 먼저, 그다음 남녀·회사 크기·근속.
+// 2026-12-26: '커리어 단계별 카드'(출처 없는 목표 금액)를 없애고 공식 통계로 답한다. 두 통계는 세는 사람과 급여의 뜻이 달라 한 표에 섞지 않는다:
+//   국세청 2025년 귀속(한 해 총급여, 10세 단위)과 국가데이터처 2024년 12월(한 달 보수, 5세 단위). 숫자는 src/data/officialWageGroups.generated.ts.
+// 세후 월급은 사이트 계산 엔진의 현행 요율(CURRENT_RATES_YEAR)로 셈하므로 1월 1일 빌드부터 저절로 바뀐다.
+// 광고: 나이 표 → GuideMid → 남녀·5세 표 → CalcResult → FAQ → PageFooterAds → 나머지 표. 광고 위의 높이는 종전보다 커지면 안 된다.
 
 import type { Metadata } from "next";
-import { Fragment } from "react";
 import Link from "@/components/AppLink";
-import { TrendingUp, ArrowRight, Calculator } from "lucide-react";
+import { ArrowRight, Calculator } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import ShareSection from "@/components/ShareSection";
 import PublishedMeta from "@/components/PublishedMeta";
-import { breadcrumbLd, faqLd } from "@/lib/structuredData";
+import { breadcrumbLd, datasetLd, faqLd } from "@/lib/structuredData";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import { GuideMidAd, CalcResultAd } from "@/components/AdPlacement";
 import PageFooterAds from "@/components/PageFooterAds";
+import AgePayDetails from "@/components/wage/AgePayDetails";
+import StatTable from "@/components/wage/StatTable";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
+import { AGES_2025, MONTHLY_AGES_2024, MONTHLY_SIZE_AGES_2024, SEX_MEANS_2025 } from "@/data/officialWageGroups.generated";
+import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
+import { GROUP_PAY_2024, WAGE_FILERS_2024 } from "@/data/officialWageTable.generated";
+import { formatManwonKorean as won } from "@/lib/manwonFormat";
+import { getMonthlyNetEstimateManwon } from "@/lib/salaryMetadataEstimate";
+
+const PATH = "/career-stages-2026";
+const UPDATED = "2026-12-27";
+const { year, filersManPeople, meanManwon, medianManwon } = OFFICIAL_WAGE_STATS;
+const age = new Map(AGES_2025.map((row) => [row[0], row]));
+const monthly = new Map(MONTHLY_AGES_2024.map((row) => [row[0], row]));
+const mean = (label: string) => won(age.get(label)![2]);
+const net = (annualManwon: number) => `약 ${won(getMonthlyNetEstimateManwon(annualManwon))}`;
 
 export const metadata: Metadata = buildPageMetadata({
- title: "직장인 커리어 단계별 평균 연봉·자산 (20대~50대)",
- description:
- "20대 신입부터 50대 임원까지 직장인 커리어 단계별 평균 연봉·평균 자산·필수 재테크 체크리스트를 한눈에. 본인 위치를 즉시 점검하고 다음 5년 로드맵을 세워보세요 (평균 연봉은 2024년 통계 기준).",
- path: "/career-stages-2026",
+ title: `연령별 평균 연봉 ${CURRENT_RATES_YEAR} — 20대~60대 평균·중위·세후`,
+ description: `30대 평균 연봉은 ${mean("30대")}, 40대 ${mean("40대")}, 50대 ${mean("50대")}입니다(국세청 ${year}년 귀속). 20대 초반부터 5세 단위 평균·중위 월급과 남녀, 대기업·중소기업, 근속별 차이, 세후 월급을 실었습니다.`,
+ path: PATH,
  ogType: "article",
  publishedTime: "2026-02-15",
- modifiedTime: "2026-12-25",
+ modifiedTime: UPDATED,
  keywords: [
+ "연령별 평균 연봉",
+ "나이별 평균 연봉",
+ "직장인 평균 연봉",
  "20대 평균 연봉",
- "30대 평균 자산",
- "40대 연봉",
- "직장인 커리어",
- "연령별 연봉",
+ "30대 평균 연봉",
+ "40대 평균 연봉",
+ "50대 평균 연봉",
+ "30대 초반 평균 연봉",
+ "중위 연봉",
  ],
 });
 
-// 2026-12-25 평균 연봉·순자산을 공식 통계로 교체. 종전 카드 값(40대 7,000만~1.2억 등)과 FAQ 값은 출처가 없고 통계보다 높았다.
-// - 연령대별 평균: 국가데이터처 '2024년 임금근로일자리 소득(보수) 결과'(2026-02-23 발표, 2024년 12월 세전 월평균)
-//   20대 271만·30대 397만·40대 469만·50대 445만·전체 375만원 → ×12. https://www.newsis.com/view/NISX20260223_0003523081
-// - 40·50대 가구 순자산: 2026년 가계금융복지조사(2026년 3월 말). https://www.segye.com/newsView/20261222501001
+const thirties = age.get("30대")!;
+const forties = MONTHLY_SIZE_AGES_2024.find(([label]) => label === "40대")!;
+const monthOf = (label: string, column: 1 | 2) => `월 ${won(monthly.get(label)![column])}`;
+
+/** 2024년 귀속 평균 — 1% 자료의 급여 합계(억원)를 사람 수로 나눈 값 */
+const mean2024 = Math.round((GROUP_PAY_2024.reduce((sum, pay) => sum + pay, 0) * 10_000) / WAGE_FILERS_2024);
+const taxNote = `비과세 식대 월 20만원 포함, 부양가족 본인 1명, ${CURRENT_RATES_YEAR}년 요율`;
+
 const FAQ_ITEMS = [
  {
+ question: "직장인 평균 연봉은 얼마인가요?",
+ answer: `국세청 ${year}년 귀속 통계로 ${won(meanManwon)}입니다. 연말정산을 신고한 ${filersManPeople.toLocaleString("ko-KR")}만 명의 총급여 평균이고, 2024년 귀속 ${won(mean2024)}보다 ${((meanManwon / mean2024 - 1) * 100).toFixed(1)}% 많습니다. 세후로는 한 달 ${net(meanManwon)}입니다(${taxNote}). 급여가 아주 많은 사람이 평균을 끌어올려서, 한가운데인 중위는 약 ${won(medianManwon)}으로 더 낮습니다(셈한 값).`,
+ },
+ {
  question: "30대 평균 연봉은 얼마인가요?",
- answer:
- "국가데이터처 '2024년 임금근로일자리 소득' 결과에서 30대의 월평균 소득은 세전 397만원으로, 12개월로 환산하면 약 4,764만원입니다. 20대는 월 271만원(연 3,252만원), 40대는 469만원(연 5,628만원), 50대는 445만원(연 5,340만원)이고 전체 평균은 375만원입니다. 2024년 12월 기준이며, 이 페이지의 단계별 평균 연봉도 같은 자료의 연령대 전체 평균을 썼습니다. 회사 규모와 직군에 따라 차이가 큽니다.",
+ answer: `국세청 ${year}년 귀속 통계로 ${won(thirties[2])}입니다. 남자는 ${won(thirties[3])}, 여자는 ${won(thirties[4])}입니다. 세후로는 한 달 ${net(thirties[2])}입니다(${taxNote}). 한 달 보수로 낸 국가데이터처 통계에서는 2024년 12월에 30~34세 평균이 ${monthOf("30~34세", 1)}, 35~39세가 ${monthOf("35~39세", 1)}이었습니다.`,
+ },
+ {
+ question: "20대 평균 연봉은 얼마인가요?",
+ answer: `국세청 ${year}년 귀속 통계에서 30세 미만의 평균은 ${mean("20대 이하")}입니다. 그해 몇 달만 일한 사람도 들어 있어 낮게 나옵니다. 국가데이터처의 한 달 보수로는 2024년 12월에 20~24세 평균이 ${monthOf("20~24세", 1)}, 25~29세가 ${monthOf("25~29세", 1)}이었습니다.`,
+ },
+ {
+ question: "나이별 중위 연봉은 얼마인가요?",
+ answer: `국가데이터처가 발표한 중위(한가운데) 보수는 2024년 12월에 20대 ${monthOf("20대", 2)}, 30대 ${monthOf("30대", 2)}, 40대 ${monthOf("40대", 2)}, 50대 ${monthOf("50대", 2)}, 60대 ${monthOf("60대", 2)}입니다. 전체는 ${monthOf("전체", 2)}입니다. 보수가 많은 사람이 평균을 끌어올려서 중위는 평균보다 낮습니다.`,
+ },
+ {
+ question: "대기업 40대 평균 연봉은 얼마인가요?",
+ answer: `국가데이터처의 2024년 12월 자료에서 대기업 40대의 평균은 월 ${won(forties[1])}(열두 달이면 ${won(forties[1] * 12)}), 중소기업 40대는 월 ${won(forties[3])}(${won(forties[3] * 12)})입니다. 중견기업은 따로 나누지 않고 중소기업 기준을 넘으면 대기업에 넣은 통계입니다.`,
+ },
+ {
+ question: "통계마다 평균이 왜 다른가요?",
+ answer: `세는 것이 다릅니다. 국세청 값은 ${year}년 한 해에 받은 총급여를 연말정산을 신고한 사람 수로 나눈 것이고, 국가데이터처 값은 2024년 12월 한 달의 보수를 일자리 수로 나눈 것입니다. 두 회사에서 일한 사람은 국가데이터처 통계에 두 번 들어갑니다.`,
  },
  {
  question: "40대 평균 자산은 얼마인가요?",
  answer:
  "2026년 가계금융복지조사(2026년 3월 말 기준)에서 가구주가 40대인 가구의 순자산은 평균 5억 2,020만원, 중앙값 2억 9,686만원입니다. 50대 가구는 평균 5억 8,848만원, 중앙값 3억 2,320만원입니다. 자산이 많은 일부 가구가 평균을 끌어올리므로 내 위치를 볼 때는 중앙값을 함께 보는 편이 정확합니다. 개인이 아니라 가구 기준이고, 부동산을 포함한 자산에서 빚을 뺀 금액입니다.",
  },
- {
- question: "단계별로 우선순위가 뭔가요?",
- answer:
- "20대: 신용·비상금·청약. 30대 초: 종잣돈 1억. 30대 중: 자가 매수. 40대: 자녀 교육 + 노후 자금. 50대: 노후 자산 안정화 + 인출 전략. 단계별로 무게중심이 다름.",
- },
 ];
 
-// avgSalary 는 10년 단위 연령대 전체 평균이다(5세 단위 값은 보도에 없음). 그래서 카드에 어느 연령대 값인지 적는다.
-const STAGES = [
- {
- stage: "20대 사회초년생 (만 24~29세)",
- emoji: "🌱",
- ageBand: "20대",
- avgSalary: "3,252만",
- priorities: [
- "비상금 6개월치 (1,500만)",
- "청약통장 매월 10만",
- "ETF 적립 시작 (월 30~50만)",
- "신용점수 850+",
- "체크카드 위주 (지출 통제)",
- ],
- milestone: "5년차에 자산 5,000만 목표",
- },
- {
- stage: "30대 초 (만 30~34세)",
- emoji: "🚀",
- ageBand: "30대",
- avgSalary: "4,764만",
- priorities: [
- "종잣돈 1억 만들기",
- "ISA + 연금저축 풀 활용",
- "결혼·자녀 계획 시 자산 분산",
- "이직 골든타임",
- "회사 RSU/스톡옵션 적극 협상",
- ],
- milestone: "5년차 시니어 점프 + 자산 1.5억",
- },
- {
- stage: "30대 중후반 (만 35~39세)",
- emoji: "🏠",
- ageBand: "30대",
- avgSalary: "4,764만",
- priorities: [
- "자가 매수 검토 (대출 50% 이내)",
- "연봉 1억 도전",
- "리더십 트랙 결정 (PM vs IC)",
- "자녀 교육비 사전 증여",
- "보험 점검 (실손 + 정기)",
- ],
- milestone: "자가 + 자산 3~5억",
- },
- {
- stage: "40대 (만 40~49세)",
- emoji: "⚖️",
- ageBand: "40대",
- avgSalary: "5,628만",
- priorities: [
- "자녀 교육 + 노후 자금 동시",
- "포트폴리오 분산 (주식 60 + 채권 30 + 현금 10)",
- "임원급 진입 또는 전문가 트랙",
- "부동산 1주택 외 추가 투자 검토",
- "건강 + 보험 강화",
- ],
- milestone: "자산 7~10억",
- },
- {
- stage: "50대 (만 50~59세)",
- emoji: "🏔️",
- ageBand: "50대",
- avgSalary: "5,340만",
- priorities: [
- "노후 자산 안정화 (주식 30 + 채권 50 + 현금 20)",
- "인출 전략 결정 (3% 룰)",
- "건강보험 정산 + 의료비 대비",
- "임금피크 대응",
- "은퇴 후 부수입 채널 준비",
- ],
- milestone: "자산 12~15억 + 인출 계획",
- },
-];
+/** "30~34세" → "30대 초반 (30~34세)" */
+const decadeHalf = (label: string) => (label.includes("~") ? `${label[0]}0대 ${label[1] === "0" ? "초반" : "후반"} (${label})` : label);
+const h2 = "text-xl font-black text-navy";
+const lead = "mt-2 text-sm leading-7 text-muted-blue";
 
 export default function CareerStages2026Page() {
  return (
@@ -134,85 +105,83 @@ export default function CareerStages2026Page() {
  data={[
  breadcrumbLd([
  { name: "홈", path: "/" },
- { name: "직장인 커리어 단계별 가이드", path: "/career-stages-2026" },
+ { name: "연령별 평균 연봉", path: PATH },
  ]),
+ datasetLd({
+ name: `연령별 평균 연봉(국세청 ${year}년 귀속, 국가데이터처 2024년 12월)`,
+ description: "나이·성별 평균 총급여와 5세 단위 평균·중위 월 보수, 회사 크기와 근속 기간별 월 보수",
+ url: PATH,
+ datePublished: "2026-02-15",
+ dateModified: UPDATED,
+ temporalCoverage: "2024-12/2025",
+ citation: { name: OFFICIAL_WAGE_STATS.source, url: OFFICIAL_WAGE_STATS.sourceHref },
+ variableMeasured: ["평균 총급여", "평균 월 보수", "중위 월 보수", "세후 월급"],
+ }),
  faqLd(FAQ_ITEMS),
  ]}
  />
 
  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
- <div className="text-center mb-12">
- <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
- <TrendingUp className="w-4 h-4" />
- 커리어 로드맵
- </p>
- <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
- 단계별 <span className="text-electric">커리어·자산</span> 가이드
+ <div className="text-center mb-8">
+ <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-3">
+ 연령별 <span className="text-electric">평균 연봉</span>{` ${CURRENT_RATES_YEAR}`}
  </h1>
- <PublishedMeta publishedDate="2026-02-15" updatedDate="2026-12-25" className="mb-2" />
+ <PublishedMeta publishedDate="2026-02-15" updatedDate={UPDATED} className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
- 20대부터 50대까지 2024년 통계로 본 평균 연봉과 재테크 로드맵.
+ {`30대 평균 연봉은 ${mean("30대")}입니다. 20대 이하 ${mean("20대 이하")}, 40대 ${mean("40대")}, 50대 ${mean("50대")}, 60대 ${mean("60대")}입니다(국세청 ${year}년 귀속).`}
  </p>
  </div>
 
- {/* 단계별 카드 */}
- <div className="space-y-6 mb-12">
- {STAGES.map((stage, idx) => (
- <Fragment key={stage.stage}>
- <section
- className="p-6 bg-white rounded-2xl border border-canvas-200"
- >
- <div className="flex items-start gap-4 mb-4">
- <span className="text-3xl" aria-hidden>{stage.emoji}</span>
- <div className="flex-1">
- <h2 className="text-lg font-black text-navy mb-1">{stage.stage}</h2>
- <p className="text-sm text-faint-blue">
- {stage.ageBand} 연봉: <strong className="text-electric">{stage.avgSalary}</strong>
+ <section aria-labelledby="age-mean" className="mb-8">
+ <h2 id="age-mean" className={h2}>나이별 평균 연봉과 세후 월급</h2>
+ <StatTable
+ className="mt-3"
+ caption={`나이별 평균 총급여(국세청 ${year}년 귀속)와 세후 월급`}
+ head={["나이", "평균 연봉", "세후 월급"]}
+ rows={[...AGES_2025.map(([label, , annual]) => [label, won(annual), net(annual)]), ["전체", won(meanManwon), net(meanManwon)]]}
+ strongRow={AGES_2025.length}
+ />
+ <p className="mt-3 text-xs leading-6 text-muted-blue">
+ {`평균 연봉은 국세청 ${year}년 귀속 총급여(비과세를 뺀 한 해 급여)의 평균입니다. 세후 월급은 연봉이 그 금액일 때의 실수령액입니다(${taxNote}).`}
  </p>
- </div>
- <div className="px-3 py-1 rounded-full bg-electric-10 text-electric text-xs font-black">
- STAGE {idx + 1}
- </div>
- </div>
-
- <div className="mb-3">
- <p className="text-xs font-bold text-faint-blue uppercase tracking-wider mb-2">
- 우선순위 5가지
- </p>
- <ul className="space-y-1.5">
- {stage.priorities.map((p) => (
- <li key={p} className="text-sm text-muted-blue leading-relaxed">
- · {p}
- </li>
- ))}
- </ul>
- </div>
-
- <div className="p-3 bg-canvas rounded-xl">
- <p className="text-xs font-bold text-navy">
- 🎯 마일스톤: <span className="text-electric">{stage.milestone}</span>
- </p>
- </div>
  </section>
- {/* 단계 카드 중간 광고 — 3번째 카드 뒤 1회 */}
- {idx === 2 && <GuideMidAd />}
- </Fragment>
- ))}
- </div>
+ <GuideMidAd />
+
+ <section aria-labelledby="age-sex" className="mt-10">
+ <h2 id="age-sex" className={h2}>{`남자·여자 나이별 평균 연봉 (${year}년 귀속)`}</h2>
+ <StatTable
+ className="mt-3"
+ caption={`남녀 나이별 평균 총급여(국세청 ${year}년 귀속)`}
+ head={["나이", "남자", "여자"]}
+ rows={[...AGES_2025.map(([label, , , men, women]) => [label, won(men), won(women)]), ["전체", won(SEX_MEANS_2025.men), won(SEX_MEANS_2025.women)]]}
+ strongRow={AGES_2025.length}
+ />
+ </section>
+
+ <section aria-labelledby="age-five" className="mt-10 mb-10">
+ <h2 id="age-five" className={h2}>5세 단위 평균·중위 월급 (2024년 12월)</h2>
+ <p className={lead}>국가데이터처가 일자리마다 한 달 보수를 모은 통계입니다. 위 표와 세는 법이 달라 금액을 그대로 견주면 안 됩니다. 오른쪽 칸은 평균에 12를 곱한 값입니다.</p>
+ <StatTable
+ className="mt-3"
+ caption="5세 단위 평균·중위 월 보수(국가데이터처 2024년 12월)"
+ head={["나이", "평균", "중위", "평균 × 12"]}
+ rows={MONTHLY_AGES_2024.filter(([label]) => label.includes("~") || label === "70세 이상").map(([label, average, median]) => [decadeHalf(label), won(average), won(median), won(average * 12)])}
+ />
+ </section>
 
  {/* CTA */}
  <Link
- href="/"
+ href="/fun/salary-rank"
  className="block mb-12 p-6 sm:p-8 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors group"
  >
  <div className="flex items-center justify-between gap-4">
  <div>
- <p className="text-sm font-bold opacity-90 mb-2">본인 위치 점검</p>
+ <p className="text-sm font-bold opacity-90 mb-2">연봉 순위 계산기</p>
  <h3 className="text-xl sm:text-2xl font-black mb-2">
- 내 연봉 티어·실수령액 확인
+ 내 연봉은 상위 몇 %일까?
  </h3>
  <p className="text-sm opacity-90">
- 평균 대비 위치 + 실수령액 즉시 계산
+ 전체 근로자와 또래 안에서 내 위치 보기
  </p>
  </div>
  <Calculator className="w-12 h-12 opacity-50 group-hover:opacity-80 transition-opacity flex-shrink-0" />
@@ -247,7 +216,9 @@ export default function CareerStages2026Page() {
  <PageFooterAds maxWidth="4xl" />
 
  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
- <ShareSection heading="도움이 됐다면 공유해 주세요" contentType="page" />
+ {/* 회사 크기·근속·자산 표와 출처 — 마지막 광고 아래 */}
+ <AgePayDetails />
+ <ShareSection heading="도움이 됐다면 공유해 주세요" contentType="page" className="mt-12" />
  </div>
  </main>
  );

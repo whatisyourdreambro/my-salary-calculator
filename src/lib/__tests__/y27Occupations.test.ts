@@ -67,6 +67,9 @@ import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { cleanLicences, parseOccupation, parseOutlook, type RawDetail } from "../../../scripts/gen-occupations";
 import { BANNED_SOURCES, BANNED_WORDS, factTexts, isHandEdited, maskedSentences, readFact, renderFact, renderIndex } from "../../../scripts/import-occupation-facts";
 
+// 문(src/config/newPages.ts)이 닫혀 있어도 112쪽은 열린 상태로 늘 시험한다. 닫힌 상태는 y27OccupationPagesClosed.test.ts
+vi.mock("@/config/newPages", () => ({ OCCUPATION_PAGES_LIVE: true }));
+
 const decode = (html: string) => html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const textOf = (html: string) => decode(html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 const adsOf = (html: string) => [...html.matchAll(/data-test-(?:ad="([^"]+)"|(share))/g)].map((m) => m[1] ?? m[2]);

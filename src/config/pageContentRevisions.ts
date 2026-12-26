@@ -3,6 +3,7 @@ import { FUN_PAGES } from '@/lib/funRelatedPages';
 import { ENGLISH_TOOL_READING } from '@/lib/englishContentLinks';
 import { isRevisedOn20261225 } from './revisedPages20261225';
 import { isRevisedOn20261226 } from './revisedPages20261226';
+import { isRevisedOn20261227 } from './revisedPages20261227';
 
 // Explicit scope of the 2026-10-19 editorial release: new explanatory next-step
 // sections and comparison choices. Incoming links alone do not change a page's
@@ -55,7 +56,18 @@ export const FULL_REVIEW_DATE = new Date('2026-12-25T00:00:00+09:00');
 /** 2026-12-26 판 — 봉급·연말정산·성과급·순위 글을 새로 쓰거나 고친 쪽만(revisedPages20261226.ts) */
 export const GROWTH_REVIEW_DATE = new Date('2026-12-26T00:00:00+09:00');
 
+/** 2026-12-27 판 — 국세청 2025년 귀속 통계 등으로 새로 쓴 쪽(revisedPages20261227.ts)과, '상위 몇 %' 답·카드·표가 그 통계로 바뀐 /salary/N */
+export const STATISTICS_REVIEW_DATE = new Date('2026-12-27T00:00:00+09:00');
+
+/** 2026-12-27 — 회사 쪽에 실은 사실(src/data/companyPay/below.ts)과 어긋나던 성과급 계산기 네 쪽의 글을 바로잡은 날: 현대로템 2026 임단협 타결 확인, 포스코 PI 지급액, 카카오 RSU 조건, GS칼텍스 격려금 기준과 평균 급여. 회사 쪽의 날짜는 siteDates.ts COMPANY_PAY_FACTS_DATE */
+export const COMPANY_FACTS_CALC_DATE = new Date('2026-12-27T00:00:00+09:00');
+export const COMPANY_FACTS_CALC_PATHS: ReadonlySet<string> = new Set([
+  '/calc/hyundai-rotem-bonus', '/calc/posco-bonus', '/calc/kakao-bonus', '/calc/gs-caltex-bonus',
+]);
+
 export function pageContentRevision(path: string): Date | undefined {
+  if (COMPANY_FACTS_CALC_PATHS.has(path)) return COMPANY_FACTS_CALC_DATE;
+  if (isRevisedOn20261227(path) || /^\/salary\/\d+$/.test(path)) return STATISTICS_REVIEW_DATE;
   if (isRevisedOn20261226(path)) return GROWTH_REVIEW_DATE;
   if (isRevisedOn20261225(path)) return FULL_REVIEW_DATE;
   if (PAGE_ACCURACY_REVIEW_PATHS.has(path)) return PAGE_ACCURACY_REVIEW_DATE;

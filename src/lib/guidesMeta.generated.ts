@@ -25,8 +25,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "salary-negotiation-secret",
-  "title": "연봉협상 필승 전략: '얼마 원하세요?'에 대한 모범 답안 🗣️",
-  "description": "협상 테이블에서 절대 쫄지 않는 법! 내 몸값을 20% 이상 점프시키는 구체적인 대화 스크립트와 타이밍.",
+  "title": "연봉 동결·삭감, 어디까지 되고 언제 안 되나",
+  "description": "동결은 불법이 아닙니다. 계약한 연봉을 깎으려면 본인 동의가 있어야 하는 것이 원칙입니다.",
   "category": "연봉",
   "tags": [
    "연봉협상",
@@ -37,7 +37,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 98500,
   "lang": "ko",
-  "contentChars": 5227
+  "contentChars": 4431
  },
  {
   "slug": "nekarakubae-salary-truth",
@@ -984,8 +984,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "job-change-salary-jump-2026",
-  "title": "이직으로 연봉 30% 점프하는 법: 이직 타이밍과 직군별 인상률",
-  "description": "이직 시 연봉 인상률 15~30%, 직군별 인상폭, 3년차·5년차 골든타임. 카운터오퍼 vs 새 회사 결정법.",
+  "title": "이직 연봉 인상률 평균: 열에 여섯은 올랐다",
+  "description": "공식 평균은 없습니다. 2024년 이직자의 57.8%는 더, 41.3%는 덜 받았습니다.",
   "category": "커리어",
   "tags": [
    "이직",
@@ -997,7 +997,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-15",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2639
+  "contentChars": 4166
  },
  {
   "slug": "stock-options-rsu-valuation",
@@ -1054,8 +1054,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "career-change-mid-level",
-  "title": "5~10년차 경력자 이직: 시니어 점프와 임원급 진입의 갈림길",
-  "description": "5년차 시니어 점프 시점, 8년차 리더십 검증, 10년차 임원급 진입. 직급별 협상 포인트.",
+  "title": "직급별 연봉 2026 — 사원, 대리·과장·차장·부장, 임원",
+  "description": "사무직 사원급 4,135만·대리 5,404만·과장 7,546만·부장 9,255만원(2024년 추정).",
   "category": "커리어",
   "tags": [
    "경력 이직",
@@ -1067,7 +1067,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-03-25",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2810
+  "contentChars": 5038
  },
  {
   "slug": "isa-vs-pension-savings",
@@ -1193,8 +1193,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "big-corp-vs-mid-2026",
-  "title": "대기업 vs 중견기업 vs 스타트업: 30대 직장인 선택 가이드",
-  "description": "대기업 안정성, 중견기업 직급 점프, 스타트업 옵션 잭팟 - 3가지 회사 유형의 차이와 본인 적합성 분석.",
+  "title": "대기업·중견기업·중소기업 평균 연봉 2026: 나이·경력별",
+  "description": "2024년 말 월평균은 대기업 613만원, 중소기업 307만원. 중견기업 연봉은 5,135만원(잡코리아).",
   "category": "커리어",
   "tags": [
    "대기업",
@@ -1206,7 +1206,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-22",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2517
+  "contentChars": 5111
  },
  {
   "slug": "foreign-company-korea-2026",
@@ -1245,8 +1245,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "industry-best-jobs-2026",
-  "title": "2026 직군별 연봉 순위: AI·반도체·바이오 vs 전통 산업",
-  "description": "AI 엔지니어 1.5억 vs 사무직 5,000만 - 2026년 가장 연봉 높은 직군 TOP 10과 진입 경로.",
+  "title": "생산직·사무직 연봉 평균 2026 — 고졸 생산직, 경력별",
+  "description": "2025년 평균 연봉은 사무직 5,930만원, 생산직 5,058만원(고졸 4,888만원)입니다.",
   "category": "커리어",
   "tags": [
    "연봉 순위",
@@ -1258,7 +1258,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-08",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3152
+  "contentChars": 6391
  },
  {
   "slug": "first-home-2026-strategy",
@@ -2100,7 +2100,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4822
+  "contentChars": 4820
  },
  {
   "slug": "chip-rsu-stock-tax-2026",
@@ -2164,8 +2164,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "salary-negotiation-real-scripts-2026",
-  "title": "2026 직장인 연봉 협상 실전 시나리오 7가지",
-  "description": "2026년 연봉 협상 실전 시나리오 7가지와 스크립트. 첫 협상·이직 협상·인상 거부 대응·역제안 받기까지 대화 흐름 정리.",
+  "title": "연봉협상 결렬, 연봉과 계약은 어떻게 되나",
+  "description": "새로 합의할 때까지 작년 연봉이 이어지는 것이 원칙입니다. 그만둘 때의 기준은 정규직과 계약직이 다릅니다.",
   "category": "커리어",
   "tags": [
    "연봉협상",
@@ -2178,7 +2178,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-13",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4152
+  "contentChars": 4789
  },
  {
   "slug": "newlywed-tax-benefits-2026",
@@ -2598,7 +2598,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1452
+  "contentChars": 1448
  },
  {
   "slug": "isa-maturity-tax-saving-2026",
@@ -4344,8 +4344,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "work-contract-check-7-2026",
-  "title": "근로계약서 필수 7항목 — 미체결 시 사업주 500만원 벌금",
-  "description": "임금구성·근무시간·휴일·4대보험·시용기간·해고절차·비밀유지. 미체결 시 사업주 500만원 이하 벌금.",
+  "title": "연봉 계약서와 근로계약서 차이, 사인 안 하면?",
+  "description": "연봉계약서는 임금만 따로 적은 문서입니다. 서명하지 않아도 저절로 해고되지 않습니다.",
   "category": "커리어",
   "tags": [
    "근로계약서",
@@ -4359,7 +4359,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 963
+  "contentChars": 903
  },
  {
   "slug": "dismissal-procedure-2026",
@@ -4829,8 +4829,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "bonus-1eok-net-payment-2026",
-  "title": "성과급 1억 실수령액 — 연봉 7천이면 약 6,373만원",
-  "description": "연봉 7,000만원에 성과급 1억이면 세금·4대보험 약 3,627만원을 빼고 약 6,373만원이 남습니다.",
+  "title": "성과급 1억, 5억, 6억, 10억 세금과 실수령액 표",
+  "description": "성과급 5억이면 세금·보험 약 2억2,392만원을 빼고 약 2억7,608만원이 남습니다(연봉 1억).",
   "category": "세금",
   "tags": [
    "성과급",
@@ -4844,7 +4844,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6244
+  "contentChars": 5668
  },
  {
   "slug": "bonus-5000-net-payment-2026",

@@ -34,6 +34,8 @@ const MODULES: Record<string, string[]> = {
   // 2026-12-26 계산기별 글(CalcArticle, 광고 아래)과 회사 쪽의 성과급 한 문단
   "src/components/calc-articles/ArticleBody.tsx": ["calc-article"],
   "src/components/CompanyBonusLine.tsx": ["company-bonus-line"],
+  // 2026-12-27 회사 84곳의 급여 사실 — 성과급 한 줄이 있는 회사는 그 링크가 이 안에 있다
+  "src/components/CompanyPayFacts.tsx": ["company-pay-facts"],
   "src/components/CompareBonusFacts.tsx": ["compare-bonus-facts"],
   // 2026-12-26 상장사 쪽의 연차별 표와 광고 아래 블록
   "src/components/CareerPayTable.tsx": ["listed-career-net"],
@@ -67,6 +69,8 @@ const MODULES: Record<string, string[]> = {
     "job-after-ads",
     // 2026-12-25 INDEXING-07 — 간호사·회계사·은행원 쪽 마지막 광고 아래 급여 가이드 한 줄
     "job-guide",
+    // 2026-12-26 — 이 연봉은 상위 몇 % 인지 한 줄(모든 직업, 마지막 광고 아래)
+    "job-pay-rank",
   ],
   // 2026-09-25 B19(e) — 리포트 P1 '삼성 계산기·성과급 모음·기업 연봉 후속 링크 계측 확인'에서
   // 추적이 없던 후속 링크 모듈(속성만 추가, 높이·마크업 무변경)
@@ -99,12 +103,19 @@ const MODULES: Record<string, string[]> = {
   "src/app/job/[slug]/OccupationPage.tsx": ["occupation-links"],
   "src/components/JobNearbyOccupations.tsx": ["job-nearby"],
   // 2026-11-18 R5 JOBS (RL-55, 10월 MI-13 재착지) — 공기업 업종 MultiplexAd 뒤 공기업·공공기관 연봉 계산기 링크
-  "src/app/industry/[slug]/page.tsx": ["industry-list", "industry-after-ads", "industry-disclosed"],
+  "src/app/industry/[slug]/page.tsx": ["industry-list", "industry-after-ads", "industry-pay-rank", "industry-disclosed"],
   // 2026-12-26 — 계급·급수별 월급 쪽으로 가는 표(봉급표 다섯 쪽과 계급별 쪽의 맨 아래), 9·7·5급 직업 쪽의 호봉표
   "src/components/RankPayLinks.tsx": ["rank-pay-links"],
   "src/components/JobStepPay.tsx": ["job-step-pay"],
   // 2026-12-25 — 지역 쪽 마지막 광고 아래 공시 평균 급여 표
   "src/app/region/[slug]/page.tsx": ["region-disclosed"],
+  // 2026-12-26 국세청 2025년 귀속 통계 — 모두 그 쪽의 마지막 광고 아래
+  "src/components/FunOfficialWageStats.tsx": ["official-wage-stats"],
+  "src/components/wage/AgePayDetails.tsx": ["age-pay-details"],
+  "src/components/wage/BusinessPayTable.tsx": ["business-pay"],
+  "src/components/wage/RegionDistrictPay.tsx": ["region-district-pay"],
+  "src/components/wage/RegionRankTables.tsx": ["region-ranking"],
+  "src/components/wage/SalaryPercentileBlock.tsx": ["salary-percentile"],
 };
 
 /**
@@ -164,8 +175,10 @@ const SELF_TRACKED = [
 // industry-after-ads) — 을 더하면 45종이다. GA4 이벤트 범위 맞춤 측정기준의 절삭은 일 고유값 500개에서 일어나므로
 // 수십 종은 (other) 로 묶이지 않는다. 운영 중인 id 를 합치면 클릭 집계가 끊기므로 상한만 올린다.
 // 2026-12-25: 50 → 60. 마지막 광고 아래 새 표·링크(회사·지역·업종·직업 가이드·2027 봉급표)로 51종 — 근거는 위와 같다.
-// 2026-12-26: 60 → 70. 새 주소 묶음(기관·계급·직업 쪽)의 서로 이동 링크까지 — 근거는 위와 같다(하루 행 수가 아니라 종류 수라 넉넉하다).
-const MAX_MODULE_IDS = 70;
+// 2026-12-26: 60 → 70. 국세청 통계 표 여섯과 직업·업계의 한 줄(모두 마지막 광고 아래) — 근거는 위와 같다.
+// 2026-12-27: 70 → 75. 회사 84곳의 급여 사실(마지막 광고 아래)로 71종 — 근거는 위와 같다.
+// 새 주소 묶음(기관·계급·직업 쪽)의 서로 이동 링크까지 80.
+const MAX_MODULE_IDS = 80;
 const ATTR_RE = /data-msy-module="([a-z0-9-]+)"/g;
 
 /** 광고·쿠팡 컴포넌트 — 모듈 속성을 단 요소 안에 있으면 안 된다(광고 클릭은 ad_unit_click 몫, 속성은 링크 목록만 감싼다) */
@@ -219,7 +232,7 @@ describe("내부 링크 모듈 계측", () => {
     }
   });
 
-  it("등재한 파일의 모듈 id 종류가 70개 이하이고 파일 간에 겹치지 않는다", () => {
+  it(`등재한 파일의 모듈 id 종류가 ${MAX_MODULE_IDS}개 이하이고 파일 간에 겹치지 않는다`, () => {
     const fileOf = new Map<string, string>();
     for (const file of Object.keys(MODULES)) {
       for (const m of read(file).matchAll(ATTR_RE)) {

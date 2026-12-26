@@ -4,6 +4,7 @@
 
 import { useState, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
 import { calculateRank, salaryData } from "@/lib/salaryData";
 import CurrencyInput from "./CurrencyInput";
 import type { StoredFinancialData, StoredRankData } from "@/app/types";
@@ -36,7 +37,7 @@ const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
  <p className="font-bold text-lg">{`${formatNumber(
  parseInt(label) * 10000
  )}원`}</p>
- <p className="text-primary font-semibold">{`참고표 상위 ${rank}%`}</p>
+ <p className="text-primary font-semibold">{`상위 ${rank}%`}</p>
  </div>
  );
  }
@@ -49,7 +50,7 @@ const chartDistribution = Object.entries(
 )
  .map(([p, s]) => ({
  salaryRange: Math.round(s / 10000), // 만원 단위
- percentage: parseInt(p, 10), // 참고표 키는 이미 상위 백분위다.
+ percentage: parseInt(p, 10), // 키는 이미 상위 비율이다.
  }))
  .sort((a, b) => a.salaryRange - b.salaryRange); // 연봉 오름차순 정렬
 
@@ -141,7 +142,7 @@ export default function SalaryRank() {
 
  <div className="bg-card p-6 rounded-2xl shadow-lg border">
  <h2 className="text-2xl font-bold text-center mb-4">
- 💰 연봉 참고 순위
+ 💰 내 연봉 순위
  </h2>
  {rankResult && rankResult.rank !== null ? (
  <div className="text-center">
@@ -157,7 +158,7 @@ export default function SalaryRank() {
  <div className="mt-6 pt-6 border-t">
  <h3 className="text-lg font-bold text-center mb-2">
  <Users className="inline-block w-5 h-5 mr-2" />
- 자체 참고표 기준
+ 국세청 {OFFICIAL_WAGE_STATS.year}년 귀속
  </h3>
  <div className="grid grid-cols-2 gap-2 text-sm">
  <div className="bg-secondary p-3 rounded">
@@ -181,7 +182,7 @@ export default function SalaryRank() {
 
  <div className="mt-8 bg-card p-6 rounded-xl border">
  <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
- <BarChart2 /> 연봉 분포 차트 (자체 참고표)
+ <BarChart2 /> 연봉 분포 차트 (국세청)
  </h2>
  <div className="h-80">
  <ResponsiveContainer width="100%" height="100%">
@@ -191,9 +192,9 @@ export default function SalaryRank() {
  >
  <XAxis
  dataKey="salaryRange"
- tickFormatter={(value) => `${value / 10000}억`} // 만원 단위를 억원으로 환산
+ tickFormatter={(value) => (value >= 10_000 ? `${value / 10_000}억` : `${value.toLocaleString('ko-KR')}만`)}
  stroke="hsl(var(--muted-foreground))"
- interval={Math.floor(chartDistribution.length / 10)} // 눈금 간격 조정
+ interval="preserveStartEnd" // 좁은 화면에서 겹치는 눈금은 건너뛴다
  />
  <YAxis
  tickFormatter={(value) => `상위 ${value}%`}
@@ -232,7 +233,7 @@ export default function SalaryRank() {
  </ResponsiveContainer>
  </div>
  <p className="text-xs text-muted-foreground text-center mt-2">
- * 자체 참고표의 연봉(만원)·상위 비율입니다. 공식 통계의 기준연도·원자료는 미확인입니다.
+ * 국세청 {OFFICIAL_WAGE_STATS.year}년 귀속 총급여에 식대 연 240만원을 더했습니다. 중위는 셈한 값입니다.
  </p>
  </div>
  </div>

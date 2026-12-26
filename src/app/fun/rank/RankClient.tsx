@@ -1,212 +1,126 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
-import CountUp from "react-countup";
-import { Trophy, Crown, RefreshCw, TrendingUp } from "lucide-react";
+// 상위 몇 % 를 넣으면 거기에 드는 연봉을 보여 준다(/fun/salary-rank 의 거꾸로). 1% 단위 표는 마지막 광고 아래에 있다.
+// 2026-12-26: 출처 없는 자체 구간과 가상 분포 곡선을 없앴다. 결과 인접 광고는 종전처럼 단추를 누른 뒤에만 나온다.
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import Link from "@/components/AppLink";
 import { InArticleAd } from "@/components/AdPlacement";
 import NumberInput from "@/components/NumberInput";
+import StatTable from "@/components/wage/StatTable";
+import { NON_TAXABLE_MEAL_MANWON, OFFICIAL_WAGE_STATS, grossAtTop, salaryAtTop } from "@/data/officialWageStats";
+import { focusCalculationResult } from "@/lib/calculationResultFocus";
+import { formatManwonKorean } from "@/lib/manwonFormat";
+import { peopleKorean, salaryPageAmount, unbroken } from "@/lib/salaryRankText";
 
-// 연봉 분포 차트(recharts)는 지연 로드 — recharts가 무거워 First Load 에서 제외.
-const RankChart = dynamic(() => import("@/components/charts/RankChart"), {
- ssr: false,
- loading: () => <div className="h-full w-full animate-pulse rounded-xl bg-canvas-100" />,
-});
+const { year, filers } = OFFICIAL_WAGE_STATS;
+const QUICK = [1, 5, 10, 20, 30, 50];
+const row = (top: number) => [`상위 ${top}%`, `약 ${formatManwonKorean(salaryAtTop(top))}`, `약 ${formatManwonKorean(grossAtTop(top))}`];
 
-// 가상 분포 곡선(공식 통계 아님)
-const generateDistributionData = () => {
- const data = [];
- for (let i = 20; i <= 200; i += 2) {
- const x = i;
- let y = 0;
- if (x < 30) y = x * 0.5;
- else if (x < 50) y = 15 + (x - 30) * 0.2;
- else if (x < 80) y = 19 - (x - 50) * 0.3;
- else if (x < 120) y = 10 - (x - 80) * 0.15;
- else y = 4 * Math.exp(-(x - 120) / 50);
-
- data.push({ salary: i * 1000000, density: Math.max(0.5, y) });
- }
- return data;
-};
-
-const distributionData = generateDistributionData();
-
-const calculatePercentile = (salary: number) => {
- if (salary < 24000000) return 90;
- if (salary < 30000000) return 75;
- if (salary < 35000000) return 60;
- if (salary < 40000000) return 50;
- if (salary < 50000000) return 35;
- if (salary < 60000000) return 25;
- if (salary < 80000000) return 15;
- if (salary < 100000000) return 10;
- if (salary < 150000000) return 5;
- if (salary < 200000000) return 1;
- return 0.1;
-};
+/** 넣은 비율의 둘레 — 1% 안은 0.1% 씩, 그 밖은 1% 씩 */
+function around(top: number): number[] {
+ const step = top < 1.5 ? 0.1 : 1;
+ return [-2, -1, 0, 1, 2].map((n) => Math.round((top + n * step) * 10) / 10).filter((p) => p >= 0.1 && p <= 99);
+}
 
 export default function RankClient() {
- const [salaryInput, setSalaryInput] = useState("");
- const [showResult, setShowResult] = useState(false);
+ const [text, setText] = useState("10");
+ const [shown, setShown] = useState<number | null>(null);
+ const summary = useRef<HTMLDivElement>(null);
+ const typed = Number(text);
+ const valid = text !== "" && typed >= 0.1 && typed <= 99;
+ const annual = shown === null ? 0 : salaryAtTop(shown);
+ const page = salaryPageAmount(annual);
 
- const salary = Number(salaryInput.replace(/,/g, ""));
- const percentile = useMemo(() => calculatePercentile(salary), [salary]);
+ useEffect(() => { if (shown !== null) focusCalculationResult(summary.current); }, [shown]);
 
- const handleCalculate = () => {
- if (salary > 0) {
- setShowResult(true);
- }
+ const handleCalculate = (event: FormEvent) => {
+ event.preventDefault();
+ if (valid) setShown(Math.round(typed * 10) / 10);
  };
 
  return (
- <main className="w-full min-h-screen bg-canvas pb-20 font-sans relative overflow-x-hidden">
+ <main className="w-full min-h-screen bg-canvas pb-4 font-sans relative overflow-x-hidden">
 
  {/* Hero Section */}
- <section className="relative pt-28 pb-16 overflow-hidden text-center">
- <div className="absolute inset-0 bg-gradient-to-br from-primary via-white to-primary/80 -z-10" />
- <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/15 rounded-full blur-[120px] -z-10 pointer-events-none" />
-
- <div className="max-w-5xl mx-auto px-4">
- {/* H1(LCP) 포함 hero — initial={false}로 SSR에서 바로 보이게 (opacity:0 전송 금지) */}
- <motion.div
- initial={false}
- animate={{ opacity: 1, y: 0 }}
- transition={{ duration: 0.6 }}
- >
- <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-bold text-sm mb-6">
- <Crown className="w-4 h-4" />
- <span>연봉 분포 시뮬레이터 (간단 버전)</span>
- </div>
- <h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-5 text-navy ">
- 내 연봉은 상위 <br className="sm:hidden" />
- <span className="text-primary">몇 %일까요?</span>
+ <section className="pt-24 pb-6 text-center">
+ <div className="max-w-3xl mx-auto px-4">
+ <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-3 text-navy">
+ 연봉 백분위표 <span className="text-primary">상위 1%~100%</span>
  </h1>
- <p className="text-lg text-faint-blue max-w-2xl mx-auto font-medium">
- 자체 참고 구간 모델로 당신의 대략적인 위치를 시뮬레이션해드립니다.
+ <p className="text-base text-faint-blue font-medium">
+ {unbroken(`상위 10%는 연봉 약 ${formatManwonKorean(salaryAtTop(10))}, 1%는 약 ${formatManwonKorean(salaryAtTop(1))}부터입니다. 국세청 ${year}년 귀속 통계로 셈했습니다.`)}
  </p>
- </motion.div>
  </div>
  </section>
 
- <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
+ <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
 
- <div className="duotone-card overflow-hidden relative">
-
- <div className="p-8 sm:p-12 relative z-10">
- {!showResult ? (
- <motion.div
- initial={false}
- animate={{ opacity: 1 }}
- className="space-y-12"
- >
- <div className="text-center">
- <label htmlFor="rank-annual-salary" className="block text-lg font-medium text-faint-blue mb-6">
- 세전 연봉을 입력하세요
- </label>
- <div className="relative max-w-md mx-auto group">
- <div className="absolute inset-0 bg-gradient-to-r from-primary to-primary/80 rounded-2xl blur opacity-20 group-hover:opacity-40 transition-opacity" />
+ <div className="space-y-4">
+ <form onSubmit={handleCalculate} className="rounded-3xl border border-canvas-200 bg-white p-5">
+ <label htmlFor="rank-top-percent" className="block text-sm font-bold text-navy">상위 몇 %의 연봉이 궁금한가요?</label>
+ <div className="mt-2 flex gap-2">
+ <div className="relative min-w-0 flex-1">
  <NumberInput
- id="rank-annual-salary"
- type="text"
- value={salaryInput}
- onChange={(e) => {
- const val = e.target.value.replace(/[^0-9]/g, "");
- setSalaryInput(val ? Number(val).toLocaleString('ko-KR') : "");
- }}
- onKeyDown={(e) => { if (e.key === "Enter") handleCalculate(); }}
- maxLength={12}
- className="relative w-full p-6 text-4xl sm:text-5xl font-black text-center bg-white border border-canvas-300 rounded-2xl focus:border-primary outline-none transition-all text-navy placeholder:text-muted-foreground"
- placeholder="0"
- autoFocus
+ id="rank-top-percent"
+ inputMode="decimal"
+ allowNegative={false}
+ value={text}
+ onValueChange={setText}
+ maxLength={4}
+ className="w-full rounded-2xl border bg-white py-3 pl-4 pr-10 text-right text-2xl font-black text-navy"
  />
- <span className="absolute right-8 top-1/2 -translate-y-1/2 text-xl font-bold text-faint-blue">
- 원
- </span>
+ <span aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-bold text-muted-blue">%</span>
  </div>
+ <button type="submit" disabled={!valid} className="rounded-2xl bg-electric px-5 font-black text-white disabled:opacity-50">얼마?</button>
  </div>
-
- <button
- onClick={handleCalculate}
- disabled={salary <= 0}
- className="w-full py-6 bg-gradient-to-r from-primary to-primary/80 hover:from-primary hover:to-primary/80 text-white text-2xl font-black rounded-2xl shadow-[0_0_40px_rgba(168,85,247,0.3)] hover:shadow-[0_0_60px_rgba(168,85,247,0.5)] hover:-translate-y-1 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
- >
- 내 순위 확인하기
+ <div className="mt-3 grid grid-cols-6 gap-1.5">
+ {QUICK.map((top) => (
+ <button key={top} type="button" onClick={() => setText(String(top))} className="min-h-11 rounded-xl border border-canvas-200 bg-canvas text-sm font-bold text-navy hover:border-electric">
+ {top}%
  </button>
- </motion.div>
- ) : (
- <motion.div
- initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
- animate={{ opacity: 1, y: 0 }}
- className="space-y-12"
- >
- <div className="text-center">
- <p className="text-lg text-faint-blue mb-4 font-medium">자체 참고 구간 기준 상위</p>
- <h2 className="text-7xl sm:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary/50 to-primary/80 mb-6 drop-shadow-2xl">
- <CountUp end={percentile} decimals={1} duration={2} />%
- </h2>
- <div className="inline-block px-6 py-2 rounded-full bg-white/5 border border-white/10">
- <p className="text-xl text-muted-blue">
- 연봉 <span className="font-bold text-navy">{salaryInput}원</span>
- </p>
+ ))}
  </div>
- </div>
+ </form>
 
- {/* Chart */}
- <div className="h-80 w-full relative bg-secondary/40 rounded-3xl p-4 border border-border">
- <RankChart data={distributionData} salary={salary} />
- <div className="absolute bottom-4 left-0 right-0 text-center text-xs text-muted-blue font-sans">
- * 가상 분포 곡선과 자체 참고 구간이며 공식 통계가 아닙니다.
- </div>
+ {shown === null ? (
+ <StatTable caption={`상위 비율에 드는 연봉(국세청 ${year}년 귀속으로 셈한 값)`} head={["상위", "연봉(식대 포함)", "총급여"]} rows={[1, 10, 20, 30, 50].map(row)} />
+ ) : (
+ <div>
+ <div ref={summary} tabIndex={-1} className="scroll-mt-24 rounded-3xl bg-electric p-5 text-white sm:p-7">
+ <p className="text-xs font-bold text-white/80">국세청 {year}년 귀속으로 셈한 값</p>
+ <p className="mt-2 text-base font-bold">{`상위 ${shown}%에 드는 연봉은`}</p>
+ <p className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">{`약 ${formatManwonKorean(annual)}`}</p>
+ <p className="mt-2 text-sm leading-6">{`총급여로는 약 ${formatManwonKorean(grossAtTop(shown))}입니다(비과세 식대 ${NON_TAXABLE_MEAL_MANWON}만원을 뺀 금액). 근로자 ${peopleKorean(filers)} 가운데 ${peopleKorean(Math.round((filers * shown) / 100_000) * 1_000)}쯤이 이보다 많이 받습니다.`}</p>
  </div>
 
  {/* 결과 인접 광고 */}
  <InArticleAd />
 
- <div className="bg-white/5 p-6 rounded-3xl text-center border border-white/5 hover:border-primary/30 transition-colors">
- <Trophy className="w-8 h-8 mx-auto mb-3 text-primary" />
- <p className="text-sm text-faint-blue mb-1">예상 등급</p>
- <p className="font-bold text-2xl text-navy">
- {percentile <= 10 ? "다이아몬드" : percentile <= 30 ? "플래티넘" : "골드"}
- </p>
+ <div className="mt-8">
+ <StatTable caption={`상위 ${shown}% 둘레의 연봉`} head={["상위", "연봉(식대 포함)", "총급여"]} rows={around(shown).map(row)} strongRow={around(shown).indexOf(shown)} />
  </div>
-
- <div className="flex flex-col sm:flex-row gap-4">
- <button
- onClick={() => setShowResult(false)}
- className="flex-1 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 font-bold text-muted-blue transition-all flex items-center justify-center gap-2"
- >
- <RefreshCw size={18} /> 다시 하기
- </button>
-
- <div className="flex-1">
- <ResultSharePanel resultKey={JSON.stringify([salaryInput, percentile])}
- title={`자체 참고 구간 기준 상위 ${percentile}% · 연봉 시뮬레이터`}
- description="공식 전국 순위가 아닌 자체 참고 구간 분류입니다."
+ <div className="mt-4 grid gap-3 sm:grid-cols-2">
+ {page && <Link href={`/salary/${page * 10_000}`} className="flex min-h-12 items-center justify-center rounded-2xl border border-canvas-200 bg-white px-3 text-center text-sm font-bold text-electric hover:border-electric">{`연봉 ${formatManwonKorean(page)} 세후 월급 보기 →`}</Link>}
+ <button type="button" onClick={() => setShown(null)} className="min-h-12 rounded-2xl border border-canvas-200 bg-white px-3 text-sm font-bold text-muted-blue hover:border-electric">다시 하기</button>
+ </div>
+ <ResultSharePanel
+ className="mt-4"
+ resultKey={JSON.stringify([text, shown])}
+ resultIsCurrent={typed === shown}
+ title={`상위 ${shown}% 연봉은 약 ${formatManwonKorean(annual)} · 머니샐러리`}
+ description={`국세청 ${year}년 귀속 근로소득 통계로 셈한 값입니다.`}
  />
  </div>
- </div>
+ )}
+
  <Link
  href="/fun/salary-rank"
- className="w-full py-4 rounded-xl bg-electric text-white font-bold transition-all flex items-center justify-center gap-2 hover:opacity-90"
+ className="flex min-h-12 items-center justify-center rounded-2xl bg-electric px-4 text-center font-bold text-white hover:opacity-90"
  >
- <Trophy size={18} /> 나이대별 자체 참고표: 연봉 순위 계산기
+ 내 연봉은 상위 몇 %인지 계산하기 →
  </Link>
- <Link
- href="/fun"
- className="w-full py-4 rounded-xl bg-white border border-white/10 hover:border-primary/30 text-faint-blue hover:text-primary font-bold transition-all flex items-center justify-center gap-2"
- >
- <TrendingUp size={18} /> 다른 테스트 보러가기
- </Link>
- </motion.div>
- )}
  </div>
- </div>
-
- 
  </div>
  </main>
  );

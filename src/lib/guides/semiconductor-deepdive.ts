@@ -826,7 +826,7 @@ ${DISCLAIMER_HTML}
  <ul class="space-y-1 text-sm">
   <li>· <a href="/salary-db/samsung-electronics" class="text-primary underline">삼성전자 회사 프로필</a></li>
   <li>· <a href="/salary-db/sk-hynix" class="text-primary underline">SK하이닉스 회사 프로필</a></li>
-  <li>· <a href="/new-employee-2026" class="text-primary underline">2026 신입 연봉 협상 가이드</a></li>
+  <li>· <a href="/new-employee-2026" class="text-primary underline">중소·중견·대기업 신입 초봉</a></li>
   <li>· <a href="/salary-db" class="text-primary underline">회사별 연봉 DB</a></li>
   <li>· <a href="/guides/samsung-hynix-2026-deepdive" class="text-primary underline">삼성 vs 하이닉스 종합 비교</a></li>
  </ul>

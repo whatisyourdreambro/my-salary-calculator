@@ -15,6 +15,7 @@ import JobPage from "@/app/job/[slug]/page";
 import { getJobById, jobsData } from "@/data/jobsData";
 import { CIVIL_DEFAULT_INPUT, computeCivilNetPay } from "@/lib/civilServantNetPay";
 import { getRegionById } from "@/data/regionsData";
+import { regionAverage } from "@/lib/regionAverage";
 
 function schemas(html: string): Array<Record<string, unknown>> {
   return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
@@ -95,12 +96,10 @@ describe("공식 연봉 자료의 통계 종류", () => {
     expect(schemas(html).some((schema) => schema["@type"] === "Occupation")).toBe(false);
   });
 
-  it("충남 FAQ는 더 높은 세종 참고값이 있는 DB에서 충청권 최고라고 단정하지 않는다", () => {
-    const chungnam = getRegionById("chungnam")!;
-    const sejong = getRegionById("sejong")!;
-    expect(chungnam.salary.overall).toBe(3700);
-    expect(sejong.salary.overall).toBe(4300);
+  it("충남 FAQ는 세종이 더 높은 통계에서 충청권 최고라고 단정하지 않고 국세청 평균으로 답한다", () => {
+    const [chungnam, sejong] = ["chungnam", "sejong"].map((id) => getRegionById(id)!);
+    expect(regionAverage(sejong).manwon).toBeGreaterThan(regionAverage(chungnam).manwon);
     expect(chungnam.faqs[0].a).not.toContain("충청권 중 가장 높");
-    expect(chungnam.faqs[0].a).toContain("머니샐러리 DB");
+    expect(chungnam.faqs[0].a).toContain("국세청 2025년 귀속 통계로 4,516만원입니다.");
   });
 });

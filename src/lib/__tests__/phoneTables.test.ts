@@ -48,8 +48,8 @@ describe("표에 다는 클래스", () => {
     expect(fitPhoneTables(`<div class="bg-secondary/30 p-6 border">${eleven}</div>`, 74)).not.toContain("ms-fit-360");
     expect(fitPhoneTables(`<div class="p-6 border">글</div>${eleven}`, 74)).toContain("ms-fit-360"); // 닫힌 상자는 세지 않는다
   });
-  it("광고가 내려가서 그대로 두기로 한 네 표는 실제 글에 있고, 클래스를 달지 않는다", () => {
-    for (const slug of ["salary-negotiation-secret", "monthly-rent-tax-credit", "individual-vs-corporate-tax", "couple-split-bonus-year-2026"]) {
+  it("광고가 내려가서 그대로 두기로 한 세 표는 실제 글에 있고, 클래스를 달지 않는다", () => {
+    for (const slug of ["monthly-rent-tax-credit", "individual-vs-corporate-tax", "couple-split-bonus-year-2026"]) {
       const content = koGuides.find((g) => g.slug === slug)!.content;
       const tables = [...content.matchAll(/<table\b[\s\S]*?<\/table>/g)].map(([t]) => t);
       const untouched = tables.filter((t) => fitPhoneTables(t, 74) === t && !/min-w-|rowspan/.test(t));

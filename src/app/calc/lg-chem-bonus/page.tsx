@@ -32,7 +32,7 @@ import { staticRouteLastModified } from "@/app/sitemap";
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
 const PAGE_PATH = "/calc/lg-chem-bonus";
-const PAGE_TITLE = "LG화학 성과급 계산기 2026";
+const PAGE_TITLE = "LG화학 성과급 계산기 2027";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
   "LG화학 PS + PI 성과급 계산기. 사업부별 시나리오(석유화학 850% / 첨단소재·생명과학 600% / 적자 0%)와 본인 기본급만 입력하면 세전·세후 실수령액을 바로 계산합니다. 2025년 실적분은 전사 미지급으로 보도됐습니다(2026년 2월).";
@@ -123,7 +123,7 @@ export default function LgChemBonusPage() {
               2022 석유화학 850% / 첨단소재·생명과학 600% 사례
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              LG화학 성과급 계산기 2026
+              LG화학 성과급 계산기 2027
             </h1>
             {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">

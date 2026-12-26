@@ -1,25 +1,47 @@
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import SalaryRankCalculator from "@/components/calculators/SalaryRankCalculator";
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
+import JsonLd from "@/components/JsonLd";
+import { SALARY_RANK_FAQ } from "@/components/wage/salaryRankFaq";
+import { staticRouteLastModified } from "@/app/sitemap";
+import { OFFICIAL_WAGE_STATS, salaryTopPercent, topPercentLabel } from "@/data/officialWageStats";
 import { buildPageMetadata } from "@/lib/seo";
-import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
+import { faqLd } from "@/lib/structuredData";
+
+const { year, filersManPeople } = OFFICIAL_WAGE_STATS;
+const people = `${filersManPeople.toLocaleString("ko-KR")}만 명`;
+const label = (annualManwon: number) => topPercentLabel(salaryTopPercent(annualManwon));
 
 export const metadata: Metadata = buildPageMetadata({
- title: "내 연봉 순위 계산기 - 나는 상위 몇%일까?",
- description: `연봉과 나이대를 입력하면 자체 참고표 기준 또래 중 상위 몇 %인지 계산하는 무료 연봉 순위 계산기. 공식 전국 순위가 아니며, 비교할 수 있게 국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속 통계의 상위 10~40%·중위·평균 총급여를 함께 실었습니다. 결과 카드 저장·공유 가능.`,
+ title: `연봉 상위 퍼센트 계산기 ${CURRENT_RATES_YEAR} — 내 연봉 순위·백분위`,
+ description: `연봉 5,000만원은 상위 ${label(5_000)}, 1억원은 상위 ${label(10_000)}입니다. 내 연봉을 넣으면 근로자 ${people} 가운데 상위 몇 %인지, 또래 평균·중위와 얼마나 다른지 바로 나옵니다. 국세청 ${year}년 귀속.`,
  path: "/fun/salary-rank",
- keywords: ["연봉 순위 계산기", "연봉 상위 퍼센트", "연봉 백분위", "연봉 분포"],
+ keywords: ["연봉 상위 퍼센트 계산기", "연봉 순위 계산기", "내 연봉 순위", "연봉 상위 몇 프로", "연봉 백분위", "나이별 연봉 순위"],
 });
+
+const jsonLd = {
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "연봉 상위 퍼센트 계산기",
+ "description": `연봉을 국세청 ${year}년 귀속 근로소득 통계와 견줘 상위 몇 %인지 셈합니다.`,
+ "url": "https://www.moneysalary.com/fun/salary-rank",
+ "dateModified": staticRouteLastModified("/fun/salary-rank"),
+ "applicationCategory": "FinanceApplication",
+ "operatingSystem": "All",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+};
 
 export default function SalaryRankPage() {
  return (
  <main className="w-full min-h-screen bg-canvas pt-28 px-4 pb-20 font-sans">
- <div className="text-center mb-12 max-w-2xl mx-auto">
- <h1 className="text-4xl font-black tracking-tight text-navy mb-4">
- 내 연봉은 <span className="text-primary">상위 몇%</span>일까?
+ <JsonLd data={[jsonLd, faqLd(SALARY_RANK_FAQ)]} />
+ <div className="text-center mb-8 max-w-2xl mx-auto">
+ <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-navy mb-3">
+ 연봉 상위 퍼센트 계산기
  </h1>
- <p className="text-lg text-faint-blue font-medium">
- 자체 연봉 분포표에서 나의 위치를 확인하세요.
+ <p className="text-base sm:text-lg text-faint-blue font-medium">
+ {`연봉 5,000만원은 상위 ${label(5_000)}, 7,000만원은 ${label(7_000)}, 1억원은 ${label(10_000)}입니다(국세청 ${year}년 귀속). 내 연봉을 넣으면 근로자 ${people} 가운데 어디쯤인지 바로 나옵니다.`}
  </p>
  </div>
 
@@ -31,7 +53,7 @@ export default function SalaryRankPage() {
  href="/fun/rank"
  className="inline-flex items-center gap-2 text-sm font-bold text-electric hover:underline"
  >
- 가볍게 보고 싶다면? 연봉 분포 시뮬레이터 (간단 버전) →
+ 상위 10%는 연봉 얼마? 1%부터 100%까지 백분위표 →
  </Link>
  </div>
  </main>

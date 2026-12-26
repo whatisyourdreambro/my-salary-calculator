@@ -1,7 +1,7 @@
 // 도구 계산기 결과가 배경과 같은 색이라 안 보이던 문제·퍼센트 계산기 입력 공유 회귀 가드 (2026-10-05 감사 code26-01·02·03)
 //
 // - code26-01: bg-electric(파랑) 결과 상자 안 결과값이 text-primary(같은 파랑) — D-Day·근무일·더치페이·유류비·단위변환,
-//   /fun/salary-rank 결과 문장 두 칸. 9/10 4eda6889e 가 '.bg-electric * { color:#fff !important }' 를 지운 뒤부터.
+//   /fun/salary-rank 결과 카드. 9/10 4eda6889e 가 '.bg-electric * { color:#fff !important }' 를 지운 뒤부터.
 // - code26-03: 밝은 배경 위 text-[rgba(255,255,255,0.8)] — CAGR 결과·아이콘, BMI 저체중, /tools/math 증감율 0 이하.
 // - code26-02: /tools/math 퍼센트 카드 3장이 val1/val2 한 쌍을 공유해 다른 카드 결과가 틀렸다.
 import { readFileSync } from "node:fs";
@@ -98,15 +98,15 @@ describe("파랑 위 파랑 결과값 제거 (code26-01)", () => {
     expect(css).toMatch(/:where\(\.bg-primary, \.bg-electric\) \{[^}]*--content-foreground: var\(--primary-foreground\);[^}]*--content-link: var\(--primary-foreground\);/);
     expect(css).toMatch(/\.text-electric[^{]*\{ color: hsl\(var\(--content-link,/);
   });
-  it("연봉 티어 카드(bg-electric) 결과 문장의 강조 두 칸", () => {
-    const src = readSrc("src/components/calculators/SalaryRankCalculator.tsx");
-    expect(src).toContain('<span className="text-white font-bold">{calculatedLabel}</span>');
-    expect(src).toContain('<span className="text-white font-bold">{100 - result.percentile}%</span>');
-  });
-  it("연봉 티어 카드·공유 제목의 나이대는 계산 시점 값 (2026-11-15 감사 components-b01-F03)", () => {
+  it("연봉 순위 결과 카드(bg-electric)의 글자는 모두 흰색 계열이다", () => {
     const src = readSrc("src/components/calculators/SalaryRankCalculator.tsx").replace(/\r\n/g, "\n");
-    expect(src).toMatch(/setResult\(rank\);\s*setCalculatedLabel\(AGE_GROUPS\.find\(\(g\) => g\.key === ageGroup\)\?\.label \?\? ""\);/);
-    expect(src).toContain("title={`${calculatedLabel} 자체 참고표 기준 상위 ${result.percentile}%");
-    expect(src).not.toContain("selectedLabel");
+    const card = src.slice(src.indexOf("{/* 결과 카드"), src.indexOf("{/* 결과 인접 광고 */}"));
+    expect(card).toContain("bg-electric p-5 text-white");
+    expect(card).not.toMatch(/text-(?:primary|electric|navy|muted-blue|faint-blue)\b/);
+  });
+  it("공유 제목의 순위는 계산한 연봉의 값이고, 입력이 바뀌면 지난 결과라고 알린다", () => {
+    const src = readSrc("src/components/calculators/SalaryRankCalculator.tsx");
+    expect(src).toContain("title={`내 연봉은 ${headline} · 머니샐러리`}");
+    expect(src).toContain("resultIsCurrent={annual === result.annual && meal === result.meal}");
   });
 });

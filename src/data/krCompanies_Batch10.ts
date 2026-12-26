@@ -159,7 +159,7 @@ export const krCompanies_Batch10: CompanyProfile[] = [
       executive: { base: 200000000, incentive: { target: 25, max: 60, avgAmount: 65000000 } },
     },
     workLife: { weeklyHours: { contract: 40, real: 45 }, vacation: { days: 20, usageRate: 83 }, remoteWork: { policy: "hybrid", daysPerWeek: 3, description: "자율 기반 하이브리드 근무" } },
-    benefits: [{ category: "lifestyle", title: "인테리어 지원금", description: "오늘의집 쇼핑 포인트 지원", value: 1500000 }, { category: "growth", title: "도서/세미나비", description: "성장 지원금 제공", value: 1500000 }, { category: "financial", title: "스톡옵션", description: "전 직원 스톡옵션", value: 0 }],
+    benefits: [{ category: "lifestyle", title: "인테리어 지원금", description: "오늘의집 쇼핑 포인트 지원", value: 1500000 }, { category: "growth", title: "도서/세미나비", description: "성장 지원금 제공", value: 1500000 }, { category: "financial", title: "스톡옵션", description: "고기여자 대상", value: 0 }], // 스톡옵션은 채용 공고의 보상 항목 그대로(companyPay/below04.ts, 2026-12-27)
     culture: { score: 7.9, keywords: ["커머스", "프로덕트", "성장"], pros: ["라이프스타일 1위 플랫폼 경험", "프로덕트 중심의 일하는 문화", "빠른 성장과 커리어 기회"], cons: ["커머스 수익화에 대한 압박", "빠른 업무 속도"] },
     lastUpdated: "2026-05-15",
   },

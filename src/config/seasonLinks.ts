@@ -297,7 +297,7 @@ export const SEASON_REST: SeasonLink[] = [
   // S3-5 (2026-09-12) 헤더에서 내려온 항목 — 다른 진입로가 없어 푸터 신설 (order 19+)
   { href: "/year-end-tax-settlement-2026", footer: { name: "연말정산·성과급 절세 2026", order: 20 } },
   { href: "/year-end-tax-checklist", footer: { name: "연말정산 체크리스트", order: 21 } },
-  { href: "/new-employee-2026", footer: { name: "신입 연봉 협상 2026", order: 22 } },
+  { href: "/new-employee-2026", footer: { name: "신입 초봉 평균", order: 22 } },
   { href: "/health-insurance-dependent", footer: { name: "건보 피부양자 판정기", order: 23 } },
   { href: "/donation-tax-credit-2026", footer: { name: "기부금 세액공제 계산기", order: 24 } },
   { href: "/calc/dual-income-year-end", footer: { name: "맞벌이 연말정산 몰아주기", order: 25 } },

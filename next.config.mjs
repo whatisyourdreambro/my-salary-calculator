@@ -521,7 +521,7 @@ const nextConfig = {
       },
       {
         source: "/guides/2025-promising-jobs-top-10",
-        destination: "/guides/industry-best-jobs-2026",
+        destination: "/job",
         permanent: true,
       },
       {
@@ -561,7 +561,7 @@ const nextConfig = {
       },
       {
         source: "/guides/career-change-can-non-majors-become-it-developers",
-        destination: "/guides/career-change-mid-level",
+        destination: "/job/software-engineer",
         permanent: true,
       },
       {
@@ -1219,7 +1219,7 @@ const nextConfig = {
       },
       {
         source: "/guides/salary-negotiation-strategy",
-        destination: "/guides/salary-negotiation-secret",
+        destination: "/guides/salary-negotiation-script-2026",
         permanent: true,
       },
       {

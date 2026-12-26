@@ -9,7 +9,7 @@ import {
  calculatePathToGoal,
  SalaryEvent,
 } from "@/lib/futureCalculator";
-import { salaryData } from "@/lib/salaryData";
+import { salaryStatIn } from "@/lib/salaryData";
 import CurrencyInput from "./CurrencyInput";
 import {
  LineChart,
@@ -28,8 +28,7 @@ import NumberInput from "@/components/NumberInput";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 
-// 직군·경력별 자료는 없어 자체 참고 분포 하나만 비교선으로 쓴다.
-const referenceStats = salaryData["all-all-all-all"];
+// 직군·경력별 자료는 없어 국세청 전체 근로자 통계 하나만 비교선으로 쓴다. 통계의 해부터 입력한 상승률로 똑같이 올린 값이라 이름에 밝힌다.
 
 type CalculatorMode = "predict" | "goal";
 
@@ -48,7 +47,7 @@ export default function FutureSalaryCalculator() {
  const futureSalaries = useMemo(() => {
  if (mode === "predict") {
  const salary = Number(currentSalary.replace(/,/g, ""));
- return calculateFutureSalary(salary, years, baseRate, events, referenceStats);
+ return calculateFutureSalary(salary, years, baseRate, events, salaryStatIn(new Date().getFullYear(), baseRate));
  }
  return [];
  }, [mode, currentSalary, years, baseRate, events]);
@@ -249,8 +248,8 @@ export default function FutureSalaryCalculator() {
  <Tooltip formatter={(value: number, name: string) => [`${formatNumber(value)} 원`, name]} />
  <Legend />
  <Line type="monotone" dataKey="salary" name="나의 예상 연봉" stroke="hsl(var(--primary))" strokeWidth={3} dot={{ r: 4 }} activeDot={{ r: 8 }} />
- <Line type="monotone" dataKey="marketAverage" name="참고 분포 평균" stroke="hsl(var(--accent-foreground))" strokeWidth={2} strokeDasharray="5 5" dot={false} />
- <Line type="monotone" dataKey="marketTop10" name="참고 분포 상위 10%" stroke="hsl(var(--primary))" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="5 5" dot={false} />
+ <Line type="monotone" dataKey="marketAverage" name="국세청 평균(같은 상승률)" stroke="hsl(var(--accent-foreground))" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+ <Line type="monotone" dataKey="marketTop10" name="국세청 상위 10%(같은 상승률)" stroke="hsl(var(--primary))" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="5 5" dot={false} />
  </LineChart>
  </ResponsiveContainer>
  <div className="max-h-[25vh] overflow-y-auto mt-6">

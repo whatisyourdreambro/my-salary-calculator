@@ -4,7 +4,7 @@
 // 다음에 쪽을 고치면 이 목록을 늘리지 말고 그날의 목록이나 ROUTE_OVERRIDES 를 쓴다. 서버 전용(클라이언트에서 가져오지 않는다).
 const REVISED: ReadonlySet<string> = new Set(`
   /calc/bonus-calculators /calc/civil-servant-net-pay /calc/dependent-check /calc/hd-hyundai-bonus /calc/holiday-bonus /calc/january-bonus
-  /calc/samsung-bonus /calc/sk-hynix-bonus /calc/smb-income-tax-break /civil-servant-pay-2026 /civil-servant-pay-2027 /firefighter-pay-2027 /global
+  /calc/samsung-bonus /calc/sk-hynix-bonus /calc/smb-income-tax-break /civil-servant-pay-2026 /civil-servant-pay-2027 /firefighter-pay-2027
   /industry/large-conglomerate /industry/semiconductor /insights/bonus-payout-history-2026 /military-pay-2026 /new-employee-salary-2026 /police-pay-2027
   /public-institutions /salary-db/ranking /teacher-pay-2027 /year-end-tax-2027
 `.trim().split(/\s+/));

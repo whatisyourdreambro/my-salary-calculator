@@ -255,7 +255,7 @@ describe("업종 순위 28쪽 — 표와 광고", () => {
     const heads = [...table.matchAll(/<th\b[^>]*class="([^"]*)"[^>]*>([^<]*)<\/th>/g)].map((m) => [m[2], /(^| )hidden( |$)/.test(m[1]) && m[1].includes("sm:table-cell")]);
     expect(heads).toEqual([["순위", false], ["회사", false], ["평균연봉", false], ["신입(어림)", false], ["직원 수", true], ["평균 근속", true]]);
     // 공시에 전체 근속이 없어도 남녀 근속이 있으면 채운다(상장사 쪽과 같은 값)
-    expect(rowsOf(table).find((cells) => cells[1] === "키움증권")![5]).toMatch(/^\d+(\.\d)?년$/);
+    expect(rowsOf(table).find((cells) => cells[1] === "SK증권")![5]).toMatch(/^\d+(\.\d)?년$/);
   });
 
   it("다른 업종 링크도 같은 말이고, 대기업 순위로 이어진다", async () => {

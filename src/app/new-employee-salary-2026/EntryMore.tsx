@@ -42,7 +42,8 @@ export default function EntryMore({ estimated }: { estimated: readonly Estimated
           </p>
           <p>
             성과급까지 보려면 <Link href="/insights/bonus-payout-history-2026" className={LINK}>회사별 성과급 지급일·지급률</Link>을, 공공기관은{" "}
-            <Link href="/public-institutions" className={LINK}>공공기관 신입 초봉 순위</Link>를 보세요.
+            <Link href="/public-institutions" className={LINK}>공공기관 신입 초봉 순위</Link>를 보세요. 회사 이름이 아니라 학력과 회사 크기로 평균을 보려면{" "}
+            <Link href="/new-employee-2026" className={LINK}>중소기업·중견기업·대기업 초봉</Link>에 있습니다.
           </p>
         </div>
       </section>

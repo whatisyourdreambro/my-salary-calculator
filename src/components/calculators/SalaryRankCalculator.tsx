@@ -1,284 +1,158 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Share2, RefreshCw, Crown, CreditCard, Sparkles, CheckCircle2 } from "lucide-react";
-import { calculateSalaryRank, AGE_GROUPS } from "@/data/salaryRankData";
+// /fun/salary-rank — 연봉을 국세청 통계와 견줘 '상위 몇 %' 를 바로 보여 준다.
+// 2026-12-26: 출처 없는 자체 참고표(나이대별 여섯 칸)와 2초 기다리는 화면을 없앴다. 숫자는 src/data/officialWageStats.ts 한 곳에서 온다.
+// 결과 인접 광고는 종전처럼 단추를 누른 뒤에만, 결과 카드 바로 아래에 나온다. 그 위의 높이는 종전보다 커지면 안 된다.
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { RefreshCw, Share2 } from "lucide-react";
+import Link from "@/components/AppLink";
 import ResultSharePanel from "@/components/ResultSharePanel";
-import { normalizeShareImageText } from "@/lib/shareImage";
 import { InArticleAd } from "@/components/AdPlacement";
 import NumberInput from "@/components/NumberInput";
+import { PEER_AGES } from "@/data/officialWageCurve.generated";
+import { NON_TAXABLE_MEAL_MANWON, OFFICIAL_WAGE_STATS, grossTopPercent, salaryTopPercent, topPercentLabel } from "@/data/officialWageStats";
+import { focusCalculationResult } from "@/lib/calculationResultFocus";
+import { formatManwonKorean } from "@/lib/manwonFormat";
+import { peerPositionText, peopleAboveText, salaryPageAmount, typedManwon, versus } from "@/lib/salaryRankText";
+
+const { year, meanManwon, medianManwon } = OFFICIAL_WAGE_STATS;
+const QUICK_AMOUNTS = [3_000, 4_000, 5_000, 6_000, 8_000, 10_000];
+const TABLE_AMOUNTS = [3_000, 4_000, 5_000, 6_000, 7_000, 8_000, 10_000, 15_000];
+/** 결과가 나온 뒤에는 내 연봉의 둘레를 보여 준다 */
+const around = (annual: number) => {
+  const step = annual >= 10_000 ? 1_000 : 500;
+  return [-2, -1, 0, 1, 2].map((n) => annual + n * step).filter((amount) => amount > 0);
+};
 
 export default function SalaryRankCalculator() {
   const [salary, setSalary] = useState("");
-  const [ageGroup, setAgeGroup] = useState("30s_early");
-  const [result, setResult] = useState<ReturnType<typeof calculateSalaryRank> | null>(null);
-  const [isCalculating, setIsCalculating] = useState(false);
-  const [calculatedInputKey, setCalculatedInputKey] = useState<string | null>(null);
-  // 결과 카드·저장 이미지의 나이대는 계산한 그 나이대 — 계산 뒤 다른 나이대를 눌러도 옛 백분위에 새 나이대가 붙지 않게
-  const [calculatedLabel, setCalculatedLabel] = useState("");
+  const [meal, setMeal] = useState(true);
+  const [age, setAge] = useState<number | null>(null);
+  const [result, setResult] = useState<{ annual: number; meal: boolean } | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  const timerRef = useRef<number | undefined>(undefined);
-  const salaryVal = Number(salary.replace(/[^0-9]/g, ""));
+  const annual = typedManwon(salary);
 
-  // 분석 중에 다른 화면으로 가면 남은 타이머를 지운다
-  useEffect(() => () => window.clearTimeout(timerRef.current), []);
+  // 계산한 뒤에만 결과로 초점을 옮긴다(처음 열 때는 움직이지 않는다)
+  useEffect(() => { if (result) focusCalculationResult(cardRef.current); }, [result]);
 
-  const handleCalculate = () => {
-    if (!salaryVal) return;
-
-    setIsCalculating(true);
-    timerRef.current = window.setTimeout(() => {
-      const rank = calculateSalaryRank(ageGroup, salaryVal);
-      setResult(rank);
-      setCalculatedLabel(AGE_GROUPS.find((g) => g.key === ageGroup)?.label ?? "");
-      setCalculatedInputKey(JSON.stringify([salary, ageGroup]));
-      setIsCalculating(false);
-    }, 2000);
+  const calculate = (event: FormEvent) => {
+    event.preventDefault();
+    if (annual > 0) setResult({ annual, meal });
   };
 
-  // 결과 카드를 캔버스로 캡처 — 다운로드/SNS 이미지 공유에서 공용 사용
+  const gross = result ? Math.max(0, result.annual - (result.meal ? NON_TAXABLE_MEAL_MANWON : 0)) : 0;
+  const top = grossTopPercent(gross);
+  const headline = `상위 ${topPercentLabel(top)}`;
+  const peer = age === null ? null : PEER_AGES[age];
+  const monthly = Math.round(gross / 12);
+  const pageAmount = result && salaryPageAmount(result.annual);
+  const rows: [label: string, value: string, note: string][] = result ? [
+    [`전체 평균 ${formatManwonKorean(meanManwon)}`, versus(gross, meanManwon), "국세청 연간 총급여"],
+    ...(peer ? ([
+      [`${peer[2]} 평균 ${formatManwonKorean(peer[3])}`, versus(gross, peer[3]), "국세청 연간 총급여"],
+      [`${peer[1]} 중위 월 ${formatManwonKorean(peer[5])}`, versus(monthly, peer[5]), "국가데이터처 2024년 12월"],
+      [`${peer[1]} 안에서 내 위치`, peerPositionText(peer[6], gross / 12), `${result.meal ? "식대를 뺀 " : ""}내 월급 ${formatManwonKorean(monthly)}으로 셈`],
+    ] satisfies [string, string, string][]) : ([
+      [`한가운데(중위) 약 ${formatManwonKorean(medianManwon)}`, versus(gross, medianManwon), "상위 50% 자리, 셈한 값"],
+    ] satisfies [string, string, string][])),
+  ] : [];
+
   const captureCard = async (): Promise<HTMLCanvasElement | null> => {
     if (!cardRef.current) return null;
     const { default: html2canvas } = await import("@/lib/captureElement");
-    return html2canvas(cardRef.current, {
-      backgroundColor: "#000000",
-      scale: 2,
-      onclone: (_document, element) => normalizeShareImageText(element, "#FFFFFF"),
-    });
+    return html2canvas(cardRef.current, { backgroundColor: null, scale: 2 });
   };
 
-  const handleShare = async () => {
+  const handleSave = async () => {
     try {
       const canvas = await captureCard();
       if (!canvas) return;
       const link = document.createElement("a");
-      link.download = "Moneysalary_Tier_Card.png";
+      link.download = "moneysalary-salary-rank.png";
       link.href = canvas.toDataURL("image/png");
       link.click();
-    } catch (e) {
-      console.error("Share failed", e);
+    } catch (error) {
+      console.error("Saving the rank card failed", error);
     }
   };
 
-  // 인스타그램 등 이미지 공유용 — ShareButtons.getShareImage 콜백
   const getShareImage = async (): Promise<Blob | null> => {
-    try {
-      const canvas = await captureCard();
-      if (!canvas) return null;
-      return await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob((blob) => resolve(blob), "image/png")
-      );
-    } catch {
-      return null;
-    }
+    const canvas = await captureCard().catch(() => null);
+    return canvas ? new Promise((resolve) => canvas.toBlob(resolve, "image/png")) : null;
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto">
-      {/* Header */}
-      <div className="text-center mb-12">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-primary/20 border border-primary/30 mb-6 shadow-[0_0_30px_rgba(234,179,8,0.2)]">
-          <Crown className="w-8 h-8 text-primary" />
-        </div>
-        <h2 className="text-4xl md:text-5xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary/50 to-primary/80 mb-4 tracking-tight">
-          나의 연봉 참고 티어
-        </h2>
-        <p className="text-muted-blue text-lg max-w-2xl mx-auto font-light">
-          입력 연봉을 선택한 나이대의 자체 참고표와 비교합니다. 공식 전국 순위나 소득 인증은 아닙니다.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-        {/* Input Section */}
-        <div className="bg-canvas rounded-[2.5rem] p-8 sm:p-10 border border-canvas shadow-2xl relative overflow-hidden">
-          <h3 className="text-xl font-bold text-navy mb-8 flex items-center gap-3 relative z-10">
-            <CreditCard className="w-6 h-6 text-primary" />
-            <span className="font-sans tracking-wide">정보 입력</span>
-          </h3>
-
-          <div className="space-y-8 relative z-10">
-            {/* Age Group */}
-            <div>
-              <div id="salary-rank-age-label" className="block text-xs font-bold text-faint-blue uppercase tracking-widest mb-3">
-                나이대
-              </div>
-              <div role="group" aria-labelledby="salary-rank-age-label" className="grid grid-cols-2 gap-2">
-                {AGE_GROUPS.map((ag) => (
-                  <button
-                    key={ag.key}
-                    type="button"
-                    onClick={() => setAgeGroup(ag.key)}
-                    aria-pressed={ageGroup === ag.key}
-                    className={`py-3 rounded-xl font-bold text-sm transition-all duration-200 ${
-                      ageGroup === ag.key
-                        ? "bg-primary text-white shadow-md scale-[1.03]"
-                        : "bg-white text-faint-blue border border-canvas hover:border-primary/40 hover:text-navy"
-                    } ${ag.key === "50s" ? "col-span-2" : ""}`}
-                  >
-                    {ag.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Salary Input */}
-            <div>
-              <label htmlFor="salary-rank-annual" className="block text-xs font-bold text-faint-blue uppercase tracking-widest mb-3">
-                연간 연봉 (원)
-              </label>
-              <div className="relative">
-                <NumberInput
-                  id="salary-rank-annual"
-                  type="text"
-                  value={salary}
-                  onChange={(e) => {
-                    const val = e.target.value.replace(/[^0-9]/g, "");
-                    setSalary(val ? Number(val).toLocaleString("ko-KR") : "");
-                  }}
-                  className="w-full p-6 text-3xl font-black bg-white border border-canvas rounded-2xl focus:border-primary/50 outline-none text-navy placeholder-zinc-800 transition-all text-right tracking-tight"
-                  placeholder="0"
-                />
-                <span className="absolute left-6 top-1/2 -translate-y-1/2 text-muted-blue font-sans text-xl">
-                  ₩
-                </span>
-              </div>
-            </div>
-
-            {/* CTA Button */}
-            <button
-              type="button"
-              onClick={handleCalculate}
-              disabled={isCalculating || !salaryVal}
-              className="w-full py-6 bg-gradient-to-r from-primary to-primary/80 text-primary-foreground font-black text-xl rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_0_40px_rgba(234,179,8,0.3)] disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none flex items-center justify-center gap-3 group"
-            >
-              {isCalculating ? (
-                <>
-                  <div className="w-5 h-5 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                  분석 중...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="w-5 h-5 group-hover:animate-pulse" />
-                  등급 분석
-                </>
-              )}
-            </button>
+    <div className="mx-auto w-full max-w-5xl">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+        <form onSubmit={calculate} className="rounded-3xl border border-canvas-200 bg-white p-5 sm:p-7">
+          <label htmlFor="salary-rank-annual" className="block text-sm font-bold text-navy">세전 연봉</label>
+          <div className="relative mt-2">
+            <NumberInput
+              id="salary-rank-annual"
+              inputMode="numeric"
+              value={salary}
+              onValueChange={setSalary}
+              maxLength={13}
+              placeholder="예: 5,000"
+              className="w-full rounded-2xl border bg-white py-4 pl-4 pr-16 text-right text-3xl font-black tracking-tight text-navy"
+            />
+            <span aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-base font-bold text-muted-blue">만원</span>
           </div>
-        </div>
-
-        {/* Result Section */}
-        <div className="relative min-h-[600px]">
-          <AnimatePresence mode="wait">
-            {!result && !isCalculating && (
-              <motion.div
-                key="empty"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="absolute inset-0 flex flex-col items-center justify-center text-muted-blue bg-canvas rounded-[2.5rem] border border-canvas border-dashed"
+          {/* 1억원부터, 또는 원 단위로 적었을 때 읽기 쉬운 금액을 보여 준다 */}
+          {(annual >= 10_000 || annual !== Number(salary)) && <p role="status" className="mt-1 text-right text-sm font-bold text-electric">{formatManwonKorean(annual)}</p>}
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+            {QUICK_AMOUNTS.map((amount) => (
+              <button key={amount} type="button" onClick={() => setSalary(String(amount))} className="min-h-11 rounded-xl border border-canvas-200 bg-canvas text-sm font-bold text-navy hover:border-electric">
+                {amount >= 10_000 ? "1억" : amount.toLocaleString("ko-KR")}
+              </button>
+            ))}
+          </div>
+          <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-2 text-sm text-muted-blue">
+            <input type="checkbox" checked={meal} onChange={(event) => setMeal(event.target.checked)} className="h-5 w-5" />
+            비과세 식대(월 20만원)가 들어 있어요
+          </label>
+          <div id="salary-rank-age-label" className="mt-3 text-sm font-bold text-navy">나이대 <span className="font-medium text-muted-blue">(고르면 또래와도 견줍니다)</span></div>
+          <div role="group" aria-labelledby="salary-rank-age-label" className="mt-2 grid grid-cols-4 gap-1.5">
+            {PEER_AGES.map(([label], index) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={age === index}
+                onClick={() => setAge(age === index ? null : index)}
+                className={`min-h-11 rounded-xl border text-xs font-bold min-[360px]:text-[13px] ${index >= 8 ? "col-span-2" : ""} ${age === index ? "border-electric bg-electric text-white" : "border-canvas-200 bg-white text-muted-blue hover:border-electric"}`}
               >
-                <Crown className="w-24 h-24 mb-6 opacity-10" />
-                <p className="font-sans text-xl opacity-50">연봉을 입력해 주세요...</p>
-              </motion.div>
-            )}
+                {label}
+              </button>
+            ))}
+          </div>
+          <button type="submit" disabled={annual <= 0} className="mt-5 w-full rounded-2xl bg-electric py-4 text-lg font-black text-white disabled:opacity-50">
+            상위 몇 %인지 보기
+          </button>
+        </form>
 
-            {isCalculating && (
-              <motion.div
-                key="loading"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="absolute inset-0 flex flex-col items-center justify-center bg-canvas rounded-[2.5rem] border border-canvas z-20"
-              >
-                <div className="relative">
-                  <div className="w-24 h-24 border-4 border-canvas rounded-full" />
-                  <div className="absolute inset-0 w-24 h-24 border-4 border-primary border-t-transparent rounded-full animate-spin shadow-[0_0_30px_rgba(234,179,8,0.4)]" />
-                </div>
-                <p role="status" className="text-primary font-bold mt-8 animate-pulse tracking-widest text-sm">
-                  데이터 분석 중...
-                </p>
-              </motion.div>
-            )}
-
-            {result && !isCalculating && (
-              <motion.div
-                key="result"
-                // 이 칸은 아래 결과 인접 광고를 감싼다 — 광고가 투명하거나 돌아간 칸 안에서 열리지 않게 등장 효과를 두지 않는다
-                initial={false}
-                className="w-full h-full relative"
-              >
-                {/* 결과 카드 */}
-                <div
-                  ref={cardRef} data-share-color-scope
-                  className="w-full bg-electric rounded-[2.5rem] border border-canvas shadow-2xl overflow-hidden relative p-8 sm:p-10 flex flex-col"
-                >
-                  <div className={`absolute top-0 right-0 w-96 h-96 bg-gradient-to-br ${result.color} opacity-20 blur-[100px] pointer-events-none`} />
-
-                  {/* 카드 헤더 */}
-                  <div className="flex justify-between items-start mb-12 relative z-10">
-                    <div>
-                      <p className="text-faint-blue text-xs font-bold tracking-[0.2em] mb-2">연봉 참고 티어</p>
-                      <h3 className={`text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r ${result.color} tracking-tight`}>
-                        {result.name}
-                      </h3>
-                    </div>
-                    <div className="w-16 h-10 bg-secondary/50 rounded-lg border border-white/10 flex items-center justify-center">
-                      <div className="w-10 h-6 bg-gradient-to-br from-primary to-primary/80 rounded opacity-80" />
-                    </div>
+        {/* 광고를 감싼 칸 — 투명도·이동 효과를 두지 않는다 */}
+        <div className={result ? "lg:col-start-2 lg:row-span-2 lg:row-start-1" : "hidden"}>
+          <section aria-label="계산 결과">
+            {result && (
+              <>
+                {/* 결과 카드 — 저장·공유 이미지로도 쓴다 */}
+                <div ref={cardRef} tabIndex={-1} data-share-color-scope className="scroll-mt-24 rounded-3xl bg-electric p-5 text-white sm:p-7">
+                  <p className="text-xs font-bold text-white/80">국세청 {year}년 귀속 근로소득 통계</p>
+                  <p className="mt-3 text-base font-bold">{`연봉 ${formatManwonKorean(result.annual)}은`}</p>
+                  <p className="text-5xl font-black leading-tight tracking-tight sm:text-6xl">{headline}</p>
+                  <div aria-hidden="true" className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/25">
+                    <div className="h-full rounded-full bg-white" style={{ width: `${Math.max(1, 100 - top)}%` }} />
                   </div>
-
-                  {/* 핵심 수치 */}
-                  <div className="mb-12 relative z-10">
-                    <div className="flex items-baseline gap-4">
-                      <span className="text-7xl font-black text-navy tracking-tighter">
-                        {result.percentile}%
-                      </span>
-                      <span className="text-muted-blue font-medium text-lg">참고표 상위</span>
-                    </div>
-                    <div className="w-full h-3 bg-white rounded-full mt-6 overflow-hidden border border-canvas">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${100 - result.percentile}%` }}
-                        transition={{ duration: 1.5, delay: 0.5, ease: "circOut" }}
-                        className={`h-full bg-gradient-to-r ${result.color} shadow-[0_0_20px_rgba(255,255,255,0.5)]`}
-                      />
-                    </div>
-                  </div>
-
-                  {/* 세부 정보 */}
-                  <div className="grid grid-cols-2 gap-8 mb-auto relative z-10">
-                    <div>
-                      <p className="text-muted-blue text-xs font-bold uppercase mb-2">자체 참고표 비교</p>
-                      <p className="text-navy font-medium leading-relaxed">
-                        <span className="text-white font-bold">{calculatedLabel}</span>{" "}
-                        참고표에서{" "}
-                        <span className="text-white font-bold">{100 - result.percentile}%</span>
-                        구간보다 높게 분류됩니다.
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-muted-blue text-xs font-bold uppercase mb-2">산출 기준</p>
-                      <div className="flex items-center gap-2 text-navy font-bold">
-                        <CheckCircle2 className="w-5 h-5" />
-                        사용자 입력
+                  <p className="mt-3 text-sm font-medium leading-6">{`${peopleAboveText(top)} 총급여 ${formatManwonKorean(gross)}${result.meal ? `(식대 ${NON_TAXABLE_MEAL_MANWON}만원을 뺀 금액)` : ""}으로 견줬습니다.`}</p>
+                  <dl className="mt-4 border-t border-white/25 text-sm">
+                    {rows.map(([label, value, note]) => (
+                      <div key={label} className="flex items-baseline justify-between gap-3 border-b border-white/15 py-2">
+                        <dt className="font-medium">{label}<span className="block text-[11px] text-white/80">{note}</span></dt>
+                        <dd className="shrink-0 font-black">{value}</dd>
                       </div>
-                    </div>
-                  </div>
-
-                  <p className="relative z-10 mt-5 text-xs leading-relaxed text-white/80">상위 비율은 자체 참고표 기준입니다. 공식 전국 순위·소득 인증이 아니며 공식 통계 기준연도·원자료는 확인되지 않았습니다.</p>
-
-                  {/* 카드 푸터 */}
-                  <div className="mt-12 pt-8 border-t border-white/10 flex justify-between items-end relative z-10">
-                    <div>
-                      <p className="text-muted-blue text-[10px] font-sans mb-1">소유자</p>
-                      <p className="text-muted-blue font-sans tracking-widest">익명 VIP</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-muted-blue text-[10px] font-sans mb-1">공식 통계연도</p>
-                      <p className="text-muted-blue font-sans">미확인</p>
-                    </div>
-                  </div>
+                    ))}
+                  </dl>
+                  <p className="mt-3 text-[11px] text-white/80">머니샐러리 moneysalary.com</p>
                 </div>
 
                 {/* 결과 인접 광고 */}
@@ -287,42 +161,60 @@ export default function SalaryRankCalculator() {
                 </div>
 
                 {/* 액션 버튼 — mt-8: 위 결과 인접 광고의 바깥 여백(24px)과 병합돼 광고 아래 32px(2026-10-05 운영자 승인 #5, 광고 아래만) */}
-                <div className="mt-8 flex gap-4">
+                <div className="mt-8 flex gap-3">
                   <button
+                    type="button"
                     onClick={() => setResult(null)}
-                    className="flex-1 py-4 bg-white text-muted-blue font-bold rounded-2xl hover:bg-canvas-dark hover:text-navy transition-all flex items-center justify-center gap-2 border border-canvas"
+                    className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl border border-canvas-200 bg-white font-bold text-muted-blue hover:border-electric"
                   >
-                    <RefreshCw className="w-4 h-4" /> 초기화
+                    <RefreshCw className="h-4 w-4" aria-hidden="true" /> 다시 하기
                   </button>
                   <button
-                    onClick={handleShare}
-                    className="flex-1 py-4 bg-primary text-primary-foreground font-bold rounded-2xl hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-lg"
+                    type="button"
+                    onClick={handleSave}
+                    className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-electric font-bold text-white hover:opacity-90"
                   >
-                    <Share2 className="w-4 h-4" /> 카드 저장
+                    <Share2 className="h-4 w-4" aria-hidden="true" /> 카드 저장
                   </button>
                 </div>
-
-                {/* SNS 공유 — 결과 카드 이미지를 카카오·인스타·X로 바이럴 */}
-                <div className="mt-5 flex flex-col items-center gap-3">
-                  <p className="text-muted-blue text-xs font-bold">
-                    연봉 참고 티어 공유하기
-                  </p>
-                  <ResultSharePanel resultKey={JSON.stringify([salary, ageGroup, result])} resultIsCurrent={calculatedInputKey === JSON.stringify([salary, ageGroup])}
-                    title={`${calculatedLabel} 자체 참고표 기준 상위 ${result.percentile}% · 머니샐러리 참고 티어`}
-                    description="사용자 입력을 자체 참고표와 비교한 결과입니다. 공식 전국 순위·소득 인증이 아니며, 공식 통계 기준연도와 원자료는 확인되지 않았습니다."
-                    getShareImage={getShareImage}
-                  />
-                </div>
-              </motion.div>
+                {pageAmount && (
+                  <Link
+                    href={`/salary/${pageAmount * 10_000}`}
+                    className="mt-3 flex min-h-12 items-center justify-center rounded-2xl border border-canvas-200 bg-white px-3 text-center text-sm font-bold text-electric hover:border-electric"
+                  >
+                    {`연봉 ${formatManwonKorean(pageAmount)} 세후 월급 보기 →`}
+                  </Link>
+                )}
+                <ResultSharePanel
+                  className="mt-3"
+                  resultKey={JSON.stringify([salary, meal, age, result])}
+                  resultIsCurrent={annual === result.annual && meal === result.meal}
+                  title={`내 연봉은 ${headline} · 머니샐러리`}
+                  description={`국세청 ${year}년 귀속 근로소득 통계와 견준 위치입니다.`}
+                  getShareImage={getShareImage}
+                />
+              </>
             )}
-          </AnimatePresence>
+          </section>
         </div>
-      </div>
 
-      {/* 면책 고지 */}
-      <p className="text-center text-muted-blue text-xs mt-16 font-sans">
-        * 자체 참고표에 따른 분류이며 공식 전국 순위가 아닙니다. 참고용으로만 활용하세요.
-      </p>
+        <section aria-labelledby="salary-rank-quick-title" className={`rounded-3xl border border-canvas-200 bg-white p-5 sm:p-7 ${result ? "lg:col-start-1 lg:row-start-2" : ""}`}>
+          <h2 id="salary-rank-quick-title" className="text-lg font-black text-navy">{result ? "조금 오르거나 내리면" : "연봉별로 상위 몇 %일까"}</h2>
+          <table className="mt-3 w-full text-sm">
+            <caption className="sr-only">{`연봉별 상위 비율(국세청 ${year}년 귀속, 비과세 식대 월 20만원 포함)`}</caption>
+            <thead><tr><th scope="col" className="px-3 py-2">세전 연봉</th><th scope="col" className="px-3 py-2 text-right">상위</th></tr></thead>
+            <tbody>
+              {(result ? around(result.annual) : TABLE_AMOUNTS).map((amount) => (
+                <tr key={amount} className={amount === result?.annual ? "bg-electric-5" : undefined}>
+                  <th scope="row" className="bg-transparent px-3 py-2 font-medium text-navy">{formatManwonKorean(amount)}</th>
+                  <td className="px-3 py-2 text-right font-black text-electric">{topPercentLabel(result && !result.meal ? grossTopPercent(amount) : salaryTopPercent(amount))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 text-xs leading-5 text-muted-blue">{`국세청 ${year}년 귀속 통계로 셈했습니다. ${result && !result.meal ? "식대 없이 모두 과세되는 연봉으로 봤습니다." : "연봉에 비과세 식대 월 20만원이 들어 있다고 봤습니다."}`}</p>
+        </section>
+      </div>
     </div>
   );
 }

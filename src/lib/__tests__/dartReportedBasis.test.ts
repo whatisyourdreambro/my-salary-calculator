@@ -16,7 +16,7 @@ import { allCompanies } from "@/data/companies";
 import { dartDisclosed, DART_DATA_DATE } from "@/data/dart/dartDisclosed";
 import { dartInjection, DART_INJECTION_DATE } from "@/data/dart/dartInjection";
 import { corpCodeMap } from "@/data/dart/corpCodeMap";
-import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { companyRepository, WEIGHTED_AVERAGE_IDS } from "@/lib/salary-data/CompanyRepository";
 import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import {
   dartTop100,
@@ -46,6 +46,8 @@ const rawById = new Map(allCompanies.map((c) => [c.id, c]));
 const byCorp = new Map(dartDisclosed.map((d) => [d.corpCode, d]));
 const nameKey = (s: string) => s.replace(/&amp;/g, "&");
 
+const filingTotals: Record<string, { rceptNo: string; manwon: number }> = JSON.parse(readFileSync(resolve("scripts/dart-filing-totals.json"), "utf8"));
+
 describe("ETL 산출 — 공시 1인평균 기준값·괴리율 (A19)", () => {
   it("reportedAvgManwonRaw 는 V3 범위 안에서만, divergencePct 는 수치로 실린다", () => {
     const withReported = dartDisclosed.filter((d) => d.reportedAvgManwonRaw != null);
@@ -66,7 +68,10 @@ describe("ETL 산출 — 공시 1인평균 기준값·괴리율 (A19)", () => {
       const d = byCorp.get(corpCodeMap[id]?.corpCode ?? "");
       expect(d, id).toBeDefined();
       if (inj.b !== "c") {
-        expect(inj.a).toBe(Math.round(d!.reportedAvgManwonRaw! / 100) * 100);
+        // 보고서 합계 줄을 쓰는 회사는 만원으로 반올림하기 전 값에서 한 번만 반올림한다(넥슨게임즈 9,049.6 → 9,000)
+        const total = filingTotals[d!.corpCode];
+        const exact = total?.rceptNo === d!.rceptNo && Math.round(total.manwon) === d!.reportedAvgManwonRaw ? total.manwon : d!.reportedAvgManwonRaw!;
+        expect(inj.a, id).toBe(Math.round(exact / 100) * 100);
       } else {
         expect(d!.reportedAvgManwonRaw).toBeUndefined();
         expect(inj.a).toBe(d!.avgSalaryManwon);
@@ -100,7 +105,7 @@ describe("회사 카드 — 산정 기준 라벨 (A19)", () => {
       expect(c.disclosed!.basis).toBe(inj.b === "c" ? "computed" : "reported");
       expect(c.disclosed!.avgSalaryManwon).toBe(inj.a);
       expect(c.disclosed!.note).toContain(
-        inj.b === "c" ? "연간급여총액÷인원" : "1인평균급여액을 인원 가중 평균"
+        inj.b === "c" ? "연간급여총액÷인원" : WEIGHTED_AVERAGE_IDS.has(c.id) ? "1인평균급여액을 인원 가중 평균" : "1인평균급여액을 회사 측이 계산"
       );
     }
     for (const c of companyRepository.getAll()) {

@@ -34,6 +34,11 @@ export interface Guide {
   * guides/[slug] generateMetadata 에서만 읽는다 (META-07, 2026-09-25).
   */
  metaDescription?: string;
+ /**
+  * 검색 결과 제목(<title>·OG) 전용. 없으면 title 을 쓴다. 화면 제목(h1)·카드·RSS·사이트맵은 title 그대로다.
+  * 카드 제목에 넣으면 /guides 태그 목록(?q=실업급여·퇴사)에 카드가 늘거나 카드가 한 줄 높아져 아래 광고가 내려갈 때 쓴다 (2026-12-26).
+  */
+ metaTitle?: string;
  /** 'ko' | 'en'. 미지정 시 'ko'로 간주 (기존 50개 가이드 호환) */
  lang?: GuideLang;
 }
@@ -65,8 +70,8 @@ export const categoriesEn = [
 // contentChars: 본문 글자수 — 본문 없이 "실질 본문 보유" 판단용
 // (FeaturedGuides 의 content.length > 1500 필터를 본문 import 없이 대체)
 // ─────────────────────────────────────────────────────────────
-// metaDescription 은 상세 페이지 메타 전용이라 카드 청크(목록·홈·검색)에서 뺀다.
-export type GuideCardMeta = Omit<Guide, 'content' | 'metaDescription'> & {
+// metaDescription·metaTitle 은 상세 페이지 메타 전용이라 카드 청크(목록·홈·검색)에서 뺀다.
+export type GuideCardMeta = Omit<Guide, 'content' | 'metaDescription' | 'metaTitle'> & {
  /** 본문 글자수 (gen-guides-meta 산출) */
  contentChars: number;
 };

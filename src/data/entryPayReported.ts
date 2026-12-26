@@ -3,6 +3,7 @@
 // 신입 초봉이 보도·보고서·모집요강으로 확인되는 회사 — 상장사 쪽의 신입 연봉 어림식(careerEstimate.ts)을 맞춘 자료다.
 // [회사 id, 신입 첫해 총액(만원, 성과급을 더한 값), 그 회사의 2025 사업연도 공시 평균연봉(만원), 출처 주소, 낸 곳, 날짜]
 // 만드는 도구는 저장소 밖에 있다. 숫자를 고치면 careerEstimate.ts 의 상수도 다시 맞춘다(시험이 다시 셈해 견준다).
+// 평균연봉은 어림식을 맞춘 때의 값이다. 2026-12-27 에 공시 평균을 보고서 합계 줄로 바로잡으면서 아홉 곳이 100만원 달라졌지만, 어림에 주는 차이가 작아 식은 그대로 둔다.
 export const entryPayReported: readonly (readonly [id: string, entryManwon: number, filedAvgManwon: number, url: string, publisher: string, date: string])[] = [
   ["bgf-retail", 4550, 7000, "https://kind.krx.co.kr/common/disclsviewer.do?method=search&acptno=20260630000618", "BGF리테일 지속가능경영보고서", "2026-06-30"],
   ["daewoong", 4500, 7700, "https://www.yu.ac.kr/eng/community/notice.do?mode=view&articleNo=7594021", "영남대학교 공과대학 공지(대웅제약 인사팀 채용 안내)", "2023-09-14"],

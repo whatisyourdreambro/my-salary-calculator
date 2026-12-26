@@ -165,7 +165,7 @@ const childGift10yearSupplement = `
 const giftChildrenWithBonusSupplement = `
 <h2>자녀에게 준 돈이라고 모두 증여는 아닙니다</h2>
 <table>
-<thead><tr><th>준 돈</th><th>증여로 보나</th><th>까닭</th></tr></thead>
+<thead><tr><th>준 돈</th><th>증여로 보나</th><th>이유</th></tr></thead>
 <tbody>
 <tr><td>학생 자녀의 학비와 생활비</td><td>아니요</td><td>부양하는 자녀가 필요할 때 바로 쓴 돈</td></tr>
 <tr><td>축하금, 명절 용돈</td><td>아니요</td><td>보통 주고받는 정도의 금액</td></tr>
@@ -280,7 +280,7 @@ const childLifecycleSavingsSupplement = `
 <tr><td>19~34세</td><td>청년미래적금</td><td>모집 기간에 신청하고, 본인과 가구의 소득을 봅니다</td></tr>
 </tbody>
 </table>
-<h2>청약통장을 14세에 시작하는 까닭</h2>
+<h2>청약통장을 14세에 시작하는 이유</h2>
 <p>미성년자가 넣은 돈은 60회까지만 인정하고, 한 달에 25만원이 넘는 금액은 25만원으로 셉니다. 60회는 5년입니다. 그래서 성년이 되는 19세의 5년 전인 14세에 시작하면 인정 횟수를 다 채웁니다. 60회를 넘겨 넣은 돈은 이자는 붙지만 청약 때 세는 횟수와 금액에서는 빠집니다. 2023년 12월까지 넣은 돈은 24회까지만 인정합니다.</p>
 <p>성년이 되어 소득이 생기면 <a href="/guides/youth-housing-dream-account-detail-2026">청년주택드림 청약통장</a>으로 바꿀 수 있는지 확인하세요.</p>
 <h2>부모가 넣어 주는 청약통장 돈도 증여 한도를 씁니다</h2>

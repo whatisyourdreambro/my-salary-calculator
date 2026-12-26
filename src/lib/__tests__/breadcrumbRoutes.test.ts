@@ -168,7 +168,7 @@ describe("마지막 단계는 한국어 라벨만 (영문 슬러그 금지)", ()
       expect(leaf, route).not.toMatch(SLUG_LIKE);
     }
     expect(buildBreadcrumbTrail("/fun/flappy")[2].name).toBe("플래피 샐러리맨");
-    expect(buildBreadcrumbTrail("/fun/salary-rank")[2].name).toBe("내 연봉 순위 계산기");
+    expect(buildBreadcrumbTrail("/fun/salary-rank")[2].name).toBe("연봉 상위 퍼센트 계산기");
   });
 
   it("라벨 없는 마지막 단계는 슬러그 대신 생략한다", () => {

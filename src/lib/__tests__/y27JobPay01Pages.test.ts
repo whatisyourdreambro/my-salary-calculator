@@ -26,7 +26,9 @@ import NewEmployeeSalaryPage from "@/app/new-employee-salary-2026/page";
 import SalaryRaisePage from "@/app/salary-raise-2026/page";
 import { guideCards } from "@/lib/guidesMeta.generated";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { getMonthlyNetEstimateManwon } from "@/lib/salaryMetadataEstimate";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
+import { CURRENT_INSURANCE_RATES, CURRENT_RATES_YEAR } from "@/config/currentRates";
 
 const read = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8");
 const renderJob = async (slug: string) => renderToStaticMarkup(await JobPage({ params: Promise.resolve({ slug }) }));
@@ -55,15 +57,27 @@ describe("/job/[slug]", () => {
 });
 
 describe("/career-stages-2026", () => {
-  it("연령대별 평균 연봉은 2024년 임금근로일자리 소득 월평균 × 12 다", () => {
-    const src = read("src/app/career-stages-2026/page.tsx");
-    const shown = [...src.matchAll(/avgSalary: "([\d,]+)만"/g)].map((m) => Number(m[1].replace(",", "")));
-    expect(shown).toEqual([271, 397, 397, 469, 445].map((monthly) => monthly * 12));
-    // 30대 초·중후반 카드가 같은 값이라, 10년 단위 연령대 값임을 카드에 적는다
-    const text = renderToStaticMarkup(createElement(CareerStagesPage)).replace(/<[^>]+>/g, "");
-    expect(text.match(/\d0대 연봉: [\d,]+만/g)).toEqual([
-      "20대 연봉: 3,252만", "30대 연봉: 4,764만", "30대 연봉: 4,764만", "40대 연봉: 5,628만", "50대 연봉: 5,340만",
-    ]);
+  const html = renderToStaticMarkup(createElement(CareerStagesPage));
+  const ads = [...html.matchAll(/data-test-ad="([^"]+)"/g)].map((m) => m[1]);
+
+  it("첫 광고 위에서 나이별 평균과 세후 월급을 먼저 답하고, 광고 순서는 종전과 같다", () => {
+    const first = html.slice(0, html.indexOf("data-test-ad=")).replace(/<[^>]+>/g, " ");
+    for (const { label, mean } of [{ label: "30대", mean: 4617 }, { label: "40대", mean: 5877 }, { label: "50대", mean: 5804 }, { label: "60대", mean: 3615 }]) {
+      expect(first).toContain(label);
+      expect(first).toContain(`${mean.toLocaleString("ko-KR")}만원`);
+      expect(first).toContain(`약 ${getMonthlyNetEstimateManwon(mean)}만원`);
+    }
+    expect(ads).toEqual(["guide-mid", "calc-result", "home-top", "in-article", "coupang"]);
+  });
+
+  it("출처 없는 단계별 목표 금액과 옛 평균이 없다", () => {
+    expect(html).not.toMatch(/마일스톤|자산 12~15억|종잣돈 1억|4,764만|신용점수 850/);
+  });
+
+  it("회사 크기·근속·순자산 표는 마지막 광고 아래에 있다", () => {
+    const tail = afterLastAd(html);
+    expect(tail).toContain('data-msy-module="age-pay-details"');
+    for (const text of ["대기업·중소기업 나이별 월급", "근속 연차별 평균 월급", "나이별 가구 평균 순자산"]) expect(tail).toContain(text);
   });
 });
 
@@ -102,7 +116,7 @@ describe("/salary-raise-2026 — 2027년 비교 인상률", () => {
 
   it("표는 마지막 광고 아래에 있고 세후 월급은 엔진 값과 같다", () => {
     expect(tail.startsWith('data-test-ad="multiplex"')).toBe(true);
-    const net = (salary: number) => calculateSalary2026(salary, 200_000, 1, 0, INSURANCE_RATES_2026).netPay;
+    const net = (salary: number) => calculateSalary2026(salary, 200_000, 1, 0, CURRENT_INSURANCE_RATES).netPay; // 2026-12-26 현행 요율 포인터로
     for (const pct of [3.7, 3.9, 3.6, 3.0]) {
       const gain = Math.round((net(50_000_000 * (1 + pct / 100)) - net(50_000_000)) / 1000) * 1000;
       expect(tail).toContain(`${pct.toFixed(1)}%`);
@@ -110,18 +124,11 @@ describe("/salary-raise-2026 — 2027년 비교 인상률", () => {
     }
     const text = tail.replace(/<[^>]+>/g, "");
     expect(text).toContain("2027년 시급 10,700원");
-    expect(text).toContain("요율이 4.75%에서 5.0%로 올라");
+    if (CURRENT_RATES_YEAR === 2026) expect(text).toContain("요율이 4.75%에서 5.0%로 오르고 장기요양보험료도 올라, 실제로 늘어나는 금액은 이보다 적습니다");
+    else expect(text).not.toMatch(/5\.0%로 오르고|장기요양보험료도 올라/);
   });
 
-  it("FAQ 의 이직·내부 승진 5년 합계 차이(약 1,150만원)가 산식과 맞는다", () => {
-    const total = (first: number, later: number) => {
-      let salary = 5000 * (1 + first);
-      let sum = salary;
-      for (let i = 0; i < 4; i++) sum += salary *= 1 + later;
-      return sum;
-    };
-    const gap = Math.round((total(0.08, 0.08) - total(0.15, 0.03)) / 10) * 10;
-    expect(gap).toBe(1150);
-    expect(html).toContain("약 1,150만원 더 많습니다");
+  it("근거 없는 상황별 인상률과 이직·승진 비교 계산은 남기지 않는다 (2026-12-26 공식 통계로 바꿈)", () => {
+    expect(html).not.toMatch(/7~12%|10~20%|20~40%|3~6%|1,150만원/);
   });
 });

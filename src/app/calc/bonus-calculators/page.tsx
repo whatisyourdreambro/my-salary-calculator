@@ -37,7 +37,7 @@ export const dynamic = "force-static";
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
 const PAGE_PATH = "/calc/bonus-calculators";
-const PAGE_TITLE = `성과급 계산기 2026 — 삼성전자·SK하이닉스 등 ${BONUS_CALC_COUNT}개 기업`;
+const PAGE_TITLE = `성과급 계산기 2027 — 삼성전자·SK하이닉스 등 ${BONUS_CALC_COUNT}개 기업`;
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC = `삼성전자 OPI·TAI, SK하이닉스 PS·PI, 현대차·기아 임단협 성과급까지 ${BONUS_CALC_COUNT}개 기업 전용 성과급 계산기 모음. 최신 지급률 반영 세후 실수령 시뮬레이션과 2026 성과급 지급 캘린더·FAQ까지 한 페이지에서.`;
 
@@ -154,7 +154,7 @@ export default function BonusCalculatorsHubPage() {
               대기업 성과급 계산기 {bonusCalcCountKo} · 최신 지급률 반영
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              {`성과급 계산기 2026 — 삼성전자·SK하이닉스 등 ${BONUS_CALC_COUNT}개 기업`}
+              {`성과급 계산기 2027 — 삼성전자·SK하이닉스 등 ${BONUS_CALC_COUNT}개 기업`}
             </h1>
             <p
               id="hub-summary"
@@ -257,12 +257,12 @@ export default function BonusCalculatorsHubPage() {
           <section data-msy-module="bonus-hub-calendar" className="mb-12 rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8" aria-labelledby="calendar-heading">
             <h2 id="calendar-heading" className="text-2xl font-black mb-4 flex items-center gap-2">
               <CalendarDays className="w-6 h-6 text-primary" />
-              2026 성과급 시즌 캘린더
+              2027 성과급 시즌 캘린더
             </h2>
             <div className="overflow-x-auto">
               <table className="ms-tight-table w-full text-sm border-collapse min-w-[480px]">
                 <caption className="sr-only">
-                  2026년 월별 주요 성과급 지급 일정
+                  2027년 월별 주요 성과급 지급 일정
                 </caption>
                 <thead>
                   <tr className="border-b-2 border-canvas-deep text-left">

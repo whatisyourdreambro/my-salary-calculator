@@ -45,7 +45,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 const top1 = dartTop100[0];
 const heroQuote = `머니샐러리가 금융감독원 전자공시(DART) 사업보고서 ${stats.companyCount.toLocaleString("ko-KR")}곳의 '직원 등의 현황'을 전수 집계한 결과, ${stats.rankYear}년 평균연봉 1위는 ${top1.nameKo}(${formatManwonKorean(top1.avgSalaryManwon)})로 나타났다.`;
-const statQuote = `공시 기준 ${stats.companyCount.toLocaleString("ko-KR")}개사 직원 ${Math.round(stats.totalEmployees / 10000).toLocaleString("ko-KR")}만여 명의 ${stats.rankYear}년 평균연봉은 ${formatManwonKorean(stats.weightedAvgManwon)}(직원 수 가중), 회사 기준 중앙값은 ${formatManwonKorean(stats.medianManwon)}이었다.`;
+const statQuote = `공시 기준 ${stats.companyCount.toLocaleString("ko-KR")}개사 직원 ${Math.round(stats.totalEmployees / 10000).toLocaleString("ko-KR")}만여 명의 ${stats.rankYear}년 평균연봉은 ${formatManwonKorean(stats.weightedAvgManwon)}(직원 수 가중), 회사별 중앙값은 ${formatManwonKorean(stats.medianManwon)}이었다.`;
 
 const faqs = [
   {

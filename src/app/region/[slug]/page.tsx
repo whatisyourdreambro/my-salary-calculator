@@ -19,6 +19,10 @@ import { comparisonNeighbors } from "@/lib/salaryComparisonNeighbors";
 import { getRegionDisclosedPay } from "@/lib/salary-data/disclosedPay";
 import { DART_RANKING_YEAR } from "@/lib/salary-data/dartRanking";
 import { REGION_HQ_DATE } from "@/data/dart/regionHeadquarters";
+import RegionDistrictPay from "@/components/wage/RegionDistrictPay";
+import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
+import { regionAverage, regionDistricts, sortByAverage } from "@/lib/regionAverage";
+import { nearestSitemapGridAmount } from "@/lib/salaryStaticParams";
 
 // 지역의 topIndustries(한국어 표시명) → /industry/[id] 매칭.
 // 정확 일치 우선, 그 다음 부분 포함(예: "IT·소프트웨어" → "IT").
@@ -47,14 +51,22 @@ export async function generateMetadata({
   const region = getRegionById(params.slug);
   if (!region) return { title: "Not Found" };
 
-  // 연결된 연봉 상세 페이지와 같은 조건의 추정치. 지역 수치는 공식 전수 통계가 아니다.
-  const monthlyNetEstimate = getMonthlyNetEstimateManwon(region.salary.overall);
+  // 시·도 17곳의 평균은 국세청 통계, 판교·여의도는 자체 추정이다. 세후는 연결된 연봉 상세 페이지와 같은 조건으로 셈한다.
+  const average = regionAverage(region);
+  const monthlyNetEstimate = getMonthlyNetEstimateManwon(average.manwon);
+  const { rows: districts, units } = regionDistricts(region);
+  const levels = `신입 ${formatManwonKorean(region.salary.entry.avg)}~, 시니어 ${formatManwonKorean(region.salary.senior.avg)}~`;
 
   // 금액 표기: 1억 이상은 "1억 2,000만원"(formatManwonKorean), 1억 미만은 종전 문자열과
   // 바이트 단위로 같다 (2026-09-25 B14 META-06 — /job·/industry 와 같은 규칙).
   return buildPageMetadata({
-    title: `${region.nameShort} 평균 연봉 2026 — 추정 ${formatManwonKorean(region.salary.overall)}·세후 월 ${monthlyNetEstimate}만원`,
-    description: `${region.name} 추정 평균 연봉 ${formatManwonKorean(region.salary.overall)}, 월 실수령 추정 ${monthlyNetEstimate}만원(${SALARY_METADATA_ASSUMPTIONS}). 신입 ${formatManwonKorean(region.salary.entry.avg)}~, 시니어 ${formatManwonKorean(region.salary.senior.avg)}~.`,
+    ...(average.official ? {
+      title: `${region.nameShort} 평균 연봉 ${formatManwonKorean(average.manwon)} — ${OFFICIAL_WAGE_STATS.year}년 ${districts.length ? `${units}별 순위` : "국세청 통계"}`,
+      description: `${region.nameShort}에 사는 근로자의 ${OFFICIAL_WAGE_STATS.year}년 평균 연봉은 ${formatManwonKorean(average.manwon)}(국세청), 월 실수령 추정 ${monthlyNetEstimate}만원입니다(${SALARY_METADATA_ASSUMPTIONS}). ${districts.length ? `${districts.slice(0, 2).map(([name]) => name).join("·")} 등 ${units}별 평균과 ` : ""}1억 넘는 비율 ${average.over100mPercent}%.`,
+    } : {
+      title: `${region.nameShort} 평균 연봉 추정 ${formatManwonKorean(average.manwon)} — 세후 월 ${monthlyNetEstimate}만원`,
+      description: `${region.name} 추정 평균 연봉 ${formatManwonKorean(average.manwon)}, 월 실수령 추정 ${monthlyNetEstimate}만원(${SALARY_METADATA_ASSUMPTIONS}). ${levels}.`,
+    }),
     path: `/region/${region.id}`,
     keywords: [
       ...region.keywords,
@@ -80,7 +92,7 @@ function resolveCompany(name: string) {
 }
 
 function OtherRegions({ currentId }: { currentId: string }) {
-  const sorted = [...regionsData].sort((a, b) => b.salary.overall - a.salary.overall || a.id.localeCompare(b.id));
+  const sorted = [...regionsData].sort((a, b) => regionAverage(b).manwon - regionAverage(a).manwon || a.id.localeCompare(b.id));
   const picks = comparisonNeighbors(sorted, currentId, 5);
 
   return (
@@ -97,10 +109,10 @@ function OtherRegions({ currentId }: { currentId: string }) {
           >
             <span className="text-3xl mb-2">{r.emoji}</span>
             <p className="font-bold text-navy dark:text-canvas-50 text-sm group-hover:text-electric transition-colors">
-              {r.nameShort}
+              {r.nameShort}{regionAverage(r).official ? "" : " (추정)"}
             </p>
             <p className="text-electric font-black text-lg mt-1">
-              {formatManwonShort(r.salary.overall)}
+              {formatManwonShort(regionAverage(r).manwon)}
             </p>
           </Link>
         ))}
@@ -185,14 +197,13 @@ export default async function RegionDetailPage({
   // ItemList 스키마 — 지역별 연봉 순위로 SERP 캐러셀 리치결과 노출 기회 확보.
   const rankSchema = itemListLd({
     name: "지역별 평균 연봉 순위",
-    items: [...regionsData]
-      .sort((a, b) => b.salary.overall - a.salary.overall)
-      .slice(0, 30)
+    items: sortByAverage(regionsData)
       .map((r) => ({ name: `${r.nameShort} 평균 연봉`, url: `/region/${r.id}` })),
   });
 
   // 실수령액 계산기 링크용 원 단위 변환
-  const overallWon = region.salary.overall * 10000;
+  const average = regionAverage(region);
+  const overallWon = nearestSitemapGridAmount(average.manwon * 10000); // 있는 /salary 쪽 가운데 가장 가까운 금액
   const entryWon = region.salary.entry.avg * 10000;
   const juniorWon = region.salary.junior.avg * 10000;
   const seniorWon = region.salary.senior.avg * 10000;
@@ -229,15 +240,15 @@ export default async function RegionDetailPage({
             </div>
           </div>
 
-          {/* 전체 평균(자체 집계 추정치) + 실수령액 링크 — 라벨 전체→추정은 같은 글자 수·같은 폭 (2026-11-15 app-data-pages-b03-F07) */}
+          {/* 시·도는 국세청 평균(사는 곳 기준), 판교·여의도는 자체 추정 + 실수령액 링크 — 첫 광고 위라 종전보다 길어지면 안 된다 */}
           <div className="bg-gradient-to-r from-electric/10 to-primary/10 dark:from-electric/20 dark:to-primary/20 border border-electric/20 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <p className="text-sm text-muted-blue dark:text-canvas-300 mb-1">2026년 추정 평균 연봉</p>
+              <p className="text-sm text-muted-blue dark:text-canvas-300 mb-1">{average.official ? `${OFFICIAL_WAGE_STATS.year}년 평균 연봉 (국세청)` : "2026년 추정 평균 연봉"}</p>
               <p className="text-5xl font-black text-electric">
-                {region.salary.overall.toLocaleString("ko-KR")}
+                {average.manwon.toLocaleString("ko-KR")}
                 <span className="text-2xl font-bold text-muted-blue dark:text-canvas-300 ml-1">만원</span>
               </p>
-              <p className="text-xs text-muted-blue dark:text-canvas-400 mt-2">{region.trendNote}</p>
+              <p className="text-xs text-muted-blue dark:text-canvas-400 mt-2">{average.official ? `사는 곳 기준 총급여 평균, 1억 넘는 사람 ${average.over100mPercent}%` : region.trendNote}</p>
             </div>
             <Link
               href={`/salary/${overallWon}`}
@@ -254,7 +265,7 @@ export default async function RegionDetailPage({
         {/* 경력별 연봉 3열 카드 */}
         <section className="mt-10">
           <h2 className="text-xl font-black text-navy dark:text-canvas-50 mb-4">
-            경력별 평균 연봉
+            경력별 추정 연봉
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* 신입 */}
@@ -385,7 +396,7 @@ export default async function RegionDetailPage({
                   <span className="font-bold text-navy dark:text-canvas-100 flex-1">{industry}</span>
                   {matched && (
                     <span className="text-electric text-sm font-bold">
-                      평균 {formatManwonShort(matched.salary.overall)} →
+                      추정 {formatManwonShort(matched.salary.overall)} →
                     </span>
                   )}
                 </>
@@ -540,7 +551,7 @@ export default async function RegionDetailPage({
                 href={`/salary/${overallWon}`}
                 className="text-electric hover:underline font-bold"
               >
-                → {region.nameShort} 평균 연봉 {formatManwonKorean(region.salary.overall)} 실수령액 계산
+                → {region.nameShort} 평균 연봉 {formatManwonKorean(average.manwon)} 실수령액 계산
               </Link>
             </li>
             <li>
@@ -566,7 +577,8 @@ export default async function RegionDetailPage({
           <MultiplexAd />
         </div>
 
-        {/* 지역별 공시 자료 — 마지막 광고(MultiplexAd) 아래, 뒤에 광고 없음 */}
+        {/* 시·군·구 평균과 지역별 공시 자료 — 마지막 광고(MultiplexAd) 아래, 뒤에 광고 없음 */}
+        <RegionDistrictPay region={region} />
         <RegionDisclosedPaySection regionId={region.id} nameShort={region.nameShort} />
 
         {/* 공유 버튼 — 마지막 광고 아래(하이드레이션 뒤에 나타나도 광고가 밀리지 않게, OF4 A1). 광고 위로 되돌리지 말 것. */}

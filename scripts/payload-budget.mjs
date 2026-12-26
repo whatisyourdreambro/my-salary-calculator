@@ -49,7 +49,7 @@ export const SAMPLES = [
  */
 export const BUDGETS = {
   "salary-db/samsung-electronics": { htmlBr: 45_428, rscBr: 22_883 }, // 41,298 / 20,802
-  "salary-db/listed/000020": { htmlBr: 23_885, rscBr: 9_289 }, // 21,713 / 8,444
+  "salary-db/listed/000020": { htmlBr: 26_616, rscBr: 11_610 }, // 24,196 / 10,554 (2026-12-26 연차별 연봉·세후 월급 표와 신입 초봉을 더함, 종전 21,713 / 8,444)
   "salary-db/compare/11st-vs-musinsa": { htmlBr: 25_568, rscBr: 10_444 }, // 23,243 / 9,494
   "guides/annual-leave-allowance": { htmlBr: 29_152, rscBr: 11_795 }, // 26,501 / 10,722
   "guides/nurse-salary": { htmlBr: 32_089, rscBr: 14_337 }, // 29,171 / 13,033

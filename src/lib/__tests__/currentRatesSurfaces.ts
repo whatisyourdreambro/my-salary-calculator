@@ -149,10 +149,43 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
     expected: (y) => [`이 비교기는 ${y}년 4대보험 요율과 근로소득 간이세액표(2026년 3월 1일 지급분부터)로 월 실수령을 계산하는 비교용 모델입니다.`],
   },
   {
+    // 2026-12-26 쪽이 '연봉 인상률 2027'을 다루면서 2026 고정에서 포인터로 옮겼다 — 안내 상자와 표 설명의 해
+    id: "/salary-raise-2026 계산 기준 안내·세후 표",
+    load: async () => render((await import("@/app/salary-raise-2026/page")).default),
+    expected: (y) => [`세후 금액은 ${y}년 4대보험 요율과 간이세액표로 셈했습니다`, `${y}년 요율, 본인 1인, 비과세 식대 월 20만원으로 계산했습니다.`],
+  },
+  {
     id: "/salary-db/ranking h1·홈 계산기 카드·광고 아래 세후 월급",
     load: async () =>
       render((await import("@/app/salary-db/ranking/page")).default) + render((await import("@/app/salary-db/@below/ranking/page")).default),
     expected: (y) => [`<span class="text-electric">${y}</span></h1>`, `${y} 세법 기준 5초 계산`, `열두 달로 나눠 ${y}년 요율로 셈했습니다.`],
+  },
+  {
+    // 2026-12-26 초봉 통계 쪽 — 금액의 해는 글과 표에 따로 적혀 있고, 제목의 해와 세후 월급만 포인터를 따른다
+    id: "/new-employee-2026 제목·h1·세후 월급의 요율",
+    load: async () => {
+      const page = await import("@/app/new-employee-2026/page");
+      return `${JSON.stringify(page.metadata.title)}${render(page.default)}`;
+    },
+    expected: (y) => [`중소기업·중견기업·대기업 초봉 ${y} — 대졸·초대졸·고졸`, `신입 초봉 평균 <span class="text-electric">${y}</span></h1>`, `세후 월급은 ${y}년 요율, 본인 1명, 비과세 식대 월 20만원으로 셈한 머니샐러리의 계산입니다.`],
+  },
+  {
+    id: "연봉 통계 가이드 세 편의 세후 월급(본문과 광고 아래 보강)",
+    load: async () => {
+      const [{ koGuides }, { guideSupplements }] = await Promise.all([import("@/lib/guidesContent"), import("@/lib/guides/supplements")]);
+      return ["big-corp-vs-mid-2026", "career-change-mid-level", "industry-best-jobs-2026"]
+        .map((slug) => `[${slug}]${koGuides.find((g) => g.slug === slug)!.content}[${slug} 보강]${guideSupplements[slug]}`)
+        .join("");
+    },
+    expected: (y) => [
+      `표의 세후는 모두 월급이고, ${y}년 요율, 본인 1명, 비과세 식대 월 20만원으로 셈했습니다.`,
+      `세후 월급은 ${y}년 요율, 본인 1명, 비과세 식대 월 20만원으로 셈한 머니샐러리의 계산입니다.`,
+    ],
+  },
+  {
+    id: "/career-stages-2026 세후 월급 조건(표 아래·질문답변)",
+    load: async () => render((await import("@/app/career-stages-2026/page")).default),
+    expected: (y) => [`세후 월급은 연봉이 그 금액일 때의 실수령액입니다(비과세 식대 월 20만원 포함, 부양가족 본인 1명, ${y}년 요율).`],
   },
   {
     id: "/tools/finance/bonus 배지",

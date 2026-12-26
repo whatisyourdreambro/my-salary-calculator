@@ -80,7 +80,7 @@ export default function CompanyRankingPage() {
           </h1>
           <p className="text-base leading-relaxed sm:text-lg sm:leading-relaxed text-faint-blue font-medium">
             {/* 한 덩어리 글로 둔다 — 값마다 글 조각이 나뉘면 웹 글꼴이 도착할 때 화면 밀림(CLS)이 커진다(2026-12-25) */}
-            {`${DART_RANKING_YEAR}년 평균연봉 1위는 ${topThree[0].name}(${formatManwonKorean(topThree[0].avgSalaryManwon)}), 2위 ${topThree[1].name}(${formatManwonKorean(topThree[1].avgSalaryManwon)}), 3위 ${topThree[2].name}(${formatManwonKorean(topThree[2].avgSalaryManwon)})입니다. 직원 ${minEmployees}명 이상 ${bigCompanyCount}곳을 견줬습니다.`}
+            {`${DART_RANKING_YEAR}년 평균연봉 1위는 ${topThree[0].name}(${formatManwonKorean(topThree[0].avgSalaryManwon)}), 2위 ${topThree[1].name}(${formatManwonKorean(topThree[1].avgSalaryManwon)}), 3위 ${topThree[2].name}(${formatManwonKorean(topThree[2].avgSalaryManwon)})입니다. 직원 ${minEmployees}명 이상 ${bigCompanyCount}곳 기준입니다.`}
           </p>
         </div>
       </section>

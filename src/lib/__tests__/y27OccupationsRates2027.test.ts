@@ -25,6 +25,9 @@ import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 
+// 문(src/config/newPages.ts)이 닫혀 있어도 112쪽은 열린 상태로 늘 시험한다. 닫힌 상태는 y27OccupationPagesClosed.test.ts
+vi.mock("@/config/newPages", () => ({ OCCUPATION_PAGES_LIVE: true }));
+
 const net = (manwon: number, rates: typeof INSURANCE_RATES_2027) => Math.round(calculateSalary2026(manwon * 10_000, 200_000, 1, 0, rates).netPay / 10_000);
 const textOf = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
 

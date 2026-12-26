@@ -179,7 +179,7 @@ const resultTypes: SalaryMBTIType[] = [
  title: "연봉 협상의 달인 되기",
  description:
  "뛰어난 공감 능력을 활용해 당신의 가치를 설득력 있게 전달하는 법을 배우세요.",
- link: "/guides/salary-negotiation-secret",
+ link: "/guides/salary-negotiation-script-2026",
  linkText: "연봉 협상 전략 가이드",
  },
  {
@@ -410,7 +410,7 @@ const resultTypes: SalaryMBTIType[] = [
  title: "연봉 협상 기술 연마",
  description:
  "당신의 높은 가치를 연봉으로 증명하세요. 논리적인 협상 전략이 필요합니다.",
- link: "/guides/salary-negotiation-secret",
+ link: "/guides/salary-negotiation-script-2026",
  linkText: "연봉 협상 전략 가이드",
  },
  {

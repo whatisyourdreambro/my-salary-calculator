@@ -1,10 +1,18 @@
 // src/lib/guideContentRevisions.season2027.ts
 //
-// 2027년 1~2월 철에 맞춰 본문을 새로 쓴 글 — 화면·OG·Article·사이트맵 날짜와 가이드 목록 순서에 함께 쓴다.
+// 2027년 1~3월 철에 맞춰 본문을 새로 쓴 글 — 화면·OG·Article·사이트맵 날짜와 가이드 목록 순서에 함께 쓴다.
+// 둘째 줄의 네 편은 연봉협상 철(12월 말~3월) 글이다: 이직 인상률·협상 결렬·동결과 삭감·연봉 계약서.
 // 날짜 칩은 광고 위에 있다. 여기 넣는 글은 모든 폭에서 광고가 내려가지 않는지 잰 글만이다(docs/ad-experiments.md).
 // 새 지급률이나 국세청 안내가 나와 본문을 다시 고치면 이 날짜를 그날로 올린다. 서버 전용(클라이언트 번들에 싣지 않는다).
 export const GUIDE_SEASON_2027_DAY = "2026-12-26";
 
+/** 연봉협상 철 네 편과 성과급 금액별 세금표를 새로 쓴 날 */
+export const GUIDE_RAISE_SEASON_DAY = "2026-12-26";
+
+const RAISE_SEASON = ["bonus-1eok-net-payment-2026", "job-change-salary-jump-2026", "salary-negotiation-real-scripts-2026", "salary-negotiation-secret", "work-contract-check-7-2026"];
+
 export const GUIDE_CONTENT_REVISED_SEASON_2027: Readonly<Record<string, string>> = Object.fromEntries(
-  ["hometax-year-end-preview-2026", "lg-hyundai-posco-bonus-2026", "samsung-opi-forecast-2027", "year-end-tax-2026"].map((slug) => [slug, GUIDE_SEASON_2027_DAY]),
+  [
+    "hometax-year-end-preview-2026", "lg-hyundai-posco-bonus-2026", "samsung-opi-forecast-2027", "year-end-tax-2026",
+  ].map((slug) => [slug, GUIDE_SEASON_2027_DAY]).concat(RAISE_SEASON.map((slug) => [slug, GUIDE_RAISE_SEASON_DAY])),
 );

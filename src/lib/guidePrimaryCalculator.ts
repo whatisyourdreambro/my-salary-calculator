@@ -66,6 +66,8 @@ const DIRECT_GUIDE_LINKS: Readonly<Record<string, GuideCalculatorLink>> = {
   "year-end-tax-2026": { name: "연말정산 계산기", href: "/year-end-tax" },
   "salary-guide-2026": { name: "연봉 실수령액 계산기", href: "/" },
   "isa-vs-pension-savings": { name: "복리 계산기", href: "/tools/finance/compound" },
+  // 2026-12-26 연봉협상 결렬 글 — 읽는 사람이 다음에 알고 싶은 것은 실업급여다(종전 '커리어 플래너'). 모든 폭에서 광고 높이를 쟀다.
+  "salary-negotiation-real-scripts-2026": { name: "실업급여 계산기", href: "/unemployment-benefit" },
   "samsung-vs-sk-hynix-stock-bonus-2026": { name: "회사별 성과급 계산기", href: "/calc/bonus-calculators" },
   // 2026-11-15 SEASONA(감사 lib ideas[0], lib-b04-M01): 삼성 성과급 글 2편의 '내 조건으로 계산하기' 카드를 주식 수익률·연봉 계산기 대신
   // 삼성전자 성과급 계산기로. ★이 카드는 광고 위다(데스크톱 SidebarAd, 모바일 page.tsx 의 CalcResultAd 위) — 이름은 바꾸기 전 이름과
