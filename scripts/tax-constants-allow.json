@@ -6,22 +6,100 @@
   "note_public_pay": "2026-12-25: src/data/publicPay.ts 의 10_320 은 공공기관 2022년 1인 평균 성과상여금(천원)이다. 최저시급과 숫자가 우연히 같다.",
   "note_guides_meta": "2026-09-25 B9: src/lib/guidesMeta.generated.ts 는 scripts/gen-guides-meta.ts 가 가이드 정본에서 뽑은 카드 메타(제목·설명) 산출물이다 — 손으로 고치지 말고 정본 가이드·상수를 바꾼 뒤 재생성할 것. 2026-09-26 GUIDES-07 로 구직급여 두 편(hot-news-2026-deep-dive.ts)이 /guides/unemployment-benefits-complete 에 308 통합되며 상·하한 표시 텍스트가 산출물에서 사라져, 2026-09-28 감사 S31 에서 files 항목을 뺐다(verify:tax 상시 WARN 해소). 재생성 뒤 리터럴이 다시 생기면 verify:tax 가 실패하므로 그때 사유와 함께 재등재. switch_scan.fixed 항목은 별개라 유지.",
   "files": [
-    { "src/data/publicPay.ts": ["최저시급 10,320"] },
-    { "src/app/health-insurance-fee-2026/HealthInsuranceFeeClient.tsx": ["건강보험 3.595%", "장기요양 13.14%"] },
-    { "src/app/minimum-wage-2026/page.tsx": ["최저시급 10,320", "최저임금 월 2,156,880"] },
-    { "src/app/minimum-wage-2027/page.tsx": ["최저시급 10,320", "최저임금 월 2,156,880"] },
-    { "src/app/table/2026/hourly/page.tsx": ["최저시급 10,320", "최저임금 월 2,156,880"] },
-    { "src/app/table/2026/monthly/page.tsx": ["최저시급 10,320", "최저임금 월 2,156,880"] },
-    { "src/app/table/2026/weekly/page.tsx": ["최저시급 10,320", "최저임금 월 2,156,880"] },
-    { "src/app/table/2027/hourly/page.tsx": ["최저시급 10,320", "최저임금 월 2,156,880"] },
-    { "src/app/unemployment-benefit/UnemploymentBenefitContent.tsx": ["실업급여 일 상한 68,100"] },
-    { "src/data/qnaData.ts": ["최저시급 10,320", "실업급여 일 상한 68,100", "실업급여 일 하한 66,048"] },
-    { "src/lib/guides/hot-keywords-deepdive.ts": ["실업급여 일 상한 68,100"] },
-    { "src/lib/guides/legacy-rewrite-1.ts": ["최저시급 10,320", "최저임금 월 2,156,880"] },
-    { "src/lib/searchIndex.ts": ["최저시급 10,320", "최저임금 월 2,156,880"] },
-    { "src/lib/simpleCalculators/batch2.ts": ["실업급여 일 상한 68,100", "실업급여 일 하한 66,048"] },
-    { "src/lib/simpleCalculators/enrichments.ts": ["최저시급 10,320", "최저임금 월 2,156,880"] },
-    { "src/lib/simpleCalculators/enrichments-ext-a.ts": ["최저시급 10,320", "최저임금 월 2,156,880"] }
+    {
+      "src/data/publicPay.ts": [
+        "최저시급 10,320"
+      ]
+    },
+    {
+      "src/app/health-insurance-fee-2026/HealthInsuranceFeeClient.tsx": [
+        "건강보험 3.595%",
+        "장기요양 13.14%"
+      ]
+    },
+    {
+      "src/app/minimum-wage-2026/page.tsx": [
+        "최저시급 10,320",
+        "최저임금 월 2,156,880"
+      ]
+    },
+    {
+      "src/app/minimum-wage-2027/page.tsx": [
+        "최저시급 10,320",
+        "최저임금 월 2,156,880"
+      ]
+    },
+    {
+      "src/app/table/2026/hourly/page.tsx": [
+        "최저시급 10,320",
+        "최저임금 월 2,156,880"
+      ]
+    },
+    {
+      "src/app/table/2026/monthly/page.tsx": [
+        "최저시급 10,320",
+        "최저임금 월 2,156,880"
+      ]
+    },
+    {
+      "src/app/table/2026/weekly/page.tsx": [
+        "최저시급 10,320",
+        "최저임금 월 2,156,880"
+      ]
+    },
+    {
+      "src/app/table/2027/hourly/page.tsx": [
+        "최저시급 10,320",
+        "최저임금 월 2,156,880"
+      ]
+    },
+    {
+      "src/app/unemployment-benefit/UnemploymentBenefitContent.tsx": [
+        "실업급여 일 상한 68,100"
+      ]
+    },
+    {
+      "src/data/qnaData.ts": [
+        "최저시급 10,320",
+        "실업급여 일 상한 68,100",
+        "실업급여 일 하한 66,048"
+      ]
+    },
+    {
+      "src/lib/guides/hot-keywords-deepdive.ts": [
+        "실업급여 일 상한 68,100"
+      ]
+    },
+    {
+      "src/lib/guides/legacy-rewrite-1.ts": [
+        "최저시급 10,320",
+        "최저임금 월 2,156,880"
+      ]
+    },
+    {
+      "src/lib/searchIndex.ts": [
+        "최저시급 10,320",
+        "최저임금 월 2,156,880"
+      ]
+    },
+    {
+      "src/lib/simpleCalculators/batch2.ts": [
+        "실업급여 일 상한 68,100",
+        "실업급여 일 하한 66,048"
+      ]
+    },
+    {
+      "src/lib/simpleCalculators/enrichments.ts": [
+        "최저시급 10,320",
+        "최저임금 월 2,156,880"
+      ]
+    },
+    {
+      "src/lib/simpleCalculators/enrichments-ext-a.ts": [
+        "최저시급 10,320",
+        "최저임금 월 2,156,880"
+      ]
+    }
   ],
   "switch_scan": {
     "note": "2026-09-25 N3 리뷰 반영: 1/1 요율 전환 표기 스캔 목록 — verify-tax-constants.mjs 가 주석 아닌 줄의 '2026년 세법·모델·요율'·'국민연금 4.75%' 표기를 찾아 대조한다. 파일 경로에 2026/2027 이 든 파일은 자동으로 연도 고정. 포인터가 계산을 바꾸는 표면은 여기 올리지 말고 CURRENT_RATES_YEAR·CURRENT_RATE_LABELS 로 파생할 것. fixed = 전환 뒤에도 그대로(연도 고정·포인터 무관), manual = 전환 당일(또는 그 전) 문자열 교체 — 포인터 2027 에서 표기가 남아 있으면 verify:tax 실패. 런북 docs/next-upgrade-plan-2026-09-11.md §5-1 P-4.",
@@ -45,7 +123,9 @@
       "src/lib/guides/legacy-rewrite-2.ts": "nurse-salary 는 2026년 요율이라고 밝힌 고정 페이지(guideSpec.test.ts 가 광고 자동 배치 기준 페이지로 고정), 나머지 글은 2027년 값으로 교체",
       "src/lib/simpleCalculators/enrichments-ext-b.ts": "employee-cost-quick FAQ — '이 계산기는 2026년 요율로 계산합니다' 연도 명시 문장, 계산도 INSURANCE_RATES_2026 고정",
       "src/data/jobPay/part03.ts": "교수 급여 안내 — '국민연금 근로자 몫(2026년 4.75%, 2027년 5%)' 처럼 두 해를 나란히 적은 비교 문장, 포인터 무관",
-      "src/lib/trendBriefs/impacts.ts": "브리프 영향 표의 이름·선택지 설명 '2026년 요율' — 왼쪽 열은 언제나 INSURANCE_RATES_2026 을 명시해 계산한다, 4대보험 포인터 무관"
+      "src/lib/trendBriefs/impacts.ts": "브리프 영향 표의 이름·선택지 설명 '2026년 요율' — 왼쪽 열은 언제나 INSURANCE_RATES_2026 을 명시해 계산한다, 4대보험 포인터 무관",
+      "src/components/calc-articles/hd-hyundai-bonus.tsx": "2026년 12월 말에 지급된 성과급의 세후를 그해 보험료율로 셈한 문단 — 받은 해의 요율이라 바뀌지 않는다",
+      "src/components/calc-articles/samsung-bonus.tsx": "'10월에 보도된 4.967%는 2026년 요율로 낸 값입니다' — 보도 값의 출처 설명이라 바뀌지 않는다"
     },
     "manual": {
       "src/lib/guides/tax-deepdive.ts": "social-insurance-reduction '2026년 요율: 국민연금 4.75%' — 상시 글이라 전환 때 교체(real-estate-capital-gains-2026 설명의 '2026년 세법' 은 연도 글), 고친 뒤 gen-guides-meta 재실행"
