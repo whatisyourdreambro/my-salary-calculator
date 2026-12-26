@@ -6,8 +6,9 @@
 //
 // 데이터 출처
 //   - 봉급: 공무원보수규정 별표 3·10·11 전체표(payTablesFull2026.ts, 인사혁신처 2026 봉급표) · 병 봉급 별표 13
-//     (civilServantPay.ts MILITARY_PAY_2026)
-//   - 수당·기여금·비과세: civilServantAllowances2026.ts (조문·확인일은 그 파일 머리 주석)
+//     (civilServantPay.ts MILITARY_PAY_2026). 2027년은 공포된 표(payTablesFull2027.ts·militaryPayFull.ts)가 있으면 그것을 쓴다
+//   - 수당·기여금·비과세: civilServantAllowances2026.ts (조문·확인일은 그 파일 머리 주석), 해마다 바뀌는 값은
+//     civilServantAllowances2027.ts 의 CivilAllowanceRules
 //   - 건강보험·장기요양·지방소득세 요율: taxConstants2026.ts INSURANCE_RATES_2026 (정본 import — 리터럴 금지)
 //   - 월 소득세: 근로소득 간이세액표(소득세법 시행령 별표 2) withholdingTaxTable2026.ts
 //
@@ -19,12 +20,15 @@
 //   기여금 = 기준소득월액(상한 9,520,000원) × 9% (공단 납부완료를 명시 확인한 경우만 0) · 건강보험 = 기준소득월액 × 건보 요율 ·
 //   장기요양 = 건강보험료 × 장기요양 비율 · 소득세 = 간이세액표(과세 월급여, 공제대상가족, 8~20세 자녀) × 원천징수 비율 ·
 //   지방소득세 = 소득세 × 10%. 공제액은 원 단위 반올림 뒤 10원 미만 절사(홈 계산기 엔진 floorTo10 과 같은 규칙).
+//   1월·2월(month 옵션): 과세 급여에 정근수당·명절휴가비를 더해 간이세액표를 한 번 적용한다(소득세법 제136조, 시행령 제195조).
+//   기여금·보험료는 한 해 평균(기준소득월액)에 매기므로 일반 달과 같다. 1월에는 시간외근무수당을 뺀다 — 초과근무수당은
+//   다음 달에 주지만 12월분은 12월 31일까지 주게 되어 있다(인사혁신처 공무원보수 등의 업무지침).
 //   공무원은 고용보험 적용 제외(고용보험법 제10조).
 //   병: 봉급 전액 비과세(소득세법 제12조제3호가목)·기여금 없음·건강보험 급여정지로 보험료 면제 → 실수령 = 봉급.
 //
 // ★ 갱신 체크포인트
-//   - 개정 공무원보수규정 공포(2026년분은 2026-01-02): 2027 표를 추가하고 previewCivilNetPay2027 을 예상에서 확정으로 전환.
-//   - 1월: 수당 규정 개정 확인(civilServantAllowances2026.ts). 2026-12-22 입법예고안은 시간외 비율을 모두 60%로(종전 55% 대상도).
+//   - 개정 공무원보수규정 공포(2026년분은 2026-01-02): PAY_FULL_2027 을 채우면 CIVIL_PAY_YEAR 가 2027 이 되어 계산기와 2027 쪽이
+//     확정 봉급으로 셈한다. 수당 규정은 civilServantAllowances2027.ts 의 ALLOWANCE_DECREE_2027 로 따로 켠다.
 //   - 4월 30일: 기준소득월액 평균액 새 고시 → CIVIL_PENSION_2026 평균액·상한 갱신.
 
 import {
@@ -33,7 +37,10 @@ import {
   TEACHER_PAY_FULL_2026,
   payAt,
 } from "./payTablesFull2026";
+import { PAY_FULL_2027 } from "./payTablesFull2027";
+import { MILITARY_PAY_FULL } from "./militaryPayFull";
 import { MILITARY_PAY_2026, forecast2027 } from "./civilServantPay";
+import { ALLOWANCE_DECREE_2027, CIVIL_RULES_2026, CIVIL_RULES_2027, type CivilAllowanceRules } from "./civilServantAllowances2027";
 import {
   CIVIL_FAMILY_ALLOWANCE_2026,
   CIVIL_HAZARD_ALLOWANCE_2026,
@@ -115,6 +122,7 @@ export type CivilItemKey =
   | "headTeacher"
   | "hazard"
   | "overtime"
+  | "monthBonus"
   | "otherTaxable"
   | "meal"
   | "otherNonTaxable";
@@ -233,16 +241,32 @@ export function clampHobong(kind: CivilKind, rank: number, hobong: number): numb
   return h < options[0] ? options[0] : options[options.length - 1];
 }
 
-/** 2026 봉급 (원). year 2027 이면 예산 인상률 3.9% 단순 적용 예상치(천원 반올림) */
+/** 공포된 2027 봉급표의 그 직종 표 — 공포 전에는 null */
+function confirmedTable2027(kind: CivilKind): PayRows | null {
+  if (!PAY_FULL_2027) return null;
+  if (kind === "general") return PAY_FULL_2027.general;
+  return kind === "teacher" ? PAY_FULL_2027.teacher : PAY_FULL_2027.policeFire;
+}
+
+/** 별표 13 비고의 병 봉급 이름 — CIVIL_RANKS.soldier 순서 */
+const ENLISTED_NAMES = ["이등병", "일등병", "상등병", "병장"] as const;
+
+/** 병 봉급이 몇 년 표의 값인지 — 군인 봉급표(별표 13)는 다른 표보다 늦게 들어올 수 있다. 병 봉급은 예상하지 않는다 */
+export function enlistedPayYear(year: 2026 | 2027): 2026 | 2027 {
+  return year === 2027 && MILITARY_PAY_FULL[2027] ? 2027 : 2026;
+}
+
+/**
+ * 월 봉급(원). 2027년은 공포된 봉급표가 있으면 그 금액, 없으면 예산 인상률 3.9% 를 똑같이 넣은 예상치(천원 반올림).
+ */
 export function civilPayOf(kind: CivilKind, rank: number, hobong: number, year: 2026 | 2027 = 2026): number {
-  let pay: number;
-  if (kind === "soldier") {
-    pay = MILITARY_PAY_2026[clampRank(kind, rank)].pay;
-  } else {
-    const rows = tableOf(kind) as PayRows;
-    const r = clampRank(kind, rank);
-    pay = payAt(rows, clampHobong(kind, r, hobong), kind === "teacher" ? 1 : r + 1);
-  }
+  const r = clampRank(kind, rank);
+  if (kind === "soldier") return MILITARY_PAY_FULL[enlistedPayYear(year)]?.extra[ENLISTED_NAMES[r]] ?? MILITARY_PAY_2026[r].pay;
+  const step = clampHobong(kind, r, hobong);
+  const column = kind === "teacher" ? 1 : r + 1;
+  const confirmed = year === 2027 ? confirmedTable2027(kind) : null;
+  if (confirmed) return payAt(confirmed, step, column);
+  const pay = payAt(tableOf(kind) as PayRows, step, column);
   return year === 2027 ? forecast2027(pay) : pay;
 }
 
@@ -283,18 +307,23 @@ export function positionAllowance(kind: CivilKind, rank: number): number {
   return kind === "teacher" ? CIVIL_POSITION_ALLOWANCE_2026.teacher : CIVIL_POSITION_ALLOWANCE_2026.soldier;
 }
 
-export function hazardAllowance(kind: CivilKind, hazard: CivilHazard): number {
+/** 그해에 시행 중인 수당 값 — 2027년분은 개정 수당규정이 공포되기 전까지 2026년 값 */
+export function civilRulesOf(year: 2026 | 2027): CivilAllowanceRules {
+  return year === 2027 && ALLOWANCE_DECREE_2027 ? CIVIL_RULES_2027 : CIVIL_RULES_2026;
+}
+
+export function hazardAllowance(kind: CivilKind, hazard: CivilHazard, rules: CivilAllowanceRules = CIVIL_RULES_2026): number {
   if (kind !== "police" && kind !== "fire") return 0;
   if (hazard === "gap") return CIVIL_HAZARD_ALLOWANCE_2026.gap;
-  if (hazard === "gapPlus") return CIVIL_HAZARD_ALLOWANCE_2026.gap + CIVIL_HAZARD_ALLOWANCE_2026.surcharge;
+  if (hazard === "gapPlus") return CIVIL_HAZARD_ALLOWANCE_2026.gap + rules.hazardSurcharge;
   return 0;
 }
 
 /** 시간외근무수당 기준호봉 (별표 12). 병은 null */
-export function overtimeBaseHobong(kind: CivilKind, rank: number, hobong: number): number | null {
+export function overtimeBaseHobong(kind: CivilKind, rank: number, hobong: number, rules: CivilAllowanceRules = CIVIL_RULES_2026): number | null {
   const O = CIVIL_OVERTIME_2026;
   if (kind === "general") return O.generalBaseHobong;
-  if (kind === "police" || kind === "fire") return clampRank(kind, rank) === 0 ? O.policeFireEntryBaseHobong : O.policeFireBaseHobong;
+  if (kind === "police" || kind === "fire") return clampRank(kind, rank) === 0 ? rules.policeFireEntryBaseHobong : O.policeFireBaseHobong;
   if (kind === "teacher") {
     const h = clampHobong(kind, 0, hobong);
     return (O.teacherBase.find((row) => h <= row.maxHobong) ?? O.teacherBase[O.teacherBase.length - 1]).base;
@@ -302,34 +331,76 @@ export function overtimeBaseHobong(kind: CivilKind, rank: number, hobong: number
   return null;
 }
 
-/** 시간외근무수당 1시간 단가 — floor(기준호봉 봉급 × 비율 ÷ 209 × 1.5) */
-export function overtimeHourly(kind: CivilKind, rank: number, hobong: number, year: 2026 | 2027 = 2026): number {
-  const baseHobong = overtimeBaseHobong(kind, rank, hobong);
-  if (baseHobong === null) return 0;
+/** 초과근무수당 단가(원) — 시간외 1시간, 야간 1시간, 휴일 하루 */
+export interface OvertimePrices {
+  hour: number;
+  night: number;
+  holiday: number;
+}
+
+/**
+ * 봉급기준액(기준호봉 봉급 × 비율)에서 구한 단가. 1원 미만은 반올림 — 인사혁신처 업무지침(예규 제226호) 별표 2 의 공식
+ * 단가와 같다(2026년 경장 12,584 · 경사 12,934 · 교사 30호봉 이상 15,258원, 2026-12-26 대조).
+ */
+export function overtimePricesOf(baseAmount: number): OvertimePrices {
   const O = CIVIL_OVERTIME_2026;
+  return {
+    hour: Math.round((baseAmount / O.divisor) * O.premium),
+    night: Math.round((baseAmount / O.divisor) * 0.5),
+    holiday: Math.round((baseAmount / 26) * O.premium),
+  };
+}
+
+/** 직종·계급의 초과근무수당 단가 (수당규정 제15조~제17조·별표 12). 병은 0 */
+export function overtimePrices(
+  kind: CivilKind,
+  rank: number,
+  hobong: number,
+  year: 2026 | 2027 = 2026,
+  rules: CivilAllowanceRules = civilRulesOf(year),
+): OvertimePrices {
+  const baseHobong = overtimeBaseHobong(kind, rank, hobong, rules);
+  if (baseHobong === null) return { hour: 0, night: 0, holiday: 0 };
   const r = clampRank(kind, rank);
   // '8급 및 8급 상당 이하' — 일반직 9·8급, 순경·경장(소방사·소방교)
   const lowGrade = (kind === "general" || kind === "police" || kind === "fire") && r <= 1;
-  const rate = lowGrade ? O.rateLow : O.rateBase;
-  const basePay = civilPayOf(kind, r, baseHobong, year);
-  return floor1((basePay * rate) / O.divisor * O.premium);
+  return overtimePricesOf(civilPayOf(kind, r, baseHobong, year) * (lowGrade ? rules.overtimeRateLow : rules.overtimeRateBase));
+}
+
+/** 시간외근무수당 1시간 단가 — 기준호봉 봉급 × 비율 ÷ 209 × 1.5, 1원 미만 반올림 */
+export function overtimeHourly(kind: CivilKind, rank: number, hobong: number, year: 2026 | 2027 = 2026): number {
+  return overtimePrices(kind, rank, hobong, year).hour;
 }
 
 // ── 엔진 ──────────────────────────────────────────────────────────────
 
+/** 어느 달의 월급인지 — 1월은 정근수당, 2월(설)은 명절휴가비가 붙는다 */
+export type CivilPayMonth = "regular" | "january" | "february";
+
 export interface CivilEngineOptions {
   year?: 2026 | 2027;
+  /** 없으면 그해 요율 */
   rates?: InsuranceRates;
+  /** 수당 값 — 없으면 그해에 시행 중인 규정(civilRulesOf) */
+  rules?: CivilAllowanceRules;
+  month?: CivilPayMonth;
+  /** 봉급을 직접 놓고 셈하는 가정 계산용(시간외 단가의 기준호봉 봉급은 그대로) */
+  pay?: number;
 }
+
+/** 계산기와 쪽이 바탕으로 삼는 봉급표의 해 — 2027 봉급표가 공포되어 들어오면 2027 */
+export const CIVIL_PAY_YEAR: 2026 | 2027 = PAY_FULL_2027 ? 2027 : 2026;
 
 export function computeCivilNetPay(input: CivilNetPayInput, options: CivilEngineOptions = {}): CivilNetPayResult {
   const year = options.year ?? 2026;
-  const rates = options.rates ?? INSURANCE_RATES_2026;
+  const rates = options.rates ?? (year === 2027 ? INSURANCE_RATES_2027 : INSURANCE_RATES_2026);
+  const rules = options.rules ?? civilRulesOf(year);
+  const month = options.month ?? "regular";
   const kind: CivilKind = CIVIL_RANKS[input.kind] ? input.kind : "general";
   const rank = clampRank(kind, input.rank);
   const hobong = kind === "soldier" ? 0 : clampHobong(kind, rank, input.hobong);
   const years = count(input.yearsOfService, 60);
-  const pay = civilPayOf(kind, rank, hobong, year);
+  const pay = options.pay ?? civilPayOf(kind, rank, hobong, year);
   const rankLabel = CIVIL_RANKS[kind][rank];
 
   if (kind === "soldier") {
@@ -381,10 +452,10 @@ export function computeCivilNetPay(input: CivilNetPayInput, options: CivilEngine
   const teaching = kind === "teacher" ? T.teaching : 0;
   const homeroom = kind === "teacher" && input.homeroom ? T.homeroom : 0;
   const headTeacher = kind === "teacher" && input.headTeacher ? T.headTeacher : 0;
-  const hazard = hazardAllowance(kind, input.hazard);
+  const hazard = hazardAllowance(kind, input.hazard, rules);
   const hours = count(input.overtimeHours, CIVIL_OVERTIME_HOURS_MAX);
-  const hourly = overtimeHourly(kind, rank, hobong, year);
-  const overtime = hourly * hours;
+  const hourly = overtimePrices(kind, rank, hobong, year, rules).hour;
+  const regularOvertime = hourly * hours;
   const otherTaxable = amount(input.otherTaxableMonthly);
   const otherNonTaxable = amount(input.otherNonTaxableMonthly);
 
@@ -392,17 +463,22 @@ export function computeCivilNetPay(input: CivilNetPayInput, options: CivilEngine
   const mealNonTax = Math.min(meal, CIVIL_MEAL_NONTAX_CAP_2026);
   const mealTaxableExcess = meal - mealNonTax;
 
-  const taxableAllowance =
-    position + addon + family + teaching + homeroom + headTeacher + hazard + overtime + otherTaxable + mealTaxableExcess;
-  const nonTaxable = mealNonTax + otherNonTaxable;
-  const grossMonthly = pay + position + addon + family + teaching + homeroom + headTeacher + hazard + overtime + otherTaxable + meal + otherNonTaxable;
-  const allowanceTotal = grossMonthly - pay;
-  const monthlyTaxablePay = pay + taxableAllowance;
-
   const pct = jeonggeunPct(years);
   const holidayBonusEach = floor1(pay * CIVIL_HOLIDAY_BONUS_RATE_2026);
   const jeonggeunEach = floor1((pay * pct) / 100);
-  const monthly12 = grossMonthly * 12;
+
+  // 일반 달의 지급액 — 연간 합계와 기준소득월액은 고른 달과 상관없이 이 값으로 셈한다
+  const fixedTaxable = position + addon + family + teaching + homeroom + headTeacher + hazard + otherTaxable + mealTaxableExcess;
+  const nonTaxable = mealNonTax + otherNonTaxable;
+  const monthly12 = (pay + fixedTaxable + regularOvertime + nonTaxable) * 12;
+
+  // 고른 달 — 1월은 시간외근무수당 대신 정근수당, 2월은 명절휴가비를 더한다
+  const overtime = month === "january" ? 0 : regularOvertime;
+  const monthBonus = month === "january" ? jeonggeunEach : month === "february" ? holidayBonusEach : 0;
+  const taxableAllowance = fixedTaxable + overtime + monthBonus;
+  const monthlyTaxablePay = pay + taxableAllowance;
+  const grossMonthly = monthlyTaxablePay + nonTaxable;
+  const allowanceTotal = grossMonthly - pay;
   const annualGross = monthly12 + holidayBonusEach * 2 + jeonggeunEach * 2;
   const performanceBonus = amount(input.annualPerformanceBonus);
 
@@ -433,6 +509,9 @@ export function computeCivilNetPay(input: CivilNetPayInput, options: CivilEngine
     { key: "headTeacher", label: "보직교사 가산금", amount: headTeacher, tax: "과세", basis: "별표 11 다목 가산금 2)" },
     { key: "hazard", label: "위험근무수당", amount: hazard, tax: "과세", basis: "수당규정 제13조·별표 8·9" },
     { key: "overtime", label: "시간외근무수당", amount: overtime, tax: "과세", basis: "수당규정 제15조·별표 12" },
+    month === "january"
+      ? { key: "monthBonus", label: "정근수당", amount: monthBonus, tax: "과세", basis: "수당규정 제7조·별표 2 제1호" }
+      : { key: "monthBonus", label: "명절휴가비", amount: monthBonus, tax: "과세", basis: "수당규정 제18조의3" },
     { key: "otherTaxable", label: "기타 과세 수당", amount: otherTaxable, tax: "과세", basis: "직접 입력" },
     { key: "meal", label: "정액급식비", amount: meal, tax: "비과세", basis: "수당규정 제18조 · 소득세법 제12조제3호러목" },
     { key: "otherNonTaxable", label: "기타 비과세", amount: otherNonTaxable, tax: "비과세", basis: "직접 입력" },
@@ -440,6 +519,7 @@ export function computeCivilNetPay(input: CivilNetPayInput, options: CivilEngine
   const items = all.filter((item) => {
     if (item.key === "teaching" || item.key === "homeroom" || item.key === "headTeacher") return kind === "teacher";
     if (item.key === "hazard") return kind === "police" || kind === "fire";
+    if (item.key === "monthBonus") return month !== "regular";
     if (item.key === "otherTaxable" || item.key === "otherNonTaxable") return item.amount > 0;
     return true;
   });
@@ -455,7 +535,7 @@ export function computeCivilNetPay(input: CivilNetPayInput, options: CivilEngine
     monthlyTaxablePay,
     grossMonthly,
     overtimeHourly: hourly,
-    overtimeBaseHobong: overtimeBaseHobong(kind, rank, hobong),
+    overtimeBaseHobong: overtimeBaseHobong(kind, rank, hobong, rules),
     overtime,
     baseIncome,
     baseIncomeEstimated: !hasOverride,
@@ -484,10 +564,11 @@ export function computeCivilNetPay(input: CivilNetPayInput, options: CivilEngine
  * 2027 미리보기 — 봉급(과 시간외 기준호봉 봉급)에 예산 인상률 3.9%를 단순 적용(천원 반올림, forecast2027),
  * 요율은 INSURANCE_RATES_2027, 수당·간이세액표·기여금 상한은 2026 그대로. 기준소득월액은 2027 금액으로 다시 추정.
  * 7~9급 저연차 추가 인상 미반영 · 호봉별 봉급표 공포 전의 예상치. 병은 대상 아님(null).
+ * 2027 봉급표가 공포되면 계산기 자체가 2027년으로 셈하므로(CIVIL_PAY_YEAR) 미리보기는 없다(null).
  */
-export function previewCivilNetPay2027(input: CivilNetPayInput): CivilNetPayResult | null {
-  if (input.kind === "soldier") return null;
-  return computeCivilNetPay({ ...input, baseIncomeOverride: null }, { year: 2027, rates: INSURANCE_RATES_2027 });
+export function previewCivilNetPay2027(input: CivilNetPayInput, month: CivilPayMonth = "regular"): CivilNetPayResult | null {
+  if (input.kind === "soldier" || CIVIL_PAY_YEAR === 2027) return null;
+  return computeCivilNetPay({ ...input, baseIncomeOverride: null }, { year: 2027, month });
 }
 
 /** 계산기 기본값 (페이지 SSR·#general) — 9급 1호봉, 재직 2년 미만, 본인만, 시간외 정액분 10시간 */

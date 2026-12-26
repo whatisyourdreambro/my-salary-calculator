@@ -4,6 +4,8 @@
 // 전환: src/lib/payTablesFull2027.ts 의 PAY_FULL_2027 에 원문 숫자를 넣으면 이 쪽의 title·description·배지·첫 문장·출처·
 //   비교표·일정·FAQ·공유 문구가 확정 문구로 바뀌고 Dataset JSON-LD 와 전 호봉 전체표(#fire-full-table, 마지막 광고 아래)가
 //   나온다. 이 파일은 고치지 않는다. 광고 순서는 같고 마지막 광고 위의 글은 확정 쪽이 더 짧다(pay2027ConfirmedSlot.test.ts).
+//   맨 아래의 부서별 세후·교대근무 초과수당·1월 월급 글(PaySections.tsx)도 같은 값에서 셈해 함께 바뀐다.
+//   국무회의 의결일부터 공포일까지는 PAY_APPROVAL_2027(보도자료 숫자)이 일정과 첫 질문을 바꾼다.
 // 광고: /firefighter-pay-2026 와 같은 배치 — HomeTop → CalcResult → InArticle → GuideMid → 쿠팡 → 사이드바(Sidebar·쿠팡).
 // 전 계급·전 호봉 '예상표'는 싣지 않는다(총보수 인상률과 호봉별 인상률이 다를 수 있어 확정표처럼 읽힌다).
 // 경찰 2027 쪽과 같은 별표 10 을 쓰지만 수당·근무 문단은 따로 쓴다(비슷한 문서가 되지 않게).
@@ -47,17 +49,18 @@ import {
 import { POLICE_FIRE_RANKS_FULL, pickPayColumns } from "@/lib/payTablesFull2026";
 import {
   PAY_2027_PAGES_MODIFIED,
+  PAY_APPROVAL_2027,
   PAY_FULL_2027,
   pay2027SourceLabel,
   policeFireRaiseRange,
   raisePct,
   ratePct,
 } from "@/lib/payTablesFull2027";
+import { ALLOWANCE_2027_CONFIRMED, RULES_DRAFT_2027, RULES_IN_FORCE_2027, man, payCase, unitPrices, won, type PublicPayCase } from "@/lib/publicPay2027";
 import { PAY_2027_PAGES_PUBLISHED } from "@/config/siteDates";
+import PaySections from "./PaySections";
 
-const fmt = (n: number) => n.toLocaleString("ko-KR");
-/** 제목용 만원 표기 — 소수 첫째 자리(2,216,000 → 221.6) */
-const man = (n: number) => (n / 10000).toFixed(1);
+const fmt = won;
 const pct = ratePct(RAISE_2027_BUDGET);
 const pctMin = ratePct(RAISE_2027_RECOMMENDED.min);
 const pctMax = ratePct(RAISE_2027_RECOMMENDED.max);
@@ -69,6 +72,8 @@ const CONFIRMED = PAY_FULL_2027;
 const finalPct = CONFIRMED ? ratePct(CONFIRMED.commonRate) : "";
 const SOURCE_LABEL = CONFIRMED ? pay2027SourceLabel(CONFIRMED.sourceUrl) : "";
 const RANGE = CONFIRMED ? policeFireRaiseRange(CONFIRMED) : null;
+// 국무회의 의결일부터 공포일까지 — 인사혁신처 보도자료의 숫자가 들어온 며칠
+const APPROVED = CONFIRMED ? null : PAY_APPROVAL_2027;
 // 확정 뒤 맨 끝 전체표 — 하위 5계급·상위 5계급 두 표
 const FIRE_LABELS = POLICE_FIRE_RANKS_FULL.map((r) => r.fire);
 const FULL_2027_LOWER = CONFIRMED ? pickPayColumns(CONFIRMED.policeFire, 0, 5) : [];
@@ -77,13 +82,14 @@ const FULL_2027_UPPER = CONFIRMED ? pickPayColumns(CONFIRMED.policeFire, 5, 10) 
 const ROWS = policeFireForecastRows("fire", CONFIRMED);
 // 신임(1호봉) — 메타·첫 문장·FAQ 공용
 const ENTRY = ROWS[0];
-const rowOf = (label: string) => {
-  const row = ROWS.find((r) => r.label === label);
-  if (!row) throw new Error(`[firefighter-pay-2027] 대표 행 '${label}' 이 없습니다`);
-  return row;
-};
-const SENIOR = rowOf("소방장 10호봉");
-const CAPTAIN = rowOf("소방경 20호봉");
+/** 소방사 1호봉과 소방장 10호봉의 평달 세후 — 행정 부서, 출동 부서(위험근무·화재진화수당), 시간외근무 40시간 */
+const entryCase: PublicPayCase = { name: "소방사", hobong: 1, years: 0 };
+const ENTRY_OFFICE = payCase(entryCase).net;
+const ENTRY_FIELD = payCase({ ...entryCase, field: true }).net;
+const ENTRY_FIELD_40H = payCase({ ...entryCase, field: true, hours: 40 }).net;
+const SENIOR_FIELD_40H = payCase({ name: "소방장", hobong: 10, years: 12, field: true, hours: 40 }).net;
+/** 야간 1시간·휴일 하루 단가 — 수당규정이 공포되기 전에는 2026년 단가로 말한다 */
+const SHIFT_PRICE = ALLOWANCE_2027_CONFIRMED ? unitPrices("소방사", 2027, RULES_IN_FORCE_2027) : unitPrices("소방사", 2026);
 // 대표 행 마지막(소방령 25호봉) — 확정 본문
 const LAST = ROWS[ROWS.length - 1];
 /** 위험근무수당 가산금 — 2026년 2만원, 개정안(공고 제2026-671호) 별표 9 비고 3만원 */
@@ -95,12 +101,10 @@ const PUBLISHED = PAY_2027_PAGES_PUBLISHED;
 const MODIFIED = PAY_2027_PAGES_MODIFIED;
 /** 인명구조·화재진화수당 — 2026년 월 8만원, 개정안(공고 제2026-671호) 월 12만원 */
 const RESCUE_FIRE_ALLOWANCE = { current: 80000, draft: 120000 } as const;
-const PAGE_TITLE = CONFIRMED
-  ? `2027 소방공무원 봉급표 확정 — 소방사 1호봉 ${man(ENTRY.pay2027)}만원`
-  : `2027 소방공무원 봉급표 예상 — 소방사 1호봉 약 ${man(ENTRY.pay2027)}만원`;
+const PAGE_TITLE = `2027 소방공무원 봉급표 ${CONFIRMED ? "확정" : "예상"} — 호봉별 월급과 세후`;
 const PAGE_DESCRIPTION = CONFIRMED
-  ? `2027년 소방공무원 봉급표가 확정됐습니다(공무원 보수 인상률 ${finalPct}%). 소방사 1호봉 월 ${fmt(ENTRY.pay2027)}원부터 소방정감까지 전 호봉 월급과 대표 호봉의 2026년 대비 인상액을 정리했습니다.`
-  : `2027년 소방관 월급 예상표입니다. 국회 통과 예산의 보수 인상률 ${pct}%를 적용하면 소방사 1호봉은 약 ${fmt(ENTRY.pay2027)}원입니다. 봉급표는 공포로 확정되며, 화재진화·위험근무수당 개정안도 정리했습니다.`;
+  ? `2027년 소방공무원 봉급표가 확정됐습니다. 소방사 1호봉 월 ${fmt(ENTRY.pay2027)}원, 출동 부서 세후 약 ${man(ENTRY_FIELD)}만원. 소방사~소방정감 전 호봉과 계급별 세후, 교대근무 초과수당을 담았습니다.`
+  : `2027년 소방공무원 봉급표는 보수규정이 공포되면 확정됩니다. 소방사~소방경 호봉별 예상 세후를 행정 부서와 출동 부서로 나누고, 화재진화수당 ${RULES_DRAFT_2027.rescueFire / 10000}만원 개정안과 교대근무 초과수당을 계산했습니다.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -124,22 +128,31 @@ export const metadata: Metadata = buildPageMetadata({
 // Dataset(확정 뒤) 키워드
 const KEYWORDS_DATASET = ["2027 소방공무원 봉급표", "2027 소방 봉급표", "소방공무원 봉급표 2027", "2027 소방사 월급"];
 
+const SHIFT_ANSWER = `소방사 1호봉이 출동 부서에서 시간외근무를 40시간 하면 평달 세후가 약 ${man(ENTRY_FIELD_40H)}만원, 소방장 10호봉은 약 ${man(SENIOR_FIELD_40H)}만원입니다.`;
+const SHIFT_ANSWER_2026 = `여기에 야간근무는 소방사 기준 1시간 ${fmt(SHIFT_PRICE.night)}원, 휴일근무는 하루 ${fmt(SHIFT_PRICE.holiday)}원이 2026년 단가로 더 붙습니다.`;
+
 const FAQ_FORECAST = [
   {
     question: "2027년 소방공무원 봉급은 몇 % 오르고, 확정됐나요?",
-    answer: `2026년 12월 2일 국회를 통과한 2027년 예산에는 공무원 총보수 ${pct}% 인상이 담겼습니다. 소방사~소방정감의 호봉별 금액은 공무원보수규정 별표 10이 국무회의 의결과 공포를 거쳐야 확정됩니다. 총보수 인상률이 모든 호봉에 똑같이 적용된다는 뜻은 아니며, 이 페이지의 금액은 2026년 봉급에 ${FACTOR}를 곱한 예상치입니다.`,
+    answer: `${
+      APPROVED
+        ? `${APPROVED.date} 국무회의는 공무원 보수를 공통 ${ratePct(APPROVED.commonRate)}% 올리는 공무원보수규정 개정안을 의결했습니다.${
+            APPROVED.entryRateCoversPoliceFire ? ` 소방사 1호봉을 포함한 저연차 인상률은 ${ratePct(APPROVED.entryRate)}%입니다.` : ""
+          }`
+        : `2026년 12월 2일 국회를 통과한 2027년 예산에는 공무원 총보수 ${pct}% 인상이 담겼습니다.`
+    } 소방사~소방정감의 호봉별 금액은 공무원보수규정 별표 10이 ${APPROVED ? "공포되면" : "국무회의 의결과 공포를 거쳐야"} 확정됩니다. 총보수 인상률이 모든 호봉에 똑같이 적용된다는 뜻은 아니며, 이 페이지의 금액은 2026년 봉급에 ${FACTOR}를 곱한 예상치입니다.`,
   },
   {
     question: "2027년 소방사 1호봉 월급은 얼마로 예상되나요?",
-    answer: `2026년 소방사 1호봉 월 봉급은 ${fmt(ENTRY.base2026)}원이고, ${FACTOR}를 곱하면 약 ${fmt(ENTRY.pay2027)}원(월 +${fmt(ENTRY.monthlyIncrease)}원, 천원 단위 반올림)입니다. 확정 봉급표가 아닌 예상치입니다. 소방사 1호봉은 순경·일반직 9급 1호봉과 같은 금액으로 2026년에 6.6% 올랐습니다. 2027년에도 저연차 추가 인상이 더해지면 확정액은 이보다 클 수 있습니다.`,
+    answer: `봉급은 약 ${fmt(ENTRY.pay2027)}원(2026년 ${fmt(ENTRY.base2026)}원)입니다. 세금과 기여금을 뺀 평달 세후는 행정 부서가 약 ${man(ENTRY_OFFICE)}만원, 위험근무수당과 화재진화수당을 받는 출동 부서가 약 ${man(ENTRY_FIELD)}만원입니다. 교대근무로 시간외가 40시간이면 약 ${man(ENTRY_FIELD_40H)}만원까지 늘어납니다. ${pct}%를 똑같이 곱한 예상이라 확정 금액과 다를 수 있습니다.`,
   },
   {
     question: `화재진화수당·위험근무수당도 ${pct}% 오르나요?`,
     answer: `수당은 봉급 인상률이 아니라 공무원수당규정의 금액으로 정해집니다. 인사혁신처가 2026년 12월 22일 예고한 개정안에는 2027년 1월 1일 이후 지급분부터 인명구조·화재진화수당을 월 ${manInt(RESCUE_FIRE_ALLOWANCE.current)}에서 ${manInt(RESCUE_FIRE_ALLOWANCE.draft)}으로, 위험근무수당 가산금을 월 2만원에서 3만원으로 올리는 내용이 담겼습니다. 출동가산금의 1일 상한(${manInt(CIVIL_DISPATCH_DAILY_CAP_2026)})을 바꾸는 내용은 없습니다. 최종 금액은 공포된 규정으로 확인하세요.`,
   },
   {
-    question: "소방장·소방경은 2027년에 얼마를 받게 되나요?",
-    answer: `2026년 봉급에 ${FACTOR}를 곱하면 소방장 10호봉은 ${fmt(SENIOR.base2026)}원에서 약 ${fmt(SENIOR.pay2027)}원, 소방경 20호봉은 ${fmt(CAPTAIN.base2026)}원에서 약 ${fmt(CAPTAIN.pay2027)}원이 됩니다(예상). 본인 계급·호봉의 2026년 금액은 2026 소방공무원 봉급표 전체표에서 확인할 수 있습니다.`,
+    question: "교대근무면 2027년에 얼마를 받게 되나요?",
+    answer: `${SHIFT_ANSWER} ${SHIFT_ANSWER_2026} 2027년 봉급은 ${pct}% 인상을 넣은 예상이고, 위험근무수당과 화재진화수당은 2026년 금액으로 계산했습니다.`,
   },
   {
     question: "2027 소방 봉급표는 언제 나오고, 경찰과 금액이 같나요?",
@@ -158,15 +171,20 @@ const FAQ_CONFIRMED =
         },
         {
           question: "2027년 소방사 1호봉 월급은 얼마인가요?",
-          answer: `소방사 1호봉 월 봉급은 2026년 ${fmt(ENTRY.base2026)}원에서 2027년 ${fmt(ENTRY.pay2027)}원으로 ${fmt(ENTRY.monthlyIncrease)}원(${raisePct(ENTRY.base2026, ENTRY.pay2027)}%) 올랐습니다. 출동가산금·위험근무수당 등 수당은 봉급과 별도로 계산됩니다.`,
+          answer: `소방사 1호봉 봉급은 2026년 ${fmt(ENTRY.base2026)}원에서 2027년 ${fmt(ENTRY.pay2027)}원으로 올랐습니다. 세금과 기여금을 뺀 평달 세후는 행정 부서가 약 ${man(ENTRY_OFFICE)}만원, 출동 부서가 약 ${man(ENTRY_FIELD)}만원이고, 시간외가 40시간이면 약 ${man(ENTRY_FIELD_40H)}만원입니다.`,
         },
         {
           question: "화재진화수당·위험근무수당도 함께 오르나요?",
-          answer: `수당은 봉급표가 아니라 공무원수당규정에서 따로 정합니다. 인사혁신처가 2026년 12월 22일 예고한 개정안에는 인명구조·화재진화수당을 월 ${manInt(RESCUE_FIRE_ALLOWANCE.current)}에서 ${manInt(RESCUE_FIRE_ALLOWANCE.draft)}으로, 위험근무수당 가산금을 월 2만원에서 3만원으로 올리는 내용이 담겼습니다. 최종 금액은 공포된 규정으로 확인하세요.`,
+          answer: ALLOWANCE_2027_CONFIRMED
+            ? `수당은 봉급표가 아니라 공무원수당규정에서 따로 정합니다. 2027년에는 인명구조·화재진화수당이 월 ${manInt(RESCUE_FIRE_ALLOWANCE.current)}에서 ${manInt(RESCUE_FIRE_ALLOWANCE.draft)}으로, 위험근무수당 가산금이 월 2만원에서 ${manInt(HAZARD_SURCHARGE_DRAFT)}으로 올랐습니다. 출동가산금의 1일 상한은 ${manInt(CIVIL_DISPATCH_DAILY_CAP_2026)} 그대로입니다.`
+            : `수당은 봉급표가 아니라 공무원수당규정에서 따로 정합니다. 인사혁신처가 2026년 12월 22일 예고한 개정안에는 인명구조·화재진화수당을 월 ${manInt(RESCUE_FIRE_ALLOWANCE.current)}에서 ${manInt(RESCUE_FIRE_ALLOWANCE.draft)}으로, 위험근무수당 가산금을 월 2만원에서 3만원으로 올리는 내용이 담겼습니다. 최종 금액은 공포된 규정으로 확인하세요.`,
         },
         {
-          question: "소방장·소방경은 2027년에 얼마를 받나요?",
-          answer: `확정 봉급표로 보면 소방장 10호봉은 2026년 ${fmt(SENIOR.base2026)}원에서 ${fmt(SENIOR.pay2027)}원, 소방경 20호봉은 ${fmt(CAPTAIN.base2026)}원에서 ${fmt(CAPTAIN.pay2027)}원이 됐습니다. 소방과 경찰은 별표 10 통합표를 함께 써서 계급별 금액이 같습니다.`,
+          question: "교대근무면 2027년에 얼마를 받나요?",
+          // 수당규정이 아직 공포되지 않았으면 수당과 단가가 2026년 것이라고 밝힌다
+          answer: ALLOWANCE_2027_CONFIRMED
+            ? `${SHIFT_ANSWER} 여기에 야간근무는 소방사 기준 1시간 ${fmt(SHIFT_PRICE.night)}원, 휴일근무는 하루 ${fmt(SHIFT_PRICE.holiday)}원이 더 붙습니다.`
+            : `${SHIFT_ANSWER} ${SHIFT_ANSWER_2026} 위험근무수당과 화재진화수당은 2026년 금액으로 계산했습니다.`,
         },
       ]
     : null;
@@ -201,7 +219,7 @@ const SCHEDULE = [
       }
     : {
         step: "4",
-        title: "국무회의 의결·별표 10 공포 — 연말~1월 초",
+        title: APPROVED ? "국무회의 의결 완료 — 공포 전" : "국무회의 의결·별표 10 공포 — 연말~1월 초",
         desc: "개정 공무원보수규정이 공포되면 소방사~소방정감의 호봉별 금액이 확정됩니다. 2026년 표는 2026년 1월 2일 공포됐습니다.",
         done: false,
       },
@@ -413,15 +431,31 @@ export default function FirefighterPay2027Page() {
 
               <h2 className="text-lg font-black text-navy mt-10 mb-3">소방 수당은 봉급 인상률과 별개</h2>
               <ul className="text-sm leading-7 text-muted-blue list-disc pl-5">
-                <li>
-                  <strong>인명구조·화재진화수당</strong> — 2026년 월 {manInt(RESCUE_FIRE_ALLOWANCE.current)}. 개정안은 월{" "}
-                  {manInt(RESCUE_FIRE_ALLOWANCE.draft)}으로 올립니다.
-                </li>
-                <li>
-                  <strong>위험근무수당</strong> — 2026년 월 {fmt(HAZARD_ALLOWANCE_2026)}원(갑종{" "}
-                  {manInt(CIVIL_HAZARD_ALLOWANCE_2026.gap)} + 가산금 {manInt(CIVIL_HAZARD_ALLOWANCE_2026.surcharge)}).
-                  개정안대로면 가산금이 {manInt(HAZARD_SURCHARGE_DRAFT)}이 되어 월 {manInt(HAZARD_DRAFT)}입니다.
-                </li>
+                {ALLOWANCE_2027_CONFIRMED ? (
+                  <>
+                    <li>
+                      <strong>인명구조·화재진화수당</strong> — 2027년 월 {manInt(RESCUE_FIRE_ALLOWANCE.draft)}(2026년 월{" "}
+                      {manInt(RESCUE_FIRE_ALLOWANCE.current)}).
+                    </li>
+                    <li>
+                      <strong>위험근무수당</strong> — 2027년 월 {manInt(HAZARD_DRAFT)}(갑종{" "}
+                      {manInt(CIVIL_HAZARD_ALLOWANCE_2026.gap)} + 가산금 {manInt(HAZARD_SURCHARGE_DRAFT)}). 2026년보다{" "}
+                      {manInt(HAZARD_DRAFT - HAZARD_ALLOWANCE_2026)} 올랐습니다.
+                    </li>
+                  </>
+                ) : (
+                  <>
+                    <li>
+                      <strong>인명구조·화재진화수당</strong> — 2026년 월 {manInt(RESCUE_FIRE_ALLOWANCE.current)}. 개정안은
+                      월 {manInt(RESCUE_FIRE_ALLOWANCE.draft)}으로 올립니다.
+                    </li>
+                    <li>
+                      <strong>위험근무수당</strong> — 2026년 월 {fmt(HAZARD_ALLOWANCE_2026)}원(갑종{" "}
+                      {manInt(CIVIL_HAZARD_ALLOWANCE_2026.gap)} + 가산금 {manInt(CIVIL_HAZARD_ALLOWANCE_2026.surcharge)}).
+                      개정안대로면 가산금이 {manInt(HAZARD_SURCHARGE_DRAFT)}이 되어 월 {manInt(HAZARD_DRAFT)}입니다.
+                    </li>
+                  </>
+                )}
                 <li>
                   <strong>화재진화·구조구급 출동가산금</strong> — 2026년 1일 상한{" "}
                   {manInt(CIVIL_DISPATCH_DAILY_CAP_2026)}. 긴급구조통제단 운영을 상시 맡는 소방공무원은 특수업무수당 월{" "}
@@ -433,11 +467,17 @@ export default function FirefighterPay2027Page() {
                 </li>
               </ul>
               <p className="text-sm leading-7 text-muted-blue mt-4">
-                개정안은 인사혁신처가 2026년 12월 22일 예고한{" "}
-                <a href={ALLOWANCE_DRAFT_NOTICE_URL} className="font-bold text-electric hover:underline" target="_blank" rel="noopener noreferrer">
-                  수당규정 개정안
-                </a>
-                이고, 2027년 1월 1일 이후 지급분부터 적용하는 내용입니다. 최종 금액은 공포된 규정으로 확인하세요.
+                {ALLOWANCE_2027_CONFIRMED ? (
+                  "오른 금액은 2027년 1월 1일 이후 지급분부터 적용됩니다. "
+                ) : (
+                  <>
+                    개정안은 인사혁신처가 2026년 12월 22일 예고한{" "}
+                    <a href={ALLOWANCE_DRAFT_NOTICE_URL} className="font-bold text-electric hover:underline" target="_blank" rel="noopener noreferrer">
+                      수당규정 개정안
+                    </a>
+                    이고, 2027년 1월 1일 이후 지급분부터 적용하는 내용입니다. 최종 금액은 공포된 규정으로 확인하세요.{" "}
+                  </>
+                )}
                 24시간 교대근무 부서는 초과근무수당 비중이 커서 같은 계급·호봉이라도 실수령 차이가 큽니다.
               </p>
             </section>
@@ -483,7 +523,7 @@ export default function FirefighterPay2027Page() {
               <div className="space-y-3">
                 {FAQ_ITEMS.map((item) => (
                   <details key={item.question} className="group p-5 bg-white rounded-2xl border border-canvas-200">
-                    <summary className="flex items-center justify-between cursor-pointer text-sm font-bold text-navy">
+                    <summary className="flex items-center justify-between cursor-pointer break-keep text-sm font-bold text-navy">
                       {item.question}
                       <ArrowRight className="w-4 h-4 text-electric transition-transform group-open:rotate-90" />
                     </summary>
@@ -569,6 +609,9 @@ export default function FirefighterPay2027Page() {
             </p>
           </section>
         )}
+
+        {/* 부서별 세후·교대근무 초과수당·1월 월급 (2026-12-26) — 모든 광고 아래 페이지 맨 끝 */}
+        <PaySections />
       </div>
     </main>
   );

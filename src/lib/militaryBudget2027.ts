@@ -21,9 +21,9 @@
 //
 // ★ 갱신 체크포인트: 공무원보수규정 개정 공포 후 각 행 status 를 '확정'으로 바꾸고
 //   (sourceUrl·sourceTitle·issuer·asOf 도 확정 원문으로 교체) 수치를 재대조한다.
-//   병 봉급 2027 이 공식 확정되면 ENLISTED_PAY_2027_LINE 을 확정 수치 행으로 바꾼다.
+//   상태 줄과 병 봉급 줄은 2027년 별표 13 이 militaryPayFull.ts 에 들어오면 저절로 확정 문장이 된다.
 
-import { MILITARY_OFFICER_STARTING_2026 } from "@/lib/civilServantPay";
+import { MILITARY_PAY_FULL } from "@/lib/militaryPayFull";
 
 export type MilitaryBudgetStatus = "정부안" | "확정";
 
@@ -97,13 +97,6 @@ export const MILITARY_BUDGET_2027_ROWS: ReadonlyArray<MilitaryBudget2027Row> = [
   },
 ];
 
-/** key 로 행을 찾는다 — 없으면 빌드에서 바로 실패(빈 값 렌더 방지). */
-export function militaryBudget2027Row(key: MilitaryBudget2027Key): MilitaryBudget2027Row {
-  const row = MILITARY_BUDGET_2027_ROWS.find((r) => r.key === key);
-  if (!row) throw new Error(`militaryBudget2027: '${key}' 행이 없습니다`);
-  return row;
-}
-
 /** 국방부 교차 확인 원문 — 5.9% 적용 대상(중·소위 및 중·하사 기본급)과 '기준 보수' 표현 */
 export const MILITARY_BUDGET_2027_MND_SOURCE = {
   title: "내년 국방예산 역대 최대폭 ↑…전작권 확보·자주국방 35% 증가",
@@ -124,24 +117,17 @@ export const MILITARY_BUDGET_2027_SOURCE = {
   asOf: BUDGET_AS_OF,
 } as const;
 
-/**
- * 상태 줄 — 날짜를 박아 두고, 봉급표 공포 전후 어느 날에 읽어도 맞는 말만 쓴다.
- * 공무원보수규정 개정 공포 뒤 공포일·금액으로 바꾼다.
- */
-export const MILITARY_BUDGET_2027_STATUS_LINE =
-  "2027년 국방예산은 2026-12-02 국회 통과 · 보도에 따르면 아래 네 항목은 정부 예산안대로 반영 · 호봉별 봉급은 공무원보수규정 공포로 확정";
+/** 2027년 별표 13 — 공포되어 자료에 들어오기 전에는 undefined */
+const TABLE_2027 = MILITARY_PAY_FULL[2027];
+const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
-// 병 봉급은 공무원보수규정 별표 13 개정으로 정해진다(2026년분: 2025-12-30 국무회의 의결, 2026-01-02 공포). 공포 전후
+/** 상태 줄 — 날짜를 박아 두고, 봉급표 공포 전후 어느 날에 읽어도 맞는 말만 쓴다. 2027년 표가 들어오면 공포일을 적는다. */
+export const MILITARY_BUDGET_2027_STATUS_LINE = `2027년 국방예산은 2026-12-02 국회 통과 · 보도에 따르면 아래 네 항목은 정부 예산안대로 반영 · 호봉별 봉급은 ${
+  TABLE_2027 ? `${TABLE_2027.amended} 공포된 공무원보수규정으로 확정` : "공무원보수규정 공포로 확정"
+}`;
+
+// 병 봉급은 공무원보수규정 별표 13 개정으로 정해진다(2026년분: 2025-12-30 국무회의 의결, 2026-01-02 공포). 공포 전에는
 // 어느 날에 읽어도 맞도록 '개정 전' 대신 무엇으로 정해지는지만 쓴다.
-export const ENLISTED_PAY_2027_LINE = "2027년 병 봉급은 공무원보수규정(별표 13) 개정 공포로 확정됩니다.";
-
-/** 2026 하사 1호봉 월 봉급 — civilServantPay(별표 13)에서 가져온다(리터럴 금지). */
-function findSergeantStartingPay2026(): number {
-  const row = MILITARY_OFFICER_STARTING_2026.find((r) => r.rank === "하사 1호봉");
-  if (!row || !(row.pay > 0)) {
-    throw new Error("militaryBudget2027: civilServantPay 에 '하사 1호봉' 2026 봉급이 없습니다");
-  }
-  return row.pay;
-}
-
-export const SERGEANT_STARTING_PAY_2026 = findSergeantStartingPay2026();
+export const ENLISTED_PAY_2027_LINE = TABLE_2027
+  ? `2027년 병 봉급은 이병 ${won(TABLE_2027.extra.이등병)}, 일병 ${won(TABLE_2027.extra.일등병)}, 상병 ${won(TABLE_2027.extra.상등병)}, 병장 ${won(TABLE_2027.extra.병장)}으로 확정됐습니다.`
+  : "2027년 병 봉급은 공무원보수규정(별표 13) 개정 공포로 확정됩니다.";

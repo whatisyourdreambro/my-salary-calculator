@@ -22,6 +22,7 @@ vi.mock("@/lib/payTablesFull2027", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/payTablesFull2027")>()),
   PAY_FULL_2027: null,
   PAY_2027_CONFIRMED: false,
+  PAY_APPROVAL_2027: null,
 }));
 vi.mock("@/components/CoupangBanner", () => ({ default: () => createElement("div", { "data-test-ad": "coupang" }) }));
 vi.mock("@/components/ShareButtons", () => ({ default: () => null }));

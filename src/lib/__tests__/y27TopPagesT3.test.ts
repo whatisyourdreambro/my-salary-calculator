@@ -40,9 +40,12 @@ const text = (html: string) => html.replace(/<[^>]+>/g, "").replace(/&#x27;/g, "
 describe("공무원 봉급 2027", () => {
   it("보수위 권고: 확인되지 않은 '표결 없는 첫'은 쓰지 않고, 초과근무수당 대상은 5~7급이다", () => {
     const page = readFileSync("src/app/civil-servant-pay-2027/page.tsx", "utf8");
-    expect(page).not.toMatch(/표결 없는|첫 합의 권고|① 5급 이하/);
-    expect(page.match(/① 5~7급/g)).toHaveLength(2);
-    expect(page).toContain("8·9급은 이미 60%");
+    const sections = readFileSync("src/app/civil-servant-pay-2027/PaySections.tsx", "utf8");
+    expect(page + sections).not.toMatch(/표결 없는|첫 합의 권고|① 5급 이하/);
+    expect(page.match(/① 5~7급/g)).toHaveLength(1);
+    // 페이지 끝의 옛 문단은 시간외 단가 글(#overtime)로 옮겼다(2026-12-26)
+    expect(sections).toContain("5~7급은");
+    expect(sections).toContain("8·9급은 이미 60%");
   });
 });
 
