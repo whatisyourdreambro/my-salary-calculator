@@ -24,6 +24,10 @@ class FakeObserver {
   disconnect() { this.targets.clear(); }
   /** 지켜보는 것만 알린다 */
   see(...els: unknown[]) { els.forEach((el) => this.part(el, 1, 1)); }
+  /** 지켜보던 자리에서 벗어났다 */
+  gone(el: unknown) {
+    if (this.targets.has(el)) this.notify([{ target: el, isIntersecting: false, boundingClientRect: { width: 0, height: 0 }, intersectionRect: { width: 0, height: 0 } }]);
+  }
   /** 너비와 높이의 이만큼이 화면에 있다 */
   part(el: unknown, wide: number, high: number) {
     if (!this.targets.has(el)) return;
@@ -121,39 +125,72 @@ describe("장면", () => {
     expect([close.state, clear.state]).toEqual(["", "wait"]);
   });
 
-  it("한꺼번에 12조각까지, 넘치면 끝난 모습 그대로. 시간이 지나면 다시 자리가 난다", async () => {
+  it("큰 장면은 자리를 맡아 두고 잠깐 기다렸다 시작한다. 작은 것은 자리가 모자라면 끝난 모습 그대로다", async () => {
     const { make } = stage();
     const { watchScenes } = await import("@/lib/motion/scene");
-    const list = [make(810, 5), make(850, 5), make(890, 5), make(930, 2)];
-    watchScenes(root(list));
-    const [enough, near] = FakeObserver.all;
-    near.see(...list);
-    enough.see(...list);
-    expect(list.map((el) => el.state)).toEqual(["go", "go", "", "go"]);
     const { runningCount } = await import("@/lib/motion/core");
-    expect(runningCount()).toBe(12);
-    // 조각이 정말 끝나야 자리가 난다 — 하나만 끝나면 다섯 자리
-    const later = [make(900, 6), make(940, 5)];
-    watchScenes(root(later));
-    const [enough2, near2] = FakeObserver.all.slice(2);
-    near2.see(...later);
-    list[0].finish();
-    await vi.waitFor(() => expect(runningCount()).toBe(7));
-    enough2.see(...later);
-    expect(later.map((el) => el.state)).toEqual(["", "go"]);
+    const [a, b, c, small] = [make(810, 5), make(850, 5), make(890, 5), make(930, 2)];
+    watchScenes(root([a, b, c, small]));
+    const [enough, near] = FakeObserver.all;
+    near.see(a, b, c, small);
+    expect(runningCount()).toBe(15); // 셋이 다섯 자리씩 맡아 두었다 — 엔진은 그동안 새 카드를 움직이지 않는다
+    enough.see(a, b, c, small);
+    // 맡아 둔 자리끼리는 막지 않는다. 열이 움직이는 동안 셋째는 기다리고, 작은 것은 그대로 보인다
+    expect([a, b, c, small].map((el) => el.state)).toEqual(["go", "go", "wait", ""]);
+    vi.advanceTimersByTime(300);
+    expect(c.state).toBe("wait");
+    a.finish();
+    await vi.waitFor(() => expect(runningCount()).toBe(10));
+    vi.advanceTimersByTime(100);
+    expect(c.state).toBe("go");
+    expect(runningCount()).toBe(10);
+  });
+
+  it("보이지 않은 채 휙 지나간 큰 장면은 맡아 둔 자리를 돌려준다. 아래로 멀어졌다 다시 오면 그때 움직인다", async () => {
+    const { make } = stage();
+    const { watchScenes } = await import("@/lib/motion/scene");
+    const { runningCount } = await import("@/lib/motion/core");
+    const big = make(900, 6);
+    watchScenes(root([big]));
+    const [enough, near] = FakeObserver.all;
+    near.gone(big); // 처음 지켜보기 시작할 때 오는 '아직 멀다'는 알림
+    expect([big.state, runningCount()]).toEqual(["", 0]);
+    near.see(big);
+    expect([big.state, runningCount()]).toEqual(["wait", 6]);
+    near.gone(big);
+    expect([big.state, runningCount(), enough.targets.size]).toEqual(["", 0, 0]);
+    near.see(big);
+    enough.see(big);
+    expect([big.state, runningCount(), near.targets.size]).toEqual(["go", 6, 0]); // 움직인 것은 다시 보지 않는다
+  });
+
+  it("끝내 자리가 나지 않으면 끝난 모습으로 두고 맡아 둔 자리를 돌려준다", async () => {
+    const { make } = stage();
+    const { watchScenes } = await import("@/lib/motion/scene");
+    const { hold, runningCount } = await import("@/lib/motion/core");
+    hold(10);
+    const big = make(900, 6);
+    watchScenes(root([big]));
+    const [enough, near] = FakeObserver.all;
+    near.see(big);
+    enough.see(big);
+    vi.advanceTimersByTime(700);
+    expect(big.state).toBe("wait");
+    vi.advanceTimersByTime(300);
+    expect([big.state, runningCount()]).toEqual(["", 10]);
   });
 
   it("엔진이 움직이는 것과 같은 셈이다 — 둘을 합쳐 12개를 넘지 않는다", async () => {
     const { make } = stage();
     const { watchScenes } = await import("@/lib/motion/scene");
     const { hold, runningCount } = await import("@/lib/motion/core");
-    hold(9); // 엔진의 카드 아홉
-    const [four, three] = [make(900, 4), make(950, 3)];
-    watchScenes(root([four, three]));
+    hold(10); // 엔진의 카드 열
+    const [three, two] = [make(900, 3), make(950, 2)];
+    watchScenes(root([three, two]));
     const [enough, near] = FakeObserver.all;
-    near.see(four, three);
-    enough.see(four, three);
-    expect([four.state, three.state, runningCount()]).toEqual(["", "go", 12]);
+    near.see(three, two);
+    enough.see(three, two);
+    expect([three.state, two.state, runningCount()]).toEqual(["", "go", 12]);
     // 첫 그림부터 움직이는 장면(load)도 끝날 때까지 자리를 차지한다
     const load = make(300, 11, 200, "load");
     hold(-12);

@@ -3,6 +3,7 @@
 //   QA_ROUTES=/a,/b 쪽 바꾸기 · QA_WIDTHS=390,1280 폭 바꾸기
 // 한 쪽마다
 //  1) 읽는 속도로 끝까지 스크롤하며 매 프레임 본다: 움직이는 것이 광고·광고를 품은 것·광고의 이웃이 아니고, 한꺼번에 12개를 넘지 않는다
+//     엔진(element.animate)이 움직이는 것과, CSS 로 움직이는 장면의 조각(막대·계단·메달 — src/lib/motion/scene.ts)을 함께 센다
 //  2) 다 멈춘 뒤 모든 요소의 자리·투명도·변형·글이 '동작 줄이기' 화면과 같다 — 움직임은 끝에 아무것도 남기지 않는다
 //  3) 접힌 칸 셋을 열고, 다시 닫아도 같다
 //  4) '동작 줄이기' 화면에서는 움직이는 것이 하나도 없다
@@ -38,7 +39,8 @@ const walk = (page, speed) => page.evaluate(async ([AD, speed]) => {
   const name = el => `${el.tagName.toLowerCase()} "${(el.textContent || '').trim().slice(0, 30)}"`;
   const look = () => {
     const ads = [...document.querySelectorAll(AD)].map(el => el.getBoundingClientRect()).filter(r => r.width && r.height);
-    const running = document.getAnimations().filter(a => a.timeline === document.timeline && a.playState === 'running' && !(a instanceof CSSTransition) && !(a instanceof CSSAnimation));
+    const running = document.getAnimations().filter(a => a.timeline === document.timeline && a.playState === 'running' && !(a instanceof CSSTransition)
+      && (!(a instanceof CSSAnimation) || /^ms-(run|climb|late)/.test(a.animationName)));
     out.most = Math.max(out.most, running.length);
     for (const a of running) {
       const el = a.effect.target;
