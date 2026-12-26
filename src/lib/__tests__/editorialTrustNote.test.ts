@@ -425,13 +425,14 @@ describe("대조일: 이미 있는 출처 값과 같다 (새 날짜를 만들지
 });
 
 describe("배치: layout 맨 끝(계산기·표·회사 페이지)", () => {
-  it.each(["/calc/samsung-bonus", "/calc/sk-hynix-bonus"])("%s: calc 광고 블록·공유·보도 요약·이어서 볼 내용 뒤 맨 끝", (path) => {
+  it.each(["/calc/samsung-bonus", "/calc/sk-hynix-bonus"])("%s: calc 광고 블록·공유·이어서 볼 내용 뒤 맨 끝", (path) => {
     const html = renderLayoutAt(path, CalcLayout);
     expect(html.indexOf('data-test="page-body"')).toBeLessThan(html.indexOf('data-test-ad="in-article"'));
     expectAfterEveryAd(html, 3);
-    // 두 상자는 이 두 계산기에서 늘 나온다 — 모든 광고 아래, 신뢰 상자 위
+    // 이 상자는 이 두 계산기에서 늘 나온다 — 모든 광고 아래, 신뢰 상자 위
     const lastAd = html.lastIndexOf("data-test-ad=");
-    for (const box of ['data-msy-module="calc-news-note"', 'data-msy-module="topic-next-steps"']) {
+    // 계산기 글(CalcArticle)은 next/dynamic 이라 이 서버 렌더에는 나오지 않는다 — 자리는 r5AfterAdsCalcLayout.test.ts 가 고정한다
+    for (const box of ['data-msy-module="topic-next-steps"']) {
       expect(html.indexOf(box), box).toBeGreaterThan(lastAd);
       expect(html.indexOf(box), box).toBeLessThan(html.indexOf(NOTE));
     }

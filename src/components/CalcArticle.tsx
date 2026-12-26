@@ -10,6 +10,9 @@ import type { ComponentType } from "react";
 
 export const CALC_ARTICLES: Readonly<Record<string, ComponentType>> = {
   "/calc/hd-hyundai-bonus": dynamic(() => import("@/components/calc-articles/hd-hyundai-bonus")),
+  "/calc/holiday-bonus": dynamic(() => import("@/components/calc-articles/holiday-bonus")),
+  "/calc/samsung-bonus": dynamic(() => import("@/components/calc-articles/samsung-bonus")),
+  "/calc/sk-hynix-bonus": dynamic(() => import("@/components/calc-articles/sk-hynix-bonus")),
 };
 
 export default function CalcArticle() {

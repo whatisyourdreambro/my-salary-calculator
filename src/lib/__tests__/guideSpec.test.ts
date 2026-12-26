@@ -41,6 +41,8 @@ import { hotBonusTaxComplete } from "@/lib/guides/hot-bonus-tax-complete";
 
 /** 재작성 완료 키퍼 — W3-A 가 재작성 커밋마다 슬러그를 추가한다 (2026-10-13 1차부터). */
 const KEEPERS: readonly string[] = [
+  // 2026-12-26 삼성 OPI 2027 — 사업부·계열사 표로 다시 씀
+  "samsung-opi-forecast-2027",
   // 1차(연말정산) — G1A
   "credit-card-deduction-30-40-strategy-2026",
   "parent-support-deduction-integration-2026",

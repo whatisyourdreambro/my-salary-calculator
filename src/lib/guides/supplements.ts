@@ -390,11 +390,45 @@ const specialBonusPoolSupplement = `
 <p>2026년 5월 삼성전자 임금협약 보도(지디넷·아시아경제·연합인포맥스)와 10월 7일 세부안 보도(한국경제·이투데이)는 DS부문 특별경영성과급 재원을 DS부문 영업이익의 10.5%로, 지급 조건을 2026~2028년 매년 DS 영업이익 200조원 이상으로 전합니다(보도 기준).</p>
 `;
 
-/** 삼성 OPI 2027 전망 글 — 본문 참고 상자는 상반기 TAI 까지라 하반기 지급률을 광고 아래에 더한다.
- *  출처: 지디넷코리아 2026-12-22 https://zdnet.co.kr/view?no=20261222150706 · 이투데이 https://www.etoday.co.kr/news/view/2664124 */
-const samsungOpiForecastSupplement = specialBonusPoolSupplement + `
-<h2>2026년 하반기 TAI 지급률</h2>
-<p>2026년 12월 22일 보도(지디넷·이투데이)에 따르면 12월 24일 지급분 하반기 TAI는 월 기본급 기준 메모리 100%, 시스템LSI·파운드리 75%, MX·VD 25%, 생활가전 12.5%입니다.</p>
+/** 삼성 OPI 2027 글 — 연봉별 세후 표와 출처(2026-12-26, 본문은 사업부·계열사 표) */
+const samsungOpiForecastSupplement = `
+<h2>연봉별 OPI 세후 금액</h2>
+<table class="w-full text-sm">
+<thead><tr><th>지급률</th><th>연봉 6,000만원</th><th>연봉 8,000만원</th><th>연봉 1억원</th></tr></thead>
+<tbody>
+<tr><td>50%</td><td>2,151만원</td><td>2,769만원</td><td>3,087만원</td></tr>
+<tr><td>47%</td><td>2,023만원</td><td>2,626만원</td><td>2,909만원</td></tr>
+<tr><td>41%</td><td>1,766만원</td><td>2,327만원</td><td>2,554만원</td></tr>
+<tr><td>36%</td><td>1,552만원</td><td>2,045만원</td><td>2,258만원</td></tr>
+<tr><td>12%</td><td>547만원</td><td>684만원</td><td>845만원</td></tr>
+</tbody>
+</table>
+<p>2027년에 받는다고 보고 2027년 보험료율로 셈했습니다. 본인 1인에 다른 공제가 없을 때, 연봉만 받는 해와 OPI까지 받는 해의 세금과 보험료 차이를 뺀 값입니다. 연봉 1억원이면 50%인 5,000만원 가운데 약 1,913만원이 빠집니다. 받는 달에 떼는 세금은 이와 다를 수 있고 2028년 초 연말정산에서 맞춰집니다. 다른 연봉은 <a href="/tools/finance/bonus">성과급 세금 계산기</a>에 연봉과 OPI 금액을 넣어 보세요.</p>
+<p><em>출처: CEO스코어데일리 2024년 12월 27일, 뉴시스 2025년 1월 17일, 연합뉴스 2025년 12월 30일·2026년 1월 16일·28일, 아주경제·지디넷코리아 2026년 1월 28일, 글로벌에픽 2026년 1월 12일, 머니투데이 2026년 2월 13일, 데일리메디 2026년 2월 2일, 뉴스1 2026년 5월 22일, EBN 2026년 7월 1일, 이투데이 2026년 9월 10일, SBS Biz 2026년 9월 23일, 아이뉴스24 2026년 12월 15일, 뉴스웨이 2026년 12월 23일 보도, DART 삼성전자 분기보고서. 회사 공식 발표 자료가 아닙니다.</em></p>
+`;
+
+/** LG전자 성과급 글 — 사업부까지 나눈 표와 출처(2026-12-26) */
+const lgBonusSupplement = `
+<h2>사업부까지 나눈 LG전자 지급률과 세후 — 2025년 실적분</h2>
+<table class="w-full text-sm">
+<thead><tr><th>사업부</th><th>기본급의 %</th><th>연봉 6,000만</th><th>연봉 8,000만</th><th>연봉 1억</th></tr></thead>
+<tbody>
+<tr><td>전장(VS)</td><td>539%</td><td>1,176</td><td>1,535</td><td>1,722</td></tr>
+<tr><td>공조 에어케어</td><td>445%</td><td>986</td><td>1,268</td><td>1,444</td></tr>
+<tr><td>공조 RAC</td><td>325%</td><td>741</td><td>926</td><td>1,122</td></tr>
+<tr><td>가전 리빙솔루션</td><td>320%</td><td>729</td><td>912</td><td>1,107</td></tr>
+<tr><td>공조 SAC, 공조 공통</td><td>275%</td><td>627</td><td>784</td><td>969</td></tr>
+<tr><td>가전 부품솔루션</td><td>225%</td><td>513</td><td>641</td><td>793</td></tr>
+<tr><td>공조 칠러</td><td>215%</td><td>490</td><td>613</td><td>757</td></tr>
+<tr><td>가전 공통</td><td>210%</td><td>479</td><td>598</td><td>740</td></tr>
+<tr><td>가전 키친솔루션</td><td>200%</td><td>456</td><td>570</td><td>705</td></tr>
+<tr><td>TV(MS)</td><td>47%</td><td>107</td><td>134</td><td>166</td></tr>
+</tbody>
+</table>
+<p>세 칸은 세후 금액(만원)입니다. 2027년에 받는다고 보고 2027년 보험료율로 셈했고, 본인 1인에 다른 공제가 없다고 보았습니다. 연봉 6,000만원의 기본급은 300만원, 8,000만원은 400만원, 1억원은 500만원입니다.</p>
+<p>바로 앞 2024년분은 리빙솔루션 470%, 에어솔루션과 부품솔루션 370%, 키친솔루션 280%, 홈뷰티 170%, 오디오 80%, 기업 간 거래(BS) 50%였습니다. 그 뒤 조직이 바뀌어 사업부 이름이 그대로 이어지지는 않습니다.</p>
+<p>LG 밖 회사들의 지급률은 <a href="/insights/bonus-payout-history-2026">대기업 성과급 실지급률</a>에서 기준별로 볼 수 있습니다.</p>
+<p><em>출처: 헤럴드경제 2024년 1월 26일, 연합뉴스·한국경제 2025년 1월 24일, SBS Biz·뉴스1·조선일보 2026년 1월 30일, 연합뉴스 2026년 1월 29일·2월 2일, 이투데이·디지털타임스 2026년 2월 2일, 이데일리 2026년 2월 4일, 뉴스1 2026년 2월 12일, 머니투데이 2026년 9월 1일, 파이낸셜뉴스 2026년 11월 28일 보도. 회사 공식 발표 자료가 아닙니다.</em></p>
 `;
 
 /** SK하이닉스 PS 2027 전망 글 — 위 재원 기준 보강 + 3분기 실적(2026-11-18, N2-guides-content-02 b01-F03). 본문은 상반기 98.2조원까지라
@@ -443,6 +477,7 @@ export const guideSupplements: Record<string, string> = {
   "four-major-insurance-complete": fourMajorInsuranceSupplement,
   "health-insurance-2026-guide": healthInsuranceGuideSupplement,
   "hl-mando-salary-2026": hlMandoSupplement,
+  "lg-hyundai-posco-bonus-2026": lgBonusSupplement,
   "kai-salary-2026": kaiSalarySupplement,
   "national-pension-strategy-2026": nationalPensionSupplement,
   "newlywed-tax-benefits-2026": newlywedTaxSupplement,

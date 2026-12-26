@@ -30,6 +30,7 @@
 //   목록(칩 있는 글 NO_SUPPLEMENT_ROWS · 칩 없는 글 본문 정정 CHIPLESS_BODY_ROWS)에 이유와 함께 있어야 한다. 서버 전용(클라이언트 번들에 싣지 않는다).
 // 테스트: src/lib/__tests__/guideSitemapDates.test.ts · relandR1Ledger.test.ts(R1 10편의 두 날짜) ·
 //   guideRevisionDates.test.ts(R1 10편의 실제 화면·OG·Article 출력) · rl08GuideFacts.test.ts(RL-08 칩 없는 5편의 ③ 행)
+import { GUIDE_SEASON_2027_DAY } from "./guideContentRevisions.season2027";
 import { RELAND_R1_PUSH } from "@/config/relandR1Push";
 import { getGuideContentDate } from "./guideContentRevisions";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "./guideReview20261225";
@@ -62,7 +63,7 @@ export const GUIDE_SITEMAP_ONLY_REVISED: Readonly<Record<string, string>> = {
   "national-pension-strategy-2026": RELAND_R1_PUSH,
   "four-major-insurance-complete": RELAND_R1_PUSH,
   "parental-leave-6plus6-2026": RELAND_R1_PUSH,
-  "sk-hynix-ps-forecast-2027": R4_GUIDES_EDIT_DAY, // R4 GUIDES 2026-11-18 (이전 RELAND_R1_PUSH)
+  "sk-hynix-ps-forecast-2027": GUIDE_SEASON_2027_DAY, // 2026-12-26 투표 경과를 세 줄로 줄임 — 칩은 폭이 넓어져 그대로 둔다
   "samsung-medison-salary-2026": RELAND_R1_PUSH,
   "hl-mando-salary-2026": RELAND_R1_PUSH,
   "sk-hynix-ps-cash-vs-stock-scenarios-2026": R4_GUIDES_EDIT_DAY, // R4 GUIDES 2026-11-18 (이전 RELAND_R1_PUSH)

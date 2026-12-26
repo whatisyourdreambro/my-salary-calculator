@@ -1,4 +1,5 @@
 // 마지막 광고 아래 표의 값이 계산기 자료와 같은지 대조한다 (2026-12-25)
+import { html as seollalArticle } from "@/components/calc-articles/holiday-bonus";
 import { describe, expect, it } from "vitest";
 import { CALC_AFTER_ADS_FACTS } from "@/components/CalcAfterAdsLink";
 import { OPI_LATEST } from "@/app/calc/samsung-bonus/opiData";
@@ -28,11 +29,11 @@ describe("성과급 허브의 실제 지급일 표", () => {
   });
 });
 
-describe("설 상여금 표", () => {
+describe("설 상여금 글", () => {
   it("2027년 설 연휴 날짜는 공휴일 자료와 같다", () => {
-    const text = rows("/calc/holiday-bonus").get("2027년 설 연휴")!;
     const days = HOLIDAYS[2027].filter((h) => h.date.startsWith("2027-02")).map((h) => Number(h.date.slice(8)));
-    for (const day of [Math.min(...days), Math.max(...days)]) expect(text).toContain(`${day}일(`);
-    expect(text).toContain("설날은 2월 7일(일)");
+    expect([Math.min(...days), Math.max(...days)]).toEqual([6, 9]);
+    expect(seollalArticle).toContain("2월 6~9일에 8시간 일하면");
+    expect(seollalArticle).toContain("설날(2월 7일)이 일요일이라 화요일인 9일이 대체공휴일입니다");
   });
 });

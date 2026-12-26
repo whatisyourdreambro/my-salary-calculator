@@ -4,6 +4,7 @@
 // ③④ /calc/samsung-bonus: 지급 시기·재원(DS부문)·원천징수 안내, 내부 자료처럼 보이는 표현('회의록'·'사내 공지'·'보도값 791%') 없음.
 //     계산기 보도 요약 상자는 calc/layout 의 맨 끝(모든 광고 아래)에만 있다.
 // 숫자: 노조 가정 추정과 비교하는 사이트 계산기 값(370조원·연봉 8천만원·OPI 50%)은 model.ts 산출값과 같아야 한다.
+import { html as samsungArticle } from "@/components/calc-articles/samsung-bonus";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -14,7 +15,7 @@ import { GUIDE_SITEMAP_ONLY_REVISED } from "@/lib/guideSitemapDates";
 import { SAMSUNG_DS_NEWS_SLUG, semiconductorBonusNews202610Guides } from "@/lib/guides/semiconductor-bonus-news-2026-10";
 import { isReleaseHeldBack } from "@/lib/guideReleaseHoldback";
 import { getGuideRelatedCalcs } from "@/lib/crossLink";
-import { CALC_NEWS_NOTES, calcNewsNoteFor } from "@/components/CalcNewsNote";
+import { calcNewsNoteFor } from "@/components/CalcNewsNote";
 import { computeDivisionPool, defaultDivisionCounts, defaultDivisionRatios, FIXED_OPI1_RATE, REFERENCE_SALARY } from "@/app/calc/samsung-bonus/model";
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");
@@ -51,7 +52,7 @@ describe("① 새 소식 글", () => {
 
   it("지급 시기는 주총 승인 전제, 1.6억원은 부문 공통분(40%)·2026년분부터(60% 보장만 2027년분부터) — 원래 세션 대조 A1·B2", () => {
     expect(guide!.content).toContain("3월 정기 주주총회에서 지급 안건이 승인되면");
-    expect(CALC_NEWS_NOTES["/calc/samsung-bonus"].points[0]).toContain("3월 정기 주총에서 지급 안건이 승인되면");
+    expect(samsungArticle).toContain("3월 정기 주주총회 의결 뒤 3월 말~4월 초");
     expect(guide!.content).toContain("사업부 몫(60%) 없이 부문 공통분(40%)만");
     for (const p of ["src/app/calc/samsung-bonus/page.tsx", "src/lib/guides/semiconductor-bonus-news-2026-09.ts"]) {
       expect(code(p), p).not.toContain("1억 6,000만원(2027년분부터)");
@@ -68,15 +69,14 @@ describe("① 새 소식 글", () => {
   });
 });
 
-describe("② 가이드 5편 광고 아래 보강(4편 + 삼성·SK 주식 성과급 비교 글의 지급 시기)", () => {
+describe("② 가이드 4편 광고 아래 보강(3편 + 삼성·SK 주식 성과급 비교 글의 지급 시기) — OPI 글은 2026-12-26 다시 써서 뺐다", () => {
   const SLUGS = [
     "samsung-vs-sk-hynix-stock-bonus-2026",
     "samsung-special-bonus-q3-preview-2027",
     "samsung-bonus-treasury-stock-15-trillion-2026",
     "samsung-opi-tai-complete-2026",
-    "samsung-opi-forecast-2027",
   ];
-  it("5편 모두 보강 맵에 있고 새 글로 링크한다(본문 정본은 그대로)", () => {
+  it("4편 모두 보강 맵에 있고 새 글로 링크한다(본문 정본은 그대로)", () => {
     expect(Object.keys(guideSupplementsSamsungDs202610).sort()).toEqual([...SLUGS].sort());
     for (const s of SLUGS) {
       expect(koGuides.some((g) => g.slug === s), s).toBe(true);
@@ -89,22 +89,8 @@ describe("② 가이드 5편 광고 아래 보강(4편 + 삼성·SK 주식 성�
     }
   });
 
-  // 2026-11-15 (facts-01): 10월 29일 실적 발표는 지난 일 — 미래형 문장을 발표 결과(영업이익 107조 4,405억원, 삼성전자 실적 발표)로.
-  // 사이트맵 날짜는 고친 날(guideSitemapDates.ts 행). 출처: 비즈워치 2026-10-29, 삼성전자 뉴스룸 2026-10-29.
-  it("OPI 전망 글 보강은 10월 29일 실적 발표를 지난 일로 적고, 사이트맵 행은 고친 날이다 (facts-01)", () => {
-    const opi = guideSupplementsSamsungDs202610["samsung-opi-forecast-2027"];
-    expect(opi).not.toContain("발표됩니다");
-    expect(opi).toContain("10월 8일 잠정치 107조 4,000억원");
-    expect(opi).toContain("10월 29일 삼성전자 실적 발표에서 107조 4,405억원으로 공시됐습니다");
-    // 10월 29일 발표를 적은 절의 제목도 10월 29일 기준이다(10월 8일 기준이라고 말하지 않는다)
-    expect(opi).toContain("<h2>2026년 10월 29일 기준 확인 사항</h2>");
-    expect(opi).not.toContain("10월 8일 기준");
-    // 2026-11-18 R4 GUIDES b01-M01 이 같은 글 본문(DS 24.9조)을 다시 고쳐 행이 그날로 늦춰졌다(하한 2026-11-15)
-    expect(GUIDE_SITEMAP_ONLY_REVISED["samsung-opi-forecast-2027"]).toBe("2026-11-18");
-    // 같은 맵의 다른 4편에는 10월 29일 이후를 미래형으로 적은 문장이 없다
-    for (const [slug, html] of Object.entries(guideSupplementsSamsungDs202610)) {
-      expect(html, slug).not.toMatch(/10월 29일[^.<]*발표됩니다/);
-    }
+  it("10월 29일 이후를 미래형으로 적은 문장이 없다", () => {
+    for (const [slug, html] of Object.entries(guideSupplementsSamsungDs202610)) expect(html, slug).not.toMatch(/10월 29일[^.<]*발표됩니다/);
   });
 });
 
@@ -123,14 +109,11 @@ describe("③④ /calc/samsung-bonus", () => {
     expect(code("src/app/calc/bonus-home-plan/page.tsx")).not.toContain("2027년 1월입니다");
   });
 
-  it("49.5% 원천징수 → 연말정산 안내는 계산기 맨 끝(모든 광고 아래) 보도 요약 상자에 있다", () => {
-    const item = calcNewsNoteFor("/calc/samsung-bonus/");
-    expect(item).not.toBeNull();
-    expect(item!.points.join(" ")).toMatch(/49\.5%.*원천징수.*연말정산/);
-    expect(item!.href).toBe(`/guides/${SAMSUNG_DS_NEWS_SLUG}`);
-    expect(item!.title + item!.points.join("") + item!.source).not.toMatch(INTERNAL);
-    // 2026-11-15 SEASONA: 같은 상자에 다른 계산기의 보도 요약이 더해졌다(calcNewsNotes1115.test.ts) — 삼성 항목이 첫 키인 것만 여기서 본다
-    expect(Object.keys(CALC_NEWS_NOTES)).toEqual(["/calc/samsung-bonus", "/calc/s-oil-bonus", "/calc/samsung-biologics-bonus", "/calc/sk-hynix-bonus", "/calc/hyundai-mobis-bonus", "/calc/gs-caltex-bonus", "/calc/sk-innovation-bonus", "/calc/posco-bonus", "/calc/doosan-enerbility-bonus", "/calc/samsung-sdi-bonus"]);
+  it("49.5% 원천징수 → 연말정산 안내는 계산기 맨 끝(모든 광고 아래) 글에 있다", () => {
+    expect(calcNewsNoteFor("/calc/samsung-bonus/")).toBeNull();
+    expect(samsungArticle).toMatch(/49\.5%[\s\S]*연말정산에서 돌려받습니다/);
+    expect(samsungArticle).toContain(`/guides/${SAMSUNG_DS_NEWS_SLUG}`);
+    expect(samsungArticle).not.toMatch(INTERNAL);
     expect(calcNewsNoteFor("/calc/kia-bonus")).toBeNull();
     // 주석을 뺀 소스로 본다 — 형제 사이의 JSX 주석이 아래 '맨 끝' 판정을 흐리지 않게
     const layout = code("src/app/calc/layout.tsx");
@@ -146,7 +129,7 @@ describe("③④ /calc/samsung-bonus", () => {
     );
   });
 
-  it("보도 요약 상자의 계산기 값(370조원·연봉 8천만원·OPI 50%)은 모델 산출값과 같다", () => {
+  it("새 소식 글의 계산기 값(370조원·연봉 8천만원·OPI 50%)은 모델 산출값과 같다", () => {
     expect(REFERENCE_SALARY).toBe(80_000_000);
     expect(FIXED_OPI1_RATE).toBe(50);
     const pool = computeDivisionPool(370, defaultDivisionCounts(), defaultDivisionRatios(), true);
@@ -155,8 +138,6 @@ describe("③④ /calc/samsung-bonus", () => {
       const won = row.total * 10_000 + REFERENCE_SALARY * (FIXED_OPI1_RATE / 100);
       return (won / 1e8).toFixed(2);
     };
-    const text = CALC_NEWS_NOTES["/calc/samsung-bonus"].points.join(" ");
-    expect(text).toContain(`약 ${eok("memory")}억·${eok("common")}억·${eok("foundry")}억원`);
     const guide = koGuides.find((g) => g.slug === SAMSUNG_DS_NEWS_SLUG)!;
     expect(eok("memory")).toBe("7.66");
     expect(guide.content).toContain("메모리 약 7억 6,600만원, 공통 약 5억 3,000만원, 파운드리·시스템LSI 약 2억 6,700만원");

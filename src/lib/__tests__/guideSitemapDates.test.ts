@@ -13,13 +13,15 @@ import { koGuides } from "@/lib/guidesContent";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { GUIDE_CONTENT_REVISED_REVIEW_1225, GUIDE_REVIEW_1225_DAY } from "@/lib/guideContentRevisions.review1225";
+import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_SEASON_2027_DAY } from "@/lib/guideContentRevisions.season2027";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 
 const TODAY_KST = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 const bySlug = new Map(koGuides.map((g) => [g.slug, g]));
-/** 2026-12-25 에 크게 다시 써서 화면 날짜까지 그날로 올린 글 — 아래 사이트맵 전용 규칙의 대상이 아니다 */
-const screenRaised = (slug: string) => slug in GUIDE_CONTENT_REVISED_REVIEW_1225;
+/** 2026-12-25 와 그 뒤(2027년 철 글)에 크게 다시 써서 화면 날짜까지 그날로 올린 글 — 아래 사이트맵 전용 규칙의 대상이 아니다 */
+const SCREEN_RAISED = { ...GUIDE_CONTENT_REVISED_REVIEW_1225, ...GUIDE_CONTENT_REVISED_SEASON_2027 };
+const screenRaised = (slug: string) => slug in SCREEN_RAISED;
 /** 2026-12-25 전체 점검에서 고친 글은 사이트맵 날짜가 그날보다 이르지 않다 */
 const withReview = (slug: string, day: string) => (GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
 // 링크 한 줄만 받은 보강 — 날짜를 올리지 않는다(lens-meta-F01 검증).
@@ -108,11 +110,12 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
 
   it("화면 날짜까지 올린 글 — 실제 글이고, 화면·사이트맵 날짜가 모두 그날이다", () => {
     expect(Object.keys(GUIDE_CONTENT_REVISED_REVIEW_1225).length).toBeGreaterThan(5);
-    for (const slug of Object.keys(GUIDE_CONTENT_REVISED_REVIEW_1225)) {
+    expect(GUIDE_REVIEW_1225_DAY < GUIDE_SEASON_2027_DAY && GUIDE_SEASON_2027_DAY <= TODAY_KST).toBe(true);
+    for (const [slug, day] of Object.entries(SCREEN_RAISED)) {
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
-      expect(getGuideContentDate(guide!), slug).toBe(GUIDE_REVIEW_1225_DAY);
-      expect(getGuideSitemapDate(guide!), slug).toBe(GUIDE_REVIEW_1225_DAY);
+      expect(getGuideContentDate(guide!), slug).toBe(day);
+      expect(getGuideSitemapDate(guide!), slug).toBe(day);
     }
   });
 
@@ -124,7 +127,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
       expect(screenRaised(slug) || getGuideContentDate(guide!) < GUIDE_FULL_REVIEW_DAY, slug).toBe(true);
-      expect(getGuideSitemapDate(guide!), slug).toBe(GUIDE_FULL_REVIEW_DAY);
+      expect([GUIDE_FULL_REVIEW_DAY, GUIDE_SEASON_2027_DAY], slug).toContain(getGuideSitemapDate(guide!));
     }
     // 기준 글(자동 광고 확인용)은 이번에도 손대지 않았다
     expect(GUIDE_FULL_REVIEW_SLUGS.has("nurse-salary")).toBe(false);
@@ -151,7 +154,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
     expect(rows).toHaveLength(Object.keys(GUIDE_SITEMAP_ONLY_REVISED).length);
     for (const { url, date } of rows) {
       const slug = url.slice("https://www.moneysalary.com/guides/".length);
-      expect(date, slug).toBe(withReview(slug, GUIDE_SITEMAP_ONLY_REVISED[slug]));
+      expect(date, slug).toBe(SCREEN_RAISED[slug] ?? withReview(slug, GUIDE_SITEMAP_ONLY_REVISED[slug]));
     }
   }, 35_000);
 });
@@ -202,7 +205,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "retirement-planning-30s": ["c8f0117f1e097b74", "2026-11-03"],
   "samsung-bonus-treasury-stock-15-trillion-2026": ["6eb9160a28aca510", "2026-11-20"],
   "samsung-medison-salary-2026": ["ecd2a15f74d1abae", "2026-11-03"],
-  "samsung-opi-forecast-2027": ["bc810ece1d035c34", "2026-12-25"],
+  "samsung-opi-forecast-2027": ["50d93eab67dbed93", "2026-12-26"],
   "samsung-opi-tai-complete-2026": ["995857fcfc051ca8", "2026-10-08"],
   "samsung-special-bonus-q3-preview-2027": ["7e7096d32bb41c17", "2026-11-20"],
   "samsung-vs-sk-hynix-stock-bonus-2026": ["8ee92a1823af7b1f", "2026-11-18"],
@@ -328,6 +331,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "youth-monthly-rent-support-2026": ["e50999d8bb169bc3", "2026-12-25"],
   "youth-subscription-60points-2026": ["7e7a1f0acf1c7741", "2026-12-25"],
   "cpa-salary-table-2026": ["ee44d499c5a3174d", "2026-12-25"],
+  "lg-hyundai-posco-bonus-2026": ["ed55bb364b7f8628", "2026-12-26"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);

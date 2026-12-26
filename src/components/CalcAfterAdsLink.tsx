@@ -385,26 +385,6 @@ export const CALC_AFTER_ADS_FACTS: ReadonlyMap<string, CalcAfterAdsFacts> = new 
       },
     },
   ],
-  // 2027년 설 날짜는 koreanHolidays.ts 와 같다. 설 상여금 조사: 중소기업중앙회 2026년(쿠키뉴스), 사람인 2025년 https://magazine.hankyung.com/business/article/202501219009b
-  [
-    "/calc/holiday-bonus",
-    {
-      title: "2027년 설 연휴와 설 상여금 기준",
-      columns: ["항목", "내용"],
-      rows: [
-        ["2027년 설 연휴", "2월 6일(토)~9일(화), 설날은 2월 7일(일)이고 9일은 대체공휴일"],
-        ["2026년 설 중소기업 평균", "정액 지급 기업 1인당 59만 3,000원, 지급 예정 46.8%(819곳)"],
-        ["2025년 설 기업 평균", "1인당 78만원 — 300인 이상 138만원, 100인 미만 74만원(1,194곳)"],
-        ["지급 의무", "취업규칙·단체협약·근로계약에 정한 경우에 있음"],
-        ["공무원 명절휴가비", "설·추석 각각 월봉급액의 60%"],
-      ],
-      note: "2025년 설 평균은 사람인 조사(한경비즈니스 2025년 1월 보도), 공무원 명절휴가비는 공무원수당 등에 관한 규정에 따른 비율입니다. 조사마다 대상 기업이 달라 두 평균을 그대로 비교할 수 없습니다.",
-      source: {
-        label: "쿠키뉴스 — 중소기업중앙회 2026년 설 자금 수요조사(2026년 2월 10일 보도)",
-        url: "https://www.kukinews.com/article/view/kuk202602100060",
-      },
-    },
-  ],
   // 값의 기준: opiData.ts(삼성전자 OPI), sk-hynix-bonus/psData.ts(PS), 각 회사 계산기 FAQ — 시험 y27AfterAdsFacts 가 대조한다
   [
     "/calc/bonus-calculators",

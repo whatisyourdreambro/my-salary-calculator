@@ -40,14 +40,14 @@ const FAQ_ITEMS = [
       "소득세법상 명절 상여금에 따로 정해진 비과세 한도는 없습니다. 비과세 근로소득은 소득세법 제12조 등 법에 열거된 항목뿐이고 명절 상여는 그 목록에 없어, 현금뿐 아니라 상품권·현물 선물로 받아도 근로의 대가인 상여(소득세법 제20조)로 근로소득에 포함됩니다.",
   },
   {
-    question: "100만원 미만이면 세금이 거의 안 붙는다고 들었는데요?",
+    question: "설 연휴에 일하면 수당은 얼마인가요?",
     answer:
-      `과세표준이 6% 구간이면 근로소득세액공제(산출세액의 55%)까지 반영돼 소득세 부담이 작습니다. 예를 들어 연봉 2,400만원에 명절 상여금 100만원이면 소득세 약 2만원 + 지방세 약 2천원 + 4대보험 약 ${HOLIDAY_FAQ_INSURANCE_MAN}만원으로 실수령 약 88만원, 연봉 9,000만원이면 실수령 약 71만원입니다. 본 계산기로 정확히 확인 가능합니다.`,
+      "2027년 최저시급 10,700원으로 8시간 일하면 5인 이상 사업장의 시급제는 하루 214,000원, 월급제는 월급과 별도로 128,400원입니다. 5인 미만은 일한 시간만큼인 85,600원입니다. 토요일인 2월 6일을 원래 무급으로 쉬는 회사에서는 시급제도 128,400원입니다.",
   },
   {
-    question: "명절 상여금 절세 방법은?",
+    question: "설 상여금, 안 주면 위법인가요?",
     answer:
-      "명절 상여금 자체의 절세는 어렵지만, 수령한 후 IRP에 추가 납입(연 900만 한도, 13.2~16.5% 세액공제)하면 연말정산 환급액을 키울 수 있습니다(그해 낸 소득세가 있어야 돌려받습니다).",
+      "근로기준법에는 상여금을 주라는 조항이 없어 규정과 관행으로 갈립니다. 취업규칙, 단체협약, 근로계약에 시기와 금액이 적혀 있거나 모든 직원에게 해마다 같은 방식으로 줘 온 돈이면 임금이므로 청구할 수 있습니다. 그때그때 형편에 따라 준 돈이라면 안 줘도 위법이 아닙니다.",
   },
   {
     question: "비정규직·아르바이트도 명절 상여금에 세금이 붙나요?",
@@ -73,11 +73,11 @@ const FAQ_ITEMS = [
 
 export const metadata: Metadata = buildToolMetadata({
   name: "명절·휴가비 상여금 세금 계산기",
-  // 2026-12-25 SEARCHINTENT-08: '설 상여금' 검색어가 제목 앞에 오게 직접 넘긴다(연도 없음). 공유 이미지는 name 을 쓰므로 그대로다.
-  title: "설 상여금·명절 보너스 세금 계산기 — 추석·휴가비 실수령액",
+  // 2026-12-25 SEARCHINTENT-08: '설 상여금' 검색어가 제목 앞에 오게 직접 넘긴다. 공유 이미지는 name 을 쓰므로 그대로다.
+  title: "2027 설 상여금 세후 금액표 — 안 줄 때, 연휴 수당",
   tagline: "설·추석 보너스와 여름휴가비 실수령액",
   description:
-    `2027년 설은 2월 7일(일)입니다. 설·추석 명절 상여금과 여름휴가비의 세금·4대보험을 ${CURRENT_RATES_YEAR}년 세법 기준으로 계산합니다. 연봉별 실수령 예시와 비과세 여부, 지급 의무까지 정리했습니다.`,
+    "설 상여금 30만~200만원을 연봉 3,000만~6,000만원에서 받으면 세후 얼마인지 표로 보입니다. 회사가 안 줄 때 따질 세 가지, 2027년 2월 6~9일에 일한 수당은 시급 10,700원으로 셈했습니다.",
   path: "/calc/holiday-bonus",
   keywords: [
     "명절 상여금",
@@ -129,28 +129,37 @@ export default function HolidayBonusPage() {
 
           <article className="prose prose-sm sm:prose-base dark:prose-invert max-w-none mb-10 mt-10">
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">
-              명절 상여금에 붙는 세금 종류
+              설 상여금 세후 금액표
             </h2>
-            <ul className="space-y-2 text-muted-blue dark:text-canvas-300">
-              <li><strong>소득세</strong>: 누진세율 6~45% (연봉 합산 기준)</li>
-              <li><strong>지방소득세</strong>: 소득세의 10%</li>
-              <li><strong>국민연금</strong>: {CURRENT_RATE_LABELS.pension} (연봉 7,908만원 상한, 2026.7~2027.6)</li>
-              <li><strong>건강보험</strong>: {CURRENT_RATE_LABELS.health} + 장기요양 {CURRENT_RATE_LABELS.ltcOfIncome}</li>
-              <li><strong>고용보험</strong>: {CURRENT_RATE_LABELS.employment}</li>
-            </ul>
+            <table className="ms-tight-table w-full text-sm tabular-nums">
+              <thead>
+                <tr>
+                  <th>상여금</th>
+                  <th>연봉 3,000만</th>
+                  <th>연봉 4,000만</th>
+                  <th>연봉 5,000만</th>
+                  <th>연봉 6,000만</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>30만원</td><td>25.3만</td><td>23.0만</td><td>22.8만</td><td>22.8만</td></tr>
+                <tr><td>50만원</td><td>42.2만</td><td>38.4만</td><td>38.0만</td><td>38.0만</td></tr>
+                <tr><td>100만원</td><td>84.4만</td><td>76.7만</td><td>76.0만</td><td>76.0만</td></tr>
+                <tr><td>200만원</td><td>168.1만</td><td>153.5만</td><td>152.0만</td><td>152.0만</td></tr>
+              </tbody>
+            </table>
 
             {/* 본문 중간 광고 */}
             <GuideMidAd />
 
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">
-              명절 상여금 vs 정기 보너스
+              무엇을 떼나
             </h2>
             {/* 2026-11-18 N2-calc-17 calc-02-F13: 정기·비정기 구분 없이 과세 근로소득이면 4대보험 보수에 들어간다
                 (국민연금법 시행령 제3조 — 소득세법 제20조 근로소득 − 비과세, 국민건강보험법 제70조·시행령 제33조 — 보수에 상여 포함).
                 비정기 격려금이면 연금이 빠질 수 있다던 종전 문장은 틀렸다. InArticleAd 위 — 종전 문단보다 모든 폭에서 줄 수가 같거나 적다. */}
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              명절 상여는 <strong>정기 상여금</strong>이든 <strong>비정기 격려금</strong>이든 과세 근로소득이면 4대보험
-              보수에 포함됩니다. 건강·고용보험은 다음 해 보수총액 정산 때, 국민연금은 이후 기준소득월액 결정 때 반영됩니다.
+              표는 2027년 요율, 본인 1명 기준입니다. 상여금은 연봉에 더해 소득세를 매기고 국민연금(연봉 7,908만원까지)·건강보험·고용보험료를 뗍니다. <strong>정기 상여금</strong>이든 <strong>비정기 격려금</strong>이든 같습니다.
             </p>
           </article>
 

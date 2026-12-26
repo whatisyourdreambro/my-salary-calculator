@@ -51,7 +51,7 @@ const SPLIT_PIN: Record<string, [number, number[], boolean]> = {
   "health-insurance-2026-guide": [5, [2], true],
   "year-end-tax-deductions-guide": [5, [2], true],
   "business-trip-expense-tax-2026": [2, [1], true],
-  "samsung-opi-forecast-2027": [9, [3, 6], false],
+  "samsung-opi-forecast-2027": [5, [2, 3], false], // 2026-12-26 사업부·계열사 표로 다시 씀(광고는 모든 폭에서 위로)
   "sk-hynix-ps-forecast-2027": [10, [3, 7], false],
   "parental-leave-6plus6-2026": [4, [2], true],
   "irp-pension-isa-comparison-2026": [7, [4], true],

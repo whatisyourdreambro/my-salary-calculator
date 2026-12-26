@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { CALC_ARTICLES } from "@/components/CalcArticle";
 import { CALC_NEWS_NOTES } from "@/components/CalcNewsNote";
 import { fitPhoneTables } from "@/lib/phoneTables";
+import { getCalculatorBySlug } from "@/lib/simpleCalculators";
 
 const DIR = "src/components/calc-articles";
 const slugs = readdirSync(DIR).filter((file) => file !== "ArticleBody.tsx").map((file) => file.replace(/\.tsx$/, ""));
@@ -27,13 +28,15 @@ describe("계산기별 글", () => {
   it.each(slugs)("%s: 출처가 있고, 빈칸이 없고, 표에 휴대폰용 클래스가 달려 있고, 안쪽 링크가 실재한다", async (slug) => {
     const html = await load(slug);
     expect(html).not.toMatch(/⟦|⟧|undefined|NaN|<script|<h1/);
+    expect(html).not.toMatch(/회의록|사내 ?공지|노조 ?공지|합의서 원문|블라인드/); // 공개된 보도와 공시만
     expect(html).toMatch(/출처|law\.go\.kr/);
     expect(fitPhoneTables(html, 32)).toBe(html);
     for (const [, href] of html.matchAll(/<a href="(\/[^"#?]*)/g)) {
       const guide = /^\/guides\/([a-z0-9-]+)$/.exec(href)?.[1];
       const company = /^\/salary-db\/([a-z0-9-]+)$/.exec(href)?.[1];
-      if (guide || company) continue; // 가이드·회사 주소는 아래 두 검사가 본다
-      expect(existsSync(`src/app${href}/page.tsx`), `${slug} → ${href}`).toBe(true);
+      if (guide || company) continue; // 가이드·회사 주소는 아래 검사가 본다
+      const simple = /^\/calc\/([a-z0-9-]+)$/.exec(href)?.[1];
+      expect(existsSync(`src/app${href}/page.tsx`) || Boolean(simple && getCalculatorBySlug(simple)), `${slug} → ${href}`).toBe(true);
     }
   });
 

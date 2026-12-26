@@ -14,10 +14,9 @@ const faqBlock = page.slice(page.indexOf("const FAQ_ITEMS"), page.indexOf("expor
 
 describe("HD현대중공업 2026 임단협 가결 — 접힌 FAQ (calc-02-F01)", () => {
   it("가결일·찬성률·타결 내용과 보도 출처, 성과급률 미발표", () => {
-    expect(faqBlock).toContain("2026년 임단협은 10월 27일 조합원 찬반투표(찬성 55.06%)로 가결됐습니다.");
-    expect(faqBlock).toContain("기본급 월 12만원 인상(호봉승급분 5만5천원 포함), 격려금 등 일시금 1,150만원+200%, 복지포인트 30만원");
-    expect(faqBlock).toContain("경향신문·서울파이낸스 2026-10-27~28 보도");
-    expect(faqBlock).toContain("2026년분 연말 성과급(비연봉제)은 2026년 12월 31일 지급 예정으로 보도됐고(전자신문 2026-12-17), 지급률 보도는 2026년 12월 25일까지 확인하지 못했습니다.");
+    expect(faqBlock).toContain("2026년 임단협은 10월 27일 조합원 투표에서 찬성 55.06%로 가결돼");
+    expect(faqBlock).toContain("기본급 월 12만원 인상(호봉승급분 5만 5,000원 포함), 일시금 1,150만원과 200%, 복지포인트 30만원");
+    expect(faqBlock).toContain("2026년분 연말 성과급은 2026년 12월 31일 지급 예정으로 보도됐고(전자신문 2026-12-17)");
     expect(faqBlock).toContain("9월 30일 1차 잠정합의안에서 빠졌고(뉴스토마토 2026-09-30 보도)");
     expect(faqBlock).toContain("2026년 임단협은 10/27 가결됐고, 2026년분 연말 성과급률은 이 계산기에 아직 반영하지 않았습니다.");
   });
