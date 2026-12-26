@@ -361,13 +361,30 @@
     },
     "/minimum-wage-2026": {
       "contentDate": "2026-12-25",
-      "reviewedAtCommit": "e405cb40368f01ce740e0c235f18cab282112e1d",
-      "reason": "cdf317603 (September 12) corrects hours-to-months conversion to MONTHLY_HOURS=209. Rehashed 2026-11-01 for the stage-2 release (origin/main 9c82ac01 plus B06 STR-05, 10/5 approval #5 re-approved 2026-11-01): mt-8 on the CTA cards under CalcResultAd so the first tap target sits 32px below the ad. Spacing only, so the 2026-09-12 date is retained. Full review 2026-12-25 (e405cb403, release of 2026-12-26): the visible text of this page changed. The rendered text of the published version (6121c9485) and of this version was compared page by page; wrong or outdated facts were corrected and texts for the year change were made true before and after 1 January 2027 (docs/ad-experiments.md, 2026-12-25). The date moves to 2026-12-25.",
+      "reviewedAtCommit": "0548cb2313b195d2313c4aed7218df3c3bbc4192",
+      "reason": "cdf317603 (September 12) corrects hours-to-months conversion to MONTHLY_HOURS=209. Rehashed 2026-11-01 for the stage-2 release (origin/main 9c82ac01 plus B06 STR-05, 10/5 approval #5 re-approved 2026-11-01): mt-8 on the CTA cards under CalcResultAd so the first tap target sits 32px below the ad. Spacing only, so the 2026-09-12 date is retained. Full review 2026-12-25 (e405cb403, release of 2026-12-26): the visible text of this page changed. The rendered text of the published version (6121c9485) and of this version was compared page by page; wrong or outdated facts were corrected and texts for the year change were made true before and after 1 January 2027 (docs/ad-experiments.md, 2026-12-25). The date moves to 2026-12-25. Rehashed 2026-12-26 (claude/y27-entry): only the label of the card that links to /new-employee-salary-2026 changed with that page (신입 초봉 순위, 회사가 직접 밝힌 금액), so the 2026-12-25 date is retained.",
       "dependencies": [],
       "files": [
         "src/app/minimum-wage-2026/page.tsx"
       ],
-      "sha256": "5a3f171ec982abf2236ac3f43c15adba84078465b73d0b43eb1585e844d70bbf"
+      "sha256": "c2b9c69b5c2f6e5bd2357e687bff004e5e9ed98f1360b6a2d50913e217b92d84"
+    },
+    "/new-employee-salary-2026": {
+      "contentDate": "2026-12-26",
+      "reviewedAtCommit": "0548cb2313b195d2313c4aed7218df3c3bbc4192",
+      "reason": "First ledger entry 2026-12-26 (claude/y27-entry). The main table was the site's own estimate (base pay plus average bonus, top 50); it is now the entry pay that companies state themselves in their sustainability reports and recruitment notices: 86 rows, 69 companies, each with its year, basis, source link and report page. Title, H1, lead sentence, meta description and the five folded questions are rewritten; the estimated top 50 is folded below the last ad and the three estimated top-ten lists are labelled as estimates. Ads keep their kind, order and place, and no ad is lower at any width from 320 to 1442 px. The data file and its grouping rules are listed as dependencies. The date moves from 2026-12-25 to 2026-12-26.",
+      "dependencies": [
+        "src/data/officialEntryPay.ts",
+        "src/lib/salary-data/officialEntryRanking.ts"
+      ],
+      "files": [
+        "src/app/new-employee-salary-2026/EntryMore.tsx",
+        "src/app/new-employee-salary-2026/EntryTables.tsx",
+        "src/app/new-employee-salary-2026/page.tsx",
+        "src/data/officialEntryPay.ts",
+        "src/lib/salary-data/officialEntryRanking.ts"
+      ],
+      "sha256": "fe02d46ab4d473603d28b4a858c1c2f1cca5de8e5961c3463d4bc3e70bfa185a"
     },
     "/year-end-tax": {
       "contentDate": "2026-12-25",

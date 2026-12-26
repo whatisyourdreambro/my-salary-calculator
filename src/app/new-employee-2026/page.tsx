@@ -2,7 +2,6 @@
 // 신입 연봉 협상 가이드 페이지 (시즌 중립)
 
 import type { Metadata } from "next";
-import { companyCountKo } from "@/config/site";
 import Link from "@/components/AppLink";
 import { TrendingUp, ArrowRight, Calculator, Building2 } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
@@ -181,8 +180,8 @@ export default function NewEmployee2026Page() {
  className="block p-6 bg-white border border-canvas-200 rounded-3xl text-navy hover:border-electric transition-colors"
  >
  <TrendingUp className="w-8 h-8 text-electric mb-3" />
- <h3 className="text-lg font-black mb-2">신입 초봉 TOP 50</h3>
- <p className="text-sm text-muted-blue">회사 {companyCountKo} 영끌 순위</p>
+ <h3 className="text-lg font-black mb-2">신입 초봉 순위</h3>
+ <p className="text-sm text-muted-blue">회사가 직접 밝힌 금액</p>
  </Link>
  <Link
  href="/"
