@@ -12,7 +12,7 @@ describe("연말정산 간소화 안내 (국세청 2026-12-16 안내)", () => {
   const g = guide("hometax-year-end-preview-2026");
   it("1월 일정이 국세청 안내와 같다", () => {
     expect(g.title).toBe("연말정산 간소화 1월 15일, 내가 할 일");
-    expect(g.description).toBe("연말정산 간소화는 2027년 1월 15일(금)에 열리고 일괄제공 동의는 19일(화)까지입니다.");
+    expect(g.content).toContain('<p class="lead">연말정산 간소화는 <strong>2027년 1월 15일(금)</strong>에 열리고');
     for (const row of [
       "<td>1월 14일</td><td>근로자 명단 등록</td>",
       "<td>1월 15일</td><td>간소화 개통</td>",

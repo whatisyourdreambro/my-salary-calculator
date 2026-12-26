@@ -73,8 +73,9 @@ describe("제목·설명·날짜", () => {
       expect(getGuideContentDate(g), g.slug).toBe(GUIDE_SEASON_2027_DAY);
     }
     for (const fact of ["연금계좌 900만원", "월세 1,000만원", "카드 300만원", "2027년 1월 15일"]) expect(LIMITS.metaDescription).toContain(fact);
-    // 간소화 글의 화면 요약(카드에도 나온다)은 검색 설명의 첫 문장이다
-    expect(SIMPLE.metaDescription!.startsWith(`${SIMPLE.description} `)).toBe(true);
+    // 간소화 글의 화면 요약(카드에도 나온다)은 검색 설명의 뒤 문장이다
+    expect(SIMPLE.description).toBe("이직, 퇴사, 부모님 자료처럼 경우별로 할 일과 동의 순서를 정리했습니다.");
+    expect(SIMPLE.metaDescription!.endsWith(` ${SIMPLE.description}`)).toBe(true);
     for (const fact of ["2027년 1월 15일(금)", "19일(화)까지", "이직, 퇴사, 부모님 자료"]) expect(SIMPLE.metaDescription).toContain(fact);
   });
 
