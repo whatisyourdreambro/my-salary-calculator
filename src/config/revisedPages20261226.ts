@@ -5,8 +5,8 @@
 const REVISED: ReadonlySet<string> = new Set(`
   /calc/bonus-calculators /calc/civil-servant-net-pay /calc/dependent-check /calc/hd-hyundai-bonus /calc/holiday-bonus /calc/january-bonus
   /calc/samsung-bonus /calc/sk-hynix-bonus /calc/smb-income-tax-break /civil-servant-pay-2026 /civil-servant-pay-2027 /firefighter-pay-2027
-  /industry/large-conglomerate /industry/semiconductor /insights/bonus-payout-history-2026 /military-pay-2026 /police-pay-2027 /public-institutions
-  /salary-db/ranking /teacher-pay-2027 /year-end-tax-2027
+  /industry/large-conglomerate /industry/semiconductor /insights/bonus-payout-history-2026 /military-pay-2026 /new-employee-salary-2026 /police-pay-2027
+  /public-institutions /salary-db/ranking /teacher-pay-2027 /year-end-tax-2027
 `.trim().split(/\s+/));
 
 export const isRevisedOn20261226 = (path: string): boolean => REVISED.has(path);
