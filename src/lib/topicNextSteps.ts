@@ -51,6 +51,8 @@ const destinations: Record<string, Omit<TopicLink, 'href'>> = {
   '/calc/sk-hynix-bonus': { title: 'SK하이닉스 성과급 계산기', description: '영업이익과 연봉을 넣어 PS·PI 성과급의 세전·세후 예상액을 계산하세요.' },
   // 2026-12-25 — 퇴직금 계산을 마친 사람이 이어 볼 글 두 편.
   '/retirement-pension-2026': { title: '퇴직연금 DB·DC·IRP 비교', description: '회사 제도별로 퇴직금이 어떻게 쌓이고 받을 때 무엇이 다른지 확인하세요.' },
+  // 2026-12-26 — 나라별 평균 연봉 순위로 새로 쓴 쪽. 연봉 자료를 보거나 해외 이직을 생각하는 사람에게.
+  '/global': { title: '나라별 평균 연봉 순위', description: 'OECD 33개국의 평균 연봉과 미국·일본·중국·베트남 월급, 나라별 세후를 비교하세요.' },
   '/guides/severance-pay-guide': { title: '퇴직금·퇴직연금 받는 순서', description: '퇴직금 계산법과 IRP로 옮기는 절차, 세금을 미루는 방법을 정리했습니다.' },
 };
 
@@ -65,8 +67,8 @@ export const TOPIC_NEXT_STEPS: Record<string, readonly string[]> = {
   '/calc/bonus-home-plan': ['/hub/real-estate', '/hub/fire', '/money-check'],
   '/hub/real-estate': ['/calc/bonus-home-plan', '/tools/real-estate', '/hub/fire'],
   '/hub/fire': ['/basic-pension-2026', '/health-checkup-2026', '/health-insurance-2026'],
-  '/hub/career': ['/insights', '/public-institutions', '/civil-servant-pay-2027'],
-  '/insights': ['/hub/career', '/hub/real-estate', '/calc/2026-year'],
+  '/hub/career': ['/insights', '/public-institutions', '/civil-servant-pay-2027', '/global'],
+  '/insights': ['/hub/career', '/hub/real-estate', '/calc/2026-year', '/global'],
   '/basic-pension-2026': ['/health-checkup-2026', '/health-insurance-2026', '/hub/fire'],
   '/health-checkup-2026': ['/basic-pension-2026', '/health-insurance-2026'],
   '/health-insurance-2026': ['/health-checkup-2026', '/basic-pension-2026', '/year-end-tax-settlement-2026'],
