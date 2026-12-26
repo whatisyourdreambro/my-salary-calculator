@@ -42,8 +42,8 @@ export default function PayQuick() {
       className="grid gap-x-8 gap-y-2 border-t border-border pt-5 sm:grid-cols-3 sm:items-center lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
       <div data-ms-enter="" className="whitespace-nowrap">
         <p className="text-sm leading-5 text-muted-foreground sm:leading-4 lg:leading-5">연봉 <b data-q="annual" className="font-bold text-foreground">{annual[START]}</b>이면 한 달에 약</p>
-        <p className="mt-1 flex items-baseline gap-1 text-foreground sm:mt-0 lg:mt-1">
-          <span data-q="net"><Reels text={net[START]} className="text-4xl font-extrabold tracking-tight text-link sm:text-[1.375rem] lg:text-4xl" /></span>
+        <p className="mt-1 flex items-baseline gap-1 text-foreground sm:mt-0 sm:h-7 lg:mt-1 lg:h-auto">
+          <span data-q="net"><Reels text={net[START]} className="text-4xl font-extrabold tracking-tight text-link sm:text-[1.375rem] sm:leading-7 lg:text-4xl" /></span>
           <span className="text-lg font-bold sm:text-base lg:text-lg">만원</span>
         </p>
       </div>

@@ -500,8 +500,8 @@ export default function ExchangeRateImpactCalculator() {
                 />
               </div>
 
-              {/* Currency pair + date */}
-              <div className="grid grid-cols-2 gap-4">
+              {/* Currency pair + date — 휴대폰에서는 한 줄에 하나씩(나란히 두면 통화 이름과 날짜 끝이 잘렸다) */}
+              <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 min-[480px]:gap-4">
                 <div>
                   <label htmlFor="exchange-comparison-currency" className="text-xs font-bold text-primary uppercase tracking-wider mb-1 block">
                     비교 통화

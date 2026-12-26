@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import AnimatedNumber from "@/components/AnimatedNumber";
+import StepRow from "@/components/pay/StepRow";
 import CurrencyInput from "./CurrencyInput";
 import { calculateNetSalary } from "@/lib/calculator";
 import type { CalculationResult } from "@/lib/calculator";
 import { CURRENT_RATE_LABELS, CURRENT_RATES_YEAR, type RateYear } from "@/config/currentRates";
-import { Download, HelpCircle, Info } from "lucide-react";
+import { Download, HelpCircle, Info, Maximize2, Minimize2 } from "lucide-react";
 
 const parseNumber = (str: string) => Number(str.replace(/,/g, ""));
 
@@ -34,11 +35,11 @@ const DeductionItem = ({ label, amount, tooltip }: { label: string; amount: numb
 );
 
 export default function PayStubGenerator() {
- const dependentsId = useId();
  const [salaryInput, setSalaryInput] = useState("50,000,000");
  const [nonTaxableInput, setNonTaxableInput] = useState("200,000");
  const [dependents, setDependents] = useState(1);
  const payStubRef = useRef<HTMLDivElement>(null);
+ const [large, setLarge] = useState(false);
  const deskRef = useRef<HTMLDivElement>(null);
  const paperRef = useRef<HTMLDivElement>(null);
 
@@ -47,10 +48,10 @@ export default function PayStubGenerator() {
  const desk = deskRef.current;
  const paper = paperRef.current;
  if (!desk || !paper || typeof ResizeObserver === "undefined") return;
- const observer = new ResizeObserver(([entry]) => { paper.style.setProperty("zoom", String(Math.min(1, entry.contentRect.width / PAPER_WIDTH))); });
+ const observer = new ResizeObserver(([entry]) => { paper.style.setProperty("zoom", String(large ? 1 : Math.min(1, entry.contentRect.width / PAPER_WIDTH))); });
  observer.observe(desk);
  return () => observer.disconnect();
- }, []);
+ }, [large]);
 
  const result: CalculationResult = useMemo(() => {
  const annualSalary = parseNumber(salaryInput);
@@ -112,21 +113,7 @@ export default function PayStubGenerator() {
  onValueChange={setNonTaxableInput}
  quickAmounts={[100000, 200000]}
  />
- <div className="space-y-2">
- <label htmlFor={dependentsId} className="text-sm font-medium text-muted-foreground">부양가족 수 (본인 포함)</label>
- <div className="flex items-center gap-4">
- <input
- id={dependentsId}
- type="range"
- min="1"
- max="11"
- value={dependents}
- onChange={(e) => setDependents(Number(e.target.value))}
- className="flex-1 accent-primary h-2 bg-secondary rounded-lg appearance-none cursor-pointer"
- />
- <span className="font-bold w-8 text-center">{dependents}명</span>
- </div>
- </div>
+ <StepRow label="부양가족 수 (본인 포함)" name="부양가족 수" value={dependents} min={1} max={11} onChange={setDependents} />
 
  <button
  type="button"
@@ -146,7 +133,7 @@ export default function PayStubGenerator() {
 
  {/* Pay Stub Preview Section */}
  <div className="lg:col-span-8 bg-secondary/50 p-4 sm:p-8 rounded-3xl border border-border">
- <div ref={deskRef} className="flex justify-center overflow-hidden">
+ <div ref={deskRef} className={large ? "overflow-x-auto" : "flex justify-center overflow-hidden"}>
  <div ref={paperRef}>
  <div
  ref={payStubRef}
@@ -244,13 +231,13 @@ export default function PayStubGenerator() {
  </div>
 
  {/* Net Pay Section */}
- <div className="bg-electric text-white p-6 rounded-xl flex justify-between items-center relative overflow-hidden">
- <div className="absolute inset-0 bg-gradient-to-r from-[#EDF1F5] to-[#DDE4EC] z-0" />
- <div className="relative z-10">
- <p className="text-faint-blue text-sm mb-1">실 수령액 (Net Pay)</p>
+ {/* 파란 바탕 위에 밝은 띠를 덮어 두어 왼쪽 글이 흰색으로 묻혀 있었다(2026-12-27) — 밝은 띠만 남긴다 */}
+ <div className="bg-canvas p-6 rounded-xl flex justify-between items-center">
+ <div>
+ <p className="text-muted-blue font-semibold text-sm mb-1">실 수령액 (Net Pay)</p>
  <p className="text-xs text-faint-blue">귀하의 노고에 감사드립니다.</p>
  </div>
- <div className="relative z-10 text-right">
+ <div className="text-right">
  <span className="text-3xl font-black tracking-tight text-primary">
  <AnimatedNumber value={result.monthlyNet} ms={760} />
  </span>
@@ -267,7 +254,7 @@ export default function PayStubGenerator() {
  <div className="flex flex-col items-center relative">
  <span className="font-sans font-bold text-lg text-navy mb-2 z-10">머니샐러리 (예시)</span>
  <div className="relative">
- <div className="w-16 h-16 border-4 border-canvas rounded-full flex items-center justify-center opacity-80 rotate-[-15deg]">
+ <div data-ms-enter="stamp" className="w-16 h-16 border-4 border-canvas rounded-full flex items-center justify-center opacity-80 rotate-[-15deg]">
  <span className="text-electric font-sans font-black text-sm">머니<br />샐러리<br />인</span>
  </div>
  </div>
@@ -276,6 +263,11 @@ export default function PayStubGenerator() {
  </div>
  </div>
  </div>
+ {/* 600px 종이가 그대로 들어가는 폭에서는 필요 없다 */}
+ <button type="button" aria-pressed={large} onClick={() => setLarge(!large)} className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card text-sm font-bold text-foreground min-[712px]:hidden">
+ {large ? <Minimize2 size={16} aria-hidden="true" /> : <Maximize2 size={16} aria-hidden="true" />}
+ {large ? "한눈에 보기" : "크게 보기"}
+ </button>
  </div>
  </div>
  </div>

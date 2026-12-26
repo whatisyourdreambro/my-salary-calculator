@@ -101,7 +101,7 @@ function AnnualTable2027() {
         }
         finder
         description={<TableFinder word="연봉" ticks={ANNUAL_TICKS} rows={TABLE_ROWS.map((row) => ({ shown: row.preTax, annual: row.preTax, net: row.monthlyNet }))}
-          note="2027년부터 국민연금 요율이 오릅니다." />}
+          note={<span className="max-[508px]:hidden">2027년부터 국민연금 요율이 오릅니다.</span>} />}
       />
 
       <div className="page-width -mt-20 relative z-10">

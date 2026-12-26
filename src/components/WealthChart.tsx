@@ -14,7 +14,28 @@ import {
  ReferenceLine,
 } from "recharts";
 import { calculateWealthProjection } from "@/lib/wealthCalculator";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import MoneySlider from "@/components/pay/MoneySlider";
+import type { PayScale } from "@/lib/payScale";
 import { TrendingUp, Target } from "lucide-react";
+
+const steps = (from: number, to: number, step: number): PayScale => ({ amounts: Array.from({ length: (to - from) / step + 1 }, (_, i) => from + i * step), ticks: [] });
+const SAVINGS = steps(0, 100, 5);
+const RETURNS = steps(1, 20, 1);
+const COLORS = { growth: "var(--pay-net)", simple: "hsl(var(--muted-foreground))" };
+
+/** 이름과 값 한 줄 + 44px 막대. 종전 막대는 높이가 8px 이라 손가락으로 잡기 어려웠다 */
+function Slide({ label, unit, scale, value, onChange }: { label: string; unit: string; scale: PayScale; value: number; onChange: (value: number) => void }) {
+ return (
+ <div>
+ <div className="flex justify-between">
+ <span className="text-sm font-bold text-muted-blue">{label}</span>
+ <span className="text-sm font-bold tabular-nums text-link">{value}{unit}</span>
+ </div>
+ <MoneySlider scale={scale} index={Math.max(0, scale.amounts.indexOf(value))} label={`${label} 막대`} tip={`${value}${unit}`} valueText={`${label} ${value}${unit}`} onIndex={(index) => onChange(scale.amounts[index])} />
+ </div>
+ );
+}
 
 interface WealthChartProps {
  monthlyNetSalary: number;
@@ -75,45 +96,18 @@ export default function WealthChart({ monthlyNetSalary }: WealthChartProps) {
  <h2 className="text-2xl font-bold text-foreground flex items-center gap-2 md:whitespace-nowrap">
  <TrendingUp /> 자산 성장 시뮬레이션
  </h2>
- <p className="text-faint-blue text-sm">월 {formatKRW(monthlySavings)}원씩 투자하면 미래의 내 자산은?</p>
+ <p className="text-faint-blue text-sm">월 <AnimatedNumber value={monthlySavings} format={formatKRW} suffix="원씩" /> 투자하면 미래의 내 자산은?</p>
  </div>
  <div className="flex items-center gap-2 bg-canvas px-4 py-2 rounded-xl border border-electric">
  <Target className="text-electric" size={20} />
- <span className="text-sm font-semibold text-link">목표: {formatKRW(fireGoal)}원</span>
+ <span className="text-sm font-semibold text-link">목표: <AnimatedNumber value={fireGoal} format={formatKRW} suffix="원" /></span>
  </div>
  </div>
 
  {/* Sliders Area */}
- <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
- <div className="space-y-3">
- <div className="flex justify-between">
- <label htmlFor={`${fieldId}-savings`} className="text-sm font-bold text-muted-blue">저축률</label>
- <span className="text-sm font-bold text-link">{savingsRate}%</span>
- </div>
- <input id={`${fieldId}-savings`}
- type="range"
- min="0"
- max="100"
- value={savingsRate}
- onChange={(e) => setSavingsRate(Number(e.target.value))}
- className="w-full h-2 bg-canvas-deeper rounded-lg appearance-none cursor-pointer accent-[#0F4C81]"
- />
- </div>
-
- <div className="space-y-3">
- <div className="flex justify-between">
- <label htmlFor={`${fieldId}-return`} className="text-sm font-bold text-muted-blue">기대 수익률 (연)</label>
- <span className="text-sm font-bold text-primary">{annualReturn}%</span>
- </div>
- <input id={`${fieldId}-return`}
- type="range"
- min="1"
- max="20"
- value={annualReturn}
- onChange={(e) => setAnnualReturn(Number(e.target.value))}
- className="w-full h-2 bg-canvas-deeper rounded-lg appearance-none cursor-pointer accent-green-500"
- />
- </div>
+ <div data-ms-live="" className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-2">
+ <Slide label="저축률" unit="%" scale={SAVINGS} value={savingsRate} onChange={setSavingsRate} />
+ <Slide label="기대 수익률 (연)" unit="%" scale={RETURNS} value={annualReturn} onChange={setAnnualReturn} />
 
  <div className="space-y-3">
  <div className="flex justify-between">
@@ -134,21 +128,26 @@ export default function WealthChart({ monthlyNetSalary }: WealthChartProps) {
  </div>
  </div>
 
- {/* Chart */}
- <div className="h-[350px] w-full">
+ {/* Chart — 막대가 커진 만큼 그래프를 낮췄다(합친 높이는 종전 이하) */}
+ <div className="relative h-[310px] w-full">
+ {/* 답을 글로도 — 트로피가 왼쪽에 서는 해에는 오른쪽 위로 비킨다 */}
+ <p className={`pointer-events-none absolute top-0 z-10 leading-tight ${fireYear && fireYear.year < 16 ? "right-2 text-right" : "left-2"}`}>
+ <span className="block text-xs font-semibold text-muted-foreground">30년 뒤</span>
+ <b className="whitespace-nowrap text-2xl font-black tracking-tight text-link"><AnimatedNumber value={data[data.length - 1].compoundGrowth} format={formatKRW} suffix="원" /></b>
+ </p>
  <ResponsiveContainer width="100%" height="100%">
  <AreaChart data={data} margin={{ top: 56, right: 30, left: 0, bottom: 14 }}>
  <defs>
  <linearGradient id="colorGrowth" x1="0" y1="0" x2="0" y2="1">
- <stop offset="5%" stopColor="#FFD700" stopOpacity={0.4} />
- <stop offset="95%" stopColor="#FFD700" stopOpacity={0} />
+ <stop offset="5%" stopColor={COLORS.growth} stopOpacity={0.28} />
+ <stop offset="95%" stopColor={COLORS.growth} stopOpacity={0} />
  </linearGradient>
  <linearGradient id="colorSimple" x1="0" y1="0" x2="0" y2="1">
- <stop offset="5%" stopColor="#7A9AB5" stopOpacity={0.2} />
- <stop offset="95%" stopColor="#7A9AB5" stopOpacity={0} />
+ <stop offset="5%" stopColor={COLORS.simple} stopOpacity={0.2} />
+ <stop offset="95%" stopColor={COLORS.simple} stopOpacity={0} />
  </linearGradient>
  </defs>
- <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+ <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
  <XAxis 
  dataKey="year" 
  axisLine={false} 
@@ -187,22 +186,22 @@ export default function WealthChart({ monthlyNetSalary }: WealthChartProps) {
  <Area
  type="monotone"
  dataKey="simpleSavings"
- stroke="#7A9AB5"
+ stroke={COLORS.simple}
  strokeWidth={2}
  fillOpacity={1}
  fill="url(#colorSimple)"
  name="단순 저축"
- animationDuration={1500}
+ animationDuration={600}
  />
  <Area
  type="monotone"
  dataKey="compoundGrowth"
- stroke="#FFD700"
+ stroke={COLORS.growth}
  strokeWidth={4}
  fillOpacity={1}
  fill="url(#colorGrowth)"
  name="복리 성장"
- animationDuration={2000}
+ animationDuration={600}
  />
  
  {/* Fire Goal Reference Line */}
@@ -214,9 +213,11 @@ export default function WealthChart({ monthlyNetSalary }: WealthChartProps) {
  label={({ viewBox }) => (
  <g>
  <MungGoalMarker viewBox={viewBox} />
+ {/* 늦게 닿는 해에는 글을 선 왼쪽에 — 오른쪽은 가파른 곡선이 지나가 겹친다 */}
  <text 
- x={viewBox.x + 5} 
+ x={viewBox.x + (fireYear.year < 12 ? 6 : -6)} 
  y={viewBox.y + 20} 
+ textAnchor={fireYear.year < 12 ? "start" : "end"}
  fill="#b57642" 
  fontSize="12" 
  fontWeight="bold"

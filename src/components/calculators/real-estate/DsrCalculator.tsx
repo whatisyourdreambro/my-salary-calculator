@@ -3,6 +3,8 @@
 import { useId, useState } from "react";
 import { Building2, Calculator, Info } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
+import { readWon } from "@/lib/parseMoney";
+import Meter from "@/components/motion/Meter";
 export default function DsrCalculator() {
  const fieldId = useId();
  const [income, setIncome] = useState("");
@@ -33,6 +35,7 @@ export default function DsrCalculator() {
  <div>
  <label htmlFor={`${fieldId}-income`} className="block text-sm font-bold mb-2">연소득 (원)</label>
  <NumberInput
+ readText={readWon}
  id={`${fieldId}-income`}
  type="text"
  inputMode="numeric"
@@ -47,6 +50,7 @@ export default function DsrCalculator() {
  <div>
  <label htmlFor={`${fieldId}-principal`} className="block text-sm font-bold mb-2">연간 원금 상환액</label>
  <NumberInput
+ readText={readWon}
  id={`${fieldId}-principal`}
  type="text"
  inputMode="numeric"
@@ -59,6 +63,7 @@ export default function DsrCalculator() {
  <div>
  <label htmlFor={`${fieldId}-interest`} className="block text-sm font-bold mb-2">연간 이자 상환액</label>
  <NumberInput
+ readText={readWon}
  id={`${fieldId}-interest`}
  type="text"
  inputMode="numeric"
@@ -78,12 +83,14 @@ export default function DsrCalculator() {
  </button>
 
  {dsr !== null && (
- <div className="animate-fade-in-up bg-canvas rounded-xl p-6 text-center border border-electric">
+ <div className="animate-fade-in-up bg-canvas rounded-xl p-4 text-center border border-electric">
  <p className="text-sm text-faint-blue mb-1">당신의 DSR은</p>
  <p className="text-4xl font-black text-electric">
  {dsr.toFixed(2)}%
  </p>
- <div className="mt-4 text-xs text-faint-blue text-left bg-white/20 p-3 rounded-lg">
+ {/* 막대 자리는 상자 여백을 줄여 냈다 — 결과 높이는 종전 그대로 */}
+ <Meter value={dsr / 100} color="var(--pay-tax)" className="mt-3 h-3" />
+ <div className="mt-2 text-xs text-faint-blue text-left bg-white/20 p-3 rounded-lg">
  <p className="font-bold mb-1 flex items-center gap-1"><Info className="w-3 h-3" /> 참고</p>
  <p>입력한 연간 원금·이자의 합계를 연소득으로 나눈 비율입니다. 대출별 산입 기준·규제 상한·승인 한도는 자동 판정하지 않습니다.</p>
  </div>

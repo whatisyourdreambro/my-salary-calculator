@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import NumberInput from "@/components/NumberInput";
 import MoneySlider from "@/components/pay/MoneySlider";
 import { formatManwonKorean } from "@/lib/manwonFormat";
-import { likelyManwon, readMoney } from "@/lib/parseMoney";
+import { likelyManwon, readWon } from "@/lib/parseMoney";
 import { nearestIndex, type PayScale } from "@/lib/payScale";
 
 interface MoneyInputProps {
@@ -53,7 +53,6 @@ function inWords(won: number): string {
 
 /** 100 → "100만", 1000 → "1천만" */
 const stepText = (manwon: number) => (manwon % 1000 ? `${manwon}만` : `${manwon / 1000}천만`);
-const readText = (text: string) => { const won = readMoney(text); return won === null ? null : String(won); };
 
 const CHIP = "ms-button ms-button-secondary relative min-w-0 whitespace-nowrap px-0 text-[13px]";
 
@@ -116,7 +115,7 @@ export default function MoneyInput({
  type="text"
  value={value}
  onChange={handleChange}
- readText={readText}
+ readText={readWon}
  className="ms-field w-full pr-12 text-[clamp(1.75rem,6vw,3.25rem)] font-bold tabular-nums"
  placeholder="0"
  inputMode="numeric"

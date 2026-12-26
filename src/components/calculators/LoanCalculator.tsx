@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { PieChart, Calculator } from "lucide-react";
 import SegmentedControl from "@/components/ui/SegmentedControl";
 import NumberInput from "@/components/NumberInput";
+import { readWon } from "@/lib/parseMoney";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import { SplitBar } from "@/components/motion/Meter";
 
@@ -146,6 +147,7 @@ export default function LoanCalculator() {
  </label>
  <div className="relative">
  <NumberInput
+ readText={readWon}
  id="loan-amount"
  aria-invalid={!Number.isFinite(amount) || amount < 0}
  aria-describedby={!validInputs || calculationFailed ? "loan-input-error" : undefined}
@@ -221,7 +223,7 @@ export default function LoanCalculator() {
  { value: "level-principal", label: "원금균등" },
  { value: "bullet", label: "만기일시" },
  ]} />
- {(!validInputs || calculationFailed) && <p id="loan-input-error" role="status" className="ms-status-error rounded-lg p-3 text-sm">{calculationFailed ? "입력한 금액·금리·기간의 조합이 계산 가능한 수치 범위를 넘었습니다. 값을 줄여 주세요." : "금액과 금리는 0 이상, 대출 기간은 1~50년의 정수로 입력해 주세요."}</p>}
+ {(!validInputs || calculationFailed) && <p id="loan-input-error" role="status" data-ms-enter="shake" className="ms-status-error rounded-lg p-3 text-sm">{calculationFailed ? "입력한 금액·금리·기간의 조합이 계산 가능한 수치 범위를 넘었습니다. 값을 줄여 주세요." : "금액과 금리는 0 이상, 대출 기간은 1~50년의 정수로 입력해 주세요."}</p>}
  </div>
  </section>
 

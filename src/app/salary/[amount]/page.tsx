@@ -332,6 +332,9 @@ export default async function SalaryAmountPage({ params: pendingParams }: Props)
  다른 연봉 리포트
  </h2>
  {/* 2026-12-27: 이름만 있던 상자 여덟 개 → 월 실수령과 차이까지 보이는 사다리 */}
+ <p className="mb-4 text-center text-sm leading-6 text-muted-blue">
+ 연봉이 100만원 오르면 한 달에 <b className="whitespace-nowrap font-bold text-link">{`${(calculateSalary2026(amount + 1_000_000, 200000, 1, 0).netPay - tax.netPay).toLocaleString("ko-KR")}원`}</b> 더 받습니다.
+ </p>
  <PayLadder
  here={{ href: `/salary/${amount}`, label: `연봉 ${formattedAmount}`, net: tax.netPay }}
  steps={neighbors.map((s) => ({ href: `/salary/${s}`, label: `연봉 ${formatSalaryKorean(s)}`, net: calculateSalary2026(s, 200000, 1, 0).netPay }))}

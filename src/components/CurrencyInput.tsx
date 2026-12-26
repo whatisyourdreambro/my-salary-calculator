@@ -4,15 +4,13 @@
 import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import NumberInput from "@/components/NumberInput";
-import { readMoney } from "@/lib/parseMoney";
+import { readWon } from "@/lib/parseMoney";
 
 /** 숫자에 천 단위 콤마를 붙임 (ko-KR) */
 const formatNumber = (num: number) => num.toLocaleString("ko-KR");
 const parseNumber = (str: string) => Number(str.replace(/,/g, "").replace(/[^0-9]/g, "")) || 0;
 /** 100,000,000 → "1억", 5,000,000 → "500만" — "10,000만"은 읽기 어렵다 */
 const inShort = (won: number) => (won % 100_000_000 ? `${formatNumber(won / 10_000)}만` : `${formatNumber(won / 100_000_000)}억`);
-/** "5천"·"300만" 처럼 적어도 알아듣는다(원화 칸만) */
-const readText = (text: string) => { const won = readMoney(text); return won === null ? null : String(won); };
 
 interface Currency {
  id: string;
@@ -104,7 +102,7 @@ export default function CurrencyInput({
  inputMode="numeric"
  value={value}
  onChange={handleChange}
- readText={!selectedCurrency || selectedCurrency === "KRW" ? readText : undefined}
+ readText={!selectedCurrency || selectedCurrency === "KRW" ? readWon : undefined}
  aria-label={label}
  aria-describedby={descriptionId}
  className={cn(

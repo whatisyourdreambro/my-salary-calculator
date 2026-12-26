@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { PiggyBank, TrendingUp } from "lucide-react";
 import SegmentedControl from "@/components/ui/SegmentedControl";
 import NumberInput from "@/components/NumberInput";
+import { readWon } from "@/lib/parseMoney";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import { SplitBar } from "@/components/motion/Meter";
 
@@ -91,6 +92,7 @@ export default function DepositCalculator() {
  </label>
  <div className="relative">
  <NumberInput
+ readText={readWon}
  id="deposit-amount"
  aria-invalid={!Number.isFinite(amount) || amount < 0}
  aria-describedby={!validInputs || calculationFailed ? "deposit-input-error" : undefined}
@@ -149,7 +151,7 @@ export default function DepositCalculator() {
  { value: "preferential", label: "세금우대 9.5%" },
  { value: "none", label: "비과세 0%" },
  ]} description="세율은 비교용 선택값입니다. 실제 세금우대·비과세 적용 여부는 가입 상품과 자격을 확인하세요." />
- {(!validInputs || calculationFailed) && <p id="deposit-input-error" role="status" className="ms-status-error rounded-lg p-3 text-sm">{calculationFailed ? "입력한 금액·금리·기간의 조합이 계산 가능한 수치 범위를 넘었습니다. 값을 줄여 주세요." : "금액과 금리는 0 이상, 기간은 1~600개월의 정수로 입력해 주세요."}</p>}
+ {(!validInputs || calculationFailed) && <p id="deposit-input-error" role="status" data-ms-enter="shake" className="ms-status-error rounded-lg p-3 text-sm">{calculationFailed ? "입력한 금액·금리·기간의 조합이 계산 가능한 수치 범위를 넘었습니다. 값을 줄여 주세요." : "금액과 금리는 0 이상, 기간은 1~600개월의 정수로 입력해 주세요."}</p>}
  </div>
  </section>
 

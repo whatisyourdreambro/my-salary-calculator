@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { Percent } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
+import { SplitBar } from "@/components/motion/Meter";
 
 export default function VatCalculator() {
  const amountId = useId();
@@ -98,7 +99,10 @@ export default function VatCalculator() {
  <span className="text-muted-blue">부가세 (10%)</span>
  <span className="text-xl font-bold text-navy">+{formatMoney(vatValue)}</span>
  </div>
- <div className="h-px bg-canvas-dark my-2" />
+ {/* 종전 구분선(17px) 자리: 합계 가운데 공급가액과 부가세 */}
+ <div aria-hidden="true" className="flex h-[17px] items-center">
+ <SplitBar pour className="h-2.5 w-full" parts={[{ label: "공급가액", value: supplyValue, color: "var(--pay-net)" }, { label: "부가세", value: vatValue, color: "var(--pay-tax)" }]} />
+ </div>
  <div className="flex justify-between items-center">
  <span className="text-muted-blue font-medium">합계금액</span>
  <span className="text-2xl font-black text-navy">{formatMoney(totalValue)}</span>

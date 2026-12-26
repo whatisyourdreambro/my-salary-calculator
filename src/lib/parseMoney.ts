@@ -38,3 +38,12 @@ export function readMoney(input: string): number | null {
 export function likelyManwon(won: number, least: number): number | null {
   return won > 0 && won < 100_000 && won * MAN >= least ? won * MAN : null;
 }
+
+/**
+ * NumberInput 의 readText 로 넘기는 모양 — "5천만"·"1억2천" 을 원 단위 숫자 글로, 못 알아들으면 null.
+ * 연봉·집값·대출처럼 큰 금액 칸에만 쓴다. 밥값을 나누는 칸의 "5천"은 5천원이다.
+ */
+export const readWon = (text: string) => {
+  const won = readMoney(text);
+  return won === null ? null : String(won);
+};

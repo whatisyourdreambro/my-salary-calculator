@@ -18,7 +18,7 @@ interface TableFinderProps {
   rows: { shown: number; annual: number; net: number }[];
   /** 막대 아래 적을 눈금(연봉 만원과 글) */
   ticks: PayScale["ticks"];
-  /** 막대 아래 한 줄 — 종전 설명 글이 길어 자리가 남는 쪽(2026 연봉 표에는 없다) */
+  /** 막대 아래 한 줄 — 종전 설명 글이 길어 자리가 남는 쪽(2026 연봉 표에는 없고, 2027 연봉 표는 509px 부터 자리가 난다) */
   note?: ReactNode;
 }
 
@@ -36,7 +36,7 @@ export default function TableFinder({ word, rows, ticks, note }: TableFinderProp
   const jump = "-my-2.5 min-h-11 items-center rounded-lg text-sm font-bold text-link underline underline-offset-4";
   return <>
     <SlideBox label={`${word}으로 표에서 줄 찾기`} texts={{ amount, net, card, line }} say={[`${word} `, "amount", ", 월 실수령 약 ", "net", "만원"]}
-      className="mb-2 grid gap-1 min-[509px]:grid-cols-2 min-[509px]:items-center min-[509px]:gap-6">
+      className="mb-2 grid gap-1 sm:mb-1 min-[509px]:grid-cols-2 min-[509px]:items-center min-[509px]:gap-6">
       <p className="flex h-6 items-center justify-between gap-2 whitespace-nowrap text-sm leading-6 text-muted-foreground min-[360px]:text-[15px] min-[509px]:h-11">
         <span className="flex items-baseline gap-1.5">
           <span>{word} <b data-q="amount" className="font-bold text-foreground">{amount[start]}</b></span>
@@ -47,7 +47,7 @@ export default function TableFinder({ word, rows, ticks, note }: TableFinderProp
       </p>
       <MoneySlider scale={scale} index={start} label={`${word} 막대`} tip={<span data-q="amount">{amount[start]}</span>} valueText={`${word} ${amount[start]}, 월 실수령 약 ${net[start]}만원`} />
     </SlideBox>
-    {note && <p className="mb-2 text-sm leading-5">{note}</p>}
+    {note && <p className="-mt-1 text-sm leading-5 min-[509px]:mb-2 min-[509px]:mt-0">{note}</p>}
   </>;
 }
 

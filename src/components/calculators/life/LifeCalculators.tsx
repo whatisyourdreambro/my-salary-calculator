@@ -32,7 +32,7 @@ export function DutchPayCalculator() {
  value={amount}
  onChange={(e) => setAmount(e.target.value)}
  className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
- placeholder="0"
+ placeholder="88,000"
  />
  </div>
  <div>
@@ -45,7 +45,7 @@ export function DutchPayCalculator() {
  value={people}
  onChange={(e) => setPeople(e.target.value)}
  className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
- placeholder="0"
+ placeholder="4"
  />
  </div>
  <button
@@ -95,6 +95,7 @@ export function FuelCostCalculator() {
  id={`${inputId}-distance`}
  type="number"
  value={distance}
+ placeholder="300"
  onChange={(e) => setDistance(e.target.value)}
  className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
  />
@@ -105,6 +106,7 @@ export function FuelCostCalculator() {
  id={`${inputId}-efficiency`}
  type="number"
  value={efficiency}
+ placeholder="12"
  onChange={(e) => setEfficiency(e.target.value)}
  className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
  />
@@ -115,6 +117,7 @@ export function FuelCostCalculator() {
  id={`${inputId}-price`}
  type="number"
  value={price}
+ placeholder="1,700"
  onChange={(e) => setPrice(e.target.value)}
  className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
  />

@@ -3,6 +3,8 @@
 import { useId, useState } from "react";
 import { Home, Calculator, Info } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
+import { readWon } from "@/lib/parseMoney";
+import Meter from "@/components/motion/Meter";
 export default function LtvCalculator() {
  const fieldId = useId();
  const [price, setPrice] = useState("");
@@ -31,6 +33,7 @@ export default function LtvCalculator() {
  <div>
  <label htmlFor={`${fieldId}-price`} className="block text-sm font-bold mb-2">주택 가격 (원)</label>
  <NumberInput
+ readText={readWon}
  id={`${fieldId}-price`}
  type="text"
  inputMode="numeric"
@@ -44,6 +47,7 @@ export default function LtvCalculator() {
  <div>
  <label htmlFor={`${fieldId}-loan`} className="block text-sm font-bold mb-2">대출 금액 (원)</label>
  <NumberInput
+ readText={readWon}
  id={`${fieldId}-loan`}
  type="text"
  inputMode="numeric"
@@ -62,12 +66,14 @@ export default function LtvCalculator() {
  </button>
 
  {ltv !== null && (
- <div className="animate-fade-in-up bg-primary/5 rounded-xl p-6 text-center border border-primary">
+ <div className="animate-fade-in-up bg-primary/5 rounded-xl p-4 text-center border border-primary">
  <p className="text-sm text-faint-blue mb-1">당신의 LTV는</p>
  <p className="text-4xl font-black text-primary ">
  {ltv.toFixed(2)}%
  </p>
- <div className="mt-4 text-xs text-faint-blue text-left bg-white/20 p-3 rounded-lg">
+ {/* 막대 자리는 상자 여백을 줄여 냈다 — 결과 높이는 종전 그대로 */}
+ <Meter value={ltv / 100} color="var(--pay-net)" className="mt-3 h-3" />
+ <div className="mt-2 text-xs text-faint-blue text-left bg-white/20 p-3 rounded-lg">
  <p className="font-bold mb-1 flex items-center gap-1"><Info className="w-3 h-3" /> 참고</p>
  <p>입력 금액의 비율이며 지역 규정·자격·대출 상한·DSR을 자동 판정하지 않습니다. 실제 승인 조건은 금융기관에 확인하세요.</p>
  </div>
