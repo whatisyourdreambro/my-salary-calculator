@@ -2,7 +2,7 @@
 //
 // 기대값은 손 계산으로 확인한 값이다 (봉급표·수당 규정 원문 → 산식 → 10원 절사):
 //   A. 일반직 9급 1호봉, 재직 2년 미만, 본인만, 시간외 정액분 10시간
-//      시간외 단가 = floor(9급 10호봉 2,542,700 × 60% ÷ 209 × 1.5) = 10,949 → 10시간 109,490
+//      시간외 단가 = 9급 10호봉 2,542,700 × 60% ÷ 209 × 1.5 = 10,949.4 → 반올림 10,949 → 10시간 109,490
 //      세전 = 2,133,000 + 직급보조비 175,000 + 정근수당 가산금 30,000 + 109,490 + 정액급식비 160,000 = 2,607,490
 //      연간 세전 = 2,607,490×12 + 명절휴가비 1,279,800×2 + 정근수당(10%) 213,300×2 = 34,276,080
 //        → 만원 반올림 3,428 = 인사혁신처 '9급 초임 연 3,428만원'(/civil-servant-pay-2026 FAQ 인용)과 일치
@@ -14,10 +14,24 @@
 //      기준소득월액 = (3,135,600×12 + 1,497,360×2 + 249,560×2 − 1,920,000) ÷ 12 = 3,266,753
 //      기여금 294,000 · 건강 117,440 · 장기요양 15,430 · 소득세 71,350 · 지방세 7,130 → 실수령 2,630,250
 
-import { describe, expect, it } from "vitest";
+//
+// 2026년 봉급과 공포 전 미리보기를 고정한다. 2027 자료가 들어와도 여기서는 비워 둔다 — 공포 뒤는 pay2027Rehearsal.test.ts 가 본다.
+
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("@/lib/payTablesFull2027", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/payTablesFull2027")>()),
+  PAY_FULL_2027: null,
+}));
+vi.mock("@/lib/civilServantAllowances2027", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/civilServantAllowances2027")>()),
+  ALLOWANCE_DECREE_2027: null,
+}));
+
 import {
   CIVIL_DEFAULT_INPUT,
   CIVIL_KIND_PRESETS,
+  CIVIL_PAY_YEAR,
   CIVIL_YEARS_OPTIONS,
   civilHobongOptions,
   civilPayOf,
@@ -28,6 +42,7 @@ import {
   jeonggeunPct,
   overtimeBaseHobong,
   overtimeHourly,
+  overtimePrices,
   previewCivilNetPay2027,
   type CivilKind,
   type CivilNetPayInput,
@@ -270,17 +285,40 @@ describe("수당 구간·시간외 기준호봉", () => {
     expect(overtimeBaseHobong("teacher", 0, 20)).toBe(21);
     expect(overtimeBaseHobong("teacher", 0, 30)).toBe(23);
     expect(overtimeBaseHobong("soldier", 3, 0)).toBeNull();
-    // 손 계산: 기준호봉 봉급 × 비율 ÷ 209 × 1.5, 1원 미만 절사
-    // 순경 9호봉 2,595,100 × 60% = 11,175.07 · 경사 10호봉 3,276,600 × 55% = 12,933.95
+    // 손 계산: 기준호봉 봉급 × 비율 ÷ 209 × 1.5, 1원 미만 반올림(아래 공식 단가 대조)
+    // 순경 9호봉 2,595,100 × 60% = 11,175.07 · 경사 10호봉 3,276,600 × 55% = 12,933.95 → 12,934
     // 교원 18호봉 3,241,500 × 55% = 12,795.39 · 일반직 7급 10호봉 3,133,300 × 55% = 12,368.29
     expect(payAt(POLICE_FIRE_PAY_FULL_2026, 9, 1)).toBe(2_595_100);
     expect(payAt(POLICE_FIRE_PAY_FULL_2026, 10, 3)).toBe(3_276_600);
     expect(payAt(TEACHER_PAY_FULL_2026, 18, 1)).toBe(3_241_500);
     expect(payAt(GENERAL_PAY_FULL_2026, 10, 3)).toBe(3_133_300);
     expect(overtimeHourly("police", 0, 1)).toBe(11_175);
-    expect(overtimeHourly("police", 2, 1)).toBe(12_933);
+    expect(overtimeHourly("police", 2, 1)).toBe(12_934);
     expect(overtimeHourly("teacher", 0, 9)).toBe(12_795);
     expect(overtimeHourly("general", 2, 1)).toBe(12_368);
+  });
+
+  it("초과근무수당 단가가 인사혁신처 공식 단가와 1원까지 같다", () => {
+    // 공무원보수 등의 업무지침(예규 제226호) 별표 2 — 2026년 [시간외 1시간, 야간 1시간, 휴일 하루]. 절사하면 경장·경사·30호봉 교사가 1원 모자란다
+    const OFFICIAL: [CivilKind, number, number, readonly number[]][] = [
+      ["general", 4, 1, [16_053, 5_351, 129_043]],
+      ["general", 3, 1, [13_692, 4_564, 110_065]],
+      ["general", 2, 1, [12_368, 4_123, 99_422]],
+      ["general", 1, 1, [12_113, 4_038, 97_373]],
+      ["general", 0, 1, [10_949, 3_650, 88_017]],
+      ["police", 4, 1, [15_082, 5_027, 121_237]],
+      ["police", 3, 1, [13_779, 4_593, 110_763]],
+      ["police", 2, 1, [12_934, 4_311, 103_969]],
+      ["police", 1, 1, [12_584, 4_195, 101_153]],
+      ["police", 0, 1, [11_175, 3_725, 89_830]],
+    ];
+    for (const [kind, rank, hobong, prices] of OFFICIAL) {
+      const { hour, night, holiday } = overtimePrices(kind, rank, hobong);
+      expect([hour, night, holiday], `${kind} ${rank}`).toEqual(prices);
+      if (kind === "police") expect(overtimePrices("fire", rank, hobong)).toEqual({ hour, night, holiday });
+    }
+    expect([9, 19, 20, 29, 30, 40].map((hobong) => overtimeHourly("teacher", 0, hobong))).toEqual([12_795, 12_795, 14_213, 14_213, 15_258, 15_258]);
+    expect(overtimePrices("soldier", 3, 0)).toEqual({ hour: 0, night: 0, holiday: 0 });
   });
 
   it("경찰·소방 프리셋은 위험근무수당 갑종 + 가산금 8만원", () => {
@@ -293,7 +331,51 @@ describe("수당 구간·시간외 기준호봉", () => {
   });
 });
 
+describe("어느 달 — 1월(정근수당)과 2월(명절휴가비)", () => {
+  // 확인을 마친 초안의 시험값(2026년 봉급) — 평달, 1월, 2월
+  it.each([
+    ["9급 1호봉, 2년 미만", { rank: 0, hobong: 1, yearsOfService: 0 }, [2_218_140, 2_317_930, 3_365_440]],
+    ["9급 3호봉, 2~5년", { rank: 0, hobong: 3, yearsOfService: 2 }, [2_241_890, 2_541_960, 3_397_890]],
+    ["7급 10호봉, 10~15년", { rank: 2, hobong: 10, yearsOfService: 10 }, [2_987_730, 4_211_270, 4_580_400]],
+  ] as const)("%s", (_, patch, nets) => {
+    const input = withInput(patch);
+    expect((["regular", "january", "february"] as const).map((month) => computeCivilNetPay(input, { month }).net)).toEqual(nets);
+  });
+
+  it("1월은 시간외근무수당을 빼고 정근수당을, 2월은 명절휴가비를 더한다. 기여금·보험료·연간 합계는 그대로다", () => {
+    const input = withInput({ hobong: 3, yearsOfService: 2 });
+    const regular = computeCivilNetPay(input);
+    const january = computeCivilNetPay(input, { month: "january" });
+    const february = computeCivilNetPay(input, { month: "february" });
+    expect(january.grossMonthly - regular.grossMonthly).toBe(regular.annual.jeonggeunEach - regular.overtime);
+    expect(february.grossMonthly - regular.grossMonthly).toBe(regular.annual.holidayBonusEach);
+    expect(january.overtime).toBe(0);
+    expect(january.overtimeHourly).toBe(regular.overtimeHourly);
+    const item = (r: typeof regular) => r.items.find((x) => x.key === "monthBonus");
+    expect(item(regular)).toBeUndefined();
+    expect(item(january)).toMatchObject({ label: "정근수당", amount: 433_600, tax: "과세" });
+    expect(item(february)).toMatchObject({ label: "명절휴가비", amount: 1_300_800, tax: "과세" });
+    for (const r of [january, february]) {
+      expect([r.contribution, r.health, r.longTermCare, r.annual]).toEqual([regular.contribution, regular.health, regular.longTermCare, regular.annual]);
+      expect(r.pay + r.allowanceTotal).toBe(r.grossMonthly);
+      expect(r.items.reduce((sum, x) => sum + x.amount, 0)).toBe(r.grossMonthly);
+      expect(r.incomeTax).toBeGreaterThan(regular.incomeTax);
+    }
+  });
+
+  it("병은 어느 달이나 봉급 그대로다", () => {
+    const input = withInput({ kind: "soldier", rank: 3 });
+    for (const month of ["january", "february"] as const) expect(computeCivilNetPay(input, { month })).toEqual(computeCivilNetPay(input));
+  });
+});
+
 describe("2027 예상 미리보기 (2027년 예산 인상률 3.9%, 봉급표 공포 전)", () => {
+  it("공포 전에는 계산기의 바탕이 2026년이고, 미리보기도 고른 달을 따른다", () => {
+    expect(CIVIL_PAY_YEAR).toBe(2026);
+    // 1월 9급 1호봉 — 초안의 표와 같은 값
+    expect(previewCivilNetPay2027(CIVIL_DEFAULT_INPUT, "january")!.net).toBe(2_389_430);
+    expect(previewCivilNetPay2027(CIVIL_DEFAULT_INPUT, "february")!.net).toBe(3_463_630);
+  });
   it("봉급은 forecast2027(3.9% 천원 반올림), 기준소득월액은 다시 추정", () => {
     const p = previewCivilNetPay2027(withInput({ baseIncomeOverride: 5_000_000 }));
     expect(p).not.toBeNull();

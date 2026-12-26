@@ -6,6 +6,7 @@
 // 값을 넣으면(데이터만, 코드 수정 없음):
 //   - /civil-servant-pay-2027·/teacher-pay-2027·/police-pay-2027·/firefighter-pay-2027 의 title·description·배지·첫 문장·
 //     출처·표·일정·FAQ·공유 문구가 확정 문구와 확정 금액으로 바뀌고, Dataset JSON-LD 와 전 호봉 표가 나온다.
+//   - /calc/civil-servant-net-pay 의 첫 화면과 맨 아래 글이 2027년 봉급과 보험료율로 셈한다.
 //   - 2026 봉급표 4쪽의 '2027 … 예상' 링크 문구가 '2027 …'로 바뀐다.
 //   - 광고의 위치·개수·순서는 두 상태에서 같고, 마지막 광고 위의 글은 확정 쪽이 더 짧다(pay2027ConfirmedSlot.test.ts).
 //   /civil-servant-pay-2027 의 수정일만 손으로 올린다(사이트맵 검토 원장과 묶여 있다 — 런북 5단계).
@@ -13,9 +14,11 @@
 // ★ 입력 절차: docs/pay-2027-dday-runbook.md
 //   1) 공포된 규정의 별표 3·10·11(국가법령정보센터) 또는 인사혁신처 2027 봉급표 페이지를 scripts/pay-official-parse.mjs 로 읽어
 //      teacher·policeFire·general 조각을 붙인다. 숫자를 손으로 고쳐 쓰지 않는다. 모양·열 순서는 payTablesFull2026.ts 와 같다.
-//   2) commonRate(총보수 인상률), basis(공포 근거 한 줄, 40자 이내, '공포' 포함), sourceUrl(원문), checked(원문 대조일)를 채운다.
-//   3) npx vitest run src/lib/__tests__/payTablesFull2027.test.ts src/lib/__tests__/pay2027ConfirmedSlot.test.ts
+//   2) commonRate(총보수 인상률), basis(공포 근거 한 줄, 40자 이내, '○년 ○월 ○일 공포' 포함), sourceUrl(원문), checked(원문 대조일)를 채운다.
+//      쪽의 '공포일'은 basis 에서 읽는다(pay2027Date). 근속가봉(제30조의2)은 있으면 longServiceAdd 에 적는다.
+//   3) npx vitest run payTablesFull2027 pay2027ConfirmedSlot pay2027Rehearsal
 // 국무회의 의결 기사나 보도 수치로는 넣지 않는다. 공포 전 숫자는 확정이 아니다.
+// 의결일(공포 며칠 전)에는 이 표 대신 PAY_APPROVAL_2027 에 인사혁신처 보도자료의 숫자를 넣는다(런북 0-b).
 
 import { PAY_2027_PAGES_PUBLISHED } from "@/config/siteDates";
 import {
@@ -27,7 +30,7 @@ import {
 export type PayFull2027 = {
   /** 2027 공무원 총보수 인상률(인사혁신처 발표) — 예: 0.039 */
   commonRate: number;
-  /** 공포 근거 한 줄(40자 이내, '공포' 포함) — 출처 상자·일정·FAQ 에 그대로 들어간다. 예: '대통령령 제○○호, 2027년 1월 ○일 공포' */
+  /** 공포 근거 한 줄(40자 이내, 공포일 포함) — 출처 상자·일정·FAQ 에 그대로 들어간다. 예: '대통령령 제○○호, 2027년 1월 ○일 공포' */
   basis: string;
   /** 원문 URL — 국가법령정보센터 공무원보수규정 또는 인사혁신처 2027 봉급표 */
   sourceUrl: string;
@@ -39,6 +42,8 @@ export type PayFull2027 = {
   policeFire: ReadonlyArray<ReadonlyArray<number | null>>;
   /** 일반직 — [호봉, 9급…1급], 없는 호봉 null. 별표 3, GENERAL_PAY_FULL_2026 과 같은 모양 */
   general: ReadonlyArray<ReadonlyArray<number | null>>;
+  /** 교원 40호봉 뒤에 붙는 근속가봉 1회 금액(제30조의2, 원) — 원문에서 확인했을 때만 적는다 */
+  longServiceAdd?: number;
 };
 
 /**
@@ -54,6 +59,37 @@ export const PAY_2027_CONFIRMED = PAY_FULL_2027 !== null;
  * 교사·경찰·소방 2027 쪽 수정일(메타·Article·화면·sitemap) — 확정 전에는 첫 공개일, 확정표 입력 뒤에는 원문 대조일.
  */
 export const PAY_2027_PAGES_MODIFIED = PAY_FULL_2027?.checked ?? PAY_2027_PAGES_PUBLISHED;
+
+const PROMULGATION_DATE = /(\d{4}년 \d{1,2}월 \d{1,2}일)\s*공포/;
+
+/** 공포일 — basis 의 '2027년 1월 ○일 공포'에서 읽는다. 날짜가 없으면 빈칸이 나가지 않게 빌드를 멈춘다 */
+export function pay2027Date(basis: string): string {
+  const date = PROMULGATION_DATE.exec(basis)?.[1];
+  if (!date) throw new Error(`[payTablesFull2027] basis 에 공포일이 없습니다: ${basis}`);
+  return date;
+}
+
+/**
+ * 국무회의 의결일에 인사혁신처가 낸 보도자료의 숫자. 의결 전에는 null.
+ * 봉급표가 공포되기 전 며칠 동안 2027 봉급 네 쪽의 일정·첫 질문과 일반직 쪽의 제목·초임 보수 문단이 이 값으로 바뀐다.
+ * 봉급표가 공포되면 확정 글이 앞서고, 초임 보수(연·월)만 계속 쓴다.
+ */
+export type PayApproval2027 = {
+  /** 의결일 — '2026년 12월 ○일' */
+  date: string;
+  /** 공통(총보수) 인상률 — 예: 0.039 */
+  commonRate: number;
+  /** 7~9급 1호봉 봉급 인상률 — 2026년분은 0.066 */
+  entryRate: number;
+  /** 보도자료가 순경·소방사 1호봉도 같은 비율이라고 밝혔을 때만 true */
+  entryRateCoversPoliceFire?: boolean;
+  /** 9급 초임 보수(봉급+수당) 연·월평균, 만원 — 2026년분은 3428 과 286 */
+  entryYearly: number;
+  entryMonthly: number;
+  /** 인사혁신처 보도자료 주소 */
+  sourceUrl: string;
+};
+export const PAY_APPROVAL_2027 = null as PayApproval2027 | null;
 
 /** 확정 원문의 이름 — 화면 출처·Dataset citation 공용 */
 export function pay2027SourceLabel(sourceUrl: string): string {
@@ -143,6 +179,7 @@ export function validatePayFull2027(data: PayFull2027): string[] {
   if (data.basis.trim().length === 0 || [...data.basis].length > 40) problems.push("basis 는 1~40자");
   else if (!data.basis.includes("공포")) problems.push("basis 에 공포 근거가 없음 — 공포 전 숫자는 넣지 않는다");
   else if (/예정|공포 전|미공포/.test(data.basis)) problems.push("basis 가 공포 예정·공포 전을 말함 — 공포된 뒤에만 넣는다");
+  else if (!PROMULGATION_DATE.test(data.basis)) problems.push("basis 에 '2027년 1월 ○일 공포' 꼴의 공포일이 없음");
   if (!/^https:\/\/www\.(mpm|law)\.go\.kr\//.test(data.sourceUrl)) problems.push("sourceUrl 은 인사혁신처·법제처 원문");
   const checkedAt = Date.parse(data.checked);
   if (
