@@ -1,7 +1,7 @@
 // 정부 조사(워크피디아)로 만든 직업 쪽 112개와 461개 직업 연봉 순위 (2026-12-26)
 // - 모든 주소가 그려지고, 화면·구조화 데이터의 숫자가 자료(src/data/occupations)와 세후 셈법에서 나온다.
 // - 광고는 종전 직업 쪽과 같은 차례이고 한 쪽에 한 번씩만 나온다. 종전 62쪽에서 새 쪽으로 가는 링크는 마지막 광고 아래에만 있다.
-// - 급여 사실(facts/*.ts)이 들어오면 출처·링크·되풀이·새해에 틀려지는 말을 같은 규칙으로 본다.
+// - 급여 사실(facts/*.ts)은 112쪽 모두에 있고 출처·링크·되풀이(이름과 숫자만 갈아 끼운 문장)·새해에 틀려지는 말을 같은 규칙으로 본다.
 // 요율 연도 2027 은 y27OccupationsRates2027.test.ts 와 currentRatesSurfaces.ts 가 본다.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { createElement, type ReactNode } from "react";
@@ -42,12 +42,14 @@ import {
   occupationDescription,
   occupationFaq,
   occupationLead,
+  OCCUPATION_DESCRIPTION_MAX,
   OCCUPATION_PENSIONS,
   OCCUPATION_TITLE_MAX,
   occupationTitle,
   occupationView,
-  outlookText,
+  outlookLine,
   quartileNote,
+  rankLine,
   rankText,
   sourceNotes,
   sourceTable,
@@ -61,7 +63,7 @@ import { SEARCH_OCCUPATIONS } from "@/lib/searchTopics";
 import { getAllSlugs } from "@/lib/simpleCalculators";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { cleanLicences, parseOccupation, parseOutlook, type RawDetail } from "../../../scripts/gen-occupations";
-import { BANNED_SOURCES, BANNED_WORDS, factTexts, isHandEdited, readFact, renderFact, renderIndex } from "../../../scripts/import-occupation-facts";
+import { BANNED_SOURCES, BANNED_WORDS, factTexts, isHandEdited, maskedSentences, readFact, renderFact, renderIndex } from "../../../scripts/import-occupation-facts";
 
 const decode = (html: string) => html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const textOf = (html: string) => decode(html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
@@ -168,7 +170,9 @@ describe("새 직업 쪽 112개", () => {
   it("재직자 조사의 값을 '평균'이라고 부르지 않는다", () => {
     for (const page of occupationPages) {
       const view = occupationView(page);
-      const own = [occupationTitle(view), occupationDescription(view), ...occupationLead(view), surveyNote(view), quartileNote(view), ...sourceNotes(view), rankText(view)].join(" ");
+      // 설명 끝의 한 문장은 급여 사실에서 온다 — 거기에는 공시·통계의 평균이 나올 수 있다
+      const description = occupationDescription(view).replace(occupationFacts[page.slug].lead.split(/(?<=[.?!])\s+/)[0], "");
+      const own = [occupationTitle(view), description, ...occupationLead(view), surveyNote(view), quartileNote(view), ...sourceNotes(view), rankText(view), rankLine(view)].join(" ");
       expect(own.replace("직업마다 평균 30명", ""), page.slug).not.toMatch(/평균/);
     }
   });
@@ -185,7 +189,10 @@ describe("새 직업 쪽 112개", () => {
       const pay = formatManwonKorean(page.pay[1]);
       expect([pay, pay.replace(/원$/, "")].some((p) => title.includes(`중위 ${p}`)), title).toBe(true);
       expect(title, title).toMatch(/세후 월 [\d,]+만원$/);
-      expect(meta.description!.length, page.slug).toBeLessThanOrEqual(155);
+      expect(meta.description!.length, page.slug).toBeLessThanOrEqual(OCCUPATION_DESCRIPTION_MAX);
+      // 답(중위와 세후) 뒤에 이 직업의 급여를 정하는 것 한 문장 — 쪽마다 다르다
+      expect(meta.description, page.slug).toContain(`${page.searchName} 연봉은 2025년 재직자 조사에서 중위 ${pay}`);
+      expect(meta.description!.endsWith(occupationFacts[page.slug].lead.split(/(?<=[.?!])\s+/)[0]), page.slug).toBe(true);
       descriptions.add(meta.description!);
       expect(meta.alternates?.canonical, page.slug).toBe(`https://www.moneysalary.com/job/${page.slug}`);
     }
@@ -235,7 +242,10 @@ describe("새 직업 쪽 112개", () => {
       expect(rows[1].values, page.slug).toEqual(group.insured.map(([, manwon]) => manwon));
       expect(rows[2].values, page.slug).toEqual(group.offered.map(([, manwon]) => manwon));
       const text = textOf(htmlOf.get(page.slug)!);
-      expect(text, page.slug).toContain(`고용보험 ‘${group.name}’ 월평균 보수 ${rows[1].values.map((v) => count(v!)).join(" ")}`);
+      const [first, , last] = group.insured.map(([, manwon]) => manwon);
+      const change = Math.round(((last - first) * 1000) / first) / 10;
+      const moved = change === 0 ? "그대로" : `${Math.abs(change).toFixed(1)}% ${change > 0 ? "상승" : "하락"}`;
+      expect(text, page.slug).toContain(`고용보험 ‘${group.name}’ 월평균 보수, 2년 새 ${moved} ${rows[1].values.map((v) => count(v!)).join(" ")}`);
       expect(text, page.slug).toContain(`채용 공고 ‘${group.name}’ 제시임금 ${rows[2].values.map((v) => count(v!)).join(" ")}`);
       expect(text, page.slug).toContain(`${page.searchName}만 따로 나오지 않아 ‘${group.name}’ 전체의 값`);
     }
@@ -256,14 +266,19 @@ describe("새 직업 쪽 112개", () => {
   it("전망은 등급이나 연평균 증감률로 말하고, 자료가 없으면 그 부분이 없다", () => {
     let withRate = 0;
     for (const page of occupationPages) {
-      const text = outlookText(occupationView(page));
+      const line = outlookLine(occupationView(page));
       const shown = textOf(htmlOf.get(page.slug)!);
       expect(shown.includes("10년 일자리 전망"), page.slug).toBe(page.outlook !== null);
+      expect(line === null, page.slug).toBe(page.outlook === null);
       if (!page.outlook) continue;
-      expect(shown, page.slug).toContain(text!);
-      if (page.outlook.yearlyPct === undefined) continue;
+      expect(shown, page.slug).toContain(`일하는 사람 수 ${line!.change} ${line!.basis}`);
+      if (page.outlook.yearlyPct === undefined) {
+        expect(line!.basis, page.slug).toMatch(/^워크피디아 직업전망, 앞으로 10년/);
+        continue;
+      }
       withRate += 1;
-      if (page.outlook.yearlyPct !== 0) expect(text, page.slug).toContain(`${Math.abs(page.outlook.yearlyPct).toFixed(1)}% ${page.outlook.yearlyPct > 0 ? "늘어날" : "줄어들"}`);
+      expect(line!.basis, page.slug).toBe(`한국고용정보원 중장기 인력수급 전망, 2023~2033년 ${page.outlook.measuredFor ?? page.name}`);
+      if (page.outlook.yearlyPct !== 0) expect(line!.change, page.slug).toBe(`한 해 평균 ${Math.abs(page.outlook.yearlyPct).toFixed(1)}% ${page.outlook.yearlyPct > 0 ? "늘어남" : "줄어듦"}`);
     }
     expect(withRate).toBeGreaterThan(30);
   });
@@ -498,6 +513,16 @@ function routeExists(href: string): boolean {
 describe("급여 사실(facts)", () => {
   const facts = Object.entries(occupationFacts);
 
+  it("112쪽 모두에 급여가 정해지는 방식, 되는 길, 질문 셋, 출처가 있다", () => {
+    expect(facts.map(([slug]) => slug).sort()).toEqual(occupationPages.map((page) => page.slug).sort());
+    for (const [slug, fact] of facts) {
+      expect(fact.blocks.length, slug).toBeGreaterThan(0);
+      expect(fact.path, slug).not.toBe("");
+      expect(fact.sources.length, slug).toBeGreaterThanOrEqual(2);
+      expect(fact.links.length, slug).toBeGreaterThanOrEqual(2);
+    }
+  });
+
   it("쪽이 있는 직업에만 있고, 지문이 맞고, 옮길 때와 같은 규칙을 지킨다", () => {
     for (const [slug, fact] of facts) {
       const report = readFact(JSON.parse(JSON.stringify(fact)), slug);
@@ -527,6 +552,25 @@ describe("급여 사실(facts)", () => {
         expect(seen.get(sentence), `${slug}: ${sentence}`).toBeUndefined();
         seen.set(sentence, slug);
       }
+  });
+
+  it("이름과 숫자만 갈아 끼운 문장이 없다", () => {
+    const seen = new Map<string, string>();
+    for (const [slug, fact] of facts)
+      for (const [masked, sentence] of maskedSentences(fact)) {
+        expect(seen.get(masked), `${slug}: ${sentence}`).toBeUndefined();
+        seen.set(masked, slug);
+      }
+    // 가린 뒤에 같아지는 두 문장을 잡는지
+    const as = (slug: string, name: string, text: string) => [...maskedSentences({ ...occupationFacts[slug], name, lead: text, blocks: [], path: "", faq: [] }).keys()];
+    expect(as("bus-driver", "버스기사", "버스기사 연봉은 가운데가 4,250만원, 상위 25%가 4,725만원입니다.")).toEqual(as("taxi-driver", "택시기사", "택시기사 연봉은 가운데가 3,500만원, 상위 25%가 3,900만원입니다."));
+  });
+
+  it("표를 가리키는 말은 표의 자리와 맞다 — 글은 표 위에 있고, 질문답은 표 없이 읽힌다", () => {
+    for (const [slug, fact] of facts) {
+      for (const text of fact.blocks.flatMap((block) => block.text ?? [])) expect(text, slug).not.toMatch(/위 표|위 (?:세|네|다섯|두) |위 금액/);
+      for (const { a } of fact.faq) expect(a, slug).not.toMatch(/(?:위|아래) 표/);
+    }
   });
 });
 

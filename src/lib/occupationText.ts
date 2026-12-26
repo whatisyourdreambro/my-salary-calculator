@@ -1,6 +1,7 @@
 // 정부 조사로 만든 직업 쪽(/job/[slug] 112쪽)의 제목·설명·첫 문단·표의 값·질문답 (2026-12-26).
 // 값은 모두 워크피디아 자료(src/data/occupations)와 사이트의 세후 셈법에서 나온다. 화면(OccupationPage.tsx)과 구조화 데이터가 같은 함수를 쓴다.
 // 말의 규칙: '평균'과 '중위'를 섞지 않는다. 재직자 조사는 그 직업의 값, 고용보험·채용공고는 소분류 묶음의 값이라 묶음 이름을 함께 적는다.
+// 모든 쪽에 똑같이 나오는 글은 셈한 법과 자료의 뜻뿐이다. 숫자만 다른 정보(보수의 변화·전망·순위)는 문장으로 되풀이하지 않고 표와 짧은 이름표로 적는다.
 // 해가 바뀌어도 맞게 연도를 쓴다(올해·내년 금지). ★ 서버 전용.
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { MINIMUM_WAGE_2025, MINIMUM_WAGE_2026, MONTHLY_HOURS } from "@/config/minimumWage";
@@ -88,6 +89,7 @@ export function occupationView(page: OccupationPage): OccupationView {
 // ── 제목·설명·첫 문단 ─────────────────────────────────────────────────
 /** 사이트 이름 앞의 제목 길이 — 넘으면 '만원'의 '원'과 쉼표를 차례로 줄인다 */
 export const OCCUPATION_TITLE_MAX = 40;
+export const OCCUPATION_DESCRIPTION_MAX = 155;
 
 export function occupationTitle({ page, rows: [, middle] }: OccupationView): string {
   const head = `${page.searchName} 연봉 ${CURRENT_RATES_YEAR} — 중위 `;
@@ -98,9 +100,14 @@ export function occupationTitle({ page, rows: [, middle] }: OccupationView): str
   return forms.find((title) => title.length <= OCCUPATION_TITLE_MAX) ?? forms[2];
 }
 
+/** 검색 결과의 설명 — 답(중위·사분위·세후) 뒤에 이 직업의 급여를 정하는 것 한 문장. 길면 사분위를 뺀다 */
 export function occupationDescription({ page, facts, rows: [low, middle, high] }: OccupationView): string {
-  const rest = facts?.blocks.length ? "급여가 정해지는 방식과 되는 길, 전망도 정리했습니다." : "되는 길과 학력, 전망도 정리했습니다.";
-  return `${page.searchName} 연봉은 중위 ${won(middle.annual)}, 하위 25% ${won(low.annual)}, 상위 25% ${won(high.annual)}입니다(한국고용정보원 ${page.surveyYear}년 재직자 조사). 세후 월급은 약 ${count(middle.net)}만원, 시급은 ${count(middle.hourly)}원입니다. ${rest}`;
+  const survey = `${page.searchName} 연봉은 ${page.surveyYear}년 재직자 조사에서 중위 ${won(middle.annual)}`;
+  const net = `이고, 중위 연봉의 세후 월급은 약 ${count(middle.net)}만원입니다.`;
+  const full = `${survey}, 하위 25% ${won(low.annual)}, 상위 25% ${won(high.annual)}${net}`;
+  const short = `${survey}${net}`;
+  const own = facts?.blocks.length ? facts.lead.split(/(?<=[.?!])\s+/)[0] : "되는 길과 학력, 전망도 정리했습니다.";
+  return [`${full} ${own}`, `${short} ${own}`].find((text) => text.length <= OCCUPATION_DESCRIPTION_MAX) ?? full;
 }
 
 /** 첫 두 문장 — 물음의 답 */
@@ -149,6 +156,16 @@ export interface SourceTable {
   rows: readonly { label: string; who: string; values: readonly (number | null)[] }[];
 }
 
+const percent = (from: number, to: number) => Math.round(((to - from) / from) * 1000) / 10;
+
+/** 첫 해와 마지막 해 사이의 변화 — 고용보험 줄의 이름표에 붙인다 */
+function changeText(series: readonly YearPay[]): string {
+  const [first, last] = [series[0], series.at(-1)];
+  if (!first || !last || first[0] === last[0]) return "";
+  const change = percent(first[1], last[1]);
+  return `, ${last[0] - first[0]}년 새 ${change === 0 ? "그대로" : `${Math.abs(change).toFixed(1)}% ${change > 0 ? "상승" : "하락"}`}`;
+}
+
 /** 재직자 조사·고용보험·채용공고를 같은 단위(세전 월 만원)로 나란히 */
 export function sourceTable({ page, group }: OccupationView): SourceTable {
   const years = [...new Set([...group.insured.map(([y]) => y), ...group.offered.map(([y]) => y), page.surveyYear])].sort((a, b) => a - b);
@@ -157,15 +174,13 @@ export function sourceTable({ page, group }: OccupationView): SourceTable {
     years,
     rows: [
       { label: "재직자 조사", who: "중위 연봉 ÷ 12", values: years.map((year) => (year === page.surveyYear ? Math.round(page.pay[1] / 12) : null)) },
-      { label: "고용보험", who: `‘${group.name}’ 월평균 보수`, values: at(group.insured) },
+      { label: "고용보험", who: `‘${group.name}’ 월평균 보수${changeText(group.insured)}`, values: at(group.insured) },
       { label: "채용 공고", who: `‘${group.name}’ 제시임금`, values: at(group.offered) },
     ],
   };
 }
 
-const percent = (from: number, to: number) => Math.round(((to - from) / from) * 1000) / 10;
-
-/** 세 값이 왜 다른지, 무엇을 묶은 값인지, 얼마나 바뀌었는지 */
+/** 세 값이 왜 다른지, 무엇을 묶은 값인지 */
 export function sourceNotes({ page, group }: OccupationView): string[] {
   const name = page.searchName;
   // 쪽이 있는 직업(찾는 이름)을 먼저 적는다
@@ -181,12 +196,6 @@ export function sourceNotes({ page, group }: OccupationView): string[] {
   ];
   // 고용보험법 제10조 제1항 제3호·제4호 — 그래서 묶음의 고용보험 값은 공무원·교원·군인의 급여가 아니다
   if (page.slug in OCCUPATION_PENSIONS) notes.push("공무원과 군인, 사립학교 교직원은 고용보험 대상이 아니라서, 고용보험 값은 이 묶음에서 고용보험에 든 사람만의 보수입니다.");
-  const [first, last] = [group.insured[0], group.insured.at(-1)];
-  if (first && last && first[0] !== last[0]) {
-    const change = percent(first[1], last[1]);
-    const moved = change === 0 ? "그대로입니다" : `${Math.abs(change).toFixed(1)}% ${change > 0 ? "올랐습니다" : "내렸습니다"}`;
-    notes.push(`이 묶음의 고용보험 보수는 ${first[0]}년 ${count(first[1])}만원에서 ${last[0]}년 ${count(last[1])}만원으로 ${moved}.`);
-  }
   return notes;
 }
 
@@ -212,26 +221,34 @@ export function majorText({ page }: OccupationView): string | null {
   return top.length ? `전공은 ${top.join(", ")}${top.length > 1 ? " 순으로 많습니다" : "입니다"}.` : null;
 }
 
-/** [어떻게 될지, 한 해에 얼마나] — 워크피디아가 정한 다섯 등급의 뜻 */
-const GRADE_TEXT: Readonly<Record<OutlookGrade, readonly [string, string]>> = {
-  감소: ["줄어들", "한 해 2% 넘게 감소"],
-  "다소 감소": ["조금 줄어들", "한 해 1~2% 감소"],
-  유지: ["지금과 비슷할", "한 해 증감 1% 안쪽"],
-  "다소 증가": ["조금 늘어날", "한 해 1~2% 증가"],
-  증가: ["늘어날", "한 해 2% 넘게 증가"],
+/** 워크피디아가 정한 다섯 등급의 뜻 */
+const GRADE_TEXT: Readonly<Record<OutlookGrade, string>> = {
+  감소: "줄어듦(한 해 2% 넘게 감소)",
+  "다소 감소": "조금 줄어듦(한 해 1~2% 감소)",
+  유지: "지금과 비슷함(한 해 증감 1% 안쪽)",
+  "다소 증가": "조금 늘어남(한 해 1~2% 증가)",
+  증가: "늘어남(한 해 2% 넘게 증가)",
 };
 
-/** 앞으로 10년 일자리 전망. 자료가 없는 직업은 null */
-export function outlookText({ page }: OccupationView): string | null {
+export interface OutlookLine {
+  /** 취업자 수가 어떻게 될지 */
+  change: string;
+  /** 어느 전망이고 누구를 잰 것인지 */
+  basis: string;
+}
+
+/** 앞으로 10년 일자리 전망 — 이름표와 값. 자료가 없는 직업은 null */
+export function outlookLine({ page }: OccupationView): OutlookLine | null {
   const { outlook } = page;
   if (!outlook) return null;
   if (outlook.yearlyPct !== undefined && outlook.from && outlook.to) {
     const rate = Math.abs(outlook.yearlyPct).toFixed(1);
-    const moves = outlook.yearlyPct === 0 ? "거의 그대로일" : `한 해 평균 ${rate}% ${outlook.yearlyPct > 0 ? "늘어날" : "줄어들"}`;
-    return `한국고용정보원 중장기 인력수급 전망은 ${outlook.measuredFor ?? page.name} 취업자가 ${outlook.from}년부터 ${outlook.to}년까지 ${moves} 것으로 내다봤습니다.`;
+    return {
+      change: outlook.yearlyPct === 0 ? "거의 그대로" : `한 해 평균 ${rate}% ${outlook.yearlyPct > 0 ? "늘어남" : "줄어듦"}`,
+      basis: `한국고용정보원 중장기 인력수급 전망, ${outlook.from}~${outlook.to}년 ${outlook.measuredFor ?? page.name}`,
+    };
   }
-  const [change, band] = GRADE_TEXT[outlook.grade];
-  return `${outlook.writtenYear ? `${outlook.writtenYear}년에 쓴 ` : ""}워크피디아 직업전망은 10년 동안 일자리가 ${change} 것으로 봅니다(${band}).`;
+  return { change: GRADE_TEXT[outlook.grade], basis: `워크피디아 직업전망, 앞으로 10년${outlook.writtenYear ? `(${outlook.writtenYear}년에 쓴 글)` : ""}` };
 }
 
 // ── 질문답 ────────────────────────────────────────────────────────────
@@ -252,6 +269,14 @@ export function rankText({ page, rank }: OccupationView): string {
   if (rank <= total / 2) return `같은 조사에 든 직업 ${total}개 가운데 중위 연봉이 ${rank}번째로 높습니다. 한가운데 값은 ${won(OCCUPATION_MIDDLE)}입니다.`;
   const gap = OCCUPATION_MIDDLE - page.pay[1];
   return `같은 조사에 든 직업 ${total}개의 한가운데 값은 ${won(OCCUPATION_MIDDLE)}입니다. ${page.searchName} 중위 연봉은 ${gap === 0 ? "그와 같습니다" : `그보다 ${won(gap)} 적습니다`}.`;
+}
+
+/** 다른 직업과 견준 자리를 이름표로 — 문장으로는 rankText */
+export function rankLine({ page, rank }: OccupationView): string {
+  const total = occupations.length;
+  return rank <= total / 2
+    ? `직업 ${total}개 가운데 중위 연봉 ${rank}번째, 한가운데 값 ${won(OCCUPATION_MIDDLE)}`
+    : `직업 ${total}개의 한가운데 값 ${won(OCCUPATION_MIDDLE)}, 이 직업 ${won(page.pay[1])}`;
 }
 
 /** 접힌 질문 셋 — 공식 자료에서 찾은 답이 있으면 그것, 없으면 조사 값으로 답한다 */

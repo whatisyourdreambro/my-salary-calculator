@@ -9,7 +9,8 @@
 // 파일 하나 = 직업 하나: { slug, name, checkedOn, lead, blocks[{title, text?[], rows?[[항목, 값]]}], path, faq[{q, a}], links[{href, label}], sources[{label, url}] }
 // JSON 이 정본이다. 글을 고칠 때는 JSON 을 고치고 다시 옮긴다. .ts 를 손으로 고쳤다면 지문이 맞지 않으므로 덮어쓰지 않고 알려 준다.
 // 틀린 파일은 옮기지 않고 까닭을 적는다(나머지는 옮긴다). [주의]는 옮기되 사람이 볼 것 — 특히 고용보험·채용공고 값은
-// 직업이 아니라 소분류 묶음의 값이라, 묶음 이름 없이 그 직업의 값처럼 적으면 틀린 말이 된다. 네트워크를 쓰지 않는다.
+// 직업이 아니라 소분류 묶음의 값이라, 묶음 이름 없이 그 직업의 값처럼 적으면 틀린 말이 된다. 두 직업에 같은 문장이나
+// 이름과 숫자만 갈아 끼운 문장이 있어도 알려 준다(그대로 두면 시험이 막는다). 네트워크를 쓰지 않는다.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -37,6 +38,24 @@ export const factTexts = (f: OccupationFacts): string[] => [
   f.path,
   ...f.faq.flatMap((item) => [item.q, item.a]),
 ];
+
+/** 이보다 짧은 문장('면허는 없습니다' 같은 말)은 겹쳐도 된다 */
+const MASKED_MIN = 16;
+/**
+ * 이름과 숫자를 가린 문장 → 원래 문장. 두 직업의 가린 문장이 같으면 이름과 숫자만 갈아 끼운 글이다.
+ * 표의 줄과 소제목, 링크 이름은 보지 않는다(같은 항목을 재면 같은 것이 당연하다).
+ */
+export function maskedSentences(f: OccupationFacts): Map<string, string> {
+  const page = pages.get(f.slug);
+  const names = [f.name, page?.name ?? "", page?.name.replace(/\([^)]*\)/g, "") ?? "", OCCUPATION_PAY_GROUPS[page?.payGroup ?? ""]?.name ?? ""].filter(Boolean).sort((a, b) => b.length - a.length);
+  const texts = [f.lead, ...f.blocks.flatMap((b) => b.text ?? []), f.path, ...f.faq.flatMap((item) => [item.q, item.a])];
+  const out = new Map<string, string>();
+  for (const sentence of texts.flatMap((text) => text.split(/(?<=[.?!])\s+/))) {
+    const masked = names.reduce((text, name) => text.replaceAll(name, "○"), sentence).replace(/\d[\d,.]*/g, "#");
+    if (masked.length >= MASKED_MIN) out.set(masked, sentence);
+  }
+  return out;
+}
 
 export interface FactReport {
   facts: OccupationFacts | null;
@@ -163,6 +182,7 @@ function main(argv: readonly string[]): number {
   let wrong = 0;
   let edited = 0;
   const seen = new Map<string, string>();
+  const seenMasked = new Map<string, { slug: string; sentence: string }>();
   for (const file of files) {
     const slug = file.slice(0, -5);
     let raw: unknown;
@@ -184,6 +204,11 @@ function main(argv: readonly string[]): number {
     for (const sentence of new Set(factTexts(facts).flatMap((t) => t.split(/(?<=[.?!])\s+/)).filter((s) => s.length >= 18))) {
       if (seen.has(sentence)) console.warn(`[주의] ${file}: ${seen.get(sentence)} 와 같은 문장 — ${sentence}`);
       else seen.set(sentence, slug);
+    }
+    for (const [masked, sentence] of maskedSentences(facts)) {
+      const before = seenMasked.get(masked);
+      if (!before) seenMasked.set(masked, { slug, sentence });
+      else if (before.sentence !== sentence) console.warn(`[주의] ${file}: ${before.slug} 와 이름·숫자만 다른 문장 — ${sentence}`);
     }
     const target = join(OUT, `${slug}.ts`);
     const current = read(target);

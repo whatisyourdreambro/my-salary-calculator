@@ -14,7 +14,7 @@ import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
 import { CalcResultAd, GuideMidAd, HomeTopAd, InArticleAd, MultiplexAd } from "@/components/AdPlacement";
 import { OCCUPATION_FIELDS, occupations, OCCUPATIONS_CHECKED_ON, type OccupationFacts, type OccupationPage as Page } from "@/data/occupations";
-import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
+import { formatManwonShort } from "@/lib/manwonFormat";
 import { occupationNeighbors, type OccupationLink } from "@/lib/occupationRanking";
 import {
   educationRows,
@@ -25,9 +25,9 @@ import {
   occupationLead,
   occupationTitle,
   occupationView,
-  outlookText,
+  outlookLine,
   quartileNote,
-  rankText,
+  rankLine,
   sourceNotes,
   sourceTable,
   surveyNote,
@@ -190,7 +190,7 @@ function PathAndOutlook({ view }: { view: OccupationView }) {
   const { page, facts } = view;
   const education = educationRows(view);
   const majors = majorText(view);
-  const outlook = outlookText(view);
+  const outlook = outlookLine(view);
   const licences = page.licences.slice(0, 5).map((licence) => {
     const kind = /\(([^()]+)\)$/.exec(licence)?.[1] ?? "";
     return LICENCE_KINDS[kind] ? { name: licence.slice(0, -kind.length - 2), kind: LICENCE_KINDS[kind] } : { name: licence, kind: "" };
@@ -200,7 +200,9 @@ function PathAndOutlook({ view }: { view: OccupationView }) {
       {facts?.path && <p className={`mt-3 ${body}`}>{facts.path}</p>}
       {education.length > 0 && (
         <div className="mt-5">
-          <h3 className="text-base font-bold text-gray-900 dark:text-white">일하는 사람의 학력</h3>
+          <h3 className="text-base font-bold text-gray-900 dark:text-white">
+            일하는 사람의 학력 <span className="text-xs font-normal text-gray-500 dark:text-gray-400">{page.surveyYear}년 재직자 조사</span>
+          </h3>
           <dl className="mt-2 space-y-2 text-sm">
             {education.map(({ label, percent }) => (
               <div key={label} className="grid grid-cols-[4.5rem_1fr_2.75rem] items-center gap-2">
@@ -212,7 +214,7 @@ function PathAndOutlook({ view }: { view: OccupationView }) {
               </div>
             ))}
           </dl>
-          <p className={`mt-2 ${body}`}>{majors && `${majors} `}{page.surveyYear}년 재직자 조사입니다.</p>
+          {majors && <p className={`mt-2 ${body}`}>{majors}</p>}
         </div>
       )}
       {licences.length > 0 && (
@@ -226,13 +228,17 @@ function PathAndOutlook({ view }: { view: OccupationView }) {
               </li>
             ))}
           </ul>
-          <p className={`mt-2 ${small}`}>워크피디아가 이 직업에 적어 둔 자격입니다. 모두 꼭 있어야 하는 것은 아닙니다.</p>
+          <p className={`mt-2 ${small}`}>워크피디아 목록이고, 모두 꼭 있어야 하는 것은 아닙니다.</p>
         </div>
       )}
       {outlook && (
         <div className="mt-5">
           <h3 className="text-base font-bold text-gray-900 dark:text-white">10년 일자리 전망</h3>
-          <p className={`mt-2 ${body}`}>{outlook}</p>
+          <dl className="mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1 rounded-xl border border-gray-100 px-4 py-3 text-sm dark:border-gray-700">
+            <dt className="text-gray-600 dark:text-gray-300">일하는 사람 수</dt>
+            <dd className="font-semibold text-gray-900 dark:text-white">{outlook.change}</dd>
+          </dl>
+          <p className={`mt-2 ${small}`}>{outlook.basis}</p>
         </div>
       )}
     </Card>
@@ -348,7 +354,7 @@ export default function OccupationPage({ page }: { page: Page }) {
             <div data-msy-module="occupation-links">
               <p className={`mt-2 ${body}`}>
                 {/* 공식 답이 없는 직업은 셋째 질문이 같은 말을 한다 */}
-                {facts?.faq.length ? rankText(view) : `조사한 직업 ${occupations.length}개를 연봉이 높은 순으로 세운 표도 있습니다.`}{" "}
+                {facts?.faq.length ? rankLine(view) : `조사한 직업 ${occupations.length}개를 연봉이 높은 순으로 세운 표도 있습니다.`}{" "}
                 <Link href="/job#ranking" className="font-bold text-blue-600 underline underline-offset-4 dark:text-blue-400">직업별 연봉 순위 보기</Link>
               </p>
               <h3 className="mt-5 text-base font-bold text-gray-900 dark:text-white">같은 분야 직업</h3>
@@ -377,7 +383,7 @@ export default function OccupationPage({ page }: { page: Page }) {
               임금직업포털 워크피디아 ‘{page.name}’
               <ExternalLink aria-hidden="true" className="ml-0.5 inline h-3 w-3" />
             </a>
-            {" "}(한국고용정보원, {OCCUPATIONS_CHECKED_ON} 확인). 조사한 사람이 직업마다 30명쯤이라 경력과 회사에 따라 실제 급여와 다를 수 있습니다. 하위 25%의 {formatManwonKorean(low.annual)}은 신입 초봉이 아닙니다.
+            {" "}(한국고용정보원, {OCCUPATIONS_CHECKED_ON} 확인). 조사한 사람이 직업마다 30명쯤이라 경력과 회사에 따라 실제 급여와 다를 수 있습니다. 하위 25%는 신입 초봉이라는 뜻이 아닙니다.
           </p>
         </div>
       </div>
