@@ -181,8 +181,8 @@ export default function CompanyDisclosedSalary({
         <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300 mb-3">
           {koName}의 공시 기준 평균연봉(사업연도 {d.fiscalYear})은{" "}
           {formatManwonKorean(d.avgSalaryManwon)}{dartGapClause}입니다. 모든 직급과 연차를
-          합친 평균이라 위 직급별 연봉표(머니샐러리 추정치)와 차이가 날 수 있습니다. 임원·성과급을
-          포함하는 범위는 출처마다 다릅니다.
+          합친 평균이라 위 직급별 연봉표(머니샐러리 추정치)와 다를 수 있습니다. 임원·성과급을 넣는
+          범위는 출처마다 다릅니다.
         </p>
 
         {d.note && (

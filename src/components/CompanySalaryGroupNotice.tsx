@@ -33,8 +33,8 @@ export default function CompanySalaryGroupNotice({
         </h2>
         <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300 mb-4">
           {company.name.ko}의 직급별 기본급 추정치 다섯 개가 아래 {peers.length}개사와 같습니다. 공개 자료로 만든
-          추정치라 이 회사의 확정 급여가 아닙니다.
-          {company.disclosed && ` 이 회사만의 값은 위의 공시 평균연봉 ${formatManwonKorean(company.disclosed.avgSalaryManwon)}입니다.`}
+          추정치이고 확정 급여가 아닙니다.
+          {company.disclosed && ` 이 회사 값은 위의 공시 평균연봉 ${formatManwonKorean(company.disclosed.avgSalaryManwon)}입니다.`}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {peers.map((peer) => (
