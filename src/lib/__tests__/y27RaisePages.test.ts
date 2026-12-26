@@ -61,8 +61,9 @@ const page = renderToStaticMarkup(createElement(SalaryRaisePage)).replaceAll("<!
 const pageText = plain(page);
 
 describe("1) 자료 — 비율이 금액·사람 수와 맞는다", () => {
-  const grow = (now: number, before: number) => Math.round((now / before - 1) * 1000) / 10;
-  it("2025년 인상률은 2024·2025년 월평균으로 다시 셈한 값과 같다(사람 수 여섯 묶음, 업종 14곳)", () => {
+  const grow = (now: number, before: number) => Math.round((now / before - 1) * 1000) / 10 + 0; // + 0: 광업의 -0 을 0 으로
+  it("2025년 인상률은 2024·2025년 월평균으로 다시 셈한 값과 같다(사람 수 여섯 묶음, 업종 17곳 모두)", () => {
+    expect(S.PAY_GROWTH_BY_INDUSTRY_2025).toHaveLength(17); // 조사가 내는 업종 전부 — 몇 곳만 고르면 빠진 업종을 알 수 없다
     for (const [name, before, now, rise] of [...S.PAY_GROWTH_BY_HEADCOUNT_2025, ...S.PAY_GROWTH_BY_INDUSTRY_2025]) expect(grow(now, before), name).toBe(rise);
     const industries = S.PAY_GROWTH_BY_INDUSTRY_2025.map((r) => r[3]);
     expect(industries).toEqual([...industries].sort((a, b) => b - a));
@@ -169,7 +170,8 @@ describe("3) 가이드 — 표의 숫자가 자료와 같다", () => {
     expect(text).toContain(`1월에만 ${pct(m.january)}, 3월까지 ${pct(m.untilMarch)}가 그해 임금을 정했습니다(고용노동부, 조사에 답한 ${m.respondents.toLocaleString("ko-KR")}곳)`);
     const b = S.BARGAINING_2023;
     expect(hasRow(guide(BROKEN).content, ["2023년", pct(b.firstOffer), pct(b.firstDemand), pct(b.final)])).toBe(true);
-    expect(text).toContain(`직장인 ${S.INCRUIT_2026.sample.toLocaleString("ko-KR")}명`);
+    // 23.5%는 응답자 1,305명이 아니라 연봉협상을 한 사람(그 40.7%) 가운데의 비율이다(이투데이 2026-03-03)
+    expect(text).toContain(`직장인 ${S.INCRUIT_2026.sample.toLocaleString("ko-KR")}명)에서는 연봉협상을 한 사람의 23.5%가 협상 뒤 조정을 신청했고, 그 가운데 48.0%가 연봉이 올랐다고 답했습니다`);
   });
 
   it("동결·삭감: 최저임금·물가로 셈한 값과 설문, 20% 표", () => {
@@ -192,6 +194,11 @@ describe("4) 답과 예외를 함께 적는다", () => {
     const body = plain(guide(BROKEN).content);
     for (const s of ["그 사실만으로는 실업급여를 받을 수 없습니다", "정당한 사유로 인정", "제한될 수 있음", "그만두기 전에 사는 곳의 고용센터에 먼저 물어보세요", "보수를 받은 날이 180일 이상", "깎인 계약서에 서명했는지도 따집니다", "합리적인 이유 없이 연봉계약을 거부하면 회사가 계약을 끝낼 이유가 될 수 있다고도 봅니다"]) expect(body, s).toContain(s);
     expect(body).not.toMatch(/계약직은 재계약을 거부하면 받을 수 없/);
+    // 통보만 받았을 때의 답은 검색용 자료(FAQPage)로 따로 읽히므로 예외를 그 답 안에 적는다
+    const notice = extractGuideFaqs(full(BROKEN)).find((f) => f.question.startsWith("협상 없이 연봉을 통보만"))!;
+    for (const s of ["단체협약, 바뀐 회사 규정, 평가로 연봉을 정하는 제도는 예외", "규정이나 계약에 인상이 적혀 있지 않은 한"]) expect(notice.answer, s).toContain(s);
+    // 기한과 예고의 예외 조문: 고용보험법 제40조제2항·제48조제2항, 근로기준법 제26조
+    for (const s of ["24개월을 볼 수 있습니다(제40조제2항)", "최대 4년까지 늘릴 수 있습니다(제48조제2항)", "사업을 이어 갈 수 없거나"]) expect(T(BROKEN), s).toContain(s);
   });
   it("동결·삭감: 원칙이라고 쓰고 세 가지 예외, 개별 동의, 20%는 고용노동부 기준", () => {
     const body = plain(guide(FREEZE).content);
@@ -201,7 +208,7 @@ describe("4) 답과 예외를 함께 적는다", () => {
   });
   it("연봉 계약서: 서명하지 않아도 저절로 해고되지 않는다는 답 옆에 계약직과 평가 제도", () => {
     const body = plain(guide(CONTRACT).content);
-    expect(body).toContain("저절로 해고되지 않습니다. 새로 합의할 때까지 작년 연봉이 이어지는 것이 원칙입니다. 계약직과, 평가로 연봉을 깎는 제도가 이미 있는 회사는 다릅니다.");
+    expect(body).toContain("저절로 해고되지 않습니다. 새로 합의할 때까지 작년 연봉이 이어지는 것이 원칙입니다. 계약직과, 회사 규정·단체협약·평가로 연봉을 정하는 회사는 다를 수 있습니다.");
     expect(body).toContain("500만원 이하 벌금입니다(근로기준법 제114조)");
     expect(T(CONTRACT)).toContain("4대보험 가입 여부와 비밀유지는 법이 꼭 적으라고 한 항목이 아닙니다");
   });

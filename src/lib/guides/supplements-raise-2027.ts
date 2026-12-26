@@ -9,7 +9,7 @@
 //
 // 2026-12-26 국가법령정보센터에서 다시 읽은 조문: 근로기준법 제2조·제4조·제11조·제17조·제19조·제20조·제23조·제26조~제28조·제36조·제37조·
 // 제43조·제43조의8·제49조·제94조·제95조·제97조·제107조·제114조, 같은 법 시행령 제8조·제8조의2·제17조·제18조·별표 1, 고용보험법 제10조·
-// 제40조·제41조·제45조·제46조·제48조·제58조·제62조·별표 1, 같은 법 시행규칙 별표 2, 기간제법 제4조·제17조·제24조와 시행령 별표 1,
+// 제40조·제41조·제45조·제46조·제48조·제58조·제62조·제116조·별표 1, 같은 법 시행규칙 별표 2, 기간제법 제4조·제17조·제24조와 시행령 별표 1,
 // 채용절차법 제3조·제4조·제17조, 최저임금법 제5조·제6조, 민법 제110조·제660조~제662조.
 // 다시 볼 날: 2027-01 초(고용보험법 시행규칙 별표 2, 실업급여 개편안) · 2027-06(2025년 일자리이동통계).
 
@@ -79,7 +79,7 @@ const brokenTalksSupplement = `
 <tr><td>노동위원회 구제신청(제28조)</td><td>3개월 안</td><td>할 수 없음</td></tr>
 </tbody>
 </table>
-<p>일한 지 3개월이 안 된 사람, 천재지변 같은 부득이한 사유, 근로자가 일부러 큰 손해를 끼친 경우에는 30일 예고를 하지 않아도 됩니다. 구제신청의 기한은 해고된 날부터 3개월입니다. 순서는 <a href="/guides/dismissal-procedure-2026">부당해고 구제신청 글</a>에 있습니다.</p>
+<p>일한 지 3개월이 안 됐거나, 천재지변 같은 부득이한 사유로 사업을 이어 갈 수 없거나, 근로자가 일부러 큰 손해를 끼친 경우에는 30일 예고를 하지 않아도 됩니다. 구제신청의 기한은 해고된 날부터 3개월입니다. 순서는 <a href="/guides/dismissal-procedure-2026">부당해고 구제신청 글</a>에 있습니다.</p>
 <h2>계약직이 재계약을 앞두고 알아 둘 것</h2>
 <ul>
 <li>회사가 제시한 조건이 맞지 않는다면, 어떤 조건에서 의견이 달랐는지를 메일로 남깁니다. 고용노동부는 재계약 과정에서 임금 같은 조건에 의견이 달라 계약이 안 된 때를 정당한 이직 사유로 인정한다고 답했습니다(2026년 1월과 10월)</li>
@@ -92,6 +92,8 @@ const brokenTalksSupplement = `
 <li>전에 실업급여를 받았다면 그때까지 일한 기간은 다시 세지 않습니다(제41조제2항)</li>
 <li>65세가 지나 새로 취업한 사람은 대상이 아닙니다. 65세 전부터 이어서 가입한 사람은 받을 수 있습니다(제10조)</li>
 <li>하루 금액은 그만두기 전 평균임금의 60%이고 위아래 한도가 있습니다(제45조, 제46조)</li>
+<li>18개월보다 긴 기간을 보는 예외가 있습니다. 아프거나 다쳐 30일 이상 이어서 보수를 못 받았으면 그만큼 늘려 보고, 일주일에 15시간 미만이고 이틀 이하로 일하던 사람은 24개월을 볼 수 있습니다(제40조제2항)</li>
+<li>임신·출산·육아 같은 사유로 일을 구할 수 없을 때는 고용센터에 신고하면 12개월을 최대 4년까지 늘릴 수 있습니다(제48조제2항)</li>
 </ul>
 <p>회사가 그만두라고 권했다면 <a href="/guides/voluntary-vs-recommended-resignation-2026">권고사직 절차</a>를 먼저 보세요.</p>
 <h2>합의가 됐다면 남겨 둘 네 가지</h2>
@@ -101,7 +103,7 @@ const brokenTalksSupplement = `
 <li>다시 논의하기로 한 날과 목표</li>
 <li>바뀐 내용을 적은 서면을 언제 주는지. 받을 문서는 <a href="/guides/work-contract-check-7-2026">연봉 계약서와 근로계약서의 차이</a>에서 확인합니다</li>
 </ul>
-<p><em>출처: <a href="https://www.law.go.kr/법령/고용보험법/제58조" target="_blank" rel="noopener noreferrer">고용보험법 제10조·제40조·제41조·제45조·제48조·제58조·제62조</a>, 같은 법 시행규칙 별표 2, 고용노동부 답변 <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202005121324016531000" target="_blank" rel="noopener noreferrer">결렬과 실업급여</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202601270353441870304" target="_blank" rel="noopener noreferrer">계약직 재계약(1월)</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202610160516503910192" target="_blank" rel="noopener noreferrer">계약직 재계약(10월)</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202507081056582100894" target="_blank" rel="noopener noreferrer">사직과 권고사직</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202408270423041710854" target="_blank" rel="noopener noreferrer">말로 한 합의</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202603090222013720951" target="_blank" rel="noopener noreferrer">인상분 미지급</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202407100437282080517" target="_blank" rel="noopener noreferrer">퇴사 뒤 소급분</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202604231231097420283" target="_blank" rel="noopener noreferrer">이직 사유 정정</a>, 고용노동부 질의회시 <a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15576" target="_blank" rel="noopener noreferrer">근로기준과-476</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15434" target="_blank" rel="noopener noreferrer">근기 68207-2328</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15794" target="_blank" rel="noopener noreferrer">근로기준팀-973</a>, 대법원 <a href="https://www.law.go.kr/판례/(98두625)" target="_blank" rel="noopener noreferrer">98두625</a>·<a href="https://www.law.go.kr/판례/(2007두1729)" target="_blank" rel="noopener noreferrer">2007두1729</a>·<a href="https://www.law.go.kr/판례/(2015두44493)" target="_blank" rel="noopener noreferrer">2015두44493</a>, 국가통계포털 <a href="https://kosis.kr/statHtml/statHtml.do?orgId=118&amp;tblId=DT_118019_A004" target="_blank" rel="noopener noreferrer">월별 임금결정률</a>·<a href="https://kosis.kr/statHtml/statHtml.do?orgId=336&amp;tblId=DT_336003N_CH9_F002" target="_blank" rel="noopener noreferrer">사업체패널조사</a>, <a href="https://v.daum.net/v/20260303095704484" target="_blank" rel="noopener noreferrer">이투데이 2026년 3월 3일(인크루트 설문, 95% 신뢰수준에서 ±2.25%p)</a>. 2026년 12월 26일 확인. 고용노동부 답변은 법적 효력이 있는 결정이 아니며, 내 경우는 고용센터나 1350에 물어보세요.</em></p>
+<p><em>출처: <a href="https://www.law.go.kr/법령/고용보험법/제58조" target="_blank" rel="noopener noreferrer">고용보험법 제10조·제40조·제41조·제45조·제46조·제48조·제58조·제62조·제116조</a>, 같은 법 시행규칙 별표 2, <a href="https://www.law.go.kr/법령/근로기준법/제23조" target="_blank" rel="noopener noreferrer">근로기준법 제23조·제26조·제27조·제28조·제36조</a>, <a href="https://www.law.go.kr/법령/민법/제660조" target="_blank" rel="noopener noreferrer">민법 제660조·제661조</a>, 고용노동부 답변 <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202005121324016531000" target="_blank" rel="noopener noreferrer">결렬과 실업급여</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202601270353441870304" target="_blank" rel="noopener noreferrer">계약직 재계약(1월)</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202610160516503910192" target="_blank" rel="noopener noreferrer">계약직 재계약(10월)</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202507081056582100894" target="_blank" rel="noopener noreferrer">사직과 권고사직</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202408270423041710854" target="_blank" rel="noopener noreferrer">말로 한 합의</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202603090222013720951" target="_blank" rel="noopener noreferrer">인상분 미지급</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202407100437282080517" target="_blank" rel="noopener noreferrer">퇴사 뒤 소급분</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202604231231097420283" target="_blank" rel="noopener noreferrer">이직 사유 정정</a>, 고용노동부 질의회시 <a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15576" target="_blank" rel="noopener noreferrer">근로기준과-476</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15434" target="_blank" rel="noopener noreferrer">근기 68207-2328</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15794" target="_blank" rel="noopener noreferrer">근로기준팀-973</a>, 대법원 <a href="https://www.law.go.kr/판례/(98두625)" target="_blank" rel="noopener noreferrer">98두625</a>·<a href="https://www.law.go.kr/판례/(2007두1729)" target="_blank" rel="noopener noreferrer">2007두1729</a>·<a href="https://www.law.go.kr/판례/(2015두44493)" target="_blank" rel="noopener noreferrer">2015두44493</a>, 국가통계포털 <a href="https://kosis.kr/statHtml/statHtml.do?orgId=118&amp;tblId=DT_118019_A004" target="_blank" rel="noopener noreferrer">월별 임금결정률</a>·<a href="https://kosis.kr/statHtml/statHtml.do?orgId=336&amp;tblId=DT_336003N_CH9_F002" target="_blank" rel="noopener noreferrer">사업체패널조사</a>, <a href="https://v.daum.net/v/20260303095704484" target="_blank" rel="noopener noreferrer">이투데이 2026년 3월 3일(인크루트 설문, 95% 신뢰수준에서 ±2.25%p)</a>. 2026년 12월 26일 확인. 고용노동부 답변은 법적 효력이 있는 결정이 아니며, 내 경우는 고용센터나 1350에 물어보세요.</em></p>
 `;
 
 const freezeAndCutSupplement = `
@@ -117,11 +119,12 @@ const freezeAndCutSupplement = `
 <tr><td>20% 깎이면 무조건 실업급여를 받는다</td><td>2개월 이상, 본인이 따로 동의하지 않은 삭감, 보수를 받은 180일 같은 요건이 더 있습니다</td></tr>
 </tbody>
 </table>
-<h2>회사 규정을 불리하게 바꿀 때 지킬 절차</h2>
+<h2>회사 규정이나 단체협약으로 깎을 때의 한계</h2>
 <ul>
 <li>근로자 과반수가 든 노동조합이 있으면 그 노동조합, 없으면 근로자 과반수의 동의를 받아야 합니다(근로기준법 제94조제1항, 직원 5명 이상)</li>
 <li>근로자 과반수의 동의는 회사의 간섭 없이 모여 의견을 나누고 찬반을 모으는 방식이어야 합니다. 사내 전산망에서 한 사람씩 받은 78%의 동의는 인정되지 않았습니다(대법원 2026년 6월 25일 2025다215010)</li>
 <li>동의를 받지 않았다면 내용이 합리적이라는 이유만으로 유효해지지 않습니다(대법원 전원합의체 2017다35588). 동의권을 남용한 특별한 경우만 예외입니다</li>
+<li>임금을 낮추는 단체협약도 합리성을 크게 잃어 노동조합의 목적을 벗어났다면 효력이 없습니다(대법원 99다67536)</li>
 <li>개인 계약이 회사 규정이나 단체협약의 기준보다 낮으면 그 부분은 무효이고, 규정이나 협약의 기준이 적용됩니다(근로기준법 제97조, 노동조합법 제33조)</li>
 <li>이미 받을 임금을 회사에 돌려주는 '반납'은 각자의 자유로운 뜻으로만 할 수 있습니다(고용노동부 근기 68207-843)</li>
 </ul>
@@ -158,6 +161,7 @@ const yearlyContractSupplement = `
 <tbody>
 <tr><td>정규직</td><td>근로계약은 이어지고, 연봉은 작년 조건이 이어지는 것이 원칙</td></tr>
 <tr><td>계약직</td><td>근로계약기간이 끝나면 함께 끝나는 것이 원칙. 갱신될 것으로 믿을 만한 사정이 있었다면 다툴 수 있음</td></tr>
+<tr><td>연봉을 단체협약이나 회사 규정대로 받는 사람</td><td>협약이나 규정이 정당한 절차로 바뀌면 서명이 없어도 적용될 수 있음(대법원 99다67536, 2020다232136)</td></tr>
 <tr><td>평가로 연봉을 정하는 제도가 이미 있는 회사</td><td>서명이 없어도 연봉을 깎은 것을 인정한 판결이 있음(서울고등법원 2020나2048391)</td></tr>
 </tbody>
 </table>
@@ -195,7 +199,7 @@ const yearlyContractSupplement = `
 <h2>계약서를 못 받았다면</h2>
 <p>회사에 "계약서 사본을 보내 주세요"라고 문자나 메일로 요청해 기록을 남깁니다. 그래도 주지 않으면 노동포털이나 회사가 있는 곳의 노동청에 진정할 수 있습니다. 채용 공고, 합격 문자, 급여 입금 내역을 모아 두면 약속한 조건을 보여 줄 수 있습니다. 월급이 약속과 맞는지는 <a href="/calc/2026-year">연봉 실수령액 계산기</a>로 확인하세요.</p>
 <p>깎인 연봉이 적힌 계약서를 받았다면 <a href="/guides/salary-negotiation-secret">연봉 동결·삭감이 되는 경우와 안 되는 경우</a>를, 새 연봉이 적당한지 보려면 <a href="/salary-raise-2026">업종별 연봉 인상률</a>을 이어서 보세요.</p>
-<p><em>출처: <a href="https://www.law.go.kr/법령/근로기준법/제17조" target="_blank" rel="noopener noreferrer">근로기준법 제17조·제19조·제20조·제23조·제27조·제114조</a>, 같은 법 시행령 제8조·제8조의2·별표 1, <a href="https://www.law.go.kr/법령/기간제및단시간근로자보호등에관한법률/제17조" target="_blank" rel="noopener noreferrer">기간제법 제17조·제24조</a>, <a href="https://www.law.go.kr/법령/최저임금법/제5조" target="_blank" rel="noopener noreferrer">최저임금법 제5조</a>, 고용노동부 답변 <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202605181105501510834" target="_blank" rel="noopener noreferrer">연봉계약서</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202601291044175540611" target="_blank" rel="noopener noreferrer">근로계약기간과 연봉 적용 기간</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202604100417066960812" target="_blank" rel="noopener noreferrer">서면을 주는 때</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202505231108211060566" target="_blank" rel="noopener noreferrer">다시 쓸 의무</a>, 고용노동부 질의회시 <a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15794" target="_blank" rel="noopener noreferrer">근로기준팀-973</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15426" target="_blank" rel="noopener noreferrer">연봉확인서</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=20735" target="_blank" rel="noopener noreferrer">문서 이름과 내용</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15431" target="_blank" rel="noopener noreferrer">교육비 약속</a>, <a href="https://www.law.go.kr/판례/(2007다90760)" target="_blank" rel="noopener noreferrer">대법원 2007다90760</a>, <a href="https://www.hankyung.com/article/202603305327i" target="_blank" rel="noopener noreferrer">한국경제 2026년 3월 31일 변호사 기고(평가로 깎은 판결)</a>. 2026년 12월 26일 확인. 내 경우가 헷갈리면 고용노동부 고객상담센터 1350에 물어보세요.</em></p>
+<p><em>출처: <a href="https://www.law.go.kr/법령/근로기준법/제17조" target="_blank" rel="noopener noreferrer">근로기준법 제17조·제19조·제20조·제23조·제27조·제114조</a>, 같은 법 시행령 제8조·제8조의2·별표 1, <a href="https://www.law.go.kr/법령/기간제및단시간근로자보호등에관한법률/제17조" target="_blank" rel="noopener noreferrer">기간제법 제17조·제24조</a>, <a href="https://www.law.go.kr/법령/최저임금법/제5조" target="_blank" rel="noopener noreferrer">최저임금법 제5조</a>, 고용노동부 답변 <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202605181105501510834" target="_blank" rel="noopener noreferrer">연봉계약서</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202601291044175540611" target="_blank" rel="noopener noreferrer">근로계약기간과 연봉 적용 기간</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202604100417066960812" target="_blank" rel="noopener noreferrer">서면을 주는 때</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202505231108211060566" target="_blank" rel="noopener noreferrer">다시 쓸 의무</a>, 고용노동부 질의회시 <a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15794" target="_blank" rel="noopener noreferrer">근로기준팀-973</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15426" target="_blank" rel="noopener noreferrer">연봉확인서</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=20735" target="_blank" rel="noopener noreferrer">문서 이름과 내용</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15431" target="_blank" rel="noopener noreferrer">교육비 약속</a>, 대법원 <a href="https://www.law.go.kr/판례/(2007다90760)" target="_blank" rel="noopener noreferrer">2007다90760</a>·<a href="https://www.law.go.kr/판례/(99다67536)" target="_blank" rel="noopener noreferrer">99다67536</a>·<a href="https://www.law.go.kr/판례/(2020다232136)" target="_blank" rel="noopener noreferrer">2020다232136</a>, <a href="https://www.hankyung.com/article/202603305327i" target="_blank" rel="noopener noreferrer">한국경제 2026년 3월 31일 변호사 기고(평가로 깎은 판결)</a>. 2026년 12월 26일 확인. 내 경우가 헷갈리면 고용노동부 고객상담센터 1350에 물어보세요.</em></p>
 `;
 
 export const guideSupplementsRaise2027: Record<string, string> = {

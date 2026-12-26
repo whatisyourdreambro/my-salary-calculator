@@ -174,7 +174,7 @@ export default function RaiseTables() {
           {CURRENT_RATES_YEAR === 2026 && (
             <>
               2027년에는 국민연금 근로자 요율이 {pctLabel(INSURANCE_RATES_2026.NATIONAL_PENSION)}에서{" "}
-              {pctLabel(INSURANCE_RATES_2027.NATIONAL_PENSION)}로 올라 실제로 늘어나는 금액은 이보다 적습니다.{" "}
+              {pctLabel(INSURANCE_RATES_2027.NATIONAL_PENSION)}로 오르고 장기요양보험료도 올라, 실제로 늘어나는 금액은 이보다 적습니다.{" "}
             </>
           )}
           연봉마다 받는 월급은{" "}
@@ -246,7 +246,7 @@ export default function RaiseTables() {
           직원 100명 이상 사업체가 그해 주기로 한 임금이 앞 해보다 오른 비율입니다(임금총액 기준). 동결과 삭감도 들어
           있고, 연장수당처럼 나중에 정해지는 돈은 빠집니다. 2024년은 100~299명이 {pct(AGREED_RISE_2024.from100To299)},
           300명 이상이 {pct(AGREED_RISE_2024.over300)}입니다. 2025년 최종 값은 2026년 12월 26일 현재 국가통계포털에
-          없습니다. 해마다 6월에 나오는 중간 값은 2020~2024년 다섯 해 모두 최종 값보다 높았습니다. 2023년에 노조가 있는
+          없습니다. 해마다 7월 말에 나오는 상반기 중간 값은 2020~2024년 다섯 해 모두 최종 값보다 높았습니다. 2023년에 노조가 있는
           30명 이상 회사는 {pct(BARGAINING_2023.firstOffer)}에서 시작해 {pct(BARGAINING_2023.final)}로 끝냈습니다.
         </p>
       </section>

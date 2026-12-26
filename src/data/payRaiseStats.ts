@@ -127,10 +127,13 @@ export const PAY_GROWTH_BY_INDUSTRY_2025: readonly (readonly [string, number, nu
   ["도매·소매", 4_030_938, 4_132_609, 2.5, 3.2],
   ["전문·과학·기술", 5_646_460, 5_787_499, 2.5, 3.0],
   ["전기·가스", 7_687_480, 7_874_256, 2.4, 1.5],
+  ["협회·수리·개인 서비스", 3_126_189, 3_198_901, 2.3, 3.1],
+  ["수도·하수·폐기물", 4_430_832, 4_533_612, 2.3, 1.9],
   ["교육", 3_602_268, 3_684_217, 2.3, 2.1],
   ["시설관리·인력공급", 2_786_568, 2_845_603, 2.1, 2.5],
   ["예술·스포츠·여가", 3_110_856, 3_170_021, 1.9, 1.3],
   ["부동산", 3_165_350, 3_218_216, 1.7, 1.7],
+  ["광업", 4_899_797, 4_897_515, 0.0, 4.4],
 ];
 
 /** 기업 규모를 매출액으로 나눈 일자리 평균 — 2024년 12월, 만원/월, 2023년 12월보다 % (국가데이터처). 중견기업은 대기업에 들어 있다 */
@@ -201,14 +204,14 @@ export const WAGE_DEALS_2026: readonly WageDeal[] = [
   { companyId: "samsung-life", name: "삼성생명", percent: 6.2, basis: "평균(기본급 4.8%+성과 1.4%)", source: { label: "SBS Biz 2026-06-24", url: "https://biz.sbs.co.kr/amp/article/20000318590" } },
   { companyId: "kai", name: "한국항공우주(KAI)", percent: 5.0, basis: "기본급", source: { label: "서울경제 2026-05-13", url: "https://www.sedaily.com/article/20043680" } },
   { companyId: "posco", name: "포스코", percent: 2.6, basis: "기본임금(일시금 680만원 따로)", source: { label: "MTN 2026-11-28", url: "https://news.mtn.co.kr/article/2026112820345726878" } },
-  { companyId: "korean-air", name: "대한항공", percent: 2.5, basis: "임금 총액 안에서 기본급", source: { label: "파이낸셜뉴스 2026-07-07", url: "https://www.fnnews.com/news/202607071102396995" } },
+  { companyId: "korean-air", name: "대한항공", percent: 2.5, basis: "기본급(임금 총액 기준)", source: { label: "파이낸셜뉴스 2026-07-07", url: "https://www.fnnews.com/news/202607071102396995" } },
   { companyId: "bgf-retail", name: "BGF리테일", percent: 4.6, basis: "임금 인상률", source: { label: "매일노동뉴스 2026-04-02", url: "https://www.labortoday.co.kr/news/articleView.html?idxno=233540" } },
   { companyId: "korail", name: "코레일", percent: 3.5, basis: "전년 임금 총액", source: { label: "한국철도일보 2026-12-26", url: "https://www.korearailroad.kr/news/articleView.html?idxno=235248" } },
 ];
 
 /** 비율이 아니라 금액으로 정한 곳(월 기본급) */
 export const WAGE_DEALS_2026_WON: readonly { companyId: string; name: string; text: string; source: StatSource }[] = [
-  { companyId: "hyundai", name: "현대자동차", text: "월 기본급 10만원(호봉승급분 포함)", source: { label: "노컷뉴스 2026-08-26", url: "https://www.nocutnews.co.kr/news/6567938" } },
+  { companyId: "hyundai", name: "현대자동차", text: "월 기본급 10만원(호봉승급분 포함)", source: { label: "경북매일 2026-09-01", url: "https://www.kbmaeil.com/article/20260901500012" } },
   { companyId: "kia", name: "기아", text: "월 기본급 10만원", source: { label: "보도 2026-08-28", url: "https://v.daum.net/v/20260828170006484" } },
   { companyId: "hd-hyundai-heavy", name: "HD현대중공업", text: "월 기본급 12만원(호봉승급분 5만 5,000원 포함)", source: { label: "뉴스투데이 2026-10-27", url: "https://www.news2day.co.kr/article/20261027500331" } },
 ];
