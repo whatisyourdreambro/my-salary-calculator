@@ -13,16 +13,23 @@ const css = read("src/app/globals.css");
 
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.useRealTimers(); });
 
-type Entry = { target: unknown; isIntersecting: boolean };
+type Box = { width: number; height: number };
+type Entry = { target: unknown; isIntersecting: boolean; boundingClientRect: Box; intersectionRect: Box };
 class FakeObserver {
   static all: FakeObserver[] = [];
   targets = new Set<unknown>();
-  constructor(public notify: (entries: Entry[]) => void, public options: { rootMargin?: string; threshold?: number }) { FakeObserver.all.push(this); }
+  constructor(public notify: (entries: Entry[]) => void, public options: { rootMargin?: string; threshold?: number[] }) { FakeObserver.all.push(this); }
   observe(el: unknown) { this.targets.add(el); }
   unobserve(el: unknown) { this.targets.delete(el); }
   disconnect() { this.targets.clear(); }
   /** 지켜보는 것만 알린다 */
-  see(...els: unknown[]) { this.notify(els.filter((el) => this.targets.has(el)).map((target) => ({ target, isIntersecting: true }))); }
+  see(...els: unknown[]) { els.forEach((el) => this.part(el, 1, 1)); }
+  /** 너비와 높이의 이만큼이 화면에 있다 */
+  part(el: unknown, wide: number, high: number) {
+    if (!this.targets.has(el)) return;
+    const { width, height } = (el as { getBoundingClientRect(): Box }).getBoundingClientRect();
+    this.notify([{ target: el, isIntersecting: true, boundingClientRect: { width, height }, intersectionRect: { width: width * wide, height: height * high } }]);
+  }
 }
 
 function stage({ reduce = false, ads = [] as { top: number; bottom: number }[] } = {}) {
@@ -61,12 +68,31 @@ describe("장면", () => {
     watchScenes(root([seen, far]));
     const [enough, near] = FakeObserver.all;
     expect(near.options.rootMargin).toBe("0px 0px 240px 0px");
-    expect(enough.options.threshold).toBeGreaterThanOrEqual(0.5);
     near.see(seen, far);
     expect([seen.state, far.state]).toEqual(["", "wait"]);
     enough.see(seen, far);
     expect([seen.state, far.state]).toEqual(["", "go"]);
     expect(near.targets.size + enough.targets.size).toBe(0); // 한 번만
+  });
+
+  it("옆으로 미는 표의 줄은 넓이의 절반이 늘 화면 밖이다 — 높이로 재서 시작한다 (320px 에서 막대가 끝내 나오지 않던 것)", async () => {
+    const { make } = stage();
+    const { watchScenes } = await import("@/lib/motion/scene");
+    const [row, tall] = [make(900, 1, 35), make(1000, 1, 2_000)];
+    watchScenes(root([row, tall]));
+    const [enough, near] = FakeObserver.all;
+    near.see(row, tall);
+    enough.part(row, 0.51, 0.4);
+    expect(row.state).toBe("wait");
+    enough.part(row, 0.51, 0.6);
+    expect(row.state).toBe("go");
+    // 화면(800px)보다 긴 것은 화면의 절반이 찼을 때
+    enough.part(tall, 1, 0.15);
+    expect(tall.state).toBe("wait");
+    enough.part(tall, 1, 0.21);
+    expect(tall.state).toBe("go");
+    // 보이는 몫이 열에 하나씩 늘 때마다 알린다 — 한 번 모자랐다고 다시 알리지 않는 일이 없게 끝(1)까지
+    expect(enough.options.threshold).toEqual([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]);
   });
 
   it("동작 줄이기면 지켜보지도 않는다", async () => {

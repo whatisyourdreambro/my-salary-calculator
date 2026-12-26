@@ -11,10 +11,12 @@ import { AD_GAP, adBoxes, calm, holdsAd, MAX_RUNNING, nearAd, rect } from "./cor
 import { engine } from "./engine";
 
 const NAME = "data-ms-scene";
-/** 다가오면 준비하는 거리 / 이만큼 보이면 시작한다 / 장면 하나가 끝나기까지 넉넉한 시간 */
+/** 다가오면 준비하는 거리 / 높이의 이만큼이 보이면 시작한다 / 장면 하나가 끝나기까지 넉넉한 시간 */
 const APPROACH = "0px 0px 240px 0px";
-const ENOUGH = 0.55;
+const ENOUGH = 0.5;
 const LASTS = 1700;
+/** 보이는 넓이가 열에 하나씩 늘 때마다 알린다. 넓이로 정하지 않는 까닭: 옆으로 미는 표의 줄은 320px 화면에서 넓이의 절반이 늘 밖에 있다 */
+const TENTHS = Array.from({ length: 10 }, (_, i) => (i + 1) / 10);
 
 export function watchScenes(root: ParentNode): () => void {
   if (calm() || typeof IntersectionObserver === "undefined") return () => {};
@@ -33,8 +35,9 @@ export function watchScenes(root: ParentNode): () => void {
   };
 
   const seen = new IntersectionObserver((entries) => {
-    entries.forEach(({ target, isIntersecting }) => {
-      if (!isIntersecting) return;
+    entries.forEach(({ target, boundingClientRect, intersectionRect }) => {
+      // 화면보다 긴 것은 화면의 절반이 찼을 때
+      if (intersectionRect.height < ENOUGH * Math.min(boundingClientRect.height, innerHeight)) return;
       seen.unobserve(target);
       if (!waiting.delete(target)) return;
       const pieces = target.querySelectorAll("[data-ms-run],[data-ms-climb],[data-ms-late]").length;
@@ -47,7 +50,7 @@ export function watchScenes(root: ParentNode): () => void {
         if (node instanceof Text) after(Number(el.getAttribute("data-ms-tally")), () => engine.roll && engine.roll(node, node.nodeValue!, null, 700, false, () => {}));
       });
     });
-  }, { threshold: ENOUGH });
+  }, { threshold: TENTHS });
 
   const near = new IntersectionObserver((entries) => {
     const coming = entries.filter((entry) => entry.isIntersecting);
