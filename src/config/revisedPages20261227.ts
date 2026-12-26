@@ -4,7 +4,7 @@
 // 다음에 쪽을 고치면 이 목록을 늘리지 말고 그날의 목록이나 ROUTE_OVERRIDES 를 쓴다. 서버 전용(클라이언트에서 가져오지 않는다).
 const REVISED: ReadonlySet<string> = new Set(`
   /calc/bonus-calculators /calc/celltrion-bonus /calc/doosan-enerbility-bonus /calc/hanwha-aerospace-bonus /calc/lg-chem-bonus /calc/lg-display-bonus /calc/lg-energy-bonus
-  /calc/s-oil-bonus /calc/samsung-biologics-bonus /calc/samsung-display-bonus /calc/samsung-sdi-bonus /calc/sk-hynix-bonus /calc/sk-innovation-bonus /salary-db/ranking
+  /calc/s-oil-bonus /calc/samsung-biologics-bonus /calc/samsung-display-bonus /calc/samsung-sdi-bonus /calc/sk-innovation-bonus /salary-db/ranking
   /career-stages-2026 /fun/rank /fun/salary-rank /global /industry /job /new-employee-2026 /qna /qna/이직할-때-연봉-몇-올리는-게-적정한가요 /region /region/busan
   /region/chungbuk /region/chungnam /region/daegu /region/daejeon /region/gangwon /region/gwangju /region/gyeongbuk /region/gyeonggi /region/gyeongnam
   /region/incheon /region/jeju /region/jeonbuk /region/jeonnam /region/pangyo /region/sejong /region/seoul /region/ulsan /region/yeouido

@@ -783,7 +783,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
  // eslint-disable-next-line @typescript-eslint/no-require-imports -- 대용량 데이터(공시 1.3MB) 지연 로드
  const { industryRankings, DART_RANKING_PAGE_MODIFIED, DART_INDUSTRY_PAGE_MODIFIED } = require('@/lib/salary-data/dartRanking');
  const dartRankingPageDate = new Date(DART_RANKING_PAGE_MODIFIED);
- const dartIndustryPageDate = new Date(DART_INDUSTRY_PAGE_MODIFIED);
+ const dartIndustryPageDate = new Date(`${DART_INDUSTRY_PAGE_MODIFIED}T00:00:00+09:00`); // 한국 날짜 — 세계 표준시로 읽으면 그날 오전 9시 전에 미래가 된다
  (industryRankings as Array<{ industryId: string }>).forEach((r) => {
  companyUrls.push({
  url: `${baseUrl}/salary-db/listed/industry/${r.industryId}`,
@@ -889,7 +889,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
  priority: 0.8,
  },
  ...reportsRegistry.map((report) => {
- const parsed = new Date(report.sitemapDate ?? report.updatedDate);
+ const parsed = new Date(`${report.sitemapDate ?? report.updatedDate}T00:00:00+09:00`); // 한국 날짜
  return {
  url: `${baseUrl}/insights/${report.slug}`,
  lastModified: Number.isNaN(parsed.getTime()) ? STATIC_LAST_MODIFIED : parsed,
