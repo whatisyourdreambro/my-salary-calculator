@@ -22,7 +22,7 @@ export default function StepRow({ label, name, value, min, max, onChange }: Step
   const id = useId();
   return (
     <div role="group" aria-labelledby={id} className="flex min-h-11 items-center justify-between">
-      <span id={id} className="min-w-0 break-keep text-sm font-semibold leading-5 text-foreground">{label}</span>
+      <span id={id} className="min-w-0 break-keep text-sm font-semibold leading-5 text-foreground [text-wrap:balance]">{label}</span>
       <span className="flex items-center">
         <button type="button" aria-label={`${name} 줄이기`} disabled={value <= min} onClick={() => onChange(value - 1)} className={BUTTON}>
           <span className={`${FACE} border-border bg-card text-muted-foreground`}>−</span>

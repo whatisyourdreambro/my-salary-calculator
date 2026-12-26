@@ -17,14 +17,13 @@ const tooltipBlock = (src: string) => {
 };
 
 const TOOLTIP_FILES = [
-  "src/components/charts/DeductionBarChart.tsx",
   "src/components/charts/LoanChart.tsx",
   "src/components/charts/InsightEntrySalaryChart.tsx",
   "src/components/ComparisonResultContent.tsx",
 ];
 
 describe("차트 툴팁 값 줄은 상자 글자색을 물려받는다", () => {
-  it("다섯 파일의 툴팁 모두 itemStyle color inherit", () => {
+  it("네 파일의 툴팁 모두 itemStyle color inherit", () => {
     for (const p of TOOLTIP_FILES) {
       expect(tooltipBlock(read(p)), p).toMatch(/itemStyle=\{\{ color: ["']inherit["'] \}\}/);
     }
@@ -46,14 +45,6 @@ describe("차트 툴팁 값 줄은 상자 글자색을 물려받는다", () => {
     const src = read("src/components/charts/LoanChart.tsx");
     expect(tooltipBlock(src)).toContain('contentStyle={{ borderRadius: "0.75rem" }}');
     expect(src).toMatch(/<Area\s+name="잔액"/);
-  });
-
-  it("DeductionBarChart: % 라벨은 recharts-label 클래스(글로벌 차트 글자색), 툴팁 인라인 글자색 없음", () => {
-    const src = read("src/components/charts/DeductionBarChart.tsx");
-    expect(src).toMatch(/<text\s+className="recharts-label"/);
-    expect(src).toContain('fill="#7A9AB5"'); // CSS 없을 때 대체값
-    expect(src).toContain("fontSize={11}");
-    expect(tooltipBlock(src)).not.toContain("#3D5E78");
   });
 
   it("globals.css 규칙(차트 글자색·카드색 툴팁 상자)이 그대로 있다 — 위 수정의 전제", () => {

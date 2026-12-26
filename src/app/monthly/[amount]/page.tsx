@@ -398,9 +398,11 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
                 <Link
                   key={n}
                   href={`/monthly/${n}`}
-                  className="p-3 bg-white rounded-xl border border-canvas-200 text-center text-sm font-bold text-navy hover:border-primary transition"
+                  className="flex h-[46px] flex-col justify-center bg-white rounded-xl border border-canvas-200 text-center text-[13px] leading-[17px] font-bold text-navy hover:border-primary transition"
                 >
-                  월급 {fmtManwon(n)}만원
+                  <span>월급 {fmtManwon(n)}만원</span>
+                  {/* 아래에 광고 둘이 있어 상자 높이(46px)는 그대로 두고 두 줄로 나눈다 */}
+                  <span className="text-xs font-semibold tabular-nums text-link">{`실수령 ${fmtManwon(calculateSalary2026(n * 12, NON_TAXABLE_MONTHLY, 1, 0).netPay)}만원`}</span>
                 </Link>
               ))}
             </div>

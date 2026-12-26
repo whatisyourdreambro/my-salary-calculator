@@ -6,6 +6,7 @@ import Link from "@/components/AppLink";
 import { generateAnnualSalaryTableData2026 } from "@/lib/generateData2026";
 import SalaryTable from "@/components/SalaryTable";
 import TableHero from "@/components/TableHero";
+import TableFinder, { MONTHLY_TICKS } from "@/components/pay/TableFinder";
 import { CalcResultAd, Display2Ad, HomeTopAd, InArticleAd } from "@/components/AdPlacement";
 import { buildPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -106,17 +107,15 @@ function MonthlyTable() {
  </span>
  </>
  }
- description={
- <>
- 2026년 최저월급은 약 216만원입니다. (<span className="text-primary font-bold">10,320원</span> 기준)<br />
- 내 월급의 세후 수령액을 확인해보세요.
- </>
- }
+ finder
+ description={<TableFinder word="월급" ticks={MONTHLY_TICKS} rows={allData.map((row) => ({ shown: row.monthlyPreTax, annual: row.preTax, net: row.monthlyNet }))}
+ note={<>2026년 최저월급은 약 216만원입니다. (<span className="text-primary font-bold">10,320원</span> 기준)</>} />}
  />
 
  <div className="page-width -mt-8 relative z-10">
  {/* 표 1/3·2/3 지점 광고 — layout 하단 PageFooterAds 의 InArticle·HomeTop 사본은 dedup 으로 죽고 이곳이 산다(유닛 수 불변, 2026-09-11) */}
  <SalaryTable
+ rowAnchors
  headers={tableHeaders}
  data={allData}
  linkColumnBaseHref="/salary"

@@ -6,6 +6,7 @@ import { Metadata } from "next";
 import { generateAnnualSalaryTableData2027 } from "@/lib/generateData2027";
 import SalaryTable from "@/components/SalaryTable";
 import TableHero from "@/components/TableHero";
+import TableFinder, { ANNUAL_TICKS } from "@/components/pay/TableFinder";
 import { CalcResultAd, Display2Ad } from "@/components/AdPlacement";
 import { buildPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -98,16 +99,14 @@ function AnnualTable2027() {
             <span className="text-electric whitespace-nowrap">미리보기</span>
           </>
         }
-        description={
-          <>
-            2027년부터 국민연금 요율이 오릅니다. <br className="hidden sm:block" />
-            같은 연봉으로 2027년에 받게 될 세후 월급과 감소액을 확인하세요.
-          </>
-        }
+        finder
+        description={<TableFinder word="연봉" ticks={ANNUAL_TICKS} rows={TABLE_ROWS.map((row) => ({ shown: row.preTax, annual: row.preTax, net: row.monthlyNet }))}
+          note="2027년부터 국민연금 요율이 오릅니다." />}
       />
 
       <div className="page-width -mt-20 relative z-10">
         <SalaryTable
+          rowAnchors
           headers={tableHeaders}
           data={TABLE_ROWS}
           highlightRows={highlightRows}

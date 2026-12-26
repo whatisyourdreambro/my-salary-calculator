@@ -52,11 +52,13 @@ describe("시급·주급 표 시뮬레이터 (misc-02, 2026-12-25)", () => {
     expect(src).toContain("totalDeductions > 0 ?");
     expect(src.match(/\/ totalDeductions/g)).toHaveLength(1);
   });
-  it("차트 막대 색이 상세 공제 내역의 같은 항목 색과 같다", () => {
-    for (const [name, color] of [["국민연금", "#0145F2"], ["고용보험", "#A8BCCD"], ["소득세", "#3D5E78"]]) {
-      expect(src).toMatch(new RegExp(`name: "${name}".*color: "${color}"`));
-      expect(src).toMatch(new RegExp(`label: "${name}".*color: "${color}"`));
+  // 2026-12-27: 막대 차트(recharts) 대신 고리와 줄마다의 막대 — 색은 모두 payParts 한 곳에서 온다
+  it("고리·상세 공제 내역이 결과 카드·홈과 같은 색 이름을 쓰고, 차트 묶음을 더는 받지 않는다", () => {
+    for (const [name, key] of [["국민연금", "pension"], ["건강보험", "health"], ["장기요양", "health"], ["고용보험", "work"], ["소득세", "tax"], ["지방소득세", "tax"]]) {
+      expect(src).toMatch(new RegExp(`label: "${name}".*color: "${key}"`));
     }
+    expect(src).toContain("payGroups(result)");
+    expect(src).not.toMatch(/recharts|next\/dynamic|#0145F2/);
   });
 });
 

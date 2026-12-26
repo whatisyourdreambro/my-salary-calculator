@@ -11,6 +11,7 @@ import { NON_TAXABLE_MEAL_MANWON, OFFICIAL_WAGE_STATS, grossOfSalary, salaryTopP
 import SalaryTierCard from "@/components/SalaryTierCard";
 import SalaryPercentileBlock from "@/components/wage/SalaryPercentileBlock";
 import SalaryResultCard from "@/components/SalaryResultCard";
+import PayLadder from "@/components/pay/PayLadder";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import RelatedGuides from "@/components/RelatedGuides";
 import { getRelatedGuides } from "@/lib/relatedGuides";
@@ -27,7 +28,7 @@ import SeasonalLinks from "@/app/table/2026/SeasonalLinks";
 import CoupangBanner from "@/components/CoupangBanner";
 import FavoritesButton from "@/components/FavoritesButton";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { Sparkles, ChevronRight, ArrowRight } from "lucide-react";
+import { Sparkles, ArrowRight } from "lucide-react";
 import { buildSalaryAmountMetadata, formatSalaryKorean } from "@/lib/seo";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import {
@@ -330,18 +331,11 @@ export default async function SalaryAmountPage({ params: pendingParams }: Props)
  <h2 className="text-sm font-black text-faint-blue uppercase tracking-widest mb-4 text-center">
  다른 연봉 리포트
  </h2>
- <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
- {neighbors.map((s) => (
- <Link
- key={s}
- href={`/salary/${s}`}
- className="p-4 bg-white border border-canvas rounded-2xl text-xs font-bold text-muted-blue flex justify-between items-center hover:border-primary hover:text-primary transition-colors shadow-sm"
- >
- 연봉 {formatSalaryKorean(s)}
- <ChevronRight size={14} className="text-faint-blue" />
- </Link>
- ))}
- </div>
+ {/* 2026-12-27: 이름만 있던 상자 여덟 개 → 월 실수령과 차이까지 보이는 사다리 */}
+ <PayLadder
+ here={{ href: `/salary/${amount}`, label: `연봉 ${formattedAmount}`, net: tax.netPay }}
+ steps={neighbors.map((s) => ({ href: `/salary/${s}`, label: `연봉 ${formatSalaryKorean(s)}`, net: calculateSalary2026(s, 200000, 1, 0).netPay }))}
+ />
  </div>
  )}
 
