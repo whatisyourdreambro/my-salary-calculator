@@ -14,10 +14,15 @@ import { INSURANCE_RATES_2026, PENSION_BASE_2026 } from "@/lib/taxConstants2026"
 import {
   BRACKET_ROWS,
   bracketRateOf,
+  EOK10_OVER_TOP,
+  EOK5_NET_CHANGE_2027,
   EOK_BY_SALARY,
+  EOK_GRID,
+  EOK_LADDER,
   EOK_MAIN,
   EOK_SALARY_ONLY,
   EOK_WITH_BONUS,
+  eokNet,
   FIVE_BY_BONUS,
   FIVE_BY_SALARY,
   FIVE_MAIN,
@@ -561,20 +566,30 @@ const executiveBonusLimit = `
 // ═══════════════════════════════════════════════════════════════
 
 const bonus1euk = `
-<p class="lead">2026년 기준으로 연봉 7,000만원인 직장인이 성과급 1억원을 받으면, 성과급 때문에 늘어나는 소득세·지방소득세·4대보험 <strong>약 ${manwon(EOK_MAIN.totalDeductions)}</strong>을 빼고 <strong>세후 약 ${manwon(EOK_MAIN.net)}(${ratio(EOK_MAIN.net, EOK_MAIN.gross)})</strong>이 남습니다. 빠지는 돈의 대부분은 세금(약 ${manwon(EOK_MAIN.incomeTaxDelta + EOK_MAIN.localTaxDelta)})이고, 원래 연봉이 높을수록 같은 1억에서 남는 몫이 줄어듭니다. 숫자는 머니샐러리 성과급 엔진에 2026년 세율·보험료율을 넣어 계산했으며 본인 1명 기본공제와 4대보험료 공제만 반영했습니다. 기준일 2026-12-25.</p>
+<p class="lead">연봉 1억원인 직장인이 성과급 5억원을 받으면 세금과 4대보험으로 <strong>약 ${manwon(eokNet(5).totalDeductions)}</strong>이 빠지고 <strong>약 ${manwon(eokNet(5).net)}(${ratio(eokNet(5).net, eokNet(5).gross)})</strong>이 남습니다. 성과급 1억원이면 약 ${manwon(eokNet(1).net)}, 10억원이면 약 ${manwon(eokNet(10).net)}입니다. 2026년 세율·보험료율을 머니샐러리 성과급 엔진에 넣어 셈했고, 본인 1명 기본공제와 4대보험료 공제만 반영했습니다. 기준일 2026-12-26.</p>
 
-<h2>연봉별로 보면 성과급 1억에서 얼마가 남나요</h2>
-<p>성과급은 따로 떼어 과세하지 않습니다. 상여는 근로소득이라 그해 연봉에 더해진 뒤 6~45% 기본세율로 1년치 세금을 다시 계산합니다(소득세법 제20조·제55조). 그래서 같은 1억원이라도 원래 연봉이 높은 사람일수록 더 높은 세율 구간에서 과세되고, 손에 남는 금액이 줄어듭니다.</p>
+<h2>성과급 1억부터 13억까지, 세금과 실수령액</h2>
+<p>연봉 1억원에 성과급을 더 받을 때 늘어나는 금액입니다. 세금은 소득세와 지방소득세를 더한 값입니다.</p>
 <div class="overflow-x-auto"><table class="w-full text-sm">
-<thead><tr><th>연봉</th><th>소득세+지방소득세</th><th>4대보험</th><th>세후 성과급</th><th>남는 비율</th></tr></thead>
+<thead><tr><th>성과급</th><th>세금</th><th>4대보험</th><th>실수령액</th></tr></thead>
 <tbody>
-${EOK_BY_SALARY.map(({ salary, r }) => `<tr><td>${manwon(salary)}</td><td>${won(r.incomeTaxDelta + r.localTaxDelta)}원</td><td>${won(r.pensionDelta + r.healthDelta + r.empInsDelta)}원</td><td><strong>${won(r.net)}원</strong></td><td>${ratio(r.net, r.gross)}</td></tr>`).join("\n")}
+${EOK_LADDER.map(({ eok, r }) => `<tr><td>${eok}억원</td><td>${manwon(r.incomeTaxDelta + r.localTaxDelta)}</td><td>${manwon(r.pensionDelta + r.healthDelta + r.empInsDelta)}</td><td><strong>${manwon(r.net)}</strong></td></tr>`).join("\n")}
 </tbody>
 </table></div>
-<p>연봉 5,000만원이면 약 ${manwon(EOK_BY_SALARY[0].r.net)}, 1억5,000만원이면 약 ${manwon(EOK_BY_SALARY[3].r.net)}이 남아 같은 성과급에서 약 ${manwon(EOK_BY_SALARY[0].r.net - EOK_BY_SALARY[3].r.net)} 차이가 납니다. 국민연금은 기준소득월액 상한(월 ${PENSION_LABEL.max}, 연 ${PENSION_LABEL.maxAnnual})에 이미 닿은 연봉이면 성과급을 받아도 더 늘지 않아 4대보험 합계는 줄어들지만, 세금 증가폭이 훨씬 커서 세후 금액은 계속 줄어듭니다.</p>
+<p>성과급이 커질수록 세금 비율이 올라갑니다. 1억원에서는 ${ratio(eokNet(1).incomeTaxDelta + eokNet(1).localTaxDelta, eokNet(1).gross)}, 5억원에서는 ${ratio(eokNet(5).incomeTaxDelta + eokNet(5).localTaxDelta, eokNet(5).gross)}, 10억원에서는 ${ratio(eokNet(10).incomeTaxDelta + eokNet(10).localTaxDelta, eokNet(10).gross)}입니다. 성과급은 따로 떼어 과세하지 않고, 그해 연봉에 더한 뒤 6~45% 기본세율로 1년치 세금을 다시 계산합니다(소득세법 제20조·제55조).</p>
+
+<h2>연봉이 다르면 얼마나 달라지나</h2>
+<p>같은 성과급을 받았을 때의 실수령액입니다.</p>
+<div class="overflow-x-auto"><table class="w-full text-sm">
+<thead><tr><th>연봉</th><th>1억원</th><th>3억원</th><th>5억원</th><th>10억원</th></tr></thead>
+<tbody>
+${EOK_GRID.map(({ salary, nets }) => `<tr><td>${manOnly(salary)}</td>${nets.map((net) => `<td>${manOnly(net)}</td>`).join("")}</tr>`).join("\n")}
+</tbody>
+</table></div>
+<p>성과급 1억원에서 연봉 5,000만원은 약 ${manwon(EOK_BY_SALARY[0].r.net)}, 1억5,000만원은 약 ${manwon(EOK_BY_SALARY[3].r.net)}이 남습니다. 원래 연봉이 높을수록 성과급이 더 높은 세율 구간에서 시작하기 때문입니다.</p>
 
 <h2>연봉 7,000만원 + 성과급 1억, 무엇이 얼마나 빠지나</h2>
-<p>소득세는 '연봉만 받았을 때의 연간 결정세액'과 '성과급까지 합친 연간 결정세액'의 차이로 계산합니다. 연말정산에서 실제로 확정되는 방식과 같습니다.</p>
+<p>성과급 1억원에서 약 ${manwon(EOK_MAIN.totalDeductions)}이 빠지고 세후 약 ${manwon(EOK_MAIN.net)}(${ratio(EOK_MAIN.net, EOK_MAIN.gross)})이 남습니다. 소득세는 '연봉만 받았을 때의 연간 결정세액'과 '성과급까지 합친 연간 결정세액'의 차이로 계산합니다. 연말정산에서 실제로 확정되는 방식과 같습니다.</p>
 <div class="overflow-x-auto"><table class="w-full text-sm">
 <thead><tr><th>항목</th><th>금액</th><th>계산 근거</th></tr></thead>
 <tbody>
@@ -587,40 +602,37 @@ ${EOK_BY_SALARY.map(({ salary, r }) => `<tr><td>${manwon(salary)}</td><td>${won(
 <tr><td><strong>세후 성과급</strong></td><td><strong>${won(EOK_MAIN.net)}원</strong></td><td>1억 − 합계</td></tr>
 </tbody>
 </table></div>
-<p>연봉만 받을 때 과세표준은 약 ${manwon(EOK_SALARY_ONLY.taxBase)}으로 ${bracketRateOf(EOK_SALARY_ONLY.taxBase)} 구간입니다. 성과급까지 더한 총급여 1억7,000만원에서는 근로소득공제 ${manwon(EOK_WITH_BONUS.earnedDeduction)}(소득세법 제47조)과 본인 기본공제 150만원, 연금·건강·고용보험료 공제를 빼도 과세표준이 약 ${manwon(EOK_WITH_BONUS.taxBase)}이 되어 ${bracketRateOf(EOK_WITH_BONUS.taxBase)} 구간(8,800만원 초과 1억5,000만원 이하)에 들어갑니다. 즉 성과급 1억은 15%·24%·35% 구간에 나뉘어 과세됩니다.</p>
-<p>여기에 근로소득세액공제 한도가 총급여 7,000만원일 때 ${manwon(EOK_SALARY_ONLY.creditLimit)}에서 1억7,000만원일 때 ${manwon(EOK_WITH_BONUS.creditLimit)}으로 줄어드는 몫(소득세법 제59조 제2항)이 더해져, 소득세가 약 ${manwon(EOK_MAIN.incomeTaxDelta)} 늘어납니다. 성과급 1억의 세금 부담률이 35%보다 낮은 것은 성과급 일부가 아래 구간에서 과세되기 때문입니다.</p>
+<p>연봉만 받을 때 과세표준은 약 ${manwon(EOK_SALARY_ONLY.taxBase)}으로 ${bracketRateOf(EOK_SALARY_ONLY.taxBase)} 구간입니다. 성과급까지 더하면 과세표준이 약 ${manwon(EOK_WITH_BONUS.taxBase)}이 되어 ${bracketRateOf(EOK_WITH_BONUS.taxBase)} 구간에 들어갑니다. 성과급 1억원은 15%·24%·35% 구간에 나뉘어 과세되므로 세금 부담률은 35%보다 낮습니다. 국민연금은 기준소득월액 상한(월 ${PENSION_LABEL.max}, 연 ${PENSION_LABEL.maxAnnual})까지만 붙어, 연봉이 이 상한을 넘으면 성과급을 받아도 더 늘지 않습니다.</p>
 
-<h2>성과급 받은 달과 이듬해, 돈이 빠지는 순서</h2>
-<p>위 합계가 한 번에 빠지는 것은 아닙니다. 세금과 보험료마다 확정되는 시점이 다릅니다.</p>
+<h2>세금은 언제 떼고, 어떻게 줄이나</h2>
+<p>위 합계가 한 번에 빠지는 것은 아닙니다. 세금과 보험료마다 확정되는 때가 다릅니다.</p>
 <ul>
-<li><strong>지급하는 달 — 소득세 원천징수</strong>: 회사는 성과급을 지급대상기간(정해져 있지 않으면 그해 1월부터 지급한 달까지)의 월수로 나눠 월 급여에 더한 뒤 간이세액표로 세액을 구해 떼어 갑니다(소득세법 제136조). 미리 걷는 금액이라 최종 세액과 다를 수 있습니다.</li>
-<li><strong>이듬해 2월 — 근로소득 연말정산</strong>: 1년치 총급여로 결정세액을 다시 계산해 이미 뗀 세금과의 차액을 돌려주거나 더 걷습니다(소득세법 제137조). 위 표의 소득세는 이 결정세액 기준입니다.</li>
-<li><strong>이듬해 4월 — 건강보험료 정산</strong>: 매달 건강보험료는 전년도 보수총액으로 정한 보수월액(4월부터 이듬해 3월까지 적용)에 매기고, 그해 보수총액이 확정되면 다시 계산해 정산합니다(국민건강보험법 시행령 제34조·제39조). 회사가 3월 10일까지 보수총액을 통보하면 성과급분 보험료가 4월분 보험료에 반영되는 것이 일반적입니다. 추가로 낼 근로자 몫이 최저 보험료 이상이면 회사 신청으로 12회 이내로 나눠 낼 수 있습니다.</li>
-<li><strong>이듬해 7월 — 국민연금 기준소득월액 재결정</strong>: 국민연금은 전년도 소득으로 그해 7월부터 이듬해 6월까지 쓸 기준소득월액을 다시 정합니다(국민연금공단 안내). 성과급으로 늘어난 소득은 이때 반영되지만 월 ${PENSION_LABEL.max} 상한을 넘지 못합니다. 위 표는 이 금액을 성과급을 받은 해의 부담으로 묶어 보여 줍니다.</li>
+<li><strong>받는 달 — 소득세 원천징수</strong>: 회사는 성과급을 지급대상기간(정해져 있지 않으면 그해 1월부터 지급한 달까지)의 월수로 나눠 월급에 더한 뒤 간이세액표로 세액을 구해 떼어 갑니다(소득세법 제136조). 미리 걷는 금액이라 최종 세액과 다를 수 있습니다.</li>
+<li><strong>이듬해 2월 — 연말정산</strong>: 1년치 총급여로 결정세액을 다시 계산해 이미 뗀 세금과의 차액을 돌려주거나 더 걷습니다(소득세법 제137조). 위 표의 세금은 이 결정세액 기준입니다.</li>
+<li><strong>이듬해 4월 — 건강보험료 정산</strong>: 그해 보수총액이 확정되면 보험료를 다시 계산합니다(국민건강보험법 시행령 제39조). 추가로 낼 근로자 몫이 최저 보험료 이상이면 회사 신청으로 12회 이내로 나눠 낼 수 있습니다.</li>
 </ul>
-
-<h2>실수령을 늘리는 방법과 성과급 때문에 줄어드는 공제</h2>
-<p>세율 자체는 바꿀 수 없지만, 세액공제는 늘릴 수 있습니다. 가장 확실한 것은 연금계좌입니다. IRP와 연금저축을 합쳐 연 ${IRP_FULL_CREDIT_HIGH.cap}까지 납입하면 총급여 5,500만원 초과자는 지방소득세를 포함해 ${IRP_FULL_CREDIT_HIGH.rateWithLocal}, 즉 최대 ${won(IRP_FULL_CREDIT_HIGH.amount)}원을 돌려받습니다(소득세법 제59조의3). 그해 12월 31일까지 납입한 금액만 그해 공제 대상이고, 연금계좌는 노후 연금을 위한 계좌라 중도 인출에 제약과 세금이 따른다는 점은 감안해야 합니다.</p>
-<p>반대로 성과급으로 총급여가 문턱을 넘으면 받던 공제가 줄거나 사라집니다. 성과급 1억을 받는 해에는 아래 항목을 먼저 확인하세요.</p>
+<p>세율은 바꿀 수 없지만 공제는 늘릴 수 있습니다. IRP와 연금저축에 그해 12월 31일까지 합쳐 ${IRP_FULL_CREDIT_HIGH.cap}을 넣으면 총급여 5,500만원 초과자는 지방소득세를 포함해 ${IRP_FULL_CREDIT_HIGH.rateWithLocal}, 최대 ${won(IRP_FULL_CREDIT_HIGH.amount)}원을 돌려받습니다(소득세법 제59조의3). 연금계좌는 중도 인출에 제약과 세금이 따릅니다.</p>
+<p>반대로 성과급으로 총급여가 문턱을 넘으면 받던 공제가 줄어듭니다.</p>
 <ul>
-<li><strong>신용카드 등 소득공제</strong>: 사용액이 총급여의 25%를 넘어야 공제가 시작되므로 성과급 1억이면 문턱이 2,500만원 올라갑니다. 총급여 7,000만원을 넘으면 기본 한도가 300만원에서 250만원으로(자녀가 있으면 350만·400만원에서 275만·300만원으로) 줄고, 도서·공연·영화 등 문화체육 사용분 30% 공제도 빠집니다(조세특례제한법 제126조의2).</li>
-<li><strong>주택청약종합저축 소득공제</strong>: 무주택 세대주 등이 대상이며 총급여 7,000만원 이하일 때만 받습니다(조세특례제한법 제87조).</li>
-<li><strong>연금계좌 세액공제율</strong>: 총급여 5,500만원 이하는 15%, 넘으면 12%입니다(지방소득세 별도).</li>
+<li><strong>신용카드 등 소득공제</strong>: 사용액이 총급여의 25%를 넘어야 시작되므로 성과급 1억원이면 문턱이 2,500만원 올라갑니다. 총급여 7,000만원을 넘으면 기본 한도도 300만원에서 250만원으로 줄어듭니다(조세특례제한법 제126조의2).</li>
+<li><strong>주택청약종합저축 소득공제</strong>: 총급여 7,000만원 이하일 때만 받습니다(조세특례제한법 제87조).</li>
 <li><strong>월세 세액공제</strong>: 총급여 8,000만원을 넘는 해에는 대상에서 빠집니다(조세특례제한법 제95조의2).</li>
 </ul>
-<p>같은 해 안에서 성과급을 두세 번에 나눠 받는 것은 연간 총급여가 같아 결정세액도 같습니다. 달라지는 것은 달마다 떼는 원천징수액과 연말정산 환급·추가납부의 크기뿐입니다.</p>
 
 <h2>자주 묻는 질문</h2>
 <ul>
-<li><strong>Q. 성과급은 따로 떼어 분리과세하나요?</strong> — 아닙니다. 성과급·상여는 근로소득이라(소득세법 제20조) 그해 연봉과 합산해 6~45% 기본세율로 계산합니다. 인센티브·격려금처럼 이름이 달라도 근로의 대가로 받은 돈이면 같습니다.</li>
-<li><strong>Q. 성과급 받은 달에 세금이 너무 많이 떼였는데 돌려받나요?</strong> — 지급 달 원천징수는 간이세액표로 미리 걷는 금액입니다(소득세법 제136조). 이듬해 2월 연말정산에서 1년치 결정세액과 비교해 더 뗀 만큼 환급되고, 덜 뗐다면 추가로 냅니다.</li>
-<li><strong>Q. 1억을 두 번에 나눠 받으면 세금이 줄어드나요?</strong> — 같은 해에 나눠 받으면 줄지 않습니다. 해를 넘겨 다음 해 소득으로 잡히면 두 해의 총급여가 각각 달라져 세액이 달라질 수 있습니다. 어느 해 소득이 되는지는 지급·확정 시점에 따라 정해지므로 회사 급여 담당에게 확인하는 것이 정확합니다.</li>
-<li><strong>Q. 건강보험료는 성과급 받을 때 바로 떼나요?</strong> — 보통은 아닙니다. 성과급분은 이듬해 4월 건강보험료 정산에 반영되는 경우가 많고, 성과급 1억이면 근로자 몫 건강보험·장기요양보험료는 약 ${manwon(EOK_MAIN.healthDelta)}입니다. 최저 보험료 이상이면 12회 이내 분할 납부를 신청할 수 있습니다.</li>
+<li><strong>Q. 성과급이 10억원이면 세율이 45%인가요?</strong> — 45%는 과세표준 10억원을 넘는 부분에만 붙습니다. 연봉 1억원에 성과급 10억원이면 그 부분은 약 ${manwon(EOK10_OVER_TOP)}뿐이고, 성과급 전체에서 세금이 차지하는 비율은 ${ratio(eokNet(10).incomeTaxDelta + eokNet(10).localTaxDelta, eokNet(10).gross)}입니다.</li>
+<li><strong>Q. 2027년에 받으면 달라지나요?</strong> — 거의 같습니다. 소득세율은 그대로이고 장기요양보험료율 등이 올라, 연봉 1억원에 성과급 5억원이면 약 ${manwon(EOK5_NET_CHANGE_2027)} 덜 남습니다(고용보험료율은 ${RATE_LABEL.employment} 그대로 두고 셈).</li>
+<li><strong>Q. 자사주로 받으면 세금이 다른가요?</strong> — 받는 날의 주가로 근로소득세를 매기므로 같은 금액의 현금과 세금이 같습니다. 판 뒤의 세금은 <a href="/guides/it-rsu-vs-cash-bonus-2026">RSU·현금 성과급 세금</a>에 있습니다.</li>
+<li><strong>Q. 성과급은 따로 떼어 분리과세하나요?</strong> — 아닙니다. 성과급·상여는 근로소득이라(소득세법 제20조) 그해 연봉과 합산합니다. 인센티브·격려금처럼 이름이 달라도 근로의 대가로 받은 돈이면 같습니다.</li>
+<li><strong>Q. 받은 달에 세금이 너무 많이 떼였는데 돌려받나요?</strong> — 이듬해 2월 연말정산에서 1년치 결정세액과 비교해 더 뗀 만큼 환급되고, 덜 뗐다면 추가로 냅니다. 보도에 따르면 <a href="/calc/samsung-bonus">삼성전자 특별경영성과급</a>은 지급할 때 모두에게 49.5%를 먼저 떼므로, 실제 세금이 그보다 적은 사람은 이듬해 초에 돌려받습니다.</li>
+<li><strong>Q. 두 번에 나눠 받으면 세금이 줄어드나요?</strong> — 같은 해에 나눠 받으면 줄지 않습니다. 다음 해 소득으로 잡히면 두 해의 총급여가 각각 달라져 세액이 달라질 수 있습니다. 어느 해 소득이 되는지는 지급·확정 시점에 따라 정해지므로 회사 급여 담당에게 확인하는 것이 정확합니다.</li>
+<li><strong>Q. 건강보험료는 성과급 받을 때 바로 떼나요?</strong> — 보통은 아닙니다. 성과급분은 이듬해 4월 건강보험료 정산에 반영되는 경우가 많고, 성과급 1억원이면 근로자 몫 건강보험·장기요양보험료는 약 ${manwon(EOK_MAIN.healthDelta)}입니다.</li>
 </ul>
 
-<p>내 연봉으로 바로 계산하려면 <a href="/tools/finance/bonus">성과급 세금 계산기</a>에 연봉과 성과급을 넣어 보세요. 회사별 지급률로 성과급부터 구하려면 <a href="/calc/bonus-calculators">회사별 성과급 계산기 모음</a>, 5,000만원 사례는 <a href="/guides/bonus-5000-net-payment-2026">성과급 5,000만원 실수령</a>, 세율 구간은 <a href="/guides/income-tax-8-step-bracket-2026">소득세 세율 8단계</a>, 건강보험료 정산은 <a href="/guides/bonus-health-4-percent-2026">성과급 건강보험료</a>에서 이어서 볼 수 있습니다. 연말정산 전체 환급액은 <a href="/year-end-tax">연말정산 계산기</a>로 확인하세요.</p>
-<p>계산 가정: 2026년 세율·보험료율, 본인 1명 기본공제와 연금·건강·장기요양·고용보험료 공제만 반영했습니다. 부양가족·신용카드·의료비 등 공제가 있으면 과세표준이 낮아져 성과급 몫 세금이 이보다 줄 수 있고, 비과세 수당은 총급여에서 빠집니다.</p>
-<p>근거: <a href="https://www.law.go.kr/법령/소득세법/제55조">소득세법 제55조(세율)</a> · <a href="https://www.law.go.kr/법령/소득세법/제136조">소득세법 제136조(상여 원천징수)</a> · <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제39조">국민건강보험법 시행령 제39조(정산·분할납부)</a> · <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do">국민연금공단 기준소득월액 상·하한</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&amp;cntntsId=7667">국세청 종합소득세 세율</a>. 기준일 2026-12-25(법령·고시 확인), 2026년 귀속 세율과 2026년 보험료율 기준입니다.</p>
+<p>내 연봉으로 바로 계산하려면 <a href="/tools/finance/bonus">성과급 세금 계산기</a>에 연봉과 성과급을 넣어 보세요. 지급률로 성과급부터 구하려면 <a href="/calc/sk-hynix-bonus">SK하이닉스 성과급 계산기</a>, <a href="/calc/samsung-bonus">삼성전자 성과급 계산기</a>, <a href="/calc/bonus-calculators">다른 회사 모음</a>에서, 5,000만원 사례는 <a href="/guides/bonus-5000-net-payment-2026">성과급 5,000만원 실수령</a>, 세율 구간은 <a href="/guides/income-tax-8-step-bracket-2026">소득세 세율 8단계</a>, 건강보험료 정산은 <a href="/guides/bonus-health-4-percent-2026">성과급 건강보험료</a>에서 이어서 볼 수 있습니다. 연말정산 전체 환급액은 <a href="/year-end-tax">연말정산 계산기</a>로 확인하세요.</p>
+<p>계산 가정: 2026년 세율·보험료율, 본인 1명 기본공제와 연금·건강·장기요양·고용보험료 공제만 반영했습니다. 부양가족·신용카드·의료비 등 공제가 있으면 과세표준이 낮아져 성과급 몫 세금이 이보다 줄 수 있고, 비과세 수당은 총급여에서 빠집니다. 건강보험료 상한(총급여 약 ${HEALTH_CAP_LABEL.annualPayAtCap})은 넣지 않았습니다.</p>
+<p>근거: <a href="https://www.law.go.kr/법령/소득세법/제55조">소득세법 제55조(세율)</a> · <a href="https://www.law.go.kr/법령/소득세법/제136조">소득세법 제136조(상여 원천징수)</a> · <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제39조">국민건강보험법 시행령 제39조(정산·분할납부)</a> · <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do">국민연금공단 기준소득월액 상·하한</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2227&amp;cntntsId=7667">국세청 종합소득세 세율</a>. 기준일 2026-12-26(법령·고시 확인), 2026년 귀속 세율과 2026년 보험료율 기준입니다.</p>
 `;
 
 const bonus5000 = `
@@ -1245,9 +1257,9 @@ export const hotBonusTaxComplete: Guide[] = [
   // 영역 B — 성과급 소득세
   {
     slug: "bonus-1eok-net-payment-2026",
-    title: `성과급 1억 실수령액 — 연봉 7천이면 약 ${manwon(EOK_MAIN.net)}`,
-    description: `연봉 7,000만원에 성과급 1억이면 세금·4대보험 약 ${manwon(EOK_MAIN.totalDeductions)}을 빼고 약 ${manwon(EOK_MAIN.net)}이 남습니다.`,
-    metaDescription: `2026년 기준 성과급 1억 실수령액은 연봉 7,000만원이면 약 ${manwon(EOK_MAIN.net)}, 연봉 1억원이면 약 ${manwon(EOK_BY_SALARY[2].r.net)}입니다. 연봉별 세후 표와 소득세·4대보험 내역, 이듬해 4월 건보 정산 시기를 정리했습니다.`,
+    title: "성과급 1억·5억·6억·10억 세금과 실수령액 표",
+    description: `연봉 1억원에 성과급 5억이면 세금·4대보험 약 ${manwon(eokNet(5).totalDeductions)}을 빼고 약 ${manwon(eokNet(5).net)}이 남습니다.`,
+    metaDescription: `성과급 1억원은 세후 약 ${manwon(eokNet(1).net)}, 5억원은 약 ${manwon(eokNet(5).net)}, 6억원은 약 ${manwon(eokNet(6).net)}, 10억원은 약 ${manwon(eokNet(10).net)}입니다(연봉 1억원 기준). 13억까지 세금·4대보험 표를 실었습니다.`,
     category: "세금",
     tags: ["성과급", "실수령액", "1억", "성과급세금", "2026"],
     level: "중급",

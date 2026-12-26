@@ -10,10 +10,14 @@ import { koGuides } from "@/lib/guidesContent";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import {
   BRACKET_ROWS,
+  EOK5_NET_CHANGE_2027,
   EOK_BY_SALARY,
+  EOK_GRID,
+  EOK_LADDER,
   EOK_MAIN,
   EOK_SALARY_ONLY,
   EOK_WITH_BONUS,
+  eokNet,
   FIVE_BY_BONUS,
   FIVE_BY_SALARY,
   FIVE_MAIN,
@@ -90,7 +94,7 @@ describe("공통 — 2026 요율 고정·표기 도우미", () => {
   });
 });
 
-describe("bonus-1eok-net-payment-2026 — 연봉 7,000만원 + 성과급 1억", () => {
+describe("bonus-1eok-net-payment-2026 — 성과급 1억~13억 표와 연봉 7,000만원 + 1억 사례", () => {
   it("엔진 값 고정", () => {
     expect(EOK_MAIN).toMatchObject({
       incomeTaxDelta: 28_065_027,
@@ -112,13 +116,25 @@ describe("bonus-1eok-net-payment-2026 — 연봉 7,000만원 + 성과급 1억", 
 
   it("제목·설명·본문에 같은 값이 찍힌다", () => {
     const g = guide("bonus-1eok-net-payment-2026");
-    expect(g.title).toBe("성과급 1억 실수령액 — 연봉 7천이면 약 6,373만원");
-    expect(g.description).toContain("약 3,627만원");
-    expect(g.metaDescription).toContain("약 5,986만원");
+    // 2026-12-26: '성과급 5억 세금', '6억 세후'처럼 금액을 붙여 찾는 말에 표로 답한다
+    expect(g.title).toBe("성과급 1억·5억·6억·10억 세금과 실수령액 표");
+    expect(g.description).toBe("연봉 1억원에 성과급 5억이면 세금·4대보험 약 2억2,392만원을 빼고 약 2억7,608만원이 남습니다.");
+    for (const v of ["약 5,986만원", "약 2억7,608만원", "약 3억2,720만원", "약 5억3,105만원"]) expect(g.metaDescription).toContain(v);
+    expect(g.metaDescription!.length).toBeLessThanOrEqual(120);
     const t = all("bonus-1eok-net-payment-2026");
-    for (const v of ["63,729,787원", "36,270,213원", "28,065,027원", "5,347,175원", "33,412,202원", "431,300원", "4,067,383원", "57,084,077원"]) {
+    for (const v of ["63,729,787원", "36,270,213원", "28,065,027원", "5,347,175원", "33,412,202원", "431,300원", "4,067,383원", "5,708만"]) {
       expect(t).toContain(v);
     }
+    // 연봉 1억원 + 성과급 5억원을 손으로 다시 셈한 값: 과세표준 5억4,494만원(42%) → 세금 1억9,909만원, 보험 2,484만원
+    expect(t).toContain("<tr><td>5억원</td><td>1억9,909만원</td><td>2,484만원</td><td><strong>2억7,608만원</strong></td></tr>");
+    expect(EOK_LADDER.map((x) => Math.round(x.r.net / 10_000))).toEqual([5986, 11600, 17063, 22385, 27608, 32720, 37833, 42946, 53105, 67502]);
+    for (const { r } of EOK_LADDER) expect(r.net + r.totalDeductions).toBe(r.gross);
+    // 같은 글의 두 표가 어긋나지 않는다
+    expect(EOK_GRID.find((x) => x.salary === 100_000_000)!.nets).toEqual([1, 3, 5, 10].map((eok) => eokNet(eok).net));
+    // 건강보험료 상한은 총급여 15억원대라 이 표(최대 14억5,000만원 미만)에는 닿지 않는다
+    expect(Math.max(...EOK_LADDER.map((x) => 100_000_000 + x.r.gross))).toBeLessThan((HEALTH_PREMIUM_LIMITS_2026.MONTHLY_CAP_TOTAL / 2 / INSURANCE_RATES_2026.HEALTH_INSURANCE) * 12);
+    expect(EOK5_NET_CHANGE_2027).toBeGreaterThan(0);
+    expect(EOK5_NET_CHANGE_2027).toBeLessThan(100_000);
     expect(t).toContain("이듬해 4월");
     expect(t).not.toMatch(/7월.{0,8}(?:건보|건강보험).{0,6}정산/);
   });
