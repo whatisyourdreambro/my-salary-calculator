@@ -14,7 +14,8 @@ import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { engine } from "@/lib/motion/engine";
 
 const LIVE = "[aria-live]:not([aria-live=off]),[role=status],[role=alert],[role=log],output";
-const subscribe = () => () => {};
+const nothing = () => {};
+const subscribe = () => nothing;
 
 interface AnimatedNumberProps {
   value: number;
@@ -32,7 +33,7 @@ export const numberText = ({ value, format, prefix = "", suffix = "" }: Animated
   `${prefix}${format ? format(value) : Math.round(value).toLocaleString("ko-KR")}${suffix}`;
 
 export default function AnimatedNumber(props: AnimatedNumberProps) {
-  const { value, className, ms } = props;
+  const { value, className, ms = 520 } = props;
   const text = numberText(props);
   const box = useRef<HTMLSpanElement>(null);
   const last = useRef<{ text: string; value: number } | null>(null);
@@ -42,9 +43,11 @@ export default function AnimatedNumber(props: AnimatedNumberProps) {
   useLayoutEffect(() => {
     const before = last.current;
     last.current = { text, value };
-    const node = box.current?.firstChild;
-    if (!(node instanceof Text) || before?.text === text || (!before && adopted)) return;
-    if (!box.current?.closest(LIVE)) engine.roll?.(node, text, before?.text ?? null, ms, before !== null && value < before.value);
+    const el = box.current;
+    if (!el || !engine.roll) return;
+    const node = el.firstChild;
+    if (!(node instanceof Text) || (before ? before.text === text : adopted) || el.closest(LIVE)) return;
+    engine.roll(node, text, before && before.text, ms, !!before && value < before.value, nothing);
     // adopted 는 첫 그리기에서만 뜻이 있다
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, value, ms]);

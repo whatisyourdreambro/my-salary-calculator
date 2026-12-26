@@ -40,11 +40,11 @@ describe("광고", () => {
   const ad = box(16, 1000, 358, 270);
 
   it("32px 안쪽 이웃은 움직이지 않는다 — 위아래와 옆 모두", () => {
-    expect(nearAd(box(16, 860, 358, 120), [ad])).toBe(true); // 20px 위
-    expect(nearAd(box(16, 1290, 358, 80), [ad])).toBe(true); // 20px 아래
-    expect(nearAd(box(390, 1100, 200, 80), [ad])).toBe(true); // 16px 옆
-    expect(nearAd(box(16, 840, 358, 120), [ad])).toBe(false); // 40px 위
-    expect(nearAd(box(410, 1100, 200, 80), [ad])).toBe(false); // 36px 옆
+    expect(nearAd(box(16, 860, 358, 120), [ad], AD_GAP)).toBe(true); // 20px 위
+    expect(nearAd(box(16, 1290, 358, 80), [ad], AD_GAP)).toBe(true); // 20px 아래
+    expect(nearAd(box(390, 1100, 200, 80), [ad], AD_GAP)).toBe(true); // 16px 옆
+    expect(nearAd(box(16, 840, 358, 120), [ad], AD_GAP)).toBe(false); // 40px 위
+    expect(nearAd(box(410, 1100, 200, 80), [ad], AD_GAP)).toBe(false); // 36px 옆
     expect(AD_GAP).toBeGreaterThan(RISE); // 올라오는 거리보다 넓어 움직이는 동안에도 광고에 닿지 않는다
   });
 
@@ -62,7 +62,7 @@ describe("광고", () => {
   });
 
   it("접힌 칸을 열 때 아래에서 따라 움직이는 것은 첫 광고 앞까지다", () => {
-    vi.stubGlobal("window", { innerHeight: 800 });
+    vi.stubGlobal("innerHeight", 800);
     const make = (name: string, top: number, ad = false) => ({ name, id: "", nextElementSibling: null as unknown, parentElement: null as unknown,
       getBoundingClientRect: () => ({ top, height: 60 }), closest: () => null, querySelector: () => (ad ? {} : null) });
     const main = { ...make("main", 0), id: "main-content" };
@@ -77,7 +77,7 @@ describe("광고", () => {
 
 describe("한꺼번에 움직이는 개수와 동작 줄이기", () => {
   type Fake = { onfinish: (() => void) | null; oncancel: (() => void) | null };
-  const stage = (reduce: boolean) => vi.stubGlobal("window", { matchMedia: () => ({ matches: reduce }) });
+  const stage = (reduce: boolean) => vi.stubGlobal("matchMedia", () => ({ matches: reduce }));
 
   it("12개를 넘으면 그대로 두고, 끝나거나 취소되면 자리가 난다", async () => {
     stage(false);
@@ -168,9 +168,8 @@ describe("코드의 한계", () => {
     for (const file of engine) {
       const source = read(file).replace(/\/\/.*$/gm, "");
       for (const [, frames] of source.matchAll(/(?:move\([^{]*|\.animate\(\s*)\{([^}]*)\}/g)) {
-        for (const [, name] of frames.matchAll(/(?:^|[,{]\s*|\s)(\w+)(?::| *,| *$)/g)) {
-          if (/^(?:color|duration|easing|delay|fill|pseudoElement)$/.test(name) || !/^[a-z]+(?:[A-Z][a-z]+)*$/.test(name)) continue;
-          if (new RegExp(`\\b${name}:`).test(frames)) expect(allowed.has(name), `${file}: ${name}`).toBe(true);
+        for (const [, name] of frames.matchAll(/\b([a-z]+(?:[A-Z][a-z]+)*):/g)) {
+          if (!/^(?:duration|easing|delay|fill|pseudoElement)$/.test(name)) expect(allowed.has(name), `${file}: ${name}`).toBe(true);
         }
       }
       expect(source, file).not.toMatch(/\b(?:width|height|top|left|margin\w*|padding\w*|fontSize): \[/);
@@ -178,7 +177,10 @@ describe("코드의 한계", () => {
       // 끝 모습을 붙들어 두는 것은 닫히는 칸뿐이고, 그것은 닫는 순간 지운다
       if (!file.endsWith("fold.ts")) expect(source, file).not.toMatch(/fill: "(?:both|forwards)"/);
     }
-    expect(read("src/lib/motion/fold.ts")).toContain("for (const animation of animations) animation?.cancel();");
+    // 접힌 칸은 움직일 속성을 이름으로 넘긴다
+    const fold = read("src/lib/motion/fold.ts");
+    expect([...fold.matchAll(/\bgo\(el, "(\w+)"/g)].map((m) => m[1])).toEqual(["clipPath", "translate", "opacity"]);
+    expect(fold).toContain("animations.forEach((animation) => animation.cancel());");
   });
 
   it("DOM 과 클래스를 바꾸지 않는다 — body 끝에 붙였다 지우는 진행 줄과 불꽃만 예외", () => {
@@ -191,8 +193,8 @@ describe("코드의 한계", () => {
 
   it("엔진은 한가할 때 따로 받는다 — 화면 코드가 곧바로 불러오지 않고, framer-motion 을 쓰지 않는다", () => {
     const starter = read("src/components/motion/MotionRuntime.tsx");
-    expect(starter).toContain('typeof window !== "undefined" ? import("@/lib/motion/runtime")');
-    expect(starter).toMatch(/import type \{[^}]+\} from "@\/lib\/motion\/runtime"/);
+    expect(starter).toContain('if (typeof window !== "undefined") import("@/lib/motion/runtime")');
+    expect(starter).not.toMatch(/from "@\/lib\/motion/);
     expect(starter).toContain("return null;");
     expect(starter).toContain("requestIdleCallback");
     expect(read("src/app/layout.tsx").match(/<MotionRuntime \/>/g)).toHaveLength(1);

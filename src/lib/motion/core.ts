@@ -7,18 +7,15 @@
 //  - 한꺼번에 12개까지. 넘치면 움직이지 않고 그대로 보인다.
 //  - "동작 줄이기" 설정이면 아무것도 움직이지 않는다.
 // 같은 값이 globals.css 의 --motion-* 에도 있다(motionLimits.test.ts 가 두 곳을 견준다).
+// 이 폴더는 모든 쪽에 실린다 — 기본 매개변수·?.·템플릿 글은 옛 브라우저용으로 풀리며 커지므로 적게 쓴다.
 
 export const MS = {
   /** 카드가 화면에 들어올 때 */
   enter: 440,
   /** 표·목록의 한 줄 */
   row: 320,
-  /** 막대가 자라고 선이 그려질 때 */
+  /** 막대가 자라고, 선이 그려지고, 처음 본 숫자가 올라갈 때 */
   grow: 760,
-  /** 처음 본 숫자가 올라갈 때 */
-  count: 760,
-  /** 계산 결과가 앞 값에서 새 값으로 구를 때 */
-  roll: 520,
   /** 누른 뒤 되돌아올 때 */
   press: 260,
   /** 접힌 칸이 열릴 때·닫힐 때 */
@@ -49,34 +46,35 @@ export const AD_GAP = 32;
 
 export type Box = Pick<DOMRect, "top" | "bottom" | "left" | "right">;
 
+export const rect = (el: Element) => el.getBoundingClientRect();
+
 /** 광고이거나, 광고 안이거나, 광고를 품고 있다 */
-export const holdsAd = (el: Element) => !!el.closest(AD) || !!el.querySelector(AD);
+export const holdsAd = (el: Element) => !!(el.closest(AD) || el.querySelector(AD));
 
 /** 지금 자리를 차지한 광고의 네모들(화면 좌표) */
-export const adBoxes = (): DOMRect[] =>
-  Array.from(document.querySelectorAll(AD), (el) => el.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0);
+export const adBoxes = (): DOMRect[] => Array.from(document.querySelectorAll(AD), rect).filter((r) => r.width > 0 && r.height > 0);
 
 /** 네모가 광고에 닿거나 gap 안쪽으로 가깝다 */
-export const nearAd = (box: Box, ads: readonly Box[], gap = AD_GAP) =>
+export const nearAd = (box: Box, ads: readonly Box[], gap: number) =>
   ads.some((ad) => box.bottom > ad.top - gap && box.top < ad.bottom + gap && box.right > ad.left - gap && box.left < ad.right + gap);
 
 let query: MediaQueryList | undefined;
 /** 방문자가 동작 줄이기를 켰다(켜고 끄는 즉시 따른다) */
-export const calm = () => (query ??= window.matchMedia("(prefers-reduced-motion: reduce)")).matches;
+export const calm = () => (query = query || matchMedia("(prefers-reduced-motion: reduce)")).matches;
 
 let running = 0;
-/** 지금 움직이는 개수(시험·점검용) */
+/** 지금 움직이는 개수 */
 export const runningCount = () => running;
 
 /** 하나를 움직인다. 이미 12개가 움직이거나 동작 줄이기면 null 을 돌려주고 그대로 둔다. */
 export function move(el: Element, frames: PropertyIndexedKeyframes, ms: number, options?: KeyframeAnimationOptions): Animation | null {
   if (running >= MAX_RUNNING || calm()) return null;
   const animation = el.animate(frames, { duration: ms, easing: EASE, fill: "backwards", ...options });
-  let counted = true;
+  let counted = 1;
   running++;
   animation.onfinish = animation.oncancel = () => {
-    if (counted) running--;
-    counted = false;
+    running -= counted;
+    counted = 0;
   };
   return animation;
 }
