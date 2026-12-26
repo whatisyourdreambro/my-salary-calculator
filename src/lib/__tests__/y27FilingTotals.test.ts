@@ -5,7 +5,7 @@ import { COMPANY_AVERAGE_CORRECTED_IDS, isCompanyAverageCorrected } from "@/conf
 import { corpCodeMap } from "@/data/dart/corpCodeMap";
 import { dartDisclosed } from "@/data/dart/dartDisclosed";
 import { dartInjection } from "@/data/dart/dartInjection";
-import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { companyRepository, WEIGHTED_AVERAGE_IDS } from "@/lib/salary-data/CompanyRepository";
 
 const totals: Record<string, { rceptNo: string; manwon: number }> = JSON.parse(readFileSync("scripts/dart-filing-totals.json", "utf8"));
 const byCorp = new Map(dartDisclosed.map((d) => [d.corpCode, d]));
@@ -44,6 +44,24 @@ describe("사업보고서 합계 줄", () => {
     expect(dartInjection["kiwoom"].a).toBe(16600);
     expect(dartInjection["gs-retail"].a).toBe(7700);
     expect(dartInjection["hd-hyundai-heavy"]).toMatchObject({ a: 11400 });
+  });
+
+  it("합계 줄을 쓸 수 없는 회사만 '인원 가중 평균'이라고 적고, 나머지는 회사가 계산한 값이라고 적는다", () => {
+    const ours = Object.entries(dartInjection).filter(([id, entry]) => {
+      const corp = corpCodeMap[id].corpCode;
+      return entry.b !== "c" && !BY_HAND.has(corp) && totals[corp]?.rceptNo !== entry.r;
+    });
+    expect(ours.map(([id]) => id).sort()).toEqual([...WEIGHTED_AVERAGE_IDS].sort());
+    expect(companyRepository.getById("hugel")!.disclosed!.note).toContain("인원 가중 평균한 값");
+    expect(companyRepository.getById("kiwoom")!.disclosed!.note).toContain("회사 측이 계산한 값");
+    // 두 문구는 낱말마다 한글 수가 같다 — 공시 카드는 광고 위라 줄바꿈이 달라지면 안 된다
+    const shape = (text: string) => text.split(" ").map((word) => word.replace(/[가-힣]/g, "가"));
+    expect(shape("사업부문·성별을 합쳐서 1인평균급여액을 회사 측이 계산한 값(등기임원 제외).")).toEqual(shape("사업부문·성별로 공시된 1인평균급여액을 인원 가중 평균한 값(등기임원 제외)."));
+  });
+
+  it("평균 근속도 합계 줄과 반년 넘게 다르던 곳은 회사가 적은 값이다", () => {
+    expect(dartInjection["cjcheiljedang"].t).toBe(7.7);
+    expect(dartInjection["soulbrain"].t).toBe(8.5);
   });
 
   it("급여총액에 합병 전 급여가 빠진 HD현대중공업은 두 계산의 차이가 커서 순위 모수에서 빠진다", () => {

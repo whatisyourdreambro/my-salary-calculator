@@ -7,7 +7,7 @@
 왜: OpenDART 직원현황 API 는 부문·성별 줄만 주고 합계 줄은 주지 않는다. 줄별 평균을 우리가 인원으로 묶으면 회사가 적은 공식 평균과 다를 수 있다
 (2026-12-27 회사 쪽 293곳을 원문과 대조: HD현대중공업 9,500만 → 1억 1,422만원, 키움증권 1억 4,300만 → 1억 6,603만원, GS리테일 6,700만 → 7,700만원).
 쓰는 조건: 합계 줄의 1인평균이 줄별 1인평균의 최저와 최고 사이에 있을 때만(남녀 값을 더해 적은 휴젤 128백만원 같은 오기를 거른다). 줄별 값이 비어 있으면
-급여총액÷인원과 35% 안일 때만. 걸러진 회사는 화면에 적어 주고 파일에 넣지 않는다 — 그 회사는 dart-etl.mjs 의 종전 계산을 쓴다.
+급여총액÷인원과 35% 안일 때만. 평균 근속은 합계 줄이 줄별 가중 평균과 반년 넘게 다를 때만 함께 적는다(CJ제일제당 9.3 → 7.7년). 걸러진 회사는 화면에 적어 주고 파일에 넣지 않는다 — 그 회사는 dart-etl.mjs 의 종전 계산을 쓴다.
 접수번호가 같은 보고서에만 쓰이므로(dart-etl.mjs), 다음 해 4월 새 보고서가 나오면 fetch → build 를 다시 돌린다. 캐시는 저장소에 넣지 않는다(.gitignore 의 .dart-cache).
 키는 환경 변수로만 받고 화면에 찍지 않는다.
 """
@@ -47,6 +47,27 @@ def manwon(value, near):
     """원·천원·만원·백만원 가운데 급여 범위에 드는 단위로 만원을 만든다. 둘이면 near 에 가까운 쪽"""
     found = [value * scale for scale in (1e-4, 0.1, 1, 100) if RANGE[0] <= value * scale <= RANGE[1]]
     return min(found, key=lambda x: abs(x - near)) if found else None
+
+
+def years(text):
+    """'9년 3개월'·'9.3년'·'9.3'·'111개월' → 년"""
+    text = str(text or "")
+    m = re.search(r"(\d+(?:\.\d+)?)\s*년\s*(?:(\d+)\s*개?월)?", text)
+    if m:
+        return float(m.group(1)) + int(m.group(2) or 0) / 12
+    if "개월" in text:
+        return (number(text) or 0) / 12 or None
+    return number(text)
+
+
+def filed_tenure(cell_text, rows):
+    value = years(cell_text)
+    each = [(years(r.get("avrg_cnwk_sdytrn")), number(r.get("sm"))) for r in rows]
+    each = [(y, n) for y, n in each if y and n]
+    if not value or not each or not min(y for y, _ in each) <= value <= max(y for y, _ in each):
+        return None
+    mean = sum(y * n for y, n in each) / sum(n for _, n in each)
+    return round(value, 1) if abs(value - mean) >= 0.5 else None
 
 
 def employees(corp):
@@ -127,7 +148,7 @@ def total_row(text):
         for row in re.findall(r"<TR\b.*?</TR>", table, re.S | re.I):
             cells = [cell(x) for x in re.findall(r"<T[DHEU]\b[^>]*>(.*?)</T[DHEU]>", row, re.S | re.I)]
             if len(cells) >= 9 and re.sub(r"\s", "", cells[0]) in ("합계", "총계", "총합계", "전체합계") and number(cells[8]):
-                return number(cells[5]), number(cells[7]), number(cells[8])
+                return number(cells[5]), cells[6], number(cells[7]), number(cells[8])
     return None
 
 
@@ -138,7 +159,7 @@ def build():
         if not found:
             skipped.append((corp, receipt, "합계 줄 없음"))
             continue
-        people, payroll, average = found
+        people, tenure_text, payroll, average = found
         rows = [r for r in employees(corp) if number(r.get("jan_salary_am")) and number(r.get("sm"))]
         near = manwon(number(rows[0]["jan_salary_am"]), 7000) if rows else 7000
         value = manwon(average, near or 7000)
@@ -154,6 +175,9 @@ def build():
             why = "급여총액÷인원과 다름"
         if ok:
             totals[corp] = {"rceptNo": receipt, "manwon": round(value, 1)}
+            tenure = filed_tenure(tenure_text, rows)
+            if tenure:
+                totals[corp]["tenure"] = tenure
         else:
             skipped.append((corp, receipt, "%s: %s" % (why, round(value, 1))))
     text = "{\n" + ",\n".join('  "%s": %s' % (c, json.dumps(v)) for c, v in sorted(totals.items())) + "\n}\n"

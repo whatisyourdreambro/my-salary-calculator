@@ -3,6 +3,7 @@
 //     크게 달라진 곳은 키움증권 1억 4,300만 → 1억 6,600만원, GS리테일 6,700만 → 7,700만원, 두산로보틱스 7,200만 → 6,800만원 등이다.
 // 이 목록의 쪽만 수정일을 그날로 올린다(src/lib/pageModified.ts) — 값이 그대로인 회사의 날짜는 움직이지 않는다. 다음에 고칠 때는 그날의 목록을 새로 만든다.
 export const COMPANY_AVERAGE_CORRECTED_IDS: ReadonlySet<string> = new Set([
+  "cjcheiljedang", "kb-securities", "kolon-industry", "soulbrain", // 평균 근속만 바뀐 네 곳
   "amorepacific", "asiana", "bnk-financial", "cheil-worldwide", "com2us", "cuckoo", "daangn", "daesang", "daewoong", "dongkuk-steel",
   "doosan-bobcat", "doosan-robotics", "douzone", "gs-retail", "hanwha-general-ins", "hanwha-securities", "hd-hyundai",
   "hd-hyundai-infracore", "hyosung-tnc", "hyundai-card", "jb-financial", "jeju-air", "jyp", "jyp-entertainment", "kakao-mobility", "kb-financial",
