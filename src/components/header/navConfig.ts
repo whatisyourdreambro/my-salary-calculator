@@ -168,7 +168,7 @@ export const navConfig: NavItem[] = [
    { name: "주제별 종합 가이드", href: "/hub", description: "FIRE·투자·부동산·절세·커리어" },
    { name: "연말정산 환급 원리", href: "/guides/year-end-tax-refund-secrets-2026", description: "환급 차이", badge: "SEASON" },
    { name: "IRP vs 연금저축 vs ISA", href: "/guides/irp-pension-isa-comparison-2026", description: "최적 조합 전략" },
-   { name: "연봉협상이 결렬되면", href: "/guides/salary-negotiation-real-scripts-2026", description: "연봉·계약·실업급여" },
+   { name: "연봉협상이 안 되면", href: "/guides/salary-negotiation-real-scripts-2026", description: "연봉·계약·실업급여" },
    { name: "신혼부부 세금 혜택", href: "/guides/newlywed-tax-benefits-2026", description: "결혼 1년 13가지" },
    { name: "직장인 부업 + 종소세", href: "/guides/side-hustle-tax-2026", description: "월 100만원 부업" },
    { name: "주식 가이드 모음", href: "/guides/category/stock", description: "삼성·하이닉스·반도체" },
