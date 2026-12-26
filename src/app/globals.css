@@ -478,9 +478,10 @@
 [data-ms-bar="y"] { transform-origin: 50% 100%; }
 [data-ms-number] { font-variant-numeric: tabular-nums; }
 /* First screen: the text is there from the first paint and only settles into place (no fading, so LCP is not delayed).
-   Opt in by hand, and only where no ad is within one card. --ms-i is the order. */
+   Opt in by hand, and only where no ad is within one card. --ms-i is the order. "each" moves the children one after another;
+   a child that is "each" itself stays put and moves its own children (for a row whose badge is placed from further out). */
 @keyframes ms-settle { from { translate: 0 20px; } to { translate: none; } }
-:where([data-ms-enter]:not([data-ms-enter="each"]), [data-ms-enter="each"] > *) { animation: ms-settle 640ms var(--motion-ease) calc((var(--ms-i, 0) + var(--ms-after, 0)) * 70ms) backwards; }
+:where([data-ms-enter]:not([data-ms-enter="each"]), [data-ms-enter="each"] > :not([data-ms-enter])) { animation: ms-settle 640ms var(--motion-ease) calc((var(--ms-i, 0) + var(--ms-after, 0)) * 70ms) backwards; }
 [data-ms-enter="each"] > :nth-child(2) { --ms-i: 1; }
 [data-ms-enter="each"] > :nth-child(3) { --ms-i: 2; }
 [data-ms-enter="each"] > :nth-child(4) { --ms-i: 3; }

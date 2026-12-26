@@ -195,17 +195,17 @@ export default function DetailedAnalysis({
  {deductionDetails.map((item, index) => (
  <div
  key={item.name}
- className="flex justify-between items-center p-3 bg-canvas rounded-lg"
+ className="flex justify-between items-center gap-2 p-3 bg-canvas rounded-lg"
  >
- <div className="flex items-center">
+ <div className="flex min-w-0 items-center">
  <span
- className="w-2.5 h-2.5 rounded-full mr-3"
+ className="w-2.5 h-2.5 shrink-0 rounded-full mr-3"
  style={{ backgroundColor: DEDUCTION_COLORS[index % DEDUCTION_COLORS.length] }}
  ></span>
- <span className="font-semibold text-navy text-base">{item.name}</span>
+ <span className="whitespace-nowrap font-semibold text-navy text-base">{item.name}</span>
  <span className="text-xs text-faint-blue ml-2">({item.rate})</span>
  </div>
- <span className="tabular-nums font-bold text-navy text-base">
+ <span className="whitespace-nowrap tabular-nums font-bold text-navy text-base">
  {formatNumber(item.value)}원
  </span>
  </div>
