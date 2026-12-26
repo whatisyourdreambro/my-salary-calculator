@@ -17,8 +17,24 @@ export function rowShown(row: RankRow, group: string, query: string): boolean {
   return (!group || row.group === group) && plain(row.name + row.group).includes(word);
 }
 
-/** from 은 누른 것이거나 글을 친 칸 */
-export function filterRows(box: Element, body: Element, from: Element) {
+/** 줄에서 찾을 글 — 둘째 칸의 두 글(회사 이름, 업종)을 BigCompanyTable 이 이 차례로 그린다 */
+const wordsOf = (row: HTMLElement) => Array.from((row as HTMLTableRowElement).cells[1].children, (el) => el.textContent ?? "");
+
+/** 1~30위 줄은 위 표에 있다 — 처음 거를 때 베껴 와 숨겨 둔다(서버 HTML 에 같은 줄을 두 번 싣지 않는다) */
+function bringTop(body: Element, above: Element | null) {
+  if (!above || body.querySelector("[data-top]")) return;
+  body.prepend(...Array.from(above.children, (row) => {
+    const copy = row.cloneNode(true) as HTMLElement;
+    copy.dataset.top = "";
+    copy.dataset.msScene = ""; // 아직 움직이지 않은 줄을 베껴도 끝난 모습으로
+    copy.hidden = true;
+    return copy;
+  }));
+}
+
+/** above 는 1~30위가 든 위 표의 tbody, from 은 누른 것이거나 글을 친 칸 */
+export function filterRows(box: Element, body: Element, above: Element | null, from: Element) {
+  bringTop(body, above);
   const input = box.querySelector("input")!;
   const chips = Array.from(box.querySelectorAll<HTMLElement>("[data-pick]"));
   const all = chips[0];
@@ -35,8 +51,8 @@ export function filterRows(box: Element, body: Element, from: Element) {
   let shown = 0;
   flip(body, () => {
     for (const row of Array.from(body.children) as HTMLElement[]) {
-      const { group: own = "", name = "", top } = row.dataset;
-      row.hidden = !rowShown({ group: own, name, top: top !== undefined }, group, input.value);
+      const [name, own] = wordsOf(row);
+      row.hidden = !rowShown({ group: own, name, top: row.dataset.top !== undefined }, group, input.value);
       if (!row.hidden) shown++;
     }
   }, undefined, "hsl(var(--card))");

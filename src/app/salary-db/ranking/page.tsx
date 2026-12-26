@@ -9,7 +9,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { ArrowRight, Trophy } from "lucide-react";
-import BigCompanyTable from "@/components/BigCompanyTable";
+import BigCompanyTable, { BIG_TOP_ROWS_ID } from "@/components/BigCompanyTable";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { BIG_MIN_EMPLOYEES, BIG_OPEN_ROWS, BIG_RANK_ROWS, bigCompanyCount, bigCompanyRows } from "@/lib/salary-data/bigCompanyRanking";
 import { DART_RANKING_YEAR } from "@/lib/salary-data/dartRanking";
@@ -108,7 +108,7 @@ export default function CompanyRankingPage() {
 
         {/* 순위표 — 모듈 id ranking-list: InternalLinkTracker 위임 클릭 계측(속성만) */}
         <div data-msy-module="ranking-list" className="ms-bars overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm">
-          <BigCompanyTable rows={bigCompanyRows.slice(0, BIG_OPEN_ROWS)} top={bigCompanyRows[0].avgSalaryManwon} caption={`대기업 평균연봉 순위 1위부터 ${BIG_OPEN_ROWS}위`} />
+          <BigCompanyTable rows={bigCompanyRows.slice(0, BIG_OPEN_ROWS)} top={bigCompanyRows[0].avgSalaryManwon} bodyId={BIG_TOP_ROWS_ID} caption={`대기업 평균연봉 순위 1위부터 ${BIG_OPEN_ROWS}위`} />
         </div>
 
         <div className="mt-10">

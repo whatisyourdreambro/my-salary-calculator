@@ -4,7 +4,7 @@
 // 종전 본 표였던 시니어(과장·차장급) 추정 순위(접힘) (2026-12-26). 순위와 금액은 본 쪽과 같은 bigCompanyRanking.ts 에서 나온다.
 // 병렬 라우트 @below 로만 들어간다 — 광고 위로 옮기지 말 것. ★ 서버 전용.
 import Link from "@/components/AppLink";
-import BigCompanyTable from "@/components/BigCompanyTable";
+import BigCompanyTable, { BIG_TOP_ROWS_ID } from "@/components/BigCompanyTable";
 import ConfirmedEntryTable, { CONFIRMED_ENTRY_NOTE } from "@/components/ConfirmedEntryTable";
 import RankFilter from "@/components/RankFilter";
 import { RowBar } from "@/components/motion/RowBar";
@@ -52,14 +52,13 @@ export default function BigCompanyRankingMore() {
     <div data-msy-module="ranking-more" className="mx-auto max-w-3xl space-y-6 px-4 pb-8 sm:px-6">
       <section aria-labelledby="big-rest">
         <h2 id="big-rest" className={`${heading} scroll-mt-24`}>{`대기업 연봉 순위 ${BIG_OPEN_ROWS + 1}~${BIG_RANK_ROWS}위`}</h2>
-        {/* 업종을 고르거나 이름을 치면 1위부터 100위까지에서 찾는다. 앞의 30줄은 위 표에 있어 거르기 전에는 숨겨 둔다 */}
-        <RankFilter target={BODY} groups={groups} />
+        {/* 업종을 고르거나 이름을 치면 1위부터 100위까지에서 찾는다. 1~30위 줄은 그때 위 표에서 베껴 온다 */}
+        <RankFilter target={BODY} above={BIG_TOP_ROWS_ID} groups={groups} />
         <div className="ms-bars overflow-hidden rounded-2xl border border-canvas-200 bg-white">
           <BigCompanyTable
-            rows={bigCompanyRows}
+            rows={bigCompanyRows.slice(BIG_OPEN_ROWS)}
             top={bigCompanyRows[0].avgSalaryManwon}
             bodyId={BODY}
-            hiddenTo={BIG_OPEN_ROWS}
             caption={`대기업 평균연봉 순위 ${BIG_OPEN_ROWS + 1}위부터 ${BIG_RANK_ROWS}위`}
           />
         </div>

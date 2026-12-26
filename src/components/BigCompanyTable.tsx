@@ -11,6 +11,9 @@ import SoftBreak from "@/components/SoftBreak";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import type { BigCompanyRow } from "@/lib/salary-data/bigCompanyRanking";
 
+/** 본 쪽 1~30위 표의 tbody id — 마지막 광고 아래의 거르기가 이 줄들을 베껴 쓴다 */
+export const BIG_TOP_ROWS_ID = "big-top-rows";
+
 const won = formatManwonKorean;
 
 interface Props {
@@ -18,13 +21,11 @@ interface Props {
   caption: string;
   /** 막대가 가득 차는 금액(만원) — 1위의 평균연봉. 두 표가 같은 잣대를 쓴다 */
   top: number;
-  /** 표를 업종·이름으로 거를 때 찾을 tbody id — 있으면 줄마다 업종과 이름을 적어 둔다(RankFilter) */
-  bodyId?: string;
-  /** 이 순위까지는 거르기 전에 숨긴다 — 위 표에 이미 있는 줄 */
-  hiddenTo?: number;
+  /** 업종·이름으로 거를 때 찾을 tbody id(RankFilter). 거르는 코드는 둘째 칸의 두 글(이름, 업종)을 이 차례로 읽는다 */
+  bodyId: string;
 }
 
-export default function BigCompanyTable({ rows, caption, top, bodyId, hiddenTo = 0 }: Props) {
+export default function BigCompanyTable({ rows, caption, top, bodyId }: Props) {
   const amount = "whitespace-nowrap py-[9px] text-right text-xs leading-5 tabular-nums min-[360px]:text-[13px] min-[390px]:text-sm sm:text-[15px]";
   const head = "py-3 text-xs font-bold";
   return (
@@ -45,8 +46,6 @@ export default function BigCompanyTable({ rows, caption, top, bodyId, hiddenTo =
           <tr
             key={row.rank}
             data-ms-scene=""
-            {...(bodyId ? { "data-group": row.industry, "data-name": row.name } : {})}
-            {...(row.rank <= hiddenTo ? { "data-top": "", hidden: true } : {})}
             className="border-b border-canvas-100 transition-colors last:border-0 hover:bg-canvas/50"
           >
             <td className="relative py-[9px] pl-2.5 pr-1 text-center text-sm font-black tabular-nums text-navy sm:px-4 sm:text-base">

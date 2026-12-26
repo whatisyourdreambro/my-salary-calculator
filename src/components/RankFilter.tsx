@@ -2,7 +2,7 @@
 // 서버 컴포넌트: 칸도 표도 서버 HTML 이다. 방문자가 처음 쓸 때만 거르는 코드(src/lib/rankFilter.ts)를 받는다.
 //
 //  - 표의 줄은 그대로 두고 hidden 만 켜고 끈다 → 회사 100곳의 자료를 스크립트로 한 번 더 싣지 않는다.
-//    줄에 적힌 것: data-group(업종), data-name(찾을 이름), data-top(거르기 전에는 숨겨 두는 1~30위 — 위 표에 이미 있다).
+//    이름과 업종은 줄에 보이는 글에서 읽고, 1~30위 줄은 처음 거를 때 위 표에서 베껴 온다.
 //  - 스크립트가 없으면 칸은 보이지 않고(자리만 있다) 31~100위 표가 그대로 보인다.
 import { Search, X } from "lucide-react";
 import RankFilterRuntime from "@/components/RankFilterRuntime";
@@ -10,11 +10,13 @@ import RankFilterRuntime from "@/components/RankFilterRuntime";
 interface Props {
   /** 거를 표의 tbody id */
   target: string;
+  /** 앞 순위(1~30위)가 든 위 표의 tbody id */
+  above: string;
   /** 많은 차례의 업종과 회사 수 */
   groups: readonly { name: string; count: number }[];
 }
 
-export default function RankFilter({ target, groups }: Props) {
+export default function RankFilter({ target, above, groups }: Props) {
   const id = `${target}-filter`;
   return (
     <div id={id} className="invisible mb-3 min-h-[104px]">
@@ -50,7 +52,7 @@ export default function RankFilter({ target, groups }: Props) {
         </div>
       </div>
       <p data-none="" hidden className="mt-2 text-sm text-muted-foreground">100위 안에는 없습니다. 이름을 줄여 보거나 전체를 눌러 보세요.</p>
-      <RankFilterRuntime box={id} target={target} />
+      <RankFilterRuntime box={id} target={target} above={above} />
     </div>
   );
 }
