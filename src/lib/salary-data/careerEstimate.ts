@@ -74,7 +74,7 @@ export function careerEstimate(c: CareerInput): CareerEstimate | null {
   const entry = Math.exp(ENTRY_FIT.a + ENTRY_FIT.b * Math.log(avg));
   if (entry > avg * 0.97) return null;
   const power = Math.log(avg / entry) / Math.log(shapeAt(Math.max(tenure, 5)));
-  const bounded = Math.min(Math.max(power, 0.5), 1.25);
+  const bounded = Math.min(Math.max(power, 0.3), 1.25);
   const at = (times: number) => round100(entry * times ** bounded);
   return {
     entry: round100(entry),
