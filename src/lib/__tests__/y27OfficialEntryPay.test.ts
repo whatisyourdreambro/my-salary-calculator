@@ -191,7 +191,8 @@ describe("묶는 법 officialEntryRanking", () => {
       }
     }
     expect(listed).toBeGreaterThan(8);
-    expect(entryHref(row("HL홀딩스"))).toBeNull();
+    // 상장사 쪽이 없는 회사에는 링크를 만들지 않는다. 쪽이 생기면 링크도 함께 생긴다
+    for (const r of officialEntryRows) if (!r.siteId && !(r.stock && getListedByStockCode(r.stock))) expect(entryHref(r), entryName(r)).toBeNull();
     expect(entryHref(row("에스엘"))).toBe("/salary-db/listed/005850");
   });
 });
