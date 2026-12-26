@@ -1,6 +1,7 @@
 // 국세청 2025년 귀속 근로소득 통계(2026-12-23 공개)로 만든 자료와 그 자료를 쓰는 쪽 (2026-12-26).
 //  1) 옮긴 숫자의 합이 발표된 합계와 맞는지  2) 셈한 평균·비율이 발표 자료와 맞는지  3) 상위 몇 % 곡선이 얼마나 맞는지
 //  4) 생성 파일이 입력과 같은지·브라우저로 가는 크기  5) 화면: 계산 결과, 링크, 광고 순서, 제목, 옛 참고표가 남지 않았는지
+import { koGuides } from "@/lib/guidesContent";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { posix } from "node:path";
 import { createElement, type ComponentType, type ReactNode } from "react";
@@ -326,6 +327,7 @@ describe("화면", () => {
       else if (kind === "region") expect(regionsData.some(({ id }) => id === value), href).toBe(true);
       else if (kind && !existsSync(`src/app${href}/page.tsx`)) expect(existsSync(`src/app/${kind}/[${kind === "salary-db" ? "id" : "slug"}]/page.tsx`), href).toBe(true);
       else if (href.startsWith("/salary-db/listed/")) expect(existsSync("src/app/salary-db/listed/[stockCode]/page.tsx")).toBe(true);
+      else if (href.startsWith("/guides/")) expect(koGuides.some(({ slug }) => `/guides/${slug}` === href), href).toBe(true);
       else if (!kind) expect(existsSync(`src/app${href === "/" ? "" : href}/page.tsx`), href).toBe(true);
     }
     for (const html of blocks) expect(html).not.toMatch(/NaN|undefined|Infinity/);

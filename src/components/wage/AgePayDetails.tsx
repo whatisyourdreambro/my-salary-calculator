@@ -65,7 +65,7 @@ export default function AgePayDetails() {
               ))}
             </li>
           ))}
-          <li><strong className="mr-2 text-navy">모두</strong><Link href="/fun/rank" className={link}>상위 1%~100% 연봉 백분위표</Link>{" · "}<Link href="/region" className={link}>지역별 평균 연봉</Link></li>
+          <li><strong className="mr-2 text-navy">모두</strong><Link href="/fun/rank" className={link}>상위 1%~100% 연봉 백분위표</Link>{" · "}<Link href="/region" className={link}>지역별 평균 연봉</Link>{" · "}<Link href="/guides/career-change-mid-level" className={link}>직급별 연봉</Link>{" · "}<Link href="/guides/big-corp-vs-mid-2026" className={link}>대기업·중소기업 평균 연봉</Link></li>
         </ul>
       </section>
 

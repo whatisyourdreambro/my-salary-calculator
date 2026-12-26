@@ -2598,7 +2598,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1452
+  "contentChars": 1448
  },
  {
   "slug": "isa-maturity-tax-saving-2026",

@@ -78,7 +78,7 @@ export default function SalaryRankTables() {
             formatManwonKorean(median),
           ])}
         />
-        <p className="mt-3 text-sm"><Link href="/career-stages-2026" className={rowLink}>나이별 평균 연봉과 세후 월급 보기 →</Link></p>
+        <p className="mt-3 text-sm leading-7"><Link href="/career-stages-2026" className={rowLink}>나이별 평균 연봉과 세후 월급</Link>{" · "}<Link href="/guides/career-change-mid-level" className={rowLink}>직급별 연봉</Link>{" · "}<Link href="/guides/big-corp-vs-mid-2026" className={rowLink}>대기업·중소기업 평균 연봉</Link></p>
         <p className="mt-2 text-xs leading-6 text-muted-blue">출처: <SourceLink href={MODS_SOURCE.href}>{MODS_SOURCE.name}</SourceLink></p>
       </section>
 

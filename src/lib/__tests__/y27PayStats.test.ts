@@ -1,6 +1,8 @@
 // 규모·직급·학력·일의 종류별 임금 통계(src/data/payStats2026.ts, 2026-12-26) — 네 쪽이 함께 쓰는 숫자.
 // 셈으로 확인할 수 있는 값은 저장소의 공시 자료에서 다시 셈해 견준다. 옮겨 적은 값은 원문에서 두 사람이 확인한 숫자를 여기에 한 번 더 적는다.
 // 새 발표로 값을 바꾸면 이 시험과 글 속 문장(y27PayStatPages.test.ts 가 견준다)도 함께 고친다.
+import { MONTHLY_SERVICE_2024, MONTHLY_SIZE_AGES_2024 } from "@/data/officialWageGroups.generated";
+import * as PayStats from "@/data/payStats2026";
 import { describe, expect, it } from "vitest";
 import { allCompanies } from "@/data/companies";
 import { corpCodeMap } from "@/data/dart/corpCodeMap";
@@ -137,5 +139,16 @@ describe("값끼리의 앞뒤", () => {
     const links = Object.values(stats.PAY_STAT_LINKS);
     expect(links.filter((url) => !url.startsWith("https://"))).toEqual([]);
     expect(new Set(links).size).toBe(links.length);
+  });
+});
+
+describe("같은 통계를 옮긴 두 파일", () => {
+  it("국가데이터처의 회사 크기·나이·근속별 월급이 평균 연봉 쪽 자료(officialWageGroups)와 같다", () => {
+    const wage = new Map(MONTHLY_SIZE_AGES_2024.map(([age, ...rest]) => [age, rest]));
+    const { big, small } = PayStats.COMPANY_MONTHLY_2024;
+    expect(wage.get("전체")).toEqual([big.mean, big.median, small.mean, small.median]);
+    for (const [age, ...rest] of PayStats.COMPANY_MONTHLY_BY_AGE_2024) expect(wage.get(age), age).toEqual(rest);
+    const service = MONTHLY_SERVICE_2024.map(([years, , , ...rest]) => [years.replace(" 미만", ""), rest] as const);
+    expect(PayStats.COMPANY_MONTHLY_BY_SERVICE_2024.map(([years, ...rest]) => [years.replace(" 미만", ""), rest])).toEqual(service);
   });
 });
