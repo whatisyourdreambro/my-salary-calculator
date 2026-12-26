@@ -34,6 +34,7 @@ const MODULES: Record<string, string[]> = {
   // 2026-12-26 계산기별 글(CalcArticle, 광고 아래)과 회사 쪽의 성과급 한 문단
   "src/components/calc-articles/ArticleBody.tsx": ["calc-article"],
   "src/components/CompanyBonusLine.tsx": ["company-bonus-line"],
+  "src/components/CompareBonusFacts.tsx": ["compare-bonus-facts"],
   // 2026-12-26 상장사 쪽의 연차별 표와 광고 아래 블록
   "src/components/CareerPayTable.tsx": ["listed-career-net"],
   "src/components/ListedCompanyMore.tsx": ["listed-more"],
