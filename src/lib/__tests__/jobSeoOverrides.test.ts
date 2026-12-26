@@ -23,6 +23,7 @@ vi.mock("@/components/JobOfficialStats", () => ({ default: () => null }));
 
 import type { Metadata } from "next";
 import { jobsData, getJobById, type JobProfile } from "@/data/jobsData";
+import { occupationPages } from "@/data/occupations";
 import { buildPageMetadata } from "@/lib/seo";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import {
@@ -111,10 +112,12 @@ const PROFESSOR_FIXTURE: OverrideMap = {
 };
 
 describe("jobSeoOverrides — 빈 맵(휴면)은 템플릿 그대로", () => {
-  it("generateStaticParams 는 jobsData 62개 직업 전부", async () => {
+  // 2026-12-26: 뒤에 정부 조사로 만든 직업 쪽이 이어진다 — 그 쪽의 제목은 이 맵을 쓰지 않는다(y27Occupations.test.ts)
+  it("generateStaticParams 는 jobsData 62개 직업 전부, 그 뒤에 새 직업 쪽", async () => {
     const params = await generateStaticParams();
     expect(jobsData.length).toBe(62);
-    expect(params.map((p) => p.slug)).toEqual(jobsData.map((j) => j.id));
+    expect(params.slice(0, 62).map((p) => p.slug)).toEqual(jobsData.map((j) => j.id));
+    expect(params.slice(62).map((p) => p.slug)).toEqual(occupationPages.map((page) => page.slug));
   });
 
   it("맵에 없는 직업(지금은 62개 전부)의 generateMetadata 는 종전 템플릿 출력과 deep-equal", async () => {
