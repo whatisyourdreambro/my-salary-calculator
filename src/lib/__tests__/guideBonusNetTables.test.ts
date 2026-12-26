@@ -6,6 +6,7 @@
 // 어색한 곳을 고친 뒤 기대값을 갱신한다. 2027-01-01 요율 포인터 전환으로는 실패하지 않아야 한다(2026 고정).
 import { describe, expect, it } from "vitest";
 import { calcBonusNet } from "@/lib/bonusTaxCalc";
+import { guideSupplements } from "@/lib/guides/supplements";
 import { koGuides } from "@/lib/guidesContent";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import {
@@ -121,7 +122,8 @@ describe("bonus-1eok-net-payment-2026 — 성과급 1억~13억 표와 연봉 7,0
     expect(g.description).toBe("성과급 5억이면 세금·보험 약 2억2,392만원을 빼고 약 2억7,608만원이 남습니다(연봉 1억).");
     for (const v of ["약 5,986만원", "약 2억7,608만원", "약 3억2,720만원", "약 5억3,105만원"]) expect(g.metaDescription).toContain(v);
     expect(g.metaDescription!.length).toBeLessThanOrEqual(120);
-    const t = all("bonus-1eok-net-payment-2026");
+    // 항목별 내역은 마지막 광고 아래 보강에 있다
+    const t = all("bonus-1eok-net-payment-2026") + guideSupplements["bonus-1eok-net-payment-2026"];
     for (const v of ["63,729,787원", "36,270,213원", "28,065,027원", "5,347,175원", "33,412,202원", "431,300원", "4,067,383원", "5,708만"]) {
       expect(t).toContain(v);
     }

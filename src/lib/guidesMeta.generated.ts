@@ -4844,7 +4844,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 7002
+  "contentChars": 5668
  },
  {
   "slug": "bonus-5000-net-payment-2026",

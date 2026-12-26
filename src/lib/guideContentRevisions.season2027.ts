@@ -9,6 +9,6 @@ export const GUIDE_SEASON_2027_DAY = "2026-12-26";
 export const GUIDE_CONTENT_REVISED_SEASON_2027: Readonly<Record<string, string>> = Object.fromEntries(
   [
     "hometax-year-end-preview-2026", "lg-hyundai-posco-bonus-2026", "samsung-opi-forecast-2027", "year-end-tax-2026",
-    "job-change-salary-jump-2026", "salary-negotiation-real-scripts-2026", "salary-negotiation-secret", "work-contract-check-7-2026",
+    "bonus-1eok-net-payment-2026", "job-change-salary-jump-2026", "salary-negotiation-real-scripts-2026", "salary-negotiation-secret", "work-contract-check-7-2026",
   ].map((slug) => [slug, GUIDE_SEASON_2027_DAY]),
 );

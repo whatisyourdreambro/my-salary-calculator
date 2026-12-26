@@ -615,3 +615,10 @@ for (const [slug, html] of Object.entries(guideSupplementsRaise2027)) {
   if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
   guideSupplements[slug] = html;
 }
+
+// ── 2026-12-26 성과급 1억~13억 세금표 글의 항목별 내역 — 본문은 supplements-bonus-eok.ts.
+import { guideSupplementsBonusEok } from "./supplements-bonus-eok";
+for (const [slug, html] of Object.entries(guideSupplementsBonusEok)) {
+  if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
+  guideSupplements[slug] = html;
+}
