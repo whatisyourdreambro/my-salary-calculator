@@ -237,7 +237,7 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
             실수령액 비율
           </p>
           <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed">
-            {officialEntry ? "실수령 비율은 신입 약" : "세전 대비 실수령 비율은 신입 약"}{" "}
+            {officialEntry ? "실수령 비율은 신입 약" : "실수령 비율은 신입 약"}{" "}
             <strong className="text-emerald-700 dark:text-emerald-400">
               {((rows[0].netAnnual / rows[0].total) * 100).toFixed(0)}%
             </strong>
