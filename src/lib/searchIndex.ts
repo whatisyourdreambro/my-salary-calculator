@@ -147,8 +147,8 @@ const toolPages: SearchEntry[] = [
  { title: "금융 MBTI 테스트", href: "/fun/financial-mbti", category: "도구", description: "돈을 대하는 성향 돌아보기" },
  { title: "직장인 IQ 테스트", href: "/fun/iq-test", category: "도구", description: "재미로 푸는 문제" },
  { title: "점심 메뉴 룰렛", href: "/fun/lunch-roulette", category: "도구", description: "점심 후보 뽑기" },
- // 2026-12-26 나라별 평균 연봉 순위 쪽으로 바뀜. 설명은 넣지 않는다 — /calc 목록 카드에 한 줄이 늘어 그 아래 광고가 내려간다
- { title: "나라별 평균 연봉", href: "/global", category: "도구", keywords: "국가별 평균 연봉|OECD 평균 임금|해외 연봉 비교|미국 평균 연봉|일본 평균 연봉|중국 평균 월급|베트남 평균 월급|대만 평균 연봉|태국 평균 월급|필리핀 평균 월급|나라별 최저임금|국가별 최저임금|세계 평균 연봉" },
+ // 2026-12-26 나라별 평균 연봉 순위 쪽으로 바뀜. 설명은 /calc 목록 카드에도 나온다 — 그 아래에 광고가 있어, 종전에 나오던 기본 문장보다 짧게 둔다
+ { title: "나라별 평균 연봉", href: "/global", category: "도구", description: "33개국 순위와 미국·일본 연봉 실수령액", keywords: "국가별 평균 연봉|OECD 평균 임금|해외 연봉 비교|미국 평균 연봉|일본 평균 연봉|중국 평균 월급|베트남 평균 월급|대만 평균 연봉|태국 평균 월급|필리핀 평균 월급|나라별 최저임금|국가별 최저임금|세계 평균 연봉" },
  { title: "커리어 플래너", href: "/pro/career-planner", category: "도구" },
  { title: "기업별 연봉 DB", href: "/salary-db", category: "도구", description: `${companyCountKo} 기업`, priority: 1 },
  { title: "금융·생활 계산기 모음", href: "/calc", category: "도구", priority: 1 },

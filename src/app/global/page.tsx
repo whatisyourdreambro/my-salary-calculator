@@ -82,6 +82,7 @@ const koreaMedian = payRow("KOR", "중위 월급");
 const wage = (place: string) => minimumWages.find((r) => r.place === place)!;
 const koreaWage = wage("한국");
 const japanWage = wage("일본 전국 평균");
+const geneva = wage("스위스 제네바주");
 const vietnamWages = [wage("베트남 하노이 등 1지역"), ...["베트남 2지역", "베트남 4지역"].map((place) => notedWages.find((r) => r.place === place)!)];
 const koreaWageRank = oecdMinimumWages.find((r) => r.code === "KOR")!;
 const month = (row: { won: number; per: "year" | "month" | "week" }) => manwon(perMonth(row.won, row.per));
@@ -182,7 +183,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "최저임금이 가장 높은 나라는 어디인가요?",
-    answer: `OECD가 물가를 맞춰 비교한 2025년 시간당 최저임금은 ${oecdMinimumWages[0].name}이 ${oecdMinimumWages[0].usdPpp.toFixed(2)}달러로 가장 높고, 한국은 ${koreaWageRank.usdPpp.toFixed(2)}달러로 ${oecdMinimumWages.length}개국 가운데 ${koreaWageRank.rank}위입니다. 나라가 아닌 지역까지 치면 스위스 제네바주가 2027년부터 시간당 24.73프랑입니다(보도 기준).`,
+    answer: `OECD가 물가를 맞춰 비교한 2025년 시간당 최저임금은 ${oecdMinimumWages[0].name}이 ${oecdMinimumWages[0].usdPpp.toFixed(2)}달러로 가장 높고, 한국은 ${koreaWageRank.usdPpp.toFixed(2)}달러로 ${oecdMinimumWages.length}개국 가운데 ${koreaWageRank.rank}위입니다. 이 페이지의 표에 든 지역 가운데서는 스위스 제네바주가 시간당 ${localAmount(geneva.amount, geneva.currency)}(2027년, 보도 기준)으로 가장 높습니다.`,
   },
   {
     question: "베트남 최저임금은 얼마인가요?",
@@ -392,7 +393,7 @@ export default function GlobalPayPage() {
                 <h3 className="mb-1 text-base font-bold">물가를 맞춘 최저임금 순위</h3>
                 <p className="text-sm leading-6 text-muted-foreground">
                   {`OECD 회원국 가운데 법정 최저임금이 있는 ${oecdMinimumWages.length}개국의 2025년 시간당 금액을 구매력 달러로 바꾼 것입니다. 한국은 ${koreaWageRank.usdPpp.toFixed(2)}달러로 ${koreaWageRank.rank}위입니다. `}
-                  <a href={OECD_MINIMUM_WAGES_URL} target="_blank" rel="noopener noreferrer" className={LINK}>OECD 자료</a>
+                  <a href={OECD_MINIMUM_WAGES_URL} target="_blank" rel="noopener noreferrer" className={LINK}>OECD 자료(CSV 파일)</a>
                 </p>
                 {/* 접어 둔 글자는 펼칠 때 그려져, 드문 글자('튀르키예')의 글꼴 조각을 미리 받지 않는다 */}
                 <div className="mt-3">

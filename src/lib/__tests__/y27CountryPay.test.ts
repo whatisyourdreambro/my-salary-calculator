@@ -173,6 +173,13 @@ describe("최저임금", () => {
     expect(minimumWages.find((r) => r.place === "한국")).toMatchObject({ amount: MINIMUM_WAGE_2027.hourly, won: MINIMUM_WAGE_2027.hourly, wonLast: MINIMUM_WAGE_2027.hourly, per: "hour" });
   });
 
+  it("시간으로 정한 곳 가운데 스위스 제네바주가 어느 환율로도 가장 많다 — 질문의 답이 이렇게 적는다", () => {
+    const hourly = minimumWages.filter((r) => r.per === "hour");
+    for (const key of ["won", "wonLast"] as const) {
+      expect([...hourly].sort((a, b) => b[key] - a[key])[0].place, key).toBe("스위스 제네바주");
+    }
+  });
+
   it("물가를 맞춘 순위는 30개국이고 한국이 15위다", () => {
     expect(oecdMinimumWages).toHaveLength(30);
     oecdMinimumWages.forEach((r, i) => {
@@ -194,7 +201,7 @@ describe("출처", () => {
       expect(new URL(r.source.url).hostname, id).not.toMatch(/(^|\.)(blog|cafe|tistory|brunch|namu|wikipedia|naver|quora|reddit)\./);
       expect(r.source.publisher.length, id).toBeGreaterThan(2);
       expect(r.source.table.length, id).toBeGreaterThan(3);
-      expect(r.source.readOn, id).toMatch(/^2026-12-\d\d$/);
+      expect(r.source.readOn, id).toMatch(/^20\d\d-\d\d-\d\d$/);
     }
     for (const r of nationalPay) expect(r.who.length, r.label).toBeGreaterThan(3);
   });

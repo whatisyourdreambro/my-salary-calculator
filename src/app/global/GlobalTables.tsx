@@ -250,6 +250,8 @@ export function OecdMinimumWageList() {
   );
 }
 
+/** 100 단위로 고시하는 통화는 단위를 붙인다 — "일본 엔 100" */
+const rateName = ({ name, per }: { name: string; per: number }) => (per > 1 ? `${name} ${per}` : name);
 const rateText = (value: number) => value.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /** 원화로 바꾸는 데 쓴 환율 */
@@ -268,7 +270,7 @@ export function RatesTable() {
       <tbody>
         {exchangeRates.map((r) => (
           <tr key={r.currency}>
-            <th scope="row">{r.name}{r.per > 1 && ` ${r.per}`}</th>
+            <th scope="row">{rateName(r)}</th>
             <td className="text-right">{rateText(r.won2025)}</td>
             <td className="text-right">{rateText(r.won2026)}</td>
             <td className="text-right">{rateText(r.wonLast)}</td>
@@ -277,7 +279,7 @@ export function RatesTable() {
         {/* 순위 표에만 쓴 통화 — 2025년 평균만 있다 */}
         {yearRates.filter((r) => r.year === 2025).map((r) => (
           <tr key={r.currency}>
-            <th scope="row">{r.name}</th>
+            <th scope="row">{rateName(r)}</th>
             <td className="text-right">{rateText(r.won)}</td>
             <td colSpan={2} />
           </tr>
