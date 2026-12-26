@@ -7,6 +7,8 @@
 // ★ 확정 전환(2027-01): src/lib/payTablesFull2027.ts 의 PAY_FULL_2027 에 공포된 별표 3 숫자를 넣으면 title·description·배지·
 //   첫 문장·출처·선택기·일정·봉급표·해설·FAQ·공유 문구·수당 예시표가 확정 금액으로 바뀌고, 마지막 광고 아래에 9급~1급 전 호봉
 //   표(#general-full-table)와 Dataset 이 나온다. 손으로 고치는 것은 MODIFIED 한 줄뿐이다(런북 5단계, 테스트가 확인).
+//   세후 표·시간외 단가·초임 보수 내역은 PaySections.tsx 가 그리고, 금액은 모두 렌더할 때 셈한다(src/lib/publicPay2027.ts).
+//   국무회의 의결일부터 공포일까지는 PAY_APPROVAL_2027(보도자료 숫자)이 제목·일정·첫 질문을 바꾼다.
 //   예상 문구는 공포 전후 어느 날에도 맞도록 날짜 없이 적었다. 확정 문구는 광고 위에서 예상 문구보다 길지 않다.
 // 사실관계 출처: 머니투데이·아시아경제·서울경제 2026-09-01~02 (권고안 경위는 뉴시스·이투데이 2026-07),
 //   예산 통과 https://mt.co.kr/politics/2026/12/03/2026120223414199851
@@ -59,9 +61,11 @@ import {
   forecast2027,
 } from "@/lib/civilServantPay";
 import { CIVIL_HOLIDAY_BONUS_RATE_2026 } from "@/lib/civilServantAllowances2026";
-import { jeonggeunPct } from "@/lib/civilServantNetPay";
+import { CIVIL_PAY_YEAR, jeonggeunPct } from "@/lib/civilServantNetPay";
 import { GENERAL_GRADES_FULL, GENERAL_PAY_FULL_2026, payAt, pickPayColumns } from "@/lib/payTablesFull2026";
-import { PAY_FULL_2027, generalRaiseRange, pay2027SourceLabel, raisePct, ratePct } from "@/lib/payTablesFull2027";
+import { PAY_APPROVAL_2027, PAY_FULL_2027, generalRaiseRange, pay2027SourceLabel, raisePct, ratePct } from "@/lib/payTablesFull2027";
+import { ALLOWANCE_2027_CONFIRMED, GENERAL_ENTRY, RULES_DRAFT_2027, manInt, risePctInt, unitPrices } from "@/lib/publicPay2027";
+import PaySections from "./PaySections";
 
 const fmt = (n: number) => n.toLocaleString("ko-KR");
 const pctMin = (RAISE_2027_RECOMMENDED.min * 100).toFixed(1);
@@ -114,13 +118,21 @@ const EXTRA_PAY_ROWS = EXTRA_PAY_CASES.flatMap(([grade, hobong, years]) => {
   }];
 });
 
-// 이전(2026-09-09~09-24) title: "2027 공무원 봉급표 예상 — 예산안 3.9%·9급 1호봉·확정 일정"
+/** 수당을 더하고 기여금·보험료·세금을 뺀 9급 1호봉 평달 세후 */
+const g9h1Net = GENERAL_ENTRY.net;
+
+// 국무회의 의결일부터 공포일까지 — 인사혁신처 보도자료의 숫자가 들어온 며칠
+const APPROVED = CONFIRMED ? null : PAY_APPROVAL_2027;
+
+// 이전 title: "2027년 공무원 봉급표 예상 — 예산 인상률 3.9%·호봉별 월급"(~2026-12-26). '예상'이 확정표로 읽히지 않게 한다.
 const PAGE_TITLE = CONFIRMED
-  ? `2027년 공무원 봉급표 확정 — 인상률 ${finalPct}%·호봉별 월급`
-  : `2027년 공무원 봉급표 예상 — 예산 인상률 ${pct}%·호봉별 월급`;
+  ? "2027년 공무원 봉급표 확정 — 호봉별 월급과 세후"
+  : APPROVED
+    ? `2027년 공무원 봉급표 — ${ratePct(APPROVED.commonRate)}% 인상 의결, 호봉별 세후`
+    : "2027년 공무원 봉급표 예상 — 호봉별 월급과 세후";
 const PAGE_DESCRIPTION = CONFIRMED
-  ? `2027년 공무원 봉급표가 확정됐습니다(보수 인상률 ${finalPct}%). 9급 1호봉 월 ${fmt(g9h1)}원부터 9급~1급 전 호봉 월급과 2026년 대비 인상률, 정근수당·명절휴가비 금액을 정리했습니다.`
-  : `2027년 공무원 보수 인상률은 국회 통과 예산 기준 ${pct}%, 봉급표는 보수규정 공포로 확정됩니다. 9급~5급 호봉별 예상 월급, 9급 1호봉 약 ${fmt(g9h1)}원(저연차 추가 인상 전)을 확인하세요.`;
+  ? `2027년 공무원 봉급표가 확정됐습니다. 9급 1호봉은 월 ${fmt(g9h1)}원, 수당을 더하고 세금과 기여금을 빼면 약 ${fmt(g9h1Net)}원입니다. 9급~1급 전 호봉과 급수별 세후, 시간외 단가까지 담았습니다.`
+  : `2027년 공무원 봉급표는 보수규정이 공포되면 확정됩니다. 예산 인상률 ${pct}%를 넣은 9급~5급 예상 월급과 세후, 9급 월 300만원의 내역, 5~7급 시간외 단가 개정안을 계산했습니다.`;
 // 마지막 실질 수정 9/25(B20 리드·FAQ·자료 확인일). 9/27 계산기 역링크·10/19 링크 상자는 날짜를 올리지 않는다
 // (B36, 운영자 승인 8 — sitemap 은 10/19 링크 검토일 유지, PAGE_VISIBLE_REVISION_DATES).
 // 확정표를 넣는 커밋에서 이 줄을 원문 대조일(PAY_FULL_2027.checked)로 올리고 사이트맵 행·검토 원장을 함께 고친다(런북 5단계).
@@ -148,21 +160,29 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
+/** 시간외근무 1시간 단가 — 2026년, 그리고 2027년(수당규정이 공포되기 전에는 개정안대로) */
+const overtime26 = (grade: string) => unitPrices(grade, 2026).hour;
+const overtime27 = (grade: string) => unitPrices(grade, 2027, RULES_DRAFT_2027).hour;
+
 const FAQ_FORECAST = [
   {
     question: "2027년 공무원 인상률은 몇 %이고, 확정됐나요?",
     answer:
-      `2027년 예산(총보수 ${pct}% 인상)은 2026년 12월 2일 국회를 통과했습니다. 직급·호봉별 봉급표는 국무회의 의결과 공포로 확정됩니다. 총보수 인상률과 각 호봉의 인상률은 다를 수 있고, 이 페이지의 금액은 2026년 봉급에 ${pct}%를 똑같이 적용한 예상치입니다. 최종 금액은 공포된 공무원보수규정의 봉급표로 확인하세요.`,
+      `${
+        APPROVED
+          ? `개정 공무원보수규정이 ${APPROVED.date} 국무회의를 통과했습니다. 공통 ${ratePct(APPROVED.commonRate)}%, 7~9급 1호봉 봉급은 ${ratePct(APPROVED.entryRate)}% 오르고, 급수·호봉별 봉급표는 공포와 함께 확정됩니다.`
+          : `2027년 예산에 총보수 ${pct}% 인상이 담겨 2026년 12월 2일 국회를 통과했습니다. 급수·호봉별 봉급표는 개정된 공무원보수규정이 공포되면 확정됩니다.`
+      } ${pct}%는 공무원 전체 보수의 인상률이라 내 호봉의 인상률과는 다를 수 있습니다. 2026년에도 공통 인상률은 3.5%였지만 7~9급 1호봉 봉급은 6.6% 올랐습니다.`,
   },
   {
     question: "3.9%면 9급 1호봉 월급은 얼마가 되나요?",
     answer:
-      `2026년 9급 1호봉 봉급 2,133,000원에 ${pct}%를 단순 적용하면 약 ${fmt(g9h1)}원입니다(천원 단위 반올림, 확정 봉급표 아님). 다만 정부는 7~9급 초임(1호봉)에 공통 인상 외 추가 인상을 예고했고, 9급 1호봉 보수(봉급+수당)를 2027년까지 월 300만원 수준으로 올리는 것이 국정과제라 저연차 실제 인상폭은 이보다 클 전망입니다. 2026년에도 공통 3.5%에 3.1%가 추가돼 저연차는 6.6% 올랐습니다. 세전 보수에는 정액급식비·직급보조비·명절휴가비 등 수당이 더해지고, 실제 통장 입금액은 세금·공무원연금 등의 공제를 반영해야 합니다.`,
+      `봉급은 2026년 ${fmt(g9h1Base)}원에서 약 ${fmt(g9h1)}원이 됩니다. 직급보조비, 정액급식비, 정근수당 가산금, 시간외근무 10시간을 더하면 세전 약 ${fmt(GENERAL_ENTRY.grossMonthly)}원이고, 연금 기여금과 건강보험료, 세금을 빼면 약 ${fmt(g9h1Net)}원입니다. 정부는 7~9급 저연차를 3.9%보다 더 올리겠다고 밝혔으므로 확정 금액은 이보다 클 수 있습니다.`,
   },
   {
-    question: "공무원보수위원회 권고안에는 인상률 외에 뭐가 있나요?",
+    question: "시간외수당 단가는 얼마가 되나요?",
     answer:
-      "보수위는 인상률과 함께 ① 5~7급 초과근무수당 지급률 55%→60% 상향(8·9급은 이미 60%) ② 직급보조비 인상(6급 3만5천원, 7급 2만5천원, 8·9급 2만원 인상)을 권고했습니다. 예산에 인상률은 권고 상한으로 반영됐습니다. 인사혁신처가 2026년 12월 22일 예고한 수당규정 개정안에는 5~7급 시간외근무수당 감액조정률 55%→60%, 업무대행수당 월 20만원→30만원 인상이 담겼습니다. 6~9급 직급보조비를 올리는 내용은 없습니다. 최종 내용은 공포된 규정으로 확인하세요. (출처: 공무원보수위원회 2026-07-23 의결 보도, 인사혁신처 공고 제2026-671호)",
+      `2026년 1시간 단가는 9급 ${fmt(overtime26("9급"))}원, 8급 ${fmt(overtime26("8급"))}원, 7급 ${fmt(overtime26("7급"))}원, 6급 ${fmt(overtime26("6급"))}원, 5급 ${fmt(overtime26("5급"))}원입니다. 2027년에는 봉급이 오른 만큼 오르고, 5~7급은 봉급에 곱하는 비율이 55%에서 60%로 오르는 개정안도 2026년 12월 22일 예고됐습니다. 개정안대로면 7급은 약 ${fmt(overtime27("7급"))}원입니다. 공무원보수위원회가 함께 권고한 6~9급 직급보조비 인상은 개정안에 담기지 않았습니다.`,
   },
   {
     question: "2026년 인상률은 얼마였나요? (참고 기준)",
@@ -181,7 +201,7 @@ const FAQ_FORECAST = [
   },
 ];
 
-// 확정 FAQ — 봉급은 모두 PAY_FULL_2027(원문)과 2026 원문에서 계산한다. 권고안·2026년 인상률 문항은 그대로 쓴다
+// 확정 FAQ — 봉급은 모두 PAY_FULL_2027(원문)과 2026 원문에서 계산한다
 const FAQ_CONFIRMED =
   CONFIRMED && RANGE
     ? [
@@ -191,9 +211,15 @@ const FAQ_CONFIRMED =
         },
         {
           question: "9급 1호봉 월급은 얼마인가요?",
-          answer: `2027년 9급 1호봉 봉급은 ${fmt(g9h1)}원으로 2026년 ${fmt(g9h1Base)}원보다 ${fmt(g9h1 - g9h1Base)}원(${raisePct(g9h1Base, g9h1)}%) 올랐습니다. 세전 보수에는 정액급식비·직급보조비·명절휴가비 등 수당이 더해지고, 실제 통장 입금액은 세금·공무원연금 등의 공제를 반영해야 합니다.`,
+          answer: `2027년 9급 1호봉 봉급은 ${fmt(g9h1)}원으로 2026년보다 ${fmt(g9h1 - g9h1Base)}원(${raisePct(g9h1Base, g9h1)}%) 올랐습니다. 직급보조비, 정액급식비, 정근수당 가산금, 시간외근무 10시간을 더하면 세전 약 ${fmt(GENERAL_ENTRY.grossMonthly)}원이고, 연금 기여금과 건강보험료, 세금을 빼면 평달에 약 ${fmt(g9h1Net)}원이 들어옵니다.`,
         },
-        FAQ_FORECAST[2],
+        // 수당규정이 아직 공포되지 않았으면 2026년 단가와 개정안을 말하는 답을 그대로 쓴다
+        ALLOWANCE_2027_CONFIRMED
+          ? {
+              question: "시간외수당 단가는 얼마가 되나요?",
+              answer: `2027년 1시간 단가는 9급 ${fmt(overtime27("9급"))}원, 8급 ${fmt(overtime27("8급"))}원, 7급 ${fmt(overtime27("7급"))}원, 6급 ${fmt(overtime27("6급"))}원, 5급 ${fmt(overtime27("5급"))}원입니다. 5~7급은 봉급에 곱하는 비율이 55%에서 60%로 바뀌어 7급 단가가 2026년보다 ${risePctInt(overtime26("7급"), overtime27("7급"))}%쯤 올랐습니다. 8·9급은 원래 60%라 봉급이 오른 만큼 올랐습니다. 단가는 급수마다 10호봉 봉급으로 정하므로 내 호봉과 상관없이 같습니다.`,
+            }
+          : FAQ_FORECAST[2],
         {
           question: "2026년 인상률은 얼마였나요? (참고 기준)",
           answer:
@@ -273,7 +299,7 @@ export default function CivilServantPay2027Page() {
           {/* 첫 답변(광고 위) — 제자리 교체만, 글자 수는 이전 리드 이하 유지 (B20 2026-09-25) */}
           {CONFIRMED ? (
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
-            {`2027년 공무원 봉급표가 확정됐습니다(보수 인상률 ${finalPct}%). 9급 1호봉 봉급은 월 ${fmt(g9h1)}원, 2026년보다 ${fmt(g9h1 - g9h1Base)}원 올랐습니다. 수당·공제 전입니다.`}
+            {`2027년 공무원 봉급표가 확정됐습니다(보수 인상률 ${finalPct}%). 9급 1호봉 봉급은 월 ${fmt(g9h1)}원, 세후로 약 ${manInt(g9h1Net)}만원 받습니다.`}
           </p>
           ) : (
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
@@ -352,7 +378,7 @@ export default function CivilServantPay2027Page() {
                   }
                 : {
                     step: "4",
-                    title: "국무회의 의결·봉급표 공포 — 연말~1월 초",
+                    title: APPROVED ? "국무회의 의결 완료 — 공포 전" : "국무회의 의결·봉급표 공포 — 연말~1월 초",
                     desc: "개정 공무원보수규정이 공포되면 2027 봉급표가 확정됩니다. 이 페이지의 금액은 2026 확정표에 따른 예상 계산입니다.",
                     done: false,
                   },
@@ -431,8 +457,8 @@ export default function CivilServantPay2027Page() {
             >
               2026 공무원 봉급표
             </Link>
-            에서 확인하세요. 봉급 외에 정액급식비(월 16만원)·직급보조비·명절휴가비(설·추석
-            각 월봉급의 60%) 등 수당이 더해집니다.
+            에서 확인하세요. 세후 월급 금액은{" "}
+            <a href="#net-table" className="text-electric font-bold hover:underline">페이지 아래</a>에 있습니다.
           </p>
         </section>
 
@@ -455,6 +481,17 @@ export default function CivilServantPay2027Page() {
             그대로 채택했고(머니투데이·아시아경제, 2026-09-01), 이 예산은 12월 2일 국회를
             통과했습니다.
           </p>
+          {/* 두 문단은 통째로 나눈다 — 문장 중간에서 나누면 글자 조각의 경계가 달라져 545px 에서 한 줄이 늘었다(2026-12-26 실측) */}
+          {ALLOWANCE_2027_CONFIRMED ? (
+          <p className="text-sm leading-7 text-muted-blue mt-4">
+            저연차 처우 개선도 이어집니다. 정부는 7~9급 초임(1호봉)에 공통 인상 외{" "}
+            <strong>추가 인상</strong>을 예고했으며, 9급 1호봉 보수(봉급+수당)를 2027년까지{" "}
+            <strong>월 300만원 수준</strong>으로 올리는 것이 국정과제입니다. 2026년에도 공통
+            3.5%에 3.1%를 얹어 저연차는 6.6% 올랐습니다. 보수위가 함께 권고한 5~7급{" "}
+            <strong>초과근무수당 지급률 인상(55% → 60%)</strong>은 개정된 수당규정에 들어갔고,{" "}
+            <strong>직급보조비 인상</strong>은 들어가지 않았습니다.
+          </p>
+          ) : (
           <p className="text-sm leading-7 text-muted-blue mt-4">
             저연차 처우 개선도 이어집니다. 정부는 7~9급 초임(1호봉)에 공통 인상 외{" "}
             <strong>추가 인상</strong>을 예고했으며, 9급 1호봉 보수(봉급+수당)를 2027년까지{" "}
@@ -464,6 +501,7 @@ export default function CivilServantPay2027Page() {
             (6급 +3만5천원, 7급 +2만5천원, 8·9급 +2만원)의 최종 반영 여부는 공포된 수당규정으로
             확인하세요.
           </p>
+          )}
 
           <h2 className="text-lg font-black text-navy mt-8 mb-3">
             참고 기준: 2026년은 3.5% (저연차 6.6%)
@@ -521,7 +559,7 @@ export default function CivilServantPay2027Page() {
                 key={item.question}
                 className="group p-5 bg-white rounded-2xl border border-canvas-200"
               >
-                <summary className="flex items-center justify-between cursor-pointer text-sm font-bold text-navy">
+                <summary className="flex items-center justify-between cursor-pointer break-keep text-sm font-bold text-navy">
                   {item.question}
                   <ArrowRight className="w-4 h-4 text-electric transition-transform group-open:rotate-90" />
                 </summary>
@@ -645,6 +683,9 @@ export default function CivilServantPay2027Page() {
         {/* 공안직 전체 호봉표 — 2027년 별표 4 가 공포되어 자료에 들어온 뒤에만 (2026-12-26) */}
         {SECURITY_PAY_YEAR === 2027 && <div className="mt-10 max-w-3xl mx-auto"><SecurityPayFullTable /></div>}
 
+        {/* 세후 표·인상액·시간외 단가·초임 보수 내역 (2026-12-26) — 마지막 광고 아래. 금액은 봉급표에서 셈한다 */}
+        <PaySections />
+
         {/* 정근수당·명절휴가비 예시 — 마지막 광고(MultiplexAd) 아래. 봉급표(확정 전 2026, 확정 뒤 2027)와 수당규정 정본에서
             렌더 때 계산한다. */}
         <section aria-labelledby="civil-extra-pay-title" className="mt-10 max-w-3xl mx-auto p-6 sm:p-8 bg-white rounded-3xl border border-canvas-200">
@@ -689,23 +730,33 @@ export default function CivilServantPay2027Page() {
               : "2027년 1월 정근수당과 설 명절휴가비는 2027년 봉급으로 계산하므로 실제 금액은 이 표와 다릅니다. "}
             출처: 공무원수당 등에 관한 규정 별표 2·제18조의3, {CONFIRMED ? `${SOURCE_LABEL} 별표 3` : "인사혁신처 2026년 봉급표"}.
           </p>
+          {/* 두 규정은 다른 날 공포될 수 있어 셋으로 나눈다 — 예고 중, 봉급표만 공포, 수당규정까지 공포 */}
           <p className="mt-4 text-sm leading-7 text-muted-blue">
-            인사혁신처가 2026년 12월 22일 예고한{" "}
-            <a href={PAY_DRAFT_NOTICE_URL} className="font-bold text-electric hover:underline" target="_blank" rel="noopener noreferrer">
-              공무원보수규정 개정안
-            </a>
-            은 총보수 {pct}% 인상을,{" "}
-            <a href={ALLOWANCE_DRAFT_NOTICE_URL} className="font-bold text-electric hover:underline" target="_blank" rel="noopener noreferrer">
-              수당규정 개정안
-            </a>
-            은 5~7급 시간외근무수당 단가 인상(감액조정률 55%→60%)과 업무대행수당 월 20만원→30만원 인상을 담았습니다.
-            최종 내용은 공포된 규정으로 확인하세요.
+            {ALLOWANCE_2027_CONFIRMED ? (
+              "개정된 수당규정에서 업무대행수당은 월 20만원에서 30만원으로 올랐습니다."
+            ) : (
+              <>
+                인사혁신처가 2026년 12월 22일 예고한{" "}
+                {!CONFIRMED && (
+                  <>
+                    <a href={PAY_DRAFT_NOTICE_URL} className="font-bold text-electric hover:underline" target="_blank" rel="noopener noreferrer">
+                      공무원보수규정 개정안
+                    </a>
+                    은 총보수 {pct}% 인상을,{" "}
+                  </>
+                )}
+                <a href={ALLOWANCE_DRAFT_NOTICE_URL} className="font-bold text-electric hover:underline" target="_blank" rel="noopener noreferrer">
+                  수당규정 개정안
+                </a>
+                은 업무대행수당 월 20만원→30만원 인상을 담았습니다. 최종 내용은 공포된 규정으로 확인하세요.
+              </>
+            )}
           </p>
         </section>
 
         {/* 세후 월급 계산기 역링크 — 광고 아래 마지막 줄 (2026-09-27) */}
         <p data-msy-module="pay-net-calc" className="mt-8 max-w-3xl mx-auto text-sm text-muted-blue dark:text-canvas-300">
-          2026년 확정 봉급 기준 세후 월급은{" "}
+          {CIVIL_PAY_YEAR}년 확정 봉급 기준 세후 월급은{" "}
           <Link href="/calc/civil-servant-net-pay#general" className="font-bold text-electric hover:underline">
             공무원 월급 실수령액 계산기
           </Link>

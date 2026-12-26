@@ -51,6 +51,11 @@ vi.mock("@/lib/payTablesFull2027", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/payTablesFull2027")>()),
   PAY_FULL_2027: null,
   PAY_2027_CONFIRMED: false,
+  PAY_APPROVAL_2027: null,
+}));
+vi.mock("@/lib/civilServantAllowances2027", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/civilServantAllowances2027")>()),
+  ALLOWANCE_DECREE_2027: null,
 }));
 vi.mock("@/components/CoupangBanner", () => ({ default: () => createElement("div", { "data-test-ad": "coupang" }) }));
 vi.mock("@/components/ShareButtons", () => ({ default: () => null }));
@@ -211,8 +216,7 @@ describe("봉급표 3종 — 검색어 정렬 메타·첫 답변 (B20)", () => {
     const m = metaStrings(meta);
     expect(m.title.startsWith(titlePrefix), m.title).toBe(true);
     expect(m.title.endsWith(" | 머니샐러리")).toBe(true);
-    // 사이트명 포함 46자 — 2027 페이지 title 에 근거 '예산'을 남기며 늘림(리뷰 2026-09-25, YMYL).
-    // 검색어·근거(2027년 공무원 봉급표 예상 — 예산 인상률 3.9%)는 앞 30자 안, 잘려도 되는 건 꼬리뿐.
+    // 사이트명 포함 46자 — 검색어와 '예상'은 앞 20자 안에 두어, 잘려도 되는 건 꼬리뿐이다.
     expect(len(m.title), m.title).toBeLessThanOrEqual(46);
     expect(m.ogTitle).toBe(m.title);
     expect(m.twTitle).toBe(m.title);
@@ -301,19 +305,21 @@ describe("2027 공무원 봉급 — 3.9% 는 국회 통과 예산 기준, 호봉
   it("description·리드·첫 FAQ 가 봉급표는 공포로 확정됨을 밝히고, 9급 1호봉 예상치는 저연차 추가 인상 전 값", () => {
     const m = metaStrings(civilMeta);
     const g9h1 = won(forecast2027(GENERAL_PAY_ROWS_2026[0][1]));
-    expect(m.description).toContain(`국회 통과 예산 기준 ${pct}`);
-    expect(m.description).toContain("봉급표는 보수규정 공포로 확정");
-    expect(m.description).toContain(`9급 1호봉 약 ${g9h1}(저연차 추가 인상 전)`);
-    expect(m.title).toContain("예상");
-    // title 에도 근거(예산)를 남긴다 — 호봉별 확정표처럼 읽히지 않게
-    expect(m.title).toContain(`예산 인상률 ${pct}`);
+    // 설명은 공포되면 확정된다는 말로 시작하고, 금액의 근거(예산 인상률)와 '예상'을 함께 적는다
+    expect(m.description).toMatch(/^2027년 공무원 봉급표는 보수규정이 공포되면 확정됩니다\./);
+    expect(m.description).toContain(`예산 인상률 ${pct}를 넣은 9급~5급 예상 월급과 세후`);
+    // 호봉별 확정표처럼 읽히지 않게 — title 앞쪽에 '예상'
+    expect(m.title).toMatch(/^2027년 공무원 봉급표 예상 — /);
 
-    const { body, jsonLd } = render(CivilPage);
+    const { body, blocks, jsonLd } = render(CivilPage);
+    // 9급 1호봉 예상치와 '저연차 추가 인상 전'이라는 한계는 첫 문단과 예상표가 말한다
+    expect(lead(blocks)).toContain(g9h1);
+    expect(text(body)).toMatch(/저연차 추가 인상/);
     const faq = jsonLd.find((item) => item["@type"] === "FAQPage");
     const first = (faq?.mainEntity as { name: string; acceptedAnswer: { text: string } }[])[0];
     expect(first.name).toBe("2027년 공무원 인상률은 몇 %이고, 확정됐나요?");
     expect(first.acceptedAnswer.text).toContain("2026년 12월 2일 국회를 통과했습니다");
-    expect(first.acceptedAnswer.text).toContain("봉급표는 국무회의 의결과 공포로 확정됩니다");
+    expect(first.acceptedAnswer.text).toContain("봉급표는 개정된 공무원보수규정이 공포되면 확정됩니다");
     expect(text(body)).toContain(first.acceptedAnswer.text);
     // 확정 봉급표처럼 읽히는 표현 금지
     expect(JSON.stringify(civilMeta) + text(body)).not.toMatch(/2027년? 공무원 봉급표 확정|3\.9% 확정/);
