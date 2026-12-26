@@ -80,13 +80,17 @@ function DeferredRoadmapChart({ data }: { data: SalaryRoadmapDatum[] }) {
  );
 }
 
-export default function CompanyDetailClient({ company, summary, publicCards, publicEntry }: {
+export default function CompanyDetailClient({ company, summary, publicCards, publicEntry, entryHref, bonusHref }: {
  company: CompanyProfile;
  summary?: ReactNode;
  /** 급여 공시를 옮긴 공공기관(src/data/publicPay.ts)만 — 맨 위 네 칸을 신입 초임·평균보수·평균 근속·성과급 공시값으로 바꾼다. 칸 수와 구조는 같다 */
  publicCards?: readonly { label: string; value: string; sub: string }[];
  /** 같은 기관의 알리오 공시 초임(원) — 그래프의 신입 점. base 는 성과급을 뺀 금액(수당 포함) */
  publicEntry?: { base: number; total: number };
+ /** 첫 칸(신입 총보상)과 인센티브 칸이 이어 주는 쪽 — 같은 금액의 세후 쪽, 그 회사 성과급 계산기. 없으면 링크 없이 그린다.
+     칸의 크기는 그대로다(2026-12-26): 회사 쪽 방문자 가운데 다음 쪽으로 가는 사람이 4~5%뿐이었고, 첫 화면에는 누를 것이 없었다. */
+ entryHref?: string;
+ bonusHref?: string;
 }) {
  // Prepare Chart Data
  const salaryData = [
@@ -140,7 +144,7 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
 
  <div className="page-width relative space-y-8 pt-8">
  {/* Quick Stats Grid — 휴대폰은 2×2(2026-12-25). 한 줄에 하나씩 쌓으면 600px 을 차지해 연봉표와 첫 광고가 멀어진다 */}
- <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+ <div data-msy-module="company-top-cards" className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
  {publicCards ? publicCards.map((card, i) => (
  <StatCard key={card.label} icon={[DollarSign, Trophy, Clock, Zap][i]} color={i === 2 ? "text-electric" : "text-primary"} {...card} />
  )) : (
@@ -149,8 +153,9 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  icon={DollarSign}
  label="신입 총보상 추정"
  value={formatManwonShort((company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0)) / 10000)}
- sub="기본급 + 평균 인센티브 추정"
+ sub={entryHref ? `세후 월 약 ${Math.round(monthlyNetIncome / 10_000).toLocaleString("ko-KR")}만원 보기` : "기본급 + 평균 인센티브 추정"}
  color="text-primary"
+ href={entryHref}
  />
  <StatCard
  icon={Clock}
@@ -172,6 +177,8 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  value={company.incentiveCard?.value ?? (company.salary.entry.incentive.max > 0 ? `최대 ${company.salary.entry.incentive.max}%` : "현금 중심 보상")}
  sub={company.incentiveCard?.sub ?? (company.salary.entry.incentive.max > 0 ? "연봉 대비 비율" : "별도 인센티브 없이 연봉 중심 책정")}
  color="text-primary"
+ href={bonusHref}
+ arrow
  />
  </>
  )}
@@ -314,23 +321,32 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  );
 }
 
-function StatCard({ icon: Icon, label, value, sub, color }: {
+function StatCard({ icon: Icon, label, value, sub, color, href, arrow }: {
  icon: React.ElementType;
  label: string;
  value: string;
  sub: string;
  color: string;
+ href?: string;
+ /** 누를 수 있는 칸이라는 표시 — 글자가 두 줄이 되지 않는 폭에서만 */
+ arrow?: boolean;
 }) {
- return (
- <div className="ms-surface p-4 sm:p-5">
+ const body = (
+ <>
  <div className="mb-1.5 flex items-center gap-1.5 sm:mb-2 sm:gap-3">
  <div className={`shrink-0 rounded-lg sm:bg-secondary sm:p-2 ${color}`}>
  <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
  </div>
  <span className="text-[13px] font-medium leading-5 text-muted-foreground sm:text-sm">{label}</span>
+ {href && arrow && <ArrowRight className="ml-auto hidden h-3.5 w-3.5 shrink-0 text-link min-[390px]:block" aria-hidden="true" />}
  </div>
  <p className="text-xl font-black tracking-tight sm:text-2xl">{value}</p>
- <p className="text-xs text-muted-foreground mt-1">{sub}</p>
- </div>
- )
+ <p className={href && !arrow ? "mt-1 text-xs text-link" : "text-xs text-muted-foreground mt-1"}>{sub}</p>
+ </>
+ );
+ return href ? (
+ <Link href={href} className="ms-surface block p-4 transition-colors hover:border-link sm:p-5">{body}</Link>
+ ) : (
+ <div className="ms-surface p-4 sm:p-5">{body}</div>
+ );
 }

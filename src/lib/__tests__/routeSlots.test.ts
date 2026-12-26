@@ -79,12 +79,13 @@ describe("salary-db/@below 가 그리는 것", () => {
     for (const { id } of companyRepository.getAll()) expect(modules(await html(CompanyBelow, { id })), id).toContain("company-after-ads");
   }, 20_000);
 
-  it("상장사 쪽은 육아휴직·유연근무 현황과 직업 링크만, 비교 쪽은 비교 블록과 확인한 급여만", async () => {
+  it("상장사 쪽은 셈한 법·실적·질문답과 육아휴직·유연근무 현황, 직업 링크만, 비교 쪽은 비교 블록과 확인한 급여만", async () => {
     let withJobs = 0;
     for (const { stockCode } of listedCohort) {
       const found = modules(await html(ListedBelow, { stockCode }));
       if (found.includes("job-related")) withJobs += 1;
-      expect(found.filter((name) => !["job-related", "company-welfare"].includes(name)), stockCode).toEqual([]);
+      expect(found[0], stockCode).toBe("listed-more");
+      expect(found.slice(1).filter((name) => !["job-related", "company-welfare"].includes(name)), stockCode).toEqual([]);
     }
     expect(withJobs).toBeGreaterThan(100);
     for (const { slug } of getComparePairs()) {

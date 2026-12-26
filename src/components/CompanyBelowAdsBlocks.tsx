@@ -12,6 +12,7 @@ import CompanyPayExtra from "@/components/CompanyPayExtra";
 import CompanyPublicPay from "@/components/CompanyPublicPay";
 import CompanyRelatedJobs from "@/components/CompanyRelatedJobs";
 import CompanyWelfareFacts from "@/components/CompanyWelfareFacts";
+import ListedCompanyMore from "@/components/ListedCompanyMore";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { getPublicPay } from "@/data/publicPay";
@@ -22,6 +23,7 @@ import { buildCompanyNextStepsGroups } from "@/lib/companyNextStepsMap";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { getComparePairBySlug } from "@/lib/salary-data/companyComparePairs";
 import { getListedByStockCode, listedCohort } from "@/lib/salary-data/dartLite";
+import { listedView } from "@/lib/salary-data/listedCompanyText";
 import { getWelfareByCompany, getWelfareByCorp, type Welfare } from "@/lib/salary-data/welfare";
 
 const companyJobsMap = buildCompanyJobsMap(companyRepository.getAll(), listedCohort);
@@ -79,6 +81,13 @@ function companyWelfare(path: string): { name: string; welfare: Welfare } | null
   return welfare && name ? { name: name.replace(/\s*\([^()]*\)$/, ""), welfare } : null;
 }
 
+/** 상장사 쪽(/salary-db/listed/[stockCode]) — 어림하는 법·공제 내역·실적·질문답 */
+function listedCompany(path: string) {
+  const stockCode = /^\/salary-db\/listed\/([0-9A-Z]{6})$/.exec(path)?.[1];
+  const company = stockCode ? getListedByStockCode(stockCode) : null;
+  return company ? listedView(company) : null;
+}
+
 /** path = 이 쪽의 주소. 무엇을 보일지는 주소로 정해진다(resolveHub·resolveCompanyNextSteps). */
 export default function CompanyBelowAdsBlocks({ path }: { path: string }) {
   const nextSteps = resolveCompanyNextSteps(path, companyJobsMap, companyNextStepsGroups);
@@ -87,8 +96,10 @@ export default function CompanyBelowAdsBlocks({ path }: { path: string }) {
   const payExtra = companyPayExtra(path);
   const bonusLine = companyBonusLine(path);
   const facts = companyWelfare(path);
+  const listed = listedCompany(path);
   return (
     <>
+      {listed && <ListedCompanyMore view={listed} />}
       {bonusLine && <CompanyBonusLine {...bonusLine} />}
       {publicPay && <CompanyPublicPay {...publicPay} />}
       {facts && <CompanyWelfareFacts companyName={facts.name} welfare={facts.welfare} />}

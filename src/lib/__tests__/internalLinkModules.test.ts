@@ -34,6 +34,9 @@ const MODULES: Record<string, string[]> = {
   // 2026-12-26 계산기별 글(CalcArticle, 광고 아래)과 회사 쪽의 성과급 한 문단
   "src/components/calc-articles/ArticleBody.tsx": ["calc-article"],
   "src/components/CompanyBonusLine.tsx": ["company-bonus-line"],
+  // 2026-12-26 상장사 쪽의 연차별 표와 광고 아래 블록
+  "src/components/CareerPayTable.tsx": ["listed-career-net"],
+  "src/components/ListedCompanyMore.tsx": ["listed-more"],
   // 2026-11-18 R5 AFTERADS(RL-29·RL-30, 10월 S18·CS-27 재착지) — calc/layout 의 CalcNewsNote 뒤·TopicNextSteps 앞(모든 광고 아래)
   // 페이지별 링크 줄과 같은 자리의 공식 기준표
   "src/components/CalcAfterAdsLink.tsx": ["calc-after-ads", "calc-after-ads-facts"],
@@ -76,7 +79,7 @@ const MODULES: Record<string, string[]> = {
   "src/components/CompanyNarrative.tsx": ["company-narrative"],
   "src/components/CompanyInsights.tsx": ["company-insights"],
   "src/components/CompanyFaq.tsx": ["company-faq"],
-  "src/app/salary-db/[id]/CompanyDetailClient.tsx": ["company-savings-goal"],
+  "src/app/salary-db/[id]/CompanyDetailClient.tsx": ["company-top-cards", "company-savings-goal"],
   // 2026-09-26 RPM-02 — 모듈 id 가 없던 내비 표면(헤더·이동 경로·푸터·허브 목록). 속성만 추가, 마크업·class·높이 무변경.
   // Header.tsx 는 이미 있던 리터럴 header-work-clock 도 함께 스캔된다(header-money-check 는 식 표기라 스캔 밖).
   // 안쪽 header-work-clock·header-money-check 링크는 closest() 로 header-nav 보다 먼저 잡힌다.

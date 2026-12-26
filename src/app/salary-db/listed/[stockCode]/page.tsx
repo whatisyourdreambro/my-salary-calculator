@@ -7,6 +7,9 @@
 // 광고: salary-db/layout.tsx 상속(PageFooterAds) + 실수령 환산 직하 CalcResult·순위/이력↔이웃 경계 GuideMid
 // (전면 최적화 — 운영자 지시 2026-09-02). 공유는 layout 상속.
 // 서버 컴포넌트 전용 — dartLite(dartDisclosed 1.3MB)는 클라 번들 오염 금지.
+// 2026-12-26: 제목·첫 문단·첫 표를 신입·연차별 연봉과 세후 월급으로 바꿨다(어림한 값에는 '약'·'어림'). 이 쪽은 검색 수요가 많든 적든
+//   방문이 한 달 네 명으로 같았고, 같은 수요의 자세한 회사 쪽은 그 열 배였다. 문구는 listedCompanyText.ts, 셈법은 careerEstimate.ts,
+//   공제 내역·질문답·실적은 마지막 광고 아래 ListedCompanyMore.tsx 에 있다. 첫 광고 위의 높이는 종전보다 커지면 안 된다.
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -15,9 +18,7 @@ import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbLd, faqLd, datasetLd } from "@/lib/structuredData";
-import { calculateSalary2026 } from "@/lib/TaxLogic";
-import { CURRENT_RATES_YEAR, CURRENT_RATE_LABELS } from "@/config/currentRates";
-import { isStaticSalaryAmount } from "@/lib/salaryStaticParams";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import {
   listedCohort,
   getListedByStockCode,
@@ -27,11 +28,19 @@ import {
   DART_LITE_DATE,
   DART_LITE_PAGE_MODIFIED,
 } from "@/lib/salary-data/dartLite";
-import { ShieldCheck, ExternalLink, TrendingUp, Building2, Users } from "lucide-react";
+import { ShieldCheck, ExternalLink, TrendingUp } from "lucide-react";
 import { CalcResultAd, GuideMidAd } from "@/components/AdPlacement";
+import CareerPayTable from "@/components/CareerPayTable";
 import StaffPayTable from "@/components/StaffPayTable";
-import { getStaffPayByCorp } from "@/lib/salary-data/staffPay";
-import { formatManwonKorean } from "@/lib/manwonFormat";
+import {
+  listedDescription,
+  listedFaq,
+  listedLead,
+  listedTitle,
+  listedView,
+  netMonthlyManwon,
+} from "@/lib/salary-data/listedCompanyText";
+import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -42,28 +51,16 @@ export function generateStaticParams(): { stockCode: string }[] {
 
 type Props = { params: Promise<{ stockCode: string }> };
 
-/** 공시 평균연봉(만원) → /salary 격자 실존값 (원). 격자 밖이면 null — 내부 404 금지 */
-function toSalaryGridAmount(manwon: number): number | null {
-  const won = manwon * 10000;
-  const step = won > 100_000_000 ? 5_000_000 : 500_000;
-  const snapped = Math.round(won / step) * step;
-  const clamped = Math.min(Math.max(snapped, 5_000_000), 200_000_000);
-  return isStaticSalaryAmount(clamped) ? clamped : null;
-}
-
 export async function generateMetadata({ params: pendingParams }: Props): Promise<Metadata> {
   const params = await pendingParams;
   const c = getListedByStockCode(params.stockCode);
   if (!c) return { title: "페이지를 찾을 수 없습니다", robots: { index: false, follow: false } };
+  const view = listedView(c);
   return buildPageMetadata({
-    title: `${c.nameKo} 평균연봉 ${formatManwonKorean(c.avgSalaryManwon)} — ${c.fiscalYear} 사업보고서 공시`,
-    description: `${c.nameKo}의 ${c.fiscalYear} 사업연도 공시 평균연봉은 ${formatManwonKorean(
-      c.avgSalaryManwon
-    )}(직원 ${c.employeeCount.toLocaleString("ko-KR")}명)입니다. 월 실수령액 환산, 공시기업 ${c.listedTotal.toLocaleString(
-      "ko-KR"
-    )}곳 중 순위, ${c.industryKo} 업종 내 위치까지 한 번에 확인하세요.`,
+    title: listedTitle(view),
+    description: listedDescription(view),
     path: `/salary-db/listed/${c.stockCode}`,
-    keywords: [`${c.nameKo} 연봉`, `${c.nameKo} 평균연봉`, `${c.nameKo} 초봉`, `${c.industryKo} 연봉`],
+    keywords: [`${c.nameKo} 연봉`, `${c.nameKo} 신입 연봉`, `${c.nameKo} 평균연봉`, `${c.nameKo} 초봉`, `${c.industryKo} 연봉`],
   });
 }
 
@@ -72,12 +69,10 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
   const c = getListedByStockCode(params.stockCode);
   if (!c) notFound();
 
-  const annualWon = c.avgSalaryManwon * 10000;
-  const tax = calculateSalary2026(annualWon, 200000, 1, 0);
-  const monthlyNetManwon = Math.round(tax.netPay / 10000);
+  const view = listedView(c);
+  const { staff, estimate, tenureYears, avgNet } = view;
   const neighbors = getSalaryNeighbors(c);
   const existing = getSameIndustryExisting(c);
-  const gridAmount = toSalaryGridAmount(c.avgSalaryManwon);
   const vsIndustry =
     c.industryWeightedAvgManwon != null
       ? Math.round(((c.avgSalaryManwon - c.industryWeightedAvgManwon) / c.industryWeightedAvgManwon) * 100)
@@ -91,58 +86,17 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
     { name: c.nameKo, path },
   ];
 
-  const faqItems = [
-    {
-      question: `${c.nameKo} 평균연봉은 얼마인가요?`,
-      answer: `${c.nameKo}의 ${c.fiscalYear} 사업연도 사업보고서 공시 기준 평균연봉(연간 급여총액÷직원 수)은 ${formatManwonKorean(
-        c.avgSalaryManwon
-      )}입니다. 등기임원을 제외한 직원 ${c.employeeCount.toLocaleString("ko-KR")}명 기준이며, 신입 초봉이 아니라 전 직급·전 연차 평균입니다.`,
-    },
-    {
-      question: `${c.nameKo} 평균연봉의 월 실수령액은 얼마인가요?`,
-      answer: `평균연봉 ${formatManwonKorean(c.avgSalaryManwon)}을 ${CURRENT_RATES_YEAR}년 세법(4대보험·소득세, 비과세 식대 20만원·본인 1인 공제)으로 환산하면 월 실수령액은 약 ${monthlyNetManwon.toLocaleString(
-        "ko-KR"
-      )}만원입니다.`,
-    },
-    {
-      question: `${c.nameKo} 연봉은 업계에서 어느 수준인가요?`,
-      answer:
-        c.industryTotal >= 5
-          ? `${c.fiscalYear} 공시 기준 공시기업 ${c.listedTotal.toLocaleString("ko-KR")}곳 중 ${c.listedRank.toLocaleString(
-              "ko-KR"
-            )}위, ${c.industryKo} 업종 공시기업 ${c.industryTotal.toLocaleString("ko-KR")}곳 중 ${
-              c.industryRank
-            }위입니다.${
-              vsIndustry != null
-                ? ` 업종 가중 평균(${formatManwonKorean(c.industryWeightedAvgManwon!)}) 대비 ${
-                    vsIndustry >= 0 ? `+${vsIndustry}` : vsIndustry
-                  }% 수준입니다.`
-                : ""
-            }`
-          : `${c.fiscalYear} 공시 기준 공시기업 ${c.listedTotal.toLocaleString("ko-KR")}곳 중 ${c.listedRank.toLocaleString(
-              "ko-KR"
-            )}위입니다.`,
-    },
-  ];
+  // 화면의 질문답은 마지막 광고 아래(ListedCompanyMore) — 구조화 데이터와 같은 함수에서 나온다
+  const faqItems = listedFaq(view);
 
   const dartUrl = `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${c.rceptNo}`;
-  // 남녀·부문별 값이 있으면 그 표를 싣고, 위 숫자를 되풀이하던 FAQ 는 뺀다(그 자리의 높이로 아래 광고 위치를 지킨다)
-  const staff = getStaffPayByCorp(c.corpCode);
-
-  const deductionRows: { label: string; value: number }[] = [
-    { label: "국민연금", value: tax.nationalPension },
-    { label: "건강보험(+장기요양)", value: tax.healthInsurance + tax.longTermCare },
-    { label: "고용보험", value: tax.employmentInsurance },
-    { label: "소득세(+지방세)", value: tax.incomeTax + tax.localIncomeTax },
-  ];
-
   return (
     <main className="min-h-screen bg-transparent pb-10">
       {/* datasetLd 추가 (2026-08-30 증강 팩 ①) — 공시 데이터 리치결과 신호 */}
       <JsonLd
         data={[
           breadcrumbLd(crumbs),
-          ...(staff ? [] : [faqLd(faqItems)]),
+          faqLd(faqItems),
           datasetLd({
             name: `${c.nameKo} 공시 평균연봉 (${c.fiscalYear} 사업보고서)`,
             // META-11: 회사 고유 수치로 80자+ (Google Dataset 설명 50자 최소 충족)
@@ -172,82 +126,54 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
             금융감독원 전자공시(DART) 사업보고서 — 급여총액÷인원 산정치
           </p>
           <h1 className="text-2xl sm:text-4xl font-black text-navy leading-tight mb-3">
-            {c.nameKo} 평균연봉 <span className="text-primary">{formatManwonKorean(c.avgSalaryManwon)}</span>
-            <br className="hidden sm:block" /> — {c.fiscalYear} 사업보고서 공시
+            {`${c.nameKo} 연봉 ${CURRENT_RATES_YEAR}`} <span className="inline-block text-primary">평균 {formatManwonKorean(c.avgSalaryManwon)}</span>
           </h1>
           <p className="speakable-summary text-sm sm:text-[15px] leading-7 text-muted-blue max-w-3xl">
             {/* 한 덩어리 글(템플릿 문자열)로 둔다 — 값마다 글 조각이 나뉘면 웹 글꼴이 도착할 때 조각이 줄 사이를 건너뛰어
                 화면 밀림(CLS)이 6배로 계산된다(실측 0.04 → 0.21, 2026-12-25). 문장·줄바꿈은 같다. */}
-            {`${c.nameKo}(종목코드 ${c.stockCode})의 ${c.fiscalYear} 사업연도 공시 평균연봉은 ${formatManwonKorean(c.avgSalaryManwon)}, 월 실수령액으로 환산하면 약 ${monthlyNetManwon.toLocaleString("ko-KR")}만원입니다. 급여총액을 직원 수(등기임원 제외 ${c.employeeCount.toLocaleString("ko-KR")}명)로 나눈 값으로, 신입 초봉이 아니라 전 직급 평균입니다.`}
+            {listedLead(view)}
           </p>
         </section>
 
         {/* 스탯 카드 */}
         <section className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8" aria-label="핵심 지표">
-          <div className="rounded-2xl border border-canvas-200 bg-white p-4">
-            <p className="text-xs text-faint-blue mb-1">공시 평균연봉</p>
-            <p className="font-black text-navy text-lg leading-tight">{formatManwonKorean(c.avgSalaryManwon)}</p>
-          </div>
-          <div className="rounded-2xl border border-canvas-200 bg-white p-4">
-            <p className="text-xs text-faint-blue mb-1 flex items-center gap-1">
-              <Users size={12} aria-hidden="true" /> 직원 수
-            </p>
-            <p className="font-black text-navy text-lg leading-tight">
-              {c.employeeCount.toLocaleString("ko-KR")}명
-            </p>
-          </div>
-          <div className="rounded-2xl border border-canvas-200 bg-white p-4">
-            <p className="text-xs text-faint-blue mb-1">평균 근속</p>
-            <p className="font-black text-navy text-lg leading-tight">
-              {c.avgTenureYears != null ? `${Math.round(c.avgTenureYears * 10) / 10}년` : "미공시"}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-canvas-200 bg-white p-4">
-            <p className="text-xs text-faint-blue mb-1 flex items-center gap-1">
-              <Building2 size={12} aria-hidden="true" /> 업종
-            </p>
-            <p className="font-black text-navy text-lg leading-tight">{c.industryKo}</p>
-          </div>
+          {[
+            { label: "공시 평균연봉", value: formatManwonKorean(c.avgSalaryManwon) },
+            estimate
+              ? { label: "신입 연봉(어림)", value: `약 ${formatManwonShort(estimate.entry)}` }
+              : { label: "평균의 세후 월급", value: `${avgNet.toLocaleString("ko-KR")}만원` },
+            { label: "평균 근속", value: tenureYears != null ? `${tenureYears}년` : "미공시" },
+            { label: "직원 수", value: `${c.employeeCount.toLocaleString("ko-KR")}명` },
+          ].map((card) => (
+            <div key={card.label} className="rounded-2xl border border-canvas-200 bg-white p-4">
+              <p className="text-xs text-faint-blue mb-1">{card.label}</p>
+              <p className="font-black text-navy text-lg leading-tight">{card.value}</p>
+            </div>
+          ))}
         </section>
 
-        {/* 월 실수령 환산 — 계산기 사이트 고유 차별화 */}
-        <section className="mb-8 rounded-2xl border border-canvas-200 bg-white p-5 sm:p-6" aria-labelledby="net-heading">
-          <h2 id="net-heading" className="text-lg sm:text-xl font-black text-navy mb-4">
-            평균연봉 {formatManwonKorean(c.avgSalaryManwon)}, 월 실수령액으로 환산하면?
-          </h2>
-          <div className="flex items-baseline gap-2 mb-4">
-            <p className="text-3xl font-black text-primary tabular-nums">
-              월 {monthlyNetManwon.toLocaleString("ko-KR")}만원
+        {/* 연차별 연봉 어림과 세후 월급, 공시 평균 — 어림할 수 없는 회사는 공시 평균의 세후만 */}
+        {estimate ? (
+          <CareerPayTable
+            estimate={estimate}
+            avgSalaryManwon={c.avgSalaryManwon}
+            fiscalYear={c.fiscalYear}
+            netMonthly={netMonthlyManwon}
+            ratesYear={CURRENT_RATES_YEAR}
+          />
+        ) : (
+          <section className="mb-8 rounded-2xl border border-canvas-200 bg-white p-5 sm:p-6" aria-labelledby="net-heading">
+            <h2 id="net-heading" className="text-lg sm:text-xl font-black text-navy mb-4">
+              평균연봉 {formatManwonKorean(c.avgSalaryManwon)}의 세후 월급
+            </h2>
+            <p className="text-3xl font-black text-primary tabular-nums">월 {avgNet.toLocaleString("ko-KR")}만원</p>
+            <p className="mt-3 text-xs leading-6 text-muted-blue">
+              {`${CURRENT_RATES_YEAR}년 요율, 본인 1명, 비과세 식대 월 20만원으로 셈했습니다. 부양가족과 비과세 항목에 따라 달라집니다.`}
             </p>
-            <p className="text-sm font-bold text-muted-blue">
-              (공제 월 {Math.round(tax.totalDeductions / 10000).toLocaleString("ko-KR")}만원)
-            </p>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
-            {deductionRows.map((r) => (
-              <div key={r.label} className="rounded-xl bg-canvas-50 p-3">
-                <p className="text-xs text-faint-blue mb-0.5">{r.label}</p>
-                <p className="font-bold text-navy text-sm tabular-nums">
-                  월 {Math.round(r.value / 10000).toLocaleString("ko-KR")}만원
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs leading-6 text-muted-blue">
-            {CURRENT_RATES_YEAR}년 세법 기준(국민연금 {CURRENT_RATE_LABELS.pension}·건강보험 {CURRENT_RATE_LABELS.health} 등), 비과세 식대 월 20만원·본인 1인
-            공제 가정. 부양가족·비과세 항목에 따라 실제 수령액은 달라집니다.
-          </p>
-          {gridAmount != null && (
-            <Link
-              href={`/salary/${gridAmount}`}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white hover:opacity-90 transition"
-            >
-              연봉 {formatManwonKorean(Math.round(gridAmount / 10000))} 상세 실수령 리포트 보기 →
-            </Link>
-          )}
-        </section>
+          </section>
+        )}
 
-        {/* 월 실수령 환산 결과 직하 — 전면 최적화 (운영자 지시 2026-09-02) */}
+        {/* 첫 표 직하 — 전면 최적화 (운영자 지시 2026-09-02) */}
         <CalcResultAd />
 
         {/* 순위 컨텍스트 */}
@@ -411,21 +337,6 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
                 >
                   {e.nameKo} 연봉 →
                 </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* FAQ — 남녀·부문별 표가 없는 회사만 */}
-        {!staff && (
-          <section className="mb-8" aria-labelledby="faq-heading">
-            <h2 id="faq-heading" className="text-lg font-black text-navy mb-4">자주 묻는 질문</h2>
-            <div className="space-y-3">
-              {faqItems.map((item) => (
-                <details key={item.question} className="group rounded-xl border border-canvas-200 bg-white p-5">
-                  <summary className="cursor-pointer text-sm font-bold text-navy">{item.question}</summary>
-                  <p className="faq-answer mt-3 text-sm leading-7 text-muted-blue">{item.answer}</p>
-                </details>
               ))}
             </div>
           </section>
