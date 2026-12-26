@@ -570,7 +570,11 @@ function aggregate(sourceRows) {
 // 합계 행을 주지 않아, 회사가 평균 재직자 기준으로 산출한 공식 합계와 성별 행(백만원 반올림) 인원 가중값이 다를 수 있다.
 // 원문을 직접 확인한 회사만 적고, 같은 접수번호일 때만 공시 1인평균 기준값(reportedAvgManwonRaw)으로 쓴다
 // (다음 해 사업보고서는 접수번호가 달라 자동으로 빠진다 — 그때 원문을 다시 보고 갱신). 추정·보정 금지.
+// 회사 쪽이 있는 회사 전부의 합계 줄은 scripts/dart-filing-totals.py 가 원문에서 읽어 dart-filing-totals.json 에 적는다(2026-12-27).
+// 아래에 사람이 적은 값이 있으면 그것이 이긴다.
+const FILING_TOTALS_FILE = join(__dirname, "dart-filing-totals.json");
 const FILING_TOTAL_AVG_MANWON = {
+  ...(existsSync(FILING_TOTALS_FILE) ? JSON.parse(readFileSync(FILING_TOTALS_FILE, "utf8")) : {}),
   // 삼성전자 2025 사업보고서 VIII-1 바. 직원 등의 현황 합 계: 128,881명·연간급여 총액 19,799,762백만원·1인평균 158백만원
   // (※ 평균 재직자 125,516명 기준 산출). 성별합계 행 167·130 의 인원 가중은 157.06 -> 15,706 이었다. (2026-10-05 원문 확인)
   "00126380": { rceptNo: "20260310002820", manwon: 15800 },
@@ -630,6 +634,9 @@ function emit() {
           : null;
     const reportedOk = reportedManwon != null && reportedManwon >= 1200 && reportedManwon <= 30000;
     if (reportedOk) reportedCount++;
+    // 줄별 1인평균이 비어 두 계산의 차이를 잴 수 없던 회사(HD현대중공업 — 합병 전 급여가 총액에 없다)는 합계 줄로 잰다.
+    // 차이가 크면 급여총액÷인원으로 줄 세우는 순위에서 다른 회사처럼 빠진다(dartRankingGuards.ts).
+    const divergence = agg.divergence ?? (reportedOk ? Math.abs(manwonRaw - reportedManwon) / manwonRaw : null);
 
     results.push({
       corpCode: e.corpCode,
@@ -644,7 +651,7 @@ function emit() {
       rceptNo: list[0].rcept_no,
       ksicCode: ksic,
       ...(reportedOk ? { reportedAvgManwonRaw: Math.round(reportedManwon) } : {}),
-      ...(agg.divergence != null ? { divergencePct: Math.round(agg.divergence * 1000) / 10 } : {}),
+      ...(divergence != null ? { divergencePct: Math.round(divergence * 1000) / 10 } : {}),
       ...(flags.length ? { flags } : {}),
     });
   }

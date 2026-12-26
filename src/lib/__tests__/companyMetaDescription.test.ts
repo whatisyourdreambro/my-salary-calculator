@@ -42,6 +42,7 @@ import { companyPageModified } from "@/lib/pageModified";
 import { COMPANY_FAQ_REVIEW_DATE, COMPANY_META_DISCLOSED_DATE, COMPANY_PAY_FACTS_DATE } from "@/config/siteDates";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { companyPayBelowNotes } from "@/data/companyPay/below";
+import { COMPANY_AVERAGE_CORRECTED_IDS } from "@/config/companyAverageCorrected";
 import { COMPANY_BONUS_TITLE_IDS, COMPANY_BONUS_TITLES_APPROVED } from "@/config/companyBonusTitles";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import CompanyDisclosedSalary, { disclosedSourceLabel } from "@/components/CompanyDisclosedSalary";
@@ -107,9 +108,11 @@ const CARD_NOTE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", 
  *  hana-bank·shinhan-bank·kb-bank·woori-bank: 보도 인용을 사업보고서 원문으로 바꾸고 하나·우리은행 근속(15.6 · 16.4년)을 바로잡음. 평균은 그대로다(2026-12-25).
  *  ibk: 근속을 평균과 같은 전 직원 기준(15.5년)으로, note 는 은행연합회·알리오 두 공시의 집계 범위 차이로 바로잡음(2026-12-25).
  *  nh-securities: 부문별 가중 근사치 1억8,500만 -> 사업보고서 합계 행 1억8,400만원(2026-12-25). 아래 네 줄은 y27Top4BankFacts.test.ts 가 고정한다. */
-const DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "hyosung-heavy", "hyosung-tnc", "st-pharm", "gs-enc", "hmm", "deloitte-anjin", "hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "ibk", "nh-securities"];
+const DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "hyosung-heavy", "hyosung-tnc", "st-pharm", "gs-enc", "hmm", "deloitte-anjin", "hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "ibk", "nh-securities",
+  // 2026-12-27 사업보고서 합계 줄로 바로잡은 회사(src/config/companyAverageCorrected.ts)
+  ...COMPANY_AVERAGE_CORRECTED_IDS];
 /** 위 두 목록 가운데 출처 문구까지 바뀐 회사 — FAQ 출처 대조는 이 회사들만 뺀다(나머지는 숫자나 note 만 바뀌었다) */
-const DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE: readonly string[] = ["db-insurance", "meritz-fire", "deloitte-anjin", "hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "ibk", "nh-securities", "hyundai", "kepco", "khnp", ...CARDS_NOW_ALIO];
+const DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE: readonly string[] = ["korea-investment", "db-insurance", "meritz-fire", "deloitte-anjin", "hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "ibk", "nh-securities", "hyundai", "kepco", "khnp", ...CARDS_NOW_ALIO];
 /** 고정본(58b8876d 출력) 뒤 운영자 승인으로 <title> 을 바꾼 회사 — 이 회사만 새 제목을 기대하고, 나머지 전 회사는
  *  고정본과 바이트 동일해야 한다. 2026-11-01 승인 목록 8번(B34):
  *  - kotra: 검색 표기 '코트라' + 자체 추정 수치 생략(titleName·titleFigures — 신입 추정이 알리오 2025 결산 초임보다 높다)
@@ -592,7 +595,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
       [...Object.keys(PAY_TABLE_CORRECTED_TITLES), ...Object.keys(PUBLIC_PAY_TITLES), ...PAY_TABLE_DESCRIPTION_ONLY, ...DATA_DATE_ONLY].sort()
     );
     expect(ids(disclosed.filter((c) => sha256(withFixtureIntro(renderCard(c))) !== pre.cardSha256[c.id]))).toEqual(
-      [...CARD_NOTE_CHANGED_AFTER_FIXTURE, ...DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE, ...Object.keys(CM04_HOLDING_NOTE_CHANGE)].sort()
+      [...new Set([...CARD_NOTE_CHANGED_AFTER_FIXTURE, ...DISCLOSED_VALUE_CORRECTED_AFTER_FIXTURE, ...Object.keys(CM04_HOLDING_NOTE_CHANGE)])].sort()
     );
     expect(ids(disclosed.filter((c) => c.disclosed!.source !== pre.disclosedSources[c.id]))).toEqual(
       [...DISCLOSED_SOURCE_CHANGED_AFTER_FIXTURE].sort()
@@ -645,7 +648,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
         expect(html, c.id).toContain("OpenDART 수집");
       }
     }
-    expect(injected).toBeGreaterThan(200);
+    expect(injected).toBeGreaterThan(150); // 2026-12-27 공시 평균을 바로잡은 회사만큼 줄었다
   });
 
   it("A4' 게이트 — 적용 전 회사 연봉 FAQ 가 고정본의 출처 문구를 그대로 인용한다", () => {
@@ -662,7 +665,7 @@ describe("적용 전 빌드 — bd68d860(병합 전 main) 출력과 바이트 �
   it("페이지 수정일은 전 회사 max(데이터일, FAQ 검수일, 급여 사실·제목이 바뀐 회사는 그날) 그대로 — 적용일로 오르지 않는다", () => {
     at(BEFORE);
     for (const c of historicalCompanies) {
-      const changed = companyPayBelowNotes.has(c.id) || COMPANY_BONUS_TITLE_IDS.has(c.id);
+      const changed = companyPayBelowNotes.has(c.id) || COMPANY_BONUS_TITLE_IDS.has(c.id) || COMPANY_AVERAGE_CORRECTED_IDS.has(c.id);
       const expected = Math.max(new Date(c.lastUpdated).getTime(), COMPANY_FAQ_REVIEW_DATE.getTime(), changed ? COMPANY_PAY_FACTS_DATE.getTime() : 0);
       expect(companyPageModified(c).getTime(), c.id).toBe(expected);
     }

@@ -1,6 +1,7 @@
 // 회사 쪽 제목의 '연봉·성과급'(src/config/companyBonusTitles.ts, 2026-12-27) — 쪽에 성과급 사실이 있는 회사만, 금액과 h1 은 그대로
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
+import { COMPANY_AVERAGE_CORRECTED_IDS } from "@/config/companyAverageCorrected";
 import { COMPANY_BONUS_TITLE_IDS, COMPANY_BONUS_TITLE_MAX_CHARS } from "@/config/companyBonusTitles";
 import { COMPANY_PAY_FACTS_DATE } from "@/config/siteDates";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
@@ -70,10 +71,11 @@ describe("제목에 성과급이 들어가는 회사", () => {
 });
 
 describe("바뀐 회사 쪽의 수정일", () => {
-  it("광고 아래 급여 사실이 생겼거나 제목이 바뀐 96곳만 그날로 오른다", () => {
+  it("광고 아래 급여 사실이 생겼거나, 제목이나 공시 평균이 바뀐 곳만 그날로 오른다", () => {
     const moved = companies.filter((company) => companyPageModified(company).getTime() === COMPANY_PAY_FACTS_DATE.getTime()).map(({ id }) => id);
-    expect(moved.sort()).toEqual([...new Set([...companyPayBelowNotes.keys(), ...COMPANY_BONUS_TITLE_IDS])].sort());
-    expect(moved).toHaveLength(96);
+    expect(moved.sort()).toEqual([...new Set([...companyPayBelowNotes.keys(), ...COMPANY_BONUS_TITLE_IDS, ...COMPANY_AVERAGE_CORRECTED_IDS])].sort());
+    expect(moved.length).toBeGreaterThan(130);
+    expect(moved.length).toBeLessThan(180); // 회사 430곳 가운데 실제로 바뀐 곳만
     expect(COMPANY_PAY_FACTS_DATE.toISOString()).toBe("2026-12-26T15:00:00.000Z"); // 한국 시각 2026-12-27 0시
   });
 });

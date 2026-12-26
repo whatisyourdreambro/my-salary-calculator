@@ -151,13 +151,14 @@ export const krCompanies_Batch7: CompanyProfile[] = [
     id: "korea-investment",
     // 2026-08-30 정본 통일: 리더스인덱스 보도값(1억8,174만)과 DART 직접 집계(1억8,407만)가
     // 리포트 간 233만원 어긋나던 것을 DART 사업보고서 정본으로 통일 (TOP100 리포트와 일치)
+    // 2026-12-27: 다른 회사와 같게 보고서 합계 줄의 1인평균(193,223천원)으로 — 총액÷인원 값은 note 에 남긴다
     disclosed: {
-      avgSalaryManwon: 18407,
+      avgSalaryManwon: 19322,
       fiscalYear: "2025",
       source:
-        "DART 2025 사업보고서 — 직원 평균 급여 직접 집계 (TOP100 리포트와 동일 소스)",
+        "DART 2025 사업보고서 — '직원 등의 현황' 합계의 1인평균 급여액",
       sourceUrl: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260515000880",
-      note: "급여 총액 ÷ 연말 인원(증권업 4위 수준). 사업보고서의 1인평균 급여액은 1억9,322만원.",
+      note: "사업보고서가 적은 1인평균 급여액. 급여 총액을 연말 인원으로 나누면 1억8,407만원.",
     },
     name: { ko: "한국투자증권", en: "Korea Investment & Securities" },
     industry: "Securities",
