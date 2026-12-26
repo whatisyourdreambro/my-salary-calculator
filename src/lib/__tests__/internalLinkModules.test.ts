@@ -89,7 +89,12 @@ const MODULES: Record<string, string[]> = {
   "src/components/Footer.tsx": ["footer"],
   "src/app/salary-db/SalaryDbClient.tsx": ["salary-db-hub"],
   "src/app/salary-db/ranking/page.tsx": ["ranking-list"],
+  // 2026-12-26 — 상단의 상위 10개 표도 job-hub, 마지막 광고 아래 461개 전체 순위는 job-ranking
   "src/app/job/page.tsx": ["job-hub"],
+  "src/components/OccupationRanking.tsx": ["job-ranking"],
+  // 2026-12-26 — 정부 조사로 만든 새 직업 쪽의 링크 셋(세후 월급 · 급여 사실 · 다른 직업)은 목적지로 갈리므로 id 하나. 종전 직업 쪽에서는 마지막 광고 아래 여섯 줄
+  "src/app/job/[slug]/OccupationPage.tsx": ["occupation-links"],
+  "src/components/JobNearbyOccupations.tsx": ["job-nearby"],
   // 2026-11-18 R5 JOBS (RL-55, 10월 MI-13 재착지) — 공기업 업종 MultiplexAd 뒤 공기업·공공기관 연봉 계산기 링크
   "src/app/industry/[slug]/page.tsx": ["industry-list", "industry-after-ads", "industry-disclosed"],
   // 2026-12-25 — 지역 쪽 마지막 광고 아래 공시 평균 급여 표

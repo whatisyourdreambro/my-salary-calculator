@@ -7,6 +7,7 @@ import { koGuides, enGuides } from '@/lib/guidesContent';
 import { glossaryData, toGlossarySlug } from '@/data/glossaryData';
 import { qnaData, toQnaSlug } from '@/data/qnaData';
 import { jobsData } from '@/data/jobsData';
+import { occupationPages } from '@/data/occupations';
 import { getStaticMonthlyAmounts } from '@/lib/monthlyStaticParams';
 import { industriesData } from '@/data/industriesData';
 import { regionsData } from '@/data/regionsData';
@@ -211,7 +212,7 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  '/salary-db': { lastModified: new Date('2026-10-17T00:00:00+09:00') }, // 10/17 2e0a99484(126f5d3fd) 형제 허브 카드 '공시기업 공시 연봉', 10/04 352451886 회사 카드 '인센티브 목표'
  '/salary-db/ranking': { lastModified: new Date('2026-10-17T00:00:00+09:00') }, // '공시기업 업종 28종'(10/17), 9/25 659e1b438 '급여총액÷인원 산정' — 11/15 DATAB 는 검색 설명만
  '/salary-db/listed': { lastModified: new Date('2026-11-18T00:00:00+09:00') }, // 11/18 소개 문단 '산정한 평균연봉'(COMPANY CL-04, b45dffdf8) — H1·빵부스러기·본문 '공시기업'(2e0a99484), 10/06 83b4634e5 상장 여부 문장, 11/01 fd6521d12 head 메타만이라 날짜 미반영
- '/job': { lastModified: new Date('2026-10-05T00:00:00+09:00') }, // 475512fe4 히어로 리드·메타
+ '/job': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 상단을 정부 조사 461개 직업의 연봉 순위로, 마지막 광고 아래에 분야별 전체 표. 10/05 475512fe4 히어로 리드·메타
  '/industry': { lastModified: new Date('2026-10-05T00:00:00+09:00') }, // 475512fe4 히어로 리드·메타
  '/region': { lastModified: new Date('2026-10-17T00:00:00+09:00') }, // 2e0a99484 히어로 리드, 10/04 352451886 '비교 기준 가정' 통계 라벨·분석 문단
 };
@@ -225,6 +226,8 @@ const SALARY_METHOD_REVIEW_DATE = new Date('2026-09-25');
 // 같은 A17 엔진 교체로 FAQ 실수령 수치가 바뀐 직업 상세 (jobsData 의 nurse·care-worker FAQ).
 // 다른 직업 상세는 엔진을 쓰지 않아 STATIC_LAST_MODIFIED 그대로.
 const JOB_NET_PAY_FAQ_IDS = new Set(['nurse', 'care-worker']);
+// 정부 조사(워크피디아)로 만든 직업 쪽 112개를 낸 날. 조사 값이나 급여 사실을 다시 실은 날에만 올린다.
+const OCCUPATION_PAGES_DATE = new Date('2026-12-26T00:00:00+09:00');
 // 2026-09-25 A18: 성과급 소득세를 연간 결정세액 차이로 바꾸고 세액공제 30% 기본 가정을 없애
 // 결과·기본값이 바뀐 계산기. ROUTE_OVERRIDES 에 있는 5곳도 같은 날짜로 맞춰 두었다.
 const BONUS_ENGINE_REVIEW_DATE = new Date('2026-09-25');
@@ -830,6 +833,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
  ...jobsData.map((job) => ({
  url: `${baseUrl}/job/${job.id}`,
  lastModified: JOB_NET_PAY_FAQ_IDS.has(job.id) ? SALARY_METHOD_REVIEW_DATE : STATIC_LAST_MODIFIED,
+ changeFrequency: 'monthly' as ChangeFrequency,
+ priority: 0.8,
+ })),
+ ...occupationPages.map((page) => ({
+ url: `${baseUrl}/job/${page.slug}`,
+ lastModified: OCCUPATION_PAGES_DATE,
  changeFrequency: 'monthly' as ChangeFrequency,
  priority: 0.8,
  })),

@@ -42,8 +42,6 @@ export const companyCountPlus = plus(COMPANY_COUNT);
 export const bonusCalcCountKo = `${BONUS_CALC_COUNT}종`;
 
 // ── 허브 지표 ────────────────────────────────────────────
-/** "62개 직종" 파생용 */
-export const jobCountGae = `${JOB_COUNT}개`;
 /** "27개 산업군" 파생용 */
 export const industryCountGae = `${INDUSTRY_COUNT}개`;
 /** "17개 시도 + 판교·여의도" — regionsData 는 17개 시도 + 특구 2곳 구조 */
