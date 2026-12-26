@@ -50,14 +50,16 @@ describe("연말정산 2026 귀속 글", () => {
   const body = () => guide("year-end-tax-2026").content;
   it("월세(최대 170만원)보다 작은 연금 공제를 '단일 항목 최대'라고 하지 않고, 월세 서류에 계약서를 넣는다", () => {
     expect(body()).not.toMatch(/단일 항목 최대 환급|환급 큰 순서대로|소득 무관하게/);
-    expect(body()).toContain("전입신고·계약서·이체 증빙을 냅니다");
+    expect(body()).toContain("<strong>월세</strong>: 임대차계약서 사본, 주민등록등본, 이체 내역.");
   });
 
-  it("제목이 약속한 한도표와 달라진 점이 광고 아래에 있고, 놓친 공제의 기한은 본문과 같다", () => {
+  it("제목이 약속한 한도표는 본문 맨 앞에, 나머지 항목과 달라진 점은 광고 아래에 있고, 놓친 공제의 기한은 본문과 같다", () => {
     const below = guideSupplements["year-end-tax-2026"];
-    expect(below).toContain("<h2>2026년 귀속 공제 한도표</h2>");
+    expect(guideSegments(body())[0]).toContain("<h2>💰 2026년 귀속 공제 한도 한눈에</h2>");
+    for (const v of ["<td>900만원</td>", "<td>1,000만원</td>", "1명 25만원, 2명 55만원"]) expect(guideSegments(body())[0]).toContain(v);
+    expect(below).toContain("<h2>표에 없는 항목의 한도</h2>");
     expect(below).toContain("<h2>2026년 귀속부터 달라진 점</h2>");
-    for (const v of ["연 900만원 (연금저축만 600만원)", "연 1,000만원", "1명 25만원, 2명 55만원", "9세 이상", "3월 10일부터 5년"]) expect(below).toContain(v);
+    for (const v of ["9세 이상", "3월 10일부터 5년"]) expect(below).toContain(v);
     expect(below).not.toContain("법정 신고기한으로부터 5년");
     expect(text(body())).toContain("3월 10일부터 5년 이내");
   });
@@ -79,7 +81,7 @@ describe("회계사 연봉 글", () => {
   it("본문 세 토막이 광고 앞뒤에서 같은 소제목으로 갈린다", () => {
     const heads = (slug: string) => guideSegments(guide(slug).content).slice(1).map((part) => /<h2[^>]*>(.*?)<\/h2>/.exec(part)![1]);
     expect(heads("cpa-salary-table-2026")).toEqual(["📊 빅4 평균 보수 — 금감원 공시 기반 확정 수치", "🏢 빅4 vs 로컬 — 어디서 시작할 것인가"]);
-    expect(heads("year-end-tax-2026")).toEqual(["💰 항목별 공략 우선순위", '👫 맞벌이 부부: "몰아주기"의 기술']);
+    expect(heads("year-end-tax-2026")).toEqual(["📌 한도마다 붙는 조건", '👫 맞벌이 부부: "몰아주기"의 기술']);
     expect(heads("deloitte-anjin-salary-2026")).toEqual(["💼 신입(수습 회계사) 연봉 — 6~7천만원대, 그런데", "⚠️ 평균 보수를 읽을 때 조심할 3가지"]);
   });
 });

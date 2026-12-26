@@ -132,7 +132,9 @@ describe("연말정산 FAQ·출처 문구 — 공포된 개정법과 국세청 �
     const text = YEAR_END_HUB_DATED_FAQS.map((f) => f.answer).join("\n");
     expect(text).toContain("2027년 1월 19일까지 홈택스나 모바일 홈택스에서 합니다");
     expect(text).toContain("1월 20일부터 자료를 회사에 제공");
-    expect(text).toContain("소득금액이 100만원(근로소득만 있으면 총급여 500만원)을 넘는 부양가족의 자료는 제공되지 않습니다");
+    // 2026-12-26: 의료비·교육비·보험료 자료는 소득 기준을 넘어도 나온다(국세청 2026년 귀속 간소화 문답)
+    expect(text).toContain("소득금액이 100만원(근로소득만 있으면 총급여 500만원)을 넘는 부양가족은 의료비·교육비·보험료 자료만 나오고, 카드와 기부금 자료는 빠집니다");
+    expect(text).not.toContain("부양가족의 자료는 제공되지 않습니다");
     expect(new Set(YEAR_END_HUB_DATED_FAQS.map((f) => f.question)).size).toBe(YEAR_END_HUB_DATED_FAQS.length);
   });
 });

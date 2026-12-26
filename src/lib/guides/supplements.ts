@@ -431,6 +431,45 @@ const lgBonusSupplement = `
 <p><em>출처: 헤럴드경제 2024년 1월 26일, 연합뉴스·한국경제 2025년 1월 24일, SBS Biz·뉴스1·조선일보 2026년 1월 30일, 연합뉴스 2026년 1월 29일·2월 2일, 이투데이·디지털타임스 2026년 2월 2일, 이데일리 2026년 2월 4일, 뉴스1 2026년 2월 12일, 머니투데이 2026년 9월 1일, 파이낸셜뉴스 2026년 11월 28일 보도. 회사 공식 발표 자료가 아닙니다.</em></p>
 `;
 
+/** 연말정산 간소화 글 — 동의 순서, 옮기거나 그만둔 사람이 할 일, 자주 막히는 곳(2026-12-26). 국세청이 1월에 내는 개통 안내에 새 자료 이름이 나오면
+ *  '2026년 귀속부터 새로 나오는 자료' 줄을 고친다. */
+const hometaxSimplifiedSupplement = `
+<h2>일괄제공 동의, 홈택스에서 하는 순서</h2>
+<ul>
+<li><strong>PC</strong>: 홈택스 → 장려금·연말정산·기부금 → 연말정산 간소화 → 연말정산 일괄제공 → (근로자용) 동의·조회·취소</li>
+<li><strong>휴대폰</strong>: 홈택스 앱 → 전체메뉴 → 장려금·연말정산·기부금 → 연말정산 간소화 → (근로자용) 동의·조회·취소</li>
+<li><strong>동의할 회사가 안 보이면</strong>: 회사가 명단을 아직 등록하지 않은 것입니다. 등록 기한이 1월 14일(목)이니 급여 담당자에게 확인하세요</li>
+</ul>
+<h2>회사를 옮겼거나 그만둔 사람이 더 할 일</h2>
+<ul>
+<li><strong>전 직장 영수증</strong>: 전 직장에 근로소득 원천징수영수증을 달라고 합니다. 전 직장이 지급명세서를 미리 냈으면 낸 다음 날부터 홈택스에서도 뽑을 수 있습니다</li>
+<li><strong>두 회사 소득을 못 합쳤으면</strong>: 2027년 5월 31일까지 합쳐서 종합소득세를 신고합니다</li>
+<li><strong>12월까지 쉬었으면</strong>: 퇴직한 달에 서류를 안 냈다면 본인 공제만 넣고 정산된 상태입니다. 카드와 의료비는 5월에 신고하면서 넣고, 영수증의 결정세액이 0원이면 신고하지 않아도 됩니다. 자세한 셈은 <a href="/year-end-tax-mid-resign">중도퇴사 연말정산</a>에 있습니다</li>
+<li><strong>휴직 중이면</strong>: 다니는 사람과 똑같이 2월에 회사에서 정산합니다</li>
+</ul>
+<h2>간소화에서 자주 막히는 곳</h2>
+<ul>
+<li><strong>로그아웃</strong>: 아침 6시부터 밤 12시까지 열려 있고, 1월 15~25일에는 30분이 지나면 자동으로 로그아웃됩니다</li>
+<li><strong>신고한 병원비</strong>: 1월 15~17일에 신고하고 병원이 18일까지 자료를 내면 1월 20일부터 보입니다. 그래도 없으면 병원에서 영수증을 받아 회사에 냅니다</li>
+<li><strong>신고해도 안 나오는 것</strong>: 안경, 보청기, 의료기기, 산후조리원은 신고센터 대상이 아닙니다. 산 곳이나 이용한 곳에서 영수증을 받습니다</li>
+<li><strong>달을 골라도 1년 치가 나오는 것</strong>: 국민연금, 연금저축, 퇴직연금, 기부금은 다닌 기간과 상관없이 1년 치가 공제됩니다</li>
+<li><strong>부모님 연금저축이 안 보일 때</strong>: 국민연금, 연금저축, 청약저축처럼 본인만 공제받는 항목은 동의해도 나오지 않습니다</li>
+<li><strong>보여도 빼야 하는 것</strong>: 선글라스와 미용 렌즈, 실손보험금으로 돌려받은 의료비, 회사 복지기금에서 받은 학자금은 간소화에 나와도 공제되지 않습니다</li>
+<li><strong>2026년 귀속부터 새로 나오는 자료</strong>: 국민참여형 국민성장집합투자증권저축 납입액</li>
+<li><strong>돌아가신 가족</strong>: 온라인, 팩스, 세무서 방문으로 신청합니다. 가족관계와 사망을 확인하는 서류를 붙입니다</li>
+<li><strong>동의가 처리되지 않을 때</strong>: 1월 15~31일에는 신청이 몰려 늦어질 수 있습니다. '제공동의 현황 조회'에서 확인합니다</li>
+<li><strong>'소득기준 초과' 표시</strong>: 뜻과 잘못 떴을 때 할 일은 <a href="/calc/dependent-check">부양가족 소득 기준표</a>에 있습니다</li>
+</ul>
+<h2>간소화 동의 자주 묻는 질문</h2>
+<ul>
+<li><strong>Q. 일괄제공 동의는 해마다 해야 하나요?</strong> — 같은 회사에 계속 다니면 한 번 동의한 것이 이어집니다. 회사를 옮겼다면 새 회사가 명단을 등록한 뒤 다시 동의해야 합니다. 회사가 명단을 등록하지 않으면 동의할 수 없습니다.</li>
+<li><strong>Q. 인증서나 휴대폰 인증이 어려우면 동의를 못 하나요?</strong> — 종이로도 됩니다. '소득공제 및 세액공제 증명자료 일괄제공 신청서'를 쓰고 신분증을 챙겨 1월 19일까지 세무서에 냅니다. 회사 담당자가 신청서와 신분증 사본을 모아서 내도 됩니다. 회사가 일괄제공을 쓰는 경우에만 해당합니다(국세청 2026-12-02 안내).</li>
+<li><strong>Q. 동의한 뒤에 취소할 수 있나요?</strong> — 2027년 1월 19일까지 홈택스나 모바일 홈택스 앱에서 취소할 수 있습니다.</li>
+<li><strong>Q. 간소화에서 지운 자료를 되살릴 수 있나요?</strong> — 없습니다. 한 번 삭제한 자료는 복구되지 않으니, 필요하면 병원이나 카드사에서 증명서류를 받아 회사에 내야 합니다.</li>
+</ul>
+<p><em>출처: 국세청 <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356610" target="_blank" rel="noopener noreferrer">일괄제공 서비스 안내</a>(2026-12-02), <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780" target="_blank" rel="noopener noreferrer">연말정산 안내</a>(2026-12-16), 2026년 귀속 간소화·일괄제공 문답과 세법 문답</em></p>
+`;
+
 /** SK하이닉스 PS 2027 전망 글 — 위 재원 기준 보강 + 3분기 실적(2026-11-18, N2-guides-content-02 b01-F03). 본문은 상반기 98.2조원까지라
  *  쌍둥이 글(samsung-opi-forecast-2027)이 10/29 실적을 받은 것처럼 10/28 발표를 광고 아래에만 더한다. 누적 영업이익은 psData 정본 상수
  *  (Q1 37조6,103억 + Q2 60조5,426억 + Q3 83조3,338억 = 181조4,867억 → 181.5). 재원 약 18.1조원 = 181조4,867억 × 10% = 18조1,487억(반올림).
@@ -477,6 +516,7 @@ export const guideSupplements: Record<string, string> = {
   "four-major-insurance-complete": fourMajorInsuranceSupplement,
   "health-insurance-2026-guide": healthInsuranceGuideSupplement,
   "hl-mando-salary-2026": hlMandoSupplement,
+  "hometax-year-end-preview-2026": hometaxSimplifiedSupplement,
   "lg-hyundai-posco-bonus-2026": lgBonusSupplement,
   "kai-salary-2026": kaiSalarySupplement,
   "national-pension-strategy-2026": nationalPensionSupplement,

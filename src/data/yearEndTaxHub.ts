@@ -37,7 +37,7 @@ export const YEAR_END_STEPS: YearEndStep[] = [
     entries: [
       { href: "/year-end-tax", title: "연말정산 계산기", desc: "예상 환급·추가납부 즉시 계산 + 절세 시뮬레이터", kind: "calculator" },
       { href: "/year-end-tax-preview", title: "홈택스 미리보기 이용법", desc: "운영 기간·이용 절차·확인 포인트", kind: "guide" },
-      { href: "/guides/hometax-year-end-preview-2026", title: "미리보기·간소화 가이드", desc: "미리보기 숫자 읽는 법", kind: "guide" },
+      { href: "/guides/hometax-year-end-preview-2026", title: "간소화 경우별 할 일", desc: "이직·퇴사·부모님 자료 동의", kind: "guide" },
     ],
   },
   {
