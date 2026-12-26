@@ -169,6 +169,8 @@ describe("회사 목록·순위의 업종 이름", () => {
     const source = readFileSync("src/app/salary-db/SalaryDbClient.tsx", "utf8");
     expect(source).toContain('c.nameKo.toLowerCase().replace(/\\s+/g, "").includes(compactQuery)');
     expect(source).toContain("industryKo[c.industry]?.toLowerCase().includes(lowerQuery)");
-    expect(source).toContain('role="status"');
+    // 찾기 칸은 따로 있다(2026-12-27) — 결과 수를 화면 읽기 도구에 알린다
+    expect(source).toContain("<CompanySearch value={searchTerm}");
+    expect(readFileSync("src/app/salary-db/CompanySearch.tsx", "utf8")).toContain('role="status"');
   });
 });

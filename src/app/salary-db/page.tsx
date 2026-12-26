@@ -10,10 +10,12 @@ import { getPublicPay } from "@/data/publicPay";
 import { companySalaryTableRow } from "@/data/publicEntryPay";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { listedCohort } from "@/lib/salary-data/dartLite";
+import RelatedCalculators from "@/components/RelatedCalculators";
 import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, itemListLd } from "@/lib/structuredData";
-import SalaryDbClient, { type CompanyIndexItem } from "./SalaryDbClient";
+import SalaryDbClient, { type CompanyIndexItem, type ListedIndexItem } from "./SalaryDbClient";
 
 // 표준 업종으로 묶으면 뜻이 달라지는 원문만 따로 적는다 (HD현대·SK스퀘어 지주회사, KIST 같은 연구기관)
 const HUB_INDUSTRY_KO: Record<string, string> = {
@@ -51,6 +53,10 @@ export default function SalaryDBPage() {
  [...new Set(companies.map((c) => c.industry))].map((raw) => [raw, HUB_INDUSTRY_KO[raw] ?? industryLabelKo(raw)])
  );
 
+ // 상세 쪽이 없는 상장사 200여 곳 — 찾기 칸에서 그 회사의 공시 평균연봉 쪽으로 잇는다(종전에는 "검색 결과가 없습니다"로 끝났다, 2026-12-27)
+ const names = new Set(companies.map((c) => c.nameKo));
+ const listed = listedCohort.filter((c) => !names.has(c.nameKo)).map((c): ListedIndexItem => [c.nameKo, c.stockCode, c.avgSalaryManwon]);
+
  // 목록 페이지 ItemList 구조화데이터 — 신입 영끌 상위 30개사만 (국내 기준,
  // 글로벌 기업 제외 — "회사명 연봉" SERP 리치결과·사이트링크 기회)
  const top30 = companyRepository
@@ -79,7 +85,12 @@ export default function SalaryDBPage() {
  itemListLd({ name: "회사별 연봉 데이터베이스", items: top30 }),
  ]}
  />
- <SalaryDbClient companies={companies} industryKo={industryKo} />
+ <SalaryDbClient
+ companies={companies}
+ industryKo={industryKo}
+ listed={listed}
+ related={<RelatedCalculators currentPath="/salary-db" title="회사 연봉 확인했다면, 내 케이스로 계산해 보세요" />}
+ />
  </>
  );
 }
