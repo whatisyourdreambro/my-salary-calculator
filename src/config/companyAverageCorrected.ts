@@ -8,7 +8,7 @@ export const COMPANY_AVERAGE_CORRECTED_IDS: ReadonlySet<string> = new Set([
   "hd-hyundai-infracore", "hyosung-tnc", "hyundai-card", "jb-financial", "jeju-air", "jyp", "jyp-entertainment", "kakao-mobility", "kb-financial",
   "kbank", "kiwoom", "kolmar", "kolmar-bnh", "korea-investment", "kt-skylife", "lf", "lg-hnh", "lg-innotek",
   "lock-lock", "lotte-card", "lotte-construction", "lotte-insurance", "lotte-shopping", "lotte-wellfood", "mirae-asset-life", "nano-materials",
-  "nexon-games", "nhn", "oci", "orion", "pearlabyss", "samsung-card", "samsung-heavy", "sbs", "seegene", "shinhan-securities",
+  "nhn", "oci", "orion", "pearlabyss", "samsung-card", "samsung-heavy", "sbs", "seegene", "shinhan-securities",
   "shinsegae-inc", "sk-square", "sm-ent", "sm-entertainment", "snt-motiv", "socar", "sungeel-hitech", "thepinkfong-company", "visang-education",
   "webzen", "woori-card", "yg-entertainment",
 ]);

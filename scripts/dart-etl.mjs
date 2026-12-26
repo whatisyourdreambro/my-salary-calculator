@@ -598,6 +598,7 @@ function emit() {
   // 수집일 판정용 — 이번 집계가 읽은 캐시 파일(emp/·emp-hist/)의 최신 수정 시각 (COMP-13)
   let latestCacheMs = 0;
   let reportedCount = 0;
+  const exactTotals = new Map();
 
   for (const e of entries) {
     const empFile = join(EMP_CACHE, `${e.corpCode}.json`);
@@ -634,6 +635,8 @@ function emit() {
           : null;
     const reportedOk = reportedManwon != null && reportedManwon >= 1200 && reportedManwon <= 30000;
     if (reportedOk) reportedCount++;
+    // 만원으로 반올림한 값을 100만원 단위로 또 반올림하면 9,049.6 이 9,100 이 된다(넥슨게임즈) — 합계 줄 값은 반올림 전을 쓴다
+    if (reportedOk && filingTotal && filingTotal.rceptNo === list[0].rcept_no) exactTotals.set(e.corpCode, filingTotal.manwon);
     // 줄별 1인평균이 비어 두 계산의 차이를 잴 수 없던 회사(HD현대중공업 — 합병 전 급여가 총액에 없다)는 합계 줄로 잰다.
     // 차이가 크면 급여총액÷인원으로 줄 세우는 순위에서 다른 회사처럼 빠진다(dartRankingGuards.ts).
     const divergence = agg.divergence ?? (reportedOk ? Math.abs(manwonRaw - reportedManwon) / manwonRaw : null);
@@ -775,7 +778,7 @@ export const dartDisclosed: DartDisclosedEntry[] = ${JSON.stringify(results, nul
     for (const [id, corp] of Object.entries(idToCorp)) {
       const d = byCorp.get(corp);
       if (!d) continue;
-      const reported = d.reportedAvgManwonRaw;
+      const reported = exactTotals.get(d.corpCode) ?? d.reportedAvgManwonRaw;
       // COMP-02 (2026-09-25): V4 플래그(두 집계 방식 괴리 >30%) 항목의 급여총액÷인원 산정치는
       // 회사 카드에 싣지 않는다 — 랭킹에서 이미 빠진 값이 카드에서만 '공식 수치'로 나가던 모순.
       // 회사 공시 1인평균 기준값(A19)이 있으면 그 값으로만 주입한다(현대카드·GS리테일 등 —
