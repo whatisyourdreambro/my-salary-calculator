@@ -167,7 +167,7 @@ const FAQ_CONFIRMED =
     ? [
         {
           question: "2027년 소방공무원 봉급은 몇 % 올랐고, 확정됐나요?",
-          answer: `확정됐습니다. 2027년 소방공무원 봉급은 공무원보수규정 별표 10 개정으로 정해졌고(${CONFIRMED.basis}), 공무원 총보수 인상률은 ${finalPct}%입니다. 소방사~소방정감 호봉별 인상률은 2026년 표 대비 ${RANGE.text}입니다. 전 호봉 금액은 이 페이지 맨 아래 전체표에 있습니다.`,
+          answer: `확정됐습니다. 2027년 소방공무원 봉급은 공무원보수규정 별표 10 개정으로 정해졌고(${CONFIRMED.basis}), 공무원 총보수 인상률은 ${finalPct}%입니다. 소방사~소방정감 호봉별 인상률은 2026년 표 대비 ${RANGE.text}입니다. 전 호봉 금액은 이 페이지 아래 전체표에 있습니다.`,
         },
         {
           question: "2027년 소방사 1호봉 월급은 얼마인가요?",
@@ -358,7 +358,7 @@ export default function FirefighterPay2027Page() {
                   data-msy-module="pay-2027-next"
                   className="text-electric font-bold hover:underline"
                 >
-                  {CONFIRMED ? "이 페이지 맨 아래 전체표" : "2026 소방공무원 봉급표 전체"}
+                  {CONFIRMED ? "이 페이지 아래 전체표" : "2026 소방공무원 봉급표 전체"}
                 </Link>
                 에 있습니다. 같은 표를 쓰는 경찰은{" "}
                 <Link href="/police-pay-2027" data-msy-module="pay-2027-next" className="text-electric font-bold hover:underline">
@@ -419,7 +419,7 @@ export default function FirefighterPay2027Page() {
                 <p className="text-sm leading-7 text-muted-blue mt-4">
                   2027년 확정표에서 소방사~소방정감 호봉별 인상률은 2026년 표 대비 {RANGE.text}입니다.{" "}
                   {ENTRY.label}은 {raisePct(ENTRY.base2026, ENTRY.pay2027)}%, {LAST.label}은{" "}
-                  {raisePct(LAST.base2026, LAST.pay2027)}% 올랐고, 계급·호봉별 금액은 맨 아래 전체표에 있습니다.
+                  {raisePct(LAST.base2026, LAST.pay2027)}% 올랐고, 계급·호봉별 금액은 아래 전체표에 있습니다.
                 </p>
               ) : (
                 <p className="text-sm leading-7 text-muted-blue mt-4">

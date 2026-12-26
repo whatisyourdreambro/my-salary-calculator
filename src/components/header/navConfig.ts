@@ -138,8 +138,8 @@ export const navConfig: NavItem[] = [
    { name: "소방 봉급표 2026", href: "/firefighter-pay-2026", description: "소방사~소방경 계급×호봉" },
    // 2027 직렬별 봉급표 (2026-12-26 공개) — 일반직 2027 은 시즌 메뉴에 있다. 설명은 봉급표 공포 전후 모두 맞는 말만.
    { name: "2027 교사 봉급표", href: "/teacher-pay-2027", description: "호봉별 월급·2026년 대비", badge: "NEW" },
-   { name: "2027 경찰 봉급표", href: "/police-pay-2027", description: "계급별 월급·수당 개정안", badge: "NEW" },
-   { name: "2027 소방 봉급표", href: "/firefighter-pay-2027", description: "계급별 월급·수당 개정안", badge: "NEW" },
+   { name: "2027 경찰 봉급표", href: "/police-pay-2027", description: "계급별 월급·수당 개정", badge: "NEW" },
+   { name: "2027 소방 봉급표", href: "/firefighter-pay-2027", description: "계급별 월급·수당 개정", badge: "NEW" },
    { name: "2026 연봉 실수령액 표", href: "/table/2026/annual", description: "2,400만~2억 한눈" },
    { name: "2026 월급 실수령액 표", href: "/table/2026/monthly", description: "월급 기준 조회" },
    { name: "2027 연봉 실수령액 표", href: "/table/2027/annual", description: "연금 5% 인상 선반영", badge: "SEASON" },

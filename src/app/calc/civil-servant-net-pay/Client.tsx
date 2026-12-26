@@ -329,7 +329,7 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
 
   const annualNote = soldier
     ? "병 봉급은 소득세법상 비과세이고 공무원연금 기여금·건강보험료가 없어 봉급이 그대로 실수령액입니다."
-    : "설·추석 달과 1월·7월에는 아래 명절휴가비·정근수당이 더해지고, 그 달 소득세는 따로 원천징수됩니다.";
+    : "설·추석 달과 1월·7월에는 명절휴가비·정근수당이 더해지고, 그 달 소득세도 늘어납니다.";
 
   return (
     <>
@@ -790,7 +790,7 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
             성년 자녀 제외 후의 출생순위·부부 중복지급 등 개별 자격은 별도로 확인해야 합니다.{" "}
             <a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=57447" target="_blank" rel="noopener noreferrer" className="text-electric underline">가족수당 규정 제10조</a>.
           </li>
-          <li>일반 달 기준 추정치입니다. 실제 급여명세서와는 기준소득월액·건강보험 정산·기타 수당에 따라 차이가 날 수 있습니다.</li>
+          <li>{`${month === "regular" ? "일반 달" : monthWord} 기준 추정치입니다. 실제 급여명세서와는 기준소득월액·건강보험 정산·기타 수당에 따라 차이가 날 수 있습니다.`}</li>
         </ul>
       </section>
 

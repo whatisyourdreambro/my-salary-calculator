@@ -157,7 +157,7 @@ const FAQ_CONFIRMED =
     ? [
         {
           question: "2027년 경찰 봉급은 몇 % 올랐고, 확정됐나요?",
-          answer: `확정됐습니다. 공무원보수규정 별표 10(경찰·소방 봉급표)이 2027년 금액으로 공포됐고(${CONFIRMED.basis}), 공무원 총보수 인상률은 ${finalPct}%입니다. 2026년 표와 비교한 계급·호봉별 인상률은 ${RANGE.text}입니다. 본인 금액은 이 페이지 맨 아래 전체표에서 확인하세요.`,
+          answer: `확정됐습니다. 공무원보수규정 별표 10(경찰·소방 봉급표)이 2027년 금액으로 공포됐고(${CONFIRMED.basis}), 공무원 총보수 인상률은 ${finalPct}%입니다. 2026년 표와 비교한 계급·호봉별 인상률은 ${RANGE.text}입니다. 본인 금액은 이 페이지 아래 전체표에서 확인하세요.`,
         },
         {
           question: "2027년 순경 1호봉 월급은 얼마인가요?",
@@ -204,7 +204,7 @@ const SCHEDULE = [
     ? {
         step: "4",
         title: "국무회의 의결·별표 10 공포 — 완료",
-        desc: `계급·호봉별 금액이 확정됐습니다(${CONFIRMED.basis}). 전 호봉은 맨 아래 전체표에 있습니다.`,
+        desc: `계급·호봉별 금액이 확정됐습니다(${CONFIRMED.basis}). 전 호봉은 아래 전체표에 있습니다.`,
         done: true,
       }
     : {
@@ -348,7 +348,7 @@ export default function PolicePay2027Page() {
                   data-msy-module="pay-2027-next"
                   className="text-electric font-bold hover:underline"
                 >
-                  {CONFIRMED ? "이 페이지 맨 아래 전체표" : "2026 경찰 봉급표 전체"}
+                  {CONFIRMED ? "이 페이지 아래 전체표" : "2026 경찰 봉급표 전체"}
                 </Link>
                 에 있습니다. 같은 표를 쓰는 소방은{" "}
                 <Link href="/firefighter-pay-2027" data-msy-module="pay-2027-next" className="text-electric font-bold hover:underline">
@@ -409,7 +409,7 @@ export default function PolicePay2027Page() {
                 <p className="text-sm leading-7 text-muted-blue mt-4">
                   2027년 확정표를 같은 방법으로 2026년 표와 비교하면 계급·호봉별 인상률은 {RANGE.text}입니다.{" "}
                   {ENTRY.label}은 {raisePct(ENTRY.base2026, ENTRY.pay2027)}%, {LAST.label}은{" "}
-                  {raisePct(LAST.base2026, LAST.pay2027)}% 올랐습니다. 본인 계급·호봉 금액은 맨 아래 전체표에서 확인하세요.
+                  {raisePct(LAST.base2026, LAST.pay2027)}% 올랐습니다. 본인 계급·호봉 금액은 아래 전체표에서 확인하세요.
                 </p>
               ) : (
                 <p className="text-sm leading-7 text-muted-blue mt-4">

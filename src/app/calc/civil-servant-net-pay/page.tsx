@@ -274,7 +274,7 @@ export default function CivilServantNetPayPage() {
           <div className="rounded-2xl p-5 mb-8 flex gap-3 bg-electric-5 border border-electric-20">
             <Info size={18} className="text-electric flex-shrink-0 mt-1" />
             <p className="text-xs text-muted-blue dark:text-canvas-300 leading-relaxed">
-              일반 달(명절·1월·7월 제외) 기준 추정치입니다. 기준소득월액은 실제로 전년도 과세소득으로 매년 5월 정해지고 건강보험료도 매년 4월 전년도 보수로
+              계산값은 추정치입니다. 기준소득월액은 실제로 전년도 과세소득으로 매년 5월 정해지고 건강보험료도 매년 4월 전년도 보수로
               정산되므로 급여명세서와 차이가 날 수 있습니다. 성과상여금·연가보상비·특수지근무수당 등은 기본 계산에 없습니다(고급 설정의 기타 수당으로
               입력). 4급 이상·경정(소방령) 이상·군 간부는 연봉제이거나 봉급표 체계가 달라 제외했습니다 — 각 봉급표 페이지를 참고하세요.
             </p>

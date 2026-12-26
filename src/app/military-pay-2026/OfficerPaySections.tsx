@@ -130,17 +130,18 @@ function RaiseForecast() {
         ]}
       />
       <p>
-        {`2027년에 5.9%가 호봉마다 어떻게 나뉘는지는 공포된 표를 봐야 압니다. 정부가 말한 하사 1호봉 '월 300만원'도 봉급이 아니라 수당까지 더한 세전 금액입니다. 봉급을 5.9% 올려 ${won(base)}원으로 놓고 직급보조비 17만5,000원(개정안), 급식비 16만원, 정근수당 가산금 3만원, 시간외 10시간, 그리고 명절휴가비와 정근수당의 한 달치를 더하면 ${won(Math.round(target.annualGross / 12))}원이 나옵니다. 정부가 발표한 내역은 아니고 이 페이지에서 맞춰 본 계산입니다.`}
+        {`2027년에 5.9%가 호봉마다 어떻게 나뉘는지는 공포된 표를 봐야 압니다. 정부가 말한 하사 1호봉 '월 300만원'도 봉급이 아니라 수당까지 더한 세전 금액입니다. 봉급을 5.9% 올려 ${won(base)}원으로 놓고 직급보조비 17만5,000원${ALLOWANCE_2027_CONFIRMED ? "" : "(개정안)"}, 급식비 16만원, 정근수당 가산금 3만원, 시간외 10시간, 그리고 명절휴가비와 정근수당의 한 달치를 더하면 ${won(Math.round(target.annualGross / 12))}원이 나옵니다. 정부가 발표한 내역은 아니고 이 페이지에서 맞춰 본 계산입니다.`}
       </p>
     </PaySection>
   );
 }
 
 function Allowances() {
-  const confirmed = MILITARY_2027_CONFIRMED && ALLOWANCE_2027_CONFIRMED;
-  const hour = (rank: OfficerRank) => won((confirmed ? officerUnitPrices(rank, 2027, RULES_IN_FORCE_2027) : officerUnitPrices(rank, 2026)).hour);
-  const prices = `하사 ${hour("하사")}원, 중사 ${hour("중사")}원, 상사 ${hour("상사")}원, 대위 ${hour("대위")}원입니다.`;
-  return confirmed ? (
+  // 글은 수당규정만 보고 바뀌고, 단가는 별표 13 까지 들어와야 2027년 금액으로 셈한다(두 표는 다른 날 들어올 수 있다)
+  const year = MILITARY_2027_CONFIRMED && ALLOWANCE_2027_CONFIRMED ? 2027 : 2026;
+  const hour = (rank: OfficerRank) => won((year === 2027 ? officerUnitPrices(rank, 2027, RULES_IN_FORCE_2027) : officerUnitPrices(rank, 2026)).hour);
+  const prices = `${year}년 1시간 단가는 하사 ${hour("하사")}원, 중사 ${hour("중사")}원, 상사 ${hour("상사")}원, 대위 ${hour("대위")}원입니다.`;
+  return ALLOWANCE_2027_CONFIRMED ? (
     <PaySection id="draft-allowances" title="2027년 군인 수당에서 바뀐 것">
       <p>수당규정도 함께 개정돼 2027년 1월 1일 이후 지급분부터 적용됩니다.</p>
       <PayList>
@@ -149,7 +150,7 @@ function Allowances() {
         </li>
         <li>
           <strong>시간외근무 단가</strong>
-          {`: 대위·준위·원사·상사의 단가를 정하는 비율이 55%에서 60%로 올랐습니다. 2027년 1시간 단가는 ${prices}`}
+          {`: 대위·준위·원사·상사의 단가를 정하는 비율이 55%에서 60%로 올랐습니다. ${prices}`}
         </li>
         <li>
           <strong>비무장지대 수색·매복</strong>: 한 달에 네 번 이상 하는 사람이 군인 위험근무수당 갑종 대상에 새로 들어갔습니다.
@@ -168,7 +169,7 @@ function Allowances() {
         </li>
         <li>
           <strong>시간외근무 단가</strong>
-          {`: 대위·준위·원사·상사의 단가를 정하는 비율이 55%에서 60%로 오릅니다. 하사·중사·소위·중위는 이미 60%입니다. 2026년 1시간 단가는 ${prices}`}
+          {`: 대위·준위·원사·상사의 단가를 정하는 비율이 55%에서 60%로 오릅니다. 하사·중사·소위·중위는 이미 60%입니다. ${prices}`}
         </li>
         <li>
           <strong>비무장지대 수색·매복</strong>: 한 달에 네 번 이상 하는 사람이 군인 위험근무수당 갑종 대상에 새로 들어갑니다.

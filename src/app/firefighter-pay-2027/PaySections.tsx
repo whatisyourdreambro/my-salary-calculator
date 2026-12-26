@@ -99,7 +99,7 @@ function ShiftTable() {
   const before = (name: string) => unitPrices(name, 2026);
   const after = (name: string) => unitPrices(name, 2027, RULES_DRAFT_2027);
   const [b, a] = [before("소방사"), after("소방사")];
-  const column = ALLOWANCE_2027_CONFIRMED ? "2027년 한 달" : CONFIRMED ? "2027년 개정안" : "2027년 개정안(예상)";
+  const column = ALLOWANCE_2027_CONFIRMED ? "2027년 한\u00a0달" : CONFIRMED ? "2027년 개정안" : "2027년 개정안(예상)";
   return (
     <PaySection id="fire-shift" className={box} title="교대근무 한 달이면 초과근무수당이 얼마나 붙나">
       <p>
@@ -112,7 +112,7 @@ function ShiftTable() {
       <PayTable
         dense
         label="소방 계급별 초과근무수당 단가와 교대근무 한 달 금액(원)"
-        head={["계급", "2026년 단가(시간외 1시간 / 야간 1시간 / 휴일 하루)", "2026년 한 달", column, "차이"]}
+        head={["계급", "2026년 단가(시간외 1시간 / 야간 1시간 / 휴일\u00a0하루)", "2026년 한\u00a0달", column, "차이"]}
         rows={RANKS.map((name) => {
           const [p, q] = [before(name), after(name)];
           return [name, `${won(p.hour)} / ${won(p.night)} / ${won(p.holiday)}`, won(month(p)), won(month(q)), `+${won(month(q) - month(p))}`];

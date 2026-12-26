@@ -439,11 +439,23 @@ export default function TeacherPay2026Page() {
               <Link href="/calc/civil-servant-net-pay#teacher" className="font-bold text-electric hover:underline">
                 교사 실수령액 계산기
               </Link>
-              에서 호봉별로 바로 계산할 수 있습니다. 2027년 예산은 공무원 총보수 3.9% 인상으로 2026년 12월 2일
-              국회를 통과했으며, 2027년 교사 봉급은 개정된 공무원보수규정이 공포되면 확정됩니다. 일반직 기준 금액은{" "}
-              <Link href="/civil-servant-pay-2027" className="font-bold text-electric hover:underline">
-                2027 공무원 봉급표
-              </Link>
+              에서 호봉별로 바로 계산할 수 있습니다.{" "}
+              {PAY_2027_CONFIRMED ? (
+                <>
+                  2027년 교사 봉급표는 공포돼 확정됐습니다. 1~40호봉 금액은{" "}
+                  <Link href="/teacher-pay-2027" className="font-bold text-electric hover:underline">
+                    2027 교사 봉급표
+                  </Link>
+                </>
+              ) : (
+                <>
+                  2027년 예산은 공무원 총보수 3.9% 인상으로 2026년 12월 2일 국회를 통과했으며, 2027년 교사 봉급은 개정된
+                  공무원보수규정이 공포되면 확정됩니다. 일반직 기준 금액은{" "}
+                  <Link href="/civil-servant-pay-2027" className="font-bold text-electric hover:underline">
+                    2027 공무원 봉급표
+                  </Link>
+                </>
+              )}
               에 있습니다.
             </p>
 

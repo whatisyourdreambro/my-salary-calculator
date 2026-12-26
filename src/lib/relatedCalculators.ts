@@ -137,10 +137,10 @@ export const CATEGORY_RECOMMENDATIONS: Record<string, RelatedItem[]> = {
  { path: "/teacher-pay-2027", title: "2027 교사 봉급표", description: "교원 호봉별 월급·2026년 대비", icon: "Users" },
  ],
  policePay2027: [
- { path: "/police-pay-2027", title: "2027 경찰 봉급표", description: "순경~경정 월급·수당 개정안", icon: "Briefcase" },
+ { path: "/police-pay-2027", title: "2027 경찰 봉급표", description: "순경~경정 월급·수당 개정", icon: "Briefcase" },
  ],
  firePay2027: [
- { path: "/firefighter-pay-2027", title: "2027 소방 봉급표", description: "소방사~소방령 월급·수당 개정안", icon: "Flame" },
+ { path: "/firefighter-pay-2027", title: "2027 소방 봉급표", description: "소방사~소방령 월급·수당 개정", icon: "Flame" },
  ],
  // 2026-11-18 R5 CALC2 RL-27 (10월 769045393542 SE-05 재착지) — 시즌 성과급 세금 계산기 4쪽(명절·연말 보너스·성과급 세금·인센티브)의
  // 관련 카드. 종전엔 PATH 키가 없어 salary 폴백(홈·삼성 성과급·주휴수당·통상임금)을 받았다. 카드 4장·높이 불변(광고 위 블록 —

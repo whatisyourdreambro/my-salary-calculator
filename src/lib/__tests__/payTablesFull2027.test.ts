@@ -7,6 +7,7 @@
 //  (3) 점검 함수 validatePayFull2027 가 흔한 입력 실수(열 밀림·빈 칸 어긋남·자릿수·감소·날짜·출처·공포 근거 없음·예상치 붙여넣기)를 잡는다
 import { describe, expect, it } from "vitest";
 import {
+  PAY_APPROVAL_2027,
   PAY_2027_CONFIRMED,
   PAY_2027_PAGES_MODIFIED,
   PAY_FULL_2027,
@@ -15,6 +16,7 @@ import {
   ratePct,
   teacherRaiseRange,
   validatePayFull2027,
+  type PayApproval2027,
   type PayFull2027,
 } from "@/lib/payTablesFull2027";
 import { PAY_2027_PAGES_PUBLISHED } from "@/config/siteDates";
@@ -22,6 +24,7 @@ import { forecast2027 } from "@/lib/civilServantPay";
 import { readFileSync } from "node:fs";
 import { GENERAL_PAY_FULL_2026, POLICE_FIRE_PAY_FULL_2026, TEACHER_PAY_FULL_2026 } from "@/lib/payTablesFull2026";
 import { buildPayFull2027Fixture } from "./payFull2027.fixture";
+import { APPROVAL_FIXTURE } from "./pay2027States.fixture";
 
 describe("실제 PAY_FULL_2027 상태", () => {
   it("확정 전(null)이면 수정일 = 첫 공개일, 입력 뒤면 원문 점검 통과·수정일 = 확인일", () => {
@@ -113,6 +116,29 @@ describe("validatePayFull2027 — 입력 실수 잡기", () => {
     d.policeFire = up(POLICE_FIRE_PAY_FULL_2026);
     d.general = up(GENERAL_PAY_FULL_2026);
     expect(validatePayFull2027(d).join("\n")).toContain("예상치를 넣은 것으로 보임");
+  });
+});
+
+// 검색이 가장 많은 날에 손으로 넣는 숫자다. 비율을 % 로(3.9), 만원을 원으로 적으면 '390.0% 인상'처럼 나가므로 여기서 막는다
+describe("국무회의 의결일 자료(PAY_APPROVAL_2027)", () => {
+  const problemsOf = (d: PayApproval2027): string[] => [
+    ...(/^202[67]년 \d{1,2}월 \d{1,2}일$/.test(d.date) ? [] : [`date ${d.date}`]),
+    ...(d.commonRate > 0 && d.commonRate < 0.2 ? [] : [`commonRate ${d.commonRate}`]),
+    ...(d.entryRate >= d.commonRate && d.entryRate < 0.2 ? [] : [`entryRate ${d.entryRate}`]),
+    ...(d.entryYearly > 3428 && d.entryYearly < 4500 ? [] : [`entryYearly ${d.entryYearly}`]),
+    ...(Math.abs(d.entryYearly / 12 - d.entryMonthly) <= 1 ? [] : [`entryMonthly ${d.entryMonthly}`]),
+    ...(d.sourceUrl.startsWith("https://www.mpm.go.kr/") ? [] : [`sourceUrl ${d.sourceUrl}`]),
+  ];
+
+  it("채웠으면 단위와 날짜 꼴이 맞다", () => {
+    if (PAY_APPROVAL_2027 !== null) expect(problemsOf(PAY_APPROVAL_2027)).toEqual([]);
+  });
+
+  it("흔한 입력 실수를 잡는다", () => {
+    expect(problemsOf(APPROVAL_FIXTURE)).toEqual([]);
+    expect(problemsOf({ ...APPROVAL_FIXTURE, commonRate: 3.9, entryRate: 6.6 })).toHaveLength(2);
+    expect(problemsOf({ ...APPROVAL_FIXTURE, entryYearly: 36_010_000, entryMonthly: 3_000_000 })).toHaveLength(2);
+    expect(problemsOf({ ...APPROVAL_FIXTURE, date: "2026-12-29", sourceUrl: "https://news.example.com/x" })).toHaveLength(2);
   });
 });
 

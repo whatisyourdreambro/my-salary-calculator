@@ -347,4 +347,15 @@ describe("2026 봉급표 4쪽 — 2027 링크 문구", () => {
     expect(after).toContain(`2027년 금액은 ${label}`);
     expect(after).not.toContain("예상");
   });
+
+  it.each([
+    { name: "/teacher-pay-2026", key: "teacher26" as const, href: "/teacher-pay-2027" },
+    { name: "/police-pay-2026", key: "police26" as const, href: "/police-pay-2027" },
+  ])("$name: 광고 아래 마지막 줄의 '공포되면 확정됩니다'가 확정 문장으로 바뀌고 확정표 쪽을 가리킨다", ({ key, href }) => {
+    const line = (mod: PageModule) => /<p\b[^>]*>(?:(?!<\/p>)[\s\S])*실수령액 계산기[\s\S]*?<\/p>/.exec(render(mod).body.split('data-test-ad="coupang"')[1])![0];
+    expect(text(line(FORECAST[key]))).toContain("공포되면 확정됩니다");
+    expect(text(line(CONFIRMED[key]))).toContain("공포돼 확정됐습니다");
+    expect(text(line(CONFIRMED[key]))).not.toContain("공포되면");
+    expect(line(CONFIRMED[key])).toContain(`href="${href}"`);
+  });
 });

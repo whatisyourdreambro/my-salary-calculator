@@ -50,6 +50,7 @@ const STATES = {
   "모두 공포": { pay: true, military: true, allowance: true, approval: true },
   "모두 공포, 병 봉급도 인상": { pay: true, military: "enlisted", allowance: true },
   "봉급표 공포, 별표 13 은 아직": { pay: true },
+  "수당규정까지 공포, 별표 13 은 아직": { pay: true, allowance: true },
 } as const satisfies Record<string, PayState>;
 type StateName = keyof typeof STATES;
 const NAMES = Object.keys(STATES) as StateName[];
@@ -66,6 +67,8 @@ interface Shot {
 }
 
 const shots = {} as Record<StateName, Record<Path, Shot>>;
+/** /firefighter-pay-2026 의 수당 문단 — 2026 쪽 가운데 수당규정 칸을 보는 곳은 여기뿐이다 */
+const fire2026 = {} as Record<StateName, string>;
 
 const decode = (text: string) => text.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 
@@ -130,7 +133,11 @@ async function shoot(state: PayState): Promise<Record<Path, Shot>> {
 }
 
 beforeAll(async () => {
-  for (const name of NAMES) shots[name] = await shoot(STATES[name]);
+  for (const name of NAMES) {
+    shots[name] = await shoot(STATES[name]);
+    const page = (await import("@/app/firefighter-pay-2026/page")) as unknown as { default: () => unknown };
+    fire2026[name] = plain(renderToStaticMarkup(createElement(page.default as never)));
+  }
 }, 120_000);
 
 /** 화면 글자 + 제목·설명·공유 문구·구조화 데이터 */
@@ -211,6 +218,28 @@ describe("봉급표가 공포된 뒤", () => {
     expect(plain(shot.body)).toContain("2027년 군인 봉급표 전체");
   });
 
+  it.each(PROMULGATED)("%s: 전 호봉 표를 '맨 아래'라고 하지 않는다 — 그 아래에 세후 글이 이어진다", (name) => {
+    for (const path of PAY_PAGES.filter((p) => p !== CALC)) {
+      const shot = shots[name][path];
+      expect(everything(shot), path).toContain("전체표");
+      expect(everything(shot), path).not.toMatch(/맨 아래/);
+    }
+  });
+
+  it("6급 1호봉과 10호봉이 똑같이 올랐으면 같은 숫자를 두 번 읽히지 않는다", async () => {
+    const grade6 = PAY_FIXTURE.general.map((row) => (row[0] === 1 ? row.map((pay, column) => (column === 4 ? 2_482_700 : pay)) : row)); // 2,389,500 × 1.039
+    mockPayState({ pay: true });
+    vi.doMock("@/lib/payTablesFull2027", async (importOriginal) => ({
+      ...(await importOriginal<typeof import("@/lib/payTablesFull2027")>()),
+      PAY_FULL_2027: { ...PAY_FIXTURE, general: grade6 },
+      PAY_2027_CONFIRMED: true,
+    }));
+    const { default: PaySections } = await import("@/app/civil-servant-pay-2027/PaySections");
+    const text = plain(renderToStaticMarkup(createElement(PaySections as never)));
+    expect(text).toContain("6급은 1호봉과 10호봉 모두 3.9% 올랐습니다");
+    expect(plain(shots["모두 공포"]["/civil-servant-pay-2027"].body)).toMatch(/6급은 1호봉이 [\d.]+%, 10호봉이 [\d.]+% 올랐습니다/);
+  });
+
   it("제목과 설명에 확정과 대표 금액이 들어간다", () => {
     const entry = PAY_FIXTURE.general[0][1]!.toLocaleString("ko-KR");
     const teacher = PAY_FIXTURE.teacher.find(([hobong]) => hobong === 9)![1].toLocaleString("ko-KR");
@@ -250,11 +279,26 @@ describe("수당규정이 공포되기 전과 뒤", () => {
       expect(plain(block(path, shots["봉급표만 공포"][path].body, id)), `${path}#${id}`).toContain("개정안");
       expect(plain(block(path, shots["모두 공포"][path].body, id)), `${path}#${id}`).not.toContain("개정안");
     }
-    // 네 쪽 본문도 마찬가지다 — 다른 쪽으로 가는 카드의 이름 한 줄만 공용 목록(RelatedCalculators)에서 온다
-    for (const path of PAY_PAGES) {
-      const text = plain(shots["모두 공포"][path].body).replace(/~\S+ 월급·수당 개정안/g, "");
-      expect(text, path).not.toMatch(/개정안|예고한|최종 (?:금액|내용)은 공포된/);
+    // 네 쪽 본문도, 다른 쪽으로 가는 카드의 설명(RelatedCalculators)도 마찬가지다
+    for (const path of PAY_PAGES) expect(plain(shots["모두 공포"][path].body), path).not.toMatch(/개정안|예고한|최종 (?:금액|내용)은 공포된/);
+  });
+
+  it("2026 소방 봉급표의 수당 문단도 수당규정이 공포된 날부터 '올랐습니다'로 바뀐다", () => {
+    for (const name of NAMES) {
+      const decreed = "allowance" in STATES[name];
+      expect(fire2026[name], name).toContain(decreed ? `월 2만원에서 3만원으로 올랐습니다(${ALLOWANCE_FIXTURE.basis})` : "최종 금액은 공포된 규정으로 확인하세요");
+      if (decreed) expect(fire2026[name], name).not.toContain("개정안");
     }
+  });
+
+  it("별표 13 이 늦어도 군인 쪽의 수당 글은 수당규정을 따라 바뀌고, 단가는 어느 해 금액인지 밝힌다", () => {
+    const late = shots["수당규정까지 공포, 별표 13 은 아직"]["/military-pay-2026"].body;
+    const allowances = plain(block("/military-pay-2026", late, "draft-allowances"));
+    expect(allowances).toContain("17만5,000원으로 올랐습니다");
+    expect(allowances).toContain("2026년 1시간 단가는 하사 10,883원");
+    expect(allowances).not.toMatch(/개정안|공포돼야/);
+    expect(plain(block("/military-pay-2026", late, "raise"))).not.toContain("개정안");
+    expect(plain(block("/military-pay-2026", shots["모두 공포"]["/military-pay-2026"].body, "draft-allowances"))).toContain("2027년 1시간 단가는 하사");
   });
 
   it("세후 금액은 시행 중인 수당으로만 셈한다", () => {
@@ -277,6 +321,15 @@ describe("국무회의 의결일부터 공포일까지", () => {
     expect(plain(shot.body)).toContain("국무회의 의결 완료 — 공포 전");
     expect(plain(block("/civil-servant-pay-2027", shot.body, "net-table"))).toContain("예상");
     expect(everything(shot)).not.toMatch(/봉급표 확정|확정됐습니다/);
+  });
+
+  it("초임 보수 표의 마지막 칸은 발표된 인상률로 셈해 아래 문단과 같은 금액이다", () => {
+    const text = plain(block("/civil-servant-pay-2027", shots["국무회의 의결"]["/civil-servant-pay-2027"].body, "three-million"));
+    const raised = (Math.round((2_133_000 * (1 + APPROVAL_FIXTURE.entryRate)) / 100) * 100).toLocaleString("ko-KR");
+    expect(text).toContain("2027년 3.9% 인상 2027년 6.6% 인상");
+    expect(text).toContain(`봉급 2,133,000 2,216,000 ${raised}`);
+    expect(text).toContain(`9급 1호봉은 약 ${raised}원이 됩니다`);
+    expect(text).not.toContain("목표에 맞춘");
   });
 
   it("교사·경찰·소방의 첫 답도 의결일을 말하고 '국무회의 의결을 거쳐'라는 지난 말이 없다", () => {

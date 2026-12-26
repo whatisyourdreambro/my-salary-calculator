@@ -70,10 +70,12 @@ function NetTable() {
 /** 호봉별 인상액과 인상률 — 공포 뒤에만 */
 function RaiseTable({ commonRate }: { commonRate: number }) {
   const rate = (name: string, step: number) => risePct(payOf(name, step, 2026), payOf(name, step));
+  const grade6 =
+    rate("6급", 1) === rate("6급", 10) ? `1호봉과 10호봉 모두 ${rate("6급", 1)}%` : `1호봉이 ${rate("6급", 1)}%, 10호봉이 ${rate("6급", 10)}%`;
   return (
     <PaySection id="raise" className={box} title="내 호봉은 2026년보다 얼마 올랐나">
       <p>
-        {`총보수 인상률은 ${ratePct(commonRate)}%이지만 급수와 호봉마다 오른 폭이 다릅니다. 9급은 1호봉이 ${rate("9급", 1)}%, 10호봉이 ${rate("9급", 10)}% 올랐고, 6급은 1호봉이 ${rate("6급", 1)}%, 10호봉이 ${rate("6급", 10)}% 올랐습니다. 단위는 원, 괄호 안은 인상률입니다.`}
+        {`총보수 인상률은 ${ratePct(commonRate)}%이지만 급수와 호봉마다 오른 폭이 다릅니다. 9급은 1호봉이 ${rate("9급", 1)}%, 10호봉이 ${rate("9급", 10)}% 올랐고, 6급은 ${grade6} 올랐습니다. 단위는 원, 괄호 안은 인상률입니다.`}
       </p>
       <PayTable
         dense
@@ -166,18 +168,18 @@ function EntryPay() {
     );
   }
 
-  // 목표 금액에서 거꾸로 — 봉급이 5.9% 오르면 월 300만원이 된다(발표된 인상률이 아니다)
-  const target = payCase({ name: "9급", hobong: 1, years: 0, hours: 10 }, { pay: Math.round((before.pay * 1.059) / 100) * 100 });
+  // 목표 금액에서 거꾸로 — 봉급이 5.9% 오르면 월 300만원이 된다(발표된 인상률이 아니다). 의결일부터는 발표된 1호봉 인상률로 셈한다
   const approved = PAY_APPROVAL_2027;
+  const target = payCase({ name: "9급", hobong: 1, years: 0, hours: 10 }, { pay: Math.round((before.pay * (1 + (approved?.entryRate ?? 0.059))) / 100) * 100 });
   return (
     <PaySection id="three-million" className={box} title="9급 1호봉 '월 300만원'에 들어 있는 돈">
       <p>
         {`정부는 2026년 9월 1일, 2027년 9급 1호봉 보수를 수당까지 더해 월 300만원 수준으로 맞추겠다고 밝혔습니다. 봉급도 아니고 통장에 들어오는 돈도 아닙니다. 인사혁신처가 발표한 2026년 보수 연 ${manInt(before.annual.annualGross)}만원(월평균 ${manInt(monthlyAverage(before))}만원)을 나눠 보면 아래 여섯 가지이고, 2027년도 같은 방법으로 계산했습니다.`}
       </p>
-      {table([["2026년", before], ["2027년 3.9% 인상", now], ["2027년 목표에 맞춘 계산", target]])}
+      {table([["2026년", before], ["2027년 3.9% 인상", now], [approved ? `2027년 ${ratePct(approved.entryRate)}% 인상` : "2027년 목표에 맞춘 계산", target]])}
       {approved ? (
         <p>
-          {`인사혁신처는 ${approved.date} 2027년 9급 1호봉 보수를 연 ${won(approved.entryYearly)}만원(월평균 ${won(approved.entryMonthly)}만원)으로 밝혔습니다. 7~9급 1호봉 봉급은 ${ratePct(approved.entryRate)}% 오르므로 9급 1호봉은 약 ${won(Math.round((before.pay * (1 + approved.entryRate)) / 100) * 100)}원이 됩니다. 끝자리까지 확정된 금액은 공포된 봉급표로 확인하세요.`}
+          {`인사혁신처는 ${approved.date} 2027년 9급 1호봉 보수를 연 ${won(approved.entryYearly)}만원(월평균 ${won(approved.entryMonthly)}만원)으로 밝혔습니다. 7~9급 1호봉 봉급은 ${ratePct(approved.entryRate)}% 오르므로 9급 1호봉은 약 ${won(target.pay)}원이 됩니다. 끝자리까지 확정된 금액은 공포된 봉급표로 확인하세요.`}
         </p>
       ) : (
         <p>
