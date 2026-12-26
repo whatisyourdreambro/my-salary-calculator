@@ -111,7 +111,7 @@ export function listedFaq(view: ListedView): Faq[] {
 }
 
 /** 신입 연봉을 어림한 법과 오차 — 상장사 쪽과 순위 쪽이 같은 문장을 쓴다 */
-export const ENTRY_METHOD_SENTENCE = `신입 연봉은 초봉이 언론 보도, 지속가능경영보고서, 모집요강으로 확인된 ${ENTRY_FIT.companies}개 회사의 초봉과 공시 평균연봉을 견주어 만든 식으로 셈했습니다. 한 곳씩 빼고 맞춰 보면 평균 ${ENTRY_FIT.meanErrorPct}% 빗나갔고, ${ENTRY_FIT.companies}곳 가운데 ${ENTRY_FIT.within15}곳이 15% 안에 들었습니다.`;
+export const ENTRY_METHOD_SENTENCE = `신입 연봉은 초봉이 언론 보도, 지속가능경영보고서, 모집요강으로 확인된 ${ENTRY_FIT.companies}개 회사의 첫해 금액(성과급이 따로면 더한 값)과 공시 평균연봉을 견주어 만든 식으로 셈했습니다. 한 곳씩 빼고 맞춰 보면 평균 ${ENTRY_FIT.meanErrorPct}% 빗나갔고, ${ENTRY_FIT.companies}곳 가운데 ${ENTRY_FIT.within15}곳이 15% 안에 들었습니다.`;
 
 /** 어림하는 법을 적은 문장 — 화면 '이렇게 셈했습니다' */
 export function estimateMethod(view: ListedView): string[] {
