@@ -93,6 +93,8 @@ describe("Dataset license (A23)", () => {
     "calc/bonus-home-plan/page.tsx",
     // 알리오·클린아이 공시 원자료 파생(2026-12-26)
     "public-institutions/page.tsx",
+    // OECD 평균 임금 통계 파생(2026-12-26) — citation·isBasedOn 이 OECD 를 가리킨다
+    "global/page.tsx",
   ])("%s (외부 기관 원자료 파생) 에는 license 를 넣지 않는다", (file) => {
     expect(read(file)).not.toMatch(/license:/);
   });
@@ -104,6 +106,7 @@ describe("Dataset license (A23)", () => {
       "salary-db/listed/industry/[industryId]/page.tsx",
       "calc/bonus-home-plan/page.tsx",
       "public-institutions/page.tsx",
+      "global/page.tsx",
     ]);
     const files: string[] = [];
     const walk = (dir: string, rel = "") => {

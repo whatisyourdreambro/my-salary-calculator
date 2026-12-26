@@ -167,8 +167,8 @@ export const ROUTE_OVERRIDES: Record<string, RouteOverride> = {
  // 2026-11-13: 근로장려금 기한 후 신청 6월 2일 ~ 12월 1일·FAQ 마감 정정(n1 SEASON lens-season-F07, 첫 원장 항목). 화면 날짜 필드 없음
  // 2026-11-15: 반기·정기 신청 FAQ 답에 2026년 소득분 신청 시기 2027년 3월 1~15일·5월 1~31일(SEASONB ideas[2])
  '/earned-income-credit': { lastModified: new Date('2026-11-15T00:00:00+09:00') },
+ '/global': { lastModified: new Date('2026-12-26T00:00:00+09:00') }, // 12/26 네 나라 세후 비교에서 OECD 33개국 평균 연봉 순위와 나라별 공식 통계·최저임금 쪽으로 새로 씀
  // 2026-11-13: 마지막 광고 아래 계산 기준 설명 글(n1 META lens-meta-F10, 첫 원장 항목). 화면 날짜 필드 없음
- '/global': { lastModified: new Date('2026-11-13T00:00:00+09:00') },
  '/mbti-salary': { lastModified: new Date('2026-11-13T00:00:00+09:00') },
  '/lotto': { lastModified: new Date('2026-11-13T00:00:00+09:00') },
  '/fortune-2026': { lastModified: new Date('2026-11-13T00:00:00+09:00') },

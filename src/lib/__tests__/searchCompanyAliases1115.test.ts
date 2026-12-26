@@ -22,9 +22,9 @@ describe("회사 별칭 검색 (SEASONA lib ideas[6])", () => {
     const companies = searchIndex.filter((e) => e.category === "회사");
     const withKeywords = companies.filter((e) => e.keywords);
     expect(withKeywords.length).toBeGreaterThan(50);
-    // 2026-12-25: 직업·지역·업계(연봉)와 회사 성과급 계산기·홈 계산기도 숨은 검색어를 갖는다
+    // 2026-12-25: 직업·지역·업계(연봉)와 회사 성과급 계산기·홈 계산기도 숨은 검색어를 갖는다. 2026-12-26: 나라별 평균 연봉(/global)은 나라 이름으로 찾게
     for (const e of searchIndex.filter((e) => e.keywords)) {
-      expect(e.category === "회사" || e.category === "연봉" || e.href === "/" || /^\/calc\/[a-z-]+-bonus$/.test(e.href), e.href).toBe(true);
+      expect(e.category === "회사" || e.category === "연봉" || e.href === "/" || e.href === "/global" || /^\/calc\/[a-z-]+-bonus$/.test(e.href), e.href).toBe(true);
     }
     const hynix = companies.find((e) => e.href === "/salary-db/sk-hynix")!;
     expect(hynix.title).toBe("SK하이닉스");

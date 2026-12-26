@@ -17,7 +17,6 @@ const tooltipBlock = (src: string) => {
 };
 
 const TOOLTIP_FILES = [
-  "src/components/charts/GlobalChart.tsx",
   "src/components/charts/DeductionBarChart.tsx",
   "src/components/charts/LoanChart.tsx",
   "src/components/charts/RankChart.tsx",

@@ -427,7 +427,11 @@ export default function MinimumWage2027Page() {
             <Link href="/table/2027/monthly" className="text-electric font-bold hover:underline">
               2027 월급 실수령액 표
             </Link>
-            에서 세후 금액을 확인하세요.
+            에서 세후 금액을 확인하세요. 미국·일본·베트남 등 다른 나라 금액은{" "}
+            <Link href="/global#minimum-wage" className="text-electric font-bold hover:underline">
+              나라별 최저임금
+            </Link>
+            에 있습니다.
           </p>
         </div>
 
