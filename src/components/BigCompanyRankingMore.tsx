@@ -6,6 +6,8 @@
 import Link from "@/components/AppLink";
 import BigCompanyTable from "@/components/BigCompanyTable";
 import ConfirmedEntryTable, { CONFIRMED_ENTRY_NOTE } from "@/components/ConfirmedEntryTable";
+import RankFilter from "@/components/RankFilter";
+import { RowBar } from "@/components/motion/RowBar";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { josaParticle } from "@/lib/josa";
 import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
@@ -26,6 +28,13 @@ import { confirmedEntries, type ConfirmedEntry } from "@/lib/salary-data/entryPa
 import { INDUSTRY_WORDS } from "@/lib/salary-data/industryWords";
 import { seniorRankingRows } from "@/lib/salary-data/seniorRanking";
 
+/** 고를 업종 — 100위 안에 두 곳 이상 있는 업종만, 많은 차례 */
+const groups = [...bigCompanyRows.reduce((map, row) => map.set(row.industry, (map.get(row.industry) ?? 0) + 1), new Map<string, number>())]
+  .map(([name, count]) => ({ name, count }))
+  .filter((item) => item.count > 1)
+  .sort((a, b) => b.count - a.count);
+const BODY = "big-rest-rows";
+
 const box = "rounded-2xl border border-canvas-200 bg-white p-5 sm:p-6";
 const heading = "mb-3 text-lg font-black text-navy sm:text-xl";
 const count = (n: number) => n.toLocaleString("ko-KR");
@@ -42,9 +51,17 @@ export default function BigCompanyRankingMore() {
   return (
     <div data-msy-module="ranking-more" className="mx-auto max-w-3xl space-y-6 px-4 pb-8 sm:px-6">
       <section aria-labelledby="big-rest">
-        <h2 id="big-rest" className={heading}>{`대기업 연봉 순위 ${BIG_OPEN_ROWS + 1}~${BIG_RANK_ROWS}위`}</h2>
-        <div className="overflow-hidden rounded-2xl border border-canvas-200 bg-white">
-          <BigCompanyTable rows={bigCompanyRows.slice(BIG_OPEN_ROWS)} caption={`대기업 평균연봉 순위 ${BIG_OPEN_ROWS + 1}위부터 ${BIG_RANK_ROWS}위`} />
+        <h2 id="big-rest" className={`${heading} scroll-mt-24`}>{`대기업 연봉 순위 ${BIG_OPEN_ROWS + 1}~${BIG_RANK_ROWS}위`}</h2>
+        {/* 업종을 고르거나 이름을 치면 1위부터 100위까지에서 찾는다. 앞의 30줄은 위 표에 있어 거르기 전에는 숨겨 둔다 */}
+        <RankFilter target={BODY} groups={groups} />
+        <div className="ms-bars overflow-hidden rounded-2xl border border-canvas-200 bg-white">
+          <BigCompanyTable
+            rows={bigCompanyRows}
+            top={bigCompanyRows[0].avgSalaryManwon}
+            bodyId={BODY}
+            hiddenTo={BIG_OPEN_ROWS}
+            caption={`대기업 평균연봉 순위 ${BIG_OPEN_ROWS + 1}위부터 ${BIG_RANK_ROWS}위`}
+          />
         </div>
       </section>
 
@@ -96,6 +113,7 @@ export default function BigCompanyRankingMore() {
           공시가 아니라 이 사이트의 직급별 추정입니다. 공개된 정보와 업계 통념으로 본 2026년 기본급에 평균 성과급을 더했고, 위의 공시 평균연봉과
           견줄 수 없습니다. 상장하지 않은 회사와 외국계 회사가 들어 있습니다.
         </p>
+        <div className="ms-bars">
         <table className="mt-2 w-full">
           <caption className="sr-only">시니어 직급의 추정 기본급과 총보상 순위</caption>
           <thead>
@@ -109,7 +127,7 @@ export default function BigCompanyRankingMore() {
           <tbody>
             {seniorRankingRows.map((row, index) => (
               <tr key={row.id} className="border-b border-canvas-200/60 last:border-0">
-                <td className="py-2 pl-0 pr-2 text-sm font-bold tabular-nums text-faint-blue">{index + 1}</td>
+                <td className="relative py-2 pl-1 pr-2 text-sm font-bold tabular-nums text-faint-blue"><RowBar value={row.totalManwon / seniorRankingRows[0].totalManwon} />{index + 1}</td>
                 <td className="px-2 py-2 text-sm font-bold leading-5 text-navy">
                   <Link href={`/salary-db/${row.id}`} className="hover:text-electric hover:underline">{row.name}</Link>
                   <span className="block text-[11px] font-medium text-faint-blue">{row.label}</span>
@@ -120,6 +138,7 @@ export default function BigCompanyRankingMore() {
             ))}
           </tbody>
         </table>
+        </div>
       </details>
     </div>
   );

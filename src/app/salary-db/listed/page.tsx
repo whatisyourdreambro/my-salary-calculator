@@ -16,6 +16,7 @@ import { industryButtons } from "@/lib/salary-data/dartRanking";
 import { ShieldCheck, TrendingUp } from "lucide-react";
 import { GuideMidAd } from "@/components/AdPlacement";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import { vars } from "@/components/motion/RowBar";
 
 export const dynamic = "force-static";
 
@@ -35,6 +36,8 @@ export default function ListedIndexPage() {
     byIndustry.get(c.industryKo)!.push(c);
   }
   const groups = [...byIndustry.entries()].sort((a, b) => b[1].length - a[1].length);
+  // 카드 아래 막대의 잣대 — 이 목록에서 가장 높은 평균연봉
+  const top = Math.max(...listedCohort.map((c) => c.avgSalaryManwon));
 
   const crumbs = [
     { name: "홈", path: "/" },
@@ -133,8 +136,9 @@ export default function ListedIndexPage() {
                 <Link
                   key={c.stockCode}
                   href={`/salary-db/listed/${c.stockCode}`}
-                  className="flex items-baseline justify-between gap-2 rounded-xl border border-canvas-200 bg-white px-4 py-3 hover:border-primary transition"
+                  className="relative flex items-baseline justify-between gap-2 overflow-hidden rounded-xl border border-canvas-200 bg-white px-4 py-3 hover:border-primary transition"
                 >
+                  <i className="ms-edge-bar" data-ms-bar="" style={vars(c.avgSalaryManwon / top)} />
                   <span className="font-bold text-navy text-sm truncate">{c.nameKo}</span>
                   <span className="text-xs font-bold text-muted-blue tabular-nums shrink-0">
                     {formatManwonKorean(c.avgSalaryManwon)}

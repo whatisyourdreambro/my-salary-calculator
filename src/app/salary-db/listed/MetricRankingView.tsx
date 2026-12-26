@@ -11,6 +11,7 @@
 import Link from "@/components/AppLink";
 import { GuideMidAd, CalcResultAd } from "@/components/AdPlacement";
 import CitationCopyButton from "@/components/CitationCopyButton";
+import { Medal, RowBar } from "@/components/motion/RowBar";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { breadcrumbLd, faqLd, itemListLd, datasetLd } from "@/lib/structuredData";
@@ -32,6 +33,8 @@ export interface MetricConfig {
   heroLead: React.ReactNode;
   valueHeader: string;
   renderValue: (row: RankingRow) => React.ReactNode;
+  /** 줄 뒤에 깔리는 막대의 값 — 1위가 가득이다 */
+  barValue: (row: RankingRow) => number;
   /**
    * FAQ — 접힌 details 라 펼치기 전 높이는 질문 줄뿐이다. extra 는 답변 문단 아래(펼쳤을 때만)
    * 보이는 부가 블록 — 인상률 랭킹의 이상치 목록용(DATA-07, 2026-09-25). FAQPage JSON-LD 에는
@@ -53,9 +56,10 @@ export interface MetricConfig {
 }
 
 function RankTable({ cfg, rows }: { cfg: MetricConfig; rows: RankingRow[] }) {
+  const top = cfg.barValue(cfg.rows[0]);
   return (
-    <div className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
-      <table className="w-full text-sm min-w-[560px]">
+    <div className="ms-bars ms-more-right overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
+      <table data-ms-still="" className="w-full text-sm min-w-[560px]">
         <thead>
           <tr className="border-b border-canvas-200 text-left text-xs text-faint-blue">
             <th className="py-2.5 px-3 font-bold">순위</th>
@@ -68,8 +72,8 @@ function RankTable({ cfg, rows }: { cfg: MetricConfig; rows: RankingRow[] }) {
         <tbody>
           {rows.map((row) => (
             // 줄바꿈 없이 한 줄 — 순위가 바뀌어 이름이 긴 회사가 들어와도 표 높이와 아래 광고 위치가 그대로다(좁은 화면은 표 안에서 옆으로 민다)
-            <tr key={row.stockCode || row.nameKo} className="whitespace-nowrap border-b border-canvas-200/60">
-              <td className="py-2 px-3 font-bold text-faint-blue tabular-nums">{row.rank}</td>
+            <tr key={row.stockCode || row.nameKo} data-ms-scene="" className="whitespace-nowrap border-b border-canvas-200/60">
+              <td className="relative py-2 px-3 font-bold text-faint-blue tabular-nums"><RowBar value={cfg.barValue(row) / top} /><Medal rank={row.rank} /></td>
               <td className="py-2 px-3 font-bold text-navy">
                 {row.href ? (
                   <Link href={row.href} className="hover:text-electric hover:underline">

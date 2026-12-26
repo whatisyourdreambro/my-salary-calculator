@@ -102,8 +102,8 @@ export default function CompanyRankingPage() {
         </article>
 
         {/* 순위표 — 모듈 id ranking-list: InternalLinkTracker 위임 클릭 계측(속성만) */}
-        <div data-msy-module="ranking-list" className="overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm">
-          <BigCompanyTable rows={bigCompanyRows.slice(0, BIG_OPEN_ROWS)} caption={`대기업 평균연봉 순위 1위부터 ${BIG_OPEN_ROWS}위`} />
+        <div data-msy-module="ranking-list" className="ms-bars overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm">
+          <BigCompanyTable rows={bigCompanyRows.slice(0, BIG_OPEN_ROWS)} top={bigCompanyRows[0].avgSalaryManwon} caption={`대기업 평균연봉 순위 1위부터 ${BIG_OPEN_ROWS}위`} />
         </div>
 
         <div className="mt-10">

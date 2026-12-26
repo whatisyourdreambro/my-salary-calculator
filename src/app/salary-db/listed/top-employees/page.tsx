@@ -43,6 +43,7 @@ export default function TopEmployeesPage() {
           </>
         ),
         valueHeader: "직원 수",
+        barValue: (row) => row.employeeCount,
         renderValue: (row) => `${row.employeeCount.toLocaleString("ko-KR")}명`,
         // R2 B4 (2026-08-31) — 데이터 변수 기반 인용문 (하드코딩 금지)
         citation: {

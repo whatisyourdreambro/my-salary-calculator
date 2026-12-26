@@ -80,10 +80,10 @@ const jsonLd = (html: string) =>
   [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]) as Record<string, unknown>);
 const visible = (html: string) => html.replace(/<script\b[\s\S]*?<\/script>/g, "");
 const adsOf = (html: string) => [...html.matchAll(/data-ad="([^"]+)"/g)].map((m) => m[1]);
-/** 표의 몸통 줄마다 칸의 글 */
+/** 표의 몸통 줄마다 칸의 글. hidden 인 줄(거르기 전에는 보이지 않는 줄)은 뺀다 */
 const rowsOf = (table: string) =>
-  [...table.slice(table.indexOf("<tbody>")).matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((row) =>
-    [...row[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) => plain(cell[1]).trim()),
+  [...table.slice(table.search(/<tbody\b/)).matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/g)].filter((row) => !/ hidden=""/.test(row[1])).map((row) =>
+    [...row[2].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) => plain(cell[1]).trim()),
   );
 const tablesOf = (html: string) => [...html.matchAll(/<table\b[\s\S]*?<\/table>/g)].map((m) => m[0]);
 
@@ -412,6 +412,23 @@ describe("대기업 연봉 순위 (/salary-db/ranking)", () => {
     expect(rowsOf(tablesOf(below)[0])).toEqual(bigCompanyRows.slice(BIG_OPEN_ROWS).map(cellsOf));
     expect(html).not.toMatch(/overflow-x-auto|min-w-\[\d/);
     expect(tables[0].match(/hidden/g)!.length).toBe(2 * (BIG_OPEN_ROWS + 1)); // 평균 근속·세후 월급은 640px 부터
+  });
+
+  it("거르는 표에는 1~100위가 모두 있고 앞의 서른 줄은 숨겨 둔다 — 줄마다 업종과 이름이 적혀 있다 (2026-12-27)", () => {
+    const [table] = tablesOf(below);
+    const rows = [...table.matchAll(/<tr data-ms-scene="" data-group="([^"]+)" data-name="([^"]+)"( data-top="" hidden="")?/g)];
+    expect(rows.map((m) => [m[1], m[2].replace(/&amp;/g, "&"), Boolean(m[3])])).toEqual(bigCompanyRows.map((row) => [row.industry, row.name, row.rank <= BIG_OPEN_ROWS]));
+    expect(table).toContain('<tbody id="big-rest-rows">');
+    // 서버 HTML 에는 칩이 없고 그 자리만 잡아 둔다 — 스크립트가 없으면 31~100위 표가 그대로 보인다
+    expect(below).toContain('<div class="min-h-[104px]"></div>');
+    expect(html).not.toContain("data-group");
+  });
+
+  it("줄 뒤의 막대는 1위가 가득이고 두 표가 같은 잣대를 쓴다. 메달은 1~3위뿐이고 순위 글자는 그대로다", () => {
+    const shares = [html, below].flatMap((part) => [...tablesOf(part)[0].matchAll(/class="ms-row-bar" style="--v:([\d.]+)"/g)].map((m) => Number(m[1])));
+    const top = bigCompanyRows[0].avgSalaryManwon;
+    expect(shares).toEqual([...bigCompanyRows.slice(0, BIG_OPEN_ROWS), ...bigCompanyRows].map((row) => +(row.avgSalaryManwon / top).toFixed(3)));
+    expect(tablesOf(html)[0].match(/ms-medal ms-medal-\d/g)).toEqual(["ms-medal ms-medal-1", "ms-medal ms-medal-2", "ms-medal ms-medal-3"]);
   });
 
   it("신입 — 확인된 초봉은 그대로, 회사 쪽이 있으면 그 쪽의 추정, 없으면 어림식. 확인되지 않은 값에는 '약'이 붙는다", () => {
