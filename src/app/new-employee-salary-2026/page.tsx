@@ -202,7 +202,10 @@ export default function NewEmployeeSalary2026Page() {
 
  <GuideMidAd />
 
+ {/* 회사가 밝힌 초봉 전체 — 종전 TOP 50 표가 있던 구역 그대로 */}
+ <section aria-labelledby="entry-all" className="mb-12">
  <EntryFullTables />
+ </section>
 
  <InArticleAd />
 
@@ -240,9 +243,15 @@ export default function NewEmployeeSalary2026Page() {
  <p className="mb-4 text-sm leading-6 text-muted-blue">
  아래 세 표는 회사가 밝힌 금액이 아니라 2026년 기본급에 평균 성과급을 더한 추정입니다.
  </p>
- <CategoryList id="conglomerate" label="대기업 신입 초봉 TOP 10 (추정)" rows={estimated(conglomerateTop)} />
- <CategoryList id="unicorn" label="IT 유니콘 신입 초봉 TOP 10 (추정)" rows={estimated(unicornTop)} />
- <CategoryList id="foreign" label={`외국계 신입 초봉 TOP ${foreignTop.length} (추정)`} rows={estimated(foreignTop)} />
+ {[
+ { label: "대기업 신입 초봉 TOP 10 (추정)", list: conglomerateTop, anchor: "conglomerate" },
+ { label: "IT 유니콘 신입 초봉 TOP 10 (추정)", list: unicornTop, anchor: "unicorn" },
+ { label: `외국계 신입 초봉 TOP ${foreignTop.length} (추정)`, list: foreignTop, anchor: "foreign" },
+ ].map((cat) =>
+ cat.list.length > 0 ? (
+ <CategoryList key={cat.anchor} id={cat.anchor} label={cat.label} rows={estimated(cat.list)} />
+ ) : null
+ )}
 
  <CoupangBanner
  responsive={{ mobile: "mobile-banner", desktop: "leaderboard" }}

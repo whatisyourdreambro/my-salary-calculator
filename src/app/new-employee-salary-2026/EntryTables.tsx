@@ -172,7 +172,7 @@ const NOTE = "mb-1 mt-1 text-xs leading-5 text-muted-blue";
 export function EntryFullTables() {
   const samyang = basisGroups.find((group) => group.rows.length > 1)!.rows;
   return (
-    <section aria-labelledby="entry-all" className="mb-12">
+    <>
       <h2 id="entry-all" className="mb-2 text-xl font-black text-navy">회사가 밝힌 신입 초봉 전체</h2>
       <p className="text-sm leading-6 text-muted-blue">
         {`회사가 보고서나 모집요강에 적은 ${statedCompanyCount}곳과, 보도로 알려진 ${pressOnlyCompanies.join("·")}입니다.`}
@@ -200,6 +200,6 @@ export function EntryFullTables() {
           </p>
         </div>
       </div>
-    </section>
+    </>
   );
 }
