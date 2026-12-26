@@ -5,6 +5,8 @@
 // lastmod(max(lastUpdated, 회사 FAQ 검수일))와 어긋나 있었다. 10/5 네이버 재제출 전 고정.
 // 실제 GET 핸들러 출력(XML 문자열)을 정규식으로 분해해 검증한다 — XML 파서 의존성 추가 금지.
 
+import { DART_LITE_PAGE_MODIFIED, listedCohort } from "@/lib/salary-data/dartLite";
+import { listedDescription, listedTitle, listedView } from "@/lib/salary-data/listedCompanyText";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/rss-companies.xml/route";
@@ -147,9 +149,27 @@ describe("companyMetadataInput — 회사 페이지 <title> 불변 이동", () =
   });
 });
 
+const isListed = (item: { guid: string }) => item.guid.includes("/salary-db/listed/");
+
+describe("rss-companies.xml — 상장사 쪽도 함께(2026-12-26)", () => {
+  it("219곳이 넘게 실리고, 제목·설명·날짜가 그 쪽과 같다", async () => {
+    const items = parseItems(await loadFeed()).filter(isListed);
+    expect(items).toHaveLength(listedCohort.length);
+    expect(items.length).toBeGreaterThanOrEqual(219);
+    const byCode = new Map(listedCohort.map((c) => [c.stockCode, listedView(c)]));
+    for (const item of items) {
+      const view = byCode.get(item.guid.split("/listed/")[1])!;
+      expect(item.link).toBe(item.guid);
+      expect(item.title).toBe(`${listedTitle(view)} | 머니샐러리`);
+      expect(item.description).toBe(listedDescription(view));
+      expect(item.pubDate).toBe(new Date(DART_LITE_PAGE_MODIFIED).toUTCString());
+    }
+  });
+});
+
 describe("rss-companies.xml — 정본 회사 전체 · sitemap 과 같은 수정일", () => {
   it("정본 회사 전체(약 430곳)가 실리고 네이버 상위 회사가 빠지지 않는다", async () => {
-    const items = parseItems(await loadFeed());
+    const items = parseItems(await loadFeed()).filter((item) => !isListed(item));
     expect(items.length).toBe(companies.length);
     expect(items.length).toBeGreaterThanOrEqual(400);
     const ids = new Set(items.map((i) => idOf(i.guid)));
@@ -159,7 +179,7 @@ describe("rss-companies.xml — 정본 회사 전체 · sitemap 과 같은 수�
   });
 
   it("guid 중복 없음 · link = guid = /salary-db/{정본 id}", async () => {
-    const items = parseItems(await loadFeed());
+    const items = parseItems(await loadFeed()).filter((item) => !isListed(item));
     expect(new Set(items.map((i) => i.guid)).size).toBe(items.length);
     for (const item of items) {
       expect(item.link).toBe(item.guid);
@@ -169,7 +189,8 @@ describe("rss-companies.xml — 정본 회사 전체 · sitemap 과 같은 수�
 
   it("pubDate = companyPageModified(sitemap lastmod 와 같은 함수) · 정렬 = 수정일 내림차순 + id 오름차순", async () => {
     const xml = await loadFeed();
-    const items = parseItems(xml);
+    const all = parseItems(xml);
+    const items = all.filter((item) => !isListed(item));
     items.forEach((item, idx) => {
       const c = byId.get(idOf(item.guid))!;
       expect(item.pubDate).toBe(companyPageModified(c).toUTCString());
@@ -182,11 +203,12 @@ describe("rss-companies.xml — 정본 회사 전체 · sitemap 과 같은 수�
     // 채널 pubDate = 첫 item
     const channelHead = xml.slice(0, xml.indexOf("<item>"));
     const channelPub = channelHead.match(/<pubDate>([^<]*)<\/pubDate>/)?.[1];
-    expect(channelPub).toBe(items[0].pubDate);
+    expect(channelPub).toBe(all[0].pubDate);
+    all.slice(1).forEach((item, idx) => expect(Date.parse(all[idx].pubDate)).toBeGreaterThanOrEqual(Date.parse(item.pubDate)));
   });
 
   it("item title·description = 회사 페이지 <title>·meta description 문자열 그대로", async () => {
-    const items = parseItems(await loadFeed());
+    const items = parseItems(await loadFeed()).filter((item) => !isListed(item));
     for (const item of items) {
       const c = byId.get(idOf(item.guid))!;
       const page = companyPageTitleAndDescription(c);

@@ -233,11 +233,11 @@ describe("푸터 시즌 섹션", () => {
     // 상단 블록의 푸터 order(0 추석·5 재산세·6 연말정산 허브·3 삼성)도 불변
     // SE-07(3) (2라운드 WP-10): JAN 의 설 상여금 계산기 푸터 전용 항목은 SEASON_REST 최댓값(28) 다음 29
     // 2026-11-15 SEASONA(lib ideas[4]): OCT·DEC 미리보기 30, DEC·JAN 성과급 내 집 마련 31 — 기존 order 는 재번호 없음
-    const JAN_FOOTER: Record<string, number> = { "/calc/holiday-bonus": 29, "/calc/sk-hynix-bonus": 4, "/health-insurance-2026": 10, "/auto-tax-2026": 32 };
+    const JAN_FOOTER: Record<string, number> = { "/calc/holiday-bonus": 29, "/calc/sk-hynix-bonus": 4, "/health-insurance-2026": 10, "/auto-tax-2026": 32, "/insights/bonus-payout-history-2026": 33 };
     const SEASONA_FOOTER: Record<string, number> = { "/year-end-tax-preview": 30, "/calc/bonus-home-plan": 31 };
     for (const key of KEYS) {
       for (const l of SEASON_TOP_BY_KEY[key].filter((x) => x.footer)) {
-        // 2026-12-26: JAN 의 SK하이닉스(4)·건강보험(10)은 SEASON_REST 의 order 그대로, 자동차세 연납은 최댓값 다음 32
+        // 2026-12-26: JAN 의 SK하이닉스(4)·건강보험(10)은 SEASON_REST 의 order 그대로, 자동차세 연납은 최댓값 다음 32, 회사별 성과급 표 33
         const allowed = key === "JAN" && l.href in JAN_FOOTER ? [JAN_FOOTER[l.href]]
           : l.href in SEASONA_FOOTER ? [SEASONA_FOOTER[l.href]] : [0, 3, 5, 6];
         expect(allowed, `${key} ${l.href}`).toContain(l.footer!.order);
@@ -245,12 +245,13 @@ describe("푸터 시즌 섹션", () => {
     }
   });
 
-  it("JAN 세트 — 푸터 31개(설 상여금 계산기·성과급 내 집 마련·자동차세 연납)·헤더 12개 그대로, 1월이 철인 두 곳이 헤더에 있다", () => {
+  it("JAN 세트 — 푸터 32개(설 상여금 계산기·성과급 내 집 마련·자동차세 연납·회사별 성과급 표)·헤더 12개 그대로, 1월이 철인 두 곳이 헤더에 있다", () => {
     const links = buildSeasonLinks("JAN");
     const footer = footerOf(links);
-    expect(footer).toHaveLength(31);
+    expect(footer).toHaveLength(32);
     expect(footer).toContain("/calc/bonus-home-plan");
     expect(footer).toContain("/calc/holiday-bonus");
+    expect(footer).toContain("/insights/bonus-payout-history-2026");
     expect(headerOf(links)).toHaveLength(12);
     expect(headerOf(links)).not.toContain("/calc/holiday-bonus");
     const orders = links.filter((l) => l.footer).map((l) => l.footer!.order);

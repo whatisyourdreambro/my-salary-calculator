@@ -1,13 +1,12 @@
 // src/app/calc/january-bonus/page.tsx
 //
 // 13월의 월급 (연말정산 환급) 시뮬레이터
-// 키워드: "13월의 월급", "연말정산 환급", "연말정산 미리보기"
+// 키워드: "연말정산 환급금 언제", "환급금 조회", "차감징수세액"(검색 제목·본문, 2026-12-26), "13월의 월급"(H1)
 // 시즌: 매년 1~3월 검색량 폭증
 
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { buildToolMetadata } from "@/lib/seo";
-import { yearEndToolTitle } from "@/lib/yearEndSeason";
 import {
   softwareApplicationLd,
   autoBreadcrumbLd,
@@ -16,54 +15,59 @@ import {
 import JsonLd from "@/components/JsonLd";
 import FavoritesButton from "@/components/FavoritesButton";
 import RelatedCalculators from "@/components/RelatedCalculators";
+import CalcTextTable from "@/components/CalcTextTable";
 import { GuideMidAd, InArticleAd } from "@/components/AdPlacement";
 import { Info, Gift } from "lucide-react";
 import JanuaryBonusClient from "./Client";
 import { staticRouteLastModified } from "@/app/sitemap";
 
-// 일정(간소화 1/15, 환급금 지급 법정 기한 4/9): 국세청 2026-12-16 https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780
-// 2026년 조기 지급 3/18: https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1349564 (국세청 → 회사 지급일이다. 직원이 받는 날이 아니다)
-// 월세 한도 1,400만원(2027-01-01 이후 지급분): 조세특례제한법 제95조의2, 법률 제22152호 부칙 제55조
+// 일정(지급명세서 3/10, 환급금 지급 법정 기한 4/9): 국세청 2026-12-16 https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780
+// 2026년 조기 지급 3/18, 조회 메뉴, 안 주면 임금체불 진정: https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1349564 (국세청 → 회사 지급일이다. 직원이 받는 날이 아니다)
+// 원천징수영수증 교부·분납: 소득세법 제143조·제137조 제4항 / 퇴사자 환급금 14일: 근로기준법 제36조, 대법원 2009도2357
+// 갱신: 국세청이 2027년 조기 지급일을 안내하면(2026년에는 3월 6일) 마지막 답과 광고 아래 글(calc-articles/january-bonus.tsx)의 2026년 날짜를 바꾼다.
+//   2027년 3월 11일 뒤에는 제목의 2027 을 다시 정한다.
 const FAQ_ITEMS = [
   {
-    question: "연말정산 환급금이 왜 '13월의 월급'인가요?",
+    question: "회사가 환급금을 안 주면 어떻게 하나요?",
     answer:
-      "한국에서는 연말정산 환급금이 보통 2~3월 월급에 합산되어 지급되기 때문에 '13월의 월급'이라는 별명이 붙었습니다. 한 해 동안 회사가 매월 미리 떼어간 세금(원천징수)이 실제 확정 세액보다 많았다면 그 차액이 환급되어 그달 월급이 평소보다 많아 보이게 됩니다.",
+      "먼저 급여 담당자에게 지급 예정일을 물어보세요. 국세청에서 환급을 받은 뒤 주는 회사는 3~4월이 되기도 합니다. 그래도 주지 않으면 고용노동부 노동포털(labor.moel.go.kr)에 임금체불 진정을 낼 수 있습니다. 퇴사한 사람은 퇴사한 날부터 15일 이후에 낼 수 있습니다(국세청 2026-03-06 안내). 퇴사자의 환급금은 14일 안에 줘야 하는 돈이기 때문입니다(대법원 2009도2357). 회사가 국세청에서 이미 환급금을 받았다면 세무서에서 다시 받을 수는 없습니다.",
   },
   {
     question: "환급액이 0원이거나 추징되는 이유는?",
     answer:
-      "회사가 1년 동안 정확히 맞는 세금만 원천징수했거나(0원), 부족하게 떼었다면(추징) 환급이 없을 수 있습니다. 특히 연봉이 중간에 급격히 오른 경우, 두 곳 이상에서 근로소득을 받은 경우, 소득이 생긴 부양가족이 공제 대상에서 빠진 경우에 추징될 가능성이 높습니다.",
+      "환급액은 매달 뗀 세금(기납부세액)에서 결정세액을 뺀 금액입니다. 결정세액이 0원이면 뗀 세금을 모두 돌려받고, 공제 서류를 더 내도 그보다 늘지 않습니다. 매달 뗀 세금이 적었거나, 두 회사의 소득을 합쳤거나, 부양가족이 공제에서 빠졌으면 세금을 더 냅니다.",
   },
   {
-    question: "환급액을 늘리는 방법이 있나요?",
+    question: "환급금은 어디서 조회하나요?",
     answer:
-      "2026년 귀속 연말정산은 2026년 12월 31일까지 낸 금액이 기준입니다. 공제되는 주요 항목은 (1) IRP·연금저축 납입(연 900만원 한도, 13.2~16.5% 세액공제), (2) 의료비(총급여 3% 초과분 15% 세액공제), (3) 고향사랑·정치자금 기부(10만원까지 전액 세액공제), (4) 신용카드·체크카드 사용액(총급여 25% 초과분 소득공제), (5) 주택청약 납입(총급여 7천만원 이하 무주택 세대주와 배우자, 연 300만원 한도의 40% 소득공제), (6) 월세(2026년에 낸 월세는 연 1,000만원 한도, 2027년 1월 1일 이후 낸 월세부터 1,400만원 한도)입니다. 간소화 서비스는 2027년 1월 15일(금)에 열리며, 조회되지 않는 의료비·월세·기부금은 영수증을 따로 받아 회사에 내야 공제됩니다.",
+      "회사는 2027년 2월 말까지 원천징수영수증을 줘야 합니다(소득세법 제143조). 홈택스에서는 회사가 지급명세서를 낸 다음 날부터 보입니다. 회사의 제출 기한이 3월 10일이라 그 전에는 비어 있을 수 있습니다. PC는 홈택스 → 나의 홈택스 → 나의 소득·연말정산 → 지급명세서 등 조회, 휴대폰은 모바일 홈택스 앱(예전 이름 손택스) → 나의 홈택스 → 지급명세서(원천징수영수증) 조회 순서입니다.",
   },
   {
-    question: "맞벌이 부부 연말정산 전략은?",
+    question: "추가 납부, 나눠 낼 수 있나요?",
     answer:
-      "총급여가 더 높은 배우자가 부양가족 인적공제를 받는 것이 대체로 유리합니다(세율이 높은 구간이라 줄어드는 세금이 큽니다). 의료비는 총급여의 3%를 넘는 금액부터 공제되므로(부양가족분은 대체로 연 700만원 한도) 한 사람이 모아서 내면 기준을 넘기기 쉽고, 총급여가 적은 배우자는 그 기준 금액도 낮습니다. 자녀 교육비·기부금은 그 자녀를 기본공제로 올린 사람이 공제받습니다. 두 가지 경우를 모두 계산해 부부 세금의 합이 적은 쪽을 고르세요.",
+      "더 낼 세금이 10만원을 넘으면 회사에 신청해 2월분부터 4월분 월급까지 나눠 낼 수 있습니다(소득세법 제137조 제4항). 10만원 이하면 2월분 월급에서 한 번에 뗍니다.",
   },
   {
     question: "환급금은 정확히 언제 받나요?",
     answer:
-      "회사가 2월 말까지 연말정산을 마치고, 보통 2월 또는 3월 급여에 환급금이 합산되어 지급됩니다. 일부 회사는 별도 계좌로 따로 입금하기도 합니다. 5월에 종합소득세를 신고하는 사람(N잡러·프리랜서 등)의 환급금은 보통 6월 말~7월 초에 들어옵니다. 국세청이 회사에 환급금을 지급하는 법정 기한은 2027년 4월 9일이고, 2026년에는 3월 18일에 앞당겨 지급했습니다.",
+      "정해진 날은 없고 회사마다 다릅니다. 2월분 월급을 줄 때 정산하므로 보통 2월 또는 3월 급여에 합쳐 들어옵니다. 국세청이 회사에 환급금을 지급하는 법정 기한은 2027년 4월 9일이고, 2026년에는 3월 10일까지 신청한 회사에 3월 18일에 앞당겨 준다고 안내했습니다(국세청 2026-03-06). 이 날짜는 회사가 받는 날이지 직원이 받는 날이 아닙니다. 5월에 종합소득세를 신고한 사람의 환급금은 보통 6월 말~7월 초에 들어옵니다.",
   },
 ];
 
 export const metadata: Metadata = buildToolMetadata({
   name: "13월의 월급 시뮬레이터",
-  // SEASON-06 (2026-09-26): 제목만 '… — 2026년 귀속·2027 연말정산' — 설명·OG(name)·주소 불변
-  title: yearEndToolTitle("13월의 월급 시뮬레이터"),
+  // 2026-12-26: 1~3월에 찾는 말('환급금 언제 들어오나')을 제목 앞에 — 공유 이미지(name)와 H1 은 그대로다.
+  title: "연말정산 환급금 언제 들어오나 2027 — 금액·조회",
   tagline: "연말정산 환급액 미리보기 — 카드·의료비·IRP까지",
   description:
-    "13월의 월급, 즉 연말정산 환급액을 미리 계산해보세요. 신용카드 사용액, IRP 납입, 의료비 공제 등 주요 공제 항목을 입력하면 환급/추징 예상액을 즉시 확인할 수 있습니다.",
+    "2026년 귀속 연말정산 환급금은 보통 2027년 2월이나 3월 월급에 함께 들어옵니다. 차감징수세액이 -30만원이면 지방소득세까지 33만원을 받습니다. 월급날별 시기, 조회 순서, 회사가 안 줄 때 할 일까지.",
   path: "/calc/january-bonus",
   keywords: [
+    "연말정산 환급금",
+    "차감징수세액",
+    "환급 조회",
     "13월의 월급",
     "연말정산 환급",
-    "연말정산 미리보기",
     "환급금 계산기",
     "연말정산 시뮬레이터",
     "1월 월급",
@@ -99,7 +103,7 @@ export default function JanuaryBonusPage() {
               13월의 월급 시뮬레이터
             </h1>
             <p className="text-lg font-medium text-muted-blue dark:text-canvas-300">
-              내 환급액 <strong className="text-electric">미리 확인</strong>하고 절세 전략 세우기
+              보통 2~3월 월급에 함께 들어옵니다
             </p>
             <div className="mt-4 flex justify-center"><FavoritesButton /></div>
           </header>
@@ -109,49 +113,34 @@ export default function JanuaryBonusPage() {
           {/* 콘텐츠 */}
           <article className="prose prose-sm sm:prose-base dark:prose-invert max-w-none mb-10 mt-10">
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">
-              연말정산 환급, 어떻게 계산되나?
+              환급금은 언제, 얼마나 들어오나
             </h2>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              회사는 매월 월급 지급 시 <strong>간이세액표</strong> 기준으로 세금을 미리 떼어
-              국세청에 납부합니다. 하지만 실제 확정 세액은 1년치 소득과 공제 항목을 모두
-              합산한 후 다음해 1~2월 연말정산에서 재계산됩니다. 두 금액이 차이가 나면
-              <strong className="text-emerald-600"> 환급</strong> 또는
-              <strong className="text-rose-600"> 추징</strong>이 발생합니다.
+              2026년 귀속 연말정산 환급금은 보통 <strong>2027년 2월이나 3월 월급</strong>에 함께 들어옵니다. 원천징수영수증의{" "}
+              <strong>차감징수세액</strong>이 마이너스면 그 금액에 지방소득세 10%를 더한 만큼 받습니다.
             </p>
-
-            <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">
-              환급 극대화 5단계 전략
-            </h2>
-            <ol className="space-y-3 text-muted-blue dark:text-canvas-300">
-              <li>
-                <strong className="text-navy dark:text-canvas-50">신용카드 25% 초과분 공제</strong>
-                <br />
-                총급여의 25%를 초과한 카드·체크카드·현금영수증 사용액의 일정 비율(15~30%)을
-                소득공제. 한도 250~300만원.
-              </li>
-              <li>
-                <strong className="text-navy dark:text-canvas-50">IRP/연금저축 납입</strong>
-                <br />
-                연 900만원 한도, 13.2~16.5% 세액공제. 2026년 귀속은 12월
-                31일까지 낸 금액만 해당.
-              </li>
-              <li>
-                <strong className="text-navy dark:text-canvas-50">의료비 공제</strong>
-                <br />
-                총급여의 3%를 초과한 의료비의 15% 세액공제. 부양가족 의료비 합산 가능.
-              </li>
-              <li>
-                <strong className="text-navy dark:text-canvas-50">기부금 공제</strong>
-                <br />
-                정치·고향사랑 기부는 10만원까지 전액, 종교·비영리단체 기부는 15~30% 세액공제.
-              </li>
-              <li>
-                <strong className="text-navy dark:text-canvas-50">월세 세액공제</strong>
-                <br />
-                총급여 8,000만원 이하 무주택자, 연 1,000만원 한도, 15~17% 세액공제
-                (총급여 5,500만원 이하는 17%).
-              </li>
-            </ol>
+            <CalcTextTable
+              head={["월급날", "2월에 주는 회사", "3월에 주는 회사"]}
+              rows={[
+                ["10일", "2월 10일(수)", "3월 10일(수)"],
+                ["20일", "2월 20일(토)", "3월 20일(토)"],
+                ["25일", "2월 25일(목)", "3월 25일(목)"],
+              ]}
+            />
+            <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
+              날짜는 회사마다 다릅니다. 2월분을 3월에 주는 회사도 있고, 국세청 환급을 받은 뒤 주는 회사도 있습니다.
+            </p>
+            <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
+              <strong>차감징수세액</strong>은 원천징수영수증 첫 쪽 아래 &apos;세액명세&apos;의 마지막 줄입니다. 마이너스나 △면
+              돌려받는 돈이고, 소득세와 지방소득세를 더해야 실제 금액입니다.
+            </p>
+            <CalcTextTable
+              head={["소득세", "지방소득세", "실제 금액"]}
+              rows={[
+                ["-300,000원", "-30,000원", "330,000원 받음"],
+                ["200,000원", "20,000원", "220,000원 더 냄"],
+              ]}
+            />
 
             {/* 본문 중간 광고 */}
             <GuideMidAd />
@@ -161,16 +150,16 @@ export default function JanuaryBonusPage() {
             </h2>
             <ul className="space-y-2 text-muted-blue dark:text-canvas-300">
               <li>
-                <strong>1/15~2/15</strong> — 회사에 연말정산 자료 제출 (간소화서비스 + 누락분)
+                <strong>2월분 월급날</strong> — 회사가 정산해 돌려주거나 더 뗍니다
               </li>
               <li>
-                <strong>2월 말</strong> — 회사 연말정산 완료, 환급/추징 결정
+                <strong>3월 10일(수)</strong> — 회사가 결과를 내고 환급을 신청하는 기한
               </li>
               <li>
-                <strong>2~3월 급여</strong> — 환급금 합산 또는 추징금 차감
+                <strong>4월 9일(금)</strong> — 국세청이 회사에 환급금을 주는 법정 기한
               </li>
               <li>
-                <strong>5월</strong> — 종합소득세 신고 (N잡러·프리랜서 추가 정산)
+                <strong>5월</strong> — 빠뜨린 공제를 종합소득세로 신고
               </li>
             </ul>
           </article>

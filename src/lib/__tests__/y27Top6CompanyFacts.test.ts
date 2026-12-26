@@ -114,7 +114,7 @@ describe("HD현대중공업 성과급 계산기", () => {
   const client = readFileSync("src/app/calc/hd-hyundai-bonus/Client.tsx", "utf8");
 
   it("보도된 지급률 추이와 지급 조건을 적고, 근거 없던 400%·1,400%·통상임금은 없다", () => {
-    for (const s of ["2023년 251%, 2024년 377%(해사신문), 2025년 638%", "영업이익이 일정 수준에 이르면", "700% 안팎", "별도 법인"]) expect(page).toContain(s);
+    for (const s of ["2023년 251%, 2024년 377%(해사신문), 2025년 638%", "영업이익이 일정 수준에 이르면", "별도 법인"]) expect(page).toContain(s);
     expect(page + client).not.toMatch(/평년|1,400%|통상임금\)|아주경제|쏘아 올린|사업부별 영업이익 차등/);
     for (const s of ["638%", "377%", "2023년분은 251%"]) expect(hdArticle).toContain(s);
     expect(hdArticle).not.toMatch(/이 계산기의 600%|700% 안팎/);

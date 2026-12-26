@@ -32,7 +32,8 @@ const expectedContentDate = (guide: { slug: string; publishedDate: string; modif
 // 2026-11-15 (ads-01): R1 재착지에서 내용이 바뀐 '수정 칩 있는' 가이드 10편은 본문 정정일 표에서 빠져 위 표의 대상이 아니다.
 // 칩 숫자를 2026.10.03 → 2026.11.03 으로 바꾸면 화면 폭 440~445px 에서 제목 아래 광고가 24px 내려가서(가드 스윕 실측),
 // 화면·OG·Article 날짜는 운영 값 그대로 두고 사이트맵 lastmod·rss.xml pubDate 만 올린다(guideSitemapDates.ts 사이트맵 전용 행).
-// 아래 두 번째 describe 가 실제 페이지 출력으로 그 10편의 날짜 글자가 운영과 같은지 본다(표 쪽 고정은 relandR1Ledger.test.ts).
+// 아래 두 번째 describe 가 실제 페이지 출력으로 그 글들의 날짜 글자가 운영과 같은지 본다(표 쪽 고정은 relandR1Ledger.test.ts).
+// 2026-12-26: year-end-tax-2026 은 본문을 새로 쓰고(모든 폭에서 광고가 위로) 화면 날짜도 그날로 올려 9편이 남았다.
 const R1_SITEMAP_ONLY_SLUGS = [
   "career-break-financial-plan",
   "comprehensive-income-tax-2026",
@@ -43,9 +44,8 @@ const R1_SITEMAP_ONLY_SLUGS = [
   "performance-pay-complete-2026",
   "retirement-planning-30s",
   "us-treasury-bond",
-  "year-end-tax-2026",
 ];
-// 운영(326b54383, 내용 d2fcc8720)이 이 10편에 보여 주는 날짜와, R1 이 그 내용을 실제로 고친 날(사이트맵·RSS 전용)
+// 운영(326b54383, 내용 d2fcc8720)이 이 9편에 보여 주는 날짜와, R1 이 그 내용을 실제로 고친 날(사이트맵·RSS 전용)
 const R1_PRODUCTION_SCREEN_DATE = "2026-10-03";
 const R1_LEDGER_DAY = "2026-11-03";
 // R1 뒤 묶음이 다시 고쳐 사이트맵·RSS 날짜만 그 묶음의 실제 수정일로 늦춘 글(화면 날짜는 위 운영 값 그대로) — relandR1Ledger.test.ts 와 같은 표.
@@ -101,7 +101,7 @@ describe("검증된 가이드 보강일의 상세 화면·검색 메타 정합�
   });
 });
 
-describe("R1 사이트맵 전용 10편 — 상세 화면·OG·Article 날짜는 운영 값 2026-10-03 그대로 (ads-01)", () => {
+describe("R1 사이트맵 전용 9편 — 상세 화면·OG·Article 날짜는 운영 값 2026-10-03 그대로 (ads-01)", () => {
   it.each(R1_SITEMAP_ONLY_SLUGS)("%s: 수정 칩·하단 상자·OG·Article 은 2026-10-03 이고 2026-11-03 은 사이트맵 날짜에만 있다", async (slug) => {
     const guide = koGuides.find((item) => item.slug === slug)!;
     expect(GUIDE_CONTENT_REVISED[slug]).toBeUndefined();

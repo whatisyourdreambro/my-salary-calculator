@@ -100,7 +100,6 @@ const ALLOWED: ReadonlyArray<{ where: string; text: string; why: string }> = [
   { where: "src/app/calc/kepco-bonus/page.tsx", text: "정확한 일정은 사내 공지 기준으로 확인하세요", why: "독자 안내(본문)" },
   { where: "src/app/calc/hyundai-mobis-bonus/page.tsx", text: "인출 가능 시점을 사내 공지로 확인하세요", why: "독자 안내(접힌 FAQ)" },
   { where: "src/app/calc/gs-caltex-bonus/page.tsx", text: "'기본연봉의 %' 형태로 사내 공지됩니다", why: "회사가 알리는 방식 설명(출처 아님, 접힌 FAQ)" },
-  { where: "guide:lg-hyundai-posco-bonus-2026", text: "회사 발표나 사내 공지로 본인 사업본부 지급률을 확인해야 합니다", why: "독자 안내(LG전자 FAQ)" },
 ];
 const textOfSurface = (where: string) => {
   if (where.startsWith("guide:")) {
@@ -282,7 +281,7 @@ describe("B28 광고 위 문구 — 2026-11-01 재확인한 공개 보도·정�
 
   it("가이드: OPI 표 머리는 언론 보도를 앞에 두고, 반도체 심층 가이드 면책문에 직원 후기 플랫폼이 없다", () => {
     const opi = guideText(koGuides.find((g) => g.slug === "samsung-opi-forecast-2027")!);
-    expect(opi).toContain("언론 보도(2026-01-16·28)로 확인된 2025년분 OPI(2026-01-30 지급) 사업부별 지급률입니다.");
+    expect(opi).toMatch(/출처: CEO스코어데일리 .*연합뉴스 .*보도/);
     expect(opi).not.toContain("노조 공개 공지");
     expect(opi).not.toContain("전국삼성전자노동조합 공지(2026-01-16)와 보도로");
     for (const s of ["samsung-wage-negotiation-2026", "sk-hynix-wage-2026", "chip-rsu-stock-tax-2026"]) {

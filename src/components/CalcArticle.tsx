@@ -1,6 +1,6 @@
 "use client";
 
-// 계산기별 글(2026-12-26) — 마지막 광고 아래에서 그 계산기의 물음에 끝까지 답한다: 지급일 표, 세후 표, 받는 조건, 출처.
+// 계산기별 글(2026-12-26) — 마지막 광고 아래에서 그 계산기의 물음에 끝까지 답한다: 지급일 표, 세후 표, 받는 조건, 출처. 연말정산 계산기는 보기와 예외.
 // ★ 배치: calc/layout.tsx 의 CalcNewsNote 바로 뒤(모든 광고 아래). page.tsx 에 두면 아래 광고를 밀어낸다.
 //   같은 경로에 CalcNewsNote 와 함께 두지 않는다 — 글이 그 상자를 대신한다(형제 수가 그대로라 자동광고 CSS 경로도 그대로다).
 // - 글마다 따로 청크라 다른 계산기 쪽에는 실리지 않는다. 서버 렌더에도 들어가 크롤러가 읽는다.
@@ -10,7 +10,13 @@ import type { ComponentType } from "react";
 
 export const CALC_ARTICLES: Readonly<Record<string, ComponentType>> = {
   "/calc/civil-servant-net-pay": dynamic(() => import("@/components/calc-articles/civil-servant-net-pay")),
+  "/calc/dependent-check": dynamic(() => import("@/components/calc-articles/dependent-check")),
   "/calc/hd-hyundai-bonus": dynamic(() => import("@/components/calc-articles/hd-hyundai-bonus")),
+  "/calc/holiday-bonus": dynamic(() => import("@/components/calc-articles/holiday-bonus")),
+  "/calc/january-bonus": dynamic(() => import("@/components/calc-articles/january-bonus")),
+  "/calc/samsung-bonus": dynamic(() => import("@/components/calc-articles/samsung-bonus")),
+  "/calc/sk-hynix-bonus": dynamic(() => import("@/components/calc-articles/sk-hynix-bonus")),
+  "/calc/smb-income-tax-break": dynamic(() => import("@/components/calc-articles/smb-income-tax-break")),
 };
 
 export default function CalcArticle() {

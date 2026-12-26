@@ -46,7 +46,7 @@ import {
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
 const PAGE_PATH = "/calc/sk-hynix-bonus";
-const PAGE_TITLE = "SK하이닉스 성과급 2026 — PS 예상액 계산기(현금·자사주)";
+const PAGE_TITLE = "SK하이닉스 성과급 2027 — PI·PS 지급일과 세후 계산";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 
 // 잠정합의 상태별 문구 (psData.AGREEMENT_2026.status 로 일괄 분기)
@@ -57,7 +57,7 @@ const STATUS = AGREEMENT_2026.status;
 const PAGE_DESC = withBonusAnnouncement(
   "sk-hynix-bonus",
   STATUS === "ratified"
-    ? "SK하이닉스 성과급(PS)은 영업이익 10%가 재원이고 2026년분부터 현금 50%·자사주 50%로 지급됩니다(9/16 가결). 영업이익·연봉을 넣으면 PS·PI 세후 예상액을 계산합니다. 직전 PS는 2026년 2월 5일 지급."
+    ? "SK하이닉스 하반기 PI와 2026년분 PS의 지급률은 2026년 12월 26일까지 보도되지 않았습니다. PI, 현금 50%, 자사주 30%·10%·10%가 들어오는 순서와 연봉별 세후 금액을 계산합니다."
     : STATUS === "rejected"
       ? "SK하이닉스 PS·PI 성과급 계산기. 잠정합의안(현금 40%+자사주 60%) 8/25 총투표 부결·재협상 중 — 신·구 체계 모두 영업이익·연봉만 입력하면 주식 지급분·세후 실수령까지 무료 시뮬레이션. 2026 상반기 PI 150% 확정."
       : "SK하이닉스 PS·PI 성과급 계산기. 2026 임단협 잠정합의(현금 40%+자사주 60%) 반영 — 영업이익·연봉만 입력하면 주식 지급분·하방 보전·세후 실수령까지 무료 시뮬레이션. 2026 상반기 PI 150% 확정."
@@ -92,12 +92,12 @@ const FAQ_ITEMS = [
   {
     question: "자사주 50%는 언제 팔 수 있나요?",
     answer:
-      "가결안 보도 기준으로 자사주 50%p 중 30%p는 당해(4월경) 지급 즉시 매도할 수 있고, 나머지 20%p는 1년 후 10%p·2년 후 10%p씩 주식으로 이연 지급되며 수령 즉시 처분할 수 있습니다. 즉 '팔 수 없는 기간'이 있는 게 아니라, 일부가 늦게 지급되는 구조입니다.",
+      "가결안 보도 기준으로 자사주 50%p 중 30%p는 당해 지급 즉시 매도할 수 있고, 나머지 20%p는 1년 후 10%p·2년 후 10%p씩 주식으로 이연 지급되며 수령 즉시 처분할 수 있습니다. 즉 '팔 수 없는 기간'이 있는 게 아니라, 일부가 늦게 지급되는 구조입니다.",
   },
   {
     question: "주식 수는 어떤 가격으로 계산하나요?",
     answer:
-      "①1월 경영성과 발표일 ②2월 PS 현금 지급일 ③4월 주식 지급일 — 세 시점의 SK하이닉스 종가 중 가장 낮은 가격을 기준가로 주식 수를 산정하는 것으로 보도됐습니다. 최저가 기준이므로 지급 시점 주가가 기준가보다 높으면 그 차익은 직원 몫이 됩니다.",
+      "①1월 경영성과 발표일 ②2월 PS 현금 지급일 ③주식 지급일 — 세 시점의 SK하이닉스 종가 중 가장 낮은 가격을 기준가로 주식 수를 산정하는 것으로 보도됐습니다. 최저가 기준이므로 지급 시점 주가가 기준가보다 높으면 그 차익은 직원 몫이 됩니다.",
   },
   {
     question: "주가가 떨어지면 성과급이 줄어드나요?",
@@ -120,14 +120,14 @@ const FAQ_ITEMS = [
       `2026년 11월 보도에 쓰인 증권가의 2026년 영업이익 전망 약 ${DEFAULT_PROFIT_TRILLION}조원이 실현되면 PS 재원은 그 10%인 약 28조원, 임직원 약 3만 5천 명 기준 1인 평균 세전 약 8억원입니다(헤럴드경제 2026-11-11). 8월 보도에서는 250조원, 약 7억원이었습니다. 전망치는 집계 시점에 따라 달라지므로 최신 전망이나 실적을 직접 입력해 보세요. 회사가 2026년 10월 28일 발표한 1~3분기 누적 영업이익은 ${Q1_Q3_2026_PROFIT_TRIL}조원(3분기 83조 3,338억원, SK하이닉스 뉴스룸)입니다. 계산기의 '${SCENARIO_CONSERVATIVE.label}' 시나리오(${SCENARIO_CONSERVATIVE.trillion}조원)는 4분기 영업이익을 0으로 둔 값이고, '${SCENARIO_RUNRATE.label}'(${SCENARIO_RUNRATE.trillion}조원)은 1~3분기 흐름이 4분기에도 이어진다고 가정한 값입니다. 같은 발표에서 회사는 자사주 20조원 매입을 결의했고, 그중 약 10조원은 임직원 보상용이라고 밝혔습니다. 계산기의 기본값은 현금 50% + 자사주 50%(이연분 포함) 지급 방식입니다. 실제 실적·개인 평가에 따라 크게 달라지는 추정치입니다.`,
   },
   {
-    question: "2026년 상반기 PI는 확정됐나요?",
+    question: "PS를 퇴직연금으로 받을 수 있나요?",
     answer:
-      "네. 2026년 상반기 PI는 최대치인 월 기본급의 150%로, 7월 30일 지급 예정으로 보도됐습니다(파이낸셜뉴스 2026-07-26 등). 상반기 영업이익 98.2조원으로 영업이익률이 150% 구간(30% 이상)을 크게 웃돈 결과입니다. 2025년 하반기 PI가 2026년 1월 30일 지급된 전례로 보면 2026년 하반기 PI도 2027년 1월 무렵 나올 것으로 예상되며, 산정 기준은 반기 영업이익률 30% 이상 150% / 15~30% 125% / 0~15% 100% / -10~0% 50% / -10% 미만 0%로 보도됐습니다.",
+      "2026년에는 가능했습니다. 확정기여형(DC) 퇴직연금에 근속 10년 이하는 PS의 10%, 20년 이하는 20%, 30년 이하는 30%, 30년을 넘으면 50%를 넣는 방식이었고, 신청은 1월 22일에 끝났습니다(SBS Biz 2026-01-26). 넣은 금액에는 그해 근로소득세가 붙지 않고 퇴직할 때 퇴직소득세를 냅니다. 2027년 조건은 2026년 12월 26일까지 보도되지 않았습니다.",
   },
   {
     question: "하반기 PI와 2026년분 PS는 언제 나오나요?",
     answer:
-      "2026년에는 PI가 1월 30일, PS가 2월 5일에 지급됐습니다(보도 기준). 2026년 하반기 PI와 2026년분 PS의 지급일·지급률은 2026년 12월 25일까지 발표되지 않았습니다. 직전 지급률은 2025년분 PS가 기본급의 2,964%(상한 1,000% 폐지 후 첫 적용), 2025년 하반기 PI가 150%였습니다. 2025년분 PS 가운데 뒤로 미뤘던 20%는 2026년 9월 22일에 앞당겨 지급됐습니다(아이뉴스24 2026-09-29). 2025년분은 PS+PI 합계 3,264%로, 연봉 1억원 직원 기준 약 1억 6천만원 수준입니다. 2025년 연간 영업이익 47조 2,063억원이 근거였습니다.",
+      "2026년 12월 26일까지 지급률도 지급일도 보도되지 않았습니다. 2026년에는 1월 26일에 지급 일정이 처음 보도됐고, 1월 28일 실적 발표를 거쳐 PI가 1월 30일, PS가 2월 5일에 들어왔습니다. PS 지급률 2,964%는 지급 하루 전인 2월 4일에 알려졌습니다. 2025년분에서 뒤로 미뤄 둔 20%는 2026년 9월 22일에 앞당겨 지급됐습니다(아이뉴스24 2026-09-29).",
   },
   {
     question: "SK하이닉스 PS는 어떻게 계산되나요?",
@@ -142,7 +142,7 @@ const FAQ_ITEMS = [
   {
     question: "기본급은 어떻게 정의되나요?",
     answer:
-      "PI 계산의 기준이 되는 '기본급'은 통상 연봉의 1/20로 산정됩니다. 연봉 1억원이면 기본급 500만원, PI 150% 한 번에 750만원입니다. 본 계산기는 입력한 연봉 ÷ 20으로 자동 산출합니다. 참고로 이번 합의에는 기본급(직무급+경력급) 6.3% 인상도 포함됐습니다.",
+      "연봉의 20분의 1입니다(매일경제 2026-02-04). 연봉 8,000만원이면 기본급은 400만원이고, PI 150%는 600만원, PS 2,964%는 1억 1,856만원입니다. 지급률을 20으로 나누면 연봉의 몇 %인지 바로 나옵니다. 2,964%는 연봉의 148.2%입니다.",
   },
   {
     question: "성과급 세금은 어떻게 떼나요?",
@@ -251,7 +251,7 @@ export default function SkHynixBonusPage() {
               {STATUS_BADGE}
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              SK하이닉스 성과급 계산기 2026
+              SK하이닉스 성과급 계산기 2027
             </h1>
             {/* 머리글·안내 상자: 값·굵은 글씨로 글 조각을 나누지 않는다 — 웹 글꼴이 도착할 때 조각이 줄 사이를 건너뛰면 화면 밀림(CLS)이 몇 배로 계산된다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
@@ -283,13 +283,7 @@ export default function SkHynixBonusPage() {
                   : "⏰ 2026 임단협 잠정합의 — 총투표 전"}
             </p>
             <p className="text-sm leading-relaxed text-navy">
-              2026년 초에는 PI가 1월 30일, PS가
-              2월 5일에 지급됐습니다. 2027년 지급일은 2026년
-              12월 25일까지 발표되지 않았습니다. 2026년분 PS는 당해 80%를
-              현금 50% + 자사주 30%(즉시 매도 가능)로, 나머지
-              20%는 1·2년 후 자사주 10%p씩 이연 지급합니다(9월 16일 가결, 복수
-              언론 보도). 임금은 6.3% 인상됐고, 현금 일부는
-              본인 요청 시 10% 단위로 주식 전환이 가능합니다.
+              2026년 초에는 PI가 1월 30일, PS가 2월 5일에 지급됐습니다. 2027년 지급일과 지급률은 2026년 12월 26일까지 보도되지 않았습니다. 2027년에 받는 PS는 현금 50%와 자사주 30%이고, 나머지 20%는 2028년과 2029년에 자사주로 10%씩 들어옵니다(9월 16일 가결).
             </p>
             <p className="text-xs text-faint mt-2 leading-relaxed">
               한편 2026 상반기 PI는 최대치 150%로 확정되어 7월
@@ -412,54 +406,42 @@ export default function SkHynixBonusPage() {
               className="text-xl sm:text-2xl font-black mb-3 flex items-center gap-2"
             >
               <Info className="w-5 h-5 text-primary" />
-              2026 임단협 타결 정리 — 현금 50% + 자사주 50%
+              SK하이닉스 성과급이 들어오는 순서
             </h2>
             <p className="text-sm leading-relaxed text-navy">
-              2026년 9월 9일 노사가 마련한 수정 잠정합의안의 핵심은 PS 지급
-              방식의 개편입니다. <strong>재원(영업이익의 10%)과 상한 폐지는
-              그대로 유지</strong>하되, 지급 형태가 바뀝니다(첫 잠정합의안
-              현금 40%+자사주 60%는 8월 25일 부결).{" "}
-              {STATUS_SENTENCE}
+              2027년에 받는 PS부터 절반은 자사주입니다(2026년 9월 16일 합의 가결). 재원은 연간 영업이익의 10%이고 상한은 없습니다.
             </p>
 
             {/* 지급 스케줄 타임라인 */}
             <div className="mt-5 overflow-x-auto">
-              <table className="ms-tight-table w-full text-sm border-collapse min-w-[560px]">
-                <caption className="text-left font-bold mb-2 text-base">
-                  신 체계 지급 스케줄 (2026년 성과급 기준)
-                </caption>
+              <table className="ms-tight-table w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b-2 border-canvas-deep text-left">
-                    <th className="py-2 pr-3 font-bold">시점</th>
-                    <th className="py-2 pr-3 font-bold">형태</th>
-                    <th className="py-2 pr-3 font-bold">비중</th>
-                    <th className="py-2 font-bold">비고</th>
+                    <th className="py-2 pr-3 font-bold">들어오는 돈</th>
+                    <th className="py-2 pr-3 font-bold">2026년에는</th>
+                    <th className="py-2 font-bold">2027년부터</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b border-canvas-deep/60">
-                    <td className="py-2 pr-3">2027년 2월경</td>
-                    <td className="py-2 pr-3 font-bold">현금</td>
-                    <td className="py-2 pr-3 tabular-nums font-black text-primary">50%</td>
-                    <td className="py-2 text-faint">당해 일시 지급 (일부 10% 단위 주식 전환 가능)</td>
+                    <td className="py-2 pr-3 font-bold">하반기 PI</td>
+                    <td className="py-2 pr-3">1월 30일, 기본급의 150%</td>
+                    <td className="py-2">보도 전</td>
                   </tr>
                   <tr className="border-b border-canvas-deep/60">
-                    <td className="py-2 pr-3">2027년 4월경</td>
-                    <td className="py-2 pr-3 font-bold">자사주</td>
-                    <td className="py-2 pr-3 tabular-nums font-black text-primary">30%</td>
-                    <td className="py-2 text-faint">지급 즉시 매도 가능</td>
+                    <td className="py-2 pr-3 font-bold">PS 현금 50%</td>
+                    <td className="py-2 pr-3">2월 5일, 현금 80%</td>
+                    <td className="py-2">보도 전</td>
                   </tr>
                   <tr className="border-b border-canvas-deep/60">
-                    <td className="py-2 pr-3">2028년</td>
-                    <td className="py-2 pr-3 font-bold">자사주</td>
-                    <td className="py-2 pr-3 tabular-nums font-black text-primary">10%</td>
-                    <td className="py-2 text-faint">수령 즉시 처분 가능</td>
+                    <td className="py-2 pr-3 font-bold">PS 자사주 30%</td>
+                    <td className="py-2 pr-3">없음</td>
+                    <td className="py-2">2027년 중</td>
                   </tr>
-                  <tr>
-                    <td className="py-2 pr-3">2029년</td>
-                    <td className="py-2 pr-3 font-bold">자사주</td>
-                    <td className="py-2 pr-3 tabular-nums font-black text-primary">10%</td>
-                    <td className="py-2 text-faint">수령 즉시 처분 가능</td>
+                  <tr className="border-b border-canvas-deep/60">
+                    <td className="py-2 pr-3 font-bold">PS 자사주 10%씩 두 번</td>
+                    <td className="py-2 pr-3">9월 22일, 남은 현금 20%</td>
+                    <td className="py-2">2028년과 2029년</td>
                   </tr>
                 </tbody>
               </table>

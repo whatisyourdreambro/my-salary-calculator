@@ -69,7 +69,8 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
   {
     id: `상장사 lite /salary-db/listed/${listed.stockCode} 요약·산출 기준`,
     load: async () => strip(renderToStaticMarkup(await (await import("@/app/salary-db/listed/[stockCode]/page")).default({ params: Promise.resolve({ stockCode: listed.stockCode }) }))),
-    expected: (y) => [`${y}년 세법 기준(국민연금 `],
+    // 2026-12-26 첫 표가 연차별 연봉과 세후 월급으로 바뀌었다 — 제목의 해와 세후의 요율 연도가 함께 넘어간다
+    expected: (y) => [`${listed.nameKo} 연봉 ${y}`, `세후는 ${y}년 요율, 본인 1명, 비과세 월 20만원으로 셈했습니다.`],
   },
   {
     id: "/widget/bonus",

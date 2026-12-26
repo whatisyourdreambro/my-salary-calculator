@@ -13,13 +13,15 @@ import { koGuides } from "@/lib/guidesContent";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { GUIDE_CONTENT_REVISED_REVIEW_1225, GUIDE_REVIEW_1225_DAY } from "@/lib/guideContentRevisions.review1225";
+import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_SEASON_2027_DAY } from "@/lib/guideContentRevisions.season2027";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 
 const TODAY_KST = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 const bySlug = new Map(koGuides.map((g) => [g.slug, g]));
-/** 2026-12-25 에 크게 다시 써서 화면 날짜까지 그날로 올린 글 — 아래 사이트맵 전용 규칙의 대상이 아니다 */
-const screenRaised = (slug: string) => slug in GUIDE_CONTENT_REVISED_REVIEW_1225;
+/** 2026-12-25 와 그 뒤(2027년 철 글)에 크게 다시 써서 화면 날짜까지 그날로 올린 글 — 아래 사이트맵 전용 규칙의 대상이 아니다 */
+const SCREEN_RAISED = { ...GUIDE_CONTENT_REVISED_REVIEW_1225, ...GUIDE_CONTENT_REVISED_SEASON_2027 };
+const screenRaised = (slug: string) => slug in SCREEN_RAISED;
 /** 2026-12-25 전체 점검에서 고친 글은 사이트맵 날짜가 그날보다 이르지 않다 */
 const withReview = (slug: string, day: string) => (GUIDE_FULL_REVIEW_SLUGS.has(slug) && day < GUIDE_FULL_REVIEW_DAY ? GUIDE_FULL_REVIEW_DAY : day);
 // 링크 한 줄만 받은 보강 — 날짜를 올리지 않는다(lens-meta-F01 검증).
@@ -41,7 +43,6 @@ const NO_SUPPLEMENT_ROWS: Readonly<Record<string, string>> = {
 // 칩 없이 사이트맵 전용 행만 둔다. 값은 그 본문을 실제로 고친 날(KST, git 기록) — 아직 알리지 않은 정정에만, 오늘·게시일·미래 날짜 금지.
 const CHIPLESS_BODY_ROWS: Readonly<Record<string, string>> = {
   "minimum-wage-2026": "RL-08 재착지 3406a00b1(2026-11-15) 광고 위 월급제 유급 시간 정정 — 칩 없는 글, 보강 없음",
-  "hometax-year-end-preview-2026": "lens-season-F05 46d56278d(2026-11-13) 운영 기간 10월 28일~12월 18일 같은 길이 정정 — 칩 없는 글, 보강 없음",
   "samsung-ds-special-bonus-details-oct-2026": "R4 GUIDES b12-F01(2026-11-18) 광고 위 3분기 문단 같은 글자 수 정정 — 칩 없는 글, 보강 없음, R4 수리 2026-11-20 두 문단을 N 보다 짧게, 같은 날 2회차 출처 표시 '1~3분기 누적 실적'(순수 삭제)",
   "sk-hynix-bonus-renegotiation-sept-2026": "R4 GUIDES b12-F03(2026-11-18) 광고 위 계산기 시나리오 값 같은 글자 수 정정 — 칩 없는 글, 보강 없음",
   "samsung-electronics-stock-2026": "R4 GUIDES b13-F04 (a)(2026-11-18) 광고 위 ISA 문장 더 좁게 정정 — 칩 없는 글, 보강 없음",
@@ -64,7 +65,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
     }
   });
 
-  it("보강 없는 행의 예외: 칩 있는 글(①)은 3편, 칩 없는 글의 본문 정정(③, 운영자 결정 2026-11-17)은 6편(2026-12-25 짧은 글 보강으로 12편이 빠짐) — 모두 이유가 있고 표에 실제로 있다", () => {
+  it("보강 없는 행의 예외: 칩 있는 글(①)은 3편, 칩 없는 글의 본문 정정(③, 운영자 결정 2026-11-17)은 5편(2026-12-25 짧은 글 보강으로 12편, 12-26 다시 쓴 연말정산 간소화 글이 빠짐) — 모두 이유가 있고 표에 실제로 있다", () => {
     expect(Object.keys(NO_SUPPLEMENT_ROWS)).toEqual(["us-treasury-bond", "chip-rsu-stock-tax-2026", "semiconductor-performance-bonus-tax"]);
     for (const [slug, reason] of Object.entries(NO_SUPPLEMENT_ROWS)) {
       expect(slug in GUIDE_SITEMAP_ONLY_REVISED, `${slug}: 표에 없는 예외`).toBe(true);
@@ -76,7 +77,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
     }
     // ③ 칩 없는 글의 본문 정정 — 목록을 고정한다(새 행은 이유와 함께 여기에 더한다)
     expect(Object.keys(CHIPLESS_BODY_ROWS).sort()).toEqual([
-      "chip-stock-tax-guide", "hometax-year-end-preview-2026", "minimum-wage-2026", "samsung-ds-special-bonus-details-oct-2026",
+      "chip-stock-tax-guide", "minimum-wage-2026", "samsung-ds-special-bonus-details-oct-2026",
       "samsung-electronics-stock-2026", "sk-hynix-bonus-renegotiation-sept-2026",
     ]);
     for (const [slug, reason] of Object.entries(CHIPLESS_BODY_ROWS)) {
@@ -108,11 +109,12 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
 
   it("화면 날짜까지 올린 글 — 실제 글이고, 화면·사이트맵 날짜가 모두 그날이다", () => {
     expect(Object.keys(GUIDE_CONTENT_REVISED_REVIEW_1225).length).toBeGreaterThan(5);
-    for (const slug of Object.keys(GUIDE_CONTENT_REVISED_REVIEW_1225)) {
+    expect(GUIDE_REVIEW_1225_DAY < GUIDE_SEASON_2027_DAY && GUIDE_SEASON_2027_DAY <= TODAY_KST).toBe(true);
+    for (const [slug, day] of Object.entries(SCREEN_RAISED)) {
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
-      expect(getGuideContentDate(guide!), slug).toBe(GUIDE_REVIEW_1225_DAY);
-      expect(getGuideSitemapDate(guide!), slug).toBe(GUIDE_REVIEW_1225_DAY);
+      expect(getGuideContentDate(guide!), slug).toBe(day);
+      expect(getGuideSitemapDate(guide!), slug).toBe(day);
     }
   });
 
@@ -124,7 +126,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
       expect(screenRaised(slug) || getGuideContentDate(guide!) < GUIDE_FULL_REVIEW_DAY, slug).toBe(true);
-      expect(getGuideSitemapDate(guide!), slug).toBe(GUIDE_FULL_REVIEW_DAY);
+      expect([GUIDE_FULL_REVIEW_DAY, GUIDE_SEASON_2027_DAY], slug).toContain(getGuideSitemapDate(guide!));
     }
     // 기준 글(자동 광고 확인용)은 이번에도 손대지 않았다
     expect(GUIDE_FULL_REVIEW_SLUGS.has("nurse-salary")).toBe(false);
@@ -151,7 +153,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
     expect(rows).toHaveLength(Object.keys(GUIDE_SITEMAP_ONLY_REVISED).length);
     for (const { url, date } of rows) {
       const slug = url.slice("https://www.moneysalary.com/guides/".length);
-      expect(date, slug).toBe(withReview(slug, GUIDE_SITEMAP_ONLY_REVISED[slug]));
+      expect(date, slug).toBe(SCREEN_RAISED[slug] ?? withReview(slug, GUIDE_SITEMAP_ONLY_REVISED[slug]));
     }
   }, 35_000);
 });
@@ -202,7 +204,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "retirement-planning-30s": ["c8f0117f1e097b74", "2026-11-03"],
   "samsung-bonus-treasury-stock-15-trillion-2026": ["6eb9160a28aca510", "2026-11-20"],
   "samsung-medison-salary-2026": ["ecd2a15f74d1abae", "2026-11-03"],
-  "samsung-opi-forecast-2027": ["bc810ece1d035c34", "2026-12-25"],
+  "samsung-opi-forecast-2027": ["47df4f2e6c958c8a", "2026-12-26"],
   "samsung-opi-tai-complete-2026": ["995857fcfc051ca8", "2026-10-08"],
   "samsung-special-bonus-q3-preview-2027": ["7e7096d32bb41c17", "2026-11-20"],
   "samsung-vs-sk-hynix-stock-bonus-2026": ["8ee92a1823af7b1f", "2026-11-18"],
@@ -219,7 +221,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "unemployment-benefits-complete": ["82240ea83172ac08", "2026-12-25"],
   "unemployment-insurance-2026": ["8c97bf0cc9cb523e", "2026-11-03"],
   "vat-filing-2026": ["b88455d06fb69eff", "2026-11-03"],
-  "year-end-tax-2026": ["757ac3c36f060522", "2026-12-25"],
+  "year-end-tax-2026": ["d9312d4904ce1fcc", "2026-12-26"],
   "multi-home-heavy-tax-2026": ["39f17af8a50dba60", "2026-12-25"],
   "jeonse-scam-prevention": ["5583f195a13db3d9", "2026-12-25"],
   "marriage-tax-benefits-2026": ["edba0d1d2eaef8fa", "2026-12-25"],
@@ -328,6 +330,8 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "youth-monthly-rent-support-2026": ["e50999d8bb169bc3", "2026-12-25"],
   "youth-subscription-60points-2026": ["7e7a1f0acf1c7741", "2026-12-25"],
   "cpa-salary-table-2026": ["ee44d499c5a3174d", "2026-12-25"],
+  "lg-hyundai-posco-bonus-2026": ["1518aed7b3766b5d", "2026-12-26"],
+  "hometax-year-end-preview-2026": ["181fb4deb580cba0", "2026-12-26"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);

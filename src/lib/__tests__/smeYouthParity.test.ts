@@ -2,7 +2,7 @@
 //
 // calculator.ts 의 '중소기업 청년' 스위치(InteractiveTable·홈 고급 설정)와 전용 계산기
 // /calc/smb-income-tax-break(smbTaxBreak.computeSmbTaxBreak)는 같은 헬퍼 applySmeYouthReduction
-// 으로 조특법 §30(산출세액 × 90%, 과세기간 200만 한도)과 소득세법 §59③(근로소득세액공제
+// 으로 조특법 §30(산출세액 × 90%, 과세기간 200만 한도)과 조특령 §27⑨(근로소득세액공제
 // × (1 − 감면/산출세액))을 계산한다. 종전 calculator.ts 는 세액공제 뒤 금액에 90%·200만 한도를
 // 적용해 한도가 걸리는 연봉에서 절감액을 과대 계산했다(5,000만 연 2,000,004원).
 //
@@ -45,7 +45,7 @@ describe("중소기업 청년 감면 — calculator.ts (간이세액표 기준)"
     expect(on.incomeTax).toBe(3_560);
   });
 
-  it("한도 초과(5,000만): 감면 200만 + §59③ 공제 축소 — 월 84,310원 (절감 연 1,596,120원 < 200만)", () => {
+  it("한도 초과(5,000만): 감면 200만 + 조특령 §27⑨ 공제 축소 — 월 84,310원 (절감 연 1,596,120원 < 200만)", () => {
     // 표 4,160~4,180천원 칸(중간값 417만) 산식: 총급여 5,004만, 산출세액 3,267,840원,
     // 근로소득세액공제 66만(표 한도) → 감면 전 월 217,320원(별표2 금액).
     // 감면 = min(3,267,840 × 90%, 200만) = 200만, 공제 = 66만 × (1 − 200만/3,267,840) = 256,065.6원
@@ -69,7 +69,7 @@ describe("중소기업 청년 감면 — 전용 계산기(smbTaxBreak)와 같은
     expect(smb.reductionCapped).toBe(helper.capped);
   });
 
-  it("한도가 걸리는 5,000만: 전용 계산기 절감액은 200만이 아니라 §59③ 반영 1,617,247원", () => {
+  it("한도가 걸리는 5,000만: 전용 계산기 절감액은 200만이 아니라 조특령 §27⑨ 반영 1,617,247원", () => {
     const smb = computeSmbTaxBreak({ annualSalary: 50_000_000, dependents: 1, breakType: "youth" });
     expect(smb.reductionCapped).toBe(true);
     // 2026-10-06 code7-03 전(§52 보험료 공제 누락)에는 1,654,563원
@@ -104,7 +104,7 @@ describe("중소기업 감면 전용 계산기 — 4대보험료 소득공제 (c
     expect(Math.abs(smb.finalTaxWithout - estimateAnnualIncomeTax2026(salary))).toBeLessThanOrEqual(1);
   });
 
-  it("연봉 3,000만 · 1인 · 청년 — 본문 검산 예시와 같은 값", () => {
+  it("연봉 3,000만 · 1인 · 청년 — 접힌 답의 검산과 같은 값", () => {
     const r = computeSmbTaxBreak({ annualSalary: 30_000_000, dependents: 1, breakType: "youth" });
     expect(r).toMatchObject({
       earnedIncomeDeduction: 9_750_000,
@@ -123,7 +123,7 @@ describe("중소기업 감면 전용 계산기 — 4대보험료 소득공제 (c
     });
   });
 
-  it("본문 검산 예시(page.tsx) 숫자가 엔진 결과를 그대로 쓴다", () => {
+  it("접힌 답(page.tsx)의 검산 숫자가 엔진 결과를 그대로 쓴다", () => {
     const src = readFileSync(resolve(process.cwd(), "src/app/calc/smb-income-tax-break/page.tsx"), "utf8");
     for (const s of ["1,583만 4,785원", "1,115,218원", "1,003,696원", "613,370원", "61,337원", "50,185원", "501,848원", "49만 7,000원", "248만원"]) {
       expect({ s, found: src.includes(s) }).toEqual({ s, found: true });

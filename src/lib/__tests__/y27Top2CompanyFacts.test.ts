@@ -21,7 +21,6 @@ vi.mock("@/components/AppLink", () => ({
 
 import CompanyDetailClient from "@/app/salary-db/[id]/CompanyDetailClient";
 import { DEFAULT_PROFIT_TRILLION, EMPLOYEES } from "@/app/calc/sk-hynix-bonus/psData";
-import { calcNewsNoteFor } from "@/components/CalcNewsNote";
 import CompanyDisclosedSalary from "@/components/CompanyDisclosedSalary";
 import { companyPayNotes } from "@/data/companyPay";
 import { companyMetadataInput, companyPageTitleAndDescription } from "@/lib/companyPageMetadata";
@@ -40,7 +39,6 @@ describe("SK하이닉스 성과급 계산기", () => {
   it("기본 전망은 11월 보도의 284조원이고, 1인 평균은 보도처럼 약 8억원이 된다", () => {
     expect(Math.round((DEFAULT_PROFIT_TRILLION * 1e12 * 0.1) / EMPLOYEES / 1e8)).toBe(8);
     expect(readFileSync("src/app/calc/sk-hynix-bonus/StockScenarioSimulator.tsx", "utf8")).toContain("useState(8); // 내 PS 산정액 (억원)");
-    expect(calcNewsNoteFor("/calc/sk-hynix-bonus")!.points[3]).toMatch(/^헤럴드경제 2026년 11월 11일 보도에 따르면 .*약 284조원.*약 8억원\(세전\)/);
   });
 
   it("답변: 주주총회 승인 조건, 첫 합의안의 현금 선택, 2025년분과 견준 오차, 삼성 특별경영성과급을 함께 적는다", () => {

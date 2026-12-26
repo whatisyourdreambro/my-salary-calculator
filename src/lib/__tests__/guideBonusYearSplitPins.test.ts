@@ -34,11 +34,9 @@ function splitStarts(html: string): number[] {
 const PINS: Record<string, { length: number; h2Count: number; split: number[]; sha16: string }> = {
   // src/lib/guides/hot-news-2026-may.ts — LGES_Y25·LGES_Y24 조회 연도만 한 해씩 옮김
   "lgensol-wage-negotiation-2026": { length: 5128, h2Count: 6, split: [2, 4], sha16: "57dcf723464b37b6" },
-  // src/lib/guides/hot-bonus-tax-complete.ts — 2026-12-25 포스코 임금협상 타결(11월 28일)과 기준일, 기아 2025년 정액 1,600 → 1,580만원(뉴스룸) 반영
-  "lg-hyundai-posco-bonus-2026": { length: 5716, h2Count: 6, split: [1, 4], sha16: "dada2f9898935b42" },
 };
 
-describe("CB-05 bonusData 지급연도 정정 — 가이드 2편 본문·광고 분할 불변", () => {
+describe("CB-05 bonusData 지급연도 정정 — 가이드 본문·광고 분할 불변", () => {
   it("GuidePageClient.splitContentByH2 가 이 파일의 복제본과 같은 코드다", () => {
     const src = fs.readFileSync(path.resolve(process.cwd(), "src/app/guides/[slug]/GuidePageClient.tsx"), "utf8").replace(/\r\n/g, "\n");
     const start = src.indexOf("function splitContentByH2(");

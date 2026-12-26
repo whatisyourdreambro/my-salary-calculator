@@ -176,8 +176,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "year-end-tax-2026",
-  "title": "2026년 귀속 연말정산(2027년 1월) 공제 총정리 — 한도표·달라진 점",
-  "description": "2026년 귀속 소득공제·세액공제 한도와 적용 조건, 실제 환급액을 확인할 자료를 정리했습니다.",
+  "title": "2026년 귀속 연말정산 공제 한도표와 1월에 할 일",
+  "description": "항목별 공제 한도와 공제율, 1월에 할 일, 간소화에 빠진 서류를 정리했습니다.",
   "category": "세금",
   "tags": [
    "연말정산",
@@ -189,7 +189,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 200000,
   "lang": "ko",
-  "contentChars": 5414
+  "contentChars": 4908
  },
  {
   "slug": "comprehensive-income-tax",
@@ -286,7 +286,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 52000,
   "lang": "ko",
-  "contentChars": 5001
+  "contentChars": 5002
  },
  {
   "slug": "real-estate-tax-comprehensive",
@@ -2002,7 +2002,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-12",
   "views": 0,
   "lang": "ko",
-  "contentChars": 4157
+  "contentChars": 4147
  },
  {
   "slug": "sk-hynix-wage-2026",
@@ -4714,23 +4714,24 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "lg-hyundai-posco-bonus-2026",
-  "title": "LG·현대차·기아·포스코 성과급 비교 2026",
-  "description": "현대차·기아 400%+1,270만원, LG엔솔 최대 75%·LG디스플레이 150%(2025년 실적분), 포스코 구분법과 세후 환산.",
+  "title": "LG전자 성과급 2027 본부별 지급률·세후",
+  "description": "LG전자 전장 539%부터 TV 47%까지 2025년분 지급률과 연봉별 세후, 이노텍·유플러스 등 계열사 비교.",
   "category": "연봉",
   "tags": [
-   "현대차",
-   "기아",
+   "LG전자",
+   "LG이노텍",
+   "LG유플러스",
+   "LG디스플레이",
    "LG에너지솔루션",
-   "포스코",
    "성과급",
-   "2026"
+   "2027"
   ],
   "level": "중급",
   "publishedDate": "2026-05-23",
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5716
+  "contentChars": 4565
  },
  {
   "slug": "it-rsu-vs-cash-bonus-2026",
@@ -5168,13 +5169,13 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "hometax-year-end-preview-2026",
-  "title": "홈택스 연말정산 간소화 1월 15일 개통",
-  "description": "홈택스 연말정산 간소화 서비스는 1월 15일에 열립니다(국세청 안내). 회사 제출 일정과 빠진 자료 챙기는 법, 미리보기 예상세액이 실제와 다른 이유까지 단계별 정리.",
+  "title": "연말정산 간소화 1월 15일, 내가 할 일",
+  "description": "경우별로 할 일과 부모님 자료 동의 순서를 정리했습니다.",
   "category": "세금",
   "tags": [
    "연말정산",
    "홈택스",
-   "미리보기",
+   "간소화",
    "세액공제",
    "신용카드",
    "2026"
@@ -5183,26 +5184,26 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 5501
+  "contentChars": 5499
  },
  {
   "slug": "samsung-opi-forecast-2027",
-  "title": "삼성전자 OPI 2027년 1월 지급분 전망 — 실적으로 미리 계산",
-  "description": "삼성전자 OPI(초과이익성과급) 제도 구조와 2026년 1월 실제 지급률, 2026년 3분기 실적, 증권가 전망까지 — 2027년 1월 지급분을 미리 가늠하는 분석 가이드. 전망은 보도 기반이며 확정이 아님.",
+  "title": "삼성 OPI 2027 지급률 — 사업부·계열사 표와 지급일",
+  "description": "삼성전자 사업부별 OPI 예상·확정 지급률 2년치, 디스플레이·전기·SDI·생명·중공업 등 계열사 표, 연봉별 세후 금액. 2026년분은 2027년 1월 말 지급 예정(보도).",
   "category": "연봉",
   "tags": [
    "삼성전자",
    "OPI",
    "성과급",
-   "특별경영성과급",
-   "반도체",
+   "삼성디스플레이",
+   "삼성전기",
    "2027"
   ],
   "level": "중급",
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6348
+  "contentChars": 5094
  },
  {
   "slug": "sk-hynix-ps-forecast-2027",
@@ -5221,7 +5222,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6523
+  "contentChars": 5881
  },
  {
   "slug": "sk-ax-salary-2026",
@@ -5593,6 +5594,6 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11971
+  "contentChars": 11938
  }
 ];

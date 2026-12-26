@@ -218,12 +218,11 @@ export default function CompanyNarrative({ company }: Props) {
           <strong>{formatSalaryKorean(officialEntry ?? entryTotal)}</strong>, 주니어(사원·대리,
           3~5년차)는 <strong>{formatSalaryKorean(juniorTotal)}</strong>, 시니어(과장·차장,
           6~10년차)는 <strong>{formatSalaryKorean(seniorTotal)}</strong>,
-          리드(차장·부장, 11~15년차)는 <strong>{formatSalaryKorean(leadTotal)}</strong>,
-          {company.salary.executive.filedPeople ? (
-            <>임원은 <strong>{formatSalaryKorean(executiveTotal)}</strong> 수준입니다.</>
-          ) : (
-            <>임원급은 <strong>{formatSalaryKorean(executiveTotal)}</strong> 수준에 도달합니다.</>
-          )}
+          리드(차장·부장, 11~15년차)는 <strong>{formatSalaryKorean(leadTotal)}</strong>
+          {/* 쉼표부터 한 덩어리 글로 둔다 — 글 조각이 나뉘면 글자 사이 간격의 반올림이 달라져 한 폭에서 줄이 늘었다(2026-12-26 실측) */}
+          {company.salary.executive.filedPeople ? ", 임원은 " : ", 임원급은 "}
+          <strong>{formatSalaryKorean(executiveTotal)}</strong>
+          {company.salary.executive.filedPeople ? "입니다." : " 수준에 도달합니다."}
         </p>
 
         <h3 className="text-lg font-black text-navy dark:text-canvas-50 !mt-8">
@@ -302,7 +301,7 @@ export default function CompanyNarrative({ company }: Props) {
           </li>
           <li>
             <Link href="/guides/year-end-tax-2026" className="text-electric hover:underline">
-              연말정산 환급액 가이드 — 본인 케이스 예시
+              연말정산 가이드
             </Link>
           </li>
           <li>

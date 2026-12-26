@@ -93,7 +93,7 @@ const sliceBox = (html: string, marker: string, next: string) => {
 // below 는 insights 의 병렬 라우트 자리(본문처럼 라우터가 넣는다) — 여기서는 비워 둔다
 function renderAt(pathname: string, Layout: (props: { children: ReactNode; below: ReactNode }) => ReactNode) {
   location.pathname = pathname;
-  return renderToStaticMarkup(createElement(Layout, { below: null, children: null }, createElement("main", { "data-test": "page-body" }, "page")));
+  return renderToStaticMarkup(createElement(Layout as (props: { below: ReactNode; children?: ReactNode }) => ReactNode, { below: null }, createElement("main", { "data-test": "page-body" }, "page")));
 }
 
 /** 표지들이 이 순서로 각각 정확히 1번 나온다 */

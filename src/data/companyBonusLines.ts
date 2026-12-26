@@ -81,7 +81,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
     sources: [
       { label: "데일리메디 2026-02-02", url: "https://www.dailymedi.com/news/news_view.php?wr_id=933534" },
       { label: "키즈맘 2025-12-26", url: "https://v.daum.net/v/20251226150503462" },
-      { label: "히트뉴스 2026-12-26", url: "https://www.hitnews.co.kr/news/articleView.html?idxno=81356" },
+      { label: "히트뉴스 2026-12-04", url: "https://www.hitnews.co.kr/news/articleView.html?idxno=81356" },
       { label: "쿠키뉴스 2026-06-11", url: "https://www.kukinews.com/article/view/kuk202606110023" },
     ],
   },
@@ -198,12 +198,12 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
     ],
   },
   "sk-hynix": {
-    meta: "PS는 2026년 2월 5일 기본급의 2,964%, 연봉 1억원이면 1억4,820만원(보도).",
+    meta: "2026년에 받은 PS는 기본급의 2,964%, 연봉 1억원이면 1억4,820만원입니다(보도).",
     title: "PS와 PI의 세후",
-    text: "2월에 먼저 나온 80%는 연봉 1억원이면 1억1,856만원, 세후 약 7,030만원입니다(2027년 요율). 1월 30일에 나온 PI 150%는 750만원에서 약 528만원이 남습니다. 두 성과급 모두 연봉을 20으로 나눈 기본급에 비율을 곱합니다.",
+    text: "PS 2,964%를 모두 합치면 연봉 1억원에 1억4,820만원, 세후 약 8,693만원입니다(2027년 요율). 80%는 2월 5일, 남은 20%는 9월 22일에 들어왔습니다. 1월 30일에 나온 PI 150%는 750만원에서 약 528만원이 남습니다. 두 성과급 모두 연봉을 20으로 나눈 기본급에 비율을 곱합니다.",
     link: { href: "/calc/sk-hynix-bonus", label: "SK하이닉스 PS·PI 계산기" },
     answer: "PI 150%는 2026년 1월 30일, PS 2,964%의 80%는 2월 5일에 지급됐고 남은 20%는 9월 22일에 앞당겨 나왔습니다. 2026년 실적으로 받는 PS는 현금 50%와 자사주 30%를 먼저 주고 10%씩 1년 뒤와 2년 뒤에 주는 방식입니다. 그 비율과 날짜는 2026년 12월 26일까지 확정됐다는 보도가 없습니다.",
-    examples: [[100000000, 118560000], [100000000, 7500000]],
+    examples: [[100000000, 148200000], [100000000, 7500000]],
     sources: [
       { label: "매일경제 2026-02-04", url: "https://v.daum.net/v/20260204171507706" },
       { label: "SBS Biz 2026-01-26", url: "https://v.daum.net/v/20260126183002029" },
@@ -214,7 +214,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   "sk-on": {
     meta: "2025년 적자로 2026년 초 성과급은 지급되지 않았습니다(2월 22일 보도).",
     title: "성과급이 없던 해와 그다음 협의",
-    text: "SK이노베이션 노사는 2026년 12월 기본급 200% 수준의 연말 격려금에 합의하면서 경영성과급은 더 협의하기로 했습니다. SK온은 2026년 3분기에 805억원 영업손실, 1~3분기 누적으로는 3,921억원 영업이익을 냈다고 뉴스웨이가 전했습니다. 격려금 100만원이 생긴다면 연봉 6,000만원에서 세후 약 76만원으로 보면 됩니다(2027년 요율).",
+    text: "SK이노베이션 노사는 2026년 12월 기본급 200% 수준의 연말 격려금에 합의하면서 경영성과급은 더 협의하기로 했습니다. SK온은 2026년 3분기에 805억원 영업손실, 1~3분기 누적으로는 3,921억원 영업이익을 냈다고 뉴스웨이가 전했습니다. 금액이 정해지면 연봉 6,000만원 기준으로 100만원마다 세후 약 76만원이 남는다고 셈하면 됩니다(2027년 요율).",
     link: { href: "/calc/sk-innovation-bonus", label: "SK이노베이션 성과급 계산기" },
     answer: "2026년 2월 22일 보도에서 2025년 실적 몫은 지급되지 않은 것으로 나옵니다. SK이노베이션 계열은 회사 실적에 따라 기본급의 0~800%를 다르게 준 전례가 있고, 2026년 실적 몫의 기준과 규모는 12월 15일 보도 때까지 정해지지 않았습니다.",
     examples: [[60000000, 1000000]],
@@ -273,7 +273,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
   "lg-uplus": {
     meta: "2026년 2월 13일 기본급의 429%, 2025년에는 405%였습니다(보도).",
     title: "성과급 429%의 세후",
-    text: "평가 A·B등급이 받은 429%는 월 기본급 300만원이면 1,287만원, 세후 약 953만원입니다(연봉 6,000만원, 2027년 요율). 405%였던 2025년보다 세전 72만원 많습니다. 노조가 2026년 교섭에서 요구한 영업이익 30% 성과급은 최종안에서 빠졌습니다.",
+    text: "평가 A·B등급이 받은 429%는 월 기본급 300만원이면 1,287만원, 세후 약 953만원입니다(연봉 6,000만원, 2027년 요율). 405%였던 2025년보다 세전 72만원 많습니다. 노조는 2026년 교섭에서 영업이익 30%를 성과급으로 요구했다가 최종안에서 철회했습니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },
     answer: "2026년에는 설 연휴 직전인 2월 13일 금요일에 나왔고 비율 429%는 하루 앞서 보도됐습니다. 2027년 초에 받을 비율과 날짜는 2026년 12월 26일까지 보도 전입니다.",
     examples: [[60000000, 12870000]],
@@ -287,7 +287,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
     title: "성과급 638%와 559%의 세후",
     text: "합병 전 소속에 따라 비율이 달랐습니다. 월 기준임금 300만원이면 HD현대중공업의 638%는 1,914만원, 세후 약 1,361만원이고 옛 HD현대미포의 559%는 1,677만원, 세후 약 1,194만원입니다(연봉 8,400만원, 2027년 요율). 생산직은 조직과 개인 평가에 따라 더 받거나 덜 받습니다.",
     link: { href: "/calc/hd-hyundai-bonus", label: "HD현대중공업 성과급 계산기" },
-    answer: "비연봉제 직원의 2026년분은 2026년 12월 31일 지급 예정이라고 전자신문이 12월 17일 보도했습니다. 2025년분 638%를 이을 비율은 12월 26일까지 확정 보도가 없고, 700% 안팎이라는 말은 직원들의 전망입니다. 연봉제 몫은 2025년분처럼 이듬해 2월입니다.",
+    answer: "비연봉제 직원의 2026년분은 2026년 12월 31일 지급 예정이라고 전자신문이 12월 17일 보도했습니다. 2025년분 638%를 이을 비율은 12월 26일까지 확정 보도가 없고, 700% 안팎이라는 말은 직원들의 전망입니다. 연봉제 직원의 2025년분은 2026년 2월 지급 예정으로 보도됐습니다.",
     examples: [[84000000, 19140000], [84000000, 16770000]],
     sources: [
       { label: "뉴스1 2025-12-30", url: "https://v.daum.net/v/20251230163140503" },
@@ -318,6 +318,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
     sources: [
       { label: "SBS Biz 2026-02-22", url: "https://biz.sbs.co.kr/amp/article/20000292681" },
       { label: "뉴스웨이 2026-12-15", url: "https://newsway.co.kr/news/view?ud=2026121516023853892" },
+      { label: "중앙일보 2023-01-30", url: "https://v.daum.net/v/20230130000330103" },
     ],
   },
   "hana-bank": {
@@ -330,6 +331,8 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
     sources: [
       { label: "연합뉴스 2026-02-01", url: "https://www.yna.co.kr/view/AKR20260131046200002" },
       { label: "녹색경제신문 2026-10-07", url: "https://www.greened.kr/news/articleView.html?idxno=351538" },
+      { label: "중앙일보 2026-02-03", url: "https://v.daum.net/v/20260203171236325" },
+      { label: "머니투데이 2025-01-15", url: "https://v.daum.net/v/20250115113632864" },
     ],
   },
   "shinhan-bank": {
@@ -342,12 +345,13 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
     sources: [
       { label: "연합뉴스 2026-02-01", url: "https://www.yna.co.kr/view/AKR20260131046200002" },
       { label: "뉴스저널리즘 2026-12-22", url: "https://www.ngetnews.com/news/articleView.html?idxno=557283" },
+      { label: "MTN 2024-12-30", url: "https://news.mtn.co.kr/news-detail/2024123013114983179" },
     ],
   },
   "kb-bank": {
     meta: "이익배분 성과급 300%와 특별격려금 700만원, 2026년 2월 합의했습니다(보도).",
     title: "성과급 300%와 700만원의 세후",
-    text: "월 기준임금이 400만원이면 300%와 700만원을 합쳐 1,900만원, 세후 약 1,354만원입니다(연봉 8,000만원, 2027년 요율). 조합원이 부결시킨 첫 합의안은 300%에 600만원이었고 300% 가운데 50%는 우리사주였습니다. 최종 합의에서 우리사주가 얼마인지는 기사에 없습니다.",
+    text: "월 기준임금이 400만원이면 300%와 700만원을 합쳐 1,900만원, 세후 약 1,354만원입니다(연봉 8,000만원, 2027년 요율, 우리사주와 포인트도 급여처럼 셈함). 300%는 현금 250%와 우리사주 50%, 700만원은 포인트 650만원과 복지포인트 50만원이라고 보도됐습니다. 조합원이 부결시킨 첫 합의안은 300%에 600만원이었습니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },
     answer: "이익배분 성과급 300%는 2026년 2월에 지급됐고, 그 전 해의 250%는 2025년 1월이었습니다. 2026년에는 조합원 투표가 두 번 부결된 뒤 위원장이 직권으로 합의하느라 늦어졌습니다. 2026년 임단협 결과는 2026년 12월 26일까지 나왔다는 보도가 없습니다.",
     examples: [[80000000, 19000000]],
@@ -355,30 +359,35 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
       { label: "아주경제 2026-02-20", url: "https://www.ajunews.com/view/20260220062007969" },
       { label: "연합뉴스 2026-02-01", url: "https://www.yna.co.kr/view/AKR20260131046200002" },
       { label: "은행연합회 국민은행 경영현황 공개보고서 2026-05-29", url: "https://www.kfb.or.kr/publicdata/business_open_report.php" },
+      { label: "뉴스프리존 2026-02-27", url: "https://www.newsfreezone.co.kr/news/articleView.html?idxno=677108" },
     ],
   },
   "woori-bank": {
     meta: "2025년에 받은 경영성과급은 월 기본급의 233.5%, 1인당 평균 976만원입니다.",
     title: "경영성과급 976만원의 세후",
-    text: "2023년 1,168만원, 2024년 738만원, 2025년 976만원으로 해마다 오르내렸습니다(직원 1인당 평균). 976만원은 연봉 8,000만원이면 세후 약 695만원입니다(2027년 요율). 2025년 임단협은 2026년 2월 5일 맺었지만 성과급 비율을 적은 기사를 찾지 못했습니다.",
+    text: "2023년 1,168만원, 2024년 738만원, 2025년 976만원으로 해마다 오르내렸습니다(직원 1인당 평균). 976만원은 연봉 8,000만원이면 세후 약 695만원입니다(2027년 요율). 2025년 임단협은 2026년 2월 5일 맺었지만 성과급은 협의를 이어 간다고 2월 27일 보도됐고, 그 뒤 비율을 적은 기사는 찾지 못했습니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },
     answer: "2025년에 나온 233.5%는 2024년 경영목표 달성에 따른 몫입니다. 2025년 실적으로 2026년에 받은 비율은 2026년 12월 26일까지 찾은 기사에 없고, 2026년 임단협 결과도 보도 전입니다.",
     examples: [[80000000, 9760000]],
     sources: [
       { label: "은행연합회 우리은행 경영현황 공개보고서 2026-05-29", url: "https://www.kfb.or.kr/publicdata/business_open_report.php" },
       { label: "이데일리 2026-02-05", url: "https://marketin.edaily.co.kr/News/ReadE?newsId=04503446645347568" },
+      { label: "뉴스프리존 2026-02-27", url: "https://www.newsfreezone.co.kr/news/articleView.html?idxno=677108" },
     ],
   },
   "nh-bank": {
     meta: "임단협 성과급은 통상임금의 200%로 2026년 2월 보도됐습니다.",
     title: "성과급 200%의 세후",
-    text: "통상임금이 월 400만원이면 200%는 800만원, 세후 약 570만원입니다(연봉 8,000만원, 2027년 요율). 같은 합의를 이데일리는 300%로 적었지만, 여기서는 은행별 조건을 표로 정리한 연합뉴스의 200%를 썼습니다.",
+    text: "통상임금이 월 400만원이면 200%는 800만원, 세후 약 570만원입니다(연봉 8,000만원, 2027년 요율). 같은 합의를 300%로 적은 기사(이데일리)도 있지만, 연합뉴스와 세계일보 등 다른 기사는 모두 200%입니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },
     answer: "200%에 합의한 2025년 임단협은 2026년 2월 1일 보도됐습니다. 업적평가로 달라지는 변동성과급은 2월과 8월에 따로 나옵니다. 2026년 임단협에서 정할 비율은 2026년 12월 26일까지 정해졌다는 소식이 없습니다.",
     examples: [[80000000, 8000000]],
     sources: [
       { label: "연합뉴스 2026-02-01", url: "https://www.yna.co.kr/view/AKR20260131046200002" },
+      { label: "세계일보 2026-02-01", url: "https://v.daum.net/v/20260201123444406" },
       { label: "이데일리 2026-02-05", url: "https://marketin.edaily.co.kr/News/ReadE?newsId=04503446645347568" },
+      { label: "동아일보 2026-02-01", url: "https://v.daum.net/v/20260201145324631" },
+      { label: "은행연합회 농협은행 경영현황 공개보고서 2026-05-15", url: "https://www.kfb.or.kr/publicdata/business_open_report.php" },
     ],
   },
   ibk: {
@@ -476,6 +485,7 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
     examples: [[80000000, 24700000]],
     sources: [
       { label: "MTN 2026-08-28", url: "https://news.mtn.co.kr/news-detail/2026082817455756278" },
+      { label: "DART 기아 자기주식처분결과보고서 2026-12-01", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000299" },
     ],
   },
   "hyundai-mobis": {
@@ -487,6 +497,8 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
     examples: [[80000000, 25200000]],
     sources: [
       { label: "더팩트 2026-09-04", url: "https://news.tf.co.kr/read/economy/2361989.htm" },
+      { label: "더팩트 2026-08-26", url: "https://v.daum.net/v/20260826202451241" },
+      { label: "DART 현대모비스 자기주식처분결과보고서 2026-11-30", url: "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001733" },
     ],
   },
   "hyundai-engineering": {
@@ -569,13 +581,14 @@ export const COMPANY_BONUS_LINES: Readonly<Record<string, CompanyBonusLine>> = {
     ],
   },
   kt: {
-    meta: "2025년 11월 말 성과배분금 1차분은 전 직원 957만원이었습니다(보도).",
-    title: "성과배분금 957만원의 세후",
-    text: "모두 같은 957만원을 받아도 세후는 달라집니다. 연봉 6,000만원이면 약 727만원, 8,000만원이면 약 682만원입니다(2027년 요율). 약 662만원이던 2024년 성과배분금보다 45%쯤 늘어난 금액이었습니다.",
+    meta: "2026년 11월 성과배분금 1차분은 1인당 841만원이었습니다(보도).",
+    title: "성과배분금 841만원의 세후",
+    text: "모두 같은 841만원을 받아도 세후는 연봉에 따라 달라집니다. 연봉 6,000만원이면 약 639만원, 8,000만원이면 약 599만원입니다(2027년 요율). 957만원이던 2025년 1차분보다 116만원 적습니다. 2026년 11월 지급분부터는 휴직이나 무급으로 쉰 날만큼 빼고 줍니다.",
     link: { href: "/insights/bonus-payout-history-2026", label: "회사별 성과급 지급일 표" },
-    answer: "1차분은 2025년 11월 말에 957만원이 나왔고, 2차분은 4분기 실적에 따라 이듬해 4월에 준다고 보도됐습니다. 2026년 1차분과 2027년 4월 몫의 금액을 적은 기사는 2026년 12월 26일까지 찾지 못했습니다.",
-    examples: [[60000000, 9570000], [80000000, 9570000]],
+    answer: "2026년 1~9월 실적으로 정한 1차분은 2026년 11월에 나왔고, 4분기 실적을 반영한 2차분은 2027년 4월 초에 줄 예정이라고 2026년 12월 15일 보도됐습니다. 2025년분 2차는 2026년 4월에 1인당 75만원이었습니다.",
+    examples: [[60000000, 8410750], [80000000, 8410750]],
     sources: [
+      { label: "시사저널e 2026-12-15", url: "https://v.daum.net/v/20261215150532956" },
       { label: "조선일보 2025-12-01", url: "https://v.daum.net/v/20251201105100748" },
     ],
   },

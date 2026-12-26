@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/components/AppLink", () => ({ default: (props: Record<string, unknown>) => createElement("a", props) }));
 
+import CompanyNarrative from "@/components/CompanyNarrative";
 import CompanySalaryTable from "@/components/CompanySalaryTable";
 import { dartExecPay, DART_EXEC_PAY_FISCAL_YEAR } from "@/data/dart/dartExecPay";
 import { DART_STAFF_FISCAL_YEAR } from "@/data/dart/dartStaff";
@@ -50,5 +51,18 @@ describe("공시된 임원 보수", () => {
     expect(renderToStaticMarkup(createElement(CompanySalaryTable, { company: other }))).not.toContain("합계만 공시");
     // 자료를 읽는 스크립트와 화면이 같은 규칙을 쓴다: 공시가 있는 회사 가운데 위 네 곳만 빼고 모두 바뀌었다
     expect(companyRepository.getAll().filter((c) => c.salary.executive.filedPeople).length).toBeGreaterThan(240);
+  });
+
+  it("금액과 글 사이의 띄어쓰기가 사라지지 않는다 — JSX 줄바꿈이 '까지약 4.4배', ',임원급은'을 만들었다(2026-12-26)", () => {
+    const plain = (component: typeof CompanySalaryTable | typeof CompanyNarrative, id: string) =>
+      renderToStaticMarkup(createElement(component, { company: get(id) })).replace(/<!-- -->|<\/?(?:strong|span)[^>]*>/g, "");
+    const other = companyRepository.getAll().find((c) => !dartExecPay[c.id] && !getPublicPay(c.id) && !c.isGlobal)!.id;
+    expect(plain(CompanySalaryTable, "samsung-electronics")).toMatch(/에서 임원 [\d,]+원까지 [\d.]+배 상승/);
+    expect(plain(CompanySalaryTable, other)).toMatch(/에서 임원 추정 [\d,]+원까지 약 [\d.]+배 상승/);
+    for (const id of ["samsung-electronics", other]) {
+      const text = plain(CompanyNarrative, id);
+      expect(text, id).toMatch(/원, (임원은 [\d억,만 ]+원입니다|임원급은 [\d억,만 ]+원 수준에)/);
+      expect(text.replace(/<[^>]+>/g, " "), id).not.toMatch(/[가-힣)][,.][가-힣]/);
+    }
   });
 });

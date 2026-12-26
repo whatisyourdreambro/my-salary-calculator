@@ -5,6 +5,7 @@
 // ★ 서버 전용: 회사 자료 전체와 DART 집계를 읽는다. 맵은 여기서 한 번만 만들고, 그 쪽의 몫만 그려 내보낸다
 //   (2026-12-25 WP-09 — 전에는 layout 이 맵 전체 약 23KB 를 클라이언트로 넘겨 회사 쪽마다 함께 실렸다).
 // 이름을 …Ads 로 끝내지 않는다 — 광고 인접 검사(adUnitAdjacency)가 *Ad·*Ads 태그를 광고로 센다.
+import CompareBonusFacts, { type CompareBonusFact } from "@/components/CompareBonusFacts";
 import ComparePayFacts, { type ComparePayCompany } from "@/components/ComparePayFacts";
 import CompanyBonusLine from "@/components/CompanyBonusLine";
 import CompanyNextSteps from "@/components/CompanyNextSteps";
@@ -12,6 +13,7 @@ import CompanyPayExtra from "@/components/CompanyPayExtra";
 import CompanyPublicPay from "@/components/CompanyPublicPay";
 import CompanyRelatedJobs from "@/components/CompanyRelatedJobs";
 import CompanyWelfareFacts from "@/components/CompanyWelfareFacts";
+import ListedCompanyMore from "@/components/ListedCompanyMore";
 import { COMPANY_BONUS_LINES } from "@/data/companyBonusLines";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { getPublicPay } from "@/data/publicPay";
@@ -22,6 +24,7 @@ import { buildCompanyNextStepsGroups } from "@/lib/companyNextStepsMap";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { getComparePairBySlug } from "@/lib/salary-data/companyComparePairs";
 import { getListedByStockCode, listedCohort } from "@/lib/salary-data/dartLite";
+import { listedView } from "@/lib/salary-data/listedCompanyText";
 import { getWelfareByCompany, getWelfareByCorp, type Welfare } from "@/lib/salary-data/welfare";
 
 const companyJobsMap = buildCompanyJobsMap(companyRepository.getAll(), listedCohort);
@@ -68,6 +71,18 @@ function companyBonusLine(path: string) {
   return company && line ? { name: company.name.ko, line } : null;
 }
 
+/** 비교 쪽 — 두 회사 가운데 마지막으로 준 성과급을 확인한 곳의 한 줄 */
+function compareBonusFacts(path: string): CompareBonusFact[] {
+  const slug = /^\/salary-db\/compare\/([^/]+)$/.exec(path)?.[1];
+  const pair = slug ? getComparePairBySlug(slug) : null;
+  if (!pair) return [];
+  return [pair.aId, pair.bId].flatMap((id) => {
+    const company = companyRepository.getById(id);
+    const line = COMPANY_BONUS_LINES[id];
+    return company && line ? [{ name: company.name.ko.replace(/\s*\([^()]*\)$/, ""), line }] : [];
+  });
+}
+
 /** 회사 쪽·상장사 쪽 — 그 회사가 사업보고서에 적은 육아휴직·유연근무 사용 현황. 없으면 null */
 function companyWelfare(path: string): { name: string; welfare: Welfare } | null {
   const stockCode = /^\/salary-db\/listed\/([0-9A-Z]{6})$/.exec(path)?.[1];
@@ -79,6 +94,13 @@ function companyWelfare(path: string): { name: string; welfare: Welfare } | null
   return welfare && name ? { name: name.replace(/\s*\([^()]*\)$/, ""), welfare } : null;
 }
 
+/** 상장사 쪽(/salary-db/listed/[stockCode]) — 어림하는 법·공제 내역·실적·질문답 */
+function listedCompany(path: string) {
+  const stockCode = /^\/salary-db\/listed\/([0-9A-Z]{6})$/.exec(path)?.[1];
+  const company = stockCode ? getListedByStockCode(stockCode) : null;
+  return company ? listedView(company) : null;
+}
+
 /** path = 이 쪽의 주소. 무엇을 보일지는 주소로 정해진다(resolveHub·resolveCompanyNextSteps). */
 export default function CompanyBelowAdsBlocks({ path }: { path: string }) {
   const nextSteps = resolveCompanyNextSteps(path, companyJobsMap, companyNextStepsGroups);
@@ -87,14 +109,17 @@ export default function CompanyBelowAdsBlocks({ path }: { path: string }) {
   const payExtra = companyPayExtra(path);
   const bonusLine = companyBonusLine(path);
   const facts = companyWelfare(path);
+  const listed = listedCompany(path);
   return (
     <>
+      {listed && <ListedCompanyMore view={listed} />}
       {bonusLine && <CompanyBonusLine {...bonusLine} />}
       {publicPay && <CompanyPublicPay {...publicPay} />}
       {facts && <CompanyWelfareFacts companyName={facts.name} welfare={facts.welfare} />}
       <CompanyRelatedJobs hub={resolveHub(path, companyJobsMap)} maxWidth="5xl" />
       {payCompanies && <ComparePayFacts companies={payCompanies} />}
       {payExtra && <CompanyPayExtra {...payExtra} />}
+      <CompareBonusFacts facts={compareBonusFacts(path)} />
       <CompanyNextSteps content={nextSteps} />
     </>
   );
