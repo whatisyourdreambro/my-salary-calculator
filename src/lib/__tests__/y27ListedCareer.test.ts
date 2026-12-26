@@ -84,6 +84,11 @@ describe("연차별 표", () => {
     expect(careerEstimate(base)).not.toBeNull();
     expect(careerEstimate({ ...base, employeeCount: 49 })).toBeNull();
     expect(careerEstimate({ ...base, employeeCount: 120, ksicCode: "64992" })).toBeNull();
+    // 지주회사는 업종 코드가 회사 본부(715*)이거나 하던 일의 코드 그대로인 곳도 있다 — 이름으로도 가려낸다
+    expect(careerEstimate({ ...base, employeeCount: 120, ksicCode: "715" })).toBeNull();
+    expect(careerEstimate({ ...base, employeeCount: 120, ksicCode: "241", nameKo: "세아홀딩스" })).toBeNull();
+    expect(careerEstimate({ ...base, employeeCount: 120, ksicCode: "2411", nameKo: "세아베스틸지주" })).toBeNull();
+    expect(careerEstimate({ ...base, employeeCount: 524, ksicCode: "2411", nameKo: "POSCO홀딩스" })).not.toBeNull();
     expect(careerEstimate({ ...base, stockCode: "900290" })).toBeNull();
     expect(careerEstimate({ ...base, avgSalaryManwon: 2_400 })).toBeNull();
     expect(careerEstimate({ ...base, avgTenureYears: undefined })?.tenureAssumed).toBe(true);

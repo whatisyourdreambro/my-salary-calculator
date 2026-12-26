@@ -128,7 +128,7 @@ describe("R1 원장 기준일 리터럴 동기화 — 설 상여 계산기·추�
     const ledger = JSON.parse(readSrc("scripts/sitemap-content-reviews.json")) as {
       routes: Record<string, { contentDate: string }>;
     };
-    expect(ledger.routes["/calc/holiday-bonus"]?.contentDate).toBe(PAGE_REVISED_AGAIN); // R4 CALCMISC(11/18) 뒤 2026-12-25 전체 점검에서 다시 고침
+    expect(ledger.routes["/calc/holiday-bonus"]?.contentDate).toBe("2026-12-26"); // 설 상여금 세후 금액표와 안 줄 때·연휴 수당 글로 다시 씀
     expect(ledger.routes["/chuseok-bonus-2026"]?.contentDate).toBe(PAGE_REVISED_AGAIN); // 2026-12-25 전체 점검에서 다시 고침
   });
 

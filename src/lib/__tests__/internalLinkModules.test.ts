@@ -38,6 +38,9 @@ const MODULES: Record<string, string[]> = {
   // 2026-12-26 상장사 쪽의 연차별 표와 광고 아래 블록
   "src/components/CareerPayTable.tsx": ["listed-career-net"],
   "src/components/ListedCompanyMore.tsx": ["listed-more"],
+  // 2026-12-26 업종 순위 28쪽과 대기업 순위의 광고 아래 블록
+  "src/components/IndustryRankingMore.tsx": ["industry-entry-more"],
+  "src/components/BigCompanyRankingMore.tsx": ["ranking-more"],
   // 2026-11-18 R5 AFTERADS(RL-29·RL-30, 10월 S18·CS-27 재착지) — calc/layout 의 CalcNewsNote 뒤·TopicNextSteps 앞(모든 광고 아래)
   // 페이지별 링크 줄과 같은 자리의 공식 기준표
   "src/components/CalcAfterAdsLink.tsx": ["calc-after-ads", "calc-after-ads-facts"],

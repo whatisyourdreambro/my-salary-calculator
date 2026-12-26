@@ -77,7 +77,7 @@ function CardIcon({ name, className }: { name: "users" | "trend" | "days" | "arr
 // 회사 DB 인덱스의 형제 허브 — 회사 검색 후 다른 차원(직업/산업/지역)으로
 // 한 번 더 분기해 트래픽 엔진 간 PageRank를 양방향으로 흘려보낸다.
 const SIBLING_HUBS: Array<{ href: string; label: string; sub: string; icon: React.ElementType }> = [
- { href: "/salary-db/ranking", label: "연봉 순위 TOP 30", sub: "총보상 기준", icon: Trophy },
+ { href: "/salary-db/ranking", label: "대기업 연봉 순위", sub: "공시 평균 TOP 100", icon: Trophy },
  // 상장사 공시 lite 허브 (2026-08-23 신설) — DB 미등재 상장사 공시 연봉 진입로
  { href: "/salary-db/listed", label: "공시기업 공시 연봉", sub: "DART 공시 기준", icon: Factory },
  { href: "/public-institutions", label: "공기업·공공기관 연봉", sub: "521곳 초봉 순위", icon: Building2 },

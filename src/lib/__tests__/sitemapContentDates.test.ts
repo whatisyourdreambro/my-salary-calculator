@@ -5,12 +5,19 @@ import { describe, expect, it } from 'vitest';
 import { latestContentDate, STATIC_LAST_MODIFIED } from '@/config/siteDates';
 import { PAGE_VISIBLE_REVISION_DATES } from '@/config/pageContentRevisions';
 import { isRevisedOn20261225 } from '@/config/revisedPages20261225';
+import { isRevisedOn20261226 } from '@/config/revisedPages20261226';
 import { koreanDay, pageRevisionFields } from '../../../scripts/lib/sitemap-freshness.mjs';
 
 // 2026-12-25 전체 점검에서 글이 실제로 달라진 쪽은 그날이 사이트맵 날짜다(revisedPages20261225.ts). 목록에 없는 쪽의 날짜는 종전 규칙 그대로다.
 const FULL_REVIEW = '2026-12-24T15:00:00.000Z';
-const reviewed = (path: string, date: string) => (isRevisedOn20261225(path) && date < FULL_REVIEW ? FULL_REVIEW : date);
-const reviewedDay = (path: string, day: string) => (isRevisedOn20261225(path) && day < '2026-12-25' ? '2026-12-25' : day);
+// 2026-12-26 판에서 다시 고친 쪽(revisedPages20261226.ts)은 그 이튿날이다.
+const reviewDay = (path: string) => (isRevisedOn20261226(path) ? '2026-12-26' : isRevisedOn20261225(path) ? '2026-12-25' : '');
+const reviewed = (path: string, date: string) => {
+  const day = reviewDay(path);
+  const time = day === '2026-12-26' ? '2026-12-25T15:00:00.000Z' : day ? FULL_REVIEW : '';
+  return date < time ? time : date;
+};
+const reviewedDay = (path: string, day: string) => (day < reviewDay(path) ? reviewDay(path) : day);
 
 describe('sitemap editorial date integrity', () => {
   it('dates the pension, IRP and civil-pay factual corrections without refreshing the home or insurance article', () => {

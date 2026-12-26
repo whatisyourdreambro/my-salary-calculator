@@ -49,9 +49,10 @@ export function toKstIsoDateTime(date: Date): string {
  * rss-companies.xml pubDate 가 같은 값을 쓴다.
  * 2026-09-10: 연봉 상세 계산 방법·회사 FAQ 문구 실질 수정 (sitemap.ts 에서 이동, 2026-09-25 B7).
  * 2026-12-25: 회사 소개·FAQ·연봉표·공시 평균 문장을 전 회사에서 고치고 남녀·부문별 급여 표를 넣었다(전체 점검).
+ * 2026-12-26: 회사 쪽 첫 칸에 신입 세후 월급 링크를 넣고 성과급·임원 공시·실수령 비율 문장을 고쳤다.
  * 다음 갱신: 회사 페이지 본문·메타를 실제로 바꾸는 커밋과 같은 커밋에서만 올린다(일반 배포 자동 갱신 금지).
  */
-export const COMPANY_FAQ_REVIEW_DATE = new Date("2026-12-25");
+export const COMPANY_FAQ_REVIEW_DATE = new Date("2026-12-26");
 
 /**
  * L10'(승인⑧) 회사 meta description 개편 적용일 — KST 날짜(YYYY-MM-DD). 같은 값이 두 가지로 쓰인다.
@@ -94,4 +95,4 @@ export const TAX_TABLE_EFFECTIVE_DATE = "2026-09-25";
  * payTablesFull2027.ts PAY_2027_PAGES_MODIFIED 가 원문 대조일로 바꾼다.
  * ★ 실제 게시일이 다르면 게시 커밋에서 이 한 줄만 그날로 고친다(docs/pay-2027-dday-runbook.md 0단계).
  */
-export const PAY_2027_PAGES_PUBLISHED = "2026-12-25";
+export const PAY_2027_PAGES_PUBLISHED = "2026-12-26";
