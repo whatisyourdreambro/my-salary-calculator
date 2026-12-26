@@ -28,11 +28,11 @@ export const SALARY_RANK_FAQ: FaqItem[] = [
   },
   {
     question: "연봉 1억원은 상위 몇 %인가요?",
-    answer: `${bySalary(10_000)}입니다. 총급여가 1억원을 넘은 사람은 ${year}년에 ${peopleKorean(over100m.people)}으로 전체의 ${((over100m.people / filers) * 100).toFixed(2)}%였고, ${year - 1}년에는 ${OVER_100M_PERCENT_2024}%였습니다.`,
+    answer: `${bySalary(10_000)}입니다(식대 월 20만원을 뺀 총급여 ${won(10_000 - NON_TAXABLE_MEAL_MANWON)}으로 셈). 총급여가 1억원을 넘은 사람은 ${year}년에 ${peopleKorean(over100m.people)}으로 전체의 ${((over100m.people / filers) * 100).toFixed(2)}%였고, ${year - 1}년에는 ${OVER_100M_PERCENT_2024}%였습니다.`,
   },
   {
     question: "세전 월급 300만원은 상위 몇 %인가요?",
-    answer: `열두 달 받으면 연봉 3,600만원이고 ${bySalary(3_600)}입니다. 월급 400만원은 ${bySalary(4_800)}, 500만원은 ${bySalary(6_000)}입니다.`,
+    answer: `${bySalary(3_600)}입니다. 식대 월 20만원이 든 월급을 열두 달 받는 연봉 3,600만원으로 셈했습니다. 월급 400만원은 ${bySalary(4_800)}, 500만원은 ${bySalary(6_000)}입니다.`,
   },
   {
     question: "30대 연봉 상위 10%는 얼마인가요?",

@@ -142,7 +142,7 @@ export default function CareerStages2026Page() {
  strongRow={AGES_2025.length}
  />
  <p className="mt-3 text-xs leading-6 text-muted-blue">
- {`평균 연봉은 비과세를 뺀 한 해 총급여의 평균입니다. 세후 월급은 연봉이 그 금액일 때의 실수령액입니다(${taxNote}).`}
+ {`평균 연봉은 국세청 ${year}년 귀속 총급여(비과세를 뺀 한 해 급여)의 평균입니다. 세후 월급은 연봉이 그 금액일 때의 실수령액입니다(${taxNote}).`}
  </p>
  </section>
  <GuideMidAd />
@@ -160,7 +160,7 @@ export default function CareerStages2026Page() {
 
  <section aria-labelledby="age-five" className="mt-10 mb-10">
  <h2 id="age-five" className={h2}>5세 단위 평균·중위 월급 (2024년 12월)</h2>
- <p className={lead}>국가데이터처가 일자리마다 한 달 보수를 센 통계입니다. 위 표와 세는 법이 달라 금액을 그대로 견주면 안 됩니다. 오른쪽 칸은 평균에 12를 곱한 값입니다.</p>
+ <p className={lead}>국가데이터처가 일자리마다 한 달 보수를 모은 통계입니다. 위 표와 세는 법이 달라 금액을 그대로 견주면 안 됩니다. 오른쪽 칸은 평균에 12를 곱한 값입니다.</p>
  <StatTable
  className="mt-3"
  caption="5세 단위 평균·중위 월 보수(국가데이터처 2024년 12월)"

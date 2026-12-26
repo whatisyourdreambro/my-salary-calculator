@@ -38,7 +38,7 @@ export default function SalaryRankTables() {
 
       <section aria-labelledby="rank-by-month">
         <h2 id="rank-by-month" className={h2}>월급 300만원, 400만원, 500만원은 상위 몇 %?</h2>
-        <p className={lead}>세전 월급을 열두 달 받고 상여금은 없다고 본 값입니다. 월급을 누르면 세후 금액이 나옵니다.</p>
+        <p className={lead}>식대 월 20만원이 든 세전 월급을 열두 달 받고 상여금은 없다고 본 값입니다. 월급을 누르면 세후 금액이 나옵니다.</p>
         <StatTable
           className="mt-4"
           caption={`세전 월급별 상위 비율(국세청 ${year}년 귀속)`}

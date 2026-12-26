@@ -396,7 +396,7 @@ export default async function RegionDetailPage({
                   <span className="font-bold text-navy dark:text-canvas-100 flex-1">{industry}</span>
                   {matched && (
                     <span className="text-electric text-sm font-bold">
-                      평균 {formatManwonShort(matched.salary.overall)} →
+                      추정 {formatManwonShort(matched.salary.overall)} →
                     </span>
                   )}
                 </>

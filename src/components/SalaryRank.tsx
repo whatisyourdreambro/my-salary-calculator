@@ -192,9 +192,9 @@ export default function SalaryRank() {
  >
  <XAxis
  dataKey="salaryRange"
- tickFormatter={(value) => `${value / 10000}억`} // 만원 단위를 억원으로 환산
+ tickFormatter={(value) => (value >= 10_000 ? `${value / 10_000}억` : `${value.toLocaleString('ko-KR')}만`)}
  stroke="hsl(var(--muted-foreground))"
- interval={Math.floor(chartDistribution.length / 10)} // 눈금 간격 조정
+ interval="preserveStartEnd" // 좁은 화면에서 겹치는 눈금은 건너뛴다
  />
  <YAxis
  tickFormatter={(value) => `상위 ${value}%`}
@@ -233,7 +233,7 @@ export default function SalaryRank() {
  </ResponsiveContainer>
  </div>
  <p className="text-xs text-muted-foreground text-center mt-2">
- * 금액은 국세청 {OFFICIAL_WAGE_STATS.year}년 귀속 총급여에 식대 연 240만원을 더한 연봉입니다.
+ * 국세청 {OFFICIAL_WAGE_STATS.year}년 귀속 총급여에 식대 연 240만원을 더했습니다. 중위는 셈한 값입니다.
  </p>
  </div>
  </div>

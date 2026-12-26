@@ -21,6 +21,13 @@ export const salaryData: Record<string, SalaryStat> = {
  },
 };
 
+/** 통계의 해부터 그 해까지 평균·상위 금액을 해마다 같은 비율(%)로 올린 값 — 미래 연봉 탭의 비교선(계산이 여기에 한 해씩 더 올린다) */
+export const salaryStatIn = (year: number, yearlyRate: number): SalaryStat => {
+ const { median, average, percentiles } = salaryData["all-all-all-all"];
+ const growth = (1 + yearlyRate / 100) ** Math.max(0, year - OFFICIAL_WAGE_STATS.year);
+ return { median: median * growth, average: average * growth, percentiles: Object.fromEntries(Object.entries(percentiles).map(([top, won]) => [top, won * growth])) };
+};
+
 /** 연봉(원)이 상위 몇 % 인지(1~99 정수) — 숫자가 아니거나 0 이하면 순위를 만들지 않는다 */
 export const calculateRank = (annualSalary: number, key: string) => {
  const { median, average } = salaryData[key] ?? salaryData["all-all-all-all"];

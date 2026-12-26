@@ -36,7 +36,7 @@ import {
 import { PEER_AGES } from "@/data/officialWageCurve.generated";
 import { OFFICIAL_WAGE_STATS, grossOfSalary, salaryAtTop, salaryTopPercent, topPercentLabel } from "@/data/officialWageStats";
 import { netWorthForAge, NET_WORTH_SURVEY_LABEL } from "@/data/netWorthData";
-import { peerTopPercent } from "@/lib/salaryRankText";
+import { TOP_BRACKET_FROM, peerTopPercent } from "@/lib/salaryRankText";
 import NumberInput from "@/components/NumberInput";
 
 // ────────────────────────────────────────────────────────────
@@ -2006,6 +2006,7 @@ function AgeCompareView({
   const pct = COMPARE_TOPS.map(salaryAtTop);
   const labels = COMPARE_TOPS.map((top) => (top === 50 ? "중위(50%)" : `상위 ${top}%`));
   const peer = PEER_AGES.find(([label]) => label === ageGroup) ?? PEER_AGES[3];
+  const peerMonthly = grossOfSalary(myComp) / 12;
   const axisMax = Math.max(pct[0], myComp) * 1.05;
   // 순자산은 '소득'과 단위가 다른 '자산(스톡)'이라 별도 카드로 분리 표시.
   const netWorth = netWorthForAge(ageGroup);
@@ -2046,10 +2047,10 @@ function AgeCompareView({
         </div>
         <div className="text-right">
           <p className="text-[10px] font-bold uppercase tracking-widest text-faint-blue">
-            또래 위치
+            또래 중 상위
           </p>
           <p className="text-xl font-black" style={{ color: "hsl(var(--link))" }}>
-            {`상위 ${peerTopPercent(peer[6], grossOfSalary(myComp) / 12)}%`}
+            {`${peerTopPercent(peer[6], peerMonthly)}%${peerMonthly >= TOP_BRACKET_FROM ? " 안" : ""}`}
           </p>
         </div>
       </div>
@@ -2102,7 +2103,7 @@ function AgeCompareView({
       </div>
 
       <p className="text-[10px] text-faint-blue leading-relaxed mt-3">
-        {`※ 전체 근로자 가운데서는 `}<strong>{`상위 ${topPercentLabel(salaryTopPercent(myComp))}`}</strong>{`이고, 막대도 전체 기준입니다(국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속). 또래 위치는 2024년 12월 ${peer[1]} 월 보수(국가데이터처)로 셈했습니다.`}
+        {`※ 전체 근로자 중 `}<strong>{`상위 ${topPercentLabel(salaryTopPercent(myComp))}`}</strong>{`이고, 막대도 전체 기준으로 셈했습니다(국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속). 또래 순위는 2024년 12월 ${peer[1]} 월 보수(국가데이터처)로 셈했습니다.`}
       </p>
 
       {/* 순자산 카드 — 소득(흐름)과 단위가 다른 자산(스톡)이라 별도 분리 */}

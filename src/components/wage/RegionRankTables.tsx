@@ -36,7 +36,7 @@ export default function RegionRankTables() {
 
       <section aria-labelledby="district-ranking">
         <h2 id="district-ranking" className="text-xl font-black text-navy">{`평균 연봉이 높은 시군구 ${COUNT}곳 (${year}년 귀속)`}</h2>
-        <p className="mt-2 text-sm leading-7 text-muted-blue">시·군·구 전체 순위는 각 지역 쪽에 있습니다. 세종은 시·군·구가 없어 위 표에만 나옵니다.</p>
+        <p className="mt-2 text-sm leading-7 text-muted-blue">시·군·구 전체 순위는 각 지역 페이지에 있습니다. 세종은 시·군·구가 없어 위 표에만 나옵니다.</p>
         <StatTable
           className="mt-4"
           caption={`평균 총급여가 높은 시·군·구 ${COUNT}곳(국세청 ${year}년 귀속)`}

@@ -17,7 +17,8 @@ describe("나이대 비교 뷰", () => {
     expect(src).not.toMatch(/SALARY_PERCENTILES|salaryRankData|참고표<|myTopPct/);
     expect(src).toContain("const pct = COMPARE_TOPS.map(salaryAtTop);");
     expect(src).toContain("{`상위 ${topPercentLabel(salaryTopPercent(myComp))}`}");
-    expect(src).toContain("막대도 전체 기준입니다(국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속)");
-    expect(src).toContain("{`상위 ${peerTopPercent(peer[6], grossOfSalary(myComp) / 12)}%`}");
+    expect(src).toContain("막대도 전체 기준으로 셈했습니다(국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속)");
+    // 월 1,000만원부터는 발표된 칸이 하나라 '5% 안' — 전체 상위 0.04% 인 사람을 또래 상위 5% 라고 잘라 말하지 않는다
+    expect(src).toContain('{`${peerTopPercent(peer[6], peerMonthly)}%${peerMonthly >= TOP_BRACKET_FROM ? " 안" : ""}`}');
   });
 });

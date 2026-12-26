@@ -15,7 +15,8 @@ export function peopleAboveText(topPercent: number): string {
   return `근로자 ${crowd} 가운데 ${Math.min(99, Math.max(1, Math.round(count)))}명쯤이 더 많이 받습니다.`;
 }
 
-const TOP_BRACKET_FROM = MONTHLY_PAY_EDGES[MONTHLY_PAY_EDGES.length - 1];
+/** 한 달 보수가 이 금액(만원)부터는 발표된 칸이 하나라 '상위 5% 안'처럼 적는다 */
+export const TOP_BRACKET_FROM = MONTHLY_PAY_EDGES[MONTHLY_PAY_EDGES.length - 1];
 
 /** 또래 안에서 상위 몇 % 인지(정수) — 월 1,000만원부터는 발표된 칸이 하나라 그 칸의 비중을 올린 값(그 안의 자리는 자료에 없다) */
 export function peerTopPercent(shares: readonly number[], monthlyPay: number): number {

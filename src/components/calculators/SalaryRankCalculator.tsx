@@ -50,8 +50,8 @@ export default function SalaryRankCalculator() {
     [`전체 평균 ${formatManwonKorean(meanManwon)}`, versus(gross, meanManwon), "국세청 연간 총급여"],
     ...(peer ? ([
       [`${peer[2]} 평균 ${formatManwonKorean(peer[3])}`, versus(gross, peer[3]), "국세청 연간 총급여"],
-      [`${peer[1]} 중위 월 ${formatManwonKorean(peer[5])}`, versus(monthly, peer[5]), `${result.meal ? "식대를 뺀 " : ""}내 월급 ${formatManwonKorean(monthly)}`],
-      [`${peer[1]} 안에서 내 위치`, peerPositionText(peer[6], gross / 12), "국가데이터처 2024년 12월"],
+      [`${peer[1]} 중위 월 ${formatManwonKorean(peer[5])}`, versus(monthly, peer[5]), "국가데이터처 2024년 12월"],
+      [`${peer[1]} 안에서 내 위치`, peerPositionText(peer[6], gross / 12), `${result.meal ? "식대를 뺀 " : ""}내 월급 ${formatManwonKorean(monthly)}으로 셈`],
     ] satisfies [string, string, string][]) : ([
       [`한가운데(중위) 약 ${formatManwonKorean(medianManwon)}`, versus(gross, medianManwon), "상위 50% 자리, 셈한 값"],
     ] satisfies [string, string, string][])),
@@ -93,7 +93,7 @@ export default function SalaryRankCalculator() {
               value={salary}
               onValueChange={setSalary}
               maxLength={13}
-              placeholder="5,000"
+              placeholder="예: 5,000"
               className="w-full rounded-2xl border bg-white py-4 pl-4 pr-16 text-right text-3xl font-black tracking-tight text-navy"
             />
             <span aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-base font-bold text-muted-blue">만원</span>

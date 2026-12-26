@@ -497,7 +497,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
 
           {/* 이 연봉은 상위 몇 % 인지 한 줄 — 마지막 광고(MultiplexAd) 아래 (2026-12-26) */}
           <div data-msy-module="job-pay-rank" className="mt-8">
-            <PayRankLine label="연봉" manwon={job.salary.overall} basis="salary" />
+            <PayRankLine label={`${job.name} 평균 연봉(자체 참고값)`} manwon={job.salary.overall} basis="salary" />
           </div>
           {/* INDEXING-07: 같은 직업의 급여 가이드 한 줄 — 마지막 광고(MultiplexAd) 아래 */}
           {guideLink && (

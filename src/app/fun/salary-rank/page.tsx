@@ -40,7 +40,7 @@ export default function SalaryRankPage() {
  연봉 상위 퍼센트 계산기
  </h1>
  <p className="text-base sm:text-lg text-faint-blue font-medium">
- {`연봉 5,000만원은 상위 ${label(5_000)}, 7,000만원은 ${label(7_000)}, 1억원은 ${label(10_000)}입니다. 내 연봉을 넣으면 근로자 ${people} 가운데 어디쯤인지 바로 나옵니다.`}
+ {`연봉 5,000만원은 상위 ${label(5_000)}, 7,000만원은 ${label(7_000)}, 1억원은 ${label(10_000)}입니다(국세청 ${year}년 귀속). 내 연봉을 넣으면 근로자 ${people} 가운데 어디쯤인지 바로 나옵니다.`}
  </p>
  </div>
 

@@ -34,6 +34,10 @@ export default function RegionDistrictPay({ region }: { region: RegionProfile })
           strongRow={home ? rows.findIndex(([name]) => name === home) : undefined}
         />
       )}
+      {/* 인천광역시 제물포구ㆍ영종구 및 검단구 설치 등에 관한 법률(2026-07-01 시행): 중구·동구를 없애고 서구에서 검단구를 떼어 냈다 */}
+      {province === "인천" && (
+        <p className="mt-3 text-xs leading-6 text-muted-blue">인천의 중구·동구·서구는 2026년 7월 1일 제물포구·영종구·서구·검단구로 바뀌었습니다. {year}년 통계라 옛 이름으로 실었습니다.</p>
+      )}
       {province === "제주" && (
         <p className="mt-3 text-xs leading-6 text-muted-blue">제주시와 서귀포시는 발표된 표에 이름이 서로 바뀌어 있어, 2024년 귀속 표의 인원에 맞춰 바로잡았습니다.</p>
       )}

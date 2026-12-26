@@ -9,7 +9,7 @@ import {
  calculatePathToGoal,
  SalaryEvent,
 } from "@/lib/futureCalculator";
-import { salaryData } from "@/lib/salaryData";
+import { salaryStatIn } from "@/lib/salaryData";
 import CurrencyInput from "./CurrencyInput";
 import {
  LineChart,
@@ -28,8 +28,7 @@ import NumberInput from "@/components/NumberInput";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 
-// 직군·경력별 자료는 없어 국세청 전체 근로자 통계 하나만 비교선으로 쓴다. 앞으로의 값은 입력한 상승률로 똑같이 올린 것이라 이름에 밝힌다.
-const referenceStats = salaryData["all-all-all-all"];
+// 직군·경력별 자료는 없어 국세청 전체 근로자 통계 하나만 비교선으로 쓴다. 통계의 해부터 입력한 상승률로 똑같이 올린 값이라 이름에 밝힌다.
 
 type CalculatorMode = "predict" | "goal";
 
@@ -48,7 +47,7 @@ export default function FutureSalaryCalculator() {
  const futureSalaries = useMemo(() => {
  if (mode === "predict") {
  const salary = Number(currentSalary.replace(/,/g, ""));
- return calculateFutureSalary(salary, years, baseRate, events, referenceStats);
+ return calculateFutureSalary(salary, years, baseRate, events, salaryStatIn(new Date().getFullYear(), baseRate));
  }
  return [];
  }, [mode, currentSalary, years, baseRate, events]);

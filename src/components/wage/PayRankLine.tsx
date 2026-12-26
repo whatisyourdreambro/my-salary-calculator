@@ -4,7 +4,7 @@ import { OFFICIAL_WAGE_STATS, grossTopPercent, salaryTopPercent, topPercentLabel
 import { formatManwonKorean } from "@/lib/manwonFormat";
 
 interface PayRankLineProps {
-  /** 금액 앞에 적는 말 — "연봉", "삼성전자 직원 평균 급여" */
+  /** 금액 앞에 적는 말 — 누구의 금액이고 추정인지까지. "삼성전자 직원 평균 급여", "간호사 평균 연봉(자체 참고값)" */
   label: string;
   manwon: number;
   /** gross = 비과세를 뺀 급여(공시·통계의 평균), salary = 비과세 식대가 들어 있는 연봉 */

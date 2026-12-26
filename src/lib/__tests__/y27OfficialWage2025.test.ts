@@ -42,6 +42,7 @@ import { getStaticMonthlyAmounts } from "@/lib/monthlyStaticParams";
 import { regionAverage, sortByAverage, topDistricts } from "@/lib/regionAverage";
 import { peerPositionText, peopleAboveText, peopleKorean, salaryPageAmount, typedManwon, versus } from "@/lib/salaryRankText";
 import { SALARY_STATIC_AMOUNTS } from "@/lib/salaryStaticAmounts.generated";
+import { searchEntries } from "@/lib/searchIndex";
 import { payAtTopPercent, topPercentAt, topPercentInBrackets } from "@/lib/wageCurve";
 import { curve2025, inputs, linesOf, proof, renderFiles } from "../../../scripts/gen-wage-stats";
 
@@ -232,7 +233,7 @@ describe("화면", () => {
   it("/fun/salary-rank: 누르기 전에는 광고 없이 답과 표가 먼저 보인다", () => {
     const html = render(SalaryRankPage);
     expect(ads(html)).toEqual([]);
-    expect(text(html)).toContain("연봉 5,000만원은 상위 33.5%, 7,000만원은 19.4%, 1억원은 8.7%입니다.");
+    expect(text(html)).toContain("연봉 5,000만원은 상위 33.5%, 7,000만원은 19.4%, 1억원은 8.7%입니다(국세청 2025년 귀속).");
     expect(html).not.toMatch(/NaN|undefined|Infinity/);
   });
 
@@ -276,6 +277,20 @@ describe("화면", () => {
     expect(await region("busan")).not.toContain("이름이 서로 바뀌어 있어");
   });
 
+  it("인천 쪽은 2026년에 바뀐 구 이름을, 지역 쪽의 업계 금액은 추정임을 밝힌다", async () => {
+    expect(text(await region("incheon"))).toContain("2026년 7월 1일 제물포구·영종구·서구·검단구로 바뀌었습니다. 2025년 통계라 옛 이름으로 실었습니다.");
+    const seoul = text(await region("seoul"));
+    expect(seoul).not.toContain("제물포구");
+    expect(seoul).toMatch(/IT·소프트웨어\s+추정 [\d,]+만원 →/);
+  });
+
+  it("직업·업계의 자체 금액은 국세청 비율 옆에서 추정·참고값이라고 적는다", () => {
+    const read1 = (file: string) => read(file).match(/<PayRankLine label=\{`([^`]+)`\}/)?.[1];
+    expect(read1("src/app/job/[slug]/page.tsx")).toBe("${job.name} 평균 연봉(자체 참고값)");
+    expect(read1("src/app/industry/[slug]/page.tsx")).toBe("${industry.name} 추정 평균 연봉");
+    expect(text(render(PayRankLine, { label: "간호사 평균 연봉(자체 참고값)", manwon: 4_500, basis: "salary" }))).toContain("간호사 평균 연봉(자체 참고값) 4,500만원은 전체 근로자 가운데 상위 38.9%입니다(국세청 2025년 귀속, 식대 포함).");
+  });
+
   it("지역 목록은 공식 평균이 높은 곳부터이고 추정인 두 곳은 맨 뒤에 밝혀 둔다", () => {
     const sorted = sortByAverage(regionsData);
     expect(sorted.slice(0, 4).map(({ id }) => id)).toEqual(["seoul", "sejong", "ulsan", "gyeonggi"]);
@@ -316,10 +331,17 @@ describe("화면", () => {
     for (const html of blocks) expect(html).not.toMatch(/NaN|undefined|Infinity/);
   });
 
+  it("사이트 안 검색에서 사람들이 치는 말로 세 쪽을 찾는다", () => {
+    const first = (query: string) => searchEntries(query, 1)[0]?.href;
+    for (const query of ["평균 연봉", "나이별 평균 연봉", "직장인 평균 연봉", "30대 평균 연봉", "50대 평균 연봉"]) expect(first(query), query).toBe("/career-stages-2026");
+    for (const query of ["내 연봉 순위", "연봉 순위 계산기", "연봉 상위 몇 프로", "상위 퍼센트"]) expect(first(query), query).toBe("/fun/salary-rank");
+    expect(first("연봉 백분위")).toBe("/fun/rank");
+  });
+
   it("질문과 답은 화면에 그대로 보이고 숫자는 자료와 같다", () => {
     for (const [html, faq] of [[render(SalaryRankTables), SALARY_RANK_FAQ], [render(PercentileTables), PERCENTILE_FAQ]] as const)
       for (const { question, answer } of faq) { expect(html).toContain(question); expect(html).toContain(answer); }
-    expect(SALARY_RANK_FAQ[1].answer).toBe("상위 8.7%입니다. 총급여가 1억원을 넘은 사람은 2025년에 173만 5,725명으로 전체의 8.16%였고, 2024년에는 7.33%였습니다.");
+    expect(SALARY_RANK_FAQ[1].answer).toBe("상위 8.7%입니다(식대 월 20만원을 뺀 총급여 9,760만원으로 셈). 총급여가 1억원을 넘은 사람은 2025년에 173만 5,725명으로 전체의 8.16%였고, 2024년에는 7.33%였습니다.");
     expect(PERCENTILE_FAQ[1].answer).toContain("2024년 귀속 발표 자료에서 상위 1%인 21만 785명의 평균은 3억 4,630만원이었습니다.");
   });
 
