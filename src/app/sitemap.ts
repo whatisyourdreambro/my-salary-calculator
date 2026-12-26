@@ -13,6 +13,8 @@ import { regionsData } from '@/data/regionsData';
 import { reportsRegistry } from '@/data/reportsRegistry';
 import { STATIC_LAST_MODIFIED, latestContentDate } from '@/config/siteDates';
 import { PAY_2027_PAGES_MODIFIED } from '@/lib/payTablesFull2027';
+import { RANK_NAV, rankPath } from '@/data/rankPay/nav';
+import { rankPagesModified } from '@/lib/rankPay';
 import { companyPageModified } from '@/lib/pageModified';
 import { getGuideModifiedDate } from '@/lib/guideDates';
 import { getGuideSitemapDate } from '@/lib/guideSitemapDates';
@@ -922,7 +924,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
  priority: 0.7,
  }));
 
- return [...staticUrls, ...guideUrls, ...enGuideUrls, ...salaryUrls, ...companyUrls, ...glossaryUrls, ...qnaUrls, ...jobUrls, ...industryUrls, ...regionUrls, ...reportUrls, ...tableUrls].map(entry => {
+ // 계급·급수별 월급 29쪽 (2026-12-26) — 수정일은 처음 낸 날, 그 묶음의 2027년 봉급표가 들어오면 표를 확인한 날
+ const rankPayUrls: MetadataRoute.Sitemap = RANK_NAV.map((rank) => ({
+ url: `${baseUrl}${rankPath(rank)}`,
+ lastModified: new Date(`${rankPagesModified(rank.family)}T00:00:00+09:00`),
+ changeFrequency: 'monthly' as ChangeFrequency,
+ priority: 0.7,
+ }));
+
+ return [...staticUrls, ...guideUrls, ...enGuideUrls, ...salaryUrls, ...companyUrls, ...glossaryUrls, ...qnaUrls, ...jobUrls, ...industryUrls, ...regionUrls, ...reportUrls, ...tableUrls, ...rankPayUrls].map(entry => {
    const revised = pageContentRevision(new URL(entry.url).pathname);
    return revised ? { ...entry, lastModified: latestContentDate(new Date(entry.lastModified!), revised) } : entry;
  });

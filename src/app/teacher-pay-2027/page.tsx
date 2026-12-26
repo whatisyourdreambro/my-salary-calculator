@@ -57,6 +57,7 @@ import {
   teacherRaiseRange,
 } from "@/lib/payTablesFull2027";
 import { PAY_2027_PAGES_PUBLISHED } from "@/config/siteDates";
+import RankPayLinks from "@/components/RankPayLinks";
 
 const fmt = won;
 const pct = ratePct(RAISE_2027_BUDGET);
@@ -586,6 +587,9 @@ export default function TeacherPay2027Page() {
 
         {/* 세후 표·1월과 2월 입금액·신규 교사 첫 월급·기간제 교사 (2026-12-26) — 모든 광고 아래 페이지 맨 끝 */}
         <PaySections />
+
+        {/* 계급별 월급 쪽으로 가는 표 (2026-12-26) — 모든 광고 아래 맨 끝 */}
+        <RankPayLinks family="teacher" className="mt-12" />
       </div>
     </main>
   );
