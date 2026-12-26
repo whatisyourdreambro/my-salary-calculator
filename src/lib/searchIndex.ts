@@ -17,6 +17,8 @@ import { BONUS_CALCS } from "@/data/bonusCalcHub";
 import { nearestStaticMonthlyAmount } from "@/lib/monthlyStaticParams";
 import { normalizeSearch, parseSearchAmount, scoreLoose, scoreSearch, searchTokens, type SearchDoc } from "@/lib/searchMatch";
 import { SEARCH_INDUSTRIES, SEARCH_JOBS, SEARCH_REGIONS, type SearchTopic } from "@/lib/searchTopics";
+// 계급·급수별 월급 29쪽의 이름표(순수 데이터, 봉급표와 계산 엔진은 싣지 않는다)
+import { RANK_NAV, rankPath } from "@/data/rankPay/nav";
 
 export type SearchCategory =
  | "계산기"
@@ -309,6 +311,17 @@ const payTopicEntries: SearchEntry[] = [
  ...topicEntries(SEARCH_REGIONS, "/region", (name) => `${name} 평균 연봉`, "지역 평균 연봉과 주요 회사"),
 ];
 
+// 계급·급수별 월급 (2026-12-26) — "대위 월급"·"순경 실수령액"·"8급 공무원 월급"이 그 계급의 쪽으로 간다
+const rankPayEntries: SearchEntry[] = RANK_NAV.map((rank) => ({
+ title: `${rank.name} 월급`,
+ href: rankPath(rank),
+ category: "연봉" as const,
+ description: "세후 실수령액·수당·승진 기간",
+ priority: 1,
+ ...(rank.aliases ? { keywords: rank.aliases.join("|") } : {}),
+ name: rank.name,
+}));
+
 export const searchIndex: SearchEntry[] = [
  ...toolPages,
  ...seasonPages.map(withBonusKeywords),
@@ -320,6 +333,7 @@ export const searchIndex: SearchEntry[] = [
  ...companyEntries,
  ...bonusCalcEntries.map(withBonusKeywords),
  ...payTopicEntries,
+ ...rankPayEntries,
 ];
 
 /** 친 금액에 가장 가까운 금액 쪽 — 연봉은 500만~2억원, 월급은 160만~2,000만원에만 쪽이 있다 */

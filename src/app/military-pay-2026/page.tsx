@@ -32,6 +32,7 @@ import MilitaryPayFullTable from "@/components/MilitaryPayFullTable";
 import SavingsCalc from "./SavingsCalc";
 import Budget2027Section from "./Budget2027Section";
 import OfficerPaySections from "./OfficerPaySections";
+import RankPayLinks from "@/components/RankPayLinks";
 
 const fmt = (n: number) => n.toLocaleString("ko-KR");
 /** 만원 표기 — 1,500,000 → 150, 1,558,500 → 155.85 */
@@ -364,6 +365,9 @@ export default function MilitaryPay2026Page() {
             <OfficerPaySections />
 
             <Budget2027Section />
+
+            {/* 계급별 월급 쪽으로 가는 표 (2026-12-26) — 모든 광고 아래 맨 끝 */}
+            <RankPayLinks family="military" className="mt-12" />
           </div>
 
           {/* Desktop sticky sidebar — civil-servant 동일 조합 */}

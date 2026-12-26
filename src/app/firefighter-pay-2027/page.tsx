@@ -59,6 +59,7 @@ import {
 import { ALLOWANCE_2027_CONFIRMED, RULES_DRAFT_2027, RULES_IN_FORCE_2027, man, payCase, unitPrices, won, type PublicPayCase } from "@/lib/publicPay2027";
 import { PAY_2027_PAGES_PUBLISHED } from "@/config/siteDates";
 import PaySections from "./PaySections";
+import RankPayLinks from "@/components/RankPayLinks";
 
 const fmt = won;
 const pct = ratePct(RAISE_2027_BUDGET);
@@ -612,6 +613,9 @@ export default function FirefighterPay2027Page() {
 
         {/* 부서별 세후·교대근무 초과수당·1월 월급 (2026-12-26) — 모든 광고 아래 페이지 맨 끝 */}
         <PaySections />
+
+        {/* 계급별 월급 쪽으로 가는 표 (2026-12-26) — 모든 광고 아래 맨 끝 */}
+        <RankPayLinks family="fire" className="mt-12" />
       </div>
     </main>
   );

@@ -92,6 +92,9 @@ const MODULES: Record<string, string[]> = {
   "src/app/job/page.tsx": ["job-hub"],
   // 2026-11-18 R5 JOBS (RL-55, 10월 MI-13 재착지) — 공기업 업종 MultiplexAd 뒤 공기업·공공기관 연봉 계산기 링크
   "src/app/industry/[slug]/page.tsx": ["industry-list", "industry-after-ads", "industry-disclosed"],
+  // 2026-12-26 — 계급·급수별 월급 쪽으로 가는 표(봉급표 다섯 쪽과 계급별 쪽의 맨 아래), 9·7·5급 직업 쪽의 호봉표
+  "src/components/RankPayLinks.tsx": ["rank-pay-links"],
+  "src/components/JobStepPay.tsx": ["job-step-pay"],
   // 2026-12-25 — 지역 쪽 마지막 광고 아래 공시 평균 급여 표
   "src/app/region/[slug]/page.tsx": ["region-disclosed"],
 };
