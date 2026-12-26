@@ -71,7 +71,7 @@ describe("calc-02-F16 현행 요율 포인터 표면 — 금액과 연도 문구
   it("명절 상여 본문의 연도는 표를 셈한 2027년 요율이다", async () => {
     const { metadata } = await import("@/app/calc/holiday-bonus/page");
     expect(String(metadata.description)).toContain("2027년 2월 6~9일");
-    expect(await html(() => import("@/app/calc/holiday-bonus/page"))).toContain("표는 2027년 요율, 본인 1명 기준입니다.");
+    expect(await html(() => import("@/app/calc/holiday-bonus/page"))).toContain("2027년 요율, 본인 1명 기준입니다.");
   });
 
   it("인센티브 메타·하단 안내의 연도 = 현행 요율 연도", async () => {

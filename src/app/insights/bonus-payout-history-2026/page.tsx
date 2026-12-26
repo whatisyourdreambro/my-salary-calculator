@@ -136,9 +136,9 @@ export default function BonusPayoutHistoryReport() {
             <span>머니샐러리 데이터 리포트 — 성과급 지급률 전수</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4 leading-[1.18]">
-            2027 대기업 성과급 지급일·지급률
+            2027 대기업 성과급 지급일
             <span className="block text-xl sm:text-2xl mt-2 text-electric">
-              회사 {companyCount}곳, 최근 지급일과 세후
+              회사 {companyCount}곳 지급률과 세후 금액
             </span>
           </h1>
           <PublishedMeta

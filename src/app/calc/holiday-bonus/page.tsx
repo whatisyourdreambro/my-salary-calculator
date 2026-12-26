@@ -131,7 +131,8 @@ export default function HolidayBonusPage() {
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">
               설 상여금 세후 금액표
             </h2>
-            <table className="ms-tight-table w-full text-sm tabular-nums">
+            {/* 표 높이는 종전 목록(다섯 줄) 이하 — 줄 간격을 줄여 바로 아래 광고가 내려가지 않게 한다 */}
+            <table className="ms-tight-table my-4 w-full text-sm tabular-nums [&_td]:py-1 [&_th]:pb-1">
               <thead>
                 <tr>
                   <th>상여금</th>
@@ -159,7 +160,7 @@ export default function HolidayBonusPage() {
                 (국민연금법 시행령 제3조 — 소득세법 제20조 근로소득 − 비과세, 국민건강보험법 제70조·시행령 제33조 — 보수에 상여 포함).
                 비정기 격려금이면 연금이 빠질 수 있다던 종전 문장은 틀렸다. InArticleAd 위 — 종전 문단보다 모든 폭에서 줄 수가 같거나 적다. */}
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              표는 2027년 요율, 본인 1명 기준입니다. 상여금은 연봉에 더해 소득세를 매기고 국민연금(연봉 7,908만원까지)·건강보험·고용보험료를 뗍니다. <strong>정기 상여금</strong>이든 <strong>비정기 격려금</strong>이든 같습니다.
+              2027년 요율, 본인 1명 기준입니다. 상여금은 연봉에 더해 소득세를 매기고 국민연금(연봉 7,908만원까지)·건강보험·고용보험료를 뗍니다. <strong>정기 상여금</strong>이든 <strong>비정기 격려금</strong>이든 같습니다.
             </p>
           </article>
 
