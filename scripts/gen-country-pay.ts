@@ -29,6 +29,7 @@ interface RawPay extends RawSource {
   period: string;
   note?: string;
   quote?: string;
+  also_read?: { address: string; read_at: string }[];
   computed_won: { amount: number; rate_period: string | null };
   by_age?: Json[];
 }
@@ -109,7 +110,7 @@ const PAY: readonly (readonly [string, string, string, string, string])[] = [
   ["TWN", "한 해 총임금 중위", "중위", "2025년", "위와 같음"],
   ["SGP", "직원의 한 달 평균 임금", "평균", "2025년", "국민과 영주권자. 평균은 상여를 더하고 회사가 넣는 연금 적립금은 뺀 금액, 중위는 전일제의 소득에 그 적립금까지 더한 금액"],
   ["SGP", "전일제로 일하는 주민의 한 달 소득 중위(회사 적립금 포함)", "중위", "2026년 중반", "위와 같음"],
-  ["HKG", "한 달 임금 중위", "중위", "2025년 5~6월", "공무원과 농림어업을 뺀 사업체 직원. 연말 상여는 빠짐. 평균 금액은 찾지 못함"],
+  ["HKG", "한 달 임금 중위", "중위", "2025년 5~6월", "공무원, 농림어업, 함께 사는 가사도우미를 뺀 사업체 직원. 연말 상여는 빠짐. 평균 금액은 찾지 못함"],
   ["MYS", "한 달 임금 평균", "평균", "2025년", "전일제로 일하는 말레이시아 국민. 상여는 빠짐"],
   ["MYS", "한 달 임금 중위", "중위", "2025년", "위와 같음"],
   ["THA", "직원의 한 달 평균 임금", "평균", "2026년 3분기", "임금을 받는 직원의 기본급. 연장수당과 상여는 빠짐"],
@@ -134,14 +135,14 @@ const PAY: readonly (readonly [string, string, string, string, string])[] = [
   ["RUS", "직원의 한 달 평균 임금(1~8월)", "평균", "2026년 1~8월", "러시아 기관과 기업의 직원. 2025년 한 해 평균은 10만 1,784루블"],
 ];
 
-/** 지역이나 묶음 하나의 월 금액 — 자료의 비고(note)에 적힌 숫자. [나라, 비고가 있는 줄, 이름, 금액, 비고에 있어야 하는 글자] */
-const PLACES: readonly (readonly [string, string, string, number, string])[] = [
+/** 지역이나 묶음 하나의 월 금액 — 자료의 비고(note)에 적힌 숫자. [나라, 비고가 있는 줄, 이름, 금액, 비고에 있어야 하는 글자, 그 숫자가 다른 글에 있으면 함께 읽은 글의 주소와 이름] */
+const PLACES: readonly (readonly [string, string, string, number, string, (readonly [string, string])?])[] = [
   ["VNM", "임금을 받는 사람의 한 달 평균 소득", "도시", 11_200_000, "도시 1,120만 동"],
   ["VNM", "임금을 받는 사람의 한 달 평균 소득", "농촌", 9_200_000, "농촌 920만 동"],
   ["THA", "직원의 한 달 평균 임금", "방콕", 21_272, "방콕 21,272바트"],
   ["PHL", "전일제 시급·월급제 직원의 한 달 평균 임금", "마닐라 수도권", 29_310, "마닐라 수도권 29,310페소"],
   ["PHL", "전일제 시급·월급제 직원의 한 달 평균 임금", "세부가 있는 중부 비사야", 19_084, "중부 비사야 19,084페소"],
-  ["IDN", "직원의 한 달 평균 임금(세후)", "자카르타", 5_910_000, "자카르타 591만 루피아"],
+  ["IDN", "직원의 한 달 평균 임금(세후)", "자카르타", 5_910_000, "자카르타 591만 루피아", ["databoks.katadata.co.id", "인도네시아 통계청(BPS), 카타다타 보도"]],
 ];
 
 /** 최저임금 줄 — [나라, 자료의 what_ko(앞부분), 표에 쓰는 이름, 시행일을 쉬운 말로, 덧붙일 말] */
@@ -157,7 +158,7 @@ const WAGES: readonly (readonly [string, string, string, string, string?])[] = [
   ["CAN", "브리티시컬럼비아주 최저임금", "캐나다 브리티시컬럼비아주", "2026년 6월부터"],
   ["USA", "연방 최저임금", "미국 연방", "2009년 7월부터", "주 금액이 더 높으면 주 금액"],
   ["USA", "캘리포니아주 최저임금", "미국 캘리포니아주", "2027년 1월부터"],
-  ["USA", "뉴욕주 최저임금(뉴욕시·롱아일랜드·웨스트체스터)", "미국 뉴욕시와 그 둘레", "2027년에도 같은 금액"],
+  ["USA", "뉴욕주 최저임금(뉴욕시·롱아일랜드·웨스트체스터)", "미국 뉴욕시와 그 둘레", "2027년 1월에도 같은 금액"],
   ["JPN", "최저임금 전국 가중평균(2026년도)", "일본 전국 평균", "2026년 10~12월부터"],
   ["JPN", "도쿄 최저임금(가장 높음)", "일본 도쿄", "2026년 10월부터", "가장 높음. 가장 낮은 미야자키는 1,085엔"],
   ["JPN", "오사카 최저임금", "일본 오사카", "2026년 10월부터"],
@@ -165,13 +166,13 @@ const WAGES: readonly (readonly [string, string, string, string, string?])[] = [
   ["HKG", "최저임금", "홍콩", "2026년 5월부터"],
   ["CHN", "상하이 월 최저임금(가장 높음)", "중국 상하이", "2025년 7월부터", "중국에서 가장 높음"],
   ["CHN", "베이징 월 최저임금", "중국 베이징", "2025년 9월부터", "시간제는 27.7위안으로 중국에서 가장 높음"],
-  ["MYS", "월 최저임금", "말레이시아", "2025년 2월부터", "2027년 6월부터 2,000링깃으로 올린다고 발표"],
+  ["MYS", "월 최저임금", "말레이시아", "2025년 2월부터", "보도에 따르면 2027년 6월부터 2,000링깃"],
   ["IDN", "자카르타 월 최저임금(주 최저임금 가운데 가장 높음)", "인도네시아 자카르타", "2027년 1월부터"],
   ["IDN", "발리 월 최저임금", "인도네시아 발리", "2027년 1월부터", "보도로 확인"],
   ["RUS", "월 최저임금", "러시아", "2027년 1월부터"],
   ["VNM", "1지역(하노이·호찌민·하이퐁 시내 등) 월 최저임금", "베트남 하노이 등 1지역", "2027년 1월부터", "2026년 531만 동에서 오름. 가장 낮은 4지역은 404만 동"],
   ["THA", "하루 최저임금(가장 높음: 방콕, 촌부리, 푸껫 등)", "태국 방콕", "2025년 7월부터", "가장 높음. 가장 낮은 곳은 337바트"],
-  ["PHL", "마닐라 수도권 하루 최저임금(농업 아님)", "필리핀 마닐라 수도권", "2026년 9월부터"],
+  ["PHL", "마닐라 수도권 하루 최저임금(농업 아님)", "필리핀 마닐라 수도권", "2026년 9월부터", "농업과 직원 15명 이하 가게는 718페소"],
   ["PHL", "세부 등 7지역 하루 최저임금(1급지)", "필리핀 세부시", "2026년 10월부터"],
 ];
 /** 비고나 질문에만 쓰는 최저임금 — [나라, 자료의 what_ko, 이름] */
@@ -260,11 +261,14 @@ function main() {
       won: same(`${code} ${label}`, toWon(r.amount, r.currency, year), r.computed_won.amount), who, source: source(r),
     };
   });
-  const places = PLACES.map(([code, what, place, amount, text]) => {
+  const places = PLACES.map(([code, what, place, amount, text, other]) => {
     const r = pickPay(code, what);
     if (!r.note?.includes(text)) errors.push(`${code} ${place}: 비고에 '${text}' 가 없음`);
     const year = rateYear(r.computed_won.rate_period);
-    return { country: code, place, amount, currency: r.currency, per: r.per, rateYear: year, won: toWon(amount, r.currency, year), source: source(r) };
+    const read = other && r.also_read?.find((x) => x.address.includes(other[0]));
+    if (other && !read) errors.push(`${code} ${place}: 함께 읽은 글 ${other[0]} 가 없음`);
+    const from = read ? { ...r, publisher: other[1], address: read.address, read_at: read.read_at } : r;
+    return { country: code, place, amount, currency: r.currency, per: r.per, rateYear: year, won: toWon(amount, r.currency, year), source: source(from) };
   });
   const usa = pickPay("USA", "전일제 근로자의 주급 중위");
   const usaByAge = (usa.by_age as { age: string; median_week_usd: number }[]).filter((r) => r.age !== "16~24세")
@@ -296,6 +300,7 @@ function main() {
   for (const [code, what, text] of [
     ["VNM", "1지역(하노이·호찌민·하이퐁 시내 등) 월 최저임금", "5.310.000 | 5.700.000"],
     ["CHN", "베이징 월 최저임금", "시간제 최저임금 27.7위안은 전국에서 가장 높다"],
+    ["PHL", "마닐라 수도권 하루 최저임금(농업 아님)", "농업, 직원 15명 이하 소매·서비스업 등은 718페소"],
   ] as const) {
     const r = country(code).minimum_wage!.rows.find((x) => x.what_ko === what);
     if (!`${r?.quote} ${r?.note}`.includes(text)) errors.push(`${code} 최저임금: 자료에 '${text}' 가 없음`);

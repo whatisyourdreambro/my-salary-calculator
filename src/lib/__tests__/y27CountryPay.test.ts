@@ -210,6 +210,13 @@ describe("출처", () => {
     const press = [...nationalPay.filter((r) => r.source.kind === "press"), ...minimumWages.filter((r) => r.source.kind === "press")];
     expect(press.map((r) => ("label" in r ? `${r.country} ${r.label}` : r.place)).sort()).toEqual(["IDN 평균", "스위스 제네바주", "인도네시아 발리"].sort());
     for (const r of press) expect("who" in r ? r.who : r.note, "label" in r ? r.label : r.place).toContain("보도");
+    // 관보에 아직 없는 인상 예정액은 보도로만 확인했다
+    expect(minimumWages.find((r) => r.place === "말레이시아")!.note).toBe("보도에 따르면 2027년 6월부터 2,000링깃");
+  });
+
+  it("지역 월급의 출처는 그 숫자가 적힌 글이다 — 자카르타는 전국 평균과 다른 보도", () => {
+    expect(placeRow("자카르타").source).toMatchObject({ kind: "press", url: expect.stringContaining("databoks.katadata.co.id") });
+    expect(payRow("IDN", "평균").source.url).toContain("kontan.co.id");
   });
 });
 

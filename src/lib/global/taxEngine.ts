@@ -12,7 +12,8 @@
 //          장애보험료 1.3%(상한 없음) https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/
 //   일본   급여소득공제 https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm , 기초공제 …/1199.htm , 세율 …/2260.htm (令和8年分),
 //          도쿄 건강보험 9.85%·아동 지원금 0.23%·후생연금 18.3% 와 표준보수월액 https://www.kyoukaikenpo.or.jp/assets/R8_13tokyo.pdf ,
-//          고용보험 직원 몫 0.5% https://www.mhlw.go.jp/content/001692566.pdf , 주민세 https://www.tax.metro.tokyo.lg.jp/kazei/life/kojin_ju
+//          고용보험 직원 몫 0.5% https://www.mhlw.go.jp/content/001692566.pdf , 주민세 https://www.tax.metro.tokyo.lg.jp/kazei/life/kojin_ju ,
+//          소득이 많을 때 주민세 기초공제 29만·15만 엔 https://www.nishi.or.jp/kurashi/shizei/kojinshiminzei/kisotishiki/juminshotoku-sa.html
 //   싱가포르 거주자 세율 https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates ,
 //          근로소득 공제 1,000싱가포르달러, 외국인은 중앙적립기금(CPF)을 내지 않음 https://www.cpf.gov.sg/employer/employer-obligations/who-should-receive-cpf-contributions
 // 규정을 읽은 날 2026-12-26. 세 나라의 2027년 숫자는 여기에 섞지 않는다 — 해를 바꾸려면 OVERSEAS_RULES_YEAR 와 아래 표를 함께 고친다.
@@ -129,14 +130,20 @@ export const JAPAN_INCOME_BRACKETS: readonly Bracket[] = [
 export const japanIncomeTax = (taxable: number) =>
   floorTo(Math.round(progressiveTax(floorTo(taxable, 1_000), JAPAN_INCOME_BRACKETS) * 1.021), 100);
 
+/** 주민세 기초공제 — [급여소득이 이 금액 이하이면, 공제]. 소득이 2,400만 엔을 넘으면 줄고 2,500만 엔을 넘으면 없다 */
+const JAPAN_RESIDENT_BASIC_DEDUCTION: readonly (readonly [number, number])[] = [
+  [24_000_000, 430_000], [24_500_000, 290_000], [25_000_000, 150_000], [Infinity, 0],
+];
+
 /**
- * 주민세(도쿄) — 소득에 10%, 조정공제(본인 기초공제 차이 5만 엔의 5%, 과세소득 200만 엔을 넘어도 2,500엔), 균등분 4,000엔과 산림환경세 1,000엔.
- * 이듬해에 나오는 세금이지만 같은 소득에 매기므로 그해 부담으로 본다.
- * @param deductions 사회보험료 등 소득공제 — 본인 기초공제 43만 엔은 이 안에서 더한다
+ * 주민세(도쿄) — 소득에 10%, 조정공제(본인 기초공제 차이 5만 엔의 5%, 과세소득 200만 엔을 넘어도 2,500엔. 소득 2,500만 엔을 넘으면 없음),
+ * 균등분 4,000엔과 산림환경세 1,000엔. 이듬해에 나오는 세금이지만 같은 소득에 매기므로 그해 부담으로 본다.
+ * @param deductions 사회보험료 등 소득공제 — 본인 기초공제는 이 안에서 더한다
  */
 export function japanResidentTax(employmentIncome: number, deductions: number): number {
-  const taxable = floorTo(employmentIncome - deductions - 430_000, 1_000);
-  const credit = Math.min(50_000, taxable) * 0.05;
+  const basic = JAPAN_RESIDENT_BASIC_DEDUCTION.find(([upTo]) => employmentIncome <= upTo)![1];
+  const taxable = floorTo(employmentIncome - deductions - basic, 1_000);
+  const credit = basic === 0 ? 0 : Math.min(50_000, taxable) * 0.05;
   return Math.max(0, taxable * 0.1 - credit) + 5_000;
 }
 

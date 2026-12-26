@@ -112,12 +112,12 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-/** 첫 광고 아래 네 칸 — 가장 많이 찾는 네 나라의 한 달 평균 */
+/** 첫 광고 아래 네 칸 — 가장 많이 찾는 네 나라의 한 달 평균. 나라마다 세는 사람이 달라 누구의 평균인지 칸마다 적는다(한 줄을 넘기면 아래 광고가 밀린다) */
 const TILES = [
-  { id: "usa", name: "미국", what: "한 달 평균", row: usaMean },
-  { id: "japan", name: "일본", what: "한 달 평균", row: japanMean },
-  { id: "china", name: "중국", what: "한 달, 비사영 단위", row: chinaPublic },
-  { id: "vietnam", name: "베트남", what: "한 달 평균", row: vietnam },
+  { id: "usa", name: "미국", what: "시간제 포함 평균", row: usaMean },
+  { id: "japan", name: "일본", what: "시간제 포함 평균", row: japanMean },
+  { id: "china", name: "중국", what: "비사영 단위 평균", row: chinaPublic },
+  { id: "vietnam", name: "베트남", what: "임금 근로자 평균", row: vietnam },
 ];
 
 const COUNTRY_LINKS: readonly { href: string; label: string }[] = [
@@ -155,6 +155,8 @@ const jakarta = placeRow("자카르타");
 
 const [japan500, japan1000] = [localNet("JP", 5_000_000), localNet("JP", 10_000_000)];
 const usa100 = localNet("US", 100_000);
+/** 세후는 가정을 둔 계산이라 질문의 답에는 끝자리를 접어 적는다 */
+const about = (amount: number, unit: number) => Math.round(amount / unit) * unit;
 
 const FAQ_ITEMS = [
   {
@@ -167,7 +169,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "일본과 한국 가운데 어디가 월급이 많나요?",
-    answer: `OECD 2025년 자료로는 한국이 많습니다. 원화로 한 달 평균이 한국 ${manwon(korea.won / 12)}, 일본 ${manwon(japan.won / 12)}이고, 물가를 맞춰도 한국이 앞섭니다. 시간당 최저임금은 2027년 1월 1일에 한국 ${localAmount(koreaWage.amount, "KRW")}, 일본 전국 평균 ${localAmount(japanWage.amount, "JPY")}입니다. 이 금액은 2026년 평균 환율로 ${localAmount(japanWage.won, "KRW")}, 2026년 12월 24일 환율로 ${localAmount(japanWage.wonLast, "KRW")}입니다.`,
+    answer: `OECD 2025년 자료로는 한국이 많습니다. 원화로 한 달 평균이 한국 ${manwon(korea.won / 12)}, 일본 ${manwon(japan.won / 12)}이고, 물가를 맞춰도 한국이 앞섭니다. 시간당 최저임금은 2027년 1월 1일에 한국 ${localAmount(koreaWage.amount, "KRW")}, 일본 전국 평균 ${localAmount(japanWage.amount, "JPY")}입니다. ${localAmount(japanWage.amount, "JPY")}은 2026년 평균 환율로 ${localAmount(japanWage.won, "KRW")}, 2026년 12월 24일 환율로 ${localAmount(japanWage.wonLast, "KRW")}입니다.`,
   },
   {
     question: "세계에서 평균 연봉이 가장 높은 나라는 어디인가요?",
@@ -175,11 +177,11 @@ const FAQ_ITEMS = [
   },
   {
     question: "일본 연봉 500만 엔, 1,000만 엔의 실수령액은 얼마인가요?",
-    answer: `도쿄에 혼자 사는 40세 미만이라면 500만 엔은 1년에 ${localAmount(japan500.net, "JPY")}(한 달 약 ${manwon(japan500.wonPerMonth)}), 1,000만 엔은 ${localAmount(japan1000.net, "JPY")}(한 달 약 ${manwon(japan1000.wonPerMonth)})이 남습니다. ${OVERSEAS_RULES_YEAR}년 기준으로 소득세, 주민세, 건강보험, 후생연금, 고용보험을 뺀 계산입니다.`,
+    answer: `도쿄에 혼자 사는 40세 미만이라면 500만 엔은 1년에 약 ${localAmount(about(japan500.net, 10_000), "JPY")}(한 달 ${manwon(japan500.wonPerMonth)}), 1,000만 엔은 약 ${localAmount(about(japan1000.net, 10_000), "JPY")}(한 달 ${manwon(japan1000.wonPerMonth)})이 남습니다. ${OVERSEAS_RULES_YEAR}년 기준으로 소득세, 주민세, 건강보험, 후생연금, 고용보험을 뺀 계산입니다. 원화는 2026년 평균 환율입니다.`,
   },
   {
     question: "미국 연봉 10만 달러의 실수령액은 얼마인가요?",
-    answer: `캘리포니아에 사는 1인 가구라면 1년에 ${localAmount(usa100.net, "USD")}, 한 달 약 ${manwon(usa100.wonPerMonth)}이 남습니다. ${OVERSEAS_RULES_YEAR}년 기준으로 연방과 주의 소득세, 사회보장세, 메디케어, 주 장애보험료를 뺀 계산입니다. 회사 건강보험료와 퇴직연금은 빼지 않았고, 주 소득세는 주마다 다릅니다.`,
+    answer: `캘리포니아에 사는 1인 가구라면 1년에 약 ${localAmount(about(usa100.net, 1_000), "USD")}, 한 달 약 ${manwon(usa100.wonPerMonth)}이 남습니다. ${OVERSEAS_RULES_YEAR}년 기준으로 연방과 주의 소득세, 사회보장세, 메디케어, 주 장애보험료를 뺀 계산입니다. 회사 건강보험료와 퇴직연금은 빼지 않았고, 주 소득세는 주마다 다릅니다. 원화는 2026년 평균 환율입니다.`,
   },
   {
     question: "최저임금이 가장 높은 나라는 어디인가요?",
@@ -191,7 +193,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "방콕, 마닐라, 세부, 자카르타의 평균 월급은 얼마인가요?",
-    answer: `방콕은 ${localAmount(bangkok.amount, bangkok.currency)}(2026년 3분기)로 약 ${month(bangkok)}입니다. 필리핀은 보도에 따르면 마닐라 수도권이 ${localAmount(manila.amount, manila.currency)}, 세부가 있는 중부 비사야가 ${localAmount(cebu.amount, cebu.currency)}로 약 ${month(manila)}과 ${month(cebu)}입니다(2024년 8월, 직원 10명 이상 사업체의 전일제). 자카르타는 보도에 따르면 세금을 뺀 월급이 ${localAmount(jakarta.amount, jakarta.currency)}(2026년 8월), 약 ${month(jakarta)}입니다.`,
+    answer: `방콕은 ${localAmount(bangkok.amount, bangkok.currency)}(2026년 3분기)로 약 ${month(bangkok)}입니다. 필리핀은 보도에 따르면 마닐라 수도권이 ${localAmount(manila.amount, manila.currency)}, 세부가 있는 중부 비사야가 ${localAmount(cebu.amount, cebu.currency)}로 약 ${month(manila)}과 ${month(cebu)}입니다(2024년 8월, 직원 10명 이상 사업체의 전일제). 자카르타는 보도에 따르면 세금을 뺀 월급이 ${localAmount(jakarta.amount, jakarta.currency)}(2026년 8월), 약 ${month(jakarta)}입니다. 원화는 그해 평균 환율입니다.`,
   },
   {
     question: "북한 평균 월급은 얼마인가요?",
@@ -270,7 +272,7 @@ export default function GlobalPayPage() {
             <div className="rounded-2xl border border-border bg-card px-3 py-1.5 sm:px-5 sm:py-3">
               <RankingTable />
               <p className="mt-1.5 text-xs leading-[18px] text-muted-foreground">
-                세전 금액, 2025년 평균 환율(1달러 1,422원). 물가 반영은 나라마다 다른 물건값을 맞춘 순위입니다. 자료 OECD.
+                OECD가 전일제로 바꿔 계산한 세전 금액, 2025년 평균 환율(1달러 1,422원). 물가 반영은 물건값 차이를 맞춘 순위입니다.
               </p>
             </div>
 
@@ -283,7 +285,7 @@ export default function GlobalPayPage() {
                 <a key={id} href={`#${id}`} className="rounded-2xl border border-border bg-card p-4 text-center transition-colors hover:border-electric">
                   <span className="mb-1 block text-base font-bold leading-6">{name}</span>
                   <span className="mb-1 block text-xs text-muted-foreground">{what}</span>
-                  <span className="block text-lg font-bold text-foreground">{month(row)}</span>
+                  <span className="block text-lg font-bold text-foreground">{`월 ${month(row)}`}</span>
                   <span className="mt-1 block text-xs text-muted-foreground">{row.period}</span>
                 </a>
               ))}
@@ -320,7 +322,7 @@ export default function GlobalPayPage() {
           <section id="japan" aria-labelledby="japan-title">
             <h2 id="japan-title" className={H2}>일본 평균 연봉과 월급</h2>
             <p className={P}>
-              {keepAmounts(`일본 직장인의 평균 연봉은 ${localAmount(japanMean.amount, "JPY")}(2025년), 약 ${manwon(japanMean.won)}입니다. 한 달로는 ${month(japanMean)}입니다. 도쿄에 혼자 사는 40세 미만이라면 세금과 보험료를 뺀 세후는 한 달 약 ${manwon((japanMean.won * japanAverageNetYen) / japanMean.amount / 12)}입니다(${OVERSEAS_RULES_YEAR}년 기준으로 이 사이트가 계산).`)}
+              {keepAmounts(`일본 직장인의 평균 연봉은 ${localAmount(japanMean.amount, "JPY")}(2025년), 약 ${manwon(japanMean.won)}입니다. 한 달로는 ${month(japanMean)}입니다. 도쿄에 혼자 사는 40세 미만이라면 세금과 보험료를 뺀 세후는 한 달 약 ${manwon((japanMean.won * japanAverageNetYen) / japanMean.amount / 12)}입니다(${OVERSEAS_RULES_YEAR}년 규정과 2025년 평균 환율로 이 사이트가 계산).`)}
             </p>
             <div className="mt-4"><CountryPayTable rows={payRows("JPN")} caption="일본의 평균과 중위 임금" /></div>
             <h3 className="mt-6 text-base font-bold">나이별 일본 평균 연봉</h3>
@@ -379,7 +381,7 @@ export default function GlobalPayPage() {
         <section id="minimum-wage" aria-labelledby="minimum-wage-title">
           <h2 id="minimum-wage-title" className={H2}>나라별 최저임금 2027</h2>
           <p className={P}>
-            {`2027년 1월 1일에 쓰는 금액입니다. 한국은 시간당 ${localAmount(koreaWage.amount, "KRW")}, 일본은 전국 평균 ${localAmount(japanWage.amount, "JPY")}, 미국 연방은 ${localAmount(wage("미국 연방").amount, "USD")}입니다. 원화는 2026년 평균 환율로 바꿨고, 그 아래 작은 글씨는 2026년 12월 24일 환율입니다.`}
+            {`2027년 1월 1일 기준 금액입니다. 한국은 시간당 ${localAmount(koreaWage.amount, "KRW")}, 일본은 전국 평균 ${localAmount(japanWage.amount, "JPY")}, 미국 연방은 ${localAmount(wage("미국 연방").amount, "USD")}입니다. 원화는 2026년 평균 환율로 바꿨고, 그 아래 작은 글씨는 2026년 12월 24일 환율입니다.`}
           </p>
           <div className="mt-6 grid gap-x-12 gap-y-10 lg:grid-cols-2 [&>div]:min-w-0">
             <MinimumWageTable per="hour" />
@@ -491,7 +493,7 @@ export default function GlobalPayPage() {
                 </li>
                 <li>물가 반영 순위는 OECD가 2025년 물가와 구매력으로 바꾼 달러의 차례입니다. 이 달러는 시장 환율로 원화로 바꾸면 안 됩니다.</li>
                 <li>주급은 52를 곱하고 12로 나눠 한 달로, 연봉은 12로 나눠 한 달로 바꿨습니다.</li>
-                <li>각 나라 통계는 {COUNTRY_PAY_CHECKED_ON.replace(/^(\d+)-(\d+)-(\d+)$/, (_, y, m, d) => `${y}년 ${Number(m)}월 ${Number(d)}일`)}에 원문을 확인했습니다. 호주 통계청은 누리집이 닫혀 있어 웹 보관소의 사본을 읽었습니다.</li>
+                <li>각 나라 통계는 {COUNTRY_PAY_CHECKED_ON.replace(/^(\d+)-(\d+)-(\d+)$/, (_, y, m, d) => `${y}년 ${Number(m)}월 ${Number(d)}일`)}에 원문을 확인했습니다. 원문을 열지 못해 보도로만 확인한 금액에는 그렇게 적었습니다. 호주 통계청은 그날 누리집이 닫혀 있어 웹 보관소의 사본을 읽었습니다.</li>
               </ul>
               <div className="mt-4"><Fold title="2025년 값이 아직 없는 OECD 회원국 보기"><OlderOecdTable /></Fold></div>
             </div>
