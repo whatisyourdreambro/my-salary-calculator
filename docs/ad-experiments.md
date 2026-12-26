@@ -716,3 +716,10 @@ L9(samsung-bonus 첫 광고 깊이 상향)는 그 병합이 선행돼야 효과�
 - **계산기**: `/calc/hyundai-rotem-bonus`·`/calc/posco-bonus`·`/calc/kakao-bonus`·`/calc/gs-caltex-bonus`·`/calc/bonus-calculators` 를 206폭(320~767px 는 3px 간격, 768~1440px 는 12px 간격)에서 쟀다. 견준 자리 9,315, 내려간 광고 0, 높이가 바뀐 광고 칸 0.
 - **재지 않은 것**: 나머지 회사 쪽(광고 위 글이 같다), 실제 기기·다른 브라우저, 자동 광고.
 - 수익·애드센스 수치는 적지 않는다.
+
+### 2026-12-27 (검수) — 새로 실은 사실과 어긋나던 회사 쪽 위쪽 문장 19쪽 정정
+
+- **바뀐 자리**: 위 절의 '마지막 광고 위로 바뀐 것은 제목과 설명뿐'은 이 정정 뒤에는 맞지 않는다. 회사 13쪽(`amazon`·`celltrion`·`coupang`·`db-hitek`·`douzone`·`fnh`·`gm-korea`·`hyundai-transys`·`kaia-space`·`kotra`·`naver-cloud`·`ohou`·`tesla`)과 비교 6쪽(`celltrion-vs-daewoong`·`gc-greencross-vs-celltrion`·`db-hitek-vs-hanmi-semiconductor`·`samsung-electronics-vs-db-hitek`·`moloco-vs-naver-cloud`·`naver-cloud-vs-kakao-enterprise`)의 글이 광고 위에서 달라졌다. 광고 부품·순서·개수는 그대로다. `fnh`·`kaia-space`·`kotra` 는 접힌 질문의 답이라 자리가 움직이지 않는다.
+- **글의 높이**: 바뀐 문장마다 종전 글과 새 글을 같은 칸에 넣고 칸 폭 100~1250px 를 1px 씩 견줬다. 새 글이 더 높은 폭은 없다.
+- **광고 자리**: 3202(앞 판) 대 3311(이 가지의 QA 빌드)을 320~1442px 를 1px 씩 쟀다. 회사 11쪽(위에서 질문 답만 바뀐 셋을 뺀 10쪽과 한화오션), 비교 7쪽(위 6쪽과 넥슨-크래프톤), 계산기 네 쪽(현대로템·포스코·카카오·GS칼텍스). 견준 자리 131,391, 내려간 광고 0, 광고 수 차이 0, 높이가 바뀐 광고 칸 0, 새로 생긴 가로 넘침 0.
+- **재지 않은 것**: 실제 기기·다른 브라우저, 자동 광고.

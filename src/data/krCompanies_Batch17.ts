@@ -146,7 +146,7 @@ export const krCompanies_Batch17: CompanyProfile[] = [
       remoteWork: { policy: "hybrid", daysPerWeek: 1, description: "제조 특성상 현장 중심, 사무직 일부 재택" },
     },
     benefits: [
-      { category: "financial", title: "성과급·생산격려금", description: "현대차그룹 수준 성과급 및 생산 격려금 지급", value: 5000000 },
+      { category: "financial", title: "성과급·생산격려금", description: "노사 교섭으로 정한 성과급과 격려금 지급", value: 5000000 }, // 2025년 300%+920만원 — 현대차(450%+1,580만원, 주식 30주)와 다르다(companyPay/below02.ts)
       { category: "financial", title: "복지포인트", description: "금액은 채용 공고에서 확인", value: 1200000 },
     ],
     culture: {
