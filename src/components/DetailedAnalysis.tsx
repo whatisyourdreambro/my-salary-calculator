@@ -3,29 +3,15 @@
 
 import { useMemo } from "react";
 import Link from "@/components/AppLink";
-import {
- PieChart,
- Pie,
- Cell,
- ResponsiveContainer,
- Tooltip,
- Legend,
-} from "recharts";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import Meter from "@/components/motion/Meter";
+import PayRing from "@/components/pay/PayRing";
 import type { CalculationResult } from "@/lib/calculator";
 import { CURRENT_RATE_LABELS } from "@/config/currentRates";
+import { payColor, payParts, type PayKey } from "@/lib/payParts";
 import { TrendingDown, AlertTriangle, ShieldCheck, Award } from "lucide-react";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
-
-const COLORS = ["hsl(var(--primary))", "hsl(var(--destructive))"];
-const DEDUCTION_COLORS = [
- "#ff8c00",
- "#ff6384",
- "#ffcd56",
- "#4bc0c0",
- "#9966ff",
- "#ff9f40",
-];
 
 interface DetailedAnalysisProps {
  annualSalary: number;
@@ -43,19 +29,15 @@ export default function DetailedAnalysis({
  [annualSalary]
  );
 
- const compositionData = [
- { name: "월 실수령액", value: result.monthlyNet },
- { name: "월 총 공제액", value: result.totalDeduction },
- ];
-
- const deductionDetails = [
- { name: "국민연금", value: result.pension, rate: CURRENT_RATE_LABELS.pension },
- { name: "건강보험", value: result.health, rate: CURRENT_RATE_LABELS.health },
- { name: "장기요양", value: result.longTermCare, rate: `건강보험의 ${CURRENT_RATE_LABELS.ltcRatio}` },
- { name: "고용보험", value: result.employment, rate: CURRENT_RATE_LABELS.employment },
- { name: "소득세", value: result.incomeTax, rate: "소득 구간별" },
- { name: "지방소득세", value: result.localTax, rate: "소득세의 10%" },
- ].filter((item) => item.value > 0);
+ const deductionDetails: { name: string; value: number; rate: string; color: PayKey }[] = ([
+ { name: "국민연금", value: result.pension, rate: CURRENT_RATE_LABELS.pension, color: "pension" },
+ { name: "건강보험", value: result.health, rate: CURRENT_RATE_LABELS.health, color: "health" },
+ { name: "장기요양", value: result.longTermCare, rate: `건강보험의 ${CURRENT_RATE_LABELS.ltcRatio}`, color: "health" },
+ { name: "고용보험", value: result.employment, rate: CURRENT_RATE_LABELS.employment, color: "work" },
+ { name: "소득세", value: result.incomeTax, rate: "소득 구간별", color: "tax" },
+ { name: "지방소득세", value: result.localTax, rate: "소득세의 10%", color: "tax" },
+ ] as const).filter((item) => item.value > 0);
+ const keep = monthlyGross > 0 ? (result.monthlyNet / monthlyGross) * 100 : 0;
 
  const FinancialHealthSection = () => {
  if (result.monthlyNet <= 0 || monthlyExpenses <= 0) {
@@ -156,33 +138,10 @@ export default function DetailedAnalysis({
  <p className="font-semibold text-muted-foreground">
  월 세전 급여: {formatNumber(monthlyGross)}원
  </p>
- <div className="w-full h-56">
- <ResponsiveContainer width="100%" height="100%">
- <PieChart>
- <Pie
- data={compositionData}
- cx="50%"
- cy="50%"
- innerRadius={60}
- outerRadius={80}
- fill="#8884d8"
- paddingAngle={5}
- dataKey="value"
- >
- {compositionData.map((entry, index) => (
- <Cell
- key={`cell-${index}`}
- fill={COLORS[index % COLORS.length]}
- />
- ))}
- </Pie>
- <Tooltip
- formatter={(value: number) => `${formatNumber(value)} 원`}
- />
- <Legend wrapperStyle={{ fontSize: "14px" }} />
- </PieChart>
- </ResponsiveContainer>
- </div>
+ <PayRing parts={payParts(result)} className="my-6 w-44">
+ <span className="text-xs font-medium text-muted-foreground">내 손에 남는 몫</span>
+ <span className="text-3xl font-black text-foreground"><AnimatedNumber value={keep} format={(value) => `${value.toFixed(1)}%`} /></span>
+ </PayRing>
  </div>
 
  {/* Right: Deduction Details Table */}
@@ -192,22 +151,20 @@ export default function DetailedAnalysis({
  <h3 className="text-xl font-bold">상세 공제 내역</h3>
  </div>
  <div className="space-y-2 text-sm">
- {deductionDetails.map((item, index) => (
+ {deductionDetails.map((item) => (
  <div
  key={item.name}
- className="flex justify-between items-center p-3 bg-canvas rounded-lg"
+ className="relative flex items-center justify-between gap-2 overflow-hidden rounded-lg bg-canvas p-3"
  >
  <div className="flex min-w-0 items-center">
- <span
- className="w-2.5 h-2.5 shrink-0 rounded-full mr-3"
- style={{ backgroundColor: DEDUCTION_COLORS[index % DEDUCTION_COLORS.length] }}
- ></span>
+ <span aria-hidden="true" className="w-2.5 h-2.5 shrink-0 rounded-full mr-3" style={{ background: payColor(item.color) }}></span>
  <span className="whitespace-nowrap font-semibold text-navy text-base">{item.name}</span>
  <span className="text-xs text-faint-blue ml-2">({item.rate})</span>
  </div>
  <span className="whitespace-nowrap tabular-nums font-bold text-navy text-base">
- {formatNumber(item.value)}원
+ <AnimatedNumber value={item.value} suffix="원" />
  </span>
+ <span className="absolute inset-x-0 bottom-0"><Meter value={result.totalDeduction > 0 ? item.value / result.totalDeduction : 0} color={payColor(item.color)} className="h-1 rounded-none bg-transparent" /></span>
  </div>
  ))}
  </div>

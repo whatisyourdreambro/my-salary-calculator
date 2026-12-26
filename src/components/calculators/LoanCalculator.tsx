@@ -5,6 +5,8 @@ import dynamic from "next/dynamic";
 import { PieChart, Calculator } from "lucide-react";
 import SegmentedControl from "@/components/ui/SegmentedControl";
 import NumberInput from "@/components/NumberInput";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import { SplitBar } from "@/components/motion/Meter";
 
 // 잔액 추이 차트(recharts)는 지연 로드 — recharts가 무거워 First Load 에서 제외.
 const LoanChart = dynamic(() => import("@/components/charts/LoanChart"), {
@@ -239,21 +241,23 @@ export default function LoanCalculator() {
  <div className="p-4 bg-secondary/50 rounded-xl border border-border">
  <div className="text-sm text-muted-foreground mb-1">총 상환 금액</div>
  <div className="text-2xl sm:text-3xl font-black text-foreground tracking-tight tabular-nums break-words">
- {results ? formatMoney(results.totalPayment) : "-"}
+ {results ? <AnimatedNumber value={results.totalPayment} format={formatMoney} /> : "-"}
  </div>
+ {/* 갚는 돈 가운데 원금과 이자. 늘어난 높이만큼 아래 그래프 위 여백을 줄였다 */}
+ <SplitBar pour className="mt-3 h-2.5" parts={[{ label: "원금", value: results ? amount : 0, color: "var(--pay-net)" }, { label: "이자", value: results?.totalInterest ?? 0, color: "var(--pay-tax)" }]} />
  </div>
 
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
  <div className="p-4 bg-secondary/50 rounded-xl border border-border">
- <div className="text-sm text-muted-foreground mb-1">총 이자</div>
+ <div className="mb-1 flex items-center gap-2 text-sm text-muted-foreground"><i aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: "var(--pay-tax)" }} />총 이자</div>
  <div className="text-lg sm:text-xl font-bold text-link tracking-tight tabular-nums break-words">
- {results ? formatMoney(results.totalInterest) : "-"}
+ {results ? <AnimatedNumber value={results.totalInterest} format={formatMoney} /> : "-"}
  </div>
  </div>
  <div className="p-4 bg-secondary/50 rounded-xl border border-border">
  <div className="text-sm text-muted-foreground mb-1">{method === "level-principal" ? "첫 달 납입금" : method === "bullet" ? "매월 이자 · 만기 전" : "매월 납입금"}</div>
  <div className="text-lg sm:text-xl font-bold text-foreground tracking-tight tabular-nums break-words">
- {results ? formatMoney(results.monthlyPayment) : "-"}
+ {results ? <AnimatedNumber value={results.monthlyPayment} format={formatMoney} /> : "-"}
  </div>
  </div>
  {method === "bullet" && <p className="mt-4 text-sm leading-6 text-muted-foreground">만기에는 표시한 이자와 함께 대출 원금 {formatMoney(amount)}을 상환합니다.</p>}
@@ -262,7 +266,7 @@ export default function LoanCalculator() {
  </div>
 
  {/* Chart */}
- <div className="h-56 sm:h-64 md:h-72 mt-8">
+ <div className="h-56 sm:h-64 md:h-72 mt-2.5">
  {results && (
  <LoanChart schedule={results.schedule} formatMoney={formatMoney} />
  )}

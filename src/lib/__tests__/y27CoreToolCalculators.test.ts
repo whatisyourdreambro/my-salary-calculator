@@ -55,7 +55,7 @@ describe("대출·예적금 계산기 — 첫 HTML 에 결과가 있다", () => 
   it("대출 1억·3.5%·10년 원리금균등", () => {
     const html = renderToStaticMarkup(createElement(LoanCalculator));
     expect(html).toContain("₩988,859"); // 월 납입금
-    expect(html).toMatch(/총 상환 금액<\/div><div[^>]*>₩118,663,\d{3}<\/div>/);
+    expect(html).toMatch(/총 상환 금액<\/div><div[^>]*><span data-ms-number="">₩118,663,\d{3}<\/span><\/div>/);
     expect(html).toContain('aria-label="대출 금액 1,000만원으로 설정"');
     expect(html).toContain(">1억</button>");
   });

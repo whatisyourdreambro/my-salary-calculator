@@ -197,7 +197,8 @@ export default function SalaryRank() {
  interval="preserveStartEnd" // 좁은 화면에서 겹치는 눈금은 건너뛴다
  />
  <YAxis
- tickFormatter={(value) => `상위 ${value}%`}
+ tickFormatter={(value) => `${value}%`}
+ width={52}
  stroke="hsl(var(--muted-foreground))"
  domain={[0, 100]} // Y축 범위 0% ~ 100%
  />

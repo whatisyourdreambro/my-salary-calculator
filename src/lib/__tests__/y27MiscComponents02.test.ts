@@ -3,30 +3,28 @@ import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { ChartRowLabel } from "@/components/FreelancerCalculator";
+import FreelancerCalculator from "@/components/FreelancerCalculator";
 import NumberStepper from "@/components/NumberStepper";
 import { calculateNetSalary2026 } from "@/lib/calculator";
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8").replace(/\r\n/g, "\n");
 
-describe("홈 프리랜서 탭 차트 (misc-02, 2026-12-25)", () => {
-  const row = { name: "실수령액", value: 2_901_000, color: "blue", textColor: "white" };
-  const render = (width: number) =>
-    renderToStaticMarkup(createElement("svg", null, createElement(ChartRowLabel, { x: 0, y: 0, width, height: 25, row })));
+// 2026-12-27: 막대 차트(recharts)를 고리와 항목 목록으로 바꿨다 — 지키는 것은 같다: 금액이 잘리지 않고, 칸 높이가 그대로다.
+describe("홈 프리랜서 탭 그림 (misc-02, 2026-12-25)", () => {
+  const src = read("src/components/FreelancerCalculator.tsx");
+  const html = renderToStaticMarkup(createElement(FreelancerCalculator));
 
-  it("긴 막대는 막대 안에, 짧은 막대는 막대 오른쪽에 이름과 금액을 함께 쓴다", () => {
-    expect(render(240)).toContain('x="10"');
-    expect(render(240)).toContain('fill="white"');
-    expect(render(3)).toContain('x="11"');
-    for (const width of [3, 240]) expect(render(width)).toContain("실수령액 2,901,000원");
+  it("항목마다 이름과 금액이 함께 있고 한 줄을 넘기지 않으며, 0원인 항목은 적지 않는다", () => {
+    expect(html).toMatch(/소득세<\/span><b[^>]*><span data-ms-number="">90,000원/);
+    expect(html).toMatch(/지방소득세<\/span><b[^>]*><span data-ms-number="">9,000원/);
+    expect(html).not.toContain("국민연금");
+    expect(src).toContain('className="flex items-center justify-between gap-2 whitespace-nowrap');
+    expect(html).toContain('aria-label="실수령 97%, 세금 3%"');
   });
 
-  it("가장 긴 막대(실수령액)가 차트 폭을 채운다 — 자동 눈금이면 휴대폰에서 금액이 막대 밖으로 나가 잘린다", () => {
-    expect(read("src/components/FreelancerCalculator.tsx")).toContain('<XAxis type="number" domain={[0, "dataMax"]} hide />');
-  });
-
-  it("차트 칸 높이는 그대로다 — 아래 광고 자리가 움직이지 않는다", () => {
-    expect(read("src/components/FreelancerCalculator.tsx")).toContain('<div className="h-48 mt-4">');
+  it("그림 칸 높이는 그대로다 — 아래 광고 자리가 움직이지 않는다", () => {
+    expect(src).toContain('className="mt-4 flex h-48 items-center');
+    expect(src).not.toContain("recharts");
   });
 });
 

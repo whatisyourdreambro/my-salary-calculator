@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import Reels from "@/components/motion/Reels";
 
 interface NumberStepperProps {
  label: string;
@@ -37,25 +38,26 @@ export default function NumberStepper({
  return (
  <div role="group" aria-labelledby={labelId}>
  <span id={labelId} className="break-keep text-sm font-medium text-muted-foreground">{label}</span>
- <div className="flex items-center justify-between p-2 mt-2 bg-secondary/50 rounded-lg">
+ {/* 단추는 44px, 상자 높이는 종전과 같은 48px */}
+ <div className="flex items-center justify-between p-0.5 mt-2 bg-secondary/50 rounded-lg">
  <button
  type="button"
  aria-label={`${label} 줄이기`}
  onClick={handleDecrement}
  disabled={value <= min}
- className="w-8 h-8 text-xl rounded-full hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+ className="h-11 w-11 text-xl font-bold rounded-full hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed"
  >
- -
+ −
  </button>
- <span aria-live="polite" className="font-bold text-lg tabular-nums">
- {value} {unit}
+ <span aria-live="polite" className="flex items-baseline gap-1 font-bold text-lg tabular-nums">
+ <Reels text={String(value)} /> {unit}
  </span>
  <button
  type="button"
  aria-label={`${label} 늘리기`}
  onClick={handleIncrement}
  disabled={max !== undefined && value >= max}
- className="w-8 h-8 text-xl rounded-full hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed"
+ className="h-11 w-11 text-xl font-bold rounded-full hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed"
  >
  +
  </button>

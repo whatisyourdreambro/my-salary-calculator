@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import { PiggyBank, TrendingUp } from "lucide-react";
 import SegmentedControl from "@/components/ui/SegmentedControl";
 import NumberInput from "@/components/NumberInput";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import { SplitBar } from "@/components/motion/Meter";
 
 type SavingsType = "deposit" | "savings"; // 예금(Lump sum) vs 적금(Monthly)
 type TaxType = "normal" | "preferential" | "none"; // 일반(15.4), 우대(9.5), 비과세(0)
@@ -157,28 +159,34 @@ export default function DepositCalculator() {
  className="ms-panel flex flex-col justify-center"
  data-calculation-result="deposit"
  >
- <div className="text-center mb-8">
+ <div className="text-center">
  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-secondary text-link mb-4">
  <TrendingUp className="w-8 h-8" />
  </div>
  <h3 className="text-muted-foreground font-medium">만기 수령액 (세후)</h3>
  <div className="text-3xl sm:text-4xl font-black text-foreground mt-2 tracking-tight tabular-nums break-words">
- {results ? formatMoney(results.total) : "-"}
+ {results ? <AnimatedNumber value={results.total} format={formatMoney} /> : "-"}
  </div>
  </div>
+ {/* 세전 만기 금액 가운데 원금 · 받는 이자 · 세금 — 종전 32px 여백 자리 */}
+ <SplitBar pour className="mb-2.5 mt-3 h-2.5" parts={[
+ { label: "원금", value: results?.principal ?? 0, color: "var(--pay-net)" },
+ { label: "세후 이자", value: results?.afterTaxInterest ?? 0, color: "var(--pay-pension)" },
+ { label: "세금", value: results?.taxAmount ?? 0, color: "var(--pay-tax)" },
+ ]} />
 
  <div className="space-y-4">
  <div className="flex justify-between items-center gap-2 p-3 bg-secondary/50 rounded-xl border border-border min-w-0">
- <span className="text-muted-foreground">원금 합계</span>
- <span className="font-bold text-foreground tabular-nums break-words">{results ? formatMoney(results.principal) : "-"}</span>
+ <span className="flex items-center gap-2 text-muted-foreground"><i aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: "var(--pay-net)" }} />원금 합계</span>
+ <span className="font-bold text-foreground tabular-nums break-words">{results ? <AnimatedNumber value={results.principal} format={formatMoney} /> : "-"}</span>
  </div>
  <div className="flex justify-between items-center gap-2 p-3 bg-secondary/50 rounded-xl border border-border min-w-0">
- <span className="text-muted-foreground">세전 이자</span>
- <span className="font-bold text-foreground tabular-nums break-words">{results ? `+${formatMoney(results.interest)}` : "-"}</span>
+ <span className="flex items-center gap-2 text-muted-foreground"><i aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: "var(--pay-pension)" }} />세전 이자</span>
+ <span className="font-bold text-foreground tabular-nums break-words">{results ? <AnimatedNumber value={results.interest} format={formatMoney} prefix="+" /> : "-"}</span>
  </div>
  <div className="flex justify-between items-center gap-2 p-3 bg-secondary/50 rounded-xl border border-border min-w-0">
- <span className="text-muted-foreground">이자 과세 ({TAX_PERCENT[taxType]}%)</span>
- <span className="font-bold text-link tabular-nums break-words">{results ? `-${formatMoney(results.taxAmount)}` : "-"}</span>
+ <span className="flex items-center gap-2 text-muted-foreground"><i aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: "var(--pay-tax)" }} />이자 과세 ({TAX_PERCENT[taxType]}%)</span>
+ <span className="font-bold text-link tabular-nums break-words">{results ? <AnimatedNumber value={results.taxAmount} format={formatMoney} prefix="-" /> : "-"}</span>
  </div>
  </div>
  </section>

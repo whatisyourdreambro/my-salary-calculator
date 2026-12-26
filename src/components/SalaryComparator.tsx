@@ -9,7 +9,8 @@ import { prepareOfferComparisonExport } from "@/lib/offerComparisonExport";
 import Link from "@/components/AppLink";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import CurrencyInput from "./CurrencyInput";
-import { X } from "lucide-react";
+import { Crown, X } from "lucide-react";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import NumberInput from "@/components/NumberInput";
 
 const formatNumber = (value: number) => value.toLocaleString("ko-KR");
@@ -200,9 +201,13 @@ export default function SalaryComparator() {
                   <div className="flex flex-col sm:flex-row sm:justify-between gap-3">
                     <div className="min-w-0">
                       <h3 className="text-lg font-bold break-words">{displayName(result.id, result.companyName)}</h3>
-                      {highest && <p className="text-xs font-bold text-primary">월 예상 실수령 최고{comparison.results.filter(item => item.monthlyNet === highestMonthlyNet).length > 1 ? " (공동)" : ""}</p>}
+                      {highest && <p className="flex items-center gap-1 text-xs font-bold text-primary"><Crown size={14} aria-hidden="true" data-ms-enter="pop" />월 예상 실수령 최고{comparison.results.filter(item => item.monthlyNet === highestMonthlyNet).length > 1 ? " (공동)" : ""}</p>}
                     </div>
-                    <p className="text-xl font-bold text-primary break-words">월 {formatNumber(result.monthlyNet)}원</p>
+                    <p className="text-xl font-bold text-primary break-words">월 <AnimatedNumber value={result.monthlyNet} suffix="원" /></p>
+                  </div>
+                  {/* 가장 많이 받는 오퍼를 끝까지 찬 것으로 본 막대. 이 상자는 이미지로 저장하므로(html2canvas) 너비로 그린다 */}
+                  <div aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-secondary">
+                    <div data-ms-bar="" className="h-full rounded-full" style={{ width: `${highestMonthlyNet ? (result.monthlyNet / highestMonthlyNet) * 100 : 0}%`, background: highest ? "var(--pay-net)" : "hsl(var(--input))" }} />
                   </div>
                   <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
                     <div><dt className="text-muted-foreground">연 세전 총액</dt><dd className="font-semibold break-words">{formatNumber(result.totalAnnual)}원</dd></div>

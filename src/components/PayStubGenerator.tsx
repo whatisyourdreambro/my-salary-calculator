@@ -1,13 +1,13 @@
 "use client";
 
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import CurrencyInput from "./CurrencyInput";
 import { calculateNetSalary } from "@/lib/calculator";
 import type { CalculationResult } from "@/lib/calculator";
 import { CURRENT_RATE_LABELS, CURRENT_RATES_YEAR, type RateYear } from "@/config/currentRates";
 import { Download, HelpCircle, Info } from "lucide-react";
 
-const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 const parseNumber = (str: string) => Number(str.replace(/,/g, ""));
 
 // 예시 명세서의 귀속월·지급일 — 계산에 쓰는 요율 연도와 같은 해로 둔다(저장되는 이미지에도 그대로 들어간다).
@@ -15,6 +15,8 @@ const SAMPLE_PAY_MONTH: Record<RateYear, { month: string; payDate: string }> = {
  2026: { month: "2026년 11월분", payDate: "2026.11.25" },
  2027: { month: "2027년 1월분", payDate: "2027.01.25" },
 };
+
+const PAPER_WIDTH = 600;
 
 const DeductionItem = ({ label, amount, tooltip }: { label: string; amount: number; tooltip: string }) => (
  <div className="flex justify-between items-center py-2 border-b border-dashed border-canvas last:border-0 group relative">
@@ -27,7 +29,7 @@ const DeductionItem = ({ label, amount, tooltip }: { label: string; amount: numb
  </div>
  </div>
  </div>
- <span className="font-medium">{formatNumber(amount)}</span>
+ <span className="font-medium"><AnimatedNumber value={amount} /></span>
  </div>
 );
 
@@ -37,6 +39,18 @@ export default function PayStubGenerator() {
  const [nonTaxableInput, setNonTaxableInput] = useState("200,000");
  const [dependents, setDependents] = useState(1);
  const payStubRef = useRef<HTMLDivElement>(null);
+ const deskRef = useRef<HTMLDivElement>(null);
+ const paperRef = useRef<HTMLDivElement>(null);
+
+ // 명세서는 600px 종이다. 좁은 화면에서는 가운데만 보여 옆으로 밀어야 했다 → 칸 폭에 맞춰 종이째 줄인다(저장할 때는 원래 크기)
+ useEffect(() => {
+ const desk = deskRef.current;
+ const paper = paperRef.current;
+ if (!desk || !paper || typeof ResizeObserver === "undefined") return;
+ const observer = new ResizeObserver(([entry]) => { paper.style.setProperty("zoom", String(Math.min(1, entry.contentRect.width / PAPER_WIDTH))); });
+ observer.observe(desk);
+ return () => observer.disconnect();
+ }, []);
 
  const result: CalculationResult = useMemo(() => {
  const annualSalary = parseNumber(salaryInput);
@@ -56,7 +70,10 @@ export default function PayStubGenerator() {
 
  const handleDownload = async () => {
  const element = payStubRef.current;
- if (!element) return;
+ const paper = paperRef.current;
+ if (!element || !paper) return;
+ const zoom = paper.style.getPropertyValue("zoom");
+ paper.style.setProperty("zoom", "1");
 
  const { default: html2canvas } = await import("@/lib/captureElement");
  html2canvas(element, {
@@ -69,7 +86,7 @@ export default function PayStubGenerator() {
  link.download = `급여명세서_${salaryInput}원_Moneysalary.png`;
  link.href = canvas.toDataURL("image/png");
  link.click();
- });
+ }).finally(() => { paper.style.setProperty("zoom", zoom); });
  };
 
  return (
@@ -128,7 +145,9 @@ export default function PayStubGenerator() {
  </div>
 
  {/* Pay Stub Preview Section */}
- <div className="lg:col-span-8 flex justify-center bg-secondary/50 p-4 sm:p-8 rounded-3xl border border-border overflow-x-auto">
+ <div className="lg:col-span-8 bg-secondary/50 p-4 sm:p-8 rounded-3xl border border-border">
+ <div ref={deskRef} className="flex justify-center overflow-hidden">
+ <div ref={paperRef}>
  <div
  ref={payStubRef}
  className="w-[600px] min-w-[600px] bg-white text-navy p-8 shadow-2xl relative overflow-hidden"
@@ -183,11 +202,11 @@ export default function PayStubGenerator() {
  <div className="space-y-1 text-sm">
  <div className="flex justify-between py-2 border-b border-dashed border-canvas">
  <span className="text-muted-blue">기본급</span>
- <span className="font-medium">{formatNumber(monthlyTaxable)}</span>
+ <span className="font-medium"><AnimatedNumber value={monthlyTaxable} /></span>
  </div>
  <div className="flex justify-between py-2 border-b border-dashed border-canvas">
  <span className="text-muted-blue">비과세 수당</span>
- <span className="font-medium">{formatNumber(monthlyNonTaxable)}</span>
+ <span className="font-medium"><AnimatedNumber value={monthlyNonTaxable} /></span>
  </div>
  <div className="flex justify-between py-2 border-b border-dashed border-canvas">
  <span className="text-muted-blue">직책수당</span>
@@ -200,7 +219,7 @@ export default function PayStubGenerator() {
  </div>
  <div className="mt-4 pt-2 border-t border-canvas flex justify-between font-bold text-electric">
  <span>지급 총액</span>
- <span>{formatNumber(monthlyGross)}</span>
+ <span><AnimatedNumber value={monthlyGross} /></span>
  </div>
  </div>
 
@@ -219,7 +238,7 @@ export default function PayStubGenerator() {
  </div>
  <div className="mt-4 pt-2 border-t border-canvas flex justify-between font-bold text-electric">
  <span>공제 총액</span>
- <span>{formatNumber(result.totalDeduction)}</span>
+ <span><AnimatedNumber value={result.totalDeduction} /></span>
  </div>
  </div>
  </div>
@@ -233,7 +252,7 @@ export default function PayStubGenerator() {
  </div>
  <div className="relative z-10 text-right">
  <span className="text-3xl font-black tracking-tight text-primary">
- {formatNumber(result.monthlyNet)}
+ <AnimatedNumber value={result.monthlyNet} ms={760} />
  </span>
  <span className="text-lg font-medium ml-1 text-faint-blue">원</span>
  </div>
@@ -250,6 +269,8 @@ export default function PayStubGenerator() {
  <div className="relative">
  <div className="w-16 h-16 border-4 border-canvas rounded-full flex items-center justify-center opacity-80 rotate-[-15deg]">
  <span className="text-electric font-sans font-black text-sm">머니<br />샐러리<br />인</span>
+ </div>
+ </div>
  </div>
  </div>
  </div>
