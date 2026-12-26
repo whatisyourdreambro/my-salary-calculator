@@ -12,6 +12,7 @@ import { formatManwonKorean } from "./manwonFormat";
 import { isCompanyMetaDisclosedLive } from "./companyMetaDisclosed";
 // /salary 제목·설명의 연도 = 현행 요율 연도 (금액과 같은 포인터 — 2026-09-25 N3)
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
+import { COMPANY_BONUS_TITLE_IDS, COMPANY_BONUS_TITLE_MAX_CHARS } from "@/config/companyBonusTitles";
 
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
@@ -345,7 +346,7 @@ export function buildCompanyMetadata(company: {
  disclosedAverage?: { avgSalaryManwon: number; fiscalYear: string };
  /** 사업보고서의 올해 육아휴직 사용률(%) — 같은 쪽 마지막 광고 아래 표의 값. 공시 서식의 방법으로 센 회사만. description 에만 쓴다 */
  leaveRates?: { women: number; men: number };
- /** 마지막으로 준 성과급 한 줄(src/data/companyBonusLines.ts) — 있으면 description 의 끝 문장. 화면에는 같은 사실이 마지막 광고 아래에 있다 */
+ /** 마지막으로 준 성과급 한 줄(src/data/companyBonusLines.ts, 제목에 성과급이 든 회사는 companyPay/below 의 meta 도) — 있으면 description 의 끝 문장. 화면에는 같은 사실이 마지막 광고 아래에 있다 */
  bonusLine?: string;
  /**
  * <title> 회사명 자리 전용 검색 표기(CompanyProfile.titleName — 운영자 승인 예외만). 회사명과 다르면
@@ -384,19 +385,26 @@ export function buildCompanyMetadata(company: {
  //  - 검색 표기(titleName): '{titleName} 연봉 2026 ({name})' — H1 의 회사명을 괄호로 남긴다 (CTR-6)
  //  - titleFigures false: 자체 추정 수치 대신 수치 없는 꼬리 (CTR-6 — 공시 확인 전까지)
  // 수치 없는 꼬리는 '신입 초봉·직급별 연봉표'(종전 '… 정보' 는 신입 수치 없는 회사용이었고 해당 회사 0곳).
+ //  - 성과급을 많이 찾는 회사(companyBonusTitles.ts): '연봉 2026' 자리에 '연봉·성과급 2026'
  const titleName = company.titleName ?? company.name;
+ const bonusTitle = COMPANY_BONUS_TITLE_IDS.has(company.id);
+ const titleTopic = bonusTitle ? "연봉·성과급 2026" : "연봉 2026";
  const titleLead = company.currentListedName
- ? `${company.currentListedName}(구 ${company.name}) 연봉 2026`
+ ? `${company.currentListedName}(구 ${company.name}) ${titleTopic}`
  : titleName !== company.name
- ? `${titleName} 연봉 2026 (${company.name})`
- : `${company.name} 연봉 2026`;
+ ? `${titleName} ${titleTopic} (${company.name})`
+ : `${company.name} ${titleTopic}`;
  const showTitleFigures = company.titleFigures !== false && !company.currentListedName;
- const title =
+ const fullTitle =
  showTitleFigures && entryFigure && seniorFigureTitle
  ? `${titleLead} — 신입 ${entryFigure}~시니어 ${seniorFigureTitle} 직급별 연봉표`
  : showTitleFigures && entryFigure
  ? `${titleLead} — 신입 초봉 ${entryFigure}·직급별 연봉표`
  : `${titleLead} — 신입 초봉·직급별 연봉표`;
+ const title =
+ bonusTitle && `${fullTitle} | ${SITE_NAME}`.length > COMPANY_BONUS_TITLE_MAX_CHARS
+ ? fullTitle.replace(/ 직급별 연봉표$/, " 연봉표")
+ : fullTitle;
 
  // 별칭(옛 사명·표기 변형)을 "{별칭} 연봉/초봉" 키워드로 확장
  const aliasKeywords = (company.aliases ?? []).flatMap((alias) => [

@@ -6,6 +6,7 @@
 // 어색한 곳을 고친 뒤 기대값을 갱신한다. 2027-01-01 요율 포인터 전환으로는 실패하지 않아야 한다(2026 고정).
 import { describe, expect, it } from "vitest";
 import { calcBonusNet } from "@/lib/bonusTaxCalc";
+import { guideSupplements } from "@/lib/guides/supplements";
 import { koGuides } from "@/lib/guidesContent";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import {
@@ -117,16 +118,17 @@ describe("bonus-1eok-net-payment-2026 — 성과급 1억~13억 표와 연봉 7,0
   it("제목·설명·본문에 같은 값이 찍힌다", () => {
     const g = guide("bonus-1eok-net-payment-2026");
     // 2026-12-26: '성과급 5억 세금', '6억 세후'처럼 금액을 붙여 찾는 말에 표로 답한다
-    expect(g.title).toBe("성과급 1억·5억·6억·10억 세금과 실수령액 표");
-    expect(g.description).toBe("연봉 1억원에 성과급 5억이면 세금·4대보험 약 2억2,392만원을 빼고 약 2억7,608만원이 남습니다.");
+    expect(g.title).toBe("성과급 1억, 5억, 6억, 10억 세금과 실수령액 표");
+    expect(g.description).toBe("성과급 5억이면 세금·보험 약 2억2,392만원을 빼고 약 2억7,608만원이 남습니다(연봉 1억).");
     for (const v of ["약 5,986만원", "약 2억7,608만원", "약 3억2,720만원", "약 5억3,105만원"]) expect(g.metaDescription).toContain(v);
     expect(g.metaDescription!.length).toBeLessThanOrEqual(120);
-    const t = all("bonus-1eok-net-payment-2026");
+    // 항목별 내역은 마지막 광고 아래 보강에 있다
+    const t = all("bonus-1eok-net-payment-2026") + guideSupplements["bonus-1eok-net-payment-2026"];
     for (const v of ["63,729,787원", "36,270,213원", "28,065,027원", "5,347,175원", "33,412,202원", "431,300원", "4,067,383원", "5,708만"]) {
       expect(t).toContain(v);
     }
     // 연봉 1억원 + 성과급 5억원을 손으로 다시 셈한 값: 과세표준 5억4,494만원(42%) → 세금 1억9,909만원, 보험 2,484만원
-    expect(t).toContain("<tr><td>5억원</td><td>1억9,909만원</td><td>2,484만원</td><td><strong>2억7,608만원</strong></td></tr>");
+    expect(t).toContain("<tr><td>5억</td><td>1억9,909만</td><td>2,484만</td><td><strong>2억7,608만</strong></td></tr>"); // 360px 폭에서 '원'만 다음 줄로 떨어지지 않게 뺐다
     expect(EOK_LADDER.map((x) => Math.round(x.r.net / 10_000))).toEqual([5986, 11600, 17063, 22385, 27608, 32720, 37833, 42946, 53105, 67502]);
     for (const { r } of EOK_LADDER) expect(r.net + r.totalDeductions).toBe(r.gross);
     // 같은 글의 두 표가 어긋나지 않는다

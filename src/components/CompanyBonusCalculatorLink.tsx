@@ -13,7 +13,7 @@ import { bonusCalcCountKo } from "@/config/site";
 // 2026-12-25 근거: SK하이닉스 9/16 가결 임금안(PS 현금 50%·자사주 30%·이연 주식 20%, PI 최대 150%),
 //   HD현대중공업 10/27 가결 https://www.news2day.co.kr/article/20261027500331 , 2025년분 638% https://www.fnnews.com/news/202512301745275677 ,
 //   카카오 8/7 타결 https://www.inews24.com/view/1993056 , 포스코 11/28 타결 https://www.fnnews.com/news/202611282044100922 ,
-//   삼성SDI 2026 하반기 TAI https://news.dealsitetv.com/articles/180394 . 현대로템 2026년 결과는 확인되지 않아 2025년 타결임을 밝힌다.
+//   삼성SDI 2026 하반기 TAI https://news.dealsitetv.com/articles/180394 . 현대로템은 계산기가 2025년 타결안이라 2025년임을 밝힌다(2026년 타결은 DART 2026-11-25 공시로 확인).
 const COMPANY_BONUS_MAP: Record<
   string,
   { calc: string; label: string; desc: string; inputHint?: string }

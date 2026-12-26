@@ -14,13 +14,14 @@ import type { GuideCardMeta } from "../src/lib/guidesData";
 
 const OUT_PATH = join(__dirname, "../src/lib/guidesMeta.generated.ts");
 
-// metaDescription(검색 메타 전용)은 카드에 싣지 않는다 — 목록·홈·검색 청크 크기 유지.
+// metaDescription·metaTitle(검색 메타 전용)은 카드에 싣지 않는다 — 목록·홈·검색 청크 크기 유지.
 const cards: GuideCardMeta[] = guides.map(({ content, ...rest }) => {
-  const card: GuideCardMeta & { metaDescription?: string } = {
+  const card: GuideCardMeta & { metaDescription?: string; metaTitle?: string } = {
     ...rest,
     contentChars: content.length,
   };
   delete card.metaDescription;
+  delete card.metaTitle;
   return card;
 });
 

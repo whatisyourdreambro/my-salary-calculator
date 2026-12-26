@@ -1,3 +1,4 @@
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { industriesData } from "@/data/industriesData";
@@ -21,7 +22,7 @@ export const dynamic = "force-static";
 const [topBusiness] = BUSINESS_2025;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "산업별·업종별 평균 연봉 2026 — IT·금융·의료 비교",
+  title: `산업별·업종별 평균 연봉 ${CURRENT_RATES_YEAR} — IT·금융·의료 비교`,
   description: `${topBusiness[0]} 평균 연봉은 ${formatManwonKorean(topBusiness[2])}으로 업종 가운데 가장 높습니다(국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속). IT·반도체·금융·의료 등 ${industryCountGae} 업계의 추정 평균과 신입~경력 연봉, 실수령액을 견줬습니다.`,
   path: "/industry",
   keywords: [
@@ -32,7 +33,7 @@ export const metadata: Metadata = buildPageMetadata({
     "금융권 연봉",
     "의료 업계 연봉",
     "반도체 업계 연봉",
-    "산업별 평균 연봉 2026",
+    `산업별 평균 연봉 ${CURRENT_RATES_YEAR}`,
   ],
 });
 
@@ -63,7 +64,7 @@ export default function IndustryIndexPage() {
         <div className="max-w-5xl mx-auto px-4 py-8">
           <div className="mb-8 text-center">
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
-              산업별 평균 연봉 2026
+              {`산업별 평균 연봉 ${CURRENT_RATES_YEAR}`}
             </h1>
             <p className="text-gray-600 dark:text-gray-300 text-lg max-w-2xl mx-auto">
               {`${OFFICIAL_WAGE_STATS.year}년 평균은 ${topBusiness[0]}이 ${formatManwonKorean(topBusiness[2])}으로 가장 높습니다(국세청).`}

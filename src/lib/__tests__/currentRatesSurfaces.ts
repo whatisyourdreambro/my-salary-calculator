@@ -145,6 +145,12 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
     expected: (y) => [`이 비교기는 ${y}년 4대보험 요율과 근로소득 간이세액표(2026년 3월 1일 지급분부터)로 월 실수령을 계산하는 비교용 모델입니다.`],
   },
   {
+    // 2026-12-26 쪽이 '연봉 인상률 2027'을 다루면서 2026 고정에서 포인터로 옮겼다 — 안내 상자와 표 설명의 해
+    id: "/salary-raise-2026 계산 기준 안내·세후 표",
+    load: async () => render((await import("@/app/salary-raise-2026/page")).default),
+    expected: (y) => [`세후 금액은 ${y}년 4대보험 요율과 간이세액표로 셈했습니다`, `${y}년 요율, 본인 1인, 비과세 식대 월 20만원으로 계산했습니다.`],
+  },
+  {
     id: "/salary-db/ranking h1·홈 계산기 카드·광고 아래 세후 월급",
     load: async () =>
       render((await import("@/app/salary-db/ranking/page")).default) + render((await import("@/app/salary-db/@below/ranking/page")).default),

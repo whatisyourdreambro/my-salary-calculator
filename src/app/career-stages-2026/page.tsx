@@ -26,7 +26,7 @@ import { formatManwonKorean as won } from "@/lib/manwonFormat";
 import { getMonthlyNetEstimateManwon } from "@/lib/salaryMetadataEstimate";
 
 const PATH = "/career-stages-2026";
-const UPDATED = "2026-12-26";
+const UPDATED = "2026-12-27";
 const { year, filersManPeople, meanManwon, medianManwon } = OFFICIAL_WAGE_STATS;
 const age = new Map(AGES_2025.map((row) => [row[0], row]));
 const monthly = new Map(MONTHLY_AGES_2024.map((row) => [row[0], row]));
@@ -34,7 +34,7 @@ const mean = (label: string) => won(age.get(label)![2]);
 const net = (annualManwon: number) => `약 ${won(getMonthlyNetEstimateManwon(annualManwon))}`;
 
 export const metadata: Metadata = buildPageMetadata({
- title: "연령별 평균 연봉 2026 — 20대~60대 평균·중위·세후",
+ title: `연령별 평균 연봉 ${CURRENT_RATES_YEAR} — 20대~60대 평균·중위·세후`,
  description: `30대 평균 연봉은 ${mean("30대")}, 40대 ${mean("40대")}, 50대 ${mean("50대")}입니다(국세청 ${year}년 귀속). 20대 초반부터 5세 단위 평균·중위 월급과 남녀, 대기업·중소기업, 근속별 차이, 세후 월급을 실었습니다.`,
  path: PATH,
  ogType: "article",
@@ -124,7 +124,7 @@ export default function CareerStages2026Page() {
  <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
  <div className="text-center mb-8">
  <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-3">
- 연령별 <span className="text-electric">평균 연봉</span> 2026
+ 연령별 <span className="text-electric">평균 연봉</span>{` ${CURRENT_RATES_YEAR}`}
  </h1>
  <PublishedMeta publishedDate="2026-02-15" updatedDate={UPDATED} className="mb-2" />
  <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">

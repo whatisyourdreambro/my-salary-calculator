@@ -53,7 +53,7 @@ import { calculateNetSalary, calculateNetSalary2026 } from "@/lib/calculator";
 import { generateAnnualSalaryTableData2026 } from "@/lib/generateData2026";
 import { krSocialInsurance } from "@/lib/global/taxEngine";
 import { HOME_EXAMPLE_NET_MANWON, HOME_FAQ_ITEMS } from "@/lib/homeContent";
-import { calcAnnualNet } from "@/app/salary-raise-2026/Client";
+import { calcAnnualNet } from "@/app/salary-raise-2026/raiseMath";
 import MonthlyPage, { generateMetadata as monthlyMetadata } from "@/app/monthly/[amount]/page";
 import SalaryPage, { generateMetadata as salaryMetadata } from "@/app/salary/[amount]/page";
 import { GET as salaryWidget } from "@/app/widget/salary/route";
@@ -99,12 +99,16 @@ describe("1/1 전환 리허설 — 포인터 2027", () => {
     );
   });
 
-  it("연도 고정 표면은 2026 에 머문다 (/table/2026 · calculateNetSalary2026). /salary-raise-2026 은 제목과 함께 2027 로 옮겼다", () => {
+  it("연봉 인상률 쪽의 세후 금액도 2027 요율로 바뀐다 (/salary-raise-2026, 2026-12-26 포인터로 옮김)", () => {
+    expect(calcAnnualNet(50_000_000)).toBe(calculateSalary2026(50_000_000, 200_000, 1, 0, INSURANCE_RATES_2027).netPay * 12);
+    expect(calcAnnualNet(50_000_000)).toBeLessThan(calculateSalary2026(50_000_000, 200_000, 1, 0, INSURANCE_RATES_2026).netPay * 12);
+  });
+
+  it("연도 고정 표면은 2026 에 머문다 (/table/2026 · calculateNetSalary2026)", () => {
     const row = generateAnnualSalaryTableData2026().find((x) => x.preTax === 50_000_000)!;
     expect(row.monthlyNet).toBe(3_571_546);
     // 2026-11-18 N2-lib-08 A: 10원 미만 절사 (313,025 → 313,020)
     expect(calculateNetSalary2026(200_000_000, 0, 1, 0, adv).pension).toBe(Math.floor(6_590_000 * 0.0475 / 10) * 10);
-    expect(calcAnnualNet(50_000_000)).toBe(3_560_536 * 12);
   });
 
   it("삼성 성과급 계산기(samsung-bonus/model.ts)도 기본 요율이 2027 로 바뀐다 — 런북 P-3 (2026-11-01 B17)", () => {

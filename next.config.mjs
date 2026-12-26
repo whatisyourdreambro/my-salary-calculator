@@ -1219,7 +1219,7 @@ const nextConfig = {
       },
       {
         source: "/guides/salary-negotiation-strategy",
-        destination: "/guides/salary-negotiation-secret",
+        destination: "/guides/salary-negotiation-script-2026",
         permanent: true,
       },
       {

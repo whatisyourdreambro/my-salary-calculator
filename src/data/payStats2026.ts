@@ -91,12 +91,12 @@ export const INDUSTRY_SIZE_PAY_2025 = [
 /** 2025년 사업보고서의 직원 1인 평균 급여, 회사끼리 줄 세운 가운데 값 [직원 수, 회사 수, 가운데 값, 평균 1억원 이상인 회사 수]. 우리 계산 */
 export const FILING_PAY_BY_EMPLOYEES_2025 = [
   ["300명 미만", 1516, 5688, 87],
-  ["300~999명", 539, 6609, 43],
-  ["1,000~4,999명", 220, 8591, 67],
-  ["5,000명 이상", 63, 10642, 33],
+  ["300~999명", 539, 6596, 43],
+  ["1,000~4,999명", 220, 8577, 68],
+  ["5,000명 이상", 62, 10700, 33],
 ] as const;
-/** 직원 1,000명 이상 283곳을 합친 가운데 값과 평균 1억원 이상인 회사 수 */
-export const FILING_PAY_1000_PLUS_2025 = { companies: 283, median: 8840, at100M: 100 } as const;
+/** 직원 1,000명 이상 282곳을 합친 가운데 값과 평균 1억원 이상인 회사 수 */
+export const FILING_PAY_1000_PLUS_2025 = { companies: 282, median: 8800, at100M: 101 } as const;
 
 /** 중소벤처기업연구원(2026-06-08) — 고용노동부 2025년 6월 조사, 시간제·비정규직 포함(만원/월). 300인은 사업체 기준 */
 export const KOSI_MONTHLY_2025 = { bigUnder1y: 344.7, small3to5y: 333.4 } as const;
@@ -403,23 +403,24 @@ export const PRODUCTION_PAY_COMPANIES_2025 = [
 
 /**
  * 생산직이 많지만 사업보고서에 따로 적지 않는 회사의 전 직원 평균(2025년) [회사, 쪽 주소, 평균 급여, 근속(년)] — 생산직만의 평균이 아니다.
- * 회사가 남녀와 부문으로 나눠 적은 1인 평균을 연말 인원으로 묶은 값이다(급여총액을 인원으로 나눈 /salary-db/ranking 의 금액과 조금 다르다). HD현대중공업은 전자공시 API 에 1인 평균이 비어 있어 급여총액을 인원으로 나누면 9,470만원이 되지만, 2025년 12월에 합친
- * HD현대미포의 1~11월 급여가 총액에서 빠져 있어 틀린 값이다. 사업보고서 합계 줄의 1억 1,422만원을 쓴다(접수번호 20260320000859, 2026-12-26 원문 확인).
+ * 각 회사 사업보고서 '직원 등의 현황' 합계 줄의 1인 평균 그대로다(scripts/dart-filing-totals.json, 2026-12-27 원문 대조 — 급여총액을 인원으로 나눈
+ * /salary-db/ranking 의 금액과 조금 다르다). HD현대중공업은 급여총액을 인원으로 나누면 9,470만원이 되지만, 2025년 12월에 합친
+ * HD현대미포의 1~11월 급여가 총액에서 빠져 있어 틀린 값이다.
  */
 export const MAKER_WHOLE_STAFF_PAY_2025 = [
   ["SK하이닉스", "/salary-db/sk-hynix", 18500, 13.4],
   ["삼성전자", "/salary-db/samsung-electronics", 15800, 13.7],
-  ["현대모비스", "/salary-db/hyundai-mobis", 13696, 13.1],
-  ["기아", "/salary-db/kia", 13401, 20.8],
-  ["현대자동차", "/salary-db/hyundai", 13086, 15.8],
+  ["현대모비스", "/salary-db/hyundai-mobis", 13700, 13.1],
+  ["기아", "/salary-db/kia", 13400, 20.8],
+  ["현대자동차", "/salary-db/hyundai", 13100, 15.8],
   ["HD현대중공업", "/salary-db/hd-hyundai-heavy", 11422, null],
-  ["현대제철", "/salary-db/hyundai-steel", 11288, null],
-  ["LG에너지솔루션", "/salary-db/lgensol", 11171, null],
-  ["삼성중공업", "/salary-db/samsung-heavy", 10642, 17.2],
-  ["한국타이어앤테크놀로지", "/salary-db/hankook-tire", 9933, 11.1],
-  ["KG모빌리티", "/salary-db/listed/003620", 9725, 25.3],
-  ["한화오션", "/salary-db/hanwha-ocean", 9705, 15.9],
-  ["LG디스플레이", "/salary-db/lg-display", 8586, 14.9],
+  ["현대제철", "/salary-db/hyundai-steel", 11300, null],
+  ["LG에너지솔루션", "/salary-db/lgensol", 11200, null],
+  ["삼성중공업", "/salary-db/samsung-heavy", 10700, 17.2],
+  ["한국타이어앤테크놀로지", "/salary-db/hankook-tire", 9900, 11.1],
+  ["KG모빌리티", "/salary-db/listed/003620", 9800, 25.3],
+  ["한화오션", "/salary-db/hanwha-ocean", 9700, 15.9],
+  ["LG디스플레이", "/salary-db/lg-display", 8600, 14.9],
 ] as const;
 
 // ── 출처 주소 ─────────────────────────────────────────────────

@@ -3,20 +3,10 @@
 import { useState, useMemo } from "react";
 import { TrendingUp, ArrowRight } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
-import { calculateSalary2026 } from "@/lib/TaxLogic";
-import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
-
-// 연봉 → 연 실수령액 — 홈 연봉 계산기와 같은 정본 엔진(TaxLogic, 간이세액표 근사)을
-// 쓴다. 기준은 비과세 식대 월 20만원·부양가족 본인 1인·자녀 0명(홈·연봉표 기본값).
-// 종전에는 구간표·근로소득공제를 이 파일에 따로 두고 "세액공제 20% 가정"(×0.8)으로
-// 계산해, 연금보험료 공제·비과세·연금 하한이 빠진 채 연 실수령이 3,000만 −69만 ~
-// 1.5억 +516만 어긋났다(2026-09-25 감사 CALC-06).
-// 요율은 2027 고정 — 제목에 '2027' 을 적은 페이지이고 본문 수치(FAQ·구간 유지율)가 2027 엔진 값이라
-// calculateSalary2026 의 기본값(현행 요율 포인터)을 쓰지 않는다. 주소의 2026 은 바꾸지 않는다.
-export function calcAnnualNet(salary: number): number {
-  if (salary <= 0) return 0;
-  return calculateSalary2026(salary, 200_000, 1, 0, INSURANCE_RATES_2027).netPay * 12;
-}
+// 세후 셈은 글·표와 함께 쓰는 raiseMath.ts 하나로 — 홈 연봉 계산기와 같은 정본 엔진·현행 요율.
+// 종전에는 구간표·근로소득공제를 이 파일에 따로 두고 "세액공제 20% 가정"(×0.8)으로 계산해
+// 연 실수령이 3,000만 −69만 ~ 1.5억 +516만 어긋났다(2026-09-25 감사 CALC-06).
+import { calcAnnualNet, fiveYearGain, netGain, RECENT_AVERAGE } from "./raiseMath";
 
 // 11자리(999억)까지만 받는다 — 더 긴 숫자는 결과 상자를 넘치고 계산 정밀도도 잃는다
 function formatInput(raw: string): string {
@@ -41,28 +31,18 @@ export default function SalaryRaiseClient() {
   const r = useMemo(() => {
     const currentNet = calcAnnualNet(current);
     const newNet = calcAnnualNet(newSalary);
-    const grossDiff = newSalary - current;
-    const netDiff = newNet - currentNet;
-    const grossKept = grossDiff > 0 ? (netDiff / grossDiff) * 100 : 0;
-
-    // 5년 누적 차이 (단순 동일 인상률 유지 가정)
-    let cum5Net = 0;
-    let salary = current;
-    for (let i = 0; i < 5; i++) {
-      salary *= 1 + raisePct / 100;
-      cum5Net += calcAnnualNet(salary) - currentNet;
-    }
+    const gain = netGain(current, raisePct);
 
     return {
       currentNet,
       newNet,
-      grossDiff,
-      netDiff,
-      grossKept,
+      netDiff: gain.yearly,
+      grossKept: gain.keptPercent,
       monthlyCurrentNet: currentNet / 12,
       monthlyNewNet: newNet / 12,
-      monthlyDiff: (newNet - currentNet) / 12,
-      cum5Net,
+      monthlyDiff: gain.monthly,
+      // 5년 누적 차이 — 같은 인상률이 이어진다고 본 값
+      cum5Net: fiveYearGain(current, raisePct),
     };
   }, [current, newSalary, raisePct]);
 
@@ -180,8 +160,8 @@ export default function SalaryRaiseClient() {
             })}
           </div>
           <p className="text-[11px] text-faint-blue mt-2 leading-relaxed">
-            업계 평균 연 임금협상은 3~6%, 우수 평가/승진 시 7~12%, 이직 시 보통
-            10~20%. 30%+는 시니어 핵심인재 이직·역할 변경 시.
+            2026년 1~9월 평균 월급은 1년 전보다 {RECENT_AVERAGE.total}%, 기본급과 고정 수당은{" "}
+            {RECENT_AVERAGE.base}% 올랐습니다(고용노동부).
           </p>
         </div>
       </div>

@@ -1,6 +1,7 @@
 // src/app/region/page.tsx
 // 지역별 평균 연봉 허브 페이지 — "서울 평균 연봉", "부산 연봉" 등 지역 검색어 커버
 
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import Link from "@/components/AppLink";
 import type { Metadata } from "next";
 import { regionsData } from "@/data/regionsData";
@@ -27,7 +28,7 @@ function averageOf(id: string): string {
 }
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "지역별 평균 연봉 2026 — 시·도와 시·군·구 순위",
+  title: `지역별 평균 연봉 ${CURRENT_RATES_YEAR} — 시·도와 시·군·구 순위`,
   description: `서울에 사는 근로자의 평균 연봉은 ${averageOf("seoul")}으로 가장 높고 세종 ${averageOf("sejong")}, 울산 ${averageOf("ulsan")} 순입니다(국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속). 17개 시·도와 평균이 높은 시·군·구 20곳을 실었습니다.`,
   path: "/region",
   keywords: [

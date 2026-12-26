@@ -1,10 +1,13 @@
 // src/app/salary-raise-2026/page.tsx
 //
-// 연봉 인상·협상 시뮬레이터.
-// 키워드: "연봉 인상", "연봉 협상", "인상률 계산", "이직 인상률", "월급 인상"
+// '연봉 인상률 2027' — 평균·규모별·업종별 인상률을 공식 통계로 답하고, 내 인상률의 세후 월급을 바로 셈하는 쪽.
+// 2026-12-26 다시 씀: 종전에는 계산기 소개와 근거 없는 상황별 인상률(3~6%, 7~12%, 10~20%, 20~40%)이었다.
+//  - 숫자는 모두 src/data/payRaiseStats.ts 에서 온다. 세는 사람이 다른 통계는 한 표에 섞지 않는다.
+//  - 첫 광고 위의 표는 종전 소개 글 자리에 들어간다. 광고 위의 높이는 어느 폭에서도 종전보다 커지면 안 된다(docs/ad-experiments.md).
+//  - 나머지 표는 마지막 광고(MultiplexAd) 아래 RaiseTables.tsx 에 있다.
+//  - 세후 금액은 홈 계산기와 같은 엔진·현행 요율(CURRENT_RATES_YEAR)이라 해가 바뀌면 함께 바뀐다.
 
 import type { Metadata } from "next";
-import { companyCountPlus } from "@/config/site";
 import { buildPageMetadata } from "@/lib/seo";
 import Link from "@/components/AppLink";
 import {
@@ -17,179 +20,165 @@ import JsonLd from "@/components/JsonLd";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import { InArticleAd, HomeTopAd, CalcResultAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
-import { Sparkles, AlertTriangle, ArrowRight } from "lucide-react";
+import { AlertTriangle, ArrowRight } from "lucide-react";
 import SalaryRaiseClient from "./Client";
+import RaiseTables from "./RaiseTables";
+import { fiveYearGain, netGain } from "./raiseMath";
 import ShareButtons from "@/components/ShareButtons";
-import { calculateSalary2026 } from "@/lib/TaxLogic";
-import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
-import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 import { MINIMUM_WAGE_2027 } from "@/config/minimumWage";
-import { pctLabel } from "@/config/currentRates";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
+import {
+  AGREED_RISE_2024,
+  CPI,
+  FIXED_2027,
+  FORECAST_2027,
+  INCRUIT_2026,
+  JOB_PAY_2024_12,
+  MOVE_BY_AGE,
+  PAY_GROWTH,
+} from "@/data/payRaiseStats";
 
 const SITE_URL = "https://www.moneysalary.com";
 const PAGE_PATH = "/salary-raise-2026";
-const PAGE_TITLE = "연봉 인상 협상 시뮬레이터 2027";
-const PAGE_DESC =
-  "연봉 인상 협상 시뮬레이터 — 현재 연봉과 인상률을 입력하면 인상 후 세전·세후 실수령액, 월 실수령 차이, 5년 누적 효과까지 즉시 계산. 임금협상·승진·이직 시 인상률 의사결정에 활용하세요.";
+const PAGE_TITLE = "연봉 인상률 2027";
+
+const pct = (n: number) => `${n.toFixed(1)}%`;
+const man = (won: number) => Math.round(won / 10_000).toLocaleString("ko-KR");
+const [ALL, UNDER_300, OVER_300] = PAY_GROWTH;
+const [MOVED] = MOVE_BY_AGE;
+
+const PAGE_DESC = `2026년 1~9월 평균 월급은 ${pct(ALL.totalYtd)}, 기본급은 ${pct(ALL.baseYtd)} 올랐습니다. 직원 300명 미만은 ${pct(UNDER_300.totalYtd)}, 300명 이상은 ${pct(OVER_300.totalYtd)}입니다. 업종별 표와 2027년에 정해진 인상률, 세후 월급 계산기까지 한곳에서 봅니다.`;
+
+const GAIN_5 = netGain(50_000_000, 5);
+const GAIN_10 = netGain(50_000_000, 10);
+const GAIN_HIGH = netGain(120_000_000, 10);
+const FIVE_YEAR_GAP = Math.round((fiveYearGain(50_000_000, 5) - fiveYearGain(50_000_000, 3)) / 1_000_000) * 100;
 
 const FAQ_ITEMS = [
   {
     question: "연봉 인상률은 보통 얼마인가요?",
-    // N2-app-pages-02 (2026-11-15, app-pages-b06-F04): 반도체 2사 2026 임금협상은 보도 기준 값만 쓴다.
+    // 반도체 2사 2026 임금협상은 보도 기준 값만 쓴다(collapsedFaqFacts1115.test.ts).
     // 삼성전자 평균 6.2%(기본 4.1%+성과 2.1%), 5/27 가결 — 주간경향 2026-05-21 weekly.khan.co.kr/article/202605211101011.
     // SK하이닉스 6.3%, 9/9 수정안이 기존 6.3% 유지·9/16 가결 — 디일렉 2026-09-16 thelec.kr/news/articleView.html?idxno=62350.
-    // 같은 값: src/app/samsung-negotiation-2026/page.tsx, src/lib/guides/semiconductor-bonus-news-2026-09.ts.
-    // 접힌 details(GuideMidAd 아래) 안이라 닫힌 높이 불변.
-    // 2026년 상반기 3.1%: 경총 '2026년 상반기 규모 및 업종별 임금인상 현황 분석' www.fnnews.com/news/202609201817329547 (2026-12-25 확인).
     answer:
-      "경총이 고용노동부 자료를 분석한 결과, 2026년 상반기 상용근로자의 월평균 임금총액은 1년 전보다 3.1% 올랐습니다(성과급을 뺀 정액급여는 2.2%). 상황별 공식 통계는 없지만 연 임금협상은 3~6%, 우수 평가·승진은 7~12%, 이직은 10~20%, 핵심인재 영입이나 역할 변경은 그 이상을 흔히 기준으로 삼습니다. 2026년 임금협상은 삼성전자 평균 6.2%(기본 4.1%+성과 2.1%), SK하이닉스 6.3%로 타결됐습니다(보도 기준).",
+      `고용노동부 조사로 2025년에는 ${pct(ALL.total2025)}, 2026년 1~9월에는 ${pct(ALL.totalYtd)} 올랐습니다. 상여금까지 든 평균 월급의 변화라서, 기본급과 고정 수당만 보면 ${pct(ALL.base2025)}와 ${pct(ALL.baseYtd)}입니다. 평가나 승진처럼 상황마다 몇 %가 오르는지 내는 공식 통계는 없습니다. 2026년 임금협상은 삼성전자 평균 6.2%(기본 4.1%+성과 2.1%), SK하이닉스 6.3%로 타결됐습니다(보도 기준).`,
   },
   {
-    question: "10% 인상하면 실제로 월급은 얼마나 늘어나나요?",
+    question: "중소기업 연봉 인상률은 얼마인가요?",
     answer:
-      "현재 연봉 5,000만원 + 10% 인상 = 5,500만원 기준 세후 연 실수령은 약 376만원 증가, 월 약 31만원 늘어납니다(비과세 식대 월 20만원·본인 1인 기준). 누진세 구간 진입 정도에 따라 다르며, 본 계산기에서 정확한 본인 케이스를 시뮬레이션할 수 있습니다.",
+      `매출액으로 나눈 중소기업 일자리의 평균 월급은 2024년 12월 ${JOB_PAY_2024_12.smallMid.monthManwon}만원으로 1년 전보다 ${pct(JOB_PAY_2024_12.smallMid.changePercent)} 올랐습니다(국가데이터처). 더 새로운 값은 직원 수로 나눈 것만 있습니다. 300명 미만 사업체는 2025년에 ${pct(UNDER_300.total2025)}, 2026년 1~9월에 ${pct(UNDER_300.totalYtd)} 올랐습니다. 직원 100~299명 사업체에서 노사가 정한 인상률은 2024년에 ${pct(AGREED_RISE_2024.from100To299)}였습니다.`,
   },
   {
-    question: "이직과 내부 승진 중 어떤 게 유리한가요?",
+    question: "대기업 연봉 인상률은 얼마인가요?",
     answer:
-      "단순 인상률만 보면 이직이 평균 10~20%로 내부 승진(7~12%)보다 높습니다. 다만 이직은 (1) 적응 비용, (2) 스톡옵션·RSU 베스팅 손실, (3) 사내 신뢰자산 리셋 등 비용이 있습니다. 예를 들어 연봉 5,000만원에서 첫해 15% 오르고 이듬해부터 3%씩 오르는 이직과, 매년 8%씩 오르는 내부 승진을 비교하면 5년 동안 받는 세전 연봉 합계는 내부 승진이 약 1,150만원 더 많습니다. 본 계산기의 5년 누적은 같은 인상률이 매년 이어진다는 가정이라, 첫해만 크게 오르는 이직은 실제보다 크게 나옵니다.",
+      `대기업 일자리의 평균 월급은 2024년 12월 ${JOB_PAY_2024_12.large.monthManwon}만원으로 1년 전보다 ${pct(JOB_PAY_2024_12.large.changePercent)} 올랐습니다. 중견기업도 매출액이 중소기업 기준을 넘으면 여기에 들어갑니다. 직원 300명 이상 사업체는 2025년에 ${pct(OVER_300.total2025)}, 2026년 1~9월에 ${pct(OVER_300.totalYtd)} 올랐습니다. 2026년에는 성과급이 크게 늘어서 그렇고, 기본급과 고정 수당은 ${pct(OVER_300.baseYtd)}만 올랐습니다.`,
+  },
+  {
+    question: "2027년 연봉은 몇 % 오르나요?",
+    answer:
+      `정해진 평균은 없습니다. 확정된 것은 최저임금 ${pct(FIXED_2027.minimumWage)}와 공공기관 총인건비 한도 ${pct(FIXED_2027.publicInstitutions)}입니다. 공무원 보수는 예산에 ${pct(FIXED_2027.civilServants)}로 잡혔습니다. 평균 임금은 정부가 예산을 만들 때 ${pct(FORECAST_2027.government)}, 국회예산정책처가 ${pct(FORECAST_2027.assemblyBudgetOffice)} 오른다고 봤습니다. ${pct(FORECAST_2027.assemblyBudgetOffice)}는 반도체 회사의 성과급까지 넣은 전망입니다.`,
+  },
+  {
+    question: "연봉 10% 오르면 월급은 얼마 느나요?",
+    answer:
+      `연봉 5,000만원에서 5% 오르면 세후 월급이 약 ${man(GAIN_5.monthly)}만원, 10% 오르면 약 ${man(GAIN_10.monthly)}만원 늘어납니다(${CURRENT_RATES_YEAR}년 요율, 비과세 식대 월 20만원, 본인 1인). 연봉이 높을수록 세율이 높은 구간에 걸려 손에 남는 비율이 줄어듭니다. 다른 연봉은 아래쪽의 세후 월급 표와 위 계산기에서 볼 수 있습니다.`,
+  },
+  {
+    question: "평균 인상률이 7.5%라는 말은 맞나요?",
+    answer:
+      `연봉이 오른 사람만 모은 평균입니다. 인크루트가 2026년 2월에 직장인 ${INCRUIT_2026.sample.toLocaleString("ko-KR")}명에게 물은 결과이고, 연봉협상을 한 사람 가운데 ${pct(INCRUIT_2026.raised)}가 올랐다고 답했습니다. 같은 조사에서 ${pct(INCRUIT_2026.frozen)}는 동결, ${pct(INCRUIT_2026.cut)}는 삭감이었습니다. 동결된 사람까지 넣은 평균이 아니므로 공식 통계의 3%대와 바로 견주면 안 됩니다.`,
+  },
+  {
+    question: "공공기관 직원 연봉도 3.9% 오르나요?",
+    answer:
+      "아닙니다. 3.9%는 기관이 2027년에 쓸 수 있는 인건비 전체를 얼마나 늘릴 수 있는지 정한 한도입니다. 한 사람의 인상률은 기관의 임금협약과 직급, 근속에 따라 다릅니다. 임금이 낮은 기관은 1.5%p까지, 통폐합 같은 기능개혁을 하는 기관은 2.0%p까지 더 올릴 수 있습니다.",
   },
   {
     question: "5년 누적 차이는 어떻게 계산되나요?",
     answer:
-      "이번 인상률이 매년 동일하게 유지된다고 가정한 5년치 세후 누적 차이입니다. 예) 연봉 5,000만원 + 매년 10% 인상 5년차 = 8,053만원 (vs 무인상 5,000만원 유지). 세후 차이는 인상 구간이 35% 누진세율 진입 여부에 따라 달라집니다. 실제로는 매년 인상률이 다르므로 보수적 추정으로 활용하세요.",
-  },
-  {
-    question: "연봉 협상 전에 준비할 것은?",
-    answer:
-      "(1) 객관적 시장가 자료 — 동종업계·동급 연차 평균 연봉 (회사별 연봉 DB 활용), (2) 본인 성과 정량 자료 — 매출 기여/프로젝트 성과 수치화, (3) 협상 BATNA — 대안 옵션 (다른 회사 오퍼) 확보, (4) 인상 후 실수령 시뮬 — 본 계산기로 본인 목표 인상률의 가치 검증. 협상은 감정이 아닌 데이터로.",
-  },
-  {
-    question: "협상 시 인상률 vs 인상액 어느 쪽으로 요청해야 하나요?",
-    answer:
-      "회사가 인상 예산을 '%로 책정'하는 경우가 많아 인상률(%) 기반 요청이 일반적입니다. 다만 본인 목표가 명확하면 인상액(원)으로 요청하는 게 회사 입장에서 거절하기 어렵습니다. 예) 연봉 5,000만원이면 '12% 인상' 대신 '연 600만원 인상 = 월 50만원' 식으로 구체화하면 협상 효과 증가.",
-  },
-  {
-    question: "연봉 인상 후 세금이 얼마나 더 빠지나요?",
-    answer:
-      "누진세율 구간 진입 여부가 핵심입니다. 연봉 5,000만→5,500만 인상은 15% 구간 내라 인상분의 약 75%가 남지만, 연봉이 약 1억 1천만원을 넘어 과세표준 8,800만원 초과분에 35% 세율이 붙으면 세금·4대보험을 빼고 인상분의 약 57%만 남습니다. 본 계산기의 '실수령 유지율' 지표로 인상액 중 본인 몫이 얼마인지 즉시 확인 가능합니다.",
-  },
-  {
-    question: "신입 1년차에 이직해도 되나요?",
-    answer:
-      "단순 연봉만 보면 1년차 이직 인상률이 높을 수 있지만, 신입 1년차는 (1) 경력 축적, (2) 사내 네트워크, (3) 첫 직장 평판 측면에서 손실이 큽니다. 일반적으로 2~3년 경력 후 이직이 시장가 인정 + 협상력 균형점입니다. 제안받은 연봉의 인상률을 본 계산기에 넣어 세후 월급이 얼마나 달라지는지 먼저 확인해 보세요.",
+      "계산기에 넣은 인상률이 다섯 해 동안 이어진다고 보고, 해마다 늘어난 세후 연봉을 지금 연봉의 세후 금액과 견줘 더한 값입니다. 실제로는 해마다 인상률이 달라지므로 어림으로만 보세요. 첫해만 크게 오르는 이직을 넣으면 실제보다 크게 나옵니다.",
   },
 ];
 
 const HOW_TO_STEPS = [
   {
     name: "현재 연봉 입력",
-    text: "현재 세전 연봉을 입력합니다. 본봉 + 고정 수당 합계 기준.",
+    text: "세금 떼기 전 지금 연봉을 넣습니다. 기본급과 고정 수당을 더한 금액입니다.",
   },
   {
     name: "인상률 선택",
-    text: "협상·승진·이직 등 시나리오에 맞는 인상률(%)을 슬라이더나 빠른선택 칩으로 설정. 3%(임금협상)/10%(승진)/15%(이직)/20%+(핵심인재) 등.",
+    text: "회사가 제시한 인상률(%)을 막대나 단추로 고릅니다. 정해지지 않았다면 3%와 5%를 차례로 넣어 견줍니다.",
   },
   {
     name: "세후 차이 확인",
-    text: "월 실수령 차이, 세후 연 실수령 차이, 실수령 유지율(인상액 중 본인 몫)을 즉시 확인.",
+    text: "세후 월급이 얼마나 늘어나는지, 늘어난 연봉 가운데 몇 %가 손에 남는지 봅니다.",
   },
   {
-    name: "5년 누적 효과 분석",
-    text: "이번 인상률이 5년간 유지된다고 가정한 누적 세후 추가 수령액 확인. 의사결정 기준으로 활용.",
+    name: "5년 누적 확인",
+    text: "같은 인상률이 다섯 해 이어질 때 늘어나는 세후 금액을 봅니다.",
   },
 ];
-
-// SEARCHINTENT-18 (2026-12-25): 2027년 협상 때 견줄 인상률. 마지막 광고(MultiplexAd) 아래에만 렌더한다.
-// 최저임금: 고용노동부 고시 2026-08-05 (2026년 대비 3.7%).
-// 공무원: 2027년 예산 2026-12-02 국회 통과(총보수 3.9%) — 봉급표는 공포로 확정.
-// 외국기업: 주한외국기업연합회 96개사 조사 https://koreatimes.co.kr/economy/policy/20261215/foreign-firms-in-korea-expect-36-wage-increase-next-year
-// 금융권: 2026년도 임금협약 2026-10-06 체결 https://www.fnnews.com/news/202610061817210466
-const RAISE_BENCHMARKS = [
-  { name: "최저임금", pct: 3.7, note: `2027년 시급 ${MINIMUM_WAGE_2027.hourly.toLocaleString("ko-KR")}원, 2026년 8월 5일 확정 고시` },
-  { name: "공무원 총보수", pct: 3.9, note: "2026년 12월 2일 국회를 통과한 2027년 예산 기준. 직급·호봉별 봉급표는 공포로 확정" },
-  { name: "주한 외국기업", pct: 3.6, note: "주한외국기업연합회 96개사 조사의 2027년 예상 평균(2026년 12월 보도)" },
-  { name: "은행 등 금융권", pct: 3.0, note: "2026년도 산별 임금협약의 총액임금 기준(2026년 10월 6일 체결 보도)" },
-];
-const BENCHMARK_SALARY = 50_000_000;
-
-// 세후 월급 — 위 계산기와 같은 조건(2027년 요율, 본인 1인, 비과세 식대 월 20만원)
-const monthlyNet = (salary: number) =>
-  calculateSalary2026(salary, 200_000, 1, 0, INSURANCE_RATES_2027).netPay;
-
-/** 5,000만원에 인상률을 적용했을 때 늘어나는 세후 월급(1,000원 단위 반올림) */
-function benchmarkMonthlyGain(pct: number): string {
-  const gain = monthlyNet(BENCHMARK_SALARY * (1 + pct / 100)) - monthlyNet(BENCHMARK_SALARY);
-  return (Math.round(gain / 1_000) * 1_000).toLocaleString("ko-KR");
-}
 
 export const metadata: Metadata = {
   // canonical/OG/twitter/robots/hreflang은 buildPageMetadata(src/lib/seo.ts) 정본으로 생성 —
   // 수기 canonical 드리프트 방지. 기존 출력값은 유지되고 헬퍼 자동 필드만 추가된다.
   ...buildPageMetadata({
-    title: `${PAGE_TITLE} — 인상률별 세후 실수령·5년 누적 계산`,
+    title: `${PAGE_TITLE}: 평균·중소기업·대기업·업종별 표`,
     description: PAGE_DESC,
     path: PAGE_PATH,
-    ogImage: `${SITE_URL}/api/og?type=tool&name=${encodeURIComponent("연봉 인상 협상 시뮬레이터")}`,
+    ogImage: `${SITE_URL}/api/og?type=tool&name=${encodeURIComponent(PAGE_TITLE)}`,
   }),
-  // 페이지 고유 키워드 — 헬퍼의 DEFAULT_KEYWORDS 병합으로 기존 keywords 출력이
-  // 바뀌지 않도록 기존 값 그대로 override.
+  // 페이지 고유 키워드 — 헬퍼의 DEFAULT_KEYWORDS 병합 없이 그대로 쓴다(종전과 같은 방식).
   keywords: [
-    "연봉 인상",
     "연봉 인상률",
-    "연봉 협상",
-    "연봉 협상 시뮬레이터",
+    "연봉 인상률 2027",
+    "평균 연봉 인상률",
+    "연봉 인상률 평균",
+    "중소기업 연봉 인상률",
+    "대기업 연봉 인상률",
+    "연봉 상승률",
+    "임금 인상률 2027",
+    "업종별 임금 인상률",
+    "연봉협상 인상률",
+    "연봉 5프로 인상",
+    "연봉 10프로 인상",
     "연봉 인상 계산기",
-    "임금협상 인상률",
-    "이직 인상률",
-    "이직 연봉",
-    "승진 연봉",
-    "내 연봉 적정",
-    "연봉 협상 가이드",
-    "연봉 5년 누적",
     "인상 후 실수령",
-    "월급 인상 계산",
-    "연봉 협상 전략",
-    "직장인 연봉 협상",
-    "신입 연봉 협상",
-    "경력 이직 연봉",
-    "스카웃 인상률",
-    "BATNA 협상",
   ].join(", "),
 };
 
 const SCENARIOS = [
   {
-    title: "연 임금협상 (+3~6%)",
-    desc: "일반적 연 임금협상. 물가 상승률·회사 실적·산업 평균 반영. 누적 차이는 작지만 안정적.",
+    title: `노사가 정한 인상률 ${pct(AGREED_RISE_2024.all)}`,
+    desc: "2024년, 직원 100명 이상 사업체, 임금총액 기준. 2025년 최종 값은 아직 없습니다.",
     color: "#A8B9D6",
   },
   {
-    title: "우수 평가·승진 (+7~12%)",
-    desc: "상위 평가 또는 직급 승진. 인사평가 등급 EX/VG, 책임/수석 진급 시점.",
+    title: `물가 ${pct(CPI.janNov2026)}`,
+    desc: "2026년 1~11월. 이보다 적게 오르면 실제로는 줄어든 셈입니다.",
     color: "#0145F2",
   },
   {
-    title: "이직 (+10~20%)",
-    desc: "동급 직군 이직. 시장가 재책정. 단, 적응 비용·RSU 베스팅 손실 고려.",
+    title: `이직한 사람의 ${pct(MOVED[1])}`,
+    desc: `2024년에 옮긴 뒤 월급이 올랐습니다. ${pct(MOVED[2])}는 줄었습니다.`,
     color: "#7C83FF",
   },
   {
-    title: "핵심인재 스카웃 (+20~40%)",
-    desc: "역할 상향·시니어 스카웃·전문 영역 이동. 회사 입장에서 즉시 가치 창출 기대.",
+    title: `2027년 최저임금 ${pct(FIXED_2027.minimumWage)}`,
+    desc: `시간급 ${MINIMUM_WAGE_2027.hourly.toLocaleString("ko-KR")}원, 월 ${MINIMUM_WAGE_2027.monthly.toLocaleString("ko-KR")}원(주 40시간).`,
     color: "#10B981",
   },
 ];
 
 const CHECKLIST = [
-  "동종업계·동급 연차 평균 연봉 확인 (회사 연봉 DB 활용)",
-  "본인 성과 정량 자료 정리 (매출 기여·프로젝트 KPI)",
-  "BATNA 확보 (다른 회사 오퍼·헤드헌터 컨택)",
-  "목표 인상률의 세후 실수령 시뮬레이션 (본 계산기)",
-  "인상 후 5년 누적 차이 = 자산 형성 영향 가늠",
-  "협상 시 인상액(원) vs 인상률(%) 표현 선택",
-  "복지·휴가·재택 등 비현금 옵션도 협상 카드로",
-  "감정이 아닌 데이터로 — 사전 시나리오 정리",
+  "같은 업종, 비슷한 크기의 인상률 확인 (이 쪽 아래 표)",
+  "취업규칙·단체협약에 적힌 인상이나 승급이 있는지 확인",
+  "내 성과를 금액·건수·기간으로 정리",
+  "성과급을 뺀 기본급 인상률로 견주기",
+  "목표 인상률의 세후 월급 확인 (위 계산기)",
+  "비율(%)과 금액(원)을 함께 말하기",
+  "기본급이 막히면 휴가·재택·교육비도 말하기",
+  "합의한 금액과 적용 시작 달을 메일로 남기기",
 ];
 
 export default function SalaryRaisePage() {
@@ -198,18 +187,17 @@ export default function SalaryRaisePage() {
       <JsonLd
         data={[
           softwareApplicationLd({
-            name: "연봉 인상 협상 시뮬레이터",
-            description: PAGE_DESC,
+            name: "연봉 인상률 계산기",
+            description: "지금 연봉과 인상률을 넣으면 인상 뒤 세후 연봉과 월급, 늘어난 금액 가운데 손에 남는 비율, 5년 누적 차이를 셈합니다.",
             url: PAGE_PATH,
           }),
           autoBreadcrumbLd(PAGE_PATH, {
-            leafName: "연봉 인상 협상 시뮬레이터",
+            leafName: PAGE_TITLE,
           }),
           faqLd(FAQ_ITEMS),
           howToLd({
-            name: "연봉 인상 협상하는 방법",
-            description:
-              "현재 연봉과 인상률 입력 → 세후 실수령 차이·5년 누적 효과·협상 체크리스트까지 4단계.",
+            name: "연봉 인상률로 세후 월급 셈하는 방법",
+            description: "지금 연봉과 인상률을 넣고 세후 월급의 차이와 5년 누적 차이를 보는 네 단계.",
             steps: HOW_TO_STEPS,
             totalTime: "PT2M",
           }),
@@ -218,26 +206,42 @@ export default function SalaryRaisePage() {
 
       <main className="min-h-screen pb-32 pt-24 px-4 font-sans bg-canvas dark:bg-canvas-950">
         <div className="max-w-2xl mx-auto">
-          <header className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-5 bg-electric-10 text-electric border border-electric-30">
-              <Sparkles size={12} aria-hidden /> Salary Raise 2027
-            </div>
+          <header className="text-center mb-2">
             <h1
-              className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50"
+              className="text-4xl sm:text-5xl font-black tracking-tight mb-2 md:mb-3 text-navy dark:text-canvas-50"
               style={{ letterSpacing: "-0.04em" }}
             >
-              연봉 인상 협상 시뮬레이터
+              {PAGE_TITLE}
             </h1>
-            <p className="text-base sm:text-lg font-medium text-muted-blue dark:text-canvas-300">
-              현재 연봉 + 인상률 →{" "}
-              <strong className="text-electric">
-                세전·세후 실수령 + 5년 누적
-              </strong>
+            <p className="text-sm font-medium text-muted-blue dark:text-canvas-300 leading-[1.375rem]">
+              고용노동부 조사로 2026년 1~9월 평균 월급은 1년 전보다{" "}
+              <strong className="text-electric">{pct(ALL.totalYtd)}</strong> 올랐습니다. 기본급과 고정 수당은{" "}
+              <strong className="text-electric">{pct(ALL.baseYtd)}</strong>입니다.
             </p>
-            <p className="text-sm text-faint-blue mt-3 max-w-md mx-auto leading-relaxed">
-              임금협상·승진·이직·스카웃 시나리오별 인상률의 진짜 가치를 즉시
-              계산하세요. 누진세율·4대보험 반영, 5년 누적 차이까지.
-            </p>
+            {/* 줄 높이를 줄여 종전 소개 글 자리에 넣은 표. 줄을 더하면 아래 광고가 내려간다 */}
+            <table className="mx-auto mt-2 md:mt-4 w-full max-w-md tabular-nums text-navy dark:text-canvas-50 [&_:is(td,th)]:whitespace-nowrap [&_:is(td,th)]:bg-transparent [&_:is(td,th)]:px-1 [&_:is(td,th)]:py-0.5 [&_:is(td,th)]:text-[0.8125rem] [&_:is(td,th)]:leading-[1.125rem]">
+              <caption className="sr-only">
+                직원 수별 평균 월급 인상률(고용노동부 사업체노동력조사)
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="text-left font-bold text-muted-blue dark:text-canvas-300">직원 수</th>
+                  <th scope="col" className="text-right font-bold text-muted-blue dark:text-canvas-300">2025년</th>
+                  <th scope="col" className="text-right font-bold text-muted-blue dark:text-canvas-300">2026년 1~9월</th>
+                  <th scope="col" className="text-right font-bold text-muted-blue dark:text-canvas-300">그중 기본급</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PAY_GROWTH.map((r) => (
+                  <tr key={r.size}>
+                    <th scope="row" className="text-left font-bold">{r.size}</th>
+                    <td className="text-right">{pct(r.total2025)}</td>
+                    <td className="text-right font-black text-electric">{pct(r.totalYtd)}</td>
+                    <td className="text-right">{pct(r.baseYtd)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </header>
 
           <HomeTopAd />
@@ -246,10 +250,10 @@ export default function SalaryRaisePage() {
 
           <InArticleAd />
 
-          {/* 시나리오별 인상률 */}
+          {/* 견줄 때 함께 볼 공식 숫자 네 개 */}
           <section className="mb-10">
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mb-5">
-              시나리오별 일반적 인상률
+              인상률을 견줄 때 함께 볼 숫자
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {SCENARIOS.map((s) => (
@@ -276,7 +280,7 @@ export default function SalaryRaisePage() {
           {/* 협상 체크리스트 */}
           <section className="mb-10">
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mb-5">
-              연봉 협상 전 체크리스트 8가지
+              연봉협상 전에 확인할 8가지
             </h2>
             <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6">
               <ol className="space-y-3 text-sm">
@@ -296,58 +300,54 @@ export default function SalaryRaisePage() {
 
           <article className="prose prose-sm sm:prose-base dark:prose-invert max-w-none mb-10">
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-8 mb-4">
-              인상률 % vs 세후 실수령 — 누진세의 함정
+              오른 연봉이 모두 통장에 들어오지는 않습니다
             </h2>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              연봉 인상의 진짜 가치는 인상률(%)이 아니라 세후 실수령액 차이로
-              봐야 합니다. 누진세율 구간을 넘어가는 인상은 추가분의 24%, 35%,
-              38%, 40%, 42%가 세금으로 빠지므로 인상률 대비 실수령 증가는 줄어듭니다.
-              본 계산기의 &quot;실수령 유지율&quot; 지표는 인상액 중 실제 본인이 가져가는
-              비율을 보여줍니다. 예) 24% 구간 내 인상은 유지율 65~70%, 35% 구간
-              진입 후 인상은 54~57% 수준입니다.
+              연봉 5,000만원이 10% 오르면 500만원 가운데 약 {man(GAIN_10.yearly)}만원({Math.round(GAIN_10.keptPercent)}%)이
+              손에 남습니다. 1억 2,000만원이 10% 오르면 1,200만원 가운데 약 {man(GAIN_HIGH.yearly)}만원(
+              {Math.round(GAIN_HIGH.keptPercent)}%)입니다. 소득이 많을수록 세율이 높은 구간에 걸리기 때문입니다. 위 계산기의
+              &quot;실수령 유지율&quot;이 이 비율입니다.
             </p>
 
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-10 mb-4">
-              5년 누적 — 자산 형성 결정적 차이
+              3%와 5%, 다섯 해 뒤의 차이
             </h2>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              매년 인상률 차이는 단기로 작아 보이지만 5년 누적 차이는
-              주택 매수, 자녀 교육비, 은퇴 자산 형성에 결정적 영향을 줍니다.
-              연봉 5,000만 기준 매년 5% 인상 vs 매년 10% 인상은 5년 누적 세후
-              차이가 약 3,300만원에 달합니다. 본 계산기에서 본인 인상률 시나리오의
-              5년 효과를 정량 확인하세요.
+              연봉 5,000만원이 해마다 3% 오를 때와 5% 오를 때를 견주면, 다섯 해 동안 손에 쥐는 세후 금액이
+              약 {FIVE_YEAR_GAP.toLocaleString("ko-KR")}만원 차이 납니다. 올해 기본급은 내년 인상률과 성과급, 퇴직금을
+              셈하는 바탕이 되기도 합니다.
             </p>
 
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-10 mb-4">
-              이직 vs 내부 승진 — 의사결정 프레임
+              이직하면 더 오를까
             </h2>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              이직은 평균 +10~20% 인상으로 단기 임팩트가 크지만, (1) 적응 비용
-              (3~6개월 생산성 저하), (2) RSU·스톡옵션 베스팅 손실, (3) 사내
-              신뢰자산 리셋 등 비용이 있습니다. 내부 승진은 매년 +7~12%지만
-              누적될 경우 5년 후 격차가 줄어드는 경우가 많습니다.
+              이직할 때 연봉이 평균 몇 % 오르는지 내는 공식 통계는 없습니다. 월급이 오른 사람의 절반쯤은 한 달
+              50만원 미만 올랐습니다. 나이와 옮기기 전 월급에 따라 결과가 어떻게 달랐는지는{" "}
+              <Link href="/guides/job-change-salary-jump-2026" className="font-bold text-electric hover:underline">
+                이직 연봉 인상률 글
+              </Link>
+              에 표로 정리했습니다.
             </p>
 
             <h2 className="text-2xl font-black text-navy dark:text-canvas-50 mt-10 mb-4">
-              협상 스크립트 — 데이터로 말하기
+              협상할 때 숫자로 말하는 법
             </h2>
             <ul className="space-y-2 text-muted-blue dark:text-canvas-300 leading-relaxed">
               <li>
-                ❌ <strong>피하기</strong>: &quot;물가도 오르고 힘들어서요...&quot; →
-                감정 요청, 약함
+                <strong>비교할 숫자</strong>: &quot;우리 업종의 월급은 2025년에 (3.4%) 올랐습니다.&quot; 업종마다 다른
+                값은 아래 표에 있습니다.
               </li>
               <li>
-                ✅ <strong>권장</strong>: &quot;동종업계 동급 평균 연봉이 X만원,
-                제 성과 기여가 Y(구체 수치)였으므로 Z% 인상이 적정 시장가
-                입니다.&quot; → 데이터 + BATNA
+                <strong>내 성과</strong>: &quot;제가 맡은 뒤 처리 시간이 (20%) 줄었습니다.&quot;처럼 달라진 결과를
+                말합니다.
               </li>
               <li>
-                ✅ <strong>구체화</strong>: &quot;12% 인상&quot; 대신 &quot;연 600만원 인상
-                = 월 50만원&quot;으로 구체적 숫자 제시.
+                <strong>원하는 금액</strong>: &quot;12%&quot;보다 &quot;연 600만원, 한 달 50만원&quot;이 서로 헷갈리지
+                않습니다.
               </li>
               <li>
-                ✅ <strong>비현금 옵션</strong>: 인상률이 막히면 휴가 +3일, 재택 +1일,
-                교육비 지원, RSU 추가 베스팅 등 비현금 옵션으로 가치 확보.
+                <strong>막혔을 때</strong>: 다시 논의할 날짜와 그때까지의 목표를 정해 메일로 남깁니다.
               </li>
             </ul>
           </article>
@@ -363,13 +363,12 @@ export default function SalaryRaisePage() {
             />
             <div>
               <p className="font-black text-amber-900 dark:text-amber-200 mb-1">
-                참고용 시뮬레이션입니다
+                참고용 계산입니다
               </p>
               <p className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
-                세후 계산은 4대보험·간이세액표 기준(식대 비과세 월 20만원·본인
-                1인) 추정치. 실제 금액은 부양가족, 의료비·기부 등 세액공제, 회사
-                비과세 항목에 따라 다릅니다. 5년 누적은 매년 동일 인상률
-                유지 가정.
+                세후 금액은 {CURRENT_RATES_YEAR}년 4대보험 요율과 간이세액표로 셈했습니다(비과세 식대 월
+                20만원, 본인 1인). 부양가족, 연말정산 공제, 회사의 비과세 항목에 따라 다릅니다. 5년 누적은
+                같은 인상률이 이어진다고 본 값입니다.
               </p>
             </div>
           </div>
@@ -377,83 +376,83 @@ export default function SalaryRaisePage() {
           {/* 관련 페이지 */}
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">
             <Link
-              href="/salary-db"
-              className="block p-5 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 rounded-2xl hover:border-electric transition-colors group"
-            >
-              <p className="text-xs font-black uppercase tracking-widest text-electric mb-2">
-                협상 자료
-              </p>
-              <p className="font-bold text-navy dark:text-canvas-50 text-sm mb-1">
-                회사별 연봉 DB
-              </p>
-              <p className="text-xs text-muted-blue mb-3">
-                {companyCountPlus} 기업 신입~시니어 평균 연봉 비교
-              </p>
-              <span className="text-xs font-bold text-electric inline-flex items-center gap-1">
-                동급 평균 확인{" "}
-                <ArrowRight
-                  className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
-                  aria-hidden
-                />
-              </span>
-            </Link>
-            <Link
-              href="/"
-              className="block p-5 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 rounded-2xl hover:border-electric transition-colors group"
-            >
-              <p className="text-xs font-black uppercase tracking-widest text-electric mb-2">
-                실수령 계산
-              </p>
-              <p className="font-bold text-navy dark:text-canvas-50 text-sm mb-1">
-                연봉 실수령액 계산기
-              </p>
-              <p className="text-xs text-muted-blue mb-3">
-                인상 후 월급·세금·4대보험 정확 계산
-              </p>
-              <span className="text-xs font-bold text-electric inline-flex items-center gap-1">
-                계산하기{" "}
-                <ArrowRight
-                  className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
-                  aria-hidden
-                />
-              </span>
-            </Link>
-            <Link
-              href="/career-stages-2026"
-              className="block p-5 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 rounded-2xl hover:border-electric transition-colors group"
-            >
-              <p className="text-xs font-black uppercase tracking-widest text-electric mb-2">
-                나이별 분석
-              </p>
-              <p className="font-bold text-navy dark:text-canvas-50 text-sm mb-1">
-                연령별 평균 연봉
-              </p>
-              <p className="text-xs text-muted-blue mb-3">
-                20~60대 평균·중위·세후
-              </p>
-              <span className="text-xs font-bold text-electric inline-flex items-center gap-1">
-                나이별 보기{" "}
-                <ArrowRight
-                  className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
-                  aria-hidden
-                />
-              </span>
-            </Link>
-            <Link
               href="/guides/salary-negotiation-real-scripts-2026"
               className="block p-5 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 rounded-2xl hover:border-electric transition-colors group"
             >
               <p className="text-xs font-black uppercase tracking-widest text-electric mb-2">
-                실전 가이드
+                결렬됐다면
               </p>
               <p className="font-bold text-navy dark:text-canvas-50 text-sm mb-1">
-                협상 스크립트 가이드
+                연봉협상 결렬
               </p>
               <p className="text-xs text-muted-blue mb-3">
-                상황별 협상 예시 문장
+                작년 연봉과 실업급여, 다시 말하는 법
               </p>
               <span className="text-xs font-bold text-electric inline-flex items-center gap-1">
-                스크립트 보기{" "}
+                자세히 보기{" "}
+                <ArrowRight
+                  className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
+                  aria-hidden
+                />
+              </span>
+            </Link>
+            <Link
+              href="/guides/salary-negotiation-secret"
+              className="block p-5 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 rounded-2xl hover:border-electric transition-colors group"
+            >
+              <p className="text-xs font-black uppercase tracking-widest text-electric mb-2">
+                그대로거나 깎였다면
+              </p>
+              <p className="font-bold text-navy dark:text-canvas-50 text-sm mb-1">
+                연봉 동결·삭감
+              </p>
+              <p className="text-xs text-muted-blue mb-3">
+                되는 경우와 안 되는 경우
+              </p>
+              <span className="text-xs font-bold text-electric inline-flex items-center gap-1">
+                자세히 보기{" "}
+                <ArrowRight
+                  className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
+                  aria-hidden
+                />
+              </span>
+            </Link>
+            <Link
+              href="/guides/work-contract-check-7-2026"
+              className="block p-5 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 rounded-2xl hover:border-electric transition-colors group"
+            >
+              <p className="text-xs font-black uppercase tracking-widest text-electric mb-2">
+                계약서를 받았다면
+              </p>
+              <p className="font-bold text-navy dark:text-canvas-50 text-sm mb-1">
+                연봉 계약서
+              </p>
+              <p className="text-xs text-muted-blue mb-3">
+                근로계약서와의 차이, 서명 전 확인
+              </p>
+              <span className="text-xs font-bold text-electric inline-flex items-center gap-1">
+                자세히 보기{" "}
+                <ArrowRight
+                  className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
+                  aria-hidden
+                />
+              </span>
+            </Link>
+            <Link
+              href="/calc/offer-compare"
+              className="block p-5 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 rounded-2xl hover:border-electric transition-colors group"
+            >
+              <p className="text-xs font-black uppercase tracking-widest text-electric mb-2">
+                옮긴다면
+              </p>
+              <p className="font-bold text-navy dark:text-canvas-50 text-sm mb-1">
+                이직 오퍼 비교 계산기
+              </p>
+              <p className="text-xs text-muted-blue mb-3">
+                제안받은 연봉들의 세후 차이
+              </p>
+              <span className="text-xs font-bold text-electric inline-flex items-center gap-1">
+                계산하기{" "}
                 <ArrowRight
                   className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
                   aria-hidden
@@ -494,7 +493,7 @@ export default function SalaryRaisePage() {
           <div className="mt-8 mb-8">
             <ShareButtons
               title={PAGE_TITLE}
-              description="연봉 인상 협상 시뮬레이터 — 세전·세후 + 5년 누적 효과"
+              description="평균·규모별·업종별 인상률과 세후 월급 계산기"
             />
           </div>
 
@@ -505,56 +504,8 @@ export default function SalaryRaisePage() {
             <MultiplexAd />
           </div>
 
-          {/* 2027년 협상 비교 기준 — 마지막 광고 아래. 광고 위로 옮기지 말 것 */}
-          <section aria-labelledby="raise-benchmarks" className="mt-10">
-            <h2 id="raise-benchmarks" className="text-2xl font-black text-navy dark:text-canvas-50 mb-3">
-              2027년 연봉 협상 때 비교할 인상률
-            </h2>
-            <p className="text-sm text-muted-blue dark:text-canvas-300 leading-relaxed mb-4">
-              회사가 제시한 인상률을 아래 숫자와 견줘 보세요. 오른쪽 칸은 연봉 5,000만원에 같은
-              인상률을 적용했을 때 늘어나는 세후 월급입니다.
-            </p>
-            <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 px-4 py-2">
-              <table className="ms-tight-table w-full text-sm">
-                <caption className="sr-only">2027년 연봉 협상 비교 기준과 세후 월급 증가액</caption>
-                <thead>
-                  <tr className="text-left text-xs text-muted-blue dark:text-canvas-300">
-                    <th scope="col" className="py-3 pr-3 font-bold">기준</th>
-                    <th scope="col" className="py-3 pr-3 font-bold text-right whitespace-nowrap">인상률</th>
-                    <th scope="col" className="py-3 font-bold text-right whitespace-nowrap">세후 월급</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {RAISE_BENCHMARKS.map((b) => (
-                    <tr key={b.name} className="border-t border-canvas-200 dark:border-canvas-800 align-top">
-                      <th scope="row" className="py-3 pr-3 text-left font-bold text-navy dark:text-canvas-50">
-                        {b.name}
-                        <span className="block mt-1 text-xs font-medium text-muted-blue dark:text-canvas-300 leading-relaxed">
-                          {b.note}
-                        </span>
-                      </th>
-                      <td className="py-3 pr-3 text-right font-black text-electric tabular-nums whitespace-nowrap">
-                        {b.pct.toFixed(1)}%
-                      </td>
-                      <td className="py-3 text-right font-bold text-navy dark:text-canvas-50 tabular-nums whitespace-nowrap">
-                        +{benchmarkMonthlyGain(b.pct)}원
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-3 text-xs text-muted-blue dark:text-canvas-300 leading-relaxed">
-              세후 월급은 2027년 요율, 본인 1인, 비과세 식대 월 20만원으로 계산했습니다. 국민연금
-              근로자 요율이 {pctLabel(INSURANCE_RATES_2026.NATIONAL_PENSION)}에서{" "}
-              {pctLabel(INSURANCE_RATES_2027.NATIONAL_PENSION)}로 올라 2026년 월급과 비교하면 늘어나는 금액은 이보다
-              적습니다.{" "}
-              <Link href="/table/2027/annual" className="font-bold text-electric hover:underline">
-                2027년 연봉 실수령액 표
-              </Link>
-              에서 연봉별 금액을 확인할 수 있습니다.
-            </p>
-          </section>
+          {/* 표와 출처 — 마지막 광고 아래. 광고 위로 옮기지 말 것 */}
+          <RaiseTables />
         </div>
       </main>
     </>

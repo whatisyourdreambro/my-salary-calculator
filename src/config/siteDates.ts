@@ -55,6 +55,14 @@ export function toKstIsoDateTime(date: Date): string {
 export const COMPANY_FAQ_REVIEW_DATE = new Date("2026-12-26");
 
 /**
+ * 회사 84곳의 마지막 광고 아래에 급여 사실(src/data/companyPay/below.ts)을 싣고, 회사 23곳의 제목에 '성과급'을 넣은 날(KST).
+ * 이 쪽들만의 수정일이다 — companyPageModified 가 belowIds.ts·companyBonusTitles.ts 에 있는 회사에만 쓴다(사이트맵 lastmod·RSS pubDate).
+ * ★ 게시일이 다르면 게시 커밋에서 이 한 줄만 그날로 고친다. 그 뒤에는 글이나 제목을 실제로 고친 커밋에서만 올린다.
+ * Dataset·배지의 lastUpdated(직급별 연봉 자료의 날짜)는 그대로다.
+ */
+export const COMPANY_PAY_FACTS_DATE = new Date("2026-12-27T00:00:00+09:00");
+
+/**
  * L10'(승인⑧) 회사 meta description 개편 적용일 — KST 날짜(YYYY-MM-DD). 같은 값이 두 가지로 쓰인다.
  *  1) 켜짐 스위치: 이 날짜 KST 자정 이후 빌드에서만 아래가 나간다 — 새 description(공시 평균연봉 후미·
  *     '로그인 없이'·'N월 업데이트' 삭제), A4' 공시 카드 출처 줄 라벨('출처(공시 원문):'/'원문:'/'보도:'),

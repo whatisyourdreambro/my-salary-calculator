@@ -533,7 +533,7 @@ export const krCompanies_Batch32: CompanyProfile[] = [
     },
     workLife: { weeklyHours: { contract: 40, real: 43 }, vacation: { days: 20, usageRate: 82 }, remoteWork: { policy: "office", description: "인천 부평·창원 사업장 근무, 생산직 교대근무" } },
     benefits: [
-      { category: "financial", title: "성과급", description: "글로벌 본사 연동 성과 보상", value: 8000000 },
+      { category: "financial", title: "성과급", description: "노사 교섭으로 정한 금액", value: 8000000 }, // 2024~2026년 임단협에서 정한 정액(companyPay/below02.ts)
       { category: "lifestyle", title: "외국계 워라밸", description: "외국계 특유의 휴가 사용 문화" },
     ],
     culture: { score: 6.8, keywords: ["완성차", "외국계", "생산"], pros: ["외국계 완성차 기업의 워라밸", "수출 물량 기반 가동률"], cons: ["글로벌 본사 전략에 따른 사업 불확실성", "생산직 교대근무"] },

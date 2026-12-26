@@ -62,7 +62,7 @@ import { NET_SALARY_RATES_2027 } from "@/lib/generateData2027";
 import { generateAnnualSalaryTableData2026 } from "@/lib/generateData2026";
 import { generateWeeklyPayTableData2026 } from "@/lib/generateData";
 import { HOME_EXAMPLE_NET_MANWON, HOME_FAQ_ITEMS, HOME_HOWTO_DATA } from "@/lib/homeContent";
-import { calcAnnualNet } from "@/app/salary-raise-2026/Client";
+import { calcAnnualNet } from "@/app/salary-raise-2026/raiseMath";
 import { computeSmbTaxBreak } from "@/lib/smbTaxBreak";
 import HomeSeoSection from "@/components/home/HomeSeoSection";
 import MonthlyPage, { generateMetadata as monthlyMetadata } from "@/app/monthly/[amount]/page";
@@ -166,6 +166,13 @@ describe("홈 FAQ 예시 금액 — 연도별 값 = 엔진 출력", () => {
   });
 });
 
+// 2026-12-26: 쪽의 제목이 '연봉 인상률 2027'이 되면서 2026 고정에서 현행 요율 포인터로 옮겼다(홈 계산기와 같은 금액)
+describe("연봉 인상률 쪽(/salary-raise-2026)은 현행 요율 포인터를 따른다", () => {
+  it("연 실수령이 홈 기본 조건·현행 요율의 엔진 값과 같다", () => {
+    expect(calcAnnualNet(50_000_000)).toBe(calculateSalary2026(50_000_000, 200_000, 1, 0, CURRENT_INSURANCE_RATES).netPay * 12);
+  });
+});
+
 describe("연도 고정 표면 — 포인터와 무관하게 2026 요율", () => {
   it("/table/2026 연봉표·주급표는 2026 요율 명시 호출과 같다", () => {
     const row = generateAnnualSalaryTableData2026().find((r) => r.preTax === 50_000_000)!;
@@ -181,10 +188,6 @@ describe("연도 고정 표면 — 포인터와 무관하게 2026 요율", () =>
     expect(calculateNetSalary2026(50_000_000, 2_400_000, 1, 0, adv)).toEqual(
       calculateNetSalaryWithRates(50_000_000, 2_400_000, 1, 0, adv, NET_SALARY_RATES_2026)
     );
-  });
-
-  it("/salary-raise-2026 은 제목의 연도(2027) 요율 고정", () => {
-    expect(calcAnnualNet(50_000_000)).toBe(calculateSalary2026(50_000_000, 200_000, 1, 0, INSURANCE_RATES_BY_YEAR[2027]).netPay * 12);
   });
 
   it("2026 귀속 연말정산·중소기업 감면 계산기는 2026 요율 상수를 직접 쓴다 (포인터 미사용)", () => {

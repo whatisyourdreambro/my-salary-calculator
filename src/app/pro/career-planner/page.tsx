@@ -75,11 +75,11 @@ const PLANNER_FAQ = [
 // 가벼운 메타데이터만 하드코딩 (가이드 본문 번들 유입 방지)
 const PLANNER_RELATED_GUIDES: RelatedGuideItem[] = [
  {
- slug: "salary-negotiation-secret",
- title: "연봉협상 필승 전략: '얼마 원하세요?'에 대한 모범 답안 🗣️",
+ slug: "job-change-salary-jump-2026",
+ title: "이직 연봉 인상률 평균: 열에 여섯은 올랐다",
  description:
- "협상 테이블에서 절대 쫄지 않는 법! 내 몸값을 20% 이상 점프시키는 구체적인 대화 스크립트와 타이밍.",
- category: "연봉",
+ "공식 평균은 없습니다. 2024년 이직자의 57.8%는 더, 41.3%는 덜 받았습니다.",
+ category: "커리어",
  level: "중급",
  },
  {

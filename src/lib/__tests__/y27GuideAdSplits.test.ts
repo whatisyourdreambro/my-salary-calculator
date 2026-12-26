@@ -3,6 +3,8 @@
 // 운영판(6121c9485)의 제목 수와 나뉘는 제목 순번을 고정한다. 일부러 구조를 바꾸면 광고 위치를 모든 폭에서 잰 뒤 이 목록을 새 값으로 고친다.
 // 2026-12-26 연봉 통계로 새로 쓴 세 편(big-corp-vs-mid-2026·career-change-mid-level·industry-best-jobs-2026)은 4,000자를 넘어 본문 광고가 두 곳이 됐다.
 //   종전에는 둘째 광고가 글 끝 상자 아래에 있었다 — 광고 수와 순서는 같고, 320~1442px 모든 폭에서 어느 광고도 내려가지 않는다(docs/ad-experiments.md 2026-12-26).
+// 2026-12-26 새로 쓴 두 글: 이직 인상률(6개, 3 → 2·4 — 4,000자를 넘겨 본문 속 광고가 두 곳이 되고, 글 끝에서 두 광고가 이어지던 것이 풀렸다),
+// 협상 결렬(제목 11 → 7개, 3·7 → 2·4). 320~1442px 모든 폭에서 모든 광고가 위로 갔다(docs/ad-experiments.md).
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
