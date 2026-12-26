@@ -67,6 +67,16 @@ export function pagesWorkerEntrySource() {
   return `export { default } from '../cloudflare/pages-entry.ts';\n`;
 }
 
+// Node picks its own heap limit from the machine: 2 GB on Cloudflare's 8 GB build machine, 4 GB on the 16 GB CI and
+// local machines. On 2026-12-26 an approved build passed CI and then ran out of those 2 GB while Cloudflare compiled it.
+// One explicit limit gives every build step the same room everywhere, so CI shows what the publication will meet.
+// Next.js removes this flag again for its parallel page workers, which keeps the whole build inside the 8 GB.
+// https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#configure-the-nodejs-heap
+export const BUILD_STEP_HEAP_MB = 4096;
+export function buildStepEnvironment(env) {
+  return { ...env, NODE_OPTIONS: `--max-old-space-size=${BUILD_STEP_HEAP_MB}` };
+}
+
 function run(script, args, cwd, env) {
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [script, ...args], { cwd, env, stdio: 'inherit', windowsHide: true });
@@ -115,31 +125,32 @@ async function build(mode, nativeContext) {
   // Validate all supplied settings before replacing even an owned output directory.
   const publicConfiguration = readPublicBuildConfiguration(root, mode, process.env);
   const env = cleanBuildEnvironment(publicConfiguration.input, mode, stage);
+  const stepEnv = buildStepEnvironment(env);
   const rootRequire = createRequire(path.join(root, 'package.json'));
   const npm = process.env.npm_execpath || path.join(path.dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
   if (!existsSync(npm)) throw new Error('Run the Pages build through its npm script so the npm CLI is available');
   // Run the Git-aware read-only ad audit against the real checkout. The stage is
   // not a Git checkout and must not replace this source-diff verification.
-  await run(path.join(root, 'scripts/ad-audit.mjs'), [], root, env);
+  await run(path.join(root, 'scripts/ad-audit.mjs'), [], root, stepEnv);
   resetOwnedStage(root, mode);
   const copied = copySources(root, stage);
   mkdirSync(env.HOME, { recursive: true });
   writeFileSync(env.npm_config_userconfig, ''); writeFileSync(env.npm_config_globalconfig, '');
   stageTsConfig(stage, rootRequire('typescript'));
-  await run(npm, ['ci', '--include=dev', '--no-audit', '--no-fund'], stage, env);
+  await run(npm, ['ci', '--include=dev', '--no-audit', '--no-fund'], stage, stepEnv);
   const stageRequire = createRequire(path.join(stage, 'package.json'));
   // Regenerate the reviewed local metadata before snapshotting native exports.
   // Calling only prebuild deliberately avoids the publication postbuild hook.
-  await run(npm, ['run', 'prebuild'], stage, env);
+  await run(npm, ['run', 'prebuild'], stage, stepEnv);
   hideDynamicSources(stage);
-  await run(stageRequire.resolve('next/dist/bin/next'), ['build'], stage, env);
+  await run(stageRequire.resolve('next/dist/bin/next'), ['build'], stage, stepEnv);
   restoreDynamicSources(stage);
-  await run(stageRequire.resolve('tsx/cli'), ['scripts/generate-pages-data.ts', '--out', path.join(stage, 'out')], stage, env);
+  await run(stageRequire.resolve('tsx/cli'), ['scripts/generate-pages-data.ts', '--out', path.join(stage, 'out')], stage, stepEnv);
   // OG generation is a mandatory deterministic build-time step; omission must not silently
   // publish a Worker whose image handler cannot find its prebuilt cards or fallback.
   const ogGenerator = path.join(stage, 'scripts/generate-pages-og.ts');
   if (!existsSync(ogGenerator)) throw new Error('Missing static Pages OG generator');
-  await run(stageRequire.resolve('tsx/cli'), [ogGenerator, '--out', path.join(stage, 'out')], stage, env);
+  await run(stageRequire.resolve('tsx/cli'), [ogGenerator, '--out', path.join(stage, 'out')], stage, stepEnv);
   const previousEnv = process.env;
   let routing;
   try {

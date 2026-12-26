@@ -12,7 +12,7 @@ import { artifactHash, assertEnglishNotFoundDocument, assertPagesWorkerBundle, B
   sha256, SOURCE_ITEMS, sourceInventory, stagePath, verifyArtifact, workerModuleInventory,
   OG_WORKER_MODULES, PAGES_WORKER_LIMIT, PAGES_WORKER_WARN_HEADROOM, PAGES_FUNCTION_EXCLUDES, workerHeadroomWarning,
   HTML_DOCUMENT_LIMITS, htmlDocumentSizeIssue } from '../lib/pages-export.mjs';
-import { pagesWorkerEntrySource, parseArgs, qaMiniflareOptions, validateQaConfig } from '../pages-build.mjs';
+import { BUILD_STEP_HEAP_MB, buildStepEnvironment, pagesWorkerEntrySource, parseArgs, qaMiniflareOptions, validateQaConfig } from '../pages-build.mjs';
 
 const require = createRequire(import.meta.url);
 const qaConfig = JSON.parse(readFileSync(new URL('../../wrangler.pages.qa.jsonc', import.meta.url), 'utf8'));
@@ -123,6 +123,23 @@ test('clean QA env removes credentials, preload hooks and production ids; produc
   assert.equal(prod.NEXT_PUBLIC_ADS_DISABLED, '0'); assert.equal(prod.NEXT_PUBLIC_GA_ID, 'G-ABC123');
 });
 
+test('every build step gets one explicit heap limit, whatever the machine or the caller had (2026-12-26 publication)', t => {
+  const root = fixture(t), clean = cleanBuildEnvironment({ PATH: '/safe', NODE_OPTIONS: '--require /secret.js' }, 'qa', path.join(root, '.pages-qa'));
+  const step = buildStepEnvironment(clean);
+  assert.equal(clean.NODE_OPTIONS, undefined); assert.equal(step.NODE_OPTIONS, `--max-old-space-size=${BUILD_STEP_HEAP_MB}`);
+  assert.deepEqual({ ...step, NODE_OPTIONS: undefined }, { ...clean, NODE_OPTIONS: undefined });
+  // Cloudflare gives a build 8 GB: more than its own 2 GB default, and room left for the processes around the compiler.
+  assert.ok(BUILD_STEP_HEAP_MB > 2048 && BUILD_STEP_HEAP_MB <= 5120);
+  const source = readFileSync(new URL('../pages-build.mjs', import.meta.url), 'utf8');
+  const steps = source.slice(source.indexOf('async function build('), source.indexOf('async function serve(')).match(/await run\([^\r\n]*/g);
+  assert.equal(steps.length, 6); for (const line of steps) assert.match(line, /, stepEnv\);$/);
+});
+test('the parallel page workers of the installed Next.js do not inherit that limit', () => {
+  const build = readFileSync(require.resolve('next/dist/build/index.js'), 'utf8');
+  const worker = readFileSync(require.resolve('next/dist/lib/worker.js'), 'utf8');
+  assert.match(build, /isolatedMemory: true,[\s\S]{0,200}exposedMethods: staticWorkerExposedMethods/);
+  assert.match(worker, /if \(isolatedMemory\) \{\s*delete nodeOptions\['max-old-space-size'\];/);
+});
 test('public configuration parser rejects unknown/nonpublic keys, duplicate keys and evaluation syntax', () => {
   const text = productionConfigText();
   for (const extra of ['PRIVATE_KEY=synthetic', 'NEXT_PUBLIC_UNKNOWN=synthetic', 'export NEXT_PUBLIC_GA_ID=G-TEST',
