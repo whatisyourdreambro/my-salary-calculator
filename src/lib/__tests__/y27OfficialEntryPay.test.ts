@@ -112,6 +112,15 @@ describe("자료 officialEntryPay", () => {
     );
   });
 
+  it("한 회사가 두 묶음에 있으면 조건이 섞이지 않고, 대상에 회사 이름을 되풀이하지 않는다", () => {
+    const ottogi = officialEntryRows.filter((r) => r.company === "오뚜기");
+    expect(ottogi.map((r) => [r.use, r.label])).toEqual([["amount", "대졸"], ["basis", "생산직"]]);
+    expect(ottogi[0].note).toContain("B2B 영업");
+    // 대졸 모집요강의 조건이 생산직 비율 줄에 붙어 있었다(2026-12-26 두 번째 확인)
+    expect(ottogi[1].note).toBe("생산 직군 신입사원 월 급여 ÷ 240시간 ÷ 법정최저시급");
+    for (const r of officialEntryRows) expect(r.who.startsWith(r.company), entryName(r)).toBe(false);
+  });
+
   it("남녀 금액이 다르면 둘 다 있고, 표의 금액은 평균이거나 높은 쪽이다", () => {
     const split = officialEntryRows.filter((r) => r.men !== undefined || r.women !== undefined);
     expect(split).toHaveLength(10);
@@ -193,7 +202,8 @@ describe("쪽 /new-employee-salary-2026", () => {
     expect(title).toBe(`대기업 신입 초봉 순위 ${CURRENT_RATES_YEAR} — 회사가 직접 밝힌 ${statedCompanyCount}곳 | 머니샐러리`);
     expect(title.replace(" | 머니샐러리", "").length).toBeLessThanOrEqual(36);
     expect(plain(/<h1[\s\S]*?<\/h1>/.exec(body)![0])).toBe(`신입 초봉 순위 ${CURRENT_RATES_YEAR}`);
-    expect(plain(aboveFirstAd)).toContain(`신입 초봉을 금액으로 밝힌 회사 가운데 ${topEntriesText(3)} 순으로 높습니다. 2025년 세전 금액이며`);
+    // 순위는 모은 곳 안에서만 맞는 말이라 곳 수를 밝힌다 — '금액을 밝힌 회사 가운데'라고 쓰면 표에 없는 회사까지 견준 말이 된다
+    expect(plain(aboveFirstAd)).toContain(`신입 초봉 금액을 밝힌 ${rankedCompanyCount}곳 가운데 ${topEntriesText(3)} 순으로 높습니다. 2025년 세전 금액이며`);
     expect(String(metadata.description)).toContain(`${topEntriesText(4)}(2025년 세전)`);
     expect(String(metadata.description).length).toBeLessThanOrEqual(160);
   });
@@ -232,6 +242,18 @@ describe("쪽 /new-employee-salary-2026", () => {
     for (const link of links) expect(link.rest).toContain('rel="nofollow noopener noreferrer"');
     // 화면 낭독기가 읽는 이름에 보이는 글이 들어 있다
     for (const [, label, shown] of fullTables.matchAll(/aria-label="([^"]+)"[^>]*>([^<]+)</g)) expect(label).toContain(shown);
+  });
+
+  it("줄을 CSS 로 나눈 글도 글자만 읽으면 붙지 않는다", () => {
+    // 칸과 문단은 줄을 바꾸고 나머지 태그는 빈칸 없이 지웠을 때(글만 읽는 검색 로봇) 이름과 대상, 금액과 출처가 이어지면 안 된다
+    const bare = (part: string) => part.replace(/<!--.*?-->/g, "").replace(/<\/(t[dhr]|p|h\d|li|caption)>/g, "\n").replace(/<[^>]+>/g, "");
+    const text = bare(fullTables);
+    expect(text).toContain("HL홀딩스 대졸 사무직 · 2025년 연봉");
+    expect(text).toContain("5,556만원 보고서 124쪽");
+    expect(text).toContain("남 199% 여 191%");
+    expect(text).toContain("약 5,006만원 여 4,805만원");
+    expect(text).not.toMatch(/만원(보고서|모집요강|기사|여 )/);
+    expect(bare(belowLastAd)).not.toMatch(/(대기업|외국계|유니콘|스타트업|공기업)약 /);
   });
 
   it("순위 표의 줄에는 해와 기준이 있고, 비율 표에는 순위가 없다", () => {
@@ -294,12 +316,15 @@ describe("쪽 /new-employee-salary-2026", () => {
     expect(answers).toHaveLength(5);
     expect(answers[0]).toContain(topEntriesText(3));
     expect(rankedEntries.slice(0, 3).every((r) => r.basis === "unknown")).toBe(true);
-    expect(answers[1]).toContain("24곳의 가운데 값은 약 4,790만원입니다(2025~2026년)");
+    // 직급을 나눠 적은 두 곳(교보증권·상상인증권)이 있어 금액은 26개다
+    expect(answers[1]).toContain("24곳(금액 26개)의 가운데 값은 약 4,790만원입니다(2025~2026년)");
     expect(answers[1]).toContain("평균 5,001만원, 전체 평균이 3,675만원이었습니다(2023년 기준");
     expect(answers[2]).toContain("GRI 202-1");
     const excluded = officialEntryRows.filter((r) => r.bonusExcluded && r.basis !== "base").map((r) => r.company);
     const base = officialEntryRows.filter((r) => r.basis === "base").map((r) => r.company);
-    for (const [names, sentence] of [[excluded, /대부분 적지 않았습니다\. ([^ ]+)은 성과급을 뺀/], [base, /밝혔고, ([^ ]+)은 기본급만/]] as const) {
+    // 풀무원은 연봉과 성과급을 나눠 적었을 뿐이라 '성과급을 뺐다고 밝힌 곳'에 넣지 않는다
+    expect(excluded).not.toContain("풀무원");
+    for (const [names, sentence] of [[excluded, /대부분 적지 않았습니다\. ([^ ]+)은 성과급을 뺀/], [base, /나눠 적었습니다\. ([^ ]+)은 기본급만 밝혔습니다/]] as const) {
       expect(sentence.exec(answers[3])![1].split("·").sort()).toEqual([...new Set(names)].sort());
     }
     for (const name of ["삼성전자", "현대자동차"]) expect(companies.has(name), name).toBe(false);

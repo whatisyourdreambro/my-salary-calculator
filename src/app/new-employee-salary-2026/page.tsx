@@ -95,7 +95,7 @@ const FAQ_ITEMS = [
  {
  question: "대기업 신입 초봉 평균은 얼마인가요?",
  answer:
- `이 표에서 금액을 밝힌 ${rankedCompanyCount}곳의 가운데 값은 약 ${rankedMedianManwon.toLocaleString("ko-KR")}만원입니다(${rankedYears}). 경총 조사에서는 300인 이상 사업체의 대졸 정규직 초임이 평균 5,001만원, 전체 평균이 3,675만원이었습니다(2023년 기준, 상여 포함·초과근무수당 제외). 공공기관은 알리오에 공시된 2025년 초임이 ${formatManwonRange(officialEntries[0], officialEntries[officialEntries.length - 1])}입니다(머니샐러리에 실린 ${officialEntries.length}곳).`,
+ `이 표에서 금액을 밝힌 ${rankedCompanyCount}곳(금액 ${rankedEntries.length}개)의 가운데 값은 약 ${rankedMedianManwon.toLocaleString("ko-KR")}만원입니다(${rankedYears}). 경총 분석에서는 300인 이상 사업체의 대졸 정규직 초임이 평균 5,001만원, 전체 평균이 3,675만원이었습니다(2023년 기준, 상여 포함·초과근무수당 제외). 공공기관은 알리오에 공시된 2025년 초임이 ${formatManwonRange(officialEntries[0], officialEntries[officialEntries.length - 1])}입니다(머니샐러리에 실린 ${officialEntries.length}곳).`,
  },
  {
  question: "회사마다 기준이 왜 다른가요?",
@@ -105,7 +105,7 @@ const FAQ_ITEMS = [
  {
  question: "초봉에 성과급도 들어 있나요?",
  answer:
- "대부분 적지 않았습니다. 한국콜마·풀무원·한국유나이티드제약은 성과급을 뺀 금액이라고 밝혔고, SK증권·GS칼텍스·HK이노엔·롯데건설·화승알앤에이·한독은 기본급만 적었습니다. SK하이닉스는 계약 연봉 기준이라고 적었습니다. 성과급이 큰 회사는 첫해에 받는 돈이 표보다 많을 수 있습니다.",
+ "대부분 적지 않았습니다. 한국콜마·한국유나이티드제약은 성과급을 뺀 금액이라고 밝혔고, 풀무원은 보고서에 연봉과 성과급을 나눠 적었습니다. SK증권·GS칼텍스·HK이노엔·롯데건설·화승알앤에이·한독은 기본급만 밝혔습니다. SK하이닉스는 계약 연봉, BGF리테일은 총보수 기준이라고 적었습니다. 성과급이 큰 회사는 첫해에 받는 돈이 표보다 많을 수 있습니다.",
  },
  {
  question: "삼성전자와 현대자동차는 왜 없나요?",
@@ -192,11 +192,11 @@ export default function NewEmployeeSalary2026Page() {
  <PublishedMeta publishedDate="2026-05-22" updatedDate="2026-12-26" className="mb-2" />
  {/* 한 덩어리 글로 둔다 — 값마다 글 조각이 나뉘면 웹 글꼴이 도착할 때 화면 밀림(CLS)이 커진다(2026-12-25) */}
  <p className="text-base text-muted-blue leading-relaxed">
- {`신입 초봉을 금액으로 밝힌 회사 가운데 ${topEntriesText(3)} 순으로 높습니다. ${topYear}년 세전 금액이며, 성과급이 들어 있는지는 적지 않은 곳이 많습니다.`}
+ {`신입 초봉 금액을 밝힌 ${rankedCompanyCount}곳 가운데 ${topEntriesText(3)} 순으로 높습니다. ${topYear}년 세전 금액이며, 성과급이 들어 있는지는 적지 않은 곳이 많습니다.`}
  </p>
  <EntryTopTable />
  <p className="mt-2 text-xs leading-5 text-muted-blue">
- 월급으로 적은 곳은 12를 곱했습니다. LG전자는 노사 합의를 전한 보도입니다. 나머지 회사와 출처는 아래 표에 있습니다.
+ 월급은 12를 곱했습니다. LG전자는 노사 합의를 전한 보도 기준입니다. 나머지 회사와 출처는 아래 표에 있습니다.
  </p>
  </div>
 

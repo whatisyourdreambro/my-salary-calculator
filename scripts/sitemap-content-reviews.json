@@ -371,8 +371,8 @@
     },
     "/new-employee-salary-2026": {
       "contentDate": "2026-12-26",
-      "reviewedAtCommit": "0548cb2313b195d2313c4aed7218df3c3bbc4192",
-      "reason": "First ledger entry 2026-12-26 (claude/y27-entry). The main table was the site's own estimate (base pay plus average bonus, top 50); it is now the entry pay that companies state themselves in their sustainability reports and recruitment notices: 86 rows, 69 companies, each with its year, basis, source link and report page. Title, H1, lead sentence, meta description and the five folded questions are rewritten; the estimated top 50 is folded below the last ad and the three estimated top-ten lists are labelled as estimates. Ads keep their kind, order and place, and no ad is lower at any width from 320 to 1442 px. The data file and its grouping rules are listed as dependencies. The date moves from 2026-12-25 to 2026-12-26.",
+      "reviewedAtCommit": "e9778d949f549bb756dd4859700dee8398c842ed",
+      "reason": "First ledger entry 2026-12-26 (claude/y27-entry). The main table was the site's own estimate (base pay plus average bonus, top 50); it is now the entry pay that companies state themselves in their sustainability reports and recruitment notices: 86 rows, 69 companies, each with its year, basis, source link and report page. Title, H1, lead sentence, meta description and the five folded questions are rewritten; the estimated top 50 is folded below the last ad and the three estimated top-ten lists are labelled as estimates. Ads keep their kind, order and place, and no ad is lower at any width from 320 to 1442 px. The data file and its grouping rules are listed as dependencies. The date moves from 2026-12-25 to 2026-12-26. Second check 2026-12-26: every row was compared again with the original report, notice or article. The condition of the Ottogi graduate notice no longer appears on its production-worker ratio, the median names 26 amounts, Pulmuone is no longer listed as stating that bonuses are left out, the first sentence now speaks of the 24 companies in the table, and two notes above the ads were reworded. No ad is lower at any width from 320 to 1442 px. The date stays 2026-12-26.",
       "dependencies": [
         "src/data/officialEntryPay.ts",
         "src/lib/salary-data/officialEntryRanking.ts"
@@ -384,7 +384,7 @@
         "src/data/officialEntryPay.ts",
         "src/lib/salary-data/officialEntryRanking.ts"
       ],
-      "sha256": "fe02d46ab4d473603d28b4a858c1c2f1cca5de8e5961c3463d4bc3e70bfa185a"
+      "sha256": "a60cff3749b51eb5ae2bb95944025501246aab3d252c7dc078d0210045d1b0d8"
     },
     "/year-end-tax": {
       "contentDate": "2026-12-25",

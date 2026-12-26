@@ -1,6 +1,7 @@
 // 신입 초봉 순위 쪽의 두 표 (2026-12-26): 첫 광고 위 상위 열두 곳, 첫 광고와 둘째 광고 사이 전체 표.
 // 자료와 묶는 법은 src/lib/salary-data/officialEntryRanking.ts. ★ 두 표 모두 광고 위에 있다 — 높이가 종전(영끌 TOP 50 카드 50장)보다 커지면 안 된다.
 // 칸마다 클래스를 되풀이하지 않고 표에 한 번 적는다(77줄이 HTML 과 RSC 에 두 번 실린다). 서버 컴포넌트.
+// 이름과 대상, 금액과 출처 사이의 {" "} 는 화면에 보이지 않는다(줄은 CSS 가 나눈다). 글만 읽는 검색 로봇이 '5,556만원보고서'처럼 붙여 읽지 않게 둔다.
 import Link from "@/components/AppLink";
 import type { OfficialEntryRow } from "@/data/officialEntryPay";
 import {
@@ -99,14 +100,14 @@ function AmountTable({ rows, caption, ranked }: { rows: readonly (OfficialEntryR
           <tr key={row.company + (row.unit ?? "")}>
             {ranked && <td className="font-black tabular-nums text-electric">{row.rank}</td>}
             <th scope="row">
-              <CompanyName row={row} />
+              <CompanyName row={row} />{" "}
               <small>
                 {[row.label ?? "신입사원", entryBasis(row)].join(" · ")}
                 {entryByGender(row) && <> · <span className="whitespace-nowrap">{entryByGender(row)}</span></>}
               </small>
             </th>
             <td className="text-right tabular-nums">
-              <b>{entryAmount(row)}</b>
+              <b>{entryAmount(row)}</b>{" "}
               <small><SourceLink row={row} /></small>
             </td>
           </tr>
@@ -131,10 +132,10 @@ function BasisRow({ group: { name, rows } }: { group: BasisGroup }) {
         {/* 빈칸은 small 밖에 둔다 — 안에 두면 이름과 대상 사이에서 줄이 나뉘지 않아 좁은 화면에서 표가 넘친다 */}
         {label && <>{" "}<small>{label}</small></>}
       </th>
-      <td className="tabular-nums">{stated}{statedWomen && <small>{statedWomen}</small>}</td>
+      <td className="tabular-nums">{stated}{statedWomen && <>{" "}<small>{statedWomen}</small></>}</td>
       <td className="text-right tabular-nums">
         <b>{entryAmount(row)}</b>
-        {row.women !== undefined && <small>{`여 ${row.women.toLocaleString("ko-KR")}만원`}</small>}
+        {row.women !== undefined && <>{" "}<small>{`여 ${row.women.toLocaleString("ko-KR")}만원`}</small></>}
       </td>
       <td className="text-right"><SourceLink row={row}>{shortPage(row)}</SourceLink></td>
     </tr>
@@ -179,7 +180,7 @@ export function EntryFullTables() {
       <div className="mt-4 grid gap-x-8 gap-y-6 md:grid-cols-2 [&>div]:min-w-0">
         <div>
           <h3 className={H3}>{`연봉이나 월급으로 밝힌 ${rankedCompanyCount}곳 순위`}</h3>
-          <p className={NOTE}>월급은 12를 곱했습니다. 남녀 금액이 다르면 둘 다 적고, 평균을 밝히지 않은 곳은 높은 쪽으로 줄을 세웠습니다.</p>
+          <p className={NOTE}>월급은 12를 곱했습니다. 남녀 금액이 다르면 둘 다 적고, 평균이 없으면 높은 쪽으로 순위를 매겼습니다.</p>
           <AmountTable ranked rows={rankedEntries} caption="연봉이나 월급 금액을 밝힌 회사의 신입 초봉 순위" />
           <h3 className={`${H3} mt-6`}>해가 지났거나 직군이 다른 곳</h3>
           <AmountTable rows={olderEntries} caption="2023년 모집요강과 공무직 모집요강의 신입 초봉" />

@@ -101,8 +101,18 @@ const LABELS: Readonly<Record<string, string>> = {
   ),
 };
 
+/** 대상에 회사 이름이 겹치거나 말의 차례가 어색한 곳. 나머지는 확인 자료 그대로다 */
+const WHO: Readonly<Record<string, string>> = {
+  영원무역: "국내 본사 신입",
+  영원무역홀딩스: "국내 본사 신입",
+  미래에셋생명: "전체 사업장 신입사원",
+};
+
 /** '4,400만원 이상'처럼 아래 끝만 적은 곳(농심은 '3,900만원 + a') */
 const AT_LEAST = new Set(["남양유업", "오뚜기", "농심"]);
+
+/** 같은 쪽에서 연봉과 성과급을 나눠 적었을 뿐, 초임에서 성과급을 뺐다고 쓰지는 않은 곳 */
+const BONUS_NOT_STATED = new Set(["풀무원"]);
 
 /** 셈법이 남다른 곳 — 적힌 값에서 바로 나오지 않는 까닭 */
 const HOW: Readonly<Record<string, string>> = {
@@ -119,7 +129,7 @@ const HOW: Readonly<Record<string, string>> = {
 const NOTES: Readonly<Record<string, string>> = {
   LG전자: "2025년 3월 노사 합의로 정한 직급별 초임. 월 고정급에 고정 연장근로 20시간이 들어 있음. 회사 보고서에는 최저임금의 190%(사무직)라는 비율만 있음",
   대한해운: "같은 표에 적힌 최저임금 대비 비율(남 311%·여 230%)은 이 금액과 맞지 않아 쓰지 않음",
-  남양유업: "경주공장 환경관리 신입 수시채용(4년제 대졸 이상). 복리후생 칸에 '이상'으로 적혀 있고 급여 칸은 '면접 후 결정'",
+  남양유업: "공고의 복리후생 칸에 적힌 금액이고, 급여 칸은 '면접 후 결정'",
   오뚜기: "B2B 영업·홍보영양 부문 모집, 정규직(수습 3개월)",
   한화생명:
     "남녀 같음. 2023년 234.4%, 2024년 247.3%. 2024년 4월 인사 담당자는 1년차 평균 연봉을 '5000만원대 중반'이라고 말해(뉴스투데이) 환산한 금액보다 낮음",
@@ -129,7 +139,9 @@ const NOTES: Readonly<Record<string, string>> = {
 const BANNED_HOSTS = /(^|\.)(blog|cafe|tistory|brunch|namu|wikipedia|jobkorea|saramin|jobplanet|teamblind|incruit)\./i;
 const won = (value: number) => value.toLocaleString("ko-KR");
 const keyOf = (r: RawRow) => (r.unit_name ? `${r.company}/${r.unit_name}` : r.company);
-const pick = <T,>(map: Readonly<Record<string, T>>, r: RawRow): T | undefined => map[`${keyOf(r)}#${r.use}`] ?? (r.use === "by-basis" && `${keyOf(r)}#by-basis` in map ? undefined : map[keyOf(r)]);
+/** 두 묶음에 모두 있는 회사(오뚜기: 모집요강의 대졸과 보고서의 생산직)는 '#by-basis' 를 붙인 글만 비율 줄에 쓴다 — 다른 직군의 조건이 섞이지 않게 */
+const pick = <T,>(map: Readonly<Record<string, T>>, r: RawRow, inBoth: ReadonlySet<string>): T | undefined =>
+  map[`${keyOf(r)}#${r.use}`] ?? (r.use === "by-basis" && inBoth.has(keyOf(r)) ? undefined : map[keyOf(r)]);
 
 /** 적힌 값으로 다시 셈한 연 금액(만원) — 적힌 값이 없으면 null */
 function recompute(r: RawRow): number | null {
@@ -153,10 +165,10 @@ function statedText(r: RawRow): string | undefined {
   return undefined;
 }
 
-function toRow(r: RawRow, errors: string[]) {
+function toRow(r: RawRow, inBoth: ReadonlySet<string>, errors: string[]) {
   const key = keyOf(r);
   const fail = (message: string) => errors.push(`${key}: ${message}`);
-  const how = pick(HOW, r);
+  const how = pick(HOW, r, inBoth);
   const again = recompute(r);
   if (!r.checked) fail("원문을 확인했다는 표시가 없음");
   if (!(r.amount > 2_000 && r.amount < 10_000)) fail(`금액이 범위를 벗어남 ${r.amount}`);
@@ -173,8 +185,8 @@ function toRow(r: RawRow, errors: string[]) {
   return {
     company: r.company,
     unit: r.unit_name,
-    label: pick(LABELS, r),
-    who: r.who,
+    label: pick(LABELS, r, inBoth),
+    who: pick(WHO, r, inBoth) ?? r.who,
     level: r.level,
     stock: r.stock || null,
     siteId: r.site_id,
@@ -188,10 +200,10 @@ function toRow(r: RawRow, errors: string[]) {
     use: r.use === "rank" ? "amount" : "basis",
     kind: r.company === "한국콜마" ? "monthly" : r.kind,
     basis: r.basis,
-    bonusExcluded: r.includes_bonus === false ? true : undefined,
+    bonusExcluded: r.includes_bonus === false && !BONUS_NOT_STATED.has(r.company) ? true : undefined,
     stated: statedText(r),
     quote: r.quote,
-    note: pick(NOTES, r) ?? r.conditions,
+    note: pick(NOTES, r, inBoth) ?? r.conditions,
     how,
     source: { type: r.source.type, title: r.source.title, date: r.source.date, page: r.page ?? undefined, url: r.source.url },
   };
@@ -203,11 +215,13 @@ function main() {
   const raw = JSON.parse(readFileSync(input, "utf8")) as RawRow[];
   const usable = raw.filter((r) => r.use === "rank" || r.use === "by-basis");
   const errors: string[] = [];
+  const keysIn = (use: RawRow["use"]) => new Set(usable.filter((r) => r.use === use).map(keyOf));
+  const inBoth = new Set([...keysIn("rank")].filter((key) => keysIn("by-basis").has(key)));
   const rows = usable
-    .map((r) => toRow(r, errors))
+    .map((r) => toRow(r, inBoth, errors))
     .sort((a, b) => (a.use === b.use ? 0 : a.use === "amount" ? -1 : 1) || b.manwon - a.manwon || a.company.localeCompare(b.company, "ko") || (a.unit ?? "").localeCompare(b.unit ?? "", "ko"));
   const keys = new Set(usable.flatMap((r) => [keyOf(r), `${keyOf(r)}#${r.use}`]));
-  for (const [name, map] of Object.entries({ LABELS, HOW, NOTES })) for (const key of Object.keys(map)) if (!keys.has(key)) errors.push(`${name} 에 자료에 없는 이름: ${key}`);
+  for (const [name, map] of Object.entries({ LABELS, WHO, HOW, NOTES })) for (const key of Object.keys(map)) if (!keys.has(key)) errors.push(`${name} 에 자료에 없는 이름: ${key}`);
   if (errors.length) throw new Error(`[gen-official-entry-pay] 고칠 곳 ${errors.length}개\n  ${errors.join("\n  ")}`);
 
   /** 값이 있는 칸만, 한 줄로 */
