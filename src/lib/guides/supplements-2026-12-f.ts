@@ -22,39 +22,6 @@ const FLOOR_2026 = unemploymentDailyLowerBound(8, MINIMUM_WAGE_2026);
 const FLOOR_2027 = unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027);
 const won = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
-const annualLeaveRefundSupplement = `
-<h2>근속 연수별로 생기는 연차</h2>
-<table>
-<thead><tr><th>근속</th><th>연차</th><th>조건</th></tr></thead>
-<tbody>
-<tr><td>1년 미만</td><td>한 달에 1일, 모두 11일까지</td><td>그달을 모두 출근</td></tr>
-<tr><td>1년, 2년</td><td>15일</td><td>1년 동안 80% 이상 출근</td></tr>
-<tr><td>3년, 4년</td><td>16일</td><td>2년마다 1일씩 늘어남</td></tr>
-<tr><td>5년, 6년</td><td>17일</td><td>위와 같음</td></tr>
-<tr><td>21년 이상</td><td>25일</td><td>법이 정한 가장 많은 일수</td></tr>
-</tbody>
-</table>
-<p>1년 동안 80%보다 적게 출근했다면 빠짐없이 나온 달마다 1일이 생깁니다. 직원이 다섯 명보다 적은 회사, 한 주에 15시간보다 짧게 일하기로 한 사람에게는 법의 연차 규정이 적용되지 않습니다. 그래도 근로계약서에 연차를 주기로 적었다면 회사는 지켜야 합니다.</p>
-<h2>하루치 수당은 얼마인가</h2>
-<p>회사 규칙이 정한 통상임금이나 평균임금으로 계산하고, 규칙이 없으면 통상임금으로 계산합니다. 월 통상임금이 300만원이고 하루 8시간 일한다면 300만원을 209시간으로 나눈 14,354원에 8시간을 곱해 하루 약 11만 4,800원입니다. 5일이 남았다면 약 57만 4천원입니다.</p>
-<h2>입사 1년이 안 된 사람은 촉구 날짜가 다릅니다</h2>
-<p>회사가 남은 연차의 수당을 주지 않으려면 아래 순서를 모두 서면으로 밟아야 합니다. 하나라도 빠지면 쓰지 못한 날의 수당을 줘야 합니다.</p>
-<ol>
-<li>입사 1년이 되기 3개월 전을 기준으로 10일 안에 남은 일수를 알리고, 쓸 날짜를 정해 달라고 요청합니다. 그 뒤에 생긴 연차는 1개월 전을 기준으로 5일 안에 다시 요청합니다.</li>
-<li>직원은 요청을 받은 때부터 10일 안에 쓸 날짜를 알립니다.</li>
-<li>답이 없으면 회사가 날짜를 정해 입사 1년이 되기 1개월 전까지 알립니다. 나중에 생긴 연차는 10일 전까지입니다.</li>
-</ol>
-<h2>2027년 6월 10일부터 시간 단위로 나눠 쓸 수 있습니다</h2>
-<p>근로기준법이 바뀌어 직원이 연차를 시간 단위로 나눠 달라고 하면 회사가 주어야 합니다. 몇 시간 단위로, 며칠까지 나눌 수 있는지는 시행령이 정합니다. 그 전에는 회사와 반차나 반반차를 쓰기로 정한 곳에서만 나눠 쓸 수 있습니다. 같은 날부터 연차를 썼다는 이유로 불이익을 주는 것도 법으로 금지됩니다.</p>
-<h2>연차수당에 관해 자주 묻는 질문</h2>
-<ul>
-<li><strong>수당은 언제 받고, 언제까지 청구할 수 있나요?</strong> — 회사가 정한 날이 없으면 연차를 쓸 수 있는 기간이 끝난 뒤 첫 급여일에 받습니다. 청구할 수 있는 3년은 급여일이 아니라 그 기간이 끝난 다음 날부터 셉니다. 퇴사했다면 14일 안에 다른 임금과 함께 정산받습니다.</li>
-<li><strong>딱 1년을 채우고 그만두면 15일치 수당을 받나요?</strong> — 365일째에 그만두면 받지 못합니다. 15일은 1년을 일한 다음 날에 생기므로 366일째에도 직원이어야 합니다. 첫해에 달마다 생긴 연차가 남았다면 그 수당은 받습니다.</li>
-<li><strong>회사가 정한 휴가일에 출근해 일했다면 수당이 없나요?</strong> — 회사가 그날 일을 받지 않겠다고 분명히 알리지 않았다면 받을 수 있습니다. 일한 기록을 남겨 두세요.</li>
-</ul>
-<p><em>출처: <a href="https://www.law.go.kr/법령/근로기준법/제60조" target="_blank" rel="noopener noreferrer">근로기준법 제60조</a>, <a href="https://www.law.go.kr/법령/근로기준법/제61조" target="_blank" rel="noopener noreferrer">제61조</a>, 제18조·제36조·제49조(시간 단위 연차는 2026년 6월 9일 공포, 2027년 6월 10일 시행), 고용노동부 질의회시 <a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=20704" target="_blank" rel="noopener noreferrer">5인 미만 회사</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15052" target="_blank" rel="noopener noreferrer">수당 계산</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15663" target="_blank" rel="noopener noreferrer">지급 시기</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=20934" target="_blank" rel="noopener noreferrer">1년 뒤 퇴사</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15698" target="_blank" rel="noopener noreferrer">휴가일 출근</a> — 2026년 12월 25일 확인</em></p>
-`;
-
 const businessTripSupplement = `
 <h2>같은 출장비라도 주는 방식에 따라 세금이 갈립니다</h2>
 <table>
@@ -388,7 +355,6 @@ const resignationSupplement = `
 `;
 
 export const guideSupplements202612F: Record<string, string> = {
-  "annual-leave-refund-2026": annualLeaveRefundSupplement,
   "business-trip-expense-tax-2026": businessTripSupplement,
   "career-gap-rehire-benefit-2026": careerGapSupplement,
   "child-tuition-tax-free-2026": childTuitionSupplement,

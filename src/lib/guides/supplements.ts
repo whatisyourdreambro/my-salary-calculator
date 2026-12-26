@@ -622,3 +622,11 @@ for (const [slug, html] of Object.entries(guideSupplementsBonusEok)) {
   if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
   guideSupplements[slug] = html;
 }
+
+// ── 2026-12-27 처우협의·연봉협상 메일 글과 연차수당 글 보강 — 본문은 supplements-words-2027.ts.
+//    연차수당 글의 앞선 보강(supplements-2026-12-f.ts)은 새 글에 옮겨 담고 뺐다. 같은 슬러그가 두 번 등록되면 로드 시 바로 실패한다.
+import { guideSupplementsWords2027 } from "./supplements-words-2027";
+for (const [slug, html] of Object.entries(guideSupplementsWords2027)) {
+  if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
+  guideSupplements[slug] = html;
+}

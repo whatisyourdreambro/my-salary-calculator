@@ -14,7 +14,7 @@ import { guideSupplements } from "@/lib/guides/supplements";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { GUIDE_CONTENT_REVISED_PAY_STATS, GUIDE_PAY_STATS_DAY } from "@/lib/guideContentRevisions.payStats";
 import { GUIDE_CONTENT_REVISED_REVIEW_1225, GUIDE_REVIEW_1225_DAY } from "@/lib/guideContentRevisions.review1225";
-import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_RAISE_SEASON_DAY, GUIDE_SEASON_2027_DAY } from "@/lib/guideContentRevisions.season2027";
+import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_RAISE_SEASON_DAY, GUIDE_SEASON_2027_DAY, GUIDE_WORDS_DAY } from "@/lib/guideContentRevisions.season2027";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 
@@ -128,7 +128,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
       expect(screenRaised(slug) || getGuideContentDate(guide!) < GUIDE_FULL_REVIEW_DAY, slug).toBe(true);
-      expect([GUIDE_FULL_REVIEW_DAY, GUIDE_SEASON_2027_DAY, GUIDE_RAISE_SEASON_DAY, GUIDE_PAY_STATS_DAY], slug).toContain(getGuideSitemapDate(guide!));
+      expect([GUIDE_FULL_REVIEW_DAY, GUIDE_SEASON_2027_DAY, GUIDE_RAISE_SEASON_DAY, GUIDE_PAY_STATS_DAY, GUIDE_WORDS_DAY], slug).toContain(getGuideSitemapDate(guide!));
     }
     // 기준 글(자동 광고 확인용)은 이번에도 손대지 않았다
     expect(GUIDE_FULL_REVIEW_SLUGS.has("nurse-salary")).toBe(false);
@@ -286,7 +286,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "tax-reduction-disabled-2026": ["610640184a3191e2", "2026-12-25"],
   "veteran-benefit-2026": ["029f71e99acc2bc7", "2026-12-25"],
   "youth-k-pass-mass-transit-2026": ["c5be237906e48863", "2026-12-25"],
-  "annual-leave-refund-2026": ["c6b9a6cb0bbbdc45", "2026-12-25"],
+  "annual-leave-refund-2026": ["670cb467f892e83a", "2026-12-27"],
   "business-trip-expense-tax-2026": ["95ed9086e9ba1c34", "2026-12-25"],
   "career-gap-rehire-benefit-2026": ["bc6f7768570279b8", "2026-12-25"],
   "child-tuition-tax-free-2026": ["662d309e29c49a2d", "2026-12-25"],
@@ -342,6 +342,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "bonus-1eok-net-payment-2026": ["f2774dcbda1e1844", "2026-12-26"],
   "job-change-salary-jump-2026": ["468b2d76bc5b3c3f", "2026-12-26"],
   "salary-negotiation-real-scripts-2026": ["bf2f1b2e17ab9f3d", "2026-12-26"],
+  "salary-negotiation-script-2026": ["f788f79f10d45813", "2026-12-27"],
   "salary-negotiation-secret": ["34e90b10005192b5", "2026-12-26"],
 };
 
