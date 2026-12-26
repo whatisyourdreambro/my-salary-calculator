@@ -33,7 +33,7 @@ import { staticRouteLastModified } from "@/app/sitemap";
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
 const PAGE_PATH = "/calc/samsung-display-bonus";
-const PAGE_TITLE = "삼성디스플레이 성과급 계산기 2026";
+const PAGE_TITLE = "삼성디스플레이 성과급 계산기 2027";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
   "삼성디스플레이 성과급 계산기. OPI(2025년 실적분 연봉의 36%, 전 사업부 공통) + TAI(월 기본급 %, 반기별) 합산. 본인 연봉을 넣으면 세전·세후 실수령액을 바로 계산합니다. 2026년 하반기 TAI는 대형 75%·중소형 100%(연합뉴스 보도).";
@@ -124,7 +124,7 @@ export default function SamsungDisplayBonusPage() {
               2026-01 OPI 36% · 2026 하반기 TAI 75·100%
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              삼성디스플레이 성과급 계산기 2026
+              삼성디스플레이 성과급 계산기 2027
             </h1>
             {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">

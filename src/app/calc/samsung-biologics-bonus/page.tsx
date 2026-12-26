@@ -29,7 +29,7 @@ import { staticRouteLastModified } from "@/app/sitemap";
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
 const PAGE_PATH = "/calc/samsung-biologics-bonus";
-const PAGE_TITLE = "삼성바이오로직스 성과급 계산기 2026";
+const PAGE_TITLE = "삼성바이오로직스 성과급 계산기 2027";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
   "삼성바이오로직스 성과급 계산기. OPI(2023~2025년 실적분 3년 연속 연봉의 50% 상한) + TAI(월 기본급 최대 100% × 연 2회) 합산. 본인 연봉만 입력하면 세전·세후 실수령액이 즉시 계산됩니다.";
@@ -125,7 +125,7 @@ export default function SamsungBiologicsBonusPage() {
               OPI 연봉 50% 상한 + TAI 상반기 100%
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              삼성바이오로직스 성과급 계산기 2026
+              삼성바이오로직스 성과급 계산기 2027
             </h1>
             {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">

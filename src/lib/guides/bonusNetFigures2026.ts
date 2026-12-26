@@ -22,6 +22,7 @@ import {
   earnedIncomeTaxCredit2026,
   earnedIncomeTaxCreditLimit2026,
 } from "@/lib/taxConstants2026";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 
 const R = INSURANCE_RATES_2026;
 
@@ -178,6 +179,19 @@ export const EOK_BY_SALARY = [50_000_000, 70_000_000, 100_000_000, 150_000_000].
   salary,
   r: bonusNet2026(salary, 100_000_000),
 }));
+
+/** 연봉 1억원에 성과급 1억~13억 — 2026-12-26: 사람들이 '성과급 5억 세금', '6억 세후'처럼 금액을 붙여 찾는다 */
+export const EOK_LADDER = [1, 2, 3, 4, 5, 6, 7, 8, 10, 13].map((eok) => ({ eok, r: bonusNet2026(100_000_000, eok * 100_000_000) }));
+export const eokNet = (eok: number): BonusNetResult => EOK_LADDER.find((row) => row.eok === eok)!.r;
+/** 연봉별 × 성과급 1억·3억·5억·10억 세후 */
+export const EOK_GRID = [50_000_000, 70_000_000, 100_000_000, 150_000_000].map((salary) => ({
+  salary,
+  nets: [1, 3, 5, 10].map((eok) => bonusNet2026(salary, eok * 100_000_000).net),
+}));
+/** 성과급 5억원(연봉 1억원)을 2027년에 받을 때 덜 남는 돈 — 세율은 같고 보험료율만 다르다 */
+export const EOK5_NET_CHANGE_2027 = eokNet(5).net - calcBonusNet(100_000_000, 500_000_000, 0, true, INSURANCE_RATES_2027).net;
+/** 연봉 1억원 + 성과급 10억원일 때 과세표준에서 10억원을 넘는 부분 */
+export const EOK10_OVER_TOP = annualTax2026(1_100_000_000).taxBase - 1_000_000_000;
 
 /** bonus-5000 — 연봉 6,000만원 + 성과급 5,000만원 */
 export const FIVE_MAIN = bonusNet2026(60_000_000, 50_000_000);

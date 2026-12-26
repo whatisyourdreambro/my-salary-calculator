@@ -4829,8 +4829,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "bonus-1eok-net-payment-2026",
-  "title": "성과급 1억 실수령액 — 연봉 7천이면 약 6,373만원",
-  "description": "연봉 7,000만원에 성과급 1억이면 세금·4대보험 약 3,627만원을 빼고 약 6,373만원이 남습니다.",
+  "title": "성과급 1억·5억·6억·10억 세금과 실수령액 표",
+  "description": "연봉 1억원에 성과급 5억이면 세금·4대보험 약 2억2,392만원을 빼고 약 2억7,608만원이 남습니다.",
   "category": "세금",
   "tags": [
    "성과급",
@@ -4844,7 +4844,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-26",
   "views": 0,
   "lang": "ko",
-  "contentChars": 6244
+  "contentChars": 6897
  },
  {
   "slug": "bonus-5000-net-payment-2026",

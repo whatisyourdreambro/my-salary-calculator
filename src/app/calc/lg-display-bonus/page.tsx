@@ -32,7 +32,7 @@ import { staticRouteLastModified } from "@/app/sitemap";
 const SITE_URL = "https://www.moneysalary.com";
 const SITE_NAME = "머니샐러리";
 const PAGE_PATH = "/calc/lg-display-bonus";
-const PAGE_TITLE = "LG디스플레이 성과급 계산기 2026";
+const PAGE_TITLE = "LG디스플레이 성과급 계산기 2027";
 const PAGE_TITLE_FULL = `${PAGE_TITLE} | ${SITE_NAME}`;
 const PAGE_DESC =
   "LG디스플레이 경영성과급 계산기. 월 기본급만 입력하면 기본급의 150%(2026년 2월 실제 지급, 4년 만의 재개) 기준 세전·세후 실수령액이 즉시 계산됩니다. FY2025 흑자전환(영업이익 5,170억원) 배경, 적자 3년 미지급 이력, 과거 300% 이력 보도 기반 정리.";
@@ -134,7 +134,7 @@ export default function LgDisplayBonusPage() {
               2026-02 기본급 150% 지급 — 4년 만의 재개
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-3">
-              LG디스플레이 성과급 계산기 2026
+              LG디스플레이 성과급 계산기 2027
             </h1>
             {/* 머리글은 굵은 글씨·색 조각 없이 한 덩어리 — 웹 글꼴이 도착할 때의 화면 밀림(CLS)을 줄인다(2026-12-25) */}
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
