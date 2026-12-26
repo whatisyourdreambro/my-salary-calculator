@@ -569,11 +569,11 @@ const bonus1euk = `
 <p class="lead">연봉 1억원인 직장인이 성과급 5억원을 받으면 세금과 4대보험으로 <strong>약 ${manwon(eokNet(5).totalDeductions)}</strong>이 빠지고 <strong>약 ${manwon(eokNet(5).net)}(${ratio(eokNet(5).net, eokNet(5).gross)})</strong>이 남습니다. 성과급 1억원이면 약 ${manwon(eokNet(1).net)}, 10억원이면 약 ${manwon(eokNet(10).net)}입니다. 2026년 세율·보험료율을 머니샐러리 성과급 엔진에 넣어 셈했고, 본인 1명 기본공제와 4대보험료 공제만 반영했습니다. 기준일 2026-12-26.</p>
 
 <h2>성과급 1억부터 13억까지, 세금과 실수령액</h2>
-<p>연봉 1억원에 성과급을 더 받을 때 늘어나는 금액입니다. 세금은 소득세와 지방소득세를 더한 값입니다.</p>
+<p>연봉 1억원에 성과급을 더 받을 때 늘어나는 금액(원)입니다. 세금은 소득세와 지방소득세를 더한 값입니다.</p>
 <div class="overflow-x-auto"><table class="w-full text-sm">
 <thead><tr><th>성과급</th><th>세금</th><th>4대보험</th><th>실수령액</th></tr></thead>
 <tbody>
-${EOK_LADDER.map(({ eok, r }) => `<tr><td>${eok}억원</td><td>${manwon(r.incomeTaxDelta + r.localTaxDelta)}</td><td>${manwon(r.pensionDelta + r.healthDelta + r.empInsDelta)}</td><td><strong>${manwon(r.net)}</strong></td></tr>`).join("\n")}
+${EOK_LADDER.map(({ eok, r }) => `<tr><td>${eok}억</td><td>${manOnly(r.incomeTaxDelta + r.localTaxDelta)}</td><td>${manOnly(r.pensionDelta + r.healthDelta + r.empInsDelta)}</td><td><strong>${manOnly(r.net)}</strong></td></tr>`).join("\n")}
 </tbody>
 </table></div>
 <p>성과급이 커질수록 세금 비율이 올라갑니다. 1억원에서는 ${ratio(eokNet(1).incomeTaxDelta + eokNet(1).localTaxDelta, eokNet(1).gross)}, 5억원에서는 ${ratio(eokNet(5).incomeTaxDelta + eokNet(5).localTaxDelta, eokNet(5).gross)}, 10억원에서는 ${ratio(eokNet(10).incomeTaxDelta + eokNet(10).localTaxDelta, eokNet(10).gross)}입니다. 성과급은 따로 떼어 과세하지 않고, 그해 연봉에 더한 뒤 6~45% 기본세율로 1년치 세금을 다시 계산합니다(소득세법 제20조·제55조).</p>
@@ -581,7 +581,7 @@ ${EOK_LADDER.map(({ eok, r }) => `<tr><td>${eok}억원</td><td>${manwon(r.income
 <h2>연봉이 다르면 얼마나 달라지나</h2>
 <p>같은 성과급을 받았을 때의 실수령액입니다.</p>
 <div class="overflow-x-auto"><table class="w-full text-sm">
-<thead><tr><th>연봉</th><th>1억원</th><th>3억원</th><th>5억원</th><th>10억원</th></tr></thead>
+<thead><tr><th>연봉</th><th>1억</th><th>3억</th><th>5억</th><th>10억</th></tr></thead>
 <tbody>
 ${EOK_GRID.map(({ salary, nets }) => `<tr><td>${manOnly(salary)}</td>${nets.map((net) => `<td>${manOnly(net)}</td>`).join("")}</tr>`).join("\n")}
 </tbody>
@@ -1257,7 +1257,7 @@ export const hotBonusTaxComplete: Guide[] = [
   // 영역 B — 성과급 소득세
   {
     slug: "bonus-1eok-net-payment-2026",
-    title: "성과급 1억·5억·6억·10억 세금과 실수령액 표",
+    title: "성과급 1억, 5억, 6억, 10억 세금과 실수령액 표",
     description: `연봉 1억원에 성과급 5억이면 세금·4대보험 약 ${manwon(eokNet(5).totalDeductions)}을 빼고 약 ${manwon(eokNet(5).net)}이 남습니다.`,
     metaDescription: `성과급 1억원은 세후 약 ${manwon(eokNet(1).net)}, 5억원은 약 ${manwon(eokNet(5).net)}, 6억원은 약 ${manwon(eokNet(6).net)}, 10억원은 약 ${manwon(eokNet(10).net)}입니다(연봉 1억원 기준). 13억까지 세금·4대보험 표를 실었습니다.`,
     category: "세금",
