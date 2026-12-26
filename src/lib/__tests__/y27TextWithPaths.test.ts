@@ -6,7 +6,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import TextWithPaths, { withoutPaths } from "@/components/TextWithPaths";
 import { allCalculators, getAllSlugs } from "@/lib/simpleCalculators";
-import { NET_WORTH_SURVEY_LABEL, netWorthForAgeGroup } from "@/data/netWorthData";
+import { PEER_AGES } from "@/data/officialWageCurve.generated";
+import { NET_WORTH_SURVEY_LABEL, netWorthForAge } from "@/data/netWorthData";
 
 const render = (text: string) => renderToStaticMarkup(createElement(TextWithPaths, { text }));
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
@@ -51,10 +52,8 @@ describe("TextWithPaths", () => {
 describe("2026-12-25 화면 문구·값", () => {
   it("연령대 순자산은 2026년 가계금융복지조사 값이다", () => {
     expect(NET_WORTH_SURVEY_LABEL).toContain("2026년 가계금융복지조사");
-    expect(netWorthForAgeGroup("30s_late")?.avgManwon).toBe(22793);
-    expect(netWorthForAgeGroup("40s_early")?.avgManwon).toBe(52020);
-    expect(netWorthForAgeGroup("50s")?.avgManwon).toBe(58848);
-    expect(netWorthForAgeGroup("없는 연령대")).toBeNull();
+    expect(PEER_AGES.map(([label]) => netWorthForAge(label)?.avgManwon)).toEqual([22793, 22793, 22793, 22793, 52020, 52020, 58848, 58848, 55833, 55833]);
+    expect(netWorthForAge("없는 연령대")).toBeNull();
   });
 
   it("퇴직금 화면의 IRP 감면 문구는 수령 연차별 30·40·50% 를 모두 말한다", () => {

@@ -12,11 +12,13 @@ describe("연도 칸 직접 입력 중복 방지 (code5-03)", () => {
   });
 });
 
-describe("나이대 비교 추정 위치 (code5-04)", () => {
-  it("참고표 최저 기준 아래는 근거 없는 '상위 90%' 대신 '하위 25%' (같은 글자 구성)", () => {
-    expect(src).not.toContain("myTopPct = 90");
-    expect(src).toContain('{belowTable ? "하위 25%" : `상위 ${myTopPct}%`}');
-    const shape = (s: string) => [[...s].filter((c) => /[가-힣]/.test(c)).length, s.length];
-    expect(shape("하위 25%")).toEqual(shape("상위 90%"));
+describe("나이대 비교 뷰", () => {
+  it("출처 없는 자체 참고표 대신 국세청·국가데이터처 통계로 견준다", () => {
+    expect(src).not.toMatch(/SALARY_PERCENTILES|salaryRankData|참고표<|myTopPct/);
+    expect(src).toContain("const pct = COMPARE_TOPS.map(salaryAtTop);");
+    expect(src).toContain("{`상위 ${topPercentLabel(salaryTopPercent(myComp))}`}");
+    expect(src).toContain("막대도 전체 기준으로 셈했습니다(국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속)");
+    // 월 1,000만원부터는 발표된 칸이 하나라 '5% 안' — 전체 상위 0.04% 인 사람을 또래 상위 5% 라고 잘라 말하지 않는다
+    expect(src).toContain('{`${peerTopPercent(peer[6], peerMonthly)}%${peerMonthly >= TOP_BRACKET_FROM ? " 안" : ""}`}');
   });
 });

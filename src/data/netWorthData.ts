@@ -9,8 +9,6 @@
 // 조사는 해마다 12월 초에 발표된다 — 갱신할 때 '39세 이하'(29세 이하·30대가 아님) 칸을 쓴다.
 
 export interface NetWorthBracket {
-  /** 매칭 키 */
-  key: string;
   /** 표시 라벨 */
   label: string;
   /** 평균 순자산 (만원) */
@@ -18,35 +16,18 @@ export interface NetWorthBracket {
 }
 
 // 단위: 만원
-const NET_WORTH_BY_AGE: NetWorthBracket[] = [
-  { key: "under40", label: "39세 이하", avgManwon: 22793 },
-  { key: "40s", label: "40대", avgManwon: 52020 },
-  { key: "50s", label: "50대", avgManwon: 58848 },
-  { key: "60plus", label: "60세 이상", avgManwon: 55833 },
+export const NET_WORTH_BY_AGE: readonly NetWorthBracket[] = [
+  { label: "39세 이하", avgManwon: 22793 },
+  { label: "40대", avgManwon: 52020 },
+  { label: "50대", avgManwon: 58848 },
+  { label: "60세 이상", avgManwon: 55833 },
 ];
 
 export const NET_WORTH_SURVEY_LABEL = "2026년 가계금융복지조사 (가구 기준)";
 
-// salaryRankData.ts의 세분 연령대 키 → 순자산 연령 브래킷 매핑.
-// 순자산 조사는 4개 구간(39세이하/40대/50대/60세이상)으로만 공표되므로
-// 20·30대는 모두 "39세 이하" 구간에 매핑한다.
-const AGE_GROUP_TO_BRACKET: Record<string, string> = {
-  "20s_early": "under40",
-  "20s_late": "under40",
-  "30s_early": "under40",
-  "30s_late": "under40",
-  "40s_early": "40s",
-  "40s_late": "40s",
-  "50s": "50s",
-  // 하위 호환 키
-  "20s": "under40",
-  "30s": "under40",
-  "40s": "40s",
-};
-
-/** 세분 연령대 키로 해당 순자산 브래킷을 반환 (없으면 null). */
-export function netWorthForAgeGroup(ageGroupKey: string): NetWorthBracket | null {
-  const bracketKey = AGE_GROUP_TO_BRACKET[ageGroupKey];
-  if (!bracketKey) return null;
-  return NET_WORTH_BY_AGE.find((b) => b.key === bracketKey) ?? null;
+/** 순위 계산기의 나이대("30대 초반"·"60대"·"70세 이상")에 맞는 순자산 구간 — 조사는 네 구간으로만 나온다 */
+export function netWorthForAge(ageLabel: string): NetWorthBracket | null {
+  const decade = Number(/^([2-9])0/.exec(ageLabel)?.[1]);
+  if (!decade) return null;
+  return NET_WORTH_BY_AGE[decade < 4 ? 0 : Math.min(decade - 3, 3)];
 }

@@ -423,16 +423,16 @@ export default function SalaryRaisePage() {
               className="block p-5 bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 rounded-2xl hover:border-electric transition-colors group"
             >
               <p className="text-xs font-black uppercase tracking-widest text-electric mb-2">
-                연차별 분석
+                나이별 분석
               </p>
               <p className="font-bold text-navy dark:text-canvas-50 text-sm mb-1">
-                직장인 단계별 평균 연봉
+                연령별 평균 연봉
               </p>
               <p className="text-xs text-muted-blue mb-3">
-                20~50대 연차별 평균 연봉·자산
+                20~60대 평균·중위·세후
               </p>
               <span className="text-xs font-bold text-electric inline-flex items-center gap-1">
-                연차별 보기{" "}
+                나이별 보기{" "}
                 <ArrowRight
                   className="w-3 h-3 group-hover:translate-x-0.5 transition-transform"
                   aria-hidden

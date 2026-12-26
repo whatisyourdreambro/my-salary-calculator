@@ -11,10 +11,10 @@ describe("이벤트 유형 변경 시 값 초기화", () => {
     const src = readFileSync(resolve(process.cwd(), "src/components/FutureSalaryCalculator.tsx"), "utf8");
     expect(src).toContain('targetEvent.value = nextType === "promotion" ? 10 : Number(currentSalary.replace(/,/g, "")) || 0;');
   });
-  it("자체 참고 분포 선을 '시장' 평균으로 부르지 않는다", () => {
+  it("비교선은 국세청 통계라고 밝히고 '시장' 평균으로 부르지 않는다", () => {
     const src = readFileSync(resolve(process.cwd(), "src/components/FutureSalaryCalculator.tsx"), "utf8");
-    expect(src).toContain('name="참고 분포 평균"');
-    expect(src).toContain('name="참고 분포 상위 10%"');
+    expect(src).toContain('name="국세청 평균(같은 상승률)"');
+    expect(src).toContain('name="국세청 상위 10%(같은 상승률)"');
     expect(src).not.toContain('name="시장 평균"');
   });
 });

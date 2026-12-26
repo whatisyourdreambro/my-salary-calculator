@@ -3,7 +3,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { OFFICIAL_WAGE_STATS, officialWageTier } from "@/data/officialWageStats";
+import { NON_TAXABLE_MEAL_MANWON, OFFICIAL_WAGE_STATS, grossOfSalary, officialWageTier } from "@/data/officialWageStats";
 import { Download, Zap } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { isImageDownloadRestricted } from "@/lib/inAppBrowser";
@@ -13,17 +13,14 @@ interface SalaryTierCardProps {
  annualSalary: number;
 }
 
-/** 사이트 계산의 기본값과 같은 비과세 식대(월 20만원) — 국세청 통계는 비과세를 뺀 총급여 기준이다 */
-const NON_TAXABLE_MANWON = 240;
-
 export default function SalaryTierCard({ annualSalary }: SalaryTierCardProps) {
  const cardRef = useRef<HTMLDivElement>(null);
  const actionsRef = useRef<HTMLDivElement>(null);
  const [isDownloading, setIsDownloading] = useState(false);
  const [previewRequest, setPreviewRequest] = useState(0);
 
- // 2026-12-25: 출처를 댈 수 없던 30대 자체 참고표 대신 국세청 근로소득 통계로 위치를 말한다
- const rank = officialWageTier(annualSalary / 10_000 - NON_TAXABLE_MANWON);
+ // 국세청 근로소득 통계로 상위 몇 % 인지 말한다. 통계는 비과세 식대를 뺀 총급여 기준이라 연 240만원을 빼고 견준다
+ const rank = officialWageTier(grossOfSalary(Math.round(annualSalary / 10_000)));
 
  const downloadImage = async () => {
  if (!cardRef.current) return;
@@ -126,7 +123,7 @@ export default function SalaryTierCard({ annualSalary }: SalaryTierCardProps) {
  <div className="text-[9px] text-white/50 mt-1">moneysalary.com</div>
  </div>
  </div>
- <p className="relative z-10 text-[10px] leading-relaxed text-white/80">비과세 식대 연 {NON_TAXABLE_MANWON}만원을 뺀 총급여로 견줍니다. 나이·직업을 나누지 않은 전체 통계입니다.</p>
+ <p className="relative z-10 text-[10px] leading-relaxed text-white/80">비과세 식대 연 {NON_TAXABLE_MEAL_MANWON}만원을 뺀 총급여로 견줍니다. 나이·직업을 나누지 않은 전체 통계입니다.</p>
  </div>
 
  {/* Actions */}

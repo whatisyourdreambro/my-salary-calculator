@@ -10,13 +10,19 @@ import ShareSection from "@/components/ShareSection";
 import JsonLd from "@/components/JsonLd";
 import { autoBreadcrumbLd } from "@/lib/structuredData";
 import SiblingHubsNav from "@/components/SiblingHubsNav";
-import { formatManwonShort } from "@/lib/manwonFormat";
+import BusinessPayTable from "@/components/wage/BusinessPayTable";
+import { BUSINESS_2025 } from "@/data/officialWageGroups.generated";
+import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
+import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
 
 export const dynamic = "force-static";
 
+/** 평균이 가장 높은 업태(국세청) */
+const [topBusiness] = BUSINESS_2025;
+
 export const metadata: Metadata = buildPageMetadata({
-  title: "산업별 평균 연봉 2026 — IT·금융·의료·제조 업계 연봉 비교",
-  description: `IT·반도체·금융·의료·자동차·건설·게임 등 ${industryCountGae} 산업별 평균 연봉을 한눈에 비교하세요. 자체 자료의 신입~경력별 참고 연봉과 2026년 실수령액 계산기를 제공합니다.`,
+  title: "산업별·업종별 평균 연봉 2026 — IT·금융·의료 비교",
+  description: `${topBusiness[0]} 평균 연봉은 ${formatManwonKorean(topBusiness[2])}으로 업종 가운데 가장 높습니다(국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속). IT·반도체·금융·의료 등 ${industryCountGae} 업계의 추정 평균과 신입~경력 연봉, 실수령액을 견줬습니다.`,
   path: "/industry",
   keywords: [
     "산업별 연봉",
@@ -60,7 +66,7 @@ export default function IndustryIndexPage() {
               산업별 평균 연봉 2026
             </h1>
             <p className="text-gray-600 dark:text-gray-300 text-lg max-w-2xl mx-auto">
-              IT·반도체·금융·의료·자동차 등 주요 산업별 연봉을 자체 참고값으로 비교해 보세요.
+              {`${OFFICIAL_WAGE_STATS.year}년 평균은 ${topBusiness[0]}이 ${formatManwonKorean(topBusiness[2])}으로 가장 높습니다(국세청).`}
             </p>
           </div>
 
@@ -125,6 +131,9 @@ export default function IndustryIndexPage() {
           </div>
 
           <CoupangBanner responsive={{ mobile: "mobile-banner", desktop: "leaderboard" }} />
+
+          {/* 업태별 공식 평균 — 마지막 광고 아래 */}
+          <BusinessPayTable />
 
           <ShareSection contentType="page" className="mt-8" />
 

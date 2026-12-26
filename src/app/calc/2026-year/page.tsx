@@ -79,7 +79,7 @@ export default function Calc2026Page() {
  </div>
  <h3 className="font-bold text-navy">연봉 티어 시스템</h3>
  <p className="text-xs text-faint-blue leading-relaxed">
- 단순 금액 확인에서 끝내지 마세요. 내 연봉의 자체 참고표 상위 비율을 티어 카드로 확인하고 소셜 미디어에 공유해보세요.
+ 내 연봉이 상위 몇 %인지 국세청 통계로 확인하고, 티어 카드로 저장하거나 공유해보세요.
  </p>
  </div>
 
