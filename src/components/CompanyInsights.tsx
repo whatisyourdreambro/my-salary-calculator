@@ -15,6 +15,7 @@ import {
  industryLabelKo,
 } from "@/lib/companyContentBuilder";
 import { josa } from "@/lib/josa";
+import { PairLines } from "@/components/motion/RowBar";
 
 interface CompanyInsightsProps {
  company: CompanyProfile;
@@ -42,7 +43,9 @@ export default function CompanyInsights({ company }: CompanyInsightsProps) {
  표본 {benchmark.sampleSize}개 회사 비교
  </p>
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
- <div className="p-5 bg-canvas rounded-2xl">
+ <div data-ms-scene="" className="relative p-5 bg-canvas rounded-2xl">
+ {/* 아래 여백에 놓인 두 줄 — 파란 줄이 이 회사, 회색 줄이 업종 평균. 높이는 그대로다 */}
+ <PairLines own={entryTotal} average={benchmark.averageEntry} className="inset-x-5 bottom-[6px]" />
  <p className="text-xs text-faint-blue font-bold mb-2">
  신입 영끌 평균
  </p>
@@ -61,7 +64,8 @@ export default function CompanyInsights({ company }: CompanyInsightsProps) {
  {Math.round(((entryTotal - benchmark.averageEntry) / benchmark.averageEntry) * 100)}%)
  </p>
  </div>
- <div className="p-5 bg-canvas rounded-2xl">
+ <div data-ms-scene="" className="relative p-5 bg-canvas rounded-2xl">
+ <PairLines own={company.salary.senior.base + (company.salary.senior.incentive.avgAmount || 0)} average={benchmark.averageSenior} className="inset-x-5 bottom-[6px]" />
  <p className="text-xs text-faint-blue font-bold mb-2">
  시니어 영끌 평균
  </p>

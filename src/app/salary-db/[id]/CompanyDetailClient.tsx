@@ -1,12 +1,10 @@
-"use client";
-
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { CompanyProfile } from "@/types/company";
-import dynamic from "next/dynamic";
+// 회사 상세의 첫 화면부터 복지까지 — 서버 컴포넌트 (2026-12-27, 파일 이름은 종전 그대로).
+// 종전에는 통째로 클라이언트 컴포넌트라 세액표·분류 보정표까지 방문자가 받았다. 이제 누르는 것만 작은 조각이다:
+// 공유 단추, 즐겨찾기, 직급 계단(SalaryLadder), 광고 자리.
+import type { ReactNode } from "react";
+import type { CompanyProfile, JobLevel } from "@/types/company";
 import Link from "@/components/AppLink";
-import IslandBoundary, { IslandFallback } from "@/components/IslandBoundary";
-import { watchNearViewport } from "@/lib/deferredSectionActivation";
-import type { SalaryRoadmapDatum } from "./SalaryRoadmapChart";
+import SalaryLadder, { type LadderStep } from "./SalaryLadder";
 import {
  Briefcase,
  Clock,
@@ -22,6 +20,7 @@ import ShareButtons from "@/components/ShareButtons";
 import FavoritesButton from "@/components/FavoritesButton";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { salaryReportHref } from "@/lib/salaryRedirect";
 import { displayTierBadge } from "@/lib/companyDisplayTier";
 import { formatManwonShort } from "@/lib/manwonFormat";
 
@@ -44,40 +43,34 @@ const REMOTE_LABEL_KO: Record<CompanyProfile["workLife"]["remoteWork"]["policy"]
  remote: "재택",
 };
 
-// 무거운 recharts 차트는 클라이언트에서만 + 지연 로드 → 432개 회사 페이지의
-// 초기 번들(First Load JS)에서 recharts(~60kB) 분리. (WealthChart 와 동일 패턴)
-const ChartPulse = () => (
- <div className="h-full w-full animate-pulse rounded-xl bg-canvas-200/40" />
-);
+/** 360~447px: 즐겨찾기를 공유 단추와 같은 44px 동그라미로(글자는 화면 읽기 도구가 그대로 읽는다) */
+const STAR_ONLY =
+ "min-[360px]:max-[447px]:h-11 min-[360px]:max-[447px]:w-11 min-[360px]:max-[447px]:justify-center min-[360px]:max-[447px]:gap-0 min-[360px]:max-[447px]:rounded-full min-[360px]:max-[447px]:p-0 min-[360px]:max-[447px]:text-[0px]";
 
-const SalaryRoadmapChart = dynamic(() => import("./SalaryRoadmapChart"), {
- ssr: false,
- loading: ChartPulse,
-});
+const LADDER_LEVELS: readonly { key: JobLevel; name: string; years: string }[] = [
+ { key: "entry", name: "신입", years: "1~2년차" },
+ { key: "junior", name: "주니어", years: "3~5년차" },
+ { key: "senior", name: "시니어", years: "6~10년차" },
+ { key: "lead", name: "리드", years: "11~15년차" },
+ { key: "executive", name: "임원", years: "15년차 이상" },
+];
 
-// 2026-09-25 PERF-03: 차트는 첫 광고(CalcResultAd) 아래라 하이드레이션 직후 recharts(~104KB br)와
-// 강제 레이아웃이 첫 화면 비용이었다 → 고정 h-[300px] 박스가 뷰포트 300px 안에 들어올 때만 마운트.
-// 박스 크기·위치는 그대로(ref 만 기존 div 에), 그 전에는 같은 pulse 자리표시라 광고 오프셋 불변.
-// 상태를 이 작은 컴포넌트에 가둬 활성화 때 회사 페이지 나머지(광고 포함)는 다시 그리지 않는다.
-function DeferredRoadmapChart({ data }: { data: SalaryRoadmapDatum[] }) {
- const box = useRef<HTMLDivElement>(null);
- const [near, setNear] = useState(false);
- useEffect(() => {
- if (near || !box.current) return;
- return watchNearViewport(box.current, () => setNear(true));
- }, [near]);
- return (
- <div ref={box} className="h-[300px] w-full">
- {near ? (
- <IslandBoundary
- name="salary-roadmap-chart"
- fallback={<IslandFallback className="flex h-full w-full items-center justify-center rounded-xl bg-canvas-200/40 px-4 text-center text-sm text-muted-foreground" message="차트를 불러오지 못했습니다. 새로고침하면 다시 표시됩니다." />}
- >
- <SalaryRoadmapChart data={data} />
- </IslandBoundary>
- ) : <ChartPulse />}
- </div>
- );
+/** 직급 계단의 다섯 단 — 금액은 종전 그래프와 같은 식(기본급 + 성과급 평균), 세후는 아래 연봉표의 월 실수령과 같은 엔진·같은 조건이다 */
+export function ladderSteps(company: CompanyProfile, publicEntry?: { base: number; total: number }): LadderStep[] {
+ return LADDER_LEVELS.map(({ key, name, years }) => {
+ const pay = company.salary[key];
+ const { base, total } = key === "entry" && publicEntry ? publicEntry : { base: pay.base, total: pay.base + (pay.incentive.avgAmount || 0) };
+ const filed = (pay.filedPeople ?? 0) > 0;
+ return {
+ name,
+ years: key === "entry" && publicEntry ? "첫해" : filed ? `미등기 ${pay.filedPeople!.toLocaleString("ko-KR")}명 평균` : years,
+ base: Math.round(base / 10_000),
+ bonus: Math.round(total / 10_000) - Math.round(base / 10_000),
+ net: Math.round(calculateSalary2026(total, 200_000, 1, 0).netPay / 10_000),
+ href: salaryReportHref(total),
+ ...(filed ? { filed } : {}),
+ };
+ });
 }
 
 export default function CompanyDetailClient({ company, summary, publicCards, publicEntry, entryHref, bonusHref }: {
@@ -92,17 +85,6 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  entryHref?: string;
  bonusHref?: string;
 }) {
- // Prepare Chart Data
- const salaryData = [
- publicEntry
- ? { level: "신입", ...publicEntry }
- : { level: "신입", base: company.salary.entry.base, total: company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0) },
- { level: "주니어", base: company.salary.junior.base, total: company.salary.junior.base + (company.salary.junior.incentive.avgAmount || 0) },
- { level: "시니어", base: company.salary.senior.base, total: company.salary.senior.base + (company.salary.senior.incentive.avgAmount || 0) },
- { level: "리드", base: company.salary.lead.base, total: company.salary.lead.base + (company.salary.lead.incentive.avgAmount || 0) },
- { level: "임원", base: company.salary.executive.base, total: company.salary.executive.base + (company.salary.executive.incentive.avgAmount || 0) },
- ];
-
  // The same withholding-table take-home engine as the salary comparison; this is a fixed savings scenario.
  const monthlyNetIncome = calculateSalary2026(company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0), 200_000, 1, 0).netPay;
  const monthsToGoal = monthlyNetIncome > 0 ? Math.ceil(60_000_000 / (monthlyNetIncome * 0.5)) : null;
@@ -128,16 +110,16 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  </div>
  <p className="ms-description max-w-3xl">{company.description}</p>
  <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">공시 자료와 머니샐러리 DB의 추정값을 구분해 확인하세요. 회사 평균과 개인의 계약 연봉은 다를 수 있습니다.</p>
- <div className="mt-6">
+ {/* 공유와 즐겨찾기를 한 줄에 — 네 칸의 금액이 58px 위로 올라온다(2026-12-27). 공유 단추는 브라우저에 따라 넷이나 다섯이고(네이버 앱은 다섯)
+     하이드레이션 뒤에 정해진다 → 줄이 바뀌지 않게 폭으로만 나눈다: 360px 부터 한 줄(별 단추만), 448px 부터 글자까지, 그보다 좁으면 종전 두 줄 */}
+ <div className="mt-6 flex flex-col items-start gap-4 min-[360px]:flex-row min-[360px]:gap-3">
  <ShareButtons
  title={`${company.name.ko} 연봉 및 기업 정보 | Moneysalary`}
  description={`${company.name.ko}의 신입 초봉, 평균 연봉, 복지 정보를 확인하세요.`}
- className="justify-start"
+ className="min-w-0 justify-start"
  />
- </div>
  {/* 재방문 루프 — 회사 페이지가 즐겨찾기 효과 최대 지점 ("{회사명} 연봉" 재검색 대체) */}
- <div className="mt-4 flex justify-start">
- <FavoritesButton title={`${company.name.ko} 연봉`} />
+ <FavoritesButton title={`${company.name.ko} 연봉`} className={STAR_ONLY} />
  </div>
  </div>
  </div>
@@ -203,7 +185,10 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  <TrendingUp className="w-5 h-5 text-primary" />
  커리어 연봉 로드맵
  </h2>
- <DeferredRoadmapChart data={salaryData} />
+ {/* 상자 높이 300px 은 종전 그래프와 같다(아래에 광고가 있다) */}
+ <div className="h-[300px] w-full">
+ <SalaryLadder steps={ladderSteps(company, publicEntry)} />
+ </div>
  <p className="text-sm text-muted-foreground mt-4 text-center">
  {publicEntry ? "* 신입·임원은 공시, 나머지는 추정치입니다." : "* 기본급 + 성과급 평균 추정치입니다."}
  </p>

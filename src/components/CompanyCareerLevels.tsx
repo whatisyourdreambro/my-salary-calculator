@@ -13,11 +13,22 @@
 import { formatManwonShort } from "@/lib/manwonFormat";
 import { getPublicPay } from "@/data/publicPay";
 import { josa } from "@/lib/josa";
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import type { CompanyProfile } from "@/types/company";
+import { vars } from "@/components/motion/RowBar";
 
 interface Props {
   company: CompanyProfile;
+}
+
+/** 줄 아래 가는 막대 — 전체 길이가 영끌(평균), 진한 부분이 계약연봉이다. 칸의 아래 여백에 얹혀 줄 높이는 그대로다(2026-12-27) */
+function StepBar({ base, total, top, className }: { base?: number; total?: number; top: number; className: string }) {
+  if (!total) return null;
+  return (
+    <span className={`ms-line-bar ${className}`} style={{ ...vars(total / top), "--part": `${Math.round((Math.min(base ?? total, total) / total) * 100)}%` } as CSSProperties}>
+      <i data-ms-run="" />
+    </span>
+  );
 }
 
 export default function CompanyCareerLevels({ company }: Props) {
@@ -59,6 +70,10 @@ export default function CompanyCareerLevels({ company }: Props) {
 
   // 현대자동차의 사무·연구직 칸은 회사 지속가능성보고서에 실린 평균이라 '추정치·공식 수치 아님'이 틀린 말이 된다(2026-12-25)
   const isHyundai = company.id === "hyundai";
+
+  // 막대의 잣대 — 계약연봉이 있는 단계 가운데 가장 큰 영끌. 합계만 있는 임원은 몇 배씩 커서 끝까지 찬 막대로 둔다
+  const steps = company.careerLevels.flatMap((group) => group.steps);
+  const barTop = Math.max(...(steps.some((s) => s.baseManwon) ? steps.filter((s) => s.baseManwon) : steps).map((s) => s.totalManwon ?? 0), 1);
 
   return (
     <section className="page-width py-12" aria-labelledby="career-levels-heading">
@@ -146,8 +161,8 @@ export default function CompanyCareerLevels({ company }: Props) {
               )}
             </header>
 
-            <div className="overflow-x-auto -mx-6 sm:-mx-8 px-6 sm:px-8">
-              <table className="ms-tight-table w-full text-sm border-collapse">
+            <div className="ms-bars overflow-x-auto -mx-6 sm:-mx-8 px-6 sm:px-8">
+              <table data-ms-still="" className="ms-tight-table w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-canvas-deep text-left">
                     <th className="whitespace-nowrap py-3 pl-2 pr-2 font-bold text-faint text-xs uppercase tracking-wider sm:px-4">
@@ -171,9 +186,11 @@ export default function CompanyCareerLevels({ company }: Props) {
                     return (
                     <Fragment key={step.label}>
                     <tr
+                      data-ms-scene=""
                       className={`border-canvas-deep/60 align-top md:border-b md:last:border-0${step.description ? "" : " border-b last:border-0"}`}
                     >
-                      <td className={`${pad} px-2 font-bold sm:px-4 sm:whitespace-nowrap`}>
+                      <td className={`relative ${pad} px-2 font-bold sm:px-4 sm:whitespace-nowrap`}>
+                        <StepBar base={step.baseManwon} total={step.totalManwon} top={barTop} className={step.description ? "hidden md:block" : ""} />
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className={labelWrap}>{step.label}</span>
                           {step.isCapReached && (
@@ -195,8 +212,9 @@ export default function CompanyCareerLevels({ company }: Props) {
                     </tr>
                     {/* 휴대폰·좁은 화면: 설명은 금액 줄 아래에 표 너비로 — 첫 열에 넣으면 영끌 금액이 화면 밖으로 밀리거나 표가 아주 길어진다(2026-12-25) */}
                     {step.description && (
-                      <tr className="border-b border-canvas-deep/60 last:border-0 md:hidden">
-                        <td colSpan={3} className="px-2 pt-0 pb-3 text-xs text-faint leading-snug sm:px-4">
+                      <tr data-ms-scene="" className="border-b border-canvas-deep/60 last:border-0 md:hidden">
+                        <td colSpan={3} className="relative px-2 pt-0 pb-3 text-xs text-faint leading-snug sm:px-4">
+                          <StepBar base={step.baseManwon} total={step.totalManwon} top={barTop} className="" />
                           {step.description}
                         </td>
                       </tr>
