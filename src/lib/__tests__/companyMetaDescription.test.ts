@@ -406,7 +406,8 @@ describe("적용 후 description — 150자·A7'·COMP-06·NV-8", () => {
   it("rss-companies.xml 은 페이지 title·description 을 그대로 쓴다 (적용 후 문구 포함)", async () => {
     at(LIVE);
     const xml = await (await rssCompaniesGET()).text();
-    const items = xml.split("<item>").slice(1);
+    // 상장사 쪽(/salary-db/listed/…)도 같은 피드에 있다(2026-12-26, rssCompanies.test.ts)
+    const items = xml.split("<item>").slice(1).filter((item) => !item.includes("/salary-db/listed/"));
     expect(items).toHaveLength(companies.length);
     const escapeXml = (text: string) => escapeHtml(text).replace(/&#x27;/g, "&apos;");
     for (const c of companies) {
@@ -665,7 +666,7 @@ describe("대상 회사 페이지 수정일 승격 — sitemap lastmod · RSS pu
     const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => ({
       id: m[1].match(/<guid[^>]*>https:\/\/www\.moneysalary\.com\/salary-db\/([^<]+)<\/guid>/)![1],
       pubDate: m[1].match(/<pubDate>([^<]+)<\/pubDate>/)![1],
-    }));
+    })).filter((item) => !item.id.startsWith("listed/"));
     expect(new Set(items.map((item) => item.id))).toEqual(new Set(companies.map((c) => c.id)));
     const companyById = new Map(companies.map((c) => [c.id, c]));
     for (const item of items) {
