@@ -536,8 +536,12 @@ describe("B24 화면 — 새 입력은 접힌 아코디언 2·3 안에만 있고
   const html = renderToStaticMarkup(createElement(YearEndTaxCalculator));
 
   it("기본 상태 서버 렌더가 포팅 전(origin/main 3b49d42e5) 고정본과 바이트 동일하다 — 광고 위 높이 불변", () => {
-    expect(Buffer.byteLength(html, "utf8")).toBe(defaultSsrSnapshot.bytes);
-    expect(createHash("sha256").update(html, "utf8").digest("base64")).toBe(defaultSsrSnapshot.sha256);
+    // 결과 금액만 다르다: 종전에는 첫 HTML 에서 빈칸이었고 지금은 처음부터 들어 있다(2026-12-27, 뒤에 " 원"이 있어 줄 높이는 같다)
+    const amount = /<span data-ms-number="">[\d,]+<\/span>/g;
+    expect(html.match(amount)).toHaveLength(1);
+    const before = html.replace(amount, "<span></span>");
+    expect(Buffer.byteLength(before, "utf8")).toBe(defaultSsrSnapshot.bytes);
+    expect(createHash("sha256").update(before, "utf8").digest("base64")).toBe(defaultSsrSnapshot.sha256);
     // 아코디언 2·3 은 접힌 채로, 1 만 펼쳐져 있다
     expect(html.match(/aria-expanded="false"/g)?.length).toBe(2);
     expect(html.match(/aria-expanded="true"/g)?.length).toBe(1);
