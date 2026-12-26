@@ -4718,13 +4718,12 @@ export const guideCards: GuideCardMeta[] = [
   "description": "LG전자 전장 539%부터 TV 47%까지 2025년분 지급률과 연봉별 세후, 이노텍·유플러스 등 계열사 비교.",
   "category": "연봉",
   "tags": [
-   "LG전자",
-   "LG이노텍",
-   "LG유플러스",
-   "LG디스플레이",
+   "현대차",
+   "기아",
    "LG에너지솔루션",
+   "포스코",
    "성과급",
-   "2027"
+   "2026"
   ],
   "level": "중급",
   "publishedDate": "2026-05-23",
@@ -5195,8 +5194,8 @@ export const guideCards: GuideCardMeta[] = [
    "삼성전자",
    "OPI",
    "성과급",
-   "삼성디스플레이",
-   "삼성전기",
+   "특별경영성과급",
+   "반도체",
    "2027"
   ],
   "level": "중급",
