@@ -447,7 +447,18 @@ export default function SalaryDbClient({
  {filteredCompanies.length === 0 && (
  <div className="text-center py-20">
  <Building2 className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
- <h3 className="text-xl font-bold text-foreground mb-2">검색 결과가 없습니다</h3>
+ {/* 상세 카드는 없어도 공시 평균연봉 쪽이 있는 상장사 */}
+ {hits.length > 0 && (
+ <div data-msy-module="salary-db-hub" className="mb-6 flex flex-wrap justify-center gap-2">
+ {hits.map((hit) => (
+ <Link key={hit.href} href={hit.href} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-electric px-5 text-sm font-bold text-white">
+ {`${hit.name} ${hit.sub} ${hit.pay}`}
+ <ArrowRight className="w-4 h-4" aria-hidden />
+ </Link>
+ ))}
+ </div>
+ )}
+ <h3 className="text-xl font-bold text-foreground mb-2">{hits.length > 0 ? "상세 자료는 아직 없습니다" : "검색 결과가 없습니다"}</h3>
  <p className="text-muted-foreground mb-6">
  아직 등록되지 않은 기업이거나 검색어를 확인해주세요.<br />
  (현재 {companies.length.toLocaleString("ko-KR")}개 기업 데이터 제공 중)

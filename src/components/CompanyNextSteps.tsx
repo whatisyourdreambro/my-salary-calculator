@@ -13,6 +13,7 @@ import {
   type NextStepsCompany,
   type DisclosureSource,
 } from "@/lib/companyNextSteps";
+import { RowBar } from "@/components/motion/RowBar";
 import PayRankLine from "@/components/wage/PayRankLine";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 
@@ -80,11 +81,12 @@ export default function CompanyNextSteps({ content }: { content: CompanyNextStep
 
 function DisclosedTable({ companies }: { companies: [NextStepsCompany, NextStepsCompany] }) {
   const hasTenure = companies.some((company) => company.disclosed?.avgTenureYears != null);
+  const top = Math.max(...companies.map((company) => company.disclosed!.avgSalaryManwon));
   return (
     <div>
       <h2 className={HEADING_CLASS}>{companies.map((company) => company.name).join("·")} 공시 평균연봉</h2>
-      <div className="overflow-hidden rounded-2xl border border-canvas-200 bg-white dark:border-canvas-800 dark:bg-canvas-900">
-        <table className="w-full break-keep text-sm max-sm:[&_td]:px-2 max-sm:[&_th]:px-2">
+      <div className="ms-bars overflow-hidden rounded-2xl border border-canvas-200 bg-white dark:border-canvas-800 dark:bg-canvas-900">
+        <table data-ms-still="" className="w-full break-keep text-sm max-sm:[&_td]:px-2 max-sm:[&_th]:px-2">
           <caption className="sr-only">
             {NEXT_STEPS_FISCAL_YEAR} 사업연도 공시 기준 두 회사의 직원 평균연봉 비교
           </caption>
@@ -98,8 +100,9 @@ function DisclosedTable({ companies }: { companies: [NextStepsCompany, NextSteps
           </thead>
           <tbody>
             {companies.map((company) => (
-              <tr key={company.id} className="border-t border-canvas-100 dark:border-canvas-800">
-                <th scope="row" className="px-3 py-3 text-left font-medium text-navy dark:text-canvas-100">
+              <tr key={company.id} data-ms-scene="" className="border-t border-canvas-100 dark:border-canvas-800">
+                <th scope="row" className="relative bg-transparent px-3 py-3 text-left font-medium text-navy dark:text-canvas-100">
+                  <RowBar value={company.disclosed!.avgSalaryManwon / top} quiet={company.disclosed!.avgSalaryManwon < top} />
                   <Link href={`/salary-db/${company.id}`} className="underline underline-offset-2 hover:text-electric">
                     {company.name}
                   </Link>
