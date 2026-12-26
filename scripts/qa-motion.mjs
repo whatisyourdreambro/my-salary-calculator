@@ -40,7 +40,7 @@ const walk = (page, speed) => page.evaluate(async ([AD, speed]) => {
   const look = () => {
     const ads = [...document.querySelectorAll(AD)].map(el => el.getBoundingClientRect()).filter(r => r.width && r.height);
     const running = document.getAnimations().filter(a => a.timeline === document.timeline && a.playState === 'running' && !(a instanceof CSSTransition)
-      && (!(a instanceof CSSAnimation) || /^ms-(run|climb|late)/.test(a.animationName)));
+      && (!(a instanceof CSSAnimation) || /^ms-(run|climb|late|medal)/.test(a.animationName)));
     out.most = Math.max(out.most, running.length);
     for (const a of running) {
       const el = a.effect.target;
