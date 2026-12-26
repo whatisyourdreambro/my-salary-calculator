@@ -57,12 +57,12 @@ describe("움직임 효과", () => {
     expect(wrong).toEqual([]);
   });
 
-  it("키프레임은 투명도·이동·크기·자르기·배경 자리만 바꾸고 끝난 뒤 변형을 남기지 않는다", () => {
+  it("키프레임은 투명도·이동·크기·자르기·배경 자리·바탕색만 바꾸고 끝난 뒤 변형을 남기지 않는다", () => {
     const frames = [...css.matchAll(/@keyframes ((?:ms|share|page|search)-[\w-]+) \{(.+)\}\n/g)];
     expect(frames.length).toBeGreaterThanOrEqual(10);
     for (const [, name, body] of frames) {
       const props = [...body.matchAll(/([a-z-]+):/g)].map((m) => m[1]);
-      expect(props.filter((prop) => !/^(?:opacity|transform|translate|scale|clip-path|background-(?:image|position|size|repeat))$/.test(prop)), name).toEqual([]);
+      expect(props.filter((prop) => !/^(?:opacity|transform|translate|scale|clip-path|background-(?:color|image|position|size|repeat))$/.test(prop)), name).toEqual([]);
       // 개별 속성(translate·scale)으로 움직인 것은 none 으로 끝나 fixed 자식의 기준 상자를 남기지 않는다
       if (/translate:|scale:/.test(body)) expect(body, name).toMatch(/to \{[^}]*(?:translate|scale): none/);
     }
@@ -73,16 +73,22 @@ describe("움직임 효과", () => {
     expect(rules.filter((rule) => rule.includes("infinite")).every((rule) => rule.includes("shimmer"))).toBe(true);
   });
 
-  it("공제 비율 줄은 절대 위치라 결과 카드 높이가 그대로고, 몫의 합은 1 이다", () => {
-    expect(css).toMatch(/\.ms-share-row > dt > div::after \{\n {2}content: ""; position: absolute;/);
-    expect(css).not.toContain(".ms-share-row::after"); // 글자의 조상에 두면 CI 대비 검사가 판정하지 못한다
+  it("공제 비율 막대는 절대 위치라 결과 카드 높이가 그대로고, 몫의 합은 1 이다", () => {
     const props = { monthlyNet: 2_900_000, totalDeduction: 400_000, breakdown: { pension: 150_000, health: 110_000, longTermCare: 15_000, employment: 27_000, incomeTax: 89_000, localTax: 9_000 } };
     const html = renderToStaticMarkup(createElement(SalaryResultCard, props));
-    const shares = [...html.matchAll(/--share:([\d.]+)/g)].map((m) => Number(m[1]));
-    expect(shares).toHaveLength(5);
-    expect(shares.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 2);
+    // 글자의 조상에 ::after 를 두면 CI 대비 검사가 판정하지 못한다 → 진짜 요소로 그리고 줄의 아래에 붙인다
+    expect(css).not.toContain(".ms-share-row");
+    expect(html.match(/<dd aria-hidden="true" class="absolute inset-x-0 bottom-0"><span aria-hidden="true" class="ms-meter h-1">/g)).toHaveLength(5);
+    const shares = (text: string) => [...text.matchAll(/class="ms-fill" data-ms-bar="" style="background:var\(--pay-\w+\);--v:([\d.]+)"/g)].map((m) => Number(m[1]));
+    expect(shares(html)).toHaveLength(5);
+    expect(shares(html).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 2);
+    // 위의 나눈 막대: 실수령부터 세금까지 다섯 몫이 이어져 끝까지 찬다
+    const cuts = [...html.matchAll(/--from:([\d.]+);--v:([\d.]+);--ms-i:(\d)/g)].map((m) => m.slice(1).map(Number));
+    expect(cuts.map((cut) => cut[2])).toEqual([0, 1, 2, 3, 4]);
+    cuts.slice(1).forEach((cut, i) => expect(cut[0]).toBe(cuts[i][1]));
+    expect(cuts.at(-1)![1]).toBe(1);
     const zero = renderToStaticMarkup(createElement(SalaryResultCard, { ...props, totalDeduction: 0 }));
-    expect([...zero.matchAll(/--share:([\d.]+)/g)].every((m) => m[1] === "0")).toBe(true);
+    expect(shares(zero)).toEqual([0, 0, 0, 0, 0]);
   });
 
   it("구르는 숫자는 서버 HTML 에 마지막 값으로 들어 있다(0 이나 빈칸이 아니다)", () => {

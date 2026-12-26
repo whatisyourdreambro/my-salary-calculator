@@ -255,6 +255,7 @@ export default async function SalaryAmountPage({ params: pendingParams }: Props)
  incomeTax: tax.incomeTax,
  localTax: tax.localIncomeTax,
  }}
+ adjustAnnual={amount}
  />
 
  <div className="w-full mt-6">

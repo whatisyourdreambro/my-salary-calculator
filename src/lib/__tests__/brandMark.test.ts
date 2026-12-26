@@ -34,7 +34,8 @@ describe("브랜드 마크", () => {
 
   it("머리글 줄 움직임은 한 가지 키프레임뿐이라 마우스를 떼도 다시 그려지지 않는다", () => {
     expect(css).toContain("@keyframes ms-logo-bar-in");
-    expect(css).not.toMatch(/ms-logo-draw|ms-logo-redraw|stroke-dashoffset/);
+    // 월급 고리(.ms-ring)는 stroke-dashoffset 으로 채운다 — 로고 규칙에만 없으면 된다 (2026-12-27)
+    expect(css).not.toMatch(/ms-logo-draw|ms-logo-redraw|\.ms-logo[^{}]*\{[^}]*stroke-dashoffset/);
     expect(css).not.toMatch(/\.ms-logo:hover \.ms-logo-bar/);
     expect(css).toContain("footer .ms-logo-bar { animation: none; }");
     expect(css.slice(css.indexOf("Accessibility exceptions"))).toContain("animation-delay: 0s !important;");

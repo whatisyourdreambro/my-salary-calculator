@@ -74,8 +74,11 @@ describe("IslandBoundary placement on the home page (ad-safe)", () => {
     });
   }
 
-  it("HomeClient wraps only the CalculatorTabs island (approval #10 A14), never an ad", () => {
-    const src = read("src/app/HomeClient.tsx");
+  it("the home wraps only the CalculatorTabs island (approval #10 A14), never an ad", () => {
+    // 2026-12-27: 섬은 클라이언트 파일(HomeIslands)로 옮겼고 본문(HomeClient)은 서버가 그린다
+    const src = read("src/components/home/HomeIslands.tsx");
+    const home = read("src/app/HomeClient.tsx");
+    expect(home).not.toMatch(/^"use client"|<IslandBoundary|= dynamic\(/m);
     const blocks = boundaryBlocks(src);
     expect(blocks).toHaveLength(1);
     // 경계 안은 동적 CalculatorTabs 하나뿐 — 광고 컴포넌트·다른 섬 없음
@@ -85,9 +88,9 @@ describe("IslandBoundary placement on the home page (ad-safe)", () => {
     // 대체 화면은 min-h 560(로딩 자리는 실제 계산기 높이, 2026-12-25) · 새로고침 버튼(사용자 조작) · 단독 링크 없음
     expect(blocks[0]).toContain('reloadLabel="새로고침"');
     expect(blocks[0]).toContain("min-h-[560px] w-full");
-    expect(src).toMatch(/const DynamicCalculatorTabs = dynamic\([\s\S]*?loading: \(\) => <div className="flex min-h-\[1085px\] w-full/);
+    expect(src).toMatch(/const DynamicCalculatorTabs = dynamic\([\s\S]*?loading: \(\) => <div className="flex min-h-\[1033px\] w-full/);
     // 본문 JSX 는 그대로: <CalculatorTabs /> 줄 바로 다음이 경계 밖 Display2Ad
-    expect(src).toMatch(/\n\s*<CalculatorTabs \/>\r?\n\s*<div className="mx-auto mt-10 max-w-3xl"><Display2Ad \/><\/div>/);
+    expect(home).toMatch(/\n\s*<CalculatorTabs \/>\r?\n\s*<div className="mx-auto mt-10 max-w-3xl"><Display2Ad \/><\/div>/);
   });
 
   it("only one boundary on the home calculator tree (CalculatorTabs/SalaryCalculator stay unwrapped inside)", () => {
@@ -97,7 +100,7 @@ describe("IslandBoundary placement on the home page (ad-safe)", () => {
   });
 
   it("home calculator loaders retry chunk errors (CalculatorTabs + its 9 tabs)", () => {
-    expect(read("src/app/HomeClient.tsx")).toContain('dynamic(() => retryChunkImport(() => import("@/components/CalculatorTabs"))');
+    expect(read("src/components/home/HomeIslands.tsx")).toContain('dynamic(() => retryChunkImport(() => import("@/components/CalculatorTabs"))');
     const tabs = read("src/components/CalculatorTabs.tsx");
     expect(tabs.match(/= dynamic\(\(\) => retryChunkImport\(\(\) => import\("@\/components\/[A-Za-z]+"\)\)\);/g)).toHaveLength(9);
     expect(tabs).not.toMatch(/dynamic\(\(\) => import\(/);

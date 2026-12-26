@@ -222,6 +222,7 @@ export default async function MonthlyPage({ params: pendingParams }: Props) {
             incomeTax: tax.incomeTax,
             localTax: tax.localIncomeTax,
           }}
+          adjustAnnual={annual}
         />
 
         <div className="mt-6">

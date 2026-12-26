@@ -27,8 +27,11 @@ export interface SplitPart {
   color: string;
 }
 
-/** 몫의 합이 1 이 되게 나눈 막대. 화면 읽기 도구에는 "실수령 86%, 세금 6%" 처럼 한 번에 읽어 준다 */
-export function SplitBar({ parts, className = "" }: { parts: SplitPart[]; className?: string }) {
+/**
+ * 몫의 합이 1 이 되게 나눈 막대. 화면 읽기 도구에는 "실수령 86%, 세금 6%" 처럼 한 번에 읽어 준다.
+ * pour: 처음 그려질 때 첫 몫이 흘러 들어오고 나머지가 하나씩 따라온다(몫 사이는 2px 띄운다). 값이 바뀌면 똑같이 미끄러진다.
+ */
+export function SplitBar({ parts, className = "", pour }: { parts: SplitPart[]; className?: string; pour?: boolean }) {
   const total = parts.reduce((sum, part) => sum + Math.max(0, part.value), 0);
   let at = 0;
   const cuts = parts.map((part) => {
@@ -37,9 +40,9 @@ export function SplitBar({ parts, className = "" }: { parts: SplitPart[]; classN
     return { ...part, from, share: at - from, to: at };
   });
   return (
-    <span role="img" aria-label={cuts.map((part) => `${part.label} ${Math.round(part.share * 100)}%`).join(", ")} className={`ms-meter ms-split ${className}`} data-ms-bar="">
-      {cuts.map((part) => (
-        <span key={part.label} style={{ background: part.color, "--from": part.from.toFixed(4), "--v": part.to.toFixed(4) } as CSSProperties} />
+    <span role="img" aria-label={cuts.map((part) => `${part.label} ${Math.round(part.share * 100)}%`).join(", ")} className={`ms-meter ms-split ${className}`} data-ms-bar="" data-ms-pour={pour ? "" : undefined}>
+      {cuts.map((part, i) => (
+        <span key={part.label} style={{ background: part.color, "--from": part.from.toFixed(4), "--v": part.to.toFixed(4), ...(pour && { "--ms-i": i }) } as CSSProperties} />
       ))}
     </span>
   );

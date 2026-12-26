@@ -8,6 +8,8 @@ export interface NumberInputProps extends Omit<InputHTMLAttributes<HTMLInputElem
   allowDecimal?: boolean;
   allowNegative?: boolean;
   onValueChange?: (rawValue: string) => void;
+  /** "5천"·"1억2천" 처럼 글로 적은 금액을 숫자로 읽는다. 없으면 종전대로 숫자만 받는다. 적은 글은 칸을 떠날 때까지 그대로 보인다 */
+  readText?: (text: string) => string | null;
 }
 
 /** Keep the DOM grouped while existing Number(event.target.value) consumers receive raw digits. */
@@ -42,12 +44,13 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
   value, defaultValue, onChange, onInput, onBlur, onFocus, onKeyDown,
   onCompositionStart, onCompositionEnd, onValueChange, type = "text", inputMode,
   allowDecimal = type === "number" || inputMode !== "numeric", allowNegative: negativeOption,
-  min, max, step, maxLength, className, ...props
+  min, max, step, maxLength, className, readText, ...props
 }, forwardedRef) {
   const external = numberInputDraft(value);
   const allowNegative = negativeOption ?? (type === "number" || inputMode !== "numeric" || (min !== undefined && Number(min) < 0));
   const [draft, setDraft] = useState(() => numberInputDraft(value ?? defaultValue));
   const [focused, setFocused] = useState(false);
+  const [words, setWords] = useState<string | null>(null);
   const lastExternal = useRef(external);
   const lastEmitted = useRef<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -76,7 +79,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
     lastEmitted.current = null;
   }, [external, focused, value]);
 
-  const display = composing.current ? draft : formatNumberDraft(draft);
+  const display = words ?? (composing.current ? draft : formatNumberDraft(draft));
   useBrowserLayoutEffect(() => {
     const element = inputRef.current;
     if (element && selection.current && document.activeElement === element) {
@@ -99,6 +102,16 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
   }, [draft, min, max, type]);
 
   const commit = (text: string, event: SyntheticEvent<HTMLInputElement>, caret = event.currentTarget.selectionStart ?? text.length, end = event.currentTarget.selectionEnd ?? caret) => {
+    const written = readText && /[^\d.,\s-]/.test(text) ? readText(text) : undefined;
+    if (readText) setWords(written === undefined ? null : text);
+    if (written) {
+      currentDraft.current = written;
+      lastEmitted.current = written;
+      setDraft(written);
+      onValueChange?.(written);
+      onChange?.(numericEvent(event, written) as ChangeEvent<HTMLInputElement>);
+    }
+    if (written !== undefined) return;
     const cleaned = normalizeNumberDraft(text, { allowDecimal, allowNegative });
     if (cleaned === null || (maxLength !== undefined && cleaned.length > maxLength)) {
       event.currentTarget.value = formatNumberDraft(currentDraft.current);
@@ -133,7 +146,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
     aria-valuemax={type === "number" && max !== undefined ? Number(max) : undefined}
     aria-valuenow={type === "number" && numberDraftValue(draft) !== "" ? Number(draft) : undefined}
     onChange={event => {
-      if (composing.current) { setDraft(event.target.value); return; }
+      if (composing.current) { if (words !== null) setWords(event.target.value); setDraft(event.target.value); return; }
       commit(event.target.value, event);
     }}
     onInput={event => {
@@ -144,6 +157,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
     onFocus={event => { setFocused(true); onFocus?.(numericEvent(event, currentDraft.current)); }}
     onBlur={event => {
       setFocused(false);
+      setWords(null);
       onBlur?.(numericEvent(event, currentDraft.current));
       // Restore the parent's accepted/clamped value only after editing has ended.
       if (value !== undefined) setDraft(numberInputDraft(value));
