@@ -43,7 +43,6 @@ const MungGoalMarker = (props: MungGoalMarkerProps) => {
  width="40"
  height="40"
  viewBox="0 0 100 100"
- className="animate-bounce"
  >
  <circle cx="50" cy="50" r="45" fill="#FFD700" stroke="#b57642" strokeWidth="2" />
  <text x="50" y="65" fontSize="40" textAnchor="middle">🏆</text>

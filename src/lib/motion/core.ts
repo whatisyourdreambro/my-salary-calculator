@@ -11,9 +11,9 @@
 
 export const MS = {
   /** 카드가 화면에 들어올 때 */
-  enter: 440,
+  enter: 520,
   /** 표·목록의 한 줄 */
-  row: 320,
+  row: 360,
   /** 막대가 자라고, 선이 그려지고, 처음 본 숫자가 올라갈 때 */
   grow: 760,
   /** 누른 뒤 되돌아올 때 */
@@ -32,10 +32,10 @@ export const EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
 /** 살짝 넘쳤다가 돌아오는 곡선 — 누른 것이 되돌아올 때만 쓴다 */
 export const SPRING = "cubic-bezier(0.34, 1.5, 0.64, 1)";
 /** 카드가 올라오는 거리·줄이 올라오는 거리(px) */
-export const RISE = 18;
-export const ROW_RISE = 8;
+export const RISE = 24;
+export const ROW_RISE = 10;
 /** 나란한 것 사이의 간격(ms)과 한꺼번에 움직이는 최대 개수 */
-export const STAGGER = 45;
+export const STAGGER = 60;
 export const MAX_RUNNING = 12;
 
 /** 광고로 보는 것 — 우리가 둔 자리, 제휴 상자, 애드센스가 끼워 넣은 것. iframe 은 모두 광고로 친다 */

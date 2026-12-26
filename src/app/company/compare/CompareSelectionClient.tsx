@@ -69,7 +69,7 @@ export default function CompareSelectionPage() {
 
  {/* VS Icon */}
  <div className="flex-shrink-0">
- <div className="w-16 h-16 bg-gradient-to-br from-primary to-red-600 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+ <div className="w-16 h-16 bg-gradient-to-br from-primary to-red-600 rounded-full flex items-center justify-center shadow-lg">
  <Swords className="w-8 h-8 text-white" />
  </div>
  </div>

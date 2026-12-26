@@ -154,12 +154,12 @@ export default function MbtiSalaryPage() {
  {BACKGROUND_DOTS.map((dot, i) => (
  <div
  key={i}
- className="absolute bg-gray-500 rounded-full animate-pulse"
+ className="absolute bg-gray-500 rounded-full"
  style={dot}
  />
  ))}
  <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-background via-transparent to-transparent" />
- <div className="absolute top-1/2 left-1/2 w-[200%] h-[200%] -translate-x-1/2 -translate-y-1/2 bg-gradient-radial from-primary/10 via-transparent to-transparent animate-spin-slow" />
+ <div className="absolute top-1/2 left-1/2 w-[200%] h-[200%] -translate-x-1/2 -translate-y-1/2 bg-gradient-radial from-primary/10 via-transparent to-transparent" />
  </div>
 
  <div className="relative z-10 flex items-center justify-center min-h-screen p-4">

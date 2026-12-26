@@ -195,20 +195,10 @@ const config = {
           "0%":   { opacity: "0", transform: "translateY(6px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        "pulse-glow": {
-          "0%, 100%": { opacity: "1",   boxShadow: `0 0 24px -4px ${ELECTRIC_BLUE}55` },
-          "50%":       { opacity: "0.8", boxShadow: `0 0 12px -2px ${ELECTRIC_BLUE}22` },
-        },
-        "spin-slow": {
-          "0%":   { transform: "rotate(0deg)" },
-          "100%": { transform: "rotate(360deg)" },
-        },
       },
 
       animation: {
         "fade-in-up":     "fade-in-up 0.18s ease-out backwards",
-        "pulse-glow":     "pulse-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-        "spin-slow":      "spin-slow 20s linear infinite",
       },
 
       backgroundImage: {

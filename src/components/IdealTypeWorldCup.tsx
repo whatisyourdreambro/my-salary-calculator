@@ -158,7 +158,7 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  className="flex flex-col items-center justify-center space-y-8 py-12"
  >
  <div className="relative">
- <Crown className="w-24 h-24 text-primary absolute -top-16 left-1/2 -translate-x-1/2 animate-bounce" />
+ <Crown data-ms-enter="pop" className="w-24 h-24 text-primary absolute -top-16 left-1/2 -translate-x-1/2" />
  <div className="text-[120px] leading-none filter drop-shadow-2xl">
  {winner.logo}
  </div>

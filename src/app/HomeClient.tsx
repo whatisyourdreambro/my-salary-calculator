@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, Calculator, BookOpen } from "lucide-react";
 import Link from "@/components/AppLink";
 import HeroBadge from "@/components/HeroBadge";
@@ -68,7 +68,7 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
             </nav>
             <p className="mt-4 text-sm leading-6 text-muted-foreground">실제 급여와 차이가 날 수 있는 참고용 계산입니다. <Link href="/about" className="font-medium text-link underline underline-offset-4">계산·데이터 기준</Link></p>
           </div>
-          <ol className="grid gap-4 border-t border-border pt-5 sm:grid-cols-3 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0" aria-label="계산 결과 확인 순서">
+          <ol data-ms-enter="each" style={{ "--ms-after": 4 } as CSSProperties} className="grid gap-4 border-t border-border pt-5 sm:grid-cols-3 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0" aria-label="계산 결과 확인 순서">
             {[["01", "조건 입력", "비과세·가족 조건을 함께"], ["02", "공제 확인", "보험료와 세금의 구성"], ["03", "다음 계획", "오퍼·대출·저축 비교"]].map(([number, title, text]) => <li key={number} className="flex items-start gap-3">
               <span className="mt-0.5 text-xs font-semibold tabular-nums text-muted-foreground" aria-hidden="true">{number}</span><div><p className="text-sm font-semibold">{title}</p><p className="mt-1 text-xs leading-5 text-muted-foreground">{text}</p></div>
             </li>)}

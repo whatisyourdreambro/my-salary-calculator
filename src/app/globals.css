@@ -76,11 +76,11 @@
     --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
     /* The same values live in src/lib/motion/core.ts for element.animate (motionLimits.test.ts compares them). */
     --motion-spring: cubic-bezier(0.34, 1.5, 0.64, 1);
-    --motion-enter: 440ms;
+    --motion-enter: 520ms;
     --motion-grow: 760ms;
     --motion-open: 280ms;
     --motion-close: 200ms;
-    --motion-rise: 18px;
+    --motion-rise: 24px;
     --shadow-card: 0 1px 2px hsl(215 40% 12% / 0.035), 0 6px 20px -16px hsl(215 40% 12% / 0.2);
     --shadow-raised: 0 2px 4px hsl(215 40% 12% / 0.04), 0 12px 28px -16px hsl(215 40% 12% / 0.22);
     --chart-1: 223 99% 48%;
@@ -448,6 +448,10 @@
 .share-toast { animation: share-toast-in 260ms var(--motion-spring) backwards; transition: opacity 180ms ease-in, translate 180ms ease-in; }
 /* It leaves upwards, away from the anchor ad at the bottom edge. */
 .share-toast[data-leaving] { opacity: 0; translate: 0 -8px; }
+/* A notice that is always taken away after 3 s comes in and leaves in one run, without script (data-ms-stay).
+   The run is a little longer than the timer, so the notice never flashes back. */
+@keyframes share-toast-stay { from { opacity: 0; transform: translate(-50%, 8px) scale(0.9); } 5% { opacity: 1; transform: translate(-50%, -2px) scale(1.02); } 8%, 90% { opacity: 1; transform: translate(-50%, 0); } 95%, to { opacity: 0; transform: translate(-50%, -8px); } }
+.share-toast[data-ms-stay] { animation: share-toast-stay 3150ms ease-out backwards; }
 .share-bar-in { animation: share-bar-in 180ms ease-out backwards; }
 .page-fade { animation: page-fade-in 140ms ease-out backwards; }
 .search-overlay-in { animation: search-fade-in 140ms ease-out backwards; }
@@ -475,8 +479,8 @@
 [data-ms-number] { font-variant-numeric: tabular-nums; }
 /* First screen: the text is there from the first paint and only settles into place (no fading, so LCP is not delayed).
    Opt in by hand, and only where no ad is within one card. --ms-i is the order. */
-@keyframes ms-settle { from { translate: 0 14px; } to { translate: none; } }
-[data-ms-enter]:not([data-ms-enter="each"]), [data-ms-enter="each"] > * { animation: ms-settle 560ms var(--motion-ease) calc(var(--ms-i, 0) * 60ms) backwards; }
+@keyframes ms-settle { from { translate: 0 20px; } to { translate: none; } }
+:where([data-ms-enter]:not([data-ms-enter="each"]), [data-ms-enter="each"] > *) { animation: ms-settle 640ms var(--motion-ease) calc((var(--ms-i, 0) + var(--ms-after, 0)) * 70ms) backwards; }
 [data-ms-enter="each"] > :nth-child(2) { --ms-i: 1; }
 [data-ms-enter="each"] > :nth-child(3) { --ms-i: 2; }
 [data-ms-enter="each"] > :nth-child(4) { --ms-i: 3; }
@@ -484,6 +488,14 @@
 /* Something that appears because the reader asked for it (a result, a panel). */
 @keyframes ms-appear { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: none; } }
 [data-ms-enter="new"] { animation-name: ms-appear; animation-duration: var(--motion-enter); }
+/* A small round thing that pops up (a face, a badge, a tick). */
+@keyframes ms-pop { from { opacity: 0; scale: 0.4; } to { opacity: 1; scale: none; } }
+[data-ms-enter="pop"] { animation-name: ms-pop; animation-duration: 420ms; animation-timing-function: var(--motion-spring); }
+/* The main button of the first screen catches the light once, a second after the page opens. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ms-sheen { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+  [data-ms-enter] .ms-button-primary { background-image: linear-gradient(105deg, transparent 43%, rgb(255 255 255 / 0.3) 50%, transparent 57%); background-size: 220% 100%; background-position: -60% 0; background-repeat: no-repeat; animation: ms-sheen 900ms var(--motion-ease) 1000ms backwards; }
+}
 /* A bar whose length follows a value from 0 to 1 (--v). Clipped, not resized: rounded at both ends, no layout.
    src/components/motion/Meter.tsx has the components. */
 .ms-meter { position: relative; display: block; height: 0.5rem; overflow: hidden; border-radius: 999px; background: hsl(var(--secondary)); }

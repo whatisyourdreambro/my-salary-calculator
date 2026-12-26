@@ -92,7 +92,7 @@ const MungMascot = ({ mood }: { mood: "normal" | "happy" | "shocked" | "cool" })
  <div aria-hidden="true" className={`relative w-24 h-24 rounded-full border-4 flex items-center justify-center text-5xl shadow-lg transition-all duration-500 transform hover:scale-110 ${getColor()}`}>
  {getEmoji()}
  {mood === "shocked" && (
- <div className="absolute -top-2 -right-2 bg-canvas-deeper text-navy text-xs font-bold px-2 py-1 rounded-full animate-bounce">
+ <div className="absolute -top-2 -right-2 bg-canvas-deeper text-navy text-xs font-bold px-2 py-1 rounded-full">
  세금?!
  </div>
  )}
@@ -510,7 +510,7 @@ export default function SalaryCalculator() {
  >
  {/* 마스코트 + 결과 카드 */}
  <div ref={measurement.resultRef} className="relative pt-10">
- <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20">
+ <div data-ms-enter="pop" className="absolute top-0 right-5 z-20">
  <MungMascot mood={mungMood} />
  </div>
  {/* 이전 결과 안내는 카드 제목 자리에서 글자만 바꾼다(stale). 카드 위에 안내문을 따로 두면 입력을 고칠 때마다
