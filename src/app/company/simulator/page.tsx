@@ -141,14 +141,14 @@ export default function SimulatorPage() {
  {/* Results */}
  <div className="lg:col-span-8 space-y-6">
  <div className="bg-white border border-canvas-200 rounded-3xl p-5 sm:p-8 min-h-[500px] flex flex-col">
- <h3 className="text-xl font-bold mb-8 text-center">월 실수령액 비교</h3>
+ <h3 className="text-xl font-bold mb-5 text-center">월 실수령액 비교</h3>
 
  {/* 빈 칸만 둔다: 막대 차트(recharts)는 아래 광고 자리 때문에 높이가 늘 0 이라 보인 적 없이 내려받기만 했다
  (2026-12-25 확인). 여기에 높이를 주면 바로 아래 CalcResultAd 가 밀리므로 차트를 되살리지 않는다. */}
  <div className="flex-1 w-full" aria-hidden="true" />
 
  {/* 금액은 어느 폭에서도 한 줄(종전에는 '원'만 다음 줄로 떨어졌다). 칸 아래 막대는 두 금액을 견준 길이이고, 슬라이더를 밀면 함께 미끄러진다 */}
- <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
+ <div className="grid grid-cols-2 gap-3 sm:gap-4">
  <div className="relative overflow-hidden p-3 sm:p-4 bg-primary/10 border border-primary/20 rounded-2xl text-center">
  <span className="ms-fill absolute inset-x-0 bottom-0 block h-1.5 bg-primary" style={fill(smeNet / top)} />
  <div className="text-sm text-primary font-bold mb-1">David (중소기업)</div>

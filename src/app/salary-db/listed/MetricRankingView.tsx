@@ -62,7 +62,7 @@ function RankTable({ cfg, rows }: { cfg: MetricConfig; rows: RankingRow[] }) {
       <table data-ms-still="" className="w-full text-sm min-w-[560px]">
         <thead>
           <tr className="border-b border-canvas-200 text-left text-xs text-faint-blue">
-            <th className="py-2.5 px-3 font-bold">순위</th>
+            <th className="whitespace-nowrap py-2.5 px-3 font-bold">순위</th>
             <th className="py-2.5 px-3 font-bold">회사</th>
             <th className="py-2.5 px-3 font-bold">{cfg.valueHeader}</th>
             <th className="py-2.5 px-3 font-bold">평균연봉</th>

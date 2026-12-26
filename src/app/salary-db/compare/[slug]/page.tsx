@@ -772,7 +772,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
               <div role="columnheader" className="px-3 py-3 text-center">{b.name.ko}</div>
             </div>
             <div role="row" className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">
-              <div role="rowheader" className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
+              <div role="rowheader" className="break-keep px-3 py-3 font-medium text-navy dark:text-canvas-100">
                 {officialBonus(a) || officialBonus(b) ? "성과급 수준" : "인센티브 타깃·최대"}
               </div>
               <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">

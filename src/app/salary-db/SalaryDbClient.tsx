@@ -163,7 +163,7 @@ const CompanyCard = memo(function CompanyCard({ company, industry }: { company: 
  const senior = company.seniorTotal / 10_000 / RANGE_TOP;
  return (
  <Link href={`/salary-db/${company.id}`} data-msy-module="salary-db-hub" className="block h-full">
- <div className="group h-full duotone-card p-6 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-200 relative overflow-hidden">
+ <div className="group ms-co-card h-full duotone-card p-6 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-200 relative overflow-hidden">
  <div className="flex justify-between items-start mb-4">
  <div className="w-12 h-12 text-4xl flex items-center justify-center bg-secondary rounded-xl group-hover:scale-110 transition-transform">
  {company.logo}
@@ -180,7 +180,7 @@ const CompanyCard = memo(function CompanyCard({ company, industry }: { company: 
  {industry}
  </p>
 
- <div className="space-y-2.5">
+ <div className="grid gap-2.5">
  {/* 가장 좁은 휴대폰과 3열이 막 시작되는 폭에서는 "1억 8,000만~2억 8,000만원"이 두 줄로 접혀 아래 광고가 최대 492px 내려갔다 — 그 폭만 글자를 줄인다(전 폭 실측) */}
  <div className="flex justify-between items-center text-sm max-[359px]:text-xs lg:max-xl:text-[13px]">
  <span className="text-muted-foreground flex items-center gap-1">
@@ -418,7 +418,7 @@ export default function SalaryDbClient({
  </div>
 
  {/* Company Grid */}
- <div ref={grid} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+ <div ref={grid} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
    <CardIconSprite />
  {filteredCompanies.map((company, idx) => (
  <Fragment key={company.id}>
@@ -428,7 +428,7 @@ export default function SalaryDbClient({
  </div>
  {/* 6번째 카드 직후 중간 광고 — 회사 비교 스크롤 정점 */}
  {idx === 5 && filteredCompanies.length > 6 && (
- <div className="md:col-span-2 lg:col-span-3 my-2">
+ <div className="md:col-span-2 lg:col-span-3 my-2 max-sm:my-5">
  <CalcResultAd />
  </div>
  )}
@@ -436,7 +436,7 @@ export default function SalaryDbClient({
      추가 배치 — 18번째 카드 직후(CalcResultAd와 InArticleAd 사이 스크롤 중간).
      env NEXT_PUBLIC_ADSENSE_SLOT_DISPLAY_2 미설정 시 자동 미렌더. */}
  {idx === 17 && filteredCompanies.length > 18 && (
- <div className="md:col-span-2 lg:col-span-3 my-2">
+ <div className="md:col-span-2 lg:col-span-3 my-2 max-sm:my-5">
  <Display2Ad />
  </div>
  )}
