@@ -4,8 +4,10 @@
 // '증권사 초봉'처럼 신입 금액을 찾는 사람 몫이다. 어림은 본 쪽 표와 같은 식(careerEstimate)이고, 확인된 초봉은 출처와 해를 함께 적는다.
 // 질문답은 본 쪽의 구조화 데이터와 같은 함수(industryFaq)에서 나온다.
 // 병렬 라우트 @below 로만 들어간다 — 광고 위로 옮기지 말 것. ★ 서버 전용.
+import { ChevronDown } from "lucide-react";
 import Link from "@/components/AppLink";
 import ConfirmedEntryTable, { CONFIRMED_ENTRY_NOTE } from "@/components/ConfirmedEntryTable";
+import ListedIndustryCrossLink from "@/components/ListedIndustryCrossLink";
 import SoftBreak from "@/components/SoftBreak";
 import { RowBar } from "@/components/motion/RowBar";
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -125,12 +127,17 @@ export default function IndustryRankingMore({ view }: { view: IndustryView }) {
         <div>
           {industryFaq(view).map((item) => (
             <details key={item.question} className="group border-b border-canvas-200 py-3 last:border-0">
-              <summary className="cursor-pointer break-keep text-sm font-bold text-navy">{item.question}</summary>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 break-keep text-sm font-bold text-navy [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <ChevronDown className="h-4 w-4 shrink-0 text-electric transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
               <p className="faq-answer mt-2 text-sm leading-7 text-muted-blue">{item.answer}</p>
             </details>
           ))}
         </div>
       </section>
+
+      <ListedIndustryCrossLink industryId={ranking.industryId} />
     </div>
   );
 }

@@ -70,6 +70,7 @@ import {
 } from "@/lib/salary-data/industryRankingText";
 import { INDUSTRY_WORDS } from "@/lib/salary-data/industryWords";
 import { seniorRankingRows } from "@/lib/salary-data/seniorRanking";
+import { rowShown } from "@/lib/rankFilter";
 import { searchIndex } from "@/lib/searchIndex";
 
 const won = formatManwonKorean;
@@ -419,9 +420,29 @@ describe("대기업 연봉 순위 (/salary-db/ranking)", () => {
     const rows = [...table.matchAll(/<tr data-ms-scene="" data-group="([^"]+)" data-name="([^"]+)"( data-top="" hidden="")?/g)];
     expect(rows.map((m) => [m[1], m[2].replace(/&amp;/g, "&"), Boolean(m[3])])).toEqual(bigCompanyRows.map((row) => [row.industry, row.name, row.rank <= BIG_OPEN_ROWS]));
     expect(table).toContain('<tbody id="big-rest-rows">');
-    // 서버 HTML 에는 칩이 없고 그 자리만 잡아 둔다 — 스크립트가 없으면 31~100위 표가 그대로 보인다
-    expect(below).toContain('<div class="min-h-[104px]"></div>');
     expect(html).not.toContain("data-group");
+  });
+
+  it("거르는 칸: 서버 HTML 에서는 보이지 않고(스크립트가 없으면 31~100위 표만), 업종은 두 곳 이상인 것만 많은 차례로 (2026-12-27)", () => {
+    expect(below).toContain('<div id="big-rest-rows-filter" class="invisible mb-3 min-h-[104px]">');
+    const chips = [...below.matchAll(/data-pick="([^"]*)" aria-pressed="(true|false)"[^>]*>([^<]+)</g)].map((m) => [m[1], m[2], m[3]]);
+    expect(chips[0]).toEqual(["", "true", "전체"]);
+    const counts = new Map<string, number>();
+    for (const row of bigCompanyRows) counts.set(row.industry, (counts.get(row.industry) ?? 0) + 1);
+    const expected = [...counts].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]);
+    expect(chips.slice(1)).toEqual(expected.map(([name, n]) => [name, "false", `${name} ${n}`]));
+    // 줄 고르기 — 처음에는 31위부터, 업종을 고르거나 이름을 치면 1위부터 찾는다
+    const rows = bigCompanyRows.map((row) => ({ group: row.industry, name: row.name, top: row.rank <= BIG_OPEN_ROWS }));
+    const pick = (group: string, query: string) => rows.filter((row) => rowShown(row, group, query)).map((row) => row.name);
+    expect(pick("", "")).toEqual(bigCompanyRows.slice(BIG_OPEN_ROWS).map((row) => row.name));
+    expect(pick("증권", "")).toEqual(bigCompanyRows.filter((row) => row.industry === "증권").map((row) => row.name));
+    expect(pick("증권", "")[0]).toBe(bigCompanyRows.find((row) => row.industry === "증권")!.name);
+    expect(pick("", "sk 하이닉스")).toEqual(["SK하이닉스"]);
+    expect(pick("은행", "국민")).toEqual(["KB국민은행"]);
+    expect(pick("", "없는회사")).toEqual([]);
+    // 거르는 코드는 처음 쓸 때만 받는다
+    expect(readFileSync("src/components/RankFilter.tsx", "utf8")).not.toMatch(/"use client"/);
+    expect(readFileSync("src/components/RankFilterRuntime.tsx", "utf8")).toContain('if (typeof window !== "undefined") import("@/lib/rankFilter")');
   });
 
   it("줄 뒤의 막대는 1위가 가득이고 두 표가 같은 잣대를 쓴다. 메달은 1~3위뿐이고 순위 글자는 그대로다", () => {

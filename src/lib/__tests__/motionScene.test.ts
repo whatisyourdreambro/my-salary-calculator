@@ -129,7 +129,8 @@ describe("장면", () => {
       "src/components/CareerPayTable.tsx",
       "src/components/ComparisonResultContent.tsx",
     ]);
-    for (const layout of ["src/app/salary-db/layout.tsx", "src/app/company/layout.tsx"]) expect(read(layout).match(/<Scenes \/>/g)).toHaveLength(1);
+    // 장면을 지켜보는 조각은 장면이 있는 쪽에만 싣는다
+    for (const file of ["src/app/salary-db/layout.tsx", "src/app/company/compare/[slug]/page.tsx"]) expect(read(file).match(/<Scenes \/>/g), file).toHaveLength(1);
     expect(read("src/components/motion/Scenes.tsx")).toContain("return null;");
   });
 });

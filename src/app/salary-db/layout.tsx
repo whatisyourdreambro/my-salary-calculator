@@ -6,7 +6,6 @@ import AutoShareSection from "@/components/AutoShareSection";
 import FloatingShareBar from "@/components/FloatingShareBar";
 import Scenes from "@/components/motion/Scenes";
 import EditorialTrustNoteFromPath from "@/components/EditorialTrustNoteFromPath";
-import ListedIndustryCrossLink from "@/components/ListedIndustryCrossLink";
 
 export const metadata: Metadata = buildPageMetadata({
  title: `회사별 연봉 데이터베이스 — ${companyCountPlus} 기업 평균 연봉·복지·워라밸`,
@@ -37,6 +36,8 @@ export default function SalaryDbLayout({
  // BreadcrumbList가 이중 주입됐다. 인덱스 크럼은 salary-db/page.tsx가 담당.
  return (
  <>
+ {/* 직급 계단·순위 막대·맞대결 막대가 보일 때 한 번 움직이게 하는 조각 — 아무것도 그리지 않는다(DOM 0개) */}
+ <Scenes />
  {children}
  {/* 회사 페이지(/salary-db/[id]) 는 자체 광고 풍부하지만 메인·비교 페이지는 부족.
      layout 자동 광고로 회사 검색 트래픽 수익 회복. /salary-db/submit 도 포함되지만
@@ -51,15 +52,10 @@ export default function SalaryDbLayout({
  {/* "{회사명} 연봉" 검색 = 최대 유입 엔진. 히어로 공유가 스크롤 밖으로
      사라진 뒤에도 모바일에서 공유 접점 유지 (광고·PWA 배너 감지 시 자동 숨김) */}
  <FloatingShareBar />
- {/* 공시 업종 순위(/salary-db/listed/industry/*) → 업계 추정 연봉 교차 링크(2026-11-15 SEASONC) — PageFooterAds·공유 뒤, 다른 경로는
-     null(DOM 없음). 맨 끝 형제(신뢰 상자) 앞에 둔다 — 그 쪽들에서는 상자가 null 이라 결과는 맨 끝이다(editorialTrustNote 테스트 규칙). */}
- <ListedIndustryCrossLink />
  {/* 만든 사람과 확인 방법(G4, 운영자 승인 2026-11-01 구글 개선 5번) — 회사 페이지(/salary-db/[id])에서만, PageFooterAds·
      직업 링크·공유 뒤 맨 끝(광고 위 UI 금지 + 기존 형제의 자동광고 CSS 경로 불변). 인덱스·ranking·compare·상장 lite 는 null
      (src/lib/editorialTrust.ts). page.tsx 에는 두지 말 것 — PageFooterAds 위가 된다. */}
  <EditorialTrustNoteFromPath className="mx-auto my-10 max-w-5xl px-4 sm:px-6 lg:px-8" />
- {/* 직급 계단·순위 막대·맞대결 막대가 보일 때 한 번 움직이게 하는 조각 — 아무것도 그리지 않는다(DOM 0개) */}
- <Scenes />
  </>
  );
 }
