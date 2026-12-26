@@ -47,6 +47,7 @@ const CHIPLESS_BODY_ROWS: Readonly<Record<string, string>> = {
   "sk-hynix-bonus-renegotiation-sept-2026": "R4 GUIDES b12-F03(2026-11-18) 광고 위 계산기 시나리오 값 같은 글자 수 정정 — 칩 없는 글, 보강 없음",
   "samsung-electronics-stock-2026": "R4 GUIDES b13-F04 (a)(2026-11-18) 광고 위 ISA 문장 더 좁게 정정 — 칩 없는 글, 보강 없음",
   "chip-stock-tax-guide": "R4 GUIDES b13-M01(2026-11-18) 광고 위 연금계좌 ETF 문장 더 좁게 정정 — 칩 없는 글, 보강 없음",
+  "car-tax-annual-payment": "2026-12-26 정리 문장에 2027년 연납 마감(2월 1일)을 더함 — 칩 없는 글, 보강 없음",
 };
 
 describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강, 또는 화면 날짜를 올리지 못한 광고 위 정정)", () => {
@@ -65,7 +66,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
     }
   });
 
-  it("보강 없는 행의 예외: 칩 있는 글(①)은 3편, 칩 없는 글의 본문 정정(③, 운영자 결정 2026-11-17)은 5편(2026-12-25 짧은 글 보강으로 12편, 12-26 다시 쓴 연말정산 간소화 글이 빠짐) — 모두 이유가 있고 표에 실제로 있다", () => {
+  it("보강 없는 행의 예외: 칩 있는 글(①)은 3편, 칩 없는 글의 본문 정정(③, 운영자 결정 2026-11-17)은 6편(2026-12-25 짧은 글 보강으로 12편, 12-26 다시 쓴 연말정산 간소화 글이 빠짐) — 모두 이유가 있고 표에 실제로 있다", () => {
     expect(Object.keys(NO_SUPPLEMENT_ROWS)).toEqual(["us-treasury-bond", "chip-rsu-stock-tax-2026", "semiconductor-performance-bonus-tax"]);
     for (const [slug, reason] of Object.entries(NO_SUPPLEMENT_ROWS)) {
       expect(slug in GUIDE_SITEMAP_ONLY_REVISED, `${slug}: 표에 없는 예외`).toBe(true);
@@ -77,7 +78,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
     }
     // ③ 칩 없는 글의 본문 정정 — 목록을 고정한다(새 행은 이유와 함께 여기에 더한다)
     expect(Object.keys(CHIPLESS_BODY_ROWS).sort()).toEqual([
-      "chip-stock-tax-guide", "minimum-wage-2026", "samsung-ds-special-bonus-details-oct-2026",
+      "car-tax-annual-payment", "chip-stock-tax-guide", "minimum-wage-2026", "samsung-ds-special-bonus-details-oct-2026",
       "samsung-electronics-stock-2026", "sk-hynix-bonus-renegotiation-sept-2026",
     ]);
     for (const [slug, reason] of Object.entries(CHIPLESS_BODY_ROWS)) {

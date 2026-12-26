@@ -30,7 +30,7 @@ import { formatManwonKorean } from "@/lib/manwonFormat";
 export const DART_LITE_DATE = DART_DATA_DATE;
 
 /** 두 배로 세던 직원 수를 바로잡고 남녀·부문별 급여 표를 넣은 날(전 쪽) */
-export const LITE_TEXT_REVISED_DATE = "2026-12-25";
+export const LITE_TEXT_REVISED_DATE = "2026-12-26";
 
 /**
  * lite 페이지 수정일 — sitemap lastmod·Dataset dateModified 용 (보이는 '데이터 기준일'은 DART_LITE_DATE).

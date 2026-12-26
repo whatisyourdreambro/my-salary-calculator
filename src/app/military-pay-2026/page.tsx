@@ -61,7 +61,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/military-pay-2026",
   ogType: "article",
   publishedTime: "2026-08-30",
-  modifiedTime: "2026-12-25",
+  modifiedTime: "2026-12-26",
   keywords: [
     "2027 군인 월급",
     "군인 월급날",
@@ -127,7 +127,7 @@ export default function MilitaryPay2026Page() {
             slug: "military-pay-2026",
             url: "/military-pay-2026",
             publishedDate: "2026-08-30",
-            modifiedDate: "2026-12-25",
+            modifiedDate: "2026-12-26",
           }),
           datasetLd({
             name: `${MILITARY_YEAR}년 군인 봉급표 데이터 (병·간부 전 호봉)`,
@@ -156,7 +156,7 @@ export default function MilitaryPay2026Page() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
             {MILITARY_YEAR} 군인 월급 <span className="text-electric">병사·간부 봉급표</span>
           </h1>
-          <PublishedMeta publishedDate="2026-08-30" updatedDate="2026-12-25" className="mb-2" />
+          <PublishedMeta publishedDate="2026-08-30" updatedDate="2026-12-26" className="mb-2" />
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             {`병장 월 봉급 ${manwon(ENLISTED_PAY.병장)}만원에 장병내일준비적금 매칭(월 최대 55만원, 전역 시 일괄)을 더하면 월 ${manwon(WITH_SAVINGS)}만원 구조입니다. 병사 봉급표와 간부 세후 월급, 1월 월급날을 한 페이지에 정리했습니다.`}
           </p>

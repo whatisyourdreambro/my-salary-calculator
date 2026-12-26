@@ -63,6 +63,7 @@ export const GUIDE_SITEMAP_ONLY_REVISED: Readonly<Record<string, string>> = {
   "national-pension-strategy-2026": RELAND_R1_PUSH,
   "four-major-insurance-complete": RELAND_R1_PUSH,
   "parental-leave-6plus6-2026": RELAND_R1_PUSH,
+  "car-tax-annual-payment": GUIDE_SEASON_2027_DAY, // 2026-12-26 연납 문장 정정
   "sk-hynix-ps-forecast-2027": GUIDE_SEASON_2027_DAY, // 2026-12-26 투표 경과를 세 줄로 줄임 — 칩은 폭이 넓어져 그대로 둔다
   "samsung-medison-salary-2026": RELAND_R1_PUSH,
   "hl-mando-salary-2026": RELAND_R1_PUSH,
@@ -97,7 +98,7 @@ export const GUIDE_SITEMAP_ONLY_REVISED: Readonly<Record<string, string>> = {
   // 9/27 db933b147: SK하이닉스 9/16 가결 결과 보강(H2 '2026년 9월 27일 기준'). 그 뒤 끼워 넣는 psData 값 변화 없음.
   "sk-hynix-wage-2026": R4_GUIDES_EDIT_DAY, // 9/27 보강 뒤 R4 b13-F02 2025년 6.0% 항목
   // 11/1 80dcc3138: 재원 표현을 'DS부문 영업이익의 10.5%'로 정정(공개 보도 기준). 11/2 05845980d 는 '성과금→성과급' 한 글자 표기라 날짜에 넣지 않는다.
-  "samsung-wage-negotiation-2026": "2026-11-01",
+  "samsung-wage-negotiation-2026": GUIDE_SEASON_2027_DAY, // 2026-12-26 사실 문장 정정 (이전 "2026-11-01")
   // 10/8 0d2242990·3980bb5b8: DS 특별성과급 세부안(10/7 보도) 보강과 같은 날 정정. 칩 날짜(9/26)는 그대로.
   "samsung-opi-tai-complete-2026": "2026-10-08",
   // 11/1 80dcc3138: '재원 기준' 줄 추가(DS부문 영업이익의 10.5%). 칩 날짜(10/3)는 그대로.

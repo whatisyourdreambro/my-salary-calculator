@@ -136,7 +136,7 @@ const PAGE_DESCRIPTION = CONFIRMED
 // 마지막 실질 수정 9/25(B20 리드·FAQ·자료 확인일). 9/27 계산기 역링크·10/19 링크 상자는 날짜를 올리지 않는다
 // (B36, 운영자 승인 8 — sitemap 은 10/19 링크 검토일 유지, PAGE_VISIBLE_REVISION_DATES).
 // 확정표를 넣는 커밋에서 이 줄을 원문 대조일(PAY_FULL_2027.checked)로 올리고 사이트맵 행·검토 원장을 함께 고친다(런북 5단계).
-const MODIFIED = "2026-12-25";
+const MODIFIED = "2026-12-26";
 const MODIFIED_AT = `${MODIFIED}T00:00:00+09:00`;
 
 export const metadata: Metadata = buildPageMetadata({

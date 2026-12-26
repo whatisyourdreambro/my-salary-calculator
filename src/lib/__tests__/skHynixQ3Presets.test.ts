@@ -78,7 +78,7 @@ describe("① psData 3분기 실적 시나리오", () => {
     expect(DEFAULT_PROFIT_TRILLION).toBe(284);
     // 1~3분기 누적보다 작은 전망은 4분기 적자를 뜻하므로 두지 않는다
     expect(DEFAULT_PROFIT_TRILLION).toBeGreaterThan(Q1_Q3_2026_PROFIT_TRIL);
-    expect(LAST_UPDATED).toBe("2026-12-25"); // 전체 점검에서 본문을 다시 고친 날
+    expect(LAST_UPDATED).toBe("2026-12-26"); // 본문을 다시 고친 날
   });
 });
 
@@ -114,7 +114,7 @@ describe("② /calc/sk-hynix-bonus 화면", () => {
     const sourceDates: string[] = SOURCES.map((s) => s.date);
     expect(sourceDates).not.toContain("2026-10-28");
     const page = await html(() => import("@/app/calc/sk-hynix-bonus/page"));
-    expect(page).toContain("마지막 갱신 2026-12-25.");
+    expect(page).toContain("마지막 갱신 2026-12-26.");
   });
 });
 
