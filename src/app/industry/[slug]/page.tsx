@@ -16,6 +16,7 @@ import ShareSection from "@/components/ShareSection";
 import { INDUSTRY_LISTED_PAIRS, listedRankingLinksForIndustry } from "@/lib/industryCrossLinks";
 import { DART_RANKING_YEAR, getIndustryRanking } from "@/lib/salary-data/dartRanking";
 import { getDisclosedCompanies } from "@/lib/salary-data/disclosedPay";
+import PayRankLine from "@/components/wage/PayRankLine";
 
 export const dynamic = "force-static";
 
@@ -397,6 +398,11 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
               </p>
             </section>
           )}
+
+          {/* 이 연봉은 상위 몇 % 인지 한 줄 — 마지막 광고(MultiplexAd) 아래 (2026-12-26) */}
+          <div data-msy-module="industry-pay-rank" className="mt-8">
+            <PayRankLine label="연봉" manwon={industry.salary.overall} basis="salary" />
+          </div>
 
           {/* MI-13 (2026-11-18 R5 JOBS 재착지, 운영자 질문 2 예): 공기업 연봉 → 공기업·공공기관 연봉 순위 — 마지막 광고(MultiplexAd) 아래 마지막 자식 */}
           {industry.id === "public-enterprise" && (

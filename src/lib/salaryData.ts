@@ -1,80 +1,31 @@
 // src/lib/salaryData.ts
+//
+// 홈의 연봉 순위·미래 연봉 탭과 종합 리포트가 견주는 연봉 분포 — 국세청 2025년 귀속 근로소득 통계(src/data/officialWageStats.ts).
+// 방문자가 넣는 연봉에는 비과세 식대(월 20만원)가 들어 있다고 보므로 통계의 총급여에 연 240만원을 더해 둔다.
+import { NON_TAXABLE_MEAL_MANWON, OFFICIAL_WAGE_STATS, salaryAtTop, salaryTopPercent } from "@/data/officialWageStats";
 
-// 연봉 참고 분포의 구조
 export interface SalaryStat {
  median: number; // 중위 연봉
  average: number; // 평균 연봉
- percentiles: { [key: number]: number }; // 백분위별 연봉 데이터 (상위 1% ~ 99%)
+ percentiles: { [key: number]: number }; // 상위 1~99% 에 드는 연봉
 }
 
-// 자체 참고 분포입니다. 공식 원자료와 기준 연도를 검증한 통계로 제공하지 않습니다.
-// 키는 직군-경력-연령-지역 형식이지만 근거 자료가 있는 세부 조합이 없어 전체 분포 하나만 둔다.
-// 개인의 전국 등수·시장 가치·역량을 측정하는 자료가 아닙니다.
+const toSalaryWon = (grossManwon: number) => (grossManwon + NON_TAXABLE_MEAL_MANWON) * 10_000;
+
+// 키는 직군-경력-연령-지역 형식이지만 그렇게 나눈 공식 자료가 없어 전체 분포 하나만 둔다.
 export const salaryData: Record<string, SalaryStat> = {
- // --- 전체 데이터 ---
  "all-all-all-all": {
- median: 42000000,
- average: 48500000,
- percentiles: {
- 1: 150000000,
- 5: 110000000,
- 10: 95000000,
- 25: 68000000,
- 50: 42000000,
- 75: 31000000,
- 90: 26000000,
- 99: 22000000,
- },
+ median: toSalaryWon(OFFICIAL_WAGE_STATS.medianManwon),
+ average: toSalaryWon(OFFICIAL_WAGE_STATS.meanManwon),
+ percentiles: Object.fromEntries([1, 5, 10, 25, 50, 75, 90, 99].map((top) => [top, salaryAtTop(top) * 10_000])),
  },
 };
 
-// [수정] 1% 단위의 정밀한 연봉 순위를 계산하는 함수 로직 전체 개선
+/** 연봉(원)이 상위 몇 % 인지(1~99 정수) — 숫자가 아니거나 0 이하면 순위를 만들지 않는다 */
 export const calculateRank = (annualSalary: number, key: string) => {
- const data = salaryData[key] ?? salaryData["all-all-all-all"];
- if (!Number.isFinite(annualSalary) || annualSalary <= 0) {
- return { rank: null, median: data.median, average: data.average };
- }
-
- // 백분위 데이터를 연봉 오름차순으로 정렬
- const percentiles = Object.entries(data.percentiles)
- .map(([p, s]) => ({ percentile: parseInt(p, 10), salary: s }))
- .sort((a, b) => a.salary - b.salary);
-
- // 최고 연봉보다 높은 경우
- if (annualSalary >= percentiles[percentiles.length - 1].salary) {
- return { rank: 1, median: data.median, average: data.average };
- }
-
- // 최저 연봉보다 낮은 경우
- if (annualSalary <= percentiles[0].salary) {
- return { rank: 99, median: data.median, average: data.average };
- }
-
- // 내 연봉이 속하는 두 구간(상/하위) 찾기
- let lowerBound = percentiles[0];
- let upperBound = percentiles[percentiles.length - 1];
-
- for (let i = 0; i < percentiles.length - 1; i++) {
- if (
- annualSalary >= percentiles[i].salary &&
- annualSalary < percentiles[i + 1].salary
- ) {
- lowerBound = percentiles[i];
- upperBound = percentiles[i + 1];
- break;
- }
- }
-
- // 선형 보간법으로 정밀한 순위 추정
- const salaryRange = upperBound.salary - lowerBound.salary;
- const rankRange = upperBound.percentile - lowerBound.percentile;
- const positionInRange = (annualSalary - lowerBound.salary) / salaryRange;
-
- const rank = lowerBound.percentile + positionInRange * rankRange;
-
- return {
- rank: Math.max(1, Math.round(rank)), // 순위는 1% ~ 99% 사이로 표시
- median: data.median,
- average: data.average,
- };
+ const { median, average } = salaryData[key] ?? salaryData["all-all-all-all"];
+ const rank = Number.isFinite(annualSalary) && annualSalary > 0
+ ? Math.min(99, Math.max(1, Math.round(salaryTopPercent(annualSalary / 10_000))))
+ : null;
+ return { rank, median, average };
 };

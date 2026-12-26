@@ -33,11 +33,10 @@ import {
   useCountUp,
   ResultNextLinks,
 } from "./shared";
-import { SALARY_PERCENTILES, AGE_GROUPS } from "@/data/salaryRankData";
-import {
-  netWorthForAgeGroup,
-  NET_WORTH_SURVEY_LABEL,
-} from "@/data/netWorthData";
+import { PEER_AGES } from "@/data/officialWageCurve.generated";
+import { OFFICIAL_WAGE_STATS, grossOfSalary, salaryAtTop, salaryTopPercent, topPercentLabel } from "@/data/officialWageStats";
+import { netWorthForAge, NET_WORTH_SURVEY_LABEL } from "@/data/netWorthData";
+import { peerTopPercent } from "@/lib/salaryRankText";
 import NumberInput from "@/components/NumberInput";
 
 // ────────────────────────────────────────────────────────────
@@ -1480,7 +1479,7 @@ function BonusBarChart({
 }) {
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [view, setView] = useState<"bar" | "pie" | "compare">("bar");
-  const [ageGroup, setAgeGroup] = useState<string>("30s_late");
+  const [ageGroup, setAgeGroup] = useState<string>("30대 후반");
 
   const n = enriched.length;
   if (n === 0) return null;
@@ -1984,8 +1983,10 @@ function PieLegendRow({
   );
 }
 
-// ── 나이대 비교 뷰 — 연봉+평균성과급 vs 연령대 연봉 백분위 ───────
-// 데이터: src/data/salaryRankData.ts (자체 참고표 — 공식 원자료·기준연도 미검증)·src/data/netWorthData.ts (통계청 순자산).
+// ── 나이대 비교 뷰 — 연봉+평균성과급을 전체 근로자·또래와 견준다 ───────
+// 데이터: 국세청 2025년 귀속(src/data/officialWageStats.ts)·국가데이터처 2024년 12월 나이대별 월 보수(PEER_AGES)·
+// 가계금융복지조사 순자산(src/data/netWorthData.ts). 2026-12-26 출처 없는 자체 참고표를 없앴다.
+const COMPARE_TOPS = [1, 5, 10, 25, 50, 75];
 function AgeCompareView({
   ageGroup,
   setAgeGroup,
@@ -2001,29 +2002,13 @@ function AgeCompareView({
   avgGrossManwon: number;
   color: string;
 }) {
-  // [상위 1%, 5%, 10%, 25%, 50%(중위), 75%] — 만원
-  const pct = SALARY_PERCENTILES[ageGroup] ?? SALARY_PERCENTILES["30s_late"];
-  const labels = ["상위 1%", "상위 5%", "상위 10%", "상위 25%", "중위(50%)", "상위 75%"];
-  // 내 위치(상위 %) 계산 — 임계값 사이를 선형 보간
-  const tiers = [1, 5, 10, 25, 50, 75];
-  // 참고표 맨 아래 기준값(상위 75%)보다 낮으면 '하위 25%' 로 표시한다. 종전에는 기준값과 같거나 낮으면 근거 없는
-  // '상위 90%' 를 고정 표시했다(2026-10-05 감사 code5-04 — 같은 값이면 75, 그 아래는 표가 말해 주는 것이 하위 25% 뿐).
-  let myTopPct = 99;
-  const belowTable = myComp < pct[pct.length - 1];
-  if (myComp >= pct[0]) myTopPct = 1;
-  else if (belowTable) myTopPct = 75;
-  else {
-    for (let i = 0; i < pct.length - 1; i++) {
-      if (myComp <= pct[i] && myComp >= pct[i + 1]) {
-        const ratio = (myComp - pct[i + 1]) / (pct[i] - pct[i + 1] || 1);
-        myTopPct = Math.round(tiers[i + 1] + ratio * (tiers[i] - tiers[i + 1]));
-        break;
-      }
-    }
-  }
+  // 상위 1%, 5%, 10%, 25%, 50%(중위), 75% 에 드는 연봉 — 만원
+  const pct = COMPARE_TOPS.map(salaryAtTop);
+  const labels = COMPARE_TOPS.map((top) => (top === 50 ? "중위(50%)" : `상위 ${top}%`));
+  const peer = PEER_AGES.find(([label]) => label === ageGroup) ?? PEER_AGES[3];
   const axisMax = Math.max(pct[0], myComp) * 1.05;
   // 순자산은 '소득'과 단위가 다른 '자산(스톡)'이라 별도 카드로 분리 표시.
-  const netWorth = netWorthForAgeGroup(ageGroup);
+  const netWorth = netWorthForAge(ageGroup);
   return (
     <div className="py-1">
       {/* 연령대 선택 */}
@@ -2035,9 +2020,9 @@ function AgeCompareView({
           onChange={(e) => setAgeGroup(e.target.value)}
           className="text-xs font-bold rounded-lg border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-900 px-2 py-1 text-navy dark:text-canvas-50"
         >
-          {AGE_GROUPS.map((g) => (
-            <option key={g.key} value={g.key}>
-              {g.label}
+          {PEER_AGES.map(([label]) => (
+            <option key={label} value={label}>
+              {label}
             </option>
           ))}
         </select>
@@ -2056,16 +2041,15 @@ function AgeCompareView({
             {fmtManwon(myComp)}
           </p>
           <p className="text-[10px] text-faint-blue tabular-nums mt-0.5">
-            연봉 {fmtManwonInt(salaryManwon)}만 + 평균 성과급{" "}
-            {fmtManwonInt(avgGrossManwon)}만
+            연봉 {fmtManwonInt(salaryManwon)}만 + 성과급 {fmtManwonInt(avgGrossManwon)}만
           </p>
         </div>
         <div className="text-right">
           <p className="text-[10px] font-bold uppercase tracking-widest text-faint-blue">
-            추정 위치
+            또래 위치
           </p>
           <p className="text-xl font-black" style={{ color: "hsl(var(--link))" }}>
-            {belowTable ? "하위 25%" : `상위 ${myTopPct}%`}
+            {`상위 ${peerTopPercent(peer[6], grossOfSalary(myComp) / 12)}%`}
           </p>
         </div>
       </div>
@@ -2118,9 +2102,7 @@ function AgeCompareView({
       </div>
 
       <p className="text-[10px] text-faint-blue leading-relaxed mt-3">
-        ※ 비교 기준은 연봉 + 평균 연성과급(세전) 합산입니다. 연령대 백분위는
-        자체 <strong>참고표</strong>를 사용하며, 공식 원자료와 기준연도는
-        확인되지 않아 실제 분포와 차이가 있을 수 있습니다.
+        {`※ 전체 근로자 가운데서는 `}<strong>{`상위 ${topPercentLabel(salaryTopPercent(myComp))}`}</strong>{`이고, 막대도 전체 기준입니다(국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속). 또래 위치는 2024년 12월 ${peer[1]} 월 보수(국가데이터처)로 셈했습니다.`}
       </p>
 
       {/* 순자산 카드 — 소득(흐름)과 단위가 다른 자산(스톡)이라 별도 분리 */}
@@ -2151,17 +2133,17 @@ function AgeCompareView({
         </div>
       )}
 
-      {/* 연봉 참고표·회사별 비교로 연결 */}
+      {/* 연봉 순위·회사별 비교로 연결 */}
       <ResultNextLinks
         className="mt-4"
         links={[
           {
             href: "/fun/salary-rank",
-            label: "연봉 참고표에서 상위 비율 비교",
+            label: "내 연봉은 상위 몇 %인지 보기",
           },
           {
             href: "/salary-db/ranking",
-            label: "대기업 연봉 순위 TOP 30",
+            label: "대기업 연봉 순위 TOP 100",
           },
         ]}
       />

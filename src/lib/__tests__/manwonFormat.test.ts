@@ -237,12 +237,12 @@ describe("/salary·/monthly FAQ (FAQPage JSON-LD 원천)", () => {
     expect(repayment).toContain("가정하면 연 1억원입니다");
   });
 
-  // 2026-12-25: 출처를 확인한 국세청 숫자(src/data/officialWageStats.ts)로 답한다. 확인하지 못했던 옛 숫자는 돌아오면 안 된다.
-  it("G9: 연봉 위치는 출처가 확인된 국세청 통계로만 답한다(연봉 카드도 같은 통계를 쓴다)", async () => {
+  // 출처를 확인한 국세청 숫자(src/data/officialWageStats.ts)로 답한다. 확인하지 못했던 옛 숫자는 돌아오면 안 된다.
+  it("G9: 연봉 위치는 국세청 2025년 귀속 통계로만 답한다(연봉 카드도 같은 통계를 쓴다)", async () => {
     const text = JSON.stringify(await renderSalary(50_000_000));
     expect(text).not.toMatch(/4,200만원|3,200만원/);
-    expect(text).toContain("국세청 2024년 귀속 통계와 견주면 상위 30~40% 사이입니다(비과세 연 240만원을 뺀 총급여 4,760만원 기준)");
-    expect(text).toContain("1인당 평균 총급여는 4,475만원, 한가운데인 중위는 3,417만원");
+    expect(text).toContain("국세청 2025년 귀속 통계로 셈하면 상위 33.5%입니다(비과세 연 240만원을 뺀 총급여 4,760만원 기준)");
+    expect(text).toContain("1인당 평균 총급여는 4,634만원, 한가운데인 중위는 약 3,480만원(셈한 값)이고, 1억원을 넘은 사람은 174만 명(8.2%)입니다.");
     expect(text).not.toContain("자체 참고표");
     expect(text).toContain("나이·직업을 나누지 않은 전체 근로자 통계입니다.");
   });

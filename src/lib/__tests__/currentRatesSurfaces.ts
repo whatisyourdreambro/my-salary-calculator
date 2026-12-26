@@ -145,6 +145,11 @@ export const RATE_YEAR_SURFACES: RateYearSurface[] = [
     expected: (y) => [`<span class="text-electric">${y}</span></h1>`, `${y} 세법 기준 5초 계산`, `열두 달로 나눠 ${y}년 요율로 셈했습니다.`],
   },
   {
+    id: "/career-stages-2026 세후 월급 조건(표 아래·질문답변)",
+    load: async () => render((await import("@/app/career-stages-2026/page")).default),
+    expected: (y) => [`세후 월급은 연봉이 그 금액일 때의 실수령액입니다(비과세 식대 월 20만원 포함, 부양가족 본인 1명, ${y}년 요율).`],
+  },
+  {
     id: "/tools/finance/bonus 배지",
     load: async () => render((await import("@/app/tools/finance/bonus/page")).default),
     expected: (y) => [` ${y} 기준 · 성과급 연간 간이 추정`],

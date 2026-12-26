@@ -97,9 +97,9 @@ describe("실제 리포트의 저장 데이터 로딩과 안내", () => {
     const { html } = renderSaved(null);
     expect(html).toContain("저장된 리포트가 없습니다"); expect(html).not.toContain('role="alert"');
   });
-  it("자체 참고표·상환액 비율·선형 시나리오 범위를 표시한다", () => {
+  it("국세청 통계 순위·상환액 비율·선형 시나리오 범위를 표시한다", () => {
     const { html } = renderSaved(JSON.stringify({ ...valid, homeLoan: { monthlyPayment: 1000000 }, futureSalary: { years: 3, finalSalary: 75000000 } }));
-    expect(html).toContain("참고표 상위"); expect(html).toContain("연간 상환액 / 세전 연봉");
+    expect(html).toContain("국세청 통계"); expect(html).toMatch(/연봉 상위 \d+%/); expect(html).not.toContain("참고표"); expect(html).toContain("연간 상환액 / 세전 연봉");
     expect(html).toContain("목표 연봉 선형 시나리오"); expect(html).not.toContain("상위 NaN");
   });
 });

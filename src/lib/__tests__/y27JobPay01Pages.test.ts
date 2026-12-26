@@ -26,6 +26,7 @@ import NewEmployeeSalaryPage from "@/app/new-employee-salary-2026/page";
 import SalaryRaisePage from "@/app/salary-raise-2026/page";
 import { guideCards } from "@/lib/guidesMeta.generated";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import { getMonthlyNetEstimateManwon } from "@/lib/salaryMetadataEstimate";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 
 const read = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8");
@@ -55,15 +56,27 @@ describe("/job/[slug]", () => {
 });
 
 describe("/career-stages-2026", () => {
-  it("연령대별 평균 연봉은 2024년 임금근로일자리 소득 월평균 × 12 다", () => {
-    const src = read("src/app/career-stages-2026/page.tsx");
-    const shown = [...src.matchAll(/avgSalary: "([\d,]+)만"/g)].map((m) => Number(m[1].replace(",", "")));
-    expect(shown).toEqual([271, 397, 397, 469, 445].map((monthly) => monthly * 12));
-    // 30대 초·중후반 카드가 같은 값이라, 10년 단위 연령대 값임을 카드에 적는다
-    const text = renderToStaticMarkup(createElement(CareerStagesPage)).replace(/<[^>]+>/g, "");
-    expect(text.match(/\d0대 연봉: [\d,]+만/g)).toEqual([
-      "20대 연봉: 3,252만", "30대 연봉: 4,764만", "30대 연봉: 4,764만", "40대 연봉: 5,628만", "50대 연봉: 5,340만",
-    ]);
+  const html = renderToStaticMarkup(createElement(CareerStagesPage));
+  const ads = [...html.matchAll(/data-test-ad="([^"]+)"/g)].map((m) => m[1]);
+
+  it("첫 광고 위에서 나이별 평균과 세후 월급을 먼저 답하고, 광고 순서는 종전과 같다", () => {
+    const first = html.slice(0, html.indexOf("data-test-ad=")).replace(/<[^>]+>/g, " ");
+    for (const { label, mean } of [{ label: "30대", mean: 4617 }, { label: "40대", mean: 5877 }, { label: "50대", mean: 5804 }, { label: "60대", mean: 3615 }]) {
+      expect(first).toContain(label);
+      expect(first).toContain(`${mean.toLocaleString("ko-KR")}만원`);
+      expect(first).toContain(`약 ${getMonthlyNetEstimateManwon(mean)}만원`);
+    }
+    expect(ads).toEqual(["guide-mid", "calc-result", "home-top", "in-article", "coupang"]);
+  });
+
+  it("출처 없는 단계별 목표 금액과 옛 평균이 없다", () => {
+    expect(html).not.toMatch(/마일스톤|자산 12~15억|종잣돈 1억|4,764만|신용점수 850/);
+  });
+
+  it("회사 크기·근속·순자산 표는 마지막 광고 아래에 있다", () => {
+    const tail = afterLastAd(html);
+    expect(tail).toContain('data-msy-module="age-pay-details"');
+    for (const text of ["대기업·중소기업 나이별 월급", "근속 연차별 평균 월급", "나이별 가구 평균 순자산"]) expect(tail).toContain(text);
   });
 });
 

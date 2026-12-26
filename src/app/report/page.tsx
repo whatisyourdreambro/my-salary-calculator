@@ -168,9 +168,9 @@ const Report = () => {
  {rank !== null && (
  <div className="p-3 bg-canvas/50 rounded-xl">
  <p className="text-sm font-semibold text-muted-blue ">
- 연봉 참고표
+ 국세청 통계
  </p>
- <p className="text-2xl font-bold">참고표 상위 {rank}%</p>
+ <p className="text-2xl font-bold">연봉 상위 {rank}%</p>
  </div>
  )}
  {severance && (

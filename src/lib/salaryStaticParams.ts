@@ -114,8 +114,9 @@ const COMPANY_LEGACY_OFF_GRID_AMOUNTS: readonly number[] = [42_800_000, 48_800_0
 function jobRegionIndustryAmounts(): number[] {
   const out: number[] = [...JOB_LEGACY_OFF_GRID_AMOUNTS];
   for (const r of regionsData) {
+    // 시도 17곳의 평균은 국세청 통계이고 링크는 격자(nearestSitemapGridAmount)로 간다 — 추정 평균은 판교·여의도에만 있다
+    if (r.salary.overall) out.push(r.salary.overall * 10000);
     out.push(
-      r.salary.overall * 10000,
       r.salary.entry.avg * 10000,
       r.salary.junior.avg * 10000,
       r.salary.senior.avg * 10000
@@ -134,7 +135,7 @@ function jobRegionIndustryAmounts(): number[] {
 
 /**
  * 그 외 하드코딩 내부 링크:
- * - /region 하단 서울(4,800만)·판교(6,200만)
+ * - /region 하단 서울·판교(2026-12-25 까지의 추정 4,800만·6,200만원 — 주소를 남긴다)
  * - glossary/qna 상세·가이드 본문의 연봉 5천만원 링크
  * - SalaryNudge 인기 구간(3,000만~1억 — 전부 격자 안이지만 방어적으로 명시)
  */

@@ -1,13 +1,21 @@
-// 연봉 순위 두 쪽의 국세청 통계, 광고를 감싼 움직임, 플렉스 예산 막대, 로또 배경 가드 (2026-12-25 전수 읽기, fun-02)
+// 연봉 순위 두 쪽의 광고 아래 통계 표, 광고를 감싼 움직임, 플렉스 예산 막대, 로또 배경 가드 (2026-12-25 전수 읽기, fun-02)
 import { readFileSync } from "node:fs";
 import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 
 const location = vi.hoisted(() => ({ pathname: "/fun/rank" }));
 const stub = vi.hoisted(() => () => null);
 vi.mock("next/navigation", () => ({ usePathname: () => location.pathname }));
+// 쪽마다 따로 불러오는 표도 그린다 — 불러오기가 끝난 뒤(beforeAll)에 렌더한다
+vi.mock("next/dynamic", () => ({
+  default: (load: () => Promise<{ default: (props: object) => ReactNode }>) => {
+    let Loaded: ((props: object) => ReactNode) | null = null;
+    void load().then((module) => { Loaded = module.default; });
+    return function Dynamic(props: object) { return Loaded ? createElement(Loaded, props) : null; };
+  },
+}));
 vi.mock("@/components/AppLink", () => ({ default: ({ children }: { children: ReactNode }) => createElement("a", null, children) }));
 vi.mock("@/components/AdPlacement", () => {
   const ad = (name: string) => function InertAd() { return createElement("div", { "data-ad": name }); };
@@ -33,53 +41,41 @@ const layoutHtml = (pathname: string) => {
   return renderToStaticMarkup(createElement(FunLayout, null, createElement("h1", null, "본문")));
 };
 
-describe("국세청 통계로 본 연봉 위치", () => {
-  it.each(["/fun/rank", "/fun/salary-rank"])("%s 의 마지막 광고 아래에 한 번 나온다", (pathname) => {
+describe("연봉 순위·백분위 쪽의 광고 아래 통계", () => {
+  beforeAll(async () => { await vi.dynamicImportSettled(); });
+
+  it.each([
+    ["/fun/rank", ["연봉 백분위표: 상위 0.1%~100% (2024년 귀속)", "상위 10%씩 나눈 평균 연봉 (2025년 귀속)"]],
+    ["/fun/salary-rank", ["연봉 5,000만원, 1억원은 상위 몇 %?", "월급 300만원, 400만원, 500만원은 상위 몇 %?", "20대·30대·40대 상위 10%는 월 얼마?"]],
+  ])("%s 의 표는 마지막 광고 아래에 한 번 나온다", (pathname, headings) => {
     const html = layoutHtml(pathname);
-    const section = html.indexOf('data-msy-module="official-wage-stats"');
-    expect(section).toBeGreaterThan(html.lastIndexOf("data-ad="));
     expect(html.lastIndexOf("data-ad=")).toBeGreaterThan(-1);
     expect(html.split('data-msy-module="official-wage-stats"')).toHaveLength(2);
+    for (const heading of headings) expect(html.indexOf(heading), heading).toBeGreaterThan(html.lastIndexOf("data-ad="));
+    expect(html).toContain("2026-12-23 공개");
+    expect(html).not.toMatch(/NaN|undefined|Infinity/);
+  });
+
+  it("두 쪽은 서로 다른 질문에 답한다 — 같은 제목이 없다", () => {
+    const headings = (pathname: string) => [...layoutHtml(pathname).matchAll(/<h[23][^>]*>([^<]+)</g)].map((m) => m[1]).filter((t) => t !== "자주 묻는 질문" && !t.includes("해볼 만한"));
+    const both = headings("/fun/rank").filter((t) => headings("/fun/salary-rank").includes(t));
+    expect(both).toEqual([]);
   });
 
   it("다른 재미 쪽에는 나오지 않는다", () => {
     for (const pathname of ["/fun", "/fun/tetris", "/fun/salary-slip"]) expect(layoutHtml(pathname)).not.toContain("국세청");
   });
 
-  it("표의 금액은 자료 파일과 같고, 상위 50% 대신 중위로 한 번만 적는다", () => {
-    const rows = [...layoutHtml("/fun/rank").matchAll(/<th scope="row"[^>]*>([^<]+)<\/th><td[^>]*>([^<]+)<\/td>/g)].map((m) => [m[1], m[2]]);
-    const { points, medianManwon, meanManwon, over100m, year, filersManPeople } = OFFICIAL_WAGE_STATS;
-    const won = (n: number) => `${n.toLocaleString("ko-KR")}만원`;
-    expect(rows).toEqual([
-      ...points.filter(([top]) => top !== 50).map(([top, value]) => [`상위 ${top}%`, won(value)]),
-      ["중위(한가운데)", won(medianManwon)],
-      ["평균", won(meanManwon)],
-      ["1억원 넘는 사람", `${over100m.manPeople}만 명(${over100m.sharePercent}%)`],
-    ]);
-    expect(rows).toHaveLength(7);
-    const text = layoutHtml("/fun/rank").replace(/<[^>]+>/g, "");
-    expect(text).toContain(`${year}년에 번 근로소득을 신고한 ${filersManPeople.toLocaleString("ko-KR")}만 명`);
-    expect(text).toContain("공식 순위가 아니라 머니샐러리의 자체 참고표");
-  });
-
-  it("보도에 정의가 없는 백분위 금액을 '1% 묶음의 평균'이라고 단정하지 않는다", () => {
-    const text = layoutHtml("/fun/rank").replace(/<[^>]+>/g, "");
-    expect(text).not.toContain("1% 묶음");
-    expect(text).toContain(`1억원 넘는 사람만 ${OFFICIAL_WAGE_STATS.over100m.sharePercent}%`);
-  });
-
-  it("자료 파일의 출처를 바꾸면 화면의 출처 링크도 같이 바꾼다", () => {
-    const data = read("src/data/officialWageStats.ts");
-    for (const url of ["https://www.sedaily.com/article/20009950", "https://news.nate.com/view/20251223n01601", "https://v.daum.net/v/20260219162104854"]) {
-      expect(data).toContain(url);
-      expect(layoutHtml("/fun/rank")).toContain(`href="${url}"`);
+  it("마지막 광고까지의 순서는 종전과 같다", () => {
+    for (const pathname of ["/fun/rank", "/fun/salary-rank"]) {
+      expect([...layoutHtml(pathname).matchAll(/data-ad="([^"]+)"/g)].map((m) => m[1])).toEqual(["result", "coupang", "home"]);
     }
   });
 
-  it("검색 설명은 비교용 공식 통계가 있다고만 말하고 계산기 결과를 공식 순위라고 하지 않는다", () => {
+  it("검색 설명은 국세청 통계임을 밝히고, 옛 자체 참고표를 말하지 않는다", () => {
     for (const metadata of [rankMetadata, salaryRankMetadata]) {
-      expect(metadata.description).toContain(`국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속 통계`);
-      expect(metadata.description).toMatch(/공식 전국 (?:순위|백분위)가 아니며/);
+      expect(metadata.description).toContain(`국세청 ${OFFICIAL_WAGE_STATS.year}년 귀속`);
+      expect(JSON.stringify(metadata)).not.toMatch(/자체 참고|시뮬레이터|공식 전국/);
     }
   });
 });
@@ -105,7 +101,6 @@ function motionAroundAds(file: string) {
 describe("결과 광고를 감싼 상자는 투명·축소로 시작하지 않는다 (BRAND-15)", () => {
   it.each([
     "src/app/fun/meme-coin/page.tsx",
-    "src/app/fun/rank/RankClient.tsx",
     "src/app/fun/reincarnation/page.tsx",
     "src/app/fun/rich-dna-test/RichDNAClient.tsx",
     "src/app/fun/salary-slip/page.tsx",

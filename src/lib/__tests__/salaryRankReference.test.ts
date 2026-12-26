@@ -1,6 +1,8 @@
+// 홈의 '연봉 순위' 탭과 리포트가 쓰는 분포 — 국세청 2025년 귀속 통계와 같은 값인지, 표와 계산이 어긋나지 않는지.
 import { createElement, cloneElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { OFFICIAL_WAGE_STATS, salaryTopPercent } from "@/data/officialWageStats";
 import { calculateRank, salaryData } from "@/lib/salaryData";
 
 type ChartRow = { salaryRange: number; percentage: number };
@@ -8,7 +10,6 @@ const observed = vi.hoisted(() => ({ rows: [] as ChartRow[], salaryAxis: (value:
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("react-countup", () => ({ default: ({ end }: { end: number }) => String(end) }));
-vi.mock("@/components/calculators/SalaryRankCalculator", () => ({ default: () => null }));
 vi.mock("recharts", () => {
   const childrenOnly = ({ children }: { children?: ReactNode }) => createElement("div", null, children);
   return {
@@ -36,33 +37,30 @@ vi.mock("recharts", () => {
 });
 
 import SalaryRank from "@/components/SalaryRank";
-import { metadata } from "@/app/fun/salary-rank/page";
 
-describe("연봉 참고표의 결과와 차트", () => {
-  it("모든 참고표 기준점에서 차트 상위 비율이 계산 결과와 일치한다", () => {
+const { median, average, percentiles } = salaryData["all-all-all-all"];
+
+describe("연봉 순위 탭의 결과와 차트", () => {
+  it("모든 기준점에서 차트 상위 비율이 계산 결과와 일치한다", () => {
     renderToStaticMarkup(createElement(SalaryRank));
-    expect(observed.rows).toHaveLength(Object.keys(salaryData["all-all-all-all"].percentiles).length);
+    expect(observed.rows).toHaveLength(Object.keys(percentiles).length);
     for (const row of observed.rows) {
-      const result = calculateRank(row.salaryRange * 10_000, "all-all-all-all");
-      expect(row.percentage, `${row.salaryRange}만원`).toBe(result.rank);
+      expect(row.percentage, `${row.salaryRange}만원`).toBe(calculateRank(row.salaryRange * 10_000, "all-all-all-all").rank);
     }
-    expect(observed.rows[observed.rows.length - 1]).toEqual({ salaryRange: 15_000, percentage: 1 });
+    expect(observed.rows.at(-1)).toEqual({ salaryRange: 21_200, percentage: 1 });
     expect(observed.salaryAxis(15_000)).toBe("1.5억");
-    expect(observed.salaryAxis(2_200)).toBe("0.22억");
   });
 
-  it("상위 1% 기준점의 툴팁은 참고표 비율을 표시하고 전국 등수를 만들지 않는다", () => {
+  it("평균·중위는 국세청 총급여에 비과세 식대 연 240만원을 더한 연봉이다", () => {
+    expect(average).toBe((OFFICIAL_WAGE_STATS.meanManwon + 240) * 10_000);
+    expect(median).toBe((OFFICIAL_WAGE_STATS.medianManwon + 240) * 10_000);
+    expect(calculateRank(50_000_000, "all-all-all-all").rank).toBe(Math.round(salaryTopPercent(5_000)));
+  });
+
+  it("어느 해 어느 통계인지 밝히고 자체 참고표라는 말을 쓰지 않는다", () => {
     const html = renderToStaticMarkup(createElement(SalaryRank));
-    expect(html).toContain("참고표 상위 1%");
-    expect(html).toContain("자체 참고표 기준");
-    expect(html).toContain("공식 통계의 기준연도·원자료는 미확인");
-    expect(html).not.toContain("등 이내");
-    expect(html).not.toContain("전체 근로자");
-  });
-
-  it("검색 설명도 화면과 같은 자체 참고표의 범위를 밝힌다", () => {
-    expect(metadata.description).toContain("자체 참고표 기준");
-    expect(metadata.description).toContain("공식 전국 순위가 아니며");
-    expect(metadata.description).not.toContain("통계청·고용노동부 자료 기반");
+    expect(html).toContain("국세청 2025년 귀속");
+    expect(html).toContain("상위 1%");
+    expect(html).not.toMatch(/참고표|미확인|등 이내/);
   });
 });
