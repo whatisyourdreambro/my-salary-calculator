@@ -6,6 +6,7 @@ import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok, fmtManwon } from "@/li
 
 import { SCENARIOS, DEFAULT_BASIC_MANWON } from "./data";
 import NumberInput from "@/components/NumberInput";
+import { fill } from "@/components/motion/Meter";
 
 export default function LgEnergyBonusClient() {
   const [scenarioId, setScenarioId] = useState<(typeof SCENARIOS)[number]["id"]>("current");
@@ -213,8 +214,9 @@ export default function LgEnergyBonusClient() {
                   <span className="w-24 font-bold text-xs">{s.label}</span>
                   <div className="flex-1 h-2 bg-canvas/60 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-primary rounded-full transition-all"
-                      style={{ width: `${ratio}%` }}
+                      className="ms-fill h-full bg-primary rounded-full"
+                      data-ms-bar=""
+                      style={fill(ratio / 100)}
                     />
                   </div>
                   <span className="w-24 text-right tabular-nums font-bold">

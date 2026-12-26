@@ -30,13 +30,14 @@ import {
   fmtManwonKo,
   parseNumberInput,
   sanitizeDecimalInput,
-  useCountUp,
   ResultNextLinks,
 } from "./shared";
 import { PEER_AGES } from "@/data/officialWageCurve.generated";
 import { OFFICIAL_WAGE_STATS, grossOfSalary, salaryAtTop, salaryTopPercent, topPercentLabel } from "@/data/officialWageStats";
 import { netWorthForAge, NET_WORTH_SURVEY_LABEL } from "@/data/netWorthData";
 import { TOP_BRACKET_FROM, peerTopPercent } from "@/lib/salaryRankText";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import { fill } from "@/components/motion/Meter";
 import NumberInput from "@/components/NumberInput";
 
 // ────────────────────────────────────────────────────────────
@@ -420,10 +421,6 @@ export default function MultiYearBonusSimulator({
     };
   }, [rows, counts, ratios, targetDivId, salary, creditRate, applyInsurance, salaryMode, growthRate, evalEnabled, divEvalCounts, myCl, perYearClEnabled, opi1Rate]);
 
-  const animCumOpi1 = useCountUp(computed.cumOpi1);
-  const animCumOpi2 = useCountUp(computed.cumOpi2);
-  const animCumGross = useCountUp(computed.cumGross);
-  const animCumNet = useCountUp(computed.cumNet);
 
   return (
     <section className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6">
@@ -970,7 +967,7 @@ export default function MultiYearBonusSimulator({
               누적 세전 (합산)
             </p>
             <p className="whitespace-nowrap text-2xl sm:text-3xl font-black tabular-nums text-navy dark:text-canvas-50">
-              {fmtManwonKo(animCumGross)}
+              <AnimatedNumber value={computed.cumGross} format={fmtManwonKo} />
             </p>
           </div>
           <div
@@ -987,7 +984,7 @@ export default function MultiYearBonusSimulator({
               className={`whitespace-nowrap text-3xl ${computed.cumNet >= 100000 ? "sm:text-3xl" : "sm:text-4xl"} font-black tabular-nums`}
               style={{ color: "hsl(var(--link))" }}
             >
-              {fmtManwonKo(animCumNet)}
+              <AnimatedNumber value={computed.cumNet} format={fmtManwonKo} />
             </p>
             <p className="text-[11px] text-faint-blue mt-1 tabular-nums">
               공제 -{fmtManwonKo(computed.cumDeduct)}
@@ -1010,7 +1007,7 @@ export default function MultiYearBonusSimulator({
               </div>
             </div>
             <p className="text-base font-black tabular-nums text-navy dark:text-canvas-50">
-              {fmtManwon(animCumOpi1)}
+              <AnimatedNumber value={computed.cumOpi1} format={fmtManwon} />
             </p>
           </div>
 
@@ -1030,7 +1027,7 @@ export default function MultiYearBonusSimulator({
                 </p>
               </div>
               <p className="text-base font-black tabular-nums text-navy dark:text-canvas-50">
-                {fmtManwon(animCumOpi2)}
+                <AnimatedNumber value={computed.cumOpi2} format={fmtManwon} />
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -2058,7 +2055,6 @@ function AgeCompareView({
       {/* 백분위 가로 막대 */}
       <div className="space-y-1.5">
         {pct.map((v, i) => {
-          const w = Math.min(100, (v / axisMax) * 100);
           return (
             <div key={i} className="flex items-center gap-2">
               <span className="text-[10px] text-faint-blue w-16 flex-shrink-0 text-right">
@@ -2066,8 +2062,9 @@ function AgeCompareView({
               </span>
               <div className="flex-1 h-4 rounded bg-canvas-100 dark:bg-canvas-800 relative overflow-hidden">
                 <div
-                  className="h-full rounded"
-                  style={{ width: `${w}%`, backgroundColor: color, opacity: 0.3 }}
+                  className="ms-fill h-full rounded"
+                  data-ms-bar=""
+                  style={fill(v / axisMax, { backgroundColor: color, opacity: 0.3 })}
                 />
               </div>
               <span className="text-[10px] tabular-nums text-muted-blue w-14 flex-shrink-0">
@@ -2086,11 +2083,9 @@ function AgeCompareView({
           </span>
           <div className="flex-1 h-4 rounded bg-canvas-100 dark:bg-canvas-800 relative overflow-hidden">
             <div
-              className="h-full rounded"
-              style={{
-                width: `${Math.min(100, (myComp / axisMax) * 100)}%`,
-                backgroundColor: color,
-              }}
+              className="ms-fill h-full rounded"
+              data-ms-bar=""
+              style={fill(myComp / axisMax, { backgroundColor: color })}
             />
           </div>
           <span

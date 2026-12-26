@@ -10,7 +10,7 @@ import {
  calculateHealthScore,
  getFinancialAdvice,
 } from "@/lib/dashboardAnalysis";
-import CountUp from "react-countup";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import Link from "@/components/AppLink";
 import { Sparkles, RefreshCw } from "lucide-react";
 import {
@@ -126,7 +126,7 @@ export default function MyDashboard({ data, onReset, onRecalculateSalary }: MyDa
  {salary && (
  <div className="flex justify-between items-baseline p-3 bg-secondary rounded-lg">
  <span className="text-sm font-semibold text-muted-foreground">월 실수령액</span>
- <p className="text-2xl font-bold text-primary"><CountUp end={salary.monthlyNet} separator="," />원</p>
+ <p className="text-2xl font-bold text-primary"><AnimatedNumber value={salary.monthlyNet} />원</p>
  </div>
  )}
  {rank && (
@@ -138,13 +138,13 @@ export default function MyDashboard({ data, onReset, onRecalculateSalary }: MyDa
  {futureSalary && (
  <div className="flex justify-between items-baseline p-3 bg-secondary rounded-lg">
  <span className="text-sm font-semibold text-muted-foreground">{futureSalary.years}년 후 연봉</span>
- <p className="text-2xl font-bold text-foreground"><CountUp end={futureSalary.finalSalary} separator="," />원</p>
+ <p className="text-2xl font-bold text-foreground"><AnimatedNumber value={futureSalary.finalSalary} />원</p>
  </div>
  )}
  {severance && (
  <div className="flex justify-between items-baseline p-3 bg-secondary rounded-lg">
  <span className="text-sm font-semibold text-muted-foreground">예상 퇴직금</span>
- <p className="text-2xl font-bold text-foreground"><CountUp end={severance.estimatedSeverancePay} separator="," />원</p>
+ <p className="text-2xl font-bold text-foreground"><AnimatedNumber value={severance.estimatedSeverancePay} />원</p>
  </div>
  )}
  </div>

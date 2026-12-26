@@ -5,6 +5,7 @@ import { TrendingUp } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { compoundDisplayRatios } from "@/lib/compoundDisplay";
 import NumberInput from "@/components/NumberInput";
+import { fill } from "@/components/motion/Meter";
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
 export default function CompoundCalculatorPage() {
@@ -83,7 +84,7 @@ export default function CompoundCalculatorPage() {
  </div>
  <div className="bg-white p-6">
  <div className="h-2 bg-canvas-dark rounded-full overflow-hidden mb-2">
- <div className="h-full bg-primary rounded-full" style={{ width: `${ratios.principalPercent.toFixed(1)}%` }} />
+ <div className="ms-fill h-full bg-primary rounded-full" data-ms-bar="" style={fill(ratios.principalPercent / 100)} />
  </div>
  <div className="flex justify-between text-xs text-faint-blue">
  <span>원금 비율: {ratios.principalPercent.toFixed(1)}%</span>
@@ -107,7 +108,7 @@ export default function CompoundCalculatorPage() {
  <span className="text-xs font-bold text-faint-blue w-12">{d.year}년</span>
  <div className="flex-1">
  <div className="h-2 bg-canvas-dark rounded-full overflow-hidden">
- <div className="h-full bg-primary rounded-full transition-all" style={{ width: `${Math.min(100, d.balance / barMax * 100).toFixed(1)}%` }} />
+ <div className="ms-fill h-full bg-primary rounded-full" data-ms-bar="" style={fill(d.balance / barMax)} />
  </div>
  </div>
  <span className="text-xs font-black text-navy w-28 text-right">{fmt(d.balance)}원</span>

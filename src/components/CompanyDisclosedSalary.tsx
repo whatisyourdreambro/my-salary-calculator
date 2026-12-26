@@ -165,7 +165,7 @@ export default function CompanyDisclosedSalary({
         </h2>
 
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-3">
-          <p className="text-2xl sm:text-3xl font-black text-navy dark:text-canvas-50">
+          <p data-ms-count="" className="text-2xl sm:text-3xl font-black text-navy dark:text-canvas-50">
             {formatManwonKorean(d.avgSalaryManwon)}
           </p>
           <p className="text-sm font-bold text-electric">

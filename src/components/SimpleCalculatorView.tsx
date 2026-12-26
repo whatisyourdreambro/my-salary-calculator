@@ -28,6 +28,7 @@ import { SITE_CONFIG } from "@/lib/seo";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 import { isValidCalculationNumber } from "@/lib/calculationMeasurement";
 import { decodeSimpleCalculatorInputs, validateSimpleCalculatorInputs } from "@/lib/simpleCalculatorShare";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import NumberInput from "@/components/NumberInput";
 import TextWithPaths, { withoutPaths } from "@/components/TextWithPaths";
 
@@ -335,7 +336,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, shareToken
  <p role="status" aria-live="polite" aria-atomic="true" className="sr-only" data-calculation-announcement="simple">{resultValid ? `${primary.label}: ${formatNumber(primary.value, primary.suffix)}` : ""}</p>
  <p className="mb-2 text-sm font-medium text-primary-foreground">{primary.label}</p>
  <p className="break-words text-[clamp(1.75rem,6vw,2.75rem)] font-bold leading-tight tracking-tight text-primary-foreground tabular-nums">
- {resultValid ? formatNumber(primary.value, primary.suffix) : result ? "입력값 확인" : computeFailed ? "계산을 불러오지 못했습니다" : "계산 준비 중…"}
+ {resultValid ? <AnimatedNumber value={primary.value} format={(v) => formatNumber(v, primary.suffix)} /> : result ? "입력값 확인" : computeFailed ? "계산을 불러오지 못했습니다" : "계산 준비 중…"}
  </p>
  {/* 정확값 아래에 억/만 감각 표기 — 정확값을 대체하지 않는 보조 표기. 결과가 없을 때는 같은 자리를 '—' 로 남긴다 */}
  {!messageText && (resultValid
@@ -343,7 +344,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, shareToken
  typeof primary.value === "number" &&
  compactKo(primary.value) && (
  <p className="mt-2 text-sm text-primary-foreground">
- ≈ {compactKo(primary.value)}원
+ ≈ <AnimatedNumber value={primary.value} format={(v) => compactKo(v) ?? ""} />원
  </p>
  )
  : dashApprox)}
@@ -355,7 +356,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, shareToken
  <div key={idx} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
  <span className="text-sm text-white/80">{item.label}</span>
  <span className="font-bold tabular-nums text-white">
- {formatNumber(item.value, item.suffix)}
+ <AnimatedNumber value={item.value} format={(v) => formatNumber(v, item.suffix)} />
  </span>
  </div>
  ))}

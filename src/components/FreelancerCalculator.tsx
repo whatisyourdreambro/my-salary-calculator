@@ -5,7 +5,7 @@
 import { useState, useMemo } from "react";
 import CurrencyInput from "./CurrencyInput";
 import { calculatePartTimeSalary } from "@/lib/freelancerCalculator";
-import CountUp from "react-countup";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import {
  BarChart,
  Bar,
@@ -131,11 +131,11 @@ export default function FreelancerCalculator() {
  <h2 className="text-lg sm:text-xl font-bold mb-4">예상 실수령액</h2>
  <div className="text-center">
  <p className="text-3xl sm:text-4xl font-bold my-1 text-primary">
- <CountUp end={result.netPay} duration={0.5} separator="," /> 원
+ <AnimatedNumber value={result.netPay} /> 원
  </p>
  <p className="font-semibold text-sm text-muted-foreground mt-2">
  총 공제액: -{" "}
- <CountUp end={result.totalDeduction} duration={0.5} separator="," />{" "}
+ <AnimatedNumber value={result.totalDeduction} />{" "}
  원
  </p>
  </div>

@@ -46,7 +46,7 @@ export default function CompanyInsights({ company }: CompanyInsightsProps) {
  <p className="text-xs text-faint-blue font-bold mb-2">
  신입 영끌 평균
  </p>
- <p className="text-2xl font-black text-navy mb-1">
+ <p data-ms-count="" className="text-2xl font-black text-navy mb-1">
  {formatSalaryKorean(benchmark.averageEntry)}
  </p>
  <p
@@ -65,7 +65,7 @@ export default function CompanyInsights({ company }: CompanyInsightsProps) {
  <p className="text-xs text-faint-blue font-bold mb-2">
  시니어 영끌 평균
  </p>
- <p className="text-2xl font-black text-navy mb-1">
+ <p data-ms-count="" className="text-2xl font-black text-navy mb-1">
  {formatSalaryKorean(benchmark.averageSenior)}
  </p>
  <p className="text-xs text-faint-blue">

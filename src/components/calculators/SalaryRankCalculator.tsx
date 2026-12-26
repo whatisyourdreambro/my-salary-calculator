@@ -141,7 +141,7 @@ export default function SalaryRankCalculator() {
                   <p className="mt-3 text-base font-bold">{`연봉 ${formatManwonKorean(result.annual)}은`}</p>
                   <p className="text-5xl font-black leading-tight tracking-tight sm:text-6xl">{headline}</p>
                   <div aria-hidden="true" className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/25">
-                    <div className="h-full rounded-full bg-white" style={{ width: `${Math.max(1, 100 - top)}%` }} />
+                    <div data-ms-bar="" className="h-full rounded-full bg-white" style={{ width: `${Math.max(1, 100 - top)}%` }} />
                   </div>
                   <p className="mt-3 text-sm font-medium leading-6">{`${peopleAboveText(top)} 총급여 ${formatManwonKorean(gross)}${result.meal ? `(식대 ${NON_TAXABLE_MEAL_MANWON}만원을 뺀 금액)` : ""}으로 견줬습니다.`}</p>
                   <dl className="mt-4 border-t border-white/25 text-sm">

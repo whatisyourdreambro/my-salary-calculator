@@ -30,7 +30,7 @@ import {
  CheckCheck,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import CountUp from "react-countup";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import NumberInput from "@/components/NumberInput";
 
@@ -830,7 +830,7 @@ export default function FireCalculatorPage() {
  <div className="relative z-10">
  <p className="text-sm text-primary font-bold mb-6 uppercase tracking-[0.2em]">경제적 자유 달성</p>
  <h2 className="text-7xl sm:text-9xl font-sans font-medium text-foreground mb-8 tracking-tighter">
- <span data-export-value={yearsToFire}><CountUp end={yearsToFire} duration={2} /></span>
+ <span data-export-value={yearsToFire}><AnimatedNumber value={yearsToFire} /></span>
  <span className="text-4xl sm:text-6xl text-faint-blue ml-4 italic">년</span>
  </h2>
  <div data-export-retirement className="inline-flex items-center gap-4 px-8 py-4 rounded-full bg-white border border-canvas text-2xl text-faint-blue shadow-xl">
@@ -857,7 +857,7 @@ export default function FireCalculatorPage() {
  >
  <p className="text-xs text-faint-blue font-bold mb-4 uppercase tracking-[0.15em]">{item.label}</p>
  <p className={`text-3xl font-sans font-bold ${item.color}`}>
- <span data-export-value={Math.round(item.value).toLocaleString("ko-KR")}><CountUp end={item.value} separator="," /></span>원
+ <span data-export-value={Math.round(item.value).toLocaleString("ko-KR")}><AnimatedNumber value={item.value} /></span>원
  </p>
  </motion.div>
  ))}
@@ -880,7 +880,7 @@ export default function FireCalculatorPage() {
  지금 은퇴하진 않지만, <br />더 이상 노후 대비 저축을 하지 않아도 되는 상태
  </p>
  <p className="text-4xl font-sans font-bold text-foreground">
- <span data-export-value={Math.round(coastFireTarget).toLocaleString("ko-KR")}><CountUp end={coastFireTarget} separator="," /></span>원
+ <span data-export-value={Math.round(coastFireTarget).toLocaleString("ko-KR")}><AnimatedNumber value={coastFireTarget} /></span>원
  </p>
  <p className="text-xs text-faint-blue mt-3 font-bold uppercase tracking-wider">
  목표 원금
@@ -902,7 +902,7 @@ export default function FireCalculatorPage() {
  생활비의 50%를 소일거리로 충당하며 <br />반은퇴 상태를 즐기는 목표액
  </p>
  <p className="text-4xl font-sans font-bold text-foreground">
- <span data-export-value={Math.round(baristaTargetAmount).toLocaleString("ko-KR")}><CountUp end={baristaTargetAmount} separator="," /></span>원
+ <span data-export-value={Math.round(baristaTargetAmount).toLocaleString("ko-KR")}><AnimatedNumber value={baristaTargetAmount} /></span>원
  </p>
  <p className="text-xs text-faint-blue mt-3 font-bold uppercase tracking-wider">
  목표 원금

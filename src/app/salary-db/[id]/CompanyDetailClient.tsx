@@ -220,7 +220,7 @@ export default function CompanyDetailClient({ company, summary, publicCards, pub
  <span className="font-semibold text-foreground">목표 6,000만원</span>까지 얼마나 걸릴까요?
  </p>
  <div className="flex items-baseline gap-2">
- <span className="text-4xl font-bold tabular-nums text-link">
+ <span data-ms-count="" className="text-4xl font-bold tabular-nums text-link">
  {monthsToGoal === null ? "—" : monthsToGoal.toLocaleString("ko-KR")}
  </span>
  <span className="text-xl font-bold">개월</span>
@@ -340,7 +340,7 @@ function StatCard({ icon: Icon, label, value, sub, color, href, arrow }: {
  <span className="text-[13px] font-medium leading-5 text-muted-foreground sm:text-sm">{label}</span>
  {href && arrow && <ArrowRight className="ml-auto hidden h-3.5 w-3.5 shrink-0 text-link min-[390px]:block md:hidden lg:block" aria-hidden="true" />}
  </div>
- <p className="text-xl font-black tracking-tight sm:text-2xl">{value}</p>
+ <p data-ms-count="" className="text-xl font-black tracking-tight sm:text-2xl">{value}</p>
  <p className={href && !arrow ? "mt-1 text-xs text-link" : "text-xs text-muted-foreground mt-1"}>{sub}</p>
  </>
  );

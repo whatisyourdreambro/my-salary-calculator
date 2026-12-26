@@ -11,7 +11,7 @@ import {
 import CurrencyInput from "./CurrencyInput";
 import type { StoredFinancialData, StoredSeveranceData } from "@/app/types";
 import { Save, RotateCcw, ChevronDown } from "lucide-react";
-import CountUp from "react-countup";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import NumberInput from "@/components/NumberInput";
 
 const parseNumber = (str: string) => Number(str.replace(/,/g, ""));
@@ -262,12 +262,12 @@ export default function SeveranceCalculator() {
  <h2 className="text-xl sm:text-2xl font-bold text-center mb-4">💰 예상 DC형 적립금</h2>
  <div className="bg-secondary p-4 rounded-lg text-center mb-4">
  <p className="text-sm font-semibold text-muted-foreground">총 재직일수</p>
- <p className="text-lg sm:text-xl font-bold"><CountUp end={getTotalDays(startDate, endDate)} separator="," /> 일</p>
+ <p className="text-lg sm:text-xl font-bold"><AnimatedNumber value={getTotalDays(startDate, endDate)} /> 일</p>
  </div>
  <div className="mt-4 pt-4 border-t-2 border-dashed border-border">
  <div className="flex justify-between items-center">
  <span className="text-base sm:text-lg font-bold">예상 적립금</span>
- <p className="text-3xl sm:text-4xl font-bold text-primary"><CountUp end={dcResult.estimatedDCseverance} separator="," /> 원</p>
+ <p className="text-3xl sm:text-4xl font-bold text-primary"><AnimatedNumber value={dcResult.estimatedDCseverance} /> 원</p>
  </div>
  </div>
  <div className="mt-2 text-xs text-center text-muted-foreground">* DC형은 개인의 투자 수익에 따라 결과가 달라지며, 세금은 연금 수령 시점에 별도 부과됩니다.</div>
@@ -277,22 +277,22 @@ export default function SeveranceCalculator() {
  <h2 className="text-xl sm:text-2xl font-bold text-center mb-4">💰 예상 퇴직금 결과</h2>
  <div className="bg-secondary p-4 rounded-lg text-center mb-4">
  <p className="text-sm font-semibold text-muted-foreground">총 재직일수</p>
- <p className="text-lg sm:text-xl font-bold"><CountUp end={result.totalDaysOfEmployment} separator="," /> 일 ({result.yearsOfService.years}년 {result.yearsOfService.months}개월)</p>
+ <p className="text-lg sm:text-xl font-bold"><AnimatedNumber value={result.totalDaysOfEmployment} /> 일 ({result.yearsOfService.years}년 {result.yearsOfService.months}개월)</p>
  </div>
  <div className="space-y-3">
  <div className="flex justify-between items-baseline">
  <span className="font-semibold text-muted-foreground">세전 퇴직금</span>
- <p className="text-xl sm:text-2xl font-bold text-foreground"><CountUp end={result.estimatedSeverancePay} separator="," /> 원</p>
+ <p className="text-xl sm:text-2xl font-bold text-foreground"><AnimatedNumber value={result.estimatedSeverancePay} /> 원</p>
  </div>
  <div className="flex justify-between items-baseline">
  <span className="font-semibold text-destructive">퇴직 소득세</span>
- <p className="text-xl sm:text-2xl font-bold text-destructive">- <CountUp end={result.incomeTax + result.localTax} separator="," /> 원</p>
+ <p className="text-xl sm:text-2xl font-bold text-destructive">- <AnimatedNumber value={result.incomeTax + result.localTax} /> 원</p>
  </div>
  </div>
  <div className="mt-4 pt-4 border-t-2 border-dashed border-border">
  <div className="flex justify-between items-center">
  <span className="text-lg font-bold">세후 실수령액</span>
- <p className="text-3xl sm:text-4xl font-bold text-primary"><CountUp end={result.netSeverancePay} separator="," /> 원</p>
+ <p className="text-3xl sm:text-4xl font-bold text-primary"><AnimatedNumber value={result.netSeverancePay} /> 원</p>
  </div>
  </div>
  <div className="mt-6">
@@ -311,7 +311,7 @@ export default function SeveranceCalculator() {
  <p className="text-xs text-center text-muted-foreground mb-2">퇴직금을 IRP로 옮겨 연금으로 받으면 퇴직소득세가 10년 차까지 30%, 11~20년 차는 40%, 21년 차부터는 50% 줄어듭니다.</p>
  <div className="p-3 bg-primary/10 rounded-lg text-center">
  <p className="text-sm font-semibold">30% 감면 때 예상 세금</p>
- <p className="text-lg font-bold text-primary"><CountUp end={(result.incomeTax + result.localTax) * 0.7} separator="," /> 원</p>
+ <p className="text-lg font-bold text-primary"><AnimatedNumber value={(result.incomeTax + result.localTax) * 0.7} /> 원</p>
  </div>
  </div>
  </Accordion>

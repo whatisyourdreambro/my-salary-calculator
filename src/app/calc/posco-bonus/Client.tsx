@@ -6,6 +6,7 @@ import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok, fmtManwon } from "@/li
 
 import { SCENARIOS, DEFAULT_BASIC_MANWON, DEFAULT_SCENARIO_ID } from "./data";
 import NumberInput from "@/components/NumberInput";
+import { fill } from "@/components/motion/Meter";
 
 export default function PoscoBonusClient() {
   const [scenarioId, setScenarioId] = useState<(typeof SCENARIOS)[number]["id"]>(DEFAULT_SCENARIO_ID);
@@ -175,7 +176,7 @@ export default function PoscoBonusClient() {
                 <div key={s.label} className="flex items-center gap-2 sm:gap-3 text-sm">
                   <span className="w-32 font-bold text-xs">{s.label}</span>
                   <div className="flex-1 h-2 bg-canvas/60 rounded-full overflow-hidden">
-                    <div className="h-full bg-primary rounded-full transition-all" style={{ width: `${ratio}%` }} />
+                    <div className="ms-fill h-full bg-primary rounded-full" data-ms-bar="" style={fill(ratio / 100)} />
                   </div>
                   <span className="min-w-[4.5rem] whitespace-nowrap sm:w-24 text-right tabular-nums font-bold">{fmtManwon(s.gross)}</span>
                 </div>

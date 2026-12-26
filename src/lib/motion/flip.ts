@@ -1,0 +1,24 @@
+// 목록의 순서나 개수가 바뀔 때 남은 것들이 제자리로 미끄러진다(정렬·거르기용, 2026-12-26). 쓰는 쪽에서만 불러온다.
+//
+//   flip(listRef.current, () => flushSync(() => setSort("pay")));
+//
+// 화면에 보이는 것만, 12개까지. 옛 자리와 새 자리 사이에 광고가 있으면 미끄러지지 않고 새 자리에 바로 있다(광고 위를 지나가지 않는다).
+import { adBoxes, calm, holdsAd, move, MS, nearAd, ROW_RISE } from "./core";
+
+export function flip(list: Element | null, change: () => void, items = ":scope > *") {
+  if (!list || calm()) return change();
+  const seen = (r: DOMRect) => r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
+  const before = new Map(Array.from(list.querySelectorAll(items), (el) => [el, el.getBoundingClientRect()] as const));
+  change();
+  const ads = adBoxes();
+  for (const el of list.querySelectorAll(items)) {
+    const now = el.getBoundingClientRect();
+    const was = before.get(el);
+    if (!seen(now) || holdsAd(el)) continue;
+    // 새로 나타난 것은 살짝 떠오르고, 남은 것은 옛 자리에서 온다
+    const path = { top: Math.min(now.top, was?.top ?? now.top), bottom: Math.max(now.bottom, was?.bottom ?? now.bottom), left: Math.min(now.left, was?.left ?? now.left), right: Math.max(now.right, was?.right ?? now.right) };
+    if (nearAd(path, ads, 0)) continue;
+    if (!was) move(el, { opacity: [0, 1], translate: [`0 ${ROW_RISE}px`, "none"] }, MS.row);
+    else if (was.top !== now.top || was.left !== now.left) move(el, { translate: [`${was.left - now.left}px ${was.top - now.top}px`, "none"] }, MS.enter);
+  }
+}

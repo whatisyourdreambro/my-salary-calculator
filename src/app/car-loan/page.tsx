@@ -26,12 +26,13 @@ import {
  ShieldCheck
 } from "lucide-react";
 import { motion } from "framer-motion";
-import CountUp from "react-countup";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import {
  calculateCarLoan,
  recommendCarsBySalary,
 } from "@/lib/carLoanCalculator";
 import NumberInput from "@/components/NumberInput";
+import { fill } from "@/components/motion/Meter";
 
 // Currency Input Component
 const CurrencyInput = ({
@@ -327,7 +328,7 @@ export default function CarLoanPage() {
  <span className="text-sm font-bold">월 예상 실수령액 (약)</span>
  </div>
  <p className="text-2xl font-bold text-foreground">
- <CountUp end={monthlySalary * 0.85} separator="," /> 원
+ <AnimatedNumber value={monthlySalary * 0.85} /> 원
  </p>
  <p className="text-xs text-muted-foreground mt-1">
  * 세금 및 공제 제외 (약 15% 공제 가정)
@@ -359,11 +360,11 @@ export default function CarLoanPage() {
  {/* 원 단위 두 값은 휴대폰에서 뒷값이 잘렸다(24,000,000 원 ~ 42,00…) — 만원 단위로 한 줄에 */}
  <div className="flex flex-wrap items-baseline gap-x-1.5 sm:gap-x-2">
  <span className="text-2xl min-[380px]:text-3xl sm:text-4xl font-bold">
- <CountUp end={Math.round(salaryNum * 0.4 / 10000)} separator="," />
+ <AnimatedNumber value={Math.round(salaryNum * 0.4 / 10000)} />
  </span>
  <span className="whitespace-nowrap text-base sm:text-xl">만원 ~</span>
  <span className="text-2xl min-[380px]:text-3xl sm:text-4xl font-bold">
- <CountUp end={Math.round(salaryNum * 0.7 / 10000)} separator="," />
+ <AnimatedNumber value={Math.round(salaryNum * 0.7 / 10000)} />
  </span>
  <span className="whitespace-nowrap text-base sm:text-xl">만원</span>
  </div>
@@ -449,8 +450,9 @@ export default function CarLoanPage() {
  </div>
  <div className="h-2 bg-secondary rounded-full overflow-hidden">
  <div
- className={`h-full rounded-full ${isHighBurden ? "bg-red-500" : "bg-primary/50"}`}
- style={{ width: `${Math.min(monthlyPaymentRatio, 100)}%` }}
+ className={`ms-fill h-full rounded-full ${isHighBurden ? "bg-red-500" : "bg-primary/50"}`}
+ data-ms-bar=""
+ style={fill(monthlyPaymentRatio / 100)}
  />
  </div>
  </div>

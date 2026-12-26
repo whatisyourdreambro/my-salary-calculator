@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import CountUp from "react-countup";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import {
   Loader,
   AlertCircle,
@@ -681,13 +681,7 @@ export default function ExchangeRateImpactCalculator() {
                         </span>
                         <ArrowRight className="rotate-90" size={18} style={{ color: "rgba(255,255,255,0.4)" }} />
                         <span className="max-w-full break-all text-[clamp(1.625rem,6vw,3rem)] font-black tabular-nums sm:text-5xl" style={{ color: "#FFFFFF" }}>
-                          <CountUp
-                            end={analysis.currentValue}
-                            prefix={resultSymbol}
-                            separator=","
-                            decimals={0}
-                            duration={1.5}
-                          />
+                          <AnimatedNumber value={analysis.currentValue} prefix={resultSymbol} />
                         </span>
                       </div>
 
@@ -699,11 +693,7 @@ export default function ExchangeRateImpactCalculator() {
                         }}
                       >
                         {isGain ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
-                        <CountUp
-                          end={Math.abs(analysis.changeAmount)}
-                          prefix={isGain ? "+" : "-"}
-                          separator=","
-                        />
+                        <AnimatedNumber value={Math.abs(analysis.changeAmount)} prefix={isGain ? "+" : "-"} />
                         <span>({isGain ? "+" : ""}{analysis.changePercentage}%)</span>
                       </div>
                     </div>

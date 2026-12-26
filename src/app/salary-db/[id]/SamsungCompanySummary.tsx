@@ -33,13 +33,13 @@ export default function SamsungCompanySummary({ company, dartSalaryManwon }: {
         {disclosed && (
           <div>
             <dt className="text-sm font-bold text-muted-foreground">공시 기준 직원 평균 · {disclosed.fiscalYear} 사업연도</dt>
-            <dd className="mt-1 text-2xl font-black tabular-nums">{formatManwonKorean(disclosed.avgSalaryManwon)}</dd>
+            <dd data-ms-count="" className="mt-1 text-2xl font-black tabular-nums">{formatManwonKorean(disclosed.avgSalaryManwon)}</dd>
             <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">여러 직급·연차의 직원 평균입니다. 신입 초봉이나 개인 지급액과 구분해서 보세요.</dd>
           </div>
         )}
         <div>
           <dt className="text-sm font-bold text-muted-foreground">본 DB 신입 총연봉 추정 · 세전</dt>
-          <dd className="mt-1 text-2xl font-black tabular-nums">{formatManwonKorean(entryTotal / 10000)}</dd>
+          <dd data-ms-count="" className="mt-1 text-2xl font-black tabular-nums">{formatManwonKorean(entryTotal / 10000)}</dd>
           <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">기본급 + 평균 인센티브. 아래 5단계 연봉표·회사 비교에 사용하는 추정값입니다.</dd>
         </div>
       </dl>

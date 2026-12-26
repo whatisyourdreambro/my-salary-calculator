@@ -14,6 +14,7 @@ import {
 } from "@/lib/taxConstants2026";
 import { calcCardDeduction2026 } from "@/lib/cardDeduction2026";
 import NumberInput from "@/components/NumberInput";
+import { fill } from "@/components/motion/Meter";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 
 function fmt(n: number): string {
@@ -260,8 +261,9 @@ export default function CreditCardDeductionClient() {
             </div>
             <div className="h-2.5 rounded-full bg-canvas-100 dark:bg-canvas-800 overflow-hidden">
               <div
-                className="h-full rounded-full bg-electric transition-all"
-                style={{ width: `${result.progressPct}%` }}
+                className="ms-fill h-full rounded-full bg-electric"
+                data-ms-bar=""
+                style={fill(result.progressPct / 100)}
               />
             </div>
             {result.thresholdMet ? (

@@ -39,9 +39,10 @@ import {
   formatNumberInput,
   parseNumberInput,
   sanitizeDecimalInput,
-  useCountUp,
   ResultNextLinks,
 } from "./shared";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import { fill } from "@/components/motion/Meter";
 import NumberInput from "@/components/NumberInput";
 import { OPI1_MAX_RATE, OPI_LATEST, OPI_LATEST_BOTTOM, opiRateSummary } from "./opiData";
 import { initialProfitTrillion } from "./annualOp";
@@ -361,11 +362,9 @@ export default function SamsungBonusClient() {
               <div className="relative h-2.5 rounded-full bg-canvas-100 dark:bg-canvas-800">
                 {/* 영업이익 막대 */}
                 <div
-                  className="h-full rounded-full transition-all duration-500"
-                  style={{
-                    width: `${Math.min(100, (profit / (threshold * 1.5)) * 100)}%`,
-                    backgroundColor: triggered ? "#10B981" : "#EF4444",
-                  }}
+                  className="ms-fill h-full rounded-full"
+                  data-ms-bar=""
+                  style={fill(profit / (threshold * 1.5), { backgroundColor: triggered ? "#10B981" : "#EF4444" })}
                 />
                 {/* 임계값 마커 */}
                 <div
@@ -847,10 +846,6 @@ function MySalaryCalculator({
     });
   }, [compareAll, perDivision, salary, opi1Rate, creditRate, applyInsurance]);
 
-  const animOpi1 = useCountUp(personal.opi1Manwon);
-  const animOpi2 = useCountUp(personal.opi2Manwon);
-  const animGross = useCountUp(personal.totalGrossManwon);
-  const animNet = useCountUp(personal.netManwon);
   // 측정·공유·저장이 같은 조건을 쓴다
   const personalInputsValid = poolInputsValid && isValidCalculationNumber(salaryFmt, Number.MIN_VALUE) &&
     isValidCalculationNumber(creditRate, 0, 50) && isValidCalculationNumber(opi1Rate, 0, OPI1_MAX_RATE) &&
@@ -1207,7 +1202,7 @@ function MySalaryCalculator({
                 세전 합계
               </p>
               <p className="whitespace-nowrap text-2xl sm:text-3xl font-black tabular-nums text-navy dark:text-canvas-50">
-                {fmtManwonKo(animGross)}
+                <AnimatedNumber value={personal.totalGrossManwon} format={fmtManwonKo} />
               </p>
               <p className="text-[11px] text-faint-blue mt-1 tabular-nums">
                 연봉의 {personal.grossPct.toFixed(0)}%
@@ -1228,7 +1223,7 @@ function MySalaryCalculator({
                 className={`whitespace-nowrap text-3xl ${personal.netManwon >= 100000 ? "sm:text-3xl" : "sm:text-4xl"} font-black tabular-nums`}
                 style={{ color: "hsl(var(--link))" }}
               >
-                {fmtManwonKo(animNet)}
+                <AnimatedNumber value={personal.netManwon} format={fmtManwonKo} />
               </p>
               <p className="text-[11px] text-faint-blue mt-1 tabular-nums">
                 공제 {personal.effRate.toFixed(1)}%
@@ -1253,7 +1248,7 @@ function MySalaryCalculator({
               </div>
               <div className="text-right">
                 <p className="whitespace-nowrap text-base font-black tabular-nums text-navy dark:text-canvas-50">
-                  {fmtManwonKo(animOpi1)}
+                  <AnimatedNumber value={personal.opi1Manwon} format={fmtManwonKo} />
                 </p>
                 <p className="text-[10px] text-faint-blue tabular-nums">
                   연봉의 {opi1Rate.toFixed(1)}%
@@ -1284,7 +1279,7 @@ function MySalaryCalculator({
                 </div>
                 <div className="text-right">
                   <p className="whitespace-nowrap text-base font-black tabular-nums text-navy dark:text-canvas-50">
-                    {fmtManwonKo(animOpi2)}
+                    <AnimatedNumber value={personal.opi2Manwon} format={fmtManwonKo} />
                   </p>
                   <p className="text-[10px] text-faint-blue tabular-nums">
                     연봉의 {(personal.opi2Multiplier * 100).toFixed(0)}%
@@ -1297,7 +1292,7 @@ function MySalaryCalculator({
                     부문 (균등 40%)
                   </p>
                   <p className="text-sm font-black tabular-nums text-navy dark:text-canvas-50">
-                    {fmtManwonKo(personal.opi2BuManwon)}
+                    <AnimatedNumber value={personal.opi2BuManwon} format={fmtManwonKo} />
                   </p>
                 </div>
                 <div
@@ -1314,7 +1309,7 @@ function MySalaryCalculator({
                     className="text-sm font-black tabular-nums"
                     style={{ color: "hsl(var(--link))" }}
                   >
-                    {fmtManwonKo(personal.opi2SaManwon)}
+                    <AnimatedNumber value={personal.opi2SaManwon} format={fmtManwonKo} />
                   </p>
                 </div>
               </div>
@@ -1638,8 +1633,6 @@ function ResultCard({
   total: number;
   max: number;
 }) {
-  const animTotal = useCountUp(total);
-  const barPct = (total / max) * 100;
   return (
     <div
       className="rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
@@ -1665,23 +1658,24 @@ function ResultCard({
         <div className="flex justify-between">
           <span>부문</span>
           <span className="text-navy dark:text-canvas-50 font-bold tabular-nums">
-            {fmtManwonKo(buPart)}
+            <AnimatedNumber value={buPart} format={fmtManwonKo} />
           </span>
         </div>
         <div className="flex justify-between">
           <span>사업부</span>
           <span className="text-navy dark:text-canvas-50 font-bold tabular-nums">
-            {fmtManwonKo(saPart)}
+            <AnimatedNumber value={saPart} format={fmtManwonKo} />
           </span>
         </div>
       </div>
       <p className="text-xl font-black tabular-nums" style={{ color: "hsl(var(--link))" }}>
-        {fmtManwonKo(animTotal)}
+        <AnimatedNumber value={total} format={fmtManwonKo} />
       </p>
       <div className="mt-2 h-1.5 rounded-full bg-canvas-100 dark:bg-canvas-800 overflow-hidden">
         <div
-          className="h-full rounded-full transition-all duration-500"
-          style={{ width: `${barPct}%`, backgroundColor: color }}
+          className="ms-fill h-full rounded-full"
+          data-ms-bar=""
+          style={fill(total / max, { backgroundColor: color })}
         />
       </div>
     </div>

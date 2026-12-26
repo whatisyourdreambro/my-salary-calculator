@@ -74,6 +74,13 @@
     --motion-fast: 140ms;
     --motion-normal: 200ms;
     --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    /* The same values live in src/lib/motion/core.ts for element.animate (motionLimits.test.ts compares them). */
+    --motion-spring: cubic-bezier(0.34, 1.5, 0.64, 1);
+    --motion-enter: 440ms;
+    --motion-grow: 760ms;
+    --motion-open: 280ms;
+    --motion-close: 200ms;
+    --motion-rise: 18px;
     --shadow-card: 0 1px 2px hsl(215 40% 12% / 0.035), 0 6px 20px -16px hsl(215 40% 12% / 0.2);
     --shadow-raised: 0 2px 4px hsl(215 40% 12% / 0.04), 0 12px 28px -16px hsl(215 40% 12% / 0.22);
     --chart-1: 223 99% 48%;
@@ -437,11 +444,12 @@
 @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
 @keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes share-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes share-toast-in { from { opacity: 0; transform: translate(-50%, 18px) scale(0.94); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes share-bar-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes page-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes search-fade-in { from { opacity: 0; } to { opacity: 1; } }
-.share-toast { animation: share-toast-in 180ms ease-out backwards; }
+.share-toast { animation: share-toast-in 260ms var(--motion-spring) backwards; transition: opacity 180ms ease-in, translate 180ms ease-in; }
+.share-toast[data-leaving] { opacity: 0; translate: 0 10px; }
 .share-bar-in { animation: share-bar-in 180ms ease-out backwards; }
 .page-fade { animation: page-fade-in 140ms ease-out backwards; }
 .search-overlay-in { animation: search-fade-in 140ms ease-out backwards; }
@@ -460,16 +468,49 @@
 @media (min-width: 1024px) { .ms-hero-mark { top: -1rem; right: 2.5rem; width: 12.5rem; } }
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine) { .ms-hero-mark { pointer-events: auto; } }
 @media print { .ms-hero-mark { display: none; } }
-/* Link cards below the content rise a little while they scroll into view. Pure CSS scroll timeline: no script, no
-   layout change, and the text keeps its full contrast (no fading). Use only on lists that hold links, never on a list or
-   wrapper that contains an ad, a form or a position:fixed child. Only a and li children move, so an element that a
-   third-party script inserts into the list is never faded or shifted. */
-@keyframes ms-rise { from { transform: translateY(14px); } to { transform: none; } }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (update: fast) {
-    .ms-rise-list > :is(a, li) { animation: ms-rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 85%; }
-  }
+/* ── Motion language (2026-12-26). What moves, how far and when: ops plan/ux/design.md · src/lib/motion/core.ts ──
+   Cards, rows, bars, lines and numbers below the first screen are moved by src/lib/motion/reveal.ts with element.animate:
+   no class and no node changes here, so the stored auto-ad paths stay valid. .ms-rise-list marks lists of link cards;
+   never put an ad, a form or a position:fixed child inside one. Keyframes only move, scale or fade, and end at none. */
+[data-ms-bar] { transform-origin: 0 50%; }
+[data-ms-bar="y"] { transform-origin: 50% 100%; }
+[data-ms-number] { font-variant-numeric: tabular-nums; }
+/* First screen: the text is there from the first paint and only settles into place (no fading, so LCP is not delayed).
+   Opt in by hand, and only where no ad is within one card. --ms-i is the order. */
+@keyframes ms-settle { from { translate: 0 14px; } to { translate: none; } }
+[data-ms-enter] { animation: ms-settle 560ms var(--motion-ease) calc(var(--ms-i, 0) * 70ms) backwards; }
+/* Something that appears because the reader asked for it (a result, a panel). */
+@keyframes ms-appear { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: none; } }
+[data-ms-enter="new"] { animation-name: ms-appear; animation-duration: var(--motion-enter); }
+/* A bar whose length follows a value from 0 to 1 (--v). Clipped, not resized: rounded at both ends, no layout.
+   src/components/motion/Meter.tsx has the components. */
+.ms-meter { position: relative; display: block; height: 0.5rem; overflow: hidden; border-radius: 999px; background: hsl(var(--secondary)); }
+.ms-meter > .ms-fill { display: block; height: 100%; background: hsl(var(--link)); }
+.ms-fill { clip-path: inset(0 calc((1 - var(--v, 0)) * 100%) 0 0 round 999px); transition: clip-path 520ms var(--motion-ease); }
+.ms-split > span { position: absolute; inset: 0; clip-path: inset(0 calc((1 - var(--v, 0)) * 100%) 0 calc(var(--from, 0) * 100%)); transition: clip-path 520ms var(--motion-ease); }
+/* Pressed things answer at once; src/lib/motion/touch.ts adds the way back. Low specificity: utilities win. */
+:where(#main-content, header, footer, dialog) :where(a[class], button, summary, [role="button"], [role="tab"]):where(:not(:disabled, [data-affiliate-offer] *)):active { scale: 0.985; }
+:where(#main-content, footer) :where(.lucide-arrow-right, .lucide-chevron-right):where(:not([class*="translate-x"], [class*="rotate-"])) { transition: translate var(--motion-normal) var(--motion-ease); }
+@media (hover: hover) and (pointer: fine) {
+  :where(#main-content, footer) :where(a, button):hover :where(.lucide-arrow-right, .lucide-chevron-right):where(:not([class*="translate-x"], [class*="rotate-"])) { translate: 3px 0; }
 }
+/* Dialogs and full-screen menus come in and go out. The last rule needs allow-discrete; older browsers just close. */
+dialog[data-ms-dialog][open] { animation: ms-appear 240ms var(--motion-ease) backwards; }
+dialog[data-ms-dialog="side"][open] { animation-name: ms-slide-in; animation-duration: 280ms; }
+dialog[data-ms-dialog][open]::backdrop { animation: page-fade-in 200ms ease-out backwards; }
+@keyframes ms-slide-in { from { opacity: 0; translate: 28px 0; } to { opacity: 1; translate: none; } }
+@supports (transition-behavior: allow-discrete) {
+  dialog[data-ms-dialog], dialog[data-ms-dialog]::backdrop { opacity: 0; transition: opacity 170ms ease-in, translate 170ms ease-in, overlay 170ms allow-discrete, display 170ms allow-discrete; }
+  dialog[data-ms-dialog]:not([open]) { pointer-events: none; translate: 0 8px; }
+  dialog[data-ms-dialog="side"]:not([open]) { translate: 28px 0; }
+  dialog[data-ms-dialog][open], dialog[data-ms-dialog][open]::backdrop { opacity: 1; }
+}
+/* The line at the very top while the next page loads (src/lib/motion/progress.ts). It lies on the fixed header. */
+.ms-progress { position: fixed; inset: 0 0 auto; z-index: 70; height: 3px; pointer-events: none; background: hsl(var(--link)); scale: 0.96 1; transform-origin: 0 50%; }
+.ms-burst { position: fixed; z-index: 60; width: 0; height: 0; pointer-events: none; }
+.ms-burst > i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 999px; }
+/* Light/dark spreads from the button (src/lib/motion/theme.ts); the default cross-fade would show both pages at once. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 /* The two won bars of the header logo grow in once per page load. Only a transform inside the picture changes. */
 @keyframes ms-logo-bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .ms-logo-bar { transform-box: fill-box; transform-origin: 0 50%; animation: ms-logo-bar-in 420ms ease-out 120ms backwards; }
@@ -477,17 +518,15 @@
 footer .ms-logo-bar { animation: none; }
 .dark .ms-logo-word-money { fill: hsl(var(--foreground)); }
 .dark .ms-logo-word-salary { fill: hsl(var(--link)); }
-/* A recalculated amount fades in for a moment. Opacity only: the digits keep their place, so nothing below moves. */
-@keyframes ms-result-tick { from { opacity: 0.25; } to { opacity: 1; } }
-.ms-result-tick { animation: ms-result-tick 240ms ease-out backwards; }
 /* Share of the total deduction, drawn over the row divider. It takes no height. */
 .ms-share-row { position: relative; }
 /* On the icon box, not on the row: the CI contrast check cannot judge text whose ancestor paints a pseudo-element. */
 .ms-share-row > dt > div::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
   background: hsl(var(--link) / 0.45); transform: scaleX(var(--share, 0)); transform-origin: 0 50%;
-  transition: transform 320ms var(--motion-ease);
+  transition: transform 520ms var(--motion-ease); animation: ms-share-in 760ms var(--motion-ease) 160ms backwards;
 }
+@keyframes ms-share-in { from { transform: scaleX(0); } }
 /* The small arrow above the salary tables rises once. Never animate the table header itself: the table overlaps it. */
 @keyframes ms-icon-rise { from { opacity: 0; transform: translate(-4px, 4px); } to { opacity: 1; transform: none; } }
 .ms-icon-rise { animation: ms-icon-rise 360ms ease-out 80ms backwards; }
@@ -532,6 +571,7 @@ footer .ms-logo-bar { animation: none; }
   .skeleton-shimmer { animation: none; }
   .ms-interactive:hover, .ms-interactive:active, .ms-logo:hover .ms-logo-icon,
   .ms-logo:hover .ms-logo-word-money { transform: none; }
+  :where(a, button, summary, [role="button"], [role="tab"]):active, a:hover :where(svg), button:hover :where(svg) { scale: none !important; translate: none !important; }
 }
 @media print {
   header, footer, .ad-slot-home-top, .ad-slot-result, .ad-slot-sidebar, .ad-slot-fluid { display: none !important; }

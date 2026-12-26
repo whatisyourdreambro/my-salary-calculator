@@ -190,6 +190,7 @@ export default function Header() {
  <dialog
  ref={mobileDialog}
  id="mobile-nav-menu"
+ data-ms-dialog="side"
  lang={isEn ? "en" : "ko"}
  onClick={(event) => {
  // A current-language link keeps the pathname, so the route-change effect cannot close it.

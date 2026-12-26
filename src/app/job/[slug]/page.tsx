@@ -129,6 +129,7 @@ function SalaryBar({ value, max }: { value: number; max: number }) {
   return (
     <div className="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2 mt-1">
       <div
+        data-ms-bar=""
         className="bg-blue-500 dark:bg-blue-400 h-2 rounded-full transition-all"
         style={{ width: `${pct}%` }}
       />
@@ -246,7 +247,7 @@ export default async function JobPage({ params: pendingParams }: Props) {
               </div>
               <div className="sm:text-right flex-shrink-0">
                 <div className="text-sm text-gray-500 dark:text-gray-400">전체 평균</div>
-                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">
+                <div data-ms-count="" className="text-3xl font-bold text-blue-600 dark:text-blue-400">
                   {formatManwonShort(job.salary.overall)}
                 </div>
                 <Link

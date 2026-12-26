@@ -211,7 +211,7 @@ function PathAndOutlook({ view }: { view: OccupationView }) {
                 <dt className="text-gray-600 dark:text-gray-300">{label}</dt>
                 <dd className="order-last text-right font-semibold tabular-nums text-gray-900 dark:text-white">{percent}%</dd>
                 <dd aria-hidden="true" className="h-2 rounded-full bg-gray-100 dark:bg-gray-700">
-                  <span className="block h-2 rounded-full bg-blue-500 dark:bg-blue-400" style={{ width: `${percent}%` }} />
+                  <span data-ms-bar="" className="block h-2 rounded-full bg-blue-500 dark:bg-blue-400" style={{ width: `${percent}%` }} />
                 </dd>
               </div>
             ))}

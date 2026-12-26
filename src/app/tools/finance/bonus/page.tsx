@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import CountUp from "react-countup";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import {
   ChevronDown, ChevronUp, Info, Users,
   Zap, Shield,
@@ -461,13 +461,7 @@ export default function BonusCalculatorPage() {
                 공제 후 예상액 · 연간 간이 추정
               </p>
               <div className="text-5xl sm:text-6xl font-black tracking-tight" style={{ color: "#FFFFFF", letterSpacing: "-0.04em" }}>
-                <CountUp
-                  end={r.netBonus}
-                  duration={0.8}
-                  separator=","
-                  suffix="원"
-                  preserveValue
-                />
+                <AnimatedNumber value={r.netBonus} suffix="원" />
               </div>
               <p className="text-sm font-bold mt-1 mb-5" style={{ color: "rgba(255,255,255,0.6)" }}>
                 세전 {fmt(bonus)}원에서 추정 세금·보험료를 뺀 금액

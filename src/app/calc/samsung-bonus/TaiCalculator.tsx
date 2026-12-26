@@ -10,10 +10,10 @@ import {
   fmtManwon,
   formatNumberInput,
   parseNumberInput,
-  useCountUp,
   ResultNextLinks,
 } from "./shared";
 import { normalizeTaiRate, TAI_LATEST, TAI_LATEST_TOP, TAI_MAX_INPUT_RATE } from "./taiData";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import NumberInput from "@/components/NumberInput";
 
 export default function TaiCalculator() {
@@ -32,7 +32,6 @@ export default function TaiCalculator() {
     };
   }, [baseSalary, rate]);
 
-  const animOnce = useCountUp(result.onceManwon);
 
   return (
     <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6">
@@ -148,7 +147,7 @@ export default function TaiCalculator() {
               className="text-3xl font-black tabular-nums text-electric"
               aria-hidden
             >
-              {fmtManwon(animOnce)}
+              <AnimatedNumber value={result.onceManwon} format={fmtManwon} />
             </p>
           </div>
           <div className="text-right">

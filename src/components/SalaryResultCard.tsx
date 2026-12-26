@@ -5,6 +5,7 @@
 import type { CSSProperties } from "react";
 import Link from "@/components/AppLink";
 import { ChevronRight, ReceiptText } from "lucide-react";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import { InArticleAd } from "./AdPlacement";
 interface DeductionItemProps {
  label: string;
@@ -25,7 +26,7 @@ const DeductionItem = ({ label, value, share, iconBg, iconColor }: DeductionItem
  </dt>
  <dd className="ml-auto">
  <div className="font-semibold text-foreground font-mono-tabular text-[15px]">
- <span>{value.toLocaleString("ko-KR")}</span>
+ <AnimatedNumber value={value} />
  <span className="text-sm font-medium ml-0.5 text-muted-foreground">원</span>
  </div>
  </dd>
@@ -74,8 +75,8 @@ export default function SalaryResultCard({
  <div className="flex flex-wrap items-baseline gap-1 mb-6">
  <h2 data-salary-result-summary tabIndex={-1} aria-label={`예상 월 실수령액 ${monthlyNet.toLocaleString("ko-KR")}원`}
  className="scroll-mt-24 text-[clamp(1.75rem,6vw,2.75rem)] leading-tight font-bold text-foreground font-mono-tabular tracking-tight break-all">
- {/* 다시 계산하면 금액이 잠깐 흐렸다가 또렷해진다(투명도만, 자리 이동 0). 서버 렌더 화면은 종전 HTML 그대로다. */}
- <span key={monthlyNet} className={stale === undefined ? undefined : "ms-result-tick"}>{monthlyNet.toLocaleString("ko-KR")}</span>
+ {/* 다시 계산하면 앞 금액에서 새 금액으로 구른다(같은 폭 숫자라 자리 이동 0). 서버 HTML 은 마지막 금액 그대로고, 낭독은 위 aria-label 이 맡는다. */}
+ <AnimatedNumber value={monthlyNet} />
  </h2>
  <span className="text-xl font-semibold text-foreground">원</span>
  </div>
@@ -83,7 +84,7 @@ export default function SalaryResultCard({
  <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-secondary rounded-xl">
  <span className="text-[15px] font-medium text-muted-foreground">월 공제 합계</span>
  <span className="font-semibold text-[15px] text-foreground font-mono-tabular">
- -<span>{totalDeduction.toLocaleString("ko-KR")}</span>원
+ -<AnimatedNumber value={totalDeduction} />원
  </span>
  </div>
  </div>

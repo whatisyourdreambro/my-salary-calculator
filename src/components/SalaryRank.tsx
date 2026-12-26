@@ -9,7 +9,7 @@ import { calculateRank, salaryData } from "@/lib/salaryData";
 import CurrencyInput from "./CurrencyInput";
 import type { StoredFinancialData, StoredRankData } from "@/app/types";
 import { Save, RotateCcw, Users, BarChart2 } from "lucide-react";
-import CountUp from "react-countup";
+import AnimatedNumber from "@/components/AnimatedNumber";
 import {
  BarChart,
  Bar,
@@ -151,7 +151,7 @@ export default function SalaryRank() {
  </p>
  <p className="my-2">
  <span className="text-5xl font-bold text-primary">
- 상위 <CountUp end={rankResult.rank} duration={1.5} />%
+ 상위 <AnimatedNumber value={rankResult.rank} />%
  </span>
  </p>
 

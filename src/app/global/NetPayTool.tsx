@@ -7,6 +7,7 @@ import NumberInput from "@/components/NumberInput";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { keepAmounts, localAmount } from "@/lib/global/localAmount";
 import { netPay, type NetPayCountry } from "@/lib/global/taxEngine";
+import { fill } from "@/components/motion/Meter";
 
 const PLACES: readonly { country: NetPayCountry; name: string; where: string; currency: string }[] = [
   { country: "KR", name: "한국", where: "1인 가구", currency: "KRW" },
@@ -64,7 +65,7 @@ export default function NetPayTool({ rates }: { rates: Readonly<Record<NetPayCou
                   <span className="whitespace-nowrap text-lg font-black text-electric">한 달 {manwon((net * rate) / 12)}</span>
                 </p>
                 <div className="mt-2 h-2 overflow-hidden rounded-full bg-secondary" aria-hidden="true">
-                  <div className="h-full rounded-full bg-electric" style={{ width: `${keep.toFixed(1)}%` }} />
+                  <div className="ms-fill h-full rounded-full bg-electric" data-ms-bar="" style={fill(keep / 100)} />
                 </div>
                 <p className="mt-2 text-sm leading-6">{`1년에 ${manwon(net * rate)}, 연봉의 ${keep.toFixed(1)}%가 남습니다.`}</p>
                 <p className="text-xs leading-5 text-muted-foreground">

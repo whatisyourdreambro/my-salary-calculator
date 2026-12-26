@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { spreadTheme } from "@/lib/motion/theme";
 
 export default function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme();
@@ -29,7 +30,7 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={() => setTheme(dark ? "light" : "dark")}
+      onClick={(event) => spreadTheme(event.currentTarget, () => setTheme(dark ? "light" : "dark"))}
       aria-label={label}
       title={label}
       className="ms-interactive hover:!translate-y-0 hover:!shadow-none flex items-center justify-center cursor-pointer w-11 h-11 p-2 rounded-xl bg-transparent border border-border text-foreground hover:bg-secondary"
