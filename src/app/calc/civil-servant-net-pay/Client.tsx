@@ -9,7 +9,11 @@
 //   - 입력 행은 항상 같은 개수의 칸을 렌더하고(해당 없는 칸은 비활성 자리표시), 라벨은 한 줄 고정 높이(h-5, 말줄임)
 //   - 컨트롤은 전부 h-11 고정, 결과 카드는 항상 8행(0원도 표시) · 행마다 고정 높이 · 줄바꿈 금지
 //   - 해시 프리셋은 useEffect 에서 읽는다(useSearchParams 는 정적 렌더를 깨뜨림) — 서버 렌더 기본값은 9급 1호봉(골든 A)
+//   - '어느 달'(2026-12-26)은 비어 있던 칸 하나를 바꾼 것이라 칸 수와 높이가 그대로다. 교원은 빈칸이 없고 병사는 정근수당과
+//     명절휴가비가 없어 넣지 않는다. 기본값 '일반 달'은 종전 계산과 같다
 //   새 행·문구를 광고 위에 추가하지 말 것. 설명·표·미리보기는 광고 아래에만 둔다.
+//
+// 바탕 봉급표의 해는 CIVIL_PAY_YEAR(2027 봉급표가 공포되어 들어오면 2027)이고, 그때 미리보기 상자는 2026년과의 비교로 바뀐다.
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "@/components/AppLink";
@@ -21,20 +25,27 @@ import {
   CIVIL_DEFAULT_INPUT,
   CIVIL_KINDS,
   CIVIL_KIND_PRESETS,
+  CIVIL_PAY_YEAR,
   CIVIL_RANKS,
   CIVIL_YEARS_OPTIONS,
   civilHobongOptions,
+  civilRulesOf,
   clampHobong,
   computeCivilNetPay,
+  enlistedPayYear,
+  hazardAllowance,
   previewCivilNetPay2027,
   type CivilHazard,
   type CivilKind,
   type CivilNetPayInput,
+  type CivilPayMonth,
   type WithholdingPct,
 } from "@/lib/civilServantNetPay";
 import { CIVIL_PENSION_2026, CIVIL_OVERTIME_2026 } from "@/lib/civilServantAllowances2026";
+import { ALLOWANCE_DECREE_2027 } from "@/lib/civilServantAllowances2027";
 import { RAISE_2027_BUDGET } from "@/lib/civilServantPay";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 import CivilPayHandoffDialog from "@/components/CivilPayHandoffDialog";
 import { civilPaySelectionInput, consumeCivilPayHandoff, isCivilPayResultReady, type CivilPaySelection } from "@/lib/civilPayHandoff";
 import { trackCivilPayHandoff } from "@/lib/civilPayHandoffTracking";
@@ -47,11 +58,21 @@ const RATE_TEXT = (rate: number) => `${Number((rate * 100).toFixed(3))}%`;
 
 const HOURS_OPTIONS = Array.from({ length: 121 }, (_, i) => i);
 const COUNT_OPTIONS = Array.from({ length: 7 }, (_, i) => i);
+/** 바탕 해의 수당 값과 보험료율 */
+const RULES = civilRulesOf(CIVIL_PAY_YEAR);
+const RATES = CIVIL_PAY_YEAR === 2027 ? INSURANCE_RATES_2027 : INSURANCE_RATES_2026;
 const HAZARD_OPTIONS: ReadonlyArray<{ value: CivilHazard; label: string }> = [
   { value: "none", label: "없음" },
-  { value: "gap", label: "갑종 6만" },
-  { value: "gapPlus", label: "갑종+가산금 8만" },
+  { value: "gap", label: `갑종 ${hazardAllowance("police", "gap", RULES) / 10000}만` },
+  { value: "gapPlus", label: `갑종+가산금 ${hazardAllowance("police", "gapPlus", RULES) / 10000}만` },
 ];
+const MONTH_OPTIONS: ReadonlyArray<{ value: CivilPayMonth; label: string }> = [
+  { value: "regular", label: "일반 달" },
+  { value: "january", label: "1월(정근수당)" },
+  { value: "february", label: "2월(명절휴가비)" },
+];
+/** '월 실수령액' · '1월 실수령액' · '2월 실수령액' */
+const MONTH_WORD: Readonly<Record<CivilPayMonth, string>> = { regular: "월", january: "1월", february: "2월" };
 
 const KIND_HASHES: Record<string, CivilKind> = {
   "#general": "general",
@@ -121,6 +142,7 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
   const [input, setInput] = useState<CivilNetPayInput>(() =>
     initialKind === "general" ? CIVIL_DEFAULT_INPUT : { ...CIVIL_DEFAULT_INPUT, ...CIVIL_KIND_PRESETS[initialKind] }
   );
+  const [chosenMonth, setMonth] = useState<CivilPayMonth>("regular");
   const [baseDraft, setBaseDraft] = useState("");
   const [otherTaxDraft, setOtherTaxDraft] = useState("");
   const [otherNonTaxDraft, setOtherNonTaxDraft] = useState("");
@@ -181,17 +203,26 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
     }),
     [input, baseDraft, otherTaxDraft, otherNonTaxDraft, bonusDraft]
   );
-  const r = useMemo(() => computeCivilNetPay(effective), [effective]);
-  const p27 = useMemo(() => previewCivilNetPay2027(effective), [effective]);
-  // 2027 미리보기는 기준소득월액을 늘 추정한다 — 직접 입력했을 때도 2026 쪽을 같은 추정 기준으로 놓고 비교한다.
-  const r26Estimated = useMemo(
-    () => (effective.baseIncomeOverride ? computeCivilNetPay({ ...effective, baseIncomeOverride: null }) : r),
-    [effective, r]
-  );
-  const diff27 = p27 ? p27.net - r26Estimated.net : 0;
-
   const kind = input.kind;
   const soldier = kind === "soldier";
+  // 고르는 칸이 없는 직종(교원·병사)은 늘 일반 달이다
+  const month: CivilPayMonth = soldier || kind === "teacher" ? "regular" : chosenMonth;
+  const monthWord = MONTH_WORD[month];
+
+  const r = useMemo(() => computeCivilNetPay(effective, { year: CIVIL_PAY_YEAR, month }), [effective, month]);
+  // 다른 해와 견줄 때는 기준소득월액을 늘 추정한다 — 직접 입력했을 때도 이쪽을 같은 추정 기준으로 놓고 비교한다.
+  const estimated = useMemo(
+    () => (effective.baseIncomeOverride ? computeCivilNetPay({ ...effective, baseIncomeOverride: null }, { year: CIVIL_PAY_YEAR, month }) : r),
+    [effective, month, r]
+  );
+  // 봉급표가 공포되기 전에는 2027년 미리보기, 공포된 뒤에는 2026년 금액과 비교
+  const p27 = useMemo(() => previewCivilNetPay2027(effective, month), [effective, month]);
+  const diff27 = p27 ? p27.net - estimated.net : 0;
+  const r26 = useMemo(
+    () => (CIVIL_PAY_YEAR === 2027 && !soldier ? computeCivilNetPay({ ...effective, baseIncomeOverride: null }, { year: 2026, month }) : null),
+    [effective, month, soldier]
+  );
+
   const ranks = CIVIL_RANKS[kind];
   const hobongs = civilHobongOptions(kind, input.rank);
   const inputsOk = Boolean(CIVIL_RANKS[kind]?.[input.rank]) && (soldier || hobongs.includes(input.hobong));
@@ -208,14 +239,18 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
     // Deliberately choosing another occupation abandons the imported-table flow.
     setHandoff(null);
     setHandoffDialogOpen(false);
+    setMonth("regular");
     setInput((prev) => ({ ...prev, ...CIVIL_KIND_PRESETS[next] }));
   };
   const chooseRank = (rank: number) => setInput((prev) => ({ ...prev, rank, hobong: clampHobong(prev.kind, rank, prev.hobong) }));
 
   const yearsLabel = CIVIL_YEARS_OPTIONS.find((o) => o.value === input.yearsOfService)?.label ?? "";
   const caption = soldier
-    ? `${r.rankLabel} · 월 실수령액 (봉급 전액 비과세)`
-    : `${r.rankLabel} ${input.hobong}호봉 · 재직 ${yearsLabel} · 월 실수령액`;
+    ? // 병 봉급표(별표 13)가 다른 표보다 늦게 들어오면 어느 해 금액인지 밝힌다
+      enlistedPayYear(CIVIL_PAY_YEAR) === CIVIL_PAY_YEAR
+      ? `${r.rankLabel} · 월 실수령액 (봉급 전액 비과세)`
+      : `${r.rankLabel} · 2026년 봉급 (전액 비과세)`
+    : `${r.rankLabel} ${input.hobong}호봉 · 재직 ${yearsLabel} · ${monthWord} 실수령액`;
 
   const hoursSelect = (id: string) => (
     <Slot label="시간외근무(월)" htmlFor={id}>
@@ -229,12 +264,24 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
     </Slot>
   );
 
+  const monthSelect = (
+    <Slot label="어느 달" htmlFor="civ-month">
+      <select id="civ-month" className={CONTROL} value={month} onChange={(e) => setMonth(e.target.value as CivilPayMonth)}>
+        {MONTH_OPTIONS.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </Slot>
+  );
+
   let optionSlots: ReactNode;
   if (kind === "general") {
     optionSlots = (
       <>
         {hoursSelect("civ-hours")}
-        <EmptySlot id="civ-opt2" />
+        {monthSelect}
         <EmptySlot id="civ-opt3" />
       </>
     );
@@ -267,7 +314,7 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
           </select>
         </Slot>
         {hoursSelect("civ-hours")}
-        <EmptySlot id="civ-opt3" />
+        {monthSelect}
       </>
     );
   } else {
@@ -287,11 +334,12 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
   return (
     <>
       <CivilPayHandoffDialog open={handoffDialogOpen && Boolean(handoff)}
-        selectionLabel={`2026년 ${r.rankLabel} ${input.hobong}호봉`}
+        payYear={CIVIL_PAY_YEAR}
+        selectionLabel={`${CIVIL_PAY_YEAR}년 ${r.rankLabel} ${input.hobong}호봉`}
         assumptions={[
           `재직 ${yearsLabel} · 위험근무수당 ${HAZARD_OPTIONS.find(option => option.value === input.hazard)?.label ?? "없음"} · 시간외근무 월 ${input.overtimeHours}시간`,
           `배우자 ${input.spouse ? "있음" : "없음"} · 자녀 ${input.children}명(8~20세 ${input.children8to20}명) · 기타 부양가족 ${input.otherDependents}명`,
-          `기준소득월액 ${effective.baseIncomeOverride ? `${won(effective.baseIncomeOverride)} 직접 입력` : "2026년 보수로 추정"} · 원천징수 ${input.withholdingPct}%`,
+          `기준소득월액 ${effective.baseIncomeOverride ? `${won(effective.baseIncomeOverride)} 직접 입력` : `${CIVIL_PAY_YEAR}년 보수로 추정`} · 원천징수 ${input.withholdingPct}%`,
           `기타 과세 수당 월 ${won(effective.otherTaxableMonthly)} · 기타 비과세 월 ${won(effective.otherNonTaxableMonthly)} · 성과상여금 연 ${won(effective.annualPerformanceBonus ?? 0)}`,
         ]}
         onConfirm={event => {
@@ -424,7 +472,7 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
       >
         <div className="px-5 sm:px-8 pt-5 pb-4" style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)" }}>
           <p className="h-5 overflow-hidden text-ellipsis whitespace-nowrap text-xs font-bold leading-5" style={{ color: "rgba(255,255,255,0.75)" }} data-civ-result-row="">
-            {handoff ? `2026년 ${r.rankLabel} ${input.hobong}호봉 · 급여 가정 확인 필요` : caption}
+            {handoff ? `${CIVIL_PAY_YEAR}년 ${r.rankLabel} ${input.hobong}호봉 · 급여 가정 확인 필요` : caption}
           </p>
           <div className="mt-1 h-12 overflow-hidden whitespace-nowrap text-3xl font-black leading-[48px] tracking-tight text-white tabular-nums sm:text-5xl" style={{ letterSpacing: "-0.03em" }}>
             {handoff ? <button type="button" className="h-11 text-xl font-black underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" onClick={() => setHandoffDialogOpen(true)}>급여 가정 확인</button> : won(r.net)}
@@ -447,7 +495,7 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
       {/* ── 이하 광고 아래 — 높이가 바뀌어도 되는 영역 ── */}
       {handoffError && <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">봉급표 조건이 만료되었거나 불러올 수 없습니다. 계급과 호봉을 직접 선택해 주세요.</p>}
       <section className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5 sm:p-6">
-        <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-3">수당 상세 (일반 달, 월)</h2>
+        <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-3">{`수당 상세 (${month === "regular" ? "일반 달, 월" : monthWord})`}</h2>
         <div className="overflow-x-auto">
           <table className="ms-tight-table w-full min-w-[480px] text-sm">
             <thead>
@@ -477,6 +525,11 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
             </tbody>
           </table>
         </div>
+        {month === "january" && (
+          <p className="mt-3 text-xs leading-relaxed text-muted-blue dark:text-canvas-300">
+            1월 금액에는 시간외근무수당이 없습니다. 12월에 일한 몫은 12월 31일까지 나오기 때문입니다.
+          </p>
+        )}
         {!soldier && (
           <>
           <div {...measurement.inputProps} className="mt-4">
@@ -541,14 +594,14 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
           {!soldier && (
             <>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted-blue dark:text-canvas-300">명절휴가비 (설·추석, 봉급의 60% × 2회)</dt>
-                <dd className="font-bold tabular-nums text-navy dark:text-canvas-50">{won(r.annual.holidayBonusTotal)}</dd>
+                <dt className="break-keep text-muted-blue dark:text-canvas-300">명절휴가비 (설·추석, 봉급의 60% × 2회)</dt>
+                <dd className="whitespace-nowrap font-bold tabular-nums text-navy dark:text-canvas-50">{won(r.annual.holidayBonusTotal)}</dd>
               </div>
               <div className="flex justify-between gap-3">
-                <dt className="text-muted-blue dark:text-canvas-300">
+                <dt className="break-keep text-muted-blue dark:text-canvas-300">
                   정근수당 (1월·7월, 봉급의 {r.jeonggeunPct}% × 2회)
                 </dt>
-                <dd className="font-bold tabular-nums text-navy dark:text-canvas-50">{won(r.annual.jeonggeunTotal)}</dd>
+                <dd className="whitespace-nowrap font-bold tabular-nums text-navy dark:text-canvas-50">{won(r.annual.jeonggeunTotal)}</dd>
               </div>
               {r.annual.performanceBonus > 0 && (
                 <div className="flex justify-between gap-3">
@@ -578,11 +631,11 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
               <dd className="font-bold tabular-nums text-navy dark:text-canvas-50">{won(p27.pay)}</dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-muted-blue dark:text-canvas-300">예상 세전 월 지급액</dt>
+              <dt className="text-muted-blue dark:text-canvas-300">{`예상 세전 ${monthWord} 지급액`}</dt>
               <dd className="font-bold tabular-nums text-navy dark:text-canvas-50">{won(p27.grossMonthly)}</dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-muted-blue dark:text-canvas-300">예상 월 실수령액</dt>
+              <dt className="text-muted-blue dark:text-canvas-300">{`예상 ${monthWord} 실수령액`}</dt>
               <dd className="font-black tabular-nums text-electric">{won(p27.net)}</dd>
             </div>
             <div className="flex justify-between gap-3">
@@ -604,8 +657,31 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
         </section>
       )}
 
+      {r26 && (
+        <section className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5 sm:p-6">
+          <h2 className="text-lg font-black text-navy dark:text-canvas-50">2026년보다 얼마 늘었나</h2>
+          <dl className="mt-3 space-y-1.5 text-sm">
+            <div className="flex justify-between gap-3">
+              <dt className="text-muted-blue dark:text-canvas-300">2026년 봉급</dt>
+              <dd className="font-bold tabular-nums text-navy dark:text-canvas-50">{won(r26.pay)}</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-muted-blue dark:text-canvas-300">{`2026년 ${monthWord} 실수령액`}</dt>
+              <dd className="font-bold tabular-nums text-navy dark:text-canvas-50">{won(r26.net)}</dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-muted-blue dark:text-canvas-300">2027년에 늘어난 실수령액</dt>
+              <dd className="font-black tabular-nums text-electric">
+                {estimated.net >= r26.net ? "+" : "−"}
+                {won(Math.abs(estimated.net - r26.net))}
+              </dd>
+            </div>
+          </dl>
+        </section>
+      )}
+
       <details {...measurement.inputProps} className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5 sm:p-6 group">
-        <summary className="cursor-pointer font-black text-navy dark:text-canvas-50">고급 설정 — 기준소득월액·기타 수당·원천징수 비율·성과상여금</summary>
+        <summary className="cursor-pointer break-keep font-black text-navy dark:text-canvas-50">고급 설정 — 기준소득월액·기타 수당·원천징수 비율·성과상여금</summary>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="civ-base" className="text-xs font-bold text-faint-blue">
@@ -617,7 +693,7 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
               inputMode="numeric"
               value={baseDraft}
               onChange={(e) => setBaseDraft(e.target.value)}
-              placeholder={fmt(r26Estimated.baseIncome)}
+              placeholder={fmt(estimated.baseIncome)}
               className="mt-1 h-11 w-full rounded-xl border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-900 px-3 text-base font-bold text-navy dark:text-canvas-50"
             />
           </div>
@@ -687,11 +763,11 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
       <section className="rounded-2xl bg-canvas-50 dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5 sm:p-6">
         <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-3">산식·출처</h2>
         <ul className="list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-muted-blue dark:text-canvas-300">
-          <li>봉급: 인사혁신처 2026년 공무원 봉급표(공무원보수규정 별표 3·10·11), 병 봉급 별표 13.</li>
+          <li>봉급: {CIVIL_PAY_YEAR === 2027 ? "공포된 2027년 봉급표" : "인사혁신처 2026년 공무원 봉급표"}(공무원보수규정 별표 3·10·11), 병 봉급 별표 13.</li>
           <li>
-            수당: 공무원수당 등에 관한 규정(대통령령 제36728호) — 정액급식비 월 16만원(제18조), 직급보조비(별표 15),
+            수당: 공무원수당 등에 관한 규정({ALLOWANCE_DECREE_2027?.basis ?? "대통령령 제36728호"}) — 정액급식비 월 16만원(제18조), 직급보조비(별표 15),
             가족수당(제10조·별표 5, 자녀를 제외한 부양가족 4명 이내), 정근수당·가산금(별표 2), 명절휴가비 60%(제18조의3), 교직수당(별표 11),
-            위험근무수당(별표 8·9), 시간외근무수당 = 기준호봉 봉급 × 55%(8급 이하 60%) ÷ 209 × 150%(제15조·별표 12). 일반직 기본 10시간은
+            위험근무수당(별표 8·9), 시간외근무수당 = 기준호봉 봉급 × {RULES.overtimeRateBase === RULES.overtimeRateLow ? "60%" : "55%(8급 이하 60%)"} ÷ 209 × 150%(제15조·별표 12). 일반직 기본 10시간은
             월 15일 이상 출근 시 지급되는 정액분(인사혁신처 공무원보수 등의 업무지침).
           </li>
           <li>
@@ -702,8 +778,8 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
             기준으로 매년 5월 정해집니다.
           </li>
           <li>
-            건강보험·장기요양: 기준소득월액(추정)을 보수월액으로 보고 직장가입자 요율(건강보험 {RATE_TEXT(INSURANCE_RATES_2026.HEALTH_INSURANCE)}, 장기요양 = 건강보험료의{" "}
-            {RATE_TEXT(INSURANCE_RATES_2026.LONG_TERM_CARE_RATIO)}) 적용. 공무원은 고용보험 적용 제외.
+            건강보험·장기요양: 기준소득월액(추정)을 보수월액으로 보고 직장가입자 요율(건강보험 {RATE_TEXT(RATES.HEALTH_INSURANCE)}, 장기요양 = 건강보험료의{" "}
+            {RATE_TEXT(RATES.LONG_TERM_CARE_RATIO)}) 적용. 공무원은 고용보험 적용 제외.
           </li>
           <li>
             소득세: 근로소득 간이세액표(소득세법 시행령 별표 2) — 공제대상가족 = 본인 + 배우자 + 자녀 + 기타 부양가족(소득요건 충족 가정), 8~20세 자녀 공제
@@ -723,7 +799,7 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
           2026 공무원 봉급표
         </Link>
         <Link href="/civil-servant-pay-2027" className="text-electric hover:underline">
-          2027 봉급표 전망
+          {CIVIL_PAY_YEAR === 2027 ? "2027 봉급표" : "2027 봉급표 전망"}
         </Link>
         <Link href="/teacher-pay-2026" className="text-electric hover:underline">
           교사 호봉표

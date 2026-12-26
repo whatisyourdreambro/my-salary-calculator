@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import type { ComponentType } from "react";
 
 export const CALC_ARTICLES: Readonly<Record<string, ComponentType>> = {
+  "/calc/civil-servant-net-pay": dynamic(() => import("@/components/calc-articles/civil-servant-net-pay")),
   "/calc/hd-hyundai-bonus": dynamic(() => import("@/components/calc-articles/hd-hyundai-bonus")),
 };
 

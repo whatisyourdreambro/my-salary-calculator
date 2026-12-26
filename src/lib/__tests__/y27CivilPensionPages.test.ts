@@ -5,8 +5,18 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/calc/civil-servant-net-pay" }));
+// 2027 봉급표가 공포되기 전의 화면을 본다 — 공포 뒤에는 미리보기가 '2026년보다 얼마 늘었나'로 바뀐다(pay2027Rehearsal.test.ts)
+vi.mock("@/lib/payTablesFull2027", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/payTablesFull2027")>()),
+  PAY_FULL_2027: null,
+}));
+vi.mock("@/lib/civilServantAllowances2027", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/civilServantAllowances2027")>()),
+  ALLOWANCE_DECREE_2027: null,
+}));
 
 import CivilNetPayClient from "@/app/calc/civil-servant-net-pay/Client";
+import CivilNetPayPage from "@/app/calc/civil-servant-net-pay/page";
 import BasicPensionCalculator from "@/app/basic-pension-2026/Client";
 import { CIVIL_DEFAULT_INPUT, computeCivilNetPay, previewCivilNetPay2027 } from "@/lib/civilServantNetPay";
 
@@ -24,9 +34,9 @@ describe("2027 예산 통과(2026-12-02) 뒤 문구 — 공포 전후 어느 날
   });
 
   it("실수령 계산기 FAQ 는 예산 통과일과 확정 방법을 함께 적는다", () => {
-    const src = visible("src/app/calc/civil-servant-net-pay/page.tsx");
-    expect(src).toContain("2027년 예산(총보수 ${RAISE} 인상)은 2026년 12월 2일 국회를 통과했습니다.");
-    expect(src).toContain("직급·호봉별 봉급표는 국무회의 의결과 공포로 확정됩니다.");
+    const html = renderToStaticMarkup(createElement(CivilNetPayPage));
+    expect(html).toContain("총보수 3.9% 인상이 담긴 2027년 예산이 2026년 12월 2일 국회를 통과했고");
+    expect(html).toContain("급수·호봉별 금액은 공무원보수규정이 공포되면 확정됩니다.");
   });
 });
 
@@ -38,8 +48,8 @@ describe("실수령 계산기 2027 미리보기의 '2026 대비'", () => {
 
   it("기준소득월액을 직접 입력해도 2026 쪽을 추정 기준으로 놓고 비교한다", () => {
     const src = read("src/app/calc/civil-servant-net-pay/Client.tsx");
-    expect(src).toContain("computeCivilNetPay({ ...effective, baseIncomeOverride: null }) : r");
-    expect(src).toContain("p27.net - r26Estimated.net");
+    expect(src).toContain("effective.baseIncomeOverride ? computeCivilNetPay({ ...effective, baseIncomeOverride: null }, { year: CIVIL_PAY_YEAR, month }) : r");
+    expect(src).toContain("p27.net - estimated.net");
     expect(src).not.toContain("p27.net - r.net");
   });
 });

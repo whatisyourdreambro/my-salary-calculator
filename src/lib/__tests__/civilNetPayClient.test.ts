@@ -4,6 +4,7 @@
 // (2026-08-16 광고 위 UI 사건 규칙). 해시 프리셋(#teacher 등)은 하이드레이션 뒤 상태만 바꾸므로,
 // 다섯 직종 모두 광고 위 마크업의 행·칸·결과 행 수와 '높이에 영향을 주는 클래스' 순서가 같아야 한다.
 // 또한 계측(calc_type)과 서버 렌더 기본값(골든 A = 9급 1호봉 실수령 2,218,140원)을 고정한다.
+// 2027 봉급표가 공포되기 전의 화면을 본다 — 공포 뒤에도 광고 위 칸과 줄 수가 같은지는 pay2027Rehearsal.test.ts 가 본다.
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -12,6 +13,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/calc/civil-servant-net-pay" }));
+vi.mock("@/lib/payTablesFull2027", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/payTablesFull2027")>()),
+  PAY_FULL_2027: null,
+}));
+vi.mock("@/lib/civilServantAllowances2027", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/civilServantAllowances2027")>()),
+  ALLOWANCE_DECREE_2027: null,
+}));
 
 import CivilNetPayClient from "@/app/calc/civil-servant-net-pay/Client";
 import { computeCivilNetPay, CIVIL_DEFAULT_INPUT, type CivilKind } from "@/lib/civilServantNetPay";
@@ -80,6 +89,26 @@ describe("공무원 실수령액 계산기 — 광고 위 고정 높이", () => 
     expect(aboveAd(html)).toContain("2,218,140원");
     expect(aboveAd(html)).toContain("2,607,490원");
     expect(html).not.toMatch(/NaN|undefined|Infinity/);
+  });
+
+  it("'어느 달' 고르기는 비어 있던 칸에 들어가고 기본값은 일반 달이다 — 교원과 병사에는 없다", () => {
+    // 칸 수는 그대로 10개(위 시험), 일반직은 두 번째 빈칸, 경찰·소방은 하나 남은 빈칸이 바뀌었다
+    const EMPTY: Record<CivilKind, number> = { general: 1, teacher: 0, police: 0, fire: 0, soldier: 3 };
+    for (const kind of KINDS) {
+      expect(count(blocks[kind], "추가 항목 없음"), kind).toBe(EMPTY[kind]);
+      const select = /<select id="civ-month"[^>]*>([\s\S]*?)<\/select>/.exec(blocks[kind])?.[1];
+      if (kind === "teacher" || kind === "soldier") {
+        expect(select, kind).toBeUndefined();
+        continue;
+      }
+      expect([...select!.matchAll(/<option value="([^"]+)"( selected="")?>([^<]+)<\/option>/g)].map(([, value, on, label]) => [value, Boolean(on), label]), kind).toEqual([
+        ["regular", true, "일반 달"],
+        ["january", false, "1월(정근수당)"],
+        ["february", false, "2월(명절휴가비)"],
+      ]);
+      expect(blocks[kind]).toContain('for="civ-month"');
+      expect(blocks[kind]).toContain("월 실수령액");
+    }
   });
 
   it("병사 프리셋은 공제 0원을 숨기지 않고 표시한다", () => {
