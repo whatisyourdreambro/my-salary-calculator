@@ -444,7 +444,7 @@ export const glossaryData: GlossaryItem[] = [
  relatedNote: "물가를 이기는 자산 증식 계획은 복리 계산기로 세워보세요.",
  relatedLinks: [
  { label: "복리 계산기", href: "/tools/finance/compound" },
- { label: "2026 연봉 인상률 가이드", href: "/salary-raise-2026" },
+ { label: "2027년 연봉 인상률", href: "/salary-raise-2026" },
  ]
  },
  {

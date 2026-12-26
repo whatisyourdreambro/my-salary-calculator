@@ -26,7 +26,7 @@ import NewEmployeeSalaryPage from "@/app/new-employee-salary-2026/page";
 import SalaryRaisePage from "@/app/salary-raise-2026/page";
 import { guideCards } from "@/lib/guidesMeta.generated";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
-import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
+import { CURRENT_INSURANCE_RATES, CURRENT_RATES_YEAR } from "@/config/currentRates";
 
 const read = (file: string) => readFileSync(resolve(process.cwd(), file), "utf8");
 const renderJob = async (slug: string) => renderToStaticMarkup(await JobPage({ params: Promise.resolve({ slug }) }));
@@ -102,7 +102,7 @@ describe("/salary-raise-2026 — 2027년 비교 인상률", () => {
 
   it("표는 마지막 광고 아래에 있고 세후 월급은 엔진 값과 같다", () => {
     expect(tail.startsWith('data-test-ad="multiplex"')).toBe(true);
-    const net = (salary: number) => calculateSalary2026(salary, 200_000, 1, 0, INSURANCE_RATES_2026).netPay;
+    const net = (salary: number) => calculateSalary2026(salary, 200_000, 1, 0, CURRENT_INSURANCE_RATES).netPay; // 2026-12-26 현행 요율 포인터로
     for (const pct of [3.7, 3.9, 3.6, 3.0]) {
       const gain = Math.round((net(50_000_000 * (1 + pct / 100)) - net(50_000_000)) / 1000) * 1000;
       expect(tail).toContain(`${pct.toFixed(1)}%`);
@@ -110,18 +110,11 @@ describe("/salary-raise-2026 — 2027년 비교 인상률", () => {
     }
     const text = tail.replace(/<[^>]+>/g, "");
     expect(text).toContain("2027년 시급 10,700원");
-    expect(text).toContain("요율이 4.75%에서 5.0%로 올라");
+    if (CURRENT_RATES_YEAR === 2026) expect(text).toContain("요율이 4.75%에서 5.0%로 올라");
+    else expect(text).not.toContain("5.0%로 올라");
   });
 
-  it("FAQ 의 이직·내부 승진 5년 합계 차이(약 1,150만원)가 산식과 맞는다", () => {
-    const total = (first: number, later: number) => {
-      let salary = 5000 * (1 + first);
-      let sum = salary;
-      for (let i = 0; i < 4; i++) sum += salary *= 1 + later;
-      return sum;
-    };
-    const gap = Math.round((total(0.08, 0.08) - total(0.15, 0.03)) / 10) * 10;
-    expect(gap).toBe(1150);
-    expect(html).toContain("약 1,150만원 더 많습니다");
+  it("근거 없는 상황별 인상률과 이직·승진 비교 계산은 남기지 않는다 (2026-12-26 공식 통계로 바꿈)", () => {
+    expect(html).not.toMatch(/7~12%|10~20%|20~40%|3~6%|1,150만원/);
   });
 });

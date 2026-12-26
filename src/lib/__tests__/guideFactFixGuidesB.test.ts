@@ -70,7 +70,8 @@ const SPLIT_PINS: Record<string, SplitPin> = {
   "sk-hynix-employee-bonus-stock": { segs: 3, splitH2: [1, 3], side: "over", readingMinutes: 5 },
   "semiconductor-cycle-2026": { segs: 2, splitH2: [2], side: "under", readingMinutes: 4 },
   "chip-stock-tax-guide": { segs: 2, splitH2: [2], side: "under", readingMinutes: 3 },
-  "job-change-salary-jump-2026": { segs: 2, splitH2: [3], side: "under", readingMinutes: 3 },
+  // 2026-12-26 공식 통계로 새로 씀 — 4,000자를 넘겨 본문 속 광고가 두 곳이 됐다(글 끝에서 두 광고가 이어지던 것이 풀림, 모든 폭에서 광고가 위로)
+  "job-change-salary-jump-2026": { segs: 3, splitH2: [2, 4], side: "over", readingMinutes: 5 },
   "stock-options-rsu-valuation": { segs: 2, splitH2: [3], side: "under", readingMinutes: 3 },
   "isa-account-guide": { segs: 3, splitH2: [2, 4], side: "over", readingMinutes: 6 },
   "us-treasury-bond": { segs: 3, splitH2: [2, 5], side: "over", readingMinutes: 6 },
@@ -147,8 +148,8 @@ const FACT_PINS: Array<[string, string[], string[]]> = [
   // GB-11 재직 중 스톡옵션 행사이익·RSU 는 근로소득(소득세법 시행령 §38①17호)
   ["samsung-employee-rsu-stock", ["RSA. OPI 일부를 주식으로 받고 1년(사장 2년) 매도 제한.", "받는 때의 시가로 근로소득세를 냅니다"], ["부여. 양도소득세 적용.", "임원 2년"]],
   ["stock-options-rsu-valuation", ["행사 시 근로소득 과세", "1년 보유 후 매도가 절세 효과 없음(대주주 예외)"], ["행사 시 차익에 양도세", "절세 효과 있음(국가별 다름)"]],
-  // GB-35 출처 없는 인상률을 통계처럼 쓰지 않는다(추정 금지 원칙)
-  ["job-change-salary-jump-2026", ["직군별 이직 통념 인상률 (2026 기준)", "<th>이직 인상률 통념</th>"], ["이직 평균 인상률"]],
+  // GB-35 출처 없는 인상률을 통계처럼 쓰지 않는다(추정 금지 원칙) — 2026-12-26 통념 표를 빼고 국가데이터처 일자리이동통계로 바꿨다
+  ["job-change-salary-jump-2026", ["알려 주는 공식 통계는 없습니다", "직군이나 연차마다 이직 인상률을 내는 통계도 없습니다", "<strong>57.8%가 올랐고</strong>"], ["이직 평균 인상률", "통념", "15~30% 점프", "골든타임", "20~35%"]],
   // GB-13: 공식 FOMC 성명(2026-12-09)의 결정일·인상폭·목표범위를 고정하고, 이후 전망과 구분.
   ["us-treasury-bond", ["2026년 12월 9일 FOMC 성명", "0.25%p 인상해 4.00~4.25%", "이후 인상·동결·인하 전망은 별개", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"], ["8월 현재까지", "인하 재개와 인상 리스크가 공존", "3.75~4.00%"]],
   // GB-22: 이자만 비교한 예시와 현행 채무자회생법 §579·§611, 금융위 대환대출 신용점수 안내를 구분한다.

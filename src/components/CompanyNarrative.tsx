@@ -294,7 +294,7 @@ export default function CompanyNarrative({ company }: Props) {
             </Link>
           </li>
           <li>
-            {/* 이 회사나 같은 업종을 다룬 글이 있으면 그 글로 (없으면 협상 글) */}
+            {/* 이 회사나 같은 업종을 다룬 글이 있으면 그 글로 (없으면 이직 통계 글) */}
             <Link href={`/guides/${ownGuide.slug}`} className="text-electric hover:underline">
               {ownGuide.label}
             </Link>

@@ -466,20 +466,20 @@ const rentalDispute = `
 `;
 
 const workContractCheck = `
-<p class="lead">근로계약서 체결 시 반드시 확인할 7가지: 임금 구성·근무시간·휴일·연차·복지·해고 사유·근속 보상. 누락 시 사업주 500만원 이하 벌금.</p>
-<h2 class="mt-12 text-2xl font-bold text-primary">📋 근로계약서 필수 7항목</h2>
-<ol class="space-y-2 mt-4">
-<li><strong>① 임금 구성</strong>: 기본급·수당·상여 명시. 포괄임금제 시 고정 OT 시간 명시.</li>
-<li><strong>② 근무시간</strong>: 주 40시간·1일 8시간 기준. 야간·휴일·연장 가능 여부.</li>
-<li><strong>③ 휴일·휴가</strong>: 주 1회 유급 휴일, 연차 15일+.</li>
-<li><strong>④ 4대 보험</strong>: 가입 여부 명시.</li>
-<li><strong>⑤ 시용기간</strong>: 명시 + 시용 기간 임금.</li>
-<li><strong>⑥ 해고 절차</strong>: 30일 전 통지·예고수당.</li>
-<li><strong>⑦ 비밀유지·경업금지</strong>: 별도 합의서.</li>
-</ol>
-<h2 class="mt-12 text-2xl font-bold text-primary">⚠️ 미체결 시</h2>
-<p>근로계약서 미작성·미교부 시 사업주 500만원 이하 벌금. 임금 분쟁에 대비해 계약 내용과 실제 근무·급여 자료를 보관하세요.</p>
-<div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/" class="text-primary underline">연봉 실수령액 계산기</a></li></ul></div>
+<p class="lead">법이 서면으로 주라고 한 것은 <strong>근로계약</strong>의 조건입니다. 연봉계약서는 그 가운데 임금만 따로 적은 문서라, 근로계약서에 임금 내용이 다 있으면 없어도 됩니다.</p>
+<h2>📋 두 문서의 차이</h2>
+<table class="w-full text-sm sm:break-keep">
+<thead><tr><th scope="col">구분</th><th scope="col">근로계약서</th><th scope="col">연봉계약서</th></tr></thead>
+<tbody>
+<tr><td>법</td><td>서면으로 줘야 함(근로기준법 제17조)</td><td>따로 정한 것 없음</td></tr>
+<tr><td>내용</td><td>임금, 근로시간, 휴일, 연차</td><td>그해 연봉과 적용 기간</td></tr>
+<tr><td>다시 쓰는 때</td><td>조건이 바뀔 때</td><td>연봉이 바뀔 때</td></tr>
+<tr><td>기간이 끝나면</td><td>계약직은 끝나는 것이 원칙</td><td>정규직은 계속 다님</td></tr>
+</tbody>
+</table>
+<h2>✍️ 서명하지 않거나 받지 못했다면</h2>
+<p><strong>서명하지 않아도</strong> 저절로 해고되지 않습니다. 새로 합의할 때까지 작년 연봉이 이어지는 것이 원칙입니다. 계약직과, 평가로 연봉을 깎는 제도가 이미 있는 회사는 다릅니다. 깎인 금액이 적혀 있다면 <a href="/guides/salary-negotiation-secret">연봉 삭감의 기준</a>부터 보세요.</p>
+<p><strong>연봉이 바뀌었는데 서면을 못 받았다면</strong> 회사에 요청하세요. 주지 않은 회사는 500만원 이하 벌금입니다(근로기준법 제114조).</p>
 `;
 
 const dismissalProcedure = `
@@ -798,7 +798,7 @@ export const hotNewsDeepDive: Guide[] = [
   { slug: "property-downsizing-1home-2026", title: "다운사이징 1주택 비과세 — 15억 → 7억 차액 8억 노후자금", description: "강남 1주택 15억 매도(비과세 12억 + 80% 공제) → 강북 7억 매수. 차액 8억 노후 자금 + 양도세 200만원.", category: "부동산", tags: ["다운사이징", "1주택비과세", "양도세", "노후", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: propertyDownsizing, lang: "ko" },
   // 법률·실용 10편
   { slug: "rental-dispute-protection-2026", title: "임대차 분쟁 5가지 — 보증금 반환·묵시적 갱신·차임 인상", description: "보증금은 퇴거와 동시 반환 + 5% 인상 상한 + 묵시적 갱신. 대항력·우선변제권 확보 + 분쟁조정위원회 조정.", category: "기초", tags: ["임대차", "보증금", "임차인권리", "분쟁조정", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: rentalDispute, lang: "ko" },
-  { slug: "work-contract-check-7-2026", title: "근로계약서 필수 7항목 — 미체결 시 사업주 500만원 벌금", description: "임금구성·근무시간·휴일·4대보험·시용기간·해고절차·비밀유지. 미체결 시 사업주 500만원 이하 벌금.", category: "커리어", tags: ["근로계약서", "근로기준법", "임금", "해고", "2026"], level: "중급", publishedDate: "2026-05-23",
+  { slug: "work-contract-check-7-2026", title: "연봉 계약서와 근로계약서 차이, 사인 안 하면?", description: "연봉계약서는 임금만 따로 적은 문서입니다. 서명하지 않아도 저절로 해고되지 않습니다.", category: "커리어", tags: ["근로계약서", "근로기준법", "임금", "해고", "2026"], level: "중급", publishedDate: "2026-05-23",
     modifiedDate: "2026-10-03", views: 0, content: workContractCheck, lang: "ko" },
   { slug: "dismissal-procedure-2026", title: "부당해고 — 3개월 이내 노동위원회 구제신청 + 복직 + 임금", description: "정당 사유 + 30일 전 통지 필수. 부당해고 시 노동위원회 구제신청 → 복직 + 그동안 임금 보상.", category: "커리어", tags: ["해고", "부당해고", "노동위원회", "예고수당", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: dismissalProcedure, lang: "ko" },
   { slug: "wage-delayed-claim-2026", title: "임금체불 신고·대지급금·생계비 융자 — 신청 방법과 기한", description: "노동포털 진정 준비, 대지급금과 대출의 차이, 생계비 융자 금리·기한을 확인하세요. 지연이자와 조건부 손해배상, 시효도 구분합니다.", category: "커리어", tags: ["임금체불", "노동포털", "대지급금", "생계비 융자", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-09", views: 0, content: wageDelayed, lang: "ko" },

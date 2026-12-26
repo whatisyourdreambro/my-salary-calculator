@@ -77,91 +77,84 @@ export const negotiationGuides = [
 
  {
  slug: "job-change-salary-jump-2026",
- title: "이직으로 연봉 30% 점프하는 법: 이직 타이밍과 직군별 인상률",
- description: "이직 시 연봉 인상률 15~30%, 직군별 인상폭, 3년차·5년차 골든타임. 카운터오퍼 vs 새 회사 결정법.",
+ title: "이직 연봉 인상률 평균: 열에 여섯은 올랐다",
+ description: "공식 평균은 없습니다. 2024년 이직자의 57.8%는 더, 41.3%는 덜 받았습니다.",
  category: "커리어",
  tags: ["이직", "연봉 점프", "이직 타이밍", "카운터오퍼"],
  level: "중급" as const,
  publishedDate: "2026-04-15",
  views: 0,
  content: `
-<p class="lead">한 회사에 머무르면 매년 <strong>3~5% 인상</strong>이 보통. 하지만 이직하면 <strong>15~30% 점프</strong>가 일반적입니다. 같은 능력이라도 회사가 바뀌면 가치 평가가 달라지기 때문입니다.</p>
+<p class="lead">이직하면 연봉이 평균 몇 % 오르는지 알려 주는 공식 통계는 없습니다. 대신 회사를 옮긴 사람의 월급을 앞 해와 견준 통계가 있습니다. 2024년에는 <strong>57.8%가 올랐고</strong>, 그 절반쯤은 오른 돈이 한 달 50만원 미만이었습니다.</p>
 
-<h2>📊 직군별 이직 통념 인상률 (2026 기준)</h2>
-<div class="bg-secondary/30 p-6 rounded-xl mt-6 border border-primary/10">
+<h2>📊 나이별 이직 뒤 월급</h2>
 <table class="w-full text-sm">
-<thead><tr><th>직군</th><th>이직 인상률 통념</th></tr></thead>
+<thead><tr><th scope="col">나이</th><th scope="col">월급이 오른 사람</th><th scope="col">줄어든 사람</th></tr></thead>
 <tbody>
-<tr><td>IT 개발자 (백엔드/프론트)</td><td>20~35%</td></tr>
-<tr><td>데이터·AI 엔지니어</td><td>25~40%</td></tr>
-<tr><td>마케팅 (퍼포먼스/그로스)</td><td>15~25%</td></tr>
-<tr><td>금융 (PB·증권)</td><td>10~20%</td></tr>
-<tr><td>경영기획·HR</td><td>10~15%</td></tr>
-<tr><td>외국계 → 국내 (또는 반대)</td><td>20~50%</td></tr>
+<tr><td><strong>전체</strong></td><td><strong>57.8%</strong></td><td>41.3%</td></tr>
+<tr><td>15~29세</td><td><strong>63.1%</strong></td><td>36.1%</td></tr>
+<tr><td>30대</td><td><strong>61.4%</strong></td><td>37.9%</td></tr>
+<tr><td>40대</td><td><strong>57.8%</strong></td><td>41.4%</td></tr>
+<tr><td>50대</td><td><strong>53.7%</strong></td><td>45.3%</td></tr>
+<tr><td>60세 이상</td><td><strong>52.4%</strong></td><td>46.0%</td></tr>
 </tbody>
 </table>
-</div>
+<p>국가데이터처가 회사를 옮긴 상시 임금근로자 214만 5천 명의 2023년 12월과 2024년 12월 세전 월급을 견준 값입니다. 일용직과 자영업으로 바꾼 사람은 빠집니다.</p>
+<p>2025년에 <a href="/salary-raise-2026">평균 월급이 3.1% 올랐듯이</a> 같은 회사에 남아도 월급은 오를 수 있습니다. 이 표만으로 이직이 낫다고 할 수는 없습니다.</p>
 
-<h2>⏰ 이직 골든타임 — 3년차와 5년차</h2>
-<h3>3년차</h3>
-<p>실무 경험은 충분, 신입 티는 벗었지만 시장에 신선함. 회사가 가장 채용하고 싶어하는 시점. <strong>20~30% 점프 가능성 가장 높음</strong>.</p>
+<h2>💰 한 달에 얼마나 달라졌나</h2>
+<table class="w-full text-sm">
+<thead><tr><th scope="col">달라진 금액</th><th scope="col">오른 사람</th><th scope="col">줄어든 사람</th></tr></thead>
+<tbody>
+<tr><td>25만원 미만</td><td><strong>17.1%</strong></td><td>12.5%</td></tr>
+<tr><td>25만~50만원</td><td><strong>11.4%</strong></td><td>7.2%</td></tr>
+<tr><td>50만~100만원</td><td><strong>12.8%</strong></td><td>8.0%</td></tr>
+<tr><td>100만~200만원</td><td><strong>9.8%</strong></td><td>6.6%</td></tr>
+<tr><td>200만원 이상</td><td><strong>6.6%</strong></td><td>7.0%</td></tr>
+</tbody>
+</table>
+<p>2024년에 옮긴 사람 전체를 100%로 본 비율입니다. 한 달 100만원 이상 오른 사람은 <strong>16.4%</strong>, 100만원 이상 줄어든 사람은 <strong>13.6%</strong>입니다.</p>
 
-<h3>5년차</h3>
-<p>전문성 인정, 리딩 경험 시작. 시니어급으로 점프 가능. 직급이 한 단계 올라가는 이직이라면 30% 이상도 가능.</p>
+<h2>🔎 옮기기 전 월급별로 보면</h2>
+<table class="w-full text-sm">
+<thead><tr><th scope="col">옮기기 전 월급</th><th scope="col">오른 사람</th><th scope="col">줄어든 사람</th></tr></thead>
+<tbody>
+<tr><td>100만원 미만</td><td><strong>83.0%</strong></td><td>14.9%</td></tr>
+<tr><td>100만원대</td><td><strong>75.6%</strong></td><td>23.5%</td></tr>
+<tr><td>200만원대</td><td><strong>62.3%</strong></td><td>36.5%</td></tr>
+<tr><td>300만원대</td><td><strong>50.8%</strong></td><td>48.7%</td></tr>
+<tr><td>400만원대</td><td><strong>47.8%</strong></td><td>51.6%</td></tr>
+<tr><td>500만원 이상</td><td><strong>37.9%</strong></td><td>61.6%</td></tr>
+</tbody>
+</table>
+<p>월급이 높을수록 오른 사람이 적습니다. 월급이 줄어든 이동에는 근로시간이나 출퇴근 거리를 보고 스스로 고른 경우도 들어 있습니다.</p>
 
-<h3>피해야 할 시점</h3>
+<h2>🏢 중소기업에서 대기업으로</h2>
+<p>2024년에 중소기업을 떠나 회사를 옮긴 275만 3천 명 가운데 대기업으로 간 사람은 <strong>11.8%</strong>(32만 6천 명)입니다. 81.4%는 다시 중소기업으로 갔습니다.</p>
+<table class="w-full text-sm">
+<thead><tr><th scope="col">나이</th><th scope="col">중소기업을 떠난 사람</th><th scope="col">대기업으로 간 비율</th></tr></thead>
+<tbody>
+<tr><td>15~29세</td><td>56만 4천 명</td><td><strong>16.3%</strong></td></tr>
+<tr><td>30대</td><td>59만 7천 명</td><td><strong>13.2%</strong></td></tr>
+<tr><td>40대</td><td>51만 1천 명</td><td><strong>11.5%</strong></td></tr>
+<tr><td>50대</td><td>56만 9천 명</td><td><strong>10.5%</strong></td></tr>
+<tr><td>60세 이상</td><td>51만 1천 명</td><td><strong>7.2%</strong></td></tr>
+</tbody>
+</table>
+<p>자영업자까지 든 등록취업자를 셌고, 중견기업은 대기업에 들어 있습니다. 규모를 옮길 때 월급이 얼마나 달라지는지는 이 통계에 없습니다.</p>
+
+<h2>❓ 이직하면 15~30% 오른다?</h2>
+<p>공식 근거가 없습니다. 직군이나 연차마다 이직 인상률을 내는 통계도 없습니다. 청년 3,999명을 분석한 논문 한 편은 이직이 한 번 늘 때 임금이 평균 4.78% 오른다고 추정했습니다(한국고용정보원 학술대회, <a href="https://biz.heraldcorp.com/article/10771085" target="_blank" rel="noopener noreferrer">2026년 6월 보도</a>). 전공과 성별에 따라 차이가 컸습니다.</p>
+
+<h2>✅ 옮기기 전에 확인할 것</h2>
 <ul>
-<li>1~2년차 (경력 너무 짧아 신입 대우)</li>
-<li>10년차 이상 (특정 회사 최적화로 시장성 떨어질 수 있음)</li>
-<li>회사 성과급 직전 (받고 떠나는 게 유리)</li>
+<li><strong>서면이 먼저</strong>: 연봉과 입사일이 적힌 문서를 받은 뒤에 다니는 회사에 사직을 말합니다. 입사일과 임금을 정한 기록이 없으면 채용이 취소돼도 보호받기 어렵습니다(고용노동부 2026년 6월 답변)</li>
+<li><strong>합격 취소는 해고</strong>: 직원 5명 이상 회사는 합격을 통보한 뒤 정당한 이유 없이 취소할 수 없습니다. 취소하면 3개월 안에 노동위원회에 <a href="/guides/dismissal-procedure-2026">구제를 신청</a>할 수 있습니다(근로기준법 제23조, 제28조)</li>
+<li><strong>공고와 다른 연봉</strong>: 직원 30명 이상 회사는 채용한 뒤 공고의 조건을 정당한 이유 없이 불리하게 바꿀 수 없습니다(채용절차법 제4조)</li>
+<li><strong>세후로 견주기</strong>: 기본급, 확정 상여, 성과급을 나눠 적고 <a href="/calc/offer-compare">이직 오퍼 비교 계산기</a>에 넣습니다</li>
+<li><strong>실업급여는 없음</strong>: 다른 회사로 옮기려고 스스로 그만두면 받을 수 없습니다(고용보험법 제58조제2호)</li>
 </ul>
-
-<h2>🚀 이직 5단계 전략</h2>
-<h3>1. 6개월 전 시장 조사</h3>
-<p>잡플래닛·블라인드·머니샐러리에서 동일 직군 연봉 조사. 본인 시장가치 ±10% 범위 파악.</p>
-
-<h3>2. 이력서·포트폴리오 정량화</h3>
-<p>"마케팅 진행" → "마케팅 캠페인 N건 진행, ROAS 350% 달성, 매출 N억 기여". <strong>모든 성과를 숫자로 변환</strong>.</p>
-
-<h3>3. 평행 면접 — 최소 3개사 동시 진행</h3>
-<p>한 회사만 면접 보면 협상 카드 없음. <strong>최소 3개사를 평행 진행</strong>하여 카운터오퍼 카드 확보.</p>
-
-<h3>4. 카운터오퍼 활용</h3>
-<p>최종 단계에서 다른 회사 오퍼를 솔직히 공유 → 회사가 매칭 또는 +α 제안. 거짓말 금지.</p>
-
-<h3>5. 사인 전 패키지 검토</h3>
-<p>연봉만 보지 말고 RSU·사이닝·휴가일·재택일을 종합 비교. 연봉 -500만이라도 RSU 1억이면 이득.</p>
-
-<h2>💼 카운터오퍼 vs 새 회사 — 결정법</h2>
-<p>현재 회사가 카운터오퍼(연봉 매칭+α)를 제안하면 어떻게 결정할까?</p>
-<div class="bg-card p-6 rounded-xl border border-border shadow-sm">
-<p><strong>카운터오퍼 받지 말라는 의견 (대다수):</strong></p>
-<ul>
-<li>이미 떠나려 했다는 사실은 영원히 기록됨</li>
-<li>승진·중요 프로젝트에서 배제될 가능성</li>
-<li>동일 회사에서 연봉 인상은 일시적, 기본급 구조는 그대로</li>
-<li>1~2년 후 다시 이직 시 카운터오퍼 후 머무른 이력은 부정적</li>
-</ul>
-<p class="mt-4"><strong>예외 — 카운터오퍼 받아도 좋은 경우:</strong></p>
-<ul>
-<li>이직 동기가 단순 연봉뿐이고, 새 회사 일이 별로</li>
-<li>현 회사가 직급 승진까지 함께 제안</li>
-<li>업계 시장이 안 좋아 새 회사 안정성이 낮을 때</li>
-</ul>
-</div>
-
-<h2>⚠️ 흔한 실수 5가지</h2>
-<ul>
-<li><strong>"회사에 미안해서" 이직 못 함</strong> → 회사는 본인 없어도 돌아감. 본인 커리어가 우선</li>
-<li><strong>지금 연봉 솔직히 공개</strong> → 새 회사가 "현재 연봉 +10% 정도면 충분"이라 판단. 시장 가격으로 협상하라</li>
-<li><strong>오퍼 1개로 결정</strong> → 협상 카드 없음. 최소 3개사 평행 진행</li>
-<li><strong>면접 1~2시간 후 즉답</strong> → 1주일 검토 시간 요구는 정상</li>
-<li><strong>퇴사 통보 후 카운터오퍼 받기</strong> → 신뢰 파탄, 모든 카드 잃음</li>
-</ul>
-
-<h2>📝 결론</h2>
-<p>이직은 인생에서 몇 안 되는 큰 협상 기회입니다. <strong>준비된 사람만 30% 점프하고, 안 된 사람은 5%에서 끝납니다</strong>. 본인 직군 평균을 미리 파악하고, 평행 면접으로 협상 카드를 확보하세요.</p>
-<p>회사별 평균 연봉 비교는 <a href="/salary-db">회사별 연봉 데이터베이스</a>에서 가능합니다.</p>
+<p>옮길 곳은 <a href="/salary-db/listed/top-raise">상장사 연봉 인상률 순위</a>와 <a href="/career-stages-2026">연차별 평균 연봉</a>에서 견줘 보세요.</p>
 `.trim(),
  },
 

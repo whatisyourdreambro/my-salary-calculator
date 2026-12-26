@@ -82,8 +82,8 @@ const rawGuides = [
  },
  {
  slug: "salary-negotiation-secret",
- title: "연봉협상 필승 전략: '얼마 원하세요?'에 대한 모범 답안 🗣️",
- description: "협상 테이블에서 절대 쫄지 않는 법! 내 몸값을 20% 이상 점프시키는 구체적인 대화 스크립트와 타이밍.",
+ title: "연봉 동결·삭감, 어디까지 되고 언제 안 되나",
+ description: "동결은 불법이 아닙니다. 계약한 연봉을 깎으려면 본인 동의가 있어야 하는 것이 원칙입니다.",
  category: "연봉",
  tags: ["연봉협상", "커리어", "처우협의"],
  level: "중급",
@@ -431,6 +431,12 @@ const guideMetaDescriptions: Record<string, string> = {
  "year-end-tax-2026": "2026년 귀속 연말정산 공제 한도를 표 하나로 봅니다. 연금계좌 900만원, 월세 1,000만원, 카드 300만원과 공제율, 2027년 1월 15일 간소화가 열린 뒤 할 일과 따로 챙길 서류까지 정리했습니다.",
  // 연말정산 간소화 글(2026-12-26) — 화면 요약은 뒤 문장을 줄여 쓴다(autumn-2026-season.ts 주석). 날짜는 제목과 리드에 있다
  "hometax-year-end-preview-2026": "연말정산 간소화는 2027년 1월 15일(금)에 열리고 일괄제공 동의는 19일(화)까지입니다. 이직, 퇴사, 부모님 자료처럼 경우별로 할 일과 동의 순서를 정리했습니다.",
+ // 연봉협상 철 글 네 편(2026-12-26) — 화면 요약은 카드 폭과 태그 목록 때문에 짧게 두고, 퇴사·실업급여 같은 찾는 말은 검색 설명에만 쓴다.
+ // 숫자는 본문·src/data/payRaiseStats.ts 와 같다(y27RaisePages.test.ts)
+ "job-change-salary-jump-2026": "이직 연봉 인상률의 공식 평균은 없습니다. 2024년에 회사를 옮긴 직장인의 57.8%는 월급이 올랐고 41.3%는 줄었습니다. 나이, 금액, 옮기기 전 월급별 표와 처우를 정할 때 확인할 것을 정리했습니다.",
+ "salary-negotiation-real-scripts-2026": "연봉협상이 결렬돼도 새로 합의할 때까지 작년 연봉이 이어지는 것이 원칙입니다. 결렬만으로는 실업급여를 받을 수 없고 계약직은 기준이 다릅니다. 퇴사 전에 볼 표와 다시 협상할 때 쓸 말을 정리했습니다.",
+ "salary-negotiation-secret": "연봉 동결은 불법이 아니지만, 계약한 연봉을 깎으려면 본인 동의가 있어야 하는 것이 원칙입니다. 서명 없이 깎이는 예외 세 가지, 통보를 받았을 때 할 일, 퇴사와 실업급여의 20% 기준을 정리했습니다.",
+ "work-contract-check-7-2026": "연봉 계약서와 근로계약서의 차이를 표로 정리했습니다. 연봉계약서는 임금만 따로 적은 문서입니다. 사인하지 않아도 정규직은 저절로 해고되지 않습니다. 서명 전에 볼 다섯 줄과 계약서를 못 받았을 때 할 일도 있습니다.",
  // META-07 2차 (2026-11-15 SEASONC, lib ideas[2]) — 설명이 70자 미만이던 옛 글 중 시즌 글 14편(최저임금·퇴직금·4대보험·
  // 연말정산·성과급 순). 답으로 시작, 수치는 오늘 본문(보강 포함)에 있는 값만 쓰고 공식 출처로 재확인(최저임금 고시 2026-08-05,
  // 구직급여 상한 고용노동부 2025-12-16, 소득세법 제59조의3·제59조의4, 근로기준법 제56조, 근로자퇴직급여 보장법 제8·9조).
@@ -503,6 +509,14 @@ const guideKeywordMetaDescriptions: Record<string, string> = {
  "comprehensive-financial-income-2000-2026": "이자·배당 금융소득이 연 2,000만원을 넘으면 초과분만 근로소득 등과 합산해 6~45% 누진세율로 과세합니다(소득세법 제14조·제62조). 부부 분산, ISA, 연금계좌로 줄이는 방법을 정리했습니다.",
 };
 
+// 검색 결과 제목(<title>·OG) 전용 — 화면 제목·카드·RSS 는 title 그대로(guidesData.ts metaTitle 주석).
+// 한글 34자까지, 찾는 말로 시작한다. 여기에 없는 글은 title 을 쓴다.
+const guideMetaTitles: Record<string, string> = {
+ "job-change-salary-jump-2026": "이직 연봉 인상률 평균: 열에 여섯은 오르고 넷은 줄었다",
+ "salary-negotiation-real-scripts-2026": "연봉협상 결렬: 퇴사하면 실업급여 받을 수 있나",
+ "salary-negotiation-secret": "연봉 동결·삭감: 불법인 경우, 거부, 퇴사, 실업급여",
+};
+
 // Generate the final guides array with content
 // — guide.content가 명시되어 있으면 그걸 우선 사용 (unique 콘텐츠)
 // — 없으면 legacyRewriteContent(2026-08-15 재작성 본문) 사용
@@ -531,6 +545,7 @@ export const guides: Guide[] = (allRawGuides as RawGuide[]).map(guide => {
  ...((guide.lang ?? 'ko') === 'ko' && (guideMetaDescriptions[guide.slug] ?? guideKeywordMetaDescriptions[guide.slug])
  ? { metaDescription: guideMetaDescriptions[guide.slug] ?? guideKeywordMetaDescriptions[guide.slug] }
  : {}),
+ ...((guide.lang ?? 'ko') === 'ko' && guideMetaTitles[guide.slug] ? { metaTitle: guideMetaTitles[guide.slug] } : {}),
  };
 });
 

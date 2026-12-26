@@ -36,7 +36,8 @@ const GUIDE_REDIRECTS: Record<string, string> = {
   "hyundai-production-salary": "/salary-db/hyundai",
   "salary-guide-2025": "/guides/salary-guide-2026",
   "public-servant-salary": "/job/civil-servant-9",
-  "salary-negotiation-strategy": "/guides/salary-negotiation-secret",
+  // 2026-12-26: 종전 목적지(salary-negotiation-secret)가 '연봉 동결·삭감' 글로 바뀌어, 협상 요령을 다루는 글로 옮겼다
+  "salary-negotiation-strategy": "/guides/salary-negotiation-script-2026",
   "developer-roadmap-2026": "/job/software-engineer",
   "compound-interest-magic": "/calc/compound-interest-quick",
   "linkedin-power-up": "/guides/linkedin-networking",
