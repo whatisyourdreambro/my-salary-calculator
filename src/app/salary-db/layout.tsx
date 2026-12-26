@@ -4,6 +4,7 @@ import { companyCountPlus } from "@/config/site";
 import PageFooterAds from "@/components/PageFooterAds";
 import AutoShareSection from "@/components/AutoShareSection";
 import FloatingShareBar from "@/components/FloatingShareBar";
+import Scenes from "@/components/motion/Scenes";
 import EditorialTrustNoteFromPath from "@/components/EditorialTrustNoteFromPath";
 import ListedIndustryCrossLink from "@/components/ListedIndustryCrossLink";
 
@@ -57,6 +58,8 @@ export default function SalaryDbLayout({
      직업 링크·공유 뒤 맨 끝(광고 위 UI 금지 + 기존 형제의 자동광고 CSS 경로 불변). 인덱스·ranking·compare·상장 lite 는 null
      (src/lib/editorialTrust.ts). page.tsx 에는 두지 말 것 — PageFooterAds 위가 된다. */}
  <EditorialTrustNoteFromPath className="mx-auto my-10 max-w-5xl px-4 sm:px-6 lg:px-8" />
+ {/* 직급 계단·순위 막대·맞대결 막대가 보일 때 한 번 움직이게 하는 조각 — 아무것도 그리지 않는다(DOM 0개) */}
+ <Scenes />
  </>
  );
 }

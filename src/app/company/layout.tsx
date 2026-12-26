@@ -3,6 +3,7 @@ import { breadcrumbLd } from "@/lib/structuredData";
 import PageFooterAds from "@/components/PageFooterAds";
 import AutoShareSection from "@/components/AutoShareSection";
 import ToolExplainerSection from "@/components/ToolExplainerSection";
+import Scenes from "@/components/motion/Scenes";
 
 // 2026-08-24 점검: 이 layout의 metadata(canonical=/company)가 하위 simulator·compare에
 // 상속되고 있었는데 /company 자체는 next.config 301(→/salary-db) 대상이라 "리다이렉트
@@ -25,6 +26,8 @@ export default function CompanyLayout({ children }: { children: React.ReactNode 
  <AutoShareSection contentType="company" maxWidth="5xl" className="pb-16" />
  {/* lens-meta-F10 (2026-11-13): /company/simulator 설명 글 — 레이아웃 마지막 광고(PageFooterAds) 아래, 등록 경로에서만 렌더 */}
  <ToolExplainerSection />
+ {/* 맞대결 막대가 보일 때 한 번 움직이게 하는 조각 — 아무것도 그리지 않는다(DOM 0개) */}
+ <Scenes />
  </>
  );
 }
