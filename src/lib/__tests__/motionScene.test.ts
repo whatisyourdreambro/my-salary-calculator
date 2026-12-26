@@ -1,0 +1,174 @@
+// 장면 엔진(src/lib/motion/scene.ts, 2026-12-27)과 순위 막대·메달·맞대결 막대의 한계를 지킨다.
+//  - 서버 HTML 은 끝난 모습이고, 화면 아래에서 다가올 때만 첫 모습으로 둔다. 벌써 보이는 것·광고 옆·동작 줄이기에서는 그대로 둔다.
+//  - 한꺼번에 움직이는 조각은 12개까지. 인쇄하거나 쪽을 떠나면 기다리던 것이 끝난 모습으로 돌아온다.
+//  - 막대와 메달은 자리를 차지하지 않는다(absolute, 줄 높이보다 작은 원).
+import { readdirSync, readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { Duel, Medal, PairLines, RankTrack, RowBar, share } from "@/components/motion/RowBar";
+
+const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+const css = read("src/app/globals.css");
+
+afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.useRealTimers(); });
+
+type Entry = { target: unknown; isIntersecting: boolean };
+class FakeObserver {
+  static all: FakeObserver[] = [];
+  targets = new Set<unknown>();
+  constructor(public notify: (entries: Entry[]) => void, public options: { rootMargin?: string; threshold?: number }) { FakeObserver.all.push(this); }
+  observe(el: unknown) { this.targets.add(el); }
+  unobserve(el: unknown) { this.targets.delete(el); }
+  disconnect() { this.targets.clear(); }
+  /** 지켜보는 것만 알린다 */
+  see(...els: unknown[]) { this.notify(els.filter((el) => this.targets.has(el)).map((target) => ({ target, isIntersecting: true }))); }
+}
+
+function stage({ reduce = false, ads = [] as { top: number; bottom: number }[] } = {}) {
+  FakeObserver.all = [];
+  vi.useFakeTimers();
+  const listeners = new Map<string, () => void>();
+  const adEls = ads.map((ad) => ({ getBoundingClientRect: () => ({ ...ad, left: 0, right: 390, width: 390, height: ad.bottom - ad.top }) }));
+  vi.stubGlobal("matchMedia", () => ({ matches: reduce }));
+  vi.stubGlobal("IntersectionObserver", FakeObserver);
+  vi.stubGlobal("innerHeight", 800);
+  vi.stubGlobal("window", globalThis);
+  vi.stubGlobal("Text", class {});
+  vi.stubGlobal("document", { querySelectorAll: () => adEls });
+  vi.stubGlobal("addEventListener", (type: string, run: () => void) => listeners.set(type, run));
+  vi.stubGlobal("removeEventListener", (type: string) => listeners.delete(type));
+  const make = (top: number, pieces = 1, height = 50) => {
+    const el = {
+      state: "",
+      setAttribute: (_name: string, value: string) => { el.state = value; },
+      getBoundingClientRect: () => ({ top, bottom: top + height, left: 0, right: 358, width: 358, height }),
+      closest: () => null,
+      querySelector: () => null,
+      querySelectorAll: (selector: string) => (selector.includes("data-ms-run") ? Array.from({ length: pieces }) : []),
+    };
+    return el;
+  };
+  return { make, listeners };
+}
+const root = (list: unknown[]) => ({ querySelectorAll: () => list }) as unknown as ParentNode;
+
+describe("장면", () => {
+  it("다가오면 첫 모습, 절반 넘게 보이면 움직이고, 벌써 보이는 것은 그대로 둔다", async () => {
+    const { make } = stage();
+    const { watchScenes } = await import("@/lib/motion/scene");
+    const [seen, far] = [make(300), make(900)];
+    watchScenes(root([seen, far]));
+    const [enough, near] = FakeObserver.all;
+    expect(near.options.rootMargin).toBe("0px 0px 240px 0px");
+    expect(enough.options.threshold).toBeGreaterThanOrEqual(0.5);
+    near.see(seen, far);
+    expect([seen.state, far.state]).toEqual(["", "wait"]);
+    enough.see(seen, far);
+    expect([seen.state, far.state]).toEqual(["", "go"]);
+    expect(near.targets.size + enough.targets.size).toBe(0); // 한 번만
+  });
+
+  it("동작 줄이기면 지켜보지도 않는다", async () => {
+    const { make } = stage({ reduce: true });
+    const { watchScenes } = await import("@/lib/motion/scene");
+    const el = make(900);
+    watchScenes(root([el]))();
+    expect(FakeObserver.all).toHaveLength(0);
+    expect(el.state).toBe("");
+  });
+
+  it("광고에서 40px 안쪽이면 움직이지 않는다", async () => {
+    const { make } = stage({ ads: [{ top: 980, bottom: 1250 }] });
+    const { watchScenes } = await import("@/lib/motion/scene");
+    const [close, clear] = [make(895), make(880)]; // 아래쪽 끝에서 광고까지 35px · 50px
+    watchScenes(root([close, clear]));
+    FakeObserver.all[1].see(close, clear);
+    expect([close.state, clear.state]).toEqual(["", "wait"]);
+  });
+
+  it("한꺼번에 12조각까지, 넘치면 끝난 모습 그대로. 시간이 지나면 다시 자리가 난다", async () => {
+    const { make } = stage();
+    const { watchScenes } = await import("@/lib/motion/scene");
+    const list = [make(810, 5), make(850, 5), make(890, 5), make(930, 2)];
+    watchScenes(root(list));
+    const [enough, near] = FakeObserver.all;
+    near.see(...list);
+    enough.see(...list);
+    expect(list.map((el) => el.state)).toEqual(["go", "go", "", "go"]);
+    vi.advanceTimersByTime(3_000);
+    const later = make(900, 12);
+    watchScenes(root([later]));
+    const [enough2, near2] = FakeObserver.all.slice(2);
+    near2.see(later);
+    enough2.see(later);
+    expect(later.state).toBe("go");
+  });
+
+  it("인쇄하거나 쪽을 떠나면 기다리던 것이 끝난 모습으로 돌아온다", async () => {
+    const { make, listeners } = stage();
+    const { watchScenes } = await import("@/lib/motion/scene");
+    const [a, b] = [make(900), make(950)];
+    const stop = watchScenes(root([a, b]));
+    FakeObserver.all[1].see(a);
+    listeners.get("beforeprint")!();
+    expect(a.state).toBe("");
+    FakeObserver.all[1].see(b);
+    expect(b.state).toBe("wait");
+    stop();
+    expect(b.state).toBe("");
+    expect(listeners.size).toBe(0);
+  });
+
+  it("장면을 단 요소 안에는 광고가 없고, 처음부터 움직이는 장면(load)은 첫 화면에 걸치는 표뿐이다", () => {
+    const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx") && !f.includes("__tests__")).map((f) => `src/${f.replace(/\\/g, "/")}`);
+    const users = files.filter((f) => read(f).includes("data-ms-scene="));
+    expect(users.length).toBeGreaterThanOrEqual(10);
+    expect(users.filter((f) => read(f).includes('data-ms-scene="load"')).sort()).toEqual([
+      "src/app/salary-db/compare/[slug]/page.tsx",
+      "src/components/CareerPayTable.tsx",
+      "src/components/ComparisonResultContent.tsx",
+    ]);
+    for (const layout of ["src/app/salary-db/layout.tsx", "src/app/company/layout.tsx"]) expect(read(layout).match(/<Scenes \/>/g)).toHaveLength(1);
+    expect(read("src/components/motion/Scenes.tsx")).toContain("return null;");
+  });
+});
+
+describe("막대와 메달", () => {
+  const html = (node: React.ReactNode) => renderToStaticMarkup(createElement("div", null, node));
+
+  it("몫은 0~1 로 자르고, 셀 수 없는 값은 빈 막대다", () => {
+    expect([share(0.4), share(3), share(-1), share(Number.NaN)]).toEqual([0.4, 1, 0, 0]);
+    expect(html(createElement(RowBar, { value: 0.8979 }))).toBe('<div><span class="ms-row-bar" style="--v:0.898"><i data-ms-run=""></i></span></div>');
+  });
+
+  it("메달은 1~3위만, 순위 글자는 그대로다", () => {
+    expect([1, 2, 3, 4, 100].map((rank) => html(createElement(Medal, { rank })).replace(/<[^>]+>/g, ""))).toEqual(["1", "2", "3", "4", "100"]);
+    expect(html(createElement(Medal, { rank: 2 }))).toContain('class="ms-medal ms-medal-2"');
+    expect(html(createElement(Medal, { rank: 4 }))).toBe("<div>4</div>");
+  });
+
+  it("맞대결은 큰 쪽이 가득이고 작은 쪽이 회색, 같으면 둘 다 가득이다", () => {
+    expect(html(createElement(Duel, { left: 90, right: 75 }))).toContain('<span style="--v:1"><i data-ms-run="left"></i></span><span class="ms-quiet" style="--v:0.833"><i data-ms-run=""></i></span>');
+    expect(html(createElement(Duel, { left: 5, right: 5 }))).not.toContain("ms-quiet");
+    expect(html(createElement(PairLines, { own: 80, average: 100 }))).toContain('style="--v:0.8"');
+  });
+
+  it("자리 표시는 1위가 오른쪽 끝, 꼴찌가 왼쪽 끝이다", () => {
+    const at = (rank: number, total: number) => Number(/--v:([\d.]+)/.exec(html(createElement(RankTrack, { rank, total })))![1]);
+    expect([at(1, 422), at(422, 422), at(1, 1)]).toEqual([1, 0, 1]);
+    expect(at(50, 422)).toBeCloseTo(0.884, 2);
+  });
+
+  it("CSS: 막대는 모두 흐름 밖(absolute)이고, 줄 막대는 글 뒤에 깔린다. 움직임은 translate·scale·opacity 뿐이다", () => {
+    const block = css.slice(css.indexOf("/* C. Companies, comparisons"), css.indexOf("/* Two opaque bands"));
+    expect(block.length).toBeGreaterThan(1_000);
+    for (const name of [".ms-row-bar", ".ms-race", ".ms-duel", ".ms-pair", ".ms-under-bar", ".ms-line-bar", ".ms-edge-bar", ".ms-range"]) {
+      expect(block, name).toMatch(new RegExp(`\\n\\${name} \\{ position: absolute;`));
+    }
+    expect(block).toMatch(/\.ms-row-bar \{ position: absolute; z-index: -1;/);
+    expect(block).toMatch(/\.ms-bars \{[^}]*isolation: isolate;/);
+    expect(block).not.toMatch(/animation[^;]*(?:both|forwards|infinite)/);
+    expect(block).not.toMatch(/transition: (?:all|width|height|left|top)/);
+  });
+});

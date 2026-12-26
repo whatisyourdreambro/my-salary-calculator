@@ -20,11 +20,11 @@ const TOOLTIP_FILES = [
   "src/components/charts/DeductionBarChart.tsx",
   "src/components/charts/LoanChart.tsx",
   "src/components/charts/InsightEntrySalaryChart.tsx",
-  "src/components/ComparisonResultContent.tsx",
 ];
 
 describe("차트 툴팁 값 줄은 상자 글자색을 물려받는다", () => {
-  it("다섯 파일의 툴팁 모두 itemStyle color inherit", () => {
+  // 2026-12-27: 회사 비교 결과(ComparisonResultContent)는 차트 대신 막대를 쓴다 — 툴팁이 없다
+  it("차트 파일의 툴팁 모두 itemStyle color inherit", () => {
     for (const p of TOOLTIP_FILES) {
       expect(tooltipBlock(read(p)), p).toMatch(/itemStyle=\{\{ color: ["']inherit["'] \}\}/);
     }
@@ -34,7 +34,6 @@ describe("차트 툴팁 값 줄은 상자 글자색을 물려받는다", () => {
     for (const p of [
       "src/components/charts/LoanChart.tsx",
       "src/components/charts/InsightEntrySalaryChart.tsx",
-      "src/components/ComparisonResultContent.tsx",
     ]) {
       const block = tooltipBlock(read(p));
       expect(block, p).not.toMatch(/#fff\b|#EDF1F5|#e879f9/i);
