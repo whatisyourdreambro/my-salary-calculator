@@ -30,11 +30,11 @@ export const metadata: Metadata = buildPageMetadata({
   // 의도: 퇴사·이직자의 연말정산 처리 절차 (evergreen — 매년 반복 수요, 11월~5월 피크)
   title: "이직·중도퇴사 연말정산 — 전 직장 합산·환급·경정청구 총정리",
   description:
-    "퇴사하면 회사가 확인 가능한 공제항목으로 약식 연말정산을 합니다. 놓친 신용카드·의료비·월세 공제는 다음해 5월 종합소득세 확정신고 또는 경정청구(5년 이내)로 환급. 이직자는 전 직장 원천징수영수증 제출로 합산, 무직 기간 건강보험 임의계속가입(신청기한 2개월)까지 한 번에.",
+    "퇴사하면 회사가 기본적인 공제만 넣어 약식 연말정산을 합니다. 놓친 신용카드·의료비·월세 공제는 다음해 5월 종합소득세 확정신고 또는 경정청구(5년 이내)로 환급. 이직자는 전 직장 원천징수영수증 제출로 합산, 무직 기간 건강보험 임의계속가입(신청기한 2개월)까지 한 번에.",
   path: "/year-end-tax-mid-resign",
   ogType: "article",
   publishedTime: "2026-08-15",
-  modifiedTime: "2026-12-25",
+  modifiedTime: "2026-12-27",
   keywords: [
     "중도퇴사 연말정산",
     "퇴사 후 연말정산",
@@ -53,7 +53,7 @@ const FAQ_ITEMS = [
   {
     question: "중도에 퇴사하면 연말정산을 아예 못 받나요?",
     answer:
-      "아닙니다. 소득세법 제137조에 따라 회사는 퇴직하는 달의 급여를 지급할 때 연말정산을 합니다. 다만 이때는 본인 기본공제, 근로소득공제, 급여에서 원천공제된 국민연금·건강보험료처럼 회사가 증빙 없이 확인 가능한 항목만 반영한 '약식 정산'입니다. 신용카드·의료비·월세·연금저축 등 증빙이 필요한 공제는 빠지므로, 놓친 공제는 다음해 5월 종합소득세 확정신고로 직접 반영해 환급받으면 됩니다.",
+      "아닙니다. 소득세법 제137조에 따라 회사는 퇴직하는 달의 급여를 지급할 때 연말정산을 합니다. 다만 공제신고서를 내지 않으면 본인 기본공제와 표준세액공제만 넣는 '약식 정산'입니다(같은 조 제3항). 신용카드·의료비·월세·연금저축처럼 빠진 공제는 다음해 5월 종합소득세 확정신고로 직접 반영해 환급받으면 됩니다.",
   },
   {
     question: "퇴사 후 재취업을 안 했는데, 놓친 환급은 언제 어떻게 받나요?",
@@ -122,7 +122,7 @@ export default function YearEndTaxMidResignPage() {
             slug: "year-end-tax-mid-resign",
             url: "/year-end-tax-mid-resign",
             publishedDate: "2026-08-15",
-            modifiedDate: "2026-12-25",
+            modifiedDate: "2026-12-27",
           }),
           speakableLd({
             url: "/year-end-tax-mid-resign",
@@ -141,9 +141,9 @@ export default function YearEndTaxMidResignPage() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
             중도퇴사자 연말정산 <span className="text-electric">퇴사 후 환급 방법</span>
           </h1>
-          <PublishedMeta publishedDate="2026-08-15" updatedDate="2026-12-25" className="mb-2" />
+          <PublishedMeta publishedDate="2026-08-15" updatedDate="2026-12-27" className="mb-2" />
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
-            퇴사하면 회사가 <strong>확인 가능한 공제를 반영한 약식 연말정산</strong>을 하고 끝냅니다.
+            퇴사하면 회사가 <strong>기본적인 공제만 넣은 약식 연말정산</strong>을 하고 끝냅니다.
             신용카드·의료비·월세 공제가 통째로 빠진 상태 — 놓친 환급은{" "}
             <strong>다음해 5월 종합소득세 확정신고</strong>로 직접 되찾을 수 있고, 그마저
             놓쳤어도 <strong>5년 이내 경정청구</strong>가 가능합니다.
@@ -179,7 +179,7 @@ export default function YearEndTaxMidResignPage() {
             {
               step: "1단계 · 퇴사월",
               title: "회사가 약식 정산",
-              desc: "퇴사월 급여 지급 시 확인 가능한 공제항목으로 정산 (소득세법 제137조). 원천징수영수증 꼭 받아두기.",
+              desc: "퇴사월 급여 지급 시 신고한 공제만 넣어 정산 (소득세법 제137조). 원천징수영수증 꼭 받아두기.",
             },
             {
               step: "2단계 · 다음해 5월",
@@ -209,10 +209,10 @@ export default function YearEndTaxMidResignPage() {
             연말정산은 원래 다음해 1~2월에 하지만, 중도퇴사자는 기다리지 않습니다.{" "}
             <strong>소득세법 제137조</strong>에 따라 회사는{" "}
             <strong>퇴직하는 달의 근로소득(급여)을 지급할 때</strong> 그 해 1월부터 퇴사월까지
-            소득을 정산합니다. 문제는 이때 회사가{" "}
-            <strong>증빙 없이 확인할 수 있는 항목만 반영</strong>한다는 점입니다. 근로자가
-            간소화 자료를 제출하지 않았다면 추가 증빙이 필요한 공제는 빠질 수 있습니다.
-            이후 증빙과 기납부세액을 확인해 과다 납부 여부를 점검하세요.
+            소득을 정산합니다. 이때 공제신고서를 내지 않은 사람에게는{" "}
+            <strong>본인 기본공제와 표준세액공제만</strong> 적용합니다(제3항).
+            퇴사할 때 신고서와 증빙을 내면 다른 공제도 넣습니다.
+            이후 세금을 더 냈는지 원천징수영수증으로 확인하세요.
           </p>
           <p className="text-sm leading-7 text-muted-blue mt-4">
             국세청 상담센터 안내 기준, 회사는{" "}
@@ -231,8 +231,8 @@ export default function YearEndTaxMidResignPage() {
               <ul className="space-y-2 text-sm text-muted-blue">
                 <li>본인 기본공제 (150만원)</li>
                 <li>근로소득공제·근로소득세액공제</li>
-                <li>급여에서 원천공제된 국민연금보험료</li>
-                <li>급여에서 원천공제된 건강·고용보험료</li>
+                <li>표준세액공제 (13만원)</li>
+                <li>신고서를 냈다면 적어 낸 공제</li>
               </ul>
             </div>
             <div className="p-5 bg-white rounded-2xl border border-canvas-200">

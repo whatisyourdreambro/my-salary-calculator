@@ -9,7 +9,7 @@ const REVISED: ReadonlySet<string> = new Set(`
   /career-stages-2026 /fun/rank /fun/salary-rank /global /industry /job /new-employee-2026 /qna /qna/이직할-때-연봉-몇-올리는-게-적정한가요 /region /region/busan
   /region/chungbuk /region/chungnam /region/daegu /region/daejeon /region/gangwon /region/gwangju /region/gyeongbuk /region/gyeonggi /region/gyeongnam
   /region/incheon /region/jeju /region/jeonbuk /region/jeonnam /region/pangyo /region/sejong /region/seoul /region/ulsan /region/yeouido
-  /salary-raise-2026
+  /salary-raise-2026 /year-end-tax-mid-resign
 `.trim().split(/\s+/));
 
 /** path 는 사이트맵 주소의 경로(한글은 퍼센트 부호로 적힌 채여도 된다) */
