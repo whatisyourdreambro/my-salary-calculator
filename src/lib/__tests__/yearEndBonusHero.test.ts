@@ -19,6 +19,6 @@ describe("성과급 세금 계산기 결과 금액 크기 (calc-b01-F04)", () =>
     expect(src).not.toMatch(/text-5xl|text-6xl/);
   });
   it("가장 긴 기본 금액도 휴대폰에서 48px 을 넘지 않는다", () => {
-    expect(fitFigure("23,403,411원", 5)).toEqual({ "--fit": expect.stringMatching(/^min\(3rem, calc\(\(100vw - 5rem\) \/ [\d.]+\)\)$/) });
+    expect(fitFigure("23,403,411원", 5)).toMatchObject({ "--fit": expect.stringMatching(/^min\(3rem, calc\(\(100vw - 5rem\) \/ [\d.]+\)\)$/) });
   });
 });

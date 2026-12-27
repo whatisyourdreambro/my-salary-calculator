@@ -48,7 +48,7 @@ describe("답 판(AnswerHead)", () => {
   it("답은 처음부터 글로 있고 한 줄이며, 물음은 장식이다", () => {
     const html = head("1,166,865원");
     expect(html).toContain('<span class="sr-only">1,166,865원</span>');
-    expect(html).toMatch(/<p id="net" class="[^"]*whitespace-nowrap/);
+    expect(html).toMatch(/<p id="net" role="status" class="[^"]*whitespace-nowrap/);
     expect(html).toContain('data-ask="얼마일까요?"');
     expect(html).not.toContain(">얼마일까요?<");
   });

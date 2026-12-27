@@ -688,6 +688,9 @@ footer .ms-logo-bar { animation: none; }
 [data-show] .ms-dot > i { animation: ms-pop 420ms var(--motion-spring) 980ms backwards; }
 @keyframes ms-moved { from { opacity: 0; translate: 0 0.5rem; } to { opacity: 1; translate: none; } }
 .ms-moved { animation: ms-moved 260ms var(--motion-ease) backwards; }
+.ms-turn-in { transform-origin: 50% 50%; animation: ms-ask-in 380ms var(--motion-spring) backwards; }
+@keyframes ms-ball { from { opacity: 0; transform: translateY(-1.25rem) rotate(-160deg) scale(0.4); } to { opacity: 1; transform: none; } }
+.ms-ball { animation: ms-ball 520ms var(--motion-spring) calc(var(--i, 0) * 55ms) backwards; }
 @media print { [data-wait] > .ms-ask::after { opacity: 0; } [data-wait] > .ms-ask + *, [data-wait] > .ms-ask + * + p { opacity: 1; } }
 /* The same slider lying on the lower border of a field (src/components/calc/EdgeSlider.tsx). It takes no room, and only the knob
    can be grabbed, so the rest of the field still takes the tap for typing. */

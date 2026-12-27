@@ -3,7 +3,7 @@ import { useState, useMemo } from "react";
 import { TrendingUp } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import AnswerHead from "@/components/calc/AnswerHead";
-import Slider from "@/components/calc/Slider";
+import SlideField from "@/components/calc/SlideField";
 import WonField from "@/components/calc/WonField";
 import { SplitBar } from "@/components/motion/Meter";
 import { digits, grouped } from "@/lib/moneyWords";
@@ -56,12 +56,10 @@ export default function CompoundCalculatorPage() {
  </div>
  <div className="grid grid-cols-2 gap-4">
  <div>
- <p className="flex items-baseline justify-between text-[13px] font-bold text-muted-blue">연 수익률<b className="text-lg font-black tabular-nums text-navy">{rate}%</b></p>
- <Slider label="연 수익률" value={rate} min={1} max={20} step={0.5} text={`${rate}%`} onChange={setRate} />
+ <SlideField id="compound-rate" label="연 수익률" value={rate} min={1} max={20} step={0.5} text={`${rate}%`} onChange={setRate} />
  </div>
  <div>
- <p className="flex items-baseline justify-between text-[13px] font-bold text-muted-blue">투자 기간<b className="text-lg font-black tabular-nums text-navy">{years}년</b></p>
- <Slider label="투자 기간" value={years} min={1} max={40} step={1} text={`${years}년`} onChange={setYears} />
+ <SlideField id="compound-years" label="투자 기간" value={years} min={1} max={40} step={1} text={`${years}년`} onChange={setYears} />
  </div>
  </div>
  </div>

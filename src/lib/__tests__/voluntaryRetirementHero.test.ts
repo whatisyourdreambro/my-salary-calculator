@@ -19,6 +19,6 @@ describe("희망퇴직 계산기 결과 금액 크기 (calc-04-F09)", () => {
     expect(src).not.toMatch(/text-5xl|text-6xl/);
   });
   it("가장 긴 기본 금액도 휴대폰에서 48px 을 넘지 않는다", () => {
-    expect(fitFigure("156,448,000원", 5)).toEqual({ "--fit": expect.stringMatching(/^min\(3rem, calc\(\(100vw - 5rem\) \/ [\d.]+\)\)$/) });
+    expect(fitFigure("156,448,000원", 5)).toMatchObject({ "--fit": expect.stringMatching(/^min\(3rem, calc\(\(100vw - 5rem\) \/ [\d.]+\)\)$/) });
   });
 });

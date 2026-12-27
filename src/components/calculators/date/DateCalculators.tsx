@@ -2,217 +2,103 @@
 
 import { useId, useState } from "react";
 import { Calendar, Clock, Briefcase } from "lucide-react";
-import { countWorkdays, workdayResultLabel, type WorkdayCount } from "@/lib/koreanHolidays";
+import ToolAnswer, { TOOL_INPUT, TOOL_LABEL, ToolCard, type ToolAnswerProps } from "@/components/calculators/ToolParts";
+import { countWorkdays, workdayResultLabel } from "@/lib/koreanHolidays";
 
 // "YYYY-MM-DD"(date input 값)를 로컬 자정으로 파싱.
 // new Date("YYYY-MM-DD")는 UTC 자정으로 해석되어 UTC- 시간대에서 하루 밀리는
 // off-by-one을 만든다 — split 후 로컬 생성자로 통일.
 function parseLocalDate(ymd: string): Date {
- const [y, m, d] = ymd.split("-").map(Number);
- return new Date(y, m - 1, d);
+  const [y, m, d] = ymd.split("-").map(Number);
+  return new Date(y, m - 1, d);
 }
+const midnight = () => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return today;
+};
+// 서머타임을 쓰는 지역은 하루가 23·25시간인 날이 있어 올림 대신 반올림한다
+const daysBetween = (from: Date, to: Date) => Math.round((to.getTime() - from.getTime()) / 86_400_000);
+
+function DateField({ id, label, value, onChange }: { id: string; label: string; value: string; onChange: (value: string) => void }) {
+  return (
+    <div className="min-w-0">
+      <label htmlFor={id} className={TOOL_LABEL}>{label}</label>
+      <input id={id} type="date" value={value} onChange={(e) => onChange(e.target.value)} className={`${TOOL_INPUT} !px-3`} />
+    </div>
+  );
+}
+
+// 날짜를 고르기 전에는 답이 없으므로 서버 HTML 에 오늘 날짜가 섞이지 않는다 — 아래 세 계산은 방문자의 화면에서만 돈다.
 
 // --- D-Day Calculator ---
 export function DDayCalculator() {
- const inputId = useId();
- const [targetDate, setTargetDate] = useState("");
- const [result, setResult] = useState<string | null>(null);
-
- const calculate = () => {
- if (!targetDate) { setResult(null); return; }
- const today = new Date();
- today.setHours(0, 0, 0, 0);
- const target = parseLocalDate(targetDate);
- target.setHours(0, 0, 0, 0);
-
- const diffTime = target.getTime() - today.getTime();
- // 서머타임을 쓰는 지역은 하루가 23·25시간인 날이 있어 올림 대신 반올림한다
- const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
-
- if (diffDays === 0) setResult("D-Day");
- else if (diffDays > 0) setResult(`D-${diffDays}`);
- else setResult(`D+${Math.abs(diffDays)}`);
- };
-
- return (
- <div className="bg-white rounded-3xl p-8 border border-canvas shadow-xl">
- <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-2">
- <Calendar className="text-primary" /> D-Day 계산기
- </h2>
- <div className="space-y-6">
- <div>
- <label htmlFor={inputId} className="block text-sm font-bold text-muted-blue mb-2">목표 날짜</label>
- <input
- id={inputId}
- type="date"
- value={targetDate}
- onChange={(e) => setTargetDate(e.target.value)}
- className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
- />
- </div>
- <button
- onClick={calculate}
- className="w-full py-4 bg-primary text-white font-bold rounded-xl hover:bg-slate-500 transition-colors"
- >
- 계산하기
- </button>
- {result && (
- <div className="mt-6 p-6 bg-electric rounded-xl border border-canvas text-center">
- <p className="text-muted-blue mb-2">결과</p>
- <p className="text-5xl font-black text-white">{result}</p>
- </div>
- )}
- </div>
- <div className="mt-8">
- <p role="status" className="sr-only">{result ? `결과 ${result}` : ""}</p>
- </div>
- </div>
- );
+  const inputId = useId();
+  const [targetDate, setTargetDate] = useState("");
+  const answer: Pick<ToolAnswerProps, "text" | "sub"> = { text: null };
+  if (targetDate) {
+    const target = parseLocalDate(targetDate);
+    const days = daysBetween(midnight(), target);
+    answer.text = days === 0 ? "D-Day" : days > 0 ? `D-${days}` : `D+${-days}`;
+    const weeks = Math.floor(Math.abs(days) / 7);
+    answer.sub = `${target.toLocaleDateString("ko-KR", { weekday: "long" })}${days ? ` · ${weeks ? `${weeks}주 ` : ""}${Math.abs(days) % 7 || !weeks ? `${Math.abs(days) % 7}일 ` : ""}${days > 0 ? "남음" : "지남"}` : " · 바로 오늘"}`;
+  }
+  return (
+    <ToolCard icon={<Calendar className="text-primary" />} title="D-Day 계산기">
+      <DateField id={inputId} label="목표 날짜" value={targetDate} onChange={setTargetDate} />
+      <ToolAnswer label="결과" {...answer} hint="날짜를 고르면 며칠 남았는지 나옵니다" />
+    </ToolCard>
+  );
 }
 
 // --- Age Calculator ---
 export function AgeCalculator() {
- const inputId = useId();
- const [birthDate, setBirthDate] = useState("");
- const [result, setResult] = useState<{ age: number; yearAge: number } | null>(null);
-
- const calculate = () => {
- if (!birthDate) { setResult(null); return; }
- const today = new Date();
- const birth = parseLocalDate(birthDate);
-
- if (birth > today) {
- setResult(null);
- alert("생년월일은 오늘이거나 오늘보다 앞선 날짜여야 합니다.");
- return;
- }
-
- let age = today.getFullYear() - birth.getFullYear();
- const m = today.getMonth() - birth.getMonth();
- if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
- age--;
- }
-
- // 연 나이 = 올해 연도 − 출생 연도 (생일이 지났는지는 따지지 않는다)
- const yearAge = today.getFullYear() - birth.getFullYear();
-
- setResult({ age, yearAge });
- };
-
- return (
- <div className="bg-white rounded-3xl p-8 border border-canvas shadow-xl">
- <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-2">
- <Clock className="text-electric" /> 만 나이 계산기
- </h2>
- <div className="space-y-6">
- <div>
- <label htmlFor={inputId} className="block text-sm font-bold text-muted-blue mb-2">생년월일</label>
- <input
- id={inputId}
- type="date"
- value={birthDate}
- onChange={(e) => setBirthDate(e.target.value)}
- className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-electric outline-none"
- />
- </div>
- <button
- onClick={calculate}
- className="w-full py-4 bg-primary text-white font-bold rounded-xl hover:bg-primary transition-colors"
- >
- 계산하기
- </button>
- {result && (
- <div className="mt-6 grid grid-cols-2 gap-4">
- <div className="p-6 bg-electric rounded-xl border border-canvas text-center">
- <p className="text-muted-blue mb-2">만 나이</p>
- <p className="text-4xl font-black text-electric">{result.age}세</p>
- </div>
- <div className="p-6 bg-electric rounded-xl border border-canvas text-center">
- <p className="text-muted-blue mb-2">연 나이</p>
- <p className="text-4xl font-black text-muted-blue">{result.yearAge}세</p>
- </div>
- </div>
- )}
- </div>
- <div className="mt-8">
- <p role="status" className="sr-only">{result ? `만 나이 ${result.age}세, 연 나이 ${result.yearAge}세` : ""}</p>
- </div>
- </div>
- );
+  const inputId = useId();
+  const [birthDate, setBirthDate] = useState("");
+  const today = birthDate ? midnight() : null;
+  const birth = birthDate ? parseLocalDate(birthDate) : null;
+  const wrong = Boolean(today && birth && birth > today);
+  const answer: Pick<ToolAnswerProps, "text" | "sub" | "say"> = { text: null };
+  if (today && birth && !wrong) {
+    // 연 나이 = 올해 연도 − 출생 연도 (생일이 지났는지는 따지지 않는다)
+    const yearAge = today.getFullYear() - birth.getFullYear();
+    const birthday = (year: number) => new Date(year, birth.getMonth(), birth.getDate());
+    const age = yearAge - (today < birthday(today.getFullYear()) ? 1 : 0);
+    const left = daysBetween(today, birthday(today.getFullYear() + (today < birthday(today.getFullYear()) ? 0 : 1)));
+    answer.text = `${age}세`;
+    answer.sub = `연 나이 ${yearAge}세 · 다음 생일까지 ${left}일`;
+    answer.say = `만 나이 ${age}세, 연 나이 ${yearAge}세`;
+  }
+  return (
+    <ToolCard icon={<Clock className="text-electric" />} title="만 나이 계산기">
+      <DateField id={inputId} label="생년월일" value={birthDate} onChange={setBirthDate} />
+      <ToolAnswer label="만 나이" {...answer} wrong={wrong} hint={wrong ? "생년월일은 오늘이거나 오늘보다 앞선 날짜여야 합니다" : "생년월일을 고르면 만 나이와 연 나이가 나옵니다"} />
+    </ToolCard>
+  );
 }
 
 // --- Work Day Calculator ---
 export function WorkDayCalculator() {
- const inputId = useId();
- const [startDate, setStartDate] = useState("");
- const [endDate, setEndDate] = useState("");
- const [result, setResult] = useState<WorkdayCount | null>(null);
-
- const calculate = () => {
- if (!startDate || !endDate) { setResult(null); return; }
- // parseLocalDate: new Date("2026-09-07") 은 UTC 자정으로 파싱돼
- // UTC- 시간대(미주 등) 방문자에게 요일이 하루 밀린다(같은 파일의 D-day·만나이는
- // 이미 parseLocalDate 를 쓴다 — 이 함수만 누락돼 있었다, 2026-09-06 전수검사).
- const start = parseLocalDate(startDate);
- const end = parseLocalDate(endDate);
-
- // Ensure start <= end
- if (start > end) {
- setResult(null);
- alert("종료일은 시작일과 같거나 뒤여야 합니다.");
- return;
- }
-
- // 월~금 중 2026~2027년 관공서 공휴일(대체공휴일 포함)을 뺀다 — src/lib/koreanHolidays.ts.
- // 범위 밖 연도가 섞이면 covered=false 로 그 연도 공휴일은 빠지지 않았음을 표시한다.
- // 결과 문구는 기존 두 줄(라벨·숫자) 안에서만 바꾼다 — 결과 직하 CalcResultAd 위치 불변.
- setResult(countWorkdays(start, end));
- };
-
- return (
- <div className="bg-white rounded-3xl p-8 border border-canvas shadow-xl">
- <h2 className="text-2xl font-bold text-navy mb-6 flex items-center gap-2">
- <Briefcase className="text-primary" /> 영업일(평일) 계산기
- </h2>
- <div className="space-y-6">
- <div className="grid grid-cols-2 gap-4">
- <div>
- <label htmlFor={`${inputId}-start`} className="block text-sm font-bold text-muted-blue mb-2">시작일</label>
- <input
- id={`${inputId}-start`}
- type="date"
- value={startDate}
- onChange={(e) => setStartDate(e.target.value)}
- className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
- />
- </div>
- <div>
- <label htmlFor={`${inputId}-end`} className="block text-sm font-bold text-muted-blue mb-2">종료일</label>
- <input
- id={`${inputId}-end`}
- type="date"
- value={endDate}
- onChange={(e) => setEndDate(e.target.value)}
- className="w-full p-4 bg-canvas border border-canvas rounded-xl text-navy focus:border-primary outline-none"
- />
- </div>
- </div>
- <button
- onClick={calculate}
- className="w-full py-4 bg-primary text-white font-bold rounded-xl hover:bg-primary/50 transition-colors"
- >
- 계산하기
- </button>
- {result !== null && (
- <div className="mt-6 p-6 bg-electric rounded-xl border border-canvas text-center">
- <p className="text-muted-blue mb-2">{workdayResultLabel(result)}</p>
- <p className="text-5xl font-black text-white">{result.workdays}일</p>
- </div>
- )}
- </div>
- <div className="mt-8">
- <p role="status" className="sr-only">{result ? `${workdayResultLabel(result)} ${result.workdays}일` : ""}</p>
- </div>
- </div>
- );
+  const inputId = useId();
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const ready = Boolean(startDate && endDate);
+  const wrong = ready && parseLocalDate(startDate) > parseLocalDate(endDate);
+  // 월~금 중 2026~2027년 관공서 공휴일(대체공휴일 포함)을 뺀다 — src/lib/koreanHolidays.ts.
+  // 범위 밖 연도가 섞이면 covered=false 로 그 연도 공휴일은 빠지지 않았음을 라벨에 표시한다.
+  const result = ready && !wrong ? countWorkdays(parseLocalDate(startDate), parseLocalDate(endDate)) : null;
+  return (
+    <ToolCard icon={<Briefcase className="text-primary" />} title="영업일(평일) 계산기">
+      <div className="grid grid-cols-2 gap-3">
+        <DateField id={`${inputId}-start`} label="시작일" value={startDate} onChange={setStartDate} />
+        <DateField id={`${inputId}-end`} label="종료일" value={endDate} onChange={setEndDate} />
+      </div>
+      <ToolAnswer
+        label={result ? workdayResultLabel(result) : ""}
+        text={result && `${result.workdays}일`}
+        sub={result ? `달력으로는 ${daysBetween(parseLocalDate(startDate), parseLocalDate(endDate)) + 1}일` : undefined}
+        wrong={wrong}
+        hint={wrong ? "종료일은 시작일과 같거나 뒤여야 합니다" : "두 날짜를 고르면 주말과 공휴일을 뺀 날수가 나옵니다"} />
+    </ToolCard>
+  );
 }

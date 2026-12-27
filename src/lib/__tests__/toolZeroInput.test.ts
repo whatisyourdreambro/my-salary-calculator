@@ -14,6 +14,7 @@ vi.mock("@/components/NumberInput", () => ({ default: () => null }));
 
 import CagrCalculator from "@/components/calculators/finance/CagrCalculator";
 import { PercentCalculator } from "@/components/calculators/math/MathCalculators";
+import ToolAnswer, { type ToolAnswerProps } from "@/components/calculators/ToolParts";
 
 function reset(values: unknown[]) { state.values = values; state.index = 0; state.changes = []; }
 function findElement(tree: unknown, predicate: (element: ReactElement<Record<string, unknown>>) => boolean): ReactElement<Record<string, unknown>> | undefined {
@@ -30,11 +31,11 @@ function cagr(start: number | "", end: number | "", years: number | "") {
   reset([start, end, years]);
   return renderToStaticMarkup(CagrCalculator());
 }
+/** 퍼센트 계산기가 읽어 주는 문장 — 답이 없으면 null */
 function percent(first: string, whole: string, mode: "of" | "is") {
-  reset([first, whole, mode, "이전 결과"]);
-  const button = findElement(PercentCalculator(), e => e.type === "button" && e.props.children === "계산하기");
-  (button?.props.onClick as () => void)();
-  return state.changes.find(x => x.index === 3)?.value;
+  reset([first, whole, mode]);
+  const answer = findElement(PercentCalculator(), e => e.type === ToolAnswer)!.props as unknown as ToolAnswerProps;
+  return answer.text === null ? null : answer.say;
 }
 
 describe("CAGR 실제 컴포넌트의 0값·빈 입력", () => {
@@ -56,16 +57,16 @@ describe("CAGR 실제 컴포넌트의 0값·빈 입력", () => {
   });
 });
 
-describe("퍼센트 실제 버튼의 유효한 0값", () => {
-  it("0% 및 전체0의 비율 계산은 결과0으로 이전 결과를 대체한다", () => {
+describe("퍼센트 실제 컴포넌트의 유효한 0값", () => {
+  it("0% 및 전체0의 비율 계산은 0이다", () => {
     expect(percent("0", "100", "of")).toBe("100의 0%는 0입니다.");
     expect(percent("10", "0", "of")).toBe("0의 10%는 0입니다.");
   });
-  it("0분자는 0%를 표시하고 0분모는 이전 결과를 지운다", () => {
+  it("0분자는 0%를 표시하고 0분모는 답이 없다", () => {
     expect(percent("0", "100", "is")).toBe("0은(는) 100의 0.00%입니다.");
     expect(percent("100", "0", "is")).toBeNull();
   });
-  it("빈 입력은 이전 결과를 지우고 정상 음수는 그대로 계산한다", () => {
+  it("빈 입력은 답이 없고 정상 음수는 그대로 계산한다", () => {
     expect(percent("", "100", "of")).toBeNull();
     expect(percent("10", "", "is")).toBeNull();
     expect(percent("-10", "100", "of")).toBe("100의 -10%는 -10입니다.");

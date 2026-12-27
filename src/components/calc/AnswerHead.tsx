@@ -14,7 +14,7 @@ import Reels from "@/components/motion/Reels";
 import { useShow } from "@/hooks/useShow";
 import { fitFigure } from "@/lib/fitFigure";
 
-const TONES = { blue: "#0145F2, #0D5BFF", green: "#047857, #036B4F", red: "#BE123C, #B23A0A", gray: "#5B6A80, #475569" };
+const TONES = { clear: "transparent, transparent", blue: "#0145F2, #0D5BFF", green: "#047857, #036B4F", red: "#BE123C, #B23A0A", gray: "#5B6A80, #475569" };
 
 interface AnswerHeadProps {
   id: string;
@@ -27,16 +27,18 @@ interface AnswerHeadProps {
   ask?: string;
   /** 자리만 차지하는 판(보이지 않게 남겨 둔 마지막 답) — 뜨는 답을 두지 않는다 */
   still?: boolean;
+  /** 넓은 화면에서 두 단으로 놓인 좁은 판(안쪽 21rem 안팎) — 금액을 판 너비에 맞춘다 */
+  narrow?: boolean;
   children?: ReactNode;
 }
 
-export default function AnswerHead({ id, label, live = label, text, sub, tone = "blue", ask = "얼마일까요?", still, children }: AnswerHeadProps) {
+export default function AnswerHead({ id, label, live = label, text, sub, tone = "blue", ask = "얼마일까요?", still, narrow, children }: AnswerHeadProps) {
   const box = useRef<HTMLDivElement>(null);
   useShow(box, text);
   return (
     <div ref={box} className="px-5 py-6 text-center text-white" style={{ background: `linear-gradient(135deg, ${TONES[tone]})` }}>
       <p className="ms-ask mb-1 text-[13px] font-bold leading-5 text-white/90" data-mid="" data-ask={ask}>{label}</p>
-      <p id={id} role="status" className="scroll-mt-44 whitespace-nowrap text-[length:var(--fit)] font-black leading-[3rem] tracking-tight sm:text-6xl sm:leading-[3.75rem]" style={fitFigure(text, 5)}><Reels text={text} /></p>
+      <p id={id} role="status" className={`scroll-mt-44 whitespace-nowrap text-[length:var(--fit)] font-black leading-[3rem] tracking-tight ${narrow ? "sm:text-5xl lg:text-[length:min(3rem,calc(20rem/var(--em)))]" : "sm:text-6xl sm:leading-[3.75rem]"}`} style={fitFigure(text, 5)}><Reels text={text} /></p>
       <p className="mt-1 text-sm font-bold leading-5 text-white/90">{sub}</p>
       {children}
       {!still && <LiveAnswer to={id} label={live} text={text} />}

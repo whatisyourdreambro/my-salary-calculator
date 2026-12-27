@@ -68,35 +68,16 @@ describe("밝은 배경 위 흰 글자 제거 (code26-03)", () => {
 });
 
 describe("파랑 위 파랑 결과값 제거 (code26-01)", () => {
-  it("bg-electric 결과 상자 안 결과값은 text-white", () => {
-    for (const f of [
-      "src/components/calculators/date/DateCalculators.tsx",
-      "src/components/calculators/life/LifeCalculators.tsx",
-    ]) {
-      const src = readSrc(f).replace(/\r\n/g, "\n");
-      const boxes = src.match(/<div className="mt-6 p-6 bg-electric rounded-xl border border-canvas text-center">[\s\S]*?<\/div>/g) ?? [];
-      expect(boxes.length).toBeGreaterThan(0);
-      for (const b of boxes) {
-        expect(b).not.toContain("text-primary");
-        expect(b).toContain("font-black text-white");
-      }
+  // 2026-12-27: 날짜·생활·퍼센트·LTV·DSR 의 파랑 결과 상자는 공용 답 판(ToolAnswer) 하나다. 난수의 공만 따로 흰 바탕에 파랑
+  it("공용 답 판의 글자는 모두 흰색 계열이고, 도구들은 파랑 상자를 따로 만들지 않는다", () => {
+    const board = readSrc("src/components/calculators/ToolParts.tsx");
+    const answer = board.slice(board.indexOf("export default function ToolAnswer"));
+    expect(answer).toContain("bg-electric px-4 text-center text-white");
+    expect(answer).not.toMatch(/text-(?:primary|electric|navy|muted-blue|faint-blue)\b/);
+    for (const [f, boxes] of [["date/DateCalculators", 0], ["life/LifeCalculators", 0], ["math/MathCalculators", 1], ["real-estate/LtvCalculator", 0], ["real-estate/DsrCalculator", 0]] as const) {
+      expect(readSrc(`src/components/calculators/${f}.tsx`).match(/\bbg-electric\b/g) ?? [], f).toHaveLength(boxes);
     }
-  });
-  // 위 검사는 'mt-6 p-6' 상자만 본다 — 만 나이 상자 두 개와 퍼센트·난수 계산기까지 파랑 상자 전부를 센다.
-  // text-electric·text-navy·text-muted-blue 는 bg-electric 안에서 밝은 색으로 바뀌지만(globals.css --content-*) text-primary 는 그대로 파랑이다.
-  it.each([
-    ["src/components/calculators/date/DateCalculators.tsx", 4],
-    ["src/components/calculators/life/LifeCalculators.tsx", 3],
-    ["src/components/calculators/math/MathCalculators.tsx", 2],
-  ])("%s 의 파랑 결과 상자 %i개 어디에도 text-primary 가 없다", (file, count) => {
-    const src = readSrc(file).replace(/\r\n/g, "\n");
-    const starts = [...src.matchAll(/<div className="[^"]*\bp-6 bg-electric\b[^"]*">/g)].map((m) => m.index);
-    expect(starts).toHaveLength(count);
-    // 상자 끝 = 조건부 렌더가 닫히는 줄( ' )}' ) — 안쪽 div 가 있어도 결과값까지 본다
-    for (const at of starts) expect(src.slice(at, src.indexOf("\n )}\n", at)), file).not.toMatch(/\btext-primary\b/);
-    const css = readSrc("src/app/globals.css").replace(/\r\n/g, "\n");
-    expect(css).toMatch(/:where\(\.bg-primary, \.bg-electric\) \{[^}]*--content-foreground: var\(--primary-foreground\);[^}]*--content-link: var\(--primary-foreground\);/);
-    expect(css).toMatch(/\.text-electric[^{]*\{ color: hsl\(var\(--content-link,/);
+    expect(readSrc("src/components/calculators/math/MathCalculators.tsx")).toMatch(/bg-white px-2 font-black tabular-nums text-\[#0145F2\]/);
   });
   it("연봉 순위 결과 카드(bg-electric)의 글자는 모두 흰색 계열이다", () => {
     const src = readSrc("src/components/calculators/SalaryRankCalculator.tsx").replace(/\r\n/g, "\n");

@@ -21,6 +21,8 @@ vi.mock("react", async (original) => {
 vi.mock("next/dynamic", () => ({ default: () => () => null }));
 
 import NumberInput from "@/components/NumberInput";
+import WonField from "@/components/calc/WonField";
+import ToolAnswer, { type ToolAnswerProps } from "@/components/calculators/ToolParts";
 import DepositCalculator from "@/components/calculators/DepositCalculator";
 import LoanCalculator from "@/components/calculators/LoanCalculator";
 import MathCalculators from "@/components/calculators/MathCalculators";
@@ -45,10 +47,11 @@ function draw(component: () => unknown) {
   state.cursor = 0;
   return component();
 }
-const status = (tree: unknown) => text(nodes(tree).find((n) => n.props.role === "status"));
-const press = (tree: unknown, label: string) =>
-  (nodes(tree).find((n) => n.type === "button" && text(n).trim() === label)!.props.onClick as () => void)();
-
+// 답 판(ToolAnswer)이 읽어 주는 문장 — 답이 없으면 빈 글, 잘못 넣었으면 그 까닭
+const status = (tree: unknown) => {
+  const answer = nodes(tree).find((n) => n.type === ToolAnswer)!.props as unknown as ToolAnswerProps;
+  return answer.text === null ? (answer.wrong ? answer.hint : "") : answer.say ?? `${answer.label} ${answer.text}`;
+};
 beforeEach(() => { state.values = []; state.cursor = 0; state.mocked = false; });
 
 describe("대출·예적금 계산기 — 첫 HTML 에 결과가 있다", () => {
@@ -66,22 +69,20 @@ describe("대출·예적금 계산기 — 첫 HTML 에 결과가 있다", () => 
   });
 });
 
-describe("0·빈칸으로 다시 계산하면 앞 결과를 남기지 않는다", () => {
+describe("칸을 채우는 대로 답이 나오고, 0·빈칸이면 앞 답을 남기지 않는다", () => {
   beforeEach(() => { state.mocked = true; });
-  const cases: [string, () => unknown, string, unknown[], string, number, string][] = [
-    // 이름, 컴포넌트, 버튼, 입력값(useState 순서), 낭독 문구, 비울 칸, 비운 값
-    ["DSR", DsrCalculator, "계산하기", ["50000000", "10000000", "2000000"], "DSR 24.00%", 0, ""],
-    ["LTV", LtvCalculator, "계산하기", ["500000000", "300000000"], "LTV 60.00%", 0, "0"],
-    ["N빵", DutchPayCalculator, "계산하기", ["187000", "7"], "1인당 부담금 26,720원", 1, "0"],
-    ["유류비", FuelCostCalculator, "계산하기", ["100", "10", "1700"], "예상 유류비 17,000원", 1, ""],
-    ["단위", UnitConverter, "변환하기", ["10"], "변환 결과 3.94 inch / 0.33 feet", 0, ""],
+  const cases: [string, () => unknown, unknown[], string, number, string][] = [
+    // 이름, 컴포넌트, 입력값(useState 순서), 낭독 문구, 비울 칸, 비운 값
+    ["DSR", DsrCalculator, ["50000000", "10000000", "2000000"], "DSR 24.00%", 0, ""],
+    ["LTV", LtvCalculator, ["500000000", "300000000"], "LTV 60.00%", 0, "0"],
+    ["N빵", DutchPayCalculator, ["187000", "7"], "1인당 부담금 26,720원", 1, "0"],
+    ["유류비", FuelCostCalculator, ["100", "10", "1700"], "예상 유류비 17,000원", 1, ""],
+    ["단위", UnitConverter, ["10"], "변환 결과 3.94 inch / 0.33 feet", 0, ""],
   ];
-  it.each(cases)("%s", (_name, component, button, inputs, expected, index, cleared) => {
+  it.each(cases)("%s", (_name, component, inputs, expected, index, cleared) => {
     state.values = [...inputs];
-    press(draw(component), button);
     expect(status(draw(component))).toBe(expected);
     state.values[index] = cleared;
-    press(draw(component), button);
     expect(status(draw(component))).toBe("");
   });
 
@@ -89,46 +90,40 @@ describe("0·빈칸으로 다시 계산하면 앞 결과를 남기지 않는다"
     ["D-Day", DDayCalculator, ["2026-12-25"], "결과 D"],
     ["만 나이", AgeCalculator, ["1990-01-01"], "만 나이 "],
     ["영업일", WorkDayCalculator, ["2026-12-28", "2026-12-28"], "공휴일 0일"],
-  ] as [string, () => unknown, string[], string][])("%s: 날짜를 지우고 다시 누르면 앞 결과가 사라진다", (_name, component, dates, expected) => {
+  ] as [string, () => unknown, string[], string][])("%s: 날짜를 지우면 앞 결과가 사라진다", (_name, component, dates, expected) => {
     state.values = [...dates];
-    press(draw(component), "계산하기");
     expect(status(draw(component))).toContain(expected);
     state.values[0] = "";
-    press(draw(component), "계산하기");
     expect(status(draw(component))).toBe("");
   });
-  it("만 나이: 앞날 생년월일은 음수 나이 대신 안내", () => {
-    const alert = vi.fn();
-    vi.stubGlobal("alert", alert);
+  it("만 나이: 앞날 생년월일은 음수 나이 대신 까닭을 판에 적고 읽어 준다", () => {
     state.values = ["2999-01-01"];
-    press(draw(AgeCalculator), "계산하기");
-    expect(alert).toHaveBeenCalledTimes(1);
-    expect(status(draw(AgeCalculator))).toBe("");
-    vi.unstubAllGlobals();
+    expect(status(draw(AgeCalculator))).toBe("생년월일은 오늘이거나 오늘보다 앞선 날짜여야 합니다");
   });
-  it("영업일: 같은 날은 계산하고, 거꾸로 넣으면 앞 결과를 지운다", () => {
-    const alert = vi.fn();
-    vi.stubGlobal("alert", alert);
+  it("영업일: 같은 날은 계산하고, 거꾸로 넣으면 앞 결과 대신 까닭을 적는다", () => {
     state.values = ["2026-12-28", "2026-12-28"];
-    press(draw(WorkDayCalculator), "계산하기");
     expect(status(draw(WorkDayCalculator))).toBe("공휴일 0일 제외 영업일수 1일");
     state.values[1] = "2026-12-27";
-    press(draw(WorkDayCalculator), "계산하기");
-    expect(alert).toHaveBeenCalledTimes(1);
-    expect(status(draw(WorkDayCalculator))).toBe("");
-    vi.unstubAllGlobals();
+    expect(status(draw(WorkDayCalculator))).toBe("종료일은 시작일과 같거나 뒤여야 합니다");
+  });
+  it("대화상자(alert)도 '계산하기' 단추도 없다", () => {
+    for (const f of ["date/DateCalculators", "life/LifeCalculators", "math/MathCalculators", "real-estate/LtvCalculator", "real-estate/DsrCalculator"]) {
+      const src = readFileSync(`src/components/calculators/${f}.tsx`, "utf8");
+      expect(src, f).not.toMatch(/alert\(|계산하기|변환하기/);
+    }
   });
 });
 
 describe("원 단위 금액 칸", () => {
   it("소수점을 받지 않는다 — 종전에는 1234.5 가 12,345 가 됐다", () => {
     state.mocked = true;
-    const fields = [DsrCalculator, LtvCalculator, DutchPayCalculator].flatMap((c) => {
-      state.values = [];
-      return nodes(draw(c)).filter((n) => n.type === NumberInput && n.props.type === "text");
-    });
-    expect(fields).toHaveLength(6);
-    for (const field of fields) expect(field.props.inputMode).toBe("numeric");
+    const trees = [DsrCalculator, LtvCalculator, DutchPayCalculator].map((c) => { state.values = []; return draw(c); });
+    // 연소득·원금·이자, 집값·대출은 공용 금액 칸(소수 칸은 plain), N빵의 총 금액은 숫자 칸
+    const shared = trees.flatMap((tree) => nodes(tree).filter((n) => n.type === WonField));
+    expect(shared).toHaveLength(5);
+    for (const field of shared) expect(field.props.plain).toBeUndefined();
+    const amount = nodes(trees[2]).filter((n) => n.type === NumberInput && n.props.type === "text");
+    expect(amount.map((n) => n.props.inputMode)).toEqual(["numeric"]);
     state.mocked = false;
     expect(renderToStaticMarkup(createElement(DsrCalculator))).not.toContain('inputMode="decimal"');
   });

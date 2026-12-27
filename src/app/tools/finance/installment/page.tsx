@@ -3,7 +3,7 @@ import { useState, useMemo } from "react";
 import { CreditCard } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import AnswerHead from "@/components/calc/AnswerHead";
-import Slider from "@/components/calc/Slider";
+import SlideField from "@/components/calc/SlideField";
 import WonField from "@/components/calc/WonField";
 import { SplitBar } from "@/components/motion/Meter";
 import { digits, grouped } from "@/lib/moneyWords";
@@ -64,8 +64,7 @@ export default function InstallmentPage() {
  </div>
  <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
  <div>
- <p className="flex items-baseline justify-between text-[13px] font-bold text-muted-blue">할부 개월<b className="text-lg font-black tabular-nums text-navy">{months}개월</b></p>
- <Slider label="할부 개월" value={months} min={1} max={84} step={1} text={`${months}개월`} onChange={setMonths} />
+ <SlideField id="installment-months" label="할부 개월" value={months} min={1} max={84} step={1} text={`${months}개월`} onChange={setMonths} />
  </div>
  <div>
  <WonField id="installment-rate" label="연 이자율" value={grouped(annualRate)} onChange={(v) => setAnnualRate(digits(v))} max={20} step={0.1} unit="%" plain />
