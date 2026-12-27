@@ -65,7 +65,7 @@ export default function GlossaryPage() {
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-primary/80 dark:from-[#0A1829] dark:via-[#0F2236] dark:to-primary/30 -z-10" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/15 rounded-full blur-[120px] -z-10" />
 
-        <div className="relative z-10 max-w-4xl mx-auto px-4">
+        <div data-ms-enter="each" className="relative z-10 max-w-4xl mx-auto px-4">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-electric/20 text-electric font-bold text-sm mb-6">
             <BookOpen className="w-4 h-4" />
             <span>금융 문맹 탈출 프로젝트</span>

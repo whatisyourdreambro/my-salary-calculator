@@ -9,7 +9,7 @@ export default function TableOfContents({ headings, cascade }: { headings: reado
   return (
     <nav aria-label="이 글의 목차" data-toc="" className="ms-stops">
       <i aria-hidden="true" />
-      <ol className="text-sm" data-ms-cascade={cascade ? "" : undefined}>
+      <ol className="text-sm" data-ms-cascade={cascade ? "4" : undefined}>
         {headings.map((heading, index) => (
           <li key={heading.id}>
             <a

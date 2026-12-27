@@ -53,7 +53,7 @@ export default function QnaPage() {
           <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/30 rounded-full blur-[100px] -z-10" />
 
-          <div className="relative z-10 max-w-3xl mx-auto px-4">
+          <div data-ms-enter="each" className="relative z-10 max-w-3xl mx-auto px-4">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-primary-foreground font-medium text-sm mb-6">
               <MessageCircle className="w-4 h-4" />
               <span>주제별 자주 묻는 질문</span>

@@ -102,8 +102,9 @@ export default function GuideCategories() {
  </div>
  <p className="font-semibold text-foreground text-base mb-1">{cat.name}</p>
  <p className="text-sm leading-6 text-muted-foreground mb-3">{cat.description}</p>
- <span className="text-xs font-medium text-link mt-auto">
- {cat.count}편
+ {/* 처음 보일 때 한 번 올라간다 — 마지막 글은 HTML 에 있다 */}
+ <span data-ms-count="" className="text-xs font-medium text-link mt-auto">
+ {`${cat.count}편`}
  </span>
  </Link>
  );

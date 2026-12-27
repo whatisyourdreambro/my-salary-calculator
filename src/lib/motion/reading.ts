@@ -20,6 +20,8 @@ export interface Reading {
   /** 지금 읽는 구역(0부터, 첫 제목 앞이면 -1) */
   at: number;
   bar: BarState;
+  /** 머리글의 아래 끝(px) — 줄이 붙는 자리 */
+  top: number;
 }
 
 /** 목차 하나에 지금 자리를 적는다. 접혀 있는 목차는 펼 때 다시 적는다 */
@@ -49,6 +51,7 @@ export function followReading(stops: readonly Element[], end: Element, tell: (no
   let when = performance.now();
   let at = -2;
   let bar: BarState | null = null;
+  let edge = 0;
 
   const look = () => {
     frame = 0;
@@ -69,9 +72,10 @@ export function followReading(stops: readonly Element[], end: Element, tell: (no
     const next: BarState = nearAd(box, ads, 0) ? "cut" : inside && !nearAd(box, ads, CLEAR + Math.min(MOST, speed * LEAD)) ? "in" : "out";
     progress(Math.min(1, Math.max(0, (line - tops[0]) / Math.max(1, finish - tops[0]))));
     if (here !== at) lists().forEach((list) => markStops(list, here));
-    if (here !== at || next !== bar) tell({ at: here, bar: next });
+    if (here !== at || next !== bar || top !== edge) tell({ at: here, bar: next, top });
     at = here;
     bar = next;
+    edge = top;
     clearTimeout(timer);
     if (speed) timer = window.setTimeout(look, REST_MS + 20);
   };

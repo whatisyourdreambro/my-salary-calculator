@@ -1,6 +1,6 @@
 // 가이드 한 쪽의 본문 — 서버 컴포넌트 (2026-12-27). 이름은 종전 그대로 둔다(광고 자리를 정하는 splitContentByH2 를 여러 시험이 이 파일에서 읽는다).
 // 방문자에게 가는 코드는 읽기 진행 바·공유·즐겨찾기·광고 조각뿐이다.
-import { Calendar, Clock, ChevronLeft, Calculator, ArrowRight, Lightbulb, BookOpen, Sparkles } from "lucide-react";
+import { Calendar, Clock, ChevronDown, ChevronLeft, Calculator, ArrowRight, Lightbulb, ListTree, BookOpen, Sparkles } from "lucide-react";
 import Link from "@/components/AppLink";
 import ShareButtons from "@/components/ShareButtons";
 import FavoritesButton from "@/components/FavoritesButton";
@@ -181,7 +181,8 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  {/* Sidebar Left (TOC) - Desktop Only */}
  <aside className="hidden xl:block w-[220px] flex-shrink-0">
  <div className="sticky top-24">
- <div className="ms-panel"><h2 className="mb-3 text-sm font-semibold text-foreground">이 글에서 확인할 내용</h2><TableOfContents headings={headings} /></div>
+ {/* 화면보다 긴 목차는 안에서 밀리고, 읽는 곳을 따라 저절로 밀린다(reading.ts) */}
+ <div data-toc-scroll="" className="ms-panel max-h-[calc(100vh-8rem)] overflow-y-auto [scrollbar-width:thin]"><h2 className="mb-3 text-sm font-semibold text-foreground">이 글에서 확인할 내용</h2><TableOfContents headings={headings} /></div>
  </div>
  </aside>
 
@@ -202,8 +203,12 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  </p>
  </div>
 
- {articleContent.headings.length > 0 && <details className="mb-8 rounded-xl border border-border bg-card p-4 xl:hidden">
- <summary className="min-h-11 cursor-pointer py-3 font-semibold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">이 글의 목차 · {articleContent.headings.length}개 항목</summary>
+ {articleContent.headings.length > 0 && <details className="group mb-8 rounded-xl border border-border bg-card p-4 xl:hidden">
+ <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2.5 font-semibold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+ <ListTree className="h-5 w-5 shrink-0 text-link" aria-hidden="true" />
+ <span className="flex-1">이 글의 목차 · {articleContent.headings.length}개 항목</span>
+ <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
+ </summary>
  <TableOfContents headings={headings} />
  </details>}
 

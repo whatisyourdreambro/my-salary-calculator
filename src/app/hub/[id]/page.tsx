@@ -65,7 +65,7 @@ export default async function HubPage({ params: pendingParams }: { params: Promi
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24">
         <Breadcrumbs path={`/hub/${hub.id}`} leafName={hub.title} className="mb-6" />
 
-        <header className="mb-8">
+        <header data-ms-enter="each" className="mb-8">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-10 text-electric font-bold text-xs uppercase tracking-wider mb-4">
             주제별 종합 가이드
           </span>

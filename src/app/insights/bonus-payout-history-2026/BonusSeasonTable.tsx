@@ -1,5 +1,6 @@
 // 회사별 성과급 한 표와 공공기관 경영평가 성과급 표(2026-12-26). 자료는 src/data/bonusSeason2027.ts, 세후는 여기서 셈한다.
 import Link from "@/components/AppLink";
+import { RowBar } from "@/components/motion/RowBar";
 import {
   BONUS_SEASON_ANNUAL,
   BONUS_SEASON_GROUPS,
@@ -63,7 +64,7 @@ export default function BonusSeasonTable() {
           </li>
         ))}
       </ul>
-      <div className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
+      <div data-ms-copy="" className="ms-more-right overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
         {/* 휴대폰(폭 360~390)에서 옆으로 밀지 않고도 회사·비율·세후·받은 날까지 보이는 칸 너비 */}
         <table className="ms-tight-table w-full min-w-[520px] table-fixed text-xs [word-break:keep-all] sm:text-sm">
           <colgroup>
@@ -117,6 +118,7 @@ export default function BonusSeasonTable() {
   );
 }
 
+const PUBLIC_TOP = Math.max(...PUBLIC_BONUS_ROWS.map((row) => row.paid2025));
 const GRADE: Readonly<Record<string, string>> = { S: "탁월(S)", A: "우수(A)", B: "양호(B)", C: "보통(C)", D: "미흡(D)", E: "아주 미흡(E)" };
 
 export function PublicBonusTable() {
@@ -126,8 +128,9 @@ export function PublicBonusTable() {
       <p className="text-sm text-muted-blue mb-4 leading-relaxed">
         공기업과 준정부기관의 경영평가는 법에 따라 해마다 6월 20일까지 끝나고, 보통(C) 이상만 성과급을 받습니다. 아래 등급은 2026년 6월 19일에 나온 2025년도 결과로 2026년에 받는 몫을 정합니다. 금액은 알리오에 공시된 1인당 결산 값입니다.
       </p>
-      <div className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
-        <table className="ms-tight-table w-full text-sm min-w-[560px]">
+      {/* 줄 뒤의 막대는 가장 많이 준 기관을 가득으로 본 2025년 1인당 금액 */}
+      <div data-ms-copy="" className="ms-bars ms-more-right overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
+        <table data-ms-still="" className="ms-tight-table w-full text-sm min-w-[560px]">
           <thead>
             <tr className="border-b border-canvas-200 text-left text-xs text-faint-blue">
               <th className={TH}>기관</th>
@@ -139,8 +142,8 @@ export function PublicBonusTable() {
           </thead>
           <tbody>
             {PUBLIC_BONUS_ROWS.map((row) => (
-              <tr key={row.id} className="border-b border-canvas-200/60">
-                <td className={`${TD} font-bold`}><Link href={`/salary-db/${row.id}`} className={LINK}>{row.name}</Link></td>
+              <tr key={row.id} data-ms-scene="" className="border-b border-canvas-200/60">
+                <td className={`${TD} relative font-bold`}><RowBar value={row.paid2025 / PUBLIC_TOP} /><Link href={`/salary-db/${row.id}`} className={LINK}>{row.name}</Link></td>
                 <td className={`${TD} font-black tabular-nums text-electric`}>{man(row.paid2025)}</td>
                 <td className={`${TD} tabular-nums text-faint-blue`}>{row.paid2024 === 0 ? "0원" : man(row.paid2024)}</td>
                 <td className={`${TD} tabular-nums`}>{man(bonusNetAt60m(row.paid2025))}</td>

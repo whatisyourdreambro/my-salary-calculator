@@ -1,7 +1,8 @@
 // 봉급 쪽 맨 아래 글(2026-12-26) — 마지막 광고 아래에만 쓴다. 상자와 글자 크기는 /civil-servant-pay-2027 의
 // '정근수당·명절휴가비 예시' 구역과 같다. 표는 옆으로 미는 상자 안에 두고, 휴대폰에서는 ms-tight-table 로 여백을 줄인다.
-import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import { Children, cloneElement, isValidElement, type CSSProperties, type ReactElement, type ReactNode } from "react";
 import Link from "@/components/AppLink";
+import TableTools from "@/components/TableTools";
 
 const LINK = "font-bold text-electric hover:underline";
 
@@ -88,11 +89,26 @@ export const DENSE_CELLS = "max-sm:[&_:is(td,th)]:!px-0.5 max-sm:[&_:is(td,th)]:
 /** 두 값 이상을 적은 칸('11,175 / 3,725 / 89,830', '96,000 (4.5%)')은 휴대폰에서 줄을 나눈다. 금액 하나는 나누지 않는다 */
 const cellWrap = (cell: string) => (/ [(/]/.test(cell) ? "sm:whitespace-nowrap" : "whitespace-nowrap");
 
+/**
+ * 모든 칸이 같은 단위의 금액인 표(이름 끝에 "(만원)"·"(원)")는 칸마다 아래 여백에 그 금액만큼의 막대를 깐다 — 표에서 가장 큰 값이 가득이다.
+ * 급수가 오르고 호봉이 쌓이면 얼마나 느는지 한눈에 보인다. 칸 안에 떠 있어 줄 높이는 그대로다(globals.css .ms-cell-bar).
+ */
+function cellShares(label: string, rows: PayTableProps["rows"]): number[][] | null {
+  if (!/\((?:만원|원)\)$/.test(label) || rows.length < 3) return null;
+  const values = rows.map(([, ...cells]) => cells.map((cell) => (/^\d[\d,]*(?:\.\d+)?$/.test(cell) ? Number(cell.replace(/,/g, "")) : NaN)));
+  const top = Math.max(...values.flat());
+  return top > 0 ? values.map((line) => line.map((value) => value / top)) : null;
+}
+
 export function PayTable({ label, head, rows, text = false, dense = false }: PayTableProps) {
   const align = text ? "text-left" : "text-right";
+  const shares = text ? null : cellShares(label, rows);
   return (
-    <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={`${label} (가로 스크롤)`}>
+    <div data-ms-copy="" className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={`${label} (가로 스크롤)`}>
+      {/* 누른 줄이 밝아지고 줄이나 표를 복사할 수 있다 — 아무것도 그리지 않는 조각 */}
+      <TableTools />
       <table
+        data-ms-bars={shares ? "" : undefined}
         className={`ms-tight-table w-full break-keep text-sm leading-6 tabular-nums ${
           dense ? DENSE_CELLS : "max-sm:[&_:is(td,th)]:!px-1"
         }`}
@@ -108,13 +124,14 @@ export function PayTable({ label, head, rows, text = false, dense = false }: Pay
           </tr>
         </thead>
         <tbody>
-          {rows.map(([name, ...cells]) => (
+          {rows.map(([name, ...cells], line) => (
             <tr key={name} className="border-b border-canvas-100">
               <th scope="row" className="px-2 py-2.5 text-left font-bold text-navy">
                 {cellName(name)}
               </th>
               {cells.map((cell, i) => (
                 <td key={head[i + 1]} className={`px-2 py-2.5 ${align} ${text ? "" : cellWrap(cell)}`}>
+                  {shares && <i className="ms-cell-bar" data-ms-bar="" style={{ "--v": +shares[line][i].toFixed(3) } as CSSProperties} />}
                   {cell}
                 </td>
               ))}

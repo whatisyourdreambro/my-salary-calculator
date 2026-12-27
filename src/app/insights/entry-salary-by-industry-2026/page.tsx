@@ -29,7 +29,8 @@ import {
 import PublishedMeta from "@/components/PublishedMeta";
 import CitationCopyButton from "@/components/CitationCopyButton";
 import { HomeTopAd, InArticleAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
-import ChartSection from "./ChartSection";
+import { Medal, RowBar } from "@/components/motion/RowBar";
+import IndustryBars from "./IndustryBars";
 import { CITATION_POLICY_URL, DART_CITATION, reportDataUrls } from "../_lib/reportDatasetMeta";
 
 export const dynamic = "force-static";
@@ -199,7 +200,7 @@ export default function EntrySalaryByIndustryReport() {
       {/* Hero */}
       <section className="relative pt-28 pb-10 text-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-primary/10 -z-10" />
-        <div className="max-w-3xl mx-auto px-4">
+        <div data-ms-enter="each" className="max-w-3xl mx-auto px-4">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-electric/20 text-electric font-bold text-sm mb-6">
             <BarChart3 className="w-4 h-4" />
             <span>머니샐러리 데이터 리포트 No.1</span>
@@ -321,8 +322,9 @@ export default function EntrySalaryByIndustryReport() {
           <h2 className="text-xl font-black text-navy mb-4">
             업종별 신입 초봉 순위 ({data.ranked.length}개 업종)
           </h2>
-          <div className="overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm">
-            <table className="ms-tight-table w-full text-left">
+          {/* 줄 뒤의 막대는 1위 업종을 가득으로 본 평균 초봉 */}
+          <div data-ms-copy="" className="ms-bars overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm">
+            <table data-ms-still="" className="ms-tight-table w-full text-left">
               <thead>
                 <tr className="border-b border-canvas-200 bg-canvas/60 text-xs font-bold text-faint-blue uppercase tracking-wide">
                   <th className="py-3.5 px-3 w-12 text-center">순위</th>
@@ -341,14 +343,12 @@ export default function EntrySalaryByIndustryReport() {
                   return (
                     <tr
                       key={x.id}
+                      data-ms-scene=""
                       className="border-b border-canvas-100 last:border-0 hover:bg-canvas/50 transition-colors"
                     >
-                      <td className="py-3 px-3 text-center font-black text-navy tabular-nums">
-                        {i < 3 ? (
-                          <span className="text-lg">{["🥇", "🥈", "🥉"][i]}</span>
-                        ) : (
-                          i + 1
-                        )}
+                      <td className="relative py-3 px-3 text-center font-black text-navy tabular-nums">
+                        <RowBar value={x.agg.avgEntry / top.agg.avgEntry} />
+                        <Medal rank={i + 1} />
                       </td>
                       <td className="py-3 px-2 font-bold text-navy">
                         {pageId ? (
@@ -395,7 +395,7 @@ export default function EntrySalaryByIndustryReport() {
             상위 15개 업종 평균 초봉
           </h2>
           <div className="rounded-3xl border border-canvas-200 bg-white p-4 sm:p-6">
-            <ChartSection data={chartData} />
+            <IndustryBars data={chartData} />
           </div>
         </section>
 
@@ -414,7 +414,7 @@ export default function EntrySalaryByIndustryReport() {
             직접 검증하지 않습니다. 공시 평균은 전 직급 기준입니다.
           </p>
           {data.disclosedRows.length > 0 && (
-            <div className="overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm mb-4">
+            <div data-ms-copy="" className="overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm mb-4">
               <table className="ms-tight-table w-full text-left">
                 <thead>
                   <tr className="border-b border-canvas-200 bg-canvas/60 text-xs font-bold text-faint-blue uppercase tracking-wide">

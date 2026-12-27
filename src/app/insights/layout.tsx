@@ -3,6 +3,8 @@ import { buildPageMetadata } from "@/lib/seo";
 import PageFooterAds from "@/components/PageFooterAds";
 import AutoShareSection from "@/components/AutoShareSection";
 import TopicNextSteps from "@/components/TopicNextSteps";
+import LateScenes from "@/components/motion/LateScenes";
+import TableTools from "@/components/TableTools";
 import ReportDataLinks from "./ReportDataLinks";
 
 // /insights 인덱스 전용 메타데이터.
@@ -43,6 +45,9 @@ export default function InsightsLayout({
           2026-10-19 에 insights/page.tsx 의 <main> 끝에 들어가 PageFooterAds 를 밀던 것을 옮김(B12, 운영자 승인 2026-11-01).
           usePathname 으로 고르며 /insights 만 맵에 있다 — 리포트 페이지(/insights/<slug>)는 null (TopicNextSteps.tsx) */}
       <TopicNextSteps />
+      {/* 표의 막대와 메달을 지켜보고, 누른 줄을 복사하게 한다 — 둘 다 아무것도 그리지 않는다 */}
+      <LateScenes />
+      <TableTools />
     </>
   );
 }

@@ -7,7 +7,7 @@
 //  - 광고가 그 줄에 다가오면 위로 비켜 있다가 지나가면 돌아온다 — 광고를 덮지 않는다(src/lib/motion/reading.ts).
 //  - 본문 밖(body 끝)에 그린다 → 자동광고가 기억하는 자리(CSS 경로)도, 글의 높이도 그대로다.
 //  - 1280px 부터는 왼쪽에 늘 보이는 목차가 있어 이 줄은 나오지 않는다. 그 목차의 노선은 여기서 채운다.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { ChevronDown, X } from "lucide-react";
 import { useModalDialog } from "@/hooks/useModalDialog";
@@ -26,7 +26,7 @@ export const minutesLeft = (minutes: number, share: number) => {
 
 export default function ReadingBar({ headings, minutes }: { headings: readonly GuideHeading[]; minutes: number }) {
   // from: 바로 앞에 읽던 구역 — 제목이 바뀔 때 밀려 나가는 글
-  const [now, setNow] = useState<Reading & { from: number }>({ at: -1, bar: "out", from: -1 });
+  const [now, setNow] = useState<Reading & { from: number }>({ at: -1, bar: "out", top: 69, from: -1 });
   const [open, setOpen] = useState(false);
   const [left, setLeft] = useState("");
   const share = useRef(0);
@@ -71,9 +71,10 @@ export default function ReadingBar({ headings, minutes }: { headings: readonly G
   if (headings.length < FEWEST) return null;
   const heading = headings[Math.max(0, now.at)];
   const old = headings[now.from];
+  const line = { "--header-line": `${now.top}px` } as CSSProperties;
   return createPortal(
     <>
-      <div className="ms-reading" data-bar={now.bar} inert={now.bar !== "in"}>
+      <div className="ms-reading" data-bar={now.bar} style={line} inert={now.bar !== "in"}>
         <button ref={button} type="button" onClick={unfold} aria-haspopup="dialog" aria-expanded={open} aria-label={`목차 펼치기. 지금 ${now.at + 1}번째 ${heading.text}`}>
           <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
             <circle cx="14" cy="14" r="12" />
@@ -95,6 +96,7 @@ export default function ReadingBar({ headings, minutes }: { headings: readonly G
         data-ms-dialog=""
         data-ms-unroll=""
         className="ms-toc-sheet"
+        style={line}
         aria-labelledby="reading-toc-title"
         onCancel={(event) => { event.preventDefault(); setOpen(false); }}
         onClick={(event) => {

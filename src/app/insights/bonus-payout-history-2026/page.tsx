@@ -130,7 +130,7 @@ export default function BonusPayoutHistoryReport() {
       {/* Hero */}
       <section className="relative pt-28 pb-10 text-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-primary/10 -z-10" />
-        <div className="max-w-3xl mx-auto px-4">
+        <div data-ms-enter="each" className="max-w-3xl mx-auto px-4">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-electric/20 text-electric font-bold text-sm mb-6">
             <BarChart3 className="w-4 h-4" />
             <span>머니샐러리 데이터 리포트 — 성과급 지급률 전수</span>
