@@ -340,7 +340,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "career-change-mid-level": ["38321672df93b6f7", "2026-12-26"],
   "industry-best-jobs-2026": ["1aec5af5383ffdfa", "2026-12-26"],
   "bonus-1eok-net-payment-2026": ["f2774dcbda1e1844", "2026-12-26"],
-  "job-change-salary-jump-2026": ["cb73d38839c76978", "2026-12-26"],
+  "job-change-salary-jump-2026": ["fcc8a491b28fb118", "2026-12-26"],
   "salary-negotiation-real-scripts-2026": ["a10fd9b0d4260d24", "2026-12-26"],
   "salary-negotiation-script-2026": ["71e51e6a9530a9a5", "2026-12-27"],
   "salary-negotiation-secret": ["34e90b10005192b5", "2026-12-26"],
