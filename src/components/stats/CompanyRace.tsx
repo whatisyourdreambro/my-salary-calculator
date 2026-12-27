@@ -39,7 +39,8 @@ export default function CompanyRace({ rows, className = "" }: { rows: RaceRow[];
           <li key={row.id} data-ms-quiet="" className={`${styles.under} border-b border-gray-100 bg-white last:border-0 dark:border-gray-700 dark:bg-gray-800`}>
             <span className={styles.fillbar} style={{ "--v": +(row[by] / most).toFixed(3) } as CSSProperties}><i data-ms-bar="" /></span>
             <Link href={`/salary-db/${row.id}`} className="flex items-center gap-2 px-3 py-3 transition-colors min-[360px]:gap-3 hover:bg-blue-50/60 sm:px-4 dark:hover:bg-blue-900/20">
-              <span className="w-6 flex-shrink-0 text-center text-sm font-bold tabular-nums text-gray-500 dark:text-gray-400">{i + 1}</span>
+              {/* min-w: 세 자리 순위(대기업 265곳)가 24px 칸에서 두 줄로 꺾여 줄이 높아졌다 */}
+              <span className="min-w-6 flex-shrink-0 whitespace-nowrap text-center text-sm font-bold tabular-nums text-gray-500 dark:text-gray-400">{i + 1}</span>
               <span aria-hidden="true" className="flex-shrink-0 text-xl max-[359px]:hidden">{row.logo}</span>
               <span className="flex-1 truncate text-sm font-medium text-gray-800 dark:text-gray-200">{row.name}</span>
               <span className="flex-shrink-0 text-right">

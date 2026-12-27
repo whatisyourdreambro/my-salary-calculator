@@ -228,9 +228,9 @@ export default function MemeCoinPage() {
                         <button
                           type="button"
                           aria-label={`${coin.fullName}에 남은 돈 모두 넣기`}
-                          onClick={() => put(coin.id, invested + remaining)}
-                          disabled={remaining === 0}
-                          className="min-h-11 rounded-xl border px-3 text-sm font-bold transition disabled:opacity-40"
+                          onClick={() => { if (remaining) put(coin.id, invested + remaining); }}
+                          aria-disabled={remaining === 0}
+                          className="min-h-11 rounded-xl border px-3 text-sm font-bold transition aria-disabled:opacity-40"
                           style={{ borderColor: `${coin.color}80`, color: "#fff", background: `${coin.color}26` }}
                         >
                           모두 넣기

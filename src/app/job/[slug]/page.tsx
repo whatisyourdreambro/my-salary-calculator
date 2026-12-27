@@ -257,8 +257,8 @@ export default async function JobPage({ params: pendingParams }: Props) {
             </div>
           </div>
 
-          {/* 경력별 연봉 테이블 */}
-          <section className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 mb-6 shadow-sm sm:grid sm:grid-cols-[minmax(0,12rem)_1fr] sm:grid-rows-[1fr_auto] sm:gap-x-8 md:grid-cols-[minmax(0,15rem)_1fr]">
+          {/* 경력별 연봉 — 태블릿 폭에서는 위 카드의 설명이 한 줄 늘어난 만큼 위아래 여백을 줄인다(아래가 광고다) */}
+          <section className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 sm:max-lg:py-4 mb-6 shadow-sm sm:grid sm:grid-cols-[minmax(0,12rem)_1fr] sm:grid-rows-[1fr_auto] sm:gap-x-8 md:grid-cols-[minmax(0,15rem)_1fr]">
             <div className="flex items-baseline justify-between gap-2 sm:block sm:self-center">
               <h2 className="text-lg font-bold text-gray-900 dark:text-white">
                 경력별 평균 연봉

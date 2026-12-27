@@ -178,7 +178,7 @@ export default async function IndustryPage({ params: pendingParams }: Props) {
           </div>
 
           {/* 경력별 연봉 */}
-          <section className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 px-6 py-5 mb-6 shadow-sm sm:grid sm:grid-cols-[minmax(0,12rem)_1fr] sm:items-center sm:gap-x-8 md:grid-cols-[minmax(0,15rem)_1fr]">
+          <section className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 px-6 py-5 sm:max-lg:py-3.5 mb-6 shadow-sm sm:grid sm:grid-cols-[minmax(0,12rem)_1fr] sm:items-center sm:gap-x-8 md:grid-cols-[minmax(0,15rem)_1fr]">
             <div className="flex items-baseline justify-between gap-2 sm:block">
               <h2 className="text-lg font-bold text-gray-900 dark:text-white">경력별 평균 연봉</h2>
               <p className="whitespace-nowrap text-[13px] text-muted-foreground max-[359px]:hidden sm:mt-1 sm:whitespace-normal sm:text-sm">

@@ -10,7 +10,9 @@ export default function KeepPlace({ on }: { on: boolean }) {
   const here = useRef<HTMLSpanElement>(null);
   const start = useRef(on);
   useEffect(() => {
-    if (!start.current || (document.activeElement && document.activeElement !== document.body)) return;
+    const now = document.activeElement;
+    // 막 눌러서 못 쓰게 된 단추(disabled)의 초점은 곧 사라진다
+    if (!start.current || (now && now !== document.body && !now.matches(":disabled"))) return;
     const title = here.current?.parentElement?.querySelector<HTMLElement>("h2, h3");
     if (!title) return;
     title.tabIndex = -1;
