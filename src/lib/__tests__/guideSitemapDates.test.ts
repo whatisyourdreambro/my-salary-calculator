@@ -182,13 +182,13 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "earned-income-credit-2026": ["8a2e3aa4e20a22cc", "2026-11-03"],
   "energy-voucher-2026": ["54ba662cc842dafe", "2026-12-25"],
   "etf-beginner": ["02d83e22676c9dea", "2026-05-16"],
-  "financial-income-tax": ["944a9b785ee6d62d", "2026-11-03"],
+  "financial-income-tax": ["32039d2a96d709b7", "2026-12-25"], // 2026-12-27 링크 이름만 바뀜 — 날짜는 그대로
   "first-home-2026-strategy": ["30fac7642e3eae7b", "2026-12-25"],
   "four-major-insurance-complete": ["a749e0f2aeaff996", "2026-11-03"],
   "gap-investment-risk": ["d65abbf98c3a3bfc", "2026-11-03"],
   "health-insurance-2026-guide": ["4e29f8373682e474", "2026-12-25"],
   "hl-mando-salary-2026": ["9b6fc0e1fe90c437", "2026-12-25"],
-  "isa-account-guide": ["e2d7d468d84cc321", "2026-11-03"],
+  "isa-account-guide": ["46c76eb9a444966a", "2026-12-25"], // 2026-12-27 출처의 발표일 숫자만 바로잡음 — 날짜는 그대로
   "kai-salary-2026": ["691e4ded995b694d", "2026-11-03"],
   "minimum-wage-impact-2026": ["a1f526db18643197", "2026-12-25"],
   "n-job-tax-2026": ["2546c08b4dc0201d", "2026-11-03"],

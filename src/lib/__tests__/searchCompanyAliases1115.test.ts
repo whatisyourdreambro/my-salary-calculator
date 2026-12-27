@@ -26,7 +26,8 @@ describe("회사 별칭 검색 (SEASONA lib ideas[6])", () => {
     // 2026-12-26: 회사 크기별·직급별 연봉 가이드 두 편도 — '중소기업 5년차 연봉'·'중견기업 과장 연봉'은 제목에 다 담지 못한다
     // 2026-12-27: 연말정산 결과 보는 법도 — '차감징수세액'·'토해내는 이유'·'안하면'은 제목에 다 담지 못한다
     // 2026-12-27: 메일 예시·연차수당 세금 가이드 두 편도 — 카드 제목은 광고 자리 때문에 짧게 두고 '오퍼레터 답장'·'퇴사 연차수당'은 여기로 찾는다
-    const pages = new Set(["/", "/global", "/guides/big-corp-vs-mid-2026", "/guides/career-change-mid-level", "/guides/salary-negotiation-script-2026", "/guides/annual-leave-refund-2026", "/year-end-tax-settlement-2026"]);
+    // 2026-12-27: 2027년 달라지는 제도도 — '2027년 바뀌는 것'·'2027 노동법 개정'·'세법개정안'은 이름에 다 담지 못한다
+    const pages = new Set(["/", "/tax-reform-2026", "/global", "/guides/big-corp-vs-mid-2026", "/guides/career-change-mid-level", "/guides/salary-negotiation-script-2026", "/guides/annual-leave-refund-2026", "/year-end-tax-settlement-2026"]);
     for (const e of searchIndex.filter((e) => e.keywords)) {
       expect(e.category === "회사" || e.category === "연봉" || pages.has(e.href) || /^\/calc\/[a-z-]+-bonus$/.test(e.href), e.href).toBe(true);
     }
