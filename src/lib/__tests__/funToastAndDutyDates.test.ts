@@ -11,7 +11,6 @@ const readSrc = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8
 describe("motion 토스트는 framer 가 가로 -50% 를 갖는다 (components-b06-F02)", () => {
   it.each([
     "src/components/WeekendDutyGame.tsx",
-    "src/app/fun/reincarnation/page.tsx",
   ])("%s", (file) => {
     const src = readSrc(file);
     const toast = src.match(/<motion\.div\s+initial=\{\{ opacity: 0, y: 30, x: "-50%" \}\}\s+animate=\{\{ opacity: 1, y: 0, x: "-50%" \}\}\s+exit=\{\{ opacity: 0, y: 30, x: "-50%" \}\}\s+className="fixed bottom-8 left-1\/2 ([^"]*)"/);
@@ -25,7 +24,7 @@ describe("framer 를 걷어낸 쪽의 알림은 공유 알림과 같은 상자�
     expect(readSrc("src/components/play/Toast.tsx")).toContain('className="share-toast fixed bottom-20 left-1/2 z-[100] -translate-x-1/2 ');
     expect(readSrc("src/app/globals.css")).toMatch(/@keyframes share-toast-in \{ from \{ opacity: 0; transform: translate\(-50%, /);
   });
-  it.each(["src/app/fun/spending-test/page.tsx"])("%s", (file) => {
+  it.each(["src/app/fun/spending-test/page.tsx", "src/app/fun/reincarnation/page.tsx"])("%s", (file) => {
     expect(readSrc(file)).toContain("<Toast text={toast} />");
     expect(readSrc(file)).not.toMatch(/framer-motion|fixed bottom-/);
   });

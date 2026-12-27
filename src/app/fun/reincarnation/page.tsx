@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import CurrencyInput from "@/components/CurrencyInput";
-import { motion, AnimatePresence } from "framer-motion";
+import Cheer from "@/components/play/Cheer";
+import Toast from "@/components/play/Toast";
+import styles from "@/components/play/play.module.css";
 import { Sparkles, Globe2, Crown, Briefcase, Zap, Skull, RefreshCw, Download, Dna } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
@@ -122,7 +124,7 @@ export default function ReincarnationPage() {
         lifeSpan: Math.floor(60 + Math.random() * 40 + karma * 5),
       });
       setIsSpinning(false);
-    }, 3000);
+    }, 1500);
   };
 
   const prepareImageClone = (_document: Document, element: HTMLElement) => {
@@ -159,6 +161,9 @@ export default function ReincarnationPage() {
     }
   };
 
+  const level = Math.min(5, Math.round(Math.max(0.5, Math.min(3.0, 0.5 + Number(salary.replace(/,/g, "")) / 100000000)) / 0.6));
+  /** 전설이나 희귀가 하나라도 나왔을 때만 축하한다 */
+  const best = result !== null && [result.country, result.spoon, result.talent, result.occupation].some(({ rarity }) => rarity === "S" || rarity === "A");
   const attrRows = result
     ? [
         { icon: Globe2, label: "국적",  attr: result.country    },
@@ -179,13 +184,9 @@ export default function ReincarnationPage() {
       <section className="relative pt-24 pb-12 text-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-violet-900/30 to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto px-4">
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, scale: 1 }}
-            className="inline-block mb-5 p-4 rounded-[20px] bg-violet-500/20 border border-violet-500/40"
-          >
+          <div className="inline-block mb-5 p-4 rounded-[20px] bg-violet-500/20 border border-violet-500/40">
             <Dna className="w-10 h-10 text-violet-400" />
-          </motion.div>
+          </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-white mb-4">
             인생 가챠{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-pink-400">
@@ -201,18 +202,12 @@ export default function ReincarnationPage() {
 
       <div className="relative z-10 w-full max-w-2xl mx-auto px-4 flex flex-col items-center">
         {/* Input Section */}
-        <AnimatePresence mode="wait" initial={false}>
-          {!isSpinning && !result && (
-            <motion.div
-              key="input"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="w-full max-w-md space-y-6"
-            >
-              <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-8">
+        {!isSpinning && !result && (
+            <div key="input" className="w-full max-w-md space-y-6">
+              {/* 이 쪽은 늘 어두운 바탕이다 — 밝은 테마에서 이름표가 바탕에 묻히던 것을 dark 로 바로잡는다 */}
+              <div className="dark text-foreground bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-6 sm:p-8">
                 <CurrencyInput
-                  label="현생의 연봉 (Karma Point)"
+                  label="현생의 연봉"
                   value={salary}
                   onValueChange={setSalary}
                   quickAmounts={[30000000, 50000000, 100000000]}
@@ -220,107 +215,82 @@ export default function ReincarnationPage() {
 
                 {/* Karma preview */}
                 <div className="mt-4 text-center">
-                  <div className="text-xs text-gray-500 mb-1">카르마 레벨</div>
+                  <div className="text-sm font-bold text-gray-300 mb-1">카르마 {level}단계 · 높을수록 좋은 카드가 잘 나와요</div>
                   <div className="flex gap-1 justify-center">
-                    {Array.from({ length: 5 }).map((_, i) => {
-                      const karma = Math.max(0.5, Math.min(3.0, 0.5 + Number(salary.replace(/,/g, "")) / 100000000));
-                      const filled = i < Math.round(karma / 0.6);
-                      return (
-                        <div key={i} className={`w-6 h-6 rounded-full border-2 transition-all ${filled ? "bg-violet-500 border-violet-500" : "bg-white/5 border-white/20"}`} />
-                      );
-                    })}
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <span key={`${i}-${i < level}`} aria-hidden="true" className={`h-6 w-6 rounded-full border-2 ${i < level ? `border-violet-500 bg-violet-500 ${styles.shout}` : "border-white/20 bg-white/5"}`} />
+                    ))}
                   </div>
                 </div>
 
-                <motion.button
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.97 }}
+                <button
+                  type="button"
                   onClick={handleSpin}
-                  className="w-full mt-8 py-5 bg-gradient-to-r from-violet-500 to-pink-500 rounded-2xl font-black text-xl shadow-lg shadow-violet-500/20 flex items-center justify-center gap-2"
+                  className="mt-7 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-pink-600 py-5 text-xl font-black text-white shadow-lg shadow-violet-500/20 transition-transform active:scale-[0.97]"
                 >
-                  <Sparkles className="w-6 h-6" />
+                  <Sparkles aria-hidden className="w-6 h-6" />
                   환생 가챠 돌리기
-                </motion.button>
+                </button>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+        )}
 
-        {/* Spinning Animation */}
-        <AnimatePresence>
-          {isSpinning && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.2 }}
-              className="flex flex-col items-center justify-center py-20"
-            >
-              <div className="relative w-48 h-48 mb-8">
-                <motion.div
-                  className="absolute inset-0 border-4 border-violet-500/30 rounded-full"
-                />
-                <motion.div
-                  className="absolute inset-0 border-4 border-t-violet-400 border-r-pink-400 border-b-violet-600 border-l-transparent rounded-full"
-                  animate={{ rotate: 1080 }}
-                  transition={{ duration: 3, ease: "circOut" }}
-                />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-6xl animate-pulse">🧬</span>
-                </div>
+        {/* 뽑는 동안 — 알이 세 번 흔들린다 */}
+        {isSpinning && (
+            <div role="status" className="flex flex-col items-center justify-center py-20 text-center">
+              <div aria-hidden="true" className="relative mb-8 grid h-48 w-48 place-items-center">
+                <svg viewBox="0 0 100 100" className={`absolute inset-0 ${styles.ring}`} style={{ "--v": 1, "--border": "263 30% 30%", "--link": "292 84% 65%" } as CSSProperties}><circle cx="50" cy="50" r="46" pathLength="100" /><circle cx="50" cy="50" r="46" pathLength="100" /></svg>
+                <span className={`text-7xl ${styles.egg}`}>🥚</span>
               </div>
-              <h2 className="text-2xl font-bold text-white mb-2">영혼 데이터 재구성 중...</h2>
-              <p className="text-violet-400 font-medium">당신의 카르마를 분석하고 있습니다.</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              <h2 className="text-2xl font-bold text-white mb-2">다음 생을 뽑는 중...</h2>
+              <p className="text-violet-300 font-medium">현생 연봉을 카르마로 바꾸고 있어요.</p>
+            </div>
+        )}
 
         {/* Result */}
-        <AnimatePresence>
-          {result && (
-            <motion.div
-              initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
-              animate={{ opacity: 1, y: 0 }}
-              className="w-full"
-            >
+        {result && (
+            // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 카드만 하나씩 뒤집힌다
+            <div key="result" className="w-full">
               {/* Capture target */}
-              <div ref={resultRef} data-share-color-scope className="text-white bg-[#0D1117] rounded-3xl border border-white/10 p-8 mb-4">
-                <div className="text-center mb-8">
+              <div ref={resultRef} data-share-color-scope className="text-white bg-[#0D1117] rounded-3xl border border-white/10 p-5 sm:p-8 mb-4">
+                <div className="relative text-center mb-6">
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-400 text-sm font-bold mb-4">
                     <Sparkles size={14} /> 환생 완료
                   </div>
                   <h2 className="text-3xl font-black text-white">당신의 다음 생은?</h2>
+                  {best && <Cheer after={1100} reach={120} />}
                 </div>
 
                 <div className="space-y-3">
-                  {attrRows.map(({ icon: Icon, label, attr }) => {
+                  {attrRows.map(({ icon: Icon, label, attr }, i) => {
                     const style = RARITY_STYLE[attr.rarity];
                     return (
-                      <div key={label} className={`p-4 rounded-2xl border ${style.bg} ${style.border} flex items-center gap-4`}>
+                      <div key={label} style={{ "--i": i * 1.7 } as CSSProperties} className={`p-3 rounded-2xl border ${style.bg} ${style.border} flex items-center gap-3 ${styles.tile}`}>
                         <div className="p-3 rounded-xl bg-black/30">
                           <Icon className={`w-5 h-5 ${style.color}`} />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs text-gray-500 uppercase tracking-wider font-bold mb-0.5">{label}</p>
-                          <h3 className={`text-base font-bold truncate ${style.color}`}>{attr.name}</h3>
+                          <p className="text-xs text-gray-400 font-bold">{label}</p>
+                          <h3 className={`text-lg leading-6 font-bold ${style.color}`}>{attr.name}</h3>
                           {attr.description && (
-                            <p className="text-xs text-gray-500 mt-0.5 truncate">{attr.description}</p>
+                            <p className="text-sm leading-5 text-gray-300 break-keep">{attr.description}</p>
                           )}
                         </div>
                         <div className={`text-sm font-black italic px-2 py-1 rounded-lg ${style.bg} ${style.color} border ${style.border} flex-shrink-0`}>
-                          {attr.rarity} <span className="text-[10px] font-normal">{style.label}</span>
+                          {attr.rarity} <span className="text-xs font-normal">{style.label}</span>
                         </div>
                       </div>
                     );
                   })}
 
                   {/* Life Span */}
-                  <div className="p-4 rounded-2xl border border-gray-500/30 bg-gray-500/10 flex items-center gap-4">
+                  <div style={{ "--i": 6.8 } as CSSProperties} className={`p-3 rounded-2xl border border-gray-500/30 bg-gray-500/10 flex items-center gap-3 ${styles.tile}`}>
                     <div className="p-3 rounded-xl bg-black/30">
                       <Skull className="w-5 h-5 text-gray-400" />
                     </div>
                     <div>
-                      <p className="text-xs text-gray-500 uppercase tracking-wider font-bold mb-0.5">수명</p>
-                      <h3 className="text-base font-bold text-gray-300">{result.lifeSpan}세</h3>
+                      <p className="text-xs text-gray-400 font-bold">수명</p>
+                      <h3 className="text-lg leading-6 font-bold text-gray-200">{result.lifeSpan}세</h3>
                     </div>
                   </div>
                 </div>
@@ -333,13 +303,13 @@ export default function ReincarnationPage() {
 
               {/* Share buttons — mt-8: 위 결과 인접 광고 아래 32px(2026-10-05 운영자 승인 #5, 광고 아래만) */}
               <div className="mt-8 mb-3">
-                <motion.button
-                  whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+                <button
+                  type="button"
                   onClick={handleDownload}
-                  className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-bold text-white bg-gradient-to-r from-violet-500 to-pink-500 shadow-lg shadow-violet-500/20"
+                  className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-bold text-white bg-gradient-to-r from-violet-600 to-pink-600 shadow-lg shadow-violet-500/20 transition-transform active:scale-[0.98]"
                 >
-                  <Download size={18} /> 이미지 저장
-                </motion.button>
+                  <Download aria-hidden size={18} /> 이미지 저장
+                </button>
                 <ResultSharePanel resultKey={JSON.stringify([salary, result])}
                   title={`[인생 2회차 가챠] 나의 다음 생은 ${result.country.name}, ${result.occupation.name} 🧬`}
                   description="현생 연봉이 다음 생의 카르마를 결정한다 - 인생 가챠 2회차"
@@ -348,31 +318,18 @@ export default function ReincarnationPage() {
                 />
               </div>
 
-              <motion.button
-                whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
+              <button
+                type="button"
                 onClick={() => setResult(null)}
-                className="w-full flex items-center justify-center gap-2 py-4 bg-white/5 border border-white/10 hover:bg-white/10 rounded-2xl font-bold text-gray-400 hover:text-white transition-colors"
+                className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 font-bold text-gray-200 transition-colors hover:bg-white/15"
               >
-                <RefreshCw size={16} /> 다시 하기
-              </motion.button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                <RefreshCw aria-hidden size={16} /> 다시 하기
+              </button>
+            </div>
+        )}
       </div>
 
-      {/* Toast */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: 30, x: "-50%" }}
-            animate={{ opacity: 1, y: 0, x: "-50%" }}
-            exit={{ opacity: 0, y: 30, x: "-50%" }}
-            className="fixed bottom-8 left-1/2 bg-gray-900 border border-white/20 text-white px-6 py-3 rounded-full text-sm font-bold shadow-2xl z-[100] whitespace-nowrap"
-          >
-            {toast}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Toast text={toast} />
     </main>
   );
 }

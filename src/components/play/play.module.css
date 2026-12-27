@@ -109,3 +109,7 @@
 .print { animation: print 900ms steps(14) backwards; }
 @keyframes print { from { clip-path: inset(0 0 100% 0); translate: 0 -0.5rem; } to { clip-path: inset(0 0 0 0); translate: none; } }
 .line1 { animation: from-left 360ms var(--motion-spring) calc(520ms + var(--i, 0) * 70ms) backwards; }
+
+/* ── 뽑기 알 ── 1.4초 동안 점점 세게 세 번 흔들린다 */
+.egg { transform-origin: 50% 90%; animation: egg 1400ms ease-in-out backwards; }
+@keyframes egg { 12%, 20% { rotate: -7deg; } 16% { rotate: 7deg; } 26%, 40% { rotate: none; } 46%, 58% { rotate: -13deg; } 52% { rotate: 13deg; } 64%, 74% { rotate: none; } 78%, 88% { rotate: -20deg; scale: 1.06; } 83%, 93% { rotate: 20deg; scale: 1.1; } 100% { rotate: none; scale: 1.25; } }
