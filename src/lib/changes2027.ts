@@ -81,7 +81,7 @@ export const KEY_ROWS: KeyRow[] = [
   { label: "최저임금 시급", y2026: won(MINIMUM_WAGE_2026.hourly), y2027: won(MINIMUM_WAGE_2027.hourly) },
   { label: "프리랜서 원천징수", y2026: "3.3%", y2027: "2.2%" },
   { label: "국민연금 본인 부담", y2026: R26.pension, y2027: R27.pension },
-  { label: "건강보험 본인 부담", y2026: R26.health, y2027: R27.health },
+  { label: "건강보험 본인 부담", y2026: R26.health, y2027: R26.health === R27.health ? `${R27.health} (동결)` : R27.health },
   { label: "장기요양 (건강보험료의)", y2026: care(INSURANCE_RATES_2026), y2027: care(INSURANCE_RATES_2027) },
   { label: "고용보험 본인 부담", y2026: R26.employment, y2027: R27.employment },
 ];
@@ -261,8 +261,8 @@ export const DATED_CHANGES: ChangeGroup[] = [
         change: "이자·배당에 세금이 없는 계좌가 생깁니다",
         before: "없음",
         after: "생산적금융 ISA",
-        who: "국내 주식·펀드에 3년 이상 투자하는 사람. 연 2,000만원, 모두 2억원까지",
-        href: "#more-reform",
+        who: "국내 주식·펀드에 3년 이상 투자하는 사람. 연 2,000만원까지. 여는 날은 증권사 안내 확인",
+        href: "/guides/isa-account-guide",
         basis: "조세특례제한법 제91조의29 신설(법률 제22152호, 2026-12-22 공포)",
         source: SPECIAL_TAX,
       },
@@ -457,7 +457,7 @@ export const OPEN_ITEMS: OpenItem[] = [
   {
     id: "public-pay",
     title: "공무원과 군인 봉급표",
-    text: "총보수를 3.9% 올리는 예산은 통과했습니다. 직급별 금액은 보수규정이 공포돼야 확정됩니다.",
+    text: "총보수를 3.9% 올리는 예산은 통과했습니다. 직급별 금액과 병사 월급은 보수규정이 공포돼야 확정됩니다.",
     href: "/civil-servant-pay-2027",
     linkLabel: "공무원 봉급표 예상",
     sourceLabel: "입법예고",
@@ -483,7 +483,7 @@ export const OPEN_ITEMS: OpenItem[] = [
   {
     id: "severance",
     title: "퇴직금을 회사 밖에 쌓게 하는 법",
-    text: "2026년 12월 16일 국회에 낸 법안입니다. 통과하면 100명 이상 회사는 2028년, 10명 이상은 2029년, 10명 미만은 2030년부터입니다.",
+    text: "2026년 12월 16일 발의된 법안입니다. 통과하면 100명 이상 회사는 2028년, 10명 이상은 2029년, 10명 미만은 2030년부터입니다.",
     href: "/retirement-pension-2026",
     linkLabel: "퇴직연금 안내",
     sourceLabel: "고용노동부",
