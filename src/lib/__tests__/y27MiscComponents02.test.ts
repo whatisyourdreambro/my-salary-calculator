@@ -64,8 +64,11 @@ describe("놀이 페이지 뒷정리 (misc-02, 2026-12-25)", () => {
   it("월드컵은 페이지를 떠나면 타이머와 축하 효과를 멈추고, 움직임 줄이기 설정을 따른다", () => {
     const src = read("src/components/IdealTypeWorldCup.tsx");
     expect(src).toContain("clearTimeout(transitionTimer.current);");
-    expect(src).toContain("if (run !== confettiRun.current) return;");
-    expect(src.match(/disableForReducedMotion: true/g)).toHaveLength(2);
+    // 2026-12-27: 화면 전체에 3초 뿌리던 색종이(광고 위도 지나갔다)를 카드 둘레에서 한 번 터지는 Cheer 로 — 광고 가까이나 동작 줄이기에서는 터지지 않는다
+    expect(src).not.toContain("canvas-confetti");
+    expect(src).toContain("<Cheer after={900}");
+    expect(read("src/components/play/Cheer.tsx")).toContain("return () => clearTimeout(timer);");
+    expect(read("src/lib/motion/burst.ts")).toMatch(/if \(!from \|\| calm\(\)/);
     expect(src).not.toContain("Math.random() - 0.5");
   });
 

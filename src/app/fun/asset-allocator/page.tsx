@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Trophy, Play, RotateCcw, Monitor, Smartphone } from "lucide-react";
+import { Hand, Pause, Play, RotateCcw, Trophy } from "lucide-react";
+import Cheer from "@/components/play/Cheer";
+import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 
 // --- Game Constants & Types ---
@@ -9,7 +11,7 @@ const BASKET_WIDTH = 100;
 const BASKET_HEIGHT = 80;
 const ITEM_SIZE = 50;
 
-type GameState = "start" | "playing" | "gameover";
+type GameState = "start" | "playing" | "paused" | "gameover";
 
 interface GameItem {
  id: number;
@@ -50,6 +52,8 @@ export default function AssetAllocatorGame() {
  const lastSpawn = useRef(0);
  const lastFrame = useRef(0);
  const scoreRef = useRef(0); // For sync inside loop
+ /** 받은 자리에서 떠오르는 점수 글자 */
+ const popups = useRef<{ x: number; y: number; text: string; life: number }[]>([]);
 
  // --- Controls ---
  useEffect(() => {
@@ -86,6 +90,7 @@ export default function AssetAllocatorGame() {
  scoreRef.current = 0;
  setTimeLeft(60);
  items.current = [];
+ popups.current = [];
  lastSpawn.current = performance.now();
  lastFrame.current = lastSpawn.current;
 
@@ -93,6 +98,20 @@ export default function AssetAllocatorGame() {
  basketPos.current = { x: canvasRef.current.width / 2 - BASKET_WIDTH / 2, y: canvasRef.current.height - BASKET_HEIGHT - 20 };
  }
 
+ requestRef.current = requestAnimationFrame(gameLoop);
+ };
+
+ // 멈추면 시계와 떨어지는 것이 함께 서고, 이어 하면 그 자리에서 다시 움직인다
+ const pause = () => {
+ if (gameStateRef.current !== "playing") return;
+ gameStateRef.current = "paused";
+ setGameState("paused");
+ };
+ const resume = () => {
+ gameStateRef.current = "playing";
+ setGameState("playing");
+ lastFrame.current = performance.now();
+ lastSpawn.current = lastFrame.current;
  requestRef.current = requestAnimationFrame(gameLoop);
  };
 
@@ -109,17 +128,6 @@ export default function AssetAllocatorGame() {
  // 저장 실패 무시 — 게임 진행과 무관
  }
  }
-
- // Luxury Confetti
- import("canvas-confetti").then(({ default: confetti }) => {
- confetti({
- disableForReducedMotion: true,
- particleCount: 200,
- spread: 100,
- origin: { y: 0.6 },
- colors: ['#EDF1F5', '#CBA577', '#ffffff']
- });
- }).catch(() => { /* Celebration is optional; the completed game remains usable. */ });
  }, [highScore]);
 
  useEffect(() => {
@@ -144,6 +152,18 @@ export default function AssetAllocatorGame() {
  useEffect(() => {
  if (gameState === "playing" && timeLeft === 0) gameOver();
  }, [gameState, timeLeft, gameOver]);
+
+ // 다른 탭이나 앱으로 가면 멈춰 둔다
+ useEffect(() => {
+ if (gameState !== "playing" || typeof document === "undefined" || !document.addEventListener) return;
+ const leave = () => {
+ if (!document.hidden) return;
+ gameStateRef.current = "paused";
+ setGameState("paused");
+ };
+ document.addEventListener("visibilitychange", leave);
+ return () => document.removeEventListener("visibilitychange", leave);
+ }, [gameState]);
 
  useEffect(() => () => {
  gameStateRef.current = "gameover";
@@ -217,9 +237,9 @@ export default function AssetAllocatorGame() {
  // HIT
  scoreRef.current += ASSET_TYPES[item.type].score;
  setScore(scoreRef.current);
+ const gained = ASSET_TYPES[item.type].score;
+ popups.current.push({ x: item.x + ITEM_SIZE / 2, y: basketPos.current.y - 8, text: gained > 0 ? `+${gained}` : `${gained}`, life: 1 });
  items.current.splice(i, 1);
-
- // Visual feedback (flash basket) - simplified for canvas
  continue;
  }
 
@@ -239,6 +259,17 @@ export default function AssetAllocatorGame() {
  ctx.shadowOffsetY = 10;
  ctx.fillText("💼", basketPos.current.x + BASKET_WIDTH / 2, basketPos.current.y);
  ctx.restore(); // 가방 그림자가 다음 프레임의 아이템에 남지 않게
+
+ // 5. 받은 점수가 떠오르며 사라진다
+ popups.current = popups.current.filter((popup) => (popup.life -= 0.024 * frames) > 0);
+ for (const popup of popups.current) {
+ ctx.globalAlpha = Math.min(1, popup.life * 1.6);
+ ctx.font = "900 26px sans-serif";
+ ctx.textAlign = "center";
+ ctx.fillStyle = popup.text.startsWith("+") ? "#FDE68A" : "#fca5a5";
+ ctx.fillText(popup.text, popup.x, popup.y - (1 - popup.life) * 46);
+ }
+ ctx.globalAlpha = 1;
 
  if (gameStateRef.current === "playing") {
  requestRef.current = requestAnimationFrame(gameLoop);
@@ -282,23 +313,22 @@ export default function AssetAllocatorGame() {
  {/* HUD */}
  <div className="w-full flex justify-between items-center px-6 py-4 bg-[#292524]/80 backdrop-blur-md rounded-2xl border border-[#CBA577]/30 shadow-2xl">
  <div className="flex flex-col">
- <span className="text-xs text-[#CBA577] font-bold tracking-widest uppercase">Net Worth</span>
+ <span className="text-sm font-bold text-[#e0bf93]">모은 점수</span>
  <span className="text-3xl font-sans font-black text-white tabular-nums">
- ${score.toLocaleString('ko-KR')}
+ {score.toLocaleString('ko-KR')}
  </span>
  </div>
 
- <div className="flex flex-col items-center">
- <div className="text-4xl font-black text-white drop-shadow-[0_0_10px_rgba(203,165,119,0.5)]">
- {timeLeft}
- </div>
- <span className="text-[10px] text-stone-300 uppercase font-bold">Seconds Left</span>
- </div>
+ {/* 시계를 누르면 멈춘다 */}
+ <button type="button" onClick={pause} disabled={gameState !== "playing"} aria-label={`멈추기. ${timeLeft}초 남음`} className="flex min-w-20 flex-col items-center rounded-xl px-2 transition enabled:hover:bg-white/10 enabled:active:scale-95">
+ <span className={`text-4xl font-black leading-10 tabular-nums ${timeLeft <= 10 && gameState === "playing" ? "text-red-300" : "text-white"}`}>{timeLeft}</span>
+ <span className="inline-flex items-center gap-1 text-xs font-bold leading-4 text-stone-200">{gameState === "playing" ? <><Pause aria-hidden className="h-3 w-3 fill-current" /> 멈추기</> : "남은 초"}</span>
+ </button>
 
  <div className="flex flex-col items-end">
- <span className="text-xs text-[#CBA577] font-bold tracking-widest uppercase">High Score</span>
+ <span className="text-sm font-bold text-[#e0bf93]">최고 기록</span>
  <span className="text-lg font-sans font-bold text-stone-300 tabular-nums">
- ${highScore.toLocaleString('ko-KR')}
+ {highScore.toLocaleString('ko-KR')}
  </span>
  </div>
  </div>
@@ -343,46 +373,56 @@ export default function AssetAllocatorGame() {
 
  <button
  onClick={startGame}
- className="mb-auto bg-[#CBA577] hover:bg-[#B59164] text-[#101216] font-bold text-xl px-12 py-8 rounded-full shadow-[0_0_30px_rgba(203,165,119,0.4)] transition-all hover:scale-105 flex items-center justify-center"
+ className="mb-auto bg-[#CBA577] hover:bg-[#B59164] text-[#101216] font-bold text-xl px-12 py-6 rounded-full shadow-[0_0_30px_rgba(203,165,119,0.4)] transition-all hover:scale-105 flex items-center justify-center"
  >
- <Play className="fill-black mr-2 w-6 h-6" /> PLAY NOW
+ <Play aria-hidden className="fill-black mr-2 w-6 h-6" /> 게임 시작
  </button>
+ </div>
+ )}
+
+ {/* 잠깐 멈춤 */}
+ {gameState === "paused" && (
+ <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/70 p-8 text-center">
+ <h2 className="mb-6 text-3xl font-black text-white">잠깐 멈춤</h2>
+ <button type="button" onClick={resume} className="flex min-h-14 items-center gap-2 rounded-full bg-[#CBA577] px-8 text-xl font-bold text-black transition active:scale-95"><Play aria-hidden className="h-5 w-5 fill-black" /> 이어서 하기</button>
  </div>
  )}
 
  {/* Game Over Overlay */}
  {gameState === "gameover" && (
  <div className="absolute inset-0 z-20 bg-black/80 backdrop-blur-md flex flex-col items-center overflow-y-auto p-8 text-center">
- <Trophy className="mt-auto shrink-0 w-20 h-20 text-[#CBA577] mb-6 drop-shadow-[0_0_20px_rgba(203,165,119,0.5)]" />
- <h2 className="text-4xl font-sans font-bold text-white mb-2">SESSION CLOSED</h2>
- <p className="text-stone-300 mb-8 uppercase tracking-widest text-xs font-bold">Final Net Worth</p>
+ <div className={`relative mb-4 mt-auto shrink-0 ${styles.face}`}><Trophy aria-hidden className="h-20 w-20 text-[#CBA577]" /><Cheer after={500} reach={90} /></div>
+ <h2 className="text-4xl font-sans font-bold text-white mb-1">게임 끝!</h2>
+ <p className="mb-4 text-sm font-bold text-stone-200">{score > 0 && score >= highScore ? "최고 기록이에요!" : "60초 동안 모은 점수"}</p>
 
- <div className="text-7xl font-sans font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-stone-400 mb-12">
- ${score.toLocaleString('ko-KR')}
+ <div className="text-7xl font-sans font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-stone-400 mb-8">
+ {score.toLocaleString('ko-KR')}
  </div>
 
  <div className="flex gap-4">
  <button
  onClick={startGame}
- className="bg-[#CBA577] hover:bg-[#B59164] text-black font-bold rounded-full px-8 py-3 flex items-center justify-center transition-all"
+ type="button"
+ className="flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-[#CBA577] px-6 font-bold text-black transition hover:bg-[#B59164] active:scale-95"
  >
- <RotateCcw className="mr-2 h-5 w-5" /> REPLAY
+ <RotateCcw aria-hidden className="mr-2 h-5 w-5" /> 다시 하기
  </button>
  <button
  onClick={() => window.location.href = '/'}
- className="border border-canvas text-stone-300 hover:bg-canvas-dark rounded-full px-8 py-3 transition-all"
+ type="button"
+ className="min-h-12 whitespace-nowrap rounded-full border border-white/30 px-6 font-bold text-stone-200 transition hover:bg-white/10"
  >
- EXIT
+ 홈으로
  </button>
  </div>
 
  {/* 점수 자랑 공유 — 바이럴 루프 */}
  <div className="mt-8 mb-auto flex flex-col items-center gap-3">
- <p className="text-white/70 text-xs font-bold uppercase tracking-widest">
+ <p className="text-sm font-bold text-white/85">
  내 자산 점수 자랑하기
  </p>
  <ResultSharePanel resultKey={JSON.stringify([gameState, score])}
- title={`자산 배분 게임에서 $${score.toLocaleString('ko-KR')} 달성! | 머니샐러리`}
+ title={`자산 배분 게임에서 ${score.toLocaleString('ko-KR')}점 달성! | 머니샐러리`}
  description="떨어지는 자산을 받아 순자산을 불려보세요. 당신의 최고 기록은?"
  />
  </div>
@@ -392,14 +432,8 @@ export default function AssetAllocatorGame() {
 
  {/* Controls Hint */}
  {gameState === "playing" && (
- <div className="flex items-center gap-6 text-faint-blue text-xs font-bold uppercase tracking-widest">
- <div className="flex items-center gap-2 text-stone-300">
- <Monitor className="w-4 h-4" /> Move Mouse
- </div>
- <div className="w-px h-4 " />
- <div className="flex items-center gap-2 text-stone-300">
- <Smartphone className="w-4 h-4" /> Drag Finger
- </div>
+ <div className="flex items-center gap-6 text-faint-blue text-xs font-bold leading-4">
+ <p className="flex items-center gap-2 text-stone-200"><Hand aria-hidden className="h-4 w-4" /> 가방을 손가락이나 마우스로 끌어 받으세요</p>
  </div>
  )}
 
