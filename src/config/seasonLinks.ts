@@ -295,7 +295,7 @@ export const SEASON_REST: SeasonLink[] = [
   // /year-end-tax-2026 은 실제로는 종합소득세(5월 종소세) 페이지 — 표면별 라벨 상이 이력 보존
   { href: "/year-end-tax-2026", footer: { name: "종합소득세 2026", order: 18 } },
   // S3-5 (2026-09-12) 헤더에서 내려온 항목 — 다른 진입로가 없어 푸터 신설 (order 19+)
-  { href: "/year-end-tax-settlement-2026", footer: { name: "연말정산·성과급 절세 2026", order: 20 } },
+  { href: "/year-end-tax-settlement-2026", footer: { name: "연말정산 결과 보는 법", order: 20 } },
   { href: "/year-end-tax-checklist", footer: { name: "연말정산 체크리스트", order: 21 } },
   { href: "/new-employee-2026", footer: { name: "신입 초봉 평균", order: 22 } },
   { href: "/health-insurance-dependent", footer: { name: "건보 피부양자 판정기", order: 23 } },

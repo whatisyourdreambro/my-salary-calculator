@@ -33,12 +33,6 @@ describe("연말정산 미리보기 2026년 귀속 운영 기간 10/28~12/18 (F0
     expect(YEAR_END_CALENDAR[0]).toMatchObject({ period: "10월 28일~12월 18일", event: "홈택스 '연말정산 미리보기' 운영" });
   });
 
-  it("12월 점검 페이지 팁 — 운영 기간", () => {
-    const src = read("src/app/year-end-tax-settlement-2026/page.tsx");
-    expect(src).toMatch(/미리보기&rsquo;는 12월 18일에 끝났습니다/);
-    expect(src).not.toContain("예년 기준 10월");
-  });
-
   it("미리보기 활용법 가이드 — 개통 미정·예상 문장이 없고 FAQ 는 접속 전 준비", () => {
     const src = read("src/lib/guides/autumn-2026-season.ts");
     const start = src.indexOf('slug: "hometax-year-end-preview-2026"');

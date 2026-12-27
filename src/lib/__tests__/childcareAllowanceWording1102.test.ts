@@ -31,13 +31,12 @@ describe("출산지원금 전액 비과세와 보육수당 월 20만원 한도 �
     }
   });
 
-  it("광고 위 5곳은 '출산·'만 지운 문구다", () => {
+  // 2026-12-27: /year-end-tax-settlement-2026 은 결과 보는 법으로 새로 써서 이 문구(광고 위 1곳, 접힌 FAQ 1곳)가 없다
+  it("광고 위 4곳은 '출산·'만 지운 문구다", () => {
     expect(readSrc(FILES.yearEnd)).toContain("<strong>보육수당 비과세</strong> — 자녀 1인당 월 20만원까지");
     expect(readSrc(FILES.reform)).toContain('title: "보육수당 비과세",');
     expect(readSrc(FILES.reform)).toContain('detail: "자녀 1인당 월 20만원까지 비과세 적용됩니다.",');
     expect(readSrc(FILES.hub)).toContain('{ date: "2026-01", text: "보육수당 비과세 한도 자녀 1인당 월 20만원 적용" },');
-    expect(readSrc(FILES.settlement)).toContain('title: "보육수당 비과세 월 20만원",');
-    expect(readSrc(FILES.settlement)).toContain('body: "자녀 1인당 월 20만원까지 비과세. 급여명세서에서 적용 여부 확인.",');
     expect(readSrc(FILES.quick)).toContain("비과세 식대(월 20만원), 보육수당(월 20만원) 등은 원천징수 대상에서 제외됩니다.");
   });
 
@@ -47,9 +46,8 @@ describe("출산지원금 전액 비과세와 보육수당 월 20만원 한도 �
     expect(readSrc(FILES.quick)).not.toContain("출산지원금");
   });
 
-  it("접힌 FAQ 3곳은 '보육수당 비과세 자녀 1인당 월 20만원'이고 출산지원금 설명은 넣지 않는다", () => {
+  it("접힌 FAQ 2곳은 '보육수당 비과세 자녀 1인당 월 20만원'이고 출산지원금 설명은 넣지 않는다", () => {
     expect(readSrc(FILES.yearEnd)).toContain("+100만원), 보육수당 비과세 자녀 1인당 월 20만원, 교육비 세액공제 확대, 월세");
-    expect(readSrc(FILES.settlement)).toContain("+100만원), 보육수당 비과세 자녀 1인당 월 20만원, 교육비 세액공제 확대(자녀");
     expect(readSrc(FILES.reform)).toContain("(신용카드 자녀 추가 한도, 보육수당 비과세 자녀 1인당 월 20만원 등)이 적용됩니다.");
     expect(readSrc(FILES.yearEnd)).not.toContain("출산지원금");
   });
