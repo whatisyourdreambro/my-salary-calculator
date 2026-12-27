@@ -717,7 +717,8 @@ const SALARY: CalculatorDef[] = [
  // 퇴직소득세와 지방소득세(10%) — 10원 미만은 버린다
  const national = Math.floor(incomeTax / 10) * 10, tax = national + Math.floor(national / 100) * 10;
  return {
- primary: { label: due ? "예상 퇴직금 (세전)" : "1년이 안 되면 퇴직금이 없습니다", value: severance, suffix: "원" },
+ // 햇수를 지운 동안(0)에는 까닭을 말하지 않는다
+ primary: { label: due || !years ? "예상 퇴직금 (세전)" : "1년이 안 되면 퇴직금이 없습니다", value: severance, suffix: "원" },
  secondary: [
  { label: "퇴직소득세·지방소득세", value: tax, suffix: "원" },
  { label: "세금 떼고 받는 돈", value: severance - tax, suffix: "원" },

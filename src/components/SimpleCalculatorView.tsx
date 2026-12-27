@@ -40,6 +40,7 @@ import ResultPicture from "@/components/calc/ResultPicture";
 import Slider from "@/components/calc/Slider";
 import NumberInput from "@/components/NumberInput";
 import { compactKo, readBack, room } from "@/lib/moneyWords";
+import { formatNumberDraft } from "@/lib/numberInput";
 
 interface Props {
  slug: string;
@@ -64,6 +65,16 @@ interface Props {
 
 type ComputeFn = CalculatorDef["compute"];
 
+/** 반 칸의 금액이 좁은 화면에서 잘리지 않게(320px 에서 "3,500,000"이 "3,500,0"으로 보였다) — 쉼표까지 센 글자 수마다,
+ *  그 폭까지는 단위를 빼고 여덟 자리부터는 글자도 줄인다. 줄 높이는 그대로라 아래의 광고는 움직이지 않는다 */
+const LONG: Readonly<Record<number, readonly [input: string, unit: string]>> = {
+ 7: ["max-[329px]:!pr-3", "max-[329px]:hidden"],
+ 8: ["max-[359px]:!pr-3", "max-[359px]:hidden"],
+ 9: ["max-[359px]:!pr-3", "max-[359px]:hidden"],
+ 10: ["max-[383px]:!pr-3 max-[383px]:text-[16px]", "max-[383px]:hidden"],
+ 11: ["max-[407px]:!pr-3 max-[407px]:text-[16px] max-[407px]:tracking-[-0.07em]", "max-[407px]:hidden"],
+};
+
 const formatNumber = (v: number, suffix?: string): string => {
  if (!Number.isFinite(v)) return "—"; // NaN/Infinity 공통 가드 (0 나눗셈·로그 등)
  if (suffix === "%") return `${v.toFixed(2)}%`;
@@ -80,12 +91,12 @@ const formatNumber = (v: number, suffix?: string): string => {
 /** SITE_CONFIG.url 과 같은 값(시험이 본다). seo.ts 를 가져오면 회사 설명 판정에 쓰는 공공기관 보수 자료 8KB 가 202쪽 스크립트에 딸려 온다 */
 const SITE = "https://www.moneysalary.com";
 
-/** 칸 오른쪽에 뜨는 범위 — "0~50%", "1개월 이상" */
-const rangeMessage = ({ min, max, suffix = "" }: FieldView): string => {
- const say = (n: number) => (n >= 1e12 ? `${n / 1e12}조` : n.toLocaleString("ko-KR"));
- if (min !== undefined && max !== undefined) return `${say(min)}~${say(max)}${suffix}만`;
- if (min !== undefined) return `${say(min)}${suffix} 이상`;
- if (max !== undefined) return `${say(max)}${suffix} 이하`;
+/** 칸 오른쪽에 뜨는 범위 — "0~50%", "1개월 이상". 반 칸은 친 숫자를 가리지 않게 단위 없이 "1~168" */
+const rangeMessage = ({ min, max, suffix = "", half }: FieldView): string => {
+ const say = (n: number) => (n >= 1e12 ? `${n / 1e12}조` : n.toLocaleString("ko-KR")), unit = half ? "" : suffix;
+ if (min !== undefined && max !== undefined) return `${say(min)}~${say(max)}${half ? "" : `${suffix}만`}`;
+ if (min !== undefined) return `${say(min)}${unit} 이상`;
+ if (max !== undefined) return `${say(max)}${unit} 이하`;
  return "숫자를 넣어 주세요";
 };
 
@@ -350,6 +361,8 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  /** 바꾸기 전보다 얼마나 */
  const moved = resultValid && before && before.primary.suffix === primary.suffix && before.primary.label === primary.label && !/^시/.test(primary.suffix ?? "") ? primary.value - before.primary.value : 0;
  const movedBy = (primary.suffix === "원" && Math.abs(moved) >= 1_000_000 && compactKo(Math.abs(moved)) !== null ? `${compactKo(Math.abs(moved))}원` : formatNumber(Math.abs(moved), primary.suffix)).replace(/%$/, "%p");
+ // 휴대폰에서는 답(28px)과 바뀐 값(13px)이 한 줄에 선다. 둘이 들어가지 않는 폭에서는 바뀐 값을 그리지 않는다 — 1억 500만원의 끝자리를 덮고 있었다
+ const movedFrom = 4.75 + 2.07 * (room(formatNumber(primary.value, primary.suffix)) - 1.4) + 0.95 * (room(`${movedBy} 늘었어요`) - 1.4);
  useShow(resultCardRef, resultValid ? `${primary.value}` : "");
 
  return (
@@ -401,6 +414,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  const valid = isValidCalculationNumber(raw, min, max);
  // 반 칸은 좁아 말로 되읽지 않고 단위만 적는다
  const say = !valid ? rangeMessage(field) : half ? suffix ?? "" : readBack(inputs[name], suffix);
+ const [tight, away] = (half && valid && LONG[Math.min(11, formatNumberDraft(raw).length)]) || ["", ""];
  const side = fields.find((f) => f.beside === name);
  const title = <label htmlFor={id} className={`${side ? "" : "mb-1.5 "}block text-base font-semibold leading-6 text-foreground`}>
  {label}{suffix && <span className="sr-only"> ({suffix})</span>}
@@ -428,12 +442,12 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  onFocus={suffix === "원" ? learnMoney : undefined}
  readText={suffix === "원" && scale && readAmount ? readAmount(scale[1]) : undefined}
  onChange={(e) => typed(field, e.target.value)}
- className="ms-field w-full text-lg font-semibold tabular-nums"
+ className={`ms-field w-full text-lg font-semibold tabular-nums ${tight}`}
  style={{ paddingRight: `${room(say)}rem` }}
- placeholder={`예: ${field.defaultValue.toLocaleString("ko-KR")}`}
+ placeholder={half ? undefined : `예: ${field.defaultValue.toLocaleString("ko-KR")}`}
  />
  {scale && <Slider edge quiet hint={index === 0} label={label} value={inputs[name]} min={scale[0]} max={reach[name] ?? scale[1]} step={scale[2]} text="" onChange={(v) => handleChange(name, String(v))} />}
- <p id={`${id}-help`} className={`pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[13px] font-semibold ${valid ? "text-muted-foreground" : "text-destructive"}`}>{say}</p>
+ <p id={`${id}-help`} className={`pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[13px] font-semibold ${away} ${valid ? "text-muted-foreground" : "text-destructive"}`}>{say}</p>
  </div>
  </div>
  );
@@ -460,7 +474,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  {messageText
  ? <p role={zeroFieldStatus ? "status" : undefined} className="text-xs leading-relaxed text-white/85">{messageText}</p>
  : picture && <div className={`h-[4.5rem] ${resultValid ? "" : "opacity-40"}`}><ResultPicture picture={picture} values={drawing.values} curve={drawing.curve} text={(i) => drawing.texts[i]} fine={exact} /></div>}
- {moved !== 0 && <p aria-hidden="true" key={movedBy} className="ms-moved absolute bottom-[calc(100%+0.75rem)] right-0 whitespace-nowrap text-[13px] font-bold leading-5 sm:bottom-auto sm:top-[calc(100%+0.25rem)]">{`${movedBy} ${moved > 0 ? "늘었어요" : "줄었어요"}`}</p>}
+ {moved !== 0 && <p aria-hidden="true" key={movedBy} className="ms-moved absolute bottom-[calc(100%+0.75rem)] right-0 overflow-hidden whitespace-nowrap text-[13px] font-bold leading-5 sm:bottom-auto sm:top-[calc(100%+0.25rem)]" style={{ maxWidth: `max(0px, (100vw - ${movedFrom.toFixed(2)}rem) * 999)` }}>{`${movedBy} ${moved > 0 ? "늘었어요" : "줄었어요"}`}</p>}
  </div>
  {shownShape.secondary && shownShape.secondary.length > 0 && (
  // 결과가 없을 때: 마지막 정상 결과와 같은 라벨·같은 줄 수로 값만 '—' (읽을 값이 없어 보조기기에는 숨긴다)

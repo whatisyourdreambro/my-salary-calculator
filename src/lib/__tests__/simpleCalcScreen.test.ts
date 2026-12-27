@@ -164,5 +164,15 @@ describe("서버가 그린 첫 화면", () => {
     expect(html).not.toContain("예시 값으로</button>"); // 바꾼 뒤에만 나온다
     expect(page(bySlugOf("refinance-break-even"))).toContain('data-ask="몇 개월일까요?"');
   });
+  it("반 칸: 긴 금액은 좁은 화면에서 단위를 빼고, 잘려 보일 '예:' 글은 두지 않는다", () => {
+    // 320px 의 반 칸에는 숫자 자리가 69px 뿐이라 "3,500,000"(89px)이 "3,500,0"으로 보였다(2026-12-28)
+    const html = page(bySlugOf("severance-pay-quick"));
+    expect(html).toContain('value="3,500,000"');
+    expect(html.match(/max-\[359px\]:!pr-3/g)).toHaveLength(1);
+    expect(html.match(/max-\[359px\]:hidden/g)).toHaveLength(1);
+    expect(html.includes('placeholder="예')).toBe(false);
+    expect(page(bySlugOf("night-shift-pay-quick")).includes("max-[359px]:!pr-3")).toBe(false); // "15,000" 은 단위와 함께 들어간다
+    expect(page(bySlugOf("employee-cost-quick")).includes('placeholder="예')).toBe(true); // 넓은 칸은 그대로
+  });
   function bySlugOf(slug: string) { return allCalculators.find((c) => c.slug === slug)!; }
 });
