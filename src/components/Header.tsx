@@ -158,7 +158,8 @@ export default function Header() {
  // 2026-08-24 점검: 배경·보더를 인라인 hex → Tailwind 클래스로 이전.
  // 인라인 스타일은 .dark 오버라이드가 닿지 않아 다크모드에서 헤더만 밝게 남던
  // 전 페이지 결함의 원인이었다 (클래스 방식은 FOUC 없이 테마 전환에 반응).
- const headerSurface = isScrolled || isMobileMenuOpen
+ // 메뉴가 열려 있을 때는 메뉴가 머리글을 다 덮으므로 색을 바꾸지 않는다(여닫을 때 도는 움직임이 둘 준다).
+ const headerSurface = isScrolled
  ? "bg-card border-border"
  : "bg-background border-border";
 
@@ -257,9 +258,7 @@ export default function Header() {
  data-favorites-home=""
  onPointerDown={loadExtras}
  onClick={() => { loadExtras(); setHasOpenedMobileMenu(true); setIsMobileMenuOpen(!isMobileMenuOpen); }}
- className={`ms-interactive hover:!translate-y-0 hover:!shadow-none relative flex min-w-11 min-h-11 items-center justify-center cursor-pointer p-2 rounded-xl border-none text-foreground transition-colors hover:bg-secondary ${
- isMobileMenuOpen ? "bg-secondary" : "bg-transparent"
- }`}
+ className="ms-interactive hover:!translate-y-0 hover:!shadow-none relative flex min-w-11 min-h-11 items-center justify-center cursor-pointer p-2 rounded-xl border-none bg-transparent text-foreground transition-colors hover:bg-secondary"
  aria-label={mobileMenuAriaLabel}
  aria-expanded={isMobileMenuOpen}
  aria-controls="mobile-nav-menu"

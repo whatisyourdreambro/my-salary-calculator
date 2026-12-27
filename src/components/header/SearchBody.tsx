@@ -212,7 +212,8 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
     router.push(entry.href);
   };
 
-  // 친 글이 먼저 그려진 뒤에 찾는다(자판이 밀리지 않게). 남은 줄은 제자리로 미끄러지고 새 줄은 차례로 떠오른다
+  // 친 글이 먼저 그려진 뒤에 찾는다(자판이 밀리지 않게). 남은 줄은 제자리로 미끄러지고 새 줄은 차례로 떠오른다.
+  // 스쳐 지나가는 줄끼리 글이 겹쳐 비치지 않게 움직이는 동안만 창의 바탕색을 깔아 준다
   useEffect(() => {
     if (!word) { setLook(null); return; }
     if (!finder) return;
@@ -227,7 +228,7 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
         setLook(next);
         setActive(0);
         setLit((now) => (now === 0 ? 1 : 0));
-      }), "[data-hit]", undefined, 34);
+      }), "[data-hit]", "hsl(var(--card))", 34);
       list.current?.scrollTo?.({ top: 0 });
     }, 0);
     return () => clearTimeout(timer);
