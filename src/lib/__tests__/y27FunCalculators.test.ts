@@ -64,14 +64,7 @@ describe("FIRE 총 수익", () => {
   });
 });
 
-// framer-motion 을 걷어낸 쪽(투자 성향·IQ 등)은 y27FunRankAndGames.test.ts 가 광고를 감싼 상자를 모두 본다
-describe("광고를 감싼 결과 상자는 투명·축소 상태로 시작하지 않는다 (BRAND-15)", () => {
-  it.each([
-    ["src/app/fun/fortune/page.tsx", /key="result"\s+initial=\{false\}/],
-  ])("%s", (file, pattern) => {
-    expect(read(file)).toMatch(pattern);
-  });
-});
+// 광고를 감싼 결과 상자가 투명·축소로 시작하지 않는지(BRAND-15)는 y27FunRankAndGames.test.ts 가 놀이 쪽을 모두 본다 — framer-motion 을 걷어냈다(2026-12-27)
 
 describe("FIRE 계산기 (2026-12-27 다시 지음)", () => {
   it("framer-motion 없이, 광고를 품은 상자들은 들어오는 움직임이 없다", () => {

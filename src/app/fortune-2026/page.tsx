@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Link from "@/components/AppLink";
-import { motion, AnimatePresence } from "framer-motion";
 import { Star, RefreshCw, ScrollText } from "lucide-react";
+import Cheer from "@/components/play/Cheer";
+import styles from "@/components/play/play.module.css";
 import PageFooterAds from "@/components/PageFooterAds";
 import ToolExplainerSection from "@/components/ToolExplainerSection";
 import { GuideMidAd } from "@/components/AdPlacement";
@@ -80,7 +81,7 @@ export default function FinancialFortunePage() {
  <div className="bg-white border border-canvas rounded-2xl p-8 my-8 shadow-sm">
  <div className="grid grid-cols-2 gap-4 mb-6">
  <div>
- <label htmlFor="ms-fortune-2026-field-0" className="block text-xs font-bold text-faint-blue mb-2 uppercase tracking-widest">출생 연도</label>
+ <label htmlFor="ms-fortune-2026-field-0" className="block text-sm font-bold text-muted-blue mb-2">출생 연도</label>
  <input data-number-format="calendar" id="ms-fortune-2026-field-0"
  type="number"
  min={MIN_BIRTH_YEAR}
@@ -91,7 +92,7 @@ export default function FinancialFortunePage() {
  />
  </div>
  <div>
- <label htmlFor="ms-fortune-2026-field-1" className="block text-xs font-bold text-faint-blue mb-2 uppercase tracking-widest">출생 월</label>
+ <label htmlFor="ms-fortune-2026-field-1" className="block text-sm font-bold text-muted-blue mb-2">출생 월</label>
  <select id="ms-fortune-2026-field-1"
  value={birthMonth}
  onChange={e => setBirthMonth(Number(e.target.value))}
@@ -112,46 +113,42 @@ export default function FinancialFortunePage() {
  </button>
  </div>
 
- <AnimatePresence>
  {result && (
- <motion.div
- initial={{ opacity: 0, y: 20 }}
- animate={{ opacity: 1, y: 0 }}
- className="space-y-4"
- >
+ <div key={`${result.birthYear}-${result.score}-${result.moneyFortune.length}`} className="space-y-4">
  {/* 기본 정보 */}
- <div className="bg-primary rounded-2xl p-6 text-white text-center">
- <p className="text-primary-foreground/70 text-xs font-bold uppercase tracking-widest mb-2">{result.birthYear}년생 · {result.element}</p>
- <p className="text-4xl font-black mb-1">{result.zodiac}띠</p>
- <div className="flex items-center justify-center gap-3 mt-4">
- <span className="text-primary-foreground/70 text-sm">2026 재물 지수</span>
- <div className="bg-white/20 rounded-full px-4 py-1">
- <span className="text-navy font-black">{result.score}점 / 100</span>
- </div>
+ <div className={`flex items-center gap-5 rounded-2xl bg-primary p-5 text-white ${styles.reveal}`}>
+ <p className="min-w-0 flex-1">
+ <span className="block text-sm font-bold text-white/80">{result.birthYear}년생 · {result.element}</span>
+ <span className="block text-4xl font-black leading-tight">{result.zodiac}띠</span>
+ <span className="mt-1 block text-sm font-bold">2026 재물 지수 {result.score}점</span>
+ </p>
+ <div className="relative h-28 w-28 shrink-0">
+ <svg aria-hidden="true" viewBox="0 0 100 100" className={styles.ring} style={{ "--v": result.score / 100, "--border": "0 0% 100% / 0.25", "--link": "0 0% 100%" } as CSSProperties}><circle cx="50" cy="50" r="44" pathLength="100" /><circle cx="50" cy="50" r="44" pathLength="100" /></svg>
+ <b aria-hidden="true" className={`absolute inset-0 grid place-items-center text-3xl font-black ${styles.face}`}>{result.score}</b>
+ <Cheer after={1100} reach={64} />
  </div>
  </div>
 
- {/* 운세 카드들 */}
+ {/* 운세 카드들 — 하나씩 뒤집힌다 */}
  {[
  { label: "💰 재물운", content: result.moneyFortune },
  { label: "📈 커리어운", content: result.careerFortune },
  { label: "💼 연봉운", content: result.salaryFortune },
  ].map((item, i) => (
- <div key={i} className="border border-canvas rounded-2xl p-6">
- <p className="font-black text-navy mb-3">{item.label}</p>
- <p className="text-muted-blue text-sm leading-relaxed">{item.content}</p>
+ <div key={i} className={`rounded-2xl border border-canvas p-5 ${styles.tile}`} style={{ "--i": i * 1.6 } as CSSProperties}>
+ <p className="mb-2 font-black text-navy">{item.label}</p>
+ <p className="break-keep text-sm leading-6 text-muted-blue">{item.content}</p>
  </div>
  ))}
 
  <button
  onClick={() => setResult(null)}
- className="w-full py-3 border border-canvas rounded-xl text-muted-blue font-bold hover:bg-canvas transition-colors flex items-center justify-center gap-2"
+ className="min-h-12 w-full border border-canvas rounded-xl text-muted-blue font-bold hover:bg-canvas transition-colors flex items-center justify-center gap-2"
  >
  <RefreshCw size={16} /> 다시 보기
  </button>
- </motion.div>
+ </div>
  )}
- </AnimatePresence>
 
  {/* 본문 중간 광고 — 운세 결과 영역과 자매 콘텐츠 링크 사이,
  하단 PageFooterAds 와는 링크·안내문 섹션으로 간격 확보 */}
