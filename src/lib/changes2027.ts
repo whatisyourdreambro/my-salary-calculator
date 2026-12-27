@@ -84,7 +84,7 @@ export const KEY_ROWS: KeyRow[] = [
   { label: "최저임금 시급", y2026: won(MINIMUM_WAGE_2026.hourly), y2027: won(MINIMUM_WAGE_2027.hourly) },
   { label: "프리랜서 원천징수", y2026: "3.3%", y2027: "2.2%" },
   { label: "국민연금 본인 부담", y2026: R26.pension, y2027: R27.pension },
-  { label: "건강보험 본인 부담", y2026: R26.health, y2027: R26.health === R27.health ? `${R27.health} (동결)` : R27.health },
+  { label: "건강보험 본인 부담", y2026: R26.health, y2027: R27.health },
   { label: "장기요양 (건강보험료의)", y2026: care(INSURANCE_RATES_2026), y2027: care(INSURANCE_RATES_2027) },
   { label: "고용보험 본인 부담", y2026: R26.employment, y2027: R27.employment },
 ];

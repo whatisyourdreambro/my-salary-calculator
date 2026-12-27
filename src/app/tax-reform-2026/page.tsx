@@ -180,7 +180,7 @@ export default function Changes2027Page() {
               <caption className="sr-only">2026년과 2027년 1월의 최저임금, 4대보험 요율, 월급 300만원의 실수령</caption>
               <thead>
                 <tr className="bg-canvas-100 text-navy">
-                  <th scope="col" className="px-2 py-2 text-left font-bold md:px-4">1월에 먼저 보이는 숫자</th>
+                  <th scope="col" className="px-2 py-2 text-left font-bold md:px-4">1월의 숫자</th>
                   <th scope="col" className="whitespace-nowrap px-2 py-2 text-right font-bold md:px-4">2026년</th>
                   <th scope="col" className="whitespace-nowrap px-2 py-2 text-right font-bold md:px-4">2027년</th>
                 </tr>
@@ -206,8 +206,7 @@ export default function Changes2027Page() {
             </table>
           </div>
           <p className="mt-3 text-xs text-muted-blue leading-relaxed">
-            실수령은 비과세 없이 본인 1명 기준입니다. 국민연금과 건강보험은 회사도 같은 금액을 내서 합치면 {R27.pensionTotal}와{" "}
-            {R27.healthTotal}입니다.
+            실수령은 비과세 없이 본인 1명 기준입니다. 회사 몫까지 합치면 국민연금은 {R27.pensionTotal}, 건강보험은 {R27.healthTotal}(그대로)입니다.
             {EMPLOYMENT_OPEN ? ` 고용보험은 ${EMPLOYMENT_PLAN_LABEL} 인상안이 ${CHECKED_ON_KO}까지 공포되지 않아 ${R27.employment}로 계산했습니다.` : ""}
           </p>
           <nav aria-label="이 쪽에서 바로 가기" className="mt-2 text-center text-sm text-muted-blue">
@@ -334,7 +333,7 @@ export default function Changes2027Page() {
           </p>
           <ul className="rounded-2xl border border-canvas-200 bg-white">
             {OPEN_ITEMS.map((item) => (
-              <li key={item.id} className="border-t border-canvas-200 px-4 py-2.5 first:border-t-0">
+              <li key={item.id} className="border-t border-canvas-200 px-4 py-2.5 first:border-t-0 sm:py-2">
                 <h3 className="break-keep text-sm font-bold text-navy">{item.title}</h3>
                 <p className="mt-0.5 break-keep text-[13px] leading-5 text-muted-blue">
                   {item.text}{" "}
