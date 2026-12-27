@@ -100,8 +100,8 @@ describe("/savings-interest-2026 청년미래적금(청년도약계좌 신규 �
 
   // 2026-09-27 정정일 고정 → 2026-11-15 목록 정정으로 실제 수정일 갱신(옛 기대값 교체).
   // 사이트맵 ROUTE_OVERRIDES·콘텐츠 검토 원장은 통합 단계(N2-app-pages-19)가 같은 날로 맞춘다.
-  it("modifiedTime 은 마지막 정정일(2026-12-25)", () => {
-    expect(src).toContain('modifiedTime: "2026-12-25"');
+  it("modifiedTime 은 마지막 정정일(2026-12-27)", () => {
+    expect(src).toContain('modifiedTime: "2026-12-27"');
   });
 });
 

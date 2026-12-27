@@ -20,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/savings-interest-2026",
   ogType: "article",
   publishedTime: "2026-06-11",
-  modifiedTime: "2026-12-25",
+  modifiedTime: "2026-12-27",
   keywords: [
     "적금 이자 계산기",
     "예금 이자 계산기",
