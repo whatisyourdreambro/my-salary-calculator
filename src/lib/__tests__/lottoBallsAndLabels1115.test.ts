@@ -13,18 +13,23 @@ const src = readFileSync("src/app/lotto/page.tsx", "utf8").replace(/\r\n/g, "\n"
 describe("/lotto number ball colours", () => {
   const helper = /const getNumberColorClass = [\s\S]*?\n\};/.exec(src)?.[0] ?? "";
 
-  it("finds the colour helper", () => {
-    expect(helper).toContain("number >= 21 && number <= 30");
+  // 2026-12-27: 공의 색을 로또 추첨기와 같은 차례(노랑·파랑·빨강·회색·초록)로 바꾸면서, 색 이름 대신 대비를 직접 셈한다
+  const luminance = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+
+  it("finds five solid fills, one for each range of the draw", () => {
+    expect([...helper.matchAll(/number <= (\d+)/g)].map((m) => m[1])).toEqual(["10", "20", "30", "40"]);
+    expect([...helper.matchAll(/"bg-\[(#[0-9a-f]{6})\] text-\[(#[0-9a-f]{6})\]"/g)]).toHaveLength(5);
   });
 
-  it("21-30 and 41-45 use solid slate fills under white digits", () => {
-    expect(helper).toMatch(/number >= 21 && number <= 30\)\s*return "bg-slate-500 text-white shadow-inner shadow-black\/20";/);
-    expect(helper).toMatch(/number >= 41 && number <= 45\)\s*return "bg-slate-700 text-white shadow-inner shadow-black\/20";/);
-  });
-
-  it("no ball range puts white digits on the light border colour or a half-transparent fill", () => {
-    expect(helper).not.toContain("bg-canvas-deeper text-white");
-    expect(helper).not.toContain("bg-primary/50 text-white");
+  it("the digits stand out from every ball by at least 4.5:1 and no fill is transparent", () => {
+    for (const [, fill, ink] of helper.matchAll(/"bg-\[(#[0-9a-f]{6})\] text-\[(#[0-9a-f]{6})\]"/g)) {
+      const [low, high] = [luminance(fill), luminance(ink)].sort((a, b) => a - b);
+      expect((high + 0.05) / (low + 0.05), `${ink} on ${fill}`).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(helper).not.toMatch(/bg-[^\s"]+\/\d/);
   });
 });
 
