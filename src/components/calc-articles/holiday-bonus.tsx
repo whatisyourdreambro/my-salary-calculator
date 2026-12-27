@@ -1,5 +1,5 @@
 // 설 상여금 받고 퇴사, 통상임금, 지급일과 지급 기준, 안 줄 때, 평균, 세금, 연휴 근무 — /calc/holiday-bonus 의 마지막 광고 아래 글
-// (CalcArticle, 2026-12-26. 2026-12-27 에 퇴사·통상임금·지급 기준을 더하고 여름휴가비를 접힌 질문에서 옮김).
+// (CalcArticle, 2026-12-26. 2026-12-27 에 퇴사·통상임금·지급 기준을 더하고, 여름휴가비와 일용직 세금을 접힌 질문에서 옮김).
 // 갱신: 2027년 설 조사(경총·중소기업중앙회, 2026년에는 2월 8일·10일)가 나오면 '평균' 절과 '2026년 12월 27일까지' 문장, 맨 끝 출처를 함께 고친다.
 //   설(2월 7일)이 지나면 날짜가 있는 문장(2월 5일, 2월 6~9일, 1월 23일~2월 22일)을 추석(9월 15일)에 맞춘다.
 //   통상임금의 뜻을 근로기준법에 넣는 개정안 4건이 국회에 있다(매일노동뉴스 2026-12-24). 통과되면 통상임금 절을 다시 본다.
@@ -20,12 +20,13 @@
 //     중소기업중앙회 추석 2026-09-17 https://news.tf.co.kr/read/economy/2367170.htm · 인크루트 2026-02-05 · 사람인 2025-01-21 (한경매거진)
 //   안 줄 때·근속: 고용노동부 빠른인터넷상담 2020-09-01 inetDcssMngId=202009011343334621000
 //   연휴: 우주항공청 2027년 월력요항 2026-06-29 · 고용노동부 임금근로시간과-743 2020-03-30 · 상담 2025-04, 2023-01 · 관공서의 공휴일에 관한 규정 시행 2026-05-11
-//   근로기준법 시행 2026-12-10(제14조·제36조·제43조·제49조·제56조·제93조) · 소득세법 제137조
+//   신입: 대법원 2019-11-14 2018다200709(취업규칙보다 유리한 근로계약이 먼저) https://www.law.go.kr/판례/(2018다200709)
+//   근로기준법 시행 2026-12-10(제14조·제36조·제43조·제49조·제56조·제93조·제97조) · 소득세법 제47조·제59조·제86조(일용직)·제137조(퇴직하는 달의 정산)
 import ArticleBody from "./ArticleBody";
 
 export const html = `
 <h2 id="leave">명절 상여금 받고 퇴사해도 되나</h2>
-<p>됩니다. '지급일에 재직 중인 사람에게 준다'는 규정이면 지급일에 직원이었던 사람은 조건을 채웠으므로, 그 뒤에 그만둬도 돌려줄 필요가 없습니다. 지급일 전에 그만두면 못 받습니다. 대법원은 이런 조건이 특별한 사정이 없는 한 유효하다고 봅니다(2025년 1월 23일, 2019다204876).</p>
+<p>됩니다. '지급일에 재직 중인 사람에게만 준다'는 규정이면 지급일에 직원이었던 사람은 조건을 채웠으므로, 그 뒤에 그만둬도 돌려줄 필요가 없습니다. 지급일 전에 그만두면 못 받습니다. 대법원은 이런 조건이 특별한 사정이 없는 한 유효하다고 봅니다(2025년 1월 23일, 2019다204876).</p>
 <table class="ms-tight-table w-full text-sm sm:break-keep">
 <thead><tr><th>급여규정에 적힌 말</th><th>지급일 전에 퇴사</th><th>지급일 뒤에 퇴사</th></tr></thead>
 <tbody>
@@ -35,14 +36,14 @@ export const html = `
 <tr><td>받고 몇 달 안에 퇴사하면 돌려준다</td><td>위 세 줄과 같음</td><td>임금인 상여금이면 효력 없음</td></tr>
 </tbody>
 </table>
-<p>셋째 줄은 대법원이 1981년에 인정했습니다(81다카174). 고용노동부도 퇴직자를 빼는 규정이 없는 명절 상여금은 지난 지급 기준일 다음 날부터 퇴직일까지를 날수로 나눠 주는 것이 합리적이라고 답했습니다(2006년 1월 13일). 둘째 줄 같은 규정이 있는 회사라면, 그동안 퇴직자에게 준 적이 없다는 것만으로 규정이 없어지지 않습니다(2016다7975, 현대중공업 사건).</p>
+<p>셋째 줄은 대법원이 1981년에 인정했습니다(81다카174). 고용노동부도 퇴직자를 빼는 규정이 없는 명절 상여금은 지난 지급 기준일 다음 날부터 퇴직일까지를 날수로 나눠 주는 것이 합리적이라고 답했습니다(2006년 1월 13일). 둘째 줄 같은 규정이 있는데 퇴직자에게 준 적이 없던 회사도, 그 규정이 없어졌다고 볼 수 없다는 판결을 받았습니다(2016다7975, 현대중공업).</p>
 <h3>회사가 돌려 달라고 하면</h3>
 <p>규정이나 관행에 따라 해마다 주는 상여금은 임금입니다. 대법원은 정한 기간보다 먼저 퇴직했다는 이유로 줘야 할 임금을 돌려받기로 한 약정은 효력이 없다고 봅니다(2006다37274). 한 번 특별히 준 돈은 다를 수 있습니다. 회사가 팔릴 때 준 위로금을 여덟 달 안에 그만두면 나눠서 돌려주기로 한 약정은 법에 어긋난다고 단정하기 어렵다고 했습니다(2017다202272).</p>
 <p>월급이나 퇴직금에서 회사가 그만큼 빼는 것도 원칙적으로 안 됩니다. 임금은 전액을 줘야 하고, 계산을 잘못해 더 준 돈 같은 예외만 있습니다(근로기준법 제43조, 2007다90760).</p>
 <h3>퇴사 예정자가 사직서를 내기 전에 볼 것</h3>
 <ul>
 <li><strong>규정</strong>: 취업규칙과 급여규정에서 '지급일 현재 재직', '퇴직 예정자', '반환'이라는 말을 찾으세요. 사직서를 냈어도 퇴직일 전까지는 재직 중이지만, 퇴직 예정자를 뺀다고 따로 적은 회사인지 봐야 합니다. 취업규칙은 직원이 언제든 볼 수 있게 두어야 하고, 10명 이상이 일하는 회사는 상여 기준도 적어야 합니다(근로기준법 제14조·제93조).</li>
-<li><strong>퇴직일</strong>: 회사와 합의한 날이고, 따로 정하지 않았다면 마지막으로 일한 날의 다음 날입니다. 상여금이 2월 5일(금)에 나온다면 그날까지는 일해야 합니다. 남은 연차를 쓰고 나간다면 연차가 끝난 다음 날을 퇴직일로 합의해 두세요.</li>
+<li><strong>퇴직일</strong>: 회사와 합의한 날이고, 따로 정하지 않았다면 마지막으로 일한 날의 다음 날입니다. 상여금이 2월 5일(금)에 나온다면 퇴직일은 2월 6일이나 그 뒤여야 합니다. 남은 연차를 쓰고 나간다면 연차가 끝난 다음 날을 퇴직일로 합의해 두세요.</li>
 <li><strong>회사가 날짜를 앞당길 때</strong>: 합의한 날보다 먼저 일방적으로 내보내면 해고에 해당할 수 있습니다. 이의 없이 월급과 퇴직금을 받으면 합의한 것으로 볼 수 있으니, 동의하지 않는다면 문자나 메일로 남기세요.</li>
 <li><strong>퇴직금</strong>: 퇴직 전 12개월에 받은 명절 상여금(임금인 것)의 12분의 3을 평균임금 계산에 더합니다. <a href="/tools/finance/severance">퇴직금 계산기</a>의 연간 상여금 칸에 넣으세요. 회사는 남은 임금과 퇴직금을 퇴직 뒤 14일 안에 줘야 하고(제36조), 넘기면 <a href="/guides/wage-delayed-claim-2026">임금체불 진정</a>을 낼 수 있습니다.</li>
 </ul>
@@ -64,7 +65,8 @@ export const html = `
 <li><strong>들어가지 않는 돈</strong>: 사장이 그때그때 정해 주는 떡값과 실적에 따라 달라지는 성과급입니다(고용노동부 통상임금 노사지도 지침, 2025년 2월 6일).</li>
 </ul>
 <h2 id="payday">설 상여금 지급일과 지급 기준</h2>
-<p>법으로 정한 지급일은 없고, 취업규칙이나 급여규정에 적힌 날입니다. '설 전에 준다'고 적힌 회사라면 연휴 전 마지막 평일은 2027년 2월 5일(금)입니다. 신입과 계약직이 받는지도 규정이 정합니다. 공개된 규정과 판결문에 적힌 기준은 이렇게 다릅니다.</p>
+<p>지급일은 취업규칙이나 급여규정에 적힌 날이고, 법으로 정한 날은 없습니다. '설 전에 준다'고 적힌 회사라면 연휴 전 마지막 평일인 2027년 2월 5일(금)까지입니다. 지난 설과 추석 급여명세서의 날짜를 보면 우리 회사가 언제 주는지 알 수 있습니다.</p>
+<p>누가 받는지도 규정이 정합니다. 공개된 규정과 판결문에 적힌 기준은 이렇게 다릅니다.</p>
 <table class="ms-tight-table w-full text-sm sm:break-keep">
 <thead><tr><th>어디</th><th>설에 주는 금액</th><th>받는 사람</th></tr></thead>
 <tbody>
@@ -77,6 +79,7 @@ export const html = `
 <p>판결문의 기준은 소송 당시 규정이라 지금과 다를 수 있습니다.</p>
 <ul>
 <li><strong>공무원·교사 명절휴가비</strong>: 월급날이나 설 앞뒤 15일(1월 23일~2월 22일) 안에서 기관장이 정한 날에 나옵니다. 지급기준일이 설날이라, 2월 7일까지 퇴직하면 나오지 않고 8일부터 퇴직하면 나옵니다. 2월에 정년·명예퇴직하는 사람은 설날 전이어도 받습니다. 출산휴가 중이면 나오고 육아휴직 중이면 나오지 않습니다. 연봉제 공무원은 연봉에 들어 있습니다. 금액은 <a href="/calc/civil-servant-net-pay#holiday-table">급수·호봉별 명절휴가비 표</a>에, 교사의 입금액은 <a href="/teacher-pay-2027">2027 교사 월급</a>에 있습니다.</li>
+<li><strong>신입</strong>: 입사한 지 얼마가 지나야 주는지 규정에서 찾아보세요. 근로계약서에 조건 없이 준다고 적혀 있다면, 취업규칙에 '6개월 미만은 뺀다'고 되어 있어도 더 유리한 근로계약이 먼저입니다(대법원 2018다200709).</li>
 <li><strong>계약직과 단시간 근로자</strong>: 5인 이상 사업장에서 같은 일을 하는 정규직에게 주는 명절 상여금을 합리적인 이유 없이 덜 주거나 빼면 차별입니다. 고용노동부는 건설 현장에서 정규직에게 연 150만원, 같은 일을 하는 기간제에게 연 40만~60만원을 준 회사를 적발해 바로잡게 했습니다(2025년 3월 발표). 차별을 받은 날부터 6개월 안에 노동위원회에 신청할 수 있습니다(기간제 및 단시간근로자 보호 등에 관한 법률 제2조·제8조·제9조).</li>
 <li><strong>휴직자</strong>: 규정에 휴직자 이야기가 없으면 답이 갈립니다. 고용노동부는 '지급일에 재직 중인 사람'에 휴직자가 들어간다고 보기 어려워 안 줄 수 있다고 답했습니다(2026년 12월 21일). 법원은 버스 회사의 성과상여금 사건에서 휴직자를 뺀다는 말이 없으면 병가휴직자에게도 줘야 한다고 봤고, 이 판결은 2024년 10월 확정됐습니다(부산지방법원 2023나65822). 상여금을 근속연수로 정하는 회사라면 육아휴직 기간도 근속에 넣어야 합니다.</li>
 </ul>
@@ -88,7 +91,7 @@ export const html = `
 <li><strong>사장이 형편에 따라 줬다</strong>: 금액도 대상도 그때그때 달랐다면 안 줘도 위법이 아닙니다.</li>
 </ul>
 <h2>설 상여금 평균과 없는 회사 비율</h2>
-<p>중소기업은 정액이면 한 사람에 평균 59만3,000원, 비율이면 기본급의 평균 50.0%입니다. 안 주는 중소기업은 열 곳 가운데 네 곳(40.2%)입니다(중소기업중앙회, 2026년 설). 2027년 설 조사는 2026년 12월 27일까지 나오지 않았습니다.</p>
+<p>기업 전체 평균은 78만원(사람인, 2025년 설), 중소기업은 정액이면 59만3,000원, 비율이면 기본급의 50.0%(중소기업중앙회, 2026년 설)로 조사됐습니다. 설 상여금이 없는 중소기업은 열 곳 가운데 네 곳(40.2%)입니다. 2027년 설 조사는 2026년 12월 27일까지 나오지 않았습니다.</p>
 <ul>
 <li><strong>중소기업중앙회</strong>: 중소기업 819곳, 2026년 1월 19~27일. 준다 46.8%, 안 준다 40.2%, 못 정했다 13.0%. 2026년 추석(1,000곳)에는 정액 66만5,000원, 비율 37.7%였습니다.</li>
 <li><strong>한국경영자총협회</strong>: 5인 이상 기업 447곳, 2026년 2월 8일 발표. 준다 58.7%(300인 이상 71.1%, 300인 미만 57.3%). 주는 회사의 66.3%는 규정에 적힌 정기상여금으로만 준다고 했습니다.</li>
@@ -106,8 +109,9 @@ export const html = `
 </tbody>
 </table>
 <h2>세금이 표보다 더 빠졌다면</h2>
-<p>받는 달에는 회사가 세금을 미리 떼므로 표보다 더 빠져 보일 수 있습니다. 2027년 2월에 받은 상여금의 세금은 2028년 초 연말정산에서 맞춰집니다. 그 전에 퇴사하면 회사가 퇴직하는 달에 먼저 정산합니다(<a href="/year-end-tax-mid-resign">중도퇴사 연말정산</a>). 연봉이 더 높으면 남는 비율도 줄어, 100만원을 받을 때 연봉 8,000만원은 약 71.2만원, 1억원은 약 70.5만원입니다.</p>
-<h2>2월 6~9일에 8시간 일하면</h2>
+<p>받는 달에는 회사가 세금을 미리 떼므로 표보다 더 빠져 보일 수 있고, 남거나 모자란 세금은 연말정산에서 맞춰집니다. 2027년 2월에 받은 상여금은 2028년 초입니다. 그 전에 퇴사하면 회사가 퇴직하는 달에 먼저 정산합니다(<a href="/year-end-tax-mid-resign">중도퇴사 연말정산</a>). 연봉이 더 높으면 남는 비율도 줄어, 100만원을 받을 때 연봉 8,000만원은 약 71.2만원, 1억원은 약 70.5만원입니다.</p>
+<p>계약직과 아르바이트도 명절 상여금에 똑같이 소득세가 붙습니다. 일용직은 일당 15만원까지는 근로소득공제(소득세법 제47조 제2항)로 세금이 없고, 초과분에 6%를 곱한 뒤 55%를 세액공제(제59조 제3항)해 실제 2.7%(지방소득세 0.27% 별도)를 원천징수하며 분리과세로 끝납니다. 원천징수세액이 1천원 미만이면 떼지 않아(제86조) 일당 약 18만7천원 이하는 실제 원천징수가 없습니다(여러 날 일당을 한꺼번에 받으면 합친 세액으로 판단).</p>
+<h2>설 연휴 근무 수당: 2월 6~9일에 8시간 일하면</h2>
 <p>2027년 최저시급 10,700원으로 셈한 세전 금액입니다. 설날(2월 7일)이 일요일이라 화요일인 9일이 대체공휴일입니다.</p>
 <table class="ms-fit-360 w-full text-sm">
 <thead><tr><th>일한 날</th><th>5인 이상, 시급제</th><th>5인 이상, 월급제(월급과 별도)</th><th>5인 미만</th></tr></thead>
@@ -121,7 +125,7 @@ export const html = `
 <p>5인 이상 사업장에서 8시간을 넘겨 일한 시간은 가산이 100%로 오릅니다. 5인 미만 사업장은 공휴일 유급과 휴일 가산이 적용되지 않습니다. 다만 2월 7일이 주휴일이면 5인 미만이라도 주휴수당은 따로 받습니다(주 15시간 이상 일하기로 하고 그 주를 개근했을 때). 내 시급으로는 <a href="/calc/weekend-pay-quick">휴일근로수당 계산기</a>에서 볼 수 있습니다.</p>
 <h2>여름휴가비도 똑같이 세금을 뗍니다</h2>
 <p>여름휴가비(하계휴가비)도 근로소득이라 소득세와 4대보험료를 뗍니다. 이 페이지의 계산기에 금액을 넣으면 실수령액이 나옵니다. 법으로 정한 돈은 아니어서 취업규칙, 단체협약, 근로계약에 적혀 있거나 해마다 모든 직원에게 줘 온 경우에 청구할 수 있습니다.</p>
-<p><em>출처: 대법원 <a href="https://www.scourt.go.kr/sjudge/1738730670644_134430.pdf" target="_blank" rel="noopener noreferrer">2019다204876</a>, <a href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=600537" target="_blank" rel="noopener noreferrer">2020다247190</a>, <a href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=600539" target="_blank" rel="noopener noreferrer">2023다302838</a>, <a href="https://www.law.go.kr/판례/(2016다7975)" target="_blank" rel="noopener noreferrer">2016다7975</a>, <a href="https://www.law.go.kr/판례/(81다카174)" target="_blank" rel="noopener noreferrer">81다카174</a>, <a href="https://www.law.go.kr/판례/(2006다37274)" target="_blank" rel="noopener noreferrer">2006다37274</a>, <a href="https://www.law.go.kr/판례/(2017다202272)" target="_blank" rel="noopener noreferrer">2017다202272</a>, <a href="https://www.law.go.kr/판례/(2007다90760)" target="_blank" rel="noopener noreferrer">2007다90760</a> · <a href="https://www.shinkim.com/kor/media/lawinfo/222" target="_blank" rel="noopener noreferrer">부산지방법원 2023나65822 해설</a> · <a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener noreferrer">근로기준법</a></em></p>
+<p><em>출처: 대법원 <a href="https://www.scourt.go.kr/sjudge/1738730670644_134430.pdf" target="_blank" rel="noopener noreferrer">2019다204876</a>, <a href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=600537" target="_blank" rel="noopener noreferrer">2020다247190</a>, <a href="https://www.law.go.kr/LSW/precInfoP.do?precSeq=600539" target="_blank" rel="noopener noreferrer">2023다302838</a>, <a href="https://www.law.go.kr/판례/(2016다7975)" target="_blank" rel="noopener noreferrer">2016다7975</a>, <a href="https://www.law.go.kr/판례/(81다카174)" target="_blank" rel="noopener noreferrer">81다카174</a>, <a href="https://www.law.go.kr/판례/(2006다37274)" target="_blank" rel="noopener noreferrer">2006다37274</a>, <a href="https://www.law.go.kr/판례/(2017다202272)" target="_blank" rel="noopener noreferrer">2017다202272</a>, <a href="https://www.law.go.kr/판례/(2007다90760)" target="_blank" rel="noopener noreferrer">2007다90760</a>, <a href="https://www.law.go.kr/판례/(2018다200709)" target="_blank" rel="noopener noreferrer">2018다200709</a> · <a href="https://www.shinkim.com/kor/media/lawinfo/222" target="_blank" rel="noopener noreferrer">부산지방법원 2023나65822 해설</a> · <a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener noreferrer">근로기준법</a></em></p>
 <p><em>고용노동부: <a href="https://www.moel.go.kr/local/tongyeong/news/notice/noticeView.do?bbs_seq=20250200626" target="_blank" rel="noopener noreferrer">통상임금 노사지도 지침</a>, <a href="https://www.nodong.kr/interpretation/2128706" target="_blank" rel="noopener noreferrer">임금근로시간정책팀-117</a>, <a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=17604" target="_blank" rel="noopener noreferrer">비정규직 차별 감독 결과</a>, <a href="https://www.law.go.kr/LSW/cgmExpcInfoP.do?cgmExpcDatSeq=16834&amp;mode=2&amp;ofiClsCd=350101" target="_blank" rel="noopener noreferrer">임금근로시간과-743</a>, 빠른인터넷상담(<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202608271114118190307" target="_blank" rel="noopener noreferrer">재직 조건</a>, <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202601260516109170305" target="_blank" rel="noopener noreferrer">퇴직일</a>, <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202612010442284240568" target="_blank" rel="noopener noreferrer">앞당긴 퇴직일</a>, <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202604020108528760922" target="_blank" rel="noopener noreferrer">퇴직금</a>, <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202612210244214520983" target="_blank" rel="noopener noreferrer">휴직자</a>, <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202009011343334621000" target="_blank" rel="noopener noreferrer">규정과 관행</a>, 토요일 근무 <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202504161100500020947" target="_blank" rel="noopener noreferrer">2025년 4월</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202301031721448021000" target="_blank" rel="noopener noreferrer">2023년 1월</a>)</em></p>
 <p><em>지급 기준: <a href="https://www.law.go.kr/법령/공무원수당등에관한규정" target="_blank" rel="noopener noreferrer">공무원수당 등에 관한 규정</a> 제18조의3, <a href="https://www.mpm.go.kr/mpm/info/resultPay/payBoard/?mode=view&amp;cntId=695" target="_blank" rel="noopener noreferrer">공무원보수 등의 업무지침</a>(인사혁신처 예규 제226호), <a href="https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/04/e3f7c303-9ceb-4442-bb78-9e8d3e7dc38d.pdf" target="_blank" rel="noopener noreferrer">경기도교육청 교육공무직원 임금 지급기준</a> · 조사: <a href="https://v.daum.net/v/20260210092924406" target="_blank" rel="noopener noreferrer">중소기업중앙회 설</a>(아시아경제 2026-02-10), <a href="https://news.tf.co.kr/read/economy/2367170.htm" target="_blank" rel="noopener noreferrer">추석</a>(더팩트 2026-09-17), <a href="https://www.kefplaza.com/web/pages/gc79582b.do?bbsFlag=View&amp;bbsId=0001&amp;nttId=19213" target="_blank" rel="noopener noreferrer">한국경영자총협회</a>(2026-02-08), <a href="https://magazine.hankyung.com/job-joy/article/202602055410d" target="_blank" rel="noopener noreferrer">인크루트</a>(한경매거진 2026-02-05), <a href="https://magazine.hankyung.com/business/article/202501219009b" target="_blank" rel="noopener noreferrer">사람인</a>(한경매거진 2025-01-21)</em></p>
 `;

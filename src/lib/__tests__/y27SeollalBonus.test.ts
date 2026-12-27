@@ -50,7 +50,7 @@ describe("받고 퇴사", () => {
     expect(cells(article, "퇴직자에게도 일한 날만큼 준다")[1]).toBe("일한 날만큼 받음");
     expect(cells(article, "금액과 시기만 있고 퇴직자 이야기가 없다")[1]).toBe("일한 날만큼 청구할 수 있음");
     expect(cells(article, "받고 몇 달 안에 퇴사하면 돌려준다")[2]).toBe("임금인 상여금이면 효력 없음");
-    for (const no of ["2019다204876", "2016다7975", "81다카174", "2006다37274", "2017다202272", "2007다90760"]) {
+    for (const no of ["2019다204876", "2016다7975", "81다카174", "2006다37274", "2017다202272", "2007다90760", "2018다200709"]) {
       expect(article.match(new RegExp(no, "g"))!.length, no).toBeGreaterThanOrEqual(2); // 문장과 출처
     }
   });
@@ -60,7 +60,7 @@ describe("받고 퇴사", () => {
     const seollal = HOLIDAYS[2027].filter((h) => h.date.startsWith("2027-02")).map((h) => h.date);
     expect(seollal[0]).toBe("2027-02-06");
     expect(at(2, 5).getUTCDay()).toBe(5);
-    expect(article).toContain("연휴 전 마지막 평일은 2027년 2월 5일(금)입니다");
+    expect(article).toContain("연휴 전 마지막 평일인 2027년 2월 5일(금)까지입니다");
     const day = 86_400_000;
     expect([at(2, 7).getTime() - 15 * day, at(2, 7).getTime() + 15 * day]).toEqual([at(1, 23).getTime(), at(2, 22).getTime()]);
     expect(article).toContain("설 앞뒤 15일(1월 23일~2월 22일)");
@@ -78,16 +78,16 @@ describe("접힌 질문", () => {
     expect(shown).toHaveLength(7);
   });
 
-  it("바꾼 두 질문은 자리를 내준 여름휴가비 질문보다 길지 않고, 답은 답부터 말한다", async () => {
+  it("새 질문 일곱 개는 종전 일곱 개보다 길지 않고, 답은 답부터 말한다", async () => {
     const source = readFileSync("src/app/calc/holiday-bonus/page.tsx", "utf8");
-    for (const [now, was] of [
-      ["명절 상여금 받고 퇴사하면 돌려줘야 하나요?", "여름휴가비(하계휴가비)도 세금이 똑같이 붙나요?"],
-      ["명절 상여금도 통상임금인가요?", "회사가 여름휴가비를 꼭 줘야 하나요?"],
-    ]) {
-      expect(source).toContain(`question: "${now}"`);
-      expect(now.length).toBeLessThanOrEqual(was.length);
-    }
+    // 2026-12-26 판의 질문 — 긴 것부터 견주어 하나도 길어지지 않으면 어느 폭에서도 줄이 늘지 않는다
+    const was = ["비정규직·아르바이트도 명절 상여금에 세금이 붙나요?", "여름휴가비(하계휴가비)도 세금이 똑같이 붙나요?", "명절 상여금이 비과세 처리되는 경우가 있나요?", "회사가 여름휴가비를 꼭 줘야 하나요?", "설 연휴에 일하면 수당은 얼마인가요?", "설 상여금, 안 주면 위법인가요?", "명절 상여금에도 세금이 붙나요?"];
+    const now = [...source.matchAll(/question: "([^"]+)"/g)].map(([, q]) => q);
+    const lengths = (list: string[]) => list.map((q) => q.length).sort((x, y) => y - x);
+    lengths(now).forEach((n, i) => expect(n, now.join(" / ")).toBeLessThanOrEqual(lengths(was)[i]));
+    expect(now.slice(0, 3)).toEqual(["설 상여금은 언제 들어오나요?", "명절 상여금 받고 퇴사하면 돌려줘야 하나요?", "명절 상여금도 통상임금인가요?"]);
     const html = text(await page());
+    expect(html).toContain("회사 규정에 적힌 날입니다. 법으로 정한 날은 없습니다.");
     expect(html).toContain("아니요. 규정에 따라 지급일에 받은 상여금이면 그 뒤에 그만둬도 돌려줄 필요가 없습니다.");
     expect(html).toContain(`연장근로 한 시간 수당이 ${won(overtime(3_000_000, 0))}에서 ${won(overtime(3_000_000, 3_000_000))}으로 오릅니다.`);
     // 여름휴가비 답은 마지막 광고 아래 글로 옮겼다
