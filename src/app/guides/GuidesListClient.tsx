@@ -21,7 +21,7 @@ const SORT_OPTIONS: { id: SortOption; label: string; icon: React.ElementType }[]
 
 const ITEMS_PER_PAGE = 9;
 
-/** 찾은 것이 없을 때 눌러 볼 말 — 모두 결과가 있는 말이다(guidesList.test.ts) */
+/** 찾은 것이 없을 때 눌러 볼 말 — 모두 결과가 있는 말이다(listPages.test.ts) */
 export const TRY_WORDS = ["연말정산", "성과급", "퇴직금", "실업급여", "전세"];
 
 export default function GuidesListClient({
