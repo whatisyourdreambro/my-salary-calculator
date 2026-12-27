@@ -1,0 +1,34 @@
+// 손가락으로 미는 막대 (2026-12-27, 구역 D). 그림은 홈의 금액 막대와 같은 .ms-slide 이고, 값은 금액 그대로다(칸 번호가 아니다).
+//
+//   <Slider label="추가 세액공제" value={rate} min={0} max={50} step={5} text={`${rate}%`} onChange={setRate} />
+//
+// edge: 입력 칸의 아래 테두리에 겹쳐 놓는다 — 칸을 감싼 relative 상자 안에 둔다.
+//   <div className="relative"><label>월 기본급 (만원)<NumberInput … /></label><Slider edge … /></div>
+//  - 자리를 차지하지 않는다: 선은 칸의 아래 테두리와 겹치고 손잡이의 아래 절반(14px)만 밖으로 나온다. 아래에 20px 이상을 비워 둘 것.
+//  - 잡을 수 있는 것은 손잡이(44px)뿐이라, 칸의 나머지를 누르면 종전처럼 글자를 친다.
+import type { CSSProperties } from "react";
+
+export interface SliderProps {
+  /** 이름 — 옆 입력 칸과 구별되게 뒤에 "막대"를 붙여 읽는다 */
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  /** 화면 읽기 도구가 읽는 값 */
+  text: string;
+  onChange: (value: number) => void;
+  edge?: boolean;
+}
+
+export default function Slider({ label, value, min, max, step, text, onChange, edge }: SliderProps) {
+  const at = Math.min(max, Math.max(min, value || 0));
+  return (
+    <span className={edge ? "ms-slide ms-edge" : "ms-slide block"} style={{ "--v": ((at - min) / (max - min)).toFixed(4), "--y": "1.375rem" } as CSSProperties}>
+      {/* autoComplete off: 뒤로 왔을 때 브라우저가 막대 값만 되살려 칸의 숫자와 어긋나지 않게 */}
+      <input type="range" autoComplete="off" min={min} max={max} step={step} value={at} aria-label={`${label} 막대`} aria-valuetext={text} onChange={(event) => onChange(Number(event.target.value))} />
+      <span aria-hidden="true" className="ms-slide-line"><i /></span>
+      <span aria-hidden="true" className="ms-slide-run"><i /></span>
+    </span>
+  );
+}

@@ -135,10 +135,10 @@ export default function KakaoBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               카카오는 정기 PI(10~40%) + 자사주 RSU + 2026 격려금 300만 구조. 본인 연봉·평가·RSU 주식 수만 입력하면 가득 시점 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <KakaoBonusClient />

@@ -141,10 +141,10 @@ export default function HyundaiRotemBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               임단협 타결안 기준 본인 월 기본급만 입력하면 기본급 450% + 정액 1,620만원 + 온누리상품권 20만원 합산 세전·세후 실수령액이 즉시 계산됩니다. 2024년(500% + 1,800만원) 시나리오 비교 제공.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           {/* 안내 상자 — 2026 임단협 결과 미확인(2026-12-25 기준). 결과가 보도되면 이 블록을 그 값으로 교체 */}

@@ -131,10 +131,10 @@ export default function SamsungSdiBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               삼성 표준 OPI + TAI 구조. 사업부 시나리오와 본인 연봉만 입력하면 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <SamsungSdiBonusClient />

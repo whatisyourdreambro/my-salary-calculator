@@ -23,6 +23,7 @@ const loadCalculator: Record<string, () => Promise<{ default: ComponentType }>> 
 
 const CALCS = [
   { file: "src/app/calc/sk-hynix-bonus/Client.tsx", calcType: "sk-hynix-bonus", inputAreas: 5, heading: "내 성과급 계산 결과" },
+  // 아래 셋은 2026-12-27 부터 가정 칸·결과 칸이 공용 부품이다 — inputProps 를 가정 칸 안쪽에, resultRef 를 결과 칸에 넘긴다
   { file: "src/app/calc/hyundai-rotem-bonus/Client.tsx", calcType: "hyundai-rotem-bonus", inputAreas: 3, heading: "내 성과급 계산 결과" },
   { file: "src/app/calc/hanwha-aerospace-bonus/Client.tsx", calcType: "hanwha-aerospace-bonus", inputAreas: 5, heading: "내 성과급 계산 결과" },
   // 기준 패턴 — 이미 배선된 현대차
@@ -35,8 +36,8 @@ describe("bonus calculators use the shared v2 calculation measurement", () => {
       const src = read(file);
       expect(src).toContain('import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";');
       expect(src).toContain(`calcType: "${calcType}"`);
-      expect(src.match(/\{\.\.\.measurement\.inputProps\}/g)?.length).toBe(inputAreas);
-      expect(src.match(/ref=\{measurement\.resultRef\}/g)?.length).toBe(1);
+      expect(src.match(/\{\.\.\.measurement\.inputProps\}|inputProps=\{measurement\.inputProps\}/g)?.length).toBe(inputAreas);
+      expect(src.match(/(?:ref|resultRef)=\{measurement\.resultRef\}/g)?.length).toBe(1);
       // valid 는 입력 유효성 + 결과 유한성 — 빈 칸(0 강제 변환)·NaN 을 성공으로 치지 않는다
       expect(src).toMatch(/valid: inputsValid && \[[^\]]+\]\s*\.every\(Number\.isFinite\)/);
       // 직접 gtag·trackEvent 호출 없이 훅만 사용(금액 전송 경로 차단)
@@ -47,9 +48,15 @@ describe("bonus calculators use the shared v2 calculation measurement", () => {
       const src = read(file);
       const toggle = src.indexOf("setShowAdvanced(!showAdvanced)");
       expect(toggle).toBeGreaterThan(-1);
-      const openingSection = src.lastIndexOf("<section", toggle);
+      const shared = src.lastIndexOf("<TaxAssumptions", toggle);
+      const openingSection = Math.max(shared, src.lastIndexOf("<section", toggle));
       expect(openingSection).toBeGreaterThan(-1); // -1 이면 아래 slice 가 빈 글이 되어 늘 통과한다
       expect(src.slice(openingSection, toggle)).not.toContain("inputProps");
+      // 공용 칸은 받은 inputProps 를 여닫는 단추가 아니라 펼친 안쪽 상자에만 건다
+      if (shared === openingSection) {
+        const part = read("src/components/calc/TaxAssumptions.tsx");
+        expect(part.indexOf("{...inputProps}")).toBeGreaterThan(part.indexOf("</button>"));
+      }
     });
   }
 

@@ -137,10 +137,10 @@ export default function KiaBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               2026 임단협 타결안 기준 본인 기본급만 입력하면 성과금·격려금 400% + 정액 1,270만 + 자사주 47주 + 특별 포인트 50만 합산 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <KiaBonusClient />

@@ -131,10 +131,10 @@ export default function HdHyundaiBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               보도된 지급률을 고르고 월 기본급만 입력하면 세전·세후 금액이 바로 나옵니다. 2024년 377%, 2025년 638%, HD현대삼호 1,000%를 견줘 보세요.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <HdHyundaiBonusClient />

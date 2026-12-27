@@ -260,13 +260,13 @@ export default function SkHynixBonusPage() {
               현금 50% + 자사주 50% 지급 방식과 구 체계를
               나란히 비교하고, 세전·세후 실수령액까지 즉시 계산합니다.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3">
               <ShareButtons
                 title={PAGE_TITLE_FULL}
                 description={PAGE_DESC}
               />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           {/* 시즌 노티스 — CalcResultAd 위라 종전보다 짧게만 바꾼다. 2026-12-25: 투표율 대신 지급일(뉴시스 NISX20260204_0003502924).

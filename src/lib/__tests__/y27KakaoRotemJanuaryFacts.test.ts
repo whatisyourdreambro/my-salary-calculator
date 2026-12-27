@@ -10,11 +10,12 @@ import { koGuides } from "@/lib/guidesContent";
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8").replace(/\s+/g, " ");
 
 describe("카카오 성과급 계산기 — 2026 임금협약 8/7 타결(연봉총액 재원 6.3%·특별격려금 300만원)", () => {
-  it("기본 합계는 PI 1,800만 + RSU 675만 + 격려금 300만 = 2,775만원, 세후 아래 줄은 짧은 형식", () => {
+  it("기본 합계는 PI 1,800만 + RSU 675만 + 격려금 300만 = 2,775만원, 세금은 854만원", () => {
     const text = renderToStaticMarkup(createElement(KakaoClient)).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
-    expect(text).toContain("격려금300만원2026 노사합의");
-    // 358~367px 에서 한 줄 늘지 않게 '세전 '·'세율' 을 뺀 줄(광고 위)
-    expect(text).toContain("2,775만원 − 공제 854만원 (실효 30.8%)");
+    expect(text).toContain("격려금2026 노사합의300만원");
+    expect(text).toContain("총 보상 (세전)2,775만원");
+    // 세후·공제·공제율이 저마다 한 줄에 선다(공용 결과 칸 — 금액이 길어져도 줄이 늘지 않는다)
+    expect(text).toContain("세금·보험854만원공제율 30.8%");
     expect(text).not.toContain("실효세율");
   });
   it("제시안 상태 문구가 남지 않고 100만원은 '5월 제시안'으로만 나온다", () => {

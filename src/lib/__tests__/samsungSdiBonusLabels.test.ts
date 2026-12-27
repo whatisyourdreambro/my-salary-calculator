@@ -19,7 +19,7 @@ describe("국민연금 상한 용어 — 기준소득월액 (calc-04-F21, 접힌
 describe("입력 이름 (calc-04-F22, 속성만)", () => {
   for (const [name, f] of Object.entries({ display, sdi })) {
     it(name, () => {
-      expect(f.client).toContain('<input aria-label="추가 세액공제 가정 (%)" type="range"');
+      expect(f.client).toContain("<TaxAssumptions open={showAdvanced}"); // 막대의 이름은 공용 부품이 단다(calcParts.test.ts)
       expect(f.client).toContain('aria-label="OPI 직접 입력 (연봉 대비 %)"');
     });
   }
@@ -48,8 +48,7 @@ describe("삼성SDI 빠른 연봉 버튼 표기 (calc-04-F19, naverBonusLabels �
   const label = (m: number) => `${(m / 10000).toFixed(2).replace(/\.?0+$/, "")}억`;
   it("5,500만원 버튼은 0.55억(종전 toFixed(1) 로 '0.6억')", () => {
     expect([5500, 7000, 9000, 12000, 15000].map(label)).toEqual(["0.55억", "0.7억", "0.9억", "1.2억", "1.5억"]);
-    expect(sdi.client).toContain('{(m / 10000).toFixed(2).replace(/\\.?0+$/, "")}억');
-    expect(sdi.client).toContain("{[5500, 7000, 9000, 12000, 15000].map((m) => (");
+    expect(sdi.client).toContain('chips={[5500, 7000, 9000, 12000, 15000]} chipText={(m) => `${(m / 10000).toFixed(2).replace(/\\.?0+$/, "")}억`}');
   });
 });
 
@@ -67,7 +66,7 @@ describe("삼성SDI TAI = 상반기 75% + 하반기 100%(소형전지만 75%), �
     expect(src).toContain("const taiWon = includeTai ? monthlyBasicWon * (TAI_H1 + TAI_H2) : 0;");
     expect(src).toContain('<p className="font-bold">TAI 포함 (월 기본급 75%+100%)</p>');
     expect(src).toContain("포함 시 {fmtManwon(calc.monthlyBasicWon * (TAI_H1 + TAI_H2))} 추가.");
-    expect(src).toContain('sub={includeTai ? "월 기본 × (75+100)%" : "포함 안 함"}');
+    expect(src).toContain('{ label: "TAI", value: calc.taiWon, note: includeTai ? "월 기본 × (75+100)%" : "포함 안 함" }');
     expect(src).not.toContain("100% × 연 2회");
     expect(src).not.toContain("monthlyBasicWon * 2)");
   });

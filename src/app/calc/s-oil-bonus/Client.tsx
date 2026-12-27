@@ -1,9 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Settings, Lock } from "lucide-react";
-import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok, fmtManwon } from "@/lib/bonusTaxCalc";
+import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtEok } from "@/lib/bonusTaxCalc";
 import NumberInput from "@/components/NumberInput";
+import AmountField from "@/components/calc/AmountField";
+import BonusResult from "@/components/calc/BonusResult";
+import TaxAssumptions from "@/components/calc/TaxAssumptions";
 
 // S-OIL 연 1회 경영성과급 — 최근 지급 실적 시나리오 (보도 기준)
 const SCENARIOS = [
@@ -79,10 +81,10 @@ export default function SOilBonusClient() {
   ]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 lg:grid lg:grid-cols-2 lg:grid-rows-[repeat(3,min-content)_1fr] lg:items-start lg:gap-6 lg:space-y-0">
       <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <h2 className="text-xl font-black mb-4">1단계 · 지급률 시나리오 선택</h2>
-        <div className="grid sm:grid-cols-3 gap-3">
+        <div className="grid sm:grid-cols-3 lg:grid-cols-1 gap-3">
           {SCENARIOS.map((s) => (
             <button
               key={s.id}
@@ -115,7 +117,7 @@ export default function SOilBonusClient() {
               : "border-canvas-deep hover:border-primary/40"
           }`}
         >
-          🎛️ 직접 입력 (커스텀 지급률)
+          직접 입력 (커스텀 지급률)
         </button>
         {customMode && (
           <div className="mt-3 p-4 rounded-xl bg-canvas/30">
@@ -148,32 +150,8 @@ export default function SOilBonusClient() {
 
       <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
         <h2 className="text-xl font-black mb-4">2단계 · 본인 월 기본급</h2>
-        <label className="block">
-          <span className="text-sm font-bold">월 기본급 (만원)</span>
-          <NumberInput
-            type="number"
-            allowNegative={false}
-            value={monthlyBasicManwon}
-            onChange={(e) =>
-              setMonthlyBasicManwon(Number(e.target.value) || 0)
-            }
-            step="10"
-            min="0"
-            className="w-full mt-2 p-3 rounded-lg border border-canvas-deep text-lg font-bold tabular-nums focus:outline-none focus:border-primary"
-          />
-        </label>
-        <div className="mt-3 grid grid-cols-5 gap-2">
-          {[400, 500, 600, 700, 800].map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => setMonthlyBasicManwon(m)}
-              className="py-1.5 rounded-md border border-canvas-deep text-xs font-bold hover:border-primary/40 transition"
-            >
-              {m}만
-            </button>
-          ))}
-        </div>
+        <AmountField label="월 기본급 (만원)" value={monthlyBasicManwon} onChange={setMonthlyBasicManwon} unit="만원" min={100} max={1000} step={10}
+          chips={[400, 500, 600, 700, 800]} chipText={(m) => `${m}만`} />
         <p className="mt-2 text-xs text-faint">
           추정 연봉(기본급 × {ANNUAL_MULTIPLIER} = 12개월 + 상여 800%) ={" "}
           <strong>{fmtEok(calc.estimatedAnnualSalary)}</strong> — 세금 계산용
@@ -181,135 +159,19 @@ export default function SOilBonusClient() {
         </p>
       </section>
 
-      <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
-        <button
-          type="button"
-          onClick={() => setShowAdvanced(!showAdvanced)}
-          aria-expanded={showAdvanced}
-          className="flex items-center gap-2 font-bold text-base"
-        >
-          <Settings className="w-4 h-4" />
-          세금 계산 가정 조정 {showAdvanced ? "▲" : "▼"}
-        </button>
-        {showAdvanced && (
-          <div className="mt-4 space-y-4">
-            <div>
-              <label className="block text-sm font-bold mb-2">
-                추가 세액공제: <span className="text-primary">{creditRate}%</span>
-              </label>
-              <input
-                type="range"
-                aria-label="추가 세액공제 가정 (%)"
-                min={0}
-                max={50}
-                step={5}
-                value={creditRate}
-                onChange={(e) => setCreditRate(Number(e.target.value))}
-                className="w-full accent-primary"
-              />
-            </div>
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={applyInsurance}
-                onChange={(e) => setApplyInsurance(e.target.checked)}
-                className="w-4 h-4 accent-primary"
-              />
-              <span className="font-bold">4대보험 추가 부과 적용</span>
-            </label>
-          </div>
-        )}
-      </section>
+      <TaxAssumptions open={showAdvanced} onToggle={() => setShowAdvanced(!showAdvanced)}
+        creditRate={creditRate} onCreditRate={setCreditRate} applyInsurance={applyInsurance} onApplyInsurance={setApplyInsurance} />
 
-      <section className="rounded-2xl border-2 border-primary bg-gradient-to-br from-primary/5 to-primary/10 p-6 sm:p-8">
-        <h2 className="text-xl font-black mb-4 flex items-center gap-2">
-          <Lock className="w-5 h-5 text-primary" />
-          내 성과급 계산 결과
-        </h2>
-
-        <div className="grid sm:grid-cols-2 gap-3 mb-5">
-          <ResultCard
-            label="적용 지급률"
-            value={`${calc.appliedPercent.toLocaleString()}%`}
-            sub={
-              customMode
-                ? "직접 입력 지급률"
-                : scenario.label
-            }
-          />
-          <ResultCard
-            label="정률 경영성과급 (세전)"
-            value={fmtManwon(calc.totalGross)}
-            sub={`= 월 기본급 ${monthlyBasicManwon}만 × ${calc.appliedPercent.toLocaleString()}%`}
-          />
-        </div>
-
-        <div className="rounded-xl bg-white border border-primary/30 p-5">
-          <p className="text-xs font-bold text-faint mb-1">📊 총 성과급 (세전)</p>
-          <p className="text-3xl sm:text-4xl font-black text-primary tabular-nums">
-            {fmtEok(calc.totalGross)}
-          </p>
-          <p className="text-xs text-faint mt-1">
-            추정 연봉 대비{" "}
-            <strong>{calc.bonusToSalaryRatio.toFixed(0)}%</strong> · 월 기본급{" "}
-            {(calc.appliedPercent / 100).toFixed(1)}개월치
-          </p>
-        </div>
-
-        <div className="mt-4 rounded-xl bg-white border border-canvas-deep p-5">
-          <p className="text-xs font-bold text-faint mb-1">💰 세후 실수령</p>
-          <p className="text-2xl sm:text-3xl font-black tabular-nums">
-            {fmtEok(calc.tax.net)}
-          </p>
-          <p className="text-xs text-faint mt-1">
-            세전 {fmtEok(calc.totalGross)} − 공제{" "}
-            {fmtEok(calc.tax.totalDeductions)} (공제율{" "}
-            <strong>{calc.tax.effectiveRate}%</strong>)
-          </p>
-        </div>
-
-        <details className="mt-4 text-xs">
-          <summary className="cursor-pointer font-bold text-faint">
-            🧾 세금 상세 공제 내역
-          </summary>
-          <div className="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2">
-            <DeductItem label="소득세" value={fmtManwon(calc.tax.incomeTaxDelta)} />
-            <DeductItem label="지방세" value={fmtManwon(calc.tax.localTaxDelta)} />
-            <DeductItem label="국민연금" value={fmtManwon(calc.tax.pensionDelta)} />
-            <DeductItem label="건강+요양" value={fmtManwon(calc.tax.healthDelta)} />
-            <DeductItem label="고용보험" value={fmtManwon(calc.tax.empInsDelta)} />
-          </div>
-        </details>
-      </section>
-    </div>
-  );
-}
-
-function ResultCard({
-  label,
-  value,
-  sub,
-}: {
-  label: string;
-  value: string;
-  sub: string;
-}) {
-  return (
-    <div className="rounded-xl bg-white border border-canvas-deep p-4">
-      <p className="text-[10px] font-bold text-faint uppercase tracking-wider mb-1">
-        {label}
-      </p>
-      <p className="text-xl font-black tabular-nums">{value}</p>
-      <p className="text-[10px] text-faint mt-1 leading-relaxed">{sub}</p>
-    </div>
-  );
-}
-
-function DeductItem({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="text-center p-2 rounded bg-canvas/40">
-      <p className="text-[10px] text-faint font-bold">{label}</p>
-      <p className="font-bold tabular-nums">{value}</p>
+      <BonusResult
+        gross={calc.totalGross}
+        tax={calc.tax}
+        grossLabel="총 성과급 (세전)"
+        grossNote={<>추정 연봉 대비 <strong>{calc.bonusToSalaryRatio.toFixed(0)}%</strong> · 월 기본급 {(calc.appliedPercent / 100).toFixed(1)}개월치</>}
+        parts={[
+          { label: "적용 지급률", text: `${calc.appliedPercent.toLocaleString()}%`, note: customMode ? "직접 입력 지급률" : scenario.label },
+          { label: "정률 경영성과급 (세전)", value: calc.totalGross, note: `= 월 기본급 ${monthlyBasicManwon}만 × ${calc.appliedPercent.toLocaleString()}%` },
+        ]}
+      />
     </div>
   );
 }

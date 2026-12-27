@@ -136,10 +136,10 @@ export default function GsCaltexBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               본인 기본연봉만 입력하면 기본연봉의 25% (2025 실적분, 기본급 500% 환산)를 포함한 최근 4개년 지급 실적 시나리오별 세전·세후 실수령액이 즉시 계산됩니다. 기본급 % ↔ 연봉 % 환산(×20)도 자동입니다.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex items-start gap-3">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
+              <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>
-            <div className="mt-4 flex"><FavoritesButton /></div>
           </header>
 
           <GsCaltexBonusClient />

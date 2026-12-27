@@ -55,29 +55,27 @@ describe("계산기 기본값 = 2026 임단협 타결 (버튼 수 그대로)", (
     expect(t).toContain("= 월 기본급 500만 × 400%");
     expect(t).toContain("8주 × 35.7만원");
     expect(t).toContain("포인트·상품권");
-    expect(t).toContain("포인트·상품권 50만원 복지포인트");
+    expect(t).toContain("포인트·상품권 복지포인트 50만원");
     // 시나리오 칩 2개(2026 → 2025) + 직접 입력 버튼 1개 — 칩이 늘면 광고 위 높이가 늘어난다
     const chips = [...t.matchAll(/(2026 임단협 타결 \(최신\)|2025 임단협 타결 \(실제 지급\)|2024 임협 합의)/g)].map((m) => m[0]);
     expect(chips).toEqual(["2026 임단협 타결 (최신)", "2025 임단협 타결 (실제 지급)"]);
-    expect(t).toContain("🎛️ 직접 입력 (커스텀 시나리오)");
+    expect(t).toContain("직접 입력 (커스텀 시나리오)");
     expect(t).not.toContain("2026 타결안 나오면");
-    // 세후 아래 줄 — 같은 세 숫자, '세전 '·'세율' 없이 (2026-11-18 통합 검토 RV-01: 직접 입력한 기본급에서 이 줄이 한 줄 더
-    // 접혀 CalcResultAd 가 내려가던 폭을 없앰. 세전 합계는 바로 위 '총 성과급 (세전)' 상자)
-    const tight = norm(html.replace(/<[^>]+>/g, ""));
-    expect(tight).toContain("2,409만원3,656만원 − 공제 1,246만원 (34.1%)");
-    expect(tight).not.toContain("세전 3,656만원 − 공제");
-    expect(tight).not.toContain("실효");
+    // 세후와 공제 — 같은 세 숫자가 저마다 한 줄에 선다(2026-12-27 공용 결과 칸). 종전 "3,656만원 − 공제 1,246만원 (34.1%)" 한 줄은
+    // 직접 입력한 기본급에서 접혀 CalcResultAd 를 내리곤 했다(2026-11-18 RV-01)
+    expect(t).toContain("세금·보험 1,246만원 공제율 34.1%");
+    expect(html).toContain('<span class="sr-only">2,409만원</span>');
+    expect(t).not.toContain("실효");
   });
 
-  // 이 줄은 CalcResultAd 바로 위다. 위 시험을 2026 요율로 고정했으므로, 요율을 2027 로 바꿀 때 줄이 길어지는지는 여기서 본다.
-  it("2027 요율로 계산해도 세후 아래 줄이 길어지지 않는다(길어지면 광고가 내려갈 수 있다)", () => {
-    const line = () => /[\d,억 ]+만원 − 공제 [\d,억 ]+만원 \([\d.]+%\)/.exec(norm(renderToStaticMarkup(createElement(MobisClient)).replace(/<[^>]+>/g, "")))![0];
-    const now = line();
+  // 결과 칸은 CalcResultAd 바로 위다. 요율이 바뀌어 금액이 길어져도 세후·공제 금액은 줄이 늘지 않는 상자(높이 고정·줄바꿈 금지)에 선다.
+  it("2027 요율로 계산해도 세후·공제 금액은 한 줄 높이 그대로다(늘어나면 광고가 내려갈 수 있다)", () => {
+    const figures = () => [...renderToStaticMarkup(createElement(MobisClient)).matchAll(/<p class="flex h-8 items-center justify-center whitespace-nowrap[^"]*">/g)].length;
+    const rate = () => /공제율 <strong>([\d.]+)%/.exec(renderToStaticMarkup(createElement(MobisClient)))![1];
+    expect([figures(), rate()]).toEqual([2, "34.1"]);
     observed.rateYear = 2027;
-    const next = line();
-    expect(now).toContain("(34.1%)");
-    expect(next).not.toBe(now); // 요율이 실제로 바뀌어 계산됐다
-    expect(next.length, next).toBeLessThanOrEqual(now.length);
+    expect(figures()).toBe(2);
+    expect(rate()).not.toBe("34.1"); // 요율이 실제로 바뀌어 계산됐다
   });
 
   it("2026 칩 설명·직접 입력 초기값은 보도·공시 값(400% · 1,320만 · 8주 · 복지포인트 50만)", () => {
@@ -147,13 +145,10 @@ const ABOVE_AD_PAGE = [
 ];
 const ABOVE_AD_CLIENT = [
   `label: "2026 임단협 타결 (최신)",`,
-  `🎛️ 직접 입력 (커스텀 시나리오)`,
-  `<ResultCard label="포인트·상품권" value={fmtManwon(calc.voucherWon)} sub={calc.voucherWon > 0 ? scenario.voucherLabel : "해당 시나리오 상품권 없음"} />`,
+  `직접 입력 (커스텀 시나리오)`,
+  `{ label: "포인트·상품권", value: calc.voucherWon, note: calc.voucherWon > 0 ? scenario.voucherLabel : "해당 시나리오 상품권 없음" },`,
   `voucherLabel: "복지포인트",`,
   `voucherLabel: "재래시장상품권",`,
-  // 결과 카드 세후 아래 줄(CalcResultAd 바로 위): 2025 기본값의 옛 줄 '세전 … − 공제 … (실효세율 …%)'보다 어떤 입력에서도
-  // 16px 이상 짧다(사이트 글꼴 폭, 기본급 0~3,000만·주가 0~100만·세액공제·4대보험·직접 입력). 통합 검토 RV-01(2026-11-18).
-  `{fmtEok(calc.totalGross)} − 공제 {fmtEok(calc.tax.totalDeductions)}{" "} (<strong>{calc.tax.effectiveRate}%</strong>)`,
 ];
 
 describe("광고 위 문구는 폭을 맞춘 값 그대로다", () => {
