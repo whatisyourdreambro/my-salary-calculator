@@ -667,10 +667,12 @@ export async function main() {
       item.childEligibility = [];
       async function snapshot(state, basicCount, eligibleCount, incomeDeduction, annualCredit) {
         await page.waitForFunction(({ basicCount, eligibleCount, incomeDeduction, annualCredit }) => {
-          const count = label => document.querySelector(`[role="group"][aria-label="${label}"] [aria-live]`)?.textContent.trim();
+          // 구르는 숫자(Reels)는 읽는 글을 .sr-only 에 둔다 — 화면 읽기 도구가 읽는 그 글을 본다
+          const read = node => (node?.querySelector('.sr-only') || node)?.textContent.trim();
+          const count = label => read(document.querySelector(`[role="group"][aria-label="${label}"] [aria-live]`));
           const region = document.querySelector('section[aria-label="자녀 공제액 결과"]');
           const cards = region?.querySelectorAll('dl > div');
-          const income = cards?.[0]?.querySelector('dd')?.textContent.trim();
+          const income = read(cards?.[0]?.querySelector('dd'));
           const detail = cards?.[1]?.querySelectorAll('dd')[1]?.textContent || '';
           return count('기본공제 대상 전체') === `${basicCount}명`
             && count('그중 연간 자녀세액공제 대상') === `${eligibleCount}명`
@@ -679,11 +681,11 @@ export async function main() {
             && detail.includes('출산·입양 공제 0원');
         }, { basicCount, eligibleCount, incomeDeduction, annualCredit });
         assert.equal(await result.getAttribute('aria-live'), 'polite');
-        const total = await result.locator('dl > div').nth(1).locator('dd').first().textContent();
-        assert.equal(total.trim(), `${annualCredit.toLocaleString('ko-KR')}원`);
+        const read = locator => locator.evaluate(node => (node.querySelector('.sr-only') || node).textContent.trim());
+        assert.equal(await read(result.locator('dl > div').nth(1).locator('dd').first()), `${annualCredit.toLocaleString('ko-KR')}원`);
         item.childEligibility.push({ state, basicCount, eligibleCount, incomeDeduction, annualCredit,
-          observedBasic: (await basic.locator('[aria-live]').textContent()).trim(),
-          observedEligible: (await credit.locator('[aria-live]').textContent()).trim(),
+          observedBasic: await read(basic.locator('[aria-live]')),
+          observedEligible: await read(credit.locator('[aria-live]')),
           observedResult: (await result.innerText()).replace(/\s+/g, ' ').trim() });
       }
       await snapshot('initial', 0, 0, 0, 0);
@@ -738,7 +740,7 @@ export async function main() {
         const rows = await table.locator('tbody tr').evaluateAll(nodes => nodes.map(row => {
           const cells = [...row.querySelectorAll('td')].map(cell => cell.textContent.trim());
           const amount = value => /^\+?[\d,]+원$/.test(value) ? Number(value.replace(/[^\d]/g, '')) : null;
-          return { label: cells[0].replace(/\s*BEST$/, ''), taxMe: amount(cells[1]), taxSp: amount(cells[2]),
+          return { label: cells[0].replace(/\s*추천$/, ''), taxMe: amount(cells[1]), taxSp: amount(cells[2]),
             total: amount(cells[3]), difference: cells[4] === '—' ? 0 : amount(cells[4]) };
         }));
         assert.deepEqual(rows.map(row => row.label), ['전부 본인 귀속', '전부 배우자 귀속', '최적 배분']);

@@ -108,7 +108,7 @@ export default function VoluntaryRetirementClient() {
         <div>
           <div className="mb-1.5 flex items-center justify-between">
             <span className="text-[13px] font-bold text-muted-blue">법정퇴직금</span>
-            <div className="flex gap-1.5" role="group" aria-label="법정퇴직금 입력 방식">
+            <div className="relative z-[2] flex gap-1.5" role="group" aria-label="법정퇴직금 입력 방식">
               <button type="button" aria-pressed={sevMode === "auto"} onClick={() => setSevMode("auto")} className={toggleBtn(sevMode === "auto")}>
                 자동 추정
               </button>
