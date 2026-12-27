@@ -338,7 +338,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  <Calculator className="w-4 h-4 text-electric" />
  내 조건 입력
  </h2>
- <div className="mb-5 flex items-center justify-between gap-3 text-sm leading-6 text-muted-foreground">
+ <div className="mb-5 flex items-center justify-between gap-3 text-sm leading-6 text-muted-foreground max-[359px]:mb-4">
  <p>{touched && !inputsAreDefault ? "내 조건으로 계산하고 있습니다." : intro}</p>
  {touched && !inputsAreDefault && <button type="button" onClick={reset} className="-my-2.5 -mr-2 min-h-11 shrink-0 rounded-lg px-2 font-bold text-link">예시 값으로</button>}
  </div>
