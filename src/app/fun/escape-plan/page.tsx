@@ -1,13 +1,15 @@
 "use client";
 
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, type CSSProperties } from "react";
 import Link from "@/components/AppLink";
-import CurrencyInput from "@/components/CurrencyInput";
-import NumberStepper from "@/components/NumberStepper";
-import { motion, AnimatePresence } from "framer-motion";
+import SlideField from "@/components/calc/SlideField";
+import WonField from "@/components/calc/WonField";
+import Toast from "@/components/play/Toast";
+import styles from "@/components/play/play.module.css";
+import Figure from "@/components/stats/Figure";
 import {
   Coffee, Beer, Plane, Rocket, BedDouble, DoorOpen, Palmtree,
-  Download, CheckCheck, BookOpen,
+  Download, BookOpen,
 } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
@@ -36,17 +38,15 @@ const calcYears = (
   return y >= 100 ? Infinity : y;
 };
 
-const ProgressBar = ({ percentage }: { percentage: number }) => (
-  <div className="w-full bg-white/20 rounded-full h-6 overflow-hidden relative">
-    <motion.div
-      className="h-full bg-gradient-to-r from-white/60 to-white/90 relative"
-      initial={{ width: 0 }}
-      animate={{ width: `${Math.min(percentage, 100)}%` }}
-      transition={{ duration: 1.5, ease: "easeOut" }}
-    />
-    <div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white">
-      {percentage.toFixed(1)}%
+/** 회사에서 섬까지의 길 — 모은 만큼 사람이 걸어가 있다. 값이 바뀌면 이어서 걷는다 */
+const Road = ({ percentage }: { percentage: number }) => (
+  <div className="flex items-end gap-2">
+    <span aria-hidden="true" className="text-2xl leading-8">🏢</span>
+    <div className={styles.road} style={{ "--v": Math.min(percentage, 100) / 100 } as CSSProperties}>
+      <i />
+      <span><b>{percentage.toFixed(1)}%</b><Figure /></span>
     </div>
+    <span aria-hidden="true" className="text-2xl leading-8">🏝️</span>
   </div>
 );
 
@@ -122,7 +122,7 @@ export default function EscapePlanPage() {
   return (
     <main className="w-full min-h-screen bg-canvas text-navy font-sans pb-20">
       {/* Hero */}
-      <section className="relative pt-28 pb-14 overflow-hidden text-center">
+      <section className="relative pt-24 pb-9 overflow-hidden text-center">
         <div className="absolute inset-0 bg-gradient-to-br from-canvas via-white to-primary/80 -z-10" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/15 rounded-full blur-[120px] -z-10" />
         <div className="max-w-4xl mx-auto px-4">
@@ -143,36 +143,16 @@ export default function EscapePlanPage() {
 
           {/* Left: 입력 */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white p-6 rounded-3xl shadow-xl border border-canvas">
-              <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
+            <div className="bg-white p-5 rounded-3xl shadow-xl border border-canvas sm:p-6">
+              <h2 className="text-xl font-bold mb-5 flex items-center gap-2">
                 <span className="w-1 h-6 bg-primary rounded-full" />
                 현재 자산 현황
               </h2>
               <div className="space-y-6">
-                <CurrencyInput
-                  label="현재 모은 돈 (총 자산)"
-                  value={currentAssets}
-                  onValueChange={setCurrentAssets}
-                  quickAmounts={[10000000, 50000000]}
-                />
-                <CurrencyInput
-                  label="월 저축/투자 가능액"
-                  value={monthlySaving}
-                  onValueChange={setMonthlySaving}
-                  quickAmounts={[1000000, 2000000]}
-                />
-                <CurrencyInput
-                  label="은퇴 후 월 희망 생활비"
-                  value={monthlyCost}
-                  onValueChange={setMonthlyCost}
-                  quickAmounts={[2000000, 3000000]}
-                />
-                <NumberStepper
-                  label="예상 연평균 수익률"
-                  value={returnRate}
-                  onValueChange={setReturnRate}
-                  unit="%"
-                />
+                <WonField id="escape-assets" label="현재 모은 돈 (총 자산)" value={currentAssets} onChange={setCurrentAssets} max={1_000_000_000} step={5_000_000} />
+                <WonField id="escape-saving" label="월 저축/투자 가능액" value={monthlySaving} onChange={setMonthlySaving} max={10_000_000} step={100_000} strong />
+                <WonField id="escape-cost" label="은퇴 후 월 희망 생활비" value={monthlyCost} onChange={setMonthlyCost} max={10_000_000} step={100_000} />
+                <SlideField id="escape-return" label="예상 연평균 수익률" value={returnRate} min={0} max={15} step={0.5} text={`${returnRate}%`} onChange={setReturnRate} />
               </div>
             </div>
           </div>
@@ -184,74 +164,57 @@ export default function EscapePlanPage() {
             <div ref={shareRef} className="space-y-4">
 
               {/* Main Result Card */}
-              <motion.div
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                data-share-color-scope className="text-white bg-gradient-to-br from-[#0145F2] to-[#0D5BFF] p-8 rounded-3xl shadow-2xl relative overflow-hidden"
+              <div
+                data-share-color-scope className="text-white bg-gradient-to-br from-[#0145F2] to-[#0D5BFF] p-6 rounded-3xl shadow-2xl relative overflow-hidden sm:p-8"
               >
                 <div className="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none" />
 
                 <div className="relative z-10">
-                  <h2 className="text-sm font-semibold text-white/70 mb-1 uppercase tracking-widest">
-                    경제적 자유 목표액 (FIRE)
-                  </h2>
-                  <div className="flex items-baseline gap-2 mb-8">
-                    <span className="text-4xl md:text-5xl font-black tracking-tight text-white">
-                      {fmt(targetAmount)}
-                    </span>
-                    <span className="text-xl font-medium text-white/70">원</span>
-                  </div>
-
-                  <div className="space-y-2 mb-8">
-                    <div className="flex justify-between text-sm font-medium text-white/80">
-                      <span>진행률</span>
-                      <span>{progress.toFixed(1)}%</span>
+                  <h3 className="mb-1 text-sm font-bold text-white/85">
+                    예상 탈출 시점
+                  </h3>
+                  {yearsToTarget === 0 ? (
+                    <div className="flex items-center gap-3 text-white">
+                      <Rocket className="w-8 h-8" />
+                      <span className="text-3xl font-bold">계산상 목표액 달성 🎉</span>
                     </div>
-                    <ProgressBar percentage={progress} />
-                  </div>
+                  ) : isFinite(yearsToTarget) ? (
+                    <div className="flex items-baseline gap-2">
+                      <span key={yearsToTarget.toFixed(1)} className={`text-6xl font-black leading-none tracking-tight text-white ${styles.shout}`}>{yearsToTarget.toFixed(1)}</span>
+                      <span className="text-xl font-bold text-white">년 후</span>
+                      {/* 빌드한 해와 방문한 해가 다르면(해가 바뀐 직후) 서버 HTML 과 어긋난다 */}
+                      <span suppressHydrationWarning className="ml-1 text-lg font-bold text-white/85">({escapeYear}년)</span>
+                    </div>
+                  ) : (
+                    <span className="text-2xl font-bold text-white">{hasTarget ? "계획 수정이 필요합니다... 🥲" : "생활비를 입력해 주세요"}</span>
+                  )}
 
-                  <div className="pt-8 border-t border-white/20">
-                    <h3 className="text-sm font-medium text-white/70 mb-2 uppercase tracking-widest">
-                      예상 탈출 시점
-                    </h3>
-                    {yearsToTarget === 0 ? (
-                      <div className="flex items-center gap-3 text-white">
-                        <Rocket className="w-8 h-8 animate-bounce" />
-                        <span className="text-3xl font-bold">계산상 목표액 달성 🎉</span>
-                      </div>
-                    ) : isFinite(yearsToTarget) ? (
-                      <div className="flex items-baseline gap-3">
-                        <span className="text-4xl font-bold text-white">{yearsToTarget.toFixed(1)}</span>
-                        <span className="text-xl text-white/70">년 후</span>
-                        {/* 빌드한 해와 방문한 해가 다르면(해가 바뀐 직후) 서버 HTML 과 어긋난다 */}
-                        <span suppressHydrationWarning className="text-sm text-white/60 ml-2">({escapeYear}년)</span>
-                      </div>
-                    ) : (
-                      <span className="text-2xl font-bold text-white/80">{hasTarget ? "계획 수정이 필요합니다... 🥲" : "생활비를 입력해 주세요"}</span>
-                    )}
+                  <div className="mt-4"><Road percentage={progress} /></div>
+
+                  <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-white/25 pt-4">
+                    <h2 className="text-sm font-bold text-white/85">
+                      경제적 자유 목표액 (FIRE)
+                    </h2>
+                    <p className="whitespace-nowrap text-xl font-black tracking-tight text-white sm:text-2xl">{fmt(targetAmount)}<span className="ml-1 text-sm font-medium">원</span></p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
               {/* Fun Metrics */}
               {isFinite(yearsToTarget) && yearsToTarget > 0 && (
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-4 gap-2 sm:gap-3">
                   {funMetrics.map((metric) => (
-                    <motion.div
+                    <div
                       key={metric.name}
-                      initial={false}
-                      animate={{ opacity: 1, scale: 1 }}
-                      className="bg-white p-4 rounded-2xl border border-canvas shadow-sm flex flex-col items-center text-center"
+                      className="rounded-2xl border border-canvas bg-white px-1 py-3 text-center shadow-sm"
                     >
-                      <div className="w-10 h-10 rounded-full bg-canvas-dark flex items-center justify-center mb-3 text-muted-blue">
-                        <metric.icon size={20} />
-                      </div>
-                      <p className="text-xs text-faint-blue font-medium mb-1">남은 {metric.name}</p>
-                      <p className="text-xl font-bold text-navy">
-                        {fmt(metric.value)}{" "}
-                        <span className="text-sm font-normal text-faint-blue">{metric.unit}</span>
+                      <metric.icon aria-hidden size={20} className="mx-auto mb-1 text-electric" />
+                      <p className="whitespace-nowrap text-xs font-medium text-muted-blue">남은 {metric.name.replace("아메리카노", "커피").replace(" ", "")}</p>
+                      <p className="whitespace-nowrap text-base font-bold text-navy sm:text-xl">
+                        {fmt(metric.value)}
+                        <span className="text-xs font-normal text-faint-blue">{metric.unit}</span>
                       </p>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               )}
@@ -263,12 +226,7 @@ export default function EscapePlanPage() {
 
             {/* 공유 섹션 */}
             {isFinite(yearsToTarget) && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="bg-white border border-canvas rounded-3xl p-6 shadow-sm"
-              >
+              <div className="bg-white border border-canvas rounded-3xl p-6 shadow-sm">
                 <p className="text-sm font-bold text-navy mb-1 text-center">🚀 친구에게 공유하기</p>
                 <p className="text-xs text-faint-blue text-center mb-4">
                   당신의 탈출 계획을 자랑해보세요!
@@ -286,7 +244,7 @@ export default function EscapePlanPage() {
                   getShareImage={captureResultImage}
                   className="justify-center mt-4"
                 />
-              </motion.div>
+              </div>
             )}
           </div>
         </div>
@@ -309,20 +267,7 @@ export default function EscapePlanPage() {
         </div>
       </div>
 
-      {/* Toast */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, x: "-50%" }}
-            animate={{ opacity: 1, y: 0, x: "-50%" }}
-            exit={{ opacity: 0, y: 20, x: "-50%" }}
-            className="fixed bottom-8 left-1/2 bg-navy text-white px-6 py-3 rounded-full text-sm font-bold shadow-xl flex items-center gap-2 z-50"
-          >
-            <CheckCheck className="w-4 h-4 text-green-400" />
-            {toast}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Toast text={toast} />
     </main>
   );
 }

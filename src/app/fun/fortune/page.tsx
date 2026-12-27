@@ -109,6 +109,8 @@ export default function FortunePage() {
 
  const handleAnalyze = () => {
  if (!name.trim()) return;
+ // 내용이 짧아지며 아래 광고가 손가락 밑으로 올라오지 않게, 바꾸기 전에 맨 위로 간다
+ window.scrollTo({ top: 0, behavior: "instant" });
  setStep("loading");
 
  // Generate Deterministic Result

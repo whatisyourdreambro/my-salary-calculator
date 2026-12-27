@@ -1,20 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "@/components/AppLink";
-import dynamic from "next/dynamic";
-import { motion, AnimatePresence } from "framer-motion";
-import { Dog, Cat, Ghost, Rocket, RefreshCw, Download, CheckCheck, AlertTriangle, Flame } from "lucide-react";
+import { Dog, Cat, Ghost, RefreshCw, Download, AlertTriangle, Flame } from "lucide-react";
+import Slider from "@/components/calc/Slider";
+import MemeCoinChart from "@/components/charts/MemeCoinChart";
+import Cheer from "@/components/play/Cheer";
+import Toast from "@/components/play/Toast";
+import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
 
-// 평가액 추이 차트(recharts)는 지연 로드 — recharts가 무거워 First Load 에서 제외.
-const MemeCoinChart = dynamic(() => import("@/components/charts/MemeCoinChart"), {
-  ssr: false,
-  loading: () => <div className="h-full w-full animate-pulse rounded-xl bg-canvas-100" />,
-});
-
 const INITIAL_CAPITAL = 1_000_000;
+const STEP = 100_000;
 const fmt = (n: number) => n.toLocaleString("ko-KR");
 
 type CoinId = "doge" | "cat" | "ghost";
@@ -90,20 +88,17 @@ export default function MemeCoinPage() {
   const totalInvested = (Object.values(investments) as number[]).reduce((a, b) => a + b, 0);
   const remaining = INITIAL_CAPITAL - totalInvested;
 
-  const changeAmount = (id: CoinId, delta: number) => {
+  /** 한 코인에 넣는 돈 — 남은 돈보다 많이는 못 넣는다 */
+  const put = (id: CoinId, amount: number) =>
     setInvestments(prev => {
-      const next = prev[id] + delta;
-      if (next < 0 || remaining - delta < 0) return prev;
-      return { ...prev, [id]: next };
+      const others = (Object.entries(prev) as [CoinId, number][]).reduce((sum, [key, value]) => (key === id ? sum : sum + value), 0);
+      return { ...prev, [id]: Math.max(0, Math.min(amount, INITIAL_CAPITAL - others)) };
     });
-  };
-
-  const setMax = (id: CoinId) => {
-    setInvestments(prev => ({ ...prev, [id]: prev[id] + remaining }));
-  };
 
   const runSimulation = () => {
     if (totalInvested === 0 || simulationTimer.current !== null) return;
+    // 내용이 짧아지며 아래 광고가 손가락 밑으로 올라오지 않게, 바꾸기 전에 맨 위로 간다
+    window.scrollTo({ top: 0, behavior: "instant" });
     setStep("analyzing");
     simulationTimer.current = setTimeout(() => {
       simulationTimer.current = null;
@@ -126,7 +121,7 @@ export default function MemeCoinPage() {
       ];
       setResult({ event, portfolio, finalValue, profit, profitRate, chartData });
       setStep("result");
-    }, 2800);
+    }, 1700);
   };
 
   const reset = () => {
@@ -176,7 +171,7 @@ export default function MemeCoinPage() {
 
         {/* Header */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold mb-5 animate-pulse">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-green-500/30 bg-green-500/10 text-green-400 text-xs font-bold mb-5">
             <span className="w-1.5 h-1.5 bg-green-400 rounded-full" />
             가상 시장 시나리오: 극도의 탐욕 🔥
           </div>
@@ -187,155 +182,72 @@ export default function MemeCoinPage() {
           <p className="text-gray-400 text-lg">100만원으로 인생역전? 가즈아! 🚀</p>
         </div>
 
-        <AnimatePresence mode="wait" initial={false}>
-
           {/* ─── STEP: INVEST ─── */}
           {step === "invest" && (
-            <motion.div
-              key="invest"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="space-y-6"
-            >
-              {/* Wallet Banner */}
-              <div className="bg-[#161B22] border border-[#30363D] rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div>
-                  <p className="text-green-400 text-xs uppercase tracking-widest font-bold mb-1">보유 잔액</p>
-                  <p className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-                    {fmt(remaining)}{" "}
-                    <span className="text-lg text-gray-400">KRW</span>
-                  </p>
-                  {totalInvested > 0 && (
-                    <p className="text-xs text-gray-500 mt-1">투자 중: {fmt(totalInvested)}원</p>
-                  )}
+            <div key="invest" className="space-y-4">
+              {/* 지갑 — 남은 돈과, 코인마다 얼마를 넣었는지 한 줄로 */}
+              <div className="bg-[#161B22] border border-[#30363D] rounded-2xl p-5">
+                <p className="flex items-baseline justify-between gap-3">
+                  <span className="text-sm font-bold text-gray-300">남은 돈</span>
+                  <span className="whitespace-nowrap text-3xl font-black tracking-tight text-white">{fmt(remaining)}<span className="ml-1 text-lg text-gray-400">원</span></span>
+                </p>
+                <div aria-hidden="true" className="mt-3 flex h-4 overflow-hidden rounded-full bg-[#30363D]">
+                  {coins.map(c => <i key={c.id} className="block h-full transition-[width] duration-200" style={{ width: `${(investments[c.id] / INITIAL_CAPITAL) * 100}%`, backgroundColor: c.color }} />)}
                 </div>
-
-                {/* Portfolio mini bar */}
-                {totalInvested > 0 && (
-                  <div className="w-full sm:w-48">
-                    <p className="text-xs text-gray-500 mb-1.5">포트폴리오</p>
-                    <div className="h-3 rounded-full overflow-hidden bg-[#21262D] flex">
-                      {coins.map(c => {
-                        const pct = (investments[c.id] / INITIAL_CAPITAL) * 100;
-                        return pct > 0 ? (
-                          <div key={c.id} style={{ width: `${pct}%`, backgroundColor: c.color }} className="h-full" />
-                        ) : null;
-                      })}
-                      <div style={{ width: `${(remaining / INITIAL_CAPITAL) * 100}%` }} className="h-full bg-[#30363D]" />
-                    </div>
-                    <div className="flex justify-between text-[10px] text-gray-500 mt-1">
-                      <span>투자됨 {((totalInvested / INITIAL_CAPITAL) * 100).toFixed(0)}%</span>
-                      <span>잔여 {((remaining / INITIAL_CAPITAL) * 100).toFixed(0)}%</span>
-                    </div>
-                  </div>
-                )}
-
-                <button
-                  onClick={runSimulation}
-                  disabled={totalInvested === 0}
-                  className="px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-400 text-black font-black text-lg rounded-xl hover:brightness-110 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-[0_0_30px_rgba(34,197,94,0.3)] whitespace-nowrap"
-                >
-                  매수 체결 🚀
-                </button>
+                <p className="mt-2 text-sm text-gray-400">{totalInvested ? `코인에 ${fmt(totalInvested)}원을 넣었습니다.` : "아래에서 막대를 밀어 코인에 돈을 넣어 보세요."}</p>
               </div>
 
               {/* Coins Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {coins.map(coin => {
                   const invested = investments[coin.id];
-                  const pct = totalInvested > 0 ? ((invested / totalInvested) * 100).toFixed(0) : "0";
                   const Icon = coin.icon;
                   return (
                     <div
                       key={coin.id}
-                      className="bg-[#161B22] border border-[#30363D] hover:border-[#58A6FF]/40 rounded-2xl p-5 transition-all group"
+                      className="bg-[#161B22] border border-[#30363D] rounded-2xl p-4"
+                      style={{ "--foreground": "0 0% 100%", "--border": "215 12% 26%", "--card": "215 21% 11%" } as CSSProperties}
                     >
-                      {/* Coin header */}
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: `${coin.color}22` }}>
-                            <Icon className="w-5 h-5" style={{ color: coin.color }} />
-                          </div>
-                          <div>
-                            <p className="font-black text-white text-lg leading-none">{coin.name}</p>
-                            <p className="text-gray-500 text-xs">{coin.fullName}</p>
-                          </div>
-                        </div>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${coin.badgeColor}`}>
+                      <div className="flex items-center gap-3">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full" style={{ backgroundColor: `${coin.color}22` }}>
+                          <Icon aria-hidden className="w-5 h-5" style={{ color: coin.color }} />
+                        </span>
+                        <p className="min-w-0 flex-1">
+                          <span className="block text-lg font-black leading-6 text-white">{coin.fullName}</span>
+                          <span className="block text-xs text-gray-400">변동성 <span className="tracking-widest text-yellow-400">{coin.volatility}</span></span>
+                        </p>
+                        <span className={`shrink-0 text-xs font-bold px-2 py-0.5 rounded-full border ${coin.badgeColor}`}>
                           {coin.badge}
                         </span>
                       </div>
-
-                      <p className="text-gray-400 text-xs leading-relaxed mb-4 min-h-[36px]">{coin.desc}</p>
-
-                      {/* 변동성 */}
-                      <div className="flex items-center gap-2 mb-4">
-                        <span className="text-gray-600 text-[10px]">변동성</span>
-                        <span className="text-yellow-500 text-xs tracking-widest">{coin.volatility}</span>
-                      </div>
-
-                      {/* 보유량 */}
-                      <div className="bg-[#0D1117] rounded-xl p-3 mb-4">
-                        <div className="flex justify-between items-center">
-                          <span className="text-gray-500 text-xs">보유량</span>
-                          {totalInvested > 0 && invested > 0 && (
-                            <span className="text-xs font-bold" style={{ color: coin.color }}>{pct}%</span>
-                          )}
-                        </div>
-                        <p className="text-xl font-black text-white mt-0.5">{fmt(invested)}<span className="text-sm text-gray-500 font-normal ml-1">원</span></p>
-                        {invested > 0 && (
-                          <div className="h-1 bg-[#21262D] rounded-full mt-2 overflow-hidden">
-                            <div
-                              className="h-full rounded-full transition-all"
-                              style={{ width: `${(invested / INITIAL_CAPITAL) * 100}%`, backgroundColor: coin.color }}
-                            />
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Buttons */}
-                      <div className="grid grid-cols-2 gap-2 mb-2">
+                      <p className="mt-2 break-keep text-sm leading-5 text-gray-300 sm:min-h-[3.75rem]">{coin.desc}</p>
+                      <div className="mt-2 flex items-center justify-between gap-2">
+                        <p className="text-xl font-black text-white">{fmt(invested)}<span className="ml-1 text-sm font-normal text-gray-400">원</span></p>
                         <button
-                          aria-label={`${coin.fullName} -10만원`}
-                          onClick={() => changeAmount(coin.id, -100000)}
-                          disabled={invested < 100000}
-                          className="py-2 text-sm font-bold rounded-lg bg-[#21262D] text-gray-300 hover:bg-red-500/20 hover:text-red-400 transition-all disabled:opacity-30"
-                        >
-                          -10만
-                        </button>
-                        <button
-                          aria-label={`${coin.fullName} +10만원`}
-                          onClick={() => changeAmount(coin.id, 100000)}
-                          disabled={remaining < 100000}
-                          className="py-2 text-sm font-bold rounded-lg bg-[#21262D] text-gray-300 hover:bg-green-500/20 hover:text-green-400 transition-all disabled:opacity-30"
-                        >
-                          +10만
-                        </button>
-                      </div>
-                      <div className="grid grid-cols-2 gap-2">
-                        <button
-                          aria-label={`${coin.fullName} -50만원`}
-                          onClick={() => changeAmount(coin.id, -500000)}
-                          disabled={invested < 500000}
-                          className="py-2 text-xs font-bold rounded-lg bg-[#21262D] text-gray-400 hover:bg-red-500/20 hover:text-red-400 transition-all disabled:opacity-30"
-                        >
-                          -50만
-                        </button>
-                        <button
-                          aria-label={`${coin.fullName} ALL-IN, 남은 돈 모두 넣기`}
-                          onClick={() => setMax(coin.id)}
+                          type="button"
+                          aria-label={`${coin.fullName}에 남은 돈 모두 넣기`}
+                          onClick={() => put(coin.id, invested + remaining)}
                           disabled={remaining === 0}
-                          className="py-2 text-xs font-bold rounded-lg border transition-all disabled:opacity-30"
-                          style={remaining > 0 ? { borderColor: `${coin.color}50`, color: coin.color, background: `${coin.color}15` } : { borderColor: "#30363D", color: "#666" }}
+                          className="min-h-11 rounded-xl border px-3 text-sm font-bold transition disabled:opacity-40"
+                          style={{ borderColor: `${coin.color}80`, color: "#fff", background: `${coin.color}26` }}
                         >
-                          ALL-IN
+                          모두 넣기
                         </button>
                       </div>
+                      <Slider label={`${coin.fullName}에 넣는 돈`} min={0} max={INITIAL_CAPITAL} step={STEP} value={invested} text={`${fmt(invested)}원`} onChange={(amount) => put(coin.id, amount)} />
                     </div>
                   );
                 })}
               </div>
+
+              <button
+                type="button"
+                onClick={runSimulation}
+                disabled={totalInvested === 0}
+                className="flex min-h-16 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-green-500 to-emerald-400 text-xl font-black text-black shadow-[0_0_30px_rgba(34,197,94,0.25)] transition active:scale-[0.98] disabled:from-[#30363D] disabled:to-[#30363D] disabled:text-gray-200 disabled:shadow-none"
+              >
+                {totalInvested ? "사고 하루 뒤 보기 🚀" : "먼저 코인에 돈을 넣어 주세요"}
+              </button>
 
               {/* Risk Warning */}
               <div className="flex items-start gap-3 p-4 bg-yellow-500/5 border border-yellow-500/20 rounded-xl">
@@ -344,66 +256,28 @@ export default function MemeCoinPage() {
                   이것은 재미용 모의투자입니다. 실제 코인 투자는 원금 손실 위험이 있으므로 신중하게 결정하세요.
                 </p>
               </div>
-            </motion.div>
+            </div>
           )}
 
-          {/* ─── STEP: ANALYZING ─── */}
+          {/* ─── STEP: ANALYZING ─── 하루가 지나가는 동안 선 하나가 그어진다 */}
           {step === "analyzing" && (
-            <motion.div
-              key="analyzing"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="flex flex-col items-center justify-center py-24 text-center"
-            >
-              <div className="relative w-36 h-36 mb-8">
-                <motion.div
-                  className="absolute inset-0 border-2 border-green-500/20 rounded-full"
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-                <motion.div
-                  className="absolute inset-2 border-2 border-t-green-400 border-r-emerald-300 border-b-transparent border-l-transparent rounded-full"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                />
-                <motion.div
-                  className="absolute inset-6 border-2 border-t-transparent border-r-transparent border-b-green-500 border-l-green-400 rounded-full"
-                  animate={{ rotate: -360 }}
-                  transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-                />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <Rocket className="w-10 h-10 text-green-400" />
-                </div>
-              </div>
-              <h2 className="text-2xl font-black text-white mb-2">시장 분석 중...</h2>
-              <p className="text-green-400 text-sm animate-pulse">고래들의 움직임을 포착하고 있습니다</p>
-              <div className="mt-8 font-mono text-xs text-gray-600 space-y-1">
-                <motion.p animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 1.5, repeat: Infinity, delay: 0 }}>
-                  &gt; blockchain.scan() ████████░░ 80%
-                </motion.p>
-                <motion.p animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}>
-                  &gt; whale.detect() ██████████ 100%
-                </motion.p>
-                <motion.p animate={{ opacity: [0.3, 1, 0.3] }} transition={{ duration: 1.5, repeat: Infinity, delay: 1 }}>
-                  &gt; market.predict() ██████░░░░ 60%
-                </motion.p>
-              </div>
-            </motion.div>
+            <div key="analyzing" role="status" className="flex flex-col items-center justify-center py-24 text-center">
+              <svg aria-hidden="true" viewBox="0 0 240 110" className={`mb-6 w-64 text-green-400 ${styles.line} ${styles.long}`}>
+                <path d="M6 104h228" style={{ stroke: "#30363D" }} /><path pathLength="100" d="M8 70 34 52 52 78 80 30 104 60 126 22 150 84 176 40 204 66 232 18" />
+              </svg>
+              <h2 className="text-2xl font-black text-white mb-2">하루가 지나는 중...</h2>
+              <p className="text-green-400 text-sm">고래들의 움직임을 포착하고 있습니다</p>
+            </div>
           )}
 
           {/* ─── STEP: RESULT ─── */}
           {step === "result" && result && (
-            <motion.div
-              key="result"
-              initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
-              animate={{ opacity: 1, scale: 1 }}
-              className="space-y-5"
-            >
+            // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 소식 카드만 튀어나온다
+            <div key="result" className="space-y-5">
               {/* Capture zone */}
               <div ref={shareRef} data-share-color-scope className="text-white space-y-5 bg-[#0D1117] p-4 rounded-2xl">
                 {/* Event Banner */}
-                <div className={`p-5 rounded-2xl border text-center ${
+                <div className={`relative p-5 rounded-2xl border text-center ${styles.reveal} ${
                   result.event.type === "pump"
                     ? "bg-green-500/10 border-green-500/30"
                     : result.event.type === "scam"
@@ -414,22 +288,23 @@ export default function MemeCoinPage() {
                     result.event.type === "pump" ? "text-green-400" :
                     result.event.type === "scam" ? "text-orange-400" : "text-red-400"
                   }`}>
-                    {result.event.type === "pump" ? "🚀 TO THE MOON!" :
-                     result.event.type === "scam" ? "⚠️ RUG PULL 의심!" : "📉 마켓 크래시!"}
+                    {result.event.type === "pump" ? "🚀 달까지 갑니다!" :
+                     result.event.type === "scam" ? "⚠️ 먹튀 의심!" : "📉 시장 폭락!"}
                   </h2>
                   <p className="text-gray-300 font-bold">{result.event.desc}</p>
+                  {isProfit && <Cheer after={700} reach={90} />}
                 </div>
 
                 {/* Stats */}
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4">
                   {[
                     { label: "최종 평가액", value: `${fmt(result.finalValue)}원`, color: isProfit ? "text-green-400" : "text-red-400" },
                     { label: "수익/손실", value: `${result.profit >= 0 ? "+" : ""}${fmt(result.profit)}원`, color: isProfit ? "text-green-400" : "text-red-400" },
                     { label: "수익률", value: `${result.profitRate >= 0 ? "+" : ""}${result.profitRate.toFixed(1)}%`, color: isProfit ? "text-green-400" : "text-red-400" },
                   ].map(s => (
-                    <div key={s.label} className="bg-[#161B22] border border-[#30363D] rounded-xl p-4 text-center">
-                      <p className="text-gray-500 text-xs mb-1">{s.label}</p>
-                      <p className={`text-lg sm:text-xl font-black ${s.color}`}>{s.value}</p>
+                    <div key={s.label} className="bg-[#161B22] border border-[#30363D] rounded-xl px-1 py-4 text-center">
+                      <p className="text-gray-400 text-xs mb-1">{s.label}</p>
+                      <p className={`whitespace-nowrap text-sm min-[390px]:text-base sm:text-xl font-black ${s.color}`}>{s.value}</p>
                     </div>
                   ))}
                 </div>
@@ -450,7 +325,7 @@ export default function MemeCoinPage() {
                     return (
                       <div key={coin.id} className="bg-[#161B22] border border-[#30363D] rounded-xl p-3 text-center">
                         <Icon className="w-5 h-5 mx-auto mb-1.5" style={{ color: coin.color }} />
-                        <p className="text-gray-400 text-xs font-bold">{coin.name}</p>
+                        <p className="text-gray-400 text-xs font-bold">{coin.fullName}</p>
                         <p className="text-white text-sm font-black mt-1">{fmt(final)}<span className="text-gray-500 text-xs">원</span></p>
                         {orig > 0 && (
                           <p className={`text-xs font-bold mt-0.5 ${diff >= 0 ? "text-green-400" : "text-red-400"}`}>
@@ -499,25 +374,11 @@ export default function MemeCoinPage() {
               >
                 <Flame className="w-4 h-4" /> 한방 말고 현실 플랜: 경제적 자유(FIRE) 계산기
               </Link>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
       </div>
 
-      {/* Toast */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, x: "-50%" }}
-            animate={{ opacity: 1, y: 0, x: "-50%" }}
-            exit={{ opacity: 0, y: 20, x: "-50%" }}
-            className="fixed bottom-8 left-1/2 bg-[#161B22] border border-[#30363D] text-white px-6 py-3 rounded-full text-sm font-bold shadow-2xl flex items-center gap-2 z-50 whitespace-nowrap"
-          >
-            <CheckCheck className="w-4 h-4 text-green-400" />
-            {toast}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Toast text={toast} />
     </main>
   );
 }

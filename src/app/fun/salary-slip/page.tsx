@@ -33,6 +33,8 @@ export default function SalarySlipPage() {
  if (salary > 0) {
  setIsPrinting(true);
  setTimeout(() => {
+ // 명세서가 나오는 자리로 — 입력 칸을 보던 화면에 아래 광고가 올라와 있지 않게 바꾸기 전에 간다
+ window.scrollTo({ top: 0, behavior: "instant" });
  setShowOfficial(true);
  setIsPrinting(false);
  }, 700);

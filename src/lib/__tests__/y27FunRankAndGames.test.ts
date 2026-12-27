@@ -100,7 +100,6 @@ function motionAroundAds(file: string) {
 
 describe("결과 광고를 감싼 상자는 투명·축소로 시작하지 않는다 (BRAND-15)", () => {
   it.each([
-    ["src/app/fun/meme-coin/page.tsx", ["{false}"]],
     // 2026-12-27 framer-motion 을 걷어낸 쪽 — 감싼 상자에 움직임이 아예 없다
     ["src/app/fun/rich-dna-test/RichDNAClient.tsx", []],
     ["src/app/fun/spending-test/page.tsx", []],
@@ -108,6 +107,8 @@ describe("결과 광고를 감싼 상자는 투명·축소로 시작하지 않�
     ["src/app/fun/iq-test/IQTestClient.tsx", []],
     ["src/app/fun/fortune/page.tsx", []],
     ["src/app/fun/reincarnation/page.tsx", []],
+    ["src/app/fun/meme-coin/page.tsx", []],
+    ["src/app/fun/escape-plan/page.tsx", []],
     ["src/app/fun/salary-slip/page.tsx", []],
     ["src/app/fun/what-to-buy/page.tsx", []],
     ["src/app/fun/lunch-roulette/page.tsx", []],
