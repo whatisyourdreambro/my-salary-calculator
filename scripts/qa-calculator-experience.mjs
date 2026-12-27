@@ -847,7 +847,8 @@ async function auditCivilRules(browser) {
       await expectContribution(0);
       assert.equal(await result.locator('[data-civ-result-row]').filter({ has: page.getByText('공제 합계', { exact: true }) }).locator('dd').innerText(), '−0원');
       const pay = await result.locator('[data-civ-result-row]').filter({ has: page.getByText('봉급', { exact: true }) }).locator('dd').innerText();
-      assert.equal(await result.locator('div.h-12').innerText(), pay, 'Enlisted net pay equals the tax-free base pay');
+      // 큰 금액은 자리마다 드럼이 도는 글(Reels)이라 읽는 글(.sr-only)로 본다
+      assert.equal(await result.locator('#civ-net .sr-only').textContent(), pay, 'Enlisted net pay equals the tax-free base pay');
       assert.equal(await family.count(), 0, 'Civil family allowance is not applied to enlisted pay');
       await assertGeometry('enlisted');
       await page.locator('#civ-kind-general').click();
