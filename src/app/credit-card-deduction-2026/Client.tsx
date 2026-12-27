@@ -14,8 +14,8 @@ import {
 } from "@/lib/taxConstants2026";
 import { calcCardDeduction2026 } from "@/lib/cardDeduction2026";
 import LiveAnswer from "@/components/calc/LiveAnswer";
-import WonField from "@/components/calc/WonField";
-import { digits, grouped } from "@/lib/moneyWords";
+import Slider from "@/components/calc/Slider";
+import NumberInput from "@/components/NumberInput";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 
 function fmt(n: number): string {
@@ -58,11 +58,28 @@ interface MoneyFieldProps {
   half?: boolean;
 }
 
+/** 공용 금액 칸(WonField)과 같은 모양 — 이 쪽은 스크립트 여유가 없어 되읽기·되살리기 없이 가볍게 그린다 */
 function MoneyField({ label, value, onChange, hint, max = 30_000_000, step = 100_000, strong, half }: MoneyFieldProps) {
   const id = useId();
   return (
     <div className={half ? undefined : "max-sm:col-span-2"}>
-      <WonField tight={half} id={id} label={label} value={value ? grouped(value) : ""} onChange={(v) => onChange(digits(v))} max={max} step={step} strong={strong} describedBy={hint ? `${id}-hint` : undefined} />
+      <label htmlFor={id} className="mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue dark:text-canvas-300">{label}</label>
+      <div className="relative">
+        <NumberInput
+          id={id}
+          type="number"
+          allowNegative={false}
+          min={0}
+          step={step}
+          value={value}
+          onChange={(e) => onChange(Math.max(0, Number(e.target.value) || 0))}
+          enterKeyHint="done"
+          aria-describedby={hint ? `${id}-hint` : undefined}
+          className={`w-full rounded-xl py-3 font-black leading-7 tabular-nums focus:outline-none focus:ring-2 focus:ring-electric/50 ${half ? "pl-3 pr-2 text-base min-[360px]:pr-9" : "pl-4 pr-28 text-xl"} ${strong ? "border-2 border-electric bg-accent text-link" : "border border-canvas-200 bg-canvas-50 text-navy dark:border-canvas-700 dark:bg-canvas-800 dark:text-canvas-50"}`}
+        />
+        <span className={`pointer-events-none absolute inset-y-0 right-3.5 items-center text-[13px] font-bold text-muted-blue dark:text-canvas-300 ${half ? "hidden min-[360px]:flex" : "flex"}`}>{half || value < 10_000 ? "원" : fmtMan(value)}</span>
+        <Slider edge quiet label={label} value={value} min={0} max={max} step={step} text="" onChange={onChange} />
+      </div>
       {hint && <p id={`${id}-hint`} className="mt-5 text-xs leading-[1.125rem] text-muted-blue dark:text-canvas-300">{hint}</p>}
     </div>
   );
@@ -132,6 +149,35 @@ export default function CreditCardDeductionClient({ notes = {}, footnote }: { no
   }, [salary, children, credit, checkCash, traditional, transit, culture]);
 
   const salaryValid = salary > 0;
+
+  const won = (n: number) => `${fmt(n)}원`;
+  const breakdown = [
+    ["공제 대상 사용액 합계", won(result.totalUse)],
+    ["결제수단별 공제액 (차감 전)", won(result.gross)],
+    ["최저사용금액 차감", `-${won(result.T)}`],
+    ["한도 적용 전 공제액", won(result.S)],
+    [`기본공제 (한도 ${fmtMan(result.L1)})`, won(result.baseDeduction)],
+    ["추가공제 (전통시장·대중교통 등)", `+${won(result.extraDeduction)}`],
+  ];
+  const basis = [
+    "① 결제수단별 공제액",
+    `신용카드 ${won(credit)} × 15% = ${won(result.A)}`,
+    `체크·선불·현금영수증 ${won(checkCash)} × 30% = ${won(result.B)}`,
+    ...(result.isLow && culture > 0 ? [`문화비 ${won(culture)} × 30% = ${won(result.C)}`] : []),
+    `전통시장 ${won(traditional)} × 40% = ${won(result.D)}`,
+    `대중교통 ${won(transit)} × 40% = ${won(result.E)}`,
+    "② 최저사용금액 차감 (공제율 낮은 수단부터 소진)",
+    `최저사용금액 = 총급여 ${won(salary)} × 25% = ${won(result.M)}`,
+    result.tCase === 1 ? `신용카드 사용액이 최저사용금액 이상 → 차감액 = ${won(result.M)} × 15% = ${won(result.T)}`
+      : result.tCase === 2 ? `차감액 = 신용 ${won(credit)} × 15% + 나머지 문턱분 × 30% = ${won(result.T)}`
+      : `차감액 = 신용 × 15% + 30%그룹 × 30% + 나머지 문턱분 × 40% = ${won(result.T)}`,
+    "③ 한도 적용",
+    `한도 적용 전 공제액 = ${fmt(result.gross)} − ${fmt(result.T)} = ${won(result.S)}`,
+    `기본공제 한도 ${fmtMan(result.L1)} (총급여 ${result.isLow ? "7,000만원 이하" : "7,000만원 초과"} · 자녀 ${Math.min(children, 2)}명 기준) → ${won(result.baseDeduction)}`,
+    `추가공제 = min(한도 초과분 ${won(Math.max(result.S - result.L1, 0))}, 전통시장·대중교통${result.isLow ? "·문화비" : ""} 공제액 ${won(result.extraEligible)}, 추가한도 ${fmtMan(result.L2)}) = ${won(result.extraDeduction)}`,
+    `최종 소득공제액 = ${won(result.finalDeduction)}`,
+    `④ 예상 절세액 ≈ ${won(result.saving)}, 공제 전 한계세율은 ${(result.rate * 100).toFixed(0)}%`,
+  ];
 
   // GA4 calc_start·calc_success·result_view (calc_type 만 전송, 금액 미전송)
   const measurement = useCalculatorMeasurement({
@@ -283,30 +329,12 @@ export default function CreditCardDeductionClient({ notes = {}, footnote }: { no
               </div>
               <div className="px-5 pb-4 sm:self-center sm:pb-3">
               <div className="space-y-1 pt-3 text-sm sm:text-[13px]">
-                <div className="flex justify-between text-muted-blue dark:text-canvas-300">
-                  <span>공제 대상 사용액 합계</span>
-                  <span>{fmt(result.totalUse)}원</span>
-                </div>
-                <div className="flex justify-between text-muted-blue dark:text-canvas-300">
-                  <span>결제수단별 공제액 (차감 전)</span>
-                  <span>{fmt(result.gross)}원</span>
-                </div>
-                <div className="flex justify-between text-muted-blue dark:text-canvas-300">
-                  <span>최저사용금액 차감</span>
-                  <span>-{fmt(result.T)}원</span>
-                </div>
-                <div className="flex justify-between text-muted-blue dark:text-canvas-300">
-                  <span>한도 적용 전 공제액</span>
-                  <span>{fmt(result.S)}원</span>
-                </div>
-                <div className="flex justify-between text-navy dark:text-canvas-50 font-bold pt-2 border-t border-electric-20 mt-2">
-                  <span>기본공제 (한도 {fmtMan(result.L1)})</span>
-                  <span>{fmt(result.baseDeduction)}원</span>
-                </div>
-                <div className="flex justify-between text-navy dark:text-canvas-50 font-bold">
-                  <span>추가공제 (전통시장·대중교통 등)</span>
-                  <span>+{fmt(result.extraDeduction)}원</span>
-                </div>
+                {breakdown.map(([label, text], i) => (
+                  <div key={label} className={`flex justify-between ${i < 4 ? "text-muted-blue dark:text-canvas-300" : `font-bold text-navy dark:text-canvas-50 ${i === 4 ? "mt-2 border-t border-electric-20 pt-2" : ""}`}`}>
+                    <span>{label}</span>
+                    <span>{text}</span>
+                  </div>
+                ))}
               </div>
               </div>
               </div>
@@ -330,73 +358,10 @@ export default function CreditCardDeductionClient({ notes = {}, footnote }: { no
               계산 근거 상세 보기
             </summary>
             <div className="mt-3 space-y-1.5 text-xs leading-6 text-muted-blue dark:text-canvas-300">
-              <p className="font-bold text-navy dark:text-canvas-100">
-                ① 결제수단별 공제액
-              </p>
-              <p>신용카드 {fmt(credit)}원 × 15% = {fmt(result.A)}원</p>
-              <p>
-                체크·선불·현금영수증 {fmt(checkCash)}원 × 30% = {fmt(result.B)}원
-              </p>
-              {result.isLow && culture > 0 && (
-                <p>문화비 {fmt(culture)}원 × 30% = {fmt(result.C)}원</p>
-              )}
-              <p>전통시장 {fmt(traditional)}원 × 40% = {fmt(result.D)}원</p>
-              <p>대중교통 {fmt(transit)}원 × 40% = {fmt(result.E)}원</p>
-
-              <p className="font-bold text-navy dark:text-canvas-100 pt-2">
-                ② 최저사용금액 차감 (공제율 낮은 수단부터 소진)
-              </p>
-              <p>
-                최저사용금액 = 총급여 {fmt(salary)}원 × 25% = {fmt(result.M)}원
-              </p>
-              {result.tCase === 1 && (
-                <p>
-                  신용카드 사용액이 최저사용금액 이상 → 차감액 = {fmt(result.M)}원
-                  × 15% = {fmt(result.T)}원
-                </p>
-              )}
-              {result.tCase === 2 && (
-                <p>
-                  차감액 = 신용 {fmt(credit)}원 × 15% + 나머지 문턱분 × 30% ={" "}
-                  {fmt(result.T)}원
-                </p>
-              )}
-              {result.tCase === 3 && (
-                <p>
-                  차감액 = 신용 × 15% + 30%그룹 × 30% + 나머지 문턱분 × 40% ={" "}
-                  {fmt(result.T)}원
-                </p>
-              )}
-
-              <p className="font-bold text-navy dark:text-canvas-100 pt-2">
-                ③ 한도 적용
-              </p>
-              <p>
-                한도 적용 전 공제액 = {fmt(result.gross)} − {fmt(result.T)} ={" "}
-                {fmt(result.S)}원
-              </p>
-              <p>
-                기본공제 한도 {fmtMan(result.L1)} (총급여{" "}
-                {result.isLow ? "7,000만원 이하" : "7,000만원 초과"} · 자녀{" "}
-                {Math.min(children, 2)}명 기준) → {fmt(result.baseDeduction)}원
-              </p>
-              <p>
-                추가공제 = min(한도 초과분 {fmt(Math.max(result.S - result.L1, 0))}
-                원, 전통시장·대중교통{result.isLow ? "·문화비" : ""} 공제액{" "}
-                {fmt(result.extraEligible)}원, 추가한도 {fmtMan(result.L2)}) ={" "}
-                {fmt(result.extraDeduction)}원
-              </p>
-              <p className="font-bold text-navy dark:text-canvas-100">
-                최종 소득공제액 = {fmt(result.finalDeduction)}원
-              </p>
-
-              <p className="pt-2">
-                ④ 예상 절세액 = 카드공제 전후 산출세액의 차이 × 1.1(지방소득세
-                포함) ≈ {fmt(result.saving)}원. 산출세액은 총급여에서 근로소득공제와
-                본인 인적공제(150만원)만 뺀 간이 과세표준에 소득세율을 적용한
-                추정치이며, 공제 전 한계세율은 {(result.rate * 100).toFixed(0)}%입니다.{" "}
-                {notes.saving}
-              </p>
+              {basis.map((line) => (
+                <p key={line} className={/^[①②③최]/.test(line) && !line.startsWith("최저") ? "pt-2 font-bold text-navy first:pt-0 dark:text-canvas-100" : undefined}>{line}</p>
+              ))}
+              <p className="pt-2">{notes.saving}</p>
             </div>
           </details>
         )}
