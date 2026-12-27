@@ -281,7 +281,7 @@ export default function LottoPage() {
  {/* 단추 바로 아래의 공 여섯 — 처음에는 고정 예시(실제 당첨 번호 아님), 뽑으면 첫 게임의 번호가 떨어진다. 줄 수가 같아 아래가 밀리지 않는다 */}
  <div className="bg-card/50 backdrop-blur-xl p-6 rounded-3xl border border-border shadow-lg">
  <div className="mb-4 flex justify-between text-sm font-bold">
- <h3 className="text-sm font-bold text-muted-foreground">{revealedSets.length ? "A 게임 번호" : isLoading ? "섞는 중" : "조합 예시"}</h3>
+ {revealedSets.length || isLoading ? <p className="text-muted-foreground">{isLoading ? "섞는 중" : "A 게임 번호"}</p> : <h3 className="text-sm font-bold text-muted-foreground">조합 예시</h3>}
  {revealedSets.length > 0 && <span className="inline-flex items-center gap-1 text-link">모두 {generatedSets.length}게임 <ArrowDown aria-hidden size={15} /></span>}
  </div>
  <div className="flex flex-wrap gap-1.5 justify-center">

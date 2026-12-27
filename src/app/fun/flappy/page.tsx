@@ -301,7 +301,9 @@ export default function FlappyGamePage() {
  {/* Game Over Screen */}
  {gameState === "gameover" && (
  <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-white p-8 text-center backdrop-blur-sm">
- <h2 className={`mb-3 text-4xl font-black text-white ${styles.face}`}>게임 끝!</h2>
+ <div className={styles.face}>
+ <h2 className="text-4xl font-black text-white mb-2">GAME OVER</h2>
+ </div>
  <div className="bg-electric p-6 rounded-xl border border-canvas mb-6 w-full">
  <div className="flex justify-between items-center mb-2">
  <span className="font-bold text-white">이번 기록</span>

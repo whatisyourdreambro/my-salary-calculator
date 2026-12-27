@@ -138,7 +138,7 @@ describe("game lifecycle regressions", () => {
     currentPage = AssetAllocatorGame; hooks.state.strictUpdaters = true;
     flush(); click("게임 시작");
     for (let second = 0; second < 60; second++) { vi.advanceTimersByTime(1000); flush(); }
-    expect(text(tree)).toContain("게임 끝!");
+    expect(text(tree)).toContain("SESSION CLOSED");
     // gameOver 는 멈출 때마다 그리기를 한 번 취소한다 — 두 번 끝나면 두 번 불린다
     expect(cancelAnimationFrame).toHaveBeenCalledTimes(1);
     expect(vi.getTimerCount()).toBe(0);

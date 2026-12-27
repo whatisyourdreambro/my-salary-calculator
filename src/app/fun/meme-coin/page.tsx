@@ -267,8 +267,8 @@ export default function MemeCoinPage() {
               <svg aria-hidden="true" viewBox="0 0 240 110" className={`mb-6 w-64 text-green-400 ${styles.line} ${styles.long}`}>
                 <path d="M6 104h228" style={{ stroke: "#30363D" }} /><path pathLength="100" d="M8 70 34 52 52 78 80 30 104 60 126 22 150 84 176 40 204 66 232 18" />
               </svg>
-              <h2 className="text-2xl font-black text-white mb-2">하루가 지나는 중...</h2>
-              <p className="text-green-400 text-sm">고래들의 움직임을 포착하고 있습니다</p>
+              <h2 className="text-2xl font-black text-white mb-2">시장 분석 중...</h2>
+              <p className="text-green-400 text-sm">하루가 지나는 동안 고래들의 움직임을 포착하고 있습니다</p>
             </div>
           )}
 

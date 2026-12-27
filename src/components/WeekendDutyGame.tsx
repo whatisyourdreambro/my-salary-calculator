@@ -387,7 +387,7 @@ export default function WeekendDutyGame() {
               <div className="h-full bg-gradient-to-r from-emerald-500 to-sky-500 transition-[width] duration-500" style={{ width: `${(gameState.currentDateIndex / gameState.dates.length) * 100}%` }} />
             </div>
 
-            <h3 className="mb-1 mt-2 text-base font-bold text-gray-300">대상 날짜 <span className="tabular-nums">{gameState.currentDateIndex + 1} / {gameState.dates.length}</span></h3>
+            <div className="mb-1 mt-2 flex justify-center gap-1.5 text-base font-bold text-gray-300"><h3 className="text-base font-bold">대상 날짜</h3><span className="tabular-nums">{gameState.currentDateIndex + 1} / {gameState.dates.length}</span></div>
             <div key={gameState.currentDateIndex} className={`mb-6 text-5xl md:text-7xl font-black text-white tracking-tighter ${styles.shout}`}>
               {gameState.dates[gameState.currentDateIndex]}
             </div>

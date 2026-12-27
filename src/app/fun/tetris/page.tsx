@@ -362,7 +362,7 @@ export default function TetrisPage() {
  {/* my-auto: 공유 미리보기를 열어 판보다 길어지면 위가 잘리지 않고 스크롤된다 */}
  {gameOver ? (
  <div className="my-auto flex w-full flex-col items-center">
- <h2 className={`mb-2 text-4xl font-black text-white ${styles.face}`}>게임 끝!</h2>
+ <h2 className={`mb-2 text-4xl font-black text-white ${styles.face}`}>GAME OVER</h2>
  <p className="text-faint-blue mb-6">야근 확정! 다시 도전하세요.</p>
  <p className="mb-6 text-2xl font-bold text-white">점수 {score.toLocaleString("ko-KR")}{score > 0 && score >= highScore && " · 최고 기록!"}</p>
 
@@ -386,14 +386,14 @@ export default function TetrisPage() {
  </div>
  ) : paused ? (
  <div className="my-auto flex flex-col items-center">
- <h2 className="mb-6 text-3xl font-black text-white">잠깐 멈춤</h2>
+ <p className="mb-6 text-3xl font-black text-white">잠깐 멈춤</p>
  <button type="button" onClick={() => setPaused(false)} className="flex min-h-14 items-center gap-2 rounded-2xl bg-primary px-8 text-xl font-black text-white shadow-lg transition hover:bg-primary/90 active:scale-95">
  <Play aria-hidden fill="currentColor" /> 이어서 하기
  </button>
  </div>
  ) : (
  <div className="my-auto flex flex-col items-center">
- <h2 className="mb-3 text-3xl font-black text-white">준비됐나요?</h2>
+ <h2 className="mb-3 text-3xl font-black text-white">READY?</h2>
  <p className="mb-6 text-sm leading-6 text-slate-200">블록을 옮기고 돌려 한 줄을 채우면<br />사라지고 점수가 오릅니다.</p>
  <button
  type="button"

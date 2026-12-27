@@ -383,7 +383,7 @@ export default function AssetAllocatorGame() {
  {/* 잠깐 멈춤 */}
  {gameState === "paused" && (
  <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/70 p-8 text-center">
- <h2 className="mb-6 text-3xl font-black text-white">잠깐 멈춤</h2>
+ <p className="mb-6 text-3xl font-black text-white">잠깐 멈춤</p>
  <button type="button" onClick={resume} className="flex min-h-14 items-center gap-2 rounded-full bg-[#CBA577] px-8 text-xl font-bold text-black transition active:scale-95"><Play aria-hidden className="h-5 w-5 fill-black" /> 이어서 하기</button>
  </div>
  )}
@@ -392,7 +392,7 @@ export default function AssetAllocatorGame() {
  {gameState === "gameover" && (
  <div className="absolute inset-0 z-20 bg-black/80 backdrop-blur-md flex flex-col items-center overflow-y-auto p-8 text-center">
  <div className={`relative mb-4 mt-auto shrink-0 ${styles.face}`}><Trophy aria-hidden className="h-20 w-20 text-[#CBA577]" /><Cheer after={500} reach={90} /></div>
- <h2 className="text-4xl font-sans font-bold text-white mb-1">게임 끝!</h2>
+ <h2 className="text-4xl font-sans font-bold text-white mb-1">SESSION CLOSED</h2>
  <p className="mb-4 text-sm font-bold text-stone-200">{score > 0 && score >= highScore ? "최고 기록이에요!" : "60초 동안 모은 점수"}</p>
 
  <div className="text-7xl font-sans font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-stone-400 mb-8">

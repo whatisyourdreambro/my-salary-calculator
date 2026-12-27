@@ -245,8 +245,8 @@ export default function ReincarnationPage() {
                 <svg viewBox="0 0 100 100" className={`absolute inset-0 ${styles.ring}`} style={{ "--v": 1, "--border": "263 30% 30%", "--link": "292 84% 65%" } as CSSProperties}><circle cx="50" cy="50" r="46" pathLength="100" /><circle cx="50" cy="50" r="46" pathLength="100" /></svg>
                 <span className={`text-7xl ${styles.egg}`}>🥚</span>
               </div>
-              <h2 className="text-2xl font-bold text-white mb-2">다음 생을 뽑는 중...</h2>
-              <p className="text-violet-300 font-medium">현생 연봉을 카르마로 바꾸고 있어요.</p>
+              <h2 className="text-2xl font-bold text-white mb-2">영혼 데이터 재구성 중...</h2>
+              <p className="text-violet-300 font-medium">현생 연봉을 카르마로 바꿔 다음 생을 뽑고 있어요.</p>
             </div>
         )}
 
