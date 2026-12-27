@@ -1,21 +1,10 @@
 // 가이드 탐색 기준: 목록은 실제 수정일(없으면 발행일), 관련 글은 주제·태그 다음 날짜.
 // 출처와 집계 기간이 없는 legacy views 값은 표시·추천에 사용하지 않는다.
-import { getGuideModifiedDate } from "./guideDates";
+// 목록 화면이 늘 쓰는 규칙은 guideFilter.ts 에 있고 여기서 그대로 내보낸다(2026-12-27).
+import { compareGuideDates, directGuides, readGuideSearchQuery, sortGuides, type GuideSortOrder, type SearchableGuide } from "./guideFilter";
 import { matchesSearch } from "./searchMatch";
 
-export type GuideSortOrder = "latest" | "oldest";
-
-type DatedGuide = { slug: string; publishedDate: string; modifiedDate?: string };
-type SearchableGuide = DatedGuide & {
-  title: string;
-  description: string;
-  category: string;
-  tags: string[];
-};
-
-export function compareGuideDates(a: DatedGuide, b: DatedGuide): number {
-  return getGuideModifiedDate(b).localeCompare(getGuideModifiedDate(a)) || a.slug.localeCompare(b.slug);
-}
+export { compareGuideDates, guideSearchHref, readGuideSearchQuery, type GuideSortOrder } from "./guideFilter";
 
 export function filterAndSortGuides<T extends SearchableGuide>(
   guides: readonly T[],
@@ -25,17 +14,10 @@ export function filterAndSortGuides<T extends SearchableGuide>(
     order?: GuideSortOrder;
   } = {},
 ): T[] {
-  const normalized = query.trim().toLocaleLowerCase();
-  const inCategory = guides.filter((guide) => category === "all" || guide.category === category);
-  const found = inCategory.filter((guide) =>
-    !normalized || [guide.title, guide.description, ...guide.tags]
-      .some((value) => value.toLocaleLowerCase().includes(normalized)));
+  const found = directGuides(guides, query, category);
   // 태그 링크(/guides?q=…)의 결과 수는 광고 자리와 묶여 있어 그대로 두고(r4GuideListParity.test.ts), 한 편도 없을 때만 낱말로 나눠 찾는다.
-  return (found.length > 0 ? found : inCategory.filter((guide) =>
-    matchesSearch(query, [guide.title, guide.description, ...guide.tags]))
-  ).sort((a, b) => order === "oldest"
-    ? getGuideModifiedDate(a).localeCompare(getGuideModifiedDate(b)) || a.slug.localeCompare(b.slug)
-    : compareGuideDates(a, b));
+  return sortGuides(found.length > 0 ? found : directGuides(guides, "", category).filter((guide) =>
+    matchesSearch(query, [guide.title, guide.description, ...guide.tags])), order);
 }
 
 export function rankRelatedGuides<T extends SearchableGuide>(
@@ -54,10 +36,6 @@ export function rankRelatedGuides<T extends SearchableGuide>(
     .sort((a, b) => score(b) - score(a) || compareGuideDates(a, b));
 }
 
-export function readGuideSearchQuery(params: Pick<URLSearchParams, "get">): string {
-  return (params.get("q") ?? "").trim();
-}
-
 export function isGuideSearchVariant(
   pathname: string,
   params: Pick<URLSearchParams, "get">,
@@ -65,10 +43,4 @@ export function isGuideSearchVariant(
   const path = pathname.replace(/\/$/, "");
   return (path === "/guides" || path === "/en/guides") &&
     readGuideSearchQuery(params).length > 0;
-}
-
-export function guideSearchHref(query: string, lang: "ko" | "en" = "ko"): string {
-  const path = lang === "en" ? "/en/guides" : "/guides";
-  const value = query.trim();
-  return value ? `${path}?${new URLSearchParams({ q: value })}` : path;
 }

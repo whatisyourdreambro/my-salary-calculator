@@ -10,7 +10,8 @@ import { adBoxes, calm, holdsAd, move, MS, nearAd, ROW_RISE } from "./core";
 export function flip(list: Element | null, change: () => void, items = ":scope > *", ground?: string, stagger = 0) {
   if (!list || calm()) return change();
   const seen = (r: DOMRect) => r.height > 0 && r.bottom > 0 && r.top < window.innerHeight;
-  const before = new Map(Array.from(list.querySelectorAll(items), (el) => [el, el.getBoundingClientRect()] as const));
+  // 숨어 있던 것(hidden)은 자리가 없었다 — 새로 나타난 것으로 본다
+  const before = new Map(Array.from(list.querySelectorAll(items), (el) => [el, el.getBoundingClientRect()] as const).filter((entry) => entry[1].height > 0));
   change();
   const ads = list.closest("dialog[open]") ? [] : adBoxes();
   let fresh = 0;

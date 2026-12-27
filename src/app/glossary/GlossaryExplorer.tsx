@@ -4,16 +4,21 @@
 // 카드 마크업은 서버에서 렌더링되어 cards(ReactNode[])로 전달받고,
 // 이 컴포넌트는 경량 검색 인덱스(index)만으로 표시/숨김을 제어한다.
 // → 96KB glossaryData·framer-motion이 이 페이지의 클라이언트 번들에서 제거됨.
-import { useState, useMemo, type ReactNode } from "react";
+// 2026-12-27: 첫 글자부터(첫소리 ㄱㅁㅇㄱ 도) 바로 아래에 뜻이 뜨고, ㄱ~ㅎ 칸으로 고르고, '오늘의 용어'는 카드 한 벌에서 한 장씩 넘긴다.
+import { useEffect, useMemo, useRef, useState, type AnimationEvent, type ReactNode } from "react";
 import Link from "@/components/AppLink";
-import { matchesSearch, normalizeSearch } from "@/lib/searchMatch";
-import { Search, Sparkles, RotateCw, ArrowRight } from "lucide-react";
+import ListSearch from "@/components/ListSearch";
+import { useListTools } from "@/hooks/useListTools";
+import { normalizeSearch } from "@/lib/normalizeSearch";
+import { ArrowRight, RotateCw, SearchX, Sparkles } from "lucide-react";
 
 export interface GlossaryIndexItem {
   title: string;
   category: string;
-  /** title + summary 를 normalizeSearch 로 맞춘 문자열 — 검색 매칭용 (본문은 제외, page.tsx 참고) */
-  search: string;
+  slug: string;
+  summary: string;
+  /** 첫소리 — ㄱ~ㅎ, 영문은 "A~Z" */
+  first: string;
 }
 
 export interface GlossaryPick {
@@ -32,6 +37,8 @@ const categories = [
   "경제 용어",
 ];
 
+const TRY_WORDS = ["국민연금", "통상임금", "IRP", "과세표준"];
+
 interface Props {
   index: GlossaryIndexItem[];
   picks: GlossaryPick[];
@@ -42,6 +49,42 @@ interface Props {
   bottomAd?: ReactNode;
 }
 
+function PickCard({ pick, children }: { pick: GlossaryPick; children?: ReactNode }) {
+  return (
+    <>
+      <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+        <Sparkles className="w-32 h-32 text-primary" />
+      </div>
+
+      <div className="flex min-h-11 items-center justify-between gap-3 mb-4 relative z-10">
+        <div className="flex items-center gap-2 text-link font-bold text-sm">
+          <Sparkles className="w-4 h-4" aria-hidden="true" />
+          <span>오늘의 용어</span>
+        </div>
+        {children}
+      </div>
+
+      <div className="relative z-10">
+        <h2 className="text-3xl font-bold text-navy mb-3">{pick.title}</h2>
+        <p className="text-xl text-faint-blue font-light italic mb-6">
+          &quot;{pick.summary}&quot;
+        </p>
+        <div className="bg-white/40 dark:bg-white/5 rounded-xl p-5 sm:p-6 border border-white/40 dark:border-white/5">
+          <p className="text-faint-blue leading-relaxed">{pick.content}</p>
+        </div>
+        <Link
+          href={`/glossary/${pick.slug}`}
+          className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-electric"
+        >
+          자세히 보기 <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </Link>
+      </div>
+    </>
+  );
+}
+
+const DECK = "bg-gradient-to-br from-[#EDF1F5] to-[#DDE4EC] dark:from-[#162E4A] dark:to-[#0A1829] border border-white/10 rounded-3xl shadow-2xl";
+
 export default function GlossaryExplorer({
   index,
   picks,
@@ -51,114 +94,165 @@ export default function GlossaryExplorer({
 }: Props) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("전체");
+  const [first, setFirst] = useState("");
   const [pickIndex, setPickIndex] = useState(0);
+  /** 방금 넘긴 카드 — 옆으로 날아가는 동안만 겹쳐 그린다 */
+  const [gone, setGone] = useState<GlossaryPick | null>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const { tools, load, glide } = useListTools(grid, ":scope > div");
+
+  const searchTexts = useMemo(() => index.map((item) => normalizeSearch(`${item.title} ${item.summary}`)), [index]);
+  const firsts = useMemo(() => {
+    const seen = new Set(index.map((item) => item.first));
+    return [...seen].sort((a, b) => Number(a > "z") === Number(b > "z") ? a.localeCompare(b, "ko") : a > "z" ? -1 : 1);
+  }, [index]);
 
   const visible = useMemo(() => {
     const q = normalizeSearch(searchTerm);
-    const show = (matches: (item: GlossaryIndexItem) => boolean) =>
-      index.map((item) => matches(item) && (selectedCategory === "전체" || item.category === selectedCategory));
-    const found = show((item) => q === "" || item.search.includes(q));
-    // 한 개도 없으면 낱말로 나눠 다시 찾는다
-    return found.some(Boolean) ? found : show((item) => matchesSearch(searchTerm, [item.search]));
-  }, [index, searchTerm, selectedCategory]);
+    const inside = index.map((item) => (selectedCategory === "전체" || item.category === selectedCategory) && (!first || item.first === first));
+    const found = index.map((_, i) => inside[i] && (q === "" || searchTexts[i].includes(q)));
+    if (found.some(Boolean) || !tools) return found;
+    // 한 개도 없으면 치는 도중의 한글·첫소리, 낱말로 나눠 다시 찾는다(listTools.ts)
+    const fits = tools.findLoose(searchTerm, index.map((item) => [item.title, item.summary]));
+    return index.map((_, i) => inside[i] && fits[i]);
+  }, [index, searchTexts, searchTerm, selectedCategory, first, tools]);
 
   const visibleCount = visible.filter(Boolean).length;
-  const isFiltered = searchTerm.trim() !== "" || selectedCategory !== "전체";
+  const isFiltered = searchTerm.trim() !== "" || selectedCategory !== "전체" || first !== "";
   const pick = picks[pickIndex % picks.length];
+  // 찾기 칸 바로 아래에 뜨는 다섯 — 이름이 그 말로 시작하는 것, 이름에 있는 것, 뜻에 있는 것 차례
+  const hits = useMemo(() => {
+    const q = normalizeSearch(searchTerm);
+    if (!q) return [];
+    const near = (item: GlossaryIndexItem) => { const at = normalizeSearch(item.title).indexOf(q); return at < 0 ? 2 : at ? 1 : 0; };
+    return index.filter((_, i) => visible[i]).sort((a, b) => near(a) - near(b)).slice(0, 5)
+      .map((item) => ({ href: `/glossary/${item.slug}`, name: item.title, sub: item.summary }));
+  }, [index, visible, searchTerm]);
+
+  // 카드 속 글자를 짚는다 — 카드는 서버가 그린 것이라 태그를 넣지 않고 브라우저의 글자 칠하기(CSS Custom Highlight)를 쓴다. 없는 브라우저는 그대로
+  useEffect(() => {
+    if (!tools || !("highlights" in CSS) || !grid.current) return;
+    const ranges: Range[] = [];
+    if (searchTerm.trim()) grid.current.querySelectorAll(":scope > div:not(.hidden) :is(h3, [data-summary])").forEach((el) => {
+      const node = Array.from(el.childNodes).find((child): child is Text => child instanceof Text && child.data.length > 1);
+      if (!node) return;
+      let at = 0;
+      for (const [part, hit] of tools.markSegments(node.data, searchTerm)) {
+        if (hit) {
+          const range = new Range();
+          range.setStart(node, at);
+          range.setEnd(node, at + part.length);
+          ranges.push(range);
+        }
+        at += part.length;
+      }
+    });
+    CSS.highlights.set("ms-found", new Highlight(...ranges));
+    return () => { CSS.highlights.delete("ms-found"); };
+  }, [tools, searchTerm, visible]);
+
+  const next = () => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setGone(pick);
+    setPickIndex((i) => i + 1);
+  };
+  const clear = () => { setSearchTerm(""); setSelectedCategory("전체"); setFirst(""); };
 
   return (
     <>
       {/* Search Bar — 히어로 하단에 겹치도록 배치 */}
-      <div className="max-w-xl mx-auto relative px-4 -mt-4 mb-4">
-        <Search className="absolute left-9 top-1/2 -translate-y-1/2 text-faint-blue w-5 h-5 pointer-events-none" />
-        <label htmlFor="glossary-search" className="sr-only">금융 용어 검색</label>
-        <input
+      <div className="max-w-xl mx-auto relative z-30 px-4 -mt-4 mb-4" onPointerDown={load} onFocus={load}>
+        <ListSearch
           id="glossary-search"
-          type="text"
-          placeholder="궁금한 용어를 검색해보세요 (예: 국민연금, IRP)"
+          label="금융 용어 검색"
+          placeholder="예: 국민연금, ㄱㅁㅇㄱ, IRP"
           value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="toss-input pl-14"
+          onChange={setSearchTerm}
+          tools={tools}
+          count={`${visibleCount}개`}
+          spoken={isFiltered ? `용어 ${visibleCount}개를 찾았습니다` : ""}
+          hits={hits}
+          all={`용어 ${visibleCount}개 모두 보기`}
+          inputClassName="toss-input !pl-12"
         />
-        {/* 검색·분류 결과 수를 화면낭독기에 알린다(화면에는 보이지 않음) */}
-        <p role="status" className="sr-only">
-          {isFiltered ? `용어 ${visibleCount}개를 찾았습니다` : ""}
-        </p>
       </div>
 
       <div className="page-width relative z-20 pt-8">
         {/* Today's Term Card */}
-        <div className="max-w-3xl mx-auto mb-16">
-          {/* dark: 변형 필수 — 라이트 고정 배경 + .dark의 text-navy 흰색 반전으로
-              다크모드에서 제목이 안 보이던 버그 (2026-07-06 감사) */}
-          <div className="bg-gradient-to-br from-[#EDF1F5] to-[#DDE4EC] dark:from-[#162E4A] dark:to-[#0A1829] backdrop-blur-md border border-white/10 rounded-3xl p-8 shadow-2xl relative overflow-hidden group">
-            <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-              <Sparkles className="w-32 h-32 text-primary" />
+        <div className="max-w-3xl mx-auto mb-10 sm:mb-12">
+          {/* 뒤에 겹친 두 장 — 더 있다는 뜻. 넘기면 맨 위 장이 옆으로 날아가고 다음 장이 올라온다 */}
+          <div className="ms-deck">
+            <i aria-hidden="true" className={DECK} />
+            <i aria-hidden="true" className={DECK} />
+            {/* dark: 변형 필수 — 라이트 고정 배경 + .dark의 text-navy 흰색 반전으로
+                다크모드에서 제목이 안 보이던 버그 (2026-07-06 감사) */}
+            <div key={pickIndex} data-dealt={pickIndex ? "" : undefined} className={`${DECK} p-6 sm:p-8 relative overflow-hidden group`}>
+              <PickCard pick={pick}>
+                <button
+                  type="button"
+                  onClick={next}
+                  className="ms-again inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-bold text-link"
+                >
+                  <RotateCw className="w-4 h-4" aria-hidden="true" />
+                  다른 용어 보기
+                </button>
+              </PickCard>
             </div>
-
-            <div className="flex items-center justify-between mb-6 relative z-10">
-              <div className="flex items-center gap-2 text-primary font-bold uppercase tracking-wider text-sm">
-                <Sparkles className="w-4 h-4" />
-                <span>Today&apos;s Pick</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPickIndex((i) => i + 1)}
-                className="p-2 hover:bg-white/10 rounded-full transition-colors text-faint-blue hover:text-navy"
-                title="다른 용어 보기"
-                aria-label="다른 용어 보기"
+            {gone && (
+              <div
+                key={gone.slug}
+                aria-hidden="true"
+                inert
+                onAnimationEnd={(event: AnimationEvent) => { if (event.target === event.currentTarget) setGone(null); }}
+                className={`ms-dealt ${DECK} p-6 sm:p-8 overflow-hidden`}
               >
-                <RotateCw className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="relative z-10">
-              <div className="flex items-center gap-4 mb-4">
-                <div className="p-3 bg-primary/20 rounded-2xl text-primary">
-                  <Sparkles className="w-8 h-8" />
-                </div>
-                <h2 className="text-3xl font-bold text-navy">{pick.title}</h2>
+                <PickCard pick={gone} />
               </div>
-              <p className="text-xl text-faint-blue font-light italic mb-6">
-                &quot;{pick.summary}&quot;
-              </p>
-              <div className="bg-white/5 rounded-xl p-6 border border-white/5">
-                <p className="text-faint-blue leading-relaxed">{pick.content}</p>
-              </div>
-              <Link
-                href={`/glossary/${pick.slug}`}
-                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-electric hover:gap-2 transition-all"
-              >
-                자세히 보기 <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+            )}
           </div>
         </div>
 
         {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              aria-pressed={selectedCategory === category}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${
-                selectedCategory === category
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-105 ring-2 ring-primary ring-offset-2 ring-offset-background"
-                  : "bg-card text-muted-foreground hover:bg-accent hover:text-accent-foreground border border-border hover:border-primary/50"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
+        <div onPointerDown={load} onFocus={load}>
+          <div className="ms-chips flex flex-wrap justify-center gap-2 py-1 mb-2 sm:gap-3">
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={selectedCategory === category}
+                onClick={() => glide(() => setSelectedCategory(category))}
+                className={`min-h-11 px-5 py-2.5 rounded-full text-sm font-bold transition-colors duration-300 ${
+                  selectedCategory === category
+                    ? "bg-primary text-primary-foreground border border-primary"
+                    : "bg-card text-muted-foreground hover:bg-accent hover:text-accent-foreground border border-border hover:border-primary/50"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+          <div role="group" aria-label="첫 글자로 고르기" className="ms-chips flex flex-wrap justify-center gap-1 py-1 mb-6 sm:mb-8">
+            {["", ...firsts].map((letter) => (
+              <button
+                key={letter}
+                type="button"
+                aria-pressed={first === letter}
+                aria-label={letter ? `${letter} 로 시작하는 용어` : "모든 글자"}
+                onClick={() => glide(() => setFirst(first === letter ? "" : letter))}
+                className={`min-h-11 min-w-11 px-2.5 rounded-xl text-[15px] font-bold transition-colors ${
+                  first === letter ? "bg-accent text-link" : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                }`}
+              >
+                {letter || "ㄱ~Z"}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* 카테고리 필터 직후 광고 — 의도 정점 */}
         {topAd && <div className="max-w-3xl mx-auto mb-10">{topAd}</div>}
 
         {/* Glossary Grid — 서버 렌더링된 카드를 hidden 토글로만 필터링 (SEO: 전체 카드가 항상 DOM에 존재) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div ref={grid} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {cards.map((card, i) => (
             <div key={index[i].title} className={visible[i] ? "" : "hidden"}>
               {card}
@@ -172,16 +266,22 @@ export default function GlossaryExplorer({
         )}
 
         {visibleCount === 0 && (
-          <div className="text-center py-32">
-            <div className="w-24 h-24 bg-secondary/50 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Search className="w-10 h-10 text-muted-foreground" />
+          <div data-ms-enter="new" className="text-center py-16 sm:py-24">
+            <div className="w-20 h-20 bg-secondary/50 rounded-full flex items-center justify-center mx-auto mb-6">
+              <SearchX className="w-9 h-9 text-muted-foreground" aria-hidden="true" />
             </div>
             <h3 className="text-2xl font-bold text-foreground mb-3">
               검색 결과가 없습니다
             </h3>
             <p className="text-lg text-muted-foreground">
-              다른 용어로 검색해보시거나 카테고리를 변경해보세요.
+              낱말을 짧게 줄여 보거나, 많이 찾는 말을 눌러 보세요.
             </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+              {TRY_WORDS.map((word) => (
+                <button key={word} type="button" onClick={() => { clear(); setSearchTerm(word); }} className="ms-button ms-button-secondary text-sm">{word}</button>
+              ))}
+              <button type="button" onClick={clear} className="ms-button ms-button-primary text-sm">모두 보기</button>
+            </div>
           </div>
         )}
       </div>

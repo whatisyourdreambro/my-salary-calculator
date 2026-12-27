@@ -3,11 +3,12 @@
 // /qna 클라이언트 — 검색/카테고리 필터 + 아코디언만 담당.
 // qnaData(80KB)는 더 이상 import하지 않고, 서버에서 slug까지 계산된
 // items를 props로 받는다 → 클라이언트 번들 경량화.
-import { useState, useMemo } from "react";
+// 2026-12-27: 누르면 답이 그 자리에서 바로 열리고(아래 광고가 0.3초 동안 밀리지 않는다) 아래 질문들은 미끄러져 내려간다. Q 가 뒤집혀 A 가 된다.
+//   여러 개를 함께 열어 둘 수 있다 — 종전에는 다른 질문을 열면 위의 긴 답이 닫히며 누른 질문이 화면 밖으로 올라가 버렸다.
+import { useState, useMemo, useRef } from "react";
 import Link from "@/components/AppLink";
 import {
   HelpCircle,
-  Search,
   Wallet,
   Landmark,
   Briefcase,
@@ -22,9 +23,14 @@ import type { ElementType } from "react";
 import type { QnaItem } from "@/data/qnaData";
 import { HomeTopAd, InArticleAd, GuideMidAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
-import { matchesSearch, normalizeSearch } from "@/lib/searchMatch";
+import ListSearch, { Marked } from "@/components/ListSearch";
+import PenText from "@/components/PenText";
+import { useListTools } from "@/hooks/useListTools";
+import { normalizeSearch } from "@/lib/normalizeSearch";
 
 export type QnaListItem = QnaItem & { slug: string };
+
+const TRY_WORDS = ["퇴직금", "실업급여", "연말정산", "연차"];
 
 const categories: {
   id: string;
@@ -44,11 +50,15 @@ const categories: {
 ];
 
 export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
-  const [activeSlug, setActiveSlug] = useState<string | null>(
-    items[0]?.slug ?? null
+  const [openSlugs, setOpenSlugs] = useState<ReadonlySet<string>>(
+    () => new Set(items.slice(0, 1).map((item) => item.slug))
   );
+  /** 방금 연 답 — 이것만 차례로 떠오르고 형광펜이 그어진다(처음부터 열려 있던 답은 가만히 있다) */
+  const [fresh, setFresh] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState("전체");
+  const list = useRef<HTMLDivElement>(null);
+  const { tools, load, glide } = useListTools(list, "[data-qna]", "hsl(var(--card))");
 
   // 데이터에 실제로 존재하는 카테고리만 칩으로 노출한다.
   // 하드코딩 id 에 오타가 나면 종전에는 "누르면 항상 0건"인 죽은 칩이 조용히
@@ -80,10 +90,19 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
     const inCategory = items.filter((item) => activeCategory === "전체" || item.category === activeCategory);
     const textOf = (item: (typeof items)[number]) => searchTexts.get(item.slug) ?? "";
     const found = inCategory.filter((item) => q === "" || textOf(item).includes(q));
-    // 한 개도 없으면 낱말로 나눠 다시 찾는다
-    return found.length > 0 ? found : inCategory.filter((item) => matchesSearch(searchTerm, [textOf(item)]));
-  }, [items, searchTexts, searchTerm, activeCategory]);
+    if (found.length > 0 || !tools) return found;
+    // 한 개도 없으면 치는 도중의 한글, 낱말로 나눠 다시 찾는다(listTools.ts)
+    const fits = tools.findLoose(searchTerm, inCategory.map((item) => [item.question, textOf(item)]));
+    return inCategory.filter((_, i) => fits[i]);
+  }, [items, searchTexts, searchTerm, activeCategory, tools]);
   const isFiltered = searchTerm.trim() !== "" || activeCategory !== "전체";
+  // 찾기 칸 바로 아래에 뜨는 것 — 질문에 있는 것이 앞서고, 결론 한 줄이 함께 보인다
+  const hits = useMemo(() => {
+    const q = normalizeSearch(searchTerm);
+    const asked = (item: QnaListItem) => normalizeSearch(item.question).includes(q);
+    return q ? [...filteredData.filter(asked), ...filteredData.filter((item) => !asked(item))].slice(0, 5)
+      .map((item) => ({ href: `/qna/${item.slug}`, name: item.question, sub: item.answer.conclusion })) : [];
+  }, [filteredData, searchTerm]);
 
   const groupedByCategory = useMemo(() => {
     return filteredData.reduce((acc, item) => {
@@ -92,38 +111,52 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
     }, {} as Record<string, QnaListItem[]>);
   }, [filteredData]);
 
-  const toggleAccordion = (slug: string) => {
-    setActiveSlug(activeSlug === slug ? null : slug);
+  const toggleAccordion = (slug: string, button: HTMLElement) => {
+    const opening = !openSlugs.has(slug);
+    glide(() => {
+      setFresh(opening ? slug : "");
+      setOpenSlugs((now) => {
+        const next = new Set(now);
+        if (opening) next.add(slug);
+        else next.delete(slug);
+        return next;
+      });
+    });
+    // 화면 맨 아래의 질문을 열면 답이 화면 밖에 있다 — 결론이 보일 만큼만 민다
+    if (opening) requestAnimationFrame(() => {
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      button.parentElement?.querySelector("[data-key-point]")?.scrollIntoView({ block: "nearest", behavior: smooth ? "smooth" : "auto" });
+    });
   };
 
   return (
     <>
       {/* Search & Filter Section — sticky 제거: 고정 시 광고·본문을 가려 이탈 유발 */}
-      <section className="relative z-30 -mt-16 px-4">
+      <section className="relative z-30 -mt-16 px-4" onPointerDown={load} onFocus={load}>
         <div className="max-w-4xl mx-auto">
           <div className="glass-card p-6 rounded-3xl shadow-2xl border border-white/20 backdrop-blur-xl bg-white/80">
-            <div className="relative mb-6">
-              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-5">
-                <Search className="h-6 w-6 text-muted-foreground" />
-              </div>
-              <label htmlFor="qna-search" className="sr-only">금융 질문 검색</label>
-              <input
-                id="qna-search"
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="궁금한 점을 검색해보세요 (예: 퇴직금, 연말정산)"
-                className="w-full pl-14 pr-4 py-4 bg-secondary/50 border border-border rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-lg font-medium"
-              />
-            </div>
+            <ListSearch
+              id="qna-search"
+              label="금융 질문 검색"
+              placeholder="예: 퇴직금, 연말정산"
+              value={searchTerm}
+              onChange={setSearchTerm}
+              tools={tools}
+              count={`${filteredData.length}개`}
+              spoken={isFiltered ? `질문 ${filteredData.length}개를 찾았습니다` : ""}
+              hits={hits}
+              all={`질문 ${filteredData.length}개 모두 보기`}
+              className="mb-4 sm:mb-6"
+              inputClassName="w-full pl-12 pr-4 py-4 bg-secondary/50 border border-border rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-lg font-medium"
+            />
 
-            <div className="flex flex-wrap justify-center gap-2">
+            <div className="ms-chips flex flex-wrap justify-center gap-2 [--page-gutter:1.5rem]">
               {visibleCategories.map(({ id, name, icon: Icon }) => (
                 <button
                   key={id}
                   type="button"
                   aria-pressed={activeCategory === id}
-                  onClick={() => setActiveCategory(id)}
+                  onClick={() => glide(() => setActiveCategory(id))}
                   className={`px-4 py-3 text-sm font-bold rounded-xl transition-all duration-200 flex items-center gap-2 border ${
                     activeCategory === id
                       ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/25 scale-105"
@@ -135,10 +168,6 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                 </button>
               ))}
             </div>
-            {/* 검색·분류 결과 수를 화면낭독기에 알린다(화면에는 보이지 않음) */}
-            <p role="status" className="sr-only">
-              {isFiltered ? `질문 ${filteredData.length}개를 찾았습니다` : ""}
-            </p>
           </div>
         </div>
       </section>
@@ -150,7 +179,7 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
 
       {/* Q&A List Section */}
       <section className="max-w-4xl mx-auto px-4">
-        <div className="space-y-16">
+        <div ref={list} className="space-y-16">
           {Object.entries(groupedByCategory).map(([category, categoryItems], groupIdx) => (
             <div key={category}>
               <h2 className="flex items-center gap-3 text-2xl font-bold text-foreground mb-8 pl-4 border-l-4 border-primary">
@@ -162,12 +191,13 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
 
               <div className="space-y-4">
                 {categoryItems.map((item) => {
-                  const isActive = activeSlug === item.slug;
+                  const isActive = openSlugs.has(item.slug);
 
                   return (
                     <div
                       key={item.slug}
-                      className={`group rounded-3xl border transition-all duration-300 overflow-hidden ${
+                      data-qna=""
+                      className={`group rounded-3xl border transition-[border-color,background-color,box-shadow] duration-300 overflow-hidden ${
                         isActive
                           ? "bg-card border-primary shadow-xl ring-1 ring-primary/20"
                           : "bg-card/50 border-border hover:border-primary/50 hover:bg-card hover:shadow-lg"
@@ -175,20 +205,17 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                     >
                       <button
                         type="button"
-                        onClick={() => toggleAccordion(item.slug)}
+                        onPointerDown={load}
+                        onClick={(event) => toggleAccordion(item.slug, event.currentTarget)}
                         aria-expanded={isActive}
                         aria-controls={`qna-panel-${item.slug}`}
                         className="w-full flex justify-between items-center p-6 sm:p-8 text-left"
                       >
                         <div className="flex items-start gap-5 pr-4">
-                          <span
-                            className={`flex-shrink-0 w-10 h-10 rounded-2xl flex items-center justify-center font-black text-xl transition-all shadow-sm ${
-                              isActive
-                                ? "bg-primary text-primary-foreground scale-110"
-                                : "bg-secondary text-muted-foreground group-hover:text-primary group-hover:bg-primary/10"
-                            }`}
-                          >
-                            Q
+                          {/* 열면 뒤집혀 A 가 된다. 색과 뒤집기는 globals.css .ms-qa — 단추의 aria-expanded 를 따른다 */}
+                          <span className="ms-qa flex-shrink-0 w-10 h-10">
+                            <span>Q</span>
+                            <span aria-hidden="true">A</span>
                           </span>
                           <h3
                             className={`text-lg sm:text-xl font-bold transition-colors leading-relaxed ${
@@ -197,7 +224,7 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                                 : "text-foreground group-hover:text-primary"
                             }`}
                           >
-                            {item.question}
+                            <Marked text={item.question} query={searchTerm} tools={tools} />
                           </h3>
                         </div>
                         <ChevronDown
@@ -214,15 +241,15 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                       <div
                         id={`qna-panel-${item.slug}`}
                         inert={!isActive}
-                        className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+                        className={`grid ${
                           isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                         }`}
                       >
                         <div className="overflow-hidden min-h-0">
                           <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-border/50">
-                            <div className="space-y-8">
+                            <div className={`space-y-8 ${fresh === item.slug ? "ms-answer" : ""}`}>
                               {/* Conclusion Box */}
-                              <div className="p-6 bg-primary/5 rounded-2xl border border-primary/10 relative overflow-hidden">
+                              <div data-key-point="" className="scroll-mb-6 p-6 bg-primary/5 rounded-2xl border border-primary/10 relative overflow-hidden">
                                 <div className="absolute top-0 right-0 p-4 opacity-5">
                                   <GraduationCap className="w-24 h-24" />
                                 </div>
@@ -233,7 +260,7 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                                       Key Point
                                     </p>
                                     <p className="text-foreground font-bold text-lg leading-relaxed">
-                                      {item.answer.conclusion}
+                                      <PenText scene={fresh === item.slug ? "go" : ""}>{item.answer.conclusion}</PenText>
                                     </p>
                                   </div>
                                 </div>
@@ -323,16 +350,21 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
           )}
 
           {filteredData.length === 0 && (
-            <div className="text-center py-32">
-              <div className="w-24 h-24 bg-secondary rounded-full flex items-center justify-center mx-auto mb-6">
-                <Search className="w-10 h-10 text-muted-foreground" />
+            <div data-ms-enter="new" className="text-center py-16 sm:py-24">
+              <div className="w-20 h-20 bg-secondary rounded-full flex items-center justify-center mx-auto mb-6">
+                <HelpCircle className="w-9 h-9 text-muted-foreground" aria-hidden="true" />
               </div>
               <h3 className="text-2xl font-bold text-foreground mb-3">
                 검색 결과가 없습니다
               </h3>
               <p className="text-lg text-muted-foreground">
-                다른 키워드로 검색해보시거나 카테고리를 변경해보세요.
+                낱말을 짧게 줄여 보거나, 많이 찾는 말을 눌러 보세요.
               </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                {TRY_WORDS.map((word) => (
+                  <button key={word} type="button" onClick={() => { setActiveCategory("전체"); setSearchTerm(word); }} className="ms-button ms-button-secondary text-sm">{word}</button>
+                ))}
+              </div>
             </div>
           )}
         </div>

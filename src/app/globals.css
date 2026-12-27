@@ -752,6 +752,115 @@ dialog[data-ms-dialog="full"][data-ms-unfold][open] > :nth-child(2) { animation-
 [data-lit] .ms-mark { background-color: color-mix(in srgb, hsl(48 100% 56% / 0.95) calc(var(--ms-lit) * 100%), hsl(var(--link) / 0.13)); }
 .dark [data-lit] .ms-mark { background-color: color-mix(in srgb, hsl(38 90% 40% / 0.9) calc(var(--ms-lit) * 100%), hsl(var(--link) / 0.13)); }
 
+/* E. Reading pages (2026-12-27): guides, hubs, Q&A, glossary, reports. */
+/* A marker drawn under a key figure, in reading order. The finished stroke is the plain style (server HTML, print, reduced motion); a scene
+   takes it away while the words come up from below the screen and draws it from left to right (src/lib/motion/scene.ts). Only the place of the
+   background moves. No padding: the browser lays the words out exactly as without the tag, so no line and no ad below moves. */
+[data-ms-pen] { background: linear-gradient(98deg, hsl(48 100% 62% / 0.72) 49.6%, transparent 50.4%) 0 86% / 201% 48% no-repeat; color: hsl(var(--foreground)); }
+.dark [data-ms-pen] { background-image: linear-gradient(98deg, hsl(42 92% 44% / 0.5) 49.6%, transparent 50.4%); }
+@keyframes ms-pen { from { background-position: 100% 86%; } to { background-position: 0 86%; } }
+[data-ms-scene="wait"][data-ms-pen] { background-position: 100% 86%; }
+:is([data-ms-scene="go"], [data-ms-scene="load"])[data-ms-pen] { animation: ms-pen 620ms cubic-bezier(0.5, 0.1, 0.3, 1) calc(160ms + var(--ms-i, 0) * 320ms) backwards; }
+[data-ms-scene="load"][data-ms-pen] { animation-delay: calc(620ms + var(--ms-i, 0) * 320ms); }
+/* The bulb of the summary box is switched on just before the marker starts. */
+@keyframes ms-lamp { from { opacity: 0.35; scale: 0.8; } 45% { opacity: 1; scale: 1.4; } to { opacity: 1; scale: none; } }
+.ms-lamp { color: #d97706; fill: rgb(251 191 36 / 0.45); animation: ms-lamp 520ms var(--motion-ease) 380ms backwards; }
+.dark .ms-lamp { color: #fbbf24; }
+/* A bar in the lower padding of a number cell (src/lib/readingMarks.ts): its length is the value over the largest value of the column. It is
+   out of the flow, so no row grows; the engine lets it run out when the row is first seen (data-ms-bar). */
+[data-ms-bars] td { position: relative; }
+.ms-cell-bar { position: absolute; left: 0.375rem; bottom: 3px; width: calc(var(--v, 0) * (100% - 0.75rem)); min-width: 4px; height: 4px; border-radius: 999px; background: linear-gradient(90deg, hsl(var(--link) / 0.35), hsl(var(--link))); pointer-events: none; }
+/* A row of a table that was tapped keeps its colour, and two small buttons float above it for a few seconds (src/lib/motion/copyRow.ts). */
+.prose tbody > tr > *, [data-ms-copy] tbody > tr > * { transition: background-color 160ms; }
+@media (hover: none) { .prose tbody > tr, [data-ms-copy] tbody > tr { cursor: pointer; } }
+@media (hover: hover) { .prose tbody > tr:hover > *, [data-ms-copy] tbody > tr:hover > * { background-color: hsl(var(--link) / 0.045); } }
+tr[data-ms-picked] > *, :root tr[data-ms-picked]:hover > * { background-color: hsl(var(--link) / 0.12); }
+tr[data-ms-picked] > :first-child { box-shadow: inset 3px 0 hsl(var(--link)); }
+.ms-copy { position: absolute; z-index: 30; display: flex; border-radius: 0.875rem; background: #0a1829; color: #fff; font-size: 0.875rem; font-weight: 650; box-shadow: 0 12px 28px -12px rgb(10 24 41 / 0.6); animation: ms-late 340ms var(--motion-spring) backwards; transform-origin: 50% 100%; }
+.ms-copy > button { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.375rem; padding: 0 0.875rem; white-space: nowrap; }
+.ms-copy > button + button { border-left: 1px solid rgb(255 255 255 / 0.18); }
+.ms-copy > button > svg { flex-shrink: 0; }
+.ms-copy [data-ms-enter="pop"] { color: #7cf0b8; }
+.dark .ms-copy { background: #fff; color: #0a1829; }
+.dark .ms-copy > button + button { border-color: rgb(10 24 41 / 0.15); }
+.dark .ms-copy [data-ms-enter="pop"] { color: #047857; }
+/* A heading reached from the contents (or from a link with #) is underlined once from left to right. */
+@keyframes ms-arrive { from { background-position: 100% 100%; } to { background-position: 0 100%; } }
+.prose h2:target { background: linear-gradient(90deg, hsl(var(--link)) 50%, transparent 50%) 0 100% / 200% 3px no-repeat; animation: ms-arrive 900ms var(--motion-ease) 260ms backwards; }
+/* A wide table inside an article: a soft shadow on the side where there is more, only while there is more. Two covers in the colour of the
+   card scroll with the table (local) and hide the two shadows, which stay at the edges, wherever the table ends. */
+.prose .overflow-x-auto { background: linear-gradient(90deg, hsl(var(--card)) 40%, transparent) 0 0 / 28px 100% no-repeat local, linear-gradient(270deg, hsl(var(--card)) 40%, transparent) 100% 0 / 28px 100% no-repeat local, linear-gradient(90deg, rgb(20 30 60 / 0.22), transparent) 0 0 / 14px 100% no-repeat scroll, linear-gradient(270deg, rgb(20 30 60 / 0.22), transparent) 100% 0 / 14px 100% no-repeat scroll; }
+/* A row of choices is one line on phones and scrolls sideways; from 640px it is the wrapped row it was. */
+@media (max-width: 639.98px) {
+  .ms-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: calc(var(--page-gutter) * -1); padding-inline: var(--page-gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .ms-chips::-webkit-scrollbar { display: none; }
+  .ms-chips > * { flex-shrink: 0; white-space: nowrap; }
+}
+/* The picture of a subject on a card. It stands in the line of the subject's name and makes that line no higher. */
+.ms-cat { display: inline-flex; width: 1.75rem; height: 1.75rem; margin-block: -0.25rem; align-items: center; justify-content: center; border-radius: 0.5rem; background: hsl(var(--c) / 0.13); font-size: 1rem; line-height: 1; }
+.dark .ms-cat { background: hsl(var(--c) / 0.38); }
+/* Q&A: the tile of an opened question turns over from Q to A, and the parts of the answer come in one after another. The box itself is open at
+   once, so the ads below stand still from the moment of the tap (what lies between slides: flip.ts). */
+.ms-qa { position: relative; perspective: 260px; }
+.ms-qa > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 1rem; font-size: 1.25rem; line-height: 1; font-weight: 900; backface-visibility: hidden; transition: transform 520ms var(--motion-spring); }
+.ms-qa > :first-child { background: hsl(var(--secondary)); color: hsl(var(--muted-foreground)); }
+.ms-qa > :last-child { background: hsl(var(--primary)); color: #fff; transform: rotateY(-180deg); }
+[aria-expanded="true"] .ms-qa > :first-child { transform: rotateY(180deg); }
+[aria-expanded="true"] .ms-qa > :last-child { transform: none; }
+.ms-answer > * { animation: ms-appear 460ms var(--motion-ease) backwards; }
+.ms-answer > :nth-child(2) { animation-delay: 110ms; }
+.ms-answer > :nth-child(3) { animation-delay: 200ms; }
+.ms-answer > :nth-child(n+4) { animation-delay: 280ms; }
+/* The word of the day lies on a pack of cards. The next one: the top card flies off to the left, the one below comes up. */
+.ms-deck { position: relative; }
+.ms-deck > i { position: absolute; inset: 0; transform-origin: 50% 100%; box-shadow: none; }
+.ms-deck > i:first-child { transform: translateY(16px) scale(0.93); opacity: 0.5; }
+.ms-deck > i:nth-child(2) { transform: translateY(8px) scale(0.965); opacity: 0.8; }
+@keyframes ms-deal { from { translate: 0 8px; scale: 0.965; } to { translate: none; scale: none; } }
+/* Played backwards: from its place away to the left. */
+@keyframes ms-dealt { from { translate: -112% -14px; transform: rotate(-9deg); opacity: 0.2; } to { translate: none; transform: none; opacity: 1; } }
+@keyframes ms-again { from { transform: rotate(-300deg); } to { transform: none; } }
+[data-dealt] { transform-origin: 50% 100%; animation: ms-deal 460ms var(--motion-spring) 90ms backwards; }
+[data-dealt] .ms-again > svg { animation: ms-again 620ms var(--motion-ease) backwards; }
+.ms-dealt { position: absolute; inset: 0 0 auto; z-index: 1; animation: ms-dealt 420ms cubic-bezier(0.25, 0.5, 0.5, 1) reverse; }
+/* Letters found in cards the server has drawn: painted by the browser, no tags are added (GlossaryExplorer.tsx). */
+::highlight(ms-found) { background-color: hsl(48 100% 62% / 0.75); color: #1c1a10; }
+/* The contents of an article as the stops of a line: the line is filled up to where the reader is (--go, src/lib/motion/reading.ts). */
+.ms-stops { position: relative; }
+.ms-stops > i { position: absolute; left: 11px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: hsl(var(--border)); }
+.ms-stops > i::after { content: ""; position: absolute; inset: 0; border-radius: 2px; background: hsl(var(--link)); clip-path: inset(0 0 calc(100% - max(0px, var(--go, 0px) - 22px)) 0); transition: clip-path 460ms var(--motion-ease); }
+.ms-stop { position: relative; display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 24px; height: 24px; border: 2px solid hsl(var(--border)); border-radius: 999px; background: hsl(var(--card)); color: hsl(var(--muted-foreground)); font-size: 0.75rem; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; transition: background-color 240ms, border-color 240ms, color 240ms, scale 340ms var(--motion-spring); }
+a[data-read] > .ms-stop { border-color: hsl(var(--link)); color: hsl(var(--link)); }
+a[aria-current] > .ms-stop { border-color: hsl(var(--primary)); background: hsl(var(--primary)); color: #fff; scale: 1.14; }
+.ms-stops a[aria-current] { color: hsl(var(--link)); font-weight: 600; }
+.ms-stop-tag { display: inline-block; margin-left: 0.375rem; padding: 0 0.375rem; border-radius: 0.375rem; background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); font-size: 0.75rem; line-height: 1.25rem; font-weight: 600; vertical-align: 1px; white-space: nowrap; }
+/* The line under the header that says where the reader is (guides/ReadingBar.tsx): it steps aside before an ad reaches it. */
+.ms-reading { position: fixed; inset: calc(var(--header-line, 69px)) 0 auto; z-index: 40; height: 44px; overflow: hidden; pointer-events: none; }
+.ms-reading > button { display: flex; width: 100%; height: 44px; align-items: center; gap: 0.625rem; padding: 0 var(--page-gutter); border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--card)); color: hsl(var(--card-foreground)); text-align: left; pointer-events: auto; transition: translate 300ms var(--motion-ease); }
+.ms-reading:not([data-bar="in"]) > button { translate: 0 -101%; pointer-events: none; }
+.ms-reading[data-bar="out"] { visibility: hidden; transition: visibility 0s 300ms; }
+.ms-reading[data-bar="cut"], .ms-reading[data-bar="cut"] > button { visibility: hidden; transition: none; }
+.ms-reading svg:first-child { flex-shrink: 0; rotate: -90deg; }
+.ms-reading circle { fill: none; stroke: hsl(var(--link) / 0.18); stroke-width: 3; }
+.ms-reading circle + circle { stroke: hsl(var(--link)); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0)); }
+.ms-reading b { width: 28px; margin-left: calc(-28px - 0.625rem); text-align: center; font-size: 0.75rem; line-height: 28px; font-variant-numeric: tabular-nums; }
+.ms-reading-name { position: relative; flex: 1; min-width: 0; height: 1.5rem; overflow: hidden; font-size: 0.875rem; line-height: 1.5rem; font-weight: 600; }
+.ms-reading-name > span { display: block; overflow: visible; white-space: nowrap; }
+.ms-reading-name > span > i { position: absolute; left: 0; bottom: 100%; font-style: normal; }
+.ms-reading-name > [data-roll="down"] > i { bottom: auto; top: 100%; }
+@keyframes ms-roll-up { from { translate: 0 100%; } to { translate: none; } }
+@keyframes ms-roll-down { from { translate: 0 -100%; } to { translate: none; } }
+.ms-reading-name > [data-roll="up"] { position: relative; animation: ms-roll-up 380ms var(--motion-ease) backwards; }
+.ms-reading-name > [data-roll="down"] { position: relative; animation: ms-roll-down 380ms var(--motion-ease) backwards; }
+@media (min-width: 1280px) { .ms-reading { display: none; } }
+/* The contents unroll from under the header. */
+.ms-toc-sheet { inset: 0 0 auto; width: min(100%, 34rem); max-width: none; max-height: none; margin: 0 auto; padding: var(--header-line, 69px) 0 0; border: 0; background: transparent; color: hsl(var(--card-foreground)); }
+.ms-toc-sheet::backdrop { background: rgb(10 24 41 / 0.45); }
+.ms-toc-sheet > div { max-height: calc(100vh - 9.5rem); max-height: calc(100dvh - 9.5rem); overflow-y: auto; overscroll-behavior: contain; padding: 0.5rem var(--page-gutter) 1rem; border-radius: 0 0 1.25rem 1.25rem; background: hsl(var(--card)); box-shadow: 0 24px 48px -20px rgb(10 24 41 / 0.5); }
+@keyframes ms-unroll { from { clip-path: inset(0 0 100% round 0 0 1.25rem 1.25rem); } to { clip-path: inset(0 round 0 0 1.25rem 1.25rem); } }
+dialog[data-ms-unroll][open] { animation: none; }
+dialog[data-ms-unroll][open] > div { animation: ms-unroll 420ms cubic-bezier(0.3, 0.9, 0.25, 1) backwards; }
+
 /* Two opaque bands keep keyboard focus visible on light and dark surfaces.
    This specificity also outranks legacy focus:outline-none/ring utilities.
    Ordinary unfocused shadows and pointer interactions retain their styling. */

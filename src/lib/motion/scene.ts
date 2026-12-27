@@ -10,12 +10,13 @@
 //  - 한꺼번에 움직이는 것은 엔진의 것까지 합쳐 12개다(core.ts 의 같은 셈에 넣고, 조각이 정말 끝날 때 뺀다).
 //    조각이 셋 이상인 큰 장면(직급 계단·연봉표)은 다가올 때 자리를 맡아 두고, 앞의 카드들이 자리 잡을 때까지 잠깐 기다렸다 시작한다.
 //    작은 것(표의 한 줄)은 자리가 모자라면 끝난 모습 그대로다.
+//  - 글 속의 형광펜은 <strong data-ms-pen=""> 하나로 충분하다(장면 표시 없이). 화면에 들어오면 왼쪽에서 오른쪽으로 그어진다.
 //  - data-ms-peek 을 단 상자는 옆으로 더 있으면 한 번 40px 밀렸다 돌아온다 — 손으로 미는 것과 같은 스크롤이라 붙어 있는 칸도 휴대폰의 스크롤 막대도 제대로 보인다.
 import { AD_GAP, adBoxes, calm, hold, holdsAd, MAX_RUNNING, nearAd, rect, runningCount } from "./core";
 import { engine } from "./engine";
 
 const NAME = "data-ms-scene";
-const PIECES = "[data-ms-run],[data-ms-climb],[data-ms-late]";
+const PIECES = "[data-ms-run],[data-ms-climb],[data-ms-late],[data-ms-pen]";
 /** 다가오면 준비하는 거리 / 높이의 이만큼이 보이면 시작한다 */
 const APPROACH = "0px 0px 240px 0px";
 const ENOUGH = 0.5;
@@ -28,7 +29,8 @@ const TRIES = 9;
 /** 표를 옆으로 밀어 보이는 거리 */
 const PEEK = 40;
 
-const count = (el: Element) => el.querySelectorAll(PIECES).length;
+/** 형광펜(data-ms-pen)은 장면이자 조각이다 — 글 속의 태그 하나에 표시도 하나만 단다 */
+const count = (el: Element) => el.querySelectorAll(PIECES).length + Number(el.hasAttribute("data-ms-pen"));
 /** 셈에 넣은 조각을 다 끝나거나 사라졌을 때 뺀다 */
 function track(el: Element, pieces: number) {
   const free = () => hold(-pieces);
@@ -116,7 +118,7 @@ export function watchScenes(root: ParentNode): () => void {
     });
   }, { rootMargin: APPROACH });
 
-  root.querySelectorAll(`[${NAME}]`).forEach((el) => {
+  root.querySelectorAll(`[${NAME}],[data-ms-pen]`).forEach((el) => {
     // 첫 그림부터 CSS 로 움직이는 장면도 끝날 때까지 셈에 든다
     if (el.getAttribute(NAME) !== "load") return near.observe(el);
     hold(count(el));

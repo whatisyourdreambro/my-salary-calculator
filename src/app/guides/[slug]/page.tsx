@@ -10,6 +10,8 @@ import GuideRelatedCalcs from "@/components/GuideRelatedCalcs";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { CalcResultAd, HomeTopAd } from "@/components/AdPlacement";
 import JsonLd from "@/components/JsonLd";
+import LateScenes from "@/components/motion/LateScenes";
+import TableTools from "@/components/TableTools";
 import { speakableLd, articleLd, autoBreadcrumbLd, faqLd } from "@/lib/structuredData";
 import { extractGuideFaqs } from "@/lib/guideFaq";
 import { buildGuideMetadata } from "@/lib/seo";
@@ -114,6 +116,8 @@ export default async function GuidePage({ params: pendingParams }: Props) {
  }),
  ]}
  />
+ <TableTools />
+ <LateScenes />
  <GuidePageClient
  guide={{ ...guide, modifiedDate: getGuideContentDate(guide) }}
  relatedGuides={relatedGuides}

@@ -181,11 +181,11 @@ describe("코드의 한계", () => {
     expect(read("src/lib/motion/fold.ts")).not.toMatch(/preventDefault|\.open = /);
   });
 
-  it("DOM 과 클래스를 바꾸지 않는다 — body 끝에 붙였다 지우는 진행 줄과 불꽃만 예외", () => {
+  it("DOM 과 클래스를 바꾸지 않는다 — body 끝에 붙였다 지우는 진행 줄·불꽃·표 복사 단추만 예외", () => {
     for (const file of engine) {
       const source = read(file).replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
       expect(source, file).not.toMatch(/classList|innerHTML|insertBefore|replaceWith|\.wrap|appendChild|viewTransitionName|willChange/);
-      if (!/(?:progress|burst)\.ts$/.test(file)) expect(source, file).not.toMatch(/createElement|\.append\(|className\s*=/);
+      if (!/(?:progress|burst|copyRow)\.ts$/.test(file)) expect(source, file).not.toMatch(/createElement|\.append\(|className\s*=/);
     }
   });
 
@@ -197,8 +197,14 @@ describe("코드의 한계", () => {
     expect(starter).toContain("requestIdleCallback");
     expect(read("src/app/layout.tsx").match(/<MotionRuntime \/>/g)).toHaveLength(1);
     const sources = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !f.includes("__tests__")).map((f) => `src/${f.replace(/\\/g, "/")}`);
-    // 화면 코드가 바로 불러와도 되는 것은 빈 자리(engine)와, 쓰는 쪽에서만 싣는 flip·burst·scene·swipe 뿐이다
-    for (const file of sources) if (!file.startsWith("src/lib/motion/")) expect(read(file), file).not.toMatch(/^import (?!type).*from "@\/lib\/motion\/(?!engine"|flip"|burst"|scene"|swipe")/m);
+    // 화면 코드가 바로 불러와도 되는 것은 빈 자리(engine)와, 쓰는 쪽에서만 싣는 flip·burst·scene·swipe·reading·room 뿐이다
+    for (const file of sources) if (!file.startsWith("src/lib/motion/")) expect(read(file), file).not.toMatch(/^import (?!type).*from "@\/lib\/motion\/(?!engine"|flip"|burst"|scene"|swipe"|reading"|room")/m);
+    // 따라오는 목차·광고까지의 거리·표 복사는 늦게 받는 조각에서만 부른다
+    const users = (name: string) => sources.filter((file) => !file.startsWith("src/lib/motion/") && new RegExp(`from "@/lib/motion/${name}"`).test(read(file)));
+    expect(users("reading")).toEqual(["src/components/guides/ReadingBar.tsx"]);
+    expect(users("room")).toEqual(["src/lib/listTools.ts"]);
+    expect(users("copyRow")).toEqual([]);
+    for (const file of sources) expect(read(file), file).not.toMatch(/^(?:import|export) (?!type).*from "(?:@\/lib\/listTools|[^"]*\/ReadingBar)"/m);
     // 밀어 닫기는 늦게 받는 메뉴 조각에서만 부른다
     expect(sources.filter((file) => !file.startsWith("src/lib/motion/") && /from "@\/lib\/motion\/swipe"/.test(read(file)))).toEqual(["src/components/header/menuExtras.ts"]);
     for (const file of sources) if (!file.endsWith("menuExtras.ts")) expect(read(file), file).not.toMatch(/^(?:import|export) (?!type).*from "[^"]*menuExtras"/m);

@@ -5,8 +5,9 @@
 // 2026-12-25: 종전 검색은 친 글 전체가 제목에 그대로 있을 때만 찾아 "삼성전자 연봉"·"퇴직금계산기"·"최저임금 2027"·"5000만원"이
 // 모두 0건이었다(자연스러운 말 38개 중 27개). 이제 띄어쓰기를 무시하고, 낱말마다 나눠 찾고, 금액은 연봉·월급 쪽으로 잇는다.
 
-/** 비교용 글자 — 소문자, 띄어쓰기와 이음 기호를 뺀다("퇴직금 계산기" = "퇴직금계산기") */
-export const normalizeSearch = (text: string): string => text.toLowerCase().replace(/[\s·,()/&—–-]/g, "");
+import { normalizeSearch } from "@/lib/normalizeSearch";
+
+export { normalizeSearch };
 
 /** 회사·직업·지역·업계 쪽이 모두 답하는 말 — 이름과 함께 치면 그 이름의 쪽으로 간다 */
 const PAY_WORDS = [

@@ -8,7 +8,7 @@ import { HomeTopAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import GlossaryCard from "./GlossaryCard";
 import JsonLd from "@/components/JsonLd";
-import { normalizeSearch } from "@/lib/searchMatch";
+import { initials } from "@/lib/searchHangul";
 import { autoBreadcrumbLd } from "@/lib/structuredData";
 import GlossaryExplorer, {
   type GlossaryIndexItem,
@@ -33,14 +33,13 @@ function buildDefinedTermSetLd() {
 }
 
 export default function GlossaryPage() {
-  // 경량 검색 인덱스 — 제목/카테고리/검색 키워드만 클라이언트로 전달
+  // 경량 검색 인덱스 — 제목/카테고리/한 줄 뜻/첫소리만 클라이언트로 전달
   // content(96KB 본문)는 제외 — 포함하면 본문 전체가 RSC payload 로 이중 직렬화되어
   // "경량 인덱스" 의도가 무너진다. 검색은 title+summary 로 충분.
-  const index: GlossaryIndexItem[] = glossaryData.map((item) => ({
-    title: item.title,
-    category: item.category,
-    search: normalizeSearch(`${item.title} ${item.summary}`),
-  }));
+  const index: GlossaryIndexItem[] = glossaryData.map((item) => {
+    const first = initials(item.title)[0];
+    return { title: item.title, category: item.category, slug: toGlossarySlug(item.title), summary: item.summary, first: /[a-z]/i.test(first) ? "A~Z" : first };
+  });
 
   // Today's Pick 후보 — 카테고리 고르게 8개 샘플링 (빌드 시 고정)
   const step = Math.max(1, Math.floor(glossaryData.length / 8));
