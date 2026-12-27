@@ -205,19 +205,20 @@ export default function MemeCoinPage() {
                   return (
                     <div
                       key={coin.id}
-                      className="bg-[#161B22] border border-[#30363D] rounded-2xl p-4"
+                      className="relative rounded-2xl border border-[#30363D] bg-[#161B22] p-4"
                       style={{ "--foreground": "0 0% 100%", "--border": "215 12% 26%", "--card": "215 21% 11%" } as CSSProperties}
                     >
                       <div className="flex items-center gap-3">
                         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full" style={{ backgroundColor: `${coin.color}22` }}>
                           <Icon aria-hidden className="w-5 h-5" style={{ color: coin.color }} />
                         </span>
-                        <p className="min-w-0 flex-1">
+                        <p className="min-w-0 flex-1 whitespace-nowrap">
                           <span className="block text-lg font-black leading-6 text-white">{coin.fullName}</span>
                           <span className="block text-xs text-gray-400">변동성 <span className="tracking-widest text-yellow-400">{coin.volatility}</span></span>
                         </p>
-                        <span className={`shrink-0 text-xs font-bold px-2 py-0.5 rounded-full border ${coin.badgeColor}`}>
-                          {coin.badge}
+                        {/* 640~767px 세 칸에서는 이름 옆에 자리가 없다 — 카드 위 모서리에 걸친다 */}
+                        <span className="shrink-0 rounded-full bg-[#161B22] sm:max-lg:absolute sm:max-lg:-top-2.5 sm:max-lg:right-3">
+                          <span className={`block rounded-full border px-2 py-0.5 text-xs font-bold ${coin.badgeColor}`}>{coin.badge}</span>
                         </span>
                       </div>
                       <p className="mt-2 break-keep text-sm leading-5 text-gray-300 sm:min-h-[3.75rem]">{coin.desc}</p>

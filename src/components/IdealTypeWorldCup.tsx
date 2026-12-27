@@ -200,7 +200,7 @@ function ContenderCard({ company, onClick, position, state }: { company: Worldcu
  {/* 고르면 고른 카드는 커지며 빛나고, 다른 카드는 기울며 물러난다 */}
  <div
  data-state={state ?? undefined}
- className={`${styles.contender} group relative h-full overflow-hidden rounded-3xl border-2 ${position === "left" ? "border-electric/30 bg-gradient-to-br from-primary/20 to-blue-600/5" : "border-red-500/30 bg-gradient-to-br from-red-500/15 to-red-600/5"} hover:border-primary`}
+ className={`${styles.contender} group relative h-full cursor-pointer overflow-hidden rounded-3xl border-2 ${position === "left" ? "border-electric/30 bg-gradient-to-br from-primary/20 to-blue-600/5" : "border-red-500/30 bg-gradient-to-br from-red-500/15 to-red-600/5"} hover:border-primary`}
  >
  <div className={`flex h-full flex-col items-center justify-center p-4 text-center md:p-8 ${position === "left" ? "max-md:pt-11" : ""}`}>
  <div aria-hidden="true" className="mb-2 text-5xl transition-transform duration-300 group-hover:scale-110 md:mb-8 md:text-8xl">

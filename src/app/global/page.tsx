@@ -256,7 +256,7 @@ export default function GlobalPayPage() {
               나라별 평균 연봉 순위
             </h1>
             {/* 한 덩어리 글로 둔다 — 값마다 글 조각이 나뉘면 웹 글꼴이 도착할 때 화면 밀림(CLS)이 커진다(2026-12-25) */}
-            <p className="mt-2 text-[15px] leading-6 text-foreground lg:mt-4 lg:text-base lg:leading-7">
+            <p className="mt-1.5 text-[15px] leading-6 text-foreground lg:mt-4 lg:text-base lg:leading-7">
               {keepAmounts(`한국의 평균 연봉은 ${manwon(korea.won)}(2025년)으로 OECD ${PLACES}개국 가운데 ${korea.rankWon}위입니다. 가장 높은 ${top.name}는 ${manwon(top.won)}, 미국은 ${manwon(usa.won)}, 일본은 ${manwon(japan.won)}입니다. 물가를 맞춰 비교하면 한국은 ${korea.rankPpp}위입니다.`)}
             </p>
             <div className="hidden lg:block">
