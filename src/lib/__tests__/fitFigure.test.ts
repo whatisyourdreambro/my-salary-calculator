@@ -23,10 +23,11 @@ describe("fitFigure", () => {
 
   it("쓰는 곳은 줄바꿈을 막고 줄 높이를 고정한다 — 금액이 바뀌어도 아래 광고가 움직이지 않는다", () => {
     const users = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".tsx") && read(join("src", file)).includes("var(--fit)"));
-    expect(users.length).toBeGreaterThanOrEqual(6);
+    // 2026-12-27: 계산기들은 공용 답 판(AnswerHead·ToolAnswer)을 거쳐 쓴다
+    expect(users.length).toBeGreaterThanOrEqual(2);
     for (const file of users) for (const [line] of read(join("src", file)).matchAll(/^.*var\(--fit\).*$/gm)) {
       expect(line, file).toContain("whitespace-nowrap");
-      expect(line, file).toContain("leading-[3rem]");
+      expect(line, file).toMatch(/leading-(?:\[[\d.]+rem\]|\d+)/);
       expect(line, file).toContain("fitFigure(");
     }
   });

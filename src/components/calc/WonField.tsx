@@ -8,6 +8,7 @@
 //  - 값은 종전처럼 글("48,000,000")로 주고받는다. plain 은 쉼표 없는 숫자(일수·%·년).
 //  - 칸 오른쪽에 금액을 말로 되읽고, 아래 테두리의 손잡이를 밀 수 있다. 칸 사이는 24px(gap-y-6) 이상 — 손잡이의 아래 절반이 나온다.
 //  - 높이 80px: 종전 칸(86px)보다 낮아 아래 광고가 내려가지 않는다.
+import type { CSSProperties } from "react";
 import Slider from "@/components/calc/Slider";
 import NumberInput from "@/components/NumberInput";
 import { readAmount, readBack, room } from "@/lib/moneyWords";
@@ -45,10 +46,10 @@ export default function WonField({ id, label, value, onChange, min = 0, max, ste
       <label htmlFor={id} className="mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue dark:text-canvas-300">{label}</label>
       <div className="relative">
         <NumberInput id={id} type="text" inputMode={plain ? "decimal" : "numeric"} allowNegative={false} enterKeyHint="done"
-          readText={plain ? undefined : readAmount(max)} value={value} onChange={(e) => onChange(tidy(e.target.value))} placeholder={placeholder} style={{ paddingRight: `${room(say)}rem` }}
+          readText={plain ? undefined : readAmount(max)} value={value} onChange={(e) => onChange(tidy(e.target.value))} placeholder={placeholder} style={{ "--room": `${room(say)}rem` } as CSSProperties}
           aria-label={label} aria-describedby={describedBy}
-          className={`w-full rounded-xl py-3 font-black leading-7 tabular-nums transition focus:outline-none focus:ring-2 focus:ring-electric/50 ${tight ? "pl-3 text-base" : "pl-4 text-xl"} ${strong ? "border-2 border-electric bg-accent text-link" : "border border-canvas-200 bg-canvas-50 text-navy dark:border-canvas-700 dark:bg-canvas-800 dark:text-canvas-50"}`} />
-        <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[13px] font-bold text-muted-blue dark:text-canvas-300">{say}</span>
+          className={`w-full rounded-xl py-3 font-black leading-7 tabular-nums transition focus:outline-none focus:ring-2 focus:ring-electric/50 ${tight ? "pl-3 pr-2 text-base min-[360px]:pr-[var(--room)]" : "pl-4 pr-[var(--room)] text-xl"} ${strong ? "border-2 border-electric bg-accent text-link" : "border border-canvas-200 bg-canvas-50 text-navy dark:border-canvas-700 dark:bg-canvas-800 dark:text-canvas-50"}`} />
+        <span className={`pointer-events-none absolute inset-y-0 right-3.5 items-center text-[13px] font-bold text-muted-blue dark:text-canvas-300 ${tight ? "hidden min-[360px]:flex" : "flex"}`}>{say}</span>
         <Slider edge quiet label={label} value={amount} min={min} max={max} step={step} text="" onChange={(v) => onChange(plain ? String(v) : v.toLocaleString("ko-KR"))} />
       </div>
     </div>

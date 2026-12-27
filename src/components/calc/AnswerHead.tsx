@@ -29,16 +29,20 @@ interface AnswerHeadProps {
   still?: boolean;
   /** 넓은 화면에서 두 단으로 놓인 좁은 판(안쪽 21rem 안팎) — 금액을 판 너비에 맞춘다 */
   narrow?: boolean;
+  /** 위아래 여백을 줄인 판 — 아래에 막대와 한 줄이 더 붙어 종전 높이를 넘을 때 */
+  dense?: boolean;
+  /** 휴대폰 화면 너비에서 금액이 쓸 수 없는 만큼(rem) — 쪽 여백 2 + 판 여백 2.5. 여백 있는 카드 안에 든 판이면 더한다 */
+  around?: number;
   children?: ReactNode;
 }
 
-export default function AnswerHead({ id, label, live = label, text, sub, tone = "blue", ask = "얼마일까요?", still, narrow, children }: AnswerHeadProps) {
+export default function AnswerHead({ id, label, live = label, text, sub, tone = "blue", ask = "얼마일까요?", still, narrow, dense, around = 5, children }: AnswerHeadProps) {
   const box = useRef<HTMLDivElement>(null);
   useShow(box, text);
   return (
-    <div ref={box} className="px-5 py-6 text-center text-white" style={{ background: `linear-gradient(135deg, ${TONES[tone]})` }}>
+    <div ref={box} className={`px-5 text-center text-white ${dense ? "py-4" : "py-6"}`} style={{ background: `linear-gradient(135deg, ${TONES[tone]})` }}>
       <p className="ms-ask mb-1 text-[13px] font-bold leading-5 text-white/90" data-mid="" data-ask={ask}>{label}</p>
-      <p id={id} role="status" className={`scroll-mt-44 whitespace-nowrap text-[length:var(--fit)] font-black leading-[3rem] tracking-tight ${narrow ? "sm:text-5xl lg:text-[length:min(3rem,calc(20rem/var(--em)))]" : "sm:text-6xl sm:leading-[3.75rem]"}`} style={fitFigure(text, 5)}><Reels text={text} /></p>
+      <p id={id} role="status" className={`scroll-mt-44 whitespace-nowrap text-[length:var(--fit)] font-black leading-[3rem] tracking-tight ${narrow ? "sm:text-5xl lg:text-[length:min(3rem,calc(20rem/var(--em)))]" : "sm:text-6xl sm:leading-[3.75rem]"}`} style={fitFigure(text, around)}><Reels text={text} /></p>
       <p className="mt-1 text-sm font-bold leading-5 text-white/90">{sub}</p>
       {children}
       {!still && <LiveAnswer to={id} label={live} text={text} />}

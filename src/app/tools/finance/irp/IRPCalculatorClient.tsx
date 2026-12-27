@@ -5,8 +5,10 @@
 import { useId, useState, useMemo } from "react";
 import { Info } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
-import NumberInput from "@/components/NumberInput";
-import AnimatedNumber from "@/components/AnimatedNumber";
+import AnswerHead from "@/components/calc/AnswerHead";
+import WonField from "@/components/calc/WonField";
+import Meter from "@/components/motion/Meter";
+import { digits, grouped } from "@/lib/moneyWords";
 
 export default function IRPCalculatorClient() {
  const fieldId = useId();
@@ -21,63 +23,31 @@ export default function IRPCalculatorClient() {
  const taxCredit = Math.round(deductibleBase * rate);
  return { deductibleBase, taxCredit, rate };
  }, [salary, irpAmount, pensionAmount]);
+ const left = 9000000 - result.deductibleBase;
 
  return (
- <div className="bg-white border border-canvas rounded-2xl p-8 shadow-sm">
+ <div className="bg-white border border-canvas rounded-2xl p-5 shadow-sm sm:p-8">
  <div className="space-y-6">
- <div>
- <label htmlFor={`${fieldId}-salary`} className="block text-xs font-bold text-faint-blue mb-2 uppercase tracking-widest">연간 총급여 (원)</label>
- <NumberInput
- id={`${fieldId}-salary`}
- allowNegative={false}
- type="number"
- value={salary}
- onChange={e => setSalary(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3 text-navy font-bold text-lg focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
- />
- <p className="text-xs text-faint-blue mt-1">
- 세액공제율: <strong className="text-primary">{salary <= 55000000 ? "16.5%" : "13.2%"}</strong> ({salary <= 55000000 ? "총급여 5,500만원 이하" : "총급여 5,500만원 초과"})
+ <div className="relative">
+ <WonField id={`${fieldId}-salary`} label="연간 총급여 (원)" value={grouped(salary)} onChange={v => setSalary(digits(v))} max={150_000_000} step={1_000_000} describedBy={`${fieldId}-rate`} />
+ <p id={`${fieldId}-rate`} className="absolute right-0 top-0 text-xs leading-5 text-muted-blue">
+ {salary <= 55000000 ? "5,500만원 이하" : "5,500만원 초과"} · 공제율 <strong className="text-primary">{salary <= 55000000 ? "16.5%" : "13.2%"}</strong>
  </p>
  </div>
- <div className="grid grid-cols-2 gap-4">
- <div>
- <label htmlFor={`${fieldId}-irp`} className="block text-xs font-bold text-faint-blue mb-2 uppercase tracking-widest">IRP 공제 대상 납입액 (900만원 한도)</label>
- <NumberInput
- id={`${fieldId}-irp`}
- allowNegative={false}
- type="number"
- value={irpAmount}
- max={9000000}
- onChange={e => setIrpAmount(Math.min(9000000, Number(e.target.value)))}
- className="w-full border border-canvas rounded-xl px-4 py-3 text-navy font-bold focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
- />
- </div>
- <div>
- <label htmlFor={`${fieldId}-pension`} className="block text-xs font-bold text-faint-blue mb-2 uppercase tracking-widest">연금저축 공제 대상 납입액 (600만원 한도)</label>
- <NumberInput
- id={`${fieldId}-pension`}
- allowNegative={false}
- type="number"
- value={pensionAmount}
- max={6000000}
- onChange={e => setPensionAmount(Math.min(6000000, Number(e.target.value)))}
- className="w-full border border-canvas rounded-xl px-4 py-3 text-navy font-bold focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
- />
- </div>
+ {/* 이름이 두 줄이 되는 폭이 있어 칸의 아래끝을 맞춘다 */}
+ <div className="grid grid-cols-2 items-end gap-3 sm:gap-4">
+ <WonField id={`${fieldId}-irp`} label="IRP 공제 대상 납입액 (900만원 한도)" value={grouped(irpAmount)} onChange={v => setIrpAmount(Math.min(9000000, digits(v)))} max={9_000_000} step={100_000} tight strong />
+ <WonField id={`${fieldId}-pension`} label="연금저축 공제 대상 납입액 (600만원 한도)" value={grouped(pensionAmount)} onChange={v => setPensionAmount(Math.min(6000000, digits(v)))} max={6_000_000} step={100_000} tight />
  </div>
  </div>
 
  {/* Result */}
- <div
- className="mt-8 px-4 py-8 sm:px-8 bg-primary rounded-xl text-center"
- >
- <p className="text-primary-foreground/70 text-sm font-bold uppercase tracking-widest mb-2">예상 세액공제액</p>
- <p className="text-3xl min-[380px]:text-4xl sm:text-5xl font-black text-navy tracking-tight">
- <AnimatedNumber value={result.taxCredit} suffix="원" />
- </p>
- <p className="text-primary-foreground/70 text-sm mt-2">
- 공제 대상 납입액: {result.deductibleBase.toLocaleString('ko-KR')}원 × {(result.rate * 100).toFixed(1)}%
- </p>
+ <div className="mt-6 overflow-hidden rounded-xl">
+ <AnswerHead dense around={7.5} id="irp-credit" label="예상 세액공제액" live="세액공제" text={`${result.taxCredit.toLocaleString("ko-KR")}원`}
+ sub={<>공제 대상 납입액: {result.deductibleBase.toLocaleString("ko-KR")}원 × {(result.rate * 100).toFixed(1)}%</>}>
+ <Meter value={result.deductibleBase / 9000000} color="#fff" className="!mt-3 !h-2 !bg-white/25" />
+ <p className="mt-1.5 text-[13px] font-bold text-white/90">{left > 0 ? `한도까지 ${(left / 10000).toLocaleString("ko-KR")}만원 — 다 채우면 ${Math.round(9000000 * result.rate).toLocaleString("ko-KR")}원` : "연 900만원 한도를 다 채웠습니다"}</p>
+ </AnswerHead>
  </div>
 
  {/* 결과 직하 광고 */}
