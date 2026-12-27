@@ -303,7 +303,7 @@ export default function YearEndTax2027HubPage() {
               ))}
               , <time dateTime={YEAR_END_REFORM_2027.checkedOn}>2026년 12월 25일</time> 확인. 전체 내용은{" "}
               <Link href="/tax-reform-2026" className="font-bold text-electric hover:underline">
-                2026 세법개정 총정리
+                2027년 달라지는 제도
               </Link>
               에서 확인하세요.
             </p>

@@ -9,9 +9,15 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { RENT_CREDIT_2026 } from "@/lib/taxConstants2026";
 
+/** /tax-reform-2026 은 2026-12-27 부터 세 파일로 나뉜다: 쪽, 마지막 광고 아래의 긴 글, 날짜순 표의 자료 */
+const FILES: Record<string, string[]> = {
+  "tax-reform-2026": ["src/app/tax-reform-2026/page.tsx", "src/app/tax-reform-2026/ReformMore.tsx", "src/lib/changes2027.ts"],
+};
 /** 주석을 뺀 소스 — 정부안 단계 기록은 주석에만 남아 있어도 된다 */
 const src = (route: string) =>
-  readFileSync(resolve(process.cwd(), `src/app/${route}/page.tsx`), "utf8")
+  (FILES[route] ?? [`src/app/${route}/page.tsx`])
+    .map((file) => readFileSync(resolve(process.cwd(), file), "utf8"))
+    .join("\n")
     .replace(/\r\n/g, "\n")
     .replace(/\{?\/\*[\s\S]*?\*\/\}?/g, "")
     .replace(/^\s*\/\/.*$/gm, "");

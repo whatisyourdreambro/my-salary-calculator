@@ -303,8 +303,9 @@ describe("레지스트리 전체 — 대상·문구 규칙", () => {
   it("링크 대상은 실제 라우트이고 URL 원장 사이트맵에 있다", () => {
     const ledger = JSON.parse(read("scripts/url-ledger.snapshot.json")) as { sitemap: string[] };
     for (const { href } of items()) {
-      expect(routeExists(href), href).toBe(true);
-      expect(ledger.sitemap, href).toContain(href);
+      const [route] = href.split("#"); // 쪽 안의 구역으로 바로 가는 링크(2026-12-27, 배당 줄 → /tax-reform-2026#already-2026)
+      expect(routeExists(route), href).toBe(true);
+      expect(ledger.sitemap, href).toContain(route);
     }
   });
 

@@ -89,7 +89,7 @@
     { "url": "/calc/hanwha-aerospace-bonus", "cluster": "bonus", "events": ["E11"], "peak": "2027-01~2027-02", "lastmodHandle": { "kind": "bonus-engine", "ref": "BONUS_ENGINE_REVIEW_DATE" }, "feeds": [], "status": "live" },
     { "url": "/calc/kepco-bonus", "cluster": "bonus", "events": [], "peak": "2027-06", "lastmodHandle": { "kind": "bonus-engine", "ref": "BONUS_ENGINE_REVIEW_DATE" }, "feeds": [], "status": "live" },
 
-    { "url": "/tax-reform-2026", "cluster": "year-end", "events": ["E3"], "peak": "2026-12", "lastmodHandle": { "kind": "route-override", "ref": "/tax-reform-2026" }, "feeds": [], "status": "live" },
+    { "url": "/tax-reform-2026", "cluster": "year-end", "events": ["E1b", "E3", "E6", "E8"], "peak": "2026-12~2027-01", "lastmodHandle": { "kind": "route-override", "ref": "/tax-reform-2026" }, "feeds": [], "status": "live" },
     { "url": "/year-end-tax", "cluster": "year-end", "events": ["E0", "E3", "E9", "E12"], "peak": "2027-01", "lastmodHandle": { "kind": "route-override", "ref": "/year-end-tax" }, "feeds": ["rss-tables"], "status": "live" },
     { "url": "/year-end-tax-preview", "cluster": "year-end", "events": ["E0", "E9"], "peak": "2026-11~2026-12", "lastmodHandle": { "kind": "route-override", "ref": "/year-end-tax-preview" }, "feeds": ["rss-tables"], "status": "live" },
     { "url": "/year-end-tax-2027", "cluster": "year-end", "events": ["E0", "E3", "E6"], "peak": "2026-12~2027-02", "lastmodHandle": { "kind": "route-override", "ref": "/year-end-tax-2027" }, "feeds": ["rss-tables"], "status": "live" },

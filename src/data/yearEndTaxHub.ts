@@ -140,7 +140,7 @@ export const YEAR_END_MORE_TOOLS: YearEndStepEntry[] = [
   { href: "/calc/january-bonus", title: "13월의 월급 시뮬레이터", desc: "환급 예상액 미리 보기", kind: "calculator" },
   { href: "/tools/finance/irp", title: "IRP·연금저축 세액공제 계산기", desc: "12월 31일 납입분까지 공제", kind: "calculator" },
   { href: "/calc/smb-income-tax-break", title: "중소기업 취업자 소득세 감면 계산기", desc: "청년 90%·감면 한도 반영", kind: "calculator" },
-  { href: "/tax-reform-2026", title: "2026 세법개정 총정리", desc: "2027년 귀속부터 달라지는 공제", kind: "guide" },
+  { href: "/tax-reform-2026", title: "2027년 달라지는 제도", desc: "2027년 귀속부터 달라지는 공제", kind: "guide" },
 ];
 
 /** 항목별 자세한 글 — 허브의 마지막 광고 아래 목록 전용(2026-12-25). 다른 쪽에서 거의 잇지 않던 시즌 글만 모았다. */
