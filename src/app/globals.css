@@ -663,18 +663,18 @@ footer .ms-logo-bar { animation: none; }
 .ms-pile > i[data-off] { opacity: 0; translate: 0 -2.5rem; }
 [data-wait] .ms-pile > i { opacity: 0; transition: none; }
 @keyframes ms-cash-fall { from { opacity: 0; translate: 0 -4rem; } 40% { opacity: 1; } to { opacity: 1; translate: none; } }
-[data-show] .ms-pile > i:not([data-off]) { animation: ms-cash-fall 340ms var(--motion-spring) calc(var(--i) * 70ms) backwards; }
+[data-show] .ms-pile > i:not([data-off]) { animation: ms-cash-fall 320ms var(--motion-spring) calc(var(--i) * 80ms) backwards; }
 /* The tax share lands on the pile with the rest, then lifts off and crosses over in one piece. */
 @keyframes ms-cash-side { from, 24% { translate: calc(var(--w) - 100cqw) 0; } to { translate: none; } }
 @keyframes ms-cash-lift { from { transform: translateY(calc(var(--u) * -7 * var(--n))); } 24%, 52% { transform: translateY(calc(var(--u) * -7 * var(--n) - 1rem)); } to { transform: none; } }
-[data-show] .ms-pile[data-tax] > i:not([data-off]) { animation-delay: calc((var(--n) + var(--i)) * 70ms); }
-[data-show] .ms-pile[data-tax] { animation: ms-cash-side 700ms ease-in-out calc((var(--n) + var(--t)) * 70ms + 300ms) backwards, ms-cash-lift 700ms ease-in-out calc((var(--n) + var(--t)) * 70ms + 300ms) backwards; }
+[data-show] .ms-pile[data-tax] > i:not([data-off]) { animation-delay: calc((var(--n) + var(--i)) * 80ms); }
+[data-show] .ms-pile[data-tax] { animation: ms-cash-side 700ms ease-in-out calc((var(--n) + var(--t)) * 80ms + 280ms) backwards, ms-cash-lift 700ms ease-in-out calc((var(--n) + var(--t)) * 80ms + 280ms) backwards; }
 @keyframes ms-spark { from { opacity: 0; scale: 0; } 45% { opacity: 1; scale: 1; } to { opacity: 0; scale: none; } }
 .ms-pile > b { position: absolute; left: calc(var(--w) / 2 + (var(--i) - 0.7) * 1.9rem); bottom: calc(var(--u) * 7 * var(--n) + 1.4rem - var(--i) * 0.55rem); width: 1rem; height: 1rem; background: #f5b301; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); opacity: 0; animation: ms-spark 620ms ease-out calc(320ms + var(--i) * 120ms); }
 [data-wait] .ms-pile > b { animation: none; }
-[data-show] .ms-pile > b { animation-delay: calc((var(--n) + var(--t)) * 70ms + 860ms + var(--i) * 120ms); }
+[data-show] .ms-pile > b { animation-delay: calc((var(--n) + var(--t)) * 80ms + 840ms + var(--i) * 120ms); }
 /* What was taken away is named once the orange stack has landed. */
-[data-show] .ms-cash-note { animation: ms-appear 320ms var(--motion-ease) 1240ms backwards; }
+[data-show] .ms-cash-note { animation: ms-appear 320ms var(--motion-ease) 1440ms backwards; }
 /* On paper nothing waits to be seen. */
 @media print { [data-wait] .ms-pile > i:not([data-off]) { opacity: 1; } [data-wait] .ms-reels > i::before { transform: translateY(calc(var(--d, 0) * -10%)); } }
 /* The result of a simple calculator (src/components/SimpleCalculatorView.tsx). When it is seen for the first time a board with the

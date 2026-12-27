@@ -387,7 +387,7 @@ export default function SkHynixBonusClient() {
             )}
           </p>
           <SplitBar pour className="h-3.5" parts={timeline.map((row, i) => ({ label: `${row.when} ${row.what}`, value: row.amount, color: WHEN_COLORS[payoutMode === "stock100" ? i + 1 : payoutMode === "old" && i > 0 ? i + 1 : i] }))} />
-          <ul className="mt-1.5 min-[560px]:grid min-[560px]:grid-cols-2 min-[560px]:gap-x-8 lg:block">
+          <ul data-ms-still="" className="mt-1.5 min-[560px]:grid min-[560px]:grid-cols-2 min-[560px]:gap-x-8 lg:block">
             {timeline.map((row, i) => (
               <li key={row.when + row.what} className="flex items-center gap-2.5 py-1 text-sm leading-5">
                 <i aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: WHEN_COLORS[payoutMode === "stock100" ? i + 1 : payoutMode === "old" && i > 0 ? i + 1 : i] }} />

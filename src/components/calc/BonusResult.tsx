@@ -73,7 +73,7 @@ export default function BonusResult({ title = "내 성과급 계산 결과", gro
 
       {children}
 
-      <details className="group mt-1 text-sm">
+      <details data-ms-still="" className="group mt-1 text-sm">
         <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 font-bold text-faint [&::-webkit-details-marker]:hidden">{taxTitle}<Chevron /></summary>
         <dl className="grid gap-x-8 rounded-xl bg-white px-4 sm:grid-cols-2 lg:grid-cols-1">
           {cuts.map(([label, value]) => (
