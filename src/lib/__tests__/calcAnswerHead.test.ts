@@ -1,4 +1,5 @@
 // 계산기가 함께 쓰는 입력 칸과 답 판 (2026-12-27, 구역 D)
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -44,6 +45,14 @@ describe("입력 칸(WonField)", () => {
 });
 
 describe("답 판(AnswerHead)", () => {
+  it("머리글 밑에 뜨는 답은 어디서나 기다리는 상자(data-wait) 밖에 있다 — 안에 있으면 드럼이 0 에 서서 '0,000,000원'으로 보인다", () => {
+    const source = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+    const head = source("src/components/calc/AnswerHead.tsx");
+    expect(head.indexOf("<LiveAnswer to=")).toBeGreaterThan(head.lastIndexOf("</div>"));
+    // useShow 로 기다리는 상자를 만드는 다른 부품에는 뜨는 답이 들어 있지 않다
+    for (const file of ["calc/BonusScene", "calc/ResultPicture"]) expect(source(`src/components/${file}.tsx`)).not.toContain("<LiveAnswer");
+    expect(source("src/app/globals.css")).toContain("[data-wait] .ms-reels > i::before { transform: none; }");
+  });
   const head = (text: string, tone?: "blue" | "green" | "red" | "gray") => renderToStaticMarkup(createElement(AnswerHead, { id: "net", label: "실수령", text, sub: "세전 100만원", tone }));
   it("답은 처음부터 글로 있고 한 줄이며, 물음은 장식이다", () => {
     const html = head("1,166,865원");

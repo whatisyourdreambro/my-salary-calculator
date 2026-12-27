@@ -40,12 +40,15 @@ export default function AnswerHead({ id, label, live = label, text, sub, tone = 
   const box = useRef<HTMLDivElement>(null);
   useShow(box, text);
   return (
-    <div ref={box} className={`px-5 text-center text-white ${dense ? "py-4" : "py-6"}`} style={{ background: `linear-gradient(135deg, ${TONES[tone]})` }}>
-      <p className="ms-ask mb-1 text-[13px] font-bold leading-5 text-white/90" data-mid="" data-ask={ask}>{label}</p>
-      <p id={id} role="status" className={`scroll-mt-44 whitespace-nowrap text-[length:var(--fit)] font-black leading-[3rem] tracking-tight ${narrow ? "sm:text-5xl lg:text-[length:min(3rem,calc(20rem/var(--em)))]" : dense ? "sm:text-5xl sm:leading-[3rem]" : "sm:text-6xl sm:leading-[3.75rem]"}`} style={fitFigure(text, around)}><Reels text={text} /></p>
-      <p className="mt-1 text-sm font-bold leading-5 text-white/90">{sub}</p>
-      {children}
+    <>
+      <div ref={box} className={`px-5 text-center text-white ${dense ? "py-4" : "py-6"}`} style={{ background: `linear-gradient(135deg, ${TONES[tone]})` }}>
+        <p className="ms-ask mb-1 text-[13px] font-bold leading-5 text-white/90" data-mid="" data-ask={ask}>{label}</p>
+        <p id={id} role="status" className={`scroll-mt-44 whitespace-nowrap text-[length:var(--fit)] font-black leading-[3rem] tracking-tight ${narrow ? "sm:text-5xl lg:text-[length:min(3rem,calc(20rem/var(--em)))]" : dense ? "sm:text-5xl sm:leading-[3rem]" : "sm:text-6xl sm:leading-[3.75rem]"}`} style={fitFigure(text, around)}><Reels text={text} /></p>
+        <p className="mt-1 text-sm font-bold leading-5 text-white/90">{sub}</p>
+        {children}
+      </div>
+      {/* 판 밖에 둔다: 판이 화면 밖에서 기다리는 동안(data-wait) 그 안의 드럼은 모두 0 에 서 있다 — 안에 두면 뜨는 답이 "0,000,000원"이 된다 */}
       {!still && <LiveAnswer to={id} label={live} text={text} />}
-    </div>
+    </>
   );
 }
