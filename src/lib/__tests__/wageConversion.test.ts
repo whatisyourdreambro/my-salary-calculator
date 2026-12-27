@@ -67,7 +67,7 @@ describe("SI-07 — 퀵 계산기 표시 공식 = compute", () => {
     expect(def.caveats?.join("\n") ?? "").not.toContain("원본을 조회하지 않고");
     // 기본값(월 400만·가족 1명) = 별표2 표 금액 195,960원 (2026-11-15 실측)
     expect(result.primary.value).toBe(195960);
-    expect(secondaryValues(result)).toEqual([19596, 2351520, 235152, 215556]);
+    expect(secondaryValues(result)).toEqual([19590, 2351520, 235080, 215550]); // 지방소득세도 10원 미만은 버린다(2026-12-27)
   });
 
   it("severance-pay-quick: 월급 × 근속연수 간이식 + 정밀 계산기 안내", () => {

@@ -107,7 +107,7 @@ describe("simple-calc-b01-F01 — 근로소득세 간편 계산 = 2026 별표2 �
     const r = eit().compute({ monthly, dependents });
     expect(r.primary.value).toBe(withholdingIncomeTax2026(monthly, dependents, 0));
     expect(r.primary.value).toBe(expected);
-    const local = Math.round(expected * 0.1);
+    const local = Math.floor(expected / 100) * 10; // 지방소득세도 10원 미만은 버린다(지방회계법 제55조, 2026-12-27)
     expect((r.secondary ?? []).map((x) => x.value)).toEqual([local, expected * 12, local * 12, expected + local]);
   });
   it("결과 줄 구성 4줄 유지, 라벨은 종전과 같거나 짧고 안내문은 더 짧다 (결과 칸, CalcResultAd 위)", () => {
@@ -134,10 +134,10 @@ describe("simple-calc-b01-F01 — 근로소득세 간편 계산 = 2026 별표2 �
     expect(c.caveats?.[0]).toBe("결과는 간이세액표의 월 원천징수액이며, 연말정산 결정세액은 실제 공제 내역에 따라 이와 달라집니다.");
     notWider(c.caveats?.[0] ?? "", "국세청 간이세액표 원본을 조회하지 않고 산정 구조를 근사한 값이라, 같은 월급이라도 실제 표의 금액과 차이가 날 수 있습니다.", "caveat 1");
     const paras = (c.details ?? "").split("\n\n");
-    expect(paras[1]).toContain("월 원천징수 추정은 195,960원, 월 지방소득세(소득세의 10%)는 19,596원입니다.");
+    expect(paras[1]).toContain("월 원천징수 추정은 195,960원, 월 지방소득세(소득세의 10%)는 19,590원입니다.");
     // 리뷰(2026-11-15): 연 원천징수 합계 …, 연 지방소득세 합계 … 문구는 keep-all 줄바꿈에서 폭 약 16.7~17.2em·18.4~18.9em
     // (뷰포트 약 337~345px·364~372px)에서 한 줄 늘었다. 연 단위로는 뒤 연·합계 반복을 빼 전 구간에서 줄 수가 종전 이하.
-    expect(paras[1]).toContain("연 단위로는 원천징수 2,351,520원, 지방소득세 235,152원이고 월 세금 합계는 215,556원입니다.");
+    expect(paras[1]).toContain("연 단위로는 원천징수 2,351,520원, 지방소득세 235,080원이고 월 세금 합계는 215,550원입니다.");
     notWider(
       paras[1],
       "기본 입력값 월 급여 4,000,000원, 부양가족 수 1명을 넣으면 월 원천징수 추정은 190,125원, 월 지방소득세(소득세의 10%)는 19,013원입니다. 연 단위로는 연 과세표준 추정 28,010,000원에 연 결정세액 추정 2,281,500원, 연 지방소득세 추정 228,150원이 나옵니다.",
@@ -152,7 +152,7 @@ describe("simple-calc-b01-F01 — 근로소득세 간편 계산 = 2026 별표2 �
   });
   it("설명문은 간이세액표를 국세청 고시라고 하지 않는다 (소득세법 시행령 별표 2) — 메타는 calcDescriptionFreeze 가 고정", () => {
     const c = eit();
-    expect(c.description).toBe("월 급여 → 간이세액표 기반 원천징수액");
+    expect(c.description).toBe("월급에서 떼는 세금, 간이세액표");
     expect(c.explanation?.startsWith("근로소득세는 매월 급여에서 원천징수되는 세금으로, 간이세액표 기준")).toBe(true);
   });
 });

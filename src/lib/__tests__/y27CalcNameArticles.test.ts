@@ -2,11 +2,19 @@
 import { describe, expect, it } from "vitest";
 import { html as withholdingHtml } from "@/components/calc-articles/freelancer-yearly-quick";
 import { html as hourlyHtml } from "@/components/calc-articles/hourly-to-yearly";
+import { html as dailyHtml } from "@/components/calc-articles/daily-pay";
+import { html as taxHtml } from "@/components/calc-articles/earned-income-tax-quick";
+import { html as costHtml } from "@/components/calc-articles/employee-cost-quick";
+import { html as nightHtml } from "@/components/calc-articles/night-shift-pay-quick";
+import { html as overtimeHtml } from "@/components/calc-articles/overtime-pay-quick";
+import { html as severanceHtml } from "@/components/calc-articles/severance-pay-quick";
 import { html as prorateHtml } from "@/components/calc-articles/unpaid-leave-budget";
+import { html as weekendHtml } from "@/components/calc-articles/weekend-pay-quick";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { hourlyPay } from "@/lib/hourlyPay";
 import { prorate } from "@/lib/proratedPay";
 import { calcIncomeTax2026 } from "@/lib/taxConstants2026";
+import { defaultInputsOf, getCalculatorBySlug } from "@/lib/simpleCalculators";
 import { withheld } from "@/lib/withholding";
 
 const won = (n: number) => `${Math.round(n).toLocaleString("ko-KR")}원`;
@@ -83,5 +91,75 @@ describe("월급 일할계산기 글", () => {
       expect(new Date(Date.UTC(2027, 0, parseInt(name, 10))).getUTCDay(), name).toBe(1); // 월요일
     }
     expect(prorateHtml).toContain(`31일인 달은 ${won(3_000_000 / 31)}, 28일인 2월은 ${won(3_000_000 / 28)}`);
+  });
+});
+
+/** "223만 6,300원" → 2236300 */
+const wonOf = (text: string) => { const [, man, rest] = /^(?:([\d,]+)만\s?)?([\d,]+)?원$/.exec(text)!; return Number((man ?? "0").replace(/,/g, "")) * 10_000 + Number((rest ?? "0").replace(/,/g, "")); };
+const run = (slug: string, inputs: Record<string, number>) => {
+  const calc = getCalculatorBySlug(slug)!, out = calc.compute({ ...defaultInputsOf(calc, "2027-01-02"), ...inputs });
+  return [out.primary.value, ...out.secondary!.map((row) => row.value)];
+};
+
+describe("야간·야근·휴일 수당 글 — 표는 계산기의 값이다", () => {
+  it("야간수당", () => {
+    for (const [salary, hour, one, eight] of table(nightHtml, 0)) {
+      const out = run("night-shift-pay-quick", { hourly: wonOf(salary), hours: 8 });
+      expect([hour, one, eight], salary).toEqual([won(out[3]), won(run("night-shift-pay-quick", { hourly: wonOf(salary), hours: 1 })[1]), won(out[1])]);
+    }
+    expect(nightHtml).toContain(`야근 1시간은 ${won(run("night-shift-pay-quick", { hourly: 3_000_000, hours: 1 })[2])}`);
+  });
+  it("야근수당 — 6시 퇴근, 11시까지: 3시간은 1.5배, 1시간은 2배", () => {
+    for (const [salary, hour, one, late, month] of table(overtimeHtml, 0)) {
+      const out = run("overtime-pay-quick", { hourly: wonOf(salary), hours: 1 });
+      expect([hour, one, late, month], salary).toEqual([won(out[3]), won(out[0]), won(out[2]), won(run("overtime-pay-quick", { hourly: wonOf(salary), hours: 20 })[0])]);
+    }
+    const three = run("overtime-pay-quick", { hourly: 3_000_000, hours: 3 })[0], late = run("overtime-pay-quick", { hourly: 3_000_000, hours: 1 })[2];
+    expect(overtimeHtml).toContain(`${won(three)}과 ${won(late)}을 더한 ${won(three + late)}`);
+  });
+  it("휴일근무수당 — 8시간과 10시간(8 × 1.5 + 2 × 2)", () => {
+    for (const [salary, eight, ten] of table(weekendHtml, 0)) expect([eight, ten], salary).toEqual([8, 10].map((hours) => won(run("weekend-pay-quick", { hourly: wonOf(salary), hours })[0])));
+    // 10,700 × 8 = 85,600, × 1.5 = 128,400
+    expect(weekendHtml).toContain("85,600원과 128,400원을 더한 214,000원");
+  });
+  it("시급 칸에 월급을 넣으면 209시간으로 나눈다", () => {
+    // 3,000,000 ÷ 209 = 14,354.07 → 5시간 × 1.5배 = 107,656
+    expect(run("night-shift-pay-quick", { hourly: 3_000_000, hours: 5 })).toEqual([107_656, 35_885, 143_541, 14_354]);
+    expect(run("overtime-pay-quick", { hourly: 199_999, hours: 1 })[3]).toBe(199_999);
+  });
+});
+
+describe("일당 계산기 글", () => {
+  it("일용직 세금: 15만원을 넘는 돈의 2.7%, 1,000원 미만은 떼지 않는다", () => {
+    for (const [day, tax, insurance, net] of table(dailyHtml, 0)) expect([tax, insurance, net], day).toEqual([1, 2, 0].map((i) => won(run("daily-pay", { amount: wonOf(day), kind: 1 })[i])));
+    // 187,000: 37,000 × 6% × 45% = 999 → 0. 188,000: 1,026 → 1,020 + 100
+    expect(run("daily-pay", { amount: 187_000, kind: 1 })[1]).toBe(0);
+    expect(run("daily-pay", { amount: 188_000, kind: 1 })[1]).toBe(1_120);
+    expect(dailyHtml).toContain(`3.3%를 떼면 ${won(withheld(150_000, 33).tax)}, 일용직으로 바르게 떼면 고용보험료 1,350원`);
+  });
+  it("연봉을 하루로", () => {
+    for (const [year, day, ordinary, hour] of table(dailyHtml, 1)) {
+      const out = run("daily-pay", { amount: wonOf(year), kind: 3 });
+      expect([day, ordinary, hour], year).toEqual([won(out[0]), won(out[1]), won(out[3])]);
+    }
+  });
+});
+
+describe("퇴직금·인건비·근로소득세 글", () => {
+  it("퇴직금: 세금 떼고 받는 돈", () => {
+    // 350만원 × 5년 = 1,750만원: 근속연수공제 500만원 → 환산급여 3,000만원 → 공제 2,120만원 → 880만원 × 6% ÷ 12 × 5 = 220,000 + 지방 22,000
+    expect(run("severance-pay-quick", { monthly: 3_500_000, years: 5 })).toEqual([17_500_000, 242_000, 17_258_000, 3_500_000]);
+    for (const [salary, ...cells] of table(severanceHtml, 0)) expect(cells.map(wonOf), salary).toEqual([1, 3, 5, 10].map((years) => run("severance-pay-quick", { monthly: wonOf(salary), years })[2]));
+  });
+  it("인건비", () => {
+    for (const [salary, insurance, reserve, total] of table(costHtml, 0)) {
+      const out = run("employee-cost-quick", { monthly: wonOf(salary) });
+      expect([insurance, reserve, total], salary).toEqual([won(out[2]), won(out[3]), won(out[0])]);
+    }
+  });
+  it("간이세액표: 월급·가족 수별 소득세와 10원 미만을 버린 지방소득세", () => {
+    for (const [salary, ...cells] of table(taxHtml, 0)) expect(cells, salary).toEqual([1, 2, 3, 4].map((dependents) => won(run("earned-income-tax-quick", { monthly: wonOf(salary), dependents })[0])));
+    // 195,960 × 10% = 19,596 → 19,590
+    expect(run("earned-income-tax-quick", { monthly: 4_000_000, dependents: 1 })).toEqual([195_960, 19_590, 2_351_520, 235_080, 215_550]);
   });
 });

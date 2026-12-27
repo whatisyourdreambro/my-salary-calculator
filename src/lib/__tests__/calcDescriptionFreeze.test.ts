@@ -62,6 +62,14 @@ const renamed1227: Record<string, string> = {
   "freelancer-yearly-quick": "3.3% 계산기: 프리랜서·알바 세금, 2027년부터 2.2%",
   "hourly-to-yearly": `시급 계산기 ${CURRENT_RATES_YEAR}: 알바 월급, 주휴수당, 3.3% 세금`,
   "unpaid-leave-budget": `월급 일할계산기 ${CURRENT_RATES_YEAR}: 입사·퇴사한 달, 무급휴가`,
+  "night-shift-pay-quick": `야간수당 계산기 ${CURRENT_RATES_YEAR}: 월급·시급, 밤 10시~6시`,
+  "overtime-pay-quick": `야근수당·시간외수당 계산기 ${CURRENT_RATES_YEAR}: 월급으로 계산`,
+  "weekend-pay-quick": `휴일근무수당 계산기 ${CURRENT_RATES_YEAR}: 주말·공휴일 1.5배, 2배`,
+  "daily-pay": `일당 계산기 ${CURRENT_RATES_YEAR}: 일용직 세금, 연봉 → 일당`,
+  "severance-pay-quick": `퇴직금 계산기 ${CURRENT_RATES_YEAR}: 세금 떼고 받는 금액까지`,
+  // 아래 둘은 2026년 요율과 2026년 간이세액표로 셈한다 — 셈을 바꾸는 커밋에서 제목의 해도 함께 바꾼다
+  "employee-cost-quick": "인건비 계산기 2026: 4대보험·퇴직금까지 회사 부담",
+  "earned-income-tax-quick": "근로소득세 계산기 2026: 간이세액표 월급별 세금",
 };
 
 describe("/calc 메타 — 01ce9fe 스냅샷 + 이유를 적은 정정 목록과 일치", () => {

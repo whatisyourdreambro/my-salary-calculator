@@ -20,9 +20,9 @@ describe("월급 일할계산", () => {
     const out = run();
     expect(out.primary).toEqual({ label: "받을 월급 (21일 ÷ 31일)", value: 2_032_258, suffix: "원" });
     expect(out.secondary!.map((row) => [row.label, row.value])).toEqual([
-      ["근무일로 나누면 (18일 ÷ 26일)", 2_076_923],
-      ["209시간으로 나누면 (144시간)", 2_066_986], // 3,000,000 ÷ 209 × 144
-      ["이보다 적으면 최저임금 위반", 1_540_800], // 10,700 × 144
+      ["근무일로 (18일 ÷ 26일)", 2_076_923],
+      ["209시간으로 (144시간)", 2_066_986], // 3,000,000 ÷ 209 × 144
+      ["최저임금으로 셈하면", 1_540_800], // 10,700 × 144
     ]);
   });
 
@@ -31,8 +31,7 @@ describe("월급 일할계산", () => {
     expect(run({ salary: 2_236_300 }).primary).toEqual({ label: "받을 월급 (최저임금 144시간)", value: 1_540_800, suffix: "원" });
     // 하루 8시간이 안 되는 월급(최저임금보다 적은 월급)은 올리지 않고 참고로만 보여 준다
     const part = run({ salary: 1_200_000 });
-    expect(part.primary.value).toBe(812_903);
-    expect(part.secondary![2].label).toBe("하루 8시간이면 최저임금");
+    expect(part.primary).toMatchObject({ label: "받을 월급 (21일 ÷ 31일)", value: 812_903 });
   });
 
   it("퇴사한 달과 무급휴가", () => {

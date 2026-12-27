@@ -12,7 +12,7 @@ const WHITES = ["#fff", "rgb(255 255 255 / 0.62)", "rgb(255 255 255 / 0.38)", "r
 const SMALL = "text-xs leading-[1.125rem] text-white/85";
 
 /** 나눈 막대: 몫의 이름과 비율 */
-function Split({ parts, values }: { parts: { l: string }[]; values: number[] }) {
+function Split({ parts, values, fine }: { parts: { l: string }[]; values: number[]; fine?: boolean }) {
   const total = values.reduce((sum, v) => sum + v, 0) || 1;
   return <>
     <SplitBar pour className="h-7" parts={parts.map(({ l }, i) => ({ label: l, value: values[i], color: WHITES[i] }))} />
@@ -20,7 +20,7 @@ function Split({ parts, values }: { parts: { l: string }[]; values: number[] }) 
       {parts.map(({ l }, i) => {
         const share = (values[i] / total) * 100;
         return <span key={l} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <i className="h-2 w-2 rounded-full" style={{ background: WHITES[i] }} />{l} <b className="tabular-nums text-white">{share > 0 && share < 1 ? "1% 미만" : `${Math.round(share)}%`}</b>
+          <i className="h-2 w-2 rounded-full" style={{ background: WHITES[i] }} />{l} <b className="tabular-nums text-white">{share > 0 && share < 1 ? "1% 미만" : `${fine ? Math.round(share * 10) / 10 : Math.round(share)}%`}</b>
         </span>;
       })}
     </p>
@@ -81,11 +81,13 @@ interface ResultPictureProps {
   text: (index: number) => string;
   /** 선으로 그릴 때 — 칸 이름과 양 끝의 글 */
   curve: { plot: Plot; name: string; ends: [string, string] } | null;
+  /** 몫의 비율을 소수 한 자리까지 — 3.3% 를 3% 로 적지 않게 */
+  fine?: boolean;
 }
 
-export default function ResultPicture({ picture, values, text, curve }: ResultPictureProps) {
+export default function ResultPicture({ picture, values, text, curve, fine }: ResultPictureProps) {
   if (curve) return <Curve {...curve} />;
-  if (picture.kind === "split") return <Split parts={picture.parts} values={values} />;
+  if (picture.kind === "split") return <Split parts={picture.parts} values={values} fine={fine} />;
   if (picture.kind === "race") return <Race parts={picture.parts} values={values} text={text} />;
   return picture.kind === "gauge" ? <Gauge picture={picture} values={values} /> : null;
 }

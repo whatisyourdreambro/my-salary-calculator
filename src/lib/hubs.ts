@@ -249,7 +249,7 @@ export const hubs: Hub[] = [
           { label: "성과급 세금 계산기", href: "/tools/finance/bonus", desc: "인센티브 연봉합산 세후 실수령" },
           { label: "삼성전자 성과급 계산기", href: "/calc/samsung-bonus", desc: "OPI·TAI 세후 + 절세 시뮬" },
           { label: "소득세 누진세율 시뮬", href: "/calc/income-tax-bracket-sim", desc: "과세표준별 산출세액 계산" },
-          { label: "근로소득세 간편 계산", href: "/calc/earned-income-tax-quick", desc: "월급 기준 원천징수 추정" },
+          { label: "근로소득세 계산기", href: "/calc/earned-income-tax-quick", desc: "월급에서 떼는 세금" },
           { label: "건강보험료 계산기", href: "/health-insurance-fee-2026", desc: "직장/지역 가입자별 본인 부담" },
           { label: "자동차세 계산기", href: "/auto-tax-2026", desc: "6·12월 분납·연납 5% 공제" },
           { label: "2026 세율표", href: "/tax-rates-2026", desc: "소득세·4대보험 요율 정리" },
@@ -312,7 +312,7 @@ export const hubs: Hub[] = [
           { label: "시급 계산기", href: "/calc/hourly-to-yearly", desc: "월급·주휴수당·연봉까지" },
           { label: "연봉 → 시급 환산", href: "/calc/yearly-to-hourly", desc: "내 노동의 시간당 가치" },
           { label: "주급 계산", href: "/calc/weekly-pay", desc: "월급 → 주급 환산" },
-          { label: "일급 계산", href: "/calc/daily-pay", desc: "월급·연봉 → 일급 환산" },
+          { label: "일당 계산", href: "/calc/daily-pay", desc: "월급·연봉 → 일당 환산" },
         ],
       },
       {
@@ -320,9 +320,9 @@ export const hubs: Hub[] = [
         links: [
           { label: "주휴수당 계산기", href: "/weekly-holiday-allowance-2026", desc: "주 15시간+ 알바 필수 수당" },
           { label: "주휴수당 간편 계산", href: "/calc/holiday-allowance-quick", desc: "시급 × 8시간 빠른 계산" },
-          { label: "시간외 수당 계산", href: "/calc/overtime-pay-quick", desc: "8시간 초과 1.5배 수당" },
-          { label: "야간 근로 수당", href: "/calc/night-shift-pay-quick", desc: "22시~06시 시급 1.5배" },
-          { label: "휴일 근로 수당", href: "/calc/weekend-pay-quick", desc: "8시간 이내 1.5배·초과 2배" },
+          { label: "야근수당 계산기", href: "/calc/overtime-pay-quick", desc: "8시간 초과 1.5배 수당" },
+          { label: "야간수당 계산", href: "/calc/night-shift-pay-quick", desc: "22시~06시 시급 1.5배" },
+          { label: "휴일근무수당", href: "/calc/weekend-pay-quick", desc: "8시간 이내 1.5배·초과 2배" },
           { label: "연차수당 계산", href: "/calc/annual-leave-pay-quick", desc: "미사용 연차 × 통상임금" },
           { label: "퇴직금 간편 계산", href: "/calc/severance-pay-quick", desc: "평균임금 × 근속연수" },
           { label: "퇴직금 계산기", href: "/tools/finance/severance", desc: "퇴직금 상세 계산" },
@@ -428,7 +428,7 @@ export const hubs: Hub[] = [
       {
         heading: "직원·인건비",
         links: [
-          { label: "직원 인건비 (회사 부담)", href: "/calc/employee-cost-quick", desc: "급여+4대보험+퇴직금 실부담" },
+          { label: "인건비 계산기", href: "/calc/employee-cost-quick", desc: "급여+4대보험+퇴직금 실부담" },
           { label: "연봉 실수령액 계산기", href: "/", desc: "직원 입장의 세후 월급" },
           { label: "퇴직금 계산기", href: "/tools/finance/severance", desc: "직원 퇴직금 적립 기준" },
         ],

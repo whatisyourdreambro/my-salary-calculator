@@ -360,7 +360,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  </div>
  {/* 칸을 만지기 직전의 답을 적어 둔다 — "11만원 늘었어요"의 기준 */}
  <div onFocusCapture={() => { if (resultValid) setBefore(result); }} onPointerDownCapture={() => { if (resultValid) setBefore(result); }}
- className={`grid gap-y-7 ${halves ? "grid-cols-2 gap-x-3 min-[540px]:gap-x-6 min-[540px]:items-end" : `gap-x-6 ${fields.length > 1 ? "min-[540px]:grid-cols-2 min-[540px]:items-end" : ""}`}`}>
+ className={halves ? "grid grid-cols-2 gap-x-3 gap-y-7 min-[540px]:items-end min-[540px]:gap-x-6" : `grid gap-x-6 gap-y-7 ${fields.length > 1 ? "min-[540px]:grid-cols-2 min-[540px]:items-end" : ""}`}>
  {fields.map((field, index) => {
  const { name, suffix, min, max, hint, scale, choices, half, beside, monthDay } = field;
  if (beside) return null; // 그 칸의 이름줄에 함께 그린다
@@ -376,7 +376,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  if (choices) return (
  <div key={name}>
  <label htmlFor={id} className="mb-1.5 block text-base font-semibold leading-6 text-foreground">{label}</label>
- <select id={id} value={raw} onChange={(e) => handleChange(name, e.target.value)} className="ms-field text-lg font-semibold" style={{ height: "3.25rem" }}>
+ <select id={id} value={raw} onChange={(e) => handleChange(name, e.target.value)} className="ms-field font-semibold" style={{ height: "3.25rem", paddingInline: "0.625rem 0.25rem", fontSize: "clamp(0.9375rem, 4.4vw, 1.125rem)" }}>
  {choices.map((c) => <option key={c.value} value={c.value}>{c.label}{c.caption ? ` (${c.caption})` : ""}</option>)}
  </select>
  </div>
@@ -449,7 +449,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  <div data-html2canvas-ignore="" className="relative my-3 min-h-[4.5rem] sm:absolute sm:right-8 sm:top-8 sm:m-0 sm:w-48 md:w-64">
  {messageText
  ? <p role={zeroFieldStatus ? "status" : undefined} className="text-xs leading-relaxed text-white/85">{messageText}</p>
- : picture && <div className={`h-[4.5rem] ${resultValid ? "" : "opacity-40"}`}><ResultPicture picture={picture} values={drawing.values} curve={drawing.curve} text={(i) => drawing.texts[i]} /></div>}
+ : picture && <div className={`h-[4.5rem] ${resultValid ? "" : "opacity-40"}`}><ResultPicture picture={picture} values={drawing.values} curve={drawing.curve} text={(i) => drawing.texts[i]} fine={exact} /></div>}
  {moved !== 0 && <p aria-hidden="true" key={movedBy} className="ms-moved absolute bottom-[calc(100%+0.75rem)] right-0 whitespace-nowrap text-[13px] font-bold leading-5 sm:bottom-auto sm:top-[calc(100%+0.25rem)]">{`${movedBy} ${moved > 0 ? "늘었어요" : "줄었어요"}`}</p>}
  </div>
  {shownShape.secondary && shownShape.secondary.length > 0 && (
