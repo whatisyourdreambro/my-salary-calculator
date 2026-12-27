@@ -21,7 +21,7 @@ import { HomeTopAd, InArticleAd, CalcResultAd, GuideMidAd, MultiplexAd } from "@
 import { OfferSlot } from "@/components/affiliate/AffiliateSlot";
 import CoupangBanner from "@/components/CoupangBanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import YearEndTaxCluster from "@/components/YearEndTaxCluster";
+import YearEndTaxClusterView from "@/components/YearEndTaxClusterView";
 import RelatedCalculators from "@/components/RelatedCalculators";
 import ShareButtons from "@/components/ShareButtons";
 import CreditCardDeductionClient from "./Client";
@@ -163,7 +163,7 @@ export default function CreditCardDeduction2026Page() {
         </div>
 
         {/* 연말정산 클러스터 칩 — 메쉬 비대칭 해소 (2026-08-23). 광고 아래 배치 준수 */}
-        <YearEndTaxCluster />
+        <YearEndTaxClusterView current="/credit-card-deduction-2026" />
 
         {/* 가이드 콘텐츠 — thin page 방어 */}
         <section className="my-10 prose prose-slate dark:prose-invert max-w-none text-[15px] leading-7 text-muted-blue dark:text-canvas-300">

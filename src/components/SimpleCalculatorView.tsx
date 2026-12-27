@@ -202,6 +202,9 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  result && result.status !== "invalid" && rawValid &&
  (fullCalc ? validateSimpleCalculatorInputs(inputs, fullCalc) : inputsAreDefault && Number.isFinite(result.primary.value))
  );
+ // "5천"·"1억2천"을 읽는 부분은 금액 칸에 처음 들어갈 때 받는다
+ const [readAmount, setReadAmount] = useState<typeof import("@/lib/parseMoney").readAmount | null>(null);
+ const learnMoney = () => { if (!readAmount) import("@/lib/parseMoney").then((m) => setReadAmount(() => m.readAmount), () => { /* 숫자는 그대로 칠 수 있다 */ }); };
  const resultSnapshot = JSON.stringify([slug, rawInputs, inputs]);
  const captureSnapshot = useRef<string | null>(null);
  captureSnapshot.current = resultValid ? resultSnapshot : null;
@@ -369,6 +372,8 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  aria-describedby={[hint && `${id}-hint`, say && `${id}-help`].filter(Boolean).join(" ") || undefined}
  enterKeyHint={index < calc.fields.length - 1 ? "next" : "done"}
  onKeyDown={onKey(index)}
+ onFocus={suffix === "원" ? learnMoney : undefined}
+ readText={suffix === "원" && scale && readAmount ? readAmount(scale[1]) : undefined}
  onChange={(e) => typed(field, e.target.value)}
  className="ms-field w-full text-lg font-semibold tabular-nums"
  style={{ paddingRight: `${room(say)}rem` }}

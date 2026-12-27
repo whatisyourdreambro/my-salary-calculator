@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Divide, ArrowRightLeft, Percent } from "lucide-react";
-import { UnitConverter } from "@/components/calculators/life/LifeCalculators";
+import UnitConverter from "@/components/calculators/life/UnitConverter";
 import NumberInput from "@/components/NumberInput";
 import { changeColorClass, percentResults, toNum } from "@/lib/percentCalculator";
 
@@ -174,4 +174,4 @@ function PercentCalculator() {
  );
 }
 
-// 단위 변환기는 검증된 공용 컴포넌트(LifeCalculators)를 재사용한다.
+// 단위 변환기는 검증된 공용 컴포넌트(UnitConverter)를 재사용한다.

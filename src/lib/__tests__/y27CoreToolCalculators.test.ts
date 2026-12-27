@@ -27,7 +27,8 @@ import DepositCalculator from "@/components/calculators/DepositCalculator";
 import LoanCalculator from "@/components/calculators/LoanCalculator";
 import MathCalculators from "@/components/calculators/MathCalculators";
 import { AgeCalculator, DDayCalculator, WorkDayCalculator } from "@/components/calculators/date/DateCalculators";
-import { DutchPayCalculator, FuelCostCalculator, UnitConverter } from "@/components/calculators/life/LifeCalculators";
+import { DutchPayCalculator, FuelCostCalculator } from "@/components/calculators/life/LifeCalculators";
+import UnitConverter from "@/components/calculators/life/UnitConverter";
 import DsrCalculator from "@/components/calculators/real-estate/DsrCalculator";
 import LtvCalculator from "@/components/calculators/real-estate/LtvCalculator";
 
@@ -103,7 +104,7 @@ describe("칸을 채우는 대로 답이 나오고, 0·빈칸이면 앞 답을 �
     expect(status(draw(WorkDayCalculator))).toBe("종료일은 시작일과 같거나 뒤여야 합니다");
   });
   it("대화상자(alert)도 '계산하기' 단추도 없다", () => {
-    for (const f of ["date/DateCalculators", "life/LifeCalculators", "math/MathCalculators", "real-estate/LtvCalculator", "real-estate/DsrCalculator"]) {
+    for (const f of ["date/DateCalculators", "life/LifeCalculators", "life/UnitConverter", "math/MathCalculators", "real-estate/LtvCalculator", "real-estate/DsrCalculator"]) {
       const src = readFileSync(`src/components/calculators/${f}.tsx`, "utf8");
       expect(src, f).not.toMatch(/alert\(|계산하기|변환하기/);
     }

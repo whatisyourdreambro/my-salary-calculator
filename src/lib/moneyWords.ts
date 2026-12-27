@@ -1,7 +1,5 @@
 // 넣은 숫자를 말로 되읽는다 — "120,000,000" 옆에 "1억 2,000만원" (2026-12-27, 구역 D). 계산기 입력 칸이 함께 쓴다.
 
-import { readMoney } from "@/lib/parseMoney";
-
 /** 큰 금액의 보조 표기 — "3억 85만" 처럼 감을 잡아 주되 정확값을 대체하지 않는다. 1만원 아래는 null */
 export const compactKo = (v: number): string | null => {
   if (!Number.isFinite(v)) return null;
@@ -27,12 +25,6 @@ export const readBack = (v: number, unit = ""): string => {
 
 /** 되읽는 글(13px)이 차지하는 폭(rem) — 친 숫자와 겹치지 않게 칸의 오른쪽을 비운다 */
 export const room = (text: string) => Array.from(text).reduce((w, c) => w + (c > "\u3000" ? 0.74 : /[\d%A-Za-z]/.test(c) ? 0.52 : 0.26), 1.4);
-
-/** 금액 칸이 "5억"·"4천8백"·"30만"을 알아듣게 하는 NumberInput 의 readText. 칸의 범위를 한참 넘는 뜻(밥값 칸의 "5천" = 5천만원)은 읽지 않는다 */
-export const readAmount = (max: number) => (text: string) => {
-  const won = readMoney(text);
-  return won === null || won > max * 10 ? null : String(won);
-};
 
 /** 칸의 글("48,000,000")을 숫자로 — 빈 칸은 0 */
 export const digits = (text: string) => Number(text.replace(/,/g, "")) || 0;

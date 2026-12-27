@@ -9,6 +9,7 @@ import { describe, expect, it, vi } from "vitest";
 import AmountField from "@/components/calc/AmountField";
 import BonusResult from "@/components/calc/BonusResult";
 import LiveAnswer from "@/components/calc/LiveAnswer";
+import LivePill from "@/components/calc/LivePill";
 import MoneyStack, { splitLayers, stackLayers, TOP } from "@/components/calc/MoneyStack";
 import ScenarioRace from "@/components/calc/ScenarioRace";
 import Slider from "@/components/calc/Slider";
@@ -59,7 +60,7 @@ describe("성과급 결과 칸", () => {
 
   it("세전·세후·공제와 공제율이 처음 HTML 에 글로 있고, 세금 내역의 합이 공제와 맞는다", () => {
     const text = words(card());
-    for (const part of ["내 성과급 계산 결과", "총 성과급 (세전) 3,790만원", `세후 실수령 ${fmtEok(tax.net)}`, `세금·보험 −${fmtEok(tax.totalDeductions)}`, `공제율 ${tax.effectiveRate}%`]) expect(text).toContain(part);
+    for (const part of ["내 성과급 계산 결과", "총 성과급 (세전) 3,790만원", "세후 실수령", fmtEok(tax.net), `세금·보험 −${fmtEok(tax.totalDeductions)}`, `공제율 ${tax.effectiveRate}%`]) expect(text).toContain(part);
     expect(text).toContain(`5만원권 ${Math.floor(tax.net / 50_000).toLocaleString("ko-KR")}장`);
     const sum = tax.incomeTaxDelta + tax.localTaxDelta + tax.pensionDelta + tax.healthDelta + tax.empInsDelta;
     expect(Math.abs(sum - tax.totalDeductions)).toBeLessThanOrEqual(3);
@@ -77,14 +78,18 @@ describe("성과급 결과 칸", () => {
     expect(words(html)).toContain("지급률 보도 400%");
   });
 
-  it("뜨는 답은 처음에는 숨어 있고, 이름에 금액과 할 일이 들어 있다", () => {
-    const html = renderToStaticMarkup(createElement(LiveAnswer, { to: "bonus-net", label: "세후 실수령", text: "1,103만원" }));
+  it("뜨는 답은 값을 바꾸기 전에는 없고, 받은 뒤에도 숨은 채로 시작하며, 이름에 금액과 할 일이 들어 있다", () => {
+    const props = { to: "bonus-net", label: "세후 실수령", text: "1,103만원" };
+    expect(renderToStaticMarkup(createElement(LiveAnswer, props))).toBe("");
+    const html = renderToStaticMarkup(createElement(LivePill, props));
     expect(html).toMatch(/^<a hidden="" href="#bonus-net"/);
     expect(html).toContain('aria-label="세후 실수령 1,103만원, 결과로 가기"');
     expect(card()).toContain('id="bonus-net"');
-    const source = read("src/components/calc/LiveAnswer.tsx");
+    const source = read("src/components/calc/LivePill.tsx");
     expect(source).toContain(".google-auto-placed"); // 자동광고가 입력 사이에 끼워 넣은 것도 비킨다
     expect(source).not.toMatch(/bottom-\d/); // 아래쪽에는 앵커 광고가 산다
+    // 읽기만 하는 방문에는 실리지 않게, 정적으로 가져오지 않는다
+    expect(read("src/components/calc/LiveAnswer.tsx")).not.toMatch(/from "@\/components\/calc\/LivePill"/);
   });
 });
 

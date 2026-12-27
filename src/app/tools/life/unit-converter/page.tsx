@@ -1,4 +1,4 @@
-﻿import { UnitConverter } from "@/components/calculators/life/LifeCalculators";
+﻿import UnitConverter from "@/components/calculators/life/UnitConverter";
 import { Metadata } from "next";
 import ToolPageContent from "@/components/tool/ToolPageContent";
 import { CalcResultAd } from "@/components/AdPlacement";

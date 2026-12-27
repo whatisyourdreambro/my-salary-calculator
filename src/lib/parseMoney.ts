@@ -39,3 +39,9 @@ export const readWon = (text: string) => {
   const won = readMoney(text);
   return won === null ? null : String(won);
 };
+
+/** 범위가 있는 금액 칸의 readText — "5억"·"4천8백"·"30만"을 알아듣되, 칸의 범위를 한참 넘는 뜻(밥값 칸의 "5천" = 5천만원)은 읽지 않는다 */
+export const readAmount = (max: number) => (text: string) => {
+  const won = readMoney(text);
+  return won === null || won > max * 10 ? null : String(won);
+};

@@ -539,10 +539,8 @@ describe("B24 화면 — 새 입력은 접힌 아코디언 2·3 안에만 있고
     // 결과 금액만 다르다: 종전에는 첫 HTML 에서 빈칸이었고 지금은 처음부터 들어 있다(2026-12-27, 뒤에 " 원"이 있어 줄 높이는 같다)
     const amount = /<span data-ms-number="">[\d,]+<\/span>/g;
     expect(html.match(amount)).toHaveLength(1);
-    // 2026-12-27: 결과로 가는 표시(id)와 머리글 밑에 뜨는 답 — 뜨기 전에는 hidden 이라 높이가 없다
-    const live = /<a hidden="" href="#year-end-refund"[\s\S]*?<\/a>/g;
-    expect(html.match(live)).toHaveLength(1);
-    const before = html.replace(amount, "<span></span>").replace(live, "").replace(' id="year-end-refund"', "");
+    // 2026-12-27: 결과로 가는 표시(id) 하나만 더 있다 — 머리글 밑에 뜨는 답은 값을 바꾼 뒤에 받는다
+    const before = html.replace(amount, "<span></span>").replace(' id="year-end-refund"', "");
     expect(Buffer.byteLength(before, "utf8")).toBe(defaultSsrSnapshot.bytes);
     expect(createHash("sha256").update(before, "utf8").digest("base64")).toBe(defaultSsrSnapshot.sha256);
     // 아코디언 2·3 은 접힌 채로, 1 만 펼쳐져 있다

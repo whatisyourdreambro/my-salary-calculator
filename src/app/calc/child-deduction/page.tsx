@@ -6,7 +6,7 @@ import { yearEndToolTitle } from "@/lib/yearEndSeason";
 import { softwareApplicationLd, autoBreadcrumbLd, faqLd } from "@/lib/structuredData";
 import JsonLd from "@/components/JsonLd";
 import RelatedCalculators from "@/components/RelatedCalculators";
-import YearEndTaxCluster from "@/components/YearEndTaxCluster";
+import YearEndTaxClusterView from "@/components/YearEndTaxClusterView";
 import { GuideMidAd } from "@/components/AdPlacement";
 import { Info, Heart } from "lucide-react";
 import ChildDeductionClient from "./Client";
@@ -123,7 +123,7 @@ export default function ChildDeductionPage() {
           </div>
 
           {/* 연말정산 시리즈 클러스터 — 마지막 광고 아래·RelatedCalculators 직전 고정 (L14', 2026-09-05) */}
-          <YearEndTaxCluster />
+          <YearEndTaxClusterView current="/calc/child-deduction" />
 
           <RelatedCalculators currentPath="/calc/child-deduction" />
         </div>

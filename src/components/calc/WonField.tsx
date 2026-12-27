@@ -8,11 +8,11 @@
 //  - 값은 종전처럼 글("48,000,000")로 주고받는다. plain 은 쉼표 없는 숫자(일수·%·년).
 //  - 칸 오른쪽에 금액을 말로 되읽고, 아래 테두리의 손잡이를 밀 수 있다. 칸 사이는 24px(gap-y-6) 이상 — 손잡이의 아래 절반이 나온다.
 //  - 높이 80px: 종전 칸(86px)보다 낮아 아래 광고가 내려가지 않는다.
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import Slider from "@/components/calc/Slider";
 import NumberInput from "@/components/NumberInput";
 import { useKept } from "@/hooks/useKept";
-import { readAmount, readBack, room } from "@/lib/moneyWords";
+import { readBack, room } from "@/lib/moneyWords";
 
 interface WonFieldProps {
   id: string;
@@ -39,6 +39,9 @@ interface WonFieldProps {
 export default function WonField({ id, label, value, onChange, min = 0, max, step, unit = "원", plain, strong, placeholder = "0", tight, name = label, describedBy }: WonFieldProps) {
   const amount = Number(value.replace(/,/g, "")) || 0;
   useKept(id, value, onChange);
+  // "5억"·"4천8백"을 읽는 부분은 칸에 들어갈 때 받는다 — 읽기만 하는 방문에는 실리지 않는다
+  const [reader, setReader] = useState<((text: string) => string | null) | null>(null);
+  const learn = () => { if (!plain && !reader) import("@/lib/parseMoney").then((m) => setReader(() => m.readAmount(max)), () => { /* 숫자는 그대로 칠 수 있다 */ }); };
   const say = tight ? unit : readBack(amount, unit);
   const tidy = (raw: string) => {
     if (plain) return raw.replace(/[^0-9.]/g, "");
@@ -50,7 +53,7 @@ export default function WonField({ id, label, value, onChange, min = 0, max, ste
       <label htmlFor={id} className="mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue dark:text-canvas-300">{label}</label>
       <div className="relative">
         <NumberInput id={id} type="text" inputMode={plain ? "decimal" : "numeric"} allowNegative={false} enterKeyHint="done"
-          readText={plain ? undefined : readAmount(max)} value={value} onChange={(e) => onChange(tidy(e.target.value))} placeholder={placeholder} style={{ "--room": `${room(say)}rem` } as CSSProperties}
+          readText={reader ?? undefined} onFocus={learn} value={value} onChange={(e) => onChange(tidy(e.target.value))} placeholder={placeholder} style={{ "--room": `${room(say)}rem` } as CSSProperties}
           aria-label={name} aria-describedby={describedBy}
           className={`w-full rounded-xl py-3 font-black leading-7 tabular-nums transition focus:outline-none focus:ring-2 focus:ring-electric/50 ${tight ? "pl-3 pr-2 text-base min-[360px]:pr-[var(--room)]" : "pl-4 pr-[var(--room)] text-xl"} ${strong ? "border-2 border-electric bg-accent text-link" : "border border-canvas-200 bg-canvas-50 text-navy dark:border-canvas-700 dark:bg-canvas-800 dark:text-canvas-50"}`} />
         <span className={`pointer-events-none absolute inset-y-0 right-3.5 items-center text-[13px] font-bold text-muted-blue dark:text-canvas-300 ${tight ? "hidden min-[360px]:flex" : "flex"}`}>{say}</span>

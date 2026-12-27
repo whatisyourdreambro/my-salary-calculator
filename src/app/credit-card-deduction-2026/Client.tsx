@@ -13,7 +13,7 @@ import {
   earnedIncomeDeduction2026,
 } from "@/lib/taxConstants2026";
 import { calcCardDeduction2026 } from "@/lib/cardDeduction2026";
-import AnswerHead from "@/components/calc/AnswerHead";
+import LiveAnswer from "@/components/calc/LiveAnswer";
 import WonField from "@/components/calc/WonField";
 import Meter from "@/components/motion/Meter";
 import { digits, grouped } from "@/lib/moneyWords";
@@ -270,10 +270,14 @@ export default function CreditCardDeductionClient() {
             </p>
           ) : (
             <>
-              <AnswerHead dense around={7.5} id="card-deduction" label="최종 소득공제액 (2026년 귀속 기준)" live="소득공제" text={`${fmt(result.finalDeduction)}원`}
-                sub={<>예상 절세액 약 {fmt(result.saving)}원</>}>
+              {/* 답 판(AnswerHead)과 같은 모양 — 이 쪽은 스크립트 여유가 없어 넘어가는 움직임 없이 그린다 */}
+              <div className="px-5 py-4 text-center text-white" style={{ background: "linear-gradient(135deg, #0145F2, #0D5BFF)" }}>
+                <p className="mb-1 text-[13px] font-bold leading-5 text-white/90">최종 소득공제액 (2026년 귀속 기준)</p>
+                <p id="card-deduction" role="status" className="scroll-mt-44 whitespace-nowrap text-[2.5rem] font-black leading-[3rem] tracking-tight tabular-nums sm:text-5xl">{fmt(result.finalDeduction)}원</p>
+                <p className="mt-1 text-sm font-bold leading-5 text-white/90">예상 절세액 약 {fmt(result.saving)}원</p>
                 <p className="text-xs leading-5 text-white/90">한계세율 {(result.rate * 100).toFixed(0)}% + 지방소득세 가정</p>
-              </AnswerHead>
+              </div>
+              <LiveAnswer to="card-deduction" label="소득공제" text={`${fmt(result.finalDeduction)}원`} />
 
               <div className="px-5 pb-5">
               <div className="space-y-1 pt-3 text-sm">

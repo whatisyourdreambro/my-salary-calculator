@@ -19,7 +19,7 @@ const MODULES: Record<string, string[]> = {
   "src/components/RelatedCompanies.tsx": ["related-companies"],
   "src/components/CompanyConnections.tsx": ["company-connections"],
   "src/components/BonusClusterLinks.tsx": ["bonus-cluster"],
-  "src/components/YearEndTaxCluster.tsx": ["year-end-cluster"],
+  "src/components/YearEndTaxClusterView.tsx": ["year-end-cluster"],
   "src/components/SiblingHubsNav.tsx": ["sibling-hubs"],
   "src/components/ListedSalaryBandTable.tsx": ["listed-band"],
   // 2026-11-15 N2-perf-02 — RelatedCalculators 서버 컴포넌트 전환: onClick 직접 계측 → section 모듈 속성 위임(같은 position 값)

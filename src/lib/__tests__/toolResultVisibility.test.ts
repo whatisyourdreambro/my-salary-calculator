@@ -74,7 +74,7 @@ describe("파랑 위 파랑 결과값 제거 (code26-01)", () => {
     const answer = board.slice(board.indexOf("export default function ToolAnswer"));
     expect(answer).toContain("bg-electric px-4 text-center text-white");
     expect(answer).not.toMatch(/text-(?:primary|electric|navy|muted-blue|faint-blue)\b/);
-    for (const [f, boxes] of [["date/DateCalculators", 0], ["life/LifeCalculators", 0], ["math/MathCalculators", 1], ["real-estate/LtvCalculator", 0], ["real-estate/DsrCalculator", 0]] as const) {
+    for (const [f, boxes] of [["date/DateCalculators", 0], ["life/LifeCalculators", 0], ["life/UnitConverter", 0], ["math/MathCalculators", 1], ["real-estate/LtvCalculator", 0], ["real-estate/DsrCalculator", 0]] as const) {
       expect(readSrc(`src/components/calculators/${f}.tsx`).match(/\bbg-electric\b/g) ?? [], f).toHaveLength(boxes);
     }
     expect(readSrc("src/components/calculators/math/MathCalculators.tsx")).toMatch(/bg-white px-2 font-black tabular-nums text-\[#0145F2\]/);
