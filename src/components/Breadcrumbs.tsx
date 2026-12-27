@@ -66,7 +66,8 @@ export default function Breadcrumbs({
               ) : (
                 <Link
                   href={crumb.path}
-                  className="inline-flex min-h-8 items-center rounded-md whitespace-nowrap transition-colors hover:text-link"
+                  // 손가락이 닿는 높이는 44px, 줄 높이는 종전 그대로 32px(위아래 6px 씩 겹친다)
+                  className="inline-flex min-h-11 -my-1.5 items-center rounded-md whitespace-nowrap transition-colors hover:text-link"
                 >
                   {crumb.name}
                 </Link>

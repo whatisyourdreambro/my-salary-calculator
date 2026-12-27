@@ -8,13 +8,10 @@
 //  - 못 찾으면: 잘못 친 글자와 한/영 자판을 고쳐 가장 가까운 것, 회사 목록, 많이 찾는 말로 잇는다.
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
-import {
-  ArrowRight, BookA, BookOpen, Building2, Calculator, CalendarDays, Coins, CornerDownLeft, History, LayoutGrid, MessageCircleQuestion, Trophy, X,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Building2, CornerDownLeft, History, Trophy, X } from "lucide-react";
 import Link from "@/components/AppLink";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import { SplitBar } from "@/components/motion/Meter";
@@ -24,6 +21,7 @@ import { flip } from "@/lib/motion/flip";
 import { readRecent, withRecent, writeRecent, type RecentSearch } from "@/lib/recentSearch";
 import type { NearestResult, SearchAmountAnswer, SearchCategory, SearchEntry } from "@/lib/searchEngine";
 import { markSegments } from "@/lib/searchMark";
+import SearchTile from "./SearchTile";
 
 /** 찾는 칸(HeaderSearch)이 넘기는 화살표와 Enter */
 export interface SearchControl {
@@ -52,16 +50,6 @@ function loadFinder(en: boolean): Promise<Finder> {
   return koPromise;
 }
 
-const TONE: Record<SearchCategory, readonly [LucideIcon, string]> = {
-  회사: [Building2, "--chart-1"],
-  계산기: [Calculator, "--chart-3"],
-  가이드: [BookOpen, "--chart-4"],
-  용어: [BookA, "--chart-2"],
-  "Q&A": [MessageCircleQuestion, "--chart-2"],
-  시즌: [CalendarDays, "--chart-5"],
-  도구: [LayoutGrid, "--chart-2"],
-  연봉: [Coins, "--chart-5"],
-};
 /** 결과가 여섯 건을 넘으면 갈래마다 붙이는 작은 제목 */
 const KIND: Record<SearchCategory, readonly [ko: string, en: string]> = {
   회사: ["회사", "Companies"],
@@ -78,7 +66,7 @@ const TEXT = {
   ko: {
     recent: "최근에 찾은 것", clear: "모두 지우기", remove: (title: string) => `${title} 지우기`,
     quick: "바로 보기", popular: "많이 찾는 것", tip: "숫자만 쳐도 세후 월급이 나오고, ‘ㅅㅅㅈㅈ’처럼 첫소리만 쳐도 찾아요.",
-    noResults: "검색 결과가 없습니다. 다른 키워드로 검색해 보세요.", near: "똑같은 것은 없어요. 혹시 이걸 찾으셨나요?", asked: (word: string) => `‘${word}’ 검색 결과예요.`,
+    noResults: "검색 결과가 없습니다. 다른 키워드로 검색해 보세요.", near: "똑같은 것은 없어요. 이걸 찾으셨나요?", asked: (word: string) => `‘${word}’ 검색 결과예요.`,
     company: "회사 목록에서 찾기", more: (n: number) => `회사 목록에서 ${n}곳 더 보기`, count: (n: number) => `${n}건`,
     picked: (title: string) => ` 선택: ${title}. Enter로 이동할 수 있습니다.`, loading: "불러오는 중…", error: "검색 목록을 불러오지 못했습니다.", retry: "다시 시도",
     browse: "고르기", open: "열기", close: "닫기",
@@ -152,10 +140,6 @@ export function lookUp(query: string, finder: Finder): Look {
 
 function Marked({ text, query }: { text: string; query: string }) {
   return <>{markSegments(text, query).map(([part, hit], i) => (hit ? <mark key={i} className="ms-mark">{part}</mark> : part))}</>;
-}
-
-function Tile({ category, Icon = TONE[category][0] }: { category: SearchCategory; Icon?: LucideIcon }) {
-  return <span aria-hidden="true" className="ms-tile" style={{ "--c": `var(${TONE[category][1]})` } as CSSProperties}><Icon size={20} /></span>;
 }
 
 const manwonOf = (won: number) => `${Math.round(won / 10_000).toLocaleString("ko-KR")}만원`;
@@ -307,7 +291,7 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
 
   return (
     <>
-      <div ref={list} data-lit={lit ?? undefined} onAnimationEnd={(event) => { if (event.animationName.startsWith("ms-lit")) setLit(null); }} className="min-w-0 flex-1 overflow-y-auto overscroll-contain">
+      <div ref={list} className="min-w-0 flex-1 overflow-y-auto overscroll-contain">
         {!word && (
           <div className="grid grid-cols-1 gap-6 px-4 pb-8 pt-5 sm:px-5">
             {recent.length > 0 && (
@@ -337,7 +321,7 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
                 {quickLinks(en).map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} onClick={() => pick(item)} data-msy-module="header-search" className="ms-focus-inset flex h-full flex-col gap-2 rounded-2xl border border-border bg-background p-3.5 no-underline hover:border-primary/50">
-                      <Tile category={item.category} Icon={item.href.endsWith("/ranking") ? Trophy : undefined} />
+                      <SearchTile category={item.category} Icon={item.href.endsWith("/ranking") ? Trophy : undefined} />
                       <span>
                         <span className="block text-[15px] font-bold leading-5 text-foreground">{item.title}</span>
                         <span className="mt-0.5 block text-xs leading-5 text-muted-foreground">{item.note}</span>
@@ -357,7 +341,7 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
           : <p className="p-5 text-sm text-muted-foreground">{T.loading}</p>)}
 
         {word && look && (
-          <div id="site-search-results" className="pb-5 pt-2">
+          <div id="site-search-results" data-lit={lit ?? undefined} onAnimationEnd={(event) => { if (event.animationName.startsWith("ms-lit")) setLit(null); }} className="pb-5 pt-2">
             {look.asked && <p className="px-4 py-2 text-sm text-foreground sm:px-5">{T.asked(look.asked)}</p>}
             {look.near && <p className="px-4 py-2 text-sm font-semibold text-foreground sm:px-5">{T.near}</p>}
             {look.amount && (
@@ -382,7 +366,7 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
                           onMouseMove={on ? undefined : () => setActive(at)}
                           className={`ms-focus-inset flex min-h-14 min-w-0 items-center gap-3 rounded-xl px-2 py-2 no-underline transition-colors ${on ? "bg-secondary" : ""}`}
                         >
-                          <Tile category={entry.category} />
+                          <SearchTile category={entry.category} />
                           <span className="min-w-0 flex-1">
                             <span className="line-clamp-2 break-words text-[15px] font-bold leading-5 text-foreground"><Marked text={entry.title} query={said} /></span>
                             {entry.description && <span className={`mt-0.5 line-clamp-1 text-xs leading-5 text-muted-foreground ${en ? "" : "break-all"}`}>{deep ? <Marked text={entry.description} query={said} /> : entry.description}</span>}

@@ -3,7 +3,7 @@
 
 import Link from "@/components/AppLink";
 import { usePathname } from "next/navigation";
-import { CheckCircle2, ChevronDown, Shield, Lock } from "lucide-react";
+import { ArrowUp, CheckCircle2, ChevronDown, Shield, Lock } from "lucide-react";
 import Logo from "./Logo";
 import { footerSeasonLinks } from "@/config/seasonLinks";
 import { popularCompanies } from "@/config/popularCompanies";
@@ -176,8 +176,9 @@ export default function Footer() {
         {/* 모듈 id footer: 루트 InternalLinkTracker 위임 클릭 계측(속성만). RSS 두 줄은 <a> 라도 href 가 / 로 시작해 함께 잡힌다(dest_tpl=other). */}
         <nav aria-label={isEnglish ? "Footer" : "하단 메뉴"} data-msy-module="footer" className="grid grid-cols-1 gap-2 pt-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-5">
           {sections.map((section, idx) => <div key={section.title} className="min-w-0">
-            {/* Native closed details cannot reliably be expanded with a descendant display rule. */}
-            <details className="group footer-accordion sm:hidden" open={idx < 2}>
+            {/* Native closed details cannot reliably be expanded with a descendant display rule.
+                휴대폰에서는 첫 묶음만 열려 있다(2026-12-27) — 두 묶음이 열려 있을 때는 바닥글만 세 화면이었다. 링크는 접혀 있어도 서버 HTML 에 모두 있다. */}
+            <details className="group footer-accordion sm:hidden" open={idx === 0}>
               <summary className="ms-interactive hover:!translate-y-0 hover:!shadow-none flex min-h-11 cursor-pointer list-none items-center justify-between border-b border-border py-3 text-sm font-semibold text-foreground">
                 {section.title}<ChevronDown size={16} className="text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
               </summary>
@@ -193,6 +194,8 @@ export default function Footer() {
           {/* 연도는 빌드(UTC)·방문(KST·기기 시계) 시점이 다를 수 있다(예: 2027-01-01 00~09시 KST) —
               문구 불일치로 루트 전체가 클라이언트 재렌더되지 않게 이 <p> 의 텍스트 비교만 끈다(DOM 동일). */}
           <p suppressHydrationWarning>© {currentYear} Moneysalary.</p><p className="max-w-xl">{disclaimer}</p>
+          {/* 긴 쪽 끝에서 처음으로 — 지나치는 광고가 스쳐 보이지 않게 미끄러지지 않고 바로 간다 */}
+          <button type="button" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg text-sm font-semibold text-link sm:-mt-2.5"><ArrowUp size={15} aria-hidden="true" />{isEnglish ? "Back to top" : "위로 가기"}</button>
         </div>
       </div>
     </footer>

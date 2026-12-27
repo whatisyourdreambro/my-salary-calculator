@@ -150,6 +150,21 @@ export function createSearch(entries: readonly SearchEntry[]) {
   }
   const search = (query: string, limit = 8): SearchEntry[] => find(query, limit, true);
 
+  /** 한두 낱자를 잘못 친 이름 — "삼셩전자", "퇴직굼" */
+  function misspelt(query: string, limit: number): SearchEntry[] {
+    const goal = searchName(query);
+    // 두 글자까지는 잘못 친 것인지 알 수 없다
+    const allowed = Math.min(3, Math.floor(keystrokes(goal).length / 4));
+    if (!allowed) return [];
+    const close = all()
+      // 이름이 없는 것(계산기·글)은 제목의 앞부분과도 견준다 — "퇴직굼" → "퇴직금 세금 계산기"
+      .map((doc) => ({ entry: doc.entry, far: Math.min(...[doc.name ?? doc.title, ...(doc.name ? [] : [doc.title.slice(0, goal.length)]), ...doc.words].map((name) => distance(goal, name, allowed))) }))
+      .filter((m) => m.far <= allowed)
+      .sort((a, b) => a.far - b.far || (a.entry.popular ?? 99) - (b.entry.popular ?? 99) || a.entry.title.length - b.entry.title.length)
+      .map((m) => m.entry);
+    return once(close, limit);
+  }
+
   /** 맞는 것이 없을 때 — 한/영을 바꾸지 않은 글, 잘못 친 글자, 낱말을 하나씩 뺀 글 차례로 가장 가까운 것 */
   function nearest(query: string, limit = 3): NearestResult {
     const typed = fromQwerty(query);
@@ -157,18 +172,8 @@ export function createSearch(entries: readonly SearchEntry[]) {
       const entries = search(typed, limit);
       if (entries.length) return { entries, asked: typed };
     }
-    const goal = searchName(query);
-    // 두 글자까지는 잘못 친 것인지 알 수 없다
-    const allowed = Math.min(3, Math.floor(keystrokes(goal).length / 4));
-    if (allowed) {
-      const close = all()
-        // 이름이 없는 것(계산기·글)은 제목의 앞부분과도 견준다 — "퇴직굼" → "퇴직금 세금 계산기"
-        .map((doc) => ({ entry: doc.entry, far: Math.min(...[doc.name ?? doc.title, ...(doc.name ? [] : [doc.title.slice(0, goal.length)]), ...doc.words].map((name) => distance(goal, name, allowed))) }))
-        .filter((m) => m.far <= allowed)
-        .sort((a, b) => a.far - b.far || (a.entry.popular ?? 99) - (b.entry.popular ?? 99) || a.entry.title.length - b.entry.title.length)
-        .map((m) => m.entry);
-      if (close.length) return { entries: once(close, limit) };
-    }
+    const close = misspelt(query, limit);
+    if (close.length) return { entries: close };
     const parts = query.trim().split(/\s+/);
     for (let drop = 1; drop < parts.length; drop++) {
       for (let at = 0; at + parts.length - drop <= parts.length; at++) {
@@ -198,7 +203,8 @@ export function createSearch(entries: readonly SearchEntry[]) {
       .sort((a, b) => a.far - b.far || Number(b.same) - Number(a.same) || (a.entry.popular ?? 99) - (b.entry.popular ?? 99))
       .map((m) => m.entry);
     const said = last.replace(/[-_.]+/g, " ").replace(/\b(?:html?|php|20\d\d)\b/g, " ").trim();
-    const byWords = said ? [...find(said, limit, false), ...nearest(said, limit).entries] : [];
+    // 낱말을 빼 가며 찾지는 않는다 — 뜻 없는 주소("/not-a-page")에 엉뚱한 쪽을 권하지 않게
+    const byWords = said ? [...find(said, limit, false), ...misspelt(said, limit)] : [];
     return once([...close, ...byWords], limit);
   }
 

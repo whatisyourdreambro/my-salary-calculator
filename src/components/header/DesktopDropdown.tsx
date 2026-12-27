@@ -1,7 +1,7 @@
 // src/components/header/DesktopDropdown.tsx
 //
 // 데스크톱 헤더의 메가 메뉴 드롭다운.
-// 각 항목 description + badge 지원. 부드러운 호버·페이드 애니메이션.
+// 각 항목 description + badge 지원. 패널은 누른 단추에서 아래로 펼쳐진다(globals.css .ms-menu, 2026-12-27).
 //
 // SEO: 드롭다운 패널은 항상 DOM에 렌더하고 열림/닫힘은 CSS(visibility/opacity)로만
 // 제어한다. 조건부 렌더({isOpen && ...})로 되돌리면 SSR HTML에서 메뉴 링크가
@@ -15,7 +15,7 @@
 
 "use client";
 
-import { memo, useState, useRef, useId, useEffect, useLayoutEffect } from "react";
+import { memo, useState, useRef, useId, useEffect, useLayoutEffect, type CSSProperties } from "react";
 import Link from "@/components/AppLink";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import BadgePill from "./BadgePill";
@@ -29,17 +29,6 @@ interface DesktopDropdownProps {
   deferPanel?: boolean;
 }
 
-// 드롭다운 위에 표시되는 작은 삼각 화살표
-function Caret() {
-  return (
-    <div
-      className="absolute -top-[7px] left-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-card rotate-45 border-l border-t border-border"
-      style={{ zIndex: 1 }}
-      aria-hidden="true"
-    />
-  );
-}
-
 function DesktopDropdown({ item, pathname, locale = "ko", deferPanel = false }: DesktopDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const closeTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -47,14 +36,17 @@ function DesktopDropdown({ item, pathname, locale = "ko", deferPanel = false }: 
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
-  const [position, setPosition] = useState({ top: 76, left: 16 });
+  /** origin = 패널 안에서 본 단추 가운데 — 거기서부터 펼쳐진다 */
+  const [position, setPosition] = useState({ top: 76, left: 16, origin: 60 });
   const width = item.items.length >= 9 ? 580 : 340;
   const currentSection = item.items.some(link => link.href === pathname);
 
   useLayoutEffect(() => {
     if (!isOpen || !buttonRef.current) return;
     const rect = buttonRef.current.getBoundingClientRect();
-    setPosition({ top: rect.bottom + 12, left: Math.max(16, Math.min(rect.left + rect.width / 2 - width / 2, window.innerWidth - width - 16)) });
+    const middle = rect.left + rect.width / 2;
+    const left = Math.max(16, Math.min(middle - width / 2, window.innerWidth - width - 16));
+    setPosition({ top: rect.bottom + 12, left, origin: middle - left });
   }, [isOpen, width]);
 
   useEffect(() => {
@@ -122,8 +114,8 @@ function DesktopDropdown({ item, pathname, locale = "ko", deferPanel = false }: 
         onKeyDown={(event) => {
           if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); setIsOpen(true); focusItem(event.key === "ArrowUp" ? -1 : 0); }
         }}
-        className={`flex min-h-11 items-center gap-0.5 px-2 2xl:px-3 py-2 text-sm font-medium rounded-lg bg-transparent border-none cursor-pointer whitespace-nowrap transition-colors duration-150 motion-reduce:transition-none hover:bg-secondary hover:text-link focus-visible:outline focus-visible:outline-2 focus-visible:outline-link ${
-          isOpen || currentSection ? "text-link bg-secondary" : "text-muted-foreground"
+        className={`flex min-h-11 items-center gap-0.5 px-2 2xl:px-3 py-2 text-sm font-medium rounded-lg bg-transparent border-none cursor-pointer whitespace-nowrap transition-colors duration-150 motion-reduce:transition-none hover:text-link focus-visible:outline focus-visible:outline-2 focus-visible:outline-link ${
+          isOpen || currentSection ? "text-link" : "text-muted-foreground"
         }`}
       >
         {item.name}
@@ -152,22 +144,21 @@ function DesktopDropdown({ item, pathname, locale = "ko", deferPanel = false }: 
             focusItem(event.key === "Home" ? 0 : event.key === "End" ? -1 : index + (event.key === "ArrowDown" ? 1 : -1));
           }
         }}
-        className={`fixed bg-card border border-border rounded-2xl shadow-xl z-50 overflow-y-auto overscroll-contain transition-[opacity,transform,visibility] duration-150 motion-reduce:transition-none ${
+        className={`fixed bg-card border border-border rounded-2xl shadow-xl z-50 overflow-y-auto overscroll-contain ms-menu motion-reduce:transition-none ${
           isWide ? "w-[580px]" : "w-[340px]"
         } ${
           isOpen
-            ? "visible opacity-100 translate-y-0 scale-100"
-            : "invisible opacity-0 pointer-events-none translate-y-1"
+            ? "visible"
+            : "invisible pointer-events-none"
         }`}
         style={{
           top: position.top,
           left: position.left,
           maxHeight: `calc(100dvh - ${position.top + 16}px)`,
-        }}
+          "--at": `${position.origin}px`,
+        } as CSSProperties}
       >
         {deferPanel ? null : (<>
-        <Caret />
-
         {/* Header — 카테고리 제목 + description */}
         {item.description && (
           <div className="px-5 pt-3.5 pb-2.5 border-b border-border">

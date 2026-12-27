@@ -81,7 +81,7 @@ describe("고쳐서 찾기", () => {
     expect(first("/job/nurses?x=1")).toBe("/job/nurse");
     expect(first("/guides/year-end-tax")).toBe("/year-end-tax");
     expect(light.entriesByPath("/glossary/%ED%87%B4%EC%A7%81%EA%B8%88")[0].title).toMatch(/^퇴직금/);
-    for (const nothing of ["/", "/nothing-here", "/xyz.php", "/%E0%A4%A"]) expect(light.entriesByPath(nothing), nothing).toEqual([]);
+    for (const nothing of ["/", "/nothing-here", "/zzz-not-a-page", "/wp-login.php", "/xyz.php", "/%E0%A4%A"]) expect(light.entriesByPath(nothing), nothing).toEqual([]);
   });
 });
 

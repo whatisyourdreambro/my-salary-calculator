@@ -61,7 +61,7 @@ export default function EmbedSnippetClient({
           className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-electric text-white text-[13px] font-bold hover:opacity-90 active:scale-95 transition"
         >
           {copied ? (
-            <Check className="w-3.5 h-3.5" aria-hidden="true" />
+            <Check data-ms-enter="pop" className="w-3.5 h-3.5" aria-hidden="true" />
           ) : (
             <Copy className="w-3.5 h-3.5" aria-hidden="true" />
           )}

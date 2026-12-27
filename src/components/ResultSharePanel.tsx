@@ -123,7 +123,7 @@ export default function ResultSharePanel({
     </>}
     {!active && resultIsCurrent && <button type="button" className="mt-4 min-h-11 rounded-xl border border-blue-600 px-4 py-2 text-sm font-semibold text-blue-700 dark:text-blue-300" onClick={() => void openPreview()}>{en ? (getShareImage ? "Preview result and image" : "Preview this result") : (getShareImage ? "결과·이미지 미리보기" : "현재 결과 미리보기")}</button>}
     {!resultIsCurrent && <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{en ? "Recalculate with your current inputs before sharing a result." : "현재 입력으로 다시 계산하면 결과를 공유할 수 있습니다."}</p>}
-    {active && <div className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-700">
+    {active && <div data-ms-enter="new" className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-700">
       <p className="font-semibold">{en ? "Review what you will share" : "공유할 내용 확인"}</p>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{previewDescription ?? (en ? "Only continue if you want to send the result shown below. People receiving it may copy or forward it." : "아래 결과를 다른 사람에게 보내려는 경우에만 진행하세요. 받은 사람이 내용을 복사하거나 다시 전달할 수 있습니다.")}</p>
       <div ref={previewBox} className="mt-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-800">

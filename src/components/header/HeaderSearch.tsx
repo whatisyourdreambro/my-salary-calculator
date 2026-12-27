@@ -188,7 +188,7 @@ export default function HeaderSearch() {
               if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) close();
             }}
             aria-label={S.ariaSearch}
-            className="fixed inset-0 m-0 h-dvh w-screen max-h-none max-w-none flex-col overflow-hidden border-0 border-border bg-card p-0 text-foreground shadow-xl backdrop:bg-black/40 open:flex sm:bottom-auto sm:top-[8vh] sm:mx-auto sm:h-auto sm:max-h-[84vh] sm:w-[min(92vw,680px)] sm:rounded-2xl sm:border"
+            className="ms-quick-font fixed inset-0 m-0 h-dvh w-screen max-h-none max-w-none flex-col overflow-hidden border-0 border-border bg-card p-0 text-foreground shadow-xl backdrop:bg-black/40 open:flex sm:bottom-auto sm:top-[8vh] sm:mx-auto sm:h-auto sm:max-h-[84vh] sm:w-[min(92vw,680px)] sm:rounded-2xl sm:border"
             style={{ paddingTop: "env(safe-area-inset-top, 0)", paddingBottom: "env(safe-area-inset-bottom, 0)" }}
           >
             {/* 찾는 칸은 form — 한글을 조합하는 중에 누른 휴대폰의 찾기 단추도 받는다(조합 중의 keydown 은 Enter 로 오지 않는다) */}
@@ -221,7 +221,7 @@ export default function HeaderSearch() {
                     control.current?.move(event.key === "ArrowDown" ? 1 : -1);
                   }}
                   placeholder={S.placeholder}
-                  className="ms-field min-h-12 !pl-10 !pr-11 text-base font-medium placeholder:text-muted-foreground"
+                  className="ms-field min-h-12 !pl-10 !pr-11 !transition-none text-base font-medium placeholder:text-muted-foreground"
                 />
                 {query && (
                   <button
