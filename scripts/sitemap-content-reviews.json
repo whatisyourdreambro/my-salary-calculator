@@ -1069,14 +1069,14 @@
       "sha256": "ddcf782f1aaa7197b50e8f8c705d145b5751e335897f1cf7fc7070ab28a87d65"
     },
     "/year-end-tax-mid-resign": {
-      "contentDate": "2026-12-25",
-      "reviewedAtCommit": "e405cb40368f01ce740e0c235f18cab282112e1d",
-      "reason": "First ledger entry 2026-11-14 for the n1 publish branch claude/next-1117 (package CRAWL, lens-crawl-F05 and lens-meta-F03): aligns the sitemap with the revision date the page already declares (2026-08-15, its publication day; previously STATIC_LAST_MODIFIED 2026-07-16, older than the page). Later collapsed-FAQ and below-ad corrections kept the displayed date, so no later day is claimed. Full review 2026-12-25 (e405cb403, release of 2026-12-26): the visible text of this page changed. The rendered text of the published version (6121c9485) and of this version was compared page by page; wrong or outdated facts were corrected and texts for the year change were made true before and after 1 January 2027 (docs/ad-experiments.md, 2026-12-25). The date moves to 2026-12-25.",
+      "contentDate": "2026-12-27",
+      "reviewedAtCommit": "01150c706fa32fa6e8c133953bd422d445f759df",
+      "reason": "First ledger entry 2026-11-14 for the n1 publish branch claude/next-1117 (package CRAWL, lens-crawl-F05 and lens-meta-F03): aligns the sitemap with the revision date the page already declares (2026-08-15, its publication day; previously STATIC_LAST_MODIFIED 2026-07-16, older than the page). Later collapsed-FAQ and below-ad corrections kept the displayed date, so no later day is claimed. Full review 2026-12-25 (e405cb403, release of 2026-12-26): the visible text of this page changed. The rendered text of the published version (6121c9485) and of this version was compared page by page; wrong or outdated facts were corrected and texts for the year change were made true before and after 1 January 2027 (docs/ad-experiments.md, 2026-12-25). The date moves to 2026-12-25. Review 2026-12-27 (01150c706): the settlement at leaving was corrected (without a deduction form only the basic deduction for oneself and the standard credit apply, Income Tax Act art. 137 (3), read at law.go.kr); other text unchanged.",
       "dependencies": [],
       "files": [
         "src/app/year-end-tax-mid-resign/page.tsx"
       ],
-      "sha256": "a497140870961efb9b9ea3d4829b6513ed844a4351eebfbab3f012b23d666e18"
+      "sha256": "89b8be0f6f8a8234020955a09725c321354c2db444a5a108a97860ba9326fc32"
     },
     "/earned-income-credit": {
       "contentDate": "2026-12-25",
