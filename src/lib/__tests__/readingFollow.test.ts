@@ -90,6 +90,8 @@ describe("따라오는 목차", () => {
     const page = await stage([[1000, 3000, 800, 300], [1500, 280, 40, 720]], 1100);
     page.scroll(1100); // 옆 칸의 광고가 줄과 같은 높이에 있다
     expect(page.now()).toMatchObject({ bar: "in", left: 40, width: 720 });
+    page.scroll(980, 60); // 2px/ms 로 밀어도 옆 칸의 광고 때문에 비키지는 않는다
+    expect(page.now().bar).toBe("in");
     page.scroll(1450);
     expect(page.now().bar).toBe("cut");
     // 좁은 화면이면 줄이 화면을 다 쓰니 비킨다

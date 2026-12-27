@@ -81,7 +81,9 @@ export function followReading(stops: readonly Element[], end: Element, tell: (no
     const ads = adBoxes();
     const inside = tops[0] < top + BAR && finish > top - AFTER;
     const done = finish <= line;
-    const next: BarState = nearAd(box, ads, 0) ? "cut" : inside && !nearAd(box, ads, CLEAR + Math.min(MOST, speed * LEAD)) ? "in" : "out";
+    // 빠를수록 위아래로만 멀리 본다 — 옆 칸의 광고는 아무리 빨라도 줄에 다가오지 않는다
+    const lead = Math.min(MOST, speed * LEAD);
+    const next: BarState = nearAd(box, ads, 0) ? "cut" : inside && !nearAd({ ...box, top: box.top - lead, bottom: box.bottom + lead }, ads, CLEAR) ? "in" : "out";
     progress(Math.min(1, Math.max(0, (line - tops[0]) / Math.max(1, finish - tops[0]))));
     if (here !== at) lists().forEach((list) => markStops(list, here));
     at = here;
