@@ -9,31 +9,35 @@
 // - ★공개 출처만(운영자 2026-10-08): 언론 보도 날짜·매체를 적고 사내 공지 표현은 쓰지 않는다. 출처 URL 은
 //   src/lib/guides/semiconductor-bonus-news-2026-10.ts 머리 주석과 같은 기사들이다.
 // - 노조 가정 추정과 계산기 값(370조원 입력 시)은 src/lib/__tests__/samsungDsNews1009.test.ts 가 모델 산출값과 맞는지 고정한다.
-// - 글은 calc-after/data/<계산기>.ts 에 한 쪽씩 나눠 두고 그 쪽에서만 받는다(2026-12-27). 종전에는 여덟 쪽의 글이 계산기 270여 쪽의
-//   첫 스크립트에 모두 실렸다(링크 줄과 합쳐 8KB). 모든 글을 한꺼번에 보는 것은 calc-after/all.ts(시험·서버용).
+// - 글은 calc-after/data/<계산기>.ts 에 한 쪽씩 적고 calc-after/groups 의 세 묶음으로 나눠 그 쪽들에서만 받는다(2026-12-27). 종전에는 여덟 쪽의
+//   글이 계산기 270여 쪽의 첫 스크립트에 모두 실렸다(링크 줄과 합쳐 8KB). 모든 글을 한꺼번에 보는 것은 calc-after/all.ts(시험·서버용).
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import type { ComponentProps, ComponentType } from "react";
 import NewsView from "@/components/calc-after/NewsView";
+import type { AfterTexts } from "@/components/calc-after/texts";
 
-/** 받은 글을 들고 있는 컴포넌트 */
-function note(item: ComponentProps<typeof NewsView>["item"]) {
-  return function Note() { return <NewsView item={item} />; };
+/** 받은 묶음에서 그 쪽의 글을 골라 그린다 */
+function pick(texts: Readonly<Record<string, AfterTexts>>) {
+  return function Note({ slug }: { slug: string }) {
+    const item = texts[slug]?.news;
+    return item ? <NewsView item={item} /> : null;
+  };
 }
+const Note = dynamic(() => import("@/components/calc-after/groups/bonus").then((m) => pick(m.default)));
 
-export const CALC_NEWS_NOTE_SLOTS: Readonly<Record<string, ComponentType>> = {
-  "/calc/s-oil-bonus": dynamic(() => import("@/components/calc-after/data/s-oil-bonus").then((m) => note(m.news))),
-  "/calc/samsung-biologics-bonus": dynamic(() => import("@/components/calc-after/data/samsung-biologics-bonus").then((m) => note(m.news))),
-  "/calc/hyundai-mobis-bonus": dynamic(() => import("@/components/calc-after/data/hyundai-mobis-bonus").then((m) => note(m.news))),
-  "/calc/gs-caltex-bonus": dynamic(() => import("@/components/calc-after/data/gs-caltex-bonus").then((m) => note(m.news))),
-  "/calc/sk-innovation-bonus": dynamic(() => import("@/components/calc-after/data/sk-innovation-bonus").then((m) => note(m.news))),
-  "/calc/posco-bonus": dynamic(() => import("@/components/calc-after/data/posco-bonus").then((m) => note(m.news))),
-  "/calc/doosan-enerbility-bonus": dynamic(() => import("@/components/calc-after/data/doosan-enerbility-bonus").then((m) => note(m.news))),
-  "/calc/samsung-sdi-bonus": dynamic(() => import("@/components/calc-after/data/samsung-sdi-bonus").then((m) => note(m.news))),
-};
+/** 보도 요약이 있는 계산기 — 모두 bonus 묶음에 있다 */
+export const CALC_NEWS_NOTE_SLUGS: ReadonlySet<string> = new Set([
+  "doosan-enerbility-bonus",
+  "gs-caltex-bonus",
+  "hyundai-mobis-bonus",
+  "posco-bonus",
+  "s-oil-bonus",
+  "samsung-biologics-bonus",
+  "samsung-sdi-bonus",
+  "sk-innovation-bonus",
+]);
 
 export default function CalcNewsNote() {
-  const pathname = usePathname();
-  const Note = pathname ? CALC_NEWS_NOTE_SLOTS[pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname] : undefined;
-  return Note ? <Note /> : null;
+  const slug = usePathname()?.replace(/^\/calc\/|\/+$/g, "") ?? "";
+  return CALC_NEWS_NOTE_SLUGS.has(slug) ? <Note slug={slug} /> : null;
 }

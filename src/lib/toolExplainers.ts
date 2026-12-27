@@ -13,12 +13,9 @@
 // 연도 표기: 현행 요율 포인터를 따르는 계산(연봉 계산기, 중소기업 비교)을 가리키는 문장은
 //   연도를 글자로 박지 않고 CURRENT_RATES_YEAR 로 만든다 — 1/1 전환 때 문구가 함께 바뀌고, verify:tax 의 전환 표기 스캔
 //   (switch_scan, 포인터를 다음 해로 바꾼 뒤 목록 밖 연도 표기가 남으면 실패)에 걸리지 않는다. 같은 묶음 리뷰에서 정정.
-// /tools 네 쪽의 글은 toolExplainers/<이름>.ts 에 하나씩 있다 — 도구 레이아웃이 그 쪽에서만 받는다(ToolExplainerAuto, 2026-12-27).
+// /tools 네 쪽의 글은 toolExplainers/tools.ts 에 있다 — 도구 레이아웃이 그 네 쪽에서만 받는다(ToolExplainerAuto, 2026-12-27).
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
-import toolWorkDays from "@/lib/toolExplainers/work-days";
-import toolMath from "@/lib/toolExplainers/math";
-import toolGiftTax from "@/lib/toolExplainers/gift-tax";
-import toolSeverance from "@/lib/toolExplainers/severance";
+import tools from "@/lib/toolExplainers/tools";
 
 export interface ToolExplainer {
   heading: string;
@@ -26,6 +23,7 @@ export interface ToolExplainer {
 }
 
 export const TOOL_EXPLAINERS: Readonly<Record<string, ToolExplainer>> = {
+  ...tools,
   // src/app/mbti-salary/page.tsx · src/lib/salaryMBTI.ts (질문 5개, getResultType 으로 미리 정한 유형 선택).
   "/mbti-salary": {
     heading: "MBTI 연봉 테스트는 이런 콘텐츠입니다",
@@ -51,8 +49,6 @@ export const TOOL_EXPLAINERS: Readonly<Record<string, ToolExplainer>> = {
       "결과에 나오는 저축·투자 관련 문장은 일반적인 생활 습관 이야기일 뿐, 특정 상품이나 투자 시기를 권하는 내용이 아닙니다. 실제 돈 계획은 연봉 실수령액이나 연말정산 계산기로 숫자를 먼저 확인하고, 투자는 자신의 목표와 감당할 수 있는 위험을 기준으로 정하세요.",
     ],
   },
-  "/tools/date/work-days": toolWorkDays,
-  "/tools/math": toolMath,
   // src/app/company/simulator/page.tsx calculateNetPay: calculateSalary2026(비과세 20만원·본인 1인) + 소득세 90% 감면(연 200만원 한도, 월 균등).
   // 감면 제도: 조세특례제한법 제30조(중소기업 취업자 소득세 감면) — 청년 5년 90%, 연 200만원 한도.
   // 2027년 이후 소득은 사업장 권역에 따라 청년 90%를 5·6·7·10년(법률 제22152호, 2026-12-22 공포, 부칙 제12조). 권역 범위는 시행령 몫이다.
@@ -63,8 +59,6 @@ export const TOOL_EXPLAINERS: Readonly<Record<string, ToolExplainer>> = {
       "중소기업 취업자 소득세 감면(조세특례제한법 제30조)은 나이·업종·회사 규모 조건을 모두 맞추고 회사에 감면 신청서를 내야 적용되며, 청년은 취업일부터 5년 동안 받을 수 있습니다. 2027년 소득부터는 사업장 지역에 따라 5~10년으로 달라지며, 지역 구분은 시행령에서 정합니다. 실제 월급에서는 회사가 감면을 반영하는 시점과 연말정산 결과에 따라 달라질 수 있으니, 이 비교는 연봉 협상과 이직 판단을 위한 참고용으로 쓰세요.",
     ],
   },
-  "/tools/real-estate/gift-tax": toolGiftTax,
-  "/tools/finance/severance": toolSeverance,
 };
 
 export function getToolExplainer(path: string): ToolExplainer | null {

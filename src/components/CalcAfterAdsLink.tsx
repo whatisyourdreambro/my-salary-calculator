@@ -17,42 +17,50 @@
 // - 장문 본문(G7, H1 14종)은 afterAdsBodies.ts 를 next/dynamic 청크로만 받는다 — 여기서 정적 import 하면 /calc 전 페이지 layout 청크에 실린다.
 // - ★ 문구 규칙: 성과급 사실은 보도·뉴스룸·DART 만, '(매체 보도 기준)'을 붙인다. 국회 표결 전 정부안(월세 한도·종부세·중소기업 감면 연장)
 //   줄은 여기 두지 않는다 — 표결 다음 날 묶음(RL-21)의 몫이다. '올해·내년·작년'처럼 해가 바뀌면 틀리는 말 대신 연도를 적는다.
-// - 글은 calc-after/data/<계산기>.ts 에 한 쪽씩 나눠 두고 그 쪽에서만 받는다(2026-12-27). 모두 한꺼번에 보는 것은 calc-after/all.ts(시험·서버용).
+// - 글은 calc-after/data/<계산기>.ts 에 한 쪽씩 적고 calc-after/groups 의 세 묶음으로 나눠 그 쪽들에서만 받는다(2026-12-27). 모두 한꺼번에 보는 것은 calc-after/all.ts(시험·서버용).
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import type { ComponentProps, ComponentType } from "react";
 import LinksView from "@/components/calc-after/LinksView";
+import type { AfterTexts } from "@/components/calc-after/texts";
 import { CALC_AFTER_ADS_BODY_SLUGS } from "@/lib/simpleCalculators/afterAdsBodySlugs";
 
 const CalcAfterAdsBody = dynamic(() => import("@/components/CalcAfterAdsBody"));
 const BODY_SLUGS: ReadonlySet<string> = new Set(CALC_AFTER_ADS_BODY_SLUGS);
 
-type Links = ComponentProps<typeof LinksView>;
-/** 받은 글을 들고 있는 컴포넌트 */
-function rows(links: Links["links"], facts?: Links["facts"]) {
-  return function Rows() { return <LinksView facts={facts} links={links} />; };
+/** 받은 묶음에서 그 쪽의 글을 골라 그린다 */
+function pick(texts: Readonly<Record<string, AfterTexts>>) {
+  return function Lines({ slug }: { slug: string }) {
+    const own = texts[slug];
+    return own ? <LinksView facts={own.facts} links={own.links} /> : null;
+  };
 }
+const GROUPS = {
+  top: dynamic(() => import("@/components/calc-after/groups/top").then((m) => pick(m.default))),
+  bonus: dynamic(() => import("@/components/calc-after/groups/bonus").then((m) => pick(m.default))),
+  simple: dynamic(() => import("@/components/calc-after/groups/simple").then((m) => pick(m.default))),
+};
 
-export const CALC_AFTER_ADS_SLOTS: Readonly<Record<string, ComponentType>> = {
-  "/calc/bonus-calculators": dynamic(() => import("@/components/calc-after/data/bonus-calculators").then((m) => rows(m.links, m.facts))),
-  "/calc/pension-hike-2027": dynamic(() => import("@/components/calc-after/data/pension-hike-2027").then((m) => rows(m.links))),
-  "/calc/samsung-bonus": dynamic(() => import("@/components/calc-after/data/samsung-bonus").then((m) => rows(m.links, m.facts))),
-  "/calc/sk-hynix-bonus": dynamic(() => import("@/components/calc-after/data/sk-hynix-bonus").then((m) => rows(m.links, m.facts))),
-  "/calc/hyundai-bonus": dynamic(() => import("@/components/calc-after/data/hyundai-bonus").then((m) => rows(m.links))),
-  "/calc/kia-bonus": dynamic(() => import("@/components/calc-after/data/kia-bonus").then((m) => rows(m.links))),
-  "/calc/lg-energy-bonus": dynamic(() => import("@/components/calc-after/data/lg-energy-bonus").then((m) => rows(m.links))),
-  "/calc/lg-display-bonus": dynamic(() => import("@/components/calc-after/data/lg-display-bonus").then((m) => rows(m.links))),
-  "/calc/posco-bonus": dynamic(() => import("@/components/calc-after/data/posco-bonus").then((m) => rows(m.links))),
-  "/calc/corporate-tax-quick": dynamic(() => import("@/components/calc-after/data/corporate-tax-quick").then((m) => rows(m.links, m.facts))),
-  "/calc/dividend-tax-quick": dynamic(() => import("@/components/calc-after/data/dividend-tax-quick").then((m) => rows(m.links))),
-  "/calc/registration-tax-quick": dynamic(() => import("@/components/calc-after/data/registration-tax-quick").then((m) => rows(m.links))),
-  "/calc/employee-cost-quick": dynamic(() => import("@/components/calc-after/data/employee-cost-quick").then((m) => rows(m.links))),
-  "/calc/hourly-to-yearly": dynamic(() => import("@/components/calc-after/data/hourly-to-yearly").then((m) => rows(m.links))),
-  "/calc/parental-leave-household-gap": dynamic(() => import("@/components/calc-after/data/parental-leave-household-gap").then((m) => rows(m.links))),
-  "/calc/medical-expense-coverage": dynamic(() => import("@/components/calc-after/data/medical-expense-coverage").then((m) => rows(m.links))),
-  "/calc/electricity-bill": dynamic(() => import("@/components/calc-after/data/electricity-bill").then((m) => rows(undefined, m.facts))),
-  "/calc/smb-income-tax-break": dynamic(() => import("@/components/calc-after/data/smb-income-tax-break").then((m) => rows(undefined, m.facts))),
-  "/calc/bmi-quick": dynamic(() => import("@/components/calc-after/data/bmi-quick").then((m) => rows(undefined, m.facts))),
+/** 링크 줄이나 기준표가 있는 계산기 → 글이 든 묶음 */
+export const CALC_AFTER_ADS_GROUPS: Readonly<Record<string, keyof typeof GROUPS>> = {
+  "samsung-bonus": "top",
+  "sk-hynix-bonus": "top",
+  "bonus-calculators": "top",
+  "hyundai-bonus": "bonus",
+  "kia-bonus": "bonus",
+  "lg-display-bonus": "bonus",
+  "lg-energy-bonus": "bonus",
+  "posco-bonus": "bonus",
+  "bmi-quick": "simple",
+  "corporate-tax-quick": "simple",
+  "dividend-tax-quick": "simple",
+  "electricity-bill": "simple",
+  "employee-cost-quick": "simple",
+  "hourly-to-yearly": "simple",
+  "medical-expense-coverage": "simple",
+  "parental-leave-household-gap": "simple",
+  "pension-hike-2027": "simple",
+  "registration-tax-quick": "simple",
+  "smb-income-tax-break": "simple",
 };
 
 function keyOf(pathname: string | null | undefined): string | null {
@@ -70,12 +78,13 @@ export function calcAfterAdsBodySlugFor(pathname: string | null | undefined): st
 
 export default function CalcAfterAdsLink() {
   const pathname = usePathname();
-  const Lines = CALC_AFTER_ADS_SLOTS[keyOf(pathname) ?? ""];
+  const slug = keyOf(pathname)?.slice("/calc/".length) ?? "";
+  const Lines = CALC_AFTER_ADS_GROUPS[slug] && GROUPS[CALC_AFTER_ADS_GROUPS[slug]];
   const bodySlug = calcAfterAdsBodySlugFor(pathname);
   if (!Lines && !bodySlug) return null;
   return (
     <>
-      {Lines && <Lines />}
+      {Lines && <Lines slug={slug} />}
       {/* 장문 본문은 맨 끝(기준표·링크 줄 뒤) */}
       {bodySlug && <CalcAfterAdsBody slug={bodySlug} />}
     </>

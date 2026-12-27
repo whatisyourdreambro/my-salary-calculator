@@ -10,9 +10,10 @@ import CarFinder from "@/app/car-loan/Client";
 import SlideField from "@/components/calc/SlideField";
 import ToolAnswer from "@/components/calculators/ToolParts";
 import HomeLoanSimulator from "@/components/HomeLoanSimulator";
-import { TOOL_EXPLAINER_SLOTS } from "@/components/ToolExplainerAuto";
+import { TOOL_EXPLAINER_PATHS } from "@/components/ToolExplainerAuto";
 import { calculateCarLoan, recommendCarsBySalary } from "@/lib/carLoanCalculator";
 import { TOOL_EXPLAINERS } from "@/lib/toolExplainers";
+import toolTexts from "@/lib/toolExplainers/tools";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 const words = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
@@ -78,12 +79,10 @@ describe("도구가 함께 쓰는 부품", () => {
   });
   it("도구 레이아웃의 설명 글은 등록된 도구 쪽에서만, 그 쪽의 글만 받는다", async () => {
     const paths = Object.keys(TOOL_EXPLAINERS).filter((path) => path.startsWith("/tools/"));
-    expect(Object.keys(TOOL_EXPLAINER_SLOTS).sort()).toEqual(paths.sort());
-    const auto = read("src/components/ToolExplainerAuto.tsx");
-    expect(auto).not.toMatch(/^import (?!type)[^\n]*toolExplainers/m);
-    for (const path of paths) {
-      const file = new RegExp(`"${path}": dynamic\\(\\(\\) => import\\("@/lib/toolExplainers/([a-z-]+)"\\)`).exec(auto)![1];
-      expect(((await import(`../toolExplainers/${file}.ts`)) as { default: unknown }).default, path).toBe(TOOL_EXPLAINERS[path]);
-    }
+    expect([...TOOL_EXPLAINER_PATHS].sort()).toEqual(paths.sort());
+    expect(Object.keys(toolTexts).sort()).toEqual(paths);
+    // 글은 늦게 받는다 — 정적으로 가져오면 도구 40여 쪽의 첫 스크립트에 실린다
+    expect(read("src/components/ToolExplainerAuto.tsx")).not.toMatch(/^import (?!type)[^\n]*toolExplainers/m);
+    expect(read("src/app/tools/layout.tsx")).toContain('import ToolExplainerSection from "@/components/ToolExplainerAuto";');
   });
 });

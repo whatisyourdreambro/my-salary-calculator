@@ -152,7 +152,17 @@ export default function CreditCardDeduction2026Page() {
 
         <HomeTopAd />
 
-        <CreditCardDeductionClient />
+        <CreditCardDeductionClient
+          savingNote="공제로 과세표준이 아래 구간까지 내려가면 그 부분은 낮은 세율로 계산합니다. 실제 개인별 공제 항목에 따라 달라질 수 있고, 근로소득세액공제로 이미 줄어든 세금은 반영하지 않아 총급여가 낮을수록 실제 절세액은 더 적습니다."
+          footnote={
+            <p className="mt-4 text-xs leading-relaxed text-faint-blue">
+              ※ 조세특례제한법 제126조의2에 따른 2026년 귀속(2027년 초 연말정산)
+              기준 간이 계산입니다. 세금·공과금, 통신요금, 신차 구입비, 해외
+              사용분 등 공제 제외 항목은 빼고 입력해야 정확합니다. 실제 공제액은
+              국세청 홈택스에서 확인하세요.
+            </p>
+          }
+        />
 
         <CalcResultAd />
 

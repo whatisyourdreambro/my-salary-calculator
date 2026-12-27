@@ -6,7 +6,7 @@
 //         전통시장 40% / 대중교통 40%
 // 한도: 2026년 귀속부터 자녀 수(최대 2명분)에 따라 기본공제 한도 상향 신규 적용
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import {
   TAX_BRACKETS_2026,
   calcIncomeTax2026,
@@ -15,7 +15,6 @@ import {
 import { calcCardDeduction2026 } from "@/lib/cardDeduction2026";
 import LiveAnswer from "@/components/calc/LiveAnswer";
 import WonField from "@/components/calc/WonField";
-import Meter from "@/components/motion/Meter";
 import { digits, grouped } from "@/lib/moneyWords";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 
@@ -69,7 +68,8 @@ function MoneyField({ label, value, onChange, hint, max = 30_000_000, step = 100
   );
 }
 
-export default function CreditCardDeductionClient() {
+/** savingNote·footnote: 숫자가 들지 않은 설명 글 — 서버(page.tsx)가 적어 넘겨 스크립트에 싣지 않는다 */
+export default function CreditCardDeductionClient({ savingNote, footnote }: { savingNote?: ReactNode; footnote?: ReactNode } = {}) {
   const [salary, setSalary] = useState(40_000_000); // 총급여
   const [children, setChildren] = useState(0); // 자녀 수 (0 / 1 / 2+)
   const [credit, setCredit] = useState(12_000_000); // 신용카드
@@ -251,7 +251,9 @@ export default function CreditCardDeductionClient() {
                 {result.progressPct.toFixed(0)}%
               </span>
             </div>
-            <Meter value={result.progressPct / 100} color={result.thresholdMet ? "#047857" : "var(--pay-net)"} className="!h-2.5" />
+            <span aria-hidden="true" className="ms-meter !h-2.5">
+              <span className="ms-fill" data-ms-bar="" style={{ "--v": (result.progressPct / 100).toFixed(4), background: result.thresholdMet ? "#047857" : "var(--pay-net)" } as CSSProperties} />
+            </span>
             {result.thresholdMet ? (
               <p className="mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                 최저사용금액을 넘었습니다 — 초과 사용분부터 공제가 적용됩니다.
@@ -395,22 +397,14 @@ export default function CreditCardDeductionClient() {
                 ④ 예상 절세액 = 카드공제 전후 산출세액의 차이 × 1.1(지방소득세
                 포함) ≈ {fmt(result.saving)}원. 산출세액은 총급여에서 근로소득공제와
                 본인 인적공제(150만원)만 뺀 간이 과세표준에 소득세율을 적용한
-                추정치이며, 공제 전 한계세율은 {(result.rate * 100).toFixed(0)}%입니다.
-                공제로 과세표준이 아래 구간까지 내려가면 그 부분은 낮은 세율로
-                계산합니다. 실제 개인별 공제 항목에 따라 달라질 수 있고,
-                근로소득세액공제로 이미 줄어든 세금은 반영하지 않아 총급여가
-                낮을수록 실제 절세액은 더 적습니다.
+                추정치이며, 공제 전 한계세율은 {(result.rate * 100).toFixed(0)}%입니다.{" "}
+                {savingNote}
               </p>
             </div>
           </details>
         )}
 
-        <p className="mt-4 text-xs text-faint-blue leading-relaxed">
-          ※ 조세특례제한법 제126조의2에 따른 2026년 귀속(2027년 초 연말정산)
-          기준 간이 계산입니다. 세금·공과금, 통신요금, 신차 구입비, 해외
-          사용분 등 공제 제외 항목은 빼고 입력해야 정확합니다. 실제 공제액은
-          국세청 홈택스에서 확인하세요.
-        </p>
+        {footnote}
       </div>
     </section>
   );
