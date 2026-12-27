@@ -760,6 +760,24 @@ export default function SamsungBonusClient() {
 // 내 연봉으로 계산 — 세금 가정 사용자 조정 가능
 // ────────────────────────────────────────────────────────────
 
+/** 성과급이 온 곳 한 줄 — 막대와 같은 색 점, 이름과 설명, 금액 */
+function OpiRow({ part }: { part: { label: string; note: string; value: number; color: string } }) {
+  return (
+    <div className="flex items-center justify-between gap-3 py-1.5 md:py-1">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <i aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: part.color }} />
+        <div className="min-w-0">
+          <p className="text-[13px] font-bold leading-5 text-navy dark:text-canvas-50">{part.label}</p>
+          <p className="text-xs leading-4 text-faint-blue">{part.note}</p>
+        </div>
+      </div>
+      <div className="shrink-0 text-right">
+        <p className="whitespace-nowrap text-base font-black tabular-nums text-navy dark:text-canvas-50"><AnimatedNumber value={part.value} format={fmtManwonKo} /></p>
+      </div>
+    </div>
+  );
+}
+
 function MySalaryCalculator({
   poolInputsValid,
   perDivision,
@@ -1155,30 +1173,21 @@ function MySalaryCalculator({
           </div>
 
           {/* 메인 결과 — 세전만큼 쌓인 돈다발에서 세금·보험 몫이 빠지고 남은 것이 세후 실수령(2026-12-27). '7억 2,685만원'은 언제나 한 줄이다 */}
-          <div ref={personalMeasurement.resultRef} className="border-b border-canvas-200 px-4 py-3.5 dark:border-canvas-800 sm:px-6 sm:py-5">
-            <LiveAnswer to="samsung-net" label={`${selected.label} 세후`} text={fmtManwonKo(personal.netManwon)} />
+          <LiveAnswer to="samsung-net" label={`${selected.label} 세후`} text={fmtManwonKo(personal.netManwon)} />
+          <div ref={personalMeasurement.resultRef} className="grid divide-x border-b border-canvas-200 px-4 py-3.5 dark:border-canvas-800 sm:px-6 sm:py-5">
             <BonusScene id="samsung-net" gross={personal.totalGrossWon} net={personal.netWon} rate={Math.round(personal.effRate * 10) / 10}
               grossLabel="세전 합계" grossText={fmtManwonKo(personal.totalGrossManwon)} grossNote={`연봉의 ${personal.grossPct.toFixed(0)}%`}
               netLabel="세후 실수령" netText={fmtManwonKo(personal.netManwon)} taxText={fmtManwonKo(personal.deductWon / 10000)} />
           </div>
 
-          {/* 어디서 온 돈인지 — OPI1 과 OPI2(부문 균등·사업부 가중)를 막대 하나로, 줄마다 같은 색 점 */}
-          <div className="space-y-2.5 bg-canvas-50 px-4 py-3.5 dark:bg-canvas-800/50 sm:px-6">
+          {/* 어디서 온 돈인지 — OPI1 과 OPI2(부문 균등·사업부 가중)를 막대 하나로, 줄마다 같은 색 점. OPI2 두 줄은 한 상자에.
+              상자·줄의 클래스 이름은 자동광고가 기억하는 자리라 바꾸거나 빼지 말 것(verify-autoads-paths) — 더하는 것은 괜찮다 */}
+          <div className="space-y-1.5 border-t border-canvas-200 bg-canvas-50 px-4 py-3 dark:border-canvas-800 dark:bg-canvas-800/50 sm:px-6">
             <SplitBar pour className="h-3.5" parts={opiParts} />
-            <ul className="divide-y divide-canvas-200 dark:divide-canvas-700">
-              {opiParts.map((part) => (
-                <li key={part.label} className="flex items-center gap-2.5 py-1.5 md:py-1">
-                  <i aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: part.color }} />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[13px] font-bold leading-5 text-navy dark:text-canvas-50">{part.label}</p>
-                    <p className="text-xs leading-4 text-faint-blue">{part.note}</p>
-                  </div>
-                  <p className="whitespace-nowrap text-base font-black tabular-nums text-navy dark:text-canvas-50">
-                    <AnimatedNumber value={part.value} format={fmtManwonKo} />
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <OpiRow part={opiParts[0]} />
+            <div className="-mx-2 divide-y divide-canvas-200 rounded-xl border border-canvas-200 bg-white px-2 dark:divide-canvas-700 dark:border-canvas-700 dark:bg-canvas-900">
+              {opiParts.slice(1).map((part) => <OpiRow key={part.label} part={part} />)}
+            </div>
           </div>
         </div>
 
