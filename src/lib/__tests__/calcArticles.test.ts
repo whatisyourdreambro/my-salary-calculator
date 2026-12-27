@@ -25,7 +25,8 @@ describe("계산기별 글", () => {
   it("파일과 경로가 하나씩 짝이고, 같은 쪽에 보도 요약 상자를 함께 두지 않는다", () => {
     expect(Object.keys(CALC_ARTICLES).sort()).toEqual(slugs.map((slug) => `/calc/${slug}`).sort());
     for (const path of Object.keys(CALC_ARTICLES)) {
-      expect(existsSync(`src/app${path}/page.tsx`), path).toBe(true);
+      // 간이 계산기는 calc/[slug]/page.tsx 한 쪽이 그린다(2026-12-27)
+      expect(existsSync(`src/app${path}/page.tsx`) || Boolean(getCalculatorBySlug(path.slice("/calc/".length))), path).toBe(true);
       expect(CALC_NEWS_NOTES[path], path).toBeUndefined();
     }
   });

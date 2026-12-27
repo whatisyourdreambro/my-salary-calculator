@@ -1,3 +1,4 @@
+import { prorate } from "@/lib/proratedPay";
 import type { CalculatorDef, CalculatorField, CalculatorResult } from "./types";
 
 // Monthly, end-of-period cash-flow models. Defaults are examples, not statutory rates or product quotes.
@@ -36,6 +37,30 @@ function payoff(p: number, r: number, pay: number, limit = 600) {
   return { months: count, interest, paid, balance, finished: balance <= 0.005 };
 }
 
+/** 칸의 범위와 정수를 먼저 보고, 답이 표시할 수 없이 크면 안내로 바꾼다 */
+const checked = (fields: CalculatorField[], compute: CalculatorDef["compute"]): CalculatorDef["compute"] => (inputs) => {
+  for (const field of fields) {
+    const value = inputs[field.name];
+    if (!Number.isFinite(value) || value < (field.min ?? 0) || value > (field.max ?? 1e12)) return invalid(`${topic(field.label)} ${bound(field.min ?? 0)}~${bound(field.max ?? 1e12)}${field.suffix ?? ""} 범위로 입력하세요.`);
+    if (field.step === 1 && field.suffix !== "원" && !Number.isInteger(value)) return invalid(`${topic(field.label)} 정수로 입력하세요.`);
+  }
+  const computed = compute(inputs);
+  if ([computed.primary, ...(computed.secondary ?? [])].some((value) => !Number.isFinite(value.value) || Math.abs(value.value) > 1e18)) return invalid("계산 결과가 표시 범위를 넘었어요. 금액·이율·기간을 줄여 다시 비교하세요.");
+  return computed;
+};
+
+/** 월급 일할계산기의 칸 — 셈은 lib/proratedPay.ts */
+const PRORATE_FIELDS: CalculatorField[] = [
+  won("salary", "월급 (세전)", 3000000),
+  { ...num("kind", "어떤 달인가요?", 1, "", 1, 3), choices: [
+    { value: 1, label: "입사한 달", sets: { off: 0 } },
+    { value: 2, label: "퇴사한 달", sets: { off: 0 } },
+    { value: 3, label: "무급휴가", sets: { off: 5 } },
+  ] },
+  { ...num("day", "첫 출근일", 20270111, "", 20000101, 21001231), names: { by: "kind", 2: "마지막 근무일", 3: "쉬기 시작한 날" }, monthDay: 11, half: true },
+  { ...num("off", "무급·결근한 날", 0, "일", 0, 31), names: { by: "kind", 3: "쉰 근무일" }, half: true },
+];
+
 type Spec = Omit<CalculatorDef, "description" | "explanation" | "faqs" | "categoryLabel" | "keywords"> & {
   intro: string; detail: string; questions: [string, string][];
   /** S3-1(2026-09-12): caveats 가 계산기별로 완결되어 있으면 true — 공통 예시 문장을 덧붙이지 않는다. 기본값 false(종전 동작). */
@@ -51,16 +76,7 @@ function define(spec: Spec): CalculatorDef {
     explanation: `${intro}\n\n${detail}`,
     faqs: questions.map(([q, a]) => ({ q, a })),
     caveats: individualCaveats ? [...(spec.caveats ?? [])] : [...(spec.caveats ?? []), "초기 숫자는 계산 예시입니다. 계약서·견적서·실제 지출 내역으로 바꾸어 비교하세요."],
-    compute: (inputs) => {
-      for (const field of spec.fields) {
-        const value = inputs[field.name];
-        if (!Number.isFinite(value) || value < (field.min ?? 0) || value > (field.max ?? 1e12)) return invalid(`${topic(field.label)} ${bound(field.min ?? 0)}~${bound(field.max ?? 1e12)}${field.suffix ?? ""} 범위로 입력하세요.`);
-        if (field.step === 1 && field.suffix !== "원" && !Number.isInteger(value)) return invalid(`${topic(field.label)} 정수로 입력하세요.`);
-      }
-      const computed = compute(inputs);
-      if ([computed.primary, ...(computed.secondary ?? [])].some((value) => !Number.isFinite(value.value) || Math.abs(value.value) > 1e18)) return invalid("계산 결과가 표시 범위를 넘었어요. 금액·이율·기간을 줄여 다시 비교하세요.");
-      return computed;
-    },
+    compute: checked(spec.fields, compute),
   };
 }
 
@@ -253,17 +269,52 @@ const SALARY: CalculatorDef[] = [
     caveats: ["결과는 세전 기본급 합계라서 소득세·지방소득세와 4대 보험료 공제, 인상으로 매달 원천징수액이 늘어나는 효과는 들어 있지 않습니다.", "적용 시작 월의 급여부터 전액 인상된다고 보므로, 발령이 월 중간에 나거나 1월분부터 소급해 한꺼번에 받는 정산액은 결과에 따로 더해야 합니다.", "인상률은 기본급에만 곱하므로 기본급에 연동해 오르는 고정수당·상여금·성과급의 증가분은 빠져 있습니다.", "1월부터 12월까지 빠짐없이 근무한다고 가정하므로 연중 입사·퇴사·휴직이 있으면 올해 기본급 합계는 이 값과 달라집니다."],
     individualCaveats: true,
     sources: [{ title: "법제처 국가법령정보센터 — 근로기준법 제43조 임금 지급(2026)", url: "https://www.law.go.kr/법령/근로기준법/제43조" }, { title: "대한민국 정책브리핑 — 2026년 5월 사업체노동력조사 결과 발표 브리핑(2026)", url: "https://www.korea.kr/news/policyNewsView.do?newsId=156768867" }] }),
-  define({ slug: "unpaid-leave-budget", title: "무급휴가 급여 감소 예산", category: "salary",
-    intro: "회사에서 안내한 일할 공제 기준으로 무급휴가 기간의 예상 급여 감소와 남는 월 예산을 계산합니다. 월 급여를 나누는 기준 일수를 직접 입력하므로 근무일 기준이나 달력일 기준 등 확인한 계약 조건을 비교할 수 있습니다.",
-    detail: "이 도구는 급여 공제에 관한 법적 기준을 결정하지 않습니다. 세후 예산을 비교하려면 회사가 안내한 세후 급여 및 공제 방식에 맞는 값을 사용하고, 보험료·비과세 수당·별도 휴직 급여 변동은 추가로 확인하세요.",
-    fields: [won("salary", "비교 기준 월 급여", 3000000), num("basis", "회사 공제 기준 일수", 30, "일", 1, 31), num("leave", "무급 처리 일수", 5, "일", 0, 31), won("bills", "해당 월 예정 지출", 2200000)],
-    compute: ({ salary, basis, leave, bills }) => leave > basis ? invalid("무급 일수는 회사의 공제 기준 일수 이하로 입력하세요.") : result("해당 월 예상 잔여 예산", salary * (1 - leave / basis) - bills, [R("급여 감소액", salary * leave / basis), R("감소 후 급여", salary * (1 - leave / basis))]),
-    formula: "급여 감소 = 월 급여/계약상 기준 일수×무급 일수; 잔여 예산 = 급여−감소−지출",
-    questions: [["일할 기준은 30일로 정해져 있나요?", "아닙니다. 근로기준법 제17조(2026년 8월 20일 시행 기준)는 근로계약을 할 때 임금의 구성항목·계산방법·지급방법을 명시한 서면을 교부하도록 정하므로, 그 달의 달력일 수로 나누는지, 30일로 고정하는지, 소정근무일로 나누는지는 근로계약서와 취업규칙에서 확인해 기준 일수 칸에 넣어야 합니다. 기본값 30일은 계산 예시일 뿐입니다."], ["무급휴직 급여를 확정하나요?", "아닙니다. 회사가 안내한 공제 기준으로 그 달 예산을 미리 어림하는 비교 모델이며, 급여명세서의 실제 공제액이나 세후 실수령액을 확정하지 않습니다. 회사가 무급 일수를 근무일로 세는지 달력일로 세는지, 식대 같은 수당도 함께 공제하는지에 따라 실제 금액이 달라지므로 안내받은 기준을 그대로 넣어 비교하고 최종 금액은 급여명세서로 확인하세요."], ["남는 예산이 음수면요?", "무급 공제 후 급여보다 해당 월 예정 지출이 많아 그 차액만큼 비상금이나 다른 자금으로 메워야 한다는 뜻입니다. 기본값에서는 감소 후 급여 2,500,000원에서 지출 2,200,000원을 빼 300,000원이 남지만, 무급 일수를 늘리거나 지출을 키우면 잔여 예산이 0원 아래로 내려갑니다. 그 달만의 부족이라면 다음 달 급여로 복구되는지도 함께 보세요."], ["무급휴가 5일을 쓰면 월급이 얼마나 줄어드나요?", "회사가 월 급여를 어떤 일수로 나누는지에 따라 다릅니다. 기본값처럼 월 급여 3,000,000원을 30일로 나누는 회사라면 무급 5일에 500,000원이 빠져 감소 후 급여는 2,500,000원입니다. 같은 5일이라도 기준 일수를 소정근무일로 잡으면 하루치가 커져 감소액이 늘어나므로, 회사가 안내한 기준 일수를 그대로 입력해 비교하세요."], ["회사 사정으로 쉬는 날도 무급인가요?", "아닙니다. 근로기준법 제46조(2026년 8월 20일 시행 기준)는 사용자의 귀책사유로 휴업하는 경우 휴업기간 동안 평균임금의 100분의 70 이상의 수당을 지급하도록 정하고, 그 금액이 통상임금을 넘으면 통상임금을 휴업수당으로 줄 수 있게 합니다. 다만 같은 조 제2항에 따라 부득이한 사유로 사업을 계속할 수 없어 노동위원회의 승인을 받은 경우에는 그 기준에 못 미치는 휴업수당을 지급할 수 있습니다. 근로자가 개인 사정으로 신청한 무급휴가와 달리 회사 지시로 쉬는 기간에는 이 계산기의 전액 공제 가정을 적용하면 안 됩니다."]], relatedSlugs: ["job-transition-cash-gap", "parental-leave-household-gap"],
-    details: "개인 사정으로 며칠 무급휴가를 쓰려는 월급제 직장인이 회사가 안내한 일할 공제 기준으로 그 달 급여가 얼마나 줄고 예정 지출을 뺀 뒤 얼마가 남는지 어림하는 계산기입니다. 기본값은 월 급여 300만원을 30일로 나누는 회사에서 5일을 무급으로 쉬고 그 달 지출이 220만원인 상황입니다.\n\n기본 입력값인 비교 기준 월 급여 3,000,000원, 회사 공제 기준 일수 30일, 무급 처리 일수 5일, 해당 월 예정 지출 2,200,000원을 넣으면 급여 감소액은 500,000원, 감소 후 급여는 2,500,000원, 해당 월 예상 잔여 예산은 300,000원으로 표시됩니다. 월 급여를 기준 일수로 나눈 하루치에 무급 일수를 곱한 값이 감소액이고, 월 급여에서 감소액과 예정 지출을 뺀 값이 잔여 예산입니다.\n\n이 산식은 무급 처리된 날의 급여가 전액 빠지고 세금과 보험료는 그대로라고 가정한 단순 비례 계산입니다. 월급을 나누는 기준 일수는 회사마다 달라서, 근로기준법 제17조(2026년 8월 20일 시행 기준)가 근로계약을 할 때 임금의 구성항목·계산방법·지급방법을 명시해 교부하도록 정한 서면이나 취업규칙에서 확인해야 합니다. 또한 근로기준법 제46조(2026년 8월 20일 시행 기준)는 사용자의 귀책사유로 휴업하는 경우 휴업기간 동안 평균임금의 100분의 70 이상의 수당을 지급하도록 정하고, 그 금액이 통상임금을 넘으면 통상임금을 휴업수당으로 지급할 수 있게 하므로 회사 사정으로 쉬는 날은 원칙적으로 전액 무급이 아닙니다.\n\n회사의 경영 사정으로 쉬는 휴업, 육아휴직처럼 별도 휴직 급여가 지급되는 기간, 퇴사 뒤 소득이 끊기는 공백에는 이 계산기를 쓰지 마세요. 육아휴직 중 가계 부족액은 육아휴직 가계 부족자금 계산기(/calc/parental-leave-household-gap)와 육아휴직 안내(/parental-leave)에서, 이직 공백은 이직 급여 공백 준비금 계산기(/calc/job-transition-cash-gap)에서 계산하세요.",
-    caveats: ["급여 감소액을 세전 월 급여의 단순 비례로 빼기 때문에, 급여가 줄면서 함께 낮아지는 소득세와 4대보험료의 변동은 결과에 들어 있지 않습니다.", "식대 같은 비과세 수당이나 고정 상여를 무급 일수와 관계없이 전액 지급하는 회사라면 실제 감소액은 이 비례 계산보다 작아집니다.", "회사의 귀책사유로 쉬는 휴업은 근로기준법 제46조에 따라 평균임금의 100분의 70 이상의 휴업수당 대상이므로, 전액 무급을 가정한 이 계산을 그대로 적용하면 안 됩니다.", "무급 처리 일수와 회사 공제 기준 일수를 서로 다른 기준(근무일과 달력일)으로 넣으면 하루치가 어긋나므로, 두 칸은 회사가 쓰는 같은 기준으로 맞춰야 합니다."],
-    individualCaveats: true,
-    sources: [{ title: "법제처 국가법령정보센터 — 근로기준법 제46조 휴업수당(2026)", url: "https://www.law.go.kr/법령/근로기준법/제46조" }, { title: "법제처 국가법령정보센터 — 근로기준법 제17조 근로조건의 명시(2026)", url: "https://www.law.go.kr/법령/근로기준법/제17조" }] }),
+  {
+    // 2026-12-27: 찾는 사람이 없던 '무급휴가 급여 감소 예산'을 월급 일할계산기로 바꿨다(입사한 달·퇴사한 달·무급휴가). 셈과 고용노동부 답변은 lib/proratedPay.ts
+    slug: "unpaid-leave-budget", title: "월급 일할계산기", category: "salary", categoryLabel: "연봉·급여",
+    description: "입사한 달, 퇴사한 달, 무급휴가",
+    lead: "달 중간에 입사하거나 퇴사한 달, 무급휴가를 쓴 달의 월급을 계산합니다.",
+    seo: {
+      title: "월급 일할계산기 {year}: 입사·퇴사한 달, 무급휴가",
+      description: "월급과 입사일이나 퇴사일을 넣으면 그 달에 받을 세전 월급이 나옵니다. 달력 날짜, 근무일, 209시간으로 나눈 세 금액과 최저임금 하한을 함께 보여 줍니다. 나누는 법은 법에 없어 회사마다 다릅니다.",
+    },
+    exact: true,
+    keywords: ["월급 일할계산기", "월급 일할계산", "중도입사 급여계산", "중도퇴사 급여계산", "퇴사 월급 계산", "무급휴가 급여 계산", "입사 첫달 월급"],
+    publishedAt: "2026-09-10", modifiedAt: "2026-12-27",
+    fields: PRORATE_FIELDS,
+    compute: checked(PRORATE_FIELDS, ({ salary, kind, day, off }) => {
+      const out = prorate({ salary, kind: kind === 2 ? "leave" : kind === 3 ? "unpaid" : "join", day, off });
+      if (typeof out === "string") return invalid(out);
+      // 한 달 월급이 최저임금 이상인 사람은 나눈 금액도 일한 시간의 최저임금보다 적을 수 없다
+      const raised = out.fullTime && out.byCalendar < out.floor;
+      return result(raised ? `받을 월급 (최저임금 ${out.hours}시간)` : `받을 월급 (${out.worked}일 ÷ ${out.days}일)`, raised ? out.floor : out.byCalendar, [
+        R(`근무일로 나누면 (${out.paid}일 ÷ ${out.paidDays}일)`, out.byWorkdays),
+        R(`209시간으로 나누면 (${out.hours}시간)`, out.byHours),
+        R(out.fullTime ? "이보다 적으면 최저임금 위반" : "하루 8시간이면 최저임금", out.floor),
+      ]);
+    }),
+    explanation: "달 중간에 입사하거나 퇴사하면 그 달 월급을 날짜로 나눠 줍니다. 나누는 법은 근로기준법에 없습니다. 고용노동부는 월급을 그 달의 날수로 나눠 다닌 기간만큼 주는 방식이 일반적이고, 근무일로 나누는 방식도 쓸 수 있다고 답합니다.\n\n취업규칙이나 근로계약에 정한 방법이 있으면 그 방법이 먼저이고, 어느 방법이든 일한 시간의 최저임금보다 적으면 안 됩니다.",
+    details: "월급 300만원인 사람이 2027년 1월 11일(월)에 입사하면 1월에 다닌 날은 21일입니다. 달력으로 나누면 3,000,000원 × 21일 ÷ 31일 = 2,032,258원입니다.\n\n근무일로 나누면 1월에서 토요일을 뺀 26일 가운데 18일이라 2,076,923원입니다. 일요일은 유급 주휴일이라 근무일과 함께 셉니다. 월급을 209시간으로 나눈 시급 14,354원에 18일치 144시간을 곱하면 2,066,986원입니다.\n\n월급이 최저임금(2027년 월 2,236,300원)이라면 달력으로 나눈 1,514,913원이 144시간의 최저임금 1,540,800원보다 적습니다. 이때는 1,540,800원을 줘야 합니다.",
+    formula: "달력: 월급 × 다닌 날 ÷ 그 달의 날수\n근무일: 월급 × 다닌 근무일 ÷ 그 달의 근무일 (유급 주휴일 포함)\n시간: 월급 ÷ 209 × 8시간 × 다닌 근무일 (유급 주휴일 포함)",
+    faqs: [
+      { q: "달력 날짜와 근무일 중 어느 쪽이 맞나요?", a: "둘 다 쓸 수 있습니다. 법에 정한 방법이 없어 취업규칙이나 근로계약에 적힌 방법을 따르고, 적힌 것이 없으면 그 달의 날수로 나누는 방식이 일반적이라고 고용노동부는 답합니다. 한 회사가 사람마다 다른 방법을 쓰거나 적게 나오는 쪽을 골라 쓴다면 근거를 물어보세요." },
+      { q: "입사한 첫 달에도 4대보험을 떼나요?", a: "1일에 입사한 달이 아니면 국민연금과 건강보험료는 다음 달부터 냅니다(국민연금법 제17조, 국민건강보험법 제69조). 고용보험료와 소득세는 첫 달 월급에서도 뗍니다. 1일에 입사했다면 그 달부터 모두 냅니다." },
+      { q: "퇴사한 달의 월급은 언제 받나요?", a: "퇴사한 날부터 14일 안에 받아야 합니다(근로기준법 제36조). 날짜를 미루려면 회사와 근로자가 합의해야 합니다. 퇴사한 달의 국민연금과 건강보험료는 달 중간에 나가도 한 달 치를 냅니다." },
+      { q: "무급휴가를 일주일 쓰면 주말도 빠지나요?", a: "그 주의 근무일을 모두 쉬면 일요일의 주휴수당도 빠질 수 있습니다. 주휴일은 그 주의 소정근로일을 개근한 사람에게 유급으로 주는 날이기 때문입니다(근로기준법 시행령 제30조). 이때는 쉰 근무일에 하루를 더해 넣어 보세요." },
+      { q: "회사 사정으로 쉬는 날도 무급인가요?", a: "아닙니다. 근로기준법 제46조는 사용자의 귀책사유로 휴업하는 경우 휴업기간 동안 평균임금의 100분의 70 이상을 수당으로 주도록 정합니다. 그 금액이 통상임금을 넘으면 통상임금을 줄 수 있습니다. 부득이한 사유로 노동위원회의 승인을 받은 경우에는 그보다 적을 수 있습니다." },
+    ],
+    caveats: [
+      "하루 8시간, 주 5일(토요일 무급) 근무로 셉니다. 근무하는 요일이 다르면 근무일로 나눈 금액이 달라집니다.",
+      "세금과 4대보험료를 떼기 전 금액입니다.",
+      "식대나 상여금을 날짜와 관계없이 다 주는 회사라면 실제로는 더 받습니다.",
+      "회사 사정으로 쉰 날은 무급이 아니라 휴업수당을 받는 날입니다.",
+    ],
+    relatedSlugs: ["severance-pay-quick", "annual-leave-pay-quick"],
+    sources: [
+      { title: "고용노동부 — 월급 일할계산과 최저임금, 빠른인터넷상담(2024)", url: "https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202404300256431510306" },
+      { title: "법제처 국가법령정보센터 — 근로기준법 제36조 금품 청산(2026)", url: "https://www.law.go.kr/법령/근로기준법/제36조" },
+    ],
+  },
   define({ slug: "career-training-payback", title: "직무교육 투자 비용 회수", category: "career",
     intro: "직무 전환을 위해 드는 교육비와 교육 기간의 소득 감소를 합산하고 이후 월 소득 증가로 회수하는 기간을 계산합니다. 교육 자체의 비용뿐 아니라 일하는 시간을 줄여 발생하는 기회비용도 함께 보려는 경우에 유용합니다.",
     detail: "월 소득 증가액은 사용자가 설정하는 가정이며 취업이나 임금 상승을 보장하지 않습니다. 회수 기간은 교육 종료 후부터 세고 교육 기간을 합친 전체 기간도 표시합니다. 소득이 늘지 않으면 회수 기간이 생기지 않습니다.",

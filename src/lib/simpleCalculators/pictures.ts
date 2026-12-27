@@ -26,7 +26,7 @@ export const PICTURES: Record<string, string> = {
   "vat-reverse-quick": "@total = p 공급가액 + s0 부가세",
   "import-tax-quick": "@price+p = @price 물건값 + s0 관세 + s1 부가세",
   // ── 연봉·급여
-  "hourly-to-yearly": "p = s2 일한 시간 + p-s2 주휴수당",
+  "hourly-to-yearly": "p+s2 = p+s2-s0-s1 일한 시간 + s0 주휴수당 + s1 야간수당",
   "overtime-pay-quick": "p = p-s0 기본 시급 + s0 더 받는 50%",
   "night-shift-pay-quick": "~hours",
   "weekend-pay-quick": "~hours",
@@ -37,7 +37,7 @@ export const PICTURES: Record<string, string> = {
   "bonus-versus-raise": "@bonus 보너스 | s0 월급 인상 합계",
   "salary-raise-timing": "~start",
   "unemployment-benefit": "~workMonths",
-  "unpaid-leave-budget": "@salary = s1 받는 급여 + s0 줄어드는 급여",
+  "unpaid-leave-budget": "@salary = p 받는 월급 + @salary-p 빠지는 돈",
   // ── 대출
   "loan-monthly-payment": "s0 = @amount 원금 + s1 이자",
   "loan-total-interest": "@amount+p = @amount 원금 + p 이자",
@@ -116,7 +116,7 @@ export const PICTURES: Record<string, string> = {
   "hourly-billing-rate": "~hours",
   "employee-cost-quick": "p = s0 월 급여 + s1 4대보험 + s2 퇴직금 적립",
   "business-cashflow-runway": "~burn",
-  "freelancer-yearly-quick": "~goodMonths",
+  "freelancer-yearly-quick": "s3+s2 = s3 받는 돈 + s2 세금",
   "simple-vs-general-vat": "p 간이과세 | s0 일반과세",
   "side-business-net": "@revenue = p 남는 돈 + s0 세금 + @expense 경비",
   "operating-cashflow-plan": "@receipts 들어온 돈 | s1 나간 돈",

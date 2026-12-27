@@ -11,12 +11,15 @@ import type { ComponentType } from "react";
 export const CALC_ARTICLES: Readonly<Record<string, ComponentType>> = {
   "/calc/civil-servant-net-pay": dynamic(() => import("@/components/calc-articles/civil-servant-net-pay")),
   "/calc/dependent-check": dynamic(() => import("@/components/calc-articles/dependent-check")),
+  "/calc/freelancer-yearly-quick": dynamic(() => import("@/components/calc-articles/freelancer-yearly-quick")),
   "/calc/hd-hyundai-bonus": dynamic(() => import("@/components/calc-articles/hd-hyundai-bonus")),
   "/calc/holiday-bonus": dynamic(() => import("@/components/calc-articles/holiday-bonus")),
+  "/calc/hourly-to-yearly": dynamic(() => import("@/components/calc-articles/hourly-to-yearly")),
   "/calc/january-bonus": dynamic(() => import("@/components/calc-articles/january-bonus")),
   "/calc/samsung-bonus": dynamic(() => import("@/components/calc-articles/samsung-bonus")),
   "/calc/sk-hynix-bonus": dynamic(() => import("@/components/calc-articles/sk-hynix-bonus")),
   "/calc/smb-income-tax-break": dynamic(() => import("@/components/calc-articles/smb-income-tax-break")),
+  "/calc/unpaid-leave-budget": dynamic(() => import("@/components/calc-articles/unpaid-leave-budget")),
 };
 
 export default function CalcArticle() {

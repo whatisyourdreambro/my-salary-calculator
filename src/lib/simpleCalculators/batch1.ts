@@ -6,7 +6,8 @@ import { calculateSeveranceTax } from "@/lib/severanceCalculator";
 import { calcIncomeTax2026 } from "@/lib/taxConstants2026";
 // 근로소득세 간편 계산 — 홈 연봉 계산기와 같은 2026 간이세액표(별표2) 엔진 (2026-11-15 simple-calc-b01-F01)
 import { withholdingIncomeTax2026 } from "@/lib/withholdingTaxTable2026";
-import { MINIMUM_WAGE_2026, MONTHLY_HOURS } from "@/config/minimumWage";
+import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027, MONTHLY_HOURS } from "@/config/minimumWage";
+import { hourlyPay } from "@/lib/hourlyPay";
 // 이자율 0%(무이자 할부·0% 프로모션·수익률 0 가정)에서도 정의된 값을 내는
 // 연금·복리 공식 정본. 인라인 P·i/(1-(1+i)^-n) 은 i=0 에서 NaN 이 된다.
 import {
@@ -409,34 +410,44 @@ const TAX: CalculatorDef[] = [
 // ─── 연봉 (Salary) 10개 ──────────────────────────────────────
 const SALARY: CalculatorDef[] = [
  {
+ // 2026-12-27: '시급 → 연봉 환산'에 주휴수당·야간수당·떼는 세금을 더해 시급 계산기로 바꿨다. 셈과 근거는 lib/hourlyPay.ts
  slug: "hourly-to-yearly",
- title: "시급 → 연봉 환산",
- description: "시급 + 주 근무시간 → 월급·연봉 환산",
+ title: "시급 계산기",
+ description: "월급·주휴수당·세금까지",
+ lead: "시급으로 받는 알바 월급에 주휴수당과 야간수당을 더해 계산합니다.",
+ seo: {
+ title: "시급 계산기 {year}: 알바 월급, 주휴수당, 3.3% 세금",
+ description: "시급과 주 근무시간을 넣으면 한 달 월급이 나옵니다. 주 15시간부터 붙는 주휴수당, 밤 10시 뒤의 야간수당을 더하고 3.3%·2.2%나 4대보험을 뗀 금액까지 계산합니다. 최저시급은 2026년 10,320원, 2027년 10,700원입니다.",
+ },
+ exact: true,
  category: "salary",
  categoryLabel: "연봉",
- keywords: ["시급 연봉 환산", "시급 계산"],
+ keywords: ["시급 계산기", "시급 계산", "알바 월급 계산기", "주휴수당 포함 시급", "시급 연봉 환산", "시급 월급 계산", "최저시급 계산기"],
+ publishedAt: "2026-12-27",
  fields: [
- { name: "hourly", label: "시급", defaultValue: MINIMUM_WAGE_2026.hourly, suffix: "원" },
- { name: "weekHours", label: "주 근무시간", defaultValue: 40, suffix: "시간", min: 1 },
+ { name: "hourly", label: "시급", defaultValue: MINIMUM_WAGE_2026.hourly, later: { from: "2027-01-01", value: MINIMUM_WAGE_2027.hourly }, suffix: "원", half: true },
+ { name: "weekHours", label: "주 근무시간", defaultValue: 40, suffix: "시간", min: 1, max: 168, half: true },
+ { name: "night", label: "밤 10시~6시", defaultValue: 0, suffix: "시간", max: 56, half: true },
+ {
+ name: "cut", label: "떼는 것", defaultValue: 0, half: true,
+ choices: [
+ { value: 0, label: "없음", caption: "세전" },
+ { value: 33, label: "3.3%", caption: "2026" },
+ { value: 22, label: "2.2%", caption: "2027~" },
+ { value: 4, label: "4대보험" },
  ],
- compute: ({ hourly, weekHours }) => {
- // 주휴수당: 주 15시간 이상 근무 시 min(주 근무시간, 40)/40 × 8시간 유급 가산
- // 월 환산시간은 정본 MONTHLY_HOURS(209 = 주 48시간 유급 기준)에 비례 — 주 40시간
- // (+주휴 8 = 48시간)이면 정확히 209시간이라 최저임금 월 환산액과 왕복이 맞는다.
- // (종전 주수 곱 208.56시간은 사이트 내 209시간 기준과 0.2% 어긋났다 — 2026-09-12 SI-04)
- const holidayHours = weekHours >= 15 ? (Math.min(weekHours, 40) / 40) * 8 : 0;
- const monthlyHours = (MONTHLY_HOURS * (weekHours + holidayHours)) / 48;
- const monthly = hourly * monthlyHours;
- const yearly = monthly * 12;
- const yearlyNoHoliday = ((hourly * MONTHLY_HOURS * weekHours) / 48) * 12;
+ },
+ ],
+ compute: ({ hourly, weekHours, night, cut }) => {
+ const pay = hourlyPay(hourly, weekHours, night, cut === 33 || cut === 22 || cut === 4 ? cut : 0);
  return {
- primary: { label: "예상 연봉 (주휴 포함)", value: Math.round(yearly), suffix: "원" },
+ primary: { label: `한 달에 받는 돈 (${Math.round(pay.hours * 10) / 10}시간)`, value: pay.net, suffix: "원" },
  secondary: [
- { label: "월급 (주휴 포함)", value: Math.round(monthly), suffix: "원" },
- { label: "월 환산시간", value: monthlyHours, suffix: "시간" },
- { label: "주휴 미포함 연봉", value: Math.round(yearlyNoHoliday), suffix: "원" },
+ { label: "주휴수당", value: Math.round(pay.holiday), suffix: "원" },
+ { label: "야간수당 (50% 더)", value: Math.round(pay.nightPay), suffix: "원" },
+ { label: cut === 4 ? (pay.short ? "고용보험료만 (월 60시간 미만)" : "떼는 4대보험·소득세") : "떼는 세금", value: pay.deduction, suffix: "원" },
+ { label: "1년이면 (세전)", value: pay.yearly, suffix: "원" },
  ],
- note: "주 15시간 이상 근무 시 주휴수당 포함 기준. 15시간 미만은 주휴수당 미발생.",
  };
  },
  },
