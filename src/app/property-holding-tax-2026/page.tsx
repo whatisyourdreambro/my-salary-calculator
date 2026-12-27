@@ -105,7 +105,7 @@ const FAQS = [
 
 /**
  * 2027년분부터 바뀌는 종부세 — 종합부동산세법 법률 제22153호(2026.12.22 공포, 부칙 §1·§2: 2027년분부터) §7·§8·§9,
- * 국회예산정책처 「2026년 개정세법 심의 결과 및 주요 내용」(2026.12.8) 표 26. 계산기는 2026년분 그대로다.
+ * 국회예산정책처 「2026년 개정세법 심의 결과 및 주요 내용」(2026.12.18) 표 26. 계산기는 2026년분 그대로다.
  */
 const HOLDING_TAX_2027_ROWS = [
   { item: "내는 사람 (공시가격 합계)", y2026: "1세대 1주택 12억원 초과, 그 밖의 개인 9억원 초과", y2027: "1세대 1주택 14억원 초과(거주하지 않아도 같음), 그 밖의 개인 9억원 초과" },
@@ -372,7 +372,7 @@ export default function PropertyHoldingTax2026Page() {
             </a>{" "}
             ·{" "}
             <a className="text-electric font-bold hover:underline" href="https://nabo.go.kr/ko/notice/releasesView.do?idx=9605" target="_blank" rel="noopener noreferrer">
-              국회예산정책처 (2026년 12월 8일)
+              국회예산정책처 (2026년 12월 18일)
             </a>
           </p>
         </section>
