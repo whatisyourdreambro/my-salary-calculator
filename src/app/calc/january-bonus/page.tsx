@@ -96,8 +96,11 @@ export default function JanuaryBonusPage() {
       <main className="min-h-screen pb-32 pt-24 px-4 font-sans bg-canvas dark:bg-canvas-950">
         <div className="max-w-3xl mx-auto">
           <header data-ms-enter="each" className="text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-5 bg-electric-10 text-electric border border-electric-30">
-              <Gift size={12} /> 시즌 1~3월
+            <div className="relative">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-5 bg-electric-10 text-electric border border-electric-30">
+                <Gift size={12} /> 시즌 1~3월
+              </div>
+              <FavoritesButton variant="icon" className="absolute -top-1 right-0 border border-canvas bg-white shadow" />
             </div>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight mb-3 text-navy dark:text-canvas-50" style={{ letterSpacing: "-0.04em" }}>
               13월의 월급 시뮬레이터
@@ -105,7 +108,6 @@ export default function JanuaryBonusPage() {
             <p className="text-lg font-medium text-muted-blue dark:text-canvas-300">
               보통 2~3월 월급에 함께 들어옵니다
             </p>
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
           </header>
 
           <JanuaryBonusClient />

@@ -1,0 +1,43 @@
+"use client";
+
+// 답 하나를 크게 적는 판 (2026-12-27, 구역 D) — "입력 칸 + 색 있는 결과 카드" 꼴 계산기의 머리.
+//
+//   <AnswerHead id="vp-net" label="연차수당 실수령" text={`${fmt(result.net)}원`} sub="세전 1,531,100원 (10일 × 153,110원/일)" />
+//
+//  - 처음 보일 때 "얼마일까요?" 판이 넘어가며 답이 나온다(간이 계산기와 같은 움직임, globals.css 구역 D). 값이 바뀌면 숫자가 돌아간다.
+//  - 결과가 화면 아래에 있으면 머리글 밑에 답이 뜬다(LiveAnswer).
+//  - 금액은 길이에 맞춰 줄어 언제나 한 줄이다. 종전 판(py-8, 164px)보다 낮다.
+//  - 작은 글씨까지 AA 대비가 되는 색만 쓴다(종전 초록·주황 판 위의 흰 글씨는 2.5~2.8:1 이었다).
+import { useRef, type ReactNode } from "react";
+import LiveAnswer from "@/components/calc/LiveAnswer";
+import Reels from "@/components/motion/Reels";
+import { useShow } from "@/hooks/useShow";
+import { fitFigure } from "@/lib/fitFigure";
+
+const TONES = { blue: "#0145F2, #0D5BFF", green: "#047857, #036B4F", red: "#BE123C, #B23A0A", gray: "#5B6A80, #475569" };
+
+interface AnswerHeadProps {
+  id: string;
+  label: string;
+  /** 떠 있는 답에 적는 짧은 이름 */
+  live?: string;
+  text: string;
+  sub: ReactNode;
+  tone?: keyof typeof TONES;
+  ask?: string;
+  children?: ReactNode;
+}
+
+export default function AnswerHead({ id, label, live = label, text, sub, tone = "blue", ask = "얼마일까요?", children }: AnswerHeadProps) {
+  const box = useRef<HTMLDivElement>(null);
+  useShow(box, text);
+  return (
+    <div ref={box} className="px-5 py-6 text-center text-white" style={{ background: `linear-gradient(135deg, ${TONES[tone]})` }}>
+      <p className="ms-ask mb-1 text-[13px] font-bold leading-5 text-white/90" data-mid="" data-ask={ask}>{label}</p>
+      <p id={id} className="scroll-mt-44 whitespace-nowrap text-[length:var(--fit)] font-black leading-[3rem] tracking-tight sm:text-6xl sm:leading-[3.75rem]" style={fitFigure(text, 5)}><Reels text={text} /></p>
+      <p className="mt-1 text-sm font-bold leading-5 text-white/90">{sub}</p>
+      {children}
+      <LiveAnswer to={id} label={live} text={text} />
+    </div>
+  );
+}

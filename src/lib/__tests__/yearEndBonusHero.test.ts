@@ -8,27 +8,17 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { fitFigure } from "@/lib/fitFigure";
 
 const src = readFileSync(resolve(process.cwd(), "src/app/calc/year-end-bonus/Client.tsx"), "utf8");
 
+// 2026-12-27: 금액은 공용 답 판(AnswerHead)이 글자 수에 맞춰 그린다 — 폭 계산은 calcAnswerHead.test.ts
 describe("성과급 세금 계산기 결과 금액 크기 (calc-b01-F04)", () => {
-  it("휴대폰은 clamp(1.75rem,10vw,3rem) + leading-none, sm 이상 text-6xl 그대로", () => {
-    expect(src).toContain(
-      'className="text-[length:clamp(1.75rem,10vw,3rem)] leading-none sm:text-6xl font-black tracking-tight text-white"',
-    );
-    expect(src).not.toContain('className="text-5xl sm:text-6xl font-black tracking-tight text-white"');
+  it("공용 답 판을 쓰고, 48px 로 고정한 금액이 없다", () => {
+    expect(src).toMatch(/<AnswerHead id="[a-z-]+" label=/);
+    expect(src).not.toMatch(/text-5xl|text-6xl/);
   });
-
-  it("가장 넓은 기본 결과(임원 297.0px @48px)도 320px 부터 한 줄, 글자는 48px 을 넘지 않는다", () => {
-    // 크기는 화면 소스의 clamp(최소rem, vw, 최대rem) 에서 읽는다 — 클래스가 바뀌면 아래 폭 계산도 그 값으로 다시 본다
-    const clamp = /text-\[length:clamp\(([\d.]+)rem,([\d.]+)vw,([\d.]+)rem\)\]/.exec(src);
-    expect(clamp).not.toBeNull();
-    const [min, slope, max] = clamp!.slice(1).map(Number);
-    const px = (vw: number) => Math.min(max * 16, Math.max(min * 16, (vw * slope) / 100));
-    for (let vw = 320; vw < 640; vw++) {
-      expect(px(vw)).toBeLessThanOrEqual(48);
-      expect((297.0 * px(vw)) / 48).toBeLessThanOrEqual(vw - 96);
-    }
-    expect([px(320), px(360), px(390), px(480)]).toEqual([32, 36, 39, 48]);
+  it("가장 긴 기본 금액도 휴대폰에서 48px 을 넘지 않는다", () => {
+    expect(fitFigure("23,403,411원", 5)).toEqual({ "--fit": expect.stringMatching(/^min\(3rem, calc\(\(100vw - 5rem\) \/ [\d.]+\)\)$/) });
   });
 });

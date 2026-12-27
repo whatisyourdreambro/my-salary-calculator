@@ -8,14 +8,12 @@
 import { useState, useMemo } from "react";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { calculateSeveranceTax } from "@/lib/severanceCalculator";
-import NumberInput from "@/components/NumberInput";
+import AnswerHead from "@/components/calc/AnswerHead";
+import WonField from "@/components/calc/WonField";
+import { SplitBar } from "@/components/motion/Meter";
 
 function fmt(n: number) {
   return Math.round(n).toLocaleString("ko-KR");
-}
-function formatInput(raw: string): string {
-  const d = raw.replace(/[^0-9]/g, "");
-  return d ? Number(d).toLocaleString("ko-KR") : "";
 }
 function parseInput(s: string): number {
   return Number(s.replace(/[^0-9]/g, "")) || 0;
@@ -79,14 +77,11 @@ export default function VoluntaryRetirementClient() {
   }, [years, months, avgMonthly, sevMode, manualSev, compMode, compMonths, compAmount]);
 
   const toggleBtn = (active: boolean) =>
-    `px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+    `min-h-11 rounded-lg px-3 text-[13px] font-bold transition-colors ${
       active
         ? "bg-electric text-white"
         : "bg-canvas-100 dark:bg-canvas-800 text-muted-blue dark:text-canvas-300"
     }`;
-
-  const inputCls =
-    "w-full rounded-xl px-4 py-4 text-lg font-black bg-canvas-50 dark:bg-canvas-800 border border-canvas-200 dark:border-canvas-700 text-navy dark:text-canvas-50 focus:outline-none focus:ring-2 focus:ring-electric/50 pr-12";
 
   const rows = [
     { label: "법정퇴직금 (세전)", value: `${fmt(r.legalSeverance)}원`, sub: sevMode === "auto" ? "월평균임금 × 근속연수 근사치" : "직접 입력값" },
@@ -99,69 +94,20 @@ export default function VoluntaryRetirementClient() {
 
   return (
     <div className="space-y-5 mb-10">
-      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 space-y-5">
+      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 space-y-4">
         {/* 근속 + 월평균임금 */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div>
-            <label htmlFor="vr-years" className="text-xs font-bold tracking-tight block mb-2 text-faint-blue">
-              근속 연수
-            </label>
-            <div className="relative">
-              <NumberInput
-                id="vr-years"
-                type="text"
-                inputMode="numeric"
-                value={years}
-                placeholder="10"
-                onChange={(e) => setYears(e.target.value.replace(/[^0-9]/g, ""))}
-                className={inputCls}
-                aria-label="근속 연수"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-faint-blue">년</span>
-            </div>
-          </div>
-          <div>
-            <label htmlFor="vr-months" className="text-xs font-bold tracking-tight block mb-2 text-faint-blue">
-              추가 개월
-            </label>
-            <div className="relative">
-              <NumberInput
-                id="vr-months"
-                type="text"
-                inputMode="numeric"
-                value={months}
-                placeholder="0"
-                onChange={(e) => setMonths(e.target.value.replace(/[^0-9]/g, ""))}
-                className={inputCls}
-                aria-label="근속 추가 개월"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-faint-blue">개월</span>
-            </div>
-          </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6">
+          <WonField id="vr-years" label="근속 연수" value={years} onChange={setYears} unit="년" plain max={35} step={1} />
+          <WonField id="vr-months" label="추가 개월" value={months} onChange={setMonths} unit="개월" plain max={11} step={1} />
           <div className="col-span-2">
-            <label htmlFor="vr-wage" className="text-xs font-bold tracking-tight block mb-2 text-faint-blue">
-              월평균임금 (세전 — 상여 포함 3개월 평균)
-            </label>
-            <div className="relative">
-              <NumberInput
-                id="vr-wage"
-                type="text"
-                inputMode="numeric"
-                value={avgMonthly}
-                placeholder="5,000,000"
-                onChange={(e) => setAvgMonthly(formatInput(e.target.value))}
-                className={inputCls}
-                aria-label="월평균임금"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-faint-blue">원</span>
-            </div>
+            <WonField id="vr-wage" label="월평균임금 (세전 — 상여 포함 3개월 평균)" value={avgMonthly} onChange={setAvgMonthly} max={20_000_000} step={100_000} />
           </div>
         </div>
 
         {/* 법정퇴직금 */}
         <div>
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold tracking-tight text-faint-blue">법정퇴직금</span>
+          <div className="mb-1 flex items-center justify-between">
+            <span className="text-[13px] font-bold text-muted-blue">법정퇴직금</span>
             <div className="flex gap-1.5" role="group" aria-label="법정퇴직금 입력 방식">
               <button type="button" aria-pressed={sevMode === "auto"} onClick={() => setSevMode("auto")} className={toggleBtn(sevMode === "auto")}>
                 자동 추정
@@ -172,19 +118,7 @@ export default function VoluntaryRetirementClient() {
             </div>
           </div>
           {sevMode === "manual" ? (
-            <div className="relative">
-              <NumberInput
-                id="vr-sev"
-                type="text"
-                inputMode="numeric"
-                value={manualSev}
-                placeholder="50,000,000"
-                onChange={(e) => setManualSev(formatInput(e.target.value))}
-                className={inputCls}
-                aria-label="법정퇴직금 직접 입력"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-faint-blue">원</span>
-            </div>
+            <WonField id="vr-sev" label="법정퇴직금 직접 입력" value={manualSev} onChange={setManualSev} max={300_000_000} step={1_000_000} />
           ) : (
             <p className="text-xs text-faint-blue rounded-xl bg-canvas-50 dark:bg-canvas-800 px-4 py-3">
               월평균임금 × 근속연수로 근사 추정 — 현재{" "}
@@ -196,8 +130,8 @@ export default function VoluntaryRetirementClient() {
 
         {/* 위로금 */}
         <div>
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold tracking-tight text-faint-blue">희망퇴직 위로금</span>
+          <div className="mb-1 flex items-center justify-between">
+            <span className="text-[13px] font-bold text-muted-blue">희망퇴직 위로금</span>
             <div className="flex gap-1.5" role="group" aria-label="위로금 입력 방식">
               <button type="button" aria-pressed={compMode === "months"} onClick={() => setCompMode("months")} className={toggleBtn(compMode === "months")}>
                 월급 × N개월
@@ -208,35 +142,11 @@ export default function VoluntaryRetirementClient() {
             </div>
           </div>
           {compMode === "months" ? (
-            <div className="relative">
-              <NumberInput
-                id="vr-comp-months"
-                type="text"
-                inputMode="numeric"
-                value={compMonths}
-                placeholder="24"
-                onChange={(e) => setCompMonths(e.target.value.replace(/[^0-9]/g, ""))}
-                className={inputCls}
-                aria-label="위로금 개월 수"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-faint-blue">개월분</span>
-            </div>
+            <WonField id="vr-comp-months" label="위로금 개월 수" value={compMonths} onChange={setCompMonths} unit="개월분" plain max={60} step={1} />
           ) : (
-            <div className="relative">
-              <NumberInput
-                id="vr-comp-amount"
-                type="text"
-                inputMode="numeric"
-                value={compAmount}
-                placeholder="120,000,000"
-                onChange={(e) => setCompAmount(formatInput(e.target.value))}
-                className={inputCls}
-                aria-label="위로금 금액 직접 입력"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-faint-blue">원</span>
-            </div>
+            <WonField id="vr-comp-amount" label="위로금 금액" value={compAmount} onChange={setCompAmount} max={500_000_000} step={5_000_000} />
           )}
-          <p className="mt-2 text-[11px] text-faint-blue">
+          <p className="mt-5 text-xs text-muted-blue">
             위로금 규모(월급 × N개월)는 법정 기준이 없어 회사·직급·근속마다 다릅니다. 회사가 제시한 조건을 그대로 입력하세요.
           </p>
         </div>
@@ -253,23 +163,14 @@ export default function VoluntaryRetirementClient() {
         </div>
       ) : (
         <div className="rounded-2xl overflow-hidden" style={{ boxShadow: "0 8px 40px #0145F225" }}>
-          <div className="px-8 py-8 text-center" style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)" }}>
-            <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: "rgba(255,255,255,0.65)" }}>
-              퇴직금 + 위로금 세후 실수령액
-            </p>
-            <div className="text-[length:clamp(1.75rem,9.5vw,3rem)] leading-none sm:text-6xl font-black tracking-tight text-white" style={{ letterSpacing: "-0.04em" }}>
-              {fmt(r.net)}원
-            </div>
-            <p className="text-sm font-bold mt-1" style={{ color: "rgba(255,255,255,0.7)" }}>
-              세전 합계 {fmt(r.gross)}원 − 퇴직소득세 {fmt(r.combinedTax)}원 (합산 과세)
-            </p>
-          </div>
+          <AnswerHead id="vr-net" label="퇴직금 + 위로금 세후 실수령액" live="세후 실수령" text={`${fmt(r.net)}원`} sub={`세전 합계 ${fmt(r.gross)}원 − 퇴직소득세 ${fmt(r.combinedTax)}원 (합산 과세)`} />
+          <div className="bg-white px-6 pt-4 dark:bg-canvas-900"><SplitBar pour className="h-3" parts={[{ label: "세후 실수령", value: r.net, color: "var(--pay-net)" }, { label: "퇴직소득세", value: r.combinedTax, color: "var(--pay-tax)" }]} /></div>
           <div className="bg-white dark:bg-canvas-900 px-6 py-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
             {rows.map((row) => (
               <div key={row.label} className="flex items-baseline justify-between gap-3 border-b border-canvas-100 dark:border-canvas-800 pb-2">
                 <div>
                   <div className="font-bold text-navy dark:text-canvas-50">{row.label}</div>
-                  <div className="text-[11px] text-faint-blue">{row.sub}</div>
+                  <div className="text-xs leading-4 text-muted-blue">{row.sub}</div>
                 </div>
                 <div className="font-black tabular-nums text-electric shrink-0">{row.value}</div>
               </div>

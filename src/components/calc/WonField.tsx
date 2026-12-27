@@ -1,0 +1,52 @@
+"use client";
+
+// 계산기 입력 한 칸 (2026-12-27, 구역 D) — 연차수당·명절 상여·퇴직금 비교 등 여러 계산기가 저마다 갖고 있던 같은 마크업을 모았다.
+//
+//   <WonField id="vp-salary" label="연봉 (세전)" value={salaryFmt} onChange={setSalaryFmt} max={200_000_000} step={1_000_000} />
+//   <WonField id="vp-days" label="미사용 연차 일수" value={days} onChange={setDays} unit="일" plain max={25} step={0.5} strong />
+//
+//  - 값은 종전처럼 글("48,000,000")로 주고받는다. plain 은 쉼표 없는 숫자(일수·%·년).
+//  - 칸 오른쪽에 금액을 말로 되읽고, 아래 테두리의 손잡이를 밀 수 있다. 칸 사이는 24px(gap-y-6) 이상 — 손잡이의 아래 절반이 나온다.
+//  - 높이 80px: 종전 칸(86px)보다 낮아 아래 광고가 내려가지 않는다.
+import Slider from "@/components/calc/Slider";
+import NumberInput from "@/components/NumberInput";
+import { readBack, room } from "@/lib/moneyWords";
+
+interface WonFieldProps {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  /** 막대의 양 끝과 한 눈금. 칸에는 이 밖의 숫자도 칠 수 있다 */
+  min?: number;
+  max: number;
+  step: number;
+  unit?: string;
+  plain?: boolean;
+  /** 이 계산기의 주인공인 칸 — 파란 테두리 */
+  strong?: boolean;
+  placeholder?: string;
+}
+
+export default function WonField({ id, label, value, onChange, min = 0, max, step, unit = "원", plain, strong, placeholder = "0" }: WonFieldProps) {
+  const amount = Number(value.replace(/,/g, "")) || 0;
+  const say = readBack(amount, unit);
+  const tidy = (raw: string) => {
+    if (plain) return raw.replace(/[^0-9.]/g, "");
+    const digits = raw.replace(/[^0-9]/g, "");
+    return digits && Number(digits).toLocaleString("ko-KR");
+  };
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue dark:text-canvas-300">{label}</label>
+      <div className="relative">
+        <NumberInput id={id} type="text" inputMode={plain ? "decimal" : "numeric"} allowNegative={false} enterKeyHint="done"
+          value={value} onChange={(e) => onChange(tidy(e.target.value))} placeholder={placeholder} style={{ paddingRight: `${room(say)}rem` }}
+          aria-label={label}
+          className={`w-full rounded-xl py-3 pl-4 text-xl font-black leading-7 tabular-nums transition focus:outline-none focus:ring-2 focus:ring-electric/50 ${strong ? "border-2 border-electric bg-accent text-link" : "border border-canvas-200 bg-canvas-50 text-navy dark:border-canvas-700 dark:bg-canvas-800 dark:text-canvas-50"}`} />
+        <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[13px] font-bold text-muted-blue dark:text-canvas-300">{say}</span>
+        <Slider edge quiet label={label} value={amount} min={min} max={max} step={step} text="" onChange={(v) => onChange(plain ? String(v) : v.toLocaleString("ko-KR"))} />
+      </div>
+    </div>
+  );
+}

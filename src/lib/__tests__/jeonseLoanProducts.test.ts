@@ -84,7 +84,7 @@ describe("문구", () => {
   const client = readFileSync(resolve(process.cwd(), "src/app/calc/jeonse-loan/Client.tsx"), "utf8");
   const page = readFileSync(resolve(process.cwd(), "src/app/calc/jeonse-loan/page.tsx"), "utf8");
   it("입력 라벨은 합산 연소득 (글자 수 그대로)", () => {
-    expect(client).toContain(">합산 연소득</label>");
+    expect(client).toContain('label="합산 연소득"');
     expect(client).not.toContain("salary * 4");
   });
   it("본문 정책상품 목록 — 공시 금리·한도", () => {

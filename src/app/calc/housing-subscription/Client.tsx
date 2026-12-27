@@ -2,6 +2,9 @@
 
 import { useState, useMemo } from "react";
 import { CalcResultAd } from "@/components/AdPlacement";
+import AnswerHead from "@/components/calc/AnswerHead";
+import Slider from "@/components/calc/Slider";
+import Meter from "@/components/motion/Meter";
 import { calcHousingSubscriptionSaving } from "@/lib/housingSubscriptionSaving";
 
 function fmt(n: number) { return Math.round(n).toLocaleString("ko-KR"); }
@@ -16,30 +19,17 @@ export default function HousingSubscriptionClient() {
 
   return (
     <div className="space-y-5 mb-10">
-      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 space-y-5">
+      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 space-y-4">
         <div>
-          <label htmlFor="hs-monthly" className="text-xs font-bold uppercase tracking-widest block mb-2 text-faint-blue">월 납입액</label>
-          <input id="hs-monthly" type="range" min="50000" max="500000" step="10000" value={monthly}
-            onChange={(e) => setMonthly(Number(e.target.value))} className="w-full accent-electric"
-            aria-valuetext={`${fmt(monthly)}원`} />
-          <div className="flex justify-between mt-2">
-            <span className="text-2xl font-black text-electric">{fmt(monthly)}원</span>
-            <span className="text-xs text-faint-blue">연 {fmt(result.yearlyContribution)}원</span>
-          </div>
-          {result.maxedOut && (
-            <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1 font-bold">
-              ✓ 공제 한도 최대치 (월 25만원)
-            </p>
-          )}
+          <p className="flex items-baseline justify-between gap-3 text-[13px] font-bold text-muted-blue">월 납입액<b className="text-2xl font-black tabular-nums text-electric">{fmt(monthly)}원</b></p>
+          <Slider label="월 납입액" value={monthly} min={50_000} max={500_000} step={10_000} text={`${fmt(monthly)}원`} onChange={setMonthly} />
+          <p className="flex flex-wrap justify-between gap-x-3 text-xs text-muted-blue"><span>연 {fmt(result.yearlyContribution)}원</span>{result.maxedOut ? <b className="text-emerald-700 dark:text-emerald-400">✓ 공제 한도 최대치 (월 25만원)</b> : <span>월 25만원까지 공제됩니다</span>}</p>
         </div>
         <div>
-          <label htmlFor="hs-salary" className="text-xs font-bold uppercase tracking-widest block mb-2 text-faint-blue">총급여</label>
-          <input id="hs-salary" type="range" min="20000000" max="150000000" step="5000000" value={salary}
-            onChange={(e) => setSalary(Number(e.target.value))} className="w-full accent-electric"
-            aria-valuetext={`${fmt(salary)}원`} />
-          <div className="text-sm text-navy dark:text-canvas-50 font-bold mt-1">{fmt(salary)}원</div>
+          <p className="flex items-baseline justify-between gap-3 text-[13px] font-bold text-muted-blue">총급여<b className="text-lg font-black tabular-nums text-navy dark:text-canvas-50">{fmt(salary)}원</b></p>
+          <Slider label="총급여" value={salary} min={20_000_000} max={150_000_000} step={5_000_000} text={`${fmt(salary)}원`} onChange={setSalary} />
           {!result.eligibleForDeduction && (
-            <p className="text-xs text-rose-500 mt-1 font-bold">
+            <p className="text-xs text-rose-600 font-bold">
               ⚠ 총급여 7천만원 초과 — 청약저축 소득공제 대상 아님
             </p>
           )}
@@ -47,36 +37,15 @@ export default function HousingSubscriptionClient() {
       </div>
 
       <div className="rounded-2xl overflow-hidden" style={{ boxShadow: "0 8px 40px #0145F225" }}>
-        <div className="px-8 py-8 text-center"
-          style={{
-            background: result.eligibleForDeduction
-              ? "linear-gradient(135deg, #10B981 0%, #14C997 100%)"
-              : "linear-gradient(135deg, #94A3B8 0%, #64748B 100%)",
-          }}>
-          <p className="text-xs font-black uppercase tracking-widest mb-3" style={{ color: "rgba(255,255,255,0.65)" }}>
-            예상 절세 효과 (연간)
-          </p>
-          <div className="text-5xl sm:text-6xl font-black tracking-tight text-white" style={{ letterSpacing: "-0.04em" }}>
-            {fmt(result.taxSaving)}원
-          </div>
-          <p className="text-sm font-bold mt-1" style={{ color: "rgba(255,255,255,0.85)" }}>
-            {fmt(result.deduction)}원 공제 · 지방세 포함
-          </p>
-        </div>
-        <div className="bg-white dark:bg-canvas-900 px-6 py-4 grid grid-cols-3 gap-2 text-sm">
-          <div>
-            <div className="text-xs text-faint-blue">연 납입</div>
-            <div className="font-black tabular-nums text-navy dark:text-canvas-50">{fmt(result.yearlyContribution)}원</div>
-          </div>
-          <div>
-            <div className="text-xs text-faint-blue">공제 인정</div>
-            <div className="font-black tabular-nums text-navy dark:text-canvas-50">{fmt(result.annualPayment)}원</div>
-          </div>
-          <div>
-            <div className="text-xs text-faint-blue">소득공제</div>
-            <div className="font-black tabular-nums text-emerald-600">{fmt(result.deduction)}원</div>
-          </div>
-        </div>
+        <AnswerHead id="hs-saving" label="예상 절세 효과 (연간)" live="한 해 절세" tone={result.eligibleForDeduction ? "green" : "gray"} text={`${fmt(result.taxSaving)}원`} sub={`${fmt(result.deduction)}원 공제 · 지방세 포함`} />
+        <dl className="bg-white dark:bg-canvas-900 px-5 py-4 grid grid-cols-3 gap-2 text-sm sm:px-6">
+          {([["연 납입", result.yearlyContribution], ["공제 인정", result.annualPayment], ["소득공제", result.deduction]] as const).map(([label, value], i) => (
+            <div key={label}>
+              <dt className="text-xs text-muted-blue">{label}</dt>
+              <dd className={`whitespace-nowrap font-black tabular-nums ${i === 2 ? "text-emerald-700 dark:text-emerald-400" : "text-navy dark:text-canvas-50"}`}>{fmt(value)}원<Meter value={result.yearlyContribution > 0 ? value / result.yearlyContribution : 0} color={i === 2 ? "#047857" : undefined} className="mt-1 !h-1.5" /></dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
       {/* 결과 직하 광고 */}

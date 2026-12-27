@@ -47,7 +47,7 @@ describe("문구", () => {
     expect(client).toContain("원 공제 · 지방세 포함");
     const before = counts("소득공제 1,200,000원 × 한계세율 15%");
     // 지금 부제는 화면 소스에서 읽는다(금액 자리에는 최대 공제액을 넣는다)
-    const shown = /\{fmt\(result\.deduction\)\}(원 공제[^<\r\n]*)/.exec(client)?.[1].trim();
+    const shown = /\{fmt\(result\.deduction\)\}(원 공제[^`\r\n]*)`/.exec(client)?.[1].trim();
     expect(shown).toBeTruthy();
     const after = counts(`1,200,000${shown}`);
     expect(after.hangul).toBeLessThanOrEqual(before.hangul);

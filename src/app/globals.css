@@ -671,6 +671,9 @@ footer .ms-logo-bar { animation: none; }
    readers, search and copies only ever get the answer. */
 .ms-ask { position: relative; }
 .ms-ask::after { content: attr(data-ask); position: absolute; left: 0; top: calc(100% + 0.5rem); font-size: clamp(1.75rem, 6vw, 2.75rem); line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; white-space: nowrap; opacity: 0; pointer-events: none; }
+/* In the middle of a coloured board, under a label in the middle (src/components/calc/AnswerHead.tsx). */
+.ms-ask[data-mid]::after { left: 50%; top: calc(100% + 0.25rem); translate: -50% 0; font-size: 2.25rem; line-height: 3rem; }
+@media (min-width: 640px) { .ms-ask[data-mid]::after { font-size: 3rem; line-height: 3.75rem; } }
 [data-wait] > .ms-ask::after { opacity: 1; }
 [data-wait] > .ms-ask + *, [data-wait] > .ms-ask + * + p { opacity: 0; }
 @keyframes ms-ask-out { from, 45% { opacity: 1; transform: perspective(24rem) rotateX(0deg); } to { opacity: 1; transform: perspective(24rem) rotateX(90deg); } }

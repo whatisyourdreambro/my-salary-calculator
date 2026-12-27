@@ -145,7 +145,7 @@ describe("(c) 화면 — 포크 엔진 제거, 결과 카드 직하 CalcResultAd
   });
 
   it("입력칸 6개·결과 행 7개가 같은 순서로 남고, 마지막 행 바로 다음이 결과 광고다", () => {
-    expect(html.match(/<input/g)).toHaveLength(6);
+    expect(html.match(/<input (?![^>]*type="range")/g)).toHaveLength(6); // 칸마다 붙은 막대는 세지 않는다
     const rows = [
       "총급여",
       "원천징수세액 (연간 세액 추정치)",

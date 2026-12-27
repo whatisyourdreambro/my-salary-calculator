@@ -27,28 +27,16 @@ const contrast = (a: Rgb, b: Rgb) => {
 };
 const WHITE = hex("#FFFFFF");
 
-describe("결과 카드 글자 대비 4.5:1 이상 (calc-04-F10)", () => {
-  it("강조(IRP 연금 수령) 카드 2장은 #047857 바탕", () => {
-    expect(client.match(/accent="#047857"/g)?.length).toBe(2);
-    expect(client).not.toContain('accent="#10B981"');
-  });
-
-  it("강조 카드: 흰 금액과 90% 흰 라벨·설명·세전/세금 줄", () => {
-    const bg = hex("#047857");
-    expect(contrast(WHITE, bg)).toBeGreaterThanOrEqual(4.5);
-    expect(client.match(/highlight \? "rgba\(255,255,255,0\.9\)"/g)?.length).toBe(3);
-    expect(client).not.toMatch(/highlight \? "rgba\(255,255,255,0\.[67]\)"/);
-    expect(contrast(over(WHITE, 0.9, bg), bg)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it("흰 카드: 라벨·세전/세금 줄 #475569, 설명 #64748B, 금액 #0A1829", () => {
-    expect(client.match(/: "#475569"/g)?.length).toBe(2);
-    expect(client.match(/: "#64748B"/g)?.length).toBe(1);
-    expect(client).not.toContain(': "#7A9AB5"');
-    expect(client).not.toContain(': "#94A3B8"');
-    for (const c of ["#475569", "#64748B", "#0A1829"]) {
-      expect(contrast(hex(c), WHITE)).toBeGreaterThanOrEqual(4.5);
-    }
+describe("결과 네 줄의 글자 대비 4.5:1 이상 (calc-04-F10)", () => {
+  // 2026-12-27: 색 있는 카드 넷을 흰 바탕의 네 줄로 바꿨다 — 연금 수령 둘은 막대만 초록(#047857)이고 글자는 토큰 색이다
+  it("글자는 남색·짙은 회청색 토큰만, '가장 많음' 표시는 파랑 위 흰 글자", () => {
+    expect(client.match(/pension: true/g)).toHaveLength(2);
+    expect(client).toContain('color={way.pension ? "#047857" : "var(--pay-net)"}');
+    for (const old of ["#10B981", "#7A9AB5", "#94A3B8", "rgba(255,255,255,0.6)", "rgba(255,255,255,0.7)"]) expect(client).not.toContain(old);
+    expect(client).not.toMatch(/text-(faint-blue|\[10px\]|\[11px\])/);
+    expect(contrast(WHITE, hex("#0145F2"))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(WHITE, hex("#047857"))).toBeGreaterThanOrEqual(3); // 막대(글자 아님)
+    expect(contrast(hex("#065F46"), hex("#ECFDF5"))).toBeGreaterThanOrEqual(4.5); // 절세 효과 상자
   });
 
   it("종전 값은 실제로 4.5:1 미만이었다 (계산식 확인)", () => {

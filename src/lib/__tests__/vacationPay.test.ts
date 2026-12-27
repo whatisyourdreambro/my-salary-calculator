@@ -5,7 +5,10 @@
 //   (고용노동부 빠른인터넷상담 201707140941334611000)
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import VacationPayClient from "@/app/calc/vacation-pay/Client";
 import { calcVacationPay } from "@/lib/vacationPay";
 import { CURRENT_INSURANCE_RATES } from "@/config/currentRates";
 import { DEFAULT_BONUS_CREDIT_RATE, calcBonusNet } from "@/lib/bonusTaxCalc";
@@ -79,11 +82,13 @@ describe("문구 — 연봉÷240 표기 제거, 광고 위 문구 폭 유지", (
 describe("연차 일수 칸 — 반차(소수) 입력", () => {
   const client = readSrc("src/app/calc/vacation-pay/Client.tsx");
   it("일수 칸은 decimal · 음수 금지 · 점 보존", () => {
-    const tag = client.slice(client.indexOf('id="vp-days"') - 20, client.indexOf('aria-label="미사용 연차 일수"'));
-    expect(tag).toContain('inputMode="decimal"');
-    expect(tag).toContain("allowNegative={false}");
-    expect(tag).toContain('replace(/[^0-9.]/g, "")');
-    expect(tag).not.toContain('inputMode="numeric"');
+    // 2026-12-27 부터 공용 칸(WonField)의 plain — 같은 규칙을 화면과 소스로 본다
+    const tag = /<input id="vp-days"[^>]*>/.exec(renderToStaticMarkup(createElement(VacationPayClient)))![0];
+    expect(tag).toMatch(/inputmode="decimal"/i);
+    expect(client).toMatch(/<WonField id="vp-days" [^>]*\bplain\b/);
+    const field = readSrc("src/components/calc/WonField.tsx");
+    expect(field).toContain('if (plain) return raw.replace(/[^0-9.]/g, "");');
+    expect(field).toContain("allowNegative={false}");
   });
   it("NumberInput 정규화: 7.5·7. 은 남고, 두 번째 점과 음수는 거른다", () => {
     const opts = { allowDecimal: true, allowNegative: false };
