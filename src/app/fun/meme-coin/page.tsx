@@ -186,7 +186,7 @@ export default function MemeCoinPage() {
           {step === "invest" && (
             <div key="invest" className="space-y-4">
               {/* 지갑 — 남은 돈과, 코인마다 얼마를 넣었는지 한 줄로 */}
-              <div className="bg-[#161B22] border border-[#30363D] rounded-2xl p-5">
+              <div className="bg-[#161B22] border border-[#30363D] rounded-2xl px-5 py-4">
                 <p className="flex items-baseline justify-between gap-3">
                   <span className="text-sm font-bold text-gray-300">남은 돈</span>
                   <span className="whitespace-nowrap text-3xl font-black tracking-tight text-white">{fmt(remaining)}<span className="ml-1 text-lg text-gray-400">원</span></span>

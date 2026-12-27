@@ -228,4 +228,4 @@
 @media (max-width: 340px) { .heroStats dd { font-size: 12.5px; } }
 /* 옆의 급여 설정이 더 길 때 남는 자리를 큰 숫자와 길이 나눠 갖는다 */
 @media (min-width: 901px) { .topGrid .hero { display: flex; flex-direction: column; } .topGrid .heroValue { font-size: 84px; } .topGrid .day, .topGrid .begin { margin-block: auto; } .topGrid .road { height: 58px; } .topGrid .walker { left: -14px; width: 28px; height: 46px; } }
-@media (prefers-reduced-motion: reduce) { .button, .beginChoices button, .road > span, .road > i::before, .cupFill, .steam, .focusRing .focusArc { transition: none; } .road > span, .road > i::before, .breakReceipt[data-open], .turnNext, .turnBack { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }

@@ -307,11 +307,11 @@ export default function TetrisPage() {
 
  <div className="space-y-4">
  <div className="bg-slate-800/50 p-4 rounded-xl border border-canvas/50">
- <p className="mb-1 text-sm font-bold text-slate-300">점수</p>
+ <p className="mb-1 text-sm font-bold leading-4 text-slate-300">점수</p>
  <p className="text-3xl font-bold text-white">{score.toLocaleString('ko-KR')}</p>
  </div>
  <div className="bg-slate-800/50 p-4 rounded-xl border border-canvas/50">
- <p className="mb-1 text-sm font-bold text-slate-300">레벨</p>
+ <p className="mb-1 text-sm font-bold leading-4 text-slate-300">레벨</p>
  <p className="text-2xl font-bold text-white">{level}</p>
  {/* 다음 레벨까지 남은 줄 — 레벨업 기준(10줄)을 화면에 드러낸다 */}
  <p className="mt-1 text-xs text-slate-300">
@@ -321,7 +321,7 @@ export default function TetrisPage() {
  <div className="bg-slate-800/50 p-4 rounded-xl border border-canvas/50 flex items-center gap-3">
  <Trophy className="w-5 h-5 text-primary" />
  <div>
- <p className="text-sm font-bold text-slate-300">최고 점수</p>
+ <p className="text-sm font-bold leading-4 text-slate-300">최고 점수</p>
  <p className="text-xl font-bold text-white">{highScore.toLocaleString('ko-KR')}</p>
  </div>
  </div>

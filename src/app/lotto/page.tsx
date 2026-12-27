@@ -262,7 +262,7 @@ export default function LottoPage() {
  onClick={handleGenerate}
  disabled={isLoading}
  type="button"
- className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary py-4 text-lg font-bold text-white shadow-lg transition hover:bg-primary/90 active:scale-95 disabled:opacity-60"
+ className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary py-4 text-lg font-bold leading-6 text-white shadow-lg transition hover:bg-primary/90 active:scale-95 disabled:opacity-60"
  >
  {isLoading ? <Loader className="animate-spin" /> : <Sparkles className="w-5 h-5" />}
  번호 생성

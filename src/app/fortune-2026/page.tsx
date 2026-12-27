@@ -81,7 +81,7 @@ export default function FinancialFortunePage() {
  <div className="bg-white border border-canvas rounded-2xl p-8 my-8 shadow-sm">
  <div className="grid grid-cols-2 gap-4 mb-6">
  <div>
- <label htmlFor="ms-fortune-2026-field-0" className="block text-sm font-bold text-muted-blue mb-2">출생 연도</label>
+ <label htmlFor="ms-fortune-2026-field-0" className="mb-2 block text-sm font-bold leading-4 text-muted-blue">출생 연도</label>
  <input data-number-format="calendar" id="ms-fortune-2026-field-0"
  type="number"
  min={MIN_BIRTH_YEAR}
@@ -92,7 +92,7 @@ export default function FinancialFortunePage() {
  />
  </div>
  <div>
- <label htmlFor="ms-fortune-2026-field-1" className="block text-sm font-bold text-muted-blue mb-2">출생 월</label>
+ <label htmlFor="ms-fortune-2026-field-1" className="mb-2 block text-sm font-bold leading-4 text-muted-blue">출생 월</label>
  <select id="ms-fortune-2026-field-1"
  value={birthMonth}
  onChange={e => setBirthMonth(Number(e.target.value))}

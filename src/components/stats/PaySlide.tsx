@@ -53,7 +53,7 @@ export default function PaySlide({ title, heading = true, name, from, to, start,
         <Title className="text-lg font-bold">{title}</Title>
         <p className={`mt-1 text-sm leading-5 text-blue-100 ${stacked ? "" : "sm:leading-6"}`}>막대를 밀면 한 달에 들어오는 돈이 바뀌어요.{!stacked && <span className="max-sm:hidden">{` 신입 하한부터 시니어 상한까지, ${name} 연봉의 범위입니다.`}</span>}</p>
       </div>
-      <SlideBox label="연봉으로 세후 월급 보기" texts={{ annual, net, to: amounts.map(href) }} say={["연봉 ", "annual", ", 세후 월 약 ", "net", "만원"]} className={stacked ? "mt-1.5" : "mt-1.5 min-[460px]:mt-0"}>
+      <SlideBox label="연봉으로 세후 월급 보기" texts={{ annual, net, to: amounts.map(href) }} say={["연봉 ", "annual", ", 세후 월 약 ", "net", "만원"]} className={stacked ? "mt-1.5" : "mt-1 min-[460px]:mt-0"}>
         <p className="whitespace-nowrap text-[13px] leading-5 text-blue-100">연봉 <b data-q="annual" className="text-white">{annual[at]}</b>이면 세후 월 약</p>
         <div className="flex items-center justify-between gap-3">
           <p className="flex items-baseline gap-1 whitespace-nowrap font-bold"><span data-q="net"><Reels text={net[at]} className="text-[2rem] font-extrabold tracking-tight" /></span>만원</p>

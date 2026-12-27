@@ -228,7 +228,7 @@ export default function ReincarnationPage() {
                 <button
                   type="button"
                   onClick={handleSpin}
-                  className="mt-7 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-pink-600 py-5 text-xl font-black text-white shadow-lg shadow-violet-500/20 transition-transform active:scale-[0.97]"
+                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-pink-600 py-5 text-xl font-black text-white shadow-lg shadow-violet-500/20 transition-transform active:scale-[0.97]"
                 >
                   <Sparkles aria-hidden className="w-6 h-6" />
                   환생 가챠 돌리기
