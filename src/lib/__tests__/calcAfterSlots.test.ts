@@ -21,11 +21,11 @@ describe("계산기마다 나눠 받는 글", () => {
   it("자리마다 자기 파일의 자기 글을 넣는다", async () => {
     const news = read("src/components/CalcNewsNote.tsx"), links = read("src/components/CalcAfterAdsLink.tsx");
     for (const path of files) {
-      const slug = path.slice("/calc/".length), from = `  "${path}": dynamic(() => import("@/components/calc-after/data/${slug}").then((m) => () =>`;
+      const slug = path.slice("/calc/".length), from = `  "${path}": dynamic(() => import("@/components/calc-after/data/${slug}").then((m) =>`;
       const data = (await import(`../../components/calc-after/data/${slug}.ts`)) as Record<string, unknown>;
-      expect(news.includes(`${from} <NewsView item={m.news} />)),`), path).toBe(Boolean(data.news));
-      const props = ["facts", "links"].filter((key) => data[key]).map((key) => `${key}={m.${key}}`).join(" ");
-      expect(links.includes(`${from} <LinksView ${props} />)),`), path).toBe(Boolean(props));
+      expect(news.includes(`${from} note(m.news))),`), path).toBe(Boolean(data.news));
+      const props = data.facts ? `${data.links ? "m.links" : "undefined"}, m.facts` : data.links ? "m.links" : "";
+      expect(links.includes(`${from} rows(${props}))),`), path).toBe(Boolean(props));
       expect(data.news, path).toBe(CALC_NEWS_NOTES[path]);
       expect(data.links, path).toBe(CALC_AFTER_ADS_LINKS.get(path));
       expect(data.facts, path).toBe(CALC_AFTER_ADS_FACTS.get(path));

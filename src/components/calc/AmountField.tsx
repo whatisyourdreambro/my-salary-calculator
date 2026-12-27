@@ -8,6 +8,7 @@
 import type { ReactNode } from "react";
 import Slider from "@/components/calc/Slider";
 import NumberInput from "@/components/NumberInput";
+import { useKept } from "@/hooks/useKept";
 
 interface AmountFieldProps {
   /** 보이는 이름 — 단위까지 적은 종전 글 그대로 */
@@ -31,6 +32,7 @@ interface AmountFieldProps {
 const COLUMNS: Record<number, string> = { 3: "grid-cols-3", 4: "grid-cols-4", 5: "grid-cols-5" };
 
 export default function AmountField({ label, value, onChange, unit, min, max, step, chips = [], chipText = String, describedBy, note }: AmountFieldProps) {
+  useKept(label, String(value), (kept) => onChange(Number(kept) || 0));
   return <div>
     <div className="relative">
       <label className="block">

@@ -11,6 +11,7 @@
 import type { CSSProperties } from "react";
 import Slider from "@/components/calc/Slider";
 import NumberInput from "@/components/NumberInput";
+import { useKept } from "@/hooks/useKept";
 import { readAmount, readBack, room } from "@/lib/moneyWords";
 
 interface WonFieldProps {
@@ -35,6 +36,7 @@ interface WonFieldProps {
 
 export default function WonField({ id, label, value, onChange, min = 0, max, step, unit = "원", plain, strong, placeholder = "0", tight, describedBy }: WonFieldProps) {
   const amount = Number(value.replace(/,/g, "")) || 0;
+  useKept(id, value, onChange);
   const say = tight ? unit : readBack(amount, unit);
   const tidy = (raw: string) => {
     if (plain) return raw.replace(/[^0-9.]/g, "");
