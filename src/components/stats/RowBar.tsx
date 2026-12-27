@@ -10,14 +10,14 @@ import styles from "./stats.module.css";
 
 export const BARS = styles.bars;
 
+const long = (value: number) => ({ "--v": +(Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0).toFixed(3) }) as CSSProperties;
+
 /** 목록의 한 칸(링크·상자) 뒤에 깔리는 막대 — 칸에 UNDER 를 달고 그 안에 <LinkBar /> 를 둔다 */
 export const UNDER = styles.under;
-export function LinkBar({ value }: { value: number }) {
-  const v = Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0;
-  return <span className={styles.fillbar} style={{ "--v": +v.toFixed(3) } as CSSProperties}><i data-ms-bar="" /></span>;
-}
+export const LinkBar = ({ value }: { value: number }) => <span className={styles.fillbar} style={long(value)}><i data-ms-bar="" /></span>;
+/** 카드 바닥의 가는 막대 — 글이 여러 줄인 카드에 쓴다. 역시 UNDER 안에 둔다 */
+export const BaseBar = ({ value }: { value: number }) => <span className={styles.gauge} style={long(value)}><i data-ms-bar="" /></span>;
 
 export default function RowBar({ value }: { value: number }) {
-  const v = Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0;
-  return <span className={styles.bar} style={{ "--v": +v.toFixed(3) } as CSSProperties}><i data-ms-bar="" /></span>;
+  return <span className={styles.bar} style={long(value)}><i data-ms-bar="" /></span>;
 }

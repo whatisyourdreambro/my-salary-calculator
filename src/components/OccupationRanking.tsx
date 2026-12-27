@@ -4,6 +4,7 @@
 // 분야별 전체 표(접어 둠)와 짧은 순위 셋(문과 · 자격증이 있는 전문직 · 학력을 덜 보는 직업). 새 직업 쪽 112개로 가는 링크가 여기서 나간다.
 // 순서와 고른 규칙은 src/lib/occupationRanking.ts. 표가 길어 칸마다 클래스를 달지 않고 표에서 한 번에 꾸민다. 서버 컴포넌트.
 import Link from "@/components/AppLink";
+import RowBar, { BARS } from "@/components/stats/RowBar";
 import { OCCUPATIONS_CHECKED_ON, occupations } from "@/data/occupations";
 import { formatManwonShort } from "@/lib/manwonFormat";
 import { rankingByField, shortRankings, type RankedOccupation } from "@/lib/occupationRanking";
@@ -84,6 +85,7 @@ export default function OccupationRanking() {
           <div key={ranking.id} id={`ranking-${ranking.id}`} className={`${box} scroll-mt-24 p-4`}>
             <h3 className="text-base font-bold text-gray-900 dark:text-white">{ranking.title}</h3>
             <p className="mt-1 text-xs leading-5 text-gray-500 dark:text-gray-400">{ranking.rule}</p>
+            <div className={BARS}>
             <table className={`mt-2 ${table}`}>
               <caption className="sr-only">{ranking.title} 1~{ranking.rows.length}위</caption>
               <thead>
@@ -95,14 +97,15 @@ export default function OccupationRanking() {
               </thead>
               <tbody>
                 {ranking.rows.map((row, index) => (
-                  <tr key={row.occupation.code}>
-                    <td>{index + 1}</td>
+                  <tr key={row.occupation.code} data-ms-quiet="">
+                    <td><RowBar value={row.occupation.pay[1] / ranking.rows[0].occupation.pay[1]} />{index + 1}</td>
                     <th scope="row"><Name row={row} /></th>
                     <td className="font-bold">{formatManwonShort(row.occupation.pay[1])}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         ))}
       </div>
