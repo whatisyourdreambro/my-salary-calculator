@@ -161,7 +161,7 @@ export default function ShareButtons({
     if (!button) return;
     const row = event.currentTarget.getBoundingClientRect();
     const ads = Array.from(document.querySelectorAll(".ad-container,.google-auto-placed,ins,iframe,[data-affiliate-offer],.coupang-banner-wrapper"), (ad) => ad.getBoundingClientRect());
-    const free = (top: number) => !ads.some((ad) => ad.height > 0 && ad.bottom > top && ad.top < top + 80);
+    const free = (top: number) => !ads.some((ad) => ad.height > 0 && ad.bottom > top && ad.top < top + 80 && ad.right > row.left && ad.left < row.right);
     setNote({ at: Math.max(0, button.getBoundingClientRect().left - row.left), side: free(row.top - 80) ? "" : free(row.bottom) ? "below" : "over" });
   };
 
