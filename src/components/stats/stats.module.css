@@ -139,9 +139,18 @@
 .strip > .me { inset: 0; bottom: 0.25rem; translate: calc(var(--at) * 100%) 0; }
 .strip svg { width: 0.875rem; height: 1.375rem; }
 
+/* ── 신입에서 시니어까지 한 줄 (PayRange.tsx) ── */
+.range { position: relative; display: block; height: 0.875rem; }
+.range::before { content: ""; position: absolute; inset: 0.25rem 0; border-radius: 999px; background: hsl(var(--border)); }
+.range > b { position: absolute; inset-block: 0.25rem; left: calc(var(--a) * 100%); width: calc((var(--b) - var(--a)) * 100%); border-radius: 999px; background: linear-gradient(90deg, hsl(var(--link) / 0.35), hsl(var(--link))); }
+.range > i { position: absolute; top: 0; left: calc(var(--c) * 100%); width: 0.875rem; height: 0.875rem; margin-left: -0.4375rem; border: 3px solid hsl(var(--card)); border-radius: 999px; background: #e8590c; }
+:global(.dark) .range > i { background: #ff8a3d; }
+
 /* 링크 한 칸 뒤의 막대 — 칸의 모서리를 따라 둥글게 잘린다 */
 .under { position: relative; isolation: isolate; overflow: hidden; }
-.fillbar { position: absolute; z-index: -1; inset-block: 0; left: 0; width: calc(var(--v) * 100%); pointer-events: none; }
+.fillbar { position: absolute; z-index: -1; inset: 0; scale: var(--v) 1; transform-origin: 0 50%; pointer-events: none; }
+/* 업계 회사 순위(CompanyRace.tsx) — 순서를 바꿀 때 막대도 새 길이로. 265줄인 업계도 있어 눈에 보이는 앞 열둘만 */
+.race > li:nth-child(-n + 12) > .fillbar { transition: scale 460ms var(--motion-ease); }
 .fillbar > i { position: absolute; inset: 0; background: linear-gradient(90deg, hsl(var(--link) / 0.04), hsl(var(--link) / 0.15)); }
 
 /* 종이에서는 아무것도 기다리지 않는다 */

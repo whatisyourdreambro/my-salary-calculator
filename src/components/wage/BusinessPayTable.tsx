@@ -22,6 +22,7 @@ export default function BusinessPayTable() {
         head={["업태", "평균 연봉", "1억 넘는 사람"]}
         rows={[...BUSINESS_2025.map(([name, , mean, over]) => [name, formatManwonKorean(mean), `${over.toFixed(1)}%`]), ["전체", formatManwonKorean(meanManwon), `${over100m.sharePercent.toFixed(1)}%`]]}
         strongRow={BUSINESS_2025.length}
+        bars={[...BUSINESS_2025.map(([, , mean]) => mean / top[2]), meanManwon / top[2]]}
       />
       <PayRankLine className="mt-4" label={`${top[0]} 평균`} manwon={top[2]} basis="gross" />
       <WageSource className="mt-2" />

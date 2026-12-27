@@ -12,6 +12,7 @@ import JsonLd from "@/components/JsonLd";
 import { autoBreadcrumbLd } from "@/lib/structuredData";
 import SiblingHubsNav from "@/components/SiblingHubsNav";
 import BusinessPayTable from "@/components/wage/BusinessPayTable";
+import PayRange from "@/components/stats/PayRange";
 import { BUSINESS_2025 } from "@/data/officialWageGroups.generated";
 import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
 import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
@@ -50,6 +51,7 @@ export default function IndustryIndexPage() {
   });
 
   const sorted = [...industriesData].sort((a, b) => b.salary.overall - a.salary.overall);
+  const longest = Math.max(...industriesData.map((industry) => industry.salary.senior.avg));
 
   return (
     <>
@@ -79,9 +81,9 @@ export default function IndustryIndexPage() {
               <Fragment key={industry.id}>
               <Link
                 href={`/industry/${industry.id}`}
-                className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all group"
+                className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 px-5 py-4 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all group"
               >
-                <div className="flex items-start justify-between mb-3">
+                <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">
                     <span aria-hidden="true" className="text-2xl">{industry.emoji}</span>
                     <h2 className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
@@ -92,26 +94,16 @@ export default function IndustryIndexPage() {
                     {TREND_LABEL[industry.trend]}
                   </span>
                 </div>
-                <div className="space-y-1.5 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-gray-500 dark:text-gray-400">추정 평균</span>
-                    <span className="font-bold text-blue-600 dark:text-blue-400">
-                      {formatManwonShort(industry.salary.overall)}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-500 dark:text-gray-400">신입</span>
-                    <span className="text-gray-700 dark:text-gray-300">
-                      {formatManwonShort(industry.salary.entry.avg)}~
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-500 dark:text-gray-400">시니어</span>
-                    <span className="text-gray-700 dark:text-gray-300">
-                      {formatManwonShort(industry.salary.senior.avg)}~
-                    </span>
-                  </div>
-                </div>
+                {/* 평균은 크게, 신입에서 시니어까지는 한 줄로 — 줄의 끝은 모든 업계가 같아 길이로 견줄 수 있다. 종전 세 줄(72px)과 같은 높이 */}
+                <p className="flex items-baseline justify-between text-sm">
+                  <span className="text-gray-500 dark:text-gray-400">추정 평균</span>
+                  <span className="text-2xl font-bold leading-8 text-blue-600 dark:text-blue-400">{formatManwonShort(industry.salary.overall)}</span>
+                </p>
+                <div className="mb-1 mt-1"><PayRange entry={industry.salary.entry.avg} avg={industry.salary.overall} senior={industry.salary.senior.avg} max={longest} /></div>
+                <p className="flex justify-between text-xs leading-4 text-gray-600 dark:text-gray-300">
+                  <span>신입 {formatManwonShort(industry.salary.entry.avg)}~</span>
+                  <span>시니어 {formatManwonShort(industry.salary.senior.avg)}~</span>
+                </p>
                 <p className="mt-3 text-xs text-gray-600 dark:text-gray-400 line-clamp-2">
                   {industry.trendNote}
                 </p>
