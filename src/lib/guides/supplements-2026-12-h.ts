@@ -211,7 +211,7 @@ const otherIncomeSupplement = `
 <tr><td>고용계약을 맺고</td><td>근로소득</td><td>월급처럼 계산</td></tr>
 </tbody>
 </table>
-<p>소득 종류는 본인이 고르는 것이 아니라 일하는 방식으로 정해집니다. 사업소득은 금액이 작아도 5월에 신고해야 하며, 세금은 <a href="/tools/finance/freelance-tax">프리랜서 종합소득세 계산기</a>에서 볼 수 있습니다. 상금과 사례금은 경비율도 다릅니다. 여럿이 순위를 겨루는 대회의 상금은 80%를 경비로 보아 4.4%를 떼고, 사례금은 정해진 경비율이 없어 보통 22%를 뗍니다.</p>
+<p>소득 종류는 본인이 고르는 것이 아니라 일하는 방식으로 정해집니다. 사업소득은 금액이 작아도 5월에 신고해야 하며, 세금은 <a href="/tools/finance/freelance-tax">프리랜서 종합소득세 계산기</a>에서 볼 수 있습니다. 상금과 사례금은 경비율도 다릅니다. 여럿이 순위를 겨루는 대회의 상금은 80%를 경비로 보아 4.4%를 떼고, 사례금은 정해진 경비율이 없어 보통 22%를 뺍니다.</p>
 <p><em>출처: <a href="https://www.law.go.kr/법령/소득세법/제84조" target="_blank" rel="noopener noreferrer">소득세법 제84조</a>·<a href="https://www.law.go.kr/법령/소득세법/(22151,20261222)" target="_blank" rel="noopener noreferrer">제14조·제50조·제129조(법률 제22151호)</a>, <a href="https://www.law.go.kr/법령/소득세법시행령/제87조" target="_blank" rel="noopener noreferrer">같은 법 시행령 제87조</a>, 국세청 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6454&amp;cntntsId=7890" target="_blank" rel="noopener noreferrer">강의료·원고료 소득 구분</a>, 국세상담센터 <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?mi=1441&amp;ctgId=CTG11778" target="_blank" rel="noopener noreferrer">기타소득과 부양가족공제 상담 사례</a> — 2026년 12월 25일 확인</em></p>
 `;
 

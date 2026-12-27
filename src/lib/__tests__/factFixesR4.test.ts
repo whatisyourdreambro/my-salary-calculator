@@ -116,18 +116,16 @@ const QNA_PAIRS: Pair[] = [
   },
 ];
 
+// 2026-12-27: 결과 상자의 두 타일('반기신청 35%', '5월 정기 신청 시')은 신청하는 때마다 지급 시기와 금액을 적은 줄로 바뀌었다(eitc2027.test.ts).
+// 신청 절차 04 는 정기 지급을 법정 기한(9월 말)에서 실제 지급 때(2025·2026년 8월 말)를 품은 '8~9월'로 고쳤다.
 const EIC_PAIRS: Pair[] = [
   {
     name: "신청 절차 04",
     before: "정기 신청 시 9월 말 지급. 반기는 신청 다음 달 말 지급",
     beforeLen: 33,
-    after: "정기 신청은 9월 말 지급. 반기는 12월 35%, 6월 정산",
-    afterLen: 34,
+    after: "3월 신청은 6월, 5월은 8~9월, 9월은 12월부터 지급",
+    afterLen: 33,
   },
-  // 반기 신청 35%(띄어쓰기)는 320px 에서 두 줄로 접혀 국세청 용어 반기신청으로 붙여 쓴다.
-  { name: "타일 라벨", before: "이번 달 신청 시", beforeLen: 9, after: "반기신청 35%", afterLen: 8 },
-  // 예외: 5 → 6자(한글 1자 → 반각 숫자 2자). 반각 가중 폭은 같다.
-  { name: "타일 캡션", before: "반기 지급", beforeLen: 5, after: "12월 지급", afterLen: 6 },
 ];
 
 describe("R4 YMYL — /qna 출산휴가·육아휴직 답변", () => {
@@ -200,20 +198,16 @@ describe("R4 YMYL — /earned-income-credit 반기 신청", () => {
     expect(eicSrc).not.toContain("finalBenefit / 2");
   });
 
-  it("12월 35% 선지급·6월 정산 문구와 0.35 타일", () => {
+  it("12월 35% 선지급·6월 정산 — 결과 상자의 줄과 신청 절차", () => {
     for (const p of EIC_PAIRS) expect(eicSrc, p.name).toContain(p.after);
-    expect(eicSrc).toContain("formatWon(finalBenefit * 0.35)");
-    expect(eicSrc).toContain('<div className="text-xs text-muted-blue">반기신청 35%</div>');
-    expect(eicSrc).toContain('<div className="text-xs text-muted-blue">12월 지급</div>');
+    expect(eicSrc).toContain('["9월 신청 → 12월 35%", december], ["2028년 6월 나머지", amount - december]');
   });
 
-  it("정정 문구 길이 — 캡션·신청 절차 04 만 1자 예외, 반각 가중 폭은 모두 같거나 짧다", () => {
+  it("정정 문구 길이 — 반각 가중 폭은 같거나 짧다", () => {
     for (const p of EIC_PAIRS) {
       expect(len(p.before), p.name).toBe(p.beforeLen);
       expect(len(p.after), p.name).toBe(p.afterLen);
       expect(halfWidth(p.after), p.name).toBeLessThanOrEqual(halfWidth(p.before));
-      if (p.name === "타일 캡션" || p.name === "신청 절차 04") expect(p.afterLen - p.beforeLen).toBe(1);
-      else expect(p.afterLen, p.name).toBeLessThanOrEqual(p.beforeLen);
     }
   });
 });

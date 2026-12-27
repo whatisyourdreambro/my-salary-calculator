@@ -33,7 +33,7 @@ function splitStarts(html: string): number[] {
 /** 기준 4ef59a4b 에서 계산 — 본문 UTF-16 길이, H2 개수, 분할 H2 순번(0부터), 본문 SHA-256 앞 16자 */
 const PINS: Record<string, { length: number; h2Count: number; split: number[]; sha16: string }> = {
   // src/lib/guides/hot-news-2026-may.ts — LGES_Y25·LGES_Y24 조회 연도만 한 해씩 옮김
-  "lgensol-wage-negotiation-2026": { length: 5128, h2Count: 6, split: [2, 4], sha16: "57dcf723464b37b6" },
+  "lgensol-wage-negotiation-2026": { length: 5128, h2Count: 6, split: [2, 4], sha16: "921ad96479e361b3" },
 };
 
 describe("CB-05 bonusData 지급연도 정정 — 가이드 본문·광고 분할 불변", () => {

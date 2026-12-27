@@ -10,8 +10,8 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
 import DonationClient from "@/app/donation-tax-credit-2026/Client";
-import EarnedIncomeCreditContent, { applyMinimumBenefit } from "@/app/earned-income-credit/EarnedIncomeCreditContent";
 import { EARNED_INCOME_CREDIT_FAQ } from "@/app/earned-income-credit/faq";
+import EarnedIncomeCreditPage from "@/app/earned-income-credit/page";
 import IncomeTaxClient from "@/app/income-tax-2026/IncomeTaxClient";
 import MedicalClient from "@/app/medical-tax-credit-2026/Client";
 
@@ -21,26 +21,16 @@ const flat = (s: string) => s.replace(/\s+/g, " ");
 const lastAd = (src: string) =>
   Math.max(...[...src.matchAll(/<(HomeTopAd|InArticleAd|CalcResultAd|GuideMidAd|MultiplexAd|CoupangBanner|OfferSlot)\b/g)].map((m) => m.index ?? 0));
 
-describe("근로장려금 최소 지급액 (조특법 제100조의7 제3항)", () => {
-  const single = { peakStart: 400, peakEnd: 900 };
-  it("1만 5천원 미만은 0원, 점증구간 10만원·점감구간 3만원 하한", () => {
-    expect(applyMinimumBenefit(1.49, 3, single)).toBe(0);
-    expect(applyMinimumBenefit(1.5, 4, single)).toBe(10);
-    expect(applyMinimumBenefit(9.9, 24, single)).toBe(10);
-    expect(applyMinimumBenefit(41.25, 100, single)).toBe(41.25);
-    expect(applyMinimumBenefit(165, 400, single)).toBe(165);
-    expect(applyMinimumBenefit(1.4, 2189, single)).toBe(0);
-    expect(applyMinimumBenefit(2, 2184, single)).toBe(3);
-    expect(applyMinimumBenefit(50, 1800, single)).toBe(50);
-  });
-});
+// 근로장려금의 셈(산정표·최소 지급액·두 해의 기준)은 2026-12-27 src/lib/eitc.ts 로 옮겼고 eitc2027.test.ts 가 지킨다.
 
 describe("근로장려금 — 오른 기준은 2027년 소득분부터", () => {
   const src = read("earned-income-credit", "EarnedIncomeCreditContent.tsx");
-  const html = renderToStaticMarkup(createElement(EarnedIncomeCreditContent));
-  it("비교 표는 마지막 광고 아래, 계산기 기준은 165·285·330 그대로", () => {
-    expect(src.indexOf('aria-labelledby="eic-2027"')).toBeGreaterThan(lastAd(src));
-    for (const v of ["maxBenefit: 165", "maxBenefit: 285", "maxBenefit: 330"]) expect(src).toContain(v);
+  const html = renderToStaticMarkup(createElement(EarnedIncomeCreditPage));
+  it("비교 표는 마지막 광고 아래 글(children)에 있고, 처음 화면의 최대액은 165·285·330 이다", () => {
+    expect(src.indexOf("{children}")).toBeGreaterThan(lastAd(src));
+    const top = html.slice(0, html.indexOf('id="amounts"')).replace(/<!-- -->/g, "");
+    for (const v of ["165만원", "285만원", "330만원"]) expect(top).toContain(v);
+    for (const v of ["180만원", "310만원", "360만원"]) expect(top.slice(top.indexOf("<h1"))).not.toContain(v);
     for (const v of ["최대 180만원", "최대 310만원", "최대 360만원", "소득 2,600만원 미만", "소득 3,700만원 미만", "소득 5,200만원 미만"]) expect(html).toContain(v);
     expect(html).toContain("2027년 9월 반기 신청과 2028년 5월 정기 신청부터 적용됩니다.");
   });
@@ -48,6 +38,7 @@ describe("근로장려금 — 오른 기준은 2027년 소득분부터", () => {
     const a = EARNED_INCOME_CREDIT_FAQ.find((f) => f.question.startsWith("반기 신청과 정기 신청"))!.answer;
     expect(a).toContain("두 신청 모두 종전 기준");
     expect(a).toContain("2027년 9월 상반기분 신청 때 처음 적용됩니다.");
+    expect(a.startsWith("받는 금액은 같고 때만 다릅니다.")).toBe(true);
   });
   it("가구 유형 단추는 묶음 이름과 선택 상태를 읽어 준다", () => {
     expect(html).toContain('role="group" aria-labelledby="eic-household-label"');

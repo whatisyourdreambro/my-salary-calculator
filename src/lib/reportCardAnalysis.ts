@@ -107,8 +107,8 @@ export const generateGrowthPlan = (
  title: "전략 학습: 몸값 올리는 협상의 기술",
  description:
  "당신의 가치는 현재 연봉보다 높을 수 있습니다. 시장 가치를 파악하고, 논리적인 근거로 당신의 가치를 증명하는 실전 협상 기술을 익히세요.",
- link: "/guides/salary-negotiation-secret",
- linkText: "연봉 협상 가이드 전문 읽기",
+ link: "/guides/salary-negotiation-script-2026",
+ linkText: "연봉협상 메일 예시 보기",
  });
  } else {
  // S, A, B 등급

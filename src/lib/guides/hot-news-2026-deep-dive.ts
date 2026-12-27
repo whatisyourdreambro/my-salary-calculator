@@ -3,6 +3,7 @@
 // 12차 점검 — 추가 SEO 가이드 50편 (10차 31편 + 11차 50편에 이어).
 // 세금 심화·건강 의료·자산 노후·법률 실용·2026 정책 5개 카테고리 × 10편.
 
+import { LEAVE_PAY_DAYS, LEAVE_PAY_EXAMPLE, LEAVE_PAY_MONTHLY, leavePayCell, manCheonHtml } from "@/lib/guides/leavePayFigures2027";
 import type { Guide } from "@/lib/guidesData";
 
 // 구직급여 두 편(employment-insurance-detail·seeking-job-benefit)은 2026-09-26 GUIDES-07 로
@@ -466,20 +467,20 @@ const rentalDispute = `
 `;
 
 const workContractCheck = `
-<p class="lead">근로계약서 체결 시 반드시 확인할 7가지: 임금 구성·근무시간·휴일·연차·복지·해고 사유·근속 보상. 누락 시 사업주 500만원 이하 벌금.</p>
-<h2 class="mt-12 text-2xl font-bold text-primary">📋 근로계약서 필수 7항목</h2>
-<ol class="space-y-2 mt-4">
-<li><strong>① 임금 구성</strong>: 기본급·수당·상여 명시. 포괄임금제 시 고정 OT 시간 명시.</li>
-<li><strong>② 근무시간</strong>: 주 40시간·1일 8시간 기준. 야간·휴일·연장 가능 여부.</li>
-<li><strong>③ 휴일·휴가</strong>: 주 1회 유급 휴일, 연차 15일+.</li>
-<li><strong>④ 4대 보험</strong>: 가입 여부 명시.</li>
-<li><strong>⑤ 시용기간</strong>: 명시 + 시용 기간 임금.</li>
-<li><strong>⑥ 해고 절차</strong>: 30일 전 통지·예고수당.</li>
-<li><strong>⑦ 비밀유지·경업금지</strong>: 별도 합의서.</li>
-</ol>
-<h2 class="mt-12 text-2xl font-bold text-primary">⚠️ 미체결 시</h2>
-<p>근로계약서 미작성·미교부 시 사업주 500만원 이하 벌금. 임금 분쟁에 대비해 계약 내용과 실제 근무·급여 자료를 보관하세요.</p>
-<div class="mt-8 p-6 bg-primary/5 rounded-2xl border border-primary/20"><p class="font-bold text-primary mb-2">📌 관련</p><ul class="space-y-1 text-sm"><li>· <a href="/" class="text-primary underline">연봉 실수령액 계산기</a></li></ul></div>
+<p class="lead">법이 서면으로 주라고 한 것은 <strong>근로계약</strong>의 조건입니다. 연봉계약서는 그 가운데 임금만 따로 적은 문서라, 근로계약서에 임금 내용이 다 있으면 없어도 됩니다.</p>
+<h2>📋 두 문서의 차이</h2>
+<table class="w-full text-sm sm:break-keep">
+<thead><tr><th scope="col">구분</th><th scope="col">근로계약서</th><th scope="col">연봉계약서</th></tr></thead>
+<tbody>
+<tr><td>법</td><td>서면으로 줘야 함(근로기준법 제17조)</td><td>따로 정한 것 없음</td></tr>
+<tr><td>내용</td><td>임금, 근로시간, 휴일, 연차</td><td>그해 연봉과 적용 기간</td></tr>
+<tr><td>다시 쓰는 때</td><td>조건이 바뀔 때</td><td>연봉이 바뀔 때</td></tr>
+<tr><td>기간이 끝나면</td><td>계약직은 끝나는 것이 원칙</td><td>정규직은 계속 다님</td></tr>
+</tbody>
+</table>
+<h2>✍️ 서명하지 않거나 받지 못했다면</h2>
+<p><strong>서명하지 않아도</strong> 저절로 해고되지 않습니다. 새로 합의할 때까지 작년 연봉이 이어지는 것이 원칙입니다. 계약직과, 회사 규정·단체협약·평가로 연봉을 정하는 회사는 다를 수 있습니다. 깎인 금액이면 <a href="/guides/salary-negotiation-secret">연봉 삭감의 기준</a>부터 보세요.</p>
+<p><strong>연봉이 바뀌었는데 서면을 못 받았다면</strong> 회사에 요청하세요. 주지 않은 회사는 500만원 이하 벌금입니다(근로기준법 제114조).</p>
 `;
 
 const dismissalProcedure = `
@@ -587,13 +588,27 @@ const overtimeProof = `
 `;
 
 const annualLeaveRefund = `
-<p class="lead">연차수당은 남은 일수만으로 확정할 수 없습니다. 연차 발생·사용·소멸 시점과 유효한 사용 촉진 여부, 사업장 적용 범위를 먼저 확인하세요.</p>
-<h2>7월·10월 안내면 항상 지급 의무가 없어지나요?</h2><p>아닙니다. 근로기준법 제61조의 일반 연차 촉진은 사용기간이 끝나기 6개월 전을 기준으로 10일 이내에 미사용 일수를 알리고 사용 시기 통보를 서면으로 촉구하는 절차부터 시작합니다. 근로자가 촉구받은 때부터 10일 이내에 통보하지 않으면 사용자가 사용기간 종료 2개월 전까지 사용 시기를 정해 서면으로 통보하는 절차가 필요합니다.</p>
-<p>12월 말에 사용기간이 끝나는 일반적인 사례의 달력을 모든 입사일에 적용하면 안 됩니다. 계속근로 1년 미만에 발생한 연차는 제61조 제2항의 별도 절차를 확인해야 합니다. 구두 안내 두 번만으로 완료되는 절차도 아닙니다.</p>
-<h2>수당 검산 예시</h2><p>수당 지급 대상인 미사용 연차 10일과 적용되는 일 임금 20만원을 가정하면 200만원입니다. 이는 세전 예시이며, 실제 일수·임금 기준·기지급 내역을 먼저 확인해야 합니다. 근로기준법상 연차 적용 대상, 적법한 촉진과 실제 휴가 사용 기회, 사용자 귀책사유에 따라 판단이 달라질 수 있습니다.</p>
-<h2>확인할 자료</h2><ul><li>입사일, 연차 발생일·사용기간, 사용 기록</li><li>근로자별 미사용 일수와 서면 촉구를 받은 날짜</li><li>사용 시기 회신 또는 사용자의 서면 지정</li><li>실제 근무·휴가 기록과 급여명세서</li></ul>
-<p>근거: <a href="https://law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1012792285">근로기준법 제60조·제61조</a>. 구체적 사실관계는 고용노동부 상담을 통해 확인할 수 있습니다.</p>
-<p><a href="/calc/annual-leave-days">입사일별 연차 발생 계산</a> · <a href="/calc/annual-leave-pay-quick">연차수당 간편 계산</a></p>
+<p class="lead">연차수당에서도 월급처럼 소득세와 4대보험료를 뗍니다. 월급 300만원이면 10일치 ${manCheonHtml(LEAVE_PAY_EXAMPLE.gross)}원에서 <strong>${manCheonHtml(LEAVE_PAY_EXAMPLE.net)}원</strong>쯤 남습니다(2027년 요율).</p>
+
+<h2>연차수당 세금 공제 전과 후</h2>
+<table class="w-full text-sm sm:break-keep">
+<thead><tr><th scope="col">안 쓴 연차</th>${LEAVE_PAY_MONTHLY.map((pay) => `<th scope="col">월급 ${pay / 10_000}만원</th>`).join("")}</tr></thead>
+<tbody>
+${LEAVE_PAY_DAYS.map((days) => `<tr><td>${days}일</td>${LEAVE_PAY_MONTHLY.map((pay) => `<td>${leavePayCell(pay, days)}</td>`).join("")}</tr>`).join("\n")}
+</tbody>
+</table>
+
+<h2>퇴사할 때 받는 연차수당</h2>
+<ul>
+<li>쓰지 못한 연차의 수당은 <strong>퇴사한 날부터 14일 안</strong>에 받아야 합니다. 더 늦추려면 서로 합의해야 합니다(근로기준법 제36조)</li>
+<li>퇴사 전에 연차를 소진할지는 직원이 정합니다. 사업에 큰 지장이 없으면 회사는 신청한 날에 쉬게 해야 합니다(제60조)</li>
+<li>사용 촉진을 받았어도 정해 준 휴가일 전에 퇴사하면 수당을 받습니다(고용노동부)</li>
+</ul>
+
+<h2>연차수당 미지급 신고</h2>
+<p>노동포털이나 노동청에 <a href="/guides/wage-delayed-claim-2026">임금체불 진정</a>을 냅니다. <strong>3년</strong> 안에 청구해야 하고(제49조), 퇴사하고 14일이 지나면 연 20%의 지연이자가 붙습니다(제37조).</p>
+<p>5인 미만 회사는 계약서나 회사 규칙으로 약속했을 때만 줄 의무가 있습니다.</p>
+<p>내 월급으로는 <a href="/calc/vacation-pay">연차수당 계산기</a>, 남은 날은 <a href="/calc/annual-leave-days">연차 일수 계산기</a>로 확인하세요. 세금이 빠지는 때, 지급 시기, 사용 촉진 날짜는 아래에 있습니다.</p>
 `;
 
 const blacklistEmployer = `
@@ -798,13 +813,13 @@ export const hotNewsDeepDive: Guide[] = [
   { slug: "property-downsizing-1home-2026", title: "다운사이징 1주택 비과세 — 15억 → 7억 차액 8억 노후자금", description: "강남 1주택 15억 매도(비과세 12억 + 80% 공제) → 강북 7억 매수. 차액 8억 노후 자금 + 양도세 200만원.", category: "부동산", tags: ["다운사이징", "1주택비과세", "양도세", "노후", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: propertyDownsizing, lang: "ko" },
   // 법률·실용 10편
   { slug: "rental-dispute-protection-2026", title: "임대차 분쟁 5가지 — 보증금 반환·묵시적 갱신·차임 인상", description: "보증금은 퇴거와 동시 반환 + 5% 인상 상한 + 묵시적 갱신. 대항력·우선변제권 확보 + 분쟁조정위원회 조정.", category: "기초", tags: ["임대차", "보증금", "임차인권리", "분쟁조정", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: rentalDispute, lang: "ko" },
-  { slug: "work-contract-check-7-2026", title: "근로계약서 필수 7항목 — 미체결 시 사업주 500만원 벌금", description: "임금구성·근무시간·휴일·4대보험·시용기간·해고절차·비밀유지. 미체결 시 사업주 500만원 이하 벌금.", category: "커리어", tags: ["근로계약서", "근로기준법", "임금", "해고", "2026"], level: "중급", publishedDate: "2026-05-23",
+  { slug: "work-contract-check-7-2026", title: "연봉 계약서와 근로계약서 차이, 사인 안 하면?", description: "연봉계약서는 임금만 따로 적은 문서입니다. 서명하지 않아도 저절로 해고되지 않습니다.", category: "커리어", tags: ["근로계약서", "근로기준법", "임금", "해고", "2026"], level: "중급", publishedDate: "2026-05-23",
     modifiedDate: "2026-10-03", views: 0, content: workContractCheck, lang: "ko" },
   { slug: "dismissal-procedure-2026", title: "부당해고 — 3개월 이내 노동위원회 구제신청 + 복직 + 임금", description: "정당 사유 + 30일 전 통지 필수. 부당해고 시 노동위원회 구제신청 → 복직 + 그동안 임금 보상.", category: "커리어", tags: ["해고", "부당해고", "노동위원회", "예고수당", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: dismissalProcedure, lang: "ko" },
   { slug: "wage-delayed-claim-2026", title: "임금체불 신고·대지급금·생계비 융자 — 신청 방법과 기한", description: "노동포털 진정 준비, 대지급금과 대출의 차이, 생계비 융자 금리·기한을 확인하세요. 지연이자와 조건부 손해배상, 시효도 구분합니다.", category: "커리어", tags: ["임금체불", "노동포털", "대지급금", "생계비 융자", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-09", views: 0, content: wageDelayed, lang: "ko" },
   { slug: "sexual-harassment-protection-2026", title: "직장 내 성희롱 대응 — 사업주 과태료 500만·손해배상", description: "증거 확보 → 회사 신고 → 노동부 → 형사 고소. 미이행 시 500만 과태료 + 보복 금지 의무.", category: "커리어", tags: ["성희롱", "직장내괴롭힘", "노동부", "사업주의무", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: sexualHarassmentLaw, lang: "ko" },
   { slug: "overtime-proof-claim-2026", title: "야근수당 미지급 — 근로시간 증거와 청구액 확인 방법", description: "출퇴근·업무 지시·급여명세서를 연결하는 방법. 연장근로수당 검산, 3년 시효와 조건부 손해배상을 자동 가산금과 구분합니다.", category: "커리어", tags: ["야근수당", "시간외수당", "노동부진정", "3년시효", "2026"], level: "중급", publishedDate: "2026-05-23", modifiedDate: "2026-09-09", views: 0, content: overtimeProof, lang: "ko" },
-  { slug: "annual-leave-refund-2026", title: "연차수당과 사용 촉진 — 미사용 일수·서면 통보·기한 확인", description: "연차수당 계산 전 확인할 발생·소멸 시점과 사용 촉진 절차. 7월·10월 고정 일정 대신 사용기간과 1년 미만 근로자의 별도 요건을 구분합니다.", category: "커리어", tags: ["연차수당", "통상임금", "휴가사용촉진", "2026"], level: "초급", publishedDate: "2026-05-23", modifiedDate: "2026-09-09", views: 0, content: annualLeaveRefund, lang: "ko" },
+  { slug: "annual-leave-refund-2026", title: "연차수당 세금, 얼마 떼고 언제 받나", description: "10일치 약 115만원을 받으면 88만원쯤 남습니다(월 300만원 기준).", category: "커리어", tags: ["연차수당", "통상임금", "휴가사용촉진", "2026"], level: "초급", publishedDate: "2026-05-23", modifiedDate: "2026-09-09", views: 0, content: annualLeaveRefund, lang: "ko" },
   { slug: "employer-blacklist-check-2026", title: "취업 전 회사 평판 조회 5채널 — 임금체불 명단까지", description: "잡플래닛·블라인드·DART·국세청 폐업·노동부 체불 명단. 별점 2.5 이하 회피, 체불 명단 절대 입사 X.", category: "커리어", tags: ["회사평판", "잡플래닛", "블라인드", "체불사업주", "2026"], level: "초급", publishedDate: "2026-05-23", views: 0, content: blacklistEmployer, lang: "ko" },
   { slug: "voluntary-vs-recommended-resignation-2026", title: "권고사직 안전 절차 5단계 — \"일신상 사유\" 절대 금지", description: "권고사직 → 실업급여 가능. 단 \"일신상 사유\" 표현 거부 + \"경영상 이유\" 명시. 잘못 처리 시 약 1,000만원 손해.", category: "커리어", tags: ["권고사직", "자진퇴사", "실업급여", "사직서", "2026"], level: "중급", publishedDate: "2026-05-23", views: 0, content: employmentEstoppel, lang: "ko" },
   // 2026 정책 신설 10편

@@ -556,7 +556,7 @@ export const jobPayPart04: JobPayPart = {
     links: [
       { href: "/job/game-developer", label: "게임 개발자 급여와 비교" },
       { href: "/salary-db/nexon", label: "넥슨 연봉 보기" },
-      { href: "/guides/job-change-salary-jump-2026", label: "이직할 때 연봉 올리기" },
+      { href: "/guides/job-change-salary-jump-2026", label: "이직 연봉 인상률 평균" },
     ],
     sources: [
       KOCCA_GAME_2026,

@@ -33,10 +33,12 @@ const seasonPages: SearchEntry[] = [
  // 2026-07-16 — 7월 시즌: 2027 최저임금 의결·세법개정안 선점 + 기존 미등록 갭(최저임금 2026) 해소
  { title: "2027 최저임금 10,700원 확정", href: "/minimum-wage-2027", category: "시즌", description: "+3.7% 인상, 월 2,236,300원 환산", priority: 1 },
  { title: "2026 최저임금", href: "/minimum-wage-2026", category: "시즌", description: "시급 10,320원·월 2,156,880원", priority: 2 },
- { title: "2026 세법개정안 국회 통과", href: "/tax-reform-2026", category: "시즌", description: "2027년 적용·과표 유지, 공제 변경", priority: 2 },
+ // 2026-12-27 — 세법개정안 총정리에서 2027년에 바뀌는 제도 전체로 넓힘
+ { title: "2027년 달라지는 제도", href: "/tax-reform-2026", category: "시즌", description: "월급·세금·보험·휴가, 날짜순", priority: 1, keywords: "2027년 달라지는 것|2027년 바뀌는 것|2027년 바뀌는 제도|새해 달라지는 것|2027 세법개정|2026 세법개정안|세법개정|세제개편안|2027 노동법 개정|노동법 개정|프리랜서 2.2%|고용보험 80만원|혼인지원금|두루누리" },
  { title: "2026 종합소득세 신고 가이드", href: "/year-end-tax-2026", category: "시즌", description: "5월 프리랜서·N잡러" },
  { title: "2026 건강보험료 정산", href: "/health-insurance-2026", category: "시즌", description: "4월 정산·분납·환급" },
- { title: "2026 연말정산 + 성과급", href: "/year-end-tax-settlement-2026", category: "시즌", description: "12월 근로자 절세" },
+ // 2026-12-27 — 12월 성과급 절세에서 결과 보는 법으로 바뀜
+ { title: "연말정산 결과 보는 법", href: "/year-end-tax-settlement-2026", category: "시즌", description: "차감징수세액·결정세액·추가 납부", keywords: "차감징수세액|결정세액|결정세액 0원|기납부세액|원천징수영수증 보는 법|연말정산 추가납부|연말정산 추가 납부 이유|연말정산 토해내는 이유|연말정산 분납|연말정산 안하면|연말정산 신입사원|연말정산 알바|연말정산 경정청구" },
  // 2026-12-26 — 협상 안내에서 초봉 통계 쪽으로 바뀜
  { title: "신입 초봉 평균 — 대졸·초대졸·고졸", href: "/new-employee-2026", category: "연봉", description: "중소·중견·대기업 초봉과 세후 월급", keywords: "중소기업 초봉|중견기업 초봉|대기업 초봉|대졸 초봉|대졸 신입 초봉|초대졸 초봉|전문대졸 초봉|고졸 초봉|중소기업 신입 연봉|중견기업 신입 연봉|대기업 신입 연봉" },
  { title: "연말정산 체크리스트", href: "/year-end-tax-checklist", category: "시즌", description: "회사 제출 전 40+ 항목" },
@@ -62,7 +64,7 @@ const seasonPages: SearchEntry[] = [
  { title: "연령별 평균 연봉", href: "/career-stages-2026", category: "연봉", description: "20대~60대 평균·중위·세후 월급", priority: 1, keywords: "나이별 평균 연봉|직장인 평균 연봉|대한민국 평균 연봉|20대 평균 연봉|30대 평균 연봉|40대 평균 연봉|50대 평균 연봉|60대 평균 연봉" },
  { title: "연봉 상위 퍼센트 계산기", href: "/fun/salary-rank", category: "연봉", description: "내 연봉 순위, 상위 몇 %인지", priority: 1, keywords: "연봉 순위 계산기|연봉 상위 몇 프로|연봉 등수" },
  { title: "연봉 백분위표", href: "/fun/rank", category: "연봉", description: "상위 1%~100% 연봉은 얼마", priority: 2 },
- { title: "연봉 인상 협상 시뮬레이터", href: "/salary-raise-2026", category: "계산기", description: "인상률·5년 누적 효과", priority: 1 },
+ { title: "연봉 인상률 2027", href: "/salary-raise-2026", category: "계산기", description: "임금 인상률, 세후 월급", priority: 1 },
  // 7차 신설 7개 정적 계산기 (8차 점검에서 추가) — 사이트 내부 검색 노출
  { title: "2026 자동차세 계산기", href: "/auto-tax-2026", category: "계산기", description: "배기량·차령·연납 5% 공제", priority: 2 },
  { title: "2026 주휴수당 계산기", href: "/weekly-holiday-allowance-2026", category: "계산기", description: "최저시급 10,320원 주 40h 82,560원", priority: 2 },
@@ -108,7 +110,7 @@ const seasonPages: SearchEntry[] = [
  { title: "2026 국민건강검진 안내", href: "/health-checkup-2026", category: "시즌", description: "직장인 무료 검진 + 6대 암검진 본인부담 0~10%", priority: 2 },
  { title: "기초연금 계산기 2026", href: "/basic-pension-2026", category: "계산기", description: "월 349,700원 기준·감액 3종 간이 계산", priority: 2 },
  { title: "실업급여 계산기 2026", href: "/unemployment-benefit", category: "계산기", description: "수령액·기간·신청 조건 즉시 계산", priority: 1 },
- { title: "근로장려금 계산기 2026", href: "/earned-income-credit", category: "계산기", description: "단독·홑벌이·맞벌이 수령액 즉시 계산", priority: 1 },
+ { title: "근로장려금 계산기 2027", href: "/earned-income-credit", category: "계산기", description: "산정표, 단독·홑벌이·맞벌이 수령액", priority: 1, keywords: "근로장려금 산정표 2027|근로장려금 계산식|근로장려금 금액|근로장려금 맞벌이 기준|근로장려금 홑벌이 기준|근로장려금 단독가구|근로장려금 부모님|근로장려금 알바|반기 계산기|EITC" },
  { title: "육아휴직 급여 계산기 2026", href: "/parental-leave", category: "계산기", description: "6+6 부모 육아휴직 수령액 즉시 계산", priority: 2 },
  { title: "2026 연봉 계산기 PRO", href: "/calc/2026-year", category: "계산기", description: "최신 세법·티어 카드·자산 시뮬", priority: 2 },
  { title: "성과급 세금 계산기", href: "/calc/year-end-bonus", category: "계산기", description: "연말 성과급 세후 실수령", priority: 2 },
@@ -235,10 +237,16 @@ const calculatorEntries: SearchEntry[] = allCalculators.map((c) => ({
  description: c.description,
 }));
 
-/** 제목에 다 담지 못한 검색어 — 회사 크기별·직급별 연봉 글(2026-12-26) */
+/** 제목에 다 담지 못한 검색어 — 회사 크기별·직급별 연봉 글(2026-12-26), 메일 예시·연차수당 세금 글(2026-12-27), 청년미래적금·청년도약계좌 글, 근로장려금 신청 글(2026-12-27) */
 const GUIDE_KEYWORDS: Readonly<Record<string, string>> = {
  "big-corp-vs-mid-2026": "중소기업 연봉|중견기업 연봉|중소기업 평균 연봉|중견기업 평균 연봉|대기업 평균 연봉|연차별 연봉|중소기업 3년차 연봉|중소기업 5년차 연봉|중소기업 10년차 연봉",
  "career-change-mid-level": ["중소기업", "중견기업", "대기업"].flatMap((size) => ["대리", "과장", "차장", "부장", "임원"].map((grade) => `${size} ${grade} 연봉`)).join("|"),
+ "salary-negotiation-script-2026": "처우협의 메일 답장|희망연봉 답장|오퍼레터 답장|오퍼레터 수락 메일|오퍼레터 거절 메일|입사 포기 메일|입사 포기 문자|연봉 인상 요청 메일|연봉협상 거절 멘트|연봉 재협상",
+ "annual-leave-refund-2026": "퇴사 연차수당|미사용 연차수당|연차수당 실수령액|연차수당 지급 시기|연차수당 미지급|연차촉진제도",
+ "youth-jump-account-2026": "청년미래적금 2027|청년미래적금 우대형|청년미래적금 갈아타기|청년미래적금 대학생|청년미래적금 중도해지|청년미래적금 금리|청년 적금|중소기업 청년 적금|청년도약계좌 갈아타기",
+ // 도약계좌를 가진 사람의 해지·만기는 이 글이 답한다 — 새 청년미래적금 글이 '해지'로 앞서지 않게
+ "youth-leap-account-2026": "청년도약계좌 해지|청년도약계좌 중도해지|청년도약계좌 부분 인출",
+ "earned-income-credit-2026": "근로장려금 신청방법|근로장려금 반기 신청|근로장려금 정기신청|근로장려금 기한 후 신청|근로장려금 놓치면|근로장려금 서류|근로장려금 재산 기준|근로장려금 전세금|근로장려금 적게|근로장려금 탈락|근로장려금 환수|근로장려금 자동신청|근로장려금 전화번호|근로장려금 3월 5월 차이|근로장려금 자격|근로장려금 나이|근로장려금 대학생|자녀장려금 신청|자녀장려금 조건",
 };
 const guideEntries: SearchEntry[] = koGuideCards.map((g) => ({
  // 제목 끝의 그림 글자(💼·📊)는 떼고 보여 준다 — 글 제목 자체는 그대로다

@@ -170,7 +170,7 @@ export default function CompanyDisclosedSalary({
             {formatManwonKorean(d.avgSalaryManwon)}
           </p>
           <p className="text-sm font-bold text-electric">
-            사업연도 {d.fiscalYear} 기준
+            사업연도 {d.fiscalYear}
           </p>
           {d.avgTenureYears != null && (
             <p className="text-sm font-bold text-muted-blue dark:text-canvas-300">
@@ -181,9 +181,9 @@ export default function CompanyDisclosedSalary({
 
         <p className="text-sm leading-7 text-muted-blue dark:text-canvas-300 mb-3">
           {koName}의 공시 기준 평균연봉(사업연도 {d.fiscalYear})은{" "}
-          {formatManwonKorean(d.avgSalaryManwon)}{dartGapClause}입니다. 모든 직급과 연차를
-          합친 평균이라 위 직급별 연봉표(머니샐러리 추정치)와 차이가 날 수 있습니다. 임원·성과급을
-          포함하는 범위는 출처마다 다릅니다.
+          {formatManwonKorean(d.avgSalaryManwon)}{dartGapClause}입니다. 직급과 연차를
+          합친 평균이라 위 직급별 연봉표(추정치)와 다를 수 있습니다. 임원·성과급을 넣는 범위는
+          출처마다 다릅니다.
         </p>
 
         {d.note && (
@@ -264,7 +264,7 @@ export default function CompanyDisclosedSalary({
               <Trophy size={13} className="flex-shrink-0" aria-hidden="true" />
               {/* 한 span 으로 묶는다 — 따로 두면 flex 칸이 셋으로 갈려 좁은 화면에서 '37위'가 세로로 한 글자씩 쪼개졌다 */}
               <span>
-                {dartRank.rankYear} 공시 평균연봉 — 공시기업{" "}
+                {dartRank.rankYear} 공시 평균연봉 —{" "}
                 {dartRank.companyCount.toLocaleString("ko-KR")}곳 중{" "}
                 <strong>{dartRank.rank}위</strong> · DART 산정{" "}
                 {formatManwonKorean(dartRank.salaryManwon)} 기준 · TOP 100 보기 →

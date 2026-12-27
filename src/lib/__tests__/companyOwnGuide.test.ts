@@ -34,6 +34,7 @@ describe("회사 쪽 '다음에 확인할 것' — 그 회사를 다룬 글 링�
     expect(by("severance-hospital")).toBe("nurse-salary");
     expect(by("kepco")).toBe("public-company-salary-ranking-2026");
     expect(by("etri")).toBe("public-company-salary-ranking-2026");
-    expect(by("hmm")).toBe("salary-negotiation-secret");
+    // 2026-12-26: 협상 글이 '연봉 동결·삭감' 글로 바뀌어, 따로 고른 글이 없는 회사는 이직 통계 글로 잇는다
+    expect(by("hmm")).toBe("job-change-salary-jump-2026");
   });
 });

@@ -4,7 +4,7 @@
 import { compareGuideDates, directGuides, readGuideSearchQuery, sortGuides, type GuideSortOrder, type SearchableGuide } from "./guideFilter";
 import { matchesSearch } from "./searchMatch";
 
-export { compareGuideDates, guideSearchHref, readGuideSearchQuery, type GuideSortOrder } from "./guideFilter";
+export { compareGuideDates, compareGuideListOrder, guideSearchHref, readGuideSearchQuery, type GuideSortOrder } from "./guideFilter";
 
 export function filterAndSortGuides<T extends SearchableGuide>(
   guides: readonly T[],

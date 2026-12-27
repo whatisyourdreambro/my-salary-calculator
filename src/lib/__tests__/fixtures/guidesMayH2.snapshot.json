@@ -4,7 +4,8 @@
     "5/23 대량 배치 4개 모듈(hot-news-2026-may·extended·deep-dive·hot-bonus-tax-complete) 181편의 H2 요소(태그·문구 그대로)와",
     "GuidePageClient.splitContentByH2 가 광고(GuideMidAd·InArticleAd) 분할에 쓰는 H2 순번(split).",
     "동결 기간(F-C)에는 문장·셀 안 문자열만 고친다 — 이 파일은 재생성하지 않는다. 재작성 키퍼는 테스트의 KEEPERS 로 빠지고,",
-    "308 통합으로 모듈에서 사라진 가이드는 그 항목만 손으로 지운다."
+    "308 통합으로 모듈에서 사라진 가이드는 그 항목만 손으로 지운다.",
+    "2026-12-26: work-contract-check-7-2026 은 '연봉 계약서와 근로계약서 차이' 글로 새로 써서 손으로 고쳤다(광고 분할 순번은 그대로, 모든 폭에서 광고가 위로)."
   ],
   "base": "3b564c80",
   "guides": {
@@ -943,8 +944,8 @@
     },
     "work-contract-check-7-2026": {
       "h2": [
-        "<h2 class=\"mt-12 text-2xl font-bold text-primary\">📋 근로계약서 필수 7항목</h2>",
-        "<h2 class=\"mt-12 text-2xl font-bold text-primary\">⚠️ 미체결 시</h2>"
+        "<h2>📋 두 문서의 차이</h2>",
+        "<h2>✍️ 서명하지 않거나 받지 못했다면</h2>"
       ],
       "split": [
         1
@@ -995,9 +996,9 @@
     },
     "annual-leave-refund-2026": {
       "h2": [
-        "<h2>7월·10월 안내면 항상 지급 의무가 없어지나요?</h2>",
-        "<h2>수당 검산 예시</h2>",
-        "<h2>확인할 자료</h2>"
+        "<h2>연차수당 세금 공제 전과 후</h2>",
+        "<h2>퇴사할 때 받는 연차수당</h2>",
+        "<h2>연차수당 미지급 신고</h2>"
       ],
       "split": [
         1

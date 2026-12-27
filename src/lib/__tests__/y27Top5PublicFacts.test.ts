@@ -25,6 +25,7 @@ import CompanyDetailClient from "@/app/salary-db/[id]/CompanyDetailClient";
 import { bodyNumbers } from "@/app/salary-db/[id]/companyBody";
 import CompanyBelowAdsBlocks from "@/components/CompanyBelowAdsBlocks";
 import CompanyNarrative from "@/components/CompanyNarrative";
+import { COMPANY_BONUS_TITLE_IDS } from "@/config/companyBonusTitles";
 import { getCompanyPayNotes } from "@/data/companyPay";
 import { getOfficialEntryPay, officialEntryPayById } from "@/data/publicEntryPay";
 import {
@@ -152,7 +153,9 @@ describe("화면", () => {
       const c = company(id);
       const { title, description } = companyPageTitleAndDescription(c);
       const senior = formatManwonKorean(publicPayEstimate(p).senior.total);
-      expect(title, id).toBe(`${c.name.ko} 연봉 2026 — 신입 ${manwon(entry)}~시니어 ${senior} 직급별 연봉표 | 머니샐러리`);
+      // 성과급을 많이 찾는 두 곳(코레일·LH)은 '연봉·성과급 2026' — 길이 규칙은 y27CompanyBonusTitles.test.ts
+      const bonus2026 = COMPANY_BONUS_TITLE_IDS.has(id);
+      expect(title.replace("만원 연봉표", "만원 직급별 연봉표"), id).toBe(`${c.name.ko} ${bonus2026 ? "연봉·성과급" : "연봉"} 2026 — 신입 ${manwon(entry)}~시니어 ${senior} 직급별 연봉표 | 머니샐러리`);
       expect(description, id).toContain(`신입 초임 ${manwon(entry)}(알리오 공시), 자체 추정치 주니어 `);
       expect(description.length, id).toBeLessThanOrEqual(150);
       const cards = publicPayCards(p);

@@ -232,7 +232,7 @@ export const hubs: Hub[] = [
         links: [
           { label: "연말정산 계산기", href: "/year-end-tax", desc: "환급·추가납부 종합 계산" },
           { label: "연말정산 체크리스트", href: "/year-end-tax-checklist", desc: "회사 제출 전 40+ 항목 점검" },
-          { label: "12월 연말정산 가이드", href: "/year-end-tax-settlement-2026", desc: "성과급 절세·시즌 전략" },
+          { label: "연말정산 결과 보기", href: "/year-end-tax-settlement-2026", desc: "차감징수세액 읽는 법" },
           { label: "중도퇴사 연말정산", href: "/year-end-tax-mid-resign", desc: "퇴사·이직자 정산 방법" },
           { label: "신용카드 공제 계산기", href: "/credit-card-deduction-2026", desc: "결제수단별 정밀 계산" },
           { label: "의료비 세액공제 계산기", href: "/medical-tax-credit-2026", desc: "3% 문턱·한도 자동 계산" },
@@ -334,7 +334,7 @@ export const hubs: Hub[] = [
           { label: "회사 연봉 DB", href: "/salary-db", desc: "기업별 직급별 연봉 데이터" },
           { label: "직업별 연봉", href: "/job", desc: `${JOB_COUNT}개 직종 평균 연봉·실수령액` },
           { label: "업종별 연봉", href: "/industry", desc: "업계별 평균·회사 연봉 순위" },
-          { label: "회사 비교", href: "/salary-db", desc: "동종업계 회사 연봉 비교" },
+          { label: "연봉 인상률 2027", href: "/salary-raise-2026", desc: "규모·업종별 평균 인상률" },
           { label: "커리어 패스 시뮬레이터", href: "/pro/career-planner", desc: "이직·승진 시나리오별 연봉 성장" },
           { label: "연령별 평균 연봉", href: "/career-stages-2026", desc: "나이별 평균·세후 월급" },
         ],

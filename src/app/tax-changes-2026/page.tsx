@@ -185,7 +185,7 @@ export default function TaxChanges2026Page() {
  📅 이 페이지는 <strong>2026년 적용 기준</strong>입니다. 2026년 12월 22일 공포돼
  대부분 <strong>2027년부터 적용되는 세법 개정</strong>은{" "}
  <Link href="/tax-reform-2026" className="text-electric font-bold hover:underline">
- 2026 세법개정안 총정리
+ 2027년 달라지는 제도
  </Link>
  에서 확인하세요. 2026년 귀속 연말정산은 종전 기준입니다.
  </p>

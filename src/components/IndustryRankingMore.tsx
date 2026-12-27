@@ -14,6 +14,8 @@ import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { josa } from "@/lib/josa";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { MIN_EMPLOYEES, MIN_HOLDING_EMPLOYEES } from "@/lib/salary-data/careerEstimate";
+import { industryLeftOut } from "@/lib/salary-data/dartRanking";
+import { RANKING_DIVERGENCE_MAX_PCT } from "@/lib/salary-data/dartRankingGuards";
 import { confirmedByIndustry, rowName } from "@/lib/salary-data/entryPay";
 import { industryFaq, pageEntryGaps, type EntryRow, type IndustryView } from "@/lib/salary-data/industryRankingText";
 import { ENTRY_METHOD_SENTENCE, netMonthlyManwon } from "@/lib/salary-data/listedCompanyText";
@@ -59,6 +61,7 @@ export default function IndustryRankingMore({ view }: { view: IndustryView }) {
   const split = entries.length > HIGH + LOW;
   const confirmed = confirmedByIndustry.get(ranking.industryId) ?? [];
   const gaps = pageEntryGaps(view);
+  const leftOut = industryLeftOut(ranking.industryId);
   return (
     <div data-msy-module="industry-entry-more" className="mx-auto max-w-5xl space-y-6 px-4 pb-8 sm:px-6 lg:px-8">
       <section className={box} aria-labelledby="industry-entry">
@@ -98,6 +101,25 @@ export default function IndustryRankingMore({ view }: { view: IndustryView }) {
             {`보도, 지속가능경영보고서, 모집요강, 공공기관 공시로 초봉을 확인한 곳입니다. ${CONFIRMED_ENTRY_NOTE} 위의 어림과 다르면 이 금액을 보세요.`}
           </p>
           <ConfirmedEntryTable entries={confirmed} caption={`${word}: 초봉이 확인된 회사와 출처`} />
+        </section>
+      )}
+
+      {leftOut.length > 0 && (
+        <section className={box} aria-labelledby="industry-left-out">
+          <h2 id="industry-left-out" className={heading}>순위에 넣지 않은 회사의 평균연봉</h2>
+          <p className="text-sm leading-7 text-muted-blue">
+            {`급여총액을 직원 수로 나눈 값이 회사가 사업보고서에 적은 1인 평균 급여와 ${RANKING_DIVERGENCE_MAX_PCT}% 넘게 다른 곳입니다. 합병이나 분할, 시간제 직원을 세는 법 때문에 차이가 나서 줄 세우지 않았습니다. 아래는 회사가 적은 평균입니다.`}
+          </p>
+          <ul className="mt-2 text-sm">
+            {leftOut.map((row) => (
+              <li key={row.stockCode} className="flex items-baseline justify-between gap-3 border-b border-canvas-200/60 py-2 last:border-0">
+                <span className="font-bold text-navy">
+                  {row.href ? <Link href={row.href} className="hover:text-electric hover:underline"><SoftBreak>{rowName(row)}</SoftBreak></Link> : <SoftBreak>{rowName(row)}</SoftBreak>}
+                </span>
+                <span className="whitespace-nowrap font-black tabular-nums text-navy">{formatManwonKorean(row.avgSalaryManwon)}</span>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

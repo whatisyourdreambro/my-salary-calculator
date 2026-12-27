@@ -16,6 +16,7 @@ const PAGES = [
   "src/app/year-end-tax-checklist/page.tsx",
   "src/app/year-end-tax-preview/page.tsx",
   "src/app/year-end-tax-settlement-2026/page.tsx",
+  "src/app/year-end-tax-settlement-2026/ResultMore.tsx",
   "src/app/year-end-tax/page.tsx",
   "src/app/year-end-tax-mid-resign/page.tsx",
   "src/data/yearEndTaxHub.ts",

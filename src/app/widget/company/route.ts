@@ -7,6 +7,7 @@
 // 헤더(CSP frame-ancestors·noindex·캐시)는 핸들러가 직접 세팅 (shared.ts 참조).
 // 색인 차단: X-Robots-Tag + robots.ts Disallow(/widget/) 이중. 무광고·무GA.
 
+import { COMPANY_AVERAGE_CORRECTED_ON, isCompanyAverageCorrected } from "@/config/companyAverageCorrected";
 import { dartInjection, DART_INJECTION_DATE } from "@/data/dart/dartInjection";
 import { dartNameMap } from "@/data/dart/dartNameMap";
 import { WIDGET_HEADERS, widgetShell } from "../shared";
@@ -64,7 +65,7 @@ function buildCompanyHtml(id: string, name: string): string {
     <span class="label">직원수</span>
     <span class="value">${d.e.toLocaleString("ko-KR")}<small>명</small></span>
   </div>
-${tenureRow}  <p class="note">금융감독원 DART ${esc(d.y)}년 사업보고서 &ldquo;직원 등의 현황&rdquo; ${basisNote}(등기임원 제외, 100만원 반올림). 갱신일 ${DART_INJECTION_DATE}.</p>`,
+${tenureRow}  <p class="note">금융감독원 DART ${esc(d.y)}년 사업보고서 &ldquo;직원 등의 현황&rdquo; ${basisNote}(등기임원 제외, 100만원 반올림). 갱신일 ${isCompanyAverageCorrected(id) ? COMPANY_AVERAGE_CORRECTED_ON : DART_INJECTION_DATE}.</p>`,
     script: `/* 정적 카드 위젯 — 상호작용 스크립트 없음 */`,
     ctaHref: `/salary-db/${id}`,
     ctaLabel: "직급별 연봉·업계 비교 보기 →",

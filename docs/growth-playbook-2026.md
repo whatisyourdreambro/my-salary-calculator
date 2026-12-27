@@ -125,6 +125,8 @@
 - **기초연금**: 매년 1월 기준연금액·선정기준액 고시 → /basic-pension-2026 갱신.
 - **★DART 공시 연봉 (연 1회, 매년 4월 중순)**: 사업보고서 마감(3/31)+정정 2주 후
   `node scripts/dart-etl.mjs fetch --year 직전연도 --force` → `emit` → `diff` 실행.
+  이어서 `python scripts/dart-filing-totals.py fetch` → `build` → `node scripts/dart-etl.mjs emit` — 보고서 원문의 합계 줄(회사가 적은 1인평균)로 바로잡는다.
+  2026-12-27 대조에서 77곳이 달랐다(키움증권 1억4,300만 → 1억6,600만). 값이 바뀐 회사는 `src/config/companyAverageCorrected.ts` 처럼 그날의 목록을 만든다.
   골든 diff(수기 vs DART ±10%) 통과 확인 → dartDisclosed/dartInjection 커밋.
   키는 저장소 밖 `~\.moneysalary-secrets\dart.key` → env DART_API_KEY 주입 (커밋 전
   40hex 스캔 게이트 필수). 신규 상장사는 `match` 재실행 → corpCodeMap 검수 추가.

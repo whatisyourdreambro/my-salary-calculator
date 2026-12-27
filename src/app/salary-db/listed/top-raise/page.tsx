@@ -98,7 +98,7 @@ export default function TopRaisePage() {
         heroLead: (
           <>
             {DART_RANKING_YEAR} 사업연도 공시 평균연봉이 전년({RAISE_PREV_YEAR}) 대비 가장 많이 오른 공시기업
-            순위입니다. 비교 가능한 공시기업 {raiseEligibleCount.toLocaleString("ko-KR")}곳 기준이며,
+            순위입니다. 비교 가능한 {raiseEligibleCount.toLocaleString("ko-KR")}곳 기준이며,
             1위는 <strong className="text-navy">{top1.nameKo}</strong>(
             {pct(top1.raisePct)}%,{" "}
             {formatManwonKorean(top1.prevSalaryManwon ?? 0)} → {formatManwonKorean(top1.avgSalaryManwon)})입니다.
@@ -150,7 +150,7 @@ export default function TopRaisePage() {
         rows: topRaiseRows,
         // R2 B4 (2026-08-31) — 데이터 변수 기반 인용문 (하드코딩 금지). 순위 행(top1)만 사용 — 이상치 인용 금지
         citation: {
-          quote: `${DART_RANKING_YEAR} 사업연도 DART 공시 기준 평균연봉 인상률 1위 공시기업은 ${josa(top1.nameKo, "으로/로")}, 전년 대비 ${pct(top1.raisePct)}%(${formatManwonKorean(top1.prevSalaryManwon ?? 0)} → ${formatManwonKorean(top1.avgSalaryManwon)}) 올랐다. 비교 가능한 공시기업 ${raiseEligibleCount.toLocaleString("ko-KR")}곳 기준이며 직원 수 급변·최저임금 미달·이상치 기업은 제외했다.`,
+          quote: `${DART_RANKING_YEAR} 사업연도 DART 공시 기준 평균연봉 인상률 1위 공시기업은 ${josa(top1.nameKo, "으로/로")}, 전년 대비 ${pct(top1.raisePct)}%(${formatManwonKorean(top1.prevSalaryManwon ?? 0)} → ${formatManwonKorean(top1.avgSalaryManwon)}) 올랐다. 비교 가능한 ${raiseEligibleCount.toLocaleString("ko-KR")}곳 기준이며 직원 수 급변·최저임금 미달·이상치 기업은 제외했다.`,
           quoteId: "top-raise-no1",
         },
       }}

@@ -2,28 +2,33 @@
 
 import type { Metadata } from "next";
 import EarnedIncomeCreditContent from "./EarnedIncomeCreditContent";
+import EitcArticle from "./EitcArticle";
 import { EARNED_INCOME_CREDIT_FAQ } from "./faq";
 import JsonLd from "@/components/JsonLd";
 import ShareSection from "@/components/ShareSection";
 import { buildPageMetadata } from "@/lib/seo";
 import { breadcrumbLd, faqLd, softwareApplicationLd } from "@/lib/structuredData";
 
+// 제목은 찾는 말('근로장려금 계산기', '산정표 2027', '조건', '지급액')로, 설명은 금액 보기부터. 신청기간·지급일은 /guides/earned-income-credit-2026 의 제목이 맡는다.
+// 금액은 src/lib/eitc.ts 의 값이다(eitc2027.test.ts 가 견준다).
+const DESCRIPTION =
+ "2026년에 1,400만원 번 단독가구 101만 6천원, 3,900만원 맞벌이 61만 2천원. 국세청 산정표로 2027년 3월·5월·9월에 신청할 근로장려금을 계산합니다. 2027년 소득은 최대 360만원입니다.";
+
 export const metadata: Metadata = buildPageMetadata({
- title: "근로장려금 계산기 2026 — 단독·홑벌이·맞벌이 수령액 즉시 계산",
- description:
-  "2026년 근로장려금 수령액을 즉시 계산. 가구 유형 선택 + 연간 소득 입력 → 예상 지급액 자동 계산. 단독 최대 165만원, 홑벌이 285만원, 맞벌이 330만원. 신청 방법·조건·일정 완벽 가이드.",
+ title: "근로장려금 계산기 2027 — 산정표·조건·지급액",
+ description: DESCRIPTION,
  path: "/earned-income-credit",
  keywords: [
   "근로장려금 계산기",
-  "근로장려금 수령액",
+  "근로장려금 계산기 2027",
+  "근로장려금 산정표",
+  "근로장려금 산정표 2027",
   "근로장려금 조건",
-  "근로장려금 신청",
-  "2026 근로장려금",
-  "근로장려금 얼마",
-  "근로장려금 홑벌이",
+  "근로장려금 지급액",
   "근로장려금 맞벌이",
-  "자녀장려금",
-  "장려금 신청방법",
+  "근로장려금 홑벌이",
+  "근로장려금 단독가구",
+  "근로장려금 알바",
  ],
 });
 
@@ -39,8 +44,7 @@ export default function EarnedIncomeCreditPage() {
  // breadcrumb 은 위에서 이미 주입 — SoftwareApplication 만 추가 (BreadcrumbList 중복 금지)
  const app = softwareApplicationLd({
   name: "근로장려금 계산기",
-  description:
-   "2026년 근로장려금 수령액을 즉시 계산. 가구 유형 선택 + 연간 소득 입력 → 예상 지급액 자동 계산. 단독 최대 165만원, 홑벌이 285만원, 맞벌이 330만원. 신청 방법·조건·일정 완벽 가이드.",
+  description: DESCRIPTION,
   url: "/earned-income-credit",
  });
 
@@ -49,7 +53,9 @@ export default function EarnedIncomeCreditPage() {
    <JsonLd data={breadcrumb} />
    <JsonLd data={faq} />
    <JsonLd data={app} />
-   <EarnedIncomeCreditContent />
+   <EarnedIncomeCreditContent>
+    <EitcArticle />
+   </EarnedIncomeCreditContent>
    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
     <ShareSection contentType="tool" />
    </div>

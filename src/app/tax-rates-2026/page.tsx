@@ -336,7 +336,7 @@ export default function TaxRates2026Page() {
  </a>
  {" "}·{" "}
  <Link href="/tax-reform-2026" className="text-electric font-bold hover:underline">
- 2026 세법개정 총정리
+ 2027년 달라지는 제도
  </Link>
  </p>
  </section>

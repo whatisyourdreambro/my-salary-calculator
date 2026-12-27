@@ -133,7 +133,7 @@ export default function JanuaryBonusPage() {
               날짜는 회사마다 다릅니다. 2월분을 3월에 주는 회사도 있고, 국세청 환급을 받은 뒤 주는 회사도 있습니다.
             </p>
             <p className="text-muted-blue dark:text-canvas-300 leading-relaxed">
-              <strong>차감징수세액</strong>은 원천징수영수증 첫 쪽 아래 &apos;세액명세&apos;의 마지막 줄입니다. 마이너스나 △면
+              <Link href="/year-end-tax-settlement-2026" className="text-electric underline"><strong>차감징수세액</strong></Link>은 원천징수영수증 첫 쪽 아래 &apos;세액명세&apos;의 마지막 줄입니다. 마이너스나 △면
               돌려받는 돈이고, 소득세와 지방소득세를 더해야 실제 금액입니다.
             </p>
             <CalcTextTable

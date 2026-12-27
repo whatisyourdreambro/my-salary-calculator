@@ -6,6 +6,7 @@
 // 어색한 곳을 고친 뒤 기대값을 갱신한다. 2027-01-01 요율 포인터 전환으로는 실패하지 않아야 한다(2026 고정).
 import { describe, expect, it } from "vitest";
 import { calcBonusNet } from "@/lib/bonusTaxCalc";
+import { guideSupplements } from "@/lib/guides/supplements";
 import { koGuides } from "@/lib/guidesContent";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import {
@@ -118,10 +119,11 @@ describe("bonus-1eok-net-payment-2026 — 성과급 1억~13억 표와 연봉 7,0
     const g = guide("bonus-1eok-net-payment-2026");
     // 2026-12-26: '성과급 5억 세금', '6억 세후'처럼 금액을 붙여 찾는 말에 표로 답한다
     expect(g.title).toBe("성과급 1억, 5억, 6억, 10억 세금과 실수령액 표");
-    expect(g.description).toBe("연봉 1억원에 성과급 5억이면 세금·4대보험 약 2억2,392만원을 빼고 약 2억7,608만원이 남습니다.");
+    expect(g.description).toBe("성과급 5억이면 세금·보험 약 2억2,392만원을 빼고 약 2억7,608만원이 남습니다(연봉 1억).");
     for (const v of ["약 5,986만원", "약 2억7,608만원", "약 3억2,720만원", "약 5억3,105만원"]) expect(g.metaDescription).toContain(v);
     expect(g.metaDescription!.length).toBeLessThanOrEqual(120);
-    const t = all("bonus-1eok-net-payment-2026");
+    // 항목별 내역은 마지막 광고 아래 보강에 있다
+    const t = all("bonus-1eok-net-payment-2026") + guideSupplements["bonus-1eok-net-payment-2026"];
     for (const v of ["63,729,787원", "36,270,213원", "28,065,027원", "5,347,175원", "33,412,202원", "431,300원", "4,067,383원", "5,708만"]) {
       expect(t).toContain(v);
     }
@@ -204,7 +206,7 @@ describe("bonus-health-4-percent-2026 — 성과급 건강보험료", () => {
     const g = guide("bonus-health-4-percent-2026");
     expect(g.title).toBe("성과급 건강보험료 4.07% — 1억이면 본인 약 407만");
     const t = all("bonus-health-4-percent-2026");
-    for (const v of ["4,067,383원", "8,134,766원", "9,183,480원", "4,591,740원", "12회 이내", "3월 10일", "이듬해 4월"]) {
+    for (const v of ["4,067,383원", "8,134,766원", "9,183,480원", "4,591,740원", "12회 이내", "3월 31일", "이듬해 4월"]) {
       expect(t).toContain(v);
     }
     expect(t).not.toMatch(/7월.{0,8}(?:건보|건강보험).{0,6}정산/);

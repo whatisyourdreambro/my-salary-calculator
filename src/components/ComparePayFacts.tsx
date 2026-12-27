@@ -1,14 +1,14 @@
 // 비교 페이지(/salary-db/compare/[a]-vs-[b])의 마지막 광고 아래 — 두 회사의 급여와 채용을 보도와 공시로 확인한 값으로 나란히 보인다 (2026-12-25).
 // 위쪽 비교표는 추정치다. 같은 사업연도의 공시 평균 표(CompanyNextSteps)를 만들 수 없는 쌍에만 둔다.
-// 내용은 회사 페이지의 '보도와 공시로 확인한 것'(src/data/companyPay)의 앞 두 항목 그대로다 — 여기서 따로 고치지 않는다(첫 항목은 급여).
+// 내용은 회사 페이지의 '보도와 공시로 확인한 것'(src/data/companyPay — 본문용 part, 마지막 광고 아래용 below)의 앞 두 항목 그대로다. 여기서 따로 고치지 않는다.
 // ★ CompanyBelowAdsBlocks 에서만 쓴다(광고 위에 두지 말 것). 이름을 …Ads 로 끝내지 않는다 — 광고 인접 검사(adUnitAdjacency)가 광고로 센다.
 import Link from "@/components/AppLink";
-import type { CompanyPayNotes } from "@/data/companyPay";
+import type { CompanyPayNotes } from "@/data/companyPay/types";
 
 export interface ComparePayCompany {
   id: string;
   name: string;
-  notes: CompanyPayNotes;
+  notes: Pick<CompanyPayNotes, "points">;
 }
 
 export default function ComparePayFacts({ companies }: { companies: readonly [ComparePayCompany, ComparePayCompany] }) {

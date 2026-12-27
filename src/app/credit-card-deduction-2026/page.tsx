@@ -297,7 +297,7 @@ export default function CreditCardDeduction2026Page() {
             <strong>2026년 사용분 연말정산에는 적용되지 않습니다.</strong> 전체
             내용은{" "}
             <Link href="/tax-reform-2026" className="underline font-bold">
-              2026 세법개정안 총정리
+              2027년 달라지는 제도
             </Link>
             에서 확인하세요.
           </p>
@@ -407,7 +407,7 @@ export default function CreditCardDeduction2026Page() {
               className="block p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700 hover:border-electric transition-colors"
             >
               <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
-                2026 세법개정안 총정리
+                2027년 달라지는 제도
               </p>
               <p className="text-xs text-muted-blue dark:text-canvas-300">
                 2027년 카드공제 개편 내용

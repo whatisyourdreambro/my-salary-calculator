@@ -50,10 +50,13 @@ describe("복지 금액 — 출처가 없어 화면에 쓰지 않는다 (2026-12
 });
 
 describe("한국투자증권 공시 카드 note — 증권업 전체 1위 수준 오기 (R09 code36-07)", () => {
-  it("DART 2025 증권업(KSIC 6612) 24곳 중 4위 — 숫자만 바꿔 광고 위 카드 폭 같음", async () => {
+  it("보고서가 적은 1인평균(193,223천원)을 싣고, 총액 ÷ 인원 값은 note 에 — 총액 ÷ 인원으로는 증권업(KSIC 6612) 24곳 중 4위", async () => {
     const note = company("korea-investment").disclosed?.note ?? "";
     // 2026-12-25: 보도 집계와의 차이 대신 두 계산 방식(급여 총액 ÷ 인원, 회사가 적은 1인평균)을 밝힌다. 종전보다 짧다
-    expect(note).toBe("급여 총액 ÷ 연말 인원(증권업 4위 수준). 사업보고서의 1인평균 급여액은 1억9,322만원.");
+    // 2026-12-27: 다른 회사와 같게 보고서 합계 줄의 1인평균을 머리 숫자로 쓴다. note 는 종전보다 짧다
+    expect(company("korea-investment").disclosed?.avgSalaryManwon).toBe(19322);
+    expect(note).toBe("사업보고서가 적은 1인평균 급여액. 급여 총액을 연말 인원으로 나누면 1억8,407만원.");
+    expect(note.length).toBeLessThanOrEqual("급여 총액 ÷ 연말 인원(증권업 4위 수준). 사업보고서의 1인평균 급여액은 1억9,322만원.".length);
     expect(note).not.toContain("1위");
     expect(note).not.toContain("전체 4위");
     const { dartDisclosed } = await import("@/data/dart/dartDisclosed");

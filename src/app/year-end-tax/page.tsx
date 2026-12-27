@@ -173,7 +173,7 @@ export default function YearEndTaxPage() {
  2027년 귀속분부터 적용 — 2026년 귀속(2027년 1~2월 정산)은 종전
  기준입니다. 상세 내용은{" "}
  <Link href="/tax-reform-2026" className="text-electric font-bold hover:underline">
- 2026 세법개정 총정리
+ 2027년 달라지는 제도
  </Link>
  , 2026년 시행분 전체 목록은{" "}
  <Link href="/tax-changes-2026" className="text-electric font-bold hover:underline">

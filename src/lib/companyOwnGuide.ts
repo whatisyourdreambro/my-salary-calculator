@@ -2,7 +2,7 @@ import type { CompanyProfile } from "@/types/company";
 
 /**
  * 회사 쪽 "다음에 확인할 것"의 둘째 줄 링크.
- * 그 회사나 그 업종을 다룬 글이 있으면 일반 협상 글 대신 그 글로 잇는다(회사 쪽 방문자가 바로 이어 읽을 글).
+ * 그 회사나 그 업종을 다룬 글이 있으면 이직 통계 글 대신 그 글로 잇는다(회사 쪽 방문자가 바로 이어 읽을 글).
  *
  * 라벨은 종전 문구("연봉 협상 전에 준비할 것")보다 길게 쓰지 않는다 — 이 목록 바로 아래가 광고(InArticleAd)라
  * 휴대폰에서 두 줄이 되면 광고가 내려간다. companyOwnGuide.test.ts 가 길이와 글이 있는지를 지킨다.
@@ -12,7 +12,8 @@ export interface OwnGuideLink {
   label: string;
 }
 
-const DEFAULT_LINK: OwnGuideLink = { slug: "salary-negotiation-secret", label: "연봉 협상 전에 준비할 것" };
+// 2026-12-26: 협상 글(salary-negotiation-secret)이 '연봉 동결·삭감' 글로 바뀌어, 다른 회사를 견줘 보는 사람에게 맞는 이직 통계 글로 잇는다.
+const DEFAULT_LINK: OwnGuideLink = { slug: "job-change-salary-jump-2026", label: "이직 연봉 인상률 평균" };
 
 const IT_SERVICE: OwnGuideLink = { slug: "it-service-big3-salary-2026", label: "IT서비스 3사 연봉 비교" };
 const CPA: OwnGuideLink = { slug: "cpa-salary-table-2026", label: "회계사 연봉 테이블" };

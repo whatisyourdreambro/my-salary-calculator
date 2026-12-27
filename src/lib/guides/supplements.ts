@@ -269,12 +269,6 @@ const coupangNightPaySupplement = `
 <p><em>출처: 국세청 일용근로소득 원천징수 안내, 국세청 해석 법인46013-343</em></p>
 `;
 
-const earnedIncomeCreditSupplement = `
-<h2>근로장려금 반기 지급 일정과 계산</h2>
-<p>9월 1~15일에 반기(상반기분)를 신청했다면 연간 산정액의 35%가 12월 30일까지 먼저 지급되고, 나머지는 다음 해 6월 30일까지 정산됩니다(3월 하반기분은 따로 신청하지 않아도 신청한 것으로 봅니다). 반기 신청은 본인·배우자 소득이 근로소득뿐인 가구만 할 수 있고, 상용근로자로 월평균 근로소득이 500만원 이상이면(배우자 포함) 근로장려금 대상이 아닙니다. 2027년 소득분부터 최대 지급액은 단독 180만·홑벌이 310만·맞벌이 360만원이고, 2027년 9월 반기 신청과 2028년 5월 정기 신청부터 적용됩니다. 가구 유형과 총소득으로 예상액을 보려면 <a href="/earned-income-credit">근로장려금 계산기</a>를 이용하세요.</p>
-<p><em>출처: 국세청 근로·자녀장려금 신청자격·심사 및 지급 안내(2025년 귀속), 국세청 반기 신청 안내(2026년 귀속)</em></p>
-`;
-
 const etfBeginnerSupplement = `
 <h2>ETF 세금과 적립 다음 단계</h2>
 <p>국내 상장 해외 ETF와 해외 직구 ETF의 세금 차이는 <a href="/guides/domestic-vs-overseas-etf-tax-2026">국내 상장 해외 ETF 세금</a>, 적립식 구성은 <a href="/guides/etf-portfolio-2026">ETF 적립식 포트폴리오</a>, 장기 적립 결과는 <a href="/tools/finance/compound">복리 계산기</a>에서 이어서 보세요.</p>
@@ -510,7 +504,6 @@ const vatFilingSupplement = `
 export const guideSupplements: Record<string, string> = {
   "samsung-wage-negotiation-2026": samsungWageNegotiation2026Supplement,
   "coupang-fulfillment-night-pay-2026": coupangNightPaySupplement,
-  "earned-income-credit-2026": earnedIncomeCreditSupplement,
   "etf-beginner": etfBeginnerSupplement,
   "first-home-2026-strategy": firstHomeSupplement,
   "four-major-insurance-complete": fourMajorInsuranceSupplement,
@@ -604,6 +597,43 @@ for (const [slug, html] of Object.entries(guideSupplements202612)) {
 // ── 2026-12-26 대기업·중견기업·중소기업 / 직급별 / 생산직·사무직 연봉 세 편의 긴 표·질문·출처 — 본문은 supplements-pay-stats.ts.
 import { guideSupplementsPayStats } from "./supplements-pay-stats";
 for (const [slug, html] of Object.entries(guideSupplementsPayStats)) {
+  if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
+  guideSupplements[slug] = html;
+}
+
+// ── 2026-12-26 연봉협상 철 가이드 네 편(이직 인상률·협상 결렬·동결과 삭감·연봉 계약서) 보강 — 본문은 supplements-raise-2027.ts.
+//    근로계약서 글의 앞선 보강(supplements-2026-12-f.ts)은 새 글에 옮겨 담고 뺐다. 같은 슬러그가 두 번 등록되면 로드 시 바로 실패한다.
+import { guideSupplementsRaise2027 } from "./supplements-raise-2027";
+for (const [slug, html] of Object.entries(guideSupplementsRaise2027)) {
+  if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
+  guideSupplements[slug] = html;
+}
+
+// ── 2026-12-26 성과급 1억~13억 세금표 글의 항목별 내역 — 본문은 supplements-bonus-eok.ts.
+import { guideSupplementsBonusEok } from "./supplements-bonus-eok";
+for (const [slug, html] of Object.entries(guideSupplementsBonusEok)) {
+  if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
+  guideSupplements[slug] = html;
+}
+
+// ── 2026-12-27 처우협의·연봉협상 메일 글과 연차수당 글 보강 — 본문은 supplements-words-2027.ts.
+//    연차수당 글의 앞선 보강(supplements-2026-12-f.ts)은 새 글에 옮겨 담고 뺐다. 같은 슬러그가 두 번 등록되면 로드 시 바로 실패한다.
+import { guideSupplementsWords2027 } from "./supplements-words-2027";
+for (const [slug, html] of Object.entries(guideSupplementsWords2027)) {
+  if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
+  guideSupplements[slug] = html;
+}
+
+// ── 2026-12-27 청년미래적금 글(가입이 끝난 청년도약계좌 글을 새로 씀) 보강 — 본문은 supplements-youth-2027.ts.
+import { guideSupplementsYouth2027 } from "./supplements-youth-2027";
+for (const [slug, html] of Object.entries(guideSupplementsYouth2027)) {
+  if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
+  guideSupplements[slug] = html;
+}
+
+// ── 2026-12-27 근로장려금 글(신청기간·지급일로 새로 씀) 보강 — 본문은 supplements-eitc-2027.ts. 앞선 보강(반기 지급 일정)은 새 글에 옮겨 담고 뺐다.
+import { guideSupplementsEitc2027 } from "./supplements-eitc-2027";
+for (const [slug, html] of Object.entries(guideSupplementsEitc2027)) {
   if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
   guideSupplements[slug] = html;
 }

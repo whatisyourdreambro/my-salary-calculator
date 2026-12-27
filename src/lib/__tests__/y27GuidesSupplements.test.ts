@@ -16,7 +16,8 @@ describe("광고 아래 보강 — 2027년 1월 1일부터 바뀌는 값", () =>
   });
   it("프리랜서 원천징수·근로장려금·4대보험·임의가입 보험료", () => {
     expect(guideSupplements["coupang-fulfillment-night-pay-2026"]).toContain("3.3%(2027년 1월 1일 지급분부터 2.2%)");
-    expect(guideSupplements["earned-income-credit-2026"]).toContain("단독 180만·홑벌이 310만·맞벌이 360만원");
+    // 근로장려금의 2027년 기준(180·310·360만원)은 2026-12-27 부터 계산기 쪽이 맡는다(eitc2027.test.ts) — 글은 그 쪽으로 이어 준다
+    expect(guideSupplements["earned-income-credit-2026"]).toContain('2027년 소득부터 오르는 금액은 <a href="/earned-income-credit#amounts">근로장려금 산정표</a>');
     expect(guideSupplements["four-major-insurance-complete"]).toContain(
       "국민연금 근로자 요율은 5.0%, 장기요양보험료는 건보료의 13.90%",
     );

@@ -181,7 +181,7 @@ export function welfareFootnotes(w: Welfare): string[] {
         : "사용률을 세는 방법은 회사마다 다릅니다.",
     );
   }
-  if (w.rows.some((row) => row.values.some((v) => v === null))) out.push("—는 해당이 없거나 싣지 않은 값입니다.");
+  if (w.rows.some((row) => row.values.some((v) => v === null))) out.push("—는 해당이 없거나 넣지 않은 값입니다.");
   return out;
 }
 

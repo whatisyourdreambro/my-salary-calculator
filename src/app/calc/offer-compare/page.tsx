@@ -2,7 +2,7 @@
 // 기존 완성 기능 SalaryComparator(홈 비교 탭)의 색인 가능 URL화.
 // ★비교 엔진 신설 금지 — Client.tsx가 SalaryComparator 정본을 그대로 임베드.
 // ★키워드 축: "이직 오퍼 비교"·"오퍼 실수령 비교"·"연봉 오퍼 비교"만.
-//   "연봉 협상 계산기"=/salary-raise-2026, "중소 대기업 비교"=/company/simulator,
+//   "연봉 인상률"=/salary-raise-2026, "중소 대기업 비교"=/company/simulator,
 //   회사 간 비교=/salary-db/compare 소유 — 본문에서 상호링크로 차별화.
 // 갱신 슬롯: 연도 표기("○○○○년 기준·적용")는 모두 CURRENT_RATES_YEAR 에서 파생한다(2026-12-25). 간이세액표가 개정되면
 //   FAQ 의 "2026년 3월 1일 지급분부터"와 자녀 나이 문장을 확인한다. 홈의 TaxLogic.ts 모델(소득세 = 근로소득 간이세액표,
@@ -70,8 +70,8 @@ export const metadata: Metadata = buildToolMetadata({
 const NEXT_LINKS = [
   {
     href: "/salary-raise-2026",
-    title: "연봉 인상 시뮬레이터",
-    desc: "재직 중 인상률별 실수령 변화 — 협상 목표치 잡기",
+    title: "연봉 인상률 2027",
+    desc: "규모·업종별 평균 인상률과 세후 월급 변화",
   },
   {
     href: "/company/simulator",
@@ -85,13 +85,13 @@ const NEXT_LINKS = [
   },
   {
     href: "/guides/job-change-salary-jump-2026",
-    title: "이직으로 연봉 30% 점프하는 법",
-    desc: "이직 타이밍과 직군별 인상률 가이드",
+    title: "이직 연봉 인상률 평균",
+    desc: "옮긴 사람의 월급이 어떻게 달라졌나",
   },
   {
     href: "/guides/salary-negotiation-script-2026",
-    title: "연봉 협상 실전 스크립트",
-    desc: "오퍼 받은 직후 1주일 안에 쓰는 대화법",
+    title: "처우협의 메일 예시",
+    desc: "답장, 조정 요청, 수락, 거절 메일",
   },
 ];
 
@@ -174,7 +174,7 @@ export default function OfferComparePage() {
               이 페이지는 <strong>내가 받은 오퍼들끼리의 세후 비교</strong> 전용입니다.
               재직 중인 회사에서 인상률을 협상할 때의 실수령 변화는{" "}
               <Link href="/salary-raise-2026" className="text-electric font-bold hover:underline">
-                연봉 인상 시뮬레이터
+                연봉 인상률 계산기
               </Link>
               에서, 중소기업에서 대기업으로 옮길 때의 보상 격차 시뮬레이션은{" "}
               <Link href="/company/simulator" className="text-electric font-bold hover:underline">

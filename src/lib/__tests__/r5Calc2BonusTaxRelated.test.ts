@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { CATEGORY_RECOMMENDATIONS, getRelatedCalculators } from "@/lib/relatedCalculators";
 
 const SEASON = ["/calc/holiday-bonus", "/calc/year-end-bonus", "/calc/year-end-bonus-tax", "/calc/incentive-tax"];
-const YEAR_END_FALLBACK = ["/calc/january-bonus", "/year-end-tax-checklist", "/year-end-tax-settlement-2026", "/year-end-tax-mid-resign"];
+const YEAR_END_FALLBACK = ["/calc/january-bonus", "/year-end-tax-checklist", "/year-end-tax-mid-resign"];
 const paths = (p: string) => getRelatedCalculators(p, 4).map((x) => x.path);
 
 describe("시즌 성과급 세금 4쪽 관련 카드 (bonusTax)", () => {
@@ -31,8 +31,11 @@ describe("시즌 성과급 세금 4쪽 관련 카드 (bonusTax)", () => {
     }
     expect(paths("/calc/holiday-bonus")).toEqual(["/calc/bonus-calculators", "/calc/year-end-bonus-tax", "/calc/year-end-bonus", "/calc/incentive-tax"]);
   });
-  it("연말정산 4쪽은 종전 salary 폴백 그대로(이 커밋은 손대지 않음)", () => {
+  it("연말정산 3쪽은 종전 salary 폴백 그대로(이 커밋은 손대지 않음)", () => {
     for (const p of YEAR_END_FALLBACK) expect(paths(p), p).toEqual(["/", "/calc/samsung-bonus", "/weekly-holiday-allowance-2026", "/calc/ordinary-wage"]);
+  });
+  it("결과 보는 법(2026-12-27 새로 씀)은 연말정산 계산기 넷을 권한다", () => {
+    expect(paths("/year-end-tax-settlement-2026")).toEqual(["/year-end-tax", "/credit-card-deduction-2026", "/rent-tax-credit-2026", "/medical-tax-credit-2026"]);
   });
   it("카드 대상 페이지가 실재하고 문구에 투표 전 정부안 표현이 없다", () => {
     for (const x of CATEGORY_RECOMMENDATIONS.bonusTax) {
