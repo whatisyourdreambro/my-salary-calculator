@@ -64,11 +64,10 @@ describe("FIRE 총 수익", () => {
   });
 });
 
+// framer-motion 을 걷어낸 쪽(투자 성향·IQ 등)은 y27FunRankAndGames.test.ts 가 광고를 감싼 상자를 모두 본다
 describe("광고를 감싼 결과 상자는 투명·축소 상태로 시작하지 않는다 (BRAND-15)", () => {
   it.each([
-    ["src/app/fun/financial-mbti/page.tsx", /key="result"\s+initial=\{false\}/],
     ["src/app/fun/fortune/page.tsx", /key="result"\s+initial=\{false\}/],
-    ["src/app/fun/iq-test/IQTestClient.tsx", /key="result"\s+initial=\{false\}/],
   ])("%s", (file, pattern) => {
     expect(read(file)).toMatch(pattern);
   });

@@ -49,7 +49,7 @@ function createRuntime() {
       if (name === "framer-motion") return { motion: new Proxy({}, { get: (_, key) => `motion.${String(key)}` }), AnimatePresence: "AnimatePresence" };
       if (name === "lucide-react") return new Proxy({}, { get: (_, key) => `icon.${String(key)}` });
       if (name === "@/components/AdPlacement") return { InArticleAd: "InArticleAd" };
-      if (name === "@/components/ResultSharePanel" || name === "@/components/AppLink") return { __esModule: true, default: name };
+      if (name === "@/components/ResultSharePanel" || name === "@/components/AppLink" || name.startsWith("@/components/play/")) return { __esModule: true, default: name };
       throw new Error(`Unexpected dependency: ${name}`);
     },
     setTimeout(callback, delay) { const id = nextTimer++; timers.set(id, { callback, delay }); return id; },
@@ -93,9 +93,9 @@ test("sixteen rapid answers advance only one question and disable choices while 
   assert.equal(runtime.timers.size, 1);
   runtime.flush();
   assert.ok(runtime.answerButtons().every((button) => button.props.disabled));
-  assert.match(runtime.text(), /Question 1\b/);
+  assert.match(runtime.text(), /질문 1\b/);
   runtime.advance();
-  assert.match(runtime.text(), /Question 2\b/);
+  assert.match(runtime.text(), /질문 2\b/);
   assert.ok(runtime.answerButtons().every((button) => !button.props.disabled));
 });
 
@@ -113,7 +113,7 @@ test("all fifteen existing answer choices retain the 150-point result and reset 
   const runtime = createRuntime();
   const originalAnswers = [2, 1, 3, 1, 1, 3, 3, 2, 2, 1, 1, 0, 2, 1, 3];
   originalAnswers.forEach((answer, index) => {
-    assert.match(runtime.text(), new RegExp(`Question ${index + 1}\\b`));
+    assert.match(runtime.text(), new RegExp(`질문 ${index + 1}\\b`));
     runtime.answerButtons()[answer].props.onClick();
     if (index < originalAnswers.length - 1) runtime.advance();
     else runtime.flush();
@@ -123,6 +123,6 @@ test("all fifteen existing answer choices retain the 150-point result and reset 
   assert.match(runtime.text(), /표준화된 지능검사나 공식 IQ 결과가 아닙니다/);
   runtime.buttons().find((button) => /다시 도전하기/.test(runtime.text(button))).props.onClick();
   runtime.flush();
-  assert.match(runtime.text(), /Question 1\b/);
+  assert.match(runtime.text(), /질문 1\b/);
   assert.ok(runtime.answerButtons().every((button) => !button.props.disabled));
 });

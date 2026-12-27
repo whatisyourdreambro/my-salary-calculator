@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Brain, CheckCircle2, RefreshCw, TrendingUp } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import Link from "@/components/AppLink";
+import Cheer from "@/components/play/Cheer";
+import Mark from "@/components/play/Mark";
+import Trail from "@/components/play/Trail";
+import styles from "@/components/play/play.module.css";
 import { InArticleAd } from "@/components/AdPlacement";
 
 // 15 Logic Questions (Preserved)
@@ -121,6 +124,7 @@ export default function IQTestClient() {
  const [answers, setAnswers] = useState<number[]>(Array(questions.length).fill(-1));
  const [showResult, setShowResult] = useState(false);
  const [score, setScore] = useState(0);
+ const correct = answers.filter((answer, i) => answer === questions[i].answer).length;
  const [showAnswers, setShowAnswers] = useState(false);
  const [pending, setPending] = useState(false);
  const pendingRef = useRef(false);
@@ -195,32 +199,13 @@ export default function IQTestClient() {
  </section>
 
  <div className="max-w-2xl mx-auto px-4 pb-20 relative z-10">
- <AnimatePresence mode="wait" initial={false}>
  {!showResult ? (
- <motion.div
- key="question"
- initial={{ opacity: 0, x: 20 }}
- animate={{ opacity: 1, x: 0 }}
- exit={{ opacity: 0, x: -20 }}
- className="duotone-card p-8"
- >
- {/* Progress Bar */}
- <div className="mb-8">
- <div className="flex justify-between text-xs font-bold text-faint-blue mb-2 uppercase tracking-wider">
- <span>Question {currentQuestion + 1}</span>
- <span>{questions.length} Total</span>
- </div>
- <div className="h-2 bg-canvas-dark rounded-full overflow-hidden">
- <motion.div
- className="h-full bg-primary"
- initial={{ width: 0 }}
- animate={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}
- />
- </div>
- </div>
+ <div key={"question-" + currentQuestion} className={`duotone-card p-6 sm:p-8 ${currentQuestion ? styles.next : ""}`}>
+ <p className="mb-2 flex justify-between text-sm font-bold text-primary"><span>질문 {currentQuestion + 1}</span><span className="text-faint-blue">모두 {questions.length}개</span></p>
+ <Trail step={currentQuestion} total={questions.length} />
 
  {/* Question */}
- <h2 className="text-xl md:text-2xl font-bold text-navy mb-8 leading-relaxed">
+ <h2 className="mb-6 mt-7 min-h-[4.125rem] break-keep text-xl md:text-2xl font-bold text-navy leading-relaxed">
  {questions[currentQuestion].question}
  </h2>
 
@@ -229,71 +214,58 @@ export default function IQTestClient() {
  {questions[currentQuestion].options.map((option, index) => (
  <button
  key={index}
+ type="button"
+ aria-pressed={answers[currentQuestion] === index}
  onClick={() => handleAnswer(index)}
  disabled={pending}
- className="w-full p-5 text-left rounded-xl border border-white/5 bg-white/5 hover:bg-primary/20 hover:border-primary/50 transition-all font-medium text-muted-blue active:scale-[0.98] group"
+ className={styles.choice}
+ style={{ "--i": index } as CSSProperties}
  >
- <span className="inline-block w-6 h-6 rounded-full bg-secondary text-xs text-center leading-6 mr-3 text-faint-blue group-hover:text-primary">
- {String.fromCharCode(65 + index)}
- </span>
- <span className="group-hover:text-navy transition-colors">
- {option}
- </span>
+ <span><span className="mr-3 inline-block h-6 w-6 rounded-full bg-secondary text-center text-xs leading-6 text-muted-blue">{String.fromCharCode(65 + index)}</span>{option}</span>
+ <Mark />
  </button>
  ))}
  </div>
- </motion.div>
- ) : (
- <motion.div
- key="result"
- initial={false} // 안에 광고가 있어 투명·축소로 시작하지 않는다 (BRAND-15)
- animate={{ opacity: 1, scale: 1, y: 0 }}
- className="relative"
- >
- {/* Result Card */}
- <div className="bg-white/50 backdrop-blur-xl rounded-[2.5rem] shadow-2xl overflow-hidden border border-white/10 relative z-10">
- {/* Header Background */}
- <div className="absolute top-0 left-0 w-full h-48 bg-gradient-to-br from-primary/50 via-primary/50 to-primary/80 opacity-50" />
-
- <div className="relative pt-20 px-6 pb-10 text-center">
- {/* Score Badge */}
- <motion.div
- initial={{ scale: 0 }}
- animate={{ scale: 1 }}
- transition={{ delay: 0.2, type: "spring" }}
- className="w-48 h-48 mx-auto bg-card rounded-full shadow-2xl flex flex-col items-center justify-center mb-8 border-4 border-primary/30 backdrop-blur-xl relative z-20 ring-4 ring-black/20"
- >
- <span className="text-sm font-bold text-faint-blue uppercase tracking-widest mb-1">퀴즈 참고 점수</span>
- <span className="text-7xl font-black text-transparent bg-clip-text bg-gradient-to-br from-primary to-primary/80 tracking-tighter">
- {score}
- </span>
- <div className="absolute -bottom-4 bg-primary text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg border border-white/10">
- {score > 130 ? "높은 퀴즈 점수" : score > 110 ? "좋은 퀴즈 점수" : "참고 점수"}
  </div>
- </motion.div>
-
- <h2 className="text-3xl md:text-4xl font-black text-navy mb-2 tracking-tight">
+ ) : (
+ // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 점수 카드만 움직인다
+ <div key="result" className="relative overflow-hidden rounded-[2rem] border border-canvas-200 bg-white px-5 pb-8 pt-8 text-center shadow-xl dark:border-canvas-700 dark:bg-canvas-900">
+ <div className={styles.reveal}>
+ <div className="relative mx-auto mb-4 h-48 w-48">
+ <svg aria-hidden="true" viewBox="0 0 100 100" className={styles.ring} style={{ "--v": correct / questions.length } as CSSProperties}><circle cx="50" cy="50" r="44" pathLength="100" /><circle cx="50" cy="50" r="44" pathLength="100" /></svg>
+ <p className={`absolute inset-0 grid place-content-center ${styles.face}`}>
+ <span className="block text-sm font-bold text-faint-blue">퀴즈 참고 점수</span>
+ <span className="block text-6xl font-black leading-none tracking-tighter text-primary">{score}</span>
+ <span className="mt-1 block text-sm font-bold text-muted-blue">{questions.length}문제 중 {correct}개 정답</span>
+ </p>
+ <Cheer after={1000} reach={96} />
+ </div>
+ <p className="mb-2 inline-block rounded-full bg-primary px-4 py-1.5 text-sm font-bold text-white">
+ {score > 130 ? "높은 퀴즈 점수" : score > 110 ? "좋은 퀴즈 점수" : "참고 점수"}
+ </p>
+ <h2 className="mb-1 text-2xl font-black tracking-tight text-navy md:text-3xl">
  퀴즈 결과
  </h2>
- <p className="text-faint-blue mb-10 font-medium">
- 참고 결과 • {new Date().toLocaleDateString()}<br />
+ <p className="mb-6 text-sm font-medium leading-6 text-faint-blue">
  표준화된 지능검사나 공식 IQ 결과가 아닙니다.
  </p>
+ </div>
 
  {/* Action Buttons */}
- <div className="flex flex-col gap-4 max-w-sm mx-auto mb-12">
+ <div className="mx-auto mb-8 flex max-w-sm flex-col gap-3">
  <button
+ type="button"
  onClick={resetTest}
- className="w-full py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 font-bold text-muted-blue transition-all flex items-center justify-center gap-2"
+ className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-canvas-200 bg-white font-bold text-navy transition-colors hover:border-primary"
  >
- <RefreshCw size={18} /> 다시 도전하기
+ <RefreshCw aria-hidden size={18} /> 다시 도전하기
  </button>
  {/* Fun Hub Link */}
  <Link
  href="/fun"
- className="w-full py-4 rounded-xl bg-gradient-to-r from-primary to-primary/80 hover:from-primary hover:to-primary/80 text-white font-bold transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2"
+ className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary font-bold text-white transition-colors hover:bg-primary/90"
  >
- <TrendingUp size={18} /> 다른 테스트 하러가기
+ <TrendingUp aria-hidden size={18} /> 다른 테스트 하러가기
  </Link>
  </div>
 
@@ -310,37 +282,35 @@ export default function IQTestClient() {
  </div>
 
  {/* Answers Section */}
- <div className="text-left bg-secondary/60 p-6 rounded-3xl border border-border">
+ <div className="text-left bg-secondary/60 p-5 rounded-3xl border border-border">
  <button
  type="button"
  aria-expanded={showAnswers}
  aria-controls="answers-list"
  onClick={() => setShowAnswers((open) => !open)}
- className="w-full flex items-center justify-between font-bold text-muted-blue mb-2 group"
+ className="flex min-h-11 w-full items-center justify-between font-bold text-muted-blue"
  >
- <span className="flex items-center gap-2 group-hover:text-navy transition-colors">
- <CheckCircle2 className="text-primary" size={20} /> 정답 및 해설 보기
+ <span className="flex items-center gap-2">
+ <CheckCircle2 aria-hidden className="text-primary" size={20} /> 정답 및 해설 보기
  </span>
  <span className="text-xs text-muted-blue">{showAnswers ? "접기" : "펼치기"}</span>
  </button>
 
- <div id="answers-list" className={`${showAnswers ? "" : "hidden "}space-y-6 mt-6 border-t border-white/5 pt-6`}>
- {questions.map((q, idx) => (
- <div key={q.id} className="border-b border-white/5 last:border-0 pb-4 last:pb-0">
- <p className="font-bold text-sm mb-2 text-muted-blue">Q{idx + 1}. {q.question}</p>
- <p className="text-xs text-faint-blue mb-2">정답: <span className="font-bold text-primary">{q.options[q.answer]}</span></p>
- <p className="text-xs text-faint-blue bg-white/5 p-3 rounded-xl">
- 💡 {q.explanation}
- </p>
+ <ol id="answers-list" className={`${showAnswers ? "" : "hidden "}space-y-5 mt-4 border-t border-border pt-5`}>
+ {questions.map((q, idx) => {
+ const right = answers[idx] === q.answer;
+ return (
+ <li key={q.id}>
+ <p className="mb-1 text-sm font-bold text-navy">Q{idx + 1}. {q.question}</p>
+ <p className={`text-sm font-bold ${right ? "text-green-700 dark:text-green-400" : "text-red-700 dark:text-red-300"}`}>{right ? "맞음" : "틀림"} · 내 답 {q.options[answers[idx]] ?? "없음"}{!right && ` · 정답 ${q.options[q.answer]}`}</p>
+ <p className="mt-1 text-sm leading-6 text-muted-blue">{q.explanation}</p>
+ </li>
+ );
+ })}
+ </ol>
  </div>
- ))}
  </div>
- </div>
- </div>
- </div>
- </motion.div>
  )}
- </AnimatePresence>
 
  
  </div>
