@@ -13,7 +13,7 @@ const destinations: Record<string, Omit<TopicLink, 'href'>> = {
   '/basic-pension-2026': { title: '2026 기초연금 안내', description: '노후 소득을 점검할 때 기초연금의 대상과 소득인정액 기준도 확인하세요.' },
   '/health-checkup-2026': { title: '2026 국가건강검진 안내', description: '건강보험과 함께 챙길 국가건강검진의 대상·예약 절차를 확인하세요.' },
   '/health-insurance-2026': { title: '2026 건강보험료 안내', description: '가계 예산에서 빠져나가는 건강보험료의 기준과 부담을 살펴보세요.' },
-  '/year-end-tax-settlement-2026': { title: '2026 연말정산 준비', description: '급여·상여금과 공제 항목을 정리해 연말정산 준비에 연결하세요.' },
+  '/year-end-tax-settlement-2026': { title: '연말정산 결과 보는 법', description: '차감징수세액이 마이너스면 환급입니다. 더 내게 된 이유와 나눠 내는 방법도 확인하세요.' },
   '/chuseok-bonus-2026': { title: '명절 상여금의 세금과 지급 기준', description: '명절 상여금을 받았을 때 급여·세금 처리와 사용 계획을 함께 확인하세요.' },
   '/public-institutions': { title: '공기업·공공기관 연봉 순위', description: '공공기관과 지방공기업 521곳의 신입 초봉과 평균연봉을 순위로 확인하세요.' },
   '/civil-servant-pay-2027': { title: '2027 공무원 봉급 전망', description: '통과된 예산 3.9%를 적용한 9급~5급 예상 월급을 확인하세요.' },
