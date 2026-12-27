@@ -4,6 +4,7 @@ import { useState, useMemo, useId, type HTMLAttributes } from "react";
 import CurrencyInput from "./CurrencyInput";
 import AppLink from "./AppLink";
 import AnimatedNumber from "@/components/AnimatedNumber";
+import LiveAnswer from "@/components/calc/LiveAnswer";
 import {
  calculateYearEndTax,
  deriveAnnualSocialInsurance2026,
@@ -452,6 +453,7 @@ export default function YearEndTaxCalculator() {
  <h2 className="text-xl sm:text-2xl font-bold text-center mb-4">💸 연말정산 예상 결과</h2>
  <p role="status" aria-live="polite" aria-atomic="true" className="sr-only" data-calculation-announcement="year-end-tax">{Number.isFinite(result.finalRefund) ? `${result.finalRefund >= 0 ? "예상 환급액" : "예상 추가 납부액"}: ${formatNumber(Math.abs(result.finalRefund))}원. 소득세 기준이며 지방소득세는 별도입니다.` : "입력값과 허용 범위를 확인해 주세요."}</p>
  <div
+ id="year-end-refund"
  ref={measurement.resultRef}
  data-calculation-result="year-end-tax"
  className={`p-4 rounded-lg text-center transition-colors duration-300 ${
@@ -473,6 +475,9 @@ export default function YearEndTaxCalculator() {
  <p className="text-xs text-muted-foreground mt-1">
  소득세 기준이며, 지방소득세(소득세의 10%)는 별도로 환급·납부됩니다.
  </p>
+ {/* 총급여를 고치는 동안 결과가 화면 아래에 있으면 머리글 밑에 답이 뜬다 — 뜨기 전에는 hidden 이라 높이가 없다.
+ 이 상자 안에 두어야 다른 칸의 자동 id(useId)가 그대로다 */}
+ {Number.isFinite(result.finalRefund) && <LiveAnswer to="year-end-refund" label={result.finalRefund >= 0 ? "예상 환급액" : "추가 납부액"} text={`${formatNumber(Math.abs(Math.round(result.finalRefund)))}원`} />}
  </div>
 
  <div className="mt-4">

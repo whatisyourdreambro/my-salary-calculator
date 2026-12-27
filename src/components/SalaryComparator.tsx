@@ -12,6 +12,7 @@ import CurrencyInput from "./CurrencyInput";
 import { Crown, X } from "lucide-react";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import NumberInput from "@/components/NumberInput";
+import WonField from "@/components/calc/WonField";
 
 const formatNumber = (value: number) => value.toLocaleString("ko-KR");
 const signed = (value: number) => `${value > 0 ? "+" : ""}${formatNumber(value)}원`;
@@ -116,11 +117,11 @@ export default function SalaryComparator() {
         <fieldset className="bg-card p-4 sm:p-6 rounded-xl border border-border space-y-4">
           <legend className="px-2 text-lg font-bold">모든 오퍼에 적용할 공통 조건</legend>
           <p className="text-sm text-muted-foreground">비과세액은 세전 총액에 포함된 금액입니다. 계약 연봉에 이미 들어 있는 성과급·수당을 다시 더하지 마세요.</p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <CurrencyInput label="비과세액 (월, 총액에 포함)" value={settings.nonTaxableAmount}
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+            <div className="max-md:col-span-2"><CurrencyInput label="비과세액 (월, 총액에 포함)" value={settings.nonTaxableAmount}
               onValueChange={value => dispatch({ type: "settings", value: { ...settings, nonTaxableAmount: value } })}
-              quickAmounts={[100000, 50000]} className="pr-8" />
-            <div>
+              quickAmounts={[100000, 50000]} className="pr-8" /></div>
+            <div className="flex flex-col justify-between">
               <label htmlFor={`${id}-dependents`} className="block text-sm font-medium mb-2">기본공제 대상 가족 (본인 포함)</label>
               <NumberInput id={`${id}-dependents`} type="number" min={1} max={20} step={1} value={settings.dependents}
                 onChange={event => dispatch({ type: "settings", value: { ...settings, dependents: event.target.value === "" ? 0 : Number(event.target.value) } })}
@@ -129,7 +130,7 @@ export default function SalaryComparator() {
             {/* 이 칸은 월 원천징수(근로소득 간이세액표, 시행령 별표2 비고 3 — 8세 이상 20세 이하 자녀)에 들어가는 자녀 수다.
                 연말정산 자녀세액공제(2026년 귀속 9세 이상·2017년생 제외, 부칙 법률 제21548호)와 다른 규정이라 '만 8세 이상' 을 유지하고,
                 결과 요약에서도 '자녀세액공제 대상' 이 아니라 '8~20세 자녀' 로 적는다 (2026-10-05) */}
-            <div>
+            <div className="flex flex-col justify-between">
               <label htmlFor={`${id}-children`} className="block text-sm font-medium mb-2">만 8세 이상 공제 대상 자녀</label>
               <NumberInput id={`${id}-children`} type="number" min={0} max={10} step={1} value={settings.children}
                 onChange={event => dispatch({ type: "settings", value: { ...settings, children: event.target.value === "" ? 0 : Number(event.target.value) } })}
@@ -152,15 +153,15 @@ export default function SalaryComparator() {
                   <X size={18} aria-hidden="true" />
                 </button>
               </div>
-              <CurrencyInput label={`오퍼 ${index + 1} 계약 연봉 (세전)`} value={offer.salary}
-                onValueChange={value => dispatch({ type: "offer", id: offer.id, field: "salary", value })}
-                quickAmounts={[10000000, 1000000, 100000]} className="pr-8" />
-              <CurrencyInput label={`오퍼 ${index + 1} 추가 성과급 (연)`} value={offer.bonus}
-                onValueChange={value => dispatch({ type: "offer", id: offer.id, field: "bonus", value })}
-                quickAmounts={[10000000, 1000000, 100000]} className="pr-8" />
-              <CurrencyInput label={`오퍼 ${index + 1} 추가 수당 (연)`} value={offer.overtime}
-                onValueChange={value => dispatch({ type: "offer", id: offer.id, field: "overtime", value })}
-                quickAmounts={[10000000, 1000000, 100000]} className="pr-8" />
+              <WonField id={`${id}-salary-${offer.id}`} label={`오퍼 ${index + 1} 계약 연봉 (세전)`} value={offer.salary} strong max={200_000_000} step={1_000_000}
+                onChange={value => dispatch({ type: "offer", id: offer.id, field: "salary", value })} />
+              {/* 없는 오퍼가 많은 두 칸은 한 줄에 — 휴대폰에서 오퍼 하나가 650px 이었다 */}
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                <WonField id={`${id}-bonus-${offer.id}`} label="추가 성과급 (연)" name={`오퍼 ${index + 1} 추가 성과급 (연)`} value={offer.bonus} tight max={100_000_000} step={1_000_000}
+                  onChange={value => dispatch({ type: "offer", id: offer.id, field: "bonus", value })} />
+                <WonField id={`${id}-overtime-${offer.id}`} label="추가 수당 (연)" name={`오퍼 ${index + 1} 추가 수당 (연)`} value={offer.overtime} tight max={50_000_000} step={500_000}
+                  onChange={value => dispatch({ type: "offer", id: offer.id, field: "overtime", value })} />
+              </div>
             </fieldset>
           ))}
         </div>

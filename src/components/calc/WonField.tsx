@@ -28,13 +28,15 @@ interface WonFieldProps {
   /** 이 계산기의 주인공인 칸 — 파란 테두리 */
   strong?: boolean;
   placeholder?: string;
+  /** 화면 읽기 도구가 읽을 이름 — 같은 칸이 되풀이될 때 어느 묶음인지까지 */
+  name?: string;
   /** 반 폭 칸 — 되읽는 글 없이 단위만, 숫자도 조금 작게 */
   tight?: boolean;
   /** 칸 아래 설명의 id */
   describedBy?: string;
 }
 
-export default function WonField({ id, label, value, onChange, min = 0, max, step, unit = "원", plain, strong, placeholder = "0", tight, describedBy }: WonFieldProps) {
+export default function WonField({ id, label, value, onChange, min = 0, max, step, unit = "원", plain, strong, placeholder = "0", tight, name = label, describedBy }: WonFieldProps) {
   const amount = Number(value.replace(/,/g, "")) || 0;
   useKept(id, value, onChange);
   const say = tight ? unit : readBack(amount, unit);
@@ -49,7 +51,7 @@ export default function WonField({ id, label, value, onChange, min = 0, max, ste
       <div className="relative">
         <NumberInput id={id} type="text" inputMode={plain ? "decimal" : "numeric"} allowNegative={false} enterKeyHint="done"
           readText={plain ? undefined : readAmount(max)} value={value} onChange={(e) => onChange(tidy(e.target.value))} placeholder={placeholder} style={{ "--room": `${room(say)}rem` } as CSSProperties}
-          aria-label={label} aria-describedby={describedBy}
+          aria-label={name} aria-describedby={describedBy}
           className={`w-full rounded-xl py-3 font-black leading-7 tabular-nums transition focus:outline-none focus:ring-2 focus:ring-electric/50 ${tight ? "pl-3 pr-2 text-base min-[360px]:pr-[var(--room)]" : "pl-4 pr-[var(--room)] text-xl"} ${strong ? "border-2 border-electric bg-accent text-link" : "border border-canvas-200 bg-canvas-50 text-navy dark:border-canvas-700 dark:bg-canvas-800 dark:text-canvas-50"}`} />
         <span className={`pointer-events-none absolute inset-y-0 right-3.5 items-center text-[13px] font-bold text-muted-blue dark:text-canvas-300 ${tight ? "hidden min-[360px]:flex" : "flex"}`}>{say}</span>
         <Slider edge quiet label={label} value={amount} min={min} max={max} step={step} text="" onChange={(v) => onChange(plain ? String(v) : v.toLocaleString("ko-KR"))} />
