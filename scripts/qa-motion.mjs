@@ -90,6 +90,7 @@ async function toggle(page) {
   const count = Math.min(3, await list.count());
   for (let i = 0; i < count; i++) { await list.nth(i).scrollIntoViewIfNeeded(); await list.nth(i).click(); await page.waitForTimeout(650); }
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.mouse.move(1, 1); // 누르던 자리에 남은 마우스가 링크의 화살표를 밀어 두지 않게
   await page.waitForTimeout(500);
   return count;
 }

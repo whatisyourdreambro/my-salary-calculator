@@ -246,7 +246,7 @@ export default function SamsungBonusClient() {
               {year}년
             </span>
           </div>
-          <div className="-my-2.5">
+          <div className="-mb-2 -mt-3">
             <Slider label="적용 연도" value={year} min={2026} max={2035} step={1} text={`${year}년`} onChange={setYear} />
           </div>
           <div className="mt-2 grid grid-cols-7 gap-1">

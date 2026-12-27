@@ -5,8 +5,12 @@
 // edge: 입력 칸의 아래 테두리에 겹쳐 놓는다 — 칸을 감싼 relative 상자 안에 둔다.
 //   <div className="relative"><label>월 기본급 (만원)<NumberInput … /></label><Slider edge … /></div>
 //  - 자리를 차지하지 않는다: 선은 칸의 아래 테두리와 겹치고 손잡이의 아래 절반(14px)만 밖으로 나온다. 아래에 20px 이상을 비워 둘 것.
-//  - 잡을 수 있는 것은 손잡이(44px)뿐이라, 칸의 나머지를 누르면 종전처럼 글자를 친다.
+//  - 손잡이 둘레 44px 와, 선의 위 8px 부터 아래 20px 까지가 막대다. 톡 누르면 손잡이가 그 자리로 가고 옆으로 밀면 따라온다.
+//    칸의 나머지(위 48px)와 이름표를 누르면 종전처럼 글자를 친다.
+//
+// 손가락과 마우스는 slideHand 가 받고, 보이지 않는 range 칸은 키보드와 화면 읽기 도구의 것이다.
 import type { CSSProperties } from "react";
+import { slideHand } from "./slideHand";
 
 export interface SliderProps {
   /** 이름표(<label htmlFor>)가 따로 있으면 그 id — 막대가 이름표의 글로 불린다 */
@@ -31,10 +35,11 @@ export interface SliderProps {
 export default function Slider({ id, describedBy, label, value, min, max, step, text, onChange, edge, quiet, hint }: SliderProps) {
   const at = Math.min(max, Math.max(min, value || 0));
   return (
-    <span className={edge ? "ms-slide ms-edge" : "ms-slide block"} data-ms-hint={hint ? "" : undefined} style={{ "--v": ((at - min) / (max - min)).toFixed(4), "--y": "1.375rem" } as CSSProperties}>
+    <span {...slideHand} className={edge ? "ms-slide ms-edge" : "ms-slide block"} data-ms-hint={hint ? "" : undefined} style={{ "--v": ((at - min) / (max - min)).toFixed(4), "--w": "2.75rem", "--y": "1.375rem" } as CSSProperties}>
       {/* ms-focus-inset: 막대 상자는 옆이 잘리므로(overflow clip) 초점 테두리를 안쪽에 그린다.
           autoComplete off: 뒤로 왔을 때 브라우저가 막대 값만 되살려 칸의 숫자와 어긋나지 않게 */}
       <input id={id} aria-describedby={describedBy} className="ms-focus-inset" type="range" autoComplete="off" min={min} max={max} step={step} value={at} {...(quiet ? { "aria-hidden": true, tabIndex: -1 } : { "aria-label": id ? undefined : `${label} 막대`, "aria-valuetext": text })} onChange={(event) => onChange(Number(event.target.value))} />
+      <i aria-hidden="true" className="ms-hand" />
       <span aria-hidden="true" className="ms-slide-line"><i /></span>
       <span aria-hidden="true" className="ms-slide-run"><i /></span>
     </span>

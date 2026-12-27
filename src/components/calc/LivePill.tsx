@@ -7,6 +7,7 @@
 //  - 휴대폰에서는 고르는 칸과 결과가 한두 화면 떨어져 있어, 무엇을 눌러도 화면에 아무 일이 없었다.
 //    값을 한 번이라도 바꾼 뒤부터, 결과가 아직 화면 아래에 있거나 자판에 가려 있을 때만 보인다. 누르면 결과로 간다.
 //  - 머리글 밑에만 뜨고, 광고(우리 자리·제휴·자동광고)가 40px 안으로 오면 스스로 비킨다 — 광고를 덮지 않는다.
+//    글자를 치고 있는 칸이 그 자리에 오면 그때도 비킨다.
 //  - 켜고 끄기는 hidden 하나로 한다. 리액트는 글이 바뀔 때만 다시 그린다.
 import { useEffect, useRef } from "react";
 import Reels from "@/components/motion/Reels";
@@ -23,15 +24,19 @@ export default function LivePill({ to, label, text }: { to: string; label: strin
       const view = window.visualViewport;
       el.hidden = goal.getBoundingClientRect().bottom < (view ? view.offsetTop + view.height : innerHeight);
       if (el.hidden) return;
-      const box = el.getBoundingClientRect();
-      el.hidden = Array.from(document.querySelectorAll(AD), (ad) => ad.getBoundingClientRect())
-        .some((ad) => ad.height > 0 && ad.top < box.bottom + 40 && ad.bottom > box.top - 40);
+      const box = el.getBoundingClientRect(), typing = document.activeElement;
+      const near = (node: Element, gap: number) => {
+        const at = node.getBoundingClientRect();
+        return at.height > 0 && at.top < box.bottom + gap && at.bottom > box.top - gap;
+      };
+      el.hidden = (typing instanceof HTMLInputElement && near(typing, 4)) || Array.from(document.querySelectorAll(AD)).some((ad) => near(ad, 40));
     };
     look();
     const view = window.visualViewport;
     addEventListener("scroll", look, { passive: true });
+    addEventListener("focusin", look);
     view?.addEventListener("resize", look);
-    return () => { removeEventListener("scroll", look); view?.removeEventListener("resize", look); };
+    return () => { removeEventListener("scroll", look); removeEventListener("focusin", look); view?.removeEventListener("resize", look); };
   }, [to, text]);
 
   return (

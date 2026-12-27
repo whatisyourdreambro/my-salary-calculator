@@ -40,7 +40,8 @@ export function useCalculatorMeasurement({ calcType, valid, resultKey, onSuccess
   useEffect(() => { calculationTracking.visit(pathname); }, [pathname]);
 
   const interact = useCallback((event: SyntheticEvent) => {
-    if (!event.nativeEvent.isTrusted) return;
+    // byHand: 막대를 손가락으로 민 것 — 값은 스크립트가 넣지만 사람의 손이다(src/components/calc/slideHand.ts)
+    if (!event.nativeEvent.isTrusted && !("byHand" in event.nativeEvent)) return;
     const target = event.target;
     if (!(target instanceof Element)) return;
     // Button presses belong here only when the caller places inputProps around controls.
