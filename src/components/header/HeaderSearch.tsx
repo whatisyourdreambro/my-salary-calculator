@@ -175,8 +175,8 @@ export default function HeaderSearch() {
           isOpen 은 사용자 상호작용 이후에만 true — SSR 에서 document 미참조. */}
       {shown &&
         createPortal(
-          /* 모바일(< sm): 화면 전체. 누른 단추에서 동그랗게 펼쳐지고 그리로 접힌다.
-             sm 이상: 가운데 떠 있는 창. 단추 쪽에서 커지며 나온다. */
+          /* 모바일(< sm): 화면 전체. sm 이상: 가운데 떠 있는 창.
+             둘 다 누른 단추에서 동그랗게 펼쳐지고 그리로 접힌다(globals.css [data-ms-unfold]). */
           <dialog
             ref={dialogRef}
             data-ms-dialog="screen"

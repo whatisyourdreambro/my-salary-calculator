@@ -137,7 +137,8 @@ export default function Header() {
  useEffect(() => {
  const box = document.querySelector<HTMLElement>("[data-missing-page]");
  if (!box) { setMissing(null); return; }
- if (typeof window !== "undefined") import("./header/MissingPageHelp").then((module) => setMissing({ box, Help: module.default }), () => {});
+ // 받지 못하면(끊긴 연결) 기다리는 회색 줄만 치운다 — 아래 추천 카드는 그대로 있다
+ if (typeof window !== "undefined") import("./header/MissingPageHelp").then((module) => setMissing({ box, Help: module.default }), () => { box.dataset.ready = ""; });
  }, [pathname]);
 
  // 넓은 화면의 메뉴: 마우스가 지나는 항목 뒤로 바탕이 미끄러진다. 자리는 CSS 변수로만 바꾼다(다시 그리지 않는다, globals.css .ms-nav-strip)

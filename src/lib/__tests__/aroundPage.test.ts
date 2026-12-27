@@ -333,6 +333,9 @@ describe("없는 쪽(404)", () => {
     const header = read("src/components/Header.tsx");
     expect(header).toContain('document.querySelector<HTMLElement>("[data-missing-page]")');
     expect(header).not.toMatch(/^import (?!type).*MissingPageHelp/m); // 404 가 아닌 쪽에는 싣지 않는다
+    expect(header).toContain('() => { box.dataset.ready = ""; }'); // 받지 못하면 회색 줄만 치운다
+    // 영어 404 도 같은 자리를 둔다
+    expect(read("src/app/en/not-found.tsx")).toMatch(/data-missing-page=""[\s\S]*data-missing-wait=""/);
     expect(existsSync("src/components/header/MissingPageHelp.tsx")).toBe(true);
   });
 });
