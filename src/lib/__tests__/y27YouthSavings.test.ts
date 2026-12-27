@@ -16,7 +16,8 @@ import {
   earlyInterest, equalTaxedRate, futureSavings, inMan, leapContribution, leapPayout, RATE_BASE, RATE_TOP, SAVINGS_KINDS, SAVINGS_MONTHLY, switchGain,
 } from "@/lib/guides/youthSavingsFigures2027";
 import { guideSupplements } from "@/lib/guides/supplements";
-import { searchIndex } from "@/lib/searchIndex";
+import { searchEntries, searchIndex } from "@/lib/searchIndex";
+import koreanSubsets from "@/app/fonts/korean-subsets.json";
 import urlLedger from "../../../scripts/url-ledger.snapshot.json";
 
 const SLUG = "youth-jump-account-2026";
@@ -94,13 +95,36 @@ describe("1) 셈", () => {
     }
   });
 
-  it("1년 만에 해지했을 때의 이자 — 카카오뱅크 중도해지금리로 손으로 셈한 값", () => {
-    // 넣은 돈마다 예치한 달 수에 따른 연 이율(%): 1·2달 0.3, 3~5달 0.5(최저금리), 6달부터 기본 5%의 70%, 9달부터 80%, 11달부터 90%에 달/36 을 곱한다
-    const rate = [0.3, 0.3, 0.5, 0.5, 0.5, (5 * 0.7 * 6) / 36, (5 * 0.7 * 7) / 36, (5 * 0.7 * 8) / 36, (5 * 0.8 * 9) / 36, (5 * 0.8 * 10) / 36, (5 * 0.9 * 11) / 36, (5 * 0.9 * 12) / 36];
-    const before = rate.reduce((sum, r, i) => sum + (500_000 * r * (i + 1)) / 1_200, 0);
-    expect(Math.abs(earlyInterest(500_000, 12) - before * 0.846)).toBeLessThan(1);
-    expect(text).toContain("이자는 세금을 떼고 2만 6천원쯤 붙습니다(카카오뱅크 기준)");
+  it("1년 만에 해지했을 때의 이자 — 카카오뱅크 중도해지금리로 손으로 셈한 값. 계약일수를 어느 쪽으로 읽어도 3만원이 안 된다", () => {
+    // 넣은 돈마다 예치한 달 수에 따른 연 이율(%): 1·2달 0.3, 3~5달 0.5(최저금리), 6달부터 기본 5%의 70%, 9달부터 80%, 11달부터 90%에 '지난 달/계약 달' 을 곱한다
+    const byTerm = (term: (held: number) => number) => {
+      const rate = [0.3, 0.3, 0.5, 0.5, 0.5, ...[[6, 0.7], [7, 0.7], [8, 0.7], [9, 0.8], [10, 0.8], [11, 0.9], [12, 0.9]].map(([held, share]) => (5 * share * held) / term(held))];
+      return rate.reduce((sum, r, i) => sum + (500_000 * r * (i + 1)) / 1_200, 0) * 0.846;
+    };
+    expect(Math.abs(earlyInterest(500_000, 12) - byTerm(() => 36))).toBeLessThan(1);
+    expect(Math.abs(earlyInterest(500_000, 12, true) - byTerm((held) => 24 + held))).toBeLessThan(1);
+    for (const interest of [earlyInterest(500_000, 12), earlyInterest(500_000, 12, true)]) { expect(interest).toBeGreaterThan(20_000); expect(interest).toBeLessThan(30_000); }
+    expect(text).toContain("이자는 세금을 떼고 3만원이 안 됩니다(카카오뱅크 기준)");
     expect(text).toContain("쌓인 기여금은 사라집니다(일반형 36만원, 우대형 90만원, 지방 중소기업 150만원)");
+  });
+});
+
+describe("1-2) 갈아타기 문장", () => {
+  it("우대형은 언제 옮겨도 더 받는다 — 가장 오래된 계좌(2023년 7월)가 2027년 3월까지 낸 45달까지, 월 50만·70만원", () => {
+    for (const monthly of [500_000, 700_000]) for (const percent of [15, 25]) for (let paid = 1; paid <= 45; paid++) expect(switchGain(monthly, paid, percent), `${monthly} ${paid} ${percent}`).toBeGreaterThan(0);
+    expect(text).toContain("우대형이면 언제 옮겨도 더 받고, 일반형은 차이가 작습니다");
+  });
+
+  it("옮길지 말지는 권하지 않고 사실만 적는다 — '3년 안에 쓸 돈이면 옮기지 말라'는 말이 틀리는 때가 있다", () => {
+    // 1년을 낸 사람이 1년 뒤에 돈을 다 쓴다면: 그대로 두면 도약계좌가 3년이 안 되어 기여금이 없고 이자에 세금이 붙는다(이율을 깎지 않았다고 쳐도)
+    const [deposit, afterTax] = [0.0362, 0.846];
+    const stay = 500_000 * 24 + ((500_000 * 0.045) / 12) * 300 * afterTax;
+    const move = leapPayout(500_000, 12) * (1 + deposit * afterTax) + 500_000 * 12 + ((500_000 * deposit) / 12) * 78 * afterTax;
+    expect(move).toBeGreaterThan(stay);
+    expect(text).not.toContain("그대로 두세요");
+    expect(text).toContain("옮기면 그때까지 모은 돈은 기여금과 함께 돌려받고, 새로 넣는 돈은 3년을 다시 채워야 합니다");
+    expect(text).toContain("도약계좌는 결혼, 출산, 첫 집(기준시가 5억원 이하) 구입 때 해지해도 혜택을 지킵니다. 미래적금은 아직 그렇지 않습니다");
+    expect(text).toContain("1·2차의 옮기는 규정과 2027년 기여금 비율로 셈했고, 3차에서 옮길 수 있는지는 정해지지 않았습니다");
   });
 });
 
@@ -108,7 +132,7 @@ describe("2) 글의 금액", () => {
   it("본문 표 — 월 10만·30만·50만원, 세 유형", () => {
     for (const row of [["10만원", "411만", "446만", "485만"], ["30만원", "1,233만", "1,338만", "1,454만"], ["50만원", "2,055만", "2,230만", "2,423만"]]) expect(hasRow(guide.content, row), row.join(" ")).toBe(true);
     expect(rowsOf(guide.content)[0]).toEqual(["월 납입", "일반형 6%", "우대형 15%", "지방 중소기업 25%"]);
-    expect(text).toContain("우대금리를 모두 받아 연 8%면 월 50만원에 2,138만원, 2,313만원, 2,507만원입니다(금융위원회)");
+    expect(text).toContain("우대금리를 모두 받아 연 8%면 월 50만원에 차례로 2,138만원, 2,313만원, 2,507만원입니다(금융위원회)");
   });
 
   it("광고 아래 표 — 원금 + 기여금 + 이자 = 받는 돈(반올림한 만원끼리도 맞는다)", () => {
@@ -140,7 +164,8 @@ describe("2) 글의 금액", () => {
 describe("3) 정해진 것과 정해지지 않은 것", () => {
   it("3차 모집에서 아직 모르는 것은 모른다고 적는다", () => {
     for (const s of [
-      "19~34세면 소득이 없어도 가입할 수 있습니다. 3차 모집은 2027년 1분기 예정이고, 2026년 12월 27일까지 신청 날짜는 나오지 않았습니다. 월 50만원씩 3년을 채우면 일반형은 2,055만원 , 우대형은 2,230만원 , 지방 중소기업 직원은 2,423만원 을 받습니다",
+      "청년미래적금은 3차부터 소득이 없어도 19~34세면 가입할 수 있습니다. 3차 모집은 2027년 1분기 예정이고, 2026년 12월 27일까지 신청 날짜는 나오지 않았습니다",
+      "금리가 2026년처럼 연 5%면 월 50만원씩 3년에 일반형은 2,055만원 , 우대형은 2,230만원 , 지방 중소기업 우대형은 2,423만원 입니다",
       "3차 금리는 아직 나오지 않았습니다",
       "3차에도 되는지는 발표되지 않았으니, 공고가 나올 때까지 도약계좌를 해지하지 마세요",
       "29개월 가운데 18개월 이상을 지방에서 일해야 25%입니다. 아직 잠정 기준입니다",
@@ -160,11 +185,12 @@ describe("3) 정해진 것과 정해지지 않은 것", () => {
       "중소기업 재직자 : 총급여 3,600만원, 가구 중위소득 150% 이하",
       "중소기업 신규 취업자 (직전 해에 처음 취업): 총급여 6,000만원, 가구 중위소득 200% 이하",
       "소상공인 : 연매출 1억원, 가구 중위소득 150% 이하",
-      "본사가 서울이어도 창원에서 일하면 25%입니다",
+      "이 조건에 맞고 서울·인천·경기 밖에서 일하는 중소기업 직원은 25%입니다. 본사가 서울이어도 창원에서 일하면 됩니다",
+      "직장은 고용보험 기록으로, 중소기업인지는 전산 자료로 확인합니다. 전산에 없으면 회사가 발급받은 중소기업확인서를 내야 하고, 발급에는 1주일 넘게 걸립니다",
       "중소기업 우대형은 만기 한 달 전까지 중소기업에서 29개월 이상 일하고, 이직은 두 번까지여야 합니다. 모자라면 처음부터 6%로 다시 셈합니다",
       "가입한 뒤 폐업해도 우대형은 그대로입니다",
-      "지방 중소기업 직원의 25%는 2027년 1월 8일까지 직접 신청 해야 합니다. 놓치면 15%입니다",
-      "법이 정한 가입 기한은 2028년 12월 31일입니다",
+      "우대형 가운데 지방 중소기업 직원은 2027년 1월 8일까지 직접 신청 해야 25%를 받습니다. 놓치면 15%입니다", // '직원의 25%는 … 신청해야' 로 쓰면 직원 넷 가운데 하나로 읽힌다
+      "법이 정한 가입 기한은 2028년 말입니다",
       "청년도약계좌가 있는 사람(갈아타기는 아래), 직전 3년 안에 금융소득종합과세 대상(이자·배당 연 2,000만원 초과)이었던 사람",
       "일반형은 6% 그대로입니다. 우대형은 12%에서 15%로, 소득이 높아 기여금이 없던 사람은 6%로 저절로 오릅니다",
       "맞벌이 부부 둘만 살면 우대형의 가구 소득 기준이 중위소득 150%에서 200%로 올라갑니다",
@@ -176,10 +202,11 @@ describe("3) 정해진 것과 정해지지 않은 것", () => {
     for (const s of [
       "3년을 채우지 못하면 기여금을 받지 못합니다",
       "퇴직, 폐업, 3개월 이상 입원, 해외이주 때문이면 기여금과 비과세를 지킵니다",
-      "결혼, 출산, 집 구입은 아직 들어 있지 않습니다. 정부는 이런 사유를 넓히는 방안을 2027년 3월에 내놓기로 했습니다",
-      "미래적금 계좌를 열기 전에 해지하면 옮길 수 없고, 가입한 지 3년이 안 되었다면 도약계좌의 기여금과 비과세도 잃습니다",
+      "결혼, 출산, 집 구입은 아직 들어 있지 않습니다. 정부는 이런 사유를 넓히는 방안을 2027년 3월에 내놓을 계획입니다",
+      "1차와 2차 때는 나이와 소득이 조건에 맞으면 옮길 수 있었습니다", // 만 34세를 넘긴 도약계좌 가입자는 옮길 수 없다(금융위원회 87820 문답)
+      "미래적금 계좌를 열기 전에 해지하면 옮길 수 없고, 3년이 안 된 도약계좌는 기여금과 비과세도 잃습니다",
       "복무 중에도 가입하고, 장병내일준비적금과 함께 넣을 수 있습니다",
-      "3차 일반형은 소득이 없어도 됩니다",
+      "대학생과 무직 : 2차까지는 직전 해 소득이 있어야 했지만, 3차부터는 없어도 됩니다",
       "12개월 만에 해지했다면 6%가 4%가 됩니다",
       "도약계좌가 만기가 된 뒤에 가입할 수 있나요? — 2026년 규정으로는 안 됩니다. 첫 만기는 2028년 7월입니다",
     ]) expect(text, s).toContain(s);
@@ -228,6 +255,13 @@ describe("4) 제목·설명·카드·링크·출처", () => {
     expect(hasRow(guideSupplements["youth-3account-combination-2026"], ["미래적금", "3년", "기여금을 받지 못하고 이자에 세금이 붙음"])).toBe(true);
   });
 
+  it("글꼴 — 드문 글자 하나 때문에 90KB 파일을 더 받지 않는다(둘째 묶음부터)", () => {
+    const rare = new Set([...koreanSubsets.extraCharacters.slice(1).join("")]);
+    for (const [name, html] of [["이 글", `${guide.title} ${guide.description} ${full}`], ["도약계좌 글", `${koGuides.find((g) => g.slug === "youth-leap-account-2026")!.content} ${guideSupplements["youth-leap-account-2026"]}`]] as const) {
+      expect([...new Set(plain(html))].filter((ch) => rare.has(ch)), name).toEqual([]);
+    }
+  });
+
   it("출처는 공식 자료와 그것을 실은 기사뿐이고, 확인한 날이 적혀 있다", () => {
     const urls = [...full.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]);
     expect(urls.length).toBeGreaterThanOrEqual(18);
@@ -247,6 +281,8 @@ describe("4) 제목·설명·카드·링크·출처", () => {
   it("사이트 검색에서 카드 제목에 없는 말로도 찾고, 자주 묻는 질문이 FAQPage 로 읽힌다", () => {
     const words = searchIndex.find((e) => e.href === `/guides/${SLUG}`)!.keywords!.split("|");
     for (const w of ["청년미래적금 2027", "청년미래적금 우대형", "청년미래적금 갈아타기", "청년미래적금 대학생", "청년도약계좌 갈아타기"]) expect(words, w).toContain(w);
+    for (const q of ["청년미래적금", "청년미래적금 조건", "청년미래적금 신청기간", "청년미래적금 만기 수령액", "청년미래적금 갈아타기", "청년적금"]) expect(searchEntries(q)[0]?.href, q).toBe(`/guides/${SLUG}`);
+    for (const q of ["청년도약계좌 해지", "청년도약계좌 중도해지", "청년도약계좌 만기"]) expect(searchEntries(q)[0]?.href, q).toBe("/guides/youth-leap-account-2026");
     expect(extractGuideFaqs(full)).toHaveLength(6);
   });
 });

@@ -1102,7 +1102,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-18",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3425
+  "contentChars": 3433
  },
  {
   "slug": "credit-score-up-2026",

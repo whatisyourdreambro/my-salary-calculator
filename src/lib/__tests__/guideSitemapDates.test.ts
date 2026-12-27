@@ -330,7 +330,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "youth-housing-dream-1eok-2026": ["0fb126974cfb611b", "2026-12-25"],
   "youth-housing-dream-account-detail-2026": ["842c868d597e73f4", "2026-12-25"],
   "youth-investment-savings-tax-free-2026": ["a0d2da83cbdc697e", "2026-12-25"],
-  "youth-leap-account-2026": ["e0fcb672e6ec5ea0", "2026-12-27"],
+  "youth-leap-account-2026": ["30e89656275b4440", "2026-12-27"],
   "youth-monthly-rent-support-2026": ["e50999d8bb169bc3", "2026-12-25"],
   "youth-subscription-60points-2026": ["7e7a1f0acf1c7741", "2026-12-25"],
   "cpa-salary-table-2026": ["ee44d499c5a3174d", "2026-12-25"],
@@ -344,7 +344,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "salary-negotiation-real-scripts-2026": ["a10fd9b0d4260d24", "2026-12-26"],
   "salary-negotiation-script-2026": ["6ff81b8788e98bb3", "2026-12-27"],
   "salary-negotiation-secret": ["34e90b10005192b5", "2026-12-26"],
-  "youth-jump-account-2026": ["e00d626e5d3f5103", "2026-12-27"],
+  "youth-jump-account-2026": ["05fdb8d93d68ebe1", "2026-12-27"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);

@@ -92,12 +92,17 @@ const EARLY_STEPS: readonly (readonly [under: number, share: number, floor: numb
   [1, 0.1, 0.001], [3, 0.3, 0.003], [6, 0.5, 0.005], [9, 0.7, 0.005], [11, 0.8, 0.005], [Infinity, 0.9, 0.005],
 ];
 
-/** months 달을 넣고 해지했을 때의 이자(세금을 뗀 뒤) — 넣은 돈마다 기본금리 × 비율 × 지난 달/36 을 그 돈이 있던 기간만큼 준다 */
-export function earlyInterest(monthly: number, months: number): number {
+/**
+ * months 달을 넣고 해지했을 때의 이자(세금을 뗀 뒤) — 넣은 돈마다 기본금리 × 비율 × 지난 달/계약 달 을 그 돈이 있던 기간만큼 준다.
+ * 상품 안내의 '경과일수/계약일수' 에서 계약일수가 36개월 전체인지 그 돈을 넣은 날부터 만기까지인지는 적혀 있지 않다(뒤쪽이면 이자가 조금 많다).
+ * 그래서 글에는 어느 쪽이어도 맞는 말(월 50만원 1년이면 3만원이 안 됨)만 적는다.
+ */
+export function earlyInterest(monthly: number, months: number, termFromDeposit = false): number {
   let interest = 0;
   for (let held = 1; held <= months; held++) {
     const [, share, floor] = EARLY_STEPS.find(([under]) => held < under)!;
-    interest += (monthly * Math.max(floor, (RATE_BASE * share * held) / TERM_MONTHS) * held) / 12;
+    const term = termFromDeposit ? TERM_MONTHS - months + held : TERM_MONTHS;
+    interest += (monthly * Math.max(floor, (RATE_BASE * share * held) / term) * held) / 12;
   }
   return interest * AFTER_TAX;
 }

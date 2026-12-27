@@ -6,6 +6,9 @@
 //  - 3차 모집에서 정해지지 않은 것(날짜, 금리, 도약계좌 갈아타기, 우대형의 소득 연도, 지방 18개월 요건의 확정)은 정해지지 않았다고 적는다.
 //  - 이 글의 물음: 누가 드나, 얼마 받나, 언제 신청하나, 옮길까. 도약계좌를 계속 둘 때의 해지·부분 인출·만기는 youth-leap-account-2026,
 //    청약통장·ISA 와 나누기는 youth-3account-combination-2026 이 맡는다.
+//  - 갈아타기는 사실만 적고 권하지 않는다. "3년 안에 쓸 돈이면 옮기지 말라"는 틀린 말이다 — 도약계좌를 1년 넣고 1년 뒤에 돈이 필요하면
+//    도약계좌도 3년이 안 되어 기여금과 비과세를 잃으니, 옮기며 혜택까지 받아 두는 쪽이 낫다(2026-12-27 셈).
+//  - '엽니다'·'뗍니다' 는 쓰지 않는다. 두 글자가 드물어 하나마다 90KB 글꼴 파일을 더 받게 한다(src/app/fonts/korean-subsets.json — y27YouthSavings.test.ts 가 본다).
 //
 // 2026-12-27 직접 연 자료
 //  - 금융위원회 보도자료 88309(2차 결과·2027년 계획, 12-03)·88308(2027년 예산, 12-03 — 종전 '소득있는 청년 중…' 요건을 '가입요건 폐지')·87820(2차 절차와 문답, 09-30)·87726(두 통장 비교표, 09-16)·
@@ -30,9 +33,8 @@ const percentText = (rate: number) => (rate * 100).toFixed(1);
 const [plain, preferred, regional] = SAVINGS_KINDS;
 const bankSavings = 500_000 * TERM_MONTHS + ((500_000 * OUTSIDE_RATE) / 12) * 666 * (1 - 0.154);
 
-/** 월 50만원씩 12개월을 넣고 해지했을 때 — 이자는 천원에서 반올림, 기여금은 쌓였다가 사라지는 돈 */
-const earlyThousands = Math.round(earlyInterest(500_000, 12) / 1_000);
-const early = `${Math.floor(earlyThousands / 10)}만 ${earlyThousands % 10}천`;
+/** 월 50만원씩 12개월을 넣고 해지했을 때 — 이자는 만원에서 올림('3만원이 안 됩니다'), 기여금은 쌓였다가 사라지는 돈 */
+const early = Math.ceil(earlyInterest(500_000, 12) / 10_000);
 const lost = (percent: number) => (500_000 * 12 * percent) / 100;
 
 const breakdown = SAVINGS_MONTHLY.map((monthly) => {
@@ -56,10 +58,10 @@ ${breakdown}
 </tbody>
 </table>
 <p>넣은 돈과 기여금에 연 5% 단리가 붙는다고 셈했습니다. 이자에서 15.4%를 떼는 보통 적금으로 같은 돈을 받으려면 금리가 일반형은 연 ${percentText(equalTaxedRate(500_000, plain.percent))}%, 우대형은 ${percentText(equalTaxedRate(500_000, preferred.percent))}%, 지방 중소기업은 ${percentText(equalTaxedRate(500_000, regional.percent))}%여야 합니다.</p>
-<p>월 50만원을 3년 동안 연 ${(OUTSIDE_RATE * 100).toFixed(2)}%(2026년 10월 은행 예금 평균)로 모으면 세금을 떼고 ${inMan(bankSavings)}원입니다. 다른 금리는 <a href="/savings-interest-2026">적금 이자 계산기</a>로 셈해 보세요.</p>
+<p>월 50만원을 3년 동안 연 ${(OUTSIDE_RATE * 100).toFixed(2)}%(2026년 10월 은행 예금 평균)로 모으면 세금을 떼고 ${inMan(bankSavings)}원입니다. 다른 금리는 <a href="/savings-interest-2026">적금 이자 계산기</a>로 셈하세요.</p>
 
 <h2>은행별 금리</h2>
-<p>2026년에 이 적금을 판 14곳은 기본금리가 모두 연 5%이고 우대금리만 달랐습니다(은행연합회 12월 27일 공시).</p>
+<p>2026년에 이 적금을 판 14곳은 기본금리가 모두 연 5%이고 우대금리만 달랐습니다.</p>
 <ul>
 <li><strong>최고 8%</strong>: 농협, 신한, 우리, 하나, 기업, 국민은행, 우체국</li>
 <li><strong>최고 7%</strong>: 수협, iM, 부산, 광주, 전북, 경남은행, 카카오뱅크</li>
@@ -68,9 +70,9 @@ ${breakdown}
 
 <h2>신청 순서(2차 모집 기준)</h2>
 <ol>
-<li>은행 앱에서 평일 오전 9시~오후 6시 30분에 신청합니다. 일반소득자, 중소기업 재직자, 소상공인 가운데 하나를 고릅니다</li>
-<li>서민금융진흥원이 4주쯤 심사합니다. 서류는 따로 요청받았을 때만 냅니다</li>
-<li>가입할 수 있다는 안내를 받으면 2주 안에 계좌를 엽니다. 넘기면 가입할 수 없습니다</li>
+<li>은행 앱에서 평일 오전 9시~오후 6시 30분에 신청합니다. 카카오뱅크만 10만 명까지 받았습니다. 일반소득자, 중소기업 재직자, 소상공인 가운데 하나를 고릅니다</li>
+<li>서민금융진흥원이 4주쯤 심사합니다. 서류는 요청받았을 때만 냅니다</li>
+<li>가입할 수 있다는 안내를 받고 2주 안에 계좌를 만듭니다. 넘기면 가입할 수 없습니다</li>
 </ol>
 <p>소상공인은 신청하기 전에 소상공인확인서를 받아 두어야 하고, 7일쯤 걸립니다. 가입한 뒤 폐업해도 우대형은 그대로입니다.</p>
 
@@ -85,11 +87,11 @@ ${breakdown}
 ${switchRows}
 </tbody>
 </table>
-<p>1·2차 때의 규정으로 셈했고, 3차에서 옮길 수 있는지는 정해지지 않았습니다. 총급여 3,200만원인 사람이 월 50만원을 넣고, 두 통장이 모두 만기가 된 날에 견준 차이입니다. 금리는 기본금리만 썼습니다(도약계좌 3년까지 4.5%, 그 뒤 3%, 미래적금 5%). 돌려받은 돈은 연 ${(OUTSIDE_RATE * 100).toFixed(2)}% 예금에 둔다고 보았습니다.</p>
+<p>1·2차의 옮기는 규정과 2027년 기여금 비율로 셈했고, 3차에서 옮길 수 있는지는 정해지지 않았습니다. 총급여 3,200만원인 사람이 월 50만원을 넣고, 두 통장이 모두 만기가 된 날에 견준 차이입니다. 금리는 기본금리만 썼습니다(도약계좌 3년까지 4.5%, 그 뒤 3%, 미래적금 5%). 돌려받은 돈은 연 ${(OUTSIDE_RATE * 100).toFixed(2)}% 예금에 둔다고 보았습니다.</p>
 <p>우대형이면 언제 옮겨도 더 받고, 일반형은 차이가 작습니다. 월 70만원을 넣던 사람은 미래적금에 50만원까지만 들어갑니다. 1년을 낸 뒤 일반형으로 옮기면 ${inMan(-switchGain(700_000, 12, plain.percent))}원 적습니다.</p>
 <ul>
-<li>3년 안에 쓸 돈이라면 그대로 두세요. 옮기면 3년을 처음부터 셉니다</li>
-<li>결혼, 출산, 첫 집 구입을 앞두었다면 그대로 두세요. 도약계좌는 이때 해지해도 혜택을 지킵니다</li>
+<li>옮기면 그때까지 모은 돈은 기여금과 함께 돌려받고, 새로 넣는 돈은 3년을 다시 채워야 합니다</li>
+<li>도약계좌는 결혼, 출산, 첫 집(기준시가 5억원 이하) 구입 때 해지해도 혜택을 지킵니다. 미래적금은 아직 그렇지 않습니다</li>
 </ul>
 <p>1·2차에는 미래적금 신청, 가입 안내, 계좌 열기, 도약계좌 특별중도해지 순서였습니다. 돌려받은 돈을 미래적금에 한꺼번에 넣지는 못합니다. 도약계좌를 계속 둘 사람은 <a href="/guides/youth-leap-account-2026">도약계좌 만기와 해지 글</a>을 보세요.</p>
 
@@ -106,20 +108,20 @@ ${switchRows}
 <p><a href="/calc/smb-income-tax-break">중소기업 취업자 소득세 감면</a>도 확인하세요.</p>
 
 <h2>1년 만에 해지하면 남는 돈</h2>
-<p>월 50만원씩 12개월을 넣고 해지하면 원금 600만원에, 이자는 세금을 떼고 ${early}원쯤 붙습니다(카카오뱅크 기준). 쌓인 기여금은 사라집니다(일반형 ${inMan(lost(plain.percent))}원, 우대형 ${inMan(lost(preferred.percent))}원, 지방 중소기업 ${inMan(lost(regional.percent))}원). 돈이 모자란 달에는 해지하지 말고 납입을 쉬세요.</p>
+<p>월 50만원씩 12개월을 넣고 해지하면 원금 600만원에, 이자는 세금을 떼고 ${early}만원이 안 됩니다(카카오뱅크 기준). 쌓인 기여금은 사라집니다(일반형 ${inMan(lost(plain.percent))}원, 우대형 ${inMan(lost(preferred.percent))}원, 지방 중소기업 ${inMan(lost(regional.percent))}원). 돈이 모자란 달에는 해지하지 말고 납입을 쉬세요.</p>
 <p>퇴직, 폐업, 입원으로 혜택을 지키려면 6개월 안에 생긴 일이어야 하고, 은행에 특별해지사유신고서를 냅니다.</p>
 
 <h2>청년미래적금에 관해 자주 묻는 질문</h2>
 <ul>
-<li><strong>도약계좌를 이미 해지했는데 가입할 수 있나요?</strong> — 막는 규정은 찾지 못했습니다. 금융위원회는 도약계좌를 가진 사람과 5년 만기를 채운 사람이 안 된다고 답합니다. 신청하기 전에 1397(3번)에 물어보세요.</li>
+<li><strong>도약계좌를 이미 해지했는데 가입할 수 있나요?</strong> — 막는 규정은 찾지 못했습니다. 금융위원회는 도약계좌를 가진 사람과 5년 만기를 채운 사람이 안 된다고 답합니다. 신청 전에 1397(3번)에 물어보세요.</li>
 <li><strong>도약계좌가 만기가 된 뒤에 가입할 수 있나요?</strong> — 2026년 규정으로는 안 됩니다. 첫 만기는 2028년 7월입니다. 정부는 만기 뒤에 다른 청년 적금으로 이어 가는 방안을 2027년 3월에 발표할 계획입니다.</li>
 <li><strong>가입한 뒤 연봉이 오르거나 35세가 되면 어떻게 되나요?</strong> — 그대로 유지합니다. 소득과 나이는 가입할 때만 봅니다.</li>
-<li><strong>해지하면 다시 가입할 수 있나요?</strong> — 2개월 뒤부터 신청할 수 있습니다. 기여금 비율은 이미 가입했던 달만큼 줄어듭니다. 12개월 만에 해지했다면 6%가 4%가 됩니다.</li>
+<li><strong>해지하면 다시 가입할 수 있나요?</strong> — 2개월 뒤부터 모집 기간에 신청할 수 있습니다. 기여금 비율은 이미 가입했던 달만큼 줄어듭니다. 12개월 만에 해지했다면 6%가 4%가 됩니다.</li>
 <li><strong>부부가 각각 가입할 수 있나요?</strong> — 됩니다. 맞벌이 부부 둘만 살면 우대형의 가구 소득 기준이 중위소득 150%에서 200%로 올라갑니다.</li>
 <li><strong>다른 청년 적금과 함께 넣을 수 있나요?</strong> — 청년내일저축계좌, 장병내일준비적금, 지자체 통장과는 됩니다(그쪽 규정이 막으면 안 됩니다). 청년도약계좌와는 함께 가질 수 없습니다.</li>
 </ul>
-<p>청약통장, ISA와 나눠 넣는 방법은 <a href="/guides/youth-3account-combination-2026">청년 3종 조합 글</a>에 있습니다.</p>
-<p><em>출처: 금융위원회 <a href="https://www.fsc.go.kr/no010101/88309" target="_blank" rel="noopener noreferrer">2차 결과와 2027년 계획(12월 3일)</a>·<a href="https://www.fsc.go.kr/no010101/88308" target="_blank" rel="noopener noreferrer">2027년 예산</a>·<a href="https://www.fsc.go.kr/no010101/87820" target="_blank" rel="noopener noreferrer">2차 절차와 문답</a>·<a href="https://www.fsc.go.kr/no010101/87106" target="_blank" rel="noopener noreferrer">1차 절차와 문답</a>·<a href="https://www.fsc.go.kr/no010101/87726" target="_blank" rel="noopener noreferrer">도약계좌와 비교</a>·<a href="https://www.fsc.go.kr/no010101/87005" target="_blank" rel="noopener noreferrer">금리</a>·<a href="https://www.fsc.go.kr/no010101/87201" target="_blank" rel="noopener noreferrer">납입을 쉬는 달</a>·<a href="https://www.fsc.go.kr/no010101/87496" target="_blank" rel="noopener noreferrer">1차 결과</a>·<a href="https://www.fsc.go.kr/no010101/83729" target="_blank" rel="noopener noreferrer">도약계좌 기여금</a>·<a href="https://www.fsc.go.kr/no010101/80198" target="_blank" rel="noopener noreferrer">도약계좌 시작(2023년)</a>, 재정경제부 <a href="https://biz.sbs.co.kr/article/20000354290" target="_blank" rel="noopener noreferrer">2027년 요건표(SBS Biz 12월 22일)</a>, 서민금융진흥원 <a href="https://www.gukjenews.com/news/articleView.html?idxno=3791699" target="_blank" rel="noopener noreferrer">지방 25% 신청(국제뉴스 12월 24일)</a>·<a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=517196" target="_blank" rel="noopener noreferrer">2027년 안내 그림</a>·<a href="https://noti.kinfa.or.kr/" target="_blank" rel="noopener noreferrer">누리집 이용 시간</a>, <a href="https://www.opm.go.kr/opm/news/press-release.do?mode=view&amp;articleNo=164505" target="_blank" rel="noopener noreferrer">국무조정실 청년 적금 개선(12월 11일)</a>, <a href="https://portal.kfb.or.kr/compare/receiving_youth_future_2.php" target="_blank" rel="noopener noreferrer">은행연합회 금리 공시</a>, <a href="https://www.kakaobank.com/products/youthFutureSavings" target="_blank" rel="noopener noreferrer">카카오뱅크 상품 안내</a>, <a href="https://www.bok.or.kr/portal/bbs/B0000501/view.do?nttId=11066953&amp;menuNo=201264" target="_blank" rel="noopener noreferrer">한국은행 10월 평균금리</a>, <a href="https://www.mohw.go.kr/menu.es?mid=a10708010900" target="_blank" rel="noopener noreferrer">보건복지부 중위소득</a>, <a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer">2027년 시행 조세특례제한법 제91조의25·제129조의2</a>, <a href="https://www.law.go.kr/법령/조세특례제한법시행령/제93조의11" target="_blank" rel="noopener noreferrer">같은 법 시행령 제93조의11</a> — 2026년 12월 27일 확인</em></p>
+<p>청약통장, ISA와 나눠 넣기는 <a href="/guides/youth-3account-combination-2026">청년 3종 조합 글</a>에 있습니다.</p>
+<p><em>출처: 금융위원회 <a href="https://www.fsc.go.kr/no010101/88309" target="_blank" rel="noopener noreferrer">2차 결과와 2027년 계획(12월 3일)</a>·<a href="https://www.fsc.go.kr/no010101/88308" target="_blank" rel="noopener noreferrer">2027년 예산</a>·<a href="https://www.fsc.go.kr/no010101/87820" target="_blank" rel="noopener noreferrer">2차 절차와 문답</a>·<a href="https://www.fsc.go.kr/no010101/87106" target="_blank" rel="noopener noreferrer">1차 절차와 문답</a>·<a href="https://www.fsc.go.kr/no010101/87726" target="_blank" rel="noopener noreferrer">도약계좌와 비교</a>·<a href="https://www.fsc.go.kr/no010101/87005" target="_blank" rel="noopener noreferrer">금리</a>·<a href="https://www.fsc.go.kr/no010101/87201" target="_blank" rel="noopener noreferrer">납입을 쉬는 달</a>·<a href="https://www.fsc.go.kr/no010101/87496" target="_blank" rel="noopener noreferrer">1차 결과</a>·<a href="https://www.fsc.go.kr/no010101/83729" target="_blank" rel="noopener noreferrer">도약계좌 기여금</a>·<a href="https://www.fsc.go.kr/no010101/80198" target="_blank" rel="noopener noreferrer">도약계좌 시작</a>, 재정경제부 <a href="https://biz.sbs.co.kr/article/20000354290" target="_blank" rel="noopener noreferrer">2027년 요건표(SBS Biz)</a>, 서민금융진흥원 <a href="https://www.gukjenews.com/news/articleView.html?idxno=3791699" target="_blank" rel="noopener noreferrer">지방 25% 신청(국제뉴스)</a>·<a href="https://www.pinpointnews.co.kr/news/articleView.html?idxno=517196" target="_blank" rel="noopener noreferrer">안내 그림</a>·<a href="https://noti.kinfa.or.kr/" target="_blank" rel="noopener noreferrer">누리집 이용 시간</a>, <a href="https://www.opm.go.kr/opm/news/press-release.do?mode=view&amp;articleNo=164505" target="_blank" rel="noopener noreferrer">국무조정실 청년 적금 개선</a>, <a href="https://portal.kfb.or.kr/compare/receiving_youth_future_2.php" target="_blank" rel="noopener noreferrer">은행연합회 금리 공시</a>, <a href="https://www.kakaobank.com/products/youthFutureSavings" target="_blank" rel="noopener noreferrer">카카오뱅크 상품 안내</a>, <a href="https://www.bok.or.kr/portal/bbs/B0000501/view.do?nttId=11066953&amp;menuNo=201264" target="_blank" rel="noopener noreferrer">한국은행 평균금리</a>, <a href="https://www.mohw.go.kr/menu.es?mid=a10708010900" target="_blank" rel="noopener noreferrer">보건복지부 중위소득</a>, <a href="https://www.law.go.kr/법령/조세특례제한법/(22152,20261222)" target="_blank" rel="noopener noreferrer">2027년 시행 조세특례제한법 제91조의25·제129조의2</a>, <a href="https://www.law.go.kr/법령/조세특례제한법시행령/제93조의11" target="_blank" rel="noopener noreferrer">같은 법 시행령 제93조의8·제93조의11</a> — 2026년 12월 27일 확인</em></p>
 `;
 
 export const guideSupplementsYouth2027: Record<string, string> = {
