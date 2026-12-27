@@ -28,7 +28,6 @@ import { pick, plot as draw, rowsOf, unitOf, type Plot } from "@/lib/simpleCalcu
 import { loadCalculatorCompute, type CalculatorBatch } from "@/lib/simpleCalculators/computeLoader";
 import { CalcResultAd } from "./AdPlacement";
 import ResultSharePanel from "./ResultSharePanel";
-import { SITE_CONFIG } from "@/lib/seo";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 import { useShow } from "@/hooks/useShow";
 import { isValidCalculationNumber } from "@/lib/calculationMeasurement";
@@ -84,6 +83,9 @@ const compactKo = (v: number): string | null => {
  if (eok > 0) return `${sign}${eok}억${man > 0 ? ` ${man.toLocaleString("ko-KR")}만` : ""}`;
  return `${sign}${man.toLocaleString("ko-KR")}만`;
 };
+
+/** SITE_CONFIG.url 과 같은 값(시험이 본다). seo.ts 를 가져오면 회사 설명 판정에 쓰는 공공기관 보수 자료 8KB 가 202쪽 스크립트에 딸려 온다 */
+const SITE = "https://www.moneysalary.com";
 
 /** 칸 오른쪽에 뜨는 범위 — "0~50%", "1개월 이상" */
 const rangeMessage = ({ min, max, suffix = "" }: FieldView): string => {
@@ -248,7 +250,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  }, [measurementResultRef]);
 
  // 기존 ?v= 링크는 위에서 읽되 새 공유 URL은 입력 없는 공용 페이지로 고정한다.
- const shareUrl = `${SITE_CONFIG.url}/calc/${slug}`;
+ const shareUrl = `${SITE}/calc/${slug}`;
 
  // 결과 카드 캡처 → 인스타·시스템 공유에서 이미지 파일로 전송
  const getShareImage = async (): Promise<Blob | null> => {
@@ -452,7 +454,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
 
  {resultValid ? <ResultSharePanel
  resultKey={resultSnapshot}
- pageUrl={`${SITE_CONFIG.url}/calc/${slug}`}
+ pageUrl={`${SITE}/calc/${slug}`}
  pageTitle={`${calc.title} | 머니샐러리`}
  pageDescription={calc.description}
  previewDescription="아래 결과 문구와 이미지에 표시된 내용을 공개해도 되는지 확인해 주세요. 이미지는 이 기기에서 준비하며, 링크와 링크 미리보기 이미지에는 입력값을 넣지 않습니다. 링크로 입력 조건을 복원할 수 없습니다."

@@ -1,7 +1,7 @@
 // 마지막 광고 아래 표의 값이 계산기 자료와 같은지 대조한다 (2026-12-25)
 import { html as seollalArticle } from "@/components/calc-articles/holiday-bonus";
 import { describe, expect, it } from "vitest";
-import { CALC_AFTER_ADS_FACTS } from "@/components/CalcAfterAdsLink";
+import { CALC_AFTER_ADS_FACTS } from "@/components/calc-after/all";
 import { OPI_LATEST } from "@/app/calc/samsung-bonus/opiData";
 import { BONUS_SEASON_ROWS } from "@/data/bonusSeason2027";
 import { HOLIDAYS } from "@/lib/koreanHolidays";

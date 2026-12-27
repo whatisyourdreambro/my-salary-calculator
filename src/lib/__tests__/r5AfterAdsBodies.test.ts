@@ -16,11 +16,9 @@ vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));
 
 import nextConfig from "../../../next.config.mjs";
 import CalcAfterAdsBody from "@/components/CalcAfterAdsBody";
-import CalcAfterAdsLink, {
-  CALC_AFTER_ADS_FACTS,
-  CALC_AFTER_ADS_LINKS,
-  calcAfterAdsBodySlugFor,
-} from "@/components/CalcAfterAdsLink";
+import CalcAfterAdsLink, { calcAfterAdsBodySlugFor } from "@/components/CalcAfterAdsLink";
+import LinksView from "@/components/calc-after/LinksView";
+import { CALC_AFTER_ADS_FACTS, CALC_AFTER_ADS_LINKS, calcAfterAdsFactsFor, calcAfterAdsLinkFor } from "@/components/calc-after/all";
 import { allCalculators, getCalculatorBySlug, toClientCalculator } from "@/lib/simpleCalculators";
 import { CALC_AFTER_ADS_BODIES } from "@/lib/simpleCalculators/afterAdsBodies";
 import { CALC_AFTER_ADS_BODY_SLUGS } from "@/lib/simpleCalculators/afterAdsBodySlugs";
@@ -34,7 +32,9 @@ const BODIES: Readonly<Record<string, Body>> = CALC_AFTER_ADS_BODIES;
 
 const render = (pathname: string | null) => {
   nav.pathname = pathname;
-  return renderToStaticMarkup(createElement(CalcAfterAdsLink));
+  const links = calcAfterAdsLinkFor(pathname), facts = calcAfterAdsFactsFor(pathname);
+  // 글이 있는 쪽은 자기 글만 next/dynamic 으로 받는다 — 여기서는 같은 그림(LinksView)에 글을 바로 넣어 본다
+  return renderToStaticMarkup(links || facts ? createElement(LinksView, { links, facts }) : createElement(CalcAfterAdsLink));
 };
 
 const H1 = [
@@ -209,7 +209,9 @@ describe("화면", () => {
     expect(src).not.toMatch(/from "@\/lib\/simpleCalculators"/);
     expect(src).not.toMatch(/from "@\/lib\/bonusHome\/opActuals"/);
     const at = src.indexOf("{bodySlug && <CalcAfterAdsBody slug={bodySlug} />}");
-    expect(at).toBeGreaterThan(src.indexOf("{items?.map("));
+    expect(at).toBeGreaterThan(src.indexOf("{Lines && <Lines />}"));
+    const view = read("src/components/calc-after/LinksView.tsx");
+    expect(view.indexOf("{items?.map(")).toBeGreaterThan(view.indexOf("{facts && ("));
     expect(src.slice(at).replace(/\s+/g, "")).toBe("{bodySlug&&<CalcAfterAdsBodyslug={bodySlug}/>}</>);}");
   });
 
@@ -280,7 +282,7 @@ describe("레지스트리 전체 — 항목이 없는 /calc 쪽은 빈 출력", 
 
 describe("레지스트리 전체 — 대상·문구 규칙", () => {
   it("한 경로는 목록에 한 번만 적는다 — Map 은 뒤 항목이 앞 항목을 말없이 덮어 표나 링크 줄이 사라진다", () => {
-    const src = read("src/components/CalcAfterAdsLink.tsx").replace(/\r\n/g, "\n");
+    const src = read("src/components/calc-after/all.ts").replace(/\r\n/g, "\n");
     for (const [name, map] of [["CALC_AFTER_ADS_LINKS", CALC_AFTER_ADS_LINKS], ["CALC_AFTER_ADS_FACTS", CALC_AFTER_ADS_FACTS]] as const) {
       const start = src.indexOf(`export const ${name}`);
       const block = src.slice(start, src.indexOf("\n]);", start));

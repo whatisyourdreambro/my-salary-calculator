@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { computeDivisionPool, defaultDivisionCounts, defaultDivisionRatios } from "@/app/calc/samsung-bonus/model";
-import { calcAfterAdsLinkFor } from "@/components/CalcAfterAdsLink";
+import { calcAfterAdsLinkFor } from "@/components/calc-after/all";
 import { html as hdArticle } from "@/components/calc-articles/hd-hyundai-bonus";
 import { BONUS_PROFILES } from "@/data/bonusData";
 

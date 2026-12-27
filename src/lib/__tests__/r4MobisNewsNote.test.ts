@@ -3,7 +3,7 @@
 // - 공개 출처만: 매체·날짜('… 보도에 따르면')와 DART 공시. URL 은 CalcNewsNote.tsx 주석에 둔다(운영자 규칙 2026-10-08).
 // - 날짜를 박은 요약이고 결과 예측·약속 문장은 쓰지 않는다.
 import { describe, expect, it } from "vitest";
-import { CALC_NEWS_NOTES, calcNewsNoteFor } from "@/components/CalcNewsNote";
+import { CALC_NEWS_NOTES, calcNewsNoteFor } from "@/components/calc-after/all";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 
 const ROUTE = "/calc/hyundai-mobis-bonus";

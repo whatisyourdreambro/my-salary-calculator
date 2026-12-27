@@ -75,9 +75,9 @@ const PAGE_DIRS = [
   "src/app/chuseok-bonus-2026",
   "src/app/samsung-negotiation-2026",
   "src/lib/bonusHome",
+  "src/components/calc-after", // 계산기 마지막 광고 아래의 보도 요약·링크 줄(2026-12-27 쪽마다 한 파일)
 ];
 const PAGE_MODULES = [
-  "src/components/CalcNewsNote.tsx",
   "src/data/bonusAnnouncements.ts",
   "src/data/opiAnnouncement.ts",
   "src/data/bonusData.ts",

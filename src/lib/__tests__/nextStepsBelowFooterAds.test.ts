@@ -64,6 +64,13 @@ vi.mock("@/hooks/useSharePageContext", () => ({
   }),
 }));
 
+// 보도 요약은 쪽마다 자기 글만 next/dynamic 으로 받는다 — 여기서는 같은 그림에 글을 바로 넣어 자리만 본다
+vi.mock("@/components/CalcNewsNote", async () => {
+  const { default: NewsView } = await import("@/components/calc-after/NewsView");
+  const { calcNewsNoteFor: noteFor } = await import("@/components/calc-after/all");
+  return { default: () => { const item = noteFor(location.pathname); return item ? createElement(NewsView, { item }) : null; } };
+});
+
 import Table2026Layout from "@/app/table/2026/layout";
 import Table2027Layout from "@/app/table/2027/layout";
 import CalcLayout from "@/app/calc/layout";
@@ -72,7 +79,7 @@ import EnglishLayout from "@/app/en/layout";
 import { salaryTableFromPath } from "@/components/SalaryTableNextStepsFromPath";
 import { englishToolSlugFromPath } from "@/components/english/EnglishAfterAdsLinks";
 import { getTopicNextSteps, TOPIC_NEXT_STEPS } from "@/lib/topicNextSteps";
-import { calcNewsNoteFor } from "@/components/CalcNewsNote";
+import { calcNewsNoteFor } from "@/components/calc-after/all";
 import { ENGLISH_TOOLS } from "@/lib/englishTools";
 
 const BODY = 'data-test="page-body"';

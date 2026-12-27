@@ -7,7 +7,9 @@ import { describe, expect, it, vi } from "vitest";
 const nav = vi.hoisted(() => ({ pathname: null as string | null }));
 vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));
 
-import CalcAfterAdsLink, { CALC_AFTER_ADS_FACTS } from "@/components/CalcAfterAdsLink";
+import CalcAfterAdsLink from "@/components/CalcAfterAdsLink";
+import LinksView from "@/components/calc-after/LinksView";
+import { CALC_AFTER_ADS_FACTS, calcAfterAdsFactsFor, calcAfterAdsLinkFor } from "@/components/calc-after/all";
 import {
   SAMSUNG_DS_OP_2026,
   SAMSUNG_OP,
@@ -22,7 +24,9 @@ import {
 
 const render = (pathname: string) => {
   nav.pathname = pathname;
-  return renderToStaticMarkup(createElement(CalcAfterAdsLink));
+  const links = calcAfterAdsLinkFor(pathname), facts = calcAfterAdsFactsFor(pathname);
+  // 글이 있는 쪽은 자기 글만 next/dynamic 으로 받는다 — 여기서는 같은 그림(LinksView)에 글을 바로 넣어 본다
+  return renderToStaticMarkup(links || facts ? createElement(LinksView, { links, facts }) : createElement(CalcAfterAdsLink));
 };
 const t = (millionWon: number) => `${toTril1(millionWon)}조원`;
 

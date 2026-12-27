@@ -15,7 +15,7 @@ import { GUIDE_SITEMAP_ONLY_REVISED } from "@/lib/guideSitemapDates";
 import { SAMSUNG_DS_NEWS_SLUG, semiconductorBonusNews202610Guides } from "@/lib/guides/semiconductor-bonus-news-2026-10";
 import { isReleaseHeldBack } from "@/lib/guideReleaseHoldback";
 import { getGuideRelatedCalcs } from "@/lib/crossLink";
-import { calcNewsNoteFor } from "@/components/CalcNewsNote";
+import { calcNewsNoteFor } from "@/components/calc-after/all";
 import { computeDivisionPool, defaultDivisionCounts, defaultDivisionRatios, FIXED_OPI1_RATE, REFERENCE_SALARY } from "@/app/calc/samsung-bonus/model";
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), "utf8");

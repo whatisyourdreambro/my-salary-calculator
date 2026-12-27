@@ -37,7 +37,7 @@ const PAGE_FILES = [
   ...readdirSync(resolve(ROOT, "src/app/calc"))
     .filter((d) => /bonus/.test(d) && statSync(resolve(ROOT, "src/app/calc", d)).isDirectory())
     .flatMap((d) => walk(`src/app/calc/${d}`)),
-  "src/components/CalcNewsNote.tsx",
+  ...walk("src/components/calc-after"),
   "src/data/bonusData.ts",
   "src/data/bonusCalcHub.ts",
 ].sort();

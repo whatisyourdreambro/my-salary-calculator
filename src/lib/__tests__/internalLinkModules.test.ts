@@ -30,7 +30,7 @@ const MODULES: Record<string, string[]> = {
   // 2026-09-12 S2-2: 회사 표 '연 실수령' 셀 → /salary 리포트 hop (행당 1, 높이 0)
   "src/components/CompanySalaryTable.tsx": ["company-salary-net"],
   // 2026-10-09 삼성 DS 특별성과급 세부안 보도 요약 — calc/layout 맨 끝(모든 광고 아래), 새 글 링크 1개
-  "src/components/CalcNewsNote.tsx": ["calc-news-note"],
+  "src/components/calc-after/NewsView.tsx": ["calc-news-note"],
   // 2026-12-26 계산기별 글(CalcArticle, 광고 아래)과 회사 쪽의 성과급 한 문단
   "src/components/calc-articles/ArticleBody.tsx": ["calc-article"],
   "src/components/CompanyBonusLine.tsx": ["company-bonus-line"],
@@ -43,7 +43,7 @@ const MODULES: Record<string, string[]> = {
   "src/components/BigCompanyRankingMore.tsx": ["ranking-more"],
   // 2026-11-18 R5 AFTERADS(RL-29·RL-30, 10월 S18·CS-27 재착지) — calc/layout 의 CalcNewsNote 뒤·TopicNextSteps 앞(모든 광고 아래)
   // 페이지별 링크 줄과 같은 자리의 공식 기준표
-  "src/components/CalcAfterAdsLink.tsx": ["calc-after-ads", "calc-after-ads-facts"],
+  "src/components/calc-after/LinksView.tsx": ["calc-after-ads", "calc-after-ads-facts"],
   // 2026-11-18 R5 AFTERADS(RL-52, 10월 MI-14) — /guides 인덱스 PageFooterAds·보강·공유 뒤 주제별 허브 7곳
   "src/components/GuideIndexHubLinks.tsx": ["guides-hub-links"],
   // 2026-11-18 R5 AFTERADS(RL-52, 10월 MI-15) — 주제 허브 3곳 MultiplexAd·공유 뒤 새로 추가된 계산기·안내
@@ -122,14 +122,14 @@ const P1_FOLLOW_UP_FILES: Record<string, string[]> = {
   "/calc/samsung-bonus": [
     "src/app/calc/samsung-bonus/page.tsx",
     "src/app/calc/samsung-bonus/shared.tsx", // ResultNextLinks — onClick 직접 계측
-    "src/components/CalcNewsNote.tsx", // 2026-10-09 calc/layout 맨 끝 보도 요약(data-msy-module)
-    "src/components/CalcAfterAdsLink.tsx", // 2026-11-18 R5 AFTERADS(RL-31·RL-32) calc/layout 보도 요약 뒤 영업이익표·링크 줄(data-msy-module)
+    "src/components/calc-after/NewsView.tsx", // 2026-10-09 calc/layout 맨 끝 보도 요약(data-msy-module)
+    "src/components/calc-after/LinksView.tsx", // 2026-11-18 R5 AFTERADS(RL-31·RL-32) calc/layout 보도 요약 뒤 영업이익표·링크 줄(data-msy-module)
     "src/components/RelatedCalculators.tsx",
     "src/components/EditorialTrustNote.tsx", // 2026-11-01 G4 calc/layout 맨 끝 확인 방법 상자(data-msy-module)
   ],
   "/calc/bonus-calculators": [
     "src/app/calc/bonus-calculators/page.tsx",
-    "src/components/CalcAfterAdsLink.tsx", // 2026-11-18 R5 AFTERADS(RL-32) 마지막 광고 아래 실지급률 리포트 줄(data-msy-module)
+    "src/components/calc-after/LinksView.tsx", // 2026-11-18 R5 AFTERADS(RL-32) 마지막 광고 아래 실지급률 리포트 줄(data-msy-module)
     "src/components/RelatedCalculators.tsx",
   ],
   "/salary-db/[id]": [

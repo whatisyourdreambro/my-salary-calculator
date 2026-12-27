@@ -1,4 +1,5 @@
 // 간이 계산기 202종의 새 화면 (2026-12-27, 구역 D) — 막대 눈금, 결과 그림, 서버가 그린 첫 화면
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
@@ -10,6 +11,7 @@ import SimpleCalculatorArticle, { SimpleCalculatorHeader } from "@/components/Si
 import SimpleCalculatorView from "@/components/SimpleCalculatorView";
 import { isValidCalculationNumber } from "@/lib/calculationMeasurement";
 import { allCalculators, defaultInputsOf, toClientCalculator } from "@/lib/simpleCalculators";
+import { SITE_CONFIG } from "@/lib/seo";
 import { fieldHint, fieldViews } from "@/lib/simpleCalculators/fieldView";
 import { PICTURES, pictureOf, readPicture } from "@/lib/simpleCalculators/pictures";
 import { pick, plot, rowsOf, under, unitOf, type Scale } from "@/lib/simpleCalculators/pictureMath";
@@ -100,6 +102,15 @@ describe("결과 그림", () => {
     // 단위나 이름이 바뀐 답은 같은 선에 섞지 않는다
     expect(plot((x) => (x < 2 ? answer(x) : { primary: { label: "답", value: x, suffix: "개월" } }), [0, 4, 1], 1, answer(1))!.line).toBe("M0 100L25 0");
     expect(under("M0 50L10 20M60 5L70 5")).toBe("M0 100L0 50L10 20L10 100ZM60 100L60 5L70 5L70 100Z");
+  });
+});
+
+describe("첫 스크립트", () => {
+  it("화면은 seo·structuredData·레지스트리를 가져오지 않고, 주소는 SITE_CONFIG 와 같다", () => {
+    const view = readFileSync("src/components/SimpleCalculatorView.tsx", "utf8");
+    expect(view).not.toMatch(/from "@\/lib\/(seo|structuredData|simpleCalculators)"/);
+    expect(view).not.toMatch(/import (?!type)[^;]*simpleCalculators\/(pictures|fieldView)"/);
+    expect(view).toContain(`const SITE = "${SITE_CONFIG.url}";`);
   });
 });
 

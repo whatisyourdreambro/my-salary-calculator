@@ -9,7 +9,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@/components/AppLink", () => ({ default: (props: AnchorHTMLAttributes<HTMLAnchorElement>) => createElement("a", props) }));
 
 import { CALC_ARTICLES } from "@/components/CalcArticle";
-import { CALC_NEWS_NOTES } from "@/components/CalcNewsNote";
+import { CALC_NEWS_NOTES } from "@/components/calc-after/all";
 import { fitPhoneTables } from "@/lib/phoneTables";
 import { getCalculatorBySlug } from "@/lib/simpleCalculators";
 

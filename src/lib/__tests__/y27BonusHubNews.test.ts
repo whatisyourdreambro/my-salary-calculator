@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { BONUS_CALCS, BONUS_NEWS_2026 } from "@/data/bonusCalcHub";
-import { CALC_NEWS_NOTES } from "@/components/CalcNewsNote";
+import { CALC_NEWS_NOTES } from "@/components/calc-after/all";
 
 const read = (p: string) => readFileSync(p, "utf-8").replace(/\r\n/g, "\n");
 
