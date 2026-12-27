@@ -164,28 +164,17 @@ describe("calculation result/error accessibility (offline hook and element fixtu
       note: note ? text(note) : null, noteRole: note?.props.role };
   }
   // Stage s2 sweep repair (2026-11-02): a message the last valid card did not show (zero divisor status, model-invalid
-  // explanation, a note only the edited input has) is no longer added as a note block under the kept '—' rows. It sits right
-  // under the value, and an invisible copy of the last valid card below the value (≈ slot, gap, rows, note) shares its grid
-  // cell, so the card keeps the valid height and the CalcResultAd below it does not move down.
+  // explanation, a note only the edited input has) must not make the card taller than the valid one, because the CalcResultAd lies
+  // right below it. Since 2026-12-27 the card has a picture box of a fixed height under the value; the message takes the picture's
+  // place there, every other line keeps its place ('—', the last valid note invisible).
   function messageShape(tree: unknown) {
-    const elementsOf = (value: unknown) => [value].flat(Infinity).filter((child): child is Element => Boolean(child) && typeof child === "object" && "props" in (child as object));
     const section = nodes(tree).find(node => node.props["aria-label"] === "현재 조건의 계산 결과")!;
-    const children = elementsOf(section.props.children);
-    const grid = children.find(node => node.type === "div" && node.props.className === "grid");
-    if (!grid) return null;
-    const [message, reserve, ...rest] = elementsOf(grid.props.children);
-    const parts = elementsOf(reserve.props.children);
-    const rowsBlock = parts.find(node => node.type === "div" && String(node.props.className).includes("border-t"));
-    const rows = rowsBlock ? nodes(rowsBlock.props.children).filter(node => String(node.props.className).startsWith("flex flex-wrap"))
-      .map(node => (node.props.children as Element[]).map(span => text(span).trim())) : [];
-    return { elements: children.length, gridIndex: children.indexOf(grid), extra: rest.length, value: text(children[2]).trim(),
-      message: text(message), messageTag: message.type, messageRole: message.props.role, messageClass: String(message.props.className),
-      reserveHidden: reserve.props["aria-hidden"], reserveClass: String(reserve.props.className),
-      reserveClasses: parts.map(node => String(node.props.className)), reserveText: parts.filter(node => node !== rowsBlock).map(node => text(node).trim()),
-      labels: rows.map(([label]) => label), values: rows.map(([, value]) => value) };
+    const box = nodes(section.props.children).find(node => String(node.props.className).includes("min-h-[4.5rem]"))!;
+    const note = nodes(section.props.children).find(node => String(node.props.className).startsWith("mt-5 pt-5"));
+    const message = nodes(box.props.children).find(node => node.type === "p" && !node.props["aria-hidden"]);
+    return { message: message ? text(message) : null, role: message?.props.role, picture: nodes(box.props.children).some(node => String(node.props.className).startsWith("h-[4.5rem]")),
+      noteHidden: note ? String(note.props.className).includes("invisible") : null };
   }
-  // The valid card's elements below the value, in order: ≈ line, gap, rows block, note — the overlay copies these classes.
-  const VALID_BELOW_VALUE = ["mt-2 text-sm text-primary-foreground", "mb-6", "border-t border-white/20 pt-5 space-y-2", "mt-5 pt-5 border-t border-white/20 text-xs text-white/85 leading-relaxed"];
   it("invalid states keep the same result row count, labels from the last valid result and the note slot", async () => {
     fixture.load.mockResolvedValue(shapeCompute); let tree = render(shapeView); await Promise.resolve(); tree = render(shapeView);
     const valid = resultShape(tree);
@@ -202,7 +191,7 @@ describe("calculation result/error accessibility (offline hook and element fixtu
       const editing = resultShape(tree);
       expect(editing, `${id}=${raw}`).toMatchObject({ elements: valid.elements, value, approx: "—", approxHidden: "true", labels: valid.labels, values: ["—", "—"], rowsHidden: "true", note });
       expect(editing.noteRole, `${id}=${raw}`).toBe(role);
-      expect(messageShape(tree), `${id}=${raw}`).toBeNull();
+      expect(messageShape(tree), `${id}=${raw}`).toMatchObject({ message: null, noteHidden: false });
       expect(announcement(tree, "simple")).toBe("");
       change(tree, `accessible-fixture${id}`, id === "amount" ? "600000" : "12"); tree = render(shapeView);
       expect(resultShape(tree)).toEqual(valid);
@@ -213,31 +202,22 @@ describe("calculation result/error accessibility (offline hook and element fixtu
     change(tree, "accessible-fixtureamount", ""); tree = render(shapeView);
     expect(resultShape(tree)).toMatchObject({ elements: small.elements, approx: null, labels: small.labels, values: ["—", "—"] });
   });
-  it("a message the valid card did not show overlays an invisible copy of the valid card instead of adding a note block", async () => {
+  it("a message the valid card did not show takes the picture's place; every other line of the valid card stays", async () => {
     fixture.load.mockResolvedValue(shapeCompute); let tree = render(shapeView); await Promise.resolve(); tree = render(shapeView);
-    const valid = resultShape(tree);
-    const validSection = nodes(tree).find(node => node.props["aria-label"] === "현재 조건의 계산 결과")!;
-    const validChildren = [validSection.props.children].flat(Infinity).filter((child): child is Element => Boolean(child) && typeof child === "object" && "props" in (child as object));
-    expect(validChildren.slice(3).map(node => String(node.props.className))).toEqual(VALID_BELOW_VALUE);
+    const valid = resultShape(tree); expect(messageShape(tree)).toMatchObject({ message: null, noteHidden: false });
     const cases = [
       // 0 divisor: the status (role=status) sits right under the value; the zero-input verdict label ('판정: 큼') is not shown
       { raw: "0", message: "0으로 입력된 항목(기간)이 있어 계산할 수 없습니다. 0보다 큰 값을 입력해 주세요.", role: "status" },
-      // model-invalid result with secondary: [] — its explanation takes the place of the '—' rows instead of being added below
+      // model-invalid result with secondary: [] — its explanation is shown, the rows of the valid card stay
       { raw: "600", message: "기간을 599개월 이하로 입력해 주세요.", role: undefined },
     ];
     for (const { raw, message, role } of cases) {
       change(tree, "accessible-fixturemonths", raw); tree = render(shapeView);
-      const shape = messageShape(tree)!;
-      expect(shape, `months=${raw}`).toMatchObject({ elements: 4, gridIndex: 3, extra: 0, value: "입력값 확인", message, messageTag: "p", reserveHidden: "true",
-        reserveClasses: VALID_BELOW_VALUE, reserveText: ["—", "", "예시 계산입니다."], labels: valid.labels, values: ["—", "—"] });
-      expect(shape.messageRole, `months=${raw}`).toBe(role);
-      expect(shape.messageClass).toBe("col-start-1 row-start-1 mt-2 text-xs leading-relaxed text-white/85");
-      expect(shape.reserveClass).toBe("invisible col-start-1 row-start-1");
-      // nothing else below the value: no visible '—' line, rows or note block next to the overlay
-      expect(resultShape(tree)).toMatchObject({ approx: null, labels: [], note: null });
+      expect(resultShape(tree), `months=${raw}`).toMatchObject({ elements: valid.elements, value: "입력값 확인", approx: "—", approxHidden: "true", labels: valid.labels, values: ["—", "—"], rowsHidden: "true", note: valid.note });
+      expect(messageShape(tree), `months=${raw}`).toEqual({ message, role, picture: false, noteHidden: true });
       expect(announcement(tree, "simple")).toBe("");
       change(tree, "accessible-fixturemonths", "12"); tree = render(shapeView);
-      expect(resultShape(tree)).toEqual(valid); expect(messageShape(tree)).toBeNull();
+      expect(resultShape(tree)).toEqual(valid); expect(messageShape(tree)).toMatchObject({ message: null, noteHidden: false });
     }
   });
   // Like loan-total-interest and cagr-quick: one row and no note in the valid view, where B08 added a whole note block.
@@ -250,13 +230,13 @@ describe("calculation result/error accessibility (offline hook and element fixtu
     const wrapper = SimpleCalculatorView({ slug: "plain-fixture", calc: plainCalc, batch: "batch1", initialResult: plainCompute({ amount: 100_000_000, years: 30 }) });
     const instance = (wrapper.props.children as unknown as Element[])[1]; return (instance.type as (p: unknown) => unknown)(instance.props);
   }
-  it("without a valid note, a message overlays the '—' slots and adds no note block; plain editing keeps the visible '—' slots", async () => {
+  it("without a valid note, a message takes the picture's place and adds no note block; plain editing keeps the visible '—' slots", async () => {
     fixture.load.mockResolvedValue(plainCompute); let tree = render(plainView); await Promise.resolve(); tree = render(plainView);
     const valid = resultShape(tree);
     expect(valid).toMatchObject({ elements: 6, approx: "≈ 7,000만원", labels: ["원금 대비 비율"], values: ["70.00%"], note: null });
     change(tree, "accessible-fixtureamount", ""); tree = render(plainView);
     expect(resultShape(tree)).toMatchObject({ elements: 6, value: "입력값 확인", approx: "—", labels: ["원금 대비 비율"], values: ["—"], note: null });
-    expect(messageShape(tree)).toBeNull();
+    expect(messageShape(tree).message).toBeNull();
     change(tree, "accessible-fixtureamount", "100000000"); tree = render(plainView); expect(resultShape(tree)).toEqual(valid);
     const cases = [
       { id: "amount", raw: "0", message: "0으로 입력된 항목(대출액)이 있어 계산할 수 없습니다. 0보다 큰 값을 입력해 주세요.", role: "status", restore: "100000000" },
@@ -265,21 +245,19 @@ describe("calculation result/error accessibility (offline hook and element fixtu
     ];
     for (const { id, raw, message, role, restore } of cases) {
       change(tree, `accessible-fixture${id}`, raw); tree = render(plainView);
-      const shape = messageShape(tree)!;
-      expect(shape, `${id}=${raw}`).toMatchObject({ elements: 4, gridIndex: 3, extra: 0, value: "입력값 확인", message, reserveHidden: "true",
-        reserveClasses: VALID_BELOW_VALUE.slice(0, 3), reserveText: ["—", ""], labels: ["원금 대비 비율"], values: ["—"] });
-      expect(shape.messageRole, `${id}=${raw}`).toBe(role);
-      expect(resultShape(tree)).toMatchObject({ approx: null, labels: [], note: null });
+      expect(messageShape(tree), `${id}=${raw}`).toEqual({ message, role, picture: false, noteHidden: null });
+      expect(resultShape(tree)).toMatchObject({ elements: valid.elements, value: "입력값 확인", approx: "—", labels: ["원금 대비 비율"], values: ["—"], note: null });
       expect(announcement(tree, "simple")).toBe("");
       change(tree, `accessible-fixture${id}`, restore); tree = render(plainView);
-      expect(resultShape(tree)).toEqual(valid); expect(messageShape(tree)).toBeNull();
+      expect(resultShape(tree)).toEqual(valid); expect(messageShape(tree).message).toBeNull();
     }
   });
   it("while the compute chunk is still loading, an edited input keeps the server result's ≈ line and rows", () => {
     let tree = render(shapeView); expect(resultShape(tree)).toMatchObject({ elements: 7, approx: "≈ 5만원", labels: ["총 납입액", "판정: 작음"], note: "예시 계산입니다." });
     change(tree, "accessible-fixtureamount", "700000"); tree = render(shapeView);
-    // There is no result for the edited input yet, so there is no note to show (unchanged behaviour).
-    expect(resultShape(tree)).toMatchObject({ elements: 6, value: "계산 준비 중…", approx: "—", labels: ["총 납입액", "판정: 작음"], values: ["—", "—"], note: null });
+    // There is no result for the edited input yet: the last note keeps its lines, but is not shown.
+    expect(resultShape(tree)).toMatchObject({ elements: 7, value: "계산 준비 중…", approx: "—", labels: ["총 납입액", "판정: 작음"], values: ["—", "—"], note: "예시 계산입니다." });
+    expect(messageShape(tree)).toMatchObject({ message: null, noteHidden: true });
   });
   it("English loan final result agrees with the displayed primary metric and clears on invalid input", () => {
     const component = () => { const element = EnglishToolCalculator({ slug: "loan" }); return (element.type as (p: unknown) => unknown)(element.props); };

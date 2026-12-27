@@ -1,7 +1,7 @@
 import type { CalculatorDef } from "./simpleCalculators/types";
 
 /** Existing complete numeric ?v= links remain valid; never coerce or partially restore. */
-export function validateSimpleCalculatorInputs(value: unknown, calc: CalculatorDef): Record<string, number> | null {
+export function validateSimpleCalculatorInputs(value: unknown, calc: Pick<CalculatorDef, "fields" | "compute">): Record<string, number> | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const entries = Object.entries(value);
   if (entries.length !== calc.fields.length) return null;
@@ -20,7 +20,7 @@ export function validateSimpleCalculatorInputs(value: unknown, calc: CalculatorD
   return result;
 }
 
-export function decodeSimpleCalculatorInputs(token: string, calc: CalculatorDef) {
+export function decodeSimpleCalculatorInputs(token: string, calc: Pick<CalculatorDef, "fields" | "compute">) {
   if (!token || token.length > 8192) return null;
   try {
     if (!/^[A-Za-z0-9+/_-]+={0,2}$/.test(token)) return null;

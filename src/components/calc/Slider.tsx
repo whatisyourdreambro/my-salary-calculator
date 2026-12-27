@@ -19,14 +19,18 @@ export interface SliderProps {
   text: string;
   onChange: (value: number) => void;
   edge?: boolean;
+  /** 같은 값을 치는 칸이 바로 옆에 있어 키보드·화면 읽기 도구에는 내놓지 않는다(칸이 많은 계산기에서 탭이 두 배가 되지 않게) */
+  quiet?: boolean;
+  /** 쪽을 열고 조금 뒤 손잡이가 한 번 움찔한다 — 밀 수 있다는 표시. 첫 화면의 막대 하나에만 */
+  hint?: boolean;
 }
 
-export default function Slider({ label, value, min, max, step, text, onChange, edge }: SliderProps) {
+export default function Slider({ label, value, min, max, step, text, onChange, edge, quiet, hint }: SliderProps) {
   const at = Math.min(max, Math.max(min, value || 0));
   return (
-    <span className={edge ? "ms-slide ms-edge" : "ms-slide block"} style={{ "--v": ((at - min) / (max - min)).toFixed(4), "--y": "1.375rem" } as CSSProperties}>
+    <span className={edge ? "ms-slide ms-edge" : "ms-slide block"} data-ms-hint={hint ? "" : undefined} style={{ "--v": ((at - min) / (max - min)).toFixed(4), "--y": "1.375rem" } as CSSProperties}>
       {/* autoComplete off: 뒤로 왔을 때 브라우저가 막대 값만 되살려 칸의 숫자와 어긋나지 않게 */}
-      <input type="range" autoComplete="off" min={min} max={max} step={step} value={at} aria-label={`${label} 막대`} aria-valuetext={text} onChange={(event) => onChange(Number(event.target.value))} />
+      <input type="range" autoComplete="off" min={min} max={max} step={step} value={at} {...(quiet ? { "aria-hidden": true, tabIndex: -1 } : { "aria-label": `${label} 막대`, "aria-valuetext": text })} onChange={(event) => onChange(Number(event.target.value))} />
       <span aria-hidden="true" className="ms-slide-line"><i /></span>
       <span aria-hidden="true" className="ms-slide-run"><i /></span>
     </span>

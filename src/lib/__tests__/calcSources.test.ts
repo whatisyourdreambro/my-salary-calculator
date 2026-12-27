@@ -321,7 +321,7 @@ describe("details field (S3-1 장문 본문) — 메타 무영향 보장", () =>
   });
 
   it("뷰는 details 를 explanation 문단 바로 아래 같은 섹션에 렌더한다 (새 섹션·광고 이동 없음)", () => {
-    const view = readSrc("src/components/SimpleCalculatorView.tsx");
+    const view = readSrc("src/components/SimpleCalculatorArticle.tsx"); // 2026-12-27 부터 글은 서버가 그린다
     const explIdx = view.indexOf("{calc.explanation}");
     const detailsIdx = view.indexOf("{calc.details && (");
     const guideMidIdx = view.indexOf("{calc.explanation && <GuideMidAd />}");

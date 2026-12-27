@@ -25,7 +25,7 @@ const MODULES: Record<string, string[]> = {
   // 2026-11-15 N2-perf-02 — RelatedCalculators 서버 컴포넌트 전환: onClick 직접 계측 → section 모듈 속성 위임(같은 position 값)
   "src/components/RelatedCalculators.tsx": ["related-calc"],
   // 2026-09-11 S1-0/S1-2: 계산기 결과 핀·성과급 22쪽 결과 직하(광고 아래) 링크
-  "src/components/SimpleCalculatorView.tsx": ["calc-next-pins"],
+  "src/components/SimpleCalculatorArticle.tsx": ["calc-next-pins"],
   "src/components/BonusNextLinks.tsx": ["bonus-next-links"],
   // 2026-09-12 S2-2: 회사 표 '연 실수령' 셀 → /salary 리포트 hop (행당 1, 높이 0)
   "src/components/CompanySalaryTable.tsx": ["company-salary-net"],
