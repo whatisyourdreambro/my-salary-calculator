@@ -155,7 +155,7 @@ describe("첫 화면과 영수증 표", () => {
 
 describe("이유, 기한, 안 했을 때", () => {
   it("이유마다 적은 금액과 기준선은 정본 상수와 같다", () => {
-    for (const s of ["937,210원을 먼저 받고 825,405원을 냅니다", "세율 15%인 사람은 소득세가 225,000원 늘어납니다", "한 해에 소득세 521,640원을 덜 뗍니다", "한 명이면 83,300원, 두 명이면 166,700원"]) expect(text).toContain(s);
+    for (const s of ["937,210원을 먼저 받고 825,405원을 냅니다", "세율 15%인 사람은 소득세가 225,000원 늘어납니다", "한 해에 덜 떼는 소득세가 521,640원입니다", "한 명이면 83,300원, 두 명이면 166,700원"]) expect(text).toContain(s);
     expect([PENSION_ACCOUNT_CREDIT_2026.SALARY_15_MAX, RENT_CREDIT_2026.SALARY_17_MAX, RENT_CREDIT_2026.SALARY_CAP]).toEqual([55_000_000, 55_000_000, 80_000_000]);
     expect(cardBaseLimit(true, 0)).toBeGreaterThan(cardBaseLimit(false, 0));
     expect(text).toContain("총급여 5,500만원을 넘으면 연금저축·월세 공제율이, 7,000만원을 넘으면 카드 한도가 줄고, 8,000만원을 넘으면 월세 공제가 없습니다.");
@@ -173,7 +173,7 @@ describe("이유, 기한, 안 했을 때", () => {
   });
 
   it("안 했을 때의 표와 갈래", () => {
-    expect(row("결과(지방소득세 포함)")).toEqual(["결과(지방소득세 포함)", "110,410원 돌려받음", "857,650원 더 냄"]);
+    expect(row("결과(지방소득세 포함)")).toEqual(["결과(지방소득세 포함)", "110,410원 환급", "857,650원 추가 납부"]);
     expect(row("일용근로자")![1]).toContain("일당 187,000원까지는 떼는 세금도 없습니다");
     const daily = (wage: number) => (wage - 150_000) * 0.06 * 0.45;
     expect(daily(187_000)).toBeLessThan(1_000);
@@ -220,6 +220,11 @@ describe("구조화 데이터, 바로 가기, 광고 자리", () => {
     expect(src).toContain('modifiedTime: "2026-12-27T00:00:00+09:00"');
     expect(src).toContain('modifiedDate: "2026-12-27T00:00:00+09:00"');
     expect(src).toContain('updatedDate="2026-12-27"');
+  });
+
+  it("글꼴 조각을 더 받게 하는 드문 글자가 없다 — 한 글자마다 90KB 넘는 파일이 하나씩 내려온다", () => {
+    const extra = JSON.parse(read("src/app/fonts/korean-subsets.json")).extraCharacters.slice(1).join("");
+    expect([...new Set(text)].filter((c) => extra.includes(c))).toEqual([]);
   });
 
   it("12월에만 맞는 말과 옛 공제 점검 카드가 남지 않았다", () => {
