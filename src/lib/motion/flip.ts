@@ -29,6 +29,6 @@ export function flip(list: Element | null, change: () => void, items = ":scope >
     if (nearAd(path, ads, 0)) continue;
     if (!was) move(el, { opacity: [0, 1], translate: [`0 ${ROW_RISE}px`, "none"], ...under }, MS.row, { delay: Math.min(fresh++, 8) * stagger });
     else if (going) move(el, { translate: [`${was.left - now.left}px ${was.top - now.top}px`, "none"], ...under }, MS.enter);
-    else if (was.top !== now.top || was.left !== now.left) move(el, { translate: [`${near(was.left - now.left)}px ${near(was.top - now.top)}px`, "none"], ...under }, MS.enter);
+    else if (Math.abs(was.top - now.top) > 0.9 || Math.abs(was.left - now.left) > 0.9) move(el, { translate: [`${near(was.left - now.left)}px ${near(was.top - now.top)}px`, "none"], ...under }, MS.enter);
   }
 }

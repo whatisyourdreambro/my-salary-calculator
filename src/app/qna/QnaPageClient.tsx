@@ -4,7 +4,7 @@
 // qnaData(80KB)는 더 이상 import하지 않고, 서버에서 slug까지 계산된
 // items를 props로 받는다 → 클라이언트 번들 경량화.
 // 2026-12-27: 누르면 답이 그 자리에서 바로 열리고(아래 광고가 0.3초 동안 밀리지 않는다) 아래 질문들은 미끄러져 내려간다. Q 가 뒤집혀 A 가 된다.
-//   여러 개를 함께 열어 둘 수 있다 — 종전에는 다른 질문을 열면 위의 긴 답이 닫히며 누른 질문이 화면 밖으로 올라가 버렸다.
+//   다른 질문을 열면 위의 긴 답이 닫히며 누른 질문이 화면 밖으로 올라가 버렸다 → 이제 그만큼 쪽을 밀어 누른 질문이 손가락 밑에 그대로 있다.
 import { memo, useCallback, useState, useMemo, useRef } from "react";
 import Link from "@/components/AppLink";
 import {
@@ -195,9 +195,7 @@ const Entry = memo(function Entry({ item, isActive, fresh, query, tools, load, o
 });
 
 export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
-  const [openSlugs, setOpenSlugs] = useState<ReadonlySet<string>>(
-    () => new Set(items.slice(0, 1).map((item) => item.slug))
-  );
+  const [openSlug, setOpenSlug] = useState(items[0]?.slug ?? "");
   /** 방금 연 답 — 이것만 차례로 떠오르고 형광펜이 그어진다(처음부터 열려 있던 답은 가만히 있다) */
   const [fresh, setFresh] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
@@ -258,15 +256,15 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
 
   const toggleAccordion = useCallback((slug: string, button: HTMLElement) => {
     const opening = button.getAttribute("aria-expanded") !== "true";
+    const { top } = button.getBoundingClientRect();
+    // 브라우저가 스스로 하는 보정(Safari 에는 없다)과 겹치지 않게 그동안만 끈다
+    const anchor = (value: string) => list.current?.style.setProperty("overflow-anchor", value);
+    anchor("none");
     glide(() => {
       setFresh(opening ? slug : "");
-      setOpenSlugs((now) => {
-        const next = new Set(now);
-        if (opening) next.add(slug);
-        else next.delete(slug);
-        return next;
-      });
-    });
+      setOpenSlug(opening ? slug : "");
+    }, () => window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" }));
+    requestAnimationFrame(() => requestAnimationFrame(() => anchor("")));
     // 화면 맨 아래의 질문을 열면 답이 화면 밖에 있다 — 결론이 보일 만큼만 민다
     if (opening) requestAnimationFrame(() => {
       const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -339,7 +337,7 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                   <Entry
                     key={item.slug}
                     item={item}
-                    isActive={openSlugs.has(item.slug)}
+                    isActive={openSlug === item.slug}
                     fresh={fresh === item.slug}
                     query={searchTerm}
                     tools={tools}

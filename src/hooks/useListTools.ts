@@ -22,9 +22,14 @@ export function useListTools(list: RefObject<HTMLElement | null>, items: string,
     // import() 는 서버 묶음에 들어가지 않게 typeof window 의 참 분기에만 둔다(HeaderSearch 와 같은 이유)
     if (typeof window !== "undefined") import("@/lib/listTools").then((module) => setTools(module), () => { asked.current = false; });
   }, []);
-  const glide = useCallback((change: () => void) => {
-    if (tools) tools.flip(list.current, () => flushSync(change), items, ground, 45, ground !== undefined);
-    else change();
+  /** settle: 화면이 바뀐 바로 뒤, 새 자리를 재기 전에 할 일 — 쪽을 밀어 누른 것을 손가락 밑에 두는 것(Q&A) */
+  const glide = useCallback((change: () => void, settle?: () => void) => {
+    const run = () => {
+      flushSync(change);
+      if (settle) settle();
+    };
+    if (tools) tools.flip(list.current, run, items, ground, 45, ground !== undefined);
+    else run();
   }, [tools, list, items, ground]);
   return { tools, load, glide };
 }

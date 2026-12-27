@@ -148,9 +148,10 @@ describe("용어 사전", () => {
 describe("Q&A", () => {
   const source = read("src/app/qna/QnaPageClient.tsx");
 
-  it("누르면 바로 열린다 — 높이를 천천히 바꾸지 않아 아래 광고가 밀려 다니지 않고, 다른 답을 닫지 않는다", () => {
+  it("누르면 바로 열린다 — 높이를 천천히 바꾸지 않아 아래 광고가 밀려 다니지 않는다. 한 번에 하나만 열리고, 누른 질문은 그 자리에 있다", () => {
     expect(source).not.toMatch(/transition-\[grid-template-rows\]|transition-all duration-300 overflow-hidden/);
-    expect(source).toContain("openSlugs.has(item.slug)");
+    expect(source).toContain("isActive={openSlug === item.slug}");
+    expect(source).toContain('window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" })');
     expect(read("src/app/globals.css")).toMatch(/\[aria-expanded="true"\] \.ms-qa > :last-child \{ transform: none; \}/);
   });
 });
