@@ -248,12 +248,13 @@ const calculatorEntries: SearchEntry[] = allCalculators.map((c) => ({
  description: c.description,
 }));
 
-/** 제목에 다 담지 못한 검색어 — 회사 크기별·직급별 연봉 글(2026-12-26), 메일 예시·연차수당 세금 글(2026-12-27) */
+/** 제목에 다 담지 못한 검색어 — 회사 크기별·직급별 연봉 글(2026-12-26), 메일 예시·연차수당 세금 글(2026-12-27), 청년미래적금 글(2026-12-27) */
 const GUIDE_KEYWORDS: Readonly<Record<string, string>> = {
  "big-corp-vs-mid-2026": "중소기업 연봉|중견기업 연봉|중소기업 평균 연봉|중견기업 평균 연봉|대기업 평균 연봉|연차별 연봉|중소기업 3년차 연봉|중소기업 5년차 연봉|중소기업 10년차 연봉",
  "career-change-mid-level": ["중소기업", "중견기업", "대기업"].flatMap((size) => ["대리", "과장", "차장", "부장", "임원"].map((grade) => `${size} ${grade} 연봉`)).join("|"),
  "salary-negotiation-script-2026": "처우협의 메일 답장|희망연봉 답장|오퍼레터 답장|오퍼레터 수락 메일|오퍼레터 거절 메일|입사 포기 메일|입사 포기 문자|연봉 인상 요청 메일|연봉협상 거절 멘트|연봉 재협상",
  "annual-leave-refund-2026": "퇴사 연차수당|미사용 연차수당|연차수당 실수령액|연차수당 지급 시기|연차수당 미지급|연차촉진제도",
+ "youth-jump-account-2026": "청년미래적금 2027|청년미래적금 우대형|청년미래적금 갈아타기|청년미래적금 대학생|청년미래적금 중도해지|청년미래적금 금리|청년 적금|중소기업 청년 적금|청년도약계좌 갈아타기",
 };
 const guideEntries: SearchEntry[] = koGuideCards.map((g) => ({
  title: g.title,

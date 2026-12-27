@@ -630,3 +630,10 @@ for (const [slug, html] of Object.entries(guideSupplementsWords2027)) {
   if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
   guideSupplements[slug] = html;
 }
+
+// ── 2026-12-27 청년미래적금 글(가입이 끝난 청년도약계좌 글을 새로 씀) 보강 — 본문은 supplements-youth-2027.ts.
+import { guideSupplementsYouth2027 } from "./supplements-youth-2027";
+for (const [slug, html] of Object.entries(guideSupplementsYouth2027)) {
+  if (slug in guideSupplements) throw new Error(`[guideSupplements] 보강 슬러그 중복: ${slug}`);
+  guideSupplements[slug] = html;
+}
