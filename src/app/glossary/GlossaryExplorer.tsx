@@ -5,7 +5,7 @@
 // 이 컴포넌트는 경량 검색 인덱스(index)만으로 표시/숨김을 제어한다.
 // → 96KB glossaryData·framer-motion이 이 페이지의 클라이언트 번들에서 제거됨.
 // 2026-12-27: 첫 글자부터(첫소리 ㄱㅁㅇㄱ 도) 바로 아래에 뜻이 뜨고, ㄱ~ㅎ 칸으로 고르고, '오늘의 용어'는 카드 한 벌에서 한 장씩 넘긴다.
-import { useEffect, useMemo, useRef, useState, type AnimationEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type AnimationEvent, type MouseEvent, type ReactNode } from "react";
 import Link from "@/components/AppLink";
 import ListSearch from "@/components/ListSearch";
 import { useListTools } from "@/hooks/useListTools";
@@ -151,10 +151,15 @@ export default function GlossaryExplorer({
     return () => { CSS.highlights.delete("ms-found"); };
   }, [tools, searchTerm, visible]);
 
-  const next = () => {
+  // 넘기면 카드와 함께 단추도 새로 생긴다 → 자판으로 눌렀을 때(detail 0)는 새 단추로 초점을 옮겨 이어서 넘길 수 있게 한다
+  const again = useRef<HTMLButtonElement>(null);
+  const byKey = useRef(false);
+  const next = (event: MouseEvent) => {
+    byKey.current = event.detail === 0;
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setGone(pick);
     setPickIndex((i) => i + 1);
   };
+  useEffect(() => { if (byKey.current) again.current?.focus({ preventScroll: true }); }, [pickIndex]);
   const clear = () => { setSearchTerm(""); setSelectedCategory("전체"); setFirst(""); };
 
   return (
@@ -188,6 +193,7 @@ export default function GlossaryExplorer({
             <div key={pickIndex} data-dealt={pickIndex ? "" : undefined} className={`${DECK} p-6 sm:p-8 relative overflow-hidden group`}>
               <PickCard pick={pick}>
                 <button
+                  ref={again}
                   type="button"
                   onClick={next}
                   className="ms-again inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-4 text-sm font-bold text-link"
