@@ -14,7 +14,7 @@ import { guideSupplements } from "@/lib/guides/supplements";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { GUIDE_CONTENT_REVISED_PAY_STATS, GUIDE_PAY_STATS_DAY } from "@/lib/guideContentRevisions.payStats";
 import { GUIDE_CONTENT_REVISED_REVIEW_1225, GUIDE_REVIEW_1225_DAY } from "@/lib/guideContentRevisions.review1225";
-import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_RAISE_SEASON_DAY, GUIDE_SEASON_2027_DAY, GUIDE_WORDS_DAY, GUIDE_YOUTH_DAY } from "@/lib/guideContentRevisions.season2027";
+import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_RAISE_SEASON_DAY, GUIDE_SEASON_2027_DAY, GUIDE_EITC_DAY, GUIDE_WORDS_DAY, GUIDE_YOUTH_DAY } from "@/lib/guideContentRevisions.season2027";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 
@@ -128,7 +128,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
       expect(screenRaised(slug) || getGuideContentDate(guide!) < GUIDE_FULL_REVIEW_DAY, slug).toBe(true);
-      expect([GUIDE_FULL_REVIEW_DAY, GUIDE_SEASON_2027_DAY, GUIDE_RAISE_SEASON_DAY, GUIDE_PAY_STATS_DAY, GUIDE_WORDS_DAY, GUIDE_YOUTH_DAY], slug).toContain(getGuideSitemapDate(guide!));
+      expect([GUIDE_FULL_REVIEW_DAY, GUIDE_SEASON_2027_DAY, GUIDE_RAISE_SEASON_DAY, GUIDE_PAY_STATS_DAY, GUIDE_WORDS_DAY, GUIDE_YOUTH_DAY, GUIDE_EITC_DAY], slug).toContain(getGuideSitemapDate(guide!));
     }
     // 기준 글(자동 광고 확인용)은 이번에도 손대지 않았다
     expect(GUIDE_FULL_REVIEW_SLUGS.has("nurse-salary")).toBe(false);
@@ -179,7 +179,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "comprehensive-income-tax-2026": ["005ded4d9973b74f", "2026-11-03"],
   "coupang-fulfillment-night-pay-2026": ["c5a0167288538c1c", "2026-11-03"],
   "crypto-tax-2026": ["f37f0fcbde4e25eb", "2026-11-03"],
-  "earned-income-credit-2026": ["8a2e3aa4e20a22cc", "2026-11-03"],
+  "earned-income-credit-2026": ["d72d927ed361c2fa", "2026-12-27"],
   "energy-voucher-2026": ["54ba662cc842dafe", "2026-12-25"],
   "etf-beginner": ["02d83e22676c9dea", "2026-05-16"],
   "financial-income-tax": ["32039d2a96d709b7", "2026-12-25"], // 2026-12-27 링크 이름만 바뀜 — 날짜는 그대로

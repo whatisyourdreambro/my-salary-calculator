@@ -868,10 +868,10 @@ describe.skipIf(REGEN.size > 0)("(5) 키퍼 표 — 2026 요율·상한은 정�
 
 // ═════════════════════════════════════════════════════════════
 // (6) 검색 전용 설명(metaDescription)의 출처 — guidesContent 의 META-07 맵(39편 + W3-A 기둥 글 year-end-tax-2026
-//     메타 개명 1편 + 2026-11-15 시즌 14편 + 2026-12-26 연말정산 간소화 1편·연봉협상 철 4편 + 12-27 메일·연차수당 2편·청년미래적금 1편 = 62편), 검색어 복원 맵(20편), KEEPERS 뿐이다. guideFactCorrections 의 META-07 은 키퍼가 늘 때마다 개수가 바뀌어
+//     메타 개명 1편 + 2026-11-15 시즌 14편 + 2026-12-26 연말정산 간소화 1편·연봉협상 철 4편 + 12-27 메일·연차수당 2편·청년미래적금 1편·근로장려금 1편 = 63편), 검색어 복원 맵(20편), KEEPERS 뿐이다. guideFactCorrections 의 META-07 은 키퍼가 늘 때마다 개수가 바뀌어
 //     '39편 이상'만 본다. 키퍼가 아닌 글에 metaDescription 이 새로 붙는 실수는 KEEPERS 를 가진 이 파일에서 정확히 막는다.
-describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(62편)·검색어 복원 맵(21편)과 KEEPERS 에만", () => {
-  it("META-07 맵은 62편(39 + year-end-tax-2026 + 2026-11-15 시즌 14편 + 2026-12-26 연말정산 간소화·연봉협상 철 4편 + 12-27 메일·연차수당 2편·청년미래적금)이고, 맵 밖에서 metaDescription 을 가진 글은 모두 키퍼다", () => {
+describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(63편)·검색어 복원 맵(21편)과 KEEPERS 에만", () => {
+  it("META-07 맵은 63편(39 + year-end-tax-2026 + 2026-11-15 시즌 14편 + 2026-12-26 연말정산 간소화·연봉협상 철 4편 + 12-27 메일·연차수당 2편·청년미래적금·근로장려금)이고, 맵 밖에서 metaDescription 을 가진 글은 모두 키퍼다", () => {
     const src = read("src/lib/guidesContent.ts");
     const start = src.indexOf("const guideMetaDescriptions");
     expect(start, "guidesContent.ts 의 META-07 맵을 찾지 못함").toBeGreaterThan(-1);
@@ -882,7 +882,8 @@ describe.skipIf(REGEN.size > 0)("(6) metaDescription 은 META-07 맵(62편)·검
     // 2026-12-26: 이직 인상률·협상 결렬·동결과 삭감·연봉 계약서 — 화면 요약에 넣으면 태그 목록의 카드가 느는 '퇴사·실업급여' 같은 말을 검색 설명에만 = 59편
     // 2026-12-27: 처우협의·연봉협상 메일(salary-negotiation-script-2026)·연차수당 세금(annual-leave-refund-2026) — 카드에 넣지 않은 월급·입사·퇴사를 검색 설명에 = 61편
     // 2026-12-27: 청년미래적금(youth-jump-account-2026) — 카드에 넣지 않은 '2027'과 세 유형의 금액을 검색 설명에 = 62편
-    expect(meta07.size).toBe(62);
+    // 2026-12-27: 근로장려금(earned-income-credit-2026) — 카드에 넣지 않은 '2027'과 신청·지급 날짜를 검색 설명에 = 63편
+    expect(meta07.size).toBe(63);
     expect(meta07.has("year-end-tax-2026"), "W3-A 연말정산 기둥 글 메타 개명").toBe(true);
     expect([...meta07].filter((s) => !bySlug.get(s)?.metaDescription)).toEqual([]);
     // 검색어 복원 맵(code51-01, 2026-10-06) — 10/4 에 TL;DR 이 바뀐 11편. 화면 TL;DR 은 10/4 문구, 검색 설명만 9/27 검색어.

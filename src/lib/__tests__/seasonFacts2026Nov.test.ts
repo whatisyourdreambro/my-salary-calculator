@@ -49,7 +49,7 @@ describe("근로장려금 기한 후 신청 마감 (F07 → 2026-12-25 마감 �
   it("광고 위 상자와 FAQ", () => {
     expect(read("src/app/earned-income-credit/EarnedIncomeCreditContent.tsx")).toContain("기한 후 신청 (정기 마감 뒤 6개월)");
     const late = EARNED_INCOME_CREDIT_FAQ.find((f) => f.question.includes("기한 후 신청"))!;
-    expect(late.answer).toContain("2025년 귀속분은 2026년 12월 1일에 끝났습니다.");
+    expect(late.answer).toContain("2025년 소득분은 2026년 12월 1일에 끝났습니다.");
     expect(late.answer).toContain("95%만 지급");
     // 2026년 귀속분: 정기 마감 2027-05-31(월) 다음 날부터 6개월 — 조세특례제한법 제100조의6 제8항
     expect(late.answer).toContain("2027년 11월 30일까지");

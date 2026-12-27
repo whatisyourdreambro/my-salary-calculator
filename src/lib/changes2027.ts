@@ -412,7 +412,7 @@ export const DATED_CHANGES: ChangeGroup[] = [
   },
   {
     from: "2027-09-01",
-    label: "9월 1~15일 신청부터",
+    label: "9월 신청부터",
     rows: [
       {
         id: "eitc",
