@@ -50,7 +50,7 @@ const seasonPages: SearchEntry[] = [
  { title: "2026 종합소득세 신고 가이드", href: "/year-end-tax-2026", category: "시즌", description: "5월 프리랜서·N잡러" },
  { title: "2026 건강보험료 정산", href: "/health-insurance-2026", category: "시즌", description: "4월 정산·분납·환급" },
  // 2026-12-27 — 12월 성과급 절세에서 결과 보는 법으로 바뀜
- { title: "연말정산 결과 보는 법", href: "/year-end-tax-settlement-2026", category: "시즌", description: "차감징수세액·결정세액·추가 납부", keywords: "차감징수세액|결정세액|기납부세액|원천징수영수증 보는 법|연말정산 추가납부|연말정산 추가 납부 이유|연말정산 토해내는 이유|연말정산 분납|연말정산 안하면|연말정산 경정청구" },
+ { title: "연말정산 결과 보는 법", href: "/year-end-tax-settlement-2026", category: "시즌", description: "차감징수세액·결정세액·추가 납부", keywords: "차감징수세액|결정세액|결정세액 0원|기납부세액|원천징수영수증 보는 법|연말정산 추가납부|연말정산 추가 납부 이유|연말정산 토해내는 이유|연말정산 분납|연말정산 안하면|연말정산 신입사원|연말정산 알바|연말정산 경정청구" },
  // 2026-12-26 — 협상 안내에서 초봉 통계 쪽으로 바뀜
  { title: "신입 초봉 평균 — 대졸·초대졸·고졸", href: "/new-employee-2026", category: "연봉", description: "중소·중견·대기업 초봉과 세후 월급", keywords: "중소기업 초봉|중견기업 초봉|대기업 초봉|대졸 초봉|대졸 신입 초봉|초대졸 초봉|전문대졸 초봉|고졸 초봉|중소기업 신입 연봉|중견기업 신입 연봉|대기업 신입 연봉" },
  { title: "연말정산 체크리스트", href: "/year-end-tax-checklist", category: "시즌", description: "회사 제출 전 40+ 항목" },

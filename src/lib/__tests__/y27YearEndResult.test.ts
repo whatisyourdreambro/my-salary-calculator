@@ -131,9 +131,9 @@ describe("보기 금액 — 손 계산과 같다", () => {
 });
 
 describe("첫 화면과 영수증 표", () => {
-  it("두 문장이 답하고, 보기의 숫자가 맞는다", () => {
+  it("첫 문장이 답하고, 예시의 숫자와 들어오는 때가 이어진다", () => {
     const summary = plain(/<p class="speakable-summary[^>]*>([\s\S]*?)<\/p>/.exec(body)![1]);
-    expect(summary).toBe("차감징수세액이 마이너스면 그만큼 돌려받고, 플러스면 더 냅니다. 한 해 세금인 결정세액 1,389,702원에서 월급에서 이미 뗀 기납부세액 1,878,720원을 빼면 -489,018원이니, 이 사람은 돌려받습니다.");
+    expect(summary).toBe("차감징수세액이 마이너스면 그만큼 돌려받고, 플러스면 더 냅니다. 결정세액(한 해 세금) 1,389,702원에서 기납부세액(월급에서 이미 뗀 세금) 1,878,720원을 빼면 -489,018원입니다. 이 돈은 보통 2~3월 월급에 함께 들어옵니다.");
   });
 
   it("줄 번호는 별지 제24호서식(1) <개정 2026. 3. 20.> 의 것", () => {
@@ -145,7 +145,8 @@ describe("첫 화면과 영수증 표", () => {
     expect(row("47 종합소득 과세표준")![1]).toBe("25,064,678");
     expect(row("48 산출세액")![1]).toBe("2,499,702");
     expect(row("70 세액공제 계")![1]).toBe("1,110,000");
-    expect(text).toContain("줄 번호는 2026년 3월 20일 서식이라, 다르면 이름으로 찾으세요.");
+    // 71 = 48 - 53 - 70 (서식의 산식). 감면(53번)이 있는 사람도 맞게 적는다
+    expect(text).toContain("48번에서 53번(감면)과 70번을 빼면 71번입니다. 줄 번호는 2026년 3월 20일 서식이라, 다르면 이름으로 찾으세요.");
   });
 
   it("보기 셋의 숫자와 까닭", () => {
@@ -160,24 +161,34 @@ describe("이유, 기한, 안 했을 때", () => {
     expect(cardBaseLimit(true, 0)).toBeGreaterThan(cardBaseLimit(false, 0));
     expect(text).toContain("총급여 5,500만원을 넘으면 연금저축·월세 공제율이, 7,000만원을 넘으면 카드 한도가 줄고, 8,000만원을 넘으면 월세 공제가 없습니다.");
     expect(text).toContain("한 해 200만원까지입니다");
+    // 부양가족 소득 기준 — 2026년 귀속은 100만원·총급여 500만원, 300만원·750만원은 2027년 귀속부터(소득세법 법률 제22151호 부칙 제20조)
+    expect(text).toContain("2026년 소득금액이 100만원(근로소득만 있으면 총급여 500만원)을 넘은 가족은 빠집니다.");
     expect(SMB_BREAK_CAP_PER_YEAR).toBe(2_000_000);
   });
 
   it("기한: 분납은 4월분까지, 5월 신고, 경정청구 5년", () => {
-    for (const s of ["2월분~4월분 월급", "2027년 5월 1~31일", "2032년 3월 10일까지", "소득세가 10만원을 넘으면 4월분까지 석 달에 나눠 낼 수 있습니다"]) expect(text).toContain(s);
+    // 결과를 본 뒤에도 신청할 수 있다 — 국세청 근로자용 안내문 16쪽 "회사에 신청하면 2월분부터 4월분"
+    for (const s of ["2월분~4월분 월급", "2027년 5월 1~31일", "2032년 3월 10일까지", "소득세가 10만원을 넘으면 회사에 신청해 석 달에 나눠 낼 수 있습니다(공제신고서의 '분납신청 여부' 칸)", "이미 냈다면 급여 담당자에게 말하세요"]) expect(text).toContain(s);
     // 회사가 세금을 내는 기한 = 2월에 뗀 달의 다음 달 10일(소득세법 제128조) — 평일이다. 거기서 5년(국세기본법 제45조의2 제5항)
-    for (const d of ["2022-03-10", "2027-03-10", "2027-05-31"]) expect([0, 6], d).not.toContain(new Date(`${d}T00:00:00Z`).getUTCDay());
+    for (const d of ["2022-03-10", "2026-09-10", "2027-03-10", "2027-05-31"]) expect([0, 6], d).not.toContain(new Date(`${d}T00:00:00Z`).getUTCDay());
     expect(row("2021년 귀속")![1]).toBe("2027년 3월 10일");
-    expect(row("2026년 귀속, 회사 정산으로 끝낸 사람")![1]).toMatch(/^2032년 3월 10일\./);
+    expect(row("2026년 귀속, 2027년 2월에 정산한 사람")![1]).toMatch(/^2032년 3월 10일\./);
+    // 퇴사할 때 한 정산은 그 세금을 내는 기한(마지막 월급을 준 달의 다음 달 10일)부터 센다 — 8월이면 2026-09-10 부터
+    expect(row("2026년에 퇴사하고 재취업하지 않은 사람")![1]).toContain("2026년 8월에 받았다면 2031년 9월 10일입니다");
     expect(row("2026년 귀속, 5월에 신고한 사람")![1]).toMatch(/^2032년 5월 31일\./);
   });
 
   it("안 했을 때의 표와 갈래", () => {
     expect(row("결과(지방소득세 포함)")).toEqual(["결과(지방소득세 포함)", "110,410원 환급", "857,650원 추가 납부"]);
-    expect(row("일용근로자")![1]).toContain("일당 187,000원까지는 떼는 세금도 없습니다");
-    const daily = (wage: number) => (wage - 150_000) * 0.06 * 0.45;
+    // 일당 15만원 공제(소득세법 제47조 제2항). 1,000원 기준은 한 번에 주는 돈으로 본다 — 국세청 일용근로소득 안내(cntntsId=7863): 닷새 치를 한 번에 주면 닷새의 세금을 더한다
+    expect(row("일용근로자")![1]).toContain("일당 15만원까지는 떼는 세금이 없습니다. 하루치씩 받으면 187,000원까지 없지만, 여러 날 치를 한 번에 받으면 그 세금을 더해 1,000원 이상일 때 빠집니다.");
+    const daily = (wage: number) => Math.max(0, wage - 150_000) * 0.06 * 0.45;
+    expect(daily(150_000)).toBe(0);
     expect(daily(187_000)).toBeLessThan(1_000);
     expect(daily(187_100)).toBeGreaterThan(1_000);
+    expect(daily(187_000) * 2).toBeGreaterThan(1_000);
+    expect(row("한 곳에서 3개월 이상")![1]).toContain("3개월 이상 일하기로 하고 먼저 그만둔 사람도 같습니다");
+    expect(text).toContain("벌금은 없지만 공제가 빠져 세금이 늘어납니다");
     expect(text).toContain("총급여 1,302만원까지 결정세액이 0원입니다. 월급 250만원이면 8월, 300만원이면 9월 이후에 입사한 사람이 여기에 듭니다.");
   });
 
@@ -202,14 +213,14 @@ describe("구조화 데이터, 바로 가기, 광고 자리", () => {
 
   it("바로 가기는 글 안에 있는 자리만 가리킨다", () => {
     const targets = [...new Set([...body.matchAll(/<a href="#([^"]+)"/g)].map(([, id]) => id))];
-    expect(targets).toEqual(["why-more", "what-now", "skip", "leave", "new-hire", "bonus", "part-time", "fix", "split", "lines"]);
+    expect(targets).toEqual(["why-more", "what-now", "skip", "leave", "new-hire", "bonus", "part-time", "fix", "split", "receipt", "lines"]);
     for (const id of targets) expect(body.match(new RegExp(` id="${id}"`, "g")), id).toHaveLength(1);
   });
 
   it("광고의 개수와 차례는 그대로이고, 긴 글은 마지막 광고 아래에만 있다", () => {
     expect([...body.matchAll(/\[\[(\w+)\]\]/g)].map(([, name]) => name)).toEqual(["InArticleAd", "CalcResultAd", "GuideMidAd", "CoupangBanner", "HomeTopAd", "MultiplexAd"]);
     const last = body.lastIndexOf("[[MultiplexAd]]");
-    for (const id of ["skip", "leave", "new-hire", "part-time", "fix", "split", "bonus", "lines", "source"]) expect(body.indexOf(` id="${id}"`), id).toBeGreaterThan(last);
+    for (const id of ["skip", "leave", "new-hire", "part-time", "fix", "split", "bonus", "receipt", "lines", "source"]) expect(body.indexOf(` id="${id}"`), id).toBeGreaterThan(last);
     expect(read(PAGE).indexOf("<ResultMore />")).toBeLessThan(read(PAGE).indexOf("<TopicNextSteps"));
   });
 
@@ -247,6 +258,9 @@ describe("이 쪽을 가리키는 이름", () => {
     expect([link.label, link.desc]).toEqual(["연말정산 결과 보기", "차감징수세액 읽는 법"]);
     expect(hangul(link.label)).toBeLessThanOrEqual(hangul("12월 연말정산 가이드"));
     expect(text).toContain("결과 보기");
+    // 환급금 쪽은 '언제, 얼마'를 답하고, 영수증 읽기는 이 쪽으로 잇는다(본문의 '차감징수세액'과 마지막 광고 아래 글)
+    expect(read("src/app/calc/january-bonus/page.tsx")).toContain('<Link href="/year-end-tax-settlement-2026" className="text-electric underline"><strong>차감징수세액</strong></Link>');
+    expect(read("src/components/calc-articles/january-bonus.tsx")).toContain('<a href="/year-end-tax-settlement-2026">연말정산 결과 보는 법</a>');
     for (const rel of ["src/components/YearEndTaxCluster.tsx", "src/data/yearEndTaxHub.ts", "src/lib/hubs.ts", "src/config/seasonLinks.ts", "src/lib/topicNextSteps.ts", "src/lib/searchIndex.ts"]) {
       for (const line of read(rel).split("\n").filter((l) => l.includes("/year-end-tax-settlement-2026"))) expect(line, rel).not.toMatch(/성과급|절세|12월 연말정산/);
     }

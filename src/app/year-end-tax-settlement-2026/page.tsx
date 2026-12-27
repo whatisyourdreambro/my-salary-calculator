@@ -46,7 +46,7 @@ const PAGE_NAME = "연말정산 결과 보는 법";
 /** <title>·Article headline 공용 — 치는 말('연말정산 차감징수세액 보는 법', '추가납부 이유')을 앞에 */
 const PAGE_TITLE = "연말정산 차감징수세액 보는 법 — 결정세액·추가납부 이유";
 const PAGE_DESC =
- "차감징수세액이 마이너스면 환급, 플러스면 추가 납부입니다. 원천징수영수증에서 볼 줄의 뜻, 2026년 귀속 보기 셋(환급·결정세액 0원·추가 납부), 더 내게 된 이유와 분납·5월 신고·경정청구 기한, 연말정산을 안 하면 어떻게 되는지 정리했습니다.";
+ "차감징수세액이 마이너스면 환급, 플러스면 추가 납부입니다. 원천징수영수증에서 볼 줄의 뜻, 2026년 귀속 예시 셋(환급·결정세액 0원·추가 납부), 더 내게 된 이유와 분납·5월 신고·경정청구 기한, 연말정산을 안 하면 어떻게 되는지 정리했습니다.";
 
 export const metadata: Metadata = buildPageMetadata({
  title: PAGE_TITLE,
@@ -111,12 +111,12 @@ const EXAMPLES = [
 const REASONS = [
  {
  title: "이직해 두 회사를 합쳤다",
- body: `전 직장이 반년치만 보고 돌려준 세금을 다시 냅니다. 위 보기에서는 ${won(FORMER_REFUND)}을 먼저 받고 ${won(MORE_EXAMPLE.due)}을 냅니다.`,
+ body: `전 직장이 반년치만 보고 돌려준 세금을 다시 냅니다. 위 예시에서는 ${won(FORMER_REFUND)}을 먼저 받고 ${won(MORE_EXAMPLE.due)}을 냅니다.`,
  where: "영수증 72번 종(전)근무지",
  },
  {
  title: "공제가 줄었다",
- body: `가족 한 명이 부양가족에서 빠지면 세율 15%인 사람은 소득세가 ${won(ONE_DEPENDENT_LESS)} 늘어납니다. 소득금액이 100만원(근로소득만 있으면 총급여 500만원)을 넘은 가족은 빠집니다.`,
+ body: `부양가족 한 명이 빠지면 세율 15%인 사람은 소득세가 ${won(ONE_DEPENDENT_LESS)} 늘어납니다. 2026년 소득금액이 100만원(근로소득만 있으면 총급여 500만원)을 넘은 가족은 빠집니다.`,
  where: "26번 부양가족, 41번 카드, 69번 월세",
  },
  {
@@ -140,7 +140,7 @@ const FIXES = [
  {
  when: "2월분~4월분 월급",
  what: "나눠 내기",
- how: "더 낼 세금은 2월분 월급에서 빠집니다. 소득세가 10만원을 넘으면 4월분까지 석 달에 나눠 낼 수 있습니다. 소득·세액 공제신고서의 '분납신청 여부'에 표시하세요.",
+ how: "더 낼 세금은 2월분 월급에서 빠집니다. 소득세가 10만원을 넘으면 회사에 신청해 석 달에 나눠 낼 수 있습니다(공제신고서의 '분납신청 여부' 칸).",
  },
  {
  when: "2027년 5월 1~31일",
@@ -237,9 +237,9 @@ export default function YearEndTaxResultPage() {
  <PublishedMeta publishedDate="2026-01-15" updatedDate="2026-12-27" className="mb-2" />
  <YearEndTaxCluster />
  <p className="speakable-summary text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
- <strong className="text-navy">차감징수세액이 마이너스면 그만큼 돌려받고, 플러스면 더 냅니다.</strong> 한 해 세금인
- 결정세액 {won(R.determined)}에서 월급에서 이미 뗀 기납부세액 {won(R.current)}을 빼면 {won(R.due)}이니, 이 사람은
- 돌려받습니다.
+ <strong className="text-navy">차감징수세액이 마이너스면 그만큼 돌려받고, 플러스면 더 냅니다.</strong> 결정세액(한 해
+ 세금) {won(R.determined)}에서 기납부세액(월급에서 이미 뗀 세금) {won(R.current)}을 빼면 {won(R.due)}입니다. 이 돈은 보통
+ 2~3월 월급에 함께 들어옵니다.
  </p>
  <nav aria-label="이 쪽에서 바로 가기" className="mt-3 text-sm text-muted-blue">
  {JUMPS.map(([id, label], i) => (
@@ -251,7 +251,7 @@ export default function YearEndTaxResultPage() {
  </nav>
  </div>
 
- {/* 원천징수영수증 그림 표 — 첫 쪽 아래와 둘째 쪽. 값은 위 보기의 것 */}
+ {/* 원천징수영수증 그림 표 — 첫 쪽 아래와 둘째 쪽. 값은 위 예시의 것 */}
  <section className="mb-12" aria-labelledby="receipt-lines">
  <h2 id="receipt-lines" className="text-xl font-black text-navy mb-4">
  원천징수영수증 보는 법
@@ -307,17 +307,17 @@ export default function YearEndTaxResultPage() {
  </div>
  </div>
  <p className="mt-3 text-xs text-muted-blue leading-relaxed">
- 실제로 받는 돈은 두 세금을 더한 {won(-R.total)}입니다. 보기는 부양가족이 없고 총급여 4,500만원, 카드 2,000만원, 연금저축
- 300만원인 직장인입니다. 48번에서 70번을 빼면 71번입니다. 줄 번호는 2026년 3월 20일 서식이라, 다르면 이름으로 찾으세요.
+ 실제로 받는 돈은 두 세금을 더한 {won(-R.total)}입니다. 예시는 부양가족 없이 총급여 4,500만원, 카드 2,000만원, 연금저축
+ 300만원인 사람입니다. 48번에서 53번(감면)과 70번을 빼면 71번입니다. 줄 번호는 2026년 3월 20일 서식이라, 다르면 이름으로 찾으세요.
  </p>
  </section>
 
  <InArticleAd />
 
- {/* 보기 셋 — 숫자는 yearEndResult2026.ts */}
+ {/* 예시 셋 — 숫자는 yearEndResult2026.ts */}
  <section className="mb-12" aria-labelledby="examples">
  <h2 id="examples" className="text-xl font-black text-navy mb-4">
- 환급, 0원, 추가 납부: 보기 셋
+ 환급, 0원, 추가 납부: 예시 셋
  </h2>
  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
  {EXAMPLES.map(({ tag, who, f, why }) => (
