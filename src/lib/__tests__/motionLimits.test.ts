@@ -202,7 +202,8 @@ describe("코드의 한계", () => {
     // 따라오는 목차·광고까지의 거리·표 복사는 늦게 받는 조각에서만 부른다
     const users = (name: string) => sources.filter((file) => !file.startsWith("src/lib/motion/") && new RegExp(`^(?:import|export) (?!type).*from "@/lib/motion/${name}"`, "m").test(read(file)));
     expect(users("reading").sort()).toEqual(["src/components/guides/ReadingBar.tsx", "src/components/guides/ReadingSheet.tsx"]);
-    expect(users("room")).toEqual(["src/lib/listTools.ts"]);
+    expect(users("room")).toEqual(["src/components/ListHits.tsx"]);
+    expect(sources.filter((file) => /^(?:import|export) (?!type).*\/ListHits"/m.test(read(file)))).toEqual(["src/lib/listTools.ts"]);
     for (const name of ["copyRow", "terms", "bubble"]) expect(users(name), name).toEqual([]);
     for (const file of sources) expect(read(file), file).not.toMatch(/^(?:import|export) (?!type).*from "(?:@\/lib\/listTools|[^"]*\/Reading(?:Bar|Sheet))"/m);
     // 밀어 닫기는 늦게 받는 메뉴 조각에서만 부른다

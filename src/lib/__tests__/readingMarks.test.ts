@@ -6,7 +6,7 @@ import PenText from "@/components/PenText";
 import { koGuides } from "@/lib/guidesContent";
 import { guideSupplements } from "@/lib/guides/supplements";
 import { fitPhoneTables } from "@/lib/phoneTables";
-import { barColumn, barTables, cellValue, figureParts, markFigures, readingMarks, sectionsWithTable } from "@/lib/readingMarks";
+import { barColumn, barTables, cellValue, figureParts, figureSpans, markFigures, readingMarks, sectionsWithTable } from "@/lib/readingMarks";
 
 const hits = (text: string, max?: number) => figureParts(text, max).filter((part) => part[1]).map((part) => part[0]);
 const plain = (html: string) => html.replace(/<[^>]*>/g, "");
@@ -31,6 +31,14 @@ describe("한 줄 글의 금액", () => {
     expect(hits("1억부터, 30억 자산, 5억 배당")).toEqual(["1억", "30억", "5억"]);
     expect(hits("회사 88% 부담, 10% 개선")).toEqual(["88%", "10%"]);
     expect(hits("3만 부와 5만 개, 2천 건")).toEqual([]);
+  });
+
+  it("자리만 숫자로 넘겨도 같은 곳을 짚는다 — 앞에 나온 같은 글자에 속지 않는다", () => {
+    const text = "3만 명 가운데 3만원을 낸 사람은 16.5%";
+    const spans = figureSpans(text);
+    expect(spans).toHaveLength(4);
+    expect([text.slice(spans[0], spans[1]), text.slice(spans[2], spans[3])]).toEqual(["3만원", "16.5%"]);
+    expect(figureSpans("금액이 없는 글")).toEqual([]);
   });
 
   it("다섯을 넘으면 앞의 넷만 — 다섯까지는 하나를 남기지 않고 다 짚는다", () => {

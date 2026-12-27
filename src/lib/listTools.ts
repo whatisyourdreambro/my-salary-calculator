@@ -1,12 +1,13 @@
 // 목록 쪽(가이드·질문·용어)에서 찾고 거를 때만 쓰는 도구 (2026-12-27). 찾기 칸이나 칩에 손을 댈 때 받는다(hooks/useListTools.ts).
 //  - flip         고른 카드가 제자리로 미끄러진다
+//  - ListHits     찾기 칸 아래에 뜨는 가까운 것 다섯
 //  - markSegments 친 말과 맞는 글자를 짚는다
 //  - findLoose    곧이곧대로 맞는 것이 하나도 없을 때 다시 찾는다: 치는 도중의 한글 → 한/영 자판을 안 바꾼 글 → 낱말로 나눠서
 import { fromQwerty, hangulSpan, hasHangul } from "@/lib/searchHangul";
 import { matchesSearch, normalizeSearch } from "@/lib/searchMatch";
 
+export { default as ListHits } from "@/components/ListHits";
 export { flip } from "@/lib/motion/flip";
-export { roomBelow } from "@/lib/motion/room";
 export { markSegments } from "@/lib/searchMark";
 
 /**

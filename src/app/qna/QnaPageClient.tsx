@@ -24,11 +24,13 @@ import type { QnaItem } from "@/data/qnaData";
 import { HomeTopAd, InArticleAd, GuideMidAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import ListSearch, { Marked } from "@/components/ListSearch";
-import PenText from "@/components/PenText";
+import PenMarks from "@/components/PenMarks";
 import { useListTools, type ListTools } from "@/hooks/useListTools";
 import { normalizeSearch } from "@/lib/normalizeSearch";
 
-export type QnaListItem = QnaItem & { slug: string };
+/** pens: 결론에서 형광펜을 그을 자리(readingMarks.ts figureSpans) */
+export type QnaListItem = QnaItem & { slug: string; pens?: number[] };
+const NO_PENS: number[] = [];
 
 const TRY_WORDS = ["퇴직금", "실업급여", "연말정산", "연차"];
 
@@ -128,7 +130,7 @@ const Entry = memo(function Entry({ item, isActive, fresh, query, tools, load, o
                       Key Point
                     </p>
                     <p className="text-foreground font-bold text-lg leading-relaxed">
-                      <PenText scene={fresh ? "go" : ""}>{item.answer.conclusion}</PenText>
+                      <PenMarks text={item.answer.conclusion} spans={item.pens ?? NO_PENS} scene={fresh ? "go" : ""} />
                     </p>
                   </div>
                 </div>

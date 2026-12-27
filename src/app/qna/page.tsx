@@ -10,6 +10,7 @@ import JsonLd from "@/components/JsonLd";
 import { MultiplexAd } from "@/components/AdPlacement";
 import { breadcrumbLd, faqLd } from "@/lib/structuredData";
 import { qnaData, toQnaSlug } from "@/data/qnaData";
+import { figureSpans } from "@/lib/readingMarks";
 import QnaPageClient, { type QnaListItem } from "./QnaPageClient";
 
 // HTML strip + 길이 제한 (Google FAQPage 권장: 답변 짧을수록 표시 잘 됨)
@@ -29,11 +30,11 @@ const faqItems = qnaData.slice(0, 30).map((item) => ({
   answer: buildAnswerText(item),
 }));
 
-// slug를 서버에서 미리 계산 — 클라이언트가 toQnaSlug(=qnaData 모듈)를 import하지 않도록
-const listItems: QnaListItem[] = qnaData.map((item) => ({
-  ...item,
-  slug: toQnaSlug(item.question),
-}));
+// slug 와 형광펜 자리를 서버에서 미리 계산 — 클라이언트가 toQnaSlug(=qnaData 모듈)와 금액을 고르는 코드를 import하지 않도록
+const listItems: QnaListItem[] = qnaData.map((item) => {
+  const pens = figureSpans(item.answer.conclusion);
+  return { ...item, slug: toQnaSlug(item.question), ...(pens.length ? { pens } : null) };
+});
 
 export default function QnaPage() {
   return (

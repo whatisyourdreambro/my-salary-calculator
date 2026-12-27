@@ -35,6 +35,16 @@ export function figureParts(text: string, max = 4): FigurePart[] {
   return out;
 }
 
+/** figureParts 가 짚은 자리만 숫자로 — [시작, 끝, 시작, 끝, …]. 클라이언트 목록에 고르는 코드를 싣지 않으려고 서버에서 셈해 넘긴다 */
+export function figureSpans(text: string, max?: number): number[] {
+  let at = 0;
+  return figureParts(text, max).flatMap(([part, hit]) => {
+    const from = at;
+    at += part.length;
+    return hit ? [from, at] : [];
+  });
+}
+
 const plain = (html: string) => html.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
 /** 굵은 글이 아니라 이름표인 것 — 질문, 차례, 끝에 쌍점이 붙은 머리말, 날짜만 */

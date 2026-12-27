@@ -90,9 +90,10 @@ describe("찾기 칸", () => {
   });
 
   it("뜨는 목록은 흐름 밖이고, 줄 수는 아래 첫 광고까지의 거리로 정한다", async () => {
-    const source = read("src/components/ListSearch.tsx");
+    const source = read("src/components/ListHits.tsx");
     expect(source).toContain('ms-suggest absolute inset-x-0 top-full');
-    expect(source).toContain("tools.roomBelow(box.current) - CLEAR");
+    expect(source).toContain("roomBelow(box.current) - CLEAR");
+    expect(source).toContain("useState({ room: 0, foot: false })"); // 재기 전에는 띄우지 않는다
     const box = (top: number, left = 0, width = 390, height = 100) => ({ getBoundingClientRect: () => ({ top, bottom: top + height, left, right: left + width, width, height }) }) as unknown as Element;
     vi.stubGlobal("document", { querySelectorAll: () => [box(900), box(640), box(300, 500), box(20)] });
     const { roomBelow } = await import("@/lib/motion/room");
