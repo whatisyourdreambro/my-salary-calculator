@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Crown, RefreshCw } from "lucide-react";
 import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
 import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 
@@ -120,6 +121,7 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  {winner ? (
  // Winner View
  <div key="winner" className={`flex flex-col items-center justify-center space-y-8 py-12 ${styles.reveal}`}>
+ <KeepPlace on />
  <div className="relative">
  <Crown aria-hidden className={`absolute -top-16 left-1/2 -ml-12 h-24 w-24 text-[#e0a100] ${styles.crown}`} />
  <Cheer after={900} reach={120} />
@@ -153,8 +155,8 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  </div>
  </div>
  ) : (
- // Match View — key: 대결이 바뀔 때마다 두 카드가 양쪽에서 들어온다
- <div key={`${currentRound.length}-${currentPairIndex}`} className="w-full">
+ // Match View — 카드의 단추는 대결이 바뀌어도 그대로 둔다(키보드 초점이 고른 쪽에 남는다). 들어오는 움직임은 turn 이 다시 돌린다
+ <div className="w-full">
  {/* Round Indicator */}
  <div className="absolute top-0 left-1/2 -translate-x-1/2 z-20 bg-card px-6 py-2 rounded-full border border-border text-card-foreground font-bold text-xl shadow-xl">
  {roundName}
@@ -169,6 +171,7 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  company={leftContender}
  onClick={() => handleSelect(leftContender, "left")}
  position="left"
+ turn={currentPairIndex / 2 % 2}
  state={picked && (picked === "left" ? "win" : "lose")}
  />
 
@@ -182,6 +185,7 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  company={rightContender}
  onClick={() => handleSelect(rightContender, "right")}
  position="right"
+ turn={currentPairIndex / 2 % 2}
  state={picked && (picked === "right" ? "win" : "lose")}
  />
  </div>
@@ -192,11 +196,11 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  );
 }
 
-function ContenderCard({ company, onClick, position, state }: { company: WorldcupCompany; onClick: () => void; position: "left" | "right"; state: "win" | "lose" | null }) {
+function ContenderCard({ company, onClick, position, turn, state }: { company: WorldcupCompany; onClick: () => void; position: "left" | "right"; turn: number; state: "win" | "lose" | null }) {
  if (!company) return null;
 
  return (
- <div className={position === "left" ? styles.fromLeft : styles.fromRightSide}>
+ <div className={`${position === "left" ? styles.fromLeft : styles.fromRightSide} ${turn ? styles.again : ""}`}>
  {/* 고르면 고른 카드는 커지며 빛나고, 다른 카드는 기울며 물러난다 */}
  <div
  data-state={state ?? undefined}

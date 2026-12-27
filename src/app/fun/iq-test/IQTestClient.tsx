@@ -5,6 +5,7 @@ import { Brain, CheckCircle2, RefreshCw, TrendingUp } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import Link from "@/components/AppLink";
 import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
 import Mark from "@/components/play/Mark";
 import Trail from "@/components/play/Trail";
 import styles from "@/components/play/play.module.css";
@@ -201,6 +202,7 @@ export default function IQTestClient() {
  <div className="max-w-2xl mx-auto px-4 pb-20 relative z-10">
  {!showResult ? (
  <div key={"question-" + currentQuestion} className={`duotone-card p-6 sm:p-8 ${currentQuestion ? styles.next : ""}`}>
+ <KeepPlace on={currentQuestion > 0} />
  <p className="mb-2 flex justify-between text-sm font-bold text-primary"><span>질문 {currentQuestion + 1}</span><span className="text-faint-blue">모두 {questions.length}개</span></p>
  <Trail step={currentQuestion} total={questions.length} />
 
@@ -230,6 +232,7 @@ export default function IQTestClient() {
  ) : (
  // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 점수 카드만 움직인다
  <div key="result" className="relative overflow-hidden rounded-[2rem] border border-canvas-200 bg-white px-5 pb-8 pt-8 text-center shadow-xl dark:border-canvas-700 dark:bg-canvas-900">
+ <KeepPlace on />
  <div className={styles.reveal}>
  <div className="relative mx-auto mb-4 h-48 w-48">
  <svg aria-hidden="true" viewBox="0 0 100 100" className={styles.ring} style={{ "--v": correct / questions.length } as CSSProperties}><circle cx="50" cy="50" r="44" pathLength="100" /><circle cx="50" cy="50" r="44" pathLength="100" /></svg>

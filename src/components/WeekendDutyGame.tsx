@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
 import Toast from "@/components/play/Toast";
 import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
@@ -296,6 +297,7 @@ export default function WeekendDutyGame() {
       {/* Step 2: Preference Matrix */}
       {gameState.step === "matrix" && (
         <div className={styles.next}>
+          <KeepPlace on />
           <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl overflow-hidden mb-6">
             <div className="p-5 border-b border-white/10 flex flex-wrap justify-between items-center gap-4 bg-white/5">
               <h2 className="text-lg font-bold flex items-center gap-2">
@@ -378,6 +380,7 @@ export default function WeekendDutyGame() {
       {/* Step 3: Gaming */}
       {gameState.step === "gaming" && (
         <div className={`max-w-2xl mx-auto text-center ${styles.next}`}>
+          <KeepPlace on />
           <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-[2rem] p-6 md:p-12 relative overflow-hidden">
             {/* 몇째 날인지 */}
             <div aria-hidden="true" className="absolute top-0 left-0 w-full h-1.5 bg-white/10">
@@ -433,6 +436,7 @@ export default function WeekendDutyGame() {
       {gameState.step === "result" && (
         // 이 상자 안에 광고가 있다 — 광고를 감싼 상자에는 등장 움직임을 두지 않는다. 근무표만 움직인다
         <div>
+          <KeepPlace on />
           <div ref={resultRef} data-share-color-scope className={`text-white bg-[#0D1117] rounded-3xl border border-white/10 p-5 md:p-12 max-w-4xl mx-auto ${styles.reveal}`}>
             <div className="text-center mb-7">
               <div className={`relative mx-auto mb-2 w-16 text-5xl ${styles.face}`}>🎉<Cheer after={700} reach={80} /></div>

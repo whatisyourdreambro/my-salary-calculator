@@ -9,6 +9,7 @@ import { ChevronDown, RotateCcw, UtensilsCrossed } from "lucide-react";
 import Slider from "@/components/calc/Slider";
 import Reels from "@/components/motion/Reels";
 import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
 import Figure from "@/components/stats/Figure";
 import { readBack } from "@/lib/moneyWords";
 import { calculatePeriodTotals, calculateSession, getKstDayRange, type PayProfile, type WorkSession } from "@/lib/workClock";
@@ -51,6 +52,8 @@ export interface ClockHeroProps {
   choices: StartChoice[];
   /** 방금 퇴근을 눌렀다 — 색종이 한 번 */
   cheer: boolean;
+  /** 방문자가 무엇이든 한 번 눌렀다 */
+  acted: boolean;
   notice: ReactNode;
   day: (at: number) => string;
   time: (at: number) => string;
@@ -61,7 +64,7 @@ export interface ClockHeroProps {
   onLunch: () => void;
 }
 
-export default function ClockHero({ ready, status, profile, sessions, active, now, hourlyGross, choices, cheer, notice, day, time, span, onPay, onStart, onLunch }: ClockHeroProps) {
+export default function ClockHero({ ready, status, profile, sessions, active, now, hourlyGross, choices, cheer, acted, notice, day, time, span, onPay, onStart, onLunch }: ClockHeroProps) {
   const [again, setAgain] = useState(false);
   const today = getKstDayRange(now);
   const finished = active ? undefined : sessions.filter((session) => session.endAt !== null && session.endAt > today.startAt && session.endAt <= today.endAt).pop();
@@ -72,6 +75,7 @@ export default function ClockHero({ ready, status, profile, sessions, active, no
 
   return (
     <section className={styles.hero} aria-labelledby="earnings-title">
+      <KeepPlace key={shown?.id ?? "begin"} on={acted || again} />
       <div className={styles.heroTop}><h2 id="earnings-title" className={styles.heroLabel}>오늘 내가 번 돈</h2><span className={styles.status}><span className={styles.statusDot} />{ready ? status : "준비 중"}</span></div>
       <Live on={!!active}>{(second) => {
         const total = calculatePeriodTotals(sessions, today.startAt, today.endAt, second);

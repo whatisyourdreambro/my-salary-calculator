@@ -5,6 +5,7 @@ import { useState, useRef, type CSSProperties } from "react";
 import Link from "@/components/AppLink";
 import { ArrowLeft, Download, RefreshCw, TrendingUp } from "lucide-react";
 import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
 import Mark from "@/components/play/Mark";
 import Toast from "@/components/play/Toast";
 import Trail from "@/components/play/Trail";
@@ -192,6 +193,7 @@ export default function SpendingTestPage() {
       <div className="max-w-2xl mx-auto px-4 relative min-h-[436px]" style={{ "--card": "222 16% 15%", "--foreground": "220 20% 94%", "--border": "220 12% 34%", "--muted-foreground": "220 12% 72%", "--link": "255 92% 76%" } as CSSProperties}>
           {step < questions.length ? (
             <div key={step} className={`rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl sm:p-8 ${back ? styles.prev : step ? styles.next : ""}`}>
+              <KeepPlace on={back || step > 0} />
               <p className="mb-2 text-sm font-bold text-violet-300">질문 {step + 1} / {questions.length}</p>
               <Trail step={step} total={questions.length} />
 
@@ -224,6 +226,7 @@ export default function SpendingTestPage() {
             result && (
               // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 결과 카드만 움직인다
               <div key="result">
+                <KeepPlace on />
                 {/* Capture target */}
                 <div ref={resultRef} data-share-color-scope className={`text-white bg-[#0D1117] rounded-3xl border border-white/10 p-5 sm:p-6 mb-4 ${styles.reveal}`}>
                   <p className="text-center text-sm font-bold text-gray-400 mb-3">나의 소비 성향</p>

@@ -4,6 +4,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, Castle, Rocket, Factory, Gem, RefreshCw, TrendingUp } from "lucide-react";
 import Link from "@/components/AppLink";
 import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
 import Mark from "@/components/play/Mark";
 import Trail from "@/components/play/Trail";
 import styles from "@/components/play/play.module.css";
@@ -159,6 +160,7 @@ export default function RichDNAClient() {
  <div className="max-w-3xl mx-auto relative min-h-[500px]">
  {!showResult ? (
  <div key={"question-" + step} className={`duotone-card p-6 sm:p-10 ${back ? styles.prev : step ? styles.next : ""}`}>
+ <KeepPlace on={back || step > 0} />
  <p className="mb-2 text-sm font-bold text-primary">질문 {step + 1} / {questions.length}</p>
  <Trail step={step} total={questions.length} />
 
@@ -190,6 +192,7 @@ export default function RichDNAClient() {
  ) : (
  // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 결과 카드만 움직인다
  <div key="result" className="space-y-8">
+ <KeepPlace on />
  <div className={`duotone-card relative border-2 p-6 text-center sm:p-12 ${result.borderColor} ${styles.reveal}`}>
  <p className="mb-4 text-sm font-bold text-muted-blue">나와 닮은 부자는</p>
  <div className={`relative mx-auto mb-5 grid h-24 w-24 place-items-center rounded-full bg-primary/10 ${styles.face}`}>

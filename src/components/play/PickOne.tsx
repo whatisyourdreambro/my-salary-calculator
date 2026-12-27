@@ -15,7 +15,9 @@ export default function PickOne() {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  const rolling = names.length > 0;
   const roll = () => {
+    if (rolling) return;
     const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>("a[data-fun]"), (card) => ({ name: card.dataset.fun!, href: card.getAttribute("href")! })).filter((card) => card.href !== pick?.href);
     if (!cards.length) return;
     const chosen = cards[Math.floor(Math.random() * cards.length)];
@@ -31,13 +33,14 @@ export default function PickOne() {
       <div aria-live="polite" className="min-w-0 flex-1">
         {pick ? (
           <Link href={pick.href} className={`flex h-full items-center justify-center gap-1 px-3 font-black text-electric ${styles.shout}`}><span className="truncate">{pick.name}</span><ArrowRight aria-hidden className="h-5 w-5 shrink-0" /></Link>
-        ) : names.length ? (
+        ) : rolling ? (
           <div aria-hidden="true" className="h-full overflow-hidden"><div className={styles.pick} style={{ "--n": names.length - 1 } as CSSProperties}>{names.map((name, i) => <p key={i} className="truncate px-3">{name}</p>)}</div></div>
         ) : (
           <p className="flex h-full items-center justify-center px-3 text-sm font-bold text-muted-blue">뭐 할지 모르겠다면</p>
         )}
       </div>
-      <button type="button" onClick={roll} disabled={names.length > 0} className="flex shrink-0 items-center gap-1.5 bg-electric px-4 font-bold text-white transition active:scale-95 disabled:opacity-70">
+      {/* disabled 로 막으면 키보드 초점이 달아난다 */}
+      <button type="button" onClick={roll} aria-disabled={rolling} className="flex shrink-0 items-center gap-1.5 bg-electric px-4 font-bold text-white transition active:scale-95 aria-disabled:opacity-70">
         <Dices aria-hidden className="h-5 w-5" /> {pick ? "다시" : "골라 줘"}
       </button>
     </div>

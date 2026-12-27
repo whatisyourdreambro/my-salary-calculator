@@ -6,6 +6,7 @@ import { Dog, Cat, Ghost, RefreshCw, Download, AlertTriangle, Flame } from "luci
 import Slider from "@/components/calc/Slider";
 import MemeCoinChart from "@/components/charts/MemeCoinChart";
 import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
 import Toast from "@/components/play/Toast";
 import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
@@ -275,6 +276,7 @@ export default function MemeCoinPage() {
           {step === "result" && result && (
             // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 소식 카드만 튀어나온다
             <div key="result" className="space-y-5">
+              <KeepPlace on />
               {/* Capture zone */}
               <div ref={shareRef} data-share-color-scope className="text-white space-y-5 bg-[#0D1117] p-4 rounded-2xl">
                 {/* Event Banner */}

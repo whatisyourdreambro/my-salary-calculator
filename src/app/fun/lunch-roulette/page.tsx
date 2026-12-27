@@ -4,14 +4,16 @@
 //  - 드럼은 transform(translate) 하나만 움직인다. 고른 메뉴는 돌기 시작할 때 이미 정해져 있고, 도착하면 글로 읽어 준다.
 //  - 먹기 싫은 메뉴는 빼고 돌릴 수 있다. 접어 둔 칸이라 펼치지 않으면 아래 광고의 자리는 종전 그대로다.
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Check, ChevronDown, RefreshCw, Utensils } from "lucide-react";
 import Cheer from "@/components/play/Cheer";
 import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
+// 처음 보이는 셋(국밥·제육볶음·돈까스)은 흔한 글자만 — 찌개·햄버거의 글자는 100KB 짜리 글꼴 파일을 하나 더 부른다
 const MENUS = [
- "김치찌개", "된장찌개", "제육볶음", "돈까스", "햄버거", 
- "짜장면", "짬뽕", "마라탕", "초밥", "국밥", "샐러드", "샌드위치"
+ "제육볶음", "돈까스", "김치찌개", "된장찌개", "햄버거",
+ "짜장면", "짬뽕", "마라탕", "초밥", "샐러드", "샌드위치", "국밥"
 ];
 /** 한 칸의 높이(rem)와 도는 바퀴 수, 걸리는 시간 */
 const ROW = 3.5;
@@ -22,6 +24,8 @@ export default function LunchRoulettePage() {
  const [result, setResult] = useState<string | null>(null);
  const [isSpinning, setIsSpinning] = useState(false);
  const [skipped, setSkipped] = useState<string[]>([]);
+ /** 드럼의 나머지 칸은 처음 만질 때 채운다 */
+ const [full, setFull] = useState(false);
  const strip = useRef<HTMLDivElement>(null);
  const place = useRef(0);
  const spinTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -32,6 +36,7 @@ export default function LunchRoulettePage() {
  const spin = () => {
  const drum = strip.current;
  if (!drum || isSpinning) return;
+ flushSync(() => setFull(true));
  const target = Math.floor(Math.random() * menus.length);
  const to = (row: number) => { drum.style.translate = `0 ${-row * ROW}rem`; };
  // 지금 서 있는 메뉴와 같은 첫 바퀴의 자리로 옮겨 두고(보이는 것은 그대로다) 거기서부터 돈다
@@ -78,7 +83,7 @@ export default function LunchRoulettePage() {
  <div aria-hidden="true" className={`${styles.drum} ${result ? styles.stopped : ""}`}>
  <div ref={strip}>
  {/* 맨 위 한 칸은 끝 메뉴 — 처음 서 있을 때도 위아래가 차 보인다 */}
- {[menus[menus.length - 1], ...Array.from({ length: TURNS + 2 }, () => menus).flat()].map((menu, i) => <p key={i}>{menu}</p>)}
+ {[menus[menus.length - 1], ...(full ? Array.from({ length: TURNS + 2 }, () => menus).flat() : menus.slice(0, 2))].map((menu, i) => <p key={i}>{menu}</p>)}
  </div>
  </div>
  {result && <Cheer after={0} reach={110} />}
@@ -87,6 +92,7 @@ export default function LunchRoulettePage() {
 
  <button
  type="button"
+ onPointerDown={() => setFull(true)}
  onClick={spin}
  disabled={isSpinning}
  className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary text-lg font-bold text-white shadow-md transition hover:bg-primary/90 active:scale-[0.98] disabled:bg-canvas-deeper disabled:text-muted-blue"

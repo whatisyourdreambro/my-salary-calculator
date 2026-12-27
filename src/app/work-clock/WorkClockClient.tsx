@@ -16,6 +16,7 @@ import WorkCalendar from "./WorkCalendar";
 import { buildWorkCalendarMonth, isWorkCalendarMonth } from "@/lib/workClockCalendar";
 import Link from "@/components/AppLink";
 import NumberInput from "@/components/NumberInput";
+import KeepPlace from "@/components/play/KeepPlace";
 import ClockHero from "./ClockHero";
 import { clockNow, Live, MINUTE, useClock } from "./useClock";
 import { addGoalFavorite, addTimerFavorite, createFocusTimer, defaultWorkClockExtras, focusRemaining as getFocusRemaining, getBreakReceipt, isFocusMinutes, parseWorkClockExtras, pauseFocusTimer, shiftLength, startChoices, startFocusTimer, withLunch, WORK_CLOCK_EXTRAS_KEY, type StartChoice, type WorkClockExtras } from "./workClockExtras";
@@ -58,6 +59,8 @@ export default function WorkClockClient({ mode = "full" }: { mode?: "full" | "ho
   /** 안내를 누른 자리 가까이에 보인다 — 첫 카드에서 눌렀으면 첫 카드 안, 아니면 근무 기록 아래 */
   const [noticeAt, setNoticeAt] = useState<"hero" | "panel">("panel");
   const [cheer, setCheer] = useState(false);
+  /** 무엇이든 한 번 눌렀다 — 누른 단추가 사라질 때 키보드의 자리를 이어 준다(열자마자 초점을 옮기지는 않는다) */
+  const [acted, setActed] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(!isHome);
   const [startInput, setStartInput] = useState("");
   const [exactStartAt, setExactStartAt] = useState<number | null>(null);
@@ -187,6 +190,7 @@ export default function WorkClockClient({ mode = "full" }: { mode?: "full" | "ho
   const noticeText = error ? <p className={`${styles.notice} ${styles.error}`}><AlertCircle size={16} />{error}</p> : message ? <p className={styles.message}>{message}</p> : null;
 
   function run(action: () => void, where: "hero" | "panel" = "panel") {
+    setActed(true);
     setNoticeAt(where);
     setError("");
     setMessage("");
@@ -440,7 +444,7 @@ export default function WorkClockClient({ mode = "full" }: { mode?: "full" | "ho
       {clearConfirmation && <div className={styles.confirmation} role="group" aria-label="모든 기록 삭제 확인"><p>급여 설정, 근무 기록, 목표·시간 즐겨찾기와 타이머를 삭제하고 브라우저 저장을 끕니다.</p><div className={styles.buttonRow}><button type="button" className={`${styles.button} ${styles.danger}`} onClick={clearAll}>모두 삭제</button><button type="button" className={styles.button} onClick={() => setClearConfirmation(false)}>취소</button></div></div>}
 
       <div className={styles.topGrid}>
-        <ClockHero ready={ready} status={status} profile={profile} sessions={sessions} active={active} now={now} hourlyGross={rates.workHourlyGross} choices={ready && !active ? startChoices(now, profile.dailyHours, sessions) : []} cheer={cheer} day={dateText} time={timeText} span={duration} onPay={setPay} onStart={beginAt} onLunch={takeLunchOut}
+        <ClockHero ready={ready} status={status} profile={profile} sessions={sessions} active={active} now={now} hourlyGross={rates.workHourlyGross} choices={ready && !active ? startChoices(now, profile.dailyHours, sessions) : []} cheer={cheer} acted={acted} day={dateText} time={timeText} span={duration} onPay={setPay} onStart={beginAt} onLunch={takeLunchOut}
           notice={<div aria-live="polite" aria-atomic="true">{noticeAt === "hero" && noticeText}</div>} />
 
         <details className={`${styles.panel} ${styles.paySettings}`} open={settingsOpen} onToggle={(event) => setSettingsOpen(event.currentTarget.open)}>
@@ -482,6 +486,7 @@ export default function WorkClockClient({ mode = "full" }: { mode?: "full" | "ho
         </div>
         <div className={styles.controlAside}>
           <div className={styles.breakControls}>
+            <KeepPlace key={openBreak?.id ?? "none"} on={acted} />
             <h3 className={styles.panelTitle}>잠깐 자리 비우기</h3>
             <div className={styles.quickBreaks} role="group" aria-label="휴게 빠른 시작">
               {(["meal", "toilet", "rest"] as const).map(kind => { const Icon = breakIcons[kind]; return <button key={kind} type="button" data-work-clock-action className={styles.button} disabled={!active || !!openBreak || activeTotals?.capped} onClick={() => changeActive("break", undefined, kind)}><Icon aria-hidden size={18} />{breakLabels[kind]} 시작</button>; })}

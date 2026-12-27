@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import CurrencyInput from "@/components/CurrencyInput";
 import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
 import Toast from "@/components/play/Toast";
 import styles from "@/components/play/play.module.css";
 import { Sparkles, Globe2, Crown, Briefcase, Zap, Skull, RefreshCw, Download, Dna } from "lucide-react";
@@ -253,6 +254,7 @@ export default function ReincarnationPage() {
         {result && (
             // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 카드만 하나씩 뒤집힌다
             <div key="result" className="w-full">
+              <KeepPlace on />
               {/* Capture target */}
               <div ref={resultRef} data-share-color-scope className="text-white bg-[#0D1117] rounded-3xl border border-white/10 p-5 sm:p-8 mb-4">
                 <div className="relative text-center mb-6">

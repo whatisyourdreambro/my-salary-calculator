@@ -4,6 +4,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import Link from "@/components/AppLink";
 import { ArrowLeft, RefreshCw, Target, TrendingUp } from "lucide-react";
 import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
 import Mark from "@/components/play/Mark";
 import Trail from "@/components/play/Trail";
 import styles from "@/components/play/play.module.css";
@@ -125,6 +126,7 @@ export default function FinancialMBTIPage() {
  {!result ? (
  // 처음 여는 질문은 움직이지 않는다(글이 바로 보인다)
  <div key={"question-" + step} className={`duotone-card p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:p-10 ${back ? styles.prev : step ? styles.next : ""}`}>
+ <KeepPlace on={back || step > 0} />
  <p className="mb-2 text-sm font-bold text-primary">질문 {step + 1} / {questions.length}</p>
  <Trail step={step} total={questions.length} />
 
@@ -156,6 +158,7 @@ export default function FinancialMBTIPage() {
  ) : (
  // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 결과 카드만 움직인다
  <div key="result" className="space-y-6">
+ <KeepPlace on />
  <div className={`duotone-card relative border-t-4 border-t-primary px-6 py-5 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)] ${styles.reveal}`}>
  <p className="mb-2 text-sm font-bold text-muted-blue">나의 투자 성향</p>
  <p className="relative mx-auto mb-4 grid max-w-xs grid-cols-4 gap-2" aria-label={`${result} 유형`}>

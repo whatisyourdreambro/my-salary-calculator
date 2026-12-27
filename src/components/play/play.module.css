@@ -96,6 +96,11 @@
 .tug::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1.5px; background: hsl(var(--card) / 0.7); }
 .fromLeft { animation: from-left 520ms var(--motion-spring) backwards; }
 .fromRightSide { animation: from-right 520ms var(--motion-spring) backwards; }
+/* 상자를 그대로 두고 다시 들어오게 할 때 — 이름만 다른 같은 움직임으로 바꿔 끼우면 처음부터 돈다 */
+.fromLeft.again { animation-name: from-left-again; }
+.fromRightSide.again { animation-name: from-right-again; }
+@keyframes from-left-again { from { translate: -2.25rem 0; } to { translate: none; } }
+@keyframes from-right-again { from { translate: 2.25rem 0; } to { translate: none; } }
 
 /* ── 플렉스 진열장 ── 살 수 있게 되면 불이 켜지며 톡 튄다 */
 .goods { border: 1.5px solid hsl(var(--border)); border-radius: 0.875rem; padding: 0.25rem 0.125rem 0.375rem; color: hsl(var(--muted-foreground)); transition: border-color var(--motion-normal), background-color var(--motion-normal); }

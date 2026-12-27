@@ -4,6 +4,7 @@ import { useState, useEffect, type CSSProperties } from "react";
 import Link from "@/components/AppLink";
 import { Receipt, Printer, RefreshCw, Calculator } from "lucide-react";
 import { calculateNetSalary } from "@/lib/calculator";
+import KeepPlace from "@/components/play/KeepPlace";
 import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
@@ -141,6 +142,7 @@ export default function SalarySlipPage() {
  ) : (
  // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 명세서만 프린터에서 나오듯 내려온다
  <div key="result">
+ <KeepPlace on />
  {/* Official Receipt */}
  <div className={`bg-white border-2 border-canvas rounded-2xl overflow-hidden shadow-xl ${styles.print}`}>
  {/* Header */}

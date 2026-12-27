@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "@/components/AppLink";
 import { Sparkles, RefreshCw, Scroll, Calendar, Clock, User, Star } from "lucide-react";
 import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
 import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
@@ -279,6 +280,7 @@ export default function FortunePage() {
  {step === "result" && resultData && (
  // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 종이만 펼쳐진다
  <div key="result" className="space-y-8">
+ <KeepPlace on />
  {/* Result Paper */}
  <div data-share-color-scope className={`bg-[#f5f5f0] text-primary rounded-sm p-6 sm:p-8 shadow-2xl relative overflow-hidden min-h-[600px] border-l-8 border-canvas ${styles.unroll}`}>
  {/* 한지 느낌 오버레이 (외부 텍스처 제거 — CSS 그라데이션 대체) */}

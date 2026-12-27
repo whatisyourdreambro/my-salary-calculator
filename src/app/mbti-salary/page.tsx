@@ -9,6 +9,7 @@ import ToolExplainerSection from "@/components/ToolExplainerSection";
 import { GuideMidAd } from "@/components/AdPlacement";
 import Link from "@/components/AppLink";
 import Cheer from "@/components/play/Cheer";
+import KeepPlace from "@/components/play/KeepPlace";
 import Mark from "@/components/play/Mark";
 import Trail from "@/components/play/Trail";
 import styles from "@/components/play/play.module.css";
@@ -144,6 +145,7 @@ export default function MbtiSalaryPage() {
 
  {step === "quiz" && (
  <div key={currentQuestionIndex} className={`w-full max-w-2xl rounded-2xl border border-canvas bg-card/80 p-6 shadow-2xl sm:p-10 ${back ? styles.prev : styles.next}`}>
+ <KeepPlace on />
  <p className="mb-2 text-sm font-bold text-electric">질문 {currentQuestionIndex + 1} / {questions.length}</p>
  <Trail step={currentQuestionIndex} total={questions.length} />
  <h2 className="mb-7 mt-8 min-h-16 break-keep text-2xl font-bold sm:text-3xl">
@@ -192,6 +194,7 @@ export default function MbtiSalaryPage() {
  {step === "result" && result && (
  // 이 상자는 아래 GuideMidAd 를 감싼다 — 광고가 투명하거나 밀린 상자 안에서 열리지 않게 등장 효과를 두지 않는다
  <div className="w-full max-w-4xl">
+ <KeepPlace on />
  {/* [바이럴 핵심] 공유/저장될 결과 리포트 영역 */}
  <div
  ref={resultRef}
