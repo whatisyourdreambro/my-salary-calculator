@@ -16,6 +16,9 @@
 //  · 실업급여 상한: UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER 를 쓴다. 2027년 값(UNEMPLOYMENT_BENEFIT_2027)이 들어오면 CAP_2027 을 그쪽으로.
 //  · 두루누리: 고용노동부 고시(공고 제2026-560호 안, 2026-12-28 까지 의견)와 보건복지부 고시가 나오면 날짜순 표의 국민연금 줄 다음으로.
 //  · 나머지(가입 기준 80만원, 출산휴가 급여 상한, 연차 단위, 봉급표)는 OPEN_ITEMS 에서 빼고 DATED_CHANGES 에 넣는다.
+//  · ★ 날짜순 표는 둘째 광고 위에 있다. 이 쪽을 게시하기 전에는 두 줄까지만 더할 수 있다: 한 줄이 53px 이고 셋째 줄부터 761~1023px 에서
+//    둘째 광고가 내려간다(2026-12-27 실측, 여유 114px@804px). 게시한 뒤에는 넣는 만큼 뺀다. 뺄 줄은 아래 글(ReformMore)에 이미 있는
+//    중위소득(median-income), 생산적금융 ISA(isa), 아동수당(child-allowance)부터. 실업급여 상한은 새 줄이 아니라 하한 줄에 합친다.
 
 import { rateLabels } from "@/config/currentRates";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
