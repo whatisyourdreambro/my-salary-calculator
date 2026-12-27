@@ -147,22 +147,20 @@ export default function ResultMore() {
           됩니다. 영수증의 결정세액이 0원이면 더 돌려받을 세금이 없어 신고하지 않아도 됩니다(국세청 문답).
         </p>
         <p className={P}>
-          <strong className="text-navy">이직한 사람</strong>은 전 직장 원천징수영수증을 새 회사에 내서 합칩니다(제138조). 이때 72번에는 전
-          직장이 뗀 세금이 아니라 전 직장의 결정세액이 적힙니다. 위 보기라면 {won(FORMER_WITHHELD)}이 아니라 {won(FORMER_DETERMINED)}입니다.
-          나머지는 퇴사할 때 돌려받았기 때문입니다.
-        </p>
-        <p className={P}>
-          회사마다 따로 정산하고 끝냈다면 5월에 두 급여를 합쳐 신고해야 합니다. 신고하지 않으면 덜 낸 세금에 무신고가산세 20%와 하루
-          0.022%의 납부지연가산세가 붙습니다(국세기본법 제47조의2·제47조의4).
-        </p>
-        <p className={P}>
-          2월에 더 냈다고 손해를 본 것은 아닙니다. 위 보기에서 두 회사가 한 해 동안 뗀 세금은 모두{" "}
-          {won(MORE_EXAMPLE.determined - MORE_WHOLE_YEAR)}으로 결정세액 {won(MORE_EXAMPLE.determined)}보다 {won(-MORE_WHOLE_YEAR)} 많습니다.
-          먼저 돌려받은 돈의 일부를 다시 낸 것입니다. 서류와 순서는{" "}
+          <strong className="text-navy">이직한 사람</strong>은 전 직장 원천징수영수증을 새 회사에 내서 합칩니다(제138조). 회사마다 따로
+          정산하고 끝냈다면 5월에 두 급여를 합쳐 신고해야 합니다. 신고하지 않으면 덜 낸 세금에 무신고가산세 20%와 하루 0.022%의
+          납부지연가산세가 붙습니다(국세기본법 제47조의2·제47조의4). 서류와 순서는{" "}
           <Link href="/year-end-tax-mid-resign" className={LINK}>
             중도퇴사자 연말정산
           </Link>
           에 있습니다.
+        </p>
+        <h3 className={H3}>이직한 해의 72번과 추가 납부</h3>
+        <p className={P}>
+          72번에는 전 직장이 뗀 세금이 아니라 전 직장의 결정세액이 적힙니다. 위 보기라면 {won(FORMER_WITHHELD)}이 아니라{" "}
+          {won(FORMER_DETERMINED)}입니다. 나머지는 퇴사할 때 돌려받았기 때문입니다. 두 회사가 한 해 동안 뗀 세금은 모두{" "}
+          {won(MORE_EXAMPLE.determined - MORE_WHOLE_YEAR)}으로 결정세액 {won(MORE_EXAMPLE.determined)}보다 {won(-MORE_WHOLE_YEAR)} 많습니다.
+          2월에 내는 돈은 먼저 돌려받은 돈의 일부라, 한 해로 보면 손해가 아닙니다.
         </p>
       </section>
 
