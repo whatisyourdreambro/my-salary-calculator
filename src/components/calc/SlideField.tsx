@@ -10,9 +10,9 @@ type SlideFieldProps = Omit<SliderProps, "edge" | "quiet" | "id"> & { id: string
 export default function SlideField({ id, label, text, ...slider }: SlideFieldProps) {
   return (
     <div>
-      <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[13px] font-bold text-muted-blue dark:text-canvas-300">{label}</label>
-        <b aria-hidden="true" className="shrink-0 text-lg font-black leading-7 tabular-nums text-navy dark:text-canvas-50">{text}</b>
+      <div className="flex items-baseline justify-between gap-2">
+        <label htmlFor={id} className="break-keep text-[13px] font-bold leading-5 text-muted-blue dark:text-canvas-300">{label}</label>
+        <b aria-hidden="true" className="shrink-0 text-base font-black leading-7 min-[360px]:text-lg min-[360px]:leading-7 tabular-nums text-navy dark:text-canvas-50">{text}</b>
       </div>
       <Slider id={id} label={label} text={text} {...slider} />
     </div>

@@ -763,11 +763,11 @@ export default function SamsungBonusClient() {
 /** 성과급이 온 곳 한 줄 — 막대와 같은 색 점, 이름과 설명, 금액 */
 function OpiRow({ part }: { part: { label: string; note: string; value: number; color: string } }) {
   return (
-    <div className="flex items-center justify-between gap-3 py-1.5 md:py-1">
-      <div className="flex min-w-0 items-center gap-2.5">
+    <div className="flex items-center justify-between gap-2 py-1.5 md:py-1">
+      <div className="flex min-w-0 items-center gap-2">
         <i aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: part.color }} />
         <div className="min-w-0">
-          <p className="text-[13px] font-bold leading-5 text-navy dark:text-canvas-50">{part.label}</p>
+          <p className="text-[13px] font-bold leading-5 tracking-tight text-navy dark:text-canvas-50">{part.label}</p>
           <p className="text-xs leading-4 text-faint-blue">{part.note}</p>
         </div>
       </div>

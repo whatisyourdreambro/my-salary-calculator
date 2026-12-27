@@ -287,7 +287,7 @@ export default function CreditCardDeductionClient({ notes = {}, footnote }: { no
         {/* 25% 문턱 진행 바 — UX 핵심 */}
         {salaryValid && (
           <div className="mt-5 mb-1">
-            <div className="flex justify-between items-baseline mb-1.5">
+            <div className="mb-1.5 flex items-baseline justify-between gap-2">
               <span className="text-xs font-bold text-navy dark:text-canvas-100">
                 공제 문턱 (총급여의 25% = {fmt(result.M)}원)
               </span>
@@ -330,9 +330,9 @@ export default function CreditCardDeductionClient({ notes = {}, footnote }: { no
               <div className="px-5 pb-4 sm:self-center sm:pb-3">
               <div className="space-y-1 pt-3 text-sm sm:text-[13px]">
                 {breakdown.map(([label, text], i) => (
-                  <div key={label} className={`flex justify-between ${i < 4 ? "text-muted-blue dark:text-canvas-300" : `font-bold text-navy dark:text-canvas-50 ${i === 4 ? "mt-2 border-t border-electric-20 pt-2" : ""}`}`}>
+                  <div key={label} className={`flex justify-between gap-3 ${i < 4 ? "text-muted-blue dark:text-canvas-300" : `font-bold text-navy dark:text-canvas-50 ${i === 4 ? "mt-2 border-t border-electric-20 pt-2" : ""}`}`}>
                     <span>{label}</span>
-                    <span>{text}</span>
+                    <span className="shrink-0 whitespace-nowrap tabular-nums">{text}</span>
                   </div>
                 ))}
               </div>
