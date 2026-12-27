@@ -51,6 +51,23 @@ describe("돈다발", () => {
     expect(words(small)).toBe("");
     expect(small.match(/<i /g)).toHaveLength(big.match(/<i /g)!.length);
   });
+
+  it("한꺼번에 떨어지는 것은 네 단까지고, 세금 몫은 한 덩어리로 건너가며, 표시를 떼기(2.6초) 전에 다 끝난다", () => {
+    const css = read("src/app/globals.css");
+    const numbers = (pattern: RegExp) => pattern.exec(css)!.slice(1).map(Number);
+    const [fall, beat] = numbers(/\[data-show\] \.ms-pile > i:not\(\[data-off\]\) \{ animation: ms-cash-fall (\d+)ms [^;]*calc\(var\(--i\) \* (\d+)ms\) backwards; \}/);
+    expect(Math.ceil(fall / beat)).toBeLessThanOrEqual(4);
+    const [cross, same, after] = numbers(/\[data-show\] \.ms-pile\[data-tax\] \{ animation: ms-cash-side (\d+)ms ease-in-out calc\(\(var\(--n\) \+ var\(--t\)\) \* (\d+)ms \+ (\d+)ms\) backwards/);
+    expect(same).toBe(beat);
+    expect(TOP * beat + after + cross).toBeLessThan(2600);
+    expect(read("src/hooks/useShow.ts")).toContain('el.removeAttribute("data-show"), 2600)');
+  });
+
+  it("돈다발 바로 아래의 줄은 가만히 있고 그 안의 막대만 찬다", () => {
+    const html = renderToStaticMarkup(createElement(BonusResult, { gross: 20_000_000, tax: calcBonusNet(60_000_000, 20_000_000), grossLabel: "총 성과급 (세전)", parts: [{ label: "가", note: "", value: 3 }, { label: "나", note: "", value: 2 }] }));
+    expect(html.match(/data-ms-quiet=""/g)).toHaveLength(2);
+    expect(read("src/lib/motion/reveal.ts")).toContain('const STILL = "[data-ms-quiet],');
+  });
 });
 
 describe("성과급 결과 칸", () => {

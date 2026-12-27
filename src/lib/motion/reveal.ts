@@ -15,8 +15,8 @@ const COUNT = "[data-ms-count],[data-ms-number]";
 const ROW = "tbody>tr,dl>div,li";
 const CARD =
   "[data-ms-reveal],.ms-rise-list>*,.ms-surface,.ms-panel,.duotone-card,h2,details,figure,article,a[class*='rounded-'],section[class*='rounded-'],div[class*='rounded-2xl'],div[class*='rounded-3xl'],div[class*='rounded-xl']";
-/** 읽는 글 속 제목·목록, "그대로 두라"고 적은 곳, 접혀 있는 칸의 안쪽은 움직이지 않는다 */
-const STILL = "[data-ms-still],[data-ms-still] *,.prose h2,.prose li,details:not([open]) *";
+/** 읽는 글 속 제목·목록, "그대로 두라"고 적은 곳, 접혀 있는 칸의 안쪽은 움직이지 않는다. data-ms-quiet 은 그 줄만 가만히 두고 안의 막대·숫자는 움직인다 */
+const STILL = "[data-ms-quiet],[data-ms-still],[data-ms-still] *,.prose h2,.prose li,details:not([open]) *";
 
 /** 이보다 빨리(px/ms) 내려가면 훑는 중으로 본다 */
 export const SKIM = 2.4;

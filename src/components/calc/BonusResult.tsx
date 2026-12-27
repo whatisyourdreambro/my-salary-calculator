@@ -61,7 +61,7 @@ export default function BonusResult({ title = "내 성과급 계산 결과", gro
       {parts.length > 0 && (
         <dl className="mt-3 grid overflow-hidden rounded-xl border border-canvas-deep bg-white px-4 sm:grid-cols-2 sm:gap-x-8 sm:px-6 lg:grid-cols-1">
           {parts.map(({ label, note, value, text }) => (
-            <div key={label} className="-mb-px flex min-h-14 items-center justify-between gap-3 border-b border-border py-2">
+            <div key={label} data-ms-quiet="" className="-mb-px flex min-h-14 items-center justify-between gap-3 border-b border-border py-2">
               <dt className="min-w-0 text-sm font-bold">{label}<span className="block text-xs font-normal leading-4 text-faint">{note}</span></dt>
               <dd className="shrink-0 whitespace-nowrap text-right text-base font-black tabular-nums">{text ?? fmtManwon(value ?? 0)}
                 {value !== undefined && most > 0 && <Meter value={value / most} className="mt-1 h-1 w-20" />}
