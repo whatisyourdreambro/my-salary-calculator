@@ -1048,15 +1048,15 @@
       "sha256": "69601fc5787edb0fcd6ac7ef7db1d2144fcf3b6cb6fc89d8f29391906652f5de"
     },
     "/savings-interest-2026": {
-      "contentDate": "2026-12-25",
-      "reviewedAtCommit": "e405cb40368f01ce740e0c235f18cab282112e1d",
-      "reason": "First ledger entry 2026-11-14 for the n1 publish branch claude/next-1117 (package CRAWL, lens-crawl-F05 and lens-meta-F03): aligns the sitemap with the revision date the page already declares (2026-09-27; previously STATIC_LAST_MODIFIED 2026-07-16, older than the page). Later collapsed-FAQ and below-ad corrections kept the displayed date, so no later day is claimed. Fact update 2026-11-15 for the 11/20 publish branch claude/next-1120 (PAGESB N2-app-pages-13: the tax-free product list above the ads says 장기집합투자증권저축 40% 소득공제 (가입 종료) and 조합 예탁금 3천만원 조건부 비과세; the page OG modifiedTime is 2026-11-15. This supersedes the CRAWL 2026-09-27 alignment) Content date advanced from 2026-09-27 to 2026-11-15, the real KST edit day of the unit commits. Full review 2026-12-25 (e405cb403, release of 2026-12-26): the visible text of this page changed. The rendered text of the published version (6121c9485) and of this version was compared page by page; wrong or outdated facts were corrected and texts for the year change were made true before and after 1 January 2027 (docs/ad-experiments.md, 2026-12-25). The date moves to 2026-12-25.",
+      "contentDate": "2026-12-27",
+      "reviewedAtCommit": "de5dc488cfef7fa3c9d42460d633a304cda1be85",
+      "reason": "First ledger entry 2026-11-14 for the n1 publish branch claude/next-1117 (package CRAWL, lens-crawl-F05 and lens-meta-F03): aligns the sitemap with the revision date the page already declares (2026-09-27; previously STATIC_LAST_MODIFIED 2026-07-16, older than the page). Later collapsed-FAQ and below-ad corrections kept the displayed date, so no later day is claimed. Fact update 2026-11-15 for the 11/20 publish branch claude/next-1120 (PAGESB N2-app-pages-13: the tax-free product list above the ads says 장기집합투자증권저축 40% 소득공제 (가입 종료) and 조합 예탁금 3천만원 조건부 비과세; the page OG modifiedTime is 2026-11-15. This supersedes the CRAWL 2026-09-27 alignment) Content date advanced from 2026-09-27 to 2026-11-15, the real KST edit day of the unit commits. Full review 2026-12-25 (e405cb403, release of 2026-12-26): the visible text of this page changed. The rendered text of the published version (6121c9485) and of this version was compared page by page; wrong or outdated facts were corrected and texts for the year change were made true before and after 1 January 2027 (docs/ad-experiments.md, 2026-12-25). The date moves to 2026-12-25. Review 2026-12-27 (d5523cf03): the visible text of this page changed. In the list of tax-free products and in one closed answer the government contribution of 청년미래적금 is given with the rates of 2027 (6%, 15%, 25%) instead of the 2026 maximum of 60,000 won a month, as announced by the Financial Services Commission on 2026-12-03 and by 서민금융진흥원 on 2026-12-23 (docs/ad-experiments.md, 2026-12-27). The page modifiedTime is the same day. The date moves to 2026-12-27. Review 2026-12-27 (de5dc488c): the same closed answer was shortened so that it is not taller than the published one when it is opened; the rates of 2027 (6%, 15%, 25%) are unchanged and were compared again with the releases of the Financial Services Commission (3 December 2026) and 서민금융진흥원 (23 December 2026). The date stays 2026-12-27.",
       "dependencies": [],
       "files": [
         "src/app/savings-interest-2026/SavingsInterestClient.tsx",
         "src/app/savings-interest-2026/page.tsx"
       ],
-      "sha256": "9d3fd219ce81930601a08edd99a51b5d65286fbc0c803da7e2d67c5abd1a8b94"
+      "sha256": "1c05908780931c02f0266e9683029a9b2c2e5450d53f81bfb0cd8c2ddc281359"
     },
     "/tax-rates-2026": {
       "contentDate": "2026-12-25",

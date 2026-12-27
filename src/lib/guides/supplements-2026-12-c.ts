@@ -277,7 +277,7 @@ const childLifecycleSavingsSupplement = `
 <tr><td>14세 무렵</td><td>청약통장 납입 시작</td><td>성년 전에 넣은 돈은 60회까지만 인정합니다</td></tr>
 <tr><td>15세부터</td><td>ISA</td><td>직전 해 근로소득이 있을 때. 없으면 19세부터입니다</td></tr>
 <tr><td>19~34세</td><td>청년주택드림 청약통장</td><td>신고한 소득이 있고 집이 없어야 합니다</td></tr>
-<tr><td>19~34세</td><td>청년미래적금</td><td>모집 기간에 신청하고, 본인과 가구의 소득을 봅니다</td></tr>
+<tr><td>19~34세</td><td><a href="/guides/youth-jump-account-2026">청년미래적금</a></td><td>모집 기간에 신청합니다. 2027년 3차부터 일반형은 소득을 보지 않습니다</td></tr>
 </tbody>
 </table>
 <h2>청약통장을 14세에 시작하는 이유</h2>

@@ -2,7 +2,7 @@
 //
 // 1) /savings-interest-2026 — 청년도약계좌 신규 가입 종료(2025-12-31, 조세특례제한법 제91조의22·금융위원회
 //    2026-06-15 보도자료), 후속 청년미래적금(2026-06-22 출시, 금융위원회·서민금융진흥원: 만 19~34세·월 최대 50만원·
-//    3년·정부기여금 6%/12%·이자소득 비과세 — 조특법 제91조의25). 월 최대 기여금 6만원 = 50만원 × 12%.
+//    3년·이자소득 비과세 — 조특법 제91조의25). 정부기여금은 2027년부터 6%/15%/25%(금융위원회 2026-12-03, 2026년 가입자에게도 소급).
 // 2) /health-checkup-2026 — 암검진 실시기준(보건복지부고시 제2025-220호) 제10·11조: 대장암·자궁경부암 공단 전액,
 //    그 외 공단 90%+본인 10%, 의료급여·보험료 하위 50%는 본인 0원. 수검 기한은 해당 연도(건강검진 실시기준
 //    제8조①, 암검진 실시기준 제6조). 5대/6대 표기 통일(폐암 포함 6대).
@@ -24,6 +24,7 @@ import { FIXED_RERATE, getThreshold } from "@/app/calc/samsung-bonus/model";
 import { PS_HISTORY } from "@/app/calc/sk-hynix-bonus/psData";
 import { OPI1_MAX_RATE } from "@/app/calc/samsung-bonus/opiData";
 import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE } from "@/lib/bonusTaxCalc";
+import { SAVINGS_KINDS } from "@/lib/guides/youthSavingsFigures2027";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 
 const readSrc = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
@@ -37,8 +38,9 @@ describe("/savings-interest-2026 청년미래적금(청년도약계좌 신규 �
 
   it("광고 위 목록은 청년미래적금이고 옛 청년도약계좌 조건(5년·144만원)이 없다", () => {
     expect(src).toContain(
-      "<li><strong>청년미래적금</strong> (만 19~34세): 월 50만원·3년, 기여금 월 최대 6만원, 비과세</li>",
+      "<li><strong>청년미래적금</strong> (만 19~34세): 월 50만원·3년, 기여금 6~25%, 비과세</li>",
     );
+    expect(src).not.toContain("기여금 월 최대 6만원, 비과세"); // 2026년 우대형 12% 의 값 — 2027년부터 틀린다
     expect(src).not.toContain("정부기여금 최대 144만원");
     expect(src).not.toContain("<strong>청년도약계좌</strong>");
     expect(src).toContain("정기예금 + 청년미래적금(자격 시) + 채권 ETF");
@@ -53,17 +55,17 @@ describe("/savings-interest-2026 청년미래적금(청년도약계좌 신규 �
     expect(syllables(now)).toEqual(syllables("청년도약계좌(자격 시)"));
   });
 
-  it("기여금 월 최대 6만원 = 월 납입 한도 50만원 × 우대형 12% (화면·FAQ 숫자로 계산)", () => {
-    const list = /월 (\d+)만원·3년, 기여금 월 최대 (\d+)만원, 비과세/.exec(src);
-    const faq = /월 최대 (\d+)만원·3년 만기, 납입액의 6%\(일반형\) 또는 (\d+)%\(우대형\) 정부기여금/.exec(src);
-    expect(list?.slice(1).map(Number)).toEqual([50, 6]);
-    expect(faq?.slice(1).map(Number)).toEqual([50, 12]);
-    expect((Number(faq![1]) * Number(faq![2])) / 100).toBe(Number(list![2]));
+  it("기여금 비율은 목록·FAQ·청년미래적금 글의 셈이 모두 같다(2027년)", () => {
+    const list = /월 (\d+)만원·3년, 기여금 (\d+)~(\d+)%, 비과세/.exec(src);
+    const faq = /월 최대 (\d+)만원·3년 만기, 2027년 기여금 (\d+)%\(일반형\), (\d+)%\(우대형\), (\d+)%\(지방 중소기업\) \+ 이자소득 비과세/.exec(src);
+    const percents = SAVINGS_KINDS.map(({ percent }) => percent);
+    expect(list?.slice(1).map(Number)).toEqual([50, percents[0], percents.at(-1)]);
+    expect(faq?.slice(1).map(Number)).toEqual([50, ...percents]);
   });
 
   it("접힌 FAQ: 청년미래적금 조건·도약계좌 종료·ISA·청년형 장기펀드·조합 예탁금(조특법) 정정", () => {
     expect(src).toContain(
-      "② 청년미래적금(만 19~34세, 2026년 6월 출시): 월 최대 50만원·3년 만기, 납입액의 6%(일반형) 또는 12%(우대형) 정부기여금 + 이자소득 비과세.",
+      "② 청년미래적금(만 19~34세): 월 최대 50만원·3년 만기, 2027년 기여금 6%(일반형), 15%(우대형), 25%(지방 중소기업) + 이자소득 비과세.", // 종전 답보다 길면 펼쳤을 때 아래 배너가 내려간다(2026-12-27, 1,123폭에서 같거나 짧음)
     );
     expect(src).toContain("청년도약계좌는 2025년 12월 31일로 신규 가입이 끝나 기존 가입자만 유지됩니다");
     // ISA 문장은 2026-10-04 배포 문구가 정본(의무가입기간 3년·농어민형 포함) — 같은 사실의 R8 문장은 재기반 때 뺐다.
@@ -98,8 +100,8 @@ describe("/savings-interest-2026 청년미래적금(청년도약계좌 신규 �
 
   // 2026-09-27 정정일 고정 → 2026-11-15 목록 정정으로 실제 수정일 갱신(옛 기대값 교체).
   // 사이트맵 ROUTE_OVERRIDES·콘텐츠 검토 원장은 통합 단계(N2-app-pages-19)가 같은 날로 맞춘다.
-  it("modifiedTime 은 마지막 정정일(2026-12-25)", () => {
-    expect(src).toContain('modifiedTime: "2026-12-25"');
+  it("modifiedTime 은 마지막 정정일(2026-12-27)", () => {
+    expect(src).toContain('modifiedTime: "2026-12-27"');
   });
 });
 

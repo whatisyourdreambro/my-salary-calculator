@@ -1089,8 +1089,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "youth-jump-account-2026",
-  "title": "청년도약계좌 2026: 5년 5,000만 만들기 가능한가? 솔직 분석",
-  "description": "청년도약계좌 신규 가입 종료(2025-12-31). 기존 가입자 정부 기여금·5년 만기 실수령액과 2026년 6월 출시된 후속 청년미래적금 비교.",
+  "title": "청년미래적금 3차: 조건, 신청기간, 수령액",
+  "description": "19~34세, 월 50만원 3년이면 2,055만~2,423만원",
   "category": "투자",
   "tags": [
    "청년도약계좌",
@@ -1102,7 +1102,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-18",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2846
+  "contentChars": 3433
  },
  {
   "slug": "credit-score-up-2026",
@@ -5593,6 +5593,6 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11938
+  "contentChars": 11944
  }
 ];
