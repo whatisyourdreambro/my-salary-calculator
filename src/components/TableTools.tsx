@@ -15,7 +15,7 @@ const PAUSE = 1100;
 let watching = 0;
 
 // import() 는 서버 묶음에 들어가지 않게 typeof window 의 참 분기에만 둔다(HeaderSearch 와 같은 이유)
-const use = (run: (module: typeof import("@/lib/motion/copyRow")) => void) => { if (typeof window !== "undefined") import("@/lib/motion/copyRow").then(run, () => {}); };
+const withCopy = (run: (module: typeof import("@/lib/motion/copyRow")) => void) => { if (typeof window !== "undefined") import("@/lib/motion/copyRow").then(run, () => {}); };
 
 function onClick(event: MouseEvent) {
   const { target } = event;
@@ -26,7 +26,7 @@ function onClick(event: MouseEvent) {
   // 글을 끌어 고르는 중이면 그대로 둔다
   if (String(window.getSelection())) return;
   tell();
-  use((module) => module.tapRow(row, event.clientX));
+  withCopy((module) => module.tapRow(row, event.clientX));
 }
 
 /** 이미 알려 줬거나 써 봤다 */
@@ -46,7 +46,7 @@ function watchFirst(): () => void {
         if (Math.abs(scrollY - top) > innerHeight) return;
         seen.disconnect();
         tell();
-        use((module) => module.hintRow(target));
+        withCopy((module) => module.hintRow(target));
       };
       timer = window.setTimeout(wait, PAUSE);
     });
