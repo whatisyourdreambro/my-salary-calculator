@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { addGoalFavorite, addTimerFavorite, createFocusTimer, defaultWorkClockExtras, focusRemaining, getBreakReceipt, parseWorkClockExtras, pauseFocusTimer, startFocusTimer } from "@/app/work-clock/workClockExtras";
+import { readFileSync } from "node:fs";
+import { addGoalFavorite, addTimerFavorite, createFocusTimer, defaultWorkClockExtras, focusRemaining, getBreakReceipt, parseWorkClockExtras, pauseFocusTimer, shiftLength, startChoices, startFocusTimer, withLunch } from "@/app/work-clock/workClockExtras";
 import { calculateSession, createWorkSession, endBreak, finishSession, startBreak, type PayProfile } from "@/lib/workClock";
 
 const minute = 60_000;
@@ -83,5 +84,50 @@ describe("break receipt without changing earnings", () => {
     const ended = finishSession(endBreak(session, begin + 24 * 60 * minute), begin + 24 * 60 * minute);
     expect(getBreakReceipt(ended, ended.breaks[0], begin + 48 * 60 * minute)).toEqual(receipt);
     expect(session.breaks[0].endAt).toBeNull();
+  });
+});
+
+describe("one-tap start of a shift", () => {
+  const kst = (time: string) => Date.parse(`2026-09-19T${time}:00+09:00`);
+  const labels = (time: string, hours = 8, sessions = [] as Parameters<typeof startChoices>[2]) => startChoices(kst(time), hours, sessions).map((choice) => choice.label);
+
+  it("stays at work for the daily hours plus the statutory break", () => {
+    expect([16, 8, 7.5, 4, 3].map((hours) => shiftLength(hours) / 3_600_000)).toEqual([17, 9, 8, 4.5, 3]);
+  });
+  it("offers only full hours that have begun and whose shift is not over", () => {
+    expect(labels("08:10")).toEqual(["7시", "8시"]);
+    expect(labels("14:20")).toEqual(["7시", "8시", "9시", "10시"]);
+    expect(labels("16:30")).toEqual(["8시", "9시", "10시"]);
+    expect(labels("01:05")).toEqual(["0시", "1시"]);
+    expect(labels("20:10", 6)).toEqual(["18시", "19시", "20시"]);
+    for (const choice of startChoices(kst("14:20"), 8, [])) expect(choice.endAt - choice.startAt).toBe(9 * 3_600_000);
+  });
+  it("offers the finished day as one choice in the evening, and never a time that overlaps a record", () => {
+    expect(startChoices(kst("20:10"), 8, [])).toEqual([{ label: "오늘 9~18시", startAt: kst("09:00"), endAt: kst("18:00"), done: true }]);
+    const day = finishSession(createWorkSession(profile, kst("09:00"), [], kst("20:10"), kst("18:00")), kst("18:00"));
+    expect(labels("20:10", 8, [day])).toEqual(["18시", "19시", "20시"]);
+    expect(labels("14:20", 8, [finishSession(createWorkSession(profile, kst("07:00"), [], kst("14:20"), kst("09:30")), kst("09:30"))])).toEqual(["10시"]);
+  });
+  it("takes out the noon hour only after it has passed and only once", () => {
+    const at = kst("14:20");
+    const open = createWorkSession(profile, kst("09:00"), [], at, kst("18:00"));
+    const taken = withLunch(open, at)!;
+    expect(calculateSession(open, at).net - calculateSession(taken, at).net).toBe(10_800);
+    expect(taken.breaks).toMatchObject([{ kind: "meal", paid: false, startAt: kst("12:00"), endAt: kst("13:00") }]);
+    expect(withLunch(taken, at)).toBeNull();
+    expect(withLunch(open, kst("12:40"))).toBeNull();
+    expect(withLunch(createWorkSession(profile, kst("12:30"), [], at, kst("18:00")), at)).toBeNull();
+    // 먼저 기록한 휴게가 뒤에 있어도 시간 순서로 들어간다. 겹치면 넣지 않는다
+    const rested = endBreak(startBreak(open, "rest", false, kst("13:30")), kst("13:40"));
+    expect(withLunch(rested, at)!.breaks.map((pause) => pause.kind)).toEqual(["meal", "rest"]);
+    expect(withLunch(endBreak(startBreak(open, "rest", false, kst("12:50")), kst("13:10")), at)).toBeNull();
+  });
+  it("paints only the live figures every second, not the whole page", () => {
+    const read = (file: string) => readFileSync(`src/app/work-clock/${file}`, "utf8");
+    expect(read("WorkClockClient.tsx")).not.toMatch(/setInterval|requestAnimationFrame/);
+    expect(read("ClockHero.tsx")).not.toMatch(/setInterval|requestAnimationFrame/);
+    expect(read("useClock.tsx").match(/setInterval/g)).toHaveLength(2); // the type and the one timer
+    expect(read("useClock.tsx")).toContain("if (!listeners.size || document.hidden) return;");
+    expect(read("WorkClockClient.tsx")).toContain("useClock((at) => MINUTE(at) * 4 +");
   });
 });
