@@ -89,8 +89,9 @@ export default function GuidesListClient({
 
  const search = (query: string) => { setSearchQuery(query); setVisibleCount(ITEMS_PER_PAGE); };
 
+ // 친 글자가 빛나는 것은 맨 앞 세 장뿐이다 — 한꺼번에 움직이는 것을 12개 안으로
  const card = (guide: GuideCardMeta) => (
- <GuideListingCard guide={guide} locale="ko" {...(searchQuery.trim() ? { lit: searchQuery.length % 2, mark: (text: string) => <Marked text={text} query={searchQuery} tools={tools} /> } : {})} />
+ <GuideListingCard guide={guide} locale="ko" {...(searchQuery.trim() ? { lit: visibleGuides.indexOf(guide) < 3 ? searchQuery.length % 2 : undefined, mark: (text: string) => <Marked text={text} query={searchQuery} tools={tools} /> } : {})} />
  );
 
  return (

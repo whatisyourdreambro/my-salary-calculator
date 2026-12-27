@@ -88,7 +88,7 @@ const Entry = memo(function Entry({ item, isActive, fresh, query, tools, load, o
             <span aria-hidden="true">A</span>
           </span>
           <h3
-            className={`text-lg sm:text-xl font-bold transition-colors leading-relaxed ${
+            className={`text-lg sm:text-xl font-bold leading-relaxed ${
               isActive
                 ? "text-primary"
                 : "text-foreground group-hover:text-primary"
