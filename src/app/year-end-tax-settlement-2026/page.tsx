@@ -407,7 +407,7 @@ export default function YearEndTaxResultPage() {
  key={item.question}
  className="group px-4 py-3 bg-white rounded-2xl border border-canvas-200"
  >
- <summary className="flex items-center justify-between cursor-pointer text-sm font-bold text-navy">
+ <summary className="flex items-center justify-between cursor-pointer break-keep text-sm font-bold text-navy">
  {item.question}
  <ArrowRight className="w-4 h-4 shrink-0 text-electric transition-transform group-open:rotate-90" />
  </summary>

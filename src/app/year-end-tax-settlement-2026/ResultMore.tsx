@@ -109,7 +109,7 @@ export default function ResultMore() {
         {TOC.map(([id, label], i) => (
           <span key={id}>
             {i > 0 ? " · " : ""}
-            <a href={`#${id}`} className={LINK}>
+            <a href={`#${id}`} className={`whitespace-nowrap ${LINK}`}>
               {label}
             </a>
           </span>
@@ -305,8 +305,9 @@ export default function ResultMore() {
           ]}
         />
         <p className={P}>
-          마이너스를 &lsquo;-&rsquo; 대신 &lsquo;△&rsquo;로 적는 영수증도 있습니다. 더 낼 차감징수세액이 1,000원보다 적으면 0으로 적고 걷지
-          않습니다(소득세법 제86조). 지방소득세는 결정세액의 10%에서 이미 뗀 지방소득세를 뺀 값입니다(지방세법 제103조의15).
+          차감징수세액이 0이면 돌려받을 돈도 더 낼 돈도 없습니다. 매달 뗀 세금과 결정세액이 모두 0원이거나, 더 낼 세금이 1,000원보다 적어
+          걷지 않는 경우입니다(소득세법 제86조). 마이너스를 &lsquo;-&rsquo; 대신 &lsquo;△&rsquo;로 적는 영수증도 있습니다. 지방소득세는
+          결정세액의 10%에서 이미 뗀 지방소득세를 뺀 값입니다(지방세법 제103조의15).
         </p>
         <p className={P}>
           15~34세에 중소기업에 입사해 5년이 안 됐는데 53번이 비어 있으면 감면을 빠뜨렸을 수 있습니다. 대상 업종과 금액, 이미 지나간 해의
