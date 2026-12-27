@@ -45,10 +45,22 @@ describe("월급 일할계산", () => {
     expect([all.primary.value, all.secondary![0].value, all.secondary![1].value]).toEqual([3_000_000, 3_000_000, 3_000_000]);
   });
 
+  it("한 달을 모두 무급으로 쉬면 어느 방법으로도 0원이다", () => {
+    // 2027년 1월: 토요일을 뺀 26일을 모두 쉼 — 달력으로도 남은 토요일 다섯을 세지 않는다
+    const none = run({ kind: 3, off: 26 });
+    expect([none.primary.label, none.primary.value, ...none.secondary!.map((row) => row.value)]).toEqual(["받을 월급 (0일 ÷ 31일)", 0, 0, 0, 0]);
+    // 하루만 남기면 209시간에서 쉰 시간(200시간)을 뺀 9시간
+    expect(run({ kind: 3, off: 25 }).secondary!.map((row) => row.value)).toEqual([115_385, 129_187, 96_300]);
+    // 토요일에 입사한 첫날(1월 30일)은 무급이 없으면 그대로 센다
+    expect(prorate({ salary: 3_000_000, kind: "join", day: 20270130 })).toMatchObject({ worked: 2, paid: 1 });
+  });
+
   it("없는 날짜와 너무 많은 날은 까닭을 알려 준다", () => {
     expect(run({ day: 20270230 })).toMatchObject({ status: "invalid", note: "날짜를 골라 주세요." });
     expect(run({ kind: 3, off: 0 }).note).toBe("무급 근무일을 넣어 주세요.");
-    expect(run({ off: 20 }).note).toBe("그 기간에 월급을 치는 날은 18일입니다. 무급 일수를 줄여 주세요.");
+    expect(run({ off: 20 }).note).toBe("그 기간의 유급일은 18일입니다. 무급 일수를 그 안으로 넣어 주세요.");
+    // 달력 칸을 지우면 0 이 들어온다 — '20000101~21001231 범위'라고 말하지 않는다
+    expect(run({ day: 0 })).toMatchObject({ status: "invalid", note: "날짜를 골라 주세요." });
     expect(prorate({ salary: 3_000_000, kind: "leave", day: 20280229 })).toMatchObject({ worked: 29, days: 29 }); // 윤년
   });
 

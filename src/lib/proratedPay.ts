@@ -37,14 +37,17 @@ export function prorateSpan(salary: number, year: number, month: number, from: n
     return n;
   };
   /** 월급을 주는 날(달력), 유급으로 치는 날(토요일을 뺀 날) */
-  const worked = to - from + 1 - off, paidDays = paidBetween(1, days), paid = paidBetween(from, to) - off;
+  const paidDays = paidBetween(1, days), paid = paidBetween(from, to) - off;
+  /** 유급으로 치는 날이 하나도 없다(그 기간을 모두 무급으로 쉼) — 남은 토요일이나 209시간의 끝수도 월급이 없다 */
+  const none = paid === 0 && off > 0;
+  const worked = none ? 0 : to - from + 1 - off;
   const full = from === 1 && to === days;
   const hourly = minimumHourly(year);
   const byCalendar = (salary * worked) / days;
   const byWorkdays = (salary * paid) / paidDays;
   // 한 달을 다 다닌 사람은 빠진 시간만 빼고, 중간에 들어오거나 나간 사람은 일한 시간만 준다
-  const byHours = full ? salary - (salary / MONTHLY_HOURS) * HOURS * off : Math.min(salary, (salary / MONTHLY_HOURS) * HOURS * paid);
-  const hours = full ? MONTHLY_HOURS - HOURS * off : Math.min(MONTHLY_HOURS, HOURS * paid);
+  const hours = none ? 0 : full ? MONTHLY_HOURS - HOURS * off : Math.min(MONTHLY_HOURS, HOURS * paid);
+  const byHours = (salary * hours) / MONTHLY_HOURS;
   return { days, worked, paidDays, paid, hours, byCalendar, byWorkdays, byHours, floor: hourly * hours, fullTime: salary >= hourly * MONTHLY_HOURS };
 }
 
@@ -57,5 +60,5 @@ export function prorate({ salary, kind, day, off = 0 }: ProrateInput): ReturnTyp
   const [from, to] = kind === "join" ? [date, days] : kind === "leave" ? [1, date] : [1, days];
   const out = prorateSpan(salary, year, month, from, to, off);
   if (kind === "unpaid" && off === 0) return "무급 근무일을 넣어 주세요.";
-  return out.paid < 0 ? `그 기간에 월급을 치는 날은 ${out.paid + off}일입니다. 무급 일수를 줄여 주세요.` : out;
+  return out.paid < 0 ? `그 기간의 유급일은 ${out.paid + off}일입니다. 무급 일수를 그 안으로 넣어 주세요.` : out;
 }

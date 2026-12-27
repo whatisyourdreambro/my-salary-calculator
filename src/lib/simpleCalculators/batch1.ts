@@ -6,8 +6,9 @@ import { calculateSeveranceTax } from "@/lib/severanceCalculator";
 import { calcIncomeTax2026 } from "@/lib/taxConstants2026";
 // 근로소득세 간편 계산 — 홈 연봉 계산기와 같은 2026 간이세액표(별표2) 엔진 (2026-11-15 simple-calc-b01-F01)
 import { withholdingIncomeTax2026 } from "@/lib/withholdingTaxTable2026";
+import { CURRENT_INSURANCE_RATES, pctLabel } from "@/config/currentRates";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027, MONTHLY_HOURS } from "@/config/minimumWage";
-import { dayLabour, ordinaryHourly } from "@/lib/extraPay";
+import { MONTHLY_FROM, dayLabour, ordinaryHourly } from "@/lib/extraPay";
 import { hourlyPay } from "@/lib/hourlyPay";
 // 이자율 0%(무이자 할부·0% 프로모션·수익률 0 가정)에서도 정의된 값을 내는
 // 연금·복리 공식 정본. 인라인 P·i/(1-(1+i)^-n) 은 i=0 에서 NaN 이 된다.
@@ -194,7 +195,7 @@ const TAX: CalculatorDef[] = [
  categoryLabel: "세금",
  keywords: ["근로소득세 계산기", "간이세액표", "근로소득 간이세액표 계산기", "월급 세금 계산", "갑근세 계산기", "근로소득세"],
  publishedAt: "2026-11-15",
- modifiedAt: "2026-12-27",
+ modifiedAt: "2026-12-28",
  fields: [
  { name: "monthly", label: "월 급여", defaultValue: 4000000, suffix: "원" },
  { name: "dependents", label: "부양가족 수", defaultValue: 1, suffix: "명" },
@@ -208,10 +209,11 @@ const TAX: CalculatorDef[] = [
  const monthlyTax = withholdingIncomeTax2026(monthly, fam, 0);
  const local = Math.floor(monthlyTax / 100) * 10; // 지방소득세도 10원 미만은 버린다(지방회계법 제55조)
  return {
- primary: { label: "월 원천징수 추정", value: monthlyTax, suffix: "원" },
+ primary: { label: "한 달 근로소득세", value: monthlyTax, suffix: "원" },
  secondary: [
  // 라벨에 기간을 명시 — 월 지방소득세가 연 금액의 10%로 오독되지 않게 한다. 라벨은 종전과 같거나 짧게(결과 칸, CalcResultAd 위).
- { label: "월 지방소득세 (소득세의 10%)", value: local, suffix: "원" },
+ // 2026-12-28: "(소득세의 10%)"는 월급 1,000만원부터 320~332px 에서 금액과 한 줄에 들어가지 않아 광고가 24px 내려갔다
+ { label: "월 지방소득세 (10%)", value: local, suffix: "원" },
  { label: "연 원천징수 합계", value: monthlyTax * 12, suffix: "원" },
  { label: "연 지방소득세 합계", value: local * 12, suffix: "원" },
  { label: "월 세금 합계", value: monthlyTax + local, suffix: "원" },
@@ -425,17 +427,17 @@ const SALARY: CalculatorDef[] = [
  lead: "시급으로 받는 알바 월급에 주휴수당과 야간수당을 더해 계산합니다.",
  seo: {
  title: "시급 계산기 {year}: 알바 월급, 주휴수당, 3.3% 세금",
- description: `시급과 주 근무시간을 넣으면 한 달 월급이 나옵니다. 주 15시간부터 붙는 주휴수당, 밤 10시 뒤의 야간수당을 더하고 3.3%·2.2%나 4대보험을 뗀 금액까지 계산합니다. 최저시급은 2026년 ${MINIMUM_WAGE_2026.hourly.toLocaleString("ko-KR")}원, 2027년 ${MINIMUM_WAGE_2027.hourly.toLocaleString("ko-KR")}원입니다.`,
+ description: `시급과 주 근무시간을 넣으면 알바 월급이 나옵니다. 주 15시간부터 붙는 주휴수당과 야간수당을 더하고 3.3%·2.2%나 4대보험을 뗀 금액도 봅니다. 최저시급은 2026년 ${MINIMUM_WAGE_2026.hourly.toLocaleString("ko-KR")}원, 2027년 ${MINIMUM_WAGE_2027.hourly.toLocaleString("ko-KR")}원입니다.`,
  },
  exact: true,
  category: "salary",
  categoryLabel: "연봉",
  keywords: ["시급 계산기", "시급 계산", "알바 월급 계산기", "주휴수당 포함 시급", "시급 연봉 환산", "시급 월급 계산", "최저시급 계산기"],
- modifiedAt: "2026-12-27",
+ modifiedAt: "2026-12-28",
  fields: [
  { name: "hourly", label: "시급", defaultValue: MINIMUM_WAGE_2026.hourly, later: { from: "2027-01-01", value: MINIMUM_WAGE_2027.hourly }, suffix: "원", half: true },
  { name: "weekHours", label: "주 근무시간", defaultValue: 40, suffix: "시간", min: 1, max: 168, half: true },
- { name: "night", label: "밤 10시~6시", defaultValue: 0, suffix: "시간", max: 56, half: true },
+ { name: "night", label: "그중 밤 10시~6시", defaultValue: 0, suffix: "시간", max: 56, half: true },
  {
  name: "cut", label: "떼는 것", defaultValue: 0, half: true,
  choices: [
@@ -451,7 +453,7 @@ const SALARY: CalculatorDef[] = [
  return {
  primary: { label: `한 달에 받는 돈 (${Math.round(pay.hours * 10) / 10}시간)`, value: pay.net, suffix: "원" },
  secondary: [
- { label: "주휴수당", value: Math.round(pay.holiday), suffix: "원" },
+ { label: "주휴수당 (주 15시간부터)", value: Math.round(pay.holiday), suffix: "원" },
  { label: "야간수당 (50% 더)", value: Math.round(pay.nightPay), suffix: "원" },
  { label: cut === 4 ? (pay.short ? "고용보험료만 (월 60시간 미만)" : "떼는 4대보험·소득세") : "떼는 세금", value: pay.deduction, suffix: "원" },
  { label: "1년이면 (세전)", value: pay.yearly, suffix: "원" },
@@ -520,10 +522,14 @@ const SALARY: CalculatorDef[] = [
  categoryLabel: "연봉",
  keywords: ["일당 계산기", "일급 계산기", "일용직 세금 계산기", "일당 세금", "연봉 일당", "하루 임금"],
  publishedAt: "2026-11-18",
- modifiedAt: "2026-12-27",
+ modifiedAt: "2026-12-28",
  fields: [
  { name: "amount", label: "금액", defaultValue: 200000, suffix: "원", half: true },
- { name: "kind", label: "어떤 돈인가요?", defaultValue: 1, half: true, choices: [{ value: 1, label: "일당" }, { value: 2, label: "월급" }, { value: 3, label: "연봉" }] },
+ { name: "kind", label: "어떤 돈인가요?", defaultValue: 1, half: true, choices: [
+ { value: 1, label: "일당", example: { amount: 200000 } },
+ { value: 2, label: "월급", example: { amount: 3000000 } },
+ { value: 3, label: "연봉", example: { amount: 50000000 } },
+ ] },
  ],
  compute: ({ amount, kind }) => {
  if (kind === 2 || kind === 3) {
@@ -542,7 +548,7 @@ const SALARY: CalculatorDef[] = [
  primary: { label: "하루에 받는 돈", value: cut.net, suffix: "원" },
  secondary: [
  { label: "소득세·지방소득세", value: cut.tax, suffix: "원" },
- { label: "고용보험료 (0.9%)", value: cut.employment, suffix: "원" },
+ { label: `고용보험료 (${pctLabel(CURRENT_INSURANCE_RATES.EMPLOYMENT_INSURANCE)})`, value: cut.employment, suffix: "원" },
  { label: "한 달 20일이면", value: cut.net * 20, suffix: "원" },
  ],
  };
@@ -573,7 +579,7 @@ const SALARY: CalculatorDef[] = [
  slug: "overtime-pay-quick",
  title: "야근수당 계산기",
  description: "연장근로 시급의 1.5배",
- lead: "하루 8시간이나 주 40시간을 넘겨 일한 시간의 수당을 계산합니다.",
+ lead: "하루 8시간이나 주 40시간을 넘긴 시간의 야근수당을 계산합니다.",
  seo: {
  title: "야근수당·시간외수당 계산기 {year}: 월급으로 계산",
  description: "시급이나 월급과 야근한 시간을 넣으면 연장근로수당이 나옵니다. 하루 8시간이나 주 40시간을 넘긴 시간은 시급의 1.5배, 밤 10시 뒤와 겹치면 2배입니다. 월급은 209시간으로 나눠 통상시급을 구합니다.",
@@ -581,8 +587,8 @@ const SALARY: CalculatorDef[] = [
  exact: true,
  category: "salary",
  categoryLabel: "연봉",
- keywords: ["야근수당 계산기", "시간외수당 계산기", "연장근로수당 계산기", "초과근무수당 계산기", "야근 수당", "월급 야근수당"],
- modifiedAt: "2026-12-27",
+ keywords: ["야근수당 계산기", "시간외수당 계산기", "연장근로수당 계산기", "초과근무수당 계산기", "연장수당", "월급 야근수당"],
+ modifiedAt: "2026-12-28",
  fields: [
  { name: "hourly", label: "시급 또는 월급", defaultValue: 15000, suffix: "원", half: true },
  { name: "hours", label: "야근한 시간", defaultValue: 10, suffix: "시간", half: true },
@@ -593,7 +599,7 @@ const SALARY: CalculatorDef[] = [
  primary: { label: "야근수당 (1.5배)", value: Math.round(hourly * 1.5 * hours), suffix: "원" },
  secondary: [
  { label: "그중 가산분 (50%)", value: Math.round(hourly * 0.5 * hours), suffix: "원" },
- { label: "모두 밤 10시 뒤라면 (2배)", value: Math.round(hourly * 2 * hours), suffix: "원" },
+ { label: "밤 10시 뒤라면 (2배)", value: Math.round(hourly * 2 * hours), suffix: "원" },
  { label: "통상시급", value: Math.round(hourly), suffix: "원" },
  ],
  };
@@ -612,17 +618,19 @@ const SALARY: CalculatorDef[] = [
  category: "salary",
  categoryLabel: "연봉",
  keywords: ["야간수당 계산기", "야간근로수당 계산기", "야간수당", "심야수당", "야간 시급", "월급 야간수당"],
- modifiedAt: "2026-12-27",
+ modifiedAt: "2026-12-28",
  fields: [
  { name: "hourly", label: "시급 또는 월급", defaultValue: 15000, suffix: "원", half: true },
  { name: "hours", label: "밤에 일한 시간", defaultValue: 5, suffix: "시간", half: true },
  ],
  compute: ({ hourly: wage, hours }) => {
- const hourly = ordinaryHourly(wage);
+ const hourly = ordinaryHourly(wage), all = Math.round(hourly * 1.5 * hours), more = Math.round(hourly * 0.5 * hours);
+ // 월급을 받는 사람은 그 시간의 임금(1배)을 이미 월급으로 받았다 — 더 받는 50% 가 답이다
+ const salaried = wage >= MONTHLY_FROM;
  return {
- primary: { label: "야간수당 (임금까지 1.5배)", value: Math.round(hourly * 1.5 * hours), suffix: "원" },
+ primary: { label: salaried ? "월급에 더 받는 야간수당" : "야간수당 (임금까지 1.5배)", value: salaried ? more : all, suffix: "원" },
  secondary: [
- { label: "월급에 더 받는 몫 (50%)", value: Math.round(hourly * 0.5 * hours), suffix: "원" },
+ { label: salaried ? "임금까지 (1.5배)" : "그중 더 받는 몫 (50%)", value: salaried ? all : more, suffix: "원" },
  { label: "연장근로와 겹치면 (2배)", value: Math.round(hourly * 2 * hours), suffix: "원" },
  { label: "통상시급", value: Math.round(hourly), suffix: "원" },
  ],
@@ -634,7 +642,7 @@ const SALARY: CalculatorDef[] = [
  title: "휴일근무수당",
  heading: "휴일근무수당 계산기",
  description: "8시간까지 1.5배, 넘으면 2배",
- lead: "쉬는 날과 공휴일에 나와 일한 시간의 수당을 계산합니다.",
+ lead: "쉬는 날과 공휴일에 일한 시간의 휴일근무수당을 계산합니다.",
  seo: {
  title: "휴일근무수당 계산기 {year}: 주말·공휴일 1.5배, 2배",
  description: "시급이나 월급과 휴일에 일한 시간을 넣으면 휴일근로수당이 나옵니다. 8시간까지는 시급의 1.5배, 넘긴 시간은 2배입니다. 토요일이 휴일인지 쉬는 날인지에 따라 계산이 달라집니다.",
@@ -642,8 +650,8 @@ const SALARY: CalculatorDef[] = [
  exact: true,
  category: "salary",
  categoryLabel: "연봉",
- keywords: ["휴일근무수당 계산기", "휴일근로수당 계산기", "휴일수당", "주말근무 수당", "공휴일 근무수당", "일요일 근무수당"],
- modifiedAt: "2026-12-27",
+ keywords: ["휴일근무수당 계산기", "휴일근로수당 계산기", "휴일수당", "주말수당", "공휴일 근무수당", "일요일 근무수당"],
+ modifiedAt: "2026-12-28",
  fields: [
  { name: "hourly", label: "시급 또는 월급", defaultValue: 15000, suffix: "원", half: true },
  { name: "hours", label: "휴일에 일한 시간", defaultValue: 8, suffix: "시간", half: true },
@@ -697,18 +705,19 @@ const SALARY: CalculatorDef[] = [
  category: "salary",
  categoryLabel: "연봉",
  keywords: ["퇴직금 계산기", "퇴직금 계산", "퇴직금 세금", "퇴직금 실수령액", "알바 퇴직금", "1년 퇴직금"],
- modifiedAt: "2026-12-27",
+ modifiedAt: "2026-12-28",
  fields: [
  { name: "monthly", label: "3개월 평균 월급", defaultValue: 3500000, suffix: "원", half: true },
  { name: "years", label: "다닌 햇수", defaultValue: 5, suffix: "년", half: true },
  ],
  compute: ({ monthly, years }) => {
- const severance = Math.round(monthly * years);
+ // 1년이 안 되면 줄 의무가 없다(근로자퇴직급여 보장법 제4조 제1항)
+ const due = years >= 1, severance = due ? Math.round(monthly * years) : 0;
  const { incomeTax } = calculateSeveranceTax(severance, Math.max(365, Math.ceil(years * 365)));
  // 퇴직소득세와 지방소득세(10%) — 10원 미만은 버린다
  const national = Math.floor(incomeTax / 10) * 10, tax = national + Math.floor(national / 100) * 10;
  return {
- primary: { label: "예상 퇴직금 (세전)", value: severance, suffix: "원" },
+ primary: { label: due ? "예상 퇴직금 (세전)" : "1년이 안 되면 퇴직금이 없습니다", value: severance, suffix: "원" },
  secondary: [
  { label: "퇴직소득세·지방소득세", value: tax, suffix: "원" },
  { label: "세금 떼고 받는 돈", value: severance - tax, suffix: "원" },

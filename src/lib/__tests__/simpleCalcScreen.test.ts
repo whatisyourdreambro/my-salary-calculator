@@ -38,6 +38,11 @@ describe("입력 칸의 막대", () => {
       if (f.choices || f.monthDay) { // 단추로 고르는 칸과 날짜 칸에는 막대가 없다
         expect(f.scale, `${calc.slug}.${f.name}`).toBeUndefined();
         if (f.choices) expect(f.choices.some((c) => c.value === f.defaultValue), `${calc.slug}.${f.name}`).toBe(true);
+        // 고를 때 함께 넣는 값도 그 칸이 받는 값이다
+        for (const c of f.choices ?? []) for (const [key, value] of Object.entries({ ...c.sets, ...c.example })) {
+          const other = fieldViews(calc).find((x) => x.name === key)!;
+          expect(isValidCalculationNumber(String(value), other.min, other.max), `${calc.slug}.${f.name} ${c.label} → ${key} ${value}`).toBe(true);
+        }
         continue;
       }
       const [from, to, step] = f.scale!, where = `${calc.slug}.${f.name} [${from}, ${to}] / ${step}`;

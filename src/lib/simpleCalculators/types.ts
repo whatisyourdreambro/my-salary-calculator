@@ -41,6 +41,8 @@ export interface CalculatorChoice {
  say?: string;
  /** 고를 때 함께 바꾸는 다른 칸의 값 */
  sets?: Record<string, number>;
+ /** 고를 때 함께 바꾸는 다른 칸의 예시 — 손대지 않은 칸만 바뀌고, 친 값은 그대로 둔다 */
+ example?: Record<string, number>;
 }
 
 export interface CalculatorResult {

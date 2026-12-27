@@ -21,7 +21,7 @@
 import { useState, useMemo, useRef, useEffect, useId, useCallback, Suspense, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { Calculator } from "lucide-react";
-import type { CalculatorDef, CalculatorResult } from "@/lib/simpleCalculators/types";
+import type { CalculatorChoice, CalculatorDef, CalculatorResult } from "@/lib/simpleCalculators/types";
 import type { FieldView } from "@/lib/simpleCalculators/fieldView";
 import type { Picture } from "@/lib/simpleCalculators/pictures";
 import { dayInKorea, fieldsOn } from "@/lib/simpleCalculators/dated";
@@ -276,15 +276,25 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  setTouched(true);
  if (fields.some((f) => f.name === name && f.scale)) setAxis(name);
  };
- const choose = (name: string) => ({ value, sets }: { value: number; sets?: Record<string, number> }) => handleChange(name, String(value), sets);
+ /** 막대의 오른쪽 끝(to)보다 큰 값이면 두 배씩 늘린다 */
+ const stretch = ({ name, scale }: FieldView, n: number, to = reach[name] ?? scale?.[1] ?? 0) => {
+ if (!(to > 0) || !Number.isFinite(n)) return;
+ while (to < n) to *= 2;
+ if (to !== (reach[name] ?? scale?.[1])) setReach((prev) => ({ ...prev, [name]: to }));
+ };
+ const choose = (name: string) => ({ value, sets, example }: CalculatorChoice) => {
+ // 예시는 손대지 않은 칸(처음 값이거나 고르기가 넣어 준 예시 그대로)에만 넣는다
+ const next = Object.entries(example ?? {}).filter(([key]) =>
+ [fields.find((f) => f.name === key)?.defaultValue, ...fields.flatMap((f) => f.choices?.map((c) => c.example?.[key]) ?? [])].some((v) => String(v) === rawInputs[key]));
+ handleChange(name, String(value), { ...sets, ...Object.fromEntries(next) });
+ // 예시가 바뀌면 막대도 처음 길이에서 다시 — 연봉을 보고 일당으로 돌아왔을 때 막대가 6,400만원까지 늘어나 있지 않게
+ for (const [key, n] of next) { const field = fields.find((f) => f.name === key)!; stretch(field, n, field.scale?.[1]); }
+ };
  /** 다른 칸에서 고른 것에 따라 달라지는 이름 — "입사일"·"마지막 근무일" */
  const nameOf = ({ label, names }: FieldView) => names?.[inputs[names.by]] ?? label;
- /** 친 값이 막대보다 크면 막대를 두 배씩 늘린다 */
- const typed = ({ name, scale }: FieldView, value: string) => {
- handleChange(name, value);
- const n = toNumber(value.replace(/,/g, ""));
- let to = reach[name] ?? scale?.[1] ?? 0;
- if (to > 0 && n > to && Number.isFinite(n)) { while (to < n) to *= 2; setReach((prev) => ({ ...prev, [name]: to })); }
+ const typed = (field: FieldView, value: string) => {
+ handleChange(field.name, value);
+ stretch(field, toNumber(value.replace(/,/g, "")));
  };
  const reset = () => {
  place(examples(fields));
@@ -355,7 +365,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  내 조건 입력
  </h2>
  <div className="mb-5 flex items-center justify-between gap-3 text-sm leading-6 text-muted-foreground max-[359px]:mb-4">
- <p>{touched && !inputsAreDefault ? "내 조건으로 계산하고 있습니다." : intro}</p>
+ <p>{touched && !inputsAreDefault ? "내 조건으로 계산 중입니다." : intro}</p>
  {touched && !inputsAreDefault && <button type="button" onClick={reset} className="-my-2.5 -mr-2 min-h-11 shrink-0 rounded-lg px-2 font-bold text-link">예시 값으로</button>}
  </div>
  {/* 칸을 만지기 직전의 답을 적어 둔다 — "11만원 늘었어요"의 기준 */}
@@ -376,7 +386,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  if (choices) return (
  <div key={name}>
  <label htmlFor={id} className="mb-1.5 block text-base font-semibold leading-6 text-foreground">{label}</label>
- <select id={id} value={raw} onChange={(e) => handleChange(name, e.target.value)} className="ms-field font-semibold" style={{ height: "3.25rem", paddingInline: "0.625rem 0.25rem", fontSize: "clamp(0.9375rem, 4.4vw, 1.125rem)" }}>
+ <select id={id} value={raw} onChange={(e) => choose(name)(choices.find((c) => String(c.value) === e.target.value)!)} className="ms-field font-semibold" style={{ height: "3.25rem", paddingInline: "0.625rem 0.25rem", fontSize: "clamp(0.9375rem, 4.4vw, 1.125rem)" }}>
  {choices.map((c) => <option key={c.value} value={c.value}>{c.label}{c.caption ? ` (${c.caption})` : ""}</option>)}
  </select>
  </div>

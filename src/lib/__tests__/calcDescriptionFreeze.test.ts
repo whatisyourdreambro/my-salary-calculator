@@ -108,14 +108,14 @@ describe("/calc 메타 — 01ce9fe 스냅샷 + 이유를 적은 정정 목록과
     expect(diffs).toEqual([]);
   });
 
-  it("이름을 새로 지은 계산기: 제목은 34자, 설명은 60~160자 안이고 다른 계산기에는 직접 적은 제목이 없다", () => {
+  it("이름을 새로 지은 계산기: 제목은 34자, 설명은 60~126자 안이고 다른 계산기에는 직접 적은 제목이 없다", () => {
     expect(allCalculators.filter((c) => c.seo).map((c) => c.slug).sort()).toEqual(Object.keys(renamed1227).sort());
     for (const calc of allCalculators.filter((c) => c.seo)) {
       const title = calculatorSeoTitle(calc), description = calculatorSeoDescription(calc);
       expect(title).toBe(renamed1227[calc.slug]);
       expect([...title].length, title).toBeLessThanOrEqual(34);
       expect(description.length, calc.slug).toBeGreaterThanOrEqual(SEO_DESCRIPTION_MIN);
-      expect(description.length, calc.slug).toBeLessThanOrEqual(160);
+      expect(description.length, calc.slug).toBeLessThanOrEqual(126);
       // 카드에 쓰는 이름은 종전 이름보다 넓지 않다 — 다른 쪽에서 광고 위에 놓인다
       expect(calc.title.length, calc.slug).toBeLessThanOrEqual(12);
     }

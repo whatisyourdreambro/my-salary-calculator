@@ -41,6 +41,7 @@ function payoff(p: number, r: number, pay: number, limit = 600) {
 const checked = (fields: CalculatorField[], compute: CalculatorDef["compute"]): CalculatorDef["compute"] => (inputs) => {
   for (const field of fields) {
     const value = inputs[field.name];
+    if (field.monthDay && !value) return invalid("날짜를 골라 주세요.");
     if (!Number.isFinite(value) || value < (field.min ?? 0) || value > (field.max ?? 1e12)) return invalid(`${topic(field.label)} ${bound(field.min ?? 0)}~${bound(field.max ?? 1e12)}${field.suffix ?? ""} 범위로 입력하세요.`);
     if (field.step === 1 && field.suffix !== "원" && !Number.isInteger(value)) return invalid(`${topic(field.label)} 정수로 입력하세요.`);
   }
@@ -273,14 +274,14 @@ const SALARY: CalculatorDef[] = [
     // 2026-12-27: 찾는 사람이 없던 '무급휴가 급여 감소 예산'을 월급 일할계산기로 바꿨다(입사한 달·퇴사한 달·무급휴가). 셈과 고용노동부 답변은 lib/proratedPay.ts
     slug: "unpaid-leave-budget", title: "월급 일할계산기", category: "salary", categoryLabel: "연봉·급여",
     description: "입사한 달, 퇴사한 달, 무급휴가",
-    lead: "달 중간에 입사하거나 퇴사한 달, 무급휴가를 쓴 달의 월급을 계산합니다.",
+    lead: "달 중간에 입사하거나 퇴사한 달, 무급휴가를 쓴 달의 월급을 일할계산합니다.",
     seo: {
       title: "월급 일할계산기 {year}: 입사·퇴사한 달, 무급휴가",
       description: "월급과 입사일이나 퇴사일을 넣으면 그 달에 받을 세전 월급이 나옵니다. 달력 날짜, 근무일, 209시간으로 나눈 세 금액과 최저임금 하한을 함께 보여 줍니다. 나누는 법은 법에 없어 회사마다 다릅니다.",
     },
     exact: true,
     keywords: ["월급 일할계산기", "월급 일할계산", "중도입사 급여계산", "중도퇴사 급여계산", "퇴사 월급 계산", "무급휴가 급여 계산", "입사 첫달 월급"],
-    publishedAt: "2026-09-10", modifiedAt: "2026-12-27",
+    publishedAt: "2026-09-10", modifiedAt: "2026-12-28",
     fields: PRORATE_FIELDS,
     compute: checked(PRORATE_FIELDS, ({ salary, kind, day, off }) => {
       const out = prorate({ salary, kind: kind === 2 ? "leave" : kind === 3 ? "unpaid" : "join", day, off });
@@ -301,13 +302,13 @@ const SALARY: CalculatorDef[] = [
       { q: "입사한 첫 달에도 4대보험을 떼나요?", a: "1일에 입사한 달이 아니면 국민연금과 건강보험료는 다음 달부터 냅니다(국민연금법 제17조, 국민건강보험법 제69조). 고용보험료와 소득세는 첫 달 월급에서도 뺍니다. 1일에 입사했다면 그 달부터 모두 냅니다." },
       { q: "퇴사한 달의 월급은 언제 받나요?", a: "퇴사한 날부터 14일 안에 받아야 합니다(근로기준법 제36조). 날짜를 미루려면 회사와 근로자가 합의해야 합니다. 퇴사한 달의 국민연금과 건강보험료는 달 중간에 나가도 한 달 치를 냅니다." },
       { q: "무급휴가를 일주일 쓰면 주말도 빠지나요?", a: "그 주의 근무일을 모두 쉬면 일요일의 주휴수당도 빠질 수 있습니다. 주휴일은 그 주의 소정근로일을 개근한 사람에게 유급으로 주는 날이기 때문입니다(근로기준법 시행령 제30조). 이때는 무급 근무일에 하루를 더해 넣어 보세요." },
-      { q: "회사 사정으로 쉬는 날도 무급인가요?", a: "아닙니다. 근로기준법 제46조는 사용자의 귀책사유로 휴업하는 경우 휴업기간 동안 평균임금의 100분의 70 이상을 수당으로 주도록 정합니다. 그 금액이 통상임금을 넘으면 통상임금을 줄 수 있습니다. 부득이한 사유로 노동위원회의 승인을 받은 경우에는 그보다 적을 수 있습니다." },
+      { q: "회사 사정으로 쉬는 날도 무급인가요?", a: "상시 근로자가 5명 이상인 곳이라면 아닙니다. 회사 사정으로 쉬는 동안 평균임금의 70% 이상을 휴업수당으로 줘야 합니다(근로기준법 제46조). 그 금액이 통상임금을 넘으면 통상임금을 줄 수 있고, 부득이한 사유로 노동위원회의 승인을 받으면 그보다 적을 수 있습니다. 5명 미만인 곳에는 이 조항이 적용되지 않습니다(시행령 별표 1)." },
     ],
     caveats: [
       "하루 8시간, 주 5일(토요일 무급) 근무로 셉니다. 근무하는 요일이 다르면 근무일로 나눈 금액이 달라집니다.",
       "세금과 4대보험료를 떼기 전 금액입니다.",
       "식대나 상여금을 날짜와 관계없이 다 주는 회사라면 실제로는 더 받습니다.",
-      "회사 사정으로 쉬는 날은 무급이 아니라 휴업수당을 받는 날입니다.",
+      "5명 이상인 곳에서 회사 사정으로 쉬는 날에는 휴업수당을 받습니다.",
     ],
     relatedSlugs: ["severance-pay-quick", "annual-leave-pay-quick"],
     sources: [

@@ -218,7 +218,7 @@ describe("STR-02-q b5d0048b0·39cb16538 결과 안내 — 정규직 요건 삭�
     const severance = calc("severance-pay-quick");
     expect(severance.compute({ monthly: 3500000, years: 5 }).note).toBeUndefined();
     const texts = [...(severance.caveats ?? []), severance.seo?.description ?? ""].join(" ");
-    expect(texts).toContain("계속근로기간 1년 미만 근로자와 4주 평균 주 15시간 미만 근로자는 퇴직금 지급 대상이 아니므로");
+    expect(texts).toContain("계속근로기간 1년 미만 근로자와 4주 평균 주 15시간 미만 근로자는 퇴직금 지급 대상이 아닙니다.");
     expect(texts).toContain("1년 이상, 주 15시간 이상 일했다면 받을 수 있습니다.");
     expect(texts).not.toContain("정규직");
   });

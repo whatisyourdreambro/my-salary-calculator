@@ -454,7 +454,7 @@ const BUSINESS: CalculatorDef[] = [
  slug: "employee-cost-quick",
  title: "인건비 계산기",
  description: "월급 + 4대보험 회사 몫 + 퇴직금",
- lead: "직원 한 명에게 회사가 한 달에 쓰는 돈을 계산합니다.",
+ lead: "직원 한 명에게 드는 한 달 인건비를 계산합니다.",
  seo: {
  title: "인건비 계산기 2026: 4대보험·퇴직금까지 회사 부담",
  description: "직원 월급을 넣으면 회사가 한 달에 쓰는 돈이 나옵니다. 월급에 국민연금·건강보험·고용보험·산재보험의 회사 몫과 퇴직금 적립액을 더합니다. 2026년 요율로 월급의 약 20%가 더 듭니다.",
@@ -463,7 +463,7 @@ const BUSINESS: CalculatorDef[] = [
  categoryLabel: "사업자",
  keywords: ["인건비 계산기", "인건비 계산", "직원 인건비", "4대보험 회사 부담금", "알바 인건비", "직원 비용"],
  publishedAt: "2026-11-17",
- modifiedAt: "2026-12-27",
+ modifiedAt: "2026-12-28",
  fields: [{ name: "monthly", label: "월 급여", defaultValue: 3000000, suffix: "원" }],
  compute: ({ monthly }) => {
  // 회사 부담 = 국민연금 + 건강보험(장기요양 포함) + 고용보험(실업급여 + 150인 미만 고용안정·직능개발) + 산재 평균 — 2026년 약 11.44%
@@ -517,15 +517,15 @@ const BUSINESS: CalculatorDef[] = [
  exact: true,
  category: "business",
  categoryLabel: "사업자",
- keywords: ["3.3% 계산기", "3.3 계산기", "프리랜서 세금 계산기", "알바 세금 3.3", "원천징수 계산기", "사업소득세 계산기", "2.2% 계산기", "8.8% 계산기"],
- modifiedAt: "2026-12-27",
+ keywords: ["3.3% 계산기", "3.3 계산기", "프리랜서 3.3 계산기", "알바 세금 계산기", "원천징수 계산기", "사업소득세 계산기", "2.2% 계산기", "8.8% 계산기"],
+ modifiedAt: "2026-12-28",
  fields: [
  { name: "amount", label: "금액", defaultValue: 1000000, suffix: "원", max: 1e12 },
  {
  name: "way", label: "넣은 금액", defaultValue: 0, beside: "amount",
  choices: [
  { value: 0, label: "세금 떼기 전", say: "금액으로 받는 돈 계산" },
- { value: 1, label: "받을 돈", say: "에서 계약 금액을 거꾸로 계산" },
+ { value: 1, label: "통장에 받을 돈", say: "으로 계약 금액을 거꾸로 계산" },
  ],
  },
  {

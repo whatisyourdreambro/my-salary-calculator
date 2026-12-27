@@ -9,8 +9,8 @@ export const html = `
 <table class="ms-tight-table w-full text-sm">
 <thead><tr><th>평균 월급</th><th>1년</th><th>3년</th><th>5년</th><th>10년</th></tr></thead>
 <tbody>
-<tr><td>250만원</td><td>247만 8,000원</td><td>743만 4,000원</td><td>1,239만원</td><td>2,491만 2,000원</td></tr>
-<tr><td>300만원</td><td>296만 4,800원</td><td>889만 4,400원</td><td>1,482만 4,000원</td><td>2,978만원</td></tr>
+<tr><td>250만원</td><td>247만 8,000원</td><td>743만 4,000원</td><td>1,239<wbr>만원</td><td>2,491만 2,000원</td></tr>
+<tr><td>300만원</td><td>296만 4,800원</td><td>889만 4,400원</td><td>1,482만 4,000원</td><td>2,978<wbr>만원</td></tr>
 <tr><td>400만원</td><td>393만 8,400원</td><td>1,181만 5,200원</td><td>1,969만 2,000원</td><td>3,951만 6,000원</td></tr>
 <tr><td>500만원</td><td>489만 5,500원</td><td>1,468만 6,500원</td><td>2,447만 7,500원</td><td>4,925만 2,000원</td></tr>
 </tbody>
@@ -26,7 +26,7 @@ export const html = `
 <li>본인 이름의 IRP 계좌로 받는 것이 원칙입니다. 55세 이후에 퇴직했거나 금액이 300만원 이하면 월급 통장으로 받을 수 있습니다</li>
 <li>DC형 퇴직연금에 들어 있다면 회사가 해마다 넣어 준 돈과 그 운용 수익을 받으므로 이 계산과 다릅니다</li>
 </ul>
-<p>입사일과 퇴사일, 석 달 월급을 하루 단위로 넣어 셈하려면 <a href="/tools/finance/severance">퇴직금 세금 계산기</a>를 쓰세요. 퇴사한 달의 월급은 <a href="/calc/unpaid-leave-budget">월급 일할계산기</a>에서 볼 수 있습니다.</p>
+<p>입사일과 퇴사일, 상여금과 연차수당까지 넣어 셈하려면 <a href="/tools/finance/severance">퇴직금 세금 계산기</a>를 쓰세요. 퇴사한 달의 월급은 <a href="/calc/unpaid-leave-budget">월급 일할계산기</a>에서 볼 수 있습니다.</p>
 <p><em>출처: <a href="https://www.law.go.kr/법령/근로자퇴직급여보장법" target="_blank" rel="noopener noreferrer">근로자퇴직급여 보장법</a> 제4조·제8조·제9조와 시행령 제3조의2 · 고용노동부 <a href="https://www.moel.go.kr/retirementpayCal.do" target="_blank" rel="noopener noreferrer">퇴직금 계산 예제</a>(상여금·연차수당 12분의 3) · <a href="https://www.law.go.kr/행정규칙/개인형퇴직연금제도로의이전예외사유해당금액고시" target="_blank" rel="noopener noreferrer">고시 제2026-65호</a>(300만원 이하) · <a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener noreferrer">근로기준법</a> 제2조 · <a href="https://www.law.go.kr/법령/소득세법/(22151,20261222)" target="_blank" rel="noopener noreferrer">소득세법</a> 제48조·제55조</em></p>
 `;
 

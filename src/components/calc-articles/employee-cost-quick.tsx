@@ -26,7 +26,7 @@ export const html = `
 <h2>알바 한 명을 쓰면</h2>
 <p>주 15시간 이상이면 주휴수당과 퇴직금(1년 이상)이 생깁니다. 주 15시간 미만이면 주휴수당과 퇴직금, 연차가 없고, 한 달 60시간 미만이면 대개 국민연금과 건강보험도 들지 않습니다. 산재보험은 하루만 써도 들어야 합니다. 알바의 한 달 월급은 <a href="/calc/hourly-to-yearly">시급 계산기</a>에서 볼 수 있습니다.</p>
 <h2>3.3%로 계약하면 싸진다는 말</h2>
-<p>정해진 시간에 나와 지시를 받아 일하는 사람을 프리랜서로 적고 3.3%만 떼면, 나중에 4대보험료와 주휴수당, 퇴직금을 한꺼번에 물 수 있습니다. 고용노동부는 이런 '가짜 3.3 계약'을 찾아 2026년에 고용·산재보험료 5억 2,000만원을 다시 걷었고, 11월부터 140여 곳을 감독하고 있습니다. 가입을 신고하지 않은 회사에는 과태료도 매깁니다. 어떤 때 3.3%가 맞는지는 <a href="/calc/freelancer-yearly-quick">3.3% 계산기</a>에 적었습니다.</p>
+<p>정해진 시간에 나와 지시를 받아 일하는 사람을 프리랜서로 적고 3.3%만 떼면, 나중에 4대보험료와 주휴수당, 퇴직금을 한꺼번에 물 수 있습니다. 고용노동부는 이런 '가짜 3.3 계약'을 찾아 2026년에 고용·산재보험료 5억 2,000만원을 다시 걷었고, 11월 16일부터 두 달 동안 140여 곳을 감독한다고 밝혔습니다. 가입을 신고하지 않은 회사에는 과태료도 매깁니다. 어떤 때 3.3%가 맞는지는 <a href="/calc/freelancer-yearly-quick">3.3% 계산기</a>에 적었습니다.</p>
 <p><em>출처: <a href="https://www.law.go.kr/법령/국민연금법" target="_blank" rel="noopener noreferrer">국민연금법</a> 제88조 · <a href="https://www.law.go.kr/법령/국민건강보험법" target="_blank" rel="noopener noreferrer">국민건강보험법</a> 제76조 · 고용노동부 <a href="https://www.data.go.kr/data/15068737/fileData.do" target="_blank" rel="noopener noreferrer">2026년 산재보험료율</a>, <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19599" target="_blank" rel="noopener noreferrer">2026-07-01</a>, <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=20248" target="_blank" rel="noopener noreferrer">2026-11-13</a></em></p>
 `;
 
