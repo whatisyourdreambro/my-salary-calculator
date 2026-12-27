@@ -13,7 +13,24 @@ import type { SearchEntry } from "@/lib/searchEngine";
 import { openSearch } from "./openFrom";
 import SearchTile from "./SearchTile";
 
+const TEXT = {
+  ko: { list: "추천 쪽", ask: "이 쪽을 찾으셨나요?", search: "회사·계산기·가이드 검색" },
+  en: { list: "Suggested pages", ask: "Were you looking for one of these?", search: "Search calculators & guides" },
+} as const;
+
+/** 주소와 비슷한 쪽 셋. 영어 쪽에서는 영어 글이 있는 쪽만 권한다 */
+function similar(path: string, en: boolean): Promise<SearchEntry[]> {
+  if (en) {
+    return typeof window !== "undefined"
+      ? Promise.all([import("@/lib/searchIndexEn"), import("@/lib/searchEngine")]).then(([list, engine]) => engine.createSearch(list.englishSearchIndex).byPath(path))
+      : Promise.resolve([]);
+  }
+  return typeof window !== "undefined" ? import("@/lib/searchLight").then((module) => module.entriesByPath(path)) : Promise.resolve([]);
+}
+
 export default function MissingPageHelp({ box, path }: { box: HTMLElement; path: string }) {
+  const en = path === "/en" || path.startsWith("/en/");
+  const t = TEXT[en ? "en" : "ko"];
   const [found, setFound] = useState<SearchEntry[] | null>(null);
   const asked = useRef("");
 
@@ -27,15 +44,15 @@ export default function MissingPageHelp({ box, path }: { box: HTMLElement; path:
         setFound(entries);
       }));
     };
-    if (typeof window !== "undefined") import("@/lib/searchLight").then((module) => show(module.entriesByPath(path)), () => show([]));
-  }, [box, path]);
+    similar(path, en).then(show, () => show([]));
+  }, [box, path, en]);
 
   if (!found) return null;
   return (
     <>
       {found.length > 0 && (
-        <section aria-label="추천 쪽">
-          <p className="mb-2 text-sm font-semibold text-foreground">이 쪽을 찾으셨나요?</p>
+        <section aria-label={t.list}>
+          <p className="mb-2 text-sm font-semibold text-foreground">{t.ask}</p>
           <ul>
             {found.map((entry, i) => (
               <li key={entry.href} data-ms-enter="new" style={{ "--ms-i": i } as React.CSSProperties} className="mb-2">
@@ -59,7 +76,7 @@ export default function MissingPageHelp({ box, path }: { box: HTMLElement; path:
         className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-[hsl(var(--input))] bg-card px-4 text-[15px] font-semibold text-link hover:border-primary"
       >
         <Search size={18} aria-hidden="true" />
-        회사·계산기·가이드 검색
+        {t.search}
       </button>
     </>
   );

@@ -43,7 +43,6 @@ const SCENE_CSS = `
 .nf-y { animation: nf-coin-y 1200ms ease-in-out 1200ms backwards; }
 .nf-coin { transform-origin: 50% 50%; animation: nf-coin-turn 1200ms cubic-bezier(0.2, 0.6, 0.4, 1) 1200ms backwards; }
 .nf-shade { transform-origin: 50% 50%; animation: nf-shade 560ms ease-out backwards; }
-[data-missing-page][data-ready] > [data-missing-wait] { display: none; }
 `;
 
 function EmptyPayEnvelope() {

@@ -727,6 +727,8 @@ dialog[data-ms-dialog="full"][data-ms-unfold][open] > :nth-child(2) { animation-
 /* A desktop menu unrolls from its button (--at: the button's middle inside the panel). The clip is wider than the panel, so its shadow stays. */
 .ms-menu { clip-path: inset(-1rem -2.5rem -3.5rem round 1rem); transition: clip-path 340ms cubic-bezier(0.3, 0.9, 0.25, 1), visibility 340ms; }
 .ms-menu.invisible { clip-path: inset(-1rem calc(100% - var(--at) - 3rem) calc(100% + 0.5rem) calc(var(--at) - 3rem) round 1rem); transition: clip-path 170ms ease-in, visibility 170ms; }
+/* Missing pages: the grey rows make room for the answer (header/MissingPageHelp.tsx). */
+[data-missing-page][data-ready] > [data-missing-wait] { display: none; }
 /* A short notice in a bubble right above the pressed button (--at: its left edge in the row). It takes no room, so nothing below moves.
    It is always taken away after 3.5 s (ShareButtons.tsx), so it comes in and leaves in one run that is a little longer. */
 @keyframes ms-note { from { opacity: 0; transform: translateY(8px) scale(0.86); } 5% { opacity: 1; transform: translateY(-2px) scale(1.03); } 8%, 94% { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-6px); } }

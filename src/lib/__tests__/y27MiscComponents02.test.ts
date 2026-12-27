@@ -77,8 +77,11 @@ describe("놀이 페이지 뒷정리 (misc-02, 2026-12-25)", () => {
   });
 
   it("설치 안내를 닫거나 하단 광고를 보면 1초 주기 확인을 끝낸다", () => {
-    const src = read("src/components/InstallPwaBanner.tsx");
+    // 2026-12-27: 배너는 InstallPwaCard 로 나뉘었고, 닫으면 문지기(InstallPwaBanner)가 통째로 내려 확인도 끝난다
+    const src = read("src/components/InstallPwaCard.tsx");
     expect(src).toContain("if (adPresent) clearInterval(interval);");
-    expect(src).toMatch(/const handleDismiss = \(\) => \{\n\s+setVisible\(false\);\n\s+setDeferred\(null\);/);
+    expect(src).toContain("return () => clearInterval(interval);");
+    expect(src).toMatch(/const handleDismiss = \(\) => \{\n\s+onClose\(\);/);
+    expect(read("src/components/InstallPwaBanner.tsx")).toContain("onClose={() => setOffer(null)}");
   });
 });
