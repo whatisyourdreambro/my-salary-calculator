@@ -155,7 +155,7 @@ describe("첫 화면과 영수증 표", () => {
 
 describe("이유, 기한, 안 했을 때", () => {
   it("이유마다 적은 금액과 기준선은 정본 상수와 같다", () => {
-    for (const s of ["937,210원을 먼저 받고 825,405원을 냅니다", "세율 15%인 사람은 225,000원이 늘어납니다", "한 해에 521,640원을 덜 뗍니다", "한 명이면 83,300원, 두 명이면 166,700원"]) expect(text).toContain(s);
+    for (const s of ["937,210원을 먼저 받고 825,405원을 냅니다", "세율 15%인 사람은 소득세가 225,000원 늘어납니다", "한 해에 소득세 521,640원을 덜 뗍니다", "한 명이면 83,300원, 두 명이면 166,700원"]) expect(text).toContain(s);
     expect([PENSION_ACCOUNT_CREDIT_2026.SALARY_15_MAX, RENT_CREDIT_2026.SALARY_17_MAX, RENT_CREDIT_2026.SALARY_CAP]).toEqual([55_000_000, 55_000_000, 80_000_000]);
     expect(cardBaseLimit(true, 0)).toBeGreaterThan(cardBaseLimit(false, 0));
     expect(text).toContain("총급여 5,500만원을 넘으면 연금저축·월세 공제율이, 7,000만원을 넘으면 카드 한도가 줄고, 8,000만원을 넘으면 월세 공제가 없습니다.");
@@ -174,7 +174,7 @@ describe("이유, 기한, 안 했을 때", () => {
 
   it("안 했을 때의 표와 갈래", () => {
     expect(row("결과(지방소득세 포함)")).toEqual(["결과(지방소득세 포함)", "110,410원 돌려받음", "857,650원 더 냄"]);
-    expect(row("일용근로자")![1]).toContain("하루 187,000원까지는 떼는 세금도 없습니다");
+    expect(row("일용근로자")![1]).toContain("일당 187,000원까지는 떼는 세금도 없습니다");
     const daily = (wage: number) => (wage - 150_000) * 0.06 * 0.45;
     expect(daily(187_000)).toBeLessThan(1_000);
     expect(daily(187_100)).toBeGreaterThan(1_000);
