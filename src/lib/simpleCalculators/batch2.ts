@@ -508,7 +508,7 @@ const BUSINESS: CalculatorDef[] = [
  // 2026-12-27: '프리랜서 연 수입 시뮬'(찾는 사람이 없던 이름)을 원천징수 계산기로 바꿨다. 셈과 근거는 lib/withholding.ts
  slug: "freelancer-yearly-quick",
  title: "3.3% 계산기",
- description: "2.2%·8.8%도, 1년 세금까지",
+ description: "프리랜서·알바 세금",
  lead: "3.3%(2027년 지급분부터 2.2%)를 떼고 받는 돈을 계산합니다.",
  seo: {
  title: "3.3% 계산기: 프리랜서·알바 세금, 2027년부터 2.2%",

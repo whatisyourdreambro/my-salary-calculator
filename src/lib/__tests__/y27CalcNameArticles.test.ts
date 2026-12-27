@@ -13,7 +13,7 @@ import { html as weekendHtml } from "@/components/calc-articles/weekend-pay-quic
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { hourlyPay } from "@/lib/hourlyPay";
 import { prorate } from "@/lib/proratedPay";
-import { calcIncomeTax2026 } from "@/lib/taxConstants2026";
+import { calcIncomeTax2026, EMPLOYER_ONLY_RATES_2026 } from "@/lib/taxConstants2026";
 import { defaultInputsOf, getCalculatorBySlug } from "@/lib/simpleCalculators";
 import { withheld } from "@/lib/withholding";
 
@@ -150,6 +150,14 @@ describe("퇴직금·인건비·근로소득세 글", () => {
     // 350만원 × 5년 = 1,750만원: 근속연수공제 500만원 → 환산급여 3,000만원 → 공제 2,120만원 → 880만원 × 6% ÷ 12 × 5 = 220,000 + 지방 22,000
     expect(run("severance-pay-quick", { monthly: 3_500_000, years: 5 })).toEqual([17_500_000, 242_000, 17_258_000, 3_500_000]);
     for (const [salary, ...cells] of table(severanceHtml, 0)) expect(cells.map(wonOf), salary).toEqual([1, 3, 5, 10].map((years) => run("severance-pay-quick", { monthly: wonOf(salary), years })[2]));
+  });
+  it("퇴직금: 표에서 세금이 차지하는 비율(가장 작은 값과 큰 값)", () => {
+    const share = table(severanceHtml, 0).flatMap(([salary, ...cells]) => cells.map((cell, i) => 1 - wonOf(cell) / (wonOf(salary) * [1, 3, 5, 10][i])));
+    const percent = (n: number) => (n * 100).toFixed(1);
+    expect(severanceHtml).toContain(`표에서 세금은 퇴직금의 ${percent(Math.min(...share))}~${percent(Math.max(...share))}%입니다`);
+  });
+  it("인건비: 글이 적은 산재보험료율은 계산에 쓰는 평균이다", () => {
+    expect(costHtml).toContain(`전체 평균인 ${(EMPLOYER_ONLY_RATES_2026.INDUSTRIAL_ACCIDENT_AVG * 100).toFixed(2)}%`);
   });
   it("인건비", () => {
     for (const [salary, insurance, reserve, total] of table(costHtml, 0)) {

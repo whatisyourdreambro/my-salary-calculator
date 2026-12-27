@@ -509,7 +509,7 @@ const SALARY: CalculatorDef[] = [
  slug: "daily-pay",
  title: "일당 계산",
  heading: "일당 계산기",
- description: "연봉 → 일당, 일용직 세금",
+ description: "세금 떼고 받는 돈",
  lead: "일용직 일당에서 세금을 떼면 얼마인지, 연봉은 하루 얼마인지 봅니다.",
  seo: {
  title: "일당 계산기 {year}: 일용직 세금, 연봉 → 일당",

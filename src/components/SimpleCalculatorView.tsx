@@ -360,7 +360,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  </div>
  {/* 칸을 만지기 직전의 답을 적어 둔다 — "11만원 늘었어요"의 기준 */}
  <div onFocusCapture={() => { if (resultValid) setBefore(result); }} onPointerDownCapture={() => { if (resultValid) setBefore(result); }}
- className={halves ? "grid grid-cols-2 gap-x-3 gap-y-7 min-[540px]:items-end min-[540px]:gap-x-6" : `grid gap-x-6 gap-y-7 ${fields.length > 1 ? "min-[540px]:grid-cols-2 min-[540px]:items-end" : ""}`}>
+ className={halves ? "grid grid-cols-2 gap-x-3 gap-y-7 min-[528px]:items-end min-[528px]:gap-x-6" : `grid gap-x-6 gap-y-7 ${fields.length > 1 ? "min-[528px]:grid-cols-2 min-[528px]:items-end" : ""}`}>
  {fields.map((field, index) => {
  const { name, suffix, min, max, hint, scale, choices, half, beside, monthDay } = field;
  if (beside) return null; // 그 칸의 이름줄에 함께 그린다

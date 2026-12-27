@@ -25,7 +25,7 @@ const rows = AMOUNTS.map((man) => {
 export const html = `
 <h2>10만원부터 1,000만원까지 받는 돈</h2>
 <table class="ms-tight-table w-full text-sm">
-<thead><tr><th>대금</th><th>3.3% 뗀 돈(원)</th><th>2.2% 뗀 돈(원)</th><th>차이(원)</th></tr></thead>
+<thead><tr><th>대금</th><th>3.3% 떼면(원)</th><th>2.2% 떼면(원)</th><th>차이(원)</th></tr></thead>
 <tbody>
 ${rows}
 </tbody>
