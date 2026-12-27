@@ -1,4 +1,4 @@
-// 연주자 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 714d11482437
+// 연주자 — scripts/import-occupation-facts.ts 가 JSON 에서 옮긴 글. 고칠 때는 JSON 을 고치고 다시 옮긴다. 지문 770457c9efde
 import type { OccupationFacts } from "../types";
 
 export const facts: OccupationFacts = {
@@ -102,7 +102,7 @@ export const facts: OccupationFacts = {
     },
     {
       "href": "/calc/freelancer-yearly-quick",
-      "label": "공연이 많은 달과 적은 달로 연 수입 셈하기"
+      "label": "공연료에서 3.3%·2.2%를 떼면 얼마인지 보기"
     }
   ],
   "sources": [
