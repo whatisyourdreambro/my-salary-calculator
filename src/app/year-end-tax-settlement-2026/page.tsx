@@ -35,7 +35,6 @@ import {
  REFUND_EXAMPLE,
  REFUND_PENSION_CREDIT,
  ZERO_EXAMPLE,
- ZERO_TAX_SALARY_MANWON,
  bonusWithheld,
  num,
  won,
