@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { searchEntries, searchIndex } from "@/lib/searchIndex";
+import { allCalculators } from "@/lib/simpleCalculators";
 import { companyAliases, companySearchAliases } from "@/data/companyAliases";
 
 describe("회사 별칭 검색 (SEASONA lib ideas[6])", () => {
@@ -24,7 +25,8 @@ describe("회사 별칭 검색 (SEASONA lib ideas[6])", () => {
     expect(withKeywords.length).toBeGreaterThan(50);
     // 2026-12-25: 직업·지역·업계(연봉)와 회사 성과급 계산기·홈 계산기도 숨은 검색어를 갖는다. 2026-12-26: 나라별 평균 연봉(/global)은 나라 이름으로 찾게
     // 2026-12-26: 회사 크기별·직급별 연봉 가이드 두 편도 — '중소기업 5년차 연봉'·'중견기업 과장 연봉'은 제목에 다 담지 못한다
-    const pages = new Set(["/", "/global", "/guides/big-corp-vs-mid-2026", "/guides/career-change-mid-level"]);
+    // 2026-12-28: 이름을 새로 지은 급여 계산기 열 곳은 옛 이름과 다른 이름("시간외수당"·"일급")으로도 — 겹치는 말 '프리랜서 세금'은 한 해 세금 도구가 갖는다
+    const pages = new Set(["/", "/global", "/guides/big-corp-vs-mid-2026", "/guides/career-change-mid-level", "/tools/finance/freelance-tax", ...allCalculators.filter((c) => c.seo).map((c) => `/calc/${c.slug}`)]);
     for (const e of searchIndex.filter((e) => e.keywords)) {
       expect(e.category === "회사" || e.category === "연봉" || pages.has(e.href) || /^\/calc\/[a-z-]+-bonus$/.test(e.href), e.href).toBe(true);
     }
