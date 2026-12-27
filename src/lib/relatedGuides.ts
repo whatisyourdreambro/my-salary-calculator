@@ -20,6 +20,8 @@ export interface RelatedGuideItem {
   description: string;
   category: string;
   level: Guide["level"];
+  /** 읽는 데 걸리는 분 — 글 쪽에 적힌 분량과 같다 */
+  minutes?: number;
 }
 
 interface GetRelatedGuidesOptions {
@@ -43,6 +45,7 @@ function toItem(g: Guide): RelatedGuideItem {
     description: g.description,
     category: g.category,
     level: g.level,
+    minutes: Math.ceil(g.content.length / 1000),
   };
 }
 

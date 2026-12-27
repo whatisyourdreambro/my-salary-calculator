@@ -243,7 +243,7 @@ export default function GuidesListClient({
  {hasMore && (
  <div className="mt-8 text-center">
  <p className="mx-auto mb-3 max-w-60 text-sm tabular-nums text-muted-foreground">
- {`${filteredGuides.length}편 중 ${visibleGuides.length}편을 봤어요`}
+ {`${filteredGuides.length}편 중 ${visibleGuides.length}편을 보고 있어요`}
  <span aria-hidden="true" className="ms-meter mt-2 !h-1.5">
  <span className="ms-fill" style={fill(visibleGuides.length / filteredGuides.length)} />
  </span>

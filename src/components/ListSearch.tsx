@@ -6,7 +6,7 @@
 //    목록은 겹쳐 뜬다(absolute) → 아래 것들은 움직이지 않는다. 아래에 광고가 가까우면 닿지 않을 만큼만 보인다(motion/room.ts).
 //  - ↑↓ 로 고르고 Enter 로 연다. Esc 로 닫는다. × 로 한 번에 지운다. 찾은 개수는 칸 안에 보이고 화면 읽기 도구에도 한 번 알린다.
 //  - 자바스크립트가 오기 전에 누른 찾기 단추는 주소의 ?q= 로 이어진다(action 을 준 쪽만).
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import Link from "@/components/AppLink";
 import type { ListTools } from "@/hooks/useListTools";
@@ -52,8 +52,8 @@ const CLEAR = 20;
 export default function ListSearch({ id, label, placeholder, value, onChange, tools, count, spoken, hits, all, action, className = "", inputClassName }: Props) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  /** 광고에 닿지 않고 보일 수 있는 줄 수 / 그 아래에 '모두 보기'까지 들어가는가 */
-  const [{ room, foot }, setRoom] = useState({ room: MOST, foot: true });
+  /** 광고에 닿지 않고 보일 수 있는 줄 수 / 그 아래에 '모두 보기'까지 들어가는가. 재기 전에는 아무것도 띄우지 않는다 */
+  const [{ room, foot }, setRoom] = useState({ room: 0, foot: false });
   const box = useRef<HTMLFormElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -61,14 +61,16 @@ export default function ListSearch({ id, label, placeholder, value, onChange, to
   const lines = hits.slice(0, room);
   const shown = open && word !== "" && lines.length > 0;
 
-  const show = () => {
-    if (tools && box.current) {
-      const free = tools.roomBelow(box.current) - CLEAR;
-      const withFoot = free >= LINE * 2 + FOOT;
-      setRoom({ room: Math.max(0, Math.min(MOST, Math.floor((free - (withFoot ? FOOT : 0)) / LINE))), foot: withFoot });
-    }
-    setOpen(true);
-  };
+  // 거른 목록이 짧아지면 아래 광고가 가까워진다 → 글자를 칠 때마다, 바뀐 화면을 그리기 전에 다시 잰다
+  useLayoutEffect(() => {
+    if (!open || !tools || !box.current) return;
+    const free = tools.roomBelow(box.current) - CLEAR;
+    const withFoot = free >= LINE * 2 + FOOT;
+    const lines = Math.max(0, Math.min(MOST, Math.floor((free - (withFoot ? FOOT : 0)) / LINE)));
+    setRoom((now) => (now.room === lines && now.foot === withFoot ? now : { room: lines, foot: withFoot }));
+  }, [open, tools, hits]);
+
+  const show = () => setOpen(true);
   const close = () => { setOpen(false); setActive(-1); };
 
   return (
@@ -107,7 +109,7 @@ export default function ListSearch({ id, label, placeholder, value, onChange, to
         aria-controls={shown ? `${id}-near` : undefined}
         autoComplete="off"
         enterKeyHint="search"
-        className={`${inputClassName} ${word ? "!pr-24" : ""}`}
+        className={`ms-quick-font ${inputClassName} ${word ? "!pr-24" : ""}`}
       />
       {word && (
         <span data-ms-enter="pop" className="absolute right-1 top-1/2 -mt-[22px] flex h-11 items-center">

@@ -17,18 +17,19 @@ const css = read("src/app/globals.css");
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.useRealTimers(); });
 
 /** 390×800 화면, 머리글 69px. 제목 셋(쪽 안 자리 1000·2000·3000px)과 글의 끝(4000px), 광고(쪽 안 자리) */
-async function stage(ads: readonly [top: number, height: number][] = []) {
+async function stage(ads: readonly [top: number, height: number, left?: number, width?: number][] = [], wide = 390) {
   vi.useFakeTimers();
   let y = 0;
   let clock = 0;
-  const box = (top: number, height: number) => ({ top: top - y, bottom: top - y + height, left: 0, right: 390, width: 390, height });
-  const at = (top: number, height = 30) => ({ getBoundingClientRect: () => box(top, height), parentElement: {} }) as unknown as Element;
+  const box = (top: number, height: number, left = 0, width = 390) => ({ top: top - y, bottom: top - y + height, left, right: left + width, width, height });
+  // 글의 칸: 왼쪽에서 40px, 폭 720px
+  const at = (top: number, height = 30, left?: number, width?: number) => ({ getBoundingClientRect: () => box(top, height, left, width), parentElement: { getBoundingClientRect: () => box(500, 4000, 40, 720) } }) as unknown as Element;
   const header = { getBoundingClientRect: () => ({ top: 0, bottom: 69, left: 0, right: 390, width: 390, height: 69 }) };
-  const boxes = ads.map(([top, height]) => at(top, height));
+  const boxes = ads.map((ad) => at(ad[0], ad[1], ad[2], ad[3]));
   const listeners = new Map<string, () => void>();
   vi.stubGlobal("window", globalThis);
   vi.stubGlobal("innerHeight", 800);
-  vi.stubGlobal("innerWidth", 390);
+  vi.stubGlobal("innerWidth", wide);
   vi.stubGlobal("performance", { now: () => clock });
   vi.stubGlobal("requestAnimationFrame", (run: () => void) => { run(); return 0; });
   vi.stubGlobal("cancelAnimationFrame", () => {});
@@ -47,7 +48,7 @@ async function stage(ads: readonly [top: number, height: number][] = []) {
 describe("따라오는 목차", () => {
   it("첫 제목이 머리글을 지나면 나오고, 글이 끝나면 들어간다. 읽는 줄은 쪽 안 이동이 멈추는 자리(위에서 200px)보다 아래다", async () => {
     const page = await stage();
-    expect(page.now()).toEqual({ at: -1, bar: "out", top: 69, done: false });
+    expect(page.now()).toEqual({ at: -1, bar: "out", top: 69, done: false, left: 0, width: 0 });
     page.scroll(800); // 첫 제목이 위에서 200px — 목차에서 고르면 여기에 선다
     expect(page.now()).toMatchObject({ at: 0, bar: "out" });
     page.scroll(960);
@@ -82,6 +83,18 @@ describe("따라오는 목차", () => {
     expect(page.now().bar).toBe("cut");
     page.scroll(1500 + 280 - 69 + page.CLEAR + 3); // 다 지나갔다
     expect(page.now().bar).toBe("in");
+  });
+
+  it("넓은 화면에서는 글의 폭에만 붙어 옆 칸의 광고를 덮지 않는다. 글 속 광고 앞에서는 똑같이 비킨다", async () => {
+    const page = await stage([[1000, 3000, 800, 300], [1500, 280, 40, 720]], 1100);
+    page.scroll(1100); // 옆 칸의 광고가 줄과 같은 높이에 있다
+    expect(page.now()).toMatchObject({ bar: "in", left: 40, width: 720 });
+    page.scroll(1450);
+    expect(page.now().bar).toBe("cut");
+    // 좁은 화면이면 줄이 화면을 다 쓰니 비킨다
+    const phone = await stage([[1000, 3000, 800, 300]], 1000);
+    phone.scroll(1100);
+    expect(phone.now()).toMatchObject({ bar: "cut", left: 0, width: 0 });
   });
 
   it("빠르게 밀수록 더 일찍 비킨다", async () => {

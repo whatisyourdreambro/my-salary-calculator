@@ -806,7 +806,9 @@ tr[data-ms-picked] > :first-child { box-shadow: inset 3px 0 hsl(var(--link)); }
 :is(.prose, [data-reading]) h2:target { background: linear-gradient(90deg, hsl(var(--link)) 50%, transparent 50%) 0 100% / 200% 3px no-repeat; animation: ms-arrive 900ms var(--motion-ease) 260ms backwards; }
 /* A wide table inside an article: a soft shadow on the side where there is more, only while there is more. Two covers in the colour of the
    card scroll with the table (local) and hide the two shadows, which stay at the edges, wherever the table ends. */
-.prose .overflow-x-auto { background: linear-gradient(90deg, hsl(var(--card)) 40%, transparent) 0 0 / 28px 100% no-repeat local, linear-gradient(270deg, hsl(var(--card)) 40%, transparent) 100% 0 / 28px 100% no-repeat local, linear-gradient(90deg, rgb(20 30 60 / 0.22), transparent) 0 0 / 14px 100% no-repeat scroll, linear-gradient(270deg, rgb(20 30 60 / 0.22), transparent) 100% 0 / 14px 100% no-repeat scroll; }
+.prose .overflow-x-auto { --g: var(--ground, var(--card)); background: linear-gradient(90deg, hsl(var(--g)) 40%, transparent) 0 0 / 28px 100% no-repeat local, linear-gradient(270deg, hsl(var(--g)) 40%, transparent) 100% 0 / 28px 100% no-repeat local, linear-gradient(90deg, rgb(20 30 60 / 0.22), transparent) 0 0 / 14px 100% no-repeat scroll, linear-gradient(270deg, rgb(20 30 60 / 0.22), transparent) 100% 0 / 14px 100% no-repeat scroll; }
+/* Below the last ad an article lies on the page itself, not on a card. */
+[data-msy-module="guide-supplement"], [data-msy-module="calc-article"] { --ground: var(--background); }
 /* A row of choices is one line on phones and scrolls sideways; from 640px it is the wrapped row it was. */
 @media (max-width: 639.98px) {
   .ms-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: calc(var(--page-gutter) * -1); padding-inline: var(--page-gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -887,6 +889,11 @@ tr[data-ms-picked] > :first-child { box-shadow: inset 3px 0 hsl(var(--link)); }
 @keyframes ms-roll-down { from { translate: 0 -100%; } to { translate: none; } }
 .ms-reading-name > [data-roll="up"] { position: relative; animation: ms-roll-up 380ms var(--motion-ease) backwards; }
 .ms-reading-name > [data-roll="down"] { position: relative; animation: ms-roll-down 380ms var(--motion-ease) backwards; }
+/* Beside an article there is a column with an ad: the line keeps to the article. */
+@media (min-width: 1024px) {
+  .ms-reading { right: auto; left: var(--side, 0px); width: var(--wide, 100%); }
+  .ms-reading > button { padding-inline: 1.25rem; border: 1px solid hsl(var(--border)); border-top: 0; border-radius: 0 0 1rem 1rem; }
+}
 @media (min-width: 1280px) { .ms-reading { display: none; } }
 /* The contents unroll from under the header. */
 .ms-toc-sheet { inset: 0 0 auto; width: min(100%, 34rem); max-width: none; max-height: none; margin: 0 auto; padding: var(--header-line, 69px) 0 0; border: 0; background: transparent; color: hsl(var(--card-foreground)); }

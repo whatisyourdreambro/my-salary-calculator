@@ -15,6 +15,8 @@ const MOST = 320;
 const REST_MS = 180;
 /** 글의 끝이 머리글을 이만큼 지날 때까지 줄을 남겨 둔다 — "끝까지 읽었어요"가 보일 동안(px) */
 const AFTER = 100;
+/** 이 폭부터는 글 옆에 광고 칸이 있다 → 줄을 글의 폭에만 붙인다(px) */
+const WIDE = 1024;
 
 /** in 보인다 · out 위로 비킨다 · cut 바로 사라진다 */
 export type BarState = "in" | "out" | "cut";
@@ -26,6 +28,9 @@ export interface Reading {
   top: number;
   /** 글의 끝까지 읽었다 */
   done: boolean;
+  /** 넓은 화면에서 줄이 붙는 자리(px) — 글의 왼쪽 끝과 폭. 좁은 화면은 0, 0(화면 폭 그대로) */
+  left: number;
+  width: number;
 }
 
 /** 목차 하나에 지금 자리를 적는다. 접혀 있는 목차는 펼 때 다시 적는다 */
@@ -54,9 +59,7 @@ export function followReading(stops: readonly Element[], end: Element, tell: (no
   let y = scrollY;
   let when = performance.now();
   let at = -2;
-  let bar: BarState | null = null;
-  let edge = 0;
-  let over = false;
+  let was: Reading | null = null;
 
   const look = () => {
     frame = 0;
@@ -71,18 +74,20 @@ export function followReading(stops: readonly Element[], end: Element, tell: (no
     // 쪽 안 이동은 제목을 화면 위 200px 께에 놓는다 → 읽는 줄은 그보다 아래
     const line = top + Math.max(150, innerHeight * 0.28);
     const here = tops.filter((t) => t <= line).length - 1;
-    const box = { top: top - 2, bottom: top + BAR, left: 0, right: innerWidth };
+    const column = innerWidth < WIDE ? null : rect(end.parentElement!);
+    const left = column ? Math.round(column.left) : 0;
+    const width = column ? Math.round(column.width) : 0;
+    const box = { top: top - 2, bottom: top + BAR, left, right: column ? left + width : innerWidth };
     const ads = adBoxes();
     const inside = tops[0] < top + BAR && finish > top - AFTER;
     const done = finish <= line;
     const next: BarState = nearAd(box, ads, 0) ? "cut" : inside && !nearAd(box, ads, CLEAR + Math.min(MOST, speed * LEAD)) ? "in" : "out";
     progress(Math.min(1, Math.max(0, (line - tops[0]) / Math.max(1, finish - tops[0]))));
     if (here !== at) lists().forEach((list) => markStops(list, here));
-    if (here !== at || next !== bar || top !== edge || done !== over) tell({ at: here, bar: next, top, done });
-    over = done;
     at = here;
-    bar = next;
-    edge = top;
+    const state: Reading = { at, bar: next, top, done, left, width };
+    if (!was || (Object.keys(state) as (keyof Reading)[]).some((key) => state[key] !== was![key])) tell(state);
+    was = state;
     clearTimeout(timer);
     if (speed) timer = window.setTimeout(look, REST_MS + 20);
   };

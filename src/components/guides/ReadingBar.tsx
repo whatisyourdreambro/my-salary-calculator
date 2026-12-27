@@ -32,7 +32,7 @@ export const minutesLeft = (minutes: number, share: number) => {
 /** minutes 가 0 이면 남은 시간을 말하지 않는다(글보다 표가 긴 리포트) */
 export default function ReadingBar({ headings, minutes, terms }: { headings: readonly GuideHeading[]; minutes: number; terms: readonly Term[] }) {
   // from: 바로 앞에 읽던 구역 — 제목이 바뀔 때 밀려 나가는 글
-  const [now, setNow] = useState<Reading & { from: number }>({ at: -1, bar: "out", top: 69, done: false, from: -1 });
+  const [now, setNow] = useState<Reading & { from: number }>({ at: -1, bar: "out", top: 69, done: false, left: 0, width: 0, from: -1 });
   const [open, setOpen] = useState(false);
   const [left, setLeft] = useState("");
   const share = useRef(0);
@@ -86,7 +86,7 @@ export default function ReadingBar({ headings, minutes, terms }: { headings: rea
   if (headings.length < FEWEST) return null;
   const heading = headings[Math.max(0, now.at)];
   const old = now.done ? heading : headings[now.from];
-  const line = { "--header-line": `${now.top}px` } as CSSProperties;
+  const line = { "--header-line": `${now.top}px`, ...(now.width ? { "--side": `${now.left}px`, "--wide": `${now.width}px` } : null) } as CSSProperties;
   return createPortal(
     <>
       <div className="ms-reading" data-bar={now.bar} style={line} inert={now.bar !== "in"}>

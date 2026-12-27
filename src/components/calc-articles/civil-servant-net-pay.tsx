@@ -4,7 +4,7 @@
 // 사실: 보수규정 제20조·별표 30, 수당규정 제7조·별표 2·제18조의3, 인사혁신처 공무원보수 등의 업무지침(예규 제226호).
 import type { ReactNode } from "react";
 import Link from "@/components/AppLink";
-import { DENSE_CELLS, cellName, glue } from "@/components/PayArticle";
+import { CellBar, DENSE_CELLS, cellName, cellShares, glue } from "@/components/PayArticle";
 import { PAY_2027_DATE, payCase, won, type PublicPayCase } from "@/lib/publicPay2027";
 import ArticleBody from "./ArticleBody";
 
@@ -17,9 +17,10 @@ const Item = ({ children }: { children: ReactNode }) => <li>{glue(children)}</li
 type TableProps = { label: string; head: readonly string[]; rows: readonly (readonly string[])[]; dense?: boolean };
 
 function Table({ label, head, rows, dense = false }: TableProps) {
+  const shares = cellShares(rows);
   return (
     <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${label} (가로 스크롤)`}>
-      <table className={`ms-tight-table w-full break-keep text-sm tabular-nums ${dense ? DENSE_CELLS : ""}`}>
+      <table data-ms-bars={shares ? "" : undefined} className={`ms-tight-table w-full break-keep text-sm tabular-nums ${dense ? DENSE_CELLS : ""}`}>
         <thead>
           <tr>
             {head.map((name) => (
@@ -33,7 +34,10 @@ function Table({ label, head, rows, dense = false }: TableProps) {
           {rows.map((row, r) => (
             <tr key={r}>
               {row.map((cell, c) => (
-                <td key={head[c]}>{cellName(cell)}</td>
+                <td key={head[c]}>
+                  {shares && c > 0 && <CellBar share={shares[r][c - 1]} />}
+                  {cellName(cell)}
+                </td>
               ))}
             </tr>
           ))}

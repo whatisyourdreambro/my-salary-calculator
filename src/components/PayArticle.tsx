@@ -90,19 +90,21 @@ export const DENSE_CELLS = "max-sm:[&_:is(td,th)]:!px-0.5 max-sm:[&_:is(td,th)]:
 const cellWrap = (cell: string) => (/ [(/]/.test(cell) ? "sm:whitespace-nowrap" : "whitespace-nowrap");
 
 /**
- * 모든 칸이 같은 단위의 금액인 표(이름 끝에 "(만원)"·"(원)")는 칸마다 아래 여백에 그 금액만큼의 막대를 깐다 — 표에서 가장 큰 값이 가득이다.
+ * 모든 칸이 같은 단위의 금액인 표는 칸마다 아래 여백에 그 금액만큼의 막대를 깐다 — 표에서 가장 큰 값이 가득이다.
  * 급수가 오르고 호봉이 쌓이면 얼마나 느는지 한눈에 보인다. 칸 안에 떠 있어 줄 높이는 그대로다(globals.css .ms-cell-bar).
  */
-function cellShares(label: string, rows: PayTableProps["rows"]): number[][] | null {
-  if (!/\((?:만원|원)\)$/.test(label) || rows.length < 3) return null;
-  const values = rows.map(([, ...cells]) => cells.map((cell) => (/^\d[\d,]*(?:\.\d+)?$/.test(cell) ? Number(cell.replace(/,/g, "")) : NaN)));
-  const top = Math.max(...values.flat());
+export function cellShares(rows: readonly (readonly ReactNode[])[]): number[][] | null {
+  const values = rows.map(([, ...cells]) => cells.map((cell) => (typeof cell === "string" && /^\d[\d,]*(?:\.\d+)?$/.test(cell) ? Number(cell.replace(/,/g, "")) : NaN)));
+  const top = rows.length < 3 ? NaN : Math.max(...values.flat());
   return top > 0 ? values.map((line) => line.map((value) => value / top)) : null;
 }
 
+export const CellBar = ({ share }: { share: number }) => <i className="ms-cell-bar" data-ms-bar="" style={{ "--v": +share.toFixed(3) } as CSSProperties} />;
+
 export function PayTable({ label, head, rows, text = false, dense = false }: PayTableProps) {
   const align = text ? "text-left" : "text-right";
-  const shares = text ? null : cellShares(label, rows);
+  // 이름 끝에 "(만원)"·"(원)"이 붙은 표만 — 다른 표는 칸마다 단위가 다르다
+  const shares = !text && /\((?:만원|원)\)$/.test(label) ? cellShares(rows) : null;
   return (
     <div data-ms-copy="" className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={`${label} (가로 스크롤)`}>
       {/* 누른 줄이 밝아지고 줄이나 표를 복사할 수 있다 — 아무것도 그리지 않는 조각 */}
@@ -131,7 +133,7 @@ export function PayTable({ label, head, rows, text = false, dense = false }: Pay
               </th>
               {cells.map((cell, i) => (
                 <td key={head[i + 1]} className={`px-2 py-2.5 ${align} ${text ? "" : cellWrap(cell)}`}>
-                  {shares && <i className="ms-cell-bar" data-ms-bar="" style={{ "--v": +shares[line][i].toFixed(3) } as CSSProperties} />}
+                  {shares && <CellBar share={shares[line][i]} />}
                   {cell}
                 </td>
               ))}

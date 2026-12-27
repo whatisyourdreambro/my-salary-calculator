@@ -74,7 +74,7 @@ describe("가이드 찾기", () => {
     expect(html).toContain('aria-label="가이드 키워드 검색"');
     expect(html).toContain('action="/guides"');
     expect(html).not.toMatch(/검색어 지우기|guide-search-near/);
-    expect(html).toContain("294편 중 9편을 봤어요");
+    expect(html).toContain("294편 중 9편을 보고 있어요");
   });
 });
 

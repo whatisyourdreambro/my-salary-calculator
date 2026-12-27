@@ -2,7 +2,11 @@
 // 글은 두 가지다. 숫자가 바뀌지 않는 글은 html 문자열로, 봉급표처럼 자료가 바뀌면 숫자도 바뀌는 글은 children 으로 넘긴다
 // (civil-servant-net-pay.tsx 는 렌더할 때 표를 셈한다).
 // 표의 휴대폰용 클래스(ms-tight-table 등)는 미리 달아 둔다(calcArticles.test.ts 가 fitPhoneTables 결과와 같은지 본다).
+// 형광펜과 표의 막대, 줄 복사는 가이드와 같은 도구다(readingMarks·TableTools).
 import type { ReactNode } from "react";
+import TableTools from "@/components/TableTools";
+import LateScenes from "@/components/motion/LateScenes";
+import { readingMarks } from "@/lib/readingMarks";
 
 const PROSE_CLASS = `prose prose-lg max-w-none
  prose-headings:font-bold prose-headings:tracking-tight prose-headings:scroll-mt-28
@@ -21,8 +25,10 @@ export default function ArticleBody({ html, children }: ArticleBodyProps) {
       {html === undefined ? (
         <div className={PROSE_CLASS}>{children}</div>
       ) : (
-        <div className={PROSE_CLASS} dangerouslySetInnerHTML={{ __html: html }} />
+        <div className={PROSE_CLASS} dangerouslySetInnerHTML={{ __html: readingMarks(html) }} />
       )}
+      <LateScenes />
+      <TableTools />
     </section>
   );
 }

@@ -191,7 +191,7 @@ export default async function GuideCategoryHubPage({ params: pendingParams }: Pr
           {list.length > OPEN_TITLES && (
             <details className="group">
               <summary className="mt-3 flex min-h-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-xl border border-border bg-card text-sm font-bold text-link [&::-webkit-details-marker]:hidden">
-                <span className="group-open:hidden">{`나머지 ${list.length - OPEN_TITLES}편 펼치기`}</span>
+                <span className="group-open:hidden">{`나머지 ${list.length - OPEN_TITLES}편 더 보기`}</span>
                 <span className="hidden group-open:inline">접기</span>
                 <ChevronDown size={16} className="transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
               </summary>
