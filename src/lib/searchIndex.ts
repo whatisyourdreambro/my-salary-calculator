@@ -121,7 +121,7 @@ const seasonPages: SearchEntry[] = [
  { title: "2026 국민건강검진 안내", href: "/health-checkup-2026", category: "시즌", description: "직장인 무료 검진 + 6대 암검진 본인부담 0~10%", priority: 2 },
  { title: "기초연금 계산기 2026", href: "/basic-pension-2026", category: "계산기", description: "월 349,700원 기준·감액 3종 간이 계산", priority: 2 },
  { title: "실업급여 계산기 2026", href: "/unemployment-benefit", category: "계산기", description: "수령액·기간·신청 조건 즉시 계산", priority: 1 },
- { title: "근로장려금 계산기 2026", href: "/earned-income-credit", category: "계산기", description: "단독·홑벌이·맞벌이 수령액 즉시 계산", priority: 1 },
+ { title: "근로장려금 계산기 2027", href: "/earned-income-credit", category: "계산기", description: "산정표, 단독·홑벌이·맞벌이 수령액", priority: 1, keywords: "근로장려금 산정표 2027|근로장려금 금액|근로장려금 맞벌이 기준|근로장려금 홑벌이 기준|근로장려금 단독가구|근로장려금 부모님|근로장려금 알바|반기 계산기" },
  { title: "육아휴직 급여 계산기 2026", href: "/parental-leave", category: "계산기", description: "6+6 부모 육아휴직 수령액 즉시 계산", priority: 2 },
  { title: "2026 연봉 계산기 PRO", href: "/calc/2026-year", category: "계산기", description: "최신 세법·티어 카드·자산 시뮬", priority: 2 },
  { title: "성과급 세금 계산기", href: "/calc/year-end-bonus", category: "계산기", description: "연말 성과급 세후 실수령", priority: 2 },
@@ -248,7 +248,7 @@ const calculatorEntries: SearchEntry[] = allCalculators.map((c) => ({
  description: c.description,
 }));
 
-/** 제목에 다 담지 못한 검색어 — 회사 크기별·직급별 연봉 글(2026-12-26), 메일 예시·연차수당 세금 글(2026-12-27), 청년미래적금·청년도약계좌 글(2026-12-27) */
+/** 제목에 다 담지 못한 검색어 — 회사 크기별·직급별 연봉 글(2026-12-26), 메일 예시·연차수당 세금 글(2026-12-27), 청년미래적금·청년도약계좌 글, 근로장려금 신청 글(2026-12-27) */
 const GUIDE_KEYWORDS: Readonly<Record<string, string>> = {
  "big-corp-vs-mid-2026": "중소기업 연봉|중견기업 연봉|중소기업 평균 연봉|중견기업 평균 연봉|대기업 평균 연봉|연차별 연봉|중소기업 3년차 연봉|중소기업 5년차 연봉|중소기업 10년차 연봉",
  "career-change-mid-level": ["중소기업", "중견기업", "대기업"].flatMap((size) => ["대리", "과장", "차장", "부장", "임원"].map((grade) => `${size} ${grade} 연봉`)).join("|"),
@@ -257,6 +257,7 @@ const GUIDE_KEYWORDS: Readonly<Record<string, string>> = {
  "youth-jump-account-2026": "청년미래적금 2027|청년미래적금 우대형|청년미래적금 갈아타기|청년미래적금 대학생|청년미래적금 중도해지|청년미래적금 금리|청년 적금|중소기업 청년 적금|청년도약계좌 갈아타기",
  // 도약계좌를 가진 사람의 해지·만기는 이 글이 답한다 — 새 청년미래적금 글이 '해지'로 앞서지 않게
  "youth-leap-account-2026": "청년도약계좌 해지|청년도약계좌 중도해지|청년도약계좌 부분 인출",
+ "earned-income-credit-2026": "근로장려금 신청방법|근로장려금 반기 신청|근로장려금 정기신청|근로장려금 기한 후 신청|근로장려금 놓치면|근로장려금 서류|근로장려금 재산 기준|근로장려금 전세금|근로장려금 적게|근로장려금 환수|근로장려금 자동신청|근로장려금 전화번호|자녀장려금 신청",
 };
 const guideEntries: SearchEntry[] = koGuideCards.map((g) => ({
  title: g.title,

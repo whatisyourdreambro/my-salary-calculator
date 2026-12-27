@@ -2258,8 +2258,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "earned-income-credit-2026",
-  "title": "2026 근로장려금 완벽 가이드 — 최대 330만원 받는 방법",
-  "description": "2026년 근로장려금 지급 기준, 신청 방법, 반기 신청 vs 정기 신청 비교, 자녀장려금 동시 수령 전략까지 완전 정리. 놓치면 손해인 최대 330만원 지원금.",
+  "title": "근로장려금 신청기간, 지급일, 조건",
+  "description": "2026년 소득은 3월 1~15일이나 5월에 신청하고, 6월이나 8~9월에 받습니다.",
   "category": "세금",
   "tags": [
    "근로장려금",
@@ -2273,7 +2273,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3274
+  "contentChars": 1831
  },
  {
   "slug": "national-pension-strategy-2026",

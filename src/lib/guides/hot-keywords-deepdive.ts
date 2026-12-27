@@ -167,70 +167,63 @@ export const hotKeywordsGuides = [
 `
  },
  {
+  // 2026-12-27: '언제, 어떻게'로 새로 씀. '얼마'(산정표, 가구별 금액, 두 해의 기준)는 계산기 쪽(/earned-income-credit)이 맡는다 — 같은 답을 두 쪽에 쓰지 않는다.
+  // 제목 일곱 개와 4,000자 미만, 광고 앞 제목(셋째)은 종전 그대로다(guideFactFixes20260929·y27GuideAdSplits). 긴 글과 출처는 supplements-eitc-2027.ts(마지막 광고 아래).
   slug: "earned-income-credit-2026",
-  title: "2026 근로장려금 완벽 가이드 — 최대 330만원 받는 방법",
-  description: "2026년 근로장려금 지급 기준, 신청 방법, 반기 신청 vs 정기 신청 비교, 자녀장려금 동시 수령 전략까지 완전 정리. 놓치면 손해인 최대 330만원 지원금.",
+  title: "근로장려금 신청기간, 지급일, 조건",
+  description: "2026년 소득은 3월 1~15일이나 5월에 신청하고, 6월이나 8~9월에 받습니다.",
   category: "세금",
   tags: ["근로장려금", "자녀장려금", "EITC", "저소득", "소득지원", "2026"],
   level: "초급" as const,
   publishedDate: "2026-05-16",
   views: 0,
   content: `
-<p class="lead"><strong>근로장려금(EITC)</strong>은 저소득 근로자·사업자에게 정부가 지급하는 소득 지원금입니다. 2026년 기준 맞벌이 가구 최대 <strong>330만원</strong>, 자녀장려금까지 합산하면 더 많이 받을 수 있습니다. 신청해야 받을 수 있습니다.</p>
+<p class="lead">2027년 근로장려금은 <strong>3월 1~15일</strong>, <strong>5월 1~31일</strong>, <strong>9월 1~17일</strong>에 신청합니다. 3월과 5월은 2026년에 번 돈, 9월은 2027년 상반기에 번 돈으로 셈합니다. 3월과 5월 중 한 번만 하면 되고, 2026년 9월에 신청했다면 둘 다 하지 않아도 됩니다.</p>
 
-<h2>💰 2026년 근로장려금 지급 기준</h2>
-<div class="bg-secondary/30 p-6 rounded-xl mt-4 border border-primary/10">
-<table class="w-full text-sm border-collapse">
-<tr class="bg-primary/10"><th class="p-2 text-left">가구 유형</th><th class="p-2">소득 기준</th><th class="p-2">재산 기준</th><th class="p-2 text-right">최대 지급액</th></tr>
-<tr class="border-b"><td class="p-2 font-bold">단독 가구</td><td class="p-2">2,200만원 미만</td><td class="p-2">2억 4,000만원 미만</td><td class="p-2 text-right font-bold text-primary">165만원</td></tr>
-<tr class="border-b"><td class="p-2 font-bold">홑벌이 가구</td><td class="p-2">3,200만원 미만</td><td class="p-2">2억 4,000만원 미만</td><td class="p-2 text-right font-bold text-primary">285만원</td></tr>
-<tr><td class="p-2 font-bold">맞벌이 가구</td><td class="p-2">4,400만원 미만</td><td class="p-2">2억 4,000만원 미만</td><td class="p-2 text-right font-bold text-primary">330만원</td></tr>
+<h2>2027년 신청기간과 지급일</h2>
+<table class="w-full text-sm">
+<thead><tr><th scope="col">신청</th><th scope="col">할 수 있는 사람</th><th scope="col">받는 때</th></tr></thead>
+<tbody>
+<tr><td>3월 1~15일</td><td>월급·일당만 받은 사람</td><td>6월</td></tr>
+<tr><td>5월 1~31일</td><td>모두 (3.3%, 자영업 포함)</td><td>8월 말~9월</td></tr>
+<tr><td>6월 1일~11월 30일</td><td>5월까지 놓친 사람</td><td>4개월 안에 95%</td></tr>
+<tr><td>9월 1~17일</td><td>월급·일당만 받은 사람</td><td>12월에 35%</td></tr>
+</tbody>
 </table>
-<p class="text-sm text-muted-foreground mt-2">※ 소득 기준: 전년도 부부 합산 총소득. 근로소득, 사업소득, 기타소득 포함.</p>
-</div>
+<p>2026년에는 6월 25일, 8월 27일, 12월 17일에 들어왔습니다. 9월은 15일이 추석이라 17일까지로 늘어납니다.</p>
 
-<h2>👶 자녀장려금도 함께 받기</h2>
+<h2>근로장려금 조건</h2>
+<p>2026년 소득이 단독 2,200만원, 홑벌이 3,200만원, 맞벌이 4,400만원 미만이고, 6월 1일의 가구 재산이 2억 4천만원 미만이면 됩니다. 나이는 보지 않습니다. 내 금액은 <a href="/earned-income-credit">근로장려금 계산기</a>에서 확인하세요.</p>
+
+<h2>3월과 5월, 언제 신청할까</h2>
+<p>월급·일당만 받았으면 3월이 두 달쯤 빠르고 금액은 같습니다. 5월에 할 사람은 이렇습니다.</p>
 <ul>
-<li><strong>대상:</strong> 만 18세 미만 자녀가 있는 가구(총소득 7,000만원 미만)</li>
-<li><strong>지급액:</strong> 자녀 1명당 최대 100만원</li>
-<li><strong>중복 수령 가능:</strong> 근로장려금 + 자녀장려금 동시 신청·수령</li>
-<li><strong>예시:</strong> 홑벌이 + 자녀 2명 → 최대 285만원 + 200만원 = <strong>485만원</strong></li>
+<li>부부 중 한 명이라도 3.3%를 떼고 받았거나 가게를 하는 집</li>
+<li>2025년 소득이나 재산이 기준을 넘은 집. 3월은 2025년 것도 봅니다</li>
+<li>3월 15일을 놓친 사람. 깎이지 않습니다</li>
 </ul>
 
-<h2>📅 2027년 신청 일정</h2>
-<table class="w-full text-sm border-collapse mt-4">
-<tr class="bg-primary/10"><th class="p-2 text-left">신청 유형</th><th class="p-2">신청 기간</th><th class="p-2">지급 시기</th></tr>
-<tr class="border-b"><td class="p-2 font-bold">반기 (하반기)</td><td class="p-2">2027년 3월 1일~15일</td><td class="p-2">2027년 6월</td></tr>
-<tr class="border-b"><td class="p-2 font-bold">정기 신청</td><td class="p-2">2027년 5월 1일~31일</td><td class="p-2">2027년 9월</td></tr>
-<tr><td class="p-2 font-bold">반기 (상반기)</td><td class="p-2">2027년 9월 1일~15일</td><td class="p-2">12월 30일</td></tr>
-</table>
-
-<h2>🖥️ 신청 방법 (3가지)</h2>
-<ol>
-<li><strong>홈택스 (PC):</strong> hometax.go.kr → 장려금·연말정산 → 근로장려금 신청</li>
-<li><strong>손택스 (모바일 앱):</strong> 국세청 손택스 앱 → 근로장려금 신청</li>
-<li><strong>ARS 전화:</strong> 1544-9944로 전화 후 음성 안내에 따라 신청</li>
-</ol>
-
-<h2>✅ 반기 신청 vs 정기 신청 — 어떤 게 유리할까?</h2>
-<table class="w-full text-sm border-collapse mt-4">
-<tr class="bg-primary/10"><th class="p-2 text-left">구분</th><th class="p-2">반기 신청</th><th class="p-2">정기 신청</th></tr>
-<tr class="border-b"><td class="p-2 font-bold">지급 방식</td><td class="p-2">상·하반기 2회 분할</td><td class="p-2">1년치 일시 지급</td></tr>
-<tr class="border-b"><td class="p-2 font-bold">지급액</td><td class="p-2">추정액의 35% +정산</td><td class="p-2">확정액 100%</td></tr>
-<tr class="border-b"><td class="p-2 font-bold">정확도</td><td class="p-2">추정 기반 (차액 정산)</td><td class="p-2">확정 소득 기반</td></tr>
-<tr><td class="p-2 font-bold">적합 대상</td><td class="p-2">현금 흐름이 빠듯한 경우</td><td class="p-2">정확한 금액을 원하는 경우</td></tr>
-</table>
-
-<h2>🔍 자동신청 동의하면 편합니다</h2>
-<p>홈택스 또는 손택스에서 <strong>자동신청에 동의</strong>하면, 매년 요건 충족 시 별도 신청 없이 자동으로 신청됩니다. 한 번 설정하면 놓칠 위험이 없습니다.</p>
-
-<h2>⚠️ 이런 경우 받지 못할 수 있습니다</h2>
+<h2>신청 방법과 서류</h2>
 <ul>
-<li>가구원 재산 합계가 2억 4,000만원 이상인 경우</li>
-<li>전문직 사업자(변호사, 의사, 회계사 등)인 경우</li>
-<li>타 가구원이 동일 근로장려금을 수령한 경우</li>
-<li>국세·지방세 체납이 있는 경우 (일부 공제 후 지급)</li>
+<li><strong>안내문이 왔으면</strong>: '신청하기'나 QR코드, 전화 1544-9944</li>
+<li><strong>안 왔으면</strong>: 홈택스에 로그인해 '직접입력 신청'</li>
+<li><strong>도움이 필요하면</strong>: 장려금 상담센터 1566-3636</li>
 </ul>
+<p>국세청에 있는 소득이 맞으면 서류는 없습니다. 다르면 급여 통장 사본이나 원천징수영수증을 냅니다.</p>
+
+<h2>지급일에 안 들어왔다면</h2>
+<p>홈택스의 '심사진행상황 조회'나 1544-9944에서 결과를 보세요. 현금으로 신청했으면 통지서와 신분증을 들고 우체국에서 찾습니다.</p>
+
+<h2>예상보다 적게 나오는 이유</h2>
+<ul>
+<li>가구 재산이 1억 7천만원 이상: 절반</li>
+<li>6월 1일부터 신청: 95%</li>
+<li>밀린 국세: 장려금의 30%까지 공제</li>
+<li>12월에 35%를 받음: 6월에 나머지</li>
+</ul>
+
+<h2>재산은 6월 1일에 가진 것으로 봅니다</h2>
+<p>2026년 소득분은 2026년 6월 1일에 본인과 배우자, 같은 주소의 부모와 자녀가 가진 집, 전세금, 예금, 주식, 차를 더합니다. 대출은 빼지 않습니다. 재산마다 셈하는 방법은 아래에 있습니다.</p>
 `
  },
  {
