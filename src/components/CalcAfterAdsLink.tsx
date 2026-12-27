@@ -20,33 +20,39 @@
 // - 글은 calc-after/data/<계산기>.ts 에 한 쪽씩 나눠 두고 그 쪽에서만 받는다(2026-12-27). 모두 한꺼번에 보는 것은 calc-after/all.ts(시험·서버용).
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import type { ComponentType } from "react";
+import type { ComponentProps, ComponentType } from "react";
 import LinksView from "@/components/calc-after/LinksView";
 import { CALC_AFTER_ADS_BODY_SLUGS } from "@/lib/simpleCalculators/afterAdsBodySlugs";
 
 const CalcAfterAdsBody = dynamic(() => import("@/components/CalcAfterAdsBody"));
 const BODY_SLUGS: ReadonlySet<string> = new Set(CALC_AFTER_ADS_BODY_SLUGS);
 
+type Links = ComponentProps<typeof LinksView>;
+/** 받은 글을 들고 있는 컴포넌트 */
+function rows(links: Links["links"], facts?: Links["facts"]) {
+  return function Rows() { return <LinksView facts={facts} links={links} />; };
+}
+
 export const CALC_AFTER_ADS_SLOTS: Readonly<Record<string, ComponentType>> = {
-  "/calc/bonus-calculators": dynamic(() => import("@/components/calc-after/data/bonus-calculators").then((m) => () => <LinksView facts={m.facts} links={m.links} />)),
-  "/calc/pension-hike-2027": dynamic(() => import("@/components/calc-after/data/pension-hike-2027").then((m) => () => <LinksView links={m.links} />)),
-  "/calc/samsung-bonus": dynamic(() => import("@/components/calc-after/data/samsung-bonus").then((m) => () => <LinksView facts={m.facts} links={m.links} />)),
-  "/calc/sk-hynix-bonus": dynamic(() => import("@/components/calc-after/data/sk-hynix-bonus").then((m) => () => <LinksView facts={m.facts} links={m.links} />)),
-  "/calc/hyundai-bonus": dynamic(() => import("@/components/calc-after/data/hyundai-bonus").then((m) => () => <LinksView links={m.links} />)),
-  "/calc/kia-bonus": dynamic(() => import("@/components/calc-after/data/kia-bonus").then((m) => () => <LinksView links={m.links} />)),
-  "/calc/lg-energy-bonus": dynamic(() => import("@/components/calc-after/data/lg-energy-bonus").then((m) => () => <LinksView links={m.links} />)),
-  "/calc/lg-display-bonus": dynamic(() => import("@/components/calc-after/data/lg-display-bonus").then((m) => () => <LinksView links={m.links} />)),
-  "/calc/posco-bonus": dynamic(() => import("@/components/calc-after/data/posco-bonus").then((m) => () => <LinksView links={m.links} />)),
-  "/calc/corporate-tax-quick": dynamic(() => import("@/components/calc-after/data/corporate-tax-quick").then((m) => () => <LinksView facts={m.facts} links={m.links} />)),
-  "/calc/dividend-tax-quick": dynamic(() => import("@/components/calc-after/data/dividend-tax-quick").then((m) => () => <LinksView links={m.links} />)),
-  "/calc/registration-tax-quick": dynamic(() => import("@/components/calc-after/data/registration-tax-quick").then((m) => () => <LinksView links={m.links} />)),
-  "/calc/employee-cost-quick": dynamic(() => import("@/components/calc-after/data/employee-cost-quick").then((m) => () => <LinksView links={m.links} />)),
-  "/calc/hourly-to-yearly": dynamic(() => import("@/components/calc-after/data/hourly-to-yearly").then((m) => () => <LinksView links={m.links} />)),
-  "/calc/parental-leave-household-gap": dynamic(() => import("@/components/calc-after/data/parental-leave-household-gap").then((m) => () => <LinksView links={m.links} />)),
-  "/calc/medical-expense-coverage": dynamic(() => import("@/components/calc-after/data/medical-expense-coverage").then((m) => () => <LinksView links={m.links} />)),
-  "/calc/electricity-bill": dynamic(() => import("@/components/calc-after/data/electricity-bill").then((m) => () => <LinksView facts={m.facts} />)),
-  "/calc/smb-income-tax-break": dynamic(() => import("@/components/calc-after/data/smb-income-tax-break").then((m) => () => <LinksView facts={m.facts} />)),
-  "/calc/bmi-quick": dynamic(() => import("@/components/calc-after/data/bmi-quick").then((m) => () => <LinksView facts={m.facts} />)),
+  "/calc/bonus-calculators": dynamic(() => import("@/components/calc-after/data/bonus-calculators").then((m) => rows(m.links, m.facts))),
+  "/calc/pension-hike-2027": dynamic(() => import("@/components/calc-after/data/pension-hike-2027").then((m) => rows(m.links))),
+  "/calc/samsung-bonus": dynamic(() => import("@/components/calc-after/data/samsung-bonus").then((m) => rows(m.links, m.facts))),
+  "/calc/sk-hynix-bonus": dynamic(() => import("@/components/calc-after/data/sk-hynix-bonus").then((m) => rows(m.links, m.facts))),
+  "/calc/hyundai-bonus": dynamic(() => import("@/components/calc-after/data/hyundai-bonus").then((m) => rows(m.links))),
+  "/calc/kia-bonus": dynamic(() => import("@/components/calc-after/data/kia-bonus").then((m) => rows(m.links))),
+  "/calc/lg-energy-bonus": dynamic(() => import("@/components/calc-after/data/lg-energy-bonus").then((m) => rows(m.links))),
+  "/calc/lg-display-bonus": dynamic(() => import("@/components/calc-after/data/lg-display-bonus").then((m) => rows(m.links))),
+  "/calc/posco-bonus": dynamic(() => import("@/components/calc-after/data/posco-bonus").then((m) => rows(m.links))),
+  "/calc/corporate-tax-quick": dynamic(() => import("@/components/calc-after/data/corporate-tax-quick").then((m) => rows(m.links, m.facts))),
+  "/calc/dividend-tax-quick": dynamic(() => import("@/components/calc-after/data/dividend-tax-quick").then((m) => rows(m.links))),
+  "/calc/registration-tax-quick": dynamic(() => import("@/components/calc-after/data/registration-tax-quick").then((m) => rows(m.links))),
+  "/calc/employee-cost-quick": dynamic(() => import("@/components/calc-after/data/employee-cost-quick").then((m) => rows(m.links))),
+  "/calc/hourly-to-yearly": dynamic(() => import("@/components/calc-after/data/hourly-to-yearly").then((m) => rows(m.links))),
+  "/calc/parental-leave-household-gap": dynamic(() => import("@/components/calc-after/data/parental-leave-household-gap").then((m) => rows(m.links))),
+  "/calc/medical-expense-coverage": dynamic(() => import("@/components/calc-after/data/medical-expense-coverage").then((m) => rows(m.links))),
+  "/calc/electricity-bill": dynamic(() => import("@/components/calc-after/data/electricity-bill").then((m) => rows(undefined, m.facts))),
+  "/calc/smb-income-tax-break": dynamic(() => import("@/components/calc-after/data/smb-income-tax-break").then((m) => rows(undefined, m.facts))),
+  "/calc/bmi-quick": dynamic(() => import("@/components/calc-after/data/bmi-quick").then((m) => rows(undefined, m.facts))),
 };
 
 function keyOf(pathname: string | null | undefined): string | null {

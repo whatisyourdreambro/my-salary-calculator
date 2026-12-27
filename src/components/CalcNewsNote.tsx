@@ -13,18 +13,23 @@
 //   첫 스크립트에 모두 실렸다(링크 줄과 합쳐 8KB). 모든 글을 한꺼번에 보는 것은 calc-after/all.ts(시험·서버용).
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import type { ComponentType } from "react";
+import type { ComponentProps, ComponentType } from "react";
 import NewsView from "@/components/calc-after/NewsView";
 
+/** 받은 글을 들고 있는 컴포넌트 */
+function note(item: ComponentProps<typeof NewsView>["item"]) {
+  return function Note() { return <NewsView item={item} />; };
+}
+
 export const CALC_NEWS_NOTE_SLOTS: Readonly<Record<string, ComponentType>> = {
-  "/calc/s-oil-bonus": dynamic(() => import("@/components/calc-after/data/s-oil-bonus").then((m) => () => <NewsView item={m.news} />)),
-  "/calc/samsung-biologics-bonus": dynamic(() => import("@/components/calc-after/data/samsung-biologics-bonus").then((m) => () => <NewsView item={m.news} />)),
-  "/calc/hyundai-mobis-bonus": dynamic(() => import("@/components/calc-after/data/hyundai-mobis-bonus").then((m) => () => <NewsView item={m.news} />)),
-  "/calc/gs-caltex-bonus": dynamic(() => import("@/components/calc-after/data/gs-caltex-bonus").then((m) => () => <NewsView item={m.news} />)),
-  "/calc/sk-innovation-bonus": dynamic(() => import("@/components/calc-after/data/sk-innovation-bonus").then((m) => () => <NewsView item={m.news} />)),
-  "/calc/posco-bonus": dynamic(() => import("@/components/calc-after/data/posco-bonus").then((m) => () => <NewsView item={m.news} />)),
-  "/calc/doosan-enerbility-bonus": dynamic(() => import("@/components/calc-after/data/doosan-enerbility-bonus").then((m) => () => <NewsView item={m.news} />)),
-  "/calc/samsung-sdi-bonus": dynamic(() => import("@/components/calc-after/data/samsung-sdi-bonus").then((m) => () => <NewsView item={m.news} />)),
+  "/calc/s-oil-bonus": dynamic(() => import("@/components/calc-after/data/s-oil-bonus").then((m) => note(m.news))),
+  "/calc/samsung-biologics-bonus": dynamic(() => import("@/components/calc-after/data/samsung-biologics-bonus").then((m) => note(m.news))),
+  "/calc/hyundai-mobis-bonus": dynamic(() => import("@/components/calc-after/data/hyundai-mobis-bonus").then((m) => note(m.news))),
+  "/calc/gs-caltex-bonus": dynamic(() => import("@/components/calc-after/data/gs-caltex-bonus").then((m) => note(m.news))),
+  "/calc/sk-innovation-bonus": dynamic(() => import("@/components/calc-after/data/sk-innovation-bonus").then((m) => note(m.news))),
+  "/calc/posco-bonus": dynamic(() => import("@/components/calc-after/data/posco-bonus").then((m) => note(m.news))),
+  "/calc/doosan-enerbility-bonus": dynamic(() => import("@/components/calc-after/data/doosan-enerbility-bonus").then((m) => note(m.news))),
+  "/calc/samsung-sdi-bonus": dynamic(() => import("@/components/calc-after/data/samsung-sdi-bonus").then((m) => note(m.news))),
 };
 
 export default function CalcNewsNote() {

@@ -13,8 +13,10 @@ import {
   earnedIncomeDeduction2026,
 } from "@/lib/taxConstants2026";
 import { calcCardDeduction2026 } from "@/lib/cardDeduction2026";
-import NumberInput from "@/components/NumberInput";
-import { fill } from "@/components/motion/Meter";
+import AnswerHead from "@/components/calc/AnswerHead";
+import WonField from "@/components/calc/WonField";
+import Meter from "@/components/motion/Meter";
+import { digits, grouped } from "@/lib/moneyWords";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 
 function fmt(n: number): string {
@@ -50,33 +52,17 @@ interface MoneyFieldProps {
   value: number;
   onChange: (v: number) => void;
   hint?: string;
+  max?: number;
   step?: number;
+  strong?: boolean;
 }
 
-function MoneyField({
-  label,
-  value,
-  onChange,
-  hint,
-  step = 100_000,
-}: MoneyFieldProps) {
+function MoneyField({ label, value, onChange, hint, max = 30_000_000, step = 100_000, strong }: MoneyFieldProps) {
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
-        {label}
-      </label>
-      <NumberInput
-        id={id}
-        type="number"
-        value={value}
-        onChange={(e) => onChange(Math.max(0, Number(e.target.value) || 0))}
-        min={0}
-        step={step}
-        className="w-full px-4 py-3 rounded-xl border border-canvas-200 dark:border-canvas-700 bg-white dark:bg-canvas-800 text-navy dark:text-canvas-50 font-bold text-lg focus:outline-none focus:border-electric"
-        aria-describedby={hint ? `${id}-hint` : undefined}
-      />
-      {hint && <p id={`${id}-hint`} className="mt-1.5 text-xs text-faint-blue">{hint}</p>}
+      <WonField id={id} label={label} value={value ? grouped(value) : ""} onChange={(v) => onChange(digits(v))} max={max} step={step} strong={strong} describedBy={hint ? `${id}-hint` : undefined} />
+      {hint && <p id={`${id}-hint`} className="mt-5 text-xs leading-[1.125rem] text-muted-blue dark:text-canvas-300">{hint}</p>}
     </div>
   );
 }
@@ -165,8 +151,10 @@ export default function CreditCardDeductionClient() {
             label="1. 연간 총급여 (세전, 원)"
             value={salary}
             onChange={setSalary}
+            max={150_000_000}
             step={1_000_000}
-            hint={`총급여 ${fmtMan(salary)} — ${
+            strong
+            hint={`${
               result.isLow
                 ? "7,000만원 이하: 문화비 30% 공제 대상"
                 : "7,000만원 초과: 문화비 공제 제외, 기본한도 250만원부터"
@@ -190,7 +178,7 @@ export default function CreditCardDeductionClient() {
                 type="button"
                 aria-pressed={children === opt.v}
                 onClick={() => setChildren(opt.v)}
-                className={`py-2 px-3 rounded-xl text-sm font-bold transition-all ${
+                className={`min-h-11 px-3 rounded-xl text-sm font-bold transition-all ${
                   children === opt.v
                     ? "bg-white dark:bg-canvas-900 text-electric shadow-sm"
                     : "text-muted-blue dark:text-canvas-300"
@@ -210,7 +198,7 @@ export default function CreditCardDeductionClient() {
         <p className="text-sm font-bold text-navy dark:text-canvas-100 mb-3">
           3. 2026년 사용액 (공제 대상만, 원)
         </p>
-        <div {...measurement.inputProps} className="grid sm:grid-cols-2 gap-4 mb-2">
+        <div {...measurement.inputProps} className="mb-4 grid gap-x-4 gap-y-6 sm:grid-cols-2">
           <MoneyField
             label="신용카드 (15%)"
             value={credit}
@@ -259,15 +247,9 @@ export default function CreditCardDeductionClient() {
                 {result.progressPct.toFixed(0)}%
               </span>
             </div>
-            <div className="h-2.5 rounded-full bg-canvas-100 dark:bg-canvas-800 overflow-hidden">
-              <div
-                className="ms-fill h-full rounded-full bg-electric"
-                data-ms-bar=""
-                style={fill(result.progressPct / 100)}
-              />
-            </div>
+            <Meter value={result.progressPct / 100} color={result.thresholdMet ? "#047857" : "var(--pay-net)"} className="!h-2.5" />
             {result.thresholdMet ? (
-              <p className="mt-2 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+              <p className="mt-2 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                 최저사용금액을 넘었습니다 — 초과 사용분부터 공제가 적용됩니다.
               </p>
             ) : (
@@ -281,30 +263,20 @@ export default function CreditCardDeductionClient() {
         )}
 
         {/* 결과 카드 */}
-        <div ref={measurement.resultRef} className="mt-6 p-5 rounded-2xl bg-electric-5 border border-electric-20">
+        <div ref={measurement.resultRef} className="mt-5 overflow-hidden rounded-2xl border border-electric-20 bg-electric-5">
           {!salaryValid ? (
-            <p className="text-sm font-bold text-muted-blue dark:text-canvas-300">
+            <p className="p-5 text-sm font-bold text-muted-blue dark:text-canvas-300">
               총급여를 입력하면 공제액이 계산됩니다.
             </p>
           ) : (
             <>
-              <p className="text-xs font-bold text-electric uppercase tracking-wider mb-2">
-                최종 소득공제액 (2026년 귀속 기준)
-              </p>
-              <p className="text-3xl sm:text-4xl font-black text-electric mb-1">
-                {fmt(result.finalDeduction)}원
-              </p>
-              <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-3">
-                예상 절세액 약{" "}
-                <span className="text-emerald-600 dark:text-emerald-400">
-                  {fmt(result.saving)}원
-                </span>{" "}
-                <span className="font-medium text-muted-blue dark:text-canvas-300">
-                  (한계세율 {(result.rate * 100).toFixed(0)}% + 지방소득세 가정)
-                </span>
-              </p>
+              <AnswerHead dense around={7.5} id="card-deduction" label="최종 소득공제액 (2026년 귀속 기준)" live="소득공제" text={`${fmt(result.finalDeduction)}원`}
+                sub={<>예상 절세액 약 {fmt(result.saving)}원</>}>
+                <p className="text-xs leading-5 text-white/90">한계세율 {(result.rate * 100).toFixed(0)}% + 지방소득세 가정</p>
+              </AnswerHead>
 
-              <div className="space-y-1 text-sm pt-3 border-t border-electric-20">
+              <div className="px-5 pb-5">
+              <div className="space-y-1 pt-3 text-sm">
                 <div className="flex justify-between text-muted-blue dark:text-canvas-300">
                   <span>공제 대상 사용액 합계</span>
                   <span>{fmt(result.totalUse)}원</span>
@@ -338,6 +310,7 @@ export default function CreditCardDeductionClient() {
                   {fmtMan(result.L1 + result.L2)}).
                 </p>
               )}
+              </div>
             </>
           )}
         </div>

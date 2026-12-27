@@ -39,6 +39,7 @@ import { TOP_BRACKET_FROM, peerTopPercent } from "@/lib/salaryRankText";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import { fill } from "@/components/motion/Meter";
 import NumberInput from "@/components/NumberInput";
+import Slider from "@/components/calc/Slider";
 
 // ────────────────────────────────────────────────────────────
 // 다년도 누적 성과급 시뮬레이터
@@ -706,16 +707,7 @@ export default function MultiYearBonusSimulator({
                 +{growthRate}%/년
               </span>
             </div>
-            <input
-              type="range"
-              min={0}
-              max={15}
-              step={0.5}
-              value={growthRate}
-              onChange={(e) => setGrowthRate(Number(e.target.value))}
-              className="w-full accent-electric"
-              aria-label="평균 인상률"
-            />
+            <Slider label="평균 인상률" value={growthRate} min={0} max={15} step={0.5} text={`${growthRate}%`} onChange={setGrowthRate} />
             <div className="mt-2 flex flex-wrap gap-1.5">
               {[2, 3, 5, 7, 10].map((r) => (
                 <button

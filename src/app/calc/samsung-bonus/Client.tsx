@@ -720,7 +720,7 @@ export default function SamsungBonusClient() {
           직접 입력).
         </p>
       </div>
-      <DeferredSection id="multi-year-bonus" label="다년도 누적 성과급 시뮬레이터" minHeight={560}>
+      <DeferredSection id="multi-year-bonus" label="다년도 누적 성과급 시뮬레이터" minHeight={560} intro="해마다의 영업이익을 넣으면 여러 해 동안 받을 성과급을 더해 봅니다.">
       <MultiYearBonusSimulator
         counts={deferredCounts}
         ratios={deferredRatios}
@@ -745,7 +745,7 @@ export default function SamsungBonusClient() {
           있습니다.
         </p>
       </div>
-      <DeferredSection id="multi-year-rsu" label="다년도 RSU 매도 시뮬레이터" minHeight={560}>
+      <DeferredSection id="multi-year-rsu" label="다년도 RSU 매도 시뮬레이터" minHeight={560} intro="받은 주식을 언제 얼마에 팔면 손에 얼마가 남는지 해마다 견줍니다.">
       <MultiYearRSUSimulator divisionTotals={deferredDivisionTotals} />
       </DeferredSection>
 

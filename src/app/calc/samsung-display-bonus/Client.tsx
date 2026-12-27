@@ -215,7 +215,7 @@ function TaiInput({
           </button>
         ))}
       </div>
-      <p className="text-[10px] text-faint mt-2 leading-relaxed">{note}</p>
+      <p className="text-xs text-muted-blue mt-2 leading-4">{note}</p>
     </div>
   );
 }

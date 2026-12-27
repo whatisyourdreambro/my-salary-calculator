@@ -143,7 +143,7 @@ export default function KepcoBonusClient() {
                     }`}
                   >
                     {g.grade}
-                    <span className="block text-[10px] font-normal">{g.percent}%</span>
+                    <span className="block text-xs font-normal">{g.percent}%</span>
                   </button>
                 ))}
               </div>

@@ -145,7 +145,7 @@ export default function SkInnovationBonusClient() {
                   : "border-canvas-deep hover:border-primary/40"
               }`}
             >
-              <div className="text-[10px] font-bold text-faint">{s.year}</div>
+              <div className="text-xs font-bold leading-4 text-muted-blue">{s.year}</div>
               <div className="font-bold text-sm mt-0.5">{s.label}</div>
               <div className="text-xs text-faint mt-1 leading-relaxed">{s.desc}</div>
             </button>
@@ -160,7 +160,7 @@ export default function SkInnovationBonusClient() {
                 : "border-canvas-deep hover:border-primary/40"
             }`}
           >
-            <div className="text-[10px] font-bold text-faint">직접 입력</div>
+            <div className="text-xs font-bold leading-4 text-muted-blue">직접 입력</div>
             <div className="font-bold text-sm mt-0.5">커스텀 지급률 (0~800%)</div>
             <div className="text-xs text-faint mt-1 leading-relaxed">
               FY2025 실적분(2026년) 미공개 — 예상치를 직접 넣어 시뮬레이션
