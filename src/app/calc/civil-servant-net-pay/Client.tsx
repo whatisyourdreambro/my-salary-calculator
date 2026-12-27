@@ -15,6 +15,9 @@
 //
 // 바탕 봉급표의 해는 CIVIL_PAY_YEAR(2027 봉급표가 공포되어 들어오면 2027)이고, 그때 미리보기 상자는 2026년과의 비교로 바뀐다.
 
+import LiveAnswer from "@/components/calc/LiveAnswer";
+import Reels from "@/components/motion/Reels";
+import { SplitBar } from "@/components/motion/Meter";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "@/components/AppLink";
 import { CalcResultAd } from "@/components/AdPlacement";
@@ -461,6 +464,7 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
         </div>
       </div>
 
+      {!handoff && <LiveAnswer to="civ-net" label="월 실수령" text={won(r.net)} />}
       {/* (2) 결과 카드 — 항상 8행, 0원도 표시 (광고 위 고정 높이) */}
       <div
         ref={measurement.resultRef}
@@ -470,15 +474,18 @@ export default function CivilNetPayClient({ initialKind = "general" }: { initial
         aria-live="polite"
         aria-atomic="true"
       >
-        <div className="px-5 sm:px-8 pt-5 pb-4" style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)" }}>
-          <p className="h-5 overflow-hidden text-ellipsis whitespace-nowrap text-xs font-bold leading-5" style={{ color: "rgba(255,255,255,0.75)" }} data-civ-result-row="">
+        <div className="px-5 sm:px-8 pt-3 pb-3" style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)" }}>
+          <p className="h-5 overflow-hidden text-ellipsis whitespace-nowrap text-xs font-bold leading-5" style={{ color: "rgba(255,255,255,0.9)" }} data-civ-result-row="">
             {handoff ? `${CIVIL_PAY_YEAR}년 ${r.rankLabel} ${input.hobong}호봉 · 급여 가정 확인 필요` : caption}
           </p>
-          <div className="mt-1 h-12 overflow-hidden whitespace-nowrap text-3xl font-black leading-[48px] tracking-tight text-white tabular-nums sm:text-5xl" style={{ letterSpacing: "-0.03em" }}>
-            {handoff ? <button type="button" className="h-11 text-xl font-black underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" onClick={() => setHandoffDialogOpen(true)}>급여 가정 확인</button> : won(r.net)}
+          <div id="civ-net" className="mt-1 h-12 scroll-mt-44 overflow-hidden whitespace-nowrap text-3xl font-black leading-[48px] tracking-tight text-white tabular-nums sm:text-5xl" style={{ letterSpacing: "-0.03em" }}>
+            {handoff ? <button type="button" className="h-11 text-xl font-black underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" onClick={() => setHandoffDialogOpen(true)}>급여 가정 확인</button> : <Reels text={won(r.net)} />}
           </div>
         </div>
-        <dl className="bg-white dark:bg-canvas-900 px-5 sm:px-8 py-3">
+        <div className="bg-white px-5 pt-3 dark:bg-canvas-900 sm:px-8">
+          <SplitBar pour className="!h-2" parts={[{ label: "실수령", value: r.net, color: "var(--pay-net)" }, { label: "공무원연금 기여금", value: r.contribution, color: "var(--pay-pension)" }, { label: "건강·장기요양보험", value: r.health + r.longTermCare, color: "var(--pay-health)" }, { label: "소득세·지방소득세", value: r.incomeTax + r.localIncomeTax, color: "var(--pay-tax)" }]} />
+        </div>
+        <dl className="bg-white dark:bg-canvas-900 px-5 sm:px-8 pt-1 pb-3">
           <ResultRow label="세전 월 지급액" value={won(r.grossMonthly)} strong />
           <ResultRow label="공제 합계" value={`−${won(r.deductions)}`} strong />
           <ResultRow label="봉급" value={won(r.pay)} />

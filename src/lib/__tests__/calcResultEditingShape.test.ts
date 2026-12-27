@@ -23,7 +23,8 @@ vi.mock("@/components/AppLink", () => ({ default: "a" }));
 import ChildDeductionClient from "@/app/calc/child-deduction/Client";
 import DualIncomeYearEndClient from "@/app/calc/dual-income-year-end/Client";
 import { CalcResultAd } from "@/components/AdPlacement";
-import NumberInput from "@/components/NumberInput";
+import WonField from "@/components/calc/WonField";
+import Reels from "@/components/motion/Reels";
 
 type Element = ReactElement<Record<string, unknown>>;
 function nodes(value: unknown): Element[] {
@@ -33,7 +34,7 @@ function nodes(value: unknown): Element[] {
 }
 function text(value: unknown): string {
   if (Array.isArray(value)) return value.map(text).join("");
-  if (value && typeof value === "object" && "props" in value) return text((value as Element).props.children);
+  if (value && typeof value === "object" && "props" in value) return (value as Element).type === Reels ? String((value as Element).props.text) : text((value as Element).props.children);
   return typeof value === "string" || typeof value === "number" ? String(value) : "";
 }
 function elementChildren(node: Element): Element[] {
@@ -119,7 +120,7 @@ describe("/calc/dual-income-year-end — 최적 배분 줄 수는 자녀 수로�
   const select = (tree: unknown, id: string, value: string) =>
     (nodes(tree).find((node) => node.type === "select" && node.props.id === id)!.props.onChange as (e: unknown) => void)({ target: { value } });
   const type = (tree: unknown, id: string, value: string) =>
-    (nodes(tree).find((node) => node.type === NumberInput && node.props.id === id)!.props.onChange as (e: unknown) => void)({ target: { value } });
+    (nodes(tree).find((node) => node.type === WonField && node.props.id === id)!.props.onChange as (v: string) => void)(value);
 
   it("첫 화면(자녀 0명)은 1줄 그대로 — 의료비 칸을 비워도 1줄", () => {
     let tree = render(DualIncomeYearEndClient);

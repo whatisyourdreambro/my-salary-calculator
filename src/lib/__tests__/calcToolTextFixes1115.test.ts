@@ -138,7 +138,11 @@ describe("calc-01-F10 연차 개수 계산기 — 발생일 내림차순", () =>
     const { entryBasedSchedule, fiscalYearSchedule } = await import("@/lib/annualLeave");
     const until = "2026-11-18";
     const out = renderToStaticMarkup(createElement(Client, { initialUntil: until })).replaceAll("<!-- -->", "");
-    const tables = [...out.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map((m) => [...m[1].matchAll(/<td[^>]*>(\d{4}-\d{2}-\d{2})<\/td>/g)].map((d) => d[1]));
+    // 2026-12-27: 표마다 최근 5줄만 펼쳐 두고 나머지는 접힌 칸(details)에 이어진다 — 두 토막을 이어 본다
+    const parts = [...out.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map((m) => [...m[1].matchAll(/<td[^>]*>(\d{4}-\d{2}-\d{2})<\/td>/g)].map((d) => d[1]));
+    expect(parts.map((p) => p.length)).toEqual([5, 9, 5, 9]);
+    expect(out.match(/<details class="group"><summary/g)).toHaveLength(2);
+    const tables = [[...parts[0], ...parts[1]], [...parts[2], ...parts[3]]];
     expect(tables.length).toBeGreaterThanOrEqual(2);
     const expectedLengths = [entryBasedSchedule("2023-03-02", until), fiscalYearSchedule("2023-03-02", until)].map((g) => Math.min(14, g.length));
     expect(tables.map((t) => t.length).sort()).toEqual([...expectedLengths].sort());

@@ -27,6 +27,7 @@ import CalcIndexClient from "@/app/calc/CalcIndexClient";
 import CalcIndexPage from "@/app/calc/page";
 import DependentCheckClient from "@/app/calc/dependent-check/Client";
 import { CalcResultAd } from "@/components/AdPlacement";
+import AnswerHead from "@/components/calc/AnswerHead";
 import NumberInput from "@/components/NumberInput";
 
 type Element = ReactElement<Record<string, unknown>>;
@@ -134,7 +135,7 @@ describe("/calc/dependent-check — 출생연도 입력 중 결과 자리 유지
   const birthInput = (tree: unknown) => nodes(tree).find((n) => n.type === "input" && n.props.id === "dc-birth")!;
   const typeYear = (tree: unknown, value: string) => (birthInput(tree).props.onChange as (e: unknown) => void)({ target: { value } });
   const helper = (tree: unknown) => nodes(tree).find((n) => n.type === "p" && /귀속 기준 만 \d+세로 판정합니다/.test(text(n)));
-  const shape = (card: Element): string[] => nodes(card).map((n) => `${String(n.type)}:${n.type === "div" || n.type === "p" ? String(n.props.className ?? "").replace(/^invisible col-start-1 row-start-1 /, "") : ""}`);
+  const shape = (card: Element): string[] => nodes(card).map((n) => `${typeof n.type === "string" ? n.type : (n.type as { name?: string }).name}:${n.type === "div" || n.type === "p" ? String(n.props.className ?? "").replace(/^invisible col-start-1 row-start-1 /, "") : ""}`);
 
   it("첫 화면(1958): 카드가 그대로 CalcResultAd 바로 앞, 도움말 줄은 보이는 그대로", () => {
     const tree = render(DependentCheckClient);
@@ -143,7 +144,7 @@ describe("/calc/dependent-check — 출생연도 입력 중 결과 자리 유지
     expect(slot.props.className).toBe("rounded-2xl overflow-hidden");
     expect(slot.props["aria-hidden"]).toBeUndefined();
     const h = helper(tree)!;
-    expect(h.props.className).toBe("text-[11px] text-faint-blue mt-1.5");
+    expect(h.props.className).toBe("text-xs leading-4 text-muted-blue mt-1.5");
     expect(h.props["aria-hidden"]).toBeUndefined();
     expect(text(h)).toBe("2026년 귀속 기준 만 68세로 판정합니다.");
   });
@@ -165,7 +166,7 @@ describe("/calc/dependent-check — 출생연도 입력 중 결과 자리 유지
     // 도움말 줄도 자리를 남긴다(보이지 않게, 마지막 정상 나이)
     const h = helper(tree)!;
     expect(h.props["aria-hidden"]).toBe("true");
-    expect(String(h.props.className)).toBe("invisible text-[11px] text-faint-blue mt-1.5");
+    expect(String(h.props.className)).toBe("invisible text-xs leading-4 text-muted-blue mt-1.5");
     expect(text(h)).toBe("2026년 귀속 기준 만 68세로 판정합니다.");
   });
 
@@ -187,6 +188,9 @@ describe("/calc/dependent-check — 출생연도 입력 중 결과 자리 유지
     typeYear(tree, "19"); tree = render(DependentCheckClient);
     const [card] = kids(resultSlot(tree));
     expect(shape(card)).toEqual(siblingShape);
-    expect(text(card)).toContain("형제자매");
+    // 답 판(AnswerHead)의 이름표에 관계가 적힌다. 자리만 차지하는 판에는 뜨는 답을 두지 않는다
+    const board = nodes(card).find((n) => n.type === AnswerHead)!;
+    expect(board.props.label).toContain("형제자매");
+    expect(board.props.still).toBe(true);
   });
 });

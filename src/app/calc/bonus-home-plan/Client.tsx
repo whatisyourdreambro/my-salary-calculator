@@ -293,10 +293,10 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
       {/* 2) 결과 카드 — 고정 줄 */}
       <section ref={measurement.resultRef} aria-live="polite" aria-label="구매 가능 연도" className="overflow-hidden rounded-2xl" style={{ boxShadow: "0 8px 40px #0145F225" }}>
         <div className="px-4 pb-4 pt-5 sm:px-6" style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)" }}>
-          <p className="h-10 break-keep text-sm font-bold leading-5 text-white/80 line-clamp-2 sm:h-5 sm:line-clamp-1">{priceLine}</p>
-          <p className="mt-3 h-5 truncate text-xs font-bold leading-5 text-white/70">{scenarioText(raw.company, plan.scenario)} 기준 구매 가능 시점</p>
+          <p className="h-10 break-keep text-sm font-bold leading-5 text-white/90 line-clamp-2 sm:h-5 sm:line-clamp-1">{priceLine}</p>
+          <p className="mt-3 h-5 truncate text-xs font-bold leading-5 text-white/90">{scenarioText(raw.company, plan.scenario)} 기준 구매 가능 시점</p>
           <p className="h-8 truncate text-xl font-black leading-8 tracking-tight text-white sm:text-3xl sm:leading-8">{buyText(afford.buyYear)}</p>
-          <p className="h-5 truncate text-xs font-bold leading-5 text-white/80">{headlineBuy}</p>
+          <p className="h-5 truncate text-xs font-bold leading-5 text-white/90">{headlineBuy}</p>
         </div>
         <div className="grid grid-cols-3 gap-2 bg-white p-3 dark:bg-canvas-900">
           <Kpi label="5년 누적 세후 성과급" value={fmtEokShort(comp.fiveYearNet)} sub="2027~2031 · 가정" />

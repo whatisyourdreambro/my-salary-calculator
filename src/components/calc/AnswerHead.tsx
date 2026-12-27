@@ -25,10 +25,12 @@ interface AnswerHeadProps {
   sub: ReactNode;
   tone?: keyof typeof TONES;
   ask?: string;
+  /** 자리만 차지하는 판(보이지 않게 남겨 둔 마지막 답) — 뜨는 답을 두지 않는다 */
+  still?: boolean;
   children?: ReactNode;
 }
 
-export default function AnswerHead({ id, label, live = label, text, sub, tone = "blue", ask = "얼마일까요?", children }: AnswerHeadProps) {
+export default function AnswerHead({ id, label, live = label, text, sub, tone = "blue", ask = "얼마일까요?", still, children }: AnswerHeadProps) {
   const box = useRef<HTMLDivElement>(null);
   useShow(box, text);
   return (
@@ -37,7 +39,7 @@ export default function AnswerHead({ id, label, live = label, text, sub, tone = 
       <p id={id} className="scroll-mt-44 whitespace-nowrap text-[length:var(--fit)] font-black leading-[3rem] tracking-tight sm:text-6xl sm:leading-[3.75rem]" style={fitFigure(text, 5)}><Reels text={text} /></p>
       <p className="mt-1 text-sm font-bold leading-5 text-white/90">{sub}</p>
       {children}
-      <LiveAnswer to={id} label={live} text={text} />
+      {!still && <LiveAnswer to={id} label={live} text={text} />}
     </div>
   );
 }

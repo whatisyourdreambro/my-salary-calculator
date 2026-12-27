@@ -25,7 +25,8 @@ vi.mock("@/components/AppLink", () => ({ default: "a" }));
 import ChildDeductionClient from "@/app/calc/child-deduction/Client";
 import DualIncomeYearEndClient from "@/app/calc/dual-income-year-end/Client";
 import { CalcResultAd } from "@/components/AdPlacement";
-import NumberInput from "@/components/NumberInput";
+import LiveAnswer from "@/components/calc/LiveAnswer";
+import WonField from "@/components/calc/WonField";
 
 type Element = ReactElement<Record<string, unknown>>;
 function nodes(value: unknown): Element[] {
@@ -62,7 +63,8 @@ describe("/calc/child-deduction — 광고 위 안내는 짧게, 자세한 연�
   it("인원 칸 아래 안내는 10/26 전보다 짧고, 2026년 귀속 나이 기준을 부칙 표기 그대로 적는다", () => {
     const tree = render(ChildDeductionClient);
     const [inputCard, ...rest] = aboveAd(tree);
-    expect(rest.map((node) => node.props["aria-label"])).toEqual(["자녀 공제액 결과"]);
+    // 머리글 밑에 뜨는 답(LiveAnswer)은 화면에 고정돼 높이가 없다
+    expect(rest.filter((node) => node.type !== LiveAnswer).map((node) => node.props["aria-label"])).toEqual(["자녀 공제액 결과"]);
     const first = nodes(inputCard).find((node) => node.type === "fieldset" && node.props["aria-describedby"] === "child-eligibility")!;
     const notes = elementChildren(first).filter((node) => node.type === "p" && String(node.props.className).startsWith("mt-3 text-xs"));
     expect(notes).toHaveLength(1);
@@ -125,7 +127,7 @@ describe("/calc/dual-income-year-end — 입력 기준은 닫힌 상자 안에 (
       for (const box of boxes) {
         expect(box.props.open).toBeUndefined();
         // 닫힌 높이 = 요약 칸 44px(min-h-11, 안쪽 여백 py-3.5) — mt-* 바깥 여백을 더하지 않는다
-        expect(String(box.props.className)).toBe("text-xs text-faint-blue");
+        expect(String(box.props.className)).toBe("-mb-3 text-xs text-muted-blue"); // 44px 안의 빈 12px 를 다음 칸이 쓴다
         const [summary, help, ...extra] = elementChildren(box);
         expect(summary.type).toBe("summary");
         expect(text(summary)).toBe("입력 기준 보기");
@@ -152,8 +154,8 @@ describe("/calc/dual-income-year-end — 입력 기준은 닫힌 상자 안에 (
     expect(text(creditHelp)).toContain("해당 과세기간 중 요건 나이에 해당되는 날이 있는지 확인하세요.");
 
     select(tree, "di-children", "1"); tree = render(DualIncomeYearEndClient);
-    const donation = nodes(tree).find((node) => node.type === NumberInput && node.props.id === "di-childDonation")!;
-    expect(donation.props["aria-describedby"]).toBe("di-child-donation-help");
+    const donation = nodes(tree).find((node) => node.type === WonField && node.props.id === "di-childDonation")!;
+    expect(donation.props.describedBy).toBe("di-child-donation-help");
     const donationHelp = nodes(tree).find((node) => node.props.id === "di-child-donation-help")!;
     expect(text(donationHelp)).toContain("정치자금·고향사랑 기부금은 제외하세요.");
     expect(nodes(donationHelp).some((node) => node.type === "a" && node.props.href === "/donation-tax-credit-2026")).toBe(true);
