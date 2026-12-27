@@ -46,7 +46,8 @@ const seasonPages: SearchEntry[] = [
  // 2026-07-16 — 7월 시즌: 2027 최저임금 의결·세법개정안 선점 + 기존 미등록 갭(최저임금 2026) 해소
  { title: "2027 최저임금 10,700원 확정", href: "/minimum-wage-2027", category: "시즌", description: "+3.7% 인상, 월 2,236,300원 환산", priority: 1 },
  { title: "2026 최저임금", href: "/minimum-wage-2026", category: "시즌", description: "시급 10,320원·월 2,156,880원", priority: 2 },
- { title: "2026 세법개정안 국회 통과", href: "/tax-reform-2026", category: "시즌", description: "2027년 적용·과표 유지, 공제 변경", priority: 2 },
+ // 2026-12-27 — 세법개정안 총정리에서 2027년에 바뀌는 제도 전체로 넓힘
+ { title: "2027년 달라지는 제도", href: "/tax-reform-2026", category: "시즌", description: "월급·세금·보험·휴가, 날짜순", priority: 1, keywords: "2027년 달라지는 것|2027년 바뀌는 것|2027년 바뀌는 제도|새해 달라지는 것|2027 세법개정|2026 세법개정안|세법개정|세제개편안|2027 노동법 개정|노동법 개정|프리랜서 2.2%|고용보험 80만원" },
  { title: "2026 종합소득세 신고 가이드", href: "/year-end-tax-2026", category: "시즌", description: "5월 프리랜서·N잡러" },
  { title: "2026 건강보험료 정산", href: "/health-insurance-2026", category: "시즌", description: "4월 정산·분납·환급" },
  // 2026-12-27 — 12월 성과급 절세에서 결과 보는 법으로 바뀜

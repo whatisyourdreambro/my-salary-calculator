@@ -253,8 +253,8 @@ export const SEASON_REST: SeasonLink[] = [
   },
   {
     href: "/tax-reform-2026",
-    header: { name: "2026 세법개정 (12·22 공포)", description: "2027년부터 바뀌는 세금 정리", badge: "HOT" },
-    footer: { name: "2026 세법개정", order: 19 },
+    header: { name: "2027년 달라지는 제도", description: "월급·세금·보험·휴가 날짜순", badge: "HOT" },
+    footer: { name: "2027년 달라지는 제도", order: 19 },
   },
   {
     href: "/health-insurance-2026",
