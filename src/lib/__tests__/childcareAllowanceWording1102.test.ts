@@ -48,9 +48,10 @@ describe("출산지원금 전액 비과세와 보육수당 월 20만원 한도 �
     expect(readSrc(FILES.quick)).not.toContain("출산지원금");
   });
 
-  it("접힌 FAQ 2곳은 '보육수당 비과세 자녀 1인당 월 20만원'이고 출산지원금 설명은 넣지 않는다", () => {
+  // 2026-12-27: /tax-reform-2026 의 그 질문은 '직장인 세금은 무엇이 바뀌고 언제 적용되나요'로 합쳤고, 2026년에 시행된 항목은 ReformMore 의 카드가 맡는다
+  it("접힌 FAQ 는 '보육수당 비과세 자녀 1인당 월 20만원'이고 출산지원금 설명은 넣지 않는다", () => {
     expect(readSrc(FILES.yearEnd)).toContain("+100만원), 보육수당 비과세 자녀 1인당 월 20만원, 교육비 세액공제 확대, 월세");
-    expect(readSrc(FILES.reform)).toContain("(신용카드 자녀 추가 한도, 보육수당 비과세 자녀 1인당 월 20만원 등)이 적용됩니다.");
+    expect(readSrc(FILES.reform)).not.toContain("출산지원금");
     expect(readSrc(FILES.yearEnd)).not.toContain("출산지원금");
   });
 });

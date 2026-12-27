@@ -80,15 +80,17 @@ describe("월급 300만원 — 손 계산과 같다", () => {
 });
 
 describe("첫 화면 — 요율은 정본 상수에서", () => {
-  it("여섯 줄과 실수령 줄", () => {
+  it("일곱 줄과 실수령 줄", () => {
     expect(C.KEY_ROWS.map((r) => [r.label, r.y2026, r.y2027])).toEqual([
       ["최저임금 시급", "10,320원", "10,700원"],
       ["프리랜서 원천징수", "3.3%", "2.2%"],
+      ["육아휴직 급여 상한 (첫\u00a03개월)", "월 250만원", "월 250만원"],
       ["국민연금 본인 부담", "4.75%", "5.0%"],
       ["건강보험 본인 부담", "3.595%", "3.595%"],
       ["장기요양 (건강보험료의)", "13.14%", "13.90%"],
       ["고용보험 본인 부담", "0.9%", `${(INSURANCE_RATES_2027.EMPLOYMENT_INSURANCE * 100).toFixed(1)}%`],
     ]);
+    expect(text).toContain("육아휴직은 4~6개월 200만원, 7개월부터 160만원도 그대로입니다.");
     expect(cells("월급 300만원 실수령")).toEqual(["월급 300만원 실수령", won(C.EXAMPLE.y2026), won(C.EXAMPLE.y2027)]);
     expect(text).toContain("회사 몫까지 합치면 국민연금은 10.0%, 건강보험은 7.19%(그대로)입니다.");
   });
@@ -121,6 +123,9 @@ describe("제목과 설명", () => {
   });
 });
 
+/** 정부 누리집과 정책브리핑 */
+const OFFICIAL = /^https:\/\/www\.(?:(?:law|moel|mohw|fsc|mpm|mofe)\.go\.kr|korea\.kr)\//;
+
 describe("날짜순 표", () => {
   it("날짜 차례이고 이름이 겹치지 않으며, 줄마다 무엇이 달라지는지 문장으로 시작한다", () => {
     const from = C.DATED_CHANGES.map((g) => g.from);
@@ -140,18 +145,23 @@ describe("날짜순 표", () => {
     const sources = body.slice(body.indexOf('id="source"'));
     for (const r of rows) {
       expect(r.basis, r.id).toMatch(/제\d+조|2026-\d\d-\d\d/); // 조문이나 결정일
-      expect(r.source, r.id).toMatch(/^https:\/\/www\.(law|moel|mohw|fsc)\.go\.kr\//);
+      expect(r.source, r.id).toMatch(OFFICIAL);
       expect(plain(sources), r.id).toContain(r.basis);
     }
-    for (const i of C.OPEN_ITEMS) expect(i.source, i.id).toMatch(/^https:\/\/www\.(moel|mohw|mpm|mofe)\.go\.kr\//);
+    for (const i of C.OPEN_ITEMS) expect(i.source, i.id).toMatch(OFFICIAL);
   });
 
-  it("바로 계산되는 값 — 최저임금 차이, 실업급여 하한(최저시급 80%, 8시간), 상한보다 높은 하한", () => {
+  it("바로 계산되는 값 — 최저임금 차이, 실업급여 하한(최저시급 80%, 8시간), 프리랜서 100만원", () => {
     expect(row("minimum-wage").change).toBe("최저시급이 380원 오릅니다");
     expect(row("minimum-wage").who).toContain("2,236,300원");
     expect(row("unemployment-floor").after).toBe(won(10_700 * 0.8 * 8));
     expect(10_700 * 0.8 * 8).toBeGreaterThan(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER);
-    expect(row("unemployment-floor").who).toContain("상한 68,100원보다 높아");
+    // 상한을 올리는 시행령안이 공포돼도 틀리지 않게, 표에는 하한만 두고 상한은 대기 목록에서 말한다
+    expect(row("unemployment-floor").who).toBe("1월 1일부터 그만둔 사람, 하루 8시간 근무 기준. 상한 인상안은 아래 목록에 있습니다");
+    expect(C.OPEN_ITEMS.find((i) => i.id === "unemployment-cap")!.text).toContain("지금 상한 68,100원은 2027년 하한보다 낮아");
+    expect(row("freelancer").who).toContain(`100만원이면 세금 ${won(1_000_000 * 0.033)} → ${won(1_000_000 * 0.022)}`);
+    expect(row("freelancer").href).toBe("/income-tax-2026#freelancer-withholding-2027");
+    expect(readFileSync(resolve(process.cwd(), "src/app/income-tax-2026/page.tsx"), "utf8")).toContain('id="freelancer-withholding-2027"');
     expect(row("pension-cap").before).toBe("월 659만원");
   });
 
@@ -162,6 +172,16 @@ describe("날짜순 표", () => {
     expect(hub("부양가족 기본공제 소득요건").after).toContain("300만원");
     expect(row("dependent").after).toContain("300만원");
     expect(hub("혼인세액공제").after).toContain("공제 없음");
+    // 혼인지원금: 신혼부부 절세 글의 표와 같은 금액·날짜 (인구전략위원회 2026-12-22)
+    const newlywed = readFileSync(resolve(process.cwd(), "src/lib/guides/supplements-2026-12-g.ts"), "utf8");
+    expect(newlywed).toContain("<tr><td>혼인지원금</td><td>2027년 1월 1일 이후 신고</td><td>한 사람 50만원, 부부 100만원. 신청은 2027년 하반기부터</td></tr>");
+    expect([row("marriage").change, row("marriage").after]).toEqual(["혼인신고하면 부부가 100만원을 받습니다", "지원금 1명 50만원"]);
+    expect(row("marriage").who).toBe("2027년 1월 1일부터 혼인신고하는 부부. 신청과 지급은 하반기부터");
+    expect(text).toContain("혼인지원금 100만원(1명 50만원)을 주고, 신청은 하반기부터 받을 예정입니다(인구전략위원회, 2026년 12월 22일)");
+    // 아이맞이지원금·아동기본수당: 출산 지원 글과 같은 금액
+    const birth = readFileSync(resolve(process.cwd(), "src/lib/guides/supplements-2026-12-e.ts"), "utf8");
+    for (const s of ["아이맞이지원금 1,000만원", "둘째는 1,200만원, 셋째부터는 1,500만원이고 우대지역은 500만원씩 더 줍니다"]) expect(birth).toContain(s);
+    expect(text).toContain("첫째 1,000만원, 둘째 1,200만원, 셋째부터 1,500만원을 1년 동안 네 번에 나눠 주고, 아동기본수당은 12세까지 월 20만원입니다");
     const facts = CALC_AFTER_ADS_FACTS.get("/calc/smb-income-tax-break")!;
     expect(facts.rows.map((r) => r[1])).toEqual(["90%, 5년", "90%, 6년", "90%, 7년", "90%, 10년"]);
     expect(row("smb").who).toContain("5년에서 지역별 5~10년으로");
@@ -179,7 +199,15 @@ describe("아직 정해지지 않은 것", () => {
     }
     // 날짜순 표에는 대기 항목이 없다
     const dated = body.slice(body.indexOf('id="dates"'), body.indexOf("[[InArticleAd]]"));
-    expect(plain(dated)).not.toMatch(/80만원|225만원|3\.9%|아동기본수당|상병수당/);
+    expect(plain(dated)).not.toMatch(/80만원|225만원|3\.9%|아동기본수당|상병수당|두루누리/);
+  });
+
+  it("두루누리 80% → 60% 는 고시안이고, 월급 200만원의 국민연금 본인 몫은 손 계산과 같다", () => {
+    const item = C.OPEN_ITEMS.find((i) => i.id === "durunuri")!;
+    expect(item.text).toContain("고시안입니다");
+    // 2,000,000 × 4.75% × 20% = 19,000 · 2,000,000 × 5.0% × 40% = 40,000
+    expect(C.DURUNURI_EXAMPLE).toBe("월급 200만원이면 국민연금 본인 몫이 19,000원에서 40,000원으로 늘어납니다");
+    expect(text.split(C.DURUNURI_EXAMPLE)).toHaveLength(3); // 대기 목록과 아래 글
   });
 });
 
@@ -212,6 +240,11 @@ describe("링크, 구조화 데이터, 광고 자리", () => {
     const faq = ld.find((d) => d["@type"] === "FAQPage") as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
     expect(visible).toHaveLength(6);
     expect(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])).toEqual(visible);
+    // 프리랜서와 육아휴직 중인 사람이 금액까지 바로 읽는다
+    const answer = (word: string) => visible.find(([q]) => q.includes(word))![1];
+    expect(answer("프리랜서")).toContain("300만원이면 떼는 돈이 99,000원에서 66,000원으로 줄어 2,934,000원을 받습니다");
+    expect(answer("육아휴직")).toContain("처음 3개월 월 250만원, 4~6개월 200만원, 7개월부터 160만원으로 2026년과 같습니다");
+    expect(Math.max(...visible.map(([, a]) => a.length))).toBeLessThan(330);
   });
 
   it("광고 차례는 그대로이고, 긴 글은 마지막 광고 아래에만 있다", () => {

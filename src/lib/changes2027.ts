@@ -14,6 +14,7 @@
 //    (y27Changes2027Rate.test.ts 가 1.0% 판을 확인한다). 그날 employment-rate 줄의 basis 에 대통령령 번호와 공포일을 적는다.
 //    0.9% 로 해를 넘기면 요율의 상태가 confirmed 여도 대기 줄은 남는다 — 안이 없어지면 OPEN_ITEMS 에서 뺀다.
 //  · 실업급여 상한: UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER 를 쓴다. 2027년 값(UNEMPLOYMENT_BENEFIT_2027)이 들어오면 CAP_2027 을 그쪽으로.
+//  · 두루누리: 고용노동부 고시(공고 제2026-560호 안, 2026-12-28 까지 의견)와 보건복지부 고시가 나오면 날짜순 표의 국민연금 줄 다음으로.
 //  · 나머지(가입 기준 80만원, 출산휴가 급여 상한, 연차 단위, 봉급표)는 OPEN_ITEMS 에서 빼고 DATED_CHANGES 에 넣는다.
 
 import { rateLabels } from "@/config/currentRates";
@@ -68,6 +69,16 @@ export const EMPLOYMENT_PLAN_LABEL = `${(EMPLOYMENT_PLAN * 100).toFixed(1)}%`;
 /** 인상안이 공포되면 보기 월급에서 더 빠지는 돈 */
 export const EMPLOYMENT_PLAN_MORE = Math.round(EXAMPLE_PAY * (EMPLOYMENT_PLAN - INSURANCE_RATES_2026.EMPLOYMENT_INSURANCE));
 
+/** 육아휴직 급여 상한(만원) — 고용보험법 시행령 제95조 제1항: 처음 3개월, 4~6개월, 7개월부터. 2027년에 시행되는 개정은 없다 */
+export const LEAVE_PAY_CAPS = [250, 200, 160] as const;
+
+/** 두루누리: 월급 200만원인 사람이 지원을 받고 내는 국민연금 (지원율 80% → 60%, 국민연금공단 2026-12-21 안내) */
+const SUPPORTED_PAY = 2_000_000;
+const DURUNURI_2026 = SUPPORTED_PAY * INSURANCE_RATES_2026.NATIONAL_PENSION * (1 - 0.8);
+const DURUNURI_2027 = SUPPORTED_PAY * INSURANCE_RATES_2027.NATIONAL_PENSION * (1 - 0.6);
+/** '월급 200만원이면 국민연금 본인 몫이 …원에서 …원으로' — 대기 목록과 아래 글이 같은 값을 쓴다 */
+export const DURUNURI_EXAMPLE = `월급 200만원이면 국민연금 본인 몫이 ${won(DURUNURI_2026)}에서 ${won(DURUNURI_2027)}으로 늘어납니다`;
+
 const FLOOR_2026 = unemploymentDailyLowerBound(UNEMPLOYMENT_BENEFIT_2026.MAX_DAILY_HOURS, MINIMUM_WAGE_2026);
 const FLOOR_2027 = unemploymentDailyLowerBound(UNEMPLOYMENT_BENEFIT_2026.MAX_DAILY_HOURS, MINIMUM_WAGE_2027);
 const CAP_2027 = UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER;
@@ -83,6 +94,8 @@ export interface KeyRow {
 export const KEY_ROWS: KeyRow[] = [
   { label: "최저임금 시급", y2026: won(MINIMUM_WAGE_2026.hourly), y2027: won(MINIMUM_WAGE_2027.hourly) },
   { label: "프리랜서 원천징수", y2026: "3.3%", y2027: "2.2%" },
+  // \u00a0: 좁은 화면에서 '(첫' 과 '3개월)' 이 갈라지지 않게
+  { label: "육아휴직 급여 상한 (첫\u00a03개월)", y2026: `월 ${LEAVE_PAY_CAPS[0]}만원`, y2027: `월 ${LEAVE_PAY_CAPS[0]}만원` },
   { label: "국민연금 본인 부담", y2026: R26.pension, y2027: R27.pension },
   { label: "건강보험 본인 부담", y2026: R26.health, y2027: R27.health },
   { label: "장기요양 (건강보험료의)", y2026: care(INSURANCE_RATES_2026), y2027: care(INSURANCE_RATES_2027) },
@@ -98,6 +111,8 @@ const HOLDING_TAX = `${LAW}/종합부동산세법/(22153,20261222)`;
 const MOEL_NEWS = "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=";
 const MOEL_DRAFT = "https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=";
 const MOHW_NEWS = "https://www.mohw.go.kr/board.es?act=view&bid=0027&mid=a10503010100&list_no=";
+/** 인구전략위원회 「2027년 꼭 챙겨야 할 인구정책 22선」(2026-12-22) — 혼인지원금, 아이맞이지원금, 아동기본수당의 금액 */
+const POPULATION_22 = "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794927";
 
 export interface ChangeRow {
   id: string;
@@ -141,8 +156,8 @@ export const DATED_CHANGES: ChangeGroup[] = [
         change: "프리랜서는 세금을 덜 떼고 받습니다",
         before: "3.3%",
         after: "2.2%",
-        who: "1월 1일부터 받는 돈. 보험모집·방문판매·음료품 배달·의료보건 용역은 3.3% 그대로",
-        href: "/tools/finance/freelance-tax",
+        who: "1월 1일부터 받는 돈. 100만원이면 세금 33,000원 → 22,000원. 보험모집·방문판매·음료품 배달·의료보건 용역은 3.3% 그대로",
+        href: "/income-tax-2026#freelancer-withholding-2027",
         basis: "소득세법 제129조 제1항 제3호, 부칙 제16조(법률 제22151호, 2026-12-22 공포)",
         source: INCOME_TAX,
       },
@@ -195,10 +210,7 @@ export const DATED_CHANGES: ChangeGroup[] = [
         change: "실업급여 하한이 오릅니다",
         before: `하루 ${won(FLOOR_2026)}`,
         after: won(FLOOR_2027),
-        who:
-          CAP_2027 < FLOOR_2027
-            ? `1월 1일부터 그만둔 사람. 상한 ${won(CAP_2027)}보다 높아, 하루 8시간 일했다면 모두 이 금액`
-            : "1월 1일부터 그만둔 사람(하루 8시간 근무)",
+        who: `1월 1일부터 그만둔 사람, 하루 8시간 근무 기준${CAP_2027 < FLOOR_2027 ? ". 상한 인상안은 아래 목록에 있습니다" : ""}`,
         href: "/unemployment-benefit",
         basis: "고용보험법 제45조 제4항·제46조, 시행령 제68조",
         source: `${LAW}/고용보험법`,
@@ -254,13 +266,23 @@ export const DATED_CHANGES: ChangeGroup[] = [
         source: SPECIAL_TAX,
       },
       {
-        id: "birth-marriage",
-        change: "출산·혼인 세액공제가 없어집니다",
-        before: "출산 30~70만원, 혼인 50만원",
+        id: "marriage",
+        change: "혼인신고하면 부부가 100만원을 받습니다",
+        before: "세액공제 1명 50만원",
+        after: "지원금 1명 50만원",
+        who: "2027년 1월 1일부터 혼인신고하는 부부. 신청과 지급은 하반기부터",
+        href: "#family",
+        basis: "인구전략위원회 발표(2026-12-22), 2027년 예산(2026-12-02 국회 의결), 조세특례제한법 제92조",
+        source: POPULATION_22,
+      },
+      {
+        id: "birth",
+        change: "출산·입양 세액공제가 없어집니다",
+        before: "30~70만원",
         after: "없음",
-        who: "2027년에 출산·입양하거나 혼인신고하는 사람",
+        who: "2027년에 출산·입양하는 사람",
         href: "#reform-phaseout-heading",
-        basis: "소득세법 제59조의2, 부칙 제21조(법률 제22151호, 2026-12-22 공포), 조세특례제한법 제92조",
+        basis: "소득세법 제59조의2, 부칙 제21조(법률 제22151호, 2026-12-22 공포)",
         source: INCOME_TAX,
       },
       {
@@ -302,16 +324,6 @@ export const DATED_CHANGES: ChangeGroup[] = [
         href: "#family",
         basis: "2027년 기준 중위소득 결정(보건복지부, 2026-07-28)",
         source: `${MOHW_NEWS}1491453`,
-      },
-      {
-        id: "foreign-flat-tax",
-        change: "외국인 단일세율이 오릅니다",
-        before: "19%",
-        after: "21%",
-        who: "단일세율을 고른 외국인 근로자",
-        href: "/guides/foreign-flat-tax-19-2026",
-        basis: "조세특례제한법 제18조의2 제2항, 부칙 제43조(법률 제22152호, 2026-12-22 공포)",
-        source: SPECIAL_TAX,
       },
     ],
   },
@@ -373,7 +385,7 @@ export const DATED_CHANGES: ChangeGroup[] = [
         before: "법에 없음",
         after: "청구하면 줘야 함",
         who: "5명 이상 회사의 근로자. 나누는 단위는 시행령에서 정합니다",
-        href: "/calc/annual-leave-days",
+        href: "#leave",
         basis: "근로기준법 제60조 제5항·제9항(법률 제21784호, 2026-06-09 공포)",
         source: `${LAW}/근로기준법/(21784,20260609)`,
       },
@@ -447,9 +459,18 @@ export const OPEN_ITEMS: OpenItem[] = [
     source: `${MOEL_DRAFT}20260700394`,
   },
   {
+    id: "durunuri",
+    title: "두루누리 보험료 지원 80% → 60%",
+    text: `10명 미만 회사에 새로 가입한 월급 270만원 미만 직장인이 받는 지원을 1월부터 줄이는 고시안입니다. ${DURUNURI_EXAMPLE}.`,
+    href: "#insurance",
+    linkLabel: "더 보기",
+    sourceLabel: "행정예고",
+    source: `${MOEL_DRAFT}20261200412`,
+  },
+  {
     id: "unemployment-cap",
     title: "실업급여 상한",
-    text: `지금 상한 ${won(CAP_2027)}은 2027년 하한보다 낮습니다. 하한의 103% 수준으로 맞추는 시행령안은 공포되지 않았습니다.`,
+    text: `지금 상한 ${won(CAP_2027)}은 2027년 하한보다 낮아, 하루 8시간 일했다면 모두 하한을 받습니다. 하한의 103% 수준으로 맞추는 시행령안은 공포되지 않았습니다.`,
     href: "/unemployment-benefit",
     linkLabel: "실업급여 계산기",
     sourceLabel: "입법예고",
@@ -482,12 +503,12 @@ export const OPEN_ITEMS: OpenItem[] = [
   },
   {
     id: "child-basic",
-    title: "아동기본수당과 아이맞이지원금",
+    title: "아이맞이지원금 첫째 1,000만원, 아동기본수당 월 20만원",
     text: "2027년 7월에 시작하고 1월 1일 출생아부터 소급할 계획입니다. 예산은 통과했고 법은 공포되지 않았습니다.",
     href: "/guides/newlywed-child-birth-benefit-2026",
     linkLabel: "출산 지원금",
-    sourceLabel: "보건복지부",
-    source: `${MOHW_NEWS}1492776`,
+    sourceLabel: "인구전략위원회",
+    source: POPULATION_22,
   },
   {
     id: "care-pay",
@@ -496,15 +517,6 @@ export const OPEN_ITEMS: OpenItem[] = [
     sourceLabel: "2027년 경제정책방향",
     source:
       "https://www.mofe.go.kr/nw/nes/detailNesDtaView.do?searchBbsId1=MOSFBBS_000000000028&searchNttId1=MOSF_000000000080312&menuNo=4010100",
-  },
-  {
-    id: "severance",
-    title: "퇴직금을 회사 밖에 쌓게 하는 법",
-    text: "2026년 12월 16일 발의된 법안입니다. 통과하면 100명 이상 회사는 2028년, 10명 이상은 2029년, 10명 미만은 2030년부터입니다.",
-    href: "/retirement-pension-2026",
-    linkLabel: "퇴직연금 안내",
-    sourceLabel: "고용노동부",
-    source: `${MOEL_NEWS}20462`,
   },
 ];
 

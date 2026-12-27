@@ -3,12 +3,13 @@
 // YE-06 (B43, 운영자 승인 2026-11-01 8번) — /tax-reform-2026 '2027년부터 없어지거나 줄어드는 공제'.
 //   2026-12-25: 국회 통과(12/2)·공포(12/22)본으로 갱신.
 //   2026-12-27: 쪽이 '2027년 달라지는 제도'로 넓어지며 세법 카드 9개도 마지막 광고 아래(ReformMore.tsx)로 내려갔다.
-//   1) 섹션은 마지막 광고(HomeTopAd)·공유 버튼보다 아래에만 있고, 세법 카드(통과 완료 8·시행령 대기 1)도 그 아래에 모두 남아 있다.
+//   1) 섹션은 마지막 광고(HomeTopAd)·공유 버튼보다 아래에만 있고, 세법 카드(통과 완료 9·시행령 대기 1)도 그 아래에 모두 남아 있다.
 //   2) 두 항목은 '국회 통과 완료' 표기와 조문 확인일을 달고, 출처로 공포된 법률 3건·국회예산정책처·정책브리핑을 단다.
 //   3) 종전 수치는 정본 상수와 같다 — BIRTH_CREDIT_2026(30/50/70만원)·MARRIAGE_CREDIT_2026(50만원, 2026-12-31)·
 //      CARD_RATES_2026(15/30/40%)·CARD_EXTRA_LIMIT_2026(300/200만원). 개정 수치(추가공제 한도 200/100만원)는
 //      조세특례제한법 법률 제22152호 §126의2·부칙 §68, 출산·입양 공제 폐지는 소득세법 법률 제22151호 부칙 §21.
-//   4) 출산·혼인 재정지원(대체 제도)은 금액을 지어내지 않는다.
+//   4) 출산·혼인 재정지원(대체 제도)은 금액을 지어내지 않는다 — 2026-12-27: 인구전략위원회가 12월 22일 발표한 혼인지원금 100만원과
+//      신청 시기(하반기)를 발표한 곳과 날짜와 함께 적는다. 출산 쪽은 법 공포 전이라 아래 '혼인·출산 지원과 수당'에서 그렇게 밝힌다.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createElement, type AnchorHTMLAttributes } from "react";
@@ -72,12 +73,12 @@ describe("/tax-reform-2026 — 축소·전환 항목은 마지막 광고 아래�
     expect(visible.indexOf('data-test="related"')).toBeLessThan(sectionAt);
   });
 
-  it("광고 위에는 섹션 문구·출처와 세법 카드가 없고, 카드 11개(통과 완료 10·시행령 대기 1)는 모두 그 아래, 접힌 질문은 광고 사이의 6개뿐이다", () => {
+  it("광고 위에는 섹션 문구·출처와 세법 카드가 없고, 카드 12개(통과 완료 11·시행령 대기 1)는 모두 그 아래, 접힌 질문은 광고 사이의 6개뿐이다", () => {
     for (const s of [TITLE_FAMILY, TITLE_TRANSIT, "그 밖에 바뀌는 항목", "148969870", 'id="reform-phaseout-heading"', "· 국회 통과 완료", "· 시행령 대기"]) {
       expect(above).not.toContain(s);
     }
     const below = visible.slice(lastAd);
-    expect(below.split("· 국회 통과 완료")).toHaveLength(11);
+    expect(below.split("· 국회 통과 완료")).toHaveLength(12);
     expect(below.split("· 시행령 대기")).toHaveLength(2);
     expect(visible).not.toMatch(/국회 통과 필요|국회 통과 전/);
     expect((above.match(/<details/g) ?? []).length).toBe(6);
@@ -119,7 +120,9 @@ describe("/tax-reform-2026 축소·전환 항목 — 종전 수치는 정본 상
       "2026년에 출산·입양하거나 혼인신고했다면 2027년 1~2월 연말정산(2026년 귀속)에서 그대로 공제받습니다"
     );
     const familyCard = section.slice(section.indexOf(TITLE_FAMILY), section.indexOf(TITLE_TRANSIT));
-    expect(familyCard).toContain("지원 금액과 신청 방법은 별도 발표를 확인해야 합니다");
+    expect(familyCard).toContain("혼인지원금 100만원(1명 50만원)을 주고, 신청은 하반기부터 받을 예정입니다(인구전략위원회, 2026년 12월 22일)");
+    expect(section).toContain('href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794927"');
+    expect(section).toContain("아이맞이지원금과 아동기본수당 (법 공포 전)");
   });
 
   it("대중교통 — 종전 15/30/40%·추가공제 한도 300/200만원 → 200/100만원, 2027년 사용분부터", () => {
