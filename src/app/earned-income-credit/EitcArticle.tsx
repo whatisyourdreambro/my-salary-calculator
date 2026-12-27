@@ -143,7 +143,7 @@ export default function EitcArticle() {
         <p>
           2026년에 1,400만원을 번 단독가구는 <strong className="text-navy">{pay("single", 1400, 2026)}</strong>, 둘이 합쳐 3,900만원을 번 맞벌이 부부는{" "}
           <strong className="text-navy">{pay("dual-earner", 3900, 2026)}</strong>을 받습니다. 2027년에 같은 돈을 벌면 {pay("single", 1400, 2027)}과 {pay("dual-earner", 3900, 2027)}입니다.
-          가구원 재산이 1억 7천만원 미만일 때이고, 그 이상이면 절반, 2억 4천만원부터는 없습니다.
+          가구원 재산이 1억 7천만원 미만일 때의 금액이고, 그 이상이면 절반, 2억 4천만원부터는 없습니다.
         </p>
         <AmountTable year={2026} when="2027년 3월·5월 신청" open />
         <AmountTable year={2027} when="2027년 9월 신청부터" />
@@ -162,7 +162,7 @@ export default function EitcArticle() {
         </PayList>
         <p className="text-xs leading-5">
           2026년 표는 국세청이 쓰는 산정표(소득 10만원마다 한 줄)에서 100만원마다 옮긴 금액입니다. 2027년 소득분 산정표는 2026년 12월 27일까지 나오지 않아, 바뀐 법의 계산식을 같은 방법으로 셈했습니다. 나온
-          뒤에 몇천원 달라질 수 있습니다.
+          뒤에 조금 달라질 수 있습니다.
         </p>
       </PaySection>
 
