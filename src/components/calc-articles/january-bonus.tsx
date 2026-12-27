@@ -46,7 +46,7 @@ export const html = `
 <p>전 직장 원천징수영수증의 차감징수세액이 마이너스라면, 그 돈은 전 직장이 퇴직한 달에 정산해 돌려줬어야 할 돈입니다. 새 회사의 영수증에는 그 숫자가 아니라 전 직장의 <strong>결정세액</strong>이 '종(전)근무지' 칸에 옮겨집니다. 두 금액이 달라 보여도 잘못된 것이 아니니, 마이너스 금액을 받았는지만 전 직장에 확인하세요.</p>
 <h2>회사가 문을 닫았거나 부도가 났을 때</h2>
 <p>회사가 원천세를 밀리지 않고 냈고 지급명세서도 제출했다면 근로자가 홈택스에서 직접 신청할 수 있습니다. 부도나 폐업, 임금체불로 명단이 공개된 회사가 여기에 듭니다. 홈택스에서 '부도'를 검색하면 신청서가 나오고, 세무서에 종이로 내도 됩니다. 2026년에는 3월 23일까지 신청을 받아 3월 31일까지 근로자에게 바로 주는 일정이었습니다. 2027년 신청 기한은 국세청 안내를 확인하세요.</p>
-<p>공제 항목별 한도는 <a href="/guides/year-end-tax-2026">2026년 귀속 공제 한도표</a>에, 회사를 그만둔 해의 정산은 <a href="/year-end-tax-mid-resign">중도퇴사 연말정산</a>에 정리했습니다.</p>
+<p>영수증의 줄마다 뜻과 세금을 더 내게 된 이유는 <a href="/year-end-tax-settlement-2026">연말정산 결과 보는 법</a>에, 공제 항목별 한도는 <a href="/guides/year-end-tax-2026">2026년 귀속 공제 한도표</a>에, 회사를 그만둔 해의 정산은 <a href="/year-end-tax-mid-resign">중도퇴사 연말정산</a>에 정리했습니다.</p>
 <p><em>출처: 국세청 <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1349564" target="_blank" rel="noopener noreferrer">연말정산 환급금 조기 지급 안내</a>(2026-03-06), <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780" target="_blank" rel="noopener noreferrer">연말정산 안내</a>(2026-12-16), 2026년 귀속 근로자용 안내문 · <a href="https://www.law.go.kr/법령/소득세법/(22151,20261222)" target="_blank" rel="noopener noreferrer">소득세법</a> 제137조·제143조</em></p>
 `;
 

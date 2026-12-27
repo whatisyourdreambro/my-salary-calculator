@@ -317,7 +317,7 @@ export const qnaData: QnaItem[] = [
  "<strong>핵심 오해:</strong> 환급은 '보너스'가 아니라 더 낸 내 돈을 돌려받는 것이고, 추가 납부도 '벌금'이 아니라 덜 낸 세금을 채우는 것입니다."
  ],
  tip: "매달 실수령액을 늘리고 싶으면 간이세액 80%를, 연말에 목돈으로 환급받고 싶으면 120%를 회사에 신청하세요. 총 세금은 동일합니다.",
- action: { text: "연말정산 환급액 미리보기", href: "/year-end-tax" }
+ action: { text: "더 내게 된 이유 보기", href: "/year-end-tax-settlement-2026" }
  }
  },
  {
