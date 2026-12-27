@@ -43,10 +43,12 @@ describe("홈 연봉 계산기 단추 이름 (components-b04-F01)", () => {
 });
 
 describe("토글·아코디언 상태 (components-b03-F04)", () => {
-  it("프리랜서/아르바이트 전환 단추가 눌림 상태를 낸다", () => {
+  it("3.3%/2.2%/4대보험 전환 단추가 눌림 상태를 내고, 읽어 주는 이름이 보이는 글로 시작한다", () => {
     const src = readSrc("src/components/FreelancerCalculator.tsx");
-    expect(src).toMatch(/type="button"\s*aria-pressed=\{taxType === "freelancer"\}\s*onClick=\{\(\) => setTaxType\("freelancer"\)\}/);
-    expect(src).toMatch(/type="button"\s*aria-pressed=\{taxType === "part_time"\}\s*onClick=\{\(\) => setTaxType\("part_time"\)\}/);
+    expect(src).toMatch(/type="button"\s*aria-pressed=\{cut === id\}\s*aria-label=\{say\}\s*onClick=\{\(\) => setCut\(id\)\}/);
+    const cuts = [...src.matchAll(/label: "([^"]+)", say: "([^"]+)"/g)];
+    expect(cuts).toHaveLength(3);
+    for (const [, label, say] of cuts) expect(say.startsWith(label)).toBe(true);
   });
 
   it("금융 지식 아코디언은 펼침 상태·대상 칸을 알리고 접힌 칸은 inert", () => {

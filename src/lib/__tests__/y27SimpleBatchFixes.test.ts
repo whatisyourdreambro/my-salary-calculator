@@ -71,9 +71,6 @@ describe("결과 이름과 메모", () => {
     }
   });
 
-  it("프리랜서 성수기 개월은 12개월을 넘지 못한다", () => {
-    expect(calc("freelancer-yearly-quick").fields.find((f) => f.name === "goodMonths")?.max).toBe(12);
-  });
 });
 
 describe("/calc 목록 문구", () => {

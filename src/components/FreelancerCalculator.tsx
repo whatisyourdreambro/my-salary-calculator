@@ -2,24 +2,33 @@
 
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import CurrencyInput from "./CurrencyInput";
-import { calculatePartTimeSalary } from "@/lib/freelancerCalculator";
+import { CURRENT_FREELANCER_RATE, calculatePartTimeSalary } from "@/lib/freelancerCalculator";
+import { dayInKorea } from "@/lib/simpleCalculators/dated";
+import { CUT_FROM } from "@/lib/withholding";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import Reels from "@/components/motion/Reels";
 import PayRing from "@/components/pay/PayRing";
 import { payColor, payGroups, type PayKey } from "@/lib/payParts";
 
+/** 무엇을 떼나 — 프리랜서는 돈을 받는 해로 갈린다(2026년 3.3%, 2027년 1월 1일부터 2.2%) */
+const CUTS = [
+ { id: 33, label: "3.3% 2026년", say: "3.3% 2026년에 받는 프리랜서 대금" },
+ { id: 22, label: "2.2% 2027년", say: "2.2% 2027년에 받는 프리랜서 대금" },
+ { id: "part_time", label: "4대보험 알바", say: "4대보험 알바" },
+] as const;
+
 export default function FreelancerCalculator() {
  const [income, setIncome] = useState("3,000,000");
- const [taxType, setTaxType] = useState<"freelancer" | "part_time">(
- "freelancer"
- );
+ const [cut, setCut] = useState<(typeof CUTS)[number]["id"]>(CURRENT_FREELANCER_RATE);
+ // 해가 바뀌면 새로 게시하지 않아도 2.2% 가 먼저 골라진다
+ useEffect(() => { if (dayInKorea(new Date()) >= CUT_FROM) setCut(22); }, []);
 
- const result = useMemo(
- () => calculatePartTimeSalary(Number(income.replace(/,/g, "")), taxType),
- [income, taxType]
- );
+ const result = useMemo(() => {
+ const amount = Number(income.replace(/,/g, ""));
+ return cut === "part_time" ? calculatePartTimeSalary(amount, cut) : calculatePartTimeSalary(amount, "freelancer", cut);
+ }, [income, cut]);
 
  // 공제 항목 — 0원인 것은 빼고(프리랜서는 소득세·지방소득세뿐이다)
  const lines: { name: string; value: number; color: PayKey }[] = ([
@@ -38,31 +47,23 @@ export default function FreelancerCalculator() {
  {/* 소득 정보 입력 섹션 */}
  <div className="bg-card p-4 sm:p-6 rounded-xl border border-border">
  <h2 className="text-lg font-bold mb-4">소득 정보 입력</h2>
- <div className="flex bg-secondary rounded-lg p-1 mb-4">
+ <div role="group" aria-label="떼는 것" className="flex bg-secondary rounded-lg p-1 mb-4">
+ {CUTS.map(({ id, label, say }) => (
  <button
+ key={id}
  type="button"
- aria-pressed={taxType === "freelancer"}
- onClick={() => setTaxType("freelancer")}
- className={`flex-1 p-2 rounded-md text-sm font-semibold transition-all ${
- taxType === "freelancer"
+ aria-pressed={cut === id}
+ aria-label={say}
+ onClick={() => setCut(id)}
+ className={`flex-1 whitespace-nowrap px-1 py-2 rounded-md text-[13px] leading-5 font-semibold tabular-nums transition-all ${
+ cut === id
  ? "bg-background shadow-sm text-primary"
  : "text-muted-foreground hover:bg-secondary/60"
  }`}
  >
- 프리랜서 (3.3%)
+ {label}
  </button>
- <button
- type="button"
- aria-pressed={taxType === "part_time"}
- onClick={() => setTaxType("part_time")}
- className={`flex-1 p-2 rounded-md text-sm font-semibold transition-all ${
- taxType === "part_time"
- ? "bg-background shadow-sm text-primary"
- : "text-muted-foreground hover:bg-secondary/60"
- }`}
- >
- 아르바이트 (4대보험)
- </button>
+ ))}
  </div>
  <CurrencyInput
  label="월 소득 (세전)"

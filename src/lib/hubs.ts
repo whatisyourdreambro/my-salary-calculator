@@ -309,7 +309,7 @@ export const hubs: Hub[] = [
         heading: "내 연봉 실수령액",
         links: [
           { label: "연봉 실수령액 계산기", href: "/", desc: "4대보험·소득세 자동 계산" },
-          { label: "시급 → 연봉 환산", href: "/calc/hourly-to-yearly", desc: "시급·근무시간으로 연봉 환산" },
+          { label: "시급 계산기", href: "/calc/hourly-to-yearly", desc: "월급·주휴수당·연봉까지" },
           { label: "연봉 → 시급 환산", href: "/calc/yearly-to-hourly", desc: "내 노동의 시간당 가치" },
           { label: "주급 계산", href: "/calc/weekly-pay", desc: "월급 → 주급 환산" },
           { label: "일급 계산", href: "/calc/daily-pay", desc: "월급·연봉 → 일급 환산" },
@@ -422,7 +422,7 @@ export const hubs: Hub[] = [
           { label: "사업 마진율 계산", href: "/calc/business-margin-quick", desc: "매출·원가로 마진율 산출" },
           { label: "사업 자금 runway", href: "/calc/business-cashflow-runway", desc: "보유 자금으로 버티는 개월 수" },
           { label: "프리랜서 시간당 청구가", href: "/calc/hourly-billing-rate", desc: "목표 연봉 → 시간당 단가" },
-          { label: "프리랜서 연 수입 시뮬", href: "/calc/freelancer-yearly-quick", desc: "월 수입 변동 → 연 평균" },
+          { label: "3.3% 계산기", href: "/calc/freelancer-yearly-quick", desc: "떼는 세금과 받는 돈" },
         ],
       },
       {

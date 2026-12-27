@@ -4,6 +4,7 @@
 import type { CalculatorDef } from "./types";
 import { EMPLOYER_ONLY_RATES_2026, INSURANCE_RATES_2026, RENT_CREDIT_2026, calcIncomeTax2026 } from "@/lib/taxConstants2026";
 import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
+import { CUT_FROM, WITHHOLDING, grossFor, withheld, type WithholdingKind } from "@/lib/withholding";
 // 이자율 0% 극한 처리 정본 (batch1 과 동일 사유 — i=0 에서 NaN 방지)
 import { annuityPayment, annuityPrincipal, monthlyRate } from "./finance";
 
@@ -500,23 +501,53 @@ const BUSINESS: CalculatorDef[] = [
  },
  },
  {
+ // 2026-12-27: '프리랜서 연 수입 시뮬'(찾는 사람이 없던 이름)을 원천징수 계산기로 바꿨다. 셈과 근거는 lib/withholding.ts
  slug: "freelancer-yearly-quick",
- title: "프리랜서 연 수입 시뮬",
- description: "월 수입 변동 → 연 평균",
+ title: "3.3% 계산기",
+ description: "2.2%·8.8%도, 1년 세금까지",
+ lead: "3.3%(2027년 지급분부터 2.2%)를 떼고 받는 돈을 계산합니다.",
+ seo: {
+ title: "3.3% 계산기: 프리랜서·알바 세금, 2027년부터 2.2%",
+ description: "금액을 넣으면 3.3%를 떼고 받는 돈과 소득세, 지방소득세가 나옵니다. 2027년 1월 1일 지급분부터는 2.2%, 강연료와 원고료는 8.8%입니다. 받을 돈에서 계약 금액을 거꾸로 구할 수도 있습니다.",
+ },
+ exact: true,
  category: "business",
  categoryLabel: "사업자",
- keywords: ["프리랜서 연봉", "프리랜서 수입"],
+ keywords: ["3.3% 계산기", "3.3 계산기", "프리랜서 세금 계산기", "알바 세금 3.3", "원천징수 계산기", "사업소득세 계산기", "2.2% 계산기", "8.8% 계산기"],
+ publishedAt: "2026-12-27",
  fields: [
- { name: "good", label: "성수기 월 수입", defaultValue: 8000000, suffix: "원" },
- { name: "low", label: "비수기 월 수입", defaultValue: 3000000, suffix: "원" },
- { name: "goodMonths", label: "성수기 개월", defaultValue: 6, suffix: "개월", max: 12 },
+ { name: "amount", label: "금액", defaultValue: 1000000, suffix: "원", max: 1e12 },
+ {
+ name: "way", label: "넣은 금액", defaultValue: 0, beside: "amount",
+ choices: [
+ { value: 0, label: "세금 떼기 전", say: "금액으로 받는 돈 계산" },
+ { value: 1, label: "받을 돈", say: "에서 계약 금액을 거꾸로 계산" },
  ],
- compute: ({ good, low, goodMonths }) => {
- const yearly = good * goodMonths + low * (12 - goodMonths);
- const monthlyAvg = yearly / 12;
+ },
+ {
+ name: "rate", label: "떼는 세율", hint: "돈 받는 날 기준", defaultValue: 33, later: { from: CUT_FROM, value: 22 },
+ choices: [
+ { value: 33, label: "3.3%", caption: "2026년", say: "12월 31일까지 받는 대금" },
+ { value: 22, label: "2.2%", caption: "2027년~", say: "1월 1일부터 받는 대금" },
+ { value: 34, label: "3.3%", caption: "병원·보험", say: "의료보건, 보험모집, 방문판매, 음료 배달은 2027년에도 3.3%" },
+ { value: 88, label: "8.8%", caption: "강연·원고", say: "강연료, 원고료 같은 기타소득" },
+ ],
+ },
+ ],
+ compute: ({ amount, way, rate }) => {
+ const kind = (Object.hasOwn(WITHHOLDING, rate) ? rate : 33) as WithholdingKind;
+ const cut = withheld(way === 1 ? grossFor(amount, kind) : amount, kind);
+ const { percent } = WITHHOLDING[kind];
+ // 8.8%: 한 번에 받는 돈이 12만 5,000원까지면 기타소득금액이 5만원 이하라 세금이 없다(소득세법 제84조)
+ const free = kind === 88 && cut.gross > 0 && cut.tax === 0;
  return {
- primary: { label: "연 수입", value: yearly, suffix: "원" },
- secondary: [{ label: "평균 월 수입", value: Math.round(monthlyAvg), suffix: "원" }],
+ primary: { label: way === 1 ? "계약할 금액 (세금 떼기 전)" : "통장에 들어오는 돈", value: way === 1 ? cut.gross : cut.net, suffix: "원" },
+ secondary: [
+ { label: free ? "소득세 (12만 5,000원까지 없음)" : `소득세 ${percent}%`, value: cut.income, suffix: "원" },
+ { label: `지방소득세 ${percent / 10}%`, value: cut.local, suffix: "원" },
+ { label: "1년(12번) 떼는 세금", value: cut.tax * 12, suffix: "원" },
+ { label: "1년(12번) 받는 돈", value: cut.net * 12, suffix: "원" },
+ ],
  };
  },
  },
