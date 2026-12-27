@@ -45,7 +45,7 @@ const FAQ_ITEMS = [
   {
     question: "추가 납부, 나눠 낼 수 있나요?",
     answer:
-      "더 낼 세금이 10만원을 넘으면 회사에 신청해 2월분부터 4월분 월급까지 나눠 낼 수 있습니다(소득세법 제137조 제4항). 10만원 이하면 2월분 월급에서 한 번에 뗍니다.",
+      "더 낼 세금이 10만원을 넘으면 회사에 신청해 2월분부터 4월분 월급까지 나눠 낼 수 있습니다(소득세법 제137조 제4항). 10만원 이하면 2월분 월급에서 한 번에 뺍니다.",
   },
   {
     question: "환급금은 정확히 언제 받나요?",
@@ -152,7 +152,7 @@ export default function JanuaryBonusPage() {
             </h2>
             <ul className="space-y-2 text-muted-blue dark:text-canvas-300">
               <li>
-                <strong>2월분 월급날</strong> — 회사가 정산해 돌려주거나 더 뗍니다
+                <strong>2월분 월급날</strong> — 회사가 정산해 돌려주거나 더 뺍니다
               </li>
               <li>
                 <strong>3월 10일(수)</strong> — 회사가 결과를 내고 환급을 신청하는 기한
