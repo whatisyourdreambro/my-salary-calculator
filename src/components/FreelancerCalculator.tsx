@@ -55,7 +55,7 @@ export default function FreelancerCalculator() {
  aria-pressed={cut === id}
  aria-label={say}
  onClick={() => setCut(id)}
- className={`flex-1 whitespace-nowrap px-1 py-2 rounded-md text-[13px] leading-5 font-semibold tabular-nums transition-all ${
+ className={`relative flex-1 whitespace-nowrap px-1 py-2 rounded-md text-[13px] leading-5 font-semibold tabular-nums transition-all before:absolute before:-inset-y-1 before:inset-x-0 ${
  cut === id
  ? "bg-background shadow-sm text-primary"
  : "text-muted-foreground hover:bg-secondary/60"

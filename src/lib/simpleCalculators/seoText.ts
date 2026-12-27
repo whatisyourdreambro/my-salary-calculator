@@ -6,7 +6,7 @@
 // '계산기'가 36쪽에서 빠져 있었고(제목이 '…계산'으로 끝남), 접미사 20자는 SERP 표시 폭만 차지했다.
 // (2) 101쪽의 description 이 "월 사용량(㎥) × 단가" 같은 9~34자 공식 조각이라 스니펫이 재작성·잘림
 // 대상이었다 — 같은 페이지에 140자+ 설명이 이미 있어 그것을 이어 붙인다.
-// 순수 함수 — 서버·테스트 공용. H1 은 calc.title 그대로 둔다.
+// 순수 함수 — 서버·테스트 공용. H1 은 heading(없으면 calc.title)이다.
 
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import type { CalculatorDef } from "./types";
