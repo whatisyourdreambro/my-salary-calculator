@@ -179,7 +179,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "comprehensive-income-tax-2026": ["005ded4d9973b74f", "2026-11-03"],
   "coupang-fulfillment-night-pay-2026": ["c5a0167288538c1c", "2026-11-03"],
   "crypto-tax-2026": ["f37f0fcbde4e25eb", "2026-11-03"],
-  "earned-income-credit-2026": ["aa89b677995a5ac2", "2026-12-27"],
+  "earned-income-credit-2026": ["d72d927ed361c2fa", "2026-12-27"],
   "energy-voucher-2026": ["54ba662cc842dafe", "2026-12-25"],
   "etf-beginner": ["02d83e22676c9dea", "2026-05-16"],
   "financial-income-tax": ["944a9b785ee6d62d", "2026-11-03"],

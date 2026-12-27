@@ -24,6 +24,8 @@
 const NTS = "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=";
 const PAGE = "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?";
 const QNA = "https://call.nts.go.kr/call/qna/selectQnaInfo.do?mi=13043&amp;ctgId=";
+/** 자동응답 전화번호 — 좁은 화면에서 '1544-' 와 '9944' 로 갈라지지 않게 */
+const ARS = `<span class="whitespace-nowrap">1544-9944</span>`;
 const source = (name: string, href: string) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${name}</a>`;
 
 const eitcSupplement = `
@@ -31,7 +33,7 @@ const eitcSupplement = `
 <ul>
 <li><strong>홈택스, 손택스</strong>: 로그인 → '장려금·연말정산·기부금' → 3월과 9월은 '근로장려금 반기신청', 5월은 '근로·자녀장려금 정기신청' → 안내문이 왔으면 '신청하기', 안 왔으면 '직접입력 신청' → 소득과 재산을 확인하고 연락처와 계좌를 넣습니다. 오전 6시부터 밤 12시까지 됩니다</li>
 <li><strong>전화 1544-9944</strong>: 주민등록번호 → 안내문의 개별인증번호 8자리 → 1번(신청) → 휴대전화번호 → 계좌는 1번, 현금은 2번. 본인 휴대전화로 걸면 인증번호를 묻지 않습니다</li>
-<li><strong>안내 대상인지 보기</strong>: 홈택스의 '안내대상자 여부 조회'나 1544-9944</li>
+<li><strong>안내 대상인지 보기</strong>: 홈택스의 '안내대상자 여부 조회'나 ${ARS}</li>
 </ul>
 
 <h2>신청을 놓쳤을 때</h2>
@@ -98,7 +100,7 @@ const eitcSupplement = `
 </ul>
 
 <h2>자동신청에 동의하면</h2>
-<p>2년 동안 안내 대상이 될 때마다 따로 하지 않아도 신청됩니다. 안내문을 받은 사람이 신청할 때 동의하고, 장려금을 받으면 기간이 2년 늘어납니다. 조건에 맞지 않은 해에는 신청되지 않으니 신청 기간에 홈택스나 1544-9944에서 확인하세요.</p>
+<p>2년 동안 안내 대상이 될 때마다 따로 하지 않아도 신청됩니다. 안내문을 받은 사람이 신청할 때 동의하고, 장려금을 받으면 기간이 2년 늘어납니다. 조건에 맞지 않은 해에는 신청되지 않으니 신청 기간에 홈택스나 ${ARS}에서 확인하세요.</p>
 
 <h2>받은 돈을 돌려줘야 할 때</h2>
 <p>반기로 신청해 12월에 받은 돈이 한 해 금액보다 많으면 6월에 차이를 돌려줍니다. 바로 내지 않아도 됩니다. 그해 자녀장려금에서 먼저 빼고, 남으면 다음 10년 동안 받을 장려금에서 뺍니다. 한꺼번에 내려면 세무서에 고지를 요청합니다.</p>
