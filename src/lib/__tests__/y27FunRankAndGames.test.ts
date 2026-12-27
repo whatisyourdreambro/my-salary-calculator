@@ -109,6 +109,8 @@ describe("결과 광고를 감싼 상자는 투명·축소로 시작하지 않�
     ["src/app/fun/reincarnation/page.tsx", []],
     ["src/app/fun/meme-coin/page.tsx", []],
     ["src/app/fun/escape-plan/page.tsx", []],
+    ["src/components/WeekendDutyGame.tsx", []],
+    ["src/components/RandomDrawGame.tsx", []],
     ["src/app/fun/salary-slip/page.tsx", []],
     ["src/app/fun/what-to-buy/page.tsx", []],
     ["src/app/fun/lunch-roulette/page.tsx", []],

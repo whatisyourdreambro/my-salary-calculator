@@ -129,3 +129,9 @@
 @keyframes road-in { from { translate: 0 0; } }
 .road b { position: absolute; left: 0; top: 0; transform: translateX(-50%); color: #ffffff; font-size: 0.8125rem; line-height: 1rem; white-space: nowrap; }
 .road svg { position: absolute; left: -0.5rem; bottom: 0; width: 1rem; height: 1.5rem; color: #ffc53d; }
+
+/* ── 당직 추첨 — 이름이 도는 칸 ── 추첨하는 2초 동안만 돈다 */
+.reel { width: 7.5rem; height: 3.5rem; overflow: hidden; border: 1.5px solid rgb(16 185 129 / 0.5); border-radius: 0.875rem; background: rgb(16 185 129 / 0.12); }
+.reel > div { animation: reel 500ms linear calc(var(--i) * -140ms) 5; }
+.reel p { display: grid; height: 3.5rem; place-items: center; overflow: hidden; color: #6ee7b7; font-size: 1.125rem; font-weight: 800; white-space: nowrap; }
+@keyframes reel { from { translate: 0 0; } to { translate: 0 -14rem; } }
