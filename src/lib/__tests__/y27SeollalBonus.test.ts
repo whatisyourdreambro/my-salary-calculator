@@ -92,7 +92,7 @@ describe("접힌 질문", () => {
     expect(html).toContain(`연장근로 한 시간 수당이 ${won(overtime(3_000_000, 0))}에서 ${won(overtime(3_000_000, 3_000_000))}으로 오릅니다.`);
     // 여름휴가비 답은 마지막 광고 아래 글로 옮겼다
     expect(source).not.toContain('question: "여름휴가비');
-    expect(article).toContain("<h2>여름휴가비도 똑같이 세금을 뗍니다</h2>");
+    expect(article).toContain("<h2>여름휴가비도 세금이 똑같이 붙습니다</h2>");
   });
 });
 
