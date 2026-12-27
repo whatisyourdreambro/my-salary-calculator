@@ -10,7 +10,9 @@
 //  서버 전용(쪽과 글 부품에서만 가져온다).
 //
 // ★ 공포되면 고칠 곳
-//  · 고용보험료율: taxConstants2027.ts 의 요율과 INSURANCE_RATES_2027_STATUS 만 바꾸면 이 쪽의 숫자·문장·대기 줄이 따라 바뀐다.
+//  · 고용보험료율: taxConstants2027.ts 의 요율이 1.0% 가 되면 이 쪽의 숫자·문장이 따라 바뀌고, 대기 줄이 날짜순 표로 옮겨 간다
+//    (y27Changes2027Rate.test.ts 가 1.0% 판을 확인한다). 그날 employment-rate 줄의 basis 에 대통령령 번호와 공포일을 적는다.
+//    0.9% 로 해를 넘기면 요율의 상태가 confirmed 여도 대기 줄은 남는다 — 안이 없어지면 OPEN_ITEMS 에서 뺀다.
 //  · 실업급여 상한: UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER 를 쓴다. 2027년 값(UNEMPLOYMENT_BENEFIT_2027)이 들어오면 CAP_2027 을 그쪽으로.
 //  · 나머지(가입 기준 80만원, 출산휴가 급여 상한, 연차 단위, 봉급표)는 OPEN_ITEMS 에서 빼고 DATED_CHANGES 에 넣는다.
 
@@ -19,7 +21,7 @@ import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027 } from "@/config/minimumWage";
 import { UNEMPLOYMENT_BENEFIT_2026, unemploymentDailyLowerBound } from "@/config/unemploymentBenefit";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { INSURANCE_RATES_2026, PENSION_BASE_2026, type InsuranceRates } from "@/lib/taxConstants2026";
-import { INSURANCE_RATES_2027, INSURANCE_RATES_2027_STATUS } from "@/lib/taxConstants2027";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 
 export const num = (value: number) => Math.round(value).toLocaleString("ko-KR");
 export const won = (value: number) => `${num(value)}원`;
@@ -60,7 +62,8 @@ export const NET_PAY_ROWS = [2_500_000, 3_000_000, 3_500_000, 4_000_000, 5_000_0
 
 /** 고용보험료율 인상안 — 고용노동부공고 제2026-450호(2026-09-22): 실업급여 요율 1천분의 18 → 1천분의 20, 근로자와 회사가 절반씩 */
 const EMPLOYMENT_PLAN = 20 / 1000 / 2;
-export const EMPLOYMENT_OPEN = INSURANCE_RATES_2027_STATUS.EMPLOYMENT_INSURANCE === "provisional";
+/** 인상안이 정본 요율에 아직 들어오지 않았나 */
+export const EMPLOYMENT_OPEN = INSURANCE_RATES_2027.EMPLOYMENT_INSURANCE < EMPLOYMENT_PLAN;
 export const EMPLOYMENT_PLAN_LABEL = `${(EMPLOYMENT_PLAN * 100).toFixed(1)}%`;
 /** 인상안이 공포되면 보기 월급에서 더 빠지는 돈 */
 export const EMPLOYMENT_PLAN_MORE = Math.round(EXAMPLE_PAY * (EMPLOYMENT_PLAN - INSURANCE_RATES_2026.EMPLOYMENT_INSURANCE));
@@ -163,6 +166,20 @@ export const DATED_CHANGES: ChangeGroup[] = [
         basis: "노인장기요양보험법 시행령 제4조(2026-10-30 장기요양위원회 의결, 2026-12-22 국무회의 의결)",
         source: `${MOHW_NEWS}1493144`,
       },
+      ...(EMPLOYMENT_OPEN
+        ? []
+        : [
+            {
+              id: "employment-rate",
+              change: "고용보험료도 오릅니다",
+              before: R26.employment,
+              after: R27.employment,
+              who: "고용보험에 든 직장인. 회사도 같은 비율을 함께 냅니다",
+              href: "/social-insurance-rates-2027",
+              basis: "고용산재보험료징수법 시행령 제12조 제1항 제2호(2027년 1월 1일 시행)",
+              source: `${LAW}/고용보험및산업재해보상보험의보험료징수등에관한법률시행령`,
+            },
+          ]),
       {
         id: "employment-monthly",
         change: "고용보험료를 그달 월급으로 계산합니다",

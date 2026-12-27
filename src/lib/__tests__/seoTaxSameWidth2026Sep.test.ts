@@ -55,7 +55,7 @@ describe("광고 위 제자리 교체는 어절 구성이 원문과 같다", () 
 });
 
 describe("사실 정정 고정 — 10/2~3 묶음", () => {
-  // 2026-12-27: 발표일 문답은 마지막 광고 아래 글(ReformMore.tsx 의 #history)로 옮겼다
+  // 2026-12-27: 발표일 문답은 마지막 광고 아래 글(ReformMore.tsx 의 #tax-passed)로 옮겼다
   it("세제개편안 — 9/1 정부안 확정·9/3 국회 제출·상한 150% 유지", () => {
     const src = readSrc("src/app/tax-reform-2026/page.tsx") + readSrc("src/app/tax-reform-2026/ReformMore.tsx");
     expect(src).not.toContain("세부담상한은 150%에서 200%로 상향합니다");

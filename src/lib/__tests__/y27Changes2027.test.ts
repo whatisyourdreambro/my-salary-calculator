@@ -24,7 +24,7 @@ import * as C from "@/lib/changes2027";
 import { koGuideCards } from "@/lib/guidesData";
 import { searchEntries } from "@/lib/searchIndex";
 import { allCalculators } from "@/lib/simpleCalculators";
-import { INSURANCE_RATES_2027, INSURANCE_RATES_2027_STATUS } from "@/lib/taxConstants2027";
+import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
 import { withholdingIncomeTax2026 } from "@/lib/withholdingTaxTable2026";
 
 const html = renderToStaticMarkup(createElement(Page));
@@ -41,29 +41,36 @@ const cells = (key: string) =>
     .map(([, tr]) => [...tr.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g)].map(([, c]) => plain(c)))
     .find((c) => c[0]?.startsWith(key));
 
+/** 고용보험 0.9% → 1.0% 안(1천분의 18 → 20)이 정본 요율에 들어왔나 — 시험은 두 경우를 모두 안다 */
+const EI = INSURANCE_RATES_2027.EMPLOYMENT_INSURANCE;
+const OPEN = EI < 0.01;
+
 describe("월급 300만원 — 손 계산과 같다", () => {
   /** 10원 미만 버림 */
   const cut = (v: number) => Math.floor(Math.round(v) / 10) * 10;
   /** 국민연금은 월 659만원까지. 소득세는 근로소득 간이세액표(본인 1명), 지방소득세는 그 10% */
-  const net = (pay: number, pension: number, careRatio: number) => {
+  const net = (pay: number, pension: number, careRatio: number, employment = 0.009) => {
     const health = cut(pay * 0.03595);
     const tax = withholdingIncomeTax2026(pay);
-    return pay - cut(Math.min(pay, 6_590_000) * pension) - health - cut(health * careRatio) - cut(pay * 0.009) - tax - cut(tax * 0.1);
+    return pay - cut(Math.min(pay, 6_590_000) * pension) - health - cut(health * careRatio) - cut(pay * employment) - tax - cut(tax * 0.1);
   };
 
-  it("300만원: 2,626,700원 → 2,618,380원, 8,320원 줄어든다(국민연금 7,500원, 장기요양 820원)", () => {
-    expect([net(3_000_000, 0.0475, 0.1314), net(3_000_000, 0.05, 0.139)]).toEqual([2_626_700, 2_618_380]);
-    expect(C.EXAMPLE).toEqual({ monthly: 3_000_000, y2026: 2_626_700, y2027: 2_618_380, less: 8_320, pension: 7_500, care: 820, employment: 0 });
+  it("300만원: 2,626,700원 → 2,618,380원, 8,320원 줄어든다(국민연금 7,500원, 장기요양 820원). 고용보험이 1.0% 면 3,000원 더", () => {
+    expect([net(3_000_000, 0.0475, 0.1314), net(3_000_000, 0.05, 0.139), net(3_000_000, 0.05, 0.139, 0.01)]).toEqual([2_626_700, 2_618_380, 2_615_380]);
+    expect(C.EXAMPLE).toEqual({
+      monthly: 3_000_000, y2026: 2_626_700, pension: 7_500, care: 820,
+      ...(OPEN ? { y2027: 2_618_380, less: 8_320, employment: 0 } : { y2027: 2_615_380, less: 11_320, employment: 3_000 }),
+    });
   });
 
   it("월급별 표의 일곱 줄도 같다. 659만원이 넘으면 국민연금 증가액은 16,480원", () => {
     expect(C.NET_PAY_ROWS.map((r) => r.monthly / 10_000)).toEqual([250, 300, 350, 400, 500, 600, 700]);
     for (const r of C.NET_PAY_ROWS) {
-      expect([r.y2026, r.y2027], String(r.monthly)).toEqual([net(r.monthly, 0.0475, 0.1314), net(r.monthly, 0.05, 0.139)]);
+      expect([r.y2026, r.y2027], String(r.monthly)).toEqual([net(r.monthly, 0.0475, 0.1314), net(r.monthly, 0.05, 0.139, EI)]);
       expect(r.less).toBe(r.y2026 - r.y2027);
     }
     expect(C.NET_PAY_ROWS.at(-1)!.pension).toBe(329_500 - 313_020);
-    expect(cells("400만원")).toEqual(["400만원", won(net(4_000_000, 0.0475, 0.1314)), won(net(4_000_000, 0.05, 0.139)), "11,090원"]);
+    expect(cells("400만원")).toEqual(["400만원", won(net(4_000_000, 0.0475, 0.1314)), won(net(4_000_000, 0.05, 0.139, EI)), OPEN ? "11,090원" : "15,090원"]);
   });
 
   it("고용보험 1.0% 안(1천분의 18 → 20)이 공포되면 300만원에서 3,000원이 더 빠진다", () => {
@@ -86,11 +93,11 @@ describe("첫 화면 — 요율은 정본 상수에서", () => {
     expect(text).toContain("합치면 10.0%와 7.19%입니다");
   });
 
-  it("고용보험이 확정 전일 때만 '공포되지 않아' 문장과 대기 줄이 보인다", () => {
-    const open = INSURANCE_RATES_2027_STATUS.EMPLOYMENT_INSURANCE === "provisional";
-    expect(C.EMPLOYMENT_OPEN).toBe(open);
-    expect(text.includes("고용보험은 1.0% 인상안이 2026년 12월 27일까지 공포되지 않아 0.9%로 계산했습니다.")).toBe(open);
-    expect(C.OPEN_ITEMS.some((i) => i.id === "employment-rate")).toBe(open);
+  it("고용보험 인상안이 요율에 들어오기 전에만 '공포되지 않아' 문장과 대기 줄이 보인다", () => {
+    expect(C.EMPLOYMENT_OPEN).toBe(OPEN);
+    expect(text.includes("고용보험은 1.0% 인상안이 2026년 12월 27일까지 공포되지 않아 0.9%로 계산했습니다.")).toBe(OPEN);
+    expect(C.OPEN_ITEMS.some((i) => i.id === "employment-rate")).toBe(OPEN);
+    expect(rows.some((r) => r.id === "employment-rate")).toBe(!OPEN);
   });
 });
 
@@ -119,7 +126,7 @@ describe("날짜순 표", () => {
     const from = C.DATED_CHANGES.map((g) => g.from);
     expect(from).toEqual([...from].sort());
     expect(new Set(rows.map((r) => r.id)).size).toBe(rows.length);
-    expect(rows.length).toBe(23);
+    expect(rows.length).toBe(OPEN ? 23 : 24);
     for (const r of rows) {
       expect(r.change, r.id).toMatch(/니다$/);
       expect(text, r.id).toContain(r.change);
@@ -132,7 +139,7 @@ describe("날짜순 표", () => {
   it("줄마다 조문이나 결정일이 있고 출처는 정부 누리집이다. 맨 아래 근거 목록에 모두 보인다", () => {
     const sources = body.slice(body.indexOf('id="source"'));
     for (const r of rows) {
-      expect(r.basis, r.id).toMatch(/제\d+조|2026-\d\d-\d\d/);
+      expect(r.basis, r.id).toMatch(/제\d+조|2026-\d\d-\d\d/); // 조문이나 결정일
       expect(r.source, r.id).toMatch(/^https:\/\/www\.(law|moel|mohw|fsc)\.go\.kr\//);
       expect(plain(sources), r.id).toContain(r.basis);
     }
@@ -164,7 +171,7 @@ describe("날짜순 표", () => {
 
 describe("아직 정해지지 않은 것", () => {
   it("확인한 날을 적고, 확정된 것처럼 말하지 않는다", () => {
-    const open = body.slice(body.indexOf('id="open"'), body.indexOf("[[GuideMidAd]]"));
+    const open = body.slice(body.indexOf('id="undecided"'), body.indexOf("[[GuideMidAd]]"));
     expect(open).toContain('<time dateTime="2026-12-27">2026년 12월 27일</time>');
     for (const i of C.OPEN_ITEMS) {
       expect(plain(open)).toContain(i.title);
@@ -210,9 +217,9 @@ describe("링크, 구조화 데이터, 광고 자리", () => {
   it("광고 차례는 그대로이고, 긴 글은 마지막 광고 아래에만 있다", () => {
     expect([...body.matchAll(/\[\[(\w+)\]\]/g)].map((m) => m[1])).toEqual(["CalcResultAd", "InArticleAd", "GuideMidAd", "CoupangBanner", "MultiplexAd", "HomeTopAd"]);
     const at = (needle: string) => { const i = body.indexOf(needle); expect(i, needle).toBeGreaterThan(-1); return i; };
-    const chain = ['id="january"', "[[CalcResultAd]]", 'id="dates"', "[[InArticleAd]]", 'id="pay"', 'id="open"', "[[GuideMidAd]]", "<details", "[[CoupangBanner]]", "[[HomeTopAd]]"].map(at);
+    const chain = ['id="january"', "[[CalcResultAd]]", 'id="dates"', "[[InArticleAd]]", 'id="pay"', 'id="undecided"', "[[GuideMidAd]]", "<details", "[[CoupangBanner]]", "[[HomeTopAd]]"].map(at);
     expect(chain).toEqual([...chain].sort((a, b) => a - b));
-    for (const id of ["tax", "realestate", "reform-phaseout-heading", "more-reform", "insurance", "leave", "family", "same", "already-2026", "history", "source"]) {
+    for (const id of ["tax", "realestate", "reform-phaseout-heading", "more-reform", "insurance", "leave", "family", "same", "already-2026", "tax-passed", "source"]) {
       expect(at(`id="${id}"`), id).toBeGreaterThan(at("[[HomeTopAd]]"));
     }
   });

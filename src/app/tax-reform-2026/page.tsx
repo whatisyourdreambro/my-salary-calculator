@@ -81,7 +81,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 /** 접힌 질문 — 화면과 구조화 데이터가 같은 배열을 쓴다. 다 펼쳐도 종전보다 광고가 내려가지 않아야 한다.
- *  종전의 두 질문(세법개정안 발표일, 유산취득세)은 ReformMore 의 #history 와 #already-2026 에 글로 있다 */
+ *  종전의 두 질문(세법개정안 발표일, 유산취득세)은 ReformMore 의 #tax-passed 와 #already-2026 에 글로 있다 */
 const FAQ_ITEMS = [
   {
     question: "2027년 1월 월급은 얼마나 줄어드나요?",
@@ -118,7 +118,7 @@ const FAQ_ITEMS = [
 const JUMPS = [
   ["dates", "날짜순 표"],
   ["pay", "월급별 실수령"],
-  ["open", "아직 정해지지 않은 것"],
+  ["undecided", "아직 정해지지 않은 것"],
   ["tax", "세금"],
   ["reform-phaseout-heading", "없어지는 공제"],
   ["leave", "휴가·노동법"],
@@ -164,7 +164,8 @@ export default function Changes2027Page() {
           </h1>
           <PublishedMeta publishedDate="2026-07-16" updatedDate="2026-12-27" className="mb-2" />
           <p className="speakable-summary text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
-            2027년 1월 1일부터 최저임금은 오르고, 월급에서 떼는 국민연금과 장기요양보험료는 늘어납니다.{" "}
+            2027년 1월 1일부터 최저임금은 오르고, 월급에서 떼는 {EMPLOYMENT_OPEN ? "국민연금과 장기요양보험료는" : "국민연금·장기요양·고용보험료는"}{" "}
+            늘어납니다.{" "}
             <strong className="text-navy">월급 300만원이면 한 달 실수령이 {won(EXAMPLE.less)} 줄어듭니다.</strong>
           </p>
         </div>
@@ -324,8 +325,8 @@ export default function Changes2027Page() {
         </section>
 
         {/* 아직 정해지지 않은 것 — 공포되면 changes2027.ts 에서 위 표로 옮긴다 */}
-        <section className="mb-8 max-w-3xl mx-auto" aria-labelledby="open">
-          <h2 id="open" className="text-xl sm:text-2xl font-black text-navy mb-2 scroll-mt-28">
+        <section className="mb-8 max-w-3xl mx-auto" aria-labelledby="undecided">
+          <h2 id="undecided" className="text-xl sm:text-2xl font-black text-navy mb-2 scroll-mt-28">
             아직 정해지지 않은 것
           </h2>
           <p className="text-sm leading-6 text-muted-blue mb-4">

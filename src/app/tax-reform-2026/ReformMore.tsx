@@ -304,7 +304,7 @@ const TOC = [
   ["family", "수당"],
   ["same", "그대로인 것"],
   ["already-2026", "2026년에 시행된 것"],
-  ["history", "세법 통과 과정"],
+  ["tax-passed", "세법 통과 과정"],
   ["source", "근거"],
 ] as const;
 
@@ -474,8 +474,8 @@ export default function ReformMore() {
         </p>
       </section>
 
-      <section className="mt-12" aria-labelledby="history">
-        <h2 id="history" className={H2}>세법은 언제 통과됐나 — 12월 2일 본회의</h2>
+      <section className="mt-12" aria-labelledby="tax-passed">
+        <h2 id="tax-passed" className={H2}>세법은 언제 통과됐나 — 12월 2일 본회의</h2>
         <p className={P}>
           재정경제부(옛 기획재정부)는 <strong>2026년 8월 3일</strong> 「2026년 세제개편안」을 발표했습니다. 9월 1일 국무회의를 거쳐 11개 세법
           개정안이 9월 3일 정기국회에 제출됐으며, 국회는 심사 과정에서 고친 내용을 담아 <strong>12월 2일 본회의</strong>에서 의결했습니다.
