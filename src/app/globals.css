@@ -734,6 +734,8 @@ dialog[data-ms-dialog="full"][data-ms-unfold][open] > :nth-child(2) { animation-
 @keyframes ms-note { from { opacity: 0; transform: translateY(8px) scale(0.86); } 5% { opacity: 1; transform: translateY(-2px) scale(1.03); } 8%, 94% { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-6px); } }
 .ms-note { position: absolute; bottom: calc(100% + 0.5rem); left: 0; z-index: 20; width: max-content; max-width: min(100%, 17rem); margin: 0 0 0 clamp(0px, var(--at, 0px) - 1rem, max(0px, 100% - 17rem)); padding: 0.5rem 0.875rem; border-radius: 0.875rem; background: #0a1829; box-shadow: 0 12px 28px -12px rgb(10 24 41 / 0.5); color: #fff; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 600; transform-origin: 1.5rem 100%; animation: ms-note 3600ms ease-out backwards; }
 .dark .ms-note { background: #fff; color: #0a1829; }
+.ms-note[data-side="below"] { top: calc(100% + 0.5rem); bottom: auto; }
+.ms-note[data-side="over"] { bottom: 0; }
 /* What a search result is: a soft square with a picture. --c is one of the chart colours. */
 .ms-tile { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; background: hsl(var(--c) / 0.12); color: hsl(var(--c)); }
 .dark .ms-tile { background: hsl(var(--c) / 0.4); color: #fff; }

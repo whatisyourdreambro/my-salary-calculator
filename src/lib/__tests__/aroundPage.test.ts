@@ -293,6 +293,10 @@ describe("공유 알림", () => {
     const timer = Number(/setToast\(null\), (\d+)\)/.exec(source)![1]);
     expect(run).toBeGreaterThanOrEqual(timer);
     expect(run - timer).toBeLessThanOrEqual(300);
+    // 광고가 바로 위에 있으면 아래로, 아래에도 있으면 단추 줄 위로 — 광고를 가리지 않는다(실측은 쪽마다)
+    expect(source).toContain('free(row.top - 80) ? "" : free(row.bottom) ? "below" : "over"');
+    for (const ad of [".ad-container", ".google-auto-placed", "ins", "iframe", "[data-affiliate-offer]"]) expect(source).toMatch(new RegExp(`querySelectorAll\\("[^"]*${ad.replace(/[.[\]]/g, "\\$&")}`));
+    expect(rule('.ms-note[data-side="below"]')).toContain("bottom: auto");
     // 떠 있는 막대에서만 막대 안에 적는다
     expect(source).toContain('variant === "floating" ? "mt-3 text-sm');
     expect(source).toContain("copied === id ? tick(id) : <ChannelIcon id={id} />");

@@ -113,8 +113,8 @@ export default function ShareButtons({
   const [canWebShare, setCanWebShare] = useState(false);
   /** 방금 복사한 채널 — 그 단추의 그림이 1.6초 동안 체크로 바뀐다 */
   const [copied, setCopied] = useState<ShareChannelId | null>(null);
-  /** 알림 말풍선이 뜰 자리 — 누른 단추의 왼쪽에서부터(px) */
-  const [noteAt, setNoteAt] = useState(0);
+  /** 알림 말풍선이 뜰 자리 — 누른 단추의 왼쪽(px)과, 줄의 위·아래 어느 쪽 */
+  const [note, setNote] = useState({ at: 0, side: "" });
   const guard = useRef(createShareRequestGuard());
   const inFlight = useRef(false);
   const latest = useRef("");
@@ -155,10 +155,14 @@ export default function ShareButtons({
     timer.current = setTimeout(() => setToast(null), 3500);
   }
 
-  /** 누른 단추 위에 말풍선이 뜨게 자리를 적어 둔다 */
+  /** 말풍선은 누른 단추 바로 위에 뜬다. 거기에 광고가 있으면 아래에, 아래도 광고면 단추 줄 위에 겹쳐 — 광고는 가리지 않는다 */
   const place = (event: MouseEvent<HTMLDivElement>) => {
     const button = event.target instanceof Element && event.target.closest("button");
-    if (button) setNoteAt(Math.max(0, button.getBoundingClientRect().left - event.currentTarget.getBoundingClientRect().left));
+    if (!button) return;
+    const row = event.currentTarget.getBoundingClientRect();
+    const ads = Array.from(document.querySelectorAll(".ad-container,.google-auto-placed,ins,iframe,[data-affiliate-offer],.coupang-banner-wrapper"), (ad) => ad.getBoundingClientRect());
+    const free = (top: number) => !ads.some((ad) => ad.height > 0 && ad.bottom > top && ad.top < top + 80);
+    setNote({ at: Math.max(0, button.getBoundingClientRect().left - row.left), side: free(row.top - 80) ? "" : free(row.bottom) ? "below" : "over" });
   };
 
   async function handleShare(channel: ShareChannelId) {
@@ -222,7 +226,7 @@ export default function ShareButtons({
   // 알림은 누른 단추 바로 위에 말풍선으로 뜬다 — 종전에는 줄이 하나 생겨 아래 글과 광고를 밀었다(2026-12-27).
   // 떠 있는 공유 막대는 화면 맨 아래라 막대 안에 그대로 적는다.
   const status = <>
-    {toast && <p key={toast} role="status" aria-live="polite" className={variant === "floating" ? "mt-3 text-sm text-slate-700 dark:text-slate-200" : "ms-note"} style={{ "--at": `${noteAt}px` } as CSSProperties}>{toast}</p>}
+    {toast && <p key={toast} role="status" aria-live="polite" data-side={note.side || undefined} className={variant === "floating" ? "mt-3 text-sm text-slate-700 dark:text-slate-200" : "ms-note"} style={{ "--at": `${note.at}px` } as CSSProperties}>{toast}</p>}
     {manual && <div className="mt-3 w-full rounded-xl border border-slate-300 p-3 dark:border-slate-600">
       <label htmlFor={`${panelId}-copy`} className="block text-sm font-semibold mb-2">{en ? "Select and copy the content below" : "아래 내용을 선택해 직접 복사하세요"}</label>
       <textarea id={`${panelId}-copy`} readOnly value={manual} onFocus={(event) => event.currentTarget.select()} rows={3} className="w-full rounded border border-slate-300 bg-white p-2 text-sm text-slate-900 dark:bg-slate-900 dark:text-white" />
