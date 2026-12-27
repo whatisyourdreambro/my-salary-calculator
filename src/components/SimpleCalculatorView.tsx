@@ -331,7 +331,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
  {header}
 
- <section {...measurement.inputProps} className="ms-surface ms-panel mb-6" aria-labelledby={`${fieldIdPrefix}input-heading`}>
+ <section {...measurement.inputProps} className={`ms-surface ms-panel sm:mb-6 ${calc.fields.length > 1 ? "mb-6" : "mb-4"}`} aria-labelledby={`${fieldIdPrefix}input-heading`}>
  {restoreState === "failed" && <p role="status" className="ms-status-warning mb-4 rounded-xl p-3 text-sm">공유 링크의 입력값을 확인할 수 없어 기본값을 표시합니다. 입력값과 범위를 확인해 주세요.</p>}
  {computeFailed && <p role="alert" className="ms-status-warning mb-4 rounded-xl p-3 text-sm">계산 모듈을 불러오지 못했습니다. 네트워크를 확인하고 페이지를 새로고침해 주세요.</p>}
  <h2 id={`${fieldIdPrefix}input-heading`} className="mb-2 flex items-center gap-2 text-xl font-bold text-foreground">

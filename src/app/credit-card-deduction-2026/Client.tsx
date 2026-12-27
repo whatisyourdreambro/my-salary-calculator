@@ -68,8 +68,8 @@ function MoneyField({ label, value, onChange, hint, max = 30_000_000, step = 100
   );
 }
 
-/** savingNote·footnote: 숫자가 들지 않은 설명 글 — 서버(page.tsx)가 적어 넘겨 스크립트에 싣지 않는다 */
-export default function CreditCardDeductionClient({ savingNote, footnote }: { savingNote?: ReactNode; footnote?: ReactNode } = {}) {
+/** notes·footnote: 숫자가 들지 않은 설명 글 — 서버(page.tsx)가 적어 넘겨 스크립트에 싣지 않는다 */
+export default function CreditCardDeductionClient({ notes = {}, footnote }: { notes?: Partial<Record<"saving" | "threshold" | "culture" | "cultureHint", string>>; footnote?: ReactNode } = {}) {
   const [salary, setSalary] = useState(40_000_000); // 총급여
   const [children, setChildren] = useState(0); // 자녀 수 (0 / 1 / 2+)
   const [credit, setCredit] = useState(12_000_000); // 신용카드
@@ -228,15 +228,13 @@ export default function CreditCardDeductionClient({ savingNote, footnote }: { sa
               label="문화비 — 도서·공연·영화·헬스장 (30%)"
               value={culture}
               onChange={setCulture}
-              hint="총급여 7,000만원 이하만. 헬스장·수영장 시설이용료 포함(PT 등 강습 결합 결제는 50%만 산입)"
+              hint={notes.cultureHint}
             />
           )}
         </div>
         {result.cultureIgnored && (
           <p className="mb-2 text-xs text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl px-3 py-2">
-            총급여 7,000만원 초과 시 문화비는 별도 공제 대상이 아닙니다. 입력했던
-            문화비 {fmt(culture)}원은 계산에서 제외했으니, 실제 결제한 수단(신용카드
-            또는 체크카드) 사용액에 합산해 입력하세요.
+            넣었던 문화비 {fmt(culture)}원은 계산에서 뺐습니다. {notes.culture}
           </p>
         )}
 
@@ -261,8 +259,7 @@ export default function CreditCardDeductionClient({ savingNote, footnote }: { sa
             ) : (
               <p className="mt-2 text-xs font-bold text-amber-700 dark:text-amber-400">
                 아직 공제 시작 전입니다 — {fmt(result.shortfall)}원 더 사용해야
-                공제가 시작됩니다. 문턱까지는 포인트·할인 혜택이 좋은 카드를 쓰는
-                것이 유리합니다.
+                공제가 시작됩니다. {notes.threshold}
               </p>
             )}
           </div>
@@ -398,7 +395,7 @@ export default function CreditCardDeductionClient({ savingNote, footnote }: { sa
                 포함) ≈ {fmt(result.saving)}원. 산출세액은 총급여에서 근로소득공제와
                 본인 인적공제(150만원)만 뺀 간이 과세표준에 소득세율을 적용한
                 추정치이며, 공제 전 한계세율은 {(result.rate * 100).toFixed(0)}%입니다.{" "}
-                {savingNote}
+                {notes.saving}
               </p>
             </div>
           </details>
