@@ -980,7 +980,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-20",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3442
+  "contentChars": 3483
  },
  {
   "slug": "job-change-salary-jump-2026",
@@ -4451,7 +4451,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1495
+  "contentChars": 1499
  },
  {
   "slug": "employer-blacklist-check-2026",

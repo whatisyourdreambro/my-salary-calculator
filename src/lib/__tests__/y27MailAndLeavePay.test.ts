@@ -11,6 +11,7 @@ import * as S from "@/data/payRaiseStats";
 import { calcVacationPay } from "@/lib/vacationPay";
 import { extractGuideFaqs } from "@/lib/guideFaq";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
+import { getGuidePrimaryCalculator } from "@/lib/guidePrimaryCalculator";
 import { GUIDE_WORDS_DAY } from "@/lib/guideContentRevisions.season2027";
 import { koGuides } from "@/lib/guidesContent";
 import { guideCards } from "@/lib/guidesMeta.generated";
@@ -57,7 +58,22 @@ describe("1) 메일 — 그대로 복사해 괄호만 채운다", () => {
     }
     // 처우협의 답장에는 첫 문장이 말한 세 가지(금액의 기준·입사할 수 있는 날·언제까지 답할지)가 다 있다
     const reply = plain(mails[0]);
-    for (const s of ["계약연봉 (0,000)만원", "원천징수 총급여 (0,000)만원", "입사 가능일: (0월 0일)부터", "(0월 0일)까지 답드리겠습니다"]) expect(reply, s).toContain(s);
+    for (const s of ["계약연봉 (0,000)만원", "원천징수 총급여 (0,000)만원", "입사 가능일: (0월 0일)부터", "(0)일 안에 답변드리겠습니다"]) expect(reply, s).toContain(s);
+  });
+
+  it("보낸 사람에게 불리하게 쓰일 말과 윗사람처럼 들리는 말이 없고, 금액에는 기준이 붙는다", () => {
+    const texts = boxes.map(plain);
+    expect(texts).toHaveLength(10); // 메일 여덟 통 + 신입의 희망 연봉 한 줄 + 입사 포기 문자
+    for (const text of texts) {
+      // 회사가 쓴 돈이나 어긴 약속을 스스로 적지 않는다(손해배상 다툼), 금액을 듣기 전에 '따르겠다'고 하지 않는다
+      expect(text, text.slice(0, 30)).not.toMatch(/자리까지 준비|약속을 지키지|약속을 어|손해|따르겠습니다|편하게 말씀|봐 주세요/);
+      if (text.includes("(0,000)만원")) expect(text, text.slice(0, 30)).toMatch(/계약연봉/);
+    }
+    // 이유를 채워 넣는 자리는 있어도, 가족이나 다른 회사를 이유로 정해 두지 않는다
+    expect(texts.join(" ")).not.toMatch(/가족|타사/);
+    expect(full(MAIL)).toContain("이유는 '개인 사정'이라고만 적어도 됩니다");
+    expect(full(MAIL)).toContain("신입이거나 회사가 묻지 않았다면 현재 연봉 줄은 빼세요");
+    expect(full(MAIL)).toContain("실제로 받은 제안일 때만 쓰세요");
   });
 
   it("표와 글의 #링크가 모두 있는 자리로 간다", () => {
@@ -126,6 +142,8 @@ describe("2) 연차수당 — 세전·세후 금액", () => {
       expect(hasRow(below, [name, `${manCheon(won)}원`, when]), name).toBe(true);
     }
     expect(plain(below)).toContain("하루 약 11만 4,800원입니다");
+    // 세전에서 빠지는 비율 — 2027년 요율로 셈한 값(23.3%, 24.0%)
+    expect(plain(below)).toContain("모두 더하면 26만 7천원으로 세전 금액의 23%쯤입니다. 월급 400만원이면 24%쯤입니다");
   });
 
   it("연차수당 계산기(/calc/vacation-pay)와 세전이 같고, 세후는 요율 연도만 다르다", () => {
@@ -152,7 +170,7 @@ describe("3) 답과 예외를 함께 적는다", () => {
 
   it("수락·거절·취소의 법", () => {
     for (const s of [
-      "답이 그날까지 도착해야 합니다(민법 제528조)",
+      "제안에 기한이 있으면 수락하는 답이 그날까지 도착해야 합니다(민법 제528조)",
       "받은 제안을 거절하고 새로 제안한 것으로 봅니다(민법 제534조)",
       "원칙적으로 해고가 아님",
       "직원 5명 이상인 회사라면 취소된 날부터 3개월 안에 노동위원회에 구제를 신청할 수 있습니다",
@@ -161,6 +179,9 @@ describe("3) 답과 예외를 함께 적는다", () => {
       "회사가 실제로 손해를 입었다면 민사로 청구할 수는 있습니다",
       "기간을 정한 계약직은 부득이한 사유가 있어야 중간에 끝낼 수 있습니다(민법 제661조)",
       "공고의 조건이 곧바로 내 계약 조건이 되는 것은 아니기 때문입니다",
+      "직원 30명 이상인 회사가 정당한 이유 없이 공고보다 나쁘게 바꾸는 것은 법으로 금지됩니다(채용절차법 제4조)",
+      "조건을 정하기 전에 취소됐다면 해고로 다투기는 어렵습니다. 그 때문에 손해를 입었다면 민사로 배상을 요구할 수 있습니다",
+      "회사가 바로 받아들이지 않으면 계약이 끝나기까지 한 달 넘게 걸릴 수 있으니",
     ]) expect(mail, s).toContain(s);
   });
 
@@ -176,13 +197,15 @@ describe("3) 답과 예외를 함께 적는다", () => {
   it("퇴사·체불·촉진", () => {
     for (const s of [
       "퇴사한 날부터 14일 안 에 받아야 합니다. 더 늦추려면 서로 합의해야 합니다(근로기준법 제36조)",
-      "사업에 큰 지장이 없으면 신청한 날에 쉬게 해야 합니다(제60조)",
-      "직원이 4명 이하인 회사는 계약서나 회사 규칙에 적혀 있을 때만 줄 의무가 있습니다",
+      "퇴사 전에 연차를 소진할지는 직원이 정합니다. 사업에 큰 지장이 없으면 회사는 신청한 날에 쉬게 해야 합니다(제60조)",
+      "5인 미만 회사는 계약서나 회사 규칙으로 약속했을 때만 줄 의무가 있습니다",
       "퇴사하고 14일이 지나면 연 20%의 지연이자가 붙습니다(제37조)",
       "딱 1년(365일)만 일하면 15일은 생기지 않습니다",
       "국민연금은 앞 해 소득으로 정해 내므로 퇴사할 때 받은 수당에는 더 붙지 않습니다",
       "2027년 1월에 받아도 2026년 소득이고, 2026년 귀속 연말정산에 들어갑니다",
       "정한 휴가일이 오기 전에 퇴사했을 때",
+      "퇴사할 때 입사일 기준으로 다시 계산한다는 회사 규칙이 있으면 달라집니다(고용노동부 임금근로시간정책팀-489)",
+      "수당을 주는 대상 기간이 두 해에 걸쳐 있으면 해마다 나눠 넣습니다(소득세 집행기준 24-49-3)",
     ]) expect(leave, s).toContain(s);
     for (const row of [["12월 31일까지 쓰는 연차", "7월 1일~10일", "10월 31일까지"], ["7월 1일 입사자의 첫해 연차 9일", "4월 1일~10일", "5월 31일까지"], ["그 사람의 나머지 2일", "6월 1일~5일", "6월 20일까지"]]) expect(hasRow(guideSupplements[LEAVE], row), row[0]).toBe(true);
   });
@@ -226,6 +249,11 @@ describe("4) 제목·설명·카드·링크·출처", () => {
     for (const slug of [MAIL, LEAVE]) for (const href of links(slug)) expect(known.has(href), `${slug} → ${href}`).toBe(true);
     for (const href of ["/", "/guides/job-change-salary-jump-2026", "/salary-raise-2026", "/guides/work-contract-check-7-2026", "/guides/salary-negotiation-real-scripts-2026", "/calc/offer-compare"]) expect(links(MAIL).has(href), href).toBe(true);
     for (const href of ["/calc/vacation-pay", "/calc/annual-leave-days", "/calc/ordinary-wage", "/guides/wage-delayed-claim-2026"]) expect(links(LEAVE).has(href), href).toBe(true);
+  });
+
+  it("'내 조건으로 계산하기' 카드 — 연차수당 글은 연차수당 계산기, 메일 글은 오퍼 비교. 광고 위 카드라 이름을 바꾸면 다시 잰다", () => {
+    expect(getGuidePrimaryCalculator(guide(LEAVE))).toEqual({ name: "연차수당 계산기", href: "/calc/vacation-pay" });
+    expect(getGuidePrimaryCalculator(guide(MAIL)).href).toBe("/calc/offer-compare");
   });
 
   it("출처는 법령·정부·법원 보도이고, 확인한 날이 적혀 있다", () => {

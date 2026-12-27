@@ -588,7 +588,7 @@ const overtimeProof = `
 `;
 
 const annualLeaveRefund = `
-<p class="lead">연차수당도 월급처럼 소득세와 4대보험료를 떼고 받습니다. 월급 300만원이면 10일치 ${manCheonHtml(LEAVE_PAY_EXAMPLE.gross)}원에서 <strong>${manCheonHtml(LEAVE_PAY_EXAMPLE.net)}원</strong>쯤 남습니다(2027년 요율).</p>
+<p class="lead">연차수당에서도 월급처럼 소득세와 4대보험료를 뗍니다. 월급 300만원이면 10일치 ${manCheonHtml(LEAVE_PAY_EXAMPLE.gross)}원에서 <strong>${manCheonHtml(LEAVE_PAY_EXAMPLE.net)}원</strong>쯤 남습니다(2027년 요율).</p>
 
 <h2>연차수당 세금 공제 전과 후</h2>
 <table class="w-full text-sm sm:break-keep">
@@ -601,14 +601,14 @@ ${LEAVE_PAY_DAYS.map((days) => `<tr><td>${days}일</td>${LEAVE_PAY_MONTHLY.map((
 <h2>퇴사할 때 받는 연차수당</h2>
 <ul>
 <li>쓰지 못한 연차의 수당은 <strong>퇴사한 날부터 14일 안</strong>에 받아야 합니다. 더 늦추려면 서로 합의해야 합니다(근로기준법 제36조)</li>
-<li>회사가 연차를 쓸 날을 마음대로 정할 수는 없습니다. 사업에 큰 지장이 없으면 신청한 날에 쉬게 해야 합니다(제60조)</li>
+<li>퇴사 전에 연차를 소진할지는 직원이 정합니다. 사업에 큰 지장이 없으면 회사는 신청한 날에 쉬게 해야 합니다(제60조)</li>
 <li>사용 촉진을 받았어도 정해 준 휴가일 전에 퇴사하면 수당을 받습니다(고용노동부)</li>
 </ul>
 
 <h2>연차수당 미지급 신고</h2>
 <p>노동포털이나 노동청에 <a href="/guides/wage-delayed-claim-2026">임금체불 진정</a>을 냅니다. <strong>3년</strong> 안에 청구해야 하고(제49조), 퇴사하고 14일이 지나면 연 20%의 지연이자가 붙습니다(제37조).</p>
-<p>직원이 4명 이하인 회사는 계약서나 회사 규칙에 적혀 있을 때만 줄 의무가 있습니다.</p>
-<p>내 월급으로는 <a href="/calc/vacation-pay">연차수당 계산기</a>, 남은 날은 <a href="/calc/annual-leave-days">연차 일수 계산기</a>로 확인하세요. 지급 시기와 사용 촉진 날짜는 아래에 있습니다.</p>
+<p>5인 미만 회사는 계약서나 회사 규칙으로 약속했을 때만 줄 의무가 있습니다.</p>
+<p>내 월급으로는 <a href="/calc/vacation-pay">연차수당 계산기</a>, 남은 날은 <a href="/calc/annual-leave-days">연차 일수 계산기</a>로 확인하세요. 세금이 빠지는 때, 지급 시기, 사용 촉진 날짜는 아래에 있습니다.</p>
 `;
 
 const blacklistEmployer = `
