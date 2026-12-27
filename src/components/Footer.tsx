@@ -163,7 +163,8 @@ export default function Footer() {
 
   return (
     <footer lang={isEnglish ? "en" : "ko"} className="mt-16 w-full border-t border-border bg-card text-foreground">
-      <div className="page-width pb-8 pt-10 sm:pt-14">
+      {/* 휴대폰의 아래 여백은 화면 맨 아래에 뜨는 공유 막대(높이 72px)가 마지막 줄을 가리지 않을 만큼 */}
+      <div className="page-width pb-24 pt-10 sm:pb-8 sm:pt-14">
         <div className="flex flex-col items-start justify-between gap-6 border-b border-border pb-8 lg:flex-row lg:gap-12">
           <div className="max-w-md">
             <Link href={brandHomeHref} className="ms-interactive hover:!translate-y-0 hover:!shadow-none inline-flex min-h-11 items-center rounded-lg" aria-label={brandAriaLabel}><Logo className="h-8 w-auto" showText={true} /></Link>
@@ -190,12 +191,13 @@ export default function Footer() {
             </section>
           </div>)}
         </nav>
-        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-xs leading-6 text-muted-foreground sm:flex-row sm:items-start sm:justify-between">
+        <div className="mt-10 grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-t border-border pt-4 text-xs leading-6 text-muted-foreground sm:flex sm:items-start sm:justify-between sm:gap-3 sm:pt-6">
           {/* 연도는 빌드(UTC)·방문(KST·기기 시계) 시점이 다를 수 있다(예: 2027-01-01 00~09시 KST) —
               문구 불일치로 루트 전체가 클라이언트 재렌더되지 않게 이 <p> 의 텍스트 비교만 끈다(DOM 동일). */}
-          <p suppressHydrationWarning>© {currentYear} Moneysalary.</p><p className="max-w-xl">{disclaimer}</p>
+          <p suppressHydrationWarning>© {currentYear} Moneysalary.</p>
           {/* 긴 쪽 끝에서 처음으로 — 지나치는 광고가 스쳐 보이지 않게 미끄러지지 않고 바로 간다 */}
-          <button type="button" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg text-sm font-semibold text-link sm:-mt-2.5"><ChevronDown size={16} aria-hidden="true" className="rotate-180" />{isEnglish ? "Back to top" : "위로 가기"}</button>
+          <button type="button" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg text-sm font-semibold text-link sm:order-last sm:-mt-2.5"><ChevronDown size={16} aria-hidden="true" className="rotate-180" />{isEnglish ? "Back to top" : "위로 가기"}</button>
+          <p className="col-span-2 max-w-xl">{disclaimer}</p>
         </div>
       </div>
     </footer>

@@ -50,6 +50,9 @@ const MODULES: Record<string, string[]> = {
   "src/app/hub/[id]/page.tsx": ["hub-after-ads"],
   // 2026-12-25 회사·비교 페이지 비교·성과급·순위 링크와 공시 평균연봉 표 — salary-db/layout 의 PageFooterAds 아래
   "src/components/CompanyNextSteps.tsx": ["company-after-ads"],
+  // 2026-12-27 머리글 검색 결과(친 말이 주소에 담기는 회사 목록 링크는 뺀다)와 없는 쪽(404)의 비슷한 쪽 셋
+  "src/components/header/SearchBody.tsx": ["header-search"],
+  "src/components/header/MissingPageHelp.tsx": ["missing-page"],
   // 2026-11-01 G4 '만든 사람과 확인 방법' — 핵심 페이지·layout 맨 끝(모든 광고 아래), /about·/contact 링크 2개
   "src/components/EditorialTrustNote.tsx": ["editorial-trust-note"],
   // 2026-11-15 RL-12 T14f (10월 c5ef14c80 W3-I RPM-08) — 봉급표 2026 4쪽의 기존 교차 링크·전체표 각주 링크에 링크 단위로 단다.

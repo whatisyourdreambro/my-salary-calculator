@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { lookUp } from "@/components/header/SearchBody";
+import { COMPANY_NICKNAMES } from "@/lib/companyNicknames";
 import { amountAnswer } from "@/lib/searchEngine";
 import { distance, fromQwerty, hangulSpan, initials, keystrokes, typedInitials } from "@/lib/searchHangul";
 import { searchIndex } from "@/lib/searchIndex";
@@ -16,6 +17,32 @@ const titles = (query: string, n = 6) => light.searchEntries(query, n).map((entr
 
 /** 두벌식 자판이 "삼성전자"를 만드는 동안 칸에 보이는 글 */
 const TYPED = ["ㅅ", "사", "삼", "삼ㅅ", "삼서", "삼성", "삼성ㅈ", "삼성저", "삼성전", "삼성전ㅈ", "삼성전자"];
+
+describe("회사의 다른 이름", () => {
+  const first = (query: string) => light.searchEntries(query, 3)[0]?.href;
+  it("사람들이 치는 통칭과 똑같으면 그 회사가 맨 앞이다", () => {
+    const pages = new Set(light.searchList.map((entry) => entry.href));
+    const seen = new Map<string, string>();
+    for (const [id, names] of Object.entries(COMPANY_NICKNAMES)) {
+      expect(pages.has(`/salary-db/${id}`), id).toBe(true);
+      for (const name of names.split("|")) {
+        expect(seen.get(name), `${name} 이 두 회사에 있다`).toBeUndefined();
+        seen.set(name, id);
+        expect(first(name), name).toBe(`/salary-db/${id}`);
+      }
+    }
+  });
+
+  it("그 말로 시작하는 다른 회사보다 먼저다 — 현대차·한전·포스코", () => {
+    expect([first("현대차"), first("한전"), first("포스코"), first("코레일"), first("카뱅 연봉")]).toEqual(["/salary-db/hyundai", "/salary-db/kepco", "/salary-db/posco", "/salary-db/korail", "/salary-db/kakaobank"]);
+    // 제도 이름으로 찾는 말은 회사로 돌리지 않는다
+    expect(first("국민연금")).not.toBe("/salary-db/nps");
+  });
+
+  it("검색에만 쓴다 — 회사 쪽의 화면·메타를 만드는 코드는 읽지 않는다", () => {
+    for (const file of ["src/lib/seo.ts", "src/lib/companyPageMetadata.ts", "src/lib/salary-data/CompanyRepository.ts", "src/data/companyAliases.ts"]) expect(readFileSync(file, "utf8"), file).not.toMatch(/from "[^"]*companyNicknames"/);
+  });
+});
 
 describe("치는 도중의 한글", () => {
   it("낱자로 풀면 덜 친 글이 언제나 다 친 글의 앞부분이다", () => {

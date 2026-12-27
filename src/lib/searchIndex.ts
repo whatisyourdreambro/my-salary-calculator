@@ -5,6 +5,7 @@
 //   방문자는 이 목록만 담은 searchIndex.generated.json 을 받는다(searchLight.ts). 자료를 고치면 tsx scripts/gen-search-index.ts
 //   (prebuild 가 항상 다시 만들고, searchLight.test.ts 가 어긋나면 알린다).
 
+import { COMPANY_NICKNAMES } from "@/lib/companyNicknames";
 import { allCalculators } from "@/lib/simpleCalculators";
 // 카드 메타만 사용 — 본문 포함 guidesContent 를 import 하면 헤더 검색 청크에
 // 가이드 본문 전체가 실린다 (2026-08-26 Phase 4 물리 분리)
@@ -265,8 +266,9 @@ const qnaEntries: SearchEntry[] = qnaData.map((q) => ({
 // 회사 별칭(aliases)·검색 전용 별칭(searchAliases)을 숨은 검색어로 싣는다 (2026-11-15 SEASONA, 감사 lib ideas[6]) —
 // '삼전'·'하닉'·'현차'처럼 이름에 없는 통칭으로 찾으면 종전엔 0건이었다. 두 목록은 CompanyRepository 가 이미 회사 객체에
 // 주입해 이 청크에 실려 있던 데이터라 새 import 는 없다. 드롭다운에는 제목·설명만 그린다(HeaderSearch.tsx).
-const companyKeywords = (c: { name: { en: string }; aliases?: string[]; searchAliases?: string[] }): string =>
- [...new Set([...(c.aliases ?? []), ...(c.searchAliases ?? []), c.name.en])].filter(Boolean).join("|");
+// 2026-12-27: 검색에서만 쓰는 통칭("카뱅"·"코레일"·"LGD")은 companyNicknames.ts 에서 더한다 — 회사 쪽 메타에는 나가지 않는다.
+const companyKeywords = (c: { id: string; name: { en: string }; aliases?: string[]; searchAliases?: string[] }): string =>
+ [...new Set([...(c.aliases ?? []), ...(c.searchAliases ?? []), ...(COMPANY_NICKNAMES[c.id]?.split("|") ?? []), c.name.en])].filter(Boolean).join("|");
 /** 회사 목록의 카드·찾기 칸과 같은 금액 — 공시 초임이 있는 공공기관은 초임, 나머지는 신입 총액 */
 const companyPay = (c: ReturnType<typeof companyRepository.getAll>[number]): string => {
  const official = getPublicPay(c.id);

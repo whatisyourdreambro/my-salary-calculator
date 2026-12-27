@@ -144,7 +144,9 @@ export function createSearch(entries: readonly SearchEntry[]) {
         .map((m) => m.entry);
 
     const amount = amountAnswer(query);
-    const found = [...(amount ? [amount.entry] : []), ...rank((doc) => Math.max(scoreSearch(doc, whole, tokens), korean ? scoreTyping(doc, whole) : 0))];
+    // 다른 이름이 친 말과 똑같은 회사는 그 말로 시작하는 제목보다 먼저다 — "현대차"는 현대차증권보다 현대자동차(회사 찾기와 같은 규칙)
+    const alias = (doc: Doc) => (doc.name && doc.words.includes(whole) ? 101 : 0);
+    const found = [...(amount ? [amount.entry] : []), ...rank((doc) => Math.max(scoreSearch(doc, whole, tokens), alias(doc), korean ? scoreTyping(doc, whole) : 0))];
     if (loose && found.length < 3) found.push(...rank((doc) => scoreLoose(doc, tokens)));
     return once(found, limit);
   }
