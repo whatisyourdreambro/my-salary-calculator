@@ -5,7 +5,7 @@
 // items를 props로 받는다 → 클라이언트 번들 경량화.
 // 2026-12-27: 누르면 답이 그 자리에서 바로 열리고(아래 광고가 0.3초 동안 밀리지 않는다) 아래 질문들은 미끄러져 내려간다. Q 가 뒤집혀 A 가 된다.
 //   여러 개를 함께 열어 둘 수 있다 — 종전에는 다른 질문을 열면 위의 긴 답이 닫히며 누른 질문이 화면 밖으로 올라가 버렸다.
-import { useState, useMemo, useRef } from "react";
+import { memo, useCallback, useState, useMemo, useRef } from "react";
 import Link from "@/components/AppLink";
 import {
   HelpCircle,
@@ -25,7 +25,7 @@ import { HomeTopAd, InArticleAd, GuideMidAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import ListSearch, { Marked } from "@/components/ListSearch";
 import PenText from "@/components/PenText";
-import { useListTools } from "@/hooks/useListTools";
+import { useListTools, type ListTools } from "@/hooks/useListTools";
 import { normalizeSearch } from "@/lib/normalizeSearch";
 
 export type QnaListItem = QnaItem & { slug: string };
@@ -48,6 +48,149 @@ const categories: {
   { id: "연말정산 & 세금", name: "연말정산", icon: Calculator },
   { id: "사회초년생 & 재테크", name: "재테크", icon: TrendingUp },
 ];
+
+interface EntryProps {
+  item: QnaListItem;
+  isActive: boolean;
+  /** 방금 연 답 — 차례로 떠오르고 형광펜이 그어진다 */
+  fresh: boolean;
+  query: string;
+  tools: ListTools | null;
+  load: () => void;
+  onToggle: (slug: string, button: HTMLElement) => void;
+}
+
+/** 질문 하나. 다른 질문을 열 때 나머지 쉰여 개를 다시 그리지 않는다(memo) */
+const Entry = memo(function Entry({ item, isActive, fresh, query, tools, load, onToggle }: EntryProps) {
+  return (
+    <div
+      data-qna=""
+      className={`group rounded-3xl border transition-[border-color,background-color,box-shadow] duration-300 overflow-hidden ${
+        isActive
+          ? "bg-card border-primary shadow-xl ring-1 ring-primary/20"
+          : "bg-card/50 border-border hover:border-primary/50 hover:bg-card hover:shadow-lg"
+      }`}
+    >
+      <button
+        type="button"
+        onPointerDown={load}
+        onClick={(event) => onToggle(item.slug, event.currentTarget)}
+        aria-expanded={isActive}
+        aria-controls={`qna-panel-${item.slug}`}
+        className="w-full flex justify-between items-center p-6 sm:p-8 text-left"
+      >
+        <div className="flex items-start gap-5 pr-4">
+          {/* 열면 뒤집혀 A 가 된다. 색과 뒤집기는 globals.css .ms-qa — 단추의 aria-expanded 를 따른다 */}
+          <span className="ms-qa flex-shrink-0 w-10 h-10">
+            <span>Q</span>
+            <span aria-hidden="true">A</span>
+          </span>
+          <h3
+            className={`text-lg sm:text-xl font-bold transition-colors leading-relaxed ${
+              isActive
+                ? "text-primary"
+                : "text-foreground group-hover:text-primary"
+            }`}
+          >
+            <Marked text={item.question} query={query} tools={tools} />
+          </h3>
+        </div>
+        <ChevronDown
+          className={`w-6 h-6 text-muted-foreground transition-transform duration-300 flex-shrink-0 ${
+            isActive
+              ? "rotate-180 text-primary"
+              : "group-hover:text-primary"
+          }`}
+        />
+      </button>
+
+      {/* 답변은 항상 DOM에 렌더하고 CSS로만 접는다 — FAQPage 구조화 데이터와 실콘텐츠 일치.
+          접힌 답은 inert 로 탭 순서·보조기기에서 뺀다(DOM 은 그대로, 클래스·배치 불변 — N2-app-pages-04). */}
+      <div
+        id={`qna-panel-${item.slug}`}
+        inert={!isActive}
+        className={`grid ${
+          isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden min-h-0">
+          <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-border/50">
+            <div className={`space-y-8 ${fresh ? "ms-answer" : ""}`}>
+              {/* Conclusion Box */}
+              <div data-key-point="" className="scroll-mb-6 p-6 bg-primary/5 rounded-2xl border border-primary/10 relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-4 opacity-5">
+                  <GraduationCap className="w-24 h-24" />
+                </div>
+                <div className="flex gap-4 relative z-10">
+                  <span className="text-3xl">💡</span>
+                  <div>
+                    <p className="font-bold text-primary mb-2 text-sm uppercase tracking-wider">
+                      Key Point
+                    </p>
+                    <p className="text-foreground font-bold text-lg leading-relaxed">
+                      <PenText scene={fresh ? "go" : ""}>{item.answer.conclusion}</PenText>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Details */}
+              <div className="pl-2 sm:pl-4 border-l-2 border-border space-y-6">
+                <h4 className="font-bold text-foreground flex items-center gap-2 text-lg">
+                  <Sparkles className="w-5 h-5 text-primary" />
+                  상세 설명
+                </h4>
+                <ul className="space-y-4 text-muted-foreground">
+                  {item.answer.details.map((detail, i) => (
+                    <li
+                      key={i}
+                      dangerouslySetInnerHTML={{
+                        __html: detail,
+                      }}
+                      className="text-base leading-relaxed [&>strong]:text-foreground [&>strong]:font-bold [&>strong]:bg-secondary/50 [&>strong]:px-1 [&>strong]:rounded"
+                    />
+                  ))}
+                </ul>
+              </div>
+
+              {/* Tip */}
+              {item.answer.tip && (
+                <div className="p-5 bg-primary/10 rounded-2xl border border-primary/20">
+                  <p className="text-base">
+                    <span className="font-bold text-primary mr-2 flex items-center gap-2 mb-2">
+                      <Sparkles className="w-4 h-4" />
+                      알아두기
+                    </span>
+                    <span className="text-foreground/90 leading-relaxed block">
+                      {item.answer.tip}
+                    </span>
+                  </p>
+                </div>
+              )}
+
+              {/* Action Button */}
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Link
+                  href={item.answer.action.href}
+                  className="group/btn flex items-center justify-center px-8 py-4 bg-foreground hover:bg-primary text-background hover:text-white font-bold rounded-2xl transition-all duration-300 gap-2 shadow-lg hover:shadow-primary/30 hover:-translate-y-1"
+                >
+                  {item.answer.action.text}
+                  <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
+                </Link>
+                <Link
+                  href={`/qna/${item.slug}`}
+                  className="flex items-center justify-center px-6 py-4 bg-secondary text-foreground font-bold rounded-2xl border border-border hover:border-primary transition-colors gap-2"
+                >
+                  이 질문 전용 페이지 보기
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+});
 
 export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
   const [openSlugs, setOpenSlugs] = useState<ReadonlySet<string>>(
@@ -111,8 +254,8 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
     }, {} as Record<string, QnaListItem[]>);
   }, [filteredData]);
 
-  const toggleAccordion = (slug: string, button: HTMLElement) => {
-    const opening = !openSlugs.has(slug);
+  const toggleAccordion = useCallback((slug: string, button: HTMLElement) => {
+    const opening = button.getAttribute("aria-expanded") !== "true";
     glide(() => {
       setFresh(opening ? slug : "");
       setOpenSlugs((now) => {
@@ -127,7 +270,7 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
       const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       button.parentElement?.querySelector("[data-key-point]")?.scrollIntoView({ block: "nearest", behavior: smooth ? "smooth" : "auto" });
     });
-  };
+  }, [glide]);
 
   return (
     <>
@@ -190,139 +333,18 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
               </h2>
 
               <div className="space-y-4">
-                {categoryItems.map((item) => {
-                  const isActive = openSlugs.has(item.slug);
-
-                  return (
-                    <div
-                      key={item.slug}
-                      data-qna=""
-                      className={`group rounded-3xl border transition-[border-color,background-color,box-shadow] duration-300 overflow-hidden ${
-                        isActive
-                          ? "bg-card border-primary shadow-xl ring-1 ring-primary/20"
-                          : "bg-card/50 border-border hover:border-primary/50 hover:bg-card hover:shadow-lg"
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        onPointerDown={load}
-                        onClick={(event) => toggleAccordion(item.slug, event.currentTarget)}
-                        aria-expanded={isActive}
-                        aria-controls={`qna-panel-${item.slug}`}
-                        className="w-full flex justify-between items-center p-6 sm:p-8 text-left"
-                      >
-                        <div className="flex items-start gap-5 pr-4">
-                          {/* 열면 뒤집혀 A 가 된다. 색과 뒤집기는 globals.css .ms-qa — 단추의 aria-expanded 를 따른다 */}
-                          <span className="ms-qa flex-shrink-0 w-10 h-10">
-                            <span>Q</span>
-                            <span aria-hidden="true">A</span>
-                          </span>
-                          <h3
-                            className={`text-lg sm:text-xl font-bold transition-colors leading-relaxed ${
-                              isActive
-                                ? "text-primary"
-                                : "text-foreground group-hover:text-primary"
-                            }`}
-                          >
-                            <Marked text={item.question} query={searchTerm} tools={tools} />
-                          </h3>
-                        </div>
-                        <ChevronDown
-                          className={`w-6 h-6 text-muted-foreground transition-transform duration-300 flex-shrink-0 ${
-                            isActive
-                              ? "rotate-180 text-primary"
-                              : "group-hover:text-primary"
-                          }`}
-                        />
-                      </button>
-
-                      {/* 답변은 항상 DOM에 렌더하고 CSS로만 접는다 — FAQPage 구조화 데이터와 실콘텐츠 일치.
-                          접힌 답은 inert 로 탭 순서·보조기기에서 뺀다(DOM 은 그대로, 클래스·배치 불변 — N2-app-pages-04). */}
-                      <div
-                        id={`qna-panel-${item.slug}`}
-                        inert={!isActive}
-                        className={`grid ${
-                          isActive ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                        }`}
-                      >
-                        <div className="overflow-hidden min-h-0">
-                          <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-2 border-t border-border/50">
-                            <div className={`space-y-8 ${fresh === item.slug ? "ms-answer" : ""}`}>
-                              {/* Conclusion Box */}
-                              <div data-key-point="" className="scroll-mb-6 p-6 bg-primary/5 rounded-2xl border border-primary/10 relative overflow-hidden">
-                                <div className="absolute top-0 right-0 p-4 opacity-5">
-                                  <GraduationCap className="w-24 h-24" />
-                                </div>
-                                <div className="flex gap-4 relative z-10">
-                                  <span className="text-3xl">💡</span>
-                                  <div>
-                                    <p className="font-bold text-primary mb-2 text-sm uppercase tracking-wider">
-                                      Key Point
-                                    </p>
-                                    <p className="text-foreground font-bold text-lg leading-relaxed">
-                                      <PenText scene={fresh === item.slug ? "go" : ""}>{item.answer.conclusion}</PenText>
-                                    </p>
-                                  </div>
-                                </div>
-                              </div>
-
-                              {/* Details */}
-                              <div className="pl-2 sm:pl-4 border-l-2 border-border space-y-6">
-                                <h4 className="font-bold text-foreground flex items-center gap-2 text-lg">
-                                  <Sparkles className="w-5 h-5 text-primary" />
-                                  상세 설명
-                                </h4>
-                                <ul className="space-y-4 text-muted-foreground">
-                                  {item.answer.details.map((detail, i) => (
-                                    <li
-                                      key={i}
-                                      dangerouslySetInnerHTML={{
-                                        __html: detail,
-                                      }}
-                                      className="text-base leading-relaxed [&>strong]:text-foreground [&>strong]:font-bold [&>strong]:bg-secondary/50 [&>strong]:px-1 [&>strong]:rounded"
-                                    />
-                                  ))}
-                                </ul>
-                              </div>
-
-                              {/* Tip */}
-                              {item.answer.tip && (
-                                <div className="p-5 bg-primary/10 rounded-2xl border border-primary/20">
-                                  <p className="text-base">
-                                    <span className="font-bold text-primary mr-2 flex items-center gap-2 mb-2">
-                                      <Sparkles className="w-4 h-4" />
-                                      알아두기
-                                    </span>
-                                    <span className="text-foreground/90 leading-relaxed block">
-                                      {item.answer.tip}
-                                    </span>
-                                  </p>
-                                </div>
-                              )}
-
-                              {/* Action Button */}
-                              <div className="flex flex-col sm:flex-row gap-3">
-                                <Link
-                                  href={item.answer.action.href}
-                                  className="group/btn flex items-center justify-center px-8 py-4 bg-foreground hover:bg-primary text-background hover:text-white font-bold rounded-2xl transition-all duration-300 gap-2 shadow-lg hover:shadow-primary/30 hover:-translate-y-1"
-                                >
-                                  {item.answer.action.text}
-                                  <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
-                                </Link>
-                                <Link
-                                  href={`/qna/${item.slug}`}
-                                  className="flex items-center justify-center px-6 py-4 bg-secondary text-foreground font-bold rounded-2xl border border-border hover:border-primary transition-colors gap-2"
-                                >
-                                  이 질문 전용 페이지 보기
-                                </Link>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
+                {categoryItems.map((item) => (
+                  <Entry
+                    key={item.slug}
+                    item={item}
+                    isActive={openSlugs.has(item.slug)}
+                    fresh={fresh === item.slug}
+                    query={searchTerm}
+                    tools={tools}
+                    load={load}
+                    onToggle={toggleAccordion}
+                  />
+                ))}
               </div>
               {/* 2번째 카테고리 그룹 뒤 중간 광고 — GUIDE_MID 는 이 페이지·qna/layout(PageFooterAds) 미사용 슬롯. 그룹 3개 이상일 때만 노출(2개면 하단 InArticleAd 와 연속 배치되므로 제외) — 전면 최적화 (운영자 지시 2026-09-02) */}
               {groupIdx === 1 && Object.keys(groupedByCategory).length > 2 && (

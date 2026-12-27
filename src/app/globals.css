@@ -849,7 +849,7 @@ tr[data-ms-picked] > :first-child { box-shadow: inset 3px 0 hsl(var(--link)); }
 .ms-deck > i:nth-child(2) { transform: translateY(8px) scale(0.965); opacity: 0.8; }
 @keyframes ms-deal { from { translate: 0 8px; scale: 0.965; } to { translate: none; scale: none; } }
 /* Played backwards: from its place away to the left. */
-@keyframes ms-dealt { from { translate: -112% -14px; transform: rotate(-9deg); opacity: 0.2; } to { translate: none; transform: none; opacity: 1; } }
+@keyframes ms-dealt { from { translate: -112% -14px; transform: rotate(-9deg); } to { translate: none; transform: none; } }
 @keyframes ms-again { from { transform: rotate(-300deg); } to { transform: none; } }
 [data-dealt] { transform-origin: 50% 100%; animation: ms-deal 460ms var(--motion-spring) 90ms backwards; }
 [data-dealt] .ms-again > svg { animation: ms-again 620ms var(--motion-ease) backwards; }

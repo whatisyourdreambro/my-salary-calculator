@@ -4,7 +4,7 @@
 //    빠르게 밀수록 더 일찍 비킨다. 그래도 겹치게 되면 움직임 없이 그 자리에서 사라진다("cut") — 광고를 한 순간도 덮지 않는다.
 //  - 목차(data-toc)에는 속성과 변수만 적는다: 읽는 곳 aria-current, 지나온 곳 data-read, 노선이 찬 데 --go(px).
 //  - 스크롤이 멈추거나, 광고가 늦게 끼어들어 글 길이가 바뀌면 다시 본다.
-import { adBoxes, nearAd, rect } from "./core";
+import { adBoxes, calm, nearAd, rect } from "./core";
 
 /** 목차 줄의 높이 / 광고와 떨어져 있어야 하는 거리(px) */
 export const BAR = 44;
@@ -42,7 +42,7 @@ export function markStops(list: HTMLElement, at: number) {
   // 목차가 화면보다 길면 지금 자리가 보이게 목차만 민다(쪽은 그대로)
   const box = list.closest<HTMLElement>("[data-toc-scroll]");
   if (box && link && box.scrollHeight > box.clientHeight) {
-    box.scrollTo({ top: rect(link).top - rect(box).top + box.scrollTop - box.clientHeight / 2, behavior: list.closest("dialog") ? "instant" : "smooth" });
+    box.scrollTo({ top: rect(link).top - rect(box).top + box.scrollTop - box.clientHeight / 2, behavior: list.closest("dialog") || calm() ? "instant" : "smooth" });
   }
 }
 

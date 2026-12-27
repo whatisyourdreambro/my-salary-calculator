@@ -86,7 +86,7 @@ export default function ListSearch({ id, label, placeholder, value, onChange, to
         else { input.current?.blur(); close(); }
       }}
     >
-      <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+      <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"><Search className="h-5 w-5" aria-hidden="true" /></span>
       <input
         ref={input}
         id={id}

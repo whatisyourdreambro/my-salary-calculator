@@ -84,7 +84,7 @@ export default async function QnaDetailPage({
  className="mb-6"
  />
 
- <header className="mb-8">
+ <header data-ms-enter="each" className="mb-8">
  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-10 text-electric font-bold text-xs uppercase tracking-wider mb-4">
  <HelpCircle className="w-3 h-3" />
  {item.category}

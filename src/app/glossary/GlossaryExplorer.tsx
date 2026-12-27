@@ -52,7 +52,7 @@ interface Props {
 function PickCard({ pick, children }: { pick: GlossaryPick; children?: ReactNode }) {
   return (
     <>
-      <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+      <div className="absolute top-0 right-0 p-4 opacity-10">
         <Sparkles className="w-32 h-32 text-primary" />
       </div>
 
@@ -230,7 +230,7 @@ export default function GlossaryExplorer({
               </button>
             ))}
           </div>
-          <div role="group" aria-label="첫 글자로 고르기" className="ms-chips flex flex-wrap justify-center gap-1 py-1 mb-6 sm:mb-5">
+          <div role="group" aria-label="첫 글자로 고르기" className="ms-chips flex flex-wrap justify-center gap-1 py-1 mb-6 sm:mb-4">
             {["", ...firsts].map((letter) => (
               <button
                 key={letter}

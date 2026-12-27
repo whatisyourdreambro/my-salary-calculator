@@ -153,3 +153,33 @@ describe("Q&A", () => {
     expect(read("src/app/globals.css")).toMatch(/\[aria-expanded="true"\] \.ms-qa > :last-child \{ transform: none; \}/);
   });
 });
+
+describe("미끄러지기(flip)", () => {
+  async function stage(leave: boolean) {
+    vi.stubGlobal("window", globalThis);
+    vi.stubGlobal("innerHeight", 800);
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    vi.stubGlobal("document", { querySelectorAll: () => [] });
+    const moved: Record<string, string> = {};
+    const tops: Record<string, [before: number, after: number]> = { 누른것: [100, 100], 바로아래: [300, 1200], 숨어있던것: [0, 500], 멀리있던것: [2000, 2900] };
+    let after = false;
+    const make = (name: string) => ({
+      name,
+      getBoundingClientRect: () => { const top = tops[name][after ? 1 : 0]; const height = name === "숨어있던것" && !after ? 0 : 60; return { top, bottom: top + height, left: 0, right: 300, width: 300, height }; },
+      closest: () => null, querySelector: () => null,
+      animate: (frames: { translate: string[] }) => { moved[name] = frames.translate[0]; return {}; },
+    });
+    const items = Object.keys(tops).map(make);
+    const { flip } = await import("@/lib/motion/flip");
+    flip({ querySelectorAll: () => items, closest: () => null } as unknown as Element, () => { after = true; }, ".x", "white", 0, leave);
+    return moved;
+  }
+
+  it("화면 밖으로 밀려나는 것도 따라가게 할 수 있다. 숨어 있던 것은 구석에서 날아오지 않고 그 자리에서 떠오른다", async () => {
+    expect(await stage(true)).toEqual({ 바로아래: "0px -900px", 숨어있던것: "0 10px" });
+  });
+
+  it("켜지 않으면 종전 그대로 — 화면에 남는 것만 움직인다", async () => {
+    expect(await stage(false)).toEqual({ 숨어있던것: "0 10px" });
+  });
+});

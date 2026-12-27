@@ -12,7 +12,7 @@ import { flushSync } from "react-dom";
 
 export type ListTools = typeof import("@/lib/listTools");
 
-/** ground: 바탕이 비치는 것들이 스칠 때 글이 겹쳐 보이지 않게 움직이는 동안만 까는 색(flip.ts) */
+/** ground: 바탕이 비치는 것들이 스칠 때 글이 겹쳐 보이지 않게 움직이는 동안만 까는 색(flip.ts). 이 색을 주면 화면 밖으로 밀려나는 것도 끝까지 따라간다 */
 export function useListTools(list: RefObject<HTMLElement | null>, items: string, ground?: string) {
   const [tools, setTools] = useState<ListTools | null>(null);
   const asked = useRef(false);
@@ -22,9 +22,9 @@ export function useListTools(list: RefObject<HTMLElement | null>, items: string,
     // import() 는 서버 묶음에 들어가지 않게 typeof window 의 참 분기에만 둔다(HeaderSearch 와 같은 이유)
     if (typeof window !== "undefined") import("@/lib/listTools").then((module) => setTools(module), () => { asked.current = false; });
   }, []);
-  const glide = (change: () => void) => {
-    if (tools) tools.flip(list.current, () => flushSync(change), items, ground, 45);
+  const glide = useCallback((change: () => void) => {
+    if (tools) tools.flip(list.current, () => flushSync(change), items, ground, 45, ground !== undefined);
     else change();
-  };
+  }, [tools, list, items, ground]);
   return { tools, load, glide };
 }
