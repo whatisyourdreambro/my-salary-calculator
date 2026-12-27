@@ -179,11 +179,11 @@ export default function EscapePlanPage() {
                       <span className="text-3xl font-bold">계산상 목표액 달성 🎉</span>
                     </div>
                   ) : isFinite(yearsToTarget) ? (
-                    <div className="flex items-baseline gap-2">
-                      <span key={yearsToTarget.toFixed(1)} className={`text-6xl font-black leading-none tracking-tight text-white ${styles.shout}`}>{yearsToTarget.toFixed(1)}</span>
+                    <div className="flex items-baseline gap-1.5 whitespace-nowrap min-[360px]:gap-2">
+                      <span key={yearsToTarget.toFixed(1)} className={`text-5xl font-black min-[360px]:text-6xl leading-none tracking-tight text-white ${styles.shout}`}>{yearsToTarget.toFixed(1)}</span>
                       <span className="text-xl font-bold text-white">년 후</span>
                       {/* 빌드한 해와 방문한 해가 다르면(해가 바뀐 직후) 서버 HTML 과 어긋난다 */}
-                      <span suppressHydrationWarning className="ml-1 text-lg font-bold text-white/85">({escapeYear}년)</span>
+                      <span suppressHydrationWarning className="text-lg font-bold text-white/85 min-[360px]:ml-1">({escapeYear}년)</span>
                     </div>
                   ) : (
                     <span className="text-2xl font-bold text-white">{hasTarget ? "계획 수정이 필요합니다... 🥲" : "생활비를 입력해 주세요"}</span>
@@ -209,7 +209,7 @@ export default function EscapePlanPage() {
                       className="rounded-2xl border border-canvas bg-white px-1 py-3 text-center shadow-sm"
                     >
                       <metric.icon aria-hidden size={20} className="mx-auto mb-1 text-electric" />
-                      <p className="whitespace-nowrap text-xs font-medium text-muted-blue">남은 {metric.name.replace("아메리카노", "커피").replace(" ", "")}</p>
+                      <p className="whitespace-nowrap text-xs font-medium text-muted-blue max-[359px]:text-[11px] max-[359px]:tracking-tighter">남은 {metric.name.replace("아메리카노", "커피").replace(" ", "")}</p>
                       <p className="whitespace-nowrap text-base font-bold text-navy sm:text-xl">
                         {fmt(metric.value)}
                         <span className="text-xs font-normal text-faint-blue">{metric.unit}</span>

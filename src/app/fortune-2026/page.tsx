@@ -162,7 +162,7 @@ export default function FinancialFortunePage() {
  href="/fun/fortune"
  className="mt-2 w-full py-4 border border-canvas rounded-xl text-electric font-bold hover:bg-canvas transition-colors flex items-center justify-center gap-2"
  >
- <ScrollText size={18} /> 생년월일시로 보는 2027 신년운세 전체보기
+ <ScrollText aria-hidden className="shrink-0" size={18} /> <span className="break-keep">생년월일시로 보는 2027 신년운세 전체보기</span>
  </Link>
 
  {/* Disclaimer */}

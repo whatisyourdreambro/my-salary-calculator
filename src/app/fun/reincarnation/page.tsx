@@ -206,8 +206,8 @@ export default function ReincarnationPage() {
         {/* Input Section */}
         {!isSpinning && !result && (
             <div key="input" className="w-full max-w-md space-y-6">
-              {/* 이 쪽은 늘 어두운 바탕이다 — 밝은 테마에서 이름표가 바탕에 묻히던 것을 dark 로 바로잡는다 */}
-              <div className="dark text-foreground bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-6 sm:p-8">
+              {/* 이 쪽은 늘 어두운 바탕이다 — 밝은 테마에서 이름표가 바탕에 묻히던 것을 dark 로 바로잡는다(bg-card 가 글자색 변수까지 다시 정한다) */}
+              <div className="dark bg-card border border-white/10 rounded-3xl p-6 sm:p-8">
                 <CurrencyInput
                   label="현생의 연봉"
                   value={salary}
@@ -217,7 +217,7 @@ export default function ReincarnationPage() {
 
                 {/* Karma preview */}
                 <div className="mt-4 text-center">
-                  <div className="text-sm font-bold text-gray-300 mb-1">카르마 {level}단계 · 높을수록 좋은 카드가 잘 나와요</div>
+                  <div className="mb-1 break-keep text-sm font-bold text-gray-300">카르마 {level}단계 · 높을수록 좋은 카드가 잘 나와요</div>
                   <div className="flex gap-1 justify-center">
                     {Array.from({ length: 5 }, (_, i) => (
                       <span key={`${i}-${i < level}`} aria-hidden="true" className={`h-6 w-6 rounded-full border-2 ${i < level ? `border-violet-500 bg-violet-500 ${styles.shout}` : "border-white/20 bg-white/5"}`} />

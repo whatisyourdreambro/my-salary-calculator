@@ -484,7 +484,7 @@ export default function RandomDrawGame() {
  className="w-full h-44 lg:h-60 bg-card border border-canvas rounded-xl p-4 text-foreground focus:ring-2 focus:ring-primary outline-none resize-none font-sans leading-relaxed"
  />
  <div className="mt-2 flex items-center justify-between gap-2 text-sm text-foreground">
- <span>엔터나 쉼표로 구분 · <b>총 {namesOf(candidatesText).length}명</b></span>
+ <span className="break-keep">엔터나 쉼표로 구분 <b className="whitespace-nowrap">총 {namesOf(candidatesText).length}명</b></span>
  <button type="button" onClick={() => setCandidatesText(EXAMPLE)} className="min-h-11 shrink-0 rounded-xl border border-border bg-card px-3 font-bold text-card-foreground transition active:scale-95">예시로 채우기</button>
  </div>
  </div>

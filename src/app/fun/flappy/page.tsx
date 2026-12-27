@@ -290,7 +290,7 @@ export default function FlappyGamePage() {
  <button
  onClick={startGame}
  type="button"
- className="flex min-h-14 items-center gap-2 rounded-2xl bg-white px-8 text-xl font-black text-[#0b3fc9] shadow-lg transition active:scale-95"
+ className="flex min-h-14 items-center gap-2 rounded-2xl bg-[#ffffff] px-8 text-xl font-black text-[#0b3fc9] shadow-lg transition active:scale-95"
  >
  <Play className="w-6 h-6 fill-current" />
  게임 시작
@@ -317,7 +317,7 @@ export default function FlappyGamePage() {
  <button
  onClick={startGame}
  type="button"
- className="flex min-h-14 flex-1 items-center justify-center gap-2 rounded-2xl bg-white text-lg font-black text-[#0b3fc9] transition active:scale-95"
+ className="flex min-h-14 flex-1 items-center justify-center gap-2 rounded-2xl bg-[#ffffff] text-lg font-black text-[#0b3fc9] transition active:scale-95"
  >
  <RotateCcw aria-hidden className="w-5 h-5" />
  다시 하기

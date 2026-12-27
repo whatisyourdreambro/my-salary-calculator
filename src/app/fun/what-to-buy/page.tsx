@@ -79,7 +79,7 @@ export default function WhatToBuyPage() {
  </div>
 
  <div className="max-w-xl mx-auto space-y-6">
- <div className="duotone-card p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:p-7">
+ <div className="duotone-card p-5 shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:px-7">
  <div className="flex items-baseline justify-between">
  <label htmlFor="budget" className="text-sm font-bold text-muted-blue">예산</label>
  <span aria-hidden="true" className="text-3xl font-black text-navy tabular-nums">
@@ -89,7 +89,7 @@ export default function WhatToBuyPage() {
  <Slider id="budget" label="예산" min={0} max={SLIDER_STEPS} step={1} value={budgetToPosition(budget)} text={`${budget.toLocaleString("ko-KR")}원`} onChange={(position) => setBudget(positionToBudget(position))} />
 
  {/* 진열장 — 살 수 있게 된 물건에 불이 켜지고 몇 개인지 적힌다 */}
- <ul aria-label="지금 예산으로 살 수 있는 것" className="mb-4 mt-2 grid grid-cols-4 gap-2 text-center">
+ <ul aria-label="지금 예산으로 살 수 있는 것" className="mb-3 mt-2 grid grid-cols-4 gap-2 text-center">
  {ITEMS.map(({ name, price }) => {
  const count = Math.floor(budget / price);
  const [picture, short] = SHELF[name];
@@ -103,7 +103,7 @@ export default function WhatToBuyPage() {
  })}
  </ul>
 
- <div className="mb-4 grid grid-cols-4 gap-2">
+ <div className="mb-3 grid grid-cols-4 gap-2">
  <button onClick={() => addBudget(10000)} type="button" className="min-h-11 rounded-xl bg-canvas-dark text-xs font-bold min-[360px]:text-sm text-muted-blue transition hover:bg-canvas-deeper active:scale-95">+1만</button>
  <button onClick={() => addBudget(100000)} type="button" className="min-h-11 rounded-xl bg-canvas-dark text-xs font-bold min-[360px]:text-sm text-muted-blue transition hover:bg-canvas-deeper active:scale-95">+10만</button>
  <button onClick={() => addBudget(1000000)} type="button" className="min-h-11 rounded-xl bg-canvas-dark text-xs font-bold min-[360px]:text-sm text-muted-blue transition hover:bg-canvas-deeper active:scale-95">+100만</button>

@@ -251,7 +251,7 @@ export default function WeekendDutyGame() {
               value={datesInput}
               onChange={e => setDatesInput(e.target.value)}
               placeholder={"1/9 토\n1/10 일\n1/16 토\n1/17 일"}
-              className="w-full h-28 md:h-44 bg-black/30 border border-white/10 rounded-xl p-4 text-white placeholder:text-gray-400 focus:border-emerald-500/50 outline-none resize-none font-sans tabular-nums text-sm"
+              className="w-full h-28 md:h-32 bg-black/30 border border-white/10 rounded-xl p-4 text-white placeholder:text-gray-400 focus:border-emerald-500/50 outline-none resize-none font-sans tabular-nums text-sm"
             />
             <p id="weekend-duty-dates-help" className="text-xs text-gray-400 mt-2">쉼표(,)나 엔터로 구분</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
@@ -272,7 +272,7 @@ export default function WeekendDutyGame() {
               value={peopleInput}
               onChange={e => setPeopleInput(e.target.value)}
               placeholder={"김철수\n이영희\n박지성\n최민준"}
-              className="w-full h-28 md:h-44 bg-black/30 border border-white/10 rounded-xl p-4 text-white placeholder:text-gray-400 focus:border-sky-500/50 outline-none resize-none font-sans tabular-nums text-sm"
+              className="w-full h-28 md:h-32 bg-black/30 border border-white/10 rounded-xl p-4 text-white placeholder:text-gray-400 focus:border-sky-500/50 outline-none resize-none font-sans tabular-nums text-sm"
             />
             <p id="weekend-duty-people-help" className="text-xs text-gray-400 mt-2">쉼표(,)나 엔터로 구분</p>
           </div>

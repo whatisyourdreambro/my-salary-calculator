@@ -20,7 +20,7 @@ import { peopleKorean, salaryPageAmount, unbroken } from "@/lib/salaryRankText";
 
 const { year, filers } = OFFICIAL_WAGE_STATS;
 const QUICK = [1, 5, 10, 20, 30, 50];
-const mineLink = "flex min-h-12 items-center justify-center rounded-2xl bg-electric px-4 text-center font-bold text-white hover:opacity-90";
+const mineLink = "flex min-h-12 items-center justify-center rounded-2xl bg-electric px-2 text-center text-sm font-bold text-white hover:opacity-90 min-[360px]:px-4 min-[360px]:text-base";
 const row = (top: number) => [`상위 ${top}%`, `약 ${formatManwonKorean(salaryAtTop(top))}`, `약 ${formatManwonKorean(grossAtTop(top))}`];
 
 /** 막대로 고른 연봉의 자리 — 10% 부터는 1%, 그 안은 0.1% 단위로 */

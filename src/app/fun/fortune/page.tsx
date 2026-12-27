@@ -208,12 +208,12 @@ export default function FortunePage() {
  <label className="flex items-center gap-2 text-sm font-medium text-faint-blue">
  <Calendar size={16} /> 생년월일
  </label>
- <div className="grid grid-cols-3 gap-2">
+ <div className="grid grid-cols-[1.35fr_1fr_1fr] gap-2">
  <select
  aria-label="생년"
  value={year}
  onChange={(e) => setYear(Number(e.target.value))}
- className="bg-secondary/60 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
+ className="min-w-0 rounded-xl border border-canvas bg-secondary/60 px-1 py-3 text-center text-base outline-none focus:border-primary min-[360px]:px-3"
  >
  {YEARS.map(y => <option key={y} value={y}>{y}년</option>)}
  </select>
@@ -221,7 +221,7 @@ export default function FortunePage() {
  aria-label="생월"
  value={month}
  onChange={(e) => setMonth(Number(e.target.value))}
- className="bg-secondary/60 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
+ className="min-w-0 rounded-xl border border-canvas bg-secondary/60 px-1 py-3 text-center text-base outline-none focus:border-primary min-[360px]:px-3"
  >
  {MONTHS.map(m => <option key={m} value={m}>{m}월</option>)}
  </select>
@@ -229,7 +229,7 @@ export default function FortunePage() {
  aria-label="생일"
  value={day}
  onChange={(e) => setDay(Number(e.target.value))}
- className="bg-secondary/60 border border-canvas rounded-xl px-3 py-3 text-center outline-none focus:border-primary"
+ className="min-w-0 rounded-xl border border-canvas bg-secondary/60 px-1 py-3 text-center text-base outline-none focus:border-primary min-[360px]:px-3"
  >
  {Array.from({ length: maxDay }, (_, i) => i + 1).map(d => <option key={d} value={d}>{d}일</option>)}
  </select>

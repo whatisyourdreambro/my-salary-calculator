@@ -70,9 +70,10 @@ export default function PublicPayRanking({ rows }: { rows: readonly PublicPayRow
           {shown.map(({ row: [name, type, place, entry, net, average, tenure, href, bonus], rank }, index) => (
             <tr key={name} hidden={index >= limit} data-ms-quiet="">
               <td>{index < limit && <RowBar value={((by === "entry" ? entry : average) ?? 0) / most} />}{rank}</td>
-              <th scope="row">{href ? <Link href={href}>{name}</Link> : name}<small>{`${PUBLIC_PAY_KINDS[type]}${place && ` · ${place}`}`}</small></th>
-              <td>{entry === null ? "-" : `${formatManwonKorean(entry)}${bonus ? "*" : ""}`}{net !== null && <small>{`세후 월 ${net}만원`}</small>}</td>
-              <td>{formatManwonKorean(average)}{tenure !== null && <small>{`근속 ${tenure}년`}</small>}</td>
+              {/* 좁은 화면에서는 긴 이름을 나누고 금액을 한 줄로 지킨다 — 320px 에서 표가 화면 밖으로 넘쳤다 */}
+              <th scope="row" className="max-[389px]:!break-all">{href ? <Link href={href}>{name}</Link> : name}<small>{`${PUBLIC_PAY_KINDS[type]}${place && ` · ${place}`}`}</small></th>
+              <td className="whitespace-nowrap">{entry === null ? "-" : `${formatManwonKorean(entry)}${bonus ? "*" : ""}`}{net !== null && <small>{`세후 월 ${net}만원`}</small>}</td>
+              <td className="whitespace-nowrap">{formatManwonKorean(average)}{tenure !== null && <small>{`근속 ${tenure}년`}</small>}</td>
             </tr>
           ))}
         </tbody>
