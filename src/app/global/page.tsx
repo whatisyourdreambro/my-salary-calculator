@@ -133,7 +133,7 @@ const TOPIC_LINKS: readonly { href: string; label: string }[] = [
 /** 나라 이름으로 바로 가는 목록 — PC 는 순위 표 왼쪽, 휴대폰은 마지막 광고 아래 */
 function JumpNav({ className }: { className?: string }) {
   const items =
-    "flex flex-wrap gap-2 text-sm [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center [&_a]:rounded-full [&_a]:border [&_a]:border-border [&_a]:bg-card [&_a]:px-3 " +
+    "flex flex-wrap gap-2 text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center lg:[&_a]:min-h-9 [&_a]:rounded-full [&_a]:border [&_a]:border-border [&_a]:bg-card [&_a]:px-3 " +
     "[&_a]:text-inherit [&_a]:no-underline [&_a]:transition-colors [&_a:hover]:border-electric [&_a:hover]:text-electric";
   return (
     <nav aria-label="나라별로 바로 가기" className={className}>
