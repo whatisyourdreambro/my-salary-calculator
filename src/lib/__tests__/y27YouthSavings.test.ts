@@ -232,9 +232,10 @@ describe("4) 제목·설명·카드·링크·출처", () => {
     const urls = [...full.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]);
     expect(urls.length).toBeGreaterThanOrEqual(18);
     expect(new Set(urls).size).toBe(urls.length);
+    expect(urls.filter((url) => !url.startsWith("https://"))).toEqual([]);
     for (const url of urls) {
       expect(new URL(url.replace(/&amp;/g, "&")).hostname, url).toMatch(
-        /^(www\.fsc\.go\.kr|www\.law\.go\.kr|www\.opm\.go\.kr|www\.bok\.or\.kr|www\.mohw\.go\.kr|portal\.kfb\.or\.kr|www\.kakaobank\.com|fill4young\.kinfa\.or\.kr|noti\.kinfa\.or\.kr|biz\.sbs\.co\.kr|www\.nwtnews\.co\.kr|www\.pinpointnews\.co\.kr)$/,
+        /^(www\.fsc\.go\.kr|www\.law\.go\.kr|www\.opm\.go\.kr|www\.bok\.or\.kr|www\.mohw\.go\.kr|portal\.kfb\.or\.kr|www\.kakaobank\.com|fill4young\.kinfa\.or\.kr|noti\.kinfa\.or\.kr|biz\.sbs\.co\.kr|www\.gukjenews\.com|www\.pinpointnews\.co\.kr)$/,
       );
     }
     expect(plain(below)).toContain("2026년 12월 27일 확인");
