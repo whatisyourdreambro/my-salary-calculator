@@ -214,7 +214,7 @@ export default function BonusCalculatorsHubPage() {
                     <Link
                       key={c.slug}
                       href={`/calc/${c.slug}`}
-                      className={`group block rounded-xl border p-4 transition hover:shadow-md ${
+                      className={`group block rounded-xl border px-4 py-3.5 transition hover:shadow-md ${
                         c.badge === "HOT"
                           ? "border-2 border-primary/40 bg-primary/5 hover:bg-primary/10"
                           : "border-canvas-deep bg-white hover:border-primary/40"
@@ -231,14 +231,14 @@ export default function BonusCalculatorsHubPage() {
                           {c.company} 성과급 계산기
                         </span>
                         {c.badge && (
-                          <span className="text-[10px] font-black text-primary border border-primary/40 rounded px-1">
+                          <span className="rounded border border-primary/40 px-1 text-xs font-black leading-4 text-primary">
                             {c.badge}
                           </span>
                         )}
                         <ArrowRight className="w-4 h-4 ml-auto text-faint group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                       </div>
-                      <p className="text-xs text-faint leading-relaxed">{c.hook}</p>
-                      <p className="text-[10px] text-faint-blue mt-1 font-bold">
+                      <p className="text-xs leading-[1.125rem] text-muted-blue">{c.hook}</p>
+                      <p className="mt-1 text-xs font-bold leading-4 text-muted-blue">
                         ⏰ {c.seasonLabel}
                       </p>
                     </Link>
