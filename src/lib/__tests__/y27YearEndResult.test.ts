@@ -196,6 +196,8 @@ describe("구조화 데이터, 바로 가기, 광고 자리", () => {
     const shown = [...body.matchAll(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>\s*<\/details>/g)].map(([, q, a]) => [plain(q), plain(a)]);
     expect(shown).toHaveLength(6);
     expect(faq.mainEntity.map((q: { name: string; acceptedAnswer: { text: string } }) => [q.name, q.acceptedAnswer.text])).toEqual(shown);
+    // 다 펼쳐도 종전 쪽(질문 넷)보다 광고가 내려가지 않게 답을 짧게 둔다 — 자세한 것은 마지막 광고 아래 (docs/ad-experiments.md 2026-12-27)
+    for (const [q, a] of shown) expect(a.length, q).toBeLessThanOrEqual(140);
   });
 
   it("바로 가기는 글 안에 있는 자리만 가리킨다", () => {

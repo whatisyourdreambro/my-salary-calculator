@@ -52,11 +52,11 @@ function TextTable({ caption, head, rows }: { caption: string; head: string[]; r
         <tbody>
           {rows.map((row) => (
             <tr key={row[0]} className="border-t border-canvas-200 align-top">
-              <th scope="row" className="border-0 bg-transparent px-4 py-2 text-left text-sm font-bold text-navy">
+              <th scope="row" className="border-0 bg-transparent px-4 py-2 text-left text-sm font-bold text-navy sm:whitespace-nowrap">
                 {row[0]}
               </th>
               {row.slice(1).map((cell, i) => (
-                <td key={i} className="border-0 px-4 py-2 text-muted-blue tabular-nums">
+                <td key={i} className="border-0 px-4 py-2 text-sm text-muted-blue tabular-nums">
                   {cell}
                 </td>
               ))}
