@@ -187,7 +187,7 @@ export default function EarnedIncomeCreditContent({ children }: { children?: Rea
       <span className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-blue text-sm">만원</span>
      </div>
      <p className="px-1 text-xs text-muted-blue">
-      {won(rule.maxIncome)}만원 미만이면 대상, {won(rule.peakStart)}~{won(rule.peakEnd)}만원이면 최대액. 3.3%를 떼는 일이면 떼기 전 금액의 <span className="whitespace-nowrap">90%를</span> 넣으세요.
+      {won(rule.maxIncome)}만원 미만이면 대상, {won(rule.peakStart)}~{won(rule.peakEnd)}만원이면 최대. 3.3%를 떼면 떼기 전 금액의 <span className="whitespace-nowrap">90%를</span> 넣으세요.
      </p>
     </div>
 
