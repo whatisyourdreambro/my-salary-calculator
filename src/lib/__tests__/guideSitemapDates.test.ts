@@ -344,7 +344,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "salary-negotiation-real-scripts-2026": ["a10fd9b0d4260d24", "2026-12-26"],
   "salary-negotiation-script-2026": ["6ff81b8788e98bb3", "2026-12-27"],
   "salary-negotiation-secret": ["34e90b10005192b5", "2026-12-26"],
-  "youth-jump-account-2026": ["c50d7e9b37cef742", "2026-12-27"],
+  "youth-jump-account-2026": ["e00d626e5d3f5103", "2026-12-27"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);
