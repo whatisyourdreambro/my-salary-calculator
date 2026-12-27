@@ -24,6 +24,8 @@ vi.mock("@/components/ShareSection", () => ({ default: () => null }));
 
 import EarnedIncomeCreditPage, { metadata } from "@/app/earned-income-credit/page";
 import { EITC_DEFAULT_YEAR, EITC_HOUSEHOLDS, EITC_RULES, eitcDecide, eitcResult, eitcTableAmount, type EitcHousehold, type EitcYear } from "@/lib/eitc";
+import { koGuides } from "@/lib/guidesContent";
+import { guideSupplements } from "@/lib/guides/supplements";
 import urlLedger from "../../../scripts/url-ledger.snapshot.json";
 import table11 from "./fixtures/eitcTable11-2025.json";
 
@@ -130,6 +132,26 @@ describe("3) 화면", () => {
     expect(t).toContain("3월·5월 신청은 2026년, 9월은 2027년 소득으로 계산합니다");
     // 이 안내가 334~347px 에서 세 줄이 되면 결과가 한 줄인 상태(소득 초과·빈칸)에서 그 아래 광고가 2.8px 내려간다(2026-12-27 실측)
     expect(t).toContain("2,200만원 미만이면 대상, 400~900만원이면 최대. 3.3%를 떼면 떼기 전 금액의 90%를 넣으세요");
+    // 자격 요건의 예외: 부모의 부양자녀는 신청하지 못하고(제100조의3 제2항 제3호), 외국인도 배우자나 부양자녀가 한국 국적이면 된다(같은 항 제2호)
+    for (const s of ["연령 요건 나이 제한 없음 (부모의 부양자녀는 제외)", "국적 요건 본인, 배우자, 부양자녀 중 한 명이 한국 국적", "2026년 소득은 2027년 11월 30일까지. 95%만 받습니다"]) expect(t, s).toContain(s);
+  });
+
+  it("2027년 소득을 고르면 원천징수 비율(2.2%), 늦은 신청의 마감, 신청하는 때가 함께 바뀐다", () => {
+    // 소득세법 제129조 제1항 제3호(법률 제22151호, 부칙 제16조): 2027년 1월 1일 지급분부터 2% + 지방소득세 0.2%
+    const src = readFileSync(resolve(process.cwd(), "src/app/earned-income-credit/EarnedIncomeCreditContent.tsx"), "utf8").replace(/\r\n/g, "\n");
+    expect(src).toContain('const WITHHELD: Record<EitcYear, string> = { 2026: "3.3%", 2027: "2.2%" };');
+    expect(src).toContain("만원이면 최대. {WITHHELD[year]}를 떼면 떼기 전 금액의 <span");
+    // 2027년 소득의 정기 마감은 2028-05-31(수), 그 다음 날부터 6개월 = 2028-11-30(목)
+    expect(src).toContain("<p>{year}년 소득은 {year + 1}년 11월 30일까지. 95%만 받습니다.</p>");
+    for (const [iso, day] of [["2027-05-31", 1], ["2027-11-30", 2], ["2028-05-31", 3], ["2028-11-30", 4]] as const) expect(new Date(`${iso}T00:00:00Z`).getUTCDay(), iso).toBe(day);
+    // 5월 신청은 9월 신청 대신 고르는 것 — 세 금액을 더해 읽지 않게 '또는'을 붙인다
+    expect(src).toContain('const OR = "또는 ";');
+    expect(src).toContain("[`${OR}2028년 5월 신청`, amount]");
+  });
+
+  it("'최대 지급' 칸이 휴대폰에서 옆으로 밀려 숨지 않게 좁은 화면의 여백을 줄인다(종전에는 377px 부터 보였다)", () => {
+    expect(above).toContain("max-[379px]:[&_:is(td,th)]:!px-0.5");
+    expect(above).toContain("max-[344px]:[&_:is(td,th)]:!text-xs");
   });
 
   it("광고는 종전과 같은 다섯 곳, 같은 순서다. 긴 글은 모두 마지막 광고 아래", () => {
@@ -163,6 +185,9 @@ describe("3) 화면", () => {
       "2026년에 1,400만원을 번 단독가구는 101만 6천원, 둘이 합쳐 3,900만원을 번 맞벌이 부부는 61만 2천원 을 받습니다. 2027년에 같은 돈을 벌면 127만 1천원과 137만 7천원입니다",
       "9월을 놓쳤으면 이듬해 3월이나 5월에 신청하세요. 금액은 깎이지 않습니다",
       "1,260만원으로 보아 2026년 소득분이 119만 4천원입니다", // 3.3% 는 떼기 전 금액의 90%
+      "2027년에 받는 돈은 대부분 2.2%를 떼지만 셈은 같습니다. 보험 모집, 방문판매, 음료 배달, 의료 용역은 2027년에도 3.3%입니다", // 소득세법 제129조 제1항 제3호
+      "가게를 하거나 2.2%(일부는 3.3%)를 떼고 받은 돈이 있으면 9월에 신청해도 이듬해 5월에 신청한 것으로 보고 8~9월에 줍니다", // 제100조의6 제3항
+      "2026년에 1,400만원을 번 단독가구라면 이렇습니다", // 놓쳤을 때의 표 — 어느 해 소득인지
       "따로 330만원, 부부이면 317만 8천원입니다. 2027년 소득은 어느 쪽이든 360만원입니다",
       "1,400만원 단독가구는 25만 5천원, 2,400만원 홑벌이는 48만 6천원, 3,900만원 맞벌이는 76만 5천원을 더 받습니다",
       "단독 183만원, 홑벌이 266만원, 맞벌이 합계 366만원을 넘지 않아야 합니다. 2027년에는 216만원, 308만원, 433만원입니다",
@@ -171,6 +196,9 @@ describe("3) 화면", () => {
     // 반기: 444,850 + 826,150 = 1,271,000
     for (const s of ["2027년 12월 444,850원", "2028년 6월 826,150원", "합계 1,271,000원 1,271,000원"]) expect(text, s).toContain(s);
     expect(444_850 + 826_150).toBe(1_271_000);
+    // 2026년 9월에 이미 신청해 12월 17일에 35%를 받은 사람 — 355,600 + 660,400 = 1,016,000
+    expect(text).toContain("2026년에 달마다 고르게 벌어 1,400만원이 된 단독가구가 2026년 9월에 신청했다면 12월에 355,600원, 2027년 6월에 660,400원입니다");
+    expect(355_600 + 660_400).toBe(1_016_000);
   });
 
   it("계산식 — 법 제100조의5 제1항의 표와 같고, 보기의 금액이 산정표로 이어진다", () => {
@@ -188,18 +216,21 @@ describe("3) 화면", () => {
 
   it("달력 — 9월은 추석(15일) 때문에 17일까지, 지난 지급일", () => {
     expect(new Date(Date.UTC(2027, 8, 17)).getUTCDay()).toBe(5);
-    for (const s of ["9월 1~17일 2027년 12월 말 12월 17일 12월 18일", "3월 1~15일 2026년 6월 30일 6월 25일 6월 26일", "5월 1~31일 2026년 9월 30일 8월 27일 8월 28일", "연휴가 끝난 17일(금)까지로 늘어납니다", "2027년 1월 15일에 받을 예정입니다"]) expect(text, s).toContain(s);
+    expect(text).toContain("3월과 5월은 2026년 소득분이라 종전 금액이고, 9월은 2027년 소득분이라 오른 금액(단독 180만원, 홑벌이 310만원, 맞벌이 360만원까지)입니다");
+    for (const s of ["9월 1~17일 2027년 12월 말 12월 17일 12월 18일", "3월 1~15일 2026년 6월 30일 6월 25일 6월 26일", "5월 1~31일 2026년 9월 30일 8월 27일 8월 28일", "연휴가 끝난 17일(금)까지로 늘어납니다", "2026년 11월에 늦게 신청한 사람의 지급 예정일은 2027년 1월 15일입니다"]) expect(text, s).toContain(s);
   });
 
   it("가구 구분 — 답부터, 예외와 함께", () => {
     for (const s of [
       "신청할 수 있습니다. 부모님이 버는 돈은 보지 않지만 재산은 합칩니다. 한집에 살면 세대를 나눴어도 합치고",
-      "받을 수 있습니다. 하루 일하고 받은 일당도, 3.3%를 떼고 받은 돈도 됩니다",
+      "받을 수 있습니다. 하루 일하고 받은 일당도, 3.3%나 2.2%를 떼고 받은 돈도 됩니다",
+      "나이 제한은 없지만, 18세 미만이고 부모의 부양자녀면 본인은 신청하지 못합니다", // 제100조의3 제2항 제3호
+      "같이 사는 부모나 자녀가 중증장애인이면 나이를 보지 않습니다", // 제100조의3 제5항 제2호 나목 3) 단서, 제100조의4 제1항 제2호 단서
       "사업자등록이 없는 사장이나 부모님에게 받은 월급은 장려금을 셈하는 소득에서 빠집니다",
       "그해에 일해서 번 돈이 있으면 신청할 수 있습니다. 퇴직금, 실업급여, 육아휴직 급여는 소득에 넣지 않습니다",
       "12월 31일에 다니는 회사의 월급이 평균 500만원 이상이면",
       "2026년 소득은 1956년 12월 31일까지 태어난 분을 70세 이상으로 봅니다",
-      "70세 이상 부모와 산다 홑벌이* 본인 본인과 부모",
+      "70세 이상 부모와 산다 홑벌이\u2060* 본인 본인과 부모", // 좁은 칸에서 별표만 다음 줄로 떨어지지 않게 붙인다
     ]) expect(text, s).toContain(s);
   });
 });
@@ -225,6 +256,14 @@ describe("4) 제목·출처·나눠 맡은 물음", () => {
     expect(new Set(urls).size).toBe(urls.length);
     for (const url of urls) expect(new URL(url).hostname, url).toMatch(/^(www\.law\.go\.kr|www\.nts\.go\.kr|call\.nts\.go\.kr|m\.korea\.kr|www\.taxtimes\.co\.kr|www\.asiae\.co\.kr|www\.ajunews\.com)$/);
     expect(text).toContain("(2026년 12월 27일 확인)");
+  });
+
+  it("가이드(신청기간·지급일)와 같은 문장을 쓰지 않는다 — 같은 물음에 두 쪽이 같은 말로 답하면 검색에서 서로 겨룬다", () => {
+    const slug = "earned-income-credit-2026";
+    const guide = `${koGuides.find((g) => g.slug === slug)!.content}\n${guideSupplements[slug]}`;
+    const sentences = (s: string) => new Set(plain(s.replace(/<\/?(?:strong|a|em|span|b|wbr)\b[^>]*>/g, "").replace(/<[^>]+>/g, " . ")).split(/(?<=[.?])\s+/).map((x) => x.replace(/[\s.]/g, "")).filter((x) => x.length >= 14));
+    const mine = sentences(html);
+    expect([...sentences(guide)].filter((s) => mine.has(s))).toEqual([]);
   });
 
   it("금액을 셈하는 곳은 한 곳(src/lib/eitc.ts)이다 — 계산기와 글에 기준 금액을 손으로 적지 않는다", () => {

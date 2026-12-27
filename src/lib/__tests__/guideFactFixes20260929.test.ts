@@ -203,7 +203,7 @@ describe("2026-09-29 보강 섹션 — 정본 보간·FAQ", () => {
   it("근로장려금: 상반기분(9월) 신청자는 3월과 5월에 따로 신청하지 않는다", () => {
     const body = bySlug("earned-income-credit-2026").content;
     const html = guideSupplements["earned-income-credit-2026"];
-    expect(body).toContain("2026년 9월에 신청했다면 둘 다 하지 않아도 됩니다");
+    expect(body).toContain("2026년 9월에 신청했으면 3월과 5월은 안 해도 되고, 놓쳤으면 둘 중 한 번만 하면 한 해치를 다 받습니다");
     expect(html).toContain("<h2>9월에 신청했는데 12월에 안 나왔다면</h2>\n<p>다시 신청하지 않아도 됩니다. 국세청이 6월에 2026년 소득과 재산으로 다시 심사합니다.");
     expect(html).not.toContain("3월 하반기분 신청 뒤");
   });

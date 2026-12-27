@@ -163,7 +163,8 @@ describe("benefit pages keep the verified facts that the FAQ now states", () => 
 
   it("근로장려금 기한 후 신청 감액은 5% (10% 아님)", () => {
     const body = render(EarnedIncomeCreditPage);
-    expect(body).toContain("지급액의 5% 감액 적용");
+    // 2026-12-27: 어느 해 소득의 마감인지 함께 적는다(고른 소득 연도를 따라 바뀐다)
+    expect(body.replace(/<!-- -->/g, "")).toContain("2026년 소득은 2027년 11월 30일까지. 95%만 받습니다.");
     expect(body).not.toMatch(/10%\s*(?:가\s*)?감액/);
   });
 

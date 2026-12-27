@@ -2273,7 +2273,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1833
+  "contentChars": 1938
  },
  {
   "slug": "national-pension-strategy-2026",

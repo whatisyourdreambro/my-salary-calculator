@@ -57,10 +57,16 @@ const ZONE_LABEL: Record<EitcZone, string> = {
 
 const won = (v: number) => Math.round(v).toLocaleString("ko-KR");
 
+/** 사업소득에서 미리 떼는 비율 — 2027년 1월 1일 지급분부터 2.2%(소득세법 제129조 제1항 제3호, 법률 제22151호 부칙 제16조). 3.3%가 남는 일은 EitcArticle 에 적는다 */
+const WITHHELD: Record<EitcYear, string> = { 2026: "3.3%", 2027: "2.2%" };
+
+/** 셋 가운데 하나를 고르는 줄의 앞말 — 360px 보다 좁으면 줄이 나뉘어 화면 낭독기에만 들린다 */
+const OR = "또는 ";
+
 /** 언제 신청하면 언제 얼마를 받나 — 2026년 소득은 2027년에, 2027년 소득은 2027년 9월부터 신청한다. 화살표가 있는 줄에는 '지급'이 붙는다(360px 부터) */
 function schedule(year: EitcYear, { amount, late, december }: { amount: number; late: number; december: number }): [label: string, won: number][] {
  if (year === 2026) return [["3월 신청 → 6월", amount], ["5월 신청 → 8~9월", amount], ["6~11월 신청(95%)", late]];
- const may: [string, number] = ["2028년 5월 신청", amount];
+ const may: [string, number] = [`${OR}2028년 5월 신청`, amount];
  // 12월 몫(35%)이 15만원이 안 되면 12월에는 지급하지 않고 이듬해 6월에 한꺼번에 준다
  return december ? [["9월 신청 → 12월 35%", december], ["2028년 6월 나머지", amount - december], may] : [["9월 신청 → 이듬해 6월", amount], may];
 }
@@ -90,8 +96,8 @@ const APPLY_STEPS = [
 
 const COMMON_CHECKS = [
  { label: "재산 요건", value: "6월 1일 기준 가구원 합산 2억 4천만원 미만" },
- { label: "연령 요건", value: "나이 제한 없음" },
- { label: "국적 요건", value: "대한민국 국적 (또는 국적자와 혼인한 외국인)" },
+ { label: "연령 요건", value: "나이 제한 없음 (부모의 부양자녀는 제외)" },
+ { label: "국적 요건", value: "본인, 배우자, 부양자녀 중 한 명이 한국 국적" },
 ];
 
 // FAQ 는 faq.ts 단일 소스 — page.tsx 의 FAQPage JSON-LD 와 같은 배열 (B15 META-02)
@@ -187,7 +193,7 @@ export default function EarnedIncomeCreditContent({ children }: { children?: Rea
       <span className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-blue text-sm">만원</span>
      </div>
      <p className="px-1 text-xs text-muted-blue">
-      {won(rule.maxIncome)}만원 미만이면 대상, {won(rule.peakStart)}~{won(rule.peakEnd)}만원이면 최대. 3.3%를 떼면 떼기 전 금액의 <span className="whitespace-nowrap">90%를</span> 넣으세요.
+      {won(rule.maxIncome)}만원 미만이면 대상, {won(rule.peakStart)}~{won(rule.peakEnd)}만원이면 최대. {WITHHELD[year]}를 떼면 떼기 전 금액의 <span className="whitespace-nowrap">90%를</span> 넣으세요.
      </p>
     </div>
 
@@ -241,7 +247,11 @@ export default function EarnedIncomeCreditContent({ children }: { children?: Rea
        <dl className="rounded-lg bg-white px-3 py-2.5 text-xs leading-5 break-keep">
         {schedule(year, result).map(([label, value]) => (
          <div key={label} className="flex justify-between gap-2">
-          <dt className="text-muted-blue">{label}{/월$/.test(label) && <span className="max-[359px]:sr-only"> 지급</span>}</dt>
+          <dt className="text-muted-blue">
+           {label.startsWith(OR) && <span className="max-[359px]:sr-only">{OR}</span>}
+           {label.replace(OR, "")}
+           {/월$/.test(label) && <span className="max-[359px]:sr-only"> 지급</span>}
+          </dt>
           <dd className="whitespace-nowrap font-bold tabular-nums text-navy">{won(value)}원</dd>
          </div>
         ))}
@@ -275,7 +285,8 @@ export default function EarnedIncomeCreditContent({ children }: { children?: Rea
      {year}년 소득분 지급 기준
     </h2>
     <div className="overflow-x-auto">
-     <table className="ms-tight-table w-full text-sm border-collapse">
+     {/* 380px 보다 좁은 화면에서 '최대 지급' 칸이 옆으로 밀려 보이지 않던 것을 여백(345px 보다 좁으면 글자도)을 줄여 넣는다. 줄 높이는 그대로거나 낮다 */}
+     <table className="ms-tight-table w-full text-sm border-collapse max-[379px]:[&_:is(td,th)]:!px-0.5 max-[344px]:[&_:is(td,th)]:!text-xs max-[344px]:[&_:is(td,th)]:tracking-[-0.05em]">
       <thead>
        <tr className="bg-canvas text-navy">
         <th className="text-left px-3 py-2.5 rounded-tl-lg font-semibold">가구 유형</th>
@@ -357,7 +368,7 @@ export default function EarnedIncomeCreditContent({ children }: { children?: Rea
     </div>
     <div className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-xs text-amber-800 space-y-1">
      <p className="font-semibold">기한 후 신청 (정기 마감 뒤 6개월)</p>
-     <p>지급액의 5% 감액 적용. 2027년 11월 30일까지 받습니다.</p>
+     <p>{year}년 소득은 {year + 1}년 11월 30일까지. 95%만 받습니다.</p>
     </div>
    </div>
 

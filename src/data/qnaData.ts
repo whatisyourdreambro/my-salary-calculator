@@ -706,7 +706,8 @@ export const qnaData: QnaItem[] = [
     "<strong>신청 방법:</strong> 매년 5월(정기) 또는 3·9월(반기). 홈택스·손택스에서 신청. 자동신청 동의자는 별도 신청 불필요."
    ],
    tip: "부업 소득이 있어도 근로소득이 있으면 신청 가능합니다. 정기 신청을 놓쳤다면 기한 후 신청을 하세요.",
-   action: { text: "근로장려금 가이드", href: "/guides/earned-income-credit-2026" }
+   // 2026-12-27: '얼마나'의 답(소득별 금액)은 계산기 쪽이 맡는다 — 글은 신청기간과 지급일로 새로 썼다
+   action: { text: "근로장려금 계산기", href: "/earned-income-credit" }
   }
  },
  {
