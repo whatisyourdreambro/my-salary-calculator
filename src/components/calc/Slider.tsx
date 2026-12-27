@@ -32,8 +32,9 @@ export default function Slider({ id, describedBy, label, value, min, max, step, 
   const at = Math.min(max, Math.max(min, value || 0));
   return (
     <span className={edge ? "ms-slide ms-edge" : "ms-slide block"} data-ms-hint={hint ? "" : undefined} style={{ "--v": ((at - min) / (max - min)).toFixed(4), "--y": "1.375rem" } as CSSProperties}>
-      {/* autoComplete off: 뒤로 왔을 때 브라우저가 막대 값만 되살려 칸의 숫자와 어긋나지 않게 */}
-      <input id={id} aria-describedby={describedBy} type="range" autoComplete="off" min={min} max={max} step={step} value={at} {...(quiet ? { "aria-hidden": true, tabIndex: -1 } : { "aria-label": id ? undefined : `${label} 막대`, "aria-valuetext": text })} onChange={(event) => onChange(Number(event.target.value))} />
+      {/* ms-focus-inset: 막대 상자는 옆이 잘리므로(overflow clip) 초점 테두리를 안쪽에 그린다.
+          autoComplete off: 뒤로 왔을 때 브라우저가 막대 값만 되살려 칸의 숫자와 어긋나지 않게 */}
+      <input id={id} aria-describedby={describedBy} className="ms-focus-inset" type="range" autoComplete="off" min={min} max={max} step={step} value={at} {...(quiet ? { "aria-hidden": true, tabIndex: -1 } : { "aria-label": id ? undefined : `${label} 막대`, "aria-valuetext": text })} onChange={(event) => onChange(Number(event.target.value))} />
       <span aria-hidden="true" className="ms-slide-line"><i /></span>
       <span aria-hidden="true" className="ms-slide-run"><i /></span>
     </span>
