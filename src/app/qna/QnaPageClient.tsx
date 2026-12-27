@@ -67,10 +67,11 @@ const Entry = memo(function Entry({ item, isActive, fresh, query, tools, load, o
   return (
     <div
       data-qna=""
-      className={`group rounded-3xl border transition-[border-color,background-color,box-shadow] duration-300 overflow-hidden ${
+      // 닫히는 질문의 테두리는 바로 바뀐다(대개 화면 밖이다) — 한꺼번에 움직이는 것을 12개 안으로
+      className={`group rounded-3xl border duration-300 overflow-hidden ${
         isActive
-          ? "bg-card border-primary shadow-xl ring-1 ring-primary/20"
-          : "bg-card/50 border-border hover:border-primary/50 hover:bg-card hover:shadow-lg"
+          ? "transition-[border-color,background-color,box-shadow] bg-card border-primary shadow-xl ring-1 ring-primary/20"
+          : "md:transition-[border-color,background-color,box-shadow] bg-card/50 border-border hover:border-primary/50 hover:bg-card hover:shadow-lg"
       }`}
     >
       <button

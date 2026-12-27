@@ -91,6 +91,8 @@ async function toggle(page) {
   const list = page.locator('#main-content details > summary').filter({ visible: true });
   const count = Math.min(3, await list.count());
   for (let i = 0; i < count; i++) { await list.nth(i).scrollIntoViewIfNeeded(); await list.nth(i).click(); await page.waitForTimeout(650); }
+  // 누른 자리에 마우스가 남아 있으면, 맨 위로 올라간 뒤 그 아래에 온 카드가 '가리킨' 모습(화살표 3px)이 된다 → 비켜 둔다
+  if (count) await page.mouse.move(1, 1);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForTimeout(500);
   return count;
