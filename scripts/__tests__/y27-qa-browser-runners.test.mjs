@@ -34,7 +34,7 @@ const LABELS = {
       '연금저축 납입액', 'IRP·퇴직연금 본인 납입액', '조정할 연금계좌', '일반·특례 기부금 공제대상액'],
   },
   'scripts/qa-focus-input.mjs': {
-    'src/app/fire-calculator/page.tsx': ['시뮬레이션 시작', '다음 단계', '이벤트 추가'],
+    'src/app/fire-calculator/Client.tsx': ['시뮬레이션 시작', '다음 단계', '이벤트 추가'],
     'src/app/calc/bonus-home-plan/Client.tsx': ['가정 바꾸기'],
   },
   'scripts/qa-pages-navigation.mjs': {

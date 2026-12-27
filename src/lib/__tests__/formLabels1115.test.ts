@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-const fire = read("src/app/fire-calculator/page.tsx");
+const fire = read("src/app/fire-calculator/Client.tsx");
 const planner = read("src/app/pro/career-planner/page.tsx");
 
 describe("/fire-calculator inputs have accessible names", () => {

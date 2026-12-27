@@ -11,7 +11,6 @@ const readSrc = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8
 
 describe("motion 토스트는 framer 가 가로 -50% 를 갖는다 (각 파일의 y 20 유지)", () => {
   it.each([
-    "src/app/fire-calculator/page.tsx",
     "src/app/fun/escape-plan/page.tsx",
     "src/app/fun/meme-coin/page.tsx",
   ])("%s", (file) => {

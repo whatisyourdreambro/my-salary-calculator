@@ -20,7 +20,7 @@ import FinancialMBTIPage from "@/app/fun/financial-mbti/page";
 import IQTestClient from "@/app/fun/iq-test/IQTestClient";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-const fireSource = read("src/app/fire-calculator/page.tsx");
+const fireSource = read("src/app/fire-calculator/Client.tsx"); // 2026-12-27 부터 계산기는 Client.tsx
 
 /** 실제 라우트의 계산 함수를 꺼내 실행한다(fireLifeEvents.test.ts 와 같은 방식). 마지막 이름이 돌려줄 함수다. */
 function loadFromPage<T>(source: string, names: string[]): T {
@@ -66,12 +66,42 @@ describe("FIRE 총 수익", () => {
 
 describe("광고를 감싼 결과 상자는 투명·축소 상태로 시작하지 않는다 (BRAND-15)", () => {
   it.each([
-    ["src/app/fire-calculator/page.tsx", /\{step === "result" && result && \([\s\S]*?<motion\.div\s+initial=\{false\}/],
     ["src/app/fun/financial-mbti/page.tsx", /key="result"\s+initial=\{false\}/],
     ["src/app/fun/fortune/page.tsx", /key="result"\s+initial=\{false\}/],
     ["src/app/fun/iq-test/IQTestClient.tsx", /key="result"\s+initial=\{false\}/],
   ])("%s", (file, pattern) => {
     expect(read(file)).toMatch(pattern);
+  });
+});
+
+describe("FIRE 계산기 (2026-12-27 다시 지음)", () => {
+  it("framer-motion 없이, 광고를 품은 상자들은 들어오는 움직임이 없다", () => {
+    expect(fireSource).not.toMatch(/from "framer-motion"|<motion\.|<AnimatePresence/);
+    const at = fireSource.indexOf("<CalcResultAd />");
+    expect(at).toBeGreaterThan(0);
+    // 광고보다 먼저 열리고 광고 뒤에 닫히는 상자 — 계산기 상자, 단계 안쪽 상자, 결과 상자
+    for (const box of ['key="calculator"\n ref={card}\n className="bg-white rounded-[3rem] shadow-2xl border border-canvas overflow-hidden"',
+      'className="px-6 py-8 sm:p-16 relative min-h-[600px] flex items-center"', '<div key="result" className="space-y-12 w-full">']) expect(fireSource.lastIndexOf(box, at), box).toBeGreaterThan(0);
+  });
+  it("성장 곡선의 마지막 점이 결과와 같은 해·같은 목표를 가리킨다(셈을 두 번 하지 않는다)", () => {
+    const inputs = { currentAge: "30", monthlySpending: "3,000,000", currentSavings: "50,000,000", monthlySavings: "1,500,000", salaryGrowthRate: "5", investmentStrategy: "balanced", customReturn: "", retirementIncome: "0", withdrawalRate: "4" };
+    const { yearsToFire, finalAge, finalTargetAmount, totalContributions, line } = loadFireCalculation()(inputs, []) as unknown as Record<string, number> & { line: number[][] };
+    expect([yearsToFire, finalAge]).toEqual([21, 51]);
+    expect(line).toHaveLength(yearsToFire + 1);
+    expect(line[0]).toEqual([50_000_000, 900_000_000, 50_000_000]);
+    const [assets, target, paid] = line[yearsToFire];
+    expect(assets).toBeGreaterThanOrEqual(target);
+    expect([Math.round(target), Math.round(paid)]).toEqual([finalTargetAmount, totalContributions]);
+    expect(line[yearsToFire - 1][0]).toBeLessThan(line[yearsToFire - 1][1]);
+  });
+  it("알림은 가운데에 뜬다(공유 알림과 같은 움직임)", () => {
+    expect(fireSource).toContain('className="share-toast fixed bottom-20 left-1/2 -translate-x-1/2 ');
+  });
+  it("첫 화면에 예시 조건의 답이 글로 있다", () => {
+    const html = renderToStaticMarkup(createElement(FireCalculatorPage));
+    expect(html).toContain('<span class="sr-only">51세</span>');
+    expect(html.match(/type="range"/g)).toHaveLength(2);
+    expect(html).toContain('aria-label="매달 모으는 돈 막대"');
   });
 });
 
