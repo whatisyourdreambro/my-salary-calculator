@@ -40,12 +40,12 @@ export const html = `
 </table>
 <p>자격을 잃는 날은 마지막 근무일의 다음 날이고, 보험료는 그 전날이 있는 달까지 냅니다. 그래서 3월 5일까지만 다녀도 3월분 국민연금과 건강보험료는 한 달 치가 빠집니다. 달 중간에 입사했더라도 국민연금은 원하면 첫 달부터 낼 수 있습니다.</p>
 <h2>무급휴가와 결근은 주휴일도 본다</h2>
-<p>주휴일은 그 주에 일하기로 한 날을 모두 나온 사람에게 유급으로 주는 날입니다. 결근하면 그날뿐 아니라 그 주의 주휴일도 빠질 수 있다고 고용노동부는 답합니다. 그 주를 모두 무급으로 쉬었다면 쉰 근무일에 하루를 더해 계산해 보세요. 연차가 남아 있으면 연차를 쓰는 날은 월급이 줄지 않습니다. 남은 연차는 <a href="/calc/annual-leave-days">연차 개수 계산기</a>에서 셀 수 있습니다.</p>
+<p>주휴일은 그 주에 일하기로 한 날을 모두 나온 사람에게 유급으로 주는 날입니다. 결근하면 그날뿐 아니라 그 주의 주휴일도 빠질 수 있다고 고용노동부는 답합니다. 그 주를 모두 무급으로 쉬었다면 무급 근무일에 하루를 더해 계산해 보세요. 연차가 남아 있으면 연차를 쓰는 날은 월급이 줄지 않습니다. 남은 연차는 <a href="/calc/annual-leave-days">연차 개수 계산기</a>에서 셀 수 있습니다.</p>
 <h2>퇴사했다면 함께 확인할 것</h2>
 <ul>
 <li>마지막 월급과 퇴직금은 퇴사한 날부터 14일 안에 받아야 합니다(근로기준법 제36조)</li>
 <li>쓰지 못한 연차는 <a href="/calc/vacation-pay">연차수당</a>으로 받습니다</li>
-<li>1년 이상 다녔다면 <a href="/tools/finance/severance">퇴직금 계산기</a>에서 퇴직금을 확인하세요</li>
+<li>1년 넘게 일했다면 <a href="/tools/finance/severance">퇴직금 계산기</a>에서 퇴직금을 확인하세요</li>
 </ul>
 <p><em>출처: 고용노동부 빠른인터넷상담 <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202404300256431510306" target="_blank" rel="noopener noreferrer">2024년 4월</a>, <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202408190924565620970" target="_blank" rel="noopener noreferrer">2024년 8월</a>, <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=201312020026251411000" target="_blank" rel="noopener noreferrer">2013년 12월</a> · <a href="https://www.law.go.kr/법령/국민연금법" target="_blank" rel="noopener noreferrer">국민연금법</a> 제17조 · <a href="https://www.law.go.kr/법령/국민건강보험법" target="_blank" rel="noopener noreferrer">국민건강보험법</a> 제69조 · <a href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener noreferrer">근로기준법</a> 제17조·제36조</em></p>
 `;

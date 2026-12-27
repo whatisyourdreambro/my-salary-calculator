@@ -53,9 +53,9 @@ export function prorate({ salary, kind, day, off = 0 }: ProrateInput): ReturnTyp
   const year = Math.floor(day / 10_000), month = Math.floor(day / 100) % 100, date = day % 100;
   const days = new Date(Date.UTC(year, month, 0)).getUTCDate();
   if (!Number.isInteger(day) || year < 2000 || year > 2100 || month < 1 || month > 12 || date < 1 || date > days) return "날짜를 골라 주세요.";
-  if (!Number.isInteger(off)) return "쉰 날은 하루 단위로 넣어 주세요.";
+  if (!Number.isInteger(off)) return "무급 일수는 하루 단위로 넣어 주세요.";
   const [from, to] = kind === "join" ? [date, days] : kind === "leave" ? [1, date] : [1, days];
   const out = prorateSpan(salary, year, month, from, to, off);
-  if (kind === "unpaid" && off === 0) return "무급으로 쉰 근무일을 넣어 주세요.";
-  return out.paid < 0 ? `그 기간에 월급을 치는 날은 ${out.paid + off}일입니다. 쉰 날을 줄여 주세요.` : out;
+  if (kind === "unpaid" && off === 0) return "무급 근무일을 넣어 주세요.";
+  return out.paid < 0 ? `그 기간에 월급을 치는 날은 ${out.paid + off}일입니다. 무급 일수를 줄여 주세요.` : out;
 }

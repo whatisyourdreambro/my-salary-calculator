@@ -183,7 +183,8 @@ const TAX: CalculatorDef[] = [
  slug: "earned-income-tax-quick",
  title: "근로소득세 계산기",
  description: "월급에서 떼는 세금, 간이세액표",
- lead: "간이세액표로 월급에서 떼는 근로소득세와 지방소득세를 봅니다.",
+ lead: "간이세액표로 월급에서 떼는 근로소득세를 봅니다.",
+ exact: true,
  seo: {
  // 계산에 쓰는 표가 2026년 3월 1일 지급분부터의 간이세액표다 — 새 표로 바꾸는 커밋에서 함께 고친다
  title: "근로소득세 계산기 2026: 간이세액표 월급별 세금",
@@ -424,7 +425,7 @@ const SALARY: CalculatorDef[] = [
  lead: "시급으로 받는 알바 월급에 주휴수당과 야간수당을 더해 계산합니다.",
  seo: {
  title: "시급 계산기 {year}: 알바 월급, 주휴수당, 3.3% 세금",
- description: "시급과 주 근무시간을 넣으면 한 달 월급이 나옵니다. 주 15시간부터 붙는 주휴수당, 밤 10시 뒤의 야간수당을 더하고 3.3%·2.2%나 4대보험을 뗀 금액까지 계산합니다. 최저시급은 2026년 10,320원, 2027년 10,700원입니다.",
+ description: `시급과 주 근무시간을 넣으면 한 달 월급이 나옵니다. 주 15시간부터 붙는 주휴수당, 밤 10시 뒤의 야간수당을 더하고 3.3%·2.2%나 4대보험을 뗀 금액까지 계산합니다. 최저시급은 2026년 ${MINIMUM_WAGE_2026.hourly.toLocaleString("ko-KR")}원, 2027년 ${MINIMUM_WAGE_2027.hourly.toLocaleString("ko-KR")}원입니다.`,
  },
  exact: true,
  category: "salary",
@@ -713,7 +714,6 @@ const SALARY: CalculatorDef[] = [
  { label: "세금 떼고 받는 돈", value: severance - tax, suffix: "원" },
  { label: "1년에 쌓이는 퇴직금", value: Math.round(monthly), suffix: "원" },
  ],
- note: "근속 1년/주 15시간 이상이면 의무 지급. IRP 이전시 절세 가능.",
  };
  },
  },

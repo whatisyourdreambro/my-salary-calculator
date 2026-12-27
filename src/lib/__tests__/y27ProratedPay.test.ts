@@ -47,8 +47,8 @@ describe("월급 일할계산", () => {
 
   it("없는 날짜와 너무 많은 날은 까닭을 알려 준다", () => {
     expect(run({ day: 20270230 })).toMatchObject({ status: "invalid", note: "날짜를 골라 주세요." });
-    expect(run({ kind: 3, off: 0 }).note).toBe("무급으로 쉰 근무일을 넣어 주세요.");
-    expect(run({ off: 20 }).note).toBe("그 기간에 월급을 치는 날은 18일입니다. 쉰 날을 줄여 주세요.");
+    expect(run({ kind: 3, off: 0 }).note).toBe("무급 근무일을 넣어 주세요.");
+    expect(run({ off: 20 }).note).toBe("그 기간에 월급을 치는 날은 18일입니다. 무급 일수를 줄여 주세요.");
     expect(prorate({ salary: 3_000_000, kind: "leave", day: 20280229 })).toMatchObject({ worked: 29, days: 29 }); // 윤년
   });
 
