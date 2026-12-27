@@ -29,7 +29,7 @@ const fit = (text: string): CSSProperties | undefined => (text.length > 7 ? { fo
 function DayRoad({ session, now, time, span }: { session: WorkSession; now: number; time: (at: number) => string; span: (ms: number) => string }) {
   const end = session.endAt ?? session.scheduledEndAt;
   const part = (at: number) => Math.min(1, Math.max(0, (at - session.startAt) / (end - session.startAt || 1)));
-  const left = end - now;
+  const left = end - Math.max(now, session.startAt);
   return <div className={styles.day}>
     <div aria-hidden="true" className={styles.road} style={{ "--v": part(now).toFixed(4) } as CSSProperties}>
       <i>{session.breaks.filter((pause) => !pause.paid).map((pause) => <b key={pause.id} style={{ left: `${part(pause.startAt) * 100}%`, width: `${(part(pause.endAt ?? now) - part(pause.startAt)) * 100}%` }} />)}</i>

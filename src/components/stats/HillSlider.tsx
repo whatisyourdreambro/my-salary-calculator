@@ -5,10 +5,10 @@
 //  - 키보드와 화면 읽기 도구는 진짜 range 칸을 쓴다. 값은 연봉(만원)이다.
 import type { CSSProperties, ReactNode } from "react";
 import { slideHand } from "@/components/calc/slideHand";
-import { BIN, CROWD_END, place } from "@/lib/crowd";
+import { CROWD_END, place } from "@/lib/crowd";
 import styles from "./stats.module.css";
 
-/** 막대의 왼쪽 끝(만원) — 언덕의 왼쪽 끝과 같아야 손잡이가 사람 바로 밑에 온다 */
+/** 막대 밑의 눈금 — 언덕의 가로 자리(place)를 그대로 써서 사람 바로 밑에 온다 */
 const TICKS: [manwon: number, text: string][] = [[3_000, "3천만"], [5_000, "5천만"], [7_000, "7천만"], [9_000, "9천만"], [CROWD_END, "1.2억~"]];
 
 interface HillSliderProps {
@@ -36,6 +36,3 @@ export default function HillSlider({ label, value, step = 100, text, onChange, c
     </span>
   );
 }
-
-/** 막대의 한 칸(만원) — 언덕의 한 칸보다 곱다 */
-export const HILL_STEP = BIN / 5;

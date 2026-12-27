@@ -45,7 +45,9 @@
 /* 근무 중 — 회사에서 집까지 걸어가는 하루. --v 는 지난 몫. 무급으로 쉰 시간은 길이 비어 있다 */
 .day { margin-top: 20px; }
 .road { position: relative; height: 42px; margin-inline: 9px; }
-.road > i { position: absolute; inset: auto -9px 0; height: 10px; border-radius: 999px; overflow: hidden; background: linear-gradient(90deg, hsl(var(--primary)) calc(var(--v) * 100%), hsl(var(--primary) / .18) 0); }
+.road > i { position: absolute; inset: auto -9px 0; height: 10px; border-radius: 999px; overflow: hidden; background: hsl(var(--primary) / .18); }
+.road > i::before { content: ""; position: absolute; inset: 0; background: hsl(var(--primary)); clip-path: inset(0 calc((1 - var(--v)) * 100%) 0 0); transition: clip-path 700ms var(--motion-ease); animation: walked 1200ms var(--motion-ease) 240ms backwards; }
+@keyframes walked { from { clip-path: inset(0 100% 0 0); } }
 .road > i > b { position: absolute; inset-block: 0; background: repeating-linear-gradient(-55deg, hsl(var(--card)) 0 4px, hsl(var(--border)) 4px 7px); }
 .road > span { position: absolute; inset: 0 0 8px; translate: calc(var(--v) * 100%) 0; transition: translate 700ms var(--motion-ease); animation: walk 1200ms var(--motion-ease) 240ms backwards; }
 @keyframes walk { from { translate: 0 0; } }
@@ -226,4 +228,4 @@
 @media (max-width: 340px) { .heroStats dd { font-size: 12.5px; } }
 /* 옆의 급여 설정이 더 길 때 남는 자리를 큰 숫자와 길이 나눠 갖는다 */
 @media (min-width: 901px) { .topGrid .hero { display: flex; flex-direction: column; } .topGrid .heroValue { font-size: 84px; } .topGrid .day, .topGrid .begin { margin-block: auto; } .topGrid .road { height: 58px; } .topGrid .walker { left: -14px; width: 28px; height: 46px; } }
-@media (prefers-reduced-motion: reduce) { .button, .beginChoices button, .road > span, .cupFill, .steam, .focusRing .focusArc { transition: none; } .road > span, .breakReceipt[data-open], .turnNext, .turnBack { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .button, .beginChoices button, .road > span, .road > i::before, .cupFill, .steam, .focusRing .focusArc { transition: none; } .road > span, .road > i::before, .breakReceipt[data-open], .turnNext, .turnBack { animation: none; } }
