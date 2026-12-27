@@ -166,7 +166,7 @@ export default function HomeLoanSimulator() {
  <svg viewBox={`0 0 ${loanTerm} 10`} preserveAspectRatio="none" role="img" aria-label={`해마다 갚는 돈에서 원금의 몫: 첫해 ${Math.round(shares[0] * 100)}%, 마지막 해 ${Math.round(shares[loanTerm - 1] * 100)}%`} className="mt-2 h-14 w-full overflow-hidden rounded-lg bg-white/20">
  <path d={`M0 10${shares.map((share, i) => `V${(10 - share * 10).toFixed(2)}H${i + 0.82}V10H${i + 1}`).join("")}Z`} fill="#fff" />
  </svg>
- <p aria-hidden="true" className="mt-1 flex justify-between text-xs text-white/90"><span>첫해</span><span>흰 부분이 원금</span><span>{loanTerm}년째</span></p>
+ <p aria-hidden="true" className="mt-1 flex justify-between text-xs text-white/90"><span>첫해</span><span>밝은 부분이 원금</span><span>{loanTerm}년째</span></p>
  </div>
  )}
  {paymentIncomeRatio !== null && monthlyPayment > 0 && (
