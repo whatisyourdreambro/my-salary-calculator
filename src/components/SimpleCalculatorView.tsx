@@ -344,7 +344,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  </div>
  {/* 칸을 만지기 직전의 답을 적어 둔다 — "11만원 늘었어요"의 기준 */}
  <div onFocusCapture={() => { if (resultValid) setBefore(result); }} onPointerDownCapture={() => { if (resultValid) setBefore(result); }}
- className={`grid gap-x-6 gap-y-7 ${calc.fields.length > 1 ? "sm:grid-cols-2 sm:items-end" : ""}`}>
+ className={`grid gap-x-6 gap-y-7 ${calc.fields.length > 1 ? "min-[540px]:grid-cols-2 min-[540px]:items-end" : ""}`}>
  {calc.fields.map((field, index) => {
  const { name, label, suffix, min, max, hint, scale } = field;
  const id = `${fieldIdPrefix}${name}`, raw = rawInputs[name] ?? "";
