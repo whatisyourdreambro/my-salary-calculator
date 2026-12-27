@@ -213,6 +213,8 @@ export default function CalcIndexPage() {
  description: c.description,
  category: c.category,
  publishedAt: c.publishedAt,
+ // 이름을 새로 지은 계산기는 다른 이름으로 걸러도 나온다 — "시간외수당"·"일급"·"원천징수" (화면에는 그리지 않는다)
+ ...(c.seo ? { words: c.keywords.join(" ") } : {}),
  })),
  })).filter((g) => g.items.length > 0);
 

@@ -57,6 +57,16 @@ describe("사이트 검색 — 자연스러운 말", () => {
     expect(first(q)).toBe(href);
   });
 
+  // 2026-12-28: 계산기 열 곳의 이름을 새로 지으면서 옛 이름과 다른 이름("시간외수당"·"일급"·"휴일근로수당")으로는 0건이 되었다
+  it.each([
+    ["3.3", "/calc/freelancer-yearly-quick"], ["2.2%", "/calc/freelancer-yearly-quick"], ["알바 세금", "/calc/freelancer-yearly-quick"], ["원천징수 계산기", "/calc/freelancer-yearly-quick"], ["사업소득세", "/calc/freelancer-yearly-quick"],
+    ["알바 월급", "/calc/hourly-to-yearly"], ["시급 연봉", "/calc/hourly-to-yearly"], ["월급 일할계산", "/calc/unpaid-leave-budget"], ["무급휴가", "/calc/unpaid-leave-budget"],
+    ["야간근로수당", "/calc/night-shift-pay-quick"], ["시간외수당", "/calc/overtime-pay-quick"], ["연장근로수당", "/calc/overtime-pay-quick"], ["초과근무수당", "/calc/overtime-pay-quick"],
+    ["휴일근로수당", "/calc/weekend-pay-quick"], ["주말수당", "/calc/weekend-pay-quick"], ["일급", "/calc/daily-pay"], ["일용직", "/calc/daily-pay"], ["직원 비용", "/calc/employee-cost-quick"], ["갑근세", "/calc/earned-income-tax-quick"],
+  ])("새로 지은 이름에 없는 말 '%s' → %s 가 첫 결과", (q, href) => {
+    expect(first(q)).toBe(href);
+  });
+
   it("짧은 영문은 다른 낱말의 가운데에 걸리지 않는다", () => {
     const hrefs = (q: string) => searchEntries(q, 10).map((e) => e.href);
     expect(hrefs("TAI")).not.toContain("/salary-db/kt-research");
