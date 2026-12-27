@@ -21,7 +21,9 @@ import { buildPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, datasetLd, articleLd, faqLd } from "@/lib/structuredData";
 import PublishedMeta from "@/components/PublishedMeta";
+import ReadingProgressBar from "@/components/guides/ReadingProgressBar";
 import CitationCopyButton from "@/components/CitationCopyButton";
+import { Medal, RowBar } from "@/components/motion/RowBar";
 import { InArticleAd, GuideMidAd, HomeTopAd, MultiplexAd } from "@/components/AdPlacement";
 import { CITATION_POLICY_URL, DART_CITATION, reportDataUrls } from "../_lib/reportDatasetMeta";
 import { formatManwonKorean } from "@/lib/manwonFormat";
@@ -44,6 +46,7 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 const top1 = dartTop100[0];
+const topIndustry = Math.max(...dartIndustryRows.map((row) => row.weightedAvgManwon));
 const heroQuote = `머니샐러리가 금융감독원 전자공시(DART) 사업보고서 ${stats.companyCount.toLocaleString("ko-KR")}곳의 '직원 등의 현황'을 전수 집계한 결과, ${stats.rankYear}년 평균연봉 1위는 ${top1.nameKo}(${formatManwonKorean(top1.avgSalaryManwon)})로 나타났다.`;
 const statQuote = `공시 기준 ${stats.companyCount.toLocaleString("ko-KR")}개사 직원 ${Math.round(stats.totalEmployees / 10000).toLocaleString("ko-KR")}만여 명의 ${stats.rankYear}년 평균연봉은 ${formatManwonKorean(stats.weightedAvgManwon)}(직원 수 가중), 회사 기준 중앙값은 ${formatManwonKorean(stats.medianManwon)}이었다.`;
 
@@ -73,9 +76,17 @@ const faqs = [
   },
 ];
 
+/** 따라오는 목차(ReadingBar) — id 와 제목은 아래 h2 와 같다 */
+const STOPS = [
+  { id: "top100-heading", text: `평균연봉 TOP 100 — ${stats.rankYear} 사업보고서 기준`, table: true },
+  { id: "industry-heading", text: "업종별 공시 평균연봉 — 직원 수 가중", table: true },
+  { id: "method-heading", text: "방법론 · 신뢰 등급" },
+  { id: "faq-heading", text: "자주 묻는 질문" },
+];
+
 export default function ListedAvgSalaryTop100Report() {
   return (
-    <main className="w-full bg-canvas min-h-screen pb-20">
+    <main data-reading="" className="w-full bg-canvas min-h-screen pb-20">
       <JsonLd
         data={[
           breadcrumbLd([
@@ -114,7 +125,7 @@ export default function ListedAvgSalaryTop100Report() {
       {/* Hero */}
       <section className="relative pt-28 pb-10 text-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-primary/10 -z-10" />
-        <div className="max-w-3xl mx-auto px-4">
+        <div data-ms-enter="each" className="max-w-3xl mx-auto px-4">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-electric/20 text-electric font-bold text-sm mb-6">
             <BarChart3 className="w-4 h-4" />
             <span>머니샐러리 데이터 리포트 — DART 공시 전수 분석</span>
@@ -171,8 +182,9 @@ export default function ListedAvgSalaryTop100Report() {
             급여총액÷연말 직원 수(등기임원 제외) 산정 기준. 회사명을 누르면 직급별 연봉·복지
             상세 페이지로 이동합니다(연봉 DB 등재사).
           </p>
-          <div className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
-            <table className="ms-tight-table w-full text-sm border-collapse min-w-[560px]">
+          {/* 줄 뒤의 막대는 1위를 가득으로 본 평균연봉, 1~3위는 메달. 줄을 누르면 복사할 수 있다(data-ms-copy, TableTools) */}
+          <div data-ms-copy="" className="ms-bars ms-more-right overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
+            <table data-ms-still="" className="ms-tight-table w-full text-sm border-collapse min-w-[560px]">
               <caption className="sr-only">
                 {stats.rankYear} 공시 기준 평균연봉 상위 100개사
               </caption>
@@ -187,9 +199,10 @@ export default function ListedAvgSalaryTop100Report() {
               </thead>
               <tbody>
                 {dartTop100.map((row) => (
-                  <tr key={row.corpCode} className="border-b border-canvas-200/60">
-                    <td className="py-2 px-3 font-black tabular-nums text-electric">
-                      {row.rank}
+                  <tr key={row.corpCode} data-ms-scene="" className="border-b border-canvas-200/60">
+                    <td className="relative py-2 px-3 font-black tabular-nums text-electric">
+                      <RowBar value={row.avgSalaryManwon / top1.avgSalaryManwon} />
+                      <Medal rank={row.rank} />
                     </td>
                     <td className="py-2 px-3 font-bold">
                       {row.companyId ? (
@@ -243,8 +256,8 @@ export default function ListedAvgSalaryTop100Report() {
             공시 기업 {DART_INDUSTRY_MIN_COMPANIES}곳 이상 업종만 집계. 가중 평균이라
             대형사 비중이 반영됩니다.
           </p>
-          <div className="overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
-            <table className="ms-tight-table w-full text-sm border-collapse min-w-[560px]">
+          <div data-ms-copy="" className="ms-bars ms-more-right overflow-x-auto rounded-2xl border border-canvas-200 bg-white">
+            <table data-ms-still="" className="ms-tight-table w-full text-sm border-collapse min-w-[560px]">
               <thead>
                 <tr className="border-b-2 border-canvas-200 text-left bg-canvas/50">
                   <th className="py-2.5 px-3 font-bold">업종</th>
@@ -255,8 +268,8 @@ export default function ListedAvgSalaryTop100Report() {
               </thead>
               <tbody>
                 {dartIndustryRows.map((row) => (
-                  <tr key={row.industryId} className="border-b border-canvas-200/60">
-                    <td className="py-2 px-3 font-bold">{row.industryKo}</td>
+                  <tr key={row.industryId} data-ms-scene="" className="border-b border-canvas-200/60">
+                    <td className="relative py-2 px-3 font-bold"><RowBar value={row.weightedAvgManwon / topIndustry} />{row.industryKo}</td>
                     <td className="py-2 px-3 tabular-nums font-bold">
                       {formatManwonKorean(row.weightedAvgManwon)}
                     </td>
@@ -369,7 +382,7 @@ export default function ListedAvgSalaryTop100Report() {
         </div>
 
         {/* FAQ */}
-        <section className="mt-10" aria-labelledby="faq-heading">
+        <section data-reading-end="" className="mt-10" aria-labelledby="faq-heading">
           <h2 id="faq-heading" className="text-2xl font-black text-navy mb-4">
             자주 묻는 질문
           </h2>
@@ -395,6 +408,7 @@ export default function ListedAvgSalaryTop100Report() {
           <HomeTopAd />
         </div>
       </div>
+      <ReadingProgressBar headings={STOPS} />
     </main>
   );
 }

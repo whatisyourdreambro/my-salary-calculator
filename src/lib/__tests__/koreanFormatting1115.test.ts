@@ -49,7 +49,7 @@ vi.mock("@/lib/relatedGuides", () => ({ getRelatedGuides: () => [] }));
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { industryRankings } from "@/lib/salary-data/dartRanking";
 import IndustryRankingPage from "@/app/salary-db/listed/industry/[industryId]/page";
-import { formatRoadmapTick } from "@/app/salary-db/[id]/SalaryRoadmapChart";
+import { ladderLabel } from "@/app/salary-db/[id]/SalaryLadder";
 import SalaryPage from "@/app/salary/[amount]/page";
 
 type Ld = { "@type"?: string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[] };
@@ -98,17 +98,17 @@ describe("(a) 공시 업종 순위 — 회사 이름 뒤 조사", () => {
   }, 20_000);
 });
 
-describe("(b) 회사 로드맵 차트 Y축 눈금", () => {
+describe("(b) 회사 직급 계단의 막대 위 금액", () => {
+  // 2026-12-27 recharts 로드맵 차트(세로축 눈금)를 계단 막대로 바꿨다 — 막대마다 금액을 적는다
   it.each([
-    [150_000_000, "1.5억"],
-    [225_000_000, "2.25억"],
-    [100_000_000, "1억"],
-    [200_000_000, "2억"],
-    [50_000_000, "5천만"],
-    [63_000_000, "6.3천만"],
-    [0, "0"],
-  ])("%i원 → %s", (won, label) => {
-    expect(formatRoadmapTick(won)).toBe(label);
+    [15_000, "1.5억"],
+    [22_500, "2.25억"],
+    [10_000, "1억"],
+    [20_000, "2억"],
+    [5_000, "5,000만"],
+    [6_300, "6,300만"],
+  ])("%i만원 → %s", (manwon, label) => {
+    expect(ladderLabel(manwon)).toBe(label);
   });
 });
 

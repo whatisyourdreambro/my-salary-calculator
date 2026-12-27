@@ -1,206 +1,126 @@
-"use client";
-
-import { companies, type CompanyProfile } from "@/lib/companyData";
-import { ArrowLeft, Trophy } from "lucide-react";
+// /company/compare/[slug] — 두 회사를 한 카드 안에서 맞대결로 보여 준다 (2026-12-27). 서버 컴포넌트.
+// 종전에는 회사 카드가 따로 떨어져 있어 휴대폰에서 두 숫자를 한 화면에 볼 수 없었고, 방사형 차트(recharts, 100KB)는 금액을 적지 않았다.
+// 항목은 그 차트와 같은 다섯 가지다. 큰 쪽이 파란 막대이고, 막대는 가운데에서 바깥으로 달린다(data-ms-scene, layout 의 Scenes).
+import type { CSSProperties } from "react";
+import { ArrowLeft, Crown, Trophy } from "lucide-react";
 import Link from "@/components/AppLink";
-import {
- Radar,
- RadarChart,
- PolarGrid,
- PolarAngleAxis,
- PolarRadiusAxis,
- ResponsiveContainer,
- Tooltip,
- Legend,
-} from "recharts";
+import { vars } from "@/components/motion/RowBar";
+import { companies, type CompanyProfile } from "@/lib/companyData";
 import { formatManwonKorean } from "@/lib/manwonFormat";
-interface ComparisonResultContentProps {
- slug: string;
+
+/** 연차별 연봉 곡선의 마지막 해 ÷ 첫해. 자료가 모자라면 null — 그 항목을 빼고 그린다 */
+function growth(c: CompanyProfile): { times: number; year: number } | null {
+  const points = c.salaryGrowth;
+  if (!points || points.length < 2 || points[0].salary <= 0) return null;
+  const last = points[points.length - 1];
+  return { times: last.salary / points[0].salary, year: last.year };
 }
 
-export default function ComparisonResultContent({ slug }: ComparisonResultContentProps) {
- const [idA, idB] = slug.split("-vs-");
- const companyA = companies.find((c) => c.id === idA);
- const companyB = companies.find((c) => c.id === idB);
+interface Row {
+  label: string;
+  a: number;
+  b: number;
+  text: (value: number) => string;
+}
 
- if (!companyA || !companyB) {
- return (
- <div className="min-h-screen flex items-center justify-center">
- <div className="text-center">
- <h1 className="text-2xl font-bold mb-4">비교할 기업을 찾을 수 없습니다.</h1>
- <Link href="/company/compare" className="text-primary hover:underline">
- 다시 선택하기
- </Link>
- </div>
- </div>
- );
- }
+export default function ComparisonResultContent({ slug }: { slug: string }) {
+  const [idA, idB] = slug.split("-vs-");
+  const companyA = companies.find((c) => c.id === idA);
+  const companyB = companies.find((c) => c.id === idB);
 
- // Normalize data for Radar Chart (0-100 scale)
- const maxSalary = Math.max(companyA.averageSalary, companyB.averageSalary, 15000);
- const maxEntry = Math.max(companyA.entryLevelSalary, companyB.entryLevelSalary, 6000);
- const maxExec = Math.max(companyA.executiveSalary, companyB.executiveSalary, 100000);
+  if (!companyA || !companyB) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold mb-4">비교할 기업을 찾을 수 없습니다.</h1>
+          <Link href="/company/compare" className="text-primary hover:underline">
+            다시 선택하기
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
- // 성장성 — salaryGrowth(연차별 연봉 곡선)의 1년차 → 최종 연차 상승률 실계산.
- // 데이터가 부족하면 레이더 차트에서 항목 자체를 제외한다.
- const growthRate = (c: CompanyProfile): number | null => {
- const g = c.salaryGrowth;
- if (!g || g.length < 2) return null;
- const first = g[0].salary;
- const last = g[g.length - 1].salary;
- if (first <= 0) return null;
- return (last - first) / first;
- };
- const growthA = growthRate(companyA);
- const growthB = growthRate(companyB);
+  const [growthA, growthB] = [growth(companyA), growth(companyB)];
+  const rows: Row[] = [
+    { label: "평균 연봉", a: companyA.averageSalary, b: companyB.averageSalary, text: formatManwonKorean },
+    { label: "신입 초봉", a: companyA.entryLevelSalary, b: companyB.entryLevelSalary, text: formatManwonKorean },
+    { label: "임원 연봉", a: companyA.executiveSalary, b: companyB.executiveSalary, text: formatManwonKorean },
+    { label: "직원 수", a: companyA.employees, b: companyB.employees, text: (n) => `${n.toLocaleString("ko-KR")}명` },
+    ...(growthA && growthB && growthA.year === growthB.year
+      ? [{ label: `${growthA.year}년차 연봉이 첫해의 몇 배`, a: growthA.times, b: growthB.times, text: (n: number) => `${n.toFixed(1)}배` }]
+      : []),
+  ];
+  const winner = companyA.averageSalary > companyB.averageSalary ? companyA : companyB;
 
- const radarData = [
- {
- subject: "평균 연봉",
- A: (companyA.averageSalary / maxSalary) * 100,
- B: (companyB.averageSalary / maxSalary) * 100,
- fullMark: 100,
- },
- {
- subject: "신입 초봉",
- A: (companyA.entryLevelSalary / maxEntry) * 100,
- B: (companyB.entryLevelSalary / maxEntry) * 100,
- fullMark: 100,
- },
- {
- subject: "임원 연봉",
- A: (companyA.executiveSalary / maxExec) * 100,
- B: (companyB.executiveSalary / maxExec) * 100,
- fullMark: 100,
- },
- {
- subject: "직원 수",
- A: Math.min((companyA.employees / 100000) * 100, 100),
- B: Math.min((companyB.employees / 100000) * 100, 100),
- fullMark: 100,
- },
- ];
+  return (
+    <div className="min-h-screen pt-24 pb-12">
+      <div className="page-width">
+        <Link href="/company/compare" className="-mt-2 inline-flex min-h-11 items-center text-muted-foreground hover:text-primary transition-colors">
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          다른 기업 비교하기
+        </Link>
 
- if (growthA !== null && growthB !== null) {
- const maxGrowth = Math.max(growthA, growthB);
- if (maxGrowth > 0) {
- radarData.push({
- subject: "성장성",
- A: Math.round((growthA / maxGrowth) * 100),
- B: Math.round((growthB / maxGrowth) * 100),
- fullMark: 100,
- });
- }
- }
+        <div className="mb-6 text-center">
+          <h1 className="text-3xl md:text-5xl font-black mb-2">
+            {companyA.name} <span className="text-muted-foreground text-2xl align-middle mx-2">VS</span> {companyB.name}
+          </h1>
+          <p className="break-keep text-sm text-muted-foreground sm:text-base">
+            평균 연봉은 2025년 사업보고서 값이고, 나머지는 추정치입니다.
+          </p>
+        </div>
 
- const winner = companyA.averageSalary > companyB.averageSalary ? companyA : companyB;
+        <div className="mx-auto max-w-3xl rounded-3xl border border-border bg-card p-5 shadow-card sm:p-8">
+          <h3 className="text-center text-base font-bold text-muted-foreground">종합 능력치 비교</h3>
+          <div data-ms-scene="load" className="mt-3 grid grid-cols-2 gap-3 text-center">
+            {[companyA, companyB].map((c) => (
+              <div key={c.id} className="relative">
+                <span className={`relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl text-2xl font-bold text-white ${c === winner ? "bg-primary" : "bg-navy"}`} aria-hidden="true">
+                  {c.name[0]}
+                  {c === winner && (
+                    <span data-ms-late="" style={{ "--ms-late": "1100ms" } as CSSProperties} className="absolute -right-3 -top-3 text-amber-500">
+                      <Crown className="h-7 w-7 rotate-12" fill="currentColor" strokeWidth={1.5} />
+                    </span>
+                  )}
+                </span>
+                <h2 className="mt-2 text-lg font-bold">{c.name}</h2>
+              </div>
+            ))}
+          </div>
 
- return (
- <div className="min-h-screen py-12">
- <div className="page-width">
- <Link href="/company/compare" className="inline-flex items-center text-muted-foreground hover:text-primary mb-8 transition-colors">
- <ArrowLeft className="w-4 h-4 mr-2" />
- 다른 기업 비교하기
- </Link>
+          {/* 넓은 화면은 두 칸씩 세 줄(마지막 칸이 연봉 킹), 휴대폰은 한 줄씩 */}
+          <dl className="mt-4 grid gap-y-3.5 lg:grid-cols-2 lg:gap-x-8">
+            {rows.map((row, i) => {
+              const top = Math.max(row.a, row.b);
+              return (
+                <div key={row.label} data-ms-scene="load" style={{ "--ms-i": i + 1 } as CSSProperties}>
+                  <dt className="text-center text-[13px] font-semibold text-muted-foreground">{row.label}</dt>
+                  <dd className="mt-1 grid grid-cols-2 gap-[3px] text-center text-lg font-bold tabular-nums sm:text-xl">
+                    {[row.a, row.b].map((value, side) => (
+                      <span key={side} className={`relative isolate whitespace-nowrap py-2 ${value === top ? "text-link" : "text-muted-foreground"}`}>
+                        <span className={`ms-race !inset-y-0 ${side ? "left-0" : "right-0"}${value === top ? "" : " ms-quiet"}`} style={vars(value / top)}>
+                          <i data-ms-run={side ? "" : "left"} />
+                        </span>
+                        {row.text(value)}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
 
- <div className="text-center mb-12">
- <h1 className="text-3xl md:text-5xl font-black mb-2">
- {companyA.name} <span className="text-muted-foreground text-2xl align-middle mx-2">VS</span> {companyB.name}
- </h1>
- <p className="text-xl text-muted-foreground">
- 세기의 대결, 승자는 누구일까요?
- </p>
- </div>
-
- <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
- {/* Left: Company A */}
- <div className="bg-card/40 backdrop-blur-md border border-white/10 rounded-3xl p-6 text-center">
- <div className={`w-24 h-24 mx-auto rounded-2xl ${companyA.logo} flex items-center justify-center text-white font-bold text-3xl shadow-xl mb-4`}>
- {companyA.name[0]}
- </div>
- <h2 className="text-2xl font-bold mb-2">{companyA.name}</h2>
- <div className="space-y-4 mt-6">
- <div className="p-4 bg-secondary/30 rounded-xl">
- <div className="text-sm text-muted-foreground mb-1">평균 연봉</div>
- <div className="text-2xl font-bold">{formatManwonKorean(companyA.averageSalary)}</div>
- </div>
- <div className="p-4 bg-secondary/30 rounded-xl">
- <div className="text-sm text-muted-foreground mb-1">신입 초봉</div>
- <div className="text-2xl font-bold text-primary">{formatManwonKorean(companyA.entryLevelSalary)}</div>
- </div>
- </div>
- </div>
-
- {/* Center: Radar Chart & Winner */}
- <div className="space-y-8">
- <div className="bg-card/40 backdrop-blur-md border border-white/10 rounded-3xl p-6 flex flex-col items-center justify-center min-h-[400px]">
- <h3 className="text-lg font-bold mb-4 text-muted-foreground">종합 능력치 비교</h3>
- <div className="w-full h-[300px]">
- <ResponsiveContainer width="100%" height="100%">
- <RadarChart cx="50%" cy="50%" outerRadius="80%" data={radarData}>
- {/* 라이트/다크 모두 보이는 중간 회색 — 흰색 하드코딩 시 라이트 모드에서 안 보임 */}
- <PolarGrid stroke="rgba(148,163,184,0.35)" />
- <PolarAngleAxis dataKey="subject" tick={{ fill: '#94a3b8', fontSize: 12 }} />
- <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
- <Radar
- name={companyA.name}
- dataKey="A"
- stroke="#3b82f6"
- fill="#3b82f6"
- fillOpacity={0.3}
- />
- <Radar
- name={companyB.name}
- dataKey="B"
- stroke="#ef4444"
- fill="#ef4444"
- fillOpacity={0.3}
- />
- <Legend />
- <Tooltip
- contentStyle={{ backgroundColor: 'rgba(0,0,0,0.8)', border: 'none', borderRadius: '12px' }}
- itemStyle={{ color: 'inherit' }}
- />
- </RadarChart>
- </ResponsiveContainer>
- </div>
- </div>
-
- {/* Winner Badge */}
- <div
- className="bg-gradient-to-br from-primary/20 to-primary/30 border border-primary/50 rounded-3xl p-6 text-center relative overflow-hidden"
- >
- <div className="absolute inset-0 bg-primary/10 blur-xl" />
- <Trophy className="w-12 h-12 text-primary mx-auto mb-2" />
- <h3 className="text-lg font-bold text-primary mb-1">연봉 킹</h3>
- <div className="text-2xl font-black">{winner.name}</div>
- <p className="text-sm text-muted-foreground mt-2">
- 평균 연봉이 더 높습니다.
- </p>
- </div>
- </div>
-
- {/* Right: Company B */}
- <div className="bg-card/40 backdrop-blur-md border border-white/10 rounded-3xl p-6 text-center">
- <div className={`w-24 h-24 mx-auto rounded-2xl ${companyB.logo} flex items-center justify-center text-white font-bold text-3xl shadow-xl mb-4`}>
- {companyB.name[0]}
- </div>
- <h2 className="text-2xl font-bold mb-2">{companyB.name}</h2>
- <div className="space-y-4 mt-6">
- <div className="p-4 bg-secondary/30 rounded-xl">
- <div className="text-sm text-muted-foreground mb-1">평균 연봉</div>
- <div className="text-2xl font-bold">{formatManwonKorean(companyB.averageSalary)}</div>
- </div>
- <div className="p-4 bg-secondary/30 rounded-xl">
- <div className="text-sm text-muted-foreground mb-1">신입 초봉</div>
- <div className="text-2xl font-bold text-primary">{formatManwonKorean(companyB.entryLevelSalary)}</div>
- </div>
- </div>
- </div>
- </div>
-
- 
- </div>
- </div>
- );
+          {/* 평균 연봉이 높은 쪽 */}
+          <div data-ms-scene="" className="mt-6 flex items-center justify-center gap-3 rounded-2xl bg-accent px-4 py-4 lg:-mt-[66px] lg:ml-[calc(50%+1rem)] lg:h-[66px] lg:py-0">
+            <span data-ms-late=""><Trophy className="h-9 w-9 text-amber-500" aria-hidden="true" /></span>
+            <div>
+              <h3 className="text-sm font-bold text-link">연봉 킹</h3>
+              <p className="text-xl font-black leading-6">{winner.name}</p>
+              <p className="text-[13px] text-muted-foreground">평균 연봉이 더 높습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }

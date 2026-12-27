@@ -15,6 +15,7 @@ import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import { isOfficialDisclosureUrl } from "@/lib/companyMetaDisclosed";
 import { displayedDisclosedSource, isCompanyMetaDisclosedLive } from "@/lib/companyMetaGate";
 import Link from "@/components/AppLink";
+import { RowBar } from "@/components/motion/RowBar";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 
 /** 근속연수 — 소수 1자리까지만 표시 (13.7 → "13.7", 15 → "15") */
@@ -224,8 +225,8 @@ export default function CompanyDisclosedSalary({
         )}
 
         {historyRows.length > 0 && (
-          <div className="mb-3 overflow-x-auto">
-            <table className="w-full max-w-md text-xs">
+          <div className="ms-bars mb-3 max-w-md overflow-x-auto">
+            <table data-ms-still="" className="w-full max-w-md text-xs">
               <thead>
                 <tr className="border-b border-canvas-200 dark:border-canvas-800 text-left text-faint-blue">
                   <th className="py-1.5 pr-3 font-bold">사업연도</th>
@@ -235,9 +236,12 @@ export default function CompanyDisclosedSalary({
                 </tr>
               </thead>
               <tbody>
-                {historyRows.map((h) => (
-                  <tr key={h.fiscalYear} className="border-b border-canvas-100 dark:border-canvas-800/60">
-                    <td className="py-1.5 pr-3 font-bold text-navy dark:text-canvas-50">{h.fiscalYear}</td>
+                {historyRows.map((h, i) => (
+                  <tr key={h.fiscalYear} data-ms-scene="" className="border-b border-canvas-100 dark:border-canvas-800/60">
+                    <td className="relative py-1.5 pr-3 font-bold text-navy dark:text-canvas-50">
+                      <RowBar value={h.avgSalaryManwonRaw / Math.max(...historyRows.map((row) => row.avgSalaryManwonRaw))} quiet={i > 0} />
+                      {h.fiscalYear}
+                    </td>
                     <td className="py-1.5 pr-3 tabular-nums text-muted-blue dark:text-canvas-300">
                       {formatManwonKorean(h.avgSalaryManwonRaw)}
                     </td>

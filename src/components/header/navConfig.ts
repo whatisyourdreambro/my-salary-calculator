@@ -5,7 +5,8 @@
 // badge 는 정말 새로 나온 쪽(NEW)과 지금 철인 것(HOT·SEASON)에만 — 2026-12-25 에 41개를 10개로 줄였다(모두 강조하면 아무것도 강조되지 않는다).
 // 컴포넌트 로직과 분리하여 메뉴 구조 변경 시 이 파일만 수정.
 // 카운트 문자열(회사 수·계산기 수 등)은 src/config/site 에서 파생 — 하드코딩 금지.
-// 시즌 드롭다운 항목은 src/config/seasonLinks 단일 소스에서 파생 (푸터와 공유).
+// 시즌 드롭다운 항목은 src/config/seasonLinks 단일 소스에서 파생 (푸터와 공유). 브라우저에는 거기서 뽑은 지금 철의 것
+// (src/config/seasonMenu.generated.ts, prebuild 코드젠)만 보낸다 — 네 철의 세트가 모든 쪽의 스크립트에 실리지 않게 (2026-12-27).
 
 import {
   INDUSTRY_COUNT,
@@ -17,7 +18,7 @@ import {
   regionLabel,
   simpleCalcCountPlus,
 } from "@/config/site";
-import { headerSeasonItems } from "@/config/seasonLinks";
+import { headerSeasonItems } from "@/config/seasonMenu.generated";
 
 export type Badge = "HOT" | "NEW" | "SEASON" | "MUST";
 

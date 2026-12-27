@@ -32,6 +32,7 @@ import { ShieldCheck, ExternalLink, TrendingUp } from "lucide-react";
 import { CalcResultAd, GuideMidAd } from "@/components/AdPlacement";
 import CareerPayTable from "@/components/CareerPayTable";
 import StaffPayTable from "@/components/StaffPayTable";
+import { RankTrack, RowBar } from "@/components/motion/RowBar";
 import {
   listedDescription,
   listedFaq,
@@ -177,7 +178,9 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
         <CalcResultAd />
 
         {/* 순위 컨텍스트 */}
-        <section className="mb-8 rounded-2xl border border-canvas-200 bg-white p-5 sm:p-6" aria-labelledby="rank-heading">
+        <section data-ms-scene="" className="relative mb-8 rounded-2xl border border-canvas-200 bg-white p-5 sm:p-6" aria-labelledby="rank-heading">
+          {/* 아래 여백(20px)에 놓인 자리 표시 — 공시기업 전체에서 어디쯤인지. 오른쪽 끝이 1위 */}
+          <span className="absolute inset-x-5 bottom-[7px] sm:inset-x-6"><RankTrack rank={c.listedRank} total={c.listedTotal} /></span>
           <h2 id="rank-heading" className="text-lg sm:text-xl font-black text-navy mb-3 inline-flex items-center gap-2">
             <TrendingUp size={18} className="text-electric" aria-hidden="true" />
             공시기업 전체·업종 내 위치
@@ -227,8 +230,8 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
             <h2 id="history-heading" className="text-lg sm:text-xl font-black text-navy mb-4">
               공시 평균연봉 추이
             </h2>
-            <div className="overflow-x-auto">
-              <table className="ms-tight-table w-full whitespace-nowrap text-sm sm:min-w-[420px]">
+            <div className="ms-bars overflow-x-auto">
+              <table data-ms-still="" className="ms-tight-table w-full whitespace-nowrap text-sm sm:min-w-[420px]">
                 <thead>
                   <tr className="border-b border-canvas-200 text-left text-xs text-faint-blue">
                     <th className="py-2 px-3 font-bold">사업연도</th>
@@ -243,13 +246,15 @@ export default async function ListedCompanyPage({ params: pendingParams }: Props
                     ...c.history,
                   ].map((row, i, arr) => {
                     const prev = arr[i + 1];
+                    const top = Math.max(...arr.map((item) => item.avgSalaryManwonRaw));
                     const delta =
                       prev != null
                         ? Math.round(((row.avgSalaryManwonRaw - prev.avgSalaryManwonRaw) / prev.avgSalaryManwonRaw) * 100)
                         : null;
                     return (
-                      <tr key={row.fiscalYear} className="border-b border-canvas-200/60">
-                        <td className="py-2 px-3 font-bold text-navy">
+                      <tr key={row.fiscalYear} data-ms-scene="" className="border-b border-canvas-200/60">
+                        <td className="relative py-2 px-3 font-bold text-navy">
+                          <RowBar value={row.avgSalaryManwonRaw / top} quiet={i > 0} />
                           {row.fiscalYear}
                           {i === 0 && <span className="ml-1 text-[10px] font-normal text-faint-blue">최신</span>}
                         </td>

@@ -12,6 +12,7 @@
 
 import type { CompanyProfile, JobLevel } from "@/types/company";
 import Link from "@/components/AppLink";
+import { vars } from "@/components/motion/RowBar";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 // 표 제목의 세법 연도 = 현행 요율 포인터 (실수령 열이 같은 포인터로 계산됨 — 2026-09-25 N3)
 import { CURRENT_RATES_YEAR } from "@/config/currentRates";
@@ -108,6 +109,8 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
   const hasStock = rows.some((row) => row.stock > 0);
   // 사인온 보너스가 있는 직급만 표 하단에 별도 명시 (1회성 — 연봉 합산 금지).
   const signOnRows = rows.filter((row) => row.signOn > 0);
+  // 총 연봉 아래 막대의 잣대 — 리드가 가득이다. 임원은 몇 배씩 커서 그대로 견주면 앞의 네 줄이 점이 된다(임원 막대는 끝을 끊어 그린다)
+  const barTop = Math.max(...rows.slice(0, 4).map((row) => row.total));
 
   return (
     <section data-msy-module="company-salary-net" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -124,13 +127,14 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
         </p>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-canvas-200 dark:border-canvas-800 bg-white dark:bg-canvas-900">
+      {/* 휴대폰: 오른쪽에 칸이 더 있다는 그림자(ms-more-right), 옆으로 밀어도 직급은 왼쪽에 붙어 있다(sticky). 표가 보이면 한 번 옆으로 살짝 밀렸다 돌아온다(data-ms-peek) */}
+      <div data-ms-scene="" data-ms-peek="" className="ms-more-right overflow-x-auto rounded-2xl border border-canvas-200 dark:border-canvas-800 bg-white dark:bg-canvas-900">
         {/* 총 연봉·월 실수령을 앞에 둔다 — 휴대폰에서는 앞의 세 열만 보이는데, 종전 순서로는 찾는 금액 둘이 화면 밖에 있었다(2026-12-25).
             금액은 줄바꿈하지 않는다('원'만 다음 줄로 떨어지던 것). 나머지 열은 옆으로 밀어 본다. */}
-        <table className="w-full whitespace-nowrap text-[13px] sm:text-sm">
+        <table data-ms-still="" className="w-full whitespace-nowrap text-[13px] sm:text-sm">
           <thead className="bg-electric text-white">
             <tr>
-              <th className="py-3 pl-3 pr-2 text-left font-black sm:px-4">직급</th>
+              <th className="sticky left-0 z-[1] bg-secondary py-3 pl-3 pr-2 text-left font-black sm:px-4">직급</th>
               <th className="px-2 py-3 text-right font-black sm:px-4">총 연봉</th>
               <th className="px-2 py-3 text-right font-black sm:px-4">월 실수령</th>
               <th className="px-2 py-3 text-right font-black sm:px-4">{officialEntry ? "기본급·수당" : "기본급"}</th>
@@ -143,15 +147,16 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
             </tr>
           </thead>
           <tbody className="divide-y divide-canvas-200 dark:divide-canvas-800">
-            {rows.map((row) => (
-              <tr key={row.rank} className="hover:bg-electric-5 dark:hover:bg-canvas-800">
-                <td className="py-3.5 pl-3 pr-2 sm:px-4">
+            {rows.map((row, i) => (
+              <tr key={row.rank} className="group hover:bg-electric-5 dark:hover:bg-canvas-800">
+                <td className="sticky left-0 z-[1] bg-white py-3.5 pl-3 pr-2 transition-colors dark:bg-canvas-900 sm:px-4">
                   <div className="font-black text-navy dark:text-canvas-50">
                     {row.name} <span className="block text-xs font-bold sm:inline sm:text-sm sm:font-black">{row.years}</span>
                   </div>
                   <div className="text-xs text-faint-blue mt-0.5">{row.range}</div>
                 </td>
-                <td className="px-2 py-3.5 text-right font-black text-navy dark:text-canvas-50 tabular-nums sm:px-4">
+                <td className="relative px-2 py-3.5 text-right font-black text-navy dark:text-canvas-50 tabular-nums sm:px-4">
+                  <span className={`ms-under-bar${row.total > barTop ? " ms-cut" : ""}`} style={vars(row.total / barTop, i)}><i data-ms-run="" /></span>
                   {fmt(row.total)}원
                 </td>
                 <td className="px-2 py-3.5 text-right font-black text-electric tabular-nums sm:px-4">

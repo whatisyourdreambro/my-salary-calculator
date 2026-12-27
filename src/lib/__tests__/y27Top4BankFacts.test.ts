@@ -19,6 +19,7 @@ vi.mock("@/components/AppLink", () => ({
 }));
 
 import CompanyDetailClient from "@/app/salary-db/[id]/CompanyDetailClient";
+import { bodyNumbers } from "@/app/salary-db/[id]/companyBody";
 import PublicInstitutionsPage from "@/app/public-institutions/page";
 import CompanyBelowAdsBlocks from "@/components/CompanyBelowAdsBlocks";
 import CompanyCareerLevels from "@/components/CompanyCareerLevels";
@@ -156,7 +157,7 @@ describe("회사 자료 문구", () => {
   });
 
   it("인센티브 칸: 공시된 등급표와 보도된 지급률은 기준을, 환산한 은행은 '추정'을 적는다", () => {
-    const card = (id: string) => renderToStaticMarkup(createElement(CompanyDetailClient, { company: get(id) })).replace(/<[^>]+>/g, "|");
+    const card = (id: string) => renderToStaticMarkup(createElement(CompanyDetailClient, { company: get(id), numbers: bodyNumbers(get(id)) })).replace(/<[^>]+>/g, "|");
     expect(card("ibk")).toMatch(/인센티브 범위\|+최대 10%\|+S등급 지급 기준/);
     expect(card("hyundai-marine")).toMatch(/인센티브 범위\|+최대 30%\|+2022년분 지급 기준/);
     for (const id of ["hana-bank", "shinhan-bank", "kb-bank", "woori-bank", "nh-bank", "nh-securities"])

@@ -27,9 +27,11 @@ import {
   faqLd,
 } from "@/lib/structuredData";
 import PublishedMeta from "@/components/PublishedMeta";
+import ReadingProgressBar from "@/components/guides/ReadingProgressBar";
 import CitationCopyButton from "@/components/CitationCopyButton";
 import { HomeTopAd, InArticleAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
-import ChartSection from "./ChartSection";
+import { Medal, RowBar } from "@/components/motion/RowBar";
+import IndustryBars from "./IndustryBars";
 import { CITATION_POLICY_URL, DART_CITATION, reportDataUrls } from "../_lib/reportDatasetMeta";
 
 export const dynamic = "force-static";
@@ -152,6 +154,17 @@ const faqs = [
   },
 ];
 
+/** 따라오는 목차(ReadingBar) — id 와 제목은 아래 h2 와 같다 */
+const STOPS = [
+  { id: "summary-heading", text: "핵심 요약" },
+  { id: "method-heading", text: "집계 방법" },
+  { id: "rank-heading", text: `업종별 신입 초봉 순위 (${data.ranked.length}개 업종)`, table: true },
+  { id: "chart-heading", text: "상위 15개 업종 평균 초봉" },
+  { id: "official-heading", text: "공시·정부 통계 참고 자료", table: true },
+  { id: "cite-heading", text: "인용 안내" },
+  { id: "faq-heading", text: "자주 묻는 질문" },
+];
+
 export default function EntrySalaryByIndustryReport() {
   const chartData = data.ranked.slice(0, 15).map((x) => ({
     name: getIndustryMeta(x.id).ko,
@@ -159,7 +172,7 @@ export default function EntrySalaryByIndustryReport() {
   }));
 
   return (
-    <main className="w-full bg-canvas min-h-screen pb-20">
+    <main data-reading="" className="w-full bg-canvas min-h-screen pb-20">
       <JsonLd
         data={[
           breadcrumbLd([
@@ -199,7 +212,7 @@ export default function EntrySalaryByIndustryReport() {
       {/* Hero */}
       <section className="relative pt-28 pb-10 text-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-primary/10 -z-10" />
-        <div className="max-w-3xl mx-auto px-4">
+        <div data-ms-enter="each" className="max-w-3xl mx-auto px-4">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-electric/20 text-electric font-bold text-sm mb-6">
             <BarChart3 className="w-4 h-4" />
             <span>머니샐러리 데이터 리포트 No.1</span>
@@ -251,7 +264,7 @@ export default function EntrySalaryByIndustryReport() {
       <div className="page-width max-w-3xl">
         {/* 핵심 요약 — 기자용 한 줄 팩트 */}
         <section className="mb-8">
-          <h2 className="text-xl font-black text-navy mb-4">핵심 요약</h2>
+          <h2 id="summary-heading" className="text-xl font-black text-navy mb-4">핵심 요약</h2>
           <ul className="space-y-2 text-[15px] leading-[1.8] text-muted-blue font-medium list-disc pl-5">
             <li>
               신입 초봉 1위는{" "}
@@ -290,7 +303,7 @@ export default function EntrySalaryByIndustryReport() {
 
         {/* 방법론 — 투명 혼합형 프레이밍 (필수, 인용 역풍 방지) */}
         <section className="mb-10">
-          <h2 className="text-xl font-black text-navy mb-4">집계 방법</h2>
+          <h2 id="method-heading" className="text-xl font-black text-navy mb-4">집계 방법</h2>
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-[13px] leading-relaxed text-amber-900 mb-4">
             <strong className="font-bold">⚠️ 안내</strong> · 본 리포트의 업종 평균은
             머니샐러리 자체 연봉 DB를 집계한 값으로, 개별 회사 수치에는 공개
@@ -318,11 +331,12 @@ export default function EntrySalaryByIndustryReport() {
 
         {/* 순위표 */}
         <section className="mb-10">
-          <h2 className="text-xl font-black text-navy mb-4">
+          <h2 id="rank-heading" className="text-xl font-black text-navy mb-4">
             업종별 신입 초봉 순위 ({data.ranked.length}개 업종)
           </h2>
-          <div className="overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm">
-            <table className="ms-tight-table w-full text-left">
+          {/* 줄 뒤의 막대는 1위 업종을 가득으로 본 평균 초봉 */}
+          <div data-ms-copy="" className="ms-bars overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm">
+            <table data-ms-still="" className="ms-tight-table w-full text-left">
               <thead>
                 <tr className="border-b border-canvas-200 bg-canvas/60 text-xs font-bold text-faint-blue uppercase tracking-wide">
                   <th className="py-3.5 px-3 w-12 text-center">순위</th>
@@ -341,14 +355,12 @@ export default function EntrySalaryByIndustryReport() {
                   return (
                     <tr
                       key={x.id}
+                      data-ms-scene=""
                       className="border-b border-canvas-100 last:border-0 hover:bg-canvas/50 transition-colors"
                     >
-                      <td className="py-3 px-3 text-center font-black text-navy tabular-nums">
-                        {i < 3 ? (
-                          <span className="text-lg">{["🥇", "🥈", "🥉"][i]}</span>
-                        ) : (
-                          i + 1
-                        )}
+                      <td className="relative py-3 px-3 text-center font-black text-navy tabular-nums">
+                        <RowBar value={x.agg.avgEntry / top.agg.avgEntry} />
+                        <Medal rank={i + 1} />
                       </td>
                       <td className="py-3 px-2 font-bold text-navy">
                         {pageId ? (
@@ -391,11 +403,11 @@ export default function EntrySalaryByIndustryReport() {
 
         {/* 차트 — TOP 15 */}
         <section className="mb-10">
-          <h2 className="text-xl font-black text-navy mb-4">
+          <h2 id="chart-heading" className="text-xl font-black text-navy mb-4">
             상위 15개 업종 평균 초봉
           </h2>
           <div className="rounded-3xl border border-canvas-200 bg-white p-4 sm:p-6">
-            <ChartSection data={chartData} />
+            <IndustryBars data={chartData} />
           </div>
         </section>
 
@@ -405,7 +417,7 @@ export default function EntrySalaryByIndustryReport() {
 
         {/* 교차 검증 — 공시·정부통계 (투명 혼합형의 "검증 가능한 1차 출처" 신호) */}
         <section className="mb-10">
-          <h2 className="text-xl font-black text-navy mb-2">
+          <h2 id="official-heading" className="text-xl font-black text-navy mb-2">
             공시·정부 통계 참고 자료
           </h2>
           <p className="text-[14px] leading-[1.8] text-muted-blue font-medium mb-4">
@@ -414,7 +426,7 @@ export default function EntrySalaryByIndustryReport() {
             직접 검증하지 않습니다. 공시 평균은 전 직급 기준입니다.
           </p>
           {data.disclosedRows.length > 0 && (
-            <div className="overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm mb-4">
+            <div data-ms-copy="" className="overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm mb-4">
               <table className="ms-tight-table w-full text-left">
                 <thead>
                   <tr className="border-b border-canvas-200 bg-canvas/60 text-xs font-bold text-faint-blue uppercase tracking-wide">
@@ -503,7 +515,7 @@ export default function EntrySalaryByIndustryReport() {
 
         {/* 인용 안내 */}
         <section className="mb-10">
-          <h2 className="text-xl font-black text-navy mb-2">인용 안내</h2>
+          <h2 id="cite-heading" className="text-xl font-black text-navy mb-2">인용 안내</h2>
           <p className="text-[14px] leading-[1.8] text-muted-blue font-medium mb-4">
             본 리포트는 <strong className="text-navy">출처 표기 시 자유롭게 인용</strong>
             하실 수 있습니다 (온라인 인용 시 링크 포함을 권장합니다). 아래 버튼을
@@ -525,8 +537,8 @@ export default function EntrySalaryByIndustryReport() {
         </div>
 
         {/* FAQ */}
-        <section className="mb-10">
-          <h2 className="text-xl font-black text-navy mb-4">자주 묻는 질문</h2>
+        <section data-reading-end="" className="mb-10">
+          <h2 id="faq-heading" className="text-xl font-black text-navy mb-4">자주 묻는 질문</h2>
           <div className="space-y-3">
             {faqs.map((f) => (
               <details
@@ -603,6 +615,7 @@ export default function EntrySalaryByIndustryReport() {
           <GuideMidAd />
         </div>
       </div>
+      <ReadingProgressBar headings={STOPS} />
     </main>
   );
 }

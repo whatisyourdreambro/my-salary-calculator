@@ -1,17 +1,21 @@
-"use client";
-
-import { Calendar, Clock, ChevronLeft, Calculator, ArrowRight, Lightbulb, BookOpen, Sparkles } from "lucide-react";
+// 가이드 한 쪽의 본문 — 서버 컴포넌트 (2026-12-27). 이름은 종전 그대로 둔다(광고 자리를 정하는 splitContentByH2 를 여러 시험이 이 파일에서 읽는다).
+// 방문자에게 가는 코드는 읽기 진행 바·공유·즐겨찾기·광고 조각뿐이다.
+import { Calendar, Clock, ChevronDown, ChevronLeft, Calculator, ArrowRight, Lightbulb, ListTree, BookOpen, Sparkles } from "lucide-react";
 import Link from "@/components/AppLink";
-import { useEffect, useRef, useState } from "react";
 import ShareButtons from "@/components/ShareButtons";
 import FavoritesButton from "@/components/FavoritesButton";
 import type { Guide } from "@/lib/guidesData";
 import type { GuideCalculatorLink } from "@/lib/guidePrimaryCalculator";
 import { hubSlugByCategoryId } from "@/lib/guideCategories";
 import { guideSearchHref } from "@/lib/guideDiscovery";
+import { guideLook } from "@/lib/guideLooks";
 import { formatGuideDate, getGuideModifiedDate } from "@/lib/guideDates";
 import { prepareGuideHeadings } from "@/lib/guideHeadings";
+import { guideTerms } from "@/lib/guideTerms";
 import { fitPhoneTables } from "@/lib/phoneTables";
+import { readingMarks, sectionsWithTable } from "@/lib/readingMarks";
+import PenText from "@/components/PenText";
+import ReadingProgressBar from "@/components/guides/ReadingProgressBar";
 import TableOfContents from "@/components/guides/TableOfContents";
 import CoupangBanner from "@/components/CoupangBanner";
 import { GuideMidAd, InArticleAd, MultiplexAd, SidebarAd } from "@/components/AdPlacement";
@@ -91,53 +95,6 @@ const PROSE_CLASS = `prose prose-lg max-w-none
  prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:bg-secondary/30 prose-blockquote:px-6 prose-blockquote:py-4 prose-blockquote:rounded-r-lg prose-blockquote:not-italic prose-blockquote:text-foreground
  prose-ul:list-disc prose-ul:pl-6 prose-li:marker:text-link prose-table:text-sm`;
 
-// 읽기 진행 바 — framer-motion(useScroll/useSpring, 청크 40KB br)을 passive scroll + rAF 로 대체 (2026-09-11 번들 감사).
-// 가이드 341쪽이 3px 바 하나 때문에 framer 청크를 첫 로드에 실었다. CSS transition 이 스프링 감쇠를 대신한다.
-// 마운트 상태를 이 부품 안에 둔다 — 글 전체(본문 분할·목차 관찰자·광고 부품)가 화면이 뜬 직후 한 번 더 그려지지 않게 (2026-12-25).
-function ReadingProgressBar() {
- const progressRef = useRef<HTMLDivElement | null>(null);
-
- const [mounted, setMounted] = useState(false);
-
- useEffect(() => {
- setMounted(true);
- }, []);
-
- // 진행 바 갱신 — passive scroll + rAF (framer useScroll/useSpring 대체). mounted 뒤에만 DOM 이 있다.
- useEffect(() => {
- if (!mounted) return;
- const el = progressRef.current;
- if (!el) return;
- let raf = 0;
- const update = () => {
- raf = 0;
- const doc = document.documentElement;
- const max = doc.scrollHeight - window.innerHeight;
- const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
- el.style.transform = `scaleX(${p})`;
- };
- const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
- update();
- window.addEventListener("scroll", onScroll, { passive: true });
- window.addEventListener("resize", onScroll);
- return () => {
- window.removeEventListener("scroll", onScroll);
- window.removeEventListener("resize", onScroll);
- if (raf) cancelAnimationFrame(raf);
- };
- }, [mounted]);
-
- if (!mounted) return null;
- return (
- <div
- ref={progressRef}
- aria-hidden="true"
- className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-500 via-[#0145F2] to-primary/80 z-50 origin-left transition-transform duration-150 ease-out"
- style={{ transform: "scaleX(0)" }}
- />
- );
-}
-
 export default function GuidePageClient({ guide, relatedGuides, relatedCalculator }: GuidePageClientProps) {
  // Calculate reading time
  const readingTime = Math.ceil(guide.content.length / 1000);
@@ -145,12 +102,15 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  // 본문을 h2 경계로 2~3분할해 사이에 광고 배치 (h2 2개 미만이면 분할 없음)
  const articleContent = prepareGuideHeadings(guide.content, splitContentByH2(guide.content));
  // 광고 자리는 위에서 정해졌으므로 표 클래스는 나눈 뒤에 단다(글자 수가 늘어 나누는 곳이 바뀌지 않게). 74px = 화면과 글 칸의 너비 차
- const segments = articleContent.segments.map((segment) => fitPhoneTables(segment, 74));
+ // 형광펜·막대 표시도 나눈 뒤에 단다 — 글자는 그대로다(readingMarks.ts)
+ const segments = articleContent.segments.map((segment) => readingMarks(fitPhoneTables(segment, 74)));
+ const withTable = sectionsWithTable(articleContent.html);
+ const headings = articleContent.headings.map((heading) => (withTable.has(heading.id) ? { ...heading, table: true } : heading));
 
  return (
  <main className="min-h-screen bg-canvas relative selection:bg-primary/20">
  {/* 읽기 진행 바 — 마운트 뒤에만 그린다. 본문은 정적 HTML에 즉시 렌더되어 SEO 색인에 포함된다. */}
- <ReadingProgressBar />
+ <ReadingProgressBar headings={headings} minutes={readingTime} terms={guideTerms(articleContent.html)} />
 
  {/* Hero Section */}
  <div className="relative border-b border-border bg-card pt-24 pb-10 sm:pb-12 text-center">
@@ -223,7 +183,8 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  {/* Sidebar Left (TOC) - Desktop Only */}
  <aside className="hidden xl:block w-[220px] flex-shrink-0">
  <div className="sticky top-24">
- <div className="ms-panel"><h2 className="mb-3 text-sm font-semibold text-foreground">이 글에서 확인할 내용</h2><TableOfContents headings={articleContent.headings} /></div>
+ {/* 화면보다 긴 목차는 안에서 밀리고, 읽는 곳을 따라 저절로 밀린다(reading.ts) */}
+ <div data-toc-scroll="" className="ms-panel max-h-[calc(100vh-8rem)] overflow-y-auto [scrollbar-width:thin]"><h2 className="mb-3 text-sm font-semibold text-foreground">이 글에서 확인할 내용</h2><TableOfContents headings={headings} /></div>
  </div>
  </aside>
 
@@ -236,17 +197,21 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  {/* Smart Summary (TL;DR) — guide-tldr/faq-answer: page.tsx speakable 스키마 셀렉터와 일치 */}
  <div className="guide-tldr mb-8 rounded-xl bg-secondary p-5 border border-border">
  <h2 className="flex items-center gap-2 font-semibold text-lg text-foreground mb-3">
- <Lightbulb className="w-5 h-5" />
+ <Lightbulb className="ms-lamp w-5 h-5" />
  핵심 요약
  </h2>
  <p className="faq-answer text-muted-foreground leading-relaxed">
- {guide.description}
+ <PenText>{guide.description}</PenText>
  </p>
  </div>
 
- {articleContent.headings.length > 0 && <details className="mb-8 rounded-xl border border-border bg-card p-4 xl:hidden">
- <summary className="min-h-11 cursor-pointer py-3 font-semibold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">이 글의 목차 · {articleContent.headings.length}개 항목</summary>
- <TableOfContents headings={articleContent.headings} />
+ {articleContent.headings.length > 0 && <details className="group mb-8 rounded-xl border border-border bg-card p-4 xl:hidden">
+ <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2.5 font-semibold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+ <ListTree className="h-5 w-5 shrink-0 text-link" aria-hidden="true" />
+ <span className="flex-1">이 글의 목차 · {articleContent.headings.length}개 항목</span>
+ <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
+ </summary>
+ <TableOfContents headings={headings} />
  </details>}
 
  {/* 분할되지 않는 짧은 글만 본문 앞에 광고 — 분할 시에는 1/3 지점으로 이동 */}
@@ -280,7 +245,7 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  )}
 
  {/* 편집 기준과 글별 출처를 구분한다. */}
- <div className="mt-10 p-5 bg-secondary/30 rounded-2xl border border-border/50">
+ <div data-reading-end="" className="mt-10 p-5 bg-secondary/30 rounded-2xl border border-border/50">
  <div className="flex items-start gap-3">
  <BookOpen className="h-5 w-5 shrink-0 text-link" aria-hidden="true" />
  <div className="flex-1 text-sm">
@@ -365,9 +330,10 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  <Link
  key={relatedGuide.slug}
  href={`/guides/${relatedGuide.slug}`}
- className="ms-surface ms-interactive group flex flex-col h-full overflow-hidden"
+ className="ms-surface ms-interactive group relative flex flex-col h-full overflow-hidden"
  >
  <div className="p-6 flex flex-col flex-grow">
+ <span aria-hidden="true" className="ms-cat absolute right-5 top-5" style={guideLook(relatedGuide.category)?.style}>{guideLook(relatedGuide.category)?.picture}</span>
  <span className="text-xs font-bold text-primary mb-2">{relatedGuide.category}</span>
  <h4 className="font-bold text-lg mb-2 line-clamp-2 group-hover:text-primary transition-colors">
  {relatedGuide.title}

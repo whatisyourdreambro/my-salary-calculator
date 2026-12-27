@@ -9,6 +9,8 @@ import { engine } from "@/lib/motion/engine";
 export default function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  /** 누른 뒤에만 해와 달이 돌며 바뀐다 — 쪽을 열 때는 가만히 */
+  const [turned, setTurned] = useState(false);
   const pathname = usePathname();
   const isEn = pathname === "/en" || pathname.startsWith("/en/");
 
@@ -31,7 +33,7 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={(event) => {
-        const change = () => setTheme(dark ? "light" : "dark");
+        const change = () => { setTurned(true); setTheme(dark ? "light" : "dark"); };
         if (engine.spread) engine.spread(event.currentTarget, change);
         else change();
       }}
@@ -39,7 +41,7 @@ export default function ThemeToggle() {
       title={label}
       className="ms-interactive hover:!translate-y-0 hover:!shadow-none flex items-center justify-center cursor-pointer w-11 h-11 p-2 rounded-xl bg-transparent border border-border text-foreground hover:bg-secondary"
     >
-      <Icon size={17} aria-hidden="true" />
+      <Icon key={dark ? "moon" : "sun"} size={17} aria-hidden="true" className={turned ? "ms-turn" : undefined} />
     </button>
   );
 }

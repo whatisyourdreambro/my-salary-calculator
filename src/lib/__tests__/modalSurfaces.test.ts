@@ -21,10 +21,11 @@ describe('modal surface contracts', () => {
     expect(html).not.toContain('결과 확인하기'); // available only after the animation; skip is present from the start
   });
   it('keeps PWA installation a nonmodal region without changing its ad-safe visibility gate', () => {
-    const source = readFileSync('src/components/InstallPwaBanner.tsx', 'utf8');
+    const source = readFileSync('src/components/InstallPwaCard.tsx', 'utf8');
     expect(source).toContain('role="region"');
     expect(source).not.toContain('role="dialog"');
-    expect(source).toContain('if (!visible || adBlocked) return null;');
+    expect(source).toContain('const [adBlocked, setAdBlocked] = useState(true);');
+    expect(source).toContain('if (adBlocked) return null;');
   });
   it('passes the stable async opener to the dialog hook rather than relying on the current active element', () => {
     const returnFocusRef = { current: null };

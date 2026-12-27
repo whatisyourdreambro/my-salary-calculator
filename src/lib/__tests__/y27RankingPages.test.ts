@@ -70,6 +70,7 @@ import {
 } from "@/lib/salary-data/industryRankingText";
 import { INDUSTRY_WORDS } from "@/lib/salary-data/industryWords";
 import { seniorRankingRows } from "@/lib/salary-data/seniorRanking";
+import { rowShown } from "@/lib/rankFilter";
 import { searchIndex } from "@/lib/searchIndex";
 
 const won = formatManwonKorean;
@@ -82,7 +83,7 @@ const visible = (html: string) => html.replace(/<script\b[\s\S]*?<\/script>/g, "
 const adsOf = (html: string) => [...html.matchAll(/data-ad="([^"]+)"/g)].map((m) => m[1]);
 /** 표의 몸통 줄마다 칸의 글 */
 const rowsOf = (table: string) =>
-  [...table.slice(table.indexOf("<tbody>")).matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((row) =>
+  [...table.slice(table.search(/<tbody\b/)).matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((row) =>
     [...row[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) => plain(cell[1]).trim()),
   );
 const tablesOf = (html: string) => [...html.matchAll(/<table\b[\s\S]*?<\/table>/g)].map((m) => m[0]);
@@ -412,6 +413,47 @@ describe("대기업 연봉 순위 (/salary-db/ranking)", () => {
     expect(rowsOf(tablesOf(below)[0])).toEqual(bigCompanyRows.slice(BIG_OPEN_ROWS).map(cellsOf));
     expect(html).not.toMatch(/overflow-x-auto|min-w-\[\d/);
     expect(tables[0].match(/hidden/g)!.length).toBe(2 * (BIG_OPEN_ROWS + 1)); // 평균 근속·세후 월급은 640px 부터
+  });
+
+  it("거르는 표에는 31~100위만 있고(같은 줄을 두 번 싣지 않는다), 거르는 코드가 읽는 이름과 업종은 둘째 칸의 두 글이다 (2026-12-27)", () => {
+    const words = (table: string) =>
+      [...table.matchAll(/<td class="w-full [^"]*"><span class="block text-\[13px\][^"]*">([\s\S]*?)<\/span><span class="block text-\[11px\][^"]*">([^<]+)<\/span><\/td>/g)].map((m) => [plain(m[1]).trim(), plain(m[2]).trim()]);
+    const expected = bigCompanyRows.map((row) => [row.name, row.industry]);
+    const [first, rest] = [tablesOf(html)[0], tablesOf(below)[0]];
+    expect(first).toContain('<tbody id="big-top-rows">');
+    expect(rest).toContain('<tbody id="big-rest-rows">');
+    expect(words(first)).toEqual(expected.slice(0, BIG_OPEN_ROWS));
+    expect(words(rest)).toEqual(expected.slice(BIG_OPEN_ROWS));
+    expect(rest).not.toMatch(/<tr[^>]* hidden/);
+  });
+
+  it("거르는 칸: 서버 HTML 에서는 보이지 않고(스크립트가 없으면 31~100위 표만), 업종은 두 곳 이상인 것만 많은 차례로 (2026-12-27)", () => {
+    expect(below).toContain('<div id="big-rest-rows-filter" class="invisible mb-3 min-h-[104px]">');
+    const chips = [...below.matchAll(/data-pick="([^"]*)" aria-pressed="(true|false)"[^>]*>([^<]+)</g)].map((m) => [m[1], m[2], m[3]]);
+    expect(chips[0]).toEqual(["", "true", "전체"]);
+    const counts = new Map<string, number>();
+    for (const row of bigCompanyRows) counts.set(row.industry, (counts.get(row.industry) ?? 0) + 1);
+    const expected = [...counts].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]);
+    expect(chips.slice(1)).toEqual(expected.map(([name, n]) => [name, "false", `${name} ${n}`]));
+    // 줄 고르기 — 처음에는 31위부터, 업종을 고르거나 이름을 치면 1위부터 찾는다
+    const rows = bigCompanyRows.map((row) => ({ group: row.industry, name: row.name, top: row.rank <= BIG_OPEN_ROWS }));
+    const pick = (group: string, query: string) => rows.filter((row) => rowShown(row, group, query)).map((row) => row.name);
+    expect(pick("", "")).toEqual(bigCompanyRows.slice(BIG_OPEN_ROWS).map((row) => row.name));
+    expect(pick("증권", "")).toEqual(bigCompanyRows.filter((row) => row.industry === "증권").map((row) => row.name));
+    expect(pick("증권", "")[0]).toBe(bigCompanyRows.find((row) => row.industry === "증권")!.name);
+    expect(pick("", "sk 하이닉스")).toEqual(["SK하이닉스"]);
+    expect(pick("은행", "국민")).toEqual(["KB국민은행"]);
+    expect(pick("", "없는회사")).toEqual([]);
+    // 거르는 코드는 처음 쓸 때만 받는다
+    expect(readFileSync("src/components/RankFilter.tsx", "utf8")).not.toMatch(/"use client"/);
+    expect(readFileSync("src/components/RankFilterRuntime.tsx", "utf8")).toContain('if (typeof window !== "undefined") import("@/lib/rankFilter")');
+  });
+
+  it("줄 뒤의 막대는 1위가 가득이고 두 표가 같은 잣대를 쓴다. 메달은 1~3위뿐이고 순위 글자는 그대로다", () => {
+    const shares = [html, below].flatMap((part) => [...tablesOf(part)[0].matchAll(/class="ms-row-bar" style="--v:([\d.]+)"/g)].map((m) => Number(m[1])));
+    const top = bigCompanyRows[0].avgSalaryManwon;
+    expect(shares).toEqual(bigCompanyRows.map((row) => +(row.avgSalaryManwon / top).toFixed(3)));
+    expect(tablesOf(html)[0].match(/ms-medal ms-medal-\d/g)).toEqual(["ms-medal ms-medal-1", "ms-medal ms-medal-2", "ms-medal ms-medal-3"]);
   });
 
   it("신입 — 확인된 초봉은 그대로, 회사 쪽이 있으면 그 쪽의 추정, 없으면 어림식. 확인되지 않은 값에는 '약'이 붙는다", () => {

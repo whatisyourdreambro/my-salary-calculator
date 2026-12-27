@@ -106,6 +106,7 @@ export default function TopRaisePage() {
           </>
         ),
         valueHeader: "인상률(전년비)",
+        barValue: (row) => row.raisePct ?? 0,
         renderValue: (row) => (
           <>
             {pct(row.raisePct)}%

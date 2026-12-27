@@ -544,6 +544,7 @@ dialog[data-ms-dialog="full"][open] { animation: none; }
 /* The line at the very top while the next page loads (src/lib/motion/progress.ts). It lies on the fixed header. */
 .ms-progress { position: fixed; inset: 0 0 auto; z-index: 70; height: 3px; pointer-events: none; background: hsl(var(--link)); scale: 0.96 1; transform-origin: 0 50%; }
 .ms-burst { position: fixed; z-index: 60; width: 0; height: 0; pointer-events: none; }
+.ms-burst > svg { position: absolute; left: 0; top: 0; }
 .ms-burst > i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 999px; }
 /* Light/dark spreads from the button (src/lib/motion/theme.ts); the default cross-fade would show both pages at once. */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
@@ -714,6 +715,329 @@ footer .ms-logo-bar { animation: none; }
 .ms-answer { top: calc(var(--header-height) + 0.5rem); background: hsl(var(--foreground)); color: hsl(var(--background)); animation: ms-answer-in 320ms var(--motion-spring) backwards; }
 @keyframes ms-answer-in { from { opacity: 0; translate: 0 -1rem; } to { opacity: 1; translate: none; } }
 
+/* C. Companies, comparisons, rankings (2026-12-27). A scene is a block whose pieces move one after another, once. In the server HTML
+   data-ms-scene="" is the finished picture; src/lib/motion/scene.ts writes "wait" while the block comes up from below the screen and "go"
+   when more than half of it is seen. "load" runs from the first paint: for a block that already reaches into the first screen.
+   --ms-i is the turn, --v a share from 0 to 1, --ms-late an extra wait. */
+@keyframes ms-run { from { translate: -101% 0; } to { translate: none; } }
+@keyframes ms-run-left { from { translate: 101% 0; } to { translate: none; } }
+@keyframes ms-climb { from { translate: 0 calc(100% + 2.5rem); } to { translate: none; } }
+@keyframes ms-late { from { opacity: 0; scale: 0.3; } to { opacity: 1; scale: none; } }
+[data-ms-scene="wait"] [data-ms-run] { translate: -101% 0; }
+[data-ms-scene="wait"] [data-ms-run="left"] { translate: 101% 0; }
+[data-ms-scene="wait"] [data-ms-climb] { translate: 0 calc(100% + 2.5rem); }
+[data-ms-scene="wait"] [data-ms-late] { opacity: 0; }
+:is([data-ms-scene="go"], [data-ms-scene="load"]) [data-ms-run] { animation: ms-run calc(380ms + 520ms * var(--v, 1)) var(--motion-ease) calc(var(--ms-i, 0) * 90ms) backwards; }
+:is([data-ms-scene="go"], [data-ms-scene="load"]) [data-ms-run="left"] { animation-name: ms-run-left; }
+:is([data-ms-scene="go"], [data-ms-scene="load"]) [data-ms-climb] { animation: ms-climb 860ms var(--motion-spring) calc(var(--ms-i, 0) * 130ms) backwards; }
+:is([data-ms-scene="go"], [data-ms-scene="load"]) [data-ms-late] { animation: ms-late 440ms var(--motion-spring) calc(var(--ms-i, 0) * 90ms + var(--ms-late, 0ms)) backwards; }
+/* A bar under a whole row: it lies behind the text (z-index -1 inside .ms-bars) and takes no room. Its length is a share of the visible
+   width of the box, so it also fits a table that scrolls sideways. Browsers without container units show no bar. */
+.ms-bars { container-type: inline-size; isolation: isolate; }
+.ms-row-bar { position: absolute; z-index: -1; inset-block: 0; left: 0; width: calc(var(--v, 0) * 100cqi); overflow: hidden; pointer-events: none; }
+.ms-row-bar > i { position: absolute; inset: 0; border-bottom: 2px solid hsl(var(--link) / 0.6); border-radius: 0 0.375rem 0.375rem 0; background: linear-gradient(90deg, hsl(var(--link) / 0.02), hsl(var(--link) / 0.13)); }
+.ms-row-bar.ms-quiet > i { border-color: hsl(var(--link) / 0.28); background: linear-gradient(90deg, hsl(var(--link) / 0.01), hsl(var(--link) / 0.06)); }
+/* A thin bar in the lower padding of a row: the whole length is the total, the strong part (--part) the contract pay. */
+.ms-line-bar { position: absolute; left: 0; bottom: 0; width: calc(var(--v, 0) * 100cqi); height: 3px; overflow: hidden; pointer-events: none; }
+.ms-line-bar > i { position: absolute; inset: 0; border-radius: 0 999px 999px 0; background: linear-gradient(90deg, hsl(var(--link) / 0.75) var(--part, 100%), hsl(var(--link) / 0.3) 0); }
+/* A thin bar on the lower edge of a small card. */
+.ms-edge-bar { position: absolute; left: 0; bottom: 0; width: calc(var(--v, 0) * 100%); height: 3px; border-radius: 0 999px 999px 0; background: linear-gradient(90deg, hsl(var(--link) / 0.25), hsl(var(--link) / 0.8)); }
+/* First, second, third. The figure sits in its disc (so a contrast check sees what lies behind it), and the disc takes only the room of the
+   figure: 1ch wide and 1rem high, the rest is taken back by negative margins. While it waits it is small, never invisible: a rank is main text. */
+@keyframes ms-medal { from { scale: 0.4; } to { scale: none; } }
+.ms-medal { display: inline-block; width: 1.5rem; height: 1.5rem; margin: -0.25rem calc(0.5ch - 0.75rem); border-radius: 999px; background: #f4c13d; box-shadow: inset 2px 3px 4px rgb(255 255 255 / 0.6), inset -2px -3px 4px rgb(140 90 0 / 0.28), 0 1px 3px rgb(20 30 50 / 0.28); color: #3f2c00; line-height: 1.5rem; text-align: center; }
+.ms-medal-2 { background: #ccd4de; color: #262d38; box-shadow: inset 2px 3px 4px rgb(255 255 255 / 0.75), inset -2px -3px 4px rgb(60 75 100 / 0.26), 0 1px 3px rgb(20 30 50 / 0.28); }
+.ms-medal-3 { background: #e3a06a; color: #3a1d05; box-shadow: inset 2px 3px 4px rgb(255 255 255 / 0.5), inset -2px -3px 4px rgb(110 50 5 / 0.3), 0 1px 3px rgb(20 30 50 / 0.28); }
+[data-ms-scene="wait"] .ms-medal { opacity: 1; scale: 0.4; }
+:is([data-ms-scene="go"], [data-ms-scene="load"]) .ms-medal[data-ms-late] { animation-name: ms-medal; }
+/* Two bars that run from the middle outwards. .ms-race lies behind an amount in a cell, .ms-duel in the lower padding of a card. */
+.ms-race { position: absolute; z-index: -1; inset-block: 3px; width: calc(var(--v, 0) * (100% - 3px)); overflow: hidden; pointer-events: none; }
+.ms-race > i { position: absolute; inset: 0; border-radius: 0 0.5rem 0.5rem 0; background: linear-gradient(90deg, hsl(var(--link) / 0.1), hsl(var(--link) / 0.22)); }
+.ms-race > i[data-ms-run="left"] { border-radius: 0.5rem 0 0 0.5rem; background: linear-gradient(270deg, hsl(var(--link) / 0.1), hsl(var(--link) / 0.22)); }
+.ms-race.ms-quiet > i { background: hsl(var(--muted-foreground) / 0.12); }
+.ms-duel { position: absolute; inset-inline: 1rem; bottom: 5px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; height: 5px; pointer-events: none; }
+.ms-duel > span { position: relative; width: calc(var(--v, 0) * 100%); overflow: hidden; border-radius: 999px; }
+.ms-duel > span:first-child { justify-self: end; }
+.ms-duel > span > i { position: absolute; inset: 0; border-radius: 999px; background: hsl(var(--link)); }
+.ms-duel > .ms-quiet > i { background: hsl(var(--muted-foreground) / 0.45); }
+/* Where a company stands among all: a dot runs from the left end to its place; the right end is first place. */
+.ms-track { position: relative; display: block; height: 6px; border-radius: 999px; background: hsl(var(--link) / 0.12); }
+.ms-track > * { position: absolute; inset-block: 0; left: 0; width: calc(var(--v, 0) * 100%); }
+.ms-track > span { overflow: hidden; border-radius: 999px; }
+.ms-track > span > i { position: absolute; inset: 0; border-radius: 999px; background: hsl(var(--link)); }
+.ms-track > b::after { content: ""; position: absolute; right: -5px; top: -3px; width: 12px; height: 12px; border: 3px solid hsl(var(--link)); border-radius: 999px; background: hsl(var(--card)); }
+/* Two thin lines, this company over the average, in the lower padding of a card. */
+.ms-pair { position: absolute; display: grid; gap: 2px; pointer-events: none; }
+.ms-pair > span { position: relative; width: calc(var(--v, 0) * 100%); height: 4px; overflow: hidden; border-radius: 999px; }
+.ms-pair > span > i { position: absolute; inset: 0; border-radius: 999px; background: hsl(var(--link)); }
+.ms-pair > .ms-quiet > i { background: hsl(var(--muted-foreground) / 0.45); }
+/* A bar under an amount in a cell; .ms-cut has its end torn off (the value is far longer than the scale). */
+.ms-under-bar { position: absolute; left: 0.5rem; right: 0.5rem; bottom: calc(50% - 1.35rem); height: 4px; overflow: hidden; pointer-events: none; }
+.ms-under-bar > i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 100%); border-radius: 999px; background: linear-gradient(90deg, hsl(var(--link) / 0.35), hsl(var(--link))); }
+.ms-under-bar.ms-cut > i { background: linear-gradient(110deg, hsl(var(--link) / 0.35), hsl(var(--link) / 0.85) 72%, transparent 72% 80%, hsl(var(--link)) 80%); }
+/* There is more to the right: a soft inner shadow on phones, where these tables are pushed sideways. Not a gradient behind the text,
+   a contrast check cannot judge that. */
+@media (max-width: 767.98px) { .ms-more-right { box-shadow: inset -14px 0 12px -12px rgb(20 30 60 / 0.35); } }
+/* The pay ladder of a company (SalaryLadder.tsx): columns rise out of the ground, the picked one steps up, the others step back. */
+.ms-ladder-plot { clip-path: inset(-3rem -1rem 0); }
+.ms-ladder-lift { transition: translate 340ms var(--motion-spring); }
+.ms-ladder-bar { opacity: 0.42; transition: opacity 260ms var(--motion-ease); }
+.dark .ms-ladder-bar { opacity: 0.6; }
+[aria-pressed="true"] > .ms-ladder-plot .ms-ladder-lift { translate: 0 -8px; }
+:root [aria-pressed="true"] > .ms-ladder-plot .ms-ladder-bar { opacity: 1; }
+.ms-ladder-tip { position: absolute; left: 0; bottom: -7px; width: 20%; height: 8px; translate: calc(var(--at, 0) * 100%) 0; transition: translate 460ms var(--motion-spring); pointer-events: none; }
+.ms-ladder-tip::after { content: ""; position: absolute; left: 50%; top: 0; width: 18px; height: 8px; margin-left: -9px; background: hsl(var(--accent)); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+/* The reader's own pay: a dashed line that climbs from the ground of the ladder to its height (--v of the plot). */
+@keyframes ms-to-place { from { opacity: 0; translate: 0 calc(var(--v, 0) * 100%); } to { opacity: 1; translate: none; } }
+.ms-ladder-me { position: absolute; inset: 0 0 1.5rem; pointer-events: none; animation: ms-to-place 720ms var(--motion-spring) backwards; }
+.ms-ladder-me > i { position: absolute; inset-inline: 0; bottom: calc(var(--v, 0) * 100%); border-bottom: 2px dashed #d97706; }
+.ms-ladder-me > span { position: absolute; right: 0; bottom: calc(var(--v, 0) * 100% + 5px); padding: 1px 7px; border-radius: 999px; background: #b45309; color: #fff; font-size: 0.75rem; line-height: 1rem; font-weight: 700; white-space: nowrap; }
+.ms-ladder-me.ms-under > span { bottom: auto; top: calc((1 - var(--v, 0)) * 100% + 4px); }
+/* From starting pay to senior pay on the rule of a card in the company list; the right end is 200 million won. */
+.ms-range { position: absolute; top: -2px; left: calc(var(--a, 0) * 100%); width: calc((var(--b, 0) - var(--a, 0)) * 100%); min-width: 6px; height: 3px; border-radius: 999px; background: linear-gradient(90deg, hsl(var(--link) / 0.45), hsl(var(--link))); }
+/* A company in the list takes half the height on a phone: the name stands beside the emblem, the two smaller figures share a line.
+   In the stylesheet and not as classes, because the page has 430 of these cards. */
+@media (max-width: 639.98px) {
+  .ms-co-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; align-content: start; column-gap: 0.75rem; padding: 1rem; }
+  .ms-co-card > :first-child { display: contents; }
+  .ms-co-card > :first-child > :first-child { grid-area: 1 / 1 / span 2; width: 2.75rem; height: 2.75rem; font-size: 1.75rem; line-height: 1; }
+  .ms-co-card > :first-child > :last-child { grid-area: 1 / 3; }
+  .ms-co-card > h3 { grid-area: 1 / 2; margin: 0; font-size: 1.125rem; line-height: 1.5rem; }
+  .ms-co-card > p { grid-area: 2 / 2 / auto / span 2; margin: 0; font-size: 0.8125rem; line-height: 1.25rem; }
+  .ms-co-card > :nth-child(4) { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.75rem; margin-top: 0.75rem; }
+  .ms-co-card > :nth-child(4) > * { gap: 0.375rem; }
+  .ms-co-card > :nth-child(4) > :first-child { width: 100%; }
+  .ms-co-card > :last-child { grid-column: 1 / -1; margin-top: 0.75rem; padding-top: 0.625rem; }
+  /* The cards stand 12px apart here; the two ads between them keep their 32px (they are the only children with a margin). */
+  .ms-co-grid > .my-2 { margin-block: 1.25rem; }
+}
+/* The browser lays out and paints only the cards near the screen, so a tap on a filter answers at once (660 ms before, 80 ms now, 430 cards).
+   Not the first 18 (the grid also holds the icon sprite and two ads: child 22 is card 19). The assumed height is the lowest real one, measured
+   from 320 to 1440px, so the ads below the list never start lower. With a mouse a card rises and casts a shadow beyond its box: only where
+   the browser can widen the clip area. */
+@media (hover: none) { .ms-co-grid > :nth-child(n+22) { content-visibility: auto; contain-intrinsic-height: auto 319px; } }
+@supports (overflow-clip-margin: 48px) { .ms-co-grid > :nth-child(n+22) { content-visibility: auto; contain-intrinsic-height: auto 319px; overflow-clip-margin: 48px; } }
+@media (max-width: 639.98px) { .ms-co-grid > :nth-child(n+22) { contain-intrinsic-height: auto 173px; } }
+/* One row of chips that scrolls sideways, fading at the edges. */
+.ms-chip-row { display: flex; gap: 0.5rem; overflow-x: auto; margin: -4px calc(var(--page-gutter) * -1); padding: 4px var(--page-gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+.ms-chip-row::-webkit-scrollbar { display: none; }
+/* Suggestions under a search field come in one after another. */
+.ms-suggest { animation: ms-appear 180ms var(--motion-ease) backwards; }
+.ms-suggest li { animation: ms-appear 260ms var(--motion-ease) calc(40ms + var(--ms-i, 0) * 34ms) backwards; }
+/* B. Around the page (2026-12-27): search, the phone menu, the desktop menus, favourites, sharing. */
+/* A window grows out of the button that opened it (--x, --y: its centre on the screen, header/openFrom.ts) and shrinks back into it. A hard
+   edge, no fading: two texts never lie on top of each other. The clip lives in the keyframes only, at rest nothing clips the window.
+   --ux and --uy are the same point seen from the window's own corner; on wide screens the search floats 8vh from the top. */
+@keyframes ms-unfold { from { clip-path: circle(0 at var(--ux) var(--uy)); } to { clip-path: circle(150% at var(--ux) var(--uy)); } }
+@keyframes ms-refold { from { clip-path: circle(100% at var(--ux) var(--uy)); } to { clip-path: circle(0 at var(--ux) var(--uy)); } }
+dialog[data-ms-unfold] { --ux: var(--x, 100%); --uy: var(--y, 0px); }
+@media (min-width: 640px) { dialog[data-ms-dialog="screen"][data-ms-unfold] { --ux: calc(var(--x, 100vw) - (100vw - min(92vw, 680px)) / 2); --uy: calc(var(--y, 0px) - 8vh); } }
+dialog[data-ms-unfold][open] { animation: ms-unfold 520ms cubic-bezier(0.5, 0.05, 0.2, 1) backwards; transition: none; }
+dialog[data-ms-unfold][open] > :first-child { animation: none; }
+@supports (transition-behavior: allow-discrete) {
+  /* The window is taken away 20ms before the circle is closed, so it never flashes back. */
+  dialog[data-ms-unfold]:not([open]) { opacity: 1; animation: ms-refold 260ms cubic-bezier(0.5, 0, 0.75, 0.4) backwards; transition: overlay 240ms allow-discrete, display 240ms allow-discrete; }
+  dialog[data-ms-unfold]:not([open]) > * { opacity: 1; transition: none; }
+}
+/* Pushed away to the right with a finger (src/lib/motion/swipe.ts): it has left already, so it does not fold back into the button. */
+dialog[data-ms-unfold][data-ms-gone]:not([open]) { animation: none; transition: none; }
+/* Three lines turn into a cross. The button in the header turns while the menu lies over it: on closing the cross turns back into lines. */
+.ms-burger > path { transform-box: fill-box; transform-origin: center; transition: transform 340ms var(--motion-ease), opacity 160ms; }
+:is([aria-expanded="true"] > .ms-burger, .ms-crossed) > :first-child { transform: translateY(6px) rotate(45deg); }
+:is([aria-expanded="true"] > .ms-burger, .ms-crossed) > :nth-child(2) { opacity: 0; }
+:is([aria-expanded="true"] > .ms-burger, .ms-crossed) > :last-child { transform: translateY(-6px) rotate(-45deg); }
+@keyframes ms-lines { from { transform: none; } }
+[aria-expanded="true"] > .ms-burger > path { transition: none; }
+dialog[open] .ms-crossed > :nth-child(odd) { animation: ms-lines 420ms var(--motion-ease) 80ms backwards; }
+/* The phone menu: only the first four lines come in one by one, the rest of the window moves at the same time. */
+dialog[open] [data-ms-cascade="4"] > :nth-child(n+5) { animation: none; }
+dialog[data-ms-dialog="full"][data-ms-unfold][open] > :nth-child(2) { animation-duration: 420ms; animation-delay: 120ms; }
+/* Sun and moon change places with half a turn. */
+@keyframes ms-turn { from { opacity: 0; transform: rotate(-140deg) scale(0.3); } to { opacity: 1; transform: none; } }
+.ms-turn { animation: ms-turn 460ms var(--motion-spring) backwards; }
+/* Desktop menu bar: one soft patch glides behind the item under the mouse (--l, --r: its edges, Header.tsx). */
+.ms-nav-strip { position: absolute; inset: 0; z-index: -1; background: hsl(var(--secondary)); clip-path: inset(0 calc(100% - var(--r, 0px)) 0 var(--l, 0px) round 0.625rem); opacity: 0; pointer-events: none; transition: clip-path 300ms var(--motion-ease), opacity 140ms; }
+.ms-nav-strip[data-on] { opacity: 1; }
+.ms-nav-strip[data-first] { transition: opacity 140ms; }
+/* A desktop menu unrolls from its button (--at: the button's middle inside the panel). The clip is wider than the panel, so its shadow stays. */
+.ms-menu { clip-path: inset(-1rem -2.5rem -3.5rem round 1rem); transition: clip-path 340ms cubic-bezier(0.3, 0.9, 0.25, 1), visibility 340ms; }
+.ms-menu.invisible { clip-path: inset(-1rem calc(100% - var(--at) - 3rem) calc(100% + 0.5rem) calc(var(--at) - 3rem) round 1rem); transition: clip-path 170ms ease-in, visibility 170ms; }
+/* Missing pages: the grey rows make room for the answer (header/MissingPageHelp.tsx). */
+[data-missing-page][data-ready] > [data-missing-wait] { display: none; }
+/* A short notice in a bubble right above the pressed button (--at: its left edge in the row). It takes no room, so nothing below moves.
+   It is always taken away after 3.5 s (ShareButtons.tsx), so it comes in and leaves in one run that is a little longer. */
+@keyframes ms-note { from { opacity: 0; transform: translateY(8px) scale(0.86); } 5% { opacity: 1; transform: translateY(-2px) scale(1.03); } 8%, 94% { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-6px); } }
+.ms-note { position: absolute; bottom: calc(100% + 0.5rem); left: 0; z-index: 20; width: max-content; max-width: min(100%, 17rem); margin: 0 0 0 clamp(0px, var(--at, 0px) - 1rem, max(0px, 100% - 17rem)); padding: 0.5rem 0.875rem; border-radius: 0.875rem; background: #0a1829; box-shadow: 0 12px 28px -12px rgb(10 24 41 / 0.5); color: #fff; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 600; transform-origin: 1.5rem 100%; animation: ms-note 3600ms ease-out backwards; }
+.dark .ms-note { background: #fff; color: #0a1829; }
+.ms-note[data-side="below"] { top: calc(100% + 0.5rem); bottom: auto; }
+.ms-note[data-side="over"] { bottom: 0; }
+/* What a search result is: a soft square with a picture. --c is one of the chart colours. */
+.ms-tile { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; background: hsl(var(--c) / 0.12); color: hsl(var(--c)); }
+.dark .ms-tile { background: hsl(var(--c) / 0.4); color: #fff; }
+/* Answers do not wait for the font files with rare syllables (90 KB each; the first typed letter, a lone consonant, would ask for one).
+   Such a syllable takes the system font here. */
+.ms-quick-font { font-family: var(--font-pretendard-latin), var(--font-pretendard-local), "Apple SD Gothic Neo", "MSY Malgun", "MSY Noto", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; }
+/* The letters that match light up once after every keystroke: one number (--ms-lit, 1 to 0) on the list drives all of them. */
+@property --ms-lit { syntax: "<number>"; inherits: true; initial-value: 0; }
+@keyframes ms-lit-a { from { --ms-lit: 1; } to { --ms-lit: 0; } }
+@keyframes ms-lit-b { from { --ms-lit: 1; } to { --ms-lit: 0; } }
+.ms-mark { border-radius: 3px; background-color: hsl(var(--link) / 0.13); color: hsl(var(--link)); }
+[data-lit="0"] { animation: ms-lit-a 760ms ease-out; }
+[data-lit="1"] { animation: ms-lit-b 760ms ease-out; }
+[data-lit] .ms-mark { background-color: color-mix(in srgb, hsl(48 100% 56% / 0.95) calc(var(--ms-lit) * 100%), hsl(var(--link) / 0.13)); }
+.dark [data-lit] .ms-mark { background-color: color-mix(in srgb, hsl(38 90% 40% / 0.9) calc(var(--ms-lit) * 100%), hsl(var(--link) / 0.13)); }
+
+/* E. Reading pages (2026-12-27): guides, hubs, Q&A, glossary, reports. */
+/* A marker drawn under a key figure, in reading order. The finished stroke is the plain style (server HTML, print, reduced motion); a scene
+   takes it away while the words come up from below the screen and draws it from left to right (src/lib/motion/scene.ts). Only the place of the
+   background moves. No padding: the browser lays the words out exactly as without the tag, so no line and no ad below moves. */
+[data-ms-pen] { background: linear-gradient(98deg, hsl(48 100% 62% / 0.72) 49.6%, transparent 50.4%) 0 86% / 201% 48% no-repeat; color: hsl(var(--foreground)); }
+.dark [data-ms-pen] { background-image: linear-gradient(98deg, hsl(42 92% 44% / 0.5) 49.6%, transparent 50.4%); }
+@keyframes ms-pen { from { background-position: 100% 86%; } to { background-position: 0 86%; } }
+[data-ms-scene="wait"][data-ms-pen] { background-position: 100% 86%; }
+:is([data-ms-scene="go"], [data-ms-scene="load"])[data-ms-pen] { animation: ms-pen 620ms cubic-bezier(0.5, 0.1, 0.3, 1) calc(160ms + var(--ms-i, 0) * 320ms) backwards; }
+[data-ms-scene="load"][data-ms-pen] { animation-delay: calc(620ms + var(--ms-i, 0) * 320ms); }
+/* The bulb of the summary box is switched on just before the marker starts. */
+@keyframes ms-lamp { from { opacity: 0.35; scale: 0.8; } 45% { opacity: 1; scale: 1.4; } to { opacity: 1; scale: none; } }
+.ms-lamp { color: #d97706; fill: rgb(251 191 36 / 0.45); animation: ms-lamp 520ms var(--motion-ease) 380ms backwards; }
+.dark .ms-lamp { color: #fbbf24; }
+[data-reading] h2 { scroll-margin-top: 4rem; }
+/* With a keyboard the heading keeps clear of the line under the header (the general focus rule below would move it up). */
+:root :is(.prose, [data-reading]) h2[tabindex]:focus-visible { scroll-margin-block: 7rem 10rem; }
+@media print { .ms-reading, .ms-copy, .ms-term { display: none; } }
+/* A bar in the lower padding of a number cell (src/lib/readingMarks.ts): its length is the value over the largest value of the column. It is
+   out of the flow, so no row grows; the engine lets it run out when the row is first seen (data-ms-bar). */
+[data-ms-bars] td { position: relative; }
+.ms-cell-bar { position: absolute; left: 0.375rem; bottom: 3px; width: calc(var(--v, 0) * (100% - 0.75rem)); min-width: 4px; height: 4px; border-radius: 999px; background: linear-gradient(90deg, hsl(var(--link) / 0.35), hsl(var(--link))); pointer-events: none; }
+/* A row of a table that was tapped keeps its colour, and two small buttons float above it for a few seconds (src/lib/motion/copyRow.ts). */
+.prose tbody > tr > *, [data-ms-copy] tbody > tr > * { transition: background-color 160ms; }
+@media (hover: none) { .prose tbody > tr, [data-ms-copy] tbody > tr { cursor: pointer; } }
+@media (hover: hover) { .prose tbody > tr:hover > *, [data-ms-copy] tbody > tr:hover > * { background-color: hsl(var(--link) / 0.045); } }
+tr[data-ms-picked] > *, :root tr[data-ms-picked]:hover > * { background-color: hsl(var(--link) / 0.12); }
+tr[data-ms-picked] > :first-child { box-shadow: inset 3px 0 hsl(var(--link)); }
+.ms-copy { position: absolute; z-index: 30; display: flex; border-radius: 0.875rem; background: #0a1829; color: #fff; font-size: 0.875rem; font-weight: 650; box-shadow: 0 12px 28px -12px rgb(10 24 41 / 0.6); animation: ms-late 340ms var(--motion-spring) backwards; transform-origin: 50% 100%; }
+.ms-copy > button { display: inline-flex; min-height: 2.75rem; align-items: center; gap: 0.375rem; padding: 0 0.875rem; white-space: nowrap; }
+.ms-copy[data-hint] { padding: 0.625rem 0.875rem; font-size: 0.8125rem; pointer-events: none; }
+.ms-copy > button + button { border-left: 1px solid rgb(255 255 255 / 0.18); }
+.ms-copy > button > svg { flex-shrink: 0; }
+.ms-copy [data-ms-enter="pop"] { color: #7cf0b8; }
+.dark .ms-copy { background: #fff; color: #0a1829; }
+.dark .ms-copy > button + button { border-color: rgb(10 24 41 / 0.15); }
+.dark .ms-copy [data-ms-enter="pop"] { color: #047857; }
+/* One bar per line with its amount at the end of the bar (insights/…/IndustryBars.tsx). */
+.ms-run-bar { flex: 1; min-width: 0; }
+.ms-run-bar > span { position: relative; display: flex; width: calc(var(--v, 0) * 100%); height: 1.625rem; align-items: center; justify-content: flex-end; overflow: hidden; border-radius: 0 0.5rem 0.5rem 0; background: hsl(var(--primary) / 0.08); }
+.ms-run-bar i { position: absolute; inset: 0; border-radius: 0 0.5rem 0.5rem 0; background: hsl(var(--primary)); }
+.ms-run-bar b { position: relative; padding: 0 0.5rem; color: #fff; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; transition: color 160ms 380ms; }
+[data-ms-scene="wait"] .ms-run-bar b { color: hsl(var(--link)); transition: none; }
+/* A difficult word of an article: dotted by the browser without a tag, its meaning floats beside it when tapped (src/lib/motion/terms.ts). */
+::highlight(ms-term) { text-decoration: underline dotted 2px hsl(var(--link) / 0.7); text-underline-offset: 5px; }
+.ms-term { position: absolute; z-index: 30; width: max-content; max-width: min(19rem, calc(100vw - 2rem)); padding: 0.875rem 1rem 0.375rem; border: 1px solid hsl(var(--border)); border-radius: 1rem; background: hsl(var(--card)); color: hsl(var(--card-foreground)); font-size: 0.9375rem; line-height: 1.5; box-shadow: 0 18px 44px -18px rgb(15 30 60 / 0.45); animation: ms-late 380ms var(--motion-spring) backwards; }
+.ms-term > b { font-weight: 700; }
+.ms-term > p { margin: 0.125rem 0 0; color: hsl(var(--muted-foreground)); word-break: keep-all; }
+.ms-term > a { display: inline-flex; min-height: 2.75rem; align-items: center; color: hsl(var(--link)); font-size: 0.875rem; font-weight: 650; }
+/* A heading reached from the contents (or from a link with #) is underlined once from left to right. */
+@keyframes ms-arrive { from { background-position: 100% 100%; } to { background-position: 0 100%; } }
+:is(.prose, [data-reading]) h2:target { background: linear-gradient(90deg, hsl(var(--link)) 50%, transparent 50%) 0 100% / 200% 3px no-repeat; animation: ms-arrive 900ms var(--motion-ease) 260ms backwards; }
+/* A wide table inside an article: a soft shadow on the side where there is more, only while there is more. Two covers in the colour of the
+   card scroll with the table (local) and hide the two shadows, which stay at the edges, wherever the table ends. */
+.prose .overflow-x-auto { --g: var(--ground, var(--card)); background: linear-gradient(90deg, hsl(var(--g)) 40%, transparent) 0 0 / 28px 100% no-repeat local, linear-gradient(270deg, hsl(var(--g)) 40%, transparent) 100% 0 / 28px 100% no-repeat local, linear-gradient(90deg, rgb(20 30 60 / 0.22), transparent) 0 0 / 14px 100% no-repeat scroll, linear-gradient(270deg, rgb(20 30 60 / 0.22), transparent) 100% 0 / 14px 100% no-repeat scroll; }
+/* Below the last ad an article lies on the page itself, not on a card. */
+[data-msy-module="guide-supplement"], [data-msy-module="calc-article"] { --ground: var(--background); }
+/* A row of choices is one line on phones and scrolls sideways; from 640px it is the wrapped row it was. */
+@media (max-width: 639.98px) {
+  .ms-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: calc(var(--page-gutter) * -1); padding-inline: var(--page-gutter); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .ms-chips::-webkit-scrollbar { display: none; }
+  .ms-chips > * { flex-shrink: 0; white-space: nowrap; }
+}
+/* The picture of a subject on a card. It stands in the line of the subject's name and makes that line no higher. */
+.ms-cat { display: inline-flex; width: 1.75rem; height: 1.75rem; margin-block: -0.25rem; align-items: center; justify-content: center; border-radius: 0.5rem; background: hsl(var(--c) / 0.13); font-size: 1rem; line-height: 1; }
+.dark .ms-cat { background: hsl(var(--c) / 0.38); }
+.ms-cat-corner { position: absolute; right: 1.125rem; bottom: 0.875rem; width: 2.25rem; height: 2.25rem; margin: 0; border-radius: 0.75rem; font-size: 1.25rem; transition: rotate 340ms var(--motion-spring), scale 340ms var(--motion-spring); }
+@media (hover: hover) { .group:hover > .ms-cat-corner { rotate: -8deg; scale: 1.12; } }
+/* The eight guides on the home page: beside its picture a card takes two thirds of the height on a phone. The whole card is the link. */
+.ms-guide-card { position: relative; }
+.ms-guide-card > .ms-cat { position: absolute; right: 1rem; top: 1.125rem; margin: 0; }
+@media (max-width: 639.98px) {
+  .ms-guide-card { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: 0.75rem; padding: 1rem; }
+  .ms-guide-card > * { grid-column: 2; }
+  .ms-guide-card > .ms-cat { position: static; grid-area: 1 / 1 / span 3; width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; font-size: 1.375rem; }
+  .ms-guide-card > :nth-child(2) { justify-self: start; margin-bottom: 0.375rem; }
+  .ms-guide-card > h3 { margin-bottom: 0.25rem; font-size: 0.9375rem; line-height: 1.35; }
+  .ms-guide-card > p { margin: 0; }
+  .ms-guide-card > :last-child { display: none; }
+}
+/* Q&A: the tile of an opened question turns over from Q to A, and the parts of the answer come in one after another. The box itself is open at
+   once, so the ads below stand still from the moment of the tap (what lies between slides: flip.ts). */
+.ms-qa { position: relative; perspective: 260px; }
+.ms-qa > span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 1rem; font-size: 1.25rem; line-height: 1; font-weight: 900; backface-visibility: hidden; transition: transform 520ms var(--motion-spring); }
+.ms-qa > :first-child { background: hsl(var(--secondary)); color: hsl(var(--muted-foreground)); }
+.ms-qa > :last-child { background: hsl(var(--primary)); color: #fff; transform: rotateY(-180deg); }
+[aria-expanded="true"] .ms-qa > :first-child { transform: rotateY(180deg); }
+[aria-expanded="true"] .ms-qa > :last-child { transform: none; }
+.ms-qa-parts > * { animation: ms-appear 460ms var(--motion-ease) backwards; }
+.ms-qa-parts > :nth-child(2) { animation-delay: 110ms; }
+.ms-qa-parts > :nth-child(3) { animation-delay: 200ms; }
+.ms-qa-parts > :nth-child(n+4) { animation-delay: 280ms; }
+/* The word of the day lies on a pack of cards. The next one: the top card flies off to the left, the one below comes up. */
+.ms-deck { position: relative; }
+.ms-deck > i { position: absolute; inset: 0; transform-origin: 50% 100%; box-shadow: none; }
+.ms-deck > i:first-child { transform: translateY(16px) scale(0.93); opacity: 0.5; }
+.ms-deck > i:nth-child(2) { transform: translateY(8px) scale(0.965); opacity: 0.8; }
+@keyframes ms-deal { from { translate: 0 8px; scale: 0.965; } to { translate: none; scale: none; } }
+/* Played backwards: from its place away to the left. */
+@keyframes ms-dealt { from { translate: -112% -14px; transform: rotate(-9deg); } to { translate: none; transform: none; } }
+@keyframes ms-again { from { transform: rotate(-300deg); } to { transform: none; } }
+[data-dealt] { transform-origin: 50% 100%; animation: ms-deal 460ms var(--motion-spring) 90ms backwards; }
+[data-dealt] .ms-again > svg { animation: ms-again 620ms var(--motion-ease) backwards; }
+.ms-dealt { position: absolute; inset: 0 0 auto; z-index: 1; animation: ms-dealt 420ms cubic-bezier(0.25, 0.5, 0.5, 1) reverse; }
+/* Letters found in cards the server has drawn: painted by the browser, no tags are added (GlossaryExplorer.tsx). */
+::highlight(ms-found) { background-color: hsl(48 100% 62% / 0.75); color: #1c1a10; }
+/* The contents of an article as the stops of a line: the line is filled up to where the reader is (--go, src/lib/motion/reading.ts). */
+.ms-stops { position: relative; }
+.ms-stops > i { position: absolute; left: 11px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: hsl(var(--border)); }
+.ms-stops > i::after { content: ""; position: absolute; inset: 0; border-radius: 2px; background: hsl(var(--link)); clip-path: inset(0 0 calc(100% - max(0px, var(--go, 0px) - 22px)) 0); transition: clip-path 460ms var(--motion-ease); }
+.ms-stops > ol { counter-reset: ms-stop; font-size: 0.875rem; }
+.ms-stops a { display: flex; min-height: 2.75rem; align-items: flex-start; gap: 0.75rem; padding: 0.625rem 0.5rem 0.625rem 0; border-radius: 0.5rem; color: hsl(var(--muted-foreground)); line-height: 1.5rem; text-decoration: none; }
+.ms-stops a:hover { color: hsl(var(--foreground)); }
+.ms-stops a > span { min-width: 0; }
+.ms-stops a::before { counter-increment: ms-stop; content: counter(ms-stop); position: relative; display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 24px; height: 24px; border: 2px solid hsl(var(--border)); border-radius: 999px; background: hsl(var(--card)); color: hsl(var(--muted-foreground)); font-size: 0.75rem; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ms-stops a[data-read]::before { border-color: hsl(var(--link)); color: hsl(var(--link)); }
+.ms-stops a[aria-current] { color: hsl(var(--link)); font-weight: 600; }
+.ms-stops a[aria-current]::before { border-color: hsl(var(--primary)); background: hsl(var(--primary)); color: #fff; scale: 1.14; transition: scale 340ms var(--motion-spring) 160ms; }
+.ms-stops small { display: inline-block; margin-left: 0.375rem; padding: 0 0.375rem; border-radius: 0.375rem; background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); font-size: 0.75rem; line-height: 1.25rem; font-weight: 600; vertical-align: 1px; white-space: nowrap; }
+/* The line under the header that says where the reader is (guides/ReadingBar.tsx): it steps aside before an ad reaches it. */
+.ms-reading { position: fixed; inset: calc(var(--header-line, 69px)) 0 auto; z-index: 40; height: 44px; overflow: hidden; pointer-events: none; }
+.ms-reading > button { display: flex; width: 100%; height: 44px; align-items: center; gap: 0.625rem; padding: 0 var(--page-gutter); border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--card)); color: hsl(var(--card-foreground)); text-align: left; pointer-events: auto; transition: translate 300ms var(--motion-ease); }
+.ms-reading:not([data-bar="in"]) > button { translate: 0 -101%; pointer-events: none; }
+.ms-reading[data-bar="out"] { visibility: hidden; transition: visibility 0s 300ms; }
+.ms-reading[data-bar="cut"], .ms-reading[data-bar="cut"] > button { visibility: hidden; transition: none; }
+.ms-reading > button > svg:first-child { flex-shrink: 0; rotate: -90deg; }
+.ms-reading circle { fill: none; stroke: hsl(var(--link) / 0.18); stroke-width: 3; }
+.ms-reading circle + circle { stroke: hsl(var(--link)); stroke-linecap: round; stroke-dasharray: var(--p, 0) 1; }
+.ms-reading b { display: flex; height: 28px; align-items: center; justify-content: center; width: 28px; margin-left: calc(-28px - 0.625rem); text-align: center; font-size: 0.75rem; line-height: 28px; font-variant-numeric: tabular-nums; }
+.ms-reading-name { position: relative; flex: 1; min-width: 0; height: 1.5rem; overflow: hidden; font-size: 0.875rem; line-height: 1.5rem; font-weight: 600; }
+.ms-reading-name > span { display: block; overflow: visible; white-space: nowrap; }
+.ms-reading-name > span > i { position: absolute; left: 0; bottom: 100%; font-style: normal; }
+.ms-reading-name > [data-roll="down"] > i { bottom: auto; top: 100%; }
+@keyframes ms-roll-up { from { translate: 0 100%; } to { translate: none; } }
+@keyframes ms-roll-down { from { translate: 0 -100%; } to { translate: none; } }
+.ms-reading-name > [data-roll="up"] { position: relative; animation: ms-roll-up 380ms var(--motion-ease) backwards; }
+.ms-reading-name > [data-roll="down"] { position: relative; animation: ms-roll-down 380ms var(--motion-ease) backwards; }
+/* Beside an article there is a column with an ad: the line keeps to the article. */
+@media (min-width: 1024px) {
+  .ms-reading { right: auto; left: var(--side, 0px); width: var(--wide, 100%); }
+  .ms-reading > button { padding-inline: 1.25rem; border: 1px solid hsl(var(--border)); border-top: 0; border-radius: 0 0 1rem 1rem; }
+}
+@media (min-width: 1280px) { .ms-reading { display: none; } }
+/* The contents unroll from under the header. */
+.ms-toc-sheet { inset: 0 0 auto; width: min(100%, 34rem); max-width: none; max-height: none; margin: 0 auto; padding: var(--header-line, 69px) 0 0; border: 0; background: transparent; color: hsl(var(--card-foreground)); }
+.ms-toc-sheet::backdrop { background: rgb(10 24 41 / 0.45); }
+.ms-toc-sheet > div { max-height: calc(100vh - 9.5rem); max-height: calc(100dvh - 9.5rem); overflow-y: auto; overscroll-behavior: contain; padding: 0.5rem var(--page-gutter) 1rem; border-radius: 0 0 1.25rem 1.25rem; background: hsl(var(--card)); box-shadow: 0 24px 48px -20px rgb(10 24 41 / 0.5); }
+@keyframes ms-unroll { from { clip-path: inset(0 0 100% round 0 0 1.25rem 1.25rem); } to { clip-path: inset(0 round 0 0 1.25rem 1.25rem); } }
+dialog[data-ms-unroll][open] { animation: none; }
+dialog[data-ms-unroll][open] > div { animation: ms-unroll 420ms cubic-bezier(0.3, 0.9, 0.25, 1) backwards; }
+
 /* Two opaque bands keep keyboard focus visible on light and dark surfaces.
    This specificity also outranks legacy focus:outline-none/ring utilities.
    Ordinary unfocused shadows and pointer interactions retain their styling. */
@@ -747,6 +1071,7 @@ footer .ms-logo-bar { animation: none; }
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  dialog::backdrop { animation: none !important; }
   .skeleton-shimmer { animation: none; }
   .ms-interactive:hover, .ms-interactive:active, .ms-logo:hover .ms-logo-icon,
   .ms-logo:hover .ms-logo-word-money { transform: none; }

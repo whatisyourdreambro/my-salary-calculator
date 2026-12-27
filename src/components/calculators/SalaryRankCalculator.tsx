@@ -37,7 +37,7 @@ const inManwon = (text: string) => {
 /** 100명 가운데 몇 번째 자리인지 */
 const seatText = (rank: number) => (rank > 1 ? `앞에서 ${rank}번째쯤` : "맨 앞자리");
 /** 내가 자리에 앉으면 작은 불꽃 한 번 — 광고 가까이에서는 뿌리지 않는다(burst.ts) */
-const cheer = (me: Element) => { void import("@/lib/motion/burst").then(({ burst, ON_BLUE }) => burst(me, 46, ON_BLUE), () => {}); };
+const cheer = (me: Element) => { void import("@/lib/motion/burst").then(({ burst, ON_BLUE }) => burst(me, 46, 8, ON_BLUE), () => {}); };
 /** 결과가 나온 뒤에는 내 연봉의 둘레를 보여 준다 */
 const around = (annual: number) => {
   const step = annual >= 10_000 ? 1_000 : 500;

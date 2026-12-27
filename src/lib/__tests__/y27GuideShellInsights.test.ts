@@ -43,10 +43,12 @@ describe("데이터 리포트", () => {
 });
 
 describe("가이드 본문 틀", () => {
-  it("읽기 진행 바의 마운트 상태는 작은 부품 안에만 있어 글 전체를 다시 그리지 않는다", () => {
+  it("글은 서버가 그리고(방문자에게 본문 코드가 가지 않는다), 읽기 진행 바의 마운트 상태는 작은 부품 안에만 있다", () => {
     const src = read("src/app/guides/[slug]/GuidePageClient.tsx");
     const page = src.slice(src.indexOf("export default function GuidePageClient"));
-    expect(page).toContain("<ReadingProgressBar />");
+    expect(src).not.toMatch(/^["']use client["']/m);
+    expect(page).toContain("<ReadingProgressBar headings={headings} minutes={readingTime} terms={guideTerms(articleContent.html)} />");
     expect(page).not.toMatch(/useState|useEffect/);
+    expect(read("src/components/guides/ReadingProgressBar.tsx")).toMatch(/^"use client";/);
   });
 });

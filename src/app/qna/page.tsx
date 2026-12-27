@@ -10,6 +10,7 @@ import JsonLd from "@/components/JsonLd";
 import { MultiplexAd } from "@/components/AdPlacement";
 import { breadcrumbLd, faqLd } from "@/lib/structuredData";
 import { qnaData, toQnaSlug } from "@/data/qnaData";
+import { figureSpans } from "@/lib/readingMarks";
 import QnaPageClient, { type QnaListItem } from "./QnaPageClient";
 
 // HTML strip + 길이 제한 (Google FAQPage 권장: 답변 짧을수록 표시 잘 됨)
@@ -29,11 +30,11 @@ const faqItems = qnaData.slice(0, 30).map((item) => ({
   answer: buildAnswerText(item),
 }));
 
-// slug를 서버에서 미리 계산 — 클라이언트가 toQnaSlug(=qnaData 모듈)를 import하지 않도록
-const listItems: QnaListItem[] = qnaData.map((item) => ({
-  ...item,
-  slug: toQnaSlug(item.question),
-}));
+// slug 와 형광펜 자리를 서버에서 미리 계산 — 클라이언트가 toQnaSlug(=qnaData 모듈)와 금액을 고르는 코드를 import하지 않도록
+const listItems: QnaListItem[] = qnaData.map((item) => {
+  const pens = figureSpans(item.answer.conclusion);
+  return { ...item, slug: toQnaSlug(item.question), ...(pens.length ? { pens } : null) };
+});
 
 export default function QnaPage() {
   return (
@@ -53,7 +54,7 @@ export default function QnaPage() {
           <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/30 rounded-full blur-[100px] -z-10" />
 
-          <div className="relative z-10 max-w-3xl mx-auto px-4">
+          <div data-ms-enter="each" className="relative z-10 max-w-3xl mx-auto px-4">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-primary-foreground font-medium text-sm mb-6">
               <MessageCircle className="w-4 h-4" />
               <span>주제별 자주 묻는 질문</span>

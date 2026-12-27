@@ -28,6 +28,7 @@ import {
 } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import PenText from "@/components/PenText";
 
 // The static Pages exporter owns encoded-path aliases; only known terms are built.
 export const dynamicParams = false;
@@ -142,7 +143,7 @@ export default async function GlossaryDetailPage({
  className="mb-6"
  />
 
- <header className="mb-8">
+ <header data-ms-enter="each" className="mb-8">
  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-10 text-electric font-bold text-xs uppercase tracking-wider mb-4">
  <BookOpen className="w-3 h-3" />
  {item.category}
@@ -203,7 +204,7 @@ export default async function GlossaryDetailPage({
  2026년 기준 핵심 수치
  </h2>
  <p className="text-base leading-7 text-muted-blue dark:text-canvas-300">
- {item.stat2026}
+ <PenText scene="">{item.stat2026}</PenText>
  </p>
 
  {/* 월급 300만원 구체 계산 예시 — 검색 의도("내 경우엔 얼마?") 직접 대응 */}
@@ -212,7 +213,7 @@ export default async function GlossaryDetailPage({
  월급 300만원 직장인 계산 예시
  </h2>
  <p className="text-base leading-7 text-muted-blue dark:text-canvas-300">
- {item.example300}
+ <PenText scene="">{item.example300}</PenText>
  </p>
  </article>
 

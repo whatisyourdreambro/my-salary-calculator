@@ -3,6 +3,7 @@
 //   QA_ROUTES=/a,/b 쪽 바꾸기 · QA_WIDTHS=390,1280 폭 바꾸기
 // 한 쪽마다
 //  1) 읽는 속도로 끝까지 스크롤하며 매 프레임 본다: 움직이는 것이 광고·광고를 품은 것·광고의 이웃이 아니고, 한꺼번에 12개를 넘지 않는다
+//     엔진(element.animate)이 움직이는 것과, CSS 로 움직이는 장면의 조각(막대·계단·메달 — src/lib/motion/scene.ts)을 함께 센다
 //  2) 다 멈춘 뒤 모든 요소의 자리·투명도·변형·글이 '동작 줄이기' 화면과 같다 — 움직임은 끝에 아무것도 남기지 않는다
 //  3) 접힌 칸 셋을 열고, 다시 닫아도 같다
 //  4) '동작 줄이기' 화면에서는 움직이는 것이 하나도 없다
@@ -38,7 +39,8 @@ const walk = (page, speed) => page.evaluate(async ([AD, speed]) => {
   const name = el => `${el.tagName.toLowerCase()} "${(el.textContent || '').trim().slice(0, 30)}"`;
   const look = () => {
     const ads = [...document.querySelectorAll(AD)].map(el => el.getBoundingClientRect()).filter(r => r.width && r.height);
-    const running = document.getAnimations().filter(a => a.timeline === document.timeline && a.playState === 'running' && !(a instanceof CSSTransition) && !(a instanceof CSSAnimation));
+    const running = document.getAnimations().filter(a => a.timeline === document.timeline && a.playState === 'running' && !(a instanceof CSSTransition)
+      && (!(a instanceof CSSAnimation) || /^ms-(run|climb|late|medal|pen)/.test(a.animationName)));
     out.most = Math.max(out.most, running.length);
     for (const a of running) {
       const el = a.effect.target;
@@ -89,6 +91,8 @@ async function toggle(page) {
   const list = page.locator('#main-content details > summary').filter({ visible: true });
   const count = Math.min(3, await list.count());
   for (let i = 0; i < count; i++) { await list.nth(i).scrollIntoViewIfNeeded(); await list.nth(i).click(); await page.waitForTimeout(650); }
+  // 누른 자리에 마우스가 남아 있으면, 맨 위로 올라간 뒤 그 아래에 온 카드가 '가리킨' 모습(화살표 3px)이 된다 → 비켜 둔다
+  if (count) await page.mouse.move(1, 1);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.mouse.move(1, 1); // 누르던 자리에 남은 마우스가 링크의 화살표를 밀어 두지 않게
   await page.waitForTimeout(500);

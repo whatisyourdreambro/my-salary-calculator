@@ -1,6 +1,8 @@
 export interface GuideHeading {
   id: string;
   text: string;
+  /** 이 구역에 표가 있다 — 목차에 적어 준다 */
+  table?: boolean;
 }
 
 const ID_ATTRIBUTE = /(?:^|\s)id\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i;

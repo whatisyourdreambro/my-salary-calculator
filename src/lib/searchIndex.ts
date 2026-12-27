@@ -1,8 +1,11 @@
 // src/lib/searchIndex.ts
 //
-// 헤더 통합 검색용 정적 인덱스.
-// 계산기·가이드·글로서리·Q&A·회사·시즌페이지를 단일 배열로 합쳐 빠른 클라이언트 검색 지원.
+// 헤더 통합 검색의 목록을 만드는 곳 — 계산기·가이드·글로서리·Q&A·회사·시즌페이지 자료를 한 줄씩으로 합친다.
+// ★ 화면 코드에서 불러오지 않는다(2026-12-27): 여기서 읽는 자료가 약 2MB 라 첫 글자를 친 휴대폰이 몇 초를 기다렸다.
+//   방문자는 이 목록만 담은 searchIndex.generated.json 을 받는다(searchLight.ts). 자료를 고치면 tsx scripts/gen-search-index.ts
+//   (prebuild 가 항상 다시 만들고, searchLight.test.ts 가 어긋나면 알린다).
 
+import { COMPANY_NICKNAMES } from "@/lib/companyNicknames";
 import { allCalculators } from "@/lib/simpleCalculators";
 // 카드 메타만 사용 — 본문 포함 guidesContent 를 import 하면 헤더 검색 청크에
 // 가이드 본문 전체가 실린다 (2026-08-26 Phase 4 물리 분리)
@@ -10,37 +13,21 @@ import { koGuideCards } from "@/lib/guidesData";
 import { glossaryData, toGlossarySlug } from "@/data/glossaryData";
 import { qnaData, toQnaSlug } from "@/data/qnaData";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { listedCohort } from "@/lib/salary-data/dartLite";
+import { companySalaryTableRow } from "@/data/publicEntryPay";
+import { getPublicPay } from "@/data/publicPay";
+import { jobsData } from "@/data/jobsData";
+import { formatManwonKorean } from "@/lib/manwonFormat";
 import { industryLabelKo } from "@/lib/salary-data/industryTaxonomy";
 import { bonusCalcCountKo, companyCountKo } from "@/config/site";
 // 회사별 성과급 계산기 레지스트리(순수 데이터 10KB, import 0) — 허브 카드와 동일 소스로 검색 등재 (전면 최적화, 운영자 지시 2026-09-02)
 import { BONUS_CALCS } from "@/data/bonusCalcHub";
-import { nearestStaticMonthlyAmount } from "@/lib/monthlyStaticParams";
-import { normalizeSearch, parseSearchAmount, scoreLoose, scoreSearch, searchTokens, type SearchDoc } from "@/lib/searchMatch";
+import { createSearch, type SearchEntry } from "@/lib/searchEngine";
 import { SEARCH_INDUSTRIES, SEARCH_JOBS, SEARCH_OCCUPATIONS, SEARCH_REGIONS, type SearchTopic } from "@/lib/searchTopics";
 import { OCCUPATION_PAGES_LIVE } from "@/config/newPages";
+import { popularCompanies } from "@/config/popularCompanies";
 
-export type SearchCategory =
- | "계산기"
- | "가이드"
- | "용어"
- | "Q&A"
- | "회사"
- | "시즌"
- | "도구"
- | "연봉";
-
-export interface SearchEntry {
- title: string;
- href: string;
- category: SearchCategory;
- description?: string;
- /** 검색 매칭 우선순위 (1이 가장 높음) */
- priority?: number;
- /** 숨은 검색어("|" 로 구분) — 화면(드롭다운)에는 그리지 않고 매칭에만 쓴다. 회사 별칭·통칭(삼전·하닉·현차 등)과 영문 이름 */
- keywords?: string;
- /** 이름에 '연봉·초봉·월급'을 붙여 찾는 쪽(회사·직업·지역·업계)의 이름 — "간호사 월급" 이 간호사 쪽으로 가게 한다 */
- name?: string;
-}
+export type { SearchCategory, SearchEntry } from "@/lib/searchEngine";
 
 const seasonPages: SearchEntry[] = [
  // 2026-07-16 — 7월 시즌: 2027 최저임금 의결·세법개정안 선점 + 기존 미등록 갭(최저임금 2026) 해소
@@ -254,7 +241,8 @@ const GUIDE_KEYWORDS: Readonly<Record<string, string>> = {
  "career-change-mid-level": ["중소기업", "중견기업", "대기업"].flatMap((size) => ["대리", "과장", "차장", "부장", "임원"].map((grade) => `${size} ${grade} 연봉`)).join("|"),
 };
 const guideEntries: SearchEntry[] = koGuideCards.map((g) => ({
- title: g.title,
+ // 제목 끝의 그림 글자(💼·📊)는 떼고 보여 준다 — 글 제목 자체는 그대로다
+ title: g.title.replace(/[\s\p{Extended_Pictographic}\uFE0F]+$/u, ""),
  href: `/guides/${g.slug}`,
  category: "가이드" as const,
  description: g.description,
@@ -278,8 +266,14 @@ const qnaEntries: SearchEntry[] = qnaData.map((q) => ({
 // 회사 별칭(aliases)·검색 전용 별칭(searchAliases)을 숨은 검색어로 싣는다 (2026-11-15 SEASONA, 감사 lib ideas[6]) —
 // '삼전'·'하닉'·'현차'처럼 이름에 없는 통칭으로 찾으면 종전엔 0건이었다. 두 목록은 CompanyRepository 가 이미 회사 객체에
 // 주입해 이 청크에 실려 있던 데이터라 새 import 는 없다. 드롭다운에는 제목·설명만 그린다(HeaderSearch.tsx).
-const companyKeywords = (c: { name: { en: string }; aliases?: string[]; searchAliases?: string[] }): string =>
- [...new Set([...(c.aliases ?? []), ...(c.searchAliases ?? []), c.name.en])].filter(Boolean).join("|");
+// 2026-12-27: 검색에서만 쓰는 통칭("카뱅"·"코레일"·"LGD")은 companyNicknames.ts 에서 더한다 — 회사 쪽 메타에는 나가지 않는다.
+const companyKeywords = (c: { id: string; name: { en: string }; aliases?: string[]; searchAliases?: string[] }): string =>
+ [...new Set([...(c.aliases ?? []), ...(c.searchAliases ?? []), ...(COMPANY_NICKNAMES[c.id]?.split("|") ?? []), c.name.en])].filter(Boolean).join("|");
+/** 회사 목록의 카드·찾기 칸과 같은 금액 — 공시 초임이 있는 공공기관은 초임, 나머지는 신입 총액 */
+const companyPay = (c: ReturnType<typeof companyRepository.getAll>[number]): string => {
+ const official = getPublicPay(c.id);
+ return official ? `초임 ${formatManwonKorean(Math.round(official.years[0][1] / 10))}` : `신입 ${formatManwonKorean(Math.round(companySalaryTableRow(c, "entry").total / 10_000))}`;
+};
 const companyEntries: SearchEntry[] = companyRepository.getAll().map((c) => ({
  title: c.name.ko,
  href: `/salary-db/${c.id}`,
@@ -287,6 +281,17 @@ const companyEntries: SearchEntry[] = companyRepository.getAll().map((c) => ({
  description: industryLabelKo(c.industry),
  keywords: companyKeywords(c),
  name: c.name.ko,
+ pay: companyPay(c),
+}));
+// 상세 쪽이 없는 상장사 200여 곳 — 공시 평균연봉 쪽으로 잇는다. 종전에는 이름을 쳐도 0건이었다(회사 목록의 찾기 칸과 같은 곳, 2026-12-27)
+const companyNames = new Set(companyRepository.getAll().map((c) => c.name.ko));
+const listedEntries: SearchEntry[] = listedCohort.filter((c) => !companyNames.has(c.nameKo)).map((c) => ({
+ title: c.nameKo,
+ href: `/salary-db/listed/${c.stockCode}`,
+ category: "회사" as const,
+ description: "사업보고서로 본 평균 급여",
+ name: c.nameKo,
+ pay: `평균 ${formatManwonKorean(c.avgSalaryManwon)}`,
 }));
 
 // 회사 별칭을 그 회사의 성과급 계산기에도 붙인다 — "삼전 성과급"·"하닉 성과급"이 계산기로 간다
@@ -315,11 +320,22 @@ const payTopicEntries: SearchEntry[] = [
  { title: "직업별 연봉 순위", href: "/job", category: "연봉", description: "461개 직업의 하위·중위·상위 연봉", keywords: "연봉 높은 직업|고연봉 직업|중위 연봉|문과 직업|전문직" },
  { title: "업종별 연봉", href: "/industry", category: "연봉", description: "업종별 평균 연봉과 회사 순위" },
  { title: "지역별 연봉", href: "/region", category: "연봉", description: "시·도별 평균 연봉" },
- ...topicEntries(SEARCH_JOBS, "/job", (name) => `${name} 연봉`, "신입·경력 연봉과 세후 월급"),
+ // 금액은 직업 쪽 제목 아래의 평균과 같다
+ ...topicEntries(SEARCH_JOBS, "/job", (name) => `${name} 연봉`, "신입·경력 연봉과 세후 월급").map((entry, i) => ({ ...entry, pay: `평균 ${formatManwonKorean(jobsData[i].salary.overall)}` })),
  ...(OCCUPATION_PAGES_LIVE ? topicEntries(SEARCH_OCCUPATIONS, "/job", (name) => `${name} 연봉`, "하위·중위·상위 연봉과 세후 월급") : []),
  ...topicEntries(SEARCH_INDUSTRIES, "/industry", (name) => (/(기업|스타트업|기관)$/.test(name) ? `${name} 연봉` : `${name} 업계 연봉`), "회사별 연봉 순위와 초봉"),
  ...topicEntries(SEARCH_REGIONS, "/region", (name) => `${name} 평균 연봉`, "지역 평균 연봉과 주요 회사"),
 ];
+
+/** 많이 여는 쪽 — 한두 글자("ㅅ", "연")만 쳤을 때 이 차례로 먼저 보인다. 회사는 바닥글의 '인기 회사 연봉'과 같은 곳들 */
+const POPULAR: readonly string[] = [
+ "/calc/samsung-bonus", "/salary-db/samsung-electronics", "/salary-db/sk-hynix", "/calc/sk-hynix-bonus", "/", "/salary-db/ranking", "/year-end-tax", "/unemployment-benefit",
+ "/calc/bonus-calculators", "/salary-db", "/job", "/public-institutions", "/fun/salary-rank", "/career-stages-2026", "/table/2026/annual", "/civil-servant-pay-2027", "/calc/civil-servant-net-pay",
+ ...popularCompanies.map((c) => c.href), "/salary-db/hyundai", "/salary-db/kia", "/salary-db/naver", "/salary-db/kakao", "/salary-db/lgelectronics", "/salary-db/hanwha-ocean", "/job/nurse",
+ "/job/police-officer", "/job/firefighter", "/minimum-wage-2027", "/tools/finance/severance", "/tools/finance/bonus", "/weekly-holiday-allowance-2026", "/new-employee-2026", "/parental-leave",
+ "/earned-income-credit", "/work-clock", "/money-check", "/calc/vacation-pay", "/home-loan", "/income-tax-2026", "/health-insurance-fee-2026",
+];
+const popularAt = new Map([...new Set(POPULAR)].map((href, i) => [href, i + 1]));
 
 export const searchIndex: SearchEntry[] = [
  ...toolPages,
@@ -330,62 +346,10 @@ export const searchIndex: SearchEntry[] = [
  ...glossaryEntries,
  ...qnaEntries,
  ...companyEntries,
+ ...listedEntries,
  ...bonusCalcEntries.map(withBonusKeywords),
  ...payTopicEntries,
-];
+].map((entry) => (popularAt.has(entry.href) ? { ...entry, popular: popularAt.get(entry.href)! } : entry));
 
-/** 친 금액에 가장 가까운 금액 쪽 — 연봉은 500만~2억원, 월급은 160만~2,000만원에만 쪽이 있다 */
-function amountEntries(query: string): SearchEntry[] {
- const amount = parseSearchAmount(query);
- if (!amount) return [];
- if (amount.kind === "monthly") {
- if (amount.manwon < 155 || amount.manwon > 2_025) return [];
- const monthly = nearestStaticMonthlyAmount(amount.manwon * 10_000);
- return [{ title: `월급 ${(monthly / 10_000).toLocaleString("ko-KR")}만원 실수령액`, href: `/monthly/${monthly}`, category: "연봉", description: "세전 월급에서 4대보험·세금을 뺀 금액" }];
- }
- if (amount.manwon < 475 || amount.manwon > 20_250) return [];
- const step = amount.manwon <= 10_000 ? 50 : 500;
- const annual = Math.min(20_000, Math.max(500, Math.round(amount.manwon / step) * step));
- const eok = Math.floor(annual / 10_000);
- const rest = annual % 10_000;
- const label = `${eok ? `${eok}억${rest ? " " : ""}` : ""}${rest ? `${rest.toLocaleString("ko-KR")}만` : ""}원`;
- return [{ title: `연봉 ${label} 실수령액`, href: `/salary/${annual * 10_000}`, category: "연봉", description: "세후 월급과 4대보험·소득세 내역" }];
-}
-
-let prepared: { entry: SearchEntry; doc: SearchDoc; plain: string }[] | null = null;
-const preparedIndex = () =>
- (prepared ??= searchIndex.map((entry) => ({
- entry,
- plain: [entry.title, entry.description, entry.keywords].join("|").toLowerCase(),
- doc: {
- title: normalizeSearch(entry.title),
- description: normalizeSearch(entry.description ?? ""),
- words: (entry.keywords ?? "").split("|").map(normalizeSearch).filter(Boolean),
- ...(entry.name ? { name: normalizeSearch(entry.name) } : {}),
- },
- })));
-
-/**
- * 쿼리로 검색 — 금액이면 그 금액 쪽, 아니면 제목 앞부분 > 이름+연봉·초봉 > 제목 안 > 낱말마다 맞음 > 설명·숨은 검색어 순위.
- * 띄어쓰기는 가리지 않는다. 다 맞는 것이 세 건이 안 되면 뜻이 있는 낱말 하나라도 맞는 항목으로 채운다. 최대 limit 개 반환.
- */
-export function searchEntries(query: string, limit = 8): SearchEntry[] {
- const whole = normalizeSearch(query);
- if (!whole) return [];
- const tokens = searchTokens(query);
- // 영문 2~3자("TAI"·"PS")는 낱말의 첫 글자부터 맞아야 한다 — 띄어쓰기를 빼면 "KT AI Lab"·"원익IPS" 안에도 그 글자가 있다.
- const wordStart = /^[a-z]{2,3}$/.test(whole) ? new RegExp(`(^|[^a-z])${whole}`) : null;
- const rank = (score: (doc: SearchDoc) => number): SearchEntry[] =>
- preparedIndex()
- .filter(({ plain }) => !wordStart || wordStart.test(plain))
- .map(({ entry, doc }) => ({ entry, score: score(doc) }))
- .filter((m) => m.score > 0)
- // 점수가 같으면 priority(1 이 가장 먼저), 그다음 짧은 제목
- .sort((a, b) => b.score - a.score || (a.entry.priority ?? 99) - (b.entry.priority ?? 99) || a.entry.title.length - b.entry.title.length)
- .map((m) => m.entry);
-
- const found = [...amountEntries(query), ...rank((doc) => scoreSearch(doc, whole, tokens))];
- if (found.length < 3) found.push(...rank((doc) => scoreLoose(doc, tokens)));
- const seen = new Set<string>();
- return found.filter((entry) => !seen.has(entry.href) && seen.add(entry.href)).slice(0, limit);
-}
+/** 친 글로 찾는다 — 규칙은 searchEngine.ts */
+export const { search: searchEntries, nearest: nearestEntries, byPath: entriesByPath } = createSearch(searchIndex);

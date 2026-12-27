@@ -4,12 +4,14 @@
 // 전체 회사 프로필(~860KB)을 번들에 싣지 않도록, 서버 컴포넌트(page.tsx)가
 // 목록 표시·검색에 필요한 필드만 추린 경량 인덱스를 props 로 내려준다.
 
-import { useMemo, useState, Fragment } from "react";
+import { Fragment, memo, useDeferredValue, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import Link from "@/components/AppLink";
-import { Search, Building2, CalendarDays, TrendingUp, Users, ArrowRight, Database, Briefcase, MapPin, Factory, Trophy, Calculator } from "lucide-react";
+import { Search, Building2, CalendarDays, TrendingUp, Users, ArrowRight, Database, Briefcase, MapPin, Factory, Trophy, Calculator, X } from "lucide-react";
 import { HomeTopAd, InArticleAd, CalcResultAd, Display2Ad } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
-import RelatedCalculators from "@/components/RelatedCalculators";
+import CompanySearch, { type CompanyHit } from "./CompanySearch";
+import { flip } from "@/lib/motion/flip";
 import { matchesSearch } from "@/lib/searchMatch";
 import { formatManwonKorean, formatManwonShortRange } from "@/lib/manwonFormat";
 
@@ -98,23 +100,13 @@ const POPULAR_COMPANIES: Array<{ id: string; name: string }> = [
  { id: "hyundai", name: "현대자동차" },
 ];
 
-export default function SalaryDbClient({
- companies,
- industryKo,
-}: {
- companies: CompanyIndexItem[];
- /** 업종 원문 → 한국어 라벨 (카드 표시·검색용, 서버에서 생성) */
- industryKo: Record<string, string>;
-}) {
- const [searchTerm, setSearchTerm] = useState("");
- const [tierFilter, setTierFilter] = useState<CompanyIndexItem["tier"] | "all">("all");
- const [sortByEntry, setSortByEntry] = useState(false);
+/** 상세 쪽이 없는 상장사 — [이름, 종목코드, 공시 평균연봉(만원)]. 찾기 칸에서만 쓴다 */
+export type ListedIndexItem = readonly [name: string, stockCode: string, manwon: number];
 
- // CompanyRepository.search 기준(한글명/영문명/업종/별칭·검색 전용 별칭 부분 일치)에
- // 한국어 업종 이름("은행"·"반도체")과 띄어쓰기를 무시한 회사명("sk 하이닉스")을 더한다.
- // 한 곳도 없으면 낱말로 나눠 다시 찾는다 — 이름 뒤에 붙은 '연봉·초봉·성과급'은 따지지 않는다("삼성전자 연봉", searchMatch.ts).
- // + tier 필터 + 신입 연봉 정렬. 데이터는 이미 경량 인덱스로 내려와 있어 추가 페이로드 0.
- const filteredCompanies = useMemo(() => {
+// CompanyRepository.search 기준(한글명/영문명/업종/별칭·검색 전용 별칭 부분 일치)에
+// 한국어 업종 이름("은행"·"반도체")과 띄어쓰기를 무시한 회사명("sk 하이닉스")을 더한다.
+// 한 곳도 없으면 낱말로 나눠 다시 찾는다 — 이름 뒤에 붙은 '연봉·초봉·성과급'은 따지지 않는다("삼성전자 연봉", searchMatch.ts).
+function findCompanies(companies: CompanyIndexItem[], industryKo: Record<string, string>, searchTerm: string): CompanyIndexItem[] {
  const lowerQuery = searchTerm.toLowerCase().trim();
  const compactQuery = lowerQuery.replace(/\s+/g, "");
  let list = !lowerQuery
@@ -133,6 +125,138 @@ export default function SalaryDbClient({
  matchesSearch(searchTerm, [c.nameKo, c.nameEn, c.industry, industryKo[c.industry], ...(c.aliases ?? []), ...(c.searchAliases ?? [])], true)
  );
  }
+ return list;
+}
+
+const manwonText = (won: number) => formatManwonKorean(Math.round(won / 10_000));
+
+/** 찾기 칸 아래에 뜨는 다섯 곳 — 이름(다른 이름)이 그 말과 같은 곳("현대차" → 현대자동차), 그 말로 시작하는 곳, 이름에 있는 곳, 업종으로 맞은 곳 차례.
+ *  모자라면 상장사 공시 쪽으로 채운다 */
+export function suggestCompanies(found: readonly CompanyIndexItem[], listed: readonly ListedIndexItem[], industryKo: Record<string, string>, searchTerm: string): CompanyHit[] {
+ const word = searchTerm.toLowerCase().replace(/\s+/g, "");
+ if (!word) return [];
+ const compact = (text: string) => text.toLowerCase().replace(/\s+/g, "");
+ const near = (name: string) => { const at = compact(name).indexOf(word); return at < 0 ? 3 : at ? 2 : 1; };
+ const own = found
+ .map((c) => ({ c, near: [c.nameKo, ...(c.aliases ?? [])].some((name) => compact(name) === word) ? 0 : near(c.nameKo) }))
+ .sort((a, b) => a.near - b.near)
+ .slice(0, 5)
+ .map(({ c }): CompanyHit => ({
+ href: `/salary-db/${c.id}`,
+ name: c.nameKo,
+ sub: industryKo[c.industry] ?? c.industry,
+ pay: c.official ? `초임 ${formatManwonKorean(c.official.entry)}` : `신입 ${manwonText(c.entryTotal)}`,
+ }));
+ const more = listed
+ .filter(([name]) => near(name) < 3)
+ .slice(0, 5 - own.length)
+ .map(([name, code, manwon]): CompanyHit => ({ href: `/salary-db/listed/${code}`, name, sub: "공시 평균연봉", pay: formatManwonKorean(manwon) }));
+ return [...own, ...more];
+}
+
+/** 카드 아래 줄에 그리는 범위 막대의 오른쪽 끝(만원) */
+const RANGE_TOP = 20_000;
+
+/** 카드 한 장 — 찾거나 정렬할 때 그대로인 카드는 다시 그리지 않는다(430장) */
+const CompanyCard = memo(function CompanyCard({ company, industry }: { company: CompanyIndexItem; industry: string }) {
+ const entry = (company.official?.entry ?? company.entryTotal / 10_000) / RANGE_TOP;
+ const senior = company.seniorTotal / 10_000 / RANGE_TOP;
+ return (
+ <Link href={`/salary-db/${company.id}`} data-msy-module="salary-db-hub" className="block h-full">
+ <div className="group ms-co-card h-full duotone-card p-6 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-200 relative overflow-hidden">
+ <div className="flex justify-between items-start mb-4">
+ <div className="w-12 h-12 text-4xl flex items-center justify-center bg-secondary rounded-xl group-hover:scale-110 transition-transform">
+ {company.logo}
+ </div>
+ <span className={`px-2 py-1 rounded text-xs font-bold ${TIER_BADGE_CLASS[company.tier]}`}>
+ {company.badge ?? TIER_LABEL[company.tier]}
+ </span>
+ </div>
+
+ <h3 className="text-xl font-bold mb-1 group-hover:text-primary transition-colors">
+ {company.nameKo}
+ </h3>
+ <p className="text-sm text-muted-foreground mb-4 line-clamp-1">
+ {industry}
+ </p>
+
+ <div className="grid gap-2.5">
+ {/* 가장 좁은 휴대폰과 3열이 막 시작되는 폭에서는 "1억 8,000만~2억 8,000만원"이 두 줄로 접혀 아래 광고가 최대 492px 내려갔다 — 그 폭만 글자를 줄인다(전 폭 실측) */}
+ <div className="flex justify-between items-center text-sm max-[359px]:text-xs lg:max-xl:text-[13px]">
+ <span className="text-muted-foreground flex items-center gap-1">
+ <CardIcon name="users" className="w-4 h-4" />{company.official ? " 초임 → 시니어" : " 신입 → 시니어 총액"}
+ </span>
+ <span className="font-bold text-foreground tabular-nums">
+ {formatManwonShortRange(company.official?.entry ?? company.entryTotal / 10000, company.seniorTotal / 10000)}
+ </span>
+ </div>
+ <div className="flex justify-between items-center text-sm">
+ <span className="text-muted-foreground flex items-center gap-1">
+ <CardIcon name="trend" className="w-4 h-4" />{company.official ? " 성과급 평균" : " 인센티브 목표"}
+ </span>
+ <span className="font-bold text-electric tabular-nums">
+ {company.official ? formatManwonKorean(company.official.bonus) : company.incentiveTarget > 0 ? `${company.incentiveTarget}%` : "현금 중심"}
+ </span>
+ </div>
+ <div className="flex justify-between items-center text-sm">
+ <span className="text-muted-foreground flex items-center gap-1">
+ <CardIcon name="days" className="w-4 h-4" /> 주 실근무
+ </span>
+ <span className="font-bold text-foreground tabular-nums">
+ {company.weeklyHoursReal}h
+ </span>
+ </div>
+ </div>
+
+ {/* 신입에서 시니어까지의 폭 — 가르는 줄 위에 얹은 막대라 높이는 그대로다. 오른쪽 끝이 2억원 */}
+ <div className="relative mt-5 pt-4 border-t border-border flex justify-between items-center text-sm font-bold text-primary group-hover:text-electric transition-colors">
+ <i className="ms-range" data-ms-bar="" style={{ "--a": +entry.toFixed(2), "--b": +Math.min(1, senior).toFixed(2) } as CSSProperties} />
+ <span className="inline-flex items-center gap-1">
+ <span className="hidden sm:inline">직급별 연봉·복지</span>
+ <span className="sm:hidden">상세 리포트</span>
+ </span>
+ <CardIcon name="arrow" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+ </div>
+ </div>
+ </Link>
+ );
+});
+
+export default function SalaryDbClient({
+ companies,
+ industryKo,
+ listed = [],
+ related,
+}: {
+ companies: CompanyIndexItem[];
+ /** 업종 원문 → 한국어 라벨 (카드 표시·검색용, 서버에서 생성) */
+ industryKo: Record<string, string>;
+ /** 상세 쪽이 없는 상장사 */
+ listed?: readonly ListedIndexItem[];
+ /** 관련 계산기 — 서버에서 그려 넘긴다(목록 자료를 이 스크립트에 싣지 않는다, 2026-12-27) */
+ related?: ReactNode;
+}) {
+ const [searchTerm, setSearchTerm] = useState("");
+ const [tierFilter, setTierFilter] = useState<CompanyIndexItem["tier"] | "all">("all");
+ const [sortByEntry, setSortByEntry] = useState(false);
+ const grid = useRef<HTMLDivElement>(null);
+ // 글자는 치는 대로 보이고, 카드 430장은 그다음에 바뀐다
+ const deferredTerm = useDeferredValue(searchTerm);
+
+ // 다른 쪽에서 "/salary-db?q=한화" 로 이어 줄 수 있게
+ useEffect(() => {
+ const asked = new URLSearchParams(window.location.search).get("q");
+ if (asked) setSearchTerm(asked.slice(0, 40));
+ }, []);
+
+ /** 고르거나 정렬하면 화면에 보이는 카드가 새 자리로 미끄러진다 */
+ const glide = (change: () => void) => flip(grid.current, () => flushSync(change));
+
+ const hits = useMemo(() => suggestCompanies(findCompanies(companies, industryKo, searchTerm), listed, industryKo, searchTerm), [companies, industryKo, listed, searchTerm]);
+
+ // 찾기 + tier 필터 + 신입 연봉 정렬. 데이터는 이미 경량 인덱스로 내려와 있어 추가 페이로드 0.
+ const filteredCompanies = useMemo(() => {
+ let list = findCompanies(companies, industryKo, deferredTerm);
  if (tierFilter !== "all") list = list.filter((c) => c.tier === tierFilter);
  // 정렬 기준: 신입 영끌(entryTotal) — 상세·랭킹 페이지의 기준과 통일.
  // 글로벌 본사 기업(isGlobal)은 국내 기업 뒤로 — 디렉터리 정렬이 사실상 랭킹으로
@@ -142,14 +266,17 @@ export default function SalaryDbClient({
  (a, b) => Number(a.isGlobal) - Number(b.isGlobal) || b.entryTotal - a.entryTotal
  );
  return list;
- }, [companies, industryKo, searchTerm, tierFilter, sortByEntry]);
+ }, [companies, industryKo, deferredTerm, tierFilter, sortByEntry]);
 
  return (
  <main className="w-full min-h-screen bg-canvas pb-20">
  {/* Hero Section */}
- <section className="relative pt-28 pb-14 overflow-hidden text-center">
- <div className="absolute inset-0 bg-gradient-to-br from-canvas via-white to-indigo-50 -z-10" />
- <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/15 rounded-full blur-[120px] -z-10" />
+ {/* 찾기 칸의 목록이 이 상자 아래로 내려온다 — 자르는 일은 배경 그림만. overflow-hidden 은 자동 광고가 기억하는 경로라 지우지 않고 뒤의 overflow-visible 이 이긴다 */}
+ <section className="relative pt-28 pb-14 overflow-hidden overflow-visible text-center">
+ <div className="absolute inset-0 overflow-hidden -z-10">
+ <div className="absolute inset-0 bg-gradient-to-br from-canvas via-white to-indigo-50" />
+ <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/15 rounded-full blur-[120px]" />
+ </div>
 
  <div className="relative z-10 max-w-4xl mx-auto px-4">
  {/* 첫 화면 글은 처음부터 보인다 — 투명에서 나타나는 효과(fadeIn)는 가장 큰 글자가 그려지는 때를 0.5초 늦췄다(2026-12-26). 자리만 잡는다 */}
@@ -167,25 +294,7 @@ export default function SalaryDbClient({
  </p>
 
  {/* Search Bar */}
- <div className="relative max-w-xl mx-auto">
- <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none">
- <Search className="w-5 h-5 text-faint-blue" />
- </div>
- <input
- type="text"
- value={searchTerm}
- onChange={(e) => setSearchTerm(e.target.value)}
- placeholder="기업명, 산업군 검색 (예: 삼성전자, IT)"
- aria-label="기업명·산업군 검색"
- className="toss-input pl-14"
- />
- {/* 검색 결과 수 낭독 — 화면에는 보이지 않고 자리도 차지하지 않는다 */}
- <p className="sr-only" role="status">
- {searchTerm.trim() ? `검색 결과 ${filteredCompanies.length.toLocaleString("ko-KR")}곳` : ""}
- </p>
- </div>
-
-
+ <CompanySearch value={searchTerm} onChange={setSearchTerm} hits={hits} total={filteredCompanies.length} />
  </div>
  </div>
  </section>
@@ -233,9 +342,21 @@ export default function SalaryDbClient({
  value={searchTerm}
  onChange={(e) => setSearchTerm(e.target.value)}
  placeholder={`${companies.length.toLocaleString("ko-KR")}개 기업 검색`}
- className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-canvas-200 bg-white text-sm font-medium text-navy placeholder:text-faint-blue focus:outline-none focus:border-electric"
+ // 결과는 치는 대로 바뀐다 — 찾기 단추는 자판을 내린다
+ onKeyDown={(event) => { if (event.key === "Enter") event.currentTarget.blur(); }}
+ className="w-full pl-9 pr-24 py-2.5 rounded-xl border border-canvas-200 bg-white text-sm font-medium text-navy placeholder:text-faint-blue focus:outline-none focus:border-electric"
  aria-label="기업 검색"
+ autoComplete="off"
+ enterKeyHint="search"
  />
+ {searchTerm && (
+ <>
+ <span aria-hidden="true" className="pointer-events-none absolute right-11 top-1/2 -translate-y-1/2 text-[13px] font-bold tabular-nums text-electric">{`${filteredCompanies.length.toLocaleString("ko-KR")}곳`}</span>
+ <button type="button" onClick={() => setSearchTerm("")} aria-label="검색어 지우기" className="absolute right-0 top-1/2 -mt-[22px] inline-flex h-11 w-11 items-center justify-center text-faint-blue">
+ <X className="h-4 w-4" aria-hidden="true" />
+ </button>
+ </>
+ )}
  </div>
  </div>
 
@@ -244,8 +365,10 @@ export default function SalaryDbClient({
  <HomeTopAd />
  </div>
 
- {/* Tier 필터 + 신입 연봉 정렬 — 29초 체류를 탐색으로 연장 */}
- <div className="flex flex-wrap items-center gap-2 mb-6">
+ {/* Tier 필터 + 신입 연봉 정렬 — 휴대폰에서는 칩이 한 줄로 옆으로 밀리고(종전 세 줄), 그 아래 줄에 남은 회사 수와 정렬이 있다.
+ 이 묶음의 높이는 어느 폭에서도 종전보다 크지 않다(아래 카드 사이에 광고가 있다, 2026-12-27 실측). */}
+ <div id="company-list" className="scroll-mt-36 min-[690px]:scroll-mt-24 mb-2 min-[690px]:mb-[18px] min-[690px]:flex min-[690px]:items-center min-[690px]:gap-2">
+ <div role="group" aria-label="기업 분류로 고르기" className="ms-chip-row min-[690px]:!m-0 min-[690px]:!flex-wrap min-[690px]:!overflow-visible min-[690px]:!p-0">
  {(
  ["all", "conglomerate", "unicorn", "startup", "foreign", "public"] as const
  ).map((t) => {
@@ -258,98 +381,52 @@ export default function SalaryDbClient({
  <button
  key={t}
  type="button"
- onClick={() => setTierFilter(t)}
+ // 고른 것을 다시 누르면 전체로 돌아간다
+ onClick={() => glide(() => setTierFilter(active ? "all" : t))}
  aria-pressed={active}
- className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors ${
+ className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-bold transition-colors min-[690px]:min-h-9 min-[690px]:text-xs ${
  active
- ? "bg-electric text-white"
- : "bg-white border border-canvas-200 text-muted-blue hover:border-electric hover:text-electric"
+ ? "border-electric bg-electric text-white"
+ : "border-canvas-200 bg-white text-muted-blue hover:border-electric hover:text-electric"
  }`}
  >
  {t === "all" ? "전체" : TIER_LABEL[t]}{" "}
  <span className={active ? "text-white/80" : "text-faint-blue"}>
  {count.toLocaleString("ko-KR")}
  </span>
+ {active && t !== "all" && <X className="h-3.5 w-3.5" aria-label="지우기" />}
  </button>
  );
  })}
+ </div>
+ <div className="mt-1 flex items-center justify-between gap-2 min-[690px]:ml-auto min-[690px]:mt-0">
+ <span aria-hidden="true" className="whitespace-nowrap text-[13px] font-semibold tabular-nums text-muted-blue min-[690px]:hidden">
+ {deferredTerm.trim() || tierFilter !== "all" ? `${filteredCompanies.length.toLocaleString("ko-KR")}곳 찾음` : "회사를 눌러 직급별 연봉 보기"}
+ </span>
  <button
  type="button"
- onClick={() => setSortByEntry((v) => !v)}
+ onClick={() => glide(() => setSortByEntry((v) => !v))}
  aria-pressed={sortByEntry}
- className={`ml-auto px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors inline-flex items-center gap-1 ${
+ className={`inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-bold transition-colors min-[690px]:text-xs ${
  sortByEntry
- ? "bg-electric text-white"
- : "bg-white border border-canvas-200 text-muted-blue hover:border-electric hover:text-electric"
+ ? "border-electric bg-electric text-white"
+ : "border-canvas-200 bg-white text-muted-blue hover:border-electric hover:text-electric"
  }`}
  >
  <TrendingUp className="w-3.5 h-3.5" aria-hidden />
  신입 영끌 높은순
  </button>
  </div>
+ </div>
 
  {/* Company Grid */}
- <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+ <div ref={grid} className="ms-co-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
    <CardIconSprite />
  {filteredCompanies.map((company, idx) => (
  <Fragment key={company.id}>
  {/* 카드 430장이 처음부터 보인다. 스크롤로 들어올 때의 움직임은 사이트 공통 엔진(src/lib/motion/reveal.ts)이 맡는다 */}
  <div>
- <Link href={`/salary-db/${company.id}`} data-msy-module="salary-db-hub" className="block h-full">
- <div className="group h-full duotone-card p-6 hover:-translate-y-1 hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-200 relative overflow-hidden">
- <div className="flex justify-between items-start mb-4">
- <div className="w-12 h-12 text-4xl flex items-center justify-center bg-secondary rounded-xl group-hover:scale-110 transition-transform">
- {company.logo}
- </div>
- <span className={`px-2 py-1 rounded text-xs font-bold ${TIER_BADGE_CLASS[company.tier]}`}>
- {company.badge ?? TIER_LABEL[company.tier]}
- </span>
- </div>
-
- <h3 className="text-xl font-bold mb-1 group-hover:text-primary transition-colors">
- {company.nameKo}
- </h3>
- <p className="text-sm text-muted-foreground mb-4 line-clamp-1">
- {industryKo[company.industry] ?? company.industry}
- </p>
-
- <div className="space-y-2.5">
- {/* 가장 좁은 휴대폰과 3열이 막 시작되는 폭에서는 "1억 8,000만~2억 8,000만원"이 두 줄로 접혀 아래 광고가 최대 492px 내려갔다 — 그 폭만 글자를 줄인다(전 폭 실측) */}
- <div className="flex justify-between items-center text-sm max-[359px]:text-xs lg:max-xl:text-[13px]">
- <span className="text-muted-foreground flex items-center gap-1">
- <CardIcon name="users" className="w-4 h-4" />{company.official ? " 초임 → 시니어" : " 신입 → 시니어 총액"}
- </span>
- <span className="font-bold text-foreground tabular-nums">
- {formatManwonShortRange(company.official?.entry ?? company.entryTotal / 10000, company.seniorTotal / 10000)}
- </span>
- </div>
- <div className="flex justify-between items-center text-sm">
- <span className="text-muted-foreground flex items-center gap-1">
- <CardIcon name="trend" className="w-4 h-4" />{company.official ? " 성과급 평균" : " 인센티브 목표"}
- </span>
- <span className="font-bold text-electric tabular-nums">
- {company.official ? formatManwonKorean(company.official.bonus) : company.incentiveTarget > 0 ? `${company.incentiveTarget}%` : "현금 중심"}
- </span>
- </div>
- <div className="flex justify-between items-center text-sm">
- <span className="text-muted-foreground flex items-center gap-1">
- <CardIcon name="days" className="w-4 h-4" /> 주 실근무
- </span>
- <span className="font-bold text-foreground tabular-nums">
- {company.weeklyHoursReal}h
- </span>
- </div>
- </div>
-
- <div className="mt-5 pt-4 border-t border-border flex justify-between items-center text-sm font-bold text-primary group-hover:text-electric transition-colors">
- <span className="inline-flex items-center gap-1">
- <span className="hidden sm:inline">직급별 연봉·복지</span>
- <span className="sm:hidden">상세 리포트</span>
- </span>
- <CardIcon name="arrow" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
- </div>
- </div>
- </Link>
+ <CompanyCard company={company} industry={industryKo[company.industry] ?? company.industry} />
  </div>
  {/* 6번째 카드 직후 중간 광고 — 회사 비교 스크롤 정점 */}
  {idx === 5 && filteredCompanies.length > 6 && (
@@ -372,7 +449,18 @@ export default function SalaryDbClient({
  {filteredCompanies.length === 0 && (
  <div className="text-center py-20">
  <Building2 className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
- <h3 className="text-xl font-bold text-foreground mb-2">검색 결과가 없습니다</h3>
+ {/* 상세 카드는 없어도 공시 평균연봉 쪽이 있는 상장사 */}
+ {hits.length > 0 && (
+ <div data-msy-module="salary-db-hub" className="mb-6 flex flex-wrap justify-center gap-2">
+ {hits.map((hit) => (
+ <Link key={hit.href} href={hit.href} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-electric px-5 text-sm font-bold text-white">
+ {`${hit.name} ${hit.sub} ${hit.pay}`}
+ <ArrowRight className="w-4 h-4" aria-hidden />
+ </Link>
+ ))}
+ </div>
+ )}
+ <h3 className="text-xl font-bold text-foreground mb-2">{hits.length > 0 ? "상세 자료는 아직 없습니다" : "검색 결과가 없습니다"}</h3>
  <p className="text-muted-foreground mb-6">
  아직 등록되지 않은 기업이거나 검색어를 확인해주세요.<br />
  (현재 {companies.length.toLocaleString("ko-KR")}개 기업 데이터 제공 중)
@@ -402,10 +490,7 @@ export default function SalaryDbClient({
 
  {/* 계산기 크로스링크 — 유입 엔진(#2)에서 수익 #1·#3으로 순환 */}
  <div className="max-w-5xl mx-auto mt-12">
- <RelatedCalculators
- currentPath="/salary-db"
- title="회사 연봉 확인했다면, 내 케이스로 계산해 보세요"
- />
+ {related}
  </div>
 
  {/* 회사 그리드 후 광고 + 쿠팡 */}

@@ -22,7 +22,7 @@ import RankingPage, { metadata } from "@/app/salary-db/ranking/page";
 
 const TOP_N = 30;
 const html = renderToStaticMarkup(createElement(RankingPage));
-const tbody = html.slice(html.indexOf("<tbody>"), html.indexOf("</tbody>"));
+const tbody = html.slice(html.search(/<tbody\b/), html.indexOf("</tbody>"));
 const tableHrefs = [...tbody.matchAll(/href="(\/salary-db\/[^"]+)"/g)].map((m) => m[1]);
 const itemList = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map((m) => JSON.parse(m[1]))

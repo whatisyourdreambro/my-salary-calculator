@@ -132,8 +132,8 @@ export function startReveal() {
         live.add(el);
         const done = () => { live.delete(el); };
         animation.finished.then(done, done);
-        // 카드가 자리 잡을 즈음 그 안의 첫 아이콘이 톡 튀어나온다(큰 그림·차트는 빼고)
-        const icon = !row && el.querySelector("svg[width]");
+        // 카드가 자리 잡을 즈음 그 안의 첫 아이콘(분류 그림 .ms-cat 포함)이 톡 튀어나온다(큰 그림·차트는 빼고)
+        const icon = !row && el.querySelector(".ms-cat,svg[width]");
         if (icon && +icon.getAttribute("width")! < 49) move(icon, { scale: ["0.4", "none"] }, MS.enter, { delay: delay + 120, easing: SPRING });
       },
       off: () => animation.cancel(),

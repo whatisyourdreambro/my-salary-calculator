@@ -18,6 +18,7 @@ import {
   industryLabelKo,
 } from "@/lib/companyContentBuilder";
 import { josa } from "@/lib/josa";
+import { PairLines, RankTrack, vars } from "@/components/motion/RowBar";
 
 function fmt(n: number) {
   return Math.round(n).toLocaleString("ko-KR");
@@ -81,7 +82,9 @@ export default function CompanyUniqueStats({
             </p>
           </div>
         ) : overallRank ? (
-          <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5">
+          <div data-ms-scene="" className="relative rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5">
+            {/* 카드 아래 여백(20px)에 놓인 자리 표시 — 오른쪽 끝이 1위다. 높이는 늘지 않는다(아래 카드 둘도 같다) */}
+            <span className="absolute inset-x-5 bottom-[7px]"><RankTrack rank={overallRank.rank} total={overallRank.total} /></span>
             <p className="text-xs font-black uppercase tracking-widest text-electric mb-2 flex items-center gap-1.5">
               <Trophy className="w-3.5 h-3.5" />
               전국 연봉 순위
@@ -103,7 +106,11 @@ export default function CompanyUniqueStats({
 
         {/* 2. 실질 시급 */}
         {hourlyWage && (
-          <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5">
+          <div data-ms-scene="" className="relative rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5">
+            {/* 파란 줄이 이 회사, 회색 줄이 업종 평균 */}
+            {hourlyWage.industryAvgHourly !== null && (
+              <PairLines own={hourlyWage.hourly} average={hourlyWage.industryAvgHourly} className="inset-x-5 bottom-[6px]" />
+            )}
             <p className="text-xs font-black uppercase tracking-widest text-electric mb-2 flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5" />
               실질 시급 환산
@@ -133,7 +140,15 @@ export default function CompanyUniqueStats({
 
         {/* 3. 입사 15년 누적 소득 */}
         {cumulativeIncome && lastPoint && (
-          <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5">
+          <div data-ms-scene="" className="relative rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5">
+            {/* 2·5·10·15년차까지 쌓인 몫 — 앞 구간부터 차례로 찬다 */}
+            <span className="absolute inset-x-5 bottom-[7px] flex h-1.5 gap-0.5">
+              {cumulativeIncome.map((point, i) => (
+                <span key={point.label} className="relative overflow-hidden rounded-full" style={{ ...vars(1, i * 4), flexGrow: (point.cumulative - (cumulativeIncome[i - 1]?.cumulative ?? 0)) / 1e6 }}>
+                  <i data-ms-run="" className="absolute inset-0 rounded-full bg-electric" style={{ opacity: 0.35 + i * 0.2 }} />
+                </span>
+              ))}
+            </span>
             <p className="text-xs font-black uppercase tracking-widest text-electric mb-2 flex items-center gap-1.5">
               <TrendingUp className="w-3.5 h-3.5" />
               입사 {lastPoint.years}년 누적 소득

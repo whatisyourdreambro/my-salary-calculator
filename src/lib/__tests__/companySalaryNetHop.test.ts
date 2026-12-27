@@ -123,15 +123,19 @@ describe("CompanySalaryTable 소스 — 높이 0 링크·계측 속성", () => {
   });
 
   it("(d) 총 연봉·월 실수령 셀은 여전히 평문", () => {
-    expect(src).toMatch(/text-navy dark:text-canvas-50 tabular-nums sm:px-4">\s*\{fmt\(row\.total\)\}원\s*<\/td>/);
+    // 총 연봉 칸에는 글 앞에 막대(글이 없는 그림)만 있다(2026-12-27)
+    expect(src).toMatch(/text-navy dark:text-canvas-50 tabular-nums sm:px-4">\s*<span className=\{`ms-under-bar[^\n]*<\/span>\s*\{fmt\(row\.total\)\}원\s*<\/td>/);
     expect(src).toMatch(/text-electric tabular-nums sm:px-4">\s*\{fmt\(row\.netMonthly\)\}원\s*<\/td>/);
   });
 
   it("휴대폰에서 보이는 앞 세 열은 직급·총 연봉·월 실수령이고, 머리글과 값의 차례가 같으며, 금액은 줄바꿈하지 않는다 (2026-12-25)", () => {
     const table = src.slice(src.indexOf("<table "), src.indexOf("</table>"));
-    expect(table).toMatch(/^<table className="[^"]*\bwhitespace-nowrap\b/);
+    expect(table).toMatch(/^<table (?:data-ms-[a-z]+="" )*className="[^"]*\bwhitespace-nowrap\b/);
     const heads = [...table.matchAll(/<th className="[^"]*">([^<]+)<\/th>/g)].map((m) => m[1]);
     // 공시 초임이 있는 공공기관은 기본급 칸에 수당이 들어 있어 머리글이 다르다
+    // 옆으로 밀어도 직급은 왼쪽에 붙어 있다(2026-12-27)
+    expect(table).toContain('<th className="sticky left-0 z-[1] bg-secondary ');
+    expect(table).toContain('<td className="sticky left-0 z-[1] bg-white ');
     expect(heads).toEqual(["직급", "총 연봉", "월 실수령", '{officialEntry ? "기본급·수당" : "기본급"}', "인센티브", "주식보상 포함", "세금·4대보험", "연 실수령"]);
     const values = ["row.name", "fmt(row.total)", "fmt(row.netMonthly)", "fmt(row.base)", "row.incentive > 0", "row.stock > 0", "fmt(row.totalDeduction)", "fmt(row.netAnnual)"];
     const at = values.map((value) => table.indexOf(value));

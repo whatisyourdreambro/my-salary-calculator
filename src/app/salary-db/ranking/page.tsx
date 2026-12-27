@@ -9,7 +9,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { ArrowRight, Trophy } from "lucide-react";
-import BigCompanyTable from "@/components/BigCompanyTable";
+import BigCompanyTable, { BIG_TOP_ROWS_ID } from "@/components/BigCompanyTable";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { BIG_MIN_EMPLOYEES, BIG_OPEN_ROWS, BIG_RANK_ROWS, bigCompanyCount, bigCompanyRows } from "@/lib/salary-data/bigCompanyRanking";
 import { DART_RANKING_YEAR } from "@/lib/salary-data/dartRanking";
@@ -45,7 +45,7 @@ export const metadata: Metadata = buildPageMetadata({
 // 확인된 초봉도 자료의 금액 그대로가 아니다(성과급이 빠져 있으면 더했다) — '그대로 적었다'고 쓰지 않는다
 const NOTICE = "평균연봉은 사업보고서의 급여총액을 직원 수로 나눈 값입니다. 신입은 확인된 초봉에 성과급을 더한 값이고, '약'이 붙은 값은 어림입니다. 회사가 발표한 순위가 아니며 실제 급여를 보장하지 않습니다. 틀린 곳은 사이트 문의로 알려주세요.";
 
-const EXPLANATION = `평균연봉은 신입부터 부장까지 모든 직원의 평균이고 성과급이 들어 있습니다(등기임원 제외). 그래서 성과급을 많이 준 해에는 순위가 오릅니다. 신입은 성과급을 더한 첫해 금액입니다. ${BIG_OPEN_ROWS + 1}~${BIG_RANK_ROWS}위와 셈한 방법, 초봉을 확인한 자료는 아래에 있습니다.`;
+const EXPLANATION = "평균연봉은 신입부터 부장까지 모든 직원의 평균이고 성과급이 들어 있습니다(등기임원 제외). 그래서 성과급을 많이 준 해에는 순위가 오릅니다. 신입은 성과급을 더한 첫해 금액입니다. ";
 
 export default function CompanyRankingPage() {
   // 100위까지 모두 이 쪽에 있다(31위부터는 마지막 광고 아래). 자체 페이지가 있는 회사만 — 자기 자신을 가리키는 항목 금지(RT-09)
@@ -98,12 +98,17 @@ export default function CompanyRankingPage() {
 
         {/* 설명 본문 — 랭킹 기준 명시 (E-E-A-T) */}
         <article className="mb-10">
-          <p className="text-[15px] leading-[1.8] text-muted-blue font-medium">{EXPLANATION}</p>
+          <p className="text-[15px] leading-[1.8] text-muted-blue font-medium">
+            {EXPLANATION}
+            {/* 업종·이름으로 고르는 표로 바로 간다(마지막 광고 아래). 글자는 종전 그대로다 */}
+            <a href="#big-rest" className="font-bold text-electric underline underline-offset-4">{`${BIG_OPEN_ROWS + 1}~${BIG_RANK_ROWS}위`}</a>
+            {"와 셈한 방법, 초봉을 확인한 자료는 아래에 있습니다."}
+          </p>
         </article>
 
         {/* 순위표 — 모듈 id ranking-list: InternalLinkTracker 위임 클릭 계측(속성만) */}
-        <div data-msy-module="ranking-list" className="overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm">
-          <BigCompanyTable rows={bigCompanyRows.slice(0, BIG_OPEN_ROWS)} caption={`대기업 평균연봉 순위 1위부터 ${BIG_OPEN_ROWS}위`} />
+        <div data-msy-module="ranking-list" className="ms-bars overflow-hidden rounded-3xl border border-canvas-200 bg-white shadow-sm">
+          <BigCompanyTable rows={bigCompanyRows.slice(0, BIG_OPEN_ROWS)} top={bigCompanyRows[0].avgSalaryManwon} bodyId={BIG_TOP_ROWS_ID} caption={`대기업 평균연봉 순위 1위부터 ${BIG_OPEN_ROWS}위`} />
         </div>
 
         <div className="mt-10">

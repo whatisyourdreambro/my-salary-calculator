@@ -3,6 +3,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { glossaryData } from "@/data/glossaryData";
 import PageFooterAds from "@/components/PageFooterAds";
 import AutoShareSection from "@/components/AutoShareSection";
+import LateScenes from "@/components/motion/LateScenes";
 
 export const metadata: Metadata = buildPageMetadata({
  title: `금융 용어 사전 - 4대보험·세금·재테크 핵심 용어 ${glossaryData.length}개`,
@@ -25,6 +26,8 @@ export default function GlossaryLayout({ children, below }: { children: React.Re
  {below}
  {/* 공유 fallback은 광고 아래 — 광고 밀림 방지 (2026-08-16 수익 대응) */}
  <AutoShareSection contentType="page" maxWidth="3xl" className="pb-16" />
+ {/* 형광펜이 화면에 들어올 때 그어지게 지켜본다 — 아무것도 그리지 않는다 */}
+ <LateScenes />
  </>
  );
 }

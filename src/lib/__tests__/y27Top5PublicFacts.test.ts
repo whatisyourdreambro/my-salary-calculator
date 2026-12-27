@@ -22,6 +22,7 @@ vi.mock("@/components/AppLink", () => ({
 import NewEmployeeSalaryPage from "@/app/new-employee-salary-2026/page";
 import SalaryDBPage from "@/app/salary-db/page";
 import CompanyDetailClient from "@/app/salary-db/[id]/CompanyDetailClient";
+import { bodyNumbers } from "@/app/salary-db/[id]/companyBody";
 import CompanyBelowAdsBlocks from "@/components/CompanyBelowAdsBlocks";
 import CompanyNarrative from "@/components/CompanyNarrative";
 import { getCompanyPayNotes } from "@/data/companyPay";
@@ -159,7 +160,7 @@ describe("화면", () => {
       const averageCard = average >= 110_000 ? `${(average / 100_000).toFixed(2)}억원` : manwon(average);
       expect(cards.map((card) => card.value), id).toEqual([manwon(entry), averageCard, `${tenureYears(p.tenureMonths)}년`, manwon(bonus)]);
       expect(Math.max(...cards.map((card) => card.value.length)), id).toBeLessThanOrEqual("1억 847만원".length);
-      const client = text(renderToStaticMarkup(createElement(CompanyDetailClient, { company: c, publicCards: cards })));
+      const client = text(renderToStaticMarkup(createElement(CompanyDetailClient, { company: c, numbers: bodyNumbers(c), publicCards: cards })));
       expect(client, id).toContain(`신입 초임 공시 ${cards[0].value} 2025년`);
       expect(client, id).not.toMatch(/문화 참고 지표|인센티브 범위|신입 총보상 추정/);
       const answer = buildCompanyFaq(c).find((item) => item.question.includes("신입 초봉"))!.answer;

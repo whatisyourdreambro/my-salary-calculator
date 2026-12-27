@@ -74,7 +74,10 @@ describe("간이 계산기 관련 가이드 자동 보충 고정 (lens-links-F04
     }
     expect([...seen.keys()].sort()).toEqual([...FALLBACK_ORDER].sort());
     for (const slug of FALLBACK_ORDER) {
-      expect(seen.get(slug), slug).toEqual({ slug, ...FALLBACK_CARDS[slug] });
+      // minutes(읽는 분)는 본문 길이에서 셈한 값이라 따로 본다 (2026-12-27)
+      const { minutes, ...card } = seen.get(slug) as { minutes: number };
+      expect(card, slug).toEqual({ slug, ...FALLBACK_CARDS[slug] });
+      expect(minutes, slug).toBeGreaterThan(0);
     }
   });
 });

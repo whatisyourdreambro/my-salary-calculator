@@ -43,6 +43,7 @@ export default function TopTenurePage() {
           </>
         ),
         valueHeader: "평균 근속",
+        barValue: (row) => row.avgTenureYears ?? 0,
         renderValue: (row) => fmtYears(row.avgTenureYears),
         // R2 B4 (2026-08-31) — 데이터 변수 기반 인용문 (하드코딩 금지)
         citation: {

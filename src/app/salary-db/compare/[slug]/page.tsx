@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Metadata } from "next";
 import Link from "@/components/AppLink";
 import { permanentRedirect } from "next/navigation";
@@ -32,6 +33,8 @@ import CoupangBanner from "@/components/CoupangBanner";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ShareButtons from "@/components/ShareButtons";
 import RelatedCalculators from "@/components/RelatedCalculators";
+import { Duel, PairLines, vars } from "@/components/motion/RowBar";
+import { Crown } from "lucide-react";
 
 export const dynamic = "force-static";
 // 화이트리스트 외 슬러그는 생성하지 않는다 (도어웨이 페이지 방지).
@@ -107,6 +110,40 @@ function overallGapText(a: CompanyProfile, b: CompanyProfile): string {
   if (abs === 0) return "임원을 뺀 평균은 거의 같습니다";
   if (abs < 3) return `임원을 뺀 평균 격차는 ${abs}% 이내로 거의 같습니다`;
   return `임원을 뺀 평균은 ${josa(a.name.ko, "이/가")} ${abs}% ${avg > 0 ? "높습니다" : "낮습니다"}`;
+}
+
+/** 신입~리드 네 직급의 합이 더 큰 회사 — overallGapText 와 같은 잣대(임원 제외). 3% 안쪽이면 '거의 같습니다'라 왕관도 없다 */
+function leader(a: CompanyProfile, b: CompanyProfile): CompanyProfile | null {
+  const sum = (c: CompanyProfile) => LEVELS.filter(({ key }) => key !== "executive").reduce((total, { key }) => total + levelTotal(c, key), 0);
+  const [av, bv] = [sum(a), sum(b)];
+  if (av === 0 || bv === 0 || Math.abs(Math.round(((av - bv) / bv) * 100)) < 3) return null;
+  return av > bv ? a : b;
+}
+
+/**
+ * 직급 한 줄의 한쪽 칸 — 두 회사의 막대가 가운데에서 바깥으로 달리고, 앞선 쪽 금액 아래에 차이가 붙는다 (2026-12-27).
+ * 칸 높이는 종전 그대로 44px 이다(위아래 5px + 금액 20px + 차이 14px) — 아래에 광고가 있다.
+ */
+function RaceCell({ own, other, left }: { own: number; other: number; left?: boolean }) {
+  return (
+    <div
+      role="cell"
+      className={`relative isolate flex flex-col justify-center whitespace-nowrap px-1 py-[5px] text-center font-bold leading-5 tabular-nums sm:px-3 ${
+        own >= other ? "text-electric" : "text-muted-blue dark:text-canvas-300"
+      }`}
+    >
+      <span className={`ms-race ${left ? "right-px" : "left-px"}${own < other ? " ms-quiet" : ""}`} style={vars(own / Math.max(own, other))}>
+        <i data-ms-run={left ? "left" : ""} />
+      </span>
+      {formatSalaryKorean(own)}
+      {own > other && (
+        <span data-ms-late="" className="block text-xs leading-[14px]">
+          <span className="sr-only">상대보다 </span>
+          <span data-ms-tally="760">{`+${formatSalaryKorean(own - other)}`}</span>
+        </span>
+      )}
+    </div>
+  );
 }
 
 /** 인센티브 비중 차이 분석. */
@@ -408,6 +445,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
   const hasStock = [a, b].some((c) => (c.salary.entry.stock?.amount ?? 0) > 0);
   const hasSignOn = [a, b].some((c) => (c.salary.entry.signOn ?? 0) > 0);
 
+  const ahead = leader(a, b);
+
   const verdict = deepVerdictText(a, b, {
     aEntry,
     bEntry,
@@ -528,40 +567,39 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             직급별 영끌 연봉 비교
           </h2>
           {/* 금액은 한 줄 — 금액 자릿수가 바뀌어도 줄이 늘어 아래 광고가 내려가지 않는다(2026-12-25) */}
-          <div role="table" aria-label="직급별 영끌 연봉 비교표" className="overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
-            <div role="row" className="grid grid-cols-3 bg-canvas-50 dark:bg-canvas-800 text-xs font-bold text-muted-blue dark:text-canvas-300">
+          {/* 줄마다 두 회사의 막대가 가운데에서 바깥으로 달린다. 첫 화면에 걸치는 표라 처음 그림부터 움직이고("load"), 아래에서 올라오면 그때 한 번 */}
+          <div role="table" aria-label="직급별 영끌 연봉 비교표" data-ms-still="" className="overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
+            <div role="row" data-ms-scene="load" className="grid grid-cols-3 bg-canvas-50 dark:bg-canvas-800 text-xs font-bold text-muted-blue dark:text-canvas-300">
               <div role="columnheader" className="px-3 py-3">직급</div>
-              <div role="columnheader" className="px-3 py-3 text-center">{a.name.ko}</div>
-              <div role="columnheader" className="px-3 py-3 text-center">{b.name.ko}</div>
+              {[a, b].map((c) => (
+                <div key={c.id} role="columnheader" className="relative px-3 py-3 text-center">
+                  {/* 임원을 뺀 평균이 높은 쪽 — 위 문단의 마지막 문장과 같은 판정. 글자 위 여백에 얹혀 줄 높이는 그대로다 */}
+                  {ahead === c && (
+                    <span data-ms-late="" style={{ "--ms-late": "1500ms" } as CSSProperties} className="absolute inset-x-0 top-0 flex justify-center text-amber-500">
+                      <Crown className="h-[13px] w-[17px]" fill="currentColor" strokeWidth={1.5} aria-hidden="true" />
+                    </span>
+                  )}
+                  {c.name.ko}
+                </div>
+              ))}
             </div>
-            {LEVELS.map(({ key, label }) => {
+            {LEVELS.map(({ key, label }, i) => {
               const av = levelTotal(a, key);
               const bv = levelTotal(b, key);
               return (
                 <div
                   key={key}
                   role="row"
+                  data-ms-scene="load"
+                  style={{ "--ms-i": i + 1, "--ms-late": "760ms" } as CSSProperties}
                   className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm"
                 >
-                  <div role="rowheader" className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
+                  {/* 좁은 화면에서 '(3~5/년)'처럼 갈라지지 않게 — 줄 수는 그대로다 */}
+                  <div role="rowheader" className="break-keep px-3 py-3 font-medium text-navy dark:text-canvas-100">
                     {label}
                   </div>
-                  <div
-                    role="cell"
-                    className={`whitespace-nowrap px-1 py-3 text-center font-bold sm:px-3 ${
-                      av >= bv ? "text-electric" : "text-muted-blue dark:text-canvas-300"
-                    }`}
-                  >
-                    {formatSalaryKorean(av)}
-                  </div>
-                  <div
-                    role="cell"
-                    className={`whitespace-nowrap px-1 py-3 text-center font-bold sm:px-3 ${
-                      bv >= av ? "text-electric" : "text-muted-blue dark:text-canvas-300"
-                    }`}
-                  >
-                    {formatSalaryKorean(bv)}
-                  </div>
+                  <RaceCell own={av} other={bv} left />
+                  <RaceCell own={bv} other={av} />
                 </div>
               );
             })}
@@ -634,7 +672,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             </h2>
             <div className="space-y-3">
               {aRank && bRank && (
-                <div className="p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                <div data-ms-scene="" className="relative p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                  <Duel left={aRank.total + 1 - aRank.rank} right={bRank.total + 1 - bRank.rank} />
                   <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
                     전국 연봉 순위
                   </p>
@@ -655,7 +694,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                 </div>
               )}
               {aHourly && bHourly && (
-                <div className="p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                <div data-ms-scene="" className="relative p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                  <Duel left={aHourly.hourly} right={bHourly.hourly} />
                   <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
                     실질 시급 (실근무시간 반영)
                   </p>
@@ -680,7 +720,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                 </div>
               )}
               {aCum15 && bCum15 && (
-                <div className="p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                <div data-ms-scene="" className="relative p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                  <Duel left={aCum15.cumulative} right={bCum15.cumulative} />
                   <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
                     15년 누적 세전 소득
                   </p>
@@ -731,7 +772,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
               <div role="columnheader" className="px-3 py-3 text-center">{b.name.ko}</div>
             </div>
             <div role="row" className="grid grid-cols-3 border-t border-canvas-100 dark:border-canvas-700 text-sm">
-              <div role="rowheader" className="px-3 py-3 font-medium text-navy dark:text-canvas-100">
+              <div role="rowheader" className="break-keep px-3 py-3 font-medium text-navy dark:text-canvas-100">
                 {officialBonus(a) || officialBonus(b) ? "성과급 수준" : "인센티브 타깃·최대"}
               </div>
               <div role="cell" className="px-3 py-3 text-center text-muted-blue dark:text-canvas-300">
@@ -797,7 +838,9 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {aBench && (
-                <div className="p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                <div data-ms-scene="" className="relative p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                  {/* 파란 줄이 이 회사, 회색 줄이 같은 업종의 다른 회사 평균 */}
+                  <PairLines own={aEntry} average={aBench.averageEntry} className="inset-x-4 bottom-[4px]" />
                   <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
                     {a.name.ko}
                   </p>
@@ -811,7 +854,8 @@ export default async function ComparePage({ params: pendingParams }: Props) {
                 </div>
               )}
               {bBench && (
-                <div className="p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                <div data-ms-scene="" className="relative p-4 rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-700">
+                  <PairLines own={bEntry} average={bBench.averageEntry} className="inset-x-4 bottom-[4px]" />
                   <p className="text-sm font-bold text-navy dark:text-canvas-50 mb-1">
                     {b.name.ko}
                   </p>
