@@ -144,7 +144,7 @@ export default function KepcoBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               공공기관 경영평가 등급 기준 본인 월 기본급만 입력하면 A등급 = 월 기본급의 200% 상당 경평 성과급의 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
-            <div className="mt-5 flex items-start gap-3">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>

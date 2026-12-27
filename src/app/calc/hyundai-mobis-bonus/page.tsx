@@ -151,7 +151,7 @@ export default function HyundaiMobisBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               임단협 타결 기준 본인 기본급만 입력하면 성과금 400% + 격려금 1,320만 + 주식 8주 + 포인트 50만 합산 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
-            <div className="mt-5 flex items-start gap-3">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>

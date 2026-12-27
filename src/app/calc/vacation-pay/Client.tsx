@@ -36,7 +36,7 @@ export default function VacationPayClient() {
       </div>
 
       <div className="rounded-2xl overflow-hidden" style={{ boxShadow: "0 8px 40px #0145F225" }}>
-        <AnswerHead id="vp-net" label="연차수당 실수령" text={`${fmt(result.net)}원`} sub={`세전 ${fmt(result.grossPay)}원 (${numDays}일 × ${fmt(result.dailyWage)}원/일)`} />
+        <AnswerHead dense id="vp-net" label="연차수당 실수령" text={`${fmt(result.net)}원`} sub={`세전 ${fmt(result.grossPay)}원 (${numDays}일 × ${fmt(result.dailyWage)}원/일)`} />
         <div className="bg-white dark:bg-canvas-900 px-5 pb-4 pt-5 sm:px-6">
           <SplitBar pour className="h-3" parts={parts} />
           <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">

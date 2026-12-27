@@ -30,13 +30,15 @@ interface WonFieldProps {
   placeholder?: string;
   /** 화면 읽기 도구가 읽을 이름 — 같은 칸이 되풀이될 때 어느 묶음인지까지 */
   name?: string;
+  /** 바로 위에 같은 이름이 적혀 있을 때 — 이름표를 화면에서만 숨긴다 */
+  bare?: boolean;
   /** 반 폭 칸 — 되읽는 글 없이 단위만, 숫자도 조금 작게 */
   tight?: boolean;
   /** 칸 아래 설명의 id */
   describedBy?: string;
 }
 
-export default function WonField({ id, label, value, onChange, min = 0, max, step, unit = "원", plain, strong, placeholder = "0", tight, name = label, describedBy }: WonFieldProps) {
+export default function WonField({ id, label, value, onChange, min = 0, max, step, unit = "원", plain, strong, placeholder = "0", tight, bare, name = label, describedBy }: WonFieldProps) {
   const amount = Number(value.replace(/,/g, "")) || 0;
   useKept(id, value, onChange);
   // "5억"·"4천8백"을 읽는 부분은 칸에 들어갈 때 받는다 — 읽기만 하는 방문에는 실리지 않는다
@@ -50,7 +52,7 @@ export default function WonField({ id, label, value, onChange, min = 0, max, ste
   };
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue dark:text-canvas-300">{label}</label>
+      <label htmlFor={id} className={bare ? "sr-only" : "mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue dark:text-canvas-300"}>{label}</label>
       <div className="relative">
         <NumberInput id={id} type="text" inputMode={plain ? "decimal" : "numeric"} allowNegative={false} enterKeyHint="done"
           readText={reader ?? undefined} onFocus={learn} value={value} onChange={(e) => onChange(tidy(e.target.value))} placeholder={placeholder} style={{ "--room": `${room(say)}rem` } as CSSProperties}

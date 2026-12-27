@@ -62,7 +62,7 @@ export default function InstallmentPage() {
  <div>
  <WonField id="installment-principal" label="할부 원금 (원)" value={grouped(principal)} onChange={(v) => setPrincipal(digits(v))} max={50_000_000} step={100_000} />
  </div>
- <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
+ <div className="grid grid-cols-2 items-end gap-x-4">
  <div>
  <SlideField id="installment-months" label="할부 개월" value={months} min={1} max={84} step={1} text={`${months}개월`} onChange={setMonths} />
  </div>
@@ -73,7 +73,7 @@ export default function InstallmentPage() {
  </div>
 
  {r ? <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-8">
- <AnswerHead id="inst-monthly" label="월 납부액" text={`${fmt(r.monthly)}원`} sub={`${months}개월 동안 모두 ${fmt(r.totalPayment)}원`}>
+ <AnswerHead dense id="inst-monthly" label="월 납부액" text={`${fmt(r.monthly)}원`} sub={`${months}개월 동안 모두 ${fmt(r.totalPayment)}원`}>
  <SplitBar pour className="mt-4 h-4" parts={[{ label: "원금", value: principal, color: "#fff" }, { label: "이자", value: r.totalInterest, color: "rgb(255 255 255 / 0.42)" }]} />
  <p aria-hidden="true" className="mt-2 flex flex-wrap justify-between gap-x-3 text-[13px] font-bold"><span>원금 {fmt(principal)}원</span><span className="text-white/90">이자 {fmt(r.totalInterest)}원 · {r.totalPayment > 0 ? (r.totalInterest / r.totalPayment * 100).toFixed(1) : 0}%</span></p>
  </AnswerHead>

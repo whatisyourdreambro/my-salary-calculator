@@ -160,11 +160,11 @@ export default function SeveranceCalculatorPage() {
 
  {/* Result */}
  <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
- <AnswerHead id="sev-net" label="실수령 퇴직금 (세후)" live="세후 퇴직금" text={`${fmt(r.netPay)}원`} sub={`세전 ${fmt(severancePay)}원`}>
+ <AnswerHead dense id="sev-net" label="실수령 퇴직금 (세후)" live="세후 퇴직금" text={`${fmt(r.netPay)}원`} sub={`세전 ${fmt(severancePay)}원`}>
  <SplitBar pour className="mt-4 h-4" parts={[{ label: "실수령", value: r.netPay, color: "#fff" }, { label: "세금", value: r.totalTax, color: "rgb(255 255 255 / 0.42)" }]} />
  <p aria-hidden="true" className="mt-2 flex flex-wrap justify-between gap-x-3 text-[13px] font-bold"><span>실수령 {(100 - r.effectiveRate).toFixed(2)}%</span><span className="text-white/90">세금 합계 {fmt(r.totalTax)}원 · {r.effectiveRate.toFixed(2)}%</span></p>
  </AnswerHead>
- <div className="bg-white p-6 space-y-3">
+ <div className="bg-white px-6 py-5 space-y-2">
  {[
  { label: "세전 퇴직금", value: severancePay },
  { label: "퇴직소득세", value: -r.tax },

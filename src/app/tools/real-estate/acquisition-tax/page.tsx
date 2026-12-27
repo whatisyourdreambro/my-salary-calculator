@@ -73,10 +73,10 @@ export default function AcquisitionTaxPage() {
  </div>
 
  <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
- <AnswerHead id="acq-total" label="취득세 합계" live="취득세" text={`${fmt(r.total)}원`} sub={`적용 세율: ${r.taxRate.toFixed(2)}%`}>
+ <AnswerHead dense id="acq-total" label="취득세 합계" live="취득세" text={`${fmt(r.total)}원`} sub={`적용 세율: ${r.taxRate.toFixed(2)}%`}>
  <SplitBar pour className="mt-4 h-4" parts={[{ label: "취득세", value: r.tax, color: "#fff" }, { label: "지방교육세", value: r.localEdu, color: "rgb(255 255 255 / 0.55)" }, { label: "농어촌특별세", value: r.agriSpecial, color: "rgb(255 255 255 / 0.3)" }]} />
  </AnswerHead>
- <div className="bg-white p-6 space-y-3">
+ <div className="bg-white px-6 py-5 space-y-2">
  {[
  { label: "취득세", value: r.tax },
  // 중과(8%) 주택은 부가세 산정 기준이 달라 라벨도 함께 분기해야 한다.

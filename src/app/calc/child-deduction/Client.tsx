@@ -93,14 +93,14 @@ export default function ChildDeductionClient() {
 function Counter({ label, value, onChange, max = CHILD_DEDUCTION_COUNT_LIMIT }: { label: string; value: number; onChange: (v: number) => void; max?: number }) {
   return (
     <div role="group" aria-label={label} className="flex items-center justify-between gap-3 sm:block">
-      <p className="text-sm font-bold text-muted-blue dark:text-canvas-300 sm:mb-2">{label}</p>
+      <p className="text-sm font-bold text-muted-blue dark:text-canvas-300 sm:mb-1">{label}</p>
       <div className="flex shrink-0 items-center gap-1 sm:gap-2">
         <button type="button" onClick={() => onChange(Math.max(0, value - 1))} disabled={value === 0}
-          className="h-11 w-11 shrink-0 rounded-xl border border-canvas-200 bg-canvas-50 text-xl font-black text-electric transition-transform active:scale-90 disabled:opacity-40 dark:border-canvas-700 dark:bg-canvas-800"
+          className="h-11 w-11 shrink-0 rounded-xl sm:h-10 sm:w-10 border border-canvas-200 bg-canvas-50 text-xl font-black text-electric transition-transform active:scale-90 disabled:opacity-40 dark:border-canvas-700 dark:bg-canvas-800"
           aria-label={`${label} 줄이기`}>−</button>
         <span className="min-w-14 flex-1 text-center text-2xl font-black tabular-nums text-navy dark:text-canvas-50" aria-live="polite"><Reels text={`${value}명`} /></span>
         <button type="button" onClick={() => onChange(Math.min(max, value + 1))} disabled={value === max}
-          className="h-11 w-11 shrink-0 rounded-xl bg-electric text-xl font-black text-white transition-transform active:scale-90 disabled:opacity-40"
+          className="h-11 w-11 shrink-0 rounded-xl sm:h-10 sm:w-10 bg-electric text-xl font-black text-white transition-transform active:scale-90 disabled:opacity-40"
           aria-label={`${label} 늘리기`}>+</button>
       </div>
     </div>

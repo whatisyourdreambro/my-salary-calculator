@@ -55,13 +55,15 @@ interface MoneyFieldProps {
   max?: number;
   step?: number;
   strong?: boolean;
+  /** 휴대폰에서 반 폭 */
+  half?: boolean;
 }
 
-function MoneyField({ label, value, onChange, hint, max = 30_000_000, step = 100_000, strong }: MoneyFieldProps) {
+function MoneyField({ label, value, onChange, hint, max = 30_000_000, step = 100_000, strong, half }: MoneyFieldProps) {
   const id = useId();
   return (
-    <div>
-      <WonField id={id} label={label} value={value ? grouped(value) : ""} onChange={(v) => onChange(digits(v))} max={max} step={step} strong={strong} describedBy={hint ? `${id}-hint` : undefined} />
+    <div className={half ? undefined : "max-sm:col-span-2"}>
+      <WonField tight={half} id={id} label={label} value={value ? grouped(value) : ""} onChange={(v) => onChange(digits(v))} max={max} step={step} strong={strong} describedBy={hint ? `${id}-hint` : undefined} />
       {hint && <p id={`${id}-hint`} className="mt-5 text-xs leading-[1.125rem] text-muted-blue dark:text-canvas-300">{hint}</p>}
     </div>
   );
@@ -198,7 +200,7 @@ export default function CreditCardDeductionClient() {
         <p className="text-sm font-bold text-navy dark:text-canvas-100 mb-3">
           3. 2026년 사용액 (공제 대상만, 원)
         </p>
-        <div {...measurement.inputProps} className="mb-4 grid gap-x-4 gap-y-6 sm:grid-cols-2">
+        <div {...measurement.inputProps} className="mb-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4">
           <MoneyField
             label="신용카드 (15%)"
             value={credit}
@@ -210,11 +212,13 @@ export default function CreditCardDeductionClient() {
             onChange={setCheckCash}
           />
           <MoneyField
+            half
             label="전통시장 (40%)"
             value={traditional}
             onChange={setTraditional}
           />
           <MoneyField
+            half
             label="대중교통 (40%)"
             value={transit}
             onChange={setTransit}
@@ -270,17 +274,16 @@ export default function CreditCardDeductionClient() {
             </p>
           ) : (
             <>
+              <div className="sm:grid sm:grid-cols-2">
               {/* 답 판(AnswerHead)과 같은 모양 — 이 쪽은 스크립트 여유가 없어 넘어가는 움직임 없이 그린다 */}
-              <div className="px-5 py-4 text-center text-white" style={{ background: "linear-gradient(135deg, #0145F2, #0D5BFF)" }}>
+              <div className="flex flex-col justify-center px-4 py-4 text-center text-white" style={{ background: "linear-gradient(135deg, #0145F2, #0D5BFF)" }}>
                 <p className="mb-1 text-[13px] font-bold leading-5 text-white/90">최종 소득공제액 (2026년 귀속 기준)</p>
-                <p id="card-deduction" role="status" className="scroll-mt-44 whitespace-nowrap text-[2.5rem] font-black leading-[3rem] tracking-tight tabular-nums sm:text-5xl">{fmt(result.finalDeduction)}원</p>
+                <p id="card-deduction" role="status" className="scroll-mt-44 whitespace-nowrap text-4xl font-black leading-[3rem] tracking-tight tabular-nums">{fmt(result.finalDeduction)}원</p>
                 <p className="mt-1 text-sm font-bold leading-5 text-white/90">예상 절세액 약 {fmt(result.saving)}원</p>
                 <p className="text-xs leading-5 text-white/90">한계세율 {(result.rate * 100).toFixed(0)}% + 지방소득세 가정</p>
               </div>
-              <LiveAnswer to="card-deduction" label="소득공제" text={`${fmt(result.finalDeduction)}원`} />
-
-              <div className="px-5 pb-5">
-              <div className="space-y-1 pt-3 text-sm">
+              <div className="px-5 pb-4 sm:self-center sm:pb-3">
+              <div className="space-y-1 pt-3 text-sm sm:text-[13px]">
                 <div className="flex justify-between text-muted-blue dark:text-canvas-300">
                   <span>공제 대상 사용액 합계</span>
                   <span>{fmt(result.totalUse)}원</span>
@@ -306,15 +309,17 @@ export default function CreditCardDeductionClient() {
                   <span>+{fmt(result.extraDeduction)}원</span>
                 </div>
               </div>
+              </div>
+              </div>
+              <LiveAnswer to="card-deduction" label="소득공제" text={`${fmt(result.finalDeduction)}원`} />
 
               {result.capped && (
-                <p className="mt-3 pt-3 border-t border-electric-20 text-xs font-bold text-amber-700 dark:text-amber-400">
+                <p className="mx-5 border-t border-electric-20 py-3 text-xs font-bold text-amber-700 dark:text-amber-400">
                   공제 한도에 도달했습니다. 한도 적용 전 공제액 {fmt(result.S)}원
                   중 {fmt(result.finalDeduction)}원까지만 공제됩니다 (이론상 최대{" "}
                   {fmtMan(result.L1 + result.L2)}).
                 </p>
               )}
-              </div>
             </>
           )}
         </div>

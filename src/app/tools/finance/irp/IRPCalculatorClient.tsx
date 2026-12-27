@@ -42,7 +42,7 @@ export default function IRPCalculatorClient() {
  </div>
 
  {/* Result */}
- <div className="mt-6 overflow-hidden rounded-xl">
+ <div className="mt-5 overflow-hidden rounded-xl">
  <AnswerHead dense around={7.5} id="irp-credit" label="예상 세액공제액" live="세액공제" text={`${result.taxCredit.toLocaleString("ko-KR")}원`}
  sub={<>공제 대상 납입액: {result.deductibleBase.toLocaleString("ko-KR")}원 × {(result.rate * 100).toFixed(1)}%</>}>
  <Meter value={result.deductibleBase / 9000000} color="#fff" className="!mt-3 !h-2 !bg-white/25" />

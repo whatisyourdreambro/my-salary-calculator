@@ -914,7 +914,7 @@ function MySalaryCalculator({
                   type="button"
                   onClick={() => setSalaryFmt(v.toLocaleString("ko-KR"))}
                   aria-pressed={active}
-                  className={`min-h-11 rounded-full text-[13px] font-bold tabular-nums transition-colors ${
+                  className={`min-h-11 md:min-h-9 rounded-full text-[13px] font-bold tabular-nums transition-colors ${
                     active
                       ? "bg-electric text-white"
                       : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
@@ -940,7 +940,7 @@ function MySalaryCalculator({
               type="button"
               onClick={() => setCompareAll((v) => !v)}
               aria-pressed={compareAll}
-              className={`-my-1.5 inline-flex min-h-11 items-center gap-1 rounded-lg border px-3 text-xs font-black transition-colors ${
+              className={`-my-1.5 inline-flex min-h-11 md:min-h-9 items-center gap-1 rounded-lg border px-3 text-xs font-black transition-colors ${
                 compareAll
                   ? "bg-electric text-white border-electric"
                   : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue border-canvas-200 dark:border-canvas-700 hover:border-electric hover:text-electric"
@@ -963,7 +963,7 @@ function MySalaryCalculator({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedDivId(d.id)}
-                  className={`min-h-12 rounded-xl px-3 py-2 text-[13px] font-black border transition-all inline-flex items-center justify-center gap-1.5 ${
+                  className={`min-h-12 md:min-h-10 rounded-xl px-3 py-2 text-[13px] font-black border transition-all inline-flex items-center justify-center gap-1.5 ${
                     active
                       ? "text-white scale-[1.02] shadow-md"
                       : "bg-white dark:bg-canvas-900 hover:scale-[1.01]"
@@ -1167,7 +1167,7 @@ function MySalaryCalculator({
             <SplitBar pour className="h-3.5" parts={opiParts} />
             <ul className="divide-y divide-canvas-200 dark:divide-canvas-700">
               {opiParts.map((part) => (
-                <li key={part.label} className="flex items-center gap-2.5 py-1.5">
+                <li key={part.label} className="flex items-center gap-2.5 py-1.5 md:py-1">
                   <i aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: part.color }} />
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] font-bold leading-5 text-navy dark:text-canvas-50">{part.label}</p>

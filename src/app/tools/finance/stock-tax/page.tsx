@@ -81,11 +81,11 @@ export default function StockTaxPage() {
  </div>
 
  <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
- <AnswerHead id="stock-tax-total" label="납부 세금 합계" live="낼 세금" text={`${fmt(r.total)}원`} sub={`순수익 ${fmt(profit - loss - r.total)}원`}>
+ <AnswerHead dense id="stock-tax-total" label="납부 세금 합계" live="낼 세금" text={`${fmt(r.total)}원`} sub={`순수익 ${fmt(profit - loss - r.total)}원`}>
  <SplitBar pour className="mt-4 h-4" parts={[{ label: "순수익", value: Math.max(0, profit - loss - r.total), color: "#fff" }, { label: "세금", value: r.total, color: "rgb(255 255 255 / 0.42)" }]} />
  <p aria-hidden="true" className="mt-2 flex flex-wrap justify-between gap-x-3 text-[13px] font-bold"><span>내 몫 {(100 - r.effectiveRate).toFixed(1)}%</span><span className="text-white/90">세금 {r.effectiveRate.toFixed(1)}%</span></p>
  </AnswerHead>
- <div className="bg-white p-6 space-y-3">
+ <div className="bg-white px-6 py-5 space-y-2">
  {[
  { label: "기본 공제 (250만원)", value: -r.basicDeduction },
  { label: "과세 대상 양도차익", value: r.taxableProfit },

@@ -280,7 +280,7 @@ export default function DualIncomeYearEndClient() {
       <CalcResultAd />
 
       {/* 신용카드 사전 전략 — 광고 아래 배치 (사후 배분 불가 항목) */}
-      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6">
+      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5 sm:p-6">
         <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-2">
           신용카드 공제는 몰아주기 불가
         </h2>
@@ -292,20 +292,20 @@ export default function DualIncomeYearEndClient() {
           시작되므로, 문턱을 넘길 수 있는 쪽에 지출을 집중하는 것이 기본입니다.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div className="rounded-xl bg-canvas-50 dark:bg-canvas-800 p-4">
+          <div className="rounded-xl bg-canvas-50 px-4 py-3 dark:bg-canvas-800">
             <p className="mb-1 text-xs font-bold text-muted-blue">본인 공제 문턱 (총급여 25%)</p>
             <p className="text-xl font-black tabular-nums text-navy dark:text-canvas-50">
               {fmt(r.cardMinMe)}원
             </p>
           </div>
-          <div className="rounded-xl bg-canvas-50 dark:bg-canvas-800 p-4">
+          <div className="rounded-xl bg-canvas-50 px-4 py-3 dark:bg-canvas-800">
             <p className="mb-1 text-xs font-bold text-muted-blue">배우자 공제 문턱 (총급여 25%)</p>
             <p className="text-xl font-black tabular-nums text-navy dark:text-canvas-50">
               {fmt(r.cardMinSp)}원
             </p>
           </div>
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-muted-blue">
+        <p className="mt-3 text-xs leading-4 text-muted-blue">
           통상 총급여가 낮은 배우자 쪽이 문턱이 낮아 넘기기 쉽습니다. 이미 한쪽이
           문턱을 크게 넘겨 공제 한도에 근접했다면 나머지 지출은 반대쪽 카드로
           돌리는 것이 유리할 수 있습니다.

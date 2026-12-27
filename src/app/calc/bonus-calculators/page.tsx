@@ -163,7 +163,7 @@ export default function BonusCalculatorsHubPage() {
               {/* 값·굵은 글씨로 글 조각을 나누지 않는다 — 웹 글꼴이 도착할 때 조각이 줄 사이를 건너뛰면 화면 밀림(CLS)이 몇 배로 계산된다(2026-12-25) */}
               {`삼성전자 OPI·TAI, SK하이닉스 PS·PI, 현대차·기아 임단협 성과급까지 — 회사별 최신 지급률과 ${CURRENT_RATES_YEAR}년 세법을 반영한 전용 계산기에서 본인 연봉만 입력하면 세전·세후 실수령액이 즉시 나옵니다. 성과급의 세금 구조와 지급 시즌도 이 페이지에서 한 번에 확인하세요.`}
             </p>
-            <div className="mt-5 flex items-start gap-3">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>

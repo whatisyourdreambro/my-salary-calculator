@@ -46,12 +46,12 @@ export default function CompoundCalculatorPage() {
  </div>
 
  <div className="bg-white border border-canvas rounded-2xl p-6 sm:p-8 mb-6 shadow-sm space-y-5">
- <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
+ <div className="grid grid-cols-2 gap-x-3 sm:gap-x-4">
  <div>
- <WonField id="compound-principal" label="초기 투자금 (원)" value={grouped(principal)} onChange={(v) => setPrincipal(digits(v))} max={500_000_000} step={5_000_000} />
+ <WonField id="compound-principal" label="초기 투자금 (원)" value={grouped(principal)} onChange={(v) => setPrincipal(digits(v))} max={500_000_000} step={5_000_000} tight />
  </div>
  <div>
- <WonField id="compound-monthly" label="월 적립금 (원)" value={grouped(monthly)} onChange={(v) => setMonthly(digits(v))} max={5_000_000} step={50_000} />
+ <WonField id="compound-monthly" label="월 적립금 (원)" value={grouped(monthly)} onChange={(v) => setMonthly(digits(v))} max={5_000_000} step={50_000} tight />
  </div>
  </div>
  <div className="grid grid-cols-2 gap-4">

@@ -94,7 +94,7 @@ export default function VoluntaryRetirementClient() {
 
   return (
     <div className="space-y-5 mb-10">
-      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 space-y-4">
+      <div className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-5 space-y-4 sm:px-6">
         {/* 근속 + 월평균임금 */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6">
           <WonField id="vr-years" label="근속 연수" value={years} onChange={setYears} unit="년" plain max={35} step={1} />
@@ -106,7 +106,7 @@ export default function VoluntaryRetirementClient() {
 
         {/* 법정퇴직금 */}
         <div>
-          <div className="mb-1 flex items-center justify-between">
+          <div className="mb-1.5 flex items-center justify-between">
             <span className="text-[13px] font-bold text-muted-blue">법정퇴직금</span>
             <div className="flex gap-1.5" role="group" aria-label="법정퇴직금 입력 방식">
               <button type="button" aria-pressed={sevMode === "auto"} onClick={() => setSevMode("auto")} className={toggleBtn(sevMode === "auto")}>
@@ -118,7 +118,7 @@ export default function VoluntaryRetirementClient() {
             </div>
           </div>
           {sevMode === "manual" ? (
-            <WonField id="vr-sev" label="법정퇴직금 직접 입력" value={manualSev} onChange={setManualSev} max={300_000_000} step={1_000_000} />
+            <WonField bare id="vr-sev" label="법정퇴직금 직접 입력" value={manualSev} onChange={setManualSev} max={300_000_000} step={1_000_000} />
           ) : (
             <p className="text-xs text-faint-blue rounded-xl bg-canvas-50 dark:bg-canvas-800 px-4 py-3">
               월평균임금 × 근속연수로 근사 추정 — 현재{" "}
@@ -130,7 +130,7 @@ export default function VoluntaryRetirementClient() {
 
         {/* 위로금 */}
         <div>
-          <div className="mb-1 flex items-center justify-between">
+          <div className="mb-1.5 flex items-center justify-between">
             <span className="text-[13px] font-bold text-muted-blue">희망퇴직 위로금</span>
             <div className="flex gap-1.5" role="group" aria-label="위로금 입력 방식">
               <button type="button" aria-pressed={compMode === "months"} onClick={() => setCompMode("months")} className={toggleBtn(compMode === "months")}>
@@ -142,9 +142,9 @@ export default function VoluntaryRetirementClient() {
             </div>
           </div>
           {compMode === "months" ? (
-            <WonField id="vr-comp-months" label="위로금 개월 수" value={compMonths} onChange={setCompMonths} unit="개월분" plain max={60} step={1} />
+            <WonField bare id="vr-comp-months" label="위로금 개월 수" value={compMonths} onChange={setCompMonths} unit="개월분" plain max={60} step={1} />
           ) : (
-            <WonField id="vr-comp-amount" label="위로금 금액" value={compAmount} onChange={setCompAmount} max={500_000_000} step={5_000_000} />
+            <WonField bare id="vr-comp-amount" label="위로금 금액" value={compAmount} onChange={setCompAmount} max={500_000_000} step={5_000_000} />
           )}
           <p className="mt-5 text-xs text-muted-blue">
             위로금 규모(월급 × N개월)는 법정 기준이 없어 회사·직급·근속마다 다릅니다. 회사가 제시한 조건을 그대로 입력하세요.
@@ -163,11 +163,11 @@ export default function VoluntaryRetirementClient() {
         </div>
       ) : (
         <div className="rounded-2xl overflow-hidden" style={{ boxShadow: "0 8px 40px #0145F225" }}>
-          <AnswerHead id="vr-net" label="퇴직금 + 위로금 세후 실수령액" live="세후 실수령" text={`${fmt(r.net)}원`} sub={`세전 합계 ${fmt(r.gross)}원 − 퇴직소득세 ${fmt(r.combinedTax)}원 (합산 과세)`} />
-          <div className="bg-white px-6 pt-4 dark:bg-canvas-900"><SplitBar pour className="h-3" parts={[{ label: "세후 실수령", value: r.net, color: "var(--pay-net)" }, { label: "퇴직소득세", value: r.combinedTax, color: "var(--pay-tax)" }]} /></div>
-          <div className="bg-white dark:bg-canvas-900 px-6 py-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+          <AnswerHead dense id="vr-net" label="퇴직금 + 위로금 세후 실수령액" live="세후 실수령" text={`${fmt(r.net)}원`} sub={`세전 합계 ${fmt(r.gross)}원 − 퇴직소득세 ${fmt(r.combinedTax)}원 (합산 과세)`} />
+          <div className="bg-white px-5 pt-3 dark:bg-canvas-900 sm:px-6"><SplitBar pour className="h-3" parts={[{ label: "세후 실수령", value: r.net, color: "var(--pay-net)" }, { label: "퇴직소득세", value: r.combinedTax, color: "var(--pay-tax)" }]} /></div>
+          <div className="bg-white dark:bg-canvas-900 px-5 pb-3 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm sm:px-6">
             {rows.map((row) => (
-              <div key={row.label} className="flex items-baseline justify-between gap-3 border-b border-canvas-100 dark:border-canvas-800 pb-2">
+              <div key={row.label} className="flex items-baseline justify-between gap-3 border-b border-canvas-100 dark:border-canvas-800 pb-1.5">
                 <div>
                   <div className="font-bold text-navy dark:text-canvas-50">{row.label}</div>
                   <div className="text-xs leading-4 text-muted-blue">{row.sub}</div>

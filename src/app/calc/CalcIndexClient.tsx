@@ -122,7 +122,7 @@ export default function CalcIndexClient({ grouped, featured }: { grouped: Groupe
                 {/* 휴대폰: 제목과 두 줄 설명만 — 카드 하나가 195px 이라 298개 목록이 6만 8천 px 이었다. 갈래 이름은 바로 위 제목과 같으면 접는다 */}
                 {chunk.map(item => <Link key={item.href} href={item.href} data-card="" className="group relative flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 text-foreground transition-colors hover:border-primary focus-visible:outline-offset-4 max-sm:pr-11 sm:p-5">
                 <p className={`mb-0.5 text-xs font-semibold text-link sm:mb-3 ${item.detail === group.label ? "max-sm:hidden" : ""}`}>{item.detail}</p>
-                <h3 className="text-base font-semibold leading-snug tracking-tight group-hover:text-link sm:text-lg"><Marked text={item.title} words={words} /></h3>
+                <h3 className="text-base font-semibold leading-snug tracking-tight group-hover:text-link sm:text-lg sm:leading-snug"><Marked text={item.title} words={words} /></h3>
                 <p className="mt-1 line-clamp-2 text-[13px] leading-5 text-muted-foreground sm:mt-3 sm:line-clamp-3 sm:text-sm sm:leading-6">{item.description}</p>
                 <span className="mt-5 hidden items-center gap-2 text-sm font-semibold text-link sm:inline-flex">계산해 보기<ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
                 <ArrowRight aria-hidden="true" className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-link sm:hidden" />

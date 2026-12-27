@@ -139,7 +139,7 @@ export default function DoosanEnerbilityBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               본인 연봉·월 기본급만 입력하면 상한 530% · 하한 100% · 2025 지급 실적(연봉의 약 27% 재원) 시나리오별 세전·세후 실수령액이 즉시 계산됩니다.
             </p>
-            <div className="mt-5 flex items-start gap-3">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>

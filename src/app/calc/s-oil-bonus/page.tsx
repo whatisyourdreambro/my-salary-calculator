@@ -153,7 +153,7 @@ export default function SOilBonusPage() {
             <p className="text-base sm:text-lg text-faint-blue leading-relaxed max-w-3xl">
               본인 월 기본급만 입력하면 최근 지급 실적 250% · 800% · 1,500% 시나리오별 세전·세후 실수령액이 즉시 계산됩니다. 2025년 실적분(2026년 지급)은 지급률 보도 없음.
             </p>
-            <div className="mt-5 flex items-start gap-3">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons title={PAGE_TITLE_FULL} description={PAGE_DESC} />
               <FavoritesButton variant="icon" className="border border-canvas bg-white shadow" />
             </div>

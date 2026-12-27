@@ -67,11 +67,11 @@ export default function FreelanceTaxPage() {
  </div>
 
  <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
- <AnswerHead id="freelance-net" label="실수령 순이익 (세후)" live="세후 순이익" text={`${fmt(r.netIncome2)}원`} sub={`순이익(세전) ${fmt(r.netIncome)}원`}>
+ <AnswerHead dense id="freelance-net" label="실수령 순이익 (세후)" live="세후 순이익" text={`${fmt(r.netIncome2)}원`} sub={`순이익(세전) ${fmt(r.netIncome)}원`}>
  <SplitBar pour className="mt-4 h-4" parts={[{ label: "실수령", value: r.netIncome2, color: "#fff" }, { label: "세금", value: r.totalTax, color: "rgb(255 255 255 / 0.42)" }]} />
  <p aria-hidden="true" className="mt-2 flex flex-wrap justify-between gap-x-3 text-[13px] font-bold"><span>실수령 {(100 - r.effectiveRate).toFixed(1)}%</span><span className="text-white/90">세금 합계 {fmt(r.totalTax)}원 · {r.effectiveRate.toFixed(1)}%</span></p>
  </AnswerHead>
- <div className="bg-white p-6 space-y-3">
+ <div className="bg-white px-6 py-5 space-y-2">
  {[
  { label: "연간 수입", value: revenue },
  { label: "필요경비 차감", value: -expenses },

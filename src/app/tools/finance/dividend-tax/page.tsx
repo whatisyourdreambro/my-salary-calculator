@@ -68,17 +68,17 @@ export default function DividendTaxPage() {
           <div>
             <WonField id="dividend-tax-other-base" label="기타 종합소득 과세표준 (원) — 근로·사업소득 등 공제 후 금액" value={grouped(otherBase)} onChange={(v) => setOtherBase(digits(v))} max={200_000_000} step={1_000_000} />
             <p className="mt-5 text-xs text-muted-blue">
-              금융소득이 2,000만원 이하면 이 값은 결과에 영향을 주지 않습니다.
+              금융소득이 2,000만원 이하면 결과가 달라지지 않습니다.
             </p>
           </div>
         </div>
 
         <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
-          <AnswerHead id="dividend-total" label="금융소득 관련 세금 합계" live="낼 세금" text={`${fmt(r.financialTotal)}원`} sub={r.isComprehensive ? "금융소득종합과세 대상" : "분리과세로 납세 종결"}>
+          <AnswerHead dense id="dividend-total" label="금융소득 관련 세금 합계" live="낼 세금" text={`${fmt(r.financialTotal)}원`} sub={r.isComprehensive ? "금융소득종합과세 대상" : "분리과세로 납세 종결"}>
  <SplitBar pour className="mt-4 h-4" parts={[{ label: "받는 돈", value: Math.max(0, dividend + interest - r.financialTotal), color: "#fff" }, { label: "세금", value: r.financialTotal, color: "rgb(255 255 255 / 0.42)" }]} />
  <p aria-hidden="true" className="mt-2 flex flex-wrap justify-between gap-x-3 text-[13px] font-bold"><span>받는 돈 {(100 - r.effectiveRate).toFixed(1)}%</span><span className="text-white/90">세금 {r.effectiveRate.toFixed(1)}%</span></p>
  </AnswerHead>
- <div className="bg-white p-6 space-y-3">
+ <div className="bg-white px-6 py-5 space-y-2">
             {rows.map((item) => (
               <div
                 key={item.label}

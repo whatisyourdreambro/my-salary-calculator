@@ -15,7 +15,7 @@ const src = readFileSync(resolve(process.cwd(), "src/app/calc/voluntary-retireme
 // 2026-12-27: 금액은 공용 답 판(AnswerHead)이 글자 수에 맞춰 그린다 — 폭 계산은 calcAnswerHead.test.ts
 describe("희망퇴직 계산기 결과 금액 크기 (calc-04-F09)", () => {
   it("공용 답 판을 쓰고, 48px 로 고정한 금액이 없다", () => {
-    expect(src).toMatch(/<AnswerHead id="[a-z-]+" label=/);
+    expect(src).toMatch(/<AnswerHead (?:dense )?id="[a-z-]+" label=/);
     expect(src).not.toMatch(/text-5xl|text-6xl/);
   });
   it("가장 긴 기본 금액도 휴대폰에서 48px 을 넘지 않는다", () => {

@@ -152,7 +152,7 @@ export default function LgDisplayBonusClient() {
         </p>
       </section>
 
-      <section className="rounded-2xl border border-canvas-deep bg-white p-6 sm:p-8">
+      <section className="rounded-2xl border border-canvas-deep bg-white px-6 py-5 sm:p-8">
         <h2 className="text-xl font-black mb-4">
           3단계 · 본인 연봉 (세금 계산용)
         </h2>
@@ -175,7 +175,7 @@ export default function LgDisplayBonusClient() {
         grossNote={<>= 월 기본급 {monthlyBasicManwon.toLocaleString("ko-KR")}만원 × {activePercent}% · 연봉 대비 <strong>{calc.bonusToSalaryRatio.toFixed(1)}%</strong></>}
       >
         {activePercent === 0 && (
-          <p className="mt-4 text-sm font-bold text-faint">
+          <p className="mt-3 text-sm font-bold text-faint">
             적자 시나리오에서는 경영성과급이 지급되지 않습니다 —
             FY2022~FY2024 3년간 실제로 미지급이었습니다.
           </p>

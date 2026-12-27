@@ -126,10 +126,10 @@ export default function GiftTaxPage() {
  </div>
 
  <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
- <AnswerHead id="gift-final" label="납부 증여세 (신고세액공제 적용)" live="증여세" text={`${fmt(r.finalTax)}원`} sub={`한계세율: ${r.marginalRate}% · 실수령: ${fmt(net)}원`}>
+ <AnswerHead dense id="gift-final" label="납부 증여세 (신고세액공제 적용)" live="증여세" text={`${fmt(r.finalTax)}원`} sub={`한계세율: ${r.marginalRate}% · 실수령: ${fmt(net)}원`}>
  <SplitBar pour className="mt-4 h-4" parts={[{ label: "받는 돈", value: net, color: "#fff" }, { label: "증여세", value: r.finalTax, color: "rgb(255 255 255 / 0.42)" }]} />
  </AnswerHead>
- <div className="bg-white p-6 space-y-3">
+ <div className="bg-white px-6 py-5 space-y-2">
  {[
  { label: "증여 금액", value: amount },
  { label: `공제액 (${relations.find(r2 => r2.v === relation)?.l})`, value: -r.deduction },

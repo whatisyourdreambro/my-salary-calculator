@@ -260,7 +260,7 @@ export default function SkHynixBonusPage() {
               현금 50% + 자사주 50% 지급 방식과 구 체계를
               나란히 비교하고, 세전·세후 실수령액까지 즉시 계산합니다.
             </p>
-            <div className="mt-5 flex items-start gap-3">
+            <div className="mt-5 flex items-start gap-3 max-[359px]:gap-1 max-[359px]:[&_.flex]:gap-1">
               <ShareButtons
                 title={PAGE_TITLE_FULL}
                 description={PAGE_DESC}
