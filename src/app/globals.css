@@ -877,7 +877,7 @@ tr[data-ms-picked] > :first-child { box-shadow: inset 3px 0 hsl(var(--link)); }
 .ms-reading[data-bar="cut"], .ms-reading[data-bar="cut"] > button { visibility: hidden; transition: none; }
 .ms-reading > button > svg:first-child { flex-shrink: 0; rotate: -90deg; }
 .ms-reading circle { fill: none; stroke: hsl(var(--link) / 0.18); stroke-width: 3; }
-.ms-reading circle + circle { stroke: hsl(var(--link)); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0)); }
+.ms-reading circle + circle { stroke: hsl(var(--link)); stroke-linecap: round; stroke-dasharray: var(--p, 0) 1; }
 .ms-reading b { display: flex; height: 28px; align-items: center; justify-content: center; width: 28px; margin-left: calc(-28px - 0.625rem); text-align: center; font-size: 0.75rem; line-height: 28px; font-variant-numeric: tabular-nums; }
 .ms-reading-name { position: relative; flex: 1; min-width: 0; height: 1.5rem; overflow: hidden; font-size: 0.875rem; line-height: 1.5rem; font-weight: 600; }
 .ms-reading-name > span { display: block; overflow: visible; white-space: nowrap; }
