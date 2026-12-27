@@ -36,7 +36,7 @@ export default function AnswerHead({ id, label, live = label, text, sub, tone = 
   return (
     <div ref={box} className="px-5 py-6 text-center text-white" style={{ background: `linear-gradient(135deg, ${TONES[tone]})` }}>
       <p className="ms-ask mb-1 text-[13px] font-bold leading-5 text-white/90" data-mid="" data-ask={ask}>{label}</p>
-      <p id={id} className="scroll-mt-44 whitespace-nowrap text-[length:var(--fit)] font-black leading-[3rem] tracking-tight sm:text-6xl sm:leading-[3.75rem]" style={fitFigure(text, 5)}><Reels text={text} /></p>
+      <p id={id} role="status" className="scroll-mt-44 whitespace-nowrap text-[length:var(--fit)] font-black leading-[3rem] tracking-tight sm:text-6xl sm:leading-[3.75rem]" style={fitFigure(text, 5)}><Reels text={text} /></p>
       <p className="mt-1 text-sm font-bold leading-5 text-white/90">{sub}</p>
       {children}
       {!still && <LiveAnswer to={id} label={live} text={text} />}

@@ -3,9 +3,10 @@
 import { useState, useMemo } from "react";
 import { Briefcase, Info } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
-import NumberInput from "@/components/NumberInput";
-import AnimatedNumber from "@/components/AnimatedNumber";
-import { fitFigure } from "@/lib/fitFigure";
+import AnswerHead from "@/components/calc/AnswerHead";
+import WonField from "@/components/calc/WonField";
+import { SplitBar } from "@/components/motion/Meter";
+import { digits, grouped } from "@/lib/moneyWords";
 import { calcLegalSeveranceResult, DEFAULT_END_DATE, DEFAULT_START_DATE } from "./legalSeverance";
 // 2026 퇴직소득세 계산 (환산급여 방식) — '퇴직금 직접 입력' 모드 전용
 // ('법정 퇴직금 자동계산' 모드는 정본 calculateSeverancePay 의 세액을 그대로 쓴다 — legalSeverance.ts)
@@ -110,26 +111,24 @@ export default function SeveranceCalculatorPage() {
  ))}
  </div>
 
- <div className="bg-white border border-canvas rounded-2xl p-8 mb-6 shadow-sm space-y-6">
+ <div className="bg-white border border-canvas rounded-2xl p-6 sm:p-8 mb-6 shadow-sm space-y-6">
  {mode === "calculate" ? (
  <>
  <div>
- <label htmlFor="severance-monthly-salary" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">3개월 평균 월 급여 (세전)</label>
- <NumberInput id="severance-monthly-salary" allowNegative={false} type="number" inputMode="numeric" value={monthlySalary} onChange={e => setMonthlySalary(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3.5 text-xl font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
- <p className="text-xs text-faint-blue mt-1.5">{fmt(monthlySalary)}원/월 · 연봉 {fmt(monthlySalary * 12)}원</p>
+ <WonField id="severance-monthly-salary" label="3개월 평균 월 급여 (세전)" value={grouped(monthlySalary)} onChange={(v) => setMonthlySalary(digits(v))} max={20_000_000} step={100_000} strong />
+ <p className="mt-5 text-xs text-muted-blue">연봉으로는 {fmt(monthlySalary * 12)}원</p>
  </div>
  {/* 날짜 칸은 좌우 여백 px-3 — 360px 폭 안드로이드(드롭다운 화살표 포함)에서도 '2021. 10. 1.'이 잘리지 않게 */}
- <div className="grid grid-cols-2 gap-4">
+ <div className="grid grid-cols-2 gap-2 sm:gap-4">
  <div>
- <label htmlFor="severance-start-date" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">입사일</label>
+ <label htmlFor="severance-start-date" className="mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue">입사일</label>
  <input id="severance-start-date" type="date" value={startDate} onChange={e => setStartDate(e.target.value)}
- className="w-full border border-canvas rounded-xl px-3 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ className="w-full min-w-0 border border-canvas rounded-xl px-2 py-3 text-[15px] font-bold tabular-nums text-navy sm:px-3 sm:text-base focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
  </div>
  <div>
- <label htmlFor="severance-end-date" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">퇴사일</label>
+ <label htmlFor="severance-end-date" className="mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue">퇴사일</label>
  <input id="severance-end-date" type="date" value={endDate} onChange={e => setEndDate(e.target.value)}
- className="w-full border border-canvas rounded-xl px-3 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ className="w-full min-w-0 border border-canvas rounded-xl px-2 py-3 text-[15px] font-bold tabular-nums text-navy sm:px-3 sm:text-base focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
  </div>
  </div>
  {/* 종전 '법정 퇴직금' 미리보기 상자 자리 — 입력 2칸 + 산식 한 줄로 바꿔 광고(CalcResultAd) 위 높이를 늘리지 않는다.
@@ -137,30 +136,22 @@ export default function SeveranceCalculatorPage() {
  <div>
  <div className="grid grid-cols-2 gap-4">
  <div>
- <label htmlFor="severance-annual-bonus" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">연간 상여금</label>
- <NumberInput id="severance-annual-bonus" allowNegative={false} type="number" inputMode="numeric" min={0} value={annualBonus} onChange={e => setAnnualBonus(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ <WonField id="severance-annual-bonus" label="연간 상여금" value={grouped(annualBonus)} onChange={(v) => setAnnualBonus(digits(v))} max={50_000_000} step={500_000} tight />
  </div>
  <div>
- <label htmlFor="severance-annual-leave-pay" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">연차수당</label>
- <NumberInput id="severance-annual-leave-pay" allowNegative={false} type="number" inputMode="numeric" min={0} value={annualLeavePay} onChange={e => setAnnualLeavePay(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ <WonField id="severance-annual-leave-pay" label="연차수당" value={grouped(annualLeavePay)} onChange={(v) => setAnnualLeavePay(digits(v))} max={10_000_000} step={100_000} tight />
  </div>
  </div>
  {/* 결과가 0원이면 산식 자리에 이유를 적는다 — 산식보다 짧은 한 줄이라 광고 위 높이는 그대로 */}
- <p className="text-xs text-faint-blue mt-1.5">{legal.severancePay === 0 && monthlySalary > 0 ? "입·퇴사일 확인: 1년 미만은 0원" : "1일 평균임금 × 30일 × 재직일수 ÷ 365"}</p>
+ <p className="mt-5 text-xs text-muted-blue">{legal.severancePay === 0 && monthlySalary > 0 ? "입·퇴사일 확인: 1년 미만은 0원" : "1일 평균임금 × 30일 × 재직일수 ÷ 365"}</p>
  </div>
  </>
  ) : (
  <div>
- <label htmlFor="severance-custom-amount" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">수령 예정 퇴직금 (세전)</label>
- <NumberInput id="severance-custom-amount" allowNegative={false} type="number" inputMode="numeric" value={customSeverance} onChange={e => setCustomSeverance(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3.5 text-xl font-black text-primary focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
- <div className="mt-4 grid grid-cols-2 gap-4">
+ <WonField id="severance-custom-amount" label="수령 예정 퇴직금 (세전)" value={grouped(customSeverance)} onChange={(v) => setCustomSeverance(digits(v))} max={300_000_000} step={1_000_000} strong />
+ <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
  <div>
- <label htmlFor="severance-tax-work-years" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">근속연수 (세율 계산용)</label>
- <NumberInput id="severance-tax-work-years" allowNegative={false} type="number" inputMode="numeric" min={1} value={workYears} onChange={e => setWorkYears(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
+ <WonField id="severance-tax-work-years" label="근속연수 (세율 계산용)" value={grouped(workYears)} onChange={(v) => setWorkYears(digits(v))} max={35} step={1} unit="년" plain min={1} />
  </div>
  </div>
  </div>
@@ -169,15 +160,10 @@ export default function SeveranceCalculatorPage() {
 
  {/* Result */}
  <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
- <div className="bg-primary p-8 text-center">
- <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">실수령 퇴직금 (세후)</p>
- <p className="whitespace-nowrap text-[length:var(--fit)] leading-[3rem] sm:text-5xl font-black text-navy tracking-tight" style={fitFigure(fmt(r.netPay), 8)}><AnimatedNumber value={r.netPay} /><span className="text-2xl ml-1">원</span></p>
- <div className="flex justify-center gap-6 mt-5 pt-5 border-t border-white/20">
- <div className="text-center"><p className="text-muted-blue text-xs mb-1">세금 합계</p><p className="text-navy font-black">{fmt(r.totalTax)}원</p></div>
- <div className="w-px bg-white/20" />
- <div className="text-center"><p className="text-muted-blue text-xs mb-1">실효세율</p><p className="text-navy font-black">{r.effectiveRate.toFixed(2)}%</p></div>
- </div>
- </div>
+ <AnswerHead id="sev-net" label="실수령 퇴직금 (세후)" live="세후 퇴직금" text={`${fmt(r.netPay)}원`} sub={`세전 ${fmt(severancePay)}원`}>
+ <SplitBar pour className="mt-4 h-4" parts={[{ label: "실수령", value: r.netPay, color: "#fff" }, { label: "세금", value: r.totalTax, color: "rgb(255 255 255 / 0.42)" }]} />
+ <p aria-hidden="true" className="mt-2 flex flex-wrap justify-between gap-x-3 text-[13px] font-bold"><span>실수령 {(100 - r.effectiveRate).toFixed(2)}%</span><span className="text-white/90">세금 합계 {fmt(r.totalTax)}원 · {r.effectiveRate.toFixed(2)}%</span></p>
+ </AnswerHead>
  <div className="bg-white p-6 space-y-3">
  {[
  { label: "세전 퇴직금", value: severancePay },

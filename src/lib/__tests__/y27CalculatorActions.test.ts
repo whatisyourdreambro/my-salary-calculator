@@ -17,6 +17,8 @@ vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
 import MultiYearBonusSimulator from "@/app/calc/samsung-bonus/MultiYearBonusSimulator";
 import { defaultDivisionCounts, defaultDivisionRatios } from "@/app/calc/samsung-bonus/model";
+import AnswerHead from "@/components/calc/AnswerHead";
+import WonField from "@/components/calc/WonField";
 import StockTaxPage from "@/app/tools/finance/stock-tax/page";
 import SeveranceCalculatorPage from "@/app/tools/finance/severance/page";
 
@@ -30,7 +32,11 @@ const nodes = (value: unknown): Element[] => {
 };
 const text = (value: unknown): string => {
   if (Array.isArray(value)) return value.map(text).join("");
-  if (value && typeof value === "object" && "props" in value) return text((value as Element).props.children);
+  if (value && typeof value === "object" && "props" in value) {
+    const { type, props } = value as Element;
+    // 공용 답 판은 글을 속성으로 받는다
+    return (type === AnswerHead ? [props.label, props.text, props.sub].join(" ") : "") + text(props.children);
+  }
   return typeof value === "string" || typeof value === "number" ? String(value) : "";
 };
 const render = (component: () => unknown) => { fixture.cursor = 0; return component(); };
@@ -38,7 +44,7 @@ const button = (tree: unknown, label: string) =>
   nodes(tree).find((n) => n.type === "button" && text(n).includes(label))!;
 const field = (tree: unknown, key: "id" | "aria-label", name: string) =>
   nodes(tree).find((n) => n.props[key] === name && typeof n.props.onChange === "function")!;
-const type = (node: Element, value: string) => (node.props.onChange as Handler)({ target: { value } });
+const type = (node: Element, value: string) => (node.props.onChange as Handler)(node.type === WonField ? value : { target: { value } });
 
 beforeEach(() => { fixture.slots = []; fixture.cursor = 0; });
 
@@ -86,8 +92,8 @@ describe("도구 계산기", () => {
     type(field(render(StockTaxPage), "id", "stock-tax-profit"), "1000000");
     type(field(render(StockTaxPage), "id", "stock-tax-loss"), "6000000");
     const all = text(render(StockTaxPage));
-    expect(all).toContain("순수익: -5,000,000원");
-    expect(all).toContain("실효세율: 0.0%");
+    expect(all).toContain("순수익 -5,000,000원");
+    expect(all).toContain("세금 0.0%");
   });
 
   it("주식 양도세: 국내 대주주 1년 이상은 과세표준 3억 초과분에 25%", () => {

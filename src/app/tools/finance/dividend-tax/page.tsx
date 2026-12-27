@@ -2,10 +2,11 @@
 import { useState, useMemo } from "react";
 import { PiggyBank, Info } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
+import AnswerHead from "@/components/calc/AnswerHead";
+import WonField from "@/components/calc/WonField";
+import { SplitBar } from "@/components/motion/Meter";
+import { digits, grouped } from "@/lib/moneyWords";
 import { calcDividendTax } from "@/lib/dividendTax";
-import NumberInput from "@/components/NumberInput";
-import AnimatedNumber from "@/components/AnimatedNumber";
-import { fitFigure } from "@/lib/fitFigure";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
@@ -55,70 +56,29 @@ export default function DividendTaxPage() {
           </p>
         </div>
 
-        <div className="bg-white border border-canvas rounded-2xl p-8 mb-6 shadow-sm space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="bg-white border border-canvas rounded-2xl p-6 sm:p-8 mb-6 shadow-sm space-y-5">
+          <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
             <div>
-              <label htmlFor="dividend-tax-dividend" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">
-                연간 배당소득 (원)
-              </label>
-              <NumberInput
-                id="dividend-tax-dividend"
-                allowNegative={false}
-                type="number"
-                inputMode="numeric"
-                value={dividend}
-                onChange={(e) => setDividend(Number(e.target.value))}
-                className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
-              />
+              <WonField id="dividend-tax-dividend" label="연간 배당소득 (원)" value={grouped(dividend)} onChange={(v) => setDividend(digits(v))} max={100_000_000} step={1_000_000} />
             </div>
             <div>
-              <label htmlFor="dividend-tax-interest" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">
-                연간 이자소득 (원)
-              </label>
-              <NumberInput
-                id="dividend-tax-interest"
-                allowNegative={false}
-                type="number"
-                inputMode="numeric"
-                value={interest}
-                onChange={(e) => setInterest(Number(e.target.value))}
-                className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
-              />
+              <WonField id="dividend-tax-interest" label="연간 이자소득 (원)" value={grouped(interest)} onChange={(v) => setInterest(digits(v))} max={100_000_000} step={1_000_000} />
             </div>
           </div>
           <div>
-            <label htmlFor="dividend-tax-other-base" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">
-              기타 종합소득 과세표준 (원) — 근로·사업소득 등 공제 후 금액
-            </label>
-            <NumberInput
-              id="dividend-tax-other-base"
-              allowNegative={false}
-              type="number"
-              inputMode="numeric"
-              value={otherBase}
-              onChange={(e) => setOtherBase(Number(e.target.value))}
-              className="w-full border border-canvas rounded-xl px-4 py-3.5 font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
-            />
-            <p className="text-[11px] text-faint-blue mt-2">
+            <WonField id="dividend-tax-other-base" label="기타 종합소득 과세표준 (원) — 근로·사업소득 등 공제 후 금액" value={grouped(otherBase)} onChange={(v) => setOtherBase(digits(v))} max={200_000_000} step={1_000_000} />
+            <p className="mt-5 text-xs text-muted-blue">
               금융소득이 2,000만원 이하면 이 값은 결과에 영향을 주지 않습니다.
             </p>
           </div>
         </div>
 
         <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
-          <div className="bg-primary p-8 text-center">
-            <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">
-              금융소득 관련 세금 합계
-            </p>
-            <p className="whitespace-nowrap text-[length:var(--fit)] leading-[3rem] sm:text-5xl font-black text-navy tracking-tight" style={fitFigure(fmt(r.financialTotal), 8)}><AnimatedNumber value={r.financialTotal} /><span className="text-2xl ml-1">원</span></p>
-            <p className="text-muted-blue text-sm mt-2">
-              금융소득 대비 실효세율: {r.effectiveRate.toFixed(1)}%
-            </p>
-            <p className="text-navy font-bold mt-1">
-              {r.isComprehensive ? "금융소득종합과세 대상" : "분리과세로 납세 종결"}
-            </p>
-          </div>
-          <div className="bg-white p-6 space-y-3">
+          <AnswerHead id="dividend-total" label="금융소득 관련 세금 합계" live="낼 세금" text={`${fmt(r.financialTotal)}원`} sub={r.isComprehensive ? "금융소득종합과세 대상" : "분리과세로 납세 종결"}>
+ <SplitBar pour className="mt-4 h-4" parts={[{ label: "받는 돈", value: Math.max(0, dividend + interest - r.financialTotal), color: "#fff" }, { label: "세금", value: r.financialTotal, color: "rgb(255 255 255 / 0.42)" }]} />
+ <p aria-hidden="true" className="mt-2 flex flex-wrap justify-between gap-x-3 text-[13px] font-bold"><span>받는 돈 {(100 - r.effectiveRate).toFixed(1)}%</span><span className="text-white/90">세금 {r.effectiveRate.toFixed(1)}%</span></p>
+ </AnswerHead>
+ <div className="bg-white p-6 space-y-3">
             {rows.map((item) => (
               <div
                 key={item.label}

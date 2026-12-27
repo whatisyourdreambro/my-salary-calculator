@@ -2,7 +2,10 @@
 import { useState, useMemo } from "react";
 import { Home, Info } from "lucide-react";
 import { CalcResultAd } from "@/components/AdPlacement";
-import NumberInput from "@/components/NumberInput";
+import AnswerHead from "@/components/calc/AnswerHead";
+import WonField from "@/components/calc/WonField";
+import { SplitBar } from "@/components/motion/Meter";
+import { digits, grouped } from "@/lib/moneyWords";
 import { calcAcquisitionTax } from "@/lib/acquisitionTax";
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
@@ -23,20 +26,17 @@ export default function AcquisitionTaxPage() {
  <p className="text-faint-blue font-medium">2026년 기준 주택 취득세·지방교육세·농특세를 계산합니다</p>
  </div>
 
- <div className="bg-white border border-canvas rounded-2xl p-8 mb-6 shadow-sm space-y-6">
+ <div className="bg-white border border-canvas rounded-2xl p-6 sm:p-8 mb-6 shadow-sm space-y-6">
  <div>
- <label htmlFor="acquisition-tax-price" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-2">매매 가격 (원)</label>
- <NumberInput id="acquisition-tax-price" allowNegative={false} type="number" inputMode="numeric" value={price} onChange={e => setPrice(Number(e.target.value))}
- className="w-full border border-canvas rounded-xl px-4 py-3.5 text-xl font-black text-navy focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none" />
- <p className="text-xs text-faint-blue mt-1.5">{fmt(price)}원 ({(price / 100_000_000).toFixed(2)}억원)</p>
+ <WonField id="acquisition-tax-price" label="매매 가격 (원)" value={grouped(price)} onChange={(v) => setPrice(digits(v))} max={2_000_000_000} step={10_000_000} strong />
  </div>
  <div className="grid grid-cols-2 gap-4">
  <div>
- <label id="acq-type-label" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">주택 유형</label>
+ <label id="acq-type-label" className="mb-2 block text-[13px] font-bold text-muted-blue">주택 유형</label>
  <div className="grid grid-cols-3 gap-1 sm:gap-2" role="group" aria-labelledby="acq-type-label">
  {[{v:"apt",l:"아파트"},{v:"single",l:"단독주택"},{v:"land",l:"토지"}].map(t => (
  <button key={t.v} type="button" aria-pressed={propType === t.v} onClick={() => setPropType(t.v as "apt" | "single" | "land")}
- className={`py-2.5 rounded-xl text-[11px] leading-4 sm:text-xs font-bold border transition-all ${propType === t.v ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>
+ className={`min-h-11 rounded-xl px-0.5 text-xs font-bold sm:text-[13px] border transition-all ${propType === t.v ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>
  {t.l}
  </button>
  ))}
@@ -45,11 +45,11 @@ export default function AcquisitionTaxPage() {
  {/* 토지는 주택 중과 대상이 아니라 이 선택이 결과를 바꾸지 않는다 */}
  {propType !== "land" && (
  <div>
- <label id="acq-holding-label" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">주택 보유 현황</label>
+ <label id="acq-holding-label" className="mb-2 block text-[13px] font-bold text-muted-blue">주택 보유 현황</label>
  <div className="grid grid-cols-2 gap-2" role="group" aria-labelledby="acq-holding-label">
  {[{v:true,l:"일반세율 가정"},{v:false,l:"8% 중과 가정"}].map(t => (
  <button key={String(t.v)} type="button" aria-pressed={isFirst === t.v} onClick={() => setIsFirst(t.v)}
- className={`break-keep py-2.5 rounded-xl text-xs font-bold border transition-all ${isFirst === t.v ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>
+ className={`break-keep min-h-11 rounded-xl px-1 text-[13px] font-bold border transition-all ${isFirst === t.v ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>
  {t.l}
  </button>
  ))}
@@ -59,11 +59,11 @@ export default function AcquisitionTaxPage() {
  </div>
  {propType !== "land" && (
  <div>
- <label id="acq-area-label" className="text-xs font-bold text-faint-blue uppercase tracking-widest block mb-3">전용면적 (농어촌특별세 기준)</label>
+ <label id="acq-area-label" className="mb-2 block text-[13px] font-bold text-muted-blue">전용면적 (농어촌특별세 기준)</label>
  <div className="grid grid-cols-2 gap-2" role="group" aria-labelledby="acq-area-label">
  {[{v:false,l:"85㎡ 이하 (농특세 면제)"},{v:true,l:`85㎡ 초과 (농특세 ${isFirst ? "0.2" : "0.6"}%)`}].map(t => (
  <button key={String(t.v)} type="button" aria-pressed={isOver85 === t.v} onClick={() => setIsOver85(t.v)}
- className={`py-2.5 rounded-xl text-xs font-bold border transition-all ${isOver85 === t.v ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>
+ className={`min-h-11 rounded-xl px-1 text-[13px] font-bold border transition-all ${isOver85 === t.v ? "bg-primary text-white border-primary" : "border-canvas text-muted-blue hover:border-primary"}`}>
  {t.l}
  </button>
  ))}
@@ -73,11 +73,9 @@ export default function AcquisitionTaxPage() {
  </div>
 
  <div className="rounded-2xl overflow-hidden border border-primary shadow-lg mb-6">
- <div role="status" className="bg-primary p-8 text-center">
- <p className="text-muted-blue text-xs font-black uppercase tracking-widest mb-2">취득세 합계</p>
- <p className="text-5xl font-black text-navy tracking-tight">{fmt(r.total)}<span className="text-2xl ml-1">원</span></p>
- <p className="text-muted-blue text-sm mt-2">적용 세율: {r.taxRate.toFixed(2)}%</p>
- </div>
+ <AnswerHead id="acq-total" label="취득세 합계" live="취득세" text={`${fmt(r.total)}원`} sub={`적용 세율: ${r.taxRate.toFixed(2)}%`}>
+ <SplitBar pour className="mt-4 h-4" parts={[{ label: "취득세", value: r.tax, color: "#fff" }, { label: "지방교육세", value: r.localEdu, color: "rgb(255 255 255 / 0.55)" }, { label: "농어촌특별세", value: r.agriSpecial, color: "rgb(255 255 255 / 0.3)" }]} />
+ </AnswerHead>
  <div className="bg-white p-6 space-y-3">
  {[
  { label: "취득세", value: r.tax },

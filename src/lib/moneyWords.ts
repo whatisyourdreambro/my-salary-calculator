@@ -25,3 +25,8 @@ export const readBack = (v: number, unit = ""): string => {
 
 /** 되읽는 글(13px)이 차지하는 폭(rem) — 친 숫자와 겹치지 않게 칸의 오른쪽을 비운다 */
 export const room = (text: string) => Array.from(text).reduce((w, c) => w + (c > "\u3000" ? 0.74 : /[\d%A-Za-z]/.test(c) ? 0.52 : 0.26), 1.4);
+
+/** 칸의 글("48,000,000")을 숫자로 — 빈 칸은 0 */
+export const digits = (text: string) => Number(text.replace(/,/g, "")) || 0;
+/** 숫자를 칸의 글로 */
+export const grouped = (n: number) => n.toLocaleString("ko-KR", { maximumFractionDigits: 10 });
