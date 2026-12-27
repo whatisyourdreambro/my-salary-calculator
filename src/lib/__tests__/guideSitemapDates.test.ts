@@ -286,7 +286,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "tax-reduction-disabled-2026": ["610640184a3191e2", "2026-12-25"],
   "veteran-benefit-2026": ["029f71e99acc2bc7", "2026-12-25"],
   "youth-k-pass-mass-transit-2026": ["c5be237906e48863", "2026-12-25"],
-  "annual-leave-refund-2026": ["a69b75bc3d4cd7f7", "2026-12-27"],
+  "annual-leave-refund-2026": ["fef68bdb47909234", "2026-12-27"],
   "business-trip-expense-tax-2026": ["95ed9086e9ba1c34", "2026-12-25"],
   "career-gap-rehire-benefit-2026": ["bc6f7768570279b8", "2026-12-25"],
   "child-tuition-tax-free-2026": ["662d309e29c49a2d", "2026-12-25"],
@@ -342,7 +342,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "bonus-1eok-net-payment-2026": ["f2774dcbda1e1844", "2026-12-26"],
   "job-change-salary-jump-2026": ["fcc8a491b28fb118", "2026-12-26"],
   "salary-negotiation-real-scripts-2026": ["a10fd9b0d4260d24", "2026-12-26"],
-  "salary-negotiation-script-2026": ["937394dad80120c2", "2026-12-27"],
+  "salary-negotiation-script-2026": ["6ff81b8788e98bb3", "2026-12-27"],
   "salary-negotiation-secret": ["34e90b10005192b5", "2026-12-26"],
 };
 

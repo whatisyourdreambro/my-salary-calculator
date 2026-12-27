@@ -11,7 +11,7 @@
 // 제27조·제28조·제36조·제37조·제40조·제49조·제60조·제61조·제107조·제114조와 시행령 제17조·별표 1, 채용절차법 제3조·제4조·제10조·제11조·제17조,
 // 소득세법 제20조·제134조·제137조·제138조와 시행령 제38조·제49조, 국민연금법 시행령 제3조·제7조, 국민건강보험법 시행령(제36968호) 제33조~제39조,
 // 보험료징수법 제2조·제13조·제16조와 시행령 제19조.
-// 다시 볼 날: 2027-02 말(2025년·2026년 월별 임금결정률이 나오면 표를 바꾼다) · 2027-06-10(시간 단위 연차 시행, 며칠까지인지 시행령).
+// 다시 볼 날: 2027-02 말(2025년·2026년 월별 임금결정률이 나오면 사업장 수를 바꾼다) · 2027-06-10(시간 단위 연차 시행, 며칠까지인지 시행령).
 
 import { LEAVE_PAY_EXAMPLE, leavePay2027, manCheon, type LeavePayFigure } from "@/lib/guides/leavePayFigures2027";
 import { mail, note } from "@/lib/guides/mailBlock";
@@ -20,12 +20,8 @@ import { mail, note } from "@/lib/guides/mailBlock";
 export const SETTLED_SITES_2024 = [2904, 462, 901, 573, 232, 198, 233, 189, 200, 186, 183, 411] as const;
 /** 같은 조사에 답한 사업장 */
 export const SETTLED_RESPONDENTS_2024 = 6782;
-const share = (sites: number) => ((sites / SETTLED_RESPONDENTS_2024) * 100).toFixed(1);
-/** 달 묶음 한 줄 — 그사이에 정한 비율과 그때까지의 누적 */
-const monthRow = (label: string, from: number, to: number) => {
-  const sum = (a: number, b: number) => SETTLED_SITES_2024.slice(a, b).reduce((n, x) => n + x, 0);
-  return `<tr><td>${label}</td><td>${share(sum(from - 1, to))}%</td><td>${share(sum(0, to))}%</td></tr>`;
-};
+/** from월~to월에 정한 비율(%) */
+const settledIn = (from: number, to = from) => ((SETTLED_SITES_2024.slice(from - 1, to).reduce((n, x) => n + x, 0) / SETTLED_RESPONDENTS_2024) * 100).toFixed(1);
 
 const mailSupplement = `
 <h2 id="mail-more-time">오퍼레터 답변 기한 연장 메일</h2>
@@ -42,10 +38,10 @@ ${mail("답변 기한 연장을 부탁드립니다 (이름)", [
 ${note([
   "희망 연봉은 회사의 신입 연봉 기준을 먼저 듣고 말씀드리고 싶습니다. 계약연봉이 얼마인지, 그 안에 성과급이 들어 있는지 알려 주시면 확인하고 바로 답변드리겠습니다.",
 ])}
-<p>공고에 금액이 있었다면 "공고에 적힌 (0,000)만원으로 알고 있습니다. 맞는지 확인 부탁드립니다"라고 씁니다. 공고의 조건이 곧바로 내 계약 조건이 되는 것은 아니기 때문입니다(고용노동부 답변). 직원 30명 이상인 회사가 정당한 이유 없이 공고보다 나쁘게 바꾸는 것은 법으로 금지됩니다(채용절차법 제4조).</p>
+<p>공고에 금액이 있었다면 "공고에 적힌 (0,000)만원으로 알고 있습니다. 맞는지 확인 부탁드립니다"라고 씁니다. 공고의 조건이 곧바로 내 계약 조건이 되는 것은 아니기 때문입니다(고용노동부 답변). 직원 30명 이상인 회사가 정당한 이유 없이 공고보다 나쁘게 바꾸는 것은 채용절차법이 금지합니다(제4조).</p>
 
 <h2 id="mail-ask-raise">연봉 인상 요청 메일</h2>
-<p>다니는 회사의 상사에게 보냅니다. 원하는 금액보다 해 온 일을 먼저 적습니다.</p>
+<p>원하는 금액보다 해 온 일을 먼저 적습니다.</p>
 ${mail("연봉 면담을 부탁드립니다 (이름)", [
   "(직함)님, 안녕하세요. (이름)입니다.",
   "연봉을 정하시기 전에 제가 맡아 온 일을 말씀드리고 싶어 메일 드립니다.",
@@ -61,12 +57,12 @@ ${mail("연봉을 한 번 더 의논드리고 싶습니다 (이름)", [
   "지금 어렵다면 (0월)에 다시 이야기할 날짜와, 그때까지 제가 채워야 할 기준을 정해 주시면 감사하겠습니다.",
   "(이름) 드림",
 ])}
-<p>서명하기 전에 보내세요. 서명한 연봉은 서로 합의해야 바뀝니다. 끝내 뜻이 맞지 않으면 어떻게 되는지는 <a href="/guides/salary-negotiation-real-scripts-2026">연봉협상 결렬</a> 글에 있습니다.</p>
+<p>서명하기 전에 보내세요. 서명한 연봉은 서로 합의해야 바뀝니다. 끝내 뜻이 맞지 않을 때는 <a href="/guides/salary-negotiation-real-scripts-2026">연봉협상 결렬</a> 글을 보세요.</p>
 
 <h2>연봉협상 수락·거절 멘트</h2>
 <ul>
 <li><strong>받아들일 때</strong>: "말씀해 주신 계약연봉 (0,000)만원으로 진행하겠습니다. 계약서를 받으면 확인하고 서명하겠습니다. 신경 써 주셔서 감사합니다."</li>
-<li><strong>금액이 맞지 않을 때</strong>: "말씀해 주신 금액은 바로 받아들이기가 어렵습니다. (맡은 일)을 한 번 더 고려해 주실 수 있을까요? 언제쯤 다시 이야기할 수 있을지도 알려 주시면 감사하겠습니다."</li>
+<li><strong>금액이 맞지 않을 때</strong>: "말씀해 주신 금액은 바로 받아들이기가 어렵습니다. (맡은 일)을 한 번 더 고려해 주실 수 있을까요?"</li>
 <li><strong>그 자리에서 서명하라고 할 때</strong>: "계약서를 꼼꼼히 읽어 보고 (0월 0일)까지 말씀드리겠습니다. 사본을 받을 수 있을까요?"</li>
 <li><strong>다른 회사의 제안이 있을 때</strong>: "다른 회사에서 계약연봉 (0,000)만원을 제안받았습니다. 저는 여기서 계속 일하고 싶어 먼저 말씀드립니다. 연봉을 조정해 주실 수 있을까요?" 실제로 받은 제안일 때만 쓰세요</li>
 </ul>
@@ -78,7 +74,7 @@ ${note([
 
 <h2>보내기 전에 확인할 숫자</h2>
 <ul>
-<li><strong>지난해 총급여</strong>: 회사에서 받은 근로소득 원천징수영수증에서 '총급여'를 찾습니다. 회사가 영수증을 요청할 수 있으니 적힌 금액 그대로 씁니다</li>
+<li><strong>지난해 총급여</strong>: 원천징수영수증의 '총급여'를 그대로 적습니다. 회사가 확인할 수 있습니다</li>
 <li><strong>희망 금액의 세후 월급</strong>: <a href="/">연봉 계산기</a>에 넣어 지금 월급과 견줍니다</li>
 <li><strong>옮긴 사람의 월급 변화</strong>: <a href="/guides/job-change-salary-jump-2026">이직 연봉 인상률 평균</a></li>
 <li><strong>다니는 회사에 요청할 인상률</strong>: <a href="/salary-raise-2026">업종별 연봉 인상률</a></li>
@@ -87,37 +83,24 @@ ${note([
 </ul>
 
 <h2 id="offer-law">처우협의 후 탈락하거나 입사를 포기하면</h2>
-<table class="sm:break-keep">
-<thead><tr><th>어디까지 왔나</th><th>회사가 취소하면</th><th>내가 포기하면</th></tr></thead>
-<tbody>
-<tr><td>조건을 이야기하는 중</td><td>원칙적으로 해고가 아님</td><td>계약 전이라 거절할 수 있음</td></tr>
-<tr><td>합격 통보를 받고 연봉과 입사일을 정함</td><td>정당한 이유가 있어야 함</td><td>정규직은 언제든 그만두겠다고 알릴 수 있음</td></tr>
-</tbody>
-</table>
-<p><strong>회사가 취소할 때</strong>: 합격 통보를 받고 급여 같은 조건까지 정했다면 '채용내정'으로 볼 수 있습니다. 이때 취소하면 해고와 같아서 정당한 이유가 있어야 합니다. 직원 5명 이상인 회사라면 취소된 날부터 3개월 안에 노동위원회에 구제를 신청할 수 있습니다(근로기준법 제28조). 조건을 정하기 전에 취소됐다면 해고로 다투기는 어렵습니다. 그 때문에 손해를 입었다면 민사로 배상을 요구할 수 있습니다(고용노동부 답변).</p>
-<p>합격 문자를 보낸 지 4분 만에 취소한 일을 부당해고로 본 1심 판결이 있습니다(서울행정법원 2025구합52952). "거의 최종"이라며 출근일을 말한 것만으로는 계약이 아니라고 본 판결도 있습니다(같은 법원 2023구합75102). 그래서 합격, 연봉, 입사일이 적힌 메일을 받아 두는 것이 중요합니다.</p>
-<p><strong>내가 포기할 때</strong>: "입사하지 않으면 얼마를 낸다"고 미리 정하는 약속은 법이 금지합니다(근로기준법 제20조). 회사가 실제로 손해를 입었다면 민사로 청구할 수는 있습니다(고용노동부 답변). 기간을 정한 계약직은 부득이한 사유가 있어야 중간에 끝낼 수 있습니다(민법 제661조).</p>
-<p><strong>블랙리스트</strong>: 남의 취업을 막으려고 명부를 만들거나 돌리면 5년 이하 징역이나 5천만원 이하 벌금입니다(근로기준법 제40조, 제107조).</p>
+<p><strong>회사가 취소할 때</strong>: 합격 통보를 받고 연봉 같은 조건까지 정했다면 '채용내정'으로 볼 수 있습니다. 이때 취소하면 해고와 같아서 정당한 이유가 있어야 합니다. 직원 5명 이상인 회사라면 취소된 날부터 3개월 안에 노동위원회에 구제를 신청할 수 있습니다(근로기준법 제28조). 조건을 정하기 전이면 원칙적으로 해고가 아닙니다. 그래도 손해를 입었다면 민사로 배상을 요구할 수 있습니다(고용노동부 답변).</p>
+<p>합격 문자를 보낸 지 4분 만에 취소한 일을 부당해고로 본 1심 판결이 있습니다(서울행정법원 2025구합52952). "거의 최종"이라며 출근일을 말한 것만으로는 계약이 아니라고 본 판결도 있습니다(같은 법원 2023구합75102). 그래서 합격, 연봉, 입사일이 적힌 메일을 받아 두세요.</p>
+<p><strong>내가 포기할 때</strong>: 조건을 정하기 전이면 거절하면 됩니다. 정한 뒤라면 정규직은 언제든(민법 제660조), 기간을 정한 계약직은 부득이한 사유가 있을 때(제661조) 그만두겠다고 알릴 수 있습니다. "입사하지 않으면 얼마를 낸다"고 미리 정하는 약속은 법이 금지합니다(근로기준법 제20조). 회사가 실제로 손해를 입었다면 민사로 청구할 수는 있습니다(고용노동부 답변).</p>
+<p><strong>블랙리스트</strong>: 남의 취업을 막으려고 명부를 만들거나 돌리면 처벌받습니다(근로기준법 제40조, 제107조).</p>
 
-<h2>연봉협상은 언제 하나</h2>
-<p>고용노동부 조사에 답한 100명 이상 사업장 ${SETTLED_RESPONDENTS_2024.toLocaleString("ko-KR")}곳 가운데, 2024년 임금을 그달에 정한 곳의 비율입니다.</p>
-<table class="sm:break-keep">
-<thead><tr><th>달</th><th>정한 곳</th><th>누적</th></tr></thead>
-<tbody>
-${[monthRow("1월", 1, 1), monthRow("2월", 2, 2), monthRow("3월", 3, 3), monthRow("4~6월", 4, 6), monthRow("7~11월", 7, 11), monthRow("12월", 12, 12)].join("\n")}
-</tbody>
-</table>
-<p>열 곳 가운데 여섯 곳이 3월까지 정했습니다. 중소기업이나 신입, 1년차만 따로 낸 공식 통계는 찾지 못했습니다. 법에 정해진 때는 없고, 입사일마다 하는 회사도 해마다 같은 달에 하는 회사도 있습니다. 취업규칙에 시기가 적혀 있으면 그에 따라 요청할 수 있습니다(고용노동부 답변).</p>
+<h2>연봉협상 시기는 언제인가</h2>
+<p>열 곳 가운데 여섯 곳은 3월까지 정했습니다. 고용노동부 조사에 답한 100명 이상 사업장 ${SETTLED_RESPONDENTS_2024.toLocaleString("ko-KR")}곳이 2024년 임금을 정한 달은 1월 ${settledIn(1)}%, 2월 ${settledIn(2)}%, 3월 ${settledIn(3)}%, 4~6월 ${settledIn(4, 6)}%, 7~11월 ${settledIn(7, 11)}%, 12월 ${settledIn(12)}%입니다.</p>
+<p>중소기업이나 신입, 1년차만 따로 낸 공식 통계는 찾지 못했습니다. 법에 정해진 때는 없고, 입사일마다 하는 회사도 해마다 같은 달에 하는 회사도 있습니다. 취업규칙에 시기가 적혀 있으면 그에 따라 요청할 수 있습니다(고용노동부 답변).</p>
 
 <h2>자주 묻는 질문</h2>
 <ul>
 <li><strong>처우협의 메일을 받으면 합격인가요?</strong> — 합격이라는 말이 없으면 아직 정해지지 않았을 수 있습니다. 답장에 "최종 합격으로 알고 있으면 될까요?"라고 물어보고, 다니는 회사에는 조건이 적힌 문서를 받은 뒤에 말하세요.</li>
-<li><strong>처우협의는 얼마나 걸리나요?</strong> — 법에 정해진 기간은 없고, 공식 통계도 찾지 못했습니다. "언제쯤 답을 받을 수 있을까요?"라고 물어보세요.</li>
-<li><strong>답변 기한을 넘기면 어떻게 되나요?</strong> — 제안은 효력을 잃습니다(민법 제528조). 늦게 보낸 수락은 새 제안으로 볼 수 있어서, 회사가 다시 받아들여야 계약이 됩니다(제530조). 아직 유효한지 바로 전화해 물어보세요.</li>
-<li><strong>전화로 수락해도 효력이 있나요?</strong> — 말로 한 약속도 유효합니다. 다툼이 생기면 녹취 같은 증거가 필요하니 통화한 내용을 메일로 한 번 더 보내 두세요(고용노동부 답변).</li>
-<li><strong>수락한 뒤 더 좋은 제안이 오면 거절해도 되나요?</strong> — 기간을 정하지 않은 정규직 계약은 언제든 그만두겠다고 알릴 수 있습니다(민법 제660조). 다만 회사가 바로 받아들이지 않으면 계약이 끝나기까지 한 달 넘게 걸릴 수 있으니, 결정한 날 바로 알리세요.</li>
+<li><strong>처우협의 기간은 얼마나 되나요?</strong> — 법에 정해진 기간은 없고, 공식 통계도 찾지 못했습니다. "언제쯤 답을 받을 수 있을까요?"라고 물어보세요.</li>
+<li><strong>오퍼레터 답장 기한을 넘기면 어떻게 되나요?</strong> — 제안은 효력을 잃습니다(민법 제528조). 늦게 보낸 수락은 새 제안으로 볼 수 있어서, 회사가 다시 받아들여야 계약이 됩니다(제530조). 아직 유효한지 바로 전화해 물어보세요.</li>
+<li><strong>전화로 수락해도 효력이 있나요?</strong> — 말로 한 약속도 유효합니다. 다툼이 생기면 증거가 필요하니 통화한 내용을 메일로 한 번 더 보내 두세요(고용노동부 답변).</li>
+<li><strong>수락한 뒤 더 좋은 제안이 오면 거절해도 되나요?</strong> — 정규직이라면 언제든 그만두겠다고 알릴 수 있습니다(민법 제660조). 회사가 바로 받아들이지 않으면 계약이 끝나기까지 한 달 넘게 걸릴 수 있으니 결정한 날 바로 알리세요.</li>
 </ul>
-<p><em>출처: <a href="https://www.law.go.kr/법령/민법/제528조" target="_blank" rel="noopener noreferrer">민법 제528조~제530조·제534조·제660조·제661조</a>, <a href="https://www.law.go.kr/법령/근로기준법/제28조" target="_blank" rel="noopener noreferrer">근로기준법 제20조·제23조·제28조·제40조·제107조</a>, <a href="https://www.law.go.kr/법령/채용절차의공정화에관한법률/제4조" target="_blank" rel="noopener noreferrer">채용절차법 제3조·제4조</a>, <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6594&amp;cntntsId=7871" target="_blank" rel="noopener noreferrer">국세청 총급여의 뜻</a>, 고용노동부 질의회시 <a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=20742" target="_blank" rel="noopener noreferrer">근로기준정책과-1971(채용 취소, 대법원 2000다51476·2000다25910)</a>, 고용노동부 답변 <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202606260247393390681" target="_blank" rel="noopener noreferrer">처우협의 뒤 불합격</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202609141150313580039" target="_blank" rel="noopener noreferrer">그만둘 때의 손해배상</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202609220254373050105" target="_blank" rel="noopener noreferrer">말로 한 약속</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202604030330375770857" target="_blank" rel="noopener noreferrer">공고와 계약 조건</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202605181105501510834" target="_blank" rel="noopener noreferrer">연봉협상 시기</a>, 법률신문 <a href="https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=216975" target="_blank" rel="noopener noreferrer">2025구합52952 판결</a>·<a href="https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=204242" target="_blank" rel="noopener noreferrer">2023구합75102 판결</a>, <a href="https://kosis.kr/statHtml/statHtml.do?orgId=118&amp;tblId=DT_118019_A004" target="_blank" rel="noopener noreferrer">국가통계포털 월별 임금결정률(고용노동부)</a>. 2026년 12월 27일 확인. 채용 취소는 사정에 따라 결론이 달라집니다. 노동위원회나 고용노동부 고객상담센터 1350, 대한법률구조공단 132에 물어보세요.</em></p>
+<p><em>출처: <a href="https://www.law.go.kr/법령/민법/제528조" target="_blank" rel="noopener noreferrer">민법 제528조~제530조·제534조·제660조·제661조</a>, <a href="https://www.law.go.kr/법령/근로기준법/제28조" target="_blank" rel="noopener noreferrer">근로기준법 제20조·제23조·제28조·제40조·제107조</a>, <a href="https://www.law.go.kr/법령/채용절차의공정화에관한법률/제4조" target="_blank" rel="noopener noreferrer">채용절차법 제3조·제4조</a>, <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=6594&amp;cntntsId=7871" target="_blank" rel="noopener noreferrer">국세청 총급여의 뜻</a>, 고용노동부 질의회시 <a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=20742" target="_blank" rel="noopener noreferrer">근로기준정책과-1971(채용 취소, 대법원 2000다51476·2000다25910)</a>, 고용노동부 답변 <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202606260247393390681" target="_blank" rel="noopener noreferrer">처우협의 뒤 불합격</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202609141150313580039" target="_blank" rel="noopener noreferrer">그만둘 때의 손해배상</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202609220254373050105" target="_blank" rel="noopener noreferrer">말로 한 약속</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202604030330375770857" target="_blank" rel="noopener noreferrer">공고와 계약 조건</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202605181105501510834" target="_blank" rel="noopener noreferrer">연봉협상 시기</a>, 법률신문 <a href="https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=216975" target="_blank" rel="noopener noreferrer">2025구합52952 판결</a>·<a href="https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=204242" target="_blank" rel="noopener noreferrer">2023구합75102 판결</a>, <a href="https://kosis.kr/statHtml/statHtml.do?orgId=118&amp;tblId=DT_118019_A004" target="_blank" rel="noopener noreferrer">KOSIS 월별 임금결정률</a>. 2026년 12월 27일 확인. 채용 취소는 사정에 따라 결론이 달라집니다. 노동위원회나 고용노동부 고객상담센터 1350, 대한법률구조공단 132에 물어보세요.</em></p>
 `;
 
 /** 빠지는 돈이 세전 금액의 몇 %인지 — 정수로 */
@@ -142,7 +125,7 @@ const leavePaySupplement = `
 <tr><td>국민연금</td><td>${amount(LEAVE_PAY_EXAMPLE.pension)}</td><td>다음 해 7월부터 1년 동안 나눠서</td></tr>
 </tbody>
 </table>
-<p>모두 더하면 ${manCheon(LEAVE_PAY_EXAMPLE.deductions)}원으로 세전 금액의 ${sharePercent(LEAVE_PAY_EXAMPLE)}%쯤입니다. 월급 400만원이면 ${sharePercent(leavePay2027(4_000_000, 10))}%쯤입니다. 나중에 빠지는 것이 있어서 받는 날 통장에 들어오는 돈은 세후 금액보다 많을 수 있습니다.</p>
+<p>모두 더하면 ${manCheon(LEAVE_PAY_EXAMPLE.deductions)}원이고, 비율로는 세전 금액의 ${sharePercent(LEAVE_PAY_EXAMPLE)}%쯤입니다. 월급 400만원이면 ${sharePercent(leavePay2027(4_000_000, 10))}%쯤입니다. 나중에 빠지는 것이 있어서 받는 날 통장에 들어오는 돈은 세후 금액보다 많을 수 있습니다.</p>
 <p>퇴사하면서 받을 때는 소득세와 건강보험료를 그때 정산합니다. 국민연금은 앞 해 소득으로 정해 내므로 퇴사할 때 받은 수당에는 더 붙지 않습니다.</p>
 
 <h2>어느 해 소득으로 잡히나</h2>
@@ -183,7 +166,7 @@ const leavePaySupplement = `
 <p>1년 동안 80%보다 적게 출근했다면 빠짐없이 나온 달마다 1일이 생깁니다. 한 주에 15시간보다 짧게 일하기로 한 사람에게는 법의 연차 규정이 적용되지 않습니다.</p>
 
 <h2>연차수당 하루치 계산</h2>
-<p>회사 규칙이 정한 통상임금이나 평균임금으로 계산하고, 규칙이 없으면 연차를 쓸 수 있는 마지막 달의 통상임금으로 계산합니다. 월 통상임금이 300만원이고 하루 8시간 일한다면 300만원 ÷ 209시간 × 8시간으로 하루 약 ${dailyText(LEAVE_PAY_EXAMPLE.daily)}원입니다. 내 통상임금은 <a href="/calc/ordinary-wage">통상임금 계산기</a>로 확인하세요.</p>
+<p>미사용 연차수당은 회사 규칙이 정한 통상임금이나 평균임금으로 계산하고, 규칙이 없으면 연차를 쓸 수 있는 마지막 달의 통상임금으로 계산합니다. 월 통상임금이 300만원이고 하루 8시간 일한다면 300만원 ÷ 209시간 × 8시간으로 하루 약 ${dailyText(LEAVE_PAY_EXAMPLE.daily)}원입니다. 내 통상임금은 <a href="/calc/ordinary-wage">통상임금 계산기</a>로 확인하세요.</p>
 
 <h2>연차촉진제도 시기</h2>
 <p>회사가 아래 날짜에 한 사람씩 서면으로 알렸는데도 쓰지 않은 연차는 수당을 주지 않아도 됩니다(근로기준법 제61조).</p>
@@ -212,7 +195,7 @@ const leavePaySupplement = `
 <li><strong>월급에 연차수당이 들어 있다는데 연차를 못 쓰나요?</strong> — 쓸 수 있습니다. 수당을 미리 줬더라도 직원이 연차를 쓰겠다고 하면 회사는 허용해야 합니다(고용노동부 임금근로시간정책팀-3012).</li>
 <li><strong>연차수당이 퇴직금 계산에도 들어가나요?</strong> — 퇴사하기 전에 이미 받게 된 연차수당은 12분의 3이 평균임금에 들어갑니다. 퇴사하면서 비로소 받는 연차수당은 들어가지 않습니다(고용노동부 임금근로시간과-2861).</li>
 </ul>
-<p><em>출처: <a href="https://www.law.go.kr/법령/근로기준법/제36조" target="_blank" rel="noopener noreferrer">근로기준법 제18조·제36조·제37조·제49조·제60조</a>·<a href="https://www.law.go.kr/법령/근로기준법/제61조" target="_blank" rel="noopener noreferrer">제61조</a>, 시행령 제17조(지연이자율), 시간 단위 연차는 법률 제21784호(2026년 6월 9일 공포, 2027년 6월 10일 시행), <a href="https://www.law.go.kr/법령/소득세법/제137조" target="_blank" rel="noopener noreferrer">소득세법 제134조·제137조</a>, <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제39조" target="_blank" rel="noopener noreferrer">국민건강보험법 시행령 제39조</a>, <a href="https://www.law.go.kr/법령/국민연금법시행령/제7조" target="_blank" rel="noopener noreferrer">국민연금법 시행령 제7조</a>, <a href="https://www.law.go.kr/법령/고용보험및산업재해보상보험의보험료징수등에관한법률시행령/제19조" target="_blank" rel="noopener noreferrer">보험료징수법 시행령 제19조</a>, 국세청 해석 <a href="https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=010000000000085293" target="_blank" rel="noopener noreferrer">1월에 받는 연차수당</a>·<a href="https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=010000000000435041" target="_blank" rel="noopener noreferrer">퇴사할 때 받는 연차수당과 집행기준 24-49-3</a>·<a href="https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=010000000000029268" target="_blank" rel="noopener noreferrer">100만원 비과세</a>, 고용노동부 질의회시 <a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=20704" target="_blank" rel="noopener noreferrer">5인 미만 회사</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15052" target="_blank" rel="noopener noreferrer">수당 계산</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15663" target="_blank" rel="noopener noreferrer">지급 시기</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15667" target="_blank" rel="noopener noreferrer">1년 안에 퇴사</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=20934" target="_blank" rel="noopener noreferrer">1년 뒤 퇴사</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=12022" target="_blank" rel="noopener noreferrer">입사일 기준 정산</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=12009" target="_blank" rel="noopener noreferrer">다시 계산하는 규칙</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15665" target="_blank" rel="noopener noreferrer">촉진 뒤 퇴사</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15698" target="_blank" rel="noopener noreferrer">휴가일 출근</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15691" target="_blank" rel="noopener noreferrer">전자결재 촉구</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=12007" target="_blank" rel="noopener noreferrer">월급에 든 연차수당</a>, 고용노동부 답변 <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202608141011327930156" target="_blank" rel="noopener noreferrer">퇴사 전 연차</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202601050425432030271" target="_blank" rel="noopener noreferrer">1월 1일에 생긴 연차</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202612230508494010706" target="_blank" rel="noopener noreferrer">촉진 날짜</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202604080448198220895" target="_blank" rel="noopener noreferrer">1년 미만 촉진 날짜</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202612150505403590756" target="_blank" rel="noopener noreferrer">주지 않는다는 규칙</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202511211038207660297" target="_blank" rel="noopener noreferrer">퇴직금</a>. 2026년 12월 27일 확인. 내 경우가 헷갈리면 고용노동부 고객상담센터 1350에 물어보세요.</em></p>
+<p><em>출처: <a href="https://www.law.go.kr/법령/근로기준법/제36조" target="_blank" rel="noopener noreferrer">근로기준법 제18조·제36조·제37조·제49조·제60조</a>·<a href="https://www.law.go.kr/법령/근로기준법/제61조" target="_blank" rel="noopener noreferrer">제61조</a>, 시행령 제17조(지연이자율), 시간 단위 연차는 법률 제21784호(2026년 6월 9일 공포, 2027년 6월 10일 시행), <a href="https://www.law.go.kr/법령/소득세법/제137조" target="_blank" rel="noopener noreferrer">소득세법 제134조·제137조</a>, <a href="https://www.law.go.kr/법령/국민건강보험법시행령/제39조" target="_blank" rel="noopener noreferrer">국민건강보험법 시행령 제39조</a>, <a href="https://www.law.go.kr/법령/국민연금법시행령/제7조" target="_blank" rel="noopener noreferrer">국민연금법 시행령 제7조</a>, <a href="https://www.law.go.kr/법령/고용보험및산업재해보상보험의보험료징수등에관한법률시행령/제19조" target="_blank" rel="noopener noreferrer">보험료징수법 시행령 제19조</a>, 국세청 해석 <a href="https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=010000000000085293" target="_blank" rel="noopener noreferrer">1월에 받는 연차수당</a>·<a href="https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=010000000000435041" target="_blank" rel="noopener noreferrer">퇴사할 때 받는 연차수당과 집행기준 24-49-3</a>·<a href="https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=010000000000029268" target="_blank" rel="noopener noreferrer">100만원 비과세</a>, 고용노동부 질의회시 <a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=20704" target="_blank" rel="noopener noreferrer">5인 미만 회사</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15052" target="_blank" rel="noopener noreferrer">수당 계산</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15663" target="_blank" rel="noopener noreferrer">지급 시기</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15667" target="_blank" rel="noopener noreferrer">1년 안에 퇴사</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=20934" target="_blank" rel="noopener noreferrer">1년 뒤 퇴사</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=12022" target="_blank" rel="noopener noreferrer">입사일 기준 정산</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=12009" target="_blank" rel="noopener noreferrer">1월 1일에 생긴 연차</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15665" target="_blank" rel="noopener noreferrer">촉진 뒤 퇴사</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15698" target="_blank" rel="noopener noreferrer">휴가일 출근</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=15691" target="_blank" rel="noopener noreferrer">전자결재 촉구</a>·<a href="https://labor.moel.go.kr/cmmt/iqrs_detail.do?id=12007" target="_blank" rel="noopener noreferrer">월급에 든 연차수당</a>, 고용노동부 답변 <a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202608141011327930156" target="_blank" rel="noopener noreferrer">퇴사 전 연차</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202612230508494010706" target="_blank" rel="noopener noreferrer">촉진 날짜</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202604080448198220895" target="_blank" rel="noopener noreferrer">1년 미만 촉진 날짜</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202612150505403590756" target="_blank" rel="noopener noreferrer">주지 않는다는 규칙</a>·<a href="https://www.moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202511211038207660297" target="_blank" rel="noopener noreferrer">퇴직금</a>. 2026년 12월 27일 확인. 내 경우가 헷갈리면 고용노동부 고객상담센터 1350에 물어보세요.</em></p>
 `;
 
 export const guideSupplementsWords2027: Record<string, string> = {
