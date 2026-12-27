@@ -7,9 +7,12 @@
 // 방문자가 처음 만질 때 따로 받는다.
 import { useEffect, useRef, useState } from "react";
 import type { GuideHeading } from "@/lib/guideHeadings";
+import type { Term } from "@/lib/motion/terms";
 import { whenIdle } from "@/lib/whenIdle";
 
-export default function ReadingProgressBar({ headings, minutes }: { headings: readonly GuideHeading[]; minutes: number }) {
+const NO_TERMS: readonly Term[] = [];
+
+export default function ReadingProgressBar({ headings, minutes = 0, terms = NO_TERMS }: { headings: readonly GuideHeading[]; minutes?: number; terms?: readonly Term[] }) {
   const progressRef = useRef<HTMLDivElement | null>(null);
   const [mounted, setMounted] = useState(false);
   const [Bar, setBar] = useState<typeof import("./ReadingBar").default | null>(null);
@@ -52,7 +55,7 @@ export default function ReadingProgressBar({ headings, minutes }: { headings: re
         className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-500 via-[#0145F2] to-primary/80 z-50 origin-left transition-transform duration-150 ease-out"
         style={{ transform: "scaleX(0)" }}
       />
-      {Bar && <Bar headings={headings} minutes={minutes} />}
+      {Bar && <Bar headings={headings} minutes={minutes} terms={terms} />}
     </>
   );
 }

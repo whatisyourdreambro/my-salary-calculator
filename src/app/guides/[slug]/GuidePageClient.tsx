@@ -8,8 +8,10 @@ import type { Guide } from "@/lib/guidesData";
 import type { GuideCalculatorLink } from "@/lib/guidePrimaryCalculator";
 import { hubSlugByCategoryId } from "@/lib/guideCategories";
 import { guideSearchHref } from "@/lib/guideDiscovery";
+import { guideLook } from "@/lib/guideLooks";
 import { formatGuideDate, getGuideModifiedDate } from "@/lib/guideDates";
 import { prepareGuideHeadings } from "@/lib/guideHeadings";
+import { guideTerms } from "@/lib/guideTerms";
 import { fitPhoneTables } from "@/lib/phoneTables";
 import { readingMarks, sectionsWithTable } from "@/lib/readingMarks";
 import PenText from "@/components/PenText";
@@ -108,7 +110,7 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  return (
  <main className="min-h-screen bg-canvas relative selection:bg-primary/20">
  {/* 읽기 진행 바 — 마운트 뒤에만 그린다. 본문은 정적 HTML에 즉시 렌더되어 SEO 색인에 포함된다. */}
- <ReadingProgressBar headings={headings} minutes={readingTime} />
+ <ReadingProgressBar headings={headings} minutes={readingTime} terms={guideTerms(articleContent.html)} />
 
  {/* Hero Section */}
  <div className="relative border-b border-border bg-card pt-24 pb-10 sm:pb-12 text-center">
@@ -328,9 +330,10 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  <Link
  key={relatedGuide.slug}
  href={`/guides/${relatedGuide.slug}`}
- className="ms-surface ms-interactive group flex flex-col h-full overflow-hidden"
+ className="ms-surface ms-interactive group relative flex flex-col h-full overflow-hidden"
  >
  <div className="p-6 flex flex-col flex-grow">
+ <span aria-hidden="true" className="ms-cat absolute right-5 top-5" style={guideLook(relatedGuide.category)?.style}>{guideLook(relatedGuide.category)?.picture}</span>
  <span className="text-xs font-bold text-primary mb-2">{relatedGuide.category}</span>
  <h4 className="font-bold text-lg mb-2 line-clamp-2 group-hover:text-primary transition-colors">
  {relatedGuide.title}

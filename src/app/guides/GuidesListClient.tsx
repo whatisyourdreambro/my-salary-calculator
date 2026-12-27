@@ -241,7 +241,7 @@ export default function GuidesListClient({
 
  {/* Load More — 얼마나 봤는지와 남은 편수. 줄이 늘어난 만큼 위 여백을 줄였다 */}
  {hasMore && (
- <div className="mt-10 text-center">
+ <div className="mt-8 text-center">
  <p className="mx-auto mb-3 max-w-60 text-sm tabular-nums text-muted-foreground">
  {`${filteredGuides.length}편 중 ${visibleGuides.length}편을 봤어요`}
  <span aria-hidden="true" className="ms-meter mt-2 !h-1.5">

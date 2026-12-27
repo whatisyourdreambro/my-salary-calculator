@@ -6,13 +6,18 @@
 //  - 누르면 목차가 펼쳐진다. 고른 제목으로 미끄러져 가고, 닿은 제목에 밑줄이 한 번 그어진다(globals.css .prose h2:target).
 //  - 광고가 그 줄에 다가오면 위로 비켜 있다가 지나가면 돌아온다 — 광고를 덮지 않는다(src/lib/motion/reading.ts).
 //  - 본문 밖(body 끝)에 그린다 → 자동광고가 기억하는 자리(CSS 경로)도, 글의 높이도 그대로다.
+//  - 글 속의 어려운 말에는 점선이 있고, 누르면 뜻이 뜬다(motion/terms.ts). 펼친 목차 아래에 '이 글에 나온 말'로도 모여 있다.
+//  - 끝까지 읽으면 동그라미가 ✓ 가 되고 작은 불꽃이 한 번 튄다(광고 가까이에서는 튀지 않는다 — burst.ts).
 //  - 1280px 부터는 왼쪽에 늘 보이는 목차가 있어 이 줄은 나오지 않는다. 그 목차의 노선은 여기서 채운다.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal, flushSync } from "react-dom";
-import { ChevronDown, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
+import Link from "@/components/AppLink";
 import { useModalDialog } from "@/hooks/useModalDialog";
 import type { GuideHeading } from "@/lib/guideHeadings";
+import { burst } from "@/lib/motion/burst";
 import { followReading, markStops, type Reading } from "@/lib/motion/reading";
+import { watchTerms, type Term } from "@/lib/motion/terms";
 import TableOfContents from "./TableOfContents";
 
 /** 구역이 이보다 적으면 줄을 띄우지 않는다 — 한두 번 밀면 끝나는 글이다. 넓은 화면 왼쪽 목차의 노선은 그래도 채운다 */
@@ -24,12 +29,14 @@ export const minutesLeft = (minutes: number, share: number) => {
   return share > 0.94 ? "거의 다 읽었어요" : `약 ${Math.max(1, left)}분 남음`;
 };
 
-export default function ReadingBar({ headings, minutes }: { headings: readonly GuideHeading[]; minutes: number }) {
+/** minutes 가 0 이면 남은 시간을 말하지 않는다(글보다 표가 긴 리포트) */
+export default function ReadingBar({ headings, minutes, terms }: { headings: readonly GuideHeading[]; minutes: number; terms: readonly Term[] }) {
   // from: 바로 앞에 읽던 구역 — 제목이 바뀔 때 밀려 나가는 글
-  const [now, setNow] = useState<Reading & { from: number }>({ at: -1, bar: "out", top: 69, from: -1 });
+  const [now, setNow] = useState<Reading & { from: number }>({ at: -1, bar: "out", top: 69, done: false, from: -1 });
   const [open, setOpen] = useState(false);
   const [left, setLeft] = useState("");
   const share = useRef(0);
+  const cheered = useRef(false);
   const ring = useRef<SVGCircleElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDialogElement>(null);
@@ -45,6 +52,14 @@ export default function ReadingBar({ headings, minutes }: { headings: readonly G
     });
   }, [headings]);
 
+  useEffect(() => {
+    if (!now.done || now.bar !== "in" || cheered.current) return;
+    cheered.current = true;
+    burst(ring.current);
+  }, [now.done, now.bar]);
+
+  useEffect(() => watchTerms(terms), [terms]);
+
   // 목차에서 고른 제목으로 초점을 옮긴다 — 자판과 화면 읽기 도구가 그 자리에서 이어 읽는다
   useEffect(() => {
     const go = (event: MouseEvent) => {
@@ -59,7 +74,7 @@ export default function ReadingBar({ headings, minutes }: { headings: readonly G
   }, []);
 
   const unfold = () => {
-    setLeft(minutesLeft(minutes, share.current));
+    setLeft(minutes ? minutesLeft(minutes, share.current) : "");
     setOpen(true);
   };
   // 펼친 목차의 노선을 지금 자리까지 채운다(접혀 있을 때는 잴 수 없다)
@@ -70,7 +85,7 @@ export default function ReadingBar({ headings, minutes }: { headings: readonly G
 
   if (headings.length < FEWEST) return null;
   const heading = headings[Math.max(0, now.at)];
-  const old = headings[now.from];
+  const old = now.done ? heading : headings[now.from];
   const line = { "--header-line": `${now.top}px` } as CSSProperties;
   return createPortal(
     <>
@@ -80,12 +95,12 @@ export default function ReadingBar({ headings, minutes }: { headings: readonly G
             <circle cx="14" cy="14" r="12" />
             <circle ref={ring} cx="14" cy="14" r="12" pathLength="1" />
           </svg>
-          <b aria-hidden="true">{Math.max(0, now.at) + 1}</b>
+          <b aria-hidden="true">{now.done ? <Check data-ms-enter="pop" size={16} strokeWidth={3} /> : Math.max(0, now.at) + 1}</b>
           <span className="ms-reading-name" aria-hidden="true">
             {/* 새 제목이 올라오며 앞 제목을 밀어 낸다. 위로 되돌아가면 반대로 */}
-            <span key={now.at} data-roll={old && (now.from < now.at ? "up" : "down")}>
+            <span key={now.done ? "end" : now.at} data-roll={old && (now.done || now.from < now.at ? "up" : "down")}>
               {old && <i>{old.text}</i>}
-              {heading.text}
+              {now.done ? "끝까지 읽었어요" : heading.text}
             </span>
           </span>
           <ChevronDown className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -116,6 +131,21 @@ export default function ReadingBar({ headings, minutes }: { headings: readonly G
               </button>
             </div>
             <TableOfContents headings={headings} cascade />
+            {terms.length > 0 && (
+              <div className="mt-3 border-t border-border pt-3">
+                <p className="mb-1 text-sm font-bold text-foreground">이 글에 나온 말</p>
+                <ul className="text-sm leading-6">
+                  {terms.map((term) => (
+                    <li key={term.word}>
+                      <Link href={`/glossary/${term.slug}`} className="flex min-h-11 items-center gap-2 text-muted-foreground hover:text-foreground">
+                        <b className="shrink-0 font-semibold text-link">{term.word}</b>
+                        <span className="min-w-0 truncate">{term.meaning}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         )}
       </dialog>

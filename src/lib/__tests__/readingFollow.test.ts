@@ -5,6 +5,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import TableOfContents from "@/components/guides/TableOfContents";
 import { minutesLeft } from "@/components/guides/ReadingBar";
+import { getGlossaryBySlug } from "@/data/glossaryData";
+import { koGuides } from "@/lib/guidesContent";
+import { guideTerms, termAt } from "@/lib/guideTerms";
 import { placeBubble, rowText, tableHtml, tableText } from "@/lib/motion/copyRow";
 import type { Reading } from "@/lib/motion/reading";
 
@@ -44,15 +47,17 @@ async function stage(ads: readonly [top: number, height: number][] = []) {
 describe("따라오는 목차", () => {
   it("첫 제목이 머리글을 지나면 나오고, 글이 끝나면 들어간다. 읽는 줄은 쪽 안 이동이 멈추는 자리(위에서 200px)보다 아래다", async () => {
     const page = await stage();
-    expect(page.now()).toEqual({ at: -1, bar: "out", top: 69 });
+    expect(page.now()).toEqual({ at: -1, bar: "out", top: 69, done: false });
     page.scroll(800); // 첫 제목이 위에서 200px — 목차에서 고르면 여기에 선다
     expect(page.now()).toMatchObject({ at: 0, bar: "out" });
     page.scroll(960);
     expect(page.now()).toMatchObject({ at: 0, bar: "in" });
     page.scroll(1800);
     expect(page.now()).toMatchObject({ at: 1, bar: "in" });
-    page.scroll(3900);
-    expect(page.now()).toMatchObject({ at: 2, bar: "out" });
+    page.scroll(3750); // 글의 끝이 읽는 줄에 닿았다 — "끝까지 읽었어요"가 보일 동안 남아 있다
+    expect(page.now()).toMatchObject({ at: 2, bar: "in", done: true });
+    page.scroll(4040);
+    expect(page.now()).toMatchObject({ at: 2, bar: "out", done: true });
     expect(page.shares[0]).toBe(0);
     expect(Math.max(...page.shares)).toBeLessThanOrEqual(1);
   });
@@ -115,8 +120,32 @@ describe("따라오는 목차", () => {
     const html = renderToStaticMarkup(createElement(TableOfContents, { headings: [{ id: "a", text: "가" }, { id: "나 다", text: "나 다", table: true }] }));
     expect(html).toContain('href="#a"');
     expect(html).toContain(`href="#${encodeURIComponent("나 다")}"`);
-    expect(html.match(/ms-stop-tag/g)).toHaveLength(1);
+    expect(html.match(/<small>표<\/small>/g)).toHaveLength(1);
+    expect(html).not.toContain("class=\"flex"); // 목차가 둘이라 겉모습은 CSS 에 둔다
     expect(renderToStaticMarkup(createElement(TableOfContents, { headings: [] }))).toBe("");
+  });
+});
+
+describe("글에 나온 어려운 말", () => {
+  it("용어 사전에 있는 말만, 처음 나온 차례로 여섯까지. 제목·표·링크 속의 말과 낱말 가운데는 세지 않는다", () => {
+    const words = (html: string) => guideTerms(html).map((term) => term.word);
+    expect(words("<p>원천징수한 뒤 과세표준에 세율을</p>")).toEqual(["원천징수", "과세표준"]);
+    expect(words('<h2>과세표준</h2><table><tr><td>과세표준</td></tr></table><p><a href="/x">과세표준</a></p>')).toEqual([]);
+    expect(words("<p>개인형IRP 와 비과세표준</p>")).toEqual([]);
+    expect(termAt("비과세표준과 과세표준", "과세표준")).toBe(7);
+    for (const guide of koGuides) expect(guideTerms(guide.content).length, guide.slug).toBeLessThanOrEqual(6);
+  });
+
+  it("모든 말의 뜻과 주소가 용어 사전에 있다", () => {
+    const all = guideTerms(koGuides.map((guide) => guide.content).join("")).concat(...koGuides.map((guide) => guideTerms(guide.content)));
+    expect(new Set(all.map((term) => term.word)).size).toBeGreaterThan(20);
+    for (const term of all) expect(getGlossaryBySlug(term.slug)?.summary, term.word).toBe(term.meaning);
+  });
+
+  it("글에 태그를 넣지 않고 점선만 긋는다", () => {
+    expect(read("src/lib/motion/terms.ts")).toContain('CSS.highlights.set("ms-term"');
+    expect(css).toMatch(/::highlight\(ms-term\) \{ text-decoration: underline dotted/);
+    expect(css).toMatch(/\.ms-term \{ position: absolute;/);
   });
 });
 

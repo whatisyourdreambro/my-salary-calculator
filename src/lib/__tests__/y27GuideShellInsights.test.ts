@@ -47,7 +47,7 @@ describe("가이드 본문 틀", () => {
     const src = read("src/app/guides/[slug]/GuidePageClient.tsx");
     const page = src.slice(src.indexOf("export default function GuidePageClient"));
     expect(src).not.toMatch(/^["']use client["']/m);
-    expect(page).toContain("<ReadingProgressBar headings={headings} minutes={readingTime} />");
+    expect(page).toContain("<ReadingProgressBar headings={headings} minutes={readingTime} terms={guideTerms(articleContent.html)} />");
     expect(page).not.toMatch(/useState|useEffect/);
     expect(read("src/components/guides/ReadingProgressBar.tsx")).toMatch(/^"use client";/);
   });

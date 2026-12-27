@@ -82,6 +82,36 @@ export function placeBubble(row: DOMRect, box: DOMRect, size: { width: number; h
   return null;
 }
 
+function float(el: HTMLElement, row: Element, table: Element, x: number): boolean {
+  document.body.append(el);
+  const header = document.querySelector("header");
+  const bar = document.querySelector(".ms-reading[data-bar=in]");
+  const spot = placeBubble(rect(row), rect(table.parentElement!), { width: el.offsetWidth, height: el.offsetHeight }, x, rect(bar || header || document.body).bottom, adBoxes());
+  if (!spot) {
+    el.remove();
+    return false;
+  }
+  el.style.left = spot.left + scrollX + "px";
+  el.style.top = spot.top + scrollY + "px";
+  bubble = el;
+  return true;
+}
+
+/** 표를 처음 만난 사람에게 한 번 알려 준다 — 줄 하나가 살짝 빛나고 그 위에 말이 뜬다 */
+export function hintRow(table: HTMLTableElement) {
+  if (bubble) return;
+  const row = Array.from(table.tBodies[0]?.rows ?? []).filter((line) => rect(line).top > innerHeight * 0.25 && rect(line).bottom < innerHeight * 0.8)[1];
+  if (!row) return;
+  const el = document.createElement("div");
+  el.className = "ms-copy";
+  el.dataset.hint = "";
+  el.setAttribute("aria-hidden", "true");
+  el.textContent = "줄을 누르면 복사할 수 있어요";
+  if (!float(el, row, table, innerWidth / 2)) return;
+  move(row, { backgroundColor: ["transparent", "hsl(var(--link) / 0.18)", "transparent"] }, 760);
+  later(3400);
+}
+
 /** 표의 줄 하나를 눌렀다 */
 export function tapRow(row: Element, x: number) {
   const table = row.closest("table")!;
@@ -101,14 +131,7 @@ export function tapRow(row: Element, x: number) {
   label(one, COPY, "이 줄 복사");
   label(all, COPY, "표 복사");
   el.append(one, all);
-  document.body.append(el);
-  const header = document.querySelector("header");
-  const bar = document.querySelector(".ms-reading[data-bar=in]");
-  const spot = placeBubble(rect(row), rect(table.parentElement!), { width: el.offsetWidth, height: el.offsetHeight }, x, rect(bar || header || document.body).bottom, adBoxes());
-  if (!spot) return el.remove();
-  el.style.left = spot.left + scrollX + "px";
-  el.style.top = spot.top + scrollY + "px";
-  bubble = el;
+  if (!float(el, row, table, x)) return;
   later(STAY);
 
   const lines = Array.from(table.rows);

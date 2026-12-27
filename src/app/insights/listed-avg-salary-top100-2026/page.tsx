@@ -21,6 +21,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, datasetLd, articleLd, faqLd } from "@/lib/structuredData";
 import PublishedMeta from "@/components/PublishedMeta";
+import ReadingProgressBar from "@/components/guides/ReadingProgressBar";
 import CitationCopyButton from "@/components/CitationCopyButton";
 import { Medal, RowBar } from "@/components/motion/RowBar";
 import { InArticleAd, GuideMidAd, HomeTopAd, MultiplexAd } from "@/components/AdPlacement";
@@ -75,9 +76,17 @@ const faqs = [
   },
 ];
 
+/** 따라오는 목차(ReadingBar) — id 와 제목은 아래 h2 와 같다 */
+const STOPS = [
+  { id: "top100-heading", text: `평균연봉 TOP 100 — ${stats.rankYear} 사업보고서 기준`, table: true },
+  { id: "industry-heading", text: "업종별 공시 평균연봉 — 직원 수 가중", table: true },
+  { id: "method-heading", text: "방법론 · 신뢰 등급" },
+  { id: "faq-heading", text: "자주 묻는 질문" },
+];
+
 export default function ListedAvgSalaryTop100Report() {
   return (
-    <main className="w-full bg-canvas min-h-screen pb-20">
+    <main data-reading="" className="w-full bg-canvas min-h-screen pb-20">
       <JsonLd
         data={[
           breadcrumbLd([
@@ -373,7 +382,7 @@ export default function ListedAvgSalaryTop100Report() {
         </div>
 
         {/* FAQ */}
-        <section className="mt-10" aria-labelledby="faq-heading">
+        <section data-reading-end="" className="mt-10" aria-labelledby="faq-heading">
           <h2 id="faq-heading" className="text-2xl font-black text-navy mb-4">
             자주 묻는 질문
           </h2>
@@ -399,6 +408,7 @@ export default function ListedAvgSalaryTop100Report() {
           <HomeTopAd />
         </div>
       </div>
+      <ReadingProgressBar headings={STOPS} />
     </main>
   );
 }
