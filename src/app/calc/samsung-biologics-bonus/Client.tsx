@@ -6,6 +6,7 @@ import { calcBonusNet, DEFAULT_BONUS_CREDIT_RATE, fmtManwon } from "@/lib/bonusT
 import NumberInput from "@/components/NumberInput";
 import AmountField from "@/components/calc/AmountField";
 import BonusResult from "@/components/calc/BonusResult";
+import Slider from "@/components/calc/Slider";
 import TaxAssumptions from "@/components/calc/TaxAssumptions";
 
 // 삼성바이오로직스 OPI 지급 이력 (보도 기준)
@@ -157,28 +158,18 @@ export default function SamsungBiologicsBonusClient() {
         {includeTai && (
           <div className="mt-4 space-y-4">
             <div>
-              <label htmlFor="ms-samsung-biologics-bonus-field-0" className="block text-sm font-bold mb-2">
+              <p className="text-sm font-bold">
                 상반기 TAI: <span className="text-primary">{taiH1Percent}%</span>
-                <span className="ml-2 text-[10px] font-normal text-faint">2025년 100% 확정 지급</span>
-              </label>
-              <input id="ms-samsung-biologics-bonus-field-0"
-                type="range" min={0} max={100} step={25}
-                value={taiH1Percent}
-                onChange={(e) => setTaiH1Percent(Number(e.target.value))}
-                className="w-full accent-primary"
-              />
+                <span className="ml-2 text-xs font-normal text-faint">2025년 100% 확정 지급</span>
+              </p>
+              <Slider label="상반기 TAI" value={taiH1Percent} min={0} max={100} step={25} text={`${taiH1Percent}%`} onChange={setTaiH1Percent} />
             </div>
             <div>
-              <label htmlFor="ms-samsung-biologics-bonus-field-1" className="block text-sm font-bold mb-2">
+              <p className="text-sm font-bold">
                 하반기 TAI: <span className="text-primary">{taiH2Percent}%</span>
-                <span className="ml-2 text-[10px] font-normal text-faint">2025년 50% 수준 보도</span>
-              </label>
-              <input id="ms-samsung-biologics-bonus-field-1"
-                type="range" min={0} max={100} step={25}
-                value={taiH2Percent}
-                onChange={(e) => setTaiH2Percent(Number(e.target.value))}
-                className="w-full accent-primary"
-              />
+                <span className="ml-2 text-xs font-normal text-faint">2025년 50% 수준 보도</span>
+              </p>
+              <Slider label="하반기 TAI" value={taiH2Percent} min={0} max={100} step={25} text={`${taiH2Percent}%`} onChange={setTaiH2Percent} />
             </div>
           </div>
         )}

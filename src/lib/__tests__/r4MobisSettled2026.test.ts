@@ -63,15 +63,15 @@ describe("계산기 기본값 = 2026 임단협 타결 (버튼 수 그대로)", (
     expect(t).not.toContain("2026 타결안 나오면");
     // 세후와 공제 — 같은 세 숫자가 저마다 한 줄에 선다(2026-12-27 공용 결과 칸). 종전 "3,656만원 − 공제 1,246만원 (34.1%)" 한 줄은
     // 직접 입력한 기본급에서 접혀 CalcResultAd 를 내리곤 했다(2026-11-18 RV-01)
-    expect(t).toContain("세금·보험 1,246만원 공제율 34.1%");
+    expect(t).toContain("세금·보험 −1,246만원 공제율 34.1%");
     expect(html).toContain('<span class="sr-only">2,409만원</span>');
     expect(t).not.toContain("실효");
   });
 
   // 결과 칸은 CalcResultAd 바로 위다. 요율이 바뀌어 금액이 길어져도 세후·공제 금액은 줄이 늘지 않는 상자(높이 고정·줄바꿈 금지)에 선다.
   it("2027 요율로 계산해도 세후·공제 금액은 한 줄 높이 그대로다(늘어나면 광고가 내려갈 수 있다)", () => {
-    const figures = () => [...renderToStaticMarkup(createElement(MobisClient)).matchAll(/<p class="flex h-8 items-center justify-center whitespace-nowrap[^"]*">/g)].length;
-    const rate = () => /공제율 <strong>([\d.]+)%/.exec(renderToStaticMarkup(createElement(MobisClient)))![1];
+    const figures = () => [...renderToStaticMarkup(createElement(MobisClient)).matchAll(/<p class="flex h-(?:9|10) items-center[^"]*whitespace-nowrap[^"]*">/g)].length;
+    const rate = () => /공제율 ([\d.]+)%/.exec(renderToStaticMarkup(createElement(MobisClient)))![1];
     expect([figures(), rate()]).toEqual([2, "34.1"]);
     observed.rateYear = 2027;
     expect(figures()).toBe(2);

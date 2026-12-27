@@ -349,8 +349,12 @@ export default function SamsungBonusCalculatorPage() {
             className="mb-4"
           />
           <header data-ms-enter="each" className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-5 bg-electric-10 text-electric border border-electric-30">
-              <Sparkles size={12} aria-hidden /> Samsung 성과급 시뮬레이터
+            {/* 즐겨찾기는 배지 줄의 오른쪽 빈자리에 — 따로 한 줄(58px)을 쓰던 것을 줄였다(2026-12-27) */}
+            <div className="relative">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-5 bg-electric-10 text-electric border border-electric-30">
+                <Sparkles size={12} aria-hidden /> Samsung 성과급 시뮬레이터
+              </div>
+              <FavoritesButton variant="icon" className="absolute -top-1 right-0 border border-canvas bg-white shadow" />
             </div>
             {/* 부제와 아래 #calc-hero-summary 는 모든 광고(첫 광고 = SamsungBonusClient 의 HomeTopAd) 위다. 10/19(579d60bb)에 길어진
                 부제('2026 OPI·OPI2 세후 / TAI 예상')와 요약 첫 문장을 10/19 이전 줄 수로 되돌렸다(2026-11-01 운영자 승인 8번, B37 P2UX-04 b —
@@ -387,7 +391,6 @@ export default function SamsungBonusCalculatorPage() {
             </p>
             {/* 페이지 안 바로가기(9/9·9/19 추가)는 모든 광고 위에 있어 첫 광고(SamsungBonusClient 의 HomeTopAd) 아래로 옮겼다
                 (2026-10-05 운영자 승인 #6). 히어로에 바로가기 줄을 다시 넣지 말 것. */}
-            <div className="mt-4 flex justify-center"><FavoritesButton /></div>
           </header>
 
           <SamsungBonusClient />

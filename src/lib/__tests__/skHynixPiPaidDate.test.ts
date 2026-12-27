@@ -40,8 +40,8 @@ describe("SK하이닉스 접힌 FAQ·입력 위생 (calc-04-F11·F12·F21·F22)"
     expect(client).toMatch(/<NumberInput\s+allowNegative=\{false\}\s+type="number"\s+value=\{opiTrillion\}/);
   });
 
-  it("세액공제 슬라이더 이름, 타결 안내 상자 이름", () => {
-    expect(client).toContain('aria-label="추가 세액공제 가정 (%)"');
+  it("세액공제 막대는 이름이 있는 공용 칸, 타결 안내 상자 이름", () => {
+    expect(client).toContain("<TaxAssumptions open={showAdvanced}");
     expect(page).toContain('aria-label={STATUS === "ratified" ? "2026 임단협 타결 안내" : "2026 임단협 잠정합의 안내"}');
   });
 });

@@ -59,7 +59,7 @@ describe("성과급 결과 칸", () => {
 
   it("세전·세후·공제와 공제율이 처음 HTML 에 글로 있고, 세금 내역의 합이 공제와 맞는다", () => {
     const text = words(card());
-    for (const part of ["내 성과급 계산 결과", "총 성과급 (세전) 3,790만원", `세후 실수령 ${fmtEok(tax.net)}`, `세금·보험 ${fmtEok(tax.totalDeductions)}`, `공제율 ${tax.effectiveRate}%`]) expect(text).toContain(part);
+    for (const part of ["내 성과급 계산 결과", "총 성과급 (세전) 3,790만원", `세후 실수령 ${fmtEok(tax.net)}`, `세금·보험 −${fmtEok(tax.totalDeductions)}`, `공제율 ${tax.effectiveRate}%`]) expect(text).toContain(part);
     expect(text).toContain(`5만원권 ${Math.floor(tax.net / 50_000).toLocaleString("ko-KR")}장`);
     const sum = tax.incomeTaxDelta + tax.localTaxDelta + tax.pensionDelta + tax.healthDelta + tax.empInsDelta;
     expect(Math.abs(sum - tax.totalDeductions)).toBeLessThanOrEqual(3);
@@ -67,7 +67,8 @@ describe("성과급 결과 칸", () => {
 
   it("금액이 커져도 줄이 늘지 않는다 — 금액은 높이가 정해진 한 줄이다", () => {
     const html = card({ gross: 9_999_990_000_000, tax: { ...tax, net: 5_555_550_000_000, totalDeductions: 4_444_440_000_000 } });
-    for (const [size, count] of [["h-9", 1], ["h-8", 2]] as const) expect(html.match(new RegExp(`<p class="flex ${size} [^"]*whitespace-nowrap`, "g"))).toHaveLength(count);
+    for (const size of ["h-9", "h-10"]) expect(html.match(new RegExp(`<p class="flex ${size} [^"]*whitespace-nowrap`, "g"))).toHaveLength(1);
+    expect(html).toContain('class="ms-cash-note absolute'); // 세금 글은 더미 위 빈자리에 떠 있어 높이가 없다
   });
 
   it("무엇이 모였는지는 가장 큰 것을 끝까지 채운 막대로 견준다", () => {

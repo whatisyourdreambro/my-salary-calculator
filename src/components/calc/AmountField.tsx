@@ -43,6 +43,7 @@ export default function AmountField({ label, value, onChange, unit, min, max, st
           step={step}
           min="0"
           aria-describedby={describedBy}
+          enterKeyHint="done"
           className="w-full mt-2 p-3 rounded-lg border border-canvas-deep text-lg font-bold tabular-nums focus:outline-none focus:border-primary"
         />
       </label>

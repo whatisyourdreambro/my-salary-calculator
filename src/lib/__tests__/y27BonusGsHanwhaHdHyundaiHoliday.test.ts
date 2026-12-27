@@ -39,7 +39,7 @@ describe("현대차 주가 예시", () => {
     const price = Number(/DEFAULT_HYUNDAI_STOCK = ([\d_]+)/.exec(client)![1].replace(/_/g, ""));
     const man = price / 10_000;
     expect(client).toContain(`기본값 ${man}만원은 계산용 예시입니다.`);
-    expect(client.match(/\[([\d_, ]+)\]\.map\(\(p\)/)![1].replace(/_/g, "").split(", ").map(Number)).toContain(price);
+    expect(client.match(/chips=\{\[([\d_, ]+)\]\} chipText=\{\(p\)/)![1].replace(/_/g, "").split(", ").map(Number)).toContain(price);
     expect(page).toContain(`기본 입력값 ${man}만원은 2026년분 주식이 지급된 2026년 11월 20일 종가 25만 5,000원(DART`);
     const shares = 15 * man;
     expect(page).toContain(`15주는 ${shares}만원입니다.`);
@@ -51,12 +51,12 @@ describe("입력과 화면 읽기", () => {
   it("음수를 막고 선택 상태를 알리며, 4대보험이 든 비율을 세율이라 부르지 않는다", () => {
     for (const slug of SLUGS) {
       const src = read(slug, "Client.tsx");
-      const inputs = src.match(/<NumberInput\b/g)!.length;
-      expect(src.match(/allowNegative=\{false\}/g), slug).toHaveLength(inputs);
+      const inputs = src.match(/<NumberInput\b/g)?.length ?? 0;
+      expect(src.match(/allowNegative=\{false\}/g)?.length ?? 0, slug).toBe(inputs);
+      expect(inputs + src.match(/<AmountField\b/g)!.length, slug).toBeGreaterThan(1);
       expect(src, slug).toContain("aria-pressed={scenarioId === s.id && !customMode}");
       expect(src, slug).toContain("aria-pressed={customMode}");
-      expect(src, slug).toContain("aria-expanded={showAdvanced}");
-      expect(src, slug).toMatch(/htmlFor="ms-[a-z-]+-credit"/);
+      expect(src, slug).toContain("<TaxAssumptions open={showAdvanced}"); // 펼침 상태·막대 이름은 공용 칸(calcParts.test.ts)
       expect(src, slug).not.toContain("실효세율");
     }
     expect(read("holiday-bonus", "Client.tsx")).not.toContain("세금 -{fmt(");
