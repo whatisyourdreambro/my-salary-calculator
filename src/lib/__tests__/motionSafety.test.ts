@@ -57,12 +57,12 @@ describe("움직임 효과", () => {
     expect(wrong).toEqual([]);
   });
 
-  it("키프레임은 투명도·이동·크기·자르기·배경 자리만 바꾸고 끝난 뒤 변형을 남기지 않는다", () => {
+  it("키프레임은 투명도·이동·크기·자르기·배경 자리·색(--ms-lit)만 바꾸고 끝난 뒤 변형을 남기지 않는다", () => {
     const frames = [...css.matchAll(/@keyframes ((?:ms|share|page|search)-[\w-]+) \{(.+)\}\n/g)];
     expect(frames.length).toBeGreaterThanOrEqual(10);
     for (const [, name, body] of frames) {
       const props = [...body.matchAll(/([a-z-]+):/g)].map((m) => m[1]);
-      expect(props.filter((prop) => !/^(?:opacity|transform|translate|scale|clip-path|background-(?:image|position|size|repeat))$/.test(prop)), name).toEqual([]);
+      expect(props.filter((prop) => !/^(?:opacity|transform|translate|scale|clip-path|background-(?:image|position|size|repeat)|--ms-lit)$/.test(prop)), name).toEqual([]);
       // 개별 속성(translate·scale)으로 움직인 것은 none 으로 끝나 fixed 자식의 기준 상자를 남기지 않는다
       if (/translate:|scale:/.test(body)) expect(body, name).toMatch(/to \{[^}]*(?:translate|scale): none/);
     }

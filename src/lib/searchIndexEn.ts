@@ -1,5 +1,5 @@
 import { enGuideCards } from "./guidesData";
-import type { SearchEntry } from "./searchIndex";
+import type { SearchEntry } from "./searchEngine";
 import { EN_STATIC_PAGE_ENTRIES } from "./englishRoutes";
 
 /** English search only links to pages with English content. Loaded on demand. */

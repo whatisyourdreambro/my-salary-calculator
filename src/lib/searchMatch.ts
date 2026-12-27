@@ -60,6 +60,10 @@ export function searchTokens(query: string): string[] {
   return [...new Set(out)];
 }
 
+/** 낱말 가운데 이름만 — "현대자동사 연봉" → "현대자동사". 이름이 없으면 친 글 전체 */
+export const searchName = (query: string): string =>
+  searchTokens(query).filter((t) => !PAY.has(t) && !BONUS.has(t)).join("") || normalizeSearch(query);
+
 export interface SearchDoc {
   /** normalizeSearch 를 거친 제목·설명 */
   title: string;
@@ -133,7 +137,7 @@ export interface SearchAmount {
 
 /**
  * "연봉 5000"·"5천만원"·"1억 2천"·"월급 300만원 실수령액" → 금액. 금액 말고 다른 뜻("3천만원 적금", "2027 최저임금")이 섞이면 null.
- * 단위 없이 쓴 2020~2035 는 연도로 본다.
+ * 숫자만 치면("5000", "300") 만원으로 읽는다. 단위 없이 쓴 2020~2035 는 연도로 본다.
  */
 export function parseSearchAmount(query: string): SearchAmount | null {
   const text = query.toLowerCase().replace(/[\s,]/g, "");
@@ -150,6 +154,12 @@ export function parseSearchAmount(query: string): SearchAmount | null {
   let manwon = (eok ? Number(eok) * 10_000 : 0) + (cheon ? Number(cheon) * 1_000 : 0) + (baek ? Number(baek) * 100 : 0);
   if (plain) manwon += won && !man && Number(plain) >= 100_000 ? Number(plain) / 10_000 : Number(plain);
   if (!(manwon > 0)) return null;
+  // 숫자만 친 검색("5000", "300", "50000000") — 만원으로 읽히면 연봉·월급, 원으로 읽히면 만원으로 바꾼다. 2020~2035 는 연도다
+  if (/^\d+$/.test(text)) {
+    const typed = Number(text) >= 1_500_000 ? Number(text) / 10_000 : Number(text);
+    if (typed < 150 || typed > 20_250 || (typed >= 2020 && typed <= 2035)) return null;
+    return { kind: typed < 1_000 ? "monthly" : "annual", manwon: typed };
+  }
   const unit = Boolean(eok || cheon || baek || man || won);
   if (!unit && manwon >= 2020 && manwon <= 2035) return null;
   const monthly = /월급|월\d|^월/.test(text);
