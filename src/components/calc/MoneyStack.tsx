@@ -3,12 +3,13 @@
 //   <MoneyStack gross={15_950_000} net={11_030_000} />
 //
 //  - 그림과 움직임은 모두 CSS(.ms-cash)다. 감싼 요소의 data-wait · data-show 를 따른다(src/hooks/useShow.ts):
-//    못 본 동안은 비어 있다가, 보이면 한 단씩 떨어져 쌓이고 위의 몇 단이 오른쪽으로 건너간다.
+//    못 본 동안은 비어 있다가, 보이면 한 단씩 떨어져 쌓이고 위의 몇 단이 한 덩어리로 들려 오른쪽으로 건너간다.
+//  - 단은 70ms 마다 하나씩 340ms 동안 떨어진다 → 한꺼번에 움직이는 것은 다섯쯤이라, 바로 아래 줄들이 함께 움직여도 12개 안이다.
 //  - 보고 있는 동안 금액이 바뀌면 늘어난 단만 위에서 떨어지고, 줄어든 단은 떠올라 사라진다.
 //  - 높이는 언제나 같다(결과 바로 아래 광고가 움직이지 않는다). 글은 없다 — 금액은 옆에 글로 따로 적는다.
 import type { CSSProperties } from "react";
 
-/** 가장 높은 더미의 단 수 — 한꺼번에 움직이는 것을 12개 안으로 둔다 */
+/** 가장 높은 더미의 단 수 */
 export const TOP = 10;
 /** 오른쪽(세금·보험)에 놓일 수 있는 가장 많은 단 */
 const TAX_TOP = 6;
@@ -30,7 +31,7 @@ const layers = (top: number, on: number) =>
 export default function MoneyStack({ gross, net }: { gross: number; net: number }) {
   const [mine, tax] = splitLayers(gross, net);
   return (
-    <span aria-hidden="true" className="ms-cash" style={{ "--n": mine } as CSSProperties}>
+    <span aria-hidden="true" className="ms-cash" style={{ "--n": mine, "--t": tax } as CSSProperties}>
       <span className="ms-pile">
         {layers(TOP, mine)}
         {mine > 0 && [0, 1, 2].map((i) => <b key={`${net}-${i}`} style={{ "--i": i } as CSSProperties} />)}
