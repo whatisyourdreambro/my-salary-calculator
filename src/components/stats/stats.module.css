@@ -1,0 +1,109 @@
+/* 구역 F(통계와 놀이)의 그림들 (2026-12-27). 이 폴더의 그림을 쓰는 쪽에만 실린다 — 모든 쪽의 스타일(globals.css)을 키우지 않는다.
+   움직이는 것은 옮기기·크기·투명도·자르기뿐이고, 끝난 자리는 언제나 여기 적힌 원래 모습이다(fill 은 backwards, 끝 값은 none).
+   쪽을 열 때 이미 보이는 그림은 첫 그리기부터 한 번 움직인다(글은 처음부터 보인다). 화면 아래에 있던 그림은 Show 가 data-wait → data-show 로
+   처음 보일 때 한 번 움직이게 한다(src/hooks/useShow.ts). */
+
+/* ── 100명이 연봉대로 서 있는 언덕 (PeopleHill.tsx) ──
+   사람 무늬로 채운 같은 그림을 두 장 겹친다: 회색은 모두, 파랑은 모서리 여섯(--x0 --x1 --y)으로 잘라 셀 만큼만. 값이 바뀌면 자른 모서리가 미끄러진다. */
+.hill { position: relative; display: block; container-type: inline-size; }
+.hill svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hill > .lit { position: absolute; inset: 0; clip-path: polygon(0 0, calc(var(--x0) * 100%) 0, calc(var(--x0) * 100%) calc(var(--y) * 100%), calc(var(--x1) * 100%) calc(var(--y) * 100%), calc(var(--x1) * 100%) 100%, 0 100%); transition: clip-path 460ms var(--motion-ease); animation: light-up 900ms var(--motion-ease) 160ms backwards; }
+.hill > .right { clip-path: polygon(calc(var(--x0) * 100%) 0, 100% 0, 100% 100%, calc(var(--x1) * 100%) 100%, calc(var(--x1) * 100%) calc(var(--y) * 100%), calc(var(--x0) * 100%) calc(var(--y) * 100%)); animation-name: light-right; }
+@keyframes light-up { from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%, 0 100%, 0 100%); } }
+@keyframes light-right { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% 100%, 100% 100%); } }
+/* 나: 언덕을 걸어 제자리로 간다. 크기 없는 점이 언덕의 왼쪽 아래에서 출발한다(언덕의 높이는 너비의 --tall 배) */
+.me { position: absolute; left: 0; bottom: 0; pointer-events: none; translate: calc(var(--at) * 100cqw) calc(var(--up) * var(--tall) * -100cqw); transition: translate 460ms var(--motion-ease); animation: walk-in 1100ms var(--motion-ease) 160ms backwards; }
+@keyframes walk-in { from { translate: 0 0; } }
+.me > span { position: absolute; left: -1.5rem; bottom: 1px; width: 3rem; display: flex; flex-direction: column; align-items: center; }
+.me b { white-space: nowrap; padding: 0 0.375rem; border-radius: 0.375rem; background: #b45309; color: #fff; font-size: 0.75rem; line-height: 1.125rem; font-weight: 700; }
+.me svg { width: 1.125rem; height: 1.75rem; margin-top: 1px; color: #e8590c; }
+:global(.dark) .me svg { color: #ff8a3d; }
+/* 화면 아래에서 기다리는 언덕(Show 로 감쌌을 때) — 보이기 시작하면 걷는다 */
+[data-wait] .lit { animation: none; clip-path: polygon(0 0, 0 0, 0 100%, 0 100%, 0 100%, 0 100%); transition: none; }
+[data-wait] .me { animation: none; translate: 0 0; transition: none; }
+/* 단추로 금액을 고르면 폴짝 뛰어 건너간다 */
+@keyframes hop { from { translate: none; } 45% { translate: 0 -1.75rem; } to { translate: none; } }
+.hop { animation: hop 460ms ease-in-out; }
+
+/* ── 언덕 밑의 막대 (HillSlider.tsx) — 손가락은 언덕 어디를 밀어도 된다. 안 보이는 range 칸은 키보드와 화면 읽기 도구의 것 ── */
+.slide { --w: 2.75rem; position: relative; display: block; padding: 2.75rem calc(var(--w) / 2) 2.75rem; container-type: inline-size; }
+.slide > input { appearance: none; position: absolute; inset: auto 0 0; width: 100%; height: 2.75rem; margin: 0; border-radius: 0.75rem; background: none; pointer-events: none; }
+.hand { position: absolute; inset: 0; z-index: 1; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.line { position: absolute; inset: auto 0 1.1875rem; height: 6px; border-radius: 999px; background: hsl(var(--border)); }
+.line > i { display: block; height: 100%; border-radius: inherit; background: hsl(var(--foreground)); clip-path: inset(0 calc(100% - var(--w) / 2 - var(--at) * (100% - var(--w))) 0 0 round 999px); transition: clip-path 460ms var(--motion-ease); }
+.run { position: absolute; left: 0; bottom: 0; height: 2.75rem; translate: calc(var(--at) * (100cqw - var(--w))) 0; transition: translate 460ms var(--motion-ease); }
+.run > i { position: absolute; left: calc(var(--w) / 2 - 0.875rem); top: 0.5rem; width: 1.75rem; height: 1.75rem; border: 2px solid hsl(var(--card)); border-radius: 999px; background: hsl(var(--foreground)); box-shadow: 0 2px 8px hsl(215 40% 12% / 0.22); transition: scale 220ms var(--motion-spring); }
+.slide:active > .run > i { scale: 1.18; }
+.slide > input:focus-visible ~ .run > i { box-shadow: 0 0 0 4px hsl(var(--primary)); }
+/* 손가락 밑에서는 늦게 따라오지 않는다 */
+.slide[data-pull] :is(.me, .lit, .line > i, .run) { transition-duration: 90ms; }
+.ticks { position: relative; display: block; height: 1rem; margin-top: 0.25rem; color: hsl(var(--muted-foreground)); font-size: 0.75rem; line-height: 1rem; }
+.ticks > span { position: absolute; left: calc(var(--at) * 100%); translate: -50% 0; white-space: nowrap; }
+.ticks > span:last-child { translate: -100% 0; left: 100%; }
+
+/* 판이 넘어가며 나타나는 큰 숫자 */
+.flip { transform-origin: 0 50%; animation: flip-in 460ms var(--motion-spring) backwards; }
+@keyframes flip-in { from { transform: perspective(28rem) rotateX(-88deg); } to { transform: none; } }
+
+/* ── 다섯 줄 관람석에 앉은 100명 (Stand.tsx, 결과 카드) ── 아래 왼쪽이 100번째, 위 오른쪽이 첫 번째. 아랫줄부터 한 사람씩 불이 들어온다 */
+.stand { position: relative; display: grid; gap: 1px; }
+.stand > div { position: relative; }
+.stand svg { display: block; width: 100%; height: auto; }
+.stand > div > span { position: absolute; inset: 0; animation: seat-by-seat 300ms steps(20) calc(320ms + var(--i) * 260ms) backwards; }
+@keyframes seat-by-seat { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.stand > div > .fromRight { animation-name: seat-from-right; }
+@keyframes seat-from-right { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+.stand > b { position: absolute; left: calc(var(--at) * 100%); bottom: calc(var(--up) * 100%); width: 5%; animation: stand-me 520ms var(--motion-spring) calc(420ms + var(--i) * 260ms) backwards; transform-origin: 50% 100%; }
+@keyframes stand-me { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: none; } }
+.stand > b > svg { width: 190%; margin-left: -45%; }
+
+/* ── 경력 계단 (CareerSteps.tsx) ── 기둥이 하나씩 땅에서 올라오고, 사람이 그 위를 딛고 오른다 */
+.steps { --plot: 5rem; container-type: inline-size; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 0.5rem; padding-top: 1.75rem; }
+.steps a { display: block; border-radius: 0.75rem; text-align: center; text-decoration: none; }
+.block { display: flex; align-items: flex-end; justify-content: center; height: var(--plot); }
+.block > i { width: 100%; max-width: 6.5rem; height: calc(var(--v) * 100%); border-radius: 0.375rem 0.375rem 0 0; background: hsl(var(--link) / var(--deep)); transform-origin: 50% 100%; animation: rise 620ms var(--motion-spring) calc(80ms + var(--i) * 170ms) backwards; transition: background-color var(--motion-normal); }
+@media (min-width: 640px) { .steps { --plot: 6rem; } }
+@keyframes rise { from { scale: 1 0; } to { scale: none; } }
+.steps a:hover .block > i { background: hsl(var(--link)); }
+.climb { position: absolute; left: 0; top: calc(1.75rem + var(--plot)); pointer-events: none; translate: calc(var(--c) * 100cqw) calc(var(--h3) * var(--plot) * -1); animation: climb 1500ms var(--motion-ease) 640ms backwards; }
+.climb svg { position: absolute; left: -0.5625rem; bottom: 0; width: 1.125rem; height: 1.75rem; color: #e8590c; }
+:global(.dark) .climb svg { color: #ff8a3d; }
+/* 딛고 → 뛰고 → 딛고: 다음 칸으로 갈 때마다 한 번 솟는다 */
+@keyframes climb {
+  from, 16% { translate: calc(var(--a) * 100cqw) calc(var(--h1) * var(--plot) * -1); }
+  34% { translate: calc((var(--a) + var(--b)) * 50cqw) calc(var(--h2) * var(--plot) * -1 - 0.875rem); }
+  48%, 62% { translate: calc(var(--b) * 100cqw) calc(var(--h2) * var(--plot) * -1); }
+  82% { translate: calc((var(--b) + var(--c)) * 50cqw) calc(var(--h3) * var(--plot) * -1 - 0.875rem); }
+}
+[data-wait].steps .block > i { animation: none; scale: 1 0; }
+[data-wait].steps > .climb { animation: none; translate: calc(var(--a) * 100cqw) calc(var(--h1) * var(--plot) * -1); }
+
+/* ── 연봉 순서로 선 스무 사람과 깃발 셋 (Quartiles.tsx) ── 깃발은 다섯째·열째·열다섯째 사람 뒤 */
+.quart > dl { padding-inline: 12.5%; }
+.pole { width: 2px; height: 0.75rem; margin-top: 2px; border-radius: 1px; background: hsl(var(--muted-foreground) / 0.6); }
+.quart > dl > div { transform-origin: 50% 100%; animation: plant 460ms var(--motion-spring) calc(200ms + var(--i) * 260ms) backwards; }
+.quart > dl > div:nth-child(2) > .pole { width: 3px; background: #047857; }
+/* 좁은 화면에서는 가운데 깃대를 높여 세 금액이 서로 닿지 않게 한다 */
+@media (max-width: 639.98px) { .quart > dl > div:nth-child(2) > .pole { height: 3.25rem; } }
+:global(.dark) .quart > dl > div:nth-child(2) > .pole { background: #6ee7b7; }
+@keyframes plant { from { translate: 0 1rem; scale: 0.86; } to { translate: none; scale: none; } }
+.queue { position: relative; color: hsl(var(--muted-foreground) / 0.3); }
+.queue svg { display: block; width: 100%; height: auto; }
+.queue > span { position: absolute; inset: 0; color: #059669; -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.4) 25%, rgb(0 0 0 / 0.6) 25% 50%, rgb(0 0 0 / 0.8) 50% 75%, #000 75%); mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.4) 25%, rgb(0 0 0 / 0.6) 25% 50%, rgb(0 0 0 / 0.8) 50% 75%, #000 75%); animation: seat-by-seat 1040ms steps(20) 60ms backwards; }
+:global(.dark) .queue > span { color: #6ee7b7; }
+[data-wait].quart > dl > div { animation: none; translate: 0 1rem; scale: 0.86; }
+[data-wait].quart > .queue > span { animation: none; clip-path: inset(0 100% 0 0); }
+
+/* ── 줄 전체에 옅게 깔리는 막대 (StatTable 의 bars) ── 자리를 차지하지 않는다. 너비는 표의 보이는 폭이 기준이다 */
+.bars { container-type: inline-size; isolation: isolate; }
+.bars tbody tr > :first-child { position: relative; }
+.bar { position: absolute; z-index: -1; inset-block: 0; left: 0; width: calc(var(--v) * 100cqi); pointer-events: none; }
+.bar > i { position: absolute; inset: 0; border-bottom: 2px solid hsl(var(--link) / 0.55); border-radius: 0 0.375rem 0.375rem 0; background: linear-gradient(90deg, hsl(var(--link) / 0.03), hsl(var(--link) / 0.14)); }
+
+/* 링크 한 칸 뒤의 막대 — 칸의 모서리를 따라 둥글게 잘린다 */
+.under { position: relative; isolation: isolate; overflow: hidden; }
+.fillbar { position: absolute; z-index: -1; inset-block: 0; left: 0; width: calc(var(--v) * 100%); pointer-events: none; }
+.fillbar > i { position: absolute; inset: 0; background: linear-gradient(90deg, hsl(var(--link) / 0.04), hsl(var(--link) / 0.15)); }
+
+/* 종이에서는 아무것도 기다리지 않는다 */
+@media print { [data-wait].steps .block > i { scale: none; } [data-wait].quart > .queue > span, [data-wait] .lit { clip-path: none; } }

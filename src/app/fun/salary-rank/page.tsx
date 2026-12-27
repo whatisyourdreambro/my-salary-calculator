@@ -34,14 +34,14 @@ const jsonLd = {
 
 export default function SalaryRankPage() {
  return (
- <main className="w-full min-h-screen bg-canvas pt-28 px-4 pb-20 font-sans">
+ <main className="w-full min-h-screen bg-canvas pt-24 px-4 pb-20 font-sans">
  <JsonLd data={[jsonLd, faqLd(SALARY_RANK_FAQ)]} />
- <div className="text-center mb-8 max-w-2xl mx-auto">
- <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-navy mb-3">
+ <div data-ms-enter="each" className="text-center mb-5 max-w-2xl mx-auto sm:mb-8">
+ <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-navy mb-2 sm:mb-3">
  연봉 상위 퍼센트 계산기
  </h1>
- <p className="text-base sm:text-lg text-faint-blue font-medium">
- {`연봉 5,000만원은 상위 ${label(5_000)}, 7,000만원은 ${label(7_000)}, 1억원은 ${label(10_000)}입니다(국세청 ${year}년 귀속). 내 연봉을 넣으면 근로자 ${people} 가운데 어디쯤인지 바로 나옵니다.`}
+ <p className="text-[15px] leading-6 sm:text-lg sm:leading-7 text-faint-blue font-medium">
+ {`연봉 5,000만원은 상위 ${label(5_000)}, 7,000만원은 ${label(7_000)}, 1억원은 ${label(10_000)}입니다(국세청 ${year}년 귀속). 근로자 ${people} 가운데 내 자리를 찾아보세요.`}
  </p>
  </div>
 

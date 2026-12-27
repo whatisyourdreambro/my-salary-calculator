@@ -10,6 +10,11 @@ import JsonLd from "@/components/JsonLd";
 import JobOfficialStats from "@/components/JobOfficialStats";
 import JobPayGuide from "@/components/JobPayGuide";
 import JobNearbyOccupations from "@/components/JobNearbyOccupations";
+import Reels from "@/components/motion/Reels";
+import CareerSteps from "@/components/stats/CareerSteps";
+import PayRankHill from "@/components/stats/PayRankHill";
+import PaySlide from "@/components/stats/PaySlide";
+import { LinkBar, UNDER } from "@/components/stats/RowBar";
 import { CalcResultAd, InArticleAd, HomeTopAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import ShareSection from "@/components/ShareSection";
@@ -17,6 +22,7 @@ import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { formatSalaryKorean } from "@/lib/companyContentBuilder";
 import { formatManwonKorean, formatManwonShort, formatManwonShortRange } from "@/lib/manwonFormat";
 import { resolveJobMeta } from "@/lib/jobSeoOverrides";
+import { getMonthlyNetEstimateManwon } from "@/lib/salaryMetadataEstimate";
 import { jobSalaryHref } from "@/lib/salaryStaticParams";
 import PayRankLine from "@/components/wage/PayRankLine";
 import { getOccupationPage, occupationPages } from "@/data/occupations";
@@ -124,19 +130,6 @@ function calcSlugLabel(slug: string): string {
   return CALC_SLUG_LABELS[slug] ?? slug.replace(/-quick$/, "").replace(/-/g, " ");
 }
 
-function SalaryBar({ value, max }: { value: number; max: number }) {
-  const pct = Math.min(100, Math.round((value / max) * 100));
-  return (
-    <div className="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2 mt-1">
-      <div
-        data-ms-bar=""
-        className="bg-blue-500 dark:bg-blue-400 h-2 rounded-full transition-all"
-        style={{ width: `${pct}%` }}
-      />
-    </div>
-  );
-}
-
 export default async function JobPage({ params: pendingParams }: Props) {
   const params = await pendingParams;
   const occupation = getOccupationPage(params.slug);
@@ -145,7 +138,6 @@ export default async function JobPage({ params: pendingParams }: Props) {
   // GSC 404 출혈 차단(7차): 옛 직업 슬러그 → /job 메인 308
   if (!job) permanentRedirect("/job");
 
-  const maxSalary = job.salary.senior.max;
   // 경력별 연봉 표·실수령액 버튼 금액 표기 — compactManwon 직업만 쉼표 없이(값은 그대로, jobsData 주석 참조)
   // 1억 이상은 짧은 억으로 적는다(1.3억원 — "1억 3,000만원"은 광고 위 줄을 늘린다). 1억 미만은 종전 글자 그대로(좁은 카드용 compactManwon 은 쉼표 없이).
   const manwon = (n: number) => (job.compactManwon && n < 10_000 ? `${n}만원` : formatManwonShort(n));
@@ -186,6 +178,8 @@ export default async function JobPage({ params: pendingParams }: Props) {
     const c = companyRepository.getById(id);
     return c ? [c] : [];
   });
+  const entryWon = (c: (typeof relatedCompanies)[number]) => publicEntryWon(c.id) ?? c.salary.entry.base + (c.salary.entry.incentive.avgAmount || 0);
+  const topOverall = Math.max(job.salary.overall, ...relatedJobs.map((j) => j.salary.overall));
 
   // Occupation 스키마 (구글 연봉 리치결과) — 정부 공식 통계(officialStats)가 있는
   // 직업만 주입. 임의 수치 금지 원칙: 공식 조사값(중위·사분위, 만원→원 환산)만 사용.
@@ -247,48 +241,34 @@ export default async function JobPage({ params: pendingParams }: Props) {
               </div>
               <div className="sm:text-right flex-shrink-0">
                 <div className="text-sm text-gray-500 dark:text-gray-400">전체 평균</div>
-                <div data-ms-count="" className="text-3xl font-bold text-blue-600 dark:text-blue-400">
-                  {formatManwonShort(job.salary.overall)}
+                {/* 휴대폰에서는 단추가 금액 옆에 온다 — 줄어든 만큼 아래 경력 계단이 높아졌다. 단추가 세후 월급을 바로 말한다 */}
+                <div className="flex items-center justify-between gap-2 sm:block">
+                  <div className="whitespace-nowrap text-2xl font-bold leading-9 text-blue-600 min-[360px]:text-3xl dark:text-blue-400">
+                    <Reels text={formatManwonShort(job.salary.overall)} />
+                  </div>
+                  <Link
+                    href={jobSalaryHref(job.salary.overall)}
+                    className="inline-flex min-h-9 items-center whitespace-nowrap rounded-lg bg-blue-600 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 min-[360px]:px-3 sm:mt-2 sm:min-h-0 sm:py-1.5"
+                  >
+                    {`세후 월 약 ${getMonthlyNetEstimateManwon(job.salary.overall).toLocaleString("ko-KR")}만원`}<span className="max-[359px]:hidden">&nbsp;→</span>
+                  </Link>
                 </div>
-                <Link
-                  href={jobSalaryHref(job.salary.overall)}
-                  className="mt-2 inline-block text-xs px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
-                >
-                  실수령액 계산 →
-                </Link>
               </div>
             </div>
           </div>
 
           {/* 경력별 연봉 테이블 */}
-          <section className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 mb-6 shadow-sm">
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4">
-              경력별 평균 연봉
-            </h2>
-            <div className="space-y-5">
-              {[
-                { label: "신입 (0~2년)", data: job.salary.entry, href: jobSalaryHref(job.salary.entry.avg) },
-                { label: "주니어 (3~5년)", data: job.salary.junior, href: jobSalaryHref(job.salary.junior.avg) },
-                { label: "시니어 (10년+)", data: job.salary.senior, href: jobSalaryHref(job.salary.senior.avg) },
-              ].map(({ label, data, href }) => (
-                <div key={label}>
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{label}</span>
-                    <div className="flex items-center gap-3 text-sm">
-                      <span className="text-muted-foreground">{manwonRange(data.min, data.max)}</span>
-                      <Link
-                        href={href}
-                        className="font-bold text-blue-600 dark:text-blue-400 hover:underline"
-                      >
-                        평균 {manwon(data.avg)}
-                      </Link>
-                    </div>
-                  </div>
-                  <SalaryBar value={data.avg} max={maxSalary} />
-                </div>
-              ))}
+          <section className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 mb-6 shadow-sm sm:grid sm:grid-cols-[minmax(0,12rem)_1fr] sm:grid-rows-[1fr_auto] sm:gap-x-8 md:grid-cols-[minmax(0,15rem)_1fr]">
+            <div className="flex items-baseline justify-between gap-2 sm:block sm:self-center">
+              <h2 className="text-lg font-bold text-gray-900 dark:text-white">
+                경력별 평균 연봉
+              </h2>
+              <p className="whitespace-nowrap text-[13px] text-muted-foreground max-[359px]:hidden sm:mt-1 sm:whitespace-normal sm:text-sm">
+                <span className="max-sm:hidden">신입에서 </span>시니어까지 <b className="text-foreground">+{manwon(job.salary.senior.avg - job.salary.entry.avg)}</b>
+              </p>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">
+            <CareerSteps salary={job.salary} money={manwon} range={manwonRange} href={jobSalaryHref} className="sm:col-start-2 sm:row-span-2 sm:row-start-1" />
+            <p className="mt-2 text-xs text-muted-foreground sm:mt-0">
               * 2026년 기준 자체 참고값.
             </p>
           </section>
@@ -304,24 +284,17 @@ export default async function JobPage({ params: pendingParams }: Props) {
             />
           )}
 
-          {/* 실수령액 바로 계산 */}
-          <section className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-6 mb-6 text-white">
-            <h2 className="text-lg font-bold mb-2">세후 실수령액 바로 계산</h2>
-            <p className="text-blue-100 text-sm mb-4">
-              {job.name} 평균 연봉 {formatManwonShort(job.salary.overall)} 기준 월 실수령액은 얼마일까요?
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {[job.salary.entry.avg, job.salary.junior.avg, job.salary.senior.avg].map((amt) => (
-                <Link
-                  key={amt}
-                  href={jobSalaryHref(amt)}
-                  className="px-4 py-2 bg-white/10 hover:bg-white/15 rounded-lg text-sm font-medium transition-colors"
-                >
-                  연봉 {manwon(amt)} →
-                </Link>
-              ))}
-            </div>
-          </section>
+          {/* 실수령액 바로 계산 — 신입 하한부터 시니어 상한까지 막대로 */}
+          <PaySlide
+            title="세후 실수령액 바로 계산"
+            name={job.name}
+            from={job.salary.entry.min}
+            to={job.salary.senior.max}
+            start={job.salary.overall}
+            marks={[["신입", job.salary.entry.avg], ["주니어", job.salary.junior.avg], ["시니어", job.salary.senior.avg]]}
+            money={manwon}
+            href={jobSalaryHref}
+          />
 
           {/* 자격 요건 */}
           {job.requirements.length > 0 && (
@@ -396,14 +369,15 @@ export default async function JobPage({ params: pendingParams }: Props) {
                   <Link
                     key={c.id}
                     href={`/salary-db/${c.id}`}
-                    className="flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-700/50 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-xl transition-colors group"
+                    className={`${UNDER} flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-700/50 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-xl transition-colors group`}
                   >
+                    <LinkBar value={entryWon(c) / Math.max(...relatedCompanies.map(entryWon))} />
                     <span className="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover:text-blue-700 dark:group-hover:text-blue-300 flex items-center gap-2">
                       <span aria-hidden>{c.logo}</span>
                       <span>{c.name.ko}</span>
                     </span>
                     <span className="text-sm text-blue-600 dark:text-blue-400 font-semibold">
-                      {publicEntryWon(c.id) ? "초임 " : "신입 "}{formatSalaryKorean(publicEntryWon(c.id) ?? c.salary.entry.base + (c.salary.entry.incentive.avgAmount || 0))}
+                      {publicEntryWon(c.id) ? "초임 " : "신입 "}{formatSalaryKorean(entryWon(c))}
                     </span>
                   </Link>
                 ))}
@@ -440,8 +414,9 @@ export default async function JobPage({ params: pendingParams }: Props) {
                   <Link
                     key={j.id}
                     href={`/job/${j.id}`}
-                    className="flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-700/50 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-xl transition-colors group"
+                    className={`${UNDER} flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-700/50 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-xl transition-colors group`}
                   >
+                    <LinkBar value={j.salary.overall / topOverall} />
                     <span className="text-sm font-medium text-gray-800 dark:text-gray-200 group-hover:text-blue-700 dark:group-hover:text-blue-300">
                       {j.name}
                     </span>
@@ -506,7 +481,9 @@ export default async function JobPage({ params: pendingParams }: Props) {
 
           {/* 이 연봉은 상위 몇 % 인지 한 줄 — 마지막 광고(MultiplexAd) 아래 (2026-12-26) */}
           <div data-msy-module="job-pay-rank" className="mt-8">
-            <PayRankLine label={`${job.name} 평균 연봉(자체 참고값)`} manwon={job.salary.overall} basis="salary" />
+            <PayRankHill manwon={job.salary.overall}>
+              <PayRankLine label={`${job.name} 평균 연봉(자체 참고값)`} manwon={job.salary.overall} basis="salary" />
+            </PayRankHill>
           </div>
           {/* INDEXING-07: 같은 직업의 급여 가이드 한 줄 — 마지막 광고(MultiplexAd) 아래 */}
           {guideLink && (

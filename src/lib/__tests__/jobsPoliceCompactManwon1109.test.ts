@@ -23,9 +23,9 @@ describe("경찰관 경력별 표·버튼 금액 표기", () => {
     // 2026-12-25: 1억 이상은 억으로 적는다. 경찰관은 1억 미만이라 종전처럼 쉼표 없이 나온다
     expect(src).toContain("const manwon = (n: number) => (job.compactManwon && n < 10_000 ? `${n}만원` : formatManwonShort(n));");
     expect(src).toContain("job.compactManwon && max < 10_000 ? `${min}~${max}만원` : formatManwonShortRange(min, max);");
-    expect(src).toContain("{manwonRange(data.min, data.max)}");
-    expect(src).toContain("평균 {manwon(data.avg)}");
-    expect(src).toContain("연봉 {manwon(amt)} →");
+    // 2026-12-27: 표와 단추가 경력 계단(CareerSteps)과 막대(PaySlide)로 바뀌었다 — 둘 다 이 표기 함수를 받는다
+    expect(src).toContain("<CareerSteps salary={job.salary} money={manwon} range={manwonRange} href={jobSalaryHref}");
+    expect(src.match(/money=\{manwon\}/g)).toHaveLength(2);
     expect(src).not.toContain("{data.min.toLocaleString()}");
   });
 });

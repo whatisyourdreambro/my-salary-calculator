@@ -4,6 +4,7 @@
 // 본 DB 추정치와 병기해 권위 신호를 만든다. 데이터: jobsData.ts officialStats.
 import { ExternalLink, Landmark } from "lucide-react";
 import type { JobOfficialStats as OfficialStats } from "@/data/jobsData";
+import Quartiles from "@/components/stats/Quartiles";
 import { formatManwonShort } from "@/lib/manwonFormat";
 
 interface Props {
@@ -13,17 +14,11 @@ interface Props {
   stats: OfficialStats;
 }
 
-const fmt = (n: number) => n.toLocaleString("ko-KR");
-
 export default function JobOfficialStats({ jobName, dbOverallManwon, stats }: Props) {
   const { medianAnnualManwon: median, lowerQuartileManwon: low, upperQuartileManwon: high } = stats;
   const isStartingCompensation = stats.statisticKind === "starting-compensation";
   const isAverage = stats.statisticKind === "average";
   const hasRange = !isStartingCompensation && low !== undefined && high !== undefined && high > low;
-  // 범위 바에서 중위값 마커 위치(%)
-  const medianPct = hasRange
-    ? Math.min(97, Math.max(3, Math.round(((median - low!) / (high! - low!)) * 100)))
-    : 50;
   const gapPct = Math.round(((median - dbOverallManwon) / dbOverallManwon) * 100);
 
   return (
@@ -39,39 +34,13 @@ export default function JobOfficialStats({ jobName, dbOverallManwon, stats }: Pr
         {stats.classification ? ` · 통계상 직종명: ${stats.classification}` : ""}
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
-        <div className="rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-800 p-4 sm:order-2 text-center">
-          <div className="text-xs text-emerald-700 dark:text-emerald-300 font-medium">{isStartingCompensation ? "초임(1호봉) 연 보수" : isAverage ? "평균 연봉" : "중위 연봉 (상위 50%)"}</div>
-          <div className="text-2xl font-bold text-emerald-700 dark:text-emerald-300 mt-1">{formatManwonShort(median)}</div>
-        </div>
-        {!isStartingCompensation && low !== undefined && (
-          <div className="rounded-xl bg-gray-50 dark:bg-gray-700/40 border border-gray-100 dark:border-gray-700 p-4 sm:order-1 text-center">
-            <div className="text-xs text-gray-500 dark:text-gray-400">하위 25%</div>
-            <div className="text-xl font-bold text-gray-700 dark:text-gray-200 mt-1">{formatManwonShort(low!)}</div>
-          </div>
-        )}
-        {!isStartingCompensation && high !== undefined && (
-          <div className="rounded-xl bg-gray-50 dark:bg-gray-700/40 border border-gray-100 dark:border-gray-700 p-4 sm:order-3 text-center">
-            <div className="text-xs text-gray-500 dark:text-gray-400">상위 25%</div>
-            <div className="text-xl font-bold text-gray-700 dark:text-gray-200 mt-1">{formatManwonShort(high!)}</div>
-          </div>
-        )}
-      </div>
-
-      {hasRange && (
-        <div className="mb-5">
-          <div className="relative w-full h-2.5 rounded-full bg-gradient-to-r from-gray-200 via-emerald-200 to-emerald-400 dark:from-gray-600 dark:via-emerald-800 dark:to-emerald-500">
-            <div
-              className="absolute -top-1 w-1.5 rounded bg-emerald-700 dark:bg-emerald-300"
-              style={{ left: `${medianPct}%`, height: "1.15rem" }}
-              aria-hidden
-            />
-          </div>
-          <div className="flex justify-between text-[11px] text-muted-foreground mt-1.5">
-            <span>하위 25% {fmt(low!)}만</span>
-            <span className="font-semibold text-emerald-700 dark:text-emerald-300">중위 {fmt(median)}만</span>
-            <span>상위 25% {fmt(high!)}만</span>
-          </div>
+      {/* 사분위가 모두 있으면 연봉 순서로 선 사람들과 깃발 셋으로, 값이 하나뿐이면 그 값만 크게 */}
+      {hasRange ? (
+        <Quartiles marks={[["하위 25%", formatManwonShort(low!)], ["중위 연봉 (상위 50%)", formatManwonShort(median)], ["상위 25%", formatManwonShort(high!)]]} />
+      ) : (
+        <div className="mb-5 rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-center dark:border-emerald-800 dark:bg-emerald-900/20">
+          <div className="text-xs font-medium text-emerald-700 dark:text-emerald-300">{isStartingCompensation ? "초임(1호봉) 연 보수" : isAverage ? "평균 연봉" : "중위 연봉 (상위 50%)"}</div>
+          <div data-ms-count="" className="mt-1 text-2xl font-bold text-emerald-700 dark:text-emerald-300">{formatManwonShort(median)}</div>
         </div>
       )}
 

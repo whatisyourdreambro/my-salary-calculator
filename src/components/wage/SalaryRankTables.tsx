@@ -33,6 +33,7 @@ export default function SalaryRankTables() {
             `상위 ${topPercentLabel(salaryTopPercent(annual))}`,
             topPercentLabel(grossTopPercent(annual)),
           ])}
+          bars={SALARIES.map((annual) => 1 - salaryTopPercent(annual) / 100)}
         />
       </section>
 
@@ -48,6 +49,7 @@ export default function SalaryRankTables() {
             `상위 ${topPercentLabel(salaryTopPercent(monthly * 12))}`,
             formatManwonKorean(monthly * 12),
           ])}
+          bars={MONTHLY.map((monthly) => 1 - salaryTopPercent(monthly * 12) / 100)}
         />
       </section>
 
@@ -59,6 +61,7 @@ export default function SalaryRankTables() {
           caption={`상위 비율에 드는 연봉(국세청 ${year}년 귀속)`}
           head={["상위", "연봉(식대 포함)", "총급여"]}
           rows={TOPS.map((top) => [`상위 ${top}%`, `약 ${formatManwonKorean(salaryAtTop(top))}`, `약 ${formatManwonKorean(grossAtTop(top))}`])}
+          bars={TOPS.map((top) => salaryAtTop(top) / salaryAtTop(TOPS[0]))}
         />
       </section>
 
@@ -77,6 +80,7 @@ export default function SalaryRankTables() {
             }),
             formatManwonKorean(median),
           ])}
+          bars={PEER_AGES.map(([, , , , , median]) => median / Math.max(...PEER_AGES.map((peer) => peer[5])))}
         />
         <p className="mt-3 text-sm leading-7"><Link href="/career-stages-2026" className={rowLink}>나이별 평균 연봉과 세후 월급</Link>{" · "}<Link href="/guides/career-change-mid-level" className={rowLink}>직급별 연봉</Link>{" · "}<Link href="/guides/big-corp-vs-mid-2026" className={rowLink}>대기업·중소기업 평균 연봉</Link></p>
         <p className="mt-2 text-xs leading-6 text-muted-blue">출처: <SourceLink href={MODS_SOURCE.href}>{MODS_SOURCE.name}</SourceLink></p>
