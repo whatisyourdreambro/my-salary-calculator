@@ -13,11 +13,12 @@
 
 "use client";
 
-import { useEffect, useId, useState, type CSSProperties } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "@/components/AppLink";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import BadgePill from "./BadgePill";
-import type { CategoryLook } from "./categoryLook";
+import type { Look } from "./categoryLook";
+import MenuTile from "./MenuTile";
 import type { DropdownItem } from "./navConfig";
 
 interface MobileDropdownProps {
@@ -27,7 +28,7 @@ interface MobileDropdownProps {
   locale?: "ko" | "en";
   /** 이 묶음을 처음 열기 전 또는 Edge SSR 초기 상태에서는 중복 패널 내용만 렌더하지 않는다. */
   deferPanel?: boolean;
-  look?: CategoryLook;
+  look?: Look;
   /** 열림을 밖에서 정한다. 없으면 지금 쪽이 든 묶음만 열린 채로 시작한다 */
   open?: boolean;
   onToggle?: (name: string, button: HTMLElement, open?: boolean) => void;
@@ -46,7 +47,6 @@ export default function MobileDropdown({ item, pathname, onClose, locale = "ko",
   const isOpen = open ?? ownOpen;
   const panelId = useId();
   useEffect(() => { setOwnOpen(currentSection); }, [pathname, currentSection]);
-  const Icon = look?.[0];
   const cut = brief && item.items.length > BRIEF + 2;
 
   return (
@@ -58,7 +58,7 @@ export default function MobileDropdown({ item, pathname, onClose, locale = "ko",
         aria-controls={panelId}
         className={`ms-interactive hover:!translate-y-0 hover:!shadow-none flex min-h-16 w-full cursor-pointer items-center gap-3 border-0 bg-transparent px-4 py-3 text-left ${isOpen ? "text-link" : "text-foreground"}`}
       >
-        {Icon && <span aria-hidden="true" className="ms-tile" style={{ "--c": `var(${look![1]})` } as CSSProperties}><Icon size={20} /></span>}
+        <MenuTile look={look} />
         <span className="min-w-0 flex-1">
           <span className="block text-base font-semibold leading-6">{item.name}</span>
           {item.description && <span className="block text-xs font-medium leading-5 text-muted-foreground">{item.description}</span>}

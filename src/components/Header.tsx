@@ -8,12 +8,12 @@
 
 import Link from "@/components/AppLink";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useLayoutEffect, useRef, type CSSProperties, type MouseEvent } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, type MouseEvent } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { useModalDialog } from "@/hooks/useModalDialog";
 import { subscribeMediaQuery } from "@/lib/mediaQueryListener";
 import Logo from "./Logo";
-import { Building2, Calculator, CircleCheck, Clock3, LayoutDashboard, Search } from "lucide-react";
+import { CircleCheck, Clock3, LayoutDashboard, Search } from "lucide-react";
 import { companyCountKo } from "@/config/site";
 import { navConfig, type NavItem } from "./header/navConfig";
 import { navConfigEn } from "./header/navConfigEn";
@@ -23,8 +23,7 @@ import ThemeToggle from "./header/ThemeToggle";
 import LocaleSwitcher from "./header/LocaleSwitcher";
 import HeaderSearch from "./header/HeaderSearch";
 import FavoritesBadge, { FavoritesCount } from "./header/FavoritesBadge";
-import SavedInMenu from "./header/SavedInMenu";
-import { CATEGORY_LOOKS } from "./header/categoryLook";
+import MenuTile from "./header/MenuTile";
 import { openFrom, openSearch } from "./header/openFrom";
 import { useFavorites } from "./header/useFavorites";
 import { isEdgeRenderedPath } from "@/lib/edgeRenderedPaths";
@@ -36,15 +35,15 @@ const Burger = ({ crossed = false }: { crossed?: boolean }) => (
  </svg>
 );
 
-/** 휴대폰 메뉴 맨 위의 두 단추 — 가장 많이 쓰는 두 가지 */
+/** 휴대폰 메뉴 맨 위의 두 단추 — 가장 많이 쓰는 두 가지(그림은 header/categoryLook.ts 의 TOOL_LOOKS) */
 const topTools = (en: boolean) => en
  ? [
- { name: "Take-home salary", note: "After tax and insurance", href: "/en", Icon: Calculator, tone: "--chart-3" },
- { name: "Compare job offers", note: "Side by side", href: "/en/tools/offer-compare", Icon: Building2, tone: "--chart-1" },
+ { name: "Take-home salary", note: "After tax and insurance", href: "/en" },
+ { name: "Compare job offers", note: "Side by side", href: "/en/tools/offer-compare" },
  ]
  : [
- { name: "연봉 계산기", note: "세후 월급 바로 보기", href: "/", Icon: Calculator, tone: "--chart-3" },
- { name: "회사 연봉 찾기", note: `${companyCountKo} 직급별 연봉`, href: "/salary-db", Icon: Building2, tone: "--chart-1" },
+ { name: "연봉 계산기", note: "세후 월급 바로 보기", href: "/" },
+ { name: "회사 연봉 찾기", note: `${companyCountKo} 직급별 연봉`, href: "/salary-db" },
  ];
 
 const categoryOf = (items: readonly NavItem[], pathname: string) =>
@@ -88,18 +87,12 @@ export default function Header() {
  useLayoutEffect(() => { if (isMobileMenuOpen) openFrom(mobileDialog.current, menuButton.current); }, [isMobileMenuOpen]);
  useModalDialog(isMobileMenuOpen, mobileDialog, menuButton);
 
- // 메뉴의 움직임(묶음이 미끄러지기, 옆으로 밀어 닫기)은 메뉴를 처음 열 때 받는다. 받기 전에는 움직임 없이 그대로 바뀐다
- const motion = useRef<typeof import("@/lib/motion/swipe") | null>(null);
+ // 메뉴를 열 때만 쓰는 것(묶음이 미끄러지기, 옆으로 밀어 닫기, 저장한 쪽, 그림)은 단추에 손이 닿을 때 받는다
+ const [extras, setExtras] = useState<typeof import("./header/menuExtras") | null>(null);
+ const loadExtras = () => { if (typeof window !== "undefined") import("./header/menuExtras").then((module) => setExtras(module), () => {}); };
  useEffect(() => {
- if (!isMobileMenuOpen) return;
- let stop: (() => void) | undefined;
- let left = false;
- if (typeof window !== "undefined") import("@/lib/motion/swipe").then((module) => {
- motion.current = module;
- if (!left && mobileDialog.current) stop = module.swipeAway(mobileDialog.current, () => setIsMobileMenuOpen(false));
- }, () => {});
- return () => { left = true; stop?.(); };
- }, [isMobileMenuOpen]);
+ if (isMobileMenuOpen && extras && mobileDialog.current) return extras.swipeAway(mobileDialog.current, () => setIsMobileMenuOpen(false));
+ }, [isMobileMenuOpen, extras]);
 
  /** 묶음은 한 번에 하나만 — 위의 묶음이 닫혀도 누른 제목은 손가락 밑에 그대로 있고, 나머지가 제자리로 미끄러진다.
  * open 이면 열어 둔 채 줄인 목록만 마저 편다("모두 보기") */
@@ -113,7 +106,7 @@ export default function Header() {
  });
  if (dialog && button.isConnected) dialog.scrollTop += button.getBoundingClientRect().top - top;
  };
- if (motion.current) motion.current.flip(button.closest("nav"), change, ":scope > *", "hsl(var(--background))");
+ if (extras) extras.flip(button.closest("nav"), change, ":scope > *", "hsl(var(--background))");
  else change();
  };
 
@@ -261,7 +254,8 @@ export default function Header() {
  ref={menuButton}
  type="button"
  data-favorites-home=""
- onClick={() => { setHasOpenedMobileMenu(true); setIsMobileMenuOpen(!isMobileMenuOpen); }}
+ onPointerDown={loadExtras}
+ onClick={() => { loadExtras(); setHasOpenedMobileMenu(true); setIsMobileMenuOpen(!isMobileMenuOpen); }}
  className={`ms-interactive hover:!translate-y-0 hover:!shadow-none relative flex min-w-11 min-h-11 items-center justify-center cursor-pointer p-2 rounded-xl border-none text-foreground transition-colors hover:bg-secondary ${
  isMobileMenuOpen ? "bg-secondary" : "bg-transparent"
  }`}
@@ -320,9 +314,9 @@ export default function Header() {
  {isEn ? "Search calculators & guides" : "회사·계산기·가이드 검색"}
  </button>
  <div className="grid grid-cols-2 gap-3">
- {topTools(isEn).map(({ name, note, href, Icon, tone }) => (
+ {topTools(isEn).map(({ name, note, href }, i) => (
  <Link key={href} href={href} onClick={closeMenu} aria-current={pathname === href ? "page" : undefined} className="flex flex-col gap-2 rounded-2xl border border-border bg-background p-3.5 no-underline hover:border-primary/50">
- <span aria-hidden="true" className="ms-tile" style={{ "--c": `var(${tone})` } as CSSProperties}><Icon size={20} /></span>
+ <MenuTile look={extras?.TOOL_LOOKS[i]} />
  <span>
  <span className="block text-base font-bold leading-6 text-foreground">{name}</span>
  <span className="block text-xs leading-5 text-muted-foreground">{note}</span>
@@ -330,7 +324,7 @@ export default function Header() {
  </Link>
  ))}
  </div>
- {hasOpenedMobileMenu && <SavedInMenu items={saved} english={isEn} dashboard={dashboardHref} onClose={closeMenu} />}
+ {extras && <extras.SavedInMenu items={saved} english={isEn} dashboard={dashboardHref} onClose={closeMenu} />}
 
  {/* Nav items — 모듈 id header-nav: 데스크톱 메뉴와 같은 위임 클릭 계측(속성만) */}
  <nav
@@ -363,7 +357,7 @@ export default function Header() {
  onClose={closeMenu}
  locale={isEn ? "en" : "ko"}
  deferPanel={deferPanels || !hasOpenedMobileMenu || (openCategory !== item.name && !drawn.has(item.name))}
- look={CATEGORY_LOOKS[categories.indexOf(item)]}
+ look={extras?.CATEGORY_LOOKS[categories.indexOf(item)]}
  open={openCategory === item.name}
  onToggle={toggleCategory}
  cascade={drawn.size > 0}

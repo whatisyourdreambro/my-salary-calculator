@@ -3,9 +3,9 @@
 
 import Link from "@/components/AppLink";
 import { usePathname } from "next/navigation";
-import { ArrowUp, CheckCircle2, ChevronDown, Shield, Lock } from "lucide-react";
+import { CheckCircle2, ChevronDown, Shield, Lock } from "lucide-react";
 import Logo from "./Logo";
-import { footerSeasonLinks } from "@/config/seasonLinks";
+import { footerSeasonLinks } from "@/config/seasonMenu.generated";
 import { popularCompanies } from "@/config/popularCompanies";
 import { EN_SECTIONS } from "@/lib/englishSite";
 
@@ -40,7 +40,7 @@ export default function Footer() {
         { name: "공무원 월급 실수령액", href: "/calc/civil-servant-net-pay" },
       ];
 
-  // KR 시즌 링크는 src/config/seasonLinks 단일 소스에서 파생 — 헤더 시즌 드롭다운과 공유
+  // KR 시즌 링크는 src/config/seasonLinks 단일 소스에서 파생(seasonMenu.generated 는 거기서 뽑은 지금 철의 것) — 헤더 시즌 드롭다운과 공유
   const seasonLinks = isEnglish
     ? [
         { name: "Seasonal Checklist", href: "/en/season" },
@@ -195,7 +195,7 @@ export default function Footer() {
               문구 불일치로 루트 전체가 클라이언트 재렌더되지 않게 이 <p> 의 텍스트 비교만 끈다(DOM 동일). */}
           <p suppressHydrationWarning>© {currentYear} Moneysalary.</p><p className="max-w-xl">{disclaimer}</p>
           {/* 긴 쪽 끝에서 처음으로 — 지나치는 광고가 스쳐 보이지 않게 미끄러지지 않고 바로 간다 */}
-          <button type="button" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg text-sm font-semibold text-link sm:-mt-2.5"><ArrowUp size={15} aria-hidden="true" />{isEnglish ? "Back to top" : "위로 가기"}</button>
+          <button type="button" onClick={() => window.scrollTo(0, 0)} className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-lg text-sm font-semibold text-link sm:-mt-2.5"><ChevronDown size={16} aria-hidden="true" className="rotate-180" />{isEnglish ? "Back to top" : "위로 가기"}</button>
         </div>
       </div>
     </footer>

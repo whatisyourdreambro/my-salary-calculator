@@ -1,8 +1,7 @@
-// 화면을 덮은 메뉴를 오른쪽으로 밀어 닫는다 (2026-12-27). 메뉴를 처음 열 때 flip 과 함께 받는다(Header.tsx).
+// 화면을 덮은 메뉴를 오른쪽으로 밀어 닫는다 (2026-12-27). 메뉴를 열 때 받는다(header/menuExtras.ts).
 //  - 손가락을 그대로 따라온다. 80px 넘게 밀었거나 빠르게 튕겼으면 닫히고, 아니면 제자리로 돌아온다.
 //  - 위아래로 미는 것은 브라우저의 스크롤이 맡는다(touch-action: pan-y — 세로로 움직이면 pointercancel 이 온다). 마우스에는 걸지 않는다.
 import { calm, EASE, MS, SPRING } from "./core";
-export { flip } from "./flip";
 
 /** 이만큼 밀면 닫는다(px) / 이보다 빠르면 짧게 밀어도 닫는다(px/ms) */
 const FAR = 80;

@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { Check, Link as LinkIcon, Facebook, Instagram, Share2, Send, AtSign, Users, MoreHorizontal } from "lucide-react";
-import { usePresence } from "@/hooks/usePresence";
 import { trackShare, trackShareOutcome, trackEvent } from "@/lib/analytics";
 import { SHARE_CHANNELS, channelLabel, openShareWindow, tryKakaoFeedShare, type ShareChannelId } from "@/lib/shareChannels";
 import { registerPrimary } from "@/lib/shareRegistry";
@@ -116,7 +115,6 @@ export default function ShareButtons({
   const [copied, setCopied] = useState<ShareChannelId | null>(null);
   /** 알림 말풍선이 뜰 자리 — 누른 단추의 왼쪽에서부터(px) */
   const [noteAt, setNoteAt] = useState(0);
-  const { shown: note, leaving } = usePresence(toast);
   const guard = useRef(createShareRequestGuard());
   const inFlight = useRef(false);
   const latest = useRef("");
@@ -224,9 +222,7 @@ export default function ShareButtons({
   // 알림은 누른 단추 바로 위에 말풍선으로 뜬다 — 종전에는 줄이 하나 생겨 아래 글과 광고를 밀었다(2026-12-27).
   // 떠 있는 공유 막대는 화면 맨 아래라 막대 안에 그대로 적는다.
   const status = <>
-    {variant === "floating"
-      ? toast && <p role="status" aria-live="polite" className="mt-3 text-sm text-slate-700 dark:text-slate-200">{toast}</p>
-      : note && <p role="status" aria-live="polite" data-leaving={leaving ? "" : undefined} className="ms-note" style={{ "--at": `${noteAt}px` } as CSSProperties}>{note}</p>}
+    {toast && <p key={toast} role="status" aria-live="polite" className={variant === "floating" ? "mt-3 text-sm text-slate-700 dark:text-slate-200" : "ms-note"} style={{ "--at": `${noteAt}px` } as CSSProperties}>{toast}</p>}
     {manual && <div className="mt-3 w-full rounded-xl border border-slate-300 p-3 dark:border-slate-600">
       <label htmlFor={`${panelId}-copy`} className="block text-sm font-semibold mb-2">{en ? "Select and copy the content below" : "아래 내용을 선택해 직접 복사하세요"}</label>
       <textarea id={`${panelId}-copy`} readOnly value={manual} onFocus={(event) => event.currentTarget.select()} rows={3} className="w-full rounded border border-slate-300 bg-white p-2 text-sm text-slate-900 dark:bg-slate-900 dark:text-white" />

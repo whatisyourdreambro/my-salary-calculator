@@ -197,8 +197,11 @@ describe("코드의 한계", () => {
     expect(starter).toContain("requestIdleCallback");
     expect(read("src/app/layout.tsx").match(/<MotionRuntime \/>/g)).toHaveLength(1);
     const sources = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !f.includes("__tests__")).map((f) => `src/${f.replace(/\\/g, "/")}`);
-    // 화면 코드가 바로 불러와도 되는 것은 빈 자리(engine)와, 쓰는 쪽에서만 싣는 flip·burst·scene 뿐이다
-    for (const file of sources) if (!file.startsWith("src/lib/motion/")) expect(read(file), file).not.toMatch(/^import (?!type).*from "@\/lib\/motion\/(?!engine"|flip"|burst"|scene")/m);
+    // 화면 코드가 바로 불러와도 되는 것은 빈 자리(engine)와, 쓰는 쪽에서만 싣는 flip·burst·scene·swipe 뿐이다
+    for (const file of sources) if (!file.startsWith("src/lib/motion/")) expect(read(file), file).not.toMatch(/^import (?!type).*from "@\/lib\/motion\/(?!engine"|flip"|burst"|scene"|swipe")/m);
+    // 밀어 닫기는 늦게 받는 메뉴 조각에서만 부른다
+    expect(sources.filter((file) => !file.startsWith("src/lib/motion/") && /from "@\/lib\/motion\/swipe"/.test(read(file)))).toEqual(["src/components/header/menuExtras.ts"]);
+    for (const file of sources) if (!file.endsWith("menuExtras.ts")) expect(read(file), file).not.toMatch(/^(?:import|export) (?!type).*from "[^"]*menuExtras"/m);
     expect(read("src/lib/motion/engine.ts")).not.toMatch(/^import (?!type)/m);
     for (const file of [...engine, "src/components/motion/MotionRuntime.tsx", "src/components/motion/Meter.tsx", "src/components/AnimatedNumber.tsx"]) expect(read(file), file).not.toMatch(/from "(?:framer-motion|react-countup)"/);
   });
