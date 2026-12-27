@@ -1089,8 +1089,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "youth-jump-account-2026",
-  "title": "청년미래적금 3차: 조건, 신청기간, 만기 수령액",
-  "description": "19~34세면 소득이 없어도 됩니다. 월 50만원씩 3년이면 2,055만~2,423만원을 받습니다.",
+  "title": "청년미래적금 3차: 조건, 신청기간, 수령액",
+  "description": "19~34세, 월 50만원 3년이면 2,055만~2,423만원",
   "category": "투자",
   "tags": [
    "청년도약계좌",
@@ -1102,7 +1102,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-18",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3397
+  "contentChars": 3425
  },
  {
   "slug": "credit-score-up-2026",

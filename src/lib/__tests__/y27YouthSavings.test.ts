@@ -132,7 +132,7 @@ describe("2) 글의 금액", () => {
 
   it("손으로 적은 카드 요약과 검색 설명의 금액이 셈과 같다", () => {
     const [plainKind, preferred, regional] = SAVINGS_KINDS.map(({ percent }) => inMan(futureSavings(500_000, percent).total));
-    expect(guide.description).toContain(`월 50만원씩 3년이면 ${plainKind}~${regional}원을 받습니다`);
+    expect(guide.description).toBe(`19~34세, 월 50만원 3년이면 ${plainKind}~${regional}원`);
     expect(guide.metaDescription).toContain(`월 50만원 3년이면 일반형 ${plainKind}, 우대형 ${preferred}, 지방 중소기업 ${regional}원입니다`);
   });
 });
@@ -140,7 +140,7 @@ describe("2) 글의 금액", () => {
 describe("3) 정해진 것과 정해지지 않은 것", () => {
   it("3차 모집에서 아직 모르는 것은 모른다고 적는다", () => {
     for (const s of [
-      "3차 모집은 2027년 1분기 예정이고, 2026년 12월 27일까지 신청 날짜는 나오지 않았습니다. 월 50만원씩 3년을 채우면 일반형은 2,055만원 , 우대형은 2,230만원 , 지방 중소기업 직원은 2,423만원 을 받습니다",
+      "19~34세면 소득이 없어도 가입할 수 있습니다. 3차 모집은 2027년 1분기 예정이고, 2026년 12월 27일까지 신청 날짜는 나오지 않았습니다. 월 50만원씩 3년을 채우면 일반형은 2,055만원 , 우대형은 2,230만원 , 지방 중소기업 직원은 2,423만원 을 받습니다",
       "3차 금리는 아직 나오지 않았습니다",
       "3차에도 되는지는 발표되지 않았으니, 공고가 나올 때까지 도약계좌를 해지하지 마세요",
       "29개월 가운데 18개월 이상을 지방에서 일해야 25%입니다. 아직 잠정 기준입니다",
@@ -206,9 +206,9 @@ describe("4) 제목·설명·카드·링크·출처", () => {
     expect(others.has(guide.title) || others.has(guide.metaTitle!)).toBe(false);
   });
 
-  it("카드 글 — /guides 첫 화면에서 590px 부터 한 줄이라 종전보다 짧다. '2027' 은 넣지 않는다(#2027 태그 목록에 한 장이 늘어 휴대폰에서 아래 광고가 내려간다)", () => {
+  it("카드 글 — /guides 와 투자 분류 목록에서 밀려나는 카드보다 좁다(휴대폰에서 그 아래 광고가 내려가지 않게). '2027' 은 넣지 않는다(#2027 태그 목록에 한 장이 늘어 휴대폰에서 아래 광고가 내려간다)", () => {
     const card = guideCards.find((c) => c.slug === SLUG)!;
-    expect([card.title, card.description]).toEqual(["청년미래적금 3차: 조건, 신청기간, 만기 수령액", "19~34세면 소득이 없어도 됩니다. 월 50만원씩 3년이면 2,055만~2,423만원을 받습니다."]);
+    expect([card.title, card.description]).toEqual(["청년미래적금 3차: 조건, 신청기간, 수령액", "19~34세, 월 50만원 3년이면 2,055만~2,423만원"]);
     expect(`${card.title} ${card.description}`).not.toContain("2027");
     expect(card.tags).toEqual(["청년도약계좌", "청년희망적금", "정부 매칭", "청년 재테크"]);
   });
