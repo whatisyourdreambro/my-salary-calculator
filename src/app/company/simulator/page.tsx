@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { ArrowLeft, Calculator, Info } from "lucide-react";
+import { ArrowLeft, Calculator, Info, X } from "lucide-react";
 import Link from "@/components/AppLink";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { CalcResultAd } from "@/components/AdPlacement";
@@ -12,6 +12,7 @@ export default function SimulatorPage() {
  const [smeSalary, setSmeSalary] = useState(35000000);
  const [largeSalary, setLargeSalary] = useState(45000000);
  const [isYouth, setIsYouth] = useState(true); // SME Youth Tax Exemption (90% reduction up to 2M)
+ const [tip, setTip] = useState(false);
 
  // 메인 계산기와 동일한 2026 정식 세법 로직(TaxLogic) 재사용 —
  // 근로소득공제·근로소득세액공제 포함, 비과세 식대 20만원·본인 1인 공제 기준.
@@ -115,22 +116,26 @@ export default function SimulatorPage() {
  </div>
 
  <div className="pt-4 border-t border-canvas-200">
- <div className="flex items-center justify-between">
- <label htmlFor="ms-simulator-field-2" className="text-sm font-medium text-foreground flex items-center gap-2">
- 청년 소득세 감면 (90%)
- <div className="group relative">
- <Info className="w-4 h-4 text-muted-foreground cursor-help" />
- <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-card text-xs text-card-foreground ring-1 ring-border rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
- 감면 대상·기간·신청 조건을 별도로 확인한 경우의 비교입니다. 소득세 90% 감면·연 200만원 한도를 월균등 적용하고, 비과세 월 20만원·본인 1인·자녀 0명으로 계산합니다.
- </div>
- </div>
- </label>
+ {/* 감면 조건은 눌러서 본다 — 종전에는 마우스를 올려야만 보여 휴대폰에서는 읽을 수 없었다(2026-12-27). 위로 겹쳐 떠서 아래 것이 움직이지 않는다 */}
+ <div className="relative flex items-center" onKeyDown={(event) => { if (event.key === "Escape") setTip(false); }}>
+ <label htmlFor="ms-simulator-field-2" className="text-sm font-medium text-foreground">청년 소득세 감면 (90%)</label>
+ <button type="button" aria-expanded={tip} aria-label="감면 조건 보기" onClick={() => setTip((v) => !v)} className="-my-3 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-link aria-expanded:text-link">
+ <Info className="w-4 h-4" aria-hidden="true" />
+ </button>
+ <label htmlFor="ms-simulator-field-2" className="-my-3 -mr-3 ml-auto inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center">
  <input id="ms-simulator-field-2"
  type="checkbox"
  checked={isYouth}
  onChange={(e) => setIsYouth(e.target.checked)}
  className="w-5 h-5 rounded border-canvas text-primary focus:ring-primary"
  />
+ </label>
+ {tip && (
+ <div data-ms-enter="new" role="note" className="absolute inset-x-0 bottom-full z-10 mb-3 rounded-xl border border-border bg-card py-3 pl-3.5 pr-11 text-[13px] leading-5 text-card-foreground shadow-[0_14px_36px_-14px_rgb(15_30_60/0.4)]">
+ 감면 대상·기간·신청 조건을 별도로 확인한 경우의 비교입니다. 소득세 90% 감면·연 200만원 한도를 월균등 적용하고, 비과세 월 20만원·본인 1인·자녀 0명으로 계산합니다.
+ <button type="button" onClick={() => setTip(false)} aria-label="감면 조건 닫기" className="absolute right-0 top-0 inline-flex h-11 w-11 items-center justify-center text-muted-foreground"><X className="h-4 w-4" aria-hidden="true" /></button>
+ </div>
+ )}
  </div>
  </div>
  </div>
