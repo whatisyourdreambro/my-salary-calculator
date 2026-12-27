@@ -419,7 +419,7 @@ export async function main() {
     },
     async boxing() {
       await open('/fun/salary-battle');
-      const opener = page.getByRole('button', { name: 'FIGHT!', exact: true });
+      const opener = page.getByRole('button', { name: '대결 시작', exact: true });
       await tabTo(opener); await pressModalOpener(opener);
       const dialog = page.getByRole('dialog', { name: '연봉 비교 게임', exact: true });
       await dialog.waitFor();
