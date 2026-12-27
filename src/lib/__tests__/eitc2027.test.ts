@@ -134,7 +134,7 @@ describe("3) 화면", () => {
 
   it("광고는 종전과 같은 다섯 곳, 같은 순서다. 긴 글은 모두 마지막 광고 아래", () => {
     expect([...html.matchAll(/data-ad="([^"]+)"/g)].map((m) => m[1])).toEqual(["home-top", "in-article", "result", "coupang", "guide-mid"]);
-    for (const id of ["amounts", "calendar", "split", "missed", "household", "eic-2027"]) {
+    for (const id of ["amounts", "calendar", "split", "missed", "household", "formula", "eic-2027"]) {
       expect(above, id).not.toContain(`id="${id}"`);
       expect(below, id).toContain(`id="${id}"`);
       if (id !== "amounts") expect(below, id).toContain(`href="#${id}"`);
@@ -171,6 +171,19 @@ describe("3) 화면", () => {
     // 반기: 444,850 + 826,150 = 1,271,000
     for (const s of ["2027년 12월 444,850원", "2028년 6월 826,150원", "합계 1,271,000원 1,271,000원"]) expect(text, s).toContain(s);
     expect(444_850 + 826_150).toBe(1_271_000);
+  });
+
+  it("계산식 — 법 제100조의5 제1항의 표와 같고, 보기의 금액이 산정표로 이어진다", () => {
+    for (const s of [
+      "단독 2026년 400만원까지: 소득 × 165/400 900만원부터: 165만원 − (소득 − 900만원) × 165/1,300",
+      "단독 2027년 400만원까지: 소득 × 180/400 900만원부터: 180만원 − (소득 − 900만원) × 180/1,700",
+      "홑벌이 2027년 700만원까지: 소득 × 310/700 1,400만원부터: 310만원 − (소득 − 1,400만원) × 310/2,300",
+      "맞벌이 2026년 800만원까지: 소득 × 330/800 1,700만원부터: 330만원 − (소득 − 1,700만원) × 330/2,700",
+      "맞벌이 2027년 800만원까지: 소득 × 360/800 1,800만원부터: 360만원 − (소득 − 1,800만원) × 360/3,400",
+      "× 165/1,300 = 101만 5,385원이고, 산정표가 1,000원 단위로 올려 101만 6천원입니다",
+      "홑벌이의 소득이 400만원보다 적으면 단독 금액이 조금 더 많아서, 산정표에는 그 금액이 적혀 있습니다",
+    ]) expect(text, s).toContain(s);
+    for (const year of [2026, 2027] as const) for (const income of [100, 200, 300, 390]) expect(eitcTableAmount(income, "one-earner", year)).toBe(eitcTableAmount(income, "single", year));
   });
 
   it("달력 — 9월은 추석(15일) 때문에 17일까지, 지난 지급일", () => {

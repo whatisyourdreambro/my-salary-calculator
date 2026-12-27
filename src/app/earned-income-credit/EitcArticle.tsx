@@ -18,7 +18,7 @@
 
 import { Fragment, type ReactNode } from "react";
 import { DENSE_CELLS, PayLink, PayList, PaySection, PayTable } from "@/components/PayArticle";
-import { EITC_DUAL_MIN, EITC_HOUSEHOLDS, EITC_RULES, eitcResult, eitcTableAmount, type EitcHousehold, type EitcYear } from "@/lib/eitc";
+import { EITC_DUAL_MIN, EITC_HOUSEHOLDS, EITC_RULES, EITC_YEARS, eitcResult, eitcTableAmount, type EitcHousehold, type EitcYear } from "@/lib/eitc";
 
 const NAMES: Record<EitcHousehold, string> = { single: "단독", "one-earner": "홑벌이", "dual-earner": "맞벌이" };
 
@@ -39,6 +39,21 @@ const monthly = (year: EitcYear) => EITC_HOUSEHOLDS.map((h) => Math.floor(EITC_R
 
 const [single1400, single1400Next] = [due("single", 1400, 2026), due("single", 1400, 2027)];
 const [avg26, avg27] = [monthly(2026), monthly(2027)];
+
+/** 법 제100조의5 제1항의 표 — 가구와 소득 연도마다 [이름, 늘어나는 구간, 줄어드는 구간] */
+const FORMULAS = EITC_HOUSEHOLDS.flatMap((h) =>
+  EITC_YEARS.map((year) => {
+    const { maxBenefit, maxIncome, peakStart, peakEnd } = EITC_RULES[year][h];
+    const end = `${peakEnd.toLocaleString("en-US")}만원`;
+    return [
+      `${NAMES[h]} ${year}년`,
+      `${peakStart}만원까지: 소득 × ${maxBenefit}/${peakStart}`,
+      `${end}부터: ${maxBenefit}만원 − (소득 − ${end}) × ${maxBenefit}/${(maxIncome - peakEnd).toLocaleString("en-US")}`,
+    ];
+  }),
+);
+/** 산정표로 올리기 전의 금액 — 2026년 소득 1,400만원 단독가구 */
+const beforeTable = Math.round((165 - ((1400 - 900) * 165) / 1300) * 10_000);
 
 /** 산정표에서 100만원마다 — 만원 단위 한 자리("101.6"), 받지 못하면 "-" */
 function AmountTable({ year, when, open }: { year: EitcYear; when: string; open?: boolean }) {
@@ -118,7 +133,7 @@ export default function EitcArticle() {
       <PaySection id="amounts" title="근로장려금 산정표: 연 소득별 금액" className={CARD}>
         <p>
           바로 찾기:{" "}
-          {([["household", "가구 유형"], ["calendar", "2027년 달력"], ["split", "반기로 받을 때"], ["missed", "놓쳤을 때"], ["eic-2027", "2027년에 오르는 기준"]] as const).map(([id, name], i) => (
+          {([["household", "가구 유형"], ["calendar", "2027년 달력"], ["split", "반기로 받을 때"], ["missed", "놓쳤을 때"], ["formula", "계산식"], ["eic-2027", "2027년에 오르는 기준"]] as const).map(([id, name], i) => (
             <Fragment key={id}>
               {i > 0 && ", "}
               <a href={`#${id}`} className="whitespace-nowrap font-bold text-electric hover:underline">{name}</a>
@@ -251,6 +266,15 @@ export default function EitcArticle() {
           12월 31일에 혼인신고가 되어 있으면 부부로 보고 그해 두 사람의 소득을 모두 합칩니다. 각각 900만원을 번 두 사람은 2026년 소득이면 따로 {koWon(due("single", 900, 2026).amount * 2)}, 부부이면{" "}
           {pay("dual-earner", 1800, 2026)}입니다. 2027년 소득은 어느 쪽이든 {pay("dual-earner", 1800, 2027)}입니다. 혼인신고를 하지 않았으면 각자 신청하고, 따로 살아도 이혼하지 않았으면 부부입니다.
         </Question>
+      </PaySection>
+
+      <PaySection id="formula" title="근로장려금 계산식" className={CARD}>
+        <p>
+          소득이 적은 구간에서는 벌수록 늘고, 가운데에서는 최대액을 받고, 그 뒤로는 벌수록 줄어듭니다. 2026년에 1,400만원을 번 단독가구는 165만원 − (1,400만원 − 900만원) × 165/1,300 = {koWon(beforeTable)}이고,
+          산정표가 1,000원 단위로 올려 {pay("single", 1400, 2026)}입니다.
+        </p>
+        <PayTable text dense label="가구와 소득 연도에 따른 근로장려금 계산식" head={["가구, 소득 연도", "소득이 적을 때", "소득이 많을 때"]} rows={FORMULAS} />
+        <p className="text-xs leading-5">홑벌이의 소득이 400만원보다 적으면 단독 금액이 조금 더 많아서, 산정표에는 그 금액이 적혀 있습니다.</p>
       </PaySection>
 
       <PaySection id="eic-2027" title="2027년 소득분부터 오르는 기준" className={CARD}>
