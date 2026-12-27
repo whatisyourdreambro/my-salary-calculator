@@ -76,6 +76,9 @@ describe("접힌 질문", () => {
     expect(faq.map((f) => [f.name, f.acceptedAnswer.text])).toEqual(shown);
     // 질문 수가 늘면 그 아래 광고가 한 칸(약 74px)씩 내려간다 — 2026-12-26 판과 같은 일곱
     expect(shown).toHaveLength(7);
+    // 펼친 답도 종전(2026-12-26 판의 답 길이, 긴 것부터)보다 길어지지 않게 — 펼치면 아래 광고를 민다. 글자 수로 어림해 10자까지 봐준다
+    const was = [279, 183, 153, 151, 145, 135, 126];
+    shown.map(([, a]) => a.length).sort((x, y) => y - x).forEach((n, i) => expect(n).toBeLessThanOrEqual(was[i] + 10));
   });
 
   it("새 질문 일곱 개는 종전 일곱 개보다 길지 않고, 답은 답부터 말한다", async () => {
