@@ -38,10 +38,6 @@ function nodes(node: unknown): El[] {
   const el = node as El;
   return [el, ...Children.toArray(el.props.children as ReactNode).flatMap(nodes)];
 }
-const text = (node: unknown): string =>
-  typeof node === "string" || typeof node === "number" ? String(node)
-    : Array.isArray(node) ? node.map(text).join("")
-      : isValidElement(node) ? text((node as El).props.children) : "";
 
 function draw(component: () => unknown) {
   state.cursor = 0;

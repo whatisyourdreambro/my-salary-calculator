@@ -10,8 +10,8 @@ vi.mock("react", async (original) => ({
 import { useKept } from "@/hooks/useKept";
 
 const store = new Map<string, string>();
-/** 그 값으로 한 번 그리고 효과까지 돌린다 */
-const draw = (value: string, restore = vi.fn()) => { useKept("vp-salary", value, restore); hooks.effect!(); return restore; };
+/** 칸 하나 — 그 값으로 한 번 그리고 효과까지 돌린다 */
+const Field = (value: string, restore = vi.fn()) => { useKept("vp-salary", value, restore); hooks.effect!(); return restore; };
 const open = () => { hooks.ref = null; };
 
 describe("useKept", () => {
@@ -23,20 +23,20 @@ describe("useKept", () => {
   afterEach(() => { vi.unstubAllGlobals(); });
 
   it("바꾸기 전에는 아무것도 남기지 않고, 바꾼 값은 쪽과 칸의 이름으로 남긴다", () => {
-    expect(draw("48,000,000")).not.toHaveBeenCalled();
+    expect(Field("48,000,000")).not.toHaveBeenCalled();
     expect(store.size).toBe(0);
-    draw("52,000,000");
+    Field("52,000,000");
     expect([...store]).toEqual([["moneysalary:field:/calc/vacation-pay:vp-salary", "52,000,000"]]);
   });
   it("돌아오면 넣었던 값을 되살리고, 다른 쪽의 같은 칸에는 넣지 않는다", () => {
-    draw("48,000,000"); draw("52,000,000");
+    Field("48,000,000"); Field("52,000,000");
     open();
-    expect(draw("48,000,000")).toHaveBeenCalledWith("52,000,000");
+    expect(Field("48,000,000")).toHaveBeenCalledWith("52,000,000");
     open(); vi.stubGlobal("location", { pathname: "/calc/ordinary-wage" });
-    expect(draw("48,000,000")).not.toHaveBeenCalled();
+    expect(Field("48,000,000")).not.toHaveBeenCalled();
   });
   it("저장할 수 없는 브라우저에서도 조용히 지나간다", () => {
     vi.stubGlobal("sessionStorage", { getItem: () => { throw new Error("denied"); }, setItem: () => { throw new Error("denied"); } });
-    expect(() => { draw("1"); draw("2"); }).not.toThrow();
+    expect(() => { Field("1"); Field("2"); }).not.toThrow();
   });
 });
