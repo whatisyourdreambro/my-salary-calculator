@@ -10,18 +10,22 @@
 
 export type FigurePart = readonly [text: string, hit: boolean];
 
-/** 금액 하나 — "1억 2,000만원", "4,135만", "150~200%", "10,700원", "3조 5,000억원" */
-const AMOUNT = String.raw`\d[\d,.]*(?:\s?[~∼-]\s?\d[\d,.]*)?\s?(?:%|(?:조|억|천만|만|천)(?:\s?\d[\d,.]*(?:억|천만|만|천))*(?:\s?원)?|원)`;
+const NUMBER = String.raw`\d[\d,.]*(?:\s?[~∼-]\s?\d[\d,.]*)?\s?`;
+const PERCENT = `${NUMBER}%`;
+const WON = String.raw`${NUMBER}(?:(?:조|억|천만|만|천)(?:\s?\d[\d,.]*(?:억|천만|만|천))*(?:\s?원)?|원)`;
+/** 금액 하나 — "1억 2,000만원", "4,135만", "150~200%", "3조 5,000억원". 같은 단위끼리면 둘 사이도 하나다 — "300만~500만원", "13.2%~16.5%" */
+const AMOUNT = [PERCENT, WON].map((unit) => String.raw`${unit}(?:\s?[~∼]\s?${unit})?`).join("|");
 const AMOUNT_RE = new RegExp(AMOUNT, "g");
-/** 뒤에 이어지는 글자를 보면 금액이 아닌 것 — "3만 명", "2억 배", "1천 곳", "10만 킬로" */
-const NOT_MONEY = /^\s?(?:여?\s?명|곳|개|건|배|가구|부|주(?![가-힣]*식)|회|번|톤|킬로|km|시간|편|쪽|자)/;
+/** 만·억으로 끝났는데 뒤에 세는 말이 오면 금액이 아니다 — "3만 명", "2억 배", "1천 곳", "10만 킬로". "1억부터"·"30억 자산"은 금액이다 */
+const BIG_END = /[조억만천]$/;
+const COUNTED = /^\s?(?:여?\s?명|곳|개(?!월|인|선)|건(?!강|물|설)|배(?!당|우)|가구|부(?!터|담|모|양|과|동)|주(?![가-힣]*식)|회(?!사)|번|톤|킬로|km|시간|편|쪽|자(?!산|금|녀|동|기|본))/;
 
 /** 글 한 줄에서 금액·비율을 앞에서부터 max 개까지 짚는다. 하나만 더 있으면 그것까지(넷 가운데 셋만 칠하지 않는다). 조각을 이으면 언제나 원래 글이다 */
 export function figureParts(text: string, max = 4): FigurePart[] {
   const out: FigurePart[] = [];
   let at = 0;
   // 낱말 가운데의 숫자(제3만…)나 금액이 아닌 것은 뺀다
-  const all = [...text.matchAll(AMOUNT_RE)].filter(({ index, 0: hit }) => !/[A-Za-z가-힣\d]$/.test(text.slice(0, index)) && !NOT_MONEY.test(text.slice(index + hit.length)));
+  const all = [...text.matchAll(AMOUNT_RE)].filter(({ index, 0: hit }) => !/[A-Za-z가-힣\d]$/.test(text.slice(0, index)) && !(BIG_END.test(hit) && COUNTED.test(text.slice(index + hit.length))));
   for (const { index, 0: hit } of all.length > max + 1 ? all.slice(0, max) : all) {
     if (index > at) out.push([text.slice(at, index), false]);
     out.push([hit, true]);

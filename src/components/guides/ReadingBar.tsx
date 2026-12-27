@@ -10,15 +10,11 @@
 //  - 끝까지 읽으면 동그라미가 ✓ 가 되고 작은 불꽃이 한 번 튄다(광고 가까이에서는 튀지 않는다 — burst.ts).
 //  - 1280px 부터는 왼쪽에 늘 보이는 목차가 있어 이 줄은 나오지 않는다. 그 목차의 노선은 여기서 채운다.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { createPortal, flushSync } from "react-dom";
-import { Check, ChevronDown, X } from "lucide-react";
-import Link from "@/components/AppLink";
-import { useModalDialog } from "@/hooks/useModalDialog";
+import { createPortal } from "react-dom";
+import { Check, ChevronDown } from "lucide-react";
 import type { GuideHeading } from "@/lib/guideHeadings";
-import { burst } from "@/lib/motion/burst";
-import { followReading, markStops, type Reading } from "@/lib/motion/reading";
-import { watchTerms, type Term } from "@/lib/motion/terms";
-import TableOfContents from "./TableOfContents";
+import { followReading, type Reading } from "@/lib/motion/reading";
+import type { Term } from "@/lib/motion/terms";
 
 /** 구역이 이보다 적으면 줄을 띄우지 않는다 — 한두 번 밀면 끝나는 글이다. 넓은 화면 왼쪽 목차의 노선은 그래도 채운다 */
 export const FEWEST = 3;
@@ -34,13 +30,14 @@ export default function ReadingBar({ headings, minutes, terms }: { headings: rea
   // from: 바로 앞에 읽던 구역 — 제목이 바뀔 때 밀려 나가는 글
   const [now, setNow] = useState<Reading & { from: number }>({ at: -1, bar: "out", top: 69, done: false, left: 0, width: 0, from: -1 });
   const [open, setOpen] = useState(false);
+  // 펼친 창(목차·용어)은 줄에 손이 닿을 때 받는다
+  const [Sheet, setSheet] = useState<typeof import("./ReadingSheet").default | null>(null);
+  const asked = useRef(false);
   const [left, setLeft] = useState("");
   const share = useRef(0);
   const cheered = useRef(false);
   const ring = useRef<SVGCircleElement>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const sheet = useRef<HTMLDialogElement>(null);
-  useModalDialog(open, sheet, button);
 
   useEffect(() => {
     const stops = headings.map((heading) => document.getElementById(heading.id)).filter((el) => el !== null);
@@ -55,10 +52,20 @@ export default function ReadingBar({ headings, minutes, terms }: { headings: rea
   useEffect(() => {
     if (!now.done || now.bar !== "in" || cheered.current) return;
     cheered.current = true;
-    burst(ring.current);
+    if (typeof window !== "undefined") import("@/lib/motion/burst").then(({ burst }) => burst(ring.current), () => {});
   }, [now.done, now.bar]);
 
-  useEffect(() => watchTerms(terms), [terms]);
+  useEffect(() => {
+    if (!terms.length) return;
+    let left = false;
+    let stop: (() => void) | undefined;
+    // import() 는 서버 묶음에 들어가지 않게 typeof window 의 참 분기에만 둔다(HeaderSearch 와 같은 이유)
+    if (typeof window !== "undefined") import("@/lib/motion/terms").then(({ watchTerms }) => { if (!left) stop = watchTerms(terms); }, () => {});
+    return () => {
+      left = true;
+      if (stop) stop();
+    };
+  }, [terms]);
 
   // 목차에서 고른 제목으로 초점을 옮긴다 — 자판과 화면 읽기 도구가 그 자리에서 이어 읽는다
   useEffect(() => {
@@ -73,15 +80,16 @@ export default function ReadingBar({ headings, minutes, terms }: { headings: rea
     return () => document.removeEventListener("click", go);
   }, []);
 
+  const load = () => {
+    if (asked.current) return;
+    asked.current = true;
+    if (typeof window !== "undefined") import("./ReadingSheet").then((module) => setSheet(() => module.default), () => { asked.current = false; });
+  };
   const unfold = () => {
+    load();
     setLeft(minutes ? minutesLeft(minutes, share.current) : "");
     setOpen(true);
   };
-  // 펼친 목차의 노선을 지금 자리까지 채운다(접혀 있을 때는 잴 수 없다)
-  useEffect(() => {
-    const list = open && sheet.current?.querySelector<HTMLElement>("[data-toc]");
-    if (list) markStops(list, now.at);
-  }, [open, now.at]);
 
   if (headings.length < FEWEST) return null;
   const heading = headings[Math.max(0, now.at)];
@@ -90,7 +98,7 @@ export default function ReadingBar({ headings, minutes, terms }: { headings: rea
   return createPortal(
     <>
       <div className="ms-reading" data-bar={now.bar} style={line} inert={now.bar !== "in"}>
-        <button ref={button} type="button" onClick={unfold} aria-haspopup="dialog" aria-expanded={open} aria-label={`목차 펼치기. 지금 ${now.at + 1}번째 ${heading.text}`}>
+        <button ref={button} type="button" onPointerDown={load} onFocus={load} onClick={unfold} aria-haspopup="dialog" aria-expanded={open} aria-label={`목차 펼치기. 지금 ${now.at + 1}번째 ${heading.text}`}>
           <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
             <circle cx="14" cy="14" r="12" />
             <circle ref={ring} cx="14" cy="14" r="12" pathLength="1" />
@@ -106,49 +114,7 @@ export default function ReadingBar({ headings, minutes, terms }: { headings: rea
           <ChevronDown className="h-5 w-5 shrink-0" aria-hidden="true" />
         </button>
       </div>
-      <dialog
-        ref={sheet}
-        data-ms-dialog=""
-        data-ms-unroll=""
-        className="ms-toc-sheet"
-        style={line}
-        aria-labelledby="reading-toc-title"
-        onCancel={(event) => { event.preventDefault(); setOpen(false); }}
-        onClick={(event) => {
-          const link = event.target instanceof Element && event.target.closest("a");
-          // 제목을 골랐으면 창을 먼저 닫는다 — 그다음 브라우저가 그 자리로 간다
-          if (link) flushSync(() => setOpen(false));
-          else if (event.target === sheet.current) setOpen(false);
-        }}
-      >
-        {open && (
-          <div data-toc-scroll="">
-            <div className="flex items-center justify-between gap-3 pb-1">
-              <p id="reading-toc-title" className="text-base font-bold text-foreground">이 글의 목차</p>
-              <span className="ml-auto text-sm tabular-nums text-muted-foreground">{left}</span>
-              <button type="button" onClick={() => setOpen(false)} aria-label="목차 닫기" className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground">
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
-            <TableOfContents headings={headings} cascade />
-            {terms.length > 0 && (
-              <div className="mt-3 border-t border-border pt-3">
-                <p className="mb-1 text-sm font-bold text-foreground">이 글에 나온 말</p>
-                <ul className="text-sm leading-6">
-                  {terms.map((term) => (
-                    <li key={term.word}>
-                      <Link href={`/glossary/${term.slug}`} className="flex min-h-11 items-center gap-2 text-muted-foreground hover:text-foreground">
-                        <b className="shrink-0 font-semibold text-link">{term.word}</b>
-                        <span className="min-w-0 truncate">{term.meaning}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        )}
-      </dialog>
+      {Sheet && <Sheet open={open} close={() => setOpen(false)} opener={button} style={line} headings={headings} at={now.at} left={left} terms={terms} />}
     </>,
     document.body,
   );

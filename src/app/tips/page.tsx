@@ -5,6 +5,8 @@ import Link from "@/components/AppLink";
 import { HomeTopAd, InArticleAd, GuideMidAd, MultiplexAd } from "@/components/AdPlacement";
 import CoupangBanner from "@/components/CoupangBanner";
 import JsonLd from "@/components/JsonLd";
+import LateScenes from "@/components/motion/LateScenes";
+import PenText from "@/components/PenText";
 import ShareSection from "@/components/ShareSection";
 import { autoBreadcrumbLd, faqLd } from "@/lib/structuredData";
 import { buildPageMetadata } from "@/lib/seo";
@@ -143,7 +145,7 @@ export default function TipsPage() {
  {section.items.map((item, ii) => (
  <div key={ii} className="p-6 rounded-xl border border-canvas bg-white hover:border-primary/30 hover:shadow-sm transition-all">
  <h3 className="font-bold text-navy text-base mb-2 leading-snug">{item.title}</h3>
- <p className="text-muted-blue text-sm leading-relaxed">{item.desc}</p>
+ <p className="text-muted-blue text-sm leading-relaxed"><PenText scene="" max={2}>{item.desc}</PenText></p>
  </div>
  ))}
  </div>
@@ -171,6 +173,7 @@ export default function TipsPage() {
  <MultiplexAd />
  </div>
    <TopicNextSteps path="/tips" />
+ <LateScenes />
  </main>
  );
 }

@@ -1,10 +1,9 @@
-// 글 속의 어려운 말에 점선이 그어지고, 누르면 그 자리에 한 줄 뜻이 뜬다 (2026-12-27). 가이드에서만, 쪽이 한가해진 뒤 받는다(guides/ReadingBar.tsx).
+// 글 속의 어려운 말에 점선이 그어지고, 누르면 그 자리에 한 줄 뜻이 뜬다 (2026-12-27). 어려운 말이 있는 글에서만, 쪽이 한가해진 뒤 받는다(guides/ReadingBar.tsx).
 //
 //  - 태그를 넣지 않는다: 브라우저의 글자 칠하기(CSS Custom Highlight)로 점선만 긋는다 → 줄바꿈도 광고 자리도 그대로다. 없는 브라우저는 점선이 없다
 //    (그래도 목차를 펼치면 '이 글에 나온 말'이 있다 — 자판과 화면 읽기 도구도 거기서 뜻을 본다).
 //  - 뜻은 body 끝에 떴다가, 다른 곳을 누르거나 Esc 를 누르거나 멀리 스크롤하면 사라진다. 광고에서 24px 안쪽에는 띄우지 않는다.
-import { placeBubble } from "./copyRow";
-import { adBoxes, move, MS, rect } from "./core";
+import { dismiss, float } from "./bubble";
 
 export interface Term {
   word: string;
@@ -57,10 +56,7 @@ export function watchTerms(terms: readonly Term[]): () => void {
   const close = () => {
     const old = bubble;
     bubble = null;
-    if (!old) return;
-    const gone = move(old, { opacity: [1, 0], translate: ["none", "0 -6px"] }, MS.close);
-    if (gone) gone.finished.then(() => old.remove(), () => old.remove());
-    else old.remove();
+    if (old) dismiss(old);
   };
   const open = (term: Term, range: Range, x: number) => {
     const el = document.createElement("div");
@@ -74,14 +70,9 @@ export function watchTerms(terms: readonly Term[]): () => void {
     link.href = "/glossary/" + encodeURIComponent(term.slug);
     link.textContent = "용어 사전에서 더 보기";
     el.append(name, meaning, link);
-    document.body.append(el);
-    const header = document.querySelector("header");
-    const bar = document.querySelector(".ms-reading[data-bar=in]");
     const line = range.getBoundingClientRect();
-    const spot = placeBubble(line, rect(range.startContainer.parentElement!.closest(".prose")!), { width: el.offsetWidth, height: el.offsetHeight }, x, rect(bar || header || document.body).bottom, adBoxes());
-    if (!spot) return el.remove();
-    el.style.left = spot.left + scrollX + "px";
-    el.style.top = spot.top + scrollY + "px";
+    const spot = float(el, line, range.startContainer.parentElement!.closest(".prose")!, x);
+    if (!spot) return;
     // 말이 있는 쪽을 축으로 부풀어 오른다
     el.style.transformOrigin = x - spot.left + "px " + (spot.top < line.top ? "100%" : "0%");
     bubble = el;

@@ -8,7 +8,8 @@ import { minutesLeft } from "@/components/guides/ReadingBar";
 import { getGlossaryBySlug } from "@/data/glossaryData";
 import { koGuides } from "@/lib/guidesContent";
 import { guideTerms, termAt } from "@/lib/guideTerms";
-import { placeBubble, rowText, tableHtml, tableText } from "@/lib/motion/copyRow";
+import { placeBubble } from "@/lib/motion/bubble";
+import { rowText, tableHtml, tableText } from "@/lib/motion/copyRow";
 import type { Reading } from "@/lib/motion/reading";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");

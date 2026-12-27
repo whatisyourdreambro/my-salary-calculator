@@ -6,12 +6,11 @@
 //  - 링크를 누르거나 글을 끌어 고르는 중이면 아무 일도 없다.
 import { trackEvent } from "@/lib/analytics";
 import { publicShareUrl } from "@/lib/sharePolicy";
-import { adBoxes, move, MS, nearAd, rect, STAGGER } from "./core";
+import { dismiss, float } from "./bubble";
+import { move, rect, STAGGER } from "./core";
 
 const PICKED = "data-ms-picked";
-/** 단추와 광고 사이 / 단추와 줄 사이(px) / 저절로 사라지는 시간(ms) */
-const CLEAR = 24;
-const GAP = 6;
+/** 저절로 사라지는 시간(ms) */
 const STAY = 6000;
 const DONE = 1500;
 
@@ -39,10 +38,7 @@ function close() {
   clearTimeout(timer);
   const old = bubble;
   bubble = null;
-  if (!old) return;
-  const gone = move(old, { opacity: [1, 0], translate: ["none", "0 -6px"] }, MS.close);
-  if (gone) gone.finished.then(() => old.remove(), () => old.remove());
-  else old.remove();
+  if (old) dismiss(old);
 }
 
 const later = (ms: number) => {
@@ -72,30 +68,12 @@ const label = (button: Element, icon: string, text: string) => {
   button.replaceChildren(document.createRange().createContextualFragment(icon), span);
 };
 
-/** 줄 위(머리글에 가리면 아래)에서 광고와 떨어진 자리. 없으면 null */
-export function placeBubble(row: DOMRect, box: DOMRect, size: { width: number; height: number }, x: number, ceiling: number, ads: readonly DOMRect[]) {
-  const left = Math.min(Math.max(x - size.width / 2, Math.max(8, box.left)), Math.min(innerWidth - 8, box.right) - size.width);
-  for (const top of [row.top - size.height - GAP, row.bottom + GAP]) {
-    const spot = { top, bottom: top + size.height, left, right: left + size.width };
-    if (top > ceiling && !nearAd(spot, ads, CLEAR)) return { left, top };
-  }
-  return null;
-}
-
-function float(el: HTMLElement, row: Element, table: Element, x: number): boolean {
-  document.body.append(el);
-  const header = document.querySelector("header");
-  const bar = document.querySelector(".ms-reading[data-bar=in]");
-  const spot = placeBubble(rect(row), rect(table.parentElement!), { width: el.offsetWidth, height: el.offsetHeight }, x, rect(bar || header || document.body).bottom, adBoxes());
-  if (!spot) {
-    el.remove();
-    return false;
-  }
-  el.style.left = spot.left + scrollX + "px";
-  el.style.top = spot.top + scrollY + "px";
+/** el 을 줄 위에 띄운다. 자리가 없으면 false */
+const show = (el: HTMLElement, row: Element, table: Element, x: number) => {
+  if (!float(el, rect(row), table.parentElement!, x)) return false;
   bubble = el;
   return true;
-}
+};
 
 /** 표를 처음 만난 사람에게 한 번 알려 준다 — 줄 하나가 살짝 빛나고 그 위에 말이 뜬다 */
 export function hintRow(table: HTMLTableElement) {
@@ -107,7 +85,7 @@ export function hintRow(table: HTMLTableElement) {
   el.dataset.hint = "";
   el.setAttribute("aria-hidden", "true");
   el.textContent = "줄을 누르면 복사할 수 있어요";
-  if (!float(el, row, table, innerWidth / 2)) return;
+  if (!show(el, row, table, innerWidth / 2)) return;
   move(row, { backgroundColor: ["transparent", "hsl(var(--link) / 0.18)", "transparent"] }, 760);
   later(3400);
 }
@@ -131,7 +109,7 @@ export function tapRow(row: Element, x: number) {
   label(one, COPY, "이 줄 복사");
   label(all, COPY, "표 복사");
   el.append(one, all);
-  if (!float(el, row, table, x)) return;
+  if (!show(el, row, table, x)) return;
   later(STAY);
 
   const lines = Array.from(table.rows);

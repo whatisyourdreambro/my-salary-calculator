@@ -4,7 +4,7 @@ import { createElement, type AnchorHTMLAttributes } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/AppLink", () => ({ default: ({ prefetch: _prefetch, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { prefetch?: boolean }) => createElement("a", props) }));
+vi.mock("@/components/AppLink", () => ({ default: ({ prefetch, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { prefetch?: boolean }) => (void prefetch, createElement("a", props)) }));
 vi.mock("@/components/AdPlacement", () => ({ HomeTopAd: () => null, InArticleAd: () => null, GuideMidAd: () => null, MultiplexAd: () => null }));
 vi.mock("@/components/CoupangBanner", () => ({ default: () => null }));
 
