@@ -12,6 +12,8 @@ import { getMonthlyNetEstimateManwon } from "@/lib/salaryMetadataEstimate";
 
 interface PaySlideProps {
   title: string;
+  /** 제목을 h2 로 — 이미 있던 제목 자리일 때만(새 상자는 제목을 늘리지 않는다) */
+  heading?: boolean;
   /** 누구의 연봉인지 — "간호사" */
   name: string;
   /** 막대의 양 끝과 처음 자리(만원) */
@@ -22,30 +24,36 @@ interface PaySlideProps {
   marks: [text: string, manwon: number][];
   money: (manwon: number) => string;
   href: (manwon: number) => string;
+  /** 다른 상자와 나란히 놓을 때 — 넓은 화면에서도 위아래로 쌓는다(높이 214px) */
+  stacked?: boolean;
 }
 
 /** 칸이 예순을 넘지 않게 — 범위가 넓은 직업은 성기게 */
 const stepOf = (span: number) => [50, 100, 200, 500, 1_000].find((step) => span / step <= 60) ?? 2_000;
 
-export default function PaySlide({ title, name, from, to, start, marks, money, href }: PaySlideProps) {
+export default function PaySlide({ title, heading = true, name, from, to, start, marks, money, href, stacked }: PaySlideProps) {
   const step = stepOf(to - from);
   const first = Math.floor(from / step) * step;
   const amounts = Array.from({ length: Math.ceil((to - first) / step) + 1 }, (_, i) => first + i * step);
   // 처음 자리와 표시한 자리는 눈금에 없는 금액이어도 그대로 선다
   for (const manwon of [start, ...marks.map(([, m]) => m)]) if (!amounts.includes(manwon)) amounts.push(manwon);
   amounts.sort((a, b) => a - b);
-  const scale: PayScale = { amounts, ticks: marks.map(([text, manwon]) => [manwon, text]) };
+  // 가운데 표시가 옆 글과 닿을 만큼 가까우면 양 끝의 둘만 적는다
+  const where = (manwon: number) => amounts.indexOf(manwon) / (amounts.length - 1);
+  const shown = marks.filter(([, manwon], i) => i === 0 || i === marks.length - 1 || (where(manwon) - where(marks[i - 1][1]) > 0.17 && where(marks[i + 1][1]) - where(manwon) > 0.17));
+  const scale: PayScale = { amounts, ticks: shown.map(([text, manwon]) => [manwon, text]) };
   const annual = amounts.map(money);
   const net = amounts.map((manwon) => getMonthlyNetEstimateManwon(manwon).toLocaleString("ko-KR"));
   const at = nearestIndex(scale, start);
+  const Title = heading ? "h2" : "p";
   return (
-    <section data-msy-module="pay-slide" className="mb-6 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 text-white min-[460px]:grid min-[460px]:grid-cols-[0.85fr_1.15fr] min-[460px]:items-center min-[460px]:gap-5 min-[460px]:py-5 sm:grid-cols-2 sm:gap-8"
+    <section data-msy-module="pay-slide" className={`rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4 text-white ${stacked ? "" : "mb-6 min-[460px]:grid min-[460px]:grid-cols-[0.85fr_1.15fr] min-[460px]:items-center min-[460px]:gap-5 min-[460px]:py-5 sm:grid-cols-2 sm:gap-8"}`}
       style={{ "--foreground": "0 0% 100%", "--border": "0 0% 100% / 0.32", "--card": "223 90% 47%", "--content-muted": "220 100% 94%" } as CSSProperties}>
       <div>
-        <h2 className="text-lg font-bold">{title}</h2>
-        <p className="mt-1 text-sm leading-5 text-blue-100 sm:leading-6">막대를 밀면 한 달에 들어오는 돈이 바뀌어요.<span className="max-sm:hidden">{` 신입 하한부터 시니어 상한까지, ${name} 연봉의 범위입니다.`}</span></p>
+        <Title className="text-lg font-bold">{title}</Title>
+        <p className={`mt-1 text-sm leading-5 text-blue-100 ${stacked ? "" : "sm:leading-6"}`}>막대를 밀면 한 달에 들어오는 돈이 바뀌어요.{!stacked && <span className="max-sm:hidden">{` 신입 하한부터 시니어 상한까지, ${name} 연봉의 범위입니다.`}</span>}</p>
       </div>
-      <SlideBox label="연봉으로 세후 월급 보기" texts={{ annual, net, to: amounts.map(href) }} say={["연봉 ", "annual", ", 세후 월 약 ", "net", "만원"]} className="mt-1.5 min-[460px]:mt-0">
+      <SlideBox label="연봉으로 세후 월급 보기" texts={{ annual, net, to: amounts.map(href) }} say={["연봉 ", "annual", ", 세후 월 약 ", "net", "만원"]} className={stacked ? "mt-1.5" : "mt-1.5 min-[460px]:mt-0"}>
         <p className="whitespace-nowrap text-[13px] leading-5 text-blue-100">연봉 <b data-q="annual" className="text-white">{annual[at]}</b>이면 세후 월 약</p>
         <div className="flex items-center justify-between gap-3">
           <p className="flex items-baseline gap-1 whitespace-nowrap font-bold"><span data-q="net"><Reels text={net[at]} className="text-[2rem] font-extrabold tracking-tight" /></span>만원</p>

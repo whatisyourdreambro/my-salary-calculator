@@ -112,7 +112,7 @@ describe("세후 막대(직업 쪽)", () => {
       expect(html, job.id).toContain(`aria-valuetext="연봉 ${formatManwonShort(job.salary.overall)}, 세후 월 약 ${getMonthlyNetEstimateManwon(job.salary.overall).toLocaleString("ko-KR")}만원"`);
       const target = Number(/data-q="to" href="\/salary\/(\d+)"/.exec(html)![1]);
       expect(isStaticSalaryAmount(target), job.id).toBe(true);
-      expect(text(html), job.id).toMatch(/신입 주니어 시니어/);
+      expect(text(html), job.id).toMatch(/신입 (?:주니어 )?시니어/); // 가운데 표시는 옆 글과 닿으면 뺀다
     }
   });
 });

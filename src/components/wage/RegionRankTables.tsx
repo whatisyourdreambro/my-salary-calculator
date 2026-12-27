@@ -31,6 +31,7 @@ export default function RegionRankTables() {
             ["전국", formatManwonKorean(meanManwon), `${over100m.sharePercent.toFixed(1)}%`],
           ]}
           strongRow={provinces.length}
+          bars={[...provinces.map((region) => regionAverage(region).manwon), meanManwon].map((manwon) => manwon / regionAverage(provinces[0]).manwon)}
         />
       </section>
 
@@ -45,6 +46,7 @@ export default function RegionRankTables() {
             <Link key={`${province} ${name}`} href={`/region/${idOf.get(province)}`} className={link}>{`${i + 1}. ${province} ${name}`}</Link>,
             formatManwonKorean(manwon),
           ])}
+          bars={topDistricts(COUNT).map(({ manwon }) => manwon / topDistricts(1)[0].manwon)}
         />
       </section>
 
