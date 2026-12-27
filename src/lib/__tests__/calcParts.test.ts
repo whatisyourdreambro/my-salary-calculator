@@ -64,7 +64,7 @@ describe("돈다발", () => {
   });
 
   it("돈다발 바로 아래의 줄은 가만히 있고 그 안의 막대만 찬다", () => {
-    const html = renderToStaticMarkup(createElement(BonusResult, { gross: 20_000_000, tax: calcBonusNet(60_000_000, 20_000_000), grossLabel: "총 성과급 (세전)", parts: [{ label: "가", note: "", value: 3 }, { label: "나", note: "", value: 2 }] }));
+    const html = renderToStaticMarkup(createElement(BonusResult, { gross: 20_000_000, tax: calcBonusNet(60_000_000, 20_000_000), grossLabel: "총 성과급 (세전)", grossNote: "", parts: [{ label: "가", note: "", value: 3 }, { label: "나", note: "", value: 2 }] }));
     expect(html.match(/data-ms-quiet=""/g)).toHaveLength(2);
     expect(read("src/lib/motion/reveal.ts")).toContain('const STILL = "[data-ms-quiet],');
   });
