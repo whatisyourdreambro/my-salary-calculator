@@ -220,7 +220,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "sk-hynix-stock-2026": ["e11ce6ebce990a3b", "2026-11-03"],
   "sk-hynix-wage-2026": ["3e51f53451ee918c", "2026-12-25"],
   "social-insurance-reduction": ["f664265068b59501", "2026-11-03"],
-  "tax-refund-mistakes-2026": ["bd9f82a311755844", "2026-12-25"],
+  "tax-refund-mistakes-2026": ["eb2599545c0354ed", "2026-12-27"],
   "temp-two-home-3year-rule-2026": ["a9bf9822802e740a", "2026-11-01"],
   "unemployment-benefits-complete": ["82240ea83172ac08", "2026-12-25"],
   "unemployment-insurance-2026": ["8c97bf0cc9cb523e", "2026-11-03"],

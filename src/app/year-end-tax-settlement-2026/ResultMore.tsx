@@ -58,7 +58,7 @@ function TextTable({ caption, head, rows }: { caption: string; head: string[]; r
                 {row[0]}
               </th>
               {row.slice(1).map((cell, i) => (
-                <td key={i} className="border-0 px-4 py-2 text-sm text-muted-blue tabular-nums">
+                <td key={i} className="break-keep border-0 px-4 py-2 text-sm text-muted-blue tabular-nums">
                   {cell}
                 </td>
               ))}
@@ -192,7 +192,7 @@ export default function ResultMore() {
               "일한 날이나 시간으로 받고 한 곳에서 3개월(건설업은 1년) 미만으로 일하는 사람입니다. 받을 때 뗀 세금으로 끝나 연말정산이 없습니다. 일당 15만원까지는 떼는 세금이 없습니다. 하루치씩 받으면 187,000원까지 없지만, 여러 날 치를 한 번에 받으면 그 세금을 더해 1,000원 이상일 때 빠집니다.",
             ],
             ["한 곳에서 3개월 이상", "직원과 똑같이 회사가 정산합니다. 3개월 이상 일하기로 하고 먼저 그만둔 사람도 같습니다."],
-            ["3.3%를 떼고 받음", "사업소득이라 연말정산이 없습니다. 5월에 종합소득세로 신고합니다."],
+            ["3.3%를 떼고 받음", "사업소득이라 연말정산이 없습니다. 5월에 종합소득세로 신고합니다. 2027년 1월부터 받는 돈은 대부분 2.2%로 낮아집니다(소득세법 제129조)."],
           ]}
         />
         <p className={P}>

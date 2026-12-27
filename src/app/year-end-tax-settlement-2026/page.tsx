@@ -270,7 +270,7 @@ export default function YearEndTaxResultPage() {
  <tbody>
  {TAX_LINES.map(([no, name, meaning, tax, local]) => (
  <tr key={no} className={`border-t border-canvas-200 ${no === "75" ? "bg-electric-10" : ""}`}>
- <th scope="row" className="border-0 bg-transparent px-2 py-1.5 text-left text-sm font-bold text-navy md:px-4">
+ <th scope="row" className="break-keep border-0 bg-transparent px-2 py-1.5 text-left text-sm font-bold text-navy md:px-4">
  <span className={LINE_NO}>{no}</span>
  {name}
  <span className="block text-xs font-medium text-muted-blue">{meaning}</span>
@@ -294,7 +294,7 @@ export default function YearEndTaxResultPage() {
  <tbody>
  {INCOME_LINES.map(([no, name, meaning, amount]) => (
  <tr key={no} className="border-t border-canvas-200">
- <th scope="row" className="border-0 bg-transparent px-2 py-1.5 text-left text-sm font-bold text-navy md:px-4">
+ <th scope="row" className="break-keep border-0 bg-transparent px-2 py-1.5 text-left text-sm font-bold text-navy md:px-4">
  <span className={LINE_NO}>{no}</span>
  {name}
  <span className="block text-xs font-medium text-muted-blue">{meaning}</span>

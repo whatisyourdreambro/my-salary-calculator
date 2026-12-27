@@ -189,6 +189,8 @@ describe("이유, 기한, 안 했을 때", () => {
     expect(daily(187_000) * 2).toBeGreaterThan(1_000);
     expect(row("한 곳에서 3개월 이상")![1]).toContain("3개월 이상 일하기로 하고 먼저 그만둔 사람도 같습니다");
     expect(text).toContain("벌금은 없지만 공제가 빠져 세금이 늘어납니다");
+    // 인적용역 원천징수세율 3% → 2%: 소득세법 제129조 제1항 제3호, 법률 제22151호 부칙 제16조(2027년 1월 1일 뒤에 주는 돈부터). 보험모집·방문판매 등은 3% 그대로
+    expect(row("3.3%를 떼고 받음")![1]).toContain("2027년 1월부터 받는 돈은 대부분 2.2%로 낮아집니다(소득세법 제129조)");
     expect(text).toContain("총급여 1,302만원까지 결정세액이 0원입니다. 월급 250만원이면 8월, 300만원이면 9월 이후에 입사한 사람이 여기에 듭니다.");
   });
 
@@ -238,6 +240,14 @@ describe("구조화 데이터, 바로 가기, 광고 자리", () => {
   it("글꼴 조각을 더 받게 하는 드문 글자가 없다 — 한 글자마다 90KB 넘는 파일이 하나씩 내려온다", () => {
     const extra = JSON.parse(read("src/app/fonts/korean-subsets.json")).extraCharacters.slice(1).join("");
     expect([...new Set(text)].filter((c) => extra.includes(c))).toEqual([]);
+  });
+
+  it("돌려받는 돈의 한도는 기납부세액이다 — 같은 물음에 답하는 가이드도 다르게 말하지 않는다", () => {
+    expect(text).toContain("돌려받는 돈은 이미 낸 세금(기납부세액)까지입니다");
+    // 결정세액이 한도인 것은 '공제로 늘어나는 환급액'이다. '환급액은 결정세액을 넘지 않습니다'는 틀린 말이다(결정세액 0원이면 뗀 세금을 모두 받는다)
+    const guides = read("src/lib/guides/supplements-2026-10.ts");
+    expect(guides).toContain("<h2>공제로 늘어나는 환급액은 결정세액까지입니다</h2>");
+    expect(guides).not.toContain("환급액은 결정세액을 넘지 않습니다");
   });
 
   it("12월에만 맞는 말과 옛 공제 점검 카드가 남지 않았다", () => {
