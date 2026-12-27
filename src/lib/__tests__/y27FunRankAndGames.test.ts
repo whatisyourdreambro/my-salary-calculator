@@ -91,7 +91,7 @@ function motionAroundAds(file: string) {
     if (ts.isJsxElement(node) && node.openingElement.tagName.getText(ast).startsWith("motion.")) {
       const initial = node.openingElement.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.getText(ast) === "initial");
       next = [...wrappers, initial && ts.isJsxAttribute(initial) ? initial.initializer?.getText(ast) ?? "" : "없음"];
-    } else if (ts.isJsxElement(node) && /styles\.(?:next|prev|reveal|face|tile|unroll|stamp)\b|data-ms-enter|animate-/.test(node.openingElement.getText(ast))) next = [...wrappers, "등장 움직임"];
+    } else if (ts.isJsxElement(node) && /styles\.(?:next|prev|reveal|face|tile|unroll|stamp|print)\b|data-ms-enter|animate-/.test(node.openingElement.getText(ast))) next = [...wrappers, "등장 움직임"];
     ts.forEachChild(node, (child) => visit(child, next));
   };
   visit(ast, []);
@@ -102,13 +102,16 @@ describe("결과 광고를 감싼 상자는 투명·축소로 시작하지 않�
   it.each([
     ["src/app/fun/meme-coin/page.tsx", ["{false}"]],
     ["src/app/fun/reincarnation/page.tsx", ["{false}"]],
-    ["src/app/fun/salary-slip/page.tsx", ["{false}"]],
     // 2026-12-27 framer-motion 을 걷어낸 쪽 — 감싼 상자에 움직임이 아예 없다
     ["src/app/fun/rich-dna-test/RichDNAClient.tsx", []],
     ["src/app/fun/spending-test/page.tsx", []],
     ["src/app/fun/financial-mbti/page.tsx", []],
     ["src/app/fun/iq-test/IQTestClient.tsx", []],
     ["src/app/fun/fortune/page.tsx", []],
+    ["src/app/fun/salary-slip/page.tsx", []],
+    ["src/app/fun/what-to-buy/page.tsx", []],
+    ["src/app/fun/lunch-roulette/page.tsx", []],
+    ["src/app/fun/salary-battle/SalaryBattleClient.tsx", []],
   ])("%s", (file, found) => {
     expect(motionAroundAds(file)).toEqual({ ads: 1, found });
     expect(read(file).includes("framer-motion")).toBe(found.length > 0);
