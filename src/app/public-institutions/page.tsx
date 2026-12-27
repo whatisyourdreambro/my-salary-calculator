@@ -14,6 +14,7 @@ import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import PublicInstitutionSalaryClient from "./PublicInstitutionSalaryClient";
 import PublicPayRanking from "./PublicPayRanking";
+import { BaseBar, UNDER } from "@/components/stats/RowBar";
 
 const local = publicPayByKind[3];
 const DESCRIPTION = `공기업·준정부기관·기타공공기관 ${publicPayRows.length - local.count}곳과 지방공기업 ${local.count}곳의 신입 초봉, 세후 월급, 평균연봉을 공시 그대로 순위로 봅니다. 이름과 지역으로 찾고 내 조건의 실수령액도 계산하세요.`;
@@ -60,7 +61,8 @@ export default function PublicInstitutionsPage() {
           <h2 id="kind-heading" className="mb-4 text-2xl font-bold">유형별 평균, 어디가 높을까요?</h2>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {publicPayByKind.map((kind) => (
-              <div key={kind.label} className="rounded-2xl border border-border bg-card p-4 sm:p-5">
+              <div key={kind.label} className={`${UNDER} rounded-2xl border border-border bg-card p-4 sm:p-5`}>
+                <BaseBar value={kind.average / Math.max(...publicPayByKind.map((other) => other.average))} />
                 <h3 className="font-bold">{kind.label} <span className="text-sm font-normal text-muted-foreground">{kind.count}곳</span></h3>
                 <p className="mt-3 text-sm text-muted-foreground">신입 초봉<strong className="block text-lg text-foreground tabular-nums">{formatManwonKorean(kind.entry)}</strong>세후 월 {kind.net}만원</p>
                 <p className="mt-3 text-sm text-muted-foreground">평균연봉<strong className="block text-lg text-foreground tabular-nums">{formatManwonKorean(kind.average)}</strong></p>
