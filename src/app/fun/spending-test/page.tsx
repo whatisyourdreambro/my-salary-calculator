@@ -225,35 +225,35 @@ export default function SpendingTestPage() {
               // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 결과 카드만 움직인다
               <div key="result">
                 {/* Capture target */}
-                <div ref={resultRef} data-share-color-scope className={`text-white bg-[#0D1117] rounded-3xl border border-white/10 p-6 sm:p-8 mb-4 ${styles.reveal}`}>
-                  <p className="text-center text-sm font-bold text-gray-400 mb-6">나의 소비 성향</p>
+                <div ref={resultRef} data-share-color-scope className={`text-white bg-[#0D1117] rounded-3xl border border-white/10 p-5 sm:p-6 mb-4 ${styles.reveal}`}>
+                  <p className="text-center text-sm font-bold text-gray-400 mb-3">나의 소비 성향</p>
 
-                  <div className={`relative w-28 h-28 mx-auto mb-6 rounded-full flex items-center justify-center bg-gradient-to-br ${result.gradient} shadow-2xl ${styles.face}`}>
+                  <div className={`relative w-24 h-24 mx-auto mb-4 rounded-full flex items-center justify-center bg-gradient-to-br ${result.gradient} shadow-2xl ${styles.face}`}>
                     <span className="text-5xl">{result.emoji}</span>
                     <Cheer after={700} />
                   </div>
 
-                  <h2 className={`text-4xl sm:text-5xl font-black mb-6 text-center ${result.textColor}`}>
+                  <h2 className={`text-3xl sm:text-4xl font-black mb-4 text-center ${result.textColor}`}>
                     {result.title}
                   </h2>
 
-                  <div className={`${result.bg} border ${result.border} rounded-2xl p-5 mb-5`}>
+                  <div className={`${result.bg} border ${result.border} rounded-2xl p-4 mb-4`}>
                     <p className="text-base leading-relaxed text-gray-300 text-center break-keep">
                       {result.description}
                     </p>
                   </div>
 
                   {/* 네 동물 가운데 누구의 답을 몇 번 골랐는지 */}
-                  <ul className="mb-5 grid grid-cols-4 gap-2 text-center text-sm font-bold">
+                  <ul className="mb-4 grid grid-cols-4 gap-2 text-center text-sm font-bold">
                     {(Object.keys(scores) as Animal[]).map((key) => (
-                      <li key={key} className={`rounded-xl border py-2 ${scores[key] ? "border-white/30 bg-white/10 text-white" : "border-white/10 text-gray-500"}`}>
-                        <span aria-hidden="true" className="block text-2xl leading-8">{resultTypes[key].emoji}</span>
+                      <li key={key} className={`rounded-xl border py-1.5 ${scores[key] ? "border-white/30 bg-white/10 text-white" : "border-white/10 text-gray-500"}`}>
+                        <span aria-hidden="true" className="block text-2xl leading-7">{resultTypes[key].emoji}</span>
                         <span className="sr-only">{resultTypes[key].title} </span>{scores[key]}개
                       </li>
                     ))}
                   </ul>
 
-                  <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-gray-400 text-center break-keep">
+                  <div className="bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-gray-400 text-center break-keep">
                     {result.tip}
                   </div>
                 </div>

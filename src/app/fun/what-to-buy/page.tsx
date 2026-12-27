@@ -122,9 +122,9 @@ export default function WhatToBuyPage() {
  </div>
 
  {result && (
- <div key={`${result.name}-${result.budget}`} className={`duotone-card border-t-4 border-t-primary p-6 text-center shadow-[0_8px_30px_rgb(0,0,0,0.06)] sm:p-9 ${styles.reveal}`}>
- <p className="mb-2 text-sm font-bold text-muted-blue">이 예산으로 살 수 있는 가장 비싼 것</p>
- <p aria-hidden="true" className={`relative mx-auto w-24 text-7xl leading-[1.3] ${styles.face}`}>{SHELF[result.name]?.[0] ?? "🥲"}{result.quantity > 0 && <Cheer after={640} />}</p>
+ <div key={`${result.name}-${result.budget}`} className={`duotone-card border-t-4 border-t-primary p-5 text-center shadow-[0_8px_30px_rgb(0,0,0,0.06)] sm:p-6 ${styles.reveal}`}>
+ <p className="mb-1 text-sm font-bold text-muted-blue">이 예산으로 살 수 있는 가장 비싼 것</p>
+ <p aria-hidden="true" className={`relative mx-auto w-24 text-6xl leading-[1.25] ${styles.face}`}>{SHELF[result.name]?.[0] ?? "🥲"}{result.quantity > 0 && <Cheer after={640} />}</p>
  <h2 className="text-4xl font-black text-primary mb-1">
  {result.name}
  </h2>

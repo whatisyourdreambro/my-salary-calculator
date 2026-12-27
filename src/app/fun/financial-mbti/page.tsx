@@ -156,9 +156,9 @@ export default function FinancialMBTIPage() {
  ) : (
  // 안에 광고가 있어 이 상자에는 등장 움직임을 두지 않는다 (BRAND-15) — 결과 카드만 움직인다
  <div key="result" className="space-y-6">
- <div className={`duotone-card relative border-t-4 border-t-primary p-6 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)] sm:p-10 ${styles.reveal}`}>
- <p className="mb-3 text-sm font-bold text-muted-blue">나의 투자 성향</p>
- <p className="relative mx-auto mb-5 grid max-w-xs grid-cols-4 gap-2" aria-label={`${result} 유형`}>
+ <div className={`duotone-card relative border-t-4 border-t-primary px-6 py-5 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)] ${styles.reveal}`}>
+ <p className="mb-2 text-sm font-bold text-muted-blue">나의 투자 성향</p>
+ <p className="relative mx-auto mb-4 grid max-w-xs grid-cols-4 gap-2" aria-label={`${result} 유형`}>
  {Array.from(result, (letter, i) => (
  <span key={i} aria-hidden="true" className={`rounded-xl bg-primary py-2 text-white ${styles.tile}`} style={{ "--i": i } as CSSProperties}>
  <span className="block text-3xl font-black leading-10">{letter}</span>
@@ -167,9 +167,9 @@ export default function FinancialMBTIPage() {
  ))}
  <Cheer after={820} />
  </p>
- <h2 className="text-3xl font-black mb-3 text-primary">{resultData?.title}</h2>
- <p className="text-muted-blue text-lg mb-6 font-medium break-keep">{resultData?.desc}</p>
- <div className="bg-canvas rounded-xl p-5 text-left border border-canvas ">
+ <h2 className="text-3xl font-black mb-1 text-primary">{resultData?.title}</h2>
+ <p className="text-muted-blue text-lg mb-4 font-medium break-keep">{resultData?.desc}</p>
+ <div className="bg-canvas rounded-xl p-4 text-left border border-canvas ">
  <p className="text-xs font-bold text-faint-blue mb-2">캐릭터의 관심 분야 예시 (투자 권유 아님)</p>
  <p className="font-bold text-navy ">{resultData?.strategy}</p>
  </div>
