@@ -19,23 +19,25 @@ const readSrc = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8
 const FILES = {
   yearEnd: "src/app/year-end-tax/page.tsx",
   reform: "src/app/tax-reform-2026/page.tsx",
+  reformMore: "src/app/tax-reform-2026/ReformMore.tsx",
   settlement: "src/app/year-end-tax-settlement-2026/page.tsx",
   hub: "src/data/yearEndTaxHub.ts",
   quick: "src/lib/simpleCalculators/enrichments.ts",
 } as const;
 
 describe("출산지원금 전액 비과세와 보육수당 월 20만원 한도 구분 (소득세법 §12(3)머목)", () => {
-  it("5개 파일 어디에도 '출산·보육수당' 묶음 표현이 없다", () => {
+  it("6개 파일 어디에도 '출산·보육수당' 묶음 표현이 없다", () => {
     for (const rel of Object.values(FILES)) {
       expect({ rel, found: readSrc(rel).includes("출산·보육수당") }).toEqual({ rel, found: false });
     }
   });
 
   // 2026-12-27: /year-end-tax-settlement-2026 은 결과 보는 법으로 새로 써서 이 문구(광고 위 1곳, 접힌 FAQ 1곳)가 없다
-  it("광고 위 4곳은 '출산·'만 지운 문구다", () => {
+  // 2026-12-27: /tax-reform-2026 의 '2026년에 이미 시행된 것들'은 마지막 광고 아래(ReformMore.tsx)로 내려갔다
+  it("보육수당 4곳은 '출산·'만 지운 문구다", () => {
     expect(readSrc(FILES.yearEnd)).toContain("<strong>보육수당 비과세</strong> — 자녀 1인당 월 20만원까지");
-    expect(readSrc(FILES.reform)).toContain('title: "보육수당 비과세",');
-    expect(readSrc(FILES.reform)).toContain('detail: "자녀 1인당 월 20만원까지 비과세 적용됩니다.",');
+    expect(readSrc(FILES.reformMore)).toContain('title: "보육수당 비과세",');
+    expect(readSrc(FILES.reformMore)).toContain('detail: "자녀 1인당 월 20만원까지 비과세 적용됩니다.",');
     expect(readSrc(FILES.hub)).toContain('{ date: "2026-01", text: "보육수당 비과세 한도 자녀 1인당 월 20만원 적용" },');
     expect(readSrc(FILES.quick)).toContain("비과세 식대(월 20만원), 보육수당(월 20만원) 등은 원천징수 대상에서 제외됩니다.");
   });
