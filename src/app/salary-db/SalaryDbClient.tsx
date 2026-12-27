@@ -430,7 +430,7 @@ export default function SalaryDbClient({
  </div>
  {/* 6번째 카드 직후 중간 광고 — 회사 비교 스크롤 정점 */}
  {idx === 5 && filteredCompanies.length > 6 && (
- <div className="md:col-span-2 lg:col-span-3 my-2 max-sm:my-5">
+ <div className="md:col-span-2 lg:col-span-3 my-2">
  <CalcResultAd />
  </div>
  )}
@@ -438,7 +438,7 @@ export default function SalaryDbClient({
      추가 배치 — 18번째 카드 직후(CalcResultAd와 InArticleAd 사이 스크롤 중간).
      env NEXT_PUBLIC_ADSENSE_SLOT_DISPLAY_2 미설정 시 자동 미렌더. */}
  {idx === 17 && filteredCompanies.length > 18 && (
- <div className="md:col-span-2 lg:col-span-3 my-2 max-sm:my-5">
+ <div className="md:col-span-2 lg:col-span-3 my-2">
  <Display2Ad />
  </div>
  )}

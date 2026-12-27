@@ -664,6 +664,8 @@ footer .ms-logo-bar { animation: none; }
   .ms-co-card > :nth-child(4) > * { gap: 0.375rem; }
   .ms-co-card > :nth-child(4) > :first-child { width: 100%; }
   .ms-co-card > :last-child { grid-column: 1 / -1; margin-top: 0.75rem; padding-top: 0.625rem; }
+  /* The cards stand 12px apart here; the two ads between them keep their 32px (they are the only children with a margin). */
+  .ms-co-grid > .my-2 { margin-block: 1.25rem; }
 }
 /* The browser lays out and paints only the cards near the screen, so a tap on a filter answers at once (660 ms before, 80 ms now, 430 cards).
    Not the first 18 (the grid also holds the icon sprite and two ads: child 22 is card 19). The assumed height is the lowest real one, measured
