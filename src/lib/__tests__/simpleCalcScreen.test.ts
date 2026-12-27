@@ -14,7 +14,7 @@ import { allCalculators, defaultInputsOf, toClientCalculator } from "@/lib/simpl
 import { SITE_CONFIG } from "@/lib/seo";
 import { fieldHint, fieldViews } from "@/lib/simpleCalculators/fieldView";
 import { PICTURES, pictureOf, readPicture } from "@/lib/simpleCalculators/pictures";
-import { pick, plot, rowsOf, under, unitOf, type Scale } from "@/lib/simpleCalculators/pictureMath";
+import { pick, plot, rowsOf, under, unitOf, usesAnswer, type Scale } from "@/lib/simpleCalculators/pictureMath";
 import type { CalculatorDef } from "@/lib/simpleCalculators/types";
 
 let seed = 11;
@@ -23,6 +23,8 @@ const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 function shaken(calc: CalculatorDef) {
   const inputs = defaultInputsOf(calc);
   for (const f of calc.fields) {
+    if (f.choices) { inputs[f.name] = f.choices[Math.floor(random() * f.choices.length)].value; continue; }
+    if (f.monthDay) { inputs[f.name] = 20270101 + Math.floor(random() * 28); continue; }
     let v = f.defaultValue * (0.55 + random() * 0.95);
     if (f.suffix === "원") v = Math.round(v / 100) * 100; else if (!/%/.test(f.suffix ?? "")) v = Math.round(v);
     inputs[f.name] = Math.min(f.max ?? Infinity, Math.max(f.min ?? -Infinity, v));
@@ -33,6 +35,11 @@ function shaken(calc: CalculatorDef) {
 describe("입력 칸의 막대", () => {
   it("697개 칸 모두: 예시 값이 막대 안에 있고, 양 끝도 계산이 받는 값이며, 눈금이 너무 성기지 않다", () => {
     for (const calc of allCalculators) for (const f of fieldViews(calc)) {
+      if (f.choices || f.monthDay) { // 단추로 고르는 칸과 날짜 칸에는 막대가 없다
+        expect(f.scale, `${calc.slug}.${f.name}`).toBeUndefined();
+        if (f.choices) expect(f.choices.some((c) => c.value === f.defaultValue), `${calc.slug}.${f.name}`).toBe(true);
+        continue;
+      }
       const [from, to, step] = f.scale!, where = `${calc.slug}.${f.name} [${from}, ${to}] / ${step}`;
       expect(to, where).toBeGreaterThan(from);
       expect(f.defaultValue >= from && f.defaultValue <= to, where).toBe(true);
@@ -68,10 +75,11 @@ describe("결과 그림", () => {
     for (const [slug, note] of Object.entries(PICTURES)) {
       const picture = readPicture(note), calc = bySlug.get(slug)!;
       if (picture.kind !== "split") continue;
-      const shape = rowsOf(calc.compute(defaultInputsOf(calc)));
+      const lead = usesAnswer(picture.parts.map(({ k }) => k));
+      const shape = rowsOf(calc.compute(defaultInputsOf(calc)), lead);
       for (let turn = 0; turn < 40; turn++) {
         const inputs = turn ? shaken(calc) : defaultInputsOf(calc), result = calc.compute(inputs);
-        if (result.status === "invalid" || rowsOf(result) !== shape) continue;
+        if (result.status === "invalid" || rowsOf(result, lead) !== shape) continue;
         const parts = picture.parts.map(({ k }) => pick(k, result, inputs)), whole = pick(picture.whole!, result, inputs);
         expect(Math.abs(parts.reduce((sum, v) => sum + v, 0) - whole), `${slug} ${JSON.stringify(inputs)}`).toBeLessThanOrEqual(Math.max(3, Math.abs(whole) * 1e-6));
       }
@@ -129,10 +137,13 @@ describe("서버가 그린 첫 화면", () => {
       const html = page(calc), result = calc.compute(defaultInputsOf(calc));
       expect(html, calc.slug).not.toMatch(/NaN|undefined|Infinity/);
       expect(html, calc.slug).toContain(`>${result.primary.label}</p>`);
-      expect(html.match(/type="range"/g), calc.slug).toHaveLength(calc.fields.length);
-      expect(html.match(/<label for="[^"]+"/g), calc.slug).toHaveLength(calc.fields.length);
+      // 치는 칸마다 막대 하나, 단추 묶음을 뺀 칸마다 이름표 하나. 단추 묶음에는 묶음의 이름이 있다
+      const typed = calc.fields.filter((f) => !f.choices && !f.monthDay), grouped = calc.fields.filter((f) => f.choices && !f.half);
+      expect(html.match(/type="range"/g), calc.slug).toHaveLength(typed.length);
+      expect(html.match(/<label for="[^"]+"/g), calc.slug).toHaveLength(calc.fields.length - grouped.length);
+      expect(html.match(/<div role="group" aria-label(?:ledby)?="[^"]+"/g) ?? [], calc.slug).toHaveLength(grouped.length);
       // 막대는 칸과 같은 값이라 화면 읽기 도구와 탭 순서에는 내놓지 않는다
-      expect(html.match(/type="range"[^>]*aria-hidden="true"[^>]*tabindex="-1"/gi), calc.slug).toHaveLength(calc.fields.length);
+      expect(html.match(/type="range"[^>]*aria-hidden="true"[^>]*tabindex="-1"/gi), calc.slug).toHaveLength(typed.length);
       expect(html, calc.slug).toMatch(/class="ms-plot|data-ms-pour|ms-fill|ms-dot/);
       expect(Array.from(html.matchAll(/data-ad="(\w+)"/g), (m) => m[1]), calc.slug).toEqual(calc.explanation ? ["result", "mid", ...(calc.faqs?.length ? ["article"] : [])] : ["result", ...(calc.faqs?.length ? ["article"] : [])]);
       // 결과 카드 바로 다음이 광고다

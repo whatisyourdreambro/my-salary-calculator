@@ -17,6 +17,30 @@ export interface CalculatorField {
  max?: number;
  /** 도움말 텍스트 */
  hint?: string;
+ /** 단추로 고르는 칸 — compute 는 고른 value 를 숫자로 받는다. 막대도 치는 칸도 없다 */
+ choices?: CalculatorChoice[];
+ /** 달력에서 고르는 칸 — compute 는 20270111 꼴의 숫자를 받는다. 예시 값은 그 달의 며칠(1~28) */
+ monthDay?: number;
+ /** 이 날(한국 날짜)부터 예시 값이 바뀐다 — 최저시급·원천징수세율처럼 해가 바뀌면 달라지는 값. 날짜는 dated.ts 가 본다 */
+ later?: { from: string; value: number };
+ /** 다른 칸의 이름줄 오른쪽에 놓는 고르기 — 자리를 따로 쓰지 않는다 */
+ beside?: string;
+ /** 휴대폰에서도 반 칸만 쓴다(다음 반 칸과 한 줄에) */
+ half?: boolean;
+ /** 고른 값에 따라 달라지는 이름 — { by: "kind", 1: "입사일", 2: "마지막 근무일" } */
+ names?: { by: string } & Record<number, string>;
+}
+
+export interface CalculatorChoice {
+ value: number;
+ /** 단추에 크게 적는 말 */
+ label: string;
+ /** 그 아래 작은 한마디 */
+ caption?: string;
+ /** 화면 읽기 도구가 이어서 읽는 설명 — 단추에 다 적지 못한 뜻 */
+ say?: string;
+ /** 고를 때 함께 바꾸는 다른 칸의 값 */
+ sets?: Record<string, number>;
 }
 
 export interface CalculatorResult {
@@ -43,8 +67,18 @@ export interface CalculatorSource {
 
 export interface CalculatorDef {
  slug: string;
+ /** 짧은 이름 — 다른 쪽의 카드·목록·검색과 이동 경로에 쓴다. heading 이 없으면 이 쪽의 제목(h1)도 이것이다 */
  title: string;
+ /** 이 쪽의 제목(h1). 카드에는 쓰지 않는다 */
+ heading?: string;
+ /** 카드의 한 줄 설명 */
  description: string;
+ /** 이 쪽 제목 아래의 첫 문장. 없으면 description */
+ lead?: string;
+ /** 검색 결과의 제목·설명을 직접 적을 때(seoText.ts 의 규칙 대신) — 34자·160자 안에서 */
+ seo?: { title: string; description: string };
+ /** 결과 금액 아래의 "≈ 96만원" 줄을 두지 않는다 — 만원 아래까지 보아야 하는 금액 */
+ exact?: boolean;
  category:
  | "tax"
  | "salary"

@@ -5,11 +5,15 @@
 //    칸에 더 큰 값을 치면 화면이 막대를 늘린다(SimpleCalculatorView).
 //  - fieldHint: 칸마다 되풀이되던 틀 문장("0~50% 범위의 가정값입니다." 등 440여 칸)은 빼고, 그 칸에만 있는 안내만 남긴다.
 //    범위를 벗어나면 칸 안에 범위가 뜬다.
+import { dayInKorea, fieldsOn } from "./dated";
 import type { CalculatorDef, CalculatorField } from "./types";
 
-export interface FieldView extends Pick<CalculatorField, "name" | "label" | "defaultValue" | "suffix" | "min" | "max"> {
+/** 고르기·날짜·반 칸처럼 그 칸에만 있는 것 — 없으면 화면에 보내지 않는다 */
+const EXTRAS = ["choices", "beside", "half", "names", "later", "monthDay"] as const;
+
+export interface FieldView extends Pick<CalculatorField, "name" | "label" | "defaultValue" | "suffix" | "min" | "max" | (typeof EXTRAS)[number]> {
   hint?: string;
-  /** 막대의 [왼쪽 끝, 오른쪽 끝, 한 눈금] */
+  /** 막대의 [왼쪽 끝, 오른쪽 끝, 한 눈금] — 고르는 칸과 날짜 칸에는 없다 */
   scale?: [number, number, number];
 }
 
@@ -70,6 +74,12 @@ export function fieldScale(f: CalculatorField, calc: Pick<CalculatorDef, "fields
   return [tidy(Math.ceil(min / step - 1e-9) * step), tidy(Math.floor(max / step + 1e-9) * step), tidy(step)];
 }
 
-export const fieldViews = (calc: CalculatorDef): FieldView[] => calc.fields.map((f) => ({
-  name: f.name, label: f.label, defaultValue: f.defaultValue, suffix: f.suffix, min: fieldMin(f), max: f.max, hint: fieldHint(f), scale: fieldScale(f, calc),
-}));
+/** day: 예시 값을 맞출 날(한국 날짜) — 서버에서는 빌드한 날 */
+export const fieldViews = (calc: Pick<CalculatorDef, "fields">, day = dayInKorea(new Date())): FieldView[] => {
+  const fields = fieldsOn(calc.fields, day);
+  return fields.map((f) => ({
+    name: f.name, label: f.label, defaultValue: f.defaultValue, suffix: f.suffix, min: fieldMin(f), max: f.max, hint: fieldHint(f),
+    scale: f.choices || f.monthDay ? undefined : fieldScale(f, { fields }),
+    ...Object.fromEntries(EXTRAS.filter((key) => f[key] !== undefined).map((key) => [key, f[key]])),
+  }));
+};

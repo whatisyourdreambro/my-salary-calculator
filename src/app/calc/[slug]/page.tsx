@@ -30,6 +30,7 @@ import {
 } from "@/lib/simpleCalculators";
 import { getCalcRelatedGuideSlugs } from "@/lib/crossLink";
 import { calculatorSeoDescription, calculatorSeoTitle } from "@/lib/simpleCalculators/seoText";
+import { dayInKorea } from "@/lib/simpleCalculators/dated";
 import { fieldViews } from "@/lib/simpleCalculators/fieldView";
 import { pictureOf } from "@/lib/simpleCalculators/pictures";
 import { plot } from "@/lib/simpleCalculators/pictureMath";
@@ -127,9 +128,10 @@ export default async function CalcPage({ params: pendingParams }: { params: Prom
 
  const nextActionCategory = mapToNextActionCategory(calc.category);
  const clientCalc = toClientCalculator(calc);
- const inputs = defaultInputsOf(calc);
+ const today = dayInKorea(new Date());
+ const inputs = defaultInputsOf(calc, today);
  const initialResult = calc.compute(inputs);
- const fields = fieldViews(calc);
+ const fields = fieldViews(calc, today);
  const picture = pictureOf(calc);
  // 선으로 그리는 계산기의 첫 화면 — 브라우저는 compute 가 도착한 뒤 같은 식(pictureMath)으로 이어 그린다
  const across = picture.kind === "curve" ? fields.find((field) => field.name === picture.x) : undefined;
@@ -166,6 +168,7 @@ export default async function CalcPage({ params: pendingParams }: { params: Prom
  initialResult={initialResult}
  picture={picture}
  initialPlot={initialPlot}
+ exact={calc.exact}
  intro={calc.fields.some((field) => field.hint?.startsWith("같은 기간의 원화 금액")) ? "예시 값입니다. 금액은 같은 기간, 같은 세금 기준으로 맞춰 주세요." : undefined}
  header={<SimpleCalculatorHeader calc={clientCalc} />}
  >

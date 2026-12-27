@@ -14,6 +14,7 @@ import { enrichmentsExtC } from "./enrichments-ext-c";
 import { expandedFinanceCalculators } from "./expandedFinance";
 import { expandedPracticalCalculators } from "./expandedPractical";
 import { calculatorJourneyNeighbors } from "../calculatorJourneys";
+import { dayInKorea, defaultOn } from "./dated";
 
 const rawCalculators: CalculatorDef[] = [
  ...batch1Calculators,
@@ -105,9 +106,9 @@ export function toClientCalculator(def: CalculatorDef): ClientCalculatorDef {
  return { ...rest, relatedSlugs, relatedCards, ...(PRECISION_TWINS[def.slug] ? { precisionTwin: PRECISION_TWINS[def.slug] } : {}) };
 }
 
-/** 필드 기본값으로 만든 입력 객체 — 서버 초기 결과 계산과 클라이언트 초기 state 가 같은 값을 쓴다. */
-export function defaultInputsOf(def: Pick<CalculatorDef, "fields">): Record<string, number> {
+/** 필드 기본값으로 만든 입력 객체 — 서버 초기 결과 계산과 클라이언트 초기 state 가 같은 값을 쓴다. day: 예시 값을 맞출 한국 날짜(dated.ts) */
+export function defaultInputsOf(def: Pick<CalculatorDef, "fields">, day = dayInKorea(new Date())): Record<string, number> {
  const init: Record<string, number> = {};
- for (const f of def.fields) init[f.name] = f.defaultValue;
+ for (const f of def.fields) init[f.name] = defaultOn(f, day);
  return init;
 }

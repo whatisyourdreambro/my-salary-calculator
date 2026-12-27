@@ -26,10 +26,10 @@ export function SimpleCalculatorHeader({ calc }: { calc: ClientCalculatorDef }) 
  <FavoritesButton variant="icon" path={`/calc/${calc.slug}`} title={calc.title} className="absolute -top-3 right-0 border border-canvas bg-white shadow" />
  </div>
  <h1 className="ms-title mb-4">
- {calc.title}
+ {calc.heading ?? calc.title}
  </h1>
  <p className="ms-description max-w-2xl">
- {calc.description}
+ {calc.lead ?? calc.description}
  </p>
  </header>
  </>

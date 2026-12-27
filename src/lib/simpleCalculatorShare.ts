@@ -10,7 +10,8 @@ export function validateSimpleCalculatorInputs(value: unknown, calc: Pick<Calcul
     if (!Object.hasOwn(value, field.name)) return null;
     const n = (value as Record<string, unknown>)[field.name];
     if (typeof n !== "number" || !Number.isFinite(n) || Math.abs(n) > Number.MAX_SAFE_INTEGER ||
-      n < (field.min ?? -Infinity) || n > (field.max ?? Infinity)) return null;
+      n < (field.min ?? -Infinity) || n > (field.max ?? Infinity) ||
+      (field.choices && !field.choices.some(({ value }) => value === n))) return null;
     result[field.name] = n;
   }
   try {
