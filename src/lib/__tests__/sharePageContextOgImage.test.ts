@@ -6,12 +6,11 @@ const store = vi.hoisted(() => ({
   subscribe: null as null | ((listener: () => void) => () => void),
   getSnapshot: null as null | (() => unknown),
 }));
-/** 지금 보는 쪽, 그리고 기다리기를 그만둔 쪽(훅의 useState) */
-const at = vi.hoisted(() => ({ path: "/salary-db/samsung-electronics", gaveUp: null as string | null }));
+/** 지금 보는 쪽 */
+const at = vi.hoisted(() => ({ path: "/salary-db/samsung-electronics" }));
 vi.mock("react", async (original) => ({
   ...await original<typeof import("react")>(),
   useEffect: () => {},
-  useState: () => [at.gaveUp, () => {}],
   useSyncExternalStore: (subscribe: (listener: () => void) => () => void, getSnapshot: () => unknown) => {
     store.subscribe = subscribe;
     store.getSnapshot = getSnapshot;
@@ -55,9 +54,11 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("쪽을 옮긴 직후의 공유·즐겨찾기 자리 (2026-12-28)", () => {
   it("새 쪽의 head 가 올 때까지 자리를 잡고, 오지 않으면 거둔다 — 처음 열린 쪽은 기다리지 않는다", () => {
+    vi.useFakeTimers();
     stubDom();
     useSharePageContext();
-    const unsubscribe = store.subscribe!(() => {});
+    const listener = vi.fn();
+    const unsubscribe = store.subscribe!(listener);
     try {
       expect(useSharePageContext()).toMatchObject({ pending: false, context: { pathname: at.path } });
       // 처음 열린 쪽에서 정본이 어긋나면 곧바로 '없음'이다(종전 그대로)
@@ -67,11 +68,15 @@ describe("쪽을 옮긴 직후의 공유·즐겨찾기 자리 (2026-12-28)", () 
       // 링크로 옮겼다: 주소는 새 쪽, head 는 아직 앞 쪽
       head.canonical = `${ORIGIN}/salary-db/samsung-electronics`;
       at.path = "/salary-db/kakao";
+      // 새 쪽이 처음 그려질 때(아직 다시 읽기 전)부터 자리가 있다
+      expect(useSharePageContext()).toMatchObject({ pending: true, context: null });
       FakeObserver.last!.callback();
       expect(useSharePageContext()).toMatchObject({ pending: true, context: null });
-      at.gaveUp = "/salary-db/kakao";
+      // 1.5초가 지나도 맞지 않으면 스스로 다시 그리게 해 자리를 거둔다
+      listener.mockClear();
+      vi.advanceTimersByTime(1600);
+      expect(listener).toHaveBeenCalledTimes(1);
       expect(useSharePageContext()).toMatchObject({ pending: false, context: null });
-      at.gaveUp = null;
       head.canonical = `${ORIGIN}/salary-db/kakao`;
       FakeObserver.last!.callback();
       expect(useSharePageContext()).toMatchObject({ pending: false, context: { pathname: "/salary-db/kakao" } });
@@ -81,6 +86,7 @@ describe("쪽을 옮긴 직후의 공유·즐겨찾기 자리 (2026-12-28)", () 
       expect(useSharePageContext()).toMatchObject({ pending: false, context: null });
     } finally {
       unsubscribe();
+      vi.useRealTimers();
       at.path = "/salary-db/samsung-electronics";
       head.canonical = `${ORIGIN}/salary-db/samsung-electronics`;
     }
