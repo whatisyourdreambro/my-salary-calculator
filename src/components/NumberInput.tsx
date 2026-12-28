@@ -15,7 +15,8 @@ export interface NumberInputProps extends Omit<InputHTMLAttributes<HTMLInputElem
   readText?: (text: string) => string | null;
   /**
    * 연봉·대출처럼 큰 금액 칸 — 숫자를 다섯 자리 안쪽으로 치고 멈추거나 칸을 떠나면 만원으로 읽는다("9500" → 95,000,000).
-   * 값은 이렇게 읽은 뜻의 위 끝(원). 읽기 전에는 부모에게 알리지 않는다: "9,500원"으로 셈한 답이 스쳐 가지 않게.
+   * 값은 이렇게 읽은 뜻이 닿지 않는 위 끝(원). 읽기 전에는 부모에게 알리지 않는다: "9,500원"으로 셈한 답이 스쳐 가지 않게.
+   * 5만원처럼 다섯 자리 금액을 정말로 적는 칸에는 1억까지만 준다 — 네 자리까지만 만원으로 읽힌다.
    */
   manwonTo?: number;
 }

@@ -38,9 +38,11 @@ interface WonFieldProps {
   above?: boolean;
   /** 칸 아래 설명의 id */
   describedBy?: string;
+  /** 짧게 친 숫자를 만원으로 읽는 위 끝(NumberInput 의 manwonTo). 몇만 원도 적는 칸(배당금·이자)에는 1억을 준다 */
+  shortTo?: number;
 }
 
-export default function WonField({ id, label, value, onChange, min = 0, max, step, unit = "원", plain, strong, placeholder = "0", tight, above, bare, name = label, describedBy }: WonFieldProps) {
+export default function WonField({ id, label, value, onChange, min = 0, max, step, unit = "원", plain, strong, placeholder = "0", tight, above, bare, name = label, describedBy, shortTo = max * 5 }: WonFieldProps) {
   const amount = Number(value.replace(/,/g, "")) || 0;
   useKept(id, value, onChange);
   // "5억"·"4천8백"을 읽는 부분은 칸에 들어갈 때 받는다 — 읽기만 하는 방문에는 실리지 않는다
@@ -57,7 +59,7 @@ export default function WonField({ id, label, value, onChange, min = 0, max, ste
       <label htmlFor={id} className={bare ? "sr-only" : `mb-1.5 text-[13px] font-bold leading-5 text-muted-blue dark:text-canvas-300 ${above ? "flex justify-between gap-1 whitespace-nowrap" : "block"}`}>{above ? <><span className="truncate">{label}</span>{amount >= 10_000 && <span aria-hidden="true" className="text-link">{readBack(amount, unit)}</span>}</> : label}</label>
       <div className="relative">
         <NumberInput id={id} type="text" inputMode={plain ? "decimal" : "numeric"} allowNegative={false} enterKeyHint="done"
-          readText={reader ?? undefined} manwonTo={!plain && unit === "원" && max >= 1_000_000 ? max * 5 : undefined} onFocus={learn} value={value} onChange={(e) => onChange(tidy(e.target.value))} placeholder={placeholder} style={{ "--room": `${room(say)}rem` } as CSSProperties}
+          readText={reader ?? undefined} manwonTo={!plain && unit === "원" && max >= 1_000_000 ? shortTo : undefined} onFocus={learn} value={value} onChange={(e) => onChange(tidy(e.target.value))} placeholder={placeholder} style={{ "--room": `${room(say)}rem` } as CSSProperties}
           aria-label={name} aria-describedby={describedBy}
           className={`w-full rounded-xl py-3 font-black leading-7 tabular-nums transition focus:outline-none focus:ring-2 focus:ring-electric/50 ${above ? "px-3 text-base" : tight ? "pl-3 pr-2 text-base min-[360px]:pr-[var(--room)]" : "pl-4 pr-[var(--room)] text-xl"} ${strong ? "border-2 border-electric bg-accent text-link" : "border border-canvas-200 bg-canvas-50 text-navy dark:border-canvas-700 dark:bg-canvas-800 dark:text-canvas-50"}`} />
         {say && <span className={`pointer-events-none absolute inset-y-0 right-3.5 items-center text-[13px] font-bold text-muted-blue dark:text-canvas-300 ${tight ? "hidden min-[360px]:flex" : "flex"}`}>{say}</span>}

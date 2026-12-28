@@ -69,7 +69,7 @@ function MoneyField({ label, value, onChange, hint, max = 30_000_000, step = 100
           id={id}
           type="number"
           allowNegative={false}
-          manwonTo={max * 5}
+          manwonTo={max * 3}
           min={0}
           step={step}
           value={value}
@@ -324,7 +324,7 @@ export default function CreditCardDeductionClient({ notes = {}, footnote }: { no
               {/* 답 판(AnswerHead)과 같은 모양 — 이 쪽은 스크립트 여유가 없어 넘어가는 움직임 없이 그린다 */}
               <div className="flex flex-col justify-center px-4 py-4 text-center text-white" style={{ background: "linear-gradient(135deg, #0145F2, #0D5BFF)" }}>
                 <p className="mb-1 text-[13px] font-bold leading-5 text-white/90">최종 소득공제액 (2026년 귀속 기준)</p>
-                <p id="card-deduction" role="status" className="scroll-mt-44 whitespace-nowrap text-4xl font-black leading-[3rem] tracking-tight tabular-nums">{fmt(result.finalDeduction)}원</p>
+                <p id="card-deduction" role="status" className="ms-big-less scroll-mt-44 whitespace-nowrap text-4xl font-black leading-[3rem] tracking-tight tabular-nums">{fmt(result.finalDeduction)}원</p>
                 <p className="mt-1 text-sm font-bold leading-5 text-white/90">예상 절세액 약 {fmt(result.saving)}원</p>
                 <p className="text-xs leading-5 text-white/90">한계세율 {(result.rate * 100).toFixed(0)}% + 지방소득세 가정</p>
               </div>

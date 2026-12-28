@@ -80,7 +80,7 @@ export default function RegionIndexPage() {
         {/* ★ 바로 아래가 광고다 — 지도는 종전의 이름표와 숫자 셋 자리에 들어갔다(높이 356~438px) */}
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] sm:items-center sm:gap-8">
           <div>
-            <h1 className="whitespace-nowrap text-[clamp(1.25rem,6.4vw,1.75rem)] font-black leading-9 tracking-tight text-navy sm:whitespace-normal sm:text-4xl sm:leading-[1.15] md:text-[2.75rem] dark:text-canvas-50">
+            <h1 className="ms-big-lines whitespace-nowrap text-[clamp(1.25rem,6.4vw,1.75rem)] font-black leading-9 tracking-tight text-navy sm:whitespace-normal sm:text-4xl sm:leading-[1.15] md:text-[2.75rem] dark:text-canvas-50">
               전국 지역별{" "}
               <span className="text-electric">평균 연봉 비교</span>
             </h1>
@@ -142,7 +142,7 @@ export default function RegionIndexPage() {
                   </p>
 
                   {/* 경력별 연봉 */}
-                  <dl className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-canvas-50 px-1 py-2 text-center dark:bg-canvas-800">
+                  <dl className="ms-big-small mt-3 grid grid-cols-3 gap-2 rounded-xl bg-canvas-50 px-1 py-2 text-center dark:bg-canvas-800">
                     {([["신입", region.salary.entry.avg], ["3~5년", region.salary.junior.avg], ["10년+", region.salary.senior.avg]] as const).map(([name, manwon]) => (
                       <div key={name}>
                         <dt className="text-xs leading-4 text-muted-blue dark:text-canvas-400">{name} 추정</dt>

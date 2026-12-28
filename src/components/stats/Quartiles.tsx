@@ -24,7 +24,7 @@ export default function Quartiles({ marks }: { marks: readonly (readonly [label:
   const id = useId();
   return (
     <Show className={`${styles.quart} mx-auto mb-5 max-w-md`}>
-      <dl className="grid grid-cols-3">
+      <dl className="ms-big-three grid grid-cols-3">
         {marks.map(([label, amount], i) => (
           <div key={label} className="flex flex-col items-center justify-end text-center" style={{ "--i": i } as CSSProperties}>
             <dt className="max-w-[5rem] break-keep text-balance text-xs leading-4 text-gray-500 dark:text-gray-400">{label}</dt>

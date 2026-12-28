@@ -139,7 +139,7 @@ export default function MoneyInput({
  )}
  </div>
 
- <div className="mt-2 grid auto-cols-fr grid-flow-col gap-1.5">
+ <div className="ms-big-two mt-2 grid auto-cols-fr grid-flow-col gap-1.5">
  {presets ? presets.map((preset) => (
  <button key={preset.manwon} type="button" aria-pressed={won === preset.manwon * 10_000}
  onClick={() => onValueChange(formatNumber(preset.manwon * 10_000))}

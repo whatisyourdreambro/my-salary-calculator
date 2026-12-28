@@ -163,7 +163,7 @@ export default function CareerStages2026Page() {
  />
  </section>
 
- <section aria-labelledby="age-five" className="mt-10 mb-10">
+ <section aria-labelledby="age-five" className="mt-10 mb-6">
  <h2 id="age-five" className={h2}>5세 단위 평균·중위 월급 (2024년 12월)</h2>
  <p className={lead}>국가데이터처가 일자리마다 한 달 보수를 모은 통계입니다. 위 표와 세는 법이 달라 금액을 그대로 견주면 안 됩니다. 오른쪽 칸은 평균에 12를 곱한 값입니다.</p>
  <StatTable
@@ -176,10 +176,10 @@ export default function CareerStages2026Page() {
  />
  </section>
 
- {/* CTA */}
+ {/* CTA — 아래 광고와는 종전만큼(48px) 떨어뜨린다. 가까우면 광고를 잘못 누른다(2026-12-29) */}
  <Link
  href="/fun/salary-rank"
- className="block mb-8 p-4 sm:p-6 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors group"
+ className="block mb-12 p-4 sm:p-6 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors group"
  >
  <div className="flex items-center justify-between gap-4">
  <div>

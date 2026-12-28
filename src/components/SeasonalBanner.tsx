@@ -55,7 +55,7 @@ export function SeasonalBannerView({ className = "", now, reserve = false }: { c
           <div className="flex-shrink-0 w-12 h-12 rounded-2xl bg-white/15 hidden sm:flex items-center justify-center">
             <Calendar className="w-6 h-6" />
           </div>
-          <div className="min-w-0 max-sm:max-h-20 overflow-hidden">
+          <div className="ms-big-tall min-w-0 max-sm:max-h-20 overflow-hidden">
             <p className="text-xs font-bold opacity-80 mb-1">시즌 핫 이슈</p>
             <p className="font-black text-base sm:text-lg mb-1 max-sm:leading-5 max-sm:break-keep sm:truncate">
               {seasonal.title}

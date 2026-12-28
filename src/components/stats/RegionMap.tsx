@@ -22,7 +22,7 @@ export default function RegionMap({ regions, year }: { regions: { id: string; na
   const least = regions[regions.length - 1].manwon;
   const order = regions.map((region, rank) => ({ ...region, rank, place: PLACES[region.id] })).sort((a, b) => a.place[0] - b.place[0] || a.place[1] - b.place[1]);
   return (
-    <ul aria-label={`${year}년 시·도별 평균 연봉 지도`} className={styles.map}>
+    <ul aria-label={`${year}년 시·도별 평균 연봉 지도`} className={`ms-big-map ${styles.map}`}>
       {order.map(({ id, name, manwon, rank, place: [row, column] }) => (
         <li key={id} style={{ gridArea: `${row} / ${column}`, "--i": rank } as CSSProperties}>
           <Link href={`/region/${id}`} className={styles[`t${1 + Math.floor(((manwon - least) / (most - least)) * 4.999)}`]}>

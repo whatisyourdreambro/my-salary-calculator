@@ -63,10 +63,10 @@ export default function StockTaxPage() {
  </div>
  <div className="grid grid-cols-2 gap-4">
  <div>
- <WonField id="stock-tax-profit" label="매매 차익 (원)" value={grouped(profit)} onChange={(v) => setProfit(digits(v))} max={200_000_000} step={1_000_000} tight />
+ <WonField id="stock-tax-profit" label="매매 차익 (원)" value={grouped(profit)} onChange={(v) => setProfit(digits(v))} max={200_000_000} step={1_000_000} shortTo={100_000_000} tight />
  </div>
  <div>
- <WonField id="stock-tax-loss" label="손실 차감 (결손 통산)" value={grouped(loss)} onChange={(v) => setLoss(digits(v))} max={100_000_000} step={1_000_000} tight />
+ <WonField id="stock-tax-loss" label="손실 차감 (결손 통산)" value={grouped(loss)} onChange={(v) => setLoss(digits(v))} max={100_000_000} step={1_000_000} shortTo={100_000_000} tight />
  </div>
  </div>
  {!isOverseas && (

@@ -60,7 +60,7 @@ export default function InstallmentPage() {
 
  <div className="bg-white border border-canvas rounded-2xl p-6 sm:p-8 mb-6 shadow-sm space-y-5">
  <div>
- <WonField id="installment-principal" label="할부 원금 (원)" value={grouped(principal)} onChange={(v) => setPrincipal(digits(v))} max={50_000_000} step={100_000} />
+ <WonField id="installment-principal" label="할부 원금 (원)" value={grouped(principal)} onChange={(v) => setPrincipal(digits(v))} max={50_000_000} step={100_000} shortTo={100_000_000} />
  </div>
  <div className="grid grid-cols-2 items-end gap-x-4">
  <div>

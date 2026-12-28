@@ -534,7 +534,12 @@ export default async function ComparePage({ params: pendingParams }: Props) {
         <Breadcrumbs items={breadcrumbItems} />
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* 이 두 곳이 내 회사가 아닐 때 — 고른 채로 고르는 쪽에 가서 하나만 바꾼다. 이동 경로와 제목 사이의 빈 띠(44px)에 얹혀 높이는 그대로다.
+            표 제목 줄에 두면 위 광고와 24px 밖에 떨어지지 않아 광고를 잘못 누르기 쉽다 → 첫 화면 맨 위로 옮겼다(2026-12-29) */}
+        <Link href={`/company/compare#${a.id}-vs-${b.id}`} className="absolute right-2 -top-3 inline-flex min-h-11 items-center gap-1 rounded-lg px-2 text-[13px] font-semibold leading-5 text-link sm:right-4 lg:right-6">
+          <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />회사 바꾸기
+        </Link>
         <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-navy dark:text-canvas-50 mb-3">
           {`${a.name.ko} vs ${b.name.ko} 연봉 비교`}
         </h1>
@@ -562,18 +567,13 @@ export default async function ComparePage({ params: pendingParams }: Props) {
         <HomeTopAd />
 
         {/* 직급별 비교 표 */}
-        <section className="relative my-6">
+        <section className="my-6">
           <h2 className="text-lg font-black text-navy dark:text-canvas-50 mb-3">
             직급별 영끌 연봉 비교
           </h2>
-          {/* 이 두 곳이 내 회사가 아닐 때 — 고른 채로 고르는 쪽에 가서 하나만 바꾼다. 제목 줄의 오른쪽 빈자리에 얹혀 높이는 그대로고,
-              누르는 자리는 위 광고 쪽이 아니라 아래로 자란다(2026-12-28) */}
-          <Link href={`/company/compare#${a.id}-vs-${b.id}`} className="absolute -right-2 top-0 inline-flex min-h-11 items-start gap-1 rounded-lg px-2 pt-1 text-[13px] font-semibold leading-5 text-link">
-            <ArrowLeftRight className="mt-[3px] h-3.5 w-3.5 shrink-0" aria-hidden="true" />회사 바꾸기
-          </Link>
           {/* 금액은 한 줄 — 금액 자릿수가 바뀌어도 줄이 늘어 아래 광고가 내려가지 않는다(2026-12-25) */}
           {/* 줄마다 두 회사의 막대가 가운데에서 바깥으로 달린다. 첫 화면에 걸치는 표라 처음 그림부터 움직이고("load"), 아래에서 올라오면 그때 한 번 */}
-          <div role="table" aria-label="직급별 영끌 연봉 비교표" data-ms-still="" className="overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
+          <div role="table" aria-label="직급별 영끌 연봉 비교표" data-ms-still="" className="ms-big-cells overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
             <div role="row" data-ms-scene="load" className="grid grid-cols-3 bg-canvas-50 dark:bg-canvas-800 text-xs font-bold text-muted-blue dark:text-canvas-300">
               <div role="columnheader" className="px-3 py-3">직급</div>
               {[a, b].map((c) => (
@@ -949,7 +949,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
             <Link href="/salary-db" className="text-electric font-bold hover:underline">
               ← 회사별 연봉 DB 전체 보기
             </Link>
-            {/* 가장 좁은 화면에서는 뺀다 — 표 위의 '회사 바꾸기'가 같은 곳으로 간다(줄이 늘면 아래 광고가 20px 내려간다) */}
+            {/* 가장 좁은 화면에서는 뺀다 — 맨 위의 '회사 바꾸기'가 같은 곳으로 간다(줄이 늘면 아래 광고가 20px 내려간다) */}
             <Link href="/company/compare" className="text-electric font-bold hover:underline max-[343px]:hidden">
               다른 회사 비교 →
             </Link>

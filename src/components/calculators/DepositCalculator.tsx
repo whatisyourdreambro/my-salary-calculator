@@ -86,7 +86,7 @@ export default function DepositCalculator() {
  <div className="relative">
  <NumberInput
  id="deposit-amount"
- manwonTo={5_000_000_000}
+ manwonTo={type === "savings" ? 10_000_000 : 5_000_000_000}
  aria-invalid={!Number.isFinite(amount) || amount < 0}
  aria-describedby={!validInputs || calculationFailed ? "deposit-input-error" : undefined}
  type="number"

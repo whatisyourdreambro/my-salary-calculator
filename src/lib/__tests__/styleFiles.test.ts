@@ -126,8 +126,8 @@ describe("스타일 파일", () => {
     expect(sources.get("src/lib/lateStyles.ts")).toContain('if (typeof window !== "undefined") import("@/app/late.css")');
     const starter = sources.get("src/components/motion/MotionRuntime.tsx")!;
     expect(starter.indexOf("lateStyles();")).toBeLessThan(starter.indexOf("!motionAllowed()"));
-    // 말풍선은 스타일이 늦게 와도 줄을 밀지 않는다
-    expect(sources.get("src/components/ShareButtons.tsx")).toContain('"ms-note absolute"');
+    // 말풍선은 스타일이 늦게 와도 줄을 밀지 않고, 그동안에도 바탕이 있어 읽힌다
+    expect(sources.get("src/components/ShareButtons.tsx")).toContain('"ms-note absolute z-20 rounded-xl bg-card ');
     expect(sources.get("src/components/Header.tsx")).toContain('className="ms-nav-strip absolute opacity-0"');
     // 곧바로 불러오면 모든 쪽의 첫 그림이 다시 기다린다. 나중에 받는 조각(불꽃, 휴대폰 메뉴)만 불러온다
     const users = [...sources.keys()].filter((file) => importsOf.get(file)!.includes(LATE));

@@ -136,7 +136,7 @@ export default function SalaryRankCalculator() {
           </div>
 
           {/* 치거나 미는 동안 바로 답한다. 한 사람이 1% 다 */}
-          <div className="mt-3 flex min-h-[2.5rem] items-end justify-between gap-3">
+          <div className="ms-big-wrap mt-3 flex min-h-[2.5rem] items-end justify-between gap-3">
             {annual > 0 ? <>
               <p role="status" className="whitespace-nowrap text-[1.75rem] font-black leading-10 tracking-tight text-electric"><Reels text={hereText} /></p>
               <p className="pb-1 text-right text-[13px] leading-[1.125rem] text-muted-blue"><span className="hidden min-[360px]:inline">직장인 </span>100명 가운데<br /><b className="text-navy">{seatText(rankOf100(here))}</b></p>
@@ -158,7 +158,7 @@ export default function SalaryRankCalculator() {
               </button>
             ))}
           </div>
-          <div className="mt-2 grid wage-grid-cols-1-2fr-1fr gap-1.5 sm:max-lg:mt-0">
+          <div className="ms-big-one mt-2 grid wage-grid-cols-1-2fr-1fr gap-1.5 sm:max-lg:mt-0">
             <div className="relative">
               <label htmlFor="salary-rank-age" className="sr-only">나이대(고르면 또래와도 견줍니다)</label>
               <select id="salary-rank-age" value={age ?? ""} onChange={(event) => setAge(event.target.value === "" ? null : Number(event.target.value))}
@@ -168,7 +168,7 @@ export default function SalaryRankCalculator() {
               </select>
               <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-muted-blue"><Chevron /></span>
             </div>
-            <label className="flex h-12 cursor-pointer items-center gap-2 rounded-xl border border-canvas-200 bg-white px-2.5 min-[360px]:px-3">
+            <label className="ms-big-free flex h-12 cursor-pointer items-center gap-2 rounded-xl border border-canvas-200 bg-white px-2.5 min-[360px]:px-3">
               <input type="checkbox" checked={meal} onChange={(event) => setMeal(event.target.checked)} className="h-5 w-5 shrink-0" />
               <span className="text-[13px] font-bold leading-4 text-navy">식대 포함<span className="block text-xs font-medium text-muted-blue"><span className="sr-only">비과세 식대 </span>월 20만원</span></span>
             </label>

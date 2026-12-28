@@ -252,7 +252,7 @@ export default async function RegionDetailPage({
           </div>
 
           {/* 시·도는 국세청 평균(사는 곳 기준), 판교·여의도는 자체 추정 + 실수령액 링크 — 첫 광고 위라 종전보다 길어지면 안 된다 */}
-          <div className={`rounded-2xl border border-electric/20 bg-gradient-to-r wage-electric-10 p-5 dark:from-electric/20 dark:to-primary/20 ${average.official ? "grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 gap-y-1.5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-x-7" : "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"}`}>
+          <div className={`rounded-2xl border border-electric/20 bg-gradient-to-r wage-electric-10 p-5 dark:from-electric/20 dark:to-primary/20 ${average.official ? "ms-big-one grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 gap-y-1.5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-x-7" : "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"}`}>
             <div>
               <p className="text-sm leading-5 text-muted-blue dark:text-canvas-300">{average.official ? `${OFFICIAL_WAGE_STATS.year}년 평균 연봉 (국세청)` : "2026년 추정 평균 연봉"}</p>
               <p className="whitespace-nowrap text-[2.5rem] font-black leading-[3rem] text-electric wage-min-360px-text-5xl">
@@ -270,7 +270,7 @@ export default async function RegionDetailPage({
             </Link>
             {average.official && (
               <>
-                <div className="col-span-2 sm:col-span-1 sm:col-start-2 sm:row-start-1">
+                <div className="col-span-full sm:col-span-1 sm:col-start-2 sm:row-start-1">
                   <RankStrip name={region.nameShort} value={average.manwon} others={provinces.map((r) => [r.nameShort, regionAverage(r).manwon] as const)} />
                 </div>
                 <p className="col-span-full text-xs leading-4 text-muted-blue dark:text-canvas-400">
