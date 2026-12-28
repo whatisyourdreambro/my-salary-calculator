@@ -21,7 +21,10 @@ export const unitOf = (name: string, result: CalculatorResult, fields: Array<{ n
 
 /** 같은 것을 답하는 결과인가 — 이름 속 숫자("20년 후 실질 가치")는 견주지 않는다 */
 const kind = ({ primary }: CalculatorResult) => primary.label.replace(/[\d.,]+/g, "#") + primary.suffix;
-export const rowsOf = (result: CalculatorResult) => [kind(result), ...(result.secondary ?? []).map((row) => row.label.replace(/[\d.,]+/g, "#"))].join("|");
+/** lead: 큰 답의 이름도 본다 — 아래 줄만으로 그리는 그림(예: 거꾸로 계산해도 같은 몫)은 보지 않는다 */
+export const rowsOf = (result: CalculatorResult, lead = true) => [...(lead ? [kind(result)] : []), ...(result.secondary ?? []).map((row) => row.label.replace(/[\d.,]+/g, "#"))].join("|");
+/** 그림이 큰 답(p)을 쓰나 */
+export const usesAnswer = (names: string[]) => names.some((name) => /(^|[+-])p/.test(name));
 
 export interface Plot {
   /** 0~100 칸의 선. 계산할 수 없는 곳에서는 끊긴다 */

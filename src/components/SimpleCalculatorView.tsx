@@ -21,10 +21,11 @@
 import { useState, useMemo, useRef, useEffect, useId, useCallback, Suspense, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { Calculator } from "lucide-react";
-import type { CalculatorDef, CalculatorResult } from "@/lib/simpleCalculators/types";
+import type { CalculatorChoice, CalculatorDef, CalculatorResult } from "@/lib/simpleCalculators/types";
 import type { FieldView } from "@/lib/simpleCalculators/fieldView";
 import type { Picture } from "@/lib/simpleCalculators/pictures";
-import { pick, plot as draw, rowsOf, unitOf, type Plot } from "@/lib/simpleCalculators/pictureMath";
+import { dayInKorea, fieldsOn } from "@/lib/simpleCalculators/dated";
+import { pick, plot as draw, rowsOf, unitOf, usesAnswer, type Plot } from "@/lib/simpleCalculators/pictureMath";
 import { loadCalculatorCompute, type CalculatorBatch } from "@/lib/simpleCalculators/computeLoader";
 import { CalcResultAd } from "./AdPlacement";
 import ResultSharePanel from "./ResultSharePanel";
@@ -33,12 +34,14 @@ import { useShow } from "@/hooks/useShow";
 import { isValidCalculationNumber } from "@/lib/calculationMeasurement";
 import { decodeSimpleCalculatorInputs, validateSimpleCalculatorInputs } from "@/lib/simpleCalculatorShare";
 import AnimatedNumber from "@/components/AnimatedNumber";
+import ChoiceRow from "@/components/calc/ChoiceRow";
 import LiveAnswer from "@/components/calc/LiveAnswer";
 import ResultPicture from "@/components/calc/ResultPicture";
 import Slider from "@/components/calc/Slider";
 import NumberInput from "@/components/NumberInput";
 import { compactKo, readBack, room } from "@/lib/moneyWords";
 import "@/components/calc/answer.css";
+import { formatNumberDraft } from "@/lib/numberInput";
 
 interface Props {
  slug: string;
@@ -53,6 +56,8 @@ interface Props {
  initialPlot?: Plot | null;
  /** 입력 칸 위의 한 줄 — 없으면 "예시 값입니다…" */
  intro?: string;
+ /** 결과 아래의 "≈ 96만원" 줄을 두지 않는다(CalculatorDef.exact) */
+ exact?: boolean;
  /** 이동 경로·제목 (서버) */
  header?: ReactNode;
  /** 공유 패널 아래의 글과 광고 (서버) */
@@ -60,6 +65,16 @@ interface Props {
 }
 
 type ComputeFn = CalculatorDef["compute"];
+
+/** 반 칸의 금액이 좁은 화면에서 잘리지 않게(320px 에서 "3,500,000"이 "3,500,0"으로 보였다) — 쉼표까지 센 글자 수마다,
+ *  그 폭까지는 단위를 빼고 여덟 자리부터는 글자도 줄인다. 줄 높이는 그대로라 아래의 광고는 움직이지 않는다 */
+const LONG: Readonly<Record<number, readonly [input: string, unit: string]>> = {
+ 7: ["max-[329px]:!pr-3", "max-[329px]:hidden"],
+ 8: ["max-[359px]:!pr-3", "max-[359px]:hidden"],
+ 9: ["max-[359px]:!pr-3", "max-[359px]:hidden"],
+ 10: ["max-[383px]:!pr-3 max-[383px]:text-[16px]", "max-[383px]:hidden"],
+ 11: ["max-[407px]:!pr-3 max-[407px]:text-[16px] max-[407px]:tracking-[-0.07em]", "max-[407px]:hidden"],
+};
 
 const formatNumber = (v: number, suffix?: string): string => {
  if (!Number.isFinite(v)) return "—"; // NaN/Infinity 공통 가드 (0 나눗셈·로그 등)
@@ -77,12 +92,12 @@ const formatNumber = (v: number, suffix?: string): string => {
 /** SITE_CONFIG.url 과 같은 값(시험이 본다). seo.ts 를 가져오면 회사 설명 판정에 쓰는 공공기관 보수 자료 8KB 가 202쪽 스크립트에 딸려 온다 */
 const SITE = "https://www.moneysalary.com";
 
-/** 칸 오른쪽에 뜨는 범위 — "0~50%", "1개월 이상" */
-const rangeMessage = ({ min, max, suffix = "" }: FieldView): string => {
- const say = (n: number) => (n >= 1e12 ? `${n / 1e12}조` : n.toLocaleString("ko-KR"));
- if (min !== undefined && max !== undefined) return `${say(min)}~${say(max)}${suffix}만`;
- if (min !== undefined) return `${say(min)}${suffix} 이상`;
- if (max !== undefined) return `${say(max)}${suffix} 이하`;
+/** 칸 오른쪽에 뜨는 범위 — "0~50%", "1개월 이상". 반 칸은 친 숫자를 가리지 않게 단위 없이 "1~168" */
+const rangeMessage = ({ min, max, suffix = "", half }: FieldView): string => {
+ const say = (n: number) => (n >= 1e12 ? `${n / 1e12}조` : n.toLocaleString("ko-KR")), unit = half ? "" : suffix;
+ if (min !== undefined && max !== undefined) return `${say(min)}~${say(max)}${half ? "" : `${suffix}만`}`;
+ if (min !== undefined) return `${say(min)}${unit} 이상`;
+ if (max !== undefined) return `${say(max)}${unit} 이하`;
  return "숫자를 넣어 주세요";
 };
 
@@ -118,11 +133,13 @@ function SimpleShareQuery({ onChange }: { onChange: (token: string | null) => vo
  return null;
 }
 
-function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, initialPlot = null, intro = "예시 값입니다. 내 조건으로 바꿔 보세요.", header, children, shareToken }: Props & { shareToken: string | null }) {
+function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, initialPlot = null, intro = "예시 값입니다. 내 조건으로 바꿔 보세요.", exact, header, children, shareToken }: Props & { shareToken: string | null }) {
  // label htmlFor ↔ input id 연결용 인스턴스 고유 접두사 (간이 계산기 ~200종 일괄)
  const fieldIdPrefix = useId();
  const resultCardRef = useRef<HTMLElement | null>(null);
 
+ /** 서버가 보낸 칸. 방문한 날이 예시 값이 바뀌는 날(1월 1일 등)을 지났으면 아래 효과가 그날의 것으로 바꾼다 */
+ const [fields, setFields] = useState(calc.fields);
  // compute 지연 로드 — 배치 청크 하나만 받는다. 실패 시 서버 초기 결과는 그대로 두고 안내만 붙인다.
  const [compute, setCompute] = useState<ComputeFn | null>(null);
  const [computeFailed, setComputeFailed] = useState(false);
@@ -134,7 +151,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  return () => { alive = false; };
  }, [batch, slug]);
  // 공유 인코딩·검증은 compute 가 필요하므로 로드 뒤에만 완전한 정의를 만든다.
- const fullCalc = useMemo<Pick<CalculatorDef, "fields" | "compute"> | null>(() => (compute ? { fields: calc.fields, compute } : null), [calc, compute]);
+ const fullCalc = useMemo<Pick<CalculatorDef, "fields" | "compute"> | null>(() => (compute ? { fields, compute } : null), [fields, compute]);
 
  const [inputs, setInputs] = useState<Record<string, number>>(() => {
  const init: Record<string, number> = {};
@@ -171,21 +188,27 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
 
  /** 값을 바꾼 적이 있나 · 마지막에 바꾼 칸(선 그림의 가로축) · 그 칸을 바꾸기 전의 답 · 막대보다 큰 값을 쳐서 늘어난 오른쪽 끝 */
  const [touched, setTouched] = useState(false);
- const [axis, setAxis] = useState(picture?.kind === "curve" ? picture.x : calc.fields[0]?.name);
+ const [axis, setAxis] = useState(picture?.kind === "curve" ? picture.x : calc.fields.find((f) => f.scale)?.name);
  const [before, setBefore] = useState<CalculatorResult | null>(null);
  const [reach, setReach] = useState<Record<string, number>>({});
+ /** 반 칸이 있는 계산기 — 휴대폰에서도 두 줄기로 놓고 나머지 칸은 두 줄기를 다 쓴다 */
+ const halves = fields.some((f) => f.half);
  const place = (raw: Record<string, string>) => {
  setRawInputs(raw);
- setInputs(Object.fromEntries(calc.fields.map((f) => [f.name, toNumber(raw[f.name])])));
+ setInputs(Object.fromEntries(fields.map((f) => [f.name, toNumber(raw[f.name])])));
  };
+ const examples = (of: FieldView[]) => Object.fromEntries(of.map((f) => [f.name, String(f.defaultValue)]));
  useEffect(() => {
- const raw = compute && !shareToken ? kept(slug, calc.fields) : null;
- if (raw) { place(raw); setTouched(true); }
+ if (!compute) return;
+ const today = fieldsOn(calc.fields, dayInKorea(new Date()));
+ if (today !== calc.fields) setFields(today);
+ const raw = shareToken ? null : kept(slug, today);
+ if (raw) { place(raw); setTouched(true); } else if (today !== calc.fields && !touched && !shareToken) place(examples(today));
  // compute 가 도착한 순간 한 번 — 그 뒤에 바뀌는 값은 스스로 적는다
  // eslint-disable-next-line react-hooks/exhaustive-deps
  }, [compute]);
 
- const inputsAreDefault = calc.fields.every((f) => inputs[f.name] === f.defaultValue);
+ const inputsAreDefault = fields.every((f) => inputs[f.name] === f.defaultValue);
 
  // compute 로드 전: 기본값이면 서버 결과를 그대로, 값을 바꿨으면 잠시 대기(null).
  const result = useMemo<CalculatorResult | null>(() => {
@@ -195,10 +218,10 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  return inputsAreDefault ? initialResult : null;
  }, [compute, inputs, inputsAreDefault, initialResult]);
 
- const rawValid = calc.fields.every((field) => isValidCalculationNumber(rawInputs[field.name] ?? "", field.min, field.max));
+ const rawValid = fields.every((field) => isValidCalculationNumber(rawInputs[field.name] ?? "", field.min, field.max));
  // 범위는 통과했는데 계산이 무한대/NaN 인 경우(0 나눗셈 등) — 어느 항목이 0 인지 짚어 준다.
  // 종전에는 '입력값 확인'만 떠서 사용자가 무엇을 고쳐야 하는지 알 수 없었다(29종 41케이스, 2026-09-11 프로브).
- const zeroFieldLabels = calc.fields.filter((f) => inputs[f.name] === 0).map((f) => f.label);
+ const zeroFieldLabels = fields.filter((f) => !f.choices && inputs[f.name] === 0).map((f) => f.label);
  const resultValid = Boolean(
  result && result.status !== "invalid" && rawValid &&
  (fullCalc ? validateSimpleCalculatorInputs(inputs, fullCalc) : inputsAreDefault && Number.isFinite(result.primary.value))
@@ -256,32 +279,45 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
 
  // 표시용 문자열은 사용자가 친 그대로 두고(소수점 입력 중 상태 포함),
  // 계산에는 파싱된 숫자만 쓴다. 숫자·소수점·선행 부호 외 입력은 무시한다.
- const handleChange = (name: string, value: string) => {
+ const handleChange = (name: string, value: string, sets: Record<string, number> = {}) => {
  const cleaned = value.replace(/,/g, "");
  if (cleaned !== "" && !/^-?\d*\.?\d*$/.test(cleaned)) return;
- const raw = { ...rawInputs, [name]: cleaned };
+ const raw = { ...rawInputs, [name]: cleaned, ...Object.fromEntries(Object.entries(sets).map(([key, v]) => [key, String(v)])) };
  place(raw);
  keep(slug, raw);
  setTouched(true);
- setAxis(name);
+ if (fields.some((f) => f.name === name && f.scale)) setAxis(name);
  };
- /** 친 값이 막대보다 크면 막대를 두 배씩 늘린다 */
- const typed = ({ name, scale }: FieldView, value: string) => {
- handleChange(name, value);
- const n = toNumber(value.replace(/,/g, ""));
- let to = reach[name] ?? scale?.[1] ?? 0;
- if (to > 0 && n > to && Number.isFinite(n)) { while (to < n) to *= 2; setReach((prev) => ({ ...prev, [name]: to })); }
+ /** 막대의 오른쪽 끝(to)보다 큰 값이면 두 배씩 늘린다 */
+ const stretch = ({ name, scale }: FieldView, n: number, to = reach[name] ?? scale?.[1] ?? 0) => {
+ if (!(to > 0) || !Number.isFinite(n)) return;
+ while (to < n) to *= 2;
+ if (to !== (reach[name] ?? scale?.[1])) setReach((prev) => ({ ...prev, [name]: to }));
+ };
+ const choose = (name: string) => ({ value, sets, example }: CalculatorChoice) => {
+ // 예시는 손대지 않은 칸(처음 값이거나 고르기가 넣어 준 예시 그대로)에만 넣는다
+ const next = Object.entries(example ?? {}).filter(([key]) =>
+ [fields.find((f) => f.name === key)?.defaultValue, ...fields.flatMap((f) => f.choices?.map((c) => c.example?.[key]) ?? [])].some((v) => String(v) === rawInputs[key]));
+ handleChange(name, String(value), { ...sets, ...Object.fromEntries(next) });
+ // 예시가 바뀌면 막대도 처음 길이에서 다시 — 연봉을 보고 일당으로 돌아왔을 때 막대가 6,400만원까지 늘어나 있지 않게
+ for (const [key, n] of next) { const field = fields.find((f) => f.name === key)!; stretch(field, n, field.scale?.[1]); }
+ };
+ /** 다른 칸에서 고른 것에 따라 달라지는 이름 — "입사일"·"마지막 근무일" */
+ const nameOf = ({ label, names }: FieldView) => names?.[inputs[names.by]] ?? label;
+ const typed = (field: FieldView, value: string) => {
+ handleChange(field.name, value);
+ stretch(field, toNumber(value.replace(/,/g, "")));
  };
  const reset = () => {
- place(Object.fromEntries(calc.fields.map((f) => [f.name, String(f.defaultValue)])));
+ place(examples(fields));
  keep(slug, null);
  setTouched(false); setBefore(null); setReach({});
  };
  /** 다음 칸으로(엔터), 한 눈금씩(위·아래 화살표) */
  const onKey = (index: number) => (event: { key: string; preventDefault: () => void }) => {
- const field = calc.fields[index];
+ const field = fields[index];
  if (event.key === "Enter") {
- const next = calc.fields[index + 1];
+ const next = fields.slice(index + 1).find((f) => !f.choices);
  if (next) document.getElementById(`${fieldIdPrefix}${next.name}`)?.focus(); else (document.activeElement as HTMLElement | null)?.blur();
  }
  if (!field.scale || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return;
@@ -310,21 +346,24 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  const drawing = useMemo(() => {
  const items = picture && picture.kind !== "curve" ? (picture.kind === "gauge" ? picture.marks : picture.parts) : [];
  const values = items.map(({ k }) => pick(k, shownShape, shownInputs));
- const texts = values.map((v, i) => formatNumber(v, unitOf(items[i].k, shownShape, calc.fields)));
- // 조건이 바뀌어 다른 것을 답하거나 몫이 음수면 나눈 막대가 거짓말이 된다 → 선으로 그린다
+ const texts = values.map((v, i) => formatNumber(v, unitOf(items[i].k, shownShape, fields)));
+ // 조건이 바뀌어 다른 것을 답하거나 몫이 음수면 나눈 막대가 거짓말이 된다 → 선으로 그린다. 그림이 큰 답을 쓰지 않으면 큰 답의 이름은 달라도 된다
+ const lead = usesAnswer(items.map(({ k }) => k));
  const fits = items.length > 0 && values.every((v) => Number.isFinite(v)) &&
- (picture?.kind === "gauge" || rowsOf(shownShape) === rowsOf(initialResult)) && (picture?.kind !== "split" || values.every((v) => v > -1));
+ (picture?.kind === "gauge" || rowsOf(shownShape, lead) === rowsOf(initialResult, lead)) && (picture?.kind !== "split" || values.every((v) => v > -1));
  if (fits) return { values, texts, curve: null };
- const field = calc.fields.find((f) => f.name === axis);
+ const field = fields.find((f) => f.name === axis);
  if (!field?.scale) return { values, texts, curve: null };
  const [from, to, step] = [field.scale[0], reach[field.name] ?? field.scale[1], field.scale[2]];
  const line = compute ? draw((x) => compute({ ...shownInputs, [field.name]: x }), [from, to, step], shownInputs[field.name], shownShape) : initialPlot;
  const end = (n: number) => (field.suffix === "원" ? `${n ? compactKo(n) ?? n.toLocaleString("ko-KR") : 0}원` : `${n.toLocaleString("ko-KR")}${/^원\//.test(field.suffix ?? "") ? "원" : field.suffix ?? ""}`);
  return { values, texts, curve: line && { plot: line, name: field.label.replace(/\s*\([^()]*\)$/, ""), ends: [end(from), end(to)] as [string, string] } };
- }, [picture, shownShape, shownInputs, initialResult, axis, reach, compute, calc, initialPlot]);
+ }, [picture, shownShape, shownInputs, initialResult, axis, reach, compute, fields, initialPlot]);
  /** 바꾸기 전보다 얼마나 */
  const moved = resultValid && before && before.primary.suffix === primary.suffix && before.primary.label === primary.label && !/^시/.test(primary.suffix ?? "") ? primary.value - before.primary.value : 0;
- const movedBy = (primary.suffix === "원" && compactKo(Math.abs(moved)) !== null ? `${compactKo(Math.abs(moved))}원` : formatNumber(Math.abs(moved), primary.suffix)).replace(/%$/, "%p");
+ const movedBy = (primary.suffix === "원" && Math.abs(moved) >= 1_000_000 && compactKo(Math.abs(moved)) !== null ? `${compactKo(Math.abs(moved))}원` : formatNumber(Math.abs(moved), primary.suffix)).replace(/%$/, "%p");
+ // 휴대폰에서는 답(28px)과 바뀐 값(13px)이 한 줄에 선다. 둘이 들어가지 않는 폭에서는 바뀐 값을 그리지 않는다 — 1억 500만원의 끝자리를 덮고 있었다
+ const movedFrom = 4.75 + 2.07 * (room(formatNumber(primary.value, primary.suffix)) - 1.4) + 0.95 * (room(`${movedBy} 늘었어요`) - 1.4);
  useShow(resultCardRef, resultValid ? `${primary.value}` : "");
 
  return (
@@ -332,7 +371,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
  {header}
 
- <section {...measurement.inputProps} className={`ms-surface ms-panel sm:mb-6 ${calc.fields.length > 1 ? "mb-6" : "mb-4"}`} aria-labelledby={`${fieldIdPrefix}input-heading`}>
+ <section {...measurement.inputProps} className={`ms-surface ms-panel sm:mb-6 ${fields.length > 1 ? "mb-6" : "mb-4"}`} aria-labelledby={`${fieldIdPrefix}input-heading`}>
  {restoreState === "failed" && <p role="status" className="ms-status-warning mb-4 rounded-xl p-3 text-sm">공유 링크의 입력값을 확인할 수 없어 기본값을 표시합니다. 입력값과 범위를 확인해 주세요.</p>}
  {computeFailed && <p role="alert" className="ms-status-warning mb-4 rounded-xl p-3 text-sm">계산 모듈을 불러오지 못했습니다. 네트워크를 확인하고 페이지를 새로고침해 주세요.</p>}
  <h2 id={`${fieldIdPrefix}input-heading`} className="mb-2 flex items-center gap-2 text-xl font-bold text-foreground">
@@ -345,17 +384,45 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  </div>
  {/* 칸을 만지기 직전의 답을 적어 둔다 — "11만원 늘었어요"의 기준 */}
  <div onFocusCapture={() => { if (resultValid) setBefore(result); }} onPointerDownCapture={() => { if (resultValid) setBefore(result); }}
- className={`grid gap-x-6 gap-y-7 ${calc.fields.length > 1 ? "min-[528px]:grid-cols-2 min-[528px]:items-end" : ""}`}>
- {calc.fields.map((field, index) => {
- const { name, label, suffix, min, max, hint, scale } = field;
+ className={halves ? "grid grid-cols-2 gap-x-3 gap-y-7 min-[528px]:items-end min-[528px]:gap-x-6" : `grid gap-x-6 gap-y-7 ${fields.length > 1 ? "min-[528px]:grid-cols-2 min-[528px]:items-end" : ""}`}>
+ {fields.map((field, index) => {
+ const { name, suffix, min, max, hint, scale, choices, half, beside, monthDay } = field;
+ if (beside) return null; // 그 칸의 이름줄에 함께 그린다
+ const label = nameOf(field);
  const id = `${fieldIdPrefix}${name}`, raw = rawInputs[name] ?? "";
- const valid = isValidCalculationNumber(raw, min, max);
- const say = valid ? readBack(inputs[name], suffix) : rangeMessage(field);
- return (
+ const box = halves && !half ? "max-[539px]:col-span-2" : undefined;
+ if (choices && !half) return (
+ <div key={name} className={box}>
+ <p id={id} className="mb-1.5 flex items-baseline justify-between gap-2 text-base font-semibold leading-6 text-foreground">{label}{hint && <span className="text-[13px] font-medium text-muted-foreground">{hint}</span>}</p>
+ <ChoiceRow label={label} labelId={id} value={inputs[name]} choices={choices} onChange={choose(name)} />
+ </div>
+ );
+ if (choices) return (
  <div key={name}>
- <label htmlFor={id} className="mb-1.5 block text-base font-semibold leading-6 text-foreground">
+ <label htmlFor={id} className="mb-1.5 block text-base font-semibold leading-6 text-foreground">{label}</label>
+ <select id={id} value={raw} onChange={(e) => choose(name)(choices.find((c) => String(c.value) === e.target.value)!)} className="ms-field font-semibold" style={{ height: "3.25rem", paddingInline: "0.625rem 0.25rem", fontSize: "clamp(0.9375rem, 4.4vw, 1.125rem)" }}>
+ {choices.map((c) => <option key={c.value} value={c.value}>{c.label}{c.caption ? ` (${c.caption})` : ""}</option>)}
+ </select>
+ </div>
+ );
+ if (monthDay) return (
+ <div key={name} className={box}>
+ <label htmlFor={id} className="mb-1.5 block text-base font-semibold leading-6 text-foreground">{label}</label>
+ <input id={id} type="date" required value={raw.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3")} aria-invalid={raw.length !== 8} onChange={(e) => handleChange(name, e.target.value.replace(/-/g, ""))}
+ className="ms-field min-w-0 appearance-none font-semibold tabular-nums" style={{ height: "3.25rem", paddingInline: "0.75rem" }} />
+ </div>
+ );
+ const valid = isValidCalculationNumber(raw, min, max);
+ // 반 칸은 좁아 말로 되읽지 않고 단위만 적는다
+ const say = !valid ? rangeMessage(field) : half ? suffix ?? "" : readBack(inputs[name], suffix);
+ const [tight, away] = (half && valid && LONG[Math.min(11, formatNumberDraft(raw).length)]) || ["", ""];
+ const side = fields.find((f) => f.beside === name);
+ const title = <label htmlFor={id} className={`${side ? "" : "mb-1.5 "}block text-base font-semibold leading-6 text-foreground`}>
  {label}{suffix && <span className="sr-only"> ({suffix})</span>}
- </label>
+ </label>;
+ return (
+ <div key={name} className={box}>
+ {side?.choices ? <div className="mb-1.5 flex items-center justify-between gap-2">{title}<ChoiceRow small label={side.label} value={inputs[side.name]} choices={side.choices} onChange={choose(side.name)} /></div> : title}
  {hint && <p id={`${id}-hint`} className="mb-2 text-[13px] leading-5 text-muted-foreground">{hint}</p>}
  <div className="relative">
  <NumberInput
@@ -371,17 +438,17 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  allowNegative={min === undefined || min < 0}
  aria-invalid={!valid}
  aria-describedby={[hint && `${id}-hint`, say && `${id}-help`].filter(Boolean).join(" ") || undefined}
- enterKeyHint={index < calc.fields.length - 1 ? "next" : "done"}
+ enterKeyHint={fields.slice(index + 1).some((f) => !f.choices) ? "next" : "done"}
  onKeyDown={onKey(index)}
  onFocus={suffix === "원" ? learnMoney : undefined}
  readText={suffix === "원" && scale && readAmount ? readAmount(scale[1]) : undefined}
  onChange={(e) => typed(field, e.target.value)}
- className="ms-field w-full text-lg font-semibold tabular-nums"
+ className={`ms-field w-full text-lg font-semibold tabular-nums ${tight}`}
  style={{ paddingRight: `${room(say)}rem` }}
- placeholder={`예: ${field.defaultValue.toLocaleString("ko-KR")}`}
+ placeholder={half ? undefined : `예: ${field.defaultValue.toLocaleString("ko-KR")}`}
  />
  {scale && <Slider edge quiet hint={index === 0} label={label} value={inputs[name]} min={scale[0]} max={reach[name] ?? scale[1]} step={scale[2]} text="" onChange={(v) => handleChange(name, String(v))} />}
- <p id={`${id}-help`} className={`pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[13px] font-semibold ${valid ? "text-muted-foreground" : "text-destructive"}`}>{say}</p>
+ <p id={`${id}-help`} className={`pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[13px] font-semibold ${away} ${valid ? "text-muted-foreground" : "text-destructive"}`}>{say}</p>
  </div>
  </div>
  );
@@ -397,7 +464,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  {resultValid ? <AnimatedNumber value={primary.value} format={(v) => formatNumber(v, primary.suffix)} /> : result ? "입력값 확인" : computeFailed ? "계산을 불러오지 못했습니다" : "계산 준비 중…"}
  </p>
  {/* 정확값 아래에 억/만 감각 표기 — 정확값을 대체하지 않는 보조 표기. 결과가 없을 때는 같은 자리를 '—' 로 남긴다 (B08) */}
- {shownShape.primary.suffix === "원" && compactKo(shownShape.primary.value) && (resultValid ? (
+ {!exact && shownShape.primary.suffix === "원" && compactKo(shownShape.primary.value) && (resultValid ? (
  <p className="mt-2 text-sm text-primary-foreground">
  ≈ <AnimatedNumber value={primary.value} format={(v) => compactKo(v) ?? ""} />원
  </p>
@@ -407,8 +474,8 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  <div data-html2canvas-ignore="" className="relative my-3 min-h-[4.5rem] sm:absolute sm:right-8 sm:top-8 sm:m-0 sm:w-48 md:w-64">
  {messageText
  ? <p role={zeroFieldStatus ? "status" : undefined} className="text-xs leading-relaxed text-white/85">{messageText}</p>
- : picture && <div className={`h-[4.5rem] ${resultValid ? "" : "opacity-40"}`}><ResultPicture picture={picture} values={drawing.values} curve={drawing.curve} text={(i) => drawing.texts[i]} /></div>}
- {moved !== 0 && <p aria-hidden="true" key={movedBy} className="ms-moved absolute bottom-[calc(100%+0.75rem)] right-0 whitespace-nowrap text-[13px] font-bold leading-5 sm:bottom-auto sm:top-[calc(100%+0.25rem)]">{`${movedBy} ${moved > 0 ? "늘었어요" : "줄었어요"}`}</p>}
+ : picture && <div className={`h-[4.5rem] ${resultValid ? "" : "opacity-40"}`}><ResultPicture picture={picture} values={drawing.values} curve={drawing.curve} text={(i) => drawing.texts[i]} fine={exact} /></div>}
+ {moved !== 0 && <p aria-hidden="true" key={movedBy} className="ms-moved absolute bottom-[calc(100%+0.75rem)] right-0 overflow-hidden whitespace-nowrap text-[13px] font-bold leading-5 sm:bottom-auto sm:top-[calc(100%+0.25rem)]" style={{ maxWidth: `max(0px, (100vw - ${movedFrom.toFixed(2)}rem) * 999)` }}>{`${movedBy} ${moved > 0 ? "늘었어요" : "줄었어요"}`}</p>}
  </div>
  {shownShape.secondary && shownShape.secondary.length > 0 && (
  // 결과가 없을 때: 마지막 정상 결과와 같은 라벨·같은 줄 수로 값만 '—' (읽을 값이 없어 보조기기에는 숨긴다)

@@ -11,6 +11,7 @@
 // 2026-11-15 RL-10: 10월에 운영자가 승인한 계산기 사실 정정(등록면허세·직원 인건비·재산세 납기·209시간)의 메타를 같은 fixture 에 더했다.
 // 슬러그마다 reason 에 근거를 적고, 아래 목록·필드 수를 함께 올린다(동결 게이트는 그대로 — 목록 밖 슬러그가 바뀌면 실패).
 import { describe, expect, it } from "vitest";
+import { CURRENT_RATES_YEAR } from "@/config/currentRates";
 import { allCalculators } from "@/lib/simpleCalculators";
 import { calculatorSeoDescription, calculatorSeoTitle, SEO_DESCRIPTION_MIN } from "@/lib/simpleCalculators/seoText";
 import snapshotJson from "./fixtures/calcDescriptions-2026-09-11.json";
@@ -55,6 +56,22 @@ const y27CorrectiveSlugs = [
   "savings-rate-after-raise",
 ];
 
+// 2026-12-27 — 사람들이 검색창에 치는 이름으로 바꾸고 셈도 그 물음에 맞춘 계산기. 제목과 설명을 정의(seo)에 직접 적으므로
+// 동결 스냅샷 대신 여기서 붙잡는다. {year} 는 계산에 쓰는 요율의 해(currentRates.ts)라 새해 전환과 함께 넘어간다.
+const renamed1227: Record<string, string> = {
+  "freelancer-yearly-quick": "3.3% 계산기: 프리랜서·알바 세금, 2027년부터 2.2%",
+  "hourly-to-yearly": `시급 계산기 ${CURRENT_RATES_YEAR}: 알바 월급, 주휴수당, 3.3% 세금`,
+  "unpaid-leave-budget": `월급 일할계산기 ${CURRENT_RATES_YEAR}: 입사·퇴사한 달, 무급휴가`,
+  "night-shift-pay-quick": `야간수당 계산기 ${CURRENT_RATES_YEAR}: 월급·시급, 밤 10시~6시`,
+  "overtime-pay-quick": `야근수당·시간외수당 계산기 ${CURRENT_RATES_YEAR}: 월급으로 계산`,
+  "weekend-pay-quick": `휴일근무수당 계산기 ${CURRENT_RATES_YEAR}: 주말·공휴일 1.5배, 2배`,
+  "daily-pay": `일당 계산기 ${CURRENT_RATES_YEAR}: 일용직 세금, 연봉 → 일당`,
+  "severance-pay-quick": `퇴직금 계산기 ${CURRENT_RATES_YEAR}: 세금 떼고 받는 금액까지`,
+  // 아래 둘은 2026년 요율과 2026년 간이세액표로 셈한다 — 셈을 바꾸는 커밋에서 제목의 해도 함께 바꾼다
+  "employee-cost-quick": "인건비 계산기 2026: 4대보험·퇴직금까지 회사 부담",
+  "earned-income-tax-quick": "근로소득세 계산기 2026: 간이세액표 월급별 세금",
+};
+
 describe("/calc 메타 — 01ce9fe 스냅샷 + 이유를 적은 정정 목록과 일치", () => {
   it("스냅샷과 레지스트리가 같은 202개 슬러그", () => {
     expect(allCalculators.length).toBe(202);
@@ -81,6 +98,7 @@ describe("/calc 메타 — 01ce9fe 스냅샷 + 이유를 적은 정정 목록과
   it("202쪽 전부 원래 baseline + 정정 메타(corrective fixture)와 byte 단위로 같다", () => {
     const diffs: string[] = [];
     for (const calc of allCalculators) {
+      if (renamed1227[calc.slug]) continue;
       const s = { ...snapshot[calc.slug], ...corrective[calc.slug] };
       if (calculatorSeoTitle(calc) !== s.title) diffs.push(`${calc.slug} title`);
       if (calculatorSeoDescription(calc) !== s.description) {
@@ -88,6 +106,19 @@ describe("/calc 메타 — 01ce9fe 스냅샷 + 이유를 적은 정정 목록과
       }
     }
     expect(diffs).toEqual([]);
+  });
+
+  it("이름을 새로 지은 계산기: 제목은 34자, 설명은 60~126자 안이고 다른 계산기에는 직접 적은 제목이 없다", () => {
+    expect(allCalculators.filter((c) => c.seo).map((c) => c.slug).sort()).toEqual(Object.keys(renamed1227).sort());
+    for (const calc of allCalculators.filter((c) => c.seo)) {
+      const title = calculatorSeoTitle(calc), description = calculatorSeoDescription(calc);
+      expect(title).toBe(renamed1227[calc.slug]);
+      expect([...title].length, title).toBeLessThanOrEqual(34);
+      expect(description.length, calc.slug).toBeGreaterThanOrEqual(SEO_DESCRIPTION_MIN);
+      expect(description.length, calc.slug).toBeLessThanOrEqual(126);
+      // 카드에 쓰는 이름은 종전 이름보다 넓지 않다 — 다른 쪽에서 광고 위에 놓인다
+      expect(calc.title.length, calc.slug).toBeLessThanOrEqual(12);
+    }
   });
 
   it("동결 사건의 2쪽(yearly-to-hourly·weekly-pay)은 explanation 이 description 에 이어 붙는 경우다 (테스트가 공허하지 않음)", () => {

@@ -30,6 +30,7 @@ import {
 } from "@/lib/simpleCalculators";
 import { getCalcRelatedGuideSlugs } from "@/lib/crossLink";
 import { calculatorSeoDescription, calculatorSeoTitle } from "@/lib/simpleCalculators/seoText";
+import { dayInKorea } from "@/lib/simpleCalculators/dated";
 import { fieldViews } from "@/lib/simpleCalculators/fieldView";
 import { pictureOf } from "@/lib/simpleCalculators/pictures";
 import { plot } from "@/lib/simpleCalculators/pictureMath";
@@ -74,11 +75,13 @@ export default async function CalcPage({ params: pendingParams }: { params: Prom
  // GSC 404 출혈 차단(7차): 옛 계산기 슬러그 → /calc 메인 308
  if (!calc) permanentRedirect("/calc");
 
+ // 카드에 쓰는 짧은 이름이 아니라 화면의 제목과 첫 문장으로 알린다
+ const name = calc.heading ?? calc.title, description = calc.lead ?? calc.description;
  const ldData: object[] = [
  autoBreadcrumbLd(`/calc/${calc.slug}`, { leafName: calc.title }),
  softwareApplicationLd({
- name: calc.title,
- description: calc.description,
+ name,
+ description,
  url: `/calc/${calc.slug}`,
  }),
  ];
@@ -88,8 +91,8 @@ export default async function CalcPage({ params: pendingParams }: { params: Prom
  // Describe the visible calculation flow; search appearance is determined by the engine.
  ldData.push(
  howToLd({
- name: `${calc.title} 사용법`,
- description: calc.description,
+ name: `${name} 사용법`,
+ description,
  totalTime: "PT1M",
  steps: [
  {
@@ -107,7 +110,7 @@ export default async function CalcPage({ params: pendingParams }: { params: Prom
  text:
  calc.explanation?.split("\n")[0] ||
  calc.formula ||
- `${calc.title}의 결과는 입력값에 따라 자동으로 계산됩니다.`,
+ `${name}의 결과는 입력값에 따라 자동으로 계산됩니다.`,
  },
  {
  name: "응용",
@@ -127,9 +130,10 @@ export default async function CalcPage({ params: pendingParams }: { params: Prom
 
  const nextActionCategory = mapToNextActionCategory(calc.category);
  const clientCalc = toClientCalculator(calc);
- const inputs = defaultInputsOf(calc);
+ const today = dayInKorea(new Date());
+ const inputs = defaultInputsOf(calc, today);
  const initialResult = calc.compute(inputs);
- const fields = fieldViews(calc);
+ const fields = fieldViews(calc, today);
  const picture = pictureOf(calc);
  // 선으로 그리는 계산기의 첫 화면 — 브라우저는 compute 가 도착한 뒤 같은 식(pictureMath)으로 이어 그린다
  const across = picture.kind === "curve" ? fields.find((field) => field.name === picture.x) : undefined;
@@ -166,6 +170,7 @@ export default async function CalcPage({ params: pendingParams }: { params: Prom
  initialResult={initialResult}
  picture={picture}
  initialPlot={initialPlot}
+ exact={calc.exact}
  intro={calc.fields.some((field) => field.hint?.startsWith("같은 기간의 원화 금액")) ? "예시 값입니다. 금액은 같은 기간, 같은 세금 기준으로 맞춰 주세요." : undefined}
  header={<SimpleCalculatorHeader calc={clientCalc} />}
  >

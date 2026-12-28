@@ -21,10 +21,10 @@ const GROUP_ADS: Record<number, ReactElement> = {
 const FIRST_GROUP_AD_AFTER = 6;
 const FIRST_GROUP_AD = <HomeTopAd />;
 
-type CalcItem = { slug: string; href?: string; title: string; description: string; category: string; publishedAt?: string };
+type CalcItem = { slug: string; href?: string; title: string; description: string; category: string; publishedAt?: string; words?: string };
 type Grouped = { id: string; label: string; items: CalcItem[] };
 type Featured = { href: string; title: string; description: string; season: string };
-type DirectoryItem = { href: string; title: string; description: string; detail: string; publishedAt?: string };
+type DirectoryItem = { href: string; title: string; description: string; detail: string; publishedAt?: string; /** 숨은 검색어 */ words?: string };
 
 /** 찾는 말이 든 자리를 칠한다 */
 function Marked({ text, words }: { text: string; words: string[] }) {
@@ -61,9 +61,9 @@ export default function CalcIndexClient({ grouped, featured }: { grouped: Groupe
     ...group,
     items: group.items.filter(item => (!expandedOnly || item.publishedAt === "2026-09-10") && matches(item)),
   })).filter(group => group.items.length);
-  const found = pick(item => words.every(word => `${item.title} ${item.description} ${item.detail}`.toLowerCase().includes(word)));
+  const found = pick(item => words.every(word => `${item.title} ${item.description} ${item.detail} ${item.words ?? ""}`.toLowerCase().includes(word)));
   // 한 개도 없으면 띄어쓰기를 가리지 않고 다시 찾는다("퇴직금계산기")
-  const visible = found.length > 0 ? found : pick(item => matchesSearch(query, [item.title, item.description, item.detail]));
+  const visible = found.length > 0 ? found : pick(item => matchesSearch(query, [item.title, item.description, item.detail, item.words]));
   const count = visible.reduce((total, group) => total + group.items.length, 0);
   // 그룹 광고는 필터 없는 기본 목록(검색 랜딩 상태)에서만 — 검색어 입력·분야 전환마다 그룹 순서가 바뀌면
   // 광고 유닛이 재마운트돼 요청이 반복된다(리뷰 지적 2026-09-11). 필터 상태에서는 하단 Multiplex 만 남는다.

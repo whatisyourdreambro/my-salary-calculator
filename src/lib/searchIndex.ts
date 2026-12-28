@@ -174,7 +174,7 @@ const toolPages: SearchEntry[] = [
  { title: "예적금 계산기 (이자·세금)", href: "/tools/deposit", category: "계산기", description: "만기 세후 수령액" },
  { title: "복리 계산기", href: "/tools/finance/compound", category: "계산기", description: "적립식 투자 자산 시뮬레이션" },
  { title: "주식 양도소득세 계산기", href: "/tools/finance/stock-tax", category: "계산기", description: "해외주식·대주주 (2026)" },
- { title: "프리랜서 종합소득세 계산기", href: "/tools/finance/freelance-tax", category: "계산기", description: "사업소득·필요경비 (2026)" },
+ { title: "프리랜서 종합소득세 계산기", href: "/tools/finance/freelance-tax", category: "계산기", description: "사업소득·필요경비 (2026)", keywords: "프리랜서 세금" },
  { title: "퇴직금 세금 계산기", href: "/tools/finance/severance", category: "계산기", description: "환산급여 방식 퇴직소득세" },
  { title: "할부 이자 계산기", href: "/tools/finance/installment", category: "계산기", description: "신용카드·캐피탈·카드론" },
  { title: "부가세(VAT) 계산기", href: "/tools/finance/vat", category: "계산기" },
@@ -235,6 +235,8 @@ const calculatorEntries: SearchEntry[] = allCalculators.map((c) => ({
  href: `/calc/${c.slug}`,
  category: "계산기" as const,
  description: c.description,
+ // 이름을 새로 지은 계산기(seo)는 옛 이름과 다른 이름으로 찾아도 나와야 한다 — "시간외수당"·"일급"·"휴일근로수당"·"원천징수" (2026-12-28)
+ ...(c.seo ? { keywords: [...new Set(c.keywords.flatMap((k) => [k, k.replace(/ 계산기?$/, "")]))].join("|") } : {}),
 }));
 
 /** 제목에 다 담지 못한 검색어 — 회사 크기별·직급별 연봉 글(2026-12-26), 메일 예시·연차수당 세금 글(2026-12-27), 청년미래적금·청년도약계좌 글, 근로장려금 신청 글(2026-12-27) */

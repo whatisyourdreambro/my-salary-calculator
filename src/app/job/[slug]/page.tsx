@@ -107,10 +107,10 @@ export async function generateMetadata({ params: pendingParams }: Props): Promis
 
 // 관련 계산기 버튼 라벨 — 영문 슬러그 → 한글 계산기명 (simpleCalculators 의 title 과 일치)
 const CALC_SLUG_LABELS: Record<string, string> = {
-  "severance-pay-quick": "퇴직금 간편 계산",
-  "overtime-pay-quick": "시간외 수당 계산",
-  "night-shift-pay-quick": "야간 근로 수당 계산",
-  "earned-income-tax-quick": "근로소득세 간편 계산",
+  "severance-pay-quick": "퇴직금 계산기",
+  "overtime-pay-quick": "야근수당 계산기",
+  "night-shift-pay-quick": "야간수당 계산기",
+  "earned-income-tax-quick": "근로소득세 계산기",
   "income-tax-bracket-sim": "소득세 누진세율 시뮬레이터",
   "corporate-tax-quick": "법인세 간편 계산",
   "annual-leave-pay-quick": "연차수당 계산",

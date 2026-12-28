@@ -67,7 +67,7 @@ describe("SI-07 — 퀵 계산기 표시 공식 = compute", () => {
     expect(def.caveats?.join("\n") ?? "").not.toContain("원본을 조회하지 않고");
     // 기본값(월 400만·가족 1명) = 별표2 표 금액 195,960원 (2026-11-15 실측)
     expect(result.primary.value).toBe(195960);
-    expect(secondaryValues(result)).toEqual([19596, 2351520, 235152, 215556]);
+    expect(secondaryValues(result)).toEqual([19590, 2351520, 235080, 215550]); // 지방소득세도 10원 미만은 버린다(2026-12-27)
   });
 
   it("severance-pay-quick: 월급 × 근속연수 간이식 + 정밀 계산기 안내", () => {
@@ -155,28 +155,27 @@ describe("SI-08 — 최저임금·실업급여 상수 정본", () => {
 //   4,541원(0.2%) 어긋났고, 시급 10,320 → 연봉 → 시급 왕복이 10,298 로 돌아왔다.
 // ─────────────────────────────────────────────────────────────
 describe("SI-04 — 시급↔월급 환산 209시간 통일", () => {
-  it("hourly-to-yearly 기본값(10,320·주 40h): 25,882,560 / 2,156,880 / 209h / 주휴 미포함 21,568,800", () => {
+  // 2026-12-27: 시급 계산기로 바뀌며 큰 답이 월급이 되고 연봉은 마지막 줄로 갔다. 자세한 것은 y27HourlyPay.test.ts
+  const yearlyOf = (result: { secondary?: { value: number }[] }) => secondaryValues(result)[3];
+  it("hourly-to-yearly 기본값(10,320·주 40h): 월 2,156,880 (209시간) / 주휴 359,480 / 연 25,882,560", () => {
     const { result } = run("hourly-to-yearly");
-    expect(result.primary.value).toBe(25882560);
-    expect(secondaryValues(result)).toEqual([2156880, 209, 21568800]);
+    expect(result.primary).toMatchObject({ label: "한 달에 받는 돈 (209시간)", value: 2156880 });
+    expect(secondaryValues(result)).toEqual([359480, 0, 0, 25882560]);
   });
 
   it("최저임금 왕복: 연봉 ÷ 12 ÷ 209 = 10,320 정확히, 연봉은 정적 /salary 집합에 포함", () => {
-    const yearly = run("hourly-to-yearly", { hourly: MINIMUM_WAGE_2026.hourly, weekHours: 40 })
-      .result.primary.value;
+    const yearly = yearlyOf(run("hourly-to-yearly", { hourly: MINIMUM_WAGE_2026.hourly, weekHours: 40 }).result);
     expect(yearly).toBe(MINIMUM_WAGE_2026.yearly);
     expect(yearly / 12 / MONTHLY_HOURS).toBe(MINIMUM_WAGE_2026.hourly);
     expect(isStaticSalaryAmount(yearly)).toBe(true);
     // 2027 시급도 같은 식으로 정확히 왕복한다
-    const yearly2027 = run("hourly-to-yearly", { hourly: MINIMUM_WAGE_2027.hourly, weekHours: 40 })
-      .result.primary.value;
+    const yearly2027 = yearlyOf(run("hourly-to-yearly", { hourly: MINIMUM_WAGE_2027.hourly, weekHours: 40 }).result);
     expect(yearly2027).toBe(MINIMUM_WAGE_2027.yearly);
   });
 
   it("주 20시간(주휴 4h) → 월 104.5시간 = 24h × 209 ÷ 48 (부분 주휴도 209 비례)", () => {
     const { result } = run("hourly-to-yearly", { hourly: 10320, weekHours: 20 });
-    expect(secondaryValues(result)[1]).toBe(104.5);
-    expect(secondaryValues(result)[0]).toBe(1078440);
+    expect(result.primary).toMatchObject({ label: "한 달에 받는 돈 (104.5시간)", value: 1078440 });
   });
 
   it("yearly-to-hourly 기본값(5,000만·주 40h): 시급 23,923 / 주급 956,938 / 월급 4,166,667", () => {
@@ -242,9 +241,9 @@ describe("SI-04 — 시급↔월급 환산 209시간 통일", () => {
       expect(faq, slug).toContain("209 ÷ 48 ≈ 4.354");
       expect(faq, slug).toContain("365 ÷ 7 ÷ 12");
     }
-    // hourly-to-yearly: explanation 불변(209시간 기준 서술), FAQ 는 4.345주 = 365 ÷ 7 ÷ 12 이고 계산기는 정확히 209시간
+    // hourly-to-yearly: explanation 은 209시간 기준을 말하고, FAQ 는 4.345주 = 365 ÷ 7 ÷ 12 이고 계산기는 정확히 209시간
     const h = getCalculatorBySlug("hourly-to-yearly");
-    expect(h?.explanation).toContain("주 48시간(월 209시간) 기준이 표준입니다");
+    expect(h?.explanation).toContain("한 주 48시간, 한 달 209시간치");
     const hFaq = (h?.faqs ?? []).map((f) => f.a).join("\n");
     expect(hFaq).toContain("365일 ÷ 7일 ÷ 12개월");
     expect(hFaq).toContain("정확히 209시간(≈ 4.354주)");

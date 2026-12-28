@@ -5,7 +5,11 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { searchEntries, searchIndex } from "@/lib/searchIndex";
+import { allCalculators } from "@/lib/simpleCalculators";
 import { companyAliases, companySearchAliases } from "@/data/companyAliases";
+
+/** 2026-12-28: 이름을 새로 지은 급여 계산기 열 곳은 옛 이름과 다른 이름("시간외수당"·"일급")으로도 찾는다 — 겹치는 말 '프리랜서 세금'은 한 해 세금 도구가 갖는다 */
+const renamed = new Set(["/tools/finance/freelance-tax", ...allCalculators.filter((c) => c.seo).map((c) => `/calc/${c.slug}`)]);
 
 describe("회사 별칭 검색 (SEASONA lib ideas[6])", () => {
   it.each([
@@ -29,7 +33,7 @@ describe("회사 별칭 검색 (SEASONA lib ideas[6])", () => {
     // 2026-12-27: 2027년 달라지는 제도도 — '2027년 바뀌는 것'·'2027 노동법 개정'·'세법개정안'은 이름에 다 담지 못한다. 마지막 넷은 청년미래적금·청년도약계좌 글과 근로장려금 계산기·글
     const pages = new Set(["/", "/tax-reform-2026", "/global", "/guides/big-corp-vs-mid-2026", "/guides/career-change-mid-level", "/guides/salary-negotiation-script-2026", "/guides/annual-leave-refund-2026", "/year-end-tax-settlement-2026", "/guides/youth-jump-account-2026", "/guides/youth-leap-account-2026", "/earned-income-credit", "/guides/earned-income-credit-2026"]);
     for (const e of searchIndex.filter((e) => e.keywords)) {
-      expect(e.category === "회사" || e.category === "연봉" || pages.has(e.href) || /^\/calc\/[a-z-]+-bonus$/.test(e.href), e.href).toBe(true);
+      expect(e.category === "회사" || e.category === "연봉" || pages.has(e.href) || /^\/calc\/[a-z-]+-bonus$/.test(e.href) || renamed.has(e.href), e.href).toBe(true);
     }
     const hynix = companies.find((e) => e.href === "/salary-db/sk-hynix")!;
     expect(hynix.title).toBe("SK하이닉스");
