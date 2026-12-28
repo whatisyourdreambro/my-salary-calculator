@@ -182,9 +182,9 @@ export default function GlossaryExplorer({
         />
       </div>
 
-      <div className="page-width relative z-20 pt-8">
+      <div className="page-width relative z-20 pt-8 sm:pt-4">
         {/* Today's Term Card */}
-        <div className="max-w-3xl mx-auto mb-10 sm:mb-7">
+        <div className="max-w-3xl mx-auto mb-10 sm:mb-6">
           {/* 뒤에 겹친 두 장 — 더 있다는 뜻. 넘기면 맨 위 장이 옆으로 날아가고 다음 장이 올라온다 */}
           <div className="ms-deck">
             <i aria-hidden="true" className={DECK} />
@@ -237,7 +237,8 @@ export default function GlossaryExplorer({
               </button>
             ))}
           </div>
-          <div role="group" aria-label="첫 글자로 고르기" className="ms-chips ms-quick-font flex flex-wrap justify-center gap-1 py-1 mb-5">
+          {/* 아래 광고와는 종전만큼(48px) 떨어뜨린다 — 글자를 누르려다 광고를 누르지 않게 */}
+          <div role="group" aria-label="첫 글자로 고르기" className="ms-chips ms-quick-font flex flex-wrap justify-center gap-1 py-1 mb-10">
             {["", ...firsts].map((letter) => (
               <button
                 key={letter}
