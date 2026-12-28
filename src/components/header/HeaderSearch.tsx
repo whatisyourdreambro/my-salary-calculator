@@ -118,7 +118,24 @@ export default function HeaderSearch() {
   }, [load]);
   const close = useCallback(() => setIsOpen(false), []);
 
-  useEffect(() => { setIsOpen(false); }, [pathname]);
+  /** 창이 열린 채로 쪽이 바뀌었다 — 고른 곳으로 온 것이다 */
+  const openNow = useRef(false);
+  openNow.current = isOpen;
+  const arrived = useRef(false);
+  useEffect(() => {
+    if (openNow.current) arrived.current = true;
+    setIsOpen(false);
+  }, [pathname]);
+  // 초점을 새 본문의 머리에 둔다(창이 초점을 돌려준 다음) — 그대로 두면 <body> 로 가서, 자판만 쓰는 사람은 머리글을 다시 지나야 했다(2026-12-28)
+  useEffect(() => {
+    if (isOpen || !arrived.current) return;
+    arrived.current = false;
+    const main = document.getElementById("main-content");
+    if (!main) return;
+    main.tabIndex = -1;
+    main.addEventListener("blur", () => main.removeAttribute("tabindex"), { once: true });
+    main.focus({ preventScroll: true });
+  }, [isOpen]);
   useEffect(() => {
     if (shown) return;
     setQuery("");

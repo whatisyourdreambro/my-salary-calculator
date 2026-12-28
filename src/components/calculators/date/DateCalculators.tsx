@@ -89,7 +89,7 @@ export function WorkDayCalculator() {
   const result = ready && !wrong ? countWorkdays(parseLocalDate(startDate), parseLocalDate(endDate)) : null;
   return (
     <ToolCard icon={<Briefcase className="text-primary" />} title="영업일(평일) 계산기">
-      <div className="grid grid-cols-2 gap-3">
+      <div className="ms-dates grid grid-cols-2 gap-3">
         <DateField id={`${inputId}-start`} label="시작일" value={startDate} onChange={setStartDate} />
         <DateField id={`${inputId}-end`} label="종료일" value={endDate} onChange={setEndDate} />
       </div>

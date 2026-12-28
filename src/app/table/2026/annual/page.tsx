@@ -158,11 +158,10 @@ function AnnualTable() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="text-center p-4 rounded-xl"
-                  style={{ backgroundColor: "#EDF1F5" }}
+                  className="text-center p-4 rounded-xl bg-secondary"
                 >
                   <div className="text-xs font-bold text-faint-blue mb-1">{item.label}</div>
-                  <div className="text-lg font-black text-electric">월 {item.monthly}</div>
+                  <div className="break-keep text-lg font-black text-electric">월 {item.monthly}</div>
                 </div>
               ))}
             </div>

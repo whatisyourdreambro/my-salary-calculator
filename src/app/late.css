@@ -88,3 +88,18 @@ dialog[data-ms-dialog="full"][data-ms-unfold][open] > :nth-child(2) { animation-
 .prose .overflow-x-auto { --g: var(--ground, var(--card)); background: linear-gradient(90deg, hsl(var(--g)) 40%, transparent) 0 0 / 28px 100% no-repeat local, linear-gradient(270deg, hsl(var(--g)) 40%, transparent) 100% 0 / 28px 100% no-repeat local, linear-gradient(90deg, rgb(20 30 60 / 0.22), transparent) 0 0 / 14px 100% no-repeat scroll, linear-gradient(270deg, rgb(20 30 60 / 0.22), transparent) 100% 0 / 14px 100% no-repeat scroll; }
 /* Below the last ad an article lies on the page itself, not on a card. */
 [data-msy-module="guide-supplement"], [data-msy-module="calc-article"] { --ground: var(--background); }
+/* The main block takes the focus after a page was chosen in the search window (HeaderSearch.tsx): no ring around the whole page. */
+#main-content:focus { outline: none; }
+/* The phone's own "large text" (data-big-text on html, src/lib/bigText.ts): the width stays, only the text grows. What stands side by side at the
+   usual size goes below each other, a picture makes room for the title, and boxes of a fixed height grow. */
+@media (max-width: 639.98px) {
+  [data-big-text] .ms-hero-mark { display: none; }
+  [data-big-text] .ms-dates { grid-template-columns: minmax(0, 1fr); }
+  [data-big-text] .ms-ladder-mine { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-big-text] .ms-ladder-panel { height: auto; min-height: 5.75rem; }
+  [data-big-text] .ms-ladder-tag { font-size: 0.625rem; }
+  [data-big-text] .ms-ladder-name { height: 2rem; }
+  [data-big-text] :is(button, summary, dd, dt, td, th) { word-break: keep-all; overflow-wrap: anywhere; }
+  [data-big-text] .firm-ladder-foot { flex-wrap: wrap; justify-content: center; white-space: normal; }
+  [data-big-text] #offer-live { flex-wrap: wrap; white-space: normal; }
+}

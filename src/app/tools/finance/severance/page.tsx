@@ -119,7 +119,7 @@ export default function SeveranceCalculatorPage() {
  <p className="mt-5 text-xs text-muted-blue">연봉으로는 {fmt(monthlySalary * 12)}원</p>
  </div>
  {/* 날짜 칸은 좌우 여백 px-3 — 360px 폭 안드로이드(드롭다운 화살표 포함)에서도 '2021. 10. 1.'이 잘리지 않게 */}
- <div className="grid grid-cols-2 gap-2 sm:gap-4">
+ <div className="ms-dates grid grid-cols-2 gap-2 sm:gap-4">
  <div>
  <label htmlFor="severance-start-date" className="mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue">입사일</label>
  <input id="severance-start-date" type="date" value={startDate} onChange={e => setStartDate(e.target.value)}

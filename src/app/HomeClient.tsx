@@ -36,7 +36,7 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
               <a href="#calculator-section" className="ms-button ms-button-primary justify-center"><Calculator className="h-[18px] w-[18px]" aria-hidden="true" />내 연봉 실수령액 계산</a>
               <Link href="/salary-db" className="ms-button ms-button-secondary justify-center">회사별 연봉 찾기<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </nav>
-            <p className="mt-4 text-sm leading-6 text-muted-foreground">실제 급여와 차이가 날 수 있는 참고용 계산입니다. <Link href="/about" className="font-medium text-link underline underline-offset-4">계산·데이터 기준</Link></p>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">실제 급여와 차이가 날 수 있는 참고용 계산입니다. <Link href="/about" className="whitespace-nowrap font-medium text-link underline underline-offset-4">계산·데이터 기준</Link></p>
           </div>
           {/* 막대를 밀면 바로 답한다. 종전의 글 세 줄(01~03)과 같은 높이 — 바로 아래가 첫 광고다 */}
           <PayQuick />
@@ -54,7 +54,8 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
     {socialProof}
     <div className="bg-background py-8"><SeasonalBanner seed={seasonalSeed} /></div>
 
-    <section id="calculator-section" className="page-width ms-section scroll-mt-24">
+    {/* 바로가기로 오면 계산기 탭이 머리글 바로 아래에 — 이 구역의 위 여백이 머리글 자리를 대신한다. 종전(scroll-mt-24)에는 위의 시즌 배너가 먼저 보였다 */}
+    <section id="calculator-section" className="page-width ms-section -scroll-mt-9 lg:-scroll-mt-14">
       <noscript><p className="ms-panel mb-6">계산기를 사용하려면 자바스크립트를 켜 주세요. <a href="/table/2026/annual" className="font-semibold text-link underline">2026 연봉별 실수령액 표</a>는 바로 읽을 수 있습니다.</p></noscript>
       <CalculatorTabs />
       <div className="mx-auto mt-10 max-w-3xl"><Display2Ad /></div>

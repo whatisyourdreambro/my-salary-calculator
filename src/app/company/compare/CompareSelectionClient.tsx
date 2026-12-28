@@ -42,7 +42,8 @@ function Slot({ company, side, best, onClick }: { company: PickCompany | null; s
       </span>
       <span className="ms-pick-who">
         <span className="ms-pick-name font-bold text-foreground">{company ? company[1] : "회사 고르기"}</span>
-        <span className="block truncate text-xs leading-4 text-muted-foreground">{company ? company[2] : SLOT[side]}</span>
+        {/* 이름이 두 줄이 되는 좁은 화면에서는 업종 줄을 뺀다 — 칸의 높이가 늘 같다 */}
+        <span className={`block truncate text-xs leading-4 text-muted-foreground${company && company[1].length > 5 ? " max-[479px]:hidden" : ""}`}>{company ? company[2] : SLOT[side]}</span>
       </span>
     </button>
   );
@@ -116,7 +117,16 @@ export default function CompareSelectionPage({ companies, pairs, slugs }: {
   const { shown } = usePresence(asking !== null, 200);
   useModalDialog(asking !== null, dialog, opener);
   // 창을 열 때도, 둘째 회사로 넘어갈 때도 바로 칠 수 있게 — 창을 여는 일(위의 훅) 다음에 와야 한다
-  useEffect(() => { if (asking !== null) field.current?.focus(); }, [asking]);
+  // 닫힌 뒤에는 방금 고른 칸으로 — 칸은 회사가 바뀌면 새로 그려져, 창이 돌려줄 단추가 이미 없다
+  const lastSide = useRef<Side | null>(null);
+  useEffect(() => {
+    if (asking !== null) {
+      lastSide.current = asking;
+      field.current?.focus();
+    } else if (lastSide.current !== null && document.activeElement === document.body) {
+      middle.current?.querySelectorAll<HTMLElement>("[data-slot] button")[lastSide.current]?.focus({ preventScroll: true });
+    }
+  }, [asking]);
 
   const byId = useMemo(() => new Map(companies.map((company) => [company[0], company])), [companies]);
   const hits = useMemo(() => findCompanies(companies.filter((company) => company !== picked[asking === 1 ? 0 : 1]), query), [companies, picked, asking, query]);

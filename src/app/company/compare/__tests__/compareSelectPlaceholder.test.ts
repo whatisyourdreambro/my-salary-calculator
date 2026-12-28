@@ -104,6 +104,6 @@ describe("처음 화면", () => {
     const css = readFileSync("src/app/company/compare/picker.css", "utf8");
     expect(css).toContain(".ms-pick-body { margin-top: 0.875rem; min-height: 18.5rem; }");
     expect(css).toContain(".ms-pick-body { margin-top: 1.25rem; min-height: 11rem; }");
-    expect(css).toContain(".ms-pick-who { min-width: 0; max-width: 100%; height: 2.25rem; overflow: hidden; }");
+    expect(css).toContain(".ms-pick-who { min-width: 0; max-width: 100%; min-height: 2.25rem; }");
   });
 });

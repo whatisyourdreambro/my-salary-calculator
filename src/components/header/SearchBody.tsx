@@ -399,6 +399,8 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
             )}
+            {/* 한두 곳만 나왔을 때 — 빈 화면 대신 다음에 찾을 말을 놓는다 */}
+            {!empty && !look.near && look.rows.length < 3 && <div className="px-4 pt-6 sm:px-5">{popular}</div>}
             {(empty || look.near) && (
               <div className="grid grid-cols-1 gap-6 px-4 pt-6 sm:px-5">
                 {empty && <p className="text-center text-sm text-foreground">{T.noResults}</p>}

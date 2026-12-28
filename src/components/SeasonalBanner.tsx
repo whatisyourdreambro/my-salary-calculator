@@ -51,12 +51,13 @@ export function SeasonalBannerView({ className = "", now, reserve = false }: { c
   const body = (
     <>
         <div className="flex items-start gap-4 min-w-0">
-          <div className="flex-shrink-0 w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center">
+          {/* 휴대폰에서는 달력 그림을 빼고 제목을 두 줄까지 — 종전에는 "2027 연말정산(2026…"에서 잘렸다. 글 칸은 종전의 가장 높은 값(80px)을 넘지 않는다 */}
+          <div className="flex-shrink-0 w-12 h-12 rounded-2xl bg-white/15 hidden sm:flex items-center justify-center">
             <Calendar className="w-6 h-6" />
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 max-sm:max-h-20 overflow-hidden">
             <p className="text-xs font-bold opacity-80 mb-1">시즌 핫 이슈</p>
-            <p className="font-black text-base sm:text-lg mb-1 truncate">
+            <p className="font-black text-base sm:text-lg mb-1 max-sm:leading-5 max-sm:break-keep sm:truncate">
               {seasonal.title}
             </p>
             <p className="text-xs sm:text-sm opacity-90 line-clamp-2">

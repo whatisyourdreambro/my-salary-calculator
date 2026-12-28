@@ -176,7 +176,7 @@ export default function SalaryComparator() {
       <form onSubmit={event => { event.preventDefault(); submit(event.nativeEvent.isTrusted); }} noValidate className="space-y-3">
         <div className="grid grid-cols-2 gap-2 sm:gap-4">
           {offers.map((offer, index) => (
-            <fieldset key={offer.id} data-offer="" data-best={lead?.lead?.id === offer.id ? "" : undefined} data-ms-enter={index > 1 ? "new" : undefined} className="ms-offer">
+            <fieldset key={offer.id} data-offer="" data-ahead={lead?.lead?.id === offer.id ? "" : undefined} data-ms-enter={index > 1 ? "new" : undefined} className="ms-offer">
               <legend className="sr-only">오퍼 {index + 1}</legend>
               <div className="mb-1 flex items-center gap-2">
                 <span aria-hidden="true" className="ms-offer-badge">{String.fromCharCode(65 + index)}
@@ -217,7 +217,7 @@ export default function SalaryComparator() {
             {offers.map((offer, index) => {
               const row = rowOf(offer.id);
               return (
-                <li key={offer.id} className="ms-lane" data-best={row && row.monthlyNet === most ? "" : undefined} style={{ "--v": row ? (row.monthlyNet / most).toFixed(4) : 0 } as CSSProperties}>
+                <li key={offer.id} className="ms-lane" data-ahead={row && row.monthlyNet === most ? "" : undefined} style={{ "--v": row ? (row.monthlyNet / most).toFixed(4) : 0 } as CSSProperties}>
                   <i aria-hidden="true" />
                   <span className="min-w-0 truncate text-sm font-semibold">{offer.companyName.trim() || `오퍼 ${index + 1}`}</span>
                   {row ? <span className="shrink-0 whitespace-nowrap text-[15px] font-bold tabular-nums">월 <AnimatedNumber value={row.monthlyNet} suffix="원" /></span>
