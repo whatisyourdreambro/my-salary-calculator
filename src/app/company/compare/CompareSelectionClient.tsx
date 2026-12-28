@@ -59,7 +59,7 @@ function Race({ a, b, slugs }: { a: PickCompany; b: PickCompany; slugs: readonly
   const said = gap ? `${josa(more[1], "이/가")} 한 달에 ${formatManwonKorean(Math.abs(gap))} 더 받아요` : "두 곳의 한 달 실수령이 같아요";
   return (
     <div key={`${a[0]}${b[0]}`} data-ms-scene="load" className="ms-pick-race">
-      <div role="group" aria-label="직급별 비교" className="grid content-start">
+      <div role="group" aria-label="직급별 비교" className="ms-pick-right grid content-center">
         {PICK_LEVELS.map(({ name: label, years }, i) => {
           const top = Math.max(a[3][i], b[3][i]);
           return (
@@ -76,8 +76,8 @@ function Race({ a, b, slugs }: { a: PickCompany; b: PickCompany; slugs: readonly
           );
         })}
       </div>
-      <div className="grid content-start gap-2.5">
-        <div className="rounded-2xl bg-accent px-4 py-2">
+      <div className="ms-pick-left grid content-start gap-2.5">
+        <div className="ms-pick-answer rounded-2xl bg-accent px-4 py-2">
           <p className="text-xs leading-4 text-muted-foreground">{`${name} 세후 월급 · `}<b className="font-semibold tabular-nums">{`${a[4][level].toLocaleString("ko-KR")}만 / ${b[4][level].toLocaleString("ko-KR")}만원`}</b> <span className="whitespace-nowrap">(추정)</span></p>
           {/* 언제나 한 줄이다 — 이름이 길면 이름만 줄인다(아래에 광고가 있다) */}
           <p aria-hidden="true" className="ms-pick-say flex justify-between gap-2 whitespace-nowrap font-bold leading-6 text-foreground">
@@ -169,7 +169,7 @@ export default function CompareSelectionPage({ companies, pairs, slugs }: {
   return (
     <div className="min-h-screen pt-24 pb-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-6">
+        <div className="text-center mb-6 md:mb-4">
           <h1 className="text-4xl md:text-5xl font-black mb-3 text-foreground">
             회사 연봉 비교
           </h1>
@@ -190,9 +190,10 @@ export default function CompareSelectionPage({ companies, pairs, slugs }: {
 
           <div className="ms-pick-body">
             {a && b ? <Race a={a} b={b} slugs={slugs} /> : (
-              <div data-ms-enter={one ? "new" : undefined} key={one?.[0] ?? "none"}>
-                <h2 className="mb-2.5 text-center text-sm font-bold text-muted-foreground">{one ? `${one[1]}, 어디와 비교할까요?` : "많이 비교하는 회사"}</h2>
-                <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+              <div className="ms-pick-open">
+                <div data-ms-enter={one ? "new" : undefined} key={one?.[0] ?? "none"} className="ms-pick-right">
+                <h2 className="mb-2.5 text-center text-sm font-bold text-muted-foreground md:mb-2">{one ? `${one[1]}, 어디와 비교할까요?` : "많이 비교하는 회사"}</h2>
+                <div className="grid grid-cols-2 gap-2">
                   {one ? rivalsOf(companies, one).map((company) => (
                     <button key={company[0]} type="button" onClick={() => put(a ? [a, company] : [company, b])} className="ms-pick-tile">
                       <b>{company[1]}</b><span>{`신입 ${formatManwonShort(company[3][0])}`}</span>
@@ -206,7 +207,8 @@ export default function CompareSelectionPage({ companies, pairs, slugs }: {
                     );
                   })}
                 </div>
-                <button type="button" onClick={(event) => ask(a ? 1 : 0, event.currentTarget)} className="ms-button ms-button-primary mt-3 w-full md:hidden"><Search className="h-4 w-4" aria-hidden="true" />{one ? "다른 회사 찾기" : "회사 이름으로 찾기"}</button>
+                </div>
+                <button type="button" onClick={(event) => ask(a ? 1 : 0, event.currentTarget)} className="ms-pick-left ms-button ms-button-primary mt-3 w-full md:my-auto"><Search className="h-4 w-4" aria-hidden="true" />{one ? "다른 회사 찾기" : "회사 이름으로 찾기"}</button>
               </div>
             )}
           </div>

@@ -359,8 +359,9 @@ export async function main() {
       const input = page.locator('#deposit-term');
       for (const value of ['0', '601']) { await input.fill(value); await linkedError(input); await page.locator('#deposit-input-error').waitFor(); }
       await text('#deposit-input-error', 'invalid deposit term');
-      await input.fill('600'); await page.locator('#deposit-rate').fill('0'); await page.locator('#deposit-amount').fill('1000');
-      await announcement('deposit', '600,000');
+      // Up to five digits are read as 만원 (2026-12-28: "1000" is 1,000만원), so a small amount in won has six.
+      await input.fill('600'); await page.locator('#deposit-rate').fill('0'); await page.locator('#deposit-amount').fill('100000');
+      await announcement('deposit', '60,000,000');
       await text('[data-calculation-result="deposit"]', 'deposit zero-interest result');
     },
     async health() {

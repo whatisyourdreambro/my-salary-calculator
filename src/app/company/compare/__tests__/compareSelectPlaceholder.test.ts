@@ -103,7 +103,8 @@ describe("처음 화면", () => {
   it("카드는 고르기 전과 뒤의 높이가 같다 — 아래에 광고가 있다", () => {
     const css = readFileSync("src/app/company/compare/picker.css", "utf8");
     expect(css).toContain(".ms-pick-body { margin-top: 0.875rem; min-height: 18.5rem; }");
-    expect(css).toContain(".ms-pick-body { margin-top: 1.25rem; min-height: 11rem; }");
+    // 768px 부터는 왼쪽(두 칸·답)과 오른쪽(직급마다의 막대)으로 나눠 246px — 옆으로 누인 휴대폰처럼 낮은 창에서도 아래 광고가 종전보다 내려가지 않는다
+    expect(css).toContain("min-height: 15.375rem; padding: 1.25rem; }");
     expect(css).toContain(".ms-pick-who { min-width: 0; max-width: 100%; min-height: 2.25rem; }");
   });
 });
