@@ -155,6 +155,8 @@ describe("화면 비노출", () => {
 
     expect(users(/\bsearchAliases\b/)).toEqual(
       [
+        // 2026-12-28: 두 회사 고르기의 찾는 창 — 찾을 때만 쓰고 화면에는 이름만 그린다(companyPick.ts)
+        "src/app/company/compare/page.tsx",
         "src/app/salary-db/SalaryDbClient.tsx",
         "src/app/salary-db/page.tsx",
         "src/lib/companyPageMetadata.ts",

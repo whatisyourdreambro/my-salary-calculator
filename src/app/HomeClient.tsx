@@ -34,7 +34,7 @@ export default function HomeClient({ featuredGuides, socialProof, guideCategorie
             <p className="ms-description mt-5 max-w-xl">연봉과 가족 조건을 입력해 공제액과 예상 실수령액을 확인하세요. 이직과 저축 계획의 출발점을 만들어 보세요.</p>
             <nav aria-label="계산 시작" className="mt-7 flex flex-col flex-wrap gap-3 min-[420px]:flex-row">
               <a href="#calculator-section" className="ms-button ms-button-primary justify-center"><Calculator className="h-[18px] w-[18px]" aria-hidden="true" />내 연봉 실수령액 계산</a>
-              <Link href="/salary-db" className="ms-button ms-button-secondary justify-center">회사별 연봉 비교<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/salary-db" className="ms-button ms-button-secondary justify-center">회사별 연봉 찾기<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </nav>
             <p className="mt-4 text-sm leading-6 text-muted-foreground">실제 급여와 차이가 날 수 있는 참고용 계산입니다. <Link href="/about" className="font-medium text-link underline underline-offset-4">계산·데이터 기준</Link></p>
           </div>

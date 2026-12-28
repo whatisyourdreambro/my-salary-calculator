@@ -1,5 +1,10 @@
 /* Companies, comparisons and rankings: looks that no other page has, one class for the utilities of one element. They stay out of the sheet that every page waits
    for (globals.css). A class of the site itself (text-navy, bg-card …) cannot be used with @apply here. */
+/* The note under the pay ladder and the way to another company on one line of 20px. On small phones the shorter words, on the smallest the note only. */
+.firm-ladder-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; white-space: nowrap; }
+@media (max-width: 429.98px) { .firm-ladder-foot { font-size: 0.75rem; } }
+@media (max-width: 379.98px) { .firm-ladder-foot { letter-spacing: -0.04em; } }
+@media (max-width: 351.98px) { .firm-ladder-foot { justify-content: center; } .firm-ladder-foot > a { display: none; } }
 .firm-indigo-50 { @apply to-indigo-50; }
 .firm-canvas-95 { @apply bg-canvas/95; }
 .firm-min-690px-scroll-mt-24 { @apply min-[690px]:scroll-mt-24; }
@@ -7,7 +12,6 @@
 /* The seven chips just fit in one line here; the cross would push the last one to a second line, and the ads below with it. */
 @media (min-width: 690px) and (max-width: 719.98px) { .firm-clear { display: none; } }
 .firm-px-3-5 { @apply px-3.5 min-[690px]:px-3; }
-.firm-min-360px-max-447px-h { @apply min-[360px]:max-[447px]:h-11 min-[360px]:max-[447px]:w-11 min-[360px]:max-[447px]:justify-center min-[360px]:max-[447px]:rounded-full min-[360px]:max-[447px]:p-0 min-[360px]:max-[447px]:text-[0px]; }
 .firm-py-12 { @apply sm:py-12; }
 .firm-border-link { @apply hover:border-link; }
 .firm-py-1-5 { @apply !py-1.5 !pr-12; }

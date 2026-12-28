@@ -8,7 +8,7 @@ import type { CompanyProfile, JobLevel } from "@/types/company";
 import type { LadderStep } from "./SalaryLadder";
 
 /** 본문이 쓰는 칸만 */
-export type BodyCompany = Pick<CompanyProfile, "name" | "description" | "incentiveCard"> & {
+export type BodyCompany = Pick<CompanyProfile, "id" | "name" | "description" | "incentiveCard"> & {
   salary: Pick<CompanyProfile["salary"], "entry">;
   workLife: Pick<CompanyProfile["workLife"], "weeklyHours" | "remoteWork">;
   culture: Pick<CompanyProfile["culture"], "score" | "keywords" | "pros" | "cons">;
@@ -18,6 +18,8 @@ export type BodyCompany = Pick<CompanyProfile, "name" | "description" | "incenti
 export interface BodyNumbers {
   /** 제목 옆 분류 배지 */
   tier: string;
+  /** 공시된 직원 평균 연봉(만원)과 그 기준 — 있는 회사만. 첫 화면의 둘째 칸 */
+  average?: { manwon: number; basis: string };
   /** 신입 총보상의 세후 월급(원) */
   monthlyNet: number;
   /** 직급 계단의 다섯 단 */
@@ -25,8 +27,9 @@ export interface BodyNumbers {
 }
 
 /** 직급별 급여·공시·연혁·출처는 서버에 남긴다 — 표와 본문이 이미 HTML 로 그린다 */
-export function bodyCompany({ name, description, incentiveCard, salary, workLife, culture, benefits }: CompanyProfile): BodyCompany {
+export function bodyCompany({ id, name, description, incentiveCard, salary, workLife, culture, benefits }: CompanyProfile): BodyCompany {
   return {
+    id,
     name,
     description,
     ...(incentiveCard ? { incentiveCard } : {}),
@@ -79,11 +82,18 @@ export function ladderSteps(company: CompanyProfile, publicEntry?: PublicEntry):
   });
 }
 
+/** 기준은 한 줄에 들어가는 짧은 말로 — 자세한 산정 기준과 출처는 아래 공시 카드(CompanyDisclosedSalary)에 있다 */
+const averageOf = ({ avgSalaryManwon, basis, fiscalYear }: NonNullable<CompanyProfile["disclosed"]>) => ({
+  manwon: avgSalaryManwon,
+  basis: basis === "computed" ? "급여총액÷인원" : /^20\d\d$/.test(fiscalYear) ? `${fiscalYear}년 공시 기준` : "공시 기준",
+});
+
 export function bodyNumbers(company: CompanyProfile, publicEntry?: PublicEntry): BodyNumbers {
   const { base, incentive } = company.salary.entry;
   return {
     // 분류 보정(금융기관·상장사 등)은 원래 라벨과 같은 음절 수 — src/lib/companyDisplayTier.ts
     tier: displayTierBadge(company) ?? TIER_LABEL_KO[company.tier] ?? company.tier,
+    ...(company.disclosed ? { average: averageOf(company.disclosed) } : {}),
     monthlyNet: netOf(base + (incentive.avgAmount || 0)),
     ladder: ladderSteps(company, publicEntry),
   };

@@ -27,7 +27,9 @@ describe("회사 별칭 검색 (SEASONA lib ideas[6])", () => {
     // 2026-12-27: 연말정산 결과 보는 법도 — '차감징수세액'·'토해내는 이유'·'안하면'은 제목에 다 담지 못한다
     // 2026-12-27: 메일 예시·연차수당 세금 가이드 두 편도 — 카드 제목은 광고 자리 때문에 짧게 두고 '오퍼레터 답장'·'퇴사 연차수당'은 여기로 찾는다
     // 2026-12-27: 2027년 달라지는 제도도 — '2027년 바뀌는 것'·'2027 노동법 개정'·'세법개정안'은 이름에 다 담지 못한다. 마지막 넷은 청년미래적금·청년도약계좌 글과 근로장려금 계산기·글
-    const pages = new Set(["/", "/tax-reform-2026", "/global", "/guides/big-corp-vs-mid-2026", "/guides/career-change-mid-level", "/guides/salary-negotiation-script-2026", "/guides/annual-leave-refund-2026", "/year-end-tax-settlement-2026", "/guides/youth-jump-account-2026", "/guides/youth-leap-account-2026", "/earned-income-credit", "/guides/earned-income-credit-2026"]);
+    const pages = new Set(["/", "/tax-reform-2026", "/global", "/guides/big-corp-vs-mid-2026", "/guides/career-change-mid-level", "/guides/salary-negotiation-script-2026", "/guides/annual-leave-refund-2026", "/year-end-tax-settlement-2026", "/guides/youth-jump-account-2026", "/guides/youth-leap-account-2026", "/earned-income-credit", "/guides/earned-income-credit-2026",
+      // 2026-12-28: 두 회사 견주기·이직 오퍼 비교·희망퇴직 계산기 — '회사 비교'·'연봉 비교'·'명예퇴직'으로 찾으면 엉뚱한 계산기만 나왔다
+      "/company/compare", "/calc/offer-compare", "/calc/voluntary-retirement"]);
     for (const e of searchIndex.filter((e) => e.keywords)) {
       expect(e.category === "회사" || e.category === "연봉" || pages.has(e.href) || /^\/calc\/[a-z-]+-bonus$/.test(e.href), e.href).toBe(true);
     }

@@ -39,6 +39,8 @@ interface Doc extends SearchDoc {
   entry: SearchEntry;
   /** 소문자 그대로의 제목·설명·숨은 말 — 영문 2~3자가 낱말 첫머리에 있는지 볼 때 */
   plain: string;
+  /** 제목의 낱말을 낱자로 푼 것 — 숨은 말보다 눈에 보이는 제목이 먼저다("오퍼" → 이직 오퍼 실수령 비교) */
+  titleWords: string;
   /** 제목·이름·숨은 말을 낱자로 푼 것과 첫소리만 뽑은 것. 낱말마다 "|" 로 나눈 것이 하나씩 더 있다 */
   flat: string[];
   flatWords: string;
@@ -60,6 +62,7 @@ function prepare(entry: SearchEntry): Doc {
   return {
     entry,
     plain: [entry.title, entry.description, entry.keywords].join("|").toLowerCase(),
+    titleWords: keystrokes(`|${words(entry.title).join("|")}`),
     title: compact[0],
     description: normalizeSearch(entry.description ?? ""),
     words: hidden.map(normalizeSearch),
@@ -77,7 +80,11 @@ function scoreTyping(doc: Doc, whole: string): number {
   const goal = starts || keystrokes(whole);
   const list = starts ? doc.first : doc.flat;
   if (list[0].startsWith(goal)) return 84;
-  if (list.some((text) => text.startsWith(goal))) return 82;
+  // 회사·직업의 다른 이름(82) > 제목에 보이는 낱말(81) > 글에 숨겨 둔 말(80)
+  const hidden = list.some((text) => text.startsWith(goal));
+  if (hidden && doc.name) return 82;
+  if (!starts && doc.titleWords.includes(`|${goal}`)) return 81;
+  if (hidden) return 80;
   if ((starts ? doc.firstWords : doc.flatWords).includes(`|${goal}`)) return 62;
   // 가운데에서 맞는 것 — 첫소리는 이름과 숨은 말에서만 본다(긴 제목에서는 "ㅁㄴㅇㄹ"도 어딘가에 걸린다). 한 글자로는 찾지 않는다
   return goal.length > (starts ? 1 : 3) && (starts ? list.slice(1) : list).some((text) => text.includes(goal)) ? 40 : 0;
@@ -108,10 +115,40 @@ export interface NearestResult {
   asked?: string;
 }
 
+/** 두 회사를 함께 물을 때 이름 사이와 뒤에 오는 말 */
+const VERSUS = /(?:vs|versus|대비|비교|연봉|초봉|월급|급여|신입|어디|누가)/g;
+const PARTICLES = ["이랑", "하고", "랑", "과", "와", "이나", "나", "대"];
+
 export function createSearch(entries: readonly SearchEntry[]) {
   // 처음 찾을 때 한 번 만든다
   let docs: Doc[] | null = null;
   const all = () => (docs ??= entries.map(prepare));
+  // 이름과 다른 이름 → 회사(자기 쪽이 있는 곳만). 같은 이름이 둘이면 먼저 나온 곳
+  let names: Map<string, SearchEntry> | null = null;
+  const companyOf = (name: string) => {
+    if (!names) {
+      names = new Map();
+      for (const doc of all()) if (/^\/salary-db\/[^/]+$/.test(doc.entry.href) && doc.name) for (const text of [doc.name, ...doc.words]) if (text.length > 1 && !names.has(text)) names.set(text, doc.entry);
+    }
+    return names.get(name);
+  };
+  /** "네이버 카카오"·"삼성전자 vs 하이닉스 연봉 비교" — 두 회사를 나란히 견주는 쪽. 한 회사의 이름이면 null */
+  function pair(query: string): SearchEntry | null {
+    const text = normalizeSearch(query);
+    if (text.length < 4 || companyOf(text)) return null;
+    const both = text.replace(VERSUS, "");
+    if (!both || companyOf(both)) return null;
+    for (let at = 2; at <= both.length - 2; at++) {
+      const right = companyOf(both.slice(at));
+      if (!right) continue;
+      const before = both.slice(0, at);
+      const left = companyOf(before) ?? PARTICLES.map((tail) => (before.endsWith(tail) ? companyOf(before.slice(0, -tail.length)) : undefined)).find(Boolean);
+      if (!left || left === right) continue;
+      const id = (entry: SearchEntry) => entry.href.slice(entry.href.lastIndexOf("/") + 1);
+      return { title: `${left.title} vs ${right.title} 비교`, href: `/company/compare#${id(left)}-vs-${id(right)}`, category: "도구", description: "직급별 연봉과 세후 월급을 나란히" };
+    }
+    return null;
+  }
   const once = (list: SearchEntry[], limit: number) => {
     const seen = new Set<string>();
     return list.filter((entry) => !seen.has(entry.href) && seen.add(entry.href)).slice(0, limit);
@@ -146,7 +183,8 @@ export function createSearch(entries: readonly SearchEntry[]) {
     const amount = amountAnswer(query);
     // 다른 이름이 친 말과 똑같은 회사는 그 말로 시작하는 제목보다 먼저다 — "현대차"는 현대차증권보다 현대자동차(회사 찾기와 같은 규칙)
     const alias = (doc: Doc) => (doc.name && doc.words.includes(whole) ? 101 : 0);
-    const found = [...(amount ? [amount.entry] : []), ...rank((doc) => Math.max(scoreSearch(doc, whole, tokens), alias(doc), korean ? scoreTyping(doc, whole) : 0))];
+    const versus = loose && korean ? pair(query) : null;
+    const found = [...(amount ? [amount.entry] : []), ...(versus ? [versus] : []), ...rank((doc) => Math.max(scoreSearch(doc, whole, tokens), alias(doc), korean ? scoreTyping(doc, whole) : 0))];
     if (loose && found.length < 3) found.push(...rank((doc) => scoreLoose(doc, tokens)));
     return once(found, limit);
   }
