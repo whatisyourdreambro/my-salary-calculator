@@ -110,7 +110,7 @@ export default function RankClient() {
  <p className="text-[13px] leading-[1.125rem] text-muted-blue sm:text-base sm:leading-7">100명 중 <b className="text-navy">{rankOf100(typed) > 1 ? `앞의 ${rankOf100(typed)}명` : "맨 앞 1명"}</b>에 들려면</p>
  </> : <p className="text-sm text-muted-blue">0.1부터 99까지<br className="sm:hidden" /> 넣을 수 있어요.</p>}
  </div>
- <div className="-mx-3 sm:col-start-2 sm:row-span-2 sm:row-start-1 rank-min-440px-max-sm-mx-au">
+ <div className="rank-hill sm:col-start-2 sm:row-span-2 sm:row-start-1">
  <HillSlider label="연봉 막대" value={live} text={`상위 ${text}%, 연봉 약 ${formatManwonKorean(live)}`} onChange={(manwon) => setText(String(shareAt(manwon)))}>
  <PeopleHill side="right" tag="여기" manwon={live} topPercent={valid ? typed : 100} hop={hops} />
  </HillSlider>
