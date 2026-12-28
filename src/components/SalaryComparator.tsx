@@ -238,7 +238,7 @@ export default function SalaryComparator() {
 
         {/* 비과세액·가족 수는 바꾸는 사람이 드물다 — 지금 값을 한 줄로 보이고, 누르면 고친다 */}
         <details ref={settingsRef} className="group rounded-2xl border border-border bg-card">
-          <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-2 pay-summary-webkit-details">
+          <summary className="ms-focus-inset flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-2 pay-summary-webkit-details">
             <span className="min-w-0 flex-1 sm:flex sm:items-baseline sm:gap-3">
               <span className="block text-sm font-bold leading-5">모든 오퍼에 적용할 조건</span>
               <span className="block break-keep text-[13px] leading-5 text-muted-foreground">{`비과세 월 ${readBack(digits(settings.nonTaxableAmount), "원")} · ${settings.dependents > 1 ? `가족 ${settings.dependents}명` : "부양가족 없음"}${settings.children ? ` · 자녀 ${settings.children}명` : ""}`}</span>
