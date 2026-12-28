@@ -102,4 +102,12 @@ dialog[data-ms-dialog="full"][data-ms-unfold][open] > :nth-child(2) { animation-
   [data-big-text] #main-content { word-break: keep-all; overflow-wrap: anywhere; }
   [data-big-text] .firm-ladder-foot { flex-wrap: wrap; justify-content: center; white-space: normal; }
   [data-big-text] #offer-live { flex-wrap: wrap; white-space: normal; }
+  [data-big-text] .ms-big-wrap { flex-wrap: wrap; }
+  [data-big-text] .ms-big-one { grid-template-columns: minmax(0, 1fr); }
+  [data-big-text] .ms-big-tall { max-height: none; }
+  [data-big-text] .ms-big-less { font-size: 1.5rem; }
+  [data-big-text] .ms-big-three { padding-inline: 0; }
+  [data-big-text] .ms-big-three dd { font-size: 0.8125rem; }
+  [data-big-text] .ms-big-steps a > span { font-size: 0.6875rem; line-height: 1.35; white-space: normal; }
+  [data-big-text] .ms-big-ages :is(b, span) { font-size: 0.5625rem; overflow-wrap: normal; }
 }

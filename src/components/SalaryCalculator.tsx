@@ -420,7 +420,7 @@ export default function SalaryCalculator() {
 
  {/* 왼쪽: 입력 패널 */}
  <div {...measurement.inputProps} data-ms-live="" className="bg-white rounded-3xl border border-canvas shadow-sm p-6 space-y-5">
- <div ref={questionRef} className="flex items-end justify-between gap-2">
+ <div ref={questionRef} className="ms-big-wrap flex items-end justify-between gap-2">
  <div className="min-w-0">
  <div className="flex items-center gap-2 mb-1.5">
  <span className="bg-canvas text-primary text-xs font-bold px-3 py-1 rounded-full">{CURRENT_RATES_YEAR} 세법 적용</span>

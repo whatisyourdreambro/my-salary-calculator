@@ -54,7 +54,7 @@ export default function AgeBoard({ rows, means }: { rows: readonly AgeRow[]; mea
           ))}
         </div>
       </div>
-      <div className={styles.ages} style={{ "--n": rows.length, "--at": at, "--up": +(row.pay[who] / most).toFixed(4), "--m": +(means[who] / most).toFixed(4) } as CSSProperties}>
+      <div className={`ms-big-ages ${styles.ages}`} style={{ "--n": rows.length, "--at": at, "--up": +(row.pay[who] / most).toFixed(4), "--m": +(means[who] / most).toFixed(4) } as CSSProperties}>
         {rows.map(({ key, label, pay }, i) => (
           <button key={key} type="button" aria-pressed={i === at} onClick={() => pick(i)} style={{ "--v": +(pay[who] / most).toFixed(4), "--i": i } as CSSProperties}>
             <span className={styles.age}><i /><b><span className="sr-only">평균 </span>{manwon(pay[who])}<span className="sr-only">만원</span></b></span>

@@ -36,7 +36,7 @@ export default function CareerSteps({ salary, money, range, href, plot, classNam
   const top = Math.max(...LEVELS.map(([, , key]) => salary[key].avg));
   const tall = LEVELS.map(([, , key]) => +(salary[key].avg / top).toFixed(4));
   return (
-    <Show className={`${styles.steps} ${className}`} style={{ "--a": 1 / 6, "--b": 3 / 6, "--c": 5 / 6, "--h1": tall[0], "--h2": tall[1], "--h3": tall[2], ...(plot && { "--plot": plot }) } as CSSProperties}>
+    <Show className={`ms-big-steps ${styles.steps} ${className}`} style={{ "--a": 1 / 6, "--b": 3 / 6, "--c": 5 / 6, "--h1": tall[0], "--h2": tall[1], "--h3": tall[2], ...(plot && { "--plot": plot }) } as CSSProperties}>
       {LEVELS.map(([name, years, key], i) => {
         const { min, max, avg } = salary[key];
         const [, span, unit] = /^(.*?)(만?원)$/.exec(range(min, max)) ?? ["", range(min, max), ""];

@@ -12,14 +12,20 @@
 .ms-split[data-ms-pour] > :first-child { animation-duration: 720ms; animation-delay: var(--ms-wait, 0ms); }
 /* A figure on drums: every digit turns to its next value (src/components/motion/Reels.tsx). The drums are drawn here; the text for
    readers, search and screen readers lies beside them. While data-wait is set (not seen yet) every drum stands on 0. */
-.ms-reels { display: inline-flex; height: 1.25em; line-height: 1.25; overflow: hidden; white-space: pre; font-variant-numeric: tabular-nums; user-select: none; }
+.ms-reels { display: inline-flex; line-height: 1.25; overflow: hidden; white-space: pre; font-variant-numeric: tabular-nums; user-select: none; }
 .ms-reels > * { font-style: normal; font-weight: inherit; }
-.ms-reels > i::before { content: "0\a 1\a 2\a 3\a 4\a 5\a 6\a 7\a 8\a 9"; display: block; white-space: pre; transform: translateY(calc(var(--d, 0) * -10%)); transition: transform calc(520ms + var(--p, 0) * 70ms) var(--motion-ease); }
+/* An unseen 0 gives every drum the height of one line. Not 1.25em: a phone set to large text enlarges the letters but not em, and the
+   lower half of every amount was cut off. */
+.ms-reels > i { position: relative; }
+.ms-reels > i::after { content: "0"; visibility: hidden; }
+.ms-reels > i::before { content: "0\a 1\a 2\a 3\a 4\a 5\a 6\a 7\a 8\a 9"; position: absolute; left: 0; top: 0; white-space: pre; transform: translateY(calc(var(--d, 0) * -10%)); transition: transform calc(520ms + var(--p, 0) * 70ms) var(--motion-ease); }
 [data-wait] .ms-reels > i::before { transform: none; }
 /* A digit that was not there before comes up from 0. */
 @keyframes ms-reel-in { from { transform: none; } }
 .ms-reels > i::before { animation: ms-reel-in calc(620ms + var(--p, 0) * 90ms) var(--motion-ease) backwards; }
 [data-wait] .ms-reels > i::before, [data-on] .ms-reels > i::before { animation: none; }
+/* A long amount: the first six digits come up, the rest stand there already, so a page never starts more than a dozen things at once. */
+.ms-reels > i:nth-of-type(n + 7)::before { animation: none; }
 /* While a slider is held the drums keep up with the finger, so the answer can be read. Holding the slider makes its box :active too
    (a :has() here cost every page 25 ms of style work at load). */
 [data-ms-live]:active .ms-reels > i::before { transition-duration: 160ms; }
