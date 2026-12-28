@@ -65,6 +65,7 @@ export default function SalaryRaiseClient() {
           <div className="relative">
             <NumberInput
               id="current-salary"
+              manwonTo={1_000_000_000}
               type="text"
               inputMode="numeric"
               value={currentFmt}

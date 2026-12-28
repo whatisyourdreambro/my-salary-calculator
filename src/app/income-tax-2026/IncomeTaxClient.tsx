@@ -55,6 +55,7 @@ export default function IncomeTaxClient() {
           </label>
           <NumberInput
             id="income-tax-gross"
+            manwonTo={1_000_000_000}
             type="number"
             value={grossIncome}
             onChange={(e) => setGrossIncome(Math.max(0, Number(e.target.value) || 0))}
@@ -73,6 +74,7 @@ export default function IncomeTaxClient() {
           </label>
           <NumberInput
             id="income-tax-deductions"
+            manwonTo={1_000_000_000}
             type="number"
             value={deductions}
             onChange={(e) => setDeductions(Math.max(0, Number(e.target.value) || 0))}

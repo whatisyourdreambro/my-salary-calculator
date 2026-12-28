@@ -94,6 +94,7 @@ export default function RentTaxCreditClient() {
           <NumberInput
             type="number"
             value={totalSalary}
+            manwonTo={1_000_000_000}
             onChange={(e) => setTotalSalary(Math.max(0, Number(e.target.value) || 0))}
             min={0}
             step={1_000_000}
@@ -118,6 +119,7 @@ export default function RentTaxCreditClient() {
           <NumberInput
             type="number"
             value={monthlyRent}
+            manwonTo={10_000_000}
             onChange={(e) => setMonthlyRent(Math.max(0, Number(e.target.value) || 0))}
             min={0}
             step={50_000}

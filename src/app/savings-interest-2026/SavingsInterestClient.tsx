@@ -128,6 +128,7 @@ export default function SavingsInterestClient() {
           </label>
           <NumberInput
             id={`${fieldId}-amount`}
+            manwonTo={5_000_000_000}
             type="number"
             value={amount}
             onChange={(e) => setAmount(Math.max(0, Number(e.target.value) || 0))}

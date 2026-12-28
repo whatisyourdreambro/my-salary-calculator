@@ -72,6 +72,7 @@ export default function NationalPensionClient() {
           </label>
           <NumberInput
             id="np-income"
+            manwonTo={100_000_000}
             type="number"
             value={avgIncome}
             onChange={(e) => setAvgIncome(Math.max(0, Number(e.target.value) || 0))}

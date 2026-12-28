@@ -35,6 +35,7 @@ export default function PropertyHoldingTaxClient() {
           <NumberInput
             type="number"
             value={publishedValue}
+            manwonTo={10_000_000_000}
             onChange={(e) => setHoldingTaxInputs({ publishedValue: Math.max(0, Number(e.target.value) || 0) })}
             min={0}
             step={100_000_000}

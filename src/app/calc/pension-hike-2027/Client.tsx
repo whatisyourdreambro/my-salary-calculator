@@ -43,6 +43,7 @@ export default function PensionHikeClient() {
         <div className="relative max-w-md">
           <NumberInput
             id="ph-salary"
+            manwonTo={100_000_000}
             type="text"
             inputMode="numeric"
             value={salaryFmt}

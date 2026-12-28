@@ -1,5 +1,12 @@
 /* The Samsung calculators: looks that no other page has, one class for the utilities of one element. They stay out of the sheet that every page waits
    for (globals.css). A class of the site itself (text-navy, bg-card …) cannot be used with @apply here. */
+/* My salary: the amount beside its reading ("9,500만원") fits on the smallest phones too. */
+.sim-pay-field { font-size: 1.25rem; line-height: 2rem; }
+@media (min-width: 360px) { .sim-pay-field { font-size: 1.5rem; } }
+/* Both choices of a row fit beside each other at 320px; a two-line name leaves no room for the tick. */
+@media (max-width: 359.98px) { .sim-compare { padding-inline: 0.5rem; } .sim-compare > svg { display: none; } }
+@media (max-width: 479.98px) { .sim-tick { display: none; } }
+@media (max-width: 359.98px) { .sim-badge { letter-spacing: 0.08em; } }
 .sim-grid-cols-7 { @apply grid-cols-7; }
 .sim-scale-1-01 { @apply hover:scale-[1.01]; }
 .sim-divide-x { @apply divide-x; }

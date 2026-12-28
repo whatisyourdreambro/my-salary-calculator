@@ -92,6 +92,22 @@ export const OPI_LATEST_BOTTOM: OpiActualRate = OPI_LATEST.rates.reduce((worst, 
  */
 export const OPI1_DEFAULT_RATE = Math.min(OPI1_MAX_RATE, OPI_LATEST_TOP.rate);
 
+/**
+ * DX부문 사람이 고르는 세 묶음 — OPI_LATEST 의 같은 id 에서 지급률을 읽는다. 특별경영성과급(OPI2)은 DS부문에만 있다.
+ * 새 연도 블록에 그 id 가 없으면 그 단추는 나오지 않는다.
+ */
+export const DX_GROUPS = [
+  { id: "mx", label: "MX" },
+  { id: "vd-da-nw-med", label: "VD·DA 등" },
+  { id: "biz-support", label: "경영지원 등" },
+].flatMap(({ id, label }) => {
+  const row = OPI_LATEST.rates.find((r) => r.id === id);
+  return row ? [{ id, label, rate: Math.min(OPI1_MAX_RATE, row.rate) }] : [];
+});
+
+/** 올해분 DX부문 OPI 를 두고 보도된 관측 — FAQ 와 DX부문을 고른 결과가 함께 쓴다. 지급률이 확정 보도되면 여기부터 바꾼다 */
+export const OPI_DX_OUTLOOK = "스마트폰·TV·가전을 맡는 DX부문은 사실상 0%에 그칠 것이라는 관측이 보도됐습니다(IT조선 2026-12-10).";
+
 /** 본문 요약용 "MX 50%·DS부문 47%·…" 문자열 (앞에서 n개) */
 export function opiRateSummary(limit = OPI_LATEST.rates.length, year = OPI_LATEST) {
   return year.rates

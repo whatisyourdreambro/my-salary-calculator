@@ -90,6 +90,7 @@ export default function SalarySlipPage() {
  <label htmlFor="salary-slip-salary" className="text-sm font-bold text-faint-blue">연봉 (세전)</label>
  <NumberInput
  id="salary-slip-salary"
+ manwonTo={1_000_000_000}
  type="text"
  value={salaryInput}
  onChange={(e) => {

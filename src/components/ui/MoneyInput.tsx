@@ -1,8 +1,9 @@
 // 금액 입력 칸 — 연봉·월급·비과세액 (홈 연봉 계산기, 2026-12-27 다시 만듦).
 //
 //  - 적은 금액을 오른쪽 위에 말로 되읽어 준다("6,000만원") → 0 의 개수를 세지 않아도 된다.
-//  - "5천", "5000만", "1억2천" 처럼 적어도 알아듣는다. 숫자만 적으면 종전대로 원이다. 연봉 칸에 "5000" 이라고 적으면
-//    5,000만원을 뜻한 것인지 되묻는 단추가 그 자리에 뜬다(스스로 바꾸지 않는다).
+//  - "5천", "5000만", "1억2천" 처럼 적어도 알아듣는다. 연봉 칸에 "5000" 이라고만 치고 멈춰도 5,000만원으로 읽고(NumberInput 의 manwonTo),
+//    그 뜻을 오른쪽 위에 말로 되읽는다. 종전에는 되묻는 단추를 눌러야 했고, 놓치면 "5,000원으로 적혀 있습니다"로 막혔다(2026-12-28).
+//    전에 저장해 둔 값처럼 이미 "5,000"원으로 들어온 금액에만 되묻는다.
 //  - 더하고 빼는 단추는 한 줄이다. 누른 금액이 입력 칸으로 날아가고(.ms-fly), 칸은 움직임 엔진이 톡 튀게 한다.
 //  - scale 을 주면 막대가 붙는다. 막대의 이름은 "○○ 막대" — 입력 칸의 이름과 같으면 화면 읽기 도구와 자동 점검이 둘을 구별하지 못한다.
 // 높이: 이름 20 + 8 + 입력 칸 + 8 + 단추 44 (+ 4 + 막대 44). 홈에서는 이 아래에 광고가 있어 늘리면 안 된다.
@@ -74,6 +75,8 @@ export default function MoneyInput({
  const field = useRef<HTMLInputElement>(null);
  const box = useRef<HTMLDivElement>(null);
  useRest(box);
+ const enter = useRef(onEnter);
+ enter.current = onEnter;
  // 누른 단추 위로 날아가는 글 — 누를 때마다 새로 그린다
  const [fly, setFly] = useState<{ step: number; run: number } | null>(null);
  const won = parseNumber(value);
@@ -117,6 +120,7 @@ export default function MoneyInput({
  value={value}
  onChange={handleChange}
  readText={readWon}
+ manwonTo={leastLikely && leastLikely * 100}
  className="ms-field w-full pr-12 text-[clamp(1.75rem,6vw,3.25rem)] font-bold tabular-nums pay-max-343px-text-2xl"
  placeholder="0"
  inputMode="numeric"
@@ -124,7 +128,8 @@ export default function MoneyInput({
  aria-label={label}
  aria-invalid={ariaInvalid}
  aria-describedby={ariaDescribedBy}
- onKeyDown={(event) => { if (event.key === "Enter" && !event.nativeEvent.isComposing && onEnter) { field.current?.blur(); onEnter(); } }}
+ // 칸을 떠나며 새로 읽은 금액이 화면에 반영된 다음에 계산한다
+ onKeyDown={(event) => { if (event.key === "Enter" && !event.nativeEvent.isComposing && onEnter) { field.current?.blur(); setTimeout(() => enter.current?.()); } }}
  />
  {won > 0 && (
  <button type="button" aria-label="금액 지우기" onClick={() => { onValueChange("0"); field.current?.focus(); }}

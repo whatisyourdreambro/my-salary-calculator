@@ -110,6 +110,7 @@ export default function HealthInsuranceFeeClient() {
             </label>
             <NumberInput
               id="health-fee-wage"
+              manwonTo={100_000_000}
               type="number"
               value={monthlyWage}
               onChange={(e) => setMonthlyWage(Math.max(0, Number(e.target.value) || 0))}

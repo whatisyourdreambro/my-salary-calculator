@@ -148,6 +148,7 @@ export default function BasicPensionCalculator() {
           </label>
           <div className="relative">
             <NumberInput id="ms-basic-pension-2026-field-0"
+              manwonTo={100_000_000}
               type="text"
               inputMode="numeric"
               maxLength={12}
@@ -186,6 +187,7 @@ export default function BasicPensionCalculator() {
           </label>
           <div className="relative">
             <NumberInput id="ms-basic-pension-2026-field-1"
+              manwonTo={100_000_000}
               type="text"
               inputMode="numeric"
               maxLength={12}

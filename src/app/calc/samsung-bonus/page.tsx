@@ -66,7 +66,7 @@ import {
 import SamsungBonusClient from "./Client";
 import TaiCalculator from "./TaiCalculator";
 import { TAI_LATEST, TAI_LATEST_TOP, TAI_PREVIOUS, taiHeadline, taiRateSummary } from "./taiData";
-import { OPI1_MAX_RATE, OPI_LATEST, OPI_LATEST_BOTTOM, opiRateSummary } from "./opiData";
+import { OPI1_MAX_RATE, OPI_DX_OUTLOOK, OPI_LATEST, OPI_LATEST_BOTTOM, opiRateSummary } from "./opiData";
 import { ANNUAL_OP_2026_PRELIM } from "./annualOp";
 // 서버 컴포넌트 전용 import — DART 확정 실적(백만원, 접힌 FAQ 참고 문장). 클라이언트 번들에는 실리지 않는다.
 import { SAMSUNG_OP, SAMSUNG_DS_OP_2026, toTril1 } from "@/lib/bonusHome/opActuals";
@@ -117,7 +117,7 @@ const FAQ_ITEMS = [
   {
     question: "2026년 1월 OPI는 실제로 얼마나 지급됐나요?",
     answer:
-      `${OPI_LATEST.sourceNote}에 따르면 ${OPI_LATEST.fiscalYear}년 실적분 OPI(${OPI_LATEST.payDate} 지급)는 연봉 대비 ${OPI_LATEST.rates.map((r) => `${r.division} ${r.rate}%`).join(", ")}였습니다. OPI는 연봉의 최대 ${OPI1_MAX_RATE}%가 상한이며, 본 계산기의 OPI1 지급률에서 본인 사업부에 맞게 조정할 수 있습니다. 2027년 1월 말 무렵 받을 2026년 실적분은 사업부마다 크게 달라질 수 있습니다. 스마트폰·TV·가전을 맡는 DX부문은 사실상 0%에 그칠 것이라는 관측이 보도됐습니다(IT조선 2026-12-10).`,
+      `${OPI_LATEST.sourceNote}에 따르면 ${OPI_LATEST.fiscalYear}년 실적분 OPI(${OPI_LATEST.payDate} 지급)는 연봉 대비 ${OPI_LATEST.rates.map((r) => `${r.division} ${r.rate}%`).join(", ")}였습니다. OPI는 연봉의 최대 ${OPI1_MAX_RATE}%가 상한이며, 본 계산기의 OPI1 지급률에서 본인 사업부에 맞게 조정할 수 있습니다. 2027년 1월 말 무렵 받을 2026년 실적분은 사업부마다 크게 달라질 수 있습니다. ${OPI_DX_OUTLOOK}`,
   },
   {
     question: "2026년 임금협상에서 무엇이 바뀌었나요?",
@@ -351,7 +351,7 @@ export default function SamsungBonusCalculatorPage() {
           <header data-ms-enter="each" className="text-center mb-8">
             {/* 즐겨찾기는 배지 줄의 오른쪽 빈자리에 — 따로 한 줄(58px)을 쓰던 것을 줄였다(2026-12-27) */}
             <div className="relative">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-5 bg-electric-10 text-electric border border-electric-30">
+              <div className="sim-badge inline-flex items-center gap-2 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-5 bg-electric-10 text-electric border border-electric-30">
                 <Sparkles size={12} aria-hidden /> Samsung 성과급 시뮬레이터
               </div>
               <FavoritesButton variant="icon" className="absolute -top-1 right-0 border border-canvas bg-white shadow" />

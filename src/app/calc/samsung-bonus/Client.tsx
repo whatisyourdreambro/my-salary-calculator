@@ -45,7 +45,8 @@ import LiveAnswer from "@/components/calc/LiveAnswer";
 import Slider from "@/components/calc/Slider";
 import { fill, SplitBar } from "@/components/motion/Meter";
 import NumberInput from "@/components/NumberInput";
-import { OPI1_MAX_RATE, OPI_LATEST, OPI_LATEST_BOTTOM, opiRateSummary } from "./opiData";
+import { readBack, room } from "@/lib/moneyWords";
+import { DX_GROUPS, OPI1_MAX_RATE, OPI_DX_OUTLOOK, OPI_LATEST, OPI_LATEST_BOTTOM, opiRateSummary } from "./opiData";
 import { initialProfitTrillion } from "./annualOp";
 import { parseShareHash, type SamsungShareState } from "./shareState";
 import { computePersonalBonus } from "./personalBonus";
@@ -220,8 +221,12 @@ export default function SamsungBonusClient() {
     <div className="space-y-4 mb-10">
       <section aria-label="계산 자료와 가정 구분" className="rounded-2xl border border-electric/20 bg-electric-5 p-4 text-sm leading-relaxed text-muted-blue dark:text-canvas-300">
         <p><strong className="text-navy dark:text-canvas-50">지급 이력:</strong> {`${OPI_LATEST.fiscalYear}년분 OPI는 ${latestOpi.slice(0, lastRateAt)}`}<span className="whitespace-nowrap">{`${latestOpi.slice(lastRateAt)}였습니다`}</span>(보도 기준). 개인 지급액을 확정하지 않습니다.</p>
+        {/* 첫 조작 앞에 다섯 문단이 서 있었다 — 가정 두 문단은 접어 두고 누르면 편다. 글은 그대로 서버 HTML 에 있다(2026-12-28) */}
+        <details className="group">
+        <summary className="-mb-2 flex min-h-11 w-fit cursor-pointer list-none items-center gap-1 font-bold text-link [&::-webkit-details-marker]:hidden">계산에 쓴 가정 보기<Chevron /></summary>
         <p className="mt-2"><strong className="text-navy dark:text-canvas-50">모델 가정:</strong> 최초 영업이익 {SHARE_DEFAULTS.p}조원·기준 연봉 8,000만원과 사업부 인원·가중치는 계산용 가정입니다. 실제 확정 실적이나 회사의 개인별 산정 기준이 아닙니다.</p>
         <p className="mt-2"><strong className="text-navy dark:text-canvas-50">직접 입력:</strong> 영업이익·연봉·사업부·세금 가정을 조정하면 현재 입력을 바탕으로 추정합니다. 초기 예시값을 본인 조건에 맞게 바꿔 주세요.</p>
+        </details>
       </section>
       {/* 영업이익 + 고정 정책 */}
       <section
@@ -463,8 +468,8 @@ export default function SamsungBonusClient() {
             <h2 id="division-section-title" className="text-sm font-black text-navy dark:text-canvas-50">
               사업부 인원·가중치
             </h2>
-            <span className="row-span-2 text-electric transition-transform group-open:rotate-180" aria-hidden>
-              ▾
+            <span className="row-span-2 text-electric" aria-hidden>
+              <Chevron />
             </span>
             <span className="text-xs text-faint-blue">
               {!poolInputsValid ? "입력값을 확인해 주세요" : usesDefaultDivisions ? "기본값으로 계산 중 · 눌러서 바꾸기" : "직접 바꾼 값으로 계산 중"}
@@ -820,18 +825,28 @@ function MySalaryCalculator({
   onRestoreScenario: (inputs: ScenarioInputs) => void;
 }) {
   const salary = parseNumberInput(salaryFmt);
-  const selected =
-    perDivision.find((d) => d.id === selectedDivId) ?? perDivision[0];
+  // DX부문(MX·VD·DA…)에는 특별경영성과급(OPI2)이 없다 → 지난해 OPI 지급률만으로 셈한다. 종전에는 고를 단추가 없어
+  // DX부문 사람은 남의 사업부 금액만 보고 나갔다(2026-12-28). 공유 주소와 저장은 DS부문 세 곳만 쓴다.
+  const [dxId, setDxId] = useState<string | null>(null);
+  const dx = DX_GROUPS.find((group) => group.id === dxId);
+  const division = perDivision.find((d) => d.id === selectedDivId) ?? perDivision[0];
+  const selected = dx ? { ...division, id: dx.id, label: `DX부문 ${dx.label}`, shortLabel: "DX", color: "#0145F2", buPart: 0, saPart: 0, total: 0 } : division;
+  const pickDx = (group: (typeof DX_GROUPS)[number] | null) => {
+    setDxId(group && group.id);
+    setOpi1Rate(group ? group.rate : FIXED_OPI1_RATE);
+    if (group) setCompareAll(false);
+  };
   const [compareAll, setCompareAll] = useState(false);
 
   const personal = useMemo(
     () => computePersonalBonus(salary, selected, opi1Rate, creditRate, applyInsurance),
-    [salary, selected, creditRate, applyInsurance, opi1Rate],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- selected 는 division 과 dxId 가 정한다(DX부문이면 매번 새 객체라 넣지 않는다)
+    [salary, division, dxId, creditRate, applyInsurance, opi1Rate],
   );
 
   // 결과 아래의 나눈 막대와 줄 — 순서와 색이 같다
   const opiParts = [
-    { label: "OPI1 · 기존 OPI(초과이익성과급)", note: `연봉 × ${opi1Rate}% · 가정 조정 가능`, value: personal.opi1Manwon, color: "var(--pay-pension)" },
+    { label: dx ? "OPI(초과이익성과급)" : "OPI1 · 기존 OPI(초과이익성과급)", note: dx && opi1Rate === dx.rate ? `연봉 × ${opi1Rate}% · ${OPI_LATEST.fiscalYear}년분 지급률` : `연봉 × ${opi1Rate}% · 가정 조정 가능`, value: personal.opi1Manwon, color: "var(--pay-pension)" },
     { label: "OPI2 · 부문 (균등 40%)", note: "특별경영성과급", value: personal.opi2BuManwon, color: "var(--pay-net)" },
     { label: "OPI2 · 사업부 (가중 60%)", note: `OPI2 합계는 연봉의 ${(personal.opi2Multiplier * 100).toFixed(0)}%`, value: personal.opi2SaManwon, color: "var(--pay-work)" },
   ];
@@ -893,6 +908,7 @@ function MySalaryCalculator({
           <div className="relative">
             <NumberInput
               id="my-salary"
+              manwonTo={1_000_000_000}
               type="text"
               inputMode="numeric"
               enterKeyHint="done"
@@ -900,16 +916,18 @@ function MySalaryCalculator({
               onChange={(e) =>
                 setSalaryFmt(formatNumberInput(e.target.value))
               }
-              className="w-full rounded-xl px-4 py-3 text-2xl font-black focus:outline-none transition pr-12 text-electric tabular-nums"
+              className="sim-pay-field w-full rounded-xl py-3 pl-4 font-black focus:outline-none transition text-electric tabular-nums"
               style={{
                 backgroundColor: "hsl(var(--accent))",
                 border: "1.5px solid hsl(var(--input))",
+                paddingRight: `${room(readBack(salary, "원"))}rem`,
               }}
               placeholder="80,000,000"
               aria-label="내 연봉 입력 (원)"
             />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-electric">
-              원
+            {/* 친 금액을 말로 되읽는다 — "9500" 만 쳐도 9,500만원으로 읽은 것이 보인다 */}
+            <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[13px] font-bold text-electric">
+              {readBack(salary, "원")}
             </span>
             <Slider edge label="내 연봉" value={salary} min={20_000_000} max={300_000_000} step={1_000_000} text={fmtManwonKo(salary / 10000)} onChange={(v) => setSalaryFmt(v.toLocaleString("ko-KR"))} />
           </div>
@@ -939,7 +957,7 @@ function MySalaryCalculator({
                       : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
                   }`}
                 >
-                  {v >= 100_000_000 ? `${v / 100_000_000}억` : `${(v / 10000).toLocaleString("ko-KR")}만`}
+                  {v >= 100_000_000 ? `${v / 100_000_000}억` : `${v / 10_000_000}천만`}
                 </button>
               );
             })}
@@ -948,18 +966,33 @@ function MySalaryCalculator({
 
         {/* 사업부 선택 — 실질은 단일 선택 버튼 그룹 (탭 위젯 아님) */}
         <div>
-          <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
-            <span
-              id="div-select-label"
-              className="text-xs font-bold uppercase tracking-widest text-faint-blue"
-            >
+          {/* 이름표 자리에 부문 고르기 — 줄의 높이(32px + 8px)는 종전 그대로다(아래에 광고가 있다) */}
+          <div className="flex h-8 items-center justify-between mb-2 gap-2">
+            <span id="div-select-label" className="sr-only">
               내 사업부 선택
             </span>
+            <div role="group" aria-label="내 부문" className="-my-1.5 flex shrink-0" onClickCapture={personalMeasurement.inputProps.onClickCapture}>
+              {["DS부문", "DX부문"].map((name, i) => {
+                const active = Boolean(dx) === Boolean(i);
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => { if (!active) pickDx(i ? DX_GROUPS[0] : null); }}
+                    className={`min-h-11 md:min-h-9 rounded-full px-3 text-xs font-black transition-colors ${active ? "bg-electric-10 text-link" : "text-faint-blue hover:text-electric"}`}
+                  >
+                    {name}
+                  </button>
+                );
+              })}
+            </div>
+            {!dx && (
             <button
               type="button"
               onClick={() => setCompareAll((v) => !v)}
               aria-pressed={compareAll}
-              className={`-my-1.5 inline-flex min-h-11 md:min-h-9 items-center gap-1 rounded-lg border px-3 text-xs font-black transition-colors ${
+              className={`sim-compare -my-1.5 inline-flex min-h-11 md:min-h-9 items-center gap-1 whitespace-nowrap rounded-lg border px-3 text-xs font-black transition-colors ${
                 compareAll
                   ? "bg-electric text-white border-electric"
                   : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue border-canvas-200 dark:border-canvas-700 hover:border-electric hover:text-electric"
@@ -967,6 +1000,7 @@ function MySalaryCalculator({
             >
               <Columns3 size={12} aria-hidden /> 3개 사업부 비교
             </button>
+            )}
           </div>
           <div
             className="grid grid-cols-3 gap-2"
@@ -974,14 +1008,14 @@ function MySalaryCalculator({
             aria-labelledby="div-select-label"
             onClickCapture={personalMeasurement.inputProps.onClickCapture}
           >
-            {perDivision.map((d) => {
-              const active = selectedDivId === d.id;
+            {(dx ? DX_GROUPS : perDivision).map((d) => {
+              const active = (dx ? dx.id : selectedDivId) === d.id;
               return (
                 <button
                   key={d.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setSelectedDivId(d.id)}
+                  onClick={() => ("rate" in d ? pickDx(d) : setSelectedDivId(d.id))}
                   className={`min-h-12 md:min-h-10 rounded-xl px-3 py-2 text-[13px] font-black border transition-all inline-flex items-center justify-center gap-1.5 ${
                     active
                       ? "text-white scale-[1.02] shadow-md"
@@ -993,10 +1027,10 @@ function MySalaryCalculator({
                     color: active ? "hsl(var(--primary-foreground))" : "hsl(var(--foreground))",
                   }}
                 >
-                  {active && <Check size={12} aria-hidden />}
-                  {/* "파운드리·시스템LSI"는 가운뎃점에서만 줄을 바꾼다 */}
+                  {active && <Check size={12} aria-hidden className="sim-tick shrink-0" />}
+                  {/* "파운드리·시스템LSI"는 가운뎃점에서만, DX부문은 지급률 앞에서만 줄을 바꾼다 */}
                   <span>
-                    {d.label.split("·").map((part, i) => (
+                    {"rate" in d ? <><span className="whitespace-nowrap">{d.label}</span> <span className="whitespace-nowrap">{d.rate}%</span></> : d.label.split("·").map((part, i) => (
                       <Fragment key={part}>
                         {i > 0 && <>·<wbr /></>}
                         <span className="whitespace-nowrap">{part}</span>
@@ -1038,7 +1072,7 @@ function MySalaryCalculator({
                 <div className="text-[11px] text-muted-blue flex justify-between mb-1">
                   <span>세전</span>
                   <span className="font-bold text-navy dark:text-canvas-50 tabular-nums">
-                    {fmtManwon(r.grossManwon)}
+                    {fmtManwonKo(r.grossManwon)}
                   </span>
                 </div>
                 <div className="text-[11px] flex justify-between items-baseline">
@@ -1047,7 +1081,7 @@ function MySalaryCalculator({
                     className="font-black tabular-nums text-base"
                     style={{ color: "hsl(var(--link))" }}
                   >
-                    {fmtManwon(r.netManwon)}
+                    {fmtManwonKo(r.netManwon)}
                   </span>
                 </div>
                 <div className="mt-1.5 h-1.5 rounded-full bg-canvas-100 dark:bg-canvas-800">
@@ -1147,7 +1181,7 @@ function MySalaryCalculator({
             sr-only 노드로 분리 */}
         <div className="rounded-2xl overflow-hidden border border-canvas-200 dark:border-canvas-800 bg-white dark:bg-canvas-900">
           <p className="sr-only" aria-live="polite">
-            {selected.label} 사업부 현재 입력 기준 추정 — 세전 합계{" "}
+            {selected.label}{dx ? "" : " 사업부"} 현재 입력 기준 추정 — 세전 합계{" "}
             {fmtManwonKo(personal.totalGrossManwon)}, 세후 실수령{" "}
             {fmtManwonKo(personal.netManwon)}
           </p>
@@ -1164,12 +1198,12 @@ function MySalaryCalculator({
               >
                 {selected.shortLabel}
               </span>
-              <p className="text-sm font-black">
-                {selected.label} 사업부
+              <p className="break-keep text-sm font-black">
+                {selected.label}{dx ? "" : " 사업부"}
               </p>
             </div>
-            <span className="text-xs font-bold">
-              현재 입력 기준 추정
+            <span className="shrink-0 text-xs font-bold">
+              {dx ? "지난해 지급률 기준" : "입력 기준 추정"}
             </span>
           </div>
 
@@ -1187,7 +1221,9 @@ function MySalaryCalculator({
             <SplitBar pour className="h-3.5" parts={opiParts} />
             <OpiRow part={opiParts[0]} />
             <div className="-mx-2 divide-y divide-canvas-200 rounded-xl border border-canvas-200 bg-white px-2 dark:divide-canvas-700 dark:border-canvas-700 dark:bg-canvas-900">
-              {opiParts.slice(1).map((part) => <OpiRow key={part.label} part={part} />)}
+              {dx
+                ? <p className="break-keep px-1 py-2.5 text-xs leading-5 text-muted-blue dark:text-canvas-300">{`OPI2(특별경영성과급)는 DS부문에만 있습니다. 올해분 OPI 지급률은 회사가 정해 알린 뒤에 확정됩니다. ${OPI_DX_OUTLOOK}`}</p>
+                : opiParts.slice(1).map((part) => <OpiRow key={part.label} part={part} />)}
             </div>
           </div>
         </div>
@@ -1224,8 +1260,8 @@ function MySalaryCalculator({
           <details className="rounded-xl bg-canvas-50 dark:bg-canvas-800 p-4 group">
             <summary className="cursor-pointer text-xs font-black uppercase tracking-widest text-faint-blue flex items-center justify-between">
               공제 항목 상세
-              <span className="text-electric group-open:rotate-180 transition-transform" aria-hidden>
-                ▾
+              <span className="text-electric" aria-hidden>
+                <Chevron />
               </span>
             </summary>
             <div className="mt-3 space-y-1.5 text-xs">
@@ -1299,24 +1335,25 @@ function MySalaryCalculator({
               공유하기
             </p>
             <p className="text-[11px] text-faint-blue mb-3 leading-relaxed tabular-nums">
-              {selected.label} 사업부 · 세전 {fmtManwonKo(personal.totalGrossManwon)}
+              {selected.label}{dx ? "" : " 사업부"} · 세전 {fmtManwonKo(personal.totalGrossManwon)}
               · 세후 {fmtManwonKo(personal.netManwon)} 결과를 카카오·링크로
               공유할 수 있습니다. 승인한 문구에는 사업부와 추정 금액이 포함되며,
               링크에는 개인 입력을 넣지 않습니다.
             </p>
-            <ResultSharePanel resultIsCurrent={personalInputsValid} resultKey={JSON.stringify([poolInputsValid, perDivision, salaryFmt, selectedDivId, creditRate, applyInsurance, opi1Rate, personal])}
+            <ResultSharePanel resultIsCurrent={personalInputsValid} resultKey={JSON.stringify([poolInputsValid, perDivision, salaryFmt, dxId ?? selectedDivId, creditRate, applyInsurance, opi1Rate, personal])}
               url={SHARE_URL}
               title={`삼성전자 ${selected.label} 성과급 — 세전 ${fmtManwonKo(personal.totalGrossManwon)}·세후 ${fmtManwonKo(personal.netManwon)} (${scenarioInputs.y}년 추정)`}
-              description={`내 연봉 기준 삼성전자 성과급 추정 결과 — OPI1+OPI2 합산 세전 ${fmtManwonKo(personal.totalGrossManwon)}, 세금 공제 후 실수령 약 ${fmtManwonKo(personal.netManwon)}. 머니샐러리 삼성 성과급 계산기로 본인 케이스를 확인하세요.`}
+              description={`내 연봉 기준 삼성전자 성과급 추정 결과 — ${dx ? "OPI" : "OPI1+OPI2 합산"} 세전 ${fmtManwonKo(personal.totalGrossManwon)}, 세금 공제 후 실수령 약 ${fmtManwonKo(personal.netManwon)}. 머니샐러리 삼성 성과급 계산기로 본인 케이스를 확인하세요.`}
               contentType="samsung_bonus_result"
             />
           </div>
         )}
-        <SavedScenarios
+        {/* 저장·비교는 DS부문 모델의 것이다 */}
+        {!dx && <SavedScenarios
           inputs={scenarioInputs}
           valid={personalInputsValid}
           onRestore={onRestoreScenario}
-        />
+        />}
       </div>
     </section>
   );

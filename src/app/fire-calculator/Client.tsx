@@ -236,6 +236,7 @@ const CurrencyInput = ({
  type="text"
  enterKeyHint="done"
  value={value}
+ manwonTo={max * 5}
  onChange={handleChange}
  className="w-full py-3 text-3xl font-sans font-bold bg-transparent border-b-2 border-canvas focus:border-primary transition-all text-foreground fire-placeholder-stone-300 outline-none"
  />

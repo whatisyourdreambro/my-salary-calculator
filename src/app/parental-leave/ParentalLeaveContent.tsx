@@ -113,6 +113,7 @@ export default function ParentalLeaveContent() {
       <div className="relative">
        <NumberInput id="ms-parental-leave-field-0"
         type="text"
+        manwonTo={100_000_000}
         value={Number(monthlyWage).toLocaleString("ko-KR")}
         onChange={(e) =>
          setMonthlyWage(String(parseNumber(e.target.value)))

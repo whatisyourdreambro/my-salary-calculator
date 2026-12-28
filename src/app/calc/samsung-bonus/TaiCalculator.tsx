@@ -55,6 +55,7 @@ export default function TaiCalculator() {
           <div className="relative">
             <NumberInput
               id="tai-base-salary"
+              manwonTo={100_000_000}
               type="text"
               inputMode="numeric"
               value={baseSalaryFmt}
