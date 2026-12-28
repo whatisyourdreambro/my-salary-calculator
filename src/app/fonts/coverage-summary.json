@@ -1,28 +1,27 @@
 {
   "scope": "Static HTML text estimate, including hidden DOM, excluding scripts/styles/attributes and post-hydration states",
   "baseline": "d13203c: Latin111712 + Korean413360 =525072 bytes when both are needed",
-  "htmlFiles": 2395,
+  "htmlFiles": 2613,
   "excluded": {
     "Error/private HTML": 3,
-    "English HTML": 39
+    "English HTML": 40
   },
-  "koreanPages": 2353,
-  "p50Bytes": 317004,
-  "p90Bytes": 317004,
-  "maxBytes": 408272,
+  "koreanPages": 2570,
+  "p50Bytes": 264980,
+  "p90Bytes": 337000,
+  "maxBytes": 337000,
   "pagesAbove525072": 0,
   "pagesAboveOwnBaseline": 0,
   "requestPartCount": {
-    "2": 89,
-    "3": 2207,
-    "4": 57
+    "2": 1910,
+    "3": 660
   },
   "priorityPages": [
     {
       "path": "/calc/samsung-bonus",
-      "proposedBytes": 223592,
+      "proposedBytes": 264980,
       "baselineBytes": 525072,
-      "deltaBytes": -301480,
+      "deltaBytes": -260092,
       "parts": [
         "Latin",
         "Korean"
@@ -30,9 +29,9 @@
     },
     {
       "path": "/guides/wage-delayed-claim-2026",
-      "proposedBytes": 223592,
+      "proposedBytes": 264980,
       "baselineBytes": 525072,
-      "deltaBytes": -301480,
+      "deltaBytes": -260092,
       "parts": [
         "Latin",
         "Korean"
@@ -40,9 +39,9 @@
     },
     {
       "path": "/home-loan",
-      "proposedBytes": 223592,
+      "proposedBytes": 264980,
       "baselineBytes": 525072,
-      "deltaBytes": -301480,
+      "deltaBytes": -260092,
       "parts": [
         "Latin",
         "Korean"
@@ -50,9 +49,9 @@
     },
     {
       "path": "/",
-      "proposedBytes": 223592,
+      "proposedBytes": 264980,
       "baselineBytes": 525072,
-      "deltaBytes": -301480,
+      "deltaBytes": -260092,
       "parts": [
         "Latin",
         "Korean"
@@ -60,198 +59,183 @@
     }
   ],
   "guides": {
-    "pages": 341,
-    "p50Bytes": 317004,
-    "p90Bytes": 317004,
-    "maxBytes": 408272,
+    "pages": 302,
+    "p50Bytes": 337000,
+    "p90Bytes": 337000,
+    "maxBytes": 337000,
     "pagesAbove525072": 0
   },
   "salaryDb": {
-    "pages": 1097,
-    "p50Bytes": 317004,
-    "p90Bytes": 317004,
-    "maxBytes": 408272,
+    "pages": 1096,
+    "p50Bytes": 264980,
+    "p90Bytes": 337000,
+    "maxBytes": 337000,
     "pagesAbove525072": 0
   },
   "largestPages": [
     {
+      "path": "/about",
+      "proposedBytes": 337000,
+      "baselineBytes": 525072,
+      "deltaBytes": -188072,
+      "parts": [
+        "Latin",
+        "Korean",
+        "KoreanExtra1"
+      ]
+    },
+    {
+      "path": "/auto-tax-2026",
+      "proposedBytes": 337000,
+      "baselineBytes": 525072,
+      "deltaBytes": -188072,
+      "parts": [
+        "Latin",
+        "Korean",
+        "KoreanExtra1"
+      ]
+    },
+    {
       "path": "/basic-pension-2026",
-      "proposedBytes": 408272,
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     },
     {
-      "path": "/calc/holiday-bonus",
-      "proposedBytes": 408272,
+      "path": "/calc",
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     },
     {
-      "path": "/calc/hyundai-rotem-bonus",
-      "proposedBytes": 408272,
+      "path": "/calc/annual-plan-break-even",
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     },
     {
-      "path": "/calc/sleep-cycle-quick",
-      "proposedBytes": 408272,
+      "path": "/calc/baby-yearly-cost",
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     },
     {
-      "path": "/calc/travel-insurance-quick",
-      "proposedBytes": 408272,
+      "path": "/calc/bmi-quick",
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     },
     {
-      "path": "/calc/water-intake-quick",
-      "proposedBytes": 408272,
+      "path": "/calc/bmr-quick",
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     },
     {
-      "path": "/car-loan",
-      "proposedBytes": 408272,
+      "path": "/calc/bonus-home-plan",
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     },
     {
-      "path": "/fun",
-      "proposedBytes": 408272,
+      "path": "/calc/cagr-quick",
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     },
     {
-      "path": "/fun/meme-coin",
-      "proposedBytes": 408272,
+      "path": "/calc/child-deduction",
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     },
     {
-      "path": "/fun/spending-test",
-      "proposedBytes": 408272,
+      "path": "/calc/child-insurance-needs",
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     },
     {
-      "path": "/fun/weekend-duty",
-      "proposedBytes": 408272,
+      "path": "/calc/cloud-storage-growth",
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     },
     {
-      "path": "/glossary",
-      "proposedBytes": 408272,
+      "path": "/calc/compound-interest-quick",
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     },
     {
-      "path": "/guides/annual-leave-allowance",
-      "proposedBytes": 408272,
+      "path": "/calc/daily-calorie-quick",
+      "proposedBytes": 337000,
       "baselineBytes": 525072,
-      "deltaBytes": -116800,
+      "deltaBytes": -188072,
       "parts": [
         "Latin",
         "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
-      ]
-    },
-    {
-      "path": "/guides/burnout-syndrome",
-      "proposedBytes": 408272,
-      "baselineBytes": 525072,
-      "deltaBytes": -116800,
-      "parts": [
-        "Latin",
-        "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
-      ]
-    },
-    {
-      "path": "/guides/car-tax-annual-payment",
-      "proposedBytes": 408272,
-      "baselineBytes": 525072,
-      "deltaBytes": -116800,
-      "parts": [
-        "Latin",
-        "Korean",
-        "KoreanExtra1",
-        "KoreanExtra2"
+        "KoreanExtra1"
       ]
     }
   ]

@@ -6,25 +6,40 @@ It does not measure browser requests, hydrated states, LCP, or field performance
 from pathlib import Path
 from html import unescape
 from collections import Counter
+import argparse
 import json
 import math
 import re
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+parser = argparse.ArgumentParser()
+parser.add_argument("--snapshot", default=".next/server/app", help="built pages to read, e.g. .next-qa/server/app")
+snapshot = ROOT / parser.parse_args().snapshot
 report = json.loads((HERE / "subset-verification.json").read_text(encoding="utf-8"))
-parts = {}
+declared = {}
 for name, value in report["parts"].items():
     points = set()
     for segment in value["unicodeRange"].split(","):
         limits = [int(point, 16) for point in segment.removeprefix("U+").split("-")]
         points.update(range(limits[0], limits[-1] + 1))
-    parts[name] = points
-old_korean = set().union(*(points for name, points in parts.items() if name != "Latin"))
+    declared[name] = points
+manifest = json.loads((HERE / "korean-subsets.json").read_text(encoding="utf-8"))
+held = {"Latin": declared["Latin"], "Korean": set(map(ord, manifest["commonCharacters"]))}
+held.update({f"KoreanExtra{index + 1}": set(map(ord, chars)) for index, chars in enumerate(manifest["extraCharacters"])})
+old_korean = set().union(*(points for name, points in held.items() if name != "Latin"))
+# The files that one character asks for: families in order until one holds it (the declared range may be wider than the file).
+asks = {}
+for point in set().union(*declared.values()):
+    asks[point] = []
+    for name in declared:
+        if point in declared[name]:
+            asks[point].append(name)
+            if point in held[name]:
+                break
 strip_code = re.compile(r"<(script|style)\b[^>]*>.*?</\1>", re.I | re.S)
 strip_tags = re.compile(r"<[^>]+>")
 rows = []
-snapshot = ROOT / ".next/server/app"
 html_files = sorted(snapshot.rglob("*.html"))
 excluded = Counter()
 for path in html_files:
@@ -32,14 +47,15 @@ for path in html_files:
     if relative == "en.html" or relative.startswith("en/"):
         excluded["English HTML"] += 1
         continue
-    if relative.startswith("_") or relative in ("contact.html", "dashboard.html"):
+    if relative.startswith("_") or relative in ("contact.html", "dashboard.html") or "@" in relative:
         excluded["Error/private HTML"] += 1
         continue
     body = unescape(strip_tags.sub(" ", strip_code.sub("", path.read_text(encoding="utf-8"))))
     points = set(map(ord, body))
-    used = [name for name, chars in parts.items() if points & chars]
+    needed = {name for point in points for name in asks.get(point, ())}
+    used = [name for name in declared if name in needed]
     proposed = sum(report["parts"][name]["bytes"] for name in used)
-    baseline = (111712 if points & parts["Latin"] else 0) + (413360 if points & old_korean else 0)
+    baseline = (111712 if points & held["Latin"] else 0) + (413360 if points & old_korean else 0)
     route = "/" if relative == "index.html" else "/" + relative.removesuffix(".html")
     rows.append({"path": route, "proposedBytes": proposed, "baselineBytes": baseline, "deltaBytes": proposed - baseline, "parts": used})
 values = sorted(row["proposedBytes"] for row in rows)
