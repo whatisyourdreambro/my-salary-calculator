@@ -98,7 +98,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: PATH,
   ogType: "article",
   publishedTime: "2025-11-20",
-  modifiedTime: "2026-12-27",
+  modifiedTime: "2027-01-01",
   keywords: [
     "나라별 평균 연봉",
     "나라별 평균 연봉 순위",
