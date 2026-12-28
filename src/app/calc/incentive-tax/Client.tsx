@@ -98,7 +98,8 @@ export default function IncentiveClient() {
         {/* 비과세 특례 */}
         <div className="rounded-2xl p-5 text-white" style={{ background: "linear-gradient(135deg, #0145F2 0%, #0D5BFF 100%)", boxShadow: "0 8px 32px #0145F230" }}>
           <p className="text-[13px] font-black leading-5 text-white/90">② 벤처 스톡옵션 비과세 특례</p>
-          <p className="whitespace-nowrap text-3xl font-black leading-9"><Reels text={`${fmt(result.separateNet)}원`} /></p>
+          {/* data-on: 쪽을 열 때는 왼쪽 금액만 돈다(한꺼번에 움직이는 것은 열둘까지). 값이 바뀌면 둘 다 돈다 */}
+          <p data-on="" className="whitespace-nowrap text-3xl font-black leading-9"><Reels text={`${fmt(result.separateNet)}원`} /></p>
           <Meter value={result.separateNet / most} color="#fff" className="my-1.5 !bg-white/25" />
           <p className="mb-3 text-xs font-bold text-white/90">{`공제 −${fmt(result.separateTotal)}원 (${result.separateRate.toFixed(1)}%)`}</p>
           <ul className="space-y-1 text-xs text-white/90">

@@ -4,6 +4,7 @@
 //   <li data-ms-scene=""> … <i data-ms-run="" /> … <span data-ms-late=""> … <b data-ms-tally="600">+1,500만원</b> … </li>
 //
 //  - 서버 HTML 은 끝난 모습이다(data-ms-scene=""). 화면 아래에서 다가올 때만 첫 모습("wait")으로 두었다가, 절반 넘게 보이면 움직인다("go").
+//    조금만 걸친 채로 멈춰 있으면 잠깐 뒤에 그대로 시작한다(빈 그림 앞에 머무는 일이 없게, 2026-12-29).
 //    무엇이 어떻게 움직이는지는 globals.css 의 [data-ms-run]·[data-ms-climb]·[data-ms-late] 가 정한다. 숫자(data-ms-tally)는 엔진의 roll 이 센다.
 //  - 쪽을 열 때 벌써 보이는 것은 건드리지 않는다. 첫 화면에 걸치는 장면은 HTML 에 "load" 로 적어 CSS 가 첫 그림부터 움직인다.
 //  - 광고를 품었거나 40px 안쪽이면 그대로 둔다. 동작 줄이기면 아무것도 하지 않는다.
@@ -20,6 +21,8 @@ const PIECES = "[data-ms-run],[data-ms-climb],[data-ms-late],[data-ms-pen]";
 /** 다가오면 준비하는 거리 / 높이의 이만큼이 보이면 시작한다 */
 const APPROACH = "0px 0px 240px 0px";
 const ENOUGH = 0.5;
+/** 절반이 안 되게 걸친 채로 이만큼(ms) 머물면 시작한다 */
+const LINGER = 700;
 /** 보이는 넓이가 열에 하나씩 늘 때마다 알린다. 넓이로 정하지 않는 까닭: 옆으로 미는 표의 줄은 320px 화면에서 넓이의 절반이 늘 밖에 있다 */
 const TENTHS = Array.from({ length: 10 }, (_, i) => (i + 1) / 10);
 /** 자리를 맡아 두는 큰 장면 / 자리가 날 때까지 다시 보는 간격과 횟수 */
@@ -90,10 +93,25 @@ export function watchScenes(root: ParentNode): () => void {
     });
   };
 
+  const lingering = new WeakSet<Element>();
+  const linger = (el: Element) => {
+    if (lingering.has(el)) return;
+    lingering.add(el);
+    after(LINGER, () => {
+      lingering.delete(el);
+      const r = rect(el);
+      if (!waiting.has(el) || r.top >= innerHeight || r.bottom <= 0) return;
+      seen.unobserve(el);
+      start(el, TRIES);
+    });
+  };
   const seen = new IntersectionObserver((entries) => {
     entries.forEach(({ target, boundingClientRect, intersectionRect }) => {
       // 화면보다 긴 것은 화면의 절반이 찼을 때
-      if (intersectionRect.height < ENOUGH * Math.min(boundingClientRect.height, innerHeight)) return;
+      if (intersectionRect.height < ENOUGH * Math.min(boundingClientRect.height, innerHeight)) {
+        if (intersectionRect.height) linger(target);
+        return;
+      }
       seen.unobserve(target);
       start(target, TRIES);
     });

@@ -120,7 +120,7 @@
 /* 464px 부터 — 종전 쪽도 거기서 낮아졌다(숫자 셋이 한 줄로) */
 @media (min-width: 464px) { .map { --tile: 2rem; } }
 @media (min-width: 640px) { .map { --tile: 2.5rem; } }
-.map > li { height: var(--tile); animation: tile-in 460ms var(--motion-spring) calc(60ms + var(--i) * 45ms) backwards; }
+.map > li { height: var(--tile); animation: tile-in 460ms var(--motion-spring) calc(60ms + var(--i) * 52ms) backwards; }
 @keyframes tile-in { from { scale: 0.7; } to { scale: none; } }
 .map a { display: flex; height: 100%; align-items: center; justify-content: center; gap: 0.25rem; border-radius: 0.625rem; white-space: nowrap; transition: scale var(--motion-normal) var(--motion-spring), box-shadow var(--motion-normal); }
 .map a:hover { scale: 1.06; box-shadow: 0 6px 18px hsl(215 40% 12% / 0.18); }

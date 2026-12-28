@@ -1,6 +1,7 @@
 // 사이트 전체의 움직임 엔진 — 쪽이 다 열리고 한가해진 뒤 한 번 받아 시작한다(src/components/motion/MotionRuntime.tsx). 2026-12-26
 // 화면에 아무것도 그리지 않고, 이미 있는 요소를 element.animate 로만 움직인다. 규칙은 core.ts, 무엇이 언제 움직이는지는 각 파일 머리말.
 // 루트 layout 은 사라지지 않으므로 멈추는 길은 두지 않는다.
+import { hold } from "./core";
 import { engine } from "./engine";
 import { fold } from "./fold";
 import { finishProgress, startProgress, stopProgress } from "./progress";
@@ -12,6 +13,7 @@ import { answer, jump, press, slide } from "./touch";
 export function startMotion() {
   engine.roll = roll;
   engine.settle = settleRolls;
+  engine.hold = hold;
   // 고르기·입력 칸은 리액트보다 먼저(앞 모습을 봐 둔다), 나머지는 리액트 다음에(누른 것을 취소했는지 안다)
   document.addEventListener("click", ({ target }) => {
     if (!(target instanceof Element)) return;
