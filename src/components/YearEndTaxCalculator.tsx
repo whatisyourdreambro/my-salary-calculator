@@ -494,7 +494,7 @@ export default function YearEndTaxCalculator() {
  aria-label="조정할 연금계좌"
  value={pensionAccount}
  onChange={(event) => setPensionAccount(event.target.value === "irp" ? "irp" : "pensionSavings")}
- className="min-w-0 max-w-[60%] bg-card text-sm font-medium text-foreground rounded border border-border"
+ className="-my-1.5 min-h-8 min-w-0 max-w-[60%] bg-card text-sm font-medium text-foreground rounded border border-border"
  >
  <option value="pensionSavings">연금저축</option>
  <option value="irp">IRP·퇴직연금</option>

@@ -158,10 +158,10 @@ export default function SalaryLadder({ steps }: { steps: LadderStep[] }) {
               {step.href && (
                 <Link
                   href={step.href}
-                  aria-label={`${step.name} 연봉 ${formatManwonKorean(total)}의 세후 월급 자세히 보기`}
                   className="-my-1.5 -mr-1 inline-flex min-h-11 items-center gap-1 rounded-lg px-1 text-[13px] font-semibold text-link"
                 >
-                  자세히
+                  {/* 검색 로봇은 aria-label 이 아니라 링크의 글을 읽는다 — "자세히"만으로는 어디로 가는지 모른다 */}
+                  <span className="sr-only">{`${step.name} 연봉 ${formatManwonKorean(total)}의 세후 월급 `}</span>자세히
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               )}

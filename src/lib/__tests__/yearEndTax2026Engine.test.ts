@@ -546,7 +546,9 @@ describe("B24 화면 — 새 입력은 접힌 아코디언 2·3 안에만 있고
     // 이름표가 선택 상자인 첫 막대는 종전에도 aria-label 로 불렸다(id 는 자리에 따라 정해진 글자라 고정본의 것을 적는다)
     const native = (_: string, id = ' id="_R_6m_"', max: string, label: string | undefined, text: string, value: string) =>
       `<input${id}${label ? ` aria-label="${label}"` : ""} type="range" min="0" max="${max}" step="100000" aria-valuetext="${text}" class="w-full h-2 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary" value="${value}"/>`;
-    const before = html.replace(amount, "<span></span>").replace(' id="year-end-refund"', "").replace(slider, native);
+    const before = html.replace(amount, "<span></span>").replace(' id="year-end-refund"', "").replace(slider, native)
+      // 계좌를 고르는 칸은 누르는 자리만 20px → 32px 로 키웠다. 위아래 -6px 이라 줄의 높이는 그대로다
+      .replace('class="-my-1.5 min-h-8 min-w-0', 'class="min-w-0');
     expect(Buffer.byteLength(before, "utf8")).toBe(defaultSsrSnapshot.bytes);
     expect(createHash("sha256").update(before, "utf8").digest("base64")).toBe(defaultSsrSnapshot.sha256);
     // 아코디언 2·3 은 접힌 채로, 1 만 펼쳐져 있다
