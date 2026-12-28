@@ -38,7 +38,7 @@ export default function BonusScene({ id, gross, net, grossLabel, grossText, gros
     <div ref={box} className={`ms-scene ${className}`}><div>
       <div>
         <p className={LABEL}>{grossLabel}</p>
-        <p className="ms-big-free flex h-9 items-center whitespace-nowrap text-[1.75rem] font-black tabular-nums sm:text-3xl">{grossText}</p>
+        <p className="flex h-9 items-center whitespace-nowrap text-[1.75rem] font-black tabular-nums sm:text-3xl ms-big-free">{grossText}</p>
         <p className="text-xs text-faint">{grossNote}</p>
       </div>
       <div className="mt-1.5">
@@ -51,7 +51,7 @@ export default function BonusScene({ id, gross, net, grossLabel, grossText, gros
         <p id={id} className={`${LABEL} ms-big-wrap ms-big-lines mt-1.5 flex scroll-mt-72 items-baseline justify-between gap-3 whitespace-nowrap`}>
           {netLabel}{notes > 0 && <span className="text-xs font-normal">{`5만원권 ${notes.toLocaleString("ko-KR")}장`}</span>}
         </p>
-        <p className="ms-big-free flex h-10 items-center whitespace-nowrap text-[1.875rem] font-black text-primary sm:text-4xl"><Reels text={netText} /></p>
+        <p className="flex h-10 items-center whitespace-nowrap text-[1.875rem] font-black text-primary sm:text-4xl ms-big-free"><Reels text={netText} /></p>
       </div>
     </div></div>
   );
