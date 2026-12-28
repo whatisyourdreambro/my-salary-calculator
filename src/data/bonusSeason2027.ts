@@ -29,7 +29,7 @@ export const BONUS_SEASON_GROUPS = ["1월 말", "2월", "3~5월", "타결 뒤와
 
 /** 최근에 바뀐 다섯 줄 — 새것이 위 */
 export const BONUS_SEASON_NEWS: readonly { date: string; text: string; url: string; source: string }[] = [
-  { date: "12월 28일", text: "신한은행 노사가 성과급 520%+α에 잠정 합의했고 150%는 12월 30일에 먼저 준다는 보도", url: "https://news.nate.com/view/20261228n12457", source: "스마트비즈 12/28" },
+  { date: "12월 28일", text: "신한은행 노조가 성과급 520%+α 안을 투표에 부쳤고, 은행은 350%+α라고 밝혔다는 보도", url: "https://news.nate.com/view/20261228n27860", source: "이데일리 12/28" },
   { date: "12월 24일", text: "삼성전기·삼성중공업·삼성E&A 등 6곳이 한계돌파 격려금을 주기로 한 날", url: "https://v.daum.net/v/20261215162608702", source: "뉴스1 12/15" },
   { date: "12월 22일", text: "삼성전자 하반기 TAI 발표(메모리 100%, 생활가전 12.5%), OPI는 2027년 1월 말에 지급할 예정", url: "https://v.daum.net/v/20261222194005769", source: "대한경제 12/22" },
   { date: "12월 17일", text: "HD현대중공업이 비연봉제 성과급을 12월 31일에 준다는 보도", url: "https://www.etnews.com/20261217000225", source: "전자신문 12/17" },
@@ -62,7 +62,7 @@ export const BONUS_SEASON_ROWS: readonly BonusSeasonRow[] = [
   { group: "2월", companies: [["ls-electric", "LS ELECTRIC"]], rate: "기준급여의 1,180%", paid: "2월 중순", net: "none", status: "보도 전", sourceLabel: "파이낸셜뉴스 2026-02-24", sourceUrl: "https://v.daum.net/v/20260224155911551" },
   { group: "2월", companies: [["hyosung-heavy", "효성중공업(전력)"]], rate: "월 급여의 300% 수준", paid: "2월", net: [["월 급여 500만원", 15000000]], status: "보도 전", sourceLabel: "지디넷코리아 2026-09-20", sourceUrl: "https://zdnet.co.kr/view/?no=20260919120318" },
   { group: "2월", companies: [["naver", "네이버"]], rate: "연봉의 9.6~40%(A등급 16%)", paid: "설 연휴 무렵", net: [["16%", 9600000]], status: "보도 전", sourceLabel: "뉴스1 2026-03-10", sourceUrl: "https://v.daum.net/v/20260310060236913" },
-  { group: "2월", companies: [["shinhan-bank", "신한은행"]], rate: "기본급의 350% + 네이버페이 100만P", paid: "2/1 보도", net: "convert", status: "520%+α 잠정 합의", sourceLabel: "연합뉴스 2026-02-01", sourceUrl: "https://www.yna.co.kr/view/AKR20260131046200002" },
+  { group: "2월", companies: [["shinhan-bank", "신한은행"]], rate: "기본급의 350% + 네이버페이 100만P", paid: "2/1 보도", net: "convert", status: "노조안 520%+α 투표", sourceLabel: "연합뉴스 2026-02-01", sourceUrl: "https://www.yna.co.kr/view/AKR20260131046200002" },
   { group: "2월", companies: [["hana-bank", "하나은행"]], rate: "기본급의 280% + 200만원", paid: "2/3 보도", net: "convert", status: "임단협 타결 보도 전", sourceLabel: "중앙일보 2026-02-03", sourceUrl: "https://v.daum.net/v/20260203171236325" },
   { group: "2월", companies: [["nh-bank", "NH농협은행"]], rate: "통상임금의 200%", paid: "2/1 보도", net: "convert", status: "임단협 타결 보도 전", sourceLabel: "동아일보 2026-02-01", sourceUrl: "https://v.daum.net/v/20260201145324631" },
   { group: "2월", companies: [["kb-bank", "KB국민은행"]], rate: "기준임금의 300% + 700만원", paid: "2월", net: "convert", status: "임단협 타결 보도 전", sourceLabel: "아주경제 2026-02-20", sourceUrl: "https://www.ajunews.com/view/20260220062007969" },
