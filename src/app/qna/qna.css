@@ -14,6 +14,8 @@
 .qna-duration-300 { @apply md:duration-300; }
 .qna-strong-text-foreground { @apply [&>strong]:text-foreground [&>strong]:bg-secondary/50 [&>strong]:px-1; }
 .qna-text-background { @apply text-background hover:shadow-primary/30; }
+/* In the dark theme the button of an answer was almost white, the brightest thing on the page; there it is the blue of the other buttons. */
+.dark .qna-text-background { background-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 .qna-border-transparent { @apply focus:border-transparent; }
 .qna-scale-105 { @apply scale-105; }
 .qna-py-28 { @apply sm:py-28 rounded-b-[3rem] via-[#0950EE] to-[#0D5BFF]; }
