@@ -29,7 +29,7 @@ export default function PickOne() {
   };
 
   return (
-    <div className="mx-auto mt-5 flex h-14 max-w-md overflow-hidden rounded-2xl border-2 border-electric bg-white dark:bg-canvas-900">
+    <div className="ms-big-free mx-auto mt-5 flex h-14 max-w-md overflow-hidden rounded-2xl border-2 border-electric bg-white dark:bg-canvas-900">
       <div aria-live="polite" className="min-w-0 flex-1">
         {pick ? (
           <Link href={pick.href} className={`flex h-full items-center justify-center gap-1 px-3 font-black text-electric ${styles.shout}`}><span className="truncate">{pick.name}</span><ArrowRight aria-hidden className="h-5 w-5 shrink-0" /></Link>

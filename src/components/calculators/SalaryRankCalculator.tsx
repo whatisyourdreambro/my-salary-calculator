@@ -136,7 +136,7 @@ export default function SalaryRankCalculator() {
           </div>
 
           {/* 치거나 미는 동안 바로 답한다. 한 사람이 1% 다 */}
-          <div className="mt-3 flex min-h-[2.5rem] items-end justify-between gap-3">
+          <div className="ms-big-wrap mt-3 flex min-h-[2.5rem] items-end justify-between gap-3">
             {annual > 0 ? <>
               <p role="status" className="whitespace-nowrap text-[1.75rem] font-black leading-10 tracking-tight text-electric"><Reels text={hereText} /></p>
               <p className="pb-1 text-right text-[13px] leading-[1.125rem] text-muted-blue"><span className="hidden min-[360px]:inline">직장인 </span>100명 가운데<br /><b className="text-navy">{seatText(rankOf100(here))}</b></p>

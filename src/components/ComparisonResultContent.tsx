@@ -96,7 +96,7 @@ export default function ComparisonResultContent({ slug }: { slug: string }) {
               return (
                 <div key={row.label} data-ms-scene="load" style={{ "--ms-i": i + 1 } as CSSProperties}>
                   <dt className="text-center text-[13px] font-semibold text-muted-foreground">{row.label}</dt>
-                  <dd className="mt-1 grid grid-cols-2 gap-[3px] text-center text-lg font-bold tabular-nums sm:text-xl">
+                  <dd className="ms-big-small mt-1 grid grid-cols-2 gap-[3px] text-center text-lg font-bold tabular-nums sm:text-xl">
                     {[row.a, row.b].map((value, side) => (
                       <span key={side} className={`relative isolate whitespace-nowrap py-2 ${value === top ? "text-link" : "text-muted-foreground"}`}>
                         <span className={`ms-race firm-inset-y-0 ${side ? "left-0" : "right-0"}${value === top ? "" : " ms-quiet"}`} style={vars(value / top)}>
