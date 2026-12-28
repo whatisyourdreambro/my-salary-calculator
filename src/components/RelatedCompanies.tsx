@@ -90,6 +90,8 @@ export default function RelatedCompanies({
           );
         })}
       </div>
+      {/* 아래 여백(48px) 안에 적어 다음 블록과 광고가 그대로 있다 */}
+      {candidates.some((c) => !publicEntryWon(c.id)) && <p className="-mb-6 mt-2 text-xs leading-4 text-faint-blue">신입 금액은 추정이에요.</p>}
     </section>
   );
 }

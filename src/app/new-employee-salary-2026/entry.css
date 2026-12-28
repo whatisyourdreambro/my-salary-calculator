@@ -1,0 +1,9 @@
+/* new-employee-salary-2026/EntryTables.tsx: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.entry-tbody-th-break-keep { @apply [&_tbody_th]:break-keep; }
+.entry-thead-th-py-0 { @apply [&_thead_th]:py-0; }
+.entry-tr-last-child-border-b { @apply [&_tr:last-child>*]:border-b-0 min-[480px]:[&+table]:border-t-0; }
+.entry-min-480px-max-sm-tbody { @apply min-[480px]:max-sm:[&_tbody_th]:py-1.5 min-[480px]:max-sm:[&_small]:block min-[480px]:max-sm:[&_small]:leading-4; }
+.entry-tbody-th-whitespace-no { @apply [&_tbody_th]:whitespace-normal [&_tbody_th]:[overflow-wrap:anywhere]; }
+.entry-min-360px-td-text-13px { @apply min-[360px]:[&_td]:text-[13px] min-[360px]:[&_tbody_th]:text-[13px] md:[&_td]:py-1 md:[&_tbody_th]:py-1 [&_small]:whitespace-nowrap; }
+.entry-div-py-2 { @apply [&_div]:py-2; }
+.entry-li-py-2 { @apply [&_li]:py-2; }

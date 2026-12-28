@@ -1,11 +1,12 @@
 // 새 로고(2026-12-25) — 머리글 로고와 아이콘 파일이 같은 도형을 쓰는지, 첫 화면 장식이 자리를 차지하지 않는지 확인한다.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { siteCss } from "./siteCss";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 const generator = read("scripts/brand/gen-brand-assets.mjs");
 const logo = read("src/components/Logo.tsx");
-const css = read("src/app/globals.css");
+const css = siteCss;
 const hero = read("src/components/home/HeroBrandMotion.tsx");
 
 const mark = (name: string) => generator.match(new RegExp(`${name}: "([^"]+)"`))?.[1] ?? "";

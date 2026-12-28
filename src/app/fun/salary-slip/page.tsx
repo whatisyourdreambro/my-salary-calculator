@@ -9,6 +9,7 @@ import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
 import NumberInput from "@/components/NumberInput";
+import "./salary-slip.css";
 
 export default function SalarySlipPage() {
  const [salaryInput, setSalaryInput] = useState("60,000,000");
@@ -66,7 +67,7 @@ export default function SalarySlipPage() {
  <main className="w-full min-h-screen bg-canvas pt-28 px-4 pb-20 font-sans">
  {/* Hero */}
  <div className="text-center mb-10 max-w-2xl mx-auto">
- <div className="inline-flex items-center justify-center w-16 h-16 rounded-[20px] bg-electric-10 border border-electric/50 mb-5">
+ <div className="inline-flex items-center justify-center w-16 h-16 rounded-[20px] bg-electric-10 border slip-electric-50 mb-5">
  <Receipt className="w-8 h-8 text-electric" />
  </div>
  <h1 className="text-4xl font-black tracking-tight text-navy mb-3">

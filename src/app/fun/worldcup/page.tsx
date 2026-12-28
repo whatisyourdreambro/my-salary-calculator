@@ -4,6 +4,7 @@ import IdealTypeWorldCup, {
 import { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import "./worldcup.css";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "기업 이상형 월드컵 - 나의 꿈의 직장 찾기",
@@ -30,7 +31,7 @@ export default function WorldCupPage() {
       {/* 헤더는 서버 렌더 — 클라 컴포넌트의 랜덤 셔플 게이트와 무관하게
           h1 이 항상 SSR HTML 에 존재 (2026-08-30 감사 수정) */}
       <div className="w-full max-w-6xl mx-auto px-4 pt-8 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-slate-500/10 text-primary text-sm font-bold mb-4 border border-primary/20">
+        <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full cup-page-slate-500-10 text-primary text-sm font-bold mb-4 border border-primary/20">
           Ideal Type World Cup
         </div>
         <h1 className="text-3xl md:text-5xl font-black italic tracking-tighter mb-2">

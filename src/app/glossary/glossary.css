@@ -1,0 +1,19 @@
+/* The word of the day lies on a pack of cards. The next one: the top card flies off to the left, the one below comes up. */
+.ms-deck { position: relative; }
+.ms-deck > i { position: absolute; inset: 0; transform-origin: 50% 100%; box-shadow: none; }
+.ms-deck > i:first-child { transform: translateY(16px) scale(0.93); opacity: 0.5; }
+.ms-deck > i:nth-child(2) { transform: translateY(8px) scale(0.965); opacity: 0.8; }
+@keyframes ms-deal { from { translate: 0 8px; scale: 0.965; } to { translate: none; scale: none; } }
+/* Played backwards: from its place away to the left. */
+@keyframes ms-dealt { from { translate: -112% -14px; transform: rotate(-9deg); } to { translate: none; transform: none; } }
+@keyframes ms-again { from { transform: rotate(-300deg); } to { transform: none; } }
+[data-dealt] { transform-origin: 50% 100%; animation: ms-deal 460ms var(--motion-spring) 90ms backwards; }
+[data-dealt] .ms-again > svg { animation: ms-again 620ms var(--motion-ease) backwards; }
+.ms-dealt { position: absolute; inset: 0 0 auto; z-index: 1; animation: ms-dealt 420ms cubic-bezier(0.25, 0.5, 0.5, 1) reverse; }
+/* Letters found in cards the server has drawn: painted by the browser, no tags are added (GlossaryExplorer.tsx). */
+::highlight(ms-found) { background-color: hsl(48 100% 62% / 0.75); color: #1c1a10; }
+.term-shadow-2xl { @apply hover:shadow-2xl hover:shadow-primary/5; }
+.term-via-transparent { @apply via-transparent to-transparent; }
+.term-foreground-80 { @apply text-foreground/80; }
+.term-edf1f5 { @apply from-[#EDF1F5] to-[#DDE4EC]; }
+.term-text-accent-foreground { @apply hover:text-accent-foreground; }

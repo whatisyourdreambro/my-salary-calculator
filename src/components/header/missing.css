@@ -1,0 +1,20 @@
+/* Missing pages: the grey rows make room for the answer (header/MissingPageHelp.tsx). */
+[data-missing-page][data-ready] > [data-missing-wait] { display: none; }
+/* The empty pay envelope falls in and opens, the 404 note rises, a coin jumps out (MissingScene.tsx). Once; the end is the drawing itself. */
+.nf-scene * { transform-box: fill-box; }
+@keyframes nf-drop { from { opacity: 0; transform: translateY(-46px) rotate(-5deg); } 22% { opacity: 1; } 60% { transform: translateY(5px) rotate(1deg); } to { transform: none; } }
+@keyframes nf-shut { from { transform: none; } }
+@keyframes nf-open { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes nf-rise { from { transform: translateY(74px); } 70% { transform: translateY(-6px); } to { transform: none; } }
+@keyframes nf-coin-x { from { opacity: 0; transform: translateX(-84px); } 9% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes nf-coin-y { from { transform: translateY(-58px); } 30% { transform: translateY(-112px); } 62% { transform: none; } 75% { transform: translateY(-20px); } 87% { transform: none; } 93% { transform: translateY(-6px); } to { transform: none; } }
+@keyframes nf-coin-turn { from { transform: rotate(-560deg); } to { transform: none; } }
+@keyframes nf-shade { from { transform: scaleX(0.3); } to { transform: none; } }
+.nf-all { transform-origin: 50% 100%; animation: nf-drop 560ms cubic-bezier(0.3, 0.8, 0.4, 1) backwards; }
+.nf-lid { transform: scaleY(0); transform-origin: 50% 0; animation: nf-shut 190ms ease-in 520ms backwards; }
+.nf-flap { transform-origin: 50% 100%; animation: nf-open 230ms ease-out 710ms backwards; }
+.nf-paper { animation: nf-rise 640ms cubic-bezier(0.2, 0.8, 0.3, 1) 800ms backwards; }
+.nf-x { animation: nf-coin-x 1200ms cubic-bezier(0.3, 0.4, 0.5, 1) 1200ms backwards; }
+.nf-y { animation: nf-coin-y 1200ms ease-in-out 1200ms backwards; }
+.nf-coin { transform-origin: 50% 50%; animation: nf-coin-turn 1200ms cubic-bezier(0.2, 0.6, 0.4, 1) 1200ms backwards; }
+.nf-shade { transform-origin: 50% 50%; animation: nf-shade 560ms ease-out backwards; }

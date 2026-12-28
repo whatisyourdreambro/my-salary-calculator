@@ -28,6 +28,7 @@ import CareerSteps from "@/components/stats/CareerSteps";
 import PaySlide from "@/components/stats/PaySlide";
 import RankStrip from "@/components/stats/RankStrip";
 import RowBar, { BARS, BaseBar, LinkBar, UNDER } from "@/components/stats/RowBar";
+import "../../../components/stats/looks.css";
 
 // 지역의 topIndustries(한국어 표시명) → /industry/[id] 매칭.
 // 정확 일치 우선, 그 다음 부분 포함(예: "IT·소프트웨어" → "IT").
@@ -251,10 +252,10 @@ export default async function RegionDetailPage({
           </div>
 
           {/* 시·도는 국세청 평균(사는 곳 기준), 판교·여의도는 자체 추정 + 실수령액 링크 — 첫 광고 위라 종전보다 길어지면 안 된다 */}
-          <div className={`rounded-2xl border border-electric/20 bg-gradient-to-r from-electric/10 to-primary/10 p-5 dark:from-electric/20 dark:to-primary/20 ${average.official ? "grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 gap-y-1.5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-x-7" : "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"}`}>
+          <div className={`rounded-2xl border border-electric/20 bg-gradient-to-r wage-electric-10 p-5 dark:from-electric/20 dark:to-primary/20 ${average.official ? "grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 gap-y-1.5 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-x-7" : "flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"}`}>
             <div>
               <p className="text-sm leading-5 text-muted-blue dark:text-canvas-300">{average.official ? `${OFFICIAL_WAGE_STATS.year}년 평균 연봉 (국세청)` : "2026년 추정 평균 연봉"}</p>
-              <p className="whitespace-nowrap text-[2.5rem] font-black leading-[3rem] text-electric min-[360px]:text-5xl min-[360px]:leading-[3rem]">
+              <p className="whitespace-nowrap text-[2.5rem] font-black leading-[3rem] text-electric wage-min-360px-text-5xl">
                 <Reels text={average.manwon.toLocaleString("ko-KR")} />
                 <span className="ml-1 text-xl font-bold text-muted-blue min-[360px]:text-2xl dark:text-canvas-300">만원</span>
               </p>
@@ -373,7 +374,7 @@ export default async function RegionDetailPage({
                 <Link
                   key={company}
                   href={`/salary-db/${matched.id}`}
-                  className="inline-flex min-h-11 items-center gap-1 px-4 sm:min-h-[2.375rem] bg-white dark:bg-canvas-900 border border-electric/30 hover:border-electric rounded-full text-sm font-bold text-navy dark:text-canvas-200 hover:text-electric transition-colors"
+                  className="inline-flex min-h-11 items-center gap-[3px] px-4 sm:min-h-[2.375rem] bg-white dark:bg-canvas-900 border border-electric/30 hover:border-electric rounded-full text-sm font-bold text-navy dark:text-canvas-200 hover:text-electric transition-colors"
                 >
                   {company} <span className="text-electric">연봉 →</span>
                 </Link>

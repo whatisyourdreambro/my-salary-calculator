@@ -1,0 +1,13 @@
+/* The contents of an article as the stops of a line: the line is filled up to where the reader is (--go, src/lib/motion/reading.ts). */
+.ms-stops { position: relative; }
+.ms-stops > i { position: absolute; left: 11px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: hsl(var(--border)); }
+.ms-stops > i::after { content: ""; position: absolute; inset: 0; border-radius: 2px; background: hsl(var(--link)); clip-path: inset(0 0 calc(100% - max(0px, var(--go, 0px) - 22px)) 0); transition: clip-path 460ms var(--motion-ease); }
+.ms-stops > ol { counter-reset: ms-stop; font-size: 0.875rem; }
+.ms-stops a { display: flex; min-height: 2.75rem; align-items: flex-start; gap: 0.75rem; padding: 0.625rem 0.5rem 0.625rem 0; border-radius: 0.5rem; color: hsl(var(--muted-foreground)); line-height: 1.5rem; text-decoration: none; }
+.ms-stops a:hover { color: hsl(var(--foreground)); }
+.ms-stops a > span { min-width: 0; }
+.ms-stops a::before { counter-increment: ms-stop; content: counter(ms-stop); position: relative; display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 24px; height: 24px; border: 2px solid hsl(var(--border)); border-radius: 999px; background: hsl(var(--card)); color: hsl(var(--muted-foreground)); font-size: 0.75rem; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ms-stops a[data-read]::before { border-color: hsl(var(--link)); color: hsl(var(--link)); }
+.ms-stops a[aria-current] { color: hsl(var(--link)); font-weight: 600; }
+.ms-stops a[aria-current]::before { border-color: hsl(var(--primary)); background: hsl(var(--primary)); color: #fff; scale: 1.14; transition: scale 340ms var(--motion-spring) 160ms; }
+.ms-stops small { display: inline-block; margin-left: 0.375rem; padding: 0 0.375rem; border-radius: 0.375rem; background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); font-size: 0.75rem; line-height: 1.25rem; font-weight: 600; vertical-align: 1px; white-space: nowrap; }

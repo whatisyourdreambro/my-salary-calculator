@@ -12,12 +12,12 @@ export const compactKo = (v: number): string | null => {
   return `${sign}${man.toLocaleString("ko-KR")}만`;
 };
 
-/** 칸 오른쪽에 적을 글 — 큰 금액은 억·만, 긴 개월은 년. 그 밖에는 단위만 */
+/** 칸 오른쪽에 적을 글 — 큰 금액은 억·만(가장 가까운 만원), 긴 개월은 년. 그 밖에는 단위만 */
 export const readBack = (v: number, unit = ""): string => {
   if (unit === "원" && Math.abs(v) >= 10_000) {
     // 100억부터는 억까지만 — 친 숫자와 자리를 나누려고
-    if (Math.abs(v) >= 1e10) return `${v % 1e8 ? "약 " : ""}${Math.floor(v / 1e8).toLocaleString("ko-KR")}억원`;
-    return `${v % 10_000 ? "약 " : ""}${compactKo(v)}원`;
+    if (Math.abs(v) >= 1e10) return `${v % 1e8 ? "약 " : ""}${Math.round(v / 1e8).toLocaleString("ko-KR")}억원`;
+    return `${v % 10_000 ? "약 " : ""}${compactKo(Math.round(v / 10_000) * 10_000)}원`;
   }
   if (unit === "개월" && v >= 12 && Number.isInteger(v)) return `${Math.floor(v / 12)}년${v % 12 ? ` ${v % 12}개월` : ""}`;
   return unit;

@@ -6,14 +6,12 @@ import { fold } from "./fold";
 import { finishProgress, startProgress, stopProgress } from "./progress";
 import { startReveal } from "./reveal";
 import { roll, settleRolls } from "./roll";
-import { spreadTheme } from "./theme";
 import { answer, jump, press, slide } from "./touch";
 
 /** 돌려주는 함수는 사이트 안에서 새 쪽이 그려졌을 때 부른다 */
 export function startMotion() {
   engine.roll = roll;
   engine.settle = settleRolls;
-  engine.spread = spreadTheme;
   // 고르기·입력 칸은 리액트보다 먼저(앞 모습을 봐 둔다), 나머지는 리액트 다음에(누른 것을 취소했는지 안다)
   document.addEventListener("click", ({ target }) => {
     if (!(target instanceof Element)) return;

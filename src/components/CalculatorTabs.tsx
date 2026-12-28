@@ -11,6 +11,7 @@ import {
  BarChart3, Calculator, Briefcase, Globe,
  ChevronLeft, ChevronRight,
 } from "lucide-react";
+import "./pay/looks.css";
 
 // 탭 청크 로드 실패는 1초 뒤 1회 재시도(승인 #10 A14) — 그래도 실패하면 홈 HomeClient 의 섬 경계가 이 탭 묶음 자리만 대체.
 const SalaryCalculator = dynamic(() => retryChunkImport(() => import("@/components/SalaryCalculator")));
@@ -221,13 +222,13 @@ export default function CalculatorTabs() {
  return (
  <Suspense fallback={
  <div className="flex items-center gap-2 mb-6">
- <div className="w-11 h-11 rounded-xl bg-secondary motion-safe:animate-pulse" />
+ <div className="w-11 h-11 rounded-xl bg-secondary pay-animate-pulse" />
  <div className="flex-1 flex gap-2 overflow-hidden">
  {[...Array(7)].map((_, i) => (
- <div key={i} className="flex-none h-11 w-28 rounded-xl bg-secondary motion-safe:animate-pulse" />
+ <div key={i} className="flex-none h-11 w-28 rounded-xl bg-secondary pay-animate-pulse" />
  ))}
  </div>
- <div className="w-11 h-11 rounded-xl bg-secondary motion-safe:animate-pulse" />
+ <div className="w-11 h-11 rounded-xl bg-secondary pay-animate-pulse" />
  </div>
  }>
  <CalculatorTabsComponent />

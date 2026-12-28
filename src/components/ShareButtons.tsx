@@ -8,6 +8,7 @@ import { registerPrimary } from "@/lib/shareRegistry";
 import { useSharePageContext } from "@/hooks/useSharePageContext";
 import { resolvePublicShare, resolveResultShareTarget, type ShareMode } from "@/lib/sharePolicy";
 import { createShareRequestGuard, sendShare } from "@/lib/shareTransport";
+import { lateStyles } from "@/lib/lateStyles";
 
 export interface ShareButtonsProps {
   url?: string;
@@ -159,6 +160,7 @@ export default function ShareButtons({
   const place = (event: MouseEvent<HTMLDivElement>) => {
     const button = event.target instanceof Element && event.target.closest("button");
     if (!button) return;
+    lateStyles();
     const row = event.currentTarget.getBoundingClientRect();
     const ads = Array.from(document.querySelectorAll(".ad-container,.google-auto-placed,ins,iframe,[data-affiliate-offer],.coupang-banner-wrapper"), (ad) => ad.getBoundingClientRect());
     const free = (top: number) => !ads.some((ad) => ad.height > 0 && ad.bottom > top && ad.top < top + 80 && ad.right > row.left && ad.left < row.right);
@@ -226,7 +228,7 @@ export default function ShareButtons({
   // 알림은 누른 단추 바로 위에 말풍선으로 뜬다 — 종전에는 줄이 하나 생겨 아래 글과 광고를 밀었다(2026-12-27).
   // 떠 있는 공유 막대는 화면 맨 아래라 막대 안에 그대로 적는다.
   const status = <>
-    {toast && <p key={toast} role="status" aria-live="polite" data-side={note.side || undefined} className={variant === "floating" ? "mt-3 text-sm text-slate-700 dark:text-slate-200" : "ms-note"} style={{ "--at": `${note.at}px` } as CSSProperties}>{toast}</p>}
+    {toast && <p key={toast} role="status" aria-live="polite" data-side={note.side || undefined} className={variant === "floating" ? "mt-3 text-sm text-slate-700 dark:text-slate-200" : "ms-note absolute"} style={{ "--at": `${note.at}px` } as CSSProperties}>{toast}</p>}
     {manual && <div className="mt-3 w-full rounded-xl border border-slate-300 p-3 dark:border-slate-600">
       <label htmlFor={`${panelId}-copy`} className="block text-sm font-semibold mb-2">{en ? "Select and copy the content below" : "아래 내용을 선택해 직접 복사하세요"}</label>
       <textarea id={`${panelId}-copy`} readOnly value={manual} onFocus={(event) => event.currentTarget.select()} rows={3} className="w-full rounded border border-slate-300 bg-white p-2 text-sm text-slate-900 dark:bg-slate-900 dark:text-white" />

@@ -8,16 +8,17 @@ import RowBar, { BARS } from "@/components/stats/RowBar";
 import { OCCUPATIONS_CHECKED_ON, occupations } from "@/data/occupations";
 import { formatManwonShort } from "@/lib/manwonFormat";
 import { rankingByField, shortRankings, type RankedOccupation } from "@/lib/occupationRanking";
+import "./stats/looks.css";
 
 /** 만원 단위 표의 칸 — 1억부터는 '1.9억' */
 const cell = (manwon: number | null) => (manwon === null ? "–" : manwon >= 10_000 ? formatManwonShort(manwon).replace(/원$/, "") : manwon.toLocaleString("ko-KR"));
 
 // 칸이 좁은 표가 많아 넓은 화면에서도 여백을 줄이고(px-1.5), 금액과 '순위'가 갈라지지 않게 한다
 const table =
-  "ms-tight-table w-full [&_:is(td,th)]:px-1.5 [&_:is(td,th)]:text-sm [&_:is(td,th)]:[word-break:keep-all] [&_td]:whitespace-nowrap [&_a]:font-semibold [&_a]:text-blue-600 [&_a]:underline [&_a]:underline-offset-4 dark:[&_a]:text-blue-400 " +
+  "ms-tight-table w-full [&_:is(td,th)]:px-1.5 [&_:is(td,th)]:text-sm [&_:is(td,th)]:[word-break:keep-all] [&_td]:whitespace-nowrap [&_a]:font-semibold [&_a]:text-blue-600 [&_a]:underline wage-a-underline-offset-4 dark:[&_a]:text-blue-400 " +
   "[&_small]:block [&_small]:text-xs [&_small]:font-normal [&_small]:text-gray-500 dark:[&_small]:text-gray-400 " +
-  "[&_tbody_th]:bg-transparent [&_tbody_th]:text-left [&_tbody_th]:font-medium [&_td]:text-right [&_td]:tabular-nums [&_:is(td,th)]:py-2.5 [&_thead_th:nth-child(n+3)]:text-right " +
-  "[&_tr>:first-child]:w-10 [&_tr>:first-child]:text-left [&_tr>:first-child]:text-gray-500 dark:[&_tr>:first-child]:text-gray-400";
+  "[&_tbody_th]:bg-transparent [&_tbody_th]:text-left wage-tbody-th-font-medium [&_td]:text-right [&_:is(td,th)]:py-2.5 " +
+  "wage-tr-first-child-w-10 [&_tr>:first-child]:text-gray-500 dark:[&_tr>:first-child]:text-gray-400";
 const box = "rounded-2xl border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800";
 
 /** 찾는 이름을 크게, 조사에서 쓰는 이름이 다르면 작게 */

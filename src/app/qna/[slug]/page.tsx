@@ -104,7 +104,7 @@ export default async function QnaDetailPage({
  <p className="font-bold text-electric mb-2 text-sm uppercase tracking-wider">
  Key Point
  </p>
- <p className="text-foreground font-bold text-lg leading-relaxed text-navy dark:text-canvas-50">
+ <p className="ms-pens text-foreground font-bold text-lg leading-relaxed text-navy dark:text-canvas-50">
  <PenText>{item.answer.conclusion}</PenText>
  </p>
  </div>

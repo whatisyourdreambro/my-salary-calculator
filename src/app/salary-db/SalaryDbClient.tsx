@@ -14,6 +14,9 @@ import CompanySearch, { type CompanyHit } from "./CompanySearch";
 import { flip } from "@/lib/motion/flip";
 import { matchesSearch } from "@/lib/searchMatch";
 import { formatManwonKorean, formatManwonShortRange } from "@/lib/manwonFormat";
+import "./cards.css";
+import "@/components/list.css";
+import "./looks.css";
 
 /** 목록 카드·검색에 필요한 필드만 담은 경량 인덱스 항목 (서버에서 생성). */
 export interface CompanyIndexItem {
@@ -274,7 +277,7 @@ export default function SalaryDbClient({
  {/* 찾기 칸의 목록이 이 상자 아래로 내려온다 — 자르는 일은 배경 그림만. overflow-hidden 은 자동 광고가 기억하는 경로라 지우지 않고 뒤의 overflow-visible 이 이긴다 */}
  <section className="relative pt-28 pb-14 overflow-hidden overflow-visible text-center">
  <div className="absolute inset-0 overflow-hidden -z-10">
- <div className="absolute inset-0 bg-gradient-to-br from-canvas via-white to-indigo-50" />
+ <div className="absolute inset-0 bg-gradient-to-br from-canvas via-white firm-indigo-50" />
  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/15 rounded-full blur-[120px]" />
  </div>
 
@@ -331,7 +334,7 @@ export default function SalaryDbClient({
  </nav>
 
  {/* 모바일 전용 sticky 검색 — 스크롤해도 재검색 쉽게 */}
- <div className="md:hidden sticky top-16 z-30 -mx-4 px-4 py-2.5 mb-4 bg-canvas/95 backdrop-blur-md border-b border-canvas-200">
+ <div className="md:hidden sticky top-16 z-30 -mx-4 px-4 py-2.5 mb-4 firm-canvas-95 backdrop-blur-md border-b border-canvas-200">
  <div className="relative">
  <Search
  className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-faint-blue pointer-events-none"
@@ -367,8 +370,8 @@ export default function SalaryDbClient({
 
  {/* Tier 필터 + 신입 연봉 정렬 — 휴대폰에서는 칩이 한 줄로 옆으로 밀리고(종전 세 줄), 그 아래 줄에 남은 회사 수와 정렬이 있다.
  이 묶음의 높이는 어느 폭에서도 종전보다 크지 않다(아래 카드 사이에 광고가 있다, 2026-12-27 실측). */}
- <div id="company-list" className="scroll-mt-36 min-[690px]:scroll-mt-24 mb-2 min-[690px]:mb-[18px] min-[690px]:flex min-[690px]:items-center min-[690px]:gap-2">
- <div role="group" aria-label="기업 분류로 고르기" className="ms-chip-row min-[690px]:!m-0 min-[690px]:!flex-wrap min-[690px]:!overflow-visible min-[690px]:!p-0">
+ <div id="company-list" className="scroll-mt-36 firm-min-690px-scroll-mt-24 mb-2 min-[690px]:mb-[18px] min-[690px]:flex min-[690px]:items-center min-[690px]:gap-2">
+ <div role="group" aria-label="기업 분류로 고르기" className="ms-chip-row min-[690px]:!m-0 firm-min-690px-flex-wrap min-[690px]:!p-0">
  {(
  ["all", "conglomerate", "unicorn", "startup", "foreign", "public"] as const
  ).map((t) => {
@@ -384,7 +387,7 @@ export default function SalaryDbClient({
  // 고른 것을 다시 누르면 전체로 돌아간다
  onClick={() => glide(() => setTierFilter(active ? "all" : t))}
  aria-pressed={active}
- className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-bold transition-colors min-[690px]:min-h-9 min-[690px]:text-xs ${
+ className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border firm-px-3-5 text-[13px] font-bold transition-colors min-[690px]:min-h-9 min-[690px]:text-xs ${
  active
  ? "border-electric bg-electric text-white"
  : "border-canvas-200 bg-white text-muted-blue hover:border-electric hover:text-electric"
@@ -394,7 +397,7 @@ export default function SalaryDbClient({
  <span className={active ? "text-white/80" : "text-faint-blue"}>
  {count.toLocaleString("ko-KR")}
  </span>
- {active && t !== "all" && <X className="h-3.5 w-3.5" aria-label="지우기" />}
+ {active && t !== "all" && <X className="firm-clear h-3.5 w-3.5" aria-label="지우기" />}
  </button>
  );
  })}
@@ -407,7 +410,7 @@ export default function SalaryDbClient({
  type="button"
  onClick={() => glide(() => setSortByEntry((v) => !v))}
  aria-pressed={sortByEntry}
- className={`inline-flex min-h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-bold transition-colors min-[690px]:text-xs ${
+ className={`inline-flex min-h-11 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border firm-px-3-5 text-[13px] font-bold transition-colors sm:min-h-9 min-[690px]:text-xs ${
  sortByEntry
  ? "border-electric bg-electric text-white"
  : "border-canvas-200 bg-white text-muted-blue hover:border-electric hover:text-electric"

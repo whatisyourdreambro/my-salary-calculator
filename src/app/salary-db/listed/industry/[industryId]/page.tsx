@@ -51,6 +51,7 @@ import { GuideMidAd, CalcResultAd } from "@/components/AdPlacement";
 import CitationCopyButton from "@/components/CitationCopyButton";
 import { Medal, RowBar } from "@/components/motion/RowBar";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import "../../../looks.css";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -67,7 +68,7 @@ type Props = { params: Promise<{ industryId: string }> };
  * 줄 뒤의 막대는 이 업종 1위(top, 적지 않으면 첫 줄)가 가득이고, 1~3위는 메달이다 — 메달은 줄 높이(35px) 안의 20px 원이다(2026-12-27).
  */
 function IndustryRankTable({ rows, top = rows[0].avgSalaryManwon, caption = "평균연봉 순위와 신입 연봉 어림" }: { rows: RankingRow[]; top?: number; caption?: string }) {
-  const text = "text-xs leading-5 min-[360px]:text-[13px] min-[390px]:text-sm sm:text-[15px]";
+  const text = "text-xs leading-5 min-[360px]:text-[13px] firm-min-390px-text-sm";
   const name = "flex min-h-[34px] items-center px-1.5 py-0.5 leading-[15px] sm:px-3";
   return (
     <div className="ms-bars overflow-hidden rounded-2xl border border-canvas-200 bg-white">

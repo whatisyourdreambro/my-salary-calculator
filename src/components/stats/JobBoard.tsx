@@ -6,12 +6,14 @@
 //    자료를 다시 받지 않고 처음 만질 때 그 표에서 한 번 읽는다.
 //  - 줄 수와 줄 높이가 늘 같아(열 칸) 무엇을 골라도 아래 광고가 움직이지 않는다. 남은 줄은 새 자리로 미끄러지고 새 줄은 떠오른다.
 //  - 줄마다 밑줄 자리의 막대가 중위 연봉의 크기다. 길이의 기준은 언제나 전체 1위라 분야를 바꿔도 서로 견줄 수 있다.
-import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { Search, X } from "lucide-react";
 import Link from "@/components/AppLink";
-import { flip } from "@/lib/motion/flip";
+import { glide, warmGlide } from "@/lib/motion/glide";
 import styles from "./stats.module.css";
+import "@/components/motion/rows.css";
+import "./looks.css";
 
 export interface JobRow {
   /** 조사에서 쓰는 이름 — 줄을 구별한다 */
@@ -62,6 +64,7 @@ export default function JobBoard({ title, note, top, fields, total, caption, mod
   const [query, setQuery] = useState("");
   const [found, setFound] = useState(total);
   const body = useRef<HTMLTableSectionElement>(null);
+  useEffect(warmGlide, []);
   const all = useRef<Map<number, JobRow[]> | null>(null);
   const read = () => (all.current ??= readRows());
   const picked = fields.find((item) => item.id === field);
@@ -69,7 +72,7 @@ export default function JobBoard({ title, note, top, fields, total, caption, mod
   const said = searching ? `‘${query.trim()}’(으)로 찾은 직업 ${found}개` : picked ? `${picked.name} 직업 ${picked.count}개 가운데 중위 연봉이 높은 ${rows.length}개` : caption;
 
   const show = (next: JobRow[], count: number, state: () => void) =>
-    flip(body.current, () => flushSync(() => { state(); setRows(next.slice(0, SIZE)); setFound(count); }));
+    glide(body.current, () => flushSync(() => { state(); setRows(next.slice(0, SIZE)); setFound(count); }));
   const pick = (id: number | null) => {
     const next = id === null ? top : read().get(id) ?? [];
     show(next, id === null ? total : next.length, () => { setField(id); setQuery(""); });
@@ -101,7 +104,7 @@ export default function JobBoard({ title, note, top, fields, total, caption, mod
           <label htmlFor="job-find" className="sr-only">직업 이름으로 찾기</label>
           <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 dark:text-gray-400" />
           <input id="job-find" type="text" enterKeyHint="search" autoComplete="off" value={query} onChange={(event) => search(event.target.value)} placeholder="직업 이름으로 찾기"
-            className="h-11 w-full rounded-xl border border-gray-300 bg-white pl-10 pr-11 text-base text-gray-900 placeholder:text-gray-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-400" />
+            className="h-11 w-full rounded-xl border border-gray-300 bg-white pl-10 pr-11 text-base text-gray-900 placeholder:text-muted-foreground dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
           {query && (
             <button type="button" onClick={() => { search(""); document.getElementById("job-find")?.focus(); }} aria-label="지우기" className="absolute right-0 top-0 grid h-11 w-11 place-items-center rounded-xl text-gray-600 dark:text-gray-300">
               <X aria-hidden="true" className="h-[18px] w-[18px]" />
@@ -111,7 +114,7 @@ export default function JobBoard({ title, note, top, fields, total, caption, mod
         <div role="group" aria-label="분야 고르기" className={`${styles.rail} -mx-4 px-4 sm:mx-0 sm:px-0`}>
           {[{ id: null, name: "전체" }, ...fields].map(({ id, name }) => (
             <button key={name} type="button" aria-pressed={!searching && field === id} onClick={(event) => { pick(id); event.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); }}
-              className="min-h-11 shrink-0 whitespace-nowrap rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold text-gray-700 transition-colors aria-pressed:border-blue-600 aria-pressed:bg-blue-600 aria-pressed:text-white dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:aria-pressed:border-blue-600 dark:aria-pressed:bg-blue-600 dark:aria-pressed:text-white">
+              className="min-h-11 shrink-0 whitespace-nowrap rounded-xl border border-gray-300 bg-white px-3 text-sm font-semibold text-gray-700 transition-colors wage-blue-600 aria-pressed:text-white dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:aria-pressed:border-blue-600 dark:aria-pressed:bg-blue-600 dark:aria-pressed:text-white">
               {name}
             </button>
           ))}
@@ -136,7 +139,7 @@ export default function JobBoard({ title, note, top, fields, total, caption, mod
                 <span className={row.name.length > 8 ? "line-clamp-2 break-keep text-xs leading-[15px] [overflow-wrap:anywhere] max-[359px]:line-clamp-1" : "block truncate"}>
                   {row.href ? <Link href={row.href} className={`underline decoration-gray-300 hover:text-blue-600 dark:decoration-gray-600 ${row.name.length > 8 ? "underline-offset-2" : "underline-offset-4"}`}>{row.name}</Link> : row.name}
                 </span>
-                <i aria-hidden="true" className={styles.gauge}><i /></i>
+                <i aria-hidden="true" className="ms-gauge"><i /></i>
               </th>
               <td role="cell" className="col-start-2 font-bold tabular-nums text-blue-600 min-[360px]:col-start-3 dark:text-blue-400">{row.pay}</td>
             </tr>

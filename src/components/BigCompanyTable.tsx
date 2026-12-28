@@ -10,6 +10,7 @@ import { Medal, RowBar } from "@/components/motion/RowBar";
 import SoftBreak from "@/components/SoftBreak";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import type { BigCompanyRow } from "@/lib/salary-data/bigCompanyRanking";
+import "../app/salary-db/looks.css";
 
 /** 본 쪽 1~30위 표의 tbody id — 마지막 광고 아래의 거르기가 이 줄들을 베껴 쓴다 */
 export const BIG_TOP_ROWS_ID = "big-top-rows";
@@ -26,7 +27,7 @@ interface Props {
 }
 
 export default function BigCompanyTable({ rows, caption, top, bodyId }: Props) {
-  const amount = "whitespace-nowrap py-[9px] text-right text-xs leading-5 tabular-nums min-[360px]:text-[13px] min-[390px]:text-sm sm:text-[15px]";
+  const amount = "whitespace-nowrap py-[9px] text-right text-xs leading-5 tabular-nums min-[360px]:text-[13px] firm-min-390px-text-sm";
   const head = "py-3 text-xs font-bold";
   return (
     <table data-ms-still="" className="w-full text-left">

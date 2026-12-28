@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import TableTools from "@/components/TableTools";
 import LateScenes from "@/components/motion/LateScenes";
 import { readingMarks } from "@/lib/readingMarks";
+import "@/components/guides/article.css";
 
 const PROSE_CLASS = `prose prose-lg max-w-none
  prose-headings:font-bold prose-headings:tracking-tight prose-headings:scroll-mt-28

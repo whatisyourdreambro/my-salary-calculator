@@ -2,6 +2,7 @@
 // 서버가 다 그려 보내므로 스크립트가 없어도 보이고, 화면에 들어올 때 위에서부터 하나씩 달려 나온다(data-ms-scene, scene.ts).
 // 막대는 0원에서 시작한다 — 길이의 비율이 곧 금액의 비율이다.
 import { vars } from "@/components/motion/RowBar";
+import "./bars.css";
 
 export interface IndustryBar {
   /** 업종 한글 이름 */

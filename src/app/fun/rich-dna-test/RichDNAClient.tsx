@@ -10,6 +10,7 @@ import Trail from "@/components/play/Trail";
 import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
+import "./rich-dna-test.css";
 
 const questions = [
  {
@@ -143,7 +144,7 @@ export default function RichDNAClient() {
  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/15 rounded-full blur-[120px] -z-10" />
 
  <div className="max-w-4xl mx-auto px-4">
- <div className="inline-flex items-center justify-center w-20 h-20 rounded-[24px] bg-primary/30 border border-primary/50 mb-6 shadow-md">
+ <div className="inline-flex items-center justify-center w-20 h-20 rounded-[24px] bg-primary/30 border dna-primary-50 mb-6 shadow-md">
  <Gem className="w-10 h-10 text-primary" />
  </div>
  <h1 className="text-4xl font-black tracking-tight text-navy sm:text-6xl mb-4">

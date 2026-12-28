@@ -1,0 +1,29 @@
+/* Amounts and their parts (home, calculators, salary pages): colours, split bars that are dealt out, digits on drums. Loaded by Meter.tsx and Reels.tsx. */
+/* Colours of one month's pay (src/lib/payParts.ts). Measured in both themes: neighbours stay ΔE 15 apart with every kind of
+   colour vision, and 3:1 against the card. The order of the parts belongs to that check. */
+:root { --pay-net: #0145f2; --pay-pension: #0899aa; --pay-health: #5b9a0c; --pay-work: #9a55e0; --pay-tax: #e8590c; }
+.dark { --pay-net: #4c80ff; --pay-pension: #12a0b0; --pay-health: #74a31e; --pay-work: #a877ee; --pay-tax: #ec6a2c; }
+/* A split bar that is dealt out: the first part runs in, the others follow one by one; afterwards all of them glide with the value.
+   --ms-wait (ms) starts it later. <SplitBar pour /> */
+.ms-split[data-ms-pour] { background: none; }
+.ms-split[data-ms-pour] > span + span { clip-path: inset(0 calc((1 - var(--v, 0)) * 100%) 0 calc(var(--from, 0) * 100% + 2px) round var(--l) var(--r) var(--r) var(--l)); }
+@keyframes ms-pour { from { clip-path: inset(0 calc((1 - var(--from, 0)) * 100%) 0 calc(var(--from, 0) * 100%) round var(--l) var(--r) var(--r) var(--l)); } }
+.ms-split[data-ms-pour] > span { animation: ms-pour 300ms var(--motion-ease) calc(var(--ms-wait, 0ms) + 540ms + var(--ms-i, 0) * 90ms) backwards; }
+.ms-split[data-ms-pour] > :first-child { animation-duration: 720ms; animation-delay: var(--ms-wait, 0ms); }
+/* A figure on drums: every digit turns to its next value (src/components/motion/Reels.tsx). The drums are drawn here; the text for
+   readers, search and screen readers lies beside them. While data-wait is set (not seen yet) every drum stands on 0. */
+.ms-reels { display: inline-flex; height: 1.25em; line-height: 1.25; overflow: hidden; white-space: pre; font-variant-numeric: tabular-nums; user-select: none; }
+.ms-reels > * { font-style: normal; font-weight: inherit; }
+.ms-reels > i::before { content: "0\a 1\a 2\a 3\a 4\a 5\a 6\a 7\a 8\a 9"; display: block; white-space: pre; transform: translateY(calc(var(--d, 0) * -10%)); transition: transform calc(520ms + var(--p, 0) * 70ms) var(--motion-ease); }
+[data-wait] .ms-reels > i::before { transform: none; }
+/* A digit that was not there before comes up from 0. */
+@keyframes ms-reel-in { from { transform: none; } }
+.ms-reels > i::before { animation: ms-reel-in calc(620ms + var(--p, 0) * 90ms) var(--motion-ease) backwards; }
+[data-wait] .ms-reels > i::before, [data-on] .ms-reels > i::before { animation: none; }
+/* While a slider is held the drums keep up with the finger, so the answer can be read. Holding the slider makes its box :active too
+   (a :has() here cost every page 25 ms of style work at load). */
+[data-ms-live]:active .ms-reels > i::before { transition-duration: 160ms; }
+/* What is off the screen changes without moving (src/hooks/useRest.ts), so never more than a handful of things run at once. */
+[data-rest] :is(.ms-reels > i, .ms-split > span, .ms-fill), [data-rest] .ms-reels > i::before { transition: none; animation: none; }
+/* On paper nothing waits to be seen. */
+@media print { [data-wait] .ms-reels > i::before { transform: translateY(calc(var(--d, 0) * -10%)); } }

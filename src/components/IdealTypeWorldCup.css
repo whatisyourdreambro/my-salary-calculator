@@ -1,0 +1,11 @@
+/* IdealTypeWorldCup.tsx: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.cup-e0a100 { @apply text-[#e0a100]; }
+.cup-drop-shadow-2xl { @apply drop-shadow-2xl; }
+.cup-primary-50 { @apply via-primary/50 to-primary/80; }
+.cup-shadow-primary-25 { @apply hover:shadow-primary/25; }
+.cup-border-background { @apply border-background; }
+.cup-primary-20 { @apply from-primary/20 to-blue-600/5; }
+.cup-red-500-15 { @apply from-red-500/15 to-red-600/5; }
+.cup-text-4xl { @apply md:text-4xl; }
+.cup-background-60 { @apply bg-background/60; }
+.cup-py-3 { @apply md:py-3 md:text-base; }

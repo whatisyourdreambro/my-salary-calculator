@@ -1,4 +1,5 @@
 // 읽는 글의 형광펜·막대 표시(src/lib/readingMarks.ts, 2026-12-27) — 글자를 바꾸지 않고, 고른 곳이 말이 되는지 본다.
+import { readdirSync, readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -13,6 +14,15 @@ const plain = (html: string) => html.replace(/<[^>]*>/g, "");
 const tagsOf = (html: string) => html.replace(/<i class="ms-cell-bar"[^>]*><\/i>/g, "").replaceAll(' data-ms-pen=""', "").replaceAll(' data-ms-bars=""', "");
 
 describe("한 줄 글의 금액", () => {
+  it("형광펜 조각이 든 문단은 1px 넓다 — 조각마다 폭이 1/64px 씩 올림되어, 꼭 맞던 줄이 넘치면 아래 광고가 한 줄 내려간다", () => {
+    const uses = readdirSync("src", { recursive: true, encoding: "utf8" })
+      .filter((file) => file.endsWith(".tsx") && !file.includes("PenText"))
+      .flatMap((file) => [...readFileSync(`src/${file}`, "utf8").matchAll(/<(\w+)([^<>]*)>\s*<Pen(?:Text|Marks)\b/g)].map((m) => [file.replaceAll("\\", "/"), m[2]]));
+    expect(uses.length).toBeGreaterThanOrEqual(6);
+    for (const [file, attributes] of uses) expect(attributes, file).toMatch(/className="[^"]*\bms-pens\b/);
+    expect(readFileSync("src/components/guides/article.css", "utf8")).toContain(".ms-pens, .prose > :is(p, ul, ol, blockquote) { margin-inline-end: -1px; }");
+  });
+
   it("금액과 비율을 단위까지 통째로 짚고, 날짜·사람 수·낱말 속 숫자는 짚지 않는다", () => {
     expect(hits("사무직 사원급 4,135만·대리 5,404만·과장 7,546만·부장 9,255만원(2024년 추정).")).toEqual(["4,135만", "5,404만", "7,546만", "9,255만원"]);
     expect(hits("현대로템 1억 2,000만원, 매출 3조 5,000억원, 지급률 150~200%")).toEqual(["1억 2,000만원", "3조 5,000억원", "150~200%"]);

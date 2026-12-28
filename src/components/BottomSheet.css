@@ -1,0 +1,6 @@
+/* A sheet that comes up from the lower edge and goes back down (src/components/BottomSheet.tsx). */
+@keyframes ms-sheet-in { from { translate: 0 100%; } to { translate: none; } }
+.ms-sheet { animation: ms-sheet-in 340ms var(--motion-ease) backwards; }
+.ms-sheet[data-leaving] { translate: 0 100%; transition: translate 200ms ease-in; pointer-events: none; }
+.ms-shade { animation: page-fade-in 200ms ease-out backwards; }
+.ms-shade[data-leaving] { opacity: 0; transition: opacity 200ms ease-in; pointer-events: none; }

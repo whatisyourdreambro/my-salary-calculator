@@ -21,6 +21,7 @@ import TaxAssumptions from "@/components/calc/TaxAssumptions";
 import { SplitBar } from "@/components/motion/Meter";
 import NumberInput from "@/components/NumberInput";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
+import "./looks.css";
 
 // 지급 방식 — 신 체계(2026-09-16 가결)·구 체계(2025년분까지)·주식 100% 선택권.
 // 세 방식 모두 항상 계산하고 토글은 "어느 쪽을 크게 보여줄지"만 결정한다.
@@ -387,7 +388,7 @@ export default function SkHynixBonusClient() {
             )}
           </p>
           <SplitBar pour className="h-3.5" parts={timeline.map((row, i) => ({ label: `${row.when} ${row.what}`, value: row.amount, color: WHEN_COLORS[payoutMode === "stock100" ? i + 1 : payoutMode === "old" && i > 0 ? i + 1 : i] }))} />
-          <ul data-ms-still="" className="mt-1.5 min-[560px]:grid min-[560px]:grid-cols-2 min-[560px]:gap-x-8 lg:block">
+          <ul data-ms-still="" className="ms-when mt-1.5 min-[560px]:grid min-[560px]:grid-cols-2 min-[560px]:gap-x-8 lg:block">
             {timeline.map((row, i) => (
               <li key={row.when + row.what} className="flex items-center gap-2.5 py-1 text-sm leading-5">
                 <i aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: WHEN_COLORS[payoutMode === "stock100" ? i + 1 : payoutMode === "old" && i > 0 ? i + 1 : i] }} />

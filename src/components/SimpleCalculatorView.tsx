@@ -38,6 +38,7 @@ import ResultPicture from "@/components/calc/ResultPicture";
 import Slider from "@/components/calc/Slider";
 import NumberInput from "@/components/NumberInput";
 import { compactKo, readBack, room } from "@/lib/moneyWords";
+import "@/components/calc/answer.css";
 
 interface Props {
  slug: string;
@@ -338,13 +339,13 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  <Calculator className="w-4 h-4 text-electric" />
  내 조건 입력
  </h2>
- <div className="mb-5 flex items-center justify-between gap-3 text-sm leading-6 text-muted-foreground max-[359px]:mb-4">
- <p>{touched && !inputsAreDefault ? "내 조건으로 계산하고 있습니다." : intro}</p>
+ <div className="mb-4 flex items-center justify-between gap-3 text-sm leading-6 text-muted-foreground">
+ <p>{touched && !inputsAreDefault ? "내 조건으로 계산했습니다." : intro}</p>
  {touched && !inputsAreDefault && <button type="button" onClick={reset} className="-my-2.5 -mr-2 min-h-11 shrink-0 rounded-lg px-2 font-bold text-link">예시 값으로</button>}
  </div>
  {/* 칸을 만지기 직전의 답을 적어 둔다 — "11만원 늘었어요"의 기준 */}
  <div onFocusCapture={() => { if (resultValid) setBefore(result); }} onPointerDownCapture={() => { if (resultValid) setBefore(result); }}
- className={`grid gap-x-6 gap-y-7 ${calc.fields.length > 1 ? "min-[540px]:grid-cols-2 min-[540px]:items-end" : ""}`}>
+ className={`grid gap-x-6 gap-y-7 ${calc.fields.length > 1 ? "min-[528px]:grid-cols-2 min-[528px]:items-end" : ""}`}>
  {calc.fields.map((field, index) => {
  const { name, label, suffix, min, max, hint, scale } = field;
  const id = `${fieldIdPrefix}${name}`, raw = rawInputs[name] ?? "";

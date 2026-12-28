@@ -7,6 +7,7 @@ import { getJobPayGuide } from "@/data/jobPay";
 import type { JobPayGuide as Guide } from "@/data/jobPay";
 import { jobPayMonthlyNet } from "@/lib/jobPayNet";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import "./stats/looks.css";
 
 /** 세후 월급 아래 계산 기준 한 줄 */
 function netBasis(pension: Guide["publicPension"]): string {
@@ -41,7 +42,7 @@ export default function JobPayGuide({ jobId, jobName }: { jobId: string; jobName
             </p>
           ))}
           {block.rows && (
-            <dl className="mt-3 divide-y divide-gray-100 rounded-xl border border-gray-100 text-sm dark:divide-gray-700 dark:border-gray-700">
+            <dl className="mt-3 divide-y wage-divide-gray-100 rounded-xl border border-gray-100 text-sm dark:divide-gray-700 dark:border-gray-700">
               {block.rows.map(([name, value]) => (
                 <div key={name} className="flex flex-wrap justify-between gap-x-4 gap-y-1 px-4 py-3">
                   <dt className="text-gray-600 dark:text-gray-300">{name}</dt>
@@ -56,7 +57,7 @@ export default function JobPayGuide({ jobId, jobName }: { jobId: string; jobName
       {guide.netExamples && guide.netExamples.length > 0 && (
         <div className="mt-6">
           <h3 className="text-base font-bold text-gray-900 dark:text-white">세후 월급으로 보면</h3>
-          <dl className="mt-3 divide-y divide-gray-100 rounded-xl border border-gray-100 text-sm dark:divide-gray-700 dark:border-gray-700">
+          <dl className="mt-3 divide-y wage-divide-gray-100 rounded-xl border border-gray-100 text-sm dark:divide-gray-700 dark:border-gray-700">
             {guide.netExamples.map((example) => (
               <div key={example.label} className="flex flex-wrap justify-between gap-x-4 gap-y-1 px-4 py-3">
                 <dt className="text-gray-600 dark:text-gray-300">

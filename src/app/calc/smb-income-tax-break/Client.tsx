@@ -168,7 +168,7 @@ export default function SmbTaxBreakClient() {
         <AnswerHead dense id="smb-saved" label="연간 세금 절감액 (소득세 + 지방소득세)" live="한 해 절감" text={`${fmt(r.savedAnnualTotal)}원`} sub={`감면율 ${Math.round(r.rate * 100)}% · 감면기간 ${r.years}년${r.reductionCapped ? " · 한도 200만원 적용" : ""}`} />
         {/* 감면이 없었다면 냈을 세금 가운데 줄어드는 몫 */}
         <div className="bg-white px-6 pt-4 dark:bg-canvas-900"><SplitBar pour className="h-3" parts={[{ label: "감면되는 세금", value: Math.max(0, r.finalTaxWithout - r.finalTaxWith), color: "var(--pay-net)" }, { label: "그래도 내는 세금", value: r.finalTaxWith, color: "var(--pay-tax)" }]} /></div>
-        <div className="bg-white dark:bg-canvas-900 px-6 py-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <div className="bg-white dark:bg-canvas-900 px-6 py-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
           {rows.map((row) => (
             <div key={row.label} className="flex items-baseline justify-between gap-3 border-b border-canvas-100 dark:border-canvas-800 pb-2">
               <div>

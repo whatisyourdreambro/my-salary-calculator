@@ -4,6 +4,7 @@ import { Brain, Gamepad2, Star, Zap } from 'lucide-react';
 import PickOne from '@/components/play/PickOne';
 import { buildPageMetadata } from '@/lib/seo';
 import { GuideMidAd } from '@/components/AdPlacement';
+import "./fun.css";
 
 export const metadata: Metadata = buildPageMetadata({
  title: '직장인 심심풀이 테스트·게임 20여 종 무료 모음 | 머니샐러리 FUN',
@@ -47,7 +48,7 @@ const FunCard = ({
  <h3 className={`mb-1 break-keep font-bold tracking-tight text-navy transition-colors duration-200 group-hover:text-electric ${featured ? 'text-xl md:text-3xl' : 'text-base leading-6 md:text-lg'}`}>
  {title}
  </h3>
- <p className={`break-keep font-medium text-muted-blue ${featured ? 'text-sm leading-6 md:text-base' : 'text-[13px] leading-5 md:text-sm'}`}>
+ <p className={`break-keep font-medium text-muted-blue ${featured ? 'text-sm leading-6 fun-text-base' : 'text-[13px] leading-5 fun-text-sm'}`}>
  {description}
  </p>
  </div>
@@ -64,10 +65,10 @@ export default function FunLabPage() {
  <Zap className="w-4 h-4" />
  직장인 심심풀이 라이브러리
  </div>
- <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-navy mb-3 tracking-tight">
+ <h1 className="text-4xl sm:text-5xl fun-text-7xl font-black text-navy mb-3 tracking-tight">
  FUN <span className="text-electric">LAB</span>
  </h1>
- <p className="text-faint-blue text-lg md:text-xl max-w-2xl mx-auto font-medium">
+ <p className="text-faint-blue text-lg fun-text-xl max-w-2xl mx-auto font-medium">
  당신의 직장 생활을 더 즐겁게.<br />
  잠시 쉬어가며 부자 DNA를 깨워보세요.
  </p>

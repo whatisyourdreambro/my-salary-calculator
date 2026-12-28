@@ -13,6 +13,7 @@ import PayRing from "@/components/pay/PayRing";
 import { useRest } from "@/hooks/useRest";
 import type { HomePay } from "@/lib/homePay";
 import { payGroups } from "@/lib/payParts";
+import "./looks.css";
 
 interface PayPreviewProps {
   pay: HomePay;
@@ -46,7 +47,7 @@ export default function PayPreview({ pay, raiseLabel, monthlyGain, onRaise, inva
   return (
     <div ref={box} data-wait={stage === "wait" ? "" : undefined} data-on={stage === "wait" ? undefined : stage}
       onTransitionEnd={() => { if (stage === "first") setStage(""); }}
-      className="bg-white rounded-3xl border border-canvas shadow-sm p-5 flex flex-col items-stretch justify-center min-h-[280px] gap-3 max-[343px]:px-3 sm:px-8 lg:h-full lg:gap-7 lg:px-10">
+      className="bg-white rounded-3xl border border-canvas shadow-sm p-5 flex flex-col items-stretch justify-center min-h-[280px] gap-3 pay-max-343px-px-3 lg:h-full lg:gap-7">
       {invalidReason ? <p className="break-keep text-center text-sm font-semibold leading-6 text-muted-foreground">{invalidReason}</p> : <>
         <div className="flex items-center justify-center gap-4 sm:gap-10 lg:flex-col lg:gap-7">
           <PayRing parts={payGroups(pay)} className="w-[7.25rem] min-[360px]:w-36 lg:w-64">
@@ -56,7 +57,7 @@ export default function PayPreview({ pay, raiseLabel, monthlyGain, onRaise, inva
               <span className="text-xs font-bold min-[360px]:text-sm lg:text-lg">만원</span>
             </span>
           </PayRing>
-          <ul className="min-w-0 flex-1 space-y-2.5 sm:max-w-xs lg:w-full lg:max-w-sm lg:flex-none lg:space-y-3.5">
+          <ul className="min-w-0 flex-1 space-y-2.5 sm:max-w-xs lg:w-full lg:max-w-sm lg:flex-none pay-space-y-3-5">
             {payGroups(pay).map((part) => (
               <li key={part.key} className="flex items-center justify-between gap-2 text-sm">
                 <span className="flex items-center gap-2 whitespace-nowrap font-medium text-muted-foreground">

@@ -12,6 +12,7 @@ import {
 } from "@/data/bonusSeason2027";
 import { calcBonusNet } from "@/lib/bonusTaxCalc";
 import { INSURANCE_RATES_2027 } from "@/lib/taxConstants2027";
+import "@/components/guides/article.css";
 
 const man = (won: number) => `${Math.round(won / 10_000).toLocaleString("ko-KR")}만원`;
 /** 연봉 6,000만원인 사람이 성과급(세전)을 받을 때 남는 돈 — 2027년 요율, 본인 1명 */

@@ -16,6 +16,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ShareSection from "@/components/ShareSection";
 // 부활 팩 P2-A (운영자 승인 2026-08-31) — 유일한 무광고 색인 페이지 0→2유닛
 import { GuideMidAd, HomeTopAd } from "@/components/AdPlacement";
+import "@/components/guides/cards.css";
 
 export const dynamic = "force-static";
 

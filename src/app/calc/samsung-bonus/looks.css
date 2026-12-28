@@ -1,0 +1,22 @@
+/* The Samsung calculators: looks that no other page has, one class for the utilities of one element. They stay out of the sheet that every page waits
+   for (globals.css). A class of the site itself (text-navy, bg-card …) cannot be used with @apply here. */
+.sim-grid-cols-7 { @apply grid-cols-7; }
+.sim-scale-1-01 { @apply hover:scale-[1.01]; }
+.sim-divide-x { @apply divide-x; }
+.sim-grid-cols-1fr-auto { @apply max-sm:grid-cols-[1fr_auto]; }
+.sim-electric-40 { @apply hover:border-electric/40; }
+.sim-amber-400 { @apply border-amber-400; }
+.sim-amber-500 { @apply bg-amber-500; }
+.sim-amber-500-2 { @apply bg-amber-500 text-[#111827]; }
+.sim-canvas-300 { @apply bg-canvas-300; }
+.sim-grid-cols-60px-1fr-1fr { @apply grid-cols-[60px_1fr_1fr_1fr]; }
+.sim-amber-300 { @apply border-amber-300 focus:border-amber-500; }
+.sim-emerald-300 { @apply border-emerald-300 focus:border-emerald-500; }
+.sim-electric-5 { @apply from-electric-5 to-electric-10; }
+.sim-grid-cols-1fr-auto-1fr { @apply grid-cols-[1fr_auto_1fr_1fr_auto]; }
+.sim-bg-faint-blue-40 { @apply bg-faint-blue/40; }
+.sim-amber-300-2 { @apply border-amber-300; }
+.sim-grid-cols-1fr-1-4fr { @apply sm:grid-cols-[1fr_1.4fr]; }
+.sim-focus-inset-color-curr { @apply [--focus-inset-color:currentColor]; }
+.sim-grid-cols-1fr-320px { @apply lg:grid-cols-[1fr_320px]; }
+.sim-translate-y-40 { @apply translate-y-[-40%]; }

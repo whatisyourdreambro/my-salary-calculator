@@ -7,12 +7,13 @@ import { Hash, Sparkles, ArrowRight, ChevronDown } from "lucide-react";
 import type { GlossaryItem } from "@/data/glossaryData";
 import { toGlossarySlug } from "@/data/glossaryData";
 import ShareTermButton from "./ShareTermButton";
+import "./glossary.css";
 
 export default function GlossaryCard({ item }: { item: GlossaryItem }) {
   const Icon = item.icon;
   return (
-    <div className="group relative bg-card/50 backdrop-blur-sm border border-border/50 rounded-3xl p-5 sm:p-6 hover:shadow-2xl hover:shadow-primary/5 hover:border-primary/30 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 overflow-hidden flex flex-col h-full">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+    <div className="group relative bg-card/50 backdrop-blur-sm border border-border/50 rounded-3xl p-5 sm:p-6 term-shadow-2xl hover:border-primary/30 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 overflow-hidden flex flex-col h-full">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 term-via-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
       <div className="relative z-10 flex-1">
         <div className="mb-3 flex items-start gap-3">
@@ -33,7 +34,7 @@ export default function GlossaryCard({ item }: { item: GlossaryItem }) {
         </p>
 
         {/* 세 줄까지 — 아래 칸을 펴면 끝까지 보인다. 종전에는 손가락이 닿기만 해도 글이 늘어나 누르려던 것이 밀려났다 */}
-        <p className="text-base text-foreground/80 leading-relaxed mb-3 line-clamp-3 group-has-[details[open]]:line-clamp-none">
+        <p className="text-base term-foreground-80 leading-relaxed mb-3 line-clamp-3 group-has-[details[open]]:line-clamp-none">
           {item.content}
         </p>
       </div>

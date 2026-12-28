@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createElement, type AnchorHTMLAttributes } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { siteCss } from "./siteCss";
 
 vi.mock("@/components/AppLink", () => ({ default: ({ prefetch, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { prefetch?: boolean }) => (void prefetch, createElement("a", props)) }));
 vi.mock("@/components/AdPlacement", () => ({ HomeTopAd: () => null, InArticleAd: () => null, GuideMidAd: () => null, MultiplexAd: () => null }));
@@ -152,7 +153,7 @@ describe("Q&A", () => {
     expect(source).not.toMatch(/transition-\[grid-template-rows\]|transition-all duration-300 overflow-hidden/);
     expect(source).toContain("isActive={openSlug === item.slug}");
     expect(source).toContain('window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: "instant" })');
-    expect(read("src/app/globals.css")).toMatch(/\[aria-expanded="true"\] \.ms-qa > :last-child \{ transform: none; \}/);
+    expect(siteCss).toMatch(/\[aria-expanded="true"\] \.ms-qa > :last-child \{ transform: none; \}/);
   });
 });
 

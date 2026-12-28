@@ -4,12 +4,13 @@ import { ArrowRight } from "lucide-react";
 import type { GuideCardMeta } from "@/lib/guidesData";
 import { formatGuideDate, getGuideModifiedDate } from "@/lib/guideDates";
 import { guideLook } from "@/lib/guideLooks";
+import "./cards.css";
 
 export default function GuideListingCard({ guide, locale = "ko", featured = false, mark, lit }: {
   guide: GuideCardMeta; locale?: "ko" | "en"; featured?: boolean;
   /** 찾는 동안 제목과 설명에서 친 말을 짚는다 */
   mark?: (text: string) => ReactNode;
-  /** 글자를 칠 때마다 0 과 1 을 오가면 짚은 글자가 한 번 빛난다(globals.css [data-lit]) */
+  /** 글자를 칠 때마다 0 과 1 을 오가면 짚은 글자가 한 번 빛난다(list.css [data-lit]) */
   lit?: number;
 }) {
   const english = locale === "en";

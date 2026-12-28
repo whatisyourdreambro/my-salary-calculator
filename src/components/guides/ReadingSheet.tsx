@@ -10,6 +10,7 @@ import type { GuideHeading } from "@/lib/guideHeadings";
 import { markStops } from "@/lib/motion/reading";
 import type { Term } from "@/lib/motion/terms";
 import TableOfContents from "./TableOfContents";
+import "./reading.css";
 
 interface Props {
   open: boolean;

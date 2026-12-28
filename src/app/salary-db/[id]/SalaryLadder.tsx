@@ -7,12 +7,15 @@
 //  - 막대를 누르면 그 직급이 올라오고 나머지는 물러난다. 위 칸의 세후 월급이 구르고, 삼각형이 그 막대로 미끄러진다.
 //  - "나와 비교"를 누르고 내 연봉을 넣으면 계단 위에 내 자리가 점선으로 그어진다. 넣은 값은 이 화면에만 있고 어디에도 남기지 않는다.
 //  - 임원이 리드보다 훨씬 크면 막대를 잘라 그리고 잘랐다고 적는다 — 그대로 그리면 앞의 네 계단이 납작해진다.
-//  - 상자 높이는 부모가 정한 300px 그대로다(아래에 광고가 있다). 움직임은 globals.css 의 data-ms-climb.
+//  - 상자 높이는 부모가 정한 300px 그대로다(아래에 광고가 있다). 움직임은 motion/scene.css 의 data-ms-climb.
 import { useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { ArrowRight, Pointer, UserRound, X } from "lucide-react";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import Link from "@/components/AppLink";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import "@/components/motion/scene.css";
+import "./ladder.css";
+import "../looks.css";
 
 export interface LadderStep {
   name: string;
@@ -123,7 +126,7 @@ export default function SalaryLadder({ steps }: { steps: LadderStep[] }) {
                   defaultValue={mine ?? ""}
                   placeholder="예: 5000"
                   aria-invalid={wrong > 0}
-                  className="ms-field !min-h-11 !py-1.5 !pr-12 text-base font-semibold tabular-nums"
+                  className="ms-field !min-h-11 firm-py-1-5 text-base font-semibold tabular-nums"
                 />
                 <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[13px] text-muted-foreground">만원</span>
               </span>
@@ -136,7 +139,7 @@ export default function SalaryLadder({ steps }: { steps: LadderStep[] }) {
               <span><strong className="mr-1 text-[15px] text-foreground">나</strong>{`연봉 ${formatManwonKorean(mine)}`}</span>
               <button type="button" onClick={() => { setMine(null); setPanel("step"); }} aria-label="내 연봉 지우기" className="-my-3 -mr-2 inline-flex h-11 w-11 items-center justify-center text-muted-foreground"><X className="h-4 w-4" aria-hidden="true" /></button>
             </p>
-            <p role="status" className="whitespace-nowrap text-lg font-bold leading-[34px] text-link max-[359px]:text-base">{ladderPlace(mine, steps.map((s) => s.name), totals)}</p>
+            <p role="status" className="whitespace-nowrap text-lg font-bold leading-[34px] text-link firm-max-359px-text-base">{ladderPlace(mine, steps.map((s) => s.name), totals)}</p>
             <p className="flex items-center gap-3 text-xs leading-[18px]">
               <button type="button" onClick={() => setPanel("ask")} className="-my-3 py-3 font-semibold text-link">고치기</button>
               <Link href="/" className="-my-3 inline-flex items-center gap-0.5 py-3 font-semibold text-link">내 세후 월급 계산<ArrowRight className="h-3 w-3" aria-hidden="true" /></Link>
@@ -169,7 +172,7 @@ export default function SalaryLadder({ steps }: { steps: LadderStep[] }) {
               ) : (
                 <>
                   <span className="inline-flex items-center gap-1"><i className="h-2 w-2 rounded-full bg-primary" />{`기본급 ${ladderLabel(step.base)}`}</span>
-                  {step.bonus > 0 && <span className="inline-flex items-center gap-1"><i className="h-2 w-2 rounded-full bg-primary/45" />{`성과급 ${ladderLabel(step.bonus)}`}</span>}
+                  {step.bonus > 0 && <span className="inline-flex items-center gap-1"><i className="h-2 w-2 rounded-full firm-primary-45" />{`성과급 ${ladderLabel(step.bonus)}`}</span>}
                 </>
               )}
               {isCut && <span className="max-[389px]:hidden">막대는 줄여 그림</span>}
@@ -196,9 +199,9 @@ export default function SalaryLadder({ steps }: { steps: LadderStep[] }) {
                   <span className="absolute inset-x-[-8px] bottom-full pb-1 text-center text-xs font-semibold tabular-nums text-muted-foreground group-aria-pressed:font-bold group-aria-pressed:text-link sm:text-sm">
                     {ladderLabel(totals[i])}
                   </span>
-                  <span className="ms-ladder-bar absolute inset-x-0 -bottom-8 top-0 mx-auto block max-w-[72px] overflow-hidden rounded-t-[10px] bg-primary/45">
+                  <span className="ms-ladder-bar absolute inset-x-0 -bottom-8 top-0 mx-auto block max-w-[72px] overflow-hidden firm-rounded-t-10px">
                     <span className="absolute inset-x-0 bottom-0 block bg-primary" style={{ top: `calc((100% - 2rem) * ${(item.bonus / totals[i]).toFixed(3)})` }} />
-                    {cut && i === steps.length - 1 && <span className="absolute inset-x-[-4px] top-[34%] block h-[7px] -skew-y-12 bg-card" />}
+                    {cut && i === steps.length - 1 && <span className="absolute inset-x-[-4px] top-[34%] block h-[7px] firm-skew-y-12 bg-card" />}
                   </span>
                 </span>
               </span>

@@ -17,6 +17,7 @@ import { ShieldCheck, TrendingUp } from "lucide-react";
 import { GuideMidAd } from "@/components/AdPlacement";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { vars } from "@/components/motion/RowBar";
+import "../looks.css";
 
 export const dynamic = "force-static";
 
@@ -104,7 +105,7 @@ export default function ListedIndexPage() {
               <Link
                 key={r.industryId}
                 href={`/salary-db/listed/industry/${r.industryId}`}
-                className="rounded-full border border-canvas-200 bg-canvas-50 px-3.5 py-1.5 text-xs font-bold text-navy hover:border-primary transition"
+                className="rounded-full border border-canvas-200 bg-canvas-50 firm-px-3-5-2 text-xs font-bold text-navy hover:border-primary transition"
               >
                 {r.industryKo} 순위 ({r.companyCount})
               </Link>

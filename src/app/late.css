@@ -1,0 +1,90 @@
+/* What only appears after a press: windows, menus, notices, sparks, the line while the next page loads. It does not block the first paint:
+   src/lib/lateStyles.ts fetches it when the page is idle or touched for the first time, for every visitor. Anything the first paint needs
+   belongs in globals.css or beside its component. */
+/* Dialogs come in and go out. data-ms-dialog="" floats up; "full" (covers the page) and "screen" (covers it on phones) show their
+   plain surface at once and bring the contents in one after another, so two texts never lie on top of each other.
+   Leaving needs allow-discrete; older browsers just close. */
+dialog[data-ms-dialog][open] { animation: ms-appear 240ms var(--motion-ease) backwards; }
+dialog[data-ms-dialog][open]::backdrop { animation: page-fade-in 200ms ease-out backwards; }
+dialog[open] [data-ms-cascade] > :nth-child(-n+8), dialog[data-ms-dialog="full"][open] > * { animation: ms-slide-in 320ms var(--motion-ease) backwards; }
+dialog[open] [data-ms-cascade] > :nth-child(2), dialog[data-ms-dialog="full"][open] > :nth-child(2) { animation-delay: 40ms; }
+dialog[open] [data-ms-cascade] > :nth-child(3) { animation-delay: 80ms; }
+dialog[open] [data-ms-cascade] > :nth-child(4) { animation-delay: 120ms; }
+dialog[open] [data-ms-cascade] > :nth-child(5) { animation-delay: 160ms; }
+dialog[open] [data-ms-cascade] > :nth-child(n+6):nth-child(-n+8) { animation-delay: 200ms; }
+@keyframes ms-slide-in { from { opacity: 0; translate: 22px 0; } to { opacity: 1; translate: none; } }
+dialog[data-ms-dialog="full"][open] { animation: none; }
+@media (max-width: 639.98px) {
+  dialog[data-ms-dialog="screen"][open] { animation: none; }
+  dialog[data-ms-dialog="screen"][open] > * { animation: ms-appear 260ms var(--motion-ease) backwards; }
+  dialog[data-ms-dialog="screen"][open] > :nth-child(2) { animation-delay: 50ms; }
+}
+@supports (transition-behavior: allow-discrete) {
+  dialog[data-ms-dialog], dialog[data-ms-dialog]::backdrop { opacity: 0; transition: opacity 160ms ease-in, translate 160ms ease-in, overlay 160ms allow-discrete, display 160ms allow-discrete; }
+  dialog[data-ms-dialog]:not([open]) { pointer-events: none; }
+  dialog[data-ms-dialog=""]:not([open]) { translate: 0 8px; }
+  dialog[data-ms-dialog]:not([open]) > * { opacity: 0; transition: opacity 50ms; }
+  dialog[data-ms-dialog][open], dialog[data-ms-dialog][open]::backdrop { opacity: 1; }
+  /* Nothing dark is left behind a surface that covered everything. */
+  dialog[data-ms-dialog="full"]::backdrop { transition: none; }
+  @media (max-width: 639.98px) { dialog[data-ms-dialog="screen"]::backdrop { transition: none; } }
+}
+/* The line at the very top while the next page loads (src/lib/motion/progress.ts). It lies on the fixed header. */
+.ms-progress { position: fixed; inset: 0 0 auto; z-index: 70; height: 3px; pointer-events: none; background: hsl(var(--link)); scale: 0.96 1; transform-origin: 0 50%; }
+.ms-burst { position: fixed; z-index: 60; width: 0; height: 0; pointer-events: none; }
+.ms-burst > svg { position: absolute; left: 0; top: 0; }
+.ms-burst > i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 999px; }
+/* Light/dark spreads from the button (src/lib/motion/theme.ts); the default cross-fade would show both pages at once. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* A window grows out of the button that opened it (--x, --y: its centre on the screen, header/openFrom.ts) and shrinks back into it. A hard
+   edge, no fading: two texts never lie on top of each other. The clip lives in the keyframes only, at rest nothing clips the window.
+   --ux and --uy are the same point seen from the window's own corner; on wide screens the search floats 8vh from the top. */
+@keyframes ms-unfold { from { clip-path: circle(0 at var(--ux) var(--uy)); } to { clip-path: circle(150% at var(--ux) var(--uy)); } }
+@keyframes ms-refold { from { clip-path: circle(100% at var(--ux) var(--uy)); } to { clip-path: circle(0 at var(--ux) var(--uy)); } }
+dialog[data-ms-unfold] { --ux: var(--x, 100%); --uy: var(--y, 0px); }
+@media (min-width: 640px) { dialog[data-ms-dialog="screen"][data-ms-unfold] { --ux: calc(var(--x, 100vw) - (100vw - min(92vw, 680px)) / 2); --uy: calc(var(--y, 0px) - 8vh); } }
+dialog[data-ms-unfold][open] { animation: ms-unfold 520ms cubic-bezier(0.5, 0.05, 0.2, 1) backwards; transition: none; }
+dialog[data-ms-unfold][open] > :first-child { animation: none; }
+@supports (transition-behavior: allow-discrete) {
+  /* The window is taken away 20ms before the circle is closed, so it never flashes back. */
+  dialog[data-ms-unfold]:not([open]) { opacity: 1; animation: ms-refold 260ms cubic-bezier(0.5, 0, 0.75, 0.4) backwards; transition: overlay 240ms allow-discrete, display 240ms allow-discrete; }
+  dialog[data-ms-unfold]:not([open]) > * { opacity: 1; transition: none; }
+}
+/* Pushed away to the right with a finger (src/lib/motion/swipe.ts): it has left already, so it does not fold back into the button. */
+dialog[data-ms-unfold][data-ms-gone]:not([open]) { animation: none; transition: none; }
+/* Three lines turn into a cross. The button in the header turns while the menu lies over it: on closing the cross turns back into lines. */
+.ms-burger > path { transform-box: fill-box; transform-origin: center; transition: transform 340ms var(--motion-ease), opacity 160ms; }
+:is([aria-expanded="true"] > .ms-burger, .ms-crossed) > :first-child { transform: translateY(6px) rotate(45deg); }
+:is([aria-expanded="true"] > .ms-burger, .ms-crossed) > :nth-child(2) { opacity: 0; }
+:is([aria-expanded="true"] > .ms-burger, .ms-crossed) > :last-child { transform: translateY(-6px) rotate(-45deg); }
+@keyframes ms-lines { from { transform: none; } }
+[aria-expanded="true"] > .ms-burger > path { transition: none; }
+dialog[open] .ms-crossed > :nth-child(odd) { animation: ms-lines 420ms var(--motion-ease) 80ms backwards; }
+/* The phone menu: only the first four lines come in one by one, the rest of the window moves at the same time. */
+dialog[open] [data-ms-cascade="4"] > :nth-child(n+5) { animation: none; }
+dialog[data-ms-dialog="full"][data-ms-unfold][open] > :nth-child(2) { animation-duration: 420ms; animation-delay: 120ms; }
+/* Sun and moon change places with half a turn. */
+@keyframes ms-turn { from { opacity: 0; transform: rotate(-140deg) scale(0.3); } to { opacity: 1; transform: none; } }
+.ms-turn { animation: ms-turn 460ms var(--motion-spring) backwards; }
+/* Desktop menu bar: one soft patch glides behind the item under the mouse (--l, --r: its edges, Header.tsx). */
+.ms-nav-strip { position: absolute; inset: 0; z-index: -1; background: hsl(var(--secondary)); clip-path: inset(0 calc(100% - var(--r, 0px)) 0 var(--l, 0px) round 0.625rem); opacity: 0; pointer-events: none; transition: clip-path 300ms var(--motion-ease), opacity 140ms; }
+.ms-nav-strip[data-on] { opacity: 1; }
+.ms-nav-strip[data-first] { transition: opacity 140ms; }
+/* A desktop menu unrolls from its button (--at: the button's middle inside the panel). The clip is wider than the panel, so its shadow stays. */
+.ms-menu { clip-path: inset(-1rem -2.5rem -3.5rem round 1rem); transition: clip-path 340ms cubic-bezier(0.3, 0.9, 0.25, 1), visibility 340ms; }
+.ms-menu.invisible { clip-path: inset(-1rem calc(100% - var(--at) - 3rem) calc(100% + 0.5rem) calc(var(--at) - 3rem) round 1rem); transition: clip-path 170ms ease-in, visibility 170ms; }
+/* A short notice in a bubble right above the pressed button (--at: its left edge in the row). It takes no room, so nothing below moves.
+   It is always taken away after 3.5 s (ShareButtons.tsx), so it comes in and leaves in one run that is a little longer. */
+@keyframes ms-note { from { opacity: 0; transform: translateY(8px) scale(0.86); } 5% { opacity: 1; transform: translateY(-2px) scale(1.03); } 8%, 94% { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-6px); } }
+.ms-note { position: absolute; bottom: calc(100% + 0.5rem); left: 0; z-index: 20; width: max-content; max-width: min(100%, 17rem); margin: 0 0 0 clamp(0px, var(--at, 0px) - 1rem, max(0px, 100% - 17rem)); padding: 0.5rem 0.875rem; border-radius: 0.875rem; background: #0a1829; box-shadow: 0 12px 28px -12px rgb(10 24 41 / 0.5); color: #fff; font-size: 0.8125rem; line-height: 1.25rem; font-weight: 600; transform-origin: 1.5rem 100%; animation: ms-note 3600ms ease-out backwards; }
+.dark .ms-note { background: #fff; color: #0a1829; }
+.ms-note[data-side="below"] { top: calc(100% + 0.5rem); bottom: auto; }
+.ms-note[data-side="over"] { bottom: 0; }
+/* A heading reached from the contents (or from a link with #) is underlined once from left to right. */
+@keyframes ms-arrive { from { background-position: 100% 100%; } to { background-position: 0 100%; } }
+:is(.prose, [data-reading]) h2:target { background: linear-gradient(90deg, hsl(var(--link)) 50%, transparent 50%) 0 100% / 200% 3px no-repeat; animation: ms-arrive 900ms var(--motion-ease) 260ms backwards; }
+/* A wide table inside an article: a soft shadow on the side where there is more, only while there is more. Two covers in the colour of the
+   card scroll with the table (local) and hide the two shadows, which stay at the edges, wherever the table ends. */
+.prose .overflow-x-auto { --g: var(--ground, var(--card)); background: linear-gradient(90deg, hsl(var(--g)) 40%, transparent) 0 0 / 28px 100% no-repeat local, linear-gradient(270deg, hsl(var(--g)) 40%, transparent) 100% 0 / 28px 100% no-repeat local, linear-gradient(90deg, rgb(20 30 60 / 0.22), transparent) 0 0 / 14px 100% no-repeat scroll, linear-gradient(270deg, rgb(20 30 60 / 0.22), transparent) 100% 0 / 14px 100% no-repeat scroll; }
+/* Below the last ad an article lies on the page itself, not on a card. */
+[data-msy-module="guide-supplement"], [data-msy-module="calc-article"] { --ground: var(--background); }

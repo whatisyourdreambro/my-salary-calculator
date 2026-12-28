@@ -1,0 +1,9 @@
+/* fun/fortune: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.fortune-1a1a1a { @apply bg-[#1a1a1a]; }
+.fortune-canvas-50 { @apply border-canvas/50; }
+.fortune-bg-gradient-to-b { @apply bg-clip-text bg-gradient-to-b from-red-400 to-red-700; }
+.fortune-grid-cols-1-35fr-1fr-1 { @apply grid-cols-[1.35fr_1fr_1fr]; }
+.fortune-shadow-red-900-30 { @apply shadow-red-900/30 hover:bg-red-600; }
+.fortune-text-4xl { @apply md:text-4xl; }
+.fortune-stone-400 { @apply border-stone-400; }
+.fortune-red-900-50 { @apply hover:bg-red-900/50 text-red-300; }

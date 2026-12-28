@@ -15,6 +15,7 @@ import {
 } from "./shared";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import NumberInput from "@/components/NumberInput";
+import "./looks.css";
 
 // ────────────────────────────────────────────────────────────
 // 다년도 RSU 시뮬레이터 + 누적 그래프
@@ -209,7 +210,7 @@ export default function MultiYearRSUSimulator({
       </p>
 
       {/* 좌: 행 / 우: 누적 그래프 */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4">
+      <div className="grid grid-cols-1 sim-grid-cols-1fr-320px gap-4">
         <div className="space-y-3">
           {computed.enriched.map((r) => (
             <YearRowCard
@@ -736,7 +737,7 @@ function YearRowCard({
     setYearDraft(null); // 범위 밖·미완성 입력은 기존 연도로 복귀
   }
   return (
-    <div className="rounded-xl border border-canvas-200 dark:border-canvas-800 bg-canvas-50 dark:bg-canvas-800 p-4 transition-all hover:border-electric/40">
+    <div className="rounded-xl border border-canvas-200 dark:border-canvas-800 bg-canvas-50 dark:bg-canvas-800 p-4 transition-all sim-electric-40">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <input data-number-format="calendar"

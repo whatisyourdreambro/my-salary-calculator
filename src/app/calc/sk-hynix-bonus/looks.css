@@ -1,0 +1,3 @@
+/* The dates of the PS payments (Client.tsx). From 456 to 559 px the date and what is paid stand on one line, 16 px less for each of the
+   four rows: the first ad below the result keeps its place there. */
+@media (min-width: 456px) and (max-width: 559.98px) { .ms-when > li > span > span { display: inline; margin-left: 0.5rem; } }

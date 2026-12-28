@@ -16,6 +16,7 @@ import { autoBreadcrumbLd, datasetLd, faqLd } from "@/lib/structuredData";
 import { CITATION_POLICY_URL } from "@/lib/citationPolicy";
 import SalaryTable from "@/components/SalaryTable";
 import { SALARY_MODEL_2026 } from "@/lib/salaryModelContent";
+import "../../../../components/pay/looks.css";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "2026 주급 실수령액 표 — 주휴수당 포함 월 환산 세후 수령액",
@@ -90,7 +91,7 @@ function WeeklyTable2026() {
  title={
  <>
  2026 주급 실수령액 <br className="sm:hidden" />
- <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
+ <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary pay-blue-400">
  표
  </span>
  </>

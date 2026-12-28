@@ -1,0 +1,3 @@
+/* fun/lunch-roulette: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.lunch-min-400px-grid-cols-4 { @apply min-[400px]:grid-cols-4; }
+.lunch-primary-10 { @apply aria-pressed:bg-primary/10 aria-pressed:no-underline; }

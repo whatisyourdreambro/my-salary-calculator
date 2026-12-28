@@ -145,7 +145,7 @@ export default function TipsPage() {
  {section.items.map((item, ii) => (
  <div key={ii} className="p-6 rounded-xl border border-canvas bg-white hover:border-primary/30 hover:shadow-sm transition-all">
  <h3 className="font-bold text-navy text-base mb-2 leading-snug">{item.title}</h3>
- <p className="text-muted-blue text-sm leading-relaxed"><PenText scene="" max={2}>{item.desc}</PenText></p>
+ <p className="ms-pens text-muted-blue text-sm leading-relaxed"><PenText scene="" max={2}>{item.desc}</PenText></p>
  </div>
  ))}
  </div>

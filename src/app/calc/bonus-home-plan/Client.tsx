@@ -33,6 +33,7 @@ import {
 } from "@/lib/bonusHome/plan";
 import { FISCAL_YEARS, q1q3Tril, SCENARIO_LABELS, SCENARIO_RULES, type ScenarioId } from "@/lib/bonusHome/scenarios";
 import { SAMSUNG_OPI1_MAX_PCT, SAMSUNG_WAGE_2026, TAI_BASE_SHARE_OF_SALARY, type CompanyId, type DivisionId } from "@/lib/bonusHome/compEngines";
+import "../samsung-bonus/looks.css";
 
 const COMPANY_OPTIONS: { id: CompanyId; label: string }[] = [
   { id: "samsung", label: "삼성전자 DS" },
@@ -231,7 +232,7 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
                 <label htmlFor="bhp-custom-bonus" className={LABEL}>연 성과급 (연봉 대비 %)</label>
                 <div className="relative">
                   <NumberInput id="bhp-custom-bonus" inputMode="decimal" allowNegative={false} maxLength={6} value={raw.customBonusPct} onValueChange={(v) => set("customBonusPct", v)} className={INPUT} />
-                  <span className="pointer-events-none absolute right-1.5 top-1/2 translate-y-[-40%] sm:right-3 text-xs font-bold text-electric">%</span>
+                  <span className="pointer-events-none absolute right-1.5 top-1/2 sim-translate-y-40 sm:right-3 text-xs font-bold text-electric">%</span>
                 </div>
               </>
             )}
@@ -240,7 +241,7 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
             <label htmlFor="bhp-salary" className={LABEL}>연봉 (세전, 2026년)</label>
             <div className="relative">
               <NumberInput id="bhp-salary" inputMode="numeric" maxLength={11} value={raw.salary} onValueChange={(v) => set("salary", v)} className={INPUT} />
-              <span className="pointer-events-none absolute right-1.5 top-1/2 translate-y-[-40%] sm:right-3 text-xs font-bold text-electric">원</span>
+              <span className="pointer-events-none absolute right-1.5 top-1/2 sim-translate-y-40 sm:right-3 text-xs font-bold text-electric">원</span>
             </div>
           </div>
           <div className="min-w-0">
@@ -255,14 +256,14 @@ export default function BonusHomePlanClient({ initial }: { initial?: Partial<Raw
             <label htmlFor="bhp-assets" className={LABEL}>현재 모은 돈</label>
             <div className="relative">
               <NumberInput id="bhp-assets" inputMode="numeric" maxLength={12} value={raw.startAssets} onValueChange={(v) => set("startAssets", v)} className={INPUT} />
-              <span className="pointer-events-none absolute right-1.5 top-1/2 translate-y-[-40%] sm:right-3 text-xs font-bold text-electric">원</span>
+              <span className="pointer-events-none absolute right-1.5 top-1/2 sim-translate-y-40 sm:right-3 text-xs font-bold text-electric">원</span>
             </div>
           </div>
           <div className="min-w-0">
             <label htmlFor="bhp-savings" className={LABEL}>월 저축률 (실수령 대비)</label>
             <div className="relative">
               <NumberInput id="bhp-savings" inputMode="decimal" allowNegative={false} maxLength={5} value={raw.savingsRate} onValueChange={(v) => set("savingsRate", v)} className={INPUT} />
-              <span className="pointer-events-none absolute right-1.5 top-1/2 translate-y-[-40%] sm:right-3 text-xs font-bold text-electric">%</span>
+              <span className="pointer-events-none absolute right-1.5 top-1/2 sim-translate-y-40 sm:right-3 text-xs font-bold text-electric">%</span>
             </div>
           </div>
         </div>

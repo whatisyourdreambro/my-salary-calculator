@@ -4,7 +4,7 @@
 //
 //   <AnswerHead id="vp-net" label="연차수당 실수령" text={`${fmt(result.net)}원`} sub="세전 1,531,100원 (10일 × 153,110원/일)" />
 //
-//  - 처음 보일 때 "얼마일까요?" 판이 넘어가며 답이 나온다(간이 계산기와 같은 움직임, globals.css 구역 D). 값이 바뀌면 숫자가 돌아간다.
+//  - 처음 보일 때 "얼마일까요?" 판이 넘어가며 답이 나온다(간이 계산기와 같은 움직임, answer.css). 값이 바뀌면 숫자가 돌아간다.
 //  - 결과가 화면 아래에 있으면 머리글 밑에 답이 뜬다(LiveAnswer).
 //  - 금액은 길이에 맞춰 줄어 언제나 한 줄이다. 종전 판(py-8, 164px)보다 낮다.
 //  - 작은 글씨까지 AA 대비가 되는 색만 쓴다(종전 초록·주황 판 위의 흰 글씨는 2.5~2.8:1 이었다).
@@ -13,6 +13,7 @@ import LiveAnswer from "@/components/calc/LiveAnswer";
 import Reels from "@/components/motion/Reels";
 import { useShow } from "@/hooks/useShow";
 import { fitFigure } from "@/lib/fitFigure";
+import "@/components/calc/answer.css";
 
 const TONES = { clear: "transparent, transparent", blue: "#0145F2, #0D5BFF", green: "#047857, #036B4F", red: "#BE123C, #B23A0A", gray: "#5B6A80, #475569" };
 

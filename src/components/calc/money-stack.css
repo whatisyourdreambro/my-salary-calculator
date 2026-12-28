@@ -1,0 +1,31 @@
+/* A stack of notes for a bonus (src/components/calc/MoneyStack.tsx). One layer is a drawing; --i is its place, --n the layers that stay.
+   While data-wait is set (off the screen, not seen yet) nothing lies there; data-show drops the layers one by one, carries the
+   tax part over to the right and lets three sparks go. Afterwards a layer that is added falls and one that is taken away lifts. */
+.ms-scene { container-type: inline-size; }
+@container (min-width: 29.5rem) { .ms-scene > div { display: flex; align-items: center; gap: 1.25rem; } .ms-scene > div > :first-child { width: 36%; } .ms-scene > div > :last-child { flex: 1; margin: 0; } }
+/* Just wide enough for two columns (a tablet held upright): smaller digits, so that '12억 3,456만원' stays on its line. */
+@container (min-width: 29.5rem) and (max-width: 31.99rem) { .ms-scene > div > :first-child > :nth-child(2) { font-size: 1.5rem; } }
+@container (min-width: 32rem) { .ms-scene > div { gap: 2rem; } }
+.ms-cash { --w: 6rem; --u: calc(var(--w) / 96); display: grid; grid-template-columns: 1fr 1fr; height: calc(var(--u) * 92); container-type: inline-size; }
+@media (max-width: 359.98px) { .ms-cash { --w: 5rem; } }
+@media (min-width: 640px) { .ms-cash { --w: 7rem; } }
+.ms-pile { position: relative; }
+.ms-pile > i { position: absolute; left: 0; bottom: calc(var(--u) * 7 * var(--i)); width: var(--w); height: calc(var(--u) * 27); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 27'%3E%3Cpath fill='%236f9bff' d='M16 0h80L80 20H0z'/%3E%3Cpath fill='%230a34b0' d='M80 20 96 0v7L80 27z'/%3E%3Cpath fill='%230145f2' d='M0 20h80v7H0z'/%3E%3Cpath stroke='%23fff' stroke-opacity='.35' d='M0 22.5h80M0 24.8h80'/%3E%3Cellipse cx='66' cy='10' rx='9' ry='5.5' fill='%23a9c4ff'/%3E%3Cpath fill='%23fff' d='M43 0h13L40 20H27z'/%3E%3Cpath fill='%23d9e4ff' d='M27 20h13v7H27z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; transition: translate 420ms var(--motion-spring) calc(var(--i) * 24ms), opacity 160ms calc(var(--i) * 24ms); }
+.ms-pile[data-tax] > i { left: auto; right: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 27'%3E%3Cpath fill='%23ffb185' d='M16 0h80L80 20H0z'/%3E%3Cpath fill='%23b3430a' d='M80 20 96 0v7L80 27z'/%3E%3Cpath fill='%23e8590c' d='M0 20h80v7H0z'/%3E%3Cpath stroke='%23fff' stroke-opacity='.35' d='M0 22.5h80M0 24.8h80'/%3E%3Cellipse cx='66' cy='10' rx='9' ry='5.5' fill='%23ffd2b8'/%3E%3Cpath fill='%23fff' d='M43 0h13L40 20H27z'/%3E%3Cpath fill='%23ffe2d2' d='M27 20h13v7H27z'/%3E%3C/svg%3E"); }
+.ms-pile > i[data-off] { opacity: 0; translate: 0 -2.5rem; }
+[data-wait] .ms-pile > i { opacity: 0; transition: none; }
+@keyframes ms-cash-fall { from { opacity: 0; translate: 0 -4rem; } 40% { opacity: 1; } to { opacity: 1; translate: none; } }
+[data-show] .ms-pile > i:not([data-off]) { animation: ms-cash-fall 320ms var(--motion-spring) calc(var(--i) * 80ms) backwards; }
+/* The tax share lands on the pile with the rest, then lifts off and crosses over in one piece. */
+@keyframes ms-cash-side { from, 24% { translate: calc(var(--w) - 100cqw) 0; } to { translate: none; } }
+@keyframes ms-cash-lift { from { transform: translateY(calc(var(--u) * -7 * var(--n))); } 24%, 52% { transform: translateY(calc(var(--u) * -7 * var(--n) - 1rem)); } to { transform: none; } }
+[data-show] .ms-pile[data-tax] > i:not([data-off]) { animation-delay: calc((var(--n) + var(--i)) * 80ms); }
+[data-show] .ms-pile[data-tax] { animation: ms-cash-side 700ms ease-in-out calc((var(--n) + var(--t)) * 80ms + 280ms) backwards, ms-cash-lift 700ms ease-in-out calc((var(--n) + var(--t)) * 80ms + 280ms) backwards; }
+@keyframes ms-spark { from { opacity: 0; scale: 0; } 45% { opacity: 1; scale: 1; } to { opacity: 0; scale: none; } }
+.ms-pile > b { position: absolute; left: calc(var(--w) / 2 + (var(--i) - 0.7) * 1.9rem); bottom: calc(var(--u) * 7 * var(--n) + 1.4rem - var(--i) * 0.55rem); width: 1rem; height: 1rem; background: #f5b301; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); opacity: 0; animation: ms-spark 620ms ease-out calc(320ms + var(--i) * 120ms); }
+[data-wait] .ms-pile > b { animation: none; }
+[data-show] .ms-pile > b { animation-delay: calc((var(--n) + var(--t)) * 80ms + 840ms + var(--i) * 120ms); }
+/* What was taken away is named once the orange stack has landed. */
+[data-show] .ms-cash-note { animation: ms-appear 320ms var(--motion-ease) 1440ms backwards; }
+/* On paper nothing waits to be seen. */
+@media print { [data-wait] .ms-pile > i:not([data-off]) { opacity: 1; } }

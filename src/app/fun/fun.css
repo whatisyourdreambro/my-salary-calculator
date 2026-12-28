@@ -1,0 +1,5 @@
+/* fun: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.fun-text-base { @apply md:text-base; }
+.fun-text-sm { @apply md:text-sm; }
+.fun-text-7xl { @apply md:text-7xl; }
+.fun-text-xl { @apply md:text-xl; }

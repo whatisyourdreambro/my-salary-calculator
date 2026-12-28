@@ -46,6 +46,7 @@ import { getComparePairs } from "@/lib/salary-data/companyComparePairs";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
 import { allCompanies } from "@/data/companies";
 import { getPublicPay } from "@/data/publicPay";
+import { allGlyphs } from "./fontPieces";
 
 const LEVELS = ["entry", "junior", "senior", "lead"] as const;
 
@@ -106,17 +107,7 @@ const ADVANCE: Record<string, number> = {
 const HANGUL = 1770;
 
 /** 사이트 글꼴 서브셋 unicode-range 합집합(companyFactFixesN2a.test.ts 와 같은 방법) — 새 문장에 서브셋 밖 글자가 없어야 한다 */
-const FONT = (() => {
-  const source = readFileSync("src/app/fonts/siteFonts.generated.ts", "utf8");
-  const set = new Set<number>();
-  for (const range of source.matchAll(/prop: "unicode-range", value: "([^"]+)"/g)) {
-    for (const part of range[1].split(",")) {
-      const [first, last = first] = part.trim().slice(2).split("-").map((v) => parseInt(v, 16));
-      for (let code = first; code <= last; code++) set.add(code);
-    }
-  }
-  return set;
-})();
+const FONT = allGlyphs;
 
 /**
  * after 와 before 의 글꼴 단위 차(after - before). 두 문장에 같은 수만큼 있는 글자는 상쇄된다.

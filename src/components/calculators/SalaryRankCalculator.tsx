@@ -24,6 +24,7 @@ import { rankOf100 } from "@/lib/crowd";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { readMoney } from "@/lib/parseMoney";
 import { peerPositionText, peopleAboveText, salaryPageAmount, typedManwon, versus } from "@/lib/salaryRankText";
+import "../stats/looks.css";
 
 const { year, meanManwon, medianManwon } = OFFICIAL_WAGE_STATS;
 const EXAMPLE = "4000";
@@ -110,8 +111,9 @@ export default function SalaryRankCalculator() {
 
   return (
     <div className="mx-auto w-full max-w-5xl">
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
-        <form onSubmit={calculate} className="rounded-3xl border border-canvas-200 bg-white p-5 sm:p-7">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 wage-grid-rows-auto-1fr">
+        {/* 언덕이 768px 부터는 칸 옆에, 1024px 부터는 답 옆에 선다(looks.css .wage-wide) */}
+        <form onSubmit={calculate} className="wage-wide rounded-3xl border border-canvas-200 bg-white p-5 md:p-7">
           <div className="flex items-center justify-between gap-2 text-sm leading-5">
             <label htmlFor="salary-rank-annual" className="font-bold text-navy">세전 연봉</label>
             {/* 처음에는 예시임을, 1억원부터(또는 원 단위로 적으면) 읽기 쉬운 금액을 적는다 — 자리가 늘지 않게 이름표 줄의 끝에 */}
@@ -134,21 +136,21 @@ export default function SalaryRankCalculator() {
           </div>
 
           {/* 치거나 미는 동안 바로 답한다. 한 사람이 1% 다 */}
-          <div className="mt-4 flex min-h-[2.5rem] items-end justify-between gap-3">
+          <div className="mt-3 flex min-h-[2.5rem] items-end justify-between gap-3">
             {annual > 0 ? <>
               <p role="status" className="whitespace-nowrap text-[1.75rem] font-black leading-10 tracking-tight text-electric"><Reels text={hereText} /></p>
               <p className="pb-1 text-right text-[13px] leading-[1.125rem] text-muted-blue"><span className="hidden min-[360px]:inline">직장인 </span>100명 가운데<br /><b className="text-navy">{seatText(rankOf100(here))}</b></p>
             </> : <p className="pb-2 text-sm text-muted-blue">연봉을 넣으면 100명 가운데 내 자리가 보여요.</p>}
           </div>
-          <div className="-mx-3 min-[440px]:max-lg:mx-auto min-[440px]:max-lg:max-w-[25rem]">
+          <div className="wage-hill">
             <HillSlider label="연봉 막대" value={annual} text={`연봉 ${formatManwonKorean(annual)}, ${hereText}`} onChange={(manwon) => change(String(manwon))}>
               <PeopleHill manwon={annual} topPercent={here} hop={hops} />
             </HillSlider>
           </div>
-          <p className="text-center text-xs leading-[1.125rem] text-muted-blue">한 사람이 1%, 파란 쪽은 나보다 적게 받아요</p>
+          <p className="hidden text-center text-xs leading-[1.125rem] text-muted-blue min-[360px]:block">한 사람이 1%, 파란 쪽은 나보다 적게 받아요</p>
 
-          <div className="mt-3 sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:gap-2">
-          <div role="group" aria-label="자주 찾는 연봉(만원)" className="grid grid-cols-3 gap-1.5 min-[360px]:grid-cols-6">
+          <div className="mt-3 sm:max-lg:grid wage-grid-cols-2 sm:max-lg:gap-2">
+          <div role="group" aria-label="자주 찾는 연봉(만원)" className="grid grid-cols-3 gap-1.5 wage-min-360px-grid-cols-6">
             {QUICK_AMOUNTS.map((amount) => (
               <button key={amount} type="button" aria-pressed={annual === amount} onClick={() => { change(String(amount)); setHops(hops + 1); }}
                 className={`min-h-11 rounded-xl border text-[13px] font-bold tabular-nums sm:max-lg:min-h-12 lg:text-sm ${annual === amount ? "border-electric bg-electric text-white" : "border-canvas-200 bg-canvas text-navy hover:border-electric"}`}>
@@ -156,7 +158,7 @@ export default function SalaryRankCalculator() {
               </button>
             ))}
           </div>
-          <div className="mt-2 grid grid-cols-[1.2fr_1fr] gap-1.5 sm:max-lg:mt-0">
+          <div className="mt-2 grid wage-grid-cols-1-2fr-1fr gap-1.5 sm:max-lg:mt-0">
             <div className="relative">
               <label htmlFor="salary-rank-age" className="sr-only">나이대(고르면 또래와도 견줍니다)</label>
               <select id="salary-rank-age" value={age ?? ""} onChange={(event) => setAge(event.target.value === "" ? null : Number(event.target.value))}
@@ -184,21 +186,20 @@ export default function SalaryRankCalculator() {
               <>
                 {/* 결과 카드 — 저장·공유 이미지로도 쓴다 */}
                 <div ref={cardRef} tabIndex={-1} data-share-color-scope className="scroll-mt-24 rounded-3xl bg-electric p-5 text-white sm:p-7">
-                  <p className="text-xs font-bold text-white/80">국세청 {year}년 귀속 근로소득 통계</p>
+                  <p className="flex items-baseline justify-between gap-2 whitespace-nowrap text-[11px] font-bold leading-4 text-white/80">국세청 {year}년 귀속 근로소득 통계<span className="font-medium">moneysalary.com</span></p>
                   <p className="mt-2 text-base font-bold">{`연봉 ${formatManwonKorean(result.annual)}은`}</p>
                   {/* 답이 바뀔 때마다 판이 넘어가고, 관람석이 아랫줄부터 찬 뒤 마지막에 내가 앉는다 */}
                   <p key={headline} className={`text-5xl font-black leading-tight tracking-tight sm:text-6xl ${FLIP}`}>{headline}</p>
-                  <Stand key={`${headline}${result.annual}`} rank={rankOf100(top)} onSeated={cheer} className="mt-2 max-w-md" />
-                  <p className="mt-3 text-sm font-medium leading-6">{`${peopleAboveText(top)} 총급여 ${formatManwonKorean(gross)}${result.meal ? `(식대 ${NON_TAXABLE_MEAL_MANWON}만원을 뺀 금액)` : ""}으로 견줬습니다.`}</p>
-                  <dl className="mt-4 border-t border-white/25 text-sm">
+                  <Stand key={`${headline}${result.annual}`} rank={rankOf100(top)} onSeated={cheer} className="mt-2 max-w-[22rem]" />
+                  <p className="mt-2 text-sm font-medium leading-6">{`${peopleAboveText(top)} 총급여 ${formatManwonKorean(gross)}${result.meal ? `(식대 ${NON_TAXABLE_MEAL_MANWON}만원을 뺀 금액)` : ""}으로 견줬습니다.`}</p>
+                  <dl className="mt-3 border-t border-white/25 text-sm">
                     {rows.map(([label, value, note]) => (
-                      <div key={label} className="flex items-baseline justify-between gap-3 border-b border-white/15 py-2">
+                      <div key={label} className="flex items-baseline justify-between gap-3 border-b border-white/15 py-1.5 last:border-b-0 last:pb-0">
                         <dt className="font-medium">{label}<span className="block text-[11px] text-white/80">{note}</span></dt>
                         <dd className="shrink-0 font-black">{value}</dd>
                       </div>
                     ))}
                   </dl>
-                  <p className="mt-3 text-[11px] text-white/80">머니샐러리 moneysalary.com</p>
                 </div>
 
                 {/* 결과 인접 광고 */}

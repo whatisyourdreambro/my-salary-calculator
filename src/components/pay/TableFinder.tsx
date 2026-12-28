@@ -10,6 +10,8 @@ import MoneySlider from "@/components/pay/MoneySlider";
 import SlideBox from "@/components/pay/SlideBox";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import type { PayScale } from "@/lib/payScale";
+import "@/components/pay/pay.css";
+import "./looks.css";
 
 interface TableFinderProps {
   /** 표 첫 칸의 이름 — "연봉" · "월급" */
@@ -36,7 +38,7 @@ export default function TableFinder({ word, rows, ticks, note }: TableFinderProp
   const jump = "-my-2.5 min-h-11 items-center rounded-lg text-sm font-bold text-link underline underline-offset-4";
   return <>
     <SlideBox label={`${word}으로 표에서 줄 찾기`} texts={{ amount, net, card, line }} say={[`${word} `, "amount", ", 월 실수령 약 ", "net", "만원"]}
-      className="mb-2 grid gap-1 sm:mb-1 min-[509px]:grid-cols-2 min-[509px]:items-center min-[509px]:gap-6">
+      className="mb-2 grid gap-1 sm:mb-1 pay-min-509px-grid-cols-2 min-[509px]:items-center min-[509px]:gap-6">
       <p className="flex h-6 items-center justify-between gap-2 whitespace-nowrap text-sm leading-6 text-muted-foreground min-[360px]:text-[15px] min-[509px]:h-11">
         <span className="flex items-baseline gap-1.5">
           <span>{word} <b data-q="amount" className="font-bold text-foreground">{amount[start]}</b></span>

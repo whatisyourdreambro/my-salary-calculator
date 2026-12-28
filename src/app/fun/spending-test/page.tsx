@@ -12,6 +12,7 @@ import Trail from "@/components/play/Trail";
 import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
+import "./spending-test.css";
 
 const questions = [
   {
@@ -58,10 +59,10 @@ const resultTypes = {
     emoji: "🦁",
     description:
       "'인생은 한 번뿐!' 현재의 행복을 가장 중시하는 당신. 화끈한 소비로 스트레스를 풀지만, 가끔은 텅장이 될 수 있어요. 멋진 인생을 살지만, 작은 계획이라도 세워보면 어떨까요?",
-    gradient: "from-orange-500 to-pink-500",
-    bg: "bg-orange-500/10",
-    border: "border-orange-500/30",
-    textColor: "text-orange-400",
+    gradient: "spend-orange-500",
+    bg: "spend-orange-500-10",
+    border: "spend-orange-500-30",
+    textColor: "spend-orange-400",
     tip: "💡 TIP: 월급의 10%만 자동이체 저축해도 연간 큰 돈이 모여요!",
   },
   plan: {
@@ -69,10 +70,10 @@ const resultTypes = {
     emoji: "🐢",
     description:
       "한 걸음 한 걸음, 목표를 향해 나아가는 당신. 모든 소비는 계획 안에서 이루어져야 직성이 풀립니다. 안정적인 미래를 준비하는 데 도움이 될 수 있지만, 가끔은 즉흥적인 소비로 작은 행복을 느껴보는 것도 좋아요!",
-    gradient: "from-emerald-500 to-teal-500",
-    bg: "bg-emerald-500/10",
-    border: "border-emerald-500/30",
-    textColor: "text-emerald-400",
+    gradient: "spend-emerald-500",
+    bg: "spend-emerald-500-10",
+    border: "spend-emerald-500-30",
+    textColor: "spend-emerald-400",
     tip: "💡 TIP: 계획된 '용돈' 항목을 만들어 죄책감 없이 쓰는 돈을 확보하세요!",
   },
   save: {
@@ -80,10 +81,10 @@ const resultTypes = {
     emoji: "🐿️",
     description:
       "도토리를 모으듯 차곡차곡 쌓이는 통장 잔고를 보며 행복을 느끼는 당신. 절약과 저축의 신이지만, 가끔은 모은 돈으로 자신에게 큰 선물을 해주는 건 어떨까요?",
-    gradient: "from-sky-500 to-indigo-500",
-    bg: "bg-sky-500/10",
-    border: "border-sky-500/30",
-    textColor: "text-sky-400",
+    gradient: "spend-sky-500",
+    bg: "spend-sky-500-10",
+    border: "spend-sky-500-30",
+    textColor: "spend-sky-400",
     tip: "💡 TIP: ETF도 원금 손실 위험이 있으니, 저축과 투자 선택은 기간·목표·감당할 수 있는 위험을 함께 살펴보세요.",
   },
   social: {
@@ -91,10 +92,10 @@ const resultTypes = {
     emoji: "🐰",
     description:
       "혼자보다는 함께일 때 더 큰 행복을 느끼는 당신. 주변 사람들을 챙기느라 지출이 많지만, 그만큼 행복한 추억도 많아요. 하지만 나의 재무 상태도 잊지 말고 챙겨주세요!",
-    gradient: "from-violet-500 to-pink-500",
-    bg: "bg-violet-500/10",
-    border: "border-violet-500/30",
-    textColor: "text-violet-400",
+    gradient: "spend-violet-500",
+    bg: "spend-violet-500-10",
+    border: "spend-violet-500-30",
+    textColor: "spend-violet-400",
     tip: "💡 TIP: 더치페이 문화를 도입하면 관계는 유지하면서 지출을 줄일 수 있어요!",
   },
 };
@@ -169,7 +170,7 @@ export default function SpendingTestPage() {
   };
 
   return (
-    <main className="w-full min-h-screen bg-[#0D1117] pb-20 relative">
+    <main className="w-full min-h-screen spend-0d1117 pb-20 relative">
       {/* Grid background */}
       <div className="fixed inset-0 pointer-events-none opacity-5"
         style={{ backgroundImage: "linear-gradient(#8b5cf6 1px, transparent 1px), linear-gradient(90deg, #8b5cf6 1px, transparent 1px)", backgroundSize: "50px 50px" }}
@@ -177,8 +178,8 @@ export default function SpendingTestPage() {
 
       {/* Hero */}
       <section className="relative pt-24 pb-10 px-4 text-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-violet-900/20 to-transparent pointer-events-none" />
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-400 text-xs font-bold mb-4">
+        <div className="absolute inset-0 spend-bg-gradient-to-b pointer-events-none" />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full spend-violet-500-10-2 border text-xs font-bold mb-4">
           🐾 소비 성향 분석
         </div>
         <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white mb-3">
@@ -194,7 +195,7 @@ export default function SpendingTestPage() {
           {step < questions.length ? (
             <div key={step} className={`rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl sm:p-8 ${back ? styles.prev : step ? styles.next : ""}`}>
               <KeepPlace on={back || step > 0} />
-              <p className="mb-2 text-sm font-bold text-violet-300">질문 {step + 1} / {questions.length}</p>
+              <p className="mb-2 text-sm font-bold spend-violet-300">질문 {step + 1} / {questions.length}</p>
               <Trail step={step} total={questions.length} />
 
               <h2 className="text-2xl sm:text-3xl font-bold mb-6 leading-tight text-white mt-6 min-h-[3.75rem] break-keep">
@@ -217,7 +218,7 @@ export default function SpendingTestPage() {
                 ))}
               </div>
               {step > 0 && (
-                <button type="button" onClick={goBack} className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-gray-300">
+                <button type="button" onClick={goBack} className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold spend-gray-300">
                   <ArrowLeft aria-hidden size={16} /> 앞 질문으로
                 </button>
               )}
@@ -228,7 +229,7 @@ export default function SpendingTestPage() {
               <div key="result">
                 <KeepPlace on />
                 {/* Capture target */}
-                <div ref={resultRef} data-share-color-scope className={`text-white bg-[#0D1117] rounded-3xl border border-white/10 p-5 sm:p-6 mb-4 ${styles.reveal}`}>
+                <div ref={resultRef} data-share-color-scope className={`text-white spend-0d1117 rounded-3xl border border-white/10 p-5 sm:p-6 mb-4 ${styles.reveal}`}>
                   <p className="text-center text-sm font-bold text-gray-400 mb-3">나의 소비 성향</p>
 
                   <div className={`relative w-24 h-24 mx-auto mb-4 rounded-full flex items-center justify-center bg-gradient-to-br ${result.gradient} shadow-2xl ${styles.face}`}>
@@ -241,7 +242,7 @@ export default function SpendingTestPage() {
                   </h2>
 
                   <div className={`${result.bg} border ${result.border} rounded-2xl p-4 mb-4`}>
-                    <p className="text-base leading-relaxed text-gray-300 text-center break-keep">
+                    <p className="text-base leading-relaxed spend-gray-300 text-center break-keep">
                       {result.description}
                     </p>
                   </div>
@@ -286,7 +287,7 @@ export default function SpendingTestPage() {
                 <button
                   type="button"
                   onClick={resetTest}
-                  className="flex min-h-14 w-full items-center justify-center gap-2 bg-white/10 border border-white/20 hover:bg-white/15 rounded-2xl font-bold text-gray-200 transition-colors"
+                  className="flex min-h-14 w-full items-center justify-center gap-2 bg-white/10 border border-white/20 spend-white-15 rounded-2xl font-bold transition-colors"
                 >
                   <RefreshCw aria-hidden size={18} /> 다시하기
                 </button>
@@ -294,7 +295,7 @@ export default function SpendingTestPage() {
                 {/* 다음 콘텐츠 유도: MBTI 연봉 분석 */}
                 <Link
                   href="/mbti-salary"
-                  className="mt-4 w-full py-4 bg-violet-500/10 border border-violet-500/30 hover:bg-violet-500/20 rounded-2xl font-bold text-violet-300 transition-colors flex items-center justify-center gap-2"
+                  className="mt-4 w-full py-4 spend-violet-500-10-3 border rounded-2xl font-bold transition-colors flex items-center justify-center gap-2"
                 >
                   <TrendingUp size={18} /> MBTI별 인생 연봉 그래프도 보러가기
                 </Link>

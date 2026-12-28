@@ -1,7 +1,7 @@
 // src/components/header/DesktopDropdown.tsx
 //
 // 데스크톱 헤더의 메가 메뉴 드롭다운.
-// 각 항목 description + badge 지원. 패널은 누른 단추에서 아래로 펼쳐진다(globals.css .ms-menu, 2026-12-27).
+// 각 항목 description + badge 지원. 패널은 누른 단추에서 아래로 펼쳐진다(late.css 의 .ms-menu, 2026-12-27).
 //
 // SEO: 드롭다운 패널은 항상 DOM에 렌더하고 열림/닫힘은 CSS(visibility/opacity)로만
 // 제어한다. 조건부 렌더({isOpen && ...})로 되돌리면 SSR HTML에서 메뉴 링크가

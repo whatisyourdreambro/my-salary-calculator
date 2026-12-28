@@ -9,6 +9,8 @@
 
 import { fitPhoneTables } from "@/lib/phoneTables";
 import { readingMarks } from "@/lib/readingMarks";
+// 글 모양(guides/article.css)은 늘 함께 있는 가이드 쪽(GuidePageClient)이 부른다 — 여기서도 부르면 광고 아래 자리(@below)의 스타일 파일이 하나 더 생겨
+// 첫 그림이 한 번 더 기다린다.
 
 // GuidePageClient.tsx 의 PROSE_CLASS 와 동일 문자열(복제). 본문 prose 스타일을 바꾸면 두 곳을 같이 갱신할 것.
 const PROSE_CLASS = `prose prose-lg max-w-none

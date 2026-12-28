@@ -54,7 +54,7 @@ function expandSlider(value: unknown): unknown {
   const node = value as Element;
   // Expand the real child whose inputProps boundary is under regression review.
   // Other children need no synthetic mounting for this capture-path scenario.
-  if (typeof node.type === "function" && node.type.name === "OptimizationSlider") {
+  if (typeof node.type === "function" && ["OptimizationSlider", "Slider"].includes(node.type.name)) {
     return expandSlider((node.type as (props: Record<string, unknown>) => unknown)(node.props));
   }
   return { ...node, props: { ...node.props, children: expandSlider(node.props.children) } };
@@ -119,13 +119,13 @@ describe("year-end pension control measurement boundary (offline)", () => {
     tree = change(tree, "조정할 연금계좌", new FixtureElement("select", "irp"));
     expect(calculationEvents()).toEqual([]);
 
-    tree = change(tree, "IRP·퇴직연금 본인 납입액 조정", new FixtureInput("100000"));
+    tree = change(tree, "IRP·퇴직연금 본인 납입액 조정 막대", new FixtureInput("100000"));
     expect(calculationEvents()).toEqual([
       { name: "calc_start", pagePath: "/year-end-tax", calcType: "year_end_tax" },
       { name: "calc_success", pagePath: "/year-end-tax", calcType: "year_end_tax" },
     ]);
     tree = change(tree, "조정할 연금계좌", new FixtureElement("select", "pensionSavings"));
-    change(tree, "연금저축 납입액 조정", new FixtureInput("200000"));
+    change(tree, "연금저축 납입액 조정 막대", new FixtureInput("200000"));
     expect(calculationEvents()).toHaveLength(2);
   });
 });

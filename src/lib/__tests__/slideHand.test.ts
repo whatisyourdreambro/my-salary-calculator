@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { siteCss } from "./siteCss";
 
 // 막대를 손가락으로 다루는 부분(src/components/calc/slideHand.ts). 화면 없이, 브라우저의 range 칸처럼 눈금에 맞추는 가짜 칸으로 돌린다.
 const interact = vi.hoisted(() => vi.fn());
@@ -119,13 +120,20 @@ describe("막대와 손가락(slideHand)", () => {
 
 describe("막대의 크기와 순서", () => {
   const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-  const css = read("src/app/globals.css"), source = read("src/components/calc/Slider.tsx");
+  const css = siteCss, source = read("src/components/calc/Slider.tsx");
 
   it("slideHand 가 찾는 자리에 range 칸과 그린 손잡이가 있고, 폭이 같다", () => {
     const body = source.slice(source.indexOf("<span {...slideHand}"), source.lastIndexOf("</span>"));
     expect(body.indexOf("<input")).toBeLessThan(body.indexOf('className="ms-hand"'));
     expect(body.trimEnd().endsWith('className="ms-slide-run"><i /></span>')).toBe(true);
-    expect(body).toContain(`"--w": "${KNOB / 16}rem"`);
+    // 손잡이의 폭은 스타일 한 곳에만 적는다 — 서버가 그린 금액 막대(MoneySlider)도 같은 규칙과 같은 손을 쓴다
+    expect(css).toContain(`.ms-slide { --w: ${KNOB / 16}rem;`);
+    expect(source).not.toContain('"--w"');
+    const money = read("src/components/pay/MoneySlider.tsx");
+    expect(money).toMatch(/<SlideGrip className=\{`ms-slide /);
+    expect(money.indexOf("<input className=\"ms-focus-inset\"")).toBeLessThan(money.indexOf('className="ms-hand"'));
+    expect(money).toMatch(/<span aria-hidden="true" className="ms-slide-run"><i \/>\{tip && <b>\{tip\}<\/b>\}<\/span>\n\s*<\/SlideGrip>/);
+    expect(read("src/components/calc/SlideGrip.tsx")).toContain("<div {...props} {...slideHand} />");
   });
 
   it("손가락이 닿는 곳은 손잡이 둘레 44px 이상이고, range 칸은 키보드의 것이다", () => {

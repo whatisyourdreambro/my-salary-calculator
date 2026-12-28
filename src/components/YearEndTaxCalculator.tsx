@@ -31,6 +31,8 @@ import { ChevronDown } from "lucide-react";
 import { useCalculatorMeasurement } from "@/hooks/useCalculatorMeasurement";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
+import Slider from "@/components/calc/Slider";
+import "./pay/looks.css";
 
 const AnalysisReport = ({ inputs, result }: { inputs: TaxInputs; result: TaxResult; }) => {
  // 단계별 값은 엔진이 계산한 값을 그대로 쓴다. 종전에는 최종 결과에서 역산해
@@ -131,7 +133,7 @@ const OptimizationSlider = ({
  max: number;
  onChange: (value: number) => void;
  labelControl?: React.ReactNode;
- inputProps?: HTMLAttributes<HTMLInputElement>;
+ inputProps?: HTMLAttributes<HTMLElement>;
 }) => {
  // label htmlFor ↔ input id 연결 (인스턴스 고유)
  const sliderId = useId();
@@ -141,19 +143,9 @@ const OptimizationSlider = ({
  {labelControl ?? <label htmlFor={sliderId} className="text-sm font-medium text-muted-foreground">{label}</label>}
  <span className="text-sm font-bold text-primary">{formatNumber(value)}원</span>
  </div>
- <input
- {...inputProps}
- id={sliderId}
- aria-label={labelControl ? label : undefined}
- type="range"
- min="0"
- max={max}
- step={100000}
- value={value}
- onChange={(e) => onChange(Number(e.target.value))}
- aria-valuetext={`${formatNumber(value)}원`}
- className="w-full h-2 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary"
- />
+ <div {...inputProps}>
+ <Slider id={labelControl ? undefined : sliderId} className="-my-2.5" label={label} value={value} min={0} max={max} step={100000} text={`${formatNumber(value)}원`} onChange={onChange} />
+ </div>
  <p className="text-xs text-muted-foreground mt-2">{tip}</p>
  </div>
  );
@@ -457,7 +449,7 @@ export default function YearEndTaxCalculator() {
  ref={measurement.resultRef}
  data-calculation-result="year-end-tax"
  className={`p-4 rounded-lg text-center transition-colors duration-300 ${
- result.finalRefund >= 0 ? "bg-primary/10" : "bg-destructive/10"
+ result.finalRefund >= 0 ? "bg-primary/10" : "pay-destructive-10"
  }`}
  >
  <p className="font-semibold text-muted-foreground">

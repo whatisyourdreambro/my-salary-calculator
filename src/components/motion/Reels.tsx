@@ -8,6 +8,7 @@
 //  - 글은 화면 읽기 도구·검색·복사가 읽는 sr-only 에 있고, 드럼은 숨긴다. 제목(h1·h2)과 이미지로 저장하는 카드 안에서는 쓰지 않는다.
 //  - 구르는 글자(AnimatedNumber)와 고르는 법: 만지는 동안 계속 바뀌는 큰 숫자 하나는 Reels, 표·목록의 숫자는 AnimatedNumber.
 import type { CSSProperties } from "react";
+import "@/components/motion/figures.css";
 
 export default function Reels({ text, className }: { text: string; className?: string }) {
   let left = text.replace(/\D/g, "").length;

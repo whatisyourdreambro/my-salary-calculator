@@ -1,0 +1,3 @@
+/* The answer under the header while the result lies below the screen (src/components/calc/LiveAnswer.tsx). Ink on paper, turned round. */
+.ms-answer { top: calc(var(--header-height) + 0.5rem); background: hsl(var(--foreground)); color: hsl(var(--background)); animation: ms-answer-in 320ms var(--motion-spring) backwards; }
+@keyframes ms-answer-in { from { opacity: 0; translate: 0 -1rem; } to { opacity: 1; translate: none; } }

@@ -5,6 +5,7 @@ import { useId, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import NumberInput from "@/components/NumberInput";
 import { readWon } from "@/lib/parseMoney";
+import "./pay/looks.css";
 
 /** 숫자에 천 단위 콤마를 붙임 (ko-KR) */
 const formatNumber = (num: number) => num.toLocaleString("ko-KR");
@@ -109,7 +110,7 @@ export default function CurrencyInput({
  "ms-field w-full py-4 pr-14 text-2xl sm:text-3xl font-semibold tabular-nums",
  className,
  // 통화를 고르는 칸은 앞이 좁다 — 휴대폰에서 "100,000,000"이 잘리지 않게 글자를 줄인다(줄 높이는 그대로)
- currencies ? "pl-24 pr-8 max-sm:text-lg max-sm:leading-8" : ""
+ currencies ? "pl-24 pr-8 pay-text-lg" : ""
  )}
  placeholder="0"
  />

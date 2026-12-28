@@ -13,6 +13,7 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import { guideLook } from "@/lib/guideLooks";
 import type { RelatedGuideItem } from "@/lib/relatedGuides";
 import { destTemplate, trackGuideCTAClick } from "@/lib/analytics";
+import "@/components/guides/cards.css";
 
 interface RelatedGuidesProps {
   items: RelatedGuideItem[];

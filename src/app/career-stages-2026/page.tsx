@@ -140,10 +140,6 @@ export default function CareerStages2026Page() {
 
  <section aria-labelledby="age-mean" className="mb-8">
  <h2 id="age-mean" className={h2}>나이별 평균 연봉과 세후 월급</h2>
- <AgeBoard
- rows={AGES_2025.map(([label, , ...pay]) => ({ key: decade(label), label, pay, net: pay.map(getMonthlyNetEstimateManwon) }))}
- means={[meanManwon, SEX_MEANS_2025.men, SEX_MEANS_2025.women]}
- />
  <StatTable
  className="mt-3"
  caption={`나이별 평균 총급여(국세청 ${year}년 귀속)와 세후 월급`}
@@ -158,6 +154,14 @@ export default function CareerStages2026Page() {
  </p>
  </section>
  <GuideMidAd />
+
+ {/* 나이를 고르는 기둥 — 첫 광고 아래, 종전의 남자·여자 표가 있던 자리다. 그 표보다 높아지면 다음 광고가 내려간다 */}
+ <section aria-label="내 나이의 평균 연봉">
+ <AgeBoard
+ rows={AGES_2025.map(([label, , ...pay]) => ({ key: decade(label), label, pay, net: pay.map(getMonthlyNetEstimateManwon) }))}
+ means={[meanManwon, SEX_MEANS_2025.men, SEX_MEANS_2025.women]}
+ />
+ </section>
 
  <section aria-labelledby="age-five" className="mt-10 mb-10">
  <h2 id="age-five" className={h2}>5세 단위 평균·중위 월급 (2024년 12월)</h2>
@@ -175,7 +179,7 @@ export default function CareerStages2026Page() {
  {/* CTA */}
  <Link
  href="/fun/salary-rank"
- className="block mb-12 p-6 sm:p-8 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors group"
+ className="block mb-8 p-4 sm:p-6 bg-electric rounded-3xl text-white hover:bg-blue-600 transition-colors group"
  >
  <div className="flex items-center justify-between gap-4">
  <div>

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { siteCss } from "./siteCss";
 
 vi.mock("@/components/AppLink", () => ({
   default: ({ children, ...props }: { children: ReactNode }) => createElement("a", props, children),
@@ -94,7 +95,7 @@ describe("찾기 칸", () => {
     // 휴대폰에서 카드 사이가 12px 로 좁아져도 중간 광고의 앞뒤는 종전 32px(24 + 8) 그대로다(12 + 20). 광고를 감싼 줄은 건드리지 않고 스타일시트에서 준다
     expect(source).toContain('className="ms-co-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6"');
     expect(source.match(/<div className="md:col-span-2 lg:col-span-3 my-2">\s*<(?:CalcResultAd|Display2Ad) \/>/g)).toHaveLength(2);
-    expect(readFileSync("src/app/globals.css", "utf8")).toContain("  .ms-co-grid > .my-2 { margin-block: 1.25rem; }");
+    expect(siteCss).toContain("  .ms-co-grid > .my-2 { margin-block: 1.25rem; }");
   });
 
   it("화면에서 먼 카드는 브라우저가 그리지 않고 미룬다 — 두 중간 광고 뒤의 19번째 카드부터, 짐작하는 높이는 실제보다 크지 않게", () => {
@@ -105,7 +106,7 @@ describe("찾기 칸", () => {
     const order = [...list.matchAll(/class="(?:group ms-co-card |md:col-span-2 lg:col-span-3 my-2")/g)].map((m) => (m[0].includes("ms-co-card") ? "카드" : "광고"));
     expect(order.slice(0, 20)).toEqual([...Array(6).fill("카드"), "광고", ...Array(12).fill("카드"), "광고"]);
     expect(order.slice(20)).not.toContain("광고");
-    const css = readFileSync("src/app/globals.css", "utf8");
+    const css = siteCss;
     const rules = css.match(/^@(?:media|supports)[^\n]*\.ms-co-grid > [^\n]*$/gm)!;
     expect(rules).toHaveLength(3);
     for (const rule of rules) expect(rule).toContain(":nth-child(n+22)");
@@ -125,7 +126,7 @@ describe("찾기 칸", () => {
         /^[^>]*><div class="flex justify-between[^"]*"><div [^>]*>[^<]*<\/div><span [^>]*>[^<]+<\/span><\/div><h3 [^>]*>[^<]+<\/h3><p [^>]*>[^<]+<\/p><div class="grid gap-2\.5">(?:<div [^>]*><span [^>]*>.*?<\/span><span [^>]*>[^<]+<\/span><\/div>){3}<\/div><div class="relative mt-5[^"]*"><i class="ms-range"/,
       );
     }
-    const css = readFileSync("src/app/globals.css", "utf8");
+    const css = siteCss;
     for (const part of [":first-child { display: contents; }", "h3 { grid-area: 1 / 2;", "p { grid-area: 2 / 2 /", ":nth-child(4) { grid-column: 1 / -1;", ":last-child { grid-column: 1 / -1;"])
       expect(css).toContain(`.ms-co-card > ${part}`);
   });

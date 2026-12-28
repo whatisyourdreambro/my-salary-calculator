@@ -6,10 +6,10 @@
 // 그래서 닿기만 해서는 바뀌지 않게 한다: 톡 누르면 손잡이가 그 자리로 가고, 옆으로 밀면 손가락을 따라오고, 위아래로 밀면 쪽이 넘어간다.
 // 값은 늘 진짜 range 칸에 넣는다 — 눈금에 맞추는 것도, 바뀐 것을 알리는 것(input)도 그 칸이 한다. 키보드와 화면 읽기 도구는 그 칸을 그대로 쓴다.
 //
-// 막대의 첫 아이는 range 칸, 마지막 아이의 첫 아이는 그린 손잡이다(Slider.tsx).
+// 막대의 첫 아이는 range 칸, 마지막 아이의 첫 아이는 그린 손잡이다(Slider.tsx, ../pay/MoneySlider.tsx, ../stats/HillSlider.tsx).
 import type { MouseEvent, PointerEvent } from "react";
 
-/** 손잡이가 차지하는 폭(px) — Slider 의 --w(2.75rem)와 같다. 손가락으로 잡을 수 있는 가장 작은 크기이기도 하다 */
+/** 손잡이가 차지하는 폭(px) — slider.css 의 --w(2.75rem)와 같다. 손가락으로 잡을 수 있는 가장 작은 크기이기도 하다 */
 export const KNOB = 44;
 
 /** 지금 닿아 있는 손가락. off = 손잡이 한가운데에서 비켜 잡은 만큼(손잡이 밖이면 0), moved = 옆으로 밀기 시작했나 */

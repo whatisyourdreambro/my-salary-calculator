@@ -20,6 +20,7 @@ import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
 import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
 import { regionAverage, sortByAverage } from "@/lib/regionAverage";
 import { nearestSitemapGridAmount } from "@/lib/salaryStaticParams";
+import "../../components/stats/looks.css";
 
 export const dynamic = "force-static";
 
@@ -73,7 +74,7 @@ export default function RegionIndexPage() {
 
       {/* Hero */}
       <section className="relative pt-24 pb-12 overflow-hidden text-center sm:text-left">
-        <div className="absolute inset-0 bg-gradient-to-br from-canvas via-white to-blue-50 dark:from-canvas dark:via-canvas-900 dark:to-blue-950 -z-10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-canvas via-white wage-blue-50 dark:from-canvas dark:via-canvas-900 dark:to-blue-950 -z-10" />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-primary/10 rounded-full blur-[120px] -z-10" />
 
         {/* ★ 바로 아래가 광고다 — 지도는 종전의 이름표와 숫자 셋 자리에 들어갔다(높이 356~438px) */}
@@ -83,7 +84,7 @@ export default function RegionIndexPage() {
               전국 지역별{" "}
               <span className="text-electric">평균 연봉 비교</span>
             </h1>
-            <p className="mb-2.5 mt-1 break-keep text-[13px] font-medium leading-5 text-muted-blue min-[375px]:text-sm min-[375px]:leading-5 sm:mb-0 sm:mt-3 sm:text-sm sm:leading-6 md:text-[15px] dark:text-canvas-300">
+            <p className="mb-2.5 mt-1 break-keep text-[13px] font-medium leading-5 text-muted-blue wage-min-375px-text-sm sm:mb-0 sm:mt-3 dark:text-canvas-300">
               <span className="sm:hidden">{`17개 시·도에 사는 근로자의 ${OFFICIAL_WAGE_STATS.year}년 평균(국세청)`}</span>
               <span className="max-sm:hidden">{`17개 시·도에 사는 근로자의 국세청 ${OFFICIAL_WAGE_STATS.year}년 평균입니다. 가장 높은 곳은 ${highest.name} ${formatManwonKorean(highest.manwon)}, 가장 낮은 곳은 ${lowest.name} ${formatManwonKorean(lowest.manwon)}입니다. 지역을 누르면 경력별 연봉과 세후 월급까지 볼 수 있습니다.`}</span>
             </p>

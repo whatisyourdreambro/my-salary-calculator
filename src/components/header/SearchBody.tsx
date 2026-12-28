@@ -22,6 +22,7 @@ import { readRecent, withRecent, writeRecent, type RecentSearch } from "@/lib/re
 import type { NearestResult, SearchAmountAnswer, SearchCategory, SearchEntry } from "@/lib/searchEngine";
 import { markSegments } from "@/lib/searchMark";
 import SearchTile from "./SearchTile";
+import "@/components/list.css";
 
 /** 찾는 칸(HeaderSearch)이 넘기는 화살표와 Enter */
 export interface SearchControl {
@@ -69,6 +70,7 @@ const TEXT = {
     noResults: "검색 결과가 없습니다. 다른 키워드로 검색해 보세요.", near: "똑같은 것은 없어요. 이걸 찾으셨나요?", asked: (word: string) => `‘${word}’ 검색 결과예요.`,
     company: "회사 목록에서 찾기", more: (n: number) => `회사 목록에서 ${n}곳 더 보기`, count: (n: number) => `${n}건`,
     picked: (title: string) => ` 선택: ${title}. Enter로 이동할 수 있습니다.`, loading: "불러오는 중…", error: "검색 목록을 불러오지 못했습니다.", retry: "다시 시도",
+    guess: "신입 금액은 추정", guessed: " (추정)",
     browse: "고르기", open: "열기", close: "닫기",
   },
   en: {
@@ -77,6 +79,7 @@ const TEXT = {
     noResults: "No results. Try a different keyword.", near: "No exact match. Did you mean one of these?", asked: (word: string) => `Results for “${word}”.`,
     company: "", more: () => "", count: (n: number) => `${n} ${n === 1 ? "result" : "results"}`,
     picked: (title: string) => ` Highlighted: ${title}. Press Enter to open.`, loading: "Loading…", error: "The search list could not load.", retry: "Try again",
+    guess: "", guessed: "",
     browse: "Browse", open: "Open", close: "Close",
   },
 } as const;
@@ -141,6 +144,9 @@ export function lookUp(query: string, finder: Finder): Look {
 function Marked({ text, query }: { text: string; query: string }) {
   return <>{markSegments(text, query).map(([part, hit], i) => (hit ? <mark key={i} className="ms-mark">{part}</mark> : part))}</>;
 }
+
+/** 회사 줄의 "신입 …만원"은 사이트의 추정이다. 공공기관의 "초임"과 상장사의 "공시 평균"은 공시한 값이다 */
+const isGuess = (entry: SearchEntry) => entry.pay?.startsWith("신입 ") === true;
 
 const manwonOf = (won: number) => `${Math.round(won / 10_000).toLocaleString("ko-KR")}만원`;
 
@@ -352,7 +358,12 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
             )}
             {look.groups.map((group) => (
               <section key={group.kind ?? "all"}>
-                {group.kind && <h3 className="px-4 pb-1 pt-3 text-[13px] font-semibold text-muted-foreground sm:px-5">{KIND[group.kind][en ? 1 : 0]}</h3>}
+                {(group.kind || group.entries.some(isGuess)) && (
+                  <h3 className="px-4 pb-1 pt-3 text-[13px] font-semibold text-muted-foreground sm:px-5">
+                    {group.kind ? KIND[group.kind][en ? 1 : 0] : null}
+                    {group.entries.some(isGuess) && <span className="font-normal">{group.kind ? ` · ${T.guess}` : T.guess}</span>}
+                  </h3>
+                )}
                 <ul>
                   {group.entries.map((entry) => {
                     const at = ++index;
@@ -373,7 +384,7 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
                             {entry.description && <span className={`mt-0.5 line-clamp-1 text-xs leading-5 text-muted-foreground ${en ? "" : "break-all"}`}>{deep ? <Marked text={entry.description} query={said} /> : entry.description}</span>}
                           </span>
                           {entry.pay
-                            ? <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold tabular-nums text-link">{entry.pay}</span>
+                            ? <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold tabular-nums text-link">{entry.pay}{isGuess(entry) && <span className="sr-only">{T.guessed}</span>}</span>
                             : <ArrowRight size={16} aria-hidden="true" className={`shrink-0 transition-transform ${on ? "translate-x-0.5 text-link" : "text-muted-foreground"}`} />}
                         </Link>
                       </li>

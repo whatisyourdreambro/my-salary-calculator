@@ -6,6 +6,7 @@ import Cheer from "@/components/play/Cheer";
 import KeepPlace from "@/components/play/KeepPlace";
 import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
+import "./IdealTypeWorldCup.css";
 
 // 서버(page.tsx)가 내려주는 경량 인덱스 — 회사 전체 프로필(~860KB)을 클라 번들에
 // 싣지 않기 위한 5필드 축약형 (SalaryDbClient 경량 인덱스 패턴).
@@ -123,15 +124,15 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  <div key="winner" className={`flex flex-col items-center justify-center space-y-8 py-12 ${styles.reveal}`}>
  <KeepPlace on />
  <div className="relative">
- <Crown aria-hidden className={`absolute -top-16 left-1/2 -ml-12 h-24 w-24 text-[#e0a100] ${styles.crown}`} />
+ <Crown aria-hidden className={`absolute -top-16 left-1/2 -ml-12 h-24 w-24 cup-e0a100 ${styles.crown}`} />
  <Cheer after={900} reach={120} />
- <div className="text-[120px] leading-none drop-shadow-2xl" aria-hidden="true">
+ <div className="text-[120px] leading-none cup-drop-shadow-2xl" aria-hidden="true">
  {winner.logo}
  </div>
  </div>
 
  <div className="text-center space-y-2">
- <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary/50 to-primary/80">
+ <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary cup-primary-50">
  {winner.nameKo}
  </h2>
  <p className="text-xl text-muted-foreground">{winner.industry}</p>
@@ -141,7 +142,7 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  <div className="flex flex-col items-center gap-5">
  <button
  onClick={startNewGame}
- className="flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-bold text-lg hover:bg-primary/90 transition-all shadow-lg hover:shadow-primary/25"
+ className="flex items-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-bold text-lg hover:bg-primary/90 transition-all shadow-lg cup-shadow-primary-25"
  >
  <RefreshCw size={20} />
  다시 하기
@@ -176,7 +177,7 @@ export default function IdealTypeWorldCup({ companies }: { companies: WorldcupCo
  />
 
  {/* VS Badge (Desktop) */}
- <div className="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-canvas-deeper rounded-full items-center justify-center z-30 font-black italic text-2xl text-navy border-4 border-background shadow-xl transform rotate-12">
+ <div className="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-canvas-deeper rounded-full items-center justify-center z-30 font-black italic text-2xl text-navy border-4 cup-border-background shadow-xl transform rotate-12">
  VS
  </div>
 
@@ -204,14 +205,14 @@ function ContenderCard({ company, onClick, position, turn, state }: { company: W
  {/* 고르면 고른 카드는 커지며 빛나고, 다른 카드는 기울며 물러난다 */}
  <div
  data-state={state ?? undefined}
- className={`${styles.contender} group relative h-full cursor-pointer overflow-hidden rounded-3xl border-2 ${position === "left" ? "border-electric/30 bg-gradient-to-br from-primary/20 to-blue-600/5" : "border-red-500/30 bg-gradient-to-br from-red-500/15 to-red-600/5"} hover:border-primary`}
+ className={`${styles.contender} group relative h-full cursor-pointer overflow-hidden rounded-3xl border-2 ${position === "left" ? "border-electric/30 bg-gradient-to-br cup-primary-20" : "border-red-500/30 bg-gradient-to-br cup-red-500-15"} hover:border-primary`}
  >
  <div className={`flex h-full flex-col items-center justify-center p-4 text-center md:p-8 ${position === "left" ? "max-md:pt-11" : ""}`}>
  <div aria-hidden="true" className="mb-2 text-5xl transition-transform duration-300 group-hover:scale-110 md:mb-8 md:text-8xl">
  {company.logo}
  </div>
 
- <h3 className="text-2xl font-black text-foreground md:mb-2 md:text-4xl">
+ <h3 className="text-2xl font-black text-foreground md:mb-2 cup-text-4xl">
  {company.nameKo}
  </h3>
 
@@ -220,16 +221,16 @@ function ContenderCard({ company, onClick, position, turn, state }: { company: W
  </p>
 
  <div className="grid w-full max-w-xs grid-cols-2 gap-2 md:gap-4">
- <p className="rounded-xl border border-border/50 bg-background/60 p-2 md:p-3">
+ <p className="rounded-xl border border-border/50 cup-background-60 p-2 md:p-3">
  <span className="block text-xs text-muted-foreground">신입 기본급 참고</span>
  <b className="block text-base md:text-lg">{(company.entryBase / 10000).toLocaleString('ko-KR')}만원~</b>
  </p>
- <p className="rounded-xl border border-border/50 bg-background/60 p-2 md:p-3">
+ <p className="rounded-xl border border-border/50 cup-background-60 p-2 md:p-3">
  <span className="block text-xs text-muted-foreground">조직문화 참고 점수</span>
  <b className="block text-base md:text-lg"><span className="text-primary">★</span> {company.cultureScore}</b>
  </p>
  </div>
- <span className="mt-3 inline-flex items-center rounded-full bg-primary px-5 py-1.5 text-sm font-bold text-primary-foreground md:mt-8 md:px-6 md:py-3 md:text-base">
+ <span className="mt-3 inline-flex items-center rounded-full bg-primary px-5 py-1.5 text-sm font-bold text-primary-foreground md:mt-8 md:px-6 cup-py-3">
  이 회사 고르기
  </span>
  </div>

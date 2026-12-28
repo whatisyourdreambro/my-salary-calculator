@@ -100,8 +100,8 @@ export default function CompanyRankingPage() {
         <article className="mb-10">
           <p className="text-[15px] leading-[1.8] text-muted-blue font-medium">
             {EXPLANATION}
-            {/* 업종·이름으로 고르는 표로 바로 간다(마지막 광고 아래). 글자는 종전 그대로다 */}
-            <a href="#big-rest" className="font-bold text-electric underline underline-offset-4">{`${BIG_OPEN_ROWS + 1}~${BIG_RANK_ROWS}위`}</a>
+            {/* 업종·이름으로 고르는 표로 바로 간다(마지막 광고 아래). 글자는 종전 그대로다 — 굵게 하면 396·525px 에서 한 줄이 는다 */}
+            <a href="#big-rest" className="text-electric underline underline-offset-4">{`${BIG_OPEN_ROWS + 1}~${BIG_RANK_ROWS}위`}</a>
             {"와 셈한 방법, 초봉을 확인한 자료는 아래에 있습니다."}
           </p>
         </article>

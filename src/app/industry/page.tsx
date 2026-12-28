@@ -16,6 +16,7 @@ import PayRange from "@/components/stats/PayRange";
 import { BUSINESS_2025 } from "@/data/officialWageGroups.generated";
 import { OFFICIAL_WAGE_STATS } from "@/data/officialWageStats";
 import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
+import "../../components/stats/looks.css";
 
 export const dynamic = "force-static";
 
@@ -81,7 +82,7 @@ export default function IndustryIndexPage() {
               <Fragment key={industry.id}>
               <Link
                 href={`/industry/${industry.id}`}
-                className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 px-5 py-4 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all group"
+                className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 px-5 py-4 hover:shadow-md wage-blue-300 dark:hover:border-blue-600 transition-all group"
               >
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">

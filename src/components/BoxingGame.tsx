@@ -6,6 +6,7 @@ import styles from "@/components/play/play.module.css";
 import { CompanyProfile } from "@/types/company";
 import { ComparisonResult } from "@/lib/versusEngine";
 import { Trophy, Zap, Star } from "lucide-react";
+import "./BoxingGame.css";
 
 interface BoxingGameProps {
  companyA: CompanyProfile;
@@ -95,7 +96,7 @@ export default function BoxingGame({
  <button type="button" autoFocus onClick={onFinish} className="absolute right-4 top-4 z-[60] min-h-11 rounded-xl border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground">
  애니메이션 건너뛰고 결과 보기
  </button>
- <div key={cameraShake ? "hit" : "calm"} className={`relative mx-3 w-full max-w-3xl overflow-hidden rounded-3xl border-4 border-primary/50 bg-white p-4 shadow-2xl sm:p-8 ${cameraShake ? styles.shake : ""}`}>
+ <div key={cameraShake ? "hit" : "calm"} className={`relative mx-3 w-full max-w-3xl overflow-hidden rounded-3xl border-4 boxing-primary-50 bg-white p-4 shadow-2xl sm:p-8 ${cameraShake ? styles.shake : ""}`}>
  {/* 남은 힘 — 이름과 막대. 색은 결과 화면과 같다(왼쪽 파랑, 오른쪽 주황) */}
  <div className="grid grid-cols-2 gap-5">
  <div className="min-w-0">
@@ -104,7 +105,7 @@ export default function BoxingGame({
  <span className="truncate">{companyA.name.ko}</span>
  <span className="shrink-0 tabular-nums">{hpA}%</span>
  </div>
- <div className={styles.power}><i style={{ "--v": hpA / 100 } as CSSProperties} className="bg-[#1a66d6]" /></div>
+ <div className={styles.power}><i style={{ "--v": hpA / 100 } as CSSProperties} className="boxing-1a66d6" /></div>
  </div>
  <div className="min-w-0">
  <div className="flex flex-row-reverse justify-between text-navy font-black text-xl mb-2 uppercase tracking-tighter">
@@ -118,7 +119,7 @@ export default function BoxingGame({
  {/* 링 — 때리는 쪽이 파고들고, 맞은 쪽이 밀려난다 */}
  <div aria-hidden="true" className="flex h-56 items-center justify-between px-2 sm:h-72 sm:px-16">
  <span className={styles.fighter} data-move={attacker === "A" ? "hit" : attacker === "B" ? "ouch" : undefined} style={{ "--way": 1 } as CSSProperties}>
- {companyA.logo}<i className="bg-[#1a66d6]" />{attacker === "B" && <Star className={styles.pow} />}
+ {companyA.logo}<i className="boxing-1a66d6" />{attacker === "B" && <Star className={styles.pow} />}
  </span>
  <span className="text-4xl font-black italic text-primary sm:text-6xl">VS</span>
  <span className={styles.fighter} data-move={attacker === "B" ? "hit" : attacker === "A" ? "ouch" : undefined} style={{ "--way": -1 } as CSSProperties}>
@@ -135,7 +136,7 @@ export default function BoxingGame({
  className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-card px-5 text-center text-card-foreground"
  >
  <Trophy aria-hidden className={`mb-3 h-20 w-20 text-link sm:h-28 sm:w-28 ${styles.face}`} />
- <h2 className="text-5xl font-black italic tracking-tighter text-link sm:text-7xl">
+ <h2 className="text-5xl font-black italic tracking-tighter text-link boxing-text-7xl">
  KO!
  </h2>
  <p className="mb-3 mt-2 text-2xl font-bold text-card-foreground">

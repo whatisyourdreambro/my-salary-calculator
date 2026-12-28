@@ -4,7 +4,16 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { engine } from "@/lib/motion/engine";
+
+type Spread = typeof import("@/lib/motion/theme").spreadTheme;
+let spread: Promise<Spread | null> | undefined;
+/** 번지는 움직임은 단추에 손이 닿을 때 받는다(동작 줄이기면 받지 않는다). import() 는 서버 묶음에 들어가지 않게 typeof window 의 참 분기에만 둔다 */
+const loadSpread = () => {
+  if (typeof window !== "undefined" && !matchMedia("(prefers-reduced-motion: reduce)").matches) spread ??= import("@/lib/motion/theme").then((module) => module.spreadTheme, () => null);
+  return spread ?? Promise.resolve(null);
+};
+/** 늦으면 기다리지 않고 바로 바꾼다 */
+const soon = () => Promise.race([loadSpread(), new Promise<null>((done) => { setTimeout(done, 200, null); })]);
 
 export default function ThemeToggle() {
   const { setTheme, resolvedTheme } = useTheme();
@@ -32,10 +41,16 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
+      onPointerEnter={loadSpread}
+      onPointerDown={loadSpread}
+      onFocus={loadSpread}
       onClick={(event) => {
-        const change = () => { setTurned(true); setTheme(dark ? "light" : "dark"); };
-        if (engine.spread) engine.spread(event.currentTarget, change);
-        else change();
+        const button = event.currentTarget;
+        const next = dark ? "light" : "dark";
+        // 고른 화면은 누른 순간에 적는다(next-themes 의 저장 칸) — 번지는 움직임을 기다리는 사이에 쪽을 떠나도 남는다
+        try { localStorage.setItem("theme", next); } catch { /* 저장소가 막힌 화면 */ }
+        const change = () => { setTurned(true); setTheme(next); };
+        void soon().then((run) => (run ? run(button, change) : change()));
       }}
       aria-label={label}
       title={label}

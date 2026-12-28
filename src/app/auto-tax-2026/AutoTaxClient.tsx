@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import NumberInput from "@/components/NumberInput";
 import { calcAutoTax, ccTier } from "@/lib/autoTax";
+import Slider from "@/components/calc/Slider";
 
 function fmt(n: number): string {
   return Math.round(n).toLocaleString("ko-KR");
@@ -67,17 +68,7 @@ export default function AutoTaxClient() {
           <label htmlFor="auto-tax-years" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             차령: {years}년차
           </label>
-          <input
-            id="auto-tax-years"
-            type="range"
-            value={years}
-            onChange={(e) => setYears(Number(e.target.value))}
-            min={1}
-            max={15}
-            step={1}
-            className="w-full"
-            aria-valuetext={`${years}년차`}
-          />
+          <Slider id="auto-tax-years" className="-my-2.5" label="차령" value={years} min={1} max={15} step={1} text={`${years}년차`} onChange={setYears} />
           <p className="mt-2 text-xs text-faint-blue">
             경감률: {reductionPercent}% {isElectric ? "(전기차는 경감 없음)" : years < 3 ? "(3년차부터 경감 시작)" : `(매년 5%씩 차감, 최대 50%)`}
           </p>

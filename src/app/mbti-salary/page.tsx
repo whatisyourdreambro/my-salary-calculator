@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { normalizeShareImageText } from "@/lib/shareImage";
+import "./mbti-salary.css";
 
 // 인생 연봉 그래프 차트(recharts)는 지연 로드 — recharts가 무거워 First Load 에서 제외.
 const MbtiSalaryChart = dynamic(() => import("@/components/charts/MbtiSalaryChart"), {
@@ -123,7 +124,7 @@ export default function MbtiSalaryPage() {
  <div className="relative z-10 flex items-center justify-center min-h-screen p-4 pt-20">
  {step === "intro" && (
  <div className="text-center">
- <h1 className="text-4xl sm:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-[#3D7FF5]">
+ <h1 className="text-4xl sm:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary mbti-3d7ff5">
  당신의 부(富)는
  <br />
  어떤 모습일까요?
@@ -136,7 +137,7 @@ export default function MbtiSalaryPage() {
  <button
  onClick={handleStart}
  type="button"
- className="mt-10 rounded-full bg-electric px-12 py-4 text-lg font-bold text-white shadow-lg shadow-blue-500/30 transition-transform hover:scale-105 active:scale-95"
+ className="mt-10 rounded-full bg-electric px-12 py-4 text-lg font-bold text-white shadow-lg mbti-shadow-blue-500-30 transition-transform hover:scale-105 active:scale-95"
  >
  운명 확인하기
  </button>
@@ -180,7 +181,7 @@ export default function MbtiSalaryPage() {
  {step === "loading" && (
  <div role="status" className="text-center">
  <svg aria-hidden="true" viewBox="0 0 240 110" className={`mx-auto w-60 text-electric ${styles.line}`}>
- <path d="M6 104h228" className="text-canvas-200" /><path pathLength="100" d="M8 96c40-4 52-10 78-28s38-8 62-30 44-26 84-32" />
+ <path d="M6 104h228" className="mbti-canvas-200" /><path pathLength="100" d="M8 96c40-4 52-10 78-28s38-8 62-30 44-26 84-32" />
  </svg>
  <h2 className="mt-6 text-2xl font-bold">
  재미용 캐릭터 결과를 준비하는 중...
@@ -203,7 +204,7 @@ export default function MbtiSalaryPage() {
  <p className="text-center font-semibold text-primary">
  캐릭터의 가상 연봉 그래프는...
  </p>
- <h2 className="text-4xl font-bold text-center my-2 bg-clip-text text-transparent bg-gradient-to-r from-primary to-[#3D7FF5]">
+ <h2 className="text-4xl font-bold text-center my-2 bg-clip-text text-transparent bg-gradient-to-r from-primary mbti-3d7ff5">
  {result.title} <span className="text-3xl">{result.icon}</span>
  </h2>
  <span className="relative mx-auto block h-0 w-0"><Cheer after={560} reach={120} /></span>
@@ -222,19 +223,19 @@ export default function MbtiSalaryPage() {
  </div>
 
  {/* 범례 글자색을 카드의 밝은·어두운 테마에 맞춘다 */}
- <div className="h-60 w-full my-3 [&_.recharts-legend-item-text_span]:!text-muted-foreground">
+ <div className="h-60 w-full my-3 mbti-recharts-legend-item-t">
  <MbtiSalaryChart data={result.data} />
  </div>
 
  {/* [가치 증대] 개인 맞춤형 분석 추가 */}
  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
- <div className="bg-border/50 p-4 rounded-lg">
+ <div className="mbti-border-50 p-4 rounded-lg">
  <h4 className="font-bold text-lg text-primary ">
  Financial DNA: 강점
  </h4>
  <p className="text-sm mt-2">{result.dna.strength}</p>
  </div>
- <div className="bg-border/50 p-4 rounded-lg">
+ <div className="mbti-border-50 p-4 rounded-lg">
  <h4 className="font-bold text-lg text-electric ">
  Financial DNA: 약점
  </h4>

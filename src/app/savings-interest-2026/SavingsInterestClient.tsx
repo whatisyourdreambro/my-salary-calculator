@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import NumberInput from "@/components/NumberInput";
+import Slider from "@/components/calc/Slider";
 
 type Product = "savings" | "deposit"; // 정기적금 / 정기예금
 type InterestType = "simple" | "compound"; // 단리 / 복리
@@ -142,18 +143,7 @@ export default function SavingsInterestClient() {
           <label htmlFor={`${fieldId}-months`} className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             가입 기간: {months}개월 ({(months / 12).toFixed(1)}년)
           </label>
-          <input
-            id={`${fieldId}-months`}
-            type="range"
-            value={months}
-            onChange={(e) => setMonths(Number(e.target.value))}
-            min={1}
-            max={120}
-            step={1}
-            className="w-full"
-            aria-label="가입 기간"
-            aria-valuetext={`${months}개월`}
-          />
+          <Slider id={`${fieldId}-months`} className="-my-2.5" label="가입 기간" value={months} min={1} max={120} step={1} text={`${months}개월`} onChange={setMonths} />
         </div>
 
         {/* 금리 */}
@@ -161,18 +151,7 @@ export default function SavingsInterestClient() {
           <label htmlFor={`${fieldId}-rate`} className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             연 이자율: {annualRate.toFixed(2)}%
           </label>
-          <input
-            id={`${fieldId}-rate`}
-            type="range"
-            value={annualRate}
-            onChange={(e) => setAnnualRate(Number(e.target.value))}
-            min={0.1}
-            max={10}
-            step={0.1}
-            className="w-full"
-            aria-label="연 이자율"
-            aria-valuetext={`${annualRate.toFixed(2)}%`}
-          />
+          <Slider id={`${fieldId}-rate`} className="-my-2.5" label="연 이자율" value={annualRate} min={0.1} max={10} step={0.1} text={`${annualRate.toFixed(2)}%`} onChange={setAnnualRate} />
         </div>
 
         {/* 비과세 옵션 */}

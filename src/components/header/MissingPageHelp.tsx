@@ -4,14 +4,16 @@
 // 두고, 어느 쪽에나 있는 Header 가 그 자리를 보면 이 파일을 받아 채운다. 찾는 동안에는 서버가 그린 회색 줄 셋이 자리를 지킨다.
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal, flushSync } from "react-dom";
 import { ArrowRight, Search } from "lucide-react";
 import Link from "@/components/AppLink";
 import { flip } from "@/lib/motion/flip";
 import type { SearchEntry } from "@/lib/searchEngine";
+import MissingScene from "./MissingScene";
 import { openSearch } from "./openFrom";
 import SearchTile from "./SearchTile";
+import "./missing.css";
 
 const TEXT = {
   ko: { list: "추천 쪽", ask: "이 쪽을 찾으셨나요?", search: "회사·계산기·가이드 검색" },
@@ -33,6 +35,9 @@ export default function MissingPageHelp({ box, path }: { box: HTMLElement; path:
   const t = TEXT[en ? "en" : "ko"];
   const [found, setFound] = useState<SearchEntry[] | null>(null);
   const asked = useRef("");
+  // 머리 그림(영어 쪽에는 자리가 없다). 쪽이 이미 뜬 뒤라 자리는 정해져 있고, 그림은 그 안에서 내려온다
+  const stage = useMemo(() => box.parentElement?.querySelector("[data-missing-scene]"), [box]);
+  const scene = stage && createPortal(<MissingScene />, stage);
 
   useEffect(() => {
     if (asked.current === path) return;
@@ -47,12 +52,13 @@ export default function MissingPageHelp({ box, path }: { box: HTMLElement; path:
     similar(path, en).then(show, () => show([]));
   }, [box, path, en]);
 
-  if (!found) return null;
+  if (!found) return scene ?? null;
   return (
     <>
+      {scene}
       {found.length > 0 && (
         <section aria-label={t.list}>
-          <p className="mb-2 text-sm font-semibold text-foreground">{t.ask}</p>
+          <p className="mb-2 text-sm font-semibold text-foreground">{t.ask}{found.some((entry) => entry.pay?.startsWith("신입 ")) && <span className="ml-2 text-xs font-normal text-muted-foreground">신입 금액은 추정</span>}</p>
           <ul>
             {found.map((entry, i) => (
               <li key={entry.href} data-ms-enter="new" style={{ "--ms-i": i } as React.CSSProperties} className="mb-2">
@@ -62,7 +68,7 @@ export default function MissingPageHelp({ box, path }: { box: HTMLElement; path:
                     <span className="line-clamp-2 text-[15px] font-bold leading-5 text-foreground">{entry.title}</span>
                     {entry.description && <span className="mt-0.5 line-clamp-1 text-xs leading-5 text-muted-foreground">{entry.description}</span>}
                   </span>
-                  {entry.pay && <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-link">{entry.pay}</span>}
+                  {entry.pay && <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-link">{entry.pay}{entry.pay.startsWith("신입 ") && <span className="sr-only"> (추정)</span>}</span>}
                   <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-link" />
                 </Link>
               </li>

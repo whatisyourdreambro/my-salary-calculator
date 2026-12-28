@@ -1,5 +1,5 @@
 // 창(검색·전체 메뉴)이 누른 단추에서 펼쳐지고 그리로 접히게, 단추 가운데의 자리를 창에 적어 둔다 (2026-12-27).
-// 움직임은 globals.css 의 [data-ms-unfold] 가 맡는다. 단추가 보이지 않으면(닫힌 메뉴 안) 화면 오른쪽 위에서 펼친다.
+// 움직임은 late.css 의 [data-ms-unfold] 가 맡는다. 단추가 보이지 않으면(닫힌 메뉴 안) 화면 오른쪽 위에서 펼친다.
 export function openFrom(dialog: HTMLElement | null, from: Element | null | undefined) {
   if (!dialog) return;
   const r = from?.getBoundingClientRect();

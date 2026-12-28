@@ -17,6 +17,7 @@ import { displayedDisclosedSource, isCompanyMetaDisclosedLive } from "@/lib/comp
 import Link from "@/components/AppLink";
 import { RowBar } from "@/components/motion/RowBar";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import "../app/salary-db/looks.css";
 
 /** 근속연수 — 소수 1자리까지만 표시 (13.7 → "13.7", 15 → "15") */
 function formatTenure(years: number): string {
@@ -259,7 +260,7 @@ export default function CompanyDisclosedSalary({
           <p className="mb-3">
             <Link
               href="/insights/listed-avg-salary-top100-2026"
-              className="inline-flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1.5 text-xs font-bold text-electric hover:bg-electric/20 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-electric/10 px-3 py-1.5 text-xs font-bold text-electric firm-electric-20 transition-colors"
             >
               <Trophy size={13} className="flex-shrink-0" aria-hidden="true" />
               {/* 한 span 으로 묶는다 — 따로 두면 flex 칸이 셋으로 갈려 좁은 화면에서 '37위'가 세로로 한 글자씩 쪼개졌다 */}

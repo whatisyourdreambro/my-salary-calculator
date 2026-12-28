@@ -7,6 +7,7 @@
 //
 // 이미지로 저장하는 카드(html2canvas) 안에서는 쓰지 않는다 — clip-path 를 그리지 못해 막대가 다 찬 것으로 나온다. 거기서는 width 를 쓴다.
 import type { CSSProperties } from "react";
+import "@/components/motion/figures.css";
 
 const unit = (value: number) => (Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0);
 

@@ -5,10 +5,11 @@
 //  - 처음 모습은 서버가 그린 원화 순이고, 줄 수와 줄 높이가 늘 같아 무엇을 골라도 바로 아래 광고가 움직이지 않는다.
 //  - 줄 뒤의 막대는 고른 순서의 크기다: 원화는 원화 금액, 물가 반영은 물가를 맞춘 달러. 1위가 끝까지.
 //  - ★ 첫 광고 위다. 단추 줄(50px)의 자리는 표의 줄을 1px 씩 좁혀 마련했다 — 고칠 때는 320~1442px 를 모두 잴 것.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import RowBar, { BARS } from "@/components/stats/RowBar";
-import { flip } from "@/lib/motion/flip";
+import { glide, warmGlide } from "@/lib/motion/glide";
+import "./global.css";
 
 export interface WageRow {
   code: string;
@@ -27,15 +28,16 @@ const KINDS = [["won", "원화 금액 순"], ["ppp", "물가 반영 순"]] as co
 type Kind = (typeof KINDS)[number][0];
 
 const TABLE =
-  "[&_a]:text-inherit [&_a]:underline [&_a]:decoration-muted-foreground/40 [&_a]:underline-offset-2 [&_a:hover]:text-electric " +
-  "w-full table-fixed text-left [&_td]:p-0 [&_td]:py-[2px] [&_td]:text-[13px] [&_td]:leading-5 [&_td]:text-right [&_td:first-child]:text-left " +
-  "[&_thead_th]:border-0 [&_thead_th]:bg-transparent [&_thead_th]:p-0 [&_thead_th]:pb-0.5 [&_thead_th]:align-bottom [&_thead_th]:text-[11px] [&_thead_th]:leading-[14px] [&_thead_th]:text-muted-foreground " +
-  "[&_tbody_th]:truncate [&_tbody_th]:bg-transparent [&_tbody_th]:p-0 [&_tbody_th]:py-[2px] [&_tbody_th]:text-[13px] [&_tbody_th]:font-bold [&_tbody_th]:leading-5 [&_tbody_th]:text-foreground " +
-  "[&_tbody_tr:last-child>*]:border-b-0 min-[600px]:[&_td]:py-[3px] min-[600px]:[&_tbody_th]:py-[3px] lg:[&_td]:py-[5px] lg:[&_td]:text-sm lg:[&_tbody_th]:py-[5px] lg:[&_tbody_th]:text-sm";
+  "[&_a]:text-inherit [&_a]:underline world-a-decoration-muted-for [&_a:hover]:text-electric " +
+  "w-full table-fixed text-left [&_td]:p-0 world-td-py-2px [&_td]:text-[13px] [&_td]:leading-5 [&_td]:text-right " +
+  "[&_thead_th]:border-0 world-thead-th-bg-transparen [&_thead_th]:p-0 " +
+  "world-tbody-th-truncate [&_tbody_th]:bg-transparent [&_tbody_th]:p-0 [&_tbody_th]:text-[13px] [&_tbody_th]:font-bold [&_tbody_th]:leading-5 " +
+  "world-tbody-tr-last-child-bo";
 
 export default function WageRace({ rows }: { rows: WageRow[] }) {
   const [by, setBy] = useState<Kind>("won");
   const box = useRef<HTMLDivElement>(null);
+  useEffect(warmGlide, []);
   const rank = (row: WageRow) => (by === "won" ? row.rankWon : row.rankPpp);
   const sorted = [...rows].sort((a, b) => rank(a) - rank(b));
   const half = Math.ceil(rows.length / 2);
@@ -62,7 +64,7 @@ export default function WageRace({ rows }: { rows: WageRow[] }) {
       </thead>
       <tbody>
         {list.map((row) => (
-          <tr key={row.code} data-ms-quiet="" className={row.code === "KOR" ? "bg-[#e8590c]/15 dark:bg-[#ff8a3d]/20" : undefined}>
+          <tr key={row.code} data-ms-quiet="" className={row.code === "KOR" ? "world-e8590c-15 dark:bg-[#ff8a3d]/20" : undefined}>
             <td className="font-black text-electric"><RowBar value={row[by] / most} />{rank(row)}</td>
             <th scope="row">{row.href ? <a href={row.href}>{row.name}</a> : row.name}</th>
             <td className="font-bold">{row.year}</td>
@@ -75,15 +77,15 @@ export default function WageRace({ rows }: { rows: WageRow[] }) {
   );
   return (
     <>
-      <div role="group" aria-label="순서" className="mb-1 mt-0.5 grid grid-cols-2 gap-0.5 rounded-xl bg-secondary p-0.5 min-[600px]:mt-0 min-[600px]:max-w-xs">
+      <div role="group" aria-label="순서" className="mb-0.5 grid grid-cols-2 gap-0.5 rounded-xl bg-secondary p-0.5 min-[600px]:max-w-xs">
         {KINDS.map(([key, name]) => (
-          <button key={key} type="button" aria-pressed={by === key} onClick={() => by !== key && flip(box.current, () => flushSync(() => setBy(key)), "tbody > tr")}
-            className="min-h-10 rounded-[0.625rem] text-sm font-bold text-muted-foreground transition-colors aria-pressed:bg-card aria-pressed:text-electric aria-pressed:shadow-sm">
+          <button key={key} type="button" aria-pressed={by === key} onClick={() => by !== key && glide(box.current, () => flushSync(() => setBy(key)), "tbody > tr")}
+            className="min-h-11 rounded-[0.625rem] text-sm font-bold text-muted-foreground transition-colors aria-pressed:bg-card aria-pressed:text-electric aria-pressed:shadow-sm">
             {name}
           </button>
         ))}
       </div>
-      <div ref={box} className="grid items-start min-[600px]:grid-cols-2 min-[600px]:gap-x-6">
+      <div ref={box} className="grid items-start world-min-600px-grid-cols-2 min-[600px]:gap-x-6">
         <div className={BARS}>{part(sorted.slice(0, half), false)}</div>
         <div className={BARS}>{part(sorted.slice(half), true)}</div>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import "../pay/looks.css";
 
 interface SegmentedControlProps<T extends string> {
   label: string;
@@ -17,7 +18,7 @@ export default function SegmentedControl<T extends string>({ label, value, onCha
   return <fieldset className="min-w-0" aria-describedby={description ? `${id}-description` : undefined}>
     <legend className="mb-2 text-sm font-semibold text-foreground">{label}</legend>
     <div className={`grid ${pair ? "grid-cols-2" : "grid-cols-1"} gap-2 ${options.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
-      {options.map(option => <label key={option.value} data-state={value === option.value ? "active" : "inactive"} className="ms-tab flex min-h-11 min-w-0 cursor-pointer items-center justify-start gap-2 rounded-lg px-3 py-3 text-sm sm:justify-center focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
+      {options.map(option => <label key={option.value} data-state={value === option.value ? "active" : "inactive"} className="ms-tab flex min-h-11 min-w-0 cursor-pointer items-center justify-start gap-2 rounded-lg px-3 py-3 text-sm sm:justify-center focus-within:outline focus-within:outline-2 pay-outline-offset-2">
         <input type="radio" name={id} value={option.value} checked={value === option.value} onChange={() => onChange(option.value)} className="h-4 w-4 shrink-0 accent-primary" />
         <span>{option.label}</span>
       </label>)}

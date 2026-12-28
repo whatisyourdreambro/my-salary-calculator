@@ -5,6 +5,7 @@ import { OFFICIAL_ENTRY_CHECKED_ON, type OfficialEntryRow } from "@/data/officia
 import { formatManwonShort } from "@/lib/manwonFormat";
 import { basisGroups, olderEntries, rankedEntries } from "@/lib/salary-data/officialEntryRanking";
 import { LINK } from "./EntryTables";
+import "./entry.css";
 
 const box = "rounded-2xl border border-canvas-200 bg-white p-5 sm:p-6";
 const summary = "cursor-pointer break-keep text-base font-black text-navy";
@@ -51,7 +52,7 @@ export default function EntryMore({ estimated }: { estimated: readonly Estimated
       <details className={box}>
         <summary className={summary}>회사별 원문 문구와 조건</summary>
         <p className={`${text} mt-3`}>보고서의 표는 칸 이름과 숫자를 이어서 옮겼습니다.</p>
-        <dl className="mt-1 divide-y divide-canvas-200 break-keep text-[13px] leading-6 text-muted-blue [overflow-wrap:anywhere] [&_b]:text-navy [&_div]:py-2 [&_dt]:text-navy">
+        <dl className="mt-1 divide-y divide-canvas-200 break-keep text-[13px] leading-6 text-muted-blue [overflow-wrap:anywhere] [&_b]:text-navy entry-div-py-2 [&_dt]:text-navy">
           {evidence.map(({ name, row }) => (
             <div key={name + (row.unit ?? "") + row.use}>
               <dt><b>{name}</b> {row.who}</dt>
@@ -69,7 +70,7 @@ export default function EntryMore({ estimated }: { estimated: readonly Estimated
           회사가 밝힌 금액이 아닙니다. 공개된 정보와 업계 통념으로 본 신입 기본급에 평균 성과급을 더한 2026년 추정(흔히 ‘영끌’이라고 부르는
           금액)이라 위 순위와 견줄 수 없습니다. 스톡옵션과 우리사주는 넣지 않았습니다.
         </p>
-        <ol className="mt-2 grid gap-x-8 text-sm sm:grid-cols-2 [&_li]:flex [&_li]:items-baseline [&_li]:gap-2 [&_li]:border-b [&_li]:border-canvas-200 [&_li]:py-2">
+        <ol className="mt-2 grid gap-x-8 text-sm sm:grid-cols-2 [&_li]:flex [&_li]:items-baseline [&_li]:gap-2 [&_li]:border-b [&_li]:border-canvas-200 entry-li-py-2">
           {estimated.map((company, index) => (
             <li key={company.id}>
               <span className="w-6 shrink-0 font-black tabular-nums text-electric">{index + 1}</span>{" "}

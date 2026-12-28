@@ -17,7 +17,7 @@ export default function DsrCalculator() {
   return (
     <div className="mx-auto w-full max-w-2xl overflow-hidden rounded-3xl border border-canvas bg-white shadow-xl">
       <div className="border-b border-canvas bg-canvas px-6 py-5">
-        <h2 className="flex items-center gap-2 text-xl font-bold">
+        <h2 className="flex items-center gap-1 text-xl font-bold">
           <Building2 className="h-5 w-5 shrink-0 text-electric" />
           DSR (총부채원리금상환비율) 계산기
         </h2>

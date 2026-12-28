@@ -34,6 +34,8 @@ import NumberInput from "@/components/NumberInput";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { useShow } from "@/hooks/useShow";
 import { flip } from "@/lib/motion/flip";
+import "@/components/calc/answer.css";
+import "./fire.css";
 
 // --- Types & Utilities ---
 
@@ -235,7 +237,7 @@ const CurrencyInput = ({
  enterKeyHint="done"
  value={value}
  onChange={handleChange}
- className="w-full py-3 text-3xl font-sans font-bold bg-transparent border-b-2 border-canvas focus:border-primary transition-all text-foreground placeholder-stone-300 outline-none"
+ className="w-full py-3 text-3xl font-sans font-bold bg-transparent border-b-2 border-canvas focus:border-primary transition-all text-foreground fire-placeholder-stone-300 outline-none"
  />
  <span className="absolute right-0 top-1/2 -translate-y-1/2 text-faint-blue font-sans text-xl pointer-events-none group-focus-within:text-primary transition-colors">
  원
@@ -473,18 +475,18 @@ export default function FireCalculator() {
  <LiveAnswer to="fire-answer" label="은퇴 나이" text={answer} />
  </>
  );
- const nextButton = "w-full min-h-14 py-4 bg-primary text-white font-sans font-bold rounded-xl text-lg hover:shadow-xl transition-all tracking-wide";
+ const nextButton = "w-full min-h-14 py-4 bg-primary text-white font-sans font-bold rounded-xl text-lg fire-shadow-xl transition-all tracking-wide";
 
  return (
  <>
  {step === "intro" ? (
  <div
  key="intro"
- className="bg-white p-8 sm:p-20 rounded-[3rem] shadow-2xl border border-canvas text-center relative overflow-hidden group max-sm:!px-6 sm:!px-12 sm:!py-14"
+ className="bg-white p-8 fire-px-6 rounded-[3rem] shadow-2xl border border-canvas text-center relative overflow-hidden group"
  >
  {/* Decorative Elements */}
  <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2" />
- <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none translate-y-1/2 -translate-x-1/2" />
+ <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none fire-translate-y-1-2 -translate-x-1/2" />
 
  <div className="mx-auto max-w-3xl space-y-7 relative z-10">
  <p className="text-lg sm:text-xl font-sans text-faint-blue leading-relaxed">
@@ -493,7 +495,7 @@ export default function FireCalculator() {
  </p>
 
  {/* 첫 화면부터 답: 두 막대를 밀면 은퇴 나이와 곡선이 바로 바뀐다 */}
- <div className="grid gap-x-12 gap-y-5 text-left md:grid-cols-2 md:items-center">
+ <div className="grid gap-x-8 gap-y-5 text-left sm:grid-cols-2 sm:items-center md:gap-x-12">
  <div>
  <p className="text-sm text-muted-blue">{`${inputs.currentAge}세에 ${inKorean(parseNumber(inputs.currentSavings))}으로 시작하면`}</p>
  <p id="fire-first" className="flex h-14 items-center whitespace-nowrap text-[2.75rem] font-black leading-none text-primary"><Reels text={answer} />{yearsToFire !== Infinity && yearsToFire !== 0 && <span className="ml-2 text-2xl font-bold text-foreground">에 은퇴</span>}</p>
@@ -509,7 +511,7 @@ export default function FireCalculator() {
  <button
  type="button"
  onClick={() => go("essentials")}
- className="group relative w-full max-w-sm mx-auto min-h-14 py-4 bg-primary text-white font-sans font-bold tracking-wider rounded-xl text-lg hover:shadow-xl hover:shadow-primary/20 transition-all flex items-center justify-center gap-3"
+ className="group relative w-full max-w-sm mx-auto min-h-14 py-4 bg-primary text-white font-sans font-bold tracking-wider rounded-xl text-lg fire-shadow-xl-2 transition-all flex items-center justify-center gap-3"
  >
  시뮬레이션 시작 <ArrowRight className="w-4 h-4" />
  </button>
@@ -546,7 +548,7 @@ export default function FireCalculator() {
  onClick={() => go(STEPS[index])}
  className="flex min-h-11 flex-col items-center gap-1.5"
  >
- <span className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-[13px] font-black transition-all duration-300 ${isActive ? "bg-primary border-primary text-white" : "bg-white border-canvas-deep text-faint-blue"} ${isCurrent ? "scale-110" : ""}`}>{index + 1}</span>
+ <span className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-[13px] font-black transition-all duration-300 ${isActive ? "bg-primary border-primary text-white" : "bg-white border-canvas-deep text-faint-blue"} ${isCurrent ? "fire-scale-110" : ""}`}>{index + 1}</span>
  <span className={`whitespace-nowrap text-xs font-bold sm:text-[13px] ${isActive ? "text-primary" : "text-faint-blue"}`}>
  {name}
  </span>
@@ -560,7 +562,7 @@ export default function FireCalculator() {
 
  <div className="px-6 py-8 sm:p-16 relative min-h-[600px] flex items-center">
  {step === "essentials" && (
- <div key="essentials" data-ms-enter="new" className="space-y-9 md:space-y-8 max-w-2xl mx-auto w-full">
+ <div key="essentials" data-ms-enter="new" className="fire-space-y-9 max-w-2xl mx-auto w-full">
  <div className="text-center">
  <h2 className="text-3xl font-sans font-bold text-foreground mb-2">현재 재무 상태</h2>
  <p className="text-muted-blue font-sans">칸에 치거나 아래 손잡이를 밀어 보세요.</p>
@@ -618,7 +620,7 @@ export default function FireCalculator() {
  )}
 
  {step === "investment" && (
- <div key="investment" data-ms-enter="new" className="space-y-9 md:space-y-8 max-w-4xl mx-auto w-full">
+ <div key="investment" data-ms-enter="new" className="fire-space-y-9 max-w-4xl mx-auto w-full">
  <div className="text-center">
  <h2 className="text-3xl font-sans font-bold text-foreground mb-2">투자 전략 선택</h2>
  <p className="text-muted-blue">한 해에 얼마나 불어날지 고르세요. 수익률이 높을수록 오르내림도 큽니다.</p>
@@ -633,7 +635,7 @@ export default function FireCalculator() {
  type="button"
  aria-pressed={chosen}
  onClick={() => handleInputChange("investmentStrategy", id)}
- className={`grid grid-cols-[auto_1fr_auto] items-center gap-4 rounded-3xl border-2 p-4 text-left transition-all sm:block sm:space-y-4 sm:p-6 sm:text-center ${chosen
+ className={`grid fire-grid-cols-auto-1fr-aut items-center gap-4 rounded-3xl border-2 p-4 text-left transition-all sm:block sm:p-6 sm:text-center ${chosen
  ? "border-primary bg-primary/5"
  : "border-canvas bg-white hover:border-primary/40"
  }`}
@@ -713,7 +715,7 @@ export default function FireCalculator() {
  )}
 
  {step === "events" && (
- <div key="events" data-ms-enter="new" className="space-y-9 md:space-y-8 max-w-3xl mx-auto w-full">
+ <div key="events" data-ms-enter="new" className="fire-space-y-9 max-w-3xl mx-auto w-full">
  <div className="text-center">
  <h2 className="text-3xl font-sans font-bold text-foreground mb-2">생애 이벤트 계획</h2>
  <p className="text-muted-blue">결혼, 집 사기처럼 큰돈이 오갈 때를 넣어 보세요. 없으면 바로 결과로 가도 됩니다.</p>
@@ -760,7 +762,7 @@ export default function FireCalculator() {
  aria-label="이벤트 종류"
  value={event.type}
  onChange={(e) => updateLifeEvent(index, "type", e.target.value)}
- className="min-h-11 p-2 bg-transparent font-bold text-sm text-muted-blue focus:text-foreground outline-none cursor-pointer"
+ className="min-h-11 p-2 bg-transparent font-bold text-sm text-muted-blue fire-text-foreground outline-none cursor-pointer"
  >
  <option value="oneTimeExpense">지출 (-)</option>
  <option value="oneTimeIncome">수입 (+)</option>
@@ -820,7 +822,7 @@ export default function FireCalculator() {
  <p className="text-faint-blue">현재 조건으로는 목표 달성이 어렵습니다. 투자 전략을 수정해보세요.</p>
  </div>
  ) : (
- <div data-ms-enter="new" className="relative px-5 py-8 sm:px-16 sm:py-9 bg-primary/5 rounded-[2.5rem] border border-primary/10 overflow-hidden">
+ <div data-ms-enter="new" className="relative px-5 py-8 sm:px-16 fire-py-9 bg-primary/5 rounded-[2.5rem] border border-primary/10 overflow-hidden">
  <div className="relative z-10">
  <p className="text-base text-primary font-bold mb-2">경제적 자유 달성</p>
  <h2 className="text-7xl sm:text-8xl font-sans font-bold text-foreground mb-4 tracking-tighter">
@@ -845,7 +847,7 @@ export default function FireCalculator() {
  ].map((item) => (
  <div
  key={item.label}
- className="bg-white px-5 py-4 md:p-8 rounded-2xl md:rounded-[2rem] text-center border border-canvas shadow-sm max-md:flex max-md:items-center max-md:justify-between"
+ className="bg-white px-5 py-4 md:p-8 rounded-2xl md:rounded-[2rem] text-center border border-canvas shadow-sm max-md:flex max-md:items-center fire-justify-between"
  >
  <p className="text-sm text-muted-blue font-bold md:mb-3">{item.label}</p>
  <p className={`whitespace-nowrap text-xl md:text-2xl lg:text-3xl font-sans font-bold tabular-nums ${item.color}`}>
@@ -886,13 +888,13 @@ export default function FireCalculator() {
  </p>
  </div>
  </div>
- <div className="bg-[#0D5BFF]/10 p-6 sm:p-10 rounded-[2.5rem] border border-[#0D5BFF]/20 relative overflow-hidden group">
+ <div className="fire-0d5bff-10 p-6 sm:p-10 rounded-[2.5rem] border relative overflow-hidden group">
  <div data-export-decoration className="absolute -right-12 -top-12 text-[#0D5BFF]/10 group-hover:text-[#0D5BFF]/20 transition-colors duration-500">
  <Coffee size={200} />
  </div>
  <div className="relative z-10">
- <div className="flex items-center gap-3 mb-3 sm:mb-6 text-[#0D5BFF]">
- <div className="p-3 rounded-2xl bg-[#0D5BFF]/20">
+ <div className="flex items-center gap-3 mb-3 sm:mb-6 fire-0d5bff">
+ <div className="p-3 rounded-2xl fire-0d5bff-20">
  <Coffee className="w-6 h-6" />
  </div>
  <h3 className="font-sans font-bold text-2xl tracking-tight">Barista FIRE</h3>

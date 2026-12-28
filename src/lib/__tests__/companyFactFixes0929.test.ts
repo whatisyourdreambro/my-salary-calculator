@@ -8,20 +8,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { allGlyphs } from "./fontPieces";
 
 /** 사이트 글꼴 서브셋 6종(Latin·Korean·KoreanExtra1~4)의 unicode-range 합집합 */
-function siteFontCodepoints(): Set<number> {
-  const source = readFileSync("src/app/fonts/siteFonts.generated.ts", "utf8");
-  const ranges = [...source.matchAll(/prop: "unicode-range", value: "([^"]+)"/g)];
-  const set = new Set<number>();
-  for (const range of ranges) {
-    for (const part of range[1].split(",")) {
-      const [first, last = first] = part.trim().slice(2).split("-").map((v) => parseInt(v, 16));
-      for (let code = first; code <= last; code++) set.add(code);
-    }
-  }
-  return set;
-}
+const siteFontCodepoints = () => allGlyphs;
 const FONT = siteFontCodepoints();
 function outsideFont(text: string): string[] {
   return [...new Set([...text].filter((ch) => ch.codePointAt(0)! > 127 && !FONT.has(ch.codePointAt(0)!)))];

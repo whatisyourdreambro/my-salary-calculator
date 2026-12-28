@@ -62,7 +62,7 @@ export default function StockScenarioSimulator() {
   return (
     <div className="rounded-xl border border-canvas-deep bg-canvas/30 p-5">
       {/* 입력 */}
-      <div className="grid sm:grid-cols-2 gap-4 mb-4">
+      <div className="grid sm:grid-cols-2 gap-4 mb-3">
         <label className="block">
           <span className="text-xs font-bold text-faint">내 PS 산정액 (억원)</span>
           <NumberInput
@@ -76,7 +76,7 @@ export default function StockScenarioSimulator() {
             enterKeyHint="done"
             className="w-full mt-1 p-2.5 rounded-lg border border-canvas-deep font-bold tabular-nums focus:outline-none focus:border-primary bg-white"
           />
-          <span className="text-[11px] text-muted-blue">
+          <span className="mt-1 block text-[11px] leading-[0.9375rem] text-muted-blue">
             위 계산기의 &lsquo;PS 산정 총액&rsquo;을 입력하세요
           </span>
         </label>
@@ -94,14 +94,14 @@ export default function StockScenarioSimulator() {
             enterKeyHint="done"
             className="w-full mt-1 p-2.5 rounded-lg border border-canvas-deep font-bold tabular-nums focus:outline-none focus:border-primary bg-white"
           />
-          <span className="text-[11px] text-muted-blue">
+          <span className="mt-1 block text-[11px] leading-[0.9375rem] text-muted-blue">
             12월 24일 종가 예시 — 확정 기준가로 바꿔 입력하세요
           </span>
         </label>
       </div>
 
       {/* 시점별 변동률 */}
-      <div className="space-y-3 mb-4">
+      <div className="space-y-2 mb-3">
         {TRANCHES.map((t) => (
           <div key={t.key}>
             <div className="flex items-center justify-between mb-1">
@@ -114,8 +114,9 @@ export default function StockScenarioSimulator() {
               </span>
             </div>
             <div className="flex items-center gap-2">
+              {/* 손가락 자리 44px 는 위아래 글과 겹치고, 줄은 단추 높이(32px)만 차지한다 — 바로 아래 광고가 내려가지 않게 */}
               <div className="min-w-0 flex-1">
-                <Slider label={`${t.label} 주가 변동률`} value={chg[t.key]} min={-50} max={100} step={5} text={`${chg[t.key] > 0 ? "+" : ""}${chg[t.key]}%`}
+                <Slider label={`${t.label} 주가 변동률`} className="-my-2.5" value={chg[t.key]} min={-50} max={100} step={5} text={`${chg[t.key] > 0 ? "+" : ""}${chg[t.key]}%`}
                   onChange={(value) => setChg((prev) => ({ ...prev, [t.key]: value }))} />
               </div>
               <div className="flex shrink-0 gap-1">
@@ -126,13 +127,10 @@ export default function StockScenarioSimulator() {
                     aria-label={`${t.label} 변동률 ${p > 0 ? "+" : ""}${p}%`}
                     aria-pressed={chg[t.key] === p}
                     onClick={() => setChg((prev) => ({ ...prev, [t.key]: p }))}
-                    className={`min-h-8 min-w-8 px-1.5 rounded text-[11px] font-bold border transition ${
-                      chg[t.key] === p
-                        ? "border-primary bg-primary/10 text-primary"
-                        : "border-canvas-deep hover:border-primary/40"
-                    }${PHONE_HIDDEN_PRESETS.has(p) ? " hidden sm:inline-block" : ""}`}
+                    className={`-my-1.5 rounded py-1.5 text-[11px] font-bold${PHONE_HIDDEN_PRESETS.has(p) ? " hidden sm:inline-block" : ""}`}
                   >
-                    {p > 0 ? `+${p}` : p}
+                    {/* 보이는 단추는 32px, 누르는 자리는 44px — 줄의 높이는 그대로다 */}
+                    <span className={`grid min-h-8 min-w-8 place-items-center rounded border px-1.5 transition ${chg[t.key] === p ? "border-primary bg-primary/10 text-primary" : "border-canvas-deep hover:border-primary/40"}`}>{p > 0 ? `+${p}` : p}</span>
                   </button>
                 ))}
               </div>
@@ -212,7 +210,7 @@ export default function StockScenarioSimulator() {
         </div>
       </div>
 
-      <p className="mt-3 text-[11px] text-muted-blue leading-relaxed">
+      <p className="mt-3 text-[11px] text-muted-blue leading-snug">
         ⚠️ 본 시뮬레이션은 가정 기반 추정이며 <strong>투자 조언이
         아닙니다</strong>. 하방 보전을 각 트랜치의 지급 첫날에 1회 적용하는
         것으로 가정했으며(이연분 적용 여부는 미보도), 지급 이후 보유 주식은

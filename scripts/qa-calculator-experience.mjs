@@ -1070,8 +1070,10 @@ async function auditContrastCases(browser) {
         if (route.startsWith('/job/')) {
           const panel = page.getByRole('heading', { level: 2, name: '세후 실수령액 바로 계산', exact: true }).locator('xpath=ancestor::section[1]');
           const links = panel.locator('a');
-          assert.equal(await links.count(), 3, 'Expected three calculator links');
-          for (let index = 0; index < 3; index++) {
+          // 2026-12-28: the three buttons became one slider (PaySlide) and one link to the deductions of the chosen amount.
+          const count = await links.count();
+          assert.equal(count, 1, 'Expected the one link beside the pay slider');
+          for (let index = 0; index < count; index++) {
             const link = links.nth(index);
             for (const state of ['hover', 'focus']) {
               await page.mouse.move(0, 0);

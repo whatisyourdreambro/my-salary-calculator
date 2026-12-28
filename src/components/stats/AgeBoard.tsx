@@ -1,10 +1,10 @@
 "use client";
 
-// 나이를 누르면 답이 바뀌는 기둥 여섯 (2026-12-27, 구역 F) — /career-stages-2026 의 첫 그림.
+// 나이를 누르면 답이 바뀌는 기둥 여섯 (2026-12-27, 구역 F) — /career-stages-2026 의 첫 광고 아래.
 //
 //  - 사람이 고른 나이의 기둥 위로 뛰어 옮기고, 평균 연봉과 세후 월급이 그 나이의 값으로 구른다. 전체·남자·여자를 바꾸면 기둥이 자란다.
 //  - 한 번 고르면 이 쪽의 모든 표에서 그 나이의 줄이 밝아진다(StatTable 의 ages → tr[data-age] 에 data-mine 을 단다).
-//  - 값은 바로 아래 표와 같다. 높이는 늘 같아 무엇을 눌러도 아래 광고가 움직이지 않는다.
+//  - 값은 첫 표와 같다. 높이는 늘 같아 무엇을 눌러도 아래 광고가 움직이지 않는다.
 import { useState, type CSSProperties } from "react";
 import Reels from "@/components/motion/Reels";
 import Figure from "@/components/stats/Figure";
@@ -36,7 +36,7 @@ export default function AgeBoard({ rows, means }: { rows: readonly AgeRow[]; mea
     for (const tr of document.querySelectorAll<HTMLElement>("tr[data-age]")) tr.toggleAttribute("data-mine", tr.dataset.age!.split(" ").includes(rows[i].key));
   };
   return (
-    <div className="mt-3 rounded-2xl border border-canvas-200 bg-white p-4 sm:p-6 dark:border-canvas-700 dark:bg-canvas-900">
+    <div className="rounded-2xl border border-canvas-200 bg-white p-4 sm:p-6 dark:border-canvas-700 dark:bg-canvas-900">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <p role="status" className="min-w-0">
           <span className="block text-sm font-bold leading-5 text-navy dark:text-canvas-50">{`${row.label} ${group}평균 연봉`}</span>

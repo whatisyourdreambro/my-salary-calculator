@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { clampTablePage, formatTableSearch, normalizeTableSearch, safeTablePageCount } from "@/lib/tableQueryState";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
+import "./pay/looks.css";
 
 interface TableInteractionProps {
  totalPages: number;
@@ -77,7 +78,7 @@ export default function TableInteraction({
  />
  <button
  type="submit"
- className="ms-focus-inset absolute inset-y-1.5 right-1.5 rounded-md bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 [--focus-inset-color:#fff]"
+ className="ms-focus-inset absolute inset-y-1.5 right-1.5 rounded-md bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 pay-focus-inset-color-fff"
  >
  검색
  </button>

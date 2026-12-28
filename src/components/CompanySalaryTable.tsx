@@ -20,6 +20,7 @@ import { salaryReportHref } from "@/lib/salaryRedirect";
 // 행 금액 단일 소스 — 신입 행은 알리오 공시 초임이 있는 공공기관이면 그 값 (COMPANY-05)
 import { companySalaryTableRow } from "@/data/publicEntryPay";
 import { getPublicPay } from "@/data/publicPay";
+import "../app/salary-db/looks.css";
 
 /** 사이트 공통 기준 — /salary/[amount]·/table 과 같은 비과세 식대 월 20만원 */
 const NON_TAXABLE_MONTHLY = 200_000;
@@ -172,7 +173,7 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
                   <td className="px-2 py-3.5 text-right tabular-nums sm:px-4">
                     {row.stock > 0 ? (
                       <>
-                        <div className="font-black text-violet-600 dark:text-violet-400">
+                        <div className="font-black firm-violet-600 dark:text-violet-400">
                           {fmt(row.totalWithStock)}원
                         </div>
                         <div className="text-xs text-faint-blue mt-0.5">
@@ -192,7 +193,7 @@ export default function CompanySalaryTable({ company }: { company: CompanyProfil
                   {row.salaryHref ? (
                     <Link
                       href={row.salaryHref}
-                      className="underline decoration-dotted underline-offset-2 hover:decoration-solid"
+                      className="underline decoration-dotted underline-offset-2 firm-decoration-solid"
                       title={row.salaryHrefTitle}
                     >
                       {fmt(row.netAnnual)}원

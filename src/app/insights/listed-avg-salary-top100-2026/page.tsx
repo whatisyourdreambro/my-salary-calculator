@@ -27,6 +27,7 @@ import { Medal, RowBar } from "@/components/motion/RowBar";
 import { InArticleAd, GuideMidAd, HomeTopAd, MultiplexAd } from "@/components/AdPlacement";
 import { CITATION_POLICY_URL, DART_CITATION, reportDataUrls } from "../_lib/reportDatasetMeta";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import "@/components/guides/article.css";
 
 export const dynamic = "force-static";
 

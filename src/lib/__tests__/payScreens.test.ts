@@ -40,7 +40,7 @@ import { calculateWealthProjection } from "@/lib/wealthCalculator";
 const slides = () => seen.slides as Slide[];
 /** 태그를 뺀 글. 드럼(Reels)은 읽어 주는 글이 sr-only 에 한 번 들어 있다 */
 const words = (html: string) => html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ");
-const maxOf = (html: string) => Number(/<input type="range"[^>]*?max="(\d+)"/.exec(html)![1]);
+const maxOf = (html: string) => Number(/type="range"[^>]*?max="(\d+)"/.exec(html)![1]);
 
 beforeEach(() => { seen.slides.length = 0; });
 

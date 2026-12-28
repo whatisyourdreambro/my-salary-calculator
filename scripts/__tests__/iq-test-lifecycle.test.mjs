@@ -50,6 +50,7 @@ function createRuntime() {
       if (name === "lucide-react") return new Proxy({}, { get: (_, key) => `icon.${String(key)}` });
       if (name === "@/components/AdPlacement") return { InArticleAd: "InArticleAd" };
       if (name === "@/components/ResultSharePanel" || name === "@/components/AppLink" || name.startsWith("@/components/play/")) return { __esModule: true, default: name };
+      if (name.endsWith(".css")) return {}; // 쪽만의 모양 파일 — 그림이고 움직임이 아니다
       throw new Error(`Unexpected dependency: ${name}`);
     },
     setTimeout(callback, delay) { const id = nextTimer++; timers.set(id, { callback, delay }); return id; },

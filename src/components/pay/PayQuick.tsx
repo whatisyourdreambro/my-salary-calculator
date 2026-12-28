@@ -15,6 +15,8 @@ import { formatManwonKorean } from "@/lib/manwonFormat";
 import { payColor } from "@/lib/payParts";
 import { ANNUAL_SCALE, nearestIndex } from "@/lib/payScale";
 import { calculateSalary2026 } from "@/lib/TaxLogic";
+import "@/components/pay/pay.css";
+import "./looks.css";
 
 const START = nearestIndex(ANNUAL_SCALE, 5_000);
 
@@ -44,7 +46,7 @@ export default function PayQuick() {
       <div className="whitespace-nowrap">
         <p className="text-sm leading-5 text-muted-foreground sm:leading-4 lg:leading-5">연봉 <b data-q="annual" className="font-bold text-foreground">{annual[START]}</b>이면 한 달에 약</p>
         <p className="mt-1 flex items-baseline gap-1 text-foreground sm:mt-0 sm:h-7 lg:mt-1 lg:h-auto">
-          <span data-q="net"><Reels text={net[START]} className="text-4xl font-extrabold tracking-tight text-link sm:text-[1.375rem] sm:leading-7 lg:text-4xl" /></span>
+          <span data-q="net"><Reels text={net[START]} className="text-4xl font-extrabold tracking-tight text-link sm:text-[1.375rem] sm:leading-7 pay-text-4xl" /></span>
           <span className="text-lg font-bold sm:text-base lg:text-lg">만원</span>
         </p>
       </div>
@@ -53,8 +55,8 @@ export default function PayQuick() {
       </div>
       <div>
         {/* 읽어 주는 글은 바로 아래 줄에 있고, 그 글은 미는 대로 바뀐다 */}
-        <div aria-hidden="true"><SplitBar pour className="h-2.5" parts={parts} /></div>
-        <p className="mt-1.5 flex items-center gap-x-4 text-xs leading-4 text-muted-foreground sm:gap-x-2 lg:gap-x-3">
+        <div aria-hidden="true" className="ms-quick-bar"><SplitBar pour className="h-2.5" parts={parts} /></div>
+        <p className="ms-quick-shares mt-1.5 flex items-center gap-x-4 text-xs leading-4 text-muted-foreground sm:gap-x-2 lg:gap-x-3">
           {parts.map((part) => (
             <span key={part.label} className="flex items-center gap-1 whitespace-nowrap">
               <i aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: part.color }} />{part.label}{" "}

@@ -28,6 +28,11 @@
 /* ── 언덕 밑의 막대 (HillSlider.tsx) — 손가락은 언덕 어디를 밀어도 된다. 안 보이는 range 칸은 키보드와 화면 읽기 도구의 것 ── */
 .slide { --w: 2.75rem; position: relative; display: block; padding: 2.75rem calc(var(--w) / 2) 2.75rem; container-type: inline-size; }
 .slide > input { appearance: none; position: absolute; inset: auto 0 0; width: 100%; height: 2.75rem; margin: 0; border-radius: 0.75rem; background: none; pointer-events: none; }
+/* 브라우저가 그리는 손잡이는 보이지 않게(우리 손잡이 옆으로 파란 조각이 삐져나왔다). 두 규칙은 따로 적는다 — 모르는 이름이 섞이면 규칙이 통째로 버려진다 */
+.slide > input::-webkit-slider-runnable-track { height: 100%; background: none; }
+.slide > input::-webkit-slider-thumb { appearance: none; width: var(--w); height: 100%; border: 0; background: none; box-shadow: none; }
+.slide > input::-moz-range-track { height: 100%; background: none; }
+.slide > input::-moz-range-thumb { width: var(--w); height: 100%; border: 0; background: none; }
 .hand { position: absolute; inset: 0; z-index: 1; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .line { position: absolute; inset: auto 0 1.1875rem; height: 6px; border-radius: 999px; background: hsl(var(--border)); }
 .line > i { display: block; height: 100%; border-radius: inherit; background: hsl(var(--foreground)); clip-path: inset(0 calc(100% - var(--w) / 2 - var(--at) * (100% - var(--w))) 0 0 round 999px); transition: clip-path 460ms var(--motion-ease); }
@@ -49,11 +54,11 @@
 .stand { position: relative; display: grid; gap: 1px; }
 .stand > div { position: relative; }
 .stand svg { display: block; width: 100%; height: auto; }
-.stand > div > span { position: absolute; inset: 0; animation: seat-by-seat 300ms steps(20) calc(320ms + var(--i) * 260ms) backwards; }
+.stand > div > span { position: absolute; inset: 0; animation: seat-by-seat 300ms steps(25) calc(320ms + var(--i) * 260ms) backwards; }
 @keyframes seat-by-seat { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .stand > div > .fromRight { animation-name: seat-from-right; }
 @keyframes seat-from-right { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
-.stand > b { position: absolute; left: calc(var(--at) * 100%); bottom: calc(var(--up) * 100%); width: 5%; animation: stand-me 520ms var(--motion-spring) calc(420ms + var(--i) * 260ms) backwards; transform-origin: 50% 100%; }
+.stand > b { position: absolute; left: calc(var(--at) * 100%); bottom: calc(var(--up) * 100%); width: 4%; animation: stand-me 520ms var(--motion-spring) calc(420ms + var(--i) * 260ms) backwards; transform-origin: 50% 100%; }
 @keyframes stand-me { from { opacity: 0; scale: 0.2; } to { opacity: 1; scale: none; } }
 .stand > b > svg { width: 190%; margin-left: -45%; }
 
@@ -94,11 +99,6 @@
 [data-wait].quart > dl > div { animation: none; translate: 0 1rem; scale: 0.86; }
 [data-wait].quart > .queue > span { animation: none; clip-path: inset(0 100% 0 0); }
 
-/* ── 줄 전체에 옅게 깔리는 막대 (StatTable 의 bars) ── 자리를 차지하지 않는다. 너비는 표의 보이는 폭이 기준이다 */
-.bars { container-type: inline-size; isolation: isolate; }
-.bars tbody tr > :first-child { position: relative; }
-.bar { position: absolute; z-index: -1; inset-block: 0; left: 0; width: calc(var(--v) * 100cqi); pointer-events: none; }
-.bar > i { position: absolute; inset: 0; border-bottom: 2px solid hsl(var(--link) / 0.55); border-radius: 0 0.375rem 0.375rem 0; background: linear-gradient(90deg, hsl(var(--link) / 0.03), hsl(var(--link) / 0.14)); }
 
 /* ── 직업 순위판 (JobBoard.tsx) ── 줄 수와 높이가 늘 같다: 무엇을 골라도 아래 광고가 움직이지 않는다 */
 .rail { display: flex; gap: 0.375rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-right: 1.75rem; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent); }
@@ -112,14 +112,13 @@
 .board.found > tr { grid-template-columns: 1.625rem minmax(0, 1fr); }
 @media (min-width: 360px) { .board.found > tr { grid-template-columns: 1.625rem minmax(0, 1fr) auto; } }
 .board > .none { display: flex; grid-area: 1 / 1 / -1 / -1; justify-content: center; }
-.gauge { position: absolute; inset: auto 0 0; height: 3px; border-radius: 999px; background: hsl(var(--border)); }
-.gauge > i { display: block; height: 100%; border-radius: inherit; background: hsl(var(--link)); clip-path: inset(0 calc(100% - var(--v) * 100%) 0 0 round 999px); }
-.grow > tr > * > .gauge > i { animation: gauge-in 620ms var(--motion-ease) calc(120ms + var(--i) * 40ms) backwards; }
+.grow > tr > * > :global(.ms-gauge) > i { animation: gauge-in 620ms var(--motion-ease) calc(120ms + var(--i) * 40ms) backwards; }
 @keyframes gauge-in { from { clip-path: inset(0 100% 0 0 round 999px); } }
 
 /* ── 시·도 칸 지도 (RegionMap.tsx) ── 옅은 데서 진한 데로 다섯 단계. 글씨는 어느 단계에서도 바탕과 4.5:1 이 넘는다 */
 .map { --tile: 2.75rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3125rem; }
-@media (min-width: 480px) { .map { --tile: 2rem; } }
+/* 464px 부터 — 종전 쪽도 거기서 낮아졌다(숫자 셋이 한 줄로) */
+@media (min-width: 464px) { .map { --tile: 2rem; } }
 @media (min-width: 640px) { .map { --tile: 2.5rem; } }
 .map > li { height: var(--tile); animation: tile-in 460ms var(--motion-spring) calc(60ms + var(--i) * 45ms) backwards; }
 @keyframes tile-in { from { scale: 0.7; } to { scale: none; } }
@@ -147,13 +146,13 @@
 :global(.dark) .range > i { background: #ff8a3d; }
 
 /* ── 나이별 기둥 (AgeBoard.tsx) ── 기둥은 --v 만큼 서 있고 숫자는 기둥 안쪽 꼭대기에 붙어 다닌다 */
-.ages { --plot: 9rem; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: 0.25rem; padding-top: 1.875rem; container-type: inline-size; }
+.ages { --plot: 8rem; position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: 0.25rem; padding-top: 1.875rem; container-type: inline-size; }
 .ages > button { padding: 0; border-radius: 0.5rem; text-align: center; font-weight: 600; color: hsl(var(--muted-foreground)); -webkit-tap-highlight-color: transparent; }
 .age { position: relative; display: block; height: var(--plot); margin-inline: 0.1875rem; overflow: hidden; border-bottom: 2px solid hsl(var(--border)); }
 .age > i { position: absolute; inset: 0; border-radius: 0.375rem 0.375rem 0 0; background: hsl(var(--link) / 0.22); translate: 0 calc((1 - var(--v)) * 100%); transition: translate 460ms var(--motion-ease), background-color var(--motion-normal); animation: age-in 620ms var(--motion-spring) calc(80ms + var(--i) * 80ms) backwards; }
 @keyframes age-in { from { translate: 0 100%; } }
 .age > b { position: absolute; left: 50%; top: 100%; translate: -50% calc(var(--v) * var(--plot) * -1 + 0.25rem); color: hsl(var(--foreground)); font-size: 0.75rem; line-height: 1rem; font-variant-numeric: tabular-nums; }
-@media (min-width: 640px) { .ages { --plot: 11rem; } .age { margin-inline: 0.5rem; } .age > b { font-size: 0.875rem; } }
+@media (min-width: 640px) { .ages { --plot: 10.25rem; } .age { margin-inline: 0.5rem; } .age > b { font-size: 0.875rem; } }
 .ages > button:hover .age > i { background: hsl(var(--link) / 0.36); }
 .ages > button[aria-pressed="true"] { color: hsl(var(--foreground)); font-weight: 800; }
 .ages > button[aria-pressed="true"] .age > i { background: hsl(var(--link)); }
@@ -166,16 +165,8 @@
 .walker > span { position: absolute; left: -0.5625rem; bottom: 0; width: 1.125rem; }
 .walker svg { display: block; width: 1.125rem; height: 1.75rem; color: #e8590c; }
 :global(.dark) .walker svg { color: #ff8a3d; }
-/* 고른 나이의 줄 */
-.bars :global(tr[data-mine]) > * { background-color: hsl(26 95% 55% / 0.16); }
-.bars :global(tr[data-mine]) > :first-child { font-weight: 800; }
-
-/* 링크 한 칸 뒤의 막대 — 칸의 모서리를 따라 둥글게 잘린다 */
-.under { position: relative; isolation: isolate; overflow: hidden; }
-.fillbar { position: absolute; z-index: -1; inset: 0; scale: var(--v) 1; transform-origin: 0 50%; pointer-events: none; }
 /* 업계 회사 순위(CompanyRace.tsx) — 순서를 바꿀 때 막대도 새 길이로. 265줄인 업계도 있어 눈에 보이는 앞 열둘만 */
-.race > li:nth-child(-n + 12) > .fillbar { transition: scale 460ms var(--motion-ease); }
-.fillbar > i { position: absolute; inset: 0; background: linear-gradient(90deg, hsl(var(--link) / 0.04), hsl(var(--link) / 0.15)); }
+.race > li:nth-child(-n + 12) > :global(.ms-fill-bar) { transition: scale 460ms var(--motion-ease); }
 
 /* 종이에서는 아무것도 기다리지 않는다 */
 @media print { [data-wait].steps .block > i { scale: none; } [data-wait].quart > .queue > span, [data-wait] .lit { clip-path: none; } }

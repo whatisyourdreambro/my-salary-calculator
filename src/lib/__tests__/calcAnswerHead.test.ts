@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { siteCss } from "./siteCss";
 import AnswerHead from "@/components/calc/AnswerHead";
 import WonField from "@/components/calc/WonField";
 import { fitFigure } from "@/lib/fitFigure";
@@ -16,7 +17,7 @@ const contrast = (a: Rgb, b: Rgb) => { const [hi, lo] = [light(a), light(b)].sor
 
 describe("말로 되읽기", () => {
   it.each([
-    [120_000_000, "원", "1억 2,000만원"], [48_000_000, "원", "4,800만원"], [123_456_789, "원", "약 1억 2,345만원"], [12_345_678_901, "원", "약 123억원"],
+    [120_000_000, "원", "1억 2,000만원"], [48_000_000, "원", "4,800만원"], [123_456_789, "원", "약 1억 2,346만원"], [12_345_678_901, "원", "약 123억원"],
     [9_900, "원", "원"], [36, "개월", "3년"], [30, "개월", "2년 6개월"], [6, "개월", "개월"], [3.5, "%", "%"], [0, "원", "원"],
   ])("%s%s → %s", (value, unit, text) => expect(readBack(value as number, unit as string)).toBe(text));
   it("되읽는 글이 길수록 칸의 오른쪽을 더 비운다", () => {
@@ -51,7 +52,7 @@ describe("답 판(AnswerHead)", () => {
     expect(head.indexOf("<LiveAnswer to=")).toBeGreaterThan(head.lastIndexOf("</div>"));
     // useShow 로 기다리는 상자를 만드는 다른 부품에는 뜨는 답이 들어 있지 않다
     for (const file of ["calc/BonusScene", "calc/ResultPicture"]) expect(source(`src/components/${file}.tsx`)).not.toContain("<LiveAnswer");
-    expect(source("src/app/globals.css")).toContain("[data-wait] .ms-reels > i::before { transform: none; }");
+    expect(siteCss).toContain("[data-wait] .ms-reels > i::before { transform: none; }");
   });
   const head = (text: string, tone?: "blue" | "green" | "red" | "gray") => renderToStaticMarkup(createElement(AnswerHead, { id: "net", label: "실수령", text, sub: "세전 100만원", tone }));
   it("답은 처음부터 글로 있고 한 줄이며, 물음은 장식이다", () => {

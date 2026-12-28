@@ -12,6 +12,7 @@ import { koGuideCards as allKoGuideCards } from "@/lib/guidesData";
 import { compareGuideDates } from "@/lib/guideDiscovery";
 import { guideLook } from "@/lib/guideLooks";
 import { TREND_BRIEF_TAG } from "@/lib/trendBriefs/types";
+import "@/components/guides/cards.css";
 
 // 시즌 우선 노출 슬러그 — 월별 분기 (빌드 시점 기준. '승인 후 게시'마다 재빌드 — 12/1 이후 게시 필요)
 const PRIORITY_SLUGS_BY_SEASON: Record<string, string[]> = {
@@ -100,7 +101,7 @@ export default function FeaturedGuides() {
  : "bg-canvas border-canvas-200 hover:border-electric hover:bg-white"
  }`}
  >
- {/* 휴대폰에서는 그림이 왼쪽에 서고 글이 옆에 붙어 카드가 낮아진다(globals.css .ms-guide-card) */}
+ {/* 휴대폰에서는 그림이 왼쪽에 서고 글이 옆에 붙어 카드가 낮아진다(guides/cards.css .ms-guide-card) */}
  {look && <span aria-hidden="true" className="ms-cat" style={look.style}>{look.picture}</span>}
  <span
  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest mb-3 self-start ${

@@ -9,6 +9,7 @@ import { formatManwonKorean } from "@/lib/manwonFormat";
 import { keepAmounts, localAmount } from "@/lib/global/localAmount";
 import { netPay, type NetPayCountry } from "@/lib/global/taxEngine";
 import { fill } from "@/components/motion/Meter";
+import "./global.css";
 
 const PLACES: readonly { country: NetPayCountry; name: string; where: string; currency: string }[] = [
   { country: "KR", name: "한국", where: "1인 가구", currency: "KRW" },
@@ -28,7 +29,7 @@ export default function NetPayTool({ rates }: { rates: Readonly<Record<NetPayCou
   return (
     <div className="rounded-2xl border border-border bg-card p-4 text-card-foreground sm:p-6">
       <label htmlFor={`${id}-pay`} className="block text-sm font-bold">세전 연봉(만원)</label>
-      <div className="mt-2 grid items-center gap-x-6 gap-y-3 sm:grid-cols-[12rem_1fr]">
+      <div className="mt-2 grid items-center gap-x-6 gap-y-3 world-grid-cols-12rem-1fr">
         <NumberInput
           id={`${id}-pay`}
           inputMode="numeric"

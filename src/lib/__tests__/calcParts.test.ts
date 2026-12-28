@@ -7,6 +7,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import AmountField from "@/components/calc/AmountField";
+import { siteCss } from "./siteCss";
 import BonusResult from "@/components/calc/BonusResult";
 import LiveAnswer from "@/components/calc/LiveAnswer";
 import LivePill from "@/components/calc/LivePill";
@@ -53,7 +54,7 @@ describe("돈다발", () => {
   });
 
   it("한꺼번에 떨어지는 것은 네 단까지고, 세금 몫은 한 덩어리로 건너가며, 표시를 떼기(2.6초) 전에 다 끝난다", () => {
-    const css = read("src/app/globals.css");
+    const css = siteCss;
     const numbers = (pattern: RegExp) => pattern.exec(css)!.slice(1).map(Number);
     const [fall, beat] = numbers(/\[data-show\] \.ms-pile > i:not\(\[data-off\]\) \{ animation: ms-cash-fall (\d+)ms [^;]*calc\(var\(--i\) \* (\d+)ms\) backwards; \}/);
     expect(Math.ceil(fall / beat)).toBeLessThanOrEqual(4);

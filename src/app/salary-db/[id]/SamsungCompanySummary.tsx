@@ -4,6 +4,7 @@ import type { CompanyProfile } from "@/types/company";
 import { getCompanySalaryBasis } from "@/lib/companySalaryBasis";
 import SamsungCompanySummaryLinks from "./SamsungCompanySummaryLinks";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import "../looks.css";
 
 export function SamsungSectionAnchor({
   companyId, id, children,
@@ -24,7 +25,7 @@ export default function SamsungCompanySummary({ company, dartSalaryManwon }: {
   if (company.id !== "samsung-electronics") return null;
   const { disclosed, entryTotalWon: entryTotal, hasDartGap } = getCompanySalaryBasis(company, { dartSalaryManwon });
   const hasCareerLevels = Boolean(company.careerLevels?.length);
-  const linkClass = "inline-flex min-h-11 items-center rounded-xl border border-electric/25 px-3 py-2 text-sm font-bold text-electric hover:bg-electric/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric";
+  const linkClass = "inline-flex min-h-11 items-center rounded-xl border firm-electric-25 px-3 py-2 text-sm font-bold text-electric focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric";
 
   return (
     <section aria-labelledby="samsung-company-summary-title" className="rounded-2xl border border-electric/20 bg-card p-5 sm:p-6 shadow-sm">

@@ -4,6 +4,7 @@ import Link from "@/components/AppLink";
 import { ArrowRight } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
 import { setHoldingTaxInputs, useHoldingTax } from "./holdingTaxInputs";
+import Slider from "@/components/calc/Slider";
 
 // 계산은 src/lib/propertyHoldingTax2026.ts — 재산세는 주택별(지방세법 제113조 제2항), 종부세는 인별 합계.
 // 2주택 이상이면 입력값을 공시가격 합계로 보고 주택마다 같은 금액이라 보고 재산세를 집별로 계산한다 (2026-10-05 감사 code15-02).
@@ -54,16 +55,7 @@ export default function PropertyHoldingTaxClient() {
           <label className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             보유 주택 수: {numHomes}주택{numHomes >= 3 ? " (다주택자 중과 대상 가능)" : ""}
           </label>
-          <input
-            type="range"
-            value={numHomes}
-            onChange={(e) => setHoldingTaxInputs({ numHomes: Number(e.target.value) })}
-            min={1}
-            max={5}
-            step={1}
-            className="w-full"
-            aria-label="보유 주택 수"
-          />
+          <Slider className="-my-2.5" label="보유 주택 수" value={numHomes} min={1} max={5} step={1} text={`${numHomes}주택`} onChange={(homes) => setHoldingTaxInputs({ numHomes: homes })} />
           <div className="flex justify-between text-xs text-faint-blue mt-1">
             {/* 눈금 5개 = 슬라이더 값 1~5 (종전 3개 라벨이 justify-between 으로 퍼져 '2주택'이 값 3 위에 있었다) */}
             <span>1주택</span>

@@ -5,12 +5,13 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ts from "typescript";
 import { describe, expect, it, vi } from "vitest";
+import { siteCss } from "./siteCss";
 
 vi.mock("@/components/AdPlacement", () => ({ InArticleAd: () => null }));
 import SalaryResultCard from "@/components/SalaryResultCard";
 
 const read = (path: string) => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
-const css = read("src/app/globals.css");
+const css = siteCss;
 const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx") && !f.includes("__tests__"));
 const AD = /<(?:\w*Ad|\w*AdSlot|AdUnit|CoupangBanner\w*|ins)\b/;
 /** 광고를 그리는(또는 안에 품는) 컴포넌트 이름 */

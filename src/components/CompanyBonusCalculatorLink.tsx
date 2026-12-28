@@ -7,6 +7,7 @@
 import Link from "@/components/AppLink";
 import { Calculator, ArrowRight } from "lucide-react";
 import { bonusCalcCountKo } from "@/config/site";
+import "../app/salary-db/looks.css";
 
 // 회사 ID → 계산기 경로 + 라벨 매핑.
 // desc 는 GuideMidAd 와 Display2Ad 사이라 광고 위다 — 바꿀 때 종전보다 넓어지지 않게, 허브(bonusCalcHub.ts)의 hook 과 같은 말로.
@@ -211,7 +212,7 @@ export default function CompanyBonusCalculatorLink({
     <section data-msy-module="company-bonus-calc" className="page-width py-6" aria-labelledby="bonus-calc-cta-heading">
       <Link
         href={target.calc}
-        className="group block rounded-2xl border-2 border-primary bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 p-6 sm:p-8 hover:from-primary/10 hover:via-primary/15 hover:to-primary/10 transition"
+        className="group block rounded-2xl border-2 border-primary bg-gradient-to-r from-primary/5 firm-primary-10 p-6 sm:p-8 transition"
       >
         <div className="flex items-start gap-4">
           <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center shadow-lg">

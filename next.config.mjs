@@ -87,6 +87,9 @@ const nextConfig = {
   },
   // 트리쉐이킹 강화 — lucide/recharts/lib들의 사용분만 번들에 포함
   experimental: {
+    // 쪽마다 제 스타일을 한 파일로 받는다. 기본값(true)은 여러 쪽의 작은 스타일 파일을 서로 합쳐, 쓰지 않는 쪽까지 받게 하거나
+    // 한 쪽이 파일을 여섯 개 기다리게 했다(2026-12-28 실측: 홈 6개 48.3KB → 3개). 모든 쪽이 받는 것은 여전히 globals.css 하나다.
+    cssChunking: false,
     serverSourceMaps: true,
     optimizePackageImports: [
       "lucide-react",

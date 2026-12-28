@@ -27,6 +27,7 @@ import ListSearch, { Marked } from "@/components/ListSearch";
 import PenMarks from "@/components/PenMarks";
 import { useListTools, type ListTools } from "@/hooks/useListTools";
 import { normalizeSearch } from "@/lib/normalizeSearch";
+import "./qna.css";
 
 /** pens: 결론에서 형광펜을 그을 자리(readingMarks.ts figureSpans) */
 export type QnaListItem = QnaItem & { slug: string; pens?: number[] };
@@ -70,8 +71,8 @@ const Entry = memo(function Entry({ item, isActive, fresh, query, tools, load, o
       // 닫히는 질문의 테두리는 바로 바뀐다(대개 화면 밖이다) — 한꺼번에 움직이는 것을 12개 안으로
       className={`group rounded-3xl border overflow-hidden ${
         isActive
-          ? "transition-[border-color,background-color,box-shadow] duration-300 bg-card border-primary shadow-xl ring-1 ring-primary/20"
-          : "md:transition-[border-color,background-color,box-shadow] md:duration-300 bg-card/50 border-border hover:border-primary/50 hover:bg-card hover:shadow-lg"
+          ? "transition-[border-color,background-color,box-shadow] duration-300 bg-card border-primary shadow-xl ring-1 qna-ring-primary-20"
+          : "md:transition-[border-color,background-color,box-shadow] qna-duration-300 bg-card/50 border-border hover:border-primary/50 hover:bg-card hover:shadow-lg"
       }`}
     >
       <button
@@ -83,7 +84,7 @@ const Entry = memo(function Entry({ item, isActive, fresh, query, tools, load, o
         className="w-full flex justify-between items-center p-6 sm:p-8 text-left"
       >
         <div className="flex items-start gap-5 pr-4">
-          {/* 열면 뒤집혀 A 가 된다. 색과 뒤집기는 globals.css .ms-qa — 단추의 aria-expanded 를 따른다 */}
+          {/* 열면 뒤집혀 A 가 된다. 색과 뒤집기는 qna.css .ms-qa — 단추의 aria-expanded 를 따른다 */}
           <span className="ms-qa flex-shrink-0 w-10 h-10">
             <span>Q</span>
             <span aria-hidden="true">A</span>
@@ -130,7 +131,7 @@ const Entry = memo(function Entry({ item, isActive, fresh, query, tools, load, o
                     <p className="font-bold text-primary mb-2 text-sm uppercase tracking-wider">
                       Key Point
                     </p>
-                    <p className="text-foreground font-bold text-lg leading-relaxed">
+                    <p className="ms-pens text-foreground font-bold text-lg leading-relaxed">
                       <PenMarks text={item.answer.conclusion} spans={item.pens ?? NO_PENS} scene={fresh ? "go" : ""} />
                     </p>
                   </div>
@@ -150,7 +151,7 @@ const Entry = memo(function Entry({ item, isActive, fresh, query, tools, load, o
                       dangerouslySetInnerHTML={{
                         __html: detail,
                       }}
-                      className="text-base leading-relaxed [&>strong]:text-foreground [&>strong]:font-bold [&>strong]:bg-secondary/50 [&>strong]:px-1 [&>strong]:rounded"
+                      className="text-base leading-relaxed qna-strong-text-foreground [&>strong]:font-bold [&>strong]:rounded"
                     />
                   ))}
                 </ul>
@@ -175,7 +176,7 @@ const Entry = memo(function Entry({ item, isActive, fresh, query, tools, load, o
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   href={item.answer.action.href}
-                  className="group/btn flex items-center justify-center px-8 py-4 bg-foreground hover:bg-primary text-background hover:text-white font-bold rounded-2xl transition-all duration-300 gap-2 shadow-lg hover:shadow-primary/30 hover:-translate-y-1"
+                  className="group/btn flex items-center justify-center px-8 py-4 bg-foreground hover:bg-primary qna-text-background hover:text-white font-bold rounded-2xl transition-all duration-300 gap-2 shadow-lg hover:-translate-y-1"
                 >
                   {item.answer.action.text}
                   <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
@@ -291,7 +292,7 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
               hits={hits}
               all={`질문 ${filteredData.length}개 모두 보기`}
               className="mb-4 sm:mb-6"
-              inputClassName="w-full pl-12 pr-4 py-4 bg-secondary/50 border border-border rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-lg font-medium"
+              inputClassName="w-full pl-12 pr-4 py-4 bg-secondary/50 border border-border rounded-2xl focus:ring-2 focus:ring-primary qna-border-transparent transition-all text-lg font-medium"
             />
 
             <div className="ms-chips flex flex-wrap justify-center gap-2 [--page-gutter:1.5rem]">
@@ -303,7 +304,7 @@ export default function QnaPageClient({ items }: { items: QnaListItem[] }) {
                   onClick={() => glide(() => setActiveCategory(id))}
                   className={`px-4 py-3 text-sm font-bold rounded-xl transition-all duration-200 flex items-center gap-2 border ${
                     activeCategory === id
-                      ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/25 scale-105"
+                      ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/25 qna-scale-105"
                       : "bg-background hover:bg-secondary text-muted-foreground border-border hover:border-primary/50"
                   }`}
                 >

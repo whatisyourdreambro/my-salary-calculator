@@ -47,6 +47,7 @@ function runtime(relativePath) {
       };
       if (name === "@/components/AdPlacement") return { InArticleAd: "InArticleAd", CalcResultAd: "CalcResultAd" };
       if (name.startsWith("@/components/")) return { __esModule: true, default: name };
+      if (name.endsWith(".css")) return {}; // 쪽만의 모양 파일 — 그림이고 움직임이 아니다
       throw new Error(`Unexpected dependency ${name}`);
     },
     setTimeout(callback, delay) { const id = ++timerId; timers.set(id, { callback, at: now + delay }); return id; },

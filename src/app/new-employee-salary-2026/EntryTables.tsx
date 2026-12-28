@@ -19,22 +19,23 @@ import {
   rankedEntries,
   statedCompanyCount,
 } from "@/lib/salary-data/officialEntryRanking";
+import "./entry.css";
 
 export const LINK = "underline decoration-canvas-300 underline-offset-2 transition hover:text-electric";
 
 const CELLS =
-  "[&_td]:border-canvas-200 [&_th]:border-canvas-200 [&_td]:px-0 [&_th]:bg-transparent [&_th]:px-0 [&_th]:font-bold [&_tbody_th]:break-keep [&_tbody_th]:text-navy " +
+  "[&_td]:border-canvas-200 [&_th]:border-canvas-200 [&_td]:px-0 [&_th]:bg-transparent [&_th]:px-0 [&_th]:font-bold entry-tbody-th-break-keep [&_tbody_th]:text-navy " +
   "[&_small]:font-medium [&_small]:text-faint-blue [&_b]:whitespace-nowrap [&_b]:font-black [&_b]:text-navy";
 const HEAD = "[&_thead_th]:py-1.5 [&_thead_th]:text-xs [&_thead_th]:text-faint-blue";
 const TOP_TABLE =
-  `${CELLS} h-fit w-full text-left [&_td]:py-2 [&_td]:text-sm [&_thead_th]:border-0 [&_thead_th]:py-0 [&_tbody_th]:py-2 [&_tbody_th]:text-sm [&_tbody_th]:leading-5 [&_small]:text-[11px] ` +
-  "[&_tr:last-child>*]:border-b-0 [&+table]:border-t [&+table]:border-canvas-200 min-[480px]:[&+table]:border-t-0 " +
+  `${CELLS} h-fit w-full text-left [&_td]:py-2 [&_td]:text-sm [&_thead_th]:border-0 entry-thead-th-py-0 [&_tbody_th]:py-2 [&_tbody_th]:text-sm [&_tbody_th]:leading-5 [&_small]:text-[11px] ` +
+  "entry-tr-last-child-border-b [&+table]:border-t [&+table]:border-canvas-200 " +
   // 두 칸이 좁은 480~639px 에서는 대상을 이름 아래 줄로 내린다
-  "min-[480px]:max-sm:[&_tbody_th]:py-1.5 min-[480px]:max-sm:[&_small]:block min-[480px]:max-sm:[&_small]:leading-4";
+  "entry-min-480px-max-sm-tbody";
 const TWO_LINE = `${CELLS} ${HEAD} w-full table-fixed text-left [&_td]:py-1 [&_td]:align-top [&_td]:text-sm [&_tbody_th]:py-1 [&_tbody_th]:align-top [&_tbody_th]:text-sm [&_small]:block [&_small]:text-[11px] [&_small]:leading-4`;
 const ONE_LINE =
-  `${CELLS} ${HEAD} w-full whitespace-nowrap text-left [&_td]:py-1.5 [&_td]:pl-2 [&_td]:text-xs [&_td]:leading-5 [&_th+th]:pl-2 [&_tbody_th]:whitespace-normal [&_tbody_th]:[overflow-wrap:anywhere] [&_tbody_th]:py-1.5 [&_tbody_th]:text-xs [&_tbody_th]:leading-5 ` +
-  "min-[360px]:[&_td]:text-[13px] min-[360px]:[&_tbody_th]:text-[13px] md:[&_td]:py-1 md:[&_tbody_th]:py-1 [&_small]:whitespace-nowrap [&_small]:text-[11px] [&_td_small]:block [&_td_small]:leading-4";
+  `${CELLS} ${HEAD} w-full whitespace-nowrap text-left [&_td]:py-1.5 [&_td]:pl-2 [&_td]:text-xs [&_td]:leading-5 [&_th+th]:pl-2 entry-tbody-th-whitespace-no [&_tbody_th]:py-1.5 [&_tbody_th]:text-xs [&_tbody_th]:leading-5 ` +
+  "entry-min-360px-td-text-13px [&_small]:text-[11px] [&_td_small]:block [&_td_small]:leading-4";
 
 function CompanyName({ row }: { row: OfficialEntryRow }) {
   const href = entryHref(row);

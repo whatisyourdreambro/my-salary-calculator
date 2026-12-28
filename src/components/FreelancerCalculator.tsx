@@ -9,6 +9,7 @@ import AnimatedNumber from "@/components/AnimatedNumber";
 import Reels from "@/components/motion/Reels";
 import PayRing from "@/components/pay/PayRing";
 import { payColor, payGroups, type PayKey } from "@/lib/payParts";
+import "./pay/looks.css";
 
 export default function FreelancerCalculator() {
  const [income, setIncome] = useState("3,000,000");
@@ -46,7 +47,7 @@ export default function FreelancerCalculator() {
  className={`flex-1 p-2 rounded-md text-sm font-semibold transition-all ${
  taxType === "freelancer"
  ? "bg-background shadow-sm text-primary"
- : "text-muted-foreground hover:bg-secondary/60"
+ : "text-muted-foreground pay-secondary-60"
  }`}
  >
  프리랜서 (3.3%)
@@ -58,7 +59,7 @@ export default function FreelancerCalculator() {
  className={`flex-1 p-2 rounded-md text-sm font-semibold transition-all ${
  taxType === "part_time"
  ? "bg-background shadow-sm text-primary"
- : "text-muted-foreground hover:bg-secondary/60"
+ : "text-muted-foreground pay-secondary-60"
  }`}
  >
  아르바이트 (4대보험)

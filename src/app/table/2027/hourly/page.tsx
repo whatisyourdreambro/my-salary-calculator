@@ -16,6 +16,7 @@ import JsonLd from "@/components/JsonLd";
 import { autoBreadcrumbLd, datasetLd, faqLd } from "@/lib/structuredData";
 import { CITATION_POLICY_URL } from "@/lib/citationPolicy";
 import SalaryTable from "@/components/SalaryTable";
+import "../../../../components/pay/looks.css";
 
 const fmtWon = (n: number) => n.toLocaleString("ko-KR");
 
@@ -91,7 +92,7 @@ function HourlyTable2027() {
           title={
             <>
               2027 시급 실수령액 <br className="sm:hidden" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary pay-blue-400">
                 미리보기
               </span>
             </>

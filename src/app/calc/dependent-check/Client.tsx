@@ -138,7 +138,7 @@ function renderVerdictCard(
             )}
 
             {/* ★소득요건 기준연도 안내 — 2026 귀속(이번 정산)은 100만원이 정답 */}
-            <div className="rounded-xl px-4 py-3 bg-canvas-50 dark:bg-canvas-800 text-xs text-muted-blue dark:text-canvas-300 leading-[1.125rem]">
+            <div className="rounded-xl px-4 py-2 bg-canvas-50 dark:bg-canvas-800 text-xs text-muted-blue dark:text-canvas-300 leading-[1.125rem]">
               이 판정은 <strong className="text-navy dark:text-canvas-50">2026년 귀속분(2027년 1~2월 정산)</strong> 기준으로,
               소득요건은 연간 소득금액 <strong className="text-navy dark:text-canvas-50">100만원 이하</strong>(근로소득만 있으면 총급여
               500만원 이하)입니다. 2026년 공포된 개정법의 <strong className="text-navy dark:text-canvas-50">300만원 완화</strong>는 <strong className="text-navy dark:text-canvas-50">2027년 귀속분(2028년 초 정산)부터</strong> 적용됩니다.

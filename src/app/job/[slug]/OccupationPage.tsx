@@ -36,6 +36,7 @@ import {
 import { salaryReportHref } from "@/lib/salaryRedirect";
 import { buildPageMetadata } from "@/lib/seo";
 import { autoBreadcrumbLd, faqLd, itemListLd, occupationLd } from "@/lib/structuredData";
+import "../../../components/stats/looks.css";
 
 const card = "bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4 sm:p-6 mb-6 shadow-sm";
 const heading = "text-lg font-bold text-gray-900 dark:text-white";
@@ -43,8 +44,8 @@ const body = "text-sm leading-7 text-gray-600 dark:text-gray-300";
 const small = "text-xs leading-6 text-gray-500 dark:text-gray-400";
 // 휴대폰에서 넘치지 않게 칸 여백과 글자를 줄이는 표(globals.css). 줄 머리의 회색 바탕은 뺀다
 // 두 칸 목록 — globals.css 의 낱말 단위 줄바꿈은 p·li·h1~h6 에만 걸려 있어 dl 과 질문(summary)에는 여기서 건다
-const list = "divide-y divide-gray-100 rounded-xl border border-gray-100 text-sm break-keep [overflow-wrap:anywhere] dark:divide-gray-700 dark:border-gray-700";
-const table = "ms-tight-table w-full [&_:is(td,th)]:text-sm [&_tbody_th]:bg-transparent [&_tbody_th]:text-left [&_td]:text-right [&_td]:tabular-nums [&_thead_th:not(:first-child)]:text-right";
+const list = "divide-y wage-divide-gray-100 rounded-xl border border-gray-100 text-sm break-keep [overflow-wrap:anywhere] dark:divide-gray-700 dark:border-gray-700";
+const table = "ms-tight-table w-full [&_:is(td,th)]:text-sm [&_tbody_th]:bg-transparent [&_tbody_th]:text-left [&_td]:text-right wage-td-tabular-nums [&_thead_th:not(:first-child)]:text-right";
 
 const wagepedia = (code: string) => `https://www.wagework.go.kr/pt/b/a/retrieveOccpNvgtDtal.do?konetOccpCd=${code}`;
 
@@ -207,11 +208,11 @@ function PathAndOutlook({ view }: { view: OccupationView }) {
           </h3>
           <dl className="mt-2 space-y-2 text-sm">
             {education.map(({ label, percent }) => (
-              <div key={label} className="grid grid-cols-[4.5rem_1fr_2.75rem] items-center gap-2">
+              <div key={label} className="grid wage-grid-cols-4-5rem-1fr-2 items-center gap-2">
                 <dt className="text-gray-600 dark:text-gray-300">{label}</dt>
                 <dd className="order-last text-right font-semibold tabular-nums text-gray-900 dark:text-white">{percent}%</dd>
                 <dd aria-hidden="true" className="h-2 rounded-full bg-gray-100 dark:bg-gray-700">
-                  <span data-ms-bar="" className="block h-2 rounded-full bg-blue-500 dark:bg-blue-400" style={{ width: `${percent}%` }} />
+                  <span data-ms-bar="" className="block h-2 rounded-full wage-blue-500 dark:bg-blue-400" style={{ width: `${percent}%` }} />
                 </dd>
               </div>
             ))}
@@ -342,7 +343,7 @@ export default function OccupationPage({ page }: { page: Page }) {
           <PathAndOutlook view={view} />
 
           <Card id="faq" title="자주 묻는 질문">
-            <div className="mt-2 divide-y divide-gray-100 dark:divide-gray-700">
+            <div className="mt-2 divide-y wage-divide-gray-100 dark:divide-gray-700">
               {faq.map((item) => (
                 <details key={item.question} className="py-3">
                   <summary className="cursor-pointer break-keep text-sm font-semibold leading-7 text-gray-900 [overflow-wrap:anywhere] sm:text-base dark:text-white">{item.question}</summary>

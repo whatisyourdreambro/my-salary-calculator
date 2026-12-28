@@ -1,0 +1,4 @@
+/* BoxingGame.tsx: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.boxing-primary-50 { @apply border-primary/50; }
+.boxing-1a66d6 { @apply bg-[#1a66d6]; }
+.boxing-text-7xl { @apply sm:text-7xl; }

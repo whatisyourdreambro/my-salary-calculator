@@ -5,6 +5,7 @@ import { Hand, Pause, Play, RotateCcw, Trophy } from "lucide-react";
 import Cheer from "@/components/play/Cheer";
 import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
+import "./asset-allocator.css";
 
 // --- Game Constants & Types ---
 const BASKET_WIDTH = 100;
@@ -300,34 +301,34 @@ export default function AssetAllocatorGame() {
  return (
  // 게임 영역(캔버스 판) 아래 끝에서 fun/layout 공통 광고 라벨까지 152px 이상 — Google 권장 150px(N2-app-tools-fun-11, 2026-11-17 운영자 승인).
  // 시작·게임오버: pb-32(128px)+광고 여백 24px. 플레이 중은 조작 안내 줄(gap 24+16px)만큼 더 멀다. 줄이지 말 것.
- <main className="min-h-screen bg-[#1c1917] flex flex-col items-center justify-center p-4 pb-32 relative overflow-hidden pt-28">
+ <main className="min-h-screen asset-1c1917 flex flex-col items-center justify-center p-4 pb-32 relative overflow-hidden pt-28">
  {/* Background Gradient (외부 텍스처 제거 — CSS 그라데이션 대체) */}
  <div className="absolute inset-0 opacity-40 pointer-events-none"
  style={{ backgroundImage: `radial-gradient(circle at 50% 0%, rgba(203,165,119,0.12) 0%, transparent 55%), linear-gradient(180deg, #292524 0%, #1c1917 100%)` }} />
 
  {/* Gold Trim Border */}
- <div className="absolute inset-4 border-2 border-[#CBA577]/20 rounded-[3rem] pointer-events-none z-0" />
+ <div className="absolute inset-4 border-2 asset-cba577-20 rounded-[3rem] pointer-events-none z-0" />
 
  <div className="relative z-10 w-full max-w-2xl flex flex-col items-center gap-6">
 
  {/* HUD */}
- <div className="w-full flex justify-between items-center px-6 py-4 bg-[#292524]/80 backdrop-blur-md rounded-2xl border border-[#CBA577]/30 shadow-2xl">
+ <div className="w-full flex justify-between items-center px-6 py-4 asset-292524-80 backdrop-blur-md rounded-2xl border shadow-2xl">
  <div className="flex flex-col">
- <span className="text-sm font-bold text-[#e0bf93]">모은 점수</span>
+ <span className="text-sm font-bold asset-e0bf93">모은 점수</span>
  <span className="text-3xl font-sans font-black text-white tabular-nums">
  {score.toLocaleString('ko-KR')}
  </span>
  </div>
 
  {/* 시계를 누르면 멈춘다 */}
- <button type="button" onClick={pause} disabled={gameState !== "playing"} aria-label={`멈추기. ${timeLeft}초 남음`} className="flex min-w-20 flex-col items-center rounded-xl px-2 transition enabled:hover:bg-white/10 enabled:active:scale-95">
- <span className={`text-4xl font-black leading-10 tabular-nums ${timeLeft <= 10 && gameState === "playing" ? "text-red-300" : "text-white"}`}>{timeLeft}</span>
- <span className="inline-flex items-center gap-1 text-xs font-bold leading-4 text-stone-200">{gameState === "playing" ? <><Pause aria-hidden className="h-3 w-3 fill-current" /> 멈추기</> : "남은 초"}</span>
+ <button type="button" onClick={pause} disabled={gameState !== "playing"} aria-label={`멈추기. ${timeLeft}초 남음`} className="flex min-w-20 flex-col items-center rounded-xl px-2 transition asset-white-10">
+ <span className={`text-4xl font-black leading-10 tabular-nums ${timeLeft <= 10 && gameState === "playing" ? "asset-red-300" : "text-white"}`}>{timeLeft}</span>
+ <span className="inline-flex items-center gap-1 text-xs font-bold leading-4 asset-stone-200">{gameState === "playing" ? <><Pause aria-hidden className="h-3 w-3 fill-current" /> 멈추기</> : "남은 초"}</span>
  </button>
 
  <div className="flex flex-col items-end">
- <span className="text-sm font-bold text-[#e0bf93]">최고 기록</span>
- <span className="text-lg font-sans font-bold text-stone-300 tabular-nums">
+ <span className="text-sm font-bold asset-e0bf93">최고 기록</span>
+ <span className="text-lg font-sans font-bold asset-stone-300 tabular-nums">
  {highScore.toLocaleString('ko-KR')}
  </span>
  </div>
@@ -349,10 +350,10 @@ export default function AssetAllocatorGame() {
  {gameState === "start" && (
  <div className="absolute inset-0 z-20 bg-black/60 backdrop-blur-sm flex flex-col items-center overflow-y-auto p-8 text-center">
  {/* mt-auto·mb-auto: 낮은 화면에서 넘치면 위쪽이 잘리지 않고 스크롤된다 */}
- <h1 className="mt-auto text-4xl font-sans font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#FDE68A] to-[#CBA577] mb-3 drop-shadow-sm">
+ <h1 className="mt-auto text-4xl font-sans font-bold text-transparent asset-bg-gradient-to-b mb-3">
  자산 배분 마스터
  </h1>
- <p className="text-stone-300 mb-8 font-sans text-base">
+ <p className="asset-stone-300 mb-8 font-sans text-base">
  떨어지는 금·다이아·동전은 받고 폭탄은 피하세요. 제한 시간은 60초입니다.
  </p>
 
@@ -367,13 +368,13 @@ export default function AssetAllocatorGame() {
  <span className="text-2xl">🪙</span> <span className="font-bold text-white">+10</span>
  </div>
  <div className="flex items-center gap-2 text-sm text-faint-blue">
- <span className="text-2xl">💣</span> <span className="font-bold text-red-400">-20</span>
+ <span className="text-2xl">💣</span> <span className="font-bold asset-red-400">-20</span>
  </div>
  </div>
 
  <button
  onClick={startGame}
- className="mb-auto bg-[#CBA577] hover:bg-[#B59164] text-[#101216] font-bold text-xl px-12 py-6 rounded-full shadow-[0_0_30px_rgba(203,165,119,0.4)] transition-all hover:scale-105 flex items-center justify-center"
+ className="mb-auto asset-cba577 font-bold text-xl px-12 py-6 rounded-full shadow-[0_0_30px_rgba(203,165,119,0.4)] transition-all hover:scale-105 flex items-center justify-center"
  >
  <Play aria-hidden className="fill-black mr-2 w-6 h-6" /> 게임 시작
  </button>
@@ -384,18 +385,18 @@ export default function AssetAllocatorGame() {
  {gameState === "paused" && (
  <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/70 p-8 text-center">
  <p className="mb-6 text-3xl font-black text-white">잠깐 멈춤</p>
- <button type="button" onClick={resume} className="flex min-h-14 items-center gap-2 rounded-full bg-[#CBA577] px-8 text-xl font-bold text-black transition active:scale-95"><Play aria-hidden className="h-5 w-5 fill-black" /> 이어서 하기</button>
+ <button type="button" onClick={resume} className="flex min-h-14 items-center gap-2 rounded-full asset-cba577-2 px-8 text-xl font-bold text-black transition active:scale-95"><Play aria-hidden className="h-5 w-5 fill-black" /> 이어서 하기</button>
  </div>
  )}
 
  {/* Game Over Overlay */}
  {gameState === "gameover" && (
  <div className="absolute inset-0 z-20 bg-black/80 backdrop-blur-md flex flex-col items-center overflow-y-auto p-8 text-center">
- <div className={`relative mb-4 mt-auto shrink-0 ${styles.face}`}><Trophy aria-hidden className="h-20 w-20 text-[#CBA577]" /><Cheer after={500} reach={90} /></div>
+ <div className={`relative mb-4 mt-auto shrink-0 ${styles.face}`}><Trophy aria-hidden className="h-20 w-20 asset-cba577-3" /><Cheer after={500} reach={90} /></div>
  <h2 className="text-4xl font-sans font-bold text-white mb-1">SESSION CLOSED</h2>
- <p className="mb-4 text-sm font-bold text-stone-200">{score > 0 && score >= highScore ? "최고 기록이에요!" : "60초 동안 모은 점수"}</p>
+ <p className="mb-4 text-sm font-bold asset-stone-200">{score > 0 && score >= highScore ? "최고 기록이에요!" : "60초 동안 모은 점수"}</p>
 
- <div className="text-7xl font-sans font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-stone-400 mb-8">
+ <div className="text-7xl font-sans font-black text-transparent asset-bg-gradient-to-b-2 mb-8">
  {score.toLocaleString('ko-KR')}
  </div>
 
@@ -403,14 +404,14 @@ export default function AssetAllocatorGame() {
  <button
  onClick={startGame}
  type="button"
- className="flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-[#CBA577] px-6 font-bold text-black transition hover:bg-[#B59164] active:scale-95"
+ className="flex min-h-12 items-center justify-center whitespace-nowrap rounded-full asset-cba577-4 px-6 font-bold text-black transition active:scale-95"
  >
  <RotateCcw aria-hidden className="mr-2 h-5 w-5" /> 다시 하기
  </button>
  <button
  onClick={() => window.location.href = '/'}
  type="button"
- className="min-h-12 whitespace-nowrap rounded-full border border-white/30 px-6 font-bold text-stone-200 transition hover:bg-white/10"
+ className="min-h-12 whitespace-nowrap rounded-full border border-white/30 px-6 font-bold asset-stone-200 transition hover:bg-white/10"
  >
  홈으로
  </button>
@@ -433,7 +434,7 @@ export default function AssetAllocatorGame() {
  {/* Controls Hint */}
  {gameState === "playing" && (
  <div className="flex items-center gap-6 text-faint-blue text-xs font-bold leading-4">
- <p className="flex items-center gap-2 text-stone-200"><Hand aria-hidden className="h-4 w-4" /> 가방을 손가락이나 마우스로 끌어 받으세요</p>
+ <p className="flex items-center gap-2 asset-stone-200"><Hand aria-hidden className="h-4 w-4" /> 가방을 손가락이나 마우스로 끌어 받으세요</p>
  </div>
  )}
 

@@ -16,6 +16,7 @@ import { josa } from "@/lib/josa";
 import { Fragment, type CSSProperties } from "react";
 import type { CompanyProfile } from "@/types/company";
 import { vars } from "@/components/motion/RowBar";
+import "../app/salary-db/looks.css";
 
 interface Props {
   company: CompanyProfile;
@@ -138,7 +139,7 @@ export default function CompanyCareerLevels({ company }: Props) {
         {company.careerLevels.map((group) => (
           <article
             key={group.group}
-            className="rounded-2xl border border-canvas-deep bg-canvas/40 p-6 sm:p-8"
+            className="rounded-2xl border border-canvas-deep firm-canvas-40 p-6 sm:p-8"
           >
             <header className="mb-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
               <div>
@@ -161,7 +162,7 @@ export default function CompanyCareerLevels({ company }: Props) {
               )}
             </header>
 
-            <div className="ms-bars overflow-x-auto -mx-6 sm:-mx-8 px-6 sm:px-8">
+            <div className="ms-bars overflow-x-auto -mx-6 firm-mx-8 px-6 sm:px-8">
               <table data-ms-still="" className="ms-tight-table w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-canvas-deep text-left">
@@ -194,7 +195,7 @@ export default function CompanyCareerLevels({ company }: Props) {
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className={labelWrap}>{step.label}</span>
                           {step.isCapReached && (
-                            <span className="inline-flex items-center rounded-full bg-orange-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-800 dark:text-orange-300">
+                            <span className="inline-flex items-center rounded-full firm-orange-500-15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-orange-800 dark:text-orange-300">
                               CAP
                             </span>
                           )}
@@ -274,7 +275,7 @@ export default function CompanyCareerLevels({ company }: Props) {
         )}
 
         {/* 데이터 출처·주의사항 — 회사별 보상 구조(OPI/TAI vs PS 등)에 맞춰 분기 */}
-        <div className="rounded-xl border border-canvas-deep bg-canvas/20 p-5 text-xs leading-relaxed text-faint">
+        <div className="rounded-xl border border-canvas-deep firm-canvas-20 p-5 text-xs leading-relaxed text-faint">
           <p className="font-bold text-foreground mb-2">📌 데이터 출처·주의사항</p>
           {officialTable ? (
             <ul className="space-y-1 list-disc list-inside">

@@ -8,6 +8,7 @@ import KeepPlace from "@/components/play/KeepPlace";
 import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
+import "./fortune.css";
 // --- Constants & Data ---
 
 const YEARS = Array.from({ length: 81 }, (_, i) => 2026 - i); // 2026 down to 1946
@@ -133,7 +134,7 @@ export default function FortunePage() {
  };
 
  return (
- <main className="w-full min-h-screen bg-[#1a1a1a] text-[#e5e5e5] pb-20 overflow-hidden relative font-sans pt-28">
+ <main className="w-full min-h-screen fortune-1a1a1a text-[#e5e5e5] pb-20 overflow-hidden relative font-sans pt-28">
  {/* 은은한 배경 그라데이션 (외부 텍스처 제거 — CSS 대체) */}
  <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_0%,rgba(220,38,38,0.08)_0%,transparent_60%)]" />
 
@@ -141,10 +142,10 @@ export default function FortunePage() {
  {step === "input" && (
  <div key="input" className="space-y-8">
  <div className="text-center space-y-4 mb-12">
- <div className="inline-block p-4 rounded-full bg-primary/20 border border-canvas/50 mb-4">
+ <div className="inline-block p-4 rounded-full bg-primary/20 border fortune-canvas-50 mb-4">
  <Scroll className="w-10 h-10 text-primary" />
  </div>
- <h1 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-red-400 to-red-700 tracking-tight">
+ <h1 className="text-4xl md:text-5xl font-bold text-transparent fortune-bg-gradient-to-b tracking-tight">
  2027 정미년<br />신년운세
  </h1>
  <p className="text-gray-400 text-lg">
@@ -209,7 +210,7 @@ export default function FortunePage() {
  <label className="flex items-center gap-2 text-sm font-medium text-faint-blue">
  <Calendar size={16} /> 생년월일
  </label>
- <div className="grid grid-cols-[1.35fr_1fr_1fr] gap-2">
+ <div className="grid fortune-grid-cols-1-35fr-1fr-1 gap-2">
  <select
  aria-label="생년"
  value={year}
@@ -255,7 +256,7 @@ export default function FortunePage() {
  <button
  onClick={handleAnalyze}
  disabled={!name.trim()}
- className="mt-4 w-full rounded-xl bg-red-700 py-4 text-xl font-bold text-white shadow-lg shadow-red-900/30 transition hover:bg-red-600 active:scale-[0.98] disabled:opacity-60"
+ className="mt-4 w-full rounded-xl bg-red-700 py-4 text-xl font-bold text-white shadow-lg fortune-shadow-red-900-30 transition active:scale-[0.98] disabled:opacity-60"
  >
  {name.trim() ? "운세 확인하기" : "이름을 적으면 볼 수 있어요"}
  </button>
@@ -296,7 +297,7 @@ export default function FortunePage() {
  <div className="text-center border-b-2 border-canvas pb-8 mb-8">
  {/* 연도 머리글: 한자(丁未年)는 사이트 서브셋 글꼴에 없어 싣지 않는다 — 검색 설명(layout)에만 (2026-11-15) */}
  <p className="text-stone-600 font-sans mb-2">2027 정미년</p>
- <h2 className="text-3xl md:text-4xl font-black mb-4 font-sans text-primary">
+ <h2 className="text-3xl fortune-text-4xl font-black mb-4 font-sans text-primary">
  {resultData.title}
  </h2>
  <div className="inline-flex items-center gap-2 px-4 py-1
@@ -342,7 +343,7 @@ export default function FortunePage() {
  <div className="flex justify-around text-center">
  <div>
  <p className="text-xs text-stone-600 mb-1">행운의 색</p>
- <p className="inline-flex items-center gap-1.5 font-bold text-primary"><i aria-hidden="true" className="h-4 w-4 rounded-full border border-stone-400" style={{ background: COLOR_DOTS[resultData.luckyColor] }} />{resultData.luckyColor}</p>
+ <p className="inline-flex items-center gap-1.5 font-bold text-primary"><i aria-hidden="true" className="h-4 w-4 rounded-full border fortune-stone-400" style={{ background: COLOR_DOTS[resultData.luckyColor] }} />{resultData.luckyColor}</p>
  </div>
  <div>
  <p className="text-xs text-stone-600 mb-1">행운의 숫자</p>
@@ -380,7 +381,7 @@ export default function FortunePage() {
  {/* 자매 콘텐츠 상호 링크 */}
  <Link
  href="/fortune-2026"
- className="w-full py-4 bg-red-900/30 hover:bg-red-900/50 border border-red-700/40 text-red-300 rounded-xl font-bold transition-colors flex items-center justify-center gap-2"
+ className="w-full py-4 bg-red-900/30 fortune-red-900-50 border border-red-700/40 rounded-xl font-bold transition-colors flex items-center justify-center gap-2"
  >
  <Star size={18} /> 직장인 재물운·연봉운도 보러가기
  </Link>

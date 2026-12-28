@@ -6,18 +6,19 @@
 //
 // 막대는 글이 없는 그림이라 화면 읽기 도구에 잡히지 않는다. 숫자는 칸에 글로 적혀 있다.
 import type { CSSProperties } from "react";
-import styles from "./stats.module.css";
+import "@/components/motion/rows.css";
 
-export const BARS = styles.bars;
+/** 막대의 모습은 회사 순위표와 같은 것을 쓴다(motion/rows.css) */
+export const BARS = "ms-bars ms-first";
 
 const long = (value: number) => ({ "--v": +(Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0).toFixed(3) }) as CSSProperties;
 
 /** 목록의 한 칸(링크·상자) 뒤에 깔리는 막대 — 칸에 UNDER 를 달고 그 안에 <LinkBar /> 를 둔다 */
-export const UNDER = styles.under;
-export const LinkBar = ({ value }: { value: number }) => <span className={styles.fillbar} style={long(value)}><i data-ms-bar="" /></span>;
+export const UNDER = "ms-behind";
+export const LinkBar = ({ value }: { value: number }) => <span className="ms-fill-bar" style={long(value)}><i data-ms-bar="" /></span>;
 /** 카드 바닥의 가는 막대 — 글이 여러 줄인 카드에 쓴다. 역시 UNDER 안에 둔다 */
-export const BaseBar = ({ value }: { value: number }) => <span className={styles.gauge} style={long(value)}><i data-ms-bar="" /></span>;
+export const BaseBar = ({ value }: { value: number }) => <span className="ms-gauge" style={long(value)}><i data-ms-bar="" /></span>;
 
 export default function RowBar({ value }: { value: number }) {
-  return <span className={styles.bar} style={long(value)}><i data-ms-bar="" /></span>;
+  return <span className="ms-row-bar" style={long(value)}><i data-ms-bar="" /></span>;
 }

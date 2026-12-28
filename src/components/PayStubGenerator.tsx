@@ -8,6 +8,7 @@ import { calculateNetSalary } from "@/lib/calculator";
 import type { CalculationResult } from "@/lib/calculator";
 import { CURRENT_RATE_LABELS, CURRENT_RATES_YEAR, type RateYear } from "@/config/currentRates";
 import { Download, HelpCircle, Info, Maximize2, Minimize2 } from "lucide-react";
+import "@/components/pay/pay.css";
 
 const parseNumber = (str: string) => Number(str.replace(/,/g, ""));
 

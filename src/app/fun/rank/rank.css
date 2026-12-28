@@ -1,0 +1,10 @@
+/* fun/rank/RankClient.tsx: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.rank-grid-cols-6 { @apply grid-cols-6; }
+/* The result: the crowd above the sentence, beside it from 430 px. An ad stands right below this card. */
+.rank-stand { max-width: 22rem; }
+.rank-crowd > p { margin-top: 0.5rem; }
+@media (min-width: 430px) {
+  .rank-crowd { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; column-gap: 1rem; }
+  .rank-crowd > p { margin-top: 0; }
+}
+.rank-min-440px-max-sm-mx-au { @apply sm:mx-0 min-[440px]:max-sm:mx-auto min-[440px]:max-sm:max-w-[23rem]; }

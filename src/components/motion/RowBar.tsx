@@ -4,8 +4,10 @@
 //     <table data-ms-still="">                                   줄은 가만히 있고 막대만 움직인다
 //       <tr data-ms-scene=""><td className="relative …"><RowBar value={pay / top} /><Medal rank={1} /></td> …
 //
-// 색과 움직임은 globals.css 의 "C." 묶음, 언제 움직일지는 src/lib/motion/scene.ts 가 정한다. 막대는 글이 없는 그림이라 화면 읽기 도구에 잡히지 않는다.
+// 색과 움직임은 rows.css, 언제 움직일지는 src/lib/motion/scene.ts 가 정한다. 막대는 글이 없는 그림이라 화면 읽기 도구에 잡히지 않는다.
 import type { CSSProperties } from "react";
+import "@/components/motion/rows.css";
+import "@/components/motion/scene.css";
 
 /** 0~1 로 자른 몫 — 셀 수 없는 값은 빈 막대 */
 export const share = (value: number) => (Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0);

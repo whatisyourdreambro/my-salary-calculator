@@ -6,6 +6,8 @@
 //  - 스크립트가 없으면 칸은 보이지 않고(자리만 있다) 31~100위 표가 그대로 보인다.
 import { Search, X } from "lucide-react";
 import RankFilterRuntime from "@/components/RankFilterRuntime";
+import "@/components/list.css";
+import "../app/salary-db/looks.css";
 
 interface Props {
   /** 거를 표의 tbody id */
@@ -44,7 +46,7 @@ export default function RankFilter({ target, above, groups }: Props) {
               type="button"
               data-pick={item.name}
               aria-pressed={item.name === ""}
-              className="min-h-11 shrink-0 whitespace-nowrap rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:border-link aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white"
+              className="min-h-11 shrink-0 whitespace-nowrap rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors firm-border-link-2 aria-pressed:bg-primary aria-pressed:text-white"
             >
               {item.name ? `${item.name} ${item.count}` : "전체"}
             </button>

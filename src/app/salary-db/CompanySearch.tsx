@@ -11,6 +11,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
 import Link from "@/components/AppLink";
 import { matchParts } from "@/lib/matchParts";
+import "@/components/list.css";
 
 export interface CompanyHit {
   href: string;
@@ -33,7 +34,7 @@ interface Props {
 function Marked({ text, query }: { text: string; query: string }) {
   const parts = matchParts(text, query);
   if (!parts) return <>{text}</>;
-  return <>{parts[0]}<mark className="rounded-[3px] bg-primary/15 text-link">{parts[1]}</mark>{parts[2]}</>;
+  return <>{parts[0]}<mark className="ms-mark">{parts[1]}</mark>{parts[2]}</>;
 }
 
 export default function CompanySearch({ value, onChange, hits, total }: Props) {
@@ -109,7 +110,7 @@ export default function CompanySearch({ value, onChange, hits, total }: Props) {
                       <span className="block truncate text-[15px] font-bold leading-5 text-foreground"><Marked text={hit.name} query={word} /></span>
                       <span className="block truncate text-xs leading-4 text-muted-foreground">{hit.sub}</span>
                     </span>
-                    <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold tabular-nums text-link">{hit.pay}</span>
+                    <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold tabular-nums text-link">{hit.pay}{hit.pay.startsWith("신입 ") && <span className="sr-only"> (추정)</span>}</span>
                     <ArrowRight className="h-4 w-4 shrink-0 text-link" aria-hidden="true" />
                   </Link>
                 </li>
@@ -118,6 +119,7 @@ export default function CompanySearch({ value, onChange, hits, total }: Props) {
           ) : (
             <p className="px-4 py-3.5 text-sm text-muted-foreground">아직 없는 회사입니다. 이름을 줄이거나 업종으로 찾아보세요.</p>
           )}
+          {hits.some((hit) => hit.pay.startsWith("신입 ")) && <p className="border-t border-border/60 px-4 py-1.5 text-xs leading-4 text-muted-foreground">신입 금액은 추정이에요. 초임과 공시 평균은 공시한 값이에요.</p>}
           {total > hits.length && hits.length > 0 && (
             <a href="#company-list" onClick={() => setOpen(false)} className="ms-focus-inset flex min-h-11 items-center justify-center gap-1 bg-secondary/60 text-sm font-semibold text-link">
               {`${total.toLocaleString("ko-KR")}곳 모두 보기`}

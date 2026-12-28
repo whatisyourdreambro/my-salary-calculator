@@ -1,0 +1,35 @@
+/* Home, the salary calculators and the salary tables: looks that no other page has, one class for the utilities of one element. They stay out of the sheet that every page waits
+   for (globals.css). A class of the site itself (text-navy, bg-card …) cannot be used with @apply here. */
+.pay-text-sm { @apply !text-sm; }
+.pay-summary-webkit-details { @apply [&_summary::-webkit-details-marker]:hidden; }
+.pay-max-343px-px-3 { @apply max-[343px]:px-3 sm:px-8 lg:px-10; }
+.pay-space-y-3-5 { @apply lg:space-y-3.5; }
+.pay-text-4xl { @apply lg:text-4xl; }
+.pay-min-509px-grid-cols-2 { @apply min-[509px]:grid-cols-2; }
+.pay-min-344px-text-base { @apply min-[344px]:text-base; }
+.pay-min-390px-text-2xl { @apply min-[390px]:text-2xl; }
+.pay-min-344px-text-xl { @apply min-[344px]:text-xl min-[360px]:text-2xl; }
+.pay-div-border-t-0 { @apply [&>div]:!border-t-0; }
+.pay-blur-2xl { @apply blur-2xl; }
+.pay-min-360px-text-4xl { @apply min-[360px]:text-4xl drop-shadow-lg; }
+.pay-electric-20 { @apply bg-electric/20; }
+.pay-px-0 { @apply lg:px-0; }
+.pay-space-y-6 { @apply md:space-y-6; }
+.pay-min-360px-text-1-625re { @apply min-[360px]:text-[1.625rem] md:text-3xl; }
+.pay-space-y-0 { @apply md:space-y-0; }
+.pay-secondary-60 { @apply hover:bg-secondary/60; }
+.pay-background-90 { @apply bg-background/90; }
+.pay-border-destructive { @apply border-destructive; }
+.pay-destructive-10 { @apply bg-destructive/10; }
+.pay-animate-pulse { @apply motion-safe:animate-pulse; }
+.pay-focus-inset-color-fff { @apply [--focus-inset-color:#fff]; }
+.pay-max-343px-text-2xl { @apply max-[343px]:text-2xl max-[343px]:leading-[2.625rem]; }
+.pay-text-primary-foregroun { @apply aria-pressed:text-primary-foreground; }
+.pay-outline-offset-2 { @apply focus-within:outline-offset-2 focus-within:outline-primary; }
+.pay-ring-offset-background { @apply ring-offset-background before:absolute before:-inset-2.5 before:rounded-full disabled:pointer-events-none; }
+.pay-ring-0 { @apply ring-0 motion-safe:transition-transform data-[state=checked]:bg-primary-foreground; }
+.pay-text-lg { @apply max-sm:text-lg max-sm:leading-8; }
+.pay-blue-400 { @apply to-blue-400; }
+.pay-td-text-sm { @apply max-sm:[&_td]:text-sm; }
+.pay-min-400px-text-sm { @apply min-[400px]:text-sm sm:text-base; }
+.pay-my-1 { @apply !my-1; }

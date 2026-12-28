@@ -1,4 +1,4 @@
-// 손가락으로 미는 막대 (2026-12-27, 구역 D). 그림은 홈의 금액 막대와 같은 .ms-slide 이고, 값은 금액 그대로다(칸 번호가 아니다).
+// 손가락으로 미는 막대 (2026-12-27, 구역 D). 그림은 홈의 금액 막대와 같은 .ms-slide(slider.css)이고, 값은 금액 그대로다(칸 번호가 아니다).
 //
 //   <Slider label="추가 세액공제" value={rate} min={0} max={50} step={5} text={`${rate}%`} onChange={setRate} />
 //
@@ -11,6 +11,7 @@
 // 손가락과 마우스는 slideHand 가 받고, 보이지 않는 range 칸은 키보드와 화면 읽기 도구의 것이다.
 import type { CSSProperties } from "react";
 import { slideHand } from "./slideHand";
+import "@/components/calc/slider.css";
 
 export interface SliderProps {
   /** 이름표(<label htmlFor>)가 따로 있으면 그 id — 막대가 이름표의 글로 불린다 */
@@ -30,12 +31,14 @@ export interface SliderProps {
   quiet?: boolean;
   /** 쪽을 열고 조금 뒤 손잡이가 한 번 움찔한다 — 밀 수 있다는 표시. 첫 화면의 막대 하나에만 */
   hint?: boolean;
+  /** 낮은 브라우저 막대(한 줄 24px)가 있던 자리에 그대로 놓을 때 "-my-2.5" — 손가락 자리 44px 는 위아래 글과 겹치고 높이는 24px 그대로다 */
+  className?: string;
 }
 
-export default function Slider({ id, describedBy, label, value, min, max, step, text, onChange, edge, quiet, hint }: SliderProps) {
+export default function Slider({ id, describedBy, label, value, min, max, step, text, onChange, edge, quiet, hint, className = "" }: SliderProps) {
   const at = Math.min(max, Math.max(min, value || 0));
   return (
-    <span {...slideHand} className={edge ? "ms-slide ms-edge" : "ms-slide block"} data-ms-hint={hint ? "" : undefined} style={{ "--v": ((at - min) / (max - min)).toFixed(4), "--w": "2.75rem", "--y": "1.375rem" } as CSSProperties}>
+    <span {...slideHand} className={edge ? "ms-slide ms-edge" : `ms-slide block ${className}`} data-ms-hint={hint ? "" : undefined} style={{ "--v": ((at - min) / (max - min)).toFixed(4), "--y": "1.375rem" } as CSSProperties}>
       {/* ms-focus-inset: 막대 상자는 옆이 잘리므로(overflow clip) 초점 테두리를 안쪽에 그린다.
           autoComplete off: 뒤로 왔을 때 브라우저가 막대 값만 되살려 칸의 숫자와 어긋나지 않게 */}
       <input id={id} aria-describedby={describedBy} className="ms-focus-inset" type="range" autoComplete="off" min={min} max={max} step={step} value={at} {...(quiet ? { "aria-hidden": true, tabIndex: -1 } : { "aria-label": id ? undefined : `${label} 막대`, "aria-valuetext": text })} onChange={(event) => onChange(Number(event.target.value))} />

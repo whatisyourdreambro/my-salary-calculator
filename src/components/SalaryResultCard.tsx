@@ -15,6 +15,8 @@ import Meter, { SplitBar } from "@/components/motion/Meter";
 import PayAdjust from "@/components/pay/PayAdjust";
 import { payColor, payParts, type PayKey } from "@/lib/payParts";
 import { InArticleAd } from "./AdPlacement";
+import "@/components/pay/pay.css";
+import "./pay/looks.css";
 
 interface DeductionItemProps {
  name: string;
@@ -120,7 +122,7 @@ export default function SalaryResultCard({
  </div>
 
  {/* 줄 높이: 홈은 52px, 아래에 가족 수 칸이 붙는 /salary/N·/monthly/N 은 45px → 상자 높이가 종전 안에 든다 */}
- <dl className="divide-y divide-border [&>div]:!border-t-0" style={{ "--row": adjustAnnual === undefined ? "3.25rem" : "2.8125rem" } as CSSProperties}>
+ <dl className="divide-y divide-border pay-div-border-t-0" style={{ "--row": adjustAnnual === undefined ? "3.25rem" : "2.8125rem" } as CSSProperties}>
  <DeductionItem name="pension" label="국민연금" value={breakdown.pension} share={shareOf(breakdown.pension)} color="pension" />
  <DeductionItem name="health" label="건강보험" value={breakdown.health} share={shareOf(breakdown.health)} color="health" />
  {/* 장기요양보험 행 — 누락 시 항목 합 ≠ 총 공제액 (2026-08-30 감사 수정) */}

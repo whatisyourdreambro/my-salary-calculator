@@ -5,6 +5,7 @@ import styles from "@/components/play/play.module.css";
 import { Trophy, Play, RotateCcw, Users, Sparkles, Gift, Plus, Trash2 } from "lucide-react";
 import { InArticleAd } from "@/components/AdPlacement";
 import NumberInput from "@/components/NumberInput";
+import "./RandomDrawGame.css";
 
 // --- Types ---
 interface Ball {
@@ -544,7 +545,7 @@ export default function RandomDrawGame() {
  value={prize.name}
  onChange={(e) => updateSpecialPrize(idx, "name", e.target.value)}
  placeholder="상품명 (예: 치킨)"
- className="min-w-0 flex-1 bg-canvas border border-canvas rounded-lg px-3 py-2 text-navy text-sm outline-none focus:border-primary/50 transition-colors"
+ className="min-w-0 flex-1 bg-canvas border border-canvas rounded-lg px-3 py-2 text-navy text-sm outline-none draw-primary-50 transition-colors"
  />
  <button
  aria-label={`${idx + 1}번째 특별상 삭제`}
@@ -594,7 +595,7 @@ export default function RandomDrawGame() {
  ref={canvasRef}
  role="img"
  aria-label="구슬 레이스 화면. 순위는 실시간 순위 목록에 나옵니다."
- className="w-full h-[600px] md:h-[800px] bg-[#0a0a0a] rounded-3xl border-4 border-canvas shadow-2xl cursor-crosshair"
+ className="w-full h-[600px] md:h-[800px] draw-0a0a0a rounded-3xl border-4 border-canvas shadow-2xl cursor-crosshair"
  />
 
  {/* Live Leaderboard — 판 높이 안에서만(max-h). 판이 휴대폰·태블릿 폭에서 낮아져 당첨자가 많으면 상자가 판 아래 광고 위로 넘쳤다(pointer-events-none 이라 탭이 광고로 감) */}
@@ -609,12 +610,12 @@ export default function RandomDrawGame() {
  <div
  key={ball.id}
  className={`flex items-center gap-2 rounded-xl border p-2 sm:gap-3 sm:p-3 ${styles.fromRightSide} ${specialPrize
- ? "bg-primary/20 border-primary/50"
+ ? "bg-primary/20 draw-primary-50-2"
  : "bg-white/5 border-white/5"
  }`}
  >
  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-black shadow-lg ${ball.rank === 1 ? "bg-gradient-to-br from-primary to-primary/80 text-primary-foreground" :
- ball.rank === 2 ? "bg-gradient-to-br from-gray-300 to-gray-500 text-black" :
+ ball.rank === 2 ? "bg-gradient-to-br draw-gray-300 text-black" :
  ball.rank === 3 ? "bg-gradient-to-br from-primary to-primary/80 text-white" :
  "bg-canvas-dark text-secondary-foreground"
  }`}>
@@ -635,7 +636,7 @@ export default function RandomDrawGame() {
  );
  })}
  {winners.length === 0 && (
- <div className="text-slate-300 text-sm text-center py-4 sm:py-8">
+ <div className="draw-slate-300 text-sm text-center py-4">
  {gameState === "finished" ? "당첨자가 없습니다" : "레이스 진행 중"}
  </div>
  )}

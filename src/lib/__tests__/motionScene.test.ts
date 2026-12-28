@@ -6,10 +6,11 @@ import { readdirSync, readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { readCss, siteCss } from "./siteCss";
 import { Duel, Medal, PairLines, RankTrack, RowBar, share } from "@/components/motion/RowBar";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-const css = read("src/app/globals.css");
+const css = siteCss;
 
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.useRealTimers(); });
 
@@ -290,7 +291,7 @@ describe("막대와 메달", () => {
   });
 
   it("CSS: 막대는 모두 흐름 밖(absolute)이고, 줄 막대는 글 뒤에 깔린다. 움직임은 translate·scale·opacity 뿐이다", () => {
-    const block = css.slice(css.indexOf("/* C. Companies, comparisons"), css.indexOf("/* Two opaque bands"));
+    const block = ["src/components/motion/rows.css", "src/components/motion/scene.css", "src/app/salary-db/cards.css", "src/app/salary-db/[id]/ladder.css"].map(readCss).join("\n");
     expect(block.length).toBeGreaterThan(1_000);
     for (const name of [".ms-row-bar", ".ms-race", ".ms-duel", ".ms-pair", ".ms-under-bar", ".ms-line-bar", ".ms-edge-bar", ".ms-range"]) {
       expect(block, name).toMatch(new RegExp(`\\n\\${name} \\{ position: absolute;`));

@@ -6,11 +6,12 @@ import { Calculator } from "lucide-react";
 import SegmentedControl from "@/components/ui/SegmentedControl";
 import NumberInput from "@/components/NumberInput";
 import AnimatedNumber from "@/components/AnimatedNumber";
+import "../pay/looks.css";
 
 // 잔액 추이 차트(recharts)는 지연 로드 — recharts가 무거워 First Load 에서 제외.
 const LoanChart = dynamic(() => import("@/components/charts/LoanChart"), {
  ssr: false,
- loading: () => <div className="h-full w-full rounded-xl bg-secondary motion-safe:animate-pulse" />,
+ loading: () => <div className="h-full w-full rounded-xl bg-secondary pay-animate-pulse" />,
 });
 
 type RepaymentMethod = "level-payment" | "level-principal" | "bullet";

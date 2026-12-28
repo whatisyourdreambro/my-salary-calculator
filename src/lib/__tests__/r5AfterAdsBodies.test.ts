@@ -24,6 +24,7 @@ import { CALC_AFTER_ADS_BODIES } from "@/lib/simpleCalculators/afterAdsBodies";
 import { CALC_AFTER_ADS_BODY_SLUGS } from "@/lib/simpleCalculators/afterAdsBodySlugs";
 import { isOfficialSourceUrl } from "@/lib/simpleCalculators/sourcePolicy";
 import type { CalcAfterAdsBody as Body } from "@/lib/simpleCalculators/types";
+import { allGlyphs } from "./fontPieces";
 
 const ROOT = process.cwd();
 const APP_DIR = path.join(ROOT, "src/app");
@@ -55,18 +56,7 @@ const H1 = [
 ];
 
 /** 사이트 글꼴 서브셋(siteFonts.generated.ts 6종 unicode-range)의 코드포인트 */
-function subsetCodePoints(): Set<number> {
-  const source = read("src/app/fonts/siteFonts.generated.ts");
-  const ranges = [...source.matchAll(/prop: "unicode-range", value: "([^"]+)"/g)];
-  expect(ranges.length).toBe(6);
-  const cps = new Set<number>();
-  for (const r of ranges)
-    for (const part of r[1].split(",")) {
-      const [first, last = first] = part.trim().slice(2).split("-").map((v) => parseInt(v, 16));
-      for (let c = first; c <= last; c++) cps.add(c);
-    }
-  return cps;
-}
+const subsetCodePoints = () => allGlyphs;
 const missingGlyphs = (text: string, cps: Set<number>) =>
   [...new Set([...text].filter((ch) => ch.codePointAt(0)! > 127 && !cps.has(ch.codePointAt(0)!)))];
 

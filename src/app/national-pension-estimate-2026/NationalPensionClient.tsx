@@ -6,6 +6,7 @@ import Link from "@/components/AppLink";
 import { ArrowRight } from "lucide-react";
 import { PENSION_BASE_2026 } from "@/lib/taxConstants2026";
 import NumberInput from "@/components/NumberInput";
+import Slider from "@/components/calc/Slider";
 
 function fmt(n: number): string {
   return Math.round(n).toLocaleString("ko-KR");
@@ -54,18 +55,7 @@ export default function NationalPensionClient() {
           <label htmlFor="np-years" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             가입기간: {years}년{years < 10 ? " (10년 미만 = 반환일시금)" : ""}
           </label>
-          <input
-            id="np-years"
-            type="range"
-            value={years}
-            onChange={(e) => setYears(Number(e.target.value))}
-            min={1}
-            max={45}
-            step={1}
-            className="w-full"
-            aria-label="가입기간"
-            aria-valuetext={`${years}년`}
-          />
+          <Slider id="np-years" className="-my-2.5" label="가입기간" value={years} min={1} max={45} step={1} text={`${years}년`} onChange={setYears} />
           <div className="flex justify-between text-xs text-faint-blue mt-1">
             <span>1년</span>
             <span className={years >= 10 ? "text-emerald-600 font-bold" : "text-rose-600 font-bold"}>

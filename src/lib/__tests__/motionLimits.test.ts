@@ -181,11 +181,11 @@ describe("코드의 한계", () => {
     expect(read("src/lib/motion/fold.ts")).not.toMatch(/preventDefault|\.open = /);
   });
 
-  it("DOM 과 클래스를 바꾸지 않는다 — body 끝에 붙였다 지우는 진행 줄·불꽃·표 복사 단추·낱말 뜻만 예외", () => {
+  it("DOM 과 클래스를 바꾸지 않는다 — body 끝에 붙였다 지우는 진행 줄·불꽃·표 복사 단추·낱말 뜻과, 테마를 바꾸는 순간의 style 하나만 예외", () => {
     for (const file of engine) {
       const source = read(file).replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
       expect(source, file).not.toMatch(/classList|innerHTML|insertBefore|replaceWith|\.wrap|appendChild|viewTransitionName|willChange/);
-      if (!/(?:progress|burst|bubble|copyRow|terms)\.ts$/.test(file)) expect(source, file).not.toMatch(/createElement|\.append\(|className\s*=/);
+      if (!/(?:progress|burst|bubble|copyRow|terms|theme)\.ts$/.test(file)) expect(source, file).not.toMatch(/createElement|\.append\(|className\s*=/);
     }
   });
 
@@ -194,11 +194,11 @@ describe("코드의 한계", () => {
     expect(starter).toContain('if (typeof window !== "undefined") import("@/lib/motion/runtime")');
     expect(starter).not.toMatch(/from "@\/lib\/motion/);
     expect(starter).toContain("return null;");
-    expect(starter).toContain("requestIdleCallback");
+    expect(starter).toContain('whenIdle(start, document.readyState === "complete" ? undefined : "load");');
     expect(read("src/app/layout.tsx").match(/<MotionRuntime \/>/g)).toHaveLength(1);
     const sources = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !f.includes("__tests__")).map((f) => `src/${f.replace(/\\/g, "/")}`);
-    // 화면 코드가 바로 불러와도 되는 것은 빈 자리(engine)와, 쓰는 쪽에서만 싣는 flip·burst·scene·swipe·reading·room 뿐이다
-    for (const file of sources) if (!file.startsWith("src/lib/motion/")) expect(read(file), file).not.toMatch(/^import (?!type).*from "@\/lib\/motion\/(?!engine"|flip"|burst"|scene"|swipe"|reading"|room")/m);
+    // 화면 코드가 바로 불러와도 되는 것은 빈 자리(engine)와, 쓰는 쪽에서만 싣는 flip·burst·scene·swipe·reading·room 과 flip 을 나중에 받는 glide 뿐이다
+    for (const file of sources) if (!file.startsWith("src/lib/motion/")) expect(read(file), file).not.toMatch(/^import (?!type).*from "@\/lib\/motion\/(?!engine"|flip"|burst"|scene"|swipe"|reading"|room"|glide")/m);
     // 따라오는 목차·광고까지의 거리·표 복사는 늦게 받는 조각에서만 부른다
     const users = (name: string) => sources.filter((file) => !file.startsWith("src/lib/motion/") && new RegExp(`^(?:import|export) (?!type).*from "@/lib/motion/${name}"`, "m").test(read(file)));
     expect(users("reading").sort()).toEqual(["src/components/guides/ReadingBar.tsx", "src/components/guides/ReadingSheet.tsx"]);
@@ -206,6 +206,11 @@ describe("코드의 한계", () => {
     expect(sources.filter((file) => /^(?:import|export) (?!type).*\/ListHits"/m.test(read(file)))).toEqual(["src/lib/listTools.ts"]);
     for (const name of ["copyRow", "terms", "bubble"]) expect(users(name), name).toEqual([]);
     for (const file of sources) expect(read(file), file).not.toMatch(/^(?:import|export) (?!type).*from "(?:@\/lib\/listTools|[^"]*\/Reading(?:Bar|Sheet))"/m);
+    // 테마가 번지는 움직임은 테마 단추에 손이 닿을 때 받는다 — 엔진에 싣지 않는다
+    expect(sources.filter((file) => read(file).includes("lib/motion/theme"))).toEqual(["src/components/header/ThemeToggle.tsx"]);
+    expect(read("src/components/header/ThemeToggle.tsx")).toContain('spread ??= import("@/lib/motion/theme")');
+    expect(read("src/lib/motion/runtime.ts")).not.toContain("./theme");
+    expect(read("src/lib/motion/glide.ts")).toMatch(/^type Flip = typeof import\("\.\/flip"\)\.flip;$/m);
     // 밀어 닫기는 늦게 받는 메뉴 조각에서만 부른다
     expect(sources.filter((file) => !file.startsWith("src/lib/motion/") && /from "@\/lib\/motion\/swipe"/.test(read(file)))).toEqual(["src/components/header/menuExtras.ts"]);
     for (const file of sources) if (!file.endsWith("menuExtras.ts")) expect(read(file), file).not.toMatch(/^(?:import|export) (?!type).*from "[^"]*menuExtras"/m);
@@ -217,7 +222,7 @@ describe("코드의 한계", () => {
     const result = await build({
       stdin: { contents: 'export * from "@/components/motion/MotionRuntime"; export { startMotion } from "@/lib/motion/runtime"; export { default } from "@/components/AnimatedNumber";', resolveDir: process.cwd(), loader: "ts" },
       bundle: true, minify: true, write: false, format: "esm", target: "es2022", jsx: "automatic", logLevel: "silent",
-      external: ["react", "react-dom", "react/jsx-runtime", "next/*"], alias: { "@": path.resolve("src") },
+      external: ["react", "react-dom", "react/jsx-runtime", "next/*"], loader: { ".css": "empty" }, alias: { "@": path.resolve("src") },
     });
     const bytes = gzipSync(result.outputFiles[0].contents, { level: 9 }).length;
     expect(bytes).toBeGreaterThan(2_000);

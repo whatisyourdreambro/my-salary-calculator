@@ -4,6 +4,7 @@
 //    (그래도 목차를 펼치면 '이 글에 나온 말'이 있다 — 자판과 화면 읽기 도구도 거기서 뜻을 본다).
 //  - 뜻은 body 끝에 떴다가, 다른 곳을 누르거나 Esc 를 누르거나 멀리 스크롤하면 사라진다. 광고에서 24px 안쪽에는 띄우지 않는다.
 import { dismiss, float } from "./bubble";
+import "./terms.css";
 
 export interface Term {
   word: string;

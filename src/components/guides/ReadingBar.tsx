@@ -3,7 +3,7 @@
 // 읽는 동안 따라오는 목차 (2026-12-27). 글이 다 뜨고 한가해진 뒤 받는다(ReadingProgressBar.tsx).
 //
 //  - 첫 제목을 지나면 머리글 바로 아래에 한 줄이 내려온다: 몇 번째 구역인지, 그 구역의 제목, 얼마나 읽었는지(동그라미가 찬다).
-//  - 누르면 목차가 펼쳐진다. 고른 제목으로 미끄러져 가고, 닿은 제목에 밑줄이 한 번 그어진다(globals.css .prose h2:target).
+//  - 누르면 목차가 펼쳐진다. 고른 제목으로 미끄러져 가고, 닿은 제목에 밑줄이 한 번 그어진다(late.css 의 .prose h2:target).
 //  - 광고가 그 줄에 다가오면 위로 비켜 있다가 지나가면 돌아온다 — 광고를 덮지 않는다(src/lib/motion/reading.ts).
 //  - 본문 밖(body 끝)에 그린다 → 자동광고가 기억하는 자리(CSS 경로)도, 글의 높이도 그대로다.
 //  - 글 속의 어려운 말에는 점선이 있고, 누르면 뜻이 뜬다(motion/terms.ts). 펼친 목차 아래에 '이 글에 나온 말'로도 모여 있다.
@@ -15,6 +15,7 @@ import { Check, ChevronDown } from "lucide-react";
 import type { GuideHeading } from "@/lib/guideHeadings";
 import { followReading, type Reading } from "@/lib/motion/reading";
 import type { Term } from "@/lib/motion/terms";
+import "./reading.css";
 
 /** 구역이 이보다 적으면 줄을 띄우지 않는다 — 한두 번 밀면 끝나는 글이다. 넓은 화면 왼쪽 목차의 노선은 그래도 채운다 */
 export const FEWEST = 3;
@@ -37,13 +38,18 @@ export default function ReadingBar({ headings, minutes, terms }: { headings: rea
   const share = useRef(0);
   const cheered = useRef(false);
   const ring = useRef<SVGCircleElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const stops = headings.map((heading) => document.getElementById(heading.id)).filter((el) => el !== null);
     const end = document.querySelector("[data-reading-end]");
     if (!stops.length || !end) return;
-    return followReading(stops, end, (next) => setNow((was) => ({ ...next, from: next.at === was.at ? was.from : was.at })), (value) => {
+    return followReading(stops, end, (next) => {
+      // 비키는 것은 이 그림에서 바로 — 리액트가 다시 그리기를 기다리면 빠르게 밀 때 한 순간 광고 위에 남는다(2026-12-28 실측 22~59px)
+      if (bar.current) bar.current.dataset.bar = next.bar;
+      setNow((was) => ({ ...next, from: next.at === was.at ? was.from : was.at }));
+    }, (value) => {
       share.current = value;
       ring.current?.style.setProperty("--p", value.toFixed(3));
     });
@@ -97,7 +103,7 @@ export default function ReadingBar({ headings, minutes, terms }: { headings: rea
   const line = { "--header-line": `${now.top}px`, ...(now.width ? { "--side": `${now.left}px`, "--wide": `${now.width}px` } : null) } as CSSProperties;
   return createPortal(
     <>
-      <div className="ms-reading" data-bar={now.bar} style={line} inert={now.bar !== "in"}>
+      <div ref={bar} className="ms-reading" data-bar={now.bar} style={line} inert={now.bar !== "in"}>
         <button ref={button} type="button" onPointerDown={load} onFocus={load} onClick={unfold} aria-haspopup="dialog" aria-expanded={open} aria-label={`목차 펼치기. 지금 ${now.at + 1}번째 ${heading.text}`}>
           <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
             <circle cx="14" cy="14" r="12" />

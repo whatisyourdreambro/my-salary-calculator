@@ -11,6 +11,7 @@ import Figure from "@/components/stats/Figure";
 import Show from "@/components/stats/Show";
 import { getMonthlyNetEstimateManwon } from "@/lib/salaryMetadataEstimate";
 import styles from "./stats.module.css";
+import "./looks.css";
 
 export interface CareerPay { min: number; max: number; avg: number }
 
@@ -43,7 +44,7 @@ export default function CareerSteps({ salary, money, range, href, plot, classNam
           <Link key={key} href={href(avg)} className="text-foreground" style={{ "--i": i, "--v": tall[i], "--deep": DEEP[i] } as CSSProperties}>
             <span aria-hidden="true" className={styles.block}><i /></span>
             <span className="mt-1 block whitespace-nowrap text-[15px] font-bold leading-5 text-link"><span className="sr-only">평균 </span>{money(avg)}</span>
-            <span className="block whitespace-nowrap text-[13px] font-semibold leading-[1.125rem] max-[359px]:text-xs max-[359px]:leading-[1.125rem]">{`${name} ${years}`}</span>
+            <span className="block whitespace-nowrap text-[13px] font-semibold leading-[1.125rem] max-[359px]:text-xs wage-max-359px-leading-1-12">{`${name} ${years}`}</span>
             <span className="block whitespace-nowrap text-xs leading-4 text-muted-foreground">{`세후 월 ${getMonthlyNetEstimateManwon(avg).toLocaleString("ko-KR")}만`}<span className="sr-only">원</span></span>
             <span className="block whitespace-nowrap text-xs leading-4 text-muted-foreground"><span className="sr-only">범위 </span>{span}<span className="sr-only">{unit}</span></span>
           </Link>

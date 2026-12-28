@@ -1,0 +1,5 @@
+/* tax-reform-2026: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.tax-px-4 { @apply lg:px-4; }
+.tax-px-3 { @apply max-lg:px-3 max-lg:py-1.5; }
+.tax-px-4-2 { @apply lg:px-4 lg:py-2; }
+.tax-py-2 { @apply sm:py-2; }

@@ -1,12 +1,13 @@
 "use client";
 
-// 아래에서 올라오는 입력 칸(비과세액 설정). 2026-12-27: framer-motion 을 빼고 CSS 로 오르내린다(globals.css .ms-sheet) —
+// 아래에서 올라오는 입력 칸(비과세액 설정). 2026-12-27: framer-motion 을 빼고 CSS 로 오르내린다(BottomSheet.css .ms-sheet) —
 // 닫을 때 내려가는 모습은 종전 코드에서는 한 번도 보이지 않았다(자리 정보를 지우며 곧바로 사라졌다).
 // 앵커 광고 자리를 피하는 규칙(observeBottomSheetSpace)과 초점 가두기(activateModalFocus)는 그대로다.
 import { useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { observeBottomSheetSpace, type BottomSheetSpace } from "@/lib/bottomSheetLayout";
 import { activateModalFocus } from "@/lib/modalFocus";
 import { usePresence } from "@/hooks/usePresence";
+import "./BottomSheet.css";
 
 interface BottomSheetProps {
  isOpen: boolean;

@@ -1,4 +1,4 @@
-// 다섯 줄 관람석에 앉은 100명 (2026-12-27, 구역 F) — 연봉 순위 결과 카드에 쓴다.
+// 네 줄 관람석에 앉은 100명 (2026-12-27, 구역 F) — 연봉 순위 결과 카드에 쓴다. 스무 명씩 다섯 줄이면 결과 바로 밑의 광고가 내려간다.
 //
 //   <Stand rank={46} />        100명 가운데 앞에서 46번째: 아래에서부터 54명이 차고, 그다음 자리가 "나"
 //   <Stand rank={10} top />    앞의 10명을 금색으로
@@ -13,8 +13,8 @@ import styles from "./stats.module.css";
 /** 판이 넘어가며 나타나는 글 — 결과의 큰 숫자에 쓴다 */
 export const FLIP = styles.flip;
 
-const COLUMNS = 20;
-const ROWS = 5;
+const COLUMNS = 25;
+const ROWS = 4;
 
 /** 한 줄 — 왼쪽(또는 오른쪽)부터 count 명 */
 function Row({ id, count, color, opacity = 1, right }: { id: string; count: number; color: string; opacity?: number; right?: boolean }) {
@@ -42,7 +42,7 @@ export default function Stand({ rank, top, onSeated, className = "" }: StandProp
   const row = Math.floor(behind / COLUMNS);
   return (
     <div aria-hidden="true" className={`${styles.stand} ${className}`}>
-      {[4, 3, 2, 1, 0].map((line) => {
+      {[3, 2, 1, 0].map((line) => {
         const filled = Math.min(COLUMNS, Math.max(0, top ? rank - (ROWS - 1 - line) * COLUMNS : behind - line * COLUMNS));
         return (
           <div key={line}>

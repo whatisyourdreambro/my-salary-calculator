@@ -12,6 +12,7 @@ import Link from "@/components/AppLink";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import "./salary-battle.css";
 
 // 서버(page.tsx)가 내려주는 셀렉터용 경량 목록 — 회사 전체 프로필(~860KB 청크)을
 // First Load 번들에서 제거하기 위한 3필드 축약형.
@@ -109,8 +110,8 @@ const StatBar = ({
  <p className="mb-1 text-center text-sm font-bold text-foreground">{label}</p>
  <span aria-hidden="true" className={styles.tug}><i style={{ "--v": share, "--i": order } as CSSProperties} /></span>
  <p className="mt-1 flex justify-between text-sm">
- <span className={winner === "a" ? "font-black text-[#1a66d6] dark:text-[#8fb8ff]" : "font-medium text-muted-foreground"}>{textA}{winner === "a" && " 승"}</span>
- <span className={winner === "b" ? "font-black text-[#b8430a] dark:text-[#ff9d5c]" : "font-medium text-muted-foreground"}>{textB}{winner === "b" && " 승"}</span>
+ <span className={winner === "a" ? "font-black battle-1a66d6 dark:text-[#8fb8ff]" : "font-medium text-muted-foreground"}>{textA}{winner === "a" && " 승"}</span>
+ <span className={winner === "b" ? "font-black battle-b8430a dark:text-[#ff9d5c]" : "font-medium text-muted-foreground"}>{textB}{winner === "b" && " 승"}</span>
  </p>
  </div>
  );
@@ -171,8 +172,8 @@ export default function SalaryBattleClient({ options }: { options: BattleCompany
  <section className="relative overflow-hidden pb-8 pt-24 text-center">
  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px]" />
  <div className="relative z-10">
- <h1 className="text-5xl sm:text-7xl font-black italic tracking-tighter mb-2">
- 연봉 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-primary/50 to-red-500">배틀</span>
+ <h1 className="text-5xl battle-text-7xl font-black italic tracking-tighter mb-2">
+ 연봉 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 battle-primary-50">배틀</span>
  </h1>
  <p className="text-faint-blue text-lg">
  실전 배틀! 연봉/복지/워라밸 비교
@@ -192,7 +193,7 @@ export default function SalaryBattleClient({ options }: { options: BattleCompany
  opponentId={companyBId}
  />
 
- <div className="grid w-full grid-cols-[1fr_1.3fr] gap-2 md:w-44 md:shrink-0 md:grid-cols-1">
+ <div className="grid w-full battle-grid-cols-1fr-1-3fr gap-2 md:w-44 md:shrink-0">
  <select
  aria-label="직급"
  value={jobLevel}
@@ -243,8 +244,8 @@ export default function SalaryBattleClient({ options }: { options: BattleCompany
  </div>
 
  <p className="mb-3 mt-5 flex justify-between gap-3 text-base font-black">
- <span className="truncate text-[#1a66d6] dark:text-[#8fb8ff]">{result.companyA.name.ko}</span>
- <span className="truncate text-[#b8430a] dark:text-[#ff9d5c]">{result.companyB.name.ko}</span>
+ <span className="truncate battle-1a66d6 dark:text-[#8fb8ff]">{result.companyA.name.ko}</span>
+ <span className="truncate battle-b8430a dark:text-[#ff9d5c]">{result.companyB.name.ko}</span>
  </p>
  <div className="space-y-4">
  <StatBar
@@ -287,12 +288,12 @@ export default function SalaryBattleClient({ options }: { options: BattleCompany
  </div>
 
  {([
- [result.companyA, result.metrics.totalComp.a, result.metrics.realHourlyWage.a, "border-[#1a66d6]/40 lg:order-1", styles.fromLeft],
- [result.companyB, result.metrics.totalComp.b, result.metrics.realHourlyWage.b, "border-[#e8590c]/40 lg:order-3", styles.fromRightSide],
+ [result.companyA, result.metrics.totalComp.a, result.metrics.realHourlyWage.a, "battle-1a66d6-40 lg:order-1", styles.fromLeft],
+ [result.companyB, result.metrics.totalComp.b, result.metrics.realHourlyWage.b, "battle-e8590c-40 lg:order-3", styles.fromRightSide],
  ] as const).map(([company, total, hourly, place, move]) => (
  <Link key={company.id} href={`/salary-db/${company.id}`} className={`block rounded-2xl border-2 bg-white p-4 text-center transition-colors hover:border-primary lg:col-span-3 lg:p-6 ${place} ${move}`}>
  <span aria-hidden="true" className="block text-4xl lg:text-6xl">{company.logo}</span>
- <h2 className="mt-2 truncate text-lg font-bold text-navy lg:text-2xl">{company.name.ko}</h2>
+ <h2 className="mt-2 truncate text-lg font-bold text-navy battle-text-2xl">{company.name.ko}</h2>
  <p className="mt-2 text-sm text-faint-blue">총보상<b className="block text-lg text-navy">{won(total)}</b></p>
  <p className="mt-1 text-sm text-faint-blue">실질 시급<b className="block text-lg text-navy">{Math.round(hourly).toLocaleString('ko-KR')}원</b></p>
  <span className="mt-2 block text-sm font-bold text-primary">회사 연봉 보기 →</span>

@@ -2,11 +2,12 @@
 //
 //  - 칸의 높이는 언제나 72px(4.5rem)이다 → 값을 바꾸는 동안 아래의 광고가 움직이지 않는다. 넓은 화면에서는 숫자 오른쪽 빈자리에 놓인다.
 //  - 파란 결과 카드 위에 흰색의 진하기로만 그린다. 이름과 값은 글로 적는다(색만으로 구별하지 않는다).
-//  - 값이 바뀌면 막대 끝과 점이 미끄러진다. 처음 보일 때의 움직임은 useShow 와 globals.css 의 구역 D 가 맡는다.
+//  - 값이 바뀌면 막대 끝과 점이 미끄러진다. 처음 보일 때의 움직임은 useShow 와 answer.css 가 맡는다.
 import type { CSSProperties } from "react";
 import { fill, SplitBar } from "@/components/motion/Meter";
 import type { Picture } from "@/lib/simpleCalculators/pictures";
 import { under, type Plot } from "@/lib/simpleCalculators/pictureMath";
+import "@/components/calc/answer.css";
 
 const WHITES = ["#fff", "rgb(255 255 255 / 0.62)", "rgb(255 255 255 / 0.38)", "rgb(255 255 255 / 0.22)", "rgb(255 255 255 / 0.5)"];
 const SMALL = "text-xs leading-[1.125rem] text-white/85";

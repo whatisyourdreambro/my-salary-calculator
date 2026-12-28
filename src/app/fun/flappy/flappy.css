@@ -1,0 +1,2 @@
+/* fun/flappy: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.flappy-ffffff { @apply bg-[#ffffff] text-[#0b3fc9]; }

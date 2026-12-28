@@ -9,6 +9,7 @@ import styles from "@/components/play/play.module.css";
 import { Sparkles, Globe2, Crown, Briefcase, Zap, Skull, RefreshCw, Download, Dna } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
+import "./reincarnation.css";
 
 type Rarity = "S" | "A" | "B" | "C" | "F";
 
@@ -57,11 +58,11 @@ const OCCUPATIONS: LifeAttribute[] = [
 ];
 
 const RARITY_STYLE: Record<Rarity, { color: string; bg: string; border: string; label: string }> = {
-  S: { color: "text-yellow-400", bg: "bg-yellow-500/10", border: "border-yellow-500/40", label: "전설" },
-  A: { color: "text-violet-400", bg: "bg-violet-500/10", border: "border-violet-500/40", label: "희귀" },
-  B: { color: "text-sky-400",    bg: "bg-sky-500/10",    border: "border-sky-500/40",    label: "고급" },
-  C: { color: "text-emerald-400",bg: "bg-emerald-500/10",border: "border-emerald-500/40",label: "일반" },
-  F: { color: "text-gray-500",   bg: "bg-gray-500/10",   border: "border-gray-500/40",   label: "꽝" },
+  S: { color: "again-yellow-400", bg: "again-yellow-500-10", border: "again-yellow-500-40", label: "전설" },
+  A: { color: "again-violet-400", bg: "again-violet-500-10", border: "again-violet-500-40", label: "희귀" },
+  B: { color: "again-sky-400",    bg: "again-sky-500-10",    border: "again-sky-500-40",    label: "고급" },
+  C: { color: "again-emerald-400",bg: "again-emerald-500-10",border: "again-emerald-500-40",label: "일반" },
+  F: { color: "text-gray-500",   bg: "again-gray-500-10",   border: "again-gray-500-40",   label: "꽝" },
 };
 
 const pickRandom = (items: LifeAttribute[], karmaMultiplier: number): LifeAttribute => {
@@ -177,7 +178,7 @@ export default function ReincarnationPage() {
     : [];
 
   return (
-    <main className="w-full min-h-screen bg-[#0D1117] font-sans pb-20 relative">
+    <main className="w-full min-h-screen again-0d1117 font-sans pb-20 relative">
       {/* Starfield background */}
       <div className="fixed inset-0 pointer-events-none opacity-10"
         style={{ backgroundImage: "radial-gradient(circle, #a855f7 1px, transparent 1px)", backgroundSize: "60px 60px" }}
@@ -185,20 +186,20 @@ export default function ReincarnationPage() {
 
       {/* Hero */}
       <section className="relative pt-24 pb-12 text-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-violet-900/30 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 again-bg-gradient-to-b pointer-events-none" />
         <div className="max-w-4xl mx-auto px-4">
-          <div className="inline-block mb-5 p-4 rounded-[20px] bg-violet-500/20 border border-violet-500/40">
-            <Dna className="w-10 h-10 text-violet-400" />
+          <div className="inline-block mb-5 p-4 rounded-[20px] again-violet-500-20 border">
+            <Dna className="w-10 h-10 again-violet-400" />
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-white mb-4">
+          <h1 className="text-4xl again-text-6xl font-black tracking-tighter text-white mb-4">
             인생 가챠{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-pink-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r again-violet-400-2">
               2회차
             </span>
           </h1>
           <p className="text-lg text-gray-400 max-w-xl mx-auto">
             당신의 현생 연봉이 다음 생의{" "}
-            <span className="text-violet-400 font-bold">카르마(Karma)</span>를 결정합니다.
+            <span className="again-violet-400 font-bold">카르마(Karma)</span>를 결정합니다.
           </p>
         </div>
       </section>
@@ -218,10 +219,10 @@ export default function ReincarnationPage() {
 
                 {/* Karma preview */}
                 <div className="mt-4 text-center">
-                  <div className="mb-1 break-keep text-sm font-bold text-gray-300">카르마 {level}단계 · 높을수록 좋은 카드가 잘 나와요</div>
+                  <div className="mb-1 break-keep text-sm font-bold again-gray-300">카르마 {level}단계 · 높을수록 좋은 카드가 잘 나와요</div>
                   <div className="flex gap-1 justify-center">
                     {Array.from({ length: 5 }, (_, i) => (
-                      <span key={`${i}-${i < level}`} aria-hidden="true" className={`h-6 w-6 rounded-full border-2 ${i < level ? `border-violet-500 bg-violet-500 ${styles.shout}` : "border-white/20 bg-white/5"}`} />
+                      <span key={`${i}-${i < level}`} aria-hidden="true" className={`h-6 w-6 rounded-full border-2 ${i < level ? `again-violet-500 ${styles.shout}` : "border-white/20 bg-white/5"}`} />
                     ))}
                   </div>
                 </div>
@@ -229,7 +230,7 @@ export default function ReincarnationPage() {
                 <button
                   type="button"
                   onClick={handleSpin}
-                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-pink-600 py-5 text-xl font-black text-white shadow-lg shadow-violet-500/20 transition-transform active:scale-[0.97]"
+                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r again-violet-600 py-5 text-xl font-black text-white shadow-lg transition-transform"
                 >
                   <Sparkles aria-hidden className="w-6 h-6" />
                   환생 가챠 돌리기
@@ -246,7 +247,7 @@ export default function ReincarnationPage() {
                 <span className={`text-7xl ${styles.egg}`}>🥚</span>
               </div>
               <h2 className="text-2xl font-bold text-white mb-2">영혼 데이터 재구성 중...</h2>
-              <p className="text-violet-300 font-medium">현생 연봉을 카르마로 바꿔 다음 생을 뽑고 있어요.</p>
+              <p className="again-violet-300 font-medium">현생 연봉을 카르마로 바꿔 다음 생을 뽑고 있어요.</p>
             </div>
         )}
 
@@ -256,9 +257,9 @@ export default function ReincarnationPage() {
             <div key="result" className="w-full">
               <KeepPlace on />
               {/* Capture target */}
-              <div ref={resultRef} data-share-color-scope className="text-white bg-[#0D1117] rounded-3xl border border-white/10 p-5 sm:p-8 mb-4">
+              <div ref={resultRef} data-share-color-scope className="text-white again-0d1117 rounded-3xl border border-white/10 p-5 sm:p-8 mb-4">
                 <div className="relative text-center mb-6">
-                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-400 text-sm font-bold mb-4">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full again-violet-500-10-2 border text-sm font-bold mb-4">
                     <Sparkles size={14} /> 환생 완료
                   </div>
                   <h2 className="text-3xl font-black text-white">당신의 다음 생은?</h2>
@@ -277,7 +278,7 @@ export default function ReincarnationPage() {
                           <p className="text-xs text-gray-400 font-bold">{label}</p>
                           <h3 className={`text-lg leading-6 font-bold ${style.color}`}>{attr.name}</h3>
                           {attr.description && (
-                            <p className="text-sm leading-5 text-gray-300 break-keep">{attr.description}</p>
+                            <p className="text-sm leading-5 again-gray-300 break-keep">{attr.description}</p>
                           )}
                         </div>
                         <div className={`text-sm font-black italic px-2 py-1 rounded-lg ${style.bg} ${style.color} border ${style.border} flex-shrink-0`}>
@@ -288,13 +289,13 @@ export default function ReincarnationPage() {
                   })}
 
                   {/* Life Span */}
-                  <div style={{ "--i": 6.8 } as CSSProperties} className={`p-3 rounded-2xl border border-gray-500/30 bg-gray-500/10 flex items-center gap-3 ${styles.tile}`}>
+                  <div style={{ "--i": 6.8 } as CSSProperties} className={`p-3 rounded-2xl border again-gray-500-30 flex items-center gap-3 ${styles.tile}`}>
                     <div className="p-3 rounded-xl bg-black/30">
                       <Skull className="w-5 h-5 text-gray-400" />
                     </div>
                     <div>
                       <p className="text-xs text-gray-400 font-bold">수명</p>
-                      <h3 className="text-lg leading-6 font-bold text-gray-200">{result.lifeSpan}세</h3>
+                      <h3 className="text-lg leading-6 font-bold again-gray-200">{result.lifeSpan}세</h3>
                     </div>
                   </div>
                 </div>
@@ -310,7 +311,7 @@ export default function ReincarnationPage() {
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-bold text-white bg-gradient-to-r from-violet-600 to-pink-600 shadow-lg shadow-violet-500/20 transition-transform active:scale-[0.98]"
+                  className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-bold text-white bg-gradient-to-r again-violet-600-2 shadow-lg transition-transform active:scale-[0.98]"
                 >
                   <Download aria-hidden size={18} /> 이미지 저장
                 </button>
@@ -325,7 +326,7 @@ export default function ReincarnationPage() {
               <button
                 type="button"
                 onClick={() => setResult(null)}
-                className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 font-bold text-gray-200 transition-colors hover:bg-white/15"
+                className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 font-bold again-gray-200-2 transition-colors"
               >
                 <RefreshCw aria-hidden size={16} /> 다시 하기
               </button>

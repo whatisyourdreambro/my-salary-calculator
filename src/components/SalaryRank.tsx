@@ -20,6 +20,7 @@ import {
  ResponsiveContainer,
  Cell,
 } from "recharts";
+import "./pay/looks.css";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 
@@ -34,7 +35,7 @@ const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
  const rank = payload[0].value; // 상위 %
 
  return (
- <div className="p-3 bg-background/90 border rounded-lg shadow-lg text-sm">
+ <div className="p-3 pay-background-90 border rounded-lg shadow-lg text-sm">
  <p className="font-bold text-lg">{`${formatNumber(
  parseInt(label) * 10000
  )}원`}</p>

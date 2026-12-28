@@ -26,6 +26,7 @@ import type { StoredFinancialData, StoredFutureSalaryData } from "@/app/types";
 import NumberStepper from "./NumberStepper";
 import { X } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
+import "./pay/looks.css";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 
@@ -168,7 +169,7 @@ export default function FutureSalaryCalculator() {
  aria-pressed={mode === "predict"}
  onClick={() => setMode("predict")}
  className={`flex-1 px-4 py-2 rounded-md text-sm font-semibold transition-all ${
- mode === "predict" ? "bg-background shadow-sm text-primary" : "text-muted-foreground hover:bg-secondary/60"
+ mode === "predict" ? "bg-background shadow-sm text-primary" : "text-muted-foreground pay-secondary-60"
  }`}
  >
  미래 연봉 예측
@@ -178,7 +179,7 @@ export default function FutureSalaryCalculator() {
  aria-pressed={mode === "goal"}
  onClick={() => setMode("goal")}
  className={`flex-1 px-4 py-2 rounded-md text-sm font-semibold transition-all ${
- mode === "goal" ? "bg-background shadow-sm text-primary" : "text-muted-foreground hover:bg-secondary/60"
+ mode === "goal" ? "bg-background shadow-sm text-primary" : "text-muted-foreground pay-secondary-60"
  }`}
  >
  목표 달성 경로

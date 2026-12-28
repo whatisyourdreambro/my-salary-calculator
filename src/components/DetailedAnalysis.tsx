@@ -10,6 +10,7 @@ import type { CalculationResult } from "@/lib/calculator";
 import { CURRENT_RATE_LABELS } from "@/config/currentRates";
 import { payColor, payParts, type PayKey } from "@/lib/payParts";
 import { TrendingDown, AlertTriangle, ShieldCheck, Award } from "lucide-react";
+import "./pay/looks.css";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 
@@ -52,7 +53,7 @@ export default function DetailedAnalysis({
  return {
  Icon: AlertTriangle,
  color: "text-destructive",
- bgColor: "bg-destructive/10",
+ bgColor: "pay-destructive-10",
  title: "위험: 재정 상태 점검이 시급합니다.",
  message: `현재 저축률은 ${savingRate}%로, 미래를 위한 재정적 준비가 부족한 상태입니다. 소비 습관을 점검하고 고정 지출을 줄이는 노력이 반드시 필요합니다.`,
  actionLink: "/guides/first-job-financial-setup",

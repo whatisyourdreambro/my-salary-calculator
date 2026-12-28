@@ -10,6 +10,7 @@ import Cheer from "@/components/play/Cheer";
 import styles from "@/components/play/play.module.css";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
+import "./lunch-roulette.css";
 // 처음 보이는 셋(국밥·제육볶음·돈까스)은 흔한 글자만 — 찌개·햄버거의 글자는 100KB 짜리 글꼴 파일을 하나 더 부른다
 const MENUS = [
  "제육볶음", "돈까스", "김치찌개", "된장찌개", "햄버거",
@@ -104,12 +105,12 @@ export default function LunchRoulettePage() {
  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1 text-sm font-bold text-muted-blue [&::-webkit-details-marker]:hidden">
  먹기 싫은 메뉴 빼기{skipped.length > 0 && ` (${skipped.length}개 뺌)`} <ChevronDown aria-hidden size={16} className="transition-transform group-open:rotate-180" />
  </summary>
- <div className="grid grid-cols-3 gap-2 pb-2 pt-1 min-[400px]:grid-cols-4">
+ <div className="grid grid-cols-3 gap-2 pb-2 pt-1 lunch-min-400px-grid-cols-4">
  {MENUS.map((menu) => {
  const on = !skipped.includes(menu);
  return (
  <button key={menu} type="button" aria-pressed={on} disabled={isSpinning} onClick={() => toggle(menu)}
- className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border border-canvas-200 text-sm font-bold text-faint-blue line-through transition-colors aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-primary aria-pressed:no-underline">
+ className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border border-canvas-200 text-sm font-bold text-faint-blue line-through transition-colors aria-pressed:border-primary lunch-primary-10 aria-pressed:text-primary">
  {on && <Check aria-hidden size={14} />}{menu}
  </button>
  );

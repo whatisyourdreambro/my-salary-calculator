@@ -3,6 +3,7 @@
 import { Children, cloneElement, isValidElement, type CSSProperties, type ReactElement, type ReactNode } from "react";
 import Link from "@/components/AppLink";
 import TableTools from "@/components/TableTools";
+import "@/components/guides/article.css";
 
 const LINK = "font-bold text-electric hover:underline";
 
@@ -91,7 +92,7 @@ const cellWrap = (cell: string) => (/ [(/]/.test(cell) ? "sm:whitespace-nowrap" 
 
 /**
  * 모든 칸이 같은 단위의 금액인 표는 칸마다 아래 여백에 그 금액만큼의 막대를 깐다 — 표에서 가장 큰 값이 가득이다.
- * 급수가 오르고 호봉이 쌓이면 얼마나 느는지 한눈에 보인다. 칸 안에 떠 있어 줄 높이는 그대로다(globals.css .ms-cell-bar).
+ * 급수가 오르고 호봉이 쌓이면 얼마나 느는지 한눈에 보인다. 칸 안에 떠 있어 줄 높이는 그대로다(guides/article.css .ms-cell-bar).
  */
 export function cellShares(rows: readonly (readonly ReactNode[])[]): number[][] | null {
   const values = rows.map(([, ...cells]) => cells.map((cell) => (typeof cell === "string" && /^\d[\d,]*(?:\.\d+)?$/.test(cell) ? Number(cell.replace(/,/g, "")) : NaN)));

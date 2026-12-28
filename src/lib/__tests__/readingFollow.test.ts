@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { siteCss } from "./siteCss";
 import TableOfContents from "@/components/guides/TableOfContents";
 import { minutesLeft } from "@/components/guides/ReadingBar";
 import { getGlossaryBySlug } from "@/data/glossaryData";
@@ -13,7 +14,7 @@ import { rowText, tableHtml, tableText } from "@/lib/motion/copyRow";
 import type { Reading } from "@/lib/motion/reading";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-const css = read("src/app/globals.css");
+const css = siteCss;
 
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.useRealTimers(); });
 
@@ -76,19 +77,38 @@ describe("따라오는 목차", () => {
   it("광고가 다가오면 먼저 비키고, 덮게 될 만큼 갑자기 오면 바로 사라지고, 지나가면 돌아온다", async () => {
     const page = await stage([[1500, 280]]);
     page.scroll(1100);
+    vi.advanceTimersByTime(250); // 광고가 화면에 있으면 멈춘 뒤에 나온다
     expect(page.now().bar).toBe("in");
-    // 줄의 아래 끝(69+44)에서 14px 안쪽에 광고가 왔다
+    // 줄의 아래 끝(69+44)에서 40px 안쪽에 광고가 왔다
     page.scroll(1500 - 69 - page.BAR - page.CLEAR + 1);
     expect(page.now().bar).toBe("out");
     page.scroll(1450); // 광고가 줄 자리에 들어왔다
     expect(page.now().bar).toBe("cut");
-    page.scroll(1500 + 280 - 69 + page.CLEAR + 3); // 다 지나갔다
+    page.scroll(1500 + 280 - 69 + page.CLEAR + 3); // 지나갔지만 아직 가깝다 — 멈춰도 나오지 않는다
+    vi.advanceTimersByTime(250);
+    expect(page.now().bar).toBe("out");
+    page.scroll(1500 + 280 - 69 + page.CLEAR + 65); // 넉넉히 지나갔다
+    expect(page.now().bar).toBe("out");
+    vi.advanceTimersByTime(250); // 멈추면 나온다
+    expect(page.now().bar).toBe("in");
+  });
+
+  it("두 광고 사이를 지나는 동안 깜박이지 않는다 — 움직이는 중에는 광고가 아주 멀 때만 나온다", async () => {
+    const page = await stage([[1500, 280], [2200, 280]]); // 사이 420px
+    page.scroll(1100);
+    page.said.length = 0;
+    for (let y = 1120; y < 2520; y += 20) page.scroll(y, y % 200 ? 33 : 240); // 가끔 멈칫해도
+    expect(page.said.filter((now) => now.bar === "in")).toEqual([]);
+    // 사이에서 멈추면 나온다
+    page.scroll(1950, 33);
+    vi.advanceTimersByTime(250);
     expect(page.now().bar).toBe("in");
   });
 
   it("넓은 화면에서는 글의 폭에만 붙어 옆 칸의 광고를 덮지 않는다. 글 속 광고 앞에서는 똑같이 비킨다", async () => {
     const page = await stage([[1000, 3000, 800, 300], [1500, 280, 40, 720]], 1100);
     page.scroll(1100); // 옆 칸의 광고가 줄과 같은 높이에 있다
+    vi.advanceTimersByTime(250);
     expect(page.now()).toMatchObject({ bar: "in", left: 40, width: 720 });
     page.scroll(980, 60); // 2px/ms 로 밀어도 옆 칸의 광고 때문에 비키지는 않는다
     expect(page.now().bar).toBe("in");

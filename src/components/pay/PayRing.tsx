@@ -4,6 +4,7 @@
 // 몫 사이의 틈은 바탕색 호를 조금 더 길게 깔아 만든다. 감싼 요소에 data-wait 를 달면 비어 있다가, 떼는 순간 처음부터 돌아 채워진다.
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { PayPart } from "@/lib/payParts";
+import "@/components/pay/pay.css";
 
 const GAP = 0.009;
 

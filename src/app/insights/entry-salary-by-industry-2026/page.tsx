@@ -33,6 +33,7 @@ import { HomeTopAd, InArticleAd, GuideMidAd, MultiplexAd } from "@/components/Ad
 import { Medal, RowBar } from "@/components/motion/RowBar";
 import IndustryBars from "./IndustryBars";
 import { CITATION_POLICY_URL, DART_CITATION, reportDataUrls } from "../_lib/reportDatasetMeta";
+import "@/components/guides/article.css";
 
 export const dynamic = "force-static";
 

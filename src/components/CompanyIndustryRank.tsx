@@ -15,6 +15,7 @@ import {
 } from "@/lib/companyContentBuilder";
 import { josa } from "@/lib/josa";
 import { Medal, vars } from "@/components/motion/RowBar";
+import "../app/salary-db/looks.css";
 
 const TOP_VISIBLE = 15;
 
@@ -71,7 +72,7 @@ export default function CompanyIndustryRank({
                 }`}
               >
                 <span className={`ms-row-bar${isCurrent ? "" : " ms-quiet"}`} style={{ ...vars(row.entryTotal / rows[0].entryTotal), width: "calc(var(--v) * 100%)" }}><i data-ms-run="" /></span>
-                <span className="-my-0.5 flex-shrink-0 w-7 text-center font-black tabular-nums text-faint-blue">
+                <span className="firm-my-0-5 flex-shrink-0 w-7 text-center font-black tabular-nums text-faint-blue">
                   <Medal rank={row.rank} />
                 </span>
                 <span

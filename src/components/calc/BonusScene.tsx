@@ -3,12 +3,13 @@
 // 성과급 한 장면: 세전만큼 쌓인 돈다발에서 세금·보험 몫이 옆으로 가고, 남은 더미 바로 밑에 내가 받는 금액이 크게 적힌다 (2026-12-27, 구역 D).
 // 회사별 계산기 22곳(BonusResult)과 삼성전자 계산기가 같이 쓴다. 테두리와 바깥 여백은 쓰는 쪽이 정한다.
 //  - 금액 줄은 높이가 정해진 한 줄이고 넓은 쪽(세후)이 온 너비를 쓴다 → "12억 3,456만원"도 줄이 늘지 않는다.
-//  - 제 너비가 512px 을 넘으면(태블릿, 삼성전자의 넓은 상자) 세전을 왼쪽에, 더미를 오른쪽에 둔다(globals.css 의 .ms-scene).
+//  - 제 너비가 512px 을 넘으면(태블릿, 삼성전자의 넓은 상자) 세전을 왼쪽에, 더미를 오른쪽에 둔다(money-stack.css 의 .ms-scene).
 //  - 보고 있지 않을 때 답이 바뀌면 다음에 보일 때 처음부터 다시 쌓인다(useShow). 서버 HTML 은 다 쌓인 모습이다.
 import { useRef, type ReactNode } from "react";
 import MoneyStack from "@/components/calc/MoneyStack";
 import Reels from "@/components/motion/Reels";
 import { useShow } from "@/hooks/useShow";
+import "./money-stack.css";
 
 interface BonusSceneProps {
   /** 뜨는 답(LiveAnswer)이 데려올 자리 */

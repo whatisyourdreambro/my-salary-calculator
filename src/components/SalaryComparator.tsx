@@ -13,6 +13,7 @@ import { Crown, X } from "lucide-react";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import NumberInput from "@/components/NumberInput";
 import WonField from "@/components/calc/WonField";
+import "./pay/looks.css";
 
 const formatNumber = (value: number) => value.toLocaleString("ko-KR");
 const signed = (value: number) => `${value > 0 ? "+" : ""}${formatNumber(value)}원`;
@@ -173,7 +174,7 @@ export default function SalaryComparator() {
         </div>
       </form>
       <div aria-live="polite" role="status">{stale && <p className="rounded-lg bg-secondary p-4 text-sm">입력이 바뀌어 이전 비교 결과를 숨겼습니다. 같은 조건으로 다시 비교해 주세요.</p>}</div>
-      {error && <p role="alert" className="rounded-lg border border-destructive p-4 text-sm text-destructive">{error}</p>}
+      {error && <p role="alert" className="rounded-lg border pay-border-destructive p-4 text-sm text-destructive">{error}</p>}
       {comparison && baseline && (
         <>
           <label className="flex items-center gap-3 rounded-lg bg-secondary p-4 text-sm">

@@ -14,9 +14,12 @@ import { cn } from "@/lib/utils";
 import NumberInput from "@/components/NumberInput";
 import MoneySlider from "@/components/pay/MoneySlider";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import { readBack } from "@/lib/moneyWords";
 import { likelyManwon, readWon } from "@/lib/parseMoney";
 import { useRest } from "@/hooks/useRest";
 import { nearestIndex, type PayScale } from "@/lib/payScale";
+import "@/components/pay/pay.css";
+import "../pay/looks.css";
 
 interface MoneyInputProps {
  label: string;
@@ -45,12 +48,7 @@ const formatNumber = (num: number) => num.toLocaleString("ko-KR");
 const parseNumber = (str: string) => Number(str.replace(/,/g, "")) || 0;
 
 /** 원 → "6,000만원" · "약 417만원" · "5,000원" */
-function inWords(won: number): string {
- if (won <= 0) return "";
- if (won < 10_000) return `${formatNumber(won)}원`;
- const manwon = Math.round(won / 10_000);
- return `${won % 10_000 ? "약 " : ""}${formatManwonKorean(manwon)}`;
-}
+const inWords = (won: number) => (won <= 0 ? "" : won < 10_000 ? `${formatNumber(won)}원` : readBack(won, "원"));
 
 /** 100 → "100만", 1000 → "1천만" */
 const stepText = (manwon: number) => (manwon % 1000 ? `${manwon}만` : `${manwon / 1000}천만`);
@@ -119,7 +117,7 @@ export default function MoneyInput({
  value={value}
  onChange={handleChange}
  readText={readWon}
- className="ms-field w-full pr-12 text-[clamp(1.75rem,6vw,3.25rem)] font-bold tabular-nums max-[343px]:text-2xl max-[343px]:leading-[2.625rem]"
+ className="ms-field w-full pr-12 text-[clamp(1.75rem,6vw,3.25rem)] font-bold tabular-nums pay-max-343px-text-2xl"
  placeholder="0"
  inputMode="numeric"
  enterKeyHint="done"
@@ -140,7 +138,7 @@ export default function MoneyInput({
  {presets ? presets.map((preset) => (
  <button key={preset.manwon} type="button" aria-pressed={won === preset.manwon * 10_000}
  onClick={() => onValueChange(formatNumber(preset.manwon * 10_000))}
- className={cn(CHIP, "aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground")}>
+ className={cn(CHIP, "aria-pressed:border-primary aria-pressed:bg-primary pay-text-primary-foregroun")}>
  {preset.label}
  </button>
  )) : steps.map((step) => (

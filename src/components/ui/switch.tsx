@@ -3,6 +3,7 @@
 import * as React from "react"
 import * as SwitchPrimitives from "@radix-ui/react-switch"
 import { cn } from "@/lib/utils"
+import "../pay/looks.css";
 
 const Switch = React.forwardRef<
  React.ElementRef<typeof SwitchPrimitives.Root>,
@@ -18,7 +19,7 @@ const Switch = React.forwardRef<
  >
  <SwitchPrimitives.Thumb
  className={cn(
- "pointer-events-none relative ml-1 block h-5 w-5 rounded-full bg-foreground shadow-sm ring-0 motion-safe:transition-transform data-[state=checked]:bg-primary-foreground data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0"
+ "pointer-events-none relative ml-1 block h-5 w-5 rounded-full bg-foreground shadow-sm pay-ring-0 data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0"
  )}
  />
  </SwitchPrimitives.Root>

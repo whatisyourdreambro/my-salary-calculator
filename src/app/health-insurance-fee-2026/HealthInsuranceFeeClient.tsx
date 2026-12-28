@@ -7,6 +7,7 @@ import {
   propertyGradeRangeText,
   propertyScoreOfGrade,
 } from "@/lib/healthInsuranceRegionalScore";
+import Slider from "@/components/calc/Slider";
 
 function fmt(n: number): string {
   return Math.round(n).toLocaleString("ko-KR");
@@ -126,18 +127,7 @@ export default function HealthInsuranceFeeClient() {
             <label htmlFor="health-fee-grade" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
               부과 점수: {fmt(regionalScore)}점{regionalGrade > 0 ? ` (${regionalGrade}등급)` : ""}
             </label>
-            <input
-              id="health-fee-grade"
-              type="range"
-              value={regionalGrade}
-              onChange={(e) => setRegionalGrade(Number(e.target.value))}
-              min={0}
-              max={MAX_PROPERTY_GRADE}
-              step={1}
-              className="w-full"
-              aria-label="재산 등급"
-              aria-valuetext={`${fmt(regionalScore)}점`}
-            />
+            <Slider id="health-fee-grade" className="-my-2.5" label="재산 등급" value={regionalGrade} min={0} max={MAX_PROPERTY_GRADE} step={1} text={`${fmt(regionalScore)}점`} onChange={setRegionalGrade} />
             {/* 결과 광고(CalcResultAd) 위 — 지역가입자 토글 후에만 보이는 안내문. 모든 등급에서 종전(운영) 문단보다 짧게:
                 구간 문구 '공제 후 재산 {구간}.' 하나만 두고, 정확한 금액 조회 안내는 아래 각주(건강보험공단 1577-1000)에 맡긴다 */}
             <p className="mt-2 text-xs text-faint-blue">

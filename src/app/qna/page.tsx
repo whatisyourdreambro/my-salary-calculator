@@ -12,6 +12,7 @@ import { breadcrumbLd, faqLd } from "@/lib/structuredData";
 import { qnaData, toQnaSlug } from "@/data/qnaData";
 import { figureSpans } from "@/lib/readingMarks";
 import QnaPageClient, { type QnaListItem } from "./QnaPageClient";
+import "./qna.css";
 
 // HTML strip + 길이 제한 (Google FAQPage 권장: 답변 짧을수록 표시 잘 됨)
 function stripHtml(html: string): string {
@@ -50,9 +51,9 @@ export default function QnaPage() {
       />
       <div className="w-full space-y-12 pb-20">
         {/* Hero Section — 서버 렌더링 */}
-        <section className="relative py-20 sm:py-28 overflow-hidden rounded-b-[3rem] bg-gradient-to-br from-[#0145F2] via-[#0950EE] to-[#0D5BFF] text-white text-center shadow-2xl">
+        <section className="relative py-20 qna-py-28 overflow-hidden bg-gradient-to-br from-[#0145F2] text-white text-center shadow-2xl">
           <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/30 rounded-full blur-[100px] -z-10" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/30 rounded-full qna-blur-100px -z-10" />
 
           <div data-ms-enter="each" className="relative z-10 max-w-3xl mx-auto px-4">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-primary-foreground font-medium text-sm mb-6">

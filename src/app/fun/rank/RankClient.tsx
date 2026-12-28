@@ -12,11 +12,12 @@ import HillSlider from "@/components/stats/HillSlider";
 import PeopleHill from "@/components/stats/PeopleHill";
 import Stand, { FLIP } from "@/components/stats/Stand";
 import StatTable from "@/components/wage/StatTable";
-import { NON_TAXABLE_MEAL_MANWON, OFFICIAL_WAGE_STATS, grossAtTop, salaryAtTop, salaryTopPercent } from "@/data/officialWageStats";
+import { OFFICIAL_WAGE_STATS, grossAtTop, salaryAtTop, salaryTopPercent } from "@/data/officialWageStats";
 import { focusCalculationResult } from "@/lib/calculationResultFocus";
 import { rankOf100 } from "@/lib/crowd";
 import { formatManwonKorean } from "@/lib/manwonFormat";
 import { peopleKorean, salaryPageAmount, unbroken } from "@/lib/salaryRankText";
+import "./rank.css";
 
 const { year, filers } = OFFICIAL_WAGE_STATS;
 const QUICK = [1, 5, 10, 20, 30, 50];
@@ -89,7 +90,7 @@ export default function RankClient() {
  </div>
  <button type="submit" disabled={!valid} className="rounded-2xl bg-electric px-5 font-black text-white disabled:opacity-50">얼마?</button>
  </div>
- <div role="group" aria-label="자주 찾는 비율" className="mt-3 grid grid-cols-6 gap-1.5">
+ <div role="group" aria-label="자주 찾는 비율" className="mt-3 grid rank-grid-cols-6 gap-1.5">
  {QUICK.map((top) => (
  <button key={top} type="button" aria-pressed={typed === top} onClick={() => { setText(String(top)); setHops(hops + 1); }}
  className={`min-h-11 rounded-xl border text-sm font-bold ${typed === top ? "border-electric bg-electric text-white" : "border-canvas-200 bg-canvas text-navy hover:border-electric"}`}>
@@ -109,7 +110,7 @@ export default function RankClient() {
  <p className="text-[13px] leading-[1.125rem] text-muted-blue sm:text-base sm:leading-7">100명 중 <b className="text-navy">{rankOf100(typed) > 1 ? `앞의 ${rankOf100(typed)}명` : "맨 앞 1명"}</b>에 들려면</p>
  </> : <p className="text-sm text-muted-blue">0.1부터 99까지<br className="sm:hidden" /> 넣을 수 있어요.</p>}
  </div>
- <div className="-mx-3 sm:col-start-2 sm:row-span-2 sm:row-start-1 sm:mx-0 min-[440px]:max-sm:mx-auto min-[440px]:max-sm:max-w-[23rem]">
+ <div className="-mx-3 sm:col-start-2 sm:row-span-2 sm:row-start-1 rank-min-440px-max-sm-mx-au">
  <HillSlider label="연봉 막대" value={live} text={`상위 ${text}%, 연봉 약 ${formatManwonKorean(live)}`} onChange={(manwon) => setText(String(shareAt(manwon)))}>
  <PeopleHill side="right" tag="여기" manwon={live} topPercent={valid ? typed : 100} hop={hops} />
  </HillSlider>
@@ -121,8 +122,10 @@ export default function RankClient() {
  <div ref={summary} tabIndex={-1} className="scroll-mt-24 rounded-3xl bg-electric p-5 text-white sm:p-7">
  <p className="text-sm font-bold">{`상위 ${shown}%에 드는 연봉은`}</p>
  <p key={shown} className={`text-4xl font-black leading-tight tracking-tight sm:text-5xl ${FLIP}`}>{`약 ${formatManwonKorean(annual)}`}</p>
- <Stand key={`${shown} `} rank={rankOf100(shown)} top className="mt-2 max-w-md" />
- <p className="mt-2 text-sm leading-6">{`총급여로는 약 ${formatManwonKorean(grossAtTop(shown))}(비과세 식대 ${NON_TAXABLE_MEAL_MANWON}만원 제외), 근로자 ${peopleKorean(Math.round((filers * shown) / 100_000) * 1_000)}쯤이 이보다 많이 받습니다. 국세청 ${year}년 귀속으로 셈한 값입니다.`}</p>
+ <div className="rank-crowd mt-2">
+ <Stand key={`${shown} `} rank={rankOf100(shown)} top className="rank-stand" />
+ <p className="text-[13px] leading-5 sm:text-sm sm:leading-6">{`총급여로는 약 ${formatManwonKorean(grossAtTop(shown))}, 근로자 ${peopleKorean(Math.round((filers * shown) / 100_000) * 1_000)}쯤이 이보다 많이 받습니다.`}</p>
+ </div>
  </div>
 
  {/* 결과 인접 광고 */}

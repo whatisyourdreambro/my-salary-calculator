@@ -6,10 +6,11 @@ import { exchangeRates, minimumWages, oecdMinimumWages, oecdOlder, oecdRanking, 
 import { asianCountries, manwon, perMonth, perYear, statedAmount, wageWon, westernCountries, type OtherCountry } from "@/lib/global/countryPayView";
 import { localAmount } from "@/lib/global/localAmount";
 import WageRace from "./WageRace";
+import "./global.css";
 
-export const LINK = "underline decoration-muted-foreground/40 underline-offset-2 hover:text-electric";
+export const LINK = "underline world-decoration-muted-foreg underline-offset-2 hover:text-electric";
 /** 표 안의 링크는 칸마다 클래스를 달지 않고 표에 한 번 적는다 */
-const LINKS = "[&_a]:text-inherit [&_a]:underline [&_a]:decoration-muted-foreground/40 [&_a]:underline-offset-2 [&_a:hover]:text-electric";
+const LINKS = "[&_a]:text-inherit [&_a]:underline world-a-decoration-muted-for [&_a:hover]:text-electric";
 
 /** 자세한 설명이 아래에 있는 나라 — 순위 표의 이름에서 바로 간다 */
 const DETAIL_IDS: Readonly<Record<string, string>> = { USA: "usa", JPN: "japan", DEU: "deu", GBR: "gbr", AUS: "aus", CAN: "can", CHE: "che", FRA: "fra" };
@@ -28,9 +29,9 @@ export function RankingTable() {
 
 const PLAIN_TABLE =
   `${LINKS} w-full text-left [&_td]:break-keep [&_td]:px-0 [&_td]:py-2 [&_td]:pl-3 [&_td]:align-top [&_td]:text-sm [&_td]:leading-5 ` +
-  "[&_th]:break-keep [&_th]:bg-transparent [&_th]:px-0 [&_thead_th]:py-1.5 [&_thead_th]:text-xs [&_thead_th]:text-muted-foreground [&_thead_th+th]:pl-3 " +
-  "[&_tbody_th]:py-2 [&_tbody_th]:align-top [&_tbody_th]:text-sm [&_tbody_th]:font-bold [&_tbody_th]:leading-5 [&_tbody_th]:text-foreground " +
-  "[&_small]:block [&_small]:text-xs [&_small]:font-normal [&_small]:leading-[18px] [&_small]:text-muted-foreground [&_b]:whitespace-nowrap";
+  "[&_th]:break-keep [&_th]:bg-transparent [&_th]:px-0 [&_thead_th]:py-1.5 [&_thead_th]:text-xs world-thead-th-text-muted-fo-2 " +
+  "[&_tbody_th]:py-2 [&_tbody_th]:align-top [&_tbody_th]:text-sm [&_tbody_th]:font-bold [&_tbody_th]:leading-5 world-tbody-th-text-foregrou " +
+  "[&_small]:block [&_small]:text-xs [&_small]:font-normal world-small-leading-18px [&_small]:text-muted-foreground [&_b]:whitespace-nowrap";
 
 function SourceLink({ source, children }: { source: PaySource; children?: string }) {
   return (
@@ -40,7 +41,7 @@ function SourceLink({ source, children }: { source: PaySource; children?: string
   );
 }
 
-const TWO_ROWS = "[&_tbody_tr:first-child>*]:border-b-0 [&_tbody_tr:first-child>*]:pb-0 [&_tbody_tr:last-child>td]:pt-0.5";
+const TWO_ROWS = "world-tbody-tr-first-child-b";
 
 /** 한 나라의 평균과 중위 — 금액 줄 아래에 해, 누구를 셌는지, 출처 */
 export function CountryPayTable({ rows, caption }: { rows: readonly PayRow[]; caption: string }) {
@@ -214,7 +215,7 @@ const rateText = (value: number) => value.toLocaleString("ko-KR", { minimumFract
 /** 원화로 바꾸는 데 쓴 환율 */
 export function RatesTable() {
   return (
-    <table className={`${PLAIN_TABLE} [&_td]:py-1.5 [&_td]:pl-2 [&_tbody_th]:py-1.5 [&_tbody_th]:font-normal [&_thead_th+th]:pl-2`}>
+    <table className={`${PLAIN_TABLE} [&_td]:py-1.5 [&_td]:pl-2 [&_tbody_th]:py-1.5 world-tbody-th-font-normal`}>
       <caption className="sr-only">통화별 2025년과 2026년 평균 환율, 2026년 12월 24일 환율</caption>
       <thead>
         <tr>

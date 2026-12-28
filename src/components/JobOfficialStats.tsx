@@ -6,6 +6,7 @@ import { ExternalLink, Landmark } from "lucide-react";
 import type { JobOfficialStats as OfficialStats } from "@/data/jobsData";
 import Quartiles from "@/components/stats/Quartiles";
 import { formatManwonShort } from "@/lib/manwonFormat";
+import "./stats/looks.css";
 
 interface Props {
   jobName: string;
@@ -38,7 +39,7 @@ export default function JobOfficialStats({ jobName, dbOverallManwon, stats }: Pr
       {hasRange ? (
         <Quartiles marks={[["하위 25%", formatManwonShort(low!)], ["중위 연봉 (상위 50%)", formatManwonShort(median)], ["상위 25%", formatManwonShort(high!)]]} />
       ) : (
-        <div className="mb-5 rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-center dark:border-emerald-800 dark:bg-emerald-900/20">
+        <div className="mb-5 rounded-xl border wage-emerald-100 bg-emerald-50 p-4 text-center dark:border-emerald-800 dark:bg-emerald-900/20">
           <div className="text-xs font-medium text-emerald-700 dark:text-emerald-300">{isStartingCompensation ? "초임(1호봉) 연 보수" : isAverage ? "평균 연봉" : "중위 연봉 (상위 50%)"}</div>
           <div data-ms-count="" className="mt-1 text-2xl font-bold text-emerald-700 dark:text-emerald-300">{formatManwonShort(median)}</div>
         </div>

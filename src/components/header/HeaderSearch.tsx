@@ -176,7 +176,7 @@ export default function HeaderSearch() {
       {shown &&
         createPortal(
           /* 모바일(< sm): 화면 전체. sm 이상: 가운데 떠 있는 창.
-             둘 다 누른 단추에서 동그랗게 펼쳐지고 그리로 접힌다(globals.css [data-ms-unfold]). */
+             둘 다 누른 단추에서 동그랗게 펼쳐지고 그리로 접힌다(late.css 의 [data-ms-unfold]). */
           <dialog
             ref={dialogRef}
             data-ms-dialog="screen"

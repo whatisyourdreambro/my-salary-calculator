@@ -5,6 +5,8 @@ import { useRef, type ReactNode } from "react";
 import Meter from "@/components/motion/Meter";
 import Reels from "@/components/motion/Reels";
 import { fitFigure } from "@/lib/fitFigure";
+import "@/components/calc/answer.css";
+import "../pay/looks.css";
 
 export const TOOL_LABEL = "mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue";
 export const TOOL_INPUT = "w-full min-w-0 rounded-xl border border-canvas bg-canvas px-4 py-3 text-base leading-7 text-navy tabular-nums outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
@@ -44,7 +46,7 @@ export default function ToolAnswer({ label, text, sub, say, hint, wrong, share }
         <div className={given.current ? "w-full" : "ms-turn-in w-full"}>
           <p className="truncate text-[13px] font-bold leading-5 text-white/90">{label}</p>
           <p className={`whitespace-nowrap text-[length:var(--fit)] font-black tracking-tight ${share === undefined ? "leading-[2.75rem]" : "leading-9"}`} style={fitFigure(text, 9, share === undefined ? "2.25rem" : "2rem")}><Reels text={text} /></p>
-          {share !== undefined && <Meter value={share} color="#fff" className="!my-1 !h-1.5 !bg-white/25" />}
+          {share !== undefined && <Meter value={share} color="#fff" className="pay-my-1 !h-1.5 !bg-white/25" />}
           {sub && <p className="truncate text-[13px] leading-5 text-white/90">{sub}</p>}
         </div>
       )}

@@ -54,6 +54,7 @@ import type { ScenarioInputs } from "./scenarioStorage";
 // 결과 직하 광고 2곳 (2026-09-11 운영자 승인 배치 변경): 종전 첫 광고는 클라이언트 아래 7,183px(모바일 8.5화면)였다.
 // HomeTopAd 는 calc/layout 하단 사본이 dedup 으로 죽고 이곳이 살아 유닛 수 불변, CalcResultAd 는 page.tsx 시나리오 구간에서 이동.
 import { CalcResultAd, HomeTopAd } from "@/components/AdPlacement";
+import "./looks.css";
 
 // 하단 시뮬레이터는 해당 구역에 접근할 때만 마운트해 첫 계산과의 경쟁을 줄인다.
 const MultiYearRSUSimulator = dynamic(() => import("./MultiYearRSUSimulator"), {
@@ -225,12 +226,12 @@ export default function SamsungBonusClient() {
       {/* 영업이익 + 고정 정책 */}
       <section
         {...poolMeasurement.inputProps}
-        className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 transition-shadow hover:shadow-md"
+        className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 sm:py-5 transition-shadow hover:shadow-md"
         aria-labelledby="profit-section-title"
       >
         <h2
           id="profit-section-title"
-          className="text-[15px] font-black uppercase tracking-normal text-faint-blue !text-navy dark:!text-canvas-50 mb-4"
+          className="text-[15px] font-black uppercase tracking-normal text-faint-blue !text-navy dark:!text-canvas-50 sm:leading-none mb-4"
         >
           주요 변수 — 영업이익·적용 연도
         </h2>
@@ -249,7 +250,7 @@ export default function SamsungBonusClient() {
           <div className="-mb-2 -mt-3">
             <Slider label="적용 연도" value={year} min={2026} max={2035} step={1} text={`${year}년`} onChange={setYear} />
           </div>
-          <div className="mt-2 grid grid-cols-7 gap-1">
+          <div className="mt-2 grid sim-grid-cols-7 gap-1">
             {[2026, 2027, 2028, 2029, 2030, 2032, 2035].map((y) => {
               const active = year === y;
               return (
@@ -258,7 +259,7 @@ export default function SamsungBonusClient() {
                   type="button"
                   onClick={() => setYear(y)}
                   aria-pressed={active}
-                  className={`min-h-10 rounded-full text-xs font-bold tabular-nums transition-colors min-[360px]:text-[13px] ${
+                  className={`min-h-11 rounded-full text-xs font-bold tabular-nums transition-colors min-[360px]:text-[13px] sm:min-h-10 ${
                     active
                       ? "bg-electric text-white"
                       : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
@@ -397,7 +398,7 @@ export default function SamsungBonusClient() {
                   type="button"
                   onClick={() => setProfitFmt(String(v))}
                   aria-pressed={active}
-                  className={`min-h-10 flex-auto rounded-full text-xs font-bold tabular-nums transition-colors sm:text-[13px] ${
+                  className={`min-h-11 flex-auto rounded-full text-xs font-bold tabular-nums transition-colors sm:min-h-10 sm:text-[13px] ${
                     active
                       ? "bg-electric text-white"
                       : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
@@ -451,7 +452,7 @@ export default function SamsungBonusClient() {
 
       {/* 사업부 설정 */}
       <section
-        className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6"
+        className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 sm:py-5"
         aria-labelledby="division-section-title"
         {...poolMeasurement.inputProps}
       >
@@ -567,13 +568,13 @@ export default function SamsungBonusClient() {
 
       {/* 1인당 평균 결과 */}
       <section
-        className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6"
+        className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 sm:py-5"
         aria-labelledby="avg-result-title"
         ref={poolMeasurement.resultRef}
       >
         <h2
           id="avg-result-title"
-          className="text-[15px] font-black uppercase tracking-normal text-faint-blue !text-navy dark:!text-canvas-50 mb-1"
+          className="text-[15px] font-black uppercase tracking-normal text-faint-blue !text-navy dark:!text-canvas-50 sm:leading-none mb-1"
         >
           OPI2 1인당 모델 추정 (세전 · 기준 연봉 적용)
         </h2>
@@ -709,7 +710,7 @@ export default function SamsungBonusClient() {
       {/* 다년도 누적 성과급 시뮬레이터 — 연도별 영업이익 + 임계값 자동 */}
       {/* 크롤러 가시 요약 — 시뮬레이터 본체는 ssr:false 라 서버 HTML에 없음 */}
       <div className="mt-2">
-        <h2 className="text-[15px] font-black uppercase tracking-normal text-faint-blue !text-navy dark:!text-canvas-50 mb-1">
+        <h2 className="text-[15px] font-black uppercase tracking-normal text-faint-blue !text-navy dark:!text-canvas-50 sm:leading-none mb-1">
           다년도 누적 성과급 시뮬레이터 — CL 직급·가고과 반영
         </h2>
         <p className="text-[11px] text-faint-blue mb-3 leading-relaxed">
@@ -735,7 +736,7 @@ export default function SamsungBonusClient() {
       {/* 다년도 RSU 매도 시뮬레이터 — 상단 사업부별 1인당 평균과 연동 */}
       {/* 크롤러 가시 요약 — 시뮬레이터 본체는 ssr:false 라 서버 HTML에 없음 */}
       <div className="mt-2">
-        <h2 className="text-[15px] font-black uppercase tracking-normal text-faint-blue !text-navy dark:!text-canvas-50 mb-1">
+        <h2 className="text-[15px] font-black uppercase tracking-normal text-faint-blue !text-navy dark:!text-canvas-50 sm:leading-none mb-1">
           다년도 RSU 매도 시뮬레이션
         </h2>
         <p className="text-[11px] text-faint-blue mb-3 leading-relaxed">
@@ -864,14 +865,14 @@ function MySalaryCalculator({
 
   return (
     <section
-      className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6"
+      className="rounded-2xl bg-white dark:bg-canvas-900 border border-canvas-200 dark:border-canvas-800 p-6 sm:py-5"
       aria-labelledby="my-calc-title"
       onChangeCapture={personalMeasurement.inputProps.onChangeCapture}
     >
       <h2
         id="my-calc-title"
         tabIndex={-1}
-        className="scroll-mt-28 text-[15px] font-black uppercase tracking-normal text-faint-blue !text-navy dark:!text-canvas-50 mb-1 inline-flex items-center gap-1.5"
+        className="scroll-mt-28 text-[15px] font-black uppercase tracking-normal text-faint-blue !text-navy dark:!text-canvas-50 sm:leading-none mb-1 inline-flex items-center gap-1.5"
       >
         <User size={16} className="text-electric" aria-hidden /> 내 연봉으로
         계산 — 세전·세후
@@ -984,7 +985,7 @@ function MySalaryCalculator({
                   className={`min-h-12 md:min-h-10 rounded-xl px-3 py-2 text-[13px] font-black border transition-all inline-flex items-center justify-center gap-1.5 ${
                     active
                       ? "text-white scale-[1.02] shadow-md"
-                      : "bg-white dark:bg-canvas-900 hover:scale-[1.01]"
+                      : "bg-white dark:bg-canvas-900 sim-scale-1-01"
                   }`}
                   style={{
                     backgroundColor: active ? "hsl(var(--primary))" : "hsl(var(--card))",
@@ -1174,7 +1175,7 @@ function MySalaryCalculator({
 
           {/* 메인 결과 — 세전만큼 쌓인 돈다발에서 세금·보험 몫이 빠지고 남은 것이 세후 실수령(2026-12-27). '7억 2,685만원'은 언제나 한 줄이다 */}
           <LiveAnswer to="samsung-net" label={`${selected.label} 세후`} text={fmtManwonKo(personal.netManwon)} />
-          <div ref={personalMeasurement.resultRef} className="grid divide-x border-b border-canvas-200 px-4 py-3.5 dark:border-canvas-800 sm:px-6 sm:py-5">
+          <div ref={personalMeasurement.resultRef} className="grid sim-divide-x border-b border-canvas-200 px-4 py-3.5 dark:border-canvas-800 sm:px-6 sm:py-5">
             <BonusScene id="samsung-net" gross={personal.totalGrossWon} net={personal.netWon} rate={Math.round(personal.effRate * 10) / 10}
               grossLabel="세전 합계" grossText={fmtManwonKo(personal.totalGrossManwon)} grossNote={`연봉의 ${personal.grossPct.toFixed(0)}%`}
               netLabel="세후 실수령" netText={fmtManwonKo(personal.netManwon)} taxText={fmtManwonKo(personal.deductWon / 10000)} />
@@ -1496,7 +1497,7 @@ function ResultCard({
 }) {
   return (
     <div
-      className="rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:items-baseline"
+      className="rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md max-sm:grid sim-grid-cols-1fr-auto max-sm:items-baseline"
       style={{
         background: `linear-gradient(135deg, ${bgTint}, transparent)`,
         border: `1px solid ${color}33`,

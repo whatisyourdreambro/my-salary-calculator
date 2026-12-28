@@ -1,0 +1,4 @@
+/* earned-income-credit/EarnedIncomeCreditContent.tsx: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.earned-translate-y-3px { @apply -translate-y-[3px]; }
+.earned-outline-electric { @apply focus-within:outline-electric; }
+.earned-electric-30 { @apply hover:border-electric-30; }

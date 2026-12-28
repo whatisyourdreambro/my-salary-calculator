@@ -158,7 +158,6 @@ export default function RootLayout({
           attribute="class"
           defaultTheme="light"
           enableSystem={true}
-          disableTransitionOnChange
         >
           {/* AutoBreadcrumb 전역 주입은 2026-07-06 감사에서 제거 — 페이지 자체
               breadcrumbLd와 잎 이름이 다른 BreadcrumbList가 1,443쪽에 2중 주입돼

@@ -8,6 +8,7 @@ import Link from "@/components/AppLink";
 import { Marked, type ListHit } from "@/components/ListSearch";
 import type { ListTools } from "@/hooks/useListTools";
 import { roomBelow } from "@/lib/motion/room";
+import "@/components/list.css";
 
 const MOST = 5;
 /** 한 줄의 높이와 '모두 보기' 줄, 광고와의 사이(px) */

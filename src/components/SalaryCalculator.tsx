@@ -56,6 +56,7 @@ const DetailedAnalysis = dynamic(() => import("./DetailedAnalysis"), {
 });
 import SalaryTierCard from "./SalaryTierCard"; // New Import
 import BottomSheet from "./BottomSheet";
+import "./pay/looks.css";
 
 const formatNumber = (num: number) => num.toLocaleString('ko-KR');
 const parseNumber = (str: string) => Number(str.replace(/,/g, ""));
@@ -431,7 +432,7 @@ export default function SalaryCalculator() {
  {inputsValid && (
  <p aria-hidden="true" className="shrink-0 whitespace-nowrap text-right lg:hidden">
  <span className="block text-xs font-medium text-faint-blue">한 달에 약</span>
- <Reels text={netInWords} className={cn("font-black tracking-tight text-link", netInWords.length > 7 ? "text-sm min-[344px]:text-base" : netInWords.length > 5 ? "text-base min-[360px]:text-xl min-[390px]:text-2xl" : "text-base min-[344px]:text-xl min-[360px]:text-2xl")} />
+ <Reels text={netInWords} className={cn("font-black tracking-tight text-link", netInWords.length > 7 ? "text-sm pay-min-344px-text-base" : netInWords.length > 5 ? "text-base min-[360px]:text-xl pay-min-390px-text-2xl" : "text-base pay-min-344px-text-xl")} />
  </p>
  )}
  </div>

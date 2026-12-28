@@ -62,6 +62,7 @@ import {
   RatesTable,
 } from "./GlobalTables";
 import NetPayTool from "./NetPayTool";
+import "./global.css";
 
 export const dynamic = "force-static";
 
@@ -133,8 +134,8 @@ const TOPIC_LINKS: readonly { href: string; label: string }[] = [
 /** 나라 이름으로 바로 가는 목록 — PC 는 순위 표 왼쪽, 휴대폰은 마지막 광고 아래 */
 function JumpNav({ className }: { className?: string }) {
   const items =
-    "flex flex-wrap gap-2 text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center lg:[&_a]:min-h-9 [&_a]:rounded-full [&_a]:border [&_a]:border-border [&_a]:bg-card [&_a]:px-3 " +
-    "[&_a]:text-inherit [&_a]:no-underline [&_a]:transition-colors [&_a:hover]:border-electric [&_a:hover]:text-electric";
+    "flex flex-wrap gap-2 text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center lg:[&_a]:min-h-9 [&_a]:rounded-full [&_a]:border world-a-border-border [&_a]:bg-card " +
+    "[&_a]:text-inherit [&_a]:no-underline world-a-transition-colors [&_a:hover]:border-electric [&_a:hover]:text-electric";
   return (
     <nav aria-label="나라별로 바로 가기" className={className}>
       {[COUNTRY_LINKS, TOPIC_LINKS].map((links) => (
@@ -256,7 +257,7 @@ export default function GlobalPayPage() {
               나라별 평균 연봉 순위
             </h1>
             {/* 한 덩어리 글로 둔다 — 값마다 글 조각이 나뉘면 웹 글꼴이 도착할 때 화면 밀림(CLS)이 커진다(2026-12-25) */}
-            <p className="mt-1.5 text-[15px] leading-6 text-foreground lg:mt-4 lg:text-base lg:leading-7">
+            <p className="mt-1.5 text-[15px] leading-6 text-foreground lg:mt-4 world-text-base">
               {keepAmounts(`한국의 평균 연봉은 ${manwon(korea.won)}(2025년)으로 OECD ${PLACES}개국 가운데 ${korea.rankWon}위입니다. 가장 높은 ${top.name}는 ${manwon(top.won)}, 미국은 ${manwon(usa.won)}, 일본은 ${manwon(japan.won)}입니다. 물가를 맞춰 비교하면 한국은 ${korea.rankPpp}위입니다.`)}
             </p>
             <div className="hidden lg:block">
@@ -295,7 +296,7 @@ export default function GlobalPayPage() {
       </div>
       <PageFooterAds maxWidth="4xl" />
 
-      <div className="mx-auto max-w-6xl space-y-14 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl world-space-y-14 px-4 sm:px-6 lg:px-8">
         <JumpNav className="lg:hidden" />
 
         <div className="grid gap-x-12 gap-y-14 lg:grid-cols-2 [&>section]:min-w-0">
@@ -416,7 +417,7 @@ export default function GlobalPayPage() {
           <div className="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-2 [&>div]:min-w-0">
             <div>
               <h3 className="mb-1 text-base font-bold">현지 연봉별 실수령액</h3>
-              <table className="w-full text-left [&_td]:px-0 [&_td]:py-1.5 [&_td]:pl-3 [&_td]:text-right [&_td]:text-sm [&_th]:bg-transparent [&_th]:px-0 [&_thead_th]:py-1.5 [&_thead_th]:text-xs [&_thead_th]:text-muted-foreground [&_tbody_th]:py-1.5 [&_tbody_th]:text-sm [&_tbody_th]:font-normal">
+              <table className="w-full text-left [&_td]:px-0 [&_td]:py-1.5 [&_td]:pl-3 [&_td]:text-right [&_td]:text-sm [&_th]:bg-transparent [&_th]:px-0 [&_thead_th]:py-1.5 [&_thead_th]:text-xs world-thead-th-text-muted-fo [&_tbody_th]:py-1.5 [&_tbody_th]:text-sm">
                 <caption className="sr-only">미국 캘리포니아, 일본 도쿄, 싱가포르에서 받는 연봉별 실수령액</caption>
                 <thead>
                   <tr>

@@ -4,26 +4,16 @@
 // 보도에 따르면 DS 부문 OPI 는 2023년분 0%, 2024년분 14%(뉴시스 2025-01-17), 2025년분 47%(아시아경제 2026-01-16) —
 // 사이트의 /calc/samsung-bonus 와 가을 시즌 가이드도 같은 값이다. 박스는 Display2Ad 위라 새 문구는 종전 폭 이하여야 한다
 // (숫자·가운뎃점 9자 → 숫자 4자 + 한글 2자).
-import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import CompanyCareerLevels from "@/components/CompanyCareerLevels";
 import { companyRepository } from "@/lib/salary-data/CompanyRepository";
+import { allGlyphs } from "./fontPieces";
 
 /** 사이트 글꼴 서브셋의 unicode-range 합집합 */
-function siteFontCodepoints(): Set<number> {
-  const source = readFileSync("src/app/fonts/siteFonts.generated.ts", "utf8");
-  const set = new Set<number>();
-  for (const range of source.matchAll(/prop: "unicode-range", value: "([^"]+)"/g)) {
-    for (const part of range[1].split(",")) {
-      const [first, last = first] = part.trim().slice(2).split("-").map((v) => parseInt(v, 16));
-      for (let code = first; code <= last; code++) set.add(code);
-    }
-  }
-  return set;
-}
+const siteFontCodepoints = () => allGlyphs;
 
 describe("삼성전자 직급표 출처 박스 — DS OPI 0% 연도", () => {
   const samsung = companyRepository.getById("samsung-electronics");

@@ -1,0 +1,15 @@
+/* The pay ladder of a company (SalaryLadder.tsx): columns rise out of the ground, the picked one steps up, the others step back. */
+.ms-ladder-plot { clip-path: inset(-3rem -1rem 0); }
+.ms-ladder-lift { transition: translate 340ms var(--motion-spring); }
+.ms-ladder-bar { opacity: 0.42; transition: opacity 260ms var(--motion-ease); }
+.dark .ms-ladder-bar { opacity: 0.6; }
+[aria-pressed="true"] > .ms-ladder-plot .ms-ladder-lift { translate: 0 -8px; }
+:root [aria-pressed="true"] > .ms-ladder-plot .ms-ladder-bar { opacity: 1; }
+.ms-ladder-tip { position: absolute; left: 0; bottom: -7px; width: 20%; height: 8px; translate: calc(var(--at, 0) * 100%) 0; transition: translate 460ms var(--motion-spring); pointer-events: none; }
+.ms-ladder-tip::after { content: ""; position: absolute; left: 50%; top: 0; width: 18px; height: 8px; margin-left: -9px; background: hsl(var(--accent)); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+/* The reader's own pay: a dashed line that climbs from the ground of the ladder to its height (--v of the plot). */
+@keyframes ms-to-place { from { opacity: 0; translate: 0 calc(var(--v, 0) * 100%); } to { opacity: 1; translate: none; } }
+.ms-ladder-me { position: absolute; inset: 0 0 1.5rem; pointer-events: none; animation: ms-to-place 720ms var(--motion-spring) backwards; }
+.ms-ladder-me > i { position: absolute; inset-inline: 0; bottom: calc(var(--v, 0) * 100%); border-bottom: 2px dashed #d97706; }
+.ms-ladder-me > span { position: absolute; right: 0; bottom: calc(var(--v, 0) * 100% + 5px); padding: 1px 7px; border-radius: 999px; background: #b45309; color: #fff; font-size: 0.75rem; line-height: 1rem; font-weight: 700; white-space: nowrap; }
+.ms-ladder-me.ms-under > span { bottom: auto; top: calc((1 - var(--v, 0)) * 100% + 4px); }

@@ -11,6 +11,7 @@
 //  - 켜고 끄기는 hidden 하나로 한다. 리액트는 글이 바뀔 때만 다시 그린다.
 import { useEffect, useRef } from "react";
 import Reels from "@/components/motion/Reels";
+import "./live-pill.css";
 
 const AD = ".ad-container,ins.adsbygoogle,.google-auto-placed,[data-affiliate-offer],iframe";
 

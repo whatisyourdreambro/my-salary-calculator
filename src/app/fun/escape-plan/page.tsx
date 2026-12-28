@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import ResultSharePanel from "@/components/ResultSharePanel";
 import { InArticleAd } from "@/components/AdPlacement";
+import "./escape-plan.css";
 
 const fmt = (n: number) => n.toLocaleString("ko-KR");
 const parse = (s: string) => Number(s.replace(/[^0-9]/g, "")) || 0;
@@ -129,7 +130,7 @@ export default function EscapePlanPage() {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-[20px] bg-gradient-to-br from-blue-500 to-primary/80 text-white mb-6 shadow-lg">
             <DoorOpen size={32} />
           </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-4 text-navy">
+          <h1 className="text-4xl escape-text-6xl font-black tracking-tight mb-4 text-navy">
             노비 탈출 <span className="text-electric">계산기</span>
           </h1>
           <p className="text-lg text-faint-blue max-w-2xl mx-auto font-medium">
@@ -180,7 +181,7 @@ export default function EscapePlanPage() {
                     </div>
                   ) : isFinite(yearsToTarget) ? (
                     <div className="flex items-baseline gap-1.5 whitespace-nowrap min-[360px]:gap-2">
-                      <span key={yearsToTarget.toFixed(1)} className={`text-5xl font-black min-[360px]:text-6xl leading-none tracking-tight text-white ${styles.shout}`}>{yearsToTarget.toFixed(1)}</span>
+                      <span key={yearsToTarget.toFixed(1)} className={`text-5xl font-black escape-min-360px-text-6xl leading-none tracking-tight text-white ${styles.shout}`}>{yearsToTarget.toFixed(1)}</span>
                       <span className="text-xl font-bold text-white">년 후</span>
                       {/* 빌드한 해와 방문한 해가 다르면(해가 바뀐 직후) 서버 HTML 과 어긋난다 */}
                       <span suppressHydrationWarning className="text-lg font-bold text-white/85 min-[360px]:ml-1">({escapeYear}년)</span>
@@ -209,7 +210,7 @@ export default function EscapePlanPage() {
                       className="rounded-2xl border border-canvas bg-white px-1 py-3 text-center shadow-sm"
                     >
                       <metric.icon aria-hidden size={20} className="mx-auto mb-1 text-electric" />
-                      <p className="whitespace-nowrap text-xs font-medium text-muted-blue max-[359px]:text-[11px] max-[359px]:tracking-tighter">남은 {metric.name.replace("아메리카노", "커피").replace(" ", "")}</p>
+                      <p className="whitespace-nowrap text-xs font-medium text-muted-blue max-[359px]:text-[11px] escape-max-359px-tracking-tig">남은 {metric.name.replace("아메리카노", "커피").replace(" ", "")}</p>
                       <p className="whitespace-nowrap text-base font-bold text-navy sm:text-xl">
                         {fmt(metric.value)}
                         <span className="text-xs font-normal text-faint-blue">{metric.unit}</span>
@@ -250,7 +251,7 @@ export default function EscapePlanPage() {
         </div>
 
         {/* 동기부여 섹션 */}
-        <div className="mt-12 bg-white rounded-3xl p-8 text-center border border-canvas/60 shadow-sm">
+        <div className="mt-12 bg-white rounded-3xl p-8 text-center border escape-canvas-60 shadow-sm">
           <Palmtree className="w-12 h-12 text-electric mx-auto mb-4" />
           <h3 className="text-2xl font-bold text-navy mb-2">자유를 향한 여정</h3>
           <p className="text-faint-blue max-w-2xl mx-auto mb-6">

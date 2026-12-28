@@ -7,8 +7,9 @@
 // 소스 문자열만 읽는다(렌더·광고 요청 없음).
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { spellOut } from "./siteCss";
 
-const src = readFileSync("src/app/lotto/page.tsx", "utf8").replace(/\r\n/g, "\n");
+const src = spellOut(readFileSync("src/app/lotto/page.tsx", "utf8").replace(/\r\n/g, "\n"), "src/app/lotto/lotto.css");
 
 describe("/lotto number ball colours", () => {
   const helper = /const getNumberColorClass = [\s\S]*?\n\};/.exec(src)?.[0] ?? "";

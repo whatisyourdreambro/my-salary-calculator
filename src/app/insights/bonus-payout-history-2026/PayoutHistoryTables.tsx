@@ -3,6 +3,8 @@
 import Link from "@/components/AppLink";
 import { BONUS_PROFILES, type BonusPayout } from "@/data/bonusData";
 import { visibleBonusSource } from "../_lib/reportDatasetMeta";
+import "@/components/guides/article.css";
+import "@/components/motion/rows.css";
 
 interface FlatRow extends BonusPayout {
   nameKo: string;

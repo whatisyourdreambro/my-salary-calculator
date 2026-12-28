@@ -121,6 +121,7 @@
 .focusRing circle { fill: none; stroke: hsl(var(--secondary)); stroke-width: 9; }
 .focusRing .focusArc { stroke: hsl(var(--primary)); stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--v)); transition: stroke-dashoffset 480ms var(--motion-ease); }
 .focusButtons { justify-content: center; }
+.focusButtons .button { padding-inline: 14px; }
 .goalChoices { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0; }
 .goalChoices button { min-height: 44px; padding: 5px 14px; border: 1px solid hsl(var(--border)); border-radius: 12px; font-size: 14px; font-weight: 700; color: hsl(var(--muted-foreground)); }
 .goalChoices button[aria-pressed="true"] { color: var(--clock-blue); border-color: var(--clock-blue); background: hsl(var(--accent)); }

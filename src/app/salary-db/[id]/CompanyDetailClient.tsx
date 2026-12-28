@@ -23,6 +23,7 @@ import ShareButtons from "@/components/ShareButtons";
 import FavoritesButton from "@/components/FavoritesButton";
 import { CalcResultAd } from "@/components/AdPlacement";
 import { formatManwonShort } from "@/lib/manwonFormat";
+import "../looks.css";
 
 // 근무 형태 — 영문 enum(OFFICE 등) raw 노출 방지. 세 라벨 모두 종전 영문 대문자보다 좁다(광고 위).
 const REMOTE_LABEL_KO: Record<CompanyProfile["workLife"]["remoteWork"]["policy"], string> = {
@@ -33,7 +34,7 @@ const REMOTE_LABEL_KO: Record<CompanyProfile["workLife"]["remoteWork"]["policy"]
 
 /** 360~447px: 즐겨찾기를 공유 단추와 같은 44px 동그라미로(글자는 화면 읽기 도구가 그대로 읽는다) */
 const STAR_ONLY =
- "min-[360px]:max-[447px]:h-11 min-[360px]:max-[447px]:w-11 min-[360px]:max-[447px]:justify-center min-[360px]:max-[447px]:gap-0 min-[360px]:max-[447px]:rounded-full min-[360px]:max-[447px]:p-0 min-[360px]:max-[447px]:text-[0px]";
+ "firm-min-360px-max-447px-h min-[360px]:max-[447px]:gap-0";
 
 export default function CompanyDetailClient({ company, numbers, summary, publicCards, entryHref, bonusHref }: {
  company: BodyCompany;
@@ -55,7 +56,7 @@ export default function CompanyDetailClient({ company, numbers, summary, publicC
  return (
  <main className="w-full min-h-screen bg-background pb-20">
  {/* Hero Header */}
- <header className="border-b border-border bg-card py-8 sm:py-12">
+ <header className="border-b border-border bg-card py-8 firm-py-12">
  <div className="ms-page flex flex-col items-start gap-5 md:flex-row md:gap-6">
  <div data-ms-enter="pop" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border bg-secondary text-2xl font-bold text-link" aria-hidden="true">
  {company.name.ko.slice(0, 1)}
@@ -311,7 +312,7 @@ function StatCard({ icon: Icon, label, value, sub, color, href, arrow }: {
  </>
  );
  return href ? (
- <Link href={href} className="ms-surface block p-4 transition-colors hover:border-link sm:p-5">{body}</Link>
+ <Link href={href} className="ms-surface block p-4 transition-colors firm-border-link sm:p-5">{body}</Link>
  ) : (
  <div className="ms-surface p-4 sm:p-5">{body}</div>
  );

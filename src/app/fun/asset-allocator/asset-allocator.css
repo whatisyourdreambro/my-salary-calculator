@@ -1,0 +1,16 @@
+/* fun/asset-allocator: looks that no other page has. They stay out of the sheet that every page waits for (globals.css). */
+.asset-1c1917 { @apply bg-[#1c1917]; }
+.asset-cba577-20 { @apply border-[#CBA577]/20; }
+.asset-292524-80 { @apply bg-[#292524]/80 border-[#CBA577]/30; }
+.asset-e0bf93 { @apply text-[#e0bf93]; }
+.asset-white-10 { @apply enabled:hover:bg-white/10 enabled:active:scale-95; }
+.asset-red-300 { @apply text-red-300; }
+.asset-stone-200 { @apply text-stone-200; }
+.asset-stone-300 { @apply text-stone-300; }
+.asset-bg-gradient-to-b { @apply bg-clip-text bg-gradient-to-b from-[#FDE68A] to-[#CBA577] drop-shadow-sm; }
+.asset-red-400 { @apply text-red-400; }
+.asset-cba577 { @apply bg-[#CBA577] hover:bg-[#B59164] text-[#101216]; }
+.asset-cba577-2 { @apply bg-[#CBA577]; }
+.asset-cba577-3 { @apply text-[#CBA577]; }
+.asset-bg-gradient-to-b-2 { @apply bg-clip-text bg-gradient-to-b from-white to-stone-400; }
+.asset-cba577-4 { @apply bg-[#CBA577] hover:bg-[#B59164]; }

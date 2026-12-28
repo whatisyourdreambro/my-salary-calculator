@@ -9,6 +9,8 @@ import { ArrowLeftRight, ArrowRight } from "lucide-react";
 import Link from "@/components/AppLink";
 import { companies } from "@/lib/companyData";
 import { flip } from "@/lib/motion/flip";
+import "@/components/list.css";
+import "../../salary-db/looks.css";
 
 // 자리표시는 select 의 비활성 '기업 선택' 옵션 하나뿐이다. 그 위에 겹쳐 그리던 '선택해주세요' 절대 위치 덧칠은
 // 브라우저에 따라 두 글자가 겹치거나 두 번 보여 지웠다 (2026-11-15 app-data-pages-b01-F03 — absolute inset-0 라 상자 높이 변화 0).
@@ -22,7 +24,7 @@ function Badge({ id }: { id: string | null }) {
   return name ? (
     <span data-ms-enter="pop" className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary text-2xl font-bold text-white shadow-lg" aria-hidden="true">{name[0]}</span>
   ) : (
-    <span className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-dashed border-input text-2xl font-bold text-muted-foreground" aria-hidden="true">?</span>
+    <span className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-dashed firm-border-input text-2xl font-bold text-muted-foreground" aria-hidden="true">?</span>
   );
 }
 
@@ -61,7 +63,7 @@ export default function CompareSelectionPage() {
  </label>
  <div className="relative">
  <select id="ms-company-compare-a"
- className="w-full p-4 bg-secondary/50 border border-border rounded-xl appearance-none text-center font-bold text-lg focus:ring-2 focus:ring-primary outline-none cursor-pointer hover:bg-secondary/70 transition-colors"
+ className="w-full p-4 bg-secondary/50 border border-border rounded-xl appearance-none text-center font-bold text-lg focus:ring-2 focus:ring-primary outline-none cursor-pointer firm-secondary-70 transition-colors"
  onChange={(e) => setSelectedA(e.target.value)}
  value={selectedA || ""}
  >
@@ -83,7 +85,7 @@ export default function CompareSelectionPage() {
  onClick={swap}
  disabled={!both}
  aria-label="두 회사 자리 바꾸기"
- className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-link transition-colors hover:bg-accent disabled:text-muted-foreground"
+ className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-link transition-colors hover:bg-accent firm-text-muted-foreground"
  >
  <ArrowLeftRight className="h-5 w-5" aria-hidden="true" />
  </button>
@@ -97,7 +99,7 @@ export default function CompareSelectionPage() {
  </label>
  <div className="relative">
  <select id="ms-company-compare-b"
- className="w-full p-4 bg-secondary/50 border border-border rounded-xl appearance-none text-center font-bold text-lg focus:ring-2 focus:ring-primary outline-none cursor-pointer hover:bg-secondary/70 transition-colors"
+ className="w-full p-4 bg-secondary/50 border border-border rounded-xl appearance-none text-center font-bold text-lg focus:ring-2 focus:ring-primary outline-none cursor-pointer firm-secondary-70 transition-colors"
  onChange={(e) => setSelectedB(e.target.value)}
  value={selectedB || ""}
  >
@@ -122,9 +124,9 @@ export default function CompareSelectionPage() {
  <ArrowRight className="w-6 h-6" />
  </button>
  <div className="mt-3">
- <div className="ms-chip-row !mx-0 !px-0 md:justify-center" role="group" aria-label="바로 견주기">
+ <div className="ms-chip-row firm-mx-0 md:justify-center" role="group" aria-label="바로 견주기">
  {PAIRS.map(([a, b]) => (
- <Link key={a} href={`/company/compare/${a}-vs-${b}`} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-border px-4 text-sm font-semibold text-link transition-colors hover:border-link">
+ <Link key={a} href={`/company/compare/${a}-vs-${b}`} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-border px-4 text-sm font-semibold text-link transition-colors firm-border-link">
  {`${nameOf(a)} vs ${nameOf(b)}`}
  </Link>
  ))}

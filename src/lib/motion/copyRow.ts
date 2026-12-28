@@ -8,6 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 import { publicShareUrl } from "@/lib/sharePolicy";
 import { dismiss, float } from "./bubble";
 import { move, rect, STAGGER } from "./core";
+import "./copyRow.css";
 
 const PICKED = "data-ms-picked";
 /** 저절로 사라지는 시간(ms) */

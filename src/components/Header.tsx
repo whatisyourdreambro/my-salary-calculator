@@ -28,7 +28,7 @@ import { openFrom, openSearch } from "./header/openFrom";
 import { useFavorites } from "./header/useFavorites";
 import { isEdgeRenderedPath } from "@/lib/edgeRenderedPaths";
 
-/** 세 줄 ↔ ✕ — 메뉴가 열리면 줄이 돌아 ✕ 가 된다(globals.css .ms-burger) */
+/** 세 줄 ↔ ✕ — 메뉴가 열리면 줄이 돌아 ✕ 가 된다(늦게 받는 late.css 의 .ms-burger) */
 const Burger = ({ crossed = false }: { crossed?: boolean }) => (
  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className={crossed ? "ms-burger ms-crossed" : "ms-burger"}>
  <path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" />
@@ -141,7 +141,7 @@ export default function Header() {
  if (typeof window !== "undefined") import("./header/MissingPageHelp").then((module) => setMissing({ box, Help: module.default }), () => { box.dataset.ready = ""; });
  }, [pathname]);
 
- // 넓은 화면의 메뉴: 마우스가 지나는 항목 뒤로 바탕이 미끄러진다. 자리는 CSS 변수로만 바꾼다(다시 그리지 않는다, globals.css .ms-nav-strip)
+ // 넓은 화면의 메뉴: 마우스가 지나는 항목 뒤로 바탕이 미끄러진다. 자리는 CSS 변수로만 바꾼다(다시 그리지 않는다, late.css 의 .ms-nav-strip)
  const strip = useRef<HTMLSpanElement>(null);
  const followPointer = (event: MouseEvent<HTMLElement>) => {
  const bar = strip.current;
@@ -191,7 +191,7 @@ export default function Header() {
  {/* Desktop navigation and the money checklist shortcut.
  모듈 id header-nav: InternalLinkTracker 위임 클릭 계측(속성만). 안쪽 header-work-clock·header-money-check 는 closest() 로 우선한다. */}
  <div data-msy-module="header-nav" onMouseOver={followPointer} onMouseLeave={() => strip.current?.removeAttribute("data-on")} className="ms-nav relative isolate hidden xl:flex items-center gap-0 2xl:gap-0.5 flex-1 justify-center min-w-0">
- <span ref={strip} aria-hidden="true" className="ms-nav-strip" />
+ <span ref={strip} aria-hidden="true" className="ms-nav-strip absolute opacity-0" />
  {activeNavConfig.map((item) =>
  item.type === "dropdown" ? (
  <DesktopDropdown

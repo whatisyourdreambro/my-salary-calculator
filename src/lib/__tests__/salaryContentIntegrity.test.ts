@@ -33,6 +33,7 @@ import { SALARY_CALCULATION_METHOD_HREF, SALARY_MODEL_2026 } from "@/lib/salaryM
 import { calculateSalary2026 } from "@/lib/TaxLogic";
 import { INSURANCE_RATES_2026 } from "@/lib/taxConstants2026";
 import { faqLd } from "@/lib/structuredData";
+import { baseGlyphs } from "./fontPieces";
 
 type Structured = { "@type": string; mainEntity?: { name: string; acceptedAnswer: { text: string } }[]; step?: { text: string }[] };
 const structuredData = (html: string): Structured[] => [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
@@ -115,14 +116,7 @@ describe("Salary explanation and result integrity", () => {
   });
 
   it("keeps the changed home explanation inside the existing base Korean/Latin font ranges", () => {
-    const source = readFileSync("src/app/fonts/siteFonts.generated.ts", "utf8");
-    const ranges = [...source.matchAll(/const (latin|korean) = localFont\(\{[\s\S]*?prop: "unicode-range", value: "([^"]+)"/g)];
-    const base = new Set<number>();
-    for (const range of ranges) for (const part of range[2].split(",")) {
-      const [first, last = first] = part.slice(2).split("-").map(value => parseInt(value, 16));
-      for (let code = first; code <= last; code++) base.add(code);
-    }
-    expect(ranges).toHaveLength(2);
+    const base = baseGlyphs;
     const content = renderToStaticMarkup(createElement(HomeSeoSection)) + JSON.stringify([HOME_FAQ_ITEMS, HOME_HOWTO_DATA]);
     const missing = [...new Set([...content].filter(char => char.codePointAt(0)! > 127 && !base.has(char.codePointAt(0)!)))];
     expect(missing).toEqual([]);

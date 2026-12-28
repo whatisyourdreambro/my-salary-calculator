@@ -8,6 +8,7 @@
 //  - 보고 있는 동안 금액이 바뀌면 늘어난 단만 위에서 떨어지고, 줄어든 단은 떠올라 사라진다.
 //  - 높이는 언제나 같다(결과 바로 아래 광고가 움직이지 않는다). 글은 없다 — 금액은 옆에 글로 따로 적는다.
 import type { CSSProperties } from "react";
+import "./money-stack.css";
 
 /** 가장 높은 더미의 단 수 */
 export const TOP = 10;

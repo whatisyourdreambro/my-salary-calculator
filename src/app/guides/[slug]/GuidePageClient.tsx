@@ -21,6 +21,8 @@ import CoupangBanner from "@/components/CoupangBanner";
 import { GuideMidAd, InArticleAd, MultiplexAd, SidebarAd } from "@/components/AdPlacement";
 import { OfferSlot } from "@/components/affiliate/AffiliateSlot";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import "@/components/guides/cards.css";
+import "@/components/guides/article.css";
 
 // 부활 팩 ④ (운영자 승인 2026-08-31) — 신용·대출 인텐트 가이드에만 CPA 오퍼 슬롯 배치.
 // 오퍼가 전부 inactive면 무렌더(외관 불변). 인텐트 비정합 주제(노동법·병사 등) 미배치 원칙.
@@ -200,7 +202,7 @@ export default function GuidePageClient({ guide, relatedGuides, relatedCalculato
  <Lightbulb className="ms-lamp w-5 h-5" />
  핵심 요약
  </h2>
- <p className="faq-answer text-muted-foreground leading-relaxed">
+ <p className="faq-answer ms-pens text-muted-foreground leading-relaxed">
  <PenText>{guide.description}</PenText>
  </p>
  </div>

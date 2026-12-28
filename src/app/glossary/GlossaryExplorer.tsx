@@ -11,6 +11,7 @@ import ListSearch from "@/components/ListSearch";
 import { useListTools } from "@/hooks/useListTools";
 import { normalizeSearch } from "@/lib/normalizeSearch";
 import { ArrowRight, RotateCw, SearchX, Sparkles } from "lucide-react";
+import "./glossary.css";
 
 export interface GlossaryIndexItem {
   title: string;
@@ -83,7 +84,7 @@ function PickCard({ pick, children }: { pick: GlossaryPick; children?: ReactNode
   );
 }
 
-const DECK = "bg-gradient-to-br from-[#EDF1F5] to-[#DDE4EC] dark:from-[#162E4A] dark:to-[#0A1829] border border-white/10 rounded-3xl shadow-2xl";
+const DECK = "bg-gradient-to-br term-edf1f5 dark:from-[#162E4A] dark:to-[#0A1829] border border-white/10 rounded-3xl shadow-2xl";
 
 export default function GlossaryExplorer({
   index,
@@ -219,7 +220,7 @@ export default function GlossaryExplorer({
 
         {/* Category Filter */}
         <div onPointerDown={load} onFocus={load}>
-          <div className="ms-chips flex flex-wrap justify-center gap-2 py-1 mb-2 sm:gap-3">
+          <div className="ms-chips flex flex-wrap justify-center gap-2 py-1 mb-2 sm:gap-2.5">
             {categories.map((category) => (
               <button
                 key={category}
@@ -229,14 +230,14 @@ export default function GlossaryExplorer({
                 className={`min-h-11 px-5 py-2.5 rounded-full text-sm font-bold transition-colors duration-300 ${
                   selectedCategory === category
                     ? "bg-primary text-primary-foreground border border-primary"
-                    : "bg-card text-muted-foreground hover:bg-accent hover:text-accent-foreground border border-border hover:border-primary/50"
+                    : "bg-card text-muted-foreground hover:bg-accent term-text-accent-foreground border border-border hover:border-primary/50"
                 }`}
               >
                 {category}
               </button>
             ))}
           </div>
-          <div role="group" aria-label="첫 글자로 고르기" className="ms-chips ms-quick-font flex flex-wrap justify-center gap-1 py-1 mb-6">
+          <div role="group" aria-label="첫 글자로 고르기" className="ms-chips ms-quick-font flex flex-wrap justify-center gap-1 py-1 mb-5">
             {["", ...firsts].map((letter) => (
               <button
                 key={letter}

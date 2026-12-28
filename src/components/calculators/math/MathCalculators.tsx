@@ -5,6 +5,7 @@ import { Calculator, Dices } from "lucide-react";
 import NumberInput from "@/components/NumberInput";
 import ToolAnswer, { TOOL_INPUT, TOOL_LABEL, ToolCard } from "@/components/calculators/ToolParts";
 import { sampleUniqueIntegers } from "@/lib/randomIntegers";
+import "@/components/calc/answer.css";
 
 function NumberField({ id, label, value, placeholder, onChange }: { id: string; label: string; value: string; placeholder?: string; onChange: (value: string) => void }) {
   return (

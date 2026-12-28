@@ -8,6 +8,7 @@
 import { useCallback, useRef, useState, type ReactNode } from "react";
 import { Search, X } from "lucide-react";
 import type { ListTools } from "@/hooks/useListTools";
+import "@/components/list.css";
 
 export interface ListHit {
   href: string;

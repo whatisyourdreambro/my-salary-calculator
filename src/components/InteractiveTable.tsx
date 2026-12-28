@@ -18,6 +18,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 
 import { Calculator, CheckCircle2, TrendingDown } from "lucide-react";
+import "./pay/looks.css";
 
 const range = (min: number, max: number, step: number) => Array.from({ length: Math.round((max - min) / step) + 1 }, (_, i) => min + i * step);
 const FAMILY = range(1, 10, 1);
@@ -144,7 +145,7 @@ export default function InteractiveTable({
  <div className="w-full mx-auto py-12 sm:py-16 -mt-4">
 
  {/* 시뮬레이션 섹션 */}
- <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 px-0 sm:px-4 lg:px-0">
+ <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 px-0 sm:px-4 pay-px-0">
 
  {/* === 입력 패널 === */}
  <div
@@ -159,7 +160,7 @@ export default function InteractiveTable({
 
  {/* 휴대폰에서는 답(고리)이 막대 위에 온다 — 종전에는 결과가 막대에서 600px 넘게 아래에 있어 미는 동안 보이지 않았다 */}
  <div data-ms-live="" className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-start">
- <div className="space-y-4 md:space-y-6">
+ <div className="space-y-4 pay-space-y-6">
  {/* 연봉 슬라이더 */}
  <SlideRow amounts={payAmounts} value={salary} unit="원" spoken={pageConfig.salaryLabel} onChange={setSalary}
  label={<span className="text-sm font-bold text-muted-foreground uppercase tracking-wider">{pageConfig.salaryLabel}</span>} />
@@ -192,11 +193,11 @@ export default function InteractiveTable({
  <PayRing parts={groups} className="w-[7.5rem] min-[360px]:w-36 md:w-44">
  <span className="text-xs font-medium text-muted-foreground">한 달에 약</span>
  <span className="flex items-baseline text-foreground">
- <Reels text={Math.round(result.monthlyNet / 10_000).toLocaleString("ko-KR")} className="text-[1.375rem] font-black tracking-tight min-[360px]:text-[1.625rem] md:text-3xl" />
+ <Reels text={Math.round(result.monthlyNet / 10_000).toLocaleString("ko-KR")} className="text-[1.375rem] font-black tracking-tight pay-min-360px-text-1-625re" />
  <span className="text-xs font-bold min-[360px]:text-sm">만원</span>
  </span>
  </PayRing>
- <ul className="min-w-0 flex-1 space-y-2 md:flex md:flex-wrap md:justify-center md:gap-x-4 md:space-y-0">
+ <ul className="min-w-0 flex-1 space-y-2 md:flex md:flex-wrap md:justify-center md:gap-x-4 pay-space-y-0">
  {groups.map((part) => (
  <li key={part.key} className="flex items-center justify-between gap-2 whitespace-nowrap text-[13px]">
  <span className="flex items-center gap-1.5 text-muted-foreground"><i aria-hidden="true" className="h-2.5 w-2.5 rounded-full" style={{ background: part.color }} />{part.label}</span>

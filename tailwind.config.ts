@@ -1,10 +1,26 @@
 import type { Config } from "tailwindcss";
 import tailwindcssAnimate from "tailwindcss-animate";
 import typography from "@tailwindcss/typography";
+import plugin from "tailwindcss/plugin";
 
 // Keep the legacy numeric palette stable; semantic colors follow the active theme.
 const ELECTRIC_BLUE = "#0145F2";
 const CANVAS_CLOUD  = "#EDF1F5";
+/** 글 모양(prose)의 규칙마다 붙는 [class~="not-prose"] 를 .not-prose 로 바꾼다 — 뜻도 우선순위(:where 안이라 0)도 같다.
+ *  속성 고르개로 두면 어느 요소든 class 가 바뀔 때마다 그 아래 전체의 스타일을 다시 셈한다(쪽을 열 때 html 의 class 만 바뀌어도 문서 전체, 2026-12-28 실측). */
+const prose = typography() as unknown as { handler: (api: unknown) => void; config: Partial<Config> };
+const articleTypography = plugin((api) => {
+  const byName = (selector: string) => selector.replaceAll('[class~="not-prose"]', ".not-prose");
+  const plain = (rules: unknown): unknown =>
+    Array.isArray(rules) ? rules.map(plain)
+      : rules && typeof rules === "object" ? Object.fromEntries(Object.entries(rules).map(([selector, body]) => [byName(selector), plain(body)]))
+        : rules;
+  prose.handler({
+    ...api,
+    addComponents: (rules: unknown, options: never) => api.addComponents(plain(rules) as Parameters<typeof api.addComponents>[0], options),
+    addVariant: (name: string, selector: string) => api.addVariant(name, byName(selector)),
+  });
+}, prose.config);
 const semantic = (token: string) => `hsl(var(--${token}) / <alpha-value>)`;
 
 const config = {
@@ -211,7 +227,7 @@ const config = {
       },
     },
   },
-  plugins: [tailwindcssAnimate, typography],
+  plugins: [tailwindcssAnimate, articleTypography],
 } satisfies Config;
 
 export default config;

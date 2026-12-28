@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { siteCss } from "./siteCss";
 
 const place = vi.hoisted(() => ({ pathname: "/calc/samsung-bonus" }));
 vi.mock("next/navigation", () => ({ usePathname: () => place.pathname, useRouter: () => ({ push: vi.fn() }) }));
@@ -26,7 +27,7 @@ import * as links from "@/config/seasonLinks";
 import * as menu from "@/config/seasonMenu.generated";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-const css = read("src/app/globals.css");
+const css = siteCss;
 const rule = (selector: string) => css.split("\n").find((line) => line.trimStart().startsWith(`${selector} {`)) ?? "";
 
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.useRealTimers(); place.pathname = "/calc/samsung-bonus"; });
@@ -315,7 +316,7 @@ describe("바닥글", () => {
 
 describe("없는 쪽(404)", () => {
   const html = renderToStaticMarkup(createElement(NotFound));
-  const scene = /<style>([\s\S]*?)<\/style>/.exec(html)![1];
+  const scene = read("src/components/header/missing.css");
 
   it("그림은 옮기기·돌리기·투명도만으로 한 번 움직이고 2.5초 안에 끝난다", () => {
     const frames = [...scene.matchAll(/@keyframes [\w-]+ \{(.*)\}\n/g)];
@@ -329,9 +330,17 @@ describe("없는 쪽(404)", () => {
     expect([...scene.matchAll(/\{ transform: [^}]*?; transform-origin/g)]).toHaveLength(1);
   });
 
+  it("그림은 모든 쪽에 실리는 not-found 에 그리지 않고, 같은 크기의 빈 자리에 나중에 들어온다", () => {
+    // 이 파일이 그린 것은 찾지 못한 쪽의 대비로 모든 쪽의 HTML 에 들어간다 — 그림을 빼면 쪽마다 1KB 남짓 줄어든다(2026-12-28 실측)
+    expect(html).not.toMatch(/nf-|@keyframes/);
+    expect(html).toContain('<div data-missing-scene="" aria-hidden="true" class="mx-auto mb-5 h-44 w-[260px] max-w-full"></div>');
+    expect(read("src/components/header/MissingScene.tsx")).toContain('width="260" height="176"');
+    expect(read("src/components/header/MissingPageHelp.tsx")).toContain('querySelector("[data-missing-scene]")');
+  });
+
   it("비슷한 쪽이 들어올 자리를 두고, 스크립트가 없으면 그 자리를 감춘다. 채우는 것은 Header 다", () => {
     expect(html).toContain('data-missing-page=""');
-    expect(html).toContain("<noscript><style>[data-missing-page]{display:none}</style></noscript>");
+    expect(html).toContain("<noscript><style>[data-missing-page],[data-missing-scene]{display:none}</style></noscript>");
     expect(html).toMatch(/data-missing-wait="" aria-hidden="true"/);
     expect(html.match(/<h1\b/g)).toHaveLength(1);
     const header = read("src/components/Header.tsx");

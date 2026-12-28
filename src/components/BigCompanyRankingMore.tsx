@@ -27,6 +27,7 @@ import { RANKING_DIVERGENCE_MAX_PCT } from "@/lib/salary-data/dartRankingGuards"
 import { confirmedEntries, type ConfirmedEntry } from "@/lib/salary-data/entryPay";
 import { INDUSTRY_WORDS } from "@/lib/salary-data/industryWords";
 import { seniorRankingRows } from "@/lib/salary-data/seniorRanking";
+import "../app/salary-db/looks.css";
 
 /** 고를 업종 — 100위 안에 두 곳 이상 있는 업종만, 많은 차례 */
 const groups = [...bigCompanyRows.reduce((map, row) => map.set(row.industry, (map.get(row.industry) ?? 0) + 1), new Map<string, number>())]
@@ -98,7 +99,7 @@ export default function BigCompanyRankingMore() {
             <Link
               key={industry.industryId}
               href={`/salary-db/listed/industry/${industry.industryId}`}
-              className="rounded-full border border-canvas-200 bg-canvas-50 px-3.5 py-1.5 text-sm font-bold text-navy transition hover:border-primary"
+              className="rounded-full border border-canvas-200 bg-canvas-50 firm-px-3-5-2 text-sm font-bold text-navy transition hover:border-primary"
             >
               {INDUSTRY_WORDS[industry.industryId].word}
             </Link>

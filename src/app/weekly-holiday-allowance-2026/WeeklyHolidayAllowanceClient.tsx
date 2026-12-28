@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import NumberInput from "@/components/NumberInput";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027, MONTHLY_HOURS } from "@/config/minimumWage";
+import Slider from "@/components/calc/Slider";
 
 function fmt(n: number): string {
   return Math.round(n).toLocaleString("ko-KR");
@@ -87,19 +88,7 @@ export default function WeeklyHolidayAllowanceClient() {
           <label htmlFor="weekly-holiday-hours" className="block text-sm font-bold text-navy dark:text-canvas-100 mb-2">
             4주 평균 1주 소정근로시간: {weeklyHours}시간
           </label>
-          <input
-            id="weekly-holiday-hours"
-            type="range"
-            value={weeklyHours}
-            onChange={(e) => setWeeklyHours(Number(e.target.value))}
-            min={1}
-            max={40}
-            step={0.25}
-            className="w-full"
-            aria-label="4주 평균 1주 소정근로시간"
-            aria-valuetext={`${weeklyHours}시간`}
-            aria-describedby="weekly-hours-help"
-          />
+          <Slider id="weekly-holiday-hours" describedBy="weekly-hours-help" className="-my-2.5" label="4주 평균 1주 소정근로시간" value={weeklyHours} min={1} max={40} step={0.25} text={`${weeklyHours}시간`} onChange={setWeeklyHours} />
           <div className="flex justify-between text-xs text-faint-blue mt-1">
             <span>1시간</span>
             <span className={weeklyHours >= 15 ? "text-emerald-600 font-bold" : "text-rose-600 font-bold"}>

@@ -16,6 +16,7 @@ import SiblingHubsNav from "@/components/SiblingHubsNav";
 import JobBoard from "@/components/stats/JobBoard";
 import { BaseBar, UNDER } from "@/components/stats/RowBar";
 import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
+import "../../components/stats/looks.css";
 
 export const dynamic = "force-static";
 
@@ -96,9 +97,9 @@ export default function JobIndexPage() {
               셋째 묶음까지의 카드 26장을 8px 씩 낮춰 마련했다. 글이나 줄을 더할 때는 320~1442px 를 모두 재고 나서 한다. */}
           <header className="mb-8">
             <JobBoard
-              title={<h1 className="whitespace-nowrap text-[22px] font-bold leading-8 text-gray-900 min-[360px]:text-2xl min-[360px]:leading-8 min-[1013px]:text-3xl min-[1013px]:leading-9 dark:text-white">{HEADING}</h1>}
+              title={<h1 className="whitespace-nowrap text-[22px] font-bold leading-8 text-gray-900 min-[360px]:text-2xl min-[360px]:leading-8 wage-min-1013px-text-3xl dark:text-white">{HEADING}</h1>}
               note={
-                <p className="text-[13px] leading-[19px] text-gray-600 min-[1013px]:text-sm min-[1013px]:leading-5 dark:text-gray-300">
+                <p className="text-[13px] leading-[19px] text-gray-600 wage-min-1013px-text-sm dark:text-gray-300">
                   {`중위 연봉은 ${TOP_THREE.map((row) => `${shortName(row)} ${formatManwonShort(row.occupation.pay[1])}`).join(", ")} 순으로 높습니다(${SURVEY}). 아래 카드의 평균은 참고값입니다.`}
                 </p>
               }
@@ -130,7 +131,7 @@ export default function JobIndexPage() {
                   <Link
                     key={job.id}
                     href={`/job/${job.id}`}
-                    className={`${UNDER} bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-3 hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all group`}
+                    className={`${UNDER} bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 px-4 py-3 hover:shadow-md wage-blue-300 dark:hover:border-blue-600 transition-all group`}
                   >
                     <BaseBar value={job.salary.overall / TOP_AVERAGE} />
                     <div className="flex items-start justify-between">

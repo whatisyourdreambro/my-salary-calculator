@@ -7,6 +7,7 @@ import Link from "@/components/AppLink";
 import { vars } from "@/components/motion/RowBar";
 import { companies, type CompanyProfile } from "@/lib/companyData";
 import { formatManwonKorean } from "@/lib/manwonFormat";
+import "../app/salary-db/looks.css";
 
 /** 연차별 연봉 곡선의 마지막 해 ÷ 첫해. 자료가 모자라면 null — 그 항목을 빼고 그린다 */
 function growth(c: CompanyProfile): { times: number; year: number } | null {
@@ -98,7 +99,7 @@ export default function ComparisonResultContent({ slug }: { slug: string }) {
                   <dd className="mt-1 grid grid-cols-2 gap-[3px] text-center text-lg font-bold tabular-nums sm:text-xl">
                     {[row.a, row.b].map((value, side) => (
                       <span key={side} className={`relative isolate whitespace-nowrap py-2 ${value === top ? "text-link" : "text-muted-foreground"}`}>
-                        <span className={`ms-race !inset-y-0 ${side ? "left-0" : "right-0"}${value === top ? "" : " ms-quiet"}`} style={vars(value / top)}>
+                        <span className={`ms-race firm-inset-y-0 ${side ? "left-0" : "right-0"}${value === top ? "" : " ms-quiet"}`} style={vars(value / top)}>
                           <i data-ms-run={side ? "" : "left"} />
                         </span>
                         {row.text(value)}
@@ -111,7 +112,7 @@ export default function ComparisonResultContent({ slug }: { slug: string }) {
           </dl>
 
           {/* 평균 연봉이 높은 쪽 */}
-          <div data-ms-scene="" className="mt-6 flex items-center justify-center gap-3 rounded-2xl bg-accent px-4 py-4 lg:-mt-[66px] lg:ml-[calc(50%+1rem)] lg:h-[66px] lg:py-0">
+          <div data-ms-scene="" className="mt-6 flex items-center justify-center gap-3 rounded-2xl bg-accent px-4 py-4 lg:-mt-[66px] firm-ml-calc-50-1rem lg:h-[66px]">
             <span data-ms-late=""><Trophy className="h-9 w-9 text-amber-500" aria-hidden="true" /></span>
             <div>
               <h3 className="text-sm font-bold text-link">연봉 킹</h3>

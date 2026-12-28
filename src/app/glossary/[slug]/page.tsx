@@ -203,7 +203,7 @@ export default async function GlossaryDetailPage({
  <TrendingUp className="w-6 h-6 text-electric" />
  2026년 기준 핵심 수치
  </h2>
- <p className="text-base leading-7 text-muted-blue dark:text-canvas-300">
+ <p className="ms-pens text-base leading-7 text-muted-blue dark:text-canvas-300">
  <PenText scene="">{item.stat2026}</PenText>
  </p>
 
@@ -212,7 +212,7 @@ export default async function GlossaryDetailPage({
  <Calculator className="w-6 h-6 text-electric" />
  월급 300만원 직장인 계산 예시
  </h2>
- <p className="text-base leading-7 text-muted-blue dark:text-canvas-300">
+ <p className="ms-pens text-base leading-7 text-muted-blue dark:text-canvas-300">
  <PenText scene="">{item.example300}</PenText>
  </p>
  </article>

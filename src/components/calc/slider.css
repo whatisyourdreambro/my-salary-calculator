@@ -1,0 +1,44 @@
+/* Sliders: src/components/calc/Slider.tsx and src/components/pay/MoneySlider.tsx. The native range paints nothing: it belongs to the
+   keyboard and to screen readers. Line, knob and bubble are drawn and glide when a button or the keyboard changes the value. */
+.ms-slide { --w: 2.75rem; --y: 0.9375rem; position: relative; height: 2.75rem; overflow-x: clip; }
+@supports not (overflow: clip) { .ms-slide { overflow: hidden; } }
+.ms-slide > input { appearance: none; position: relative; z-index: 1; display: block; width: 100%; height: 100%; margin: 0; border-radius: 0.625rem; background: none; cursor: pointer; touch-action: pan-y; }
+.ms-slide > input::-webkit-slider-runnable-track { height: 100%; background: none; }
+.ms-slide > input::-webkit-slider-thumb { appearance: none; width: var(--w); height: 100%; border: 0; background: none; box-shadow: none; }
+.ms-slide > input::-moz-range-track { height: 100%; background: none; }
+.ms-slide > input::-moz-range-thumb { width: var(--w); height: 100%; border: 0; background: none; }
+.ms-slide > span { position: absolute; pointer-events: none; }
+/* Ink, not blue: blue means take-home pay in the bars and rings beside it. */
+.ms-slide-line { inset: calc(var(--y) - 3px) 0 auto; height: 6px; border-radius: 999px; background: hsl(var(--border)); }
+.ms-slide-line > i { display: block; height: 100%; background: hsl(var(--foreground)); clip-path: inset(0 calc(100% - var(--w) / 2 - var(--v, 0) * (100% - var(--w))) 0 0 round 999px); transition: clip-path 420ms var(--motion-ease); }
+.ms-slide-run { inset: 0 var(--w) 0 0; translate: calc(var(--v, 0) * 100%); transition: translate 420ms var(--motion-ease); }
+.ms-slide-run > i { position: absolute; left: calc(var(--w) / 2 - 0.875rem); top: calc(var(--y) - 0.875rem); width: 1.75rem; height: 1.75rem; border: 2px solid hsl(var(--card)); border-radius: 999px; background: hsl(var(--foreground)); box-shadow: 0 2px 8px hsl(215 40% 12% / 0.22); transition: scale 220ms var(--motion-spring); }
+.ms-slide-run > b { position: absolute; left: calc(var(--w) / 2); bottom: calc(100% - var(--y) + 1.375rem); padding: 0.1875rem 0.625rem; border-radius: 0.625rem; background: hsl(var(--foreground)); color: hsl(var(--background)); font-size: 0.875rem; line-height: 1.375rem; font-weight: 700; white-space: nowrap; opacity: 0; visibility: hidden; scale: 0.6; translate: calc(-50% + (0.5 - var(--v, 0)) * var(--w)) 8px; transform-origin: 50% 100%; transition: opacity 120ms, visibility 160ms; }
+.ms-slide:active > .ms-slide-run > b, .ms-slide > input:focus-visible ~ .ms-slide-run > b { opacity: 1; visibility: visible; scale: none; translate: calc(-50% + (0.5 - var(--v, 0)) * var(--w)) 0; transition: opacity 120ms, scale 220ms var(--motion-spring), translate 220ms var(--motion-spring); }
+.ms-slide:active > .ms-slide-run > i { scale: 1.2; }
+/* Under the finger nothing lags behind. */
+.ms-slide[data-pull] > .ms-slide-run, .ms-slide[data-pull] > .ms-slide-line > i { transition-duration: 0s; }
+/* Fingers and the mouse work on .ms-hand and on 44 px round the knob, handled by slideHand.ts, so a touch alone changes nothing: a tap
+   moves the knob there, a sideways pull takes it along, and the page still scrolls from here. While the keyboard is on the native range,
+   it takes the pointer as well. */
+/* 2 px short at the top and the bottom: on the pages with -my-2.5 the box reaches that far into the label above and the chips below. */
+.ms-hand { position: absolute; inset: 2px 0; z-index: 1; cursor: pointer; }
+.ms-hand, .ms-hand ~ .ms-slide-run > i { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: pan-y; }
+.ms-hand ~ .ms-slide-run > i::before { content: ""; position: absolute; inset: -0.625rem; border-radius: 999px; pointer-events: auto; cursor: grab; }
+.ms-slide > .ms-focus-inset { --focus-inset-color: hsl(var(--foreground)); pointer-events: none; }
+.ms-slide > .ms-focus-inset:focus-visible { z-index: 2; pointer-events: auto; }
+.ms-slide > .ms-focus-inset:focus-visible ~ .ms-slide-run > i { box-shadow: 0 0 0 4px hsl(var(--primary)); }
+.ms-slide-ticks { inset: auto 0 0; height: 0.875rem; color: hsl(var(--content-muted, var(--muted-foreground))); font-size: 0.75rem; line-height: 0.875rem; }
+.ms-slide-ticks > span { position: absolute; left: calc(var(--w) / 2 + var(--at, 0) * (100% - var(--w))); translate: -50% 0; white-space: nowrap; }
+/* Once, on the first screen: the knob shows that it can be pushed. */
+@keyframes ms-nudge { from { transform: none; } 35% { transform: translateX(16px); } 70% { transform: translateX(-5px); } to { transform: none; } }
+.ms-slide[data-ms-hint] .ms-slide-run > i { animation: ms-nudge 1100ms ease-in-out 1500ms backwards; }
+/* The same slider lying on the lower border of a field. It takes no room. It answers from 8 px above the line to 20 px below it and round
+   the knob; the upper 48 px of the field and its label still take the tap for typing. The keyboard outline stays clear of the digits. */
+.ms-slide.ms-edge { position: absolute; inset: auto 0.25rem -1.375rem; z-index: 1; display: block; pointer-events: none; }
+.ms-edge > .ms-slide-line { height: 4px; inset-block-start: calc(var(--y) - 2px); }
+.ms-edge > .ms-hand { inset: 0.875rem 0 0.125rem; pointer-events: auto; }
+.ms-edge > input { position: absolute; inset: 0.5rem 0; height: auto; border-radius: 999px; }
+:root .ms-edge > .ms-focus-inset:focus-visible { outline-offset: -2px; }
+/* Off the screen it changes without moving (src/hooks/useRest.ts). */
+[data-rest] :is(.ms-slide-line > i, .ms-slide-run, .ms-slide-run > b) { transition: none; animation: none; }
