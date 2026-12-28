@@ -232,7 +232,7 @@ export const hubs: Hub[] = [
         links: [
           { label: "연말정산 계산기", href: "/year-end-tax", desc: "환급·추가납부 종합 계산" },
           { label: "연말정산 체크리스트", href: "/year-end-tax-checklist", desc: "회사 제출 전 40+ 항목 점검" },
-          { label: "연말정산 가이드", href: "/year-end-tax-settlement-2026", desc: "성과급 절세·시즌 전략" },
+          { label: "연말정산 결과 보기", href: "/year-end-tax-settlement-2026", desc: "차감징수세액 읽는 법" },
           { label: "중도퇴사 연말정산", href: "/year-end-tax-mid-resign", desc: "퇴사·이직자 정산 방법" },
           { label: "신용카드 공제 계산기", href: "/credit-card-deduction-2026", desc: "결제수단별 정밀 계산" },
           { label: "의료비 세액공제 계산기", href: "/medical-tax-credit-2026", desc: "3% 문턱·한도 자동 계산" },

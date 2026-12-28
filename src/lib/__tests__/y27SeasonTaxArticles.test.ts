@@ -185,7 +185,7 @@ describe("간소화 글 — 날짜와 요일", () => {
 
 describe("환급금 — 읽는 법과 보기", () => {
   it("차감징수세액 표는 소득세에 지방소득세 10%를 더한 금액이다", () => {
-    const rows = tableAfter(calc["january-bonus"].html, "차감징수세액</strong>은 원천징수영수증");
+    const rows = tableAfter(calc["january-bonus"].html, "은 원천징수영수증 첫 쪽 아래");
     const num = (s: string) => Number(s.replace(/[^\d-]/g, ""));
     for (const [tax, local, total] of rows.slice(1)) {
       expect(num(local)).toBe(num(tax) * 0.1);

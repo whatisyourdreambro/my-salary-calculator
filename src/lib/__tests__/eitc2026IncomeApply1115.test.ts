@@ -14,7 +14,7 @@ describe("/earned-income-credit — 2026년 소득분 신청 시기 (SEASONB ide
     const item = EARNED_INCOME_CREDIT_FAQ.find((f) => f.question === "반기 신청과 정기 신청 중 무엇이 유리한가요?")!;
     expect(item.answer).toContain("상반기분을 신청했다면 하반기분(3월)·정기분(5월)을 따로 신청하지 않아도 됩니다.");
     expect(item.answer.includes(
-      "2026년 소득분은 하반기분 반기 신청이 2027년 3월 1~15일, 정기 신청이 2027년 5월 1~31일입니다(조세특례제한법 제100조의6, 2026년 11월 15일 기준).",
+      "2026년 소득분은 하반기분 반기 신청이 2027년 3월 1~15일, 정기 신청이 2027년 5월 1~31일이고(조세특례제한법 제100조의6), 3월에 신청하면 6월에, 5월에 신청하면 8~9월에 받습니다.",
     )).toBe(true);
   });
 

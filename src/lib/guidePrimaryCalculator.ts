@@ -68,6 +68,13 @@ const DIRECT_GUIDE_LINKS: Readonly<Record<string, GuideCalculatorLink>> = {
   "isa-vs-pension-savings": { name: "복리 계산기", href: "/tools/finance/compound" },
   // 2026-12-26 연봉협상 결렬 글 — 읽는 사람이 다음에 알고 싶은 것은 실업급여다(종전 '커리어 플래너'). 모든 폭에서 광고 높이를 쟀다.
   "salary-negotiation-real-scripts-2026": { name: "실업급여 계산기", href: "/unemployment-benefit" },
+  // 2026-12-27 연차수당 세금 글 — 가장 많이 치는 말이 '연차수당 세금 계산기'다(종전 '커리어 플래너'). 이름이 한 글자 넓지만 카드 글은 모든 폭에서 줄 수가 같거나
+  // 광고에 여유가 있어, 320~1442px 전부에서 어느 광고도 내려가지 않음을 쟀다.
+  "annual-leave-refund-2026": { name: "연차수당 계산기", href: "/calc/vacation-pay" },
+  // 2026-12-27 청년미래적금 글 — 찾는 말이 '만기 수령액 계산'이라 달마다 넣는 적금을 셈하는 계산기로(종전 '복리 계산기'). 이름이 세 글자 넓지만 글이 짧아져 모든 폭에서 광고가 종전보다 위다.
+  "youth-jump-account-2026": { name: "적금 이자 계산기", href: "/savings-interest-2026" },
+  // 2026-12-27 근로장려금 글 — 금액은 계산기가 맡는다(종전 '연말정산 계산기'). 이름이 한 글자 넓지만 글이 짧아져 모든 폭에서 광고가 종전보다 위다.
+  "earned-income-credit-2026": { name: "근로장려금 계산기", href: "/earned-income-credit" },
   "samsung-vs-sk-hynix-stock-bonus-2026": { name: "회사별 성과급 계산기", href: "/calc/bonus-calculators" },
   // 2026-11-15 SEASONA(감사 lib ideas[0], lib-b04-M01): 삼성 성과급 글 2편의 '내 조건으로 계산하기' 카드를 주식 수익률·연봉 계산기 대신
   // 삼성전자 성과급 계산기로. ★이 카드는 광고 위다(데스크톱 SidebarAd, 모바일 page.tsx 의 CalcResultAd 위) — 이름은 바꾸기 전 이름과

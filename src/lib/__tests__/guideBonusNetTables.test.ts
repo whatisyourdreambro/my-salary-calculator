@@ -206,7 +206,7 @@ describe("bonus-health-4-percent-2026 — 성과급 건강보험료", () => {
     const g = guide("bonus-health-4-percent-2026");
     expect(g.title).toBe("성과급 건강보험료 4.07% — 1억이면 본인 약 407만");
     const t = all("bonus-health-4-percent-2026");
-    for (const v of ["4,067,383원", "8,134,766원", "9,183,480원", "4,591,740원", "12회 이내", "3월 10일", "이듬해 4월"]) {
+    for (const v of ["4,067,383원", "8,134,766원", "9,183,480원", "4,591,740원", "12회 이내", "3월 31일", "이듬해 4월"]) {
       expect(t).toContain(v);
     }
     expect(t).not.toMatch(/7월.{0,8}(?:건보|건강보험).{0,6}정산/);

@@ -88,12 +88,12 @@ describe("2026-09-29 정정 가이드 — 옛 값 재발 금지", () => {
     expect(t).toContain("약 224만원 (주휴 포함)");
     expect(bySlug("minimum-wage-2026").content).toContain("<td><strong>2027년</strong></td><td><strong>10,700원</strong></td>");
   });
-  it("근로장려금: 자녀장려금 7,000만원, 반기 3월 신청→6월·9월 신청→12월 30일", () => {
+  // 2026-12-27 신청기간·지급일 글로 새로 씀(y27EitcGuide.test.ts) — 자녀장려금 기준(부부 소득 7,000만원 미만)은 계산기 쪽 접힌 답과 글이 맡는다
+  it("근로장려금: 반기 3월 신청→6월, 9월 신청→12월에 35%", () => {
     const t = bySlug("earned-income-credit-2026").content;
-    expect(t).toContain("총소득 7,000만원 미만");
     expect(t).not.toContain("총소득 4,000만원 미만");
-    expect(t).toMatch(/반기 \(하반기\)<\/td><td class="p-2">2027년 3월 1일~15일<\/td><td class="p-2">2027년 6월/);
-    expect(t).toMatch(/반기 \(상반기\)<\/td><td class="p-2">2027년 9월 1일~15일<\/td><td class="p-2">12월 30일/);
+    expect(t).toContain("<tr><td>3월 1~15일</td><td>월급·일당만 받은 사람</td><td>6월</td></tr>");
+    expect(t).toContain("<tr><td>9월 1~17일</td><td>월급·일당만 받은 사람</td><td>12월에 35%</td></tr>");
   });
   it("육아휴직: 6+6 첫 달 250만원, 7개월 이후 160만원, 출산휴가 220만원, 거부는 벌금", () => {
     const t = bySlug("parental-leave-complete-guide").content;
@@ -203,10 +203,11 @@ describe("2026-09-29 보강 섹션 — 정본 보간·FAQ", () => {
   });
   // 2026-11-03 재착지 리뷰: 국세청 반기 신청 안내(cntntsId=7784) — 상반기분을 신청하면 하반기분도 신청한 것으로 본다
   // (계산기 FAQ src/app/earned-income-credit/faq.ts 와 같은 사실). 3월에 다시 신청해야 하는 것처럼 읽히는 문장으로 되돌리지 않는다.
-  it("근로장려금 보강: 상반기분 신청자는 3월 하반기분을 따로 신청하지 않는다", () => {
+  it("근로장려금: 상반기분(9월) 신청자는 3월과 5월에 따로 신청하지 않는다", () => {
+    const body = bySlug("earned-income-credit-2026").content;
     const html = guideSupplements["earned-income-credit-2026"];
-    expect(html).toContain("12월 30일까지 먼저 지급되고, 나머지는 다음 해 6월 30일까지 정산됩니다");
-    expect(html).toContain("(3월 하반기분은 따로 신청하지 않아도 신청한 것으로 봅니다)");
+    expect(body).toContain("2026년 9월에 신청했으면 3월과 5월은 안 해도 되고, 놓쳤으면 둘 중 한 번만 하면 한 해치를 다 받습니다");
+    expect(html).toContain("<h2>9월에 신청했는데 12월에 안 나왔다면</h2>\n<p>다시 신청하지 않아도 됩니다. 국세청이 6월에 2026년 소득과 재산으로 다시 심사합니다.");
     expect(html).not.toContain("3월 하반기분 신청 뒤");
   });
   // 통합(2026-09-29): page.tsx 는 본문 + 보강을 합쳐 FAQPage 를 뽑는다(extractGuideFaqs). 보강 FAQ 는 광고 아래에 보이는

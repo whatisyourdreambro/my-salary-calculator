@@ -231,7 +231,7 @@ export const lifecycleGuides = [
 
 <h2>📝 결론</h2>
 <p>실업급여는 <strong>본인이 낸 보험료의 대가</strong>입니다. 받을 자격이 있으면 반드시 신청. 자발적 이직도 정당한 사유면 가능. 수급 기한(12개월)을 놓치지 마세요.</p>
-<p>실업급여 수령 후 재취업 시 연봉 협상은 <a href="/guides/salary-negotiation-script-2026">연봉 협상 스크립트</a>를 참고하세요.</p>
+<p>실업급여 수령 후 재취업 시 연봉 협상은 <a href="/guides/salary-negotiation-script-2026">처우협의 메일 예시</a>를 참고하세요.</p>
 `.trim(),
  },
 

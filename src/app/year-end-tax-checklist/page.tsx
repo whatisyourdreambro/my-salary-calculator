@@ -230,7 +230,7 @@ export default function YearEndTaxChecklistPage() {
  ※ 2026년 12월 22일 공포된 개정 세법(2027년 귀속분부터 적용)의
  상세 내용은{" "}
  <Link href="/tax-reform-2026" className="text-electric font-bold hover:underline">
- 2026 세법개정 총정리
+ 2027년 달라지는 제도
  </Link>
  에서 확인하세요.
  </p>

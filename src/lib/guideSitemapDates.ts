@@ -30,7 +30,7 @@
 //   목록(칩 있는 글 NO_SUPPLEMENT_ROWS · 칩 없는 글 본문 정정 CHIPLESS_BODY_ROWS)에 이유와 함께 있어야 한다. 서버 전용(클라이언트 번들에 싣지 않는다).
 // 테스트: src/lib/__tests__/guideSitemapDates.test.ts · relandR1Ledger.test.ts(R1 10편의 두 날짜) ·
 //   guideRevisionDates.test.ts(R1 10편의 실제 화면·OG·Article 출력) · rl08GuideFacts.test.ts(RL-08 칩 없는 5편의 ③ 행)
-import { GUIDE_SEASON_2027_DAY } from "./guideContentRevisions.season2027";
+import { GUIDE_SEASON_2027_DAY, GUIDE_WORDS_DAY, GUIDE_YOUTH_DAY } from "./guideContentRevisions.season2027";
 import { RELAND_R1_PUSH } from "@/config/relandR1Push";
 import { getGuideContentDate } from "./guideContentRevisions";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "./guideReview20261225";
@@ -52,7 +52,7 @@ export const GUIDE_SITEMAP_ONLY_REVISED: Readonly<Record<string, string>> = {
   "rent-deposit-protection": RELAND_R1_PUSH,
   "unemployment-insurance-2026": RELAND_R1_PUSH,
   "p2p-investment-risk": RELAND_R1_PUSH,
-  "tax-refund-mistakes-2026": RELAND_R1_PUSH,
+  "tax-refund-mistakes-2026": GUIDE_WORDS_DAY, // 2026-12-27 광고 아래 보강의 제목 정정 — 결정세액이 한도인 것은 환급액이 아니라 공제로 늘어나는 환급액 (이전 RELAND_R1_PUSH)
   "vat-filing-2026": RELAND_R1_PUSH,
   "sk-hynix-stock-2026": RELAND_R1_PUSH,
   "newlywed-tax-benefits-2026": RELAND_R1_PUSH,
@@ -132,6 +132,10 @@ export const GUIDE_SITEMAP_ONLY_REVISED: Readonly<Record<string, string>> = {
   "chip-rsu-stock-tax-2026": R4_GUIDES_EDIT_DAY, // ① b13-F04 (c)(d), 칩 2026.10.03 그대로
   "bonus-property-sell-same-year-2026": R4_GUIDES_EDIT_DAY, // ① b03-F02, 칩 2026.10.03 그대로
   "dependent-check-before-bonus-2026": "2026-11-20", // ① b03-F03(11/18), R4 수리 2026-11-20 리드·사업소득 줄·함정 문단·설명(F3~F5)·설명 '가족 1인 연금·이자 합산'(/guides 태그 목록 N 과 같게), 칩 2026.10.03 그대로
+  // 2026-12-27: 청년미래적금 사실 정정(광고 아래 보강만) — 3년 전에 해지하면 기여금을 받지 못함 / 2027년 3차부터 소득을 보지 않는 것은 일반형. 화면 날짜는 그대로.
+  "youth-3account-combination-2026": GUIDE_YOUTH_DAY,
+  "youth-leap-account-2026": GUIDE_YOUTH_DAY,
+  "child-lifecycle-savings-2026": GUIDE_YOUTH_DAY,
   "tax-amnesty-self-report-2026": "2026-11-20", // ① N2-lib-12 표(11/18)·설명, R4 수리 2026-11-20 설명을 N 처럼 ' / ' 로 다시 씀, 칩 2026.10.03 그대로
 };
 

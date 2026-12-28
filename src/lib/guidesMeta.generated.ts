@@ -967,8 +967,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "salary-negotiation-script-2026",
-  "title": "연봉 협상 실전 스크립트: '얼마 원하세요?'에 대한 모범 답안",
-  "description": "오퍼 받은 직후 1주일 안에 사용할 협상 멘트, 거절 멘트, 카운터오퍼 패턴. 신입·경력 모두 적용 가능한 4단계 대화법.",
+  "title": "처우 협의·연봉 협상 메일 예시",
+  "description": "답장, 조정 요청, 수락, 거절까지 괄호만 채워 보내세요.",
   "category": "커리어",
   "tags": [
    "연봉협상",
@@ -980,7 +980,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-20",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2474
+  "contentChars": 3483
  },
  {
   "slug": "job-change-salary-jump-2026",
@@ -1089,8 +1089,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "youth-jump-account-2026",
-  "title": "청년도약계좌 2026: 5년 5,000만 만들기 가능한가? 솔직 분석",
-  "description": "청년도약계좌 신규 가입 종료(2025-12-31). 기존 가입자 정부 기여금·5년 만기 실수령액과 2026년 6월 출시된 후속 청년미래적금 비교.",
+  "title": "청년미래적금 3차: 조건, 신청기간, 수령액",
+  "description": "19~34세, 월 50만원 3년이면 2,055만~2,423만원",
   "category": "투자",
   "tags": [
    "청년도약계좌",
@@ -1102,7 +1102,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-04-18",
   "views": 0,
   "lang": "ko",
-  "contentChars": 2846
+  "contentChars": 3433
  },
  {
   "slug": "credit-score-up-2026",
@@ -2258,8 +2258,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "earned-income-credit-2026",
-  "title": "2026 근로장려금 완벽 가이드 — 최대 330만원 받는 방법",
-  "description": "2026년 근로장려금 지급 기준, 신청 방법, 반기 신청 vs 정기 신청 비교, 자녀장려금 동시 수령 전략까지 완전 정리. 놓치면 손해인 최대 330만원 지원금.",
+  "title": "근로장려금 신청기간, 지급일, 조건",
+  "description": "2026년 소득은 3월 1~15일이나 5월에 신청하고, 6월이나 8~9월에 받습니다.",
   "category": "세금",
   "tags": [
    "근로장려금",
@@ -2273,7 +2273,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-16",
   "views": 0,
   "lang": "ko",
-  "contentChars": 3274
+  "contentChars": 1938
  },
  {
   "slug": "national-pension-strategy-2026",
@@ -4437,8 +4437,8 @@ export const guideCards: GuideCardMeta[] = [
  },
  {
   "slug": "annual-leave-refund-2026",
-  "title": "연차수당과 사용 촉진 — 미사용 일수·서면 통보·기한 확인",
-  "description": "연차수당 계산 전 확인할 발생·소멸 시점과 사용 촉진 절차. 7월·10월 고정 일정 대신 사용기간과 1년 미만 근로자의 별도 요건을 구분합니다.",
+  "title": "연차수당 세금, 얼마 떼고 언제 받나",
+  "description": "10일치 약 115만원을 받으면 88만원쯤 남습니다(월 300만원 기준).",
   "category": "커리어",
   "tags": [
    "연차수당",
@@ -4451,7 +4451,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-09",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1049
+  "contentChars": 1499
  },
  {
   "slug": "employer-blacklist-check-2026",
@@ -5593,6 +5593,6 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 11938
+  "contentChars": 11944
  }
 ];

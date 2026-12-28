@@ -47,7 +47,7 @@ export const YEAR_END_STEPS: YearEndStep[] = [
     desc: "연금저축·IRP 납입, 카드 사용액, 기부금 등 12월 31일까지 낸 돈만 2026년 귀속 공제에 들어갑니다.",
     entries: [
       { href: "/year-end-tax-checklist", title: "연말정산 체크리스트", desc: "제출 전 점검 40+ 항목", kind: "checklist" },
-      { href: "/year-end-tax-settlement-2026", title: "성과급 절세 안내", desc: "성과급 세금·공제 점검", kind: "guide" },
+      { href: "/guides/tax-refund-mistakes-2026", title: "놓친 공제 점검", desc: "월세·안경·교복 — 점검 목록", kind: "guide" },
       { href: "/credit-card-deduction-2026", title: "신용카드 공제 계산기", desc: "자녀 수별 한도·공제액 계산", kind: "calculator" },
       { href: "/rent-tax-credit-2026", title: "월세 세액공제 계산기", desc: "요건 판정 + 환급액 계산", kind: "calculator" },
     ],
@@ -72,7 +72,8 @@ export const YEAR_END_STEPS: YearEndStep[] = [
     entries: [
       { href: "/table/2027/monthly", title: "월급 실수령액표", desc: "환급 반영된 2월 월급 확인", kind: "calculator" },
       { href: "/guides/year-end-tax-refund-secrets-2026", title: "환급 더 받는 비법", desc: "놓치기 쉬운 공제 총정리", kind: "guide" },
-      { href: "/guides/tax-refund-mistakes-2026", title: "놓친 공제 점검", desc: "월세·안경·교복 — 점검 목록", kind: "guide" },
+      // 2026-12-27: 12월 단계에 있던 이 쪽이 결과 보는 법으로 바뀌어 '놓친 공제 점검'과 자리를 바꿨다 (단계마다 카드 수 불변)
+      { href: "/year-end-tax-settlement-2026", title: "결과 보는 법", desc: "차감징수세액 읽기", kind: "guide" },
     ],
   },
   {
@@ -139,7 +140,7 @@ export const YEAR_END_MORE_TOOLS: YearEndStepEntry[] = [
   { href: "/calc/january-bonus", title: "13월의 월급 시뮬레이터", desc: "환급 예상액 미리 보기", kind: "calculator" },
   { href: "/tools/finance/irp", title: "IRP·연금저축 세액공제 계산기", desc: "12월 31일 납입분까지 공제", kind: "calculator" },
   { href: "/calc/smb-income-tax-break", title: "중소기업 취업자 소득세 감면 계산기", desc: "청년 90%·감면 한도 반영", kind: "calculator" },
-  { href: "/tax-reform-2026", title: "2026 세법개정 총정리", desc: "2027년 귀속부터 달라지는 공제", kind: "guide" },
+  { href: "/tax-reform-2026", title: "2027년 달라지는 제도", desc: "2027년 귀속부터 달라지는 공제", kind: "guide" },
 ];
 
 /** 항목별 자세한 글 — 허브의 마지막 광고 아래 목록 전용(2026-12-25). 다른 쪽에서 거의 잇지 않던 시즌 글만 모았다. */

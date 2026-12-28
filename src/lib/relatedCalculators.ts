@@ -286,8 +286,10 @@ const PATH_RECOMMENDATIONS: Record<string, string[]> = {
  // 2026-09-27 — 성과급 내 집 마련 계산기(신설): 성과급 클러스터 → 부동산(취득세·주담대·DSR) 순
  "/calc/bonus-home-plan": ["bonus", "realEstate"],
  // 2026-11-18 R5 CALC2 RL-27 (10월 SE-05) — 시즌 성과급 세금 계산기 4쪽은 같은 주제(bonusTax) 순환 우선, 부족분 bonus(limit 4 라 도달 안 함).
- // /calc/january-bonus·/year-end-tax-checklist·/year-end-tax-settlement-2026·/year-end-tax-mid-resign 을 yearEnd 로 돌리는 안은
+ // /calc/january-bonus·/year-end-tax-checklist·/year-end-tax-mid-resign 을 yearEnd 로 돌리는 안은
  // yearEnd 카드 문구가 폴백 4장과 줄 수가 달라 광고 위 높이가 바뀌어 싣지 않는다(10월 판정서: 움직이는 쪽은 매핑만 뺀다).
+ // 2026-12-27: /year-end-tax-settlement-2026 은 새로 쓰며 광고 위가 짧아져 yearEnd 로 돌렸다(1px 씩 재서 내려간 광고 0).
+ "/year-end-tax-settlement-2026": ["yearEnd", "tax"],
  "/calc/holiday-bonus": ["bonusTax", "bonus"],
  "/calc/year-end-bonus": ["bonusTax", "bonus"],
  "/calc/year-end-bonus-tax": ["bonusTax", "bonus"],

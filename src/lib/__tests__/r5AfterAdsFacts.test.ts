@@ -90,7 +90,7 @@ describe("공식 기준표 (RL-30)", () => {
 describe("세금·급여 간이 계산기 상시 링크 줄 (RL-30)", () => {
   const EXPECT: Record<string, string[]> = {
     "/calc/corporate-tax-quick": ["/tax-changes-2026"],
-    "/calc/dividend-tax-quick": ["/tax-reform-2026"],
+    "/calc/dividend-tax-quick": ["/tax-reform-2026#already-2026"], // 2026-12-27: 가리키는 구역이 쪽 아래로 내려가 바로 간다
     "/calc/registration-tax-quick": ["/tools/real-estate/acquisition-tax"],
     "/calc/employee-cost-quick": ["/social-insurance-rates-2026"],
     "/calc/hourly-to-yearly": ["/minimum-wage-2027"],

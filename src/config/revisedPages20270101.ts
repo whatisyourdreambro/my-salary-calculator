@@ -6,7 +6,7 @@
 const BY_PREFIX: Readonly<Record<string, string>> = {
   '/': `
     about calc en global glossary health-checkup-2026 national-pension-estimate-2026 parental-leave public-institutions qna salary-raise-2026 social-insurance-rates-2027 tips
-    unemployment-benefit weekly-holiday-allowance-2026 year-end-tax-checklist year-end-tax-settlement-2026`,
+    unemployment-benefit weekly-holiday-allowance-2026 year-end-tax-checklist`,
   '/calc/': `
     2026-year bonus-calculators celltrion-bonus doosan-enerbility-bonus gs-caltex-bonus hanwha-aerospace-bonus hd-hyundai-bonus holiday-allowance-quick
     holiday-bonus hourly-to-yearly hyundai-bonus hyundai-mobis-bonus hyundai-rotem-bonus incentive-tax kakao-bonus kepco-bonus kia-bonus lg-chem-bonus

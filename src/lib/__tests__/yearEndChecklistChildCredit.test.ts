@@ -5,7 +5,7 @@
 // 계산기(childDeduction·dual-income)는 이미 이 기준이다. c09347eb8 의 childDeduction.test.ts 묘사 중
 // /year-end-tax-checklist 단언을 이 파일로 옮겼다(/tax-changes-2026·오퍼 비교 단언은 PKG-21 몫).
 // - 체크리스트 신혼·출산 항목(광고 위): 만 8세 이상 -> 만 9세 초과(12월 31일 기준 만 나이, 같은 글자 구성).
-// - 체크리스트·/year-end-tax·/year-end-tax-settlement-2026 접힌 FAQ: 개정 사실 한 문장(YE-01 은 혼인세액공제 끝 연도 포함).
+// - 체크리스트·/year-end-tax 접힌 FAQ(/year-end-tax-settlement-2026 은 2026-12-27 에 결과 보는 법으로 바뀌어 뺐다): 개정 사실 한 문장(YE-01 은 혼인세액공제 끝 연도 포함).
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -36,7 +36,7 @@ describe("/year-end-tax-checklist 자녀세액공제 나이 표기 (STR-03)", ()
 });
 
 describe("연말정산 대표 쪽 '달라지는 점' FAQ — 자녀세액공제·혼인세액공제 (YE-01)", () => {
-  it.each(["src/app/year-end-tax/page.tsx", "src/app/year-end-tax-settlement-2026/page.tsx"])(
+  it.each(["src/app/year-end-tax/page.tsx"])(
     "%s 접힌 FAQ 에 자녀세액공제 나이 기준과 혼인세액공제 마지막 혼인신고일",
     (file) => {
       const src = read(file);

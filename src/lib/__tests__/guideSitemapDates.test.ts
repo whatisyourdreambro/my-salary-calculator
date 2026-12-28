@@ -14,7 +14,7 @@ import { guideSupplements } from "@/lib/guides/supplements";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { GUIDE_CONTENT_REVISED_PAY_STATS, GUIDE_PAY_STATS_DAY } from "@/lib/guideContentRevisions.payStats";
 import { GUIDE_CONTENT_REVISED_REVIEW_1225, GUIDE_REVIEW_1225_DAY } from "@/lib/guideContentRevisions.review1225";
-import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_RAISE_SEASON_DAY, GUIDE_SEASON_2027_DAY } from "@/lib/guideContentRevisions.season2027";
+import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_RAISE_SEASON_DAY, GUIDE_SEASON_2027_DAY, GUIDE_EITC_DAY, GUIDE_WORDS_DAY, GUIDE_YOUTH_DAY } from "@/lib/guideContentRevisions.season2027";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 import { GUIDE_RATE_SWITCH_DAY, GUIDE_RATE_SWITCH_SLUGS } from "@/lib/guideReview20270101";
@@ -129,7 +129,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
       expect(screenRaised(slug) || getGuideContentDate(guide!) < GUIDE_FULL_REVIEW_DAY, slug).toBe(true);
-      expect([GUIDE_FULL_REVIEW_DAY, GUIDE_SEASON_2027_DAY, GUIDE_RAISE_SEASON_DAY, GUIDE_PAY_STATS_DAY].map((day) => withReview(slug, day)), slug).toContain(getGuideSitemapDate(guide!));
+      expect([GUIDE_FULL_REVIEW_DAY, GUIDE_SEASON_2027_DAY, GUIDE_RAISE_SEASON_DAY, GUIDE_PAY_STATS_DAY, GUIDE_WORDS_DAY, GUIDE_YOUTH_DAY, GUIDE_EITC_DAY].map((day) => withReview(slug, day)), slug).toContain(getGuideSitemapDate(guide!));
     }
     // 기준 글(자동 광고 확인용)은 이번에도 손대지 않았다
     expect(GUIDE_FULL_REVIEW_SLUGS.has("nurse-salary")).toBe(false);
@@ -194,16 +194,16 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "comprehensive-income-tax-2026": ["005ded4d9973b74f", "2026-11-03"],
   "coupang-fulfillment-night-pay-2026": ["c5a0167288538c1c", "2026-11-03"],
   "crypto-tax-2026": ["f37f0fcbde4e25eb", "2026-11-03"],
-  "earned-income-credit-2026": ["8a2e3aa4e20a22cc", "2026-11-03"],
+  "earned-income-credit-2026": ["d72d927ed361c2fa", "2026-12-27"],
   "energy-voucher-2026": ["54ba662cc842dafe", "2026-12-25"],
   "etf-beginner": ["02d83e22676c9dea", "2026-05-16"],
-  "financial-income-tax": ["944a9b785ee6d62d", "2026-11-03"],
+  "financial-income-tax": ["32039d2a96d709b7", "2026-12-25"], // 2026-12-27 링크 이름만 바뀜 — 날짜는 그대로
   "first-home-2026-strategy": ["30fac7642e3eae7b", "2026-12-25"],
   "four-major-insurance-complete": ["dc9f27a510e0fb2c", "2027-01-01"],
   "gap-investment-risk": ["d65abbf98c3a3bfc", "2026-11-03"],
   "health-insurance-2026-guide": ["4e29f8373682e474", "2026-12-25"],
   "hl-mando-salary-2026": ["9b6fc0e1fe90c437", "2026-12-25"],
-  "isa-account-guide": ["e2d7d468d84cc321", "2026-11-03"],
+  "isa-account-guide": ["46c76eb9a444966a", "2026-12-25"], // 2026-12-27 출처의 발표일 숫자만 바로잡음 — 날짜는 그대로
   "kai-salary-2026": ["691e4ded995b694d", "2026-11-03"],
   "minimum-wage-impact-2026": ["a1f526db18643197", "2027-01-01"],
   "n-job-tax-2026": ["2546c08b4dc0201d", "2026-11-03"],
@@ -235,7 +235,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "sk-hynix-stock-2026": ["e11ce6ebce990a3b", "2026-11-03"],
   "sk-hynix-wage-2026": ["3e51f53451ee918c", "2026-12-25"],
   "social-insurance-reduction": ["f664265068b59501", "2026-11-03"],
-  "tax-refund-mistakes-2026": ["bd9f82a311755844", "2026-12-25"],
+  "tax-refund-mistakes-2026": ["eb2599545c0354ed", "2026-12-27"],
   "temp-two-home-3year-rule-2026": ["a9bf9822802e740a", "2026-11-01"],
   "unemployment-benefits-complete": ["c190afcfa2816f40", "2027-01-01"],
   "unemployment-insurance-2026": ["8c97bf0cc9cb523e", "2026-11-03"],
@@ -275,7 +275,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "burdened-gift-strategy-2026": ["80f80d74a8a6f679", "2026-12-25"],
   "child-fund-gift-strategy-2026": ["b26ad7397c6e1866", "2026-12-25"],
   "child-gift-10year-rule-2026": ["095a752dbe97b1d8", "2026-12-25"],
-  "child-lifecycle-savings-2026": ["83d45b1290f89fc5", "2026-12-25"],
+  "child-lifecycle-savings-2026": ["2f811eecbd55c35e", "2026-12-27"],
   "family-trust-2026": ["973eb1fb69aba5d7", "2026-12-25"],
   "gift-children-with-bonus-2026": ["989cda6d3ba89315", "2026-12-25"],
   "gift-vs-transfer-asset-2026": ["f5197144ea6625b5", "2026-12-25"],
@@ -301,7 +301,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "tax-reduction-disabled-2026": ["610640184a3191e2", "2026-12-25"],
   "veteran-benefit-2026": ["029f71e99acc2bc7", "2026-12-25"],
   "youth-k-pass-mass-transit-2026": ["c5be237906e48863", "2026-12-25"],
-  "annual-leave-refund-2026": ["c6b9a6cb0bbbdc45", "2026-12-25"],
+  "annual-leave-refund-2026": ["fef68bdb47909234", "2026-12-27"],
   "business-trip-expense-tax-2026": ["95ed9086e9ba1c34", "2026-12-25"],
   "career-gap-rehire-benefit-2026": ["bc6f7768570279b8", "2026-12-25"],
   "child-tuition-tax-free-2026": ["662d309e29c49a2d", "2026-12-25"],
@@ -337,15 +337,15 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "toss-rsu-ipo-tax-2026": ["340e92462539518f", "2026-12-25"],
   "total-income-adjustment-bonus-2026": ["3c79ca45f3b11b64", "2026-12-25"],
   "credit-score-850-strategy-2026": ["06288494de8f1a8d", "2026-12-25"],
-  "internet-bank-savings-5percent-2026": ["3722a5434f9ecb49", "2026-12-25"],
+  "internet-bank-savings-5percent-2026": ["07fa6cf1898db819", "2026-12-25"],
   "newlywed-asset-tax-saving-2026": ["bcaab5697d4254f8", "2026-12-25"],
   "newlywed-didimdol-bomgijari-2026": ["72b8533564823ff1", "2026-12-25"],
   "newlywed-loan-limit-2x-2026": ["56194ee4dac9db8e", "2026-12-25"],
-  "youth-3account-combination-2026": ["89f7c3975626b116", "2026-12-25"],
+  "youth-3account-combination-2026": ["e93610600a3f6a7a", "2026-12-27"],
   "youth-housing-dream-1eok-2026": ["0fb126974cfb611b", "2026-12-25"],
   "youth-housing-dream-account-detail-2026": ["842c868d597e73f4", "2026-12-25"],
   "youth-investment-savings-tax-free-2026": ["a0d2da83cbdc697e", "2026-12-25"],
-  "youth-leap-account-2026": ["836055651f02d3e8", "2026-12-25"],
+  "youth-leap-account-2026": ["30e89656275b4440", "2026-12-27"],
   "youth-monthly-rent-support-2026": ["e50999d8bb169bc3", "2026-12-25"],
   "youth-subscription-60points-2026": ["7e7a1f0acf1c7741", "2026-12-25"],
   "cpa-salary-table-2026": ["ee44d499c5a3174d", "2026-12-25"],
@@ -355,9 +355,11 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "career-change-mid-level": ["38321672df93b6f7", "2026-12-26"],
   "industry-best-jobs-2026": ["1aec5af5383ffdfa", "2026-12-26"],
   "bonus-1eok-net-payment-2026": ["f2774dcbda1e1844", "2026-12-26"],
-  "job-change-salary-jump-2026": ["468b2d76bc5b3c3f", "2026-12-26"],
-  "salary-negotiation-real-scripts-2026": ["bf2f1b2e17ab9f3d", "2026-12-26"],
+  "job-change-salary-jump-2026": ["fcc8a491b28fb118", "2026-12-26"],
+  "salary-negotiation-real-scripts-2026": ["a10fd9b0d4260d24", "2026-12-26"],
+  "salary-negotiation-script-2026": ["6ff81b8788e98bb3", "2026-12-27"],
   "salary-negotiation-secret": ["34e90b10005192b5", "2026-12-26"],
+  "youth-jump-account-2026": ["9840a019cbf352a1", "2026-12-27"],
 };
 
 const supplementHash = (html: string) => createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);

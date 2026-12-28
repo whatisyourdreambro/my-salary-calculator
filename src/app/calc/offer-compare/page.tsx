@@ -91,8 +91,8 @@ const NEXT_LINKS = [
   },
   {
     href: "/guides/salary-negotiation-script-2026",
-    title: "연봉 협상 실전 스크립트",
-    desc: "오퍼 받은 직후 1주일 안에 쓰는 대화법",
+    title: "처우협의 메일 예시",
+    desc: "답장, 조정 요청, 수락, 거절 메일",
   },
 ];
 

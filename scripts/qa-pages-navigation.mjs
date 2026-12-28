@@ -230,7 +230,8 @@ export async function main() {
     await check('guide supplements follow in-page navigation', async () => ({ visited: await followWithinPage([
       ['/guides/nurse-salary', ['guide-supplement']],
       ['/guides', []],
-      ['/guides/salary-negotiation-script-2026', []],
+      ['/guides/salary-negotiation-script-2026', ['guide-supplement']],
+      ['/guides/bonus-tax-rate', []], // 보강 글이 없는 가이드 — 앞 글의 보강 글이 남아 있지 않아야 한다
       ['/guides/category/salary', []],
       ['/guides/unemployment-insurance-2026', ['guide-supplement']],
       ['back', []],

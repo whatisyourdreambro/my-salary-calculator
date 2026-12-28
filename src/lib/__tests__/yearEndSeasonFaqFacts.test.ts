@@ -15,7 +15,7 @@ import { DONATION_CREDIT_2026 } from "@/lib/donationCredit";
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
 
 describe("연말정산 대표 쪽 '달라지는 점' FAQ — 고향사랑 40% (YE-01)", () => {
-  it.each(["src/app/year-end-tax/page.tsx", "src/app/year-end-tax-settlement-2026/page.tsx"])(
+  it.each(["src/app/year-end-tax/page.tsx"])(
     "%s 접힌 FAQ 에 고향사랑 10만~20만원 구간 40%",
     (file) => {
       expect(read(file)).toContain("고향사랑기부금 10만원 초과 20만원 이하 구간 공제율은 2026년부터 40%입니다.");
