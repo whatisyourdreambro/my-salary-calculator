@@ -29,7 +29,7 @@ export const BONUS_SEASON_GROUPS = ["1월 말", "2월", "3~5월", "타결 뒤와
 
 /** 최근에 바뀐 다섯 줄 — 새것이 위 */
 export const BONUS_SEASON_NEWS: readonly { date: string; text: string; url: string; source: string }[] = [
-  { date: "12월 28일", text: "신한은행 노조가 성과급 520%+α 안을 투표에 부쳤고, 은행은 350%+α라고 밝혔다는 보도", url: "https://news.nate.com/view/20261228n27860", source: "이데일리 12/28" },
+  { date: "12월 28일", text: "신한은행 노조가 성과급 520%+α 안을 투표, 은행은 350%+α로 설명", url: "https://news.nate.com/view/20261228n27860", source: "이데일리 12/28" },
   { date: "12월 24일", text: "삼성전기·삼성중공업·삼성E&A 등 6곳이 한계돌파 격려금을 주기로 한 날", url: "https://v.daum.net/v/20261215162608702", source: "뉴스1 12/15" },
   { date: "12월 22일", text: "삼성전자 하반기 TAI 발표(메모리 100%, 생활가전 12.5%), OPI는 2027년 1월 말에 지급할 예정", url: "https://v.daum.net/v/20261222194005769", source: "대한경제 12/22" },
   { date: "12월 17일", text: "HD현대중공업이 비연봉제 성과급을 12월 31일에 준다는 보도", url: "https://www.etnews.com/20261217000225", source: "전자신문 12/17" },
