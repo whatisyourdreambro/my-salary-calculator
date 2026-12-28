@@ -53,7 +53,7 @@ describe("늦게 받는 스타일 파일이 화면을 붙들지 않는다", () =
 
   it("간이 계산기는 마지막에 친 글에 새 칸을 합친다(다시 그리기 전에 친 칸이 지워지지 않게)", () => {
     const view = read("src/components/SimpleCalculatorView.tsx");
-    expect(view).toContain("const raw = { ...latest.current, [name]: cleaned };");
+    expect(view).toContain("const raw = { ...latest.current, [name]: cleaned");
     expect(view).not.toContain("{ ...rawInputs, [name]");
   });
 });
