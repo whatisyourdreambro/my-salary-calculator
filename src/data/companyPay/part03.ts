@@ -170,8 +170,8 @@ export const companyPayPart03: CompanyPayPart = {
     entry: BANK_ENTRY,
     points: [
       {
-        title: "성과급 520%+α 잠정 합의",
-        text: "신한은행 노사가 2026년 임단협에서 합의한 비율입니다(12월 28일 보도, 조합원 투표 전). 150%는 12월 30일에 먼저 줍니다. 2025년 임단협에서는 350%와 네이버페이 100만 포인트였습니다.",
+        title: "성과급 노조안 520%+α, 은행은 350%+α",
+        text: "노조가 2026년 12월 28일 조합원 투표에 부친 안은 520%+α이고 150%를 12월 30일에 먼저 받는 내용입니다. 은행은 350%+α이며 더 줄 몫은 2027년 3월 결산 뒤에 정한다고 밝혔습니다.",
       },
       {
         title: "2025년에 받은 경영성과급",
@@ -182,8 +182,8 @@ export const companyPayPart03: CompanyPayPart = {
         text: "2025년 관리자 1억8,000만원, 책임자 1억3,500만원, 행원 등 6,800만원입니다. 부지점장급을 관리자로 셉니다.",
       },
       {
-        title: "2026년 임금 인상률과 받는 방식",
-        text: "잠정 합의안은 일반직과 소매서비스직 3.0%, 사무직원 3.2%입니다. 성과급 80%는 현금, 20%는 퇴직연금이나 우리사주(4년 보유)로 받습니다.",
+        title: "2026년 임단협 노조안",
+        text: "임금은 일반직과 소매서비스직 3.0%, 사무직원 3.2% 인상입니다. 성과급 80%는 현금, 20%는 퇴직연금이나 우리사주(4년 보유)로 받습니다.",
       },
       {
         title: "희망퇴직금",
@@ -194,7 +194,7 @@ export const companyPayPart03: CompanyPayPart = {
       { label: "연합뉴스 2026-02-01", url: "https://www.yna.co.kr/view/AKR20260131046200002" },
       { label: "은행연합회 2025년 경영현황 보고서", url: KFB_REPORT_URL },
       { label: "은행연합회 지배구조공시 2026-04-15", url: "https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6156" },
-      { label: "스마트비즈 2026-12-28", url: "https://news.nate.com/view/20261228n12457" },
+      { label: "이데일리 2026-12-28", url: "https://news.nate.com/view/20261228n27860" },
       { label: "연합뉴스 2026-12-11", url: "https://www.yna.co.kr/view/AKR20261211132000002" },
     ],
     below: {
