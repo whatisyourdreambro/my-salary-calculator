@@ -12,6 +12,12 @@ export interface LiveOffers {
   problem: string | null;
 }
 
+/** 화면에 적힌 이름 — 비워 두었으면 차례 */
+export const offerName = (offers: readonly OfferInput[], id: number) => {
+  const index = offers.findIndex((offer) => offer.id === id);
+  return offers[index]?.companyName.trim() || `오퍼 ${index + 1}`;
+};
+
 const filled = (offer: OfferInput) => Number(offer.salary.replace(/,/g, "")) > 0;
 
 /** 아직 연봉을 넣지 않은 첫 오퍼의 차례. 다 넣었으면 -1 */
@@ -24,7 +30,7 @@ export function liveOffers(offers: OfferInput[], settings: OfferSettings): LiveO
     // 하나만 넣었을 때도 같은 엔진의 값을 보인다 — 같은 오퍼를 두 번 넣고 하나를 읽는다
     const one = compareOffers([offer, { ...offer, id: -1 }], settings);
     if (one.ok) return one.comparison.results.find((result) => result.id === offer.id) ?? null;
-    problem ??= one.error.replace(/^1번째 오퍼/, `오퍼 ${offers.indexOf(offer) + 1}`);
+    problem ??= one.error.replace(/^1번째 오퍼/, offerName(offers, offer.id));
     return null;
   });
   if (rows.some((row) => !row)) return { rows, comparison: null, problem };

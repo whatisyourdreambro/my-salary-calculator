@@ -7,7 +7,7 @@ import { useEffect, useReducer, useRef, useState, type CSSProperties } from "rea
 import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
 import { initialOfferComparisonState, offerComparisonReducer, explainOfferDifference } from "@/lib/offerComparison";
-import { firstEmpty, gapWords, leadOf, liveOffers, type LiveOffers } from "@/lib/offerLive";
+import { firstEmpty, gapWords, leadOf, liveOffers, offerName, type LiveOffers } from "@/lib/offerLive";
 import { takeOfferNames } from "@/lib/offerNames";
 import { trackOfferCompareComplete, trackOfferCompareExplanationView } from "@/lib/analytics";
 import { consumeOfferComparisonHandoff, type OfferComparisonConditions } from "@/lib/offerComparisonHandoff";
@@ -72,6 +72,8 @@ export default function SalaryComparator() {
     return () => clearTimeout(timer);
   }, [offers, settings]);
   useEffect(() => { setShareMessage(""); }, [comparison]);
+  // 무엇이든 고치면 앞의 말은 거둔다
+  useEffect(() => { setAsk(now => (now.text ? { ...now, text: "" } : now)); }, [offers, settings]);
 
   const salaryField = (offerId: number) => document.getElementById(`${id}-salary-${offerId}`);
   /** 새 오퍼 칸은 단추 위쪽에 생긴다 — 그 칸으로 데려가 바로 치게 한다(휴대폰 자판은 누른 그 순간에 부른 focus 에만 열린다) */
@@ -86,7 +88,7 @@ export default function SalaryComparator() {
     // 빈 오퍼가 있으면 그 칸으로 데려간다 — 휴대폰 자판의 "완료"로도 다음 칸에 간다
     const empty = firstEmpty(offers);
     if (empty >= 0) {
-      say(`오퍼 ${empty + 1}의 연봉을 넣어 주세요.`);
+      say(`${offerName(offers, offers[empty].id)} 연봉을 넣어 주세요.`);
       salaryField(offers[empty].id)?.focus();
       return;
     }
@@ -142,7 +144,7 @@ export default function SalaryComparator() {
   const displayName = (offerId: number, name: string) => anonymousNames
     ? `오퍼 ${String.fromCharCode(65 + offers.findIndex(offer => offer.id === offerId))}` : name;
   const rowOf = (offerId: number) => live.rows.find(row => row?.id === offerId) ?? null;
-  const nameOf = (offerId: number) => { const index = offers.findIndex(offer => offer.id === offerId); return offers[index]?.companyName.trim() || `오퍼 ${index + 1}`; };
+  const nameOf = (offerId: number) => offerName(offers, offerId);
   const lead = leadOf(live.rows);
   const only = live.rows.filter(row => row).length === 1 ? live.rows.find(row => row) : null;
   const most = Math.max(...live.rows.map(row => row?.monthlyNet ?? 0));
@@ -191,7 +193,7 @@ export default function SalaryComparator() {
               </div>
               <div className="space-y-6">
                 <WonField id={`${id}-salary-${offer.id}`} label="연봉" name={`오퍼 ${index + 1} 계약 연봉 (세전)`} value={offer.salary} strong tight above max={200_000_000} step={1_000_000}
-                  onChange={value => { setAsk(now => ({ ...now, text: "" })); dispatch({ type: "offer", id: offer.id, field: "salary", value }); }} />
+                  onChange={value => dispatch({ type: "offer", id: offer.id, field: "salary", value })} />
                 <div className="grid grid-cols-1 gap-x-3 gap-y-6 sm:grid-cols-2">
                   <WonField id={`${id}-bonus-${offer.id}`} label="성과급" name={`오퍼 ${index + 1} 추가 성과급 (연)`} value={offer.bonus} tight above max={100_000_000} step={1_000_000}
                     onChange={value => dispatch({ type: "offer", id: offer.id, field: "bonus", value })} />
@@ -214,12 +216,12 @@ export default function SalaryComparator() {
           </p>
           <p role="status" className="sr-only">{`${answer.name ?? ""}${answer.text}${answer.won === undefined ? "" : `${formatNumber(answer.won)}원${answer.tail}`}`}</p>
           <ul className="space-y-1.5">
-            {offers.map((offer, index) => {
+            {offers.map(offer => {
               const row = rowOf(offer.id);
               return (
                 <li key={offer.id} className="ms-lane" data-ahead={row && row.monthlyNet === most ? "" : undefined} style={{ "--v": row ? (row.monthlyNet / most).toFixed(4) : 0 } as CSSProperties}>
                   <i aria-hidden="true" />
-                  <span className="min-w-0 truncate text-sm font-semibold">{offer.companyName.trim() || `오퍼 ${index + 1}`}</span>
+                  <span className="min-w-0 truncate text-sm font-semibold">{nameOf(offer.id)}</span>
                   {row ? <span className="shrink-0 whitespace-nowrap text-[15px] font-bold tabular-nums">월 <AnimatedNumber value={row.monthlyNet} suffix="원" /></span>
                     : <button type="button" onClick={() => salaryField(offer.id)?.focus()} className="-mr-3 inline-flex min-h-11 shrink-0 items-center px-3 text-[13px] font-semibold text-link">연봉 넣기</button>}
                 </li>

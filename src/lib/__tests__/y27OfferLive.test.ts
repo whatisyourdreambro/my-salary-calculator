@@ -46,7 +46,8 @@ describe("넣는 대로 보이는 답", () => {
   it("셀 수 없으면 어느 오퍼 때문인지 말한다", () => {
     const live = liveOffers([offer(1, "42,000,000"), offer(2, "4,200")], settings);
     expect(live.rows[1]).toBeNull();
-    expect(live.problem).toMatch(/^오퍼 2의 /);
+    expect(live.problem).toMatch(/^B 회사의 /);
+    expect(liveOffers([offer(1, "42,000,000"), offer(2, "4,200", { companyName: " " })], settings).problem).toMatch(/^오퍼 2의 /);
     // 가족 수가 어긋나면 오퍼 탓으로 돌리지 않는다
     expect(liveOffers([offer(1, "42,000,000"), offer(2, "45,000,000")], { ...settings, children: 2 }).problem).toMatch(/^공통 조건/);
   });
