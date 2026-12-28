@@ -59,10 +59,10 @@ export default function DividendTaxPage() {
         <div className="bg-white border border-canvas rounded-2xl p-6 sm:p-8 mb-6 shadow-sm space-y-5">
           <div className="grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2">
             <div>
-              <WonField id="dividend-tax-dividend" label="연간 배당소득 (원)" value={grouped(dividend)} onChange={(v) => setDividend(digits(v))} max={100_000_000} step={1_000_000} />
+              <WonField id="dividend-tax-dividend" label="연간 배당소득 (원)" value={grouped(dividend)} onChange={(v) => setDividend(digits(v))} max={100_000_000} step={1_000_000} shortTo={100_000_000} />
             </div>
             <div>
-              <WonField id="dividend-tax-interest" label="연간 이자소득 (원)" value={grouped(interest)} onChange={(v) => setInterest(digits(v))} max={100_000_000} step={1_000_000} />
+              <WonField id="dividend-tax-interest" label="연간 이자소득 (원)" value={grouped(interest)} onChange={(v) => setInterest(digits(v))} max={100_000_000} step={1_000_000} shortTo={100_000_000} />
             </div>
           </div>
           <div>
