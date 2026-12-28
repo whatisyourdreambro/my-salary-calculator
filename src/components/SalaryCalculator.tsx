@@ -471,7 +471,7 @@ export default function SalaryCalculator() {
 
  {incomeType === "regular" && (
  <>
- <div className="grid grid-cols-2 gap-2">
+ <div className="ms-big-one grid grid-cols-2 gap-2">
  <div role="group" aria-label="급여 기준" className="flex h-[46px] rounded-xl bg-canvas-dark p-px">
  {(["annual", "monthly"] as const).map((basis) => (
  <button

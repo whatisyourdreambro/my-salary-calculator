@@ -129,7 +129,7 @@ export default function SimulatorPage() {
  <div className="flex-1 w-full" aria-hidden="true" />
 
  {/* 금액은 어느 폭에서도 한 줄(종전에는 '원'만 다음 줄로 떨어졌다). 칸 아래 막대는 두 금액을 견준 길이이고, 슬라이더를 밀면 함께 미끄러진다 */}
- <div className="grid grid-cols-2 gap-3 sm:gap-4">
+ <div className="ms-big-one grid grid-cols-2 gap-3 sm:gap-4">
  <div className="relative overflow-hidden p-3 sm:p-4 bg-primary/10 border border-primary/20 rounded-2xl text-center">
  <span className="ms-fill absolute inset-x-0 bottom-0 block h-1.5 bg-primary" style={fill(smeNet / top)} />
  <div className="text-sm text-primary font-bold mb-1">David (중소기업)</div>

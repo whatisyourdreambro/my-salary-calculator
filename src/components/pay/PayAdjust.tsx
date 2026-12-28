@@ -28,7 +28,7 @@ export default function PayAdjust({ annual, net }: { annual: number; net: number
 
   return (
     <div ref={box} className="mt-3 rounded-xl bg-secondary/60 px-4">
-      <p className="flex h-9 items-center justify-between gap-2 whitespace-nowrap border-b border-border text-[13px]">
+      <p className="ms-big-free ms-big-wrap ms-big-lines flex h-9 items-center justify-between gap-2 whitespace-nowrap border-b border-border text-[13px]">
         <span className="font-medium text-muted-foreground">{gain ? "혼자일 때보다" : "가족이 더 있나요?"}{gain !== 0 && <b className="ml-1 text-link">{gain > 0 ? "+" : "−"}{Math.abs(gain).toLocaleString("ko-KR")}원</b>}</span>
         <span aria-hidden="true" className="font-bold tabular-nums text-foreground"><AnimatedNumber value={now} prefix="월 " suffix="원" /></span>
       </p>

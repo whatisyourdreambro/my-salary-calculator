@@ -573,7 +573,7 @@ export default async function ComparePage({ params: pendingParams }: Props) {
           </h2>
           {/* 금액은 한 줄 — 금액 자릿수가 바뀌어도 줄이 늘어 아래 광고가 내려가지 않는다(2026-12-25) */}
           {/* 줄마다 두 회사의 막대가 가운데에서 바깥으로 달린다. 첫 화면에 걸치는 표라 처음 그림부터 움직이고("load"), 아래에서 올라오면 그때 한 번 */}
-          <div role="table" aria-label="직급별 영끌 연봉 비교표" data-ms-still="" className="overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
+          <div role="table" aria-label="직급별 영끌 연봉 비교표" data-ms-still="" className="ms-big-cells overflow-hidden rounded-2xl border border-canvas-200 dark:border-canvas-700">
             <div role="row" data-ms-scene="load" className="grid grid-cols-3 bg-canvas-50 dark:bg-canvas-800 text-xs font-bold text-muted-blue dark:text-canvas-300">
               <div role="columnheader" className="px-3 py-3">직급</div>
               {[a, b].map((c) => (
