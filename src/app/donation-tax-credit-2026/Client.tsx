@@ -98,6 +98,7 @@ export default function DonationTaxCreditClient() {
           </label>
           <NumberInput
             id="dtc-salary"
+            manwonTo={1_000_000_000}
             type="number"
             value={grossSalary}
             onChange={(e) => setGrossSalary(Math.max(0, Number(e.target.value) || 0))}
@@ -124,6 +125,7 @@ export default function DonationTaxCreditClient() {
               </label>
               <NumberInput
                 id={`dtc-${f.key}`}
+                manwonTo={1_000_000_000}
                 type="number"
                 value={amounts[f.key]}
                 onChange={(e) => setAmount(f.key, Number(e.target.value))}

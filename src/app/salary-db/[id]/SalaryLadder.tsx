@@ -105,10 +105,10 @@ export default function SalaryLadder({ steps }: { steps: LadderStep[] }) {
         className="absolute -right-2 -top-[60px] inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-full px-2.5 text-[13px] font-semibold text-link aria-pressed:bg-accent"
       >
         <UserRound className="h-4 w-4" aria-hidden="true" />
-        <span className="max-[359px]:sr-only">나와 비교</span>
+        <span className="ms-ladder-mine max-[359px]:sr-only">나와 비교</span>
       </button>
 
-      <div className="relative h-[92px] shrink-0 rounded-xl bg-accent px-3 py-2.5">
+      <div className="ms-ladder-panel relative h-[92px] shrink-0 rounded-xl bg-accent px-3 py-2.5">
         {panel === "ask" ? (
           <form onSubmit={submit} noValidate>
             <label htmlFor="ladder-mine" className="block text-[13px] leading-5 text-foreground">
@@ -196,7 +196,7 @@ export default function SalaryLadder({ steps }: { steps: LadderStep[] }) {
             <span className="ms-ladder-plot relative block w-full min-h-0 flex-1">
               <span className="absolute inset-x-0 bottom-0 block" style={{ height: `${(heights[i] * ROOM).toFixed(1)}%`, "--ms-i": i } as CSSProperties} data-ms-climb="">
                 <span className="ms-ladder-lift absolute inset-0 block">
-                  <span className="absolute inset-x-[-8px] bottom-full pb-1 text-center text-xs font-semibold tabular-nums text-muted-foreground group-aria-pressed:font-bold group-aria-pressed:text-link sm:text-sm">
+                  <span className="ms-ladder-tag absolute inset-x-[-8px] bottom-full pb-1 text-center text-xs font-semibold tabular-nums text-muted-foreground group-aria-pressed:font-bold group-aria-pressed:text-link sm:text-sm">
                     {ladderLabel(totals[i])}
                   </span>
                   <span className="ms-ladder-bar absolute inset-x-0 -bottom-8 top-0 mx-auto block max-w-[72px] overflow-hidden firm-rounded-t-10px">
@@ -206,7 +206,7 @@ export default function SalaryLadder({ steps }: { steps: LadderStep[] }) {
                 </span>
               </span>
             </span>
-            <span className="relative block h-6 w-full truncate border-t border-border bg-card pt-1 text-center text-[13px] leading-5 text-muted-foreground group-aria-pressed:font-bold group-aria-pressed:text-foreground">
+            <span className="ms-ladder-name relative block h-6 w-full truncate border-t border-border bg-card pt-1 text-center text-[13px] leading-5 text-muted-foreground group-aria-pressed:font-bold group-aria-pressed:text-foreground">
               {item.name}
             </span>
           </button>

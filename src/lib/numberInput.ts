@@ -50,6 +50,15 @@ export function equivalentNumberDraft(external: string, emitted: string): boolea
   return Number(left) === Number(right);
 }
 
+/**
+ * 큰 금액 칸에 짧게 친 숫자의 뜻 — 연봉 칸의 "9500" 은 9,500원이 아니라 9,500만원이다. 다섯 자리까지만 보고,
+ * 그 뜻이 most(원)를 넘거나 다른 글이면 빈 글이다. "만"·"천" 을 붙여 적은 글은 parseMoney.ts 가 읽는다.
+ */
+export function shortManwon(raw: string, most: number): string {
+  const won = /^[1-9]\d{0,4}$/.test(raw) ? Number(raw) * 10_000 : 0;
+  return won && won <= most ? String(won) : "";
+}
+
 export function numberCaretPosition(before: string, position: number, after: string): number {
   const units = before.slice(0, position).replace(/[,\s]/g, "").length;
   if (units === 0) return 0;

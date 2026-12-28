@@ -65,6 +65,7 @@ export default function SalaryRaiseClient() {
           <div className="relative">
             <NumberInput
               id="current-salary"
+              manwonTo={1_000_000_000}
               type="text"
               inputMode="numeric"
               value={currentFmt}
@@ -97,7 +98,7 @@ export default function SalaryRaiseClient() {
                     className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-colors ${
                       active
                         ? "bg-electric text-white"
-                        : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
+                        : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-accent hover:text-link"
                     }`}
                   >
                     {(v / 10000).toLocaleString("ko-KR")}만
@@ -136,7 +137,7 @@ export default function SalaryRaiseClient() {
                   className={`text-[10px] font-bold px-2.5 py-1 rounded-full transition-colors ${
                     active
                       ? "bg-electric text-white"
-                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
+                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-accent hover:text-link"
                   }`}
                 >
                   +{v}%

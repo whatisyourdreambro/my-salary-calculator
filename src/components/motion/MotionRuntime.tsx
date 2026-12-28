@@ -7,6 +7,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { markBigText } from "@/lib/bigText";
 import { lateStyles } from "@/lib/lateStyles";
 import { whenIdle } from "@/lib/whenIdle";
 
@@ -20,6 +21,7 @@ function motionAllowed(): boolean {
 }
 
 function start() {
+  if (!asked) markBigText();
   lateStyles();
   if (asked || !motionAllowed()) return;
   asked = true;

@@ -17,7 +17,8 @@ import {
  Zap,
  Car,
  TrendingUp,
- ArrowRight
+ ArrowRight,
+ ShieldCheck
 } from "lucide-react";
 import ShareButtons from "@/components/ShareButtons";
 import FavoritesButton from "@/components/FavoritesButton";
@@ -31,10 +32,6 @@ const REMOTE_LABEL_KO: Record<CompanyProfile["workLife"]["remoteWork"]["policy"]
  hybrid: "혼합형",
  remote: "재택",
 };
-
-/** 360~447px: 즐겨찾기를 공유 단추와 같은 44px 동그라미로(글자는 화면 읽기 도구가 그대로 읽는다) */
-const STAR_ONLY =
- "firm-min-360px-max-447px-h min-[360px]:max-[447px]:gap-0";
 
 export default function CompanyDetailClient({ company, numbers, summary, publicCards, entryHref, bonusHref }: {
  company: BodyCompany;
@@ -57,7 +54,7 @@ export default function CompanyDetailClient({ company, numbers, summary, publicC
  <main className="w-full min-h-screen bg-background pb-20">
  {/* Hero Header */}
  <header className="border-b border-border bg-card py-8 firm-py-12">
- <div className="ms-page flex flex-col items-start gap-5 md:flex-row md:gap-6">
+ <div className="ms-page relative flex flex-col items-start gap-5 md:flex-row md:gap-6">
  <div data-ms-enter="pop" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border bg-secondary text-2xl font-bold text-link" aria-hidden="true">
  {company.name.ko.slice(0, 1)}
  </div>
@@ -73,17 +70,17 @@ export default function CompanyDetailClient({ company, numbers, summary, publicC
  </div>
  <p className="ms-description max-w-3xl">{company.description}</p>
  <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">공시 자료와 머니샐러리 DB의 추정값을 구분해 확인하세요. 회사 평균과 개인의 계약 연봉은 다를 수 있습니다.</p>
- {/* 공유와 즐겨찾기를 한 줄에 — 네 칸의 금액이 58px 위로 올라온다(2026-12-27). 공유 단추는 브라우저에 따라 넷이나 다섯이고(네이버 앱은 다섯)
-     하이드레이션 뒤에 정해진다 → 줄이 바뀌지 않게 폭으로만 나눈다: 360px 부터 한 줄(별 단추만), 448px 부터 글자까지, 그보다 좁으면 종전 두 줄 */}
- <div className="mt-6 flex flex-col items-start gap-4 min-[360px]:flex-row min-[360px]:gap-3">
+ </div>
+ {/* 공유와 즐겨찾기는 첫 줄의 오른쪽 빈자리에 — 이 쪽에 온 사람이 묻는 금액 네 칸이 68px 위로 올라와 작은 휴대폰에서도 첫 화면에 든다(2026-12-28).
+     카카오톡·주소 복사까지 있는 줄은 마지막 광고 아래(AutoShareSection)에 있다 */}
+ <div className="absolute right-[var(--page-gutter)] top-1.5 flex items-center gap-2 md:top-0">
  <ShareButtons
+ variant="compact"
  title={`${company.name.ko} 연봉 및 기업 정보 | Moneysalary`}
  description={`${company.name.ko}의 신입 초봉, 평균 연봉, 복지 정보를 확인하세요.`}
- className="min-w-0 justify-start"
  />
  {/* 재방문 루프 — 회사 페이지가 즐겨찾기 효과 최대 지점 ("{회사명} 연봉" 재검색 대체) */}
- <FavoritesButton title={`${company.name.ko} 연봉`} className={STAR_ONLY} />
- </div>
+ <FavoritesButton variant="icon" title={`${company.name.ko} 연봉`} className="flex items-center justify-center border border-canvas bg-canvas-dark" />
  </div>
  </div>
  </header>
@@ -99,23 +96,24 @@ export default function CompanyDetailClient({ company, numbers, summary, publicC
  icon={DollarSign}
  label="신입 총보상 추정"
  value={formatManwonShort((company.salary.entry.base + (company.salary.entry.incentive.avgAmount || 0)) / 10000)}
- sub={entryHref ? `세후 월 약 ${Math.round(monthlyNetIncome / 10_000).toLocaleString("ko-KR")}만원 보기` : "기본급 + 평균 인센티브 추정"}
+ sub={entryHref ? `세후 월 약 ${Math.round(monthlyNetIncome / 10_000).toLocaleString("ko-KR")}만원` : "기본급 + 평균 인센티브 추정"}
  color="text-primary"
  href={entryHref}
+ go={Boolean(entryHref)}
  />
+ {/* 공시된 평균이 있으면 추정 옆에 바로 — 종전에는 이 숫자가 광고 둘을 지나 다섯 화면 아래에만 있었다(2026-12-28).
+     문화 참고 점수는 아래 '조직 문화' 카드로 갔다. 공시가 없는 회사는 종전 칸 그대로다 */}
+ {numbers.average ? (
+ <StatCard icon={ShieldCheck} label="직원 평균 연봉" value={formatManwonShort(numbers.average.manwon)} sub={numbers.average.basis} color="text-primary" />
+ ) : (
+ <StatCard icon={Trophy} label="문화 참고 지표" value={`${company.culture.score}/10`} sub="참고용 추정값" color="text-primary" />
+ )}
  <StatCard
  icon={Clock}
  label="참고 근무 시간"
  value={`${company.workLife.weeklyHours.real}시간`}
- sub={`참고값 · 계약 ${company.workLife.weeklyHours.contract}시간 대비`}
+ sub={`계약 ${company.workLife.weeklyHours.contract}시간 대비`}
  color="text-electric"
- />
- <StatCard
- icon={Trophy}
- label="문화 참고 지표"
- value={`${company.culture.score}/10`}
- sub="참고용 추정값"
- color="text-primary"
  />
  <StatCard
  icon={Zap}
@@ -152,8 +150,10 @@ export default function CompanyDetailClient({ company, numbers, summary, publicC
  <div className="h-[300px] w-full">
  <SalaryLadder steps={numbers.ladder} />
  </div>
- <p className="text-sm text-muted-foreground mt-4 text-center">
+ {/* 견줄 회사를 고르는 쪽으로 — 이 회사를 고른 채로 연다. 종전 한 줄(20px)의 오른쪽 빈자리다(아래에 광고가 있다) */}
+ <p className="firm-ladder-foot mt-4 text-sm text-muted-foreground">
  {publicCards ? "* 신입·임원은 공시, 나머지는 추정치입니다." : "* 기본급 + 성과급 평균 추정치입니다."}
+ <Link href={`/company/compare#${company.id}`} className="-my-3 inline-flex min-h-11 shrink-0 items-center gap-1 rounded-lg font-semibold text-link">다른 회사와 비교<ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
  </p>
  </section>
 
@@ -204,7 +204,7 @@ export default function CompanyDetailClient({ company, numbers, summary, publicC
 
  <div className="space-y-4">
  <div>
- <p className="text-sm text-muted-foreground mb-1">근무 형태</p>
+ <p className="flex justify-between gap-2 text-sm text-muted-foreground mb-1">근무 형태{numbers.average && <span>문화 참고 점수 <b className="font-semibold tabular-nums text-foreground">{company.culture.score}/10</b></span>}</p>
  <div className="flex items-center gap-2">
  <span className={`shrink-0 whitespace-nowrap px-2 py-1 rounded text-xs font-bold ${company.workLife.remoteWork.policy === 'remote' ? 'bg-primary/5 text-primary' :
  company.workLife.remoteWork.policy === 'hybrid' ? 'bg-canvas-dark text-electric' :
@@ -288,7 +288,7 @@ function YearBar({ months }: { months: number }) {
  );
 }
 
-function StatCard({ icon: Icon, label, value, sub, color, href, arrow }: {
+function StatCard({ icon: Icon, label, value, sub, color, href, arrow, go }: {
  icon: React.ElementType;
  label: string;
  value: string;
@@ -297,18 +297,21 @@ function StatCard({ icon: Icon, label, value, sub, color, href, arrow }: {
  href?: string;
  /** 누를 수 있는 칸이라는 표시 — 글자가 두 줄이 되지 않는 폭에서만 */
  arrow?: boolean;
+ /** 아래 글이 링크의 이름이다 — 뒤에 "보기"를 붙인다 */
+ go?: boolean;
 }) {
  const body = (
  <>
  <div className="mb-1.5 flex items-center gap-1.5 sm:mb-2 sm:gap-3">
- <div className={`shrink-0 rounded-lg sm:bg-secondary sm:p-2 ${color}`}>
+ <div className={`shrink-0 rounded-lg max-[359px]:hidden sm:bg-secondary sm:p-2 ${color}`}>
  <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
  </div>
  <span className="text-[13px] font-medium leading-5 text-muted-foreground sm:text-sm">{label}</span>
  {href && arrow && <ArrowRight className="ml-auto hidden h-3.5 w-3.5 shrink-0 text-link min-[390px]:block md:hidden lg:block" aria-hidden="true" />}
  </div>
  <p data-ms-count="" className="text-xl font-black tracking-tight sm:text-2xl">{value}</p>
- <p className={href && !arrow ? "mt-1 text-xs text-link" : "text-xs text-muted-foreground mt-1"}>{sub}</p>
+ {/* 가장 좁은 휴대폰에서는 "보기"를 화면에서만 뺀다 — 두 글자가 한 줄을 더 쓰지 않게 */}
+ <p className={href && !arrow ? "mt-1 text-xs text-link" : "text-xs text-muted-foreground mt-1"}>{go ? <>{sub}<span className="max-[359px]:sr-only"> 보기</span></> : sub}</p>
  </>
  );
  return href ? (

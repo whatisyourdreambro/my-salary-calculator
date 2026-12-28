@@ -51,6 +51,7 @@ export default function CurrencyInput({
  const selectId = useId();
  const descriptionId = description ? `${inputId}-description` : undefined;
 
+ const inWon = !selectedCurrency || selectedCurrency === "KRW";
  const symbol =
  currencies?.find((c) => c.id === selectedCurrency)?.symbol || "원";
 
@@ -103,7 +104,8 @@ export default function CurrencyInput({
  inputMode="numeric"
  value={value}
  onChange={handleChange}
- readText={!selectedCurrency || selectedCurrency === "KRW" ? readWon : undefined}
+ readText={inWon ? readWon : undefined}
+ manwonTo={inWon ? Math.max(...quickAmounts) * 100 : undefined}
  aria-label={label}
  aria-describedby={descriptionId}
  className={cn(
@@ -131,7 +133,7 @@ export default function CurrencyInput({
  key={`add-${amount}`}
  type="button"
  onClick={() => handleAmountChange(amount)}
- aria-label={`${label} ${inShort(amount)}${!selectedCurrency || selectedCurrency === "KRW" ? "원" : ` ${selectedCurrency}`} 추가`}
+ aria-label={`${label} ${inShort(amount)}${inWon ? "원" : ` ${selectedCurrency}`} 추가`}
  className="ms-button ms-button-secondary text-sm"
  >
  +{inShort(amount)}

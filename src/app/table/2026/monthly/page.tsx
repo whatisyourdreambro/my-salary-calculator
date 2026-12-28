@@ -182,7 +182,7 @@ function MonthlyTable() {
  className="text-center p-4 rounded-xl bg-secondary"
  >
  <div className="text-xs font-bold text-faint-blue mb-1">{item.label}</div>
- <div className="text-lg font-black text-electric">세후 {item.monthly}</div>
+ <div className="break-keep text-lg font-black text-electric">세후 {item.monthly}</div>
  </div>
  ))}
  </div>

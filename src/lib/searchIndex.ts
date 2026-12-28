@@ -96,9 +96,9 @@ const seasonPages: SearchEntry[] = [
  { title: "기부금 세액공제 계산기", href: "/donation-tax-credit-2026", category: "계산기", description: "정치자금·고향사랑 전액공제·종교 10% 한도·10년 이월", priority: 1 },
  { title: "부양가족 인적공제 판정기", href: "/calc/dependent-check", category: "계산기", description: "부모님·형제 기본공제 150만원 가능 여부 즉시 판정", priority: 1 },
  { title: "건강보험 피부양자 자격 판정기", href: "/health-insurance-dependent", category: "계산기", description: "소득 2,000만·재산 5.4억 기준 유지/탈락 판정", priority: 1 },
- { title: "희망퇴직 위로금 실수령 계산기", href: "/calc/voluntary-retirement", category: "계산기", description: "위로금+퇴직금 합산 퇴직소득세·실수령 즉시 계산", priority: 1 },
+ { title: "희망퇴직 위로금 실수령 계산기", href: "/calc/voluntary-retirement", category: "계산기", description: "위로금+퇴직금 합산 퇴직소득세·실수령 즉시 계산", priority: 1, keywords: "명예퇴직|명퇴|명예퇴직금|희망퇴직금|퇴직 위로금" },
  { title: "중소기업 취업자 소득세 감면 계산기", href: "/calc/smb-income-tax-break", category: "계산기", description: "청년 90%·5년 절감액 — 경정청구 소급까지", priority: 2 },
- { title: "이직 오퍼 실수령 비교", href: "/calc/offer-compare", category: "계산기", description: "오퍼 최대 10개 세후 월 실수령 순위 비교", priority: 2 },
+ { title: "이직 오퍼 실수령 비교", href: "/calc/offer-compare", category: "계산기", description: "오퍼 최대 10개 세후 월 실수령 순위 비교", priority: 2, keywords: "연봉 두 개 비교|이직 연봉 비교|오퍼 두 개|처우 비교" },
  { title: "2027 4대보험 요율표", href: "/social-insurance-rates-2027", category: "시즌", description: "국민연금 10% 확정 — 내 월급 공제 변화", priority: 2 },
  // 2026-09-02 전면 최적화 (운영자 지시) — 헤더 검색 미등재 갭: 9월 시즌·연말정산 허브·전용 계산기 페이지 (제목·설명은 각 페이지 메타 기준)
  { title: "추석 상여금 2026 — 평균 지급액·세금 총정리", href: "/chuseok-bonus-2026", category: "시즌", description: "기업 규모별 평균·지급 의무·떡값 과세·연휴 근무수당", priority: 2 },
@@ -125,6 +125,8 @@ const seasonPages: SearchEntry[] = [
 ];
 
 const toolPages: SearchEntry[] = [
+ // 2026-12-28 — "회사 비교"·"연봉 비교"로 찾으면 대출·휴가 계산기만 나왔다. 회사 이름 둘을 나란히 치면 searchEngine.ts 가 이 쪽으로 잇는다
+ { title: "회사 연봉 비교", href: "/company/compare", category: "도구", description: "430곳 가운데 두 곳의 직급별 연봉과 세후 월급", priority: 1, keywords: "회사 비교|기업 비교|연봉 비교|두 회사 비교|회사별 연봉 비교|기업 연봉 비교|회사 고르기|어느 회사" },
  { title: "내 돈 체크 · 직장인 금융 체크리스트", href: "/money-check", category: "도구", description: "월급·절세·이직·주거·저축·가족 상황별 계산기와 가이드, 확인한 항목 저장", priority: 1 },
  { title: "실시간 월급 시계 · 오늘 번 돈", href: "/work-clock", category: "도구", description: "연봉·시급 실시간 수입, 출퇴근·휴게·화장실 기록, 세후 추정·주휴수당·월별 근무 기록", priority: 1 },
  { title: "주택담보대출 계산", href: "/home-loan", category: "도구", description: "대출금·금리·기간별 월 상환액과 총 이자" },

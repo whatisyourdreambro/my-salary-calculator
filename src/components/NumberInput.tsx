@@ -1,7 +1,10 @@
 "use client";
 
 import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type InputHTMLAttributes, type SyntheticEvent } from "react";
-import { deleteNumberAtSeparator, equivalentNumberDraft, formatNumberDraft, normalizeNumberDraft, numberCaretPosition, numberDraftValue, numberInputDraft } from "@/lib/numberInput";
+import { deleteNumberAtSeparator, equivalentNumberDraft, formatNumberDraft, normalizeNumberDraft, numberCaretPosition, numberDraftValue, numberInputDraft, shortManwon } from "@/lib/numberInput";
+
+/** 짧게 친 금액을 만원으로 읽기까지 기다리는 시간 — 여덟 자리를 이어서 치는 사람의 손보다 길다 */
+const SHORT_WAIT = 450;
 
 export interface NumberInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   type?: "text" | "number";
@@ -10,11 +13,15 @@ export interface NumberInputProps extends Omit<InputHTMLAttributes<HTMLInputElem
   onValueChange?: (rawValue: string) => void;
   /** "5천"·"1억2천" 처럼 글로 적은 금액을 숫자로 읽는다. 없으면 종전대로 숫자만 받는다. 적은 글은 칸을 떠날 때까지 그대로 보인다 */
   readText?: (text: string) => string | null;
+  /**
+   * 연봉·대출처럼 큰 금액 칸 — 숫자를 다섯 자리 안쪽으로 치고 멈추거나 칸을 떠나면 만원으로 읽는다("9500" → 95,000,000).
+   * 값은 이렇게 읽은 뜻의 위 끝(원). 읽기 전에는 부모에게 알리지 않는다: "9,500원"으로 셈한 답이 스쳐 가지 않게.
+   */
+  manwonTo?: number;
 }
 
 /** Keep the DOM grouped while existing Number(event.target.value) consumers receive raw digits. */
-function numericEvent<T extends SyntheticEvent<HTMLInputElement>>(event: T, raw: string): T {
-  const input = event.currentTarget;
+function numericEvent<T extends SyntheticEvent<HTMLInputElement>>(event: T, raw: string, input: HTMLInputElement = event.currentTarget): T {
   const target = new Proxy(input, {
     get(element, key) {
       if (key === "value") return numberDraftValue(raw);
@@ -44,7 +51,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
   value, defaultValue, onChange, onInput, onBlur, onFocus, onKeyDown,
   onCompositionStart, onCompositionEnd, onValueChange, type = "text", inputMode,
   allowDecimal = type === "number" || inputMode !== "numeric", allowNegative: negativeOption,
-  min, max, step, maxLength, className, readText, ...props
+  min, max, step, maxLength, className, readText, manwonTo, ...props
 }, forwardedRef) {
   const external = numberInputDraft(value);
   const allowNegative = negativeOption ?? (type === "number" || inputMode !== "numeric" || (min !== undefined && Number(min) < 0));
@@ -59,6 +66,11 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
   const selection = useRef<{ start: number; end: number } | null>(null);
   const currentDraft = useRef(draft);
   currentDraft.current = draft;
+  /** 짧게 친 채 멈추기를 기다리는 금액 */
+  const held = useRef<{ won: string; event: SyntheticEvent<HTMLInputElement>; timer: ReturnType<typeof setTimeout> } | null>(null);
+  const report = useRef({ onChange, onValueChange });
+  report.current = { onChange, onValueChange };
+  useEffect(() => () => clearTimeout(held.current?.timer), []);
 
   const attachRef = useCallback((element: HTMLInputElement | null) => {
     inputRef.current = element;
@@ -101,9 +113,26 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
     element.setCustomValidity(message);
   }, [draft, min, max, type]);
 
+  /** 기다리던 짧은 금액을 만원으로 읽어 알린다. 친 글은 칸을 떠날 때까지 그대로 보인다 */
+  const readHeld = () => {
+    const input = inputRef.current;
+    if (!held.current || !input) return;
+    const { won, event, timer } = held.current;
+    clearTimeout(timer);
+    held.current = null;
+    setWords(input.value);
+    lastEmitted.current = won;
+    currentDraft.current = won;
+    setDraft(won);
+    report.current.onValueChange?.(won);
+    report.current.onChange?.(numericEvent(event, won, input) as ChangeEvent<HTMLInputElement>);
+  };
+
   const commit = (text: string, event: SyntheticEvent<HTMLInputElement>, caret = event.currentTarget.selectionStart ?? text.length, end = event.currentTarget.selectionEnd ?? caret) => {
     const written = readText && /[^\d.,\s-]/.test(text) ? readText(text) : undefined;
-    if (readText) setWords(written === undefined ? null : text);
+    if (readText || manwonTo) setWords(written === undefined ? null : text);
+    clearTimeout(held.current?.timer);
+    held.current = null;
     if (written === null) return; // 아직 다 적지 않은 글("5백ㅁ")
     const cleaned = written ?? normalizeNumberDraft(text, { allowDecimal, allowNegative });
     if (cleaned === null || (maxLength !== undefined && cleaned.length > maxLength)) {
@@ -111,7 +140,9 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
       setDraft(currentDraft.current);
       return;
     }
-    lastEmitted.current = cleaned;
+    const won = manwonTo && !written ? shortManwon(cleaned, manwonTo) : "";
+    if (won) held.current = { won, event, timer: setTimeout(readHeld, SHORT_WAIT) };
+    else lastEmitted.current = cleaned;
     currentDraft.current = cleaned;
     setDraft(cleaned);
     if (!written) {
@@ -121,6 +152,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
       event.currentTarget.value = formatted;
       event.currentTarget.setSelectionRange(selection.current.start, selection.current.end);
     }
+    if (won) return;
     onValueChange?.(numberDraftValue(cleaned));
     onChange?.(numericEvent(event, cleaned) as ChangeEvent<HTMLInputElement>);
   };
@@ -151,6 +183,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
     }}
     onFocus={event => { setFocused(true); onFocus?.(numericEvent(event, currentDraft.current)); }}
     onBlur={event => {
+      readHeld();
       setFocused(false);
       setWords(null);
       onBlur?.(numericEvent(event, currentDraft.current));
@@ -159,6 +192,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(function Numb
       lastEmitted.current = null;
     }}
     onKeyDown={event => {
+      if (event.key === "Enter") readHeld(); // 뒤따르는 제출이 새 금액을 쓴다
       onKeyDown?.(numericEvent(event, currentDraft.current));
       if (event.defaultPrevented || props.readOnly || props.disabled || composing.current) return;
       const input = event.currentTarget;

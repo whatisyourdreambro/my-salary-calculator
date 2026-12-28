@@ -442,6 +442,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  onKeyDown={onKey(index)}
  onFocus={suffix === "원" ? learnMoney : undefined}
  readText={suffix === "원" && scale && readAmount ? readAmount(scale[1]) : undefined}
+ manwonTo={suffix === "원" && scale && scale[1] >= 5_000_000 ? scale[1] * 5 : undefined}
  onChange={(e) => typed(field, e.target.value)}
  className={`ms-field w-full text-lg font-semibold tabular-nums ${tight}`}
  style={{ paddingRight: `${room(say)}rem` }}

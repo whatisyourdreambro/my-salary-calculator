@@ -142,6 +142,7 @@ export default function LoanCalculator() {
  <div className="relative">
  <NumberInput
  id="loan-amount"
+ manwonTo={5_000_000_000}
  aria-invalid={!Number.isFinite(amount) || amount < 0}
  aria-describedby={!validInputs || calculationFailed ? "loan-input-error" : undefined}
  type="number"

@@ -34,17 +34,19 @@ interface WonFieldProps {
   bare?: boolean;
   /** 반 폭 칸 — 되읽는 글 없이 단위만, 숫자도 조금 작게 */
   tight?: boolean;
+  /** 되읽는 글을 이름 줄의 오른쪽 끝에 — 칸이 좁아(tight) 칸 안에 적을 자리가 없을 때 */
+  above?: boolean;
   /** 칸 아래 설명의 id */
   describedBy?: string;
 }
 
-export default function WonField({ id, label, value, onChange, min = 0, max, step, unit = "원", plain, strong, placeholder = "0", tight, bare, name = label, describedBy }: WonFieldProps) {
+export default function WonField({ id, label, value, onChange, min = 0, max, step, unit = "원", plain, strong, placeholder = "0", tight, above, bare, name = label, describedBy }: WonFieldProps) {
   const amount = Number(value.replace(/,/g, "")) || 0;
   useKept(id, value, onChange);
   // "5억"·"4천8백"을 읽는 부분은 칸에 들어갈 때 받는다 — 읽기만 하는 방문에는 실리지 않는다
   const [reader, setReader] = useState<((text: string) => string | null) | null>(null);
   const learn = () => { if (!plain && !reader) import("@/lib/parseMoney").then((m) => setReader(() => m.readAmount(max)), () => { /* 숫자는 그대로 칠 수 있다 */ }); };
-  const say = tight ? unit : readBack(amount, unit);
+  const say = above ? "" : tight ? unit : readBack(amount, unit);
   const tidy = (raw: string) => {
     if (plain) return raw.replace(/[^0-9.]/g, "");
     const digits = raw.replace(/[^0-9]/g, "");
@@ -52,13 +54,13 @@ export default function WonField({ id, label, value, onChange, min = 0, max, ste
   };
   return (
     <div>
-      <label htmlFor={id} className={bare ? "sr-only" : "mb-1.5 block text-[13px] font-bold leading-5 text-muted-blue dark:text-canvas-300"}>{label}</label>
+      <label htmlFor={id} className={bare ? "sr-only" : `mb-1.5 text-[13px] font-bold leading-5 text-muted-blue dark:text-canvas-300 ${above ? "flex justify-between gap-1 whitespace-nowrap" : "block"}`}>{above ? <><span className="truncate">{label}</span>{amount >= 10_000 && <span aria-hidden="true" className="text-link">{readBack(amount, unit)}</span>}</> : label}</label>
       <div className="relative">
         <NumberInput id={id} type="text" inputMode={plain ? "decimal" : "numeric"} allowNegative={false} enterKeyHint="done"
-          readText={reader ?? undefined} onFocus={learn} value={value} onChange={(e) => onChange(tidy(e.target.value))} placeholder={placeholder} style={{ "--room": `${room(say)}rem` } as CSSProperties}
+          readText={reader ?? undefined} manwonTo={!plain && unit === "원" && max >= 1_000_000 ? max * 5 : undefined} onFocus={learn} value={value} onChange={(e) => onChange(tidy(e.target.value))} placeholder={placeholder} style={{ "--room": `${room(say)}rem` } as CSSProperties}
           aria-label={name} aria-describedby={describedBy}
-          className={`w-full rounded-xl py-3 font-black leading-7 tabular-nums transition focus:outline-none focus:ring-2 focus:ring-electric/50 ${tight ? "pl-3 pr-2 text-base min-[360px]:pr-[var(--room)]" : "pl-4 pr-[var(--room)] text-xl"} ${strong ? "border-2 border-electric bg-accent text-link" : "border border-canvas-200 bg-canvas-50 text-navy dark:border-canvas-700 dark:bg-canvas-800 dark:text-canvas-50"}`} />
-        <span className={`pointer-events-none absolute inset-y-0 right-3.5 items-center text-[13px] font-bold text-muted-blue dark:text-canvas-300 ${tight ? "hidden min-[360px]:flex" : "flex"}`}>{say}</span>
+          className={`w-full rounded-xl py-3 font-black leading-7 tabular-nums transition focus:outline-none focus:ring-2 focus:ring-electric/50 ${above ? "px-3 text-base" : tight ? "pl-3 pr-2 text-base min-[360px]:pr-[var(--room)]" : "pl-4 pr-[var(--room)] text-xl"} ${strong ? "border-2 border-electric bg-accent text-link" : "border border-canvas-200 bg-canvas-50 text-navy dark:border-canvas-700 dark:bg-canvas-800 dark:text-canvas-50"}`} />
+        {say && <span className={`pointer-events-none absolute inset-y-0 right-3.5 items-center text-[13px] font-bold text-muted-blue dark:text-canvas-300 ${tight ? "hidden min-[360px]:flex" : "flex"}`}>{say}</span>}
         <Slider edge quiet label={label} value={amount} min={min} max={max} step={step} text="" onChange={(v) => onChange(plain ? String(v) : v.toLocaleString("ko-KR"))} />
       </div>
     </div>

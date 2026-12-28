@@ -200,9 +200,8 @@ export default function ShareButtons({
         setCopied(channel);
         clearTimeout(tickTimer.current);
         tickTimer.current = setTimeout(() => setCopied(null), 1600);
-      }
-      if (result.outcome === "clipboard_success") showToast(shareMode === "result" ? (en ? "Result text and link copied." : "결과 문구와 링크가 복사됐어요.") : channel === "instagram" ? (en ? "Link copied. Paste it in Instagram." : "링크를 복사했습니다. 인스타그램에 붙여 넣으세요.") : channel === "kakao" ? (en ? "Link copied. Paste it in KakaoTalk." : "링크를 복사했습니다. 카카오톡에 붙여 넣으세요.") : (en ? "Link copied." : "링크가 복사됐어요."));
-      else if (result.outcome === "aborted") showToast(en ? "Sharing was cancelled or no target was available." : "공유를 취소했거나 사용할 공유 앱이 없습니다.");
+        showToast(shareMode === "result" ? (en ? "Result text and link copied." : "결과 문구와 링크가 복사됐어요.") : channel === "instagram" ? (en ? "Link copied. Paste it in Instagram." : "링크를 복사했습니다. 인스타그램에 붙여 넣으세요.") : channel === "kakao" ? (en ? "Link copied. Paste it in KakaoTalk." : "링크를 복사했습니다. 카카오톡에 붙여 넣으세요.") : (en ? "Link copied." : "링크가 복사됐어요."));
+      } else if (result.outcome === "aborted") showToast(en ? "Sharing was cancelled or no target was available." : "공유를 취소했거나 사용할 공유 앱이 없습니다.");
       else if (result.outcome === "native_handoff") showToast(en ? "Handed to your device's share dialog." : "기기의 공유 기능으로 전달했습니다.");
       else if (result.outcome === "sdk_requested" || result.outcome === "intent_requested") showToast(en ? "Share window requested. Complete it in the other app." : "공유 창을 요청했습니다. 해당 앱에서 마무리해 주세요.");
       else if (result.outcome === "error") showToast(en ? "Sharing was unavailable. You can copy the link below." : "공유를 실행하지 못했습니다. 아래 링크를 직접 복사할 수 있어요.");

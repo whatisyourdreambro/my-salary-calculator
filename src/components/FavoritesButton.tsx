@@ -116,10 +116,10 @@ export default function FavoritesButton({
   locale,
 }: FavoritesButtonProps) {
   const { pathname, context, pending } = useSharePageContext();
-  const isEnglish = locale ? locale === "en" : /^\/en(?:\/|$)/.test(pathname ?? "");
+  const isEnglish = locale ? locale === "en" : /^\/en(?:\/|$)/.test(pathname);
   const target = resolveFavoriteTarget(pathname, context, { path, title });
-  const resolvedPath = target?.path ?? "";
-  const resolvedTitle = target?.title ?? "";
+  const resolvedPath = target ? target.path : "";
+  const resolvedTitle = target ? target.title : "";
   const [active, setActive] = useState(false);
   const [toast, setToast] = useState(false);
   const [storageError, setStorageError] = useState(false);
@@ -127,7 +127,6 @@ export default function FavoritesButton({
   const [justSaved, setJustSaved] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
     const refresh = () => setActive(loadFavorites().some((f) => f.path === resolvedPath));
     refresh();
     setToast(false);

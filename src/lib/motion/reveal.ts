@@ -192,13 +192,15 @@ export function startReveal() {
     height = document.body.scrollHeight;
     line(Array.from(main().querySelectorAll([BAR, DRAW, COUNT, CARD, ROW].join())).filter((el) => !el.matches(STILL)));
   }
-  /** 사이트 안에서 새 쪽으로 넘어왔다 — 첫 화면의 제목과 앞 카드 셋이 한 번 올라오고(글은 처음부터 보인다), 나머지는 다시 줄 세운다 */
+  /** 사이트 안에서 새 쪽으로 넘어왔다 — 첫 화면의 제목과 앞 카드 셋이 한 번 올라오고(글은 처음부터 보인다), 나머지는 다시 줄 세운다.
+   *  카드 안의 상자와 길 안내(nav)의 링크는 뺀다: 카드는 가만히 있는데 속 상자만 밖으로 나갔다 들어오고, 링크만 구분선보다 낮게 보였다(2026-12-28) */
   function arrive() {
     const ads = adBoxes();
     const first: Element[] = [];
     Array.from(main().querySelectorAll("h1," + CARD)).some((el) => {
       const r = rect(el);
-      if (r.top >= 0 && r.height && r.bottom < innerHeight * 1.4 && !el.closest("[data-ms-enter]") && !first.some((up) => up.contains(el)) && !loose(el) && !holdsAd(el) && !nearAd(r, ads, AD_GAP)) first.push(el);
+      const card = el.parentElement!.closest(CARD);
+      if (r.top >= 0 && r.height && r.bottom < innerHeight * 1.4 && !el.closest("nav,[data-ms-enter]") && !(card && rect(card).height < innerHeight) && !first.some((up) => up.contains(el)) && !loose(el) && !holdsAd(el) && !nearAd(r, ads, AD_GAP)) first.push(el);
       return r.top > innerHeight || first.length > 3;
     });
     first.forEach((el, i) => move(el, { translate: ["0 " + RISE + "px", "none"] }, MS.enter, { delay: i * STAGGER }));

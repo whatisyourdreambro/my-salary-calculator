@@ -69,6 +69,7 @@ function MoneyField({ label, value, onChange, hint, max = 30_000_000, step = 100
           id={id}
           type="number"
           allowNegative={false}
+          manwonTo={max * 5}
           min={0}
           step={step}
           value={value}

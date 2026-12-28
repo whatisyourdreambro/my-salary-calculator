@@ -57,6 +57,7 @@ export default function ChuseokBonusClient() {
         <div>
           <label htmlFor="ms-chuseok-bonus-2026-field-0" className="block text-sm font-bold text-navy mb-2">내 연봉 (원)</label>
           <NumberInput id="ms-chuseok-bonus-2026-field-0"
+            manwonTo={1_000_000_000}
             type="text"
             inputMode="numeric"
             value={salary.toLocaleString("ko-KR")}
@@ -69,6 +70,7 @@ export default function ChuseokBonusClient() {
             추석 상여금 (원)
           </label>
           <NumberInput id="ms-chuseok-bonus-2026-field-1"
+            manwonTo={100_000_000}
             type="text"
             inputMode="numeric"
             value={bonus.toLocaleString("ko-KR")}

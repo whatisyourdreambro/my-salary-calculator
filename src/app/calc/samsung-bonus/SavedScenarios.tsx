@@ -8,6 +8,7 @@ import {
   type SavedScenario, type ScenarioInputs,
 } from "./scenarioStorage";
 import type { SamsungShareState } from "./shareState";
+import Chevron from "@/components/calc/Chevron";
 
 const won = (value: number) => `${Math.round(value).toLocaleString("ko-KR")}원`;
 const button = "rounded-lg border border-canvas-300 dark:border-canvas-600 px-3 py-2 text-xs font-bold text-navy dark:text-canvas-100 hover:bg-canvas-100 dark:hover:bg-canvas-800 disabled:opacity-50 disabled:cursor-not-allowed";
@@ -66,8 +67,8 @@ export default function SavedScenarios({ inputs, valid, onRestore }: {
   }
 
   return (
-    <details className="rounded-2xl border border-canvas-200 dark:border-canvas-700 bg-canvas-50 dark:bg-canvas-950 p-4" data-saved-scenarios>
-      <summary className="cursor-pointer text-sm font-black text-navy dark:text-canvas-50">내 조건 저장·비교</summary>
+    <details className="group rounded-2xl border border-canvas-200 dark:border-canvas-700 bg-canvas-50 dark:bg-canvas-950 p-4" data-saved-scenarios>
+      <summary className="flex cursor-pointer items-center justify-between text-sm font-black text-navy dark:text-canvas-50">내 조건 저장·비교<Chevron /></summary>
       <div className="mt-4 space-y-4">
         <p className="text-xs leading-relaxed text-muted-blue dark:text-canvas-300">
           영업이익·연봉·사업부·세금 가정을 최대 3개 저장해 비교하세요. 저장 버튼을 눌러야 이 브라우저에 보관되며, 다른 기기로 동기화되지 않습니다. 공용 기기에서는 사용 후 삭제해 주세요.

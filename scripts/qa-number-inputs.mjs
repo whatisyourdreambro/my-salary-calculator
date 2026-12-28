@@ -13,6 +13,8 @@ const NON_MONEY = {
   "src/app/work-clock/WorkClockClient.tsx": ['id:"work-hours"', 'id:"work-days"', 'id:"work-deductions"', 'id:"focus-minutes"', 'id:"weekly-hours"', 'id:"manual-pause-minutes"'],
   "src/app/work-clock/HolidayPayEstimate.tsx": ["value:{hours}", "value:{night}"],
   "src/components/TableInteraction.tsx": ['id:"search"'],
+  // 만원, four or five digits read by readManwon ("5000", "5,000만원")
+  "src/app/salary-db/[id]/SalaryLadder.tsx": ['id:"ladder-mine"'],
 };
 const nonMoneyReason = (path) => (path === "src/components/TableInteraction.tsx" ? "grouped by formatTableSearch" : "non-money quantity (hours/minutes/days/percent)");
 function walk(directory) {

@@ -11,7 +11,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Building2, CornerDownLeft, History, Trophy, X } from "lucide-react";
+import { ArrowRight, Building2, CornerDownLeft, GitCompare, History, Trophy, X } from "lucide-react";
 import Link from "@/components/AppLink";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import { SplitBar } from "@/components/motion/Meter";
@@ -188,6 +188,25 @@ interface SearchBodyProps {
   chips: readonly string[];
 }
 
+/** 고른 쪽이 열리면 초점을 새 본문의 머리에 둔다 — 그대로 두면 머리글(찾기 단추나 <body>)에 남아, 자판만 쓰는 사람은 메뉴를 다시 지나야 했다(2026-12-28).
+ *  이 창은 쪽이 바뀌기 전에 닫혀 사라지므로 주소가 바뀌기를 밖에서 기다린다(길어야 6초) */
+function startAtMain() {
+  const from = location.pathname;
+  let left = 60;
+  const timer = setInterval(() => {
+    if (location.pathname === from && --left) return;
+    clearInterval(timer);
+    // 창이 초점을 돌려준 다음에
+    if (left) setTimeout(() => {
+      const main = document.getElementById("main-content"), now = document.activeElement;
+      if (!main || (now !== document.body && !now?.matches("header button"))) return;
+      main.tabIndex = -1;
+      main.addEventListener("blur", () => main.removeAttribute("tabindex"), { once: true });
+      main.focus({ preventScroll: true });
+    }, 80);
+  }, 100);
+}
+
 export default function SearchBody({ query, setQuery, close, control, waiting, input, en, chips }: SearchBodyProps) {
   const T = TEXT[en ? "en" : "ko"];
   const router = useRouter();
@@ -211,6 +230,7 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
 
   const pick = (entry: RecentSearch) => {
     writeRecent(withRecent(readRecent(), entry));
+    startAtMain();
     close();
   };
   const go = (entry: SearchEntry) => {
@@ -295,6 +315,8 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
   // 한 글자나 첫소리는 설명의 아무 데나 걸린다 → 제목에서만 짚는다
   const deep = said.length > 1 && !/^[ㄱ-ㅎ]+$/.test(said);
   let index = look?.amount ? 0 : -1;
+  /** 회사 한 곳만 찾았을 때 그 회사 */
+  const lone = look?.rows.find((entry) => /^\/salary-db\/[^/]+$/.test(entry.href) && entry.category === "회사");
 
   return (
     <>
@@ -398,6 +420,18 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
                 {T.more(look.more)}
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
+            )}
+            {/* 한두 곳만 나왔을 때 — 빈 화면 대신 다음에 찾을 말을 놓는다 */}
+            {!empty && !look.near && look.rows.length < 3 && (
+              <div className="grid grid-cols-1 gap-6 px-4 pt-4 sm:px-5">
+                {!en && lone && (
+                  <Link href={`/company/compare#${lone.href.slice("/salary-db/".length)}`} onClick={close} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-background text-sm font-semibold text-link no-underline hover:border-primary/50">
+                    <GitCompare size={17} aria-hidden="true" />
+                    {`${lone.title}, 다른 회사와 비교`}
+                  </Link>
+                )}
+                {popular}
+              </div>
             )}
             {(empty || look.near) && (
               <div className="grid grid-cols-1 gap-6 px-4 pt-6 sm:px-5">
