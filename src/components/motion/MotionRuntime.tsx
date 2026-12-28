@@ -8,6 +8,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { markBigText } from "@/lib/bigText";
+import "@/lib/lateCssLoader";
 import { lateStyles } from "@/lib/lateStyles";
 import { whenIdle } from "@/lib/whenIdle";
 

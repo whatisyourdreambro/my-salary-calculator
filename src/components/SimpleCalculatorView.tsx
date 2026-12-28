@@ -152,6 +152,8 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  calc.fields.forEach((f) => { init[f.name] = String(f.defaultValue); });
  return init;
  });
+ /** 마지막에 넣은 글 — 화면이 다시 그려지기 전에 다음 칸을 치면 rawInputs 는 아직 앞의 것이다. 그것으로 합치면 방금 친 칸이 지워진다(2026-12-29) */
+ const latest = useRef(rawInputs);
 
  // 공유 링크(?v=) 복원 — 검증에 compute 가 필요하므로 로드 뒤 1회 적용. 인스턴스는 token 별 key 로 재마운트된다.
  const [restoreState, setRestoreState] = useState<"none" | "pending" | "ok" | "failed">(shareToken ? "pending" : "none");
@@ -162,6 +164,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  setInputs(restored);
  const raw: Record<string, string> = {};
  for (const f of fullCalc.fields) raw[f.name] = String(restored[f.name]);
+ latest.current = raw;
  setRawInputs(raw);
  setRestoreState("ok");
  } else {
@@ -175,6 +178,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  const [before, setBefore] = useState<CalculatorResult | null>(null);
  const [reach, setReach] = useState<Record<string, number>>({});
  const place = (raw: Record<string, string>) => {
+ latest.current = raw;
  setRawInputs(raw);
  setInputs(Object.fromEntries(calc.fields.map((f) => [f.name, toNumber(raw[f.name])])));
  };
@@ -259,7 +263,7 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  const handleChange = (name: string, value: string) => {
  const cleaned = value.replace(/,/g, "");
  if (cleaned !== "" && !/^-?\d*\.?\d*$/.test(cleaned)) return;
- const raw = { ...rawInputs, [name]: cleaned };
+ const raw = { ...latest.current, [name]: cleaned };
  place(raw);
  keep(slug, raw);
  setTouched(true);
@@ -375,7 +379,8 @@ function SimpleCalculatorInstance({ slug, calc, batch, initialResult, picture, i
  onKeyDown={onKey(index)}
  onFocus={suffix === "원" ? learnMoney : undefined}
  readText={suffix === "원" && scale && readAmount ? readAmount(scale[1]) : undefined}
- manwonTo={suffix === "원" && scale && scale[1] >= 5_000_000 ? scale[1] * 5 : undefined}
+ // 예시가 0원인 칸(수수료·이전 비용)은 뺀다 — 몇천 원짜리도 적는 칸이라 "3000" 이 3,000만원이 되면 안 된다
+ manwonTo={suffix === "원" && scale && scale[1] >= 5_000_000 && field.defaultValue > 0 ? scale[1] * 5 : undefined}
  onChange={(e) => typed(field, e.target.value)}
  className="ms-field w-full text-lg font-semibold tabular-nums"
  style={{ paddingRight: `${room(say)}rem` }}
