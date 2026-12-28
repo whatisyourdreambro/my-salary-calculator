@@ -50,7 +50,7 @@ function Slot({ company, side, best, onClick }: { company: PickCompany | null; s
 }
 
 /** 직급마다 한 줄 — 두 회사의 막대가 가운데에서 바깥으로 달리고, 누른 직급의 세후 월급을 아래에서 견준다 */
-function Race({ a, b, slugs }: { a: PickCompany; b: PickCompany; slugs: readonly string[] }) {
+function Race({ a, b, slugs, scene }: { a: PickCompany; b: PickCompany; slugs: readonly string[]; scene: "wait" | "load" }) {
   const [level, setLevel] = useState(0);
   const gap = a[4][level] - b[4][level];
   const more = gap > 0 ? a : b;
@@ -58,7 +58,7 @@ function Race({ a, b, slugs }: { a: PickCompany; b: PickCompany; slugs: readonly
   const name = PICK_LEVELS[level].name;
   const said = gap ? `${josa(more[1], "이/가")} 한 달에 ${formatManwonKorean(Math.abs(gap))} 더 받아요` : "두 곳의 한 달 실수령이 같아요";
   return (
-    <div key={`${a[0]}${b[0]}`} data-ms-scene="load" className="ms-pick-race">
+    <div key={`${a[0]}${b[0]}`} data-ms-scene={scene} className="ms-pick-race">
       <div role="group" aria-label="직급별 비교" className="ms-pick-right grid content-center">
         {PICK_LEVELS.map(({ name: label, years }, i) => {
           const top = Math.max(a[3][i], b[3][i]);
@@ -164,6 +164,8 @@ export default function CompareSelectionPage({ companies, pairs, slugs }: {
   };
   const swap = () => flip(middle.current, () => flushSync(() => put([b, a])), "[data-slot]");
   const best = a && b ? leadingSide(a, b) : null;
+  /** 막대는 창이 다 닫힌 뒤에 달린다 — 창 뒤에서 절반쯤 달려 버리지 않고, 한꺼번에 움직이는 것도 열둘을 넘지 않는다 */
+  const scene = shown ? "wait" : "load";
   const one = a ?? b;
 
   return (
@@ -179,7 +181,7 @@ export default function CompareSelectionPage({ companies, pairs, slugs }: {
         </div>
 
         <div className="ms-pick bg-card border border-border rounded-3xl p-5 sm:p-8 shadow-card">
-          <div ref={middle} className="ms-pick-slots" data-ms-scene={a && b ? "load" : undefined} key={a && b ? `${a[0]}${b[0]}` : "open"}>
+          <div ref={middle} className="ms-pick-slots" data-ms-scene={a && b ? scene : undefined} key={a && b ? `${a[0]}${b[0]}` : "open"}>
             <span data-slot="" key={a?.[0] ?? "a"}><Slot company={a} side={0} best={best === 0} onClick={(from) => ask(0, from)} /></span>
             <button type="button" onClick={swap} disabled={!a || !b} aria-label="두 회사 자리 바꾸기"
               className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary text-link transition-colors hover:bg-accent firm-text-muted-foreground">
@@ -189,7 +191,7 @@ export default function CompareSelectionPage({ companies, pairs, slugs }: {
           </div>
 
           <div className="ms-pick-body">
-            {a && b ? <Race a={a} b={b} slugs={slugs} /> : (
+            {a && b ? <Race a={a} b={b} slugs={slugs} scene={scene} /> : (
               <div className="ms-pick-open">
                 <div data-ms-enter={one ? "new" : undefined} key={one?.[0] ?? "none"} className="ms-pick-right">
                 <h2 className="mb-2.5 text-center text-sm font-bold text-muted-foreground md:mb-2">{one ? `${one[1]}, 어디와 비교할까요?` : "많이 비교하는 회사"}</h2>

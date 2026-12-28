@@ -240,8 +240,6 @@ describe("장면", () => {
     const users = files.filter((f) => read(f).includes("data-ms-scene="));
     expect(users.length).toBeGreaterThanOrEqual(10);
     expect(users.filter((f) => read(f).includes('data-ms-scene="load"')).sort()).toEqual([
-      // 두 회사를 고른 뒤에 생기는 표 — 높이가 정해진 칸 안에서 자란다(2026-12-28)
-      "src/app/company/compare/CompareSelectionClient.tsx",
       "src/app/salary-db/compare/[slug]/page.tsx",
       "src/components/CareerPayTable.tsx",
       "src/components/ComparisonResultContent.tsx",
