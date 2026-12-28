@@ -20,8 +20,9 @@
 .wage-td-tabular-nums { @apply [&_td]:tabular-nums; }
 .wage-grid-cols-4-5rem-1fr-2 { @apply grid-cols-[4.5rem_1fr_2.75rem]; }
 .wage-blue-500 { @apply bg-blue-500; }
-.wage-min-360px-text-3xl { @apply min-[360px]:text-3xl; }
-.wage-py-1-5 { @apply sm:py-1.5; }
+/* 640~767px 에서는 평균 금액과 단추를 조금 작게: 숫자 칸이 고정 폭이라 넓어진 9px 때문에 긴 직업 이름이 두 줄이 되고 아래 광고가 내려갔다(임상연구원 641~649px +13px) */
+.wage-min-360px-text-3xl { @apply min-[360px]:text-3xl sm:max-md:text-[1.7rem]; }
+.wage-py-1-5 { @apply sm:py-1.5 sm:max-md:px-2; }
 .wage-py-4 { @apply sm:max-lg:py-4; }
 .wage-min-1013px-text-3xl { @apply min-[1013px]:text-3xl min-[1013px]:leading-9; }
 .wage-min-1013px-text-sm { @apply min-[1013px]:text-sm min-[1013px]:leading-5; }
