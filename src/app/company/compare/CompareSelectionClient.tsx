@@ -7,7 +7,7 @@
 //  - 카드의 높이는 고르기 전과 뒤가 같다(picker.css). 아래 광고가 움직이지 않는다.
 //  - 고른 두 곳은 주소 뒤 #조각에만 남는다 — 뒤로 가기와 새로고침에 그대로 있고, 검색에 걸리는 새 주소는 생기지 않는다.
 //  - 금액은 서버(page.tsx)가 회사 쪽과 같은 식으로 셈해 넘긴다.
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import { ArrowLeftRight, ArrowRight, Crown, Plus, Search, X } from "lucide-react";
 import AnimatedNumber from "@/components/AnimatedNumber";
@@ -136,7 +136,8 @@ export default function CompareSelectionPage({ companies, pairs, slugs }: {
     setPicked(next);
     window.history.replaceState(null, "", `${window.location.pathname}${pickHash(...next)}`);
   }, []);
-  useEffect(() => {
+  // 그리기 전에 읽는다 — 링크로 넘어올 때 빈 칸이 한 번 비쳤다 사라지지 않게
+  useLayoutEffect(() => {
     const read = () => { if (window.location.hash) setPicked(readPickHash(window.location.hash, companies)); };
     read();
     window.addEventListener("hashchange", read);

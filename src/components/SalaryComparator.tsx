@@ -27,6 +27,7 @@ import "./offer.css";
 
 /** 칸의 이름 — 한 쪽에 한 번만 놓이는 계산기다. 새로 고쳐도 같은 이름이라 넣은 값이 남는다(useKept) */
 const id = "offer";
+const smoothly = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 const formatNumber = (value: number) => value.toLocaleString("ko-KR");
 const signed = (value: number) => `${value > 0 ? "+" : ""}${formatNumber(value)}원`;
 
@@ -81,7 +82,7 @@ export default function SalaryComparator() {
     flushSync(() => dispatch({ type: "add" }));
     const field = salaryField(Math.max(...offers.map(offer => offer.id)) + 1);
     field?.focus({ preventScroll: true });
-    field?.closest("fieldset")?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    field?.closest("fieldset")?.scrollIntoView({ block: "center", behavior: smoothly() });
   };
   const say = (text: string) => setAsk(now => ({ n: now.n + 1, text }));
   const submit = (trusted: boolean) => {
@@ -105,8 +106,11 @@ export default function SalaryComparator() {
       trackOfferCompareComplete(completed.current ? "recalculate" : "first");
       completed.current = true;
     }
-    // 새로 그린 제목으로 — 펼치기 전에는 제목이 없다
-    setTimeout(() => headingRef.current?.focus());
+    // 새로 그린 제목으로 — 펼치기 전에는 제목이 없다. 초점만 주면 휴대폰에서는 화면 맨 아래에 걸린다
+    setTimeout(() => {
+      headingRef.current?.focus({ preventScroll: true });
+      resultsRef.current?.scrollIntoView({ block: "start", behavior: smoothly() });
+    });
   };
 
   const handleCapture = async () => {
@@ -223,7 +227,7 @@ export default function SalaryComparator() {
                   <i aria-hidden="true" />
                   <span className="min-w-0 truncate text-sm font-semibold">{nameOf(offer.id)}</span>
                   {row ? <span className="shrink-0 whitespace-nowrap text-[15px] font-bold tabular-nums">월 <AnimatedNumber value={row.monthlyNet} suffix="원" /></span>
-                    : <button type="button" onClick={() => salaryField(offer.id)?.focus()} className="-mr-3 inline-flex min-h-11 shrink-0 items-center px-3 text-[13px] font-semibold text-link">연봉 넣기</button>}
+                    : <button type="button" aria-label={`${nameOf(offer.id)} 연봉 넣기`} onClick={() => salaryField(offer.id)?.focus()} className="-mr-3 inline-flex min-h-11 shrink-0 items-center px-3 text-[13px] font-semibold text-link">연봉 넣기</button>}
                 </li>
               );
             })}

@@ -99,7 +99,7 @@ dialog[data-ms-dialog="full"][data-ms-unfold][open] > :nth-child(2) { animation-
   [data-big-text] .ms-ladder-panel { height: auto; min-height: 5.75rem; }
   [data-big-text] .ms-ladder-tag { font-size: 0.625rem; }
   [data-big-text] .ms-ladder-name { height: 2rem; }
-  [data-big-text] :is(button, summary, dd, dt, td, th) { word-break: keep-all; overflow-wrap: anywhere; }
+  [data-big-text] #main-content { word-break: keep-all; overflow-wrap: anywhere; }
   [data-big-text] .firm-ladder-foot { flex-wrap: wrap; justify-content: center; white-space: normal; }
   [data-big-text] #offer-live { flex-wrap: wrap; white-space: normal; }
 }

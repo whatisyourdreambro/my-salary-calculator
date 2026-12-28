@@ -267,7 +267,7 @@ export default function SamsungBonusClient() {
                   className={`min-h-11 rounded-full text-xs font-bold tabular-nums transition-colors min-[360px]:text-[13px] sm:min-h-10 ${
                     active
                       ? "bg-electric text-white"
-                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
+                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-accent hover:text-link"
                   }`}
                 >
                   {y}
@@ -406,7 +406,7 @@ export default function SamsungBonusClient() {
                   className={`min-h-11 flex-auto rounded-full text-xs font-bold tabular-nums transition-colors sm:min-h-10 sm:text-[13px] ${
                     active
                       ? "bg-electric text-white"
-                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
+                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-accent hover:text-link"
                   }`}
                 >
                   {v}조
@@ -954,7 +954,7 @@ function MySalaryCalculator({
                   className={`min-h-11 md:min-h-9 rounded-full text-[13px] font-bold tabular-nums transition-colors ${
                     active
                       ? "bg-electric text-white"
-                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
+                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-accent hover:text-link"
                   }`}
                 >
                   {v >= 100_000_000 ? `${v / 100_000_000}억` : `${v / 10_000_000}천만`}

@@ -119,7 +119,7 @@ export default function TaiCalculator() {
                   className={`text-[11px] font-bold px-3 py-1.5 rounded-full transition-colors ${
                     active
                       ? "bg-electric text-white"
-                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-electric hover:text-white"
+                      : "bg-canvas-50 dark:bg-canvas-800 text-muted-blue hover:bg-accent hover:text-link"
                   }`}
                 >
                   {t.division} {t.rate}%
