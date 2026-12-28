@@ -142,7 +142,7 @@ export default function RegionIndexPage() {
                   </p>
 
                   {/* 경력별 연봉 */}
-                  <dl className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-canvas-50 px-1 py-2 text-center dark:bg-canvas-800">
+                  <dl className="ms-big-small mt-3 grid grid-cols-3 gap-2 rounded-xl bg-canvas-50 px-1 py-2 text-center dark:bg-canvas-800">
                     {([["신입", region.salary.entry.avg], ["3~5년", region.salary.junior.avg], ["10년+", region.salary.senior.avg]] as const).map(([name, manwon]) => (
                       <div key={name}>
                         <dt className="text-xs leading-4 text-muted-blue dark:text-canvas-400">{name} 추정</dt>
