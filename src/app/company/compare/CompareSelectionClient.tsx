@@ -85,7 +85,7 @@ function Race({ a, b, slugs }: { a: PickCompany; b: PickCompany; slugs: readonly
           </p>
           <p role="status" className="sr-only">{`${name}: ${said}. 추정 금액입니다.`}</p>
         </div>
-        <div className="ms-chip-row firm-mx-0">
+        <div className="ms-chip-row ms-pick-links firm-mx-0">
           {slug && <Link href={`/salary-db/compare/${slug}`} className="ms-pick-chip border-primary bg-primary text-primary-foreground">자세히 비교<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
           {[a, b].map((company) => <Link key={company[0]} href={`/salary-db/${company[0]}`} className="ms-pick-chip border-border text-link firm-border-link">{`${company[1]} 연봉`}</Link>)}
           {/* 이름 둘만 이 탭에 남겨 이직 오퍼 비교의 칸에 채운다(주소에는 넣지 않는다) */}
@@ -223,7 +223,7 @@ export default function CompareSelectionPage({ companies, pairs, slugs }: {
               {/* 어느 칸을 고르는 중인지 — 고른 회사는 이름으로 바뀐다 */}
               <p className="flex min-w-0 items-center gap-1.5 text-sm font-bold">
                 {[a, b].map((company, side) => (
-                  <span key={`${side}${company?.[0] ?? ""}`} data-ms-enter={company ? "pop" : undefined} className={`max-w-36 truncate rounded-full px-3 py-1 ${side === asking ? "bg-primary text-primary-foreground" : company ? "bg-accent text-link" : "bg-secondary text-muted-foreground"}`}>
+                  <span key={`${side}${company?.[0] ?? ""}`} data-ms-enter={company ? "pop" : undefined} className={`ms-pick-step truncate rounded-full px-3 py-1 ${side === asking ? "bg-primary text-primary-foreground" : company ? "bg-accent text-link" : "bg-secondary text-muted-foreground"}`}>
                     {side === asking ? SLOT[side] : company ? company[1] : SLOT[side]}
                   </span>
                 ))}

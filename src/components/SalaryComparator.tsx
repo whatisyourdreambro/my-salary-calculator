@@ -214,7 +214,7 @@ export default function SalaryComparator() {
 
         {/* 넣는 대로 보이는 답 — 오퍼 둘일 때 높이는 비었을 때나 다 넣었을 때나 같다 */}
         <section aria-label="지금 넣은 금액의 답" className="ms-offer-live rounded-2xl bg-accent p-3 sm:p-4">
-          <p id="offer-live" aria-hidden="true" className="mb-2.5 flex whitespace-nowrap px-1 text-base font-bold leading-6 text-foreground min-[360px]:text-[17px] sm:text-lg">
+          <p id="offer-live" aria-hidden="true" className="ms-offer-say mb-2.5 flex whitespace-nowrap px-1 font-bold leading-6 text-foreground">
             {answer.name && <span className="min-w-0 truncate">{answer.name}</span>}
             <span className="shrink-0 whitespace-pre">{answer.text}{answer.won !== undefined && <><AnimatedNumber value={answer.won} suffix="원" className="text-link tabular-nums" />{answer.tail}</>}</span>
           </p>
