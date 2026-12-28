@@ -1,7 +1,7 @@
 // 다섯 사람(회사를 찾는 사람·삼성 직원·이직하는 사람·큰 글씨를 쓰는 사람·자판만 쓰는 사람)으로 써 보고 고친 것 (2026-12-28).
 import { readdirSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BIG_TEXT, markBigText } from "@/lib/bigText";
+import { markBigText } from "@/lib/bigText";
 import { searchEntries } from "@/lib/searchLight";
 
 const read = (file: string) => readFileSync(file, "utf8").replace(/\r\n/g, "\n");
@@ -32,23 +32,20 @@ describe("찾는 말", () => {
 
 describe("큰 글씨", () => {
   afterEach(() => vi.unstubAllGlobals());
-  const page = (width: number) => {
+  const page = (height: number) => {
     const marks: string[] = [];
-    const node = (tag: string) => tag === "canvas" ? { getContext: () => ({ font: "", measureText: () => ({ width: 100 }) }) } : { textContent: "", style: {}, offsetWidth: width, remove: () => marks.push("removed") };
-    vi.stubGlobal("document", { createElement: node, body: { append: () => {} }, documentElement: { setAttribute: (name: string) => marks.push(name) } });
+    vi.stubGlobal("document", {
+      createElement: () => ({ textContent: "", style: {}, offsetHeight: height, remove: () => marks.push("removed") }),
+      body: { append: () => {} }, documentElement: { setAttribute: (name: string) => marks.push(name) },
+    });
     markBigText();
     return marks;
   };
 
   it("글자만 키운 휴대폰에서만 표시를 단다", () => {
-    expect(page(100)).toEqual(["removed"]);
-    expect(page(100 * BIG_TEXT)).toEqual(["removed"]);
-    expect(page(140)).toEqual(["data-big-text", "removed"]);
-  });
-
-  it("그림을 그릴 수 없는 브라우저에서도 멈추지 않는다", () => {
-    vi.stubGlobal("document", { createElement: () => { throw new Error("blocked"); } });
-    expect(() => markBigText()).not.toThrow();
+    // 16px 한 줄의 높이 — 보통 16, 1.1배 18, 1.15배 18.4(올림해 읽히면 19), 1.3배 21
+    for (const usual of [16, 17, 18]) expect(page(usual)).toEqual(["removed"]);
+    for (const large of [19, 21, 23, 32]) expect(page(large)).toEqual(["data-big-text", "removed"]);
   });
 
   it("표시를 보는 규칙은 늦게 오는 late.css 에, 휴대폰 폭에만 있다", () => {

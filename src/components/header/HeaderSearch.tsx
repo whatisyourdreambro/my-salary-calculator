@@ -118,25 +118,7 @@ export default function HeaderSearch() {
   }, [load]);
   const close = useCallback(() => setIsOpen(false), []);
 
-  /** 창을 마지막으로 쓴 때 — 고르면 창이 먼저 닫히고 쪽은 그다음에 바뀐다 */
-  const usedAt = useRef(-Infinity);
-  useEffect(() => {
-    if (!isOpen) return;
-    return () => { usedAt.current = performance.now(); };
-  }, [isOpen]);
-  useEffect(() => {
-    setIsOpen(false);
-    // 검색에서 골라 온 쪽이면 초점을 새 본문의 머리에 둔다 — 그대로 두면 머리글(찾기 단추나 <body>)에 남아, 자판만 쓰는 사람은 메뉴를 다시 지나야 했다(2026-12-28)
-    if (performance.now() - usedAt.current > 5000) return;
-    const timer = setTimeout(() => {
-      const main = document.getElementById("main-content");
-      if (!main || (document.activeElement !== document.body && document.activeElement !== triggerRef.current)) return;
-      main.tabIndex = -1;
-      main.addEventListener("blur", () => main.removeAttribute("tabindex"), { once: true });
-      main.focus({ preventScroll: true });
-    }, 60);
-    return () => clearTimeout(timer);
-  }, [pathname]);
+  useEffect(() => { setIsOpen(false); }, [pathname]);
   useEffect(() => {
     if (shown) return;
     setQuery("");

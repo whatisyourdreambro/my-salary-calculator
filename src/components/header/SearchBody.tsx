@@ -188,6 +188,25 @@ interface SearchBodyProps {
   chips: readonly string[];
 }
 
+/** 고른 쪽이 열리면 초점을 새 본문의 머리에 둔다 — 그대로 두면 머리글(찾기 단추나 <body>)에 남아, 자판만 쓰는 사람은 메뉴를 다시 지나야 했다(2026-12-28).
+ *  이 창은 쪽이 바뀌기 전에 닫혀 사라지므로 주소가 바뀌기를 밖에서 기다린다(길어야 6초) */
+function startAtMain() {
+  const from = location.pathname;
+  let left = 60;
+  const timer = setInterval(() => {
+    if (location.pathname === from && --left) return;
+    clearInterval(timer);
+    // 창이 초점을 돌려준 다음에
+    if (left) setTimeout(() => {
+      const main = document.getElementById("main-content"), now = document.activeElement;
+      if (!main || (now !== document.body && !now?.matches("header button"))) return;
+      main.tabIndex = -1;
+      main.addEventListener("blur", () => main.removeAttribute("tabindex"), { once: true });
+      main.focus({ preventScroll: true });
+    }, 80);
+  }, 100);
+}
+
 export default function SearchBody({ query, setQuery, close, control, waiting, input, en, chips }: SearchBodyProps) {
   const T = TEXT[en ? "en" : "ko"];
   const router = useRouter();
@@ -211,6 +230,7 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
 
   const pick = (entry: RecentSearch) => {
     writeRecent(withRecent(readRecent(), entry));
+    startAtMain();
     close();
   };
   const go = (entry: SearchEntry) => {
