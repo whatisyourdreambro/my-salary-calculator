@@ -945,12 +945,13 @@ export default async function ComparePage({ params: pendingParams }: Props) {
               </Link>
             ))}
           </div>
-          <p className="mt-4 flex flex-wrap items-center justify-between gap-x-4 text-sm">
+          <p className="mt-4 flex items-center justify-between gap-x-2 whitespace-nowrap text-sm">
             <Link href="/salary-db" className="text-electric font-bold hover:underline">
               ← 회사별 연봉 DB 전체 보기
             </Link>
-            <Link href="/company/compare" className="text-electric font-bold hover:underline">
-              다른 두 회사 견주기 →
+            {/* 가장 좁은 화면에서는 뺀다 — 표 위의 '회사 바꾸기'가 같은 곳으로 간다(줄이 늘면 아래 광고가 20px 내려간다) */}
+            <Link href="/company/compare" className="text-electric font-bold hover:underline max-[343px]:hidden">
+              다른 회사 비교 →
             </Link>
           </p>
         </section>

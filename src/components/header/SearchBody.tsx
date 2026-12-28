@@ -11,7 +11,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Building2, CornerDownLeft, History, Trophy, X } from "lucide-react";
+import { ArrowRight, Building2, CornerDownLeft, GitCompare, History, Trophy, X } from "lucide-react";
 import Link from "@/components/AppLink";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import { SplitBar } from "@/components/motion/Meter";
@@ -295,6 +295,8 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
   // 한 글자나 첫소리는 설명의 아무 데나 걸린다 → 제목에서만 짚는다
   const deep = said.length > 1 && !/^[ㄱ-ㅎ]+$/.test(said);
   let index = look?.amount ? 0 : -1;
+  /** 회사 한 곳만 찾았을 때 그 회사 */
+  const lone = look?.rows.find((entry) => /^\/salary-db\/[^/]+$/.test(entry.href) && entry.category === "회사");
 
   return (
     <>
@@ -400,7 +402,17 @@ export default function SearchBody({ query, setQuery, close, control, waiting, i
               </Link>
             )}
             {/* 한두 곳만 나왔을 때 — 빈 화면 대신 다음에 찾을 말을 놓는다 */}
-            {!empty && !look.near && look.rows.length < 3 && <div className="px-4 pt-6 sm:px-5">{popular}</div>}
+            {!empty && !look.near && look.rows.length < 3 && (
+              <div className="grid grid-cols-1 gap-6 px-4 pt-4 sm:px-5">
+                {!en && lone && (
+                  <Link href={`/company/compare#${lone.href.slice("/salary-db/".length)}`} onClick={close} className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border bg-background text-sm font-semibold text-link no-underline hover:border-primary/50">
+                    <GitCompare size={17} aria-hidden="true" />
+                    {`${lone.title}, 다른 회사와 비교`}
+                  </Link>
+                )}
+                {popular}
+              </div>
+            )}
             {(empty || look.near) && (
               <div className="grid grid-cols-1 gap-6 px-4 pt-6 sm:px-5">
                 {empty && <p className="text-center text-sm text-foreground">{T.noResults}</p>}

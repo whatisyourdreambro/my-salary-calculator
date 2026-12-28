@@ -9,7 +9,7 @@ const tools = [
   { icon: FileText, title: "연말정산 설계", description: "소득·공제 조건에 따른 예상 세금과 체크리스트", href: "/year-end-tax" },
   { icon: Receipt, title: "급여명세서", description: "입력한 조건으로 참고용 급여명세서 만들기", href: "/fun/salary-slip" },
   { icon: TrendingUp, title: "미래 연봉 예측", description: "연봉 인상률 가정에 따른 장기 시나리오", href: "/?tab=future#calculator-section" },
-  { icon: GitCompare, title: "기업 비교", description: "두 회사를 골라 직급별 연봉과 세후 월급 비교", href: "/company/compare" },
+  { icon: GitCompare, title: "기업 비교", description: "두 회사의 직급별 연봉과 세후 월급", href: "/company/compare" },
   { icon: BarChart3, title: "연봉 순위", description: "국세청 통계에서 연봉의 상대적 위치 확인", href: "/?tab=rank#calculator-section" },
   { icon: Shield, title: "종합 계산기 허브", description: "대출·저축·세금 계산기를 목적에 맞게 선택", href: "/tools" },
 ];
