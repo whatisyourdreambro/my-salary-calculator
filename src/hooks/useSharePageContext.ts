@@ -13,16 +13,21 @@ const listeners = new Set<() => void>();
 let observer: MutationObserver | undefined;
 
 const tell = () => listeners.forEach((listener) => listener());
+/** 이 파일은 거의 모든 쪽에 실린다 — ?. 와 ?? 는 옛 브라우저용으로 풀리며 길어져 쓰지 않는다 */
+const read = (selector: string, name: "href" | "content"): string | null => {
+  const el = document.querySelector<HTMLLinkElement & HTMLMetaElement>(selector);
+  return el && el[name];
+};
 
 function refresh() {
   if (typeof document === "undefined") return;
   const next: SharePageContext = {
     pathname: window.location.pathname,
-    canonical: document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? null,
+    canonical: read('link[rel="canonical"]', "href"),
     title: document.title,
     notFound: !!document.querySelector('[data-page-state="not-found"]'),
     // Build-time head metadata; sharePolicy.safePageOgImage decides whether it may become the Kakao card (B38).
-    ogImage: document.querySelector<HTMLMetaElement>('meta[property="og:image"]')?.content ?? null,
+    ogImage: read('meta[property="og:image"]', "content"),
   };
   if (last && last !== next.pathname) {
     settled = Date.now() + SETTLE_MS;
@@ -48,8 +53,7 @@ function subscribe(listener: () => void) {
   return () => {
     listeners.delete(listener);
     if (listeners.size === 0) {
-      observer?.disconnect();
-      observer = undefined;
+      observer!.disconnect();
       window.removeEventListener("popstate", refresh);
       snapshot = null;
     }
@@ -64,11 +68,11 @@ function subscribe(listener: () => void) {
  * 새 head 가 1.5초 안에 맞지 않으면(공유할 수 없는 쪽) 자리를 거둔다.
  */
 export function useSharePageContext() {
-  const pathname = usePathname() ?? "/";
+  const pathname = usePathname() || "/";
   const context = useSyncExternalStore(subscribe, () => snapshot, () => null);
   useEffect(refresh, [pathname]);
   const ready = isSharePageReady(context, pathname);
   // 앞 쪽의 것이 남아 있거나 새 쪽의 head 를 기다리는 동안은 아직 읽지 못한 것과 같다
-  const known = context?.pathname === pathname && Date.now() > settled ? context : null;
+  const known = context && context.pathname === pathname && Date.now() > settled ? context : null;
   return { pathname, context: ready ? context : null, pending: !ready && isSharePageContextPending(known, pathname) };
 }

@@ -36,7 +36,7 @@ describe("큰 글씨", () => {
     const marks: string[] = [];
     vi.stubGlobal("document", {
       createElement: () => ({ textContent: "", style: {}, offsetHeight: height, remove: () => marks.push("removed") }),
-      body: { append: () => {} }, documentElement: { setAttribute: (name: string) => marks.push(name) },
+      body: { append: () => {} }, documentElement: { dataset: { set bigText(value: string) { marks.push(`data-big-text=${value}`); } } },
     });
     markBigText();
     return marks;
@@ -45,7 +45,7 @@ describe("큰 글씨", () => {
   it("글자만 키운 휴대폰에서만 표시를 단다", () => {
     // 16px 한 줄의 높이 — 보통 16, 1.1배 18, 1.15배 18.4(올림해 읽히면 19), 1.3배 21
     for (const usual of [16, 17, 18]) expect(page(usual)).toEqual(["removed"]);
-    for (const large of [19, 21, 23, 32]) expect(page(large)).toEqual(["data-big-text", "removed"]);
+    for (const large of [19, 21, 23, 32]) expect(page(large)).toEqual(["data-big-text=", "removed"]);
   });
 
   it("표시를 보는 규칙은 늦게 오는 late.css 에, 휴대폰 폭에만 있다", () => {

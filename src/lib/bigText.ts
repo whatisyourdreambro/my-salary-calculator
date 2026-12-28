@@ -4,9 +4,10 @@
 export function markBigText(): void {
   const ruler = document.createElement("i");
   ruler.textContent = "가";
-  ruler.style.cssText = "position:absolute;visibility:hidden;font:16px/1 a";
+  // 그리기 전에 재고 치우므로 보이지 않는다
+  ruler.style.cssText = "position:absolute;font:16px/1 a";
   document.body.append(ruler);
   // 1.15배부터
-  if (ruler.offsetHeight > 18) document.documentElement.setAttribute("data-big-text", "");
+  if (ruler.offsetHeight > 18) document.documentElement.dataset.bigText = "";
   ruler.remove();
 }
