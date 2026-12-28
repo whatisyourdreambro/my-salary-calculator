@@ -7,6 +7,6 @@
   .rank-crowd { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; column-gap: 1rem; }
   .rank-crowd > p { margin-top: 0; }
 }
-/* 언덕의 높이는 폭을 따라간다 → 휴대폰에서는 326px 까지만. 더 넓으면 383~423px·447~639px 에서 아래 광고가 0.3~15.5px 내려갔다
-   (창이 낮을 때만: 842px 보다 높은 창에서는 min-h-screen 이 광고 자리를 정해 보이지 않는다, 2026-12-29) */
+/* The hill grows with its width, so on phones it stays at 326 px. Wider, the ad below went down by up to 15.5 px at 383-423 and 447-639 px
+   (2026-12-29). It only shows in a low window (568-740 px): at 844 px min-h-screen decides the place of the ad. */
 @media (max-width: 639.98px) { .rank-hill { margin-inline: max(-0.75rem, 50% - 163px); } }
