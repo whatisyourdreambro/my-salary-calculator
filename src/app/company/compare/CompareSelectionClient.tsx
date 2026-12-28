@@ -20,6 +20,7 @@ import { josa } from "@/lib/josa";
 import { lateStyles } from "@/lib/lateStyles";
 import { formatManwonKorean, formatManwonShort } from "@/lib/manwonFormat";
 import { flip } from "@/lib/motion/flip";
+import { OFFER_NAMES_KEY } from "@/lib/offerNames";
 import { markSegments } from "@/lib/searchMark";
 import "@/components/list.css";
 import "../../salary-db/looks.css";
@@ -57,7 +58,7 @@ function Race({ a, b, slugs }: { a: PickCompany; b: PickCompany; slugs: readonly
   const said = gap ? `${josa(more[1], "이/가")} 한 달에 ${formatManwonKorean(Math.abs(gap))} 더 받아요` : "두 곳의 한 달 실수령이 같아요";
   return (
     <div key={`${a[0]}${b[0]}`} data-ms-scene="load" className="ms-pick-race">
-      <div role="group" aria-label="직급마다 견주기" className="grid content-start">
+      <div role="group" aria-label="직급별 비교" className="grid content-start">
         {PICK_LEVELS.map(({ name: label, years }, i) => {
           const top = Math.max(a[3][i], b[3][i]);
           return (
@@ -84,9 +85,10 @@ function Race({ a, b, slugs }: { a: PickCompany; b: PickCompany; slugs: readonly
           <p role="status" className="sr-only">{`${name}: ${said}. 추정 금액입니다.`}</p>
         </div>
         <div className="ms-chip-row firm-mx-0">
-          {slug && <Link href={`/salary-db/compare/${slug}`} className="ms-pick-chip border-primary bg-primary text-primary-foreground">자세히 견주기<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
+          {slug && <Link href={`/salary-db/compare/${slug}`} className="ms-pick-chip border-primary bg-primary text-primary-foreground">자세히 비교<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>}
           {[a, b].map((company) => <Link key={company[0]} href={`/salary-db/${company[0]}`} className="ms-pick-chip border-border text-link firm-border-link">{`${company[1]} 연봉`}</Link>)}
-          <Link href="/calc/offer-compare" className="ms-pick-chip border-border text-link firm-border-link">받은 금액으로 비교</Link>
+          {/* 이름 둘만 이 탭에 남겨 이직 오퍼 비교의 칸에 채운다(주소에는 넣지 않는다) */}
+          <Link href="/calc/offer-compare" onClick={() => { try { sessionStorage.setItem(OFFER_NAMES_KEY, JSON.stringify([a, b].map((company) => company[1].replace(/\s*\(.*\)$/, "")))); } catch { /* 이름 없이 열린다 */ } }} className="ms-pick-chip border-border text-link firm-border-link">받은 금액으로 비교</Link>
         </div>
       </div>
     </div>
@@ -178,7 +180,7 @@ export default function CompareSelectionPage({ companies, pairs, slugs }: {
           <div className="ms-pick-body">
             {a && b ? <Race a={a} b={b} slugs={slugs} /> : (
               <div data-ms-enter={one ? "new" : undefined} key={one?.[0] ?? "none"}>
-                <h2 className="mb-2.5 text-center text-sm font-bold text-muted-foreground">{one ? `${one[1]}, 어디와 견줄까요?` : "많이 견주는 회사"}</h2>
+                <h2 className="mb-2.5 text-center text-sm font-bold text-muted-foreground">{one ? `${one[1]}, 어디와 비교할까요?` : "많이 비교하는 회사"}</h2>
                 <div className="grid grid-cols-2 gap-2 md:grid-cols-3">
                   {one ? rivalsOf(companies, one).map((company) => (
                     <button key={company[0]} type="button" onClick={() => put(a ? [a, company] : [company, b])} className="ms-pick-tile">
