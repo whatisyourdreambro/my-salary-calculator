@@ -129,7 +129,7 @@ describe("서버가 그린 계단", () => {
   it("금액·세후 월급·단추 이름이 처음부터 HTML 에 있다", () => {
     const html = renderToStaticMarkup(createElement(SalaryLadder, { steps: stepsOf("hanwha-ocean") }));
     for (const text of ["5,500만", "7,000만", "9,700만", "1.25억", "2.12억", ">387<", "기본급 5,000만", "성과급 500만"]) expect(html).toContain(text);
-    expect(html).toContain('aria-label="시니어 6~10년차 세전 9,700만원, 세후 월 635만원"');
+    expect(html).toContain('aria-label="시니어 6~10년차 세전 9,700만원, 세후 월 633만원"');
     expect(html.match(/aria-pressed="true"/g)).toHaveLength(1);
     expect(html.match(/<button type="button"/g)).toHaveLength(6); // 다섯 단 + 나와 비교
     expect(html).toContain('href="/salary/55000000"');
