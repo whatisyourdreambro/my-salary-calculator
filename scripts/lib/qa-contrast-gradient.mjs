@@ -165,7 +165,8 @@ function effectProblem(layer) {
   for (const property of ['filter', 'backdropFilter', 'maskImage', 'clipPath'])
     if (layer[property] !== undefined && layer[property] !== 'none') return `unsupported-${property}`;
   for (const property of ['mixBlendMode', 'backgroundBlendMode'])
-    if (layer[property] !== undefined && layer[property] !== 'normal') return `unsupported-${property}`;
+    // Several background pictures: Chromium may list one mode per picture ("normal, normal"). That is still normal.
+    if (layer[property] !== undefined && !String(layer[property]).split(',').every(mode => mode.trim() === 'normal')) return `unsupported-${property}`;
   if (layer.webkitTextStrokeWidth !== undefined && !/^0(?:px)?$/.test(String(layer.webkitTextStrokeWidth))) return 'unsupported-text-stroke';
   return null;
 }
