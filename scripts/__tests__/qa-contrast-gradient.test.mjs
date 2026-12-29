@@ -229,11 +229,17 @@ test('invalid syntax, hints, multiple images and unsupported colors fail closed'
 test('non-default filter/opacity/mask/blending and unmodelled image geometry stay unassessed', () => {
   for (const extra of [
     { opacity: '0.99' }, { filter: 'blur(1px)' }, { backdropFilter: 'blur(1px)' },
-    { mixBlendMode: 'multiply' }, { backgroundBlendMode: 'screen' }, { maskImage: 'linear-gradient(black, white)' },
+    { mixBlendMode: 'multiply' }, { backgroundBlendMode: 'screen' }, { backgroundBlendMode: 'normal, screen' }, { maskImage: 'linear-gradient(black, white)' },
     { clipPath: 'circle(50%)' }, { webkitTextStrokeWidth: '1px' }, { backgroundSize: '50% 100%' },
     { backgroundRepeat: 'space' }, { backgroundRepeat: 'no-repeat', backgroundPosition: '10px 0px' },
     { backgroundClip: 'border-box, content-box' },
   ]) assert.equal(assess([{ ...gradient(BLACK, 'rgb(10, 10, 10)'), ...extra }]).status, 'unassessed', JSON.stringify(extra));
+});
+
+test('a list of normal blend modes, one per background picture, reads like a single normal', () => {
+  const plain = assess([gradient(BLACK, 'rgb(10, 10, 10)')]);
+  assert.notEqual(plain.status, 'unassessed');
+  assert.deepEqual(assess([{ ...gradient(BLACK, 'rgb(10, 10, 10)'), backgroundBlendMode: 'normal, normal, normal, normal' }]), plain);
 });
 
 test('unsupported clipped text combinations cannot be confused with a solid text foreground', () => {
