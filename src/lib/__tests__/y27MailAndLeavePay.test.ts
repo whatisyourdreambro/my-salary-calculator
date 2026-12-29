@@ -12,7 +12,7 @@ import { calcVacationPay } from "@/lib/vacationPay";
 import { extractGuideFaqs } from "@/lib/guideFaq";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { getGuidePrimaryCalculator } from "@/lib/guidePrimaryCalculator";
-import { GUIDE_RATES_DAY, GUIDE_WORDS_DAY } from "@/lib/guideContentRevisions.season2027";
+import { GUIDE_WORDS_DAY } from "@/lib/guideContentRevisions.season2027";
 import { koGuides } from "@/lib/guidesContent";
 import { guideCards } from "@/lib/guidesMeta.generated";
 import { LEAVE_PAY_DAYS, LEAVE_PAY_EXAMPLE, LEAVE_PAY_MONTHLY, leavePay2027, manCheon } from "@/lib/guides/leavePayFigures2027";
@@ -229,7 +229,7 @@ describe("4) 제목·설명·카드·링크·출처", () => {
       expect(chars(g.metaDescription!)).toBeGreaterThanOrEqual(80);
       expect(chars(g.metaDescription!)).toBeLessThanOrEqual(120);
       expect(titles.has(g.title) || titles.has(g.metaTitle!), slug).toBe(false);
-      expect(getGuideContentDate(g)).toBe(slug === LEAVE ? GUIDE_RATES_DAY : GUIDE_WORDS_DAY);
+      expect(getGuideContentDate(g)).toBe(GUIDE_WORDS_DAY);
     }
   });
 

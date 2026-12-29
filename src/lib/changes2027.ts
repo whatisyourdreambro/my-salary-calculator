@@ -308,16 +308,6 @@ export const DATED_CHANGES: ChangeGroup[] = [
         source: `${LAW}/국민연금법/(22096,20261020)`,
       },
       {
-        id: "isa",
-        change: "이자·배당에 세금이 없는 계좌가 생깁니다",
-        before: "없음",
-        after: "생산적금융 ISA",
-        who: "국내 주식·펀드에 3년 이상 투자하는 사람. 연 2,000만원까지. 여는 날은 증권사 안내 확인",
-        href: "/guides/isa-account-guide",
-        basis: "조세특례제한법 제91조의29 신설(법률 제22152호, 2026-12-22 공포)",
-        source: SPECIAL_TAX,
-      },
-      {
         id: "child-allowance",
         change: "아동수당을 한 해 더 받습니다",
         before: "9세 미만",

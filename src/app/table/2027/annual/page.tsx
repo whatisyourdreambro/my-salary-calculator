@@ -133,7 +133,7 @@ function AnnualTable2027() {
             </p>
             <p className="text-faint-blue leading-relaxed mb-4">
               <strong className="text-navy">최저임금은 시급 10,700원(+3.7%)으로 확정</strong>돼
-              월 209시간 기준 2,236,300원입니다. 이 표는 건강보험 근로자 3.595%, 고용보험 1.0%를 적용하고, 간이세액표는 2026년 기준을 준용합니다.{" "}
+              월 209시간 기준 2,236,300원입니다. 이 표는 건강보험 근로자 3.595%, 고용보험 1.0%이고 간이세액표는 2026년 기준입니다.{" "}
               <strong className="text-navy">2026년 대비</strong>는 같은 계산 모형에서 요율만 바꾼 값입니다.
             </p>
           </div>

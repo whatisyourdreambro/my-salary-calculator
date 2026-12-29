@@ -130,7 +130,7 @@ const INSURANCE_RATES_2027_CARDS = [
     name: "고용보험",
     totalRate: "실업급여 2.0% + 회사 추가분",
     selfRate: "1.0%",
-    companyRate: "1.0% + 0.25~0.85% (고용안정·직능, 규모별)",
+    companyRate: "1.0% + 0.25~0.85% (고용안정 등)",
     base: "보수월액",
     purpose: "실업급여·고용안정",
     status: "확정 — 2027 실업급여 2.0%(근로자 1.0%)",

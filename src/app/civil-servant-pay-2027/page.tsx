@@ -290,7 +290,7 @@ export default function CivilServantPay2027Page() {
         <div className="text-center mb-10">
           <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
             <Calendar className="w-4 h-4" />
-            {CONFIRMED ? `${finalPct}% 인상 · 공포 완료 · 확정표` : `${pct}% 인상 · 예산 통과 · 예상표`}
+            {CONFIRMED ? `${finalPct}% 인상 · 공포 완료 · 확정표` : `${pct}% 인상 · ${APPROVED ? "의결" : "예산 통과"} · 예상표`}
           </p>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
             2027년 공무원 봉급표 <span className="text-electric">{`인상률 ${CONFIRMED ? finalPct : pct}%`}</span>
@@ -304,7 +304,7 @@ export default function CivilServantPay2027Page() {
           ) : (
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             {/* 값·굵은 글씨로 글 조각을 나누지 않는다 — 웹 글꼴이 도착할 때 조각이 줄 사이를 건너뛰면 화면 밀림(CLS)이 몇 배로 계산된다(2026-12-25) */}
-            {`2027년 공무원 보수 인상률은 국회 통과 예산 기준 ${pct}%입니다. 봉급표는 공포로 확정됩니다. 2026년 봉급에 적용하면 9급 1호봉 봉급은 약 ${fmt(g9h1)}원, 수당·공제 전 예상치입니다.`}
+            {`2027년 공무원 보수 인상률은 ${APPROVED ? "국무회의 의결" : "국회 통과 예산"} 기준 ${pct}%입니다. 봉급표는 공포로 확정됩니다. 2026년 봉급에 적용하면 9급 1호봉 봉급은 약 ${fmt(g9h1)}원, 수당·공제 전 예상치입니다.`}
           </p>
           )}
           {CONFIRMED ? (

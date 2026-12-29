@@ -131,7 +131,7 @@ describe("날짜순 표", () => {
     const from = C.DATED_CHANGES.map((g) => g.from);
     expect(from).toEqual([...from].sort());
     expect(new Set(rows.map((r) => r.id)).size).toBe(rows.length);
-    expect(rows.length).toBe(OPEN ? 23 : 24);
+    expect(rows.length).toBe(23);
     // 둘째 광고가 바로 아래에 있다. 26줄이 되면 761~1023px 에서 그 광고가 내려간다(2026-12-27 실측, changes2027.ts 머리의 ★).
     // 더 넣으려면 아래 글에 이미 있는 줄을 같은 수만큼 표에서 뺀다
     expect(rows.length).toBeLessThanOrEqual(25);
