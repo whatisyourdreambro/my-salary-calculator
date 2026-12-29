@@ -209,11 +209,11 @@ export default function WeeklyHolidayAllowance2026Page() {
             <li>주급 (기본): 10,700원 × 40시간 = 428,000원</li>
             <li>주휴수당: 85,600원</li>
             <li>주급 총액 (주휴 포함): <strong>513,600원</strong></li>
-            <li>월 최저임금 (209시간 × 10,700원): <strong className="text-electric">2,236,300원</strong></li>
+            <li>월급 (209시간 × 10,700원): <strong className="text-electric">2,236,300원</strong></li>
           </ul>
           <p>
-            법정 월 최저임금(주휴 포함)이 2,236,300원이므로, 알바·파트타임도 풀타임 시 이 금액
-            미만으로 받으면 임금체불에 해당할 수 있습니다.
+            법정 월 최저임금(주휴 포함)이 2,236,300원이라, 알바도 풀타임으로 일하고
+            이보다 적게 받으면 임금체불일 수 있습니다.
           </p>
 
           <h2 className="text-xl font-black text-navy dark:text-canvas-50 mt-10">

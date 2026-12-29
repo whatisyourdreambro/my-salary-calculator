@@ -1366,8 +1366,8 @@ const coupangFulfillmentPay = `
 
 <h2 class="mt-12 text-2xl font-bold text-primary">📊 쿠팡 풀필먼트 시급 구조 (2027)</h2>
 <ul class="space-y-2 mt-4">
-<li>· <strong>기본 시급</strong>: 약 10,700~11,500원 (최저시급 이상)</li>
-<li>· <strong>야간 가산</strong>: 22~06시 근무 시 50% 추가 → 약 16,050~17,250원</li>
+<li>· <strong>기본 시급</strong>: 10,700~11,500원 (최저시급 이상)</li>
+<li>· <strong>야간 가산</strong>: 22~06시 근무 시 50% 추가 → 16,050~17,250원</li>
 <li>· <strong>휴일 가산</strong>: 일·공휴일 근무 50% 추가</li>
 <li>· <strong>주휴수당</strong>: 주 15시간+ 근무 + 개근 시 추가 (별도)</li>
 </ul>
@@ -1777,7 +1777,7 @@ export const hotNewsMay2026: Guide[] = [
     slug: "coupang-fulfillment-night-pay-2026",
     title: "쿠팡 풀필먼트 야간 알바 — 시급 17,000원 + 주휴수당 월 336만원",
     description:
-      "쿠팡 풀필먼트 야간(22~6시) 시급 약 16,050~17,250원. 주 40시간 + 주휴수당 시 월 약 336만원, 실수령 290~295만원. 산재보험 가입, 종소세 신고 없음.",
+      "쿠팡 풀필먼트 야간(22~6시) 시급 16,050~17,250원. 주 40시간 + 주휴수당 시 월 약 336만원, 실수령 290~295만원. 산재보험 가입, 종소세 신고 없음.",
     category: "연봉",
     tags: ["쿠팡", "풀필먼트", "야간 알바", "주휴수당", "시급", "2027"],
     level: "초급",

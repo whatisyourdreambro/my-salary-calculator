@@ -2447,7 +2447,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2027-01-01",
   "views": 0,
   "lang": "en",
-  "contentChars": 3863
+  "contentChars": 3862
  },
  {
   "slug": "year-end-tax-deductions-guide",
@@ -3004,7 +3004,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "coupang-fulfillment-night-pay-2026",
   "title": "쿠팡 풀필먼트 야간 알바 — 시급 17,000원 + 주휴수당 월 336만원",
-  "description": "쿠팡 풀필먼트 야간(22~6시) 시급 약 16,050~17,250원. 주 40시간 + 주휴수당 시 월 약 336만원, 실수령 290~295만원. 산재보험 가입, 종소세 신고 없음.",
+  "description": "쿠팡 풀필먼트 야간(22~6시) 시급 16,050~17,250원. 주 40시간 + 주휴수당 시 월 약 336만원, 실수령 290~295만원. 산재보험 가입, 종소세 신고 없음.",
   "category": "연봉",
   "tags": [
    "쿠팡",
@@ -3019,7 +3019,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1773
+  "contentChars": 1769
  },
  {
   "slug": "newlywed-asset-tax-saving-2026",
