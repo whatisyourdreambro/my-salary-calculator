@@ -9,6 +9,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { getCalculatorBySlug } from "@/lib/simpleCalculators";
+import { defaultOn } from "@/lib/simpleCalculators/dated";
 import { MINIMUM_WAGE_2026, MINIMUM_WAGE_2027, MONTHLY_HOURS } from "@/config/minimumWage";
 import {
   UNEMPLOYMENT_BENEFIT_2026,
@@ -145,7 +146,8 @@ describe("SI-08 — 최저임금·실업급여 상수 정본", () => {
     for (const slug of ["hourly-to-yearly", "holiday-allowance-quick"]) {
       const def = getCalculatorBySlug(slug);
       expect(def?.fields[0]?.name, slug).toBe("hourly");
-      expect(def?.fields[0]?.defaultValue, slug).toBe(MINIMUM_WAGE_2027.hourly);
+      // 시급 계산기의 처음 값은 날짜를 따른다(dated.ts) — 새해부터 2027년 최저시급
+      expect(def && defaultOn(def.fields[0], "2027-01-01"), slug).toBe(MINIMUM_WAGE_2027.hourly);
     }
   });
 });

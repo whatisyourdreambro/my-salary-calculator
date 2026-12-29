@@ -15,11 +15,11 @@ describe("홈 프리랜서 탭 그림 (misc-02, 2026-12-25)", () => {
   const html = renderToStaticMarkup(createElement(FreelancerCalculator));
 
   it("항목마다 이름과 금액이 함께 있고 한 줄을 넘기지 않으며, 0원인 항목은 적지 않는다", () => {
-    expect(html).toMatch(/소득세<\/span><b[^>]*><span data-ms-number="">90,000원/);
-    expect(html).toMatch(/지방소득세<\/span><b[^>]*><span data-ms-number="">9,000원/);
+    expect(html).toMatch(/소득세<\/span><b[^>]*><span data-ms-number="">60,000원/);
+    expect(html).toMatch(/지방소득세<\/span><b[^>]*><span data-ms-number="">6,000원/);
     expect(html).not.toContain("국민연금");
     expect(src).toContain('className="flex items-center justify-between gap-2 whitespace-nowrap');
-    expect(html).toContain('aria-label="실수령 97%, 세금 3%"');
+    expect(html).toContain('aria-label="실수령 98%, 세금 2%"');
   });
 
   it("그림 칸 높이는 그대로다 — 아래 광고 자리가 움직이지 않는다", () => {

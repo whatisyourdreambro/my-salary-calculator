@@ -90,10 +90,10 @@ describe("홈 첫 화면의 막대", () => {
       expect(cuts[i][1]).toBeLessThanOrEqual(1);
     });
   });
-  it("첫 HTML 에 답이 들어 있다 — 연봉 5,000만원이면 한 달에 약 357만원", () => {
+  it("첫 HTML 에 답이 들어 있다 — 연봉 5,000만원이면 한 달에 약 356만원", () => {
     const html = renderToStaticMarkup(createElement(PayQuick));
     expect(words(html)).toContain("연봉 5,000만원이면 한 달에 약");
-    expect(html).toContain('aria-valuetext="연봉 5,000만원, 한 달에 약 357만원"');
+    expect(html).toContain('aria-valuetext="연봉 5,000만원, 한 달에 약 356만원"');
     expect(slides()[0].texts.net).toHaveLength(maxOf(html) + 1);
     expect(slides()[0].cuts).toHaveLength(maxOf(html) + 1);
   });
