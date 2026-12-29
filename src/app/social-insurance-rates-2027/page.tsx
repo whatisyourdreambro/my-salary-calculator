@@ -128,7 +128,7 @@ const INSURANCE_RATES_2027_CARDS = [
   },
   {
     name: "고용보험",
-    totalRate: "실업급여 2.0% + 회사 추가분",
+    totalRate: "2.0% + 회사 추가분",
     selfRate: "1.0%",
     companyRate: "1.0% + 0.25~0.85% (고용안정 등)",
     base: "보수월액",
@@ -230,7 +230,7 @@ export default function SocialInsuranceRates2027Page() {
           <PublishedMeta publishedDate="2026-08-31" updatedDate="2027-01-01" className="mb-2" />
           {/* 광고(InArticleAd) 위 문단 — 문구 길이를 기존 이하로 유지 (2026-08-16 규칙) */}
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
-            국민연금 총 10.0% 인상·최저임금 시급{" "}
+            국민연금 총 10.0% 인상·최저임금{" "}
             {MIN_WAGE_2027.toLocaleString("ko-KR")}원·건강보험 동결은 확정, 산재는
             미정. 무엇이 정해졌고 무엇이 남았는지 한 페이지에서.
           </p>
