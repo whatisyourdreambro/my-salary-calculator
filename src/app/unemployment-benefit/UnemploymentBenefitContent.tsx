@@ -265,7 +265,7 @@ export default function UnemploymentBenefitContent() {
       <p className="flex items-start gap-2">
        <Info className="w-4 h-4 mt-0.5 shrink-0 text-primary" />
        2027년 이직자 기준: 하한액은 최저시급(10,700원)의 80% × 1일 소정근로시간으로
-       8시간 기준 68,480원(월 약 205만원)이며, 상한액(68,100원)보다 우선합니다. 신청 후 7일 대기기간이 있어 첫 지급은 약 3주 후 시작됩니다.
+       8시간 기준 68,480원(월 약 205만원), 상한액은 그 103%인 70,534원입니다. 신청 후 7일 대기기간이 있어 첫 지급은 약 3주 후 시작됩니다.
       </p>
      </div>
     </section>
@@ -511,9 +511,8 @@ export default function UnemploymentBenefitContent() {
     </table>
     <p className="mt-4 text-xs leading-6 text-muted-foreground">
      위 계산기는 2027년 이직자 기준입니다. 2026년에 퇴사했다면 상한액은 {formatNumber(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원이고,
-     하한액은 표의 2026년 칸을 보세요. 근거: 고용보험법 제45조·제46조, 같은 법 시행령 제68조. 상한액을
-     올리는 시행령 개정은 2026년 12월 25일 확인 때 공포 전이었으므로, 2027년에 퇴사했다면 고용24에서 상한액을
-     다시 확인하세요.
+     하한액은 표의 2026년 칸을 보세요. 근거: 고용보험법 제45조·제46조, 같은 법 시행령 제68조. 2027년 상한액은
+     하루 8시간 하한액의 103%입니다(2026년 12월 29일 국무회의 의결).
     </p>
     {/* 고용보험법 제45조 제2항 — 평균임금이 통상임금보다 적으면 통상임금이 기초일액. 위 계산기는 평균임금만 받는다(2026-12-25) */}
     <h3 className="mt-6 mb-2 text-base font-bold">통상임금이 평균임금보다 많으면 통상임금으로 계산합니다</h3>

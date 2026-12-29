@@ -66,11 +66,11 @@ export const EDITORIAL_TRUST_PAGES: Readonly<Record<string, EditorialTrustNoteCo
     official: true,
     checkedOn: "2026-12-25",
   },
-  // PublishedMeta updatedDate — 2027 장기요양 13.90%(2026-10-30 장기요양위원회 의결) 반영.
+  // PublishedMeta updatedDate — 고용보험 1.0%(2026-12-29 국무회의 의결) 반영.
   "/social-insurance-rates-2027": {
     sources: "연금개혁법, 건정심·장기요양위원회 의결, 고용노동부 고시",
     official: true,
-    checkedOn: "2026-12-25",
+    checkedOn: "2026-12-29",
   },
   // PublishedMeta updatedDate — 실수령 참고치에 2027 장기요양 확정 비율 반영.
   "/minimum-wage-2027": {
@@ -101,11 +101,11 @@ export const EDITORIAL_TRUST_TABLE_2026: EditorialTrustNoteContent = {
   checkedOn: "2026-09-25",
 };
 
-/** /table/2027/{annual,monthly,weekly,hourly} — 4개 표 Dataset dateModified(2027 장기요양 확정 반영 재산출일)와 같은 날 */
+/** /table/2027/{annual,monthly,weekly,hourly} — 4개 표 Dataset dateModified(2027 고용보험 1.0% 반영 재산출일)와 같은 날 */
 export const EDITORIAL_TRUST_TABLE_2027: EditorialTrustNoteContent = {
   sources: "2027년 확정 요율 발표, 국세청 근로소득 간이세액표",
   official: true,
-  checkedOn: "2026-11-01",
+  checkedOn: "2026-12-29",
 };
 
 const COMPANY_ESTIMATE_NOTE = "직급별 연봉은 공개 자료를 종합한 자체 추정치입니다.";

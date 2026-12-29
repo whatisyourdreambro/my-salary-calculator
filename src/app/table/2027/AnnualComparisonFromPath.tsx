@@ -20,7 +20,7 @@ export default function AnnualComparisonFromPath({ rows }: { rows: ComparisonRow
     <div data-msy-module="annual-comparison-2027" className="mx-auto my-10 max-w-5xl px-4 text-foreground sm:px-6 lg:px-8">
       <h2 id="annual-comparison-2027" className="text-xl font-bold">연봉별 2026년·2027년 월 실수령액 비교</h2>
       <p className="mt-3 text-sm leading-6 text-muted-foreground">
-        본인 1명, 월 비과세 20만원 기준이며 단위는 원입니다. 국민연금 5.0%와 장기요양 13.90%를 반영했고, 고용보험은 0.9%로 계산했습니다.
+        본인 1명, 월 비과세 20만원 기준이며 단위는 원입니다. 국민연금 5.0%와 장기요양 13.90%를 반영했고, 고용보험은 1.0%로 계산했습니다.
       </p>
       <table aria-labelledby="annual-comparison-2027" className="mt-5 w-full text-sm tabular-nums">
         <thead>

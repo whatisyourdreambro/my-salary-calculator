@@ -3,13 +3,12 @@
 import type { SeasonBadge } from "@/config/seasonLinks";
 
 export const headerSeasonItems: { name: string; href: string; description?: string; badge?: SeasonBadge }[] = [
-  {"name":"연말정산 간소화 — 2027 허브","href":"/year-end-tax-2027","description":"간소화 자료 조회부터 회사 제출까지 단계별 순서","badge":"SEASON"},
-  {"name":"삼성전자 OPI 세후 계산기","href":"/calc/samsung-bonus","description":"발표된 사업부별 지급률 입력 — 세후 실수령액","badge":"HOT"},
-  {"name":"SK하이닉스 성과급 계산기","href":"/calc/sk-hynix-bonus","description":"1월 PI·2월 PS 세후 금액","badge":"HOT"},
-  {"name":"연말정산 환급금 계산기","href":"/year-end-tax","description":"간소화 자료 기준 예상 환급·추가납부액","badge":"SEASON"},
-  {"name":"자동차세 연납 계산기","href":"/auto-tax-2026","description":"1/16~2/1 한 번에 내면 약 4.6% 할인","badge":"SEASON"},
-  {"name":"2027 연봉 실수령액 표","href":"/table/2027/annual","description":"국민연금 10%(근로자 5%) 적용 — 올해 세후 월급","badge":"NEW"},
-  {"name":"2027 공무원 봉급표 — 예산 3.9%","href":"/civil-servant-pay-2027","description":"16년 만 최대 인상 · 9급 1호봉 예상 월급","badge":"HOT"},
+  {"name":"연말정산 2027 총정리 허브","href":"/year-end-tax-2027","description":"2026년 귀속 — 12/31 전 마지막 점검 로드맵","badge":"SEASON"},
+  {"name":"삼성전자 하반기 TAI 세후 계산기","href":"/calc/samsung-bonus","description":"사업부별 지급률 입력 — 세후 실수령액","badge":"HOT"},
+  {"name":"신용카드 소득공제 계산기","href":"/credit-card-deduction-2026","description":"연말 결제수단별 공제율·한도","badge":"SEASON"},
+  {"name":"의료비 세액공제 계산기","href":"/medical-tax-credit-2026","description":"난임 30%·무한도 대상 구분","badge":"SEASON"},
+  {"name":"IRP·연금저축 세액공제 계산기","href":"/tools/finance/irp","description":"12/31까지 납입분만 공제 — 연 900만 한도","badge":"SEASON"},
+  {"name":"2027 공무원 봉급표 — 3.9% 인상","href":"/civil-servant-pay-2027","description":"9급 첫해 월평균 300만원 · 호봉별 월급","badge":"HOT"},
   {"name":"2027 4대보험 요율표","href":"/social-insurance-rates-2027","description":"국민연금 10% 확정 — 내 월급 공제 변화","badge":"NEW"},
   {"name":"2027 최저임금 10,700원 확정","href":"/minimum-wage-2027","description":"+3.7%·월 223.6만원 환산","badge":"HOT"},
   {"name":"2027년 달라지는 제도","href":"/tax-reform-2026","description":"월급·세금·보험·휴가 날짜순","badge":"HOT"},

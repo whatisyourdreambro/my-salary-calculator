@@ -12,7 +12,7 @@ import { calcVacationPay } from "@/lib/vacationPay";
 import { extractGuideFaqs } from "@/lib/guideFaq";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { getGuidePrimaryCalculator } from "@/lib/guidePrimaryCalculator";
-import { GUIDE_WORDS_DAY } from "@/lib/guideContentRevisions.season2027";
+import { GUIDE_RATES_DAY, GUIDE_WORDS_DAY } from "@/lib/guideContentRevisions.season2027";
 import { koGuides } from "@/lib/guidesContent";
 import { guideCards } from "@/lib/guidesMeta.generated";
 import { LEAVE_PAY_DAYS, LEAVE_PAY_EXAMPLE, LEAVE_PAY_MONTHLY, leavePay2027, manCheon } from "@/lib/guides/leavePayFigures2027";
@@ -93,7 +93,7 @@ describe("2) 연차수당 — 세전·세후 금액", () => {
   const handTax = (gross: number) => {
     const work = gross <= 45_000_000 ? 7_500_000 + (gross - 15_000_000) * 0.15 : 12_000_000 + (gross - 45_000_000) * 0.05;
     const health = gross * 0.03595;
-    const base = gross - work - 1_500_000 - gross * 0.05 - (health + health * 0.139 + gross * 0.009);
+    const base = gross - work - 1_500_000 - gross * 0.05 - (health + health * 0.139 + gross * 0.01);
     expect(base).toBeGreaterThan(14_000_000);
     expect(base).toBeLessThan(50_000_000);
     const tax = 840_000 + (base - 14_000_000) * 0.15;
@@ -102,7 +102,7 @@ describe("2) 연차수당 — 세전·세후 금액", () => {
   };
 
   it("2027년 요율이 손 계산에 쓴 값과 같다", () => {
-    expect(INSURANCE_RATES_2027).toMatchObject({ NATIONAL_PENSION: 0.05, HEALTH_INSURANCE: 0.03595, LONG_TERM_CARE_RATIO: 0.139, EMPLOYMENT_INSURANCE: 0.009, LOCAL_INCOME_TAX_RATIO: 0.1 });
+    expect(INSURANCE_RATES_2027).toMatchObject({ NATIONAL_PENSION: 0.05, HEALTH_INSURANCE: 0.03595, LONG_TERM_CARE_RATIO: 0.139, EMPLOYMENT_INSURANCE: 0.01, LOCAL_INCOME_TAX_RATIO: 0.1 });
   });
 
   it("하루치·공제·세후가 손으로 셈한 값과 몇 원 안에서 같다", () => {
@@ -116,7 +116,7 @@ describe("2) 연차수당 — 세전·세후 금액", () => {
         expect(Math.abs(f.tax - tax), name).toBeLessThan(5);
         expect(Math.abs(f.pension - gross * 0.05), name).toBeLessThan(3);
         expect(Math.abs(f.health - gross * 0.03595 * 1.139), name).toBeLessThan(3);
-        expect(Math.abs(f.employment - gross * 0.009), name).toBeLessThan(3);
+        expect(Math.abs(f.employment - gross * 0.01), name).toBeLessThan(3);
         expect(f.deductions, name).toBe(f.tax + f.pension + f.health + f.employment);
         expect(f.net, name).toBe(f.gross - f.deductions);
       }
@@ -124,10 +124,10 @@ describe("2) 연차수당 — 세전·세후 금액", () => {
   });
 
   it("글의 표·첫 문장·카드·검색 설명의 숫자", () => {
-    const table = [["5일", "57만 4천 → 44만 1천원", "76만 6천 → 58만 2천원"], ["10일", "114만 8천 → 88만 1천원", "153만 1천 → 116만 3천원"], ["15일", "172만 2천 → 132만 2천원", "229만 7천 → 174만 5천원"]];
+    const table = [["5일", "57만 4천 → 44만원", "76만 6천 → 58만 1천원"], ["10일", "114만 8천 → 88만원", "153만 1천 → 116만 2천원"], ["15일", "172만 2천 → 132만 1천원", "229만 7천 → 174만 3천원"]];
     const body = guide(LEAVE).content;
     for (const row of table) expect(hasRow(body, row), row.join(" ")).toBe(true);
-    expect(plain(body)).toContain("월급 300만원이면 10일치 114만 8천원에서 88만 1천원 쯤 남습니다(2027년 요율)");
+    expect(plain(body)).toContain("월급 300만원이면 10일치 114만 8천원에서 88만원 쯤 남습니다(2027년 요율)");
     // 카드와 검색 설명은 손으로 적은 숫자다
     expect(Math.round(LEAVE_PAY_EXAMPLE.gross / 10_000)).toBe(115);
     expect(Math.round(LEAVE_PAY_EXAMPLE.net / 10_000)).toBe(88);
@@ -142,8 +142,8 @@ describe("2) 연차수당 — 세전·세후 금액", () => {
       expect(hasRow(below, [name, `${manCheon(won)}원`, when]), name).toBe(true);
     }
     expect(plain(below)).toContain("하루 약 11만 4,800원입니다");
-    // 세전에서 빠지는 비율 — 2027년 요율로 셈한 값(23.3%, 24.0%)
-    expect(plain(below)).toContain("모두 더하면 26만 7천원이고, 비율로는 세전 금액의 23%쯤입니다. 월급 400만원이면 24%쯤입니다");
+    // 세전에서 빠지는 비율 — 2027년 요율로 셈한 값(23.3%, 24.1%)
+    expect(plain(below)).toContain("모두 더하면 26만 8천원이고, 비율로는 세전 금액의 23%쯤입니다. 월급 400만원이면 24%쯤입니다");
   });
 
   it("연차수당 계산기(/calc/vacation-pay)와 세전이 같고, 세후는 요율 연도만 다르다", () => {
@@ -229,7 +229,7 @@ describe("4) 제목·설명·카드·링크·출처", () => {
       expect(chars(g.metaDescription!)).toBeGreaterThanOrEqual(80);
       expect(chars(g.metaDescription!)).toBeLessThanOrEqual(120);
       expect(titles.has(g.title) || titles.has(g.metaTitle!), slug).toBe(false);
-      expect(getGuideContentDate(g)).toBe(GUIDE_WORDS_DAY);
+      expect(getGuideContentDate(g)).toBe(slug === LEAVE ? GUIDE_RATES_DAY : GUIDE_WORDS_DAY);
     }
   });
 

@@ -42,7 +42,7 @@ describe("year-end-bonus-tax 귀속연도 정정 (N2-calc-01)", () => {
     expect(r27.ltcRatio).toBe("13.9%");
   });
 
-  it("'최대 약 0.3%' — 2027 근로자 국민연금 인상분 + 장기요양 인상분이 보너스의 0.3% 를 넘지 않는다", () => {
+  it("'최대 약 0.4%' — 2027 근로자 국민연금·장기요양·고용보험 인상분이 보너스의 0.4% 를 넘지 않는다", () => {
     const r26 = INSURANCE_RATES_BY_YEAR[2026];
     const r27 = INSURANCE_RATES_BY_YEAR[2027];
     const extra =
@@ -50,7 +50,8 @@ describe("year-end-bonus-tax 귀속연도 정정 (N2-calc-01)", () => {
       (r27.HEALTH_INSURANCE * r27.LONG_TERM_CARE_RATIO - r26.HEALTH_INSURANCE * r26.LONG_TERM_CARE_RATIO) +
       (r27.HEALTH_INSURANCE - r26.HEALTH_INSURANCE) +
       (r27.EMPLOYMENT_INSURANCE - r26.EMPLOYMENT_INSURANCE);
-    expect(extra).toBeGreaterThan(0.0025);
-    expect(extra).toBeLessThanOrEqual(0.003);
+    // 0.25%p + 3.595% × (13.90% − 13.14%) = 0.0273%p + 0.1%p = 0.3773%p
+    expect(extra).toBeGreaterThan(0.0035);
+    expect(extra).toBeLessThanOrEqual(0.004);
   });
 });

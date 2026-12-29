@@ -17,7 +17,7 @@ export default function SalaryTableNextSteps({ year, unit }: { year: 2026 | 2027
         <Link href={`/table/${year}/${key}`} className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4">{year} {item.title} 실수령액 표 →</Link>
         <p className="text-sm leading-6 text-muted-foreground">{item.reason}</p>
       </li>)}
-      <li><Link href={`/table/${otherYear}/${unit}`} className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4">{otherYear} {units[unit].title} 표와 비교 →</Link><p className="text-sm leading-6 text-muted-foreground">{otherYear === 2027 ? '2027년 국민연금 요율 인상 등을 반영한 금액과 비교해 보세요. 고용보험 요율은 공포 내용에 따라 달라질 수 있습니다.' : '2026년 기준으로 계산한 금액과 비교해 보세요.'}</p></li>
+      <li><Link href={`/table/${otherYear}/${unit}`} className="inline-flex min-h-11 items-center font-bold text-primary underline underline-offset-4">{otherYear} {units[unit].title} 표와 비교 →</Link><p className="text-sm leading-6 text-muted-foreground">{otherYear === 2027 ? '2027년 국민연금 요율 인상 등을 반영한 금액과 비교해 보세요.' : '2026년 기준으로 계산한 금액과 비교해 보세요.'}</p></li>
     </ul>
     {year === 2026 && unit === 'monthly' && <p className="mt-5 text-sm leading-6 text-muted-foreground">고소득 구간의 계산 예시가 필요하다면 <Link href="/monthly/20000000" className="text-primary underline underline-offset-4">월급 2,000만원의 공제 항목과 실수령액</Link>을 따로 확인할 수 있습니다.</p>}
   </section>;

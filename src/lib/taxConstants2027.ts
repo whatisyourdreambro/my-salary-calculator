@@ -22,13 +22,11 @@ import { INSURANCE_RATES_2026, type InsuranceRates } from "./taxConstants2026";
  *   (2026 0.9448%, +5.78%). 출처: 보건복지부 보도자료 2026-10-30
  *   https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1492396&mid=a10503010100&nPage=1&tag=
  *   (0.9994% ÷ 7.19% = 13.8999…% — 고시 비율 13.90% 를 쓴다. 근로자 부담 소득 대비 0.4997%)
- * - 고용보험 0.9% — 시행 중인 시행령의 요율: 고용노동부 2026-09-01 「고용보험 제도개편 방안」이 실업급여 요율을
- *   근로자·회사 각 0.9%→1.0% 로 올리는 안을 냈으나 개정령이 공포되지 않았다. 공포 전까지는 0.9% 가 법정 요율이다.
- *   2026-09-22 고용산재보험료징수법 시행령 일부개정령안 입법예고(고용노동부공고 제2026-450호): 제12조제1항제2호
- *   실업급여 보험료율 1천분의 18 → 1천분의 20, 부칙 2027-01-01 시행, 의견제출 2026-11-02 까지 — 2026-12-25 확인 시
- *   공포 전(국가법령정보센터 연혁의 최신본은 2025-12-23 대통령령 제35935호:
- *   https://www.law.go.kr/LSW/lsHstListR.do?lsId=009842).
- *   ★ 게시하는 날 아침 이 연혁을 다시 연다. 2027-01-01 시행 개정령이 있으면 0.01 로 바꾼 뒤에만 게시한다.
+ * - 고용보험 1.0% — 실업급여 요율을 근로자·회사 각 0.9%→1.0% 로 올리는 고용산재보험료징수법 시행령 개정안이
+ *   2026-12-29 국무회의에서 의결됐다(고용노동부 소관 시행령 6건, 아주경제 https://www.ajunews.com/view/20261229095134796).
+ *   안: 고용노동부 2026-09-01 「고용보험 제도개편 방안」, 2026-09-22 입법예고(공고 제2026-450호, 제12조제1항제2호
+ *   1천분의 18 → 1천분의 20, 부칙 2027-01-01 시행). 관보에 공포되면 여기에 대통령령 번호와 공포일을 적는다
+ *   (연혁: https://www.law.go.kr/LSW/lsHstListR.do?lsId=009842).
  *   https://www.moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20260900688
  * - 지방소득세 — 소득세의 10% (변동 없음).
  */
@@ -36,15 +34,14 @@ export const INSURANCE_RATES_2027: InsuranceRates = {
   NATIONAL_PENSION: 0.05,
   HEALTH_INSURANCE: INSURANCE_RATES_2026.HEALTH_INSURANCE,
   LONG_TERM_CARE_RATIO: 0.139,
-  EMPLOYMENT_INSURANCE: INSURANCE_RATES_2026.EMPLOYMENT_INSURANCE,
+  EMPLOYMENT_INSURANCE: 0.01,
   LOCAL_INCOME_TAX_RATIO: INSURANCE_RATES_2026.LOCAL_INCOME_TAX_RATIO,
 };
 
 /**
  * 2027 요율 항목별 확정 상태.
  * confirmed = 공식 결정·법령으로 2027 값이 확정됨 / provisional = 2026 값 준용 중(결정 대기).
- * 고용보험 confirmed 는 '개정령 공포 없이 해를 넘겨 0.9% 가 그대로 법정 요율'이라는 뜻이다. 2027-01-01 이후 게시본
- * 전용이며, 마지막 확인은 2026-12-25 이다 — 게시하는 날의 확인(위 ★)이 이 값의 조건이다.
+ * 고용보험 confirmed 는 2026-12-29 국무회의 의결을 뜻한다 — 대통령령 번호와 공포일은 관보에 실리면 위에 적는다.
  * 장기요양은 2026-10-30 장기요양위원회 의결로 확정(위 INSURANCE_RATES_2027 주석).
  */
 export const INSURANCE_RATES_2027_STATUS: Readonly<

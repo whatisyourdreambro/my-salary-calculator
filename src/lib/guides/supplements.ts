@@ -390,11 +390,11 @@ const samsungOpiForecastSupplement = `
 <table class="w-full text-sm">
 <thead><tr><th>지급률</th><th>연봉 6,000만원</th><th>연봉 8,000만원</th><th>연봉 1억원</th></tr></thead>
 <tbody>
-<tr><td>50%</td><td>2,151만원</td><td>2,769만원</td><td>3,087만원</td></tr>
-<tr><td>47%</td><td>2,023만원</td><td>2,626만원</td><td>2,909만원</td></tr>
-<tr><td>41%</td><td>1,766만원</td><td>2,327만원</td><td>2,554만원</td></tr>
-<tr><td>36%</td><td>1,552만원</td><td>2,045만원</td><td>2,258만원</td></tr>
-<tr><td>12%</td><td>547만원</td><td>684만원</td><td>845만원</td></tr>
+<tr><td>50%</td><td>2,149만원</td><td>2,767만원</td><td>3,085만원</td></tr>
+<tr><td>47%</td><td>2,021만원</td><td>2,625만원</td><td>2,907만원</td></tr>
+<tr><td>41%</td><td>1,765만원</td><td>2,324만원</td><td>2,553만원</td></tr>
+<tr><td>36%</td><td>1,552만원</td><td>2,043만원</td><td>2,257만원</td></tr>
+<tr><td>12%</td><td>546만원</td><td>683만원</td><td>845만원</td></tr>
 </tbody>
 </table>
 <p>2027년에 받는다고 보고 2027년 보험료율로 셈했습니다. 본인 1인에 다른 공제가 없을 때, 연봉만 받는 해와 OPI까지 받는 해의 세금과 보험료 차이를 뺀 값입니다. 연봉 1억원이면 50%인 5,000만원 가운데 약 1,913만원이 빠집니다. 받는 달에 떼는 세금은 이와 다를 수 있고 2028년 초 연말정산에서 맞춰집니다. 다른 연봉은 <a href="/tools/finance/bonus">성과급 세금 계산기</a>에 연봉과 OPI 금액을 넣어 보세요.</p>
@@ -407,16 +407,16 @@ const lgBonusSupplement = `
 <table class="w-full text-sm">
 <thead><tr><th>사업부</th><th>기본급의 %</th><th>연봉 6,000만</th><th>연봉 8,000만</th><th>연봉 1억</th></tr></thead>
 <tbody>
-<tr><td>전장(VS)</td><td>539%</td><td>1,176</td><td>1,535</td><td>1,722</td></tr>
-<tr><td>공조 에어케어</td><td>445%</td><td>986</td><td>1,268</td><td>1,444</td></tr>
+<tr><td>전장(VS)</td><td>539%</td><td>1,176</td><td>1,533</td><td>1,722</td></tr>
+<tr><td>공조 에어케어</td><td>445%</td><td>985</td><td>1,267</td><td>1,444</td></tr>
 <tr><td>공조 RAC</td><td>325%</td><td>741</td><td>926</td><td>1,122</td></tr>
-<tr><td>가전 리빙솔루션</td><td>320%</td><td>729</td><td>912</td><td>1,107</td></tr>
+<tr><td>가전 리빙솔루션</td><td>320%</td><td>729</td><td>911</td><td>1,107</td></tr>
 <tr><td>공조 SAC, 공조 공통</td><td>275%</td><td>627</td><td>784</td><td>969</td></tr>
 <tr><td>가전 부품솔루션</td><td>225%</td><td>513</td><td>641</td><td>793</td></tr>
 <tr><td>공조 칠러</td><td>215%</td><td>490</td><td>613</td><td>757</td></tr>
 <tr><td>가전 공통</td><td>210%</td><td>479</td><td>598</td><td>740</td></tr>
 <tr><td>가전 키친솔루션</td><td>200%</td><td>456</td><td>570</td><td>705</td></tr>
-<tr><td>TV(MS)</td><td>47%</td><td>107</td><td>134</td><td>166</td></tr>
+<tr><td>TV(MS)</td><td>47%</td><td>107</td><td>134</td><td>165</td></tr>
 </tbody>
 </table>
 <p>세 칸은 세후 금액(만원)입니다. 2027년에 받는다고 보고 2027년 보험료율로 셈했고, 본인 1인에 다른 공제가 없다고 보았습니다. 연봉 6,000만원의 기본급은 300만원, 8,000만원은 400만원, 1억원은 500만원입니다.</p>

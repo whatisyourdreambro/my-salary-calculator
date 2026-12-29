@@ -27,10 +27,11 @@ import { buildPayFull2027Fixture } from "./payFull2027.fixture";
 import { APPROVAL_FIXTURE } from "./pay2027States.fixture";
 
 describe("실제 PAY_FULL_2027 상태", () => {
-  it("확정 전(null)이면 수정일 = 첫 공개일, 입력 뒤면 원문 점검 통과·수정일 = 확인일", () => {
+  it("확정 전(null)이면 수정일 = 국무회의 의결을 적은 날, 입력 뒤면 원문 점검 통과·수정일 = 확인일", () => {
     if (PAY_FULL_2027 === null) {
       expect(PAY_2027_CONFIRMED).toBe(false);
-      expect(PAY_2027_PAGES_MODIFIED).toBe(PAY_2027_PAGES_PUBLISHED);
+      expect(PAY_2027_PAGES_MODIFIED).toBe("2026-12-29");
+      expect(PAY_2027_PAGES_MODIFIED >= PAY_2027_PAGES_PUBLISHED).toBe(true);
       return;
     }
     expect(PAY_2027_CONFIRMED).toBe(true);

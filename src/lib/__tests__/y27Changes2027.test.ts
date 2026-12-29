@@ -157,11 +157,12 @@ describe("날짜순 표", () => {
   it("바로 계산되는 값 — 최저임금 차이, 실업급여 하한(최저시급 80%, 8시간), 프리랜서 100만원", () => {
     expect(row("minimum-wage").change).toBe("최저시급이 380원 오릅니다");
     expect(row("minimum-wage").who).toContain("2,236,300원");
-    expect(row("unemployment-floor").after).toBe(won(10_700 * 0.8 * 8));
+    expect(row("unemployment-floor").after).toBe(`${won(10_700 * 0.8 * 8)}부터`);
     expect(10_700 * 0.8 * 8).toBeGreaterThan(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER);
-    // 상한을 올리는 시행령안이 공포돼도 틀리지 않게, 표에는 하한만 두고 상한은 대기 목록에서 말한다
-    expect(row("unemployment-floor").who).toBe("1월 1일부터 그만둔 사람, 하루 8시간 근무 기준. 상한 인상안은 아래 목록에 있습니다");
-    expect(C.OPEN_ITEMS.find((i) => i.id === "unemployment-cap")!.text).toContain("지금 상한 68,100원은 2027년 하한보다 낮아");
+    // 상한은 2026-12-29 국무회의가 하한의 103% 로 의결했다. 원 단위 금액은 관보가 나온 뒤에 적는다
+    expect(row("unemployment-floor").who).toBe("1월 1일부터 그만둔 사람, 하루 8시간 근무 기준. 상한은 하한의 103%");
+    expect(C.OPEN_ITEMS.map((i) => i.id)).not.toContain("unemployment-cap");
+    expect([row("employment-threshold").before, row("employment-threshold").after]).toEqual(["월 60시간 이상", "월 80만원 이상"]);
     expect(row("freelancer").who).toContain(`100만원이면 세금 ${won(1_000_000 * 0.033)} → ${won(1_000_000 * 0.022)}`);
     expect(row("freelancer").href).toBe("/income-tax-2026#freelancer-withholding-2027");
     expect(readFileSync(resolve(process.cwd(), "src/app/income-tax-2026/page.tsx"), "utf8")).toContain('id="freelancer-withholding-2027"');
@@ -195,14 +196,14 @@ describe("날짜순 표", () => {
 describe("아직 정해지지 않은 것", () => {
   it("확인한 날을 적고, 확정된 것처럼 말하지 않는다", () => {
     const open = body.slice(body.indexOf('id="undecided"'), body.indexOf("[[GuideMidAd]]"));
-    expect(open).toContain('<time dateTime="2026-12-27">2026년 12월 27일</time>');
+    expect(open).toContain('<time dateTime="2026-12-29">2026년 12월 29일</time>');
     for (const i of C.OPEN_ITEMS) {
       expect(plain(open)).toContain(i.title);
       expect(i.text, i.id).toMatch(/개정안|시행령안|고시안|법안|않았습니다|계획입니다|확정됩니다/);
     }
     // 날짜순 표에는 대기 항목이 없다
     const dated = body.slice(body.indexOf('id="dates"'), body.indexOf("[[InArticleAd]]"));
-    expect(plain(dated)).not.toMatch(/80만원|225만원|3\.9%|아동기본수당|상병수당|두루누리/);
+    expect(plain(dated)).not.toMatch(/225만원|3\.9%|아동기본수당|상병수당|두루누리/);
   });
 
   it("두루누리 80% → 60% 는 고시안이고, 월급 200만원의 국민연금 본인 몫은 손 계산과 같다", () => {

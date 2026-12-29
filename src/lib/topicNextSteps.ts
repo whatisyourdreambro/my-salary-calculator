@@ -16,7 +16,7 @@ const destinations: Record<string, Omit<TopicLink, 'href'>> = {
   '/year-end-tax-settlement-2026': { title: '연말정산 결과 보는 법', description: '차감징수세액이 마이너스면 환급입니다. 더 내게 된 이유와 나눠 내는 방법도 확인하세요.' },
   '/chuseok-bonus-2026': { title: '명절 상여금의 세금과 지급 기준', description: '명절 상여금을 받았을 때 급여·세금 처리와 사용 계획을 함께 확인하세요.' },
   '/public-institutions': { title: '공기업·공공기관 연봉 순위', description: '공공기관과 지방공기업 521곳의 신입 초봉과 평균연봉을 순위로 확인하세요.' },
-  '/civil-servant-pay-2027': { title: '2027 공무원 봉급 전망', description: '통과된 예산 3.9%를 적용한 9급~5급 예상 월급을 확인하세요.' },
+  '/civil-servant-pay-2027': { title: '2027 공무원 봉급표', description: '12월 29일 의결된 3.9% 인상을 넣은 9급~5급 예상 월급을 확인하세요.' },
   '/civil-servant-pay-2026': { title: '2026 공무원 봉급표', description: '일반직 9급~5급의 2026년 확정 봉급을 호봉별로 확인하세요.' },
   '/teacher-pay-2026': { title: '2026 교사 호봉표', description: '유치원·초등·중등 교원의 2026년 호봉별 월급을 확인하세요.' },
   '/police-pay-2026': { title: '2026 경찰 봉급표', description: '순경부터 계급·호봉별 2026년 월급을 확인하세요.' },

@@ -58,7 +58,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/civil-servant-pay-2026",
   ogType: "article",
   publishedTime: "2026-08-15",
-  modifiedTime: "2026-12-26",
+  modifiedTime: "2026-12-29",
   keywords: [
     "공무원 봉급표 2026",
     "2026 공무원 봉급표",
@@ -117,7 +117,7 @@ const FAQ_ITEMS = [
   {
     question: "다음 연도 공무원 봉급표는 언제 발표되나요?",
     answer:
-      "이듬해 봉급표는 개정 공무원보수규정이 국무회의 의결을 거쳐 공포되면 확정됩니다. 2026년 봉급표는 2025년 12월 30일 의결돼 2026년 1월 2일 공포됐습니다. 2027년 예산(총보수 3.9% 인상)은 2026년 12월 2일 국회를 통과했으며, 예산의 인상률과 호봉별 확정 봉급은 구분해야 합니다. 2027년 호봉별 금액은 2027 공무원 봉급표 페이지에서 확인할 수 있습니다.",
+      "이듬해 봉급표는 개정 공무원보수규정이 국무회의 의결을 거쳐 공포되면 확정됩니다. 2026년 봉급표는 2025년 12월 30일 의결돼 2026년 1월 2일 공포됐습니다. 2027년분은 2026년 12월 29일 국무회의에서 의결됐고(보수 3.9%, 7~9급 1호봉 봉급 5.9% 인상), 봉급표는 공포되면 확정됩니다. 2027년 호봉별 금액은 2027 공무원 봉급표 페이지에서 확인할 수 있습니다.",
   },
 ];
 
@@ -138,7 +138,7 @@ export default function CivilServantPay2026Page() {
             slug: "civil-servant-pay-2026",
             url: "/civil-servant-pay-2026",
             publishedDate: "2026-08-15",
-            modifiedDate: "2026-12-26",
+            modifiedDate: "2026-12-29",
           }),
           datasetLd({
             name: "2026년 공무원 봉급표 데이터 (일반직 9급~1급 전 호봉)",
@@ -175,7 +175,7 @@ export default function CivilServantPay2026Page() {
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
             2026 공무원 봉급표 <span className="text-electric">9급~5급 월급</span>
           </h1>
-          <PublishedMeta publishedDate="2026-08-15" updatedDate="2026-12-26" className="mb-2" />
+          <PublishedMeta publishedDate="2026-08-15" updatedDate="2026-12-29" className="mb-2" />
           <p className="text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             전체 3.5% 인상(2017년 이후 최고), 7~9급 저연차는 추가 3.1%를 더해 최대 6.6%
             인상됐습니다. 9급 초임은 수당 포함 연 3,428만원(월평균 약 286만원)입니다.

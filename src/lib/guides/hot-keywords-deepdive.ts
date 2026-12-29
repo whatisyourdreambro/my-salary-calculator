@@ -37,7 +37,7 @@ export const hotKeywordsGuides = [
 <h3 class="text-lg font-bold text-primary mb-3">1일 구직급여액 계산식</h3>
 <p><strong>퇴직 전 3개월 평균임금 × 60%</strong></p>
 <ul>
-<li>상한: 일 <strong>68,100원</strong> (하한이 더 크면 하한액 지급)</li>
+<li>상한: 일 <strong>70,534원</strong> (하한의 103%)</li>
 <li>하한: 최저시급의 80% × 1일 소정근로시간 (8시간 기준 68,480원)</li>
 </ul>
 <h3 class="text-lg font-bold text-primary mb-3 mt-4">지급 일수 (50세 미만 기준)</h3>

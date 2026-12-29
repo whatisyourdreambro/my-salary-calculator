@@ -21,12 +21,13 @@ import Rates2027 from "@/app/social-insurance-rates-2027/page";
 // Same reported-income base in both years, with the tables' existing per-item
 // 10-won truncation. These non-thousand examples previously overstated pension.
 // 2027 long-term care is 13.90% of the health premium (2026: 13.14%), decided by the
-// long-term care committee on 2026-10-30; health and employment stay at the 2026 values.
+// long-term care committee on 2026-10-30; health stays at the 2026 value.
+// Employment insurance: 0.9% -> 1.0% (4,166,667 x 1.0% = 41,666 -> 41,660; 5,833,333 x 1.0% = 58,333 -> 58,330).
 const examples = [
   { monthly: 4_166_667, base: 4_166_000, p2026: 197_880, p2027: 208_300,
-    health: 149_790, ltc2026: 19_680, longTermCare: 20_820, employment: 37_500, total2027: 416_410, diff: 10_420 },
+    health: 149_790, ltc2026: 19_680, longTermCare: 20_820, employment2026: 37_500, employment: 41_660, total2027: 420_570, diff: 10_420 },
   { monthly: 5_833_333, base: 5_833_000, p2026: 277_060, p2027: 291_650,
-    health: 209_700, ltc2026: 27_550, longTermCare: 29_140, employment: 52_490, total2027: 582_980, diff: 14_590 },
+    health: 209_700, ltc2026: 27_550, longTermCare: 29_140, employment2026: 52_490, employment: 58_330, total2027: 588_820, diff: 14_590 },
 ];
 
 describe("insurance rate-page examples", () => {
@@ -40,9 +41,9 @@ describe("insurance rate-page examples", () => {
       total: row.total2027, diff2026: row.diff });
     expect(current.health).toBe(next.health);
     expect(current.longTermCare).toBe(row.ltc2026);
-    expect(current.employment).toBe(next.employment);
-    // diff2026 is the pension difference only; the total also carries the long-term care increase
-    expect(next.total - current.total).toBe(row.diff + row.longTermCare - row.ltc2026);
+    expect(current.employment).toBe(row.employment2026);
+    // diff2026 is the pension difference only; the total also carries the long-term care and employment increases
+    expect(next.total - current.total).toBe(row.diff + row.longTermCare - row.ltc2026 + row.employment - row.employment2026);
   });
 
   it.each([

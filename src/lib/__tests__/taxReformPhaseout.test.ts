@@ -90,7 +90,7 @@ describe("/tax-reform-2026 — 축소·전환 항목은 마지막 광고 아래�
     expect(section).toContain(`<h3 class="font-bold text-navy text-base mb-2">${TITLE_TRANSIT}</h3>`);
     expect(section.split("가족 · 국회 통과 완료")).toHaveLength(2);
     expect(section.split("연말정산 · 국회 통과 완료")).toHaveLength(2);
-    expect(section).toContain('<time dateTime="2026-12-27">2026년 12월 27일</time> 법령 조문 확인');
+    expect(section).toContain('<time dateTime="2026-12-29">2026년 12월 29일</time> 법령 조문 확인');
     expect(section).toContain("2026년 귀속 연말정산은 종전 기준");
   });
 
