@@ -388,7 +388,7 @@ export const lifecycleGuides = [
  publishedDate: "2026-04-08", modifiedDate: "2026-10-03",
  views: 0,
  content: `
-<p class="lead">2027년 최저임금이 인상되었습니다. <strong>본인 시급이 최저 미달인지 자가진단</strong>하고, 미달 시 차액 청구 방법까지.</p>
+<p class="lead">2027년 최저임금이 올랐습니다. <strong>본인 시급이 최저 미달인지 자가진단</strong>하고, 미달 시 차액 청구 방법까지.</p>
 
 <h2>📊 2027 최저임금</h2>
 <ul>

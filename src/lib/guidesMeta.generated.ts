@@ -21,7 +21,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-25",
   "views": 150234,
   "lang": "ko",
-  "contentChars": 5553
+  "contentChars": 5524
  },
  {
   "slug": "salary-negotiation-secret",
@@ -1452,7 +1452,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-10-03",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1528
+  "contentChars": 1526
  },
  {
   "slug": "p2p-investment-risk",
@@ -3019,7 +3019,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1762
+  "contentChars": 1759
  },
  {
   "slug": "newlywed-asset-tax-saving-2026",
