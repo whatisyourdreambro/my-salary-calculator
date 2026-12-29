@@ -32,7 +32,7 @@ const fourMajorInsurance = `
 <div class="overflow-x-auto"><table class="w-full text-sm border border-border"><thead><tr><th scope="col" class="p-3 text-left">Insurance</th><th scope="col" class="p-3 text-left">Employee share</th><th scope="col" class="p-3 text-left">What to check</th></tr></thead><tbody>
 <tr><td class="p-3">National Pension</td><td class="p-3">5.0% of the applicable standard monthly income</td><td class="p-3">Coverage, caps and social-security agreement</td></tr>
 <tr><td class="p-3">Health Insurance</td><td class="p-3">3.595% of remuneration basis</td><td class="p-3">Registered remuneration and separate non-salary assessments</td></tr>
-<tr><td class="p-3">Long-term Care</td><td class="p-3">13.90% of health-insurance premium</td><td class="p-3">About 0.500% of remuneration for a covered employee; rounding and exemptions matter</td></tr>
+<tr><td class="p-3">Long-term Care</td><td class="p-3">13.90% of health-insurance premium</td><td class="p-3">About 0.5% of remuneration for a covered employee; rounding and exemptions matter</td></tr>
 <tr><td class="p-3">Employment Insurance</td><td class="p-3">0.9% where applicable</td><td class="p-3">Visa, coverage and benefits eligibility</td></tr>
 <tr><td class="p-3">Industrial Accident Insurance</td><td class="p-3">No employee premium</td><td class="p-3">Employer-funded; industry rates vary</td></tr>
 </tbody></table></div>

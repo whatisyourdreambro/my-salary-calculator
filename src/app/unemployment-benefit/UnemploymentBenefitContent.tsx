@@ -234,7 +234,7 @@ export default function UnemploymentBenefitContent() {
      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4" aria-live="polite">
       <div className="bg-background rounded-xl p-4 text-center border border-border">
        <p className="text-xs text-muted-foreground mb-1">1일 구직급여액</p>
-       <p className="text-2xl font-bold text-primary">
+       <p className="text-2xl font-bold sm:max-md:text-xl text-primary">
         {formatNumber(result.dailyBenefit)}원
        </p>
        {result.isUpperLimit && (
@@ -246,7 +246,7 @@ export default function UnemploymentBenefitContent() {
       </div>
       <div className="bg-background rounded-xl p-4 text-center border border-border">
        <p className="text-xs text-muted-foreground mb-1">월 예상 수령액</p>
-       <p className="text-2xl font-bold text-foreground">
+       <p className="text-2xl font-bold sm:max-md:text-xl text-foreground">
         {formatNumber(result.monthlyBenefit)}원
        </p>
        <p className="text-xs text-muted-foreground mt-1">
@@ -255,7 +255,7 @@ export default function UnemploymentBenefitContent() {
       </div>
       <div className="bg-background rounded-xl p-4 text-center border border-border">
        <p className="text-xs text-muted-foreground mb-1">총 지급액 ({result.paymentDays}일)</p>
-       <p className="text-2xl font-bold text-foreground">
+       <p className="text-2xl font-bold sm:max-md:text-xl text-foreground">
         {formatNumber(result.totalBenefit)}원
        </p>
       </div>

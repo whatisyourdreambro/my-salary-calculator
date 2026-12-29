@@ -56,7 +56,7 @@ export function listedDescription({ company: c, estimate, avgNet }: ListedView):
 export function listedLead({ company: c, estimate, avgNet }: ListedView): string {
   const head = `${c.nameKo} 직원 ${count(c.employeeCount)}명의 평균연봉은 ${won(c.avgSalaryManwon)}, 세후 월 약 ${count(avgNet)}만원입니다(${c.fiscalYear}년 사업보고서).`;
   return estimate
-    ? `${head} 신입은 약 ${won(estimate.entry)}, 11~15년 차는 약 ${won(estimate.rows[3].manwon)}으로 어림됩니다.`
+    ? `${head} 신입은 ${won(estimate.entry)}, 11~15년 차는 ${won(estimate.rows[3].manwon)}으로 어림됩니다.`
     : `${head} 등기임원을 뺀 전 직급 평균이고 신입 초봉이 아닙니다.`;
 }
 

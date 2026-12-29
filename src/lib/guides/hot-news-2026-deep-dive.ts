@@ -711,7 +711,7 @@ const childcareSupport = `
 <h2 class="mt-12 text-2xl font-bold text-primary">📋 단계별 지원</h2>
 <ul class="space-y-2 mt-4">
 <li>· <strong>0~1세</strong>: 부모급여 월 100만원/50만원 + 아동수당 10만원</li>
-<li>· <strong>2~9세</strong>: 아동수당 월 10만원(2027년 만 10세 미만, 비수도권·인구감소지역은 추가) + 어린이집을 다니면 0~5세반 보육료 지원(소득 무관)</li>
+<li>· <strong>2~9세</strong>: 아동수당 월 10만원(만 10세 미만, 비수도권·인구감소지역은 추가) + 어린이집을 다니면 0~5세반 보육료 지원(소득 무관)</li>
 <li>· <strong>초등</strong>: 초등 돌봄교실 + 방학 돌봄</li>
 <li>· <strong>중·고등</strong>: 자녀세액공제 + 학자금</li>
 <li>· <strong>대학</strong>: 청년주택드림 + 학자금 대출</li>

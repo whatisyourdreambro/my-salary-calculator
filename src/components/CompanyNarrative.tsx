@@ -239,14 +239,14 @@ export default function CompanyNarrative({ company }: Props) {
           <strong>약 {monthlyNet("entry")}만원</strong>, 주니어{" "}
           <strong>약 {monthlyNet("junior")}만원</strong>, 시니어{" "}
           <strong>약 {monthlyNet("senior")}만원</strong>, 리드{" "}
-          <strong>약 {monthlyNet("lead")}만원</strong> 수준입니다. 본인 조건의 금액은{" "}
+          <strong>약 {monthlyNet("lead")}만원</strong>입니다. 내 조건의 금액은{" "}
           <Link
             href={`/salary/${salaryPageWon}`}
             className="text-electric font-bold underline-offset-2 hover:underline"
           >
             연봉 {formatManwonKorean(Math.round(salaryPageWon / 10000))} 실수령액 페이지
           </Link>
-          에서 확인할 수 있습니다.
+          에서 볼 수 있습니다.
         </p>
 
         {notes && (
