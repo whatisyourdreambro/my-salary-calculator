@@ -253,7 +253,7 @@ export default function TeacherPay2027Page() {
         <div className="text-center mb-10">
           <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-electric-10 text-electric font-bold text-sm mb-6">
             <Calendar className="w-4 h-4" />
-            {CONFIRMED ? `${finalPct}% 인상 · 공포 완료 · 확정표` : `${pct}% 인상 · ${APPROVED ? "국무회의 의결" : "예산 통과"} · 예상표`}
+            {CONFIRMED ? `${finalPct}% 인상 · 공포 완료 · 확정표` : `${pct}% 인상 · ${APPROVED ? "의결" : "예산 통과"} · 예상표`}
           </p>
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-navy mb-4">
             2027 교사 봉급표 <span className="text-electric">{CONFIRMED ? "확정" : "예상 월급"}</span>
