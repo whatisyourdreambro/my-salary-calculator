@@ -79,7 +79,7 @@ export default function WeeklyHolidayAllowanceClient() {
             ))}
           </div>
           <p className="mt-2 text-xs text-faint-blue">
-            2027년 최저시급: 10,700원 (2026년 대비 3.7% 인상)
+            2027년 최저시급: 10,700원 (3.7% 인상)
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export default function WeeklyHolidayAllowanceClient() {
                   <span>{fmt(result.weeklyTotal)}원</span>
                 </div>
                 <div className="flex justify-between text-electric font-black pt-2">
-                  <span>월 단순 환산 (209시간 기준 ≈ ×4.354주)</span>
+                  <span>월 단순 환산 (209시간 ≈ ×4.354주)</span>
                   <span>{fmt(result.monthlyTotal)}원</span>
                 </div>
               </div>

@@ -381,7 +381,7 @@ export const lifecycleGuides = [
  {
  slug: "minimum-wage-impact-2026",
  title: "2027 최저임금 인상이 내 월급에 미치는 영향",
- description: "2027년 최저시급, 월 환산액, 주휴수당 포함 실수령액. 본인 시급이 최저 미달인지 자가진단법.",
+ description: "2027년 최저시급, 월 환산액, 주휴수당 포함 실수령액. 내 시급이 최저 미달인지 자가진단법.",
  category: "연봉",
  tags: ["최저임금 2027", "최저시급", "주휴수당", "최저월급"],
  level: "초급" as const,

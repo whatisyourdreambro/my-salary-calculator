@@ -70,7 +70,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-08-15",
   "views": 85000,
   "lang": "ko",
-  "contentChars": 4956
+  "contentChars": 4953
  },
  {
   "slug": "severance-pay-guide",
@@ -135,7 +135,7 @@ export const guideCards: GuideCardMeta[] = [
   "modifiedDate": "2026-09-25",
   "views": 92000,
   "lang": "ko",
-  "contentChars": 5207
+  "contentChars": 5200
  },
  {
   "slug": "nurse-salary",
@@ -1439,7 +1439,7 @@ export const guideCards: GuideCardMeta[] = [
  {
   "slug": "minimum-wage-impact-2026",
   "title": "2027 최저임금 인상이 내 월급에 미치는 영향",
-  "description": "2027년 최저시급, 월 환산액, 주휴수당 포함 실수령액. 본인 시급이 최저 미달인지 자가진단법.",
+  "description": "2027년 최저시급, 월 환산액, 주휴수당 포함 실수령액. 내 시급이 최저 미달인지 자가진단법.",
   "category": "연봉",
   "tags": [
    "최저임금 2027",
@@ -3019,7 +3019,7 @@ export const guideCards: GuideCardMeta[] = [
   "publishedDate": "2026-05-23",
   "views": 0,
   "lang": "ko",
-  "contentChars": 1769
+  "contentChars": 1762
  },
  {
   "slug": "newlywed-asset-tax-saving-2026",
