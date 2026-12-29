@@ -65,6 +65,7 @@ import { CIVIL_PAY_YEAR, jeonggeunPct } from "@/lib/civilServantNetPay";
 import { GENERAL_GRADES_FULL, GENERAL_PAY_FULL_2026, payAt, pickPayColumns } from "@/lib/payTablesFull2026";
 import { PAY_APPROVAL_2027, PAY_FULL_2027, generalRaiseRange, pay2027SourceLabel, raisePct, ratePct } from "@/lib/payTablesFull2027";
 import { ALLOWANCE_2027_CONFIRMED, GENERAL_ENTRY, RULES_DRAFT_2027, manInt, risePctInt, unitPrices } from "@/lib/publicPay2027";
+import AllowanceChanges from "./AllowanceChanges";
 import PaySections from "./PaySections";
 
 const fmt = (n: number) => n.toLocaleString("ko-KR");
@@ -93,7 +94,6 @@ const g9h1 = PAY_ROWS_2027[0][1];
 const MPM_NOTICE_BASE =
   "https://www.mpm.go.kr/mpm/lawStat/infoLaw/lawMaking/?boardId=bbs_0000000000000040&mode=view&cntId=";
 const PAY_DRAFT_NOTICE_URL = `${MPM_NOTICE_BASE}1317`;
-const ALLOWANCE_DRAFT_NOTICE_URL = `${MPM_NOTICE_BASE}1318`;
 
 /** 마지막 광고 아래 정근수당·명절휴가비 예시 — [급수, 호봉, 가정한 근무연수] */
 const EXTRA_PAY_CASES: ReadonlyArray<readonly [string, number, number]> = [
@@ -730,29 +730,10 @@ export default function CivilServantPay2027Page() {
               : "2027년 1월 정근수당과 설 명절휴가비는 2027년 봉급으로 계산하므로 실제 금액은 이 표와 다릅니다. "}
             출처: 공무원수당 등에 관한 규정 별표 2·제18조의3, {CONFIRMED ? `${SOURCE_LABEL} 별표 3` : "인사혁신처 2026년 봉급표"}.
           </p>
-          {/* 두 규정은 다른 날 공포될 수 있어 셋으로 나눈다 — 예고 중, 봉급표만 공포, 수당규정까지 공포 */}
-          <p className="mt-4 text-sm leading-7 text-muted-blue">
-            {ALLOWANCE_2027_CONFIRMED ? (
-              "개정된 수당규정에서 업무대행수당은 월 20만원에서 30만원으로 올랐습니다."
-            ) : (
-              <>
-                인사혁신처가 2026년 12월 22일 예고한{" "}
-                {!CONFIRMED && (
-                  <>
-                    <a href={PAY_DRAFT_NOTICE_URL} className="font-bold text-electric hover:underline" target="_blank" rel="noopener noreferrer">
-                      공무원보수규정 개정안
-                    </a>
-                    은 총보수 {pct}% 인상을,{" "}
-                  </>
-                )}
-                <a href={ALLOWANCE_DRAFT_NOTICE_URL} className="font-bold text-electric hover:underline" target="_blank" rel="noopener noreferrer">
-                  수당규정 개정안
-                </a>
-                은 업무대행수당 월 20만원→30만원 인상을 담았습니다. 최종 내용은 공포된 규정으로 확인하세요.
-              </>
-            )}
-          </p>
         </section>
+
+        {/* 2027년에 오르는 수당 (2026-12-29 국무회의) — 마지막 광고 아래 */}
+        <AllowanceChanges />
 
         {/* 세후 월급 계산기 역링크 — 광고 아래 마지막 줄 (2026-09-27) */}
         <p data-msy-module="pay-net-calc" className="mt-8 max-w-3xl mx-auto text-sm text-muted-blue dark:text-canvas-300">

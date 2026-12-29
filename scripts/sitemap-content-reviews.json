@@ -474,6 +474,7 @@
         "src/lib/topicNextSteps.ts"
       ],
       "files": [
+        "src/app/civil-servant-pay-2027/AllowanceChanges.tsx",
         "src/app/civil-servant-pay-2027/CivilPayForecastSelector.tsx",
         "src/app/civil-servant-pay-2027/PaySections.tsx",
         "src/app/civil-servant-pay-2027/page.tsx",
