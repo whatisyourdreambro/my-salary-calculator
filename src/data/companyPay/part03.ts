@@ -166,12 +166,12 @@ export const companyPayPart03: CompanyPayPart = {
     },
   },
   "shinhan-bank": {
-    checkedOn: "2026-12-28",
+    checkedOn: "2026-12-29",
     entry: BANK_ENTRY,
     points: [
       {
-        title: "성과급 520%+α 노조안",
-        text: "2026년 12월 28일 투표한 안으로, 150%를 12월 30일에 먼저 받습니다. 은행은 350%+α이고 더 줄 몫은 2027년 3월 결산 뒤에 정한다고 합니다.",
+        title: "성과급 합의안 가결",
+        text: "2026년 12월 29일 가결됐고, 150%를 12월 30일에 먼저 받습니다. 350%+α이며, 2027년 3월 결산을 반영하면 최대 520%로 전망됩니다.",
       },
       {
         title: "2025년에 받은 경영성과급",
@@ -182,7 +182,7 @@ export const companyPayPart03: CompanyPayPart = {
         text: "2025년 관리자 1억8,000만원, 책임자 1억3,500만원, 행원 등 6,800만원입니다. 부지점장급을 관리자로 셉니다.",
       },
       {
-        title: "2026년 임단협 노조안",
+        title: "2026년 임단협 합의안",
         text: "임금은 일반직 3.0%, 사무직원 3.2% 올리고, 성과급의 20%는 퇴직연금이나 우리사주(4년 보유)로 받습니다.",
       },
       {
@@ -191,9 +191,9 @@ export const companyPayPart03: CompanyPayPart = {
       },
     ],
     sources: [
-      { label: "연합뉴스 2026-02-01", url: "https://www.yna.co.kr/view/AKR20260131046200002" },
       { label: "은행연합회 2025년 경영현황 보고서", url: KFB_REPORT_URL },
       { label: "은행연합회 지배구조공시 2026-04-15", url: "https://www.kfb.or.kr/publicdata/other_structure_domestic_view.php?idx=6156" },
+      { label: "연합뉴스 2026-12-29", url: "https://www.yna.co.kr/view/AKR20261229135800002" },
       { label: "이데일리 2026-12-28", url: "https://news.nate.com/view/20261228n27860" },
       { label: "연합뉴스 2026-12-11", url: "https://www.yna.co.kr/view/AKR20261211132000002" },
     ],

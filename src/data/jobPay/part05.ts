@@ -326,7 +326,7 @@ export const jobPayPart05: JobPayPart = {
         ],
         text: [
           "2025년 협약은 해를 넘겨 2026년 초에 끝난 은행이 많았고, 금요일 1시간 단축근무도 함께 들어갔습니다.",
-          "신한은행의 2026년 교섭은 관리자급 인센티브를 4급 이하로 넓히는 안을 두고 맞서 12월 22일 보도 때까지 끝나지 않았습니다.",
+          "신한은행의 2026년 협약은 일반직 3.0% 인상으로 합의해 12월 29일 조합원 투표에서 가결됐습니다.",
         ],
       },
       {
@@ -350,7 +350,8 @@ export const jobPayPart05: JobPayPart = {
     sources: [
       { label: "은행연합회 — 국민·신한·우리·토스뱅크 2025년 경영현황 공개보고서(2026년 5월)", url: "https://www.kfb.or.kr/publicdata/business_open_report.php" },
       { label: "연합뉴스 — 주요 시중은행 2025년 임단협 합의(2026년 2월 1일)", url: "https://www.yna.co.kr/view/AKR20260131046200002" },
-      { label: "뉴스저널리즘 — 신한은행 2026년 임단협 쟁점(2026년 12월 22일)", url: "https://www.ngetnews.com/news/articleView.html?idxno=557283" },
+      { label: "연합뉴스 — 신한은행 2026년 임단협 가결(2026년 12월 29일)", url: "https://www.yna.co.kr/view/AKR20261229135800002" },
+      { label: "이데일리 — 신한은행 2026년 임단협 합의안(2026년 12월 28일)", url: "https://news.nate.com/view/20261228n27860" },
     ],
   },
 
