@@ -30,7 +30,7 @@ export default function AllowanceChanges() {
       <p className="text-sm leading-7 text-muted-blue mb-5">
         {ALLOWANCE_2027_CONFIRMED
           ? "2027년 1월 1일부터 적용하는 개정 수당규정의 내용입니다."
-          : "수당규정 개정안이 봉급 인상안과 함께 2026년 12월 29일 국무회의를 통과했습니다. 2027년 1월 1일부터 적용합니다."}
+          : "수당규정 개정안이 봉급 인상안과 함께 국무회의를 통과했습니다. 2027년 1월 1일부터 적용합니다."}
       </p>
       <table className="w-full text-sm break-keep">
         <caption className="sr-only">2027년에 달라지는 공무원 수당과 2026년 금액</caption>
@@ -61,11 +61,11 @@ export default function AllowanceChanges() {
       <p className="mt-2 text-xs leading-6 text-faint-blue">
         출처:{" "}
         <a href={STATE_RELEASE_URL} className="font-bold text-electric hover:underline" target="_blank" rel="noopener noreferrer">
-          인사혁신처 2026년 12월 29일 발표
+          인사혁신처 보도자료
         </a>
         ,{" "}
         <a href={LOCAL_REPORT_URL} className="font-bold text-electric hover:underline" target="_blank" rel="noopener noreferrer">
-          행정안전부 발표(뉴스1 2026년 12월 29일)
+          행정안전부 발표(뉴스1)
         </a>
       </p>
     </section>
