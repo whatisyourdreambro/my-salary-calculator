@@ -24,14 +24,15 @@ describe("기준금리 연 3.25%(한국은행 2026-11-26) — 전월세 전환�
 });
 
 describe("연도가 바뀌어도 맞는 접힌 답", () => {
-  it("직원 인건비: 계산은 2026년 요율, 2027년에 더 드는 몫은 두 해 요율의 차이와 같다", () => {
+  it("직원 인건비: 계산은 2027년 요율, 2026년보다 더 드는 몫은 두 해 요율의 차이와 같다", () => {
     const a = answers("employee-cost-quick");
-    const load = (r: { NATIONAL_PENSION: number; HEALTH_INSURANCE: number; LONG_TERM_CARE_RATIO: number }) =>
-      r.NATIONAL_PENSION + r.HEALTH_INSURANCE * (1 + r.LONG_TERM_CARE_RATIO);
+    const load = (r: { NATIONAL_PENSION: number; HEALTH_INSURANCE: number; LONG_TERM_CARE_RATIO: number; EMPLOYMENT_INSURANCE: number }) =>
+      r.NATIONAL_PENSION + r.HEALTH_INSURANCE * (1 + r.LONG_TERM_CARE_RATIO) + r.EMPLOYMENT_INSURANCE;
     const diff = load(INSURANCE_RATES_2027) - load(INSURANCE_RATES_2026);
-    expect(a).toContain("이 계산기는 2026년 요율로 계산합니다.");
-    expect(a).toContain(`약 ${(diff * 100).toFixed(2)}%`);
-    expect(a).toContain(`약 ${(Math.round((diff * 3_000_000) / 100) * 100).toLocaleString("ko-KR")}원`);
+    expect(a).toContain("이 계산기는 2027년 요율로 계산합니다.");
+    // 0.3773%p × 300만원 = 11,319원
+    expect(Math.round((diff * 3_000_000) / 100) * 100).toBe(11_300);
+    expect(a).toContain("약 1만 1,300원을 더 냅니다");
   });
   it("부업: 원천징수 3.3% 와 2027년 지급분 2.2%, 기타소득 300만원 이하 분리과세", () => {
     const a = answers("side-business-net");

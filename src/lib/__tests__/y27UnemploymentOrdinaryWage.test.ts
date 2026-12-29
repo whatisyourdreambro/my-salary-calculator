@@ -20,7 +20,7 @@ describe("통상임금 기준 구직급여", () => {
   it("계산기 쪽 맨 아래에 이 규칙과 근거를 적는다", async () => {
     const { default: Page } = await import("@/app/unemployment-benefit/UnemploymentBenefitContent");
     const text = renderToStaticMarkup(createElement(Page)).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
-    expect(text).toContain("월급 ÷ 209시간 × 8시간 = 114,833원입니다. 그 60%는 68,900원이라 2026년 퇴사자는 상한액인 하루 68,100원을 받고, 2027년 퇴사자는 하한액이 더 커서 68,480원 그대로입니다.");
+    expect(text).toContain("월급 ÷ 209시간 × 8시간 = 114,833원입니다. 그 60%는 68,900원이라 2026년 퇴사자는 상한액인 하루 68,100원을 받고, 2027년 퇴사자는 그대로 받습니다.");
     expect(text).toContain("고용보험법 제45조 제2항");
   });
 

@@ -75,7 +75,7 @@ const renamed1227: Record<string, string> = {
   "daily-pay": `일당 계산기 ${CURRENT_RATES_YEAR}: 일용직 세금, 연봉 → 일당`,
   "severance-pay-quick": `퇴직금 계산기 ${CURRENT_RATES_YEAR}: 세금 떼고 받는 금액까지`,
   // 아래 둘은 2026년 요율과 2026년 간이세액표로 셈한다 — 셈을 바꾸는 커밋에서 제목의 해도 함께 바꾼다
-  "employee-cost-quick": "인건비 계산기 2026: 4대보험·퇴직금까지 회사 부담",
+  "employee-cost-quick": `인건비 계산기 ${CURRENT_RATES_YEAR}: 4대보험·퇴직금까지 회사 부담`,
   "earned-income-tax-quick": "근로소득세 계산기 2026: 간이세액표 월급별 세금",
 };
 
