@@ -414,10 +414,21 @@ function assessmentCounts(records) {
     unassessed: records.filter(x => !x.assessment.pass && x.assessment.status !== 'fail').length };
 }
 
+/** What the ring met at that moment: the reason of its first band, what lay over it, where the control stood and which layers were not opaque. */
+function ringNote(record) {
+  const band = record.assessment.assessments?.[0];
+  if (!band) return '';
+  const seen = band.visibility, hidden = seen?.samples?.find(sample => !sample.visible), box = record.after?.rect;
+  const faded = (record.after?.layers || []).map(layer => layer.opacity).filter(opacity => opacity !== undefined && opacity !== '1');
+  return ` [${[band.reason || band.status, `${band.color}${band.ratio ? ` ${band.ratio.toFixed(2)}:1` : ''}`,
+    `seen ${seen?.visibleSamples ?? '?'}/${seen?.samples?.length ?? '?'}${hidden ? `, over it <${hidden.hit}> ${hidden.reason}` : ''}`,
+    ...(box ? [`top ${Math.round(box.top)} bottom ${Math.round(box.bottom)}`] : []), ...(faded.length ? [`opacity ${faded.join(' ')}`] : [])].join('; ')}]`;
+}
+
 /** Short reasons for a case that did not pass, so the CI log shows the cause without the uploaded summary. */
 export function caseFailureNotes(item, limit = 5) {
   const failing = (records, kind) => (records || []).filter(record => !record.assessment.pass)
-    .map(record => `${kind} "${String(record.label || record.text || record.tag).slice(0, 40)}": ${record.assessment.reason || record.assessment.status}`);
+    .map(record => `${kind} "${String(record.label || record.text || record.tag).slice(0, 40)}": ${record.assessment.reason || record.assessment.status}${ringNote(record)}`);
   const notes = [...(item.errors || []),
     ...(item.reachedTabCap ? ['Tab limit reached'] : []),
     ...(item.expectedControls && !item.expectedControls.length ? ['no keyboard controls found in main'] : []),
@@ -451,15 +462,23 @@ async function measureFocusedEvidence(page, active) {
 
 async function settleFocusedPaint(page) {
   return page.evaluate(async () => {
-    const animations = [];
-    for (let el = document.activeElement; el; el = el.parentElement) animations.push(...el.getAnimations());
-    const finite = [...new Set(animations)].filter(a => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime));
-    const completed = await Promise.race([
-      Promise.all(finite.map(a => a.finished.catch(() => {}))).then(() => true),
-      new Promise(resolve => setTimeout(() => resolve(false), 1500)),
-    ]);
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    return completed;
+    const finite = () => {
+      const animations = [];
+      for (let el = document.activeElement; el; el = el.parentElement) animations.push(...el.getAnimations());
+      return [...new Set(animations)].filter(a => (a.playState === 'running' || a.pending) && Number.isFinite(a.effect?.getComputedTiming().endTime));
+    };
+    const until = performance.now() + 1500;
+    // Tab may scroll a card into view, and its entrance starts only a frame or
+    // two later. Look again after the two frames instead of measuring inside it.
+    for (let list = finite(); ; list = finite()) {
+      const completed = await Promise.race([
+        Promise.all(list.map(a => a.finished.catch(() => {}))).then(() => true),
+        new Promise(resolve => setTimeout(() => resolve(false), Math.max(0, until - performance.now()))),
+      ]);
+      if (!completed) return false;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (!finite().length) return true;
+    }
   });
 }
 
