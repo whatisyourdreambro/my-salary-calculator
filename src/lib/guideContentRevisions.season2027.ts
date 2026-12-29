@@ -18,6 +18,10 @@ export const GUIDE_YOUTH_DAY = "2026-12-27";
 /** 근로장려금 글을 2027년 신청기간·지급일로 새로 쓴 날 — 지급일이나 신청 안내가 나와 고치면 그날로 올린다 */
 export const GUIDE_EITC_DAY = "2026-12-27";
 
+/** 고용보험료율 1.0%(2026-12-29 국무회의 의결)로 2027년 세후 금액을 다시 셈한 날 */
+export const GUIDE_RATES_DAY = "2026-12-29";
+const RATES = ["annual-leave-refund-2026", "lg-hyundai-posco-bonus-2026", "samsung-opi-forecast-2027"];
+
 const RAISE_SEASON = ["bonus-1eok-net-payment-2026", "job-change-salary-jump-2026", "salary-negotiation-real-scripts-2026", "salary-negotiation-secret", "work-contract-check-7-2026"];
 
 const WORDS = ["annual-leave-refund-2026", "salary-negotiation-script-2026"];
@@ -25,5 +29,5 @@ const WORDS = ["annual-leave-refund-2026", "salary-negotiation-script-2026"];
 export const GUIDE_CONTENT_REVISED_SEASON_2027: Readonly<Record<string, string>> = Object.fromEntries(
   [
     "hometax-year-end-preview-2026", "lg-hyundai-posco-bonus-2026", "samsung-opi-forecast-2027", "year-end-tax-2026",
-  ].map((slug) => [slug, GUIDE_SEASON_2027_DAY]).concat(RAISE_SEASON.map((slug) => [slug, GUIDE_RAISE_SEASON_DAY]), WORDS.map((slug) => [slug, GUIDE_WORDS_DAY]), [["youth-jump-account-2026", GUIDE_YOUTH_DAY], ["earned-income-credit-2026", GUIDE_EITC_DAY]]),
+  ].map((slug) => [slug, GUIDE_SEASON_2027_DAY]).concat(RAISE_SEASON.map((slug) => [slug, GUIDE_RAISE_SEASON_DAY]), WORDS.map((slug) => [slug, GUIDE_WORDS_DAY]), [["youth-jump-account-2026", GUIDE_YOUTH_DAY], ["earned-income-credit-2026", GUIDE_EITC_DAY]], RATES.map((slug) => [slug, GUIDE_RATES_DAY])), // 뒤에 있는 날이 이긴다
 );

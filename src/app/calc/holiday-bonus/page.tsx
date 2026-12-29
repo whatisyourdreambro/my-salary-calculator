@@ -149,9 +149,9 @@ export default function HolidayBonusPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr><td>50만원</td><td>42.2만</td><td>38.4만</td><td>38.0만</td><td>38.0만</td></tr>
-                <tr><td>100만원</td><td>84.4만</td><td>76.7만</td><td>76.0만</td><td>76.0만</td></tr>
-                <tr><td>200만원</td><td>168.1만</td><td>153.5만</td><td>152.0만</td><td>152.0만</td></tr>
+                <tr><td>50만원</td><td>42.2만</td><td>38.3만</td><td>37.9만</td><td>37.9만</td></tr>
+                <tr><td>100만원</td><td>84.3만</td><td>76.7만</td><td>75.9만</td><td>75.9만</td></tr>
+                <tr><td>200만원</td><td>168.1만</td><td>153.3만</td><td>151.8만</td><td>151.8만</td></tr>
               </tbody>
             </table>
 

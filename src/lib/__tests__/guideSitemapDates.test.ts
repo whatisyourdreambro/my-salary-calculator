@@ -14,7 +14,7 @@ import { guideSupplements } from "@/lib/guides/supplements";
 import { getGuideContentDate } from "@/lib/guideContentRevisions";
 import { GUIDE_CONTENT_REVISED_PAY_STATS, GUIDE_PAY_STATS_DAY } from "@/lib/guideContentRevisions.payStats";
 import { GUIDE_CONTENT_REVISED_REVIEW_1225, GUIDE_REVIEW_1225_DAY } from "@/lib/guideContentRevisions.review1225";
-import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_RAISE_SEASON_DAY, GUIDE_SEASON_2027_DAY, GUIDE_EITC_DAY, GUIDE_WORDS_DAY, GUIDE_YOUTH_DAY } from "@/lib/guideContentRevisions.season2027";
+import { GUIDE_CONTENT_REVISED_SEASON_2027, GUIDE_RAISE_SEASON_DAY, GUIDE_SEASON_2027_DAY, GUIDE_EITC_DAY, GUIDE_RATES_DAY, GUIDE_WORDS_DAY, GUIDE_YOUTH_DAY } from "@/lib/guideContentRevisions.season2027";
 import { GUIDE_SITEMAP_ONLY_REVISED, getGuideSitemapDate } from "@/lib/guideSitemapDates";
 import { GUIDE_FULL_REVIEW_DAY, GUIDE_FULL_REVIEW_SLUGS } from "@/lib/guideReview20261225";
 
@@ -128,7 +128,7 @@ describe("guideSitemapDates — 사이트맵 전용 날짜(광고 아래 보강,
       const guide = bySlug.get(slug);
       expect(guide, slug).toBeDefined();
       expect(screenRaised(slug) || getGuideContentDate(guide!) < GUIDE_FULL_REVIEW_DAY, slug).toBe(true);
-      expect([GUIDE_FULL_REVIEW_DAY, GUIDE_SEASON_2027_DAY, GUIDE_RAISE_SEASON_DAY, GUIDE_PAY_STATS_DAY, GUIDE_WORDS_DAY, GUIDE_YOUTH_DAY, GUIDE_EITC_DAY], slug).toContain(getGuideSitemapDate(guide!));
+      expect([GUIDE_FULL_REVIEW_DAY, GUIDE_SEASON_2027_DAY, GUIDE_RAISE_SEASON_DAY, GUIDE_PAY_STATS_DAY, GUIDE_WORDS_DAY, GUIDE_YOUTH_DAY, GUIDE_EITC_DAY, GUIDE_RATES_DAY], slug).toContain(getGuideSitemapDate(guide!));
     }
     // 기준 글(자동 광고 확인용)은 이번에도 손대지 않았다
     expect(GUIDE_FULL_REVIEW_SLUGS.has("nurse-salary")).toBe(false);
@@ -208,7 +208,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "retirement-planning-30s": ["c8f0117f1e097b74", "2026-11-03"],
   "samsung-bonus-treasury-stock-15-trillion-2026": ["6eb9160a28aca510", "2026-11-20"],
   "samsung-medison-salary-2026": ["ecd2a15f74d1abae", "2026-11-03"],
-  "samsung-opi-forecast-2027": ["47df4f2e6c958c8a", "2026-12-26"],
+  "samsung-opi-forecast-2027": ["38063216a8e42dac", "2026-12-26"],
   "samsung-opi-tai-complete-2026": ["995857fcfc051ca8", "2026-10-08"],
   "samsung-special-bonus-q3-preview-2027": ["7e7096d32bb41c17", "2026-11-20"],
   "samsung-vs-sk-hynix-stock-bonus-2026": ["8ee92a1823af7b1f", "2026-11-18"],
@@ -286,7 +286,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "tax-reduction-disabled-2026": ["610640184a3191e2", "2026-12-25"],
   "veteran-benefit-2026": ["029f71e99acc2bc7", "2026-12-25"],
   "youth-k-pass-mass-transit-2026": ["c5be237906e48863", "2026-12-25"],
-  "annual-leave-refund-2026": ["fef68bdb47909234", "2026-12-27"],
+  "annual-leave-refund-2026": ["633f5881cee56988", "2026-12-29"],
   "business-trip-expense-tax-2026": ["95ed9086e9ba1c34", "2026-12-25"],
   "career-gap-rehire-benefit-2026": ["bc6f7768570279b8", "2026-12-25"],
   "child-tuition-tax-free-2026": ["662d309e29c49a2d", "2026-12-25"],
@@ -334,7 +334,7 @@ const SUPPLEMENT_PINS: Readonly<Record<string, readonly [hash: string, day: stri
   "youth-monthly-rent-support-2026": ["e50999d8bb169bc3", "2026-12-25"],
   "youth-subscription-60points-2026": ["7e7a1f0acf1c7741", "2026-12-25"],
   "cpa-salary-table-2026": ["ee44d499c5a3174d", "2026-12-25"],
-  "lg-hyundai-posco-bonus-2026": ["1518aed7b3766b5d", "2026-12-26"],
+  "lg-hyundai-posco-bonus-2026": ["4f1a51f0dae04a57", "2026-12-29"],
   "hometax-year-end-preview-2026": ["181fb4deb580cba0", "2026-12-26"],
   "big-corp-vs-mid-2026": ["7a6c4084a819fef6", "2026-12-26"],
   "career-change-mid-level": ["38321672df93b6f7", "2026-12-26"],

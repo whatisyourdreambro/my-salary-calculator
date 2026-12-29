@@ -73,9 +73,10 @@ describe("계산기 기본값 = 2026 임단협 타결 (버튼 수 그대로)", (
     const figures = () => [...renderToStaticMarkup(createElement(MobisClient)).matchAll(/<p class="flex h-(?:9|10) items-center[^"]*whitespace-nowrap[^"]*">/g)].length;
     const rate = () => /공제율 ([\d.]+)%/.exec(renderToStaticMarkup(createElement(MobisClient)))![1];
     expect([figures(), rate()]).toEqual([2, "34.1"]);
+    const before = renderToStaticMarkup(createElement(MobisClient));
     observed.rateYear = 2027;
     expect(figures()).toBe(2);
-    expect(rate()).not.toBe("34.1"); // 요율이 실제로 바뀌어 계산됐다
+    expect(renderToStaticMarkup(createElement(MobisClient))).not.toBe(before); // 요율이 실제로 바뀌어 계산됐다(공제율은 반올림하면 34.1% 로 같다)
   });
 
   it("2026 칩 설명·직접 입력 초기값은 보도·공시 값(400% · 1,320만 · 8주 · 복지포인트 50만)", () => {

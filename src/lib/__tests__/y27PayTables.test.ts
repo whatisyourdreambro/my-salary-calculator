@@ -101,9 +101,10 @@ describe("2027년 월급에 영향을 주는 변화 표", () => {
     expect(src.lastIndexOf("Ad />")).toBeLessThan(at);
     expect(at).toBeLessThan(src.lastIndexOf("<EditorialTrustNote"));
   });
-  it("공포되지 않은 고용보험은 미확정으로 적고 해가 바뀌면 틀리는 말을 쓰지 않는다", () => {
+  it("고용보험은 공포된 1.0%로 적고 해가 바뀌면 틀리는 말을 쓰지 않는다", () => {
     const block = src.slice(src.indexOf("const PAY_CHANGES_2027"), src.indexOf("export default function"));
-    expect(block).toContain('after: "미확정 — 1.0% 인상안은');
+    expect(block).toContain('item: "고용보험 (근로자)", before: "0.9%", after: "1.0%", from: "2027년 1월 1일"');
+    expect(block).not.toContain("미확정");
     expect(block).not.toMatch(/올해|내년|작년/);
   });
 });

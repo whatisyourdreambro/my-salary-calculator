@@ -13,7 +13,7 @@ import {
   TEACHER_PAY_FULL_2026,
   payAt,
 } from "@/lib/payTablesFull2026";
-import type { PayFull2027 } from "@/lib/payTablesFull2027";
+import { PAY_APPROVAL_2027, PAY_FULL_2027, type PayFull2027 } from "@/lib/payTablesFull2027";
 
 /** 기준 봉급 출처 — 인사혁신처 2026년 공무원 봉급표 */
 export const MPM_PAY_2026_URL = "https://www.mpm.go.kr/mpm/info/resultPay/bizSalary/2026/";
@@ -35,6 +35,15 @@ export type PayForecastRow = {
   /** 월 봉급 증가액 (확정 전에는 예상) */
   monthlyIncrease: number;
 };
+
+/**
+ * 순경·소방사 1호봉의 예상 봉급 — 의결일부터 공포일까지만. 보도자료의 1호봉 인상률을 넣고 백원에서 반올림한다.
+ * 확정표가 들어왔거나 보도자료가 경찰·소방을 말하지 않았으면 null(공통 인상률 예상을 쓴다).
+ */
+export function approvedPoliceFireEntry(base2026: number): number | null {
+  const approval = PAY_FULL_2027 ? null : PAY_APPROVAL_2027;
+  return approval?.entryRateCoversPoliceFire ? Math.round((base2026 * (1 + approval.entryRate)) / 100) * 100 : null;
+}
 
 function compareRow(label: string, note: string, base2026: number, confirmed2027: number | null): PayForecastRow {
   const pay2027 = confirmed2027 ?? forecast2027(base2026);
@@ -90,7 +99,8 @@ export function policeFireForecastRows(
     if (!labels) throw new Error(`[payForecast2027] 계급 인덱스 ${rank} 가 없습니다`);
     const name = variant === "police" ? labels.police : labels.fire;
     const base2026 = payAt(POLICE_FIRE_PAY_FULL_2026, hobong, rank + 1);
-    const confirmed2027 = confirmed ? payAt(confirmed.policeFire, hobong, rank + 1) : null;
+    // 순경·소방사 1호봉은 의결된 1호봉 인상률로(2026-12-29), 나머지는 공통 인상률 예상
+    const confirmed2027 = confirmed ? payAt(confirmed.policeFire, hobong, rank + 1) : rank === 0 && hobong === 1 ? approvedPoliceFireEntry(base2026) : null;
     return compareRow(`${name} ${hobong}호봉`, i === 0 ? "신임(경력 가산 전)" : "", base2026, confirmed2027);
   });
 }

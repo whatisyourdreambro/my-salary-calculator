@@ -45,8 +45,9 @@ describe("/unemployment-benefit", () => {
       ["4", "33,024", "34,240"],
     ]);
   });
-  it("공포되지 않은 상한액(하한의 103%)을 적지 않는다", () => {
-    expect(src).not.toMatch(/70,5\d\d|103%/);
+  it("2027년 상한은 비율(하한의 103%, 2026-12-29 국무회의 의결)로만 말하고 원 단위는 관보 전에 적지 않는다", () => {
+    expect(src).not.toMatch(/70,5\d\d/);
+    expect(src).toContain("하한액의 103%");
   });
   it("고르는 단추는 눌린 상태를 알린다", () => {
     expect(src.match(/aria-pressed=/g)).toHaveLength(3);

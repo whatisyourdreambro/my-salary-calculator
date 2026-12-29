@@ -4,7 +4,7 @@
 //
 //  - 요율·최저임금·실업급여는 정본 상수에서, 실수령은 사이트 엔진(calculateSalary2026)에서 나온다. 글에 숫자로 적지 않는다.
 //    소득세는 두 해 모두 2026년 간이세액표로 셈한다(소득세법 제55조의 구간·세율이 2027년에도 같다).
-//  - DATED_CHANGES 에는 2026년 12월 27일까지 공포됐거나 결정된 것만 넣는다. 줄마다 조문과 공포일(basis)을 단다.
+//  - DATED_CHANGES 에는 2026년 12월 29일까지 공포됐거나 국무회의 등에서 결정된 것만 넣는다. 줄마다 조문과 공포일(basis)을 단다.
 //    공포되지 않은 것은 OPEN_ITEMS 에만 둔다. 모두 그날 국가법령정보센터(시행일별 조문·부칙)와 부처 자료를 열어 확인했다.
 //  - '올해'·'내년' 대신 연도와 날짜로 쓴다. 값은 y27Changes2027.test.ts 가 손으로 셈한 값과 견준다.
 //  서버 전용(쪽과 글 부품에서만 가져온다).
@@ -13,9 +13,9 @@
 //  · 고용보험료율: taxConstants2027.ts 의 요율이 1.0% 가 되면 이 쪽의 숫자·문장이 따라 바뀌고, 대기 줄이 날짜순 표로 옮겨 간다
 //    (y27Changes2027Rate.test.ts 가 1.0% 판을 확인한다). 그날 employment-rate 줄의 basis 에 대통령령 번호와 공포일을 적는다.
 //    0.9% 로 해를 넘기면 요율의 상태가 confirmed 여도 대기 줄은 남는다 — 안이 없어지면 OPEN_ITEMS 에서 뺀다.
-//  · 실업급여 상한: UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER 를 쓴다. 2027년 값(UNEMPLOYMENT_BENEFIT_2027)이 들어오면 CAP_2027 을 그쪽으로.
+//  · 실업급여 상한: 2026-12-29 국무회의가 하한의 103% 로 의결했다. 관보에 원 단위 금액이 나오면 하한 줄에 적는다.
 //  · 두루누리: 고용노동부 고시(공고 제2026-560호 안, 2026-12-28 까지 의견)와 보건복지부 고시가 나오면 날짜순 표의 국민연금 줄 다음으로.
-//  · 나머지(가입 기준 80만원, 출산휴가 급여 상한, 연차 단위, 봉급표)는 OPEN_ITEMS 에서 빼고 DATED_CHANGES 에 넣는다.
+//  · 나머지(출산휴가 급여 상한, 연차 단위, 봉급표)는 OPEN_ITEMS 에서 빼고 DATED_CHANGES 에 넣는다.
 //  · ★ 날짜순 표는 둘째 광고 위에 있다. 이 쪽을 게시하기 전에는 두 줄까지만 더할 수 있다: 한 줄이 53px 이고 셋째 줄부터 761~1023px 에서
 //    둘째 광고가 내려간다(2026-12-27 실측, 여유 114px@804px). 게시한 뒤에는 넣는 만큼 뺀다. 뺄 줄은 아래 글(ReformMore)에 이미 있는
 //    중위소득(median-income), 생산적금융 ISA(isa), 아동수당(child-allowance)부터. 실업급여 상한은 새 줄이 아니라 하한 줄에 합친다.
@@ -31,8 +31,8 @@ export const num = (value: number) => Math.round(value).toLocaleString("ko-KR");
 export const won = (value: number) => `${num(value)}원`;
 
 /** 이 쪽의 법령·보도자료를 모두 다시 연 날 */
-export const CHECKED_ON = "2026-12-27";
-export const CHECKED_ON_KO = "2026년 12월 27일";
+export const CHECKED_ON = "2026-12-29";
+export const CHECKED_ON_KO = "2026년 12월 29일";
 
 const R26 = rateLabels(INSURANCE_RATES_2026);
 const R27 = rateLabels(INSURANCE_RATES_2027);
@@ -84,7 +84,6 @@ export const DURUNURI_EXAMPLE = `월급 200만원이면 국민연금 본인 몫�
 
 const FLOOR_2026 = unemploymentDailyLowerBound(UNEMPLOYMENT_BENEFIT_2026.MAX_DAILY_HOURS, MINIMUM_WAGE_2026);
 const FLOOR_2027 = unemploymentDailyLowerBound(UNEMPLOYMENT_BENEFIT_2026.MAX_DAILY_HOURS, MINIMUM_WAGE_2027);
-const CAP_2027 = UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER;
 
 // ── 첫 화면 ──────────────────────────────────────────────────
 
@@ -194,10 +193,20 @@ export const DATED_CHANGES: ChangeGroup[] = [
               after: R27.employment,
               who: "고용보험에 든 직장인. 회사도 같은 비율을 함께 냅니다",
               href: "/social-insurance-rates-2027",
-              basis: "고용산재보험료징수법 시행령 제12조 제1항 제2호(2027년 1월 1일 시행)",
+              basis: "고용산재보험료징수법 시행령 제12조 제1항 제2호(2026-12-29 국무회의 의결, 2027년 1월 1일 시행)",
               source: `${LAW}/고용보험및산업재해보상보험의보험료징수등에관한법률시행령`,
             },
           ]),
+      {
+        id: "employment-threshold",
+        change: "고용보험에 드는 기준이 월급으로 바뀝니다",
+        before: "월 60시간 이상",
+        after: "월 80만원 이상",
+        who: "알바와 여러 곳에서 일하는 사람. 합쳐서 80만원이 넘으면 본인이 신청합니다. 이미 든 사람은 그대로",
+        href: "#insurance",
+        basis: "고용보험법 시행령 제3조(2026-12-29 국무회의 의결, 2027년 1월 1일 시행)",
+        source: `${LAW}/고용보험법시행령`,
+      },
       {
         id: "employment-monthly",
         change: "고용보험료를 그달 월급으로 계산합니다",
@@ -210,12 +219,12 @@ export const DATED_CHANGES: ChangeGroup[] = [
       },
       {
         id: "unemployment-floor",
-        change: "실업급여 하한이 오릅니다",
-        before: `하루 ${won(FLOOR_2026)}`,
-        after: won(FLOOR_2027),
-        who: `1월 1일부터 그만둔 사람, 하루 8시간 근무 기준${CAP_2027 < FLOOR_2027 ? ". 상한 인상안은 아래 목록에 있습니다" : ""}`,
+        change: "실업급여 하한과 상한이 오릅니다",
+        before: `하루 ${won(FLOOR_2026)}부터`,
+        after: `${won(FLOOR_2027)}부터`,
+        who: "1월 1일부터 그만둔 사람, 하루 8시간 근무 기준. 상한은 하한의 103%",
         href: "/unemployment-benefit",
-        basis: "고용보험법 제45조 제4항·제46조, 시행령 제68조",
+        basis: "고용보험법 제45조 제4항·제46조, 시행령 제68조(2026-12-29 국무회의 의결)",
         source: `${LAW}/고용보험법`,
       },
       {
@@ -317,16 +326,6 @@ export const DATED_CHANGES: ChangeGroup[] = [
         href: "/guides/child-support-100-2026",
         basis: "아동수당법 부칙 제2조(법률 제21489호, 2026-03-20 공포)",
         source: `${LAW}/아동수당법/(21489,20260320)`,
-      },
-      {
-        id: "median-income",
-        change: "복지급여 소득 기준이 올라갑니다",
-        before: "1인 월 2,564,238원",
-        after: "2,736,042원",
-        who: "생계급여 등을 신청하는 사람. 기준 중위소득이 6.70% 오릅니다",
-        href: "#family",
-        basis: "2027년 기준 중위소득 결정(보건복지부, 2026-07-28)",
-        source: `${MOHW_NEWS}1491453`,
       },
     ],
   },
@@ -455,13 +454,6 @@ export const OPEN_ITEMS: OpenItem[] = [
       ]
     : []),
   {
-    id: "employment-threshold",
-    title: "고용보험에 드는 기준",
-    text: "법은 1월 1일부터 근로시간 대신 월 보수로 가릅니다. 월 80만원이라는 금액은 시행령안입니다. 이미 든 사람은 그만둘 때까지 유지합니다.",
-    sourceLabel: "입법예고",
-    source: `${MOEL_DRAFT}20260700394`,
-  },
-  {
     id: "durunuri",
     title: "두루누리 보험료 지원 80% → 60%",
     text: `10명 미만 회사에 새로 가입한 월급 270만원 미만 직장인이 받는 지원을 1월부터 줄이는 고시안입니다. ${DURUNURI_EXAMPLE}.`,
@@ -469,15 +461,6 @@ export const OPEN_ITEMS: OpenItem[] = [
     linkLabel: "더 보기",
     sourceLabel: "행정예고",
     source: `${MOEL_DRAFT}20261200412`,
-  },
-  {
-    id: "unemployment-cap",
-    title: "실업급여 상한",
-    text: `지금 상한 ${won(CAP_2027)}은 2027년 하한보다 낮아, 하루 8시간 일했다면 모두 하한을 받습니다. 하한의 103% 수준으로 맞추는 시행령안은 공포되지 않았습니다.`,
-    href: "/unemployment-benefit",
-    linkLabel: "실업급여 계산기",
-    sourceLabel: "입법예고",
-    source: `${MOEL_DRAFT}20260900700`,
   },
   {
     id: "maternity-cap",
@@ -498,11 +481,11 @@ export const OPEN_ITEMS: OpenItem[] = [
   {
     id: "public-pay",
     title: "공무원과 군인 봉급표",
-    text: "총보수를 3.9% 올리는 예산은 통과했습니다. 직급별 금액과 병사 월급은 보수규정이 공포돼야 확정됩니다.",
+    text: "보수를 3.9% 올리는 개정안이 2026년 12월 29일 국무회의에서 의결됐습니다. 7~9급 1호봉 봉급은 5.9% 오릅니다. 호봉별 금액과 병사 월급은 공포되면 확정됩니다.",
     href: "/civil-servant-pay-2027",
     linkLabel: "공무원 봉급표 예상",
-    sourceLabel: "입법예고",
-    source: "https://www.mpm.go.kr/mpm/lawStat/infoLaw/lawMaking/?boardId=bbs_0000000000000040&mode=view&cntId=1317",
+    sourceLabel: "인사혁신처",
+    source: "https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&mode=view&cntId=4396",
   },
   {
     id: "child-basic",

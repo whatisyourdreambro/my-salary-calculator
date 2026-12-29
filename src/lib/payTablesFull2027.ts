@@ -89,7 +89,17 @@ export type PayApproval2027 = {
   /** 인사혁신처 보도자료 주소 */
   sourceUrl: string;
 };
-export const PAY_APPROVAL_2027 = null as PayApproval2027 | null;
+// 인사혁신처 2026-12-29 보도자료 「내년도 9급 공무원 월평균 300만 원 받는다」(원문 확인 2026-12-29). '7~9급(상당)'은 순경·소방사를 포함한다 —
+// 같은 말로 발표한 2026년분도 순경·소방사 1호봉이 9급 1호봉과 같은 금액이었다.
+export const PAY_APPROVAL_2027 = {
+  date: "2026년 12월 29일",
+  commonRate: 0.039,
+  entryRate: 0.059,
+  entryRateCoversPoliceFire: true,
+  entryYearly: 3601,
+  entryMonthly: 300,
+  sourceUrl: "https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&mode=view&cntId=4396",
+} as PayApproval2027 | null;
 
 /** 확정 원문의 이름 — 화면 출처·Dataset citation 공용 */
 export function pay2027SourceLabel(sourceUrl: string): string {

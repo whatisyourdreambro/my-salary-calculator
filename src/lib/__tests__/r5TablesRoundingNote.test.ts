@@ -16,6 +16,6 @@ describe("2027 연봉·월급 표의 원 단위 처리 차이 안내 (N2-lib-08 
     }
     // 같은 문단·답변의 나머지 문장은 그대로
     expect(read("src/app/table/2027/annual/page.tsx")).toContain("는 같은 계산 모형에서 요율만 바꾼 값입니다.");
-    expect(read("src/app/table/2027/monthly/page.tsx")).toContain("건강보험은 3.595%, 고용보험은 2026년 값을 적용합니다.\",");
+    expect(read("src/app/table/2027/monthly/page.tsx")).toContain("건강보험은 3.595%로 같습니다.\",");
   });
 });

@@ -396,7 +396,7 @@ export default function PolicePay2026Page() {
                 </>
               ) : (
                 <>
-                  2027년 예산은 공무원 총보수 3.9% 인상으로 2026년 12월 2일 국회를 통과했으며, 2027년 순경 봉급은 개정된
+                  보수를 3.9% 올리는 개정안이 2026년 12월 29일 국무회의에서 의결됐으며, 2027년 순경 봉급은 개정된
                   공무원보수규정이 공포되면 확정됩니다. 일반직 기준 금액은{" "}
                   <Link href="/civil-servant-pay-2027" className="font-bold text-electric hover:underline">
                     2027 공무원 봉급표

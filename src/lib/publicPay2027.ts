@@ -19,7 +19,9 @@ import {
 } from "./civilServantNetPay";
 import { ALLOWANCE_DECREE_2027, CIVIL_RULES_2026, CIVIL_RULES_2027, type CivilAllowanceRules } from "./civilServantAllowances2027";
 import { CIVIL_HAZARD_ALLOWANCE_2026 } from "./civilServantAllowances2026";
+import { approvedPoliceFireEntry } from "./payForecast2027";
 import { PAY_FULL_2027, pay2027Date } from "./payTablesFull2027";
+import { POLICE_FIRE_PAY_FULL_2026 } from "./payTablesFull2026";
 import { INSURANCE_RATES_2027 } from "./taxConstants2027";
 import { INSURANCE_RATES_2026, PENSION_BASE_2026 } from "./taxConstants2026";
 
@@ -81,6 +83,8 @@ export function payCase(c: PublicPayCase, options: Pick<CivilEngineOptions, "yea
   const { kind, rank } = rankOf(c.name);
   const year = options.year ?? 2027;
   const rules = options.rules ?? (year === 2027 ? RULES_IN_FORCE_2027 : CIVIL_RULES_2026);
+  // 순경·소방사 1호봉은 의결된 1호봉 인상률로 셈한다(봉급표가 공포되면 null 이라 확정표를 쓴다)
+  const pay = options.pay ?? (year === 2027 && c.hobong === 1 && (c.name === "순경" || c.name === "소방사") ? approvedPoliceFireEntry(POLICE_FIRE_PAY_FULL_2026[0][1] ?? 0) ?? undefined : undefined);
   return computeCivilNetPay(
     {
       ...CIVIL_DEFAULT_INPUT,
@@ -93,7 +97,7 @@ export function payCase(c: PublicPayCase, options: Pick<CivilEngineOptions, "yea
       hazard: c.field ? "gapPlus" : "none",
       otherTaxableMonthly: c.field && kind === "fire" ? rules.rescueFire : 0,
     },
-    { ...options, year, rules },
+    { ...options, year, rules, ...(pay ? { pay } : {}) },
   );
 }
 

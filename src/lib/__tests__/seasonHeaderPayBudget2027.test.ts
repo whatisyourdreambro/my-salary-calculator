@@ -8,11 +8,11 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 describe("헤더 시즌 메뉴 2027 봉급표 문구 (PT-05)", () => {
-  it("모든 시즌 세트에서 3.9% 는 예산 기준으로만 쓴다", () => {
+  it("모든 시즌 세트에서 3.9% 인상으로 쓴다 — 2026-12-29 국무회의 의결, 봉급표는 공포 전", () => {
     const src = readFileSync("src/config/seasonLinks.ts", "utf8");
-    expect(src.match(/2027 공무원 봉급표 — 예산 3\.9%/g)).toHaveLength(4);
+    expect(src.match(/2027 공무원 봉급표 — 3\.9% 인상"/g)).toHaveLength(4);
     expect(src).not.toContain("예산안 3.9%");
-    expect(src).not.toContain("3.9% 인상\"");
+    expect(src).not.toMatch(/봉급표[^"]*확정/);
     expect(readFileSync("src/app/table/2026/SeasonalLinks.tsx", "utf8")).not.toContain("인상 확정(예산안)");
   });
 });

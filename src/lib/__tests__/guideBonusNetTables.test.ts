@@ -136,7 +136,7 @@ describe("bonus-1eok-net-payment-2026 — 성과급 1억~13억 표와 연봉 7,0
     // 건강보험료 상한은 총급여 15억원대라 이 표(최대 14억5,000만원 미만)에는 닿지 않는다
     expect(Math.max(...EOK_LADDER.map((x) => 100_000_000 + x.r.gross))).toBeLessThan((HEALTH_PREMIUM_LIMITS_2026.MONTHLY_CAP_TOTAL / 2 / INSURANCE_RATES_2026.HEALTH_INSURANCE) * 12);
     expect(EOK5_NET_CHANGE_2027).toBeGreaterThan(0);
-    expect(EOK5_NET_CHANGE_2027).toBeLessThan(100_000);
+    expect(EOK5_NET_CHANGE_2027).toBeLessThan(300_000); // 고용보험 1.0%(2026-12-29 의결)까지 넣은 값
     expect(t).toContain("이듬해 4월");
     expect(t).not.toMatch(/7월.{0,8}(?:건보|건강보험).{0,6}정산/);
   });

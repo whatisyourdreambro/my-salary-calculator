@@ -12,7 +12,7 @@ describe("2027 표 4종 Dataset 설명 — 장기요양 13.90% 확정 반영 (ap
   for (const t of ["annual", "monthly", "weekly", "hourly"]) {
     it(`/table/2027/${t} Dataset 설명이 장기요양 13.90% 를 적용 요율로 밝힌다`, () => {
       const src = read(`src/app/table/2027/${t}/page.tsx`);
-      expect(src).toContain("(건강보험 3.595%·장기요양 13.90% 적용, 고용보험");
+      expect(src).toMatch(/\(건강보험 3\.595%·장기요양 13\.90%(?:·고용보험 1\.0%)? 적용/);
       expect(src).not.toContain("(건강보험 3.595% 적용, 고용보험");
     });
   }

@@ -66,14 +66,15 @@ describe("2027 건강보험료율 동결 확정 (건정심 2026-09-08)", () => {
     expect(NET_SALARY_RATES_2027.health).toBe(0.03595);
   });
 
-  it("장기요양 비율은 2027 확정 13.90%(2026-10-30 장기요양위원회) — 고용보험만 2026 준용 유지", () => {
+  it("장기요양 비율은 2027 확정 13.90%(2026-10-30 장기요양위원회) — 고용보험은 개정 시행령의 1.0%", () => {
     expect(NET_SALARY_RATES_2027.ltcRatio).toBe(0.139);
     expect(INSURANCE_RATES_2027_STATUS.LONG_TERM_CARE_RATIO).toBe("confirmed");
-    expect(NET_SALARY_RATES_2027.employment).toBe(INSURANCE_RATES_2026.EMPLOYMENT_INSURANCE);
+    expect(NET_SALARY_RATES_2027.employment).toBe(0.01);
     const provisional = Object.entries(INSURANCE_RATES_2027_STATUS)
       .filter(([, status]) => status === "provisional")
       .map(([key]) => key);
-    expect(provisional).toEqual(["EMPLOYMENT_INSURANCE"]);
+    // 2026-12-29 국무회의가 고용보험 1.0% 를 의결해 결정 전 항목이 없다
+    expect(provisional).toEqual([]);
   });
 
   it("옛 '건강보험 미확정·2026 준용' 문구가 2027 페이지 7곳에 남지 않는다", () => {
@@ -116,9 +117,9 @@ describe("2027 건강보험료율 동결 확정 (건정심 2026-09-08)", () => {
     const rates = flat(RATES_PAGE);
     expect(rates).toContain('totalRate: "건강보험료의 13.90% (2027 확정)"');
     expect(rates).toContain('status: "확정 — 2026-10-30 장기요양위원회 의결"');
-    expect(rates).toContain("미확정(2026 기준 준용):</strong> 산재·고용보험");
+    expect(rates).toContain("미확정(2026 기준 준용):</strong> 산재보험");
     expect(rates).toContain('status: "미확정 — 2027 요율은 통상 12월 고용노동부 고시, 확정 시 갱신"');
-    expect(flat(TABLE_LAYOUT)).toContain("미확정(2026 기준 준용):</strong>{\" \"} 고용보험(인상안 공포 전)");
+    expect(flat(TABLE_LAYOUT)).not.toContain("미확정(2026 기준 준용)");
     // 확정 전(2026-08-30~10-31)에 쓰던 '장기요양 = 미확정·2026 준용' 문구가 2027 페이지 7곳에 남지 않는다
     const staleLtc = [
       "13.14% (2026 준용)",
@@ -138,7 +139,7 @@ describe("2027 건강보험료율 동결 확정 (건정심 2026-09-08)", () => {
     expect(hits).toEqual([]);
   });
 
-  it("고용보험 2027 인상안(2026-09-01 고용보험위원회) — '인상 없음·국민연금뿐' 문구 금지, 미확정 고지 유지", () => {
+  it("고용보험 2027 인상(근로자 1.0%) — '인상 없음·국민연금뿐'·미공포 문구가 남지 않는다", () => {
     const stale = [
       "인상 발표 없음",
       "인상 발표는 없습니다",
@@ -146,6 +147,10 @@ describe("2027 건강보험료율 동결 확정 (건정심 2026-09-08)", () => {
       "국민연금(4.75%→5.0%)뿐",
       "전액 국민연금 인상분",
       "국민연금 인상 효과뿐",
+      "공포되지 않",
+      "인상안 공포 전",
+      "고용보험은 2026",
+      "고용보험·간이세액표",
     ];
     const hits: string[] = [];
     for (const file of ALL_FILES) {
@@ -157,12 +162,10 @@ describe("2027 건강보험료율 동결 확정 (건정심 2026-09-08)", () => {
     expect(hits).toEqual([]);
 
     const rates = flat(RATES_PAGE);
-    expect(rates).toContain('status: "인상안 예고 — 2027 실업급여 2.0%(근로자 1.0%), 법령 개정 전"');
-    expect(rates).toContain("미확정(2026 기준 준용):</strong> 산재·고용보험");
+    expect(rates).toContain('status: "확정 — 2027 실업급여 2.0%(근로자 1.0%)"');
     expect(rates).toContain("고용보험위원회");
-    expect(flat(TABLE_LAYOUT)).toContain("고용보험(인상안 공포 전)");
-    // 인상안은 아직 법령 개정 전 — 계산 정본은 현행 0.9% 유지 (위 '2026 준용 유지' 단언과 짝)
-    expect(NET_SALARY_RATES_2027.employment).toBe(0.009);
+    expect(flat(TABLE_LAYOUT)).toContain("고용보험 1.0%");
+    expect(NET_SALARY_RATES_2027.employment).toBe(0.01);
   });
 
   it("표 4종 dataset dateModified 가 장기요양 확정 반영일로 갱신됐다 (표 값이 바뀐 날)", () => {

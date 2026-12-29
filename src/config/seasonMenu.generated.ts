@@ -8,7 +8,7 @@ export const headerSeasonItems: { name: string; href: string; description?: stri
   {"name":"신용카드 소득공제 계산기","href":"/credit-card-deduction-2026","description":"연말 결제수단별 공제율·한도","badge":"SEASON"},
   {"name":"의료비 세액공제 계산기","href":"/medical-tax-credit-2026","description":"난임 30%·무한도 대상 구분","badge":"SEASON"},
   {"name":"IRP·연금저축 세액공제 계산기","href":"/tools/finance/irp","description":"12/31까지 납입분만 공제 — 연 900만 한도","badge":"SEASON"},
-  {"name":"2027 공무원 봉급표 — 예산 3.9%","href":"/civil-servant-pay-2027","description":"16년 만 최대 인상 · 9급 1호봉 예상 월급","badge":"HOT"},
+  {"name":"2027 공무원 봉급표 — 3.9% 인상","href":"/civil-servant-pay-2027","description":"9급 첫해 월평균 300만원 · 호봉별 월급","badge":"HOT"},
   {"name":"2027 4대보험 요율표","href":"/social-insurance-rates-2027","description":"국민연금 10% 확정 — 내 월급 공제 변화","badge":"NEW"},
   {"name":"2027 최저임금 10,700원 확정","href":"/minimum-wage-2027","description":"+3.7%·월 223.6만원 환산","badge":"HOT"},
   {"name":"2027년 달라지는 제도","href":"/tax-reform-2026","description":"월급·세금·보험·휴가 날짜순","badge":"HOT"},
