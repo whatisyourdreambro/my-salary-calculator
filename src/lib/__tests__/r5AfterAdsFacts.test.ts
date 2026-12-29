@@ -96,7 +96,7 @@ describe("세금·급여 간이 계산기 상시 링크 줄 (RL-30)", () => {
     "/calc/corporate-tax-quick": ["/tax-changes-2026"],
     "/calc/dividend-tax-quick": ["/tax-reform-2026#already-2026"], // 2026-12-27: 가리키는 구역이 쪽 아래로 내려가 바로 간다
     "/calc/registration-tax-quick": ["/tools/real-estate/acquisition-tax"],
-    "/calc/employee-cost-quick": ["/social-insurance-rates-2026"],
+    "/calc/employee-cost-quick": ["/social-insurance-rates-2027"],
     "/calc/hourly-to-yearly": ["/minimum-wage-2027"],
     "/calc/parental-leave-household-gap": ["/parental-leave"],
     "/calc/medical-expense-coverage": ["/medical-tax-credit-2026"],

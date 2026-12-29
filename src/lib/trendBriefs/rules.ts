@@ -177,7 +177,7 @@ export const PROPOSAL_TITLE_RE = /입법예고|행정예고|정부안|예산안/
 export const GUIDESPEC_FORBIDDEN: readonly { id: string; re: RegExp }[] = [
   { id: "health-settle-july", re: /7월.{0,8}(?:건보|건강보험).{0,6}정산/g },
   { id: "nps-rate-4.5", re: /국민연금\s?4\.5\s?%/g },
-  { id: "nps-cap-590", re: /(?:^|[^\d,.])590만/g },
+  { id: "nps-cap-590", re: /(?:^|[^\d,.])(?<!세후 )590만/g },
   { id: "other-income-expense-80", re: /필요경비\s?80\s?%/g },
   {
     id: "youth-leap-invite",
