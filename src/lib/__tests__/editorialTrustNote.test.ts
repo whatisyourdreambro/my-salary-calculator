@@ -451,7 +451,7 @@ describe("배치: layout 맨 끝(계산기·표·회사 페이지)", () => {
     expect(html.indexOf('data-msy-module="salary-table-comparison"')).toBeLessThan(html.indexOf(NOTE));
     expectNoteIsLast(html);
     expectNoSectionSelectorMatchesNote(html);
-    expect(html).toContain(path.startsWith("/table/2026/") ? '<time dateTime="2026-09-25">2026.09.25</time>' : '<time dateTime="2026-11-01">2026.11.01</time>');
+    expect(html).toContain(path.startsWith("/table/2026/") ? '<time dateTime="2026-09-25">2026.09.25</time>' : '<time dateTime="2026-12-29">2026.12.29</time>');
   });
 
   it("표 밖 경로는 상자 없음", () => {

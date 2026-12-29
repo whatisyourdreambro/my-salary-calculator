@@ -75,7 +75,7 @@ const tableJsonLd = [
       "2027년 국민연금 5.0%를 적용한 연봉 2400만원~2억원 구간의 월 실수령 추정·공제 데이터셋 (건강보험 3.595%·장기요양 13.90% 적용, 간이세액표는 2026년 기준 준용)",
     temporalCoverage: "2027",
     url: "/table/2027/annual",
-    dateModified: "2026-11-01",
+    dateModified: "2026-12-29",
     keywords: ["2027 연봉", "실수령액", "세후 월급", "국민연금 인상", "2027년"],
     // 인용 정책 URL (승인 A23, 2026-09-25 — GSC Dataset license 경고 해소)
     license: CITATION_POLICY_URL,

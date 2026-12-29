@@ -128,7 +128,7 @@ describe("R1 원장 기준일 리터럴 동기화 — 설 상여 계산기·추�
     const ledger = JSON.parse(readSrc("scripts/sitemap-content-reviews.json")) as {
       routes: Record<string, { contentDate: string }>;
     };
-    expect(ledger.routes["/calc/holiday-bonus"]?.contentDate).toBe("2026-12-27"); // 받고 퇴사·통상임금·지급 기준 답을 더함(12-26 에는 세후 금액표)
+    expect(ledger.routes["/calc/holiday-bonus"]?.contentDate).toBe("2026-12-29"); // 고용보험 1.0% 로 세후 금액을 다시 셈함(12-27 에는 받고 퇴사·통상임금 답)
     expect(ledger.routes["/chuseok-bonus-2026"]?.contentDate).toBe(PAGE_REVISED_AGAIN); // 2026-12-25 전체 점검에서 다시 고침
   });
 

@@ -66,7 +66,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: PAGE_PATH,
   ogType: "article",
   publishedTime: "2026-07-16",
-  modifiedTime: "2026-12-27T00:00:00+09:00",
+  modifiedTime: "2026-12-29T00:00:00+09:00",
   keywords: [
     "2027년 달라지는 제도",
     "2027년 달라지는 것",
@@ -148,7 +148,7 @@ export default function Changes2027Page() {
             slug: "tax-reform-2026",
             url: PAGE_PATH,
             publishedDate: "2026-07-16",
-            modifiedDate: "2026-12-27T00:00:00+09:00",
+            modifiedDate: "2026-12-29T00:00:00+09:00",
           }),
           speakableLd({
             url: PAGE_PATH,
@@ -167,7 +167,7 @@ export default function Changes2027Page() {
             <span className="inline-block">2027년 달라지는 제도:</span>{" "}
             <span className="inline-block text-electric">월급·세금·보험·휴가</span>
           </h1>
-          <PublishedMeta publishedDate="2026-07-16" updatedDate="2026-12-27" className="mb-2" />
+          <PublishedMeta publishedDate="2026-07-16" updatedDate="2026-12-29" className="mb-2" />
           <p className="speakable-summary text-base sm:text-lg text-muted-blue leading-relaxed max-w-2xl mx-auto">
             2027년 1월 1일부터 최저임금은 오르고, 월급에서 떼는 {EMPLOYMENT_OPEN ? "국민연금과 장기요양보험료는" : "국민연금·장기요양·고용보험료는"}{" "}
             늘어납니다.{" "}

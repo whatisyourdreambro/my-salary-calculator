@@ -17,7 +17,7 @@ const reviewDay = (path: string) =>
   isRevisedOn20261229(path) ? '2026-12-29' : COMPANY_FACTS_CALC_PATHS.has(path) ? koreanDay(COMPANY_FACTS_CALC_DATE) : isRevisedOn20261227(path) ? '2026-12-27' : isRevisedOn20261226(path) ? '2026-12-26' : isRevisedOn20261225(path) ? '2026-12-25' : '';
 const reviewed = (path: string, date: string) => {
   const day = reviewDay(path);
-  const time = COMPANY_FACTS_CALC_PATHS.has(path) ? COMPANY_FACTS_CALC_DATE.toISOString() : day === '2026-12-27' ? '2026-12-26T15:00:00.000Z' : day === '2026-12-26' ? '2026-12-25T15:00:00.000Z' : day ? FULL_REVIEW : '';
+  const time = day === '2026-12-29' ? '2026-12-28T15:00:00.000Z' : COMPANY_FACTS_CALC_PATHS.has(path) ? COMPANY_FACTS_CALC_DATE.toISOString() : day === '2026-12-27' ? '2026-12-26T15:00:00.000Z' : day === '2026-12-26' ? '2026-12-25T15:00:00.000Z' : day ? FULL_REVIEW : '';
   return date < time ? time : date;
 };
 const reviewedDay = (path: string, day: string) => (day < reviewDay(path) ? reviewDay(path) : day);

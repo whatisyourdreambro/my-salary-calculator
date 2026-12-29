@@ -169,7 +169,7 @@ describe("2027 건강보험료율 동결 확정 (건정심 2026-09-08)", () => {
   });
 
   it("표 4종 dataset dateModified 가 장기요양 확정 반영일로 갱신됐다 (표 값이 바뀐 날)", () => {
-    const stale = TABLE_PAGES.filter((file) => !read(file).includes('dateModified: "2026-11-01"'));
+    const stale = TABLE_PAGES.filter((file) => !read(file).includes('dateModified: "2026-12-29"'));
     expect(stale).toEqual([]);
   });
 });

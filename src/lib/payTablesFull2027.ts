@@ -56,9 +56,9 @@ export const PAY_FULL_2027 = null as PayFull2027 | null;
 export const PAY_2027_CONFIRMED = PAY_FULL_2027 !== null;
 
 /**
- * 교사·경찰·소방 2027 쪽 수정일(메타·Article·화면·sitemap) — 확정 전에는 첫 공개일, 확정표 입력 뒤에는 원문 대조일.
+ * 교사·경찰·소방 2027 쪽 수정일(메타·Article·화면·sitemap) — 확정 전에는 국무회의 의결을 적은 날, 확정표 입력 뒤에는 원문 대조일.
  */
-export const PAY_2027_PAGES_MODIFIED = PAY_FULL_2027?.checked ?? PAY_2027_PAGES_PUBLISHED;
+export const PAY_2027_PAGES_MODIFIED = PAY_FULL_2027?.checked ?? "2026-12-29";
 
 const PROMULGATION_DATE = /(\d{4}년 \d{1,2}월 \d{1,2}일)\s*공포/;
 
