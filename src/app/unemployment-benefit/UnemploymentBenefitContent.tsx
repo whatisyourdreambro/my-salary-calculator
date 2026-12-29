@@ -519,9 +519,8 @@ export default function UnemploymentBenefitContent() {
     <p className="text-sm leading-7 text-muted-foreground">
      월급 {formatNumber(ORDINARY_WAGE_EXAMPLE.monthly)}원이 모두 통상임금이면 하루 통상임금은 월급 ÷ 209시간 × 8시간 ={" "}
      {formatNumber(ORDINARY_WAGE_EXAMPLE.daily)}원입니다. 그 60%는 {formatNumber(ORDINARY_WAGE_EXAMPLE.daily * 0.6)}원이라 2026년
-     퇴사자는 상한액인 하루 {formatNumber(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원을 받고, 2027년 퇴사자는 하한액이
-     더 커서 {formatNumber(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))}원 그대로입니다. 위 계산기는 평균임금만 쓰므로 하루 근로시간이 8시간보다
-     짧으면 실제 금액이 이보다 많을 수 있습니다. 일용근로자는 평균임금을 씁니다. 근거:{" "}
+     퇴사자는 상한액인 하루 {formatNumber(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원을 받고, 2027년 퇴사자는
+     그대로 받습니다. 위 계산기는 평균임금만 쓰므로 실제 금액이 이보다 많을 수 있습니다. 일용근로자는 평균임금을 씁니다. 근거:{" "}
      <a
       href="https://www.easylaw.go.kr/CSA/template/hwp/csm/722/2-3-2-27/parsed/content.view.html"
       target="_blank"

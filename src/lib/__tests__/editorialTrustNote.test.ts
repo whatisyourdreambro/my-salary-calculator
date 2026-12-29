@@ -404,8 +404,8 @@ describe("대조일: 이미 있는 출처 값과 같다 (새 날짜를 만들지
     const values = revision("src/app/minimum-wage-2027/page.tsx", "updatedDate");
     expect(values.length).toBeGreaterThan(0);
     for (const value of values) expect(value).toBe(page("/minimum-wage-2027"));
-    // 2027 요율표는 새해 게시에서 글을 고쳤지만 법령 연혁을 대조한 날은 2026-12-25 그대로다
-    expect(page("/social-insurance-rates-2027")).toBe("2026-12-25");
+    // 2027 요율표는 새해 게시에서 글을 고쳤지만 국무회의 의결을 대조한 날은 2026-12-29 그대로다
+    expect(page("/social-insurance-rates-2027")).toBe("2026-12-29");
     expect(revision("src/app/social-insurance-rates-2027/page.tsx", "updatedDate")).toEqual(["2027-01-01"]);
     expect(revision("src/app/property-holding-tax-2026/page.tsx", "modifiedTime")).toEqual([page("/property-holding-tax-2026")]);
   });

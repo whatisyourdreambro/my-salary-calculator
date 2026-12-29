@@ -88,7 +88,7 @@ describe("사실 정정 — 옛 오류 문구 재발 금지", () => {
     const job = text("unemployment-benefits-complete");
     expect(job).not.toContain("7.4만");
     expect(job).not.toContain("6개월 보장");
-    expect(job).toContain("68,100원");
+    expect(job).toContain("70,534원"); // 하한의 103%(2026-12-29 국무회의 의결)
     expect(job).toContain("68,480원");
   });
 

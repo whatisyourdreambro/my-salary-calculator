@@ -79,9 +79,9 @@ describe("2027년 요율로 다시 계산한 Q&A·용어 사전", () => {
     const item = qnaData.find((q) => q.question.startsWith("연봉 1억을 넘으면"))!;
     const [one, four] = [net(100_000_000), net(100_000_000, 200_000, 4)];
     expect(item.answer.conclusion).toContain(`약 ${man(one)}만~${man(four)}만원`);
-    expect(item.answer.details.join("\n")).toContain("연 약 1,890~2,190만원 공제");
+    expect(item.answer.details.join("\n")).toContain("연 약 1,900~2,200만원 공제");
     expect(man(100_000_000 - four * 12)).toBeGreaterThanOrEqual(1_885);
-    expect(man(100_000_000 - one * 12)).toBeLessThanOrEqual(2_190);
+    expect(man(100_000_000 - one * 12)).toBeLessThanOrEqual(2_200);
   });
 
   it("용어 사전에 2026년 요율·최저시급이 남아 있지 않다", () => {

@@ -29,12 +29,12 @@ describe("통상임금 기준 구직급여", () => {
     expect(examples).toHaveLength(2);
     for (const t of examples) {
       expect(t).toContain("약 205만원");
-      expect(t).toContain("월급이 모두 통상임금이어도 같습니다");
+      expect(t).toContain("월급이 모두 통상임금이면 하루 68,900원입니다");
     }
-    // 2027년: 하한(8시간)이 상한보다 커서 통상임금 기준 60%(68,900원)도 하한액을 받는다(고용보험법 제46조 제2항)
+    // 2027년: 통상임금 기준 60%(68,900원)는 하한 68,480원과 상한 70,534원 사이다
     const lower2027 = unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027);
     expect(lower2027).toBe(68_480);
-    expect(lower2027).toBeGreaterThan(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER);
+    expect(UNEMPLOYMENT_BENEFIT_2027.DAILY_UPPER).toBeGreaterThan(68_900);
     expect(Math.round((lower2027 * 30) / 10_000)).toBe(205);
   });
 });

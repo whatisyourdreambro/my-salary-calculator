@@ -115,12 +115,12 @@ describe("(b) 회사 직급 계단의 막대 위 금액", () => {
 describe("(c)(d) /salary 금액 표기", () => {
   // 연봉 2억, 비과세 월 20만원, 본인 1인: 2026 요율 월 11,330,426원, 2027 요율(국민연금 5.0%·장기요양 13.90%) 월 11,309,446원.
   // 이 페이지는 현행 요율 포인터를 따른다 — 고용보험 요율이 바뀌면 2027 값을 다시 계산한다.
-  const NET_200M = { 2026: "1,133", 2027: "1,131" }[CURRENT_RATES_YEAR];
+  const NET_200M = { 2026: "1,133", 2027: "1,129" }[CURRENT_RATES_YEAR];
 
   const render = async (amount: number) =>
     stripComments(renderToStaticMarkup(await SalaryPage({ params: Promise.resolve({ amount: String(amount) }) })));
 
-  it("연봉 2억 FAQ 월 실수령은 쉼표가 있는 금액 (2026 요율 '약 1,133만원', 2027 요율 '약 1,131만원')", async () => {
+  it("연봉 2억 FAQ 월 실수령은 쉼표가 있는 금액 (2026 요율 '약 1,133만원', 2027 요율 '약 1,129만원')", async () => {
     const html = await render(200_000_000);
     const answers = faqAnswers(html);
     expect(answers[0]).toContain(`예상 월 실수령액은 약 ${NET_200M}만원입니다.`);

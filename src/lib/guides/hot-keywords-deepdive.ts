@@ -449,16 +449,16 @@ export const hotKeywordsGuides = [
 <tr class="border-b"><td class="p-2">고용보험 (실업급여분)</td><td class="p-2 text-right font-bold">0.9%</td><td class="p-2 text-right">0.9%</td><td class="p-2 text-right">1.8%</td></tr>
 <tr><td class="p-2">산재보험</td><td class="p-2 text-right font-bold text-green-600">0% (없음)</td><td class="p-2 text-right">업종별 다름</td><td class="p-2 text-right">업종별</td></tr>
 </table>
-<p class="mt-3 font-bold">근로자 총 부담: 약 10% (국민연금 5% + 건강·장기요양 약 4.09% + 고용보험 0.9%)</p>
+<p class="mt-3 font-bold">근로자 총 부담: 약 10.1% (국민연금 5% + 건강·장기요양 약 4.09% + 고용보험 1.0%)</p>
 </div>
 
 <h2>💰 월급별 4대 보험 실제 공제액 예시</h2>
 <table class="w-full text-sm border-collapse mt-4">
 <tr class="bg-primary/10"><th class="p-2 text-left">월급 (세전)</th><th class="p-2 text-right">국민연금</th><th class="p-2 text-right">건강·장기요양</th><th class="p-2 text-right">고용보험</th><th class="p-2 text-right">합계</th></tr>
-<tr class="border-b"><td class="p-2">200만원</td><td class="p-2 text-right">10만원</td><td class="p-2 text-right">8.2만원</td><td class="p-2 text-right">1.8만원</td><td class="p-2 text-right font-bold">20만원</td></tr>
-<tr class="border-b"><td class="p-2">300만원</td><td class="p-2 text-right">15만원</td><td class="p-2 text-right">12.3만원</td><td class="p-2 text-right">2.7만원</td><td class="p-2 text-right font-bold">30만원</td></tr>
-<tr class="border-b"><td class="p-2">400만원</td><td class="p-2 text-right">20만원</td><td class="p-2 text-right">16.4만원</td><td class="p-2 text-right">3.6만원</td><td class="p-2 text-right font-bold">40만원</td></tr>
-<tr><td class="p-2">500만원</td><td class="p-2 text-right">25만원</td><td class="p-2 text-right">20.5만원</td><td class="p-2 text-right">4.5만원</td><td class="p-2 text-right font-bold">50만원</td></tr>
+<tr class="border-b"><td class="p-2">200만원</td><td class="p-2 text-right">10만원</td><td class="p-2 text-right">8.2만원</td><td class="p-2 text-right">2만원</td><td class="p-2 text-right font-bold">20.2만원</td></tr>
+<tr class="border-b"><td class="p-2">300만원</td><td class="p-2 text-right">15만원</td><td class="p-2 text-right">12.3만원</td><td class="p-2 text-right">3만원</td><td class="p-2 text-right font-bold">30.3만원</td></tr>
+<tr class="border-b"><td class="p-2">400만원</td><td class="p-2 text-right">20만원</td><td class="p-2 text-right">16.4만원</td><td class="p-2 text-right">4만원</td><td class="p-2 text-right font-bold">40.4만원</td></tr>
+<tr><td class="p-2">500만원</td><td class="p-2 text-right">25만원</td><td class="p-2 text-right">20.5만원</td><td class="p-2 text-right">5만원</td><td class="p-2 text-right font-bold">50.5만원</td></tr>
 </table>
 
 <h2>🏥 건강보험 피부양자 자격 조건</h2>

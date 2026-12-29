@@ -56,8 +56,8 @@ describe("시즌 옛 글 14편 검색 설명", () => {
     expect(meta("unemployment-insurance-2026")).toContain(`2026년 이직자 ${won(unemploymentDailyLowerBound())}~${won(UNEMPLOYMENT_BENEFIT_2026.DAILY_UPPER)}원, 2027년 이직자 ${won(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027))}원`);
     expect(unemploymentDailyLowerBound(8, MINIMUM_WAGE_2027)).toBe(68_480);
     const net1eok = calculateSalary2026(100_000_000, 200_000, 1, 0, INSURANCE_RATES_2027).netPay;
-    expect(`약 ${Math.round(net1eok / 10_000)}만원`).toBe("약 651만원");
-    expect(meta("salary-guide-2026")).toContain("연봉 1억원의 2027년 월 실수령액은 약 651만원");
+    expect(`약 ${Math.round(net1eok / 10_000)}만원`).toBe("약 650만원");
+    expect(meta("salary-guide-2026")).toContain("연봉 1억원의 2027년 월 실수령액은 약 650만원");
   });
 
   it("각 글 본문(보강 포함)에 있는 수치·사실만 쓴다", () => {

@@ -146,7 +146,7 @@ describe("일당 계산기 글", () => {
     // 187,000: 37,000 × 6% × 45% = 999 → 0. 188,000: 1,026 → 1,020 + 100
     expect(run("daily-pay", { amount: 187_000, kind: 1 })[1]).toBe(0);
     expect(run("daily-pay", { amount: 188_000, kind: 1 })[1]).toBe(1_120);
-    expect(dailyHtml).toContain(`3.3%를 떼면 ${won(withheld(150_000, 33).tax)}, 일용직으로 바르게 떼면 고용보험료 1,350원`);
+    expect(dailyHtml).toContain(`2.2%를 떼면 ${won(withheld(150_000, 22).tax)}, 일용직으로 바르게 떼면 고용보험료 1,500원`);
   });
   it("월급·연봉을 고르면 예시 금액도 그에 맞는 것으로 바뀐다(손대지 않은 칸만) — 연봉 20만원의 하루치 800원이 뜨지 않게", () => {
     const kind = getCalculatorBySlug("daily-pay")!.fields.find((f) => f.name === "kind")!;

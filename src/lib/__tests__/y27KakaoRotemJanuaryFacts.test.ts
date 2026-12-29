@@ -16,11 +16,11 @@ const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8").
 describe("카카오 성과급 계산기 — 2026 임금협약 8/7 타결(연봉총액 재원 6.3%·특별격려금 300만원)", () => {
   it("기본 합계는 PI 1,800만 + RSU 675만 + 격려금 300만 = 2,775만원, 세금은 854만원", () => {
     const text = renderToStaticMarkup(createElement(KakaoClient)).replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
-    // 2027 요율 손 계산: 소득세 6,486,223 + 지방소득세 648,622 + 건강·장기요양 1,136,281 + 고용 249,750 = 8,520,876원
+    // 2027 요율 손 계산: 소득세 6,466,611 + 지방소득세 646,661 + 건강·장기요양 1,136,281 + 고용 277,500 = 8,527,053원
     expect(text).toContain("격려금2026 노사합의300만원");
     expect(text).toContain("총 보상 (세전)2,775만원");
     // 세후·공제·공제율이 저마다 한 줄에 선다(공용 결과 칸 — 금액이 길어져도 줄이 늘지 않는다)
-    expect(text).toContain("세금·보험 −852만원공제율 30.7%");
+    expect(text).toContain("세금·보험 −853만원공제율 30.7%");
     expect(text).not.toContain("실효세율");
   });
   it("제시안 상태 문구가 남지 않고 100만원은 '5월 제시안'으로만 나온다", () => {

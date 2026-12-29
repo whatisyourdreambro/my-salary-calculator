@@ -49,8 +49,8 @@ describe("시급 계산기 (/calc/hourly-to-yearly)", () => {
   });
 
   it("한 달 60시간이 안 되면 고용보험료만 뗀다", () => {
-    // 주 10시간: 43.5417시간 × 10,320 = 449,350 × 0.9% = 4,044 → 4,040
-    expect(run({ cut: 4, weekHours: 10 })).toMatchObject({ net: 445_310 });
+    // 주 10시간: 43.5417시간 × 10,320 = 449,350 × 1.0% = 4,493 → 4,490
+    expect(run({ cut: 4, weekHours: 10 })).toMatchObject({ net: 444_860 });
     expect(run({ cut: 4, weekHours: 10 }).names[2]).toBe("고용보험료만 (월 60시간 미만)");
     // 주 13시간은 월 56.5시간, 14시간은 60.8시간
     expect(hourlyPay(10_320, 13, 0, 4).short).toBe(true);
